@@ -35,13 +35,21 @@ class SkinShowView extends UiViewBase_1.UiViewBase {
     }
     async P3l(e) {
         var i;
-        e && (i = e.GetSmallSpineAtlas(), e = e.GetSpineSkeletonData(), await this.SetSpineAssetByPath(i, e, this.GetSpine(1)), this.GetSpine(1).SetAnimation(0, "idle", !0))
+        e && (i = e.GetSmallSpineAtlas(), e = e.GetSpineSkeletonData(), await this.SetSpineAssetByPath(i, e,
+                this.GetSpine(1)), this.GetSpine(1)
+            .SetAnimation(0, "idle", !0))
     }
     Wyl(e) {
-        e ? (this.GetTexture(2).SetUIActive(!0), e = e.GetObtainFrameColor1(), e = UE.Color.FromHex(e), this.GetTexture(2).SetColor(e)) : this.GetTexture(2).SetUIActive(!1)
+        e ? (this.GetTexture(2)
+                .SetUIActive(!0), e = e.GetObtainFrameColor1(), e = UE.Color.FromHex(e), this.GetTexture(2)
+                .SetColor(e)) : this.GetTexture(2)
+            .SetUIActive(!1)
     }
     Qyl(e) {
-        e ? (this.GetTexture(3).SetUIActive(!0), e = e.GetObtainFrameColor2(), e = UE.Color.FromHex(e), this.GetTexture(3).SetColor(e)) : this.GetTexture(3).SetUIActive(!1)
+        e ? (this.GetTexture(3)
+                .SetUIActive(!0), e = e.GetObtainFrameColor2(), e = UE.Color.FromHex(e), this.GetTexture(3)
+                .SetColor(e)) : this.GetTexture(3)
+            .SetUIActive(!1)
     }
 }
 exports.SkinShowView = SkinShowView;

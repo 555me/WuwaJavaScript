@@ -12,7 +12,11 @@ class FbAdjustPlayerCamera {
     }
     get Option() {
         var e, t;
-        return !this.s_h && (this.s_h = !0, e = this.FbDataInternal.optionType(), t = UnionAdjustPlayerCameraOptionHelper_1.UnionAdjustPlayerCameraOptionHelper.GetUnionAdjustPlayerCameraOptionObject(e)) && (this.Hye = UnionAdjustPlayerCameraOptionHelper_1.UnionAdjustPlayerCameraOptionHelper.ReadUnionAdjustPlayerCameraOption(e, this.FbDataInternal.option(t))), this.Hye
+        return !this.s_h && (this.s_h = !0, e = this.FbDataInternal.optionType(), t =
+            UnionAdjustPlayerCameraOptionHelper_1.UnionAdjustPlayerCameraOptionHelper
+            .GetUnionAdjustPlayerCameraOptionObject(e)) && (this.Hye = UnionAdjustPlayerCameraOptionHelper_1
+            .UnionAdjustPlayerCameraOptionHelper.ReadUnionAdjustPlayerCameraOption(e, this.FbDataInternal
+                .option(t))), this.Hye
     }
 }
 exports.FbAdjustPlayerCamera = FbAdjustPlayerCamera;

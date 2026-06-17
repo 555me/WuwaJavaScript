@@ -11,10 +11,12 @@ class NextSlideRail {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsNextSlideRail(t, i) {
-        return (i || new NextSlideRail).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NextSlideRail)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNextSlideRail(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NextSlideRail).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NextSlideRail)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     triggerKey(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class NextSlideRail {
         return t.endObject()
     }
     static createNextSlideRail(t, i, e, a) {
-        return NextSlideRail.startNextSlideRail(t), NextSlideRail.addTriggerKey(t, i), NextSlideRail.addTargetRailEntityId(t, e), NextSlideRail.addIsFallbackRail(t, a), NextSlideRail.endNextSlideRail(t)
+        return NextSlideRail.startNextSlideRail(t), NextSlideRail.addTriggerKey(t, i), NextSlideRail
+            .addTargetRailEntityId(t, e), NextSlideRail.addIsFallbackRail(t, a), NextSlideRail.endNextSlideRail(t)
     }
 }
 exports.NextSlideRail = NextSlideRail;

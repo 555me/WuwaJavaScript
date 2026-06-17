@@ -14,7 +14,8 @@ class FbPerformerAiMoveToPosition {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Destination() {
-        return this.yAh || (this.yAh = !0, this.SAh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.destination())), this.SAh
+        return this.yAh || (this.yAh = !0, this.SAh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .destination())), this.SAh
     }
 }
 exports.FbPerformerAiMoveToPosition = FbPerformerAiMoveToPosition;

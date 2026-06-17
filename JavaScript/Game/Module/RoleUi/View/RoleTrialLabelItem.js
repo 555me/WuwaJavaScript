@@ -17,7 +17,12 @@ class RoleTrialLabelItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i;
-        RoleUtils_1.RoleUtils.IsTrialRole(e) && 0 !== (e = RoleUtils_1.RoleUtils.GetTrialRoleType(e)) && (i = RoleDefine_1.trialRoleHexColor[e] ?? RoleDefine_1.trialRoleHexColor[1], i = UE.Color.FromHex(i), this.GetSprite(0)?.SetColor(i), this.GetText(2)?.SetColor(i), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RoleUtils_1.RoleUtils.GetTrialRoleLabelIconByType(e)), this.SetSpriteByPath(i, this.GetSprite(1), !1))
+        RoleUtils_1.RoleUtils.IsTrialRole(e) && 0 !== (e = RoleUtils_1.RoleUtils.GetTrialRoleType(e)) && (i =
+            RoleDefine_1.trialRoleHexColor[e] ?? RoleDefine_1.trialRoleHexColor[1], i = UE.Color.FromHex(i),
+            this.GetSprite(0)
+            ?.SetColor(i), this.GetText(2)
+            ?.SetColor(i), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RoleUtils_1
+                .RoleUtils.GetTrialRoleLabelIconByType(e)), this.SetSpriteByPath(i, this.GetSprite(1), !1))
     }
 }
 exports.RoleTrialLabelItem = RoleTrialLabelItem;

@@ -13,11 +13,18 @@ class FlowActionNpcLeisureInteract extends FlowActionBase_1.FlowActionBase {
             case IAction_1.ENpcLeisureInteract.SitDown:
                 break;
             case IAction_1.ENpcLeisureInteract.SwingGetUp:
-                (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.Option.TargetNpcId)?.Entity)?.GetComponent(336)?.ExitLoopSwing();
+                (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.Option.TargetNpcId)
+                    ?.Entity)
+                ?.GetComponent(336)
+                    ?.ExitLoopSwing();
                 break;
             case IAction_1.ENpcLeisureInteract.Swing:
-                (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.Option.TargetNpcId)?.Entity)?.GetComponent(336)?.StartSwing(e.Option.SwingDa, e.Option.EntityId, e.Option.SkipSitDown)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 42, " LevelEventNpcLeisureInteract, 坐下参数为空")
+                (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.Option.TargetNpcId)
+                    ?.Entity)
+                ?.GetComponent(336)
+                    ?.StartSwing(e.Option.SwingDa, e.Option.EntityId, e.Option.SkipSitDown)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 42,
+            " LevelEventNpcLeisureInteract, 坐下参数为空")
     }
 }
 exports.FlowActionNpcLeisureInteract = FlowActionNpcLeisureInteract;

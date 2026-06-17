@@ -26,7 +26,10 @@ class DeckBuilderCardDeleteFilterItem extends GridProxyAbstract_1.GridProxyAbstr
     Refresh(e, t, i) {
         this.Data = e;
         var r = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleElementConfig(e.Element);
-        this.SetTextureByPath(r.DeleteFilterIcon, this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.Name), e.Enabled ? (r = e.Selected ? 1 : 0, this.GetExtendToggle(0).SetToggleState(r)) : this.GetExtendToggle(0).SetToggleState(2)
+        this.SetTextureByPath(r.DeleteFilterIcon, this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(4), r.Name), e.Enabled ? (r = e.Selected ? 1 : 0, this.GetExtendToggle(0)
+                .SetToggleState(r)) : this.GetExtendToggle(0)
+            .SetToggleState(2)
     }
 }
 exports.DeckBuilderCardDeleteFilterItem = DeckBuilderCardDeleteFilterItem;

@@ -16,13 +16,15 @@ const Log_1 = require("../../../Core/Common/Log"),
 exports.ROWNUM = 5;
 class SignalDeviceModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.GridNum = exports.ROWNUM * exports.ROWNUM, this.uPe = [], this.cPe = [], this.CurrentColor = IAction_1.EPieceColorType.White, this.CacheRotator = Rotator_1.Rotator.Create(0, 0, 0), this.ViewType = 0, this.RotateMap = new Map([
-            [0, 0],
-            [4, -90],
-            [3, 90],
-            [1, 180],
-            [2, 0]
-        ])
+        super(...arguments), this.GridNum = exports.ROWNUM * exports.ROWNUM, this.uPe = [], this.cPe = [], this
+            .CurrentColor = IAction_1.EPieceColorType.White, this.CacheRotator = Rotator_1.Rotator.Create(0, 0,
+                0), this.ViewType = 0, this.RotateMap = new Map([
+                [0, 0],
+                [4, -90],
+                [3, 90],
+                [1, 180],
+                [2, 0]
+            ])
     }
     InitData(e) {
         this.uPe = new Array(this.GridNum);
@@ -47,7 +49,14 @@ class SignalDeviceModel extends ModelBase_1.ModelBase {
     }
     Linking(t) {
         var e = this.cPe[this.cPe.length - 1];
-        !this.cPe.includes(t) && 0 !== this.NeighboringType(e, t) && this.dPe(t) ? (this.cPe.push(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinking, !0, e, this.uPe[e].Color === this.CurrentColor, t, this.uPe[t].Color === this.CurrentColor), this.uPe[t].Color === this.CurrentColor && this.CheckLinking(t)) : 1 < this.cPe.length && this.cPe.indexOf(t) === this.cPe.length - 2 ? (this.cPe.pop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinking, !1, e, this.uPe[e].Color === this.CurrentColor, t, this.uPe[t].Color === this.CurrentColor)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "Linking Fail", ["index", t])
+        !this.cPe.includes(t) && 0 !== this.NeighboringType(e, t) && this.dPe(t) ? (this.cPe.push(t),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinking, !0, e, this.uPe[
+                e].Color === this.CurrentColor, t, this.uPe[t].Color === this.CurrentColor), this.uPe[t]
+            .Color === this.CurrentColor && this.CheckLinking(t)) : 1 < this.cPe.length && this.cPe.indexOf(
+            t) === this.cPe.length - 2 ? (this.cPe.pop(), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.OnSignalDeviceLinking, !1, e, this.uPe[e].Color === this.CurrentColor, t, this
+            .uPe[t].Color === this.CurrentColor)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35,
+            "Linking Fail", ["index", t])
     }
     NeighboringType(t, e) {
         var i = t - e;
@@ -66,19 +75,24 @@ class SignalDeviceModel extends ModelBase_1.ModelBase {
         }
     }
     dPe(t) {
-        return this.uPe[t].Color === IAction_1.EPieceColorType.White && !this.uPe[t].IsFinished || this.uPe[t].Color === this.CurrentColor
+        return this.uPe[t].Color === IAction_1.EPieceColorType.White && !this.uPe[t].IsFinished || this.uPe[t]
+            .Color === this.CurrentColor
     }
     CheckLinking(t) {
         var e;
-        0 !== this.cPe.length && (e = this.cPe[this.cPe.length - 1], this.GetGridColor(e) !== this.CurrentColor || 1 === this.cPe.length ? this.CancelCurrentLinking() : this.MarkCurrentLinking())
+        0 !== this.cPe.length && (e = this.cPe[this.cPe.length - 1], this.GetGridColor(e) !== this
+            .CurrentColor || 1 === this.cPe.length ? this.CancelCurrentLinking() : this.MarkCurrentLinking()
+            )
     }
     MarkCurrentLinking() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinkingCheck, !0, Array.from(this.cPe));
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinkingCheck, !0, Array.from(this
+            .cPe));
         for (const t of this.cPe) this.uPe[t].IsFinished = !0;
         this.mPe(), this.CPe() && this.EDe()
     }
     CancelCurrentLinking() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinkingCheck, !1, Array.from(this.cPe)), this.mPe()
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinkingCheck, !1, Array.from(this
+            .cPe)), this.mPe()
     }
     CPe() {
         for (const t of this.uPe)
@@ -86,12 +100,15 @@ class SignalDeviceModel extends ModelBase_1.ModelBase {
         return !0
     }
     EDe() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceFinish), TimerSystem_1.TimerSystem.Delay(() => {
-            var t = Protocol_1.Aki.Protocol.wJn.create();
-            t.a5n = "0", t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SignalDevice, Net_1.Net.Call(29133, t, t => {
-                t.BEs === Protocol_1.Aki.Protocol.Q4n.KRs && (this.gPe(), SignalDeviceController_1.SignalDeviceController.CallFinishCallback())
-            })
-        }, 1.7 * TimeUtil_1.TimeUtil.InverseMillisecond)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceFinish), TimerSystem_1.TimerSystem
+            .Delay(() => {
+                var t = Protocol_1.Aki.Protocol.wJn.create();
+                t.a5n = "0", t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SignalDevice, Net_1.Net.Call(29133,
+                    t, t => {
+                        t.BEs === Protocol_1.Aki.Protocol.Q4n.KRs && (this.gPe(),
+                            SignalDeviceController_1.SignalDeviceController.CallFinishCallback())
+                    })
+            }, 1.7 * TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     gPe() {
         this.uPe.length = 0, this.mPe()

@@ -32,7 +32,9 @@ class SpecialEnergyBarLuPa extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
         t.push(this.InitBarItem()), await Promise.all(t)
     }
     async InitBarItem() {
-        this.Rdt = new SpecialEnergyBarLuPaSlot_1.SpecialEnergyBarLuPaSlot, this.Rdt.InitData(this.RoleData, this.Config), this.Rdt.ForceHideBottomLine = !0, await this.Rdt.InitByActorAsync(this.GetItem(0).GetOwner())
+        this.Rdt = new SpecialEnergyBarLuPaSlot_1.SpecialEnergyBarLuPaSlot, this.Rdt.InitData(this.RoleData,
+            this.Config), this.Rdt.ForceHideBottomLine = !0, await this.Rdt.InitByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
     OnStart() {
         this.InitTweenAnim(3), this.InitTweenAnim(4), this.InitTweenAnim(7), this.InitTweenAnim(8);
@@ -42,15 +44,20 @@ class SpecialEnergyBarLuPa extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     Oyu(t, i = !1) {
         if (t !== this.cer || i) {
             var s = this.cer;
-            if (this.cer = t, this.Rdt.SetTagCount(this.cer), this.p7c(2 <= this.cer), i) 2 <= this.cer ? (this.PlayTweenAnim(3), this.PlayTweenAnim(7)) : 1 === this.cer && this.PlayTweenAnim(3);
+            if (this.cer = t, this.Rdt.SetTagCount(this.cer), this.p7c(2 <= this.cer), i) 2 <= this.cer ? (this
+                .PlayTweenAnim(3), this.PlayTweenAnim(7)) : 1 === this.cer && this.PlayTweenAnim(3);
             else if (s > this.cer)
-                for (let t = this.cer; t < s; t++) 0 === t ? (this.StopTweenAnim(3), this.PlayTweenAnim(4)) : 1 === t && (this.StopTweenAnim(7), this.PlayTweenAnim(8));
+                for (let t = this.cer; t < s; t++) 0 === t ? (this.StopTweenAnim(3), this.PlayTweenAnim(4)) :
+                    1 === t && (this.StopTweenAnim(7), this.PlayTweenAnim(8));
             else
-                for (let t = s; t < this.cer; t++) 0 === t ? (this.StopTweenAnim(4), this.PlayTweenAnim(3)) : 1 === t && (this.StopTweenAnim(8), this.PlayTweenAnim(7))
+                for (let t = s; t < this.cer; t++) 0 === t ? (this.StopTweenAnim(4), this.PlayTweenAnim(3)) :
+                    1 === t && (this.StopTweenAnim(8), this.PlayTweenAnim(7))
         }
     }
     p7c(t) {
-        this.GetItem(1)?.SetUIActive(!t), this.GetItem(2)?.SetUIActive(t)
+        this.GetItem(1)
+            ?.SetUIActive(!t), this.GetItem(2)
+            ?.SetUIActive(t)
     }
     Tick(t) {
         super.Tick(t), this.Rdt?.Tick(t)

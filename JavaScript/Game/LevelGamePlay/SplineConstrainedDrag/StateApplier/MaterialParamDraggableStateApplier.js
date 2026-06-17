@@ -39,12 +39,19 @@ class MaterialParamDraggableStateApplier {
                     var i = t.Get(e);
                     i?.IsValid() && this.Gev.push(i)
                 }
-                0 === this.Gev.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 72, "[MaterialParamDraggableStateApplier] CollectStaticMeshComponents: 可拖拽Actor无StaticMeshComponent来材质表现", ["actor", e.GetName()])
+                0 === this.Gev.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 72,
+                    "[MaterialParamDraggableStateApplier] CollectStaticMeshComponents: 可拖拽Actor无StaticMeshComponent来材质表现",
+                    ["actor", e.GetName()])
             }
         }
     }
     Oev(e, t, i) {
-        for (const a of this.Gev) a?.IsValid() && (a.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName(SplineConstrainedCommonDefine_1.DRAGGABLE_STATE_PARAM_NAME_STATE1), e), a.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName(SplineConstrainedCommonDefine_1.DRAGGABLE_STATE_PARAM_NAME_STATE2), t), a.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName(SplineConstrainedCommonDefine_1.DRAGGABLE_STATE_PARAM_NAME_STATE3), i))
+        for (const a of this.Gev) a?.IsValid() && (a.SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil
+                .GetDynamicFName(SplineConstrainedCommonDefine_1.DRAGGABLE_STATE_PARAM_NAME_STATE1), e), a
+            .SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName(
+                SplineConstrainedCommonDefine_1.DRAGGABLE_STATE_PARAM_NAME_STATE2), t), a
+            .SetScalarParameterValueOnMaterials(FNameUtil_1.FNameUtil.GetDynamicFName(
+                SplineConstrainedCommonDefine_1.DRAGGABLE_STATE_PARAM_NAME_STATE3), i))
     }
 }
 exports.MaterialParamDraggableStateApplier = MaterialParamDraggableStateApplier;

@@ -13,11 +13,12 @@ class BabelTowerNewLevelTipsView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        BabelTowerController_1.BabelTowerController.SaveNewLevelData(e), this.UiViewSequence?.AddSequenceFinishEvent("Start", () => {
-            this.UiViewSequence?.PlaySequence("Close")
-        }), this.UiViewSequence?.AddSequenceFinishEvent("Close", () => {
-            this.CloseMe()
-        })
+        BabelTowerController_1.BabelTowerController.SaveNewLevelData(e), this.UiViewSequence
+            ?.AddSequenceFinishEvent("Start", () => {
+                this.UiViewSequence?.PlaySequence("Close")
+            }), this.UiViewSequence?.AddSequenceFinishEvent("Close", () => {
+                this.CloseMe()
+            })
     }
 }
 exports.BabelTowerNewLevelTipsView = BabelTowerNewLevelTipsView;

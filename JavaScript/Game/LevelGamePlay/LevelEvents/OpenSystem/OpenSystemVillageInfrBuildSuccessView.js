@@ -9,15 +9,16 @@ class OpenSystemVillageInfrBuildSuccessView extends OpenSystemBase_1.OpenSystemB
     async ExecuteOpenView(e, i) {
         e = e.VillageInfrBuildStage;
         let l = void 0;
-        return "Tree" === e.Type ? l = await VillageInfrController_1.VillageInfrController.OpenVillageInfrMainView({
-            BuildFinishParam: {
-                SelectType: 1,
-                SelectId: e.Id
-            }
-        }) : UiManager_1.UiManager.OpenView("VillageInfrBuildFinishTipView", {
-            SelectType: 2,
-            SelectId: e.Level
-        }), void 0 !== l
+        return "Tree" === e.Type ? l = await VillageInfrController_1.VillageInfrController
+            .OpenVillageInfrMainView({
+                BuildFinishParam: {
+                    SelectType: 1,
+                    SelectId: e.Id
+                }
+            }) : UiManager_1.UiManager.OpenView("VillageInfrBuildFinishTipView", {
+                SelectType: 2,
+                SelectId: e.Level
+            }), void 0 !== l
     }
     GetViewName(e) {
         return "Tree" === e.VillageInfrBuildStage.Type ? "VillageInfrMainView" : "VillageInfrBuildFinishTipView"

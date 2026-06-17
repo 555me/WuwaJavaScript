@@ -7,7 +7,8 @@ const fb_var_1 = require("../../../../Game/World/EntityFb/fb-var"),
     FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbCycleMoveToPoints {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.NEh = !1, this.VEh = void 0, this.Dfh = !1, this.Bfh = !1, this.jEh = !1, this.HEh = 0, this.WEh = !1, this.QEh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.NEh = !1, this.VEh = void 0, this.Dfh = !1,
+            this.Bfh = !1, this.jEh = !1, this.HEh = 0, this.WEh = !1, this.QEh = void 0
     }
     static Create(t) {
         if (t) return new FbCycleMoveToPoints(t)
@@ -35,7 +36,10 @@ class FbCycleMoveToPoints {
     }
     get MoveMotion() {
         var t, i;
-        return !this.WEh && (this.WEh = !0, t = this.FbDataInternal.moveMotionType(), i = UnionMoveToPointTypeHelper_1.UnionMoveToPointTypeHelper.GetUnionMoveToPointTypeObject(t)) && (this.QEh = UnionMoveToPointTypeHelper_1.UnionMoveToPointTypeHelper.ReadUnionMoveToPointType(t, this.FbDataInternal.moveMotion(i))), this.QEh
+        return !this.WEh && (this.WEh = !0, t = this.FbDataInternal.moveMotionType(), i =
+            UnionMoveToPointTypeHelper_1.UnionMoveToPointTypeHelper.GetUnionMoveToPointTypeObject(t)) && (this
+            .QEh = UnionMoveToPointTypeHelper_1.UnionMoveToPointTypeHelper.ReadUnionMoveToPointType(t, this
+                .FbDataInternal.moveMotion(i))), this.QEh
     }
 }
 exports.FbCycleMoveToPoints = FbCycleMoveToPoints;

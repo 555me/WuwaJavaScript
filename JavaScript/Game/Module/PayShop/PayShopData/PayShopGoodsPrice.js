@@ -14,7 +14,8 @@ class PayShopGoodsPrice {
         return Math.ceil((this.Count - this.PromotionCount) * PayShopDefine_1.DISCOUNT_PERCENT / this.Count)
     }
     GetDiscountNew() {
-        return Math.floor((this.Count - this.PromotionCount) * PayShopDefine_1.DISCOUNT_PERCENT / this.PromotionCount)
+        return Math.floor((this.Count - this.PromotionCount) * PayShopDefine_1.DISCOUNT_PERCENT / this
+            .PromotionCount)
     }
 }
 exports.PayShopGoodsPrice = PayShopGoodsPrice;

@@ -32,10 +32,15 @@ class PersonalRoleDisplayItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, i) {
-        this.InitAllItemState(), this.dFe = t, this.Lei = i, this.GetTexture(0).SetUIActive(-1 !== this.dFe), -1 !== this.dFe && (t = void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe), this.GetItem(12).SetUIActive(!t), i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe), this.SetTextureByPath(i.RoleHeadIconBig, this.GetTexture(0)), this.mFe())
+        this.InitAllItemState(), this.dFe = t, this.Lei = i, this.GetTexture(0)
+            .SetUIActive(-1 !== this.dFe), -1 !== this.dFe && (t = void 0 !== ModelManager_1.ModelManager
+                .RoleModel.GetRoleInstanceById(this.dFe), this.GetItem(12)
+                .SetUIActive(!t), i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe), this
+                .SetTextureByPath(i.RoleHeadIconBig, this.GetTexture(0)), this.mFe())
     }
     mFe() {
-        var t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe).QualityId,
+        var t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe)
+            .QualityId,
             t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleQualityInfo(t);
         this.SetSpriteByPath(t.Image, this.GetSprite(1), !1)
     }
@@ -50,7 +55,15 @@ class PersonalRoleDisplayItem extends GridProxyAbstract_1.GridProxyAbstract {
         e && t.ShowTextNew(e.Name)
     }
     InitAllItemState() {
-        this.GetText(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.GetText(4).SetUIActive(!1), this.GetTexture(5).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetText(8).SetUIActive(!1), this.GetItem(10).SetUIActive(!1), this.GetItem(11).SetUIActive(!1)
+        this.GetText(2)
+            .SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(!1), this.GetText(4)
+            .SetUIActive(!1), this.GetTexture(5)
+            .SetUIActive(!1), this.GetItem(7)
+            .SetUIActive(!1), this.GetText(8)
+            .SetUIActive(!1), this.GetItem(10)
+            .SetUIActive(!1), this.GetItem(11)
+            .SetUIActive(!1)
     }
     SetToggleState(t) {}
     SetClickCallback(t) {
@@ -63,7 +76,8 @@ class PersonalRoleDisplayItem extends GridProxyAbstract_1.GridProxyAbstract {
         return this.Lei
     }
     SetUseState(t) {
-        this.GetItem(10).SetUIActive(t)
+        this.GetItem(10)
+            .SetUIActive(t)
     }
     SetSelectState(t, e = 0) {}
 }

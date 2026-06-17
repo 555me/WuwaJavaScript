@@ -15,7 +15,9 @@ class PopupComponentFunctionButton extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ButtonItem = new ButtonItem_1.ButtonItem, await this.ButtonItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.ButtonItem = new ButtonItem_1.ButtonItem, await this.ButtonItem.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner())
     }
     SetButtonTextByTextId(t, ...e) {
         this.ButtonItem.SetLocalTextNew(t, ...e)
@@ -24,7 +26,8 @@ class PopupComponentFunctionButton extends UiPanelBase_1.UiPanelBase {
         this.ButtonItem.SetFunction(t)
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        var e = this.ButtonItem?.GetBtn()?.RootUIComp;
+        var e = this.ButtonItem?.GetBtn()
+            ?.RootUIComp;
         return e ? [e, e] : void 0
     }
 }

@@ -11,10 +11,12 @@ class BvbAiBattleWinData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBvbAiBattleWinData(t, a) {
-        return (a || new BvbAiBattleWinData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BvbAiBattleWinData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbAiBattleWinData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbAiBattleWinData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbAiBattleWinData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BvbAiBattleWinData {
         return t.endObject()
     }
     static createBvbAiBattleWinData(t, a) {
-        return BvbAiBattleWinData.startBvbAiBattleWinData(t), BvbAiBattleWinData.addType(t, a), BvbAiBattleWinData.endBvbAiBattleWinData(t)
+        return BvbAiBattleWinData.startBvbAiBattleWinData(t), BvbAiBattleWinData.addType(t, a), BvbAiBattleWinData
+            .endBvbAiBattleWinData(t)
     }
 }
 exports.BvbAiBattleWinData = BvbAiBattleWinData;

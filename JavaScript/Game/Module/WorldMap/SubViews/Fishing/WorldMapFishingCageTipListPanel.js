@@ -6,7 +6,8 @@ const WorldMapSecondaryTipListPanel_1 = require("../Common/TipList/WorldMapSecon
     WorldMapFishingCageTipListItem_1 = require("./WorldMapFishingCageTipListItem");
 class WorldMapFishingCageTipListPanel extends WorldMapSecondaryTipListPanel_1.WorldMapSecondaryTipListPanel {
     constructor() {
-        super(...arguments), this.CreateListItem = () => new WorldMapFishingCageTipListItem_1.WorldMapFishingCageTipListItem
+        super(...arguments), this.CreateListItem = () => new WorldMapFishingCageTipListItem_1
+            .WorldMapFishingCageTipListItem
     }
 }
 exports.WorldMapFishingCageTipListPanel = WorldMapFishingCageTipListPanel;

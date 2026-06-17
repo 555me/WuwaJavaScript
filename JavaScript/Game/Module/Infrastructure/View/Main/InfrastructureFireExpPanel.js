@@ -13,13 +13,16 @@ const UE = require("ue"),
     sequenceName = ["FirstDigit", "SecondDigit", "ThirdDigit", "FourthDigit", "FifthDigit"];
 class InfrastructureFireExpPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.hBf = [], this.Hea = void 0, this.B5m = void 0, this.rHf = void 0, this.fFo = () => {
-            this.B5m?.()
-        }, this.yct = e => {
-            sequenceName.includes(e) && this.rHf?.()
-        }, this.Tct = (e, i) => {
-            sequenceName.includes(e) && "On" === i && (i = sequenceName.indexOf(e), e = this.hBf[i], this.GetArtText(numEnum[i]).SetText(e.toString()))
-        }
+        super(...arguments), this.hBf = [], this.Hea = void 0, this.B5m = void 0, this.rHf = void 0, this.fFo =
+            () => {
+                this.B5m?.()
+            }, this.yct = e => {
+                sequenceName.includes(e) && this.rHf?.()
+            }, this.Tct = (e, i) => {
+                sequenceName.includes(e) && "On" === i && (i = sequenceName.indexOf(e), e = this.hBf[i], this
+                    .GetArtText(numEnum[i])
+                    .SetText(e.toString()))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -45,7 +48,10 @@ class InfrastructureFireExpPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(16)), this.Hea.BindSequenceCloseEvent(this.yct), this.GetItem(16).GetOwner().OnSequencePlayEvent.Bind(this.Tct), this.k5m(0, !0)
+        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(16)), this.Hea
+            .BindSequenceCloseEvent(this.yct), this.GetItem(16)
+            .GetOwner()
+            .OnSequencePlayEvent.Bind(this.Tct), this.k5m(0, !0)
     }
     UpdateExp() {
         return this.k5m()
@@ -71,7 +77,11 @@ class InfrastructureFireExpPanel extends UiPanelBase_1.UiPanelBase {
                 m = this.GetArtText(preNumEnum[r]),
                 o = this.GetArtText(nextNumEnum[r]),
                 l = this.hBf[r];
-            (h = h && 0 === l && r < numEnum.length - 1) ? E.SetChangeColor(!0, E.changeColor): E.SetChangeColor(!1, E.Color), i && E.SetText(l.toString()), (r < n.length && l !== n[r] || a) && (a = !0, m.SetText(((n[r] + 9) % 10).toString()), o.SetText(((n[r] + 1) % 10).toString()), i || this.Hea.PlayLevelSequenceByName(sequenceName[r])), r++
+            (h = h && 0 === l && r < numEnum.length - 1) ? E.SetChangeColor(!0, E.changeColor): E
+                .SetChangeColor(!1, E.Color), i && E.SetText(l.toString()), (r < n.length && l !== n[r] || a) &&
+                (a = !0, m.SetText(((n[r] + 9) % 10)
+                    .toString()), o.SetText(((n[r] + 1) % 10)
+                    .toString()), i || this.Hea.PlayLevelSequenceByName(sequenceName[r])), r++
         }
         return a
     }

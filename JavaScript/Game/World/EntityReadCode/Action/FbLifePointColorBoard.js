@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbColorPiece_1 = require("./FbColorPiece");
 class FbLifePointColorBoard {
     constructor(t) {
-        this.FbDataInternal = t, this.bSh = !1, this.TAe = void 0, this.TIh = !1, this.bIh = void 0, this.LIh = !1, this.AIh = void 0
+        this.FbDataInternal = t, this.bSh = !1, this.TAe = void 0, this.TIh = !1, this.bIh = void 0, this.LIh = !1,
+            this.AIh = void 0
     }
     static Create(t) {
         if (t) return new FbLifePointColorBoard(t)

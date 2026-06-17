@@ -11,10 +11,12 @@ class TalkSequenceTransition {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsTalkSequenceTransition(e, t) {
-        return (t || new TalkSequenceTransition).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new TalkSequenceTransition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsTalkSequenceTransition(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TalkSequenceTransition).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TalkSequenceTransition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     optionText(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class TalkSequenceTransition {
         return e.endObject()
     }
     static createTalkSequenceTransition(e, t, i, n) {
-        return TalkSequenceTransition.startTalkSequenceTransition(e), TalkSequenceTransition.addOptionText(e, t), TalkSequenceTransition.addOptionTextKey(e, i), TalkSequenceTransition.addNextSequenceIndex(e, n), TalkSequenceTransition.endTalkSequenceTransition(e)
+        return TalkSequenceTransition.startTalkSequenceTransition(e), TalkSequenceTransition.addOptionText(e, t),
+            TalkSequenceTransition.addOptionTextKey(e, i), TalkSequenceTransition.addNextSequenceIndex(e, n),
+            TalkSequenceTransition.endTalkSequenceTransition(e)
     }
 }
 exports.TalkSequenceTransition = TalkSequenceTransition;

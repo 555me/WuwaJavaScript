@@ -6,7 +6,10 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbCommonSplinePoint_1 = require("./FbCommonSplinePoint");
 class FbAirPassageSpline {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.IHh = !1, this.THh = void 0, this.bHh = !1, this.LHh = void 0, this.AHh = !1, this.xHh = void 0, this.RHh = !1, this.wHh = void 0, this.PHh = !1, this.UHh = 0, this.DHh = !1, this.BHh = 0, this.qHh = !1, this.kHh = 0, this.GHh = !1, this.OHh = 0, this.FHh = !1, this.NHh = 0, this.DHl = !1, this.BHl = 0, this.NEh = !1, this.VEh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.IHh = !1, this.THh = void 0, this.bHh = !1,
+            this.LHh = void 0, this.AHh = !1, this.xHh = void 0, this.RHh = !1, this.wHh = void 0, this.PHh = !1,
+            this.UHh = 0, this.DHh = !1, this.BHh = 0, this.qHh = !1, this.kHh = 0, this.GHh = !1, this.OHh = 0,
+            this.FHh = !1, this.NHh = 0, this.DHl = !1, this.BHl = 0, this.NEh = !1, this.VEh = void 0
     }
     static Create(t) {
         if (t) return new FbAirPassageSpline(t)

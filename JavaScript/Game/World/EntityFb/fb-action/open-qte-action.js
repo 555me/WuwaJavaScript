@@ -12,10 +12,12 @@ class OpenQteAction {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsOpenQteAction(t, e) {
-        return (e || new OpenQteAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new OpenQteAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOpenQteAction(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new OpenQteAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new OpenQteAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     configType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class OpenQteAction {
         return t.endObject()
     }
     static createOpenQteAction(t, e, n) {
-        return OpenQteAction.startOpenQteAction(t), OpenQteAction.addConfigType(t, e), OpenQteAction.addConfig(t, n), OpenQteAction.endOpenQteAction(t)
+        return OpenQteAction.startOpenQteAction(t), OpenQteAction.addConfigType(t, e), OpenQteAction.addConfig(t,
+            n), OpenQteAction.endOpenQteAction(t)
     }
 }
 exports.OpenQteAction = OpenQteAction;

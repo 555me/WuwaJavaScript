@@ -12,10 +12,12 @@ class RewardComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsRewardComponent(t, e) {
-        return (e || new RewardComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RewardComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRewardComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RewardComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RewardComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -35,7 +37,8 @@ class RewardComponent {
     }
     refreshConfig(t) {
         var e = this.bb.__offset(this.bb_pos, 12);
-        return e ? (t || new reward_refresh_config_js_1.RewardRefreshConfig).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new reward_refresh_config_js_1.RewardRefreshConfig)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startRewardComponent(t) {
         t.startObject(5)

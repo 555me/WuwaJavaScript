@@ -13,10 +13,13 @@ class TemplateEntitySpawnerComponent {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsTemplateEntitySpawnerComponent(t, n) {
-        return (n || new TemplateEntitySpawnerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new TemplateEntitySpawnerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTemplateEntitySpawnerComponent(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new TemplateEntitySpawnerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n ||
+                new TemplateEntitySpawnerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -24,11 +27,13 @@ class TemplateEntitySpawnerComponent {
     }
     spawnConditions(t) {
         var n = this.bb.__offset(this.bb_pos, 6);
-        return n ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + n), this.bb) : void 0
+        return n ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + n), this.bb) : void 0
     }
     clearConditions(t) {
         var n = this.bb.__offset(this.bb_pos, 8);
-        return n ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + n), this.bb) : void 0
+        return n ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + n), this.bb) : void 0
     }
     spawnConfigType() {
         var t = this.bb.__offset(this.bb_pos, 10);

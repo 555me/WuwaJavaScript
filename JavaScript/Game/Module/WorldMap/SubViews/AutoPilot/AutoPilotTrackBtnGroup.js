@@ -6,7 +6,8 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class AutoPilotTrackBtnGroup extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.BtnGoQuickCallback = void 0, this.BtnCancelCallback = void 0, this.d01 = () => {
+        super(...arguments), this.BtnGoQuickCallback = void 0, this.BtnCancelCallback = void 0, this.d01 =
+    () => {
             this.BtnCancelCallback?.()
         }, this.i9m = () => {
             this.BtnGoQuickCallback?.()
@@ -22,7 +23,8 @@ class AutoPilotTrackBtnGroup extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetBtnGoQuickEnable(t) {
-        this.GetButton(1)?.SetSelfInteractive(t)
+        this.GetButton(1)
+            ?.SetSelfInteractive(t)
     }
 }
 exports.AutoPilotTrackBtnGroup = AutoPilotTrackBtnGroup;

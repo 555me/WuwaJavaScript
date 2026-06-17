@@ -15,14 +15,17 @@ const UE = require("ue"),
     DailyAdventureTaskItem_1 = require("./DailyAdventureTaskItem");
 class ActivitySubViewDailyAdventure extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.DailyAdventureData = void 0, this.TaskLayout = void 0, this.RewardItemList = [], this.JNe = void 0, this.zNe = void 0, this.ZNe = void 0, this.eOe = 0, this.tOe = () => {
-            return new DailyAdventureTaskItem_1.DailyAdventureTaskItem
-        }, this.wNe = e => {
-            e === this.ActivityBaseData.Id && (this.iOe(), this.jqe())
-        }, this.Dwa = () => {
-            var e;
-            this.DailyAdventureData.CheckIfInShowTime() && (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(184), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
-        }
+        super(...arguments), this.DailyAdventureData = void 0, this.TaskLayout = void 0, this
+            .RewardItemList = [], this.JNe = void 0, this.zNe = void 0, this.ZNe = void 0, this.eOe = 0, this
+            .tOe = () => {
+                return new DailyAdventureTaskItem_1.DailyAdventureTaskItem
+            }, this.wNe = e => {
+                e === this.ActivityBaseData.Id && (this.iOe(), this.jqe())
+            }, this.Dwa = () => {
+                var e;
+                this.DailyAdventureData.CheckIfInShowTime() && (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(
+                    184), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,7 +52,8 @@ class ActivitySubViewDailyAdventure extends ActivitySubViewBase_1.ActivitySubVie
     async OnBeforeStartAsync() {
         this.TaskLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.tOe);
         var e = [];
-        for (const t of [9, 10, 11, 12, 13]) e.push(this.rOe(this.GetItem(t).GetOwner()));
+        for (const t of [9, 10, 11, 12, 13]) e.push(this.rOe(this.GetItem(t)
+            .GetOwner()));
         await Promise.all(e)
     }
     async rOe(e) {
@@ -57,24 +61,30 @@ class ActivitySubViewDailyAdventure extends ActivitySubViewBase_1.ActivitySubVie
         await t.CreateThenShowByActorAsync(e), this.RewardItemList.push(t)
     }
     OnStart() {
-        this.JNe = this.GetItem(5), this.zNe = this.GetText(6), this.ZNe = this.GetUiNiagara(14), this.ZNe.SetUIActive(!1), this.nOe()
+        this.JNe = this.GetItem(5), this.zNe = this.GetText(6), this.ZNe = this.GetUiNiagara(14), this.ZNe
+            .SetUIActive(!1), this.nOe()
     }
     OnBeforeDestroy() {
         this.ZNe.DeactivateSystem(), this.ZNe.SetUIActive(!1)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityCrossDayRefresh, this.Dwa)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityCrossDayRefresh, this.Dwa)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityCrossDayRefresh, this.Dwa)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityCrossDayRefresh, this.Dwa)
     }
     OnRefreshView() {
         this.FNe(), this.iOe(), this.jqe(), this.DailyAdventureData.ReadDailyTips()
     }
     nOe() {
-        this.GetText(4).SetText(this.DailyAdventureData.GetTitle());
-        var e = ConfigManager_1.ConfigManager.ActivityDailyAdventureConfig.GetActivityDailyAdventureConfig(this.DailyAdventureData.Id);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.AreaTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.AreaDescription);
+        this.GetText(4)
+            .SetText(this.DailyAdventureData.GetTitle());
+        var e = ConfigManager_1.ConfigManager.ActivityDailyAdventureConfig.GetActivityDailyAdventureConfig(this
+            .DailyAdventureData.Id);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.AreaTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(1), e.AreaDescription);
         const t = this.GetTexture(2);
         t.SetUIActive(!1), this.SetTextureByPath(e.AreaPic, t, void 0, () => {
             t.SetUIActive(!0)
@@ -85,9 +95,13 @@ class ActivitySubViewDailyAdventure extends ActivitySubViewBase_1.ActivitySubVie
         this.TaskLayout.RefreshByData(e)
     }
     jqe() {
-        this.GetText(7).SetText(this.DailyAdventureData.ProgressPoint.toString()), this.DailyAdventureData.ProgressPoint > this.eOe && (this.ZNe.SetUIActive(!0), this.ZNe.ActivateSystem(!0)), this.eOe = this.DailyAdventureData.ProgressPoint;
+        this.GetText(7)
+            .SetText(this.DailyAdventureData.ProgressPoint.toString()), this.DailyAdventureData.ProgressPoint >
+            this.eOe && (this.ZNe.SetUIActive(!0), this.ZNe.ActivateSystem(!0)), this.eOe = this
+            .DailyAdventureData.ProgressPoint;
         var t = this.DailyAdventureData.GetAllPointReward();
-        for (let e = 0; e < t.length && !(e >= this.RewardItemList.length); e++) this.RewardItemList[e].Refresh(t[e])
+        for (let e = 0; e < t.length && !(e >= this.RewardItemList.length); e++) this.RewardItemList[e].Refresh(
+            t[e])
     }
     OnTimer(e) {
         this.FNe()

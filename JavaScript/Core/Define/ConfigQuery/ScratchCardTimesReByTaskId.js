@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configScratchCardTimesReByTask
     CONFIG_STAT_PREFIX = "configScratchCardTimesReByTaskId.GetConfig(";
 exports.configScratchCardTimesReByTaskId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,18 @@ exports.configScratchCardTimesReByTaskId = {
             if (n) {
                 var i = KEY_PREFIX + `#${o})`;
                 const a = ConfigCommon_1.ConfigCommon.GetConfig(i);
-                if (a) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if (a) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), a
             }
-            if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["TaskId", o])) {
+            if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["TaskId", o])) {
                 i = void 0;
                 if ([e, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["TaskId", o]), e) {
-                    const a = ScratchCardTimesRe_1.ScratchCardTimesRe.getRootAsScratchCardTimesRe(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
-                    return n && (e = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                    const a = ScratchCardTimesRe_1.ScratchCardTimesRe.getRootAsScratchCardTimesRe(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+                    return n && (e = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, a)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

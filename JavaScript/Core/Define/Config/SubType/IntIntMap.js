@@ -9,26 +9,31 @@ class IntIntMap {
         this.J7 = null, this.z7 = 0
     }
     get MapIntInt() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.mapintintLength(), this.mapintintKey, this.mapintintValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.mapintintLength(), this.mapintintKey, this.mapintintValue,
+            this)
     }
     mapintintKey(t) {
-        return this.mapintint(t)?.key()
+        return this.mapintint(t)
+            ?.key()
     }
     mapintintValue(t) {
-        return this.mapintint(t)?.value()
+        return this.mapintint(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsIntIntMap(t, i) {
-        return (i || new IntIntMap).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new IntIntMap)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     GetMapintintAt(t, i) {
         return this.mapintint(t)
     }
     mapintint(t, i) {
         var n = this.J7.__offset(this.z7, 4);
-        return n ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + n) + 4 * t), this.J7) : null
+        return n ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + n) + 4 * t), this.J7) : null
     }
     mapintintLength() {
         var t = this.J7.__offset(this.z7, 4);

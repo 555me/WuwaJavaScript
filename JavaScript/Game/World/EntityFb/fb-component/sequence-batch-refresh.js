@@ -11,10 +11,12 @@ class SequenceBatchRefresh {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSequenceBatchRefresh(t, e) {
-        return (e || new SequenceBatchRefresh).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SequenceBatchRefresh)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSequenceBatchRefresh(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SequenceBatchRefresh).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SequenceBatchRefresh)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class SequenceBatchRefresh {
     }
     entityBatchesTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     entityBatches(t, e) {
         var s = this.bb.__offset(this.bb_pos, 8);
@@ -79,7 +83,10 @@ class SequenceBatchRefresh {
         return t.endObject()
     }
     static createSequenceBatchRefresh(t, e, s, h, r) {
-        return SequenceBatchRefresh.startSequenceBatchRefresh(t), SequenceBatchRefresh.addType(t, e), SequenceBatchRefresh.addEntityBatchesType(t, s), SequenceBatchRefresh.addEntityBatches(t, h), SequenceBatchRefresh.addIsRestartAfterAllBatchesFinished(t, r), SequenceBatchRefresh.endSequenceBatchRefresh(t)
+        return SequenceBatchRefresh.startSequenceBatchRefresh(t), SequenceBatchRefresh.addType(t, e),
+            SequenceBatchRefresh.addEntityBatchesType(t, s), SequenceBatchRefresh.addEntityBatches(t, h),
+            SequenceBatchRefresh.addIsRestartAfterAllBatchesFinished(t, r), SequenceBatchRefresh
+            .endSequenceBatchRefresh(t)
     }
 }
 exports.SequenceBatchRefresh = SequenceBatchRefresh;

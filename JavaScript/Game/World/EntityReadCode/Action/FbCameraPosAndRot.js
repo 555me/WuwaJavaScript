@@ -11,10 +11,12 @@ class FbCameraPosAndRot {
         if (t) return new FbCameraPosAndRot(t)
     }
     get CameraOffset() {
-        return this._fh || (this._fh = !0, this.cfh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.cameraOffset())), this.cfh
+        return this._fh || (this._fh = !0, this.cfh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .cameraOffset())), this.cfh
     }
     get CameraRotate() {
-        return this.ufh || (this.ufh = !0, this.dfh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.cameraRotate())), this.dfh
+        return this.ufh || (this.ufh = !0, this.dfh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .cameraRotate())), this.dfh
     }
 }
 exports.FbCameraPosAndRot = FbCameraPosAndRot;

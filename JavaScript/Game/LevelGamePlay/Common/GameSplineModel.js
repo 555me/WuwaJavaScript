@@ -20,29 +20,38 @@ class ActorId {
 }
 class GameSplineModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Jye = new Map, this.j3 = void 0, this.CurWindPipelineResistance = 0, this.CurWindPipelineSpeedLimit = 0, this.zye = () => {
-            for (var [e, t] of this.Jye) {
-                for (const r of t[2]) switch (r.Type) {
-                    case 0:
-                        ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r.Id) || t[2].delete(r);
-                        break;
-                    case 1:
-                        EntitySystem_1.EntitySystem.Get(r.Id) || t[2].delete(r);
-                        break;
-                    case 2:
-                        ModelManager_1.ModelManager.TowerDefenseEventModel.GetEntity(r.Id) || t[2].delete(r);
-                        break;
-                    case 3:
-                        TowerDefenseEventController_1.TowerDefenseEventController.IsInPreview() || t[2].delete(r)
-                }
-                t[2].size || (ActorSystem_1.ActorSystem.Put("GameSplineModel.CheckAndReleaseActor", t[0]), this.Jye.delete(e))
-            }!this.Jye.size && this.j3 && (TimerSystem_1.TimerSystem.Remove(this.j3), this.j3 = void 0)
-        }
+        super(...arguments), this.Jye = new Map, this.j3 = void 0, this.CurWindPipelineResistance = 0, this
+            .CurWindPipelineSpeedLimit = 0, this.zye = () => {
+                for (var [e, t] of this.Jye) {
+                    for (const r of t[2]) switch (r.Type) {
+                        case 0:
+                            ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r.Id) || t[2]
+                                .delete(r);
+                            break;
+                        case 1:
+                            EntitySystem_1.EntitySystem.Get(r.Id) || t[2].delete(r);
+                            break;
+                        case 2:
+                            ModelManager_1.ModelManager.TowerDefenseEventModel.GetEntity(r.Id) || t[2]
+                                .delete(r);
+                            break;
+                        case 3:
+                            TowerDefenseEventController_1.TowerDefenseEventController.IsInPreview() || t[2]
+                                .delete(r)
+                    }
+                    t[2].size || (ActorSystem_1.ActorSystem.Put("GameSplineModel.CheckAndReleaseActor", t[0]),
+                        this.Jye.delete(e))
+                }!this.Jye.size && this.j3 && (TimerSystem_1.TimerSystem.Remove(this.j3), this.j3 = void 0)
+            }
     }
     LoadAndGetSplineComponent(e, t, r = 0) {
         let s = this.Jye.get(e);
         var o;
-        return s || (o = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), new UE.TransformDouble), Info_1.Info.IsPlayInEditor && o.SetActorLabel("TsGameSplineActor_" + e), s = [o, GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(e, o), new Set], this.Jye.set(e, s), this.j3) || (this.j3 = TimerSystem_1.TimerSystem.Forever(this.zye, TIMER_PERIOD)), s[2].add(new ActorId(t, r)), s[1]
+        return s || (o = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), new UE
+                    .TransformDouble), Info_1.Info.IsPlayInEditor && o.SetActorLabel("TsGameSplineActor_" + e),
+                s = [o, GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(e, o), new Set], this.Jye
+                .set(e, s), this.j3) || (this.j3 = TimerSystem_1.TimerSystem.Forever(this.zye, TIMER_PERIOD)),
+            s[2].add(new ActorId(t, r)), s[1]
     }
     GetSplineActorBySplineId(e) {
         e = this.Jye.get(e);

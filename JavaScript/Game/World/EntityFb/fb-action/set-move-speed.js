@@ -11,10 +11,12 @@ class SetMoveSpeed {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSetMoveSpeed(e, t) {
-        return (t || new SetMoveSpeed).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SetMoveSpeed)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSetMoveSpeed(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetMoveSpeed).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetMoveSpeed)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     speed() {
         var e = this.bb.__offset(this.bb_pos, 4);

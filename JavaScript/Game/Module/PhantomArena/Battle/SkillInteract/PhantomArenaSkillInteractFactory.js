@@ -13,7 +13,8 @@ class PhantomArenaSkillInteractFactory {
     static HasSkillInteract(t) {
         return this.F31.has(t)
     }
-}(exports.PhantomArenaSkillInteractFactory = PhantomArenaSkillInteractFactory).F31 = new Map([
+}(exports.PhantomArenaSkillInteractFactory = PhantomArenaSkillInteractFactory)
+.F31 = new Map([
     [2, PhantomArenaSelectSkillInteract_1.PhantomArenaSelectSkillInteract],
     [7, PhantomArenaChooseCardSkillInteract_1.PhantomArenaChooseCardSkillInteract],
     [21, PhantomArenaSelectSkillInteract_1.PhantomArenaSelectSkillInteract],

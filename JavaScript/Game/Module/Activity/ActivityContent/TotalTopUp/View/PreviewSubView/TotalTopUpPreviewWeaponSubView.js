@@ -13,7 +13,9 @@ class TotalTopUpPreviewWeaponSubView extends TotalTopUpPreviewSubViewBase_1.Tota
             var e = [];
             for (const o of this.fkg) {
                 var a = new WeaponTrialData_1.WeaponTrialData;
-                a.SetTrialId(o), e.push(a), TotalTopUpDefine_1.TotalTopUpUtil.Debug("预览武器试用ID", ["TrialId", o])
+                a.SetTrialId(o), e.push(a), TotalTopUpDefine_1.TotalTopUpUtil.Debug("预览武器试用ID", ["TrialId",
+                    o
+                ])
             }
             var i = {
                 WeaponDataList: e,
@@ -30,7 +32,9 @@ class TotalTopUpPreviewWeaponSubView extends TotalTopUpPreviewSubViewBase_1.Tota
         ]
     }
     ShowPreview(e) {
-        e && e.RewardData?.TotalTopUpWeaponPackageData && (this.fkg = [...e.RewardData.TotalTopUpWeaponPackageData.WeaponTrialIdList])
+        e && e.RewardData?.TotalTopUpWeaponPackageData && (this.fkg = [...e.RewardData
+            .TotalTopUpWeaponPackageData.WeaponTrialIdList
+        ])
     }
 }
 exports.TotalTopUpPreviewWeaponSubView = TotalTopUpPreviewWeaponSubView;

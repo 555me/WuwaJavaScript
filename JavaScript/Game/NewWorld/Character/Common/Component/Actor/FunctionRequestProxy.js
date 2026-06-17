@@ -17,7 +17,8 @@ class FunctionRequestProxy {
         this.RequestLastTime = 0, this.PreFunctionRequestCache = void 0
     }
     DecideCall(t) {
-        return !(this.RequestLastTime === Time_1.Time.Frame && this.PreFunctionRequestCache?.CompareRequest(t) || (this.PreFunctionRequestCache = t, this.RequestLastTime = Time_1.Time.Frame, 0))
+        return !(this.RequestLastTime === Time_1.Time.Frame && this.PreFunctionRequestCache?.CompareRequest(t) || (
+            this.PreFunctionRequestCache = t, this.RequestLastTime = Time_1.Time.Frame, 0))
     }
 }
 exports.FunctionRequestProxy = FunctionRequestProxy;

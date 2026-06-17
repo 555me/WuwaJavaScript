@@ -12,10 +12,12 @@ class ConveyorBeltComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsConveyorBeltComponent(t, e) {
-        return (e || new ConveyorBeltComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ConveyorBeltComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsConveyorBeltComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ConveyorBeltComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ConveyorBeltComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ConveyorBeltComponent {
     }
     stateGroups(t, e) {
         var o = this.bb.__offset(this.bb_pos, 6);
-        return o ? (e || new conveyor_belt_state_js_1.ConveyorBeltState).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (e || new conveyor_belt_state_js_1.ConveyorBeltState)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     stateGroupsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class ConveyorBeltComponent {
         return t.endObject()
     }
     static createConveyorBeltComponent(t, e, o) {
-        return ConveyorBeltComponent.startConveyorBeltComponent(t), ConveyorBeltComponent.addDisabled(t, e), ConveyorBeltComponent.addStateGroups(t, o), ConveyorBeltComponent.endConveyorBeltComponent(t)
+        return ConveyorBeltComponent.startConveyorBeltComponent(t), ConveyorBeltComponent.addDisabled(t, e),
+            ConveyorBeltComponent.addStateGroups(t, o), ConveyorBeltComponent.endConveyorBeltComponent(t)
     }
 }
 exports.ConveyorBeltComponent = ConveyorBeltComponent;

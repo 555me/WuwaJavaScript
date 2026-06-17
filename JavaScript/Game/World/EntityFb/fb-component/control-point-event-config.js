@@ -12,10 +12,12 @@ class ControlPointEventConfig {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsControlPointEventConfig(t, n) {
-        return (n || new ControlPointEventConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new ControlPointEventConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsControlPointEventConfig(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new ControlPointEventConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new ControlPointEventConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     index() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ControlPointEventConfig {
     }
     leftInEventActions(t, n) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (n || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (n || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     leftInEventActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -31,7 +34,8 @@ class ControlPointEventConfig {
     }
     leftOutEventActions(t, n) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (n || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (n || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     leftOutEventActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -39,7 +43,8 @@ class ControlPointEventConfig {
     }
     rightInEventActions(t, n) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (n || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (n || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     rightInEventActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -47,7 +52,8 @@ class ControlPointEventConfig {
     }
     rightOutEventActions(t, n) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (n || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (n || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     rightOutEventActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -107,7 +113,10 @@ class ControlPointEventConfig {
         return t.endObject()
     }
     static createControlPointEventConfig(t, n, i, o, e, s) {
-        return ControlPointEventConfig.startControlPointEventConfig(t), ControlPointEventConfig.addIndex(t, n), ControlPointEventConfig.addLeftInEventActions(t, i), ControlPointEventConfig.addLeftOutEventActions(t, o), ControlPointEventConfig.addRightInEventActions(t, e), ControlPointEventConfig.addRightOutEventActions(t, s), ControlPointEventConfig.endControlPointEventConfig(t)
+        return ControlPointEventConfig.startControlPointEventConfig(t), ControlPointEventConfig.addIndex(t, n),
+            ControlPointEventConfig.addLeftInEventActions(t, i), ControlPointEventConfig.addLeftOutEventActions(t,
+                o), ControlPointEventConfig.addRightInEventActions(t, e), ControlPointEventConfig
+            .addRightOutEventActions(t, s), ControlPointEventConfig.endControlPointEventConfig(t)
     }
 }
 exports.ControlPointEventConfig = ControlPointEventConfig;

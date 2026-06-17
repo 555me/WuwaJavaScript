@@ -11,10 +11,12 @@ class ShowTalkFrameEventPosition {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsShowTalkFrameEventPosition(t, e) {
-        return (e || new ShowTalkFrameEventPosition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ShowTalkFrameEventPosition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsShowTalkFrameEventPosition(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ShowTalkFrameEventPosition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ShowTalkFrameEventPosition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     talkItemId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class ShowTalkFrameEventPosition {
         return t.endObject()
     }
     static createShowTalkFrameEventPosition(t, e, i) {
-        return ShowTalkFrameEventPosition.startShowTalkFrameEventPosition(t), ShowTalkFrameEventPosition.addTalkItemId(t, e), ShowTalkFrameEventPosition.addOffset(t, i), ShowTalkFrameEventPosition.endShowTalkFrameEventPosition(t)
+        return ShowTalkFrameEventPosition.startShowTalkFrameEventPosition(t), ShowTalkFrameEventPosition
+            .addTalkItemId(t, e), ShowTalkFrameEventPosition.addOffset(t, i), ShowTalkFrameEventPosition
+            .endShowTalkFrameEventPosition(t)
     }
 }
 exports.ShowTalkFrameEventPosition = ShowTalkFrameEventPosition;

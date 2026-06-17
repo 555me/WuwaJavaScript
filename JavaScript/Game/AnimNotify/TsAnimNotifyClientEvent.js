@@ -14,7 +14,9 @@ class TsAnimNotifyClientEvent extends TsAnimNotifyBase_1.default {
         super.Constructor()
     }
     K2_Notify(e, t) {
-        return this.GameplayTag ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CheckClientEvent, this.GameplayTag), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 72, "客户端全局自定义事件Tag为空"), !1)
+        return this.GameplayTag ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CheckClientEvent,
+            this.GameplayTag), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 72,
+            "客户端全局自定义事件Tag为空"), !1)
     }
     GetNotifyName() {
         return "客户端全局自定义事件"

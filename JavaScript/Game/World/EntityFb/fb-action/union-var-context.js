@@ -40,7 +40,10 @@ function unionListToUnionVarContext(t, e, n) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.EntityTemplateContext = 1] = "EntityTemplateContext", t[t.EntityVarContext = 2] = "EntityVarContext", t[t.LevelPlayVarContext = 3] = "LevelPlayVarContext", t[t.QuestVarContext = 4] = "QuestVarContext"
-}(UnionVarContext = exports.UnionVarContext || (exports.UnionVarContext = {})), exports.unionToUnionVarContext = unionToUnionVarContext, exports.unionListToUnionVarContext = unionListToUnionVarContext;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.EntityTemplateContext = 1] = "EntityTemplateContext", t[t.EntityVarContext = 2] =
+        "EntityVarContext", t[t.LevelPlayVarContext = 3] = "LevelPlayVarContext", t[t.QuestVarContext = 4] =
+        "QuestVarContext"
+}(UnionVarContext = exports.UnionVarContext || (exports.UnionVarContext = {})), exports.unionToUnionVarContext =
+    unionToUnionVarContext, exports.unionListToUnionVarContext = unionListToUnionVarContext;
 //# sourceMappingURL=union-var-context.js.map

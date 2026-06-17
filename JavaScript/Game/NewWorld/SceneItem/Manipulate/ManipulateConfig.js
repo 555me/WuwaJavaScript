@@ -11,14 +11,33 @@ const Log_1 = require("../../../../Core/Common/Log"),
     SECOND_TO_MICROSECOND = 1e3;
 class ManipulateConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this._nr = void 0, this.unr = -0, this.cnr = -0, this.mnr = void 0, this.gnr = [], this.fnr = [], this.pnr = -0, this.vnr = -0, this.Mnr = "", this.Enr = "", this.Snr = "", this.Qsl = "", this.Inr = -0, this.Tnr = -0, this.Lnr = -0
+        super(...arguments), this._nr = void 0, this.unr = -0, this.cnr = -0, this.mnr = void 0, this.gnr = [],
+            this.fnr = [], this.pnr = -0, this.vnr = -0, this.Mnr = "", this.Enr = "", this.Snr = "", this.Qsl =
+            "", this.Inr = -0, this.Tnr = -0, this.Lnr = -0
     }
     OnInit() {
-        return this._nr = new Array("Manipulate_Precast_Line_L", "Manipulate_Precast_Line_R", "Manipulate_Precast_Line_F", "Manipulate_Precast_Line_B"), this.unr = CommonParamById_1.configCommonParamById.GetIntConfig("ManipulatableItemDisconnectDistance"), this.cnr = CommonParamById_1.configCommonParamById.GetIntConfig("ManipulatableItemSearchRange"), this.mnr = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulatableItemPushFXAsset"), this.gnr = new Array, CommonParamById_1.configCommonParamById.GetIntArrayConfig("ManipulatebleItemSearchAngle").forEach(t => {
-            this.gnr.push(t)
-        }), this.fnr = new Array, CommonParamById_1.configCommonParamById.GetIntArrayConfig("ManipulatebleItemSearchAngleWeight").forEach(t => {
-            this.fnr.push(t)
-        }), this.pnr = CommonParamById_1.configCommonParamById.GetFloatConfig("ManipulatePrecastTime") * SECOND_TO_MICROSECOND, this.vnr = CommonParamById_1.configCommonParamById.GetIntConfig("ManipulateDontUseLineDistance"), this.Mnr = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulateItemLine_Common"), this.Enr = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulatableItemLineNiagaraSystemAssetPath"), this.Snr = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulatableItemHandFXAssetPath"), this.Qsl = CommonParamById_1.configCommonParamById.GetStringConfig("MatControllerDAPath"), this.Inr = CommonParamById_1.configCommonParamById.GetFloatConfig("ManipulatableItemMass"), this.Tnr = CommonParamById_1.configCommonParamById.GetFloatConfig("ManipulatableItemLinearDamping"), this.Lnr = CommonParamById_1.configCommonParamById.GetFloatConfig("ManipulatableItemAngularDamping"), !0
+        return this._nr = new Array("Manipulate_Precast_Line_L", "Manipulate_Precast_Line_R",
+                "Manipulate_Precast_Line_F", "Manipulate_Precast_Line_B"), this.unr = CommonParamById_1
+            .configCommonParamById.GetIntConfig("ManipulatableItemDisconnectDistance"), this.cnr =
+            CommonParamById_1.configCommonParamById.GetIntConfig("ManipulatableItemSearchRange"), this.mnr =
+            CommonParamById_1.configCommonParamById.GetStringConfig("ManipulatableItemPushFXAsset"), this.gnr =
+            new Array, CommonParamById_1.configCommonParamById.GetIntArrayConfig("ManipulatebleItemSearchAngle")
+            .forEach(t => {
+                this.gnr.push(t)
+            }), this.fnr = new Array, CommonParamById_1.configCommonParamById.GetIntArrayConfig(
+                "ManipulatebleItemSearchAngleWeight")
+            .forEach(t => {
+                this.fnr.push(t)
+            }), this.pnr = CommonParamById_1.configCommonParamById.GetFloatConfig("ManipulatePrecastTime") *
+            SECOND_TO_MICROSECOND, this.vnr = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "ManipulateDontUseLineDistance"), this.Mnr = CommonParamById_1.configCommonParamById
+            .GetStringConfig("ManipulateItemLine_Common"), this.Enr = CommonParamById_1.configCommonParamById
+            .GetStringConfig("ManipulatableItemLineNiagaraSystemAssetPath"), this.Snr = CommonParamById_1
+            .configCommonParamById.GetStringConfig("ManipulatableItemHandFXAssetPath"), this.Qsl =
+            CommonParamById_1.configCommonParamById.GetStringConfig("MatControllerDAPath"), this.Inr =
+            CommonParamById_1.configCommonParamById.GetFloatConfig("ManipulatableItemMass"), this.Tnr =
+            CommonParamById_1.configCommonParamById.GetFloatConfig("ManipulatableItemLinearDamping"), this.Lnr =
+            CommonParamById_1.configCommonParamById.GetFloatConfig("ManipulatableItemAngularDamping"), !0
     }
     get ManipulatePrecastLines() {
         return this._nr
@@ -78,7 +97,11 @@ class ManipulateConfig extends ConfigBase_1.ConfigBase {
     Dnr(t, e, a) {
         var i = t.Num(),
             e = (i - 1) / e;
-        return a <= 0 ? t.Get(0).Location : 1 <= a ? t.Get(i - 1).Location : (i = a * e, a = Math.floor(i), e = t.Get(a), t = t.Get(a + 1), 2 !== e.PointType ? (i = i - a, 0 === e.PointType ? MathUtils_1.MathUtils.LerpVectorOld(e.Location, t.Location, i) : this.Rnr(e.Location, e.LeaveTangent, t.Location, t.ArriveTangent, i)) : e.Location)
+        return a <= 0 ? t.Get(0)
+            .Location : 1 <= a ? t.Get(i - 1)
+            .Location : (i = a * e, a = Math.floor(i), e = t.Get(a), t = t.Get(a + 1), 2 !== e.PointType ? (i =
+                i - a, 0 === e.PointType ? MathUtils_1.MathUtils.LerpVectorOld(e.Location, t.Location, i) :
+                this.Rnr(e.Location, e.LeaveTangent, t.Location, t.ArriveTangent, i)) : e.Location)
     }
     OnClear() {
         return this._nr = void 0, !(this.mnr = void 0)
@@ -90,11 +113,17 @@ class ManipulateConfig extends ConfigBase_1.ConfigBase {
             r = s - 2 * n + r,
             m = s - n,
             s = -2 * s + 3 * n,
-            n = Vector_1.Vector.Create(t).MultiplyEqual(o),
-            t = Vector_1.Vector.Create(e).MultiplyEqual(r),
-            o = Vector_1.Vector.Create(i).MultiplyEqual(m),
-            e = Vector_1.Vector.Create(a).MultiplyEqual(s);
-        return n.AdditionEqual(t).AdditionEqual(o).AdditionEqual(e), n.ToUeVectorOld()
+            n = Vector_1.Vector.Create(t)
+            .MultiplyEqual(o),
+            t = Vector_1.Vector.Create(e)
+            .MultiplyEqual(r),
+            o = Vector_1.Vector.Create(i)
+            .MultiplyEqual(m),
+            e = Vector_1.Vector.Create(a)
+            .MultiplyEqual(s);
+        return n.AdditionEqual(t)
+            .AdditionEqual(o)
+            .AdditionEqual(e), n.ToUeVectorOld()
     }
 }
 exports.ManipulateConfig = ManipulateConfig;

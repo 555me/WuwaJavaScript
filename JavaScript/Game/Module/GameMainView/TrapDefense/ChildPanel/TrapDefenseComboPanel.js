@@ -10,7 +10,8 @@ const UE = require("ue"),
     BattleChildViewPanel_1 = require("../../../BattleUi/Views/BattleChildViewPanel/BattleChildViewPanel");
 class TrapDefenseComboPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.DurationTime = 0, this.RemainTime = 0, this.AdvancedPerformanceThreshold = 0, this.Sequence = void 0, this.ComboNumSequence = void 0
+        super(...arguments), this.DurationTime = 0, this.RemainTime = 0, this.AdvancedPerformanceThreshold = 0,
+            this.Sequence = void 0, this.ComboNumSequence = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,7 +21,10 @@ class TrapDefenseComboPanel extends BattleChildViewPanel_1.BattleChildViewPanel 
         ]
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.ComboNumSequence = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(2)), this.DurationTime = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseComboDuration(), this.AdvancedPerformanceThreshold = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseComboAdvancedPerformanceThreshold()
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.ComboNumSequence =
+            new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(2)), this.DurationTime = ConfigManager_1
+            .ConfigManager.TrapDefenseConfig.GetTrapDefenseComboDuration(), this.AdvancedPerformanceThreshold =
+            ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseComboAdvancedPerformanceThreshold()
     }
     OnBeforeShow() {
         this.Sequence.PlaySequencePurely("Start")
@@ -39,7 +43,10 @@ class TrapDefenseComboPanel extends BattleChildViewPanel_1.BattleChildViewPanel 
         this.RemainTime <= 0 || (this.RemainTime -= e, this.RemainTime <= 0 && this.HideBattleChildViewPanel())
     }
     RefreshComboNum(e) {
-        this.GetArtText(0).SetText(e.toString()), this.ComboNumSequence.PlaySequencePurely("Up"), this.GetItem(1).SetUIActive(e >= this.AdvancedPerformanceThreshold), this.RemainTime = this.DurationTime * TimeUtil_1.TimeUtil.InverseMillisecond, this.ShowBattleChildViewPanel()
+        this.GetArtText(0)
+            .SetText(e.toString()), this.ComboNumSequence.PlaySequencePurely("Up"), this.GetItem(1)
+            .SetUIActive(e >= this.AdvancedPerformanceThreshold), this.RemainTime = this.DurationTime *
+            TimeUtil_1.TimeUtil.InverseMillisecond, this.ShowBattleChildViewPanel()
     }
     HideComboPanel() {
         0 < this.RemainTime && (this.RemainTime = 0, this.HideBattleChildViewPanel())

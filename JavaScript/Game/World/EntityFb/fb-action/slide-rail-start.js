@@ -11,10 +11,12 @@ class SlideRailStart {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSlideRailStart(t, i) {
-        return (i || new SlideRailStart).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SlideRailStart)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSlideRailStart(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SlideRailStart).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SlideRailStart)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     railEntityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class SlideRailStart {
         return t.endObject()
     }
     static createSlideRailStart(t, i) {
-        return SlideRailStart.startSlideRailStart(t), SlideRailStart.addRailEntityId(t, i), SlideRailStart.endSlideRailStart(t)
+        return SlideRailStart.startSlideRailStart(t), SlideRailStart.addRailEntityId(t, i), SlideRailStart
+            .endSlideRailStart(t)
     }
 }
 exports.SlideRailStart = SlideRailStart;

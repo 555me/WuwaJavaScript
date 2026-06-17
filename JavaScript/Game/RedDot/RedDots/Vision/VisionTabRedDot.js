@@ -13,7 +13,8 @@ class VisionTabRedDot extends RedDotBase_1.RedDotBase {
         return !0
     }
     OnCheck(e) {
-        return ModelManager_1.ModelManager.VisionRecommendModel.CheckVisionOneKeyEquipRedDot(e) || ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionGroupFirstOpenState()
+        return ModelManager_1.ModelManager.VisionRecommendModel.CheckVisionOneKeyEquipRedDot(e) ||
+            ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionGroupFirstOpenState()
     }
 }
 exports.VisionTabRedDot = VisionTabRedDot;

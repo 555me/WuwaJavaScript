@@ -19,7 +19,16 @@ class WheelTowerMedalDetailItem extends UiPanelBase_1.UiPanelBase {
     Refresh(e) {
         var e = e.CurrentMedalId,
             s = 0 === e;
-        this.GetTexture(0)?.SetUIActive(s), this.GetTexture(3)?.SetUIActive(s), this.GetTexture(1)?.SetUIActive(!s), this.GetTexture(2)?.SetUIActive(!s), this.GetTexture(4)?.SetUIActive(!s), this.GetTexture(5)?.SetUIActive(!s), s || (s = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetMedalConfigById(e)) && (this.SetTextureByPath(s.Background, this.GetTexture(1)), this.SetTextureByPath(s.Icon, this.GetTexture(2)), this.SetTextureByPath(s.Background, this.GetTexture(4)), this.SetTextureByPath(s.Icon, this.GetTexture(5)))
+        this.GetTexture(0)
+            ?.SetUIActive(s), this.GetTexture(3)
+            ?.SetUIActive(s), this.GetTexture(1)
+            ?.SetUIActive(!s), this.GetTexture(2)
+            ?.SetUIActive(!s), this.GetTexture(4)
+            ?.SetUIActive(!s), this.GetTexture(5)
+            ?.SetUIActive(!s), s || (s = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetMedalConfigById(
+            e)) && (this.SetTextureByPath(s.Background, this.GetTexture(1)), this.SetTextureByPath(s.Icon, this
+                    .GetTexture(2)), this.SetTextureByPath(s.Background, this.GetTexture(4)), this
+                .SetTextureByPath(s.Icon, this.GetTexture(5)))
     }
 }
 exports.WheelTowerMedalDetailItem = WheelTowerMedalDetailItem;

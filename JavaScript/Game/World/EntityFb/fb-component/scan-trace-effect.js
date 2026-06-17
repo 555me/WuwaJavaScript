@@ -11,10 +11,12 @@ class ScanTraceEffect {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsScanTraceEffect(t, e) {
-        return (e || new ScanTraceEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ScanTraceEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsScanTraceEffect(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ScanTraceEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ScanTraceEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     effect(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ScanTraceEffect {
         return t.endObject()
     }
     static createScanTraceEffect(t, e, c) {
-        return ScanTraceEffect.startScanTraceEffect(t), ScanTraceEffect.addEffect(t, e), ScanTraceEffect.addTarget(t, c), ScanTraceEffect.endScanTraceEffect(t)
+        return ScanTraceEffect.startScanTraceEffect(t), ScanTraceEffect.addEffect(t, e), ScanTraceEffect.addTarget(
+            t, c), ScanTraceEffect.endScanTraceEffect(t)
     }
 }
 exports.ScanTraceEffect = ScanTraceEffect;

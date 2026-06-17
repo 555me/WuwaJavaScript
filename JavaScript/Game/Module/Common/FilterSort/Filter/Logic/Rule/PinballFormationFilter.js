@@ -7,9 +7,11 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
 class PinballFormationFilter extends CommonFilter_1.CommonFilter {
     constructor() {
         super(...arguments), this.GetPinballRoleBd = e => {
-            return ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(e).Bd
+            return ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(e)
+                .Bd
         }, this.GetPinballRoleClass = e => {
-            return ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(e).PinballClass
+            return ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(e)
+                .PinballClass
         }
     }
     OnInitFilterMap() {

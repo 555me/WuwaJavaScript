@@ -15,14 +15,18 @@ class CharacterNameItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetItem(2)?.SetUIActive(!1)
+        this.GetItem(2)
+            ?.SetUIActive(!1)
     }
     Refresh(e) {
         var t = ConfigManager_1.ConfigManager.BusinessConfig.GetCharacterConfig(e.Id);
-        e.UseScoreName ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.ScoreName) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), this.GetSprite(1).SetColor(UE.Color.FromHex(t.Color))
+        e.UseScoreName ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.ScoreName) : LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(0), t.Name), this.GetSprite(1)
+            .SetColor(UE.Color.FromHex(t.Color))
     }
     SetGoodItemActive(e) {
-        this.GetItem(2)?.SetUIActive(e)
+        this.GetItem(2)
+            ?.SetUIActive(e)
     }
 }
 exports.CharacterNameItem = CharacterNameItem;

@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbPlayRegisteredMontage = void 0;
 class FbPlayRegisteredMontage {
     constructor(t) {
-        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.Rfh = !1, this.wfh = 0, this.Pfh = !1, this.Ufh = !1, this.Qfh = !1, this.Kfh = 0, this._Ah = !1, this.cAh = 0, this.uAh = !1, this.dAh = 0, this.px_ = !1, this.vx_ = !1, this.Wp1 = !1, this.Qp1 = !1
+        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.Rfh = !1, this.wfh = 0, this.Pfh = !1, this
+            .Ufh = !1, this.Qfh = !1, this.Kfh = 0, this._Ah = !1, this.cAh = 0, this.uAh = !1, this.dAh = 0, this
+            .px_ = !1, this.vx_ = !1, this.Wp1 = !1, this.Qp1 = !1
     }
     static Create(t) {
         if (t) return new FbPlayRegisteredMontage(t)

@@ -13,7 +13,8 @@ const UE = require("ue"),
 class FunctionResDownLoadItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.TDe = void 0, this.jF1 = () => {
-            UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") || UiManager_1.UiManager.OpenView("SubPackageDownLoadView")
+            UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") || UiManager_1.UiManager.OpenView(
+                "SubPackageDownLoadView")
         }, this.AF1 = () => {
             this.Update()
         }
@@ -44,12 +45,15 @@ class FunctionResDownLoadItem extends UiPanelBase_1.UiPanelBase {
     Refresh() {
         var e = this.GetTexture(0),
             t = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadPercentage();
-        e.SetFillAmount(t[0]), 1 === t[1] ? this.GetTexture(0).SetChangeColor(!1, e.changeColor) : this.GetTexture(0).SetChangeColor(!0, e.changeColor)
+        e.SetFillAmount(t[0]), 1 === t[1] ? this.GetTexture(0)
+            .SetChangeColor(!1, e.changeColor) : this.GetTexture(0)
+            .SetChangeColor(!0, e.changeColor)
     }
     StartShow() {
-        this.Update(), this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0), this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            this.Update()
-        }, TimeUtil_1.TimeUtil.InverseMillisecond)
+        this.Update(), this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0), this
+            .TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
+                this.Update()
+            }, TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     EndShow() {
         this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)

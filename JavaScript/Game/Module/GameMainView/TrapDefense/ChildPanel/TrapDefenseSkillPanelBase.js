@@ -37,10 +37,16 @@ class TrapDefenseSkillPanelBase extends BattleChildViewPanel_1.BattleChildViewPa
             for (const t of this.BattleSkillItemList) t.Tick(e)
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
     }
     cZe() {
         var t = this.GetActionNameList();
@@ -53,11 +59,14 @@ class TrapDefenseSkillPanelBase extends BattleChildViewPanel_1.BattleChildViewPa
     }
     mXc(e) {
         var t, i = this.GetActionNameList();
-        for (const s of this.DataMap.values()) s.GetButtonType() === e && 0 <= (t = i.indexOf(s.GetActionName())) && this.BattleSkillItemList[t].Refresh(s)
+        for (const s of this.DataMap.values()) s.GetButtonType() === e && 0 <= (t = i.indexOf(s
+        .GetActionName())) && this.BattleSkillItemList[t].Refresh(s)
     }
     async NewBattleSkillItem(e, t, i) {
         let s = void 0;
-        return s = i ? await this.NewStaticChildViewAsync(e, TrapDefenseBattleSkillExploreItem_1.TrapDefenseBattleSkillExploreItem, t) : await this.NewStaticChildViewAsync(e, TrapDefenseBattleSkillItem_1.TrapDefenseBattleSkillItem, t), this.BattleSkillItemList.push(s), s
+        return s = i ? await this.NewStaticChildViewAsync(e, TrapDefenseBattleSkillExploreItem_1
+            .TrapDefenseBattleSkillExploreItem, t) : await this.NewStaticChildViewAsync(e,
+            TrapDefenseBattleSkillItem_1.TrapDefenseBattleSkillItem, t), this.BattleSkillItemList.push(s), s
     }
     OnChildStart() {}
 }

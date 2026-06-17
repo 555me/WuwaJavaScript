@@ -37,40 +37,59 @@ class GameplayShopItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.BaseItem = new GameplayShopBaseItem_1.GameplayShopBaseItem, this.BaseItem.CreateThenShowByActor(this.GetItem(0).GetOwner())
+        this.BaseItem = new GameplayShopBaseItem_1.GameplayShopBaseItem, this.BaseItem.CreateThenShowByActor(
+            this.GetItem(0)
+            .GetOwner())
     }
     RefreshByData(t) {
-        this.ItemProxy = t, this.RefreshBaseItem(), this.RefreshDiscountItem(), this.RefreshLabelItem(), this.RefreshLeftTimeItem(), this.RefreshReSellText(), this.RefreshSoldOutItem(), this.RefreshLockItem(), this.RefreshNewFlagItem(), this.RefreshRaycastTarget()
+        this.ItemProxy = t, this.RefreshBaseItem(), this.RefreshDiscountItem(), this.RefreshLabelItem(), this
+            .RefreshLeftTimeItem(), this.RefreshReSellText(), this.RefreshSoldOutItem(), this.RefreshLockItem(),
+            this.RefreshNewFlagItem(), this.RefreshRaycastTarget()
     }
     RefreshBaseItem() {
         this.ItemProxy && this.BaseItem && this.BaseItem.RefreshByData(this.ItemProxy)
     }
     RefreshDiscountItem() {
         var t;
-        this.ItemProxy && (this.GetItem(1).SetUIActive(this.ItemProxy.DiscountItemVisible), this.ItemProxy.DiscountItemVisible) && (t = this.GetText(2), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.DiscountTextData))
+        this.ItemProxy && (this.GetItem(1)
+            .SetUIActive(this.ItemProxy.DiscountItemVisible), this.ItemProxy.DiscountItemVisible) && (t =
+            this.GetText(2), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.DiscountTextData)
+            )
     }
     RefreshLabelItem() {
         var t;
-        this.ItemProxy && (this.GetItem(4).SetUIActive(this.ItemProxy.LabelVisible), this.ItemProxy.LabelVisible) && (t = this.GetText(11), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.LabelTextData))
+        this.ItemProxy && (this.GetItem(4)
+            .SetUIActive(this.ItemProxy.LabelVisible), this.ItemProxy.LabelVisible) && (t = this.GetText(
+            11), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.LabelTextData))
     }
     RefreshLeftTimeItem() {
         var t;
-        this.ItemProxy && (this.GetItem(5).SetUIActive(this.ItemProxy.LeftTimeItemVisible), this.ItemProxy.LeftTimeItemVisible) && (t = this.GetText(6), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.LeftTimeTextData))
+        this.ItemProxy && (this.GetItem(5)
+            .SetUIActive(this.ItemProxy.LeftTimeItemVisible), this.ItemProxy.LeftTimeItemVisible) && (t =
+            this.GetText(6), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.LeftTimeTextData)
+            )
     }
     RefreshReSellText() {
         var t;
-        this.ItemProxy && ((t = this.GetText(7)).SetUIActive(this.ItemProxy.ReSellItemVisible), this.ItemProxy.ReSellItemVisible) && GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.ReSellTextData)
+        this.ItemProxy && ((t = this.GetText(7))
+                .SetUIActive(this.ItemProxy.ReSellItemVisible), this.ItemProxy.ReSellItemVisible) &&
+            GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.ReSellTextData)
     }
     RefreshSoldOutItem() {
         var t;
-        this.ItemProxy && (this.GetItem(13).SetUIActive(this.ItemProxy.SoldOutItemVisible), this.ItemProxy.SoldOutItemVisible) && (t = this.GetText(14), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.SoldOutTextData))
+        this.ItemProxy && (this.GetItem(13)
+            .SetUIActive(this.ItemProxy.SoldOutItemVisible), this.ItemProxy.SoldOutItemVisible) && (t = this
+            .GetText(14), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.SoldOutTextData))
     }
     RefreshLockItem() {
         var t;
-        this.ItemProxy && (this.GetItem(15).SetUIActive(this.ItemProxy.LockItemVisible), this.ItemProxy.LockItemVisible) && (t = this.GetText(16), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.LockTextData))
+        this.ItemProxy && (this.GetItem(15)
+            .SetUIActive(this.ItemProxy.LockItemVisible), this.ItemProxy.LockItemVisible) && (t = this
+            .GetText(16), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.ItemProxy.LockTextData))
     }
     RefreshNewFlagItem() {
-        this.ItemProxy && this.GetItem(17).SetUIActive(this.ItemProxy.TagNewItemVisible)
+        this.ItemProxy && this.GetItem(17)
+            .SetUIActive(this.ItemProxy.TagNewItemVisible)
     }
     RefreshRaycastTarget() {
         this.ItemProxy && this.RootItem.SetRaycastTarget(this.ItemProxy.RaycastTarget)

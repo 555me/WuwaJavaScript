@@ -1,9 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.VersionInfo = exports.BaseDefine = exports.TESTNOTICEURL = exports.TESTCDNON = exports.PACK = exports.EDITOR = exports.SDKOFF = exports.SDKON = exports.USESDK = exports.TRYLIMIT = void 0;
+        value: !0
+    }), exports.VersionInfo = exports.BaseDefine = exports.TESTNOTICEURL = exports.TESTCDNON = exports.PACK = exports
+    .EDITOR = exports.SDKOFF = exports.SDKON = exports.USESDK = exports.TRYLIMIT = void 0;
 const UE = require("ue");
-exports.TRYLIMIT = 10, exports.USESDK = "1", exports.SDKON = "sdkon", exports.SDKOFF = "sdkoff", exports.EDITOR = "editor", exports.PACK = "pack", exports.TESTCDNON = !1, exports.TESTNOTICEURL = "";
+exports.TRYLIMIT = 10, exports.USESDK = "1", exports.SDKON = "sdkon", exports.SDKOFF = "sdkoff", exports.EDITOR =
+    "editor", exports.PACK = "pack", exports.TESTCDNON = !1, exports.TESTNOTICEURL = "";
 class BaseDefine {
     static GetPublicConfigPath() {
         return UE.BlueprintPathsLibrary.ProjectConfigDir() + "/Kuro/KuroPublicConfig.ini"
@@ -31,7 +33,9 @@ class VersionInfo {
     }
     static TryParse(t) {
         var e, s;
-        return !t || t.length <= 0 || (t = t.split(".")).length < 3 || (e = Number(t[0]), s = Number(t[1]), t = Number(t[2]), isNaN(e)) || isNaN(s) || isNaN(t) ? [!1, void 0] : [!0, new VersionInfo(e, s, t)]
+        return !t || t.length <= 0 || (t = t.split("."))
+            .length < 3 || (e = Number(t[0]), s = Number(t[1]), t = Number(t[2]), isNaN(e)) || isNaN(s) || isNaN(
+            t) ? [!1, void 0] : [!0, new VersionInfo(e, s, t)]
     }
     static PackageEquals(t, e) {
         return t && e && t.rSr === e.rSr && t.nSr === e.nSr

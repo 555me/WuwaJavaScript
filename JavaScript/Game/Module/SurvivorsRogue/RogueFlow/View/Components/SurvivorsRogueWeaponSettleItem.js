@@ -12,11 +12,12 @@ const UE = require("ue"),
     SurvivorsRogueWeaponEvolveItem_1 = require("./SurvivorsRogueWeaponEvolveItem");
 class SurvivorsRogueWeaponSettleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.CBd = void 0, this.Data = void 0, this.rHd = new ScrollingNumberTool_1.ScrollingNumberTool, this.hqm = !1, this.pBd = () => {
-            return new SurvivorsRogueWeaponEvolveItem_1.SurvivorsRogueWeaponEvolveItem
-        }, this.Wpu = (i, t) => {
-            "Start" === i && "Got" === t && this.PlayAnim()
-        }
+        super(...arguments), this.CBd = void 0, this.Data = void 0, this.rHd = new ScrollingNumberTool_1
+            .ScrollingNumberTool, this.hqm = !1, this.pBd = () => {
+                return new SurvivorsRogueWeaponEvolveItem_1.SurvivorsRogueWeaponEvolveItem
+            }, this.Wpu = (i, t) => {
+                "Start" === i && "Got" === t && this.PlayAnim()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,29 +36,46 @@ class SurvivorsRogueWeaponSettleItem extends GridProxyAbstract_1.GridProxyAbstra
         await this.rHd.InitCurve()
     }
     OnStart() {
-        this.CBd = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10), this.pBd, void 0), this.RootActor.OnSequencePlayEvent.Bind(this.Wpu)
+        this.CBd = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10), this.pBd, void 0), this
+            .RootActor.OnSequencePlayEvent.Bind(this.Wpu)
     }
     OnBeforeDestroy() {
         this.rHd.Clear(), this.RootActor.OnSequencePlayEvent.Unbind()
     }
     Refresh(i, t, e) {
-        (this.Data = i).IsDisable ? this.RAd() : i.IsLock ? this.wAd() : this.LAd()
+        (this.Data = i)
+        .IsDisable ? this.RAd() : i.IsLock ? this.wAd() : this.LAd()
     }
     PlayAnim() {
-        this.hqm || (this.hqm = !0, !this.Data) || this.Data.IsLock || this.Data.IsDisable || (this.l6d(), this.rHd.StartScrolling())
+        this.hqm || (this.hqm = !0, !this.Data) || this.Data.IsLock || this.Data.IsDisable || (this.l6d(), this
+            .rHd.StartScrolling())
     }
     RAd() {
-        this.GetItem(0).SetUIActive(!0), this.GetItem(1).SetUIActive(!1), this.GetItem(3).SetUIActive(!1)
+        this.GetItem(0)
+            .SetUIActive(!0), this.GetItem(1)
+            .SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(!1)
     }
     wAd() {
-        this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!0), this.GetItem(3).SetUIActive(!1)
+        this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!0), this.GetItem(3)
+            .SetUIActive(!1)
     }
     LAd() {
-        this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetItem(3).SetUIActive(!0);
+        this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(!0);
         var i, t = this.Data.WeaponData;
-        t && (i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(t.ConfigId)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), SurvivorsRogueUiDefine_1.SURVIVORS_LV_KEY, t.Data.F6n), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.Name), this.rHd.Init(0, t.Data.vDd, i => {
-            this.GetText(8).SetText(Math.round(i).toString())
-        }), this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(4)))
+        t && (i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(t.ConfigId)) && (
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), SurvivorsRogueUiDefine_1.SURVIVORS_LV_KEY,
+                t.Data.F6n), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.Name), this.rHd.Init(0,
+                t.Data.vDd, i => {
+                    this.GetText(8)
+                        .SetText(Math.round(i)
+                            .toString())
+                }), this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(4)))
     }
     l6d() {
         var t = this.Data.WeaponData;

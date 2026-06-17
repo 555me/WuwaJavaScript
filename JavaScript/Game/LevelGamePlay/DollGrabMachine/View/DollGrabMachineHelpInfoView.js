@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.DollPlayDescriptionItemTemplateData = exports.DollDescriptionItemTemplateData = exports.DollDescriptionIconItemPanel = exports.DollDescriptionItem = exports.DollPlayDescriptionItem = exports.DollGrabMachineHelpInfoView = void 0;
+        value: !0
+    }), exports.DollPlayDescriptionItemTemplateData = exports.DollDescriptionItemTemplateData = exports
+    .DollDescriptionIconItemPanel = exports.DollDescriptionItem = exports.DollPlayDescriptionItem = exports
+    .DollGrabMachineHelpInfoView = void 0;
 const UE = require("ue"),
     DollGrabMachineHelpInfoAll_1 = require("../../../../Core/Define/ConfigQuery/DollGrabMachineHelpInfoAll"),
     GridProxyAbstract_1 = require("../../../Module/Util/Grid/GridProxyAbstract"),
@@ -14,12 +16,13 @@ const UE = require("ue"),
     UiManager_1 = require("../../../Ui/UiManager");
 class DollGrabMachineHelpInfoView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Kda = void 0, this.B7t = void 0, this.RSC = void 0, this.fVl = -1, this.Scg = [], this.Hwn = () => {
-            var e = new TabItem;
-            return e.SetTabClickCallback(this.l6c), e
-        }, this.l6c = e => {
-            this.fVl = e, this.B7t?.SelectGridProxy(e), this.$z0()
-        }
+        super(...arguments), this.Kda = void 0, this.B7t = void 0, this.RSC = void 0, this.fVl = -1, this
+            .Scg = [], this.Hwn = () => {
+                var e = new TabItem;
+                return e.SetTabClickCallback(this.l6c), e
+            }, this.l6c = e => {
+                this.fVl = e, this.B7t?.SelectGridProxy(e), this.$z0()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,12 +34,19 @@ class DollGrabMachineHelpInfoView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.B7t = new GenericLayout_1.GenericLayout(this.GetLayoutBase(3), this.Hwn, this.GetItem(4).GetOwner()), this.B7t.RefreshByData([0, 1], () => {
-            this.B7t?.GetLayoutItemByIndex(0)?.SetToggleSelect(!0, !0), this.B7t?.GetLayoutItemByIndex(1)?.SetToggleSelect(!1, !1)
-        }), this.RSC = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(2)), this.Kda = new DollGrabMachineHelpInfoCaptionPanel, await Promise.all([this.Kda.CreateByActorAsync(this.GetItem(0).GetOwner())])
+        this.B7t = new GenericLayout_1.GenericLayout(this.GetLayoutBase(3), this.Hwn, this.GetItem(4)
+                .GetOwner()), this.B7t.RefreshByData([0, 1], () => {
+                this.B7t?.GetLayoutItemByIndex(0)
+                    ?.SetToggleSelect(!0, !0), this.B7t?.GetLayoutItemByIndex(1)
+                    ?.SetToggleSelect(!1, !1)
+            }), this.RSC = new MultiTemplateScrollView_1.MultiTemplateScrollView(this
+                .GetMultiTemplateScrollViewComponent(2)), this.Kda = new DollGrabMachineHelpInfoCaptionPanel,
+            await Promise.all([this.Kda.CreateByActorAsync(this.GetItem(0)
+                .GetOwner())])
     }
     OnBeforeShow() {
-        this.GetItem(0)?.SetUIActive(!0)
+        this.GetItem(0)
+            ?.SetUIActive(!0)
     }
     $z0() {
         this.Ecg();
@@ -45,23 +55,27 @@ class DollGrabMachineHelpInfoView extends UiViewBase_1.UiViewBase {
     }
     Ecg() {
         var e, t;
-        this.Scg = [], 0 === this.fVl ? DollGrabMachineHelpInfoAll_1.configDollGrabMachineHelpInfoAll.GetConfigList()?.forEach(e => {
-            var e = {
-                    IconPath: e.IconPath,
-                    TextTitle: e.Name,
-                    TextContent: e.Description
-                },
-                t = new DollDescriptionItemTemplateData;
-            t.Data = e, this.Scg.push(t)
-        }) : (e = {
-            IconPath: "",
-            TextTitle: "KClawIntro_Title",
-            TextContent: "KClawIntro_Desc"
-        }, (t = new DollPlayDescriptionItemTemplateData).Data = e, this.Scg.push(t), e = {
-            IconPath: "",
-            TextTitle: "KClawRule_Title",
-            TextContent: "KClawRule_Desc"
-        }, (t = new DollPlayDescriptionItemTemplateData).Data = e, this.Scg.push(t))
+        this.Scg = [], 0 === this.fVl ? DollGrabMachineHelpInfoAll_1.configDollGrabMachineHelpInfoAll
+            .GetConfigList()
+            ?.forEach(e => {
+                var e = {
+                        IconPath: e.IconPath,
+                        TextTitle: e.Name,
+                        TextContent: e.Description
+                    },
+                    t = new DollDescriptionItemTemplateData;
+                t.Data = e, this.Scg.push(t)
+            }) : (e = {
+                    IconPath: "",
+                    TextTitle: "KClawIntro_Title",
+                    TextContent: "KClawIntro_Desc"
+                }, (t = new DollPlayDescriptionItemTemplateData)
+                .Data = e, this.Scg.push(t), e = {
+                    IconPath: "",
+                    TextTitle: "KClawRule_Title",
+                    TextContent: "KClawRule_Desc"
+                }, (t = new DollPlayDescriptionItemTemplateData)
+                .Data = e, this.Scg.push(t))
     }
 }
 exports.DollGrabMachineHelpInfoView = DollGrabMachineHelpInfoView;
@@ -90,13 +104,15 @@ class TabItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.SetToggleSelect(!1, !1)
     }
     SetToggleSelect(e, t) {
-        this.GetExtendToggle(1)?.SetToggleStateForce(e ? 1 : 0, t)
+        this.GetExtendToggle(1)
+            ?.SetToggleStateForce(e ? 1 : 0, t)
     }
 }
 class DollGrabMachineHelpInfoCaptionPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Wz0 = void 0, this.xpt = () => {
-            UiManager_1.UiManager.IsViewOpen("DollGrabMachineHelpInfoView") && UiManager_1.UiManager.CloseView("DollGrabMachineHelpInfoView")
+            UiManager_1.UiManager.IsViewOpen("DollGrabMachineHelpInfoView") && UiManager_1.UiManager
+                .CloseView("DollGrabMachineHelpInfoView")
         }
     }
     OnRegisterComponent() {
@@ -114,7 +130,9 @@ class DollGrabMachineHelpInfoCaptionPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeCreate() {
-        this.Wz0 = this.GetButton(2)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass()), this.Wz0?.SetUIActive(!1)
+        this.Wz0 = this.GetButton(2)
+            ?.GetOwner()
+            ?.GetComponentByClass(UE.UIItem.StaticClass()), this.Wz0?.SetUIActive(!1)
     }
 }
 class DollPlayDescriptionItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
@@ -125,7 +143,8 @@ class DollPlayDescriptionItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstr
         ]
     }
     Refresh(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TextTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextContent)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TextTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(1), e.TextContent)
     }
 }
 exports.DollPlayDescriptionItem = DollPlayDescriptionItem;
@@ -141,10 +160,12 @@ class DollDescriptionItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract 
         ]
     }
     OnStart() {
-        this.Kz0 = new DollDescriptionIconItemPanel, this.Kz0.CreateThenShowByActor(this.GetItem(0).GetOwner())
+        this.Kz0 = new DollDescriptionIconItemPanel, this.Kz0.CreateThenShowByActor(this.GetItem(0)
+            .GetOwner())
     }
     Refresh(e) {
-        this.Kz0?.SetIconTexture(e.IconPath), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TextContent)
+        this.Kz0?.SetIconTexture(e.IconPath), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextTitle),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TextContent)
     }
 }
 exports.DollDescriptionItem = DollDescriptionItem;

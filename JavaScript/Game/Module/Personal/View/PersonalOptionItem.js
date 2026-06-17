@@ -12,7 +12,8 @@ const UE = require("ue"),
 class PersonalOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(r) {
         super(), this.LVi = 0, this.Tbt = void 0, this.jbe = r => {
-            this.Tbt = PersonalOptionController_1.PersonalOptionController.GetOptionFunc(this.LVi), this.Tbt()
+            this.Tbt = PersonalOptionController_1.PersonalOptionController.GetOptionFunc(this.LVi), this
+                .Tbt()
         }, r && this.CreateThenShowByActor(r.GetOwner())
     }
     OnRegisterComponent() {
@@ -28,11 +29,17 @@ class PersonalOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(r, e, o) {
         this.LVi = r;
         var t, r = PersonalTipsById_1.configPersonalTipsById.GetConfig(this.LVi);
-        r ? (this.GetText(1).ShowTextNew(r.Description), t = this.GetUiSpriteTransition(2), this.SetSpriteTransitionByPath(r.IconPath, t), r.RedDotName !== StringUtils_1.EMPTY_STRING && RedDotController_1.RedDotController.BindRedDot(r.RedDotName, this.GetItem(3))) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "个性化弹窗配置找不到,id为", ["config!.Id", r.Id])
+        r ? (this.GetText(1)
+                .ShowTextNew(r.Description), t = this.GetUiSpriteTransition(2), this.SetSpriteTransitionByPath(r
+                    .IconPath, t), r.RedDotName !== StringUtils_1.EMPTY_STRING && RedDotController_1
+                .RedDotController.BindRedDot(r.RedDotName, this.GetItem(3))) : Log_1.Log.CheckError() && Log_1
+            .Log.Error("Role", 43, "个性化弹窗配置找不到,id为", ["config!.Id", r.Id])
     }
     OnBeforeDestroy() {
         var r = PersonalTipsById_1.configPersonalTipsById.GetConfig(this.LVi);
-        r ? r.RedDotName !== StringUtils_1.EMPTY_STRING && RedDotController_1.RedDotController.UnBindGivenUi(r.RedDotName, this.GetItem(3)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "个性化弹窗配置找不到,id为", ["config!.Id", r.Id])
+        r ? r.RedDotName !== StringUtils_1.EMPTY_STRING && RedDotController_1.RedDotController.UnBindGivenUi(r
+            .RedDotName, this.GetItem(3)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43,
+            "个性化弹窗配置找不到,id为", ["config!.Id", r.Id])
     }
 }
 exports.PersonalOptionItem = PersonalOptionItem;

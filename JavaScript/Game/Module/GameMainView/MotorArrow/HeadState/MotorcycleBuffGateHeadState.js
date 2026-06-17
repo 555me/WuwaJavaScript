@@ -28,19 +28,25 @@ class MotorcycleBuffGateHeadState extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e;
-        await super.OnBeforeStartAsync(), this.RefreshHeadStateRotation(), this.t5g && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.t5g.Desc[0], ...this.t5g.Desc[1]), e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffGateConfigById(this.t5g.BuffGateId), e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMotorFightQuality(e.Quality), this.SetTextureByPath(e.DoorBuffGateBg, this.GetTexture(0)), this.UAe) && this.LCg(this.UAe)
+        await super.OnBeforeStartAsync(), this.RefreshHeadStateRotation(), this.t5g && (LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), this.t5g.Desc[0], ...this.t5g.Desc[1]), e = ConfigManager_1
+            .ConfigManager.MotorcycleArrowConfig.GetBuffGateConfigById(this.t5g.BuffGateId), e =
+            ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMotorFightQuality(e.Quality), this
+            .SetTextureByPath(e.DoorBuffGateBg, this.GetTexture(0)), this.UAe) && this.LCg(this.UAe)
     }
     UpdateByHeadInfo(e) {
         this.LCg(e.Location)
     }
     LCg(e) {
         var t;
-        this.RootItem ? ((t = MathUtils_1.MathUtils.CommonTempVector).FromUeVector(e), this.RootItem?.SetUIRelativeLocation(t.ToUeVectorOld())) : this.UAe = e
+        this.RootItem ? ((t = MathUtils_1.MathUtils.CommonTempVector)
+            .FromUeVector(e), this.RootItem?.SetUIRelativeLocation(t.ToUeVectorOld())) : this.UAe = e
     }
     RefreshHeadStateRotation() {
         var e = CameraController_1.CameraController.MainModel.CameraRotator,
             t = MathUtils_1.MathUtils.CommonTempRotator;
-        t.Yaw = e.Yaw + 90, t.Roll = e.Pitch - 90, t.Pitch = 0, this.RootItem.SetUIRelativeRotation(t.ToUeRotator())
+        t.Yaw = e.Yaw + 90, t.Roll = e.Pitch - 90, t.Pitch = 0, this.RootItem.SetUIRelativeRotation(t
+            .ToUeRotator())
     }
 }
 exports.MotorcycleBuffGateHeadState = MotorcycleBuffGateHeadState;

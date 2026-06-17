@@ -11,10 +11,12 @@ class TalkOptionPreOption {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTalkOptionPreOption(t, i) {
-        return (i || new TalkOptionPreOption).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TalkOptionPreOption)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTalkOptionPreOption(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TalkOptionPreOption).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TalkOptionPreOption)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class TalkOptionPreOption {
     }
     preOptionsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startTalkOptionPreOption(t) {
         t.startObject(2)
@@ -53,7 +57,8 @@ class TalkOptionPreOption {
         return t.endObject()
     }
     static createTalkOptionPreOption(t, i, r) {
-        return TalkOptionPreOption.startTalkOptionPreOption(t), TalkOptionPreOption.addType(t, i), TalkOptionPreOption.addPreOptions(t, r), TalkOptionPreOption.endTalkOptionPreOption(t)
+        return TalkOptionPreOption.startTalkOptionPreOption(t), TalkOptionPreOption.addType(t, i),
+            TalkOptionPreOption.addPreOptions(t, r), TalkOptionPreOption.endTalkOptionPreOption(t)
     }
 }
 exports.TalkOptionPreOption = TalkOptionPreOption;

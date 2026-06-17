@@ -12,10 +12,12 @@ class InhalationMatching {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsInhalationMatching(t, i) {
-        return (i || new InhalationMatching).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InhalationMatching)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInhalationMatching(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InhalationMatching).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InhalationMatching)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     inhalationStrength() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class InhalationMatching {
     }
     entityMatch(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new category_matching_condition_js_1.CategoryMatchingCondition).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new category_matching_condition_js_1.CategoryMatchingCondition)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startInhalationMatching(t) {
         t.startObject(2)

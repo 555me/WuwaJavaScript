@@ -11,10 +11,13 @@ class PreloadPhantomCharacterForSkill {
         return this.bb_pos = r, this.bb = t, this
     }
     static getRootAsPreloadPhantomCharacterForSkill(r, t) {
-        return (t || new PreloadPhantomCharacterForSkill).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new PreloadPhantomCharacterForSkill)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsPreloadPhantomCharacterForSkill(r, t) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PreloadPhantomCharacterForSkill).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new PreloadPhantomCharacterForSkill)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     type(r) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class PreloadPhantomCharacterForSkill {
         return r.endObject()
     }
     static createPreloadPhantomCharacterForSkill(r, t, a) {
-        return PreloadPhantomCharacterForSkill.startPreloadPhantomCharacterForSkill(r), PreloadPhantomCharacterForSkill.addType(r, t), PreloadPhantomCharacterForSkill.addId(r, a), PreloadPhantomCharacterForSkill.endPreloadPhantomCharacterForSkill(r)
+        return PreloadPhantomCharacterForSkill.startPreloadPhantomCharacterForSkill(r),
+            PreloadPhantomCharacterForSkill.addType(r, t), PreloadPhantomCharacterForSkill.addId(r, a),
+            PreloadPhantomCharacterForSkill.endPreloadPhantomCharacterForSkill(r)
     }
 }
 exports.PreloadPhantomCharacterForSkill = PreloadPhantomCharacterForSkill;

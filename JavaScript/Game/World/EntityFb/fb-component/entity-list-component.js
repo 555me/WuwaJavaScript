@@ -11,10 +11,12 @@ class EntityListComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityListComponent(t, i) {
-        return (i || new EntityListComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityListComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityListComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityListComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityListComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class EntityListComponent {
         return t.endObject()
     }
     static createEntityListComponent(t, i) {
-        return EntityListComponent.startEntityListComponent(t), EntityListComponent.addDisabled(t, i), EntityListComponent.endEntityListComponent(t)
+        return EntityListComponent.startEntityListComponent(t), EntityListComponent.addDisabled(t, i),
+            EntityListComponent.endEntityListComponent(t)
     }
 }
 exports.EntityListComponent = EntityListComponent;

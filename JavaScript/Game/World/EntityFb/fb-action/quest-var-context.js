@@ -11,10 +11,12 @@ class QuestVarContext {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsQuestVarContext(t, e) {
-        return (e || new QuestVarContext).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new QuestVarContext)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsQuestVarContext(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new QuestVarContext).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new QuestVarContext)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class QuestVarContext {
         return t.endObject()
     }
     static createQuestVarContext(t, e, s) {
-        return QuestVarContext.startQuestVarContext(t), QuestVarContext.addType(t, e), QuestVarContext.addId(t, s), QuestVarContext.endQuestVarContext(t)
+        return QuestVarContext.startQuestVarContext(t), QuestVarContext.addType(t, e), QuestVarContext.addId(t, s),
+            QuestVarContext.endQuestVarContext(t)
     }
 }
 exports.QuestVarContext = QuestVarContext;

@@ -17,11 +17,16 @@ class AvignonStageItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.xOe = 0, this.GSc = void 0, this.NSc = void 0, this.zAc = () => {
             this.NSc = ModelManager_1.ModelManager.AvignonModel.GetAvignonStageInfo(this.xOe);
             var e = this.NSc.GetTaskProgress(),
-                e = (this.GetText(4).SetText(e + "<size=-18>%</size>"), this.NSc.StageState),
-                e = (this.GetSprite(5).SetUIActive(2 === e), this.NSc.GetRewardState() || this.NSc.HasNewStageFlag());
-            this.GetItem(8).SetUIActive(e)
+                e = (this.GetText(4)
+                    .SetText(e + "<size=-18>%</size>"), this.NSc.StageState),
+                e = (this.GetSprite(5)
+                    .SetUIActive(2 === e), this.NSc.GetRewardState() || this.NSc.HasNewStageFlag());
+            this.GetItem(8)
+                .SetUIActive(e)
         }, this.jYe = () => {
-            this.NSc && (this.NSc.IsUnlock ? UiManager_1.UiManager.OpenView("AvignonStageTaskView", this.xOe) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(this.NSc.GetLockConditionText()))
+            this.NSc && (this.NSc.IsUnlock ? UiManager_1.UiManager.OpenView("AvignonStageTaskView", this
+                .xOe) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(this.NSc
+                .GetLockConditionText()))
         }
     }
     OnRegisterComponent() {
@@ -40,10 +45,15 @@ class AvignonStageItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeShow() {
-        if (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.zAc), this.xOe = this.OpenParam, this.GSc = ConfigManager_1.ConfigManager.AvignonConfig.GetStageConfigById(this.xOe), this.NSc = ModelManager_1.ModelManager.AvignonModel.GetAvignonStageInfo(this.xOe), this.GSc) {
+        if (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.zAc), this
+            .xOe = this.OpenParam, this.GSc = ConfigManager_1.ConfigManager.AvignonConfig.GetStageConfigById(
+                this.xOe), this.NSc = ModelManager_1.ModelManager.AvignonModel.GetAvignonStageInfo(this.xOe),
+            this.GSc) {
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.GSc.Title);
             let e = this.GSc.Icon;
-            0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() && (e = this.GSc.FemaleIcon), this.SetTextureByPath(e, this.GetTexture(6)), this.SetSpriteByPath(this.GSc.RomaIcon, this.GetSprite(7), !1), this.jSc()
+            0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() && (e = this.GSc.FemaleIcon),
+                this.SetTextureByPath(e, this.GetTexture(6)), this.SetSpriteByPath(this.GSc.RomaIcon, this
+                    .GetSprite(7), !1), this.jSc()
         }
     }
     OnBeforeHide() {
@@ -51,7 +61,10 @@ class AvignonStageItem extends UiPanelBase_1.UiPanelBase {
     }
     jSc() {
         var e = this.NSc.StageState;
-        this.GetItem(1).SetUIActive(0 === e), this.zAc(), 0 === e && (e = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(this.GSc.OpenConditionId) ?? "", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e))
+        this.GetItem(1)
+            .SetUIActive(0 === e), this.zAc(), 0 === e && (e = LevelGeneralCommons_1.LevelGeneralCommons
+                .GetConditionGroupHintText(this.GSc.OpenConditionId) ?? "", LguiUtil_1.LguiUtil.SetLocalTextNew(
+                    this.GetText(2), e))
     }
 }
 exports.AvignonStageItem = AvignonStageItem;

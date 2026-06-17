@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.ActivityTurntableDailyItem = exports.ActivityTurntableDailyPanel = exports.ActivityTurntableToggleItem = exports.ActivityTurntableToggleGroupItem = exports.ActivityTurntableQuestItem = void 0;
+        value: !0
+    }), exports.ActivityTurntableDailyItem = exports.ActivityTurntableDailyPanel = exports.ActivityTurntableToggleItem =
+    exports.ActivityTurntableToggleGroupItem = exports.ActivityTurntableQuestItem = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
@@ -14,7 +15,8 @@ const UE = require("ue"),
 class ActivityTurntableQuestItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.FRe = 0, this.LOe = 0, this.gOe = void 0, this.uLn = () => {
-            this.FRe && (UiManager_1.UiManager.OpenView("QuestView", this.FRe), this.t2n()?.ReadCurrentUnlockQuest())
+            this.FRe && (UiManager_1.UiManager.OpenView("QuestView", this.FRe), this.t2n()
+                ?.ReadCurrentUnlockQuest())
         }
     }
     OnRegisterComponent() {
@@ -30,13 +32,15 @@ class ActivityTurntableQuestItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var t = new ActivitySmallItemGrid_1.ActivitySmallItemGrid;
-        await t.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.gOe = t
+        await t.CreateThenShowByActorAsync(this.GetItem(2)
+            .GetOwner()), this.gOe = t
     }
     Refresh(t, i, e, s) {
         this.gOe.Refresh({
-            Item: i,
-            HasClaimed: t
-        }), this.GetButton(3).RootUIComp.SetUIActive(!t), this.FRe = e, this.LOe = s
+                Item: i,
+                HasClaimed: t
+            }), this.GetButton(3)
+            .RootUIComp.SetUIActive(!t), this.FRe = e, this.LOe = s
     }
     SetTitle(t, ...i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t, ...i)
@@ -45,10 +49,12 @@ class ActivityTurntableQuestItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t, ...i)
     }
     SetTxt(t) {
-        this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetText(t)
     }
     SetRedDot(t) {
-        this.GetItem(4).SetUIActive(t)
+        this.GetItem(4)
+            .SetUIActive(t)
     }
     t2n() {
         if (this.LOe) return ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LOe)
@@ -57,7 +63,8 @@ class ActivityTurntableQuestItem extends UiPanelBase_1.UiPanelBase {
 exports.ActivityTurntableQuestItem = ActivityTurntableQuestItem;
 class ActivityTurntableToggleGroupItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.cLn = void 0, this.mLn = void 0, this.zji = void 0, this.CanToggleExecuteChange = void 0, this.ToggleCallBack = void 0
+        super(...arguments), this.cLn = void 0, this.mLn = void 0, this.zji = void 0, this
+            .CanToggleExecuteChange = void 0, this.ToggleCallBack = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -67,15 +74,21 @@ class ActivityTurntableToggleGroupItem extends GridProxyAbstract_1.GridProxyAbst
     }
     async OnBeforeStartAsync() {
         var t = this.GetItem(0),
-            t = (this.cLn = new ActivityTurntableToggleItem, await this.cLn.CreateThenShowByActorAsync(t.GetOwner()), this.cLn.ToggleCallBack = this.ToggleCallBack, this.cLn.CanToggleExecuteChange = this.CanToggleExecuteChange, this.GetItem(1));
-        this.mLn = new ActivityTurntableToggleItem, await this.mLn.CreateThenShowByActorAsync(t.GetOwner()), this.mLn.ToggleCallBack = this.ToggleCallBack, this.mLn.CanToggleExecuteChange = this.CanToggleExecuteChange
+            t = (this.cLn = new ActivityTurntableToggleItem, await this.cLn.CreateThenShowByActorAsync(t
+                    .GetOwner()), this.cLn.ToggleCallBack = this.ToggleCallBack, this.cLn
+                .CanToggleExecuteChange = this.CanToggleExecuteChange, this.GetItem(1));
+        this.mLn = new ActivityTurntableToggleItem, await this.mLn.CreateThenShowByActorAsync(t.GetOwner()),
+            this.mLn.ToggleCallBack = this.ToggleCallBack, this.mLn.CanToggleExecuteChange = this
+            .CanToggleExecuteChange
     }
     OnStart() {
         this.SetToggleDisable(!1)
     }
     SetToggleDisable(t) {
         var i = this.GetToggleState();
-        this.zji = t ? this.mLn : this.cLn, void 0 !== i && this.zji.SetToggleState(1 === i), this.GetItem(0)?.SetUIActive(!t), this.GetItem(1)?.SetUIActive(t)
+        this.zji = t ? this.mLn : this.cLn, void 0 !== i && this.zji.SetToggleState(1 === i), this.GetItem(0)
+            ?.SetUIActive(!t), this.GetItem(1)
+            ?.SetUIActive(t)
     }
     Refresh(t) {
         this.cLn.Refresh(t), this.mLn.Refresh(t)
@@ -90,9 +103,11 @@ class ActivityTurntableToggleGroupItem extends GridProxyAbstract_1.GridProxyAbst
 exports.ActivityTurntableToggleGroupItem = ActivityTurntableToggleGroupItem;
 class ActivityTurntableToggleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RoundId = 0, this.Toggle = void 0, this.CanToggleExecuteChange = void 0, this.ToggleCallBack = void 0, this.uFe = () => !this.CanToggleExecuteChange || this.CanToggleExecuteChange(this.RoundId), this.cFe = () => {
-            this.ToggleCallBack && this.ToggleCallBack(this.RoundId, 1 === this.Toggle.GetToggleState())
-        }
+        super(...arguments), this.RoundId = 0, this.Toggle = void 0, this.CanToggleExecuteChange = void 0, this
+            .ToggleCallBack = void 0, this.uFe = () => !this.CanToggleExecuteChange || this
+            .CanToggleExecuteChange(this.RoundId), this.cFe = () => {
+                this.ToggleCallBack && this.ToggleCallBack(this.RoundId, 1 === this.Toggle.GetToggleState())
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -104,7 +119,8 @@ class ActivityTurntableToggleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Toggle = this.GetExtendToggle(0), this.Toggle && (this.Toggle.CanExecuteChange.Unbind(), this.Toggle.CanExecuteChange.Bind(this.uFe))
+        this.Toggle = this.GetExtendToggle(0), this.Toggle && (this.Toggle.CanExecuteChange.Unbind(), this
+            .Toggle.CanExecuteChange.Bind(this.uFe))
     }
     Refresh(t) {
         this.RoundId = t, this.dLn()
@@ -151,7 +167,8 @@ class ActivityTurntableDailyItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, i, e) {
-        this.GetSprite(0).SetUIActive(2 === t.Status);
+        this.GetSprite(0)
+            .SetUIActive(2 === t.Status);
         var s = ConfigManager_1.ConfigManager.ActivityTurntableConfig.GetTurntableTaskByTaskId(t.Id);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.TaskDescription, t.Current, t.Target)
     }

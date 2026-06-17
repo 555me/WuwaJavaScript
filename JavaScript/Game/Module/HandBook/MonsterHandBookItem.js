@@ -25,19 +25,25 @@ class MonsterHandBookItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async WZt() {
-        this.chd = new MonsterHandBookTitleItem, this.AddChild(this.chd), this.dhd = new MonsterHandBookLayoutItem, this.AddChild(this.dhd);
+        this.chd = new MonsterHandBookTitleItem, this.AddChild(this.chd), this.dhd =
+            new MonsterHandBookLayoutItem, this.AddChild(this.dhd);
         var t = this.GetItem(0),
             e = (t.SetUIActive(!1), this.GetItem(1));
-        e.SetUIActive(!1), await Promise.all([this.chd.CreateByActorAsync(t.GetOwner()), this.dhd.CreateByActorAsync(e.GetOwner())]), this.dhd.OnClickCallBack = this.OnClickCallBack
+        e.SetUIActive(!1), await Promise.all([this.chd.CreateByActorAsync(t.GetOwner()), this.dhd
+            .CreateByActorAsync(e.GetOwner())
+        ]), this.dhd.OnClickCallBack = this.OnClickCallBack
     }
     GetUsingItem(t) {
-        return (t.TitleId ? this.GetItem(0) : this.GetItem(1)).GetOwner()
+        return (t.TitleId ? this.GetItem(0) : this.GetItem(1))
+            .GetOwner()
     }
     ClearItem() {
         this.Destroy()
     }
     Update(t, e) {
-        this.chd?.SetUiActive(!1), this.dhd?.SetUiActive(!1), t.TitleId ? (this.chd?.SetUiActive(!0), this.chd?.Update(t.TitleId)) : t.MonsterList && (this.dhd?.SetUiActive(!0), this.dhd?.Update(t.MonsterList))
+        this.chd?.SetUiActive(!1), this.dhd?.SetUiActive(!1), t.TitleId ? (this.chd?.SetUiActive(!0), this.chd
+            ?.Update(t.TitleId)) : t.MonsterList && (this.dhd?.SetUiActive(!0), this.dhd?.Update(t
+            .MonsterList))
     }
 }
 exports.MonsterHandBookItem = MonsterHandBookItem;
@@ -69,7 +75,8 @@ class MonsterHandBookLayoutItem extends UiPanelBase_1.UiPanelBase {
     Update(t) {
         this.Tei?.RefreshByData(t, () => {
             for (const t of this.Tei?.GetLayoutItemList() ?? [])
-                if (t.HandBookId === ModelManager_1.ModelManager.HandBookModel.CurrentSelectMonsterHandBookId) {
+                if (t.HandBookId === ModelManager_1.ModelManager.HandBookModel
+                    .CurrentSelectMonsterHandBookId) {
                     t.OnSelected(!0);
                     break
                 }
@@ -78,9 +85,10 @@ class MonsterHandBookLayoutItem extends UiPanelBase_1.UiPanelBase {
 }
 class MonsterHandBookMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
-        super(...arguments), this.HandBookId = 0, this.Rjt = !0, this.OnClickCallBack = void 0, this.OnHandBookRead = (t, e) => {
-            0 === t && e === this.HandBookId && this.SetNewVisible(!1)
-        }
+        super(...arguments), this.HandBookId = 0, this.Rjt = !0, this.OnClickCallBack = void 0, this
+            .OnHandBookRead = (t, e) => {
+                0 === t && e === this.HandBookId && this.SetNewVisible(!1)
+            }
     }
     OnStart() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookRead, this.OnHandBookRead)
@@ -92,7 +100,8 @@ class MonsterHandBookMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMe
         this.HandBookId = t, this.SetSelected(e);
         t = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(this.HandBookId);
         if (t)
-            if (ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigById(this.HandBookId)?.DefaultUnlock) {
+            if (ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigById(this.HandBookId)
+                ?.DefaultUnlock) {
                 this.Rjt = !1;
                 const n = {
                     Type: 3,

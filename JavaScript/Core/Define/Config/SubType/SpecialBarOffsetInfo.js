@@ -28,7 +28,8 @@ class SpecialBarOffsetInfo {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsSpecialBarOffsetInfo(t, s) {
-        return (s || new SpecialBarOffsetInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new SpecialBarOffsetInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     minpercent() {
         var t = this.J7.__offset(this.z7, 4);

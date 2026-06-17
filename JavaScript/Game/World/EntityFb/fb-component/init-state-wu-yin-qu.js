@@ -11,10 +11,12 @@ class InitStateWuYinQu {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsInitStateWuYinQu(t, i) {
-        return (i || new InitStateWuYinQu).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InitStateWuYinQu)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInitStateWuYinQu(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InitStateWuYinQu).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InitStateWuYinQu)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class InitStateWuYinQu {
         return t.endObject()
     }
     static createInitStateWuYinQu(t, i) {
-        return InitStateWuYinQu.startInitStateWuYinQu(t), InitStateWuYinQu.addType(t, i), InitStateWuYinQu.endInitStateWuYinQu(t)
+        return InitStateWuYinQu.startInitStateWuYinQu(t), InitStateWuYinQu.addType(t, i), InitStateWuYinQu
+            .endInitStateWuYinQu(t)
     }
 }
 exports.InitStateWuYinQu = InitStateWuYinQu;

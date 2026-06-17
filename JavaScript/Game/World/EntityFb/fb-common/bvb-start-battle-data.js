@@ -11,10 +11,12 @@ class BvbStartBattleData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBvbStartBattleData(t, a) {
-        return (a || new BvbStartBattleData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BvbStartBattleData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbStartBattleData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbStartBattleData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbStartBattleData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BvbStartBattleData {
         return t.endObject()
     }
     static createBvbStartBattleData(t, a) {
-        return BvbStartBattleData.startBvbStartBattleData(t), BvbStartBattleData.addType(t, a), BvbStartBattleData.endBvbStartBattleData(t)
+        return BvbStartBattleData.startBvbStartBattleData(t), BvbStartBattleData.addType(t, a), BvbStartBattleData
+            .endBvbStartBattleData(t)
     }
 }
 exports.BvbStartBattleData = BvbStartBattleData;

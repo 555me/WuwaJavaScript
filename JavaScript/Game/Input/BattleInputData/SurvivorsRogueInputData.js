@@ -16,7 +16,12 @@ class SurvivorsRogueInputData extends BattleInputData_1.BattleInputData {
         ]), this.mYu = new Map([
             [InputMappingsDefine_1.axisMappings.MoveForward, InputEnums_1.EInputAxis.MoveForward],
             [InputMappingsDefine_1.axisMappings.MoveRight, InputEnums_1.EInputAxis.MoveRight]
-        ]), this.lQc = [InputMappingsDefine_1.actionMappings.轮盘2, InputMappingsDefine_1.actionMappings.幻象探索选择界面, InputMappingsDefine_1.actionMappings.角色选择界面], this._Qc = [InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInputTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag]
+        ]), this.lQc = [InputMappingsDefine_1.actionMappings.轮盘2, InputMappingsDefine_1.actionMappings
+            .幻象探索选择界面, InputMappingsDefine_1.actionMappings.角色选择界面
+        ], this._Qc = [InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag,
+            InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInputTag,
+            InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag
+        ]
     }
     OnGetActionMap() {
         return this.dYu
@@ -25,10 +30,12 @@ class SurvivorsRogueInputData extends BattleInputData_1.BattleInputData {
         return this.mYu
     }
     OnCheckActionInAllowFightActionNameList(t, e) {
-        return !(!this.dYu.has(t) && (e = e.GetInputDistributeTag()) && ModelManager_1.ModelManager.InputDistributeModel.IsTagMatchInputDistributeTags(e, this._Qc, !0) && !this.lQc.includes(t))
+        return !(!this.dYu.has(t) && (e = e.GetInputDistributeTag()) && ModelManager_1.ModelManager
+            .InputDistributeModel.IsTagMatchInputDistributeTags(e, this._Qc, !0) && !this.lQc.includes(t))
     }
     OnCheckAxisInAllowFightAxisNameList(t, e) {
-        return !!this.mYu.has(t) || !(t = e.GetInputDistributeTag()) || !ModelManager_1.ModelManager.InputDistributeModel.IsTagMatchInputDistributeTags(t, this._Qc, !0)
+        return !!this.mYu.has(t) || !(t = e.GetInputDistributeTag()) || !ModelManager_1.ModelManager
+            .InputDistributeModel.IsTagMatchInputDistributeTags(t, this._Qc, !0)
     }
 }
 exports.SurvivorsRogueInputData = SurvivorsRogueInputData;

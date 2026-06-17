@@ -32,15 +32,26 @@ class MotorcycleDiyPartBoxItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(i, t, e) {
-        i && (this.GetItem(4).SetUIActive(!1), this.Pe = i, 1 === this.Pe.PartType) && this.jPf()
+        i && (this.GetItem(4)
+            .SetUIActive(!1), this.Pe = i, 1 === this.Pe.PartType) && this.jPf()
     }
     jPf() {
         var i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(this.Pe.Index + 1),
             t = 0 === this.Pe.PartId;
-        this.SetTextureByPath(i.Icon, this.GetTexture(3)), this.GetSprite(5).SetUIActive(!1), this.GetItem(2).SetUIActive(t), this.GetTexture(1).SetUIActive(!t), t || (i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerId(this.Pe.Index + 1)) && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(i), i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(t.QualityId), this.GetSprite(5).SetUIActive(!0), this.SetSpriteByPath(i.Path, this.GetSprite(5), !1), this.SetTextureByPath(t.StickerIconPath, this.GetTexture(1)))
+        this.SetTextureByPath(i.Icon, this.GetTexture(3)), this.GetSprite(5)
+            .SetUIActive(!1), this.GetItem(2)
+            .SetUIActive(t), this.GetTexture(1)
+            .SetUIActive(!t), t || (i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerId(this
+                .Pe.Index + 1)) && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(i),
+                i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(t.QualityId), this
+                .GetSprite(5)
+                .SetUIActive(!0), this.SetSpriteByPath(i.Path, this.GetSprite(5), !1), this.SetTextureByPath(t
+                    .StickerIconPath, this.GetTexture(1)))
     }
     PCf(i) {
-        ModelManager_1.ModelManager.MotorcycleDiyModel.SetJumpStickerIndex(i), UiManager_1.UiManager.OpenView("MotorcycleDiyRootView"), this.GetExtendToggle(0).SetToggleState(0)
+        ModelManager_1.ModelManager.MotorcycleDiyModel.SetJumpStickerIndex(i), UiManager_1.UiManager.OpenView(
+                "MotorcycleDiyRootView"), this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     ACf(i) {}
 }

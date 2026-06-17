@@ -7,14 +7,16 @@ const UE = require("ue"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
-    ActivityDoubleRewardController_1 = require("../../Activity/ActivityContent/DoubleReward/ActivityDoubleRewardController"),
+    ActivityDoubleRewardController_1 = require(
+        "../../Activity/ActivityContent/DoubleReward/ActivityDoubleRewardController"),
     SyncGridProxyAbstract_1 = require("../../Util/Grid/SyncGridProxyAbstract"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class NewSoundTypeItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.q8e = 4, this.md_ = void 0, this.G8e = void 0, this.W5e = void 0, this.H5e = void 0, this.D4l = !1, this.A5e = () => !this.W5e || this.W5e(this.q8e), this.N8e = t => {
-            1 === t && this.G8e(this.q8e, this.H5e)
-        }
+        super(...arguments), this.q8e = 4, this.md_ = void 0, this.G8e = void 0, this.W5e = void 0, this.H5e =
+            void 0, this.D4l = !1, this.A5e = () => !this.W5e || this.W5e(this.q8e), this.N8e = t => {
+                1 === t && this.G8e(this.q8e, this.H5e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,7 +36,12 @@ class NewSoundTypeItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     }
     BindOnToggleFunc(i) {
         this.G8e = (t, e) => {
-            i(t, e), this.GetRedDotState() && (ModelManager_1.ModelManager.AdventureGuideModel.RecordAllDetectionBySecondary(this.q8e), this.RefreshRedDotState(), this.md_) && ("NewSoundAreaView" === this.md_ ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotNewSoundAreaTabUpdate) : "DisposableChallengeView" === this.md_ && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventureChallengeTabUpdate))
+            i(t, e), this.GetRedDotState() && (ModelManager_1.ModelManager.AdventureGuideModel
+                .RecordAllDetectionBySecondary(this.q8e), this.RefreshRedDotState(), this.md_) && (
+                "NewSoundAreaView" === this.md_ ? EventSystem_1.EventSystem.Emit(EventDefine_1
+                    .EEventName.RedDotNewSoundAreaTabUpdate) : "DisposableChallengeView" === this.md_ &&
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .RedDotAdventureChallengeTabUpdate))
         }
     }
     BindCanToggleExecuteChange(t) {
@@ -45,18 +52,23 @@ class NewSoundTypeItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         var t = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(this.q8e),
             e = this.GetText(1),
             e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, t.Text), this.GetText(2));
-        LguiUtil_1.LguiUtil.TrySetLocalTextNew(e, t.SubText), this.SetSpriteByPath(t.Icon, this.GetSprite(0), !1), this.SetSpriteByPath(t.Icon, this.GetSprite(6), !1), this.H5e.SetToggleState(0, !1), this.RefreshDoubleIcon(), this.RefreshRedDotState()
+        LguiUtil_1.LguiUtil.TrySetLocalTextNew(e, t.SubText), this.SetSpriteByPath(t.Icon, this.GetSprite(0), !
+                1), this.SetSpriteByPath(t.Icon, this.GetSprite(6), !1), this.H5e.SetToggleState(0, !1), this
+            .RefreshDoubleIcon(), this.RefreshRedDotState()
     }
     RefreshDoubleIcon() {
-        var t = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(this.q8e),
+        var t = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(this
+            .q8e),
             e = ModelManager_1.ModelManager.ActivityRegressModel.IsHasDoubleDrop(this.q8e),
             t = void 0 !== t || e;
-        this.GetItem(4).SetUIActive(t)
+        this.GetItem(4)
+            .SetUIActive(t)
     }
     RefreshRedDotState() {
         var t = ModelManager_1.ModelManager.AdventureGuideModel.CheckRedDotSecondary(this.q8e),
             e = ModelManager_1.ModelManager.AdventureGuideModel.CheckExtraRedDotSecondary(this.q8e);
-        this.D4l = t || e, this.GetItem(5)?.SetUIActive(this.D4l)
+        this.D4l = t || e, this.GetItem(5)
+            ?.SetUIActive(this.D4l)
     }
     GetRedDotState() {
         return this.D4l
@@ -65,13 +77,15 @@ class NewSoundTypeItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         t && this.SetSelectToggle(1)
     }
     SetSelectToggle(t = 1) {
-        this.GetExtendToggle(3).SetToggleStateForce(t, !1, !1, !0), this.G8e(this.q8e, this.H5e)
+        this.GetExtendToggle(3)
+            .SetToggleStateForce(t, !1, !1, !0), this.G8e(this.q8e, this.H5e)
     }
     GetSelfToggle() {
         return this.GetExtendToggle(3)
     }
     GetButtonItem() {
-        return this.GetExtendToggle(3)?.RootUIComp
+        return this.GetExtendToggle(3)
+            ?.RootUIComp
     }
 }
 exports.NewSoundTypeItem = NewSoundTypeItem;

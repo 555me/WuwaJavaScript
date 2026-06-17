@@ -6,7 +6,8 @@ const MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     TimeUtil_1 = require("../../../Common/TimeUtil");
 class CiacconaGalActivityData {
     constructor(t) {
-        this.Lo = t, this.Y4c = 0, this.Dpi = void 0, this.z4c = !1, this.J4c = !1, this.$dr = 0, this.Px1 = 0, this.xx1 = 0, this.SXl = void 0
+        this.Lo = t, this.Y4c = 0, this.Dpi = void 0, this.z4c = !1, this.J4c = !1, this.$dr = 0, this.Px1 = 0, this
+            .xx1 = 0, this.SXl = void 0
     }
     get Id() {
         return this.Lo.Id
@@ -49,7 +50,8 @@ class CiacconaGalActivityData {
     }
     get RewardRemainTimeStr() {
         var t = this.RewardEndTime - TimeUtil_1.TimeUtil.GetServerTimeStamp() * TimeUtil_1.TimeUtil.Millisecond;
-        return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t).CountDownText
+        return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t)
+            .CountDownText
     }
     get State() {
         return this.State3Unlock ? 2 : this.State2Unlock ? 1 : 0
@@ -70,10 +72,14 @@ class CiacconaGalActivityData {
     get RemainTimeToNextRefreshStr() {
         var t = TimeUtil_1.TimeUtil.GetServerTimeStamp(),
             t = Number(this.RefreshTime) - t * TimeUtil_1.TimeUtil.Millisecond;
-        return (t < TimeUtil_1.TimeUtil.Hour ? TimeUtil_1.TimeUtil.GetRemainTimeDataFormat4(t) : TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t)).CountDownText
+        return (t < TimeUtil_1.TimeUtil.Hour ? TimeUtil_1.TimeUtil.GetRemainTimeDataFormat4(t) : TimeUtil_1.TimeUtil
+                .GetRemainTimeDataFormat3(t))
+            .CountDownText
     }
     UpdateByServerData(t) {
-        this.SXl = t, this.UpdateInspirationData(t.r4c), this.z4c = t.o4c, this.J4c = t.n4c, this.xx1 = Number(MathUtils_1.MathUtils.LongToBigInt(t._M_)), this.Px1 = Number(MathUtils_1.MathUtils.LongToBigInt(t.cM_))
+        this.SXl = t, this.UpdateInspirationData(t.r4c), this.z4c = t.o4c, this.J4c = t.n4c, this.xx1 = Number(
+            MathUtils_1.MathUtils.LongToBigInt(t._M_)), this.Px1 = Number(MathUtils_1.MathUtils.LongToBigInt(t
+            .cM_))
     }
     UpdateInspirationData(t) {
         t && (this.Y4c = t.f4c, this.Dpi = t.eb_)

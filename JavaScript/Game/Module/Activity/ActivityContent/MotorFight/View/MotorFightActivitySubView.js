@@ -12,12 +12,17 @@ const UE = require("ue"),
     ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class MotorFightActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this.s6e = void 0, this.tWt = () => {
-            var i;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MotorFightMultiTips") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MotorFightMainView", this.ActivityBaseData) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
-        }, this.g6e = () => {
-            UiManager_1.UiManager.OpenView("MotorFightRewardView", this.ActivityBaseData)
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this.s6e = void 0,
+            this.tWt = () => {
+                var i;
+                ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1
+                    .ScrollingTipsController.ShowTipsByTextId("MotorFightMultiTips") : this.ActivityBaseData
+                    .GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MotorFightMainView", this
+                        .ActivityBaseData) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(),
+                        UiManager_1.UiManager.OpenView("QuestView", i))
+            }, this.g6e = () => {
+                UiManager_1.UiManager.OpenView("MotorFightRewardView", this.ActivityBaseData)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,15 +32,23 @@ class MotorFightActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBas
         ]
     }
     async OnBeforeStartAsync() {
-        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData);
-        var i = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())],
-            i = (await Promise.all(i), this.CommonInfoPanel?.SetBtnText("MotorFightGame_join01"), this.CommonInfoPanel?.SetClickFunc(this.tWt), this.s6e = new ButtonItem_1.ButtonItem(this.GetItem(1)), this.s6e.SetFunction(this.g6e), 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()),
+        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel
+            .SetData(this.ActivityBaseData);
+        var i = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())],
+            i = (await Promise.all(i), this.CommonInfoPanel?.SetBtnText("MotorFightGame_join01"), this
+                .CommonInfoPanel?.SetClickFunc(this.tWt), this.s6e = new ButtonItem_1.ButtonItem(this.GetItem(
+                    1)), this.s6e.SetFunction(this.g6e), 0 === ModelManager_1.ModelManager.PlayerInfoModel
+                .GetPlayerGender()),
             i = i ? "T_MotorcycleBattleFemale" : "T_MotorcycleBattleMale",
             i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
         this.SetTextureByPath(i, this.GetTexture(2))
     }
     OnRefreshView() {
-        this.CommonInfoPanel.SetFunctionRedDotVisible(this.ActivityBaseData.RedPointShowState), this.CommonInfoPanel?.OnRefreshView(), this.s6e?.SetRedDotVisible(this.ActivityBaseData.IsTaskHasRedDot()), this.s6e?.SetText(this.ActivityBaseData.GetFinishedTaskNum() + "/" + this.ActivityBaseData.GetTotalTaskNum())
+        this.CommonInfoPanel.SetFunctionRedDotVisible(this.ActivityBaseData.RedPointShowState), this
+            .CommonInfoPanel?.OnRefreshView(), this.s6e?.SetRedDotVisible(this.ActivityBaseData
+            .IsTaskHasRedDot()), this.s6e?.SetText(this.ActivityBaseData.GetFinishedTaskNum() + "/" + this
+                .ActivityBaseData.GetTotalTaskNum())
     }
 }
 exports.MotorFightActivitySubView = MotorFightActivitySubView;

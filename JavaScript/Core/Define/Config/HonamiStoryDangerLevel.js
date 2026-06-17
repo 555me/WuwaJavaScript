@@ -21,13 +21,16 @@ class HonamiStoryDangerLevel {
         return this.monsterenhancelevel()
     }
     get ConsumeItems() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.consumeitemsLength(), this.consumeitemsKey, this.consumeitemsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.consumeitemsLength(), this.consumeitemsKey, this
+            .consumeitemsValue, this)
     }
     consumeitemsKey(t) {
-        return this.consumeitems(t)?.key()
+        return this.consumeitems(t)
+            ?.key()
     }
     consumeitemsValue(t) {
-        return this.consumeitems(t)?.value()
+        return this.consumeitems(t)
+            ?.value()
     }
     get SafeLeavePrice() {
         return this.safeleaveprice()
@@ -57,7 +60,8 @@ class HonamiStoryDangerLevel {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsHonamiStoryDangerLevel(t, i) {
-        return (i || new HonamiStoryDangerLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new HonamiStoryDangerLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -80,7 +84,8 @@ class HonamiStoryDangerLevel {
     }
     consumeitems(t, i) {
         var e = this.J7.__offset(this.z7, 12);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     consumeitemsLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -105,12 +110,14 @@ class HonamiStoryDangerLevel {
     lvshow(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     fallquaid(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     hightquality() {
         var t = this.J7.__offset(this.z7, 26);

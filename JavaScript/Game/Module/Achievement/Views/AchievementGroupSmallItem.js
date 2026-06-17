@@ -10,13 +10,15 @@ const UE = require("ue"),
 class AchievementGroupSmallItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Gqe = void 0, this.eqe = void 0, this.rqe = e => {
-            ModelManager_1.ModelManager.AchievementModel.GetAchievementData(e).GetGroupId() === this.Gqe?.GetId() && (this.Nqe(), this.Vbe(this.Gqe))
+            ModelManager_1.ModelManager.AchievementModel.GetAchievementData(e)
+                .GetGroupId() === this.Gqe?.GetId() && (this.Nqe(), this.Vbe(this.Gqe))
         }, this.Fbe = e => {
             this.Gqe?.GetId() === e && (this.Nqe(), this.Vbe(this.Gqe))
         }, this.Iqe = () => {
             this.Oqe()
         }, this.kqe = () => {
-            ModelManager_1.ModelManager.AchievementModel.CurrentSelectGroup = this.Gqe, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAchievementGroupChange)
+            ModelManager_1.ModelManager.AchievementModel.CurrentSelectGroup = this.Gqe, EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.OnAchievementGroupChange)
         }
     }
     async Init(e) {
@@ -26,7 +28,8 @@ class AchievementGroupSmallItem extends UiPanelBase_1.UiPanelBase {
         this.Destroy()
     }
     GetUsingItem(e) {
-        return this.GetRootItem().GetOwner()
+        return this.GetRootItem()
+            .GetOwner()
     }
     Update(e, t) {
         this.Gqe = e, this.Pqe(e), this.Vbe(e), this.Oqe(), this.Nqe()
@@ -47,26 +50,38 @@ class AchievementGroupSmallItem extends UiPanelBase_1.UiPanelBase {
         this.AddEventListener()
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementGroupChange, this.Iqe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementGroupDataNotify, this.Fbe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementDataWithIdNotify, this.rqe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementGroupChange, this.Iqe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementGroupDataNotify, this.Fbe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementDataWithIdNotify, this.rqe)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementGroupChange, this.Iqe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementGroupDataNotify, this.Fbe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementDataWithIdNotify, this.rqe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementGroupChange, this.Iqe),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementGroupDataNotify, this.Fbe),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementDataWithIdNotify, this.rqe)
     }
     Oqe() {
         var e;
-        void 0 !== this.Gqe && void 0 !== this.GetRootItem() && (e = ModelManager_1.ModelManager.AchievementModel.CurrentSelectGroup === this.Gqe ? 1 : 0, this.GetExtendToggle(1).ToggleState !== e) && this.GetExtendToggle(1).SetToggleStateForce(e, !1)
+        void 0 !== this.Gqe && void 0 !== this.GetRootItem() && (e = ModelManager_1.ModelManager
+                .AchievementModel.CurrentSelectGroup === this.Gqe ? 1 : 0, this.GetExtendToggle(1)
+                .ToggleState !== e) && this.GetExtendToggle(1)
+            .SetToggleStateForce(e, !1)
     }
     Nqe() {
         var e = this.Gqe.GetAchievementGroupProgress();
-        this.GetText(3).SetText(e)
+        this.GetText(3)
+            .SetText(e)
     }
     Pqe(e) {
-        this.GetText(0).SetText(e.GetTitle());
+        this.GetText(0)
+            .SetText(e.GetTitle());
         var t = this.GetTexture(2);
-        this.SetTextureByPath(e.GetSmallIcon(), t), this.GetItem(5)?.SetUIActive(0 < e.GetRewards().length)
+        this.SetTextureByPath(e.GetSmallIcon(), t), this.GetItem(5)
+            ?.SetUIActive(0 < e.GetRewards()
+                .length)
     }
     Vbe(e) {
-        this.GetItem(4).SetUIActive(e.SmallItemRedPoint())
+        this.GetItem(4)
+            .SetUIActive(e.SmallItemRedPoint())
     }
     OnBeforeDestroy() {
         this.Gqe && (this.Gqe = void 0), this.eqe && (this.eqe = void 0), this.RemoveEventListener()

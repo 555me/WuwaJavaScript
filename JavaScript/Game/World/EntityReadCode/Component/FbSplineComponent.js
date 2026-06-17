@@ -15,7 +15,9 @@ class FbSplineComponent {
     }
     get Option() {
         var t, i;
-        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), i = UnionSplineOptionHelper_1.UnionSplineOptionHelper.GetUnionSplineOptionObject(t)) && (this.Hye = UnionSplineOptionHelper_1.UnionSplineOptionHelper.ReadUnionSplineOption(t, this.FbDataInternal.option(i))), this.Hye
+        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), i = UnionSplineOptionHelper_1
+            .UnionSplineOptionHelper.GetUnionSplineOptionObject(t)) && (this.Hye = UnionSplineOptionHelper_1
+            .UnionSplineOptionHelper.ReadUnionSplineOption(t, this.FbDataInternal.option(i))), this.Hye
     }
 }
 exports.FbSplineComponent = FbSplineComponent;

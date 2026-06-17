@@ -11,12 +11,21 @@ const ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder")
     DockyardShopListPanelModel_1 = require("./DockyardShopListPanelModel");
 class DockyardShopTabViewModel extends DockyardViewModelBase_1.DockyardViewModelBase {
     constructor() {
-        super(...arguments), this.BackpackPanelModel = new DockyardShopBackpackPanelModel_1.DockyardShopBackpackPanelModel, this.ListPanelModel = new DockyardShopListPanelModel_1.DockyardShopListPanelModel, this.uOn = void 0, this.SellClick = (e, o) => {
-            var r;
-            this.BackpackPanelModel.IsInDragState || !this.BackpackPanelModel.IsInSelectState || this.BackpackPanelModel.InSelectedBlockId === FishingDefine_1.UNVALID_ITEM_BLOCK_ID ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("GenericPrompt_NotAllowOpenPhotograph_TipsText") : (r = this.BackpackPanelModel.IsInSelectState, ControllerHolder_1.ControllerHolder.FishingController.TryRequestFishingSell([e], [o], r, e => {
-                e && (this.ListPanelModel.DeleteSelectedItemBlockAndRefresh(), this.BackpackPanelModel.Panel.DestroySelectItemBlock(), this.uOn.ShowPlotPanel("SellItem"))
-            }))
-        }
+        super(...arguments), this.BackpackPanelModel = new DockyardShopBackpackPanelModel_1
+            .DockyardShopBackpackPanelModel, this.ListPanelModel = new DockyardShopListPanelModel_1
+            .DockyardShopListPanelModel, this.uOn = void 0, this.SellClick = (e, o) => {
+                var r;
+                this.BackpackPanelModel.IsInDragState || !this.BackpackPanelModel.IsInSelectState || this
+                    .BackpackPanelModel.InSelectedBlockId === FishingDefine_1.UNVALID_ITEM_BLOCK_ID ?
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                        "GenericPrompt_NotAllowOpenPhotograph_TipsText") : (r = this.BackpackPanelModel
+                        .IsInSelectState, ControllerHolder_1.ControllerHolder.FishingController
+                        .TryRequestFishingSell([e], [o], r, e => {
+                            e && (this.ListPanelModel.DeleteSelectedItemBlockAndRefresh(), this
+                                .BackpackPanelModel.Panel.DestroySelectItemBlock(), this.uOn
+                                .ShowPlotPanel("SellItem"))
+                        }))
+            }
     }
     RegisterMainView(e) {
         this.uOn = e
@@ -31,13 +40,15 @@ class DockyardShopTabViewModel extends DockyardViewModelBase_1.DockyardViewModel
             o = this.BackpackPanelModel.Panel.GetItemBlockDataList();
         const i = this.QYl(o);
         var l, o = this.cH_(o);
-        r.length + i.length === 0 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Fishing_SellAllFailed") : (l = this.BackpackPanelModel.IsInSelectState, ControllerHolder_1.ControllerHolder.FishingController.TryRequestFishingSell([...r, ...i], [...e, ...o], l, e => {
-            if (e) {
-                0 < r.length && this.ListPanelModel.DeleteItemBlockListFromWareHouse(r);
-                for (const o of i) this.BackpackPanelModel.Panel.DestroyItemBlockById(o);
-                this.uOn.ShowPlotPanel("SellAllItem")
-            }
-        }))
+        r.length + i.length === 0 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+            "Fishing_SellAllFailed") : (l = this.BackpackPanelModel.IsInSelectState, ControllerHolder_1
+            .ControllerHolder.FishingController.TryRequestFishingSell([...r, ...i], [...e, ...o], l, e => {
+                if (e) {
+                    0 < r.length && this.ListPanelModel.DeleteItemBlockListFromWareHouse(r);
+                    for (const o of i) this.BackpackPanelModel.Panel.DestroyItemBlockById(o);
+                    this.uOn.ShowPlotPanel("SellAllItem")
+                }
+            }))
     }
     NotifyMainViewClose() {
         this.uOn.CloseMe()

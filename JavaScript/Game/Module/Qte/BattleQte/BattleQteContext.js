@@ -10,17 +10,24 @@ const Log_1 = require("../../../../Core/Common/Log"),
     TARGET_PLAYER_SELF = 1;
 class BattleQteContext {
     constructor() {
-        this.BattleQteHandleId = -1, this.BattleQteId = 0, this.CommonQteHandleId = -1, this.CommonQteId = 0, this.BattleQteSource = void 0, this.MessageId = void 0, this.EntityHandle = void 0
+        this.BattleQteHandleId = -1, this.BattleQteId = 0, this.CommonQteHandleId = -1, this.CommonQteId = 0, this
+            .BattleQteSource = void 0, this.MessageId = void 0, this.EntityHandle = void 0
     }
     QteSuccess() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte触发成功", ["BattleQteHandleId", this.BattleQteHandleId], ["BattleQteId", this.BattleQteId]), this.kUe(!0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte触发成功", ["BattleQteHandleId", this
+            .BattleQteHandleId
+        ], ["BattleQteId", this.BattleQteId]), this.kUe(!0)
     }
     QteFail() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte触发失败", ["BattleQteHandleId", this.BattleQteHandleId], ["BattleQteId", this.BattleQteId]), this.kUe(!1)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte触发失败", ["BattleQteHandleId", this
+            .BattleQteHandleId
+        ], ["BattleQteId", this.BattleQteId]), this.kUe(!1)
     }
     kUe(t) {
         var e, o = ModelManager_1.ModelManager.BattleQteModel?.GetBattleQteConfig(this.BattleQteId);
-        o && (e = this.EntityHandle?.Entity, t = t ? o.SuccessActions : o.FailActions, o = `HandleId:${this.BattleQteHandleId} BattleQteId:` + this.BattleQteId, BattleQteContext.HandleActionTest(t, e, this.MessageId, o))
+        o && (e = this.EntityHandle?.Entity, t = t ? o.SuccessActions : o.FailActions, o =
+            `HandleId:${this.BattleQteHandleId} BattleQteId:` + this.BattleQteId, BattleQteContext
+            .HandleActionTest(t, e, this.MessageId, o))
     }
     static HandleActionTest(e, t, o, a) {
         var r = t,
@@ -28,7 +35,10 @@ class BattleQteContext {
         let s = void 0;
         for (let t = 0; t < e.Num(); t++) {
             var l = e.Get(t);
-            (s = l.Target === TARGET_QTE_SOURCER ? r : l.Target === TARGET_PLAYER_SELF ? i : void 0) ? this.jUe(s, l, o, a): Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte行为执行失败, 目标配置错误", ["ActionIndex", t], ["Target", l.Target], ["", a])
+            (s = l.Target === TARGET_QTE_SOURCER ? r : l.Target === TARGET_PLAYER_SELF ? i : void 0) ? this.jUe(s,
+                l, o, a): Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte行为执行失败, 目标配置错误", [
+                "ActionIndex", t
+            ], ["Target", l.Target], ["", a])
         }
     }
     static jUe(a, t, r, i) {
@@ -48,13 +58,16 @@ class BattleQteContext {
                 }
             }
             if (s && e) {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte行为开始执行", ["", i], ["MessageId", r]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte行为开始执行", ["", i], ["MessageId",
+                r]);
                 var _ = t.AddTags,
                     Q = _.Num();
-                for (let t = 0; t < Q; t++) s.AddTag(_.Get(t).TagId);
+                for (let t = 0; t < Q; t++) s.AddTag(_.Get(t)
+                    .TagId);
                 var v = t.RemoveTags,
                     g = v.Num();
-                for (let t = 0; t < g; t++) s.RemoveTag(v.Get(t).TagId);
+                for (let t = 0; t < g; t++) s.RemoveTag(v.Get(t)
+                    .TagId);
                 let e = void 0;
                 var m = t.AddBuffs,
                     c = m.Num();
@@ -78,12 +91,15 @@ class BattleQteContext {
                     A = L.Num();
                 for (let t = 0; t < A; t++) {
                     var I = Number(L.Get(t));
-                    ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(a, I.toString(), void 0, {}, r)
+                    ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(a, I.toString(),
+                        void 0, {}, r)
                 }
                 var M, B = t.UseSkillId,
-                    T = (B && (M = a.GetComponent(45)) && (-1 !== t.ChangeMainSkillPriority && (T = M?.CurrentSkill) && 3 !== T.SkillInfo?.SkillGenre && M.SetSkillPriority(T.SkillId, t.ChangeMainSkillPriority), M.BeginSkill(B, {
-                        Reason: "BattleQteContext.HandleActionInternal"
-                    })), t.CustomAction);
+                    T = (B && (M = a.GetComponent(45)) && (-1 !== t.ChangeMainSkillPriority && (T = M
+                        ?.CurrentSkill) && 3 !== T.SkillInfo?.SkillGenre && M.SetSkillPriority(T.SkillId, t
+                            .ChangeMainSkillPriority), M.BeginSkill(B, {
+                            Reason: "BattleQteContext.HandleActionInternal"
+                        })), t.CustomAction);
                 if (0 < T) switch (T) {
                     case 1:
                         (0, BattleQteCustomAction_1.battleQteChangeRole)();
@@ -92,8 +108,11 @@ class BattleQteContext {
                         var E = Number(t.CustomActionParam);
                         E && (0, BattleQteCustomAction_1.battleQteChangeRole)(E)
                 }
-            } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte行为执行失败, tag条件不满足", ["", i], ["TagName", o?.TagName])
-        } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte执行行为失败, 上下文Id不合法", ["MessageId", r], ["", i])
+            } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte行为执行失败, tag条件不满足", ["", i], [
+                "TagName", o?.TagName
+            ])
+        } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte执行行为失败, 上下文Id不合法", ["MessageId", r],
+            ["", i])
     }
 }
 exports.BattleQteContext = BattleQteContext;

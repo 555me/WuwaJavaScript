@@ -9,7 +9,8 @@ class CubicBezierCurve extends CurveBase_1.CurveBase {
     constructor(...t) {
         super(), this.O3p = 0, this.F3p = 0, this.N3p = 1, this.V3p = 0, this.H3p = 0, this.j3p = 1;
         var [t, s, i, e] = t;
-        this.N3p = 3 * t, this.F3p = 3 * (i - t) - this.N3p, this.O3p = 1 - this.N3p - this.F3p, this.j3p = 3 * s, this.H3p = 3 * (e - s) - this.j3p, this.V3p = 1 - this.j3p - this.H3p
+        this.N3p = 3 * t, this.F3p = 3 * (i - t) - this.N3p, this.O3p = 1 - this.N3p - this.F3p, this.j3p = 3 *
+            s, this.H3p = 3 * (e - s) - this.j3p, this.V3p = 1 - this.j3p - this.H3p
     }
     GetCurrentValueInternal(s) {
         if (s <= 0) return 0;

@@ -13,7 +13,8 @@ class FoleyEventHandle {
 }
 class TsAnimNotifyStateFoleyAudioEvent extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.Variant = 0, this.FadeDuration = DEFAULT_FADE_DURATION, this.FadeCurve = 4, this.InitVariables = !1, this.HandleMap = void 0
+        super(...arguments), this.Variant = 0, this.FadeDuration = DEFAULT_FADE_DURATION, this.FadeCurve = 4,
+            this.InitVariables = !1, this.HandleMap = void 0
     }
     Constructor() {
         this.InitVariables = !1, this.HandleMap = void 0
@@ -22,18 +23,23 @@ class TsAnimNotifyStateFoleyAudioEvent extends UE.KuroAnimNotifyState {
         this.InitVariables || (this.InitVariables = !0, this.HandleMap = new Map);
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
-        if ((t.GetEntityNoBlueprint()?.GetComponent(221))?.HasTag(1654452863)) return !1;
+        if ((t.GetEntityNoBlueprint()
+                ?.GetComponent(221))
+            ?.HasTag(1654452863)) return !1;
         var i = t.CharacterActorComponent,
-            t = t.GetEntityNoBlueprint()?.GetComponent(205);
+            t = t.GetEntityNoBlueprint()
+            ?.GetComponent(205);
         if (!i || !t) return !1;
         t.ChangeFoleyVariant(this.Variant);
         var r = t?.GetAkComponent(),
             t = t.GetFoleyEvent();
-        return r && t && (r = AudioSystem_1.AudioSystem.PostEvent(t, r), this.HandleMap.set(i.Entity.Id, new FoleyEventHandle(r, t))), !0
+        return r && t && (r = AudioSystem_1.AudioSystem.PostEvent(t, r), this.HandleMap.set(i.Entity.Id,
+            new FoleyEventHandle(r, t))), !0
     }
     K2_NotifyEnd(t, e) {
         var s, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent) && ((s = this.HandleMap?.get(t.Entity.Id)) && (AudioSystem_1.AudioSystem.ExecuteAction(s.Id, 0, {
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent) && ((s = this
+            .HandleMap?.get(t.Entity.Id)) && (AudioSystem_1.AudioSystem.ExecuteAction(s.Id, 0, {
             TransitionDuration: this.FadeDuration,
             TransitionFadeCurve: this.FadeCurve
         }), this.HandleMap.delete(t.Entity.Id)), !0)

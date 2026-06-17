@@ -9,7 +9,9 @@ const StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
 class ClickBtnInsideComponent extends HotKeyComponent_1.HotKeyComponent {
     constructor() {
         super(...arguments), this.pjs = t => {
-            (this.IsAxisAllDirection() || 2 === t && this.IsAxisReverse() || 3 === t && this.IsAxisPositive()) && UiNavigationNewController_1.UiNavigationNewController.ClickButtonInside(this.GetBindButtonTag())
+            (this.IsAxisAllDirection() || 2 === t && this.IsAxisReverse() || 3 === t && this
+            .IsAxisPositive()) && UiNavigationNewController_1.UiNavigationNewController.ClickButtonInside(
+                this.GetBindButtonTag())
         }
     }
     OnPress(t) {
@@ -26,8 +28,10 @@ class ClickBtnInsideComponent extends HotKeyComponent_1.HotKeyComponent {
         if (!StringUtils_1.StringUtils.IsEmpty(e)) {
             i = i.GetFocusListener();
             if (i) {
-                let t = UiNavigationNewController_1.UiNavigationNewController.GetFocusListenerInsideListenerByTag(i, e);
-                i = (t = t || i.GetChildListenerByTag(e))?.GetTextChangeComponent();
+                let t = UiNavigationNewController_1.UiNavigationNewController
+                    .GetFocusListenerInsideListenerByTag(i, e);
+                i = (t = t || i.GetChildListenerByTag(e))
+                    ?.GetTextChangeComponent();
                 i ? this.SetHotKeyDescTextForce(i.Text.GetText()) : this.ResetHotKeyDescTextForce()
             }
         }
@@ -38,8 +42,10 @@ class ClickBtnInsideComponent extends HotKeyComponent_1.HotKeyComponent {
             if (!StringUtils_1.StringUtils.IsEmpty(e)) {
                 i = i.GetFocusListener();
                 if (i) {
-                    let t = UiNavigationNewController_1.UiNavigationNewController.GetFocusListenerInsideListenerByTag(i, e);
-                    i = (t = t || i.GetChildListenerByTag(e))?.GetTipsTextIdByState();
+                    let t = UiNavigationNewController_1.UiNavigationNewController
+                        .GetFocusListenerInsideListenerByTag(i, e);
+                    i = (t = t || i.GetChildListenerByTag(e))
+                        ?.GetTipsTextIdByState();
                     this.SetHotKeyTextId(i), this.RefreshHotKeyNameText()
                 }
             }
@@ -51,7 +57,8 @@ class ClickBtnInsideComponent extends HotKeyComponent_1.HotKeyComponent {
             i = i.GetFocusListener();
             if (i)
                 if (this.IsLinkListener(i.GetOwner())) {
-                    let t = UiNavigationNewController_1.UiNavigationNewController.GetFocusListenerInsideListenerByTag(i, e);
+                    let t = UiNavigationNewController_1.UiNavigationNewController
+                        .GetFocusListenerInsideListenerByTag(i, e);
                     t = t || i.GetChildListenerByTag(e), this.SetVisibleMode(2, t?.IsListenerActive() ?? !1)
                 } else this.SetVisibleMode(2, !1);
             else this.SetVisibleMode(2, !1)

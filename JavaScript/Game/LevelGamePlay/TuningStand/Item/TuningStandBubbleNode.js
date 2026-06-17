@@ -17,7 +17,8 @@ class TuningStandLineItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.MusicItem = new TuningStandLineNodeItem, await this.MusicItem.CreateThenShowByResourceIdAsync(this.MusicPath, this.GetItem(0))
+        this.MusicItem = new TuningStandLineNodeItem, await this.MusicItem.CreateThenShowByResourceIdAsync(this
+            .MusicPath, this.GetItem(0))
     }
     OnBeforeDestroy() {
         this.MusicItem = void 0

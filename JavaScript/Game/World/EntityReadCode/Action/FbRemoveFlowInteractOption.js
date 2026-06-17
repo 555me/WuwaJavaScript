@@ -11,7 +11,8 @@ class FbRemoveFlowInteractOption {
         if (t) return new FbRemoveFlowInteractOption(t)
     }
     get Flow() {
-        return this.F_h || (this.F_h = !0, this.N_h = FbFlowIndex_1.FbFlowIndex.Create(this.FbDataInternal.flow())), this.N_h
+        return this.F_h || (this.F_h = !0, this.N_h = FbFlowIndex_1.FbFlowIndex.Create(this.FbDataInternal.flow())),
+            this.N_h
     }
     get EntityId() {
         return this.a_h || (this.a_h = !0, this.I9o = this.FbDataInternal.entityId()), this.I9o

@@ -12,10 +12,12 @@ class OpenConfirmBoxWithReturn {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsOpenConfirmBoxWithReturn(t, r) {
-        return (r || new OpenConfirmBoxWithReturn).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new OpenConfirmBoxWithReturn)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOpenConfirmBoxWithReturn(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new OpenConfirmBoxWithReturn).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new OpenConfirmBoxWithReturn)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class OpenConfirmBoxWithReturn {
         return t.endObject()
     }
     static createOpenConfirmBoxWithReturn(t, r, e, i, n) {
-        return OpenConfirmBoxWithReturn.startOpenConfirmBoxWithReturn(t), OpenConfirmBoxWithReturn.addType(t, r), OpenConfirmBoxWithReturn.addId(t, e), OpenConfirmBoxWithReturn.addReturnVarType(t, i), OpenConfirmBoxWithReturn.addReturnVar(t, n), OpenConfirmBoxWithReturn.endOpenConfirmBoxWithReturn(t)
+        return OpenConfirmBoxWithReturn.startOpenConfirmBoxWithReturn(t), OpenConfirmBoxWithReturn.addType(t, r),
+            OpenConfirmBoxWithReturn.addId(t, e), OpenConfirmBoxWithReturn.addReturnVarType(t, i),
+            OpenConfirmBoxWithReturn.addReturnVar(t, n), OpenConfirmBoxWithReturn.endOpenConfirmBoxWithReturn(t)
     }
 }
 exports.OpenConfirmBoxWithReturn = OpenConfirmBoxWithReturn;

@@ -19,11 +19,17 @@ class ShopSkinData {
         if (t)
             for (const r of t.Content) {
                 var e = r[0];
-                11 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e) ? this.gyl = e : this.pyl.set(e, r[1])
+                11 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e) ? this.gyl = e :
+                    this.pyl.set(e, r[1])
             }
     }
     GetIfCanBuy() {
-        return !(!this.GetPayShopGoods().IfCanBuy() || this.GetPayShopGoods().GetGoodsData()?.HasBuyLimit() && 0 === this.GetPayShopGoods().GetGoodsData()?.GetRemainingCount())
+        return !(!this.GetPayShopGoods()
+            .IfCanBuy() || this.GetPayShopGoods()
+            .GetGoodsData()
+            ?.HasBuyLimit() && 0 === this.GetPayShopGoods()
+            .GetGoodsData()
+            ?.GetRemainingCount())
     }
     GetCurrentGoodsData() {
         return this.vFi
@@ -55,38 +61,47 @@ class ShopSkinData {
     }
     GetDiscountText() {
         var t = this.GetCurrentGoodsData();
-        return t.HasDiscount() && 0 < (t = t.GetDiscount()) ? StringUtils_1.StringUtils.Format("-{0}%", t.toString()) : ""
+        return t.HasDiscount() && 0 < (t = t.GetDiscount()) ? StringUtils_1.StringUtils.Format("-{0}%", t
+        .toString()) : ""
     }
     GetDiscountTimeData() {
         var t = this.GetCurrentGoodsData();
         return t.HasDiscount() && 1 === (t = t.GetCountDownData())[0] ? t[1] : void 0
     }
     GetPriceData() {
-        return this.GetCurrentGoodsData().GetPriceData()
+        return this.GetCurrentGoodsData()
+            .GetPriceData()
     }
     GetIfDirect() {
-        return this.GetCurrentGoodsData().IsDirect()
+        return this.GetCurrentGoodsData()
+            .IsDirect()
     }
     GetDirectPriceText() {
-        return this.GetCurrentGoodsData().GetDirectPriceText()
+        return this.GetCurrentGoodsData()
+            .GetDirectPriceText()
     }
     GetRoleSkinData() {
         return ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.GetItemId())
     }
     GetPayShopPreviewRoleTexturePath() {
-        return this.GetRoleSkinData().GetPayShopPreviewRoleTexturePath()
+        return this.GetRoleSkinData()
+            .GetPayShopPreviewRoleTexturePath()
     }
     GetPayShopPreviewRoleTextureBgPath() {
-        return this.GetRoleSkinData().GetPayShopPreviewRoleTextureBgPath()
+        return this.GetRoleSkinData()
+            .GetPayShopPreviewRoleTextureBgPath()
     }
     GetPayShopPreviewWeaponTexturePath() {
-        return this.GetRoleSkinData().GetPayShopPreviewWeaponTexturePath()
+        return this.GetRoleSkinData()
+            .GetPayShopPreviewWeaponTexturePath()
     }
     GetPayShopPreviewBuyRoleTexturePath() {
-        return this.GetRoleSkinData().GetPayShopPreviewBuyRoleTexturePath()
+        return this.GetRoleSkinData()
+            .GetPayShopPreviewBuyRoleTexturePath()
     }
     GetPayShopPreviewBuyRoleSuitWeaponTexturePath() {
-        return this.GetRoleSkinData().GetPayShopPreviewBuyRoleSuitWeaponTexturePath()
+        return this.GetRoleSkinData()
+            .GetPayShopPreviewBuyRoleSuitWeaponTexturePath()
     }
 }
 exports.ShopSkinData = ShopSkinData;

@@ -12,10 +12,12 @@ class SpringComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSpringComponent(t, i) {
-        return (i || new SpringComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SpringComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSpringComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SpringComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SpringComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class SpringComponent {
     }
     settingDir(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new setting_spring_dir_js_1.SettingSpringDir).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new setting_spring_dir_js_1.SettingSpringDir)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     springPow() {
         var t = this.bb.__offset(this.bb_pos, 12);

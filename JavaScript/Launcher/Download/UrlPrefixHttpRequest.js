@@ -15,7 +15,8 @@ async function httpRequest(e) {
                 Result: r
             }), (0, puerts_1.releaseManualReleaseDelegate)(o)
         };
-        UE.KuroHttp.Get(e, UE.KuroHttp.GetDefaultHeader(), (0, puerts_1.toManualReleaseDelegate)(o), TimeOut)
+        UE.KuroHttp.Get(e, UE.KuroHttp.GetDefaultHeader(), (0, puerts_1.toManualReleaseDelegate)(o),
+            TimeOut)
     })
 }
 exports.httpRequest = httpRequest;
@@ -23,7 +24,8 @@ class UrlPrefixHttpRequest {
     static async HttpRequest(e) {
         let t = void 0;
         for (const r of UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList()) {
-            if (200 === (t = await httpRequest(r + e)).Code) break;
+            if (200 === (t = await httpRequest(r + e))
+                .Code) break;
             LauncherLog_1.LauncherLog.Error("带cdn前缀http请求失败！", ["prefix", r], ["file", e], ["ErrorCode", t.Code])
         }
         return t

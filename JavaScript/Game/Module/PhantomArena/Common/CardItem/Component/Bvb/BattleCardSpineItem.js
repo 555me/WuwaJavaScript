@@ -22,7 +22,8 @@ class BattleCardSpineItem extends UiPanelBase_1.UiPanelBase {
         var i, e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e),
             t = e.SpineAtlas,
             e = e.SpineSkeleton;
-        StringUtils_1.StringUtils.IsBlank(t) || StringUtils_1.StringUtils.IsBlank(e) || (i = this.GetSpine(0), await this.SetSpineAssetByPath(t, e, i), this.PlaySpineAnim("idle", !0))
+        StringUtils_1.StringUtils.IsBlank(t) || StringUtils_1.StringUtils.IsBlank(e) || (i = this.GetSpine(0),
+            await this.SetSpineAssetByPath(t, e, i), this.PlaySpineAnim("idle", !0))
     }
     async RefreshSpineById(e) {
         this.CardConfigId !== e && (this.CardConfigId = e, await this.RAr(e))

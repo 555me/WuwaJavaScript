@@ -22,17 +22,22 @@ class RoleDevWeaponSubRecommendItemDataBase {
         return void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.RoleId)
     }
     get WeaponName() {
-        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(this.WeaponIdInternal).WeaponName
+        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(this.WeaponIdInternal)
+            .WeaponName
     }
     get WeaponQuality() {
-        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(this.WeaponIdInternal).QualityId
+        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(this.WeaponIdInternal)
+            .QualityId
     }
     get WeaponJumpGroupConfig() {
-        return ConfigManager_1.ConfigManager.RoleDevConfig?.GetWeaponJumpGroupConfigByWeaponId(this.WeaponIdInternal)
+        return ConfigManager_1.ConfigManager.RoleDevConfig?.GetWeaponJumpGroupConfigByWeaponId(this
+            .WeaponIdInternal)
     }
     get IsCall() {
         var e = this.WeaponJumpGroupConfig;
-        return (1 === e?.JumpType || 2 === e?.JumpType) && 0 < RoleDevUtils_1.RoleDevUtils.GetRoleGachaIds(this.WeaponIdInternal).length
+        return (1 === e?.JumpType || 2 === e?.JumpType) && 0 < RoleDevUtils_1.RoleDevUtils.GetRoleGachaIds(this
+                .WeaponIdInternal)
+            .length
     }
     get GachaId() {
         var e = this.WeaponJumpGroupConfig;
@@ -43,7 +48,8 @@ class RoleDevWeaponSubRecommendItemDataBase {
         return 0
     }
     get IsEquipped() {
-        return !!this.HasRole && ModelManager_1.ModelManager.WeaponModel?.GetWeaponIdByRoleDataId(this.RoleId) === this.WeaponId
+        return !!this.HasRole && ModelManager_1.ModelManager.WeaponModel?.GetWeaponIdByRoleDataId(this.RoleId) ===
+            this.WeaponId
     }
     get IsObtained() {
         return 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.WeaponId)

@@ -9,9 +9,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class LordGymItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, i) {
-        super(), this.syi = -1, this._5e = void 0, this.ayi = void 0, this.hyi = void 0, this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.lyi = () => {
-            this._5e && this._5e(this.syi)
-        }, this.Lke = () => !this.ayi || this.ayi(this.syi), this._5e = e, this.ayi = i
+        super(), this.syi = -1, this._5e = void 0, this.ayi = void 0, this.hyi = void 0, this
+            .ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.lyi = () => {
+                this._5e && this._5e(this.syi)
+            }, this.Lke = () => !this.ayi || this.ayi(this.syi), this._5e = e, this.ayi = i
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -44,9 +45,14 @@ class LordGymItem extends UiPanelBase_1.UiPanelBase {
         return this.syi
     }
     RefreshByLordId(e) {
-        this.syi = e, this.GetItem(3).SetUIActive(!ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(this.syi) || !ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(this.syi));
+        this.syi = e, this.GetItem(3)
+            .SetUIActive(!ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(this.syi) || !
+                ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(this.syi));
         e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(this.syi);
-        this.GetItem(4).SetUIActive(!ModelManager_1.ModelManager.ExchangeRewardModel.GetRewardIfCanExchange(e.RewardId)), this.SetSpriteByPath(e.IconPath, this.GetSprite(2), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.GymTitle)
+        this.GetItem(4)
+            .SetUIActive(!ModelManager_1.ModelManager.ExchangeRewardModel.GetRewardIfCanExchange(e.RewardId)),
+            this.SetSpriteByPath(e.IconPath, this.GetSprite(2), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(1), e.GymTitle)
     }
 }
 exports.LordGymItem = LordGymItem;

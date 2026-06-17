@@ -17,7 +17,8 @@ class ActivityNewPlayerSupportConfig extends ConfigBase_1.ConfigBase {
     GetTrialRoleUnlockDesc() {
         var e = new Map;
         for (const o of this.GetAllTaskConfigs() ?? []) {
-            var r = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(o.ConditionGroup).HintText;
+            var r = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(o.ConditionGroup)
+                .HintText;
             e.set(o.TrialRoleGroupId, r)
         }
         return e

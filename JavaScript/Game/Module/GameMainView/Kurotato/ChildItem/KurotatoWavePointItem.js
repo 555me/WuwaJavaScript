@@ -11,7 +11,8 @@ class KurotatoWavePointItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetLightVisible(e) {
-        this.GetSprite(0).SetUIActive(e)
+        this.GetSprite(0)
+            .SetUIActive(e)
     }
 }
 exports.KurotatoWavePointItem = KurotatoWavePointItem;

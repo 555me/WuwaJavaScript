@@ -16,10 +16,12 @@ class FormationConcertoItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshConcertoInfoView(e, s, t) {
         var o = this.GetTexture(1);
-        o.SetColor(t), this.GetSprite(0).SetColor(t), this.pat !== e.Icon3 && (this.pat = e.Icon3, this.SetElementIcon(e.Icon3, o, s))
+        o.SetColor(t), this.GetSprite(0)
+            .SetColor(t), this.pat !== e.Icon3 && (this.pat = e.Icon3, this.SetElementIcon(e.Icon3, o, s))
     }
     RefreshConcertoProgress(e) {
-        this.GetSprite(0).SetFillAmount(e)
+        this.GetSprite(0)
+            .SetFillAmount(e)
     }
 }
 exports.FormationConcertoItem = FormationConcertoItem;

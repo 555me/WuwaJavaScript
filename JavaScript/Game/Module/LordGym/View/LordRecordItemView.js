@@ -16,7 +16,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class LoadRecordItemView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.tFe = void 0, this.uyi = () => new RoleItem
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this
+            .tFe = void 0, this.uyi = () => new RoleItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,7 +39,19 @@ class LoadRecordItemView extends UiPanelBase_1.UiPanelBase {
     OnDeselected(e) {}
     Refresh(e, t, i) {
         var r, o, n, a = e.MonsterList[0];
-        a ? (r = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterBigIcon(a), this.SetTextureByPath(r, this.GetTexture(7)), r = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterName(a), this.GetText(0).SetText(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_InstanceDungeonRecommendLevel_Text", e.MonsterLevel.toString()), a = ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(e.Id), r = ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(e.Id), this.GetItem(5).SetUIActive(!a || !r), n = void 0 !== (o = ModelManager_1.ModelManager.LordGymModel.LordGymRecord.get(e.Id)), this.GetText(2).SetUIActive(n && a), this.GetText(4).SetUIActive(!n && a && r), this.tFe.SetActive(n), a && n && (this.GetText(2)?.SetText(TimeUtil_1.TimeUtil.GetTimeString(o.Qxs)), this.tFe.RefreshByData(this.cyi(o)))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 49, "领主挑战缺少对应怪物配置", ["id", e.Id])
+        a ? (r = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterBigIcon(a), this.SetTextureByPath(r,
+                    this.GetTexture(7)), r = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterName(a),
+                this.GetText(0)
+                .SetText(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+                    "Text_InstanceDungeonRecommendLevel_Text", e.MonsterLevel.toString()), a = ModelManager_1
+                .ModelManager.LordGymModel.GetLordGymIsUnLock(e.Id), r = ModelManager_1.ModelManager
+                .LordGymModel.GetLastGymFinish(e.Id), this.GetItem(5)
+                .SetUIActive(!a || !r), n = void 0 !== (o = ModelManager_1.ModelManager.LordGymModel
+                    .LordGymRecord.get(e.Id)), this.GetText(2)
+                .SetUIActive(n && a), this.GetText(4)
+                .SetUIActive(!n && a && r), this.tFe.SetActive(n), a && n && (this.GetText(2)
+                    ?.SetText(TimeUtil_1.TimeUtil.GetTimeString(o.Qxs)), this.tFe.RefreshByData(this.cyi(o)))) :
+            Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 49, "领主挑战缺少对应怪物配置", ["id", e.Id])
     }
     cyi(t) {
         var i = Array(EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM);
@@ -66,14 +79,17 @@ class RoleItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
         var r, o = e.Q6n;
         !o || o < 0 ? (this.ApplyEmptyWithoutAddSmallItemGrid({
             Type: 1
-        }), this.myi?.SetUIActive(!0)) : (this.myi?.SetUIActive(!1), o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o), r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_InstanceDungeonRecommendLevel_Text"), r = StringUtils_1.StringUtils.Format(r, e.F6n.toString()), e = {
-            Data: e,
-            ElementId: o.ElementId,
-            Type: 2,
-            ItemConfigId: o.Id,
-            BottomText: r,
-            QualityId: o.QualityId
-        }, this.Apply(e))
+        }), this.myi?.SetUIActive(!0)) : (this.myi?.SetUIActive(!1), o = ConfigManager_1.ConfigManager
+            .RoleConfig.GetRoleConfig(o), r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "Text_InstanceDungeonRecommendLevel_Text"), r = StringUtils_1.StringUtils.Format(r, e.F6n
+                .toString()), e = {
+                Data: e,
+                ElementId: o.ElementId,
+                Type: 2,
+                ItemConfigId: o.Id,
+                BottomText: r,
+                QualityId: o.QualityId
+            }, this.Apply(e))
     }
 }
 //# sourceMappingURL=LordRecordItemView.js.map

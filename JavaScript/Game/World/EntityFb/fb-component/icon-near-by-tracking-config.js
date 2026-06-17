@@ -12,10 +12,12 @@ class IconNearByTrackingConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsIconNearByTrackingConfig(t, i) {
-        return (i || new IconNearByTrackingConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new IconNearByTrackingConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsIconNearByTrackingConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new IconNearByTrackingConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new IconNearByTrackingConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     showRange() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class IconNearByTrackingConfig {
     }
     uiOffset(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     duration() {
         var t = this.bb.__offset(this.bb_pos, 12);

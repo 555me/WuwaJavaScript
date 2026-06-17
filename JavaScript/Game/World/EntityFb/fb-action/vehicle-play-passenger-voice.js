@@ -12,10 +12,12 @@ class VehiclePlayPassengerVoice {
         return this.bb_pos = e, this.bb = s, this
     }
     static getRootAsVehiclePlayPassengerVoice(e, s) {
-        return (s || new VehiclePlayPassengerVoice).__init(e.readInt32(e.position()) + e.position(), e)
+        return (s || new VehiclePlayPassengerVoice)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsVehiclePlayPassengerVoice(e, s) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new VehiclePlayPassengerVoice).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new VehiclePlayPassengerVoice)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     triggerType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class VehiclePlayPassengerVoice {
     }
     triggerPassengers(e) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (e || new play_voice_passengers_config_js_1.PlayVoicePassengersConfig).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (e || new play_voice_passengers_config_js_1.PlayVoicePassengersConfig)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startVehiclePlayPassengerVoice(e) {
         e.startObject(2)

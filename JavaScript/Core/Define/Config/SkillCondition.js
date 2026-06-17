@@ -15,13 +15,16 @@ class SkillCondition {
         return this.conditiontype()
     }
     get ConditionParam() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.conditionparamLength(), this.conditionparamKey, this.conditionparamValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.conditionparamLength(), this.conditionparamKey, this
+            .conditionparamValue, this)
     }
     conditionparamKey(t) {
-        return this.conditionparam(t)?.key()
+        return this.conditionparam(t)
+            ?.key()
     }
     conditionparamValue(t) {
-        return this.conditionparam(t)?.value()
+        return this.conditionparam(t)
+            ?.value()
     }
     get Description() {
         return this.description()
@@ -30,7 +33,8 @@ class SkillCondition {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSkillCondition(t, i) {
-        return (i || new SkillCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SkillCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -45,7 +49,8 @@ class SkillCondition {
     }
     conditionparam(t, i) {
         var s = this.J7.__offset(this.z7, 8);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     conditionparamLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -54,7 +59,8 @@ class SkillCondition {
     description(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.SkillCondition = SkillCondition;

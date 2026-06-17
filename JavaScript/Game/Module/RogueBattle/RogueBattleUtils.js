@@ -21,7 +21,8 @@ class RogueBattleUtils {
             Count: n.m9n,
             IsPreview: !1
         });
-        return t.length <= 0 ? [] : new Array(t[0].Count).fill(t[0].ElementId)
+        return t.length <= 0 ? [] : new Array(t[0].Count)
+            .fill(t[0].ElementId)
     }
     static ConvertElementUnitsToElementInfo(e) {
         return e.map(e => ({

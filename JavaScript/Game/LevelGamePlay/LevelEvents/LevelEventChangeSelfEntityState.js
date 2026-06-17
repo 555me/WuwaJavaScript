@@ -23,10 +23,13 @@ class LevelEventChangeSelfEntityState extends LevelGeneralBase_1.LevelEventBase 
             default:
                 return
         }
-        e && s && (this.tRl = e, e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(s), this.wDe = ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(e), this.CreateWaitEntityTask(this.wDe))
+        e && s && (this.tRl = e, e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(s), this.wDe =
+            ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(e), this.CreateWaitEntityTask(this
+                .wDe))
     }
     ExecuteWhenEntitiesReady() {
-        LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(this.wDe, this.tRl, "LevelEventChangeSelfEntityState"), this.FinishExecute(!0)
+        LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(this.wDe, this.tRl,
+            "LevelEventChangeSelfEntityState"), this.FinishExecute(!0)
     }
     OnReset() {
         this.tRl = 0, this.wDe = 0

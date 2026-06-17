@@ -11,18 +11,27 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../../Manager/ModelManager");
 class TsDecoratorVarCompare extends UE.BTDecorator_BlueprintBase {
     constructor() {
-        super(...arguments), this.CheckType = 0, this.SourceVarContext = void 0, this.TargetVarContext = void 0, this.IsInitTsVariables = !1, this.TsCheckType = 0, this.TsSourceVarContext = void 0, this.TsTargetVarContext = void 0, this.Entity = void 0
+        super(...arguments), this.CheckType = 0, this.SourceVarContext = void 0, this.TargetVarContext = void 0,
+            this.IsInitTsVariables = !1, this.TsCheckType = 0, this.TsSourceVarContext = void 0, this
+            .TsTargetVarContext = void 0, this.Entity = void 0
     }
     Constructor() {
-        this.IsInitTsVariables = !1, this.TsCheckType = 0, this.TsSourceVarContext = void 0, this.TsTargetVarContext = void 0, this.Entity = void 0
+        this.IsInitTsVariables = !1, this.TsCheckType = 0, this.TsSourceVarContext = void 0, this
+            .TsTargetVarContext = void 0, this.Entity = void 0
     }
     InitTsVariables() {
-        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0, this.TsCheckType = this.CheckType, this.TsSourceVarContext = this.SourceVarContext, this.TsTargetVarContext = this.TargetVarContext)
+        this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0, this
+            .TsCheckType = this.CheckType, this.TsSourceVarContext = this.SourceVarContext, this
+            .TsTargetVarContext = this.TargetVarContext)
     }
     PerformConditionCheckAI(e, r) {
         var t = e.AiController;
-        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()]), !1;
-        if (this.InitTsVariables(), this.Entity = t.CharActorComp?.Entity, !this.TsSourceVarContext || !this.TsTargetVarContext) return !1;
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type",
+            e.GetClass()
+            .GetName()
+        ]), !1;
+        if (this.InitTsVariables(), this.Entity = t.CharActorComp?.Entity, !this.TsSourceVarContext || !this
+            .TsTargetVarContext) return !1;
         if ("" === this.TsSourceVarContext.Type || "" === this.TsTargetVarContext.Type) return !1;
         if (this.TsSourceVarContext.Type !== this.TsTargetVarContext.Type) return !1;
         var s = this.GetVarValue(this.TsSourceVarContext),
@@ -60,13 +69,17 @@ class TsDecoratorVarCompare extends UE.BTDecorator_BlueprintBase {
     GetClientValue(e, r) {
         switch (r.Type) {
             case "Boolean":
-                return ControllerHolder_1.ControllerHolder.BlackboardController.GetBooleanValueByEntity(e.Id, r.Key);
+                return ControllerHolder_1.ControllerHolder.BlackboardController.GetBooleanValueByEntity(e.Id, r
+                    .Key);
             case "Float":
-                return ControllerHolder_1.ControllerHolder.BlackboardController.GetFloatValueByEntity(e.Id, r.Key);
+                return ControllerHolder_1.ControllerHolder.BlackboardController.GetFloatValueByEntity(e.Id, r
+                    .Key);
             case "Int":
-                return ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(e.Id, r.Key);
+                return ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(e.Id, r
+                .Key);
             case "String":
-                return ControllerHolder_1.ControllerHolder.BlackboardController.GetStringValueByEntity(e.Id, r.Key);
+                return ControllerHolder_1.ControllerHolder.BlackboardController.GetStringValueByEntity(e.Id, r
+                    .Key);
             default:
                 return
         }
@@ -86,7 +99,8 @@ class TsDecoratorVarCompare extends UE.BTDecorator_BlueprintBase {
         }
     }
     ParseSelfValue(e) {
-        return e.IsClientVariable ? this.GetClientValue(this.Entity, e) : (e = this.Entity?.GetComponent(0)?.GetEntityVar(e.Key), this.ParseValue(e))
+        return e.IsClientVariable ? this.GetClientValue(this.Entity, e) : (e = this.Entity?.GetComponent(0)
+            ?.GetEntityVar(e.Key), this.ParseValue(e))
     }
     ParseOtherValue(e) {
         var r = e.Key,
@@ -94,13 +108,16 @@ class TsDecoratorVarCompare extends UE.BTDecorator_BlueprintBase {
         switch (e.VarRefType) {
             case "Entity":
                 var s = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t);
-                if (s) return e.IsClientVariable ? this.GetClientValue(s.Entity, e) : (s = s.Entity?.GetComponent(0), this.ParseValue(s?.GetEntityVar(r)));
+                if (s) return e.IsClientVariable ? this.GetClientValue(s.Entity, e) : (s = s.Entity
+                    ?.GetComponent(0), this.ParseValue(s?.GetEntityVar(r)));
                 break;
             case "Quest":
-                s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t)?.Tree;
+                s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t)
+                    ?.Tree;
                 return this.ParseValue(s?.GetTreeVarByKey(r));
             case "LevelPlay":
-                s = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(t)?.Tree;
+                s = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(t)
+                    ?.Tree;
                 return this.ParseValue(s?.GetTreeVarByKey(r));
             default:
                 return

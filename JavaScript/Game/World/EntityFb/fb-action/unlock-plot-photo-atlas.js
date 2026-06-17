@@ -11,10 +11,12 @@ class UnlockPlotPhotoAtlas {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsUnlockPlotPhotoAtlas(t, o) {
-        return (o || new UnlockPlotPhotoAtlas).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new UnlockPlotPhotoAtlas)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUnlockPlotPhotoAtlas(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new UnlockPlotPhotoAtlas).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new UnlockPlotPhotoAtlas)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class UnlockPlotPhotoAtlas {
         return t.endObject()
     }
     static createUnlockPlotPhotoAtlas(t, o, s) {
-        return UnlockPlotPhotoAtlas.startUnlockPlotPhotoAtlas(t), UnlockPlotPhotoAtlas.addType(t, o), UnlockPlotPhotoAtlas.addId(t, s), UnlockPlotPhotoAtlas.endUnlockPlotPhotoAtlas(t)
+        return UnlockPlotPhotoAtlas.startUnlockPlotPhotoAtlas(t), UnlockPlotPhotoAtlas.addType(t, o),
+            UnlockPlotPhotoAtlas.addId(t, s), UnlockPlotPhotoAtlas.endUnlockPlotPhotoAtlas(t)
     }
 }
 exports.UnlockPlotPhotoAtlas = UnlockPlotPhotoAtlas;

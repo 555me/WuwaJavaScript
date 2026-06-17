@@ -65,7 +65,8 @@ class DrinksRequireList {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsDrinksRequireList(t, i) {
-        return (i || new DrinksRequireList).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DrinksRequireList)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -90,7 +91,8 @@ class DrinksRequireList {
     drinkneedkey(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     drinklikepoint() {
         var t = this.J7.__offset(this.z7, 16);
@@ -103,7 +105,8 @@ class DrinksRequireList {
     batchingneedkey(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     batchinglikepoint() {
         var t = this.J7.__offset(this.z7, 22);
@@ -116,7 +119,8 @@ class DrinksRequireList {
     ornamentneedkey(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     ornalike() {
         var t = this.J7.__offset(this.z7, 28);
@@ -139,12 +143,15 @@ class DrinksRequireList {
     }
     rolelikesettingArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     scriptname(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     scriptid() {
         var t = this.J7.__offset(this.z7, 36);

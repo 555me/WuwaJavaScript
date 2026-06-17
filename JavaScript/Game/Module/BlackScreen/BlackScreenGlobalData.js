@@ -25,5 +25,6 @@ class BlackScreenGlobalData {
     static ResetGlobalData() {
         this.L0t = void 0, this.D0t = void 0
     }
-}(exports.BlackScreenGlobalData = BlackScreenGlobalData).L0t = void 0, BlackScreenGlobalData.D0t = void 0;
+}(exports.BlackScreenGlobalData = BlackScreenGlobalData)
+.L0t = void 0, BlackScreenGlobalData.D0t = void 0;
 //# sourceMappingURL=BlackScreenGlobalData.js.map

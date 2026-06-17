@@ -16,10 +16,12 @@ class HookLockPoint {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsHookLockPoint(t, i) {
-        return (i || new HookLockPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new HookLockPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHookLockPoint(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HookLockPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HookLockPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class HookLockPoint {
     }
     range(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new sphere_trigger_shape_js_1.SphereTriggerShape).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new sphere_trigger_shape_js_1.SphereTriggerShape)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     matchRoleOptionType(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
@@ -39,7 +42,9 @@ class HookLockPoint {
     }
     matchRoleOptionTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     matchRoleOption(t, i) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -59,11 +64,13 @@ class HookLockPoint {
     }
     cameraGaze(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (t || new camera_gaze_js_1.CameraGaze).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new camera_gaze_js_1.CameraGaze)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     gazeNextPointAfterInteract(t) {
         var i = this.bb.__offset(this.bb_pos, 18);
-        return i ? (t || new gaze_next_point_after_interact_js_1.GazeNextPointAfterInteract).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new gaze_next_point_after_interact_js_1.GazeNextPointAfterInteract)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     inheritSpeed() {
         var t = this.bb.__offset(this.bb_pos, 20);
@@ -83,7 +90,8 @@ class HookLockPoint {
     }
     hookEnableCondition(t) {
         var i = this.bb.__offset(this.bb_pos, 28);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     hookLockCd() {
         var t = this.bb.__offset(this.bb_pos, 30);

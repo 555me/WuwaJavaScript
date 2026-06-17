@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configLanguageDefineByLanguage
     CONFIG_STAT_PREFIX = "configLanguageDefineByLanguageCode.GetConfig(";
 exports.configLanguageDefineByLanguageCode = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (n, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,19 @@ exports.configLanguageDefineByLanguageCode = {
             if (e) {
                 var a = KEY_PREFIX + `#${n})`;
                 const i = ConfigCommon_1.ConfigCommon.GetConfig(a);
-                if (i) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
+                if (i) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), i
             }
-            if (g = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["LanguageCode", n])) {
+            if (g = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, n, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["LanguageCode", n])) {
                 a = void 0;
-                if ([g, a] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["LanguageCode", n]), g) {
-                    const i = LanguageDefine_1.LanguageDefine.getRootAsLanguageDefine(new byte_buffer_1.ByteBuffer(new Uint8Array(a.buffer)));
-                    return e && (g = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(g, i)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
+                if ([g, a] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["LanguageCode", n]),
+                    g) {
+                    const i = LanguageDefine_1.LanguageDefine.getRootAsLanguageDefine(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(a.buffer)));
+                    return e && (g = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(g, i)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

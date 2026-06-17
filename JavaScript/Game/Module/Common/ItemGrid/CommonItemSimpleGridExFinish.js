@@ -12,7 +12,8 @@ class CommonItemSimpleGridExFinish extends CommonItemSimpleGrid_1.CommonItemSimp
         super.OnRegisterComponent(), this.ComponentRegisterInfos.push([5, UE.UIItem])
     }
     SetReceived(e) {
-        this.GetItem(5).SetUIActive(e)
+        this.GetItem(5)
+            .SetUIActive(e)
     }
 }
 exports.CommonItemSimpleGridExFinish = CommonItemSimpleGridExFinish;

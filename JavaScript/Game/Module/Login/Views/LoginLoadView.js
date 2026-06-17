@@ -26,7 +26,8 @@ class LoginLoadView extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalText(this.FEi, e)
     }
     SetProgressSprite(e) {
-        this.GetSprite(0).SetFillAmount(e)
+        this.GetSprite(0)
+            .SetFillAmount(e)
     }
     SetProgressText(e, ...i) {
         LguiUtil_1.LguiUtil.SetLocalText(this.xvi, e, i)

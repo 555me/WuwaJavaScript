@@ -9,7 +9,7 @@ const reference_js_1 = require("./flexbuffers/reference");
 var reference_js_2 = require("./flexbuffers/reference");
 Object.defineProperty(exports, "toReference", {
     enumerable: true,
-    get: function() {
+    get: function () {
         return reference_js_2.toReference;
     }
 });
@@ -20,12 +20,14 @@ function builder() {
 exports.builder = builder;
 
 function toObject(buffer) {
-    return (0, reference_js_1.toReference)(buffer).toObject();
+    return (0, reference_js_1.toReference)(buffer)
+        .toObject();
 }
 exports.toObject = toObject;
 
 function encode(object, size = 2048, deduplicateStrings = true, deduplicateKeys = true, deduplicateKeyVectors = true) {
-    const builder = new builder_js_1.Builder(size > 0 ? size : 2048, deduplicateStrings, deduplicateKeys, deduplicateKeyVectors);
+    const builder = new builder_js_1.Builder(size > 0 ? size : 2048, deduplicateStrings, deduplicateKeys,
+        deduplicateKeyVectors);
     builder.add(object);
     return builder.finish();
 }

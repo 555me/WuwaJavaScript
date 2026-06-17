@@ -11,10 +11,12 @@ class SceneItemNewSplineMoveTarget {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSceneItemNewSplineMoveTarget(e, t) {
-        return (t || new SceneItemNewSplineMoveTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SceneItemNewSplineMoveTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSceneItemNewSplineMoveTarget(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SceneItemNewSplineMoveTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SceneItemNewSplineMoveTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class SceneItemNewSplineMoveTarget {
         return e.endObject()
     }
     static createSceneItemNewSplineMoveTarget(e, t, i, r) {
-        return SceneItemNewSplineMoveTarget.startSceneItemNewSplineMoveTarget(e), SceneItemNewSplineMoveTarget.addType(e, t), SceneItemNewSplineMoveTarget.addEntityId(e, i), SceneItemNewSplineMoveTarget.addIsLookDir(e, r), SceneItemNewSplineMoveTarget.endSceneItemNewSplineMoveTarget(e)
+        return SceneItemNewSplineMoveTarget.startSceneItemNewSplineMoveTarget(e), SceneItemNewSplineMoveTarget
+            .addType(e, t), SceneItemNewSplineMoveTarget.addEntityId(e, i), SceneItemNewSplineMoveTarget
+            .addIsLookDir(e, r), SceneItemNewSplineMoveTarget.endSceneItemNewSplineMoveTarget(e)
     }
 }
 exports.SceneItemNewSplineMoveTarget = SceneItemNewSplineMoveTarget;

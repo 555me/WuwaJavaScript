@@ -28,11 +28,14 @@ class CardDetailFactorDescItem extends GridProxyAbstract_1.GridProxyAbstract {
         let e = "";
         var r = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleFactorConfig(t.FactorConfigId),
             i = r.EntryId,
-            i = (0 < i && (i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEntryConfig(i), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), e = i + e), t.IsActive ? r.Description : r.DeActiveDescription),
+            i = (0 < i && (i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEntryConfig(i),
+                    i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), e = i + e), t.IsActive ? r
+                .Description : r.DeActiveDescription),
             r = t.IsActive ? r.DescriptionParams : r.DeActiveDescriptionParams,
             i = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i), ...r),
             r = (e += i, this.GetText(0));
-        r.SetText(e), r.SetAlpha(t.IsActive ? 1 : .5), this.GetSprite(1).SetUIActive(!t.IsActive)
+        r.SetText(e), r.SetAlpha(t.IsActive ? 1 : .5), this.GetSprite(1)
+            .SetUIActive(!t.IsActive)
     }
 }
 exports.CardDetailFactorDescItem = CardDetailFactorDescItem;

@@ -10,7 +10,8 @@ class TimerNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && (e = e.Condition).Type === IQuest_1.EChildQuest.Timer && (this.TimerUiConfig = e.UiConfig, !0)
+        return !!super.OnCreate(e) && (e = e.Condition)
+            .Type === IQuest_1.EChildQuest.Timer && (this.TimerUiConfig = e.UiConfig, !0)
     }
 }
 exports.TimerNode = TimerNode;

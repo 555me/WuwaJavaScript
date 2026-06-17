@@ -13,9 +13,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class InfluenceDisplayItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.yGe = void 0, this.Tsi = 0, this.Lsi = 0, this.j5e = void 0, this.Xy = 0, this.Lke = () => {
+        super(), this.yGe = void 0, this.Tsi = 0, this.Lsi = 0, this.j5e = void 0, this.Xy = 0, this.Lke =
+    () => {
             var t = this.IsUnLock();
-            return t || ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InfluenceLockTips"), t
+            return t || ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InfluenceLockTips"),
+                t
         }, this.Dsi = t => {
             1 === t ? this.SetActiveToggleState() : this.Rsi(), this.j5e?.(t, this.Xy)
         }, this.CreateThenShowByActor(t.GetOwner())
@@ -38,7 +40,9 @@ class InfluenceDisplayItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(2).CanExecuteChange.Bind(this.Lke), this.yGe = new ContentItem(this.GetItem(8)), this.yGe.SetActive(!1)
+        this.GetExtendToggle(2)
+            .CanExecuteChange.Bind(this.Lke), this.yGe = new ContentItem(this.GetItem(8)), this.yGe.SetActive(!
+                1)
     }
     OnBeforeDestroy() {
         var t = this.GetExtendToggle(2);
@@ -50,7 +54,8 @@ class InfluenceDisplayItem extends UiPanelBase_1.UiPanelBase {
         e && (this.Tsi = e.Relation), this.Usi(t, i), this.K8e()
     }
     SetToggleState(t, i = !1) {
-        this.GetExtendToggle(2).SetToggleState(t, i)
+        this.GetExtendToggle(2)
+            .SetToggleState(t, i)
     }
     SetToggleFunction(t) {
         this.j5e = t
@@ -59,7 +64,8 @@ class InfluenceDisplayItem extends UiPanelBase_1.UiPanelBase {
         this.Xy = t
     }
     SetActiveToggleState() {
-        this.yGe.SetActive(!0), this.yGe.BindRedDot(), this.GetItem(10).SetUIActive(!1)
+        this.yGe.SetActive(!0), this.yGe.BindRedDot(), this.GetItem(10)
+            .SetUIActive(!1)
     }
     SetDisActiveToggleState() {
         this.SetToggleState(0), this.Rsi()
@@ -71,7 +77,18 @@ class InfluenceDisplayItem extends UiPanelBase_1.UiPanelBase {
         var e = this.GetText(0),
             s = this.GetText(1),
             n = this.GetTexture(9);
-        this.GetItem(5).SetUIActive(1 === this.Tsi), this.GetItem(3).SetUIActive(2 === this.Tsi), this.GetItem(6).SetUIActive(3 === this.Tsi), this.GetItem(7).SetUIActive(0 === this.Tsi), 0 === this.Tsi ? (e.SetUIActive(!1), n.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalText(s, "InfluenceLockName")) : (e = ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(t), s = this.GetText(0), e.ExtraDesc ? (s.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(s, e.ExtraDesc)) : s.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title), this.yGe.UpdateItem(t, i, this.Tsi), 2 === this.Tsi && (s = ModelManager_1.ModelManager.InfluenceReputationModel.GetReputationProgress(t), this.GetSprite(4).SetFillAmount(s.Current / s.Max)), n.SetUIActive(!0), this.SetTextureByPath(e.Logo, n))
+        this.GetItem(5)
+            .SetUIActive(1 === this.Tsi), this.GetItem(3)
+            .SetUIActive(2 === this.Tsi), this.GetItem(6)
+            .SetUIActive(3 === this.Tsi), this.GetItem(7)
+            .SetUIActive(0 === this.Tsi), 0 === this.Tsi ? (e.SetUIActive(!1), n.SetUIActive(!1), LguiUtil_1
+                .LguiUtil.SetLocalText(s, "InfluenceLockName")) : (e = ConfigManager_1.ConfigManager
+                .InfluenceConfig.GetInfluenceConfig(t), s = this.GetText(0), e.ExtraDesc ? (s.SetUIActive(!0),
+                    LguiUtil_1.LguiUtil.SetLocalTextNew(s, e.ExtraDesc)) : s.SetUIActive(!1), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(1), e.Title), this.yGe.UpdateItem(t, i, this.Tsi), 2 ===
+                this.Tsi && (s = ModelManager_1.ModelManager.InfluenceReputationModel.GetReputationProgress(t),
+                    this.GetSprite(4)
+                    .SetFillAmount(s.Current / s.Max)), n.SetUIActive(!0), this.SetTextureByPath(e.Logo, n))
     }
     K8e() {
         RedDotController_1.RedDotController.BindRedDot("InfluenceReward", this.GetItem(10), void 0, this.Lsi)
@@ -110,7 +127,11 @@ class ContentItem extends UiPanelBase_1.UiPanelBase {
     Usi(t) {
         var i = this.GetButton(1),
             e = this.GetText(3);
-        1 === t ? (i.RootUIComp.SetUIActive(!1), e.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(e, "InfluenceBelongTips")) : 3 === t ? (i.RootUIComp.SetUIActive(!1), e.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(e, "InfluenceHostilityTips")) : 2 === t ? (i.RootUIComp.SetUIActive(!0), e.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("InfluenceReputation", 10, "出现未知关系类型", ["Relation", t])
+        1 === t ? (i.RootUIComp.SetUIActive(!1), e.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(e,
+            "InfluenceBelongTips")) : 3 === t ? (i.RootUIComp.SetUIActive(!1), e.SetUIActive(!0), LguiUtil_1
+            .LguiUtil.SetLocalText(e, "InfluenceHostilityTips")) : 2 === t ? (i.RootUIComp.SetUIActive(!0),
+            e.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("InfluenceReputation", 10,
+            "出现未知关系类型", ["Relation", t])
     }
     Asi() {
         var t = ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(this.Lsi);

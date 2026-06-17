@@ -7,9 +7,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class MotorFightTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.ActivityData = void 0, this.OnToggleClickCallBack = t => {}, this.N8e = () => {
-            this.OnToggleClickCallBack(this.Pe.Id)
-        }
+        super(...arguments), this.Pe = void 0, this.ActivityData = void 0, this.OnToggleClickCallBack = t => {},
+            this.N8e = () => {
+                this.OnToggleClickCallBack(this.Pe.Id)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,14 +24,16 @@ class MotorFightTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, i) {
         this.Pe = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.TabTitle);
         t = this.ActivityData.IsTaskHasRedDotByTab(t.Id);
-        this.GetItem(2)?.SetUIActive(t)
+        this.GetItem(2)
+            ?.SetUIActive(t)
     }
     GetKey(t, e) {
         return t.Id
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(t)
+        this.GetExtendToggle(0)
+            .SetToggleState(t)
     }
     OnSelected(t) {
         this.SetToggleState(!0)

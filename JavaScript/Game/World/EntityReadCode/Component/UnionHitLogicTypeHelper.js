@@ -32,7 +32,8 @@ class UnionHitLogicTypeHelper {
             case fb_component_1.UnionHitLogicType.HitLogicChangeLockState:
                 return FbHitLogicChangeLockState_1.FbHitLogicChangeLockState.Create(t);
             case fb_component_1.UnionHitLogicType.HitLogicChangeNextAndLockTargetState:
-                return FbHitLogicChangeNextAndLockTargetState_1.FbHitLogicChangeNextAndLockTargetState.Create(t);
+                return FbHitLogicChangeNextAndLockTargetState_1.FbHitLogicChangeNextAndLockTargetState.Create(
+                t);
             case fb_component_1.UnionHitLogicType.HitLogicChangeNextState:
                 return FbHitLogicChangeNextState_1.FbHitLogicChangeNextState.Create(t);
             case fb_component_1.UnionHitLogicType.HitLogicChangeTargetState:

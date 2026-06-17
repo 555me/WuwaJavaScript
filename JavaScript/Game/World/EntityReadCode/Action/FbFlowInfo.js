@@ -7,7 +7,10 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     UnionVarContextHelper_1 = require("./UnionVarContextHelper");
 class FbFlowInfo {
     constructor(t) {
-        this.FbDataInternal = t, this.Ixh = !1, this.Txh = void 0, this.bxh = !1, this.Lxh = void 0, this.Axh = !1, this.xxh = void 0, this.Rxh = !1, this.wxh = void 0, this.tgh = !1, this.FFe = 0, this.x_h = !1, this.FGi = void 0, this.MMh = !1, this.EMh = 0, this.ogh = !1, this.ngh = !1, this.Pxh = !1, this.Uxh = void 0, this.Dxh = !1, this.Bxh = void 0
+        this.FbDataInternal = t, this.Ixh = !1, this.Txh = void 0, this.bxh = !1, this.Lxh = void 0, this.Axh = !1,
+            this.xxh = void 0, this.Rxh = !1, this.wxh = void 0, this.tgh = !1, this.FFe = 0, this.x_h = !1, this
+            .FGi = void 0, this.MMh = !1, this.EMh = 0, this.ogh = !1, this.ngh = !1, this.Pxh = !1, this.Uxh =
+            void 0, this.Dxh = !1, this.Bxh = void 0
     }
     static Create(t) {
         if (t) return new FbFlowInfo(t)
@@ -56,7 +59,9 @@ class FbFlowInfo {
     }
     get VarContext() {
         var t, i;
-        return !this.Pxh && (this.Pxh = !0, t = this.FbDataInternal.varContextType(), i = UnionVarContextHelper_1.UnionVarContextHelper.GetUnionVarContextObject(t)) && (this.Uxh = UnionVarContextHelper_1.UnionVarContextHelper.ReadUnionVarContext(t, this.FbDataInternal.varContext(i))), this.Uxh
+        return !this.Pxh && (this.Pxh = !0, t = this.FbDataInternal.varContextType(), i = UnionVarContextHelper_1
+            .UnionVarContextHelper.GetUnionVarContextObject(t)) && (this.Uxh = UnionVarContextHelper_1
+            .UnionVarContextHelper.ReadUnionVarContext(t, this.FbDataInternal.varContext(i))), this.Uxh
     }
     get States() {
         if (!this.Dxh) {

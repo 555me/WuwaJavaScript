@@ -27,16 +27,19 @@ class SheriffShopMenuItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e) {
-        this.Level = e, this.GetText(1).ShowTextNew(SheriffDefine_1.sheriffShopTabMenuName[this.Level] ?? "")
+        this.Level = e, this.GetText(1)
+            .ShowTextNew(SheriffDefine_1.sheriffShopTabMenuName[this.Level] ?? "")
     }
     SetOnClickToggleItem(e) {
         this.G6m = e
     }
     SetDeselect() {
-        this.GetExtendToggle(0).SetToggleState(0)
+        this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     SetSelect() {
-        this.GetExtendToggle(0).SetToggleState(1)
+        this.GetExtendToggle(0)
+            .SetToggleState(1)
     }
 }
 exports.SheriffShopMenuItem = SheriffShopMenuItem;

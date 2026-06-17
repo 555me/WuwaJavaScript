@@ -7,9 +7,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class AdvanceNoticeThumbItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.OnItemToggleClickDelegate = void 0, this.CanItemToggleChangeDelegate = void 0, this.SV1 = () => {
-            this.Pe && this.OnItemToggleClickDelegate?.(this.Pe, this.GridIndex)
-        }, this.aPm = () => !!this.Pe && (this.CanItemToggleChangeDelegate?.(this.Pe, this.GridIndex) ?? !0)
+        super(...arguments), this.Pe = void 0, this.OnItemToggleClickDelegate = void 0, this
+            .CanItemToggleChangeDelegate = void 0, this.SV1 = () => {
+                this.Pe && this.OnItemToggleClickDelegate?.(this.Pe, this.GridIndex)
+            }, this.aPm = () => !!this.Pe && (this.CanItemToggleChangeDelegate?.(this.Pe, this.GridIndex) ?? !0)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,13 +25,18 @@ class AdvanceNoticeThumbItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.aPm)
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.aPm)
     }
     Refresh(t, i, s) {
-        this.Pe = t, this.SetTextureByPath(t.BgTexturePath, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.NameTextId), this.GetItem(3).SetUIActive(t.ShowLine), this.RefreshToggleState(t.IsSelected)
+        this.Pe = t, this.SetTextureByPath(t.BgTexturePath, this.GetTexture(1)), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(2), t.NameTextId), this.GetItem(3)
+            .SetUIActive(t.ShowLine), this.RefreshToggleState(t.IsSelected)
     }
     RefreshToggleState(t) {
-        this.GetSprite(4).SetUIActive(t), this.GetExtendToggle(0).SetToggleState(t ? 1 : 0)
+        this.GetSprite(4)
+            .SetUIActive(t), this.GetExtendToggle(0)
+            .SetToggleState(t ? 1 : 0)
     }
 }
 exports.AdvanceNoticeThumbItem = AdvanceNoticeThumbItem;

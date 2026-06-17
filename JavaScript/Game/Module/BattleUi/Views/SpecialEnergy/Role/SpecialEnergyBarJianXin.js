@@ -14,12 +14,16 @@ class SpecialEnergyBarJianXin extends SpecialEnergyBarPointGraduate_1.SpecialEne
     }
     RefreshBarPercent(t = !1) {
         let i = this.PercentMachine.GetCurPercent();
-        1 === this.PercentMachine.GetTargetPercent() && (i = 1), this.IsKeyEnable = i >= this.Config.DisableKeyOnPercent;
+        1 === this.PercentMachine.GetTargetPercent() && (i = 1), this.IsKeyEnable = i >= this.Config
+            .DisableKeyOnPercent;
         let s = !0,
             e = !1;
-        if (t ? s = i < 1 : i > this.LastPercent ? (e = 1 <= i, s = !e) : i < this.LastPercent && (e = i <= 0, s = e), this.SlotItem.UpdatePercentWithVisible(i, s, e, t, e && s ? 0 : this.LastPercent), this.PointItem.UpdatePercentWithVisible(i, !s, e, t), e || t)
+        if (t ? s = i < 1 : i > this.LastPercent ? (e = 1 <= i, s = !e) : i < this.LastPercent && (e = i <= 0,
+                s = e), this.SlotItem.UpdatePercentWithVisible(i, s, e, t, e && s ? 0 : this.LastPercent), this
+            .PointItem.UpdatePercentWithVisible(i, !s, e, t), e || t)
             for (const r of this.GraduateItemList) r.SetUIActive(!s);
-        this.KeyItem?.RefreshKeyEnable(this.IsKeyEnable, t), 0 === i && (this.zmt = this.LastPercent), this.LastPercent = i
+        this.KeyItem?.RefreshKeyEnable(this.IsKeyEnable, t), 0 === i && (this.zmt = this.LastPercent), this
+            .LastPercent = i
     }
 }
 exports.SpecialEnergyBarJianXin = SpecialEnergyBarJianXin;

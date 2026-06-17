@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configFogTextureConfigByBlockA
     CONFIG_STAT_PREFIX = "configFogTextureConfigByBlockAndMapIdAndGravity.GetConfig(";
 exports.configFogTextureConfigByBlockAndMapIdAndGravity = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, n, i, t = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,22 @@ exports.configFogTextureConfigByBlockAndMapIdAndGravity = {
             if (t) {
                 var C = KEY_PREFIX + `#${o}#${n}#${i})`;
                 const a = ConfigCommon_1.ConfigCommon.GetConfig(C);
-                if (a) return e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if (a) return e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), a
             }
-            if (g = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, n, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 3, i, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Block", o], ["MapId", n], ["GravityFlip", i])) {
+            if (g = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, n, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(
+                    handleId, 3, i, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...
+                    logPair, ["Block", o], ["MapId", n], ["GravityFlip", i])) {
                 C = void 0;
-                if ([g, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Block", o], ["MapId", n], ["GravityFlip", i]), g) {
-                    const a = FogTextureConfig_1.FogTextureConfig.getRootAsFogTextureConfig(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
-                    return t && (g = KEY_PREFIX + `#${o}#${n}#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(g, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if ([g, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Block", o], [
+                        "MapId", n
+                    ], ["GravityFlip", i]), g) {
+                    const a = FogTextureConfig_1.FogTextureConfig.getRootAsFogTextureConfig(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(C.buffer)));
+                    return t && (g = KEY_PREFIX + `#${o}#${n}#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(g,
+                            a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(),
+                        getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

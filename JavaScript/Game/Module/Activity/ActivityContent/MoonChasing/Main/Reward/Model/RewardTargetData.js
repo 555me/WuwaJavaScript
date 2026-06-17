@@ -13,7 +13,8 @@ const Protocol_1 = require("../../../../../../../../Core/Define/Net/Protocol"),
     };
 class RewardTargetData {
     constructor(t) {
-        this.Id = t, this.Status = Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetRunning, this.sOn = new TaskData_1.TaskData, this.Current = 0, this.Target = 1
+        this.Id = t, this.Status = Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetRunning, this.sOn =
+            new TaskData_1.TaskData, this.Current = 0, this.Target = 1
     }
     IsFinished() {
         return this.Status === Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetFinish
@@ -24,7 +25,8 @@ class RewardTargetData {
     GetRewardList() {
         var t, r, e = ConfigManager_1.ConfigManager.MoonChasingRewardConfig.GetRewardTargetById(this.Id),
             o = [];
-        for ([t, r] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e.TargetReward).DropPreview) o.push([{
+        for ([t, r] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e.TargetReward)
+            .DropPreview) o.push([{
             ItemId: t,
             IncId: 0
         }, r]);
@@ -32,7 +34,11 @@ class RewardTargetData {
     }
     ConvertToTaskData() {
         var t = ConfigManager_1.ConfigManager.MoonChasingRewardConfig.GetRewardTargetById(this.Id);
-        return this.sOn.TaskId = this.Id, this.sOn.IsFinished = this.IsFinished(), this.sOn.IsTaken = this.IsTaken(), this.sOn.Status = taskStateResolver[this.Status], this.sOn.RewardList = this.GetRewardList(), this.sOn.Current = this.Current, this.sOn.Target = this.Target, this.sOn.JumpId = t.TargetFunc, this.sOn.TitleTextId = t.TargetName, this.sOn.ReceiveDelegate = ControllerHolder_1.ControllerHolder.MoonChasingController.TrackMoonTargetRewardRequest, this.sOn
+        return this.sOn.TaskId = this.Id, this.sOn.IsFinished = this.IsFinished(), this.sOn.IsTaken = this
+        .IsTaken(), this.sOn.Status = taskStateResolver[this.Status], this.sOn.RewardList = this.GetRewardList(),
+            this.sOn.Current = this.Current, this.sOn.Target = this.Target, this.sOn.JumpId = t.TargetFunc, this.sOn
+            .TitleTextId = t.TargetName, this.sOn.ReceiveDelegate = ControllerHolder_1.ControllerHolder
+            .MoonChasingController.TrackMoonTargetRewardRequest, this.sOn
     }
 }
 exports.RewardTargetData = RewardTargetData;

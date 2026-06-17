@@ -14,7 +14,8 @@ class BusinessHelperViewController {
         }, this.BackToLastState = () => {
             this.R1a ? this.SkipToHelpPanel() : this.Yzt.CloseMe()
         }, this.OpenHelpView = () => {
-            this.R1a ? HelpController_1.HelpController.OpenHelpById(INTERACTIVE_HELPID) : HelpController_1.HelpController.OpenHelpById(HELP_HELPID)
+            this.R1a ? HelpController_1.HelpController.OpenHelpById(INTERACTIVE_HELPID) : HelpController_1
+                .HelpController.OpenHelpById(HELP_HELPID)
         }
     }
     RegisterView(i) {

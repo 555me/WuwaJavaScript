@@ -13,10 +13,12 @@ class MonsterComponent {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsMonsterComponent(t, s) {
-        return (s || new MonsterComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new MonsterComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMonsterComponent(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new MonsterComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new MonsterComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +30,8 @@ class MonsterComponent {
     }
     bossViewConfig(t) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (t || new boss_state_view_config_js_1.BossStateViewConfig).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new boss_state_view_config_js_1.BossStateViewConfig)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     initGasTag(t, s) {
         var i = this.bb.__offset(this.bb_pos, 10);
@@ -44,7 +47,8 @@ class MonsterComponent {
     }
     performConfig(t) {
         var s = this.bb.__offset(this.bb_pos, 14);
-        return s ? (t || new monster_perform_config_js_1.MonsterPerformConfig).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new monster_perform_config_js_1.MonsterPerformConfig)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     shareLifeSubMonsterIds(t) {
         var s = this.bb.__offset(this.bb_pos, 16);
@@ -56,7 +60,9 @@ class MonsterComponent {
     }
     shareLifeSubMonsterIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 16);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startMonsterComponent(t) {
         t.startObject(7)

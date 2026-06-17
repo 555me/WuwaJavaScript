@@ -16,7 +16,8 @@ class TsTaskChangeNpcAbpState extends TsTaskAbortImmediatelyBase_1.default {
     ReceiveExecuteAI(e, t) {
         var s = e.AiController;
         if (s) {
-            const i = (s.CharActorComp?.Entity)?.GetComponent(202);
+            const i = (s.CharActorComp?.Entity)
+                ?.GetComponent(202);
             i ? this.Handle = TimerSystem_1.TimerSystem.Delay(() => {
                 this.Handle = void 0, i.PerformSwitchState(3, {
                     TargetStateName: this.TargetState,
@@ -26,7 +27,10 @@ class TsTaskChangeNpcAbpState extends TsTaskAbortImmediatelyBase_1.default {
                     this.FinishExecute(!0)
                 })
             }, DEFAULT_BLEND_TIME) : this.FinishExecute(!0)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()]), this.FinishExecute(!0)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e
+            .GetClass()
+            .GetName()
+        ]), this.FinishExecute(!0)
     }
     OnAbort() {
         this.Handle && TimerSystem_1.TimerSystem.Remove(this.Handle), this.Handle = void 0

@@ -38,5 +38,6 @@ class MapLogger {
         var o = MapLogger.bpl.get(g) ?? 0;
         MapLogger.bpl.set(g, ++o)
     }
-}(exports.MapLogger = MapLogger).bpl = new Map;
+}(exports.MapLogger = MapLogger)
+.bpl = new Map;
 //# sourceMappingURL=MapLogger.js.map

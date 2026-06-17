@@ -14,7 +14,8 @@ class PayRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.UMC = void 0, this.$Ge = () => {
             var e = this.xMC();
-            e ? this.BMC(e) : (UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(10), this.CloseMe())
+            e ? this.BMC(e) : (UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(10), this
+                .CloseMe())
         }, this.JSi = () => {
             this.UiViewSequence?.PlaySequencePurely("Start01", !0)
         }, this.dSt = () => {
@@ -76,7 +77,8 @@ class PayRewardView extends UiViewBase_1.UiViewBase {
     }
     BMC(e) {
         this.UMC?.OnRefreshRewardView(e);
-        e = e.GetRewardInfo().AudioId;
+        e = e.GetRewardInfo()
+            .AudioId;
         ItemRewardController_1.ItemRewardController.PlayAudio(e)
     }
     OnAfterPlayStartSequence() {
@@ -89,7 +91,9 @@ class PayRewardView extends UiViewBase_1.UiViewBase {
         this.UiViewSequence.StopSequenceByKey("Switch")
     }
     OnBeforeDestroy() {
-        this.UMC?.HandleCloseCallback(), this.UMC?.Destroy(), this.UMC = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCloseRewardView), ModelManager_1.ModelManager.ItemRewardModel.ClearCurrentRewardData()
+        this.UMC?.HandleCloseCallback(), this.UMC?.Destroy(), this.UMC = void 0, EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.OnCloseRewardView), ModelManager_1.ModelManager.ItemRewardModel
+            .ClearCurrentRewardData()
     }
     xMC() {
         var e = ModelManager_1.ModelManager.ItemRewardModel.CacheCommonRewardDataList;

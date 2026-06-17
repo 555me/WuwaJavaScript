@@ -7,7 +7,9 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbCharacterGroupNew_1 = require("./FbCharacterGroupNew");
 class FbAddTrialCharacter {
     constructor(t) {
-        this.FbDataInternal = t, this.USh = !1, this.DSh = 0, this.NSh = !1, this.VSh = void 0, this.wSh = !1, this.PSh = void 0, this._Eh = !1, this.cEh = !1, this.uEh = !1, this.dEh = !1, this.mEh = !1, this.CEh = !1, this.gEh = !1, this.fEh = void 0, this.pEh = !1, this.vEh = !1, this.Zch = !1, this.euh = void 0
+        this.FbDataInternal = t, this.USh = !1, this.DSh = 0, this.NSh = !1, this.VSh = void 0, this.wSh = !1, this
+            .PSh = void 0, this._Eh = !1, this.cEh = !1, this.uEh = !1, this.dEh = !1, this.mEh = !1, this.CEh = !1,
+            this.gEh = !1, this.fEh = void 0, this.pEh = !1, this.vEh = !1, this.Zch = !1, this.euh = void 0
     }
     static Create(t) {
         if (t) return new FbAddTrialCharacter(t)
@@ -46,7 +48,8 @@ class FbAddTrialCharacter {
         return this.mEh || (this.mEh = !0, this.CEh = this.FbDataInternal.createAiCharacter()), this.CEh
     }
     get ActiveRange() {
-        return this.gEh || (this.gEh = !0, this.fEh = FbActiveRange_1.FbActiveRange.Create(this.FbDataInternal.activeRange())), this.fEh
+        return this.gEh || (this.gEh = !0, this.fEh = FbActiveRange_1.FbActiveRange.Create(this.FbDataInternal
+            .activeRange())), this.fEh
     }
     get EnableMapAndTeleport() {
         return this.pEh || (this.pEh = !0, this.vEh = this.FbDataInternal.enableMapAndTeleport()), this.vEh

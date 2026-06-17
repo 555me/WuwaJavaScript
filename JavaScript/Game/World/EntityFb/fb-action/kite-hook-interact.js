@@ -11,10 +11,12 @@ class KiteHookInteract {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsKiteHookInteract(t, e) {
-        return (e || new KiteHookInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new KiteHookInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsKiteHookInteract(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new KiteHookInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new KiteHookInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class KiteHookInteract {
         return t.endObject()
     }
     static createKiteHookInteract(t, e, i) {
-        return KiteHookInteract.startKiteHookInteract(t), KiteHookInteract.addType(t, e), KiteHookInteract.addEntityId(t, i), KiteHookInteract.endKiteHookInteract(t)
+        return KiteHookInteract.startKiteHookInteract(t), KiteHookInteract.addType(t, e), KiteHookInteract
+            .addEntityId(t, i), KiteHookInteract.endKiteHookInteract(t)
     }
 }
 exports.KiteHookInteract = KiteHookInteract;

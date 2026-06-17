@@ -11,10 +11,12 @@ class TowerDungeonPrefabConfig {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsTowerDungeonPrefabConfig(e, r) {
-        return (r || new TowerDungeonPrefabConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new TowerDungeonPrefabConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsTowerDungeonPrefabConfig(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new TowerDungeonPrefabConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new TowerDungeonPrefabConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class TowerDungeonPrefabConfig {
         return e.endObject()
     }
     static createTowerDungeonPrefabConfig(e, r, t) {
-        return TowerDungeonPrefabConfig.startTowerDungeonPrefabConfig(e), TowerDungeonPrefabConfig.addType(e, r), TowerDungeonPrefabConfig.addIndex(e, t), TowerDungeonPrefabConfig.endTowerDungeonPrefabConfig(e)
+        return TowerDungeonPrefabConfig.startTowerDungeonPrefabConfig(e), TowerDungeonPrefabConfig.addType(e, r),
+            TowerDungeonPrefabConfig.addIndex(e, t), TowerDungeonPrefabConfig.endTowerDungeonPrefabConfig(e)
     }
 }
 exports.TowerDungeonPrefabConfig = TowerDungeonPrefabConfig;

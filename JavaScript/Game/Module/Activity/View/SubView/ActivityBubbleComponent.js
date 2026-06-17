@@ -20,7 +20,8 @@ class ActivityBubbleComponent {
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
         if (!t) return this.HideBubble(), !1;
         this.ShowBubble(), this.prg(t, this.grg, !1);
-        t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(this.L2e(e.BubbleEndShowTime)).CountDownText;
+        t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(this.L2e(e.BubbleEndShowTime))
+            .CountDownText;
         return t && this.Crg.SetText(t), !0
     }
     ShowBubble() {
@@ -31,7 +32,10 @@ class ActivityBubbleComponent {
     }
     CheckToUpdateBubbleClickState() {
         var e;
-        return !(!this.vrg || 0 === this.Pe.BubbleType) && (e = ModelManager_1.ModelManager.ActivityModel.CheckBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType), ModelManager_1.ModelManager.ActivityModel.SetBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType), e !== ModelManager_1.ModelManager.ActivityModel.CheckBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType))
+        return !(!this.vrg || 0 === this.Pe.BubbleType) && (e = ModelManager_1.ModelManager.ActivityModel
+            .CheckBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType), ModelManager_1.ModelManager.ActivityModel
+            .SetBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType), e !== ModelManager_1.ModelManager
+            .ActivityModel.CheckBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType))
     }
     GetIsShowBubble() {
         return this.vrg
@@ -40,7 +44,8 @@ class ActivityBubbleComponent {
         var t = TimeUtil_1.TimeUtil.GetServerTime();
         return Math.max(e - t, 1)
     }
-}(exports.ActivityBubbleComponent = ActivityBubbleComponent).yrg = new Map([
+}(exports.ActivityBubbleComponent = ActivityBubbleComponent)
+.yrg = new Map([
     [1, "WhiteTimeIcon"],
     [2, "YellowTimeIcon"],
     [3, "RedTimeIcon"]

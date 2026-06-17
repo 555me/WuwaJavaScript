@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MapExploreToolUsingInfo = void 0;
 class MapExploreToolUsingInfo {
     constructor() {
-        this.CharId = 0, this.SkillId = 0, this.PhantomSkillId = 0, this.Pos = void 0, this.Rot = void 0, this.MarkId = void 0, this.MarkType = void 0
+        this.CharId = 0, this.SkillId = 0, this.PhantomSkillId = 0, this.Pos = void 0, this.Rot = void 0, this
+            .MarkId = void 0, this.MarkType = void 0
     }
 }
 exports.MapExploreToolUsingInfo = MapExploreToolUsingInfo;

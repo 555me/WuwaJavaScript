@@ -121,9 +121,12 @@ class MenuData {
     }
     get CustomTitleArgs() {}
     GetEnable() {
-        if (this.FunctionId === GameSettingsDefine_1.EFunction.MobileGamepadMode) return 1 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.MobileGamepadMode);
-        if (this.FunctionId === GameSettingsDefine_1.EFunction.Filter) return 1 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
-        if (this.FunctionId === GameSettingsDefine_1.EFunction.EyeProtection) return 2 === ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
+        if (this.FunctionId === GameSettingsDefine_1.EFunction.MobileGamepadMode) return 1 === ModelManager_1
+            .ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.MobileGamepadMode);
+        if (this.FunctionId === GameSettingsDefine_1.EFunction.Filter) return 1 === ModelManager_1.ModelManager
+            .MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
+        if (this.FunctionId === GameSettingsDefine_1.EFunction.EyeProtection) return 2 === ModelManager_1
+            .ModelManager.MenuModel?.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.ImageDisplayMode);
         if (this.FunctionId === GameSettingsDefine_1.EFunction.HDR) return UE.KuroGISystem.CheckWindowsSupportHDR();
         if (this.RHg()) return !1;
         for (var [e, t] of this.gac) {
@@ -138,7 +141,8 @@ class MenuData {
         e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
         if (!e) return !1;
         let t = void 0;
-        return !!(t = 12 !== e.InstSubType ? MenuDefine_1.disableSettingsInstMap.get(e.InstSubType) : MenuDefine_1.disableSettingsWorldInstMap.get(e.WorldDungeonSubType)) && t.includes(this.FunctionId)
+        return !!(t = 12 !== e.InstSubType ? MenuDefine_1.disableSettingsInstMap.get(e.InstSubType) : MenuDefine_1
+            .disableSettingsWorldInstMap.get(e.WorldDungeonSubType)) && t.includes(this.FunctionId)
     }
     get EnableRedDot() {
         return !1
@@ -167,7 +171,9 @@ class MenuData {
                 if (void 0 !== i && t.includes(i)) {
                     t = ModelManager_1.ModelManager.MenuModel?.GetMenuDataByFunctionId(e);
                     if (void 0 !== t) {
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "检查禁用覆写文本-找到源菜单数据", ["sourceMenuData", t.FunctionId]);
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "检查禁用覆写文本-找到源菜单数据", ["sourceMenuData",
+                            t.FunctionId
+                        ]);
                         i = t.DisableOverrideText?.get(this.FunctionId);
                         if (void 0 !== i) return i
                     }
@@ -201,12 +207,17 @@ class MenuData {
     }
     IsRecommendIndex(e) {
         var t;
-        return this.FunctionId === GameSettingsDefine_1.EFunction.IMAGEQUALITY && !ModelManager_1.ModelManager.MenuModel.IsImageQualityCustom && void 0 !== (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv()) && this.OptionsValueList.indexOf(t) === e
+        return this.FunctionId === GameSettingsDefine_1.EFunction.IMAGEQUALITY && !ModelManager_1.ModelManager
+            .MenuModel.IsImageQualityCustom && void 0 !== (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender
+                .GetRecommendQualityLv()) && this.OptionsValueList.indexOf(t) === e
     }
     GetDetailSpritePath() {
         var e;
         let t = void 0;
-        return e = 0 < this.GetDetailPopId() ? MenuDefine_1.MENU_DETAIL_SPRITE_POP : MenuDefine_1.MENU_DETAIL_SPRITE_TEXT, t = this.CanClickWhenDisable ? e : MenuDefine_1.MENU_DETAIL_SPRITE_LOCK, [(e ? ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(e) : void 0) ?? "", (t ? ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(t) : void 0) ?? ""]
+        return e = 0 < this.GetDetailPopId() ? MenuDefine_1.MENU_DETAIL_SPRITE_POP : MenuDefine_1
+            .MENU_DETAIL_SPRITE_TEXT, t = this.CanClickWhenDisable ? e : MenuDefine_1.MENU_DETAIL_SPRITE_LOCK, [(e ?
+                ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(e) : void 0) ?? "", (t ?
+                ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(t) : void 0) ?? ""]
     }
 }
 exports.MenuData = MenuData;

@@ -15,7 +15,8 @@ const UE = require("ue"),
     DockyardInteractPanel_1 = require("./DockyardInteractPanel");
 class DockyardInteractView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.jXl = void 0, this.lqe = void 0, this.HXl = void 0, this.WXl = void 0, this.HLn = void 0
+        super(...arguments), this.jXl = void 0, this.lqe = void 0, this.HXl = void 0, this.WXl = void 0, this
+            .HLn = void 0
     }
     OnRegisterComponent() {
         this.QXl(), this.ComponentRegisterInfos = [
@@ -29,26 +30,39 @@ class DockyardInteractView extends UiViewBase_1.UiViewBase {
         this.HLn = this.OpenParam, this.HLn.RegisterView(this)
     }
     async $D_() {
-        await (new FishingCurrencyItem_1.FishingCurrencyItem).CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem", this.lqe.GetCostContent())
+        await (new FishingCurrencyItem_1.FishingCurrencyItem)
+        .CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem", this.lqe.GetCostContent())
     }
     async zDn() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.HLn.CloseClick), await this.$D_(), await this.lqe.SetCurrencyItemList([FishingDefine_1.FISHING_CURRENCY_ITEMID]);
-        for (const i of this.lqe.GetCurrencyItemList()) i.SetTextureClickCheckFunction(this.HLn.CheckCurrencyItemClick)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.HLn
+            .CloseClick), await this.$D_(), await this.lqe.SetCurrencyItemList([FishingDefine_1
+            .FISHING_CURRENCY_ITEMID
+        ]);
+        for (const i of this.lqe.GetCurrencyItemList()) i.SetTextureClickCheckFunction(this.HLn
+            .CheckCurrencyItemClick)
     }
     async KXl() {
-        this.jXl = new DockyardInteractPanel_1.DockyardInteractPanel(this.HLn.InteractPanelModel), await this.jXl.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.jXl = new DockyardInteractPanel_1.DockyardInteractPanel(this.HLn.InteractPanelModel), await this
+            .jXl.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())
     }
     async $Xl() {
-        this.HXl = new DockyardBackpackPanel_1.DockyardBackpackPanel(this.HLn.BackpackPanelModel), await this.HXl.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.HXl = new DockyardBackpackPanel_1.DockyardBackpackPanel(this.HLn.BackpackPanelModel), await this
+            .HXl.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())
     }
     async XXl() {
-        this.WXl = new DockyardTipsPanel_1.DockyardTipsPanel, await this.WXl.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
+        this.WXl = new DockyardTipsPanel_1.DockyardTipsPanel, await this.WXl.CreateThenShowByActorAsync(this
+            .GetItem(3)
+            .GetOwner())
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.zDn(), this.KXl(), this.$Xl(), this.XXl()]), this.HLn.BackpackPanelModel.IsInSelectState = !1
+        await Promise.all([this.zDn(), this.KXl(), this.$Xl(), this.XXl()]), this.HLn.BackpackPanelModel
+            .IsInSelectState = !1
     }
     OnBeforeDestroy() {
-        ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.OpenSystemBoardResultRequest(this.HLn.IsComplete ? 1 : 0, this.HLn.ActionIncId)
+        ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.OpenSystemBoardResultRequest(this.HLn
+            .IsComplete ? 1 : 0, this.HLn.ActionIncId)
     }
     ShowTipsPanel(i) {
         i = this.HLn.GetItemBlockDataByIncId(i);

@@ -9,18 +9,23 @@ const Log_1 = require("../../../Core/Common/Log"),
     PayItemDefine_1 = require("./PayItemDefine");
 class PayItemModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.YOi = [], this.JOi = new Map, this.Version = "", this.zOi = void 0, this.cFa = new Map
+        super(...arguments), this.YOi = [], this.JOi = new Map, this.Version = "", this.zOi = void 0, this.cFa =
+            new Map
     }
     UpdateProductInfoMap(e) {
         e.forEach(e => {
             this.cFa.set(e.GoodId, e)
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pay", 16, "PayItemModel UpdateProductInfoMap:", ["ProductInfoMap", this.cFa])
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pay", 16, "PayItemModel UpdateProductInfoMap:", [
+            "ProductInfoMap", this.cFa
+        ])
     }
     GetProductLabelByGoodsId(e) {
-        return this.cFa.get(e)?.GoodLabel
+        return this.cFa.get(e)
+            ?.GoodLabel
     }
     GetProductChannelGoodsIdByGoodsId(e) {
-        return this.cFa.get(e)?.ChannelGoodId
+        return this.cFa.get(e)
+            ?.ChannelGoodId
     }
     GetProductInfoByGoodsId(e) {
         return this.cFa.get(e)
@@ -48,7 +53,8 @@ class PayItemModel extends ModelBase_1.ModelBase {
         return e.ConvertPayItemDataToPayShopItemBaseSt()
     }
     UpdatePayingItemName(e) {
-        e = ConfigManager_1.ConfigManager.PayItemConfig.GetPayItem(e), e = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(e.ItemId);
+        e = ConfigManager_1.ConfigManager.PayItemConfig.GetPayItem(e), e = ConfigManager_1.ConfigManager
+            .ItemConfig.GetItemName(e.ItemId);
         this.zOi = e
     }
     ResetSpecialBonus(e) {

@@ -18,13 +18,16 @@ class LivenessTask {
         return this.updatetype()
     }
     get TaskReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.taskrewardLength(), this.taskrewardKey, this.taskrewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.taskrewardLength(), this.taskrewardKey, this.taskrewardValue,
+            this)
     }
     taskrewardKey(t) {
-        return this.taskreward(t)?.key()
+        return this.taskreward(t)
+            ?.key()
     }
     taskrewardValue(t) {
-        return this.taskreward(t)?.value()
+        return this.taskreward(t)
+            ?.value()
     }
     get TaskFunc() {
         return GameUtils_1.GameUtils.ConvertToArray(this.taskfuncLength(), this.taskfunc, this)
@@ -42,7 +45,8 @@ class LivenessTask {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsLivenessTask(t, s) {
-        return (s || new LivenessTask).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new LivenessTask)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     taskid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -51,7 +55,8 @@ class LivenessTask {
     taskname(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     updatetype() {
         var t = this.J7.__offset(this.z7, 8);
@@ -62,7 +67,8 @@ class LivenessTask {
     }
     taskreward(t, s) {
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     taskrewardLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -74,7 +80,8 @@ class LivenessTask {
     taskfunc(t, s) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     taskfuncLength() {
         var t = this.J7.__offset(this.z7, 12);

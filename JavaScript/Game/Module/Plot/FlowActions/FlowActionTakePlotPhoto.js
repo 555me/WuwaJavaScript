@@ -11,7 +11,8 @@ class FlowActionTakePlotPhoto extends FlowActionBase_1.FlowActionBase {
         }
     }
     OnExecute() {
-        this.ActionInfo.Params ? UiManager_1.UiManager.IsViewShow("PlotPhotoView") || UiManager_1.UiManager.OpenView("PlotPhotoView", this.Oli) : this.FinishExecute(!0)
+        this.ActionInfo.Params ? UiManager_1.UiManager.IsViewShow("PlotPhotoView") || UiManager_1.UiManager
+            .OpenView("PlotPhotoView", this.Oli) : this.FinishExecute(!0)
     }
 }
 exports.FlowActionTakePlotPhoto = FlowActionTakePlotPhoto;

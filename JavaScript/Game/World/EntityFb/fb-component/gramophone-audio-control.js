@@ -11,10 +11,12 @@ class GramophoneAudioControl {
         return this.bb_pos = o, this.bb = t, this
     }
     static getRootAsGramophoneAudioControl(o, t) {
-        return (t || new GramophoneAudioControl).__init(o.readInt32(o.position()) + o.position(), o)
+        return (t || new GramophoneAudioControl)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsGramophoneAudioControl(o, t) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new GramophoneAudioControl).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new GramophoneAudioControl)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     type(o) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class GramophoneAudioControl {
         return o.endObject()
     }
     static createGramophoneAudioControl(o, t) {
-        return GramophoneAudioControl.startGramophoneAudioControl(o), GramophoneAudioControl.addType(o, t), GramophoneAudioControl.endGramophoneAudioControl(o)
+        return GramophoneAudioControl.startGramophoneAudioControl(o), GramophoneAudioControl.addType(o, t),
+            GramophoneAudioControl.endGramophoneAudioControl(o)
     }
 }
 exports.GramophoneAudioControl = GramophoneAudioControl;

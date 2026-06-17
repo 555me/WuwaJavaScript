@@ -14,10 +14,14 @@ class ShareRewardInfo extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetItemInfo(e, a) {
-        this.GetText(1).SetText(a.toString()), this.GetTexture(2).SetUIActive(!1);
-        a = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e).Icon;
+        this.GetText(1)
+            .SetText(a.toString()), this.GetTexture(2)
+            .SetUIActive(!1);
+        a = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e)
+            .Icon;
         this.SetTextureByPath(a, this.GetTexture(2), void 0, () => {
-            this.GetTexture(2).SetUIActive(!0)
+            this.GetTexture(2)
+                .SetUIActive(!0)
         })
     }
 }

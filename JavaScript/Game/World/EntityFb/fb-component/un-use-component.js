@@ -11,10 +11,12 @@ class UnUseComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsUnUseComponent(t, e) {
-        return (e || new UnUseComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new UnUseComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUnUseComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new UnUseComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new UnUseComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class UnUseComponent {
         return t.endObject()
     }
     static createUnUseComponent(t, e) {
-        return UnUseComponent.startUnUseComponent(t), UnUseComponent.addDisabled(t, e), UnUseComponent.endUnUseComponent(t)
+        return UnUseComponent.startUnUseComponent(t), UnUseComponent.addDisabled(t, e), UnUseComponent
+            .endUnUseComponent(t)
     }
 }
 exports.UnUseComponent = UnUseComponent;

@@ -11,10 +11,12 @@ class LimitPlayerBlockAll {
         return this.bb_pos = t, this.bb = l, this
     }
     static getRootAsLimitPlayerBlockAll(t, l) {
-        return (l || new LimitPlayerBlockAll).__init(t.readInt32(t.position()) + t.position(), t)
+        return (l || new LimitPlayerBlockAll)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLimitPlayerBlockAll(t, l) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (l || new LimitPlayerBlockAll).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (l || new LimitPlayerBlockAll)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var l = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class LimitPlayerBlockAll {
         return t.endObject()
     }
     static createLimitPlayerBlockAll(t, l) {
-        return LimitPlayerBlockAll.startLimitPlayerBlockAll(t), LimitPlayerBlockAll.addType(t, l), LimitPlayerBlockAll.endLimitPlayerBlockAll(t)
+        return LimitPlayerBlockAll.startLimitPlayerBlockAll(t), LimitPlayerBlockAll.addType(t, l),
+            LimitPlayerBlockAll.endLimitPlayerBlockAll(t)
     }
 }
 exports.LimitPlayerBlockAll = LimitPlayerBlockAll;

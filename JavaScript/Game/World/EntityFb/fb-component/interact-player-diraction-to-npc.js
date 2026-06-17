@@ -11,10 +11,12 @@ class InteractPlayerDiractionToNpc {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsInteractPlayerDiractionToNpc(t, r) {
-        return (r || new InteractPlayerDiractionToNpc).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new InteractPlayerDiractionToNpc)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInteractPlayerDiractionToNpc(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new InteractPlayerDiractionToNpc).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new InteractPlayerDiractionToNpc)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class InteractPlayerDiractionToNpc {
         return t.endObject()
     }
     static createInteractPlayerDiractionToNpc(t, r) {
-        return InteractPlayerDiractionToNpc.startInteractPlayerDiractionToNpc(t), InteractPlayerDiractionToNpc.addType(t, r), InteractPlayerDiractionToNpc.endInteractPlayerDiractionToNpc(t)
+        return InteractPlayerDiractionToNpc.startInteractPlayerDiractionToNpc(t), InteractPlayerDiractionToNpc
+            .addType(t, r), InteractPlayerDiractionToNpc.endInteractPlayerDiractionToNpc(t)
     }
 }
 exports.InteractPlayerDiractionToNpc = InteractPlayerDiractionToNpc;

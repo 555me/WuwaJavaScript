@@ -39,20 +39,30 @@ class MotorcycleDiyEditStickerDecoItem extends GridProxyAbstract_1.GridProxyAbst
                 h = this.GetItem(6),
                 M = this.GetItem(7),
                 c = this.GetItem(8),
-                M = (r.SetUIActive(!1), o.SetUIActive(!1), s.SetUIActive(!1), a.SetUIActive(!1), M.SetUIActive(!1), c.SetUIActive(!1), n.SetUIActive(!1), e.IsSticker ? ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerId(e.Part) : ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationId(e.Part)),
+                M = (r.SetUIActive(!1), o.SetUIActive(!1), s.SetUIActive(!1), a.SetUIActive(!1), M.SetUIActive(!
+                        1), c.SetUIActive(!1), n.SetUIActive(!1), e.IsSticker ? ModelManager_1.ModelManager
+                    .MotorcycleDiyModel.GetSelectedStickerId(e.Part) : ModelManager_1.ModelManager
+                    .MotorcycleDiyModel.GetSelectedDecorationId(e.Part)),
                 c = M === e.ItemId;
             if (h.SetUIActive(c), e.ItemId <= 0) {
-                M = e.IsSticker ? CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerIcon") : CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyDecorationIcon");
+                M = e.IsSticker ? CommonParamById_1.configCommonParamById.GetStringConfig(
+                    "MotorEmptyStickerIcon") : CommonParamById_1.configCommonParamById.GetStringConfig(
+                    "MotorEmptyDecorationIcon");
                 o.SetUIActive(!0), this.SetTextureByPath(M, s), n.SetUIActive(!1)
             } else {
-                h = e.IsSticker ? ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e.ItemId) : ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e.ItemId);
+                h = e.IsSticker ? ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e.ItemId) :
+                    ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e.ItemId);
                 if (!h) return;
                 r.SetUIActive(!0), s.SetUIActive(!0), this.SetTextureByPath(h.Icon, s);
-                o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(h.QualityId), M = (this.SetSpriteByPath(o.Path, r, !1), e.IsSticker ? ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e.ItemId) : ModelManager_1.ModelManager.MotorcycleDiyModel.GetDecorationState(e.ItemId));
+                o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(h.QualityId), M = (this
+                    .SetSpriteByPath(o.Path, r, !1), e.IsSticker ? ModelManager_1.ModelManager
+                    .MotorcycleDiyModel.GetStickerState(e.ItemId) : ModelManager_1.ModelManager
+                    .MotorcycleDiyModel.GetDecorationState(e.ItemId));
                 4 === M && a.SetUIActive(!0)
             }
             n = c ? 1 : 0;
-            this.GetExtendToggle(0).SetToggleState(n, !1)
+            this.GetExtendToggle(0)
+                .SetToggleState(n, !1)
         }
     }
     OnSelected() {

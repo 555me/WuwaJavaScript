@@ -12,7 +12,9 @@ class SdkPayProductInformationView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.C0t = void 0, this.Awe = () => {
             this.CloseMe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPayEnd, 0)
         }, this.L3e = () => {
-            PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.HidePlayStationStoreIcon(), this.C0t && this.C0t.OnClickConfirmBtn(this.C0t.ProductId), this.CloseMe()
+            PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+                ?.HidePlayStationStoreIcon(), this.C0t && this.C0t.OnClickConfirmBtn(this.C0t.ProductId),
+                this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -33,10 +35,12 @@ class SdkPayProductInformationView extends UiViewBase_1.UiViewBase {
         this.mGe(), this.Dke()
     }
     mGe() {
-        this.C0t && this.GetText(0)?.SetText(this.C0t.ProductName)
+        this.C0t && this.GetText(0)
+            ?.SetText(this.C0t.ProductName)
     }
     Dke() {
-        this.C0t && this.GetText(1)?.SetText(this.C0t.ContentName)
+        this.C0t && this.GetText(1)
+            ?.SetText(this.C0t.ContentName)
     }
 }
 exports.SdkPayProductInformationView = SdkPayProductInformationView;

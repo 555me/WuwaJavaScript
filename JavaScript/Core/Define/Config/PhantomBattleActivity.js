@@ -60,22 +60,28 @@ class PhantomBattleActivity {
         return this.decklimit()
     }
     get CardMinRequired() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.cardminrequiredLength(), this.cardminrequiredKey, this.cardminrequiredValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.cardminrequiredLength(), this.cardminrequiredKey, this
+            .cardminrequiredValue, this)
     }
     cardminrequiredKey(t) {
-        return this.cardminrequired(t)?.key()
+        return this.cardminrequired(t)
+            ?.key()
     }
     cardminrequiredValue(t) {
-        return this.cardminrequired(t)?.value()
+        return this.cardminrequired(t)
+            ?.value()
     }
     get CardMaxLimit() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.cardmaxlimitLength(), this.cardmaxlimitKey, this.cardmaxlimitValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.cardmaxlimitLength(), this.cardmaxlimitKey, this
+            .cardmaxlimitValue, this)
     }
     cardmaxlimitKey(t) {
-        return this.cardmaxlimit(t)?.key()
+        return this.cardmaxlimit(t)
+            ?.key()
     }
     cardmaxlimitValue(t) {
-        return this.cardmaxlimit(t)?.value()
+        return this.cardmaxlimit(t)
+            ?.value()
     }
     get GroupNameLimit() {
         return GameUtils_1.GameUtils.ConvertToArray(this.groupnamelimitLength(), this.groupnamelimit, this)
@@ -87,13 +93,16 @@ class PhantomBattleActivity {
         return this.weeklyexplimit()
     }
     get MaxItemLimit() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.maxitemlimitLength(), this.maxitemlimitKey, this.maxitemlimitValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.maxitemlimitLength(), this.maxitemlimitKey, this
+            .maxitemlimitValue, this)
     }
     maxitemlimitKey(t) {
-        return this.maxitemlimit(t)?.key()
+        return this.maxitemlimit(t)
+            ?.key()
     }
     maxitemlimitValue(t) {
-        return this.maxitemlimit(t)?.value()
+        return this.maxitemlimit(t)
+            ?.value()
     }
     get QuicklyBuild() {
         return GameUtils_1.GameUtils.ConvertToArray(this.quicklybuildLength(), this.quicklybuild, this)
@@ -102,25 +111,31 @@ class PhantomBattleActivity {
         return GameUtils_1.GameUtils.ConvertToArray(this.badgegroupeffectsLength(), this.badgegroupeffects, this)
     }
     get FuncOpenChallenge() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.funcopenchallengeLength(), this.funcopenchallengeKey, this.funcopenchallengeValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.funcopenchallengeLength(), this.funcopenchallengeKey, this
+            .funcopenchallengeValue, this)
     }
     funcopenchallengeKey(t) {
-        return this.funcopenchallenge(t)?.key()
+        return this.funcopenchallenge(t)
+            ?.key()
     }
     funcopenchallengeValue(t) {
-        return this.funcopenchallenge(t)?.value()
+        return this.funcopenchallenge(t)
+            ?.value()
     }
     get MainRoleList() {
         return GameUtils_1.GameUtils.ConvertToArray(this.mainrolelistLength(), this.mainrolelist, this)
     }
     get MainRoleSexChange() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.mainrolesexchangeLength(), this.mainrolesexchangeKey, this.mainrolesexchangeValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.mainrolesexchangeLength(), this.mainrolesexchangeKey, this
+            .mainrolesexchangeValue, this)
     }
     mainrolesexchangeKey(t) {
-        return this.mainrolesexchange(t)?.key()
+        return this.mainrolesexchange(t)
+            ?.key()
     }
     mainrolesexchangeValue(t) {
-        return this.mainrolesexchange(t)?.value()
+        return this.mainrolesexchange(t)
+            ?.value()
     }
     get CopyUidPlayer() {
         return this.copyuidplayer()
@@ -153,7 +168,8 @@ class PhantomBattleActivity {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPhantomBattleActivity(t, i) {
-        return (i || new PhantomBattleActivity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PhantomBattleActivity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     activityid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -228,7 +244,8 @@ class PhantomBattleActivity {
     }
     cardminrequired(t, i) {
         var s = this.J7.__offset(this.z7, 38);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     cardminrequiredLength() {
         var t = this.J7.__offset(this.z7, 38);
@@ -239,7 +256,8 @@ class PhantomBattleActivity {
     }
     cardmaxlimit(t, i) {
         var s = this.J7.__offset(this.z7, 40);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     cardmaxlimitLength() {
         var t = this.J7.__offset(this.z7, 40);
@@ -258,7 +276,9 @@ class PhantomBattleActivity {
     }
     groupnamelimitArray() {
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     elementmax() {
         var t = this.J7.__offset(this.z7, 44);
@@ -273,7 +293,8 @@ class PhantomBattleActivity {
     }
     maxitemlimit(t, i) {
         var s = this.J7.__offset(this.z7, 48);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     maxitemlimitLength() {
         var t = this.J7.__offset(this.z7, 48);
@@ -292,7 +313,9 @@ class PhantomBattleActivity {
     }
     quicklybuildArray() {
         var t = this.J7.__offset(this.z7, 50);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetBadgegroupeffectsAt(t) {
         return this.badgegroupeffects(t)
@@ -307,14 +330,17 @@ class PhantomBattleActivity {
     }
     badgegroupeffectsArray() {
         var t = this.J7.__offset(this.z7, 52);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFuncopenchallengeAt(t, i) {
         return this.funcopenchallenge(t)
     }
     funcopenchallenge(t, i) {
         var s = this.J7.__offset(this.z7, 54);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     funcopenchallengeLength() {
         var t = this.J7.__offset(this.z7, 54);
@@ -333,14 +359,17 @@ class PhantomBattleActivity {
     }
     mainrolelistArray() {
         var t = this.J7.__offset(this.z7, 56);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetMainrolesexchangeAt(t, i) {
         return this.mainrolesexchange(t)
     }
     mainrolesexchange(t, i) {
         var s = this.J7.__offset(this.z7, 58);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     mainrolesexchangeLength() {
         var t = this.J7.__offset(this.z7, 58);
@@ -381,7 +410,8 @@ class PhantomBattleActivity {
     recommendquesttips(t) {
         var i = this.J7.__offset(this.z7, 76),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.PhantomBattleActivity = PhantomBattleActivity;

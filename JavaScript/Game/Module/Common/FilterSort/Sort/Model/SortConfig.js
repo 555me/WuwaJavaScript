@@ -18,16 +18,20 @@ class SortConfig extends ConfigBase_1.ConfigBase {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name) ?? ""
     }
     GetSortRuleIcon(e, r) {
-        return SortRuleByIdAndDataId_1.configSortRuleByIdAndDataId.GetConfig(e, r).Icon
+        return SortRuleByIdAndDataId_1.configSortRuleByIdAndDataId.GetConfig(e, r)
+            .Icon
     }
     GetSortRuleAddType(e, r) {
-        return SortRuleByIdAndDataId_1.configSortRuleByIdAndDataId.GetConfig(e, r).AddType
+        return SortRuleByIdAndDataId_1.configSortRuleByIdAndDataId.GetConfig(e, r)
+            .AddType
     }
     GetSortRuleAttributeId(e, r) {
-        return SortRuleByIdAndDataId_1.configSortRuleByIdAndDataId.GetConfig(e, r).AttributeId
+        return SortRuleByIdAndDataId_1.configSortRuleByIdAndDataId.GetConfig(e, r)
+            .AttributeId
     }
     GetSortId(e) {
-        return FilterSortGroupById_1.configFilterSortGroupById.GetConfig(e).SortId
+        return FilterSortGroupById_1.configFilterSortGroupById.GetConfig(e)
+            .SortId
     }
     IsConfigSortSave(e, r) {
         e = FilterSortConfigById_1.configFilterSortConfigById.GetConfig(e);

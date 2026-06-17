@@ -10,10 +10,13 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     ViewHotKeyHandle_1 = require("../ViewHotKeyHandle");
 class ViewHotKeyHandleFunctionMenu extends ViewHotKeyHandle_1.ViewHotKeyHandle {
     SpecialConditionCheck() {
-        return !(ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || !ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(2)) || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InputDistribute, this.ActionName), !1)
+        return !(ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || !ModelManager_1
+            .ModelManager.BattleUiModel.ChildViewData.GetChildVisible(2)) || (EventSystem_1.EventSystem
+            .Emit(EventDefine_1.EEventName.InputDistribute, this.ActionName), !1)
     }
     CheckHasInputLimit() {
-        return !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && LevelEventLockInputState_1.LevelEventLockInputState.InputLimitView.includes(this.ViewName)
+        return !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() &&
+            LevelEventLockInputState_1.LevelEventLockInputState.InputLimitView.includes(this.ViewName)
     }
 }
 exports.ViewHotKeyHandleFunctionMenu = ViewHotKeyHandleFunctionMenu;

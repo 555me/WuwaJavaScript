@@ -20,7 +20,9 @@ class TrapDefenseBuildingMachineInfoView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.InfoItem = new TrapDefenseBuildingDevelopDetailItem_1.TrapDefenseBuildingDevelopDetailInfoItem(!1), await this.InfoItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
+        this.InfoItem = new TrapDefenseBuildingDevelopDetailItem_1.TrapDefenseBuildingDevelopDetailInfoItem(!1),
+            await this.InfoItem.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner());
         var e = this.OpenParam;
         e && this.InfoItem.UpdateDetail(e)
     }

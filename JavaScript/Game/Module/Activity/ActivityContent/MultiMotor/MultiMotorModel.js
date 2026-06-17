@@ -15,7 +15,8 @@ class MultiMotorModel extends ModelBase_1.ModelBase {
     }
     GetCurrentOpenActivityAllLevel() {
         var e = [];
-        for (const r of ConfigManager_1.ConfigManager.MultiMotorConfig.GetAllMotorMultiParkourLevel() ?? []) e.push(r.Id);
+        for (const r of ConfigManager_1.ConfigManager.MultiMotorConfig.GetAllMotorMultiParkourLevel() ?? []) e
+            .push(r.Id);
         return e
     }
     GetLevelUnLock(e) {

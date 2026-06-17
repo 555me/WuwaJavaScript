@@ -14,7 +14,8 @@ class FbActorCollisionTriggerShape {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get ActorRef() {
-        return this.L7h || (this.L7h = !0, this.A7h = FbActorRef_1.FbActorRef.Create(this.FbDataInternal.actorRef())), this.A7h
+        return this.L7h || (this.L7h = !0, this.A7h = FbActorRef_1.FbActorRef.Create(this.FbDataInternal
+        .actorRef())), this.A7h
     }
 }
 exports.FbActorCollisionTriggerShape = FbActorCollisionTriggerShape;

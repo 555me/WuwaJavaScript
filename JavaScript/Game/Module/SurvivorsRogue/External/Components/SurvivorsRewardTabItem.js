@@ -21,17 +21,21 @@ class SurvivorsRewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     SetToggleState(t, e) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(1).SetToggleState(t, e)
+        this.GetExtendToggle(1)
+            .SetToggleState(t, e)
     }
     Sua(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     RefreshRedDot() {
         var t = this.pua?.RefreshRedDot?.(this.pua) ?? !1;
         this.Sua(t)
     }
     Refresh(t, e, s) {
-        (this.pua = t).NameTextId && this.GetText(0)?.ShowTextNew(t.NameTextId), this.RefreshRedDot()
+        (this.pua = t)
+        .NameTextId && this.GetText(0)
+            ?.ShowTextNew(t.NameTextId), this.RefreshRedDot()
     }
     GetKey(t, e) {
         return t.Type

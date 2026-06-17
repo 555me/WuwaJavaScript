@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCommonTip2PrepareCountdown = void 0;
 class FbCommonTip2PrepareCountdown {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.yyh = !1, this.Syh = 0, this.Myh = !1, this.Eyh = void 0, this.Iyh = !1, this.Tyh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.yyh = !1, this.Syh = 0, this.Myh = !1, this
+            .Eyh = void 0, this.Iyh = !1, this.Tyh = !1
     }
     static Create(t) {
         if (t) return new FbCommonTip2PrepareCountdown(t)

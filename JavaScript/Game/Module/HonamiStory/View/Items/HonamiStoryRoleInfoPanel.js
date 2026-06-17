@@ -11,7 +11,8 @@ const UE = require("ue"),
     HonamiStoryEquipItemInfoItem_1 = require("./HonamiStoryEquipItemInfoItem");
 class HonamiStoryRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.dFe = 0, this._1m = void 0, this.u1m = () => new HonamiStoryEquipItemInfoItem_1.HonamiStoryEquipItemInfoItem
+        super(...arguments), this.dFe = 0, this._1m = void 0, this.u1m = () =>
+            new HonamiStoryEquipItemInfoItem_1.HonamiStoryEquipItemInfoItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,13 +34,19 @@ class HonamiStoryRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetRoleEquipDataByRoleId(this.dFe);
         if (e) {
             var i, t = [];
-            for (const o of e.GetEquipRoleItemList()) HonamiStoryUtil_1.HonamiStoryUtil.CheckRolePowerValid(this.dFe, o.GetRoleId()) && 0 < (i = o.GetBuffTempIdList(!0)).length && t.push(i[0]);
+            for (const o of e.GetEquipRoleItemList()) HonamiStoryUtil_1.HonamiStoryUtil.CheckRolePowerValid(this
+                    .dFe, o.GetRoleId()) && 0 < (i = o.GetBuffTempIdList(!0))
+                .length && t.push(i[0]);
             e = 0 < t.length;
-            e && this._1m?.RefreshByData(t), this._1m?.SetActive(e), this.GetItem(5).SetUIActive(e)
-        } else this._1m?.SetActive(!1), this.GetItem(5).SetUIActive(!1)
+            e && this._1m?.RefreshByData(t), this._1m?.SetActive(e), this.GetItem(5)
+                .SetUIActive(e)
+        } else this._1m?.SetActive(!1), this.GetItem(5)
+            .SetUIActive(!1)
     }
     RefreshSkillInfo(e, i, t, o) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i, ...o), this.GetText(0)?.SetText(t), this._1m?.RefreshWithoutDataSync()
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(2), i, ...o), this.GetText(0)
+            ?.SetText(t), this._1m?.RefreshWithoutDataSync()
     }
 }
 exports.HonamiStoryRoleInfoPanel = HonamiStoryRoleInfoPanel;

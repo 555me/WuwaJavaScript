@@ -5,14 +5,19 @@ Object.defineProperty(exports, "__esModule", {
 const UnionResetPlayerFocusTypeHelper_1 = require("./UnionResetPlayerFocusTypeHelper");
 class FbResetPlayerCameraFocus {
     constructor(e) {
-        this.FbDataInternal = e, this.CH_ = !1, this.pH_ = void 0, this.mch = !1, this.Cch = 0, this.B9_ = !1, this.k9_ = !1, this.I_h = !1, this.y6o = 0
+        this.FbDataInternal = e, this.CH_ = !1, this.pH_ = void 0, this.mch = !1, this.Cch = 0, this.B9_ = !1, this
+            .k9_ = !1, this.I_h = !1, this.y6o = 0
     }
     static Create(e) {
         if (e) return new FbResetPlayerCameraFocus(e)
     }
     get ResetType() {
         var e, t;
-        return !this.CH_ && (this.CH_ = !0, e = this.FbDataInternal.resetTypeType(), t = UnionResetPlayerFocusTypeHelper_1.UnionResetPlayerFocusTypeHelper.GetUnionResetPlayerFocusTypeObject(e)) && (this.pH_ = UnionResetPlayerFocusTypeHelper_1.UnionResetPlayerFocusTypeHelper.ReadUnionResetPlayerFocusType(e, this.FbDataInternal.resetType(t))), this.pH_
+        return !this.CH_ && (this.CH_ = !0, e = this.FbDataInternal.resetTypeType(), t =
+                UnionResetPlayerFocusTypeHelper_1.UnionResetPlayerFocusTypeHelper
+                .GetUnionResetPlayerFocusTypeObject(e)) && (this.pH_ = UnionResetPlayerFocusTypeHelper_1
+                .UnionResetPlayerFocusTypeHelper.ReadUnionResetPlayerFocusType(e, this.FbDataInternal.resetType(t))
+                ), this.pH_
     }
     get FadeInTime() {
         return this.mch || (this.mch = !0, this.Cch = this.FbDataInternal.fadeInTime()), this.Cch

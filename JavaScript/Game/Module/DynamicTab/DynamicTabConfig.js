@@ -12,7 +12,8 @@ class DynamicTabConfig extends ConfigBase_1.ConfigBase {
         super(...arguments), this.H3t = (e, i) => e.TabIndex - i.TabIndex
     }
     GetViewTabList(e) {
-        e = ConfigCommon_1.ConfigCommon.ToList(UiDynamicTabByParentViewName_1.configUiDynamicTabByParentViewName.GetConfigList(e));
+        e = ConfigCommon_1.ConfigCommon.ToList(UiDynamicTabByParentViewName_1.configUiDynamicTabByParentViewName
+            .GetConfigList(e));
         return e.sort(this.H3t), e
     }
     GetTabViewNameList(e) {

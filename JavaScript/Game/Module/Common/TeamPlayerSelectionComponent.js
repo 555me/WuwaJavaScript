@@ -26,7 +26,8 @@ class TeamPlayerSelectionComponent extends UiPanelBase_1.UiPanelBase {
     }
     RefreshItem() {
         var e = this.GetTexture(0),
-            i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe).RoleHeadIconBig,
+            i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe)
+            .RoleHeadIconBig,
             i = (this.SetTextureByPath(i, e), this.GetSprite(1)),
             e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(`SP_Online${this.$bt}PIcon`);
         this.SetSpriteByPath(e, i, !1), this.IsSet = !0

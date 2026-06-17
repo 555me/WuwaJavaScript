@@ -26,7 +26,10 @@ class PrizeDrawingRewardItem extends UiPanelBase_1.UiPanelBase {
     }
     async aGe(e, t, i) {
         var s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e),
-            r = (this.GetText(1)?.ShowTextNew(s.Name), this.GetText(5)?.SetText("x" + t), this.SetItemIcon(this.GetTexture(0), e), this.GetText(2)?.SetText("x" + i), []),
+            r = (this.GetText(1)
+                ?.ShowTextNew(s.Name), this.GetText(5)
+                ?.SetText("x" + t), this.SetItemIcon(this.GetTexture(0), e), this.GetText(2)
+                ?.SetText("x" + i), []),
             a = this.GetItem(4),
             n = a.GetParentAsUIItem();
         for (let e = 0; e < i; e++) {
@@ -56,7 +59,8 @@ class GotItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.s7d = this.GetText(0), this.n7d = this.GetItem(1), this.n7d?.SetUIActive(!1)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.s7d = this.GetText(0),
+            this.n7d = this.GetItem(1), this.n7d?.SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.SPe?.Clear()

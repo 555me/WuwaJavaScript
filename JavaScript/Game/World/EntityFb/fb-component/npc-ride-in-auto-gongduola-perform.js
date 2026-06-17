@@ -11,10 +11,13 @@ class NpcRideInAutoGongduolaPerform {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsNpcRideInAutoGongduolaPerform(t, o) {
-        return (o || new NpcRideInAutoGongduolaPerform).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new NpcRideInAutoGongduolaPerform)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcRideInAutoGongduolaPerform(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new NpcRideInAutoGongduolaPerform).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o ||
+                new NpcRideInAutoGongduolaPerform)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class NpcRideInAutoGongduolaPerform {
         return t.endObject()
     }
     static createNpcRideInAutoGongduolaPerform(t, o, e) {
-        return NpcRideInAutoGongduolaPerform.startNpcRideInAutoGongduolaPerform(t), NpcRideInAutoGongduolaPerform.addType(t, o), NpcRideInAutoGongduolaPerform.addMontage(t, e), NpcRideInAutoGongduolaPerform.endNpcRideInAutoGongduolaPerform(t)
+        return NpcRideInAutoGongduolaPerform.startNpcRideInAutoGongduolaPerform(t), NpcRideInAutoGongduolaPerform
+            .addType(t, o), NpcRideInAutoGongduolaPerform.addMontage(t, e), NpcRideInAutoGongduolaPerform
+            .endNpcRideInAutoGongduolaPerform(t)
     }
 }
 exports.NpcRideInAutoGongduolaPerform = NpcRideInAutoGongduolaPerform;

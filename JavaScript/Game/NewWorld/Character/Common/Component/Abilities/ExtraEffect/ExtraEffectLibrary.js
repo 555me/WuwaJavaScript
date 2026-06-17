@@ -22,7 +22,8 @@ class BuffExtraEffectLibrary {
                     s.Requirements.push({
                         Type: i,
                         RequireTargetType: T === StringUtils_1.ZERO_STRING ? 0 : 1,
-                        RequireInterval: new CharacterAttributeIntervalCheck_1.AttributeIntervalCheck(Number(b), Number(l), Number(p), 1 === Number(y))
+                        RequireInterval: new CharacterAttributeIntervalCheck_1.AttributeIntervalCheck(
+                            Number(b), Number(l), Number(p), 1 === Number(y))
                     });
                     break;
                 case 6:
@@ -36,26 +37,33 @@ class BuffExtraEffectLibrary {
                         Type: i,
                         RequireTargetType: Number(u[0]),
                         IsExist: u[1] === StringUtils_1.ONE_STRING,
-                        RequireTagContainer: (u?.slice(2) ?? []).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)
+                        RequireTagContainer: (u?.slice(2) ?? [])
+                            .map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
+                            .filter(e => void 0 !== e)
                     });
                     break;
                 case 10:
                     s.Requirements.push({
                         Type: i,
-                        RequirePartTags: (u ?? []).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)
+                        RequirePartTags: (u ?? [])
+                            .map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
+                            .filter(e => void 0 !== e)
                     });
                     break;
                 case 11:
                     s.Requirements.push({
                         Type: i,
-                        RequireBulletTags: (u ?? []).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)
+                        RequireBulletTags: (u ?? [])
+                            .map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
+                            .filter(e => void 0 !== e)
                     });
                     break;
                 case 13:
                     s.Requirements.push({
                         Type: i,
                         RequireTargetType: Number(u[0]),
-                        MonsterGenres: u.slice(1).map(e => Number(e))
+                        MonsterGenres: u.slice(1)
+                            .map(e => Number(e))
                     });
                     break;
                 case 1:
@@ -104,7 +112,8 @@ class BuffExtraEffectLibrary {
                     s.Requirements.push({
                         Type: i,
                         IncludeType: Number(u[0]),
-                        DamageSubTypes: u.slice(1).map(e => Number(e))
+                        DamageSubTypes: u.slice(1)
+                            .map(e => Number(e))
                     });
                     break;
                 case 14:
@@ -123,7 +132,9 @@ class BuffExtraEffectLibrary {
                         SummonType: Number(u[1]),
                         SummonIndex: Number(u[2]),
                         IsExist: u[3] === StringUtils_1.ONE_STRING,
-                        RequireTagContainer: (u?.slice(4) ?? []).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)
+                        RequireTagContainer: (u?.slice(4) ?? [])
+                            .map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
+                            .filter(e => void 0 !== e)
                     });
                     break;
                 case 16:
@@ -142,7 +153,8 @@ class BuffExtraEffectLibrary {
                     s.Requirements.push({
                         Type: i,
                         CheckInclude: 0 === Number(u[0]),
-                        DamageSourceTypes: u.slice(1).map(e => Number(e))
+                        DamageSourceTypes: u.slice(1)
+                            .map(e => Number(e))
                     });
                     break;
                 case 20:
@@ -160,11 +172,17 @@ class BuffExtraEffectLibrary {
                     });
                     break;
                 default:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "未知的ExtraEffect条件类型", ["requireType", i], ["buffId", e])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "未知的ExtraEffect条件类型", ["requireType",
+                        i
+                    ], ["buffId", e])
             }
         }
         var c = s.Limits;
-        return c.ExtraEffectCd = AbilityUtils_1.AbilityUtils.GetLevelValue(r.ExtraEffectCd, a, -1), c.ExtraEffectCdForTarget = AbilityUtils_1.AbilityUtils.GetLevelValue(r.ExtraEffectCdForTarget, a, -1), 3 === r.ExtraEffectId && (c.ExtraEffectCd = Math.max(c.ExtraEffectCd, ADD_BULLET_MIN_INTERVAL)), c.ExtraEffectRemoveStackNum = r.ExtraEffectRemoveStackNum, c.ExtraEffectProbability = AbilityUtils_1.AbilityUtils.GetLevelValue(r.ExtraEffectProbability, a, CharacterAttributeTypes_1.PER_TEN_THOUSAND), s
+        return c.ExtraEffectCd = AbilityUtils_1.AbilityUtils.GetLevelValue(r.ExtraEffectCd, a, -1), c
+            .ExtraEffectCdForTarget = AbilityUtils_1.AbilityUtils.GetLevelValue(r.ExtraEffectCdForTarget, a, -1),
+            3 === r.ExtraEffectId && (c.ExtraEffectCd = Math.max(c.ExtraEffectCd, ADD_BULLET_MIN_INTERVAL)), c
+            .ExtraEffectRemoveStackNum = r.ExtraEffectRemoveStackNum, c.ExtraEffectProbability = AbilityUtils_1
+            .AbilityUtils.GetLevelValue(r.ExtraEffectProbability, a, CharacterAttributeTypes_1.PER_TEN_THOUSAND), s
     }
 }
 exports.BuffExtraEffectLibrary = BuffExtraEffectLibrary;

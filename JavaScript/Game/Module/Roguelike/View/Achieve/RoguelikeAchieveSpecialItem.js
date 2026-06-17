@@ -8,7 +8,13 @@ const UE = require("ue"),
 class RoguelikeAchieveSpecialItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, i, t) {
         var e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(e.GainEntry.ConfigId);
-        e ? (this.SetTextureByPath(e.Icon, this.GetTexture(1)), (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeMiraclecreationColorConfig(e.ColorType))?.SmallBg && this.SetTextureByPath(e.SmallBg, this.GetTexture(0)), this.GetTexture(0).SetUIActive(!0), this.GetTexture(1).SetUIActive(!0)) : (this.GetTexture(0).SetUIActive(!1), this.GetTexture(1).SetUIActive(!1))
+        e ? (this.SetTextureByPath(e.Icon, this.GetTexture(1)), (e = ConfigManager_1.ConfigManager
+                .RoguelikeConfig.GetRoguelikeMiraclecreationColorConfig(e.ColorType))
+            ?.SmallBg && this.SetTextureByPath(e.SmallBg, this.GetTexture(0)), this.GetTexture(0)
+            .SetUIActive(!0), this.GetTexture(1)
+            .SetUIActive(!0)) : (this.GetTexture(0)
+            .SetUIActive(!1), this.GetTexture(1)
+            .SetUIActive(!1))
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -17,7 +23,9 @@ class RoguelikeAchieveSpecialItem extends GridProxyAbstract_1.GridProxyAbstract 
         ]
     }
     OnStart() {
-        this.GetTexture(0).SetUIActive(!0), this.GetTexture(1).SetUIActive(!1)
+        this.GetTexture(0)
+            .SetUIActive(!0), this.GetTexture(1)
+            .SetUIActive(!1)
     }
 }
 exports.RoguelikeAchieveSpecialItem = RoguelikeAchieveSpecialItem;

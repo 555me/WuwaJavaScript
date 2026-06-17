@@ -7,7 +7,9 @@ const UiTabCamera_1 = require("../../../DynamicTab/UiTabViewBehavior/UiTabCamera
     CommonTabItem_1 = require("./CommonTabItem");
 class WeaponTabItem extends CommonTabItem_1.CommonTabItem {
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabCamera_1.UiTabCamera).SetTabData(e.GetViewName()), e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabCamera_1.UiTabCamera)
+            .SetTabData(e.GetViewName()), e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
 }
 exports.WeaponTabItem = WeaponTabItem;

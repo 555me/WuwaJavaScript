@@ -7,11 +7,12 @@ const UE = require("ue"),
     CommonCurrencyItemListComponent_1 = require("../../../Common/CommonCurrencyItemListComponent");
 class DangoMonopolyMainCaption extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ucr = void 0, this.OnCloseCallback = void 0, this.OnHelpCallback = void 0, this.Jvt = () => {
-            this.OnCloseCallback?.()
-        }, this.pcr = () => {
-            this.OnHelpCallback?.()
-        }
+        super(...arguments), this.ucr = void 0, this.OnCloseCallback = void 0, this.OnHelpCallback = void 0,
+            this.Jvt = () => {
+                this.OnCloseCallback?.()
+            }, this.pcr = () => {
+                this.OnHelpCallback?.()
+            }
     }
     async Init(t) {
         await this.CreateThenShowByActorAsync(t.GetOwner())
@@ -36,22 +37,27 @@ class DangoMonopolyMainCaption extends UiPanelBase_1.UiPanelBase {
         return this.GetItem(2)
     }
     SetBtnHelpVisible(t) {
-        this.TVc().RootUIComp.SetUIActive(t)
+        this.TVc()
+            .RootUIComp.SetUIActive(t)
     }
     SetBtnCloseVisible(t) {
-        this.IVc().RootUIComp.SetUIActive(t)
+        this.IVc()
+            .RootUIComp.SetUIActive(t)
     }
     SetCurrencyVisible(t) {
-        this.GetCostContent().SetUIActive(t)
+        this.GetCostContent()
+            .SetUIActive(t)
     }
     async SetCurrencyItemList(t) {
-        this.ucr || (this.ucr = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(this.GetCostContent())), await this.ucr.SetCurrencyItemList(t)
+        this.ucr || (this.ucr = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(this
+            .GetCostContent())), await this.ucr.SetCurrencyItemList(t)
     }
     GetCurrencyItemList() {
         return this.ucr?.GetCurrencyItemList()
     }
     SetCurrencyItemBtnFunction(e, t) {
-        var i = this.ucr?.GetCurrencyItemList()?.find(t => t.ItemId === e);
+        var i = this.ucr?.GetCurrencyItemList()
+            ?.find(t => t.ItemId === e);
         i && i.SetButtonFunction(t)
     }
 }

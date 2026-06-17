@@ -18,7 +18,8 @@ class TowerElementItem extends GridProxyAbstract_1.GridProxyAbstract {
     OnStart() {}
     Refresh(e) {
         e = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(e);
-        this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.GetItem(0)?.SetColor(UE.Color.FromHex(e.ElementColor))
+        this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.GetItem(0)
+            ?.SetColor(UE.Color.FromHex(e.ElementColor))
     }
 }
 exports.TowerElementItem = TowerElementItem;

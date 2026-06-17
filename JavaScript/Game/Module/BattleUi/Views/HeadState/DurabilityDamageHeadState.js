@@ -11,7 +11,8 @@ class DurabilityDamageHeadState extends HeadStateViewBase_1.HeadStateViewBase {
             this.Xlt(this.$lt(), !0)
         }, this.Ylt = () => {
             var t = this.GetUiNiagara(5);
-            this.Klt && t && !t.NiagaraComponent?.IsActive() && (t.SetNiagaraUIActive(!0, !0), t.ActivateSystem(!0))
+            this.Klt && t && !t.NiagaraComponent?.IsActive() && (t.SetNiagaraUIActive(!0, !0), t
+                .ActivateSystem(!0))
         }
     }
     OnRegisterComponent() {
@@ -29,20 +30,33 @@ class DurabilityDamageHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         return "UiItem_BarSandBag"
     }
     ActiveBattleHeadState(t) {
-        super.ActiveBattleHeadState(t), this.GetSprite(0).SetUIActive(!0), this.GetSprite(1).SetUIActive(!1), this.GetSprite(3).SetUIActive(!1), this.GetSprite(4).SetUIActive(!1), this.GetUiNiagara(5).SetNiagaraUIActive(!1, !0), this.GetUiNiagara(6).SetNiagaraUIActive(!1, !0), this.Klt = !1, this.Wlt = this.GetSprite(2).GetParentAsUIItem().GetWidth(), t.OriginalHp ? (this.CurrentBarPercent = t.OriginalHp / this.GetMaxHp(), this.Jlt(this.CurrentBarPercent)) : this.Jlt(1), this.Xlt(this.$lt(), !0)
+        super.ActiveBattleHeadState(t), this.GetSprite(0)
+            .SetUIActive(!0), this.GetSprite(1)
+            .SetUIActive(!1), this.GetSprite(3)
+            .SetUIActive(!1), this.GetSprite(4)
+            .SetUIActive(!1), this.GetUiNiagara(5)
+            .SetNiagaraUIActive(!1, !0), this.GetUiNiagara(6)
+            .SetNiagaraUIActive(!1, !0), this.Klt = !1, this.Wlt = this.GetSprite(2)
+            .GetParentAsUIItem()
+            .GetWidth(), t.OriginalHp ? (this.CurrentBarPercent = t.OriginalHp / this.GetMaxHp(), this.Jlt(this
+                .CurrentBarPercent)) : this.Jlt(1), this.Xlt(this.$lt(), !0)
     }
     OnStart() {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     BindCallback() {
-        super.BindCallback(), this.HeadStateData.BindOnSceneItemDurabilityChange(this.Qlt), this.HeadStateData.BindOnSceneItemEntityHit(this.Ylt)
+        super.BindCallback(), this.HeadStateData.BindOnSceneItemDurabilityChange(this.Qlt), this.HeadStateData
+            .BindOnSceneItemEntityHit(this.Ylt)
     }
     Xlt(t, e = !1) {
         var i;
-        t <= 0 ? (i = 0 < this.CurrentBarPercent, this.Jlt(t), this.zlt(i)) : e ? (this.Zlt(t), this.PlayBarAnimation(t), this.SPe?.StopCurrentSequence(!0, !0), this.SPe?.PlayLevelSequenceByName("Increase")) : this.Jlt(t), this.HeadStateData?.SetOriginalHp(this.GetHp())
+        t <= 0 ? (i = 0 < this.CurrentBarPercent, this.Jlt(t), this.zlt(i)) : e ? (this.Zlt(t), this
+            .PlayBarAnimation(t), this.SPe?.StopCurrentSequence(!0, !0), this.SPe?.PlayLevelSequenceByName(
+                "Increase")) : this.Jlt(t), this.HeadStateData?.SetOriginalHp(this.GetHp())
     }
     StopBarLerpAnimation() {
-        super.StopBarLerpAnimation(), this.GetSprite(1).SetUIActive(!1), this.SPe?.StopSequenceByKey("Increase", !0, !0)
+        super.StopBarLerpAnimation(), this.GetSprite(1)
+            .SetUIActive(!1), this.SPe?.StopSequenceByKey("Increase", !0, !0)
     }
     OnLerpBarBufferPercent(t) {
         this.e1t(t)
@@ -61,10 +75,17 @@ class DurabilityDamageHeadState extends HeadStateViewBase_1.HeadStateViewBase {
             e = this.GetSprite(1),
             i = this.GetSprite(2),
             s = this.GetSprite(3);
-        i.SetStretchLeft(this.Wlt * t - 2), s.SetFillAmount(t), e.IsUIActiveSelf() || e.SetUIActive(!0), s.IsUIActiveSelf() || s.SetUIActive(!0)
+        i.SetStretchLeft(this.Wlt * t - 2), s.SetFillAmount(t), e.IsUIActiveSelf() || e.SetUIActive(!0), s
+            .IsUIActiveSelf() || s.SetUIActive(!0)
     }
     zlt(t) {
-        7 === this.HeadStateType ? (t && this.GetUiNiagara(6).SetNiagaraUIActive(!0, !0), this.GetSprite(0).SetUIActive(!1), this.GetSprite(3).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetSprite(4).SetUIActive(!1)) : 8 === this.HeadStateType && ((t = this.GetSprite(4)).IsUIActiveSelf() || t.SetUIActive(!0), this.Klt = !0)
+        7 === this.HeadStateType ? (t && this.GetUiNiagara(6)
+            .SetNiagaraUIActive(!0, !0), this.GetSprite(0)
+            .SetUIActive(!1), this.GetSprite(3)
+            .SetUIActive(!1), this.GetSprite(1)
+            .SetUIActive(!1), this.GetSprite(4)
+            .SetUIActive(!1)) : 8 === this.HeadStateType && ((t = this.GetSprite(4))
+            .IsUIActiveSelf() || t.SetUIActive(!0), this.Klt = !0)
     }
     $lt() {
         return this.GetHp() / this.GetMaxHp()

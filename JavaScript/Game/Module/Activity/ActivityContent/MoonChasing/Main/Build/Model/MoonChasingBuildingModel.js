@@ -29,7 +29,8 @@ class MoonChasingBuildingModel extends ModelBase_1.ModelBase {
     }
     SetBuildingData(e) {
         var t = this.JOe.get(e.W6n);
-        t.IsUnlock = e.K6n, t.Level = e.F6n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoonChasingRefreshBuildingRedDot)
+        t.IsUnlock = e.K6n, t.Level = e.F6n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .MoonChasingRefreshBuildingRedDot)
     }
     ConditionUnlockBuildingData(e) {
         this.SetBuildingData(e)
@@ -42,7 +43,8 @@ class MoonChasingBuildingModel extends ModelBase_1.ModelBase {
     }
     UnlockBuildingData(e, t, i) {
         e = this.JOe.get(e);
-        e.IsUnlock = !0, e.Level = 1, this.InitPopularityData(t, i, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrackMoonHandbookUpdate)
+        e.IsUnlock = !0, e.Level = 1, this.InitPopularityData(t, i, !1), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.TrackMoonHandbookUpdate)
     }
     GetBuildingDataSize() {
         return this.JOe.size
@@ -60,7 +62,8 @@ class MoonChasingBuildingModel extends ModelBase_1.ModelBase {
             a = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetPlayerRoleId(),
             o = 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender(),
             i = i ? "Moonfiesta_Title4" : "Moonfiesta_Title3",
-            a = new MoonChasingPopularityUpData_1.MoonChasingPopularityUpData(a, e, t, o ? n.NpcDialog : n.NpcDialogGirl, i);
+            a = new MoonChasingPopularityUpData_1.MoonChasingPopularityUpData(a, e, t, o ? n.NpcDialog : n
+                .NpcDialogGirl, i);
         this.SetPopularityUpData(a)
     }
     SetPopularityUpData(e) {
@@ -92,10 +95,16 @@ class MoonChasingBuildingModel extends ModelBase_1.ModelBase {
     }
     CheckPlotInfoValid(t) {
         var e, i, n;
-        return void 0 !== ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingAll().find(e => e.FlowListName === t.FlowListName && e.FlowId === t.FlowId && e.StateId === t.StateId) || (e = CommonParamById_1.configCommonParamById.GetStringConfig("MoonChasingBuildLastFlowName"), i = CommonParamById_1.configCommonParamById.GetIntConfig("MoonChasingBuildLastFlowIdF"), n = CommonParamById_1.configCommonParamById.GetIntConfig("MoonChasingBuildLastFlowIdC"), e === t.FlowListName && i === t.FlowId && n === t.StateId)
+        return void 0 !== ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingAll()
+            .find(e => e.FlowListName === t.FlowListName && e.FlowId === t.FlowId && e.StateId === t.StateId) ||
+            (e = CommonParamById_1.configCommonParamById.GetStringConfig("MoonChasingBuildLastFlowName"), i =
+                CommonParamById_1.configCommonParamById.GetIntConfig("MoonChasingBuildLastFlowIdF"), n =
+                CommonParamById_1.configCommonParamById.GetIntConfig("MoonChasingBuildLastFlowIdC"), e === t
+                .FlowListName && i === t.FlowId && n === t.StateId)
     }
     GetBuildingIdByRoleId(t) {
-        var e = ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingAll().find(e => e.AssociateRole === t);
+        var e = ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingAll()
+            .find(e => e.AssociateRole === t);
         return void 0 === e ? -1 : e.Id
     }
 }

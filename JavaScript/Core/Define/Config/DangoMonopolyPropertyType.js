@@ -16,7 +16,8 @@ class DangoMonopolyPropertyType {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsDangoMonopolyPropertyType(t, r) {
-        return (r || new DangoMonopolyPropertyType).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new DangoMonopolyPropertyType)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     propertytype() {
         var t = this.J7.__offset(this.z7, 4);

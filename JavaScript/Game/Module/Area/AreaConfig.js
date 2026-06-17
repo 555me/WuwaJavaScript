@@ -37,7 +37,8 @@ class AreaConfig extends ConfigBase_1.ConfigBase {
     }
     GetAreaFunction(e) {
         var r, o = this.nx0.get(e);
-        return o || ((o = AreaFunctionById_1.configAreaFunctionById.GetConfig(e)) ? (r = JSON.parse(o.Data), o = {
+        return o || ((o = AreaFunctionById_1.configAreaFunctionById.GetConfig(e)) ? (r = JSON.parse(o.Data),
+        o = {
             Id: o.Id,
             Desc: "",
             Data: r
@@ -61,12 +62,19 @@ class AreaConfig extends ConfigBase_1.ConfigBase {
                 var i = this.GetAreaInfo(e);
                 if (!i) break;
                 if ((e = i.Father) === o) {
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Area", 63, "区域配置->获取所属一级区域出现闭环，请联系策划检查配置", ["parentAreaId", e], ["areaId", o], ["level", n], ["ret", t]);
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Area", 63, "区域配置->获取所属一级区域出现闭环，请联系策划检查配置", [
+                        "parentAreaId", e
+                    ], ["areaId", o], ["level", n], ["ret", t]);
                     break
                 }
                 n = i.Level, t = i.Level === ExploreProgressDefine_1.AREA_LEVEL ? i.AreaId : 0, --r
             }
-            r <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Area", 63, "区域配置->获取所属一级区域次数超过上限，请联系策划检查配置", ["parentAreaId", e], ["areaId", o], ["level", n], ["ret", t]), n > ExploreProgressDefine_1.AREA_LEVEL && Log_1.Log.CheckError() && Log_1.Log.Error("Area", 63, "区域配置->获取所属一级区域,查找失败>请联系策划检查配置", ["areaId", o], ["level", n], ["ret", t])
+            r <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Area", 63, "区域配置->获取所属一级区域次数超过上限，请联系策划检查配置", [
+                    "parentAreaId", e
+                ], ["areaId", o], ["level", n], ["ret", t]), n > ExploreProgressDefine_1.AREA_LEVEL && Log_1.Log
+                .CheckError() && Log_1.Log.Error("Area", 63, "区域配置->获取所属一级区域,查找失败>请联系策划检查配置", ["areaId", o], [
+                    "level", n
+                ], ["ret", t])
         }
         return t
     }

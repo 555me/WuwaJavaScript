@@ -8,9 +8,10 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
 class ItemInspectEffectModifyTipText extends ItemInspectEffectBase_1.ItemInspectEffectBase {
     Execute(e) {
         var t = ModelManager_1.ModelManager.ItemInspectModel.GetViewName();
-        t ? t && UiManager_1.UiManager.GetViewByName(t)?.ExecuteModifyTipText(e.TipText, () => {
-            this.FinishExecute(!0)
-        }) : this.FinishExecute(!0)
+        t ? t && UiManager_1.UiManager.GetViewByName(t)
+            ?.ExecuteModifyTipText(e.TipText, () => {
+                this.FinishExecute(!0)
+            }) : this.FinishExecute(!0)
     }
 }
 exports.ItemInspectEffectModifyTipText = ItemInspectEffectModifyTipText;

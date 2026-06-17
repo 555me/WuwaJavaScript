@@ -22,13 +22,16 @@ class ShipTowerTeamTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.GetTabToggle().SetToggleStateForce(0, !1)
+        await super.OnBeforeStartAsync(), this.GetTabToggle()
+            .SetToggleStateForce(0, !1)
     }
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
     OnSetToggleState(e, t) {
-        this.GetTabToggle().SetToggleStateForce(e, t)
+        this.GetTabToggle()
+            .SetToggleStateForce(e, t)
     }
     OnRefresh(e, t, i) {
         e.Data && this.UpdateTabIcon(e.Data.GetIcon())
@@ -38,19 +41,23 @@ class ShipTowerTeamTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         return this.GetExtendToggle(0)
     }
     UpdateName(e) {
-        this.GetText(1).ShowTextNew(e)
+        this.GetText(1)
+            .ShowTextNew(e)
     }
     UpdateNameText(e) {
-        this.GetText(1).SetText(e)
+        this.GetText(1)
+            .SetText(e)
     }
     UpdateRedDotVisible(e) {
-        this.Nod().SetUIActive(e)
+        this.Nod()
+            .SetUIActive(e)
     }
     Nod() {
         return this.GetItem(2)
     }
     BindRedDot(e, t = 0) {
-        this.UnBindRedDot(), this.l4e = e, this.l4e && RedDotController_1.RedDotController.BindRedDot(e, this.Nod(), void 0, t)
+        this.UnBindRedDot(), this.l4e = e, this.l4e && RedDotController_1.RedDotController.BindRedDot(e, this
+            .Nod(), void 0, t)
     }
     BindGivenUid(e, t) {
         this.l4e = e, this.l4e && RedDotController_1.RedDotController.BindRedDot(e, this.Nod(), void 0, t)

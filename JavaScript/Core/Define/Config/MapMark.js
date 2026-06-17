@@ -91,7 +91,8 @@ class MapMark {
         return this.multimapfloorid()
     }
     get ConnetMultiMapFloorId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.connetmultimapflooridLength(), this.connetmultimapfloorid, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.connetmultimapflooridLength(), this.connetmultimapfloorid,
+            this)
     }
     get TrackHudEnable() {
         return this.trackhudenable()
@@ -115,16 +116,20 @@ class MapMark {
         return this.gravityflip()
     }
     get DeliveryProp() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.deliverypropLength(), this.deliverypropKey, this.deliverypropValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.deliverypropLength(), this.deliverypropKey, this
+            .deliverypropValue, this)
     }
     deliverypropKey(t) {
-        return this.deliveryprop(t)?.key()
+        return this.deliveryprop(t)
+            ?.key()
     }
     deliverypropValue(t) {
-        return this.deliveryprop(t)?.value()
+        return this.deliveryprop(t)
+            ?.value()
     }
     get AssociatedGameplayMarks() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.associatedgameplaymarksLength(), this.associatedgameplaymarks, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.associatedgameplaymarksLength(), this
+            .associatedgameplaymarks, this)
     }
     get GameplayLockText() {
         return this.gameplaylocktext()
@@ -148,7 +153,8 @@ class MapMark {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsMapMark(t, i) {
-        return (i || new MapMark).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MapMark)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     markid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -188,7 +194,8 @@ class MapMark {
     }
     markvector(t) {
         var i = this.J7.__offset(this.z7, 22);
-        return i ? (t || new IntVector_1.IntVector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new IntVector_1.IntVector)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     objecttype() {
         var t = this.J7.__offset(this.z7, 24);
@@ -197,12 +204,14 @@ class MapMark {
     marktitle(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     markdesc(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     tobediscovered() {
         var t = this.J7.__offset(this.z7, 30);
@@ -229,17 +238,21 @@ class MapMark {
     }
     showrangeArray() {
         var t = this.J7.__offset(this.z7, 36);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     lockmarkpic(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     unlockmarkpic(t) {
         var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     showcondition() {
         var t = this.J7.__offset(this.z7, 42);
@@ -286,7 +299,9 @@ class MapMark {
     }
     connetmultimapflooridArray() {
         var t = this.J7.__offset(this.z7, 58);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     trackhudenable() {
         var t = this.J7.__offset(this.z7, 60);
@@ -321,7 +336,8 @@ class MapMark {
     }
     deliveryprop(t, i) {
         var s = this.J7.__offset(this.z7, 74);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     deliverypropLength() {
         var t = this.J7.__offset(this.z7, 74);
@@ -340,12 +356,15 @@ class MapMark {
     }
     associatedgameplaymarksArray() {
         var t = this.J7.__offset(this.z7, 76);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     gameplaylocktext(t) {
         var i = this.J7.__offset(this.z7, 78),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     gameplaylockjumpid() {
         var t = this.J7.__offset(this.z7, 80);
@@ -357,7 +376,8 @@ class MapMark {
     areashowtext(t, i) {
         var s = this.J7.__offset(this.z7, 82),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     areashowtextLength() {
         var t = this.J7.__offset(this.z7, 82);

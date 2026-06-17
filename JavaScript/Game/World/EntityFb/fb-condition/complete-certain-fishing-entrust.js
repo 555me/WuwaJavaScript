@@ -11,10 +11,13 @@ class CompleteCertainFishingEntrust {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCompleteCertainFishingEntrust(t, i) {
-        return (i || new CompleteCertainFishingEntrust).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CompleteCertainFishingEntrust)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCompleteCertainFishingEntrust(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompleteCertainFishingEntrust).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new CompleteCertainFishingEntrust)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +47,9 @@ class CompleteCertainFishingEntrust {
         return t.endObject()
     }
     static createCompleteCertainFishingEntrust(t, i, e, s) {
-        return CompleteCertainFishingEntrust.startCompleteCertainFishingEntrust(t), CompleteCertainFishingEntrust.addType(t, i), CompleteCertainFishingEntrust.addId(t, e), CompleteCertainFishingEntrust.addCount(t, s), CompleteCertainFishingEntrust.endCompleteCertainFishingEntrust(t)
+        return CompleteCertainFishingEntrust.startCompleteCertainFishingEntrust(t), CompleteCertainFishingEntrust
+            .addType(t, i), CompleteCertainFishingEntrust.addId(t, e), CompleteCertainFishingEntrust.addCount(t, s),
+            CompleteCertainFishingEntrust.endCompleteCertainFishingEntrust(t)
     }
 }
 exports.CompleteCertainFishingEntrust = CompleteCertainFishingEntrust;

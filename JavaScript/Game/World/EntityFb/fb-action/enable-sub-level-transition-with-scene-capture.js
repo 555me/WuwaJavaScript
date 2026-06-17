@@ -11,10 +11,13 @@ class EnableSubLevelTransitionWithSceneCapture {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsEnableSubLevelTransitionWithSceneCapture(e, t) {
-        return (t || new EnableSubLevelTransitionWithSceneCapture).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new EnableSubLevelTransitionWithSceneCapture)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsEnableSubLevelTransitionWithSceneCapture(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnableSubLevelTransitionWithSceneCapture).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new EnableSubLevelTransitionWithSceneCapture)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +54,11 @@ class EnableSubLevelTransitionWithSceneCapture {
         return e.endObject()
     }
     static createEnableSubLevelTransitionWithSceneCapture(e, t, i, n, r) {
-        return EnableSubLevelTransitionWithSceneCapture.startEnableSubLevelTransitionWithSceneCapture(e), EnableSubLevelTransitionWithSceneCapture.addType(e, t), EnableSubLevelTransitionWithSceneCapture.addSceneCaptureEffect(e, i), EnableSubLevelTransitionWithSceneCapture.addScreenEffect(e, n), EnableSubLevelTransitionWithSceneCapture.addScreenEffectLoop(e, r), EnableSubLevelTransitionWithSceneCapture.endEnableSubLevelTransitionWithSceneCapture(e)
+        return EnableSubLevelTransitionWithSceneCapture.startEnableSubLevelTransitionWithSceneCapture(e),
+            EnableSubLevelTransitionWithSceneCapture.addType(e, t), EnableSubLevelTransitionWithSceneCapture
+            .addSceneCaptureEffect(e, i), EnableSubLevelTransitionWithSceneCapture.addScreenEffect(e, n),
+            EnableSubLevelTransitionWithSceneCapture.addScreenEffectLoop(e, r),
+            EnableSubLevelTransitionWithSceneCapture.endEnableSubLevelTransitionWithSceneCapture(e)
     }
 }
 exports.EnableSubLevelTransitionWithSceneCapture = EnableSubLevelTransitionWithSceneCapture;

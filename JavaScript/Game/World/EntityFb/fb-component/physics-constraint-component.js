@@ -13,10 +13,12 @@ class PhysicsConstraintComponent {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsPhysicsConstraintComponent(t, s) {
-        return (s || new PhysicsConstraintComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PhysicsConstraintComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPhysicsConstraintComponent(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PhysicsConstraintComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PhysicsConstraintComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +30,8 @@ class PhysicsConstraintComponent {
     }
     attachTargetType() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_physics_attach_target_js_1.UnionPhysicsAttachTarget.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_physics_attach_target_js_1.UnionPhysicsAttachTarget
+            .NONE
     }
     attachTarget(t) {
         var s = this.bb.__offset(this.bb_pos, 10);
@@ -36,7 +39,8 @@ class PhysicsConstraintComponent {
     }
     angularLimit(t) {
         var s = this.bb.__offset(this.bb_pos, 12);
-        return s ? (t || new physics_angular_limit_js_1.PhysicsAngularLimit).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new physics_angular_limit_js_1.PhysicsAngularLimit)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     dampingCoefficient() {
         var t = this.bb.__offset(this.bb_pos, 14);

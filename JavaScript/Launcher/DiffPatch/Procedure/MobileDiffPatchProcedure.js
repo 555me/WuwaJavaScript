@@ -17,9 +17,12 @@ class MobileDiffPatchProcedure extends BaseDiffPatchProcedure_1.BaseDiffPatchPro
         let i = !0;
         try {
             var o = await a.HasContentOnRemote(),
-                c = (i = await a.DownloadManifests(o), i = await a.ResolveManifests(), await this.RegistryExtraPack(a, this.ViewMgr), await this.OnAfterResolveManifests(a), this.GetPatchUpdateMode()),
+                c = (i = await a.DownloadManifests(o), i = await a.ResolveManifests(), await this
+                    .RegistryExtraPack(a, this.ViewMgr), await this.OnAfterResolveManifests(a), this
+                    .GetPatchUpdateMode()),
                 [, s, u, n] = await a.AnalyzeRequireFiles(c, this.IsFirstTimeUpdateForPackage(), t);
-            this.IsFirstTimeUpdateForPackage() && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.MajorVerPatchMode, n);
+            this.IsFirstTimeUpdateForPackage() && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(
+                LauncherStorageLib_1.ELauncherStorageDeviceKey.MajorVerPatchMode, n);
             let r = 0n;
             for (const w of s) r += w.Size;
             if (!(i = await this.PromptDownload(r, a))) return !1;
@@ -30,7 +33,8 @@ class MobileDiffPatchProcedure extends BaseDiffPatchProcedure_1.BaseDiffPatchPro
             if (!(i = await this.PromptDownload(r, a))) return !1;
             await a.DownloadMissFiles(f, L, h, e), await a.MoveSameFiles(), a.ProcessRecord()
         } catch (r) {
-            i = !1, r instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("下载资源出异常", r) : LauncherLog_1.LauncherLog.Error("下载资源出异常", ["error", r])
+            i = !1, r instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("下载资源出异常", r) : LauncherLog_1
+                .LauncherLog.Error("下载资源出异常", ["error", r])
         }
         return i
     }

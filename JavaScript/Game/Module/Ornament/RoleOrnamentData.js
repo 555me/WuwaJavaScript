@@ -19,47 +19,59 @@ class RoleOrnamentData {
         return this.xe
     }
     GetRoleSkinIds() {
-        return this.GetOrnamentConfig().RoleSkinIds
+        return this.GetOrnamentConfig()
+            .RoleSkinIds
     }
     GetGroupId() {
-        return this.GetOrnamentConfig().OrGroupId
+        return this.GetOrnamentConfig()
+            .OrGroupId
     }
     GetName() {
-        return this.GetItemConfig().Name
+        return this.GetItemConfig()
+            .Name
     }
     GetTitleName() {
         return this.GetName()
     }
     GetTypeDescription() {
-        return this.GetItemConfig().TypeDescription
+        return this.GetItemConfig()
+            .TypeDescription
     }
     GetSubTitle() {
-        return this.GetOrnamentConfig().ShopPreviewSubTitle
+        return this.GetOrnamentConfig()
+            .ShopPreviewSubTitle
     }
     GetBgDescription() {
-        return this.GetItemConfig().BgDescription ?? ""
+        return this.GetItemConfig()
+            .BgDescription ?? ""
     }
     GetQuality() {
-        return this.GetItemConfig().QualityId
+        return this.GetItemConfig()
+            .QualityId
     }
     IsOwn() {
         return ModelManager_1.ModelManager.RoleOrnamentModel.IsOwnOrnament(this.xe)
     }
     GetSortIndex() {
-        return this.GetItemConfig().SortIndex
+        return this.GetItemConfig()
+            .SortIndex
     }
     GetBuyPreviewQualityBgPath() {
         var e = this.GetQuality();
-        return QualityInfoById_1.configQualityInfoById.GetConfig(e).RoleSkinQualityBg
+        return QualityInfoById_1.configQualityInfoById.GetConfig(e)
+            .RoleSkinQualityBg
     }
     GetPreviewTextureInBuyView() {
-        return this.GetOrnamentConfig().PreviewTextureInBuyView
+        return this.GetOrnamentConfig()
+            .PreviewTextureInBuyView
     }
     GetPreviewTextureInPayShop() {
-        return this.GetOrnamentConfig().PreviewTextureInPayShop
+        return this.GetOrnamentConfig()
+            .PreviewTextureInPayShop
     }
     GetPreviewTextureInPop() {
-        return this.GetOrnamentConfig().PopPreviewTexture
+        return this.GetOrnamentConfig()
+            .PopPreviewTexture
     }
 }
 exports.RoleOrnamentData = RoleOrnamentData;

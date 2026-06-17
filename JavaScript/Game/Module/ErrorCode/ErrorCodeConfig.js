@@ -23,14 +23,18 @@ class ErrorCodeConfig extends ConfigBase_1.ConfigBase {
     }
     GetTextByErrorId(r) {
         r = this.GetConfigByCode(r);
-        return r ? StringUtils_1.StringUtils.IsEmpty(r.Text) ? ConfigManager_1.ConfigManager.TextConfig.GetTextById("UnknownErrorCodeText") : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Text) ?? "" : ""
+        return r ? StringUtils_1.StringUtils.IsEmpty(r.Text) ? ConfigManager_1.ConfigManager.TextConfig
+            .GetTextById("UnknownErrorCodeText") : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r
+            .Text) ?? "" : ""
     }
     GetTextKeyByErrorId(r) {
         r = this.GetConfigByCode(r);
-        return r ? StringUtils_1.StringUtils.IsEmpty(r.Text) ? ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("UnknownErrorCodeText") : r.Text : ""
+        return r ? StringUtils_1.StringUtils.IsEmpty(r.Text) ? ConfigManager_1.ConfigManager.TextConfig
+            .GetTextContentIdById("UnknownErrorCodeText") : r.Text : ""
     }
     IsTipsOnly(r) {
-        return this.GetConfigByCode(r)?.IsTip ?? !1
+        return this.GetConfigByCode(r)
+            ?.IsTip ?? !1
     }
 }
 exports.ErrorCodeConfig = ErrorCodeConfig;

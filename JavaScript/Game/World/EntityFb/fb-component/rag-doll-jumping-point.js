@@ -12,10 +12,12 @@ class RagDollJumpingPoint {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsRagDollJumpingPoint(t, i) {
-        return (i || new RagDollJumpingPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RagDollJumpingPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRagDollJumpingPoint(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RagDollJumpingPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RagDollJumpingPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class RagDollJumpingPoint {
     }
     hookActions(t, i) {
         var o = this.bb.__offset(this.bb_pos, 6);
-        return o ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     hookActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -31,7 +34,8 @@ class RagDollJumpingPoint {
     }
     exitHookActions(t, i) {
         var o = this.bb.__offset(this.bb_pos, 8);
-        return o ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     exitHookActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -39,7 +43,8 @@ class RagDollJumpingPoint {
     }
     finishActions(t, i) {
         var o = this.bb.__offset(this.bb_pos, 10);
-        return o ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     finishActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -88,7 +93,9 @@ class RagDollJumpingPoint {
         return t.endObject()
     }
     static createRagDollJumpingPoint(t, i, o, s, n) {
-        return RagDollJumpingPoint.startRagDollJumpingPoint(t), RagDollJumpingPoint.addType(t, i), RagDollJumpingPoint.addHookActions(t, o), RagDollJumpingPoint.addExitHookActions(t, s), RagDollJumpingPoint.addFinishActions(t, n), RagDollJumpingPoint.endRagDollJumpingPoint(t)
+        return RagDollJumpingPoint.startRagDollJumpingPoint(t), RagDollJumpingPoint.addType(t, i),
+            RagDollJumpingPoint.addHookActions(t, o), RagDollJumpingPoint.addExitHookActions(t, s),
+            RagDollJumpingPoint.addFinishActions(t, n), RagDollJumpingPoint.endRagDollJumpingPoint(t)
     }
 }
 exports.RagDollJumpingPoint = RagDollJumpingPoint;

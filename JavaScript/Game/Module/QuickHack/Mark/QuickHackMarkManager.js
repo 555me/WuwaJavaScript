@@ -18,7 +18,8 @@ class QuickHackMarkManager {
     StartMark(e, t, r, s) {
         var n = ++this.MCt,
             a = new QuickHackMarkInstance_1.QuickHackMarkInstance;
-        a.StartMark(n, e, t, r, s), this.L6p.set(n, a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackStartMark, a)
+        a.StartMark(n, e, t, r, s), this.L6p.set(n, a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnQuickHackStartMark, a)
     }
     GetMarks() {
         return this.L6p.values()

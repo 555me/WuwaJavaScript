@@ -11,10 +11,12 @@ class EnterScreenWeight {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsEnterScreenWeight(e, t) {
-        return (t || new EnterScreenWeight).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new EnterScreenWeight)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsEnterScreenWeight(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnterScreenWeight).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnterScreenWeight)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EnterScreenWeight {
         return e.endObject()
     }
     static createEnterScreenWeight(e, t, r) {
-        return EnterScreenWeight.startEnterScreenWeight(e), EnterScreenWeight.addType(e, t), EnterScreenWeight.addWeight(e, r), EnterScreenWeight.endEnterScreenWeight(e)
+        return EnterScreenWeight.startEnterScreenWeight(e), EnterScreenWeight.addType(e, t), EnterScreenWeight
+            .addWeight(e, r), EnterScreenWeight.endEnterScreenWeight(e)
     }
 }
 exports.EnterScreenWeight = EnterScreenWeight;

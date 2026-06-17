@@ -23,12 +23,17 @@ class AnniversarySubActivityWuWuPack extends AnniversarySubActivityDataBase_1.An
         if (e)
             for (const s of e) {
                 if (0 < s.DropId)
-                    for (const o of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s.DropId)) o[0].ItemId === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (i += o[1], r = this.ActivityData?.GetTaskPackById(s.Id)) && r.HadReward && (t += o[1]);
+                    for (const o of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s
+                            .DropId)) o[0].ItemId === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (i +=
+                        o[1], r = this.ActivityData?.GetTaskPackById(s.Id)) && r.HadReward && (t += o[1]);
                 var a, n = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetWeekTaskByWrapId(s.Id);
                 if (n)
                     for (const v of n)
                         if (0 < v.DropId)
-                            for (const c of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(v.DropId)) c[0].ItemId === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (i += c[1], a = this.ActivityData?.GetTaskPackById(s.Id)) && a.HadReward && (t += c[1])
+                            for (const c of ConfigManager_1.ConfigManager.RewardConfig
+                                    .GetDropPackagePreviewItemList(v.DropId)) c[0].ItemId ===
+                                AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (i += c[1], a = this
+                                    .ActivityData?.GetTaskPackById(s.Id)) && a.HadReward && (t += c[1])
             }
         return [t, i]
     }
@@ -46,12 +51,17 @@ class AnniversarySubActivityWuWuPackUiItem extends AnniversaryActivityEnterItem_
                     let i = 0;
                     for (const n of a) {
                         if (r.IsPackUnlocked(n.Id)) {
-                            if (r.GetTaskPackById(n.Id)?.HadReward && r.TargetPackIsAllRewarded(n.Id)) continue;
+                            if (r.GetTaskPackById(n.Id)
+                                ?.HadReward && r.TargetPackIsAllRewarded(n.Id)) continue;
                             return t.SetUIActive(!0), void t.ShowTextNew("Activity_Anniversary2_04_Reward")
                         }
                         0 === i && (i = n.Id)
                     }
-                    0 < i && (a = r.GetTaskPackById(i)) && !a.IsUnlock && (e = TimeUtil_1.TimeUtil.GetServerTime(), 0 < a.UnlockTime - e) && (e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Activity_Anniversary2_04_Time"), a = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(a.UnlockTime, e)) && (t.SetUIActive(!0), t.SetText(a))
+                    0 < i && (a = r.GetTaskPackById(i)) && !a.IsUnlock && (e = TimeUtil_1.TimeUtil
+                        .GetServerTime(), 0 < a.UnlockTime - e) && (e = ConfigManager_1.ConfigManager
+                        .TextConfig.GetMultiTextByKey("Activity_Anniversary2_04_Time"), a = ModelManager_1
+                        .ModelManager.ActivityModel.GetRemainTimeText(a.UnlockTime, e)) && (t.SetUIActive(!
+                        0), t.SetText(a))
                 }
             }
         }

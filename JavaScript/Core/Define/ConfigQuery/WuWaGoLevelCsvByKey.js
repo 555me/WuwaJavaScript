@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configWuWaGoLevelCsvByKey.Init
     CONFIG_STAT_PREFIX = "configWuWaGoLevelCsvByKey.GetConfig(";
 exports.configWuWaGoLevelCsvByKey = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,18 @@ exports.configWuWaGoLevelCsvByKey = {
             if (e) {
                 var t = KEY_PREFIX + `#${o})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(t);
-                if (C) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if (C) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), C
             }
-            if (i = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Key", o])) {
+            if (i = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["Key", o])) {
                 t = void 0;
                 if ([i, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Key", o]), i) {
-                    const C = WuWaGoLevelCsv_1.WuWaGoLevelCsv.getRootAsWuWaGoLevelCsv(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
-                    return e && (i = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                    const C = WuWaGoLevelCsv_1.WuWaGoLevelCsv.getRootAsWuWaGoLevelCsv(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(t.buffer)));
+                    return e && (i = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, C)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

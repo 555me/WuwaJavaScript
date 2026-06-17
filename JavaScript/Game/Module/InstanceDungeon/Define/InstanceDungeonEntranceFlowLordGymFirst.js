@@ -8,7 +8,8 @@ const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     EditBattleTeamController_1 = require("../../EditBattleTeam/EditBattleTeamController"),
     LordGymDefine_1 = require("../../LordGym/LordGymDefine"),
     InstanceDungeonEntranceFlowBase_1 = require("./InstanceDungeonEntranceFlowBase");
-class InstanceDungeonEntranceFlowLordGymFirst extends InstanceDungeonEntranceFlowBase_1.InstanceDungeonEntranceFlowBase {
+class InstanceDungeonEntranceFlowLordGymFirst extends InstanceDungeonEntranceFlowBase_1
+.InstanceDungeonEntranceFlowBase {
     OnCreate() {
         this.AddStep(() => {
             if (ModelManager_1.ModelManager.LordGymModel.SkipBossSelectInFlow) {
@@ -28,11 +29,15 @@ class InstanceDungeonEntranceFlowLordGymFirst extends InstanceDungeonEntranceFlo
                 UiManager_1.UiManager.OpenView("LordGymFirstBossSelectView", e)
             }
         }), this.AddStep(() => {
-            ControllerHolder_1.ControllerHolder.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0, !0)
+            ControllerHolder_1.ControllerHolder.EditBattleTeamController.PlayerOpenEditBattleTeamView(
+                ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0, !0)
         }), this.AddStep(() => {
-            UiManager_1.UiManager.IsViewOpen("EditBattleTeamView") ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterInstanceDungeon().then(e => {
-                EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(), e ? this.Reset() : this.RevertStep()
-            }, () => {}) : this.RevertStep()
+            UiManager_1.UiManager.IsViewOpen("EditBattleTeamView") ? ControllerHolder_1.ControllerHolder
+                .InstanceDungeonEntranceController.EnterInstanceDungeon()
+                .then(e => {
+                    EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(),
+                        e ? this.Reset() : this.RevertStep()
+                }, () => {}) : this.RevertStep()
         })
     }
 }

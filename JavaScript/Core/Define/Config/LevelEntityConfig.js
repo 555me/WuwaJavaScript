@@ -45,7 +45,8 @@ class LevelEntityConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsLevelEntityConfig(t, i) {
-        return (i || new LevelEntityConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new LevelEntityConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -62,12 +63,14 @@ class LevelEntityConfig {
     blueprinttype(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     name(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     insleep() {
         var t = this.J7.__offset(this.z7, 14);
@@ -90,7 +93,8 @@ class LevelEntityConfig {
     }
     transform(t, i) {
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (i || new IntVector_1.IntVector).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntVector_1.IntVector)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     transformLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -99,7 +103,8 @@ class LevelEntityConfig {
     componentsdata(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.LevelEntityConfig = LevelEntityConfig;

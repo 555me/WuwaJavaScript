@@ -11,7 +11,8 @@ class FbStaticEntitiyMatch {
         if (t) return new FbStaticEntitiyMatch(t)
     }
     get Category() {
-        return this.Rwh || (this.Rwh = !0, this.wwh = FbEntityCategory_1.FbEntityCategory.Create(this.FbDataInternal.category())), this.wwh
+        return this.Rwh || (this.Rwh = !0, this.wwh = FbEntityCategory_1.FbEntityCategory.Create(this.FbDataInternal
+            .category())), this.wwh
     }
     get CategoryType() {
         return this.yFh || (this.yFh = !0, this.SFh = this.FbDataInternal.categoryType()), this.SFh

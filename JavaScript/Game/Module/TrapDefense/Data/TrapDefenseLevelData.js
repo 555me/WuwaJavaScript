@@ -12,15 +12,19 @@ const Json_1 = require("../../../../Core/Common/Json"),
     TrapDefenseDefine_1 = require("../TrapDefenseDefine");
 class TrapDefenseLevelData {
     constructor(e) {
-        this.Id = 0, this.Config = void 0, this.IsUnlockCondition = !1, this.IsPassed = !1, this.IsRewarded = !1, this.UnlockTime = 0, this.IsLeaved = !1, this.ReachTargetIndexList = [], this.MaxFinishWaveTimes = 0, this.Position = 1, this.IsEndless = !1, this.HasShop = !1, this.Id = e
+        this.Id = 0, this.Config = void 0, this.IsUnlockCondition = !1, this.IsPassed = !1, this.IsRewarded = !1,
+            this.UnlockTime = 0, this.IsLeaved = !1, this.ReachTargetIndexList = [], this.MaxFinishWaveTimes = 0,
+            this.Position = 1, this.IsEndless = !1, this.HasShop = !1, this.Id = e
     }
     static Create(e) {
         var t = new TrapDefenseLevelData(e.Id);
         return t.Config = e, t.AU(), t
     }
     AU() {
-        for (const e of this.Config.RewardAuxiliaryTypes) ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.LevelUnlockAuxiliary.set(e, this.Id);
-        for (const t of this.Config.RewardBuildingTypes) ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.LevelUnlockBuilding.set(t, this.Id);
+        for (const e of this.Config.RewardAuxiliaryTypes) ModelManager_1.ModelManager.TrapDefenseModel
+            .ViewModelBuildingDevelop.LevelUnlockAuxiliary.set(e, this.Id);
+        for (const t of this.Config.RewardBuildingTypes) ModelManager_1.ModelManager.TrapDefenseModel
+            .ViewModelBuildingDevelop.LevelUnlockBuilding.set(t, this.Id);
         this.IsEndless = 3 === this.Config.ModeType, this.HasShop = this.j0d()
     }
     j0d() {
@@ -35,7 +39,9 @@ class TrapDefenseLevelData {
         this.Position = e
     }
     ProtoUpdateData(e) {
-        this.IsUnlockCondition = e.CMs, this.ReachTargetIndexList = e.j6n, this.IsPassed = e.Ezs, this.IsRewarded = e.mLs, 0 < this.Config.OpenDay && (this.UnlockTime = MathUtils_1.MathUtils.LongToNumber(e.yzs) * TimeUtil_1.TimeUtil.Millisecond), this.IsLeaved = e.vHc, this.MaxFinishWaveTimes = e.nJc
+        this.IsUnlockCondition = e.CMs, this.ReachTargetIndexList = e.j6n, this.IsPassed = e.Ezs, this.IsRewarded =
+            e.mLs, 0 < this.Config.OpenDay && (this.UnlockTime = MathUtils_1.MathUtils.LongToNumber(e.yzs) *
+                TimeUtil_1.TimeUtil.Millisecond), this.IsLeaved = e.vHc, this.MaxFinishWaveTimes = e.nJc
     }
     GetStarStateList() {
         const i = this.ReachTargetIndexList.length;
@@ -45,14 +51,16 @@ class TrapDefenseLevelData {
         return this.Config.Difficulty === e
     }
     GetPositionFormat(e = 2) {
-        return this.Position.toString().padStart(e, "0")
+        return this.Position.toString()
+            .padStart(e, "0")
     }
     GetTargetInfoList() {
         const r = this.ReachTargetIndexList.length;
         return this.Config.StarRatingConditions.map((e, t) => {
             var [e, i] = e.ArrayInt, t = t + 1;
             return {
-                Info: TrapDefenseDefine_1.trapDefenseLevelTargetRecord[e] ?? TrapDefenseDefine_1.trapDefenseLevelTargetRecord[1],
+                Info: TrapDefenseDefine_1.trapDefenseLevelTargetRecord[e] ?? TrapDefenseDefine_1
+                    .trapDefenseLevelTargetRecord[1],
                 TargetValue: i,
                 TargetStar: t,
                 IsFinish: r >= t
@@ -62,18 +70,19 @@ class TrapDefenseLevelData {
     GetRewardShowList() {
         var e = [];
         return this.Config.RewardMoneyCount && e.push({
-            TypeNameKey: "TrapDefenseLevelRewardTitleTalent",
-            ItemType: 0,
-            LevelData: this
-        }), (0 < this.Config.RewardBuildingTypes.length || 0 < this.Config.RewardAuxiliaryTypes.length) && e.push({
-            TypeNameKey: "TrapDefenseLevelRewardTitleMachine",
-            ItemType: 1,
-            LevelData: this
-        }), 0 < this.Config.RewardBd.length && e.push({
-            TypeNameKey: "TrapDefenseLevelRewardTitleBdBuff",
-            ItemType: 2,
-            LevelData: this
-        }), e
+                TypeNameKey: "TrapDefenseLevelRewardTitleTalent",
+                ItemType: 0,
+                LevelData: this
+            }), (0 < this.Config.RewardBuildingTypes.length || 0 < this.Config.RewardAuxiliaryTypes.length) && e
+            .push({
+                TypeNameKey: "TrapDefenseLevelRewardTitleMachine",
+                ItemType: 1,
+                LevelData: this
+            }), 0 < this.Config.RewardBd.length && e.push({
+                TypeNameKey: "TrapDefenseLevelRewardTitleBdBuff",
+                ItemType: 2,
+                LevelData: this
+            }), e
     }
     GetRewardShowListMachineData() {
         const t = [];
@@ -125,13 +134,16 @@ class TrapDefenseLevelData {
     }
     GetDifficultyUiInfo() {
         var e = this.Config.Difficulty;
-        return TrapDefenseDefine_1.trapDefenseDifficultyLevelRecord[e] ?? TrapDefenseDefine_1.trapDefenseDifficultyLevelRecord[1]
+        return TrapDefenseDefine_1.trapDefenseDifficultyLevelRecord[e] ?? TrapDefenseDefine_1
+            .trapDefenseDifficultyLevelRecord[1]
     }
     GetPreviewMapResource() {
         return this.Config.LevelMapUiShow
     }
     GetShowBdList() {
-        return this.Config.UseBdList.map(e => ModelManager_1.ModelManager.TrapDefenseModel.RougeModeData.BdDataMap.get(e)).filter(e => e && !e.IsZeroBdType())
+        return this.Config.UseBdList.map(e => ModelManager_1.ModelManager.TrapDefenseModel.RougeModeData.BdDataMap
+                .get(e))
+            .filter(e => e && !e.IsZeroBdType())
     }
     IsFullStarPassed() {
         return !!this.IsPassed && this.Config.StarRatingConditions.length >= this.ReachTargetIndexList.length
@@ -141,7 +153,8 @@ class TrapDefenseLevelData {
             t = ConfigManager_1.ConfigManager.ConditionConfig?.GetConditionGroupConfig(e);
         for (const r of t?.GroupId ?? []) {
             var i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(r);
-            if (!ControllerHolder_1.ControllerHolder.LevelGeneralController.HandleCondition(i, void 0, e.toString())) return [i.Type, i.NeedNum, t.HintText, i.LimitParams]
+            if (!ControllerHolder_1.ControllerHolder.LevelGeneralController.HandleCondition(i, void 0, e
+            .toString())) return [i.Type, i.NeedNum, t.HintText, i.LimitParams]
         }
         return [LevelGeneralDefine_1.ELevelGeneralCondition.AlwaysFalse, 0, "", new Map]
     }
@@ -159,14 +172,18 @@ class TrapDefenseLevelData {
             var r = Math.max(a.RepeatTimes, 1),
                 r = Array.from({
                     length: r
-                }).flatMap(() => a.Ids);
+                })
+                .flatMap(() => a.Ids);
             if (r.length > t - i) {
                 var s = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetCsvWaveConfigByWaveId(r[t - i]),
                     s = Json_1.Json.Parse(s.SpawnMonsters);
                 const n = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelMonster.GetMonsterMap();
                 return s.some(e => {
                     e = e.MonsterGroup;
-                    return ConfigManager_1.ConfigManager.TrapDefenseConfig.GetCsvMonsterGroupConfigByMonsterId(e.Id).some(e => !!n.get(e.Id)?.IsBoss())
+                    return ConfigManager_1.ConfigManager.TrapDefenseConfig
+                        .GetCsvMonsterGroupConfigByMonsterId(e.Id)
+                        .some(e => !!n.get(e.Id)
+                            ?.IsBoss())
                 })
             }
             i += r.length

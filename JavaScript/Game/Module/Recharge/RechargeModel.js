@@ -19,19 +19,24 @@ class RechargeModel extends ModelBase_1.ModelBase {
     }
     SetRechargeInfo(e, r, t) {
         let o = this.Jso.get(e);
-        (o = o || new RechargeInfo).Init(e, this.zso(r), t), this.Jso.set(e, o)
+        (o = o || new RechargeInfo)
+        .Init(e, this.zso(r), t), this.Jso.set(e, o)
     }
     GetPayIdAmount(e) {
         var r = this.Jso.get(e);
-        return r ? r.Amount : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "获取PayId的服务器价格失败", ["id", e]), "0")
+        return r ? r.Amount : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "获取PayId的服务器价格失败", ["id",
+            e]), "0")
     }
     zso(e) {
         var r, t = parseFloat(e);
-        return !isNaN(t) && (-1 === (r = (e = t.toString()).indexOf(".")) || -1 !== r && e.length - r - 1 == 1) ? t.toFixed(2) : e
+        return !isNaN(t) && (-1 === (r = (e = t.toString())
+            .indexOf(".")) || -1 !== r && e.length - r - 1 == 1) ? t.toFixed(2) : e
     }
     GetPayIdProductId(e) {
         var r = this.Jso.get(e);
-        return r ? r.ProductId : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "获取PayId的商品名称价格失败", ["id", e]), "")
+        return r ? r.ProductId : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "获取PayId的商品名称价格失败", ["id",
+            e
+        ]), "")
     }
 }
 exports.RechargeModel = RechargeModel;

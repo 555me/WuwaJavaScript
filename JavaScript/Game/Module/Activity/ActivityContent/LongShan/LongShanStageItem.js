@@ -35,14 +35,23 @@ class LongShanStageItem extends UiPanelBase_1.UiPanelBase {
         var e = LongShanStageById_1.configLongShanStageById.GetConfig(this.xOe),
             t = this.CNe.GetStageInfoById(this.xOe),
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Title), void 0 === t),
-            i = (this.GetItem(5).SetUIActive(i), this.GetItem(8).SetUIActive(!i), this.CNe.GetProgress(this.xOe));
-        this.GetItem(4).SetUIActive(100 === i), t || (t = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e.OpenConditionId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "LongShanStage_ProgressPercentage02", i), this.GetItem(7).SetUIActive(this.CNe.CheckStageRed(this.xOe))
+            i = (this.GetItem(5)
+                .SetUIActive(i), this.GetItem(8)
+                .SetUIActive(!i), this.CNe.GetProgress(this.xOe));
+        this.GetItem(4)
+            .SetUIActive(100 === i), t || (t = LevelGeneralCommons_1.LevelGeneralCommons
+                .GetConditionGroupHintText(e.OpenConditionId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                    6), t)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3),
+                "LongShanStage_ProgressPercentage02", i), this.GetItem(7)
+            .SetUIActive(this.CNe.CheckStageRed(this.xOe))
     }
     SetButtonInteractive(e) {
-        this.GetButton(0)?.SetSelfInteractive(e)
+        this.GetButton(0)
+            ?.SetSelfInteractive(e)
     }
     GetLongShanButton() {
-        return this.GetButton(0).RootUIComp
+        return this.GetButton(0)
+            .RootUIComp
     }
 }
 exports.LongShanStageItem = LongShanStageItem;

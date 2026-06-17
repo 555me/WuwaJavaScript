@@ -11,7 +11,8 @@ const UE = require("ue"),
 class ShopItemNew extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.ItemInfo = void 0, this.ije = () => {
-            ModelManager_1.ModelManager.ShopModel.OpenItemInfo = this.ItemInfo, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenItemInfo)
+            ModelManager_1.ModelManager.ShopModel.OpenItemInfo = this.ItemInfo, EventSystem_1.EventSystem
+                .Emit(EventDefine_1.EEventName.OpenItemInfo)
         }
     }
     OnRegisterComponent() {
@@ -28,7 +29,12 @@ class ShopItemNew extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     UpdateItem(e) {
-        e && (this.RootItem.SetAsLastHierarchy(), this.ItemInfo = e, this.SetItemQualityIcon(this.GetSprite(0), this.ItemInfo.ItemId), this.SetItemIcon(this.GetTexture(1), this.ItemInfo.ItemId), e = this.ItemInfo.ItemInfo, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), this.GetSprite(10).SetUIActive(this.ItemInfo.IsSoldOut()), this.GetSprite(11).SetUIActive(this.ItemInfo.IsLocked))
+        e && (this.RootItem.SetAsLastHierarchy(), this.ItemInfo = e, this.SetItemQualityIcon(this.GetSprite(0),
+                this.ItemInfo.ItemId), this.SetItemIcon(this.GetTexture(1), this.ItemInfo.ItemId), e = this
+            .ItemInfo.ItemInfo, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), this
+            .GetSprite(10)
+            .SetUIActive(this.ItemInfo.IsSoldOut()), this.GetSprite(11)
+            .SetUIActive(this.ItemInfo.IsLocked))
     }
     OnSelected(e) {
         e && this.ije()

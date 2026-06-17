@@ -16,7 +16,11 @@ class Spring25SharePanel extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.GetText(2)?.SetUIActive(!1), this.GetText(1)?.SetUIActive(!1), this.GetText(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1), this.SetTextureByPath(e.PhotoPath, this.GetTexture(0))
+        this.GetText(2)
+            ?.SetUIActive(!1), this.GetText(1)
+            ?.SetUIActive(!1), this.GetText(3)
+            ?.SetUIActive(!1), this.GetItem(4)
+            ?.SetUIActive(!1), this.SetTextureByPath(e.PhotoPath, this.GetTexture(0))
     }
 }
 exports.Spring25SharePanel = Spring25SharePanel;

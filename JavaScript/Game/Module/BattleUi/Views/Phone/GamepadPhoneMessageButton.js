@@ -27,9 +27,12 @@ class GamepadPhoneMessageButton extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(1).SetUIActive(!1), this.Vug = new PhoneMessageButtonHelper_1.PhoneMessageButtonHelper(this.RootItem, this.RootActor, this.GetItem(1), this.GetSprite(2), this.GetItem(4), this.GetTexture(5), this.GetItem(6), this.GetUiNiagara(7), (e, s) => {
-            this.SetTextureByPath(e, s)
-        }), this.Vug.Init()
+        this.GetItem(1)
+            .SetUIActive(!1), this.Vug = new PhoneMessageButtonHelper_1.PhoneMessageButtonHelper(this.RootItem,
+                this.RootActor, this.GetItem(1), this.GetSprite(2), this.GetItem(4), this.GetTexture(5), this
+                .GetItem(6), this.GetUiNiagara(7), (e, s) => {
+                    this.SetTextureByPath(e, s)
+                }), this.Vug.Init()
     }
     OnShowGamepadTopPanel() {
         this.Vug?.OnShowBattleChildView()

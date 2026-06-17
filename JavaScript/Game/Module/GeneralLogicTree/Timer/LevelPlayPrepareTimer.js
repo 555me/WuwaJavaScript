@@ -16,15 +16,20 @@ class LevelPlayPrepareTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
         }
     }
     StartShowTimer(e, r) {
-        this.MYt = e, this.GP_ = r, ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(13), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge)
+        this.MYt = e, this.GP_ = r, ControllerHolder_1.ControllerHolder.GenericPromptController
+            .ShowPromptByItsType(13), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this
+                .$Ge)
     }
     EndShowTimer() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge);
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.CloseView, this.$Ge);
         var e = UiManager_1.UiManager.GetViewByName("PrepareCountdownFloatTips");
         e && !e.ClosePromise?.IsPending() && UiManager_1.UiManager.CloseView("PrepareCountdownFloatTips")
     }
     TYt() {
-        this.yYt || (this.yYt = !0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), GeneralLogicTreeController_1.GeneralLogicTreeController.RequestTimerEnd(this.TreeId, this.TimerType))
+        this.yYt || (this.yYt = !0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this
+            .$Ge), GeneralLogicTreeController_1.GeneralLogicTreeController.RequestTimerEnd(this.TreeId,
+            this.TimerType))
     }
     GetRemainTime() {
         var e = (this.MYt - TimeUtil_1.TimeUtil.GetServerStopTimeStamp()) / 1e3,

@@ -11,10 +11,12 @@ class ChangeSelfEntityState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeSelfEntityState(t, e) {
-        return (e || new ChangeSelfEntityState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeSelfEntityState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeSelfEntityState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeSelfEntityState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeSelfEntityState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityState(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ChangeSelfEntityState {
         return t.endObject()
     }
     static createChangeSelfEntityState(t, e) {
-        return ChangeSelfEntityState.startChangeSelfEntityState(t), ChangeSelfEntityState.addEntityState(t, e), ChangeSelfEntityState.endChangeSelfEntityState(t)
+        return ChangeSelfEntityState.startChangeSelfEntityState(t), ChangeSelfEntityState.addEntityState(t, e),
+            ChangeSelfEntityState.endChangeSelfEntityState(t)
     }
 }
 exports.ChangeSelfEntityState = ChangeSelfEntityState;

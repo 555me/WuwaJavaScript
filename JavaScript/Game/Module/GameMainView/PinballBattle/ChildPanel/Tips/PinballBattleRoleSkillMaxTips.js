@@ -20,7 +20,8 @@ class PinballBattleRoleSkillMaxTips extends PinballBattleTipsBase_1.PinballBattl
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam.RoleId;
-        this.eGe = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), () => new PinballBattleRoleHeadItem), await this.eGe.RefreshByDataAsync([e])
+        this.eGe = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), () =>
+            new PinballBattleRoleHeadItem), await this.eGe.RefreshByDataAsync([e])
     }
 }
 exports.PinballBattleRoleSkillMaxTips = PinballBattleRoleSkillMaxTips;

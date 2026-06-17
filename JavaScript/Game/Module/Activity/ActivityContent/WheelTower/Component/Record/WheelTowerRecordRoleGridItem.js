@@ -19,22 +19,27 @@ class WheelTowerRecordRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScroll
             d = ModelManager_1.ModelManager.WheelTowerModel.GetRoleCost(a),
             n = ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(a);
         let M = 0;
-        M = n ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(a)?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : i.GetLevelData().GetLevel();
+        M = n ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(a)
+            ?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : i.GetLevelData()
+            .GetLevel();
         a = {
-            Type: 2,
-            Data: i,
-            ItemConfigId: t,
-            SkinId: i.GetRoleConfig().SkinId,
-            BottomTextId: "Text_LevelShow_Text",
-            BottomTextParameter: [M],
-            ElementId: i.GetRoleConfig().ElementId,
-            ShowCostData: {
-                Cost: l,
-                Color: TowerData_1.highColor,
-                Text: l - d + `(-${d})`
-            },
-            SkillBranchIndex: -1 < e.SkillBranchIndex ? e.SkillBranchIndex : void 0
-        }, this.SetUseFixedAsync(!0), this.Apply(a), this.SetTemplateIcon(n), i = ModelManager_1.ModelManager.WheelTowerModel.IsEnhanceRole(t);
+                Type: 2,
+                Data: i,
+                ItemConfigId: t,
+                SkinId: i.GetRoleConfig()
+                    .SkinId,
+                BottomTextId: "Text_LevelShow_Text",
+                BottomTextParameter: [M],
+                ElementId: i.GetRoleConfig()
+                    .ElementId,
+                ShowCostData: {
+                    Cost: l,
+                    Color: TowerData_1.highColor,
+                    Text: l - d + `(-${d})`
+                },
+                SkillBranchIndex: -1 < e.SkillBranchIndex ? e.SkillBranchIndex : void 0
+            }, this.SetUseFixedAsync(!0), this.Apply(a), this.SetTemplateIcon(n), i = ModelManager_1
+            .ModelManager.WheelTowerModel.IsEnhanceRole(t);
         this.SetUpgradeArrow(i)
     }
 }

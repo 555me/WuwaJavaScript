@@ -11,11 +11,13 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class TimePointRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.qsi = void 0, this.OnClickToGet = void 0, this.UFe = () => {
-            1 === this.Pe?.RewardState && this.OnClickToGet?.(this.Pe.Id)
-        }, this.hJs = () => {
-            1 === this.Pe?.RewardState ? this.OnClickToGet?.(this.Pe.Id) : this.qsi && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId)
-        }
+        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.qsi = void 0, this.OnClickToGet = void 0,
+            this.UFe = () => {
+                1 === this.Pe?.RewardState && this.OnClickToGet?.(this.Pe.Id)
+            }, this.hJs = () => {
+                1 === this.Pe?.RewardState ? this.OnClickToGet?.(this.Pe.Id) : this.qsi && ControllerHolder_1
+                    .ControllerHolder.ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,7 +32,9 @@ class TimePointRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.gOe = new SmallItemGrid_1.SmallItemGrid, this.gOe.Initialize(this.GetItem(1).GetOwner()), this.gOe.BindOnCanExecuteChange(() => !1), this.gOe.BindOnExtendToggleClicked(this.hJs)
+        this.gOe = new SmallItemGrid_1.SmallItemGrid, this.gOe.Initialize(this.GetItem(1)
+            .GetOwner()), this.gOe.BindOnCanExecuteChange(() => !1), this.gOe.BindOnExtendToggleClicked(this
+            .hJs)
     }
     Refresh(i, t, e) {
         this.Pe = i;
@@ -67,22 +71,27 @@ class TimePointRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
             ItemConfigId: this.qsi[0].ItemId,
             BottomText: this.qsi[1].toString()
         };
-        this.gOe.Apply(i), this.gOe.SetReceivableVisible(1 === this.Pe?.RewardState), this.gOe.SetLockVisible(0 === this.Pe?.RewardState), this.gOe.SetReceivedVisible(2 === this.Pe?.RewardState)
+        this.gOe.Apply(i), this.gOe.SetReceivableVisible(1 === this.Pe?.RewardState), this.gOe.SetLockVisible(
+            0 === this.Pe?.RewardState), this.gOe.SetReceivedVisible(2 === this.Pe?.RewardState)
     }
     uJs(i) {
         i = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(i * TimeUtil_1.TimeUtil.Millisecond);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "TimePointRewardActivity_TimeDesc01", i.Month, i.Day)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "TimePointRewardActivity_TimeDesc01", i.Month, i
+            .Day)
     }
     _Js(i) {
         const t = this.GetSprite(5);
         t.SetUIActive(!1);
-        i = "SP_TimePointReward_Index0" + i, i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
+        i = "SP_TimePointReward_Index0" + i, i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+            i);
         this.SetSpriteByPath(i, t, !1, void 0, () => {
             t.SetUIActive(!0)
         })
     }
     lJs(i) {
-        this.GetText(4).SetChangeColor(i, this.GetText(4).changeColor)
+        this.GetText(4)
+            .SetChangeColor(i, this.GetText(4)
+                .changeColor)
     }
 }
 exports.TimePointRewardItem = TimePointRewardItem;

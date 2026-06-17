@@ -20,18 +20,35 @@ class GreatSwordMarkPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         return "UiItem_GeneralPanel_Prefab"
     }
     OnStart() {
-        this.z7a = new GreatSwordMarkTargetListPanel_1.GreatSwordMarkTargetListPanel, this.z7a.Initialize(this.GetVerticalLayout(16)), super.OnStart()
+        this.z7a = new GreatSwordMarkTargetListPanel_1.GreatSwordMarkTargetListPanel, this.z7a.Initialize(this
+            .GetVerticalLayout(16)), super.OnStart()
     }
     async OnBeforeShowWorldMapSecondaryUiAsync(r) {
-        this.u2o = r, 42 === (this.LayoutContext.MarkItem = r).MarkType && (this.SetActive(!1), r = r.MarkConfig.RelativeId, await ControllerHolder_1.ControllerHolder.GreatSwordController.RequestGreatSwordChallengeMarkItemPanelInfo(r))
+        this.u2o = r, 42 === (this.LayoutContext.MarkItem = r)
+            .MarkType && (this.SetActive(!1), r = r.MarkConfig.RelativeId, await ControllerHolder_1
+                .ControllerHolder.GreatSwordController.RequestGreatSwordChallengeMarkItemPanelInfo(r))
     }
     SetupWorldMapSecondaryUiLayout() {
-        super.SetupWorldMapSecondaryUiLayout(), this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetVerticalLayout(5).RootUIComp.SetUIActive(!1), this.GetItem(32).SetUIActive(!1), this.LayoutContext?.SetConfirmBtnActive(!0)
+        super.SetupWorldMapSecondaryUiLayout(), this.GetVerticalLayout(7)
+            .RootUIComp.SetUIActive(!1), this.GetItem(6)
+            .SetUIActive(!1), this.GetVerticalLayout(5)
+            .RootUIComp.SetUIActive(!1), this.GetItem(32)
+            .SetUIActive(!1), this.LayoutContext?.SetConfirmBtnActive(!0)
     }
     OnShowWorldMapSecondaryUi(r) {
         var e = this.u2o.MarkConfigId,
             a = MapMarkByMarkId_1.configMapMarkByMarkId.GetConfig(e);
-        a ? (WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonEnableClickByTeleportState(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), a.MarkDesc), this.UpdateMultiMap(), this.UpdateTopRightIconActive(), this.UpdateHidePlayMapTipPanel(), this.GetVerticalLayout(16).RootUIComp.SetUIActive(!0), this.v4e()) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 88, "缺少标记配置", ["MarkId", e])
+        a ? (WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper
+            .UpdateConfirmButtonEnableClickByTeleportState(this.LayoutContext),
+            WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper
+            .UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1
+            .WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext),
+            WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(
+                this.LayoutContext), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), a.MarkDesc), this
+            .UpdateMultiMap(), this.UpdateTopRightIconActive(), this.UpdateHidePlayMapTipPanel(), this
+            .GetVerticalLayout(16)
+            .RootUIComp.SetUIActive(!0), this.v4e()) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 88,
+            "缺少标记配置", ["MarkId", e])
     }
     v4e() {
         var e = ModelManager_1.ModelManager.GreatSwordChallengeModel.GetChallenge();

@@ -11,7 +11,8 @@ class ActivityCache {
         this.nNe = new Map, this.d$g = void 0
     }
     InitData() {
-        this.nNe = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.Activity) ?? new Map, this.d$g = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.XU1)
+        this.nNe = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.Activity) ??
+            new Map, this.d$g = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.XU1)
     }
     OnReceiveActivityData() {
         var e = ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap();
@@ -23,7 +24,8 @@ class ActivityCache {
         var t = Array.from(this.nNe.keys()),
             o = t.length;
         for (let e = 0; e < o; e++) a.includes(t[e]) || this.nNe.delete(t[e]);
-        o !== this.nNe.size && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.Activity, this.nNe), this.m$g()
+        o !== this.nNe.size && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .Activity, this.nNe), this.m$g()
     }
     m$g() {
         var e = ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap();

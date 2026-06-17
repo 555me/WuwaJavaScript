@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSpeedEffectConfig = void 0;
 class FbSpeedEffectConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.d7l = !1, this.m7l = 0, this.C7l = !1, this.g7l = 0, this.Vq_ = !1, this.jq_ = void 0
+        this.FbDataInternal = t, this.d7l = !1, this.m7l = 0, this.C7l = !1, this.g7l = 0, this.Vq_ = !1, this.jq_ =
+            void 0
     }
     static Create(t) {
         if (t) return new FbSpeedEffectConfig(t)

@@ -13,7 +13,8 @@ class HeadIconEnergyBarXigelika extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetSprite(1).SetUIActive(!0), this.Gdl(!0)
+        super.OnStart(), this.GetSprite(1)
+            .SetUIActive(!0), this.Gdl(!0)
     }
     OnBarPercentChanged() {
         this.Gdl()
@@ -22,7 +23,10 @@ class HeadIconEnergyBarXigelika extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
         var r = this.PercentMachine.GetCurPercent(),
             s = r <= .5,
             r = s ? 2 * r : 2 * (r - .5);
-        this.GetSprite(2).SetUIActive(!s), (s ? this.GetSprite(1) : (this.GetSprite(1).SetFillAmount(1), this.GetSprite(2))).SetFillAmount(r)
+        this.GetSprite(2)
+            .SetUIActive(!s), (s ? this.GetSprite(1) : (this.GetSprite(1)
+                .SetFillAmount(1), this.GetSprite(2)))
+            .SetFillAmount(r)
     }
 }
 exports.HeadIconEnergyBarXigelika = HeadIconEnergyBarXigelika;

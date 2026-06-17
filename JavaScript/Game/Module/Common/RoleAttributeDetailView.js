@@ -29,9 +29,12 @@ class RoleAttributeDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.xpt), this.lqe.SetTitleLocalText("PrefabTextItem_1302715335_Text");
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            .xpt), this.lqe.SetTitleLocalText("PrefabTextItem_1302715335_Text");
         var e = this.OpenParam;
-        this.NWe = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(1), this.OWe), this.NWe.RefreshByData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AttributeComponentEvent, !0)
+        this.NWe = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(1), this.OWe), this
+            .NWe.RefreshByData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .AttributeComponentEvent, !0)
     }
     OnBeforeDestroy() {
         this.lqe.Destroy(), this.NWe && (this.NWe.ClearChildren(), this.NWe = void 0)

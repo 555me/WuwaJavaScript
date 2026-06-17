@@ -50,14 +50,18 @@ class PersonalEditTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.UnBindRedDot()
     }
     UnBindRedDot() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2)), this.l4e = void 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2)), this.l4e =
+            void 0)
     }
     SetToggleState(e) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(e)
+        this.GetExtendToggle(0)
+            .SetToggleState(e)
     }
     OnSelected(e) {
-        2 === this.Xac && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleUnlockRedDot, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerTitleRefreshRedDot)), this.SetToggleState(!0)
+        2 === this.Xac && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .PlayerTitleUnlockRedDot, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnPlayerTitleRefreshRedDot)), this.SetToggleState(!0)
     }
     OnDeselected(e) {
         this.SetToggleState(!1)

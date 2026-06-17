@@ -10,17 +10,21 @@ const MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     TrapDefenseSpecialRewardData_1 = require("./TrapDefenseSpecialRewardData");
 class TrapDefenseRewardData {
     constructor() {
-        this.LOe = 0, this.RewardTypeMap = new Map, this.SpecialRewardData = void 0, this.RewardDataMap = new Map, this.FixedRewardDataList = [], this.LimitBeginTime = 0, this.LimitEndTime = 0, this.r9u = (e, t) => e.State !== t.State ? e.State < t.State ? 1 : -1 : e.Id > t.Id ? 1 : -1
+        this.LOe = 0, this.RewardTypeMap = new Map, this.SpecialRewardData = void 0, this.RewardDataMap = new Map,
+            this.FixedRewardDataList = [], this.LimitBeginTime = 0, this.LimitEndTime = 0, this.r9u = (e, t) => e
+            .State !== t.State ? e.State < t.State ? 1 : -1 : e.Id > t.Id ? 1 : -1
     }
     static Create(e) {
         var t = new TrapDefenseRewardData;
         return t.LOe = e, t.AU(), t
     }
     UpdateRewardsByServerData(e) {
-        for (const t of e) this.RewardDataMap.get(t.Wm1?.s5n ?? 0)?.UpdateByServerData(t)
+        for (const t of e) this.RewardDataMap.get(t.Wm1?.s5n ?? 0)
+            ?.UpdateByServerData(t)
     }
     SetLimitTime(e, t) {
-        this.LimitBeginTime = MathUtils_1.MathUtils.LongToNumber(e), this.LimitEndTime = MathUtils_1.MathUtils.LongToNumber(t)
+        this.LimitBeginTime = MathUtils_1.MathUtils.LongToNumber(e), this.LimitEndTime = MathUtils_1.MathUtils
+            .LongToNumber(t)
     }
     GetRewardListByType(e) {
         e = this.RewardTypeMap.get(e);
@@ -43,7 +47,8 @@ class TrapDefenseRewardData {
     }
     GetLimitRewardRemainTimeStr() {
         var e = TimeUtil_1.TimeUtil.GetServerTime();
-        return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.LimitEndTime * TimeUtil_1.TimeUtil.Millisecond - e).CountDownText ?? ""
+        return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.LimitEndTime * TimeUtil_1.TimeUtil.Millisecond - e)
+            .CountDownText ?? ""
     }
     IsOpenLimitReward() {
         var e = this.LimitBeginTime * TimeUtil_1.TimeUtil.Millisecond,
@@ -56,24 +61,31 @@ class TrapDefenseRewardData {
         ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestTrapDefenseRewardClaim(t)
     }
     RequestFixedReward() {
-        var e = this.FixedRewardDataList.filter(e => 3 === e.State).map(e => e.Id);
+        var e = this.FixedRewardDataList.filter(e => 3 === e.State)
+            .map(e => e.Id);
         ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestTrapDefenseRewardClaim(e)
     }
     AU() {
-        for (const i of ConfigManager_1.ConfigManager.TrapDefenseConfig?.GetRewardListByActivityId(this.LOe) ?? []) {
+        for (const i of ConfigManager_1.ConfigManager.TrapDefenseConfig?.GetRewardListByActivityId(this.LOe) ??
+        []) {
             var e = i.Type,
-                t = (this.RewardTypeMap.has(e) || this.RewardTypeMap.set(e, []), TrapDefenseRewardItemData_1.TrapDefenseRewardItemData.Create(i));
-            i.IsPermanent || this.RewardTypeMap.get(e)?.push(t), this.RewardDataMap.set(t.Id, t), i.IsPermanent && this.FixedRewardDataList.push(t)
+                t = (this.RewardTypeMap.has(e) || this.RewardTypeMap.set(e, []), TrapDefenseRewardItemData_1
+                    .TrapDefenseRewardItemData.Create(i));
+            i.IsPermanent || this.RewardTypeMap.get(e)
+                ?.push(t), this.RewardDataMap.set(t.Id, t), i.IsPermanent && this.FixedRewardDataList.push(t)
         }
         for (const a of this.RewardTypeMap.values()) a.sort(this.r9u);
         var r = ConfigManager_1.ConfigManager.TrapDefenseConfig?.GetSpecialRewardByActivityId(this.LOe);
-        r && 0 < r.length && (this.SpecialRewardData = TrapDefenseSpecialRewardData_1.TrapDefenseSpecialRewardData.Create(r[0]))
+        r && 0 < r.length && (this.SpecialRewardData = TrapDefenseSpecialRewardData_1.TrapDefenseSpecialRewardData
+            .Create(r[0]))
     }
     SortFixedRewardList() {
         this.FixedRewardDataList.sort(this.r9u)
     }
     GetFixedRewardTotalProgress() {
-        return [this.FixedRewardDataList.filter(e => 1 === e.State).length, this.FixedRewardDataList.length]
+        return [this.FixedRewardDataList.filter(e => 1 === e.State)
+            .length, this.FixedRewardDataList.length
+        ]
     }
     IsCanClaimLimitReward() {
         for (const e of this.RewardTypeMap.values())
@@ -82,7 +94,8 @@ class TrapDefenseRewardData {
         return 3 === this.SpecialRewardData?.State
     }
     IsCanClaimLimitRewardByType(e) {
-        return this.GetRewardListByType(e).some(e => 3 === e.State)
+        return this.GetRewardListByType(e)
+            .some(e => 3 === e.State)
     }
     IsCanClaimFixedReward() {
         return this.FixedRewardDataList.some(e => 3 === e.State)

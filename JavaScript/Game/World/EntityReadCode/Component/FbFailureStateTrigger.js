@@ -18,14 +18,18 @@ class FbFailureStateTrigger {
             if (t)
                 for (let i = 0; i < t; ++i) {
                     var r = this.FbDataInternal.failureConditionsType(i),
-                        e = UnionEntityGroupFailureConditionHelper_1.UnionEntityGroupFailureConditionHelper.GetUnionEntityGroupFailureConditionObject(r);
-                    e && void 0 !== (r = UnionEntityGroupFailureConditionHelper_1.UnionEntityGroupFailureConditionHelper.ReadUnionEntityGroupFailureCondition(r, this.FbDataInternal.failureConditions(i, e))) && this.BOh.push(r)
+                        e = UnionEntityGroupFailureConditionHelper_1.UnionEntityGroupFailureConditionHelper
+                        .GetUnionEntityGroupFailureConditionObject(r);
+                    e && void 0 !== (r = UnionEntityGroupFailureConditionHelper_1
+                        .UnionEntityGroupFailureConditionHelper.ReadUnionEntityGroupFailureCondition(r, this
+                            .FbDataInternal.failureConditions(i, e))) && this.BOh.push(r)
                 }
         }
         return this.BOh
     }
     get FailureOperations() {
-        return this.RVh || (this.RVh = !0, this.wVh = FbOperationsAfterEntityGroupFailure_1.FbOperationsAfterEntityGroupFailure.Create(this.FbDataInternal.failureOperations())), this.wVh
+        return this.RVh || (this.RVh = !0, this.wVh = FbOperationsAfterEntityGroupFailure_1
+            .FbOperationsAfterEntityGroupFailure.Create(this.FbDataInternal.failureOperations())), this.wVh
     }
 }
 exports.FbFailureStateTrigger = FbFailureStateTrigger;

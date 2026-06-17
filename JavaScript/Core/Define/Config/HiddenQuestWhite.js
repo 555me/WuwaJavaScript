@@ -13,7 +13,8 @@ class HiddenQuestWhite {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsHiddenQuestWhite(t, e) {
-        return (e || new HiddenQuestWhite).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HiddenQuestWhite)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     questid() {
         var t = this.J7.__offset(this.z7, 4);

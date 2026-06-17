@@ -34,11 +34,18 @@ class FurnitureAtmosphereLevelItem extends UiPanelBase_1.UiPanelBase {
         this.Pe = e, this.$eg(), this.Nqe(), this.RefreshBg(this.Pe.Level)
     }
     $eg() {
-        this.Pe && this.GetArtText(3).SetText(this.Pe.Level.toString())
+        this.Pe && this.GetArtText(3)
+            .SetText(this.Pe.Level.toString())
     }
     Nqe() {
         var e;
-        this.Pe && ((e = ConfigManager_1.ConfigManager.SpringManorConfig?.GetLevelConfigById(this.Pe.Level)) ? (e = MathUtils_1.MathUtils.Clamp((this.Pe.CurLevelAtmosphere - e.AtmosphereNeed) / e.AtmosphereNext, 0, 1), this.GetSlider(5).SetValue(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "Spring26_MainHud_PassProgress", this.Pe.CurLevelAtmosphere, this.Pe.CurLevelMaxAtmosphere)) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 90, "获取不到等级配置！" + this.Pe.Level))
+        this.Pe && ((e = ConfigManager_1.ConfigManager.SpringManorConfig?.GetLevelConfigById(this.Pe.Level)) ? (
+            e = MathUtils_1.MathUtils.Clamp((this.Pe.CurLevelAtmosphere - e.AtmosphereNeed) / e
+                .AtmosphereNext, 0, 1), this.GetSlider(5)
+            .SetValue(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6),
+                "Spring26_MainHud_PassProgress", this.Pe.CurLevelAtmosphere, this.Pe
+                .CurLevelMaxAtmosphere)) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 90,
+            "获取不到等级配置！" + this.Pe.Level))
     }
     RefreshBg(e) {
         let i = 1;
@@ -46,7 +53,10 @@ class FurnitureAtmosphereLevelItem extends UiPanelBase_1.UiPanelBase {
             if (e < r) break;
             i++
         }
-        this.GetItem(0)?.SetUIActive(1 === i), this.GetItem(1)?.SetUIActive(2 === i), this.GetItem(2)?.SetUIActive(3 === i)
+        this.GetItem(0)
+            ?.SetUIActive(1 === i), this.GetItem(1)
+            ?.SetUIActive(2 === i), this.GetItem(2)
+            ?.SetUIActive(3 === i)
     }
 }
 exports.FurnitureAtmosphereLevelItem = FurnitureAtmosphereLevelItem;

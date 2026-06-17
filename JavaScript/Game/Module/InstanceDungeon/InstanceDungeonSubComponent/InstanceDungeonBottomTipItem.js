@@ -14,7 +14,8 @@ class InstanceDungeonBottomTipItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(t, e, i) {
         var r = t.TextId,
             t = t.TextArgs;
-        t ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r, ...t) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r)
+        t ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r, ...t) : LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(0), r)
     }
 }
 exports.InstanceDungeonBottomTipItem = InstanceDungeonBottomTipItem;

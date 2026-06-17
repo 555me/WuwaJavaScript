@@ -12,10 +12,12 @@ class AudioVehicleFeature {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsAudioVehicleFeature(e, t) {
-        return (t || new AudioVehicleFeature).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new AudioVehicleFeature)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsAudioVehicleFeature(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AudioVehicleFeature).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AudioVehicleFeature)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class AudioVehicleFeature {
     }
     audioConfigs(e) {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? (e || new vehicle_audio_config_js_1.VehicleAudioConfig).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (e || new vehicle_audio_config_js_1.VehicleAudioConfig)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     static startAudioVehicleFeature(e) {
         e.startObject(2)

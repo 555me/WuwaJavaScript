@@ -19,7 +19,9 @@ class QuestTreeAvailableListView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam ?? [];
-        this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), () => new QuestTreeAvailableNodeItem_1.QuestTreeAvailableNodeItem), this.vVt.RefreshByData(e)
+        this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1)
+                .GetOwner(), () => new QuestTreeAvailableNodeItem_1.QuestTreeAvailableNodeItem), this.vVt
+            .RefreshByData(e)
     }
 }
 exports.QuestTreeAvailableListView = QuestTreeAvailableListView;

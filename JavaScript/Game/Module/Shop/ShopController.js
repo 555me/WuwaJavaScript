@@ -24,9 +24,13 @@ class ShopController extends UiControllerBase_1.UiControllerBase {
     }
     static OnRegisterNetEvent() {
         Net_1.Net.Register(21521, e => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 18, "Receive ShopInfoNotify"), ModelManager_1.ModelManager.ShopModel.VersionId = e.ejn, ModelManager_1.ModelManager.ShopModel.UpdateShopListData(e.tGs)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 18, "Receive ShopInfoNotify"),
+                ModelManager_1.ModelManager.ShopModel.VersionId = e.ejn, ModelManager_1.ModelManager
+                .ShopModel.UpdateShopListData(e.tGs)
         }), Net_1.Net.Register(23373, e => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 18, "Receive ShopUnlockNotify", ["unlockList", e.ABs]), this.OnShopUnlockNotify(e)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 18, "Receive ShopUnlockNotify", [
+                "unlockList", e.ABs
+            ]), this.OnShopUnlockNotify(e)
         }), Net_1.Net.Register(17237, this.OnShopInfoUpdateNotify)
     }
     static OnUnRegisterNetEvent() {
@@ -38,7 +42,10 @@ class ShopController extends UiControllerBase_1.UiControllerBase {
                 ShopId: e,
                 UiCameraName: o
             }, UiManager_1.UiManager.OpenView("ShopView", o, t), !0
-        } else GlobalData_1.GlobalData.World && (o = ConfigManager_1.ConfigManager.ShopConfig.GetShopName(ModelManager_1.ModelManager.ShopModel.GetShopConfig(e).ShopName)) && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopNotOpenTip", o);
+        } else GlobalData_1.GlobalData.World && (o = ConfigManager_1.ConfigManager.ShopConfig.GetShopName(
+            ModelManager_1.ModelManager.ShopModel.GetShopConfig(e)
+            .ShopName)) && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopNotOpenTip",
+            o);
         return !1
     }
     static SendShopBuyRequest(o, t, e, r, n) {
@@ -51,41 +58,61 @@ class ShopController extends UiControllerBase_1.UiControllerBase {
             AVn: ModelManager_1.ModelManager.ShopModel.CurrentInteractCreatureDataLongId ?? 0
         });
         Net_1.Net.Call(26317, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.ShopModel.UpdateItemData(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "购买物品成功", ["id", e.s5n], ["buyCount", e.X7n], ["response", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BoughtItem, o, t), n && n()) : (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BoughtItem, 0, 0)))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.ShopModel
+                .UpdateItemData(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27,
+                    "购买物品成功", ["id", e.s5n], ["buyCount", e.X7n], ["response", e]),
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BoughtItem, o, t), n &&
+                n()) : (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e
+                    .Q4n), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e),
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BoughtItem, 0, 0)))
         })
     }
     static async SendShopInfoRequest(e) {
         e = Protocol_1.Aki.Protocol.kms.create({
             ejn: e
         }), e = await Net_1.Net.CallAsync(20074, e);
-        return !!e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.ShopModel.VersionId = e.ejn, ModelManager_1.ModelManager.ShopModel.UpdateShopListData(e.tGs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShopInfoResponded)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23356), !0)
+        return !!e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.ShopModel
+                .VersionId = e.ejn, ModelManager_1.ModelManager.ShopModel.UpdateShopListData(e.tGs),
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShopInfoResponded)) :
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23356), !0)
     }
     static async SendShopUpdateRequestAsync(e) {
         e = Protocol_1.Aki.Protocol.Hms.create({
             tjn: e
         }), e = await Net_1.Net.CallAsync(23059, e);
-        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.ShopModel.UpdateShopData(e.YVn) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19810))
+        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.ShopModel.UpdateShopData(e
+            .YVn) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n,
+            19810))
     }
     static SendShopUpdateRequest(e) {
         e = Protocol_1.Aki.Protocol.Hms.create({
             tjn: e
         });
         Net_1.Net.Call(23059, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.ShopModel.UpdateShopData(e.YVn) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19810))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.ShopModel
+                .UpdateShopData(e.YVn) : ControllerHolder_1.ControllerHolder.ErrorCodeController
+                .OpenErrorCodeTipView(e.Q4n, 19810))
         })
     }
     static OnShopUnlockNotify(e) {
         for (const t of e.ABs) {
             var o;
-            ModelManager_1.ModelManager.ShopModel.GetShopInfo(t.tjn) && (o = ModelManager_1.ModelManager.ShopModel.GetShopItem(t.tjn, t.s5n)) && (o.Z6n = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGoodUnlock), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "新商品解锁", ["id", t.s5n], ["buyCount", t.tjn]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShopUpdate, t.tjn))
+            ModelManager_1.ModelManager.ShopModel.GetShopInfo(t.tjn) && (o = ModelManager_1.ModelManager
+                .ShopModel.GetShopItem(t.tjn, t.s5n)) && (o.Z6n = !1, EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.OnGoodUnlock), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop",
+                27, "新商品解锁", ["id", t.s5n], ["buyCount", t.tjn]), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.ShopUpdate, t.tjn))
         }
     }
 }
-exports.ShopController = ShopController, (_a = ShopController)._Mo = () => {
-    _a.SendShopInfoRequest(ModelManager_1.ModelManager.ShopModel.VersionId).then(e => {
-        e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShopUpdate, ModelManager_1.ModelManager.ShopModel.OpenItemInfo?.ShopId)
-    })
-}, ShopController.OnShopInfoUpdateNotify = e => {
-    ModelManager_1.ModelManager.ShopModel.UpdateShopData(e.A8s)
-};
+exports.ShopController = ShopController, (_a = ShopController)
+    ._Mo = () => {
+        _a.SendShopInfoRequest(ModelManager_1.ModelManager.ShopModel.VersionId)
+            .then(e => {
+                e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShopUpdate, ModelManager_1.ModelManager
+                    .ShopModel.OpenItemInfo?.ShopId)
+            })
+    }, ShopController.OnShopInfoUpdateNotify = e => {
+        ModelManager_1.ModelManager.ShopModel.UpdateShopData(e.A8s)
+    };
 //# sourceMappingURL=ShopController.js.map

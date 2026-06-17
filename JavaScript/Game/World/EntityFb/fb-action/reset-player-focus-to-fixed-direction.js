@@ -12,10 +12,13 @@ class ResetPlayerFocusToFixedDirection {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsResetPlayerFocusToFixedDirection(e, t) {
-        return (t || new ResetPlayerFocusToFixedDirection).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ResetPlayerFocusToFixedDirection)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsResetPlayerFocusToFixedDirection(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ResetPlayerFocusToFixedDirection).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new ResetPlayerFocusToFixedDirection)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class ResetPlayerFocusToFixedDirection {
     }
     direction(e) {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? (e || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (e || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     static startResetPlayerFocusToFixedDirection(e) {
         e.startObject(2)

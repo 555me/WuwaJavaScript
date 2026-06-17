@@ -12,10 +12,12 @@ class ButterflySpline {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsButterflySpline(t, e) {
-        return (e || new ButterflySpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ButterflySpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsButterflySpline(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ButterflySpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ButterflySpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ButterflySpline {
     }
     points(t, e) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (e || new butterfly_spline_point_js_1.ButterflySplinePoint).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new butterfly_spline_point_js_1.ButterflySplinePoint)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     pointsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class ButterflySpline {
         return t.endObject()
     }
     static createButterflySpline(t, e, i) {
-        return ButterflySpline.startButterflySpline(t), ButterflySpline.addType(t, e), ButterflySpline.addPoints(t, i), ButterflySpline.endButterflySpline(t)
+        return ButterflySpline.startButterflySpline(t), ButterflySpline.addType(t, e), ButterflySpline.addPoints(t,
+            i), ButterflySpline.endButterflySpline(t)
     }
 }
 exports.ButterflySpline = ButterflySpline;

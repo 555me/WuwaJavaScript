@@ -9,7 +9,9 @@ class FloroRanchActionStopActionData extends FloroRanchActionBase_1.FloroRanchAc
         super(o), this.Fre = void 0, this.Fre = o.q_d
     }
     async OnExecute() {
-        this.IsIgnoreCasterAnim || await this.CasterEntity.GetUiItemComponent().PlayNormalAnim(), await this.WaitIfPause(), this.IsExit() || ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(this.Fre.j_d)
+        this.IsIgnoreCasterAnim || await this.CasterEntity.GetUiItemComponent()
+            .PlayNormalAnim(), await this.WaitIfPause(), this.IsExit() || ScrollingTipsController_1
+            .ScrollingTipsController.ShowTipsByTextId(this.Fre.j_d)
     }
 }
 exports.FloroRanchActionStopActionData = FloroRanchActionStopActionData;

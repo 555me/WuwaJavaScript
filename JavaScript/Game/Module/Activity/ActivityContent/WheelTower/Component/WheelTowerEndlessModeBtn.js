@@ -12,7 +12,8 @@ const UE = require("ue"),
 class WheelTowerEndlessModeBtn extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Fr = () => {
-            ModelManager_1.ModelManager.WheelTowerModel.SetEndlessMode(!0), UiManager_1.UiManager.OpenView("WheelTowerModeDetailView")
+            ModelManager_1.ModelManager.WheelTowerModel.SetEndlessMode(!0), UiManager_1.UiManager.OpenView(
+                "WheelTowerModeDetailView")
         }
     }
     OnRegisterComponent() {
@@ -34,8 +35,15 @@ class WheelTowerEndlessModeBtn extends UiPanelBase_1.UiPanelBase {
             i = r.GetTotalScore(!0),
             i = e.GetTotalScoreLevel(i, !0),
             i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(i),
-            i = (this.SetTextureByPath(i.Icon, this.GetTexture(1)), this.GetTexture(3)?.SetColor(UE.Color.FromHex(i.BgColor)), r.IsLevelUnlocked(!0)),
-            e = (this.GetItem(4)?.SetUIActive(i), this.GetItem(5)?.SetUIActive(!i), this.GetButton(0)?.SetSelfInteractive(i), i && ([i, a] = e.GetBossProgress(e.GetMaxChallengeRound(!0), !0), e = e.GetLastBossInfo(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "WheelTower_Endless_CurProgress", e.UJ_, i, a)), r.GetLevelRecord(!0).gG_),
+            i = (this.SetTextureByPath(i.Icon, this.GetTexture(1)), this.GetTexture(3)
+                ?.SetColor(UE.Color.FromHex(i.BgColor)), r.IsLevelUnlocked(!0)),
+            e = (this.GetItem(4)
+                ?.SetUIActive(i), this.GetItem(5)
+                ?.SetUIActive(!i), this.GetButton(0)
+                ?.SetSelfInteractive(i), i && ([i, a] = e.GetBossProgress(e.GetMaxChallengeRound(!0), !0), e = e
+                    .GetLastBossInfo(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2),
+                        "WheelTower_Endless_CurProgress", e.UJ_, i, a)), r.GetLevelRecord(!0)
+                .gG_),
             i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e),
             a = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(i.Cond);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), a)

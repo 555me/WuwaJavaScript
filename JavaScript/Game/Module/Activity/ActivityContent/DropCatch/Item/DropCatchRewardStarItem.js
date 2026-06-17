@@ -12,7 +12,9 @@ class DropCatchRewardStarItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(r, t, e) {
-        this.GetSprite(0).SetUIActive(!0), this.GetSprite(1).SetUIActive(r)
+        this.GetSprite(0)
+            .SetUIActive(!0), this.GetSprite(1)
+            .SetUIActive(r)
     }
 }
 exports.DropCatchRewardStarItem = DropCatchRewardStarItem;

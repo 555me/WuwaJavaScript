@@ -11,10 +11,12 @@ class ChangePhantomFormation {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsChangePhantomFormation(t, a) {
-        return (a || new ChangePhantomFormation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new ChangePhantomFormation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangePhantomFormation(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ChangePhantomFormation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ChangePhantomFormation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     formationId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -63,7 +65,9 @@ class ChangePhantomFormation {
         return t.endObject()
     }
     static createChangePhantomFormation(t, a, n, e, i) {
-        return ChangePhantomFormation.startChangePhantomFormation(t), ChangePhantomFormation.addFormationId(t, a), ChangePhantomFormation.addRetainRole(t, n), ChangePhantomFormation.addTeleportEntityId(t, e), ChangePhantomFormation.addAppendBuffIds(t, i), ChangePhantomFormation.endChangePhantomFormation(t)
+        return ChangePhantomFormation.startChangePhantomFormation(t), ChangePhantomFormation.addFormationId(t, a),
+            ChangePhantomFormation.addRetainRole(t, n), ChangePhantomFormation.addTeleportEntityId(t, e),
+            ChangePhantomFormation.addAppendBuffIds(t, i), ChangePhantomFormation.endChangePhantomFormation(t)
     }
 }
 exports.ChangePhantomFormation = ChangePhantomFormation;

@@ -24,23 +24,28 @@ class WheelTowerLimitRewardTabItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         const e = this.GetExtendToggle(0);
-        e.CanExecuteChange.Bind(() => 1 !== e.ToggleState), ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.RecordReadReward()
+        e.CanExecuteChange.Bind(() => 1 !== e.ToggleState), ModelManager_1.ModelManager.WheelTowerModel
+            ?.ActivityData.RecordReadReward()
     }
     Refresh(e) {
         var e = 1 === (this.auf = e),
             t = e ? "WheelBattleMode_Endless" : "WheelBattleMode_Normal",
-            t = (this.GetText(2)?.ShowTextNew(t), ModelManager_1.ModelManager.WheelTowerModel.ActivityData),
+            t = (this.GetText(2)
+                ?.ShowTextNew(t), ModelManager_1.ModelManager.WheelTowerModel.ActivityData),
             e = e ? 2 : 1,
             i = t.GetTotalRewardProgress(e),
             s = t.GetCurrentRewardProgress(e),
-            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelBattleMode_Progress", s, i), t.HasAnyRewardCanReceive(e));
-        this.GetItem(1)?.SetUIActive(s)
+            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelBattleMode_Progress", s, i), t
+                .HasAnyRewardCanReceive(e));
+        this.GetItem(1)
+            ?.SetUIActive(s)
     }
     SetToggleClickCallback(e) {
         this.Erf = e
     }
     SetToggleStateForce(e, t) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(e ? 1 : 0, t)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(e ? 1 : 0, t)
     }
     OnDeselected(e) {
         this.SetToggleStateForce(!1, !1)

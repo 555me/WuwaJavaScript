@@ -15,9 +15,11 @@ class WheelTowerCoverRecordRoleGridItem extends LoopScrollSmallItemGrid_1.LoopSc
                 Type: 2,
                 Data: l,
                 ItemConfigId: e,
-                SkinId: l.GetRoleConfig().SkinId,
+                SkinId: l.GetRoleConfig()
+                    .SkinId,
                 BottomText: l.GetName(),
-                ElementId: l.GetRoleConfig().ElementId
+                ElementId: l.GetRoleConfig()
+                    .ElementId
             };
         this.SetUseFixedAsync(!0), this.Apply(e)
     }

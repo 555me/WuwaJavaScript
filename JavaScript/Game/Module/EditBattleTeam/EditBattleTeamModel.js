@@ -19,7 +19,9 @@ const Log_1 = require("../../../Core/Common/Log"),
     LIMIT_COUNT_MAX_LENGTH = 3;
 class EditBattleTeamModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Y3t = new Map, this.J3t = void 0, this.z3t = void 0, this.Z3t = void 0, this.e4t = new Map, this.t4t = void 0, this.i4t = !0, this.rJf = !1, this.IsFormTeleportAction = !1, this.o4t = !1
+        super(...arguments), this.Y3t = new Map, this.J3t = void 0, this.z3t = void 0, this.Z3t = void 0, this
+            .e4t = new Map, this.t4t = void 0, this.i4t = !0, this.rJf = !1, this.IsFormTeleportAction = !1,
+            this.o4t = !1
     }
     get NeedEntrance() {
         return this.i4t
@@ -67,7 +69,8 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
             a = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
         for (let e = 1; e <= SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) {
             var o = this.GetRoleSlotData(e);
-            o && o.HasRole && a === (o = o.GetRoleData).PlayerId && (o = o.ConfigId, t.push(o), r.push(e - 1))
+            o && o.HasRole && a === (o = o.GetRoleData)
+                .PlayerId && (o = o.ConfigId, t.push(o), r.push(e - 1))
         }
         return [t, r]
     }
@@ -76,19 +79,22 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
         return (!e || e.OnlineType !== InstOnlineType_1.InstOnlineType.Single) && this.InstanceMultiEnter
     }
     SetLeaderPlayerId(e) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]设置队长", ["PlayerId", e]), this.Z3t = e
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]设置队长", ["PlayerId", e]), this
+            .Z3t = e
     }
     get GetLeaderPlayerId() {
         return this.Z3t
     }
     get GetLeaderIsSelf() {
-        return !!this.GetLeaderPlayerId && ModelManager_1.ModelManager.PlayerInfoModel.GetId() === this.GetLeaderPlayerId
+        return !!this.GetLeaderPlayerId && ModelManager_1.ModelManager.PlayerInfoModel.GetId() === this
+            .GetLeaderPlayerId
     }
     get IsInInstanceDungeon() {
         return ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()
     }
     get IsMatchingTeamLackConfirmBoxCanEnterInstance() {
-        return void 0 !== this.GetInstanceDungeonId && 9e3 !== ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig?.GetEntranceIdByInstanceId(this.GetInstanceDungeonId)
+        return void 0 !== this.GetInstanceDungeonId && 9e3 !== ConfigManager_1.ConfigManager
+            .InstanceDungeonEntranceConfig?.GetEntranceIdByInstanceId(this.GetInstanceDungeonId)
     }
     GetAllRoleCanAddToTeam() {
         for (const e of this.GetAllRoleConfigIdList)
@@ -105,7 +111,8 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
         this.e4t.clear();
         var e, t = this.GetCurrentFightFormation.TrialRole,
             r = ModelManager_1.ModelManager.RoleModel;
-        for (const a of t) this.e4t.has(a) || (e = r.GetRoleDataById(ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleIdConfigByGroupId(a)), this.e4t.set(a, e))
+        for (const a of t) this.e4t.has(a) || (e = r.GetRoleDataById(ConfigManager_1.ConfigManager.RoleConfig
+            .GetTrialRoleIdConfigByGroupId(a)), this.e4t.set(a, e))
     }
     GetRoleList() {
         var t = ModelManager_1.ModelManager.RoleModel,
@@ -124,7 +131,8 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
             }
         if (!this.t4t) {
             this.t4t = new Array;
-            e = ModelManager_1.ModelManager.WorldLevelModel.Sex, e = ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleByGender(e);
+            e = ModelManager_1.ModelManager.WorldLevelModel.Sex, e = ConfigManager_1.ConfigManager.RoleConfig
+                .GetMainRoleByGender(e);
             if (e)
                 for (const d of e) this.t4t.push(d.Id)
         }
@@ -157,7 +165,8 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
         return !!this.IsEditBattleTeamForMowingInstance()
     }
     IsEditBattleTeamForMowingInstance() {
-        return !!this.z3t && 19 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.z3t)?.InstSubType
+        return !!this.z3t && 19 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.z3t)
+            ?.InstSubType
     }
     CanAddRoleToEditTeam(e) {
         var t;
@@ -169,11 +178,14 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
     }
     IsInLimitRole(e) {
         var t = this.GetCurrentFightFormation;
-        return !t || (t = t.LimitRole).length <= 0 || t.includes(e)
+        return !t || (t = t.LimitRole)
+            .length <= 0 || t.includes(e)
     }
     IsInLimitElement(e) {
         var t = this.GetCurrentFightFormation;
-        return !t || !!(e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)) && (e = e.ElementId, (t = t.LitmitElement).length <= 0 || t.includes(e))
+        return !t || !!(e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)) && (e = e.ElementId, (t =
+                t.LitmitElement)
+            .length <= 0 || t.includes(e))
     }
     GetLimitRoleCountList() {
         var e = this.GetCurrentFightFormation;
@@ -188,7 +200,8 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
         return e ? e[e.length - 1] : 0
     }
     get GetCurrentDungeonConfig() {
-        if (this.GetInstanceDungeonId) return ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetDungeonConfig(this.GetInstanceDungeonId)
+        if (this.GetInstanceDungeonId) return ConfigManager_1.ConfigManager.EditBattleTeamConfig
+            .GetDungeonConfig(this.GetInstanceDungeonId)
     }
     get GetCurrentFightFormation() {
         var e = this.GetCurrentDungeonConfig;
@@ -221,7 +234,8 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
     }
     GetParentRolePositionInEditBattleTeam(e) {
         var t;
-        if (this.IsTrialRole(e)) return t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).Id, (t = this.GetSlotDataByConfigId(t)) ? t.GetPosition : -1;
+        if (this.IsTrialRole(e)) return t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)
+            .Id, (t = this.GetSlotDataByConfigId(t)) ? t.GetPosition : -1;
         for (const a of this.GetAllRoleSlotData) {
             var r = a.GetRoleData;
             if (r) {
@@ -248,7 +262,10 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
     PrintRoleSlotsDebugString() {
         for (let e = 1; e <= SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) {
             var t = this.GetRoleSlotData(e);
-            t.HasRole ? (t = t.GetRoleData, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]战前编队 Position 号位的角色信息: RoleData ", ["Position", e], ["RoleData", t])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]战前编队 Position 号位没有角色", ["Position", e])
+            t.HasRole ? (t = t.GetRoleData, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48,
+                    "[EditBattleTeam]战前编队 Position 号位的角色信息: RoleData ", ["Position", e], ["RoleData", t])) :
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]战前编队 Position 号位没有角色",
+                    ["Position", e])
         }
     }
     SetCurrentEditPosition(e) {
@@ -277,7 +294,9 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
     }
     InitAllRoleSlotData() {
         var e;
-        this.IsMultiInstanceDungeon ? (ModelManager_1.ModelManager.InstanceDungeonModel.SetPrewarFormationDataList(), e = ModelManager_1.ModelManager.InstanceDungeonModel.GetPrewarFormationDataList(), this.InitAllMultiRoleData(e)) : this.InitAllSingleRoleData()
+        this.IsMultiInstanceDungeon ? (ModelManager_1.ModelManager.InstanceDungeonModel
+            .SetPrewarFormationDataList(), e = ModelManager_1.ModelManager.InstanceDungeonModel
+            .GetPrewarFormationDataList(), this.InitAllMultiRoleData(e)) : this.InitAllSingleRoleData()
     }
     GetRoleSlotData(e) {
         return this.Y3t.get(e)
@@ -317,7 +336,9 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
     SetPlayerReady(e, t) {
         for (var [, r] of this.Y3t) {
             var a;
-            r.HasRole && (a = r.GetRoleData).PlayerId === e && (a.SetReady(t), a = r.GetPosition, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleReady, a, t))
+            r.HasRole && (a = r.GetRoleData)
+                .PlayerId === e && (a.SetReady(t), a = r.GetPosition, EventSystem_1.EventSystem.Emit(
+                    EventDefine_1.EEventName.OnRefreshEditBattleRoleReady, a, t))
         }
     }
     get GetIsAllReady() {
@@ -370,16 +391,26 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
             var a = this.Y3t.get(e + 1);
             e + 1 > r ? a.ResetRoleData() : a.SetRoleDataByPrewarInfo(t[e])
         }
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, "刷新所有多人联机的战前编队角色数据")
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData,
+            "刷新所有多人联机的战前编队角色数据")
     }
     InitAllMultiRoleData(e) {
         this.ResetAllRoleSlotData();
         for (const a of e) {
             var t = a.GetIndex(),
                 r = this.GetRoleSlotData(t);
-            r && (a.IsEmpty() && a.IsLeader() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]此位置没有角色:{Position}", ["{Position}", t]) : a.IsEmpty() || (t = this.CreateRoleDataFromPrewarData(a), r.SetRoleData(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]当初始化所有联机战前编队数据时,玩家在线索引:OnlineIndex,玩家信息:PrewarFormation", ["OnlineIndex", a.GetOnlineNumber()], ["PrewarFormation", a]), a.IsLeader() && (r = a.GetPlayerId(), this.SetLeaderPlayerId(r))))
+            r && (a.IsEmpty() && a.IsLeader() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48,
+                "[EditBattleTeam]此位置没有角色:{Position}", ["{Position}", t]) : a.IsEmpty() || (t = this
+                .CreateRoleDataFromPrewarData(a), r.SetRoleData(t), Log_1.Log.CheckInfo() && Log_1.Log
+                .Info("Formation", 48,
+                    "[EditBattleTeam]当初始化所有联机战前编队数据时,玩家在线索引:OnlineIndex,玩家信息:PrewarFormation", [
+                        "OnlineIndex", a.GetOnlineNumber()
+                    ], ["PrewarFormation", a]), a.IsLeader() && (r = a.GetPlayerId(), this
+                    .SetLeaderPlayerId(r))))
         }
-        void 0 === this.GetLeaderPlayerId && (e = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), this.SetLeaderPlayerId(e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, "初始化所有多人联机的战前编队角色数据"), this.PrintRoleSlotsDebugString()
+        void 0 === this.GetLeaderPlayerId && (e = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), this
+            .SetLeaderPlayerId(e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnRefreshEditBattleRoleSlotData, "初始化所有多人联机的战前编队角色数据"), this.PrintRoleSlotsDebugString()
     }
     InitAllSingleRoleData() {
         this.ResetAllRoleSlotData();
@@ -387,40 +418,66 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
         this.SetLeaderPlayerId(r), this.InitTrailRoleInstance();
         var a = this.GetCurrentFightFormation.AutoRole;
         if (a && 0 < a.length) {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]当初始化所有单人战前编队数据时,此编队填写了自动上阵角色", ["autoRoleGroupIdList", a]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48,
+                "[EditBattleTeam]当初始化所有单人战前编队数据时,此编队填写了自动上阵角色", ["autoRoleGroupIdList", a]);
             let e = 1;
             for (const _ of a) {
                 var t, o = this.GetRoleSlotData(e);
-                o && ((t = this.e4t.get(_)) ? (t = this.CreateRoleDataFromRoleInstance(t), o.SetRoleData(t), e++) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "[EditBattleTeam]自动上阵角色配置的角色Id不在试用角色列表中", ["autoRoleGroupConfigId", _]))
+                o && ((t = this.e4t.get(_)) ? (t = this.CreateRoleDataFromRoleInstance(t), o.SetRoleData(t),
+                    e++) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48,
+                    "[EditBattleTeam]自动上阵角色配置的角色Id不在试用角色列表中", ["autoRoleGroupConfigId", _]))
             }
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, "自动上阵指定临时角色"), void this.PrintRoleSlotsDebugString()
-        } else if (this.HasAnyLimit()) Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]单人战前编队存在编队限制,将不会读取编队数据初始化");
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData,
+                "自动上阵指定临时角色"), void this.PrintRoleSlotsDebugString()
+        } else if (this.HasAnyLimit()) Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48,
+            "[EditBattleTeam]单人战前编队存在编队限制,将不会读取编队数据初始化");
         else {
             let t = void 0;
             if (ModelManager_1.ModelManager.DangoAbyssModel?.GetInAbyssFlow()) {
                 let e = [];
-                0 !== ModelManager_1.ModelManager.DangoAbyssModel.GetFormationSelectRoleList(ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId).length ? e = ModelManager_1.ModelManager.DangoAbyssModel.GetFormationSelectRoleList(ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId) : 0 !== ModelManager_1.ModelManager.DangoAbyssModel.GetFormationSelectRoleList(ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId - 1).length && (e = ModelManager_1.ModelManager.DangoAbyssModel.GetFormationSelectRoleList(ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId - 1));
+                0 !== ModelManager_1.ModelManager.DangoAbyssModel.GetFormationSelectRoleList(ModelManager_1
+                        .ModelManager.DangoAbyssModel.CurrentSelectChallengeId)
+                    .length ? e = ModelManager_1.ModelManager.DangoAbyssModel.GetFormationSelectRoleList(
+                        ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId) : 0 !==
+                    ModelManager_1.ModelManager.DangoAbyssModel.GetFormationSelectRoleList(ModelManager_1
+                        .ModelManager.DangoAbyssModel.CurrentSelectChallengeId - 1)
+                    .length && (e = ModelManager_1.ModelManager.DangoAbyssModel.GetFormationSelectRoleList(
+                        ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId - 1));
                 var i = ModelManager_1.ModelManager.EditBattleTeamModel?.GetRoleList();
                 t = [];
                 for (const M of e) i?.find(e => e.GetDataId() === M) && t.push(M)
             }
             if (ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation()) {
-                a = ModelManager_1.ModelManager.TowerModel.GetFloorFormation(ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor);
+                a = ModelManager_1.ModelManager.TowerModel.GetFloorFormation(ModelManager_1.ModelManager
+                    .TowerModel.CurrentSelectFloor);
                 let e = void 0;
-                e = !ModelManager_1.ModelManager.TowerModel.CheckInTower() || 0 < a?.length ? a : ModelManager_1.ModelManager.TowerModel.CurrentTowerFormation, EditBattleTeamController_1.EditBattleTeamController.ResetSlotDataThenSetEditBattleTeamByRoleId(e)
-            } else if (ModelManager_1.ModelManager.DangoAbyssModel?.GetInAbyssFlow() && t && 0 < t?.length) EditBattleTeamController_1.EditBattleTeamController.SetEditBattleTeamByRoleId(t);
+                e = !ModelManager_1.ModelManager.TowerModel.CheckInTower() || 0 < a?.length ? a : ModelManager_1
+                    .ModelManager.TowerModel.CurrentTowerFormation, EditBattleTeamController_1
+                    .EditBattleTeamController.ResetSlotDataThenSetEditBattleTeamByRoleId(e)
+            } else if (ModelManager_1.ModelManager.DangoAbyssModel?.GetInAbyssFlow() && t && 0 < t?.length)
+                EditBattleTeamController_1.EditBattleTeamController.SetEditBattleTeamByRoleId(t);
             else {
                 let e = 1;
                 var n = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
                 const r = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
                 var l = ModelManager_1.ModelManager.RoleModel;
-                for (const u of ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData.GetRoleDataMap().values()) {
+                for (const u of ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData
+                        .GetRoleDataMap()
+                        .values()) {
                     var s, f, d, h = u.ConfigId,
                         g = u.RoleSkinId;
-                    h <= 0 || r !== u.PlayerId || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]当初始化所有单人战前编队数据时,编队位置:{Position},角色Id:{ConfigId},玩家Id:{PlayerId}", ["{Position}", e], ["{ConfigId}", h], ["{PlayerId}", u.PlayerId]), 0 < (s = this.GetMaxLimitRoleCount()) && e > s) || (s = this.GetRoleSlotData(e), this.CanAddRoleToEditTeam(h) && (f = new EditBattleRoleData_1.EditBattleRoleData, d = l.GetRoleDataById(h)?.GetLevelData().GetLevel() ?? 0, f.Init(r, h, g, 1, n, d, !0, !0), s.SetRoleData(f), e++))
+                    h <= 0 || r !== u.PlayerId || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48,
+                        "[EditBattleTeam]当初始化所有单人战前编队数据时,编队位置:{Position},角色Id:{ConfigId},玩家Id:{PlayerId}",
+                        ["{Position}", e], ["{ConfigId}", h], ["{PlayerId}", u.PlayerId]), 0 < (s = this
+                        .GetMaxLimitRoleCount()) && e > s) || (s = this.GetRoleSlotData(e), this
+                        .CanAddRoleToEditTeam(h) && (f = new EditBattleRoleData_1.EditBattleRoleData, d = l
+                            .GetRoleDataById(h)
+                            ?.GetLevelData()
+                            .GetLevel() ?? 0, f.Init(r, h, g, 1, n, d, !0, !0), s.SetRoleData(f), e++))
                 }
             }
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, "初始化所有单人的战前编队角色数据"), this.PrintRoleSlotsDebugString()
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData,
+                "初始化所有单人的战前编队角色数据"), this.PrintRoleSlotsDebugString()
         }
     }
     CreateRoleDataFromPrewarData(e) {
@@ -455,7 +512,8 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase {
             for (const o of this.Y3t.values()) {
                 var t, r = o.GetRoleData,
                     a = r?.ConfigId;
-                a && !this.IsTrialRole(a) && e.IsMainRole(a) && (t = e.GetNewMainRoleId(a)) && a !== t && (r.ConfigId = t)
+                a && !this.IsTrialRole(a) && e.IsMainRole(a) && (t = e.GetNewMainRoleId(a)) && a !== t && (r
+                    .ConfigId = t)
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, "单机更换主角色")
         }

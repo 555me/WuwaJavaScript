@@ -36,7 +36,8 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase {
     }
     static RequestUseBuffItem(e, g, r) {
         var t = new Protocol_1.Aki.Protocol.yzn;
-        t.L8n = e, t.D8n = g, t.Q6n = r, Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]客户端请求使用Buff道具", ["massage", t]);
+        t.L8n = e, t.D8n = g, t.Q6n = r, Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37,
+            "[Inventory]客户端请求使用Buff道具", ["massage", t]);
         Net_1.Net.Call(23338, t, r => {
             if (r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                 var t = r._Ls;
@@ -44,11 +45,16 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase {
                     var o = t.L8n,
                         i = MathUtils_1.MathUtils.LongToNumber(t.lLs),
                         t = TimeUtil_1.TimeUtil.GetServerTime();
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端返回Buff道具数据", ["endTimeStamp", i], ["nowTimeStamp", t], ["remainingTime", i - t], ["massage", r]);
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端返回Buff道具数据",
+                        ["endTimeStamp", i], ["nowTimeStamp", t], ["remainingTime", i - t], [
+                            "massage", r
+                        ]);
                     let e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("UseBuffItemText");
-                    var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(o).Name,
+                    var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(o)
+                        .Name,
                         t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t),
-                        n = (e = e.replace("{0}", t), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e), ModelManager_1.ModelManager.BuffItemModel),
+                        n = (e = e.replace("{0}", t), ScrollingTipsController_1.ScrollingTipsController
+                            .ShowTipsByText(e), ModelManager_1.ModelManager.BuffItemModel),
                         t = ConfigManager_1.ConfigManager.BuffItemConfig,
                         a = (n.SetCurrentUseBuffItemId(o), t.GetBuffItemConfig(o));
                     if (a) {
@@ -59,7 +65,8 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase {
                             for (const s of _) n.SetBuffItemCdTimeStamp(s.Id, i, l.CoolDownTime)
                         } else n.SetBuffItemCdTimeStamp(o, i, a.Cd);
                         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUseBuffItem, o, i, g)
-                    } else Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端返回Buff道具数据时，s.属性奖励表中找不到对应Buff道具", ["massage", r])
+                    } else Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37,
+                        "[Inventory]服务端返回Buff道具数据时，s.属性奖励表中找不到对应Buff道具", ["massage", r])
                 }
             }
         })
@@ -78,14 +85,20 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase {
                         _ = o.GetBuffItemCdGroup(a);
                     for (const l of f) i.SetBuffItemCdTimeStamp(l.Id, t, _.CoolDownTime)
                 } else i.SetBuffItemCdTimeStamp(r, t, n.Cd)
-            } else Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端通知Buff道具进入CD时，s.属性奖励表中找不到对应Buff道具", ["ItemId", e.L8n])
+            } else Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37,
+                "[Inventory]服务端通知Buff道具进入CD时，s.属性奖励表中找不到对应Buff道具", ["ItemId", e.L8n])
         }
     }
     static Q4l(e, r = !1) {
         var t = e.L8n,
             e = e.WI_,
             o = ModelManager_1.ModelManager.BuffItemModel.IsEquippedBuffItem(t);
-        r && ((r = !o && e) || o && !e) && UiManager_1.UiManager.IsViewOpen("InventoryView") && 0 < (o = ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffEquipItemByItemId(t)).length && (r = r ? o[0].EquipTips : o[0].UnEquipTips, StringUtils_1.StringUtils.IsEmpty(r) || ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(r)), ModelManager_1.ModelManager.BuffItemModel.SetBuffEquipItem(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEquipBuffItemUpdate, t, e)
+        r && ((r = !o && e) || o && !e) && UiManager_1.UiManager.IsViewOpen("InventoryView") && 0 < (o =
+                ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffEquipItemByItemId(t))
+            .length && (r = r ? o[0].EquipTips : o[0].UnEquipTips, StringUtils_1.StringUtils.IsEmpty(r) ||
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(r)), ModelManager_1
+            .ModelManager.BuffItemModel.SetBuffEquipItem(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.OnEquipBuffItemUpdate, t, e)
     }
     static InitializeAllUseBuffItemRoleFromPlayerFormationInstance(i) {
         var n = ModelManager_1.ModelManager.BuffItemModel,
@@ -101,7 +114,10 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase {
                 let e = 0,
                     r = 0,
                     t = 0;
-                s && (e = s.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Lv), r = s.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n), t = s.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life)), n.NewUseBuffItemRoleData(l, f, _, e, t, r, i, a.Entity)
+                s && (e = s.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Lv), r = s
+                    .GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n), t = s.GetCurrentValue(
+                        CharacterAttributeTypes_1.EAttributeId.Proto_Life)), n.NewUseBuffItemRoleData(l, f,
+                    _, e, t, r, i, a.Entity)
             }
         }
     }
@@ -117,24 +133,31 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase {
             if (!(t.GetItemCountByConfigId(s) <= 0) && i.IsResurrectionItem(s)) {
                 n = !1;
                 var _, l = o.GetBuffItemRemainCdTime(s);
-                if (!(0 < l)) return a = !1, _ = new ReviveItemView_1.ReviveItemData(e, r, s), UiManager_1.UiManager.IsViewShow("UseReviveItemView") || UiManager_1.UiManager.OpenView("UseReviveItemView", _), !0;
+                if (!(0 < l)) return a = !1, _ = new ReviveItemView_1.ReviveItemData(e, r, s), UiManager_1
+                    .UiManager.IsViewShow("UseReviveItemView") || UiManager_1.UiManager.OpenView(
+                        "UseReviveItemView", _), !0;
                 l < f && (f = l)
-            } return n ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NotResurrectionItem") : a && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("AllResurrectionItemInCd", f.toFixed(0)), !1
+            } return n ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NotResurrectionItem") :
+            a && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("AllResurrectionItemInCd", f
+                .toFixed(0)), !1
     }
 }
-exports.BuffItemControl = BuffItemControl, (_a = BuffItemControl).B0t = e => {
-    var r = e.uLs;
-    if (r) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端通知Buff道具数据");
-        for (const t of r) _a.W4l(t)
-    }
-    r = e.QI_;
-    if (r)
-        for (const o of r) _a.Q4l(o)
-}, BuffItemControl.b0t = e => {
-    e.cLs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端通知Buff道具进入CD", ["ItemId", e.cLs.L8n], ["Cd", e.cLs.lLs]), _a.W4l(e.cLs));
-    e = e.QI_;
-    if (e)
-        for (const r of e) _a.Q4l(r, !0)
-};
+exports.BuffItemControl = BuffItemControl, (_a = BuffItemControl)
+    .B0t = e => {
+        var r = e.uLs;
+        if (r) {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端通知Buff道具数据");
+            for (const t of r) _a.W4l(t)
+        }
+        r = e.QI_;
+        if (r)
+            for (const o of r) _a.Q4l(o)
+    }, BuffItemControl.b0t = e => {
+        e.cLs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端通知Buff道具进入CD", ["ItemId", e.cLs
+            .L8n
+        ], ["Cd", e.cLs.lLs]), _a.W4l(e.cLs));
+        e = e.QI_;
+        if (e)
+            for (const r of e) _a.Q4l(r, !0)
+    };
 //# sourceMappingURL=BuffItemControl.js.map

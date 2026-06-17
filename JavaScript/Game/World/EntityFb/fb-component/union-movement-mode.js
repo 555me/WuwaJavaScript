@@ -25,7 +25,8 @@ function unionListToUnionMovementMode(e, n, o) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.SplineMove = 1] = "SplineMove"
-}(UnionMovementMode = exports.UnionMovementMode || (exports.UnionMovementMode = {})), exports.unionToUnionMovementMode = unionToUnionMovementMode, exports.unionListToUnionMovementMode = unionListToUnionMovementMode;
+}(UnionMovementMode = exports.UnionMovementMode || (exports.UnionMovementMode = {})), exports.unionToUnionMovementMode =
+    unionToUnionMovementMode, exports.unionListToUnionMovementMode = unionListToUnionMovementMode;
 //# sourceMappingURL=union-movement-mode.js.map

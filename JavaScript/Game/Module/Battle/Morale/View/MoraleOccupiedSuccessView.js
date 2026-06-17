@@ -23,7 +23,8 @@ class MoraleOccupiedSuccessView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e;
-        this.RL1 = this.GetArtText(0), this.RL1 && (e = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleIndomitableLevel(), this.RL1.SetText(e.toString()))
+        this.RL1 = this.GetArtText(0), this.RL1 && (e = ModelManager_1.ModelManager.MoraleBattleModel
+            .GetMoraleIndomitableLevel(), this.RL1.SetText(e.toString()))
     }
     OnBeforeShow() {}
     OnAfterShow() {

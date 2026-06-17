@@ -10,11 +10,12 @@ const UE = require("ue"),
     ActivityCorniceMeetingController_1 = require("./ActivityCorniceMeetingController");
 class ActivityCorniceMeetingRewardItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.bOe = void 0, this.HFe = 0, this.Stm = void 0, this.JGe = () => {
-            return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
-        }, this.s3e = () => {
-            this.Stm?.()
-        }
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this
+            .bOe = void 0, this.HFe = 0, this.Stm = void 0, this.JGe = () => {
+                return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
+            }, this.s3e = () => {
+                this.Stm?.()
+            }
     }
     GetKey(e, i) {}
     OnRegisterComponent() {
@@ -40,7 +41,9 @@ class ActivityCorniceMeetingRewardItem extends UiPanelBase_1.UiPanelBase {
     }
     Clear() {}
     mGe() {
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), ActivityCorniceMeetingController_1.ActivityCorniceMeetingController.GetCurrentActivityData().TaskTitleTextId, this.HFe.toString())
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), ActivityCorniceMeetingController_1
+            .ActivityCorniceMeetingController.GetCurrentActivityData()
+            .TaskTitleTextId, this.HFe.toString())
     }
     jqe() {
         var e = ActivityCorniceMeetingController_1.ActivityCorniceMeetingController.GetCurrentActivityData(),
@@ -50,7 +53,15 @@ class ActivityCorniceMeetingRewardItem extends UiPanelBase_1.UiPanelBase {
     n3e() {
         var e = ActivityCorniceMeetingController_1.ActivityCorniceMeetingController.GetCurrentActivityData(),
             e = e.GetRewardState(e.CurrentSelectLevelPlayId, this.GridIndex);
-        this.GetText(2).SetUIActive(!1), this.GetButton(4).RootUIComp.SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetSprite(3).SetUIActive(!1), 0 === e ? this.GetText(2).SetUIActive(!0) : 1 === e ? (this.GetItem(5).SetUIActive(!0), this.GetButton(4).RootUIComp.SetUIActive(!0)) : 2 === e && this.GetSprite(3).SetUIActive(!0)
+        this.GetText(2)
+            .SetUIActive(!1), this.GetButton(4)
+            .RootUIComp.SetUIActive(!1), this.GetItem(5)
+            .SetUIActive(!1), this.GetSprite(3)
+            .SetUIActive(!1), 0 === e ? this.GetText(2)
+            .SetUIActive(!0) : 1 === e ? (this.GetItem(5)
+                .SetUIActive(!0), this.GetButton(4)
+                .RootUIComp.SetUIActive(!0)) : 2 === e && this.GetSprite(3)
+            .SetUIActive(!0)
     }
 }
 exports.ActivityCorniceMeetingRewardItem = ActivityCorniceMeetingRewardItem;

@@ -16,7 +16,8 @@ const CommonDefine_1 = require("../../../Core/Define/CommonDefine"),
     DailyActivityTaskItem_1 = require("./DailyActivityTask/DailyActivityTaskItem");
 class DailyActivityModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.wkt = 0, this.Bkt = 0, this.bkt = new Map, this.qkt = [], this.Gkt = 0, this.Nkt = void 0, this.AreaId = 0, this.ShowRewardList = void 0
+        super(...arguments), this.wkt = 0, this.Bkt = 0, this.bkt = new Map, this.qkt = [], this.Gkt = 0, this
+            .Nkt = void 0, this.AreaId = 0, this.ShowRewardList = void 0
     }
     get ActivityValue() {
         return this.wkt
@@ -46,7 +47,8 @@ class DailyActivityModel extends ModelBase_1.ModelBase {
         return 0 < this.GetUnionExpDoubleBonusEndTime()
     }
     GetUnionExpDoubleBonusEndTime() {
-        var t = ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_NewPlayerSupportActivityV2),
+        var t = ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks
+                .Proto_NewPlayerSupportActivityV2),
             e = TimeUtil_1.TimeUtil.GetServerTime();
         let i = 0;
         for (const n of t) {
@@ -65,7 +67,12 @@ class DailyActivityModel extends ModelBase_1.ModelBase {
         if (!(t <= 0)) {
             var e, i = TimeUtil_1.TimeUtil.GetServerTime(),
                 t = Math.max(t - i, 0);
-            if (!(t <= 0)) return t <= TimeUtil_1.TimeUtil.Minute ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_RefreshText_Text01") ?? "" : (i = t >= CommonDefine_1.SECOND_PER_DAY ? 3 : t >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1, e = t >= CommonDefine_1.SECOND_PER_DAY ? 2 : t >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0, TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, i, e).CountDownText ?? "")
+            if (!(t <= 0)) return t <= TimeUtil_1.TimeUtil.Minute ? MultiTextLang_1.configMultiTextLang
+                .GetLocalTextNew("Text_RefreshText_Text01") ?? "" : (i = t >= CommonDefine_1
+                    .SECOND_PER_DAY ? 3 : t >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1, e = t >=
+                    CommonDefine_1.SECOND_PER_DAY ? 2 : t >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0,
+                    TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, i, e)
+                    .CountDownText ?? "")
         }
     }
     OnInit() {
@@ -75,17 +82,22 @@ class DailyActivityModel extends ModelBase_1.ModelBase {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityStateNotify)
     }
     GetFirstOpenTabTime(t) {
-        return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenDailyActivityTab).Get(t)
+        return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_FirstOpenDailyActivityTab)
+            .Get(t)
     }
     SetFirstOpenTabTime(t, e) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenDailyActivityTab).Set(t, e)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_FirstOpenDailyActivityTab)
+            .Set(t, e)
     }
     InitGoalData() {
         this.bkt = new Map;
         var t = ConfigManager_1.ConfigManager.DailyActivityConfig.GetAllActivityGoalData();
         for (const r of t) {
             var e = [];
-            for (const n of ConfigManager_1.ConfigManager.DailyActivityConfig.GetDropShowInfo(r.DropId).entries()) e.push([{
+            for (const n of ConfigManager_1.ConfigManager.DailyActivityConfig.GetDropShowInfo(r.DropId)
+                    .entries()) e.push([{
                 IncId: 0,
                 ItemId: n[0]
             }, n[1]]);
@@ -112,24 +124,30 @@ class DailyActivityModel extends ModelBase_1.ModelBase {
             var e = this.bkt.get(i);
             e && (e.Achieved = !0, e.State = this.GetActivityGoalState(e.Goal, !0))
         }
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityRewardTake, t), this.EmitDailyActivityStateCheck()
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityRewardTake, t), this
+            .EmitDailyActivityStateCheck()
     }
     RefreshActivityValue(t) {
         this.wkt = t, this.bkt.forEach((t, e) => {
-            t.State = this.GetActivityGoalState(t.Goal, t.Achieved)
-        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityValueChange, this.wkt), this.EmitDailyActivityStateCheck()
+                t.State = this.GetActivityGoalState(t.Goal, t.Achieved)
+            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityValueChange, this.wkt),
+            this.EmitDailyActivityStateCheck()
     }
     GetActivityRewardById(t) {
-        return this.bkt.get(t).Rewards
+        return this.bkt.get(t)
+            .Rewards
     }
     RefreshDailyActivityData(r) {
-        this.wkt = r?.wxs ?? 0, this.Gkt = Number(MathUtils_1.MathUtils.LongToBigInt(r?.rEs ?? 0)), this.bkt.forEach((t, e) => {
-            var i = r.xxs.includes(t.Id);
-            t.Achieved = i, t.State = this.GetActivityGoalState(t.Goal, i)
-        }), this.AreaId = r.p6n, this.qkt = [];
+        this.wkt = r?.wxs ?? 0, this.Gkt = Number(MathUtils_1.MathUtils.LongToBigInt(r?.rEs ?? 0)), this.bkt
+            .forEach((t, e) => {
+                var i = r.xxs.includes(t.Id);
+                t.Achieved = i, t.State = this.GetActivityGoalState(t.Goal, i)
+            }), this.AreaId = r.p6n, this.qkt = [];
         for (const n of r.cMs) {
             var t = new DailyActivityTaskItem_1.DailyActiveTaskData,
-                e = (t.TaskId = n.s5n, t.CurrentProgress = n.lMs, t.TargetProgress = n.j6n, t.IsFunctionUnlock = n.bxs, n.dMs ? n.mMs ? t.TaskState = 3 : t.TaskState = 1 : t.TaskState = 2, ConfigManager_1.ConfigManager.DailyActivityConfig.GetActivityTaskConfigById(n.s5n)),
+                e = (t.TaskId = n.s5n, t.CurrentProgress = n.lMs, t.TargetProgress = n.j6n, t.IsFunctionUnlock =
+                    n.bxs, n.dMs ? n.mMs ? t.TaskState = 3 : t.TaskState = 1 : t.TaskState = 2, ConfigManager_1
+                    .ConfigManager.DailyActivityConfig.GetActivityTaskConfigById(n.s5n)),
                 i = (t.Sort = e.SortRank, []);
             for (const s of e.TaskReward.entries()) i.push([{
                 ItemId: s[0],
@@ -137,7 +155,8 @@ class DailyActivityModel extends ModelBase_1.ModelBase {
             }, s[1]]);
             t.RewardItemList = i, this.qkt.push(t)
         }
-        this.SortTaskDataList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityRefresh), this.EmitDailyActivityStateCheck()
+        this.SortTaskDataList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityRefresh),
+            this.EmitDailyActivityStateCheck()
     }
     UpdateDailyActivityData(t) {
         this.wkt = t?.wxs ?? 0;
@@ -150,10 +169,12 @@ class DailyActivityModel extends ModelBase_1.ModelBase {
             var i = this.qkt.find(t => t.TaskId === n.s5n);
             i.CurrentProgress = n.lMs, n.dMs ? n.mMs ? i.TaskState = 3 : i.TaskState = 1 : i.TaskState = 2
         }
-        this.SortTaskDataList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityTaskUpdate), this.EmitDailyActivityStateCheck()
+        this.SortTaskDataList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .DailyActivityTaskUpdate), this.EmitDailyActivityStateCheck()
     }
     SortTaskDataList() {
-        this.qkt.sort((t, e) => t.TaskState === e.TaskState ? t.Sort === e.Sort ? t.TaskId - e.TaskId : t.Sort - e.Sort : t.TaskState - e.TaskState)
+        this.qkt.sort((t, e) => t.TaskState === e.TaskState ? t.Sort === e.Sort ? t.TaskId - e.TaskId : t.Sort -
+            e.Sort : t.TaskState - e.TaskState)
     }
     GetActivityGoalState(t, e) {
         let i = 2;

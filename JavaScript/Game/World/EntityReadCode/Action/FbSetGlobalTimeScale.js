@@ -15,7 +15,10 @@ class FbSetGlobalTimeScale {
     }
     get Config() {
         var e, t;
-        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), t = UnionSetGlobalTimeScaleHelper_1.UnionSetGlobalTimeScaleHelper.GetUnionSetGlobalTimeScaleObject(e)) && (this.TAe = UnionSetGlobalTimeScaleHelper_1.UnionSetGlobalTimeScaleHelper.ReadUnionSetGlobalTimeScale(e, this.FbDataInternal.config(t))), this.TAe
+        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), t =
+                UnionSetGlobalTimeScaleHelper_1.UnionSetGlobalTimeScaleHelper.GetUnionSetGlobalTimeScaleObject(e)
+                ) && (this.TAe = UnionSetGlobalTimeScaleHelper_1.UnionSetGlobalTimeScaleHelper
+                .ReadUnionSetGlobalTimeScale(e, this.FbDataInternal.config(t))), this.TAe
     }
 }
 exports.FbSetGlobalTimeScale = FbSetGlobalTimeScale;

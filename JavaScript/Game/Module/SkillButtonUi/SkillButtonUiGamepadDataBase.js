@@ -5,7 +5,14 @@ Object.defineProperty(exports, "__esModule", {
 const GamepadSwitchInteractData_1 = require("./GamepadSwitchInteractData");
 class SkillButtonUiGamepadDataBase {
     constructor() {
-        this.GamepadDataType = 0, this.ButtonKeyList = [], this.NoneIcon = "", this.CurButtonTypeList = [], this.LastButtonTypeList = [], this.CombineButtonKey = "", this.MainSkillButtonTypeList = [], this.MainSkillCombineButtonTypeList = [], this.DpadSkillButtonTypeList = [], this.DpadSkillCombineButtonTypeList = [], this.SubSkillButtonTypeList = [], this.SubSkillCombineButtonTypeList = [], this.SubAimSkillButtonTypeList = [], this.ControlCameraByMoveAxis = !1, this.RouletteKey = void 0, this.RouletteMainKey = void 0, this.RouletteSecondKey = void 0, this.SwitchInteractData = new GamepadSwitchInteractData_1.GamepadSwitchInteractData
+        this.GamepadDataType = 0, this.ButtonKeyList = [], this.NoneIcon = "", this.CurButtonTypeList = [], this
+            .LastButtonTypeList = [], this.CombineButtonKey = "", this.MainSkillButtonTypeList = [], this
+            .MainSkillCombineButtonTypeList = [], this.DpadSkillButtonTypeList = [], this
+            .DpadSkillCombineButtonTypeList = [], this.SubSkillButtonTypeList = [], this
+            .SubSkillCombineButtonTypeList = [], this.SubAimSkillButtonTypeList = [], this
+            .ControlCameraByMoveAxis = !1, this.RouletteKey = void 0, this.RouletteMainKey = void 0, this
+            .RouletteSecondKey = void 0, this.SwitchInteractData = new GamepadSwitchInteractData_1
+            .GamepadSwitchInteractData
     }
     Init() {}
     Clear() {}

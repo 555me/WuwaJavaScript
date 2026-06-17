@@ -9,7 +9,9 @@ const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
 class SkipToMapWithMarkCheck extends SkipTask_1.SkipTask {
     OnRun(r, e) {
         e = Number(e);
-        if (void 0 !== e && !ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(e)) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FunctionDisable");
+        if (void 0 !== e && !ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(e))
+        return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(
+                "FunctionDisable");
         e = {
             MarkId: e,
             MarkType: Number(r),

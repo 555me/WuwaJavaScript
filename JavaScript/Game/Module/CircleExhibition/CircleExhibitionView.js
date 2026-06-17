@@ -16,7 +16,9 @@ class CircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibiti
             for (let i = 0; i < this.Items.length; i++) this.Items[i].SetActive(!1);
             for (let i = 0; i < this.ShowItemNum + 1; i++) {
                 var e;
-                i >= this.Items.length && (e = LguiUtil_1.LguiUtil.DuplicateActor(this.CreateSourceActor, this.ItemActor), (e = this.CreateItemFunction(e, i, this.ShowItemNum)).InitGap = this.Gap, this.Items.push(e)), this.Items[i].SetActive(!0)
+                i >= this.Items.length && (e = LguiUtil_1.LguiUtil.DuplicateActor(this.CreateSourceActor, this
+                        .ItemActor), (e = this.CreateItemFunction(e, i, this.ShowItemNum))
+                    .InitGap = this.Gap, this.Items.push(e)), this.Items[i].SetActive(!0)
             }
             this.SetData(t), this.InitItems(), this.ForceUnSelectItems(), this.AttachToIndex(0, 0)
         }
@@ -33,11 +35,13 @@ class CircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibiti
             if (0 < i)
                 for (let t = 0; t < o.length; t++) {
                     let i = 0;
-                    (i = 0 === this.Direction ? o[t].GetItemPositionX() : o[t].GetItemPositionY()) > s && i - s < h && (e = o[t], h = i - s)
+                    (i = 0 === this.Direction ? o[t].GetItemPositionX() : o[t].GetItemPositionY()) > s && i -
+                        s < h && (e = o[t], h = i - s)
                 } else
                     for (let t = 0; t < o.length; t++) {
                         let i = 0;
-                        (i = 0 === this.Direction ? o[t].GetItemPositionX() : o[t].GetItemPositionY()) < s && s - i < h && (e = o[t], h = s - i)
+                        (i = 0 === this.Direction ? o[t].GetItemPositionX() : o[t].GetItemPositionY()) < s &&
+                            s - i < h && (e = o[t], h = s - i)
                     }
             return e
         }

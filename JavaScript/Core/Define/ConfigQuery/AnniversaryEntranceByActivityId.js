@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configAnniversaryEntranceByAct
     CONFIG_STAT_PREFIX = "configAnniversaryEntranceByActivityId.GetConfig(";
 exports.configAnniversaryEntranceByActivityId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (n, i = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,19 @@ exports.configAnniversaryEntranceByActivityId = {
             if (i) {
                 var e = KEY_PREFIX + `#${n})`;
                 const r = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (r) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                if (r) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), r
             }
-            if (o = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["ActivityId", n])) {
+            if (o = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, n, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["ActivityId", n])) {
                 e = void 0;
-                if ([o, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", n]), o) {
-                    const r = AnniversaryEntrance_1.AnniversaryEntrance.getRootAsAnniversaryEntrance(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return i && (o = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(o, r)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                if ([o, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", n]),
+                    o) {
+                    const r = AnniversaryEntrance_1.AnniversaryEntrance.getRootAsAnniversaryEntrance(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
+                    return i && (o = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(o, r)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

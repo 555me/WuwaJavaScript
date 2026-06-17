@@ -6,11 +6,13 @@ const Queue_1 = require("../../../Core/Container/Queue"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
     ModelManager_1 = require("../../Manager/ModelManager"),
-    CharacterUnifiedStateTypes_1 = require("../../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes"),
+    CharacterUnifiedStateTypes_1 = require(
+        "../../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes"),
     CACHE_ON_LAND_SIZE = 15;
 class FormationDataModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.PlayerAggroSet = new Set, this.OnLandPositionQueue = new Queue_1.Queue(CACHE_ON_LAND_SIZE), this.KeyboardLockEnemyMode = 0, this.GamepadLockEnemyMode = 0
+        super(...arguments), this.PlayerAggroSet = new Set, this.OnLandPositionQueue = new Queue_1.Queue(
+            CACHE_ON_LAND_SIZE), this.KeyboardLockEnemyMode = 0, this.GamepadLockEnemyMode = 0
     }
     OnInit() {
         return !0
@@ -27,13 +29,17 @@ class FormationDataModel extends ModelBase_1.ModelBase {
             var e = t.GetComponent(189),
                 r = e?.PositionState,
                 e = e?.PositionSubState;
-            if (r === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && e !== CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface && e !== CharacterUnifiedStateTypes_1.ECharPositionSubState.WalkOnAir) {
+            if (r === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && e !==
+                CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface && e !==
+                CharacterUnifiedStateTypes_1.ECharPositionSubState.WalkOnAir) {
                 r = t.GetComponent(1), e = r?.Owner;
                 if (e && !e.bHidden) {
                     t = r.ActorLocationProxy;
                     if (t) {
                         let e = void 0;
-                        (e = (e = this.OnLandPositionQueue.Size >= CACHE_ON_LAND_SIZE ? this.OnLandPositionQueue.Pop() : e) || Vector_1.Vector.Create())?.DeepCopy(t), this.OnLandPositionQueue.Push(e)
+                        (e = (e = this.OnLandPositionQueue.Size >= CACHE_ON_LAND_SIZE ? this.OnLandPositionQueue
+                            .Pop() : e) || Vector_1.Vector.Create())
+                        ?.DeepCopy(t), this.OnLandPositionQueue.Push(e)
                     }
                 }
             }

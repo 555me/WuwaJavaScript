@@ -13,7 +13,8 @@ class PinballBattleBossSkillTips extends PinballBattleTipsBase_1.PinballBattleTi
     OnStart() {
         super.OnStart();
         var e = this.OpenParam;
-        this.GetText(0)?.ShowTextNew(e.TextId)
+        this.GetText(0)
+            ?.ShowTextNew(e.TextId)
     }
 }
 exports.PinballBattleBossSkillTips = PinballBattleBossSkillTips;

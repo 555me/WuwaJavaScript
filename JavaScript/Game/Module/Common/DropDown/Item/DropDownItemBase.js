@@ -11,7 +11,8 @@ class DropDownItemBase extends UiPanelBase_1.UiPanelBase {
     }
     OnStartImplement() {
         var t = this.GetDropDownToggle();
-        t.OnStateChange.Clear(), t.CanExecuteChange.Unbind(), t.OnStateChange.Add(this.PLt), t.CanExecuteChange.Bind(this.gke)
+        t.OnStateChange.Clear(), t.CanExecuteChange.Unbind(), t.OnStateChange.Add(this.PLt), t.CanExecuteChange
+            .Bind(this.gke)
     }
     OnBeforeDestroyImplement() {
         var t = this.GetDropDownToggle();
@@ -28,11 +29,13 @@ class DropDownItemBase extends UiPanelBase_1.UiPanelBase {
     }
     SetToggle(t) {
         var e = t ? 1 : 0;
-        this.GetDropDownToggle().SetToggleState(e, t)
+        this.GetDropDownToggle()
+            .SetToggleState(e, t)
     }
     SetToggleForce(t) {
         var e = t ? 1 : 0;
-        this.GetDropDownToggle().SetToggleStateForce(e, t)
+        this.GetDropDownToggle()
+            .SetToggleStateForce(e, t)
     }
 }
 exports.DropDownItemBase = DropDownItemBase;

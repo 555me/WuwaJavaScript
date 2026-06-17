@@ -5,7 +5,10 @@ Object.defineProperty(exports, "__esModule", {
 const FbMontageParam_1 = require("./FbMontageParam");
 class FbMontageData {
     constructor(t) {
-        this.FbDataInternal = t, this.xfh = !1, this.Y_i = 0, this.Rfh = !1, this.wfh = 0, this.Pfh = !1, this.Ufh = !1, this.Dfh = !1, this.Bfh = !1, this.qfh = !1, this.kfh = !1, this.Gfh = !1, this.Ofh = 0, this.Ffh = !1, this.Nfh = !1, this.Vfh = !1, this.jfh = !1, this.O1_ = !1, this.G1_ = !1, this.Hfh = !1, this.Wfh = void 0, this.Qfh = !1, this.Kfh = 0
+        this.FbDataInternal = t, this.xfh = !1, this.Y_i = 0, this.Rfh = !1, this.wfh = 0, this.Pfh = !1, this
+            .Ufh = !1, this.Dfh = !1, this.Bfh = !1, this.qfh = !1, this.kfh = !1, this.Gfh = !1, this.Ofh = 0, this
+            .Ffh = !1, this.Nfh = !1, this.Vfh = !1, this.jfh = !1, this.O1_ = !1, this.G1_ = !1, this.Hfh = !1,
+            this.Wfh = void 0, this.Qfh = !1, this.Kfh = 0
     }
     static Create(t) {
         if (t) return new FbMontageData(t)
@@ -38,7 +41,8 @@ class FbMontageData {
         return this.O1_ || (this.O1_ = !0, this.G1_ = this.FbDataInternal.startFromLoop()), this.G1_
     }
     get OverlayMontage() {
-        return this.Hfh || (this.Hfh = !0, this.Wfh = FbMontageParam_1.FbMontageParam.Create(this.FbDataInternal.overlayMontage())), this.Wfh
+        return this.Hfh || (this.Hfh = !0, this.Wfh = FbMontageParam_1.FbMontageParam.Create(this.FbDataInternal
+            .overlayMontage())), this.Wfh
     }
     get FaceExpressionId() {
         return this.Qfh || (this.Qfh = !0, this.Kfh = this.FbDataInternal.faceExpressionId()), this.Kfh

@@ -6,7 +6,8 @@ const UE = require("ue"),
     TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
 class TsAnimNotifyHideMesh extends TsAnimNotifyBase_1.default {
     constructor() {
-        super(...arguments), this.ChildMeshName = "", this.HideChildren = !0, this.HideChildrenActors = !1, this.Hide = !0
+        super(...arguments), this.ChildMeshName = "", this.HideChildren = !0, this.HideChildrenActors = !1, this
+            .Hide = !0
     }
     Constructor() {
         super.Constructor()

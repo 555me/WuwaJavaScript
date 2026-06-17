@@ -9,10 +9,11 @@ const UE = require("ue"),
     RoleFavorContentItem_1 = require("./RoleFavorContentItem");
 class RoleFavorClassifyItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.mcd = void 0, this.ContentGenericLayout = void 0, this.fcd = [], this.gcd = () => {
-            var t = new RoleFavorContentItem_1.RoleFavorContentItem;
-            return this.fcd.push(t), t
-        }
+        super(...arguments), this.mcd = void 0, this.ContentGenericLayout = void 0, this.fcd = [], this.gcd =
+        () => {
+                var t = new RoleFavorContentItem_1.RoleFavorContentItem;
+                return this.fcd.push(t), t
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,7 +29,8 @@ class RoleFavorClassifyItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(t, e, i) {
         this.mcd = t, this.GridIndex = i, this.DisplayIndex = i;
-        t = this.GetText(1), LguiUtil_1.LguiUtil.SetLocalText(t, this.mcd.TitleTableId), i = this.mcd.GetContentDataList();
+        t = this.GetText(1), LguiUtil_1.LguiUtil.SetLocalText(t, this.mcd.TitleTableId), i = this.mcd
+            .GetContentDataList();
         this.ContentGenericLayout.RefreshByData(i)
     }
     GetContentItemList() {

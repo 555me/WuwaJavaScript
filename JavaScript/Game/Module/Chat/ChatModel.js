@@ -18,14 +18,18 @@ const Log_1 = require("../../../Core/Common/Log"),
     WorldTeamChatRoom_1 = require("./WorldTeamChatRoom");
 class ChatModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.kEt = new Map, this.VEt = [], this.HEt = 0, this.jEt = new Map, this.WEt = void 0, this.KEt = void 0, this.QEt = void 0, this.XEt = [], this.IsOpenedChatView = !1, this.ShowTimeDifferent = 0
+        super(...arguments), this.kEt = new Map, this.VEt = [], this.HEt = 0, this.jEt = new Map, this.WEt =
+            void 0, this.KEt = void 0, this.QEt = void 0, this.XEt = [], this.IsOpenedChatView = !1, this
+            .ShowTimeDifferent = 0
     }
     OnInit() {
-        return this.ShowTimeDifferent = CommonParamById_1.configCommonParamById.GetIntConfig("ShowTimeDifferent"), !0
+        return this.ShowTimeDifferent = CommonParamById_1.configCommonParamById.GetIntConfig(
+            "ShowTimeDifferent"), !0
     }
     OnClear() {
         for (const t of this.jEt.values()) t.Reset();
-        return this.jEt.clear(), this.VEt.length = 0, this.XEt.length = 0, this.QEt = void 0, this.ClearChatPlayerData(), !0
+        return this.jEt.clear(), this.VEt.length = 0, this.XEt.length = 0, this.QEt = void 0, this
+            .ClearChatPlayerData(), !0
     }
     AddChatPlayerData(t) {
         var e = new ChatPlayerData_1.ChatPlayerData(t);
@@ -36,11 +40,14 @@ class ChatModel extends ModelBase_1.ModelBase {
     }
     RefreshChatPlayerData(t, e, a, o, i) {
         let r = this.GetChatPlayerData(t);
-        var h = (r = r || this.AddChatPlayerData(t)).GetPlayerIcon(),
+        var h = (r = r || this.AddChatPlayerData(t))
+            .GetPlayerIcon(),
             n = r.GetPlayerName(),
             s = ModelManager_1.ModelManager.PersonalModel,
             C = s.GetPersonalInfoData();
-        C && C.PlayerId === t ? (r.SetPlayerIcon(s.GetHeadPhotoId()), r.SetPlayerName(C.Name)) : (r.SetPlayerIcon(e), r.SetPlayerName(a), r.SetPlayerTitleId(o), r.SetPlayerTitleExParam(i)), h === e && n === a || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChatPlayerInfoChanged, t)
+        C && C.PlayerId === t ? (r.SetPlayerIcon(s.GetHeadPhotoId()), r.SetPlayerName(C.Name)) : (r
+                .SetPlayerIcon(e), r.SetPlayerName(a), r.SetPlayerTitleId(o), r.SetPlayerTitleExParam(i)), h ===
+            e && n === a || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChatPlayerInfoChanged, t)
     }
     ClearChatPlayerData() {
         this.kEt.clear()
@@ -49,7 +56,12 @@ class ChatModel extends ModelBase_1.ModelBase {
         e = t.AddChatContent(e, a, o, i, r, h, n, s, C, m, _, v);
         let l = 0,
             f = 0;
-        t instanceof PrivateChatRoom_1.PrivateChatRoom ? (l = t.GetTargetPlayerId(), f = 1) : t instanceof TeamChatRoom_1.TeamChatRoom ? f = 2 : t instanceof WorldTeamChatRoom_1.WorldChatRoom && (f = 3), a !== ModelManager_1.ModelManager.PlayerInfoModel.GetId() && this.SetChatRoomRedDot(t, !0), r === Protocol_1.Aki.Protocol.GFs.Proto_None && this.AddChatRowData(a, o, i, !1, f, n, l, C, m), this.YEt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddChatContent, t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRedDot)
+        t instanceof PrivateChatRoom_1.PrivateChatRoom ? (l = t.GetTargetPlayerId(), f = 1) :
+            t instanceof TeamChatRoom_1.TeamChatRoom ? f = 2 : t instanceof WorldTeamChatRoom_1.WorldChatRoom &&
+            (f = 3), a !== ModelManager_1.ModelManager.PlayerInfoModel.GetId() && this.SetChatRoomRedDot(t, !0),
+            r === Protocol_1.Aki.Protocol.GFs.Proto_None && this.AddChatRowData(a, o, i, !1, f, n, l, C, m),
+            this.YEt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddChatContent, t, e),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRedDot)
     }
     YEt() {
         for (const t of this.jEt.values()) t.ClearCreateTime()
@@ -57,21 +69,26 @@ class ChatModel extends ModelBase_1.ModelBase {
     RequestPrivateRoomLocalHistory(t) {
         var e = t.GetUniqueId(),
             t = t.GetEarliestHistoryContentUniqueId();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "===目前暂时屏蔽聊天本地缓存的请求===", ["chatUniqueId", e], ["fromContentUniqueId", t])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "===目前暂时屏蔽聊天本地缓存的请求===", ["chatUniqueId", e], [
+            "fromContentUniqueId", t
+        ])
     }
     AddChatRowData(t, e, a, o, i, r, h, n, s, C = !0) {
-        this.JEt(t, e, a, o, i, r, h, n, s), C && this.VEt.length > ChatDefine_1.CHAT_CONTENT_QUEUE_SIZE && this.zEt()
+        this.JEt(t, e, a, o, i, r, h, n, s), C && this.VEt.length > ChatDefine_1.CHAT_CONTENT_QUEUE_SIZE && this
+            .zEt()
     }
     SortChatRowData() {
         this.VEt.sort((t, e) => t.TimeStamp - e.TimeStamp)
     }
     ClampChatRowDataListLength() {
         var t = this.VEt.length;
-        t <= ChatDefine_1.CHAT_CONTENT_QUEUE_SIZE || (this.VEt = this.VEt.slice(Math.max(t - ChatDefine_1.CHAT_CONTENT_QUEUE_SIZE, 0)))
+        t <= ChatDefine_1.CHAT_CONTENT_QUEUE_SIZE || (this.VEt = this.VEt.slice(Math.max(t - ChatDefine_1
+            .CHAT_CONTENT_QUEUE_SIZE, 0)))
     }
     DeletePrivateChat(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "[ChatDebug]删除主界面聊天数据", ["playerId", e]);
-        for (let t = 0; t < this.VEt.length; t++) this.VEt[t].TargetPlayerId === e && (this.VEt.splice(t, 1), t--)
+        for (let t = 0; t < this.VEt.length; t++) this.VEt[t].TargetPlayerId === e && (this.VEt.splice(t, 1),
+            t--)
     }
     DeleteTeamChat() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "[ChatDebug]删除主界面队伍聊天数据");
@@ -94,14 +111,19 @@ class ChatModel extends ModelBase_1.ModelBase {
         this.VEt.length = 0
     }
     RemoveChatRowDataByChatRoomType(...e) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "[ChatDebug]删除主界面聊天数据---开始", ["chatRoomType", e], ["chatRowDataListLength", this.VEt.length]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "[ChatDebug]删除主界面聊天数据---开始", ["chatRoomType", e], [
+            "chatRowDataListLength", this.VEt.length
+        ]);
         var a = [];
         for (let t = 0; t < this.VEt.length; t++) {
             var o = this.VEt[t];
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "[ChatDebug]删除主界面聊天数据---打印当前聊天记录", ["Content", o.Content], ["TimeStamp", o.TimeStamp]), e.includes(o.ContentChatRoomType) && a.push(t)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "[ChatDebug]删除主界面聊天数据---打印当前聊天记录", ["Content", o
+                .Content
+            ], ["TimeStamp", o.TimeStamp]), e.includes(o.ContentChatRoomType) && a.push(t)
         }
         for (const t of a) this.VEt.splice(t, 1);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "[ChatDebug]删除主界面聊天数据---结束", ["removeIndexList", a], ["chatRowDataListLength", this.VEt.length])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "[ChatDebug]删除主界面聊天数据---结束", ["removeIndexList", a],
+            ["chatRowDataListLength", this.VEt.length])
     }
     zEt() {
         var t = this.VEt.shift();
@@ -128,9 +150,11 @@ class ChatModel extends ModelBase_1.ModelBase {
                     OfflineMsg: r.F8n
                 },
                 i = (a.push(i), ModelManager_1.ModelManager.FriendModel?.GetFriendById(o));
-            i && this.RefreshChatPlayerData(o, i.PlayerHeadPhoto, i.PlayerName, i.PlayerTitleId, i.PlayerTitleStarLevel)
+            i && this.RefreshChatPlayerData(o, i.PlayerHeadPhoto, i.PlayerName, i.PlayerTitleId, i
+                .PlayerTitleStarLevel)
         }
-        t.AddHistoryChatContent(a), t.Open(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddHistoryChatContentCompleted, t)
+        t.AddHistoryChatContent(a), t.Open(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnAddHistoryChatContentCompleted, t)
     }
     AddTeamHistoryChatContent(t, e) {
         var a = [];
@@ -146,12 +170,17 @@ class ChatModel extends ModelBase_1.ModelBase {
             };
             a.push(o)
         }
-        t.AddHistoryChatContent(a), t.Open(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddHistoryChatContentCompleted, t)
+        t.AddHistoryChatContent(a), t.Open(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnAddHistoryChatContentCompleted, t)
     }
     JoinChatRoom(t) {
-        if (this.SetChatRoomRedDot(t, !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 加入聊天室", ["UniqueId", t.GetUniqueId()]), t.GetIsOpen()) this.QEt = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnJoinChatRoom, t);
+        if (this.SetChatRoomRedDot(t, !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 加入聊天室", [
+                "UniqueId", t.GetUniqueId()
+            ]), t.GetIsOpen()) this.QEt = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnJoinChatRoom, t);
         else if (t instanceof PrivateChatRoom_1.PrivateChatRoom) {
-            if (!t.CanChat()) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 加入私人聊天室时，对应好友在黑名单或不在好友列表中，无法加入聊天室", ["UniqueId", t.GetUniqueId()]));
+            if (!t.CanChat()) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5,
+                " 加入私人聊天室时，对应好友在黑名单或不在好友列表中，无法加入聊天室", ["UniqueId", t.GetUniqueId()]));
             this.QEt = t, this.RequestOpenPrivateChatRoom(t)
         } else this.QEt = t, this.RequestOpenChatRoom(t);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRedDot)
@@ -160,24 +189,40 @@ class ChatModel extends ModelBase_1.ModelBase {
         this.QEt = void 0
     }
     RemovePrivateChatRoom(t) {
-        this.QEt instanceof PrivateChatRoom_1.PrivateChatRoom && this.QEt.GetTargetPlayerId() === t && this.LeaveCurrentChatRoom();
+        this.QEt instanceof PrivateChatRoom_1.PrivateChatRoom && this.QEt.GetTargetPlayerId() === t && this
+            .LeaveCurrentChatRoom();
         var e = this.GetPrivateChatRoom(t);
-        e && (e.Reset(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 删除私人聊天室", ["PlayerId", t]), this.jEt.delete(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemovePrivateChatRoom, t))
+        e && (e.Reset(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 删除私人聊天室", ["PlayerId", t]), this
+            .jEt.delete(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemovePrivateChatRoom,
+                t))
     }
     ClosePrivateChatRoom(t) {
-        this.QEt instanceof PrivateChatRoom_1.PrivateChatRoom && this.QEt.GetTargetPlayerId() === t && (this.QEt = void 0);
+        this.QEt instanceof PrivateChatRoom_1.PrivateChatRoom && this.QEt.GetTargetPlayerId() === t && (this
+            .QEt = void 0);
         var e = this.GetPrivateChatRoom(t);
-        e && (e.Close(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 关闭私人聊天室", ["PlayerId", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClosePrivateChatRoom, t))
+        e && (e.Close(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 关闭私人聊天室", ["PlayerId", t]),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClosePrivateChatRoom, t))
     }
     RequestOpenPrivateChatRoom(t) {
         var e;
-        t.GetIsOpen() || (e = t.GetTargetPlayerId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 请求打开私人聊天室", ["PlayerId", e]), t.Open(), ChatController_1.ChatController.PrivateChatHistoryRequest(e), this.SetChatRoomRedDot(t, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOpenChatRoom, t))
+        t.GetIsOpen() || (e = t.GetTargetPlayerId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5,
+                " 请求打开私人聊天室", ["PlayerId", e]), t.Open(), ChatController_1.ChatController
+            .PrivateChatHistoryRequest(e), this.SetChatRoomRedDot(t, !0), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.OnOpenChatRoom, t))
     }
     RequestOpenChatRoom(t) {
-        t.GetIsOpen() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 请求打开队伍/联机聊天室 "), t.Open(), this.SetChatRoomRedDot(t, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOpenChatRoom, t))
+        t.GetIsOpen() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 请求打开队伍/联机聊天室 "), t.Open(), this
+            .SetChatRoomRedDot(t, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnOpenChatRoom, t))
     }
     SetChatRoomRedDot(t, e) {
-        t && t.GetIsShowRedDot() !== e && this.GetJoinedChatRoom()?.GetUniqueId() !== t.GetUniqueId() && (t.SetIsShowRedDot(e), t instanceof PrivateChatRoom_1.PrivateChatRoom ? (e = t.GetTargetPlayerId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRoomRedDot, e)) : t instanceof TeamChatRoom_1.TeamChatRoom ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRoomRedDot, 2) : t instanceof WorldTeamChatRoom_1.WorldChatRoom && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRoomRedDot, 3))
+        t && t.GetIsShowRedDot() !== e && this.GetJoinedChatRoom()
+            ?.GetUniqueId() !== t.GetUniqueId() && (t.SetIsShowRedDot(e), t instanceof PrivateChatRoom_1
+                .PrivateChatRoom ? (e = t.GetTargetPlayerId(), EventSystem_1.EventSystem.Emit(EventDefine_1
+                    .EEventName.OnRefreshChatRoomRedDot, e)) : t instanceof TeamChatRoom_1.TeamChatRoom ?
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRoomRedDot, 2) :
+                t instanceof WorldTeamChatRoom_1.WorldChatRoom && EventSystem_1.EventSystem.Emit(EventDefine_1
+                    .EEventName.OnRefreshChatRoomRedDot, 3))
     }
     GetJoinedChatRoom() {
         return this.QEt
@@ -193,7 +238,8 @@ class ChatModel extends ModelBase_1.ModelBase {
     }
     NewPrivateChatRoom(t) {
         var e = new PrivateChatRoom_1.PrivateChatRoom(t, 1);
-        return this.jEt.set(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCreatePrivateChatRoom, t), e
+        return this.jEt.set(t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnCreatePrivateChatRoom, t), e
     }
     NewTeamChatRoom() {
         return this.WEt = new TeamChatRoom_1.TeamChatRoom(2), this.WEt
@@ -226,7 +272,8 @@ class ChatModel extends ModelBase_1.ModelBase {
         t.sort((t, e) => {
             var a = t.GetLastTimeStamp(),
                 o = e.GetLastTimeStamp();
-            return 0 === a ? -1 : 0 === o ? 1 : a !== o ? o - a : e.GetCreateTimeStamp() - t.GetCreateTimeStamp()
+            return 0 === a ? -1 : 0 === o ? 1 : a !== o ? o - a : e.GetCreateTimeStamp() - t
+                .GetCreateTimeStamp()
         });
         var e = this.GetTeamChatRoom();
         return e ? t.unshift(e) : (e = this.GetWorldChatRoom()) && t.unshift(e), t
@@ -240,7 +287,8 @@ class ChatModel extends ModelBase_1.ModelBase {
     }
     RemoveMutePlayer(t) {
         var e = this.XEt.indexOf(t);
-        e < 0 || (this.XEt.splice(e, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveMutePlayer, t))
+        e < 0 || (this.XEt.splice(e, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnRemoveMutePlayer, t))
     }
     ClearAllMutePlayer() {
         this.XEt.length = 0

@@ -14,7 +14,8 @@ class FbPlayerPos2 {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Offset() {
-        return this.Kdh || (this.Kdh = !0, this.$dh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.offset())), this.$dh
+        return this.Kdh || (this.Kdh = !0, this.$dh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .offset())), this.$dh
     }
 }
 exports.FbPlayerPos2 = FbPlayerPos2;

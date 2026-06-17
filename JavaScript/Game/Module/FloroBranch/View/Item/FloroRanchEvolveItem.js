@@ -22,7 +22,11 @@ class FloroRanchEvolveItem extends UiPanelBase_1.UiPanelBase {
         this.SAu = this.GetItem(2), this.SAu.SetUIActive(!1)
     }
     Refresh(e) {
-        e ? (this.GetRootItem().SetUIActive(!0), this.GetText(1).SetText(e.CurLevel.toString()), this.GetSprite(0).SetFillAmount(e.CurExp / e.ExpPerLevel), this.mco(e)) : this.GetRootItem().SetUIActive(!1)
+        e ? (this.GetRootItem()
+                .SetUIActive(!0), this.GetText(1)
+                .SetText(e.CurLevel.toString()), this.GetSprite(0)
+                .SetFillAmount(e.CurExp / e.ExpPerLevel), this.mco(e)) : this.GetRootItem()
+            .SetUIActive(!1)
     }
     mco(t) {
         if (this.cco.length < t.ExpPerLevel)
@@ -33,7 +37,8 @@ class FloroRanchEvolveItem extends UiPanelBase_1.UiPanelBase {
         var s = 360 / t.ExpPerLevel;
         for (let e = 0; e < this.cco.length; e++) {
             var r, h = this.cco[e];
-            e >= t.ExpPerLevel ? h.SetUIActive(!1) : (h.SetUIActive(!0), r = new UE.Rotator(0, LINE_ROTATOR_YAW_OFFSET - s * e, 0), h.SetUIRelativeRotation(r))
+            e >= t.ExpPerLevel ? h.SetUIActive(!1) : (h.SetUIActive(!0), r = new UE.Rotator(0,
+                LINE_ROTATOR_YAW_OFFSET - s * e, 0), h.SetUIRelativeRotation(r))
         }
     }
     Bqe() {

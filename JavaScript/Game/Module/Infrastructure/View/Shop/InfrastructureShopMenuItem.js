@@ -20,16 +20,19 @@ class InfrastructureShopMenuItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t) {
-        this.Level = t, this.GetText(1).ShowTextNew(InfrastructureDefine_1.infrShopTabMenuName[this.Level] ?? "")
+        this.Level = t, this.GetText(1)
+            .ShowTextNew(InfrastructureDefine_1.infrShopTabMenuName[this.Level] ?? "")
     }
     SetOnClickToggleItem(t) {
         this.G6m = t
     }
     SetDeselect() {
-        this.GetExtendToggle(0).SetToggleState(0)
+        this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     SetSelect() {
-        this.GetExtendToggle(0).SetToggleState(1)
+        this.GetExtendToggle(0)
+            .SetToggleState(1)
     }
 }
 exports.InfrastructureShopMenuItem = InfrastructureShopMenuItem;

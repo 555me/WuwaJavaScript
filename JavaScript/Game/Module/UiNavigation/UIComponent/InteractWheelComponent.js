@@ -11,9 +11,11 @@ class InteractWheelComponent extends HotKeyComponent_1.HotKeyComponent {
     }
     OnInputAxis(t, i) {
         var e = -i,
-            e = (this.j_i * e < 0 && (this.j_i = 0), this.j_i += e, (0 < e ? 1 : -1) * Math.floor(Math.abs(this.j_i / ZOOM_THRESHOLD))),
+            e = (this.j_i * e < 0 && (this.j_i = 0), this.j_i += e, (0 < e ? 1 : -1) * Math.floor(Math.abs(this
+                .j_i / ZOOM_THRESHOLD))),
             e = (this.j_i -= ZOOM_THRESHOLD * e, 0 !== i);
-        this.IsPress !== e && (this.IsPress = e, 0 < i ? UiNavigationNewController_1.UiNavigationNewController.FindTarget(6) : i < 0 && UiNavigationNewController_1.UiNavigationNewController.FindTarget(5))
+        this.IsPress !== e && (this.IsPress = e, 0 < i ? UiNavigationNewController_1.UiNavigationNewController
+            .FindTarget(6) : i < 0 && UiNavigationNewController_1.UiNavigationNewController.FindTarget(5))
     }
     OnRefreshMode() {
         this.CurComponent.SetNeedRefreshKeyName(!1), super.OnRefreshMode()
@@ -23,7 +25,9 @@ class InteractWheelComponent extends HotKeyComponent_1.HotKeyComponent {
         return this.X_i(t), this.V_i !== i
     }
     X_i(t) {
-        t && (this.F_i = t), this.F_i && (this.V_i < 0 || this.V_i >= this.F_i) && (this.Q_i ? (this.V_i = this.V_i % this.F_i, this.V_i < 0 && (this.V_i = this.F_i + this.V_i)) : this.V_i = Math.max(0, Math.min(this.V_i, this.F_i - 1)))
+        t && (this.F_i = t), this.F_i && (this.V_i < 0 || this.V_i >= this.F_i) && (this.Q_i ? (this.V_i = this
+            .V_i % this.F_i, this.V_i < 0 && (this.V_i = this.F_i + this.V_i)) : this.V_i = Math.max(0,
+            Math.min(this.V_i, this.F_i - 1)))
     }
 }
 exports.InteractWheelComponent = InteractWheelComponent;

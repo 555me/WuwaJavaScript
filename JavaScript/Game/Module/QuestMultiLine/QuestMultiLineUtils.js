@@ -54,7 +54,8 @@ class QuestMultiLineUtils {
     }
     static IsComponentFinish(e) {
         var t, i, e = e.BranchFinishQuestNode;
-        return e.length <= 0 || (i = e[0], e = e[1], !!(t = ModelManager_1.ModelManager.QuestNewModel) && !!(t = t.GetQuest(i)) && !!(i = t.Tree?.GetNode(e)) && i.IsSuccess)
+        return e.length <= 0 || (i = e[0], e = e[1], !!(t = ModelManager_1.ModelManager.QuestNewModel) && !!(t = t
+            .GetQuest(i)) && !!(i = t.Tree?.GetNode(e)) && i.IsSuccess)
     }
     static GetUnlockTimePointData(e) {
         var t = [];
@@ -73,7 +74,10 @@ class QuestMultiLineUtils {
         return t
     }
     static GetPointSpritePath(e) {
-        return e.IsUnLock ? QuestMultiLineUtils.IsBranchSelectTimePoint(e) ? "/Game/Aki/UI/UIResources/UiMissionMap/Atlas/SP_TimeBtnPointSubNor.SP_TimeBtnPointSubNor" : "/Game/Aki/UI/UIResources/UiMissionMap/Atlas/SP_TImeBtnPointNor.SP_TImeBtnPointNor" : "/Game/Aki/UI/UIResources/UiMissionMap/Atlas/SP_TImeBtnPointLock.SP_TImeBtnPointLock"
+        return e.IsUnLock ? QuestMultiLineUtils.IsBranchSelectTimePoint(e) ?
+            "/Game/Aki/UI/UIResources/UiMissionMap/Atlas/SP_TimeBtnPointSubNor.SP_TimeBtnPointSubNor" :
+            "/Game/Aki/UI/UIResources/UiMissionMap/Atlas/SP_TImeBtnPointNor.SP_TImeBtnPointNor" :
+            "/Game/Aki/UI/UIResources/UiMissionMap/Atlas/SP_TImeBtnPointLock.SP_TImeBtnPointLock"
     }
     static GetPointSpritePaths(e) {
         return e.IsUnLock ? QuestMultiLineUtils.IsBranchSelectTimePoint(e) ? {

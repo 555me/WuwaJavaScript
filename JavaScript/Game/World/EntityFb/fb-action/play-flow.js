@@ -11,10 +11,12 @@ class PlayFlow {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsPlayFlow(t, s) {
-        return (s || new PlayFlow).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PlayFlow)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPlayFlow(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PlayFlow).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PlayFlow)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     flowListName(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,8 @@ class PlayFlow {
         return t.endObject()
     }
     static createPlayFlow(t, s, i, a, l) {
-        return PlayFlow.startPlayFlow(t), PlayFlow.addFlowListName(t, s), PlayFlow.addFlowId(t, i), PlayFlow.addStateId(t, a), PlayFlow.addFlowGuid(t, l), PlayFlow.endPlayFlow(t)
+        return PlayFlow.startPlayFlow(t), PlayFlow.addFlowListName(t, s), PlayFlow.addFlowId(t, i), PlayFlow
+            .addStateId(t, a), PlayFlow.addFlowGuid(t, l), PlayFlow.endPlayFlow(t)
     }
 }
 exports.PlayFlow = PlayFlow;

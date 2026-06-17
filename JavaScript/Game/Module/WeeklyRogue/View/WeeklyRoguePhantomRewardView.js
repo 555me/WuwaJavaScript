@@ -21,16 +21,17 @@ const UE = require("ue"),
     HELP_ID = 463;
 class WeeklyRoguePhantomRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.NXs = void 0, this.fea = void 0, this.PhantomLoopScrollView = void 0, this.InfoData = void 0, this.gal = void 0, this.pal = void 0, this.fDf = -1, this.jWt = () => {
-            var e = new WeeklyRoguePhantomRewardItem_1.WeeklyRoguePhantomRewardItem;
-            return e.IsSelectOnCb = this.gDf, e.OnToggleStateChangeFunction = this.Yai, e
-        }, this.pqt = () => {
-            this.gal?.RefreshPowerState(), this.pal?.RefreshPowerState()
-        }, this.lil = () => {
-            HelpController_1.HelpController.OpenHelpById(HELP_ID)
-        }, this.gDf = e => this.fDf === e, this.Yai = (e, t, i, r) => {
-            this.fDf = r ? i : -1, this.RefreshState()
-        }
+        super(...arguments), this.NXs = void 0, this.fea = void 0, this.PhantomLoopScrollView = void 0, this
+            .InfoData = void 0, this.gal = void 0, this.pal = void 0, this.fDf = -1, this.jWt = () => {
+                var e = new WeeklyRoguePhantomRewardItem_1.WeeklyRoguePhantomRewardItem;
+                return e.IsSelectOnCb = this.gDf, e.OnToggleStateChangeFunction = this.Yai, e
+            }, this.pqt = () => {
+                this.gal?.RefreshPowerState(), this.pal?.RefreshPowerState()
+            }, this.lil = () => {
+                HelpController_1.HelpController.OpenHelpById(HELP_ID)
+            }, this.gDf = e => this.fDf === e, this.Yai = (e, t, i, r) => {
+                this.fDf = r ? i : -1, this.RefreshState()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,16 +53,22 @@ class WeeklyRoguePhantomRewardView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPowerChanged, this.pqt)
     }
     async OnBeforeStartAsync() {
-        this.gal = new PowerRewardButtonItem_1.PowerRewardButtonItem, this.pal = new PowerRewardButtonItem_1.PowerRewardButtonItem, await Promise.all([this.fal(), this.gal.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.pal.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())]), this.InfoData = this.OpenParam, this.gal.SetUiActive(0 !== this.InfoData.SinglePowerCost), 0 !== this.InfoData.SinglePowerCost && (e = {
-            PowerNum: this.InfoData.SinglePowerCost,
-            RewardTextId: "Magnification_normol",
-            RewardCallBack: () => {
-                this.val(1)
-            }
-        }, this.gal.Update(e));
+        this.gal = new PowerRewardButtonItem_1.PowerRewardButtonItem, this.pal = new PowerRewardButtonItem_1
+            .PowerRewardButtonItem, await Promise.all([this.fal(), this.gal.CreateThenShowByActorAsync(this
+                .GetItem(4)
+                .GetOwner()), this.pal.CreateThenShowByActorAsync(this.GetItem(5)
+                .GetOwner())]), this.InfoData = this.OpenParam, this.gal.SetUiActive(0 !== this.InfoData
+                .SinglePowerCost), 0 !== this.InfoData.SinglePowerCost && (e = {
+                PowerNum: this.InfoData.SinglePowerCost,
+                RewardTextId: "Magnification_normol",
+                RewardCallBack: () => {
+                    this.val(1)
+                }
+            }, this.gal.Update(e));
         const t = 2 * this.InfoData.SinglePowerCost;
         var e = 0 === this.InfoData.SinglePowerCost ? "Text_WeeklyRogue_FreeLoot" : "Magnification_double",
-            i = 0 !== this.InfoData.SinglePowerCost ? [] : [String(this.InfoData.FreeCount), String(this.InfoData.FreeMax)],
+            i = 0 !== this.InfoData.SinglePowerCost ? [] : [String(this.InfoData.FreeCount), String(this
+                .InfoData.FreeMax)],
             e = {
                 PowerNum: t,
                 RewardTextId: e,
@@ -74,22 +81,38 @@ class WeeklyRoguePhantomRewardView extends UiViewBase_1.UiViewBase {
         this.pal.Update(e)
     }
     OnStart() {
-        this.PhantomLoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.jWt), this.RefreshLayout(), this.RefreshState(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "WeeklyRouge_BonusWindow_Title")
+        this.PhantomLoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1),
+                this.GetItem(2)
+                .GetOwner(), this.jWt), this.RefreshLayout(), this.RefreshState(), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(0), "WeeklyRouge_BonusWindow_Title")
     }
     OnBeforeShow() {
-        this.fea?.GetOriginalItem()?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()), this.NXs?.GetOriginalItem()?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()), this.NXs.ShowWithoutText(ItemDefines_1.EItemId.Power), this.NXs?.SetButtonFunction(() => {
-            PowerController_1.PowerController.OpenPowerView()
-        }), this.RefreshState()
+        this.fea?.GetOriginalItem()
+            ?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()), this.NXs?.GetOriginalItem()
+            ?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()), this.NXs.ShowWithoutText(ItemDefines_1
+                .EItemId.Power), this.NXs?.SetButtonFunction(() => {
+                PowerController_1.PowerController.OpenPowerView()
+            }), this.RefreshState()
     }
     OnBeforeDestroy() {
         this.InfoData?.CloseCallBack?.()
     }
     val(e) {
         var t;
-        return -1 !== this.fDf && (t = e * this.InfoData.SinglePowerCost, ModelManager_1.ModelManager.PowerModel.IsPowerEnough(t) ? (this.InfoData.RewardCallBack(e, this.fDf), this.CloseMe(), !0) : (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("ReceiveLevelPlayPowerNotEnough"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e), ControllerHolder_1.ControllerHolder.PowerController.OpenPowerView(2, ModelManager_1.ModelManager.PowerModel.GetCurrentNeedPower(t)), !1))
+        return -1 !== this.fDf && (t = e * this.InfoData.SinglePowerCost, ModelManager_1.ModelManager.PowerModel
+            .IsPowerEnough(t) ? (this.InfoData.RewardCallBack(e, this.fDf), this.CloseMe(), !0) : (e =
+                ConfigManager_1.ConfigManager.TextConfig.GetTextById("ReceiveLevelPlayPowerNotEnough"),
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e), ControllerHolder_1
+                .ControllerHolder.PowerController.OpenPowerView(2, ModelManager_1.ModelManager.PowerModel
+                    .GetCurrentNeedPower(t)), !1))
     }
     async fal() {
-        this.fea = new PowerCurrencyItem_1.PowerCurrencyItem, this.NXs = new PowerCurrencyItem_1.PowerCurrencyItem, await Promise.all([this.fea.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem"), this.NXs.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem")]), this.fea.ShowWithoutText(ItemDefines_1.EItemId.OverPower), this.fea.RefreshAddButtonActive(), this.fea.SetActive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10066))
+        this.fea = new PowerCurrencyItem_1.PowerCurrencyItem, this.NXs = new PowerCurrencyItem_1
+            .PowerCurrencyItem, await Promise.all([this.fea.CreateThenShowByResourceIdAsync(
+                "UIItem_CommonCurrencyItem"), this.NXs.CreateThenShowByResourceIdAsync(
+                "UIItem_CommonCurrencyItem")]), this.fea.ShowWithoutText(ItemDefines_1.EItemId.OverPower), this
+            .fea.RefreshAddButtonActive(), this.fea.SetActive(ModelManager_1.ModelManager.FunctionModel.IsOpen(
+                10066))
     }
     RefreshLayout() {
         var e = this.InfoData.AvailableSilentArea,
@@ -102,7 +125,8 @@ class WeeklyRoguePhantomRewardView extends UiViewBase_1.UiViewBase {
             };
             t.push(i)
         }
-        t.sort((e, t) => e.IsActive === t.IsActive ? t.SortId - e.SortId : e.IsActive ? -1 : 1), this.PhantomLoopScrollView.RefreshByData(t)
+        t.sort((e, t) => e.IsActive === t.IsActive ? t.SortId - e.SortId : e.IsActive ? -1 : 1), this
+            .PhantomLoopScrollView.RefreshByData(t)
     }
     RefreshState() {
         this.RefreshStateTxt();

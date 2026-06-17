@@ -10,7 +10,8 @@ class OpenSystemVillageInfrDelivery extends OpenSystemBase_1.OpenSystemBase {
             e = e.VillageInfrDeliveryUiCamera ?? "",
             i = "Village" === r.Type ? 2 : 1,
             r = "Village" === r.Type ? r.Level : r.Id;
-        return void 0 !== await VillageInfrController_1.VillageInfrController.OpenVillageInfrWorldBuildViewAsync(i, r, e)
+        return void 0 !== await VillageInfrController_1.VillageInfrController
+            .OpenVillageInfrWorldBuildViewAsync(i, r, e)
     }
     GetViewName(e) {
         return "VillageInfrWorldBuildView"

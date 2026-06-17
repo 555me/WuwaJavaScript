@@ -40,23 +40,30 @@ class SelectablePropTypeOne extends SelectablePropComponentBase_1.SelectableProp
         this.OnClickBtnBtnCall = t
     }
     tbt() {
-        this.SetItemIcon(this.GetTexture(1), this.PropData.ItemId), this.SetItemQualityIcon(this.GetSprite(2), this.PropData.ItemId);
+        this.SetItemIcon(this.GetTexture(1), this.PropData.ItemId), this.SetItemQualityIcon(this.GetSprite(2),
+            this.PropData.ItemId);
         var t = this.GetSprite(0);
-        this.PropData.ChipPath ? (t.SetUIActive(!0), this.SetSpriteByPath(this.PropData.ChipPath, t, !1)) : t.SetUIActive(!1)
+        this.PropData.ChipPath ? (t.SetUIActive(!0), this.SetSpriteByPath(this.PropData.ChipPath, t, !1)) : t
+            .SetUIActive(!1)
     }
     SetRoleIconState() {
         var t, e = this.GetItem(3);
-        0 !== this.PropData.RoleId ? (e.SetUIActive(!0), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.PropData.RoleId), this.SetRoleIcon(t.RoleHeadIcon, this.GetTexture(4), this.PropData.RoleId)) : e.SetUIActive(!1)
+        0 !== this.PropData.RoleId ? (e.SetUIActive(!0), t = ConfigManager_1.ConfigManager.RoleConfig
+            .GetRoleConfig(this.PropData.RoleId), this.SetRoleIcon(t.RoleHeadIcon, this.GetTexture(4), this
+                .PropData.RoleId)) : e.SetUIActive(!1)
     }
     ibt() {
-        this.GetItem(7).SetUIActive(this.PropData.GetIsLock())
+        this.GetItem(7)
+            .SetUIActive(this.PropData.GetIsLock())
     }
     obt() {
         var t = this.GetItem(5);
-        this.PropData.ResonanceLevel ? (t.SetUIActive(!0), this.GetText(6).SetText(this.PropData.ResonanceLevel.toString())) : t.SetUIActive(!1)
+        this.PropData.ResonanceLevel ? (t.SetUIActive(!0), this.GetText(6)
+            .SetText(this.PropData.ResonanceLevel.toString())) : t.SetUIActive(!1)
     }
     kTt() {
-        this.GetText(8).SetText(this.PropData.LevelText)
+        this.GetText(8)
+            .SetText(this.PropData.LevelText)
     }
     Refresh(t, e, s) {
         this.PropData = t, this.tbt(), this.kTt(), this.SetRoleIconState(), this.obt(), this.ibt()

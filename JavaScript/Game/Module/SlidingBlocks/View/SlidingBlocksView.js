@@ -26,9 +26,11 @@ const UE = require("ue"),
     PrepareCountDownItem_1 = require("./PrepareCountDownItem");
 class SlidingBlocksView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.dZC = void 0, this._fl = void 0, this.mZC = void 0, this.lqe = void 0, this.gZC = void 0, this.hRp = void 0, this.fZC = void 0, this.eUl = !1, this.me0 = void 0, this.lRp = () => {
-            this._Rp()
-        }
+        super(...arguments), this.dZC = void 0, this._fl = void 0, this.mZC = void 0, this.lqe = void 0, this
+            .gZC = void 0, this.hRp = void 0, this.fZC = void 0, this.eUl = !1, this.me0 = void 0, this.lRp =
+        () => {
+                this._Rp()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -56,25 +58,36 @@ class SlidingBlocksView extends UiTickViewBase_1.UiTickViewBase {
             r = this.GetItem(8),
             o = this.GetText(9),
             a = this.GetItem(3),
-            h = (this.GetSprite(10)?.SetUIActive(!1), this.OpenParam ?? Info_1.Info.OperationType),
+            h = (this.GetSprite(10)
+                ?.SetUIActive(!1), this.OpenParam ?? Info_1.Info.OperationType),
             _ = (this.eUl = 1 === h, ModelManager_1.ModelManager.SlidingBlocksModel.GameData);
         switch (_.PlayMode) {
             case "Normal":
-                r.SetUIActive(!1), s.SetUIActive(!1), t.SetUIActive(!0), e.SetText(_.Time?.toString() ?? ""), await this.CZC(), await this.Efl(), await this.pZC(), await this.U3e();
+                r.SetUIActive(!1), s.SetUIActive(!1), t.SetUIActive(!0), e.SetText(_.Time?.toString() ?? ""),
+                    await this.CZC(), await this.Efl(), await this.pZC(), await this.U3e();
                 break;
             case "Endless":
-                t.SetUIActive(!1), s.SetUIActive(!0), n.SetText(_.Score.toString()), r.SetUIActive(!0), o.SetText(_.SpeedLevel.toString()), await this.CZC(), await this.Efl(), await this.pZC(), await this.U3e(), await this.uRp();
+                t.SetUIActive(!1), s.SetUIActive(!0), n.SetText(_.Score.toString()), r.SetUIActive(!0), o
+                    .SetText(_.SpeedLevel.toString()), await this.CZC(), await this.Efl(), await this.pZC(),
+                    await this.U3e(), await this.uRp();
                 break;
             case "MainLine":
-                t.SetUIActive(!1), s.SetUIActive(!1), r.SetUIActive(!1), a.SetUIActive(!1), i.SetUIActive(!1), this.GetItem(11)?.SetUIActive(!1), this.GetTexture(12)?.SetUIActive(!1), await this.pZC()
+                t.SetUIActive(!1), s.SetUIActive(!1), r.SetUIActive(!1), a.SetUIActive(!1), i.SetUIActive(!1),
+                    this.GetItem(11)
+                    ?.SetUIActive(!1), this.GetTexture(12)
+                    ?.SetUIActive(!1), await this.pZC()
         }
         await this.vZC()
     }
     async vZC() {
-        this.eUl ? (this.dZC = new MobileControlItem_1.MobileControlItem, await this.dZC.CreateByResourceIdAsync("UiItem_CubeLevelFight", this.GetItem(1))) : (this.dZC = new PcControlItem_1.PcControlItem, await this.dZC.CreateByResourceIdAsync("PC_UiItem_CubeLevelFight", this.GetItem(1)))
+        this.eUl ? (this.dZC = new MobileControlItem_1.MobileControlItem, await this.dZC
+            .CreateByResourceIdAsync("UiItem_CubeLevelFight", this.GetItem(1))) : (this.dZC =
+            new PcControlItem_1.PcControlItem, await this.dZC.CreateByResourceIdAsync(
+                "PC_UiItem_CubeLevelFight", this.GetItem(1)))
     }
     async Efl() {
-        this._fl = new PrepareCountDownItem_1.PrepareCountDownItem(Vector_1.Vector.Create().ToUeVector()), await this._fl.CreateByResourceIdAsync("UiItem_CubeCountdown", this.GetItem(1))
+        this._fl = new PrepareCountDownItem_1.PrepareCountDownItem(Vector_1.Vector.Create()
+            .ToUeVector()), await this._fl.CreateByResourceIdAsync("UiItem_CubeCountdown", this.GetItem(1))
     }
     async pZC() {
         var i = this.GetItem(2),
@@ -86,26 +99,36 @@ class SlidingBlocksView extends UiTickViewBase_1.UiTickViewBase {
             let t = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo();
             t || (this.me0 = new CustomPromise_1.CustomPromise, n = TimerSystem_1.TimerSystem.Forever(() => {
                 var i;
-                (t = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo()) && (i = t?.Tree?.GetBlackBoard()?.CreateShowData(!0)) && !MissionViewStepTextUtil_1.MissionViewStepTextUtil.CheckShowConfigEmpty(i) && this.me0?.SetResult()
+                (t = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo()) && (i = t
+                    ?.Tree?.GetBlackBoard()
+                    ?.CreateShowData(!0)) && !MissionViewStepTextUtil_1.MissionViewStepTextUtil
+                    .CheckShowConfigEmpty(i) && this.me0?.SetResult()
             }, 1e3), await this.me0.Promise, TimerSystem_1.TimerSystem.Remove(n));
-            var n = t?.Tree?.GetBlackBoard()?.CreateShowData(!0);
+            var n = t?.Tree?.GetBlackBoard()
+                ?.CreateShowData(!0);
             n && s.StartShow(0, n, !1), this.fZC.push(s)
         } else this.gZC = new MissionItem_1.MissionItem, await this.gZC.CreateByResourceIdAsync(e, i)
     }
     async CZC() {
-        this.mZC = new NextTetrominoItem_1.NextTetrominoItem, await this.mZC.CreateByActorAsync(this.GetItem(3).GetOwner())
+        this.mZC = new NextTetrominoItem_1.NextTetrominoItem, await this.mZC.CreateByActorAsync(this.GetItem(3)
+            .GetOwner())
     }
     async U3e() {
-        this.lqe = new CaptionItem_1.CaptionItem, await this.lqe.CreateByActorAsync(this.GetItem(0).GetOwner())
+        this.lqe = new CaptionItem_1.CaptionItem, await this.lqe.CreateByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
     async uRp() {
-        this.hRp = new EndlessSpeedUpTips_1.EndlessSpeedUpTips, await this.hRp.CreateByResourceIdAsync("UiItem_CubeCountdownTips", this.GetItem(1))
+        this.hRp = new EndlessSpeedUpTips_1.EndlessSpeedUpTips, await this.hRp.CreateByResourceIdAsync(
+            "UiItem_CubeCountdownTips", this.GetItem(1))
     }
     OnStart() {
         this.Fk1(), this.Ghh(!1)
     }
     OnAfterShow() {
-        if (this.dZC?.Show(), this.mZC?.Show(), this.gZC?.Show(), this.lqe?.Show(), "MainLine" !== ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(3), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveBattleView)), this.fZC)
+        if (this.dZC?.Show(), this.mZC?.Show(), this.gZC?.Show(), this.lqe?.Show(), "MainLine" !==
+            ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode && (ModelManager_1.ModelManager
+                .BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(3), EventSystem_1.EventSystem
+                .Emit(EventDefine_1.EEventName.ActiveBattleView)), this.fZC)
             for (const i of this.fZC) i.OnPanelShow()
     }
     OnAddEventListener() {
@@ -115,28 +138,38 @@ class SlidingBlocksView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SlidingBlockCheckLineClear, this.lRp)
     }
     OnAfterHide() {
-        if ("MainLine" !== ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(3), this.fZC)
+        if ("MainLine" !== ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode && ModelManager_1
+            .ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(3), this.fZC)
             for (const i of this.fZC) i.OnPanelHide()
     }
     OnBeforeDestroy() {
-        if (this.Ghh(!0), this.Vk1(), this.dZC?.Destroy(), this._fl?.Destroy(), this.mZC?.Destroy(), this.gZC?.Destroy(), this.lqe?.Destroy(), this.fZC)
+        if (this.Ghh(!0), this.Vk1(), this.dZC?.Destroy(), this._fl?.Destroy(), this.mZC?.Destroy(), this.gZC
+            ?.Destroy(), this.lqe?.Destroy(), this.fZC)
             for (const i of this.fZC) i.Destroy()
     }
     OnTick(i) {
-        if (this.yZC(), this.dZC?.OnTick(i), this._fl?.OnTick(i), this.mZC?.OnTick(i), this.gZC?.OnTick(i), this.fZC)
+        if (this.yZC(), this.dZC?.OnTick(i), this._fl?.OnTick(i), this.mZC?.OnTick(i), this.gZC?.OnTick(i), this
+            .fZC)
             for (const e of this.fZC) e.OnRefresh(i, 0);
         var t = ModelManager_1.ModelManager.SlidingBlocksModel.GameData;
-        this.GetText(9).SetText(t.SpeedLevel.toString()), this.GetText(7).SetText(t.Score.toString())
+        this.GetText(9)
+            .SetText(t.SpeedLevel.toString()), this.GetText(7)
+            .SetText(t.Score.toString())
     }
     yZC() {
         var i, t, e = this.GetText(5);
-        e.IsUIActiveInHierarchy() && (t = ModelManager_1.ModelManager.SlidingBlocksModel.GameData.Time, i = Math.floor(t % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute), t = Math.floor(t % TimeUtil_1.TimeUtil.Minute), e.SetText((i < 10 ? "0" : "") + i + ":" + ((t < 10 ? "0" : "") + t)))
+        e.IsUIActiveInHierarchy() && (t = ModelManager_1.ModelManager.SlidingBlocksModel.GameData.Time, i = Math
+            .floor(t % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute), t = Math.floor(t % TimeUtil_1
+                .TimeUtil.Minute), e.SetText((i < 10 ? "0" : "") + i + ":" + ((t < 10 ? "0" : "") + t)))
     }
     CheckCondition() {
         return !0
     }
     GetDistributeTags() {
-        return [InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInput.MoveInputTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag]
+        return [InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag,
+            InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInput.MoveInputTag,
+            InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag
+        ]
     }
     Fk1() {
         UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData(this.Info.Name, this)
@@ -146,10 +179,14 @@ class SlidingBlocksView extends UiTickViewBase_1.UiTickViewBase {
     }
     Ghh(t) {
         var e = InputEnums_1.EInputAction.MaxCount;
-        for (let i = 0; i < e; i++) i !== InputEnums_1.EInputAction.跳跃 && i !== InputEnums_1.EInputAction.攀爬 && i !== InputEnums_1.EInputAction.闪避 && ModelManager_1.ModelManager.BattleInputModel.SetInputEnable(i, t, 1)
+        for (let i = 0; i < e; i++) i !== InputEnums_1.EInputAction.跳跃 && i !== InputEnums_1.EInputAction.攀爬 &&
+            i !== InputEnums_1.EInputAction.闪避 && ModelManager_1.ModelManager.BattleInputModel.SetInputEnable(i,
+                t, 1)
     }
     async _Rp() {
-        this.GetSprite(10)?.SetUIActive(!0), await this.hRp?.ShowAsync(), await this.hRp?.HideAsync(), this.GetSprite(10)?.SetUIActive(!1)
+        this.GetSprite(10)
+            ?.SetUIActive(!0), await this.hRp?.ShowAsync(), await this.hRp?.HideAsync(), this.GetSprite(10)
+            ?.SetUIActive(!1)
     }
 }
 exports.SlidingBlocksView = SlidingBlocksView;

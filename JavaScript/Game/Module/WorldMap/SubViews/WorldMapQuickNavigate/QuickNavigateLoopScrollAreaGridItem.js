@@ -14,7 +14,8 @@ const UE = require("ue"),
 class QuickNavigateLoopScrollAreaGridItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.kqe = () => {
-            this.Ilh(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSecondNavigateSelect, this.GridIndex)
+            this.Ilh(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .WorldMapSecondNavigateSelect, this.GridIndex)
         }
     }
     OnRegisterComponent() {
@@ -31,19 +32,31 @@ class QuickNavigateLoopScrollAreaGridItem extends GridProxyAbstract_1.GridProxyA
         ]
     }
     OnStart() {
-        this.GetExtendToggle(3).bLockStateOnSelect = !1, this.GetSprite(5).SetUIActive(!1), this.GetSprite(6).SetUIActive(!1)
+        this.GetExtendToggle(3)
+            .bLockStateOnSelect = !1, this.GetSprite(5)
+            .SetUIActive(!1), this.GetSprite(6)
+            .SetUIActive(!1)
     }
     Refresh(e, t, i) {
-        var r = (this.Pe = e).AreaNavigateInfo.AreaId,
+        var r = (this.Pe = e)
+            .AreaNavigateInfo.AreaId,
             a = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(r),
-            a = (this.UYa(a.Title), 1 !== e.RefreshType && 2 !== e.RefreshType && 4 !== e.RefreshType || this.Ilh(), MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId());
-        a === r ? (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconCommonPlayer"), this.GetSprite(0).SetUIActive(!0), this.SetSpriteByPath(e, this.GetSprite(0), !1)) : (a = ModelManager_1.ModelManager.ExploreProgressModel.TrackTaskAreaId, this.GetSprite(0).SetUIActive(a === r), a === r && (e = ModelManager_1.ModelManager.ExploreProgressModel.TrackTaskIconPath, this.SetSpriteByPath(e, this.GetSprite(0), !1)));
+            a = (this.UYa(a.Title), 1 !== e.RefreshType && 2 !== e.RefreshType && 4 !== e.RefreshType || this
+                .Ilh(), MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId());
+        a === r ? (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconCommonPlayer"),
+            this.GetSprite(0)
+            .SetUIActive(!0), this.SetSpriteByPath(e, this.GetSprite(0), !1)) : (a = ModelManager_1
+            .ModelManager.ExploreProgressModel.TrackTaskAreaId, this.GetSprite(0)
+            .SetUIActive(a === r), a === r && (e = ModelManager_1.ModelManager.ExploreProgressModel
+                .TrackTaskIconPath, this.SetSpriteByPath(e, this.GetSprite(0), !1)));
         const s = ModelManager_1.ModelManager.ExploreProgressModel.GetOnlinePlayerIndexListByAreaId(r);
         [5, 6].forEach(e => {
             var t = s.pop(),
                 e = this.GetSprite(e),
                 i = void 0 !== t;
-            e.SetUIActive(i), i && (i = WorldMapDefine_1.onlinePlayerIconPathList2[t - 1], t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), this.SetSpriteByPath(t, e, !1))
+            e.SetUIActive(i), i && (i = WorldMapDefine_1.onlinePlayerIconPathList2[t - 1], t =
+                ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), this
+                .SetSpriteByPath(t, e, !1))
         })
     }
     UYa(e) {

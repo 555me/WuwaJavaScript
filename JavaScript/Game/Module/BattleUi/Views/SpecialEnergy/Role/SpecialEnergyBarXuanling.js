@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.SpecialEnergyBarXuanling = void 0;
 const UE = require("ue"),
-    CharacterAttributeTypes_1 = require("../../../../../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes"),
+    CharacterAttributeTypes_1 = require(
+        "../../../../../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes"),
     SpecialEnergyBarBase_1 = require("../SpecialEnergyBarBase"),
     SpecialEnergyBarXuanlingSlot_1 = require("./SpecialEnergyBarXuanlingSlot"),
     SOFT_SWORD_TAG_ID = 43033631,
@@ -38,13 +39,19 @@ class SpecialEnergyBarXuanling extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         t.push(this.YiC()), await Promise.all(t)
     }
     async YiC() {
-        this.Rdt = new SpecialEnergyBarXuanlingSlot_1.SpecialEnergyBarXuanlingSlot, this.Rdt.ForceHideBottomLine = !1, this.Rdt.InitData(this.RoleData, this.Config, !0), await this.Rdt.InitByActorAsync(this.GetItem(0).GetOwner())
+        this.Rdt = new SpecialEnergyBarXuanlingSlot_1.SpecialEnergyBarXuanlingSlot, this.Rdt
+            .ForceHideBottomLine = !1, this.Rdt.InitData(this.RoleData, this.Config, !0), await this.Rdt
+            .InitByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     AddEvents() {
-        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(SOFT_SWORD_TAG_ID, this.Bav), this.ListenForAttributeChanged(SP_ENERGY_ATTR_ID, this.Gav)
+        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(SOFT_SWORD_TAG_ID, this.Bav), this
+            .ListenForAttributeChanged(SP_ENERGY_ATTR_ID, this.Gav)
     }
     OnStart() {
-        this.InitTweenAnim(2), this.InitTweenAnim(3), this.InitTweenAnim(4), this.InitTweenAnim(5), this.InitTweenAnim(6), this.InitTweenAnim(7), this.InitTweenAnim(8), this.InitTweenAnim(9), this.InitTweenAnim(10), this.InitTweenAnim(11), this._Oe(!0), this.Fav(!0), this.jQd(!0)
+        this.InitTweenAnim(2), this.InitTweenAnim(3), this.InitTweenAnim(4), this.InitTweenAnim(5), this
+            .InitTweenAnim(6), this.InitTweenAnim(7), this.InitTweenAnim(8), this.InitTweenAnim(9), this
+            .InitTweenAnim(10), this.InitTweenAnim(11), this._Oe(!0), this.Fav(!0), this.jQd(!0)
     }
     _Oe(t = !1) {
         var i = this.TagComponent?.HasTag(SOFT_SWORD_TAG_ID) ?? !1;
@@ -56,10 +63,12 @@ class SpecialEnergyBarXuanling extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     Oav(t) {
         var i;
-        return t <= 0 ? 0 : 0 < (i = this.AttributeComponent?.GetCurrentValue(SP_ENERGY_MAX_ATTR_ID) ?? 0) && i <= t ? 2 : 1
+        return t <= 0 ? 0 : 0 < (i = this.AttributeComponent?.GetCurrentValue(SP_ENERGY_MAX_ATTR_ID) ?? 0) &&
+            i <= t ? 2 : 1
     }
     kav(t, i = !1) {
-        this.Dav === t && !i || (1 === (this.Dav = t) ? (this.StopTweenAnim(8), this.PlayTweenAnim(4)) : (this.StopTweenAnim(4), this.PlayTweenAnim(8)), this.qav(this.xav, !0))
+        this.Dav === t && !i || (1 === (this.Dav = t) ? (this.StopTweenAnim(8), this.PlayTweenAnim(4)) : (this
+            .StopTweenAnim(4), this.PlayTweenAnim(8)), this.qav(this.xav, !0))
     }
     qav(t, i = !1) {
         if (this.xav !== t || i)
@@ -88,7 +97,8 @@ class SpecialEnergyBarXuanling extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     jQd(t = !1) {
         var i = this.PercentMachine.GetCurPercent() <= 0;
-        this.CN === i && !t || ((this.CN = i) ? (this.StopTweenAnim(3), this.PlayTweenAnim(2)) : (this.StopTweenAnim(2), this.PlayTweenAnim(3)))
+        this.CN === i && !t || ((this.CN = i) ? (this.StopTweenAnim(3), this.PlayTweenAnim(2)) : (this
+            .StopTweenAnim(2), this.PlayTweenAnim(3)))
     }
     Tick(t) {
         super.Tick(t), this.Rdt?.Tick(t)

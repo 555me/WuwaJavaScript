@@ -12,10 +12,17 @@ class FeiXueDayLeftPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetPanelItemActive(e) {
-        this.GetSprite(1).SetUIActive(!0), e ? (this.GetSprite(0)?.SetUIActive(!0), this.GetSprite(1).SetColor(UE.Color.FromHex("#F8EB57FF"))) : (this.GetSprite(0)?.SetUIActive(!1), this.GetSprite(1).SetColor(UE.Color.FromHex("#FFFFFFFF")))
+        this.GetSprite(1)
+            .SetUIActive(!0), e ? (this.GetSprite(0)
+                ?.SetUIActive(!0), this.GetSprite(1)
+                .SetColor(UE.Color.FromHex("#F8EB57FF"))) : (this.GetSprite(0)
+                ?.SetUIActive(!1), this.GetSprite(1)
+                .SetColor(UE.Color.FromHex("#FFFFFFFF")))
     }
     SetAllFinishState() {
-        this.GetSprite(0)?.SetUIActive(!1), this.GetSprite(1)?.SetUIActive(!1)
+        this.GetSprite(0)
+            ?.SetUIActive(!1), this.GetSprite(1)
+            ?.SetUIActive(!1)
     }
 }
 exports.FeiXueDayLeftPanel = FeiXueDayLeftPanel;

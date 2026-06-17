@@ -22,7 +22,8 @@ class RecallRequestRewardState {
         this.EndCallBack = t
     }
     Transition(t) {
-        ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward || ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RegressDisposableRewardRequest()
+        ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward || ActivityControllerHolder_1
+            .ActivityControllerHolder.ActivityRegressController.RegressDisposableRewardRequest()
     }
     GetNextStatus() {
         return 2

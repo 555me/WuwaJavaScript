@@ -22,12 +22,20 @@ class ActivityRoleDescribeComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.PlayLevelSequenceByName("Start"), this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2)), this.GetTexture(3)?.SetUIActive(!0), this.GetSprite(5)?.SetUIActive(!1), this.GetItem(1).SetUIActive(!1)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe
+            .PlayLevelSequenceByName("Start"), this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this
+                .GetHorizontalLayout(2)), this.GetTexture(3)
+            ?.SetUIActive(!0), this.GetSprite(5)
+            ?.SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1)
     }
     Update(e) {
         this.dFe = e;
         var i, t, s, e = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(this.dFe);
-        e && (this.GetText(0).ShowTextNew(e.Name), i = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(e.ElementId), t = this.GetTexture(3), s = this.GetSprite(4), this.SetTextureByPath(i.Icon, t), this.SetSpriteByPath(i.GachaElementBgSpritePath, s, !1), this.n4e(e.QualityId))
+        e && (this.GetText(0)
+            .ShowTextNew(e.Name), i = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(e
+                .ElementId), t = this.GetTexture(3), s = this.GetSprite(4), this.SetTextureByPath(i.Icon,
+            t), this.SetSpriteByPath(i.GachaElementBgSpritePath, s, !1), this.n4e(e.QualityId))
     }
     n4e(e) {
         this.$be.RebuildLayout(e)

@@ -7,7 +7,8 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ChessManagerCreator_1 = require("./ChessBase/ChessManagerCreator");
 class ChessModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ldc = void 0, this.pcc = 0, this.vcc = new Map, this.ycc = new Map, this.tOc = void 0, this.CacheRankingItemIdList = void 0
+        super(...arguments), this.ldc = void 0, this.pcc = 0, this.vcc = new Map, this.ycc = new Map, this.tOc =
+            void 0, this.CacheRankingItemIdList = void 0
     }
     OnLeaveLevel() {
         return this.ClearAll(), !0
@@ -48,11 +49,15 @@ class ChessModel extends ModelBase_1.ModelBase {
     }
     AddChessboardPoint(s, e, t, o, r) {
         var i;
-        this.ldc ? ((i = this.ldc.CreateChessboardPoint()).Init(s, e, t, o, r), this.vcc.set(s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "请先设置正确的棋局模式")
+        this.ldc ? ((i = this.ldc.CreateChessboardPoint())
+            .Init(s, e, t, o, r), this.vcc.set(s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess",
+            48, "请先设置正确的棋局模式")
     }
     AddChessItem(s, e, t) {
         var o;
-        this.ldc ? (e = this.ldc.GetChessAgent(this.pcc, e)) ? ((o = this.ldc.CreateChessItem()).Init(s, e, t), this.ycc.set(s, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "创建棋子代理失败") : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "请设置正确的棋局模式")
+        this.ldc ? (e = this.ldc.GetChessAgent(this.pcc, e)) ? ((o = this.ldc.CreateChessItem())
+            .Init(s, e, t), this.ycc.set(s, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48,
+            "创建棋子代理失败") : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "请设置正确的棋局模式")
     }
     UpdateTerminalPoint(s) {
         this.tOc = this.vcc.get(s)

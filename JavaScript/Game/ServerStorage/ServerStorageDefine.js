@@ -21,7 +21,8 @@ exports.SERVER_STORAGE_SAVE_DELAY = 3e3, exports.serverStorageEntryRegistry = {
     [Protocol_1.Aki.Protocol.Wjg.Proto_FlySkinRedDot]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_CalabashSkinRedDot]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_MailBindNextShowRedDotTime]: ServerStorageLong_1.ServerStorageLong,
-    [Protocol_1.Aki.Protocol.Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime]: ServerStorageLong_1.ServerStorageLong,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime]: ServerStorageLong_1
+        .ServerStorageLong,
     [Protocol_1.Aki.Protocol.Wjg.Proto_SuitWeaponFirstWearRecord]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_RoleSkinRedDot]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenVisionGroup]: ServerStorageBoolean_1.ServerStorageBoolean,
@@ -37,7 +38,8 @@ exports.SERVER_STORAGE_SAVE_DELAY = 3e3, exports.serverStorageEntryRegistry = {
     [Protocol_1.Aki.Protocol.Wjg.Proto_VisionRecoveryBatchAimTip]: ServerStorageBoolean_1.ServerStorageBoolean,
     [Protocol_1.Aki.Protocol.Wjg.Proto_MotorDiyNewUnlockId]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_MotorDevelopNewUnlockTree]: ServerStorageSet_1.ServerStorageSet,
-    [Protocol_1.Aki.Protocol.Wjg.Proto_PhantomBattleConfigApplyPlanWhenSaved]: ServerStorageBoolean_1.ServerStorageBoolean,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_PhantomBattleConfigApplyPlanWhenSaved]: ServerStorageBoolean_1
+        .ServerStorageBoolean,
     [Protocol_1.Aki.Protocol.Wjg.Proto_FeiXuePreheatSubViewRedDot]: ServerStorageMap_1.ServerStorageMap,
     [Protocol_1.Aki.Protocol.Wjg.Proto_DropCatchRoleClickDetail]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_FlagChallengeNewlyUnlockedLevelIds]: ServerStorageSet_1.ServerStorageSet,

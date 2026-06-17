@@ -18,10 +18,15 @@ class RoguelikeAchieveBtnMainRoleItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var t, i, e = e?.RoleIds.at(0) ?? 0;
-        !(e <= 0) && (t = (i = (e = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(e))?.GetRoleConfig())?.RoleHeadIconCircle, e) && i && t ? (i = e.GetRoleSkinId(), this.SetRoleSkinIcon(t, this.GetTexture(2), i), this.U$l(!1)) : this.U$l(!0)
+        !(e <= 0) && (t = (i = (e = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(e))
+                ?.GetRoleConfig())
+            ?.RoleHeadIconCircle, e) && i && t ? (i = e.GetRoleSkinId(), this.SetRoleSkinIcon(t, this
+            .GetTexture(2), i), this.U$l(!1)) : this.U$l(!0)
     }
     U$l(e) {
-        this.GetItem(1).SetUIActive(e), this.GetTexture(2).SetUIActive(!e)
+        this.GetItem(1)
+            .SetUIActive(e), this.GetTexture(2)
+            .SetUIActive(!e)
     }
 }
 exports.RoguelikeAchieveBtnMainRoleItem = RoguelikeAchieveBtnMainRoleItem;

@@ -22,16 +22,21 @@ class ActivityRegressTabSwitchItemPanel extends CommonTabItemBase_1.CommonTabIte
         ]
     }
     Refresh(e, t, i) {
-        this.CurrentData = e, this.OnRefresh(e, t, i), this.GetTabToggle().RootUIComp.SetUIActive(!1), this.GetTabToggle().RootUIComp.SetUIActive(!0)
+        this.CurrentData = e, this.OnRefresh(e, t, i), this.GetTabToggle()
+            .RootUIComp.SetUIActive(!1), this.GetTabToggle()
+            .RootUIComp.SetUIActive(!0)
     }
     OnStart() {
-        super.OnStart(), this.GetExtendToggle(1).SetToggleState(0)
+        super.OnStart(), this.GetExtendToggle(1)
+            .SetToggleState(0)
     }
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
     OnSetToggleState(e, t) {
-        this.GetExtendToggle(1).SetToggleStateForce(e, t)
+        this.GetExtendToggle(1)
+            .SetToggleStateForce(e, t)
     }
     OnRefresh(e, t, i) {
         e.Data && this.UpdateTabIcon(e.Data.GetIcon())

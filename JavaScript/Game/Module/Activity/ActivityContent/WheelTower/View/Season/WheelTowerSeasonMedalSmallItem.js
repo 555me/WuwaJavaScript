@@ -17,7 +17,11 @@ class WheelTowerSeasonMedalSmallItem extends GridProxyAbstract_1.GridProxyAbstra
     }
     Refresh(e, r, a) {
         var e = ModelManager_1.ModelManager.WheelTowerModel?.GetMedalGroupData(e.GroupId);
-        e && (this.GetTexture(2)?.SetUIActive(e.IsMaxLevel), this.GetTexture(3)?.SetUIActive(!e.IsMaxLevel), 0 !== e.CurrentMedalId) && (e = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetMedalConfigById(e.CurrentMedalId)) && (this.SetTextureByPath(e.Background, this.GetTexture(0)), this.SetTextureByPath(e.Icon, this.GetTexture(1)))
+        e && (this.GetTexture(2)
+            ?.SetUIActive(e.IsMaxLevel), this.GetTexture(3)
+            ?.SetUIActive(!e.IsMaxLevel), 0 !== e.CurrentMedalId) && (e = ConfigManager_1.ConfigManager
+            .WheelTowerConfig?.GetMedalConfigById(e.CurrentMedalId)) && (this.SetTextureByPath(e.Background,
+            this.GetTexture(0)), this.SetTextureByPath(e.Icon, this.GetTexture(1)))
     }
 }
 exports.WheelTowerSeasonMedalSmallItem = WheelTowerSeasonMedalSmallItem;

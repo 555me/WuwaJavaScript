@@ -33,16 +33,31 @@ class FishingHandBookItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, i, t) {
         this.ETt = e;
         var n, r, e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(this.ETt);
-        e && (r = (n = !ModelManager_1.ModelManager.FishingModel.FishingItemHandBookDataMap.get(this.ETt)) ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("FishingLockItemName") : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Fishing_ArchiveTitle", e.IllustratedNum + "", r), this.SetTextureByPath(e.Icon, this.GetTexture(4)), this.$A_(!n), this.GetExtendToggle(0).SetToggleState(i ? 1 : 0), r = e.Quality, i = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(r)?.BackgroundSprite, this.SetSpriteByPath(i, this.GetSprite(5), !1), e = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.FishingHandBookItemRecord, this.ETt), n ? this.GetItem(3).SetUIActive(!1) : this.GetItem(3).SetUIActive(!e))
+        e && (r = (n = !ModelManager_1.ModelManager.FishingModel.FishingItemHandBookDataMap.get(this.ETt)) ?
+            MultiTextLang_1.configMultiTextLang.GetLocalTextNew("FishingLockItemName") : MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew(e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                2), "Fishing_ArchiveTitle", e.IllustratedNum + "", r), this.SetTextureByPath(e.Icon, this
+                .GetTexture(4)), this.$A_(!n), this.GetExtendToggle(0)
+            .SetToggleState(i ? 1 : 0), r = e.Quality, i = ConfigManager_1.ConfigManager.ItemConfig
+            .GetQualityConfig(r)
+            ?.BackgroundSprite, this.SetSpriteByPath(i, this.GetSprite(5), !1), e = ModelManager_1
+            .ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .FishingHandBookItemRecord, this.ETt), n ? this.GetItem(3)
+            .SetUIActive(!1) : this.GetItem(3)
+            .SetUIActive(!e))
     }
     Clear() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "FishingHandBookItem")
     }
     OnSelected(e) {
-        this.GetItem(3).SetUIActive(!1), e && this.GetExtendToggle(0).SetToggleState(1, !0)
+        this.GetItem(3)
+            .SetUIActive(!1), e && this.GetExtendToggle(0)
+            .SetToggleState(1, !0)
     }
     $A_(e) {
-        e ? this.GetTexture(4).SetCustomMaterialScalarParameter(FishingDefine_1.materialProgressName, 1) : this.GetTexture(4).SetCustomMaterialScalarParameter(FishingDefine_1.materialProgressName, 0)
+        e ? this.GetTexture(4)
+            .SetCustomMaterialScalarParameter(FishingDefine_1.materialProgressName, 1) : this.GetTexture(4)
+            .SetCustomMaterialScalarParameter(FishingDefine_1.materialProgressName, 0)
     }
 }
 exports.FishingHandBookItem = FishingHandBookItem;

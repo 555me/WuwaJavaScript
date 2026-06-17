@@ -12,10 +12,12 @@ class HideGroup {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsHideGroup(i, t) {
-        return (t || new HideGroup).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new HideGroup)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsHideGroup(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new HideGroup).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new HideGroup)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     groupKey(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,8 @@ class HideGroup {
         return i.endObject()
     }
     static createHideGroup(i, t, e, r, s) {
-        return HideGroup.startHideGroup(i), HideGroup.addGroupKey(i, t), HideGroup.addHideConfigType(i, e), HideGroup.addHideConfig(i, r), HideGroup.addIsHidePasserByNpc(i, s), HideGroup.endHideGroup(i)
+        return HideGroup.startHideGroup(i), HideGroup.addGroupKey(i, t), HideGroup.addHideConfigType(i, e),
+            HideGroup.addHideConfig(i, r), HideGroup.addIsHidePasserByNpc(i, s), HideGroup.endHideGroup(i)
     }
 }
 exports.HideGroup = HideGroup;

@@ -14,10 +14,12 @@ class EntityGroupComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityGroupComponent(t, i) {
-        return (i || new EntityGroupComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityGroupComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityGroupComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityGroupComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityGroupComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -33,11 +35,14 @@ class EntityGroupComponent {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     stateTriggers(t, i) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (i || new entity_state_trigger_js_1.EntityStateTrigger).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new entity_state_trigger_js_1.EntityStateTrigger)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     stateTriggersLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -45,11 +50,13 @@ class EntityGroupComponent {
     }
     finishState(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new finish_state_trigger_js_1.FinishStateTrigger).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new finish_state_trigger_js_1.FinishStateTrigger)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     failureState(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new failure_state_trigger_js_1.FailureStateTrigger).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new failure_state_trigger_js_1.FailureStateTrigger)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startEntityGroupComponent(t) {
         t.startObject(5)

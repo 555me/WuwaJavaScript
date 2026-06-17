@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configKingShipBuffById.Init"),
     CONFIG_STAT_PREFIX = "configKingShipBuffById.GetConfig(";
 exports.configKingShipBuffById = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (i, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,18 @@ exports.configKingShipBuffById = {
             if (n) {
                 var t = KEY_PREFIX + `#${i})`;
                 const e = ConfigCommon_1.ConfigCommon.GetConfig(t);
-                if (e) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+                if (e) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), e
             }
-            if (f = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", i])) {
+            if (f = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", i])) {
                 t = void 0;
                 if ([f, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", i]), f) {
-                    const e = KingShipBuff_1.KingShipBuff.getRootAsKingShipBuff(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
-                    return n && (f = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(f, e)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+                    const e = KingShipBuff_1.KingShipBuff.getRootAsKingShipBuff(new byte_buffer_1.ByteBuffer(
+                        new Uint8Array(t.buffer)));
+                    return n && (f = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(f, e)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

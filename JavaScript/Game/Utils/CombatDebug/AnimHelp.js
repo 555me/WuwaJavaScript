@@ -5,9 +5,11 @@ Object.defineProperty(exports, "__esModule", {
 const CombatDebugScript_1 = require("./CombatDebugScript");
 class AnimHelp extends CombatDebugScript_1.CombatScriptSet {
     constructor() {
-        super(), this.ResetAnimInstanceCmd = new CombatDebugScript_1.CombatScriptUnit("AnimHelp.ResetAnimInstanceCmd", `
+        super(), this.ResetAnimInstanceCmd = new CombatDebugScript_1.CombatScriptUnit(
+                "AnimHelp.ResetAnimInstanceCmd", `
 const entityId = 15;
-EventSystem.EmitWithTarget(EntitySystem.Get(entityId), EEventName.CharChangeMeshAnim);`, "重置动画蓝图", ""), this.GetAnimInstanceCmd = new CombatDebugScript_1.CombatScriptUnit("AnimHelp.GetAnimInstanceCmd", `
+EventSystem.EmitWithTarget(EntitySystem.Get(entityId), EEventName.CharChangeMeshAnim);`, "重置动画蓝图", ""), this
+            .GetAnimInstanceCmd = new CombatDebugScript_1.CombatScriptUnit("AnimHelp.GetAnimInstanceCmd", `
 const entityId = 15;
 const animInstance = EntitySystem.Get(entityId).GetComponentByEnum(EComponent.CharacterAnimationComponent).MainAnimInstance;
 animInstance.GetName();

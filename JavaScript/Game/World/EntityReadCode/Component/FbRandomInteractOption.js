@@ -14,7 +14,8 @@ class FbRandomInteractOption {
         return this.jDh || (this.jDh = !0, this.HDh = this.FbDataInternal.weight()), this.HDh
     }
     get Option() {
-        return this.s_h || (this.s_h = !0, this.Hye = FbInteractOption_1.FbInteractOption.Create(this.FbDataInternal.option())), this.Hye
+        return this.s_h || (this.s_h = !0, this.Hye = FbInteractOption_1.FbInteractOption.Create(this.FbDataInternal
+            .option())), this.Hye
     }
 }
 exports.FbRandomInteractOption = FbRandomInteractOption;

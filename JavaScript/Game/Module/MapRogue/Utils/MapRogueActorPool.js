@@ -19,14 +19,17 @@ class MapUiActorFactory {
     Clear() {
         this.CancelLoad();
         for (const o of this.K7) o.Clear();
-        this.K7.length = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 37, "[MapRogueActorPool] 清除Factory", ["Path", this.Xdr])
+        this.K7.length = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 37, "[MapRogueActorPool] 清除Factory", [
+            "Path", this.Xdr
+        ])
     }
     CancelLoad() {
         for (const o of this.r91) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(o);
         this.r91.clear()
     }
     Release(o) {
-        return !!o && !!o.IsValid && (o.UiItem?.SetUIActive(!1), o.UiItem?.SetUIParent(this.Ydr), this.K7.push(o), !0)
+        return !!o && !!o.IsValid && (o.UiItem?.SetUIActive(!1), o.UiItem?.SetUIParent(this.Ydr), this.K7.push(o), !
+            0)
     }
     GarbageCollect(e) {
         if (this.K7.length <= ACTOR_MAX_CACHE_COUNT) return 0;
@@ -58,7 +61,8 @@ class MapRogueActorPool {
         this.tCr = new Map, this.iCr = void 0, this.o91 = 0
     }
     Init() {
-        this.iCr = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pool), this.iCr || Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 37, "[MapRogueActorPool] 初始缓存池有问题,挂载根节点为空")
+        this.iCr = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pool), this.iCr || Log_1.Log
+            .CheckError() && Log_1.Log.Error("Pool", 37, "[MapRogueActorPool] 初始缓存池有问题,挂载根节点为空")
     }
     Tick(o) {
         if (this.o91 += o, !(this.o91 < exports.PROCESSING_INTERVAL)) {
@@ -79,10 +83,12 @@ class MapRogueActorPool {
         return e || (e = new MapUiActorFactory(o, this.iCr), this.tCr.set(o, e)), e
     }
     async GetAsync(o, e) {
-        return this.eCr(o).GetAsync(o, e)
+        return this.eCr(o)
+            .GetAsync(o, e)
     }
     RecycleAsync(o, e) {
-        this.eCr(e).Release(o)
+        this.eCr(e)
+            .Release(o)
     }
 }
 exports.MapRogueActorPool = MapRogueActorPool;

@@ -17,10 +17,17 @@ class ReviveCooldownData {
 }
 class DeadReviveModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ReviveMode = 0, this.IsAutoRevive = !1, this.IsShowRevive = !1, this.ReviveLimitTime = 0, this.RevivePosition = void 0, this.ReviveRotator = void 0, this.ReviveGravity = void 0, this.ReviveConfig = void 0, this.DeadDelayTimer = void 0, this.ReviveCooldownCreatureMap = new Map, this.CurrentShareReviveTimes = 0, this.MaxShareReviveTimes = 0, this.ChangeRoleIdAfterRevive = 0, this.OpenedViewName = void 0, this.BlockAllInput = !1, this.SkipFallInjure = !1, this.SkipDeathAnim = !1, this.ReviveFlowIncId = 0, this.HandleOnClickGiveUpExternal = void 0
+        super(...arguments), this.ReviveMode = 0, this.IsAutoRevive = !1, this.IsShowRevive = !1, this
+            .ReviveLimitTime = 0, this.RevivePosition = void 0, this.ReviveRotator = void 0, this
+            .ReviveGravity = void 0, this.ReviveConfig = void 0, this.DeadDelayTimer = void 0, this
+            .ReviveCooldownCreatureMap = new Map, this.CurrentShareReviveTimes = 0, this.MaxShareReviveTimes =
+            0, this.ChangeRoleIdAfterRevive = 0, this.OpenedViewName = void 0, this.BlockAllInput = !1, this
+            .SkipFallInjure = !1, this.SkipDeathAnim = !1, this.ReviveFlowIncId = 0, this
+            .HandleOnClickGiveUpExternal = void 0
     }
     InitReviveConfig(e) {
-        this.ReviveConfig && this.ReviveConfig.Id === e || (this.ReviveConfig = ReviveById_1.configReviveById.GetConfig(e))
+        this.ReviveConfig && this.ReviveConfig.Id === e || (this.ReviveConfig = ReviveById_1.configReviveById
+            .GetConfig(e))
     }
     OnClear() {
         return this.qFt(), !0
@@ -32,12 +39,16 @@ class DeadReviveModel extends ModelBase_1.ModelBase {
         return this.qFt(), !0
     }
     qFt() {
-        this.ClearReviveData(), this.ClearExternalHandles(), this.ReviveMode = 0, this.CurrentShareReviveTimes = 0, this.MaxShareReviveTimes = 0, this.RevivePosition = void 0, this.ReviveRotator = void 0, this.ReviveGravity = void 0, this.ReviveFlowIncId = 0, this.BlockAllInput = !1, this.ChangeRoleIdAfterRevive = 0;
+        this.ClearReviveData(), this.ClearExternalHandles(), this.ReviveMode = 0, this.CurrentShareReviveTimes =
+            0, this.MaxShareReviveTimes = 0, this.RevivePosition = void 0, this.ReviveRotator = void 0, this
+            .ReviveGravity = void 0, this.ReviveFlowIncId = 0, this.BlockAllInput = !1, this
+            .ChangeRoleIdAfterRevive = 0;
         for (var [e, t] of this.ReviveCooldownCreatureMap) this.WLc(e, t);
         this.ReviveCooldownCreatureMap.clear()
     }
     ClearReviveData() {
-        this.ReviveLimitTime = 0, this.IsShowRevive = !1, this.IsAutoRevive = !1, this.DeadDelayTimer && (this.DeadDelayTimer.Remove(), this.DeadDelayTimer = void 0)
+        this.ReviveLimitTime = 0, this.IsShowRevive = !1, this.IsAutoRevive = !1, this.DeadDelayTimer && (this
+            .DeadDelayTimer.Remove(), this.DeadDelayTimer = void 0)
     }
     ClearExternalHandles() {
         this.HandleOnClickGiveUpExternal = void 0
@@ -49,15 +60,29 @@ class DeadReviveModel extends ModelBase_1.ModelBase {
             });
             if (o) {
                 const r = o.GetPlayerId();
-                var t = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData?.GetRolePosition(r, o.GetConfigId);
+                var t = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData?.GetRolePosition(r, o
+                    .GetConfigId);
                 if (t && !(t < 1)) {
                     const n = e * MathUtils_1.MathUtils.MillisecondToSecond;
                     var i, t = t - 1;
                     const h = TimerSystem_1.GameplayTimerSystem.Forever(() => {
                         var e, t, i = this.ReviveCooldownCreatureMap.get(s);
-                        i ? (t = (e = Time_1.Time.ServerStopTimeStamp) - i.LastServerStopTimeStamp, i.LastServerStopTimeStamp = e, (e = i.RemainMilliseconds - t) <= 0 ? this.UnRegisterCooldown(s) : (t = (i.RemainMilliseconds = e) * MathUtils_1.MathUtils.MillisecondToSecond, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, r, o.GetConfigId, t, n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleReviveCooldownChange, s, t))) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, r, o.GetConfigId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleReviveCooldownChange, s, 0), h?.Remove())
+                        i ? (t = (e = Time_1.Time.ServerStopTimeStamp) - i.LastServerStopTimeStamp, i
+                            .LastServerStopTimeStamp = e, (e = i.RemainMilliseconds - t) <= 0 ? this
+                            .UnRegisterCooldown(s) : (t = (i.RemainMilliseconds = e) * MathUtils_1
+                                .MathUtils.MillisecondToSecond, EventSystem_1.EventSystem.Emit(
+                                    EventDefine_1.EEventName
+                                    .OnRefreshFormationCooldownExternalInBattleView, r, o
+                                    .GetConfigId, t, n), EventSystem_1.EventSystem.Emit(
+                                    EventDefine_1.EEventName.OnRoleReviveCooldownChange, s, t))) : (
+                            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                                .OnRefreshFormationCooldownExternalInBattleView, r, o.GetConfigId),
+                            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                                .OnRoleReviveCooldownChange, s, 0), h?.Remove())
                     }, 100);
-                    h && ((i = new ReviveCooldownData).Index = t, i.RemainMilliseconds = e, i.TimerHandle = h, i.LastServerStopTimeStamp = Time_1.Time.ServerStopTimeStamp, this.ReviveCooldownCreatureMap.set(s, i))
+                    h && ((i = new ReviveCooldownData)
+                        .Index = t, i.RemainMilliseconds = e, i.TimerHandle = h, i.LastServerStopTimeStamp =
+                        Time_1.Time.ServerStopTimeStamp, this.ReviveCooldownCreatureMap.set(s, i))
                 }
             }
         }
@@ -71,7 +96,9 @@ class DeadReviveModel extends ModelBase_1.ModelBase {
         t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(e, {
             ParamType: 3
         });
-        t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, t.GetPlayerId(), t.GetConfigId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleReviveCooldownChange, e, 0)
+        t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnRefreshFormationCooldownExternalInBattleView, t.GetPlayerId(), t.GetConfigId), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.OnRoleReviveCooldownChange, e, 0)
     }
 }
 exports.DeadReviveModel = DeadReviveModel;

@@ -10,11 +10,13 @@ class TsStartupPlayerController extends TsBasePlayerController_1.TsBasePlayerCon
     }
     BindActionHandle() {
         super.BindActionHandle();
-        for (const r of ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllActionMappingConfig()) this.AddActionHandle(r.ActionName)
+        for (const r of ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllActionMappingConfig()) this
+            .AddActionHandle(r.ActionName)
     }
     BindAxisHandle() {
         super.BindAxisHandle();
-        for (const r of ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllAxisMappingConfig()) this.AddAxisHandle(r.AxisName)
+        for (const r of ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllAxisMappingConfig()) this
+            .AddAxisHandle(r.AxisName)
     }
 }
 exports.TsStartupPlayerController = TsStartupPlayerController, exports.default = TsStartupPlayerController;

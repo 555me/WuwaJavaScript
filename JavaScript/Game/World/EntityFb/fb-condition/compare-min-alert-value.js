@@ -11,10 +11,12 @@ class CompareMinAlertValue {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCompareMinAlertValue(e, t) {
-        return (t || new CompareMinAlertValue).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CompareMinAlertValue)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCompareMinAlertValue(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareMinAlertValue).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareMinAlertValue)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class CompareMinAlertValue {
         return e.endObject()
     }
     static createCompareMinAlertValue(e, t) {
-        return CompareMinAlertValue.startCompareMinAlertValue(e), CompareMinAlertValue.addType(e, t), CompareMinAlertValue.endCompareMinAlertValue(e)
+        return CompareMinAlertValue.startCompareMinAlertValue(e), CompareMinAlertValue.addType(e, t),
+            CompareMinAlertValue.endCompareMinAlertValue(e)
     }
 }
 exports.CompareMinAlertValue = CompareMinAlertValue;

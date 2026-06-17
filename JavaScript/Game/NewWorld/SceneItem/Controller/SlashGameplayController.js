@@ -11,7 +11,8 @@ class SlashGameplayController extends ControllerBase_1.ControllerBase {
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityBeSlashAim, this.db1), !0
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityBeSlashAim, this.db1), this.rL1.clear(), this._b1.clear(), this.oL1.clear(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityBeSlashAim, this.db1), this.rL1
+            .clear(), this._b1.clear(), this.oL1.clear(), !0
     }
     static CheckGroups() {
         if (0 === this._b1.size) return !0;
@@ -35,12 +36,15 @@ class SlashGameplayController extends ControllerBase_1.ControllerBase {
         this.rL1.delete(e)
     }
 }
-exports.SlashGameplayController = SlashGameplayController, (_a = SlashGameplayController).rL1 = new Set, SlashGameplayController._b1 = new Set, SlashGameplayController.oL1 = new Set, SlashGameplayController.db1 = (e, t) => {
-    let r = !1;
-    for (const o of _a.rL1)
-        if (o.has(e)) {
-            r = !0;
-            break
-        } r || e.GetComponent(0)?.GetRemoveState() ? t ? _a._b1.add(e) : _a._b1.delete(e) : _a.oL1.add(e)
-};
+exports.SlashGameplayController = SlashGameplayController, (_a = SlashGameplayController)
+    .rL1 = new Set, SlashGameplayController._b1 = new Set, SlashGameplayController.oL1 = new Set,
+    SlashGameplayController.db1 = (e, t) => {
+        let r = !1;
+        for (const o of _a.rL1)
+            if (o.has(e)) {
+                r = !0;
+                break
+            } r || e.GetComponent(0)
+            ?.GetRemoveState() ? t ? _a._b1.add(e) : _a._b1.delete(e) : _a.oL1.add(e)
+    };
 //# sourceMappingURL=SlashGameplayController.js.map

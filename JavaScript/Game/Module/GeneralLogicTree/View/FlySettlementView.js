@@ -30,13 +30,16 @@ class FlySettlementView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this._Xe = e.IncId, this.GetText(2)?.SetText(e.Score.toString());
+        this._Xe = e.IncId, this.GetText(2)
+            ?.SetText(e.Score.toString());
         let i = "";
         i = e.Score >= e.RankS ? "T_FlyScoreS" : e.Score >= e.RankA ? "T_FlyScoreA" : "T_FlyScoreB";
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i),
             r = this.GetTexture(1),
             t = (this.SetTextureByPath(t, r), e.Score > e.BestRecordScore);
-        this.GetTexture(4)?.SetUIActive(t), this.GetText(5)?.SetUIActive(t)
+        this.GetTexture(4)
+            ?.SetUIActive(t), this.GetText(5)
+            ?.SetUIActive(t)
     }
     OnAfterDestroy() {
         this.$Ge(this.Nvr, this._Xe)

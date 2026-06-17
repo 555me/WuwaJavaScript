@@ -15,7 +15,11 @@ class RogueBattleRoleAffixDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lqe = void 0, this.xS1 = void 0, this.g71 = () => {
             var e = this.OpenParam.RoleId;
-            e > RoleDefine_1.ROBOT_DATA_MIN_ID ? RoleController_1.RoleController.OpenRoleMainView(1, 0, [e], "RoleSkillTabView") : (e = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(e)) && RoleController_1.RoleController.OpenRoleMainView(1, 0, [e.TrialRoleId], "RoleSkillTabView")
+            e > RoleDefine_1.ROBOT_DATA_MIN_ID ? RoleController_1.RoleController.OpenRoleMainView(1, 0, [e],
+                "RoleSkillTabView") : (e = ConfigManager_1.ConfigManager.RogueBattleConfig
+                .GetRogueResBondRole(e)) && RoleController_1.RoleController.OpenRoleMainView(1, 0, [e
+                .TrialRoleId
+            ], "RoleSkillTabView")
         }, this.US1 = e => {
             this.xS1?.SelectGridProxy(e), this.RefreshDetail()
         }, this.Bqe = () => {
@@ -37,12 +41,19 @@ class RogueBattleRoleAffixDetailView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), this.xS1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.Bqe), await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.xS1.RefreshByDataAsync(this.OpenParam.AffixIds)]), this.xS1.SelectGridProxy(this.OpenParam.Index ?? 0), this.RefreshDetail()
+                this.CloseMe()
+            }), this.xS1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.Bqe),
+            await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.xS1.RefreshByDataAsync(this.OpenParam.AffixIds)]), this.xS1.SelectGridProxy(
+                this.OpenParam.Index ?? 0), this.RefreshDetail()
     }
     RefreshDetail() {
         var e = this.xS1.GetSelectedGridIndex();
-        e < 0 || (e = this.OpenParam.AffixIds[e], void 0 !== (e = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResCharacterBuff(e)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.AffixTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.AffixDesc, ...e.AffixDescParam), this.SetSpriteByPath(e.AffixIcon, this.GetSprite(1), !1)))
+        e < 0 || (e = this.OpenParam.AffixIds[e], void 0 !== (e = ConfigManager_1.ConfigManager
+            .RogueBattleConfig?.GetRogueResCharacterBuff(e)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(2), e.AffixTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e
+            .AffixDesc, ...e.AffixDescParam), this.SetSpriteByPath(e.AffixIcon, this.GetSprite(1), !
+            1)))
     }
 }
 exports.RogueBattleRoleAffixDetailView = RogueBattleRoleAffixDetailView;

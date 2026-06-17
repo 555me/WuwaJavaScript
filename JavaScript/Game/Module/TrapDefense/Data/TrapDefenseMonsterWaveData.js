@@ -7,7 +7,8 @@ const Json_1 = require("../../../../Core/Common/Json"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class TrapDefenseMonsterWaveData {
     constructor(e) {
-        this.Wave = 0, this.Config = void 0, this.ConfigWave = void 0, this.Njc = new Map, this.Fjc = [], this.IsEndlessStart = !1, this.EndlessWaveDesc = void 0, this.Wave = e
+        this.Wave = 0, this.Config = void 0, this.ConfigWave = void 0, this.Njc = new Map, this.Fjc = [], this
+            .IsEndlessStart = !1, this.EndlessWaveDesc = void 0, this.Wave = e
     }
     static Create(e, t) {
         t = new TrapDefenseMonsterWaveData(t);
@@ -33,25 +34,31 @@ class TrapDefenseMonsterWaveData {
         return this.Fjc
     }
     Vjc() {
-        return this.Njc.size <= 0 && Json_1.Json.Parse(this.Config.SpawnMonsters)?.forEach(e => {
-            const s = e.MonsterGroup;
-            ConfigManager_1.ConfigManager.TrapDefenseConfig.GetCsvMonsterGroupConfigByMonsterId(s.Id).forEach(e => {
-                var t = this.Njc.get(e.Id) ?? 0;
-                this.Njc.set(e.Id, t + s.RepeatTimes)
-            })
-        }), Array.from(this.Njc.keys())
+        return this.Njc.size <= 0 && Json_1.Json.Parse(this.Config.SpawnMonsters)
+            ?.forEach(e => {
+                const s = e.MonsterGroup;
+                ConfigManager_1.ConfigManager.TrapDefenseConfig.GetCsvMonsterGroupConfigByMonsterId(s.Id)
+                    .forEach(e => {
+                        var t = this.Njc.get(e.Id) ?? 0;
+                        this.Njc.set(e.Id, t + s.RepeatTimes)
+                    })
+            }), Array.from(this.Njc.keys())
     }
     GetWaveFormat(e = 2) {
-        return this.Wave.toString().padStart(e, "0")
+        return this.Wave.toString()
+            .padStart(e, "0")
     }
     IsFinish() {
-        return !!this.IsSameLevel() && (ModelManager_1.ModelManager.TrapDefenseModel?.BattleData.GetBatch() ?? 0) > this.Wave
+        return !!this.IsSameLevel() && (ModelManager_1.ModelManager.TrapDefenseModel?.BattleData.GetBatch() ?? 0) >
+            this.Wave
     }
     IsInTheCurrentWave() {
-        return !!this.IsSameLevel() && (ModelManager_1.ModelManager.TrapDefenseModel?.BattleData.GetBatch() ?? 0) === this.Wave
+        return !!this.IsSameLevel() && (ModelManager_1.ModelManager.TrapDefenseModel?.BattleData.GetBatch() ??
+            0) === this.Wave
     }
     IsSameLevel() {
-        return !!ModelManager_1.ModelManager.TrapDefenseModel?.ViewModelMonster.IsSameLevel(this.ConfigWave?.TrapDefenseLevelId)
+        return !!ModelManager_1.ModelManager.TrapDefenseModel?.ViewModelMonster.IsSameLevel(this.ConfigWave
+            ?.TrapDefenseLevelId)
     }
     GetEnhanceTipsInfoKey() {
         return this.ConfigWave?.WaveEnhanceTips
@@ -60,7 +67,8 @@ class TrapDefenseMonsterWaveData {
         return this.Njc.size <= 0 && this.Vjc(), this.Njc.get(e.Id) ?? 0
     }
     HaveBoss() {
-        return this.GetMonsterDataList().some(e => e.IsBoss())
+        return this.GetMonsterDataList()
+            .some(e => e.IsBoss())
     }
 }
 exports.TrapDefenseMonsterWaveData = TrapDefenseMonsterWaveData;

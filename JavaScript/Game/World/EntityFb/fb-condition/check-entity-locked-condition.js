@@ -11,10 +11,12 @@ class CheckEntityLockedCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCheckEntityLockedCondition(t, i) {
-        return (i || new CheckEntityLockedCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CheckEntityLockedCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckEntityLockedCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckEntityLockedCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckEntityLockedCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class CheckEntityLockedCondition {
     }
     entitiesArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     isLocked() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -60,7 +64,9 @@ class CheckEntityLockedCondition {
         return t.endObject()
     }
     static createCheckEntityLockedCondition(t, i, e, n) {
-        return CheckEntityLockedCondition.startCheckEntityLockedCondition(t), CheckEntityLockedCondition.addType(t, i), CheckEntityLockedCondition.addEntities(t, e), CheckEntityLockedCondition.addIsLocked(t, n), CheckEntityLockedCondition.endCheckEntityLockedCondition(t)
+        return CheckEntityLockedCondition.startCheckEntityLockedCondition(t), CheckEntityLockedCondition.addType(t,
+                i), CheckEntityLockedCondition.addEntities(t, e), CheckEntityLockedCondition.addIsLocked(t, n),
+            CheckEntityLockedCondition.endCheckEntityLockedCondition(t)
     }
 }
 exports.CheckEntityLockedCondition = CheckEntityLockedCondition;

@@ -10,7 +10,8 @@ class NavigationPhantomArenaCardToggle extends NavigationButton_1.NavigationButt
     }
     get Proxy() {
         var t;
-        return this.ProxyInternal || (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView"), this.ProxyInternal = t?.OpenParam), this.ProxyInternal
+        return this.ProxyInternal || (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView"), this
+            .ProxyInternal = t?.OpenParam), this.ProxyInternal
     }
     OnNotifyFocusListener(t) {
         this.Proxy && !t && this.Proxy.GamepadLogic.HideCardTips()

@@ -39,7 +39,20 @@ class MotorRaceSettlementView extends UiViewBase_1.UiViewBase {
         var e = this.OpenParam;
         this._Xe = e.IncId;
         let t = 2;
-        e.Score >= e.RankS ? (t = 0, AudioSystem_1.AudioSystem.PostEvent("play_ui_moto_parkour_settlement_level_s")) : e.Score >= e.RankB ? (t = 1, AudioSystem_1.AudioSystem.PostEvent("play_ui_moto_parkour_settlement_level_a")) : AudioSystem_1.AudioSystem.PostEvent("play_ui_moto_parkour_settlement_level_others"), this.GetItem(0).SetUIActive(0 === t), this.GetItem(1).SetUIActive(1 === t), this.GetItem(2).SetUIActive(2 === t), this.GetItem(5).SetUIActive(0 === t), this.GetItem(6).SetUIActive(1 === t), this.GetItem(7).SetUIActive(2 === t), this.GetText(11).SetText(e.RankS.toString()), this.GetText(12).SetText(e.RankA.toString()), this.GetText(13).SetText(e.RankB.toString()), this.GetText(8)?.SetText(e.Score.toString())
+        e.Score >= e.RankS ? (t = 0, AudioSystem_1.AudioSystem.PostEvent(
+                "play_ui_moto_parkour_settlement_level_s")) : e.Score >= e.RankB ? (t = 1, AudioSystem_1
+                .AudioSystem.PostEvent("play_ui_moto_parkour_settlement_level_a")) : AudioSystem_1.AudioSystem
+            .PostEvent("play_ui_moto_parkour_settlement_level_others"), this.GetItem(0)
+            .SetUIActive(0 === t), this.GetItem(1)
+            .SetUIActive(1 === t), this.GetItem(2)
+            .SetUIActive(2 === t), this.GetItem(5)
+            .SetUIActive(0 === t), this.GetItem(6)
+            .SetUIActive(1 === t), this.GetItem(7)
+            .SetUIActive(2 === t), this.GetText(11)
+            .SetText(e.RankS.toString()), this.GetText(12)
+            .SetText(e.RankA.toString()), this.GetText(13)
+            .SetText(e.RankB.toString()), this.GetText(8)
+            ?.SetText(e.Score.toString())
     }
     OnAfterDestroy() {
         this.$Ge(this.Nvr, this._Xe)

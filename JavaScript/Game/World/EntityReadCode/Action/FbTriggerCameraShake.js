@@ -12,7 +12,10 @@ class FbTriggerCameraShake {
     }
     get CameraShakeConfig() {
         var e, i;
-        return !this.YLh && (this.YLh = !0, e = this.FbDataInternal.cameraShakeConfigType(), i = UnionCameraShakeConfigHelper_1.UnionCameraShakeConfigHelper.GetUnionCameraShakeConfigObject(e)) && (this.zLh = UnionCameraShakeConfigHelper_1.UnionCameraShakeConfigHelper.ReadUnionCameraShakeConfig(e, this.FbDataInternal.cameraShakeConfig(i))), this.zLh
+        return !this.YLh && (this.YLh = !0, e = this.FbDataInternal.cameraShakeConfigType(), i =
+            UnionCameraShakeConfigHelper_1.UnionCameraShakeConfigHelper.GetUnionCameraShakeConfigObject(e)) && (
+            this.zLh = UnionCameraShakeConfigHelper_1.UnionCameraShakeConfigHelper.ReadUnionCameraShakeConfig(e,
+                this.FbDataInternal.cameraShakeConfig(i))), this.zLh
     }
     get CameraShakeBp() {
         return this.JLh || (this.JLh = !0, this.ZLh = this.FbDataInternal.cameraShakeBp()), this.ZLh

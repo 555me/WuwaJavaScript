@@ -11,7 +11,8 @@ class FbPlayerLookAt {
         if (t) return new FbPlayerLookAt(t)
     }
     get Pos() {
-        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.pos())), this.dch
+        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .pos())), this.dch
     }
     get CameraMove() {
         return this.Ddh || (this.Ddh = !0, this.Bdh = this.FbDataInternal.cameraMove()), this.Bdh

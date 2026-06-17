@@ -18,7 +18,8 @@ class InstanceDungeonRecommendElementItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Mli = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.jli), this.Uth && this.RefreshItem(this.Uth.Element)
+        this.Mli = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.jli), this.Uth && this
+            .RefreshItem(this.Uth.Element)
     }
     RefreshItem(e) {
         this.InAsyncLoading() ? this.Uth = {

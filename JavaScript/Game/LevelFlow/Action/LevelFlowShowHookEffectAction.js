@@ -13,7 +13,8 @@ class LevelFlowShowHookEffectAction extends LevelFlowActionBase_1.LevelFlowActio
         return this.E0 = e, this.ynm = t, this.Cnm = s, this
     }
     OnExecute() {
-        LevelFlowResourceManager_1.LevelFlowResourceManager.ShowHookEffect(this.E0, this.ynm, this.Cnm), this.FinishExecute(!0)
+        LevelFlowResourceManager_1.LevelFlowResourceManager.ShowHookEffect(this.E0, this.ynm, this.Cnm), this
+            .FinishExecute(!0)
     }
 }
 exports.LevelFlowShowHookEffectAction = LevelFlowShowHookEffectAction;

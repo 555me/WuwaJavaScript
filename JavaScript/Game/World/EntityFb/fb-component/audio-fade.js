@@ -11,10 +11,12 @@ class AudioFade {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsAudioFade(t, e) {
-        return (e || new AudioFade).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AudioFade)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAudioFade(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AudioFade).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AudioFade)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     fadeCurve() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class AudioFade {
         return t.endObject()
     }
     static createAudioFade(t, e, i) {
-        return AudioFade.startAudioFade(t), AudioFade.addFadeCurve(t, e), AudioFade.addFadeDuration(t, i), AudioFade.endAudioFade(t)
+        return AudioFade.startAudioFade(t), AudioFade.addFadeCurve(t, e), AudioFade.addFadeDuration(t, i), AudioFade
+            .endAudioFade(t)
     }
 }
 exports.AudioFade = AudioFade;

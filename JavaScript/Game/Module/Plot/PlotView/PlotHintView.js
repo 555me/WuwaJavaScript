@@ -24,7 +24,9 @@ class PlotHintView extends UiViewBase_1.UiViewBase {
     }
     Est(t) {
         var i = [],
-            e = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
+            e = this.GetItem(t)
+            .GetOwner()
+            .K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
             s = e.Num();
         for (let t = 0; t < s; t++) i.push(e.Get(t));
         this.Hnt || (this.Hnt = new Map), this.Hnt.set(t, i)
@@ -36,7 +38,8 @@ class PlotHintView extends UiViewBase_1.UiViewBase {
             for (let t = this.DPC = 0; t < i.length; t++) {
                 var e, s = i[t],
                     r = s.GetPlayTween();
-                r && (e = this.UPC(t), this.PPC.push(e), r = r.RegisterOnComplete((0, puerts_1.toManualReleaseDelegate)(e)), this.wPC.push(r), s.Play())
+                r && (e = this.UPC(t), this.PPC.push(e), r = r.RegisterOnComplete((0, puerts_1
+                    .toManualReleaseDelegate)(e)), this.wPC.push(r), s.Play())
             }
         }
     }

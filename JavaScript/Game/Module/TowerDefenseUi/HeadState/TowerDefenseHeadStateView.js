@@ -7,7 +7,8 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class TowerDefenseHeadStateView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.nKu = void 0, this.sKu = void 0, this.aKu = void 0, this.nYu = [], this.Lz = Vector_1.Vector.Create(), this.CTn = new UE.Vector2D
+        super(...arguments), this.nKu = void 0, this.sKu = void 0, this.aKu = void 0, this.nYu = [], this.Lz =
+            Vector_1.Vector.Create(), this.CTn = new UE.Vector2D
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,7 +21,8 @@ class TowerDefenseHeadStateView extends UiPanelBase_1.UiPanelBase {
         this.nKu = this.GetSprite(0), this.sKu = this.GetSprite(1), this.aKu = this.GetSprite(2), this.sYu()
     }
     sYu() {
-        var s = UE.LGUIBPLibrary.GetComponentsInChildrenWithHirerarchyIndex(this.RootActor, UE.UITextAdditionalUVModifier.StaticClass(), !1),
+        var s = UE.LGUIBPLibrary.GetComponentsInChildrenWithHirerarchyIndex(this.RootActor, UE
+                .UITextAdditionalUVModifier.StaticClass(), !1),
             i = s.Num();
         for (let t = 0; t < i; t++) this.nYu.push(s.Get(t))
     }
@@ -31,14 +33,22 @@ class TowerDefenseHeadStateView extends UiPanelBase_1.UiPanelBase {
         for (const o of this.nYu) o.SetAdditionalUV(1, this.CTn);
         for (const a of this.nYu) {
             var i = a.GetOwner();
-            let t = i.GetUIItem()?.GetPivot().X,
-                s = (null == t && (t = 0), i.GetUIItem()?.GetWidth());
-            null == s && (s = 1), this.CTn.Set(t, s), a.SetAdditionalUV(2, this.CTn), this.CTn.Set(1, 0), a.SetAdditionalUV(-1, this.CTn)
+            let t = i.GetUIItem()
+                ?.GetPivot()
+                .X,
+                s = (null == t && (t = 0), i.GetUIItem()
+                    ?.GetWidth());
+            null == s && (s = 1), this.CTn.Set(t, s), a.SetAdditionalUV(2, this.CTn), this.CTn.Set(1, 0), a
+                .SetAdditionalUV(-1, this.CTn)
         }
-        var s = this.nKu?.GetOwner()?.GetComponentByClass(UE.UITextAdditionalUVModifier.StaticClass()),
-            e = this.sKu?.GetOwner()?.GetComponentByClass(UE.UITextAdditionalUVModifier.StaticClass()),
-            h = this.aKu?.GetOwner()?.GetComponentByClass(UE.UITextAdditionalUVModifier.StaticClass());
-        this.CTn.Set(t.HpPercent, 0), s.SetAdditionalUV(-1, this.CTn), this.CTn.Set(t.HpBufferPercent, 0), e.SetAdditionalUV(-1, this.CTn), this.CTn.Set(t.ShieldPercent, 0), h.SetAdditionalUV(-1, this.CTn)
+        var s = this.nKu?.GetOwner()
+            ?.GetComponentByClass(UE.UITextAdditionalUVModifier.StaticClass()),
+            e = this.sKu?.GetOwner()
+            ?.GetComponentByClass(UE.UITextAdditionalUVModifier.StaticClass()),
+            h = this.aKu?.GetOwner()
+            ?.GetComponentByClass(UE.UITextAdditionalUVModifier.StaticClass());
+        this.CTn.Set(t.HpPercent, 0), s.SetAdditionalUV(-1, this.CTn), this.CTn.Set(t.HpBufferPercent, 0), e
+            .SetAdditionalUV(-1, this.CTn), this.CTn.Set(t.ShieldPercent, 0), h.SetAdditionalUV(-1, this.CTn)
     }
 }
 exports.TowerDefenseHeadStateView = TowerDefenseHeadStateView;

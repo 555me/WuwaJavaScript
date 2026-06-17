@@ -10,7 +10,9 @@ class MarkIconOption extends UiPanelBase_1.UiPanelBase {
         super(), this.Config = void 0, this.I2o = void 0
     }
     Initialize(t, e, i) {
-        GlobalData_1.GlobalData.World && (this.I2o = e, e = t.GetOwner(), t.SetUIActive(!0), this.CreateThenShowByActor(e), this.Config = i, this.SetSpriteByPath(this.Config.MarkPic, this.GetSprite(0), !1), this.RootItem.SetRaycastTarget(!0))
+        GlobalData_1.GlobalData.World && (this.I2o = e, e = t.GetOwner(), t.SetUIActive(!0), this
+            .CreateThenShowByActor(e), this.Config = i, this.SetSpriteByPath(this.Config.MarkPic, this
+                .GetSprite(0), !1), this.RootItem.SetRaycastTarget(!0))
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -19,17 +21,21 @@ class MarkIconOption extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(1).SetToggleGroup(this.I2o.GetOwner()), this.GetExtendToggle(1).bLockStateOnSelect = !0
+        this.GetExtendToggle(1)
+            .SetToggleGroup(this.I2o.GetOwner()), this.GetExtendToggle(1)
+            .bLockStateOnSelect = !0
     }
     SetOnclick(t) {
         var e = this.GetExtendToggle(1);
         e.OnStateChange.Clear(), e.OnStateChange.Add(t)
     }
     SetToggleChecked() {
-        this.GetExtendToggle(1).SetToggleState(1, !0)
+        this.GetExtendToggle(1)
+            .SetToggleState(1, !0)
     }
     OnBeforeDestroy() {
-        this.GetExtendToggle(1).OnStateChange.Clear()
+        this.GetExtendToggle(1)
+            .OnStateChange.Clear()
     }
 }
 exports.MarkIconOption = MarkIconOption;

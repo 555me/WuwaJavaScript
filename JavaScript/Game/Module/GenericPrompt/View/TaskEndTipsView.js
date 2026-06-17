@@ -32,13 +32,16 @@ class TaskEndTipsView extends GenericPromptFloatTipsBase_1.GenericPromptFloatTip
         var e = this.OpenParam,
             i = {
                 TypeId: 12,
-                Duration: (this.TLp = e).Duration
+                Duration: (this.TLp = e)
+                    .Duration
             };
         this.OpenParam = i, super.OnBeforeCreate(), this.OpenParam = e
     }
     async OnBeforeStartAsync() {
         var e, i = this.TLp;
-        i && (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(taskEndIconSp[i.QuestType]), e = this.GetSprite(2), i && e ? (e.SetUIActive(!0), await this.SetSpriteAsync(i, e, !1)) : e?.SetUIActive(!1))
+        i && (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(taskEndIconSp[i.QuestType]),
+            e = this.GetSprite(2), i && e ? (e.SetUIActive(!0), await this.SetSpriteAsync(i, e, !1)) : e
+            ?.SetUIActive(!1))
     }
     SetMainText() {
         var e = this.TLp;

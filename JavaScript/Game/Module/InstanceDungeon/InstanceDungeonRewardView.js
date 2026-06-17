@@ -27,9 +27,13 @@ class InstanceDungeonRewardView extends UiViewBase_1.UiViewBase {
         this.K1i = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.sGe)
     }
     OnBeforeShow() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "InstanceRewardTitle"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "InstanceRewardSubTitle");
-        const e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId).RewardId;
-        var r = ConfigManager_1.ConfigManager.ExchangeRewardConfig?.GetExchangeRewardConfig(e).RewardId,
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "InstanceRewardTitle"), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), "InstanceRewardSubTitle");
+        const e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager
+                .InstanceDungeonEntranceModel.SelectInstanceId)
+            .RewardId;
+        var r = ConfigManager_1.ConfigManager.ExchangeRewardConfig?.GetExchangeRewardConfig(e)
+            .RewardId,
             i = [],
             n = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
         let t = 0,

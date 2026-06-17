@@ -23,14 +23,16 @@ class TrackMenuPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
         ]
     }
     OnStart() {
-        this.GetItem(1).SetUIActive(!1)
+        this.GetItem(1)
+            .SetUIActive(!1)
     }
     HNl(t) {
         var i = this.d5a.length;
         if (t !== i)
             if (i < t)
                 for (let e = i; e < t; ++e) {
-                    var r = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(1), this.GetVerticalLayout(0).RootUIComp);
+                    var r = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(1), this.GetVerticalLayout(0)
+                        .RootUIComp);
                     this.d5a.push(r)
                 } else
                     for (let e = t; e < i; ++e) this.d5a[e].SetUIActive(!1)

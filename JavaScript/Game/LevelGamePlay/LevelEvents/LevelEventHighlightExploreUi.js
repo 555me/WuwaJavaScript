@@ -17,7 +17,9 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
 class LeaveAreaItemInfo {
     static TryLeave(e) {
         var r = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e.QuestId);
-        return !(!r || !r.IsProgressing || !(r = r.GetNode(e.NodeId)) || r.Status !== e.NodeState || ModelManager_1.ModelManager.AreaModel.AreaInfo?.AreaId !== e.LeaveAreaId || (ControllerHolder_1.ControllerHolder.AreaController.EndOverlap(e.LeaveAreaId), 0))
+        return !(!r || !r.IsProgressing || !(r = r.GetNode(e.NodeId)) || r.Status !== e.NodeState || ModelManager_1
+            .ModelManager.AreaModel.AreaInfo?.AreaId !== e.LeaveAreaId || (ControllerHolder_1.ControllerHolder
+                .AreaController.EndOverlap(e.LeaveAreaId), 0))
     }
 }
 class LevelEventHighlightExploreUi extends LevelGeneralBase_1.LevelEventBase {
@@ -32,7 +34,8 @@ class LevelEventHighlightExploreUi extends LevelGeneralBase_1.LevelEventBase {
                     break;
                 case "ToggleAndHighlightItem":
                     var l = o,
-                        l = (a.ShowHighlightExploreSkill(l.SkillType, -1, l.IsSwitchBack ?? !1, l.HighlightType, l.ItemId, l.IsShowTips), leaveAreaItemInfoIds.get(l.ItemId));
+                        l = (a.ShowHighlightExploreSkill(l.SkillType, -1, l.IsSwitchBack ?? !1, l.HighlightType,
+                            l.ItemId, l.IsShowTips), leaveAreaItemInfoIds.get(l.ItemId));
                     l && LeaveAreaItemInfo.TryLeave(l);
                     break;
                 case "Hide":

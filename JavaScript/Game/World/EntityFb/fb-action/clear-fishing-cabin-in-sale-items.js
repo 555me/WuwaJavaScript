@@ -11,10 +11,12 @@ class ClearFishingCabinInSaleItems {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsClearFishingCabinInSaleItems(e, i) {
-        return (i || new ClearFishingCabinInSaleItems).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new ClearFishingCabinInSaleItems)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsClearFishingCabinInSaleItems(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ClearFishingCabinInSaleItems).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ClearFishingCabinInSaleItems)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static startClearFishingCabinInSaleItems(e) {
         e.startObject(0)
@@ -23,7 +25,8 @@ class ClearFishingCabinInSaleItems {
         return e.endObject()
     }
     static createClearFishingCabinInSaleItems(e) {
-        return ClearFishingCabinInSaleItems.startClearFishingCabinInSaleItems(e), ClearFishingCabinInSaleItems.endClearFishingCabinInSaleItems(e)
+        return ClearFishingCabinInSaleItems.startClearFishingCabinInSaleItems(e), ClearFishingCabinInSaleItems
+            .endClearFishingCabinInSaleItems(e)
     }
 }
 exports.ClearFishingCabinInSaleItems = ClearFishingCabinInSaleItems;

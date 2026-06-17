@@ -9,7 +9,8 @@ const UE = require("ue"),
     MotorcycleTechTreeNodeItem_1 = require("./MotorcycleTechTreeNodeItem");
 class MotorcycleTechTreeNodeListSubItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Imf = void 0, this.sGe = () => new MotorcycleTechTreeNodeItem_1.MotorcycleTechTreeNodeItem
+        super(...arguments), this.Imf = void 0, this.sGe = () => new MotorcycleTechTreeNodeItem_1
+            .MotorcycleTechTreeNodeItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -19,7 +20,9 @@ class MotorcycleTechTreeNodeListSubItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Imf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.sGe, this.GetItem(2).GetOwner()), this.GetItem(1).SetUIActive(!1)
+        this.Imf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.sGe, this.GetItem(2)
+                .GetOwner()), this.GetItem(1)
+            .SetUIActive(!1)
     }
     async RefreshAsync(e) {
         const r = [];

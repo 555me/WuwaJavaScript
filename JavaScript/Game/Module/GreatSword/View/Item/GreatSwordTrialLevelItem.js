@@ -8,9 +8,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class GreatSwordTrialLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.LevelIndex = 0, this.DisplayIndex = 0, this.ScrollViewDelegate = void 0, this.OnClickToggleCallBack = void 0, this.CanClickCallBack = void 0, this.OnClickToggle = t => {
-            1 === t && this.OnClickToggleCallBack?.(this.LevelIndex)
-        }, this.gke = () => !!this.CanClickCallBack && this.CanClickCallBack(this.LevelIndex)
+        super(...arguments), this.LevelIndex = 0, this.DisplayIndex = 0, this.ScrollViewDelegate = void 0, this
+            .OnClickToggleCallBack = void 0, this.CanClickCallBack = void 0, this.OnClickToggle = t => {
+                1 === t && this.OnClickToggleCallBack?.(this.LevelIndex)
+            }, this.gke = () => !!this.CanClickCallBack && this.CanClickCallBack(this.LevelIndex)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,7 +27,10 @@ class GreatSwordTrialLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, i) {
-        this.LevelIndex = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Config.TitleText), this.GetItem(5)?.SetUIActive(!t.Unlocked), this.GetItem(6)?.SetUIActive(t.Completed), this.QXc(t, i)
+        this.LevelIndex = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Config.TitleText), this
+            .GetItem(5)
+            ?.SetUIActive(!t.Unlocked), this.GetItem(6)
+            ?.SetUIActive(t.Completed), this.QXc(t, i)
     }
     Clear() {}
     OnSelected(t) {}
@@ -35,10 +39,12 @@ class GreatSwordTrialLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
         return e
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.GetExtendToggle(0).bLockStateOnSelect = !0
+        await super.OnBeforeStartAsync(), this.GetExtendToggle(0)
+            .bLockStateOnSelect = !0
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.gke)
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.gke)
     }
     QXc(t, e) {
         var i = BlackSwordUIAssetById_1.configBlackSwordUIAssetById.GetConfig(t.Config.UIConfigId ?? 0),
@@ -49,16 +55,19 @@ class GreatSwordTrialLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
             r = r[e] ?? "",
             i = i[e] ?? "",
             e = UE.Color.FromHex(s),
-            s = (this.GetTexture(2)?.SetColor(e), this.GetTexture(3)),
+            s = (this.GetTexture(2)
+                ?.SetColor(e), this.GetTexture(3)),
             e = (this.SetTextureByPath(r, s), this.GetTexture(4)),
             r = (this.SetTextureByPath(i, e), !t.Unlocked || t.Completed);
         e?.SetUIActive(!r)
     }
     SetToggleState(t) {
-        this.GetExtendToggle(0)?.SetToggleState(t, !1)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(t, !1)
     }
     GetToggleState() {
-        return this.GetExtendToggle(0)?.GetToggleState() ?? 0
+        return this.GetExtendToggle(0)
+            ?.GetToggleState() ?? 0
     }
 }
 exports.GreatSwordTrialLevelItem = GreatSwordTrialLevelItem;

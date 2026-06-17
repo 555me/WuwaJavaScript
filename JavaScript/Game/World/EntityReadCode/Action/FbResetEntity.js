@@ -12,7 +12,10 @@ class FbResetEntity {
     }
     get ResetEntityConfig() {
         var t, e;
-        return !this.BAh && (this.BAh = !0, t = this.FbDataInternal.resetEntityConfigType(), e = UnionResetEntityConfigHelper_1.UnionResetEntityConfigHelper.GetUnionResetEntityConfigObject(t)) && (this.qAh = UnionResetEntityConfigHelper_1.UnionResetEntityConfigHelper.ReadUnionResetEntityConfig(t, this.FbDataInternal.resetEntityConfig(e))), this.qAh
+        return !this.BAh && (this.BAh = !0, t = this.FbDataInternal.resetEntityConfigType(), e =
+            UnionResetEntityConfigHelper_1.UnionResetEntityConfigHelper.GetUnionResetEntityConfigObject(t)) && (
+            this.qAh = UnionResetEntityConfigHelper_1.UnionResetEntityConfigHelper.ReadUnionResetEntityConfig(t,
+                this.FbDataInternal.resetEntityConfig(e))), this.qAh
     }
 }
 exports.FbResetEntity = FbResetEntity;

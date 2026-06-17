@@ -19,7 +19,8 @@ class HudUnitBase extends UiPanelBase_1.UiPanelBase {
     AfterTick(i) {}
     SetVisible(i, t = 0) {
         var e = this.GetVisible(),
-            t = (this.VisibleState = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.VisibleState, i, t), this.GetVisible());
+            t = (this.VisibleState = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.VisibleState, i, t),
+                this.GetVisible());
         e === t && this.GetActive() === t || this.SetActive(i)
     }
     GetVisible() {
@@ -33,7 +34,9 @@ class HudUnitBase extends UiPanelBase_1.UiPanelBase {
     }
     InitTweenAnim(i) {
         var t = [],
-            e = this.GetItem(i).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
+            e = this.GetItem(i)
+            .GetOwner()
+            .K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
             s = e.Num();
         for (let i = 0; i < s; i++) t.push(e.Get(i));
         this.TweenAnimMap || (this.TweenAnimMap = new Map), this.TweenAnimMap.set(i, t)

@@ -8,14 +8,17 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     DangoManager_1 = require("../../../Dango/DangoLogic/DangoManager");
 class DangoMonopolyGridData {
     constructor(t, i, s) {
-        this.Id = 0, this.GroupId = 0, this.Index = 0, this.AddPropertyId = 0, this.RemovePropertyId = 0, this.GridInfo = [], this.GridType = 0, this.DangoId = 0, this.ItemId = 0, this.ItemCount = 0, this.BelongBoard = void 0, this.MoveFinishBuffId = 0, this.Id = t, this.Index = i, this.BelongBoard = s
+        this.Id = 0, this.GroupId = 0, this.Index = 0, this.AddPropertyId = 0, this.RemovePropertyId = 0, this
+            .GridInfo = [], this.GridType = 0, this.DangoId = 0, this.ItemId = 0, this.ItemCount = 0, this
+            .BelongBoard = void 0, this.MoveFinishBuffId = 0, this.Id = t, this.Index = i, this.BelongBoard = s
     }
     static Create(t, i, s) {
         i = new DangoMonopolyGridData(t.GridId, i, s);
         return i.AU(t), i
     }
     AU(t) {
-        switch (this.GroupId = t.GridGroupId, this.AddPropertyId = t.AddPropertyId, this.RemovePropertyId = t.RemovePropertyId, this.GridInfo = t.GridInfo, this.GridType = this.GridInfo[0], this.GridType) {
+        switch (this.GroupId = t.GridGroupId, this.AddPropertyId = t.AddPropertyId, this.RemovePropertyId = t
+            .RemovePropertyId, this.GridInfo = t.GridInfo, this.GridType = this.GridInfo[0], this.GridType) {
             case 2:
                 this.DangoId = this.GridInfo[1] ?? 0;
                 break;
@@ -48,7 +51,8 @@ class DangoMonopolyGridData {
         if (this.IsExistDango()) return DangoManager_1.DangoManager.GetDangoData(this.DangoId)
     }
     GetAddPropertyConfig() {
-        if (this.AddPropertyId) return ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetProperty(this.AddPropertyId)
+        if (this.AddPropertyId) return ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetProperty(this
+            .AddPropertyId)
     }
     GetAddPropertyType() {
         var t = this.GetAddPropertyConfig();
@@ -68,7 +72,8 @@ class DangoMonopolyGridData {
         return !!t && !this.IsLessIndex(t.Index) && !!t.IsFinish()
     }
     GetDangoRunningGridId() {
-        return this.IsExistDango() && this.IsFinish() ? this.BelongBoard.GetCurrentGridData()?.Id ?? this.Id : this.Id
+        return this.IsExistDango() && this.IsFinish() ? this.BelongBoard.GetCurrentGridData()
+            ?.Id ?? this.Id : this.Id
     }
     UpdateMoveFinishBuffId(t) {
         this.MoveFinishBuffId = t

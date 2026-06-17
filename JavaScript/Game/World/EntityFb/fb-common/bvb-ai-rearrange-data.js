@@ -12,10 +12,12 @@ class BvbAiRearrangeData {
         return this.bb_pos = a, this.bb = r, this
     }
     static getRootAsBvbAiRearrangeData(a, r) {
-        return (r || new BvbAiRearrangeData).__init(a.readInt32(a.position()) + a.position(), a)
+        return (r || new BvbAiRearrangeData)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsBvbAiRearrangeData(a, r) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new BvbAiRearrangeData).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new BvbAiRearrangeData)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,9 @@ class BvbAiRearrangeData {
         return a.endObject()
     }
     static createBvbAiRearrangeData(a, r, t, e, i, s) {
-        return BvbAiRearrangeData.startBvbAiRearrangeData(a), BvbAiRearrangeData.addType(a, r), BvbAiRearrangeData.addBoardCardType(a, t), BvbAiRearrangeData.addBoardCard(a, e), BvbAiRearrangeData.addBoardPosType(a, i), BvbAiRearrangeData.addBoardPos(a, s), BvbAiRearrangeData.endBvbAiRearrangeData(a)
+        return BvbAiRearrangeData.startBvbAiRearrangeData(a), BvbAiRearrangeData.addType(a, r), BvbAiRearrangeData
+            .addBoardCardType(a, t), BvbAiRearrangeData.addBoardCard(a, e), BvbAiRearrangeData.addBoardPosType(a,
+            i), BvbAiRearrangeData.addBoardPos(a, s), BvbAiRearrangeData.endBvbAiRearrangeData(a)
     }
 }
 exports.BvbAiRearrangeData = BvbAiRearrangeData;

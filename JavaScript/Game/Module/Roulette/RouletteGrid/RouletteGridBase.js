@@ -12,11 +12,14 @@ const UE = require("ue"),
     UiNavigationNewController_1 = require("../../UiNavigation/New/UiNavigationNewController");
 class RouletteGridBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.Toggle = void 0, this.IsIconTexture = !1, this.l4e = void 0, this.W5e = void 0, this.A5e = () => !this.W5e || this.W5e(this.Data, this.Toggle.GetToggleState()), this.A0o = t => {
-            1 === t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteItemSelect, this.Data)
-        }, this.P0o = t => {
-            this.SetGridEquipped(1 === t)
-        }
+        super(...arguments), this.Data = void 0, this.Toggle = void 0, this.IsIconTexture = !1, this.l4e =
+            void 0, this.W5e = void 0, this.A5e = () => !this.W5e || this.W5e(this.Data, this.Toggle
+                .GetToggleState()), this.A0o = t => {
+                1 === t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteItemSelect, this
+                    .Data)
+            }, this.P0o = t => {
+                this.SetGridEquipped(1 === t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,7 +41,9 @@ class RouletteGridBase extends UiPanelBase_1.UiPanelBase {
         this.IsIconTexture = !1;
         var t = this.GetUiExtendToggleSpriteTransition(5),
             i = this.GetTexture(2);
-        t.RootUIComp.SetUIActive(!1), i.SetUIActive(!1), this.Toggle = this.GetExtendToggle(0), this.Toggle.SetToggleState(0), this.Toggle.CanExecuteChange.Bind(this.A5e), this.SetGridEquipped(!1), this.SetRedDotVisible(!1)
+        t.RootUIComp.SetUIActive(!1), i.SetUIActive(!1), this.Toggle = this.GetExtendToggle(0), this.Toggle
+            .SetToggleState(0), this.Toggle.CanExecuteChange.Bind(this.A5e), this.SetGridEquipped(!1), this
+            .SetRedDotVisible(!1)
     }
     OnBeforeDestroy() {
         this.UnBindRedDot(), this.Data = void 0, this.Toggle?.CanExecuteChange.Unbind(), this.Toggle = void 0
@@ -56,17 +61,21 @@ class RouletteGridBase extends UiPanelBase_1.UiPanelBase {
     }
     BindRedDot(t, i = 0) {
         var e = this.GetItem(11);
-        e && (this.UnBindRedDot(), this.l4e = t, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t, e, void 0, i)
+        e && (this.UnBindRedDot(), this.l4e = t, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t,
+            e, void 0, i)
     }
     UnBindRedDot() {
         var t;
-        this.l4e && (t = this.GetItem(11), RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, t), this.l4e = void 0)
+        this.l4e && (t = this.GetItem(11), RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, t), this
+            .l4e = void 0)
     }
     SetRedDotVisible(t) {
-        this.GetItem(11).SetUIActive(t)
+        this.GetItem(11)
+            .SetUIActive(t)
     }
     GetIconItem(t = this.IsIconTexture) {
-        return t ? this.GetTexture(2) : this.GetUiExtendToggleSpriteTransition(5).RootUIComp
+        return t ? this.GetTexture(2) : this.GetUiExtendToggleSpriteTransition(5)
+            .RootUIComp
     }
     async LoadSpriteIcon(t) {
         const i = this.GetUiExtendToggleSpriteTransition(5),
@@ -85,14 +94,30 @@ class RouletteGridBase extends UiPanelBase_1.UiPanelBase {
         await this.SetItemIconAsync(i, t)
     }
     WH_() {
-        this.GetItem(1).SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetText(10).SetUIActive(!1), this.GetIconItem(!0).SetUIActive(!1), this.GetIconItem(!1).SetUIActive(!1)
+        this.GetItem(1)
+            .SetUIActive(!1), this.GetItem(4)
+            .SetUIActive(!1), this.GetItem(8)
+            .SetUIActive(!1), this.GetText(10)
+            .SetUIActive(!1), this.GetIconItem(!0)
+            .SetUIActive(!1), this.GetIconItem(!1)
+            .SetUIActive(!1)
     }
     x0o() {
         var t, i = this.Data.State;
-        4 === i ? this.SetActive(!1) : (this.GetItem(1).SetUIActive(2 === i), this.GetItem(4).SetUIActive(0 === i), t = this.Data.ShowIndex, this.GetItem(8).SetUIActive(t), t && (t = (this.Data.GridIndex + 1).toString(), this.GetText(9).SetText(t)), this.GetText(10).SetUIActive(this.Data.ShowNum), this.Data.ShowNum && this.GetText(10).SetText(this.Data.DataNum.toString()), this.GetIconItem(!this.IsIconTexture).SetUIActive(!1), this.GetIconItem(this.IsIconTexture).SetUIActive(1 === i || 0 === i || 5 === i))
+        4 === i ? this.SetActive(!1) : (this.GetItem(1)
+            .SetUIActive(2 === i), this.GetItem(4)
+            .SetUIActive(0 === i), t = this.Data.ShowIndex, this.GetItem(8)
+            .SetUIActive(t), t && (t = (this.Data.GridIndex + 1)
+                .toString(), this.GetText(9)
+                .SetText(t)), this.GetText(10)
+            .SetUIActive(this.Data.ShowNum), this.Data.ShowNum && this.GetText(10)
+            .SetText(this.Data.DataNum.toString()), this.GetIconItem(!this.IsIconTexture)
+            .SetUIActive(!1), this.GetIconItem(this.IsIconTexture)
+            .SetUIActive(1 === i || 0 === i || 5 === i))
     }
     SetGridEquipped(t) {
-        this.GetItem(3).SetUIActive(t)
+        this.GetItem(3)
+            .SetUIActive(t)
     }
     BindOnCanToggleExecuteChange(t) {
         this.W5e = t

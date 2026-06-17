@@ -12,11 +12,22 @@ const Log_1 = require("../../../../Core/Common/Log"),
 class OpenSystemFeed extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, t) {
         var n, r, i, o;
-        return t instanceof LevelGeneralContextDefine_1.EntityContext && (o = EntitySystem_1.EntitySystem.Get(t.EntityId), ObjectSystem_1.ObjectSystem.IsValid(o) ? (n = FeedingAnimalById_1.configFeedingAnimalById.GetConfig(e.BoardId), r = new Array, (i = {
-            HandInType: "ItemIds",
-            ItemIds: new Array,
-            Count: 1
-        }).ItemIds = i.ItemIds.concat(n.ItemIds), r.push(i), i = "", i = o.GetComponent(131)?.PawnName ?? "", (o = o.GetComponent(185)) ? (o.InitFeedingAnimalConfig(n.ItemIds, n.GameplayTags), o.SetUiOpenPerformance(this.GetViewName(e), e.BoardId), ControllerHolder_1.ControllerHolder.ItemDeliverController.OpenItemDeliverViewByHandInItem(r, i, void 0, void 0, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 50, "动物实体获取AnimalPerformComp失败", ["EntityId", t.EntityId]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "无效的投喂动物对象", ["EntityId", t.EntityId]), !1))
+        return t instanceof LevelGeneralContextDefine_1.EntityContext && (o = EntitySystem_1.EntitySystem.Get(t
+            .EntityId), ObjectSystem_1.ObjectSystem.IsValid(o) ? (n = FeedingAnimalById_1
+            .configFeedingAnimalById.GetConfig(e.BoardId), r = new Array, (i = {
+                HandInType: "ItemIds",
+                ItemIds: new Array,
+                Count: 1
+            })
+            .ItemIds = i.ItemIds.concat(n.ItemIds), r.push(i), i = "", i = o.GetComponent(131)
+            ?.PawnName ?? "", (o = o.GetComponent(185)) ? (o.InitFeedingAnimalConfig(n.ItemIds, n
+                    .GameplayTags), o.SetUiOpenPerformance(this.GetViewName(e), e.BoardId),
+                ControllerHolder_1.ControllerHolder.ItemDeliverController
+                .OpenItemDeliverViewByHandInItem(r, i, void 0, void 0, t)) : (Log_1.Log.CheckError() &&
+                Log_1.Log.Error("Animal", 50, "动物实体获取AnimalPerformComp失败", ["EntityId", t.EntityId]), !1
+                )) : (Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "无效的投喂动物对象", ["EntityId",
+            t.EntityId
+        ]), !1))
     }
     GetViewName(e) {
         return "ItemDeliverView"

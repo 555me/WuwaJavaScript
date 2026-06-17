@@ -10,17 +10,18 @@ const UE = require("ue"),
     SlidingBlocksJoystick_1 = require("./SlidingBlocksJoystick");
 class MobileControlItem extends ControlItem_1.ControlItem {
     constructor() {
-        super(...arguments), this.TJe = void 0, this.Qup = void 0, this.Xup = void 0, this.Yup = void 0, this.nIu = () => {
-            ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.跳跃, 1)
-        }, this.WJC = () => {
-            ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.闪避, 1)
-        }, this.OnClimbBtnClick = () => {
-            super.OnClimbBtnClick()
-        }, this.OnRotateBtnClick = () => {
-            super.OnRotateBtnClick()
-        }, this.OnFallDownBtnClick = () => {
-            super.OnFallDownBtnClick()
-        }
+        super(...arguments), this.TJe = void 0, this.Qup = void 0, this.Xup = void 0, this.Yup = void 0, this
+            .nIu = () => {
+                ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.跳跃, 1)
+            }, this.WJC = () => {
+                ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.闪避, 1)
+            }, this.OnClimbBtnClick = () => {
+                super.OnClimbBtnClick()
+            }, this.OnRotateBtnClick = () => {
+                super.OnRotateBtnClick()
+            }, this.OnFallDownBtnClick = () => {
+                super.OnFallDownBtnClick()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -39,9 +40,11 @@ class MobileControlItem extends ControlItem_1.ControlItem {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.TJe = await this.KJC(), this.Qup = this.GetButton(1), this.Xup = this.GetButton(2), this.Yup = this.GetButton(3);
+        await super.OnBeforeStartAsync(), this.TJe = await this.KJC(), this.Qup = this.GetButton(1), this.Xup =
+            this.GetButton(2), this.Yup = this.GetButton(3);
         var t = this.Yup.GetOwner(),
-            t = (this.ClimbBtnItem = await this.NewButton(t), ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode);
+            t = (this.ClimbBtnItem = await this.NewButton(t), ModelManager_1.ModelManager.SlidingBlocksModel
+                .GameData.PlayMode);
         "MainLine" === t && (this.Qup?.RootUIComp.SetUIActive(!1), this.Xup?.RootUIComp.SetUIActive(!1))
     }
     OnTick(t) {
@@ -50,7 +53,8 @@ class MobileControlItem extends ControlItem_1.ControlItem {
     async KJC() {
         var t = new SlidingBlocksJoystick_1.SlidingBlocksJoystick,
             i = this.GetItem(0);
-        return await t.NewByRootActorAsync(i.GetOwner(), this.RootItem), t.SetEnable(!0), t.ShowBattleVisibleChildView(), t
+        return await t.NewByRootActorAsync(i.GetOwner(), this.RootItem), t.SetEnable(!0), t
+            .ShowBattleVisibleChildView(), t
     }
 }
 exports.MobileControlItem = MobileControlItem;

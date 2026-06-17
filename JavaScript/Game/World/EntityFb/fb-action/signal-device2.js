@@ -12,10 +12,12 @@ class SignalDevice2 {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsSignalDevice2(e, i) {
-        return (i || new SignalDevice2).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new SignalDevice2)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSignalDevice2(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SignalDevice2).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SignalDevice2)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class SignalDevice2 {
     }
     config(e, i) {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? (i || new color_piece_js_1.ColorPiece).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + t) + 4 * e), this.bb) : void 0
+        return t ? (i || new color_piece_js_1.ColorPiece)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + t) + 4 * e), this.bb) : void 0
     }
     configLength() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class SignalDevice2 {
         return e.endObject()
     }
     static createSignalDevice2(e, i, t) {
-        return SignalDevice2.startSignalDevice2(e), SignalDevice2.addType(e, i), SignalDevice2.addConfig(e, t), SignalDevice2.endSignalDevice2(e)
+        return SignalDevice2.startSignalDevice2(e), SignalDevice2.addType(e, i), SignalDevice2.addConfig(e, t),
+            SignalDevice2.endSignalDevice2(e)
     }
 }
 exports.SignalDevice2 = SignalDevice2;

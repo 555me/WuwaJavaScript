@@ -7,7 +7,8 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionItemCheck extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, r) {
         var a;
-        return !!e.LimitParams && (a = e.LimitParams.get("ItemID"), e = e.NeedNum, !!a) && e <= ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(parseInt(a))
+        return !!e.LimitParams && (a = e.LimitParams.get("ItemID"), e = e.NeedNum, !!a) && e <= ModelManager_1
+            .ModelManager.InventoryModel.GetItemCountByConfigId(parseInt(a))
     }
     CheckNew(e, r) {
         if (!e) return !1;

@@ -9,20 +9,25 @@ const UE = require("ue"),
     LguiUtil_1 = require("../Util/LguiUtil");
 class GenericPromptConfig extends ConfigBase_1.ConfigBase {
     GetPromptTypeMainTextObj(e) {
-        return new LguiUtil_1.TableTextArgNew(this.GetPromptTypeInfo(e).GeneralText)
+        return new LguiUtil_1.TableTextArgNew(this.GetPromptTypeInfo(e)
+            .GeneralText)
     }
     GetPromptTypeMainTextColor(e) {
-        e = this.GetPromptTypeInfo(e).TextColor;
+        e = this.GetPromptTypeInfo(e)
+            .TextColor;
         if (e) return UE.Color.FromHex(e)
     }
     GetPromptTypeExtraTextObj(e) {
-        return new LguiUtil_1.TableTextArgNew(this.GetPromptTypeInfo(e).GeneralExtraText)
+        return new LguiUtil_1.TableTextArgNew(this.GetPromptTypeInfo(e)
+            .GeneralExtraText)
     }
     GetPromptMainTextObj(e) {
-        return new LguiUtil_1.TableTextArgNew(this.GetPromptInfo(e).TipsText)
+        return new LguiUtil_1.TableTextArgNew(this.GetPromptInfo(e)
+            .TipsText)
     }
     GetPromptExtraTextObj(e) {
-        return new LguiUtil_1.TableTextArgNew(this.GetPromptInfo(e).ExtraText)
+        return new LguiUtil_1.TableTextArgNew(this.GetPromptInfo(e)
+            .ExtraText)
     }
     GetPromptInfo(e) {
         return GenericPromptByTipsId_1.configGenericPromptByTipsId.GetConfig(e.toString())
@@ -31,14 +36,17 @@ class GenericPromptConfig extends ConfigBase_1.ConfigBase {
         return GenericPromptByTipsId_1.configGenericPromptByTipsId.GetConfig(e)
     }
     GetPromptMainTextObjByRawId(e) {
-        return new LguiUtil_1.TableTextArgNew(this.GetPromptInfoByRawId(e).TipsText)
+        return new LguiUtil_1.TableTextArgNew(this.GetPromptInfoByRawId(e)
+            .TipsText)
     }
     GetPromptTypeInfo(e) {
         return GenericPromptTypesByTypeId_1.configGenericPromptTypesByTypeId.GetConfig(e)
     }
     GetPriority(e) {
         var r;
-        return !e.PromptId || 0 === (r = this.GetPromptInfo(e.PromptId).Priority) ? this.GetPromptTypeInfo(e.TypeId).Priority : r
+        return !e.PromptId || 0 === (r = this.GetPromptInfo(e.PromptId)
+                .Priority) ? this.GetPromptTypeInfo(e.TypeId)
+            .Priority : r
     }
 }
 exports.GenericPromptConfig = GenericPromptConfig;

@@ -9,7 +9,8 @@ const ModelBase_1 = require("../../../../../Core/Framework/ModelBase"),
     PinballDefine_1 = require("./PinballDefine");
 class PinballModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.yof = -1, this.CurLevelConfigId = 0, this.CurLevelId = 0, this.Yyp = void 0, this.SelectRoleHandleList = [], this.CurrentFormationLevel = 0
+        super(...arguments), this.yof = -1, this.CurLevelConfigId = 0, this.CurLevelId = 0, this.Yyp = void 0,
+            this.SelectRoleHandleList = [], this.CurrentFormationLevel = 0
     }
     SetActivityId(e) {
         this.yof = e
@@ -35,11 +36,15 @@ class PinballModel extends ModelBase_1.ModelBase {
     }
     GetFormatAttributeValueString(e, t, r = !1) {
         let n = t;
-        return 1 < e.ShowCoefficient && (n /= e.ShowCoefficient), e.IsPercent ? MathUtils_1.MathUtils.GetFloatPointFloorString(n / 100, 1) + "%" : r ? MathUtils_1.MathUtils.GetFloatPointFloorString(100 * n, 1) + "%" : Math.floor(n).toString()
+        return 1 < e.ShowCoefficient && (n /= e.ShowCoefficient), e.IsPercent ? MathUtils_1.MathUtils
+            .GetFloatPointFloorString(n / 100, 1) + "%" : r ? MathUtils_1.MathUtils.GetFloatPointFloorString(
+                100 * n, 1) + "%" : Math.floor(n)
+            .toString()
     }
     GetMaxLevelByGroupId(e) {
         let t = 0;
-        for (const r of ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleLevelConfigListByGroupId(e)) t = Math.max(t, r.Level);
+        for (const r of ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleLevelConfigListByGroupId(e))
+            t = Math.max(t, r.Level);
         return t
     }
     GetMaxLevelByPinballRoleConfig(e) {
@@ -50,7 +55,8 @@ class PinballModel extends ModelBase_1.ModelBase {
         return e ? this.GetMaxLevelByPinballRoleConfig(e) : 0
     }
     GetRoleNameByPinballRoleConfig(e) {
-        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.RoleId)?.Name ?? ""
+        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.RoleId)
+            ?.Name ?? ""
     }
     GetRoleNameByPinballRoleId(e) {
         e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(e);
@@ -63,18 +69,22 @@ class PinballModel extends ModelBase_1.ModelBase {
     GetRoleLevelUpCostCount(t, r, n) {
         let a = 0;
         for (let e = r; e < n; e++) {
-            var i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleLevelConfigByGroupIdAndLevel(t, e);
+            var i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleLevelConfigByGroupIdAndLevel(t,
+            e);
             i && (a += i.Consume)
         }
         return a
     }
     IsRoleMaxLevel(e) {
         var t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(e);
-        return !!t && (t = this.GetMaxLevelByPinballRoleConfig(t), !!(e = ModelManager_1.ModelManager.PinballModel.ActivityData.GetRoleData(e))) && e.GetLevel() >= t
+        return !!t && (t = this.GetMaxLevelByPinballRoleConfig(t), !!(e = ModelManager_1.ModelManager
+            .PinballModel.ActivityData.GetRoleData(e))) && e.GetLevel() >= t
     }
     GetPinballWeaponPackageCapacity() {
-        var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(10).PackageId;
-        return ConfigManager_1.ConfigManager.InventoryConfig.GetPackageConfig(e).Capacity
+        var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(10)
+            .PackageId;
+        return ConfigManager_1.ConfigManager.InventoryConfig.GetPackageConfig(e)
+            .Capacity
     }
     SetBattleCenterRootItem(e) {
         this.Yyp = e
@@ -113,20 +123,27 @@ class PinballModel extends ModelBase_1.ModelBase {
         return void 0 !== this.ActivityData?.GetRoleData(e)
     }
     GetRoleLevel(e) {
-        return this.ActivityData?.GetRoleData(e)?.GetLevel() ?? 0
+        return this.ActivityData?.GetRoleData(e)
+            ?.GetLevel() ?? 0
     }
     GetRoleWeapon(e) {
-        return this.ActivityData?.GetRoleData(e)?.GetWeaponData()
+        return this.ActivityData?.GetRoleData(e)
+            ?.GetWeaponData()
     }
     IsRecommendRole(e) {
-        return !!this.CurrentFormationLevel && (ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.CurrentFormationLevel)?.RecommendRole?.includes(e) ?? !1)
+        return !!this.CurrentFormationLevel && (ConfigManager_1.ConfigManager.PinballConfig
+            .GetPinballLevelConfigById(this.CurrentFormationLevel)
+            ?.RecommendRole?.includes(e) ?? !1)
     }
     IsRoleFunctionOpen() {
         return this.ActivityData?.IsRoleFunctionOpen() ?? !1
     }
     GetRoleRedDot(e, t) {
         var r = this.GetActivityDataByActivityId(e);
-        return !!r && !!(r = r.GetRoleData(t)) && !r.IsLocked() && (t = r.GetConfig().SubId, 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(e, 0, t, PinballDefine_1.PINBALL_ACTIVITY_CACHE_KEY2_ROLE_RED_DOT, PinballDefine_1.PINBALL_ACTIVITY_CACHE_KEY3_ROLE))
+        return !!r && !!(r = r.GetRoleData(t)) && !r.IsLocked() && (t = r.GetConfig()
+            .SubId, 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(e, 0, t,
+                PinballDefine_1.PINBALL_ACTIVITY_CACHE_KEY2_ROLE_RED_DOT, PinballDefine_1
+                .PINBALL_ACTIVITY_CACHE_KEY3_ROLE))
     }
     CollectMonsterTypesByLevel(e) {
         var t = new Set,
@@ -156,7 +173,8 @@ class PinballModel extends ModelBase_1.ModelBase {
         var t = t ?? e.length,
             r = [],
             n = e.filter(e => 0 === e.BuffType);
-        return n.sort((e, t) => t.Sort - e.Sort), r.push(...n), this._up(e, 3, r), this._up(e, 1, r), this._up(e, 2, r), r.slice(0, t)
+        return n.sort((e, t) => t.Sort - e.Sort), r.push(...n), this._up(e, 3, r), this._up(e, 1, r), this._up(
+            e, 2, r), r.slice(0, t)
     }
     _up(e, t, r) {
         var e = e.filter(e => e.BuffType === t);

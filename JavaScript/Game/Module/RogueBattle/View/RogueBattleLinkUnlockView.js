@@ -12,7 +12,10 @@ class RogueBattleLinkUnlockView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lqe = void 0, this.NOe = 0, this.OnClickConfirm = () => {
             var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam);
-            e && (!(e = e.Data.LE1.On1) || this.NOe >= e.length - 1 ? ModelManager_1.ModelManager.MapRogueModel.ExecuteOpData(this.OpenParam) : (this.NOe++, this.RefreshLinkInfo(), this.UiViewSequence.HasSequenceNameInPlaying("Start") ? this.UiViewSequence.ReplaySequence("Start") : this.UiViewSequence.PlaySequence("Start")))
+            e && (!(e = e.Data.LE1.On1) || this.NOe >= e.length - 1 ? ModelManager_1.ModelManager
+                .MapRogueModel.ExecuteOpData(this.OpenParam) : (this.NOe++, this.RefreshLinkInfo(), this
+                    .UiViewSequence.HasSequenceNameInPlaying("Start") ? this.UiViewSequence
+                    .ReplaySequence("Start") : this.UiViewSequence.PlaySequence("Start")))
         }
     }
     OnRegisterComponent() {
@@ -28,14 +31,22 @@ class RogueBattleLinkUnlockView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseBtnActive(!1), this.RefreshLinkInfo()
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner()), this.lqe.SetCloseBtnActive(!1), this.RefreshLinkInfo()
     }
     OnBeforeHide() {
-        this.UiViewSequence.HasSequenceNameInPlaying("Start") && this.UiViewSequence.StopSequenceByKey("Start", !1, !0)
+        this.UiViewSequence.HasSequenceNameInPlaying("Start") && this.UiViewSequence.StopSequenceByKey("Start",
+            !1, !0)
     }
     RefreshLinkInfo() {
         var e, i, t = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam);
-        !t || !(t = t.Data.LE1.On1) || this.NOe >= t.length || (t = t[this.NOe], (i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(t)) && (this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(3)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), t = ModelManager_1.ModelManager.RogueBattleModel?.GetRoleBondDataById(t)) && (e = i.LinkEffectDesc.get(t.F6n), i = i.LinkEffectDescParam.get(t.F6n), e) && i && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e, ...i.split("#")))
+        !t || !(t = t.Data.LE1.On1) || this.NOe >= t.length || (t = t[this.NOe], (i = ConfigManager_1
+                .ConfigManager.RogueBattleConfig.GetRogueResBond(t)) && (this.SetTextureShowUntilLoaded(i
+                    .Icon, this.GetTexture(3)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i
+                .Name), t = ModelManager_1.ModelManager.RogueBattleModel?.GetRoleBondDataById(t)) && (e = i
+                .LinkEffectDesc.get(t.F6n), i = i.LinkEffectDescParam.get(t.F6n), e) && i && LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(4), e, ...i.split("#")))
     }
 }
 exports.RogueBattleLinkUnlockView = RogueBattleLinkUnlockView;

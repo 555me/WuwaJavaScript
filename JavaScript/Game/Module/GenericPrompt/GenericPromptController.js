@@ -11,44 +11,53 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiManager_1 = require("../../Ui/UiManager"),
     GenericPromptDefine_1 = require("./GenericPromptDefine");
 class GenericPromptController extends UiControllerBase_1.UiControllerBase {
-    static ShowPromptByCode(e, ...r) {
-        var t, n = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfoByRawId(e);
-        n ? (t = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptMainTextObjByRawId(e), GenericPromptController.ShowPromptByItsType(n.TypeId, t, void 0, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GenericPrompt", 10, '配置不存在，请检查"t.通用提示.xlsx"', ["Id", e])
-    }
-    static ShowPromptByCodeWithCallback(e, r, ...t) {
-        var n, o = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfoByRawId(e);
-        o ? (n = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptMainTextObjByRawId(e), GenericPromptController.ShowPromptByItsType(o.TypeId, n, void 0, t, void 0, Number(e), r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GenericPrompt", 10, '配置不存在，请检查"t.通用提示.xlsx"', ["Id", e])
-    }
-    static ShowPromptByItsType(e, r, t, n, o, i, a, s, m, _ = !1, g) {
-        i = {
-            TypeId: e,
-            PromptId: i,
-            MainTextObj: r,
-            ExtraTextObj: t,
-            MainTextParams: n,
-            ExtraTextParams: o,
-            CloseCallback: a,
-            Duration: m,
-            PromptKey: g,
-            ...s
-        };
-        9 === e ? ModelManager_1.ModelManager.GenericPromptModel.ApplyPromptParamHub(i) : (r = GenericPromptDefine_1.genericPromptView[e]) && (_ ? UiManager_1.UiManager.OpenViewByPlot(r, i) : UiManager_1.UiManager.OpenView(r, i))
-    }
-    static GetViewNameByPromptId(e) {
-        var r = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfoByRawId(e);
-        if (r) return GenericPromptDefine_1.genericPromptView[r.TypeId] || void 0;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GenericPrompt", 10, '配置不存在，请检查"t.通用提示.xlsx"', ["Id", e])
-    }
-    static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit, this.HYt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, this.HYt)
-    }
-    static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit, this.HYt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, this.HYt)
-    }
-    static CancelPromptByPromptKey(e) {
-        ModelManager_1.ModelManager.GenericPromptModel.RemovePromptParamHubByKey(e)
-    }
-}(exports.GenericPromptController = GenericPromptController).HYt = () => {
-    UiManager_1.UiManager.IsViewOpen("GenericPromptView") || UiManager_1.UiManager.OpenView("GenericPromptView")
-};
+        static ShowPromptByCode(e, ...r) {
+            var t, n = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfoByRawId(e);
+            n ? (t = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptMainTextObjByRawId(e),
+                    GenericPromptController.ShowPromptByItsType(n.TypeId, t, void 0, r)) : Log_1.Log.CheckError() &&
+                Log_1.Log.Error("GenericPrompt", 10, '配置不存在，请检查"t.通用提示.xlsx"', ["Id", e])
+        }
+        static ShowPromptByCodeWithCallback(e, r, ...t) {
+            var n, o = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfoByRawId(e);
+            o ? (n = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptMainTextObjByRawId(e),
+                    GenericPromptController.ShowPromptByItsType(o.TypeId, n, void 0, t, void 0, Number(e), r)) :
+                Log_1.Log.CheckError() && Log_1.Log.Error("GenericPrompt", 10, '配置不存在，请检查"t.通用提示.xlsx"', ["Id", e])
+        }
+        static ShowPromptByItsType(e, r, t, n, o, i, a, s, m, _ = !1, g) {
+            i = {
+                TypeId: e,
+                PromptId: i,
+                MainTextObj: r,
+                ExtraTextObj: t,
+                MainTextParams: n,
+                ExtraTextParams: o,
+                CloseCallback: a,
+                Duration: m,
+                PromptKey: g,
+                ...s
+            };
+            9 === e ? ModelManager_1.ModelManager.GenericPromptModel.ApplyPromptParamHub(i) : (r =
+                GenericPromptDefine_1.genericPromptView[e]) && (_ ? UiManager_1.UiManager.OpenViewByPlot(r, i) :
+                UiManager_1.UiManager.OpenView(r, i))
+        }
+        static GetViewNameByPromptId(e) {
+            var r = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfoByRawId(e);
+            if (r) return GenericPromptDefine_1.genericPromptView[r.TypeId] || void 0;
+            Log_1.Log.CheckError() && Log_1.Log.Error("GenericPrompt", 10, '配置不存在，请检查"t.通用提示.xlsx"', ["Id", e])
+        }
+        static OnAddEvents() {
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit, this.HYt), EventSystem_1
+                .EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, this.HYt)
+        }
+        static OnRemoveEvents() {
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit, this.HYt), EventSystem_1
+                .EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, this.HYt)
+        }
+        static CancelPromptByPromptKey(e) {
+            ModelManager_1.ModelManager.GenericPromptModel.RemovePromptParamHubByKey(e)
+        }
+    }(exports.GenericPromptController = GenericPromptController)
+    .HYt = () => {
+        UiManager_1.UiManager.IsViewOpen("GenericPromptView") || UiManager_1.UiManager.OpenView("GenericPromptView")
+    };
 //# sourceMappingURL=GenericPromptController.js.map

@@ -21,7 +21,8 @@ class QuestBranchPageConfig {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsQuestBranchPageConfig(t, s) {
-        return (s || new QuestBranchPageConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new QuestBranchPageConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -40,14 +41,17 @@ class QuestBranchPageConfig {
     }
     branchArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetQuestnodesAt(t, s) {
         return this.questnodes(t)
     }
     questnodes(t, s) {
         var e = this.J7.__offset(this.z7, 8);
-        return e ? (s || new IntVector2D_1.IntVector2D).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (s || new IntVector2D_1.IntVector2D)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     questnodesLength() {
         var t = this.J7.__offset(this.z7, 8);

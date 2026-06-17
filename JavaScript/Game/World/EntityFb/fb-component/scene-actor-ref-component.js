@@ -13,10 +13,12 @@ class SceneActorRefComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSceneActorRefComponent(e, t) {
-        return (t || new SceneActorRefComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SceneActorRefComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSceneActorRefComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SceneActorRefComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SceneActorRefComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class SceneActorRefComponent {
     }
     actorRefGroups(e, t) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (t || new scene_actor_ref_group_js_1.SceneActorRefGroup).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * e), this.bb) : void 0
+        return r ? (t || new scene_actor_ref_group_js_1.SceneActorRefGroup)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * e), this.bb) : void 0
     }
     actorRefGroupsLength() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -32,7 +35,8 @@ class SceneActorRefComponent {
     }
     volumesRef(e, t) {
         var r = this.bb.__offset(this.bb_pos, 8);
-        return r ? (t || new actor_ref_js_1.ActorRef).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * e), this.bb) : void 0
+        return r ? (t || new actor_ref_js_1.ActorRef)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * e), this.bb) : void 0
     }
     volumesRefLength() {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -70,7 +74,9 @@ class SceneActorRefComponent {
         return e.endObject()
     }
     static createSceneActorRefComponent(e, t, r, o) {
-        return SceneActorRefComponent.startSceneActorRefComponent(e), SceneActorRefComponent.addDisabled(e, t), SceneActorRefComponent.addActorRefGroups(e, r), SceneActorRefComponent.addVolumesRef(e, o), SceneActorRefComponent.endSceneActorRefComponent(e)
+        return SceneActorRefComponent.startSceneActorRefComponent(e), SceneActorRefComponent.addDisabled(e, t),
+            SceneActorRefComponent.addActorRefGroups(e, r), SceneActorRefComponent.addVolumesRef(e, o),
+            SceneActorRefComponent.endSceneActorRefComponent(e)
     }
 }
 exports.SceneActorRefComponent = SceneActorRefComponent;

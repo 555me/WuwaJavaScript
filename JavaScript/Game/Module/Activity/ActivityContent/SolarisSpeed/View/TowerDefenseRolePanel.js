@@ -15,10 +15,12 @@ class TowerDefenseRolePanel extends SolarSpeedRolePanelBase_1.SolarSpeedRolePane
         super(...arguments), this.DescContent = void 0
     }
     async Anc() {
-        this.DescContent = new TowerDefenseRoleDescContent, await this.DescContent.CreateThenShowByResourceIdAsync("UiItem_RaceResulInfo", this.GetItem(11))
+        this.DescContent = new TowerDefenseRoleDescContent, await this.DescContent
+            .CreateThenShowByResourceIdAsync("UiItem_RaceResulInfo", this.GetItem(11))
     }
     async OnBeforeStartAsync() {
-        await Promise.all([super.OnBeforeStartAsync(), this.Anc()]), this.GetItem(12).SetUIActive(!1)
+        await Promise.all([super.OnBeforeStartAsync(), this.Anc()]), this.GetItem(12)
+            .SetUIActive(!1)
     }
     OnRefresh(e) {
         this.DescContent.Refresh(e)
@@ -37,7 +39,9 @@ class TowerDefenseRoleDescContent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Scroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.fke, this.GetItem(2).GetOwner())
+        this.Scroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this
+            .fke, this.GetItem(2)
+            .GetOwner())
     }
     Pnc(e) {
         var s = new UiAsyncTask_1.UiAsyncTask("TowerDefenseRoleDescContent.Refresh", async () => {
@@ -59,9 +63,12 @@ class TowerDefenseRoleDescItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e) {
-        this.GetItem(0)?.SetUIActive(this.GridIndex % 2 == 0);
+        this.GetItem(0)
+            ?.SetUIActive(this.GridIndex % 2 == 0);
         var s = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseSettleById(e.Title);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.BaseTitle), s.IsTotalRatio ? this.GetText(2)?.SetText(e.Count.toString() + "%") : this.GetText(2)?.SetText(e.Count.toString())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.BaseTitle), s.IsTotalRatio ? this.GetText(2)
+            ?.SetText(e.Count.toString() + "%") : this.GetText(2)
+            ?.SetText(e.Count.toString())
     }
 }
 //# sourceMappingURL=TowerDefenseRolePanel.js.map

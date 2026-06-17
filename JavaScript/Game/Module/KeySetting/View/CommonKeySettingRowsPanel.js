@@ -20,14 +20,17 @@ class CommonKeySettingRowsPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.EPi = new KeySettingRowBaseItem_1.KeySettingRowBaseItem, this.MPi = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(0), this.GetItem(1), this.EPi, this.LSi), await this.MPi.Init()
+        this.EPi = new KeySettingRowBaseItem_1.KeySettingRowBaseItem, this.MPi = new DynScrollView_1
+            .DynamicScrollView(this.GetUIDynScrollViewComponent(0), this.GetItem(1), this.EPi, this.LSi),
+            await this.MPi.Init()
     }
     Refresh(e, t) {
         for (const i of e) i.IsExpandDetail = !1;
         this.MPi?.RefreshByData(e)
     }
     StopScroll() {
-        this.GetUIDynScrollViewComponent(0).StopMovement()
+        this.GetUIDynScrollViewComponent(0)
+            .StopMovement()
     }
 }
 exports.CommonKeySettingRowsPanel = CommonKeySettingRowsPanel;

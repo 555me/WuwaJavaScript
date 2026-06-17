@@ -15,7 +15,8 @@ class WheelTowerSeasonRewardInfoItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         e = e[0].ItemId, e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
-        this.SetTextureByPath(e.Icon, this.GetTexture(0)), this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.SetTextureByPath(e.Icon, this.GetTexture(2))
+        this.SetTextureByPath(e.Icon, this.GetTexture(0)), this.SetTextureByPath(e.Icon, this.GetTexture(1)),
+            this.SetTextureByPath(e.Icon, this.GetTexture(2))
     }
 }
 exports.WheelTowerSeasonRewardInfoItem = WheelTowerSeasonRewardInfoItem;

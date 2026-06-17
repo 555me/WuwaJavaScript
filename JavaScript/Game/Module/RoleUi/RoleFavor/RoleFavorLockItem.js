@@ -21,7 +21,11 @@ class RoleFavorLockItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Og() {
         var t, e;
-        this.huo && (t = this.huo.Desc, e = this.huo.IsLock, this.GetText(3).SetText(t), this.GetText(2).SetText(t), this.GetItem(1).SetUIActive(e), this.GetItem(0).SetUIActive(!e))
+        this.huo && (t = this.huo.Desc, e = this.huo.IsLock, this.GetText(3)
+            .SetText(t), this.GetText(2)
+            .SetText(t), this.GetItem(1)
+            .SetUIActive(e), this.GetItem(0)
+            .SetUIActive(!e))
     }
     OnBeforeDestroy() {
         this.huo = void 0

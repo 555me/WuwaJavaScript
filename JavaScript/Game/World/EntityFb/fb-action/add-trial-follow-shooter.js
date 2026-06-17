@@ -12,10 +12,12 @@ class AddTrialFollowShooter {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsAddTrialFollowShooter(t, e) {
-        return (e || new AddTrialFollowShooter).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AddTrialFollowShooter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAddTrialFollowShooter(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AddTrialFollowShooter).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AddTrialFollowShooter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class AddTrialFollowShooter {
     }
     activeRange(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new active_range_js_1.ActiveRange).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new active_range_js_1.ActiveRange)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startAddTrialFollowShooter(t) {
         t.startObject(2)

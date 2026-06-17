@@ -8,7 +8,11 @@ const Log_1 = require("../../../Core/Common/Log"),
 class LevelConditionCheckExploreSkillFlag extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, l) {
         var o, r;
-        return 0 === e.LimitParams.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 95, "LevelConditionCheckExploreSkillFlag配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1) : (o = Number(e.LimitParams.get("SkillId"))) ? (r = 0 !== Number(e.LimitParams.get("Value")), ModelManager_1.ModelManager.ExploreSkillFlagModel.GetExploreSkillFlagEnable(o) === r) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 95, `配置错误！条件${e.Id}的SkillId应该是数字`), !1)
+        return 0 === e.LimitParams.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 95,
+            "LevelConditionCheckExploreSkillFlag配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1) : (o =
+            Number(e.LimitParams.get("SkillId"))) ? (r = 0 !== Number(e.LimitParams.get("Value")),
+            ModelManager_1.ModelManager.ExploreSkillFlagModel.GetExploreSkillFlagEnable(o) === r) : (Log_1
+            .Log.CheckError() && Log_1.Log.Error("LevelCondition", 95, `配置错误！条件${e.Id}的SkillId应该是数字`), !1)
     }
 }
 exports.LevelConditionCheckExploreSkillFlag = LevelConditionCheckExploreSkillFlag;

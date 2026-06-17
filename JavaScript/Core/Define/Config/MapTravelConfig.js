@@ -24,25 +24,30 @@ class MapTravelConfig {
         return GameUtils_1.GameUtils.ConvertToMap(this.tabnameLength(), this.tabnameKey, this.tabnameValue, this)
     }
     tabnameKey(t) {
-        return this.tabname(t)?.key()
+        return this.tabname(t)
+            ?.key()
     }
     tabnameValue(t) {
-        return this.tabname(t)?.value()
+        return this.tabname(t)
+            ?.value()
     }
     get TabIcon() {
         return GameUtils_1.GameUtils.ConvertToMap(this.tabiconLength(), this.tabiconKey, this.tabiconValue, this)
     }
     tabiconKey(t) {
-        return this.tabicon(t)?.key()
+        return this.tabicon(t)
+            ?.key()
     }
     tabiconValue(t) {
-        return this.tabicon(t)?.value()
+        return this.tabicon(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsMapTravelConfig(t, i) {
-        return (i || new MapTravelConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MapTravelConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     activityid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -65,7 +70,8 @@ class MapTravelConfig {
     }
     tabname(t, i) {
         var e = this.J7.__offset(this.z7, 12);
-        return e ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     tabnameLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -76,7 +82,8 @@ class MapTravelConfig {
     }
     tabicon(t, i) {
         var e = this.J7.__offset(this.z7, 14);
-        return e ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     tabiconLength() {
         var t = this.J7.__offset(this.z7, 14);

@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configChildUiCameraMappingById
     CONFIG_STAT_PREFIX = "configChildUiCameraMappingById.GetConfig(";
 exports.configChildUiCameraMappingById = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (i, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,18 @@ exports.configChildUiCameraMappingById = {
             if (n) {
                 var C = KEY_PREFIX + `#${i})`;
                 const e = ConfigCommon_1.ConfigCommon.GetConfig(C);
-                if (e) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+                if (e) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), e
             }
-            if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", i])) {
+            if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", i])) {
                 C = void 0;
                 if ([a, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", i]), a) {
-                    const e = ChildUiCameraMapping_1.ChildUiCameraMapping.getRootAsChildUiCameraMapping(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
-                    return n && (a = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, e)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+                    const e = ChildUiCameraMapping_1.ChildUiCameraMapping.getRootAsChildUiCameraMapping(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
+                    return n && (a = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, e)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

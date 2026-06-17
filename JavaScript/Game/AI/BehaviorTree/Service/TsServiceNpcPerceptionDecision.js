@@ -28,12 +28,16 @@ class TsServiceNpcPerceptionDecision extends UE.BTService_BlueprintBase {
                 }
             for (const c of o.AiPerception.Allies) {
                 const l = EntitySystem_1.EntitySystem.Get(c);
-                if (l?.GetComponent(0)?.IsRole()) {
+                if (l?.GetComponent(0)
+                    ?.IsRole()) {
                     e = c;
                     break
                 }
             }
-            i = o.AiPerception.Neutrals.size, ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(t, "MonsterCount", r), ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(t, "NearerPlayerId", e), ControllerHolder_1.ControllerHolder.BlackboardController.SetIntValueByEntity(t, "NeutralCount", i)
+            i = o.AiPerception.Neutrals.size, ControllerHolder_1.ControllerHolder.BlackboardController
+                .SetIntValueByEntity(t, "MonsterCount", r), ControllerHolder_1.ControllerHolder
+                .BlackboardController.SetEntityIdByEntity(t, "NearerPlayerId", e), ControllerHolder_1
+                .ControllerHolder.BlackboardController.SetIntValueByEntity(t, "NeutralCount", i)
         }
     }
 }

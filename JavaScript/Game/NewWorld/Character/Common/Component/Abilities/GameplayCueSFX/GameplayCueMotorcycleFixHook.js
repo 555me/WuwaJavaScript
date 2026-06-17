@@ -14,7 +14,13 @@ class GameplayCueMotorcycleFixHook extends GameplayCueBase_1.GameplayCueBase {
     OnTick(e) {}
     OnCreate() {
         var e, o = this.EntityHandle.Entity?.GetComponent(61);
-        o?.Valid ? (e = o.GetInteractingTargetLocation()) ? this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), e.ToUeVector(), this.inC()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 79, "GameplayCueMotorcycleFixHook播放失败, interactingTargetLocation为空", ["ClientEntityId", o.Entity.Id]) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 79, "GameplayCueMotorcycleFixHook播放失败, 当前探索组件已失效")
+        o?.Valid ? (e = o.GetInteractingTargetLocation()) ? this.$$o = GameplayCueHookCommonItem_1
+            .GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this
+                .CueConfig.Socket), e.ToUeVector(), this.inC()) : Log_1.Log.CheckError() && Log_1.Log.Error(
+                "Battle", 79, "GameplayCueMotorcycleFixHook播放失败, interactingTargetLocation为空", [
+                    "ClientEntityId", o.Entity.Id
+                ]) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 79,
+                "GameplayCueMotorcycleFixHook播放失败, 当前探索组件已失效")
     }
     inC() {
         var o = this.EntityHandle.Entity?.GetComponent(1),

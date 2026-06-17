@@ -11,10 +11,12 @@ class BossStateViewConfig {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsBossStateViewConfig(t, s) {
-        return (s || new BossStateViewConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new BossStateViewConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBossStateViewConfig(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new BossStateViewConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new BossStateViewConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     bossStateViewType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -65,7 +67,10 @@ class BossStateViewConfig {
         return t.endObject()
     }
     static createBossStateViewConfig(t, s, i, e, o, a, n) {
-        return BossStateViewConfig.startBossStateViewConfig(t), BossStateViewConfig.addBossStateViewType(t, s), BossStateViewConfig.addTidBossSubTitle(t, i), BossStateViewConfig.addBossStateInfoShowType(t, e), BossStateViewConfig.addTidLevelText(t, o), BossStateViewConfig.addOnlyShowInBattleState(t, a), BossStateViewConfig.addShowDistance(t, n), BossStateViewConfig.endBossStateViewConfig(t)
+        return BossStateViewConfig.startBossStateViewConfig(t), BossStateViewConfig.addBossStateViewType(t, s),
+            BossStateViewConfig.addTidBossSubTitle(t, i), BossStateViewConfig.addBossStateInfoShowType(t, e),
+            BossStateViewConfig.addTidLevelText(t, o), BossStateViewConfig.addOnlyShowInBattleState(t, a),
+            BossStateViewConfig.addShowDistance(t, n), BossStateViewConfig.endBossStateViewConfig(t)
     }
 }
 exports.BossStateViewConfig = BossStateViewConfig;

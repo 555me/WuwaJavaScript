@@ -17,7 +17,12 @@ class TsDecoratorCheckAnimalMoveRange extends UE.BTDecorator_BlueprintBase {
     }
     PerformConditionCheckAI(e, o) {
         var r, n = e.AiController;
-        return n ? (this.IsInitTsVariables || (this.IsInitTsVariables = !0, r = n.CharActorComp.Entity, this.InitRangeInfo(r)), !this.RangeInfo || this.RangeInfo.IsInRange(n.CharActorComp.ActorLocationProxy)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type", e.GetClass().GetName()]), !1)
+        return n ? (this.IsInitTsVariables || (this.IsInitTsVariables = !0, r = n.CharActorComp.Entity, this
+            .InitRangeInfo(r)), !this.RangeInfo || this.RangeInfo.IsInRange(n.CharActorComp
+            .ActorLocationProxy)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29,
+            "错误的Controller类型", ["Type", e.GetClass()
+                .GetName()
+            ]), !1)
     }
     InitRangeInfo(e) {
         var e = e.GetComponent(0),
@@ -34,7 +39,8 @@ class TsDecoratorCheckAnimalMoveRange extends UE.BTDecorator_BlueprintBase {
                 } else if (r.MoveRange) {
                 o = ModelManager_1.ModelManager.CreatureModel.GetEntityData(r.MoveRange);
                 if (o) {
-                    e = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(o.BlueprintType), r = (0, IEntity_1.decompressEntityData)(o, e);
+                    e = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(o.BlueprintType), r = (0,
+                        IEntity_1.decompressEntityData)(o, e);
                     const n = (0, IComponent_1.getComponent)(r.ComponentsData, "RangeComponent"),
                         t = r.Transform;
                     this.SetRangeInfo(n.Shape, t)

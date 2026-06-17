@@ -34,7 +34,8 @@ class FollowShootAimUnit extends HudUnitBase_1.HudUnitBase {
         }
     }
     SetIsAimTarget(t) {
-        this.AFa !== t && (this.AFa = t, this.AFa ? (this.StopTweenAnim(10), this.PlayTweenAnim(9)) : (this.StopTweenAnim(9), this.PlayTweenAnim(10)))
+        this.AFa !== t && (this.AFa = t, this.AFa ? (this.StopTweenAnim(10), this.PlayTweenAnim(9)) : (this
+            .StopTweenAnim(9), this.PlayTweenAnim(10)))
     }
 }
 exports.FollowShootAimUnit = FollowShootAimUnit;

@@ -15,7 +15,8 @@ class ShopRoleOrnamentData {
     }
     InitData(t) {
         if (this.vFi = t, this.pyl.clear(), this.$XC = t.GetRewardOrnamentId(), 0 !== this.$XC) {
-            var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t.GetGoodsData().ItemId);
+            var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t.GetGoodsData()
+                .ItemId);
             if (28 !== e) {
                 e = t.GetPackageRewardId();
                 if (0 !== e) {
@@ -24,14 +25,20 @@ class ShopRoleOrnamentData {
                         for (const i of t.Content) {
                             var r = i[0],
                                 a = i[1];
-                            28 !== ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(r) && this.pyl.set(r, a)
+                            28 !== ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(r) &&
+                                this.pyl.set(r, a)
                         }
                 }
             }
         }
     }
     GetIfCanBuy() {
-        return !(!this.GetPayShopGoods().IfCanBuy() || this.GetPayShopGoods().GetGoodsData()?.HasBuyLimit() && 0 === this.GetPayShopGoods().GetGoodsData()?.GetRemainingCount())
+        return !(!this.GetPayShopGoods()
+            .IfCanBuy() || this.GetPayShopGoods()
+            .GetGoodsData()
+            ?.HasBuyLimit() && 0 === this.GetPayShopGoods()
+            .GetGoodsData()
+            ?.GetRemainingCount())
     }
     GetCurrentGoodsData() {
         return this.vFi
@@ -63,20 +70,24 @@ class ShopRoleOrnamentData {
     }
     GetDiscountText() {
         var t = this.GetCurrentGoodsData();
-        return t.HasDiscount() && 0 < (t = t.GetDiscount()) ? StringUtils_1.StringUtils.Format("-{0}%", t.toString()) : ""
+        return t.HasDiscount() && 0 < (t = t.GetDiscount()) ? StringUtils_1.StringUtils.Format("-{0}%", t
+        .toString()) : ""
     }
     GetDiscountTimeData() {
         var t = this.GetCurrentGoodsData();
         return t.HasDiscount() && 1 === (t = t.GetCountDownData())[0] ? t[1] : void 0
     }
     GetPriceData() {
-        return this.GetCurrentGoodsData().GetPriceData()
+        return this.GetCurrentGoodsData()
+            .GetPriceData()
     }
     GetIfDirect() {
-        return this.GetCurrentGoodsData().IsDirect()
+        return this.GetCurrentGoodsData()
+            .IsDirect()
     }
     GetDirectPriceText() {
-        return this.GetCurrentGoodsData().GetDirectPriceText()
+        return this.GetCurrentGoodsData()
+            .GetDirectPriceText()
     }
     GetRoleOrnamentData() {
         return ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleOrnamentData(this.GetItemId())

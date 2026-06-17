@@ -35,8 +35,10 @@ class InfoDisplayTypeThreeView extends UiTickViewBase_1.UiTickViewBase {
     OnStart() {
         this.sai = new InfoDisplayAudioPlayer_1.InfoDisplayAudioPlayer;
         var e = this.GetItem(5),
-            e = (this.sai.Initialize(e.GetOwner()), this.sai.SetShowTextComponent(this.GetText(3)), ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId());
-        this.Hxt(e), this.sai.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e))
+            e = (this.sai.Initialize(e.GetOwner()), this.sai.SetShowTextComponent(this.GetText(3)),
+                ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId());
+        this.Hxt(e), this.sai.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(
+            e))
     }
     OnBeforeShow() {
         var e = ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId(),
@@ -52,22 +54,30 @@ class InfoDisplayTypeThreeView extends UiTickViewBase_1.UiTickViewBase {
         this.l7e(e), this.cai(e), this.mai(e)
     }
     mai(e) {
-        "" !== ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e) ? (this.GetItem(5).SetUIActive(!0), this.GetItem(7).SetUIActive(!0)) : (this.GetItem(5).SetUIActive(!1), this.GetItem(7).SetUIActive(!1))
+        "" !== ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e) ? (this.GetItem(5)
+            .SetUIActive(!0), this.GetItem(7)
+            .SetUIActive(!0)) : (this.GetItem(5)
+            .SetUIActive(!1), this.GetItem(7)
+            .SetUIActive(!1))
     }
     l7e(e) {
         var i = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayTitle(e),
-            i = (this.GetText(0).SetText(i), ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayDesc(e));
-        this.GetText(2).SetText(i)
+            i = (this.GetText(0)
+                .SetText(i), ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayDesc(e));
+        this.GetText(2)
+            .SetText(i)
     }
     cai(e) {
         e = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayBgStamp(e);
         if ("" !== e) {
-            this.GetItem(9).SetUIActive(!0);
+            this.GetItem(9)
+                .SetUIActive(!0);
             const i = this.GetTexture(8);
             this.SetTextureByPath(e, i, void 0, () => {
                 i.SetSizeFromTexture(), i.SetUIActive(!0)
             })
-        } else this.GetItem(9).SetUIActive(!1)
+        } else this.GetItem(9)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.sai.Destroy();
@@ -78,7 +88,8 @@ class InfoDisplayTypeThreeView extends UiTickViewBase_1.UiTickViewBase {
         this.sai?.OnTick(e)
     }
     async OnBeforeHideAsync() {
-        this.OpenParam?.FadeBeforeHide && await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3)
+        this.OpenParam?.FadeBeforeHide && await ControllerHolder_1.ControllerHolder.LevelLoadingController
+            .WaitOpenLoading(0, 3)
     }
 }
 exports.InfoDisplayTypeThreeView = InfoDisplayTypeThreeView;

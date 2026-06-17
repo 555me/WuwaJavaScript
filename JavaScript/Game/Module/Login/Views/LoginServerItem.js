@@ -11,18 +11,21 @@ const UE = require("ue"),
 class LoginServerItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Pe = void 0, this.Xrc = "", this.ySi = e => {
-            this.Pe && (ModelManager_1.ModelManager.LoginServerModel.CurrentUiSelectSeverData = this.Pe, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectServerItem))
+            this.Pe && (ModelManager_1.ModelManager.LoginServerModel.CurrentUiSelectSeverData = this.Pe,
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectServerItem))
         }, this.ISi = () => {
             this.Oqe()
         }
     }
     GetUsingItem(e) {
-        return this.GetRootItem().GetOwner()
+        return this.GetRootItem()
+            .GetOwner()
     }
     async Init(e) {
-        await super.CreateByActorAsync(e.GetOwner(), void 0, !0).finally(() => {
-            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSelectServerItem, this.ISi)
-        })
+        await super.CreateByActorAsync(e.GetOwner(), void 0, !0)
+            .finally(() => {
+                EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSelectServerItem, this.ISi)
+            })
     }
     ClearItem() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSelectServerItem, this.ISi), this.Destroy()
@@ -41,17 +44,24 @@ class LoginServerItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Oqe() {
-        this.GetExtendToggle(0).SetToggleState(ModelManager_1.ModelManager.LoginServerModel.CurrentUiSelectSeverData === this.Pe ? 1 : 0, !1)
+        this.GetExtendToggle(0)
+            .SetToggleState(ModelManager_1.ModelManager.LoginServerModel.CurrentUiSelectSeverData === this.Pe ?
+                1 : 0, !1)
     }
     Update(e, t) {
-        this.Pe = e, this.Xrc = e.Region, this.GetText(1).SetText(e.name);
+        this.Pe = e, this.Xrc = e.Region, this.GetText(1)
+            .SetText(e.name);
         e = ModelManager_1.ModelManager.LoginServerModel.OnBeginSuggestServerData === this.Pe;
-        this.GetItem(7).SetUIActive(e), this.UpdatePlayerInfo(), this.Oqe()
+        this.GetItem(7)
+            .SetUIActive(e), this.UpdatePlayerInfo(), this.Oqe()
     }
     UpdatePlayerInfo() {
-        var e = ModelManager_1.ModelManager.LoginServerModel.GetLoginLevel(ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid ?? "", this.Xrc),
+        var e = ModelManager_1.ModelManager.LoginServerModel.GetLoginLevel(ModelManager_1.ModelManager
+                .LoginModel.GetSdkLoginConfig()
+                ?.Uid ?? "", this.Xrc),
             t = 0 < e;
-        this.GetItem(4).SetUIActive(t), t && LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "OverSeaServerLv", e)
+        this.GetItem(4)
+            .SetUIActive(t), t && LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "OverSeaServerLv", e)
     }
     OnBeforeDestroy() {
         this.Pe = void 0

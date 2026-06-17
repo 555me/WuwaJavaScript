@@ -17,10 +17,16 @@ class InputLayerHelper {
         }
     }
     Init(e) {
-        this.Bhh = ControllerHolder_1.ControllerHolder.InputController.CreateInputLayer(e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)
+        this.Bhh = ControllerHolder_1.ControllerHolder.InputController.CreateInputLayer(e), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1
+                .EEventName.OnLeaveVehicle, this.E6l)
     }
     Clear() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), this.vq && this.RemoveInputLayer(), this.Bhh && (this.Bhh.Clear(), this.Bhh = void 0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Remove(
+                EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), this.vq && this.RemoveInputLayer(), this.Bhh &&
+            (this.Bhh.Clear(), this.Bhh = void 0)
     }
     AddInputLayer() {
         this.vq || (this.vq = !0, this._rl())
@@ -37,8 +43,11 @@ class InputLayerHelper {
                 var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
                 let e = t?.Id;
                 t = t?.Entity?.CheckGetComponent(246);
-                (e = (e = t && t.VehicleEntity?.Valid ? t.VehicleEntity?.Id : e) ?? 0) !== this.yhf && (this.yhf = e, ControllerHolder_1.ControllerHolder.InputController.RemoveInputLayer(this.Bhh), e) && ControllerHolder_1.ControllerHolder.InputController.AddInputLayer(e, this.Bhh)
-            } else 0 !== this.yhf && (this.yhf = 0, ControllerHolder_1.ControllerHolder.InputController.RemoveInputLayer(this.Bhh))
+                (e = (e = t && t.VehicleEntity?.Valid ? t.VehicleEntity?.Id : e) ?? 0) !== this.yhf && (this.yhf =
+                        e, ControllerHolder_1.ControllerHolder.InputController.RemoveInputLayer(this.Bhh), e) &&
+                    ControllerHolder_1.ControllerHolder.InputController.AddInputLayer(e, this.Bhh)
+            } else 0 !== this.yhf && (this.yhf = 0, ControllerHolder_1.ControllerHolder.InputController
+                .RemoveInputLayer(this.Bhh))
     }
 }
 exports.InputLayerHelper = InputLayerHelper;

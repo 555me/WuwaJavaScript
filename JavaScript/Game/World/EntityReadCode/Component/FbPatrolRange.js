@@ -11,7 +11,8 @@ class FbPatrolRange {
         if (t) return new FbPatrolRange(t)
     }
     get Center() {
-        return this.nIh || (this.nIh = !0, this.n9o = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.center())), this.n9o
+        return this.nIh || (this.nIh = !0, this.n9o = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .center())), this.n9o
     }
     get Radius() {
         return this.sIh || (this.sIh = !0, this.s9o = this.FbDataInternal.radius()), this.s9o

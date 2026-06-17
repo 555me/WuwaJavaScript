@@ -17,7 +17,8 @@ class NavigationRoleSkillTreeToggle extends NavigationToggle_1.NavigationToggle 
         super.OnInit(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectRoleTabOutside, this.SBo)
     }
     OnClear() {
-        super.OnClear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectRoleTabOutside, this.SBo)
+        super.OnClear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectRoleTabOutside, this
+            .SBo)
     }
     OnToggleClick() {
         var e = this.PanelHandle;

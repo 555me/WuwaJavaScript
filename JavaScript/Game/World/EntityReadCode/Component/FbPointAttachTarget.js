@@ -14,7 +14,8 @@ class FbPointAttachTarget {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get RelativePoint() {
-        return this.s$h || (this.s$h = !0, this.a$h = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.relativePoint())), this.a$h
+        return this.s$h || (this.s$h = !0, this.a$h = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .relativePoint())), this.a$h
     }
 }
 exports.FbPointAttachTarget = FbPointAttachTarget;

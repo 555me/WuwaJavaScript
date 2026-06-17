@@ -74,7 +74,8 @@ class CalabashDevelopReward {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsCalabashDevelopReward(t, i) {
-        return (i || new CalabashDevelopReward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CalabashDevelopReward)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     monsterid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -97,7 +98,9 @@ class CalabashDevelopReward {
     }
     developconditionArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     monsterinfoid() {
         var t = this.J7.__offset(this.z7, 10);
@@ -118,7 +121,8 @@ class CalabashDevelopReward {
     handbookbp(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     monsterbodytype() {
         var t = this.J7.__offset(this.z7, 20);
@@ -127,12 +131,14 @@ class CalabashDevelopReward {
     handbookcamera(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     monsternumber(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     interactionradius() {
         var t = this.J7.__offset(this.z7, 26);
@@ -153,17 +159,20 @@ class CalabashDevelopReward {
     specialskillname(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     specialskilldescription(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     specialskillpicturepath(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     visioncooldown() {
         var t = this.J7.__offset(this.z7, 40);
@@ -182,7 +191,9 @@ class CalabashDevelopReward {
     }
     interactarealistArray() {
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     itemaccess() {
         var t = this.J7.__offset(this.z7, 44);

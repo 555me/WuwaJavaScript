@@ -16,22 +16,33 @@ class TuningStandGridLine extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(1)?.SetUIActive(!1), this.GetItem(0)?.SetUIActive(!1)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(0)
+            ?.SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.LevelSequencePlayer = void 0
     }
     Refresh(e, i = 0) {
-        e && (this.GetItem(1)?.SetUIActive(1 === i), this.GetItem(0)?.SetUIActive(2 === i)), e && !this.CurVisible ? (this.CurVisible = !0, this.LevelSequencePlayer?.StopCurrentSequence(), this.LevelSequencePlayer?.PlayLevelSequenceByName("Start")) : !e && this.CurVisible && (this.CurVisible = !1, this.LevelSequencePlayer?.StopCurrentSequence(), this.LevelSequencePlayer?.PlayLevelSequenceByName("Close"))
+        e && (this.GetItem(1)
+                ?.SetUIActive(1 === i), this.GetItem(0)
+                ?.SetUIActive(2 === i)), e && !this.CurVisible ? (this.CurVisible = !0, this.LevelSequencePlayer
+                ?.StopCurrentSequence(), this.LevelSequencePlayer?.PlayLevelSequenceByName("Start")) : !e &&
+            this.CurVisible && (this.CurVisible = !1, this.LevelSequencePlayer?.StopCurrentSequence(), this
+                .LevelSequencePlayer?.PlayLevelSequenceByName("Close"))
     }
     HideLine() {
-        this.CurVisible = !1, this.GetItem(1)?.SetUIActive(!1), this.GetItem(0)?.SetUIActive(!1)
+        this.CurVisible = !1, this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(0)
+            ?.SetUIActive(!1)
     }
 }
 exports.TuningStandGridLine = TuningStandGridLine;
 class TuningStandGridBase extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.Data = e, this.GridType = void 0, this.CurSelected = !1, this.OnToggleHover = () => {}, this.OnToggleUnHover = () => {}, this.OnTogglePress = () => {}, this.OnToggleRelease = () => {}, this.OnToggleCancel = () => {}, this.GridType = e.GridType
+        super(), this.Data = e, this.GridType = void 0, this.CurSelected = !1, this.OnToggleHover = () => {},
+            this.OnToggleUnHover = () => {}, this.OnTogglePress = () => {}, this.OnToggleRelease = () => {},
+            this.OnToggleCancel = () => {}, this.GridType = e.GridType
     }
     OnRefreshGrid() {}
     OnResetGrid() {}

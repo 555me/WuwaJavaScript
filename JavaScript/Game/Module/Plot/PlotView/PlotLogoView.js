@@ -25,7 +25,8 @@ class PlotLogoView extends UiViewBase_1.UiViewBase {
         }), s.Promise
     }
     OnBeforeShow() {
-        this.wk && this.GetTexture(0)?.SetTexture(this.wk)
+        this.wk && this.GetTexture(0)
+            ?.SetTexture(this.wk)
     }
 }
 exports.PlotLogoView = PlotLogoView;

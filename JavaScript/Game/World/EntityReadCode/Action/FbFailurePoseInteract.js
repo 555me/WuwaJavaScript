@@ -14,7 +14,8 @@ class FbFailurePoseInteract {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Rot() {
-        return this.Aph || (this.Aph = !0, this.xph = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.rot())), this.xph
+        return this.Aph || (this.Aph = !0, this.xph = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .rot())), this.xph
     }
 }
 exports.FbFailurePoseInteract = FbFailurePoseInteract;

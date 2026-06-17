@@ -13,10 +13,12 @@ class RotatorComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsRotatorComponent(t, i) {
-        return (i || new RotatorComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RotatorComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRotatorComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RotatorComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RotatorComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -32,19 +34,23 @@ class RotatorComponent {
     }
     rotatorSpeed(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     locationOffset(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     rotationOffset(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     rotationMapping(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     isLocalSpace() {
         var t = this.bb.__offset(this.bb_pos, 18);
@@ -60,7 +66,8 @@ class RotatorComponent {
     }
     interactAction(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (t || new event_rotator_js_1.EventRotator).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new event_rotator_js_1.EventRotator)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     isLockZ() {
         var t = this.bb.__offset(this.bb_pos, 26);

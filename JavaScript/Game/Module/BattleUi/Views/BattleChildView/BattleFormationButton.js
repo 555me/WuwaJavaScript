@@ -14,10 +14,12 @@ class BattleFormationButton extends BattleEntranceButton_1.BattleEntranceButton 
         super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, UE.UISprite])
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicleRideSharing, this.zBl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicleRideSharing, this.JBl)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicleRideSharing, this.zBl),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicleRideSharing, this.JBl)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicleRideSharing, this.zBl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicleRideSharing, this.JBl)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicleRideSharing, this.zBl),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicleRideSharing, this.JBl)
     }
     Initialize(e) {
         super.Initialize(e), this.AddEvents()

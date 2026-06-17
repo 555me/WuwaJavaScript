@@ -21,11 +21,19 @@ class KurotatoEndlessHistoryPanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i = e.HasHistory;
-        if (this.GetItem(5)?.SetUIActive(i), this.GetItem(6)?.SetUIActive(!i), i) {
-            this.GetText(0)?.SetText(e.HistoryKillNum.toString()), this.GetText(1)?.SetText(e.HistoryWave.toString());
-            var i = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoRoleData(e.HistoryRoleId),
+        if (this.GetItem(5)
+            ?.SetUIActive(i), this.GetItem(6)
+            ?.SetUIActive(!i), i) {
+            this.GetText(0)
+                ?.SetText(e.HistoryKillNum.toString()), this.GetText(1)
+                ?.SetText(e.HistoryWave.toString());
+            var i = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+                .GetActivityData()
+                .GetKurotatoRoleData(e.HistoryRoleId),
                 t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i.RealRoleSkinId),
-                t = (this.SetTextureByPath(t.RoleHeadIconLarge, this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Name), ConfigManager_1.ConfigManager.KurotatoConfig.GetWaveLevelConfigList());
+                t = (this.SetTextureByPath(t.RoleHeadIconLarge, this.GetTexture(2)), LguiUtil_1.LguiUtil
+                    .SetLocalTextNew(this.GetText(3), i.Name), ConfigManager_1.ConfigManager.KurotatoConfig
+                    .GetWaveLevelConfigList());
             for (const r of t)
                 if (r.WaveRange[0] <= e.HistoryWave && e.HistoryWave <= r.WaveRange[1]) {
                     this.SetTextureByPath(r.Icon, this.GetTexture(4));

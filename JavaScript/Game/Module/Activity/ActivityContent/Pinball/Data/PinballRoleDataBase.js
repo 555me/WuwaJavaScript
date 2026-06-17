@@ -33,9 +33,18 @@ class PinballRoleDataBase {
     }
     UpdateAttribute() {
         this.Attributes.clear();
-        var t = this.GetConfig().GradeUpGroup,
-            t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleLevelConfigByGroupIdAndLevel(t, this.Level);
-        t && (t = t.Prop, t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleAttrConfigById(t)) && (this.Attributes.set(2, t.LifeMax), this.Attributes.set(3, t.Atk), this.Attributes.set(4, t.Def), this.Attributes.set(5, t.EnergyEfficiency), this.Attributes.set(6, t.Crit), this.Attributes.set(7, t.CritDamage), this.Attributes.set(8, t.DamageChange), this.Attributes.set(9, t.DamageChangeAuto), this.Attributes.set(10, t.DamageChangeStrong), this.Attributes.set(11, t.DamageChangeSkill), this.Attributes.set(12, t.DamageChangeSprint), this.Attributes.set(13, t.DamageChangeSummon), this.Attributes.set(14, t.HealEfficiency), this.Attributes.set(15, t.ProtectEfficiency), this.Attributes.set(16, t.EnergyRecoverSpeed), this.AddWeaponAttribute())
+        var t = this.GetConfig()
+            .GradeUpGroup,
+            t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleLevelConfigByGroupIdAndLevel(t, this
+                .Level);
+        t && (t = t.Prop, t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleAttrConfigById(t)) && (this
+            .Attributes.set(2, t.LifeMax), this.Attributes.set(3, t.Atk), this.Attributes.set(4, t.Def), this
+            .Attributes.set(5, t.EnergyEfficiency), this.Attributes.set(6, t.Crit), this.Attributes.set(7, t
+                .CritDamage), this.Attributes.set(8, t.DamageChange), this.Attributes.set(9, t
+            .DamageChangeAuto), this.Attributes.set(10, t.DamageChangeStrong), this.Attributes.set(11, t
+                .DamageChangeSkill), this.Attributes.set(12, t.DamageChangeSprint), this.Attributes.set(13, t
+                .DamageChangeSummon), this.Attributes.set(14, t.HealEfficiency), this.Attributes.set(15, t
+                .ProtectEfficiency), this.Attributes.set(16, t.EnergyRecoverSpeed), this.AddWeaponAttribute())
     }
     AddWeaponAttribute() {
         var t = this.GetWeaponData();

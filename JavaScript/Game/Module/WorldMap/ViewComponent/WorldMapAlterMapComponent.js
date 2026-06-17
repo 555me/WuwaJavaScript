@@ -10,9 +10,10 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     MapComponent_1 = require("../../Map/Base/MapComponent");
 class WorldMapAlterMapComponent extends MapComponent_1.MapComponent {
     constructor() {
-        super(...arguments), this.WorldMapViewPlaySequenceFunction = void 0, this.InverseTowerCtrlRoot = void 0, this.AUc = void 0, this.$An = e => {
-            "Invert" === e && (this.AUc?.SetResult(!0), this.AUc = void 0)
-        }
+        super(...arguments), this.WorldMapViewPlaySequenceFunction = void 0, this.InverseTowerCtrlRoot = void 0,
+            this.AUc = void 0, this.$An = e => {
+                "Invert" === e && (this.AUc?.SetResult(!0), this.AUc = void 0)
+            }
     }
     get ComponentType() {
         return 9
@@ -26,20 +27,30 @@ class WorldMapAlterMapComponent extends MapComponent_1.MapComponent {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
     }
     OnDisable() {
-        this.PUc(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
+        this.PUc(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this
+            .$An)
     }
     PUc() {
         this.AUc?.SetResult(!1), this.AUc = void 0
     }
     async ChangeMapAsync(e, t) {
         var i = this.NYa.Map;
-        i.UnBindMapTileDelegate(), ControllerHolder_1.ControllerHolder.WorldMapController.ClearFocalMarkItem(), this.NYa.CancelAllTasks(), this.NYa.ReloadComponent(8), void 0 !== t && e === i.MapId && (this.InverseTowerCtrlRoot.SetUIActive(!0), this.PUc(), this.AUc = new CustomPromise_1.CustomPromise, this.WorldMapViewPlaySequenceFunction?.("InverTower", !0).then(() => {
-            this.InverseTowerCtrlRoot.SetUIActive(!1)
-        })), await this.xUc(e, t)
+        i.UnBindMapTileDelegate(), ControllerHolder_1.ControllerHolder.WorldMapController.ClearFocalMarkItem(),
+            this.NYa.CancelAllTasks(), this.NYa.ReloadComponent(8), void 0 !== t && e === i.MapId && (this
+                .InverseTowerCtrlRoot.SetUIActive(!0), this.PUc(), this.AUc = new CustomPromise_1.CustomPromise,
+                this.WorldMapViewPlaySequenceFunction?.("InverTower", !0)
+                .then(() => {
+                    this.InverseTowerCtrlRoot.SetUIActive(!1)
+                })), await this.xUc(e, t)
     }
     async xUc(e, t) {
         var i;
-        !1 === await this.AUc?.Promise ? this.AUc = void 0 : (i = this.NYa.Map, ModelManager_1.ModelManager.WorldMapModel.SetWorldMapSelectedGravity(e, t), await i.ChangeMapAsync(e, ModelManager_1.ModelManager.WorldMapModel.WorldMapSelectGravity ?? 1), this.NYa.MapId = e, this.NYa.RecalculateMapSize(), this.NYa.ReloadComponent(2), this.NYa.MultiFloorComponent.Reset(), this.NYa.Reset(void 0 === t), this.NYa.WorldMapStreamingComponent.BindAll(i.GetAllMapTileItems()), this.NYa.WorldMapStreamingComponent.Update())
+        !1 === await this.AUc?.Promise ? this.AUc = void 0 : (i = this.NYa.Map, ModelManager_1.ModelManager
+            .WorldMapModel.SetWorldMapSelectedGravity(e, t), await i.ChangeMapAsync(e, ModelManager_1
+                .ModelManager.WorldMapModel.WorldMapSelectGravity ?? 1), this.NYa.MapId = e, this.NYa
+            .RecalculateMapSize(), this.NYa.ReloadComponent(2), this.NYa.MultiFloorComponent.Reset(), this
+            .NYa.Reset(void 0 === t), this.NYa.WorldMapStreamingComponent.BindAll(i.GetAllMapTileItems()),
+            this.NYa.WorldMapStreamingComponent.Update())
     }
     ChangeMapGravity() {
         var e = ModelManager_1.ModelManager.WorldMapModel.WorldMapGravity;

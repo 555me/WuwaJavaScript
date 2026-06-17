@@ -11,10 +11,12 @@ class ChangeEntityCamp {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsChangeEntityCamp(t, a) {
-        return (a || new ChangeEntityCamp).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new ChangeEntityCamp)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeEntityCamp(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ChangeEntityCamp).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ChangeEntityCamp)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     targetEntity() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ChangeEntityCamp {
         return t.endObject()
     }
     static createChangeEntityCamp(t, a, e) {
-        return ChangeEntityCamp.startChangeEntityCamp(t), ChangeEntityCamp.addTargetEntity(t, a), ChangeEntityCamp.addCamp(t, e), ChangeEntityCamp.endChangeEntityCamp(t)
+        return ChangeEntityCamp.startChangeEntityCamp(t), ChangeEntityCamp.addTargetEntity(t, a), ChangeEntityCamp
+            .addCamp(t, e), ChangeEntityCamp.endChangeEntityCamp(t)
     }
 }
 exports.ChangeEntityCamp = ChangeEntityCamp;

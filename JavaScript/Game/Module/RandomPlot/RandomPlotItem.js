@@ -25,7 +25,10 @@ class RandomPlotItem {
     }
     PlayRandomPlot() {
         var e, t, r = Time_1.Time.PlayerTime;
-        r < this.TJd || 0 === (t = this.MJd) || (e = Math.random(), t < 1 && t < e) || (t = this.IJd.length, e = Math.random(), e = MathUtils_1.MathUtils.Clamp(Math.floor(e * t), 0, t - 1), t = this.IJd[e], ControllerHolder_1.ControllerHolder.FlowController.StartFlow(t.FlowListName, t.FlowId, t.StateId), this.TJd = r + this.EJd)
+        r < this.TJd || 0 === (t = this.MJd) || (e = Math.random(), t < 1 && t < e) || (t = this.IJd.length, e =
+            Math.random(), e = MathUtils_1.MathUtils.Clamp(Math.floor(e * t), 0, t - 1), t = this.IJd[e],
+            ControllerHolder_1.ControllerHolder.FlowController.StartFlow(t.FlowListName, t.FlowId, t.StateId),
+            this.TJd = r + this.EJd)
     }
 }
 exports.RandomPlotItem = RandomPlotItem;

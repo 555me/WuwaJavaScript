@@ -11,7 +11,8 @@ class FbActorInitialMontage {
         if (t) return new FbActorInitialMontage(t)
     }
     get MontageId() {
-        return this.Rfh || (this.Rfh = !0, this.wfh = FbMontageId_1.FbMontageId.Create(this.FbDataInternal.montageId())), this.wfh
+        return this.Rfh || (this.Rfh = !0, this.wfh = FbMontageId_1.FbMontageId.Create(this.FbDataInternal
+            .montageId())), this.wfh
     }
 }
 exports.FbActorInitialMontage = FbActorInitialMontage;

@@ -8,7 +8,8 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class RogueTaskRoleItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, s) {
-        super(), this.RoleId = 0, this.IsLock = !0, this.LevelSequencePlayer = void 0, this.RoleId = e, this.IsLock = s
+        super(), this.RoleId = 0, this.IsLock = !0, this.LevelSequencePlayer = void 0, this.RoleId = e, this
+            .IsLock = s
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -18,7 +19,8 @@ class RogueTaskRoleItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
-        this.GetItem(1)?.SetUIActive(this.IsLock);
+        this.GetItem(1)
+            ?.SetUIActive(this.IsLock);
         var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId);
         this.SetTextureByPath(e.FormationRoleCard, this.GetTexture(0))
     }

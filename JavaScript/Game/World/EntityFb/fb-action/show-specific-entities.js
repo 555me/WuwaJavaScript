@@ -11,10 +11,12 @@ class ShowSpecificEntities {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsShowSpecificEntities(t, i) {
-        return (i || new ShowSpecificEntities).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ShowSpecificEntities)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsShowSpecificEntities(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ShowSpecificEntities).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ShowSpecificEntities)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityIds(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class ShowSpecificEntities {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     delayShow() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -53,7 +57,8 @@ class ShowSpecificEntities {
         return t.endObject()
     }
     static createShowSpecificEntities(t, i, e) {
-        return ShowSpecificEntities.startShowSpecificEntities(t), ShowSpecificEntities.addEntityIds(t, i), ShowSpecificEntities.addDelayShow(t, e), ShowSpecificEntities.endShowSpecificEntities(t)
+        return ShowSpecificEntities.startShowSpecificEntities(t), ShowSpecificEntities.addEntityIds(t, i),
+            ShowSpecificEntities.addDelayShow(t, e), ShowSpecificEntities.endShowSpecificEntities(t)
     }
 }
 exports.ShowSpecificEntities = ShowSpecificEntities;

@@ -12,10 +12,12 @@ class PasserbyNpcSplineMove {
         return this.bb_pos = e, this.bb = s, this
     }
     static getRootAsPasserbyNpcSplineMove(e, s) {
-        return (s || new PasserbyNpcSplineMove).__init(e.readInt32(e.position()) + e.position(), e)
+        return (s || new PasserbyNpcSplineMove)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPasserbyNpcSplineMove(e, s) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PasserbyNpcSplineMove).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PasserbyNpcSplineMove)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class PasserbyNpcSplineMove {
     }
     routes(e, s) {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? (s || new passerby_npc_spline_js_1.PasserbyNpcSpline).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + t) + 4 * e), this.bb) : void 0
+        return t ? (s || new passerby_npc_spline_js_1.PasserbyNpcSpline)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + t) + 4 * e), this.bb) : void 0
     }
     routesLength() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class PasserbyNpcSplineMove {
         return e.endObject()
     }
     static createPasserbyNpcSplineMove(e, s, t) {
-        return PasserbyNpcSplineMove.startPasserbyNpcSplineMove(e), PasserbyNpcSplineMove.addType(e, s), PasserbyNpcSplineMove.addRoutes(e, t), PasserbyNpcSplineMove.endPasserbyNpcSplineMove(e)
+        return PasserbyNpcSplineMove.startPasserbyNpcSplineMove(e), PasserbyNpcSplineMove.addType(e, s),
+            PasserbyNpcSplineMove.addRoutes(e, t), PasserbyNpcSplineMove.endPasserbyNpcSplineMove(e)
     }
 }
 exports.PasserbyNpcSplineMove = PasserbyNpcSplineMove;

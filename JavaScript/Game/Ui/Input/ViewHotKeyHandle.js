@@ -13,11 +13,21 @@ const Info_1 = require("../../../Core/Common/Info"),
     UiManager_1 = require("../UiManager");
 class ViewHotKeyHandle {
     constructor(i) {
-        this.ConfigId = void 0, this.ActionName = void 0, this.InputControllerType = 0, this.DefaultViewName = void 0, this.ViewParam = [], this.IsPressTrigger = !0, this.PressStartTime = 0, this.PressTriggerTime = 0, this.IsReleaseTrigger = !1, this.ReleaseInvalidTime = 0, this.IsPressClose = !1, this.IsReleaseClose = !1, this.uti = void 0, this.Xya = void 0, this.Smr = void 0, this.gJa = void 0, this.rPm = void 0, this.Yya = void 0, this.Jya = 0, this.OnInputAction = (i, t) => {
-            !this.zya() || this.rPm?.(i, t) || (0 === t ? this.Press() : 1 === t && this.Release())
-        }, this.Zya = () => {
-            this.eIa(), this.xmr()
-        }, this.ConfigId = i.ConfigId, this.ActionName = i.ActionName, this.InputControllerType = i.InputControllerType, this.DefaultViewName = i.ViewName, this.ViewParam = i.ViewParam, this.IsPressTrigger = i.IsPressTrigger, this.PressStartTime = i.PressStartTime, this.PressTriggerTime = i.PressTriggerTime, this.IsReleaseTrigger = i.IsReleaseTrigger, this.ReleaseInvalidTime = i.ReleaseInvalidTime, this.IsPressClose = i.IsPressClose, this.IsReleaseClose = i.IsReleaseClose, this.uti = i.OpenViewCallback, this.Xya = i.CloseViewCallback, this.Smr = i.IsAllowOpenViewByShortcutKey, this.gJa = i.IsAllowCloseViewByShortcutKey, this.rPm = i.IsLockShortcutKey
+        this.ConfigId = void 0, this.ActionName = void 0, this.InputControllerType = 0, this.DefaultViewName =
+            void 0, this.ViewParam = [], this.IsPressTrigger = !0, this.PressStartTime = 0, this.PressTriggerTime =
+            0, this.IsReleaseTrigger = !1, this.ReleaseInvalidTime = 0, this.IsPressClose = !1, this
+            .IsReleaseClose = !1, this.uti = void 0, this.Xya = void 0, this.Smr = void 0, this.gJa = void 0, this
+            .rPm = void 0, this.Yya = void 0, this.Jya = 0, this.OnInputAction = (i, t) => {
+                !this.zya() || this.rPm?.(i, t) || (0 === t ? this.Press() : 1 === t && this.Release())
+            }, this.Zya = () => {
+                this.eIa(), this.xmr()
+            }, this.ConfigId = i.ConfigId, this.ActionName = i.ActionName, this.InputControllerType = i
+            .InputControllerType, this.DefaultViewName = i.ViewName, this.ViewParam = i.ViewParam, this
+            .IsPressTrigger = i.IsPressTrigger, this.PressStartTime = i.PressStartTime, this.PressTriggerTime = i
+            .PressTriggerTime, this.IsReleaseTrigger = i.IsReleaseTrigger, this.ReleaseInvalidTime = i
+            .ReleaseInvalidTime, this.IsPressClose = i.IsPressClose, this.IsReleaseClose = i.IsReleaseClose, this
+            .uti = i.OpenViewCallback, this.Xya = i.CloseViewCallback, this.Smr = i.IsAllowOpenViewByShortcutKey,
+            this.gJa = i.IsAllowCloseViewByShortcutKey, this.rPm = i.IsLockShortcutKey
     }
     get ViewName() {
         return this.DefaultViewName
@@ -50,17 +60,21 @@ class ViewHotKeyHandle {
         this.Xya = i
     }
     Press() {
-        !this.ViewName || StringUtils_1.StringUtils.IsBlank(this.ViewName) || (this.Jya = Time_1.Time.WorldTime, this.IsPressTrigger && this.tIa(), this.IsPressClose && this.wmr())
+        !this.ViewName || StringUtils_1.StringUtils.IsBlank(this.ViewName) || (this.Jya = Time_1.Time.WorldTime,
+            this.IsPressTrigger && this.tIa(), this.IsPressClose && this.wmr())
     }
     Release() {
         var i;
-        this.eIa(), this.IsReleaseTrigger && (i = Time_1.Time.WorldTime, this.ReleaseInvalidTime <= 0 || i - this.Jya <= this.ReleaseInvalidTime) && this.xmr(), this.IsReleaseClose && this.wmr()
+        this.eIa(), this.IsReleaseTrigger && (i = Time_1.Time.WorldTime, this.ReleaseInvalidTime <= 0 || i - this
+            .Jya <= this.ReleaseInvalidTime) && this.xmr(), this.IsReleaseClose && this.wmr()
     }
     tIa() {
-        return this.PressTriggerTime <= 0 ? this.xmr() : (this.eIa(), this.Yya = TimerSystem_1.GameplayTimerSystem.Delay(this.Zya, this.PressTriggerTime), !1)
+        return this.PressTriggerTime <= 0 ? this.xmr() : (this.eIa(), this.Yya = TimerSystem_1.GameplayTimerSystem
+            .Delay(this.Zya, this.PressTriggerTime), !1)
     }
     eIa() {
-        this.Yya && TimerSystem_1.GameplayTimerSystem.Has(this.Yya) && TimerSystem_1.GameplayTimerSystem.Remove(this.Yya), this.Yya = void 0
+        this.Yya && TimerSystem_1.GameplayTimerSystem.Has(this.Yya) && TimerSystem_1.GameplayTimerSystem.Remove(this
+            .Yya), this.Yya = void 0
     }
     xmr() {
         if (UiManager_1.UiManager.IsViewOpen(this.ViewName)) return !1;
@@ -74,13 +88,17 @@ class ViewHotKeyHandle {
         return !0
     }
     wmr() {
-        return !(!UiManager_1.UiManager.IsViewOpen(this.ViewName) || !UiManager_1.UiManager.IsViewShow(this.ViewName) || ModelManager_1.ModelManager.LoadingModel.IsLoading || void 0 !== this.gJa && !this.gJa() || (this.$Oe(), 0))
+        return !(!UiManager_1.UiManager.IsViewOpen(this.ViewName) || !UiManager_1.UiManager.IsViewShow(this
+                .ViewName) || ModelManager_1.ModelManager.LoadingModel.IsLoading || void 0 !== this.gJa && !this
+            .gJa() || (this.$Oe(), 0))
     }
     YHt() {
-        !this.ViewName || StringUtils_1.StringUtils.IsBlank(this.ViewName) || (this.uti ? this.uti() : this.OnOpenViewImplement())
+        !this.ViewName || StringUtils_1.StringUtils.IsBlank(this.ViewName) || (this.uti ? this.uti() : this
+            .OnOpenViewImplement())
     }
     $Oe() {
-        !this.ViewName || StringUtils_1.StringUtils.IsBlank(this.ViewName) || (this.Xya ? this.Xya() : UiManager_1.UiManager.CloseView(this.ViewName))
+        !this.ViewName || StringUtils_1.StringUtils.IsBlank(this.ViewName) || (this.Xya ? this.Xya() : UiManager_1
+            .UiManager.CloseView(this.ViewName))
     }
     sUl() {
         var i = ModelManager_1.ModelManager.InputDistributeModel?.GetNotAllowFightInputViewNameSet();

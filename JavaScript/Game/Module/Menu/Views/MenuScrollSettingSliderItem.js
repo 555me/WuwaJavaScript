@@ -16,7 +16,8 @@ class MenuScrollSettingSliderItem extends MenuScrollSettingBaseItem_1.MenuScroll
         }, this.dbi = () => {
             this.GetItemClickLimit(this.GetSlider(1)) || this.Cbi()
         }, this.mbi = (t, i = !0) => {
-            this.GetSlider(1).SetValue(t, i), this.gbi(t, i)
+            this.GetSlider(1)
+                .SetValue(t, i), this.gbi(t, i)
         }, this.Cbi = () => {
             ModelManager_1.ModelManager.MenuModel.IsEdited = !0, this.PlaySequenceByName("Flashing")
         }
@@ -33,16 +34,20 @@ class MenuScrollSettingSliderItem extends MenuScrollSettingBaseItem_1.MenuScroll
         ]
     }
     OnStart() {
-        this.GetSlider(1).SetCanClickWhenDisable(!0), this.fbi()
+        this.GetSlider(1)
+            .SetCanClickWhenDisable(!0), this.fbi()
     }
     OnClear() {
-        this.GetSlider(1).OnValueChangeCb?.Unbind(), this.GetSlider(1).OnEndDragCb?.Unbind(), this.Data && (this.Data = void 0)
+        this.GetSlider(1)
+            .OnValueChangeCb?.Unbind(), this.GetSlider(1)
+            .OnEndDragCb?.Unbind(), this.Data && (this.Data = void 0)
     }
     Update(t, i) {
         this.Data = t, this.mGe(), i || this.tOt(), this.sxi(), this.cHa(), this.RefreshDetailSprite()
     }
     mGe() {
-        this.GetText(0).ShowTextNew(this.Data.FunctionName ?? "")
+        this.GetText(0)
+            .ShowTextNew(this.Data.FunctionName ?? "")
     }
     tOt() {
         var t = this.Data.SliderRange,
@@ -51,27 +56,43 @@ class MenuScrollSettingSliderItem extends MenuScrollSettingBaseItem_1.MenuScroll
             e = ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(this.Data.FunctionId),
             e = MathUtils_1.MathUtils.GetFloatPointFloor(e, this.Data.SliderDigits),
             s = this.GetSlider(1);
-        s.GetRootComponent()?.SetUIActive(!0), s.SetMaxValue(t, !0, !1), s.SetMinValue(i, !0, !1), this.mbi(MathUtils_1.MathUtils.Clamp(e, i, t), !1)
+        s.GetRootComponent()
+            ?.SetUIActive(!0), s.SetMaxValue(t, !0, !1), s.SetMinValue(i, !0, !1), this.mbi(MathUtils_1
+                .MathUtils.Clamp(e, i, t), !1)
     }
     fbi() {
-        this.GetSlider(1)?.OnValueChangeCb.Bind(this.cbi), this.GetSlider(1)?.OnEndDragCb.Bind(this.dbi)
+        this.GetSlider(1)
+            ?.OnValueChangeCb.Bind(this.cbi), this.GetSlider(1)
+            ?.OnEndDragCb.Bind(this.dbi)
     }
     gbi(t, i = !0) {
         t = MenuTool_1.FunctionItemViewTool.GetSliderDisplayValue(this.Data, t);
-        this.GetText(2).SetText(t.toString()), i && this.FireSaveMenuChange(t)
+        this.GetText(2)
+            .SetText(t.toString()), i && this.FireSaveMenuChange(t)
     }
     SetInteractionActive(t) {
-        this.GetSlider(1).SetSelfInteractive(t), t || (this.ubi = this.GetSlider(1).GetValue())
+        this.GetSlider(1)
+            .SetSelfInteractive(t), t || (this.ubi = this.GetSlider(1)
+                .GetValue())
     }
     OnSetDetailVisible(t) {
-        this.GetItem(3)?.SetUIActive(t), this.Data && this.Data.CanClickWhenDisable && !this.Data.GetEnable() && (t = t ? UE.Color.FromHex(MenuDefine_1.DETAIL_SPRITE_VISIBLE_COLOR_SRGB) : UE.Color.FromHex("FFFFFFFF"), this.GetSprite(5).SetColor(t), this.GetUiExtendToggleSpriteTransition(6).TransitionState.UnDetermineUnHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(6).TransitionState.UnDetermineHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(6).TransitionState.UnDeterminePressedState.Color = t)
+        this.GetItem(3)
+            ?.SetUIActive(t), this.Data && this.Data.CanClickWhenDisable && !this.Data.GetEnable() && (t = t ?
+                UE.Color.FromHex(MenuDefine_1.DETAIL_SPRITE_VISIBLE_COLOR_SRGB) : UE.Color.FromHex("FFFFFFFF"),
+                this.GetSprite(5)
+                .SetColor(t), this.GetUiExtendToggleSpriteTransition(6)
+                .TransitionState.UnDetermineUnHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(6)
+                .TransitionState.UnDetermineHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(6)
+                .TransitionState.UnDeterminePressedState.Color = t)
     }
     sxi() {
         var t, i;
-        this.Data && this.Data.HasDetailText() && (t = this.GetText(4), i = this.Data.GetDetailTextId(), LguiUtil_1.LguiUtil.SetLocalTextNew(t, i))
+        this.Data && this.Data.HasDetailText() && (t = this.GetText(4), i = this.Data.GetDetailTextId(),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(t, i))
     }
     cHa() {
-        this.Data && this.GetSprite(5)?.SetUIActive(this.Data.ShowHelpBtn())
+        this.Data && this.GetSprite(5)
+            ?.SetUIActive(this.Data.ShowHelpBtn())
     }
     async RefreshDetailSprite() {
         this.Data && await this.SetToggleSprite(...this.Data.GetDetailSpritePath(), 6, 5)

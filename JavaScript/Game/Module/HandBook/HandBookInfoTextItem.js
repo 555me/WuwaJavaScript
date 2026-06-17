@@ -14,7 +14,8 @@ class HandBookInfoTextItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(0).SetText(this.Content)
+        this.GetText(0)
+            .SetText(this.Content)
     }
 }
 exports.HandBookInfoTextItem = HandBookInfoTextItem;

@@ -19,7 +19,12 @@ class SurvivorsRogueRoleInfoItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {}
     Refresh(e, i) {
         var r, e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(e);
-        e && (r = (e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.TrialRoleId))?.GetRoleConfig()) && (this.SetTextureShowUntilLoaded(r.FormationRoleCard, this.GetTexture(0)), this.GetText(1).SetText(e.GetName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), SurvivorsRogueUiDefine_1.SURVIVORS_LV_KEY, i), this.GetText(2).SetUIActive(!0))
+        e && (r = (e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.TrialRoleId))
+            ?.GetRoleConfig()) && (this.SetTextureShowUntilLoaded(r.FormationRoleCard, this.GetTexture(0)),
+            this.GetText(1)
+            .SetText(e.GetName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2),
+                SurvivorsRogueUiDefine_1.SURVIVORS_LV_KEY, i), this.GetText(2)
+            .SetUIActive(!0))
     }
 }
 exports.SurvivorsRogueRoleInfoItem = SurvivorsRogueRoleInfoItem;

@@ -16,7 +16,8 @@ class GuideFromMontage {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsGuideFromMontage(t, e) {
-        return (e || new GuideFromMontage).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new GuideFromMontage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     eventgroupid() {
         var t = this.J7.__offset(this.z7, 4);

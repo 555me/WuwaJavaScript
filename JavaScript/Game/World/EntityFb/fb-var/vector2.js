@@ -11,10 +11,12 @@ class Vector2 {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsVector2(t, e) {
-        return (e || new Vector2).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new Vector2)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVector2(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Vector2).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Vector2)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     x() {
         var t = this.bb.__offset(this.bb_pos, 4);

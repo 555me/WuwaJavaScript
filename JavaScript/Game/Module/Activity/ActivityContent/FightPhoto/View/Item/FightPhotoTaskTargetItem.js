@@ -17,7 +17,9 @@ class FightPhotoTaskTargetItem extends GridProxyAbstract_1.GridProxyAbstract {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t)
     }
     SetIsFinished(t) {
-        this.GetSprite(1).SetUIActive(t), this.GetSprite(0).SetUIActive(!t)
+        this.GetSprite(1)
+            .SetUIActive(t), this.GetSprite(0)
+            .SetUIActive(!t)
     }
 }
 exports.FightPhotoTaskTargetItem = FightPhotoTaskTargetItem;

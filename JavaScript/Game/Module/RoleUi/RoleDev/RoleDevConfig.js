@@ -6,15 +6,19 @@ const Log_1 = require("../../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
     PropertyIndexById_1 = require("../../../../Core/Define/ConfigQuery/PropertyIndexById"),
     RoleDevCulProjectConfigById_1 = require("../../../../Core/Define/ConfigQuery/RoleDevCulProjectConfigById"),
-    RoleDevCultivateProjectByProjectProjectId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevCultivateProjectByProjectProjectId"),
+    RoleDevCultivateProjectByProjectProjectId_1 = require(
+        "../../../../Core/Define/ConfigQuery/RoleDevCultivateProjectByProjectProjectId"),
     RoleDevItemJumpGroupByItemId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevItemJumpGroupByItemId"),
     RoleDevLevelLimitAll_1 = require("../../../../Core/Define/ConfigQuery/RoleDevLevelLimitAll"),
-    RoleDevPhantomJumpGroupByPhantomId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevPhantomJumpGroupByPhantomId"),
+    RoleDevPhantomJumpGroupByPhantomId_1 = require(
+        "../../../../Core/Define/ConfigQuery/RoleDevPhantomJumpGroupByPhantomId"),
     RoleDevProjectByRoleId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevProjectByRoleId"),
-    RoleDevProsRoleItemByItemGroupId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevProsRoleItemByItemGroupId"),
+    RoleDevProsRoleItemByItemGroupId_1 = require(
+    "../../../../Core/Define/ConfigQuery/RoleDevProsRoleItemByItemGroupId"),
     RoleDevTypeManageByItemType_1 = require("../../../../Core/Define/ConfigQuery/RoleDevTypeManageByItemType"),
     RoleDevWeaponItemByWeaponType_1 = require("../../../../Core/Define/ConfigQuery/RoleDevWeaponItemByWeaponType"),
-    RoleDevWeaponJumpGroupByWeaponId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevWeaponJumpGroupByWeaponId"),
+    RoleDevWeaponJumpGroupByWeaponId_1 = require(
+    "../../../../Core/Define/ConfigQuery/RoleDevWeaponJumpGroupByWeaponId"),
     ConfigBase_1 = require("../../../../Core/Framework/ConfigBase"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     TimeUtil_1 = require("../../../Common/TimeUtil");
@@ -32,8 +36,10 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
             });
             var r = {
                 Id: t.s5n,
-                ProspectBeginTime: Number(MathUtils_1.MathUtils.LongToBigInt(t.nmd)) / TimeUtil_1.TimeUtil.InverseMillisecond,
-                ProspectEndTime: Number(MathUtils_1.MathUtils.LongToBigInt(t.smd)) / TimeUtil_1.TimeUtil.InverseMillisecond,
+                ProspectBeginTime: Number(MathUtils_1.MathUtils.LongToBigInt(t.nmd)) / TimeUtil_1.TimeUtil
+                    .InverseMillisecond,
+                ProspectEndTime: Number(MathUtils_1.MathUtils.LongToBigInt(t.smd)) / TimeUtil_1.TimeUtil
+                    .InverseMillisecond,
                 TypeId: t.tTs,
                 GachaId: t.t9n,
                 SpecialGachaId: o,
@@ -70,9 +76,11 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
         Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevProject表无效roleId", ["roleId", e])
     }
     GetCultivateProjectConfig(e) {
-        var o = RoleDevCultivateProjectByProjectProjectId_1.configRoleDevCultivateProjectByProjectProjectId.GetConfig(e);
+        var o = RoleDevCultivateProjectByProjectProjectId_1.configRoleDevCultivateProjectByProjectProjectId
+            .GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevCultivateProject表无效cultivateProjectId", ["cultivateProjectId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevCultivateProject表无效cultivateProjectId",
+            ["cultivateProjectId", e])
     }
     GetLevelLimitConfigList() {
         var e = RoleDevLevelLimitAll_1.configRoleDevLevelLimitAll.GetConfigList();
@@ -91,7 +99,9 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
     GetPhantomJumpGroupConfig(e) {
         var o = RoleDevPhantomJumpGroupByPhantomId_1.configRoleDevPhantomJumpGroupByPhantomId.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevPhantomJumpGroup表无效fetterGroupId", ["fetterGroupId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevPhantomJumpGroup表无效fetterGroupId", [
+            "fetterGroupId", e
+        ])
     }
     GetPropertyIndexConfigByIndex(e) {
         var o = PropertyIndexById_1.configPropertyIndexById.GetConfig(e);
@@ -100,12 +110,15 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
     }
     GetWeaponRecommendListConfig(e) {
         var o = RoleDevProjectByRoleId_1.configRoleDevProjectByRoleId.GetConfig(e);
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevProject表无效roleId", ["roleId", e]), []) : o.RecommandWeapon
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88,
+            "RoleDevProject表无效roleId", ["roleId", e]), []) : o.RecommandWeapon
     }
     GetWeaponJumpGroupConfigByWeaponId(e) {
         var o = RoleDevWeaponJumpGroupByWeaponId_1.configRoleDevWeaponJumpGroupByWeaponId.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevWeaponJumpGroup表无效weaponId", ["weaponId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevWeaponJumpGroup表无效weaponId", [
+            "weaponId", e
+        ])
     }
     HasRoleDevProsListConfig(e) {
         return this.Lwg.has(e)
@@ -121,17 +134,23 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
     GetRoleDevProsProjectConfig(e) {
         var o = this.yTg.get(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "服务器Proto_DevPropsProjectList无效roleId", ["roleId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "服务器Proto_DevPropsProjectList无效roleId", [
+            "roleId", e
+        ])
     }
     GetRoleDevProsRoleItemConfig(e) {
         var o = RoleDevProsRoleItemByItemGroupId_1.configRoleDevProsRoleItemByItemGroupId.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevProsRoleItem表无效itemGroupId", ["itemGroupId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevProsRoleItem表无效itemGroupId", [
+            "itemGroupId", e
+        ])
     }
     GetRoleDevWeaponItemConfig(e) {
         var o = RoleDevWeaponItemByWeaponType_1.configRoleDevWeaponItemByWeaponType.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevWeaponItem表无效weaponType", ["weaponType", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevWeaponItem表无效weaponType", [
+            "weaponType", e
+        ])
     }
     GetRoleDevStaticConfig() {
         var e = RoleDevCulProjectConfigById_1.configRoleDevCulProjectConfigById.GetConfig(1);

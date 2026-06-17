@@ -25,17 +25,20 @@ class DangoMonopolyBuffActiveShowPanel extends UiPanelBase_1.UiPanelBase {
         await super.OnBeforeStartAsync()
     }
     OnStart() {
-        this.GetText(1)?.SetUIActive(!1)
+        this.GetText(1)
+            ?.SetUIActive(!1)
     }
     OnBeforeShow() {
         this.UpdateData()
     }
     UpdateData() {
-        var e = this.GridData.GetDangoData()?.NameKey ?? "DangoName",
+        var e = this.GridData.GetDangoData()
+            ?.NameKey ?? "DangoName",
             e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e),
             n = DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyMeetDango,
             n = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(n, e),
-            e = (this.GetText(0)?.SetText(n), this.GetSprite(2));
+            e = (this.GetText(0)
+                ?.SetText(n), this.GetSprite(2));
         this.SetSpriteByPath(this.GetSpriteTitlePath(), e, !0)
     }
     GetSpriteTitlePath(e = !0) {

@@ -22,14 +22,24 @@ class QuestTreeNodeUnlockConditionFactory {
         if (n) return new n(e, t)
     }
     AU() {
-        this.BDd.set("ExploreLevel", QuestTreeNodeUnlockConditionExploreLevel), this.BDd.set("PreQuest", QuestTreeNodeUnlockConditionPreQuest), this.BDd.set("PreChildQuest", QuestTreeNodeUnlockConditionPreChildQuest), this.BDd.set("Item", QuestTreeNodeUnlockConditionItem), this.BDd.set("PreLevelPlay", QuestTreeNodeUnlockConditionPreLevelPlay), this.BDd.set("Gender", QuestTreeNodeUnlockConditionGender), this.BDd.set("OpenDate", QuestTreeNodeUnlockConditionOpenDate), this.BDd.set("PreDungeon", QuestTreeNodeUnlockConditionPreDungeon), this.BDd.set("SystemState", QuestTreeNodeUnlockConditionSystemState)
+        this.BDd.set("ExploreLevel", QuestTreeNodeUnlockConditionExploreLevel), this.BDd.set("PreQuest",
+                QuestTreeNodeUnlockConditionPreQuest), this.BDd.set("PreChildQuest",
+                QuestTreeNodeUnlockConditionPreChildQuest), this.BDd.set("Item", QuestTreeNodeUnlockConditionItem),
+            this.BDd.set("PreLevelPlay", QuestTreeNodeUnlockConditionPreLevelPlay), this.BDd.set("Gender",
+                QuestTreeNodeUnlockConditionGender), this.BDd.set("OpenDate", QuestTreeNodeUnlockConditionOpenDate),
+            this.BDd.set("PreDungeon", QuestTreeNodeUnlockConditionPreDungeon), this.BDd.set("SystemState",
+                QuestTreeNodeUnlockConditionSystemState)
     }
-}(exports.QuestTreeNodeUnlockConditionFactory = QuestTreeNodeUnlockConditionFactory).cj = void 0;
+}(exports.QuestTreeNodeUnlockConditionFactory = QuestTreeNodeUnlockConditionFactory)
+.cj = void 0;
 class QuestTreeNodeUnlockConditionBase {
     constructor(e, t) {
-        this.Condition = e, this.QuestId = t, this.HasGotoByDefault = !1, this.Type = void 0, this.CustomConfig = void 0, this.DefaultGoto = () => {}, this.Goto = () => {
-            this.CustomConfig && this.CustomConfig.JumpType === JUMP_TYPE_GOTO ? SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.CustomConfig.ParamsId) : this.DefaultGoto()
-        }, this.Type = e.Type, this.CustomConfig = ConfigManager_1.ConfigManager.QuestTreeConfig.GetCustomGotoConfigByQuestIdAndType(t, this.Type)
+        this.Condition = e, this.QuestId = t, this.HasGotoByDefault = !1, this.Type = void 0, this.CustomConfig =
+            void 0, this.DefaultGoto = () => {}, this.Goto = () => {
+                this.CustomConfig && this.CustomConfig.JumpType === JUMP_TYPE_GOTO ? SkipTaskManager_1
+                    .SkipTaskManager.RunByConfigId(this.CustomConfig.ParamsId) : this.DefaultGoto()
+            }, this.Type = e.Type, this.CustomConfig = ConfigManager_1.ConfigManager.QuestTreeConfig
+            .GetCustomGotoConfigByQuestIdAndType(t, this.Type)
     }
     get HasGoto() {
         return this.CustomConfig?.JumpType === JUMP_TYPE_GOTO || this.HasGotoByDefault
@@ -46,7 +56,8 @@ class QuestTreeNodeUnlockConditionBase {
         return this.CustomConfig ? this.CustomConfig.CustomTextKey : this.DefaultText
     }
     get HelpId() {
-        return this.CustomConfig && this.CustomConfig.JumpType === JUMP_TYPE_HELP ? this.CustomConfig.ParamsId : this.DefaultHelpId
+        return this.CustomConfig && this.CustomConfig.JumpType === JUMP_TYPE_HELP ? this.CustomConfig.ParamsId :
+            this.DefaultHelpId
     }
     get TextParam() {
         return []
@@ -92,7 +103,8 @@ class QuestTreeNodeUnlockConditionPreChildQuest extends QuestTreeNodeUnlockCondi
         var e = this.Condition,
             t = e.PreChildQuest.QuestId,
             n = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t);
-        return 3 === n || 2 === n && !!(n = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t)) && !!(t = n.Tree?.GetNode(e.PreChildQuest.ChildQuestId)) && t.IsSuccess
+        return 3 === n || 2 === n && !!(n = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t)) && !!(t = n.Tree
+            ?.GetNode(e.PreChildQuest.ChildQuestId)) && t.IsSuccess
     }
     get TextParam() {
         var e = this.Condition,
@@ -100,7 +112,8 @@ class QuestTreeNodeUnlockConditionPreChildQuest extends QuestTreeNodeUnlockCondi
             n = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(t),
             n = PublicUtil_1.PublicUtil.GetConfigTextByKey(n?.TidName ?? ""),
             t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t);
-        return t && (e = t.Tree?.GetNode(e.PreChildQuest.ChildQuestId)) && (t = ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.GetNodeTrackText(t.TreeId, e.NodeId)) ? [t] : [n]
+        return t && (e = t.Tree?.GetNode(e.PreChildQuest.ChildQuestId)) && (t = ControllerHolder_1.ControllerHolder
+            .GeneralLogicTreeController.GetNodeTrackText(t.TreeId, e.NodeId)) ? [t] : [n]
     }
 }
 class QuestTreeNodeUnlockConditionItem extends QuestTreeNodeUnlockConditionBase {
@@ -116,7 +129,8 @@ class QuestTreeNodeUnlockConditionItem extends QuestTreeNodeUnlockConditionBase 
 class QuestTreeNodeUnlockConditionPreLevelPlay extends QuestTreeNodeUnlockConditionBase {
     get IsFinished() {
         var e = this.Condition.PreLevelPlay;
-        return ModelManager_1.ModelManager.LevelPlayModel.CheckLevelPlayState(e, ICondition_1.ELevelPlayState.Complete, "Eq")
+        return ModelManager_1.ModelManager.LevelPlayModel.CheckLevelPlayState(e, ICondition_1.ELevelPlayState
+            .Complete, "Eq")
     }
     get TextParam() {
         var e = this.Condition.PreLevelPlay,
@@ -126,7 +140,8 @@ class QuestTreeNodeUnlockConditionPreLevelPlay extends QuestTreeNodeUnlockCondit
 }
 class QuestTreeNodeUnlockConditionGender extends QuestTreeNodeUnlockConditionBase {
     get IsFinished() {
-        return ("女" === this.Condition.Gender ? 0 : 1) === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()
+        return ("女" === this.Condition.Gender ? 0 : 1) === ModelManager_1.ModelManager.PlayerInfoModel
+            .GetPlayerGender()
     }
 }
 class QuestTreeNodeUnlockConditionOpenDate extends QuestTreeNodeUnlockConditionBase {
@@ -150,7 +165,8 @@ class QuestTreeNodeUnlockConditionSystemState extends QuestTreeNodeUnlockConditi
         var e = this.Condition;
         switch (e.Config.Type) {
             case ICondition_1.ECheckSystemStateType.TrackMoonBuilding:
-                return ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingDataById(e.Config.BuildingId).IsBuild === e.Config.IsBuilt;
+                return ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingDataById(e.Config.BuildingId)
+                    .IsBuild === e.Config.IsBuilt;
             case ICondition_1.ECheckSystemStateType.TrackMoonPopularity:
                 var t = e.Config.Popularity,
                     n = ModelManager_1.ModelManager.MoonChasingModel.GetPopularityValue();

@@ -11,10 +11,12 @@ class TalkBackgroundSpineImage {
         return this.bb_pos = a, this.bb = e, this
     }
     static getRootAsTalkBackgroundSpineImage(a, e) {
-        return (e || new TalkBackgroundSpineImage).__init(a.readInt32(a.position()) + a.position(), a)
+        return (e || new TalkBackgroundSpineImage)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsTalkBackgroundSpineImage(a, e) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TalkBackgroundSpineImage).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TalkBackgroundSpineImage)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class TalkBackgroundSpineImage {
         return a.endObject()
     }
     static createTalkBackgroundSpineImage(a, e, t, i) {
-        return TalkBackgroundSpineImage.startTalkBackgroundSpineImage(a), TalkBackgroundSpineImage.addType(a, e), TalkBackgroundSpineImage.addId(a, t), TalkBackgroundSpineImage.addIsLoop(a, i), TalkBackgroundSpineImage.endTalkBackgroundSpineImage(a)
+        return TalkBackgroundSpineImage.startTalkBackgroundSpineImage(a), TalkBackgroundSpineImage.addType(a, e),
+            TalkBackgroundSpineImage.addId(a, t), TalkBackgroundSpineImage.addIsLoop(a, i), TalkBackgroundSpineImage
+            .endTalkBackgroundSpineImage(a)
     }
 }
 exports.TalkBackgroundSpineImage = TalkBackgroundSpineImage;

@@ -12,10 +12,12 @@ class SetEntityPos {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsSetEntityPos(t, s) {
-        return (s || new SetEntityPos).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new SetEntityPos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetEntityPos(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new SetEntityPos).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new SetEntityPos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class SetEntityPos {
     }
     pos(t) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (t || new pos_a_js_1.PosA).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new pos_a_js_1.PosA)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startSetEntityPos(t) {
         t.startObject(2)

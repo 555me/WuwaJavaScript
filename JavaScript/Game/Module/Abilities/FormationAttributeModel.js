@@ -17,8 +17,10 @@ class FormationAttributeModel extends ModelBase_1.ModelBase {
         var t, r = this.pK.get(e);
         return r || (r = {
             RawConfig: t = FormationPropertyById_1.configFormationPropertyById.GetConfig(e),
-            ForbidIncreaseTags: (t.MarkTag ?? []).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)),
-            ForbidDecreaseTags: (t.ResistTag ?? []).map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
+            ForbidIncreaseTags: (t.MarkTag ?? [])
+                .map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)),
+            ForbidDecreaseTags: (t.ResistTag ?? [])
+                .map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
         }, this.pK.set(e, r)), r
     }
     OnInit() {
@@ -38,19 +40,25 @@ class FormationAttributeModel extends ModelBase_1.ModelBase {
     }
     GetValue(e) {
         var t, r, i = this.GetData(e);
-        return i ? (r = this.GetPredictedServerStopTime() - i.Timestamp, 0 === (t = i.Speed) || r <= 0 ? i.Value : (r = r * CommonDefine_1.SECOND_PER_MILLIONSECOND * t, this.ClampValue(e, i.Value + r, 0, i.Max))) : 0
+        return i ? (r = this.GetPredictedServerStopTime() - i.Timestamp, 0 === (t = i.Speed) || r <= 0 ? i
+            .Value : (r = r * CommonDefine_1.SECOND_PER_MILLIONSECOND * t, this.ClampValue(e, i.Value + r,
+                0, i.Max))) : 0
     }
     GetMax(e) {
-        return this.GetData(e)?.Max ?? 0
+        return this.GetData(e)
+            ?.Max ?? 0
     }
     GetBaseMax(e) {
-        return this.GetData(e)?.BaseMax ?? 0
+        return this.GetData(e)
+            ?.BaseMax ?? 0
     }
     GetBaseRate(e) {
-        return this.GetData(e)?.BaseSpeed ?? 0
+        return this.GetData(e)
+            ?.BaseSpeed ?? 0
     }
     GetSpeed(e) {
-        return this.GetData(e)?.Speed ?? 0
+        return this.GetData(e)
+            ?.Speed ?? 0
     }
     GetData(e) {
         var t = this.zBe.get(e);
@@ -71,7 +79,8 @@ class FormationAttributeModel extends ModelBase_1.ModelBase {
     }
     SetMax(e, t) {
         var r = this.zBe.get(e);
-        r && (e = this.GetValue(e), r.Timestamp = this.GetPredictedServerStopTime(), r.Value = Math.min(e, t), r.Max = t)
+        r && (e = this.GetValue(e), r.Timestamp = this.GetPredictedServerStopTime(), r.Value = Math.min(e, t), r
+            .Max = t)
     }
     ClampValue(e, t, r, i) {
         let o = t,
@@ -79,13 +88,17 @@ class FormationAttributeModel extends ModelBase_1.ModelBase {
             s = i;
         var n, t = this.BoundsLockerMap.get(e);
         if (t)
-            for (const h of t.values()) h.LockLowerBounds && (n = h.LowerPercent * i + h.LowerOffset, a = Math.max(a ?? n, n)), h.LockUpperBounds && (n = h.UpperPercent * i + h.UpperOffset, s = Math.min(s ?? n, n));
+            for (const h of t.values()) h.LockLowerBounds && (n = h.LowerPercent * i + h.LowerOffset, a = Math
+                .max(a ?? n, n)), h.LockUpperBounds && (n = h.UpperPercent * i + h.UpperOffset, s = Math
+                .min(s ?? n, n));
         return void 0 !== s && (o = Math.min(s, o)), o = void 0 !== a ? Math.max(a, o) : o
     }
     AddBoundsLocker(e, t, r) {
         this.SetValue(e, this.GetValue(e));
         let i = this.BoundsLockerMap.get(e);
-        return i || this.BoundsLockerMap.set(e, i = new Map), i.has(r) && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "重复添加队伍属性锁", ["attrId", e], ["handle", r]), i.set(r, t), this.SetValue(e, this.GetValue(e)), r
+        return i || this.BoundsLockerMap.set(e, i = new Map), i.has(r) && Log_1.Log.CheckError() && Log_1.Log
+            .Error("Battle", 19, "重复添加队伍属性锁", ["attrId", e], ["handle", r]), i.set(r, t), this.SetValue(e, this
+                .GetValue(e)), r
     }
     RemoveBoundsLocker(e, t) {
         this.SetValue(e, this.GetValue(e));

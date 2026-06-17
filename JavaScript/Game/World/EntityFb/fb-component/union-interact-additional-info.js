@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionInteractAdditionalInfo = exports.unionToUnionInteractAdditionalInfo = exports.UnionInteractAdditionalInfo = void 0;
+        value: !0
+    }), exports.unionListToUnionInteractAdditionalInfo = exports.unionToUnionInteractAdditionalInfo = exports
+    .UnionInteractAdditionalInfo = void 0;
 const fishing_point_additional_info_js_1 = require("../fb-component/fishing-point-additional-info.js");
 var UnionInteractAdditionalInfo;
 
@@ -25,7 +26,9 @@ function unionListToUnionInteractAdditionalInfo(n, i, o) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.FishingPointAdditionalInfo = 1] = "FishingPointAdditionalInfo"
-}(UnionInteractAdditionalInfo = exports.UnionInteractAdditionalInfo || (exports.UnionInteractAdditionalInfo = {})), exports.unionToUnionInteractAdditionalInfo = unionToUnionInteractAdditionalInfo, exports.unionListToUnionInteractAdditionalInfo = unionListToUnionInteractAdditionalInfo;
+}(UnionInteractAdditionalInfo = exports.UnionInteractAdditionalInfo || (exports.UnionInteractAdditionalInfo = {})),
+exports.unionToUnionInteractAdditionalInfo = unionToUnionInteractAdditionalInfo, exports
+    .unionListToUnionInteractAdditionalInfo = unionListToUnionInteractAdditionalInfo;
 //# sourceMappingURL=union-interact-additional-info.js.map

@@ -18,14 +18,23 @@ class TeleportMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
         }, this.uRi = e => {
             this.MarkConfig.MarkId === e && this.OnIconPathChanged(this.Holder.IconPath)
         }, this.OnMarkItemStateChange = e => {
-            (ModelManager_1.ModelManager.MapModel?.GetMarkExtraShowState(this.Holder.MarkId)).ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable ? this.GetSprite(2).SetUIActive(!0) : this.GetSprite(2).SetUIActive(!1)
+            (ModelManager_1.ModelManager.MapModel?.GetMarkExtraShowState(this.Holder.MarkId))
+            .ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable ? this.GetSprite(2)
+                .SetUIActive(!0) : this.GetSprite(2)
+                .SetUIActive(!1)
         }
     }
     RegisterEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.OnMarkItemStateChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.OnSubMapChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnlockTeleport, this.uRi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemShowStateChange, this
+            .OnMarkItemStateChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .WorldMapSelectMultiMap, this.OnSubMapChanged), EventSystem_1.EventSystem.Add(EventDefine_1
+            .EEventName.UnlockTeleport, this.uRi)
     }
     UnRegisterEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.OnMarkItemStateChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.OnSubMapChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnlockTeleport, this.uRi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemShowStateChange, this
+            .OnMarkItemStateChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .WorldMapSelectMultiMap, this.OnSubMapChanged), EventSystem_1.EventSystem.Remove(EventDefine_1
+            .EEventName.UnlockTeleport, this.uRi)
     }
     OnViewRefresh() {
         this.bl()
@@ -38,10 +47,15 @@ class TeleportMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
     }
     OnIconPathChanged(e) {
         var t;
-        void 0 !== this.MarkItemChildIconHandle && (t = this.GetSprite(1), this.LoadIcon(t, e), this.MarkItemChildIconHandle.Update(), this.MarkItemChildIconHandle.ApplyModified())
+        void 0 !== this.MarkItemChildIconHandle && (t = this.GetSprite(1), this.LoadIcon(t, e), this
+            .MarkItemChildIconHandle.Update(), this.MarkItemChildIconHandle.ApplyModified())
     }
     OnSelectedStateChange(e) {
-        e && (ModelManager_1.ModelManager.MapModel?.GetMarkExtraShowState(this.Holder.MarkId)).ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable && (ModelManager_1.ModelManager.MapModel.IsMarkForbidGravityTeleport(this.Holder.MarkId, this.Holder.MarkType) ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("MultiModeCannotTeleport") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Map_TeleportMark_Disable_Tips"))
+        e && (ModelManager_1.ModelManager.MapModel?.GetMarkExtraShowState(this.Holder.MarkId))
+            .ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable && (ModelManager_1.ModelManager.MapModel
+                .IsMarkForbidGravityTeleport(this.Holder.MarkId, this.Holder.MarkType) ? ControllerHolder_1
+                .ControllerHolder.GenericPromptController.ShowPromptByCode("MultiModeCannotTeleport") :
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Map_TeleportMark_Disable_Tips"))
     }
     CreateChildIconHandle(e) {
         return new TeleportMarkItemChildIconHandle_1.TeleportMarkItemChildIconHandle(e)

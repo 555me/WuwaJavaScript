@@ -12,10 +12,12 @@ class FlowActorIndexData {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsFlowActorIndexData(t, s) {
-        return (s || new FlowActorIndexData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new FlowActorIndexData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFlowActorIndexData(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new FlowActorIndexData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new FlowActorIndexData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     index() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class FlowActorIndexData {
     }
     offset(t) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (t || new pos_and_rot_js_1.PosAndRot).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new pos_and_rot_js_1.PosAndRot)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startFlowActorIndexData(t) {
         t.startObject(2)

@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configCommonTouchUiEditByEditG
     CONFIG_LIST_STAT_PREFIX = "configCommonTouchUiEditByEditGroup.GetConfigList(";
 exports.configCommonTouchUiEditByEditGroup = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (o, i = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,26 @@ exports.configCommonTouchUiEditByEditGroup = {
             if (i) {
                 var C = KEY_PREFIX + `#${o})`;
                 const e = ConfigCommon_1.ConfigCommon.GetConfig(C);
-                if (e) return t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+                if (e) return t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), e
             }
             if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair)) {
                 const e = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["EditGroup", o])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["EditGroup", o]))
+                        break;
                     var m = void 0;
-                    if ([n, m] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["EditGroup", o]), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    m = CommonTouchUiEdit_1.CommonTouchUiEdit.getRootAsCommonTouchUiEdit(new byte_buffer_1.ByteBuffer(new Uint8Array(m.buffer)));
+                    if ([n, m] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["EditGroup",
+                        o]), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    m = CommonTouchUiEdit_1.CommonTouchUiEdit.getRootAsCommonTouchUiEdit(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(m.buffer)));
                     e.push(m)
                 }
-                return i && (C = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(C, e, e.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+                return i && (C = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(C, e, e.length)),
+                    ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat
+                    ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

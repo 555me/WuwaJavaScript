@@ -31,7 +31,8 @@ class RouletteGridForbiddenSettings {
     static TipsLockState(e, r) {
         if (0 === e) {
             e = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(r);
-            e && 4 === e.SkillType && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Fishing_SkillUnlockTech")
+            e && 4 === e.SkillType && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                "Fishing_SkillUnlockTech")
         }
     }
     static CheckGridSpecialState(e, r, t) {
@@ -45,23 +46,28 @@ class RouletteGridForbiddenSettings {
                 break;
             case 2:
                 var i = 1 === e,
-                    n = ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData().IsRouletteReplace();
+                    n = ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData()
+                    .IsRouletteReplace();
                 if (i && n)
                     if (0 === ModelManager_1.ModelManager.RouletteModel.CurrentEquipItemId) return 3
         }
     }
 }
-exports.RouletteGridForbiddenSettings = RouletteGridForbiddenSettings, (_a = RouletteGridForbiddenSettings).w0o = () => {
-    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(221))?.HasTag(-1002623896) ?? !1
-}, RouletteGridForbiddenSettings.vha = () => {
-    return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(221))?.HasTag(-1488322179) ?? !1
-}, RouletteGridForbiddenSettings.uag = () => ModelManager_1.ModelManager.GameModeModel.IsMulti, RouletteGridForbiddenSettings.cag = () => {
-    ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002")
-}, RouletteGridForbiddenSettings.qla = new Map([
-    [1001, _a.w0o],
-    [1013, _a.vha],
-    [6015, _a.uag]
-]), RouletteGridForbiddenSettings.Gla = new Map([
-    [6015, _a.cag]
-]);
+exports.RouletteGridForbiddenSettings = RouletteGridForbiddenSettings, (_a = RouletteGridForbiddenSettings)
+    .w0o = () => {
+        return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(221))
+            ?.HasTag(-1002623896) ?? !1
+    }, RouletteGridForbiddenSettings.vha = () => {
+        return (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(221))
+            ?.HasTag(-1488322179) ?? !1
+    }, RouletteGridForbiddenSettings.uag = () => ModelManager_1.ModelManager.GameModeModel.IsMulti,
+    RouletteGridForbiddenSettings.cag = () => {
+        ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002")
+    }, RouletteGridForbiddenSettings.qla = new Map([
+        [1001, _a.w0o],
+        [1013, _a.vha],
+        [6015, _a.uag]
+    ]), RouletteGridForbiddenSettings.Gla = new Map([
+        [6015, _a.cag]
+    ]);
 //# sourceMappingURL=RouletteGridForbiddenSettings.js.map

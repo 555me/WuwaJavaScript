@@ -10,9 +10,11 @@ const GameSettingsDefine_1 = require("../../../GameSettings/GameSettingsDefine")
 class ResolutionListView extends LanguageSettingViewBase_1.LanguageSettingViewBase {
     constructor() {
         super(...arguments), this.Hve = [], this.DoRefreshScrollView = (e, t) => {
-            var i = MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.RESOLUTION) === e,
+            var i = MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction
+                    .RESOLUTION) === e,
                 t = this.CreateToggle(t, e, i);
-            t && (i ? this.SelectedToggle = t : t.UnSelect(), t.SetSelectedCallBack(this.DoSelected), this.OnRefreshView(t))
+            t && (i ? this.SelectedToggle = t : t.UnSelect(), t.SetSelectedCallBack(this.DoSelected), this
+                .OnRefreshView(t))
         }
     }
     CreateToggle(e, t, i) {
@@ -54,7 +56,8 @@ class ResolutionToggle extends LanguageSettingViewBase_1.LanguageToggleBase {
         this.MainText.SetText(e)
     }
     OnStart() {
-        super.OnStart(), this.GetText(2).SetUIActive(!1)
+        super.OnStart(), this.GetText(2)
+            .SetUIActive(!1)
     }
 }
 exports.ResolutionToggle = ResolutionToggle;

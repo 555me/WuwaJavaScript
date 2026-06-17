@@ -12,10 +12,12 @@ class BvbAiRecycleData {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBvbAiRecycleData(t, e) {
-        return (e || new BvbAiRecycleData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BvbAiRecycleData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbAiRecycleData(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbAiRecycleData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbAiRecycleData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class BvbAiRecycleData {
         return t.endObject()
     }
     static createBvbAiRecycleData(t, e, a, i) {
-        return BvbAiRecycleData.startBvbAiRecycleData(t), BvbAiRecycleData.addType(t, e), BvbAiRecycleData.addBoardCardType(t, a), BvbAiRecycleData.addBoardCard(t, i), BvbAiRecycleData.endBvbAiRecycleData(t)
+        return BvbAiRecycleData.startBvbAiRecycleData(t), BvbAiRecycleData.addType(t, e), BvbAiRecycleData
+            .addBoardCardType(t, a), BvbAiRecycleData.addBoardCard(t, i), BvbAiRecycleData.endBvbAiRecycleData(t)
     }
 }
 exports.BvbAiRecycleData = BvbAiRecycleData;

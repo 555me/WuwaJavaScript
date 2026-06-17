@@ -26,7 +26,8 @@ class MarkMenu extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
         ]
     }
     OnStart() {
-        this.GetItem(3).SetUIActive(!1)
+        this.GetItem(3)
+            .SetUIActive(!1)
     }
     g5a(t) {
         this.C5a = [];
@@ -47,13 +48,16 @@ class MarkMenu extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
         for (const i of e) {
             const s = new MarkMenuItem_1.MarkMenuItem;
             var r = this.C5a[t++];
-            s.Init(r, i).finally(() => {
-                s.SetOnClick(e => {
-                    1 === e && s.PlayReleaseSequence().then(() => {
-                        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MarkMenuClickItem, i)
-                    }, () => {})
-                }), this.Q2o.push(s), this.RootItem.SetUIActive(!0)
-            })
+            s.Init(r, i)
+                .finally(() => {
+                    s.SetOnClick(e => {
+                        1 === e && s.PlayReleaseSequence()
+                            .then(() => {
+                                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                                    .MarkMenuClickItem, i)
+                            }, () => {})
+                    }), this.Q2o.push(s), this.RootItem.SetUIActive(!0)
+                })
         }
     }
     OnCloseWorldMapSecondaryUi() {

@@ -23,10 +23,12 @@ class TalkItem {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTalkItem(t, i) {
-        return (i || new TalkItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TalkItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTalkItem(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TalkItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TalkItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -74,11 +76,13 @@ class TalkItem {
     }
     captionParams(t) {
         var i = this.bb.__offset(this.bb_pos, 26);
-        return i ? (t || new caption_param_js_1.CaptionParam).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new caption_param_js_1.CaptionParam)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     actions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 28);
-        return s ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 28);
@@ -86,7 +90,8 @@ class TalkItem {
     }
     options(t, i) {
         var s = this.bb.__offset(this.bb_pos, 30);
-        return s ? (i || new talk_option_js_1.TalkOption).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new talk_option_js_1.TalkOption)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     optionsLength() {
         var t = this.bb.__offset(this.bb_pos, 30);
@@ -94,19 +99,23 @@ class TalkItem {
     }
     montage(t) {
         var i = this.bb.__offset(this.bb_pos, 32);
-        return i ? (t || new play_montage_js_1.PlayMontage).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new play_montage_js_1.PlayMontage)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     cameraData(t) {
         var i = this.bb.__offset(this.bb_pos, 34);
-        return i ? (t || new camera_data_js_1.CameraData).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new camera_data_js_1.CameraData)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     flowTemplate(t) {
         var i = this.bb.__offset(this.bb_pos, 36);
-        return i ? (t || new set_flow_template_js_1.SetFlowTemplate).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new set_flow_template_js_1.SetFlowTemplate)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     flowTemplateList(t, i) {
         var s = this.bb.__offset(this.bb_pos, 38);
-        return s ? (i || new set_flow_template_js_1.SetFlowTemplate).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new set_flow_template_js_1.SetFlowTemplate)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     flowTemplateListLength() {
         var t = this.bb.__offset(this.bb_pos, 38);
@@ -114,7 +123,8 @@ class TalkItem {
     }
     actorMontageArray(t, i) {
         var s = this.bb.__offset(this.bb_pos, 40);
-        return s ? (i || new montage_data_js_1.MontageData).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new montage_data_js_1.MontageData)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     actorMontageArrayLength() {
         var t = this.bb.__offset(this.bb_pos, 40);
@@ -122,7 +132,8 @@ class TalkItem {
     }
     actorLookAtArray(t, i) {
         var s = this.bb.__offset(this.bb_pos, 42);
-        return s ? (i || new actor_look_at_js_1.ActorLookAt).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new actor_look_at_js_1.ActorLookAt)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     actorLookAtArrayLength() {
         var t = this.bb.__offset(this.bb_pos, 42);
@@ -130,7 +141,8 @@ class TalkItem {
     }
     actorTurnToArray(t, i) {
         var s = this.bb.__offset(this.bb_pos, 44);
-        return s ? (i || new actor_turn_to_js_1.ActorTurnTo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new actor_turn_to_js_1.ActorTurnTo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     actorTurnToArrayLength() {
         var t = this.bb.__offset(this.bb_pos, 44);
@@ -146,7 +158,8 @@ class TalkItem {
     }
     universalTone(t) {
         var i = this.bb.__offset(this.bb_pos, 50);
-        return i ? (t || new universal_tone_js_1.UniversalTone).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new universal_tone_js_1.UniversalTone)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     backgroundConfigType() {
         var t = this.bb.__offset(this.bb_pos, 52);

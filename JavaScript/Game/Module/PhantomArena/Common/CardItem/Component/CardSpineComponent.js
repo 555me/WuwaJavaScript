@@ -16,14 +16,19 @@ class CardSpineComponent extends CardComponentBase_1.CardComponentBase {
     }
     Refresh(e) {
         new UiAsyncTask_1.UiAsyncTask("Refresh", async () => {
-            await this.RefreshAsync(e)
-        }).Run()
+                await this.RefreshAsync(e)
+            })
+            .Run()
     }
     async RefreshAsync(e) {
         var s = this.GetSpine(0),
-            n = s.GetOwner().GetComponentByClass(UE.UIItem.StaticClass()),
+            n = s.GetOwner()
+            .GetComponentByClass(UE.UIItem.StaticClass()),
             t = e.CardSpineData;
-        this.GetOriginalItem().SetUIActive(e.ShowSpine), e.ShowSpine ? (n.SetUIActive(!1), await this.SetSpineAssetByPath(t.CardSpineAtlasPath, t.CardSpineSkeletonPath, s), n.SetUIActive(!0), s.IsValid() && s.SetAnimation(0, t.AnimationName, t.IsLoop)) : n.SetUIActive(!1)
+        this.GetOriginalItem()
+            .SetUIActive(e.ShowSpine), e.ShowSpine ? (n.SetUIActive(!1), await this.SetSpineAssetByPath(t
+                    .CardSpineAtlasPath, t.CardSpineSkeletonPath, s), n.SetUIActive(!0), s.IsValid() && s
+                .SetAnimation(0, t.AnimationName, t.IsLoop)) : n.SetUIActive(!1)
     }
 }
 exports.CardSpineComponent = CardSpineComponent;

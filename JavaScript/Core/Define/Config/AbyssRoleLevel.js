@@ -22,10 +22,12 @@ class AbyssRoleLevel {
         return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(), this.consumeKey, this.consumeValue, this)
     }
     consumeKey(t) {
-        return this.consume(t)?.key()
+        return this.consume(t)
+            ?.key()
     }
     consumeValue(t) {
-        return this.consume(t)?.value()
+        return this.consume(t)
+            ?.value()
     }
     get Prop() {
         return GameUtils_1.GameUtils.ConvertToArray(this.propLength(), this.prop, this)
@@ -37,7 +39,8 @@ class AbyssRoleLevel {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAbyssRoleLevel(t, s) {
-        return (s || new AbyssRoleLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AbyssRoleLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -56,7 +59,8 @@ class AbyssRoleLevel {
     }
     consume(t, s) {
         var e = this.J7.__offset(this.z7, 10);
-        return e ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     consumeLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -67,7 +71,8 @@ class AbyssRoleLevel {
     }
     prop(t, s) {
         var e = this.J7.__offset(this.z7, 12);
-        return e ? (s || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (s || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     propLength() {
         var t = this.J7.__offset(this.z7, 12);

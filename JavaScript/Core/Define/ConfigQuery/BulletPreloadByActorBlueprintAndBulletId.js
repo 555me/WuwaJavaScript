@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configBulletPreloadByActorBlue
     CONFIG_STAT_PREFIX = "configBulletPreloadByActorBlueprintAndBulletId.GetConfig(";
 exports.configBulletPreloadByActorBlueprintAndBulletId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, t, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,20 @@ exports.configBulletPreloadByActorBlueprintAndBulletId = {
             if (e) {
                 var i = KEY_PREFIX + `#${o}#${t})`;
                 const r = ConfigCommon_1.ConfigCommon.GetConfig(i);
-                if (r) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                if (r) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), r
             }
-            if (l = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindBigInt(handleId, 2, t, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["ActorBlueprint", o], ["BulletId", t])) {
+            if (l = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindBigInt(handleId, 2, t, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["ActorBlueprint", o], ["BulletId", t])) {
                 i = void 0;
-                if ([l, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActorBlueprint", o], ["BulletId", t]), l) {
-                    const r = BulletPreload_1.BulletPreload.getRootAsBulletPreload(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
-                    return e && (l = KEY_PREFIX + `#${o}#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(l, r)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                if ([l, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActorBlueprint",
+                        o], ["BulletId", t]), l) {
+                    const r = BulletPreload_1.BulletPreload.getRootAsBulletPreload(new byte_buffer_1.ByteBuffer(
+                        new Uint8Array(i.buffer)));
+                    return e && (l = KEY_PREFIX + `#${o}#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(l, r)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

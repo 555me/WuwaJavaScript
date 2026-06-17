@@ -36,7 +36,8 @@ class AnniversaryCelebrationAwardSubView extends ActivitySubViewBase_1.ActivityS
         var t = [];
         for (let e = awardPanelBegin; e <= awardPanelEnd; e++) {
             var i = new AwardPanel_1.AwardPanel;
-            this.MWC.push(i), t.push(i.CreateThenShowByActorAsync(this.GetItem(e).GetOwner()))
+            this.MWC.push(i), t.push(i.CreateThenShowByActorAsync(this.GetItem(e)
+                .GetOwner()))
         }
         await Promise.all(t)
     }
@@ -47,9 +48,11 @@ class AnniversaryCelebrationAwardSubView extends ActivitySubViewBase_1.ActivityS
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
     }
     OnStart() {
-        this.GetText(4).SetText(this.ActivityBaseData.GetTitle());
+        this.GetText(4)
+            .SetText(this.ActivityBaseData.GetTitle());
         var e = CelebrationUtils_1.CelebrationUtils.GetActivityLogo();
-        this.SetTextureByPath(e, this.GetTexture(6)), this.gxl(), this.EWC(), this.Nda(), this.ActivityTimePointRewardData.SaveClickRedDotState()
+        this.SetTextureByPath(e, this.GetTexture(6)), this.gxl(), this.EWC(), this.Nda(), this
+            .ActivityTimePointRewardData.SaveClickRedDotState()
     }
     EWC() {
         var t = this.ActivityTimePointRewardData.GetRewardDataList();
@@ -60,7 +63,8 @@ class AnniversaryCelebrationAwardSubView extends ActivitySubViewBase_1.ActivityS
         }
     }
     IWC(e) {
-        return 0 === e ? AnniversaryCelebrationDefine_1.RECEIVE_TIPS_A : AnniversaryCelebrationDefine_1.RECEIVE_TIPS_B
+        return 0 === e ? AnniversaryCelebrationDefine_1.RECEIVE_TIPS_A : AnniversaryCelebrationDefine_1
+            .RECEIVE_TIPS_B
     }
     Nda() {
         var t = this.ActivityTimePointRewardData.GetRewardDataList();
@@ -71,8 +75,11 @@ class AnniversaryCelebrationAwardSubView extends ActivitySubViewBase_1.ActivityS
         }
     }
     gxl() {
-        var [e, t] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.ActivityTimePointRewardData);
-        this.GetText(1).SetText(t), this.GetItem(0).SetUIActive(e)
+        var [e, t] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this
+            .ActivityTimePointRewardData);
+        this.GetText(1)
+            .SetText(t), this.GetItem(0)
+            .SetUIActive(e)
     }
     OnTimer(e) {
         this.Nda(), this.gxl()

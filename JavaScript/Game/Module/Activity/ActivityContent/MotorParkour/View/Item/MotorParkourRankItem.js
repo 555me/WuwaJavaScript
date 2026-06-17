@@ -20,8 +20,13 @@ class MotorParkourRankItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, r, i) {
         var i = i + 1,
             i = ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourRankById(i),
-            i = (this.SetSpriteByPath(i.SpriteNum, this.GetSprite(0), !1), this.SetSpriteByPath(i.SpriteBg, this.GetSprite(1), !1), TimeUtil_1.TimeUtil.GetRemainTimeDataFormat5(e.Time * TimeUtil_1.TimeUtil.Millisecond));
-        this.GetText(3)?.SetText(i), e.IsOwn ? (i = ModelManager_1.ModelManager.FunctionModel.GetPlayerName(), this.GetText(2)?.SetText(i)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name)
+            i = (this.SetSpriteByPath(i.SpriteNum, this.GetSprite(0), !1), this.SetSpriteByPath(i.SpriteBg, this
+                .GetSprite(1), !1), TimeUtil_1.TimeUtil.GetRemainTimeDataFormat5(e.Time * TimeUtil_1
+                .TimeUtil.Millisecond));
+        this.GetText(3)
+            ?.SetText(i), e.IsOwn ? (i = ModelManager_1.ModelManager.FunctionModel.GetPlayerName(), this
+                .GetText(2)
+                ?.SetText(i)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name)
     }
 }
 exports.MotorParkourRankItem = MotorParkourRankItem;

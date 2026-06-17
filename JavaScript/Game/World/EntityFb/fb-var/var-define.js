@@ -12,10 +12,12 @@ class VarDefine {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsVarDefine(t, e) {
-        return (e || new VarDefine).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new VarDefine)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVarDefine(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VarDefine).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VarDefine)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     name(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -73,7 +75,9 @@ class VarDefine {
         return t.endObject()
     }
     static createVarDefine(t, e, i, s, r, a, n, f) {
-        return VarDefine.startVarDefine(t), VarDefine.addName(t, e), VarDefine.addType(t, i), VarDefine.addValueType(t, s), VarDefine.addValue(t, r), VarDefine.addAccess(t, a), VarDefine.addIsIgnoreOnRollBack(t, n), VarDefine.addIsClient(t, f), VarDefine.endVarDefine(t)
+        return VarDefine.startVarDefine(t), VarDefine.addName(t, e), VarDefine.addType(t, i), VarDefine
+            .addValueType(t, s), VarDefine.addValue(t, r), VarDefine.addAccess(t, a), VarDefine
+            .addIsIgnoreOnRollBack(t, n), VarDefine.addIsClient(t, f), VarDefine.endVarDefine(t)
     }
 }
 exports.VarDefine = VarDefine;

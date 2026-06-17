@@ -11,10 +11,12 @@ class TriggeredEntity {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTriggeredEntity(t, e) {
-        return (e || new TriggeredEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TriggeredEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTriggeredEntity(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TriggeredEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TriggeredEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class TriggeredEntity {
         return t.endObject()
     }
     static createTriggeredEntity(t, e) {
-        return TriggeredEntity.startTriggeredEntity(t), TriggeredEntity.addType(t, e), TriggeredEntity.endTriggeredEntity(t)
+        return TriggeredEntity.startTriggeredEntity(t), TriggeredEntity.addType(t, e), TriggeredEntity
+            .endTriggeredEntity(t)
     }
 }
 exports.TriggeredEntity = TriggeredEntity;

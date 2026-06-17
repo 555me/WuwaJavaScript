@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionFightMusicsSwitchType = exports.unionToUnionFightMusicsSwitchType = exports.UnionFightMusicsSwitchType = void 0;
+        value: !0
+    }), exports.unionListToUnionFightMusicsSwitchType = exports.unionToUnionFightMusicsSwitchType = exports
+    .UnionFightMusicsSwitchType = void 0;
 const fight_musics_switch_by_tag_list_js_1 = require("../fb-component/fight-musics-switch-by-tag-list.js");
 var UnionFightMusicsSwitchType;
 
@@ -25,7 +26,9 @@ function unionListToUnionFightMusicsSwitchType(i, t, s) {
         default:
             return
     }
-}! function(i) {
+}! function (i) {
     i[i.NONE = 0] = "NONE", i[i.FightMusicsSwitchByTagList = 1] = "FightMusicsSwitchByTagList"
-}(UnionFightMusicsSwitchType = exports.UnionFightMusicsSwitchType || (exports.UnionFightMusicsSwitchType = {})), exports.unionToUnionFightMusicsSwitchType = unionToUnionFightMusicsSwitchType, exports.unionListToUnionFightMusicsSwitchType = unionListToUnionFightMusicsSwitchType;
+}(UnionFightMusicsSwitchType = exports.UnionFightMusicsSwitchType || (exports.UnionFightMusicsSwitchType = {})), exports
+    .unionToUnionFightMusicsSwitchType = unionToUnionFightMusicsSwitchType, exports
+    .unionListToUnionFightMusicsSwitchType = unionListToUnionFightMusicsSwitchType;
 //# sourceMappingURL=union-fight-musics-switch-type.js.map

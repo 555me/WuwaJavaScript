@@ -8,7 +8,11 @@ const UiManager_1 = require("../../../Ui/UiManager"),
 class SkipToTaskView extends SkipToMoonChasingBase_1.SkipToMoonChasingBase {
     OnRun(i) {
         var e;
-        this.CheckMainViewOpen() ? ((e = (e = UiManager_1.UiManager.GetViewByName("MoonChasingMainView")) ? e.OpenParam : new MoonChasingMainViewModel_1.MoonChasingMainViewModel).SkipTarget = 3, e.TaskType = 1, e.IsLastTask = !0, UiManager_1.UiManager.IsViewOpen("RewardMainView") && UiManager_1.UiManager.CloseView("RewardMainView")) : this.SkipToMap(parseInt(i))
+        this.CheckMainViewOpen() ? ((e = (e = UiManager_1.UiManager.GetViewByName("MoonChasingMainView")) ? e
+                .OpenParam : new MoonChasingMainViewModel_1.MoonChasingMainViewModel)
+            .SkipTarget = 3, e.TaskType = 1, e.IsLastTask = !0, UiManager_1.UiManager.IsViewOpen(
+                "RewardMainView") && UiManager_1.UiManager.CloseView("RewardMainView")) : this.SkipToMap(
+            parseInt(i))
     }
 }
 exports.SkipToTaskView = SkipToTaskView;

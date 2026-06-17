@@ -20,7 +20,13 @@ class GuessJokerSkillActivateItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {}
     Refresh(e) {
         var e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerSkill(e);
-        void 0 !== e && (this.GetText(3)?.ShowTextNew(e.SkillName), this.GetText(4)?.ShowTextNew(e.ShortSkillDesc), this.SetTextureByPath(e.SkillIconPath, this.GetTexture(2)), 1 === (e = e.SkillPlayTexture).length ? this.SetTextureByPath(e[0], this.GetTexture(1)) : (e = ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Boy ? e[0] : e[1], this.SetTextureByPath(e, this.GetTexture(1))))
+        void 0 !== e && (this.GetText(3)
+            ?.ShowTextNew(e.SkillName), this.GetText(4)
+            ?.ShowTextNew(e.ShortSkillDesc), this.SetTextureByPath(e.SkillIconPath, this.GetTexture(2)),
+            1 === (e = e.SkillPlayTexture)
+            .length ? this.SetTextureByPath(e[0], this.GetTexture(1)) : (e = ModelManager_1.ModelManager
+                .WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Boy ? e[0] : e[1], this.SetTextureByPath(e,
+                    this.GetTexture(1))))
     }
 }
 exports.GuessJokerSkillActivateItem = GuessJokerSkillActivateItem;

@@ -12,10 +12,12 @@ class PlaySequenceData {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsPlaySequenceData(e, t) {
-        return (t || new PlaySequenceData).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new PlaySequenceData)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPlaySequenceData(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PlaySequenceData).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PlaySequenceData)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     path(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -35,7 +37,8 @@ class PlaySequenceData {
     }
     frameEvents(e, t) {
         var a = this.bb.__offset(this.bb_pos, 12);
-        return a ? (t || new sequence_frame_event_js_1.SequenceFrameEvent).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + a) + 4 * e), this.bb) : void 0
+        return a ? (t || new sequence_frame_event_js_1.SequenceFrameEvent)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + a) + 4 * e), this.bb) : void 0
     }
     frameEventsLength() {
         var e = this.bb.__offset(this.bb_pos, 12);
@@ -78,7 +81,10 @@ class PlaySequenceData {
         return e.endObject()
     }
     static createPlaySequenceData(e, t, a, s, r, i, n) {
-        return PlaySequenceData.startPlaySequenceData(e), PlaySequenceData.addPath(e, t), PlaySequenceData.addResetCamera(e, a), PlaySequenceData.addKeepCamera(e, s), PlaySequenceData.addPreLoadRenderAssets(e, r), PlaySequenceData.addFrameEvents(e, i), PlaySequenceData.addSaveFinalPos(e, n), PlaySequenceData.endPlaySequenceData(e)
+        return PlaySequenceData.startPlaySequenceData(e), PlaySequenceData.addPath(e, t), PlaySequenceData
+            .addResetCamera(e, a), PlaySequenceData.addKeepCamera(e, s), PlaySequenceData.addPreLoadRenderAssets(e,
+                r), PlaySequenceData.addFrameEvents(e, i), PlaySequenceData.addSaveFinalPos(e, n), PlaySequenceData
+            .endPlaySequenceData(e)
     }
 }
 exports.PlaySequenceData = PlaySequenceData;

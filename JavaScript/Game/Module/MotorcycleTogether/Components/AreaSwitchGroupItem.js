@@ -26,13 +26,15 @@ class AreaSwitchGroupItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshAreaList(t, i) {
-        t = (this.faf = t).indexOf(i);
+        t = (this.faf = t)
+            .indexOf(i);
         this.gaf = 0 <= t ? t : 0, this.bl()
     }
     bl() {
         var t = this.faf[this.gaf],
             i = MotorRoleCategoryById_1.configMotorRoleCategoryById.GetConfig(t);
-        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.RegionName), this.SetSpriteByPath(i.Icon, this.GetSprite(0), !1), this.OnSwitchCallBack?.(t))
+        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.RegionName), this.SetSpriteByPath(i.Icon,
+            this.GetSprite(0), !1), this.OnSwitchCallBack?.(t))
     }
 }
 exports.AreaSwitchGroupItem = AreaSwitchGroupItem;

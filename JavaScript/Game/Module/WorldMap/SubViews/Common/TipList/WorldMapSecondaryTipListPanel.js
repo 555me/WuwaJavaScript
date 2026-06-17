@@ -8,7 +8,8 @@ const UE = require("ue"),
     WorldMapSecondaryTipListItem_1 = require("./WorldMapSecondaryTipListItem");
 class WorldMapSecondaryTipListPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.In_ = void 0, this.CreateListItem = () => new WorldMapSecondaryTipListItem_1.WorldMapSecondaryTipListItem
+        super(...arguments), this.In_ = void 0, this.CreateListItem = () => new WorldMapSecondaryTipListItem_1
+            .WorldMapSecondaryTipListItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

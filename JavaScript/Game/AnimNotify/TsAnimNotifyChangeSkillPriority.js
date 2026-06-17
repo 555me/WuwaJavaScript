@@ -14,7 +14,9 @@ class TsAnimNotifyChangeSkillPriority extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, r) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e = (e?.CharacterActorComponent?.Entity)?.GetComponent(45)) && !e.IsSkillMontageInvalid(r.GetName()) && e.SetSkillPriority(e.GetSkillIdWithGroupId(BaseSkillComponent_1.SKILL_GROUP_MAIN), this.Priority), !0
+        return e instanceof TsBaseCharacter_1.default && (e = (e?.CharacterActorComponent?.Entity)
+            ?.GetComponent(45)) && !e.IsSkillMontageInvalid(r.GetName()) && e.SetSkillPriority(e
+            .GetSkillIdWithGroupId(BaseSkillComponent_1.SKILL_GROUP_MAIN), this.Priority), !0
     }
     GetNotifyName() {
         return "修改技能优先级"

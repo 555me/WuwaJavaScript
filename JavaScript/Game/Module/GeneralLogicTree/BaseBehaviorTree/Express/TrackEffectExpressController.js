@@ -38,14 +38,16 @@ class TrackEffectExpressController {
     }
     UpdateOnChildQuestNodeStatusChange(t, e, i) {
         var s = t.TrackTarget;
-        s && s.EffectOption && (e && this.gY1(t.NodeId, s.EffectOption, this.Yre.IsTracking), i) && this.CY1(t.NodeId)
+        s && s.EffectOption && (e && this.gY1(t.NodeId, s.EffectOption, this.Yre.IsTracking), i) && this.CY1(t
+            .NodeId)
     }
     gY1(t, e, i) {
         t = this.FQt(t, e);
         i && t.Start()
     }
     CY1(t) {
-        this.GetNodeTrackMarkCreator(t)?.End(), this.kQt.delete(t)
+        this.GetNodeTrackMarkCreator(t)
+            ?.End(), this.kQt.delete(t)
     }
     FQt(t, e) {
         var i = this.GetNodeTrackMarkCreator(t);
@@ -66,38 +68,59 @@ class TrackEffectExpressController {
 exports.TrackEffectExpressController = TrackEffectExpressController;
 class NodeTrackEffect {
     constructor(t, e, i) {
-        this.OQt = void 0, this.Jut = 0, this.VQt = 0, this.HQt = 0, this.jQt = 0, this.WQt = 0, this.Wse = void 0, this.j3 = void 0, this.KQt = 0, this.QQt = !1, this.pCt = !1, this.OnBattleViewActive = () => {
-            var t = this.OQt.GetTrackDistance(this.Jut);
-            this.QQt = t < this.jQt, this.XQt(this.VQt, !this.QQt), this.XQt(this.HQt, this.QQt), this.j3 && this.j3.IsPause() && this.j3.Resume()
-        }, this.OnBattleViewHide = () => {
-            this.xmt(), this.j3 && !this.j3.IsPause() && this.j3.Pause()
-        }, this.$Qt = () => {
-            var t;
-            this.pCt || (t = this.OQt.GetTrackDistance(this.Jut)) <= 0 ? this.xmt() : (!this.QQt && t < this.jQt && (this.QQt = !0, this.XQt(this.VQt, !1), this.XQt(this.HQt, !0)), this.QQt && t >= this.WQt && (this.QQt = !1, this.XQt(this.VQt, !0), this.XQt(this.HQt, !1)))
-        }, NodeTrackEffect.uoe || NodeTrackEffect.Rmt(), this.Jut = e, this.OQt = t, this.jQt = i.EnterRange, this.WQt = i.LeaveRange, this.Wse = Vector_1.Vector.Create()
+        this.OQt = void 0, this.Jut = 0, this.VQt = 0, this.HQt = 0, this.jQt = 0, this.WQt = 0, this.Wse = void 0,
+            this.j3 = void 0, this.KQt = 0, this.QQt = !1, this.pCt = !1, this.OnBattleViewActive = () => {
+                var t = this.OQt.GetTrackDistance(this.Jut);
+                this.QQt = t < this.jQt, this.XQt(this.VQt, !this.QQt), this.XQt(this.HQt, this.QQt), this.j3 &&
+                    this.j3.IsPause() && this.j3.Resume()
+            }, this.OnBattleViewHide = () => {
+                this.xmt(), this.j3 && !this.j3.IsPause() && this.j3.Pause()
+            }, this.$Qt = () => {
+                var t;
+                this.pCt || (t = this.OQt.GetTrackDistance(this.Jut)) <= 0 ? this.xmt() : (!this.QQt && t < this
+                    .jQt && (this.QQt = !0, this.XQt(this.VQt, !1), this.XQt(this.HQt, !0)), this.QQt && t >=
+                    this.WQt && (this.QQt = !1, this.XQt(this.VQt, !0), this.XQt(this.HQt, !1)))
+            }, NodeTrackEffect.uoe || NodeTrackEffect.Rmt(), this.Jut = e, this.OQt = t, this.jQt = i.EnterRange,
+            this.WQt = i.LeaveRange, this.Wse = Vector_1.Vector.Create()
     }
     Destroy() {
         this.End(), this.OQt = void 0
     }
     static Rmt() {
         var t = UE.NewObject(UE.TraceLineElement.StaticClass());
-        t.WorldContextObject = GlobalData_1.GlobalData.World, t.bIsSingle = !0, t.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water), NodeTrackEffect.uoe = t
+        t.WorldContextObject = GlobalData_1.GlobalData.World, t.bIsSingle = !0, t.SetTraceTypeQuery(
+            QueryTypeDefine_1.KuroTraceTypeQuery.Water), NodeTrackEffect.uoe = t
     }
     Start() {
         this.QQt = void 0, this.KQt = 0;
         var t, e, i = ConfigManager_1.ConfigManager.QuestNewConfig.GetTrackEffectPath("LongLightBeam");
-        StringUtils_1.StringUtils.IsEmpty(i) ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到追踪特效配置路径", ["trackEffectType", "LongLightBeam"]) : (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetTrackEffectPath("ShortLightBeam"), StringUtils_1.StringUtils.IsEmpty(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到追踪特效配置路径", ["trackEffectType", "ShortLightBeam"]) : (e = this.OQt.GetNodeTrackPosition(this.Jut)) ? (this.VQt = this.Pmt("LongLightBeam", i, e), this.HQt = this.Pmt("ShortLightBeam", t, e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 18, "找不到追踪位置", ["trackEffectType", "ShortLightBeam"], ["nodeId", this.Jut]))
+        StringUtils_1.StringUtils.IsEmpty(i) ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18,
+            "找不到追踪特效配置路径", ["trackEffectType", "LongLightBeam"]) : (t = ConfigManager_1.ConfigManager
+            .QuestNewConfig.GetTrackEffectPath("ShortLightBeam"), StringUtils_1.StringUtils.IsEmpty(t) ? Log_1
+            .Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到追踪特效配置路径", ["trackEffectType",
+                "ShortLightBeam"
+            ]) : (e = this.OQt.GetNodeTrackPosition(this.Jut)) ? (this.VQt = this.Pmt("LongLightBeam", i, e),
+                this.HQt = this.Pmt("ShortLightBeam", t, e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                "GeneralLogicTree", 18, "找不到追踪位置", ["trackEffectType", "ShortLightBeam"], ["nodeId", this.Jut]))
     }
     End() {
-        TimerSystem_1.TimerSystem.Has(this.j3) && TimerSystem_1.TimerSystem.Remove(this.j3), this.j3 = void 0, EffectSystem_1.EffectSystem.IsValid(this.VQt) && EffectSystem_1.EffectSystem.StopEffectById(this.VQt, "[TrackEffectExpress.End]", !0), this.VQt = 0, EffectSystem_1.EffectSystem.IsValid(this.HQt) && EffectSystem_1.EffectSystem.StopEffectById(this.HQt, "[TrackEffectExpress.End]", !0), this.HQt = 0
+        TimerSystem_1.TimerSystem.Has(this.j3) && TimerSystem_1.TimerSystem.Remove(this.j3), this.j3 = void 0,
+            EffectSystem_1.EffectSystem.IsValid(this.VQt) && EffectSystem_1.EffectSystem.StopEffectById(this.VQt,
+                "[TrackEffectExpress.End]", !0), this.VQt = 0, EffectSystem_1.EffectSystem.IsValid(this.HQt) &&
+            EffectSystem_1.EffectSystem.StopEffectById(this.HQt, "[TrackEffectExpress.End]", !0), this.HQt = 0
     }
     Pmt(i, t, e) {
         var s = NodeTrackEffect.uoe,
-            e = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(s, e), s.SetEndLocation(e.X, e.Y, e.Z + OFFSET_Z), this.Wse.FromUeVector(e), TraceElementCommon_1.TraceElementCommon.LineTrace(s, PROFILE_KEY)),
+            e = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(s, e), s.SetEndLocation(e.X, e.Y, e.Z +
+                OFFSET_Z), this.Wse.FromUeVector(e), TraceElementCommon_1.TraceElementCommon.LineTrace(s,
+                PROFILE_KEY)),
             s = s.HitResult,
-            e = (e && s.bBlockingHit && (this.Wse.Z = s.LocationZ_Array.Get(0)), this.Wse.Z -= 5, EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, this.Wse.ToUeVector(), Vector_1.Vector.OneVectorDouble), t, "[TrackEffectExpress.CreateTrackEffect]", void 0, 3, void 0, (t, e) => {
-                5 === t && this.YQt(i, e ?? 0)
-            }));
+            e = (e && s.bBlockingHit && (this.Wse.Z = s.LocationZ_Array.Get(0)), this.Wse.Z -= 5, EffectSystem_1
+                .EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(Rotator_1.Rotator
+                        .ZeroRotator, this.Wse.ToUeVector(), Vector_1.Vector.OneVectorDouble), t,
+                    "[TrackEffectExpress.CreateTrackEffect]", void 0, 3, void 0, (t, e) => {
+                        5 === t && this.YQt(i, e ?? 0)
+                    }));
         return e
     }
     YQt(t, e) {

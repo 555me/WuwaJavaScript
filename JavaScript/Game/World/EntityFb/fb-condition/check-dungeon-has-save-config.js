@@ -11,10 +11,12 @@ class CheckDungeonHasSaveConfig {
         return this.bb_pos = e, this.bb = n, this
     }
     static getRootAsCheckDungeonHasSaveConfig(e, n) {
-        return (n || new CheckDungeonHasSaveConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (n || new CheckDungeonHasSaveConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckDungeonHasSaveConfig(e, n) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new CheckDungeonHasSaveConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new CheckDungeonHasSaveConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var n = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CheckDungeonHasSaveConfig {
         return e.endObject()
     }
     static createCheckDungeonHasSaveConfig(e, n, t, s) {
-        return CheckDungeonHasSaveConfig.startCheckDungeonHasSaveConfig(e), CheckDungeonHasSaveConfig.addType(e, n), CheckDungeonHasSaveConfig.addDungeonId(e, t), CheckDungeonHasSaveConfig.addIsHasSaveConfig(e, s), CheckDungeonHasSaveConfig.endCheckDungeonHasSaveConfig(e)
+        return CheckDungeonHasSaveConfig.startCheckDungeonHasSaveConfig(e), CheckDungeonHasSaveConfig.addType(e, n),
+            CheckDungeonHasSaveConfig.addDungeonId(e, t), CheckDungeonHasSaveConfig.addIsHasSaveConfig(e, s),
+            CheckDungeonHasSaveConfig.endCheckDungeonHasSaveConfig(e)
     }
 }
 exports.CheckDungeonHasSaveConfig = CheckDungeonHasSaveConfig;

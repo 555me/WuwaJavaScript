@@ -18,11 +18,17 @@ class MoonSignInMainView extends UiViewBase_1.UiViewBase {
             this.drd()
         }, this.mrd = () => {
             var i = MoonSignInController_1.MoonSignInController.GetData();
-            i && (0 < i.GetCurrentItemCount() ? MoonSignInController_1.MoonSignInController.MoonPhaseRandomRequest(i.Id) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MoonSignInItemCountNotEnough"))
+            i && (0 < i.GetCurrentItemCount() ? MoonSignInController_1.MoonSignInController
+                .MoonPhaseRandomRequest(i.Id) : ControllerHolder_1.ControllerHolder
+                .ScrollingTipsController.ShowTipsByTextId("MoonSignInItemCountNotEnough"))
         }, this.frd = () => {
-            this.GetItem(7).SetUIActive(!0), this.GetButton(13)?.RootUIComp.SetUIActive(!0)
+            this.GetItem(7)
+                .SetUIActive(!0), this.GetButton(13)
+                ?.RootUIComp.SetUIActive(!0)
         }, this.OSd = () => {
-            this.GetItem(7).SetUIActive(!1), this.GetButton(13)?.RootUIComp.SetUIActive(!1)
+            this.GetItem(7)
+                .SetUIActive(!1), this.GetButton(13)
+                ?.RootUIComp.SetUIActive(!1)
         }, this.grd = () => {
             this.Crd(!0)
         }
@@ -51,32 +57,52 @@ class MoonSignInMainView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         var i = [],
             t = this.GetItem(0),
-            t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(t.GetOwner())), MoonSignInController_1.MoonSignInController.GetData()?.UseItemId);
-        t && i.push(this.lqe.SetCurrencyItemList([t])), this.lqe.SetCurrencyItemVisible(!0), this.lqe.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), this.crd = new MoonSignInIllustrated, i.push(this.crd.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.crd.OnClickSwitchWishBtnCallBack = this.grd, await Promise.all(i), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+            t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(
+                    t.GetOwner())), MoonSignInController_1.MoonSignInController.GetData()
+                ?.UseItemId);
+        t && i.push(this.lqe.SetCurrencyItemList([t])), this.lqe.SetCurrencyItemVisible(!0), this.lqe
+            .SetCloseCallBack(() => {
+                this.CloseMe()
+            }), this.crd = new MoonSignInIllustrated, i.push(this.crd.CreateThenShowByActorAsync(this.GetItem(5)
+                .GetOwner())), this.crd.OnClickSwitchWishBtnCallBack = this.grd, await Promise.all(i), this
+            .SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnStart() {
         this.SPe?.BindSequenceCloseEvent(i => {
-            "TjStart" === i && this.GetItem(6).SetUIActive(!1), "TjHideView" === i && this.crd?.SetUiActive(!1)
-        }), this.GetButton(13).RootUIComp.SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), 0 < (MoonSignInController_1.MoonSignInController.GetData()?.GetCurrentItemCount() ?? 0) ? this.Crd() : this.drd()
+                "TjStart" === i && this.GetItem(6)
+                    .SetUIActive(!1), "TjHideView" === i && this.crd?.SetUiActive(!1)
+            }), this.GetButton(13)
+            .RootUIComp.SetUIActive(!1), this.GetItem(6)
+            .SetUIActive(!1), this.GetItem(5)
+            .SetUIActive(!1), 0 < (MoonSignInController_1.MoonSignInController.GetData()
+                ?.GetCurrentItemCount() ?? 0) ? this.Crd() : this.drd()
     }
     OnBeforeShow() {
         this.mGe(), this.BNe()
     }
     mGe() {
-        this.GetItem(7).SetUIActive(!1);
-        var i = MoonSignInController_1.MoonSignInController.GetData()?.CurrentMoonId;
-        i ? (i = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonById(i)) && (this.GetItem(9).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.MoonName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.BuffDes)) : this.GetItem(9).SetUIActive(!1)
+        this.GetItem(7)
+            .SetUIActive(!1);
+        var i = MoonSignInController_1.MoonSignInController.GetData()
+            ?.CurrentMoonId;
+        i ? (i = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonById(i)) && (this.GetItem(9)
+                .SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.MoonName), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(8), i.BuffDes)) : this.GetItem(9)
+            .SetUIActive(!1)
     }
     BNe() {
-        this.GetItem(10).SetUIActive(1 <= (MoonSignInController_1.MoonSignInController.GetData()?.GetCurrentItemCount() ?? 0))
+        this.GetItem(10)
+            .SetUIActive(1 <= (MoonSignInController_1.MoonSignInController.GetData()
+                ?.GetCurrentItemCount() ?? 0))
     }
     Crd(i = !1) {
-        this.GetItem(6).SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("TjHideView"), i && this.SPe?.PlayLevelSequenceByName("WishShowView", !0), this.BNe()
+        this.GetItem(6)
+            .SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("TjHideView"), i && this.SPe
+            ?.PlayLevelSequenceByName("WishShowView", !0), this.BNe()
     }
     drd() {
-        this.crd?.SetUiActive(!0), this.crd?.RefreshPhaseView(), this.SPe?.PlayLevelSequenceByName("TjStart", !0), this.SPe?.PlayLevelSequenceByName("WishHideView")
+        this.crd?.SetUiActive(!0), this.crd?.RefreshPhaseView(), this.SPe?.PlayLevelSequenceByName("TjStart", !
+            0), this.SPe?.PlayLevelSequenceByName("WishHideView")
     }
     OnBeforeDestroy() {
         this.SPe?.Clear(), this.SPe = void 0
@@ -116,15 +142,20 @@ class MoonSignInIllustrated extends UiPanelBase_1.UiPanelBase {
         var t = [];
         for (let i = 1; i <= 10; i++) {
             var e = new MoonSignInPhase;
-            t.push(e.CreateThenShowByActorAsync(this.GetItem(i - 1).GetOwner())), this.prd.set(i, e)
+            t.push(e.CreateThenShowByActorAsync(this.GetItem(i - 1)
+                .GetOwner())), this.prd.set(i, e)
         }
         await Promise.all(t);
-        for (let i = 1; i <= 10; i++) this.prd.get(i)?.RefreshItem(i)
+        for (let i = 1; i <= 10; i++) this.prd.get(i)
+            ?.RefreshItem(i)
     }
     RefreshPhaseView() {
-        for (let i = 1; i <= 10; i++) this.prd.get(i)?.RefreshItemLockState();
+        for (let i = 1; i <= 10; i++) this.prd.get(i)
+            ?.RefreshItemLockState();
         var i = MoonSignInController_1.MoonSignInController.GetData();
-        i && (this.GetText(11).SetText(i.GetMoonPhaseProgress()), this.GetItem(13).SetUIActive(i.GetCanGetMoonGrandReward()))
+        i && (this.GetText(11)
+            .SetText(i.GetMoonPhaseProgress()), this.GetItem(13)
+            .SetUIActive(i.GetCanGetMoonGrandReward()))
     }
 }
 class MoonSignInPhase extends UiPanelBase_1.UiPanelBase {
@@ -146,15 +177,21 @@ class MoonSignInPhase extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.kqe)
+        this.GetExtendToggle(0)
+            .OnUndeterminedClicked.Add(this.kqe)
     }
     RefreshItem(i) {
         var t = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonById(i);
-        t && (this.yrd = i, this.SetTextureShowUntilLoaded(t.Texture, this.GetTexture(1)), this.SetTextureShowUntilLoaded(t.Texture, this.GetTexture(2)), i = MoonSignInController_1.MoonSignInController.GetData()) && (t = i.CheckPhaseLock(this.yrd), this.GetExtendToggle(0).SetToggleState(t ? 2 : 0))
+        t && (this.yrd = i, this.SetTextureShowUntilLoaded(t.Texture, this.GetTexture(1)), this
+            .SetTextureShowUntilLoaded(t.Texture, this.GetTexture(2)), i = MoonSignInController_1
+            .MoonSignInController.GetData()) && (t = i.CheckPhaseLock(this.yrd), this.GetExtendToggle(0)
+            .SetToggleState(t ? 2 : 0))
     }
     RefreshItemLockState() {
         var i;
-        this.yrd && (i = MoonSignInController_1.MoonSignInController.GetData()) && (i = i.CheckPhaseLock(this.yrd), this.GetExtendToggle(0).SetToggleState(i ? 2 : 0))
+        this.yrd && (i = MoonSignInController_1.MoonSignInController.GetData()) && (i = i.CheckPhaseLock(this
+                .yrd), this.GetExtendToggle(0)
+            .SetToggleState(i ? 2 : 0))
     }
 }
 //# sourceMappingURL=MoonSignInMainView.js.map

@@ -11,7 +11,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class SurvivorsWeaponAttributeView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.XJd = void 0, this.mvt = () => new SurvivorsWeaponAttributeItem
+        super(...arguments), this.lqe = void 0, this.XJd = void 0, this.mvt = () =>
+            new SurvivorsWeaponAttributeItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,9 +23,11 @@ class SurvivorsWeaponAttributeView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var i = this.OpenParam;
-        i && (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), this.lqe.SetHelpBtnActive(!1), this.XJd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.mvt), this.XJd.RefreshByData(i.GetWeaponSpecialAttributeList()))
+        i && (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(
+        () => {
+                this.CloseMe()
+            }), this.lqe.SetHelpBtnActive(!1), this.XJd = new GenericLayout_1.GenericLayout(this
+            .GetVerticalLayout(2), this.mvt), this.XJd.RefreshByData(i.GetWeaponSpecialAttributeList()))
     }
 }
 exports.SurvivorsWeaponAttributeView = SurvivorsWeaponAttributeView;
@@ -39,7 +42,9 @@ class SurvivorsWeaponAttributeItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(i, e, t) {
         var r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeaponLv(i.WeaponLvId),
             i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetPropertyConfig(i.AttrId);
-        i && r && (this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r.Describe), this.GetItem(2).SetUIActive(t % 2 == 0))
+        i && r && (this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), r.Describe), this.GetItem(2)
+            .SetUIActive(t % 2 == 0))
     }
 }
 //# sourceMappingURL=SurvivorsWeaponAttributeView.js.map

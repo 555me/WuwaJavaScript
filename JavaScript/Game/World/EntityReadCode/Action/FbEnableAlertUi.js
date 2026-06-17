@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbEnableAlertUi = void 0;
 class FbEnableAlertUi {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Yph = !1, this.zph = 0, this.Dch = !1, this.bSo = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Yph = !1, this.zph = 0, this.Dch = !1, this
+            .bSo = !1
     }
     static Create(t) {
         if (t) return new FbEnableAlertUi(t)

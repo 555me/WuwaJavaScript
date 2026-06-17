@@ -17,9 +17,11 @@ class SettlementTargetItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(1)?.ShowTextNew(this.Config.DescribeTextKey);
+        this.GetText(1)
+            ?.ShowTextNew(this.Config.DescribeTextKey);
         var e = ModelManager_1.ModelManager.SlidingBlocksModel.GameData.Score;
-        this.GetItem(2)?.SetUIActive(e >= this.Config.Score)
+        this.GetItem(2)
+            ?.SetUIActive(e >= this.Config.Score)
     }
 }
 exports.SettlementTargetItem = SettlementTargetItem;

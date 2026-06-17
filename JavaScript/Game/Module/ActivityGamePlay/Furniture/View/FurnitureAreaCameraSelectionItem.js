@@ -7,7 +7,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class FurnitureAreaCameraSelectionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.PreBtnClickDelegate = void 0, this.NextBtnClickDelegate = void 0, this.i8g = () => {
+        super(...arguments), this.PreBtnClickDelegate = void 0, this.NextBtnClickDelegate = void 0, this.i8g =
+        () => {
             this.PreBtnClickDelegate?.()
         }, this.hrd = () => {
             this.NextBtnClickDelegate?.()

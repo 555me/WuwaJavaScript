@@ -25,13 +25,15 @@ class CostTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetExtendToggle(1).SetToggleState(0)
+        super.OnStart(), this.GetExtendToggle(1)
+            .SetToggleState(0)
     }
     OnUpdateTabIcon(t) {
         this.SetSpriteByPath(t, this.GetSprite(0), !1, void 0)
     }
     OnSetToggleState(t, e) {
-        this.GetExtendToggle(1).SetToggleState(t, e)
+        this.GetExtendToggle(1)
+            .SetToggleState(t, e)
     }
     GetTabToggle() {
         return this.GetExtendToggle(1)

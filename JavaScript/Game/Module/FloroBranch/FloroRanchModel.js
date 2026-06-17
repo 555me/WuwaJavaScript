@@ -18,10 +18,13 @@ const Log_1 = require("../../../Core/Common/Log"),
     FloroRanchToyData_1 = require("./Data/FloroRanchToyData");
 class FloroRanchModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Yjm = new Map, this.Rnu = new Map, this.wnu = new Map, this.zmu = new Map, this.DRu = new Map, this.yDu = new Map, this.tDp = new Map, this.iDp = new Map, this.rDp = new Map, this.oDp = new Map, this.nDp = new Map, this.sDp = void 0, this.aDp = void 0, this.OWc = 1e5
+        super(...arguments), this.Yjm = new Map, this.Rnu = new Map, this.wnu = new Map, this.zmu = new Map,
+            this.DRu = new Map, this.yDu = new Map, this.tDp = new Map, this.iDp = new Map, this.rDp = new Map,
+            this.oDp = new Map, this.nDp = new Map, this.sDp = void 0, this.aDp = void 0, this.OWc = 1e5
     }
     SetActivityData(a, o) {
-        this.Yjm.has(a) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("FloroRanch", 78, "ActivityData already exists", ["activityType", a]) : this.Yjm.set(a, o)
+        this.Yjm.has(a) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("FloroRanch", 78,
+            "ActivityData already exists", ["activityType", a]) : this.Yjm.set(a, o)
     }
     GetActivityData(a = 0, o = !0) {
         a = this.Yjm.get(a);
@@ -65,12 +68,16 @@ class FloroRanchModel extends ModelBase_1.ModelBase {
         }
     }
     $Np(a, o) {
-        return this.zmu.size <= 0 && this.Jmu(), this.zmu.get(a)?.get(o)
+        return this.zmu.size <= 0 && this.Jmu(), this.zmu.get(a)
+            ?.get(o)
     }
     GetFloroRanchRandomAudioDataByType(a, o = 0) {
         let t = this.$Np(o, a);
-        if (!(void 0 === (t = (!t || t.length <= 0) && 0 !== o ? this.$Np(0, a) : t) || t.length <= 0)) return ObjectUtils_1.ObjectUtils.GetRandomArrayItem(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "Invalid FloroRanchAudio", ["type", a], ["characterType", o])
+        if (!(void 0 === (t = (!t || t.length <= 0) && 0 !== o ? this.$Np(0, a) : t) || t.length <= 0))
+        return ObjectUtils_1.ObjectUtils.GetRandomArrayItem(t);
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "Invalid FloroRanchAudio", ["type", a], [
+            "characterType", o
+        ])
     }
     BRu() {
         this.DRu.clear();
@@ -82,7 +89,8 @@ class FloroRanchModel extends ModelBase_1.ModelBase {
     GetFloroRanchCardGroup(a) {
         this.DRu.size <= 0 && this.BRu();
         var o = this.DRu.get(a);
-        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "Invalid FloroRanchCardGroup", ["id", a]), o
+        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58,
+            "Invalid FloroRanchCardGroup", ["id", a]), o
     }
     MDu() {
         this.yDu.clear();
@@ -94,19 +102,23 @@ class FloroRanchModel extends ModelBase_1.ModelBase {
     GetFloroRanchCurrencyConfig(a) {
         this.yDu.size <= 0 && this.MDu();
         var o = this.yDu.get(a);
-        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "Invalid FloroRanchCurrency", ["currencyType", a]), o
+        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78,
+            "Invalid FloroRanchCurrency", ["currencyType", a]), o
     }
     lnu() {
         this.tDp.clear(), this.iDp.clear();
         for (const t of ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchCardConfigList()) {
             var a, o = new FloroRanchCardData_1.FloroRanchCardData(t);
-            this.tDp.set(t.Id, o), o.IsShowInHandBook && (a = t.Race, this.iDp.has(a) || this.iDp.set(a, []), this.iDp.get(a).push(o))
+            this.tDp.set(t.Id, o), o.IsShowInHandBook && (a = t.Race, this.iDp.has(a) || this.iDp.set(a, []),
+                this.iDp.get(a)
+                .push(o))
         }
     }
     GetFloroRanchCardData(a) {
         this.tDp.size <= 0 && this.lnu();
         var o = this.tDp.get(a);
-        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "Invalid FloroRanchCardData", ["id", a]), o
+        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58,
+            "Invalid FloroRanchCardData", ["id", a]), o
     }
     GetFloroRanchCardDataListByRace(a) {
         return this.tDp.size <= 0 && this.lnu(), this.iDp.get(a)
@@ -124,7 +136,8 @@ class FloroRanchModel extends ModelBase_1.ModelBase {
     GetFloroRanchToyData(a) {
         this.rDp.size <= 0 && this.unu();
         var o = this.rDp.get(a);
-        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "Invalid FloroRanchToyData", ["id", a]), o
+        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58,
+            "Invalid FloroRanchToyData", ["id", a]), o
     }
     GetFloroRanchToyDataMap() {
         return this.rDp.size <= 0 && this.unu(), this.rDp
@@ -139,7 +152,8 @@ class FloroRanchModel extends ModelBase_1.ModelBase {
     GetFloroRanchSkillData(a) {
         this.oDp.size <= 0 && this._nu();
         var o = this.oDp.get(a);
-        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "Invalid FloroRanchSkillData", ["id", a]), o
+        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58,
+            "Invalid FloroRanchSkillData", ["id", a]), o
     }
     GetFloroRanchSkillDataList() {
         this.oDp.size <= 0 && this._nu();
@@ -156,7 +170,8 @@ class FloroRanchModel extends ModelBase_1.ModelBase {
     GetFloroRanchRaceData(a) {
         this.nDp.size <= 0 && this.xEu();
         var o = this.nDp.get(a);
-        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 71, "Invalid FloroRanchRaceData", ["id", a]), o
+        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 71,
+            "Invalid FloroRanchRaceData", ["id", a]), o
     }
     GetFloroRanchRaceDataList(a = !1) {
         if (this.nDp.size <= 0 && this.xEu(), !this.sDp || !this.aDp) {
@@ -178,10 +193,12 @@ class FloroRanchModel extends ModelBase_1.ModelBase {
     }
     GetActivityDataType(a) {
         var o = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchActivityConfig(a);
-        return o ? o.ActivityType : (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "Invalid FloroRanchActivity", ["activityId", a]), 0)
+        return o ? o.ActivityType : (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78,
+            "Invalid FloroRanchActivity", ["activityId", a]), 0)
     }
     GetSkillStorageKeyByActivityType(a) {
-        return 1 === a ? LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillIdWeekly : LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillId
+        return 1 === a ? LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillIdWeekly :
+            LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillId
     }
 }
 exports.FloroRanchModel = FloroRanchModel;

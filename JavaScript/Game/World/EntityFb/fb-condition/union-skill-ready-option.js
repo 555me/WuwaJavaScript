@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionSkillReadyOption = exports.unionToUnionSkillReadyOption = exports.UnionSkillReadyOption = void 0;
+        value: !0
+    }), exports.unionListToUnionSkillReadyOption = exports.unionToUnionSkillReadyOption = exports
+    .UnionSkillReadyOption = void 0;
 const eskill_ready_js_1 = require("../fb-condition/eskill-ready.js"),
     ultimate_skill_ready_js_1 = require("../fb-condition/ultimate-skill-ready.js"),
     vision_skill_ready_js_1 = require("../fb-condition/vision-skill-ready.js");
@@ -35,7 +36,10 @@ function unionListToUnionSkillReadyOption(i, e, l) {
         default:
             return
     }
-}! function(i) {
-    i[i.NONE = 0] = "NONE", i[i.ESkillReady = 1] = "ESkillReady", i[i.UltimateSkillReady = 2] = "UltimateSkillReady", i[i.VisionSkillReady = 3] = "VisionSkillReady"
-}(UnionSkillReadyOption = exports.UnionSkillReadyOption || (exports.UnionSkillReadyOption = {})), exports.unionToUnionSkillReadyOption = unionToUnionSkillReadyOption, exports.unionListToUnionSkillReadyOption = unionListToUnionSkillReadyOption;
+}! function (i) {
+    i[i.NONE = 0] = "NONE", i[i.ESkillReady = 1] = "ESkillReady", i[i.UltimateSkillReady = 2] = "UltimateSkillReady", i[
+        i.VisionSkillReady = 3] = "VisionSkillReady"
+}(UnionSkillReadyOption = exports.UnionSkillReadyOption || (exports.UnionSkillReadyOption = {})), exports
+    .unionToUnionSkillReadyOption = unionToUnionSkillReadyOption, exports.unionListToUnionSkillReadyOption =
+    unionListToUnionSkillReadyOption;
 //# sourceMappingURL=union-skill-ready-option.js.map

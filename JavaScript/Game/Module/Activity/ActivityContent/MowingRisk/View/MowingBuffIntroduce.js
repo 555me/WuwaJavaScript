@@ -28,16 +28,27 @@ class MowingBuffIntroduce extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetSprite(8)?.SetUIActive(!1)
+        this.GetSprite(8)
+            ?.SetUIActive(!1)
     }
     RefreshByCustomData(i) {
         var t = this.GetText(2),
-            s = (t?.SetUIActive(void 0 !== i.LevelTextId), i.LevelTextId && LguiUtil_1.LguiUtil.SetLocalTextNew(t, i.LevelTextId, i.LevelTextArgs), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.NameTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.TipsTextId, ...i.TipsArgs), this.GetTexture(1)),
-            s = (s?.SetUIActive(void 0 !== i.BackgroundPath), i.BackgroundPath && this.SetTextureByPath(i.BackgroundPath, s), this.GetTexture(5));
-        s?.SetUIActive(void 0 !== i.IconPath), i.IconPath && this.SetTextureByPath(i.IconPath, s), this.o$a(i.HexColor), this.GetSprite(7)?.SetUIActive(!i.IsUnlock), t?.SetChangeColor(!i.IsUnlock), s?.SetIsGray(!i.IsUnlock), s?.SetAlpha(i.IsUnlock ? 1 : GRAY_ALPHA)
+            s = (t?.SetUIActive(void 0 !== i.LevelTextId), i.LevelTextId && LguiUtil_1.LguiUtil.SetLocalTextNew(
+                t, i.LevelTextId, i.LevelTextArgs), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i
+                .NameTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.TipsTextId, ...i
+                .TipsArgs), this.GetTexture(1)),
+            s = (s?.SetUIActive(void 0 !== i.BackgroundPath), i.BackgroundPath && this.SetTextureByPath(i
+                .BackgroundPath, s), this.GetTexture(5));
+        s?.SetUIActive(void 0 !== i.IconPath), i.IconPath && this.SetTextureByPath(i.IconPath, s), this.o$a(i
+                .HexColor), this.GetSprite(7)
+            ?.SetUIActive(!i.IsUnlock), t?.SetChangeColor(!i.IsUnlock), s?.SetIsGray(!i.IsUnlock), s?.SetAlpha(i
+                .IsUnlock ? 1 : GRAY_ALPHA)
     }
     o$a(i) {
-        this.GetUiNiagara(6)?.SetUIActive("3E9DFFFF" === i), this.GetUiNiagara(9)?.SetUIActive("7645A3FF" === i), this.GetUiNiagara(10)?.SetUIActive("FFBD47FF" === i)
+        this.GetUiNiagara(6)
+            ?.SetUIActive("3E9DFFFF" === i), this.GetUiNiagara(9)
+            ?.SetUIActive("7645A3FF" === i), this.GetUiNiagara(10)
+            ?.SetUIActive("FFBD47FF" === i)
     }
 }
 exports.MowingBuffIntroduce = MowingBuffIntroduce;

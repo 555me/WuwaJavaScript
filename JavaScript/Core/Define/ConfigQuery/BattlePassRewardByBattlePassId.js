@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configBattlePassRewardByBattle
     CONFIG_LIST_STAT_PREFIX = "configBattlePassRewardByBattlePassId.GetConfigList(";
 exports.configBattlePassRewardByBattlePassId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (t, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,27 @@ exports.configBattlePassRewardByBattlePassId = {
             if (o) {
                 var n = KEY_PREFIX + `#${t})`;
                 const s = ConfigCommon_1.ConfigCommon.GetConfig(n);
-                if (s) return a?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), s
+                if (s) return a?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), s
             }
             if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair)) {
                 const s = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["BattlePassId", t])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["BattlePassId", t]))
+                        break;
                     var i = void 0;
-                    if ([e, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["BattlePassId", t]), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), a?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    i = BattlePassReward_1.BattlePassReward.getRootAsBattlePassReward(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+                    if ([e, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["BattlePassId",
+                            t
+                        ]), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), a?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    i = BattlePassReward_1.BattlePassReward.getRootAsBattlePassReward(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(i.buffer)));
                     s.push(i)
                 }
-                return o && (n = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, s, s.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), a?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), s
+                return o && (n = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, s, s.length)),
+                    ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), a?.Stop(), getConfigListStat
+                    ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), s
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

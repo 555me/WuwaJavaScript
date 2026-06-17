@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbQuantityRefillCondition = void 0;
 class FbQuantityRefillCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Zqh = !1, this.ekh = 0, this.h1_ = !1, this.l1_ = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Zqh = !1, this.ekh = 0, this.h1_ = !1, this
+            .l1_ = 0
     }
     static Create(t) {
         if (t) return new FbQuantityRefillCondition(t)

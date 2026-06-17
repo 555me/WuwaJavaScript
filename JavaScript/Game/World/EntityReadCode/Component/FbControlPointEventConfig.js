@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbControlPointEventConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.Afh = !1, this.V_i = 0, this.gHh = !1, this.fHh = void 0, this.pHh = !1, this.vHh = void 0, this.yHh = !1, this.SHh = void 0, this.MHh = !1, this.EHh = void 0
+        this.FbDataInternal = t, this.Afh = !1, this.V_i = 0, this.gHh = !1, this.fHh = void 0, this.pHh = !1, this
+            .vHh = void 0, this.yHh = !1, this.SHh = void 0, this.MHh = !1, this.EHh = void 0
     }
     static Create(t) {
         if (t) return new FbControlPointEventConfig(t)

@@ -11,7 +11,8 @@ class BabelTowerStarItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetText(e) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
 }
 exports.BabelTowerStarItem = BabelTowerStarItem;

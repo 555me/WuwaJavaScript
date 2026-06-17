@@ -23,17 +23,23 @@ class TowerInstanceDungeonViewModel extends InstanceDungeonViewModelBase_1.Insta
     }
     OnSortInstanceArray(e) {
         e.sort((e, n) => {
-            e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(e), n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(n);
+            e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(
+                e), n = ConfigManager_1.ConfigManager.InstanceDungeonConfig
+                .GetTowerDefenseInstanceByInstance(n);
             return e && n ? e.Difficulty - n.Difficulty : 0
         })
     }
     OnGetInstanceItemTextureBg(e) {
-        return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(e).IsDifficult ? "T_TogHoldDeathmatch" : "T_TogListNor"
+        return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(e)
+            .IsDifficult ? "T_TogHoldDeathmatch" : "T_TogListNor"
     }
     OnGetUnlockConditionTextId(e) {
         var n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetUnlockCondition(e),
             n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(n[2]);
-        return ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.IsStageUnLocked(n.InstanceId) ? new LguiUtil_1.TableTextArgNew("OnlineGymnasium_LevelRst") : (n = TowerDefenceController_1.TowerDefenseController.BuildInstanceCountDownTextParam(e)) ? new LguiUtil_1.TableTextArgNew("OnlineGymnasium_LevelRst", n) : void 0
+        return ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.IsStageUnLocked(n.InstanceId) ?
+            new LguiUtil_1.TableTextArgNew("OnlineGymnasium_LevelRst") : (n = TowerDefenceController_1
+                .TowerDefenseController.BuildInstanceCountDownTextParam(e)) ? new LguiUtil_1.TableTextArgNew(
+                "OnlineGymnasium_LevelRst", n) : void 0
     }
     OnIsFinishInstance(e) {
         return TowerDefenceController_1.TowerDefenseController.CheckInstancePassedByInstanceId(e)
@@ -52,13 +58,15 @@ class TowerInstanceDungeonViewModel extends InstanceDungeonViewModelBase_1.Insta
         }
     }
     OnCheckNeedOnTimer(e) {
-        return !!TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() && !TowerDefenceController_1.TowerDefenseController.CheckIsInstanceUnlock(e)
+        return !!TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() && !TowerDefenceController_1
+            .TowerDefenseController.CheckIsInstanceUnlock(e)
     }
     OnTimerRefreshFunction(e) {
         this.View.RefreshTowerDefenseInstance()
     }
     async OnRequestServerData() {
-        var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(this.EntranceId);
+        var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(this
+            .EntranceId);
         await TowerDefenceController_1.TowerDefenseController.RequestSelfRankData(e.ActivityId)
     }
     OnCheckInstanceHasRedDot(e) {

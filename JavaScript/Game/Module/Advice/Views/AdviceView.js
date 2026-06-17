@@ -14,7 +14,8 @@ const UE = require("ue"),
     WAITUPDATECOUNT = 1;
 class AdviceView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.uje = void 0, this.cje = !1, this.mje = 0, this.dje = () => {
+        super(...arguments), this.xqe = void 0, this.uje = void 0, this.cje = !1, this.mje = 0, this.dje =
+    () => {
             this.Cje(), this.gje(), this.Qbe()
         }, this.sGe = (e, t, i) => {
             t = new AdviceItem_1.AdviceItem(t);
@@ -24,7 +25,9 @@ class AdviceView extends UiViewBase_1.UiViewBase {
             }
         }, this.fje = e => {
             var t;
-            this.cje && this.mje >= WAITUPDATECOUNT && (this.cje = !1, t = this.pje(this.uje), this.GetScrollViewWithScrollbar(1).SetScrollProgress(t), this.xqe.UnBindLateUpdate()), this.mje++
+            this.cje && this.mje >= WAITUPDATECOUNT && (this.cje = !1, t = this.pje(this.uje), this
+                .GetScrollViewWithScrollbar(1)
+                .SetScrollProgress(t), this.xqe.UnBindLateUpdate()), this.mje++
         }
     }
     OnRegisterComponent() {
@@ -39,10 +42,12 @@ class AdviceView extends UiViewBase_1.UiViewBase {
         this.xqe = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(1), this.sGe)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDeleteAdviceSuccess, this.dje), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCreateAdviceSuccess, this.dje)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDeleteAdviceSuccess, this.dje), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnCreateAdviceSuccess, this.dje)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDeleteAdviceSuccess, this.dje), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCreateAdviceSuccess, this.dje)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDeleteAdviceSuccess, this.dje),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCreateAdviceSuccess, this.dje)
     }
     OnAfterShow() {
         this.Cje(), this.gje(), this.Qbe()
@@ -51,7 +56,8 @@ class AdviceView extends UiViewBase_1.UiViewBase {
         this.uje = new Array;
         var t = ModelManager_1.ModelManager.AdviceModel.GetAdviceArray();
         for (let e = t.length - 1; 0 <= e; e--) this.uje.push(t[e]);
-        this.xqe.RefreshByData(this.uje), this.xqe.UnBindLateUpdate(), this.cje = !0, this.mje = 0, this.xqe.BindLateUpdate(this.fje)
+        this.xqe.RefreshByData(this.uje), this.xqe.UnBindLateUpdate(), this.cje = !0, this.mje = 0, this.xqe
+            .BindLateUpdate(this.fje)
     }
     Qbe() {
         var e = ModelManager_1.ModelManager.AdviceModel.GetAdviceArray(),
@@ -67,8 +73,12 @@ class AdviceView extends UiViewBase_1.UiViewBase {
             } return i / (t.length - 1)
     }
     gje() {
-        var e = 0 === ModelManager_1.ModelManager.AdviceModel.GetAdviceArray().length;
-        this.GetItem(2).SetUIActive(e), this.GetScrollViewWithScrollbar(1).GetRootComponent().SetUIActive(!e)
+        var e = 0 === ModelManager_1.ModelManager.AdviceModel.GetAdviceArray()
+            .length;
+        this.GetItem(2)
+            .SetUIActive(e), this.GetScrollViewWithScrollbar(1)
+            .GetRootComponent()
+            .SetUIActive(!e)
     }
     OnBeforeDestroy() {
         this.xqe.ClearChildren()

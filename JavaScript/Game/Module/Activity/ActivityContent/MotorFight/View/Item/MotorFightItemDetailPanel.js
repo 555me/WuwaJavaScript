@@ -22,8 +22,15 @@ class MotorFightItemDetailPanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightQuality(e.Quality),
-            i = (this.SetTextureByPath(i.DetailCardBg, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), this.SetTextureByPath(e.BigIcon, this.GetTexture(3)), ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemType(e.Type));
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.Name), this.SetSpriteByPath(i.Icon, this.GetSprite(5), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Desc, ...e.DescParams), this.GetItem(7)?.SetUIActive(!e.IsUnLock), e.IsUnLock || (i = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e.ConditionId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i))
+            i = (this.SetTextureByPath(i.DetailCardBg, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                    this.GetText(2), e.Name), this.SetTextureByPath(e.BigIcon, this.GetTexture(3)),
+                ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemType(e.Type));
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.Name), this.SetSpriteByPath(i.Icon, this
+                .GetSprite(5), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Desc, ...e
+                .DescParams), this.GetItem(7)
+            ?.SetUIActive(!e.IsUnLock), e.IsUnLock || (i = LevelGeneralCommons_1.LevelGeneralCommons
+                .GetConditionGroupHintText(e.ConditionId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8),
+                    i))
     }
 }
 exports.MotorFightItemDetailPanel = MotorFightItemDetailPanel;

@@ -11,10 +11,12 @@ class LowViewDistance {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsLowViewDistance(t, e) {
-        return (e || new LowViewDistance).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new LowViewDistance)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLowViewDistance(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LowViewDistance).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LowViewDistance)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class LowViewDistance {
         return t.endObject()
     }
     static createLowViewDistance(t, e) {
-        return LowViewDistance.startLowViewDistance(t), LowViewDistance.addType(t, e), LowViewDistance.endLowViewDistance(t)
+        return LowViewDistance.startLowViewDistance(t), LowViewDistance.addType(t, e), LowViewDistance
+            .endLowViewDistance(t)
     }
 }
 exports.LowViewDistance = LowViewDistance;

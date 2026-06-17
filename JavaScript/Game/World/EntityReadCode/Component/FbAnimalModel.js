@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionAnimalModelTypeHelper_1 = require("./UnionAnimalModelTypeHelper");
 class FbAnimalModel {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.$Qh = !1, this.XQh = void 0, this.Cc1 = !1, this.pc1 = void 0, this._Kh = !1, this.cKh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.$Qh = !1, this.XQh = void 0, this.Cc1 = !1,
+            this.pc1 = void 0, this._Kh = !1, this.cKh = void 0
     }
     static Create(t) {
         if (t) return new FbAnimalModel(t)
@@ -18,7 +19,10 @@ class FbAnimalModel {
     }
     get AnimalModel() {
         var t, i;
-        return !this.Cc1 && (this.Cc1 = !0, t = this.FbDataInternal.animalModelType(), i = UnionAnimalModelTypeHelper_1.UnionAnimalModelTypeHelper.GetUnionAnimalModelTypeObject(t)) && (this.pc1 = UnionAnimalModelTypeHelper_1.UnionAnimalModelTypeHelper.ReadUnionAnimalModelType(t, this.FbDataInternal.animalModel(i))), this.pc1
+        return !this.Cc1 && (this.Cc1 = !0, t = this.FbDataInternal.animalModelType(), i =
+            UnionAnimalModelTypeHelper_1.UnionAnimalModelTypeHelper.GetUnionAnimalModelTypeObject(t)) && (this
+            .pc1 = UnionAnimalModelTypeHelper_1.UnionAnimalModelTypeHelper.ReadUnionAnimalModelType(t, this
+                .FbDataInternal.animalModel(i))), this.pc1
     }
     get Abp() {
         return this._Kh || (this._Kh = !0, this.cKh = this.FbDataInternal.abp()), this.cKh

@@ -13,10 +13,12 @@ class ConnectorRange {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsConnectorRange(t, e) {
-        return (e || new ConnectorRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ConnectorRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsConnectorRange(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ConnectorRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ConnectorRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class ConnectorRange {
     }
     effectConfig(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new connector_effect_config_js_1.ConnectorEffectConfig).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new connector_effect_config_js_1.ConnectorEffectConfig)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     activeState(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -40,7 +43,8 @@ class ConnectorRange {
     }
     matchConditions(t, e) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (e || new dynamic_entity_match_js_1.DynamicEntityMatch).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new dynamic_entity_match_js_1.DynamicEntityMatch)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     matchConditionsLength() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -48,7 +52,8 @@ class ConnectorRange {
     }
     keepConditions(t, e) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (e || new dynamic_entity_match_js_1.DynamicEntityMatch).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new dynamic_entity_match_js_1.DynamicEntityMatch)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     keepConditionsLength() {
         var t = this.bb.__offset(this.bb_pos, 16);

@@ -5,7 +5,10 @@ Object.defineProperty(exports, "__esModule", {
 const BulletHitEffectConf_1 = require("./BulletHitEffectConf");
 class BulletDataRender {
     constructor(t) {
-        this.Pe = void 0, this.a9o = void 0, this.h9o = void 0, this.l9o = void 0, this.iVs = void 0, this._9o = void 0, this.u9o = void 0, this.c9o = void 0, this.m9o = void 0, this.d9o = void 0, this.C9o = void 0, this.g9o = void 0, this.f9o = void 0, this.p9o = void 0, this.v9o = void 0, this.X$s = void 0, this.Pe = t
+        this.Pe = void 0, this.a9o = void 0, this.h9o = void 0, this.l9o = void 0, this.iVs = void 0, this._9o =
+            void 0, this.u9o = void 0, this.c9o = void 0, this.m9o = void 0, this.d9o = void 0, this.C9o = void 0,
+            this.g9o = void 0, this.f9o = void 0, this.p9o = void 0, this.v9o = void 0, this.X$s = void 0, this.Pe =
+            t
     }
     get VictimCameraShakeOnHit() {
         return void 0 === this.a9o && (this.a9o = this.Pe.命中时受击者震屏.ToAssetPathName()), this.a9o
@@ -19,7 +22,8 @@ class BulletDataRender {
             var i = this.Pe.命中特效DA;
             for (let t = 0; t < i.Num(); t++) {
                 var s = i.GetKey(t);
-                this.l9o.set(s, i.Get(s).ToAssetPathName())
+                this.l9o.set(s, i.Get(s)
+                    .ToAssetPathName())
             }
         }
         return this.l9o
@@ -69,7 +73,8 @@ class BulletDataRender {
             var i = this.Pe.特殊特效DA;
             for (let t = 0; t < i.Num(); t++) {
                 var s = i.GetKey(t);
-                this.g9o.set(s, i.Get(s).ToAssetPathName())
+                this.g9o.set(s, i.Get(s)
+                    .ToAssetPathName())
             }
         }
         return this.g9o
@@ -88,7 +93,8 @@ class BulletDataRender {
     }
     Preload() {
         this.EffectBullet;
-        return this.HandOverParentEffect, this.CameraShakeCountMax, this.SpecialEffect, this.AttackerCameraShakeOnStart, this.AudioOnHit, !0
+        return this.HandOverParentEffect, this.CameraShakeCountMax, this.SpecialEffect, this
+            .AttackerCameraShakeOnStart, this.AudioOnHit, !0
     }
 }
 exports.BulletDataRender = BulletDataRender;

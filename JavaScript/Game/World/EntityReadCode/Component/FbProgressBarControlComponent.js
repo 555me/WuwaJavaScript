@@ -9,7 +9,9 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     UnionProgressBarControlHelper_1 = require("./UnionProgressBarControlHelper");
 class FbProgressBarControlComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.jGh = !1, this.HGh = void 0, this.WGh = !1, this.QGh = void 0, this.KGh = !1, this.$Gh = void 0, this.XGh = !1, this.YGh = void 0, this.rWh = !1, this.oWh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.jGh = !1, this.HGh = void 0, this.WGh = !1, this
+            .QGh = void 0, this.KGh = !1, this.$Gh = void 0, this.XGh = !1, this.YGh = void 0, this.rWh = !1, this
+            .oWh = void 0
     }
     static Create(t) {
         if (t) return new FbProgressBarControlComponent(t)
@@ -19,13 +21,17 @@ class FbProgressBarControlComponent {
     }
     get HitBullet() {
         var t, i;
-        return !this.jGh && (this.jGh = !0, t = this.FbDataInternal.hitBulletType(), i = UnionHitBulletTypeHelper_1.UnionHitBulletTypeHelper.GetUnionHitBulletTypeObject(t)) && (this.HGh = UnionHitBulletTypeHelper_1.UnionHitBulletTypeHelper.ReadUnionHitBulletType(t, this.FbDataInternal.hitBullet(i))), this.HGh
+        return !this.jGh && (this.jGh = !0, t = this.FbDataInternal.hitBulletType(), i = UnionHitBulletTypeHelper_1
+            .UnionHitBulletTypeHelper.GetUnionHitBulletTypeObject(t)) && (this.HGh = UnionHitBulletTypeHelper_1
+            .UnionHitBulletTypeHelper.ReadUnionHitBulletType(t, this.FbDataInternal.hitBullet(i))), this.HGh
     }
     get AttackerHitTimeScaleRatio() {
-        return this.WGh || (this.WGh = !0, this.QGh = FbHitTimeScaleRatio_1.FbHitTimeScaleRatio.Create(this.FbDataInternal.attackerHitTimeScaleRatio())), this.QGh
+        return this.WGh || (this.WGh = !0, this.QGh = FbHitTimeScaleRatio_1.FbHitTimeScaleRatio.Create(this
+            .FbDataInternal.attackerHitTimeScaleRatio())), this.QGh
     }
     get VictimHitTimeScaleRatio() {
-        return this.KGh || (this.KGh = !0, this.$Gh = FbHitTimeScaleRatio_1.FbHitTimeScaleRatio.Create(this.FbDataInternal.victimHitTimeScaleRatio())), this.$Gh
+        return this.KGh || (this.KGh = !0, this.$Gh = FbHitTimeScaleRatio_1.FbHitTimeScaleRatio.Create(this
+            .FbDataInternal.victimHitTimeScaleRatio())), this.$Gh
     }
     get AimParts() {
         if (!this.XGh) {
@@ -41,7 +47,10 @@ class FbProgressBarControlComponent {
     }
     get Control() {
         var t, i;
-        return !this.rWh && (this.rWh = !0, t = this.FbDataInternal.controlType(), i = UnionProgressBarControlHelper_1.UnionProgressBarControlHelper.GetUnionProgressBarControlObject(t)) && (this.oWh = UnionProgressBarControlHelper_1.UnionProgressBarControlHelper.ReadUnionProgressBarControl(t, this.FbDataInternal.control(i))), this.oWh
+        return !this.rWh && (this.rWh = !0, t = this.FbDataInternal.controlType(), i =
+                UnionProgressBarControlHelper_1.UnionProgressBarControlHelper.GetUnionProgressBarControlObject(t)
+                ) && (this.oWh = UnionProgressBarControlHelper_1.UnionProgressBarControlHelper
+                .ReadUnionProgressBarControl(t, this.FbDataInternal.control(i))), this.oWh
     }
 }
 exports.FbProgressBarControlComponent = FbProgressBarControlComponent;

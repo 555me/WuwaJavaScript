@@ -14,10 +14,14 @@ class HandbookDisplayGrid extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.MCt = 0, this.NIa = void 0, this.Lxt = () => {
             var i;
-            this.NIa.IsUnlock ? this.MCt <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 58, "HandbookDisplayGrid 无效markId") : (i = {
-                MarkId: this.MCt,
-                MarkType: 0
-            }, WorldMapController_1.WorldMapController.OpenView(2, !1, i)) : UiManager_1.UiManager.IsViewOpen("MoonChasingMainView") ? MoonChasingController_1.MoonChasingController.OpenBuildingTipsInfoView(this.NIa.Id) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Moonfiesta_BuildingUnlock")
+            this.NIa.IsUnlock ? this.MCt <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 58,
+                    "HandbookDisplayGrid 无效markId") : (i = {
+                    MarkId: this.MCt,
+                    MarkType: 0
+                }, WorldMapController_1.WorldMapController.OpenView(2, !1, i)) : UiManager_1.UiManager
+                .IsViewOpen("MoonChasingMainView") ? MoonChasingController_1.MoonChasingController
+                .OpenBuildingTipsInfoView(this.NIa.Id) : ScrollingTipsController_1.ScrollingTipsController
+                .ShowTipsByTextId("Moonfiesta_BuildingUnlock")
         }
     }
     OnRegisterComponent() {
@@ -36,7 +40,11 @@ class HandbookDisplayGrid extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(i, r, o) {
         this.NIa = i;
         var e = ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(i.Id);
-        this.Aqe(e.BuildingTexture, i.IsUnlock), this.h7s(!0), i.IsUnlock ? this.l7s(e.Name) : this.GetText(2).SetText("???"), this.GetItem(4).SetUIActive(i.IsUnlock), this.GetItem(5).SetUIActive(!i.IsUnlock), this.GetButton(3).RootUIComp.SetUIActive(i.IsUnlock), this.MCt = e.MapMarkId
+        this.Aqe(e.BuildingTexture, i.IsUnlock), this.h7s(!0), i.IsUnlock ? this.l7s(e.Name) : this.GetText(2)
+            .SetText("???"), this.GetItem(4)
+            .SetUIActive(i.IsUnlock), this.GetItem(5)
+            .SetUIActive(!i.IsUnlock), this.GetButton(3)
+            .RootUIComp.SetUIActive(i.IsUnlock), this.MCt = e.MapMarkId
     }
     Aqe(i, r) {
         const o = this.GetTexture(0),
@@ -48,10 +56,12 @@ class HandbookDisplayGrid extends GridProxyAbstract_1.GridProxyAbstract {
         }))
     }
     h7s(i) {
-        this.GetItem(1).SetUIActive(i)
+        this.GetItem(1)
+            .SetUIActive(i)
     }
     l7s(i) {
-        this.GetText(2).ShowTextNew(i)
+        this.GetText(2)
+            .ShowTextNew(i)
     }
 }
 exports.HandbookDisplayGrid = HandbookDisplayGrid;

@@ -28,13 +28,15 @@ class CombatScriptSet {
 exports.CombatScriptSet = CombatScriptSet;
 class CombatScriptHelperBase {
     constructor() {
-        this.CombatScripts = new Array, this.CombatScriptNames = new Array, this.UeCombatScriptNames = UE.NewArray(UE.BuiltinString), this.IsInit = !1
+        this.CombatScripts = new Array, this.CombatScriptNames = new Array, this.UeCombatScriptNames = UE.NewArray(
+            UE.BuiltinString), this.IsInit = !1
     }
     Init() {
         if (!this.IsInit) {
             this.ht(), this.OnInit();
             for (const t of this.CombatScripts)
-                for (const s of t.CombatScriptUnits) this.CombatScriptNames.push(s.Cmd), this.UeCombatScriptNames.Add(s.Cmd);
+                for (const s of t.CombatScriptUnits) this.CombatScriptNames.push(s.Cmd), this.UeCombatScriptNames
+                    .Add(s.Cmd);
             this.IsInit = !0
         }
     }

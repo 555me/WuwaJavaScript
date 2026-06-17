@@ -17,7 +17,8 @@ const paramsPool = new Array,
     tmpVector = Vector_1.Vector.Create();
 class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.AddLocationKey = "", this.Curve = void 0, this.NeedChangeToFlying = !1, this.黑板类型 = 0
+        super(...arguments), this.AddLocationKey = "", this.Curve = void 0, this.NeedChangeToFlying = !1, this
+            .黑板类型 = 0
     }
     Constructor() {}
     K2_NotifyBegin(t, r, e) {
@@ -30,23 +31,29 @@ class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState {
         var i = 0 < paramsPool.length ? paramsPool.pop() : new AddLocationBlackboardParams;
         switch (i.TotalDuration = e, i.RunTime = 0, this.黑板类型) {
             case 0:
-                var n = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s, this.AddLocationKey);
+                var n = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s, this
+                    .AddLocationKey);
                 if (!n) return !1;
                 i.AddOffset.FromUeVector(n);
                 break;
             case 1:
-                n = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s, this.AddLocationKey);
+                n = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s, this
+                    .AddLocationKey);
                 if (!n) return !1;
-                i.AddOffset.FromUeVector(n), i.AddOffset.SubtractionEqual(a.CharacterActorComponent.ActorLocationProxy);
+                i.AddOffset.FromUeVector(n), i.AddOffset.SubtractionEqual(a.CharacterActorComponent
+                    .ActorLocationProxy);
                 break;
             case 2:
             case 3: {
                 let t = void 0;
-                if (!(t = 2 === this.黑板类型 ? ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(s, this.AddLocationKey) : ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(s, this.AddLocationKey))) return !1;
+                if (!(t = 2 === this.黑板类型 ? ControllerHolder_1.ControllerHolder.BlackboardController
+                        .GetEntityIdByEntity(s, this.AddLocationKey) : ControllerHolder_1.ControllerHolder
+                        .BlackboardController.GetIntValueByEntity(s, this.AddLocationKey))) return !1;
                 n = EntitySystem_1.EntitySystem.Get(t);
                 if (!n?.Valid) return !1;
                 n = n.GetComponent(1);
-                i.AddOffset.DeepCopy(n.ActorLocationProxy), i.AddOffset.SubtractionEqual(a.CharacterActorComponent.ActorLocationProxy);
+                i.AddOffset.DeepCopy(n.ActorLocationProxy), i.AddOffset.SubtractionEqual(a
+                    .CharacterActorComponent.ActorLocationProxy);
                 break
             }
             default:
@@ -69,7 +76,8 @@ class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState {
         if (!(s.RunTime >= s.TotalDuration)) {
             a = Math.min(s.TotalDuration, s.RunTime + e);
             let t = 0;
-            t = this.Curve ? this.Curve.GetFloatValue(a / s.TotalDuration) - this.Curve.GetFloatValue(s.RunTime / s.TotalDuration) : (a - s.RunTime) / s.TotalDuration;
+            t = this.Curve ? this.Curve.GetFloatValue(a / s.TotalDuration) - this.Curve.GetFloatValue(s
+                .RunTime / s.TotalDuration) : (a - s.RunTime) / s.TotalDuration;
             r = r.GetComponent(192);
             s.AddOffset.Multiply(t, tmpVector), r.MoveCharacter(tmpVector, e), s.RunTime = a
         }
@@ -77,7 +85,8 @@ class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState {
     }
     K2_NotifyEnd(t, r) {
         var e, a, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(e = paramsMaps.get(this.AddLocationKey)) && (t = t.CharacterActorComponent.Entity.Id, (a = e.get(t)) && (paramsPool.push(a), e.delete(t)), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(e = paramsMaps.get(this.AddLocationKey)) && (t = t
+            .CharacterActorComponent.Entity.Id, (a = e.get(t)) && (paramsPool.push(a), e.delete(t)), !0)
     }
     GetNotifyName() {
         return "黑板位置设置角色位置偏移"

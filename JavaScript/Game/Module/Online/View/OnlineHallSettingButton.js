@@ -24,10 +24,12 @@ class OnlineHallSettingButton extends UiPanelBase_1.UiPanelBase {
         this.kre()
     }
     Ore() {
-        this.GetExtendToggle(0).OnStateChange.Add(this.xNi)
+        this.GetExtendToggle(0)
+            .OnStateChange.Add(this.xNi)
     }
     kre() {
-        this.GetExtendToggle(0).OnStateChange.Remove(this.xNi)
+        this.GetExtendToggle(0)
+            .OnStateChange.Remove(this.xNi)
     }
     BindOnSettingButtonClickedCallback(t) {
         this.wNi = t
@@ -42,7 +44,8 @@ class OnlineHallSettingButton extends UiPanelBase_1.UiPanelBase {
     BNi(t) {
         var i = this.GetText(1),
             t = "PermissionsSetting_" + t;
-        LguiUtil_1.LguiUtil.SetLocalText(i, t), this.GetExtendToggle(0).CanExecuteChange.Bind(this.A5e)
+        LguiUtil_1.LguiUtil.SetLocalText(i, t), this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.A5e)
     }
 }
 exports.OnlineHallSettingButton = OnlineHallSettingButton;

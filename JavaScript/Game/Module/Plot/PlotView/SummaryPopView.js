@@ -39,7 +39,8 @@ class SummaryPopView extends UiViewBase_1.UiViewBase {
     OnStart() {
         this.mCa = !1;
         var s = this.OpenParam;
-        this.GetText(3).SetText(s.Text)
+        this.GetText(3)
+            .SetText(s.Text)
     }
 }
 exports.SummaryPopView = SummaryPopView;

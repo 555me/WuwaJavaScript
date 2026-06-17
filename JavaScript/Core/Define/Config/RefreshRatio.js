@@ -16,7 +16,8 @@ class RefreshRatio {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRefreshRatio(t, s) {
-        return (s || new RefreshRatio).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RefreshRatio)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     count() {
         var t = this.J7.__offset(this.z7, 4);

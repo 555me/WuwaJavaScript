@@ -12,10 +12,12 @@ class CurveControlComponent {
         return this.bb_pos = o, this.bb = t, this
     }
     static getRootAsCurveControlComponent(o, t) {
-        return (t || new CurveControlComponent).__init(o.readInt32(o.position()) + o.position(), o)
+        return (t || new CurveControlComponent)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsCurveControlComponent(o, t) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CurveControlComponent).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CurveControlComponent)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     disabled() {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class CurveControlComponent {
         return o.endObject()
     }
     static createCurveControlComponent(o, t, n, r) {
-        return CurveControlComponent.startCurveControlComponent(o), CurveControlComponent.addDisabled(o, t), CurveControlComponent.addCurveControlConfigType(o, n), CurveControlComponent.addCurveControlConfig(o, r), CurveControlComponent.endCurveControlComponent(o)
+        return CurveControlComponent.startCurveControlComponent(o), CurveControlComponent.addDisabled(o, t),
+            CurveControlComponent.addCurveControlConfigType(o, n), CurveControlComponent.addCurveControlConfig(o,
+            r), CurveControlComponent.endCurveControlComponent(o)
     }
 }
 exports.CurveControlComponent = CurveControlComponent;

@@ -13,7 +13,10 @@ const Log_1 = require("../../../../../Core/Common/Log"),
 class ActivityPreWarmController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
         super(...arguments), this.Data = void 0, this.DSe = (e, t) => {
-            ModelManager_1.ModelManager.ActivityPreWarmModel?.IsHasQuest(e) && void 0 !== this.Data && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Data?.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Data?.Id))
+            ModelManager_1.ModelManager.ActivityPreWarmModel?.IsHasQuest(e) && void 0 !== this.Data && (
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this
+                    .Data?.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .RefreshCommonActivityRedDot, this.Data?.Id))
         }
     }
     OnAddEvents() {
@@ -25,11 +28,13 @@ class ActivityPreWarmController extends ActivityControllerBase_1.ActivityControl
     OnOpenView(e) {}
     async OnOpenSubView(e) {
         var t = ModelManager_1.ModelManager.ActivityPreWarmModel?.GetProgressId();
-        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityPreWarm", 87, "找不到当前正在进行的id"), Promise.resolve(!1)) : (t = {
+        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityPreWarm", 87, "找不到当前正在进行的id"),
+            Promise.resolve(!1)) : (t = {
             Id: t,
             IsParsing: !0,
             ActivityId: this.Data?.Id
-        }, UiManager_1.UiManager.OpenView(e, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityPreWarm", 87, "打开预热活动界面（解析）"), Promise.resolve(!0))
+        }, UiManager_1.UiManager.OpenView(e, t), Log_1.Log.CheckInfo() && Log_1.Log.Info(
+            "ActivityPreWarm", 87, "打开预热活动界面（解析）"), Promise.resolve(!0))
     }
     OnGetActivityResource(e) {
         return "UiItem_PreheatActivityMain"

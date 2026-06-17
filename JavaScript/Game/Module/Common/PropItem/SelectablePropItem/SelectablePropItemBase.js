@@ -10,7 +10,10 @@ class SelectablePropItemBase extends GridProxyAbstract_1.GridProxyAbstract {
         super(), this.PropData = void 0, this.OnToggleClick = e => {}, this.XBt = void 0, this.ComponentType = e
     }
     OnRegisterComponent() {
-        0 === this.ComponentType ? this.XBt = new SelectablePropTypeOne_1.SelectablePropTypeOne(this.RootItem) : 1 === this.ComponentType && (this.XBt = new SelectablePropTypeItemVariantSelect_1.SelectablePropTypeItemVariantSelect(this.RootItem)), this.XBt.SetToggleClick(this.OnToggleClick)
+        0 === this.ComponentType ? this.XBt = new SelectablePropTypeOne_1.SelectablePropTypeOne(this.RootItem) :
+            1 === this.ComponentType && (this.XBt = new SelectablePropTypeItemVariantSelect_1
+                .SelectablePropTypeItemVariantSelect(this.RootItem)), this.XBt.SetToggleClick(this
+                .OnToggleClick)
     }
     GetSelectItem() {
         return this.XBt.GetSelectItem()
@@ -34,10 +37,12 @@ class SelectablePropItemBase extends GridProxyAbstract_1.GridProxyAbstract {
         this.XBt.SetRoleIconState()
     }
     ShowDefaultDownText() {
-        this.XBt instanceof SelectablePropTypeItemVariantSelect_1.SelectablePropTypeItemVariantSelect && this.XBt.ShowDefaultDownText()
+        this.XBt instanceof SelectablePropTypeItemVariantSelect_1.SelectablePropTypeItemVariantSelect && this
+            .XBt.ShowDefaultDownText()
     }
     RefreshRightDownLockSprite(e) {
-        this.XBt instanceof SelectablePropTypeItemVariantSelect_1.SelectablePropTypeItemVariantSelect && this.XBt.RefreshRightDownLockSprite(e)
+        this.XBt instanceof SelectablePropTypeItemVariantSelect_1.SelectablePropTypeItemVariantSelect && this
+            .XBt.RefreshRightDownLockSprite(e)
     }
     Refresh(e, t, r) {
         this.PropData = e, this.XBt.Refresh(e, t, r), this.OnRefresh(t, r)

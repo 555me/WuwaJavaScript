@@ -12,10 +12,11 @@ const UE = require("ue"),
     REWARD_ITEM_WIDTH = 108;
 class FishingRewardProgressPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ProgressLayout = void 0, this.ProgressBarWidth = 0, this.OnClickToGet = void 0, this.lx_ = () => {
-            var i = new FishingRewardProgressItem;
-            return i.OnClickToGet = this.OnClickToGet, i
-        }
+        super(...arguments), this.ProgressLayout = void 0, this.ProgressBarWidth = 0, this.OnClickToGet =
+            void 0, this.lx_ = () => {
+                var i = new FishingRewardProgressItem;
+                return i.OnClickToGet = this.OnClickToGet, i
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,23 +28,33 @@ class FishingRewardProgressPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.ProgressLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.lx_), this.ProgressBarWidth = this.GetSprite(4).GetWidth()
+        this.ProgressLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.lx_), this
+            .ProgressBarWidth = this.GetSprite(4)
+            .GetWidth()
     }
     async RefreshProgressItem(e, i, t) {
-        this.GetText(0).SetText(e.toString()), this.GetSprite(3).SetChangeColor(0 < e, this.GetSprite(3).changeColor);
+        this.GetText(0)
+            .SetText(e.toString()), this.GetSprite(3)
+            .SetChangeColor(0 < e, this.GetSprite(3)
+                .changeColor);
         let s = 0,
             r = 0;
         var h, a, o, n = t.length;
-        for (let i = 0; i < n; i++) t[i].IsFulfilled() ? s += 1 / n : e <= (h = 0 < i ? t[i - 1].Goal : 0) || (a = t[i].Goal, o = this.ProgressBarWidth / n - REWARD_ITEM_WIDTH, r = o * ((e - h) / (a - h)) / this.ProgressBarWidth);
-        this.GetSprite(4).SetFillAmount(s + r), await this.ProgressLayout.RefreshByDataAsync(t)
+        for (let i = 0; i < n; i++) t[i].IsFulfilled() ? s += 1 / n : e <= (h = 0 < i ? t[i - 1].Goal : 0) || (
+            a = t[i].Goal, o = this.ProgressBarWidth / n - REWARD_ITEM_WIDTH, r = o * ((e - h) / (a - h)) /
+            this.ProgressBarWidth);
+        this.GetSprite(4)
+            .SetFillAmount(s + r), await this.ProgressLayout.RefreshByDataAsync(t)
     }
 }
 exports.FishingRewardProgressPanel = FishingRewardProgressPanel;
 class FishingRewardProgressItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.qsi = void 0, this.OnClickToGet = void 0, this.hJs = () => {
-            this.Pe.IsReceivable() ? this.OnClickToGet?.() : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId)
-        }
+        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.qsi = void 0, this.OnClickToGet = void 0,
+            this.hJs = () => {
+                this.Pe.IsReceivable() ? this.OnClickToGet?.() : ControllerHolder_1.ControllerHolder
+                    .ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -53,12 +64,18 @@ class FishingRewardProgressItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.gOe = new SmallItemGrid_1.SmallItemGrid, this.gOe.Initialize(this.GetItem(2).GetOwner()), this.gOe.BindOnCanExecuteChange(() => !1), this.gOe.BindOnExtendToggleClicked(this.hJs)
+        this.gOe = new SmallItemGrid_1.SmallItemGrid, this.gOe.Initialize(this.GetItem(2)
+            .GetOwner()), this.gOe.BindOnCanExecuteChange(() => !1), this.gOe.BindOnExtendToggleClicked(this
+            .hJs)
     }
     Refresh(i, e, t) {
         this.Pe = i;
         var s = ConfigManager_1.ConfigManager.FishingConfig.GetFishingActivityMilestone(i.Id);
-        this.GetText(1).SetText(s.ItemNum.toString()), this.GetSprite(0).SetChangeColor(i.IsFulfilled(), this.GetSprite(0).changeColor), this.qsi = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s.DropId)[0], this.cNe()
+        this.GetText(1)
+            .SetText(s.ItemNum.toString()), this.GetSprite(0)
+            .SetChangeColor(i.IsFulfilled(), this.GetSprite(0)
+                .changeColor), this.qsi = ConfigManager_1.ConfigManager.RewardConfig
+            .GetDropPackagePreviewItemList(s.DropId)[0], this.cNe()
     }
     cNe() {
         var i = !this.Pe.IsFulfilled(),

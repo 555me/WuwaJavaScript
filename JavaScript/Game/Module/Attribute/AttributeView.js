@@ -23,7 +23,8 @@ class AttributeView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.NWe = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0), this.OWe), this.NWe.RefreshByData(e)
+        this.NWe = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0), this.OWe), this
+            .NWe.RefreshByData(e)
     }
     OnBeforeDestroy() {
         this.NWe && (this.NWe.ClearChildren(), this.NWe = void 0)

@@ -40,7 +40,9 @@ function unionListToUnionModelType(e, n, o) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.AnimalModel = 1] = "AnimalModel", e[e.LevelPrefab = 2] = "LevelPrefab", e[e.ModelId = 3] = "ModelId", e[e.NpcModel = 4] = "NpcModel"
-}(UnionModelType = exports.UnionModelType || (exports.UnionModelType = {})), exports.unionToUnionModelType = unionToUnionModelType, exports.unionListToUnionModelType = unionListToUnionModelType;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.AnimalModel = 1] = "AnimalModel", e[e.LevelPrefab = 2] = "LevelPrefab", e[e.ModelId =
+        3] = "ModelId", e[e.NpcModel = 4] = "NpcModel"
+}(UnionModelType = exports.UnionModelType || (exports.UnionModelType = {})), exports.unionToUnionModelType =
+    unionToUnionModelType, exports.unionListToUnionModelType = unionListToUnionModelType;
 //# sourceMappingURL=union-model-type.js.map

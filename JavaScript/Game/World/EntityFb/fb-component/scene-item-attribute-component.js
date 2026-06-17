@@ -11,10 +11,12 @@ class SceneItemAttributeComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSceneItemAttributeComponent(t, e) {
-        return (e || new SceneItemAttributeComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SceneItemAttributeComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSceneItemAttributeComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SceneItemAttributeComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SceneItemAttributeComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class SceneItemAttributeComponent {
         return t.endObject()
     }
     static createSceneItemAttributeComponent(t, e, n) {
-        return SceneItemAttributeComponent.startSceneItemAttributeComponent(t), SceneItemAttributeComponent.addDisabled(t, e), SceneItemAttributeComponent.addAttributeType(t, n), SceneItemAttributeComponent.endSceneItemAttributeComponent(t)
+        return SceneItemAttributeComponent.startSceneItemAttributeComponent(t), SceneItemAttributeComponent
+            .addDisabled(t, e), SceneItemAttributeComponent.addAttributeType(t, n), SceneItemAttributeComponent
+            .endSceneItemAttributeComponent(t)
     }
 }
 exports.SceneItemAttributeComponent = SceneItemAttributeComponent;

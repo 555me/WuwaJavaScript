@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const UnionTriggerModeHelper_1 = require("./UnionTriggerModeHelper");
 class FbSkyboxComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.$jh = !1, this.Xjh = void 0, this.Yjh = !1, this.zjh = void 0, this.Jjh = !1, this.Zjh = 0, this.e5h = !1, this.t5h = 0, this.NIh = !1, this.cui = 0, this.i5h = !1, this.r5h = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.$jh = !1, this.Xjh = void 0, this.Yjh = !1, this
+            .zjh = void 0, this.Jjh = !1, this.Zjh = 0, this.e5h = !1, this.t5h = 0, this.NIh = !1, this.cui = 0,
+            this.i5h = !1, this.r5h = void 0
     }
     static Create(t) {
         if (t) return new FbSkyboxComponent(t)
@@ -30,7 +32,9 @@ class FbSkyboxComponent {
     }
     get TriggerMode() {
         var t, i;
-        return !this.i5h && (this.i5h = !0, t = this.FbDataInternal.triggerModeType(), i = UnionTriggerModeHelper_1.UnionTriggerModeHelper.GetUnionTriggerModeObject(t)) && (this.r5h = UnionTriggerModeHelper_1.UnionTriggerModeHelper.ReadUnionTriggerMode(t, this.FbDataInternal.triggerMode(i))), this.r5h
+        return !this.i5h && (this.i5h = !0, t = this.FbDataInternal.triggerModeType(), i = UnionTriggerModeHelper_1
+            .UnionTriggerModeHelper.GetUnionTriggerModeObject(t)) && (this.r5h = UnionTriggerModeHelper_1
+            .UnionTriggerModeHelper.ReadUnionTriggerMode(t, this.FbDataInternal.triggerMode(i))), this.r5h
     }
 }
 exports.FbSkyboxComponent = FbSkyboxComponent;

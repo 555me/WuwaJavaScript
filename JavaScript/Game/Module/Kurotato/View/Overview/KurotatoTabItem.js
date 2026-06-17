@@ -6,7 +6,8 @@ const CommonTabItem_1 = require("../../../Common/TabComponent/TabItem/CommonTabI
     UiTabSequence_1 = require("../../../DynamicTab/UiTabViewBehavior/UiTabSequence");
 class KurotatoTabItem extends CommonTabItem_1.CommonTabItem {
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
 }
 exports.KurotatoTabItem = KurotatoTabItem;

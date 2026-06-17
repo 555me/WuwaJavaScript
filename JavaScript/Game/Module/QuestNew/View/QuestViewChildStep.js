@@ -12,7 +12,8 @@ class QuestViewChildStep extends StepWithStatusItem_1.StepWithStatusItem {
         super.OnStart()
     }
     UpdateStepInfo() {
-        super.UpdateStepInfo(), this.GetSprite(5)?.SetUIActive(!this.IsDescribeTextVisible || !this.StatusNodeVisible)
+        super.UpdateStepInfo(), this.GetSprite(5)
+            ?.SetUIActive(!this.IsDescribeTextVisible || !this.StatusNodeVisible)
     }
     CheckCanShowStatusRoot() {
         return !0

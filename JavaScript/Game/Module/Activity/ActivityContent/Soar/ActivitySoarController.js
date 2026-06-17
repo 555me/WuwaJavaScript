@@ -23,7 +23,9 @@ class ActivitySoarController extends ActivityControllerBase_1.ActivityController
     }
     OnActivityFirstUnlock(e) {
         e = e.GetQuestId();
-        ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e) || ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(e) || ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(e, !0, 2)
+        ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e) || ModelManager_1.ModelManager
+            .QuestNewModel.IsTrackingQuest(e) || ControllerHolder_1.ControllerHolder.QuestNewController
+            .RequestTrackQuest(e, !0, 2)
     }
 }
 exports.ActivitySoarController = ActivitySoarController;

@@ -23,7 +23,10 @@ class TowerUnlockView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        e === TowerData_1.OVERLOCK_RISK_DIFFICULTY ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "PrefabTextItem_2260577568_Text") : (e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetNewTowerDifficultTitle(e), this.GetText(1)?.SetText(e))
+        e === TowerData_1.OVERLOCK_RISK_DIFFICULTY ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+            "PrefabTextItem_2260577568_Text") : (e = ConfigManager_1.ConfigManager.TowerClimbConfig
+            .GetNewTowerDifficultTitle(e), this.GetText(1)
+            ?.SetText(e))
     }
     OnAfterPlayStartSequence() {
         this.mRo = !0

@@ -12,10 +12,12 @@ class LevelSequenceSectionInfo {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsLevelSequenceSectionInfo(e, t) {
-        return (t || new LevelSequenceSectionInfo).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new LevelSequenceSectionInfo)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsLevelSequenceSectionInfo(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelSequenceSectionInfo).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelSequenceSectionInfo)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -35,7 +37,8 @@ class LevelSequenceSectionInfo {
     }
     actionList(e, t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
+        return i ? (t || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
     }
     actionListLength() {
         var e = this.bb.__offset(this.bb_pos, 12);
@@ -71,7 +74,10 @@ class LevelSequenceSectionInfo {
         return e.endObject()
     }
     static createLevelSequenceSectionInfo(e, t, i, n, s, o) {
-        return LevelSequenceSectionInfo.startLevelSequenceSectionInfo(e), LevelSequenceSectionInfo.addType(e, t), LevelSequenceSectionInfo.addKey(e, i), LevelSequenceSectionInfo.addFrameId(e, n), LevelSequenceSectionInfo.addState(e, s), LevelSequenceSectionInfo.addActionList(e, o), LevelSequenceSectionInfo.endLevelSequenceSectionInfo(e)
+        return LevelSequenceSectionInfo.startLevelSequenceSectionInfo(e), LevelSequenceSectionInfo.addType(e, t),
+            LevelSequenceSectionInfo.addKey(e, i), LevelSequenceSectionInfo.addFrameId(e, n),
+            LevelSequenceSectionInfo.addState(e, s), LevelSequenceSectionInfo.addActionList(e, o),
+            LevelSequenceSectionInfo.endLevelSequenceSectionInfo(e)
     }
 }
 exports.LevelSequenceSectionInfo = LevelSequenceSectionInfo;

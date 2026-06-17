@@ -23,8 +23,10 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.p8C = new Map, this.v8C = [], this.y8C = [], this.Do0 = new Set
     }
     PhraseEx(e) {
-        e && e.eqC && (this.v8C = e.eqC?.iqC ?? [], this.y8C = e.eqC?.rqC ?? []), this.S8C(), this.$Lp(e.eqC?.ZIp ?? []), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        e && e.eqC && (this.v8C = e.eqC?.iqC ?? [], this.y8C = e.eqC?.rqC ?? []), this.S8C(), this.$Lp(e.eqC
+            ?.ZIp ?? []), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this
+                .Id)
         }, TimerSystem_1.MIN_TIME)
     }
     $Lp(e) {
@@ -50,7 +52,8 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
                         e = new AnniversarySubActivityDangoRun_1.AnniversarySubActivityDangoRun(r);
                         break;
                     case 1:
-                        e = new AnniversarySubActivityAnniversaryGift_1.AnniversarySubActivityAnniversaryGift(r);
+                        e = new AnniversarySubActivityAnniversaryGift_1.AnniversarySubActivityAnniversaryGift(
+                        r);
                         break;
                     case 3:
                         e = new AnniversarySubActivityWuWuPack_1.AnniversarySubActivityWuWuPack(r)
@@ -69,10 +72,12 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
                 var e = t.GetActivityId();
                 0 < e && this.Do0.add(e)
             }
-        var r = CommonParamById_1.configCommonParamById.GetIntArrayConfig("AnniversaryRedDotRelativeActivityList");
+        var r = CommonParamById_1.configCommonParamById.GetIntArrayConfig(
+            "AnniversaryRedDotRelativeActivityList");
         if (r)
             for (const i of r) 0 < i && this.Do0.add(i);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年红点] 收集关联活动Id", ["ids", Array.from(this.Do0)])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年红点] 收集关联活动Id", ["ids", Array.from(this
+            .Do0)])
     }
     IsRelativeActivityId(e) {
         return this.Do0.has(e)
@@ -90,17 +95,26 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
         return this.v8C
     }
     GetPersonalCurProgress() {
-        return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(exports.PERSONAL_ITEM_CONFIG_ID)
+        return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(exports
+            .PERSONAL_ITEM_CONFIG_ID)
     }
     NeedPlayWorldProgressNumberTweenToday() {
         var e = TimeUtil_1.TimeUtil.GetCurrentCrossDayStamp() / TimeUtil_1.TimeUtil.InverseMillisecond,
-            r = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, AnniversaryDefine_1.ANNIVERSARY_ACTIVITY_CACHE_KEY1_WORLD_PROGRESS_TWEEN_DAY, 0, 0),
+            r = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, AnniversaryDefine_1
+                .ANNIVERSARY_ACTIVITY_CACHE_KEY1_WORLD_PROGRESS_TWEEN_DAY, 0, 0),
             t = r !== e;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年庆] NeedPlayWorldProgressNumberTweenToday", ["activityId", this.Id], ["crossDayStamp", e], ["savedStamp", r], ["needPlay", t]), t
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95,
+            "[周年庆] NeedPlayWorldProgressNumberTweenToday", ["activityId", this.Id], ["crossDayStamp", e], [
+                "savedStamp", r
+            ], ["needPlay", t]), t
     }
     MarkWorldProgressNumberTweenPlayedToday() {
         var e = TimeUtil_1.TimeUtil.GetCurrentCrossDayStamp() / TimeUtil_1.TimeUtil.InverseMillisecond;
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, AnniversaryDefine_1.ANNIVERSARY_ACTIVITY_CACHE_KEY1_WORLD_PROGRESS_TWEEN_DAY, 0, 0, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年庆] MarkWorldProgressNumberTweenPlayedToday", ["activityId", this.Id], ["crossDayStamp", e])
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, AnniversaryDefine_1
+                .ANNIVERSARY_ACTIVITY_CACHE_KEY1_WORLD_PROGRESS_TWEEN_DAY, 0, 0, e), Log_1.Log.CheckDebug() &&
+            Log_1.Log.Debug("Activity", 95, "[周年庆] MarkWorldProgressNumberTweenPlayedToday", ["activityId", this
+                .Id
+            ], ["crossDayStamp", e])
     }
     GetWorldCurProgressIdForActivityDay(r) {
         var t = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveAll();
@@ -118,7 +132,8 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetWorldCurProgressId() {
         var e, r = this.BeginOpenTime;
-        return r <= 0 || (e = TimeUtil_1.TimeUtil.GetServerTime()) <= r ? 0 : (e = Math.floor((e - r) / TimeUtil_1.TimeUtil.OneDaySeconds), this.GetWorldCurProgressIdForActivityDay(e))
+        return r <= 0 || (e = TimeUtil_1.TimeUtil.GetServerTime()) <= r ? 0 : (e = Math.floor((e - r) /
+            TimeUtil_1.TimeUtil.OneDaySeconds), this.GetWorldCurProgressIdForActivityDay(e))
     }
     IsPreviousProgressFull() {
         var e = this.BeginOpenTime;
@@ -130,7 +145,9 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
         let i = 0;
         for (const a of t) a.Percent > i && (i = a.Percent);
         t = Math.floor((r - e) / TimeUtil_1.TimeUtil.OneDaySeconds) - 1;
-        return !(t < 0) && (r = this.GetWorldCurProgressIdForActivityDay(t), (ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveById(r)?.Percent ?? 0) >= i)
+        return !(t < 0) && (r = this.GetWorldCurProgressIdForActivityDay(t), (ConfigManager_1.ConfigManager
+            .AnniversaryActivityConfig.GetWorldProgressCurveById(r)
+            ?.Percent ?? 0) >= i)
     }
     IsCurrentProgressFull() {
         var e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveAll();
@@ -138,7 +155,8 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
         let r = 0;
         for (const t of e) t.Percent > r && (r = t.Percent);
         e = this.GetWorldCurProgressId();
-        return (ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveById(e)?.Percent ?? 0) >= r
+        return (ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveById(e)
+            ?.Percent ?? 0) >= r
     }
     GetWorldCanReceiveRewardIds() {
         var e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveHadReward(),
@@ -149,12 +167,14 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetPersonalCanReceiveRewardIds() {
         var e = [];
-        for (const r of ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveAll()) this.TargetPersonalCanReceive(r.Id) && e.push(r.Id);
+        for (const r of ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveAll())
+            this.TargetPersonalCanReceive(r.Id) && e.push(r.Id);
         return e
     }
     TargetPersonalCanReceive(e) {
         var r, e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveById(e);
-        return !!e && (r = this.GetPersonalCurProgress(), 0 < e.DropId) && r >= e.Progress && !this.v8C.includes(e.Id)
+        return !!e && (r = this.GetPersonalCurProgress(), 0 < e.DropId) && r >= e.Progress && !this.v8C
+            .includes(e.Id)
     }
     GetExDataRedPointShowState() {
         var e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveHadReward(),
@@ -164,7 +184,8 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
         for (const i of ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveAll())
             if (this.TargetPersonalCanReceive(i.Id)) return !0;
         for (const a of this.Do0)
-            if (ModelManager_1.ModelManager.ActivityModel.GetActivityById(a)?.RedPointShowState) return !0;
+            if (ModelManager_1.ModelManager.ActivityModel.GetActivityById(a)
+                ?.RedPointShowState) return !0;
         return !1
     }
     GetExDataFinishShowState() {

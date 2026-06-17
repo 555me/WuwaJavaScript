@@ -8,7 +8,8 @@ const UE = require("ue"),
     WheelTowerSettlementBossItem_1 = require("./WheelTowerSettlementBossItem");
 class WheelTowerSettlementBossResultPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.rof = void 0, this.oof = () => new WheelTowerSettlementBossItem_1.WheelTowerSettlementBossItem
+        super(...arguments), this.rof = void 0, this.oof = () => new WheelTowerSettlementBossItem_1
+            .WheelTowerSettlementBossItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

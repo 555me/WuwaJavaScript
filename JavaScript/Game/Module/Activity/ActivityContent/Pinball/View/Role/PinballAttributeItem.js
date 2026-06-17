@@ -16,9 +16,13 @@ class PinballAttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e) {
-        this.SetTextureByPath(e.AttributeConfig.Icon, this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.AttributeConfig.Name);
-        var t = ModelManager_1.ModelManager.PinballModel.GetFormatAttributeValueString(e.AttributeConfig, e.AttributeValue);
-        this.GetText(1).SetText(t), this.GetSprite(3).SetUIActive(e.IsBgShow)
+        this.SetTextureByPath(e.AttributeConfig.Icon, this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(0), e.AttributeConfig.Name);
+        var t = ModelManager_1.ModelManager.PinballModel.GetFormatAttributeValueString(e.AttributeConfig, e
+            .AttributeValue);
+        this.GetText(1)
+            .SetText(t), this.GetSprite(3)
+            .SetUIActive(e.IsBgShow)
     }
 }
 exports.PinballAttributeItem = PinballAttributeItem;

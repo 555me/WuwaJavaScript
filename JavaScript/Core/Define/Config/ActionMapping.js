@@ -45,28 +45,35 @@ class ActionMapping {
         return this.isidleaction()
     }
     get KeyboardVersionMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.keyboardversionmapLength(), this.keyboardversionmapKey, this.keyboardversionmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.keyboardversionmapLength(), this.keyboardversionmapKey, this
+            .keyboardversionmapValue, this)
     }
     keyboardversionmapKey(t) {
-        return this.keyboardversionmap(t)?.key()
+        return this.keyboardversionmap(t)
+            ?.key()
     }
     keyboardversionmapValue(t) {
-        return this.keyboardversionmap(t)?.value()
+        return this.keyboardversionmap(t)
+            ?.value()
     }
     get GamepadVersionMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.gamepadversionmapLength(), this.gamepadversionmapKey, this.gamepadversionmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.gamepadversionmapLength(), this.gamepadversionmapKey, this
+            .gamepadversionmapValue, this)
     }
     gamepadversionmapKey(t) {
-        return this.gamepadversionmap(t)?.key()
+        return this.gamepadversionmap(t)
+            ?.key()
     }
     gamepadversionmapValue(t) {
-        return this.gamepadversionmap(t)?.value()
+        return this.gamepadversionmap(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsActionMapping(t, i) {
-        return (i || new ActionMapping).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ActionMapping)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -75,7 +82,8 @@ class ActionMapping {
     actionname(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     actiontype() {
         var t = this.J7.__offset(this.z7, 8);
@@ -84,7 +92,8 @@ class ActionMapping {
     inputtag(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     exclusivetype() {
         var t = this.J7.__offset(this.z7, 12);
@@ -96,7 +105,8 @@ class ActionMapping {
     pckeys(t, i) {
         var s = this.J7.__offset(this.z7, 14),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     pckeysLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -108,7 +118,8 @@ class ActionMapping {
     francepckeys(t, i) {
         var s = this.J7.__offset(this.z7, 16),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     francepckeysLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -120,7 +131,8 @@ class ActionMapping {
     thaipckeys(t, i) {
         var s = this.J7.__offset(this.z7, 18),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     thaipckeysLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -132,7 +144,8 @@ class ActionMapping {
     gamepadkeys(t, i) {
         var s = this.J7.__offset(this.z7, 20),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     gamepadkeysLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -141,12 +154,14 @@ class ActionMapping {
     mobileiconpath(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     displayname(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     isidleaction() {
         var t = this.J7.__offset(this.z7, 26);
@@ -157,7 +172,8 @@ class ActionMapping {
     }
     keyboardversionmap(t, i) {
         var s = this.J7.__offset(this.z7, 28);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     keyboardversionmapLength() {
         var t = this.J7.__offset(this.z7, 28);
@@ -168,7 +184,8 @@ class ActionMapping {
     }
     gamepadversionmap(t, i) {
         var s = this.J7.__offset(this.z7, 30);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     gamepadversionmapLength() {
         var t = this.J7.__offset(this.z7, 30);

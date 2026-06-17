@@ -11,9 +11,10 @@ const UE = require("ue"),
     BLUE_CONFIG_ID = 150603;
 class SpecialEnergyBarFeibi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.Yj_ = void 0, this.zj_ = void 0, this.Jj_ = void 0, this.Zj_ = void 0, this._ii = 0, this.lne = (i, t) => {
-            this._Oe()
-        }
+        super(...arguments), this.Yj_ = void 0, this.zj_ = void 0, this.Jj_ = void 0, this.Zj_ = void 0, this
+            ._ii = 0, this.lne = (i, t) => {
+                this._Oe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,17 +37,24 @@ class SpecialEnergyBarFeibi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase 
         ]
     }
     OnInitData() {
-        this.Yj_ = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(YELLOW_CONFIG_ID), this.zj_ = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(BLUE_CONFIG_ID)
+        this.Yj_ = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(
+                YELLOW_CONFIG_ID), this.zj_ = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData
+            .GetSpecialEnergyBarInfo(BLUE_CONFIG_ID)
     }
     AddEvents() {
-        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(-1970535311, this.lne), this.ListenForTagAddOrRemoveChanged(-1593146607, this.lne)
+        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(-1970535311, this.lne), this
+            .ListenForTagAddOrRemoveChanged(-1593146607, this.lne)
     }
     async OnBeforeStartAsync() {
         var i = [];
         i.push(this.InitBarItem()), i.push(this.InitKeyItem(this.GetItem(12))), await Promise.all(i)
     }
     async InitBarItem() {
-        this.Jj_ = new SpecialEnergyBarFeibiSlot_1.SpecialEnergyBarFeibiSlot, this.Jj_.InitData(this.RoleData, this.Yj_), await this.Jj_.InitByActorAsync(this.GetItem(3).GetOwner()), this.Zj_ = new SpecialEnergyBarFeibiSlot_1.SpecialEnergyBarFeibiSlot, this.Zj_.InitData(this.RoleData, this.zj_), await this.Zj_.InitByActorAsync(this.GetItem(2).GetOwner())
+        this.Jj_ = new SpecialEnergyBarFeibiSlot_1.SpecialEnergyBarFeibiSlot, this.Jj_.InitData(this.RoleData,
+                this.Yj_), await this.Jj_.InitByActorAsync(this.GetItem(3)
+                .GetOwner()), this.Zj_ = new SpecialEnergyBarFeibiSlot_1.SpecialEnergyBarFeibiSlot, this.Zj_
+            .InitData(this.RoleData, this.zj_), await this.Zj_.InitByActorAsync(this.GetItem(2)
+                .GetOwner())
     }
     OnStart() {
         this.InitTweenAnim(13), this.InitTweenAnim(14), this._Oe(!0), this.Gdl(!0)
@@ -58,13 +66,16 @@ class SpecialEnergyBarFeibi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase 
         var t = this.PercentMachine.GetCurPercent();
         switch (this._ii) {
             case 0:
-                this.GetTexture(11)?.SetFillAmount(t), this.Odl(i);
+                this.GetTexture(11)
+                    ?.SetFillAmount(t), this.Odl(i);
                 break;
             case 1:
-                this.GetTexture(5)?.SetFillAmount(t);
+                this.GetTexture(5)
+                    ?.SetFillAmount(t);
                 break;
             case 2:
-                this.GetTexture(4)?.SetFillAmount(t)
+                this.GetTexture(4)
+                    ?.SetFillAmount(t)
         }
     }
     OnKeyEnableChanged() {
@@ -75,18 +86,32 @@ class SpecialEnergyBarFeibi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase 
         this.KeyItem?.RefreshKeyEnable(t, i)
     }
     _Oe(i = !1) {
-        this.TagComponent?.HasTag(-1970535311) ? this.Owt(1, i) : this.TagComponent?.HasTag(-1593146607) ? this.Owt(2, i) : this.Owt(0, i), i || this.Gdl()
+        this.TagComponent?.HasTag(-1970535311) ? this.Owt(1, i) : this.TagComponent?.HasTag(-1593146607) ? this
+            .Owt(2, i) : this.Owt(0, i), i || this.Gdl()
     }
     Owt(i, t = !1) {
-        if (i !== this._ii || t) switch (this._ii = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "菲比能量条改变状态", ["觉醒", i]), this._ii) {
+        if (i !== this._ii || t) switch (this._ii = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17,
+                "菲比能量条改变状态", ["觉醒", i]), this._ii) {
             case 0:
-                this.GetItem(10)?.SetUIActive(!0), this.GetItem(1)?.SetUIActive(!1), this.GetItem(0)?.SetUIActive(!1), this.GetItem(12)?.SetUIActive(!0), t || (this.StopTweenAnim(13), this.PlayTweenAnim(14));
+                this.GetItem(10)
+                    ?.SetUIActive(!0), this.GetItem(1)
+                    ?.SetUIActive(!1), this.GetItem(0)
+                    ?.SetUIActive(!1), this.GetItem(12)
+                    ?.SetUIActive(!0), t || (this.StopTweenAnim(13), this.PlayTweenAnim(14));
                 break;
             case 1:
-                this.GetItem(10)?.SetUIActive(!1), this.GetItem(1)?.SetUIActive(!0), this.GetItem(0)?.SetUIActive(!1), this.GetItem(12)?.SetUIActive(!1), t || (this.StopTweenAnim(14), this.PlayTweenAnim(13));
+                this.GetItem(10)
+                    ?.SetUIActive(!1), this.GetItem(1)
+                    ?.SetUIActive(!0), this.GetItem(0)
+                    ?.SetUIActive(!1), this.GetItem(12)
+                    ?.SetUIActive(!1), t || (this.StopTweenAnim(14), this.PlayTweenAnim(13));
                 break;
             case 2:
-                this.GetItem(10)?.SetUIActive(!1), this.GetItem(1)?.SetUIActive(!1), this.GetItem(0)?.SetUIActive(!0), this.GetItem(12)?.SetUIActive(!1), t || (this.StopTweenAnim(14), this.PlayTweenAnim(13))
+                this.GetItem(10)
+                    ?.SetUIActive(!1), this.GetItem(1)
+                    ?.SetUIActive(!1), this.GetItem(0)
+                    ?.SetUIActive(!0), this.GetItem(12)
+                    ?.SetUIActive(!1), t || (this.StopTweenAnim(14), this.PlayTweenAnim(13))
         }
     }
     Tick(i) {

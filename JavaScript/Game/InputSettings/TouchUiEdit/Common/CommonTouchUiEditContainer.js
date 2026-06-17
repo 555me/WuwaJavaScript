@@ -10,7 +10,8 @@ class CommonTouchUiEditContainer {
         this.P$u = void 0, this.Kot = new Map
     }
     async LoadPanel(t, i, e) {
-        this.P$u = new CommonTouchUiEditRootPanel_1.CommonTouchUiEditRootPanel, await this.P$u.CreateThenShowByResourceIdAsync("UiView_DynFightEdit", t);
+        this.P$u = new CommonTouchUiEditRootPanel_1.CommonTouchUiEditRootPanel, await this.P$u
+            .CreateThenShowByResourceIdAsync("UiView_DynFightEdit", t);
         var o = this.P$u.GetItemAttachRoot(),
             r = (this.P$u.SetBackgroundTexture(e.BgTexturePath), []);
         for (const n of i) {
@@ -32,7 +33,8 @@ class CommonTouchUiEditContainer {
                     if (!r) return;
                     i = r, t = e
                 }
-                return -1 === o ? t?.GetComponentByClass(UE.UIItem.StaticClass()) : (r = i.Components.Get(o)) ? r.GetComponentByClass(UE.UIItem.StaticClass()) : void 0
+                return -1 === o ? t?.GetComponentByClass(UE.UIItem.StaticClass()) : (r = i.Components.Get(o)) ? r
+                    .GetComponentByClass(UE.UIItem.StaticClass()) : void 0
             }
         }
     }

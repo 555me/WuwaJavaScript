@@ -15,7 +15,8 @@ class CharacterNameWithBg extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e) {
         e = ConfigManager_1.ConfigManager.BusinessConfig.GetCharacterConfig(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), this.GetSprite(0).SetColor(UE.Color.FromHex(e.Color))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), this.GetSprite(0)
+            .SetColor(UE.Color.FromHex(e.Color))
     }
 }
 exports.CharacterNameWithBg = CharacterNameWithBg;

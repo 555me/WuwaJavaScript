@@ -15,7 +15,8 @@ class BuffItemData {
         return this.q0t
     }
     SetEndCdTimeStamp(t) {
-        this.q0t = t / TimeUtil_1.TimeUtil.InverseMillisecond, this.G0t = TimeUtil_1.TimeUtil.GetServerTime(), this.N0t = Time_1.Time.WorldTimeSeconds
+        this.q0t = t / TimeUtil_1.TimeUtil.InverseMillisecond, this.G0t = TimeUtil_1.TimeUtil.GetServerTime(), this
+            .N0t = Time_1.Time.WorldTimeSeconds
     }
     SetTotalCdTime(t) {
         this.k0t = t

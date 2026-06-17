@@ -14,7 +14,9 @@ class LineCrossSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         super(...arguments), this.kid = void 0, this.Q6a = void 0, this.DFe = e => {
             var i = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
             0 < i ? UiManager_1.UiManager.OpenView("QuestView", i) : (i = {
-                MarkId: ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossActivityById(this.ActivityBaseData.Id).MarkId,
+                MarkId: ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossActivityById(this
+                        .ActivityBaseData.Id)
+                    .MarkId,
                 MarkType: 0,
                 OpenFogId: 0
             }, WorldMapController_1.WorldMapController.OpenView(2, !1, i))
@@ -30,17 +32,23 @@ class LineCrossSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.Q6a.SetData(this.ActivityBaseData), this.Q6a.SetClickFunc(this.DFe), await this.Q6a.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.Q6a.SetData(this
+            .ActivityBaseData), this.Q6a.SetClickFunc(this.DFe), await this.Q6a.CreateThenShowByActorAsync(
+            this.GetItem(0)
+            .GetOwner())
     }
     OnStart() {
         this.kid = this.ActivityBaseData
     }
     OnBeforeShow() {
-        0 < this.ActivityBaseData.GetUnFinishPreGuideQuestId() ? this.Q6a.SetBtnText("LineCrossQuestUnFinish") : this.Q6a.SetBtnText("LineCrossQuestFinish"), this.RefreshProgressText(), this.$R1()
+        0 < this.ActivityBaseData.GetUnFinishPreGuideQuestId() ? this.Q6a.SetBtnText("LineCrossQuestUnFinish") :
+            this.Q6a.SetBtnText("LineCrossQuestFinish"), this.RefreshProgressText(), this.$R1()
     }
     RefreshProgressText() {
-        var e = ModelManager_1.ModelManager.LineCrossModel.GetProgressByActivityId(this.kid.Id, "LineCross_Finish_Progress_Activity");
-        this.GetText(1)?.SetText(e)
+        var e = ModelManager_1.ModelManager.LineCrossModel.GetProgressByActivityId(this.kid.Id,
+            "LineCross_Finish_Progress_Activity");
+        this.GetText(1)
+            ?.SetText(e)
     }
 }
 exports.LineCrossSubView = LineCrossSubView;

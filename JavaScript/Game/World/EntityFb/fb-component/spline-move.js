@@ -12,14 +12,17 @@ class SplineMove {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSplineMove(t, i) {
-        return (i || new SplineMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SplineMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSplineMove(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SplineMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SplineMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     stateConditions(t, i) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (i || new entity_state_condition_js_1.EntityStateCondition).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new entity_state_condition_js_1.EntityStateCondition)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     stateConditionsLength() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -71,7 +74,9 @@ class SplineMove {
         return t.endObject()
     }
     static createSplineMove(t, i, e, s, n, r) {
-        return SplineMove.startSplineMove(t), SplineMove.addStateConditions(t, i), SplineMove.addSpeed(t, e), SplineMove.addSplineEntityId(t, s), SplineMove.addIsCircle(t, n), SplineMove.addIsLookDir(t, r), SplineMove.endSplineMove(t)
+        return SplineMove.startSplineMove(t), SplineMove.addStateConditions(t, i), SplineMove.addSpeed(t, e),
+            SplineMove.addSplineEntityId(t, s), SplineMove.addIsCircle(t, n), SplineMove.addIsLookDir(t, r),
+            SplineMove.endSplineMove(t)
     }
 }
 exports.SplineMove = SplineMove;

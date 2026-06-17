@@ -15,17 +15,18 @@ const puerts_1 = require("puerts"),
     TermExplanationDefine_1 = require("../TermExplanationDefine");
 class TermExplanationView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.kQ_ = !1, this.jr1 = () => new ExplanationItem, this.pFe = () => {
-            this.kQ_ || (this.kQ_ = !0, this.CloseMe())
-        }, this.x41 = () => {
-            var e = this.GetScrollViewWithScrollbar(2);
-            e.ContentUIItem.SetBubbleUpToParent(!1), e.SetRayCastTargetForScrollView(!1)
-        }, this.Eji = () => {
-            var e = this.OpenParam,
-                e = e.HyperLinkList.indexOf(e.FocusedHyperLink),
-                e = (this.xqe.SelectGridProxy(e), this.GetScrollViewWithScrollbar(2));
-            e.ContentUIItem.SetBubbleUpToParent(!0), e.SetRayCastTargetForScrollView(!0)
-        }
+        super(...arguments), this.xqe = void 0, this.kQ_ = !1, this.jr1 = () => new ExplanationItem, this.pFe =
+            () => {
+                this.kQ_ || (this.kQ_ = !0, this.CloseMe())
+            }, this.x41 = () => {
+                var e = this.GetScrollViewWithScrollbar(2);
+                e.ContentUIItem.SetBubbleUpToParent(!1), e.SetRayCastTargetForScrollView(!1)
+            }, this.Eji = () => {
+                var e = this.OpenParam,
+                    e = e.HyperLinkList.indexOf(e.FocusedHyperLink),
+                    e = (this.xqe.SelectGridProxy(e), this.GetScrollViewWithScrollbar(2));
+                e.ContentUIItem.SetBubbleUpToParent(!0), e.SetRayCastTargetForScrollView(!0)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,7 +44,8 @@ class TermExplanationView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTermExplanationViewBeforeStart, this.GetViewId());
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTermExplanationViewBeforeStart, this
+            .GetViewId());
         var e = this.GetScrollViewWithScrollbar(2),
             e = (this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.jr1), this.OpenParam);
         await this.xqe.RefreshByDataAsync(e.HyperLinkList)
@@ -54,7 +56,10 @@ class TermExplanationView extends UiViewBase_1.UiViewBase {
     OnAfterShow() {
         var e, t = this.OpenParam,
             i = this.GetScrollViewWithScrollbar(2);
-        t?.FocusedHyperLink && (t = this.xqe.GetItemByIndex(t.HyperLinkList.indexOf(t.FocusedHyperLink)), e = (0, puerts_1.$ref)(new UE.Vector2D(i.ContentUIItem.RelativeLocation)), i.ScrollToTop(e, t, !0), i.Tweener?.OnStartCallBack.Bind(this.x41), i.Tweener?.OnCompleteCallBack.Bind(this.Eji), i.Tweener || this.Eji())
+        t?.FocusedHyperLink && (t = this.xqe.GetItemByIndex(t.HyperLinkList.indexOf(t.FocusedHyperLink)), e = (
+                0, puerts_1.$ref)(new UE.Vector2D(i.ContentUIItem.RelativeLocation)), i.ScrollToTop(e, t, !
+                0), i.Tweener?.OnStartCallBack.Bind(this.x41), i.Tweener?.OnCompleteCallBack.Bind(this.Eji),
+            i.Tweener || this.Eji())
     }
     OnBeforeDestroy() {
         var e = this.GetScrollViewWithScrollbar(2);
@@ -86,7 +91,12 @@ class ExplanationItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         var r, s, e = Number(e);
-        e && !isNaN(e) && (r = TermConfigById_1.configTermConfigById.GetConfig(e)) && (r = 0 === r.Placeholder.length ? [] : r.Placeholder, s = `Term${e}_` + TermExplanationDefine_1.TERM_TEXT_ID_SUFFIX_TITLE, e = `Term${e}_` + TermExplanationDefine_1.TERM_TEXT_ID_SUFFIX_DESC, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), s, ...r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, ...r), t ? this.SPe.PlayLevelSequenceByName("SelectIn") : this.SPe.PlayLevelSequenceByName("SelectOut"))
+        e && !isNaN(e) && (r = TermConfigById_1.configTermConfigById.GetConfig(e)) && (r = 0 === r.Placeholder
+            .length ? [] : r.Placeholder, s = `Term${e}_` + TermExplanationDefine_1
+            .TERM_TEXT_ID_SUFFIX_TITLE, e = `Term${e}_` + TermExplanationDefine_1.TERM_TEXT_ID_SUFFIX_DESC,
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), s, ...r), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), e, ...r), t ? this.SPe.PlayLevelSequenceByName("SelectIn") :
+            this.SPe.PlayLevelSequenceByName("SelectOut"))
     }
     Clear() {
         this.SPe.StopCurrentSequence(), this.SPe.PlayLevelSequenceByName("SelectOut")

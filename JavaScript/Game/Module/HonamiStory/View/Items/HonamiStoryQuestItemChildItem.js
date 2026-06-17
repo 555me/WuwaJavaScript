@@ -11,11 +11,12 @@ const UE = require("ue"),
     RICHTXT_DESELECTED = "<color=#b3dffa>{0}</color>";
 class HonamiStoryQuestItemChildItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.CNe = void 0, this.sOn = void 0, this.Z6c = void 0, this.kqe = () => {
-            this.Z6c?.(this)
-        }, this.Yai = () => {
-            this.lcm()
-        }
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this
+            .CNe = void 0, this.sOn = void 0, this.Z6c = void 0, this.kqe = () => {
+                this.Z6c?.(this)
+            }, this.Yai = () => {
+                this.lcm()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,32 +35,45 @@ class HonamiStoryQuestItemChildItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(4)?.OnStateChange.Add(this.Yai)
+        this.GetExtendToggle(4)
+            ?.OnStateChange.Add(this.Yai)
     }
     OnBeforeDestroy() {
-        this.GetExtendToggle(4)?.OnStateChange.Remove(this.Yai)
+        this.GetExtendToggle(4)
+            ?.OnStateChange.Remove(this.Yai)
     }
     get Data() {
         return this.sOn
     }
     Refresh(t, i, e) {
-        this.CNe || (this.CNe = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData()), this.sOn = t, this.lcm(), this.GetText(3).SetUIActive(!1), this.GetText(8).SetUIActive(!1)
+        this.CNe || (this.CNe = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData()), this.sOn = t,
+            this.lcm(), this.GetText(3)
+            .SetUIActive(!1), this.GetText(8)
+            .SetUIActive(!1)
     }
     lcm() {
         var t, i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.sOn.GetNameKey()),
             e = this.GetText(2);
         let s = "";
-        1 === this.sOn.TaskType ? (t = 1 === this.GetExtendToggle(4).GetToggleState() ? RICHTXT_SELECTED : RICHTXT_DESELECTED, s = StringUtils_1.StringUtils.Format(t, i), e?.SetRichText(!0)) : (t = this.sOn.Config, s = 1 !== t.TaskType ? (e?.SetRichText(!1), i) : (e?.SetRichText(!0), t = 1 === this.GetExtendToggle(4).GetToggleState() ? RICHTXT_SELECTED : RICHTXT_DESELECTED, StringUtils_1.StringUtils.Format(t, i))), e?.SetText(s), this.GetItem(9).SetUIActive(this.sOn.IsFinished())
+        1 === this.sOn.TaskType ? (t = 1 === this.GetExtendToggle(4)
+                .GetToggleState() ? RICHTXT_SELECTED : RICHTXT_DESELECTED, s = StringUtils_1.StringUtils.Format(
+                    t, i), e?.SetRichText(!0)) : (t = this.sOn.Config, s = 1 !== t.TaskType ? (e?.SetRichText(!
+                1), i) : (e?.SetRichText(!0), t = 1 === this.GetExtendToggle(4)
+                .GetToggleState() ? RICHTXT_SELECTED : RICHTXT_DESELECTED, StringUtils_1.StringUtils.Format(
+                    t, i))), e?.SetText(s), this.GetItem(9)
+            .SetUIActive(this.sOn.IsFinished())
     }
     BindOnClickTask(t) {
         this.Z6c = t
     }
     Clear() {}
     OnSelected() {
-        this.GetExtendToggle(4).SetToggleState(1, !1), this.lcm()
+        this.GetExtendToggle(4)
+            .SetToggleState(1, !1), this.lcm()
     }
     OnDeselected() {
-        this.GetExtendToggle(4).SetToggleState(0, !1), this.lcm()
+        this.GetExtendToggle(4)
+            .SetToggleState(0, !1), this.lcm()
     }
     GetKey(t, i) {
         return this.GridIndex

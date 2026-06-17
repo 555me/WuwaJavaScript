@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const FbTextStyle_1 = require("./FbTextStyle");
 class FbShowCenterText {
     constructor(t) {
-        this.FbDataInternal = t, this.CCh = !1, this.gCh = 0, this.fCh = !1, this.pCh = void 0, this.vCh = !1, this.yCh = void 0, this.SCh = !1, this.MCh = 0, this.ECh = !1, this.ICh = void 0, this.TCh = !1, this.bCh = void 0, this.LCh = !1, this.ACh = !1, this.xCh = !1, this.RCh = !1
+        this.FbDataInternal = t, this.CCh = !1, this.gCh = 0, this.fCh = !1, this.pCh = void 0, this.vCh = !1, this
+            .yCh = void 0, this.SCh = !1, this.MCh = 0, this.ECh = !1, this.ICh = void 0, this.TCh = !1, this.bCh =
+            void 0, this.LCh = !1, this.ACh = !1, this.xCh = !1, this.RCh = !1
     }
     static Create(t) {
         if (t) return new FbShowCenterText(t)
@@ -23,7 +25,8 @@ class FbShowCenterText {
         return this.SCh || (this.SCh = !0, this.MCh = this.FbDataInternal.totalTime()), this.MCh
     }
     get TextStyle() {
-        return this.ECh || (this.ECh = !0, this.ICh = FbTextStyle_1.FbTextStyle.Create(this.FbDataInternal.textStyle())), this.ICh
+        return this.ECh || (this.ECh = !0, this.ICh = FbTextStyle_1.FbTextStyle.Create(this.FbDataInternal
+            .textStyle())), this.ICh
     }
     get BgImageId() {
         return this.TCh || (this.TCh = !0, this.bCh = this.FbDataInternal.bgImageId()), this.bCh

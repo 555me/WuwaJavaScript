@@ -11,10 +11,12 @@ class HideSpecificEntities {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsHideSpecificEntities(t, i) {
-        return (i || new HideSpecificEntities).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new HideSpecificEntities)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHideSpecificEntities(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HideSpecificEntities).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HideSpecificEntities)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityIds(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class HideSpecificEntities {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startHideSpecificEntities(t) {
         t.startObject(1)
@@ -46,7 +50,8 @@ class HideSpecificEntities {
         return t.endObject()
     }
     static createHideSpecificEntities(t, i) {
-        return HideSpecificEntities.startHideSpecificEntities(t), HideSpecificEntities.addEntityIds(t, i), HideSpecificEntities.endHideSpecificEntities(t)
+        return HideSpecificEntities.startHideSpecificEntities(t), HideSpecificEntities.addEntityIds(t, i),
+            HideSpecificEntities.endHideSpecificEntities(t)
     }
 }
 exports.HideSpecificEntities = HideSpecificEntities;

@@ -12,10 +12,12 @@ class FixedAngleTurntable {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFixedAngleTurntable(t, e) {
-        return (e || new FixedAngleTurntable).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FixedAngleTurntable)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFixedAngleTurntable(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FixedAngleTurntable).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FixedAngleTurntable)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class FixedAngleTurntable {
     }
     itemConfig(t, e) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (e || new fixed_angle_item_js_1.FixedAngleItem).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new fixed_angle_item_js_1.FixedAngleItem)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     itemConfigLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class FixedAngleTurntable {
         return t.endObject()
     }
     static createFixedAngleTurntable(t, e, i, r) {
-        return FixedAngleTurntable.startFixedAngleTurntable(t), FixedAngleTurntable.addType(t, e), FixedAngleTurntable.addRotationSpeed(t, i), FixedAngleTurntable.addItemConfig(t, r), FixedAngleTurntable.endFixedAngleTurntable(t)
+        return FixedAngleTurntable.startFixedAngleTurntable(t), FixedAngleTurntable.addType(t, e),
+            FixedAngleTurntable.addRotationSpeed(t, i), FixedAngleTurntable.addItemConfig(t, r), FixedAngleTurntable
+            .endFixedAngleTurntable(t)
     }
 }
 exports.FixedAngleTurntable = FixedAngleTurntable;

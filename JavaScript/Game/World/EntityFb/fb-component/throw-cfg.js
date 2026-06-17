@@ -12,10 +12,12 @@ class ThrowCfg {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsThrowCfg(t, o) {
-        return (o || new ThrowCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new ThrowCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsThrowCfg(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ThrowCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ThrowCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     motionConfigType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class ThrowCfg {
         return t.endObject()
     }
     static createThrowCfg(t, o, r) {
-        return ThrowCfg.startThrowCfg(t), ThrowCfg.addMotionConfigType(t, o), ThrowCfg.addMotionConfig(t, r), ThrowCfg.endThrowCfg(t)
+        return ThrowCfg.startThrowCfg(t), ThrowCfg.addMotionConfigType(t, o), ThrowCfg.addMotionConfig(t, r),
+            ThrowCfg.endThrowCfg(t)
     }
 }
 exports.ThrowCfg = ThrowCfg;

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckEntityIsVisibility = void 0;
 class FbCheckEntityIsVisibility {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.tMh = !1, this.ASo = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.tMh = !1, this
+            .ASo = !1
     }
     static Create(t) {
         if (t) return new FbCheckEntityIsVisibility(t)

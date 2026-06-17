@@ -13,13 +13,16 @@ class PopupComponentRecommendTip extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetTextChangeColor(e) {
-        this.GetSprite(1).SetChangeColor(e, this.GetSprite(1).changeColor)
+        this.GetSprite(1)
+            .SetChangeColor(e, this.GetSprite(1)
+                .changeColor)
     }
     SetDescriptionByTextId(e, ...t) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e, t)
     }
     SetDescriptionByText(e) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
 }
 exports.PopupComponentRecommendTip = PopupComponentRecommendTip;

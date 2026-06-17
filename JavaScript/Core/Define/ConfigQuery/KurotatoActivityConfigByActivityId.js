@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configKurotatoActivityConfigBy
     CONFIG_STAT_PREFIX = "configKurotatoActivityConfigByActivityId.GetConfig(";
 exports.configKurotatoActivityConfigByActivityId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (t, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,19 @@ exports.configKurotatoActivityConfigByActivityId = {
             if (o) {
                 var C = KEY_PREFIX + `#${t})`;
                 const f = ConfigCommon_1.ConfigCommon.GetConfig(C);
-                if (f) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), f
+                if (f) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), f
             }
-            if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["ActivityId", t])) {
+            if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["ActivityId", t])) {
                 C = void 0;
-                if ([n, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", t]), n) {
-                    const f = KurotatoActivityConfig_1.KurotatoActivityConfig.getRootAsKurotatoActivityConfig(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
-                    return o && (n = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, f)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), f
+                if ([n, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", t]),
+                    n) {
+                    const f = KurotatoActivityConfig_1.KurotatoActivityConfig.getRootAsKurotatoActivityConfig(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
+                    return o && (n = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, f)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), f
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

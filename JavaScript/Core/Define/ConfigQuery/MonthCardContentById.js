@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configMonthCardContentById.Ini
     CONFIG_STAT_PREFIX = "configMonthCardContentById.GetConfig(";
 exports.configMonthCardContentById = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (n, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,18 @@ exports.configMonthCardContentById = {
             if (o) {
                 var e = KEY_PREFIX + `#${n})`;
                 const i = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (i) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
+                if (i) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), i
             }
-            if (C = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", n])) {
+            if (C = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, n, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", n])) {
                 e = void 0;
                 if ([C, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", n]), C) {
-                    const i = MonthCardContent_1.MonthCardContent.getRootAsMonthCardContent(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return o && (C = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(C, i)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
+                    const i = MonthCardContent_1.MonthCardContent.getRootAsMonthCardContent(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(e.buffer)));
+                    return o && (C = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(C, i)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

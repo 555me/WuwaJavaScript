@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const CiacconaGalTextById_1 = require("../../../Core/Define/ConfigQuery/CiacconaGalTextById");
 class CiacconaGalTextConfig {
     static GetTextId(e) {
-        return CiacconaGalTextById_1.configCiacconaGalTextById.GetConfig(e)?.TextId ?? ""
+        return CiacconaGalTextById_1.configCiacconaGalTextById.GetConfig(e)
+            ?.TextId ?? ""
     }
 }
 exports.CiacconaGalTextConfig = CiacconaGalTextConfig;

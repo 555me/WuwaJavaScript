@@ -85,19 +85,22 @@ class Climb {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsClimb(t, i) {
-        return (i || new Climb).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new Climb)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id(t) {
         var i = this.J7.__offset(this.z7, 4),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetClimbdetectpointsAt(t, i) {
         return this.climbdetectpoints(t)
     }
     climbdetectpoints(t, i) {
         var s = this.J7.__offset(this.z7, 6);
-        return s ? (i || new Vector_1.Vector).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     climbdetectpointsLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -113,31 +116,38 @@ class Climb {
     }
     climbfromtop(t) {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     climbvault(t) {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     climbontop(t) {
         var i = this.J7.__offset(this.z7, 16);
-        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     vaultrange(t) {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     uparriverange(t) {
         var i = this.J7.__offset(this.z7, 20);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     climbsprintvault(t) {
         var i = this.J7.__offset(this.z7, 22);
-        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     sprintvaultrange(t) {
         var i = this.J7.__offset(this.z7, 24);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     forwardblockheight() {
         var t = this.J7.__offset(this.z7, 26);
@@ -149,7 +159,8 @@ class Climb {
     }
     forwardblockdistance(t) {
         var i = this.J7.__offset(this.z7, 30);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     sprintvaultlongneeddistance() {
         var t = this.J7.__offset(this.z7, 32);
@@ -161,11 +172,13 @@ class Climb {
     }
     sprintvaultlongrange(t) {
         var i = this.J7.__offset(this.z7, 36);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     blockupoffset(t) {
         var i = this.J7.__offset(this.z7, 38);
-        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     blockupdetectradius() {
         var t = this.J7.__offset(this.z7, 40);
@@ -185,11 +198,13 @@ class Climb {
     }
     blockupfinalmove(t) {
         var i = this.J7.__offset(this.z7, 48);
-        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     blockupverticalrange(t) {
         var i = this.J7.__offset(this.z7, 50);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
 }
 exports.Climb = Climb;

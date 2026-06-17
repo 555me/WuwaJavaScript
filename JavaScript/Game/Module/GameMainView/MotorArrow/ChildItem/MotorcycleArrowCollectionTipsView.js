@@ -22,7 +22,8 @@ class MotorcycleArrowCollectionTipsView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.Data = this.OpenParam, await super.OnBeforeStartAsync();
         var e = new MotorcycleArrowCollectionItem_1.MotorcycleArrowCollectionItem;
-        await e.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), e.UpdateData(this.Data, !1)
+        await e.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner()), e.UpdateData(this.Data, !1)
     }
 }
 exports.MotorcycleArrowCollectionTipsView = MotorcycleArrowCollectionTipsView;

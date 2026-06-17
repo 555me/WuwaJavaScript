@@ -7,9 +7,10 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../Base/UiPanelBase");
 class PopupCaptionStateItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Cv1 = void 0, this.pv1 = void 0, this.OnClickCallBack = () => {}, this.YP = () => {
-            this.OnClickCallBack()
-        }
+        super(...arguments), this.Cv1 = void 0, this.pv1 = void 0, this.OnClickCallBack = () => {}, this.YP =
+        () => {
+                this.OnClickCallBack()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,7 +22,8 @@ class PopupCaptionStateItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Cv1 = this.GetSprite(1).GetColor(), this.pv1 = UE.Color.FromHex("FFCC7B")
+        this.Cv1 = this.GetSprite(1)
+            .GetColor(), this.pv1 = UE.Color.FromHex("FFCC7B")
     }
     BindClick(t) {
         this.OnClickCallBack = t
@@ -31,7 +33,9 @@ class PopupCaptionStateItem extends UiPanelBase_1.UiPanelBase {
     }
     SetCaptionChangeColor(t) {
         t = t ? this.pv1 : this.Cv1;
-        this.GetSprite(1).SetColor(t), this.GetText(2).SetColor(t)
+        this.GetSprite(1)
+            .SetColor(t), this.GetText(2)
+            .SetColor(t)
     }
 }
 exports.PopupCaptionStateItem = PopupCaptionStateItem;

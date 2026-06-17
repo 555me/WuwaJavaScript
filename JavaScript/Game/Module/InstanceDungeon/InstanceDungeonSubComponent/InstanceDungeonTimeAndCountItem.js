@@ -19,27 +19,46 @@ class InstanceDungeonTimeAndCountItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshItem(e) {
-        var i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).RewardId,
-            i = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardConfig(i)?.SharedId;
+        var i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)
+            .RewardId,
+            i = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardConfig(i)
+            ?.SharedId;
         if (i) {
             var t = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeShareConfig(i),
-                i = (this.GetItem(0).SetUIActive(!0), this.GetText(2).SetUIActive(!0), ModelManager_1.ModelManager.ExchangeRewardModel.GetExchangeRewardShareCount(i)),
+                i = (this.GetItem(0)
+                    .SetUIActive(!0), this.GetText(2)
+                    .SetUIActive(!0), ModelManager_1.ModelManager.ExchangeRewardModel
+                    .GetExchangeRewardShareCount(i)),
                 t = t.MaxCount;
             const a = t - i;
-            if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "InstanceCanRewardTimes", (0 <= a ? a : 0) + "/" + t), a === t) return void this.GetItem(1).SetUIActive(!1)
+            if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "InstanceCanRewardTimes", (0 <= a ? a :
+                    0) + "/" + t), a === t) return void this.GetItem(1)
+                .SetUIActive(!1)
         } else {
-            i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).EnterControlId, t = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetInstanceData(i);
+            i = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)
+                .EnterControlId, t = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetInstanceData(
+                i);
             if (t?.LimitChallengedTimes) {
-                this.GetItem(0).SetUIActive(!0), this.GetText(2).SetUIActive(!0);
+                this.GetItem(0)
+                    .SetUIActive(!0), this.GetText(2)
+                    .SetUIActive(!0);
                 const a = 0 <= t.LeftChallengedTimes ? t.LeftChallengedTimes : 0;
-                if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "InstanceCanRewardTimes", a + "/" + t.LimitChallengedTimes), a === t.LimitChallengedTimes) return void this.GetItem(1).SetUIActive(!1)
-            } else this.GetItem(0).SetUIActive(!1), this.GetText(2).SetUIActive(!1)
+                if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "InstanceCanRewardTimes", a + "/" + t
+                        .LimitChallengedTimes), a === t.LimitChallengedTimes) return void this.GetItem(1)
+                    .SetUIActive(!1)
+            } else this.GetItem(0)
+                .SetUIActive(!1), this.GetText(2)
+                .SetUIActive(!1)
         }
         i = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetInstanceResetTime(e);
         let n = MathUtils_1.MathUtils.LongToBigInt(i ?? 0);
-        n <= 0 && (n = MathUtils_1.MathUtils.LongToBigInt(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceEndTime));
+        n <= 0 && (n = MathUtils_1.MathUtils.LongToBigInt(ModelManager_1.ModelManager
+            .InstanceDungeonEntranceModel.EntranceEndTime));
         const a = Number(n) - TimeUtil_1.TimeUtil.GetServerTime();
-        0 < n && 0 < a ? (this.GetItem(1).SetUIActive(!0), t = TimeUtil_1.TimeUtil.CalculateRemainingTime(a), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), t.TextId, 0 < t.TimeValue ? t.TimeValue : 1)) : this.GetItem(1).SetUIActive(!1)
+        0 < n && 0 < a ? (this.GetItem(1)
+                .SetUIActive(!0), t = TimeUtil_1.TimeUtil.CalculateRemainingTime(a), LguiUtil_1.LguiUtil
+                .SetLocalText(this.GetText(3), t.TextId, 0 < t.TimeValue ? t.TimeValue : 1)) : this.GetItem(1)
+            .SetUIActive(!1)
     }
 }
 exports.InstanceDungeonTimeAndCountItem = InstanceDungeonTimeAndCountItem;

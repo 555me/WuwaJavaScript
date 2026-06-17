@@ -11,7 +11,8 @@ class RoleOnlineInstanceData extends RoleDataBase_1.RoleDataBase {
     }
     SetDefaultData() {
         var e = this.GetRoleConfig();
-        this.WeaponTrialData = new WeaponTrialData_1.WeaponTrialData, this.WeaponTrialData.SetTrialId(e.WeaponType)
+        this.WeaponTrialData = new WeaponTrialData_1.WeaponTrialData, this.WeaponTrialData.SetTrialId(e
+            .WeaponType)
     }
     IsTrialRole() {
         return !1

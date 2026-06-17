@@ -15,14 +15,17 @@ class LevelGamePlayMotorPrepareCountDownView extends UiViewBase_1.UiViewBase {
         ]
     }
     GetExtraResourceId(e) {
-        return e.UiStyle ? LevelGamePlayPrepareCountDownDefine_1.countDownUiStyleToResourceId[e.UiStyle] ?? "" : ""
+        return e.UiStyle ? LevelGamePlayPrepareCountDownDefine_1.countDownUiStyleToResourceId[e.UiStyle] ?? "" :
+            ""
     }
     OnStart() {
         var e = this.OpenParam;
-        e.TidText && (e = PublicUtil_1.PublicUtil.GetConfigTextByKey(e.TidText), this.GetText(0)?.SetText(e))
+        e.TidText && (e = PublicUtil_1.PublicUtil.GetConfigTextByKey(e.TidText), this.GetText(0)
+            ?.SetText(e))
     }
     OnAfterPlayStartSequence() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd), this.CloseMe()
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd), this
+        .CloseMe()
     }
 }
 exports.LevelGamePlayMotorPrepareCountDownView = LevelGamePlayMotorPrepareCountDownView;

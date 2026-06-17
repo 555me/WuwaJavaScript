@@ -10,9 +10,10 @@ class FloroRanchDayActionSettleTask extends FloroRanchDailyTaskBase_1.FloroRanch
     }
     OnExecute() {
         var t = this.oCu.DSu;
-        FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.ExecuteActionList(t).then(() => {
-            this.AsyncComplete()
-        })
+        FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.ExecuteActionList(t)
+            .then(() => {
+                this.AsyncComplete()
+            })
     }
 }
 exports.FloroRanchDayActionSettleTask = FloroRanchDayActionSettleTask;

@@ -16,7 +16,10 @@ class HandBookContentItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e;
-        this.HandBookContentItemData && (e = this.GetText(0), this.HandBookContentItemData.Title ? (e.SetUIActive(!0), e.SetText(this.HandBookContentItemData.Title)) : e.SetUIActive(!1), e = this.GetText(1), this.HandBookContentItemData.Desc ? (e.SetUIActive(!0), e.SetText(this.HandBookContentItemData.Desc)) : e.SetUIActive(!1))
+        this.HandBookContentItemData && (e = this.GetText(0), this.HandBookContentItemData.Title ? (e
+                .SetUIActive(!0), e.SetText(this.HandBookContentItemData.Title)) : e.SetUIActive(!1), e =
+            this.GetText(1), this.HandBookContentItemData.Desc ? (e.SetUIActive(!0), e.SetText(this
+                .HandBookContentItemData.Desc)) : e.SetUIActive(!1))
     }
     OnBeforeDestroy() {}
 }

@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const UnionTeleportTransitionOptionHelper_1 = require("./UnionTeleportTransitionOptionHelper");
 class FbTeleportDungeon {
     constructor(t) {
-        this.FbDataInternal = t, this.MMh = !1, this.EMh = 0, this.IMh = !1, this.TMh = !1, this.bMh = !1, this.LMh = 0, this.L0h = !1, this.khi = void 0, this.AMh = !1, this.xMh = !1, this.aF_ = !1, this.hF_ = !1, this.EBc = !1, this.IBc = !1, this.FO1 = !1, this.NO1 = void 0
+        this.FbDataInternal = t, this.MMh = !1, this.EMh = 0, this.IMh = !1, this.TMh = !1, this.bMh = !1, this
+            .LMh = 0, this.L0h = !1, this.khi = void 0, this.AMh = !1, this.xMh = !1, this.aF_ = !1, this.hF_ = !1,
+            this.EBc = !1, this.IBc = !1, this.FO1 = !1, this.NO1 = void 0
     }
     static Create(t) {
         if (t) return new FbTeleportDungeon(t)
@@ -21,7 +23,11 @@ class FbTeleportDungeon {
     }
     get TransitionOption() {
         var t, i;
-        return !this.L0h && (this.L0h = !0, t = this.FbDataInternal.transitionOptionType(), i = UnionTeleportTransitionOptionHelper_1.UnionTeleportTransitionOptionHelper.GetUnionTeleportTransitionOptionObject(t)) && (this.khi = UnionTeleportTransitionOptionHelper_1.UnionTeleportTransitionOptionHelper.ReadUnionTeleportTransitionOption(t, this.FbDataInternal.transitionOption(i))), this.khi
+        return !this.L0h && (this.L0h = !0, t = this.FbDataInternal.transitionOptionType(), i =
+            UnionTeleportTransitionOptionHelper_1.UnionTeleportTransitionOptionHelper
+            .GetUnionTeleportTransitionOptionObject(t)) && (this.khi = UnionTeleportTransitionOptionHelper_1
+            .UnionTeleportTransitionOptionHelper.ReadUnionTeleportTransitionOption(t, this.FbDataInternal
+                .transitionOption(i))), this.khi
     }
     get IsNeedSecondaryConfirmation() {
         return this.AMh || (this.AMh = !0, this.xMh = this.FbDataInternal.isNeedSecondaryConfirmation()), this.xMh

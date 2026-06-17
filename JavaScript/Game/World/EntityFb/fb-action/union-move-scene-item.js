@@ -35,7 +35,10 @@ function unionListToUnionMoveSceneItem(e, o, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.CycleMoveToPoints = 1] = "CycleMoveToPoints", e[e.MoveToPoint = 2] = "MoveToPoint", e[e.MoveToRelativePosition = 3] = "MoveToRelativePosition"
-}(UnionMoveSceneItem = exports.UnionMoveSceneItem || (exports.UnionMoveSceneItem = {})), exports.unionToUnionMoveSceneItem = unionToUnionMoveSceneItem, exports.unionListToUnionMoveSceneItem = unionListToUnionMoveSceneItem;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.CycleMoveToPoints = 1] = "CycleMoveToPoints", e[e.MoveToPoint = 2] = "MoveToPoint", e[e
+        .MoveToRelativePosition = 3] = "MoveToRelativePosition"
+}(UnionMoveSceneItem = exports.UnionMoveSceneItem || (exports.UnionMoveSceneItem = {})), exports
+    .unionToUnionMoveSceneItem = unionToUnionMoveSceneItem, exports.unionListToUnionMoveSceneItem =
+    unionListToUnionMoveSceneItem;
 //# sourceMappingURL=union-move-scene-item.js.map

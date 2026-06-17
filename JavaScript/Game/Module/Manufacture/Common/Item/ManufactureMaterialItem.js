@@ -12,7 +12,8 @@ class ManufactureMaterialItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
         super(...arguments), this.fGt = void 0, this.BIi = 0
     }
     OnRefresh(e, t, i) {
-        if ((this.fGt = e).IsEmpty) {
+        if ((this.fGt = e)
+            .IsEmpty) {
             const r = {
                 Type: 1
             };
@@ -23,7 +24,8 @@ class ManufactureMaterialItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
                 Data: e,
                 BottomText: this.bIi()
             };
-            e.K6n && (r.ItemConfigId = e.L8n), this.Apply(r), this.SetIsPhantomLock(!e.K6n), this.SetSelected(!1)
+            e.K6n && (r.ItemConfigId = e.L8n), this.Apply(r), this.SetIsPhantomLock(!e.K6n), this.SetSelected(!
+                1)
         }
     }
     bIi(t) {
@@ -32,7 +34,9 @@ class ManufactureMaterialItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
             var t = t ?? this.fGt.UVn * this.BIi,
                 i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.fGt.L8n);
             let e = "";
-            return e = i < t ? StringUtils_1.StringUtils.Format(CommonDefine_1.MATERIAL_NOT_ENOUGHT_TEXT_PATTERN, i.toString(), t.toString()) : StringUtils_1.StringUtils.Format(CommonDefine_1.MATERIAL_ENOUGHT_TEXT_PATTERN, i.toString(), t.toString())
+            return e = i < t ? StringUtils_1.StringUtils.Format(CommonDefine_1
+                    .MATERIAL_NOT_ENOUGHT_TEXT_PATTERN, i.toString(), t.toString()) : StringUtils_1.StringUtils
+                .Format(CommonDefine_1.MATERIAL_ENOUGHT_TEXT_PATTERN, i.toString(), t.toString())
         }
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemSelectCookUnlock_text")
     }

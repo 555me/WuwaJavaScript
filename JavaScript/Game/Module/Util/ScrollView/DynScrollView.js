@@ -9,27 +9,36 @@ const puerts_1 = require("puerts"),
     InTurnGridAppearAnimation_1 = require("../Grid/GridAnimation/InTurnGridAppearAnimation");
 class DynamicScrollView {
     constructor(t, i, s, e) {
-        this.QGo = void 0, this.XGo = void 0, this.$Go = void 0, this.YGo = new Map, this.Vfa = new Map, this.r7 = void 0, this.JGo = void 0, this.cGo = void 0, this.zGo = new Map, this.LateUpdateCallBack = void 0, this.ZGo = new Map, this.eNo = !1, this.tNo = (i, s) => {
-            const e = this.r7[i];
-            var t = this.zGo.get(s);
-            let h = void 0;
-            return t ? (h = t, this.iNo(e, i, s)) : (h = this.QGo(e, s.GetUIItem(), i), t = new Promise(t => {
-                h.Init(s.GetUIItem()).finally(() => {
-                    h.Update(e, i), this.XGo && this.XGo.IsValid() && this.XGo.SetScrollItemState(i, 2), t()
-                })
-            }), this.zGo.set(s, h), this.ZGo.set(s, t)), this.oNo(h, i), h.SkipDestroyActor = !0, this.YGo.set(i, h), h.GetUsingItem(e)
-        }, this.rNo = (t, i) => {
-            var s = this.GetGrid(t),
-                s = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDynamicScrollViewClearItem, s), this.YGo.delete(t), this.Vfa.get(t));
-            s && (s(), this.Vfa.delete(t))
-        }, this.nNo = () => {
-            this.sNo()
-        }, this.aNo = t => {
-            t = this.r7[t];
-            return this.$Go.GetItemSize(t)
-        }, this.$wi = t => {
-            this.LateUpdateCallBack?.(t), this.hNo()
-        }, this.QGo = e, this.$Go = s, i.SetUIParent(t.RootUIComp), this.zGo.clear(), this.JGo = i, this.XGo = t, this.XGo.OnItemUpdate.Bind(this.tNo), this.XGo.OnItemClear.Bind(this.rNo), this.XGo.ItemSizeDelegate.Bind(this.aNo), this.XGo.OnDestroyCallBack.Bind(this.nNo), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController()
+        this.QGo = void 0, this.XGo = void 0, this.$Go = void 0, this.YGo = new Map, this.Vfa = new Map, this.r7 =
+            void 0, this.JGo = void 0, this.cGo = void 0, this.zGo = new Map, this.LateUpdateCallBack = void 0, this
+            .ZGo = new Map, this.eNo = !1, this.tNo = (i, s) => {
+                const e = this.r7[i];
+                var t = this.zGo.get(s);
+                let h = void 0;
+                return t ? (h = t, this.iNo(e, i, s)) : (h = this.QGo(e, s.GetUIItem(), i), t = new Promise(t => {
+                        h.Init(s.GetUIItem())
+                            .finally(() => {
+                                h.Update(e, i), this.XGo && this.XGo.IsValid() && this.XGo
+                                    .SetScrollItemState(i, 2), t()
+                            })
+                    }), this.zGo.set(s, h), this.ZGo.set(s, t)), this.oNo(h, i), h.SkipDestroyActor = !0, this.YGo
+                    .set(i, h), h.GetUsingItem(e)
+            }, this.rNo = (t, i) => {
+                var s = this.GetGrid(t),
+                    s = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDynamicScrollViewClearItem, s),
+                        this.YGo.delete(t), this.Vfa.get(t));
+                s && (s(), this.Vfa.delete(t))
+            }, this.nNo = () => {
+                this.sNo()
+            }, this.aNo = t => {
+                t = this.r7[t];
+                return this.$Go.GetItemSize(t)
+            }, this.$wi = t => {
+                this.LateUpdateCallBack?.(t), this.hNo()
+            }, this.QGo = e, this.$Go = s, i.SetUIParent(t.RootUIComp), this.zGo.clear(), this.JGo = i, this.XGo =
+            t, this.XGo.OnItemUpdate.Bind(this.tNo), this.XGo.OnItemClear.Bind(this.rNo), this.XGo.ItemSizeDelegate
+            .Bind(this.aNo), this.XGo.OnDestroyCallBack.Bind(this.nNo), this.cGo = new InTurnGridAppearAnimation_1
+            .InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController()
     }
     async Init() {
         await this.$Go.Init(this.JGo)
@@ -49,7 +58,8 @@ class DynamicScrollView {
         return i < 0 ? 0 : (t = (0, puerts_1.$ref)(0), this.XGo.GetItemIndex(i, t), (0, puerts_1.$unref)(t))
     }
     GetGrid(t) {
-        return this.XGo.GetItem(t)?.GetUIItem()
+        return this.XGo.GetItem(t)
+            ?.GetUIItem()
     }
     LateScrollTo(i) {
         this.BindLateUpdate(t => {
@@ -59,7 +69,8 @@ class DynamicScrollView {
     GetGridByDisplayIndex(t) {
         var i = (0, puerts_1.$ref)(0),
             t = (this.XGo.GetItemDisplayIndex(t, i), (0, puerts_1.$unref)(i));
-        return this.XGo.DisplayItemArray.Get(t)?.GetUIItem()
+        return this.XGo.DisplayItemArray.Get(t)
+            ?.GetUIItem()
     }
     GetGridAnimationInterval() {
         return this.XGo.GetGridAnimationInterval()
@@ -76,7 +87,8 @@ class DynamicScrollView {
     RefreshByData(t, i = !1, s = !1) {
         this.r7 = t, this.YGo.clear(), this.Vfa.clear();
         var e = this.JGo.GetOwner();
-        this.JGo.SetUIActive(!0), this.XGo.RefreshByData(e, t.length, i), this.JGo.SetUIActive(!1), this.XGo.SetInAnimation(!0), s || this.lNo()
+        this.JGo.SetUIActive(!0), this.XGo.RefreshByData(e, t.length, i), this.JGo.SetUIActive(!1), this.XGo
+            .SetInAnimation(!0), s || this.lNo()
     }
     sNo() {
         this.eNo && (this.XGo.OnLateUpdate.Unbind(), this.eNo = !1)
@@ -86,7 +98,8 @@ class DynamicScrollView {
     }
     async iNo(t, i, s) {
         var e = this.ZGo.get(s);
-        e && (await e, this.zGo.get(s)?.Update(t, i), this.XGo) && this.XGo.IsValid() && this.XGo.SetScrollItemState(i, 2)
+        e && (await e, this.zGo.get(s)
+            ?.Update(t, i), this.XGo) && this.XGo.IsValid() && this.XGo.SetScrollItemState(i, 2)
     }
     oNo(t, i) {
         t.SetUiActive(!0)
@@ -147,7 +160,9 @@ class DynamicScrollView {
     }
     async uNo(t, i = !0, s = !1) {
         if (await Promise.all(this.ZGo.values()), s) {
-            var e = ((this.XGo?.GetContent())?.GetComponentByClass(UE.UIItem.StaticClass())).GetAttachUIChildren();
+            var e = ((this.XGo?.GetContent())
+                    ?.GetComponentByClass(UE.UIItem.StaticClass()))
+                .GetAttachUIChildren();
             for (let t = 0; t < e.Num(); t++) {
                 var h = e.Get(t);
                 h.IsValid() && h.SetAlpha(1)
@@ -159,7 +174,8 @@ class DynamicScrollView {
         this.cGo && this.cGo.PlayGridAnim(this.GetDisplayGridNum(), !0)
     }
     GetUiAnimController() {
-        return (this.XGo?.GetContent())?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+        return (this.XGo?.GetContent())
+            ?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
 }
 exports.DynamicScrollView = DynamicScrollView;

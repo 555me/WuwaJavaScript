@@ -13,10 +13,12 @@ class WindDirectional {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsWindDirectional(t, i) {
-        return (i || new WindDirectional).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new WindDirectional)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsWindDirectional(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new WindDirectional).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new WindDirectional)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -24,11 +26,13 @@ class WindDirectional {
     }
     rot(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     grades(t, i) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (i || new wind_directional_state_grade_js_1.WindDirectionalStateGrade).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new wind_directional_state_grade_js_1.WindDirectionalStateGrade)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     gradesLength() {
         var t = this.bb.__offset(this.bb_pos, 8);

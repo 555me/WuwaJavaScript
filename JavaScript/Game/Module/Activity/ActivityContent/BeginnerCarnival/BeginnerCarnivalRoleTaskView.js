@@ -22,32 +22,42 @@ const UE = require("ue"),
     ABU_ID = 1e3;
 class BeginnerCarnivalRoleTaskView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.xqe = void 0, this.$hu = new Map, this.j2e = void 0, this.Bqe = () => {
-            return new BeginnerCarnivalTaskItem_1.BeginnerCarnivalTaskItem
-        }, this.Rsu = () => {
-            this.Og()
-        }, this.I$1 = () => {
-            this.Og()
-        }, this.M$1 = () => {
-            UiManager_1.UiManager.OpenView("BeginnerCarnivalChoseRoleView", void 0, (e, i) => {
-                this.AddChildViewById(i)
-            })
-        }, this.Fy1 = () => {
-            const e = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData();
-            var i, n;
-            0 < e.ChoseRoleId ? (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(329), n = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.ChoseRoleId).Name), i.SetTextArgs(n ?? ""), i.FunctionMap.set(2, () => {
-                BeginnerCarnivalController_1.BeginnerCarnivalController.NewbieCarnivalAwardRequest(e.GetRoleTaskId)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : ((n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(328)).FunctionMap.set(2, () => {
+        super(...arguments), this.lqe = void 0, this.xqe = void 0, this.$hu = new Map, this.j2e = void 0, this
+            .Bqe = () => {
+                return new BeginnerCarnivalTaskItem_1.BeginnerCarnivalTaskItem
+            }, this.Rsu = () => {
+                this.Og()
+            }, this.I$1 = () => {
+                this.Og()
+            }, this.M$1 = () => {
                 UiManager_1.UiManager.OpenView("BeginnerCarnivalChoseRoleView", void 0, (e, i) => {
                     this.AddChildViewById(i)
                 })
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n))
-        }, this.g3e = e => {
-            var i;
-            e.has(BeginnerCarnivalController_1.BeginnerCarnivalController.ActivityId) && (e = () => {
-                UiManager_1.UiManager.ResetToBattleView()
-            }, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(115)).FunctionMap.set(1, e), i.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i))
-        }
+            }, this.Fy1 = () => {
+                const e = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData();
+                var i, n;
+                0 < e.ChoseRoleId ? (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(329), n = ConfigManager_1
+                    .ConfigManager.TextConfig.GetMultiTextByKey(ConfigManager_1.ConfigManager.RoleConfig
+                        .GetRoleConfig(e.ChoseRoleId)
+                        .Name), i.SetTextArgs(n ?? ""), i.FunctionMap.set(2, () => {
+                        BeginnerCarnivalController_1.BeginnerCarnivalController
+                            .NewbieCarnivalAwardRequest(e.GetRoleTaskId)
+                    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : ((
+                        n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(328))
+                    .FunctionMap.set(2, () => {
+                        UiManager_1.UiManager.OpenView("BeginnerCarnivalChoseRoleView", void 0, (e,
+                            i) => {
+                                this.AddChildViewById(i)
+                            })
+                    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n))
+            }, this.g3e = e => {
+                var i;
+                e.has(BeginnerCarnivalController_1.BeginnerCarnivalController.ActivityId) && (e = () => {
+                        UiManager_1.UiManager.ResetToBattleView()
+                    }, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(115))
+                    .FunctionMap.set(1, e), i.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder
+                    .ConfirmBoxController.ShowConfirmBoxNew(i))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -71,17 +81,25 @@ class BeginnerCarnivalRoleTaskView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshBeginnerCarnivalChoseRole, this.Rsu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, this.I$1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose, this.g3e)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshBeginnerCarnivalChoseRole, this.Rsu),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, this.I$1),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose, this.g3e)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshBeginnerCarnivalChoseRole, this.Rsu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, this.I$1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshBeginnerCarnivalChoseRole, this.Rsu),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, this.I$1),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e)
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(() => {
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), this.Bqe);
+        }), this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6),
+            this.Bqe);
         var e = this.GetItem(8);
-        this.j2e = new ActivityRoleDescribeComponent_1.ActivityRoleDescribeComponent, await this.j2e.CreateThenShowByActorAsync(e.GetOwner())
+        this.j2e = new ActivityRoleDescribeComponent_1.ActivityRoleDescribeComponent, await this.j2e
+            .CreateThenShowByActorAsync(e.GetOwner())
     }
     OnStart() {
         var e = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData(),
@@ -95,20 +113,41 @@ class BeginnerCarnivalRoleTaskView extends UiViewBase_1.UiViewBase {
         const t = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData();
         var e = t.GetTaskIdListByTypeId(ROLE_TYPE_ID),
             e = (e.sort((e, i) => {
-                var n = t.GetTaskDataById(e).H6n,
-                    r = t.GetTaskDataById(i).H6n;
-                return n === r ? e - i : (n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish ? 0 : n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken ? 2 : 1) - (r === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish ? 0 : r === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken ? 2 : 1)
+                var n = t.GetTaskDataById(e)
+                    .H6n,
+                    r = t.GetTaskDataById(i)
+                    .H6n;
+                return n === r ? e - i : (n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish ?
+                    0 : n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken ? 2 : 1) - (r ===
+                    Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish ? 0 : r === Protocol_1.Aki
+                    .Protocol.I$s.Proto_ActivityTaskTaken ? 2 : 1)
             }), this.xqe.RefreshByData(e), t.ChoseRoleId),
             i = 0 < e,
-            i = (this.j2e.SetUiActive(i), i && this.j2e.Update(e), ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalRole(i ? e : ABU_ID));
+            i = (this.j2e.SetUiActive(i), i && this.j2e.Update(e), ConfigManager_1.ConfigManager
+                .BeginnerCarnivalConfig.GetNewbieCarnivalRole(i ? e : ABU_ID));
         for (const [, n] of this.$hu) n.SetUiActive(!1);
         let n = this.$hu.get(e);
-        n ? (n.SetUiActive(!0), n.SetAnimation(0, "idle", !0)) : ((n = new BeginnerCarnivalSpineItem).CreateThenShowByResourceIdAsync(i.RoleViewSpineItem, this.GetItem(1)).then(() => {
-            n.SetAnimation(0, "idle", !0)
-        }), this.$hu.set(e, n));
-        var r, o, i = 0 !== t.ChoseRoleId ? ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t.ChoseRoleId).Name) : "",
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "BeginnerCarnivalGetRoleDes", i), t.GetTaskDataById(t.GetRoleTaskId));
-        e && (i = e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken, r = e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish, o = e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning, this.GetItem(10).SetUIActive(i), this.GetItem(11).SetUIActive(o), this.GetButton(5).RootUIComp.SetUIActive(r), this.GetItem(13).SetUIActive(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "BeginnerCarnivalCurrentProgress", e.lMs, e.j6n), this.GetSprite(4).SetFillAmount(e.lMs / e.j6n), this.GetButton(2).RootUIComp.SetUIActive(!i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "BeginnerCarnivalAllCount", t.GetCurrentItemCount()))
+        n ? (n.SetUiActive(!0), n.SetAnimation(0, "idle", !0)) : ((n = new BeginnerCarnivalSpineItem)
+            .CreateThenShowByResourceIdAsync(i.RoleViewSpineItem, this.GetItem(1))
+            .then(() => {
+                n.SetAnimation(0, "idle", !0)
+            }), this.$hu.set(e, n));
+        var r, o, i = 0 !== t.ChoseRoleId ? ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(
+                ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t.ChoseRoleId)
+                .Name) : "",
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "BeginnerCarnivalGetRoleDes", i), t
+                .GetTaskDataById(t.GetRoleTaskId));
+        e && (i = e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken, r = e.H6n === Protocol_1.Aki
+            .Protocol.I$s.Proto_ActivityTaskFinish, o = e.H6n === Protocol_1.Aki.Protocol.I$s
+            .Proto_ActivityTaskRunning, this.GetItem(10)
+            .SetUIActive(i), this.GetItem(11)
+            .SetUIActive(o), this.GetButton(5)
+            .RootUIComp.SetUIActive(r), this.GetItem(13)
+            .SetUIActive(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9),
+                "BeginnerCarnivalCurrentProgress", e.lMs, e.j6n), this.GetSprite(4)
+            .SetFillAmount(e.lMs / e.j6n), this.GetButton(2)
+            .RootUIComp.SetUIActive(!i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12),
+                "BeginnerCarnivalAllCount", t.GetCurrentItemCount()))
     }
 }
 exports.BeginnerCarnivalRoleTaskView = BeginnerCarnivalRoleTaskView;
@@ -119,7 +158,8 @@ class BeginnerCarnivalSpineItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetAnimation(e, i, n) {
-        this.GetSpine(0).SetAnimation(e, i, n)
+        this.GetSpine(0)
+            .SetAnimation(e, i, n)
     }
 }
 exports.BeginnerCarnivalSpineItem = BeginnerCarnivalSpineItem;

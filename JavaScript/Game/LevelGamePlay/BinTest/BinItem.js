@@ -12,18 +12,22 @@ const UE = require("ue"),
     TEST_AREA_COUNT = 30;
 class BinItem {
     constructor() {
-        this.MapId = -1, this.DungeonId = -1, this.BinSet = new BinSet, this.TestPoints = new Array, this.InitCallback = void 0
+        this.MapId = -1, this.DungeonId = -1, this.BinSet = new BinSet, this.TestPoints = new Array, this
+            .InitCallback = void 0
     }
     Init(e) {
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Class, t => {
-            this.zwe(t) ? (this.Zwe(this.TestPoints, TEST_AREA_COUNT, this.BinSet), this.InitCallback && this.InitCallback()) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 42, "样条Asset资源加载错误，或选中的目标样条非BP_BasePathLine_Edgewall类", ["Path", e])
+            this.zwe(t) ? (this.Zwe(this.TestPoints, TEST_AREA_COUNT, this.BinSet), this.InitCallback &&
+                this.InitCallback()) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 42,
+                "样条Asset资源加载错误，或选中的目标样条非BP_BasePathLine_Edgewall类", ["Path", e])
         })
     }
     zwe(t) {
         t = ActorSystem_1.ActorSystem.Get(t, MathUtils_1.MathUtils.DefaultTransformDouble);
         let e = void 0;
         if (!t.IsA(UE.BP_BasePathLine_Edgewall_C.StaticClass())) return !1;
-        var r = (e = t).OriginalLocation,
+        var r = (e = t)
+            .OriginalLocation,
             r = UE.KismetMathLibrary.Conv_VectorToVectorDouble(r),
             i = (t.D_K2_SetActorLocationAndRotation(r, Rotator_1.Rotator.ZeroRotator, !1, void 0, !1), e.Spline),
             r = i.GetNumberOfSplinePoints();
@@ -37,7 +41,8 @@ class BinItem {
     eBe(t, e, r, i, s) {
         let o = r,
             h = i;
-        i < r && (o = i, h = r), s.Bins[t].MinX > o && (s.Bins[t].MinX = o), s.Bins[t].MaxX < h && (s.Bins[t].MaxX = h), s.Bins[t].EdgeSet[e].MinX = o, s.Bins[t].EdgeSet[e].MaxX = h
+        i < r && (o = i, h = r), s.Bins[t].MinX > o && (s.Bins[t].MinX = o), s.Bins[t].MaxX < h && (s.Bins[t].MaxX =
+            h), s.Bins[t].EdgeSet[e].MinX = o, s.Bins[t].EdgeSet[e].MaxX = h
     }
     BinTest(t) {
         var e = new Vector2D_1.Vector2D(t.X, t.Y),
@@ -54,11 +59,13 @@ class BinItem {
         for (let t = 0; t < l; t++, n++) {
             if (e.X < a[n].MinX) {
                 do {
-                    !a[n].FullCross && (s = a[n].Id, e.Y <= r[s].Y == e.Y <= r[(s + 1) % r.length].Y) || (_ = !_), n += 1
+                    !a[n].FullCross && (s = a[n].Id, e.Y <= r[s].Y == e.Y <= r[(s + 1) % r.length].Y) || (_ = !_),
+                        n += 1
                 } while (++t < l);
                 return _
             }
-            e.X < a[n].MaxX && (o = r[h = a[n].Id], h = r[(h + 1) % r.length], a[n].FullCross || e.Y <= o.Y != e.Y <= h.Y) && o.X - (o.Y - e.Y) * (h.X - o.X) / (h.Y - o.Y) >= e.X && (_ = !_)
+            e.X < a[n].MaxX && (o = r[h = a[n].Id], h = r[(h + 1) % r.length], a[n].FullCross || e.Y <= o.Y != e
+                .Y <= h.Y) && o.X - (o.Y - e.Y) * (h.X - o.X) / (h.Y - o.Y) >= e.X && (_ = !_)
         }
         return _
     }
@@ -67,9 +74,11 @@ class BinItem {
         o.BinNum = t, o.Bins = new Array(t), o.MinX = o.MaxX = e[0].X, o.MinY = o.MaxY = e[0].Y;
         for (let t = 1; t < e.length; t++) {
             var i = e[t];
-            o.MinX > i.X ? o.MinX = i.X : o.MaxX < i.X && (o.MaxX = i.X), o.MinY > i.Y ? o.MinY = i.Y : o.MaxY < i.Y && (o.MaxY = i.Y)
+            o.MinX > i.X ? o.MinX = i.X : o.MaxX < i.X && (o.MaxX = i.X), o.MinY > i.Y ? o.MinY = i.Y : o.MaxY < i
+                .Y && (o.MaxY = i.Y)
         }
-        o.MinY -= MathUtils_1.MathUtils.SmallNumber * (o.MaxY - o.MinY), o.MaxY += MathUtils_1.MathUtils.SmallNumber * (o.MaxY - o.MinY), o.DeltaY = (o.MaxY - o.MinY) / t, o.ReciprocalDeltaY = 1 / o.DeltaY;
+        o.MinY -= MathUtils_1.MathUtils.SmallNumber * (o.MaxY - o.MinY), o.MaxY += MathUtils_1.MathUtils
+            .SmallNumber * (o.MaxY - o.MinY), o.DeltaY = (o.MaxY - o.MinY) / t, o.ReciprocalDeltaY = 1 / o.DeltaY;
         let h = e[e.length - 1],
             a = void 0,
             l = void 0,
@@ -95,7 +104,8 @@ class BinItem {
         let u = e.length - 1;
         for (let t = 0; t < e.length; t++) {
             if (a = e[t], h.Y !== a.Y) {
-                var v = ((n = h.Y < a.Y ? (l = a, h) : (l = h, a)).Y - o.MinY) * o.ReciprocalDeltaY,
+                var v = ((n = h.Y < a.Y ? (l = a, h) : (l = h, a))
+                        .Y - o.MinY) * o.ReciprocalDeltaY,
                     f = Math.floor(v),
                     d = (l.Y - o.MinY) * o.ReciprocalDeltaY;
                 let e = Math.floor(d),
@@ -106,7 +116,8 @@ class BinItem {
                 for (let t = f; t < e; t++, r = i) {
                     i = n.X + (t + 1 - v) * A;
                     var M = o.Bins[t].Count;
-                    o.Bins[t].Count++, o.Bins[t].EdgeSet[M].Id = u, o.Bins[t].EdgeSet[M].FullCross = s, this.eBe(t, M, r, i, o), s = !0
+                    o.Bins[t].Count++, o.Bins[t].EdgeSet[M].Id = u, o.Bins[t].EdgeSet[M].FullCross = s, this.eBe(t,
+                        M, r, i, o), s = !0
                 }
                 r = i, i = l.X;
                 d = o.Bins[e].Count++;
@@ -114,7 +125,8 @@ class BinItem {
             }
             h = a, u = t
         }
-        for (let t = 0; t < o.BinNum; t++) o.Bins[t].EdgeSet.sort((t, e) => t.MinX === e.MinX ? 0 : t.MinX < e.MinX ? -1 : 1)
+        for (let t = 0; t < o.BinNum; t++) o.Bins[t].EdgeSet.sort((t, e) => t.MinX === e.MinX ? 0 : t.MinX < e
+            .MinX ? -1 : 1)
     }
 }
 exports.BinItem = BinItem;
@@ -130,7 +142,8 @@ class Bin {
 }
 class BinSet {
     constructor() {
-        this.BinNum = 0, this.MinX = 0, this.MaxX = 0, this.MaxY = 0, this.DeltaY = 0, this.ReciprocalDeltaY = 0, this.Bins = void 0, this.MinY = 0
+        this.BinNum = 0, this.MinX = 0, this.MaxX = 0, this.MaxY = 0, this.DeltaY = 0, this.ReciprocalDeltaY = 0,
+            this.Bins = void 0, this.MinY = 0
     }
 }
 //# sourceMappingURL=BinItem.js.map

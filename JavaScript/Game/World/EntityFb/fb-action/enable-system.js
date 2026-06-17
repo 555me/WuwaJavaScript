@@ -11,10 +11,12 @@ class EnableSystem {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEnableSystem(t, e) {
-        return (e || new EnableSystem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EnableSystem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnableSystem(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EnableSystem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EnableSystem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     systemType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EnableSystem {
         return t.endObject()
     }
     static createEnableSystem(t, e, s) {
-        return EnableSystem.startEnableSystem(t), EnableSystem.addSystemType(t, e), EnableSystem.addIsEnable(t, s), EnableSystem.endEnableSystem(t)
+        return EnableSystem.startEnableSystem(t), EnableSystem.addSystemType(t, e), EnableSystem.addIsEnable(t, s),
+            EnableSystem.endEnableSystem(t)
     }
 }
 exports.EnableSystem = EnableSystem;

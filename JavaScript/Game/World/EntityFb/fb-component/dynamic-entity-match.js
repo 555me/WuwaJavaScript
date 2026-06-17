@@ -13,14 +13,17 @@ class DynamicEntityMatch {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsDynamicEntityMatch(t, i) {
-        return (i || new DynamicEntityMatch).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DynamicEntityMatch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDynamicEntityMatch(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DynamicEntityMatch).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DynamicEntityMatch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     category(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new entity_category_js_1.EntityCategory).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new entity_category_js_1.EntityCategory)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     categoryType(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -36,11 +39,14 @@ class DynamicEntityMatch {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     state(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new entity_state_js_1.EntityState).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new entity_state_js_1.EntityState)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     hasProperty(t, i) {
         var s = this.bb.__offset(this.bb_pos, 12);

@@ -14,7 +14,8 @@ const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTex
     ActivityNewPlayerSupportTaskData_1 = require("./ActivityNewPlayerSupportTaskData");
 class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.qkt = [], this.UOt = !1, this.zig = !1, this.HaveFinishCarnivalRole = 0, this.lVl = (e, t) => e.Id - t.Id
+        super(...arguments), this.qkt = [], this.UOt = !1, this.zig = !1, this.HaveFinishCarnivalRole = 0, this
+            .lVl = (e, t) => e.Id - t.Id
     }
     get AlreadyStartView() {
         return this.zig
@@ -26,20 +27,25 @@ class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
         return this.UOt
     }
     get CurUseTrialRoleId() {
-        return ModelManager_1.ModelManager.TrialRoleModel.GetCurUseTrialRole(2)?.TrialRoleId
+        return ModelManager_1.ModelManager.TrialRoleModel.GetCurUseTrialRole(2)
+            ?.TrialRoleId
     }
     get CurUseTrialRoleData() {
         return ModelManager_1.ModelManager.TrialRoleModel.GetCurUseTrialRole(2)
     }
     OnInit(e) {
-        this.UOt = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityNewPlayerSupportFirstShow) ?? !1
+        this.UOt = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .ActivityNewPlayerSupportFirstShow) ?? !1
     }
     PhraseEx(e) {
         e = e.hpf;
-        e && (this.jqf(e.zLf), this.$qf(e.nAu), this.Wqf(e.sRf, e.l_g), this.HaveFinishCarnivalRole = e.G8g, this.tJf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportInfoUpdate))
+        e && (this.jqf(e.zLf), this.$qf(e.nAu), this.Wqf(e.sRf, e.l_g), this.HaveFinishCarnivalRole = e.G8g,
+            this.tJf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnActivityNewPlayerSupportInfoUpdate))
     }
     Wqf(e, t) {
-        RoleUtils_1.RoleUtils.IsTrialRole(e) && ModelManager_1.ModelManager.TrialRoleModel.SetCurUseTrialRole(e, t)
+        RoleUtils_1.RoleUtils.IsTrialRole(e) && ModelManager_1.ModelManager.TrialRoleModel.SetCurUseTrialRole(e,
+            t)
     }
     jqf(e) {
         var t, r, a = [],
@@ -52,10 +58,11 @@ class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
             var o = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleGroupId(n._pf);
             i.add(o)
         }
-        for ([t, r] of ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleAllConfigByType(2)) i.has(t) || a.push({
-            TrialRoleId: r[0].Id,
-            IsUnlocked: !1
-        });
+        for ([t, r] of ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleAllConfigByType(2)) i.has(
+            t) || a.push({
+                TrialRoleId: r[0].Id,
+                IsUnlocked: !1
+            });
         ModelManager_1.ModelManager.TrialRoleModel.AddTrialRoles(a)
     }
     $qf(e) {
@@ -63,7 +70,8 @@ class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
     }
     Qqf(e) {
         let t = this.GetTaskData(e);
-        return t || (t = new ActivityNewPlayerSupportTaskData_1.ActivityNewPlayerSupportTaskData(e), this.qkt.push(t)), t
+        return t || (t = new ActivityNewPlayerSupportTaskData_1.ActivityNewPlayerSupportTaskData(e), this.qkt
+            .push(t)), t
     }
     GetTaskDataList() {
         return this.qkt.sort(this.lVl), this.qkt
@@ -104,10 +112,12 @@ class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     GetFirstUnFinishMainQuestId() {
-        return ModelManager_1.ModelManager.QuestNewModel.GetFirstShowQuestByType(1)?.Id
+        return ModelManager_1.ModelManager.QuestNewModel.GetFirstShowQuestByType(1)
+            ?.Id
     }
     GetExDataRedPointShowState() {
-        return this.IsHasRewardRedPoint() || this.IsTrialRoleUpgradeRedPoint() || this.IsTrialRoleEntranceRedDot() || this.IsAdventureEntranceRedDot()
+        return this.IsHasRewardRedPoint() || this.IsTrialRoleUpgradeRedPoint() || this
+            .IsTrialRoleEntranceRedDot() || this.IsAdventureEntranceRedDot()
     }
     IsHasRewardRedPoint() {
         for (const e of this.qkt)
@@ -120,19 +130,27 @@ class ActivityNewPlayerSupportData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     IsTrialRoleEntranceRedDot() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.NewPlayerSupportTrialRoleEntranceRedDot) ?? !1
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .NewPlayerSupportTrialRoleEntranceRedDot) ?? !1
     }
     IsAdventureEntranceRedDot() {
-        return !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityRegressAdventureRedDotCheckedInPeriod, !1)
+        return !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .ActivityRegressAdventureRedDotCheckedInPeriod, !1)
     }
     SaveTrailRoleEntranceRedDot(e) {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.NewPlayerSupportTrialRoleEntranceRedDot, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportEntranceRedDotUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .NewPlayerSupportTrialRoleEntranceRedDot, e), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.OnActivityNewPlayerSupportEntranceRedDotUpdate), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     tJf() {
-        void 0 === LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityNewPlayerSupportFirstShow) && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityNewPlayerSupportFirstShow, !0)
+        void 0 === LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .ActivityNewPlayerSupportFirstShow) && LocalStorage_1.LocalStorage.SetPlayer(
+            LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityNewPlayerSupportFirstShow, !0)
     }
     RecordActivityFirstShow() {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ActivityNewPlayerSupportFirstShow, !1)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .ActivityNewPlayerSupportFirstShow, !1)
     }
 }
 exports.ActivityNewPlayerSupportData = ActivityNewPlayerSupportData;

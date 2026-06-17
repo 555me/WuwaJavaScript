@@ -11,10 +11,12 @@ class AdsorbAddBuff {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsAdsorbAddBuff(t, s) {
-        return (s || new AdsorbAddBuff).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AdsorbAddBuff)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAdsorbAddBuff(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AdsorbAddBuff).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AdsorbAddBuff)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class AdsorbAddBuff {
         return t.endObject()
     }
     static createAdsorbAddBuff(t, s, d) {
-        return AdsorbAddBuff.startAdsorbAddBuff(t), AdsorbAddBuff.addType(t, s), AdsorbAddBuff.addSpeed(t, d), AdsorbAddBuff.endAdsorbAddBuff(t)
+        return AdsorbAddBuff.startAdsorbAddBuff(t), AdsorbAddBuff.addType(t, s), AdsorbAddBuff.addSpeed(t, d),
+            AdsorbAddBuff.endAdsorbAddBuff(t)
     }
 }
 exports.AdsorbAddBuff = AdsorbAddBuff;

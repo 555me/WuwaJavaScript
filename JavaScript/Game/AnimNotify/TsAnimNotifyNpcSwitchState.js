@@ -13,11 +13,13 @@ class TsAnimNotifyNpcSwitchState extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(t, e) {
         t = t.GetOwner();
-        return t?.IsA(UE.TsBaseCharacter_C.StaticClass()) && "" !== this.StateName && "None" !== this.StateName && (t.CharacterActorComponent?.Entity.GetComponent(202))?.SwitchAnimState({
-            TargetStateName: this.StateName,
-            Context: e.GetName() + ": AN",
-            IsNoTransition: !this.NeedTransition
-        }), !0
+        return t?.IsA(UE.TsBaseCharacter_C.StaticClass()) && "" !== this.StateName && "None" !== this
+            .StateName && (t.CharacterActorComponent?.Entity.GetComponent(202))
+            ?.SwitchAnimState({
+                TargetStateName: this.StateName,
+                Context: e.GetName() + ": AN",
+                IsNoTransition: !this.NeedTransition
+            }), !0
     }
     GetNotifyName() {
         return "NPC切换ABP状态"

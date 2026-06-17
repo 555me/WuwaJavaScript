@@ -26,10 +26,12 @@ class ActivityBlackCoastController extends ActivityControllerBase_1.ActivityCont
         Net_1.Net.UnRegister(18477)
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, ActivityBlackCoastController.qdi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange,
+            ActivityBlackCoastController.qdi)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, ActivityBlackCoastController.qdi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange,
+            ActivityBlackCoastController.qdi)
     }
     OnGetIsOpeningActivityRelativeView() {
         for (const t of ["BlackCoastActivityMainView", "BlackCoastActivityTaskView"])
@@ -50,13 +52,15 @@ class ActivityBlackCoastController extends ActivityControllerBase_1.ActivityCont
         UiManager_1.UiManager.OpenView("ActivityUnlockTipBlackCoastView")
     }
     static wja() {
-        return ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_BlackCoastTheme)
+        return ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks
+            .Proto_BlackCoastTheme)
     }
     static RequestDataProgressReward(t, e) {
         var o = new Protocol_1.Aki.Protocol.hf_;
         o.w6n = t, o.Bja = e, Net_1.Net.Call(27320, o, t => {
             if (t)
-                if (t.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.fMs, 28726);
+                if (t.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder
+                    .ErrorCodeController.OpenErrorCodeTipView(t.fMs, 28726);
                 else
                     for (const e of this.wja()) e.SetProgressRewardDataGot(t.rM_)
         })
@@ -65,15 +69,18 @@ class ActivityBlackCoastController extends ActivityControllerBase_1.ActivityCont
         var t = new Protocol_1.Aki.Protocol.sf_;
         t.gps = r, Net_1.Net.Call(22209, t, t => {
             if (t)
-                if (t.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.fMs, 20255);
+                if (t.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder
+                    .ErrorCodeController.OpenErrorCodeTipView(t.fMs, 20255);
                 else
                     for (const e of this.wja()) e.SetTaskRewardGot(o, r)
         })
     }
 }
-exports.ActivityBlackCoastController = ActivityBlackCoastController, (_a = ActivityBlackCoastController).qdi = (t, e) => {
-    var o = _a.wja();
-    if (0 !== o.length)
-        for (const r of o) r.GetProgressItemId === t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r.Id)
-};
+exports.ActivityBlackCoastController = ActivityBlackCoastController, (_a = ActivityBlackCoastController)
+    .qdi = (t, e) => {
+        var o = _a.wja();
+        if (0 !== o.length)
+            for (const r of o) r.GetProgressItemId === t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RefreshCommonActivityRedDot, r.Id)
+    };
 //# sourceMappingURL=ActivityBlackCoastController.js.map

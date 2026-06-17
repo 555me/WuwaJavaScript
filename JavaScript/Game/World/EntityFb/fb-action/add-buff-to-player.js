@@ -11,10 +11,12 @@ class AddBuffToPlayer {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsAddBuffToPlayer(t, s) {
-        return (s || new AddBuffToPlayer).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AddBuffToPlayer)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAddBuffToPlayer(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AddBuffToPlayer).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AddBuffToPlayer)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     buffIds(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -61,7 +63,8 @@ class AddBuffToPlayer {
         return t.endObject()
     }
     static createAddBuffToPlayer(t, s, r) {
-        return AddBuffToPlayer.startAddBuffToPlayer(t), AddBuffToPlayer.addBuffIds(t, s), AddBuffToPlayer.addPersistOnDestroyBuffIds(t, r), AddBuffToPlayer.endAddBuffToPlayer(t)
+        return AddBuffToPlayer.startAddBuffToPlayer(t), AddBuffToPlayer.addBuffIds(t, s), AddBuffToPlayer
+            .addPersistOnDestroyBuffIds(t, r), AddBuffToPlayer.endAddBuffToPlayer(t)
     }
 }
 exports.AddBuffToPlayer = AddBuffToPlayer;

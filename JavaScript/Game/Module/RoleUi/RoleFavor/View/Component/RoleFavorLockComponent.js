@@ -13,7 +13,8 @@ const UE = require("ue"),
     RoleFavorViewComponentBase_1 = require("./RoleFavorViewComponentBase");
 class RoleFavorLockComponent extends RoleFavorViewComponentBase_1.RoleFavorViewComponentBase {
     constructor() {
-        super(...arguments), this.Sui = void 0, this.huo = [], this.x0d = () => new RoleFavorLockItem_1.RoleFavorLockItem
+        super(...arguments), this.Sui = void 0, this.huo = [], this.x0d = () => new RoleFavorLockItem_1
+            .RoleFavorLockItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,7 +27,8 @@ class RoleFavorLockComponent extends RoleFavorViewComponentBase_1.RoleFavorViewC
         ]
     }
     OnStart() {
-        this.Sui = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.x0d, this.GetItem(5).GetOwner())
+        this.Sui = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.x0d, this.GetItem(5)
+            .GetOwner())
     }
     OnBeforeDestroy() {
         this._uo(), this.huo = []
@@ -50,7 +52,9 @@ class RoleFavorLockComponent extends RoleFavorViewComponentBase_1.RoleFavorViewC
     uuo() {
         var e = this.GetItem(4),
             t = this.GetItem(3);
-        3 === this.ContentData.FavorContentType && 1 === this.ContentData.FavorActionParamType ? (e.SetUIActive(!0), t.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "FavorUnlockNewIdleAction")) : (e.SetUIActive(!1), t.SetUIActive(!1))
+        3 === this.ContentData.FavorContentType && 1 === this.ContentData.FavorActionParamType ? (e.SetUIActive(
+            !0), t.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1),
+            "FavorUnlockNewIdleAction")) : (e.SetUIActive(!1), t.SetUIActive(!1))
     }
     duo() {
         let e = "";
@@ -87,7 +91,8 @@ class RoleFavorLockComponent extends RoleFavorViewComponentBase_1.RoleFavorViewC
                 var l = n[t],
                     h = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(l);
                 let e = !1;
-                e = 3 === a ? ModelManager_1.ModelManager.MotionModel.IsCondtionFinish(r, i, l) : ModelManager_1.ModelManager.RoleFavorConditionModel.IsConditionFinish(r, a, i, l);
+                e = 3 === a ? ModelManager_1.ModelManager.MotionModel.IsCondtionFinish(r, i, l) : ModelManager_1
+                    .ModelManager.RoleFavorConditionModel.IsConditionFinish(r, a, i, l);
                 l = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(h.Description);
                 o.push(new RoleFavorDefine_1.RoleFavorLockItemData(!e, l ?? ""))
             }

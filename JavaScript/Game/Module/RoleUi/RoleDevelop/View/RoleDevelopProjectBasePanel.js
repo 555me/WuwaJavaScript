@@ -9,7 +9,8 @@ class RoleDevelopProjectBasePanel extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.Data = void 0, this.UiViewSequence = void 0
     }
     OnBeforeCreateImplement() {
-        this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiViewSequence)
+        this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this
+            .UiViewSequence)
     }
     RefreshView(e, s = !1) {
         this.Data = e, this.OnRefreshView(s)

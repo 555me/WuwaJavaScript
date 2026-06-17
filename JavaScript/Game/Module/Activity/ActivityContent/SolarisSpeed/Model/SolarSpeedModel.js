@@ -22,7 +22,9 @@ class SolarSpeedModel extends ModelBase_1.ModelBase {
         super(...arguments), this.UVa = void 0, this.xVa = void 0, this.PVa = void 0
     }
     OnInit() {
-        return this.UVa = new SolarSpeedConfigContext_1.SolarSpeedConfigContext(this), this.xVa = new SolarSpeedProtocolContext_1.SolarSpeedProtocolContext(this), this.PVa = new SolarSpeedUiContext_1.SolarSpeedUiContext, !0
+        return this.UVa = new SolarSpeedConfigContext_1.SolarSpeedConfigContext(this), this.xVa =
+            new SolarSpeedProtocolContext_1.SolarSpeedProtocolContext(this), this.PVa =
+            new SolarSpeedUiContext_1.SolarSpeedUiContext, !0
     }
     OnClear() {
         return this.UVa.Dispose(), this.xVa.Dispose(), this.PVa.Dispose(), !0
@@ -40,7 +42,9 @@ class SolarSpeedModel extends ModelBase_1.ModelBase {
         return this.xVa.LocalConfig?.TabResource ?? ""
     }
     get InstanceEntranceIconPath() {
-        return ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(SolarSpeedDefine_1.SOLAR_SPEED_INSTANCE_ENTRANCE_ID)?.TitleSprite ?? ""
+        return ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(SolarSpeedDefine_1
+                .SOLAR_SPEED_INSTANCE_ENTRANCE_ID)
+            ?.TitleSprite ?? ""
     }
     get CurrentChosenTabInRewardView() {
         return this.PVa.CurrentChosenTabInRewardView
@@ -83,44 +87,62 @@ class SolarSpeedModel extends ModelBase_1.ModelBase {
     GetHistoryRankByInstanceId(e) {
         var t = this.UVa.GetLevelIdByInstanceId(e);
         if (void 0 !== t) return this.xVa.GetRankingById(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 64, "不能通过instanceId找到levelId，策划检查配置", ["instanceId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 64, "不能通过instanceId找到levelId，策划检查配置", [
+            "instanceId", e
+        ])
     }
     GetHistoryHighScoreByInstanceId(e) {
         var t = this.UVa.GetLevelIdByInstanceId(e);
         if (void 0 !== t) return this.xVa.GetScoreById(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 64, "不能通过instanceId找到levelId，策划检查配置", ["instanceId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 64, "不能通过instanceId找到levelId，策划检查配置", [
+            "instanceId", e
+        ])
     }
     GetHistoryLapRecordByInstanceId(e) {
         var t = this.UVa.GetLevelIdByInstanceId(e);
         if (void 0 !== t) return this.xVa.GetLapRecord(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 64, "不能通过instanceId找到levelId，策划检查配置", ["instanceId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 64, "不能通过instanceId找到levelId，策划检查配置", [
+            "instanceId", e
+        ])
     }
     GetMedalPathByRank(e) {
-        if (!(e < 1 || e > SolarSpeedDefine_1.medalTexPathMap.length)) return SolarSpeedDefine_1.medalTexPathMap[e - 1];
+        if (!(e < 1 || e > SolarSpeedDefine_1.medalTexPathMap.length)) return SolarSpeedDefine_1
+            .medalTexPathMap[e - 1];
         Log_1.Log.CheckWarn() && Log_1.Log.Warn("SolarSpeed", 64, "rank值超出奖牌资源索引范围", ["rank", e])
     }
     GetInstanceSubtitleTextIdByInstanceId(e) {
         e = this.UVa.GetLevelIdByInstanceId(e);
-        if (void 0 !== e) return this.IsUnlockById(e) ? 0 === this.xVa.GetRankingById(e) ? SolarSpeedDefine_1.SOLAR_SPEED_NO_RECORD_TEXT_ID : SolarSpeedDefine_1.SOLAR_SPEED_MOST_RECORD_TEXT_ID : SolarSpeedDefine_1.SOLAR_SPEED_UNLOCK_AFTER_DAYS
+        if (void 0 !== e) return this.IsUnlockById(e) ? 0 === this.xVa.GetRankingById(e) ? SolarSpeedDefine_1
+            .SOLAR_SPEED_NO_RECORD_TEXT_ID : SolarSpeedDefine_1.SOLAR_SPEED_MOST_RECORD_TEXT_ID :
+            SolarSpeedDefine_1.SOLAR_SPEED_UNLOCK_AFTER_DAYS
     }
     GetInstanceSubtitleArgsByInstanceId(e) {
         var e = this.UVa.GetLevelIdByInstanceId(e);
-        if (void 0 !== e) return this.IsUnlockById(e) ? 0 === this.xVa.GetRankingById(e) ? void 0 : [this.xVa.GetScoreById(e).toString()] : void 0 === (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.xVa.GetStartTime(e) - TimeUtil_1.TimeUtil.GetServerTime()).CountDownText) ? void 0 : [e]
+        if (void 0 !== e) return this.IsUnlockById(e) ? 0 === this.xVa.GetRankingById(e) ? void 0 : [this.xVa
+            .GetScoreById(e)
+            .toString()
+        ] : void 0 === (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.xVa.GetStartTime(e) -
+                TimeUtil_1.TimeUtil.GetServerTime())
+            .CountDownText) ? void 0 : [e]
     }
     GetInstanceUnlockTextIdByInstanceId(e) {
         var t = this.UVa.GetLevelIdByInstanceId(e);
-        if (void 0 !== t) return this.IsUnlockById(t) ? ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetUnlockConditionGroupHintText(e) : SolarSpeedDefine_1.SOLAR_SPEED_UNLOCK_AFTER_DAYS
+        if (void 0 !== t) return this.IsUnlockById(t) ? ConfigManager_1.ConfigManager.InstanceDungeonConfig
+            .GetUnlockConditionGroupHintText(e) : SolarSpeedDefine_1.SOLAR_SPEED_UNLOCK_AFTER_DAYS
     }
     GetInstanceUnlockArgsByInstanceId(e) {
         var e = this.UVa.GetLevelIdByInstanceId(e);
-        return void 0 === e || this.IsUnlockById(e) || void 0 === (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.xVa.GetStartTime(e) - TimeUtil_1.TimeUtil.GetServerTime()).CountDownText) ? void 0 : [e]
+        return void 0 === e || this.IsUnlockById(e) || void 0 === (e = TimeUtil_1.TimeUtil
+            .GetRemainTimeDataFormat3(this.xVa.GetStartTime(e) - TimeUtil_1.TimeUtil.GetServerTime())
+            .CountDownText) ? void 0 : [e]
     }
     IsUnlockByInstanceId(e) {
         e = this.UVa.GetLevelIdByInstanceId(e);
         return void 0 !== e && this.IsUnlockById(e)
     }
     IsClickedById(e) {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SolarSpeedInstanceClicked);
+        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .SolarSpeedInstanceClicked);
         return void 0 !== t && (t.get(e) ?? !1)
     }
     IsUnlockById(e) {
@@ -145,8 +167,11 @@ class SolarSpeedModel extends ModelBase_1.ModelBase {
     SyncInstanceClicked(t) {
         t = this.UVa.GetLevelIdByInstanceId(t);
         if (void 0 !== t && this.IsUnlockById(t)) {
-            let e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SolarSpeedInstanceClicked);
-            (e = void 0 === e ? new Map : e).has(t) || (e.set(t, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SolarSpeedInstanceClicked, e))
+            let e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .SolarSpeedInstanceClicked);
+            (e = void 0 === e ? new Map : e)
+            .has(t) || (e.set(t, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.SolarSpeedInstanceClicked, e))
         }
     }
     SyncAfterRewardedById(e) {
@@ -156,7 +181,8 @@ class SolarSpeedModel extends ModelBase_1.ModelBase {
         return {
             TitleTextId: this.ActivityTitleTextId,
             TitleIconPath: this.InstanceEntranceIconPath,
-            Score: this.xVa.GetScoreById(e).toString(),
+            Score: this.xVa.GetScoreById(e)
+                .toString(),
             RewardPanelData: {
                 TabDataList: this.T3_(e),
                 RewardDataList: this.b3_(e)
@@ -182,10 +208,12 @@ class SolarSpeedModel extends ModelBase_1.ModelBase {
         }
     }
     D6_(e) {
-        e = this.UVa.CurrentCfgCache.get(e)?.TaskList;
+        e = this.UVa.CurrentCfgCache.get(e)
+            ?.TaskList;
         if (void 0 !== e)
             for (const t of e)
-                if (this.xVa.GetTaskStateById(t) === Proto_ActivityTaskState.Proto_ActivityTaskFinish) return !0;
+                if (this.xVa.GetTaskStateById(t) === Proto_ActivityTaskState.Proto_ActivityTaskFinish) return !
+                0;
         return !1
     }
     B6_() {
@@ -212,12 +240,15 @@ class SolarSpeedModel extends ModelBase_1.ModelBase {
                     MedalTexturePath: SolarSpeedDefine_1.medalTexPathMap[a],
                     MedalColorHex: SolarSpeedDefine_1.medalColorHex[a],
                     FxColorHex: SolarSpeedDefine_1.fxColorHex[a],
-                    PlayerIndexIconPath: (s ? SolarSpeedDefine_1.playerIndexSelfIconMap : SolarSpeedDefine_1.playerIndexIconMap)[d],
+                    PlayerIndexIconPath: (s ? SolarSpeedDefine_1.playerIndexSelfIconMap : SolarSpeedDefine_1
+                        .playerIndexIconMap)[d],
                     NameText: n?.PlayerName ?? "",
                     DescTextId: l?.Content ?? "",
                     TitleTextId: l?.Title ?? "",
                     IconData: {
-                        IconPath: void 0 === n ? "" : ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(n.HeadId, !1).GetRoleHeadIconCircle()
+                        IconPath: void 0 === n ? "" : ModelManager_1.ModelManager.PersonalModel
+                            .GetPlayerHeadData(n.HeadId, !1)
+                            .GetRoleHeadIconCircle()
                     }
                 };
             r.push(o)
@@ -226,7 +257,8 @@ class SolarSpeedModel extends ModelBase_1.ModelBase {
             RoleDataList: r,
             PanelType: SolarSpeedRolePanel_1.SolarSpeedRolePanel,
             ConfirmClick: () => {
-                ActivityControllerHolder_1.ActivityControllerHolder.ActivitySolarSpeedController.HandleClickNextInResultView()
+                ActivityControllerHolder_1.ActivityControllerHolder.ActivitySolarSpeedController
+                    .HandleClickNextInResultView()
             }
         }
     }
@@ -260,12 +292,18 @@ class SolarSpeedModel extends ModelBase_1.ModelBase {
                 RewardId: o,
                 TitleTextId: r.GetRewardTitleTextId(o) ?? "",
                 ProgressTextId: SolarSpeedDefine_1.SOLAR_SPEED_REWARD_PROGRESS_TEXT_ID,
-                ProgressTextArgs: [this.xVa.GetCurrentProgressById(o).toString(), this.xVa.GetCurrentProgressTargetById(o).toString()],
+                ProgressTextArgs: [this.xVa.GetCurrentProgressById(o)
+                    .toString(), this.xVa.GetCurrentProgressTargetById(o)
+                    .toString()
+                ],
                 ItemsData: r.GetRewardItemDataListById(o),
                 ButtonTextId: SolarSpeedDefine_1.SOLAR_SPEED_REWARD_BUTTON_TEXT_ID,
-                ButtonActive: this.xVa.GetTaskStateById(o) === Proto_ActivityTaskState.Proto_ActivityTaskFinish,
-                RightActive: this.xVa.GetTaskStateById(o) === Proto_ActivityTaskState.Proto_ActivityTaskRunning,
-                DoneSpriteActive: this.xVa.GetTaskStateById(o) === Proto_ActivityTaskState.Proto_ActivityTaskTaken
+                ButtonActive: this.xVa.GetTaskStateById(o) === Proto_ActivityTaskState
+                    .Proto_ActivityTaskFinish,
+                RightActive: this.xVa.GetTaskStateById(o) === Proto_ActivityTaskState
+                    .Proto_ActivityTaskRunning,
+                DoneSpriteActive: this.xVa.GetTaskStateById(o) === Proto_ActivityTaskState
+                    .Proto_ActivityTaskTaken
             };
             t.push(i)
         }

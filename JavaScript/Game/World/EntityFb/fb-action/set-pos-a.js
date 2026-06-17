@@ -12,14 +12,17 @@ class SetPosA {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsSetPosA(t, s) {
-        return (s || new SetPosA).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new SetPosA)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetPosA(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new SetPosA).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new SetPosA)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     pos(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
-        return s ? (t || new pos_a_js_1.PosA).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new pos_a_js_1.PosA)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startSetPosA(t) {
         t.startObject(1)

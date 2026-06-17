@@ -19,37 +19,45 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class DrinksShowView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.eGe = void 0, this.TZl = void 0, this.NeedRemove = !0, this.jYe = () => {
-            UiLayer_1.UiLayer.SetShowMaskLayer("DrinksShowView", !0), ControllerHolder_1.ControllerHolder.DrinksController.RequestMixDrinkSettle().then(e => {
-                if (this.NeedRemove = !e, e) {
-                    var i = ModelManager_1.ModelManager.DrinksModel.GetRoleId(),
-                        e = ConfigManager_1.ConfigManager.DrinksConfig.GetAllInvite(),
-                        r = "",
-                        t = ModelManager_1.ModelManager.DrinksModel.GetCurPreferenceLevel();
-                    for (const o of e)
-                        if (o.RoleId === i) {
-                            ModelManager_1.ModelManager.DrinksModel.FlowSpecialRotationByRoleId(i, !1);
-                            var r = o.AfterTalk,
-                                a = o.AfterTalkStateId[t],
-                                n = r.split(",");
-                            ControllerHolder_1.ControllerHolder.FlowController.StartFlow(n[0], Number(n[1]), a), ModelManager_1.ModelManager.DrinksModel.GetSceneController().Destroy();
-                            break
-                        }
-                } else UiLayer_1.UiLayer.SetShowMaskLayer("DrinksShowView", !1)
-            })
-        }, this.djo = () => {
-            if (this.TZl.IsGamePlay) {
-                var e = ModelManager_1.ModelManager.DrinksModel.GetCurPreferenceLevel(),
-                    i = ModelManager_1.ModelManager.DrinksModel.GetRoleId();
+        super(...arguments), this.lqe = void 0, this.eGe = void 0, this.TZl = void 0, this.NeedRemove = !0, this
+            .jYe = () => {
+                UiLayer_1.UiLayer.SetShowMaskLayer("DrinksShowView", !0), ControllerHolder_1.ControllerHolder
+                    .DrinksController.RequestMixDrinkSettle()
+                    .then(e => {
+                        if (this.NeedRemove = !e, e) {
+                            var i = ModelManager_1.ModelManager.DrinksModel.GetRoleId(),
+                                e = ConfigManager_1.ConfigManager.DrinksConfig.GetAllInvite(),
+                                r = "",
+                                t = ModelManager_1.ModelManager.DrinksModel.GetCurPreferenceLevel();
+                            for (const o of e)
+                                if (o.RoleId === i) {
+                                    ModelManager_1.ModelManager.DrinksModel.FlowSpecialRotationByRoleId(i, !
+                                        1);
+                                    var r = o.AfterTalk,
+                                        a = o.AfterTalkStateId[t],
+                                        n = r.split(",");
+                                    ControllerHolder_1.ControllerHolder.FlowController.StartFlow(n[0],
+                                            Number(n[1]), a), ModelManager_1.ModelManager.DrinksModel
+                                        .GetSceneController()
+                                        .Destroy();
+                                    break
+                                }
+                        } else UiLayer_1.UiLayer.SetShowMaskLayer("DrinksShowView", !1)
+                    })
+            }, this.djo = () => {
+                if (this.TZl.IsGamePlay) {
+                    var e = ModelManager_1.ModelManager.DrinksModel.GetCurPreferenceLevel(),
+                        i = ModelManager_1.ModelManager.DrinksModel.GetRoleId();
+                    const r = ModelManager_1.ModelManager.DrinksModel.GetSceneController();
+                    r.UpdateCupMontageLocation(i, e)
+                }
+                EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewChange, this.djo), UiLayer_1
+                    .UiLayer.SetShowMaskLayer("DrinksShowView", !1);
                 const r = ModelManager_1.ModelManager.DrinksModel.GetSceneController();
-                r.UpdateCupMontageLocation(i, e)
+                r.OnEndingPlotBegin(), this.CloseMe()
+            }, this.vXf = () => new DrinksShowTasteItem, this.lyt = () => {
+                this.CloseMe()
             }
-            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewChange, this.djo), UiLayer_1.UiLayer.SetShowMaskLayer("DrinksShowView", !1);
-            const r = ModelManager_1.ModelManager.DrinksModel.GetSceneController();
-            r.OnEndingPlotBegin(), this.CloseMe()
-        }, this.vXf = () => new DrinksShowTasteItem, this.lyt = () => {
-            this.CloseMe()
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -76,7 +84,10 @@ class DrinksShowView extends UiViewBase_1.UiViewBase {
         this.NeedRemove && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewChange, this.djo)
     }
     OnStart() {
-        this.TZl = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(9)), this.lqe.SetCloseBtnActive(!this.TZl.IsGamePlay), this.lqe.SetCloseCallBack(this.lyt), this.GetItem(11)?.SetUIActive(this.TZl.IsGamePlay), this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.vXf), this.Refresh()
+        this.TZl = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(9)), this.lqe
+            .SetCloseBtnActive(!this.TZl.IsGamePlay), this.lqe.SetCloseCallBack(this.lyt), this.GetItem(11)
+            ?.SetUIActive(this.TZl.IsGamePlay), this.eGe = new GenericLayout_1.GenericLayout(this
+                .GetHorizontalLayout(6), this.vXf), this.Refresh()
     }
     OnBeforeShow() {
         UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor()
@@ -87,7 +98,8 @@ class DrinksShowView extends UiViewBase_1.UiViewBase {
         }, 1e3) : UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor()
     }
     OnBeforeDestroy() {
-        this.TZl.IsGamePlay || ModelManager_1.ModelManager.DrinksModel.GetSceneController().ApplyCurrentCupState()
+        this.TZl.IsGamePlay || ModelManager_1.ModelManager.DrinksModel.GetSceneController()
+            .ApplyCurrentCupState()
     }
     PushCameraHandle(e, i, r) {
         UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(e, i, r)
@@ -104,15 +116,24 @@ class DrinksShowView extends UiViewBase_1.UiViewBase {
                 Value: r[e]
             }, t.push(i));
             this.eGe.RefreshByData(t);
-            var [e] = ModelManager_1.ModelManager.DrinksModel.GetRoleState(), a = ModelManager_1.ModelManager.DrinksModel.GetLikenessMax(), a = (this.GetItem(0)?.SetUIActive(a <= e), ModelManager_1.ModelManager.DrinksModel.GetRoleId()), e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a), a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name);
-            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "DRINKS_DrinkStepFirst_ButtonText_04", a), this.GetButton(8)?.RootUIComp.SetUIActive(!0)
+            var [e] = ModelManager_1.ModelManager.DrinksModel.GetRoleState(), a = ModelManager_1.ModelManager
+                .DrinksModel.GetLikenessMax(), a = (this.GetItem(0)
+                    ?.SetUIActive(a <= e), ModelManager_1.ModelManager.DrinksModel.GetRoleId()), e =
+                ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a), a = ConfigManager_1.ConfigManager
+                .RoleConfig.GetRoleName(e.Name);
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "DRINKS_DrinkStepFirst_ButtonText_04", a),
+                this.GetButton(8)
+                ?.RootUIComp.SetUIActive(!0)
         } else {
-            this.GetItem(0)?.SetUIActive(!1), this.GetButton(8)?.RootUIComp.SetUIActive(!1);
+            this.GetItem(0)
+                ?.SetUIActive(!1), this.GetButton(8)
+                ?.RootUIComp.SetUIActive(!1);
             e = ModelManager_1.ModelManager.DrinksModel.GetSceneController();
             e.CacheCurrentCupState(), e.UpdateCupActor(this.TZl.Data, this.TZl.RoleId)
         }
         a = ModelManager_1.ModelManager.DrinksModel.GetMixConfig(this.TZl.Data.DrinkBase);
-        a && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), a.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), a.Desc))
+        a && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), a.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(5), a.Desc))
     }
 }
 exports.DrinksShowView = DrinksShowView;
@@ -125,7 +146,8 @@ class DrinksShowTasteItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, i, r) {
         var t = ConfigManager_1.ConfigManager.DrinksConfig.GetFlavorType(e.Type);
-        this.SetTextureByPath(t.Icon, this.GetTexture(0)), this.GetText(1)?.SetText(String(e.Value))
+        this.SetTextureByPath(t.Icon, this.GetTexture(0)), this.GetText(1)
+            ?.SetText(String(e.Value))
     }
 }
 //# sourceMappingURL=DrinksShowView.js.map

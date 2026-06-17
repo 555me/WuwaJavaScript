@@ -11,10 +11,12 @@ class IgnoreEntityIdsCollision {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsIgnoreEntityIdsCollision(t, i) {
-        return (i || new IgnoreEntityIdsCollision).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new IgnoreEntityIdsCollision)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsIgnoreEntityIdsCollision(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new IgnoreEntityIdsCollision).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new IgnoreEntityIdsCollision)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityIds(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class IgnoreEntityIdsCollision {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startIgnoreEntityIdsCollision(t) {
         t.startObject(1)
@@ -46,7 +50,8 @@ class IgnoreEntityIdsCollision {
         return t.endObject()
     }
     static createIgnoreEntityIdsCollision(t, i) {
-        return IgnoreEntityIdsCollision.startIgnoreEntityIdsCollision(t), IgnoreEntityIdsCollision.addEntityIds(t, i), IgnoreEntityIdsCollision.endIgnoreEntityIdsCollision(t)
+        return IgnoreEntityIdsCollision.startIgnoreEntityIdsCollision(t), IgnoreEntityIdsCollision.addEntityIds(t,
+            i), IgnoreEntityIdsCollision.endIgnoreEntityIdsCollision(t)
     }
 }
 exports.IgnoreEntityIdsCollision = IgnoreEntityIdsCollision;

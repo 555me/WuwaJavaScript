@@ -14,7 +14,8 @@ class FbAddGuestCharacter {
         return this.Pj_ || (this.Pj_ = !0, this.xj_ = this.FbDataInternal.guestCharacterId()), this.xj_
     }
     get ActiveRange() {
-        return this.gEh || (this.gEh = !0, this.fEh = FbActiveRange_1.FbActiveRange.Create(this.FbDataInternal.activeRange())), this.fEh
+        return this.gEh || (this.gEh = !0, this.fEh = FbActiveRange_1.FbActiveRange.Create(this.FbDataInternal
+            .activeRange())), this.fEh
     }
 }
 exports.FbAddGuestCharacter = FbAddGuestCharacter;

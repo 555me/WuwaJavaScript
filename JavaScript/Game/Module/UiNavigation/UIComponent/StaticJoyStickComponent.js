@@ -18,11 +18,14 @@ class StaticJoyStickComponentBase extends HotKeyComponent_1.HotKeyComponent {
         this.SimulationPoint(t, !1, this.Pivot)
     }
     SimulationPoint(t, e, o) {
-        e ? UiNavigationNewController_1.UiNavigationNewController.SimulationPointDown(t.BindButtonTag, t.Id, o) : UiNavigationNewController_1.UiNavigationNewController.SimulationPointUp(t.BindButtonTag, t.Id, o)
+        e ? UiNavigationNewController_1.UiNavigationNewController.SimulationPointDown(t.BindButtonTag, t.Id,
+            o) : UiNavigationNewController_1.UiNavigationNewController.SimulationPointUp(t.BindButtonTag, t.Id,
+                o)
     }
     OnRefreshSelfHotKeyState(t) {
         var e = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(e) || (t = t.GetActiveListenerByTag(e), this.SetVisibleMode(2, t?.IsListenerActive() ?? !1))
+        StringUtils_1.StringUtils.IsEmpty(e) || (t = t.GetActiveListenerByTag(e), this.SetVisibleMode(2, t
+            ?.IsListenerActive() ?? !1))
     }
 }
 class StaticJoyStickLeftComponent extends StaticJoyStickComponentBase {

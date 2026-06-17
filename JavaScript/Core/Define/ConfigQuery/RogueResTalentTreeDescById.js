@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configRogueResTalentTreeDescBy
     CONFIG_STAT_PREFIX = "configRogueResTalentTreeDescById.GetConfig(";
 exports.configRogueResTalentTreeDescById = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (e, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,18 @@ exports.configRogueResTalentTreeDescById = {
             if (o) {
                 var i = KEY_PREFIX + `#${e})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(i);
-                if (g) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if (g) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), g
             }
-            if (t = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, e, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", e])) {
+            if (t = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, e, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", e])) {
                 i = void 0;
                 if ([t, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", e]), t) {
-                    const g = RogueResTalentTreeDesc_1.RogueResTalentTreeDesc.getRootAsRogueResTalentTreeDesc(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
-                    return o && (t = KEY_PREFIX + `#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                    const g = RogueResTalentTreeDesc_1.RogueResTalentTreeDesc.getRootAsRogueResTalentTreeDesc(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+                    return o && (t = KEY_PREFIX + `#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, g)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

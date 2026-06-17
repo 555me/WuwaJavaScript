@@ -15,10 +15,12 @@ class ProgressBarControlComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsProgressBarControlComponent(t, i) {
-        return (i || new ProgressBarControlComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ProgressBarControlComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsProgressBarControlComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ProgressBarControlComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ProgressBarControlComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -34,15 +36,18 @@ class ProgressBarControlComponent {
     }
     attackerHitTimeScaleRatio(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     victimHitTimeScaleRatio(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     aimParts(t, i) {
         var r = this.bb.__offset(this.bb_pos, 14);
-        return r ? (i || new aim_part_js_1.AimPart).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (i || new aim_part_js_1.AimPart)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     aimPartsLength() {
         var t = this.bb.__offset(this.bb_pos, 14);

@@ -26,21 +26,25 @@ class PinballBattleLevelInfoView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.$be = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.vke, this.GetItem(5).GetOwner())
+        this.$be = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.vke, this.GetItem(5)
+            .GetOwner())
     }
     OnBeforeShow() {
         var i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballLevelConfigById(this.OpenParam.LevelId);
-        if (i) switch (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), i.Desc), this.OpenParam.LevelType) {
+        if (i) switch (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), i.Desc), this.OpenParam
+            .LevelType) {
             case 1:
             case 3:
-                this.GetItem(2).SetUIActive(!0);
+                this.GetItem(2)
+                    .SetUIActive(!0);
                 var t = [];
                 for (let e = 0; e < i.StarCond.length; e++) {
                     var s = i.StarCond[e],
                         s = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelTargetConfigById(s),
                         s = {
                             IsSpecial: !1,
-                            IsFinish: 2 === s.CondType ? this.OpenParam.Score >= s.NeedNum : 0 < this.OpenParam.StarInfo[e],
+                            IsFinish: 2 === s.CondType ? this.OpenParam.Score >= s.NeedNum : 0 < this
+                                .OpenParam.StarInfo[e],
                             Desc: s.CondDesc,
                             Value: s.NeedNum
                         };
@@ -49,7 +53,8 @@ class PinballBattleLevelInfoView extends UiPanelBase_1.UiPanelBase {
                 this.$be?.RefreshByData(t);
                 break;
             case 2:
-                this.GetItem(2).SetUIActive(!0);
+                this.GetItem(2)
+                    .SetUIActive(!0);
                 var e = [];
                 for (const a of i.ScoreLevelReward.keys()) {
                     var r = {
@@ -63,8 +68,11 @@ class PinballBattleLevelInfoView extends UiPanelBase_1.UiPanelBase {
                 this.$be?.RefreshByData(e);
                 break;
             case 4:
-                this.GetItem(2).SetUIActive(!1)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 87, "找不到关卡配置", ["LevelId", this.OpenParam.LevelId])
+                this.GetItem(2)
+                    .SetUIActive(!1)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 87, "找不到关卡配置", ["LevelId", this
+            .OpenParam.LevelId
+        ])
     }
 }
 exports.PinballBattleLevelInfoView = PinballBattleLevelInfoView;
@@ -79,7 +87,12 @@ class PinballBattleLevelInfoTargetItem extends GridProxyAbstract_1.GridProxyAbst
         ]
     }
     Refresh(e, i, t) {
-        (e.IsSpecial ? (this.GetItem(2)?.SetUIActive(!0), this.GetItem(0)?.SetUIActive(!1), this.GetSprite(3)) : (this.GetItem(0)?.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!1), this.GetSprite(1)))?.SetUIActive(e.IsFinish), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc, e.Value)
+        (e.IsSpecial ? (this.GetItem(2)
+            ?.SetUIActive(!0), this.GetItem(0)
+            ?.SetUIActive(!1), this.GetSprite(3)) : (this.GetItem(0)
+            ?.SetUIActive(!0), this.GetItem(2)
+            ?.SetUIActive(!1), this.GetSprite(1)))
+        ?.SetUIActive(e.IsFinish), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc, e.Value)
     }
 }
 //# sourceMappingURL=PinballBattleLevelInfoTabView.js.map

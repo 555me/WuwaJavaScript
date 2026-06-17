@@ -17,11 +17,14 @@ class PersonalPlayerTitleUnLockTipsView extends UiTickViewBase_1.UiTickViewBase 
         ]
     }
     async OnBeforeStartAsync() {
-        this.rhc = new PlayerTitleItem_1.PlayerTitleItem, this.rhc.SetIsPreview(!0), await this.rhc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.rhc = new PlayerTitleItem_1.PlayerTitleItem, this.rhc.SetIsPreview(!0), await this.rhc
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     OnStart() {
         var e, i = this.OpenParam;
-        void 0 === i ? this.CloseMe() : (e = ModelManager_1.ModelManager.PersonalModel.GetSex(), this.rhc.Refresh(i.PlayerTitleId, i.StarLevel, e))
+        void 0 === i ? this.CloseMe() : (e = ModelManager_1.ModelManager.PersonalModel.GetSex(), this.rhc
+            .Refresh(i.PlayerTitleId, i.StarLevel, e))
     }
     OnTick(e) {
         this.vNi || (this.Ybe += e, this.Ybe >= CLOSE_TIME && (this.vNi = !0, this.CloseMe()))

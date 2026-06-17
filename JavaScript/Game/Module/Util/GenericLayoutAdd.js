@@ -7,11 +7,13 @@ const ActorSystem_1 = require("../../../Core/Actor/ActorSystem"),
     LguiUtil_1 = require("./LguiUtil");
 class GenericLayoutAdd {
     constructor(t, e) {
-        this.Kqo = void 0, this.Qqo = void 0, this.Xqo = new Map, this.$qo = [], this.AQ = new Map, this.Kqo = t, this.Qqo = e, this.Yqo()
+        this.Kqo = void 0, this.Qqo = void 0, this.Xqo = new Map, this.$qo = [], this.AQ = new Map, this.Kqo = t,
+            this.Qqo = e, this.Yqo()
     }
     Yqo() {
         if (this.Kqo) {
-            var i = this.Jqo().GetAttachUIChildren();
+            var i = this.Jqo()
+                .GetAttachUIChildren();
             for (let t = 0, e = i.Num(); t < e; ++t) {
                 var r = i.Get(t);
                 r.SetUIActive(!1), this.Xqo.set(t, r)

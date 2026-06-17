@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionTeleportConfig = exports.unionToUnionTeleportConfig = exports.UnionTeleportConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionTeleportConfig = exports.unionToUnionTeleportConfig = exports.UnionTeleportConfig =
+    void 0;
 const fixed_pos_js_1 = require("../fb-action/fixed-pos.js"),
     gravity_flip_fixed_pos_js_1 = require("../fb-action/gravity-flip-fixed-pos.js"),
     nearest_entity_js_1 = require("../fb-action/nearest-entity.js"),
@@ -40,7 +41,10 @@ function unionListToUnionTeleportConfig(e, n, s) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.FixedPos = 1] = "FixedPos", e[e.GravityFlipFixedPos = 2] = "GravityFlipFixedPos", e[e.NearestEntity = 3] = "NearestEntity", e[e.SafePos = 4] = "SafePos"
-}(UnionTeleportConfig = exports.UnionTeleportConfig || (exports.UnionTeleportConfig = {})), exports.unionToUnionTeleportConfig = unionToUnionTeleportConfig, exports.unionListToUnionTeleportConfig = unionListToUnionTeleportConfig;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.FixedPos = 1] = "FixedPos", e[e.GravityFlipFixedPos = 2] = "GravityFlipFixedPos", e[e
+        .NearestEntity = 3] = "NearestEntity", e[e.SafePos = 4] = "SafePos"
+}(UnionTeleportConfig = exports.UnionTeleportConfig || (exports.UnionTeleportConfig = {})), exports
+    .unionToUnionTeleportConfig = unionToUnionTeleportConfig, exports.unionListToUnionTeleportConfig =
+    unionListToUnionTeleportConfig;
 //# sourceMappingURL=union-teleport-config.js.map

@@ -12,13 +12,18 @@ const ModelBase_1 = require("../../Core/Framework/ModelBase"),
 exports.LEVLE_CONDITION_DEBUG_KEY = "LevelCondition";
 class LevelGeneralModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CreatureGenAddTagList = void 0, this.InteractionDebug = !1, this.KUe = void 0, this.uFd = new Map, this.gdc = -1
+        super(...arguments), this.CreatureGenAddTagList = void 0, this.InteractionDebug = !1, this.KUe = void 0,
+            this.uFd = new Map, this.gdc = -1
     }
     OnInit() {
-        return this.CreatureGenAddTagList = new Map, this.InteractionDebug = !1, this.KUe = new Array, LevelEventCenter_1.LevelEventCenter.RegistEvents(), LevelConditionCenter_1.LevelConditionCenter.RegistConditions(), GuaranteeActionCenter_1.GuaranteeActionCenter.RegGuaranteeActions(), LevelListenerCenter_1.LevelListenerCenter.Init(), !0
+        return this.CreatureGenAddTagList = new Map, this.InteractionDebug = !1, this.KUe = new Array,
+            LevelEventCenter_1.LevelEventCenter.RegistEvents(), LevelConditionCenter_1.LevelConditionCenter
+            .RegistConditions(), GuaranteeActionCenter_1.GuaranteeActionCenter.RegGuaranteeActions(),
+            LevelListenerCenter_1.LevelListenerCenter.Init(), !0
     }
     OnClear() {
-        return this.CreatureGenAddTagList = void 0, this.InteractionDebug = !1, this.KUe = void 0, this.uFd.clear(), LevelListenerCenter_1.LevelListenerCenter.Clear(), !0
+        return this.CreatureGenAddTagList = void 0, this.InteractionDebug = !1, this.KUe = void 0, this.uFd
+            .clear(), LevelListenerCenter_1.LevelListenerCenter.Clear(), !0
     }
     AddSceneGuaranteeActionInfo(e) {
         this.KUe.push(e)
@@ -31,7 +36,8 @@ class LevelGeneralModel extends ModelBase_1.ModelBase {
         }
     }
     HasSceneGuaranteeActionInfo(t, n) {
-        return 0 !== n && this.KUe.some(e => 1 === n ? e.Name === t.Name : e.Name === t.Name && (0, IUtil_1.deepEquals)(e, t))
+        return 0 !== n && this.KUe.some(e => 1 === n ? e.Name === t.Name : e.Name === t.Name && (0, IUtil_1
+            .deepEquals)(e, t))
     }
     RemoveSceneGuaranteeActionInfos() {
         var e = this.KUe;
@@ -41,7 +47,9 @@ class LevelGeneralModel extends ModelBase_1.ModelBase {
         return this.gdc += 1, this.gdc
     }
     AddEntityGuaranteeActionInfo(e, t) {
-        e && (e = ModelManager_1.ModelManager.CharacterModel.GetHandle(e))?.Valid && (this.uFd.has(e) || this.uFd.set(e, new Array), this.uFd.get(e).push(t))
+        e && (e = ModelManager_1.ModelManager.CharacterModel.GetHandle(e))
+            ?.Valid && (this.uFd.has(e) || this.uFd.set(e, new Array), this.uFd.get(e)
+                .push(t))
     }
     PopEntityGuaranteeActionInfo(e, t) {
         if (e) {
@@ -50,13 +58,16 @@ class LevelGeneralModel extends ModelBase_1.ModelBase {
                 var r = this.uFd.get(n);
                 for (let e = r.length - 1; 0 <= e; e--) {
                     var i = r[e];
-                    if (i.Name === t.Name) return r.splice(e, 1), 0 === r.length ? this.uFd.delete(n) : this.uFd.set(n, r), i
+                    if (i.Name === t.Name) return r.splice(e, 1), 0 === r.length ? this.uFd.delete(n) : this.uFd
+                        .set(n, r), i
                 }
             }
         }
     }
     HasEntityGuaranteeActionInfo(e, t, n) {
-        return !!e && 0 !== n && !(!(e = ModelManager_1.ModelManager.CharacterModel.GetHandle(e))?.Valid || !this.uFd.has(e)) && this.uFd.get(e).some(e => 1 === n ? e.Name === t.Name : e.Name === t.Name && (0, IUtil_1.deepEquals)(e, t))
+        return !!e && 0 !== n && !(!(e = ModelManager_1.ModelManager.CharacterModel.GetHandle(e))
+                ?.Valid || !this.uFd.has(e)) && this.uFd.get(e)
+            .some(e => 1 === n ? e.Name === t.Name : e.Name === t.Name && (0, IUtil_1.deepEquals)(e, t))
     }
     RemoveEntityGuaranteeActionInfos(t) {
         if (this.uFd.has(t)) {

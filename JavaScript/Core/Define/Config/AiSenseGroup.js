@@ -24,7 +24,8 @@ class AiSenseGroup {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAiSenseGroup(t, s) {
-        return (s || new AiSenseGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AiSenseGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -32,7 +33,8 @@ class AiSenseGroup {
     }
     losedelay(t) {
         var s = this.J7.__offset(this.z7, 6);
-        return s ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + s), this.J7) : null
     }
     GetAisenseidsAt(t) {
         return this.aisenseids(t)
@@ -47,7 +49,9 @@ class AiSenseGroup {
     }
     aisenseidsArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     sharedis() {
         var t = this.J7.__offset(this.z7, 10);

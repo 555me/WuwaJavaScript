@@ -13,11 +13,18 @@ class FbStopNewMoveWithSpline {
     }
     get StopTarget() {
         var e, t;
-        return !this.nc1 && (this.nc1 = !0, e = this.FbDataInternal.stopTargetType(), t = UnionNewSplineMoveTargetHelper_1.UnionNewSplineMoveTargetHelper.GetUnionNewSplineMoveTargetObject(e)) && (this.sc1 = UnionNewSplineMoveTargetHelper_1.UnionNewSplineMoveTargetHelper.ReadUnionNewSplineMoveTarget(e, this.FbDataInternal.stopTarget(t))), this.sc1
+        return !this.nc1 && (this.nc1 = !0, e = this.FbDataInternal.stopTargetType(), t =
+            UnionNewSplineMoveTargetHelper_1.UnionNewSplineMoveTargetHelper.GetUnionNewSplineMoveTargetObject(e)
+            ) && (this.sc1 = UnionNewSplineMoveTargetHelper_1.UnionNewSplineMoveTargetHelper
+            .ReadUnionNewSplineMoveTarget(e, this.FbDataInternal.stopTarget(t))), this.sc1
     }
     get StopType() {
         var e, t;
-        return !this.ZEh && (this.ZEh = !0, e = this.FbDataInternal.stopTypeType(), t = UnionStopNewMoveWithSplineTypeHelper_1.UnionStopNewMoveWithSplineTypeHelper.GetUnionStopNewMoveWithSplineTypeObject(e)) && (this.eIh = UnionStopNewMoveWithSplineTypeHelper_1.UnionStopNewMoveWithSplineTypeHelper.ReadUnionStopNewMoveWithSplineType(e, this.FbDataInternal.stopType(t))), this.eIh
+        return !this.ZEh && (this.ZEh = !0, e = this.FbDataInternal.stopTypeType(), t =
+            UnionStopNewMoveWithSplineTypeHelper_1.UnionStopNewMoveWithSplineTypeHelper
+            .GetUnionStopNewMoveWithSplineTypeObject(e)) && (this.eIh = UnionStopNewMoveWithSplineTypeHelper_1
+            .UnionStopNewMoveWithSplineTypeHelper.ReadUnionStopNewMoveWithSplineType(e, this.FbDataInternal
+                .stopType(t))), this.eIh
     }
 }
 exports.FbStopNewMoveWithSpline = FbStopNewMoveWithSpline;

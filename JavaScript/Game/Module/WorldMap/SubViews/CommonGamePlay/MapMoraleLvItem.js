@@ -16,19 +16,24 @@ class MapMoraleLvItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdateTitle(e) {
-        this.GetText(0)?.ShowTextNew(e)
+        this.GetText(0)
+            ?.ShowTextNew(e)
     }
     UpdateLv(e) {
-        this.GetArtText(1)?.SetText(e.toString())
+        this.GetArtText(1)
+            ?.SetText(e.toString())
     }
     UpdateLvColor(e) {
-        this.GetArtText(1)?.SetColor(UE.Color.FromHex(e))
+        this.GetArtText(1)
+            ?.SetColor(UE.Color.FromHex(e))
     }
     UpdateBgColor(e) {
-        this.GetTexture(2)?.SetColor(UE.Color.FromHex(e))
+        this.GetTexture(2)
+            ?.SetColor(UE.Color.FromHex(e))
     }
     UpdateData(e) {
-        this.UpdateTitle(e.TitleId), this.UpdateLv(e.Lv), e.LvColor && this.UpdateLvColor(e.LvColor), e.BgColor && this.UpdateBgColor(e.BgColor)
+        this.UpdateTitle(e.TitleId), this.UpdateLv(e.Lv), e.LvColor && this.UpdateLvColor(e.LvColor), e
+            .BgColor && this.UpdateBgColor(e.BgColor)
     }
 }
 exports.MapMoraleLvItem = MapMoraleLvItem;

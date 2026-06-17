@@ -15,8 +15,10 @@ class FloroRanchEatGroupActionData extends FloroRanchActionBase_1.FloroRanchActi
         for (const i of this.Rbu.llu) {
             var t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(i.wSu),
                 a = t.GetUiItemComponent();
-            if (FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogEatActionInfo(this.CasterEntity, t), await o.MoveToTarget(a.GetUiItem()), await this.WaitIfPause(), this.IsExit()) return;
-            this.fPu = new FloroRanchGroupActionData_1.FloroRanchGroupActionData, this.fPu.InitActionData(i.llu), await this.fPu.ExecuteAction()
+            if (FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogEatActionInfo(this.CasterEntity, t), await o
+                .MoveToTarget(a.GetUiItem()), await this.WaitIfPause(), this.IsExit()) return;
+            this.fPu = new FloroRanchGroupActionData_1.FloroRanchGroupActionData, this.fPu.InitActionData(i
+                .llu), await this.fPu.ExecuteAction()
         }
         await this.WaitIfPause(), this.IsExit() || await o.MoveToOriginalPosition()
     }

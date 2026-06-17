@@ -35,7 +35,8 @@ class KurotatoLevelGroup {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsKurotatoLevelGroup(t, i) {
-        return (i || new KurotatoLevelGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new KurotatoLevelGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     groupid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -56,12 +57,14 @@ class KurotatoLevelGroup {
     name(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     titlebg(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetDifficultygroupAt(t) {
         return this.difficultygroup(t)
@@ -76,7 +79,9 @@ class KurotatoLevelGroup {
     }
     difficultygroupArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSecondgroupAt(t) {
         return this.secondgroup(t)
@@ -91,7 +96,9 @@ class KurotatoLevelGroup {
     }
     secondgroupArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.KurotatoLevelGroup = KurotatoLevelGroup;

@@ -11,19 +11,23 @@ class AddBulletTrigger extends ExtraEffectPassiveEffects_1.PassiveEffects {
     }
     InitParameters(e) {
         e = e.ExtraEffectParameters;
-        this.EventType = Number(e[0]), this.TargetType = Number(e[1]), this.BulletIds = e[2].split("#").map(e => BigInt(e)), this.BulletDtType = Number(e[3] ?? -1)
+        this.EventType = Number(e[0]), this.TargetType = Number(e[1]), this.BulletIds = e[2].split("#")
+            .map(e => BigInt(e)), this.BulletDtType = Number(e[3] ?? -1)
     }
     OnExecute() {
-        var e = this.GetEffectTarget()?.GetEntity(),
-            t = e?.CheckGetComponent(1)?.ActorTransform,
+        var e = this.GetEffectTarget()
+            ?.GetEntity(),
+            t = e?.CheckGetComponent(1)
+            ?.ActorTransform,
             r = this.InstigatorBuffComponent?.ActorComponent?.Entity;
         if (e && r && t) {
             var s = this.Buff.MessageId;
-            for (const i of this.BulletIds) BulletController_1.BulletController.CreateBulletCustomTarget(r, String(i), t, {
-                SyncType: 1,
-                DtType: this.BulletDtType,
-                CreateOnAuthority: !1
-            }, s)
+            for (const i of this.BulletIds) BulletController_1.BulletController.CreateBulletCustomTarget(r,
+                String(i), t, {
+                    SyncType: 1,
+                    DtType: this.BulletDtType,
+                    CreateOnAuthority: !1
+                }, s)
         }
     }
 }

@@ -24,7 +24,8 @@ class PinballItemSyncMonsterGridView extends PinballItemView_1.PinballItemView {
         super(...arguments), this.GridIndex = 0, this.B9C = void 0
     }
     OnStart() {
-        super.OnStart(), this.GetItemToggle().bLockStateOnSelect = !0
+        super.OnStart(), this.GetItemToggle()
+            .bLockStateOnSelect = !0
     }
     Refresh(e) {
         var t = e.ItemData;
@@ -38,7 +39,8 @@ class PinballItemSyncMonsterGridView extends PinballItemView_1.PinballItemView {
     }
     RefreshToggleState(e) {
         var t;
-        this.B9C && (t = this.B9C.IsSelected ? 1 : 0, this.GetItemToggle()?.SetToggleState(t, !1, !1, e))
+        this.B9C && (t = this.B9C.IsSelected ? 1 : 0, this.GetItemToggle()
+            ?.SetToggleState(t, !1, !1, e))
     }
     Clear() {}
 }

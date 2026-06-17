@@ -25,8 +25,10 @@ class FightPhotoRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         var o = this.GetTexture(1);
         if (0 === r) o.SetUIActive(!1);
         else {
-            let e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r)?.GetRoleSkinId();
-            e = e || RoleInfoById_1.configRoleInfoById.GetConfig(r).SkinId;
+            let e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r)
+                ?.GetRoleSkinId();
+            e = e || RoleInfoById_1.configRoleInfoById.GetConfig(r)
+                .SkinId;
             r = RoleSkinById_1.configRoleSkinById.GetConfig(e);
             this.SetTextureByPath(r.RoleHeadIcon, o), o.SetUIActive(!0)
         }

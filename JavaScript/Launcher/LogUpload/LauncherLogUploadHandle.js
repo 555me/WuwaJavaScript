@@ -7,9 +7,11 @@ const puerts_1 = require("puerts"),
     LauncherLogUpload_1 = require("./LauncherLogUpload");
 class NetworkDetectionLogUploadHandle {
     constructor() {
-        this.Jic = 0, this.pBi = void 0, this.dBi = 0, this.UploadDelegate = void 0, this.LogUploadFinishCallBack = void 0, this.UploadEventCallBack = (t, s) => {
-            1 === this.SBi && (this.pBi = t, 5 === this.pBi || 4 === this.pBi ? this.LBi() : this.dBi === s || 1 !== this.pBi && 2 !== this.pBi || (this.dBi = s))
-        }
+        this.Jic = 0, this.pBi = void 0, this.dBi = 0, this.UploadDelegate = void 0, this.LogUploadFinishCallBack =
+            void 0, this.UploadEventCallBack = (t, s) => {
+                1 === this.SBi && (this.pBi = t, 5 === this.pBi || 4 === this.pBi ? this.LBi() : this.dBi === s ||
+                    1 !== this.pBi && 2 !== this.pBi || (this.dBi = s))
+            }
     }
     get SBi() {
         return this.Jic
@@ -37,13 +39,17 @@ class NetworkDetectionLogUploadHandle {
         this.SBi = t ? 2 : 3, this.LogUploadFinishCallBack?.()
     }
     DBi() {
-        UE.KuroTencentCOSLibrary.ClearAllProgressCallback(), this.UploadDelegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.UploadEventCallBack), this.UploadDelegate = void 0)
+        UE.KuroTencentCOSLibrary.ClearAllProgressCallback(), this.UploadDelegate && ((0, puerts_1
+            .releaseManualReleaseDelegate)(this.UploadEventCallBack), this.UploadDelegate = void 0)
     }
     InterruptUploadLog() {
-        return 1 !== this.pBi && !!UE.KuroTencentCOSLibrary.IsSending() && (UE.KuroTencentCOSLibrary.InterruptSending(), !0)
+        return 1 !== this.pBi && !!UE.KuroTencentCOSLibrary.IsSending() && (UE.KuroTencentCOSLibrary
+            .InterruptSending(), !0)
     }
     IBi() {
-        this.dBi = 0, this.DBi(), this.UploadDelegate || (this.UploadDelegate = (0, puerts_1.toManualReleaseDelegate)(this.UploadEventCallBack)), LauncherLogUpload_1.LauncherLogUpload.SendLog(this.UploadDelegate)
+        this.dBi = 0, this.DBi(), this.UploadDelegate || (this.UploadDelegate = (0, puerts_1
+            .toManualReleaseDelegate)(this.UploadEventCallBack)), LauncherLogUpload_1.LauncherLogUpload.SendLog(
+            this.UploadDelegate)
     }
 }
 exports.NetworkDetectionLogUploadHandle = NetworkDetectionLogUploadHandle;

@@ -18,10 +18,12 @@ class FishingTechEffect {
         return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(), this.consumeKey, this.consumeValue, this)
     }
     consumeKey(t) {
-        return this.consume(t)?.key()
+        return this.consume(t)
+            ?.key()
     }
     consumeValue(t) {
-        return this.consume(t)?.value()
+        return this.consume(t)
+            ?.value()
     }
     get Desc() {
         return this.desc()
@@ -33,10 +35,12 @@ class FishingTechEffect {
         return GameUtils_1.GameUtils.ConvertToMap(this.paramdicLength(), this.paramdicKey, this.paramdicValue, this)
     }
     paramdicKey(t) {
-        return this.paramdic(t)?.key()
+        return this.paramdic(t)
+            ?.key()
     }
     paramdicValue(t) {
-        return this.paramdic(t)?.value()
+        return this.paramdic(t)
+            ?.value()
     }
     get ShowParams() {
         return GameUtils_1.GameUtils.ConvertToArray(this.showparamsLength(), this.showparams, this)
@@ -45,7 +49,8 @@ class FishingTechEffect {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsFishingTechEffect(t, s) {
-        return (s || new FishingTechEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new FishingTechEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -60,7 +65,8 @@ class FishingTechEffect {
     }
     consume(t, s) {
         var i = this.J7.__offset(this.z7, 8);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     consumeLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -69,7 +75,8 @@ class FishingTechEffect {
     desc(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetParamsAt(t) {
         return this.params(t)
@@ -84,14 +91,17 @@ class FishingTechEffect {
     }
     paramsArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetParamdicAt(t, s) {
         return this.paramdic(t)
     }
     paramdic(t, s) {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     paramdicLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -103,7 +113,8 @@ class FishingTechEffect {
     showparams(t, s) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     showparamsLength() {
         var t = this.J7.__offset(this.z7, 16);

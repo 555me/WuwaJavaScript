@@ -15,8 +15,10 @@ class SmallItemGridCurrentEquipmentComponent extends SmallItemGridVisibleCompone
     }
     OnStart() {
         var e = UE.Color.FromHex(BG_COLOR),
-            e = (this.GetSprite(0).SetColor(e), UE.Color.FromHex(TOP_COLOR));
-        this.GetSprite(1).SetColor(e)
+            e = (this.GetSprite(0)
+                .SetColor(e), UE.Color.FromHex(TOP_COLOR));
+        this.GetSprite(1)
+            .SetColor(e)
     }
     GetResourceId() {
         return "UiItem_ItemSelTick"

@@ -13,14 +13,29 @@ const UE = require("ue"),
 class WorldMapSubMapItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.MultiMapConfigId = 0, this.OnToggleStateChange = e => {
-            1 === e && (ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId = this.MultiMapConfigId, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.MultiMapConfigId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChanged, this.GridIndex))
+            1 === e && (ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId = this
+                .MultiMapConfigId, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .WorldMapSelectMultiMap, this.MultiMapConfigId), EventSystem_1.EventSystem.Emit(
+                    EventDefine_1.EEventName.WorldMapSubMapChanged, this.GridIndex))
         }
     }
     Refresh(e, t, i) {
-        this.MultiMapConfigId = e.Id, this.GridIndex = i, this.GetExtendToggle(3)?.SetToggleState(t ? 1 : 0, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.FloorName);
+        this.MultiMapConfigId = e.Id, this.GridIndex = i, this.GetExtendToggle(3)
+            ?.SetToggleState(t ? 1 : 0, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.FloorName);
         var i = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(),
             t = ConfigManager_1.ConfigManager.MapConfig?.GetSubMapConfigByAreaId(i);
-        e.Area.includes(i) || !e.Area.includes(i) && 0 === e.Floor && !t ? (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MultiMapCurrentAreaIcon"), StringUtils_1.StringUtils.IsEmpty(i) || (t = this.GetSprite(0)?.GetOwner()?.GetComponentByClass(UE.UIExtendToggleSpriteTransition.StaticClass()), this.SetExtendToggleSpriteTransitionByPath(i, t), this.SetSpriteByPath(i, this.GetSprite(1), !1))) : StringUtils_1.StringUtils.IsEmpty(e.FloorIcon) || (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.FloorIcon), StringUtils_1.StringUtils.IsEmpty(t)) || (i = this.GetSprite(0)?.GetOwner()?.GetComponentByClass(UE.UIExtendToggleSpriteTransition.StaticClass()), this.SetExtendToggleSpriteTransitionByPath(t, i), this.SetSpriteByPath(t, this.GetSprite(1), !1))
+        e.Area.includes(i) || !e.Area.includes(i) && 0 === e.Floor && !t ? (i = ConfigManager_1.ConfigManager
+            .UiResourceConfig.GetResourcePath("SP_MultiMapCurrentAreaIcon"), StringUtils_1.StringUtils
+            .IsEmpty(i) || (t = this.GetSprite(0)
+                ?.GetOwner()
+                ?.GetComponentByClass(UE.UIExtendToggleSpriteTransition.StaticClass()), this
+                .SetExtendToggleSpriteTransitionByPath(i, t), this.SetSpriteByPath(i, this.GetSprite(1), !1)
+                )) : StringUtils_1.StringUtils.IsEmpty(e.FloorIcon) || (t = ConfigManager_1.ConfigManager
+            .UiResourceConfig.GetResourcePath(e.FloorIcon), StringUtils_1.StringUtils.IsEmpty(t)) || (i =
+            this.GetSprite(0)
+            ?.GetOwner()
+            ?.GetComponentByClass(UE.UIExtendToggleSpriteTransition.StaticClass()), this
+            .SetExtendToggleSpriteTransitionByPath(t, i), this.SetSpriteByPath(t, this.GetSprite(1), !1))
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,13 +46,16 @@ class WorldMapSubMapItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(3)?.OnStateChange.Add(this.OnToggleStateChange)
+        this.GetExtendToggle(3)
+            ?.OnStateChange.Add(this.OnToggleStateChange)
     }
     OnSelected(e) {
-        this.GetExtendToggle(3)?.SetToggleState(1, e)
+        this.GetExtendToggle(3)
+            ?.SetToggleState(1, e)
     }
     OnDeselected(e) {
-        this.GetExtendToggle(3)?.SetToggleState(0, e)
+        this.GetExtendToggle(3)
+            ?.SetToggleState(0, e)
     }
 }
 exports.WorldMapSubMapItem = WorldMapSubMapItem;

@@ -40,7 +40,9 @@ function unionListToUnionThrowMotion(o, t, n) {
         default:
             return
     }
-}! function(o) {
-    o[o.NONE = 0] = "NONE", o[o.Circumnutation = 1] = "Circumnutation", o[o.ProjectileMotion = 2] = "ProjectileMotion", o[o.ThrowMotionLevitate = 3] = "ThrowMotionLevitate", o[o.ThrowMotionTrackTarget = 4] = "ThrowMotionTrackTarget"
-}(UnionThrowMotion = exports.UnionThrowMotion || (exports.UnionThrowMotion = {})), exports.unionToUnionThrowMotion = unionToUnionThrowMotion, exports.unionListToUnionThrowMotion = unionListToUnionThrowMotion;
+}! function (o) {
+    o[o.NONE = 0] = "NONE", o[o.Circumnutation = 1] = "Circumnutation", o[o.ProjectileMotion = 2] = "ProjectileMotion",
+        o[o.ThrowMotionLevitate = 3] = "ThrowMotionLevitate", o[o.ThrowMotionTrackTarget = 4] = "ThrowMotionTrackTarget"
+}(UnionThrowMotion = exports.UnionThrowMotion || (exports.UnionThrowMotion = {})), exports.unionToUnionThrowMotion =
+    unionToUnionThrowMotion, exports.unionListToUnionThrowMotion = unionListToUnionThrowMotion;
 //# sourceMappingURL=union-throw-motion.js.map

@@ -20,13 +20,15 @@ class TrainingItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetData(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.NameId), this.GetSprite(1).SetFillAmount(e.FillAmount);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.NameId), this.GetSprite(1)
+            .SetFillAmount(e.FillAmount);
         var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.Icon),
             i = (this.SetSpriteByPath(i, this.GetSprite(3), !1), this.GetText(2)),
             t = this.GetSprite(4),
             s = e.TipsId,
             r = void 0 !== s && "" !== s;
-        i.SetUIActive(r), t.SetUIActive(r), r && (LguiUtil_1.LguiUtil.SetLocalTextNew(i, s), r = UE.Color.FromHex(e.BgColor), t.SetColor(r))
+        i.SetUIActive(r), t.SetUIActive(r), r && (LguiUtil_1.LguiUtil.SetLocalTextNew(i, s), r = UE.Color
+            .FromHex(e.BgColor), t.SetColor(r))
     }
 }
 exports.TrainingItem = TrainingItem;

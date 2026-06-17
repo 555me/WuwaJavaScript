@@ -8,7 +8,8 @@ class FurnitureSlotDataBase {
         this.PlacedFurnitureConfigId = 0, this.SlotTagId = 0, this.ExcludedFurnitureIds = []
     }
     DeepCopy(t) {
-        this.PlacedFurnitureConfigId = t.PlacedFurnitureConfigId, this.SlotTagId = t.SlotTagId, this.ExcludedFurnitureIds = t.ExcludedFurnitureIds.slice()
+        this.PlacedFurnitureConfigId = t.PlacedFurnitureConfigId, this.SlotTagId = t.SlotTagId, this
+            .ExcludedFurnitureIds = t.ExcludedFurnitureIds.slice()
     }
     Compare(e) {
         if (this.PlacedFurnitureConfigId !== e.PlacedFurnitureConfigId) return !1;

@@ -10,9 +10,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class BattlePassTaskTabItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.l4e = "", this.SelectedCallBack = void 0, this.OnCanExecuteChange = void 0, this.Lke = () => this.OnCanExecuteChange?.(this.GridIndex) ?? !0, this.Bke = e => {
-            1 === e && this.SelectedCallBack?.(this.GridIndex)
-        }
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this
+            .l4e = "", this.SelectedCallBack = void 0, this.OnCanExecuteChange = void 0, this.Lke = () => this
+            .OnCanExecuteChange?.(this.GridIndex) ?? !0, this.Bke = e => {
+                1 === e && this.SelectedCallBack?.(this.GridIndex)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,10 +27,12 @@ class BattlePassTaskTabItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(2).CanExecuteChange.Bind(this.Lke)
+        this.GetExtendToggle(2)
+            .CanExecuteChange.Bind(this.Lke)
     }
     SetForceSwitch(e, t = !1) {
-        this.GetExtendToggle(2).SetToggleState(e, t)
+        this.GetExtendToggle(2)
+            .SetToggleState(e, t)
     }
     SetSelectedCallBack(e) {
         this.SelectedCallBack = e
@@ -53,19 +57,24 @@ class BattlePassTaskTabItem extends UiPanelBase_1.UiPanelBase {
         let i = s.GetBattlePassEndTime();
         switch (e) {
             case 0:
-                this.l4e = "BattlePassAlwaysTaskTab", LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Text_BattlePassAwalsTask_Text");
+                this.l4e = "BattlePassAlwaysTaskTab", LguiUtil_1.LguiUtil.SetLocalTextNew(t,
+                    "Text_BattlePassAwalsTask_Text");
                 break;
             case 1:
-                i = Math.min(i, s.GetDayEndTime()), LguiUtil_1.LguiUtil.SetLocalText(t, "BattlePassDayTask"), this.l4e = "BattlePassDayTaskTab";
+                i = Math.min(i, s.GetDayEndTime()), LguiUtil_1.LguiUtil.SetLocalText(t, "BattlePassDayTask"),
+                    this.l4e = "BattlePassDayTaskTab";
                 break;
             case 2:
-                i = Math.min(i, s.GetWeekEndTime()), LguiUtil_1.LguiUtil.SetLocalText(t, "BattlePassWeekTask"), this.l4e = "BattlePassWeekTaskTab"
+                i = Math.min(i, s.GetWeekEndTime()), LguiUtil_1.LguiUtil.SetLocalText(t, "BattlePassWeekTask"),
+                    this.l4e = "BattlePassWeekTaskTab"
         }
         var e = this.GetText(1),
             a = TimeUtil_1.TimeUtil.CalculateHourGapBetweenNow(i, !0),
             l = Math.floor(a / TimeUtil_1.TimeUtil.OneDayHourCount),
             a = Math.floor(a - l * TimeUtil_1.TimeUtil.OneDayHourCount);
-        0 < l ? LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Text_BattlePassRefreshTime1_Text", l, a) : 0 < a ? LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Text_BattlePassRefreshTime2_Text", a) : LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Text_BattlePassRefreshTime3_Text"), this.K8e()
+        0 < l ? LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Text_BattlePassRefreshTime1_Text", l, a) : 0 < a ?
+            LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Text_BattlePassRefreshTime2_Text", a) : LguiUtil_1.LguiUtil
+            .SetLocalTextNew(e, "Text_BattlePassRefreshTime3_Text"), this.K8e()
     }
     K8e() {
         this.l4e && RedDotController_1.RedDotController.BindRedDot(this.l4e, this.GetItem(3), void 0, 0)

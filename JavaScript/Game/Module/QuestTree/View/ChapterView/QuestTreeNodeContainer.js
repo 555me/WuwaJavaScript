@@ -18,7 +18,9 @@ class QuestTreeNodeItemPool {
             var e = n.Config.NodeType,
                 i = this.RUe.get(e),
                 h = this.HRd.get(e);
-            this.HRd.set(e, h + 1), h >= i.length ? this.$Rd.push([n, s]) : ((e = i[h]).UpdateData(n), e?.GetRootItem()?.SetHierarchyIndex(s), this.NDd.set(n, e)), ++s
+            this.HRd.set(e, h + 1), h >= i.length ? this.$Rd.push([n, s]) : ((e = i[h])
+                .UpdateData(n), e?.GetRootItem()
+                ?.SetHierarchyIndex(s), this.NDd.set(n, e)), ++s
         }
         await this.QRd();
         for (var [r, o] of this.RUe) {
@@ -39,7 +41,9 @@ class QuestTreeNodeItemPool {
     }
     async KRd(t) {
         var [t, s] = t, e = await this.qRd.LoadNodeItem(t, this.QDa);
-        e && (e?.GetRootItem()?.SetHierarchyIndex(s), this.RUe.get(t.Config.NodeType).push(e), this.NDd.set(t, e))
+        e && (e?.GetRootItem()
+            ?.SetHierarchyIndex(s), this.RUe.get(t.Config.NodeType)
+            .push(e), this.NDd.set(t, e))
     }
     WRd() {
         this.NDd.clear(), this.RUe.forEach((t, s) => {
@@ -51,10 +55,13 @@ class QuestTreeNodeItemPool {
 }
 class QuestTreeNodeContainer extends QuestTreeNodeItemLoader_1.QuestTreeNodeItemBase {
     constructor() {
-        super(...arguments), this.XRd = void 0, this.Loader = void 0, this.Pe = [], this.sKe = TickSystem_1.TickSystem.InvalidId, this.kDd = new UE.Margin(0, 0, 0, 0), this.Type = 4, this.HierarchyIndex = 0, this.J_ = () => {
-            var t = this.GetAdditionalHeight();
-            this.kDd.Bottom = t, this.GetVerticalLayout(0).SetPadding(this.kDd)
-        }
+        super(...arguments), this.XRd = void 0, this.Loader = void 0, this.Pe = [], this.sKe = TickSystem_1
+            .TickSystem.InvalidId, this.kDd = new UE.Margin(0, 0, 0, 0), this.Type = 4, this.HierarchyIndex = 0,
+            this.J_ = () => {
+                var t = this.GetAdditionalHeight();
+                this.kDd.Bottom = t, this.GetVerticalLayout(0)
+                    .SetPadding(this.kDd)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -67,10 +74,13 @@ class QuestTreeNodeContainer extends QuestTreeNodeItemLoader_1.QuestTreeNodeItem
         ]
     }
     OnStart() {
-        this.XRd = new QuestTreeNodeItemPool(this.Loader, this.GetItem(2)), this.sKe = TickSystem_1.TickSystem.Add(this.J_, "QuestTreePictureNodeItem", 0, !0, void 0, !0)?.Id ?? TickSystem_1.TickSystem.InvalidId
+        this.XRd = new QuestTreeNodeItemPool(this.Loader, this.GetItem(2)), this.sKe = TickSystem_1.TickSystem
+            .Add(this.J_, "QuestTreePictureNodeItem", 0, !0, void 0, !0)
+            ?.Id ?? TickSystem_1.TickSystem.InvalidId
     }
     OnBeforeDestroy() {
-        this.XRd.ClearPool(), this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe = TickSystem_1.TickSystem.InvalidId)
+        this.XRd.ClearPool(), this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(
+            this.sKe), this.sKe = TickSystem_1.TickSystem.InvalidId)
     }
     Refresh(t, s, e) {
         this.RefreshAsync(t)
@@ -83,9 +93,12 @@ class QuestTreeNodeContainer extends QuestTreeNodeItemLoader_1.QuestTreeNodeItem
             if (4 !== i.State) {
                 e = !1;
                 break
-            } this.GetItem(3).SetUIActive(e && 1 === s.Config.NodeType), this.GetItem(4).SetUIActive(e && 1 !== s.Config.NodeType);
+            } this.GetItem(3)
+            .SetUIActive(e && 1 === s.Config.NodeType), this.GetItem(4)
+            .SetUIActive(e && 1 !== s.Config.NodeType);
         t = this.GetAdditionalHeight();
-        this.kDd.Bottom = t, this.GetVerticalLayout(0).SetPadding(this.kDd)
+        this.kDd.Bottom = t, this.GetVerticalLayout(0)
+            .SetPadding(this.kDd)
     }
     UpdateData(t) {}
     UpdateDataList(t) {}
@@ -94,7 +107,8 @@ class QuestTreeNodeContainer extends QuestTreeNodeItemLoader_1.QuestTreeNodeItem
     }
     GetAdditionalHeight() {
         var t = this.XRd.GetItemByData(this.Pe[0]);
-        return t ? (t = t.GetAdditionalHeight() - this.GetItem(2).GetHeight(), Math.max(t, 0)) : 0
+        return t ? (t = t.GetAdditionalHeight() - this.GetItem(2)
+            .GetHeight(), Math.max(t, 0)) : 0
     }
 }
 exports.QuestTreeNodeContainer = QuestTreeNodeContainer;

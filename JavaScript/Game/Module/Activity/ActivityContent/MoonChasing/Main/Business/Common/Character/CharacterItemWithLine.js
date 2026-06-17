@@ -16,10 +16,13 @@ class CharacterItemWithLine extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.CharacterItem = new CharacterItem_1.CharacterItem, await this.CharacterItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.CharacterItem = new CharacterItem_1.CharacterItem, await this.CharacterItem
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     Refresh(t, e, r) {
-        this.CharacterItem.Refresh(t), this.GetItem(1)?.SetUIActive(0 !== r)
+        this.CharacterItem.Refresh(t), this.GetItem(1)
+            ?.SetUIActive(0 !== r)
     }
 }
 exports.CharacterItemWithLine = CharacterItemWithLine;

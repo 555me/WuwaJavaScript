@@ -11,10 +11,12 @@ class ChangeLiftTarget {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeLiftTarget(t, e) {
-        return (e || new ChangeLiftTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeLiftTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeLiftTarget(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeLiftTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeLiftTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isSelf() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class ChangeLiftTarget {
         return t.endObject()
     }
     static createChangeLiftTarget(t, e, i, a) {
-        return ChangeLiftTarget.startChangeLiftTarget(t), ChangeLiftTarget.addIsSelf(t, e), ChangeLiftTarget.addEntityId(t, i), ChangeLiftTarget.addLocation(t, a), ChangeLiftTarget.endChangeLiftTarget(t)
+        return ChangeLiftTarget.startChangeLiftTarget(t), ChangeLiftTarget.addIsSelf(t, e), ChangeLiftTarget
+            .addEntityId(t, i), ChangeLiftTarget.addLocation(t, a), ChangeLiftTarget.endChangeLiftTarget(t)
     }
 }
 exports.ChangeLiftTarget = ChangeLiftTarget;

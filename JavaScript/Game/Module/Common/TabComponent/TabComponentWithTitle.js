@@ -12,7 +12,8 @@ class TabComponentWithTitle extends UiPanelBase_1.UiPanelBase {
     constructor(e, t) {
         super(), this.TabTitle = void 0, this.Ivt = void 0, this.xqe = void 0, this.pqe = e => {
             var t = this.Nbt.GetCommonData(e);
-            t && (this.TabTitle.UpdateIcon(t.GetSmallIcon()), this.TabTitle.UpdateTitle(t.GetTitleData())), this.Nbt.ToggleCallBack(e)
+            t && (this.TabTitle.UpdateIcon(t.GetSmallIcon()), this.TabTitle.UpdateTitle(t.GetTitleData())),
+                this.Nbt.ToggleCallBack(e)
         }, this.R6e = (e, t) => {
             return this.Nbt.ProxyCreate(e, t)
         }, this.Nbt = t, this.CreateThenShowByActor(e.GetOwner())
@@ -24,10 +25,13 @@ class TabComponentWithTitle extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.xqe = this.GetScrollViewWithScrollbar(1), this.Ivt = new TabComponent_1.TabComponent(this.xqe.ContentUIItem, this.R6e, this.pqe, void 0), this.TabTitle = new CommonTabTitle_1.CommonTabTitle(this.GetItem(0))
+        this.xqe = this.GetScrollViewWithScrollbar(1), this.Ivt = new TabComponent_1.TabComponent(this.xqe
+                .ContentUIItem, this.R6e, this.pqe, void 0), this.TabTitle = new CommonTabTitle_1
+            .CommonTabTitle(this.GetItem(0))
     }
     OnBeforeDestroy() {
-        this.Ivt && (this.Ivt.Destroy(), this.Ivt = void 0), this.TabTitle && (this.TabTitle.Destroy(), this.TabTitle = void 0)
+        this.Ivt && (this.Ivt.Destroy(), this.Ivt = void 0), this.TabTitle && (this.TabTitle.Destroy(), this
+            .TabTitle = void 0)
     }
     RefreshTabItem(t, e) {
         var s = new Array;

@@ -33,7 +33,8 @@ class VisionFetterMonsterItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RGt(t) {
         t = t.Cost;
-        this.GetText(0).SetText("" + t)
+        this.GetText(0)
+            .SetText("" + t)
     }
     l8i(t) {
         this.H1i.RefreshByData(t.MonsterList)

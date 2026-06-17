@@ -8,7 +8,8 @@ const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
 class SkipTaskRole extends SkipTask_1.SkipTask {
     OnRun(e) {
         let o = void 0;
-        e !== DEFAULT_PARAM && (o = e), ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainView(0, 0, [], o), this.Finish()
+        e !== DEFAULT_PARAM && (o = e), ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainView(0,
+            0, [], o), this.Finish()
     }
 }
 exports.SkipTaskRole = SkipTaskRole;

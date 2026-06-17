@@ -11,10 +11,12 @@ class BattleVehicleFeature {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsBattleVehicleFeature(e, t) {
-        return (t || new BattleVehicleFeature).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new BattleVehicleFeature)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsBattleVehicleFeature(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BattleVehicleFeature).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BattleVehicleFeature)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BattleVehicleFeature {
         return e.endObject()
     }
     static createBattleVehicleFeature(e, t) {
-        return BattleVehicleFeature.startBattleVehicleFeature(e), BattleVehicleFeature.addType(e, t), BattleVehicleFeature.endBattleVehicleFeature(e)
+        return BattleVehicleFeature.startBattleVehicleFeature(e), BattleVehicleFeature.addType(e, t),
+            BattleVehicleFeature.endBattleVehicleFeature(e)
     }
 }
 exports.BattleVehicleFeature = BattleVehicleFeature;

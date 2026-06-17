@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbEntityEventCondition = void 0;
 class FbEntityEventCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.Bch = !1, this.Cbo = void 0, this.azh = !1, this.hzh = !1, this.$ph = !1, this.Xph = !1
+        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.Bch = !1, this.Cbo = void 0, this.azh = !1, this
+            .hzh = !1, this.$ph = !1, this.Xph = !1
     }
     static Create(t) {
         if (t) return new FbEntityEventCondition(t)

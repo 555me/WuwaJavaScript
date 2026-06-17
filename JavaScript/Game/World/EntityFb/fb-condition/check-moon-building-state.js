@@ -11,10 +11,12 @@ class CheckMoonBuildingState {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCheckMoonBuildingState(t, i) {
-        return (i || new CheckMoonBuildingState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CheckMoonBuildingState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckMoonBuildingState(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckMoonBuildingState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckMoonBuildingState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CheckMoonBuildingState {
         return t.endObject()
     }
     static createCheckMoonBuildingState(t, i, e, n) {
-        return CheckMoonBuildingState.startCheckMoonBuildingState(t), CheckMoonBuildingState.addType(t, i), CheckMoonBuildingState.addBuildingId(t, e), CheckMoonBuildingState.addIsBuilt(t, n), CheckMoonBuildingState.endCheckMoonBuildingState(t)
+        return CheckMoonBuildingState.startCheckMoonBuildingState(t), CheckMoonBuildingState.addType(t, i),
+            CheckMoonBuildingState.addBuildingId(t, e), CheckMoonBuildingState.addIsBuilt(t, n),
+            CheckMoonBuildingState.endCheckMoonBuildingState(t)
     }
 }
 exports.CheckMoonBuildingState = CheckMoonBuildingState;

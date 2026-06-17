@@ -30,7 +30,8 @@ function unionListToUnionPortalConfig(t, o, n) {
         default:
             return
     }
-}! function(t) {
+}! function (t) {
     t[t.NONE = 0] = "NONE", t[t.DynamicPortal = 1] = "DynamicPortal", t[t.StaticPortal = 2] = "StaticPortal"
-}(UnionPortalConfig = exports.UnionPortalConfig || (exports.UnionPortalConfig = {})), exports.unionToUnionPortalConfig = unionToUnionPortalConfig, exports.unionListToUnionPortalConfig = unionListToUnionPortalConfig;
+}(UnionPortalConfig = exports.UnionPortalConfig || (exports.UnionPortalConfig = {})), exports.unionToUnionPortalConfig =
+    unionToUnionPortalConfig, exports.unionListToUnionPortalConfig = unionListToUnionPortalConfig;
 //# sourceMappingURL=union-portal-config.js.map

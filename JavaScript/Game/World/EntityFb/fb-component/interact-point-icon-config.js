@@ -11,10 +11,12 @@ class InteractPointIconConfig {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsInteractPointIconConfig(t, n) {
-        return (n || new InteractPointIconConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new InteractPointIconConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInteractPointIconConfig(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new InteractPointIconConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new InteractPointIconConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     maxShowDistance() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class InteractPointIconConfig {
         return t.endObject()
     }
     static createInteractPointIconConfig(t, n) {
-        return InteractPointIconConfig.startInteractPointIconConfig(t), InteractPointIconConfig.addMaxShowDistance(t, n), InteractPointIconConfig.endInteractPointIconConfig(t)
+        return InteractPointIconConfig.startInteractPointIconConfig(t), InteractPointIconConfig.addMaxShowDistance(
+            t, n), InteractPointIconConfig.endInteractPointIconConfig(t)
     }
 }
 exports.InteractPointIconConfig = InteractPointIconConfig;

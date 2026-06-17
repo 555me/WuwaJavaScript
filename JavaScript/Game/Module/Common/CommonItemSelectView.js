@@ -9,7 +9,9 @@ const UE = require("ue"),
     VisionRecoverySelectableComponent_1 = require("./PropItem/SelectablePropItem/VisionRecoverySelectableComponent");
 class CommonItemSelectViewOpenViewData extends UiPopViewData_1.UiPopViewData {
     constructor() {
-        super(...arguments), this.ItemDataBaseList = void 0, this.SelectedDataList = void 0, this.SelectableComponentData = void 0, this.ExpData = void 0, this.SelectableComponentType = 0, this.UseWayId = 0, this.InitSortToggleState = !1
+        super(...arguments), this.ItemDataBaseList = void 0, this.SelectedDataList = void 0, this
+            .SelectableComponentData = void 0, this.ExpData = void 0, this.SelectableComponentType = 0, this
+            .UseWayId = 0, this.InitSortToggleState = !1
     }
 }
 exports.CommonItemSelectViewOpenViewData = CommonItemSelectViewOpenViewData;
@@ -26,10 +28,15 @@ class CommonItemSelectView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     WTt(e) {
-        this.GetItem(3).SetUIActive(e?.length <= 0)
+        this.GetItem(3)
+            .SetUIActive(e?.length <= 0)
     }
     UpdateSelectableComponent(e, t, i, s, o = void 0) {
-        this.jTt || (this.jTt = new(0 === e ? SelectableComponent_1.SelectableComponent : VisionRecoverySelectableComponent_1.VisionRecoverySelectableComponent), this.jTt.InitLoopScroller(this.GetLoopScrollViewComponent(0), this.GetItem(1), s)), this.SetMaxSize(s.MaxSelectedGridNum), this.SetOnlyGold(s.OnlyGold), this.WTt(t), this.jTt.UpdateComponent(t, i, o)
+        this.jTt || (this.jTt = new(0 === e ? SelectableComponent_1.SelectableComponent :
+                VisionRecoverySelectableComponent_1.VisionRecoverySelectableComponent), this.jTt
+            .InitLoopScroller(this.GetLoopScrollViewComponent(0), this.GetItem(1), s)), this.SetMaxSize(s
+            .MaxSelectedGridNum), this.SetOnlyGold(s.OnlyGold), this.WTt(t), this.jTt.UpdateComponent(t, i,
+            o)
     }
     GetCurrentSelectedData() {
         return this.jTt.GetCurrentSelectedData()

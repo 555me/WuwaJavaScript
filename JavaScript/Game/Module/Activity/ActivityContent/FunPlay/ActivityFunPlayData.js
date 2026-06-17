@@ -13,10 +13,12 @@ class ActivityFunPlayData extends ActivityData_1.ActivityBaseData {
         e && ModelManager_1.ModelManager.ActivityFunPlayModel.CreateChallengeData(e, this.Id)
     }
     CheckRedDot() {
-        return this.GetPreGuideQuestFinishState() ? this.CheckPreQuestFinishedRedDot() : this.CheckPreQuestUnFinishRedDot()
+        return this.GetPreGuideQuestFinishState() ? this.CheckPreQuestFinishedRedDot() : this
+            .CheckPreQuestUnFinishRedDot()
     }
     CheckPreQuestFinishedRedDot() {
-        return !!this.GetClickRedDotState(exports.CLICKKEY) || ModelManager_1.ModelManager.ActivityFunPlayModel.GetHasInternalRedDot()
+        return !!this.GetClickRedDotState(exports.CLICKKEY) || ModelManager_1.ModelManager.ActivityFunPlayModel
+            .GetHasInternalRedDot()
     }
     CheckPreQuestUnFinishRedDot() {
         return !!this.GetClickRedDotState(exports.CLICKQUESTKEY)
@@ -25,13 +27,16 @@ class ActivityFunPlayData extends ActivityData_1.ActivityBaseData {
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, e, 0, 0)
     }
     SetClickRedDotState() {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, exports.CLICKKEY, 0, 0, 1), ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, exports.CLICKQUESTKEY, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, exports.CLICKKEY, 0, 0, 1),
+            ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, exports.CLICKQUESTKEY, 0, 0, 1),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     GetExDataRedPointShowState() {
         return this.CheckRedDot()
     }
     GetExDataFinishShowState() {
-        return !!this.IsUnLock() && !!this.GetPreGuideQuestFinishState() && ModelManager_1.ModelManager.ActivityFunPlayModel.IsAllRewardClaimed()
+        return !!this.IsUnLock() && !!this.GetPreGuideQuestFinishState() && ModelManager_1.ModelManager
+            .ActivityFunPlayModel.IsAllRewardClaimed()
     }
 }
 exports.ActivityFunPlayData = ActivityFunPlayData;

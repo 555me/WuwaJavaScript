@@ -44,7 +44,8 @@ class ComboTeaching {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsComboTeaching(t, i) {
-        return (i || new ComboTeaching).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ComboTeaching)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -60,7 +61,8 @@ class ComboTeaching {
     keyid(t, i) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     keyidLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -72,7 +74,8 @@ class ComboTeaching {
     icontext(t, i) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     icontextLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -84,7 +87,8 @@ class ComboTeaching {
     icontagtext(t, i) {
         var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     icontagtextLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -93,12 +97,14 @@ class ComboTeaching {
     descriptiontitle(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     descriptioncontent(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetCommandidAt(t) {
         return this.commandid(t)
@@ -113,7 +119,9 @@ class ComboTeaching {
     }
     commandidArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetGuideidAt(t) {
         return this.guideid(t)
@@ -128,7 +136,9 @@ class ComboTeaching {
     }
     guideidArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetInputenumsAt(t) {
         return this.inputenums(t)
@@ -136,7 +146,8 @@ class ComboTeaching {
     inputenums(t, i) {
         var s = this.J7.__offset(this.z7, 22),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     inputenumsLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -155,7 +166,9 @@ class ComboTeaching {
     }
     addbuffidArray() {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.ComboTeaching = ComboTeaching;

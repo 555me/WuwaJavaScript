@@ -16,7 +16,8 @@ class DungeonEntrance {
         return this.z7 = t, this.J7 = n, this
     }
     static getRootAsDungeonEntrance(t, n) {
-        return (n || new DungeonEntrance).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new DungeonEntrance)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     dungeonid() {
         var t = this.J7.__offset(this.z7, 4);

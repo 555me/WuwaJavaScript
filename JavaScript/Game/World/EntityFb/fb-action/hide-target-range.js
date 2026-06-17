@@ -12,10 +12,12 @@ class HideTargetRange {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsHideTargetRange(e, t) {
-        return (t || new HideTargetRange).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new HideTargetRange)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsHideTargetRange(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new HideTargetRange).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new HideTargetRange)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     rangeEntity() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,9 @@ class HideTargetRange {
         return e.endObject()
     }
     static createHideTargetRange(e, t, i, a, r, s) {
-        return HideTargetRange.startHideTargetRange(e), HideTargetRange.addRangeEntity(e, t), HideTargetRange.addHideConfigType(e, i), HideTargetRange.addHideConfig(e, a), HideTargetRange.addIsHideSimpleNpc(e, r), HideTargetRange.addIsHidePasserByNpc(e, s), HideTargetRange.endHideTargetRange(e)
+        return HideTargetRange.startHideTargetRange(e), HideTargetRange.addRangeEntity(e, t), HideTargetRange
+            .addHideConfigType(e, i), HideTargetRange.addHideConfig(e, a), HideTargetRange.addIsHideSimpleNpc(e, r),
+            HideTargetRange.addIsHidePasserByNpc(e, s), HideTargetRange.endHideTargetRange(e)
     }
 }
 exports.HideTargetRange = HideTargetRange;

@@ -18,7 +18,9 @@ class AdvanceNoticeNewSkinTabView extends AdvanceNoticeTabViewBase_1.AdvanceNoti
     RefreshView() {
         var e = this.ViewModel.CurrentSubTabId,
             e = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabCostumeById(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Description), this.SetTextureWithPath(this.GetTexture(0), e.MainPic)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(2), e.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Description),
+            this.SetTextureWithPath(this.GetTexture(0), e.MainPic)
     }
 }
 exports.AdvanceNoticeNewSkinTabView = AdvanceNoticeNewSkinTabView;

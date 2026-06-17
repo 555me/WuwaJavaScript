@@ -14,7 +14,8 @@ class GreatSwordChallengeModel extends ModelBase_1.ModelBase {
         return this.FXc?.SubChallenges ?? []
     }
     SetSubChallengeState(e, t, s) {
-        this.FXc && this.FXc.SubChallenges[e] && (this.FXc.SubChallenges[e].Unlocked = t, this.FXc.SubChallenges[e].Completed = s)
+        this.FXc && this.FXc.SubChallenges[e] && (this.FXc.SubChallenges[e].Unlocked = t, this.FXc
+            .SubChallenges[e].Completed = s)
     }
     SetActionIncId(e) {
         this.gJc = e

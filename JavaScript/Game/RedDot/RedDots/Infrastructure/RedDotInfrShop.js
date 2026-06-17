@@ -10,7 +10,9 @@ class RedDotInfrShop extends RedDotBase_1.RedDotBase {
         return "Infrastructure"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.RefreshGoods, EventDefine_1.EEventName.InfrastructureShopRedDotUpdate, EventDefine_1.EEventName.InfrastructureFireDataUpdate]
+        return [EventDefine_1.EEventName.RefreshGoods, EventDefine_1.EEventName.InfrastructureShopRedDotUpdate,
+            EventDefine_1.EEventName.InfrastructureFireDataUpdate
+        ]
     }
     OnCheck() {
         return ModelManager_1.ModelManager.InfrastructureModel.GetShopHasNewRedDot()

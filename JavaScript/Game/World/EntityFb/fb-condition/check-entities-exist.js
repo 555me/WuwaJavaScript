@@ -11,10 +11,12 @@ class CheckEntitiesExist {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCheckEntitiesExist(t, i) {
-        return (i || new CheckEntitiesExist).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CheckEntitiesExist)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckEntitiesExist(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckEntitiesExist).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckEntitiesExist)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class CheckEntitiesExist {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     isExist() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -60,7 +64,8 @@ class CheckEntitiesExist {
         return t.endObject()
     }
     static createCheckEntitiesExist(t, i, s, e) {
-        return CheckEntitiesExist.startCheckEntitiesExist(t), CheckEntitiesExist.addType(t, i), CheckEntitiesExist.addEntityIds(t, s), CheckEntitiesExist.addIsExist(t, e), CheckEntitiesExist.endCheckEntitiesExist(t)
+        return CheckEntitiesExist.startCheckEntitiesExist(t), CheckEntitiesExist.addType(t, i), CheckEntitiesExist
+            .addEntityIds(t, s), CheckEntitiesExist.addIsExist(t, e), CheckEntitiesExist.endCheckEntitiesExist(t)
     }
 }
 exports.CheckEntitiesExist = CheckEntitiesExist;

@@ -71,7 +71,8 @@ class MowTowerLevelsRe {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsMowTowerLevelsRe(t, s) {
-        return (s || new MowTowerLevelsRe).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new MowTowerLevelsRe)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -98,7 +99,9 @@ class MowTowerLevelsRe {
     }
     instidsArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     sortid() {
         var t = this.J7.__offset(this.z7, 12);
@@ -121,7 +124,9 @@ class MowTowerLevelsRe {
     }
     optionalbuffArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     openday() {
         var t = this.J7.__offset(this.z7, 18);
@@ -138,7 +143,8 @@ class MowTowerLevelsRe {
     levelrewarddesc(t) {
         var s = this.J7.__offset(this.z7, 24),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetMowtowerlevelAt(t) {
         return this.mowtowerlevel(t)
@@ -153,37 +159,45 @@ class MowTowerLevelsRe {
     }
     mowtowerlevelArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     rewardname(t) {
         var s = this.J7.__offset(this.z7, 28),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     rewardtexture(t) {
         var s = this.J7.__offset(this.z7, 30),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     leveldesc(t) {
         var s = this.J7.__offset(this.z7, 32),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     normaltexture(t) {
         var s = this.J7.__offset(this.z7, 34),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     locktexture(t) {
         var s = this.J7.__offset(this.z7, 36),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     leveltips(t) {
         var s = this.J7.__offset(this.z7, 38),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     isinfinite() {
         var t = this.J7.__offset(this.z7, 40);
@@ -192,7 +206,8 @@ class MowTowerLevelsRe {
     monsterdes(t) {
         var s = this.J7.__offset(this.z7, 42),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.MowTowerLevelsRe = MowTowerLevelsRe;

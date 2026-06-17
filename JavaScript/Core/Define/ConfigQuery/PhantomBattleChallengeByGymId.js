@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configPhantomBattleChallengeBy
     CONFIG_LIST_STAT_PREFIX = "configPhantomBattleChallengeByGymId.GetConfigList(";
 exports.configPhantomBattleChallengeByGymId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (t, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,25 @@ exports.configPhantomBattleChallengeByGymId = {
             if (o) {
                 var i = KEY_PREFIX + `#${t})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(i);
-                if (C) return n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if (C) return n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), C
             }
             if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair)) {
                 const C = new Array;
                 for (;;) {
                     if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["GymId", t])) break;
                     var a = void 0;
-                    if ([e, a] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["GymId", t]), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    a = PhantomBattleChallenge_1.PhantomBattleChallenge.getRootAsPhantomBattleChallenge(new byte_buffer_1.ByteBuffer(new Uint8Array(a.buffer)));
+                    if ([e, a] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["GymId", t]), !
+                        e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    a = PhantomBattleChallenge_1.PhantomBattleChallenge.getRootAsPhantomBattleChallenge(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(a.buffer)));
                     C.push(a)
                 }
-                return o && (i = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, C, C.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                return o && (i = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, C, C.length)),
+                    ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat
+                    ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

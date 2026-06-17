@@ -18,7 +18,9 @@ class FishingHandBookRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }, this.YDo = () => {
             var e = ModelManager_1.ModelManager.FishingModel.FishingItemHandBookRewardMap,
-                e = Array.from(e.values()).filter(e => e.IsFinished && !e.IsTaken).map(e => e.Id);
+                e = Array.from(e.values())
+                .filter(e => e.IsFinished && !e.IsTaken)
+                .map(e => e.Id);
             FishingController_1.FishingController.RequestMultiFishingIllustratedRewardRequest(e)
         }, this.Ykt = () => {
             var e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingIllustratedRewardById(this.Jkt);
@@ -41,13 +43,25 @@ class FishingHandBookRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetItem(2).SetUIActive(!1), this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), this.YVe)
+        this.GetItem(2)
+            .SetUIActive(!1), this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(6), this.YVe)
     }
     Refresh(e, i, r) {
         this.Jkt = e;
         var e = ModelManager_1.ModelManager.FishingModel.FishingItemHandBookRewardMap.get(this.Jkt),
-            e = (this.GetItem(3)?.SetUIActive(!1), this.GetButton(0)?.RootUIComp.SetUIActive(!1), this.GetButton(1)?.RootUIComp.SetUIActive(!1), e?.IsTaken ? (this.GetItem(3)?.SetUIActive(!0), this.GetItem(7).SetAlpha(TAKEN_ALPHA)) : ((e?.IsFinished ? this.GetButton(0) : this.GetButton(1))?.RootUIComp.SetUIActive(!0), this.GetItem(7).SetAlpha(1)), this.GetText(5).SetText(e?.Current + "/" + e?.Target), ConfigManager_1.ConfigManager.FishingConfig.GetFishingIllustratedRewardById(this.Jkt)),
-            t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetDropShowInfo(e.DropId)),
+            e = (this.GetItem(3)
+                ?.SetUIActive(!1), this.GetButton(0)
+                ?.RootUIComp.SetUIActive(!1), this.GetButton(1)
+                ?.RootUIComp.SetUIActive(!1), e?.IsTaken ? (this.GetItem(3)
+                    ?.SetUIActive(!0), this.GetItem(7)
+                    .SetAlpha(TAKEN_ALPHA)) : ((e?.IsFinished ? this.GetButton(0) : this.GetButton(1))
+                    ?.RootUIComp.SetUIActive(!0), this.GetItem(7)
+                    .SetAlpha(1)), this.GetText(5)
+                .SetText(e?.Current + "/" + e?.Target), ConfigManager_1.ConfigManager.FishingConfig
+                .GetFishingIllustratedRewardById(this.Jkt)),
+            t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc), ConfigManager_1.ConfigManager
+                .AdventureModuleConfig.GetDropShowInfo(e.DropId)),
             s = new Array;
         for (const n of t.keys()) {
             var a = [{

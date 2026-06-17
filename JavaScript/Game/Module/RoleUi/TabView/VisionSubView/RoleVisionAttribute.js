@@ -22,7 +22,9 @@ class RoleVisionAttribute extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.AttributeScroller = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.PCo, this.GetItem(1).GetOwner())
+        this.AttributeScroller = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.PCo, this
+            .GetItem(1)
+            .GetOwner())
     }
     Refresh(e, i = !1) {
         const s = new Array;

@@ -12,14 +12,17 @@ class StaticEntitiyMatch {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsStaticEntitiyMatch(t, i) {
-        return (i || new StaticEntitiyMatch).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new StaticEntitiyMatch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStaticEntitiyMatch(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new StaticEntitiyMatch).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new StaticEntitiyMatch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     category(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new entity_category_js_1.EntityCategory).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new entity_category_js_1.EntityCategory)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     categoryType(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,8 @@ class StaticEntitiyMatch {
         return t.endObject()
     }
     static createStaticEntitiyMatch(t, i, a) {
-        return StaticEntitiyMatch.startStaticEntitiyMatch(t), StaticEntitiyMatch.addCategory(t, i), StaticEntitiyMatch.addCategoryType(t, a), StaticEntitiyMatch.endStaticEntitiyMatch(t)
+        return StaticEntitiyMatch.startStaticEntitiyMatch(t), StaticEntitiyMatch.addCategory(t, i),
+            StaticEntitiyMatch.addCategoryType(t, a), StaticEntitiyMatch.endStaticEntitiyMatch(t)
     }
 }
 exports.StaticEntitiyMatch = StaticEntitiyMatch;

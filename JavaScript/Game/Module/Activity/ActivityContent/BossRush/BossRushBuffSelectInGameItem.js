@@ -33,19 +33,28 @@ class BossRushBuffSelectInGameItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetHorizontalLayout(3).RootUIComp.SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetSprite(7).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetItem(9).SetUIActive(!1), this.GetItem(10).SetUIActive(!1)
+        this.GetHorizontalLayout(3)
+            .RootUIComp.SetUIActive(!1), this.GetItem(6)
+            .SetUIActive(!1), this.GetSprite(7)
+            .SetUIActive(!1), this.GetItem(8)
+            .SetUIActive(!1), this.GetItem(9)
+            .SetUIActive(!1), this.GetItem(10)
+            .SetUIActive(!1)
     }
     RefreshItem(e) {
         var e = ConfigManager_1.ConfigManager.BossRushConfig?.GetBossRushBuffConfigById(e),
             t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), []);
         for (const s of e.DescriptionParam) {
-            var i = RegExp(/\[(.*?)\]/g).exec(s);
+            var i = RegExp(/\[(.*?)\]/g)
+                .exec(s);
             i && 1 < i.length && t.push(...i[1].split(","))
         }
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Description, ...t), this.SetTextureByPath(e.Texture, this.GetTexture(1))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Description, ...t), this.SetTextureByPath(e
+            .Texture, this.GetTexture(1))
     }
     SetToggleUnCheck() {
-        this.GetExtendToggle(5).SetToggleState(0)
+        this.GetExtendToggle(5)
+            .SetToggleState(0)
     }
 }
 exports.BossRushBuffSelectInGameItem = BossRushBuffSelectInGameItem;

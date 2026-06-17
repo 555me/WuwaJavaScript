@@ -13,7 +13,9 @@ class HandBookQuestPlotItem extends UiPanelBase_1.UiPanelBase {
         await super.CreateByActorAsync(t.GetOwner(), void 0, !0), await this.WZt()
     }
     async WZt() {
-        this.PlotNodeItem = new PlotNodeItem, this.AddChild(this.PlotNodeItem), this.GetItem(0).SetUIActive(!1), await this.PlotNodeItem.CreateByActorAsync(this.GetItem(1).GetOwner()), this.PlotNodeItem.BindClickCallback(this.kxn)
+        this.PlotNodeItem = new PlotNodeItem, this.AddChild(this.PlotNodeItem), this.GetItem(0)
+            .SetUIActive(!1), await this.PlotNodeItem.CreateByActorAsync(this.GetItem(1)
+                .GetOwner()), this.PlotNodeItem.BindClickCallback(this.kxn)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,7 +24,8 @@ class HandBookQuestPlotItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     GetUsingItem(t) {
-        return this.GetItem(1).GetOwner()
+        return this.GetItem(1)
+            .GetOwner()
     }
     Update(t, e) {
         this.PlotNodeItem.SetUiActive(!0), this.PlotNodeItem.Update(t.TidText, this.WBn(t.TidText))
@@ -55,7 +58,8 @@ class HandBookQuestPlotItem extends UiPanelBase_1.UiPanelBase {
 exports.HandBookQuestPlotItem = HandBookQuestPlotItem;
 class PlotNodeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.kxn = void 0, this.$Ve = void 0, this.os = "", this.OnClickExtendToggle = t => {
+        super(...arguments), this.kxn = void 0, this.$Ve = void 0, this.os = "", this.OnClickExtendToggle =
+        t => {
             1 === t && this.kxn && this.kxn(this.os, this.$Ve)
         }
     }
@@ -76,8 +80,11 @@ class PlotNodeItem extends UiPanelBase_1.UiPanelBase {
     }
     Update(t, e) {
         this.os = t;
-        t = PublicUtil_1.PublicUtil.GetConfigTextByKey(t).replace("{q_count}", "0").replace("{q_countMax}", "-");
-        this.GetText(1)?.SetText(t), this.$Ve?.SetToggleStateForce(e ? 1 : 0, !1, !1)
+        t = PublicUtil_1.PublicUtil.GetConfigTextByKey(t)
+            .replace("{q_count}", "0")
+            .replace("{q_countMax}", "-");
+        this.GetText(1)
+            ?.SetText(t), this.$Ve?.SetToggleStateForce(e ? 1 : 0, !1, !1)
     }
     GetTidText() {
         return this.os

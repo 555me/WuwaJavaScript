@@ -23,12 +23,15 @@ class HonamiStoryLimitTaskProItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.ZGl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.kim, this.GetItem(3).GetOwner())
+        this.ZGl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.kim, this.GetItem(3)
+            .GetOwner())
     }
     async RefreshAsync(i, s) {
-        this.GetText(0).SetText(i.toString());
+        this.GetText(0)
+            .SetText(i.toString());
         var r = s.length,
-            e = this.GetSprite(1).GetWidth(),
+            e = this.GetSprite(1)
+            .GetWidth(),
             e = FIRST_OFFSET / e,
             o = (1 - e) / r,
             e = e + o,
@@ -48,7 +51,8 @@ class HonamiStoryLimitTaskProItem extends UiPanelBase_1.UiPanelBase {
                 n += o, t = s[e].Score
             }
         }
-        this.GetSprite(1).SetFillAmount(n), await this.ZGl.RefreshByDataAsync(s)
+        this.GetSprite(1)
+            .SetFillAmount(n), await this.ZGl.RefreshByDataAsync(s)
     }
 }
 exports.HonamiStoryLimitTaskProItem = HonamiStoryLimitTaskProItem;

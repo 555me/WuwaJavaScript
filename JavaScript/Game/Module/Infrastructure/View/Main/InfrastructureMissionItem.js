@@ -15,7 +15,13 @@ class InfrastructureMissionItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t) {
-        this.GetText(2).SetUIActive(!0), this.GetText(2).ShowTextNew(t.DesText), this.GetSprite(1).SetUIActive(t.CurrentCount >= t.MaxCount), this.GetText(3).SetText(t.CurrentCount + "/" + t.MaxCount), t.CurrentCount >= t.MaxCount && (this.GetText(3).SetColor(UE.Color.FromHex("#d5ec20")), this.GetText(2).SetColor(UE.Color.FromHex("#d5ec20")))
+        this.GetText(2)
+            .SetUIActive(!0), this.GetText(2)
+            .ShowTextNew(t.DesText), this.GetSprite(1)
+            .SetUIActive(t.CurrentCount >= t.MaxCount), this.GetText(3)
+            .SetText(t.CurrentCount + "/" + t.MaxCount), t.CurrentCount >= t.MaxCount && (this.GetText(3)
+                .SetColor(UE.Color.FromHex("#d5ec20")), this.GetText(2)
+                .SetColor(UE.Color.FromHex("#d5ec20")))
     }
 }
 exports.InfrastructureMissionItem = InfrastructureMissionItem;

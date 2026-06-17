@@ -10,7 +10,9 @@ const UE = require("ue"),
     NORMAL_COLOR = "FFFFFF";
 class CipherCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhibitionItemAbstract {
     constructor() {
-        super(...arguments), this.fye = 0, this.pye = void 0, this.Pe = void 0, this.vye = UE.Color.FromHex(WRONG_COLOR), this.Mye = UE.Color.FromHex(RIGHT_COLOR), this.Eye = UE.Color.FromHex(NORMAL_COLOR), this.Sye = void 0
+        super(...arguments), this.fye = 0, this.pye = void 0, this.Pe = void 0, this.vye = UE.Color.FromHex(
+            WRONG_COLOR), this.Mye = UE.Color.FromHex(RIGHT_COLOR), this.Eye = UE.Color.FromHex(
+            NORMAL_COLOR), this.Sye = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -18,13 +20,18 @@ class CipherCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhibitionIt
         ]
     }
     RefreshItem(t) {
-        this.pye = this.Pe[this.GetShowItemIndex()], void 0 !== this.pye && this.GetText(0).SetText(this.pye.toString())
+        this.pye = this.Pe[this.GetShowItemIndex()], void 0 !== this.pye && this.GetText(0)
+            .SetText(this.pye.toString())
     }
     OnSelect() {
-        super.OnSelect(), ModelManager_1.ModelManager.CipherModel.SetCurPassword(this.fye, this.pye), this.GetText(0).useChangeColor = !1, this.Sye && this.Sye(this.pye)
+        super.OnSelect(), ModelManager_1.ModelManager.CipherModel.SetCurPassword(this.fye, this.pye), this
+            .GetText(0)
+            .useChangeColor = !1, this.Sye && this.Sye(this.pye)
     }
     OnUnSelect() {
-        super.OnUnSelect(), this.GetText(0).SetColor(this.Eye), this.GetText(0).useChangeColor = !0
+        super.OnUnSelect(), this.GetText(0)
+            .SetColor(this.Eye), this.GetText(0)
+            .useChangeColor = !0
     }
     SetData(t) {
         this.Pe = t
@@ -34,7 +41,8 @@ class CipherCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhibitionIt
     }
     HandleConfirm(t) {
         let i = this.vye;
-        t && (i = this.Mye), this.GetText(0).SetColor(i)
+        t && (i = this.Mye), this.GetText(0)
+            .SetColor(i)
     }
     GetNumber() {
         return this.pye

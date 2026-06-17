@@ -16,10 +16,12 @@ class ShowTalk {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsShowTalk(t, e) {
-        return (e || new ShowTalk).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ShowTalk)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsShowTalk(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ShowTalk).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ShowTalk)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     resetCamera() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class ShowTalk {
     }
     talkItems(t, e) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (e || new talk_item_js_1.TalkItem).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new talk_item_js_1.TalkItem)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     talkItemsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -35,7 +38,8 @@ class ShowTalk {
     }
     talkOutline(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (t || new show_talk_outline_js_1.ShowTalkOutline).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new show_talk_outline_js_1.ShowTalkOutline)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     sequenceDataAsset(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -43,7 +47,8 @@ class ShowTalk {
     }
     talkFrameEvents(t, e) {
         var s = this.bb.__offset(this.bb_pos, 12);
-        return s ? (e || new show_talk_frame_event_js_1.ShowTalkFrameEvent).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new show_talk_frame_event_js_1.ShowTalkFrameEvent)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     talkFrameEventsLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -51,7 +56,8 @@ class ShowTalk {
     }
     talkSequence(t, e) {
         var s = this.bb.__offset(this.bb_pos, 14);
-        return s ? (e || new int_array_js_1.IntArray).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new int_array_js_1.IntArray)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     talkSequenceLength() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -67,7 +73,8 @@ class ShowTalk {
     }
     sequenceTransitions(t, e) {
         var s = this.bb.__offset(this.bb_pos, 18);
-        return s ? (e || new record_talk_sequence_transition_js_1.RecordTalkSequenceTransition).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new record_talk_sequence_transition_js_1.RecordTalkSequenceTransition)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     sequenceTransitionsLength() {
         var t = this.bb.__offset(this.bb_pos, 18);

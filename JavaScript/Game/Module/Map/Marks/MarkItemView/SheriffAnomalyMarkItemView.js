@@ -10,16 +10,23 @@ class SheriffAnomalyMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView
         super(e), this.gI0 = void 0
     }
     async OnBeforeStartAsync() {
-        this.gI0 = new SheriffAnomalyMarkUi_1.SheriffAnomalyMarkUi, await this.gI0.CreateThenShowByResourceIdAsync("UiItem_SkyEyeMapNpc", this.GetSprite(1)?.GetParentAsUIItem())
+        this.gI0 = new SheriffAnomalyMarkUi_1.SheriffAnomalyMarkUi, await this.gI0
+            .CreateThenShowByResourceIdAsync("UiItem_SkyEyeMapNpc", this.GetSprite(1)
+                ?.GetParentAsUIItem())
     }
     OnViewRefresh() {
-        this.Holder.NeedPlayStartSequence && (this.Holder.NeedPlayStartSequence = !1, this.LevelSequencePlayer?.PlayLevelSequenceByName("Start"))
+        this.Holder.NeedPlayStartSequence && (this.Holder.NeedPlayStartSequence = !1, this.LevelSequencePlayer
+            ?.PlayLevelSequenceByName("Start"))
     }
     OnSafeUpdate(e, i = 0) {
-        ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.Holder.MapType, this.Holder.MarkType) ? (this.gI0?.SetData(this.Holder.MarkId), this.gI0?.SetUiActive(!0), this.GetSprite(1)?.SetUIActive(!1)) : (this.gI0?.SetUiActive(!1), this.GetSprite(1)?.SetUIActive(!0))
+        ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.Holder.MapType, this.Holder.MarkType) ? (
+            this.gI0?.SetData(this.Holder.MarkId), this.gI0?.SetUiActive(!0), this.GetSprite(1)
+            ?.SetUIActive(!1)) : (this.gI0?.SetUiActive(!1), this.GetSprite(1)
+            ?.SetUIActive(!0))
     }
     GetIconItem() {
-        return ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.Holder.MapType, this.Holder.MarkType) ? this.gI0?.GetRootItem() : super.GetIconItem()
+        return ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.Holder.MapType, this.Holder
+            .MarkType) ? this.gI0?.GetRootItem() : super.GetIconItem()
     }
 }
 exports.SheriffAnomalyMarkItemView = SheriffAnomalyMarkItemView;

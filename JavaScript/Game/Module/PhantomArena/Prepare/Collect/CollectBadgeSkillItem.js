@@ -22,8 +22,11 @@ class CollectBadgeSkillItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = i.Now >= i.Need,
             e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleSkillConfig(e),
             a = this.GetText(1),
-            l = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), a.SetChangeColor(!i, a.changeColor), this.GetText(2));
-        l.SetChangeColor(!i, a.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(l, e.Desc, ...e.DescParams), this.GetSprite(0).SetUIActive(i)
+            l = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), a.SetChangeColor(!i, a
+                .changeColor), this.GetText(2));
+        l.SetChangeColor(!i, a.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(l, e.Desc, ...e.DescParams),
+            this.GetSprite(0)
+            .SetUIActive(i)
     }
     OnSelected(e) {}
     OnDeselected(e) {}

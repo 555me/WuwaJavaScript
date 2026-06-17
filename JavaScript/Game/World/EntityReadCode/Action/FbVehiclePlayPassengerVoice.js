@@ -14,7 +14,8 @@ class FbVehiclePlayPassengerVoice {
         return this.S5l || (this.S5l = !0, this.M5l = this.FbDataInternal.triggerType()), this.M5l
     }
     get TriggerPassengers() {
-        return this.yoc || (this.yoc = !0, this.Soc = FbPlayVoicePassengersConfig_1.FbPlayVoicePassengersConfig.Create(this.FbDataInternal.triggerPassengers())), this.Soc
+        return this.yoc || (this.yoc = !0, this.Soc = FbPlayVoicePassengersConfig_1.FbPlayVoicePassengersConfig
+            .Create(this.FbDataInternal.triggerPassengers())), this.Soc
     }
 }
 exports.FbVehiclePlayPassengerVoice = FbVehiclePlayPassengerVoice;

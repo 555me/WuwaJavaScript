@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, i, s) {
+var __decorate = this && this.__decorate || function (t, e, i, s) {
     var o, h = arguments.length,
         n = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, s);
     else
-        for (var r = t.length - 1; 0 <= r; r--)(o = t[r]) && (n = (h < 3 ? o(n) : 3 < h ? o(e, i, n) : o(e, i)) || n);
+        for (var r = t.length - 1; 0 <= r; r--)(o = t[r]) && (n = (h < 3 ? o(n) : 3 < h ? o(e, i, n) : o(e, i)) ||
+            n);
     return 3 < h && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule", {
@@ -45,7 +46,10 @@ class MontageConfig extends SceneItemVehicleFeature {
                     MontageRange: [i.MinMontageSpeedFactor, i.MaxMontageSpeedFactor],
                     SpeedRange: [i.MinVehicleSpeed, i.MaxVehicleSpeed],
                     LastRate: 1
-                }) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42, "[SceneItemVehicle] 机关载具设置移动表现，不存在目标状态Tag", ["EntityId", this.ActorComp?.Entity.Id], ["PbDataId", this.ActorComp?.CreatureData?.GetPbDataId()], ["TargetState", i.TargetState])
+                }) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42,
+                    "[SceneItemVehicle] 机关载具设置移动表现，不存在目标状态Tag", ["EntityId", this.ActorComp?.Entity.Id], [
+                        "PbDataId", this.ActorComp?.CreatureData?.GetPbDataId()
+                    ], ["TargetState", i.TargetState])
             }
             return 0 < this.wO_.size
         }
@@ -55,11 +59,15 @@ class MontageConfig extends SceneItemVehicleFeature {
         if (this.Lie && this.VehicleComp?.AnimInstance && this.wO_ && 0 !== this.wO_.size)
             for (const i of this.wO_) {
                 var e;
-                this.Lie.HasTag(i[0]) && (e = MathUtils_1.MathUtils.RangeClamp(t, i[1].SpeedRange[0], i[1].SpeedRange[1], i[1].MontageRange[0], i[1].MontageRange[1]), Math.abs(e - i[1].LastRate) > CHANGE_MONTAGE_RATE_TOLERENCE) && this.VehicleComp.AnimInstance.Montage_SetPlayRate(this.VehicleComp.AnimInstance.GetCurrentActiveMontage(), e)
+                this.Lie.HasTag(i[0]) && (e = MathUtils_1.MathUtils.RangeClamp(t, i[1].SpeedRange[0], i[1]
+                            .SpeedRange[1], i[1].MontageRange[0], i[1].MontageRange[1]), Math.abs(e - i[1]
+                        .LastRate) > CHANGE_MONTAGE_RATE_TOLERENCE) && this.VehicleComp.AnimInstance
+                    .Montage_SetPlayRate(this.VehicleComp.AnimInstance.GetCurrentActiveMontage(), e)
             }
     }
     Clear() {
-        this.VehicleComp?.AnimInstance && this.wO_ && 0 !== this.wO_.size && (this.VehicleComp.AnimInstance.Montage_SetPlayRate(this.VehicleComp.AnimInstance.GetCurrentActiveMontage(), 1), this.wO_.clear())
+        this.VehicleComp?.AnimInstance && this.wO_ && 0 !== this.wO_.size && (this.VehicleComp.AnimInstance
+            .Montage_SetPlayRate(this.VehicleComp.AnimInstance.GetCurrentActiveMontage(), 1), this.wO_.clear())
     }
 }
 class GameplayCueConfig extends SceneItemVehicleFeature {
@@ -69,7 +77,10 @@ class GameplayCueConfig extends SceneItemVehicleFeature {
     Init(t) {
         t = t.MovePerformConfig?.PlayerSpeedEffectConfigs;
         if (t) {
-            if (this.ph_ = this.ActorComp?.Entity.GetComponent(255), !this.ph_) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42, "[SceneItemVehicle] 机关载具没有VehicleSceneItemPerformComponent", ["EntityId", this.ActorComp?.Entity.Id], ["PbDataId", this.ActorComp?.CreatureData?.GetPbDataId()]), !1;
+            if (this.ph_ = this.ActorComp?.Entity.GetComponent(255), !this.ph_) return Log_1.Log.CheckError() &&
+                Log_1.Log.Error("SceneItem", 42, "[SceneItemVehicle] 机关载具没有VehicleSceneItemPerformComponent", [
+                    "EntityId", this.ActorComp?.Entity.Id
+                ], ["PbDataId", this.ActorComp?.CreatureData?.GetPbDataId()]), !1;
             this.RO_ = [];
             for (const e of t) this.RO_.push({
                 SpeedRange: [e.MinVehicleSpeed, e.MaxVehicleSpeed],
@@ -92,11 +103,16 @@ class GameplayCueConfig extends SceneItemVehicleFeature {
                             s.InRange = !0, s.GameplayCueHandleList.length = 0;
                             for (const o of s.GameplayCueIdList) {
                                 var e = i.AddCue(o);
-                                s.GameplayCueHandleList.push(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 42, "[SceneItemVehicle] 载具移动满足速度区间添加特效", ["Passenger", i.Entity.Id], ["特效Id", o], ["Speed", t])
+                                s.GameplayCueHandleList.push(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+                                    "SceneItem", 42, "[SceneItemVehicle] 载具移动满足速度区间添加特效", ["Passenger", i.Entity
+                                        .Id
+                                    ], ["特效Id", o], ["Speed", t])
                             }
                         }
                         if (!MathUtils_1.MathUtils.InRangeArray(t, s.SpeedRange) && s.InRange) {
-                            for (const h of s.GameplayCueHandleList) i.RemoveCueByHandle(h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 42, "[SceneItemVehicle] 载具移动不满足速度区间移除特效", ["Passenger", i.Entity.Id], ["特效Id", h], ["Speed", t]);
+                            for (const h of s.GameplayCueHandleList) i.RemoveCueByHandle(h), Log_1.Log
+                            .CheckDebug() && Log_1.Log.Debug("SceneItem", 42, "[SceneItemVehicle] 载具移动不满足速度区间移除特效",
+                                    ["Passenger", i.Entity.Id], ["特效Id", h], ["Speed", t]);
                             s.InRange = !1, s.GameplayCueHandleList.length = 0
                         }
                     }
@@ -140,20 +156,31 @@ class AudioConfig extends SceneItemVehicleFeature {
         this.Ivo && this.ActorComp?.Owner && (this.PO_(t), this.TEn = t)
     }
     PO_(t) {
-        Math.abs(this.TEn - t) < CHANGE_VEHICLE_SPEED_TOLERENCE && (0 === this.TEn || 0 !== t) || (AudioSystem_1.AudioSystem.SetRtpcValue("vehicle_speed", MathUtils_1.MathUtils.Clamp(t * CENTIMETER_TO_METER, this.Ivo.SpeedRange[0], this.Ivo.SpeedRange[1]), {
-            Actor: this.ActorComp.Owner
-        }), 0 === t ? this.gTt() : 0 === this.Ivo.AudioHandle && (this.Ivo.AudioHandle = AudioSystem_1.AudioSystem.PostEvent(this.Ivo.Event, this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[SceneItemVehicle] 载具音效开启", ["EntityId", this.ActorComp.Entity.Id], ["PbDataId", this.ActorComp.CreatureData?.GetPbDataId()], ["Name", this.Ivo.Event]))
+        Math.abs(this.TEn - t) < CHANGE_VEHICLE_SPEED_TOLERENCE && (0 === this.TEn || 0 !== t) || (AudioSystem_1
+            .AudioSystem.SetRtpcValue("vehicle_speed", MathUtils_1.MathUtils.Clamp(t * CENTIMETER_TO_METER, this
+                .Ivo.SpeedRange[0], this.Ivo.SpeedRange[1]), {
+                Actor: this.ActorComp.Owner
+            }), 0 === t ? this.gTt() : 0 === this.Ivo.AudioHandle && (this.Ivo.AudioHandle = AudioSystem_1
+                .AudioSystem.PostEvent(this.Ivo.Event, this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1
+            .Log.Debug("Audio", 42, "[SceneItemVehicle] 载具音效开启", ["EntityId", this.ActorComp.Entity.Id], [
+                "PbDataId", this.ActorComp.CreatureData?.GetPbDataId()
+            ], ["Name", this.Ivo.Event]))
     }
     Clear() {
         this.gTt()
     }
     gTt() {
-        this.Ivo && 0 !== this.Ivo.AudioHandle && (AudioSystem_1.AudioSystem.ExecuteAction(this.Ivo.AudioHandle, 0), this.Ivo.AudioHandle = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[SceneItemVehicle] 载具音效停止", ["EntityId", this.ActorComp?.Entity.Id], ["PbDataId", this.ActorComp?.CreatureData?.GetPbDataId()], ["Name", this.Ivo.Event])
+        this.Ivo && 0 !== this.Ivo.AudioHandle && (AudioSystem_1.AudioSystem.ExecuteAction(this.Ivo.AudioHandle, 0),
+            this.Ivo.AudioHandle = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42,
+            "[SceneItemVehicle] 载具音效停止", ["EntityId", this.ActorComp?.Entity.Id], ["PbDataId", this.ActorComp
+                ?.CreatureData?.GetPbDataId()
+            ], ["Name", this.Ivo.Event])
     }
 }
 let SceneItemVehicleComponent = class SceneItemVehicleComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Ovr = void 0, this.Hte = void 0, this.Ist = 0, this.mie = 0, this.wZt = [], this.tZl = void 0, this.iZl = void 0, this.Wnr = Vector_1.Vector.Create()
+        super(...arguments), this.Ovr = void 0, this.Hte = void 0, this.Ist = 0, this.mie = 0, this.wZt = [],
+            this.tZl = void 0, this.iZl = void 0, this.Wnr = Vector_1.Vector.Create()
     }
     OnStart() {
         return this.Ovr = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(218), this.aGe(), !0
@@ -162,7 +189,8 @@ let SceneItemVehicleComponent = class SceneItemVehicleComponent extends EntityCo
         if (!MathUtils_1.MathUtils.IsNearlyZero(t) && this.Hte && (this.mie += t, !(this.mie < DELTA_TIME))) {
             var t = this.Hte.ActorLocationProxy,
                 e = (this.Wnr.IsNearlyZero() && this.Wnr.DeepCopy(t), Vector_1.Vector.Dist(this.Wnr, t));
-            e < SPEED_MOVE_DISTANCE_TOLERENCE && (this.Ist = e / this.mie * CommonDefine_1.MILLIONSECOND_PER_SECOND);
+            e < SPEED_MOVE_DISTANCE_TOLERENCE && (this.Ist = e / this.mie * CommonDefine_1
+                .MILLIONSECOND_PER_SECOND);
             for (const i of this.wZt) i.Update(this.Ist);
             this.Wnr.DeepCopy(t), this.mie = 0
         }
@@ -183,20 +211,29 @@ let SceneItemVehicleComponent = class SceneItemVehicleComponent extends EntityCo
                     case 4:
                         this.UO_(e)
                 }
-            GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetUseBoundsCalculateDistance(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, !0), GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetUsePerformanceActorCalculateBounds(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, !0)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42, "[SceneItemVehicle] PbEntityInitData.ComponentsData is undefined", ["EntityId", this.Entity.Id], ["PbDataId", this.Ovr?.GetPbDataId()])
+            GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetUseBoundsCalculateDistance(this
+                    .Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, !0),
+                GameBudgetInterfaceController_1.GameBudgetInterfaceController
+                .SetUsePerformanceActorCalculateBounds(this.Entity.GameBudgetConfig.GroupName, this.Entity
+                    .GameBudgetManagedToken, !0)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42,
+            "[SceneItemVehicle] PbEntityInitData.ComponentsData is undefined", ["EntityId", this.Entity.Id],
+            ["PbDataId", this.Ovr?.GetPbDataId()])
     }
     XZ(t) {
         var e;
-        t.MovePerformConfig?.VehicleMontagePlayConfigs && (e = new MontageConfig(this.Hte, this)).Init(t) && this.wZt.push(e)
+        t.MovePerformConfig?.VehicleMontagePlayConfigs && (e = new MontageConfig(this.Hte, this))
+            .Init(t) && this.wZt.push(e)
     }
     xO_(t) {
         var e;
-        t.MovePerformConfig?.PlayerSpeedEffectConfigs && (e = new GameplayCueConfig(this.Hte, this)).Init(t) && this.wZt.push(e)
+        t.MovePerformConfig?.PlayerSpeedEffectConfigs && (e = new GameplayCueConfig(this.Hte, this))
+            .Init(t) && this.wZt.push(e)
     }
     UO_(t) {
         var e;
-        t.AudioConfigs && (e = new AudioConfig(this.Hte, this)).Init(t) && this.wZt.push(e)
+        t.AudioConfigs && (e = new AudioConfig(this.Hte, this))
+            .Init(t) && this.wZt.push(e)
     }
     get SkeletonMeshComponent() {
         if (!this.tZl) {
@@ -210,8 +247,10 @@ let SceneItemVehicleComponent = class SceneItemVehicleComponent extends EntityCo
         return this.iZl || (this.iZl = this.SkeletonMeshComponent?.GetAnimInstance()), this.iZl
     }
     GetStaticMeshVehicleSeats(t) {
-        return this.Hte?.GetReferenceActor(t)?.RootComponent
+        return this.Hte?.GetReferenceActor(t)
+            ?.RootComponent
     }
 };
-SceneItemVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(308)], SceneItemVehicleComponent), exports.SceneItemVehicleComponent = SceneItemVehicleComponent;
+SceneItemVehicleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(308)], SceneItemVehicleComponent),
+    exports.SceneItemVehicleComponent = SceneItemVehicleComponent;
 //# sourceMappingURL=SceneItemVehicleComponent.js.map

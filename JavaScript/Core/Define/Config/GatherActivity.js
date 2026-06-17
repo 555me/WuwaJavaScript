@@ -18,13 +18,16 @@ class GatherActivity {
         return this.taskclue()
     }
     get SubmitItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.submititemLength(), this.submititemKey, this.submititemValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.submititemLength(), this.submititemKey, this.submititemValue,
+            this)
     }
     submititemKey(t) {
-        return this.submititem(t)?.key()
+        return this.submititem(t)
+            ?.key()
     }
     submititemValue(t) {
-        return this.submititem(t)?.value()
+        return this.submititem(t)
+            ?.value()
     }
     get Reward() {
         return this.reward()
@@ -36,19 +39,23 @@ class GatherActivity {
         return this.markid()
     }
     get RewardItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue,
+            this)
     }
     rewarditemKey(t) {
-        return this.rewarditem(t)?.key()
+        return this.rewarditem(t)
+            ?.key()
     }
     rewarditemValue(t) {
-        return this.rewarditem(t)?.value()
+        return this.rewarditem(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsGatherActivity(t, i) {
-        return (i || new GatherActivity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GatherActivity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -61,14 +68,16 @@ class GatherActivity {
     taskclue(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetSubmititemAt(t, i) {
         return this.submititem(t)
     }
     submititem(t, i) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     submititemLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -91,7 +100,8 @@ class GatherActivity {
     }
     rewarditem(t, i) {
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     rewarditemLength() {
         var t = this.J7.__offset(this.z7, 18);

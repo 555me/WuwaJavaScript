@@ -20,25 +20,37 @@ const UE = require("ue"),
     RogueIllustratedEventGrid_1 = require("./RogueIllustratedEventGrid");
 class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.cdi = [], this.$21 = 0, this.Kci = void 0, this.N5c = void 0, this.cHe = () => {
-            var e = new RogueIllustratedEventGrid_1.RogueIllustratedEventItem;
-            return e.BindOnItemButtonClickedCallback(this.BTt), e
-        }, this.BTt = (e, t) => {
-            var i;
-            this.Kci === e ? (i = this.cdi.indexOf(e), this.xqe.DeselectCurrentGridProxy(!1), this.xqe.SelectGridProxy(i)) : this.Xpt(e)
-        }, this.V5c = () => {
-            var e = this.Params,
-                t = e.Config,
-                i = [];
-            for (const r of 1 === e.TabType ? ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetNormalIndexSet(t) : ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetMapIndexSet(t)) ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(r) === Protocol_1.Aki.Protocol.zps.CMs && i.push(r);
-            ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueRes).RequestIllustrationAward(i)
-        }, this.j5c = () => {
-            this.Kci && (ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(this.Kci) !== Protocol_1.Aki.Protocol.zps.CMs ? ItemController_1.ItemController.OpenItemTipsByItemId(this.$21) : ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueRes).RequestIllustrationAward([this.Kci]))
-        }, this.H5c = () => {
-            this.$5c();
-            var e = this.Params.Config;
-            this.cdi = this.W5c(e), this.xqe.UpdateData(this.cdi), this.xqe.DeselectCurrentGridProxy(), this.xqe.SelectGridProxy(this.cdi.indexOf(this.Kci)), this.RefreshItemTipsComp(this.Kci)
-        }
+        super(...arguments), this.xqe = void 0, this.cdi = [], this.$21 = 0, this.Kci = void 0, this.N5c =
+            void 0, this.cHe = () => {
+                var e = new RogueIllustratedEventGrid_1.RogueIllustratedEventItem;
+                return e.BindOnItemButtonClickedCallback(this.BTt), e
+            }, this.BTt = (e, t) => {
+                var i;
+                this.Kci === e ? (i = this.cdi.indexOf(e), this.xqe.DeselectCurrentGridProxy(!1), this.xqe
+                    .SelectGridProxy(i)) : this.Xpt(e)
+            }, this.V5c = () => {
+                var e = this.Params,
+                    t = e.Config,
+                    i = [];
+                for (const r of 1 === e.TabType ? ModelManager_1.ModelManager.ActivityPermanentRogueModel
+                        .GetNormalIndexSet(t) : ModelManager_1.ModelManager.ActivityPermanentRogueModel
+                        .GetMapIndexSet(t)) ModelManager_1.ModelManager.ActivityPermanentRogueModel
+                    .GetCollectItemState(r) === Protocol_1.Aki.Protocol.zps.CMs && i.push(r);
+                ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks
+                        .Proto_RogueRes)
+                    .RequestIllustrationAward(i)
+            }, this.j5c = () => {
+                this.Kci && (ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(this
+                        .Kci) !== Protocol_1.Aki.Protocol.zps.CMs ? ItemController_1.ItemController
+                    .OpenItemTipsByItemId(this.$21) : ActivityManager_1.ActivityManager
+                    .GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueRes)
+                    .RequestIllustrationAward([this.Kci]))
+            }, this.H5c = () => {
+                this.$5c();
+                var e = this.Params.Config;
+                this.cdi = this.W5c(e), this.xqe.UpdateData(this.cdi), this.xqe.DeselectCurrentGridProxy(), this
+                    .xqe.SelectGridProxy(this.cdi.indexOf(this.Kci)), this.RefreshItemTipsComp(this.Kci)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -62,7 +74,9 @@ class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.N5c = new SmallItemGrid_1.SmallItemGrid, await this.N5c.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.N5c.BindOnCanExecuteChange(() => !1), this.N5c.BindOnExtendToggleClicked(this.j5c)
+        this.N5c = new SmallItemGrid_1.SmallItemGrid, await this.N5c.CreateThenShowByActorAsync(this.GetItem(5)
+            .GetOwner()), this.N5c.BindOnCanExecuteChange(() => !1), this.N5c.BindOnExtendToggleClicked(this
+            .j5c)
     }
     OnStart() {
         this.Vs1()
@@ -80,21 +94,26 @@ class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase {
         this.Kci = void 0, this.xqe = void 0, this.N5c = void 0
     }
     Vs1() {
-        this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.cHe)
+        this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1)
+            .GetOwner(), this.cHe)
     }
     Q5c() {
         var e = this.Params,
             t = e.Config,
             t = (this.cdi = this.W5c(t), this.xqe.RefreshByData(this.cdi, void 0, () => {
-                var e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(this.cdi[0]);
+                var e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(this
+                    .cdi[0]);
                 this.BTt(this.cdi[0], e)
-            }, !0), ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetEventCount(e.Config?.Id ?? 0, 1 === e.TabType));
+            }, !0), ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetEventCount(e.Config?.Id ?? 0,
+                1 === e.TabType));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RogueRes_UnlockProgress", t[0] + "/" + t[1])
     }
     W5c(e) {
         let t = new Set;
         var i = 1 === this.Params.TabType,
-            i = (t = i ? ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetNormalIndexSet(e) : ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetMapIndexSet(e), Array.from(t.values()));
+            i = (t = i ? ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetNormalIndexSet(e) :
+                ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetMapIndexSet(e), Array.from(t
+                .values()));
         const s = e => {
             switch (e) {
                 case Protocol_1.Aki.Protocol.zps.Z6n:
@@ -108,7 +127,9 @@ class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase {
         return i.sort((e, t) => {
             var i = s(ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(e)),
                 r = s(ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(t));
-            return i === r ? (e = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e), t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(t), e.SortId === t.SortId ? e.Id - t.Id : e.SortId - t.SortId) : i - r
+            return i === r ? (e = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(
+                    e), t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(
+                t), e.SortId === t.SortId ? e.Id - t.Id : e.SortId - t.SortId) : i - r
         }), i
     }
     Xpt(e) {
@@ -117,7 +138,8 @@ class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase {
     PCi(e) {
         this.Kci && this.xqe.DeselectCurrentGridProxy();
         var t = this.cdi.indexOf(e);
-        this.xqe.IsGridDisplaying(t) || this.xqe.ScrollToGridIndex(t), this.Kci = e, this.xqe.SelectGridProxy(t, !0), this.xqe.RefreshGridProxy(t), this.RefreshItemTipsComp(e)
+        this.xqe.IsGridDisplaying(t) || this.xqe.ScrollToGridIndex(t), this.Kci = e, this.xqe.SelectGridProxy(t,
+            !0), this.xqe.RefreshGridProxy(t), this.RefreshItemTipsComp(e)
     }
     RefreshItemTipsComp(e) {
         var t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e),
@@ -126,10 +148,21 @@ class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase {
             i = RogueResGridEventById_1.configRogueResGridEventById.GetConfig(i),
             r = ConfigManager_1.ConfigManager.MapRogueConfig.GetRogueEventPlotById(i.Plot),
             r = ConfigManager_1.ConfigManager.MapRogueConfig.GetEventBgById(r.BgResource),
-            r = 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? r.HandBookBgFemalePath : r.HandBookBgPath;
+            r = 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? r.HandBookBgFemalePath :
+            r.HandBookBgPath;
         this.SetTextureByPath(r, this.GetTexture(3), void 0, () => {
-            this.GetTexture(3).SetSizeFromTexture()
-        }), e !== Protocol_1.Aki.Protocol.zps.Z6n ? (r = (StringUtils_1.StringUtils.IsBlank(t.Desc) ? i : t).Desc, this.GetItem(7)?.SetUIActive(!1), this.GetItem(12)?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r ?? "")) : (this.GetItem(7)?.SetUIActive(!0), this.GetItem(12)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "RogueRes_CollectionEventLock")), e === Protocol_1.Aki.Protocol.zps.ovs ? this.GetItem(8)?.SetUIActive(!1) : (this.GetItem(8)?.SetUIActive(!0), this.X5c(t.Award, e === Protocol_1.Aki.Protocol.zps.Z6n))
+                this.GetTexture(3)
+                    .SetSizeFromTexture()
+            }), e !== Protocol_1.Aki.Protocol.zps.Z6n ? (r = (StringUtils_1.StringUtils.IsBlank(t.Desc) ? i : t)
+                .Desc, this.GetItem(7)
+                ?.SetUIActive(!1), this.GetItem(12)
+                ?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r ?? "")) : (this
+                .GetItem(7)
+                ?.SetUIActive(!0), this.GetItem(12)
+                ?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4),
+                    "RogueRes_CollectionEventLock")), e === Protocol_1.Aki.Protocol.zps.ovs ? this.GetItem(8)
+            ?.SetUIActive(!1) : (this.GetItem(8)
+                ?.SetUIActive(!0), this.X5c(t.Award, e === Protocol_1.Aki.Protocol.zps.Z6n))
     }
     X5c(e, t) {
         e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e);
@@ -141,17 +174,28 @@ class RogueIllustratedEventTabView extends UiTabViewBase_1.UiTabViewBase {
                 ItemConfigId: r[0],
                 BottomText: r[1].toString()
             };
-            this.$21 = r[0], this.N5c.Apply(i), this.N5c.SetLockBlackVisible(t), this.N5c.SetReceivableVisible(!t);
+            this.$21 = r[0], this.N5c.Apply(i), this.N5c.SetLockBlackVisible(t), this.N5c.SetReceivableVisible(!
+                t);
             break
         }
-        e = t ? "RogueRes_Lock" : "RogueRes_Unlock", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e), this.GetButton(6)?.RootUIComp.SetUIActive(!t), e = this.GetTexture(10).changeColor;
-        return this.GetTexture(10).SetChangeColor(!t, e), this.GetUiNiagara(11).GetIsActive() && !t ? this.GetUiNiagara(11).ActivateSystem(!0) : this.GetUiNiagara(11).SetUIActive(!t), !0
+        e = t ? "RogueRes_Lock" : "RogueRes_Unlock", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e),
+            this.GetButton(6)
+            ?.RootUIComp.SetUIActive(!t), e = this.GetTexture(10)
+            .changeColor;
+        return this.GetTexture(10)
+            .SetChangeColor(!t, e), this.GetUiNiagara(11)
+            .GetIsActive() && !t ? this.GetUiNiagara(11)
+            .ActivateSystem(!0) : this.GetUiNiagara(11)
+            .SetUIActive(!t), !0
     }
     $5c() {
         var e = this.Params,
             t = e.Config,
-            e = 1 === e.TabType ? ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetHaveNormalAward(t ? t.Id : 0) : ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetHaveMapAward(t ? t.Id : 0);
-        this.GetButton(13)?.RootUIComp.SetUIActive(e)
+            e = 1 === e.TabType ? ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetHaveNormalAward(t ?
+                t.Id : 0) : ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetHaveMapAward(t ? t.Id :
+                0);
+        this.GetButton(13)
+            ?.RootUIComp.SetUIActive(e)
     }
 }
 exports.RogueIllustratedEventTabView = RogueIllustratedEventTabView;

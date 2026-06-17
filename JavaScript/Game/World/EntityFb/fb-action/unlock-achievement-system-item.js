@@ -11,10 +11,12 @@ class UnlockAchievementSystemItem {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsUnlockAchievementSystemItem(e, t) {
-        return (t || new UnlockAchievementSystemItem).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new UnlockAchievementSystemItem)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsUnlockAchievementSystemItem(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new UnlockAchievementSystemItem).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new UnlockAchievementSystemItem)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class UnlockAchievementSystemItem {
         return e.endObject()
     }
     static createUnlockAchievementSystemItem(e, t, s) {
-        return UnlockAchievementSystemItem.startUnlockAchievementSystemItem(e), UnlockAchievementSystemItem.addType(e, t), UnlockAchievementSystemItem.addId(e, s), UnlockAchievementSystemItem.endUnlockAchievementSystemItem(e)
+        return UnlockAchievementSystemItem.startUnlockAchievementSystemItem(e), UnlockAchievementSystemItem.addType(
+                e, t), UnlockAchievementSystemItem.addId(e, s), UnlockAchievementSystemItem
+            .endUnlockAchievementSystemItem(e)
     }
 }
 exports.UnlockAchievementSystemItem = UnlockAchievementSystemItem;

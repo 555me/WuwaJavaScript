@@ -29,10 +29,16 @@ class BulletTraceElementPool {
                 var o = r.Get(e);
                 a?.has(o) || n.AddObjectTypeQuery(o)
             }
-            return Info_1.Info.IsBuildDevelopmentOrDebug && (t = ModelManager_1.ModelManager.BulletModel.ShowBulletTrace(l), n.SetDrawDebugTrace(t ? 2 : 0), t) && (TraceElementCommon_1.TraceElementCommon.SetTraceColor(n, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(n, ColorUtils_1.ColorUtils.LinearRed)), n
+            return Info_1.Info.IsBuildDevelopmentOrDebug && (t = ModelManager_1.ModelManager.BulletModel
+                .ShowBulletTrace(l), n.SetDrawDebugTrace(t ? 2 : 0), t) && (TraceElementCommon_1
+                .TraceElementCommon.SetTraceColor(n, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1
+                .TraceElementCommon.SetTraceHitColor(n, ColorUtils_1.ColorUtils.LinearRed)), n
         }
         const n = this.Ajo(e, r, a);
-        return Info_1.Info.IsBuildDevelopmentOrDebug && (t = ModelManager_1.ModelManager.BulletModel.ShowBulletTrace(l), n.SetDrawDebugTrace(t ? 2 : 0), t) && (TraceElementCommon_1.TraceElementCommon.SetTraceColor(n, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(n, ColorUtils_1.ColorUtils.LinearRed)), n
+        return Info_1.Info.IsBuildDevelopmentOrDebug && (t = ModelManager_1.ModelManager.BulletModel
+            .ShowBulletTrace(l), n.SetDrawDebugTrace(t ? 2 : 0), t) && (TraceElementCommon_1.TraceElementCommon
+            .SetTraceColor(n, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon
+            .SetTraceHitColor(n, ColorUtils_1.ColorUtils.LinearRed)), n
     }
     static RecycleTraceBoxElement(e) {
         e && (e.ClearCacheData(), this.Djo.push(e))
@@ -54,10 +60,12 @@ class BulletTraceElementPool {
     }
     static NewTraceElementByTraceChannel(e, t, r = !1) {
         e = UE.NewObject(e);
-        return e.WorldContextObject = GlobalData_1.GlobalData.World, e.SetTraceTypeQuery(t), e.bTraceComplex = !1, e.bIgnoreSelf = !0, e.bIsSingle = r, e
+        return e.WorldContextObject = GlobalData_1.GlobalData.World, e.SetTraceTypeQuery(t), e.bTraceComplex = !1, e
+            .bIgnoreSelf = !0, e.bIsSingle = r, e
     }
     static Clear() {
         this.Djo.length = 0, this.Rjo.length = 0, this.Ujo.length = 0
     }
-}(exports.BulletTraceElementPool = BulletTraceElementPool).Djo = new Array, BulletTraceElementPool.Rjo = new Array, BulletTraceElementPool.Ujo = new Array;
+}(exports.BulletTraceElementPool = BulletTraceElementPool)
+.Djo = new Array, BulletTraceElementPool.Rjo = new Array, BulletTraceElementPool.Ujo = new Array;
 //# sourceMappingURL=BulletTraceElementPool.js.map

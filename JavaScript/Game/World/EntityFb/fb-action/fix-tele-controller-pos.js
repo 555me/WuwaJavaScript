@@ -11,10 +11,12 @@ class FixTeleControllerPos {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsFixTeleControllerPos(e, t) {
-        return (t || new FixTeleControllerPos).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new FixTeleControllerPos)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsFixTeleControllerPos(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FixTeleControllerPos).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FixTeleControllerPos)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static startFixTeleControllerPos(e) {
         e.startObject(0)

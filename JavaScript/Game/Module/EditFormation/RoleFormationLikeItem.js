@@ -26,7 +26,8 @@ class RoleFormationLikeItem extends UiPanelBase_1.UiPanelBase {
                 if (t.W5n === e) {
                     s = t.yPc;
                     break
-                } this.GetText(1).SetText(s.toString())
+                } this.GetText(1)
+            .SetText(s.toString())
     }
 }
 exports.RoleFormationLikeItem = RoleFormationLikeItem;

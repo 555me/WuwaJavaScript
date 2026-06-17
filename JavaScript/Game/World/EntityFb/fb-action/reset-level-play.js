@@ -11,10 +11,12 @@ class ResetLevelPlay {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsResetLevelPlay(e, t) {
-        return (t || new ResetLevelPlay).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ResetLevelPlay)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsResetLevelPlay(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ResetLevelPlay).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ResetLevelPlay)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     resetLevelPlayList(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class ResetLevelPlay {
     }
     resetLevelPlayListArray() {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + e), this.bb.__vector_len(this.bb_pos + e)) : void 0
+        return e ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + e), this.bb.__vector_len(this.bb_pos + e)) : void 0
     }
     static startResetLevelPlay(e) {
         e.startObject(1)
@@ -46,7 +50,8 @@ class ResetLevelPlay {
         return e.endObject()
     }
     static createResetLevelPlay(e, t) {
-        return ResetLevelPlay.startResetLevelPlay(e), ResetLevelPlay.addResetLevelPlayList(e, t), ResetLevelPlay.endResetLevelPlay(e)
+        return ResetLevelPlay.startResetLevelPlay(e), ResetLevelPlay.addResetLevelPlayList(e, t), ResetLevelPlay
+            .endResetLevelPlay(e)
     }
 }
 exports.ResetLevelPlay = ResetLevelPlay;

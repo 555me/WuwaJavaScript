@@ -15,13 +15,16 @@ class TowerGuide {
         return this.difficulty()
     }
     get RewardItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue,
+            this)
     }
     rewarditemKey(t) {
-        return this.rewarditem(t)?.key()
+        return this.rewarditem(t)
+            ?.key()
     }
     rewarditemValue(t) {
-        return this.rewarditem(t)?.value()
+        return this.rewarditem(t)
+            ?.value()
     }
     get TrialRoleId() {
         return this.trialroleid()
@@ -33,7 +36,8 @@ class TowerGuide {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsTowerGuide(t, i) {
-        return (i || new TowerGuide).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TowerGuide)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -48,7 +52,8 @@ class TowerGuide {
     }
     rewarditem(t, i) {
         var e = this.J7.__offset(this.z7, 8);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     rewarditemLength() {
         var t = this.J7.__offset(this.z7, 8);

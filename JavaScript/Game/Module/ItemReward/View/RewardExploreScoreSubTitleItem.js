@@ -13,7 +13,8 @@ class RewardExploreScoreSubTitleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshText(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.DescriptionTextId), this.GetText(1).SetText(e.Target)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.DescriptionTextId), this.GetText(1)
+            .SetText(e.Target)
     }
 }
 exports.RewardExploreScoreSubTitleItem = RewardExploreScoreSubTitleItem;

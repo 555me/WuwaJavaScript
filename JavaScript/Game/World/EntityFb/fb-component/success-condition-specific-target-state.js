@@ -12,10 +12,13 @@ class SuccessConditionSpecificTargetState {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSuccessConditionSpecificTargetState(t, i) {
-        return (i || new SuccessConditionSpecificTargetState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SuccessConditionSpecificTargetState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSuccessConditionSpecificTargetState(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SuccessConditionSpecificTargetState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new SuccessConditionSpecificTargetState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class SuccessConditionSpecificTargetState {
     }
     conditions(t, i) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (i || new entity_state_condition_js_1.EntityStateCondition).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new entity_state_condition_js_1.EntityStateCondition)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     conditionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +54,9 @@ class SuccessConditionSpecificTargetState {
         return t.endObject()
     }
     static createSuccessConditionSpecificTargetState(t, i, e) {
-        return SuccessConditionSpecificTargetState.startSuccessConditionSpecificTargetState(t), SuccessConditionSpecificTargetState.addType(t, i), SuccessConditionSpecificTargetState.addConditions(t, e), SuccessConditionSpecificTargetState.endSuccessConditionSpecificTargetState(t)
+        return SuccessConditionSpecificTargetState.startSuccessConditionSpecificTargetState(t),
+            SuccessConditionSpecificTargetState.addType(t, i), SuccessConditionSpecificTargetState.addConditions(t,
+                e), SuccessConditionSpecificTargetState.endSuccessConditionSpecificTargetState(t)
     }
 }
 exports.SuccessConditionSpecificTargetState = SuccessConditionSpecificTargetState;

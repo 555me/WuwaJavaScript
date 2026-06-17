@@ -24,10 +24,14 @@ class ShipTowerResetView extends UiViewBase_1.UiViewBase {
         ]
     }
     Es_() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerResetView", ["DataParam", this.OpenParam])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerResetView", ["DataParam", this
+            .OpenParam
+        ])
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.Es_(), this.Ca_ = new ShipTowerResetItem_1.ShipTowerResetItem, await this.Ca_.Init(this.GetItem(0)), this.ga_ = new ShipTowerResetItem_1.ShipTowerResetItem, await this.ga_.Init(this.GetItem(1))
+        await super.OnBeforeStartAsync(), this.Es_(), this.Ca_ = new ShipTowerResetItem_1.ShipTowerResetItem,
+            await this.Ca_.Init(this.GetItem(0)), this.ga_ = new ShipTowerResetItem_1.ShipTowerResetItem,
+            await this.ga_.Init(this.GetItem(1))
     }
     OnBeforeShow() {
         var e = this.OpenParam?.StageData;

@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configPhantomBattleBadgeByActi
     CONFIG_LIST_STAT_PREFIX = "configPhantomBattleBadgeByActivityGroupId.GetConfigList(";
 exports.configPhantomBattleBadgeByActivityGroupId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (t, o, i = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,28 @@ exports.configPhantomBattleBadgeByActivityGroupId = {
             if (i) {
                 var a = KEY_PREFIX + `#${t}#${o})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(a);
-                if (C) return n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if (C) return n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), C
             }
-            if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, o, ...logPair)) {
+            if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, o, ...logPair)) {
                 const C = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["ActivityId", t], ["GroupId", o])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["ActivityId", t], [
+                            "GroupId", o
+                        ])) break;
                     var g = void 0;
-                    if ([e, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", t], ["GroupId", o]), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    g = PhantomBattleBadge_1.PhantomBattleBadge.getRootAsPhantomBattleBadge(new byte_buffer_1.ByteBuffer(new Uint8Array(g.buffer)));
+                    if ([e, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId",
+                            t], ["GroupId", o]), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...
+                            logPair), n?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon
+                        .AllConfigStatementStat.Stop();
+                    g = PhantomBattleBadge_1.PhantomBattleBadge.getRootAsPhantomBattleBadge(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(g.buffer)));
                     C.push(g)
                 }
-                return i && (a = KEY_PREFIX + `#${t}#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, C, C.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                return i && (a = KEY_PREFIX + `#${t}#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, C, C
+                        .length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(),
+                    getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

@@ -11,10 +11,12 @@ class AppointedVehicle {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsAppointedVehicle(e, t) {
-        return (t || new AppointedVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new AppointedVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsAppointedVehicle(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AppointedVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AppointedVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class AppointedVehicle {
         return e.endObject()
     }
     static createAppointedVehicle(e, t, i) {
-        return AppointedVehicle.startAppointedVehicle(e), AppointedVehicle.addType(e, t), AppointedVehicle.addVehicleId(e, i), AppointedVehicle.endAppointedVehicle(e)
+        return AppointedVehicle.startAppointedVehicle(e), AppointedVehicle.addType(e, t), AppointedVehicle
+            .addVehicleId(e, i), AppointedVehicle.endAppointedVehicle(e)
     }
 }
 exports.AppointedVehicle = AppointedVehicle;

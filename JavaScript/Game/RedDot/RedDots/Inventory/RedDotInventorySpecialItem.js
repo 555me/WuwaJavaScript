@@ -7,7 +7,9 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../RedDotBase");
 class RedDotInventorySpecialItem extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnAddCommonItemList, EventDefine_1.EEventName.OnRemoveItemRedDot, EventDefine_1.EEventName.OnResponseCommonItemFinished]
+        return [EventDefine_1.EEventName.OnAddCommonItemList, EventDefine_1.EEventName.OnRemoveItemRedDot,
+            EventDefine_1.EEventName.OnResponseCommonItemFinished
+        ]
     }
     OnCheck(e) {
         var n = ModelManager_1.ModelManager.InventoryModel.GetItemMainTypeMapping(7);

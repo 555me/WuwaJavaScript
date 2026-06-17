@@ -21,13 +21,16 @@ class ShipTowerScoreInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.s4e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Sa_)
+        await super.OnBeforeStartAsync(), this.s4e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(
+            1), this.Sa_)
     }
     OnBeforeCreate() {}
     OnStart() {}
     OnBeforeDestroy() {}
     Refresh(e) {
-        this.fGt = e, this.GetText(0).SetText(this.fGt.Title), this.s4e?.RefreshByDataAsync(this.fGt.TargetList), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, this.constructor.name, ["Refresh", this.fGt])
+        this.fGt = e, this.GetText(0)
+            .SetText(this.fGt.Title), this.s4e?.RefreshByDataAsync(this.fGt.TargetList), Log_1.Log
+        .CheckDebug() && Log_1.Log.Debug("Map", 69, this.constructor.name, ["Refresh", this.fGt])
     }
 }
 exports.ShipTowerScoreInfoItem = ShipTowerScoreInfoItem;

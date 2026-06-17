@@ -9,7 +9,10 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbFanComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.YWh = !1, this.zWh = void 0, this.JWh = !1, this.ZWh = void 0, this.f_h = !1, this.X6o = void 0, this.eQh = !1, this.tQh = void 0, this.iQh = !1, this.rQh = void 0, this.oQh = !1, this.nQh = 0, this.sQh = !1, this.aQh = 0, this.Vvh = !1, this.jvh = 0, this.hQh = !1, this.lQh = void 0, this._Qh = !1, this.cQh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.YWh = !1, this.zWh = void 0, this.JWh = !1, this
+            .ZWh = void 0, this.f_h = !1, this.X6o = void 0, this.eQh = !1, this.tQh = void 0, this.iQh = !1, this
+            .rQh = void 0, this.oQh = !1, this.nQh = 0, this.sQh = !1, this.aQh = 0, this.Vvh = !1, this.jvh = 0,
+            this.hQh = !1, this.lQh = void 0, this._Qh = !1, this.cQh = void 0
     }
     static Create(t) {
         if (t) return new FbFanComponent(t)
@@ -22,10 +25,14 @@ class FbFanComponent {
     }
     get InteractType() {
         var t, i;
-        return !this.JWh && (this.JWh = !0, t = this.FbDataInternal.interactTypeType(), i = UnionFanInteractOptionHelper_1.UnionFanInteractOptionHelper.GetUnionFanInteractOptionObject(t)) && (this.ZWh = UnionFanInteractOptionHelper_1.UnionFanInteractOptionHelper.ReadUnionFanInteractOption(t, this.FbDataInternal.interactType(i))), this.ZWh
+        return !this.JWh && (this.JWh = !0, t = this.FbDataInternal.interactTypeType(), i =
+            UnionFanInteractOptionHelper_1.UnionFanInteractOptionHelper.GetUnionFanInteractOptionObject(t)) && (
+            this.ZWh = UnionFanInteractOptionHelper_1.UnionFanInteractOptionHelper.ReadUnionFanInteractOption(t,
+                this.FbDataInternal.interactType(i))), this.ZWh
     }
     get Condition() {
-        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition())), this.X6o
+        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .condition())), this.X6o
     }
     get RotateActor() {
         return this.eQh || (this.eQh = !0, this.tQh = this.FbDataInternal.rotateActor()), this.tQh
@@ -43,7 +50,8 @@ class FbFanComponent {
         return this.Vvh || (this.Vvh = !0, this.jvh = this.FbDataInternal.targetEntityId()), this.jvh
     }
     get EffectConfig() {
-        return this.hQh || (this.hQh = !0, this.lQh = FbFanEffectConfig_1.FbFanEffectConfig.Create(this.FbDataInternal.effectConfig())), this.lQh
+        return this.hQh || (this.hQh = !0, this.lQh = FbFanEffectConfig_1.FbFanEffectConfig.Create(this
+            .FbDataInternal.effectConfig())), this.lQh
     }
     get EffectByState() {
         if (!this._Qh) {

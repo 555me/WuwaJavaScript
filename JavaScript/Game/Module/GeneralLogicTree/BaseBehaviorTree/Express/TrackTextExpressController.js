@@ -15,10 +15,12 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     GeneralLogicTreeController_1 = require("../../GeneralLogicTreeController");
 class TrackTextExpressController {
     constructor(e) {
-        this.Yre = e, this.fXt = void 0, this.pXt = new GeneralLogicTreeDefine_1.TreeTrackTextExpressionInfo, this.vXt = new Map, this.MXt = [], this.EXt = !1, this.aec = void 0, this.fXt = e.UiTrackTextInfo
+        this.Yre = e, this.fXt = void 0, this.pXt = new GeneralLogicTreeDefine_1.TreeTrackTextExpressionInfo, this
+            .vXt = new Map, this.MXt = [], this.EXt = !1, this.aec = void 0, this.fXt = e.UiTrackTextInfo
     }
     Clear() {
-        this.pXt.Clear(), this.fXt.Clear(), this.MXt.length = 0, this.vXt.clear(), ModelManager_1.ModelManager.LevelPlayModel.ChangeLevelPlayTrackRange(this.Yre.TreeConfigId, void 0), this.EndTextExpress()
+        this.pXt.Clear(), this.fXt.Clear(), this.MXt.length = 0, this.vXt.clear(), ModelManager_1.ModelManager
+            .LevelPlayModel.ChangeLevelPlayTrackRange(this.Yre.TreeConfigId, void 0), this.EndTextExpress()
     }
     EnableTrack(e, t = 0) {
         if (e) this.StartTextExpress();
@@ -32,7 +34,9 @@ class TrackTextExpressController {
     }
     SXt(e) {
         var t;
-        this.Yre?.IsTrackBoundToParent || this.EXt || (t = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, this.Yre.CreateShowData(), e, t), this.EXt = !0)
+        this.Yre?.IsTrackBoundToParent || this.EXt || (t = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1
+            .ModelManager.AutoRunModel.GetAutoRunMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .GeneralLogicTreeStartShowTrackText, this.Yre.CreateShowData(), e, t), this.EXt = !0)
     }
     EndTextExpress(e = 0) {
         2 === e ? this.vXt.clear() : this.vXt.delete(e), 0 === this.vXt.size && this.yXt(e)
@@ -65,19 +69,32 @@ class TrackTextExpressController {
     }
     yXt(e) {
         var t;
-        this.Yre?.IsTrackBoundToParent || this.EXt && (t = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText, this.Yre.TreeIncId, e, t), GeneralLogicTreeController_1.GeneralLogicTreeController.TryReleaseExpressionOccupation(this.Yre.TreeIncId), this.EXt = !1, TimerSystem_1.TimerSystem.Has(this.aec)) && TimerSystem_1.TimerSystem.Remove(this.aec)
+        this.Yre?.IsTrackBoundToParent || this.EXt && (t = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1
+            .ModelManager.AutoRunModel.GetAutoRunMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .GeneralLogicTreeEndShowTrackText, this.Yre.TreeIncId, e, t), GeneralLogicTreeController_1
+            .GeneralLogicTreeController.TryReleaseExpressionOccupation(this.Yre.TreeIncId), this.EXt = !1,
+            TimerSystem_1.TimerSystem.Has(this.aec)) && TimerSystem_1.TimerSystem.Remove(this.aec)
     }
     HJ1(e) {
-        this.Yre?.IsTrackBoundToParent || this.EXt && !e && (TimerSystem_1.TimerSystem.Has(this.aec) && TimerSystem_1.TimerSystem.Remove(this.aec), this.aec = this.hec())
+        this.Yre?.IsTrackBoundToParent || this.EXt && !e && (TimerSystem_1.TimerSystem.Has(this.aec) &&
+            TimerSystem_1.TimerSystem.Remove(this.aec), this.aec = this.hec())
     }
     hec() {
         return TimerSystem_1.TimerSystem.Delay(() => {
             var e;
-            this.EXt && (e = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeUpdateShowTrackText, this.Yre.CreateShowData(), e))
+            this.EXt && (e = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1.ModelManager
+                .AutoRunModel.GetAutoRunMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .GeneralLogicTreeUpdateShowTrackText, this.Yre.CreateShowData(), e))
         }, 100)
     }
     RQt(e, t, i) {
-        return 0 === i && t === Protocol_1.Aki.Protocol.BNs._5n && (this.Yre.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.Yre.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall) && (i = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id, this.Yre.TreeConfigId !== i) && !(!e.ContainTag(0) || e.ContainTag(2) || (t = GeneralLogicTreeController_1.GeneralLogicTreeController.GetNodeTrackText(this.Yre.TreeIncId, e.NodeId), StringUtils_1.StringUtils.IsEmpty(t)) || (ModelManager_1.ModelManager.GeneralLogicTreeModel.SaveUpdateInfo(this.Yre.TreeIncId, e.NodeId), 0))
+        return 0 === i && t === Protocol_1.Aki.Protocol.BNs._5n && (this.Yre.BtType === Protocol_1.Aki.Protocol.hps
+            .Proto_BtTypeQuest || this.Yre.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall) && (i =
+            ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()
+            ?.Id, this.Yre.TreeConfigId !== i) && !(!e.ContainTag(0) || e.ContainTag(2) || (t =
+            GeneralLogicTreeController_1.GeneralLogicTreeController.GetNodeTrackText(this.Yre.TreeIncId, e
+                .NodeId), StringUtils_1.StringUtils.IsEmpty(t)) || (ModelManager_1.ModelManager
+            .GeneralLogicTreeModel.SaveUpdateInfo(this.Yre.TreeIncId, e.NodeId), 0))
     }
     jJ1(e, t) {
         if (e instanceof LogicNodeBase_1.LogicNodeBase) switch (t) {
@@ -92,14 +109,18 @@ class TrackTextExpressController {
     }
     IXt(i, e) {
         var t = this.MXt.findIndex((e, t) => e.SourceOfAdd === i);
-        if (e) t < 0 ? this.MXt.push(new GeneralLogicTreeDefine_1.BtCustomUiConfig(i, e)) : this.MXt[t].CustomUiConfig = e;
+        if (e) t < 0 ? this.MXt.push(new GeneralLogicTreeDefine_1.BtCustomUiConfig(i, e)) : this.MXt[t]
+            .CustomUiConfig = e;
         else {
             if (t < 0) return;
             this.MXt.splice(t, 1)
         }
         this.Yre.RemoveTag(11), this.Yre.RemoveTag(12);
         let s = void 0;
-        0 !== this.MXt.length ? (this.Yre.AddTag(11), e = this.MXt[this.MXt.length - 1].CustomUiConfig, this.pXt.CopyConfig(e), s = e.TrackRadius?.TrackRadius, e.UiType === IQuest_1.EQuestScheduleUiType.LevelPlay && this.Yre.AddTag(12), this.fXt.Clear(), this.fXt.CopyConfig(e)) : this.TXt(), ModelManager_1.ModelManager.LevelPlayModel.ChangeLevelPlayTrackRange(this.Yre.TreeConfigId, s)
+        0 !== this.MXt.length ? (this.Yre.AddTag(11), e = this.MXt[this.MXt.length - 1].CustomUiConfig, this.pXt
+                .CopyConfig(e), s = e.TrackRadius?.TrackRadius, e.UiType === IQuest_1.EQuestScheduleUiType
+                .LevelPlay && this.Yre.AddTag(12), this.fXt.Clear(), this.fXt.CopyConfig(e)) : this.TXt(),
+            ModelManager_1.ModelManager.LevelPlayModel.ChangeLevelPlayTrackRange(this.Yre.TreeConfigId, s)
     }
     TXt() {
         this.fXt.Clear();
@@ -119,7 +140,8 @@ class TrackTextExpressController {
     }
     LXt(e, t) {
         var i = "TaskOccupyGeneralDes_1001";
-        this.fXt.Clear(), 1 !== t || StringUtils_1.StringUtils.IsBlank(PublicUtil_1.PublicUtil.GetConfigTextByKey(i)) || (this.fXt.SetMainTitle({
+        this.fXt.Clear(), 1 !== t || StringUtils_1.StringUtils.IsBlank(PublicUtil_1.PublicUtil.GetConfigTextByKey(
+            i)) || (this.fXt.SetMainTitle({
             TidTitle: i,
             QuestScheduleType: {
                 Type: IQuest_1.EQuestScheduleType.None

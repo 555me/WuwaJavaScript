@@ -63,38 +63,55 @@ class InfoDisplayTypeTwoView extends UiTickViewBase_1.UiTickViewBase {
         this.Iye?.Clear(), this.ovt?.Clear(), this.Iye = void 0, this.ovt = void 0;
         var e = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayPictures(e),
             t = this.GetItem(1);
-        (e.length < this.gai ? (this.ovt = new NoCircleAttachView_1.NoCircleAttachView(t.GetOwner()), this.ovt.CreateItems(this.GetItem(0).GetOwner(), PICTURE_DISTANCE, this.fai), this.ovt.DisableDragEvent(), this.ovt) : (this.Iye = new CircleAttachView_1.CircleAttachView(t.GetOwner()), this.Iye.CreateItems(this.GetItem(0).GetOwner(), PICTURE_DISTANCE, this.Uye), this.Iye.DisableDragEvent(), this.Iye)).ReloadView(e.length, e), this.dai = e.length, this.GetItem(0).SetUIActive(!1), this.Mai()
+        (e.length < this.gai ? (this.ovt = new NoCircleAttachView_1.NoCircleAttachView(t.GetOwner()), this.ovt
+            .CreateItems(this.GetItem(0)
+                .GetOwner(), PICTURE_DISTANCE, this.fai), this.ovt.DisableDragEvent(), this.ovt) : (this
+            .Iye = new CircleAttachView_1.CircleAttachView(t.GetOwner()), this.Iye.CreateItems(this.GetItem(
+                    0)
+                .GetOwner(), PICTURE_DISTANCE, this.Uye), this.Iye.DisableDragEvent(), this.Iye))
+        .ReloadView(e.length, e), this.dai = e.length, this.GetItem(0)
+            .SetUIActive(!1), this.Mai()
     }
     vai(e) {
-        e = 1 < ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayPictures(e).length;
-        this.GetItem(8).SetUIActive(e), this.GetItem(9).SetUIActive(e)
+        e = 1 < ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayPictures(e)
+            .length;
+        this.GetItem(8)
+            .SetUIActive(e), this.GetItem(9)
+            .SetUIActive(e)
     }
     Hxt(e) {
         this.l7e(e), this.Mai()
     }
     l7e(e) {
         var t = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayTitle(e),
-            t = (this.GetText(6).SetText(t), ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayDesc(e));
-        this.GetText(5).SetText(t)
+            t = (this.GetText(6)
+                .SetText(t), ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayDesc(e));
+        this.GetText(5)
+            .SetText(t)
     }
     pai(e) {
         void 0 !== this.ovt ? this.ovt.AttachToNextItem(e) : void 0 !== this.Iye && this.Iye.AttachToNextItem(e)
     }
     Cai(e) {
-        void 0 !== this.ovt ? this.ovt?.ScrollToItem(e) : void 0 !== this.Iye && this.Iye?.ScrollToItem(e), this.Mai()
+        void 0 !== this.ovt ? this.ovt?.ScrollToItem(e) : void 0 !== this.Iye && this.Iye?.ScrollToItem(e), this
+            .Mai()
     }
     Mai() {
         let e = 0;
-        void 0 !== this.ovt ? e = this.ovt.GetCurrentSelectIndex() : void 0 !== this.Iye && (e = this.Iye.GetCurrentSelectIndex());
+        void 0 !== this.ovt ? e = this.ovt.GetCurrentSelectIndex() : void 0 !== this.Iye && (e = this.Iye
+            .GetCurrentSelectIndex());
         var t = e + 1 + "/" + this.dai;
-        this.GetText(2).SetText(t)
+        this.GetText(2)
+            .SetText(t)
     }
     OnBeforeDestroy() {
         var e = ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId();
-        InfoDisplayController_1.InfoDisplayController.RequestReadDisplayInfo(e), this.Iye?.Clear(), this.ovt?.Clear()
+        InfoDisplayController_1.InfoDisplayController.RequestReadDisplayInfo(e), this.Iye?.Clear(), this.ovt
+            ?.Clear()
     }
     async OnBeforeHideAsync() {
-        this.OpenParam?.FadeBeforeHide && await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3)
+        this.OpenParam?.FadeBeforeHide && await ControllerHolder_1.ControllerHolder.LevelLoadingController
+            .WaitOpenLoading(0, 3)
     }
 }
 exports.InfoDisplayTypeTwoView = InfoDisplayTypeTwoView;

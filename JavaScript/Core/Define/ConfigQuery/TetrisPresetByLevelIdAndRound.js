@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configTetrisPresetByLevelIdAnd
     CONFIG_LIST_STAT_PREFIX = "configTetrisPresetByLevelIdAndRound.GetConfigList(";
 exports.configTetrisPresetByLevelIdAndRound = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (e, o, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,29 @@ exports.configTetrisPresetByLevelIdAndRound = {
             if (n) {
                 var r = KEY_PREFIX + `#${e}#${o})`;
                 const f = ConfigCommon_1.ConfigCommon.GetConfig(r);
-                if (f) return t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), f
+                if (f) return t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), f
             }
-            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, e, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, o, ...logPair)) {
+            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, e, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, o, ...logPair)) {
                 const f = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["LevelId", e], ["Round", o])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["LevelId", e], [
+                            "Round", o
+                        ])) break;
                     var C = void 0;
-                    if ([i, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["LevelId", e], ["Round", o]), !i) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    C = TetrisPreset_1.TetrisPreset.getRootAsTetrisPreset(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
+                    if ([i, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["LevelId", e], [
+                            "Round", o
+                        ]), !i) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    C = TetrisPreset_1.TetrisPreset.getRootAsTetrisPreset(new byte_buffer_1.ByteBuffer(
+                        new Uint8Array(C.buffer)));
                     f.push(C)
                 }
-                return n && (r = KEY_PREFIX + `#${e}#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(r, f, f.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), f
+                return n && (r = KEY_PREFIX + `#${e}#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(r, f, f
+                        .length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(),
+                    getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), f
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

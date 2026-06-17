@@ -18,20 +18,25 @@ class PhantomArenaSealItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.$xt)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence
+            .BindOnEndSequenceEvent(this.$xt)
     }
     OnBeforeDestroy() {
         this.Sequence.Clear()
     }
     async ShowSeal(e) {
-        this.IsInSeal ? await this.SetSealText(e) : (this.IsInSeal = !0, this.SetActive(!0), this.GetText(0).SetText(e.toString()), e = new CustomPromise_1.CustomPromise, await this.Sequence.PlaySequenceAsync("Lock", e))
+        this.IsInSeal ? await this.SetSealText(e) : (this.IsInSeal = !0, this.SetActive(!0), this.GetText(0)
+            .SetText(e.toString()), e = new CustomPromise_1.CustomPromise, await this.Sequence
+            .PlaySequenceAsync("Lock", e))
     }
     async HideSeal() {
         var e;
-        this.IsInSeal && (this.IsInSeal = !1, e = new CustomPromise_1.CustomPromise, await this.Sequence.PlaySequenceAsync("Unlock", e))
+        this.IsInSeal && (this.IsInSeal = !1, e = new CustomPromise_1.CustomPromise, await this.Sequence
+            .PlaySequenceAsync("Unlock", e))
     }
     async SetSealText(e) {
-        this.GetText(0).SetText(e.toString());
+        this.GetText(0)
+            .SetText(e.toString());
         e = new CustomPromise_1.CustomPromise;
         await this.Sequence.PlaySequenceAsync("Switch", e)
     }

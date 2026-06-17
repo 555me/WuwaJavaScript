@@ -7,7 +7,9 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckRoleOwned extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, r) {
         var a;
-        return !!e.LimitParams && !!(a = e.LimitParams.get("Owned")) && !!(e = e.LimitParams.get("RoleId")) && (e = parseInt(e), a = 1 === parseInt(a), ModelManager_1.ModelManager.RoleModel.IsRoleOwned(e) === a)
+        return !!e.LimitParams && !!(a = e.LimitParams.get("Owned")) && !!(e = e.LimitParams.get("RoleId")) && (
+            e = parseInt(e), a = 1 === parseInt(a), ModelManager_1.ModelManager.RoleModel.IsRoleOwned(e) ===
+            a)
     }
 }
 exports.LevelConditionCheckRoleOwned = LevelConditionCheckRoleOwned;

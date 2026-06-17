@@ -28,17 +28,26 @@ class SortModel extends ModelBase_1.ModelBase {
         this.CUt.SortDataByData(e, o, a, t)
     }
     GetSortConfigData(e, o, a) {
-        if (ConfigManager_1.ConfigManager.SortConfig.IsConfigSortSave(e, o)) return e = ConfigManager_1.ConfigManager.SortConfig.GetConfigSortFormatId(e, o, a), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SortConfig)?.get(e)
+        if (ConfigManager_1.ConfigManager.SortConfig.IsConfigSortSave(e, o)) return e = ConfigManager_1
+            .ConfigManager.SortConfig.GetConfigSortFormatId(e, o, a), LocalStorage_1.LocalStorage.GetPlayer(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.SortConfig)
+            ?.get(e)
     }
     SetSortConfigData(o, a, t, r) {
         if (ConfigManager_1.ConfigManager.SortConfig.IsConfigSortSave(o, a)) {
             o = ConfigManager_1.ConfigManager.SortConfig.GetConfigSortFormatId(o, a, r);
-            let e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SortConfig);
-            (e = e || new Map).set(o, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SortConfig, e)
+            let e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .SortConfig);
+            (e = e || new Map)
+            .set(o, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .SortConfig, e)
         }
     }
     ClearSortConfigData(e, o, a) {
-        ConfigManager_1.ConfigManager.SortConfig.IsConfigSortSave(e, o) && (e = ConfigManager_1.ConfigManager.SortConfig.GetConfigSortFormatId(e, o, a), o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SortConfig)) && (o.delete(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SortConfig, o))
+        ConfigManager_1.ConfigManager.SortConfig.IsConfigSortSave(e, o) && (e = ConfigManager_1.ConfigManager
+            .SortConfig.GetConfigSortFormatId(e, o, a), o = LocalStorage_1.LocalStorage.GetPlayer(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.SortConfig)) && (o.delete(e), LocalStorage_1
+            .LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SortConfig, o))
     }
 }
 exports.SortModel = SortModel;

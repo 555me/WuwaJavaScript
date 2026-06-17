@@ -11,10 +11,12 @@ class HackManagementComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHackManagementComponent(t, e) {
-        return (e || new HackManagementComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HackManagementComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHackManagementComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HackManagementComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HackManagementComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class HackManagementComponent {
         return t.endObject()
     }
     static createHackManagementComponent(t, e, n, a) {
-        return HackManagementComponent.startHackManagementComponent(t), HackManagementComponent.addDisabled(t, e), HackManagementComponent.addMaxHackingCount(t, n), HackManagementComponent.addValidDistance(t, a), HackManagementComponent.endHackManagementComponent(t)
+        return HackManagementComponent.startHackManagementComponent(t), HackManagementComponent.addDisabled(t, e),
+            HackManagementComponent.addMaxHackingCount(t, n), HackManagementComponent.addValidDistance(t, a),
+            HackManagementComponent.endHackManagementComponent(t)
     }
 }
 exports.HackManagementComponent = HackManagementComponent;

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbFightInteractComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Cjh = !1, this._an = 0, this.gjh = !1, this.fjh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Cjh = !1, this._an = 0, this.gjh = !1, this
+            .fjh = void 0
     }
     static Create(t) {
         if (t) return new FbFightInteractComponent(t)
@@ -17,7 +18,8 @@ class FbFightInteractComponent {
         return this.Cjh || (this.Cjh = !0, this._an = this.FbDataInternal.lockRange()), this._an
     }
     get LockOffset() {
-        return this.gjh || (this.gjh = !0, this.fjh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.lockOffset())), this.fjh
+        return this.gjh || (this.gjh = !0, this.fjh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .lockOffset())), this.fjh
     }
 }
 exports.FbFightInteractComponent = FbFightInteractComponent;

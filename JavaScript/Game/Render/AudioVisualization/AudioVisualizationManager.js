@@ -14,9 +14,16 @@ class AudioVisualizationManager {
         return this.Yar || (this.Yar = new AudioVisualizationManager, this.Yar.Initialize()), this.Yar
     }
     LoadAssets() {
-        ResourceSystem_1.ResourceSystem.LoadAsync("/Game/Aki/Audio/AudioVisualization/Data/DA_AudioVisualizationGlobalConfigs.DA_AudioVisualizationGlobalConfigs", UE.PDA_AudioVisualizationGlobalConfigs_C, (i, o) => {
-            i?.IsValid() ? (this.GlobalConfig = i, this.MaterialParametersCollectionFile = i.MPCFile, this.MaterialParametersCollectionFile?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 25, "音频可视化缺失MPC文件")) : Log_1.Log.CheckError() && Log_1.Log.Error("Render", 25, "音频可视化未找到全局配置文件", ["path", "/Game/Aki/Audio/AudioVisualization/Data/DA_AudioVisualizationGlobalConfigs.DA_AudioVisualizationGlobalConfigs"])
-        })
+        ResourceSystem_1.ResourceSystem.LoadAsync(
+            "/Game/Aki/Audio/AudioVisualization/Data/DA_AudioVisualizationGlobalConfigs.DA_AudioVisualizationGlobalConfigs",
+            UE.PDA_AudioVisualizationGlobalConfigs_C, (i, o) => {
+                i?.IsValid() ? (this.GlobalConfig = i, this.MaterialParametersCollectionFile = i.MPCFile, this
+                    .MaterialParametersCollectionFile?.IsValid() || Log_1.Log.CheckError() && Log_1.Log
+                    .Error("Render", 25, "音频可视化缺失MPC文件")) : Log_1.Log.CheckError() && Log_1.Log.Error(
+                    "Render", 25, "音频可视化未找到全局配置文件", ["path",
+                        "/Game/Aki/Audio/AudioVisualization/Data/DA_AudioVisualizationGlobalConfigs.DA_AudioVisualizationGlobalConfigs"
+                    ])
+            })
     }
     Initialize() {
         this.InstanceActors = new Map, this.LoadAssets()
@@ -37,5 +44,6 @@ class AudioVisualizationManager {
     Tick(i) {
         AudioVisualizationManager.xW.Start(), AudioVisualizationManager.xW.Stop()
     }
-}(exports.AudioVisualizationManager = AudioVisualizationManager).Yar = void 0, AudioVisualizationManager.xW = Stats_1.Stat.Create("AudioVisualizationManager.Tick");
+}(exports.AudioVisualizationManager = AudioVisualizationManager)
+.Yar = void 0, AudioVisualizationManager.xW = Stats_1.Stat.Create("AudioVisualizationManager.Tick");
 //# sourceMappingURL=AudioVisualizationManager.js.map

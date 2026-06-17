@@ -25,7 +25,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configWeekCardByPayGiftId.Init
     CONFIG_LIST_STAT_PREFIX = "configWeekCardByPayGiftId.GetConfigList(";
 exports.configWeekCardByPayGiftId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -35,13 +36,19 @@ exports.configWeekCardByPayGiftId = {
             if (n) {
                 var e = KEY_PREFIX + `#${o})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (C) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if (C) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), C
             }
-            if (t = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["PayGiftId", o])) {
+            if (t = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["PayGiftId", o])) {
                 e = void 0;
-                if ([t, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["PayGiftId", o]), t) {
-                    const C = WeekCard_1.WeekCard.getRootAsWeekCard(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return n && (t = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if ([t, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["PayGiftId", o]),
+                    t) {
+                    const C = WeekCard_1.WeekCard.getRootAsWeekCard(new byte_buffer_1.ByteBuffer(new Uint8Array(
+                        e.buffer)));
+                    return n && (t = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, C)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
@@ -56,18 +63,26 @@ exports.configWeekCardByPayGiftId = {
             if (n) {
                 var e = KEY_PREFIX + `#${o})`;
                 const a = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (a) return i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if (a) return i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), a
             }
             if (t = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair)) {
                 const a = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["PayGiftId", o])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["PayGiftId", o]))
+                        break;
                     var C = void 0;
-                    if ([t, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["PayGiftId", o]), !t) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    C = WeekCard_1.WeekCard.getRootAsWeekCard(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
+                    if ([t, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["PayGiftId",
+                        o]), !t) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    C = WeekCard_1.WeekCard.getRootAsWeekCard(new byte_buffer_1.ByteBuffer(new Uint8Array(C
+                        .buffer)));
                     a.push(C)
                 }
-                return n && (e = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, a, a.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                return n && (e = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, a, a.length)),
+                    ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat
+                    ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

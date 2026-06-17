@@ -74,7 +74,8 @@ class TrapDefenseAuxiliary {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsTrapDefenseAuxiliary(t, s) {
-        return (s || new TrapDefenseAuxiliary).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new TrapDefenseAuxiliary)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -83,7 +84,8 @@ class TrapDefenseAuxiliary {
     desc(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetDescargsAt(t) {
         return this.descargs(t)
@@ -91,7 +93,8 @@ class TrapDefenseAuxiliary {
     descargs(t, s) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     descargsLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -100,7 +103,8 @@ class TrapDefenseAuxiliary {
     descdetail(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetDescdetailargsAt(t) {
         return this.descdetailargs(t)
@@ -108,7 +112,8 @@ class TrapDefenseAuxiliary {
     descdetailargs(t, s) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     descdetailargsLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -135,7 +140,9 @@ class TrapDefenseAuxiliary {
     }
     initbuffsArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     level() {
         var t = this.J7.__offset(this.z7, 20);
@@ -148,7 +155,8 @@ class TrapDefenseAuxiliary {
     branchdesc(t) {
         var s = this.J7.__offset(this.z7, 24),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetBranchdescargsAt(t) {
         return this.branchdescargs(t)
@@ -156,7 +164,8 @@ class TrapDefenseAuxiliary {
     branchdescargs(t, s) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     branchdescargsLength() {
         var t = this.J7.__offset(this.z7, 26);
@@ -187,7 +196,9 @@ class TrapDefenseAuxiliary {
     }
     initskillsArray() {
         var t = this.J7.__offset(this.z7, 34);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     initproperty() {
         var t = this.J7.__offset(this.z7, 36);
@@ -210,7 +221,9 @@ class TrapDefenseAuxiliary {
     }
     cueidsArray() {
         var t = this.J7.__offset(this.z7, 40);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetCdcueidAt(t) {
         return this.cdcueid(t)
@@ -225,7 +238,9 @@ class TrapDefenseAuxiliary {
     }
     cdcueidArray() {
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetReadycueidAt(t) {
         return this.readycueid(t)
@@ -240,7 +255,9 @@ class TrapDefenseAuxiliary {
     }
     readycueidArray() {
         var t = this.J7.__offset(this.z7, 44);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.TrapDefenseAuxiliary = TrapDefenseAuxiliary;

@@ -11,16 +11,19 @@ class EntityAddListener {
         }
     }
     Init(t, e) {
-        this.tZ || (this.tZ = !0, this.hMp = t, this.lMp = e, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.Jpe))
+        this.tZ || (this.tZ = !0, this.hMp = t, this.lMp = e, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .AddEntity, this.Jpe))
     }
     Clear() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Jpe), this.hMp = void 0, this.lMp = void 0
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Jpe), this.hMp = void 0, this
+            .lMp = void 0
     }
     static ListenMonsterAddOnce(e, i = 0) {
         const s = new EntityAddListener;
         let n = !1;
         return s.Init(t => {
-            n || t.Id !== i && (t.Entity?.GetComponent(0))?.IsMonster() && (n = !0, s.Clear(), e(t))
+            n || t.Id !== i && (t.Entity?.GetComponent(0))
+                ?.IsMonster() && (n = !0, s.Clear(), e(t))
         }), () => {
             n || (n = !0, s.Clear())
         }

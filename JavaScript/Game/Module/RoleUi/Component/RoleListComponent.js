@@ -14,17 +14,24 @@ const UE = require("ue"),
     RoleListItem_1 = require("./RoleListItem");
 class RoleListComponent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollView = void 0, this.RoleViewAgent = void 0, this.DataList = void 0, this.RoleSystemUiParams = void 0, this.nFe = () => {
-            var e = new RoleListItem_1.RoleListItem;
-            return e.ToggleCallBack = this.n1o, e.CanToggleExecuteChange = this.A5e, e
-        }, this.A5e = e => this.ScrollView.GetGenericLayout().GetSelectedGridIndex() !== e && !UiCameraAnimationManager_1.UiCameraAnimationManager.IsPlayingAnimation(), this.n1o = e => {
-            this.ScrollView.GetGenericLayout().SelectGridProxy(e), this.RoleViewAgent.SetCurSelectRoleId(this.CurSelectDataId);
-            e = this.RoleViewAgent.GetCurSelectRoleData();
-            RoleController_1.RoleController.OnSelectedRoleChange(this.CurSelectDataId, e.GetRoleSkinId()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleSystemChangeRole, this.CurSelectDataId)
-        }
+        super(...arguments), this.ScrollView = void 0, this.RoleViewAgent = void 0, this.DataList = void 0, this
+            .RoleSystemUiParams = void 0, this.nFe = () => {
+                var e = new RoleListItem_1.RoleListItem;
+                return e.ToggleCallBack = this.n1o, e.CanToggleExecuteChange = this.A5e, e
+            }, this.A5e = e => this.ScrollView.GetGenericLayout()
+            .GetSelectedGridIndex() !== e && !UiCameraAnimationManager_1.UiCameraAnimationManager
+            .IsPlayingAnimation(), this.n1o = e => {
+                this.ScrollView.GetGenericLayout()
+                    .SelectGridProxy(e), this.RoleViewAgent.SetCurSelectRoleId(this.CurSelectDataId);
+                e = this.RoleViewAgent.GetCurSelectRoleData();
+                RoleController_1.RoleController.OnSelectedRoleChange(this.CurSelectDataId, e.GetRoleSkinId()),
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleSystemChangeRole, this
+                        .CurSelectDataId)
+            }
     }
     get CurSelectDataId() {
-        var e = this.ScrollView.GetGenericLayout().GetSelectedGridIndex();
+        var e = this.ScrollView.GetGenericLayout()
+            .GetSelectedGridIndex();
         return !this.DataList || e < 0 || e >= this.DataList.length ? 0 : this.DataList[e].RoleDataId
     }
     GetSelfScrollView() {
@@ -36,7 +43,9 @@ class RoleListComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.RoleViewAgent = this.OpenParam, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleListComponent"]) : this.ScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.nFe)
+        this.RoleViewAgent = this.OpenParam, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1.Log
+            .Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleListComponent"]) : this.ScrollView =
+            new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.nFe)
     }
     UnBindRedDot() {
         RedDotController_1.RedDotController.UnBindRedDot("RoleSystemRoleList")
@@ -48,13 +57,16 @@ class RoleListComponent extends UiPanelBase_1.UiPanelBase {
         var t = [];
         for (const o of e) {
             var i = new RoleListItem_1.RoleListItemData;
-            i.RoleDataId = o, i.NeedShowTrial = this.RoleSystemUiParams?.RoleListNeedTrial ?? !0, i.NeedRedDot = this.RoleSystemUiParams?.RoleListRedDot ?? !1, i.TeamPositionType = this.RoleViewAgent?.TeamPositionType ?? 0, i.Source = this.RoleViewAgent?.Source ?? 0, t.push(i)
+            i.RoleDataId = o, i.NeedShowTrial = this.RoleSystemUiParams?.RoleListNeedTrial ?? !0, i.NeedRedDot =
+                this.RoleSystemUiParams?.RoleListRedDot ?? !1, i.TeamPositionType = this.RoleViewAgent
+                ?.TeamPositionType ?? 0, i.Source = this.RoleViewAgent?.Source ?? 0, t.push(i)
         }
         this.DataList = t, await this.ScrollView.RefreshByDataAsync(t)
     }
     SetCurSelection(t) {
         var e = this.DataList.findIndex(e => e.RoleDataId === t);
-        e < 0 || e >= this.DataList.length || (this.n1o(e), (e = this.ScrollView.GetItemByIndex(e)) && this.ScrollView.ScrollTo(e))
+        e < 0 || e >= this.DataList.length || (this.n1o(e), (e = this.ScrollView.GetItemByIndex(e)) && this
+            .ScrollView.ScrollTo(e))
     }
 }
 exports.RoleListComponent = RoleListComponent;

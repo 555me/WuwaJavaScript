@@ -13,12 +13,17 @@ class FloroRanchStageStartTask extends FloroRanchDailyTaskBase_1.FloroRanchDaily
         super(), this.Ymu = void 0, this.Ymu = e
     }
     OnExecute() {
-        ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnStageStart(this.Ymu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchStageStartTaskBeforeFinish, !1), UiManager_1.UiManager.OpenView("FloroRanchPhaseTargetView", {
-            StageStartData: this.Ymu,
-            CloseCallback: async () => {
-                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchStageStartTaskBeforeFinish, !0), await ControllerHolder_1.ControllerHolder.GuideController.WaitForCurrentTutorialFinish(), this.Complete()
-            }
-        })
+        ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnStageStart(this.Ymu), EventSystem_1.EventSystem
+            .Emit(EventDefine_1.EEventName.OnFloroRanchStageStartTaskBeforeFinish, !1), UiManager_1.UiManager
+            .OpenView("FloroRanchPhaseTargetView", {
+                StageStartData: this.Ymu,
+                CloseCallback: async () => {
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                            .OnFloroRanchStageStartTaskBeforeFinish, !0), await ControllerHolder_1
+                        .ControllerHolder.GuideController.WaitForCurrentTutorialFinish(), this
+                        .Complete()
+                }
+            })
     }
 }
 exports.FloroRanchStageStartTask = FloroRanchStageStartTask;

@@ -15,13 +15,16 @@ const Log_1 = require("../../../Core/Common/Log"),
     WeaponInstance_1 = require("./WeaponInstance");
 class WeaponModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Lko = new Map, this.Dko = new Map, this.Rko = 0, this.BlueprintWeaponBreachLevel = 0, this.BlueprintWeaponEquippedRoleId = 0, this.LevelUpConfirmTipsNotShow = !1, this.Uko = (e, t) => t.QualityId - e.QualityId
+        super(...arguments), this.Lko = new Map, this.Dko = new Map, this.Rko = 0, this
+            .BlueprintWeaponBreachLevel = 0, this.BlueprintWeaponEquippedRoleId = 0, this
+            .LevelUpConfirmTipsNotShow = !1, this.Uko = (e, t) => t.QualityId - e.QualityId
     }
     AddWeaponData(e) {
         var e = this.CreateWeaponInstance(e),
             t = e.GetIncId(),
             n = (this.Lko.set(t, e), e.HasRole());
-        n && (n = e.GetRoleId(), this.Dko.set(n, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 43, "武器设置", ["roleId", n], ["incId", t])
+        n && (n = e.GetRoleId(), this.Dko.set(n, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 43,
+            "武器设置", ["roleId", n], ["incId", t])
     }
     RemoveWeaponData(e) {
         var t = this.Lko.get(e);
@@ -49,11 +52,17 @@ class WeaponModel extends ModelBase_1.ModelBase {
     }
     GetWeaponDataByRoleDataId(e, t = !0) {
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e, t);
-        return t.IsTrialRole() || t.IsOnlineRole() ? t.GetWeaponData() : void 0 !== (t = this.GetWeaponInstanceByRoleId(e)) ? t : void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "获取不到武器数据", ["roleDataId", e]))
+        return t.IsTrialRole() || t.IsOnlineRole() ? t.GetWeaponData() : void 0 !== (t = this
+            .GetWeaponInstanceByRoleId(e)) ? t : void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58,
+            "获取不到武器数据", ["roleDataId", e]))
     }
     GetWeaponIdByRoleDataId(e) {
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
-        return t ? t.IsTrialRole() ? t.GetWeaponData().GetItemId() : void 0 !== (t = this.GetWeaponInstanceByRoleId(e)) ? t.GetItemId() : void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "获取不到武器数据", ["roleDataId", e])) : ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).InitWeaponItemId
+        return t ? t.IsTrialRole() ? t.GetWeaponData()
+            .GetItemId() : void 0 !== (t = this.GetWeaponInstanceByRoleId(e)) ? t.GetItemId() : void(Log_1.Log
+                .CheckError() && Log_1.Log.Error("Role", 58, "获取不到武器数据", ["roleDataId", e])) : ConfigManager_1
+            .ConfigManager.RoleConfig.GetRoleConfig(e)
+            .InitWeaponItemId
     }
     GetWeaponInstanceByRoleId(e) {
         e = this.Dko.get(e);
@@ -70,13 +79,16 @@ class WeaponModel extends ModelBase_1.ModelBase {
                 this.ChangeWeaponEquip(n, t)
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EquipWeapon);
-            for (const r of e) 0 < r.mjn && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponRoleEquipChanged, r.mjn)
+            for (const r of e) 0 < r.mjn && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .WeaponRoleEquipChanged, r.mjn)
         }
     }
     WeaponLevelUpResponse(e) {
-        this.SetWeaponLevelData(e.w5n, e.gjn, e.Cjn), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponLevelUp);
+        this.SetWeaponLevelData(e.w5n, e.gjn, e.Cjn), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .WeaponLevelUp);
         var t = this.Lko.get(e.w5n);
-        t?.HasRole() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponRoleLevelUp, t.GetRoleId()), this.wOo(e._vs)
+        t?.HasRole() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponRoleLevelUp, t
+        .GetRoleId()), this.wOo(e._vs)
     }
     wOo(e) {
         var t = [];
@@ -92,14 +104,21 @@ class WeaponModel extends ModelBase_1.ModelBase {
     ChangeWeaponEquip(e, t) {
         var n = this.Lko.get(e),
             o = n.GetRoleId();
-        0 < o && (this.Dko.set(o, 0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 43, "武器设置", ["lastRoleId", o], ["incId", 0]), n.SetRoleId(t), 0 < t && (this.Dko.set(t, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 43, "武器设置", ["roleId", t], ["incId", e])
+        0 < o && (this.Dko.set(o, 0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 43, "武器设置", [
+                "lastRoleId", o
+            ], ["incId", 0]), n.SetRoleId(t), 0 < t && (this.Dko.set(t, e), Log_1.Log.CheckInfo()) && Log_1.Log
+            .Info("Role", 43, "武器设置", ["roleId", t], ["incId", e])
     }
     GetCurveValue(e, t, n, o) {
-        return t * ((ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponPropertyGrowthConfig(e, n, o)?.CurveValue ?? 0) / WeaponDefine_1.WEAPON_CURVE_RATION)
+        return t * ((ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponPropertyGrowthConfig(e, n, o)
+            ?.CurveValue ?? 0) / WeaponDefine_1.WEAPON_CURVE_RATION)
     }
     GetWeaponListFromReplace(e) {
         var t = [];
-        for (const n of ModelManager_1.ModelManager.InventoryModel.GetWeaponItemDataList()) this.GetWeaponDataByIncId(n.GetUniqueId()).GetWeaponConfig().WeaponType === e && t.push(n);
+        for (const n of ModelManager_1.ModelManager.InventoryModel.GetWeaponItemDataList()) this
+            .GetWeaponDataByIncId(n.GetUniqueId())
+            .GetWeaponConfig()
+            .WeaponType === e && t.push(n);
         return t
     }
     GetResonanceMaterialList(e) {
@@ -107,8 +126,11 @@ class WeaponModel extends ModelBase_1.ModelBase {
             n = this.GetWeaponDataByIncId(e),
             o = n.GetItemId(),
             r = [];
-        for (const a of t.GetItemDataBaseByMainType(2)) a.GetConfigId() !== o || a.GetUniqueId() === e || this.GetWeaponDataByIncId(a.GetUniqueId()).HasRole() || r.push(a);
-        n = n.GetResonanceConfig().AlternativeConsume;
+        for (const a of t.GetItemDataBaseByMainType(2)) a.GetConfigId() !== o || a.GetUniqueId() === e || this
+            .GetWeaponDataByIncId(a.GetUniqueId())
+            .HasRole() || r.push(a);
+        n = n.GetResonanceConfig()
+            .AlternativeConsume;
         if (n && 0 < n.length)
             for (const i of n)
                 for (const s of t.GetItemDataBaseByConfigId(i)) r.push(s);
@@ -116,12 +138,15 @@ class WeaponModel extends ModelBase_1.ModelBase {
     }
     GetWeaponExpMaterialList() {
         var e, t = [];
-        for (const n of ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByMainType(2)) 4 === n.GetType() && (e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(n.GetConfigId())) && t.push(e);
+        for (const n of ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByMainType(2)) 4 === n
+            .GetType() && (e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(n.GetConfigId())) && t.push(
+            e);
         return t.sort((e, t) => t.QualityId - e.QualityId), t
     }
     GetCanChangeMaterialList(e) {
         var t = new Map,
-            n = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.ItemConfig.GetConfigListByItemType(4));
+            n = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.ItemConfig
+                .GetConfigListByItemType(4));
         n.sort(this.Uko);
         let o = e;
         for (const i of n) {
@@ -132,7 +157,9 @@ class WeaponModel extends ModelBase_1.ModelBase {
     }
     GetResonanceNeedMoney(t, n, o) {
         let r = 0;
-        for (let e = n; e < o; e++) r += ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(t, e).GoldConsume;
+        for (let e = n; e < o; e++) r += ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(t,
+                e)
+            .GoldConsume;
         return r
     }
     GetWeaponBreachMaxLevel(e) {
@@ -155,7 +182,8 @@ class WeaponModel extends ModelBase_1.ModelBase {
     }
     GetWeaponConfigDescParams(e, t) {
         var n, o = [];
-        for (const r of e.DescParams) r && (n = t >= r.ArrayString.length ? r.ArrayString.length : t, n = r.ArrayString[n - 1], o.push(n));
+        for (const r of e.DescParams) r && (n = t >= r.ArrayString.length ? r.ArrayString.length : t, n = r
+            .ArrayString[n - 1], o.push(n));
         return o
     }
     GetCurSelectViewName() {
@@ -168,19 +196,22 @@ class WeaponModel extends ModelBase_1.ModelBase {
         e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e);
         if (e) {
             e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.GetRoleId());
-            if (e && 1 !== e.GetRoleConfig().RoleType) return !0
+            if (e && 1 !== e.GetRoleConfig()
+                .RoleType) return !0
         }
         return !1
     }
     CanItemUseAsExpItem(e) {
         if (2 === e.GetType() && 0 < e.GetUniqueId()) {
             e = this.GetWeaponDataByIncId(e.GetUniqueId());
-            if (e.HasRole() || 5 <= e.GetItemConfig().QualityId) return !1
+            if (e.HasRole() || 5 <= e.GetItemConfig()
+                .QualityId) return !1
         }
         return !0
     }
     IsWeaponHighQuality(e) {
-        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponQualityCheck() < e.GetItemConfig().QualityId
+        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponQualityCheck() < e.GetItemConfig()
+            .QualityId
     }
     IsWeaponHighLevel(e) {
         return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponLevelCheck() < e.GetLevel()
@@ -192,14 +223,17 @@ class WeaponModel extends ModelBase_1.ModelBase {
         return 1 < e.GetResonanceLevel()
     }
     GetWeaponItemExp(e, t) {
-        return e && 0 < e ? this.GetWeaponDataByIncId(e).GetMaterialExp() : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(t).BasicExp
+        return e && 0 < e ? this.GetWeaponDataByIncId(e)
+            .GetMaterialExp() : ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(t)
+            .BasicExp
     }
     GetWeaponItemExpCost(e, t) {
         if (e && 0 < e) {
             e = this.GetWeaponDataByIncId(e);
             if (e) return e.GetMaterialCost()
         }
-        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(t).Cost
+        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(t)
+            .Cost
     }
     GetWeaponExpItemListCost(e) {
         let t = 0;
@@ -212,7 +246,8 @@ class WeaponModel extends ModelBase_1.ModelBase {
     }
     GetWeaponExpItemList(e) {
         var t = [];
-        for (const n of ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByMainType(2)) this.CanItemUseAsExpItem(n) && e !== n.GetUniqueId() && t.push(n);
+        for (const n of ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByMainType(2)) this
+            .CanItemUseAsExpItem(n) && e !== n.GetUniqueId() && t.push(n);
         return t
     }
     GetWeaponExpItemListUseToAuto(e) {
@@ -229,7 +264,8 @@ class WeaponModel extends ModelBase_1.ModelBase {
     }
     GetWeaponExpItemListWithSort(e) {
         var t = new Set;
-        return t.add(2), t.add(10), t.add(8), ModelManager_1.ModelManager.SortModel.SortDataByData(e, 2, t, !0), e
+        return t.add(2), t.add(10), t.add(8), ModelManager_1.ModelManager.SortModel.SortDataByData(e, 2, t, !0),
+            e
     }
     AutoAddExpItem(e, t, n, o) {
         let r = e;
@@ -285,11 +321,13 @@ class WeaponModel extends ModelBase_1.ModelBase {
     GetWeaponBreachState(e) {
         var t, n, e = this.GetWeaponDataByIncId(e),
             o = e.GetBreachConfig();
-        if (!ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(o.ConditionId.toString(), void 0, !0)) return 3;
+        if (!ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(o.ConditionId.toString(),
+                void 0, !0)) return 3;
         for ([t, n] of e.GetBreachConsume())
             if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) < n) return 0;
         e = o.GoldConsume;
-        return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(ItemDefines_1.EItemId.Gold) < e ? 1 : 2
+        return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(ItemDefines_1.EItemId.Gold) <
+            e ? 1 : 2
     }
     RedDotWeaponBreachCondition(e) {
         e = this.GetWeaponInstanceByRoleId(e);
@@ -297,10 +335,15 @@ class WeaponModel extends ModelBase_1.ModelBase {
     }
     RedDotWeaponResonanceCondition(e) {
         var t, n, e = this.GetWeaponDataByIncId(e);
-        return void 0 !== e && (t = e.GetResonanceLevel(), !(e.GetWeaponConfig().ResonLevelLimit <= t || !(n = e.GetResonanceConfig()) || 1 !== n.MaterialPlaceType || 0 === n.AlternativeConsume.length || ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(n.AlternativeConsume[0]) <= 0)) && ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(ItemDefines_1.EItemId.Gold) >= n.GoldConsume
+        return void 0 !== e && (t = e.GetResonanceLevel(), !(e.GetWeaponConfig()
+                .ResonLevelLimit <= t || !(n = e.GetResonanceConfig()) || 1 !== n.MaterialPlaceType || 0 ===
+                n.AlternativeConsume.length || ModelManager_1.ModelManager.InventoryModel
+                .GetCommonItemCount(n.AlternativeConsume[0]) <= 0)) && ModelManager_1.ModelManager
+            .InventoryModel.GetItemCountByConfigId(ItemDefines_1.EItemId.Gold) >= n.GoldConsume
     }
     RedDotWeaponResonanceConditionByRole(e) {
-        e = this.GetWeaponInstanceByRoleId(e)?.GetIncId();
+        e = this.GetWeaponInstanceByRoleId(e)
+            ?.GetIncId();
         return !!e && this.RedDotWeaponResonanceCondition(e)
     }
     GetExpItemInInventory() {

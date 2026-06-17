@@ -11,10 +11,12 @@ class CheckLevelPlayState {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCheckLevelPlayState(e, t) {
-        return (t || new CheckLevelPlayState).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CheckLevelPlayState)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckLevelPlayState(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckLevelPlayState).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckLevelPlayState)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class CheckLevelPlayState {
         return e.endObject()
     }
     static createCheckLevelPlayState(e, t, a, s, i) {
-        return CheckLevelPlayState.startCheckLevelPlayState(e), CheckLevelPlayState.addType(e, t), CheckLevelPlayState.addLevelId(e, a), CheckLevelPlayState.addCompare(e, s), CheckLevelPlayState.addState(e, i), CheckLevelPlayState.endCheckLevelPlayState(e)
+        return CheckLevelPlayState.startCheckLevelPlayState(e), CheckLevelPlayState.addType(e, t),
+            CheckLevelPlayState.addLevelId(e, a), CheckLevelPlayState.addCompare(e, s), CheckLevelPlayState
+            .addState(e, i), CheckLevelPlayState.endCheckLevelPlayState(e)
     }
 }
 exports.CheckLevelPlayState = CheckLevelPlayState;

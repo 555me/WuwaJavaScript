@@ -24,7 +24,9 @@ class SlidingBlocksUtil {
         for (const s of t) {
             var r = Math.floor(s.Index / e.X),
                 o = s.Index % e.X;
-            StringUtils_1.StringUtils.IsBlank(s.Value.Block?.StyleName) || (o = SlidingBlocksUtil.ConvertConfigCoordToSmooth(o), r = SlidingBlocksUtil.ConvertConfigCoordToSmooth(r), i(s.Value.Block.StyleName, o, r))
+            StringUtils_1.StringUtils.IsBlank(s.Value.Block?.StyleName) || (o = SlidingBlocksUtil
+                .ConvertConfigCoordToSmooth(o), r = SlidingBlocksUtil.ConvertConfigCoordToSmooth(r), i(s.Value
+                    .Block.StyleName, o, r))
         }
     }
     static FillMinoMapByGridConfig(e, t, i) {
@@ -32,7 +34,9 @@ class SlidingBlocksUtil {
             o = 0;
         for (const a of e) {
             var s, l;
-            StringUtils_1.StringUtils.IsBlank(a.Block?.StyleName) || (s = SlidingBlocksUtil.ConvertConfigCoordToSmooth(o), l = SlidingBlocksUtil.ConvertConfigCoordToSmooth(r), i(a.Block.StyleName, s, l)), ++o > t - 1 && (r++, o = 0)
+            StringUtils_1.StringUtils.IsBlank(a.Block?.StyleName) || (s = SlidingBlocksUtil
+                .ConvertConfigCoordToSmooth(o), l = SlidingBlocksUtil.ConvertConfigCoordToSmooth(r), i(a.Block
+                    .StyleName, s, l)), ++o > t - 1 && (r++, o = 0)
         }
     }
     static GetTetrominoConfigByShapeName(e) {
@@ -68,12 +72,20 @@ class SlidingBlocksUtil {
             var r = SlidingBlocksUtil.GetTransformByCoord(t, i, r);
             const s = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), void 0, void 0);
             if (s?.IsValid()) {
-                GlobalData_1.GlobalData.IsPlayInEditor && s.SetActorLabel(`TetrisPresetCube_${t}_` + i), s.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), s.D_K2_SetActorTransform(r.ToUeTransform(), !1, void 0, !0);
-                const l = s.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
-                return l?.IsValid() && (l.SetStaticMesh(o), t = TetrisStyleConfigByName_1.configTetrisStyleConfigByName.GetConfig(e)) && (ResourceSystem_1.ResourceSystem.CheckAssetLoaded(t.MaterialPath, UE.MaterialInterface) ? (i = ResourceSystem_1.ResourceSystem.GetLoadedAsset(t.MaterialPath, UE.MaterialInterface), r = UE.KismetMaterialLibrary.CreateDynamicMaterialInstance(s, i), l.SetMaterial(0, r)) : ResourceSystem_1.ResourceSystem.LoadAsync(t.MaterialPath, UE.MaterialInterface, e => {
-                    e = UE.KismetMaterialLibrary.CreateDynamicMaterialInstance(s, e);
-                    l.SetMaterial(0, e)
-                })), s
+                GlobalData_1.GlobalData.IsPlayInEditor && s.SetActorLabel(`TetrisPresetCube_${t}_` + i), s
+                    .AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils
+                        .DefaultTransform, !1), s.D_K2_SetActorTransform(r.ToUeTransform(), !1, void 0, !0);
+                const l = s.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils
+                    .DefaultTransform, !1);
+                return l?.IsValid() && (l.SetStaticMesh(o), t = TetrisStyleConfigByName_1
+                    .configTetrisStyleConfigByName.GetConfig(e)) && (ResourceSystem_1.ResourceSystem
+                    .CheckAssetLoaded(t.MaterialPath, UE.MaterialInterface) ? (i = ResourceSystem_1
+                        .ResourceSystem.GetLoadedAsset(t.MaterialPath, UE.MaterialInterface), r = UE
+                        .KismetMaterialLibrary.CreateDynamicMaterialInstance(s, i), l.SetMaterial(0, r)) :
+                    ResourceSystem_1.ResourceSystem.LoadAsync(t.MaterialPath, UE.MaterialInterface, e => {
+                        e = UE.KismetMaterialLibrary.CreateDynamicMaterialInstance(s, e);
+                        l.SetMaterial(0, e)
+                    })), s
             }
             ActorSystem_1.ActorSystem.Put("SlidingBlocksController.CreateDynamicCube fail", s)
         }
@@ -82,12 +94,15 @@ class SlidingBlocksUtil {
         return ActorSystem_1.ActorSystem.Put("SlidingBlocksUtil.DestroyCube", e)
     }
     static GetWorldLocationByCoord(e, t, i, r) {
-        var o = (SlidingBlocksGlobal_1.SlidingBlocksGlobal.Setting?.CubeSize ?? 1.8) * VehicleStreamDefine_1.METER_TO_CENTIMETER,
+        var o = (SlidingBlocksGlobal_1.SlidingBlocksGlobal.Setting?.CubeSize ?? 1.8) * VehicleStreamDefine_1
+            .METER_TO_CENTIMETER,
             e = (this.cz.Set(e * o, 0, -t * o), r ?? Vector_1.Vector.Create());
         return i.TransformPosition(this.cz, e), e
     }
     static GetTransformByCoord(e, t, i, r) {
-        r = r ?? Transform_1.Transform.Create(), SlidingBlocksUtil.GetWorldLocationByCoord(e, t, i, r.GetLocation()), r.SetRotation(i.GetRotation()), e = SlidingBlocksGlobal_1.SlidingBlocksGlobal.Setting.CubeSize;
+        r = r ?? Transform_1.Transform.Create(), SlidingBlocksUtil.GetWorldLocationByCoord(e, t, i, r
+        .GetLocation()), r.SetRotation(i.GetRotation()), e = SlidingBlocksGlobal_1.SlidingBlocksGlobal.Setting
+            .CubeSize;
         return r.SetScale3D(Vector_1.Vector.Create(e, e, e)), r
     }
     static ConvertConfigCoordToSmooth(e) {
@@ -101,5 +116,6 @@ class SlidingBlocksUtil {
             i = Math.floor(t);
         return i === t ? e : i + .5
     }
-}(exports.SlidingBlocksUtil = SlidingBlocksUtil).cz = Vector_1.Vector.Create();
+}(exports.SlidingBlocksUtil = SlidingBlocksUtil)
+.cz = Vector_1.Vector.Create();
 //# sourceMappingURL=SlidingBlocksUtil.js.map

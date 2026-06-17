@@ -17,18 +17,30 @@ class HotFixToolWindowView extends LaunchComponentsAction_1.LaunchComponentsActi
         }
     }
     async LoadAsync(t) {
-        await this.AttachElementAsyncFromPath(101, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_HotFixPopup.UiView_HotFixPopup", HotFixPopupRepairView_1.HotFixPopupRepairView), this.qyr(!1), await (await this.AttachElementAsyncFromPath(102, "/Game/Aki/UI/Module/HotFix/Prefab/UiView_NetDetection.UiView_NetDetection", HotFixNetworkDetectionView_1.HotFixNetworkDetectionView)).LoadAsync(t), this.nrc(!1)
+        await this.AttachElementAsyncFromPath(101,
+                "/Game/Aki/UI/Module/HotFix/Prefab/UiView_HotFixPopup.UiView_HotFixPopup",
+                HotFixPopupRepairView_1.HotFixPopupRepairView), this.qyr(!1), await (await this
+                .AttachElementAsyncFromPath(102,
+                    "/Game/Aki/UI/Module/HotFix/Prefab/UiView_NetDetection.UiView_NetDetection",
+                    HotFixNetworkDetectionView_1.HotFixNetworkDetectionView))
+            .LoadAsync(t), this.nrc(!1)
     }
     qyr(t) {
-        this.GetElement(101).SetActive(t)
+        this.GetElement(101)
+            .SetActive(t)
     }
     nrc(t) {
-        this.GetElement(102).SetActive(t)
+        this.GetElement(102)
+            .SetActive(t)
     }
     OnStart() {
-        this.AttachElement(3, HotFixButtonItem_1.HotFixButtonItem).BindClickCallback(this.irc);
+        this.AttachElement(3, HotFixButtonItem_1.HotFixButtonItem)
+            .BindClickCallback(this.irc);
         var t = this.AttachElement(4, HotFixButtonItem_1.HotFixButtonItem);
-        t.BindClickCallback(this.rrc), t.SetActive(!1), this.AttachElement(5, HotFixButtonItem_1.HotFixButtonItem).BindClickCallback(this.orc), this.GetButton(1).OnClickCallBack.Bind(this.B6e)
+        t.BindClickCallback(this.rrc), t.SetActive(!1), this.AttachElement(5, HotFixButtonItem_1
+                .HotFixButtonItem)
+            .BindClickCallback(this.orc), this.GetButton(1)
+            .OnClickCallBack.Bind(this.B6e)
     }
 }
 exports.HotFixToolWindowView = HotFixToolWindowView;

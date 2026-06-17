@@ -12,7 +12,10 @@ class TsAnimNotifyDisableEntity extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, r) {
         var e = e.GetOwner();
-        return !(!e || !(e instanceof TsBaseCharacter_1.default || e instanceof TsBaseVehicle_1.default) || !(e = e.GetEntityNoBlueprint())?.Valid || (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1, "TsAnimNotifyDisableEntity", !0), 0))
+        return !(!e || !(e instanceof TsBaseCharacter_1.default || e instanceof TsBaseVehicle_1.default) || !(
+                e = e.GetEntityNoBlueprint())
+            ?.Valid || (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1,
+                "TsAnimNotifyDisableEntity", !0), 0))
     }
     GetNotifyName() {
         return "关闭自身实体"

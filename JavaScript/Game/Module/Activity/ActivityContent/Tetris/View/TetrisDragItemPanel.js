@@ -68,7 +68,8 @@ class TetrisDragItemPanel extends UiPanelBase_1.UiPanelBase {
         await this.HeC(e, i)
     }
     async HeC(e, i) {
-        await i.CreateThenShowByActorAsync(e.GetOwner(), e), this.NeC.set(TetrisUtils_1.TetrisUtils.GenPosKey(i.Row, i.Column), i)
+        await i.CreateThenShowByActorAsync(e.GetOwner(), e), this.NeC.set(TetrisUtils_1.TetrisUtils.GenPosKey(i
+            .Row, i.Column), i)
     }
     OnBeforeDestroy() {
         this.NeC.clear(), this._Vf?.Clear(), this._Vf = void 0

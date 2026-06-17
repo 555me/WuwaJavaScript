@@ -17,5 +17,6 @@ class MapOperationQueue {
     static Clear() {
         this.Yn1.CancelAllTask()
     }
-}(exports.MapOperationQueue = MapOperationQueue).Yn1 = new UiAsyncTaskManager_1.UiAsyncTaskManager;
+}(exports.MapOperationQueue = MapOperationQueue)
+.Yn1 = new UiAsyncTaskManager_1.UiAsyncTaskManager;
 //# sourceMappingURL=MapOperationQueue.js.map

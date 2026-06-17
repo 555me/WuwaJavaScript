@@ -8,7 +8,8 @@ const cpp_1 = require("cpp"),
 class JsModelManager {
     static InitializeEnvironment() {
         var t = Info_1.Info.World;
-        t ? (cpp_1.FModelManager.InitializeEnvironment(t), this.HasInitialized = !0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Core", 36, "JsModelManager.InitializeEnvironment Fail!!!")
+        t ? (cpp_1.FModelManager.InitializeEnvironment(t), this.HasInitialized = !0) : Log_1.Log.CheckInfo() &&
+            Log_1.Log.Info("Core", 36, "JsModelManager.InitializeEnvironment Fail!!!")
     }
     static DestroyEnvironment() {
         cpp_1.FModelManager.DestroyEnvironment()
@@ -43,5 +44,6 @@ class JsModelManager {
     static GetAiPerception(t) {
         if (this.HasInitialized) return this.ci_?.GetAiPerceptionData(t)
     }
-}(exports.JsModelManager = JsModelManager).HasInitialized = !1, JsModelManager.ui_ = void 0, JsModelManager.mi_ = void 0;
+}(exports.JsModelManager = JsModelManager)
+.HasInitialized = !1, JsModelManager.ui_ = void 0, JsModelManager.mi_ = void 0;
 //# sourceMappingURL=JsModelManager.js.map

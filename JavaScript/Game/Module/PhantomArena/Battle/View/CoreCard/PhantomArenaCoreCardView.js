@@ -36,7 +36,9 @@ class PhantomArenaCoreCardView extends UiViewBase_1.UiViewBase {
         this.Pe.Callback?.()
     }
     async Ki1() {
-        this.CardItem = new CommonCardItem_1.CommonCardItem, await this.CardItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.CardItem = new CommonCardItem_1.CommonCardItem, await this.CardItem.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner())
     }
     Li1() {
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.TaskData.TaskCardConfigId,
@@ -45,13 +47,18 @@ class PhantomArenaCoreCardView extends UiViewBase_1.UiViewBase {
     }
     DTu() {
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.TaskData.IsAllFinish;
-        this.GetText(1)?.SetUIActive(!e), e || (e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.TaskData.TaskCardConfigId, e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomArenaFourTask(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.CoreDesc))
+        this.GetText(1)
+            ?.SetUIActive(!e), e || (e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.TaskData
+                .TaskCardConfigId, e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomArenaFourTask(
+                    e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.CoreDesc))
     }
     u1u() {
-        ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.TaskData.IsAllFinish && this.RootActor.OnSequencePlayEvent.Bind(this._1u)
+        ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.TaskData.IsAllFinish && this.RootActor
+            .OnSequencePlayEvent.Bind(this._1u)
     }
     GetExtraResourceId(e) {
-        return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "UiView_CoreCard" : "UiView_CoreCardNew"
+        return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "UiView_CoreCard" :
+            "UiView_CoreCardNew"
     }
 }
 exports.PhantomArenaCoreCardView = PhantomArenaCoreCardView;

@@ -6,7 +6,8 @@ const ActivityControllerHolder_1 = require("../../../Module/Activity/ActivityCon
     OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemLifePointDraw extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, t) {
-        return ActivityControllerHolder_1.ActivityControllerHolder.LifePointDrawActivityController.OpenLifePointDrawActivityView()
+        return ActivityControllerHolder_1.ActivityControllerHolder.LifePointDrawActivityController
+            .OpenLifePointDrawActivityView()
     }
     GetViewName(e, t) {
         return "LifePointDrawEntranceView"

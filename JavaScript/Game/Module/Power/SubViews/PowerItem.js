@@ -12,7 +12,12 @@ class PowerItem extends GridProxyAbstract_1.GridProxyAbstract {
         }, this.CreateThenShowByActor(t.GetOwner())
     }
     Refresh(t, s, i) {
-        this.Ooo = t, this.GetText(10).SetText(t.StackValue.toString()), t.CostValue > t.StackValue && this.GetText(10).SetColor(coinNotEnoughColor), this.GetSprite(7).SetUIActive(!1), this.GetItem(9).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.SetItemIcon(this.GetTexture(3), t.ItemId)
+        this.Ooo = t, this.GetText(10)
+            .SetText(t.StackValue.toString()), t.CostValue > t.StackValue && this.GetText(10)
+            .SetColor(coinNotEnoughColor), this.GetSprite(7)
+            .SetUIActive(!1), this.GetItem(9)
+            .SetUIActive(!1), this.GetItem(5)
+            .SetUIActive(!1), this.SetItemIcon(this.GetTexture(3), t.ItemId)
     }
     SetClickCallback(t) {
         this.NTt = t
@@ -35,7 +40,8 @@ class PowerItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     SetIntoToggleGroup(t) {
-        this.GetExtendToggle(0).SetToggleGroup(t.GetOwner())
+        this.GetExtendToggle(0)
+            .SetToggleGroup(t.GetOwner())
     }
 }
 exports.PowerItem = PowerItem;

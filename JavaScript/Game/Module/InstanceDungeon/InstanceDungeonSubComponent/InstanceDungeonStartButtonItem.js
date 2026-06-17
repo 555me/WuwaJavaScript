@@ -11,13 +11,21 @@ const ue_1 = require("ue"),
     CLICK_INSTANCE_BEGIN_BUTTON_CD = 500;
 class InstanceDungeonStartButtonItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.c5a = 0, this.OnClickBtnSoloCallBack = void 0, this.OnClickBtnMultipleCallBack = void 0, this.OnClickBtnTeamCallBack = void 0, this.OnClickBtnSolo = () => {
-            this.m5a() && (this.c5a = TimeUtil_1.TimeUtil.GetServerTimeStamp() + CLICK_INSTANCE_BEGIN_BUTTON_CD, this.OnClickBtnSoloCallBack) && this.OnClickBtnSoloCallBack()
-        }, this.qli = () => {
-            this.m5a() && (this.c5a = TimeUtil_1.TimeUtil.GetServerTimeStamp() + CLICK_INSTANCE_BEGIN_BUTTON_CD, this.OnClickBtnMultipleCallBack) && this.OnClickBtnMultipleCallBack()
-        }, this.bli = () => {
-            this.m5a() && (this.c5a = TimeUtil_1.TimeUtil.GetServerTimeStamp() + CLICK_INSTANCE_BEGIN_BUTTON_CD, this.OnClickBtnTeamCallBack) && this.OnClickBtnTeamCallBack()
-        }
+        super(...arguments), this.c5a = 0, this.OnClickBtnSoloCallBack = void 0, this
+            .OnClickBtnMultipleCallBack = void 0, this.OnClickBtnTeamCallBack = void 0, this.OnClickBtnSolo =
+        () => {
+                this.m5a() && (this.c5a = TimeUtil_1.TimeUtil.GetServerTimeStamp() +
+                        CLICK_INSTANCE_BEGIN_BUTTON_CD, this.OnClickBtnSoloCallBack) && this
+                    .OnClickBtnSoloCallBack()
+            }, this.qli = () => {
+                this.m5a() && (this.c5a = TimeUtil_1.TimeUtil.GetServerTimeStamp() +
+                        CLICK_INSTANCE_BEGIN_BUTTON_CD, this.OnClickBtnMultipleCallBack) && this
+                    .OnClickBtnMultipleCallBack()
+            }, this.bli = () => {
+                this.m5a() && (this.c5a = TimeUtil_1.TimeUtil.GetServerTimeStamp() +
+                        CLICK_INSTANCE_BEGIN_BUTTON_CD, this.OnClickBtnTeamCallBack) && this
+                    .OnClickBtnTeamCallBack()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,10 +39,19 @@ class InstanceDungeonStartButtonItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshItem(e) {
-        this.SetActive(!0), ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? (this.SetButtonUiActive(0, !1), this.SetButtonUiActive(1, !1), this.SetButtonUiActive(2, !1)) : e === InstOnlineType_1.InstOnlineType.Single ? (this.SetButtonUiActive(0, !1), this.SetButtonUiActive(1, !0), this.SetButtonUiActive(2, !1)) : e === InstOnlineType_1.InstOnlineType.Multi ? (this.SetButtonUiActive(0, !0), this.SetButtonUiActive(1, !1), ModelManager_1.ModelManager.GameModeModel.IsMulti ? this.SetButtonUiActive(2, !0) : this.SetButtonUiActive(2, !1)) : (this.SetButtonUiActive(0, !0), ModelManager_1.ModelManager.GameModeModel.IsMulti ? (this.SetButtonUiActive(1, !1), this.SetButtonUiActive(2, !0)) : (this.SetButtonUiActive(1, !0), this.SetButtonUiActive(2, !1)))
+        this.SetActive(!0), ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager
+            .OnlineModel.GetIsMyTeam() ? (this.SetButtonUiActive(0, !1), this.SetButtonUiActive(1, !1), this
+                .SetButtonUiActive(2, !1)) : e === InstOnlineType_1.InstOnlineType.Single ? (this
+                .SetButtonUiActive(0, !1), this.SetButtonUiActive(1, !0), this.SetButtonUiActive(2, !1)) : e ===
+            InstOnlineType_1.InstOnlineType.Multi ? (this.SetButtonUiActive(0, !0), this.SetButtonUiActive(1, !
+                    1), ModelManager_1.ModelManager.GameModeModel.IsMulti ? this.SetButtonUiActive(2, !0) : this
+                .SetButtonUiActive(2, !1)) : (this.SetButtonUiActive(0, !0), ModelManager_1.ModelManager
+                .GameModeModel.IsMulti ? (this.SetButtonUiActive(1, !1), this.SetButtonUiActive(2, !0)) : (this
+                    .SetButtonUiActive(1, !0), this.SetButtonUiActive(2, !1)))
     }
     m5a() {
-        return !(this.c5a > TimeUtil_1.TimeUtil.GetServerTimeStamp() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "不允许短时间内触发多次进入副本的按钮"), 1))
+        return !(this.c5a > TimeUtil_1.TimeUtil.GetServerTimeStamp() && (Log_1.Log.CheckDebug() && Log_1.Log
+            .Debug("InstanceDungeon", 5, "不允许短时间内触发多次进入副本的按钮"), 1))
     }
 }
 exports.InstanceDungeonStartButtonItem = InstanceDungeonStartButtonItem;

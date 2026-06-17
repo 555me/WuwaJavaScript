@@ -27,7 +27,9 @@ class SmallItemGridDangoPluginIconComponent extends SmallItemGridComponent_1.Sma
         var n, o, e = e.PluginItemId,
             r = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoItemById(e),
             e = ModelManager_1.ModelManager.DangoAbyssModel.GetPluginItemQualityIcon(e);
-        r && "" !== e ? (o = r.SlotType, n = this.GetTexture(1), o = DangoAbyssDefine_1.iconSizeBySlotType.get(o), n.SetWidth(o), n.SetHeight(o), this.SetTextureByPath(e, this.GetTexture(0)), this.SetTextureByPath(r.IconMiddle, n), this.SetActive(!0)) : this.SetActive(!1)
+        r && "" !== e ? (o = r.SlotType, n = this.GetTexture(1), o = DangoAbyssDefine_1.iconSizeBySlotType.get(
+                o), n.SetWidth(o), n.SetHeight(o), this.SetTextureByPath(e, this.GetTexture(0)), this
+            .SetTextureByPath(r.IconMiddle, n), this.SetActive(!0)) : this.SetActive(!1)
     }
 }
 exports.SmallItemGridDangoPluginIconComponent = SmallItemGridDangoPluginIconComponent;

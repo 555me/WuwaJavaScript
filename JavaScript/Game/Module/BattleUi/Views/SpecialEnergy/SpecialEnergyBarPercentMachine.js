@@ -11,10 +11,13 @@ class SpecialEnergyBarPercentMachine {
         this.CurPercent = t, this.TargetPercent = t
     }
     SetTargetPercent(t) {
-        t !== this.TargetPercent && (t > this.TargetPercent ? (this.TargetPercent = t, this.CurPercent = Math.min(this.CurPercent, t), this.Speed = (t - this.CurPercent) / DURATION) : (this.TargetPercent = t, this.CurPercent = t, this.Speed = 0))
+        t !== this.TargetPercent && (t > this.TargetPercent ? (this.TargetPercent = t, this.CurPercent = Math.min(
+            this.CurPercent, t), this.Speed = (t - this.CurPercent) / DURATION) : (this.TargetPercent = t,
+            this.CurPercent = t, this.Speed = 0))
     }
     Update(t) {
-        return 0 !== this.Speed && (this.CurPercent += this.Speed * t, this.CurPercent >= this.TargetPercent && (this.CurPercent = this.TargetPercent, this.Speed = 0), !0)
+        return 0 !== this.Speed && (this.CurPercent += this.Speed * t, this.CurPercent >= this.TargetPercent && (
+            this.CurPercent = this.TargetPercent, this.Speed = 0), !0)
     }
     GetCurPercent() {
         return this.CurPercent
@@ -23,15 +26,19 @@ class SpecialEnergyBarPercentMachine {
         return this.TargetPercent
     }
 }
-class SpecialEnergyBarPercentMachinePro extends(exports.SpecialEnergyBarPercentMachine = SpecialEnergyBarPercentMachine) {
+class SpecialEnergyBarPercentMachinePro extends(exports.SpecialEnergyBarPercentMachine =
+SpecialEnergyBarPercentMachine) {
     constructor() {
         super(...arguments), this.Duration = DURATION
     }
     SetTargetPercent(t) {
-        t < this.TargetPercent && (this.TargetPercent = t, this.Speed = (t - this.CurPercent) / this.Duration), super.SetTargetPercent(t)
+        t < this.TargetPercent && (this.TargetPercent = t, this.Speed = (t - this.CurPercent) / this.Duration),
+            super.SetTargetPercent(t)
     }
     Update(t) {
-        return 0 !== this.Speed && (this.CurPercent += this.Speed * t, 0 < this.Speed ? this.CurPercent >= this.TargetPercent && (this.CurPercent = this.TargetPercent, this.Speed = 0) : this.CurPercent <= this.TargetPercent && (this.CurPercent = this.TargetPercent, this.Speed = 0), !0)
+        return 0 !== this.Speed && (this.CurPercent += this.Speed * t, 0 < this.Speed ? this.CurPercent >= this
+            .TargetPercent && (this.CurPercent = this.TargetPercent, this.Speed = 0) : this.CurPercent <= this
+            .TargetPercent && (this.CurPercent = this.TargetPercent, this.Speed = 0), !0)
     }
 }
 exports.SpecialEnergyBarPercentMachinePro = SpecialEnergyBarPercentMachinePro;

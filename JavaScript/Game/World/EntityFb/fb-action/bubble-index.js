@@ -11,10 +11,12 @@ class BubbleIndex {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBubbleIndex(t, e) {
-        return (e || new BubbleIndex).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BubbleIndex)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBubbleIndex(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BubbleIndex).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BubbleIndex)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     flowListName(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class BubbleIndex {
         return t.endObject()
     }
     static createBubbleIndex(t, e, s, i) {
-        return BubbleIndex.startBubbleIndex(t), BubbleIndex.addFlowListName(t, e), BubbleIndex.addFlowId(t, s), BubbleIndex.addStateId(t, i), BubbleIndex.endBubbleIndex(t)
+        return BubbleIndex.startBubbleIndex(t), BubbleIndex.addFlowListName(t, e), BubbleIndex.addFlowId(t, s),
+            BubbleIndex.addStateId(t, i), BubbleIndex.endBubbleIndex(t)
     }
 }
 exports.BubbleIndex = BubbleIndex;

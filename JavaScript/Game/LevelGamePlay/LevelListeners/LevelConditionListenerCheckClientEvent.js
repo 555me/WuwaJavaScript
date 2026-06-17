@@ -13,14 +13,20 @@ class LevelConditionListenerCheckClientEvent extends LevelListenerBase_1.LevelLi
     constructor() {
         super(...arguments), this.Zge = (...e) => {
             var t = this.ListeningInfo.EventName;
-            e?.[0] === GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(t) && this.Callback?.(LevelGeneralContextDefine_1.ClientEventContext.Create(EventDefine_1.EEventName.CheckClientEvent, ...e))
+            e?.[0] === GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(t) && this.Callback?.(
+                LevelGeneralContextDefine_1.ClientEventContext.Create(EventDefine_1.EEventName
+                    .CheckClientEvent, ...e))
         }, this.LAe = void 0
     }
     OnListen(t, e, n) {
         if (this.LAe = t, void 0 === this.LAe.ListenerTarget) {
-            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CheckClientEvent, this.Zge) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CheckClientEvent, this.Zge);
-            t = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, n)?.Entity;
-            !t?.Valid || EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CheckClientEvent, this.Zge) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.CheckClientEvent, this.Zge)
+            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CheckClientEvent, this.Zge) || EventSystem_1
+                .EventSystem.Add(EventDefine_1.EEventName.CheckClientEvent, this.Zge);
+            t = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, n)
+                ?.Entity;
+            !t?.Valid || EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CheckClientEvent,
+                this.Zge) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1
+                .EEventName.CheckClientEvent, this.Zge)
         } else {
             t = this.LAe.ListenerTarget.Type;
             let e = 0;
@@ -29,11 +35,15 @@ class LevelConditionListenerCheckClientEvent extends LevelListenerBase_1.LevelLi
                 e = n.EntityId
             }
             t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
-            t?.Valid && t.Entity && (EventSystem_1.EventSystem.HasWithTarget(t.Entity, EventDefine_1.EEventName.CheckClientEvent, this.Zge) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t.Entity, EventDefine_1.EEventName.CheckClientEvent, this.Zge))
+            t?.Valid && t.Entity && (EventSystem_1.EventSystem.HasWithTarget(t.Entity, EventDefine_1.EEventName
+                .CheckClientEvent, this.Zge) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this,
+                t.Entity, EventDefine_1.EEventName.CheckClientEvent, this.Zge))
         }
     }
     OnUnListen() {
-        this.Zge && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CheckClientEvent, this.Zge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CheckClientEvent, this.Zge), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this)
+        this.Zge && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CheckClientEvent, this.Zge) &&
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CheckClientEvent, this.Zge), EventSystem_1
+            .EventSystem.RemoveAllTargetUseKey(this)
     }
 }
 exports.LevelConditionListenerCheckClientEvent = LevelConditionListenerCheckClientEvent;

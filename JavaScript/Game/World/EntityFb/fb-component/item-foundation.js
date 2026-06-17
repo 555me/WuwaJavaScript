@@ -14,10 +14,12 @@ class ItemFoundation {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsItemFoundation(t, s) {
-        return (s || new ItemFoundation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new ItemFoundation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsItemFoundation(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new ItemFoundation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new ItemFoundation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -25,15 +27,18 @@ class ItemFoundation {
     }
     adsorptionPoint(t) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (t || new adsort_transform_js_1.AdsortTransform).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new adsort_transform_js_1.AdsortTransform)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     adsorptionMatch(t) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (t || new entity_match_js_1.EntityMatch).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new entity_match_js_1.EntityMatch)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     activeMatch(t) {
         var s = this.bb.__offset(this.bb_pos, 10);
-        return s ? (t || new entity_match_js_1.EntityMatch).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new entity_match_js_1.EntityMatch)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     isSilent() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -45,7 +50,8 @@ class ItemFoundation {
     }
     changeAdsorbateState(t) {
         var s = this.bb.__offset(this.bb_pos, 16);
-        return s ? (t || new item_change_adsorbate_state_js_1.ItemChangeAdsorbateState).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new item_change_adsorbate_state_js_1.ItemChangeAdsorbateState)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startItemFoundation(t) {
         t.startObject(7)

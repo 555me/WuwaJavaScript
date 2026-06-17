@@ -28,17 +28,26 @@ class FightPhotoLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, i) {
         this.Pe = t;
         t = this.Pe.IsDifficulty ? "FightPhotoDifficulty" : "FightPhotoEasy";
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t), this.GetItem(1).SetUIActive(!this.Pe.IsUnLock), this.GetItem(2).SetUIActive(this.Pe.IsFinished), this.GetItem(4)?.SetUIActive(this.Pe.HasRedDot)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t), this.GetItem(1)
+            .SetUIActive(!this.Pe.IsUnLock), this.GetItem(2)
+            .SetUIActive(this.Pe.IsFinished), this.GetItem(4)
+            ?.SetUIActive(this.Pe.HasRedDot)
     }
     GetKey(t, e) {
         return t
     }
     OnSelected(t) {
         var e;
-        this.GetExtendToggle(0).SetToggleState(1), this.Pe.HasRedDot && (this.GetItem(4)?.SetUIActive(!1), this.Pe.ReadRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFightPhotoLevelRedDot), e = ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController.GetActivityData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id))
+        this.GetExtendToggle(0)
+            .SetToggleState(1), this.Pe.HasRedDot && (this.GetItem(4)
+                ?.SetUIActive(!1), this.Pe.ReadRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .OnRefreshFightPhotoLevelRedDot), e = ActivityControllerHolder_1.ActivityControllerHolder
+                .FightPhotoController.GetActivityData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .RefreshCommonActivityRedDot, e.Id))
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleState(0)
+        this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
 }
 exports.FightPhotoLevelItem = FightPhotoLevelItem;

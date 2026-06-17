@@ -20,17 +20,18 @@ class DangoAbyssTimeLimitViewData {
 exports.DangoAbyssTimeLimitViewData = DangoAbyssTimeLimitViewData;
 class DangoAbyssTimeLimitRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.hT = 1, this.$8i = void 0, this.LoopScrollView = void 0, this.TDe = void 0, this.YDo = () => {
-            var e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssLimitRewardRewardId();
-            ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)
-        }, this.AMo = () => {
-            this.CloseMe()
-        }, this.Z3e = () => {
-            var e = this.$8i.Data.GetTaskActivityRewardDataList(1, this.hT);
-            this.LoopScrollView.RefreshByData(e, !1, void 0, !0)
-        }, this.I2i = () => {
-            return new DangoAbyssRewardItem_1.DangoAbyssRewardItem
-        }
+        super(...arguments), this.hT = 1, this.$8i = void 0, this.LoopScrollView = void 0, this.TDe = void 0,
+            this.YDo = () => {
+                var e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssLimitRewardRewardId();
+                ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)
+            }, this.AMo = () => {
+                this.CloseMe()
+            }, this.Z3e = () => {
+                var e = this.$8i.Data.GetTaskActivityRewardDataList(1, this.hT);
+                this.LoopScrollView.RefreshByData(e, !1, void 0, !0)
+            }, this.I2i = () => {
+                return new DangoAbyssRewardItem_1.DangoAbyssRewardItem
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -58,13 +59,18 @@ class DangoAbyssTimeLimitRewardView extends UiViewBase_1.UiViewBase {
     OnStart() {
         this.$8i = this.OpenParam;
         var e = this.$8i.Data.GetRewardTypeTabList(1);
-        0 < e.length && (this.hT = e[0]), this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4), this.GetItem(5).GetOwner(), this.I2i), this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
+        0 < e.length && (this.hT = e[0]), this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this
+            .GetLoopScrollViewComponent(4), this.GetItem(5)
+            .GetOwner(), this.I2i), this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
             this.sSt()
         }, 1e3)
     }
     sSt() {
         var e;
-        this.$8i.Data.CheckInLimitTime() ? (e = this.$8i.Data.GetRemainTimeText(), this.GetText(1).SetText(e), this.GetText(1).SetUIActive(!0)) : this.GetText(1).SetUIActive(!1)
+        this.$8i.Data.CheckInLimitTime() ? (e = this.$8i.Data.GetRemainTimeText(), this.GetText(1)
+                .SetText(e), this.GetText(1)
+                .SetUIActive(!0)) : this.GetText(1)
+            .SetUIActive(!1)
     }
     It1() {
         var e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssLimitRewardTexture();

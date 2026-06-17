@@ -33,16 +33,21 @@ class FloroRanchRandomEventItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, r) {
         this.RDu = e;
         var i, e = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchWeeklyChoiceById(this.RDu);
-        e ? (i = e.Desc) && "" !== i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, ...e.NameParam) : this.GetText(1)?.SetText(this.RDu.toString()) : this.GetText(1)?.ShowTextNew("Farm_Skip")
+        e ? (i = e.Desc) && "" !== i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, ...e.NameParam) :
+            this.GetText(1)
+            ?.SetText(this.RDu.toString()) : this.GetText(1)
+            ?.ShowTextNew("Farm_Skip")
     }
     BindClickCallback(e) {
         this.NTt = e
     }
     OnSelected(e) {
-        this.GetExtendToggle(0).SetToggleStateForce(1)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(1)
     }
     OnDeselected(e) {
-        this.GetExtendToggle(0).SetToggleStateForce(0)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(0)
     }
     OnBeforeDestroy() {
         ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(1))

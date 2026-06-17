@@ -25,10 +25,12 @@ class NetworkDetectionTips extends UiPanelBase_1.UiPanelBase {
         this.$pt?.PlaySequence("Loop")
     }
     SetTextureIconActive(e) {
-        this.GetTexture(1)?.SetUIActive(e)
+        this.GetTexture(1)
+            ?.SetUIActive(e)
     }
     SetTipsText(e) {
-        this.GetText(0)?.SetText(e)
+        this.GetText(0)
+            ?.SetText(e)
     }
     SetTipsLocalText(e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)
@@ -37,12 +39,14 @@ class NetworkDetectionTips extends UiPanelBase_1.UiPanelBase {
         this.Dic()
     }
     ShowTip(e) {
-        this.SetTipsLocalText(e), this.Show(), this.Dic(), this.Uic = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.Hide()
-        }, +TimeUtil_1.TimeUtil.InverseMillisecond)
+        this.SetTipsLocalText(e), this.Show(), this.Dic(), this.Uic = TimerSystem_1.GameplayTimerSystem.Delay(
+        () => {
+                this.Hide()
+            }, +TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     Dic() {
-        this.Uic && TimerSystem_1.GameplayTimerSystem.Has(this.Uic) && TimerSystem_1.GameplayTimerSystem.Remove(this.Uic)
+        this.Uic && TimerSystem_1.GameplayTimerSystem.Has(this.Uic) && TimerSystem_1.GameplayTimerSystem.Remove(
+            this.Uic)
     }
 }
 exports.NetworkDetectionTips = NetworkDetectionTips;

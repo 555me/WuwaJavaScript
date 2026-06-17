@@ -7,7 +7,8 @@ const LevelGeneralContextDefine_1 = require("../../../LevelGamePlay/LevelGeneral
     FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionLevelSyncAction extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
-        var e = LevelGeneralContextDefine_1.PlotContext.Create(this.Context.FlowIncId, this.Context.Context?.SubType);
+        var e = LevelGeneralContextDefine_1.PlotContext.Create(this.Context.FlowIncId, this.Context.Context
+            ?.SubType);
         ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew([this.ActionInfo], e)
     }
     OnBackgroundExecute() {

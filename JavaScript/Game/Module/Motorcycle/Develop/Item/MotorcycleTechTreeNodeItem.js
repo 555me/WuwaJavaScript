@@ -11,9 +11,11 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Node = void 0, this.GLl = void 0, this.Hea = void 0, this.Z6g = !1, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.vmf = () => {
-            this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
-        }
+        super(...arguments), this.Node = void 0, this.GLl = void 0, this.Hea = void 0, this.Z6g = !1, this
+            .OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1
+            .MotorcycleTechTreeLevelItem, this.vmf = () => {
+                this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,13 +33,15 @@ class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GLl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.j1a), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.GLl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.j1a), this.Hea =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeShow() {
         void 0 !== this.Node && (this.Hea.StopSequenceByKey("Start"), this.Hea.PlayLevelSequenceByName("Start"))
     }
     PlayNodeSequence() {
-        this.Z6g || (this.Hea.StopSequenceByKey("Start"), this.Hea.PlayLevelSequenceByName("Start"), this.Z6g = !0)
+        this.Z6g || (this.Hea.StopSequenceByKey("Start"), this.Hea.PlayLevelSequenceByName("Start"), this
+            .Z6g = !0)
     }
     RefreshNodeData(e) {
         if (e) {
@@ -53,8 +57,13 @@ class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
                 a = this.GetSprite(2),
                 c = this.GetTexture(3),
                 n = this.GetItem(6),
-                i = (h.SetUIActive(!1), a.SetUIActive(!1), c.SetChangeColor(!1, c.changeColor), n.SetUIActive(!1), this.GetItem(4).SetUIActive(i), this.GetItem(7).SetUIActive(i), ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e)),
-                l = (r ? (h.SetUIActive(!0), a.SetUIActive(!1), n.SetUIActive(o && i)) : s && (r = e.NodeLevel >= t.TechLv.length, h.SetUIActive(!0), a.SetUIActive(!0), c.SetChangeColor(!0, c.changeColor), n.SetUIActive(!r && i)), e.NodeLevel),
+                i = (h.SetUIActive(!1), a.SetUIActive(!1), c.SetChangeColor(!1, c.changeColor), n.SetUIActive(!
+                        1), this.GetItem(4)
+                    .SetUIActive(i), this.GetItem(7)
+                    .SetUIActive(i), ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e)),
+                l = (r ? (h.SetUIActive(!0), a.SetUIActive(!1), n.SetUIActive(o && i)) : s && (r = e
+                    .NodeLevel >= t.TechLv.length, h.SetUIActive(!0), a.SetUIActive(!0), c.SetChangeColor(!
+                        0, c.changeColor), n.SetUIActive(!r && i)), e.NodeLevel),
                 u = [];
             for (let e = 0; e < t.TechLv.length; e++) {
                 var d = {
@@ -63,7 +72,8 @@ class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
                 };
                 u.push(d)
             }
-            this.SetTextureByPath(t.Icon, this.GetTexture(3)), this.SetTextureByPath(t.Icon, this.GetTexture(5)), this.GLl.RefreshByData(u)
+            this.SetTextureByPath(t.Icon, this.GetTexture(3)), this.SetTextureByPath(t.Icon, this.GetTexture(
+                5)), this.GLl.RefreshByData(u)
         }
     }
     Refresh(e, t, r) {

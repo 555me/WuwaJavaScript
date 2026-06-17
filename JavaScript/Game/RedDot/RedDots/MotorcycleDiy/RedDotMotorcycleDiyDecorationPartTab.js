@@ -13,7 +13,8 @@ class RedDotMotorcycleDiyDecorationPartTab extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.MotorDiyInfoUpdate, EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate]
     }
     OnCheck(e) {
-        return !ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotIsPreview(3, e) && ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewDecorationByPart(e)
+        return !ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotIsPreview(3, e) && ModelManager_1
+            .ModelManager.MotorcycleDiyModel.RedDotHasNewDecorationByPart(e)
     }
 }
 exports.RedDotMotorcycleDiyDecorationPartTab = RedDotMotorcycleDiyDecorationPartTab;

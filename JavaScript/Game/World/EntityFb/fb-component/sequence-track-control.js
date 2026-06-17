@@ -12,10 +12,12 @@ class SequenceTrackControl {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSequenceTrackControl(t, e) {
-        return (e || new SequenceTrackControl).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SequenceTrackControl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSequenceTrackControl(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SequenceTrackControl).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SequenceTrackControl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class SequenceTrackControl {
     }
     controlPoints(t, e) {
         var r = this.bb.__offset(this.bb_pos, 8);
-        return r ? (e || new sequence_track_control_point_js_1.SequenceTrackControlPoint).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new sequence_track_control_point_js_1.SequenceTrackControlPoint)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     controlPointsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class SequenceTrackControl {
         return t.endObject()
     }
     static createSequenceTrackControl(t, e, r, o) {
-        return SequenceTrackControl.startSequenceTrackControl(t), SequenceTrackControl.addType(t, e), SequenceTrackControl.addSequence(t, r), SequenceTrackControl.addControlPoints(t, o), SequenceTrackControl.endSequenceTrackControl(t)
+        return SequenceTrackControl.startSequenceTrackControl(t), SequenceTrackControl.addType(t, e),
+            SequenceTrackControl.addSequence(t, r), SequenceTrackControl.addControlPoints(t, o),
+            SequenceTrackControl.endSequenceTrackControl(t)
     }
 }
 exports.SequenceTrackControl = SequenceTrackControl;

@@ -12,11 +12,16 @@ class FightPhotoSetupBase extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.SetupConfig = void 0
     }
     Initialize(e) {
-        this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetFightPhotoSetupConfigById(e), this.Refresh()
+        this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetFightPhotoSetupConfigById(e), this
+            .Refresh()
     }
     OnSetupValueChange(e) {
         var o;
-        ControllerHolder_1.ControllerHolder.PhotographController.SetFightPhotographSetupOption(this.SetupConfig.Id, e), this.SetupConfig.IsLocalStorage && ((o = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.FightPhotographSetupOption) ?? new Map).set(this.SetupConfig.Id, e), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.FightPhotographSetupOption, o))
+        ControllerHolder_1.ControllerHolder.PhotographController.SetFightPhotographSetupOption(this.SetupConfig
+            .Id, e), this.SetupConfig.IsLocalStorage && ((o = LocalStorage_1.LocalStorage.GetGlobal(
+                LocalStorageDefine_1.ELocalStorageGlobalKey.FightPhotographSetupOption) ?? new Map)
+            .set(this.SetupConfig.Id, e), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1
+                .ELocalStorageGlobalKey.FightPhotographSetupOption, o))
     }
 }
 exports.FightPhotoSetupBase = FightPhotoSetupBase;

@@ -4,7 +4,13 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbEntityCategory = void 0;
 class FbEntityCategory {
     constructor(t) {
-        this.FbDataInternal = t, this.MPh = !1, this.EPh = void 0, this.IPh = !1, this.TPh = void 0, this.bPh = !1, this.LPh = void 0, this.APh = !1, this.xPh = void 0, this.RPh = !1, this.wPh = void 0, this.PPh = !1, this.UPh = void 0, this.DPh = !1, this.BPh = 0, this.qPh = !1, this.kPh = void 0, this.GPh = !1, this.OPh = void 0, this.FPh = !1, this.NPh = void 0, this.VPh = !1, this.jPh = void 0, this.HPh = !1, this.WPh = void 0, this.QPh = !1, this.KPh = void 0, this.$Ph = !1, this.XPh = void 0, this.YPh = !1, this.zPh = void 0, this.JPh = !1, this.ZPh = void 0, this.AXh = !1, this.xXh = void 0, this.cr_ = !1, this.ur_ = void 0
+        this.FbDataInternal = t, this.MPh = !1, this.EPh = void 0, this.IPh = !1, this.TPh = void 0, this.bPh = !1,
+            this.LPh = void 0, this.APh = !1, this.xPh = void 0, this.RPh = !1, this.wPh = void 0, this.PPh = !1,
+            this.UPh = void 0, this.DPh = !1, this.BPh = 0, this.qPh = !1, this.kPh = void 0, this.GPh = !1, this
+            .OPh = void 0, this.FPh = !1, this.NPh = void 0, this.VPh = !1, this.jPh = void 0, this.HPh = !1, this
+            .WPh = void 0, this.QPh = !1, this.KPh = void 0, this.$Ph = !1, this.XPh = void 0, this.YPh = !1, this
+            .zPh = void 0, this.JPh = !1, this.ZPh = void 0, this.AXh = !1, this.xXh = void 0, this.cr_ = !1, this
+            .ur_ = void 0
     }
     static Create(t) {
         if (t) return new FbEntityCategory(t)

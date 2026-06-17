@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionHideGroupConfigHelper_1 = require("./UnionHideGroupConfigHelper");
 class FbHideGroup {
     constructor(i) {
-        this.FbDataInternal = i, this.sxh = !1, this.axh = void 0, this.JAh = !1, this.ZAh = void 0, this.ixh = !1, this.rxh = !1
+        this.FbDataInternal = i, this.sxh = !1, this.axh = void 0, this.JAh = !1, this.ZAh = void 0, this.ixh = !1,
+            this.rxh = !1
     }
     static Create(i) {
         if (i) return new FbHideGroup(i)
@@ -15,7 +16,10 @@ class FbHideGroup {
     }
     get HideConfig() {
         var i, t;
-        return !this.JAh && (this.JAh = !0, i = this.FbDataInternal.hideConfigType(), t = UnionHideGroupConfigHelper_1.UnionHideGroupConfigHelper.GetUnionHideGroupConfigObject(i)) && (this.ZAh = UnionHideGroupConfigHelper_1.UnionHideGroupConfigHelper.ReadUnionHideGroupConfig(i, this.FbDataInternal.hideConfig(t))), this.ZAh
+        return !this.JAh && (this.JAh = !0, i = this.FbDataInternal.hideConfigType(), t =
+            UnionHideGroupConfigHelper_1.UnionHideGroupConfigHelper.GetUnionHideGroupConfigObject(i)) && (this
+            .ZAh = UnionHideGroupConfigHelper_1.UnionHideGroupConfigHelper.ReadUnionHideGroupConfig(i, this
+                .FbDataInternal.hideConfig(t))), this.ZAh
     }
     get IsHidePasserByNpc() {
         return this.ixh || (this.ixh = !0, this.rxh = this.FbDataInternal.isHidePasserByNpc()), this.rxh

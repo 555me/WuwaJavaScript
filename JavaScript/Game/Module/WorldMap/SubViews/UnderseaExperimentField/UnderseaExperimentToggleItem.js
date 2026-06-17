@@ -22,7 +22,8 @@ class UnderseaExperimentToggleItem extends UiPanelBase_1.UiPanelBase {
     RefreshPlayerIcon() {
         var e = ConfigManager_1.ConfigManager.WorldMapConfig?.GetCustomizedThumbnailConfig(this.awu),
             a = ModelManager_1.ModelManager.AreaModel?.GetCurrentAreaId(2) ?? 0;
-        this.GetItem(1).SetUIActive(a === e?.AreaId)
+        this.GetItem(1)
+            .SetUIActive(a === e?.AreaId)
     }
 }
 exports.UnderseaExperimentToggleItem = UnderseaExperimentToggleItem;

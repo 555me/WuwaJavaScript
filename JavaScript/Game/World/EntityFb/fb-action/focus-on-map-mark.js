@@ -11,10 +11,12 @@ class FocusOnMapMark {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsFocusOnMapMark(t, s) {
-        return (s || new FocusOnMapMark).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new FocusOnMapMark)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFocusOnMapMark(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new FocusOnMapMark).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new FocusOnMapMark)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class FocusOnMapMark {
         return t.endObject()
     }
     static createFocusOnMapMark(t, s) {
-        return FocusOnMapMark.startFocusOnMapMark(t), FocusOnMapMark.addType(t, s), FocusOnMapMark.endFocusOnMapMark(t)
+        return FocusOnMapMark.startFocusOnMapMark(t), FocusOnMapMark.addType(t, s), FocusOnMapMark
+            .endFocusOnMapMark(t)
     }
 }
 exports.FocusOnMapMark = FocusOnMapMark;

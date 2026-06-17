@@ -7,7 +7,8 @@ const UiManager_1 = require("../../Ui/UiManager"),
 class LevelEventBvbPlayerOperationConstraint extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, r) {
         var t;
-        e && (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView")) && ((t = t.OpenParam).GuideManager.RegisterGuideInterface(this), t.GuideManager.RegisterBehaviorTreeGuideData(e))
+        e && (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView")) && ((t = t.OpenParam)
+            .GuideManager.RegisterGuideInterface(this), t.GuideManager.RegisterBehaviorTreeGuideData(e))
     }
     FinishCurrentGuide() {
         this.FinishExecute(!0)

@@ -11,10 +11,13 @@ class InteractPlayerDiractionToLeisure {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsInteractPlayerDiractionToLeisure(t, e) {
-        return (e || new InteractPlayerDiractionToLeisure).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new InteractPlayerDiractionToLeisure)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInteractPlayerDiractionToLeisure(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new InteractPlayerDiractionToLeisure).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new InteractPlayerDiractionToLeisure)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +47,10 @@ class InteractPlayerDiractionToLeisure {
         return t.endObject()
     }
     static createInteractPlayerDiractionToLeisure(t, e, r, i) {
-        return InteractPlayerDiractionToLeisure.startInteractPlayerDiractionToLeisure(t), InteractPlayerDiractionToLeisure.addType(t, e), InteractPlayerDiractionToLeisure.addBegin(t, r), InteractPlayerDiractionToLeisure.addEnd(t, i), InteractPlayerDiractionToLeisure.endInteractPlayerDiractionToLeisure(t)
+        return InteractPlayerDiractionToLeisure.startInteractPlayerDiractionToLeisure(t),
+            InteractPlayerDiractionToLeisure.addType(t, e), InteractPlayerDiractionToLeisure.addBegin(t, r),
+            InteractPlayerDiractionToLeisure.addEnd(t, i), InteractPlayerDiractionToLeisure
+            .endInteractPlayerDiractionToLeisure(t)
     }
 }
 exports.InteractPlayerDiractionToLeisure = InteractPlayerDiractionToLeisure;

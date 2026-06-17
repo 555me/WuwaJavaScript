@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbChangeEntityStateLoop = void 0;
 class FbChangeEntityStateLoop {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.Fch = !1, this.Nch = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.Fch = !1, this
+            .Nch = void 0
     }
     static Create(t) {
         if (t) return new FbChangeEntityStateLoop(t)

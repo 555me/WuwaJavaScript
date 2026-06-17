@@ -16,7 +16,10 @@ class TsTaskExecuteEvent extends TsTaskAbortImmediatelyBase_1.default {
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0)
     }
     ReceiveExecuteAI(e, s) {
-        this.InitTsVariables(), e.AiController ? this.FinishExecute(!0) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()]), this.FinishExecute(!1))
+        this.InitTsVariables(), e.AiController ? this.FinishExecute(!0) : (Log_1.Log.CheckError() && Log_1.Log
+            .Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass()
+                .GetName()
+            ]), this.FinishExecute(!1))
     }
 }
 exports.default = TsTaskExecuteEvent;

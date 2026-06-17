@@ -11,10 +11,12 @@ class CloseGlobalTimeScale {
         return this.bb_pos = e, this.bb = l, this
     }
     static getRootAsCloseGlobalTimeScale(e, l) {
-        return (l || new CloseGlobalTimeScale).__init(e.readInt32(e.position()) + e.position(), e)
+        return (l || new CloseGlobalTimeScale)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCloseGlobalTimeScale(e, l) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (l || new CloseGlobalTimeScale).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (l || new CloseGlobalTimeScale)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var l = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class CloseGlobalTimeScale {
         return e.endObject()
     }
     static createCloseGlobalTimeScale(e, l) {
-        return CloseGlobalTimeScale.startCloseGlobalTimeScale(e), CloseGlobalTimeScale.addType(e, l), CloseGlobalTimeScale.endCloseGlobalTimeScale(e)
+        return CloseGlobalTimeScale.startCloseGlobalTimeScale(e), CloseGlobalTimeScale.addType(e, l),
+            CloseGlobalTimeScale.endCloseGlobalTimeScale(e)
     }
 }
 exports.CloseGlobalTimeScale = CloseGlobalTimeScale;

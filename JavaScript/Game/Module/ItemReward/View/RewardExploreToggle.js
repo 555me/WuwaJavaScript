@@ -23,7 +23,8 @@ class RewardExploreToggle extends UiPanelBase_1.UiPanelBase {
         this.Afi = void 0
     }
     Refresh(e) {
-        e.OnToggleClick && this.Afi.OnStateChange.Add(e.OnToggleClick), StringUtils_1.StringUtils.IsEmpty(e.DescriptionTextId) || this.Ubt(e.DescriptionTextId)
+        e.OnToggleClick && this.Afi.OnStateChange.Add(e.OnToggleClick), StringUtils_1.StringUtils.IsEmpty(e
+            .DescriptionTextId) || this.Ubt(e.DescriptionTextId)
     }
     Ubt(e) {
         var t;

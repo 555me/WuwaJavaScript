@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbLimitPlayerMoveNew = void 0;
 class FbLimitPlayerMoveNew {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.o0h = !1, this.n0h = !1, this.s0h = !1, this.a0h = !1, this.e0h = !1, this.t0h = !1, this.i0h = !1, this.r0h = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.o0h = !1, this.n0h = !1, this.s0h = !1, this
+            .a0h = !1, this.e0h = !1, this.t0h = !1, this.i0h = !1, this.r0h = !1
     }
     static Create(t) {
         if (t) return new FbLimitPlayerMoveNew(t)

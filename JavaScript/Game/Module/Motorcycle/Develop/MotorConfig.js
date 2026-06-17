@@ -22,7 +22,8 @@ const Log_1 = require("../../../../Core/Common/Log"),
 class MotorConfig extends ConfigBase_1.ConfigBase {
     GetAllMotorLevelList() {
         var o = MotorLvlAll_1.configMotorLvlAll.GetConfigList();
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorLevel表无效All"), []) : o
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorLevel表无效All"), []) :
+            o
     }
     GetMotorLevelConfig(o) {
         var e = MotorLvlByLevel_1.configMotorLvlByLevel.GetConfig(o);
@@ -31,7 +32,8 @@ class MotorConfig extends ConfigBase_1.ConfigBase {
     }
     GetAllMotorLevelHintList() {
         var o = MotorLevelHintAll_1.configMotorLevelHintAll.GetConfigList();
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorLevelHint表无效All"), []) : o
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorLevelHint表无效All"),
+        []) : o
     }
     GetMotorTechTreeConfig(o) {
         var e = MotorTechTreeById_1.configMotorTechTreeById.GetConfig(o);
@@ -41,13 +43,16 @@ class MotorConfig extends ConfigBase_1.ConfigBase {
     GetAllMotorTreeIds() {
         var o = [],
             e = MotorTechTreeAll_1.configMotorTechTreeAll.GetConfigList();
-        if (void 0 === e) return Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorTechTree表无效All"), [];
+        if (void 0 === e) return Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorTechTree表无效All"),
+            [];
         for (const r of e) o.push(r.Id);
         return o
     }
     GetMotorTechConfigList(o) {
         var e = MotorTechByTreeType_1.configMotorTechByTreeType.GetConfigList(o);
-        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorTech表无效TreeType", ["treeType", o]), []) : e
+        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorTech表无效TreeType", [
+            "treeType", o
+        ]), []) : e
     }
     GetMotorTechConfig(o) {
         var e = MotorTechById_1.configMotorTechById.GetConfig(o);
@@ -76,7 +81,9 @@ class MotorConfig extends ConfigBase_1.ConfigBase {
     }
     GetMotorTaskConfigList(o) {
         var e = MotorTaskByTreeType_1.configMotorTaskByTreeType.GetConfigList(o);
-        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorTask表无效TreeType", ["treeType", o]), []) : e
+        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorTask表无效TreeType", [
+            "treeType", o
+        ]), []) : e
     }
     GetMotorAttrConfig(o) {
         var e = MotorAttrById_1.configMotorAttrById.GetConfig(o);
@@ -85,7 +92,8 @@ class MotorConfig extends ConfigBase_1.ConfigBase {
     }
     GetAllMotorAttrList() {
         var o = MotorAttrAll_1.configMotorAttrAll.GetConfigList();
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorAttr表无效All"), []) : o
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorAttr表无效All"), []) :
+            o
     }
     GetTrialMotorConfig(o) {
         var e = TrialMotorById_1.configTrialMotorById.GetConfig(o);

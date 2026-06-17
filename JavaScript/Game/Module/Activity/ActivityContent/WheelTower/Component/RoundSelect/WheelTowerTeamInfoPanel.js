@@ -11,7 +11,8 @@ const UE = require("ue"),
     WheelTowerTeamItem_1 = require("./WheelTowerTeamItem");
 class WheelTowerTeamInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.fDo = void 0, this.Mrf = void 0, this.ClickCallback = void 0, this.eTt = () => {
+        super(...arguments), this.fDo = void 0, this.Mrf = void 0, this.ClickCallback = void 0, this.eTt =
+    () => {
             this.ClickCallback?.()
         }, this.mxl = () => {
             UiManager_1.UiManager.OpenView("WheelTowerRecommendView")
@@ -35,24 +36,35 @@ class WheelTowerTeamInfoPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = ModelManager_1.ModelManager.WheelTowerModel.EndlessMode;
-        this.GetTexture(8)?.SetChangeColor(e, this.GetTexture(8)?.changeColor), this.GetTexture(9)?.SetChangeColor(e, this.GetTexture(9)?.changeColor), this.Mrf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), () => new WheelTowerTeamItem_1.RoleItem), this.fDo = new WheelTowerSmallBuffItem_1.WheelTowerSmallBuffItem, await this.fDo.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())
+        this.GetTexture(8)
+            ?.SetChangeColor(e, this.GetTexture(8)
+                ?.changeColor), this.GetTexture(9)
+            ?.SetChangeColor(e, this.GetTexture(9)
+                ?.changeColor), this.Mrf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), () =>
+                new WheelTowerTeamItem_1.RoleItem), this.fDo = new WheelTowerSmallBuffItem_1
+            .WheelTowerSmallBuffItem, await this.fDo.CreateThenShowByActorAsync(this.GetItem(6)
+                .GetOwner())
     }
     RefreshRoleList(e) {
         this.Mrf?.RefreshByData(e);
         e = ModelManager_1.ModelManager.WheelTowerModel.CheckCurrentSelectConflict();
         let t = !1;
         e.forEach(e => {
-            0 < ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo.GetRoleEnergy(e.RoleId) && (t = !0)
-        }), this.GetItem(7)?.SetUIActive(t)
+                0 < ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo.GetRoleEnergy(e
+                    .RoleId) && (t = !0)
+            }), this.GetItem(7)
+            ?.SetUIActive(t)
     }
     RefreshBuff(e) {
         this.fDo?.Refresh(e)
     }
     OnBeforeShow() {
-        this.GetItem(1)?.SetUIActive(!1);
+        this.GetItem(1)
+            ?.SetUIActive(!1);
         var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedRound + 1,
             e = 0 < Math.floor(e / 10) ? "" + e : "0" + e;
-        this.GetText(3)?.SetText(e)
+        this.GetText(3)
+            ?.SetText(e)
     }
 }
 exports.WheelTowerTeamInfoPanel = WheelTowerTeamInfoPanel;

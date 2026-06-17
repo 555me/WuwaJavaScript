@@ -16,7 +16,8 @@ class ProtocolMonitoring {
         return this.z7 = t, this.J7 = o, this
     }
     static getRootAsProtocolMonitoring(t, o) {
-        return (o || new ProtocolMonitoring).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new ProtocolMonitoring)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     protocolid() {
         var t = this.J7.__offset(this.z7, 4);

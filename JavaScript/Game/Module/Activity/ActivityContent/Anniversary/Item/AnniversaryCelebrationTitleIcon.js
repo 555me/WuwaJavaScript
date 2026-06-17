@@ -14,7 +14,8 @@ class AnniversaryCelebrationTitleIcon extends ActivityCaptionDecorationTagBase_1
         ]
     }
     OnCaptionTagRefresh(e) {
-        var n = LanguageSystem_1.LanguageSystem.PackageLanguage === CommonDefine_1.CHS ? "T_AnniversaryCelebrationLogo_CN" : "T_AnniversaryCelebrationLogo_EN",
+        var n = LanguageSystem_1.LanguageSystem.PackageLanguage === CommonDefine_1.CHS ?
+            "T_AnniversaryCelebrationLogo_CN" : "T_AnniversaryCelebrationLogo_EN",
             n = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(n);
         this.TrySetTextureByPath(n, this.GetTexture(0))
     }

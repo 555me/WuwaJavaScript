@@ -9,7 +9,10 @@ class GameplayCueCameraEffect extends GameplayCueBase_1.GameplayCueBase {
         super(...arguments), this.hJ = 0
     }
     OnCreate() {
-        this.CueConfig.Path && this.EntityHandle.Entity.GetComponent(3).IsAutonomousProxy && (0 !== this.hJ && ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.hJ), this.hJ = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(this.CueConfig.Path))
+        this.CueConfig.Path && this.EntityHandle.Entity.GetComponent(3)
+            .IsAutonomousProxy && (0 !== this.hJ && ModelManager_1.ModelManager.ScreenEffectModel
+                .EndScreenEffect(this.hJ), this.hJ = ModelManager_1.ModelManager.ScreenEffectModel
+                .PlayScreenEffect(this.CueConfig.Path))
     }
     OnDestroy() {
         0 !== this.hJ && (ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.hJ), this.hJ = 0)

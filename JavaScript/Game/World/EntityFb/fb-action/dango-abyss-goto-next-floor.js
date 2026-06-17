@@ -11,10 +11,12 @@ class DangoAbyssGotoNextFloor {
         return this.bb_pos = o, this.bb = t, this
     }
     static getRootAsDangoAbyssGotoNextFloor(o, t) {
-        return (t || new DangoAbyssGotoNextFloor).__init(o.readInt32(o.position()) + o.position(), o)
+        return (t || new DangoAbyssGotoNextFloor)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsDangoAbyssGotoNextFloor(o, t) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DangoAbyssGotoNextFloor).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DangoAbyssGotoNextFloor)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static startDangoAbyssGotoNextFloor(o) {
         o.startObject(0)
@@ -23,7 +25,8 @@ class DangoAbyssGotoNextFloor {
         return o.endObject()
     }
     static createDangoAbyssGotoNextFloor(o) {
-        return DangoAbyssGotoNextFloor.startDangoAbyssGotoNextFloor(o), DangoAbyssGotoNextFloor.endDangoAbyssGotoNextFloor(o)
+        return DangoAbyssGotoNextFloor.startDangoAbyssGotoNextFloor(o), DangoAbyssGotoNextFloor
+            .endDangoAbyssGotoNextFloor(o)
     }
 }
 exports.DangoAbyssGotoNextFloor = DangoAbyssGotoNextFloor;

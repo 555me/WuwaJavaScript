@@ -29,7 +29,8 @@ class QuestTreeCustomJumpConfig {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsQuestTreeCustomJumpConfig(t, s) {
-        return (s || new QuestTreeCustomJumpConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new QuestTreeCustomJumpConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -42,12 +43,14 @@ class QuestTreeCustomJumpConfig {
     preconditiontype(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     jumptype(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     paramsid() {
         var t = this.J7.__offset(this.z7, 12);
@@ -56,7 +59,8 @@ class QuestTreeCustomJumpConfig {
     customtextkey(t) {
         var s = this.J7.__offset(this.z7, 14),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.QuestTreeCustomJumpConfig = QuestTreeCustomJumpConfig;

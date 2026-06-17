@@ -12,10 +12,12 @@ class SetBattleState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetBattleState(t, e) {
-        return (e || new SetBattleState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetBattleState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetBattleState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetBattleState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetBattleState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     stateOptionType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class SetBattleState {
         return t.endObject()
     }
     static createSetBattleState(t, e, a) {
-        return SetBattleState.startSetBattleState(t), SetBattleState.addStateOptionType(t, e), SetBattleState.addStateOption(t, a), SetBattleState.endSetBattleState(t)
+        return SetBattleState.startSetBattleState(t), SetBattleState.addStateOptionType(t, e), SetBattleState
+            .addStateOption(t, a), SetBattleState.endSetBattleState(t)
     }
 }
 exports.SetBattleState = SetBattleState;

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionDungeonEventType = exports.unionToUnionDungeonEventType = exports.UnionDungeonEventType = void 0;
+        value: !0
+    }), exports.unionListToUnionDungeonEventType = exports.unionToUnionDungeonEventType = exports
+    .UnionDungeonEventType = void 0;
 const record_time_stamp_type_js_1 = require("../fb-action/record-time-stamp-type.js");
 var UnionDungeonEventType;
 
@@ -25,7 +26,9 @@ function unionListToUnionDungeonEventType(e, n, t) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.RecordTimeStampType = 1] = "RecordTimeStampType"
-}(UnionDungeonEventType = exports.UnionDungeonEventType || (exports.UnionDungeonEventType = {})), exports.unionToUnionDungeonEventType = unionToUnionDungeonEventType, exports.unionListToUnionDungeonEventType = unionListToUnionDungeonEventType;
+}(UnionDungeonEventType = exports.UnionDungeonEventType || (exports.UnionDungeonEventType = {})), exports
+    .unionToUnionDungeonEventType = unionToUnionDungeonEventType, exports.unionListToUnionDungeonEventType =
+    unionListToUnionDungeonEventType;
 //# sourceMappingURL=union-dungeon-event-type.js.map

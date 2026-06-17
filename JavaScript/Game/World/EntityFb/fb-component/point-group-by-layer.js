@@ -13,10 +13,12 @@ class PointGroupByLayer {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsPointGroupByLayer(t, r) {
-        return (r || new PointGroupByLayer).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new PointGroupByLayer)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPointGroupByLayer(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new PointGroupByLayer).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new PointGroupByLayer)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -24,11 +26,13 @@ class PointGroupByLayer {
     }
     space(t) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
+        return r ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
     }
     layers(t, r) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (r || new parkour_point_layer_config_js_1.ParkourPointLayerConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (r || new parkour_point_layer_config_js_1.ParkourPointLayerConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     layersLength() {
         var t = this.bb.__offset(this.bb_pos, 8);

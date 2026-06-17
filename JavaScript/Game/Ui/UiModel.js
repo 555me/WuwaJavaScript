@@ -18,9 +18,11 @@ class UiModel {
             case UiLayerType_1.ELayerType.Plot:
                 return UiModel.PlotNormalStack.Peek();
             case UiLayerType_1.ELayerType.NetWork:
-                return 0 < UiModel.NetWorkList.length ? UiModel.NetWorkList[UiModel.NetWorkList.length - 1] : void 0;
+                return 0 < UiModel.NetWorkList.length ? UiModel.NetWorkList[UiModel.NetWorkList.length - 1] :
+                void 0;
             case UiLayerType_1.ELayerType.Loading:
-                return 0 < UiModel.LoadingMap.size ? Array.from(UiModel.LoadingMap.values())[UiModel.LoadingMap.size - 1] : void 0;
+                return 0 < UiModel.LoadingMap.size ? Array.from(UiModel.LoadingMap.values())[UiModel.LoadingMap
+                    .size - 1] : void 0;
             case UiLayerType_1.ELayerType.Guide:
                 return 0 < UiModel.GuideList.length ? UiModel.GuideList[UiModel.GuideList.length - 1] : void 0;
             default:
@@ -35,7 +37,8 @@ class UiModel {
     }
     static SetNpcIconViewListShowState(i) {
         this.tgr.forEach(e => {
-            e.GetRootItem().SetUIActive(i)
+            e.GetRootItem()
+                .SetUIActive(i)
         })
     }
     static GetFloatView(e) {
@@ -52,5 +55,17 @@ class UiModel {
             }
         }
     }
-}(exports.UiModel = UiModel).HudMap = new Map, UiModel.NormalStack = new Stack_1.Stack, UiModel.PlotNormalStack = new Stack_1.Stack, UiModel.PopList = [], UiModel.FloatQueueMap = new Map, UiModel.ShowViewMap = new Map, UiModel.HideViewMap = new Map, UiModel.GuideList = [], UiModel.LoadingMap = new Map, UiModel.DebugMap = new Map, UiModel.NetWorkList = [], UiModel.tgr = new Set, UiModel.ResetToViewWhiteSet = new Set(["ReviveView"]), UiModel.IsInMainView = !1, UiModel.InNormalQueue = !1, UiModel.SeamlessStackWhileList = new Set(["BattleView"]), UiModel.MainViewName = "BattleView", UiModel.CanShowPlotViewWhiteList = new Set(["BattleView", "CommonGameMainView", "DangoAbyssWorldView", "PhantomArenaBattleDetailsView", "HonamiStoryTechnologyView", "LaHaiLuoCollectView", "LaHaiLuoCollectView", "MengZhouCollectView", "DrinksSelectRoleView", "DrinksGameplayView", "DrinksShowView", "GuessJokerSelectRoleView", "TetrisGameView", "VillageInfrWorldBuildView"]), UiModel.NormalStackBottomWhiteSet = new Set(["LoginView", "LoginDebugView", "CreateCharacterView", "MobileSwitchInputView"]);
+}(exports.UiModel = UiModel)
+.HudMap = new Map, UiModel.NormalStack = new Stack_1.Stack, UiModel.PlotNormalStack = new Stack_1.Stack, UiModel
+    .PopList = [], UiModel.FloatQueueMap = new Map, UiModel.ShowViewMap = new Map, UiModel.HideViewMap = new Map,
+    UiModel.GuideList = [], UiModel.LoadingMap = new Map, UiModel.DebugMap = new Map, UiModel.NetWorkList = [], UiModel
+    .tgr = new Set, UiModel.ResetToViewWhiteSet = new Set(["ReviveView"]), UiModel.IsInMainView = !1, UiModel
+    .InNormalQueue = !1, UiModel.SeamlessStackWhileList = new Set(["BattleView"]), UiModel.MainViewName = "BattleView",
+    UiModel.CanShowPlotViewWhiteList = new Set(["BattleView", "CommonGameMainView", "DangoAbyssWorldView",
+        "PhantomArenaBattleDetailsView", "HonamiStoryTechnologyView", "LaHaiLuoCollectView", "LaHaiLuoCollectView",
+        "MengZhouCollectView", "DrinksSelectRoleView", "DrinksGameplayView", "DrinksShowView",
+        "GuessJokerSelectRoleView", "TetrisGameView", "VillageInfrWorldBuildView"
+    ]), UiModel.NormalStackBottomWhiteSet = new Set(["LoginView", "LoginDebugView", "CreateCharacterView",
+        "MobileSwitchInputView"
+    ]);
 //# sourceMappingURL=UiModel.js.map

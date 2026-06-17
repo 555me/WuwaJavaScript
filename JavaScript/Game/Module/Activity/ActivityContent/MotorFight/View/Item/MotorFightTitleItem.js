@@ -17,7 +17,8 @@ class MotorFightItemTypeItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstra
         ]
     }
     Refresh(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), this.SetSpriteByPath(t.Icon, this.GetSprite(1), !1);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), this.SetSpriteByPath(t.Icon, this
+            .GetSprite(1), !1);
         var [t, e] = this.GetUnlockNum(t.Id);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "PrefabTextItem_3218283778_Text", t, e)
     }

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.LevelAiPlan = exports.LevelAiPlanLevel = exports.LevelAiPlanStep = exports.SubNodesInfo = exports.LevelAiPlanStepId = void 0;
+        value: !0
+    }), exports.LevelAiPlan = exports.LevelAiPlanLevel = exports.LevelAiPlanStep = exports.SubNodesInfo = exports
+    .LevelAiPlanStepId = void 0;
 const Log_1 = require("../../../Core/Common/Log");
 class LevelAiPlanStepId {
     constructor(t = -1, e = -1) {
@@ -19,7 +20,8 @@ class LevelAiPlanStepId {
     static Equal(t, e) {
         return t.LevelIndex === e.LevelIndex && t.StepIndex === e.StepIndex
     }
-}(exports.LevelAiPlanStepId = LevelAiPlanStepId).None = new LevelAiPlanStepId(-1, -1);
+}(exports.LevelAiPlanStepId = LevelAiPlanStepId)
+.None = new LevelAiPlanStepId(-1, -1);
 class SubNodesInfo {
     constructor() {
         this.SubDecorators = new Array, this.LastFrameSubNodesTicked = -1, this.SubNodesExecuting = !1
@@ -28,13 +30,15 @@ class SubNodesInfo {
 exports.SubNodesInfo = SubNodesInfo;
 class LevelAiPlanStep {
     constructor(t, e, s = 0, i = -1) {
-        this.Node = t, this.WorldState = e, this.SubNodesInfo = new SubNodesInfo, this.SubLevelIndex = i, this.Cost = Math.max(0, s)
+        this.Node = t, this.WorldState = e, this.SubNodesInfo = new SubNodesInfo, this.SubLevelIndex = i, this
+            .Cost = Math.max(0, s)
     }
 }
 exports.LevelAiPlanStep = LevelAiPlanStep;
 class LevelAiPlanLevel {
     constructor(t, e = LevelAiPlanStepId.None) {
-        this.Steps = new Array, this.WorldStateAtLevelStart = t, this.RootSubNodesInfo = new SubNodesInfo, this.ParentStepId = new LevelAiPlanStepId, this.ParentStepId.CopyFrom(e), this.Cost = 0
+        this.Steps = new Array, this.WorldStateAtLevelStart = t, this.RootSubNodesInfo = new SubNodesInfo, this
+            .ParentStepId = new LevelAiPlanStepId, this.ParentStepId.CopyFrom(e), this.Cost = 0
     }
     MakeCopy() {
         var e = new LevelAiPlanLevel(this.WorldStateAtLevelStart, this.ParentStepId);
@@ -53,7 +57,9 @@ class LevelAiPlan {
     }
     HasStep(t, e = 0) {
         var s;
-        return !(!this.HasLevel(t.LevelIndex) || !this.HasLevel(e)) && (t.LevelIndex === e ? (s = this.Levels[e], t.StepIndex < s.Steps.length && void 0 !== s.Steps[t.StepIndex]) : 0 !== t.LevelIndex && this.HasStep(this.Levels[t.LevelIndex].ParentStepId, e))
+        return !(!this.HasLevel(t.LevelIndex) || !this.HasLevel(e)) && (t.LevelIndex === e ? (s = this.Levels[e], t
+                .StepIndex < s.Steps.length && void 0 !== s.Steps[t.StepIndex]) : 0 !== t.LevelIndex && this
+            .HasStep(this.Levels[t.LevelIndex].ParentStepId, e))
     }
     GetStep(t) {
         if (t) {
@@ -68,18 +74,24 @@ class LevelAiPlan {
     }
     IsLevelComplete(t) {
         var e;
-        return !(!this.HasLevel(t) || 0 === (t = this.Levels[t]).Steps.length || (e = t.Steps.length - 1, (e = -1 !== (t = t.Steps[e]).SubLevelIndex) || void 0 !== t.Node && !t.Node.PlanNextNodesAfterThis ? e && !this.IsLevelComplete(t.SubLevelIndex) : 0 !== t.Node.NextNodes.length))
+        return !(!this.HasLevel(t) || 0 === (t = this.Levels[t])
+            .Steps.length || (e = t.Steps.length - 1, (e = -1 !== (t = t.Steps[e])
+                    .SubLevelIndex) || void 0 !== t.Node && !t.Node.PlanNextNodesAfterThis ? e && !this
+                .IsLevelComplete(t.SubLevelIndex) : 0 !== t.Node.NextNodes.length))
     }
     FindStepToAddAfter(e) {
         for (let t = this.Levels.length - 1; 0 <= t; --t) {
             var s;
-            if (!this.IsLevelComplete(t)) return s = this.Levels[t], e.LevelIndex = t, e.StepIndex = s.Steps.length ? s.Steps.length - 1 : -1, !0
+            if (!this.IsLevelComplete(t)) return s = this.Levels[t], e.LevelIndex = t, e.StepIndex = s.Steps
+                .length ? s.Steps.length - 1 : -1, !0
         }
         return e.Reset(), !1
     }
     GetNextNodes(t) {
         var e, s = this.Levels[t.LevelIndex];
-        return -1 === t.StepIndex ? s.ParentStepId.Equal(LevelAiPlanStepId.None) ? this.yIe.StartNodes.values() : (e = this.GetStep(s.ParentStepId)) ? e.Node.NextNodes.values() : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "子层的父节点未定义")) : s.Steps[t.StepIndex].Node.NextNodes.values()
+        return -1 === t.StepIndex ? s.ParentStepId.Equal(LevelAiPlanStepId.None) ? this.yIe.StartNodes.values() : (
+            e = this.GetStep(s.ParentStepId)) ? e.Node.NextNodes.values() : void(Log_1.Log.CheckError() && Log_1
+            .Log.Error("LevelAi", 29, "子层的父节点未定义")) : s.Steps[t.StepIndex].Node.NextNodes.values()
     }
     GetWorldState(t) {
         var e = this.Levels[t.LevelIndex];

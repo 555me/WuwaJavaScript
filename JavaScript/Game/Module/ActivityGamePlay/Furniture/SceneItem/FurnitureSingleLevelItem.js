@@ -10,8 +10,10 @@ class FurnitureSingleLevelItem extends FurnitureSceneItemBase_1.FurnitureSceneIt
         super(e), this.Ooa = void 0, this.SceneItemType = 0
     }
     async LoadAsyncImplement(e) {
-        var t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(this.FurnitureConfigId)?.PrefabPath;
-        return !(!t || StringUtils_1.StringUtils.IsBlank(t)) && (this.Ooa = new FurnitureSceneItemBase_1.FurnitureLevelContext(e, t), this.LoadLevelInstanceAsync(this.Ooa))
+        var t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfig(this.FurnitureConfigId)
+            ?.PrefabPath;
+        return !(!t || StringUtils_1.StringUtils.IsBlank(t)) && (this.Ooa = new FurnitureSceneItemBase_1
+            .FurnitureLevelContext(e, t), this.LoadLevelInstanceAsync(this.Ooa))
     }
     ShowImplement() {
         this.Ooa && this.ShowLevelInstance(this.Ooa)

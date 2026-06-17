@@ -17,7 +17,8 @@ class UiWeaponVisibleConfig {
         return this.z7 = i, this.J7 = t, this
     }
     static getRootAsUiWeaponVisibleConfig(i, t) {
-        return (t || new UiWeaponVisibleConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new UiWeaponVisibleConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     id() {
         var i = this.J7.__offset(this.z7, 4);
@@ -36,7 +37,9 @@ class UiWeaponVisibleConfig {
     }
     visiblelistArray() {
         var i = this.J7.__offset(this.z7, 6);
-        return i ? new Int8Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + i), this.J7.__vector_len(this.z7 + i)) : null
+        return i ? new Int8Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + i), this.J7.__vector_len(this.z7 + i)) : null
     }
 }
 exports.UiWeaponVisibleConfig = UiWeaponVisibleConfig;

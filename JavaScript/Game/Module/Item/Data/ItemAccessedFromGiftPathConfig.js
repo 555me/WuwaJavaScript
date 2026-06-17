@@ -18,8 +18,15 @@ class ItemAccessedFromGiftPathConfig extends ConfigBase_1.ConfigBase {
         if (o)
             for (const n of o.GiftItemGroup) {
                 var i, I = ItemInfoById_1.configItemInfoById.GetConfig(n);
-                I && 11 === I.ItemType && I.Parameters.has(ItemDefines_1.EItemFunctionType.ManualOpenGift) ? (I = I.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift), (i = ConfigManager_1.ConfigManager.GiftPackageConfig?.GetGiftPackageConfig(I)) && i.Content.has(e) ? r.push(n) : Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 77, "[SkipInterface]礼包内不存在对应道具 ", ["itemID: ", e], ["giftItemID: ", n], ["giftID", I])) : Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 77, "[SkipInterface]道具存在异常 ", ["giftItemID: ", n])
-            } else t || Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 77, "[SkipInterface]道具ID不存在，找不到ItemAccessedPath配置", ["itemID: ", e]);
+                I && 11 === I.ItemType && I.Parameters.has(ItemDefines_1.EItemFunctionType.ManualOpenGift) ? (
+                    I = I.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift), (i =
+                        ConfigManager_1.ConfigManager.GiftPackageConfig?.GetGiftPackageConfig(I)) && i
+                    .Content.has(e) ? r.push(n) : Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface",
+                        77, "[SkipInterface]礼包内不存在对应道具 ", ["itemID: ", e], ["giftItemID: ", n], ["giftID",
+                            I])) : Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 77,
+                    "[SkipInterface]道具存在异常 ", ["giftItemID: ", n])
+            } else t || Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 77,
+                "[SkipInterface]道具ID不存在，找不到ItemAccessedPath配置", ["itemID: ", e]);
         return r
     }
 }

@@ -7,9 +7,10 @@ const UE = require("ue"),
     UiSequencePlayer_1 = require("../../../../../../Ui/Base/UiSequencePlayer");
 class SpringManorWeaponSlotToggle extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.wVi = -1, this.q6e = void 0, this.Wmg = 0, this.$pt = void 0, this.hxg = void 0, this.Qmg = () => {
-            this.wVi < 0 || this.q6e?.(this.wVi)
-        }
+        super(...arguments), this.wVi = -1, this.q6e = void 0, this.Wmg = 0, this.$pt = void 0, this.hxg =
+            void 0, this.Qmg = () => {
+                this.wVi < 0 || this.q6e?.(this.wVi)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -41,7 +42,10 @@ class SpringManorWeaponSlotToggle extends UiPanelBase_1.UiPanelBase {
     }
     Kmg() {
         var e = 0 !== this.Wmg;
-        void 0 !== this.hxg && this.$pt && (!this.hxg && e ? this.$pt.PlaySequence("Assembled") : this.hxg && !e && this.$pt.PlaySequence("Unassembled")), this.hxg = e, this.GetItem(1)?.SetUIActive(!e), this.GetItem(2)?.SetUIActive(e)
+        void 0 !== this.hxg && this.$pt && (!this.hxg && e ? this.$pt.PlaySequence("Assembled") : this.hxg && !
+                e && this.$pt.PlaySequence("Unassembled")), this.hxg = e, this.GetItem(1)
+            ?.SetUIActive(!e), this.GetItem(2)
+            ?.SetUIActive(e)
     }
 }
 exports.SpringManorWeaponSlotToggle = SpringManorWeaponSlotToggle;

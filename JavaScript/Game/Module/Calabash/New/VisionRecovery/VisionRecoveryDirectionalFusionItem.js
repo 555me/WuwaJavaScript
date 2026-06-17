@@ -11,7 +11,8 @@ const UE = require("ue"),
 class VisionRecoveryDirectionalFusionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.nqe = () => {
-            UiManager_1.UiManager.IsViewOpen("VisionDirectionalFusionSelectTargetView") || UiManager_1.UiManager.OpenView("VisionDirectionalFusionSelectTargetView")
+            UiManager_1.UiManager.IsViewOpen("VisionDirectionalFusionSelectTargetView") || UiManager_1
+                .UiManager.OpenView("VisionDirectionalFusionSelectTargetView")
         }
     }
     OnRegisterComponent() {
@@ -28,7 +29,11 @@ class VisionRecoveryDirectionalFusionItem extends UiPanelBase_1.UiPanelBase {
         var e, i = this.GetTexture(2),
             r = this.GetText(3),
             a = ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup;
-        a ? (a = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(a)) && "" !== (e = a.AimModelElementPath) && 0 !== e.length && (r.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(r, a.FetterGroupName), this.SetTextureByPath(e, i)) : (a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_IconElementAttriNone"), this.SetTextureByPath(a, i), r.SetUIActive(!1))
+        a ? (a = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(a)) && "" !== (e = a
+            .AimModelElementPath) && 0 !== e.length && (r.SetUIActive(!0), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(r, a.FetterGroupName), this.SetTextureByPath(e, i)) : (a = ConfigManager_1
+            .ConfigManager.UiResourceConfig.GetResourcePath("T_IconElementAttriNone"), this
+            .SetTextureByPath(a, i), r.SetUIActive(!1))
     }
 }
 exports.VisionRecoveryDirectionalFusionItem = VisionRecoveryDirectionalFusionItem;

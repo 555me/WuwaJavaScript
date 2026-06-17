@@ -11,10 +11,14 @@ const MathUtils_1 = require("../../../../../../Core/Utils/MathUtils"),
     ScratchTicketCellData_1 = require("./ScratchTicketCellData");
 class ScratchTicketRoundData {
     constructor() {
-        this.Id = 0, this.Gol = 0, this.Config = void 0, this.Ool = [], this.Y2i = 0, this.kol = [], this.Nol = 0, this.Vll = new Map, this.f7 = 0, this.Nvl = void 0
+        this.Id = 0, this.Gol = 0, this.Config = void 0, this.Ool = [], this.Y2i = 0, this.kol = [], this.Nol = 0,
+            this.Vll = new Map, this.f7 = 0, this.Nvl = void 0
     }
     Init(t) {
-        this.Id = t.Tol, this.Config = ConfigManager_1.ConfigManager.ActivityScratchTicketConfig.GetScratchTicketRoundConfig(this.Id), void 0 !== this.Config && (this.f7 = this.Config.Size * this.Config.Size, this.Gol = Number(MathUtils_1.MathUtils.LongToBigInt(t.yzs)), this.Fol(), this.Hll(), this.UpdateCellDataReward(t.cOl), this.UpdateRemainReward(t.MM_))
+        this.Id = t.Tol, this.Config = ConfigManager_1.ConfigManager.ActivityScratchTicketConfig
+            .GetScratchTicketRoundConfig(this.Id), void 0 !== this.Config && (this.f7 = this.Config.Size * this
+                .Config.Size, this.Gol = Number(MathUtils_1.MathUtils.LongToBigInt(t.yzs)), this.Fol(), this.Hll(),
+                this.UpdateCellDataReward(t.cOl), this.UpdateRemainReward(t.MM_))
     }
     Fol() {
         this.Ool = [];
@@ -45,11 +49,13 @@ class ScratchTicketRoundData {
             }, i])
         }
         this.kol.sort((t, e) => {
-            return (this.Vll.get(t[0].ItemId) ?? Number.MAX_VALUE) - (this.Vll.get(e[0].ItemId) ?? Number.MAX_VALUE)
+            return (this.Vll.get(t[0].ItemId) ?? Number.MAX_VALUE) - (this.Vll.get(e[0].ItemId) ?? Number
+                .MAX_VALUE)
         })
     }
     UpdateRoundState(t) {
-        TimeUtil_1.TimeUtil.GetServerTimeStamp() <= this.Gol || 2 !== t ? this.Nol = 0 : this.Y2i >= this.Config.Size * this.Config.Size ? this.Nol = 2 : this.Nol = 1
+        TimeUtil_1.TimeUtil.GetServerTimeStamp() <= this.Gol || 2 !== t ? this.Nol = 0 : this.Y2i >= this.Config
+            .Size * this.Config.Size ? this.Nol = 2 : this.Nol = 1
     }
     GetUnlockTime() {
         return this.Gol
@@ -76,7 +82,8 @@ class ScratchTicketRoundData {
             e.push(i)
         }
         return e.sort((t, e) => {
-            return (this.Vll.get(t.ConfigId) ?? Number.MAX_VALUE) - (this.Vll.get(e.ConfigId) ?? Number.MAX_VALUE)
+            return (this.Vll.get(t.ConfigId) ?? Number.MAX_VALUE) - (this.Vll.get(e.ConfigId) ?? Number
+                .MAX_VALUE)
         }), e
     }
     GetRewardResultList(t, e) {
@@ -106,23 +113,29 @@ class ScratchTicketRoundData {
     }
     jol(t) {
         var e = this.Hol(t, ActivityScratchTicketDefine_1.HAMSTER_B_SEQUENCE_INTERVAL, "HamsterB");
-        return this.a0l(e, t, !1), this.oSl(e, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"), this.a0l(e, t, !0), e
+        return this.a0l(e, t, !1), this.oSl(e, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"),
+            this.a0l(e, t, !0), e
     }
     a0l(t, e, i) {
         var r = [];
-        this.zol(r, e, 1, i), this.zol(r, e, 2, i), this.zol(r, e, 3, i), this.zol(r, e, 4, i), r.length <= 0 || (e = this.l0l(!1, !i), i = this.s0l(r, e), t.push(i))
+        this.zol(r, e, 1, i), this.zol(r, e, 2, i), this.zol(r, e, 3, i), this.zol(r, e, 4, i), r.length <= 0 || (
+            e = this.l0l(!1, !i), i = this.s0l(r, e), t.push(i))
     }
     $ol(t) {
         var e = this.Hol(t, ActivityScratchTicketDefine_1.HAMSTER_B_SEQUENCE_INTERVAL, "HamsterB");
-        return this.h0l(e, t, !1), this.oSl(e, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"), this.h0l(e, t, !0), e
+        return this.h0l(e, t, !1), this.oSl(e, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"),
+            this.h0l(e, t, !0), e
     }
     h0l(t, e, i) {
         var r = [];
-        this.zol(r, e, 1, i), this.zol(r, e, 2, i), this.zol(r, e, 3, i), this.zol(r, e, 4, i), this.zol(r, e, 5, i), this.zol(r, e, 6, i), this.zol(r, e, 7, i), this.zol(r, e, 8, i), r.length <= 0 || (e = this.l0l(!1, !i), i = this.s0l(r, e), t.push(i))
+        this.zol(r, e, 1, i), this.zol(r, e, 2, i), this.zol(r, e, 3, i), this.zol(r, e, 4, i), this.zol(r, e, 5,
+            i), this.zol(r, e, 6, i), this.zol(r, e, 7, i), this.zol(r, e, 8, i), r.length <= 0 || (e = this.l0l(!1,
+                !i), i = this.s0l(r, e), t.push(i))
     }
     Wol(t) {
         var e = this.Hol(t, ActivityScratchTicketDefine_1.HAMSTER_B_SEQUENCE_INTERVAL, "HamsterB");
-        return this._0l(e, t, !1), this.oSl(e, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"), this._0l(e, t, !0), e
+        return this._0l(e, t, !1), this.oSl(e, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"),
+            this._0l(e, t, !0), e
     }
     _0l(t, e, i) {
         var r = [];
@@ -130,7 +143,8 @@ class ScratchTicketRoundData {
     }
     Qol(t) {
         var e = this.Hol(t, ActivityScratchTicketDefine_1.HAMSTER_B_SEQUENCE_INTERVAL, "HamsterB");
-        return this.c0l(e, t, !1), this.oSl(e, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"), this.c0l(e, t, !0), e
+        return this.c0l(e, t, !1), this.oSl(e, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"),
+            this.c0l(e, t, !0), e
     }
     c0l(t, e, i) {
         var r = [];
@@ -138,7 +152,8 @@ class ScratchTicketRoundData {
     }
     Kol(t) {
         var e = this.Hol(t, ActivityScratchTicketDefine_1.HAMSTER_B_SEQUENCE_INTERVAL, "HamsterB");
-        return this.m0l(e, t, !1), this.oSl(e, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"), this.m0l(e, t, !0), e
+        return this.m0l(e, t, !1), this.oSl(e, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"),
+            this.m0l(e, t, !0), e
     }
     m0l(t, e, i) {
         var r = [];
@@ -146,7 +161,8 @@ class ScratchTicketRoundData {
     }
     Xol(t) {
         t = this.Hol(t, ActivityScratchTicketDefine_1.HAMSTER_C_SEQUENCE_INTERVAL, "HamsterC");
-        return this.d0l(t, !1), this.oSl(t, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"), this.d0l(t, !0), t
+        return this.d0l(t, !1), this.oSl(t, ActivityScratchTicketDefine_1.TOUCH_BOUNDARY_INTERVAL, "InnerGlow"),
+            this.d0l(t, !0), t
     }
     d0l(t, e) {
         var i, r, s = [];
@@ -220,7 +236,8 @@ class ScratchTicketRoundData {
         }
     }
     l0l(t, e) {
-        return t ? ActivityScratchTicketDefine_1.FIRST_SHOW_REWARD_INTERVAL : e ? ActivityScratchTicketDefine_1.CELL_SHOW_WARNING_INTERVAL : ActivityScratchTicketDefine_1.CELL_SHOW_REWRD_INTERVAL
+        return t ? ActivityScratchTicketDefine_1.FIRST_SHOW_REWARD_INTERVAL : e ? ActivityScratchTicketDefine_1
+            .CELL_SHOW_WARNING_INTERVAL : ActivityScratchTicketDefine_1.CELL_SHOW_REWRD_INTERVAL
     }
     GetCellDataByIndex(t) {
         if (this.Vol(t)) return this.Ool[t]

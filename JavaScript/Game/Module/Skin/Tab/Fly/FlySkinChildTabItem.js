@@ -35,13 +35,16 @@ class FlySkinChildTabItem extends UiPanelBase_1.UiPanelBase {
         RedDotController_1.RedDotController.UnBindGivenUi("FlySkinChildTab", e, this.h3c)
     }
     SetItemToggleState(e, t) {
-        this.GetExtendToggle(1).SetToggleState(e, t)
+        this.GetExtendToggle(1)
+            .SetToggleState(e, t)
     }
     AddItemToggleStateChange(e) {
-        this.GetExtendToggle(1).OnStateChange.Add(e)
+        this.GetExtendToggle(1)
+            .OnStateChange.Add(e)
     }
     SetCanItemToggleStateChange(e) {
-        this.GetExtendToggle(1).CanExecuteChange.Bind(e)
+        this.GetExtendToggle(1)
+            .CanExecuteChange.Bind(e)
     }
 }
 exports.FlySkinChildTabItem = FlySkinChildTabItem;

@@ -24,7 +24,9 @@ class QuestViewButton extends UiPanelBase_1.UiPanelBase {
         this.OH1 = this.OpenParam
     }
     SetButtonText(t, e) {
-        e ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), t) : (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t) ?? t, this.GetText(1)?.SetText(e))
+        e ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), t) : (e = MultiTextLang_1.configMultiTextLang
+            .GetLocalTextNew(t) ?? t, this.GetText(1)
+            ?.SetText(e))
     }
 }
 exports.QuestViewButton = QuestViewButton;

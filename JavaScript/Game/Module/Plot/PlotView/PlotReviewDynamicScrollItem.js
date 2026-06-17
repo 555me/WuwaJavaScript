@@ -13,7 +13,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class PlotReviewDynamicScrollItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Index = -1, this.Pe = void 0, this.IZ_ = new PlotReviewTalkItem, this.TZ_ = new PlotReviewOptionItem
+        super(...arguments), this.Index = -1, this.Pe = void 0, this.IZ_ = new PlotReviewTalkItem, this.TZ_ =
+            new PlotReviewOptionItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,7 +28,9 @@ class PlotReviewDynamicScrollItem extends UiPanelBase_1.UiPanelBase {
     async WZt() {
         var e = this.GetItem(0),
             t = (e.SetUIActive(!1), this.GetItem(1));
-        t.SetUIActive(!1), await Promise.all([this.IZ_.CreateByActorAsync(e.GetOwner()), this.TZ_.CreateByActorAsync(t.GetOwner())])
+        t.SetUIActive(!1), await Promise.all([this.IZ_.CreateByActorAsync(e.GetOwner()), this.TZ_
+            .CreateByActorAsync(t.GetOwner())
+        ])
     }
     GetUsingItem(e) {
         let t = void 0;
@@ -38,7 +41,8 @@ class PlotReviewDynamicScrollItem extends UiPanelBase_1.UiPanelBase {
             case 1:
                 t = 1
         }
-        return this.GetItem(t).GetOwner()
+        return this.GetItem(t)
+            .GetOwner()
     }
     Update(e, t) {
         this.Pe = e, this.Index = t, this.Refresh()
@@ -53,7 +57,9 @@ class PlotReviewDynamicScrollItem extends UiPanelBase_1.UiPanelBase {
             case 1:
                 t = !0, this.RefreshOptionItem()
         }
-        this.GetItem(0).SetUIActive(e), this.GetItem(1).SetUIActive(t)
+        this.GetItem(0)
+            .SetUIActive(e), this.GetItem(1)
+            .SetUIActive(t)
     }
     RefreshTalkItem() {
         var e = this.Pe.Data;
@@ -79,9 +85,10 @@ class PlotReviewDynamicScrollItem extends UiPanelBase_1.UiPanelBase {
 exports.PlotReviewDynamicScrollItem = PlotReviewDynamicScrollItem;
 class PlotReviewTalkItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Index = -1, this.Pe = void 0, this.OnToggleClick = void 0, this.CanToggleChange = void 0, this.bZ_ = !1, this.LZ_ = () => {
-            this.OnToggleClick?.(this.Index)
-        }, this.HY1 = () => !this.CanToggleChange || this.CanToggleChange(this.Index)
+        super(...arguments), this.Index = -1, this.Pe = void 0, this.OnToggleClick = void 0, this
+            .CanToggleChange = void 0, this.bZ_ = !1, this.LZ_ = () => {
+                this.OnToggleClick?.(this.Index)
+            }, this.HY1 = () => !this.CanToggleChange || this.CanToggleChange(this.Index)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -94,21 +101,24 @@ class PlotReviewTalkItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(3).CanExecuteChange.Bind(this.HY1)
+        this.GetExtendToggle(3)
+            .CanExecuteChange.Bind(this.HY1)
     }
     OnBeforeDestroy() {
         ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(1))
     }
     Update(e, t) {
         var i = this.GetText(1),
-            i = (ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(i) && ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(i), {
-                UiText: i,
-                ViewType: 0,
-                Group: 1,
-                Priority: t,
-                ReportType: 2
-            });
-        ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(i), this.Pe = e, this.Index = t, this.Refresh()
+            i = (ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(i) &&
+                ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(i), {
+                    UiText: i,
+                    ViewType: 0,
+                    Group: 1,
+                    Priority: t,
+                    ReportType: 2
+                });
+        ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(i), this.Pe =
+            e, this.Index = t, this.Refresh()
     }
     Refresh() {
         this.RefreshName(), this.RefreshContent(), this.RefreshAudio()
@@ -116,19 +126,27 @@ class PlotReviewTalkItem extends UiPanelBase_1.UiPanelBase {
     RefreshName() {
         let e = "";
         var t, i = this.Pe.TalkItem;
-        e = "Talk" === i.Type && "InnerVoice" === i?.Style?.Type ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PlotReview_3") : (t = (i = SpeakerById_1.configSpeakerById.GetConfig(i.WhoId)) ? PublicUtil_1.PublicUtil.GetConfigTextByTable(0, i.Id) : void 0, i = i ? PublicUtil_1.PublicUtil.GetConfigTextByTable(1, i.Id) : void 0, StringUtils_1.StringUtils.IsEmpty(t) ? i : t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PlotReview_1", e ?? "")
+        e = "Talk" === i.Type && "InnerVoice" === i?.Style?.Type ? MultiTextLang_1.configMultiTextLang
+            .GetLocalTextNew("PlotReview_3") : (t = (i = SpeakerById_1.configSpeakerById.GetConfig(i.WhoId)) ?
+                PublicUtil_1.PublicUtil.GetConfigTextByTable(0, i.Id) : void 0, i = i ? PublicUtil_1.PublicUtil
+                .GetConfigTextByTable(1, i.Id) : void 0, StringUtils_1.StringUtils.IsEmpty(t) ? i : t),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PlotReview_1", e ?? "")
     }
     RefreshContent() {
         var e = this.Pe.TalkItem.TidTalk;
-        e && (e = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(e), e = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(e)) && this.GetText(1).SetText(e)
+        e && (e = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(e), e = ModelManager_1.ModelManager.PlotModel
+                .PlotTextReplacer.Replace(e)) && this.GetText(1)
+            .SetText(e)
     }
     RefreshAudio() {
         var e = this.Pe.TalkItem,
-            e = (this.bZ_ = e.PlayVoice ?? !1, this.GetSprite(2).SetUIActive(this.bZ_), this.Pe.IsPlaying ? 1 : 0);
+            e = (this.bZ_ = e.PlayVoice ?? !1, this.GetSprite(2)
+                .SetUIActive(this.bZ_), this.Pe.IsPlaying ? 1 : 0);
         this.SetToggleState(e)
     }
     SetToggleState(e) {
-        this.GetExtendToggle(3).SetToggleState(e)
+        this.GetExtendToggle(3)
+            .SetToggleState(e)
     }
 }
 class PlotReviewOptionItem extends UiPanelBase_1.UiPanelBase {
@@ -159,7 +177,10 @@ class PlotReviewOptionItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var e, t = this.Pe.TalkItem;
-        !t || !(t = t.Options) || (e = this.Pe.OptionIndex) < 0 || (t = t[e], e = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidTalkOption), e = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(e), this.GetText(1).SetText(e))
+        !t || !(t = t.Options) || (e = this.Pe.OptionIndex) < 0 || (t = t[e], e = PublicUtil_1.PublicUtil
+            .GetFlowConfigLocalText(t.TidTalkOption), e = ModelManager_1.ModelManager.PlotModel
+            .PlotTextReplacer.Replace(e), this.GetText(1)
+            .SetText(e))
     }
 }
 //# sourceMappingURL=PlotReviewDynamicScrollItem.js.map

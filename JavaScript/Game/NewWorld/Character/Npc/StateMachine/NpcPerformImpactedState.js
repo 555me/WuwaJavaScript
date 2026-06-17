@@ -11,7 +11,8 @@ class NpcPerformImpactedState extends NpcPerformBaseState_1.NpcPerformBaseState 
         t?.IsMontagePlaying() && t.StopPerformMontage(3, {
             Method: 0,
             BlendOutTime: 0
-        }), EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnNpcBeenImpactedStart)
+        }), EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName
+            .OnNpcBeenImpactedStart)
     }
     OnExit(e) {
         EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnNpcBeenImpactedEnd)

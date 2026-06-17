@@ -11,10 +11,12 @@ class CameraTransition {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsCameraTransition(t, a) {
-        return (a || new CameraTransition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new CameraTransition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCameraTransition(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CameraTransition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CameraTransition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CameraTransition {
         return t.endObject()
     }
     static createCameraTransition(t, a, r) {
-        return CameraTransition.startCameraTransition(t), CameraTransition.addType(t, a), CameraTransition.addDuration(t, r), CameraTransition.endCameraTransition(t)
+        return CameraTransition.startCameraTransition(t), CameraTransition.addType(t, a), CameraTransition
+            .addDuration(t, r), CameraTransition.endCameraTransition(t)
     }
 }
 exports.CameraTransition = CameraTransition;

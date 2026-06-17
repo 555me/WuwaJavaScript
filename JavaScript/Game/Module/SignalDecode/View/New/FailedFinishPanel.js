@@ -33,7 +33,11 @@ class FailedFinishPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.LevelSequencePlayer.BindSequenceCloseEvent(this.yct), 3 === ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType && (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "SignalMusicFailTips2"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), "SignalMusicFailTips"))
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .LevelSequencePlayer.BindSequenceCloseEvent(this.yct), 3 === ModelManager_1.ModelManager
+            .SignalDecodeModel.CurrentGameplayType && (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3),
+                "SignalMusicFailTips2"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4),
+                "SignalMusicFailTips"))
     }
     Open() {
         this.SetUiActive(!0), this.LevelSequencePlayer.PlayLevelSequenceByName("Start")

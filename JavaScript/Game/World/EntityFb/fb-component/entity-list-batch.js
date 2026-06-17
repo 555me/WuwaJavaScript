@@ -11,10 +11,12 @@ class EntityListBatch {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityListBatch(t, i) {
-        return (i || new EntityListBatch).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityListBatch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityListBatch(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityListBatch).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityListBatch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class EntityListBatch {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startEntityListBatch(t) {
         t.startObject(2)
@@ -53,7 +57,8 @@ class EntityListBatch {
         return t.endObject()
     }
     static createEntityListBatch(t, i, s) {
-        return EntityListBatch.startEntityListBatch(t), EntityListBatch.addType(t, i), EntityListBatch.addEntityIds(t, s), EntityListBatch.endEntityListBatch(t)
+        return EntityListBatch.startEntityListBatch(t), EntityListBatch.addType(t, i), EntityListBatch.addEntityIds(
+            t, s), EntityListBatch.endEntityListBatch(t)
     }
 }
 exports.EntityListBatch = EntityListBatch;

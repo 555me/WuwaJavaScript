@@ -47,7 +47,8 @@ class RogueResInstGrid {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRogueResInstGrid(t, s) {
-        return (s || new RogueResInstGrid).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RogueResInstGrid)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -59,7 +60,8 @@ class RogueResInstGrid {
     sublevelarray(t, s) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     sublevelarrayLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -68,7 +70,8 @@ class RogueResInstGrid {
     title(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     mapscalemin() {
         var t = this.J7.__offset(this.z7, 10);
@@ -93,22 +96,26 @@ class RogueResInstGrid {
     mapbackground(t) {
         var s = this.J7.__offset(this.z7, 20),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     mapmusicstate(t) {
         var s = this.J7.__offset(this.z7, 22),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     losetitle(t) {
         var s = this.J7.__offset(this.z7, 24),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     losedesc(t) {
         var s = this.J7.__offset(this.z7, 26),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.RogueResInstGrid = RogueResInstGrid;

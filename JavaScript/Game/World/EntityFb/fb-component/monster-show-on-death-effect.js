@@ -11,10 +11,12 @@ class MonsterShowOnDeathEffect {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsMonsterShowOnDeathEffect(t, e) {
-        return (e || new MonsterShowOnDeathEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new MonsterShowOnDeathEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMonsterShowOnDeathEffect(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new MonsterShowOnDeathEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new MonsterShowOnDeathEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class MonsterShowOnDeathEffect {
         return t.endObject()
     }
     static createMonsterShowOnDeathEffect(t, e, s) {
-        return MonsterShowOnDeathEffect.startMonsterShowOnDeathEffect(t), MonsterShowOnDeathEffect.addType(t, e), MonsterShowOnDeathEffect.addEffectId(t, s), MonsterShowOnDeathEffect.endMonsterShowOnDeathEffect(t)
+        return MonsterShowOnDeathEffect.startMonsterShowOnDeathEffect(t), MonsterShowOnDeathEffect.addType(t, e),
+            MonsterShowOnDeathEffect.addEffectId(t, s), MonsterShowOnDeathEffect.endMonsterShowOnDeathEffect(t)
     }
 }
 exports.MonsterShowOnDeathEffect = MonsterShowOnDeathEffect;

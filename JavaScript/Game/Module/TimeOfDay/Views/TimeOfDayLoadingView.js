@@ -15,7 +15,10 @@ class TimeOfDayLoadingView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAfterShow() {
-        UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1), TimeOfDayController_1.TimeOfDayController.ResumeTimeScale(), TimeOfDayAnimController_1.TimeOfDayAnimController.CallBack && TimeOfDayAnimController_1.TimeOfDayAnimController.CallBack(), UiManager_1.UiManager.CloseView("TimeOfDayLoadingView")
+        UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1), TimeOfDayController_1.TimeOfDayController
+            .ResumeTimeScale(), TimeOfDayAnimController_1.TimeOfDayAnimController.CallBack &&
+            TimeOfDayAnimController_1.TimeOfDayAnimController.CallBack(), UiManager_1.UiManager.CloseView(
+                "TimeOfDayLoadingView")
     }
 }
 exports.TimeOfDayLoadingView = TimeOfDayLoadingView;

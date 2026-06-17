@@ -18,7 +18,8 @@ class OverShoulderInputLayer extends InputLayer_1.InputLayer {
         return 11
     }
     HandlePress(e, r) {
-        if (e === InputEnums_1.EInputAction.闪避) return this.InputComp?.TrySwitchOverShoulderSprintMode(), OverShoulderInputLayer.GetSwallowCommand()
+        if (e === InputEnums_1.EInputAction.闪避) return this.InputComp?.TrySwitchOverShoulderSprintMode(),
+            OverShoulderInputLayer.GetSwallowCommand()
     }
     HandleHold(e, r) {
         if (e === InputEnums_1.EInputAction.闪避) return OverShoulderInputLayer.GetSwallowCommand()

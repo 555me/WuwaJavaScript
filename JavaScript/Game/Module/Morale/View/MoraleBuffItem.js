@@ -31,11 +31,13 @@ class MoraleBuffItem extends UiPanelBase_1.UiPanelBase {
         await super.OnBeforeStartAsync()
     }
     UpdateData() {
-        this.GetText(6)?.SetText(this.BuffData.Config.LvStage.toString()), this.UpdateToggleState(), this.UpdateState()
+        this.GetText(6)
+            ?.SetText(this.BuffData.Config.LvStage.toString()), this.UpdateToggleState(), this.UpdateState()
     }
     UpdateToggleState() {
         var t = this.BuffData.IsSelect ? 1 : 0;
-        this.GetExtendToggle(1)?.SetToggleStateForce(t)
+        this.GetExtendToggle(1)
+            ?.SetToggleStateForce(t)
     }
     UpdateState() {
         switch (this.BuffData.GetActiveState()) {
@@ -59,13 +61,16 @@ class MoraleBuffItem extends UiPanelBase_1.UiPanelBase {
         this.xJ1(!1), this.Euo(!0), this.AJ1(4), this.Ost(this.BuffData.Config.IconPathNormal), this.inu(!1)
     }
     xJ1(t) {
-        this.GetSprite(0)?.SetUIActive(t)
+        this.GetSprite(0)
+            ?.SetUIActive(t)
     }
     Euo(t) {
-        this.GetItem(7)?.SetUIActive(t)
+        this.GetItem(7)
+            ?.SetUIActive(t)
     }
     AJ1(t) {
-        for (const s of [3, 2, 4]) this.GetItem(s)?.SetUIActive(t === s)
+        for (const s of [3, 2, 4]) this.GetItem(s)
+            ?.SetUIActive(t === s)
     }
     Ost(t) {
         var s = this.GetTexture(5);

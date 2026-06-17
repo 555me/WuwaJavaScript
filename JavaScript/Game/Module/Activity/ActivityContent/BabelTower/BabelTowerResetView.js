@@ -27,8 +27,10 @@ class BabelTowerResetView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.yq = this.OpenParam;
         var e = new BabelTowerHardLevelChoseItem_1.BabelTowerHardLevelChoseItem;
-        await e.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-        var r = BabelTowerController_1.BabelTowerController.GetBabelTowerData().HardLevelDataMap.get(this.yq);
+        await e.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner());
+        var r = BabelTowerController_1.BabelTowerController.GetBabelTowerData()
+            .HardLevelDataMap.get(this.yq);
         r && (e.SetUiActive(!0), e.Refresh(r, !1, 0)), e.DisableButton()
     }
 }

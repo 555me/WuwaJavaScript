@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbExitVehicleTeleport {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.uch = !1, this.dch = void 0, this.Aph = !1, this.xph = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.uch = !1, this.dch = void 0, this.Aph = !1,
+            this.xph = void 0
     }
     static Create(t) {
         if (t) return new FbExitVehicleTeleport(t)
@@ -14,10 +15,12 @@ class FbExitVehicleTeleport {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Pos() {
-        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.pos())), this.dch
+        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .pos())), this.dch
     }
     get Rot() {
-        return this.Aph || (this.Aph = !0, this.xph = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.rot())), this.xph
+        return this.Aph || (this.Aph = !0, this.xph = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .rot())), this.xph
     }
 }
 exports.FbExitVehicleTeleport = FbExitVehicleTeleport;

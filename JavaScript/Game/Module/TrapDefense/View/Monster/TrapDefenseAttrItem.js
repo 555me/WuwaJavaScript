@@ -20,7 +20,8 @@ class TrapDefenseAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
         var e = this.GetTexture(0),
             s = this.GetText(1),
             r = this.GetText(2);
-        s.ShowTextNew(t.NameKey), r.SetUIActive(!!t.Value), e.SetUIActive(!!t.IconPath), t.IconPath && this.SetTextureByPath(t.IconPath, e), t.Value && r.SetText(t.Value)
+        s.ShowTextNew(t.NameKey), r.SetUIActive(!!t.Value), e.SetUIActive(!!t.IconPath), t.IconPath && this
+            .SetTextureByPath(t.IconPath, e), t.Value && r.SetText(t.Value)
     }
 }
 exports.TrapDefenseAttrItem = TrapDefenseAttrItem;
@@ -40,7 +41,8 @@ class TrapDefenseTagAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
         var e = this.GetSprite(0),
             s = this.GetText(1),
             r = this.GetText(2);
-        s.ShowTextNew(t.NameKey), r.SetUIActive(!!t.Value), e.SetUIActive(!!t.IconPath), t.IconPath && this.SetSpriteByPath(t.IconPath, e, !1), t.Value && r.ShowTextNew(t.Value)
+        s.ShowTextNew(t.NameKey), r.SetUIActive(!!t.Value), e.SetUIActive(!!t.IconPath), t.IconPath && this
+            .SetSpriteByPath(t.IconPath, e, !1), t.Value && r.ShowTextNew(t.Value)
     }
 }
 exports.TrapDefenseTagAttrItem = TrapDefenseTagAttrItem;

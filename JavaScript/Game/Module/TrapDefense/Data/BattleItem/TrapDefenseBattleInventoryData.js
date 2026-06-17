@@ -30,7 +30,9 @@ class TrapDefenseBattleInventoryData {
         for (const a of e) {
             let e = this.ItemMap.get(a.v9n);
             var t;
-            e || (t = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseItemConfigById(a.v9n), e = TrapDefenseBattleItemData_1.TrapDefenseBattleItemData.Create(t), this.ItemMap.set(a.v9n, e)), e.UpdateByServerData(a.wed, a.Led)
+            e || (t = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseItemConfigById(a.v9n), e =
+                    TrapDefenseBattleItemData_1.TrapDefenseBattleItemData.Create(t), this.ItemMap.set(a.v9n, e)), e
+                .UpdateByServerData(a.wed, a.Led)
         }
     }
 }

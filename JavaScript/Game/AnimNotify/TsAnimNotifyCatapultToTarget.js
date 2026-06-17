@@ -15,11 +15,16 @@ class TsAnimNotifyCatapultToTarget extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(t, e) {
         var r, a, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(r = (t = t.CharacterActorComponent?.Entity)?.GetComponent(31)) && !!(t = (t?.GetComponent(60))?.GetInteractingTargetLocation()) && ((a = TsAnimNotifyCatapultToTarget.TmpPos).DeepCopy(t), (t = TsAnimNotifyCatapultToTarget.TmpOffset).FromUeVector(this.LocationOffset), r.StartCatapultToTargetByTime(a, t, this.Time), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(r = (t = t.CharacterActorComponent?.Entity)
+            ?.GetComponent(31)) && !!(t = (t?.GetComponent(60))
+            ?.GetInteractingTargetLocation()) && ((a = TsAnimNotifyCatapultToTarget.TmpPos)
+            .DeepCopy(t), (t = TsAnimNotifyCatapultToTarget.TmpOffset)
+            .FromUeVector(this.LocationOffset), r.StartCatapultToTargetByTime(a, t, this.Time), !0)
     }
     GetNotifyName() {
         return "角色弹射到目标"
     }
 }
-TsAnimNotifyCatapultToTarget.TmpPos = Vector_1.Vector.Create(), TsAnimNotifyCatapultToTarget.TmpOffset = Vector_1.Vector.Create(), exports.default = TsAnimNotifyCatapultToTarget;
+TsAnimNotifyCatapultToTarget.TmpPos = Vector_1.Vector.Create(), TsAnimNotifyCatapultToTarget.TmpOffset = Vector_1.Vector
+    .Create(), exports.default = TsAnimNotifyCatapultToTarget;
 //# sourceMappingURL=TsAnimNotifyCatapultToTarget.js.map

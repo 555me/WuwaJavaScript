@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionAttachTargetHelper_1 = require("./UnionAttachTargetHelper");
 class FbAttachTargetComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.S7h = !1, this.M7h = void 0, this.E7h = !1, this.I7h = void 0, this.T7h = !1, this.b7h = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.S7h = !1, this.M7h = void 0, this.E7h = !1, this
+            .I7h = void 0, this.T7h = !1, this.b7h = void 0
     }
     static Create(t) {
         if (t) return new FbAttachTargetComponent(t)
@@ -15,7 +16,10 @@ class FbAttachTargetComponent {
     }
     get AttachTarget() {
         var t, e;
-        return !this.S7h && (this.S7h = !0, t = this.FbDataInternal.attachTargetType(), e = UnionAttachTargetHelper_1.UnionAttachTargetHelper.GetUnionAttachTargetObject(t)) && (this.M7h = UnionAttachTargetHelper_1.UnionAttachTargetHelper.ReadUnionAttachTarget(t, this.FbDataInternal.attachTarget(e))), this.M7h
+        return !this.S7h && (this.S7h = !0, t = this.FbDataInternal.attachTargetType(), e =
+            UnionAttachTargetHelper_1.UnionAttachTargetHelper.GetUnionAttachTargetObject(t)) && (this.M7h =
+            UnionAttachTargetHelper_1.UnionAttachTargetHelper.ReadUnionAttachTarget(t, this.FbDataInternal
+                .attachTarget(e))), this.M7h
     }
     get PosRule() {
         return this.E7h || (this.E7h = !0, this.I7h = this.FbDataInternal.posRule()), this.I7h

@@ -8,7 +8,11 @@ const UE = require("ue"),
     LogicDataRebound_1 = require("../LogicDataClass/LogicDataRebound");
 class BulletDataExecution {
     constructor(t) {
-        this.Pe = void 0, this.Y6o = !1, this.J6o = void 0, this.MovementReplaced = !1, this.ReboundBitMask = 0, this.SupportCamp = void 0, this.HasReboundInternal = !1, this.HasCollisionInternal = !1, this.hn_ = void 0, this.dv1 = void 0, this.mv1 = !1, this.z6o = void 0, this.p8p = void 0, this.Z6o = void 0, this.e8o = void 0, this.t8o = void 0, this.i8o = void 0, this.o8o = void 0, this.r8o = void 0, this.n8o = void 0, this.s8o = void 0, this.Pe = t
+        this.Pe = void 0, this.Y6o = !1, this.J6o = void 0, this.MovementReplaced = !1, this.ReboundBitMask = 0,
+            this.SupportCamp = void 0, this.HasReboundInternal = !1, this.HasCollisionInternal = !1, this.hn_ =
+            void 0, this.dv1 = void 0, this.mv1 = !1, this.z6o = void 0, this.p8p = void 0, this.Z6o = void 0, this
+            .e8o = void 0, this.t8o = void 0, this.i8o = void 0, this.o8o = void 0, this.r8o = void 0, this.n8o =
+            void 0, this.s8o = void 0, this.Pe = t
     }
     get GbDataList() {
         return this.InitGbGroup(), this.J6o
@@ -31,7 +35,9 @@ class BulletDataExecution {
                     this.J6o = new Array, this.SupportCamp = new Array;
                     for (let t = this.ReboundBitMask = 0; t < e; t++) {
                         var s = i.Get(t);
-                        this.J6o.push(s), !this.HasReboundInternal && s instanceof LogicDataRebound_1.default && (this.HasReboundInternal = !0), !this.HasCollisionInternal && s instanceof LogicDataBulletCollision_1.default && (this.HasCollisionInternal = !0)
+                        this.J6o.push(s), !this.HasReboundInternal && s instanceof LogicDataRebound_1.default && (
+                                this.HasReboundInternal = !0), !this.HasCollisionInternal &&
+                            s instanceof LogicDataBulletCollision_1.default && (this.HasCollisionInternal = !0)
                     }
                 }
             }

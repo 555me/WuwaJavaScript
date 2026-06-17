@@ -11,10 +11,13 @@ class ModifyTargetSceneItemAttributeTag {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsModifyTargetSceneItemAttributeTag(t, e) {
-        return (e || new ModifyTargetSceneItemAttributeTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ModifyTargetSceneItemAttributeTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsModifyTargetSceneItemAttributeTag(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ModifyTargetSceneItemAttributeTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new ModifyTargetSceneItemAttributeTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -34,7 +37,9 @@ class ModifyTargetSceneItemAttributeTag {
     }
     performanceTagArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     entityIds(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -46,7 +51,9 @@ class ModifyTargetSceneItemAttributeTag {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startModifyTargetSceneItemAttributeTag(t) {
         t.startObject(4)
@@ -83,7 +90,10 @@ class ModifyTargetSceneItemAttributeTag {
         return t.endObject()
     }
     static createModifyTargetSceneItemAttributeTag(t, e, r, i, s) {
-        return ModifyTargetSceneItemAttributeTag.startModifyTargetSceneItemAttributeTag(t), ModifyTargetSceneItemAttributeTag.addType(t, e), ModifyTargetSceneItemAttributeTag.addIsAddTag(t, r), ModifyTargetSceneItemAttributeTag.addPerformanceTag(t, i), ModifyTargetSceneItemAttributeTag.addEntityIds(t, s), ModifyTargetSceneItemAttributeTag.endModifyTargetSceneItemAttributeTag(t)
+        return ModifyTargetSceneItemAttributeTag.startModifyTargetSceneItemAttributeTag(t),
+            ModifyTargetSceneItemAttributeTag.addType(t, e), ModifyTargetSceneItemAttributeTag.addIsAddTag(t, r),
+            ModifyTargetSceneItemAttributeTag.addPerformanceTag(t, i), ModifyTargetSceneItemAttributeTag
+            .addEntityIds(t, s), ModifyTargetSceneItemAttributeTag.endModifyTargetSceneItemAttributeTag(t)
     }
 }
 exports.ModifyTargetSceneItemAttributeTag = ModifyTargetSceneItemAttributeTag;

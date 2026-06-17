@@ -15,7 +15,10 @@ class FbCheckJigsawInfoCondition {
     }
     get JigsawCondition() {
         var i, t;
-        return !this.Zzh && (this.Zzh = !0, i = this.FbDataInternal.jigsawConditionType(), t = UnionCheckJigsawInfoHelper_1.UnionCheckJigsawInfoHelper.GetUnionCheckJigsawInfoObject(i)) && (this.eJh = UnionCheckJigsawInfoHelper_1.UnionCheckJigsawInfoHelper.ReadUnionCheckJigsawInfo(i, this.FbDataInternal.jigsawCondition(t))), this.eJh
+        return !this.Zzh && (this.Zzh = !0, i = this.FbDataInternal.jigsawConditionType(), t =
+            UnionCheckJigsawInfoHelper_1.UnionCheckJigsawInfoHelper.GetUnionCheckJigsawInfoObject(i)) && (this
+            .eJh = UnionCheckJigsawInfoHelper_1.UnionCheckJigsawInfoHelper.ReadUnionCheckJigsawInfo(i, this
+                .FbDataInternal.jigsawCondition(t))), this.eJh
     }
 }
 exports.FbCheckJigsawInfoCondition = FbCheckJigsawInfoCondition;

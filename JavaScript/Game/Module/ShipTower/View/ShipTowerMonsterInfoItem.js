@@ -22,10 +22,13 @@ class ShipTowerMonsterInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.bD_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.Bqe)
+        await super.OnBeforeStartAsync(), this.bD_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(
+            3), this.Bqe)
     }
     Refresh(e) {
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "LevelText", e.Level), this.GetText(0).ShowTextNew(e.Title), this.SetTextureByPath(e.MonsterIcon, this.GetTexture(2)), this.bD_?.RefreshByData(e.ElementList)
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "LevelText", e.Level), this.GetText(0)
+            .ShowTextNew(e.Title), this.SetTextureByPath(e.MonsterIcon, this.GetTexture(2)), this.bD_
+            ?.RefreshByData(e.ElementList)
     }
 }
 exports.ShipTowerMonsterInfoItem = ShipTowerMonsterInfoItem;

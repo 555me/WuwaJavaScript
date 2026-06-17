@@ -14,12 +14,14 @@ class ForgingMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
     }
     OnRefresh(i, r, e) {
         var o = i.ItemId,
-            t = ConfigManager_1.ConfigManager.ForgingConfig.GetForgeFormulaById(o).ItemId,
+            t = ConfigManager_1.ConfigManager.ForgingConfig.GetForgeFormulaById(o)
+            .ItemId,
             l = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
         if (l) {
             var n = i.IsUnlock;
             let e = !1;
-            e = n ? ForgingController_1.ForgingController.CheckCanForging(o) : ForgingController_1.ForgingController.CheckCanUnlock(o);
+            e = n ? ForgingController_1.ForgingController.CheckCanForging(o) : ForgingController_1
+                .ForgingController.CheckCanUnlock(o);
             o = {
                 Type: 4,
                 Data: i,

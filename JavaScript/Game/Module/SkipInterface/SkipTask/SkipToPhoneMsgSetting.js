@@ -8,7 +8,9 @@ const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     SkipTask_1 = require("./SkipTask");
 class SkipToPhoneMsgSetting extends SkipTask_1.SkipTask {
     OnRun(e) {
-        this.Finish(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10130) ? UiManager_1.UiManager.OpenView("PhoneMsgSettingView", e) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MessageSystemUnlockTip")
+        this.Finish(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10130) ? UiManager_1.UiManager.OpenView(
+                "PhoneMsgSettingView", e) : ControllerHolder_1.ControllerHolder.ScrollingTipsController
+            .ShowTipsByTextId("MessageSystemUnlockTip")
     }
 }
 exports.SkipToPhoneMsgSetting = SkipToPhoneMsgSetting;

@@ -49,7 +49,8 @@ class Lexer {
         let r = "";
         for (; this.cC < this.ygr.length && /\d/.test(this.ygr[this.cC]);) r += this.ygr[this.cC], this.cC++;
         if ("." === this.ygr[this.cC])
-            for (r += ".", this.cC++; this.cC < this.ygr.length && /\d/.test(this.ygr[this.cC]);) r += this.ygr[this.cC], this.cC++;
+            for (r += ".", this.cC++; this.cC < this.ygr.length && /\d/.test(this.ygr[this.cC]);) r += this.ygr[this
+                .cC], this.cC++;
         return {
             TokenType: 0,
             TokenString: r
@@ -93,7 +94,8 @@ class Lexer {
     }
     Dgr() {
         let r = "";
-        for (; this.cC < this.ygr.length && /\+|-|\*|\/|%|>|<|=|!|&|\|/.test(this.ygr[this.cC]);) r += this.ygr[this.cC], this.cC++;
+        for (; this.cC < this.ygr.length && /\+|-|\*|\/|%|>|<|=|!|&|\|/.test(this.ygr[this.cC]);) r += this.ygr[this
+            .cC], this.cC++;
         return {
             TokenType: 4,
             TokenString: r
@@ -116,7 +118,8 @@ class Parser {
     Pgr() {
         let r = this.xgr();
         for (; this.wgr("||");) {
-            var t = this.Bgr().TokenString,
+            var t = this.Bgr()
+                .TokenString,
                 e = this.xgr();
             r = {
                 NodeType: 5,
@@ -129,7 +132,8 @@ class Parser {
     xgr() {
         let r = this.bgr();
         for (; this.wgr("&&");) {
-            var t = this.Bgr().TokenString,
+            var t = this.Bgr()
+                .TokenString,
                 e = this.bgr();
             r = {
                 NodeType: 5,
@@ -142,7 +146,8 @@ class Parser {
     bgr() {
         let r = this.qgr();
         for (; this.wgr("==", "!=");) {
-            var t = this.Bgr().TokenString,
+            var t = this.Bgr()
+                .TokenString,
                 e = this.qgr();
             r = {
                 NodeType: 5,
@@ -155,7 +160,8 @@ class Parser {
     qgr() {
         let r = this.Ggr();
         for (; this.wgr(">", ">=", "<", "<=");) {
-            var t = this.Bgr().TokenString,
+            var t = this.Bgr()
+                .TokenString,
                 e = this.Ggr();
             r = {
                 NodeType: 5,
@@ -168,7 +174,8 @@ class Parser {
     Ggr() {
         let r = this.Ngr();
         for (; this.wgr("+", "-");) {
-            var t = this.Bgr().TokenString,
+            var t = this.Bgr()
+                .TokenString,
                 e = this.Ngr();
             r = {
                 NodeType: 5,
@@ -181,7 +188,8 @@ class Parser {
     Ngr() {
         let r = this.Ogr();
         for (; this.wgr("*", "/", "%");) {
-            var t = this.Bgr().TokenString,
+            var t = this.Bgr()
+                .TokenString,
                 e = this.Ogr();
             r = {
                 NodeType: 5,
@@ -194,7 +202,8 @@ class Parser {
     Ogr() {
         return this.wgr("+", "-", "!") ? {
             NodeType: 6,
-            Operator: this.Bgr().TokenString,
+            Operator: this.Bgr()
+                .TokenString,
             Args: [this.Ogr()]
         } : this.kgr()
     }
@@ -235,7 +244,8 @@ class Parser {
             }
             return r
         }
-        if (this.Hgr(6)) return e = this.Agr(), this.Wgr(7, "Expected ')' after expression when parsing " + this.Rgr), {
+        if (this.Hgr(6)) return e = this.Agr(), this.Wgr(7, "Expected ')' after expression when parsing " + this
+            .Rgr), {
             NodeType: 8,
             Value: e
         };
@@ -278,7 +288,8 @@ class Parser {
     }
     wgr(...r) {
         for (const t of r)
-            if (this.Ii(4) && this.Fgr().TokenString === t) return this.Vgr(), !0;
+            if (this.Ii(4) && this.Fgr()
+                .TokenString === t) return this.Vgr(), !0;
         return !1
     }
     Wgr(r, t) {
@@ -286,13 +297,15 @@ class Parser {
         this.Vgr()
     }
     Ii(r) {
-        return !this.Qgr() && this.Fgr().TokenType === r
+        return !this.Qgr() && this.Fgr()
+            .TokenType === r
     }
     Vgr() {
         return this.Qgr() || this.cC++, this.Bgr()
     }
     Qgr() {
-        return 10 === this.Fgr().TokenType
+        return 10 === this.Fgr()
+            .TokenType
     }
     Fgr() {
         return this.Ugr[this.cC]
@@ -304,10 +317,12 @@ class Parser {
 class FormulaCacheManager {
     static Acquire(r) {
         var t = this.ve.get(r);
-        return t ? (t.RefCount++, t.Ast) : (t = new Lexer(r).Tokenize(), t = new Parser(t).Parse(r), this.ve.set(r, {
-            Ast: t,
-            RefCount: 1
-        }), t)
+        return t ? (t.RefCount++, t.Ast) : (t = new Lexer(r)
+            .Tokenize(), t = new Parser(t)
+            .Parse(r), this.ve.set(r, {
+                Ast: t,
+                RefCount: 1
+            }), t)
     }
     static Release(r) {
         var t = this.ve.get(r);
@@ -320,7 +335,8 @@ class FormulaParamsCacheManager {
         var t = this.ve.get(r);
         if (t) return t.RefCount++, t.Params;
         t = JSON.parse(r);
-        if (!t || "object" != typeof t || Array.isArray(t)) throw new Error("Formula default params must be a JSON object");
+        if (!t || "object" != typeof t || Array.isArray(t)) throw new Error(
+            "Formula default params must be a JSON object");
         return this.ve.set(r, {
             Params: t,
             RefCount: 1
@@ -334,13 +350,16 @@ class FormulaParamsCacheManager {
 FormulaParamsCacheManager.ve = new Map;
 class Formula {
     constructor(r) {
-        this.Xgr = void 0, this.Jjp = "", this.Params = void 0, this.lDt = void 0, this.$gr = new Map, this.X71 = new Set, this.context = void 0, this.Zjp = void 0, this.vAa = !1, this.olh = new Map, this.zQn = new Set, this.Jjp = r, this.Xgr = FormulaCacheManager.Acquire(r), this.Params = void 0
+        this.Xgr = void 0, this.Jjp = "", this.Params = void 0, this.lDt = void 0, this.$gr = new Map, this.X71 =
+            new Set, this.context = void 0, this.Zjp = void 0, this.vAa = !1, this.olh = new Map, this.zQn =
+            new Set, this.Jjp = r, this.Xgr = FormulaCacheManager.Acquire(r), this.Params = void 0
     }
     get FormulaStr() {
         return this.Jjp
     }
     Dispose() {
-        this.vAa || (FormulaCacheManager.Release(this.Jjp), this.Zjp && (FormulaParamsCacheManager.Release(this.Zjp), this.Zjp = void 0), this.vAa = !0)
+        this.vAa || (FormulaCacheManager.Release(this.Jjp), this.Zjp && (FormulaParamsCacheManager.Release(this
+            .Zjp), this.Zjp = void 0), this.vAa = !0)
     }
     SetBuiltinFunctions(r) {
         this.$gr.clear();
@@ -355,9 +374,11 @@ class Formula {
         return this.$gr.set(r, t), this
     }
     SetDefaultParams(r) {
-        return void 0 !== this.Params || void 0 !== this.Zjp ? Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "Formula重复设置默认参数", ["formula", this.Jjp]) : !r || r.length <= 0 ? this.Params = {} : (this.Zjp = r, this.Params = {
-            ...FormulaParamsCacheManager.Acquire(r)
-        }), this
+        return void 0 !== this.Params || void 0 !== this.Zjp ? Log_1.Log.CheckError() && Log_1.Log.Error("Event",
+            19, "Formula重复设置默认参数", ["formula", this.Jjp]) : !r || r.length <= 0 ? this.Params = {} : (this.Zjp =
+            r, this.Params = {
+                ...FormulaParamsCacheManager.Acquire(r)
+            }), this
     }
     SetDefaultParam(r, t) {
         return this.Params ??= {}, this.Params[r] = t, this
@@ -378,7 +399,8 @@ class Formula {
                 r = this.Ygr(t.Value);
                 if (void 0 === r || !Array.isArray(r)) throw new Error("Variable is not a valid array");
                 var e = this.Ygr(t.Index);
-                if (void 0 === e || "number" != typeof e || e < 0 || e >= r.length) throw new Error("Invalid array index: " + String(e));
+                if (void 0 === e || "number" != typeof e || e < 0 || e >= r.length) throw new Error(
+                    "Invalid array index: " + String(e));
                 return r[e];
             case 6:
                 var i = this.Ygr(t.Args[0]);
@@ -442,7 +464,9 @@ class Formula {
         try {
             e = this.Ygr(this.Xgr)
         } catch (r) {
-            e = void 0, r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 19, "Trigger条件解析异常", r, ["formula", this.Jjp], ["error", r.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "Trigger条件解析异常", ["formula", this.Jjp], ["error", r])
+            e = void 0, r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 19,
+                    "Trigger条件解析异常", r, ["formula", this.Jjp], ["error", r.message]) : Log_1.Log.CheckError() &&
+                Log_1.Log.Error("Event", 19, "Trigger条件解析异常", ["formula", this.Jjp], ["error", r])
         } finally {
             this.lDt = void 0, this.context = void 0
         }

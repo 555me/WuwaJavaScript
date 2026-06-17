@@ -17,7 +17,8 @@ class FurnitureAreaPointItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.aui = t, this.RefreshItemToggle()
     }
     RefreshItemToggle() {
-        this.GetExtendToggle(0).SetToggleState(this.aui ? 1 : 0)
+        this.GetExtendToggle(0)
+            .SetToggleState(this.aui ? 1 : 0)
     }
 }
 exports.FurnitureAreaPointItem = FurnitureAreaPointItem;

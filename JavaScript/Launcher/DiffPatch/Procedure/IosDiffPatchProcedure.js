@@ -10,7 +10,9 @@ class IosDiffPatchProcedure extends MobileDiffPatchProcedure_1.MobileDiffPatchPr
         super(e, o)
     }
     async PromptDownload(e, o) {
-        return BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && 0n < e && await this.ViewMgr?.ShowDialog(!1, "DownloadTitle", "FirstDownloadTip", void 0, void 0, "ConfirmText", LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(e)), super.PromptDownload(e, o)
+        return BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && 0n < e && await this
+            .ViewMgr?.ShowDialog(!1, "DownloadTitle", "FirstDownloadTip", void 0, void 0, "ConfirmText",
+                LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(e)), super.PromptDownload(e, o)
     }
 }
 exports.IosDiffPatchProcedure = IosDiffPatchProcedure;

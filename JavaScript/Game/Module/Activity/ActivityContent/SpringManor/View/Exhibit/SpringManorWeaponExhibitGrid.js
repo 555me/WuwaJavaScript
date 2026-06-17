@@ -19,7 +19,8 @@ class SpringManorWeaponExhibitGrid extends LoopScrollMediumItemGrid_1.LoopScroll
     }
     OnRefresh(e, i, t) {
         this.$8i = e;
-        var o = ConfigManager_1.ConfigManager.WeaponConfig?.GetWeaponConfigByItemId(e.ConfigId).WeaponName,
+        var o = ConfigManager_1.ConfigManager.WeaponConfig?.GetWeaponConfigByItemId(e.ConfigId)
+            .WeaponName,
             e = {
                 Type: 4,
                 ItemConfigId: e.ConfigId,

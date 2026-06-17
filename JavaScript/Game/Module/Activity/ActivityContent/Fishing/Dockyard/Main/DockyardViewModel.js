@@ -7,7 +7,9 @@ const DockyardViewModelBase_1 = require("../Base/DockyardViewModelBase"),
     DockyardTrawlListPanelModel_1 = require("../Trawl/DockyardTrawlListPanelModel");
 class DockyardViewModel extends DockyardViewModelBase_1.DockyardViewModelBase {
     constructor() {
-        super(...arguments), this.BackpackPanelModel = new DockyardTrawlBackpackPanelModel_1.DockyardTrawlBackpackPanelModel, this.ListPanelModel = new DockyardTrawlListPanelModel_1.DockyardTrawlListPanelModel
+        super(...arguments), this.BackpackPanelModel = new DockyardTrawlBackpackPanelModel_1
+            .DockyardTrawlBackpackPanelModel, this.ListPanelModel = new DockyardTrawlListPanelModel_1
+            .DockyardTrawlListPanelModel
     }
 }
 exports.DockyardViewModel = DockyardViewModel;

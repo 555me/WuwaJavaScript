@@ -35,10 +35,19 @@ class DangoAbyssRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.s4e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.W2e)
     }
     Refresh(e, t, i) {
-        (this.$Tt = e).NameTextArgs && (this.GetText(6).SetText(e.NameTextArgs[0] + "/" + e.NameTextArgs[1]), this.GetText(5).SetText(e.NameText ?? "")), this.GetButton(2).RootUIComp.SetUIActive(1 === e.RewardState), this.GetItem(3)?.SetUIActive(0 === e.RewardState), this.GetItem(4)?.SetUIActive(2 === e.RewardState), this.GetItem(1)?.SetUIActive(e.RewardButtonRedDot ?? !1), this.s4e?.RefreshByData(e.RewardList ?? []);
+        (this.$Tt = e)
+        .NameTextArgs && (this.GetText(6)
+                .SetText(e.NameTextArgs[0] + "/" + e.NameTextArgs[1]), this.GetText(5)
+                .SetText(e.NameText ?? "")), this.GetButton(2)
+            .RootUIComp.SetUIActive(1 === e.RewardState), this.GetItem(3)
+            ?.SetUIActive(0 === e.RewardState), this.GetItem(4)
+            ?.SetUIActive(2 === e.RewardState), this.GetItem(1)
+            ?.SetUIActive(e.RewardButtonRedDot ?? !1), this.s4e?.RefreshByData(e.RewardList ?? []);
         var r = 2 !== e.RewardState ? "SP_ItemBgNor" : "SP_ItemBgFinish",
-            r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourceConfig(r).Path;
-        this.SetSpriteByPath(r, this.GetSprite(0), !1), this.GetItem(9)?.SetUIActive(2 === e.RewardState)
+            r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourceConfig(r)
+            .Path;
+        this.SetSpriteByPath(r, this.GetSprite(0), !1), this.GetItem(9)
+            ?.SetUIActive(2 === e.RewardState)
     }
 }
 exports.DangoAbyssRewardItem = DangoAbyssRewardItem;

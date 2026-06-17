@@ -32,27 +32,40 @@ class SurvivorsItemDetailTabView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.eVi = new SurvivorsRogueCardBase_1.SurvivorsRogueCardBase, await this.eVi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Spt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.Qld)
+        this.eVi = new SurvivorsRogueCardBase_1.SurvivorsRogueCardBase, await this.eVi
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.Spt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1),
+                this.GetItem(2)
+                .GetOwner(), this.Qld)
     }
     OnStart() {
         var i = ModelManager_1.ModelManager.SurvivorsRogueModel.GainData.GetItemGainList();
-        0 === i.length ? this.jQd(!0) : (this.jQd(!1), this.Spt?.RefreshByDataAsync(i).then(() => {
-            this.Spt?.ScrollToGridIndex(0), this.Spt.UnsafeGetGridProxy(0)?.SetToggleStateForce(!0, !0, !0)
-        })), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "SurvivorsPropAttribute_PropNum", i.length)
+        0 === i.length ? this.jQd(!0) : (this.jQd(!1), this.Spt?.RefreshByDataAsync(i)
+            .then(() => {
+                this.Spt?.ScrollToGridIndex(0), this.Spt.UnsafeGetGridProxy(0)
+                    ?.SetToggleStateForce(!0, !0, !0)
+            })), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "SurvivorsPropAttribute_PropNum", i
+            .length)
     }
     jQd(i) {
-        this.GetItem(4)?.SetUIActive(!i), this.GetItem(5)?.SetUIActive(i), this.GetTexture(6)?.SetUIActive(!i)
+        this.GetItem(4)
+            ?.SetUIActive(!i), this.GetItem(5)
+            ?.SetUIActive(i), this.GetTexture(6)
+            ?.SetUIActive(!i)
     }
     BFd(i) {
-        void 0 === i ? this.eVi?.SetUiActive(!1) : (this.eVi?.SetUiActive(!0), i = SurvivorsRogueCardDataFactory_1.SurvivorsRogueCardDataFactory.CreateGeneralItem(i), this.eVi?.Apply(i))
+        void 0 === i ? this.eVi?.SetUiActive(!1) : (this.eVi?.SetUiActive(!0), i =
+            SurvivorsRogueCardDataFactory_1.SurvivorsRogueCardDataFactory.CreateGeneralItem(i), this.eVi
+            ?.Apply(i))
     }
 }
 exports.SurvivorsItemDetailTabView = SurvivorsItemDetailTabView;
 class SurvivorsItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.kFd = -1, this.eTt = void 0, this.Lke = void 0, this.H5e = void 0, this.Jgt = i => {
-            this.eTt && this.eTt(this.GridIndex, this.kFd)
-        }
+        super(...arguments), this.kFd = -1, this.eTt = void 0, this.Lke = void 0, this.H5e = void 0, this.Jgt =
+            i => {
+                this.eTt && this.eTt(this.GridIndex, this.kFd)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -70,7 +83,8 @@ class SurvivorsItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.H5e = this.GetExtendToggle(6), this.H5e?.CanExecuteChange.Bind(() => !this.Lke || this.Lke(this.GridIndex))
+        this.H5e = this.GetExtendToggle(6), this.H5e?.CanExecuteChange.Bind(() => !this.Lke || this.Lke(this
+            .GridIndex))
     }
     SetClickCallback(i) {
         this.eTt = i
@@ -84,7 +98,9 @@ class SurvivorsItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(i, t, e) {
         this.kFd = i.ConfigId;
         i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsItem(this.kFd);
-        this.SetTextureByPath(i.Icon, this.GetTexture(1)), this.GetText(2)?.ShowTextNew(i.Name), this.SetQualityIconById(this.GetSprite(0), i.Quality), this.SetToggleStateForce(t, !1, !0)
+        this.SetTextureByPath(i.Icon, this.GetTexture(1)), this.GetText(2)
+            ?.ShowTextNew(i.Name), this.SetQualityIconById(this.GetSprite(0), i.Quality), this
+            .SetToggleStateForce(t, !1, !0)
     }
     OnDeselected(i) {
         this.SetToggleStateForce(!1, !1, !1)

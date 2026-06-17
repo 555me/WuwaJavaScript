@@ -25,7 +25,8 @@ function unionListToUnionExploreState(o, e, t) {
         default:
             return
     }
-}! function(o) {
+}! function (o) {
     o[o.NONE = 0] = "NONE", o[o.TeleControlConfig = 1] = "TeleControlConfig"
-}(UnionExploreState = exports.UnionExploreState || (exports.UnionExploreState = {})), exports.unionToUnionExploreState = unionToUnionExploreState, exports.unionListToUnionExploreState = unionListToUnionExploreState;
+}(UnionExploreState = exports.UnionExploreState || (exports.UnionExploreState = {})), exports.unionToUnionExploreState =
+    unionToUnionExploreState, exports.unionListToUnionExploreState = unionListToUnionExploreState;
 //# sourceMappingURL=union-explore-state.js.map

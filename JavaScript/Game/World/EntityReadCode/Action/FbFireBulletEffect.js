@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbFireBulletEffect = void 0;
 class FbFireBulletEffect {
     constructor(t) {
-        this.FbDataInternal = t, this.tgh = !1, this.FFe = 0, this.Luh = !1, this.Auh = 0, this.xuh = !1, this.Ruh = 0, this.wuh = !1, this.Puh = 0
+        this.FbDataInternal = t, this.tgh = !1, this.FFe = 0, this.Luh = !1, this.Auh = 0, this.xuh = !1, this.Ruh =
+            0, this.wuh = !1, this.Puh = 0
     }
     static Create(t) {
         if (t) return new FbFireBulletEffect(t)

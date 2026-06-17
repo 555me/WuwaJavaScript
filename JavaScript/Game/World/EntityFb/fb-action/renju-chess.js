@@ -12,10 +12,12 @@ class RenjuChess {
         return this.bb_pos = s, this.bb = e, this
     }
     static getRootAsRenjuChess(s, e) {
-        return (e || new RenjuChess).__init(s.readInt32(s.position()) + s.position(), s)
+        return (e || new RenjuChess)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     static getSizePrefixedRootAsRenjuChess(s, e) {
-        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RenjuChess).__init(s.readInt32(s.position()) + s.position(), s)
+        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RenjuChess)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     type(s) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class RenjuChess {
     }
     cameraConfigType() {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? this.bb.readUint8(this.bb_pos + s) : union_adjust_player_camera_option_js_1.UnionAdjustPlayerCameraOption.NONE
+        return s ? this.bb.readUint8(this.bb_pos + s) : union_adjust_player_camera_option_js_1
+            .UnionAdjustPlayerCameraOption.NONE
     }
     cameraConfig(s) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -52,7 +55,8 @@ class RenjuChess {
         return s.endObject()
     }
     static createRenjuChess(s, e, t, i, r) {
-        return RenjuChess.startRenjuChess(s), RenjuChess.addType(s, e), RenjuChess.addChessboard(s, t), RenjuChess.addCameraConfigType(s, i), RenjuChess.addCameraConfig(s, r), RenjuChess.endRenjuChess(s)
+        return RenjuChess.startRenjuChess(s), RenjuChess.addType(s, e), RenjuChess.addChessboard(s, t), RenjuChess
+            .addCameraConfigType(s, i), RenjuChess.addCameraConfig(s, r), RenjuChess.endRenjuChess(s)
     }
 }
 exports.RenjuChess = RenjuChess;

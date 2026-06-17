@@ -11,11 +11,12 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class SheriffSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.t4f = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.jho = () => {
-            UiManager_1.UiManager.OpenView("SheriffShopView")
-        }, this.tWt = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenSheriffMap()
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.t4f = new ActivitySubViewGeneralInfo_1
+            .ActivitySubViewGeneralInfo, this.jho = () => {
+                UiManager_1.UiManager.OpenView("SheriffShopView")
+            }, this.tWt = () => {
+                ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenSheriffMap()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,7 +28,9 @@ class SheriffSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.t4f.SetData(this.ActivityBaseData), await Promise.all([this.t4f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())])
+        this.t4f.SetData(this.ActivityBaseData), await Promise.all([this.t4f.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner())])
     }
     OnStart() {
         this._Qm(), this.G_l()

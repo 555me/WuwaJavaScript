@@ -16,18 +16,22 @@ class TrapDefenseMonsterMarkView extends TrapDefenseMarkView_1.TrapDefenseMarkVi
         ]
     }
     OnStart() {
-        this.GetRootItem().SetAlpha(0), this.Kbe()
+        this.GetRootItem()
+            .SetAlpha(0), this.Kbe()
     }
     Kbe() {
         var e = this.GetMarkData();
         if (e && e.EnemyType !== this.A2d) {
             this.A2d = e.EnemyType;
             const r = this.GetSprite(0);
-            1 === TowerDefenseEventController_1.TowerDefenseEventController.ProcessStatus ? this.SetSpriteByPath(TrapDefenseDefine_1.enemyResourcePreviewRecord[e.EnemyType], r, !0, void 0, () => {
-                r.SetUIActive(!0)
-            }) : this.SetSpriteByPath(TrapDefenseDefine_1.enemyResourceBattleRecord[e.EnemyType], r, !0, void 0, () => {
-                r.SetUIActive(!0)
-            })
+            1 === TowerDefenseEventController_1.TowerDefenseEventController.ProcessStatus ? this
+                .SetSpriteByPath(TrapDefenseDefine_1.enemyResourcePreviewRecord[e.EnemyType], r, !0, void 0,
+                () => {
+                        r.SetUIActive(!0)
+                    }) : this.SetSpriteByPath(TrapDefenseDefine_1.enemyResourceBattleRecord[e.EnemyType], r, !0,
+                    void 0, () => {
+                        r.SetUIActive(!0)
+                    })
         }
     }
     UpdatePosition(e, r) {

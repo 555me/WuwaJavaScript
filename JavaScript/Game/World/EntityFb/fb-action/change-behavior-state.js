@@ -11,10 +11,12 @@ class ChangeBehaviorState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeBehaviorState(t, e) {
-        return (e || new ChangeBehaviorState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeBehaviorState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeBehaviorState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeBehaviorState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeBehaviorState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     stateId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ChangeBehaviorState {
         return t.endObject()
     }
     static createChangeBehaviorState(t, e, a) {
-        return ChangeBehaviorState.startChangeBehaviorState(t), ChangeBehaviorState.addStateId(t, e), ChangeBehaviorState.addIsInstant(t, a), ChangeBehaviorState.endChangeBehaviorState(t)
+        return ChangeBehaviorState.startChangeBehaviorState(t), ChangeBehaviorState.addStateId(t, e),
+            ChangeBehaviorState.addIsInstant(t, a), ChangeBehaviorState.endChangeBehaviorState(t)
     }
 }
 exports.ChangeBehaviorState = ChangeBehaviorState;

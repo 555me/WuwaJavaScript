@@ -20,15 +20,27 @@ class SdkLoginView extends UiViewBase_1.UiViewBase {
             ModelManager_1.ModelManager.LoginModel.SetSdkLoginState(0), this.CloseMe()
         }, this.E7e = () => {
             var e = new SdkViewData_1.SdkPopUpViewData;
-            e.ViewType = 0, e.NeedMask = !0, e.Text = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CreatingAccount"), UiManager_1.UiManager.OpenView("SdkTipsMiddlePopUpView", e, () => {
+            e.ViewType = 0, e.NeedMask = !0, e.Text = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "CreatingAccount"), UiManager_1.UiManager.OpenView("SdkTipsMiddlePopUpView", e, () => {
                 var e = new PlatformSdkReportData_1.PlatformReportCreateNewAccount;
-                PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().ReportToThirdParty(e), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().BindAccountThenLogin((e, r, a, i) => {
-                    UiManager_1.UiManager.CloseView("SdkTipsMiddlePopUpView"), i ? (UiManager_1.UiManager.CloseView("SdkLoginView"), ControllerHolder_1.ControllerHolder.LoginController.OnSdkLoginResult(i.code, i.cuid, i.username)) : i || "" === e || "HttpFail" === e ? i || (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(214), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(i)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e)
-                })
+                PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+                    .ReportToThirdParty(e), PlatformSdkManagerNew_1.PlatformSdkManagerNew
+                    .GetPlatformSdk()
+                    .BindAccountThenLogin((e, r, a, i) => {
+                        UiManager_1.UiManager.CloseView("SdkTipsMiddlePopUpView"), i ? (
+                                UiManager_1.UiManager.CloseView("SdkLoginView"),
+                                ControllerHolder_1.ControllerHolder.LoginController
+                                .OnSdkLoginResult(i.code, i.cuid, i.username)) : i || "" ===
+                            e || "HttpFail" === e ? i || (i = new ConfirmBoxDefine_1
+                                .ConfirmBoxDataNew(214), ControllerHolder_1.ControllerHolder
+                                .ConfirmBoxController.ShowNetWorkConfirmBoxView(i)) :
+                            ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e)
+                    })
             })
         }, this.Onl = () => {
             const e = new PlatformSdkReportData_1.PlatformReportClickOldAccount;
-            PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().ReportToThirdParty(e);
+            PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+                .ReportToThirdParty(e);
             var r = new SdkViewData_1.SdkMailViewData,
                 a = PlatformSdkConfig_1.PlatformSdkConfig.GetPrivacyPolicy(),
                 i = PlatformSdkConfig_1.PlatformSdkConfig.GetTermsOfService(),
@@ -66,7 +78,8 @@ class SdkLoginView extends UiViewBase_1.UiViewBase {
     }
     OnAfterShow() {
         var e = new PlatformSdkReportData_1.PlatformReportSelectLogin;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().ReportToThirdParty(e)
+        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+            .ReportToThirdParty(e)
     }
 }
 exports.SdkLoginView = SdkLoginView;

@@ -7,7 +7,8 @@ const UE = require("ue"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 class ScreenEffectSystem {
     static GetInstance() {
-        return this.Me?.IsValid() || (this.Me = ActorSystem_1.ActorSystem.Get(UE.BP_ScreenEffectSystem_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble)), this.Me
+        return this.Me?.IsValid() || (this.Me = ActorSystem_1.ActorSystem.Get(UE.BP_ScreenEffectSystem_C
+            .StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble)), this.Me
     }
 }
 exports.ScreenEffectSystem = ScreenEffectSystem;

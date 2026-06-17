@@ -16,10 +16,13 @@ const UE = require("ue"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class AreaAtmosphereActorInfo {
     constructor() {
-        this.AreaAtmosphereInfo = void 0, this.Actor = void 0, this.KuroPostProcessComponent = void 0, this.TargetBlendWeight = 0, this.CurBlendWeight = 0, this.ChangeSpeed = 0, this.IsLoadCompleted = !1
+        this.AreaAtmosphereInfo = void 0, this.Actor = void 0, this.KuroPostProcessComponent = void 0, this
+            .TargetBlendWeight = 0, this.CurBlendWeight = 0, this.ChangeSpeed = 0, this.IsLoadCompleted = !1
     }
     Clear() {
-        this.AreaAtmosphereInfo = void 0, this.Actor && ActorSystem_1.ActorSystem.Put("AreaAtmosphereActorInfo.Clear", this.Actor), this.Actor = void 0, this.KuroPostProcessComponent = void 0
+        this.AreaAtmosphereInfo = void 0, this.Actor && ActorSystem_1.ActorSystem.Put(
+                "AreaAtmosphereActorInfo.Clear", this.Actor), this.Actor = void 0, this.KuroPostProcessComponent =
+            void 0
     }
 }
 exports.AreaAtmosphereActorInfo = AreaAtmosphereActorInfo;
@@ -41,7 +44,12 @@ class AreaAtmosphere {
                     t = e.AtmosphereId
                 }
                 var i, e = ConfigManager_1.ConfigManager.AreaConfig.GetAreaAtmosphereInfo(t);
-                e && (this.kje ? this.kje.AreaAtmosphereInfo.Id === e.Id ? (this.kje.TargetBlendWeight = 1, this.Z0e(this.kje, 0), this.jje()) : this.Fje ? (i = this.Fje, this.Fje = this.kje, this.kje = i, this.kje.AreaAtmosphereInfo.Id === e.Id ? (this.kje.TargetBlendWeight = 1, this.Z0e(this.kje, 0), this.jje()) : (this.Wje(e), this.Kje())) : (this.Fje = this.kje, this.kje = new AreaAtmosphereActorInfo, this.Wje(e), this.Qje()) : (this.kje = new AreaAtmosphereActorInfo, this.Wje(e), this.Qje()))
+                e && (this.kje ? this.kje.AreaAtmosphereInfo.Id === e.Id ? (this.kje.TargetBlendWeight = 1, this
+                    .Z0e(this.kje, 0), this.jje()) : this.Fje ? (i = this.Fje, this.Fje = this.kje, this
+                    .kje = i, this.kje.AreaAtmosphereInfo.Id === e.Id ? (this.kje.TargetBlendWeight = 1,
+                        this.Z0e(this.kje, 0), this.jje()) : (this.Wje(e), this.Kje())) : (this.Fje =
+                    this.kje, this.kje = new AreaAtmosphereActorInfo, this.Wje(e), this.Qje()) : (this
+                    .kje = new AreaAtmosphereActorInfo, this.Wje(e), this.Qje()))
             }
         }, this.AU()
     }
@@ -63,42 +71,68 @@ class AreaAtmosphere {
             if (0 === t.ChangeSpeed) t.CurBlendWeight = t.TargetBlendWeight;
             else {
                 if (!(0 < e)) return;
-                t.TargetBlendWeight > t.CurBlendWeight ? (t.CurBlendWeight = t.CurBlendWeight + e * t.ChangeSpeed, t.CurBlendWeight = Math.min(t.CurBlendWeight, t.TargetBlendWeight)) : (t.CurBlendWeight = t.CurBlendWeight - e * t.ChangeSpeed, t.CurBlendWeight = Math.max(t.CurBlendWeight, t.TargetBlendWeight))
+                t.TargetBlendWeight > t.CurBlendWeight ? (t.CurBlendWeight = t.CurBlendWeight + e * t.ChangeSpeed, t
+                    .CurBlendWeight = Math.min(t.CurBlendWeight, t.TargetBlendWeight)) : (t.CurBlendWeight = t
+                    .CurBlendWeight - e * t.ChangeSpeed, t.CurBlendWeight = Math.max(t.CurBlendWeight, t
+                        .TargetBlendWeight))
             }
-            t.KuroPostProcessComponent.BlendWeight = t.CurBlendWeight, 0 === i && 0 < t.CurBlendWeight && (t.KuroPostProcessComponent.bEnabled = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Area", 17, "区域氛围开启", ["id", t.AreaAtmosphereInfo.Id], ["DA", t.AreaAtmosphereInfo.DAPath]), 0 < i && 0 === t.CurBlendWeight && (t.KuroPostProcessComponent.bEnabled = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Area", 17, "区域氛围关闭", ["id", t.AreaAtmosphereInfo.Id], ["DA", t.AreaAtmosphereInfo.DAPath])
+            t.KuroPostProcessComponent.BlendWeight = t.CurBlendWeight, 0 === i && 0 < t.CurBlendWeight && (t
+                    .KuroPostProcessComponent.bEnabled = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Area", 17,
+                    "区域氛围开启", ["id", t.AreaAtmosphereInfo.Id], ["DA", t.AreaAtmosphereInfo.DAPath]), 0 < i && 0 ===
+                t.CurBlendWeight && (t.KuroPostProcessComponent.bEnabled = !1, Log_1.Log.CheckDebug()) && Log_1.Log
+                .Debug("Area", 17, "区域氛围关闭", ["id", t.AreaAtmosphereInfo.Id], ["DA", t.AreaAtmosphereInfo.DAPath])
         }
     }
     dde() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea, this.Hje)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Add(
+            EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1
+            .EEventName.ChangeArea, this.Hje)
     }
     Cde() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea, this.Hje)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1
+                .EEventName.ChangeArea, this.Hje)
     }
     Wje(t) {
-        0 < (this.kje.AreaAtmosphereInfo = t).FadeTime ? this.kje.ChangeSpeed = 1 / (t.FadeTime * TimeUtil_1.TimeUtil.InverseMillisecond) : this.kje.ChangeSpeed = 0
+        0 < (this.kje.AreaAtmosphereInfo = t)
+            .FadeTime ? this.kje.ChangeSpeed = 1 / (t.FadeTime * TimeUtil_1.TimeUtil.InverseMillisecond) : this.kje
+            .ChangeSpeed = 0
     }
     jje() {
-        this.kje && this.kje.Actor?.IsValid() && Global_1.Global.BaseCharacter && this.kje.Actor.D_K2_SetActorLocation(Global_1.Global.BaseCharacter.D_K2_GetActorLocation(), !1, void 0, !0)
+        this.kje && this.kje.Actor?.IsValid() && Global_1.Global.BaseCharacter && this.kje.Actor
+            .D_K2_SetActorLocation(Global_1.Global.BaseCharacter.D_K2_GetActorLocation(), !1, void 0, !0)
     }
     Qje() {
         let t = void 0;
         t = Global_1.Global.BaseCharacter ? Global_1.Global.BaseCharacter.D_GetTransform() : new UE.TransformDouble;
         var e = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), t),
-            i = (GlobalData_1.GlobalData.IsPlayInEditor && e.SetActorLabel("AreaAtmosphere"), e.AddComponentByClass(UE.KuroPostProcessComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1));
-        i.bUnbound = !0, i.BlendWeight = 0, i.bEnabled = !1, this.kje.Actor = e, this.kje.KuroPostProcessComponent = i, this.kje.TargetBlendWeight = 1, this.kje.CurBlendWeight = 0, this.kje.IsLoadCompleted = !1, this.Xje()
+            i = (GlobalData_1.GlobalData.IsPlayInEditor && e.SetActorLabel("AreaAtmosphere"), e.AddComponentByClass(
+                UE.KuroPostProcessComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1));
+        i.bUnbound = !0, i.BlendWeight = 0, i.bEnabled = !1, this.kje.Actor = e, this.kje.KuroPostProcessComponent =
+            i, this.kje.TargetBlendWeight = 1, this.kje.CurBlendWeight = 0, this.kje.IsLoadCompleted = !1, this
+            .Xje()
     }
     Kje() {
         var t = this.kje.KuroPostProcessComponent;
-        this.kje.TargetBlendWeight = 1, this.kje.CurBlendWeight = 0, this.kje.IsLoadCompleted = !1, t.PPTODDataAsset = void 0, t.WeatherDataAsset = void 0, t.BlendWeight = 0, t.bEnabled = !1, this.jje(), this.Xje()
+        this.kje.TargetBlendWeight = 1, this.kje.CurBlendWeight = 0, this.kje.IsLoadCompleted = !1, t
+            .PPTODDataAsset = void 0, t.WeatherDataAsset = void 0, t.BlendWeight = 0, t.bEnabled = !1, this.jje(),
+            this.Xje()
     }
     Xje() {
         const e = this.kje.AreaAtmosphereInfo,
             i = this.kje.KuroPostProcessComponent;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Area", 17, "开始加载区域氛围", ["id", e.Id], ["DA", e.DAPath]), e.IsTOD ? ResourceSystem_1.ResourceSystem.LoadAsync(e.DAPath, UE.KuroTODData, t => {
-            t?.IsValid() && this.kje.AreaAtmosphereInfo.Id === e.Id && (this.kje.IsLoadCompleted = !0, i.PPTODDataAsset = t, i.SetPriority(e.Priority), this.Z0e(this.kje, 0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Area", 17, "加载氛围资源成功", ["id", e.Id], ["DA", e.DAPath])
-        }) : ResourceSystem_1.ResourceSystem.LoadAsync(e.DAPath, UE.KuroWeatherDataAsset, t => {
-            t?.IsValid() && this.kje.AreaAtmosphereInfo.Id === e.Id && (this.kje.IsLoadCompleted = !0, i.WeatherDataAsset = t, i.SetPriority(e.Priority), this.Z0e(this.kje, 0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Area", 17, "加载氛围资源成功", ["id", e.Id], ["DA", e.DAPath])
-        })
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Area", 17, "开始加载区域氛围", ["id", e.Id], ["DA", e.DAPath]), e.IsTOD ?
+            ResourceSystem_1.ResourceSystem.LoadAsync(e.DAPath, UE.KuroTODData, t => {
+                t?.IsValid() && this.kje.AreaAtmosphereInfo.Id === e.Id && (this.kje.IsLoadCompleted = !0, i
+                    .PPTODDataAsset = t, i.SetPriority(e.Priority), this.Z0e(this.kje, 0), Log_1.Log
+                    .CheckDebug()) && Log_1.Log.Debug("Area", 17, "加载氛围资源成功", ["id", e.Id], ["DA", e
+                    .DAPath])
+            }) : ResourceSystem_1.ResourceSystem.LoadAsync(e.DAPath, UE.KuroWeatherDataAsset, t => {
+                t?.IsValid() && this.kje.AreaAtmosphereInfo.Id === e.Id && (this.kje.IsLoadCompleted = !0, i
+                    .WeatherDataAsset = t, i.SetPriority(e.Priority), this.Z0e(this.kje, 0), Log_1.Log
+                    .CheckDebug()) && Log_1.Log.Debug("Area", 17, "加载氛围资源成功", ["id", e.Id], ["DA", e
+                    .DAPath])
+            })
     }
 }
 exports.AreaAtmosphere = AreaAtmosphere;

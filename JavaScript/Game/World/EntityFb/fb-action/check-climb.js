@@ -12,14 +12,17 @@ class CheckClimb {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckClimb(t, e) {
-        return (e || new CheckClimb).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckClimb)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckClimb(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckClimb).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckClimb)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     direction(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     distance() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,8 @@ class CheckClimb {
         return t.endObject()
     }
     static createCheckClimb(t, e, i) {
-        return CheckClimb.startCheckClimb(t), CheckClimb.addDirection(t, e), CheckClimb.addDistance(t, i), CheckClimb.endCheckClimb(t)
+        return CheckClimb.startCheckClimb(t), CheckClimb.addDirection(t, e), CheckClimb.addDistance(t, i),
+            CheckClimb.endCheckClimb(t)
     }
 }
 exports.CheckClimb = CheckClimb;

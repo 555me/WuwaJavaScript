@@ -7,7 +7,8 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class ActivityTrapDefenseRewardBtn extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RedDotName = void 0, this.OnClickBtnCallback = void 0, this.OnClickBtnSelf = () => {
+        super(...arguments), this.RedDotName = void 0, this.OnClickBtnCallback = void 0, this.OnClickBtnSelf =
+        () => {
             this.OnClickBtnCallback?.()
         }
     }
@@ -33,22 +34,28 @@ class ActivityTrapDefenseRewardBtn extends UiPanelBase_1.UiPanelBase {
         this.UnBindRedDot()
     }
     SetEnableClick(t) {
-        this.GetBtn().SetSelfInteractive(t)
+        this.GetBtn()
+            .SetSelfInteractive(t)
     }
     SetRedDotVisible(t) {
-        this.GetRedDotItem().SetUIActive(t)
+        this.GetRedDotItem()
+            .SetUIActive(t)
     }
     BindRedDot(t, e = 0) {
-        this.UnBindRedDot(), this.RedDotName = t, this.RedDotName && RedDotController_1.RedDotController.BindRedDot(t, this.GetRedDotItem(), void 0, e)
+        this.UnBindRedDot(), this.RedDotName = t, this.RedDotName && RedDotController_1.RedDotController
+            .BindRedDot(t, this.GetRedDotItem(), void 0, e)
     }
     BindGivenUid(t, e) {
-        this.RedDotName = t, this.RedDotName && RedDotController_1.RedDotController.BindRedDot(t, this.GetRedDotItem(), void 0, e)
+        this.RedDotName = t, this.RedDotName && RedDotController_1.RedDotController.BindRedDot(t, this
+            .GetRedDotItem(), void 0, e)
     }
     UnBindGivenUid(t) {
-        this.RedDotName && RedDotController_1.RedDotController.UnBindGivenUi(this.RedDotName, this.GetRedDotItem(), t)
+        this.RedDotName && RedDotController_1.RedDotController.UnBindGivenUi(this.RedDotName, this
+            .GetRedDotItem(), t)
     }
     UnBindRedDot() {
-        this.RedDotName && (RedDotController_1.RedDotController.UnBindRedDot(this.RedDotName), this.RedDotName = void 0)
+        this.RedDotName && (RedDotController_1.RedDotController.UnBindRedDot(this.RedDotName), this.RedDotName =
+            void 0)
     }
     GetBtn() {
         return this.GetButton(0)

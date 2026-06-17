@@ -8,12 +8,17 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     MAX_MOON_COUNT = 10;
 class MoonSignInData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.HaveSelectMoonPhaseSelectList = [], this.MoonGrandReward = !1, this.Yid = 0, this.SelectMoonPhaseList = [], this.UseItemId = 0, this.CurrentMoonId = 0
+        super(...arguments), this.HaveSelectMoonPhaseSelectList = [], this.MoonGrandReward = !1, this.Yid = 0,
+            this.SelectMoonPhaseList = [], this.UseItemId = 0, this.CurrentMoonId = 0
     }
     PhraseEx(t) {
-        this.HaveSelectMoonPhaseSelectList = t.oid?.hid ?? [], this.MoonGrandReward = t.oid?.lid ?? !1, this.SelectMoonPhaseList = [];
+        this.HaveSelectMoonPhaseSelectList = t.oid?.hid ?? [], this.MoonGrandReward = t.oid?.lid ?? !1, this
+            .SelectMoonPhaseList = [];
         for (const e of this.HaveSelectMoonPhaseSelectList) this.SelectMoonPhaseList.push(e.nid);
-        this.Yid = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonList()?.length ?? 0, this.UseItemId = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonSignReward(this.Id)?.ItemId ?? 0, this.CurrentMoonId = t.oid?.Znd ?? 0
+        this.Yid = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonList()
+            ?.length ?? 0, this.UseItemId = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonSignReward(
+                this.Id)
+            ?.ItemId ?? 0, this.CurrentMoonId = t.oid?.Znd ?? 0
     }
     GetMoonPhaseProgress() {
         return this.HaveSelectMoonPhaseSelectList.length + "/" + this.Yid
@@ -25,7 +30,8 @@ class MoonSignInData extends ActivityData_1.ActivityBaseData {
         return 0 < this.GetCurrentItemCount() || this.GetCanGetMoonGrandReward()
     }
     GetCurrentItemCount() {
-        return this.UseItemId ? ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.UseItemId) : 0
+        return this.UseItemId ? ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this
+            .UseItemId) : 0
     }
     CheckPhaseLock(t) {
         for (const e of this.HaveSelectMoonPhaseSelectList)
@@ -34,7 +40,8 @@ class MoonSignInData extends ActivityData_1.ActivityBaseData {
     }
     GetCanGetMoonGrandReward() {
         var t;
-        return !this.MoonGrandReward && !(!(t = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonSignReward(this.Id)) || this.HaveSelectMoonPhaseSelectList.length < t?.NeedMoonNum)
+        return !this.MoonGrandReward && !(!(t = ConfigManager_1.ConfigManager.MoonSignInConfig
+            .GetMoonSignReward(this.Id)) || this.HaveSelectMoonPhaseSelectList.length < t?.NeedMoonNum)
     }
     GetMoonNormalRewardData() {
         var e = [];

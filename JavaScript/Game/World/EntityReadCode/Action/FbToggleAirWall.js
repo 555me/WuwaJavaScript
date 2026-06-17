@@ -14,7 +14,9 @@ class FbToggleAirWall {
     }
     get Option() {
         var t, e;
-        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), e = UnionToggleAirWallHelper_1.UnionToggleAirWallHelper.GetUnionToggleAirWallObject(t)) && (this.Hye = UnionToggleAirWallHelper_1.UnionToggleAirWallHelper.ReadUnionToggleAirWall(t, this.FbDataInternal.option(e))), this.Hye
+        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), e = UnionToggleAirWallHelper_1
+            .UnionToggleAirWallHelper.GetUnionToggleAirWallObject(t)) && (this.Hye = UnionToggleAirWallHelper_1
+            .UnionToggleAirWallHelper.ReadUnionToggleAirWall(t, this.FbDataInternal.option(e))), this.Hye
     }
     get ActorRefs() {
         if (!this.PLh) {

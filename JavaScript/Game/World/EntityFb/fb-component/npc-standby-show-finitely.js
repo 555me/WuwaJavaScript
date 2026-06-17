@@ -12,10 +12,12 @@ class NpcStandbyShowFinitely {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsNpcStandbyShowFinitely(t, i) {
-        return (i || new NpcStandbyShowFinitely).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NpcStandbyShowFinitely)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcStandbyShowFinitely(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcStandbyShowFinitely).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcStandbyShowFinitely)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class NpcStandbyShowFinitely {
     }
     montages(t, i) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (i || new npc_standby_show_finitely_info_js_1.NpcStandbyShowFinitelyInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new npc_standby_show_finitely_info_js_1.NpcStandbyShowFinitelyInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     montagesLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class NpcStandbyShowFinitely {
         return t.endObject()
     }
     static createNpcStandbyShowFinitely(t, i, e, n) {
-        return NpcStandbyShowFinitely.startNpcStandbyShowFinitely(t), NpcStandbyShowFinitely.addType(t, i), NpcStandbyShowFinitely.addPlayMode(t, e), NpcStandbyShowFinitely.addMontages(t, n), NpcStandbyShowFinitely.endNpcStandbyShowFinitely(t)
+        return NpcStandbyShowFinitely.startNpcStandbyShowFinitely(t), NpcStandbyShowFinitely.addType(t, i),
+            NpcStandbyShowFinitely.addPlayMode(t, e), NpcStandbyShowFinitely.addMontages(t, n),
+            NpcStandbyShowFinitely.endNpcStandbyShowFinitely(t)
     }
 }
 exports.NpcStandbyShowFinitely = NpcStandbyShowFinitely;

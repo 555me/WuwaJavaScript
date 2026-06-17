@@ -19,30 +19,40 @@ class GameplayCueBeamCommonItem {
         return t.dce = !0, t.a$o = t.l$o(), t
     }
     Tick(e, t) {
-        this.CurrentPoints = e, this.a$o.GetOwner().D_K2_SetActorLocation(this.OQt.D_K2_GetActorLocation(), !1, void 0, !0);
+        this.CurrentPoints = e, this.a$o.GetOwner()
+            .D_K2_SetActorLocation(this.OQt.D_K2_GetActorLocation(), !1, void 0, !0);
         var r = e.length;
         r !== this.h$o && this._$o(r);
         for (let t = 0; t < r; t++) this.a$o.D_SetLocationAtSplinePoint(t, e[t], 1)
     }
     Destroy() {
-        RecorderBlueprintFunctionLibrary_1.default.Recording && RecorderBlueprintFunctionLibrary_1.default.StopRecordGameplayCueHook(this), this.dce = !1, this.a$o.GetOwner() && ActorSystem_1.ActorSystem.Put("GameplayCueBeamCommonItem.Destroy", this.a$o.GetOwner())
+        RecorderBlueprintFunctionLibrary_1.default.Recording && RecorderBlueprintFunctionLibrary_1.default
+            .StopRecordGameplayCueHook(this), this.dce = !1, this.a$o.GetOwner() && ActorSystem_1.ActorSystem.Put(
+                "GameplayCueBeamCommonItem.Destroy", this.a$o.GetOwner())
     }
     GetOwner() {
         return this.a$o.GetOwner()
     }
     l$o() {
         const r = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), this.OQt.D_GetTransform()),
-            i = (GlobalData_1.GlobalData.IsPlayInEditor && r.SetActorLabel(this.OQt.GetActorLabel() + ":" + GameplayCueBeamCommonItem.name), r.AddComponentByClass(UE.SplineComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1));
+            i = (GlobalData_1.GlobalData.IsPlayInEditor && r.SetActorLabel(this.OQt.GetActorLabel() + ":" +
+                GameplayCueBeamCommonItem.name), r.AddComponentByClass(UE.SplineComponent.StaticClass(), !1,
+                MathUtils_1.MathUtils.DefaultTransform, !1));
         return i.ClearSplinePoints(), ResourceSystem_1.ResourceSystem.LoadAsync(this.Path, UE.NiagaraSystem, t => {
             var e;
-            this.dce && t?.IsValid() && r?.IsValid() && ((e = r.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)).SetAsset(t), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSplineComponent(e, "NewSpline", i), RecorderBlueprintFunctionLibrary_1.default.Recording) && RecorderBlueprintFunctionLibrary_1.default.StartRecordGameplayCueHook(r, this)
+            this.dce && t?.IsValid() && r?.IsValid() && ((e = r.AddComponentByClass(UE.NiagaraComponent
+                        .StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1))
+                    .SetAsset(t), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSplineComponent(e,
+                        "NewSpline", i), RecorderBlueprintFunctionLibrary_1.default.Recording) &&
+                RecorderBlueprintFunctionLibrary_1.default.StartRecordGameplayCueHook(r, this)
         }), i
     }
     _$o(e) {
         if (e > this.h$o)
             for (let t = 0; t < e - this.h$o; t++) {
                 var r = this.h$o + t,
-                    r = new UE.SplinePoint(r, Vector_1.Vector.ZeroVector, Vector_1.Vector.ZeroVector, Vector_1.Vector.ZeroVector, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.OneVector, 0);
+                    r = new UE.SplinePoint(r, Vector_1.Vector.ZeroVector, Vector_1.Vector.ZeroVector, Vector_1
+                        .Vector.ZeroVector, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.OneVector, 0);
                 this.a$o.AddPoint(r)
             } else
                 for (let t = this.h$o - 1; t >= e; t--) this.a$o.RemoveSplinePoint(t);

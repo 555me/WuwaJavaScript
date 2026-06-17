@@ -12,7 +12,8 @@ class QuickHackGameplayCueHighlightManager extends QuickHackHighlightManager_1.Q
     }
     RefreshTargetsHighlight(i, t) {
         i = this.PreProcessSelectAndOnScreenTargets(i, t), t = i.NewOnScreenTargetSet, i = i.NewLockTargetSet;
-        this.Mc0 && 0 < this.Mc0.length && this.Ic0(this.Mc0, t, this.Ec0), this.Sc0 && 0 < this.Sc0.length && this.Ic0(this.Sc0, i, this.vrp)
+        this.Mc0 && 0 < this.Mc0.length && this.Ic0(this.Mc0, t, this.Ec0), this.Sc0 && 0 < this.Sc0.length &&
+            this.Ic0(this.Sc0, i, this.vrp)
     }
     Ic0(i, t, s) {
         var e, a, h = [];

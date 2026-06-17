@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbFixedDateTimeRefreshRule {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.ZDh = !1, this.eBh = 0, this.tBh = !1, this.iBh = 0, this.rBh = !1, this.oBh = 0, this.nBh = !1, this.sBh = 0, this.f_h = !1, this.X6o = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.ZDh = !1, this.eBh = 0, this.tBh = !1, this
+            .iBh = 0, this.rBh = !1, this.oBh = 0, this.nBh = !1, this.sBh = 0, this.f_h = !1, this.X6o = void 0
     }
     static Create(t) {
         if (t) return new FbFixedDateTimeRefreshRule(t)
@@ -26,7 +27,8 @@ class FbFixedDateTimeRefreshRule {
         return this.nBh || (this.nBh = !0, this.sBh = this.FbDataInternal.refreshRate()), this.sBh
     }
     get Condition() {
-        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition())), this.X6o
+        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .condition())), this.X6o
     }
 }
 exports.FbFixedDateTimeRefreshRule = FbFixedDateTimeRefreshRule;

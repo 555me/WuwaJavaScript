@@ -14,7 +14,8 @@ class TsAnimNotifyStateBonesShowControl extends UE.KuroAnimNotifyState {
         if (s instanceof TsBaseCharacter_1.default) {
             s = s.CharacterActorComponent.Entity;
             if (!s?.Valid) return !1;
-            t.IsBoneHiddenByName(this.BoneName) || (t.HideBoneByName(this.BoneName, 0), s.GetComponent(88)?.HideWeaponsWhenHideBones(!0, this.BoneName))
+            t.IsBoneHiddenByName(this.BoneName) || (t.HideBoneByName(this.BoneName, 0), s.GetComponent(88)
+                ?.HideWeaponsWhenHideBones(!0, this.BoneName))
         }
         return !1
     }
@@ -23,7 +24,8 @@ class TsAnimNotifyStateBonesShowControl extends UE.KuroAnimNotifyState {
         if (r instanceof TsBaseCharacter_1.default) {
             r = r.CharacterActorComponent?.Entity;
             if (!r?.Valid) return !1;
-            t.IsBoneHiddenByName(this.BoneName) && (t.UnHideBoneByName(this.BoneName), r.GetComponent(88)?.HideWeaponsWhenHideBones(!1, this.BoneName))
+            t.IsBoneHiddenByName(this.BoneName) && (t.UnHideBoneByName(this.BoneName), r.GetComponent(88)
+                ?.HideWeaponsWhenHideBones(!1, this.BoneName))
         }
         return !1
     }

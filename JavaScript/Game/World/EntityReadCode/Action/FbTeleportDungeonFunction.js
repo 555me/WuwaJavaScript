@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbTeleportDungeonFunction = void 0;
 class FbTeleportDungeonFunction {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Jch = !1, this.l7 = !1, this.Zch = !1, this.euh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Jch = !1, this.l7 = !1, this.Zch = !1, this
+            .euh = void 0
     }
     static Create(t) {
         if (t) return new FbTeleportDungeonFunction(t)

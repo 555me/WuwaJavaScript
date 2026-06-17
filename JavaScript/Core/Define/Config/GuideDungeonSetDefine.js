@@ -23,12 +23,14 @@ class GuideDungeonSetDefine {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsGuideDungeonSetDefine(t, i) {
-        return (i || new GuideDungeonSetDefine).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GuideDungeonSetDefine)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     strid(t) {
         var i = this.J7.__offset(this.z7, 4),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetDungeonidlistAt(t) {
         return this.dungeonidlist(t)
@@ -43,7 +45,9 @@ class GuideDungeonSetDefine {
     }
     dungeonidlistArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDungeontypesetlistAt(t) {
         return this.dungeontypesetlist(t)
@@ -58,7 +62,9 @@ class GuideDungeonSetDefine {
     }
     dungeontypesetlistArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetExcludeidlistAt(t) {
         return this.excludeidlist(t)
@@ -73,7 +79,9 @@ class GuideDungeonSetDefine {
     }
     excludeidlistArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.GuideDungeonSetDefine = GuideDungeonSetDefine;

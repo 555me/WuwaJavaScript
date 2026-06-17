@@ -44,7 +44,8 @@ class Speaker {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsSpeaker(t, e) {
-        return (e || new Speaker).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new Speaker)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -65,22 +66,26 @@ class Speaker {
     camerabindtag(t) {
         var e = this.J7.__offset(this.z7, 12),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     headiconasset(t) {
         var e = this.J7.__offset(this.z7, 14),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     headroundiconasset(t) {
         var e = this.J7.__offset(this.z7, 16),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     rolepileiconasset(t) {
         var e = this.J7.__offset(this.z7, 18),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     title() {
         var t = this.J7.__offset(this.z7, 20);

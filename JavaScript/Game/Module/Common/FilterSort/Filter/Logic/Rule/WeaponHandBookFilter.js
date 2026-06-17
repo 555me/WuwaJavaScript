@@ -7,9 +7,11 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
 class WeaponHandBookFilter extends CommonFilter_1.CommonFilter {
     constructor() {
         super(...arguments), this.GetWeaponType = e => {
-            return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e).WeaponType
+            return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e)
+                .WeaponType
         }, this.GetItemQuality = e => {
-            return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e).QualityId
+            return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e)
+                .QualityId
         }
     }
     OnInitFilterMap() {

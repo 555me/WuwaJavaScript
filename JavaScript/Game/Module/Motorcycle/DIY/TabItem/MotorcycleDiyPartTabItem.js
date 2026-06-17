@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.MotorcycleDiyPartTabItemData = exports.MotorcycleDiyEditPartTabItem = exports.MotorcycleDiyPartTabItem = void 0;
+        value: !0
+    }), exports.MotorcycleDiyPartTabItemData = exports.MotorcycleDiyEditPartTabItem = exports.MotorcycleDiyPartTabItem =
+    void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     RedDotController_1 = require("../../../../RedDot/RedDotController"),
@@ -30,11 +31,15 @@ class MotorcycleDiyPartTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         var o = t.OutlookType,
             s = t.PartId;
         let r = void 0;
-        2 === o ? r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(s) : 3 === o && (r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationPartConfig(s)), r && this.SetTextureByPath(r.Icon, this.GetTexture(0)), this.GetItem(4).SetUIActive(t.IsShowLine), this.SetPresetRedDotVisible(!1)
+        2 === o ? r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(s) : 3 === o && (
+                r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationPartConfig(s)), r && this
+            .SetTextureByPath(r.Icon, this.GetTexture(0)), this.GetItem(4)
+            .SetUIActive(t.IsShowLine), this.SetPresetRedDotVisible(!1)
     }
     OnUpdateTabIcon(t) {}
     OnSetToggleState(t, e) {
-        this.GetExtendToggle(1).SetToggleStateForce(t, e), this.y6f(1 === t)
+        this.GetExtendToggle(1)
+            .SetToggleStateForce(t, e), this.y6f(1 === t)
     }
     GetTabToggle() {
         return this.GetExtendToggle(1)
@@ -44,7 +49,9 @@ class MotorcycleDiyPartTabItem extends CommonTabItemBase_1.CommonTabItemBase {
             i = e.OutlookType,
             e = e.PartId;
         let o = void 0;
-        2 === i ? o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(e) : 3 === i && (o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationPartConfig(e)), o && (i = t ? o.IconSelect : o.Icon, this.SetTextureByPath(i, this.GetTexture(0)))
+        2 === i ? o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(e) : 3 === i && (
+            o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationPartConfig(e)), o && (i = t ?
+            o.IconSelect : o.Icon, this.SetTextureByPath(i, this.GetTexture(0)))
     }
     BindRedDot(t, e) {
         this.UnBindRedDot();
@@ -52,7 +59,8 @@ class MotorcycleDiyPartTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         this.l4e = t, this.PEg = e, RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e)
     }
     UnBindRedDot() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(3), this.PEg), this.l4e = void 0, this.PEg = 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(3), this.PEg),
+            this.l4e = void 0, this.PEg = 0)
     }
     BindPreviewRedDot(t, e) {
         this.UnBindPreviewRedDot();
@@ -60,13 +68,16 @@ class MotorcycleDiyPartTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         this.AEg = t, this.DEg = e, RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e)
     }
     UnBindPreviewRedDot() {
-        this.AEg && (RedDotController_1.RedDotController.UnBindGivenUi(this.AEg, this.GetItem(5), this.DEg), this.AEg = void 0, this.DEg = 0)
+        this.AEg && (RedDotController_1.RedDotController.UnBindGivenUi(this.AEg, this.GetItem(5), this.DEg),
+            this.AEg = void 0, this.DEg = 0)
     }
     SetPreviewRedDotVisible(t) {
-        this.GetItem(5).SetUIActive(t)
+        this.GetItem(5)
+            .SetUIActive(t)
     }
     SetPresetRedDotVisible(t) {
-        this.GetItem(6).SetUIActive(t)
+        this.GetItem(6)
+            .SetUIActive(t)
     }
 }
 class MotorcycleDiyEditPartTabItem extends(exports.MotorcycleDiyPartTabItem = MotorcycleDiyPartTabItem) {

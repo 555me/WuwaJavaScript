@@ -11,10 +11,12 @@ class EntityStateCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityStateCondition(t, i) {
-        return (i || new EntityStateCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityStateCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityStateCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityStateCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityStateCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EntityStateCondition {
         return t.endObject()
     }
     static createEntityStateCondition(t, i, n) {
-        return EntityStateCondition.startEntityStateCondition(t), EntityStateCondition.addEntityId(t, i), EntityStateCondition.addState(t, n), EntityStateCondition.endEntityStateCondition(t)
+        return EntityStateCondition.startEntityStateCondition(t), EntityStateCondition.addEntityId(t, i),
+            EntityStateCondition.addState(t, n), EntityStateCondition.endEntityStateCondition(t)
     }
 }
 exports.EntityStateCondition = EntityStateCondition;

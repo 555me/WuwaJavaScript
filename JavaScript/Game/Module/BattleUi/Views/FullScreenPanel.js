@@ -14,10 +14,11 @@ class FullScreenPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         super(...arguments), this.Dht = new Map, this.Rht = new Set, this.Uht = void 0, this.Aht = s => {
             var e = s.UniqueId,
                 t = s.NiagaraPath;
-            this.Pht(e, t).then(e => {
-                if (e)
-                    for (var [t, i] of s.GetFloatParameterMap()) e.SetNiagaraFloatValue(t, i)
-            }, () => {})
+            this.Pht(e, t)
+                .then(e => {
+                    if (e)
+                        for (var [t, i] of s.GetFloatParameterMap()) e.SetNiagaraFloatValue(t, i)
+                }, () => {})
         }, this.xht = e => {
             e = e.UniqueId;
             this.wht(e), this.Bht(e)
@@ -35,10 +36,17 @@ class FullScreenPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.qht(), this.kht(), super.Reset()
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddFullScreenEffect, this.Aht), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveFullScreenEffect, this.xht), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnClearFullScreenEffect, this.bht), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeFullScreenNiagaraFloatParameter, this.Ght)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddFullScreenEffect, this.Aht), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnRemoveFullScreenEffect, this.xht), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnClearFullScreenEffect, this.bht), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnChangeFullScreenNiagaraFloatParameter, this.Ght)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddFullScreenEffect, this.Aht), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveFullScreenEffect, this.xht), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClearFullScreenEffect, this.bht), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeFullScreenNiagaraFloatParameter, this.Ght)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddFullScreenEffect, this.Aht),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveFullScreenEffect, this.xht),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClearFullScreenEffect, this.bht),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeFullScreenNiagaraFloatParameter,
+                this.Ght)
     }
     Fht(e) {
         this.Rht.add(e)
@@ -62,7 +70,8 @@ class FullScreenPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         return !!t && (t.Destroy(), this.Dht.delete(e), !0)
     }
     async Hht(e) {
-        return await this.NewDynamicChildViewByResourceId(this.RootItem, "UiItem_FullScreenNiagara", FullScreenNiagaraItem_1.FullScreenNiagaraItem, !0)
+        return await this.NewDynamicChildViewByResourceId(this.RootItem, "UiItem_FullScreenNiagara",
+            FullScreenNiagaraItem_1.FullScreenNiagaraItem, !0)
     }
     Nht(e) {
         return this.Dht.get(e)
@@ -76,10 +85,13 @@ class FullScreenPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     Oht() {
         var e = (0, puerts_1.$ref)(void 0),
             t = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance();
-        t?.IsValid() && (t.GetScreenEffectFightRoot(e), this.Uht = (0, puerts_1.$unref)(e), this.Uht?.K2_AttachRootComponentTo(this.RootItem), ModelManager_1.ModelManager.ScreenEffectModel.SetFightRootInited(!0))
+        t?.IsValid() && (t.GetScreenEffectFightRoot(e), this.Uht = (0, puerts_1.$unref)(e), this.Uht
+            ?.K2_AttachRootComponentTo(this.RootItem), ModelManager_1.ModelManager.ScreenEffectModel
+            .SetFightRootInited(!0))
     }
     kht() {
-        this.Uht?.IsValid() && this.Uht.K2_DetachFromActor(), this.Uht = void 0, ModelManager_1.ModelManager.ScreenEffectModel?.SetFightRootInited(!1)
+        this.Uht?.IsValid() && this.Uht.K2_DetachFromActor(), this.Uht = void 0, ModelManager_1.ModelManager
+            .ScreenEffectModel?.SetFightRootInited(!1)
     }
 }
 exports.FullScreenPanel = FullScreenPanel;

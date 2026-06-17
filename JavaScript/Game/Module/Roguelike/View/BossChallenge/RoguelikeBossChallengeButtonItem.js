@@ -25,10 +25,12 @@ class RoguelikeChallengeButtonItem extends UiPanelBase_1.UiPanelBase {
         this.Ef0 = e
     }
     SetTxtScore(e) {
-        this.GetText(3).SetText(e.toString())
+        this.GetText(3)
+            .SetText(e.toString())
     }
     SetProcessingState(e) {
-        this.GetItem(4).SetUIActive(e)
+        this.GetItem(4)
+            .SetUIActive(e)
     }
 }
 exports.RoguelikeChallengeButtonItem = RoguelikeChallengeButtonItem;

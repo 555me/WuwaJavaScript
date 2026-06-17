@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbEntityPackageNode_1 = require("./FbEntityPackageNode");
 class FbEntityPackageData {
     constructor(t) {
-        this.FbDataInternal = t, this.Vjh = !1, this.jjh = 0, this.Hjh = !1, this.Wjh = 0, this.Qjh = !1, this.Kjh = void 0
+        this.FbDataInternal = t, this.Vjh = !1, this.jjh = 0, this.Hjh = !1, this.Wjh = 0, this.Qjh = !1, this.Kjh =
+            void 0
     }
     static Create(t) {
         if (t) return new FbEntityPackageData(t)

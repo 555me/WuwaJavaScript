@@ -26,7 +26,9 @@ class RacingBetsDangoTerrainView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        void 0 !== e && (this.$qC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.WqC), await this.$qC.RefreshByDataAsync(e), this.GetText(4)?.ShowTextNew("Dango_ActivityPage_TerrainTitle"))
+        void 0 !== e && (this.$qC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.WqC),
+            await this.$qC.RefreshByDataAsync(e), this.GetText(4)
+            ?.ShowTextNew("Dango_ActivityPage_TerrainTitle"))
     }
 }
 exports.RacingBetsDangoTerrainView = RacingBetsDangoTerrainView;

@@ -11,7 +11,8 @@ class VillageInfrBuildInfoDescItem extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     Refresh(e, r, t) {
-        this.GetText(0).ShowTextNew(e)
+        this.GetText(0)
+            .ShowTextNew(e)
     }
 }
 exports.VillageInfrBuildInfoDescItem = VillageInfrBuildInfoDescItem;

@@ -10,7 +10,9 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     MIN_FOCUS_PATH_COUNT = 3;
 class MapRogueOpMove extends MapRogueOp_1.MapRogueOp {
     constructor(t) {
-        super(), this.LastGridIndex = t, this.StepSize = 1, this.ExecuteInMapView = !0, this.ExecuteAfterMapViewShow = !0, this.n8 = [], this.ZGc = [], this.CornerIndex = [], this.CornerSingleLength = [], this.CurrentFocusGridIndex = -1
+        super(), this.LastGridIndex = t, this.StepSize = 1, this.ExecuteInMapView = !0, this
+            .ExecuteAfterMapViewShow = !0, this.n8 = [], this.ZGc = [], this.CornerIndex = [], this
+            .CornerSingleLength = [], this.CurrentFocusGridIndex = -1
     }
     ToString() {
         return `[Move] IncId:${this.IncId} Step:${this.CurrentStep} StepSize:` + this.StepSize
@@ -23,23 +25,29 @@ class MapRogueOpMove extends MapRogueOp_1.MapRogueOp {
     }
     OnStartExecute(t) {
         var s = this.n8[this.n8.length - 1];
-        t.SetMoveTimeGap(this.n8.length), 0 <= t.CurSelectedIndex && t.CurSelectedIndex !== s && (t.SetMapGridBgStateProxy(t.CurSelectedIndex, !1), t.SetMapGridBgStateProxy(s, !0)), this.rhd(t)
+        t.SetMoveTimeGap(this.n8.length), 0 <= t.CurSelectedIndex && t.CurSelectedIndex !== s && (t
+            .SetMapGridBgStateProxy(t.CurSelectedIndex, !1), t.SetMapGridBgStateProxy(s, !0)), this.rhd(t)
     }
     async rhd(t) {
         t.FocusOnGrid(this.LastGridIndex, !0, void 0, FOCUS_PLAYER_TWEEN_TIME);
         const s = new CustomPromise_1.CustomPromise;
         TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            s.SetResult()
-        }, Math.max(FOCUS_PLAYER_TWEEN_TIME * THOUSANDTH_RATIO, TimerSystem_1.MIN_TIME)), await s.Promise, await t.CreateGridPathAsync(this.oUu()), (t.CurOp = this).nUu(t), this.Execute(t)
+                s.SetResult()
+            }, Math.max(FOCUS_PLAYER_TWEEN_TIME * THOUSANDTH_RATIO, TimerSystem_1.MIN_TIME)), await s.Promise,
+            await t.CreateGridPathAsync(this.oUu()), (t.CurOp = this)
+            .nUu(t), this.Execute(t)
     }
     OnExecute(t) {
         var s = this.n8[this.CurrentStep - 1];
         for (const i of this.ZGc[this.CurrentStep - 1]) t.SetGridVisionProxy(i, !0);
-        this.CurrentFocusGridIndex === s && this.nUu(t), t.MoveOneStep(this.LastGridIndex, s), this.LastGridIndex = s, t.GameStage = 3
+        this.CurrentFocusGridIndex === s && this.nUu(t), t.MoveOneStep(this.LastGridIndex, s), this
+            .LastGridIndex = s, t.GameStage = 3
     }
     nUu(t) {
         var s;
-        0 !== this.CornerIndex.length && (this.CurrentFocusGridIndex = this.CornerIndex.shift(), s = this.CornerSingleLength.shift(), t.FocusOnGrid(this.CurrentFocusGridIndex, !0, void 0, t.MoveTimeGap * s / THOUSANDTH_RATIO))
+        0 !== this.CornerIndex.length && (this.CurrentFocusGridIndex = this.CornerIndex.shift(), s = this
+            .CornerSingleLength.shift(), t.FocusOnGrid(this.CurrentFocusGridIndex, !0, void 0, t
+                .MoveTimeGap * s / THOUSANDTH_RATIO))
     }
     oUu() {
         var t = [];
@@ -53,7 +61,8 @@ class MapRogueOpMove extends MapRogueOp_1.MapRogueOp {
             var e = i[t],
                 h = i[t - 1],
                 r = i[t + 1];
-            s >= MIN_FOCUS_PATH_COUNT && this.IsShapeCorner(e, h, r) && (this.CornerIndex.push(e), this.CornerSingleLength.push(s), s = 0)
+            s >= MIN_FOCUS_PATH_COUNT && this.IsShapeCorner(e, h, r) && (this.CornerIndex.push(e), this
+                .CornerSingleLength.push(s), s = 0)
         }
         this.CornerIndex.push(i.at(-1)), this.CornerSingleLength.push(s + 1)
     }

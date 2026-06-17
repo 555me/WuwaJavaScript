@@ -10,7 +10,8 @@ class BattleUiSpecialRoleDataFuLuoLuo extends BattleUiSpecialRoleDataBase_1.Batt
         }
     }
     OnInit() {
-        this.RoleData && (this.RoleData.CheckEnergyTag = !0, this.RoleData.ListenForTagSignificantChanged(414280119, this.Dgd, !0))
+        this.RoleData && (this.RoleData.CheckEnergyTag = !0, this.RoleData.ListenForTagSignificantChanged(
+            414280119, this.Dgd, !0))
     }
 }
 exports.BattleUiSpecialRoleDataFuLuoLuo = BattleUiSpecialRoleDataFuLuoLuo;

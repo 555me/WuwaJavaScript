@@ -19,10 +19,15 @@ class RogueBattleTeamEditFetterIconItem extends GridProxyAbstract_1.GridProxyAbs
         var i, e = e.NewRoleBondInfo,
             s = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResBond(e.v9n),
             a = ConfigManager_1.ConfigManager.RogueBattleConfig.GetBondLvConfigByLv(e.F6n);
-        s && a && ((i = this.GetTexture(1)).SetChangeColor(0 === e.F6n, i.changeColor), this.SetTextureShowUntilLoaded(s.Icon, i), s = this.GetSprite(0), i = 0 < e.F6n ? a.LvColor : ZERO_LV_COLOR, e = UE.Color.FromHex(i), s.SetColor(e), this.SetLinkEffectOn(!1))
+        s && a && ((i = this.GetTexture(1))
+            .SetChangeColor(0 === e.F6n, i.changeColor), this.SetTextureShowUntilLoaded(s.Icon, i), s = this
+            .GetSprite(0), i = 0 < e.F6n ? a.LvColor : ZERO_LV_COLOR, e = UE.Color.FromHex(i), s.SetColor(
+            e), this.SetLinkEffectOn(!1))
     }
     SetLinkEffectOn(e) {
-        this.GetItem(2).SetUIActive(e), this.GetItem(3).SetUIActive(e)
+        this.GetItem(2)
+            .SetUIActive(e), this.GetItem(3)
+            .SetUIActive(e)
     }
     GetKey(e, t) {
         return e.NewRoleBondInfo.v9n

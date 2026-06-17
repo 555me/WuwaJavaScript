@@ -10,7 +10,8 @@ const ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
 class MoonChasingViewController {
     constructor() {
         this.Yzt = void 0, this.jio = void 0, this.SkipToBusiness = () => {
-            ModelManager_1.ModelManager.MoonChasingModel.RemoveDelegationRedDot(), ControllerHolder_1.ControllerHolder.MoonChasingController.OpenBusinessMainView()
+            ModelManager_1.ModelManager.MoonChasingModel.RemoveDelegationRedDot(), ControllerHolder_1
+                .ControllerHolder.MoonChasingController.OpenBusinessMainView()
         }, this.SkipToReward = () => {
             ControllerHolder_1.ControllerHolder.MoonChasingController.OpenRewardView()
         }, this.SkipToBuild = () => {
@@ -22,26 +23,32 @@ class MoonChasingViewController {
         }, this.CloseSelf = () => {
             this.jio.IsInBuildingModule ? this.BuildingBackToMainView() : this.Yzt.CloseMe()
         }, this.OpenHelpView = () => {
-            this.jio.IsInBuildingModule ? HelpController_1.HelpController.OpenHelpById(BUILDVIEW_HELPID) : HelpController_1.HelpController.OpenHelpById(MAINVIEW_HELPID)
+            this.jio.IsInBuildingModule ? HelpController_1.HelpController.OpenHelpById(BUILDVIEW_HELPID) :
+                HelpController_1.HelpController.OpenHelpById(MAINVIEW_HELPID)
         }
     }
     RegisterView(t) {
         this.Yzt = t, this.jio = t.OpenParam
     }
     uHs() {
-        2 === this.jio.SkipTarget ? this.SkipToBuild() : 1 === this.jio.SkipTarget ? this.SkipToBusiness() : 3 === this.jio.SkipTarget && this.SkipToTask(this.jio.TaskType, this.jio.IsLastTask), this.jio.SkipTarget = 0
+        2 === this.jio.SkipTarget ? this.SkipToBuild() : 1 === this.jio.SkipTarget ? this.SkipToBusiness() : 3 ===
+            this.jio.SkipTarget && this.SkipToTask(this.jio.TaskType, this.jio.IsLastTask), this.jio.SkipTarget = 0
     }
     cHs() {
-        0 < this.jio.RefreshBuildingId && (this.Yzt.RefreshMainModule(this.jio.RefreshBuildingId), this.jio.RefreshBuildingId = 0)
+        0 < this.jio.RefreshBuildingId && (this.Yzt.RefreshMainModule(this.jio.RefreshBuildingId), this.jio
+            .RefreshBuildingId = 0)
     }
     Show() {
         this.uHs(), this.cHs(), this.Qva(), this.Yzt.RefreshBuildingModule(), this.Yzt.RefreshRedDot()
     }
     BuildingBackToMainView() {
-        this.Yzt.RefreshRedDot(), this.jio.IsInBuildingModule = !1, this.Yzt.BuildingBackToMainView(), this.jio.BuildingBackToBusiness && (this.jio.BuildingBackToBusiness = !1, this.SkipToBusiness())
+        this.Yzt.RefreshRedDot(), this.jio.IsInBuildingModule = !1, this.Yzt.BuildingBackToMainView(), this.jio
+            .BuildingBackToBusiness && (this.jio.BuildingBackToBusiness = !1, this.SkipToBusiness())
     }
     Qva() {
-        ModelManager_1.ModelManager.MoonChasingModel.HasEnteredMainViewFlag ? this.Yzt.UiViewSequence.StartSequenceName = "Start" : (this.Yzt.UiViewSequence.StartSequenceName = "Start01", ModelManager_1.ModelManager.MoonChasingModel.HasEnteredMainViewFlag = !0)
+        ModelManager_1.ModelManager.MoonChasingModel.HasEnteredMainViewFlag ? this.Yzt.UiViewSequence
+            .StartSequenceName = "Start" : (this.Yzt.UiViewSequence.StartSequenceName = "Start01", ModelManager_1
+                .ModelManager.MoonChasingModel.HasEnteredMainViewFlag = !0)
     }
 }
 exports.MoonChasingViewController = MoonChasingViewController;

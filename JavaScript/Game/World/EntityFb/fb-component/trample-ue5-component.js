@@ -12,10 +12,12 @@ class TrampleUe5Component {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTrampleUe5Component(t, e) {
-        return (e || new TrampleUe5Component).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TrampleUe5Component)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTrampleUe5Component(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TrampleUe5Component).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TrampleUe5Component)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class TrampleUe5Component {
     }
     triggerActions(t, e) {
         var r = this.bb.__offset(this.bb_pos, 8);
-        return r ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     triggerActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -35,7 +38,8 @@ class TrampleUe5Component {
     }
     recoveryActions(t, e) {
         var r = this.bb.__offset(this.bb_pos, 10);
-        return r ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     recoveryActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -76,7 +80,9 @@ class TrampleUe5Component {
         return t.endObject()
     }
     static createTrampleUe5Component(t, e, r, i, s) {
-        return TrampleUe5Component.startTrampleUe5Component(t), TrampleUe5Component.addDisabled(t, e), TrampleUe5Component.addIsDisposable(t, r), TrampleUe5Component.addTriggerActions(t, i), TrampleUe5Component.addRecoveryActions(t, s), TrampleUe5Component.endTrampleUe5Component(t)
+        return TrampleUe5Component.startTrampleUe5Component(t), TrampleUe5Component.addDisabled(t, e),
+            TrampleUe5Component.addIsDisposable(t, r), TrampleUe5Component.addTriggerActions(t, i),
+            TrampleUe5Component.addRecoveryActions(t, s), TrampleUe5Component.endTrampleUe5Component(t)
     }
 }
 exports.TrampleUe5Component = TrampleUe5Component;

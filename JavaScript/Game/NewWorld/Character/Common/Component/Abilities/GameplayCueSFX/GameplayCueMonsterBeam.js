@@ -28,7 +28,9 @@ class GameplayCueMonsterBeam extends GameplayCueBeam_1.GameplayCueBeam {
         return this.FQd() ? this.FPo : this.ActorInternal
     }
     GetBeamPoints() {
-        return this.FQd() ? [GameplayCueMonsterBeam.OV0(this.ActorInternal, this.Sockets?.[0]), this.FV0()] : [GameplayCueMonsterBeam.OV0(this.ActorInternal, this.Sockets?.[0]), this.fip()]
+        return this.FQd() ? [GameplayCueMonsterBeam.OV0(this.ActorInternal, this.Sockets?.[0]), this.FV0()] : [
+            GameplayCueMonsterBeam.OV0(this.ActorInternal, this.Sockets?.[0]), this.fip()
+        ]
     }
     FQd() {
         return !!this.FPo?.IsValid() && this.FPo !== this.ActorInternal
@@ -45,20 +47,24 @@ class GameplayCueMonsterBeam extends GameplayCueBeam_1.GameplayCueBeam {
             t = "";
         var r = this.EntityHandle.Entity?.GetComponent(36),
             i = this.EntityHandle.Entity?.GetComponent(3);
-        return r && i?.IsAutonomousProxy && (e = r.GetCurrentTarget(), t = r.GetCurrentTargetSocketName()), e?.Entity?.Valid || (i = this.EntityHandle.Entity?.GetComponent(45)) && (e = i.SkillTarget, t = i.SkillTargetSocket), e?.Entity?.Valid ? {
-            Target: e.Entity.GetComponent(3)?.Actor,
-            Socket: t
-        } : {
-            Target: void 0,
-            Socket: ""
-        }
+        return r && i?.IsAutonomousProxy && (e = r.GetCurrentTarget(), t = r.GetCurrentTargetSocketName()), e
+            ?.Entity?.Valid || (i = this.EntityHandle.Entity?.GetComponent(45)) && (e = i.SkillTarget, t = i
+                .SkillTargetSocket), e?.Entity?.Valid ? {
+                Target: e.Entity.GetComponent(3)
+                    ?.Actor,
+                Socket: t
+            } : {
+                Target: void 0,
+                Socket: ""
+            }
     }
     FV0() {
         var e = this.FPo,
             t = e.Mesh;
         if (!t) return e.D_K2_GetActorLocation();
         let r = this.Yoi ? FNameUtil_1.FNameUtil.GetDynamicFName(this.Yoi) : this.Sockets?.[1];
-        return r && t.DoesSocketExist(r) || (r = CharacterNameDefines_1.CharacterNameDefines.HIT_CASE_NAME), t.D_GetSocketLocation(r)
+        return r && t.DoesSocketExist(r) || (r = CharacterNameDefines_1.CharacterNameDefines.HIT_CASE_NAME), t
+            .D_GetSocketLocation(r)
     }
     fip() {
         var e = this.ActorInternal.D_K2_GetActorLocation(),

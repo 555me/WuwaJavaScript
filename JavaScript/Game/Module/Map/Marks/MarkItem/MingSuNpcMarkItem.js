@@ -17,12 +17,15 @@ class MingSuNpcMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
         return new MingSuNpcMarkItemView_1.MingSuNpcMarkItemView(this)
     }
     get IsTowerEntrance() {
-        return ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.CheckMarkIdIsTowerEntrance(this.MarkConfigId)
+        return ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.CheckMarkIdIsTowerEntrance(this
+            .MarkConfigId)
     }
     GamePlayIsFinish() {
         var e = this.MarkConfig,
             r = e.RelativeType;
-        if (1 === r && 5 === this.MarkConfig.RelativeSubType) return r = e.RelativeId, 4 === ModelManager_1.ModelManager.MingSuModel.GetDarkCoastDeliveryDataByLevelPlayId(r).GetDarkCoastDeliveryGuardState();
+        if (1 === r && 5 === this.MarkConfig.RelativeSubType) return r = e.RelativeId, 4 === ModelManager_1
+            .ModelManager.MingSuModel.GetDarkCoastDeliveryDataByLevelPlayId(r)
+            .GetDarkCoastDeliveryGuardState();
         return !1
     }
     InitIcon() {
@@ -30,7 +33,10 @@ class MingSuNpcMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     }
     UpdateIconPath() {
         var e;
-        11 !== this.MarkConfig.RelativeSubType ? this.IconPath = this.MarkConfig.LockMarkPic : (e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(), this.IconPath = 1 === e ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconMapNpc009") : ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconMapNpc010"))
+        11 !== this.MarkConfig.RelativeSubType ? this.IconPath = this.MarkConfig.LockMarkPic : (e =
+            ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(), this.IconPath = 1 === e ?
+            ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconMapNpc009") :
+            ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconMapNpc010"))
     }
 }
 exports.MingSuNpcMarkItem = MingSuNpcMarkItem;

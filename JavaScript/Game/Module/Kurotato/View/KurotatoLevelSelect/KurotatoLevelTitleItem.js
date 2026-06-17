@@ -13,7 +13,8 @@ class KurotatoLevelTitleItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstra
         ]
     }
     Refresh(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.TextId), this.SetTextureByPath(t.BgPath, this.GetTexture(1))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.TextId), this.SetTextureByPath(t.BgPath, this
+            .GetTexture(1))
     }
 }
 exports.KurotatoLevelTitleItem = KurotatoLevelTitleItem;

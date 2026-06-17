@@ -32,7 +32,8 @@ class H5CircumUrl {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsH5CircumUrl(t, r) {
-        return (r || new H5CircumUrl).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new H5CircumUrl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -41,17 +42,20 @@ class H5CircumUrl {
     rooturl(t) {
         var r = this.J7.__offset(this.z7, 6),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     oversearooturl(t) {
         var r = this.J7.__offset(this.z7, 8),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     ps5rooturl(t) {
         var r = this.J7.__offset(this.z7, 10),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     isinternalbrowser() {
         var t = this.J7.__offset(this.z7, 12);
@@ -60,12 +64,14 @@ class H5CircumUrl {
     scoretext(t) {
         var r = this.J7.__offset(this.z7, 14),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     bgpath(t) {
         var r = this.J7.__offset(this.z7, 16),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
 }
 exports.H5CircumUrl = H5CircumUrl;

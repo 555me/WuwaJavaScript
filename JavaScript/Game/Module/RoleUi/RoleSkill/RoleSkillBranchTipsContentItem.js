@@ -15,7 +15,12 @@ class RoleSkillBranchTipsContentItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     Refresh(t, e, s) {
-        this.GetSprite(0).SetUIActive(t.IsHighlight), this.GetSprite(1).SetUIActive(t.IsHighlight), this.SetSpriteByPath(t.IconPath, this.GetSprite(2), !1), this.GetText(3).ShowTextNew(t.TitleKey), this.GetText(4).ShowTextNew(t.DescKey)
+        this.GetSprite(0)
+            .SetUIActive(t.IsHighlight), this.GetSprite(1)
+            .SetUIActive(t.IsHighlight), this.SetSpriteByPath(t.IconPath, this.GetSprite(2), !1), this.GetText(
+                3)
+            .ShowTextNew(t.TitleKey), this.GetText(4)
+            .ShowTextNew(t.DescKey)
     }
 }
 exports.RoleSkillBranchTipsContentItem = RoleSkillBranchTipsContentItem;

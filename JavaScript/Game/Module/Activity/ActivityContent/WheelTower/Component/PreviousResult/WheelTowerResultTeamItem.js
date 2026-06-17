@@ -23,12 +23,18 @@ class WheelTowerResultTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), () => new WheelTowerResultRoleItem_1.WheelTowerResultRoleItem)
+        this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), () =>
+            new WheelTowerResultRoleItem_1.WheelTowerResultRoleItem)
     }
     async RefreshAsync(e, t, r) {
         var r = r + 1,
-            r = (this.GetText(0)?.SetText((1 <= r / 10 ? "" : "0") + r), await this.tFe?.RefreshByDataAsync(e.fUs), e.tE_[0]);
-        this.GetItem(3)?.SetUIActive(r <= 0), this.GetItem(4)?.SetUIActive(0 < r), 0 < r && (r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBuffConfigById(r), this.SetTextureByPath(r.Icon, this.GetTexture(5))), this.GetText(6)?.SetText("" + e.SMs)
+            r = (this.GetText(0)
+                ?.SetText((1 <= r / 10 ? "" : "0") + r), await this.tFe?.RefreshByDataAsync(e.fUs), e.tE_[0]);
+        this.GetItem(3)
+            ?.SetUIActive(r <= 0), this.GetItem(4)
+            ?.SetUIActive(0 < r), 0 < r && (r = ConfigManager_1.ConfigManager.WheelTowerConfig
+                .GetBuffConfigById(r), this.SetTextureByPath(r.Icon, this.GetTexture(5))), this.GetText(6)
+            ?.SetText("" + e.SMs)
     }
 }
 exports.WheelTowerResultTeamItem = WheelTowerResultTeamItem;

@@ -14,7 +14,8 @@ class MediumItemGridPhantomSortNumComponent extends MediumItemGridComponent_1.Me
         return "UiItem_ItemBSortNumA"
     }
     OnRefresh(e) {
-        this.GetText(0).SetText(e.toString()), this.SetActive(0 < e)
+        this.GetText(0)
+            .SetText(e.toString()), this.SetActive(0 < e)
     }
 }
 exports.MediumItemGridPhantomSortNumComponent = MediumItemGridPhantomSortNumComponent;

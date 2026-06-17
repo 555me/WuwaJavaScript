@@ -7,7 +7,8 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     FloroRanchAsyncActionBase_1 = require("./FloroRanchAsyncActionBase");
 class FloroRanchActionDataBase extends FloroRanchAsyncActionBase_1.FloroRanchAsyncActionBase {
     constructor(e) {
-        super(), this.ActionType = Protocol_1.Aki.Protocol.kSu.Proto_OpBuff, this.IsIgnoreCasterAnim = !1, this.gFu = 0, this.ActionType = e.ASu, this.gFu = e.Vru
+        super(), this.ActionType = Protocol_1.Aki.Protocol.kSu.Proto_OpBuff, this.IsIgnoreCasterAnim = !1, this
+            .gFu = 0, this.ActionType = e.ASu, this.gFu = e.Vru
     }
     SetIgnoreCasterEntityAnim(e) {
         this.IsIgnoreCasterAnim = e === this.CasterEntity.EntityId

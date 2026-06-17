@@ -11,13 +11,15 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     CLICKKEY = 1;
 class InviteNewbieProtocolContext extends ActivityData_1.ActivityBaseData {
     constructor(e) {
-        super(), this.Kk1 = void 0, this.wer = !1, this.NWu = !1, this.Score = 0, this.AttachedModel = void 0, this.AttachedModel = e
+        super(), this.Kk1 = void 0, this.wer = !1, this.NWu = !1, this.Score = 0, this.AttachedModel = void 0,
+            this.AttachedModel = e
     }
     get InviteCode() {
         return this.Kk1
     }
     set InviteCode(e) {
-        this.Kk1 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InviteNewbie", 64, "邀请码变更", ["InviteCode", e])
+        this.Kk1 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged, e),
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("InviteNewbie", 64, "邀请码变更", ["InviteCode", e])
     }
     Dispose() {}
     PhraseEx(e) {
@@ -27,7 +29,8 @@ class InviteNewbieProtocolContext extends ActivityData_1.ActivityBaseData {
     }
     get BgPath() {
         var e = this.Id;
-        return H5CircumUrlById_1.configH5CircumUrlById.GetConfig(e)?.BgPath
+        return H5CircumUrlById_1.configH5CircumUrlById.GetConfig(e)
+            ?.BgPath
     }
     SetCurrentLoginClickState(e) {
         this.NWu = e

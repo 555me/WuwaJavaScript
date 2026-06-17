@@ -27,7 +27,8 @@ class ChatExpressionGroupItem extends UiPanelBase_1.UiPanelBase {
         })
     }
     SetState(s, e = !1) {
-        this.GetExtendToggle(1).SetToggleState(s, e)
+        this.GetExtendToggle(1)
+            .SetToggleState(s, e)
     }
     BindOnClicked(s) {
         this.jYe = s

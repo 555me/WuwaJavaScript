@@ -21,7 +21,8 @@ class TaskConfig extends ConfigBase_1.ConfigBase {
         return BranchLineById_1.configBranchLineById.GetConfig(e)
     }
     GetBranchLineTaskByRealTaskId(n) {
-        return this.GetAllBranchLineTask().find(e => e.TaskId === n)
+        return this.GetAllBranchLineTask()
+            .find(e => e.TaskId === n)
     }
 }
 exports.TaskConfig = TaskConfig;

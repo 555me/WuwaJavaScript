@@ -13,9 +13,12 @@ class TrapDefenseMonsterTypeData {
     }
     AU() {}
     GetMonsterDataList(e = !0) {
-        return this.Fjc.length <= 0 && (ModelManager_1.ModelManager.TrapDefenseModel.ViewModelMonster.GetMonsterMap().forEach(e => {
-            e.ConfigType.RiskType === this.Id && this.Fjc.push(e)
-        }), this.Fjc.sort((e, t) => e.SortId - t.SortId)), e ? this.Fjc.filter(e => e.InTheInstance) : this.Fjc
+        return this.Fjc.length <= 0 && (ModelManager_1.ModelManager.TrapDefenseModel.ViewModelMonster
+                .GetMonsterMap()
+                .forEach(e => {
+                    e.ConfigType.RiskType === this.Id && this.Fjc.push(e)
+                }), this.Fjc.sort((e, t) => e.SortId - t.SortId)), e ? this.Fjc.filter(e => e.InTheInstance) : this
+            .Fjc
     }
 }
 exports.TrapDefenseMonsterTypeData = TrapDefenseMonsterTypeData;

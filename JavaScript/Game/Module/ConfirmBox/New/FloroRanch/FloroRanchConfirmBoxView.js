@@ -29,26 +29,36 @@ class FloroRanchConfirmBoxView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var i = this.OpenParam,
-            t = (this.wbu = i, this.Lo = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(i.ConfigId), StringUtils_1.StringUtils.IsBlank(i.GetTitle()) ? ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetTitle(this.Lo.Title) : i.GetTitle()),
-            t = (this.GetText(4).SetText(t), this.Abu = new FloroRanchConfirmBoxContentPanel_1.FloroRanchConfirmBoxContentPanel(i, this.oPn), this.GetItem(1));
+            t = (this.wbu = i, this.Lo = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(i
+                    .ConfigId), StringUtils_1.StringUtils.IsBlank(i.GetTitle()) ? ConfigManager_1.ConfigManager
+                .ConfirmBoxConfig.GetTitle(this.Lo.Title) : i.GetTitle()),
+            t = (this.GetText(4)
+                .SetText(t), this.Abu = new FloroRanchConfirmBoxContentPanel_1.FloroRanchConfirmBoxContentPanel(
+                    i, this.oPn), this.GetItem(1));
         await this.Abu.CreateThenShowByResourceIdAsync("UiItem_PastureTipsInfo", t)
     }
     OnStart() {
         var i = this.OpenParam.AttachView?.GetRootItem();
-        i && this.ChildPopView.GetPopViewOriginalActor().GetComponentByClass(UE.UIItem.StaticClass()).SetUIParent(i)
+        i && this.ChildPopView.GetPopViewOriginalActor()
+            .GetComponentByClass(UE.UIItem.StaticClass())
+            .SetUIParent(i)
     }
     OnBeforeShow() {
-        this.ChildPopView?.SetBackBtnShowState(this.Lo.NeedClose), this.ChildPopView?.PopItem.SetMaskResponsibleState(this.Lo.NeedMaskClose), this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.Abu.OnClose)
+        this.ChildPopView?.SetBackBtnShowState(this.Lo.NeedClose), this.ChildPopView?.PopItem
+            .SetMaskResponsibleState(this.Lo.NeedMaskClose), this.ChildPopView?.PopItem.OverrideBackBtnCallBack(
+                this.Abu.OnClose)
     }
     OnAfterShow() {
-        this.wbu.GetAfterShowFunction()?.()
+        this.wbu.GetAfterShowFunction()
+            ?.()
     }
     OnBeforeHide() {
         this.LastHide && this.wbu?.BeforePlayCloseFunction?.()
     }
     OnGetTimeDilation() {
         var i = this.OpenParam;
-        return ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(i.ConfigId).TimeDilation
+        return ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(i.ConfigId)
+            .TimeDilation
     }
 }
 exports.FloroRanchConfirmBoxView = FloroRanchConfirmBoxView;

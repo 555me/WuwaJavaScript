@@ -12,10 +12,12 @@ class VehicleEntity {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsVehicleEntity(t, e) {
-        return (e || new VehicleEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new VehicleEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVehicleEntity(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VehicleEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VehicleEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class VehicleEntity {
         return t.endObject()
     }
     static createVehicleEntity(t, e, i, s) {
-        return VehicleEntity.startVehicleEntity(t), VehicleEntity.addType(t, e), VehicleEntity.addVehicleType(t, i), VehicleEntity.addVehicle(t, s), VehicleEntity.endVehicleEntity(t)
+        return VehicleEntity.startVehicleEntity(t), VehicleEntity.addType(t, e), VehicleEntity.addVehicleType(t, i),
+            VehicleEntity.addVehicle(t, s), VehicleEntity.endVehicleEntity(t)
     }
 }
 exports.VehicleEntity = VehicleEntity;

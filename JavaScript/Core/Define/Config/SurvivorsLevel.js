@@ -42,19 +42,24 @@ class SurvivorsLevel {
         return GameUtils_1.GameUtils.ConvertToMap(this.instdescLength(), this.instdescKey, this.instdescValue, this)
     }
     instdescKey(t) {
-        return this.instdesc(t)?.key()
+        return this.instdesc(t)
+            ?.key()
     }
     instdescValue(t) {
-        return this.instdesc(t)?.value()
+        return this.instdesc(t)
+            ?.value()
     }
     get TargetDesc() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.targetdescLength(), this.targetdescKey, this.targetdescValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.targetdescLength(), this.targetdescKey, this.targetdescValue,
+            this)
     }
     targetdescKey(t) {
-        return this.targetdesc(t)?.key()
+        return this.targetdesc(t)
+            ?.key()
     }
     targetdescValue(t) {
-        return this.targetdesc(t)?.value()
+        return this.targetdesc(t)
+            ?.value()
     }
     get MonsterSpawnPoints() {
         return GameUtils_1.GameUtils.ConvertToArray(this.monsterspawnpointsLength(), this.monsterspawnpoints, this)
@@ -75,7 +80,8 @@ class SurvivorsLevel {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSurvivorsLevel(t, i) {
-        return (i || new SurvivorsLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SurvivorsLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -110,7 +116,9 @@ class SurvivorsLevel {
     }
     initrolesArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetInitweaponsAt(t) {
         return this.initweapons(t)
@@ -125,7 +133,9 @@ class SurvivorsLevel {
     }
     initweaponsArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     diff() {
         var t = this.J7.__offset(this.z7, 18);
@@ -134,19 +144,22 @@ class SurvivorsLevel {
     icon(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     name(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetInstdescAt(t, i) {
         return this.instdesc(t)
     }
     instdesc(t, i) {
         var s = this.J7.__offset(this.z7, 24);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     instdescLength() {
         var t = this.J7.__offset(this.z7, 24);
@@ -157,7 +170,8 @@ class SurvivorsLevel {
     }
     targetdesc(t, i) {
         var s = this.J7.__offset(this.z7, 26);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     targetdescLength() {
         var t = this.J7.__offset(this.z7, 26);
@@ -176,7 +190,9 @@ class SurvivorsLevel {
     }
     monsterspawnpointsArray() {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     combocfgid() {
         var t = this.J7.__offset(this.z7, 30);
@@ -195,12 +211,15 @@ class SurvivorsLevel {
     }
     rewardidArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     boundspath(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     levelinfotype() {
         var t = this.J7.__offset(this.z7, 36);

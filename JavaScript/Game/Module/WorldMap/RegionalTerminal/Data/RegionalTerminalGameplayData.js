@@ -8,7 +8,8 @@ class RegionalTerminalGameplayData {
         this.Id = 0, this.GameplayId = 0, this.GroupId = 0, this.SortId = 0, this.CloseTerminalWhenForwarding = !0
     }
     GetRewardPreviewList() {
-        var e = this.GetGameplayConfig().RewardPreview;
+        var e = this.GetGameplayConfig()
+            .RewardPreview;
         if (0 !== e) return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e)
     }
     GetGameplayConfig() {

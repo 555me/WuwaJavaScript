@@ -13,10 +13,12 @@ class ActionInfo {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsActionInfo(t, i) {
-        return (i || new ActionInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ActionInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActionInfo(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ActionInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ActionInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     name(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -116,7 +118,11 @@ class ActionInfo {
         return t.endObject()
     }
     static createActionInfo(t, i, s, a, n, o, r, c, e, h, d, u, f, A) {
-        return ActionInfo.startActionInfo(t), ActionInfo.addName(t, i), ActionInfo.addAsync(t, s), ActionInfo.addParamsExtActionPage(t, a), ActionInfo.addParamsExtType0(t, n), ActionInfo.addParams0Type(t, o), ActionInfo.addParams0(t, r), ActionInfo.addParamsExtType1(t, c), ActionInfo.addParams1Type(t, e), ActionInfo.addParams1(t, h), ActionInfo.addActionId(t, d), ActionInfo.addDisabled(t, u), ActionInfo.addActionGuid(t, f), ActionInfo.addTimeout(t, A), ActionInfo.endActionInfo(t)
+        return ActionInfo.startActionInfo(t), ActionInfo.addName(t, i), ActionInfo.addAsync(t, s), ActionInfo
+            .addParamsExtActionPage(t, a), ActionInfo.addParamsExtType0(t, n), ActionInfo.addParams0Type(t, o),
+            ActionInfo.addParams0(t, r), ActionInfo.addParamsExtType1(t, c), ActionInfo.addParams1Type(t, e),
+            ActionInfo.addParams1(t, h), ActionInfo.addActionId(t, d), ActionInfo.addDisabled(t, u), ActionInfo
+            .addActionGuid(t, f), ActionInfo.addTimeout(t, A), ActionInfo.endActionInfo(t)
     }
 }
 exports.ActionInfo = ActionInfo;

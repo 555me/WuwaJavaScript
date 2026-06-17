@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionNoRenderPortalConfig = exports.unionToUnionNoRenderPortalConfig = exports.UnionNoRenderPortalConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionNoRenderPortalConfig = exports.unionToUnionNoRenderPortalConfig = exports
+    .UnionNoRenderPortalConfig = void 0;
 const static_no_render_portal_js_1 = require("../fb-component/static-no-render-portal.js");
 var UnionNoRenderPortalConfig;
 
@@ -25,7 +26,9 @@ function unionListToUnionNoRenderPortalConfig(o, n, e) {
         default:
             return
     }
-}! function(o) {
+}! function (o) {
     o[o.NONE = 0] = "NONE", o[o.StaticNoRenderPortal = 1] = "StaticNoRenderPortal"
-}(UnionNoRenderPortalConfig = exports.UnionNoRenderPortalConfig || (exports.UnionNoRenderPortalConfig = {})), exports.unionToUnionNoRenderPortalConfig = unionToUnionNoRenderPortalConfig, exports.unionListToUnionNoRenderPortalConfig = unionListToUnionNoRenderPortalConfig;
+}(UnionNoRenderPortalConfig = exports.UnionNoRenderPortalConfig || (exports.UnionNoRenderPortalConfig = {})), exports
+    .unionToUnionNoRenderPortalConfig = unionToUnionNoRenderPortalConfig, exports.unionListToUnionNoRenderPortalConfig =
+    unionListToUnionNoRenderPortalConfig;
 //# sourceMappingURL=union-no-render-portal-config.js.map

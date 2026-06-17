@@ -23,14 +23,17 @@ class FishingRewardMainTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         this.SetRedDotVisible(!1)
     }
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
     SetRedDotVisible(e) {
-        this.GetItem(1).SetUIActive(e)
+        this.GetItem(1)
+            .SetUIActive(e)
     }
     OnUpdateTabIcon(e) {}
     OnSetToggleState(e, t) {
-        this.GetExtendToggle(0).SetToggleState(e, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(e, t)
     }
     GetTabToggle() {
         return this.GetExtendToggle(0)

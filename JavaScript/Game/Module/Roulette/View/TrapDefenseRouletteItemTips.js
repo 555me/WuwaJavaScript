@@ -28,7 +28,9 @@ class TrapDefenseRouletteItemTips extends UiPanelBase_1.UiPanelBase {
         this.Sequence.Clear()
     }
     RefreshTips(e) {
-        e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e), this.SetActive(!0), this.Tips ? this.Sequence.PlaySequencePurely("UiSwitch") : this.Sequence.PlaySequencePurely("UiIn")) : this.SetActive(!1), this.Tips = e
+        e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e), this.SetActive(!0), this.Tips ? this
+                .Sequence.PlaySequencePurely("UiSwitch") : this.Sequence.PlaySequencePurely("UiIn")) : this
+            .SetActive(!1), this.Tips = e
     }
 }
 exports.TrapDefenseRouletteItemTips = TrapDefenseRouletteItemTips;

@@ -11,10 +11,13 @@ class CombinedVisibleGroupComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCombinedVisibleGroupComponent(t, i) {
-        return (i || new CombinedVisibleGroupComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CombinedVisibleGroupComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCombinedVisibleGroupComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CombinedVisibleGroupComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new CombinedVisibleGroupComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class CombinedVisibleGroupComponent {
     }
     areaIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     includeSubArea() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -46,7 +51,9 @@ class CombinedVisibleGroupComponent {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startCombinedVisibleGroupComponent(t) {
         t.startObject(4)
@@ -83,7 +90,10 @@ class CombinedVisibleGroupComponent {
         return t.endObject()
     }
     static createCombinedVisibleGroupComponent(t, i, e, s, r) {
-        return CombinedVisibleGroupComponent.startCombinedVisibleGroupComponent(t), CombinedVisibleGroupComponent.addDisabled(t, i), CombinedVisibleGroupComponent.addAreaIds(t, e), CombinedVisibleGroupComponent.addIncludeSubArea(t, s), CombinedVisibleGroupComponent.addEntityIds(t, r), CombinedVisibleGroupComponent.endCombinedVisibleGroupComponent(t)
+        return CombinedVisibleGroupComponent.startCombinedVisibleGroupComponent(t), CombinedVisibleGroupComponent
+            .addDisabled(t, i), CombinedVisibleGroupComponent.addAreaIds(t, e), CombinedVisibleGroupComponent
+            .addIncludeSubArea(t, s), CombinedVisibleGroupComponent.addEntityIds(t, r),
+            CombinedVisibleGroupComponent.endCombinedVisibleGroupComponent(t)
     }
 }
 exports.CombinedVisibleGroupComponent = CombinedVisibleGroupComponent;

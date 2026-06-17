@@ -15,7 +15,8 @@ class MapRogueFloatTipsView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.Data = this.OpenParam, this.Data && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.Data.TextId, ...this.Data.TextParam)
+        this.Data = this.OpenParam, this.Data && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.Data
+            .TextId, ...this.Data.TextParam)
     }
     OnAfterShow() {
         this.CloseMe(() => {

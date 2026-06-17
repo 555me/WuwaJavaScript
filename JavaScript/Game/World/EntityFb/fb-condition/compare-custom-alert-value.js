@@ -11,10 +11,12 @@ class CompareCustomAlertValue {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCompareCustomAlertValue(t, e) {
-        return (e || new CompareCustomAlertValue).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CompareCustomAlertValue)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCompareCustomAlertValue(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CompareCustomAlertValue).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CompareCustomAlertValue)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CompareCustomAlertValue {
         return t.endObject()
     }
     static createCompareCustomAlertValue(t, e, r) {
-        return CompareCustomAlertValue.startCompareCustomAlertValue(t), CompareCustomAlertValue.addType(t, e), CompareCustomAlertValue.addCompareValue(t, r), CompareCustomAlertValue.endCompareCustomAlertValue(t)
+        return CompareCustomAlertValue.startCompareCustomAlertValue(t), CompareCustomAlertValue.addType(t, e),
+            CompareCustomAlertValue.addCompareValue(t, r), CompareCustomAlertValue.endCompareCustomAlertValue(t)
     }
 }
 exports.CompareCustomAlertValue = CompareCustomAlertValue;

@@ -24,14 +24,19 @@ class AiWeaponModel extends ModelBase_1.ModelBase {
         return DataTableUtil_1.DataTableUtil.LoadAiWeaponSocketConfigs(e.toString(), t)
     }
     GetWeaponConfigByConfigId(e, t) {
-        var t = t.GetComponent(0).GetPbModelConfig(),
+        var t = t.GetComponent(0)
+            .GetPbModelConfig(),
             o = this.GetStaticWeaponModelConfigs(e, t.ModelId);
-        return o || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "Ai改变武器失败,原因Config配置错误", ["Char", t.ModelId], ["Item config id", e]), o
+        return o || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "Ai改变武器失败,原因Config配置错误", ["Char", t
+            .ModelId
+        ], ["Item config id", e]), o
     }
     HasWeaponConfig(e, t) {
-        e = e.GetComponent(0).GetPbEntityInitData(), e = (0, IComponent_1.getComponent)(e.ComponentsData, "WeaponComponent");
+        e = e.GetComponent(0)
+            .GetPbEntityInitData(), e = (0, IComponent_1.getComponent)(e.ComponentsData, "WeaponComponent");
         if (!e) return !1;
-        var o, i, t = t.GetComponent(0).GetPbModelConfig();
+        var o, i, t = t.GetComponent(0)
+            .GetPbModelConfig();
         if (!this.c6_) {
             this.c6_ = !0;
             for ([o, i] of DataTableUtil_1.DataTableUtil.LoadAllAiWeaponSockets())
@@ -45,7 +50,8 @@ class AiWeaponModel extends ModelBase_1.ModelBase {
                     this.Sje.set(o, n)
                 }
         }
-        return this.Sje.get(e.WeaponId).has(t.ModelId)
+        return this.Sje.get(e.WeaponId)
+            .has(t.ModelId)
     }
     get Net() {
         return this.Eje

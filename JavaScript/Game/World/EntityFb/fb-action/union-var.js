@@ -30,7 +30,8 @@ function unionListToUnionVar(n, r, e) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.FbVar_IntValue = 1] = "FbVar_IntValue", n[n.FbVar_StringValue = 2] = "FbVar_StringValue"
-}(UnionVar = exports.UnionVar || (exports.UnionVar = {})), exports.unionToUnionVar = unionToUnionVar, exports.unionListToUnionVar = unionListToUnionVar;
+}(UnionVar = exports.UnionVar || (exports.UnionVar = {})), exports.unionToUnionVar = unionToUnionVar, exports
+    .unionListToUnionVar = unionListToUnionVar;
 //# sourceMappingURL=union-var.js.map

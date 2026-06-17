@@ -18,14 +18,25 @@ const UE = require("ue"),
     UiBehaviorBase_1 = require("./UiBehaviorBase");
 class UiPanelBase extends ComponentAction_1.ComponentAction {
     constructor() {
-        super(), this.RootItem = void 0, this.RootActor = void 0, this.G_r = void 0, this.bxo = void 0, this.ParentUiItem = void 0, this.UsePool = !1, this.MemoryTag = "js_undefined", this.SkipDestroyActor = !1, this.N_r = !1, this.OpenParam = void 0, this.O_r = "", this.k_r = [], this.u9 = [], this.Parent = void 0, this.IsCsViewProxy = !1, this.CsUiLife = void 0, this.F_r = new Map, this.ComponentRegisterInfos = [], this.BtnBindInfo = [], this.V_r = void 0, this.UiPoolActorNew = void 0, this.H_r = () => {
-            this.IsDestroyOrDestroying || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiComponent", 16, "创建对象没有执行Destroy, 进行自动Destroy", ["Ts类名", this.constructor.name]), this.OnAutoDestroy(), this.Destroy())
-        }, this.do_ = () => {
-            this.IsDestroyOrDestroying || this.WaitToDestroy || Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 37, "对象已销毁,生命周期不同步请检查", ["Ts类名", this.constructor.name])
-        }, this.PostClickAudioEvent = t => {
-            t = (0, AudioSystem_1.parseAudioEventPath)(t);
-            t && AudioSystem_1.AudioSystem.PostEvent(t)
-        }, this.j_r = new UiImageSettingModule_1.UiImageSettingModule, this.W_r = new UiNiagaraSettingModule_1.UiNiagaraSettingModule, this.wAr = new UiSpineLoadModule_1.UiSpineLoadModule, this.QXe = new UiPrefabLoadModule_1.UiPrefabLoadModule, this.TaskManager = void 0, this.OnSequenceEvent = (t, i) => {}, this.MemoryTag = this.constructor.name
+        super(), this.RootItem = void 0, this.RootActor = void 0, this.G_r = void 0, this.bxo = void 0, this
+            .ParentUiItem = void 0, this.UsePool = !1, this.MemoryTag = "js_undefined", this
+            .SkipDestroyActor = !1, this.N_r = !1, this.OpenParam = void 0, this.O_r = "", this.k_r = [], this
+            .u9 = [], this.Parent = void 0, this.IsCsViewProxy = !1, this.CsUiLife = void 0, this.F_r = new Map,
+            this.ComponentRegisterInfos = [], this.BtnBindInfo = [], this.V_r = void 0, this.UiPoolActorNew =
+            void 0, this.H_r = () => {
+                this.IsDestroyOrDestroying || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiComponent", 16,
+                        "创建对象没有执行Destroy, 进行自动Destroy", ["Ts类名", this.constructor.name]), this
+                    .OnAutoDestroy(), this.Destroy())
+            }, this.do_ = () => {
+                this.IsDestroyOrDestroying || this.WaitToDestroy || Log_1.Log.CheckError() && Log_1.Log.Error(
+                    "UiComponent", 37, "对象已销毁,生命周期不同步请检查", ["Ts类名", this.constructor.name])
+            }, this.PostClickAudioEvent = t => {
+                t = (0, AudioSystem_1.parseAudioEventPath)(t);
+                t && AudioSystem_1.AudioSystem.PostEvent(t)
+            }, this.j_r = new UiImageSettingModule_1.UiImageSettingModule, this.W_r =
+            new UiNiagaraSettingModule_1.UiNiagaraSettingModule, this.wAr = new UiSpineLoadModule_1
+            .UiSpineLoadModule, this.QXe = new UiPrefabLoadModule_1.UiPrefabLoadModule, this.TaskManager =
+            void 0, this.OnSequenceEvent = (t, i) => {}, this.MemoryTag = this.constructor.name
     }
     OnRegisterComponent() {}
     OnBeforeCreate() {}
@@ -58,12 +69,22 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
     async OnCreateAsyncImplement() {
         this.OnBeforeCreateImplement(), this.OnBeforeCreate();
         let i = !0;
-        return await Promise.all([this.K_r(), this.OnCreateAsyncImplementImplement(), this.OnCreateAsync(), ...this.k_r.map(async t => t.CreateAsync()), ...this.u9.map(async t => t.CreateAsync())]).catch(t => {
-            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 16, "[OnCreateAsyncImplement] 加载失败", t, ["component", this.constructor.name], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[OnCreateAsyncImplement] 加载异常", ["component", this.constructor.name], ["error", t]), i = !1
-        }), this.AfterOnCreate(), this.OnAfterCreateImplement(), i
+        return await Promise.all([this.K_r(), this.OnCreateAsyncImplementImplement(), this.OnCreateAsync(), ...
+                this.k_r.map(async t => t.CreateAsync()), ...this.u9.map(async t => t.CreateAsync())
+            ])
+            .catch(t => {
+                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 16,
+                        "[OnCreateAsyncImplement] 加载失败", t, ["component", this.constructor.name], ["error",
+                            t.message
+                        ]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16,
+                        "[OnCreateAsyncImplement] 加载异常", ["component", this.constructor.name], ["error", t]
+                        ), i = !1
+            }), this.AfterOnCreate(), this.OnAfterCreateImplement(), i
     }
     async OnStartAsyncImplement() {
-        await this.OnBeforeStartAsync(), this.AfterOnBeforeStart(), this.OnStartImplement(), this.OnStart(), await Promise.all([...this.k_r.map(async t => t.StartAsync()), ...this.u9.map(async t => t.StartAsync())])
+        await this.OnBeforeStartAsync(), this.AfterOnBeforeStart(), this.OnStartImplement(), this.OnStart(),
+            await Promise.all([...this.k_r.map(async t => t.StartAsync()), ...this.u9.map(async t => t
+                .StartAsync())])
     }
     OnStartImplementCompatible() {
         this.OnStartImplement(), this.OnStart(), this.k_r.forEach(t => {
@@ -73,43 +94,57 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
         })
     }
     async OnShowAsyncImplement() {
-        await this.OnBeforeShowAsyncImplement(), this.AfterOnBeforeShow(), this.OnBeforeShowImplement(), this.OnBeforeShow(), this.SetUiActive(!0), await Promise.all([this.OnShowAsyncImplementImplement(), ...this.k_r.map(async t => t.ShowAsync()), ...this.u9.map(async t => t.ShowAsync())]), this.OnAfterShowImplement(), this.OnAfterShow(), this.OnAfterShowFinish()
+        await this.OnBeforeShowAsyncImplement(), this.AfterOnBeforeShow(), this.OnBeforeShowImplement(), this
+            .OnBeforeShow(), this.SetUiActive(!0), await Promise.all([this.OnShowAsyncImplementImplement(), ...
+                this.k_r.map(async t => t.ShowAsync()), ...this.u9.map(async t => t.ShowAsync())
+            ]), this.OnAfterShowImplement(), this.OnAfterShow(), this.OnAfterShowFinish()
     }
     OnShowAsyncImplementImplementCompatible() {}
     OnShowImplementCompatible() {
-        this.OnBeforeShowImplement(), this.OnBeforeShow(), this.SetUiActive(!0), this.OnShowAsyncImplementImplementCompatible(), this.k_r.forEach(t => {
-            t.ShowCompatible()
-        }), this.u9.forEach(t => {
-            t.ShowCompatible()
-        }), this.OnAfterShowImplement(), this.OnAfterShow()
+        this.OnBeforeShowImplement(), this.OnBeforeShow(), this.SetUiActive(!0), this
+            .OnShowAsyncImplementImplementCompatible(), this.k_r.forEach(t => {
+                t.ShowCompatible()
+            }), this.u9.forEach(t => {
+                t.ShowCompatible()
+            }), this.OnAfterShowImplement(), this.OnAfterShow()
     }
     async OnHideAsyncImplement() {
-        await this.OnBeforeHideAsync(), this.AfterOnBeforeHide(), this.OnBeforeHide(), this.OnBeforeHideImplement(), await Promise.all([...this.k_r.map(async t => t.HideAsync()), ...this.u9.map(async t => t.HideAsync()), this.OnHideAsyncImplementImplement()]), this.WaitToDestroy || this.SetUiActive(!1), this.OnAfterHide(), this.OnAfterHideImplement()
+        await this.OnBeforeHideAsync(), this.AfterOnBeforeHide(), this.OnBeforeHide(), this
+            .OnBeforeHideImplement(), await Promise.all([...this.k_r.map(async t => t.HideAsync()), ...this.u9
+                .map(async t => t.HideAsync()), this.OnHideAsyncImplementImplement()
+            ]), this.WaitToDestroy || this.SetUiActive(!1), this.OnAfterHide(), this.OnAfterHideImplement()
     }
     OnHideAsyncImplementImplementCompatible() {}
     OnHideImplementCompatible() {
         this.OnBeforeHide(), this.OnBeforeHideImplement(), this.k_r.forEach(t => {
-            t.HideCompatible()
-        }), this.u9.forEach(t => {
-            t.HideCompatible()
-        }), this.OnHideAsyncImplementImplementCompatible(), this.SetUiActive(!1), this.OnAfterHide(), this.OnAfterHideImplement()
+                t.HideCompatible()
+            }), this.u9.forEach(t => {
+                t.HideCompatible()
+            }), this.OnHideAsyncImplementImplementCompatible(), this.SetUiActive(!1), this.OnAfterHide(), this
+            .OnAfterHideImplement()
     }
     async OnDestroyAsyncImplement() {
-        this.CancelAllAsyncTask(), this.OnBeforeDestroy(), this.OnBeforeDestroyImplement(), await Promise.all([...this.k_r.map(async t => t.DestroyAsync()), ...this.u9.map(async t => t.CloseMeAsync())]), await this.OnDestroyAsyncImplementImplement(), this.Q_r(), this.OnAfterDestroy(), this.OnAfterDestroyImplement()
+        this.CancelAllAsyncTask(), this.OnBeforeDestroy(), this.OnBeforeDestroyImplement(), await Promise.all([
+                ...this.k_r.map(async t => t.DestroyAsync()), ...this.u9.map(async t => t.CloseMeAsync())
+            ]), await this.OnDestroyAsyncImplementImplement(), this.Q_r(), this.OnAfterDestroy(), this
+            .OnAfterDestroyImplement()
     }
     OnDestroyAsyncImplementImplementCompatible() {}
     OnDestroyImplementCompatible() {
-        this.CancelAllAsyncTask(), this.OnBeforeDestroy(), this.OnBeforeDestroyImplement(), this.k_r.forEach(t => {
-            t.DestroyCompatible()
-        }), [...this.u9].forEach(t => {
-            t.DestroyCompatible()
-        }), this.OnDestroyAsyncImplementImplementCompatible(), this.Q_r(), this.OnAfterDestroy(), this.OnAfterDestroyImplement()
+        this.CancelAllAsyncTask(), this.OnBeforeDestroy(), this.OnBeforeDestroyImplement(), this.k_r.forEach(
+                t => {
+                    t.DestroyCompatible()
+                }), [...this.u9].forEach(t => {
+                t.DestroyCompatible()
+            }), this.OnDestroyAsyncImplementImplementCompatible(), this.Q_r(), this.OnAfterDestroy(), this
+            .OnAfterDestroyImplement()
     }
     SetRootActorLoadInfoByPath(t, i, e = !1, s = !1) {
         this.O_r = t, this.ParentUiItem = i, this.UsePool = e, this.N_r = s
     }
     SetRootActorLoadInfo(t, i, e = !1, s = !1) {
-        this.O_r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), this.ParentUiItem = i, this.UsePool = e, this.N_r = s
+        this.O_r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), this.ParentUiItem = i,
+            this.UsePool = e, this.N_r = s
     }
     async CreateThenShowByResourceIdAsync(t, i, e = !1) {
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
@@ -157,28 +192,48 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
             var i = this.O_r;
             if (i) {
                 let t = void 0;
-                (t = this.UsePool ? (this.UiPoolActorNew = await UiActorPool_1.UiActorPool.GetAsync(i, this.ParentUiItem), UiActorPool_1.UiActorPool.SetKeepWhileCleaning(i, this.N_r), this.UiPoolActorNew.Actor) : await this.LoadPrefabAsync(i, this.ParentUiItem)).IsValid() && (this.IsDestroy && Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 10, "当前Actor创建完成,界面已经处于销毁状态", ["path", i]), this.oL(t), this.u_m())
+                (t = this.UsePool ? (this.UiPoolActorNew = await UiActorPool_1.UiActorPool.GetAsync(i, this
+                        .ParentUiItem), UiActorPool_1.UiActorPool.SetKeepWhileCleaning(i, this.N_r), this
+                    .UiPoolActorNew.Actor) : await this.LoadPrefabAsync(i, this.ParentUiItem))
+                .IsValid() && (this.IsDestroy && Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 10,
+                    "当前Actor创建完成,界面已经处于销毁状态", ["path", i]), this.oL(t), this.u_m())
             }
         }
     }
     oL(t) {
-        return t?.IsValid() ? (this.G_r = t, this.bxo = this.G_r.GetComponentByClass(UE.UIItem.StaticClass()), this.X_r(), this.$_r(), this.BindOnClickEvents(), this.SetUiActive(!1), this.G_r.OnPreDestroyed.Add(this.H_r), this.RootActor !== this.G_r && this.RootActor.OnPreDestroyed.Add(this.do_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[SetActor] actor is not UIBaseActor", ["uiActor", t], ["path", LguiUtil_1.LguiUtil.GetActorFullPath(t)]), !1)
+        return t?.IsValid() ? (this.G_r = t, this.bxo = this.G_r.GetComponentByClass(UE.UIItem.StaticClass()),
+                this.X_r(), this.$_r(), this.BindOnClickEvents(), this.SetUiActive(!1), this.G_r.OnPreDestroyed
+                .Add(this.H_r), this.RootActor !== this.G_r && this.RootActor.OnPreDestroyed.Add(this.do_), !0
+                ) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16,
+                "[SetActor] actor is not UIBaseActor", ["uiActor", t], ["path", LguiUtil_1.LguiUtil
+                    .GetActorFullPath(t)
+                ]), !1)
     }
     u_m() {
         this.bxo?.IsValid() && (this.MemoryTag = LguiUtil_1.LguiUtil.GetRootActorMemoryTag(this.bxo))
     }
     X_r() {
-        this.OnRegisterComponent(), this.RootActor = this.Y_r() ?? this.G_r, this.RootItem = this.RootActor.GetComponentByClass(UE.UIItem.StaticClass())
+        this.OnRegisterComponent(), this.RootActor = this.Y_r() ?? this.G_r, this.RootItem = this.RootActor
+            .GetComponentByClass(UE.UIItem.StaticClass())
     }
     Y_r() {
         var t = this.G_r;
         let i = LguiUtil_1.LguiUtil.GetComponentsRegistry(t),
             e = t;
-        if (i || !(e = LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(t)) || (i = LguiUtil_1.LguiUtil.GetComponentsRegistry(e)) || (e = LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(e)) && (i = LguiUtil_1.LguiUtil.GetComponentsRegistry(e)), i) {
+        if (i || !(e = LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(t)) || (i = LguiUtil_1.LguiUtil
+                .GetComponentsRegistry(e)) || (e = LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(e)) && (i =
+                LguiUtil_1.LguiUtil.GetComponentsRegistry(e)), i) {
             var s = i.Components.Num();
             for (const h of this.ComponentRegisterInfos) {
                 var n = h[0];
-                s <= n || ((n = i.Components.Get(n)?.GetComponentByClass(h[1].StaticClass())) ? (this.F_r.set(h[0], [h[1], n]), this.J_r(h[1], n)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[FindInitedComponentRegistryActor]请该UI负责人和程序检查以下路径的LGUIComponentsRegistry组件, 检查是否缺失以下类型的组件", ["节点全路径为", LguiUtil_1.LguiUtil.GetActorFullPath(e)], ["缺失组件的索引为", h[0]], ["缺失的组件类型为", h[1].StaticClass().GetName()]))
+                s <= n || ((n = i.Components.Get(n)
+                    ?.GetComponentByClass(h[1].StaticClass())) ? (this.F_r.set(h[0], [h[1], n]), this
+                    .J_r(h[1], n)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16,
+                    "[FindInitedComponentRegistryActor]请该UI负责人和程序检查以下路径的LGUIComponentsRegistry组件, 检查是否缺失以下类型的组件",
+                    ["节点全路径为", LguiUtil_1.LguiUtil.GetActorFullPath(e)], ["缺失组件的索引为", h[0]], [
+                        "缺失的组件类型为", h[1].StaticClass()
+                        .GetName()
+                    ]))
             }
             return e
         }
@@ -187,10 +242,15 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
         return !1
     }
     Q_r() {
-        this.UnBindOnClickEvents(), this.z_r(), this.Z_r(), this.ClearUiPrefabLoadModule(), this.F_r.clear(), this.BtnBindInfo.length = 0, this.u9.length = 0, this.eur(), this.k_r.length = 0, this.OpenParam = void 0, this.tur()
+        this.UnBindOnClickEvents(), this.z_r(), this.Z_r(), this.ClearUiPrefabLoadModule(), this.F_r.clear(),
+            this.BtnBindInfo.length = 0, this.u9.length = 0, this.eur(), this.k_r.length = 0, this.OpenParam =
+            void 0, this.tur()
     }
     tur() {
-        this.SkipDestroyActor || (this.G_r?.OnPreDestroyed.Remove(this.H_r), this.RootActor?.OnPreDestroyed.Remove(this.do_), this.DestroyOverride() || (this.UsePool ? this.iur() : this.G_r?.IsValid() && UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.G_r, !0)), this.G_r = void 0, this.RootActor = void 0, this.RootItem = void 0)
+        this.SkipDestroyActor || (this.G_r?.OnPreDestroyed.Remove(this.H_r), this.RootActor?.OnPreDestroyed
+            .Remove(this.do_), this.DestroyOverride() || (this.UsePool ? this.iur() : this.G_r?.IsValid() &&
+                UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.G_r, !0)), this.G_r = void 0, this
+            .RootActor = void 0, this.RootItem = void 0)
     }
     GetRootItem() {
         return this.RootItem
@@ -210,35 +270,49 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
     }
     J_r(t, i) {
         var e;
-        t === UE.UIButtonComponent ? ((e = i).OnPostAudioEvent.Bind(t => {
-            this.PostClickAudioEvent(t)
-        }), e.OnPostAudioStateEvent.Bind((t, i) => {
-            this.PostClickAudioEvent(i)
-        })) : t === UE.UIExtendToggle && ((e = i).OnPostAudioEvent.Bind(t => {
-            this.PostClickAudioEvent(t)
-        }), e.OnPostAudioStateEvent.Bind((t, i) => {
-            this.PostClickAudioEvent(i)
-        }))
+        t === UE.UIButtonComponent ? ((e = i)
+            .OnPostAudioEvent.Bind(t => {
+                this.PostClickAudioEvent(t)
+            }), e.OnPostAudioStateEvent.Bind((t, i) => {
+                this.PostClickAudioEvent(i)
+            })) : t === UE.UIExtendToggle && ((e = i)
+            .OnPostAudioEvent.Bind(t => {
+                this.PostClickAudioEvent(t)
+            }), e.OnPostAudioStateEvent.Bind((t, i) => {
+                this.PostClickAudioEvent(i)
+            }))
     }
     z_r() {
         for (var [t, i] of this.F_r.values()) {
             var e;
-            t === UE.UIButtonComponent ? ((e = i).OnPostAudioEvent.Unbind(), e.OnPostAudioStateEvent.Unbind()) : t === UE.UIExtendToggle && ((e = i).OnPostAudioEvent.Unbind(), e.OnPostAudioStateEvent.Unbind())
+            t === UE.UIButtonComponent ? ((e = i)
+                .OnPostAudioEvent.Unbind(), e.OnPostAudioStateEvent.Unbind()) : t === UE.UIExtendToggle && (
+                (e = i)
+                .OnPostAudioEvent.Unbind(), e.OnPostAudioStateEvent.Unbind())
         }
     }
     BindOnClickEvents() {
-        for (const t of this.BtnBindInfo) this.F_r.has(t[0]) ? this.BindOnClickEvent(t[0], t[1]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 20, "检查BtnBindInfo中的项是否没有在ComponentsRegisterInfo中注册")
+        for (const t of this.BtnBindInfo) this.F_r.has(t[0]) ? this.BindOnClickEvent(t[0], t[1]) : Log_1.Log
+            .CheckError() && Log_1.Log.Error("UiComponent", 20,
+                "检查BtnBindInfo中的项是否没有在ComponentsRegisterInfo中注册")
     }
     BindOnClickEvent(t, i) {
         t = this.F_r.get(t);
-        t && (t[0] === UE.UIButtonComponent ? t[1].OnClickCallBack.Bind(i) : t[0] === UE.UIToggleComponent ? t[1].OnToggleEvent.Bind(i) : t[0] === UE.UIExtendToggle ? t[1].OnStateChange.Add(i) : t[0] === UE.UISliderComponent ? t[1].OnValueChangeCb.Bind(i) : t[0] === UE.UITextInputComponent && t[1].OnInputActivateDelegate.Bind(i))
+        t && (t[0] === UE.UIButtonComponent ? t[1].OnClickCallBack.Bind(i) : t[0] === UE.UIToggleComponent ? t[
+                1].OnToggleEvent.Bind(i) : t[0] === UE.UIExtendToggle ? t[1].OnStateChange.Add(i) : t[0] ===
+            UE.UISliderComponent ? t[1].OnValueChangeCb.Bind(i) : t[0] === UE.UITextInputComponent && t[1]
+            .OnInputActivateDelegate.Bind(i))
     }
     UnBindOnClickEvents() {
         for (const t of this.BtnBindInfo) this.UnBindOnClickEvent(t[0])
     }
     UnBindOnClickEvent(t) {
         var i, t = this.F_r.get(t);
-        t && (t[0] === UE.UIButtonComponent ? t[1].OnClickCallBack.Unbind() : t[0] === UE.UIToggleComponent ? t[1].OnToggleEvent.Unbind() : t[0] === UE.UIExtendToggle ? ((i = t[1]).OnStateChange.Clear(), i.CanExecuteChange.Unbind()) : t[0] === UE.UISliderComponent ? t[1].OnValueChangeCb.Unbind() : t[0] === UE.UITextInputComponent && t[1].OnInputActivateDelegate.Unbind())
+        t && (t[0] === UE.UIButtonComponent ? t[1].OnClickCallBack.Unbind() : t[0] === UE.UIToggleComponent ? t[
+                1].OnToggleEvent.Unbind() : t[0] === UE.UIExtendToggle ? ((i = t[1])
+                .OnStateChange.Clear(), i.CanExecuteChange.Unbind()) : t[0] === UE.UISliderComponent ? t[1]
+            .OnValueChangeCb.Unbind() : t[0] === UE.UITextInputComponent && t[1].OnInputActivateDelegate
+            .Unbind())
     }
     GetButton(t) {
         t = this.F_r.get(t);
@@ -385,7 +459,8 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
         if (t && t[0] === UE.UI2DLineRaw) return t[1]
     }
     $_r() {
-        this.V_r = this.GetRootActor()?.GetComponentByClass(UE.GuideHookRegistry.StaticClass())
+        this.V_r = this.GetRootActor()
+            ?.GetComponentByClass(UE.GuideHookRegistry.StaticClass())
     }
     GetGuideUiItem(t) {
         if (this.V_r) {
@@ -399,19 +474,24 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
     GetGuideScrollViewToLock() {}
     SetButtonUiActive(t, i) {
         t = this.GetButton(t);
-        t ? t.GetRootComponent().SetUIActive(i) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 16, "设置Button可见性错误，Button组件为空！")
+        t ? t.GetRootComponent()
+            .SetUIActive(i) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 16,
+                "设置Button可见性错误，Button组件为空！")
     }
     SetSpriteByPath(t, i, e, s = void 0, n = void 0) {
-        s ? this.j_r.SetSpriteByPathSync(t, i, e, s, n, this.MemoryTag) : this.j_r.SetSpriteByPathAsync(t, i, e, n)
+        s ? this.j_r.SetSpriteByPathSync(t, i, e, s, n, this.MemoryTag) : this.j_r.SetSpriteByPathAsync(t, i, e,
+            n)
     }
     TrySetSpriteByPath(t, i, e, s = void 0, n = void 0) {
-        void 0 === t || void 0 === i ? i?.SetUIActive(!1) : (i?.SetUIActive(!0), this.SetSpriteByPath(t, i, e, s, n))
+        void 0 === t || void 0 === i ? i?.SetUIActive(!1) : (i?.SetUIActive(!0), this.SetSpriteByPath(t, i, e,
+            s, n))
     }
     async SetSpriteTransitionByPath(t, i, e = 5) {
         await this.j_r.SetSpriteTransitionByPath(t, i, e, this.MemoryTag)
     }
     SetTextureByPath(t, i, e = void 0, s = void 0) {
-        e ? this.j_r.SetTextureByPathSync(t, i, e, s, this.MemoryTag) : this.j_r.SetTextureByPathAsync(t, i, s, this.MemoryTag)
+        e ? this.j_r.SetTextureByPathSync(t, i, e, s, this.MemoryTag) : this.j_r.SetTextureByPathAsync(t, i, s,
+            this.MemoryTag)
     }
     TrySetTextureByPath(t, i, e = void 0, s = void 0) {
         void 0 === t ? i?.SetUIActive(!1) : (i?.SetUIActive(!0), this.SetTextureByPath(t, i, e, s))
@@ -446,37 +526,46 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
         }, this.MemoryTag))
     }
     SetItemIcon(t, i, e = void 0, s = void 0) {
-        e ? this.j_r.SetItemIconSync(t, i, e, s, this.MemoryTag) : this.j_r.SetItemIconAsync(t, i, s, this.MemoryTag)
+        e ? this.j_r.SetItemIconSync(t, i, e, s, this.MemoryTag) : this.j_r.SetItemIconAsync(t, i, s, this
+            .MemoryTag)
     }
     async SetItemIconAsync(t, i) {
         await this.j_r.SetItemIconTextureAsync(t, i, this.MemoryTag)
     }
     SetQualityIconById(t, i, e = void 0, s = "BackgroundSprite", n = void 0) {
-        e ? this.j_r.SetQualityIconByIdSync(t, i, e, s, n, this.MemoryTag) : this.j_r.SetQualityIconByIdAsync(t, i, s, n, this.MemoryTag)
+        e ? this.j_r.SetQualityIconByIdSync(t, i, e, s, n, this.MemoryTag) : this.j_r.SetQualityIconByIdAsync(t,
+            i, s, n, this.MemoryTag)
     }
     SetItemQualityIcon(t, i, e = void 0, s = "BackgroundSprite", n = void 0) {
-        e ? this.j_r.SetItemQualityIconSync(t, i, e, s, n, this.MemoryTag) : this.j_r.SetItemQualityIconAsync(t, i, s, n, this.MemoryTag)
+        e ? this.j_r.SetItemQualityIconSync(t, i, e, s, n, this.MemoryTag) : this.j_r.SetItemQualityIconAsync(t,
+            i, s, n, this.MemoryTag)
     }
     SetRoleIcon(t, i, e, s = void 0, n) {
-        s ? this.j_r.SetRoleIconSync(t, i, e, s, n, this.MemoryTag) : this.j_r.SetRoleIconAsync(t, i, e, n, this.MemoryTag)
+        s ? this.j_r.SetRoleIconSync(t, i, e, s, n, this.MemoryTag) : this.j_r.SetRoleIconAsync(t, i, e, n, this
+            .MemoryTag)
     }
     SetRoleSkinIcon(t, i, e, s = void 0, n) {
-        s ? this.j_r.SetRoleSkinIconSync(t, i, e, s, n, this.MemoryTag) : this.j_r.SetRoleSkinIconAsync(t, i, e, n, this.MemoryTag)
+        s ? this.j_r.SetRoleSkinIconSync(t, i, e, s, n, this.MemoryTag) : this.j_r.SetRoleSkinIconAsync(t, i, e,
+            n, this.MemoryTag)
     }
     SetRoleIconByRoleIdOrSkinId(t, i, e, s, n, h = void 0) {
         !s || s <= 0 ? this.SetRoleIcon(t, i, e, h, n) : this.SetRoleSkinIcon(t, i, s, h, n)
     }
     SetElementIcon(t, i, e, s = void 0) {
-        s ? this.j_r.SetElementIconSync(t, i, e, s, this.MemoryTag) : this.j_r.SetElementIcon(t, i, e, this.MemoryTag)
+        s ? this.j_r.SetElementIconSync(t, i, e, s, this.MemoryTag) : this.j_r.SetElementIcon(t, i, e, this
+            .MemoryTag)
     }
     SetMonsterIcon(t, i, e, s = void 0) {
-        s ? this.j_r.SetMonsterIconSync(t, i, e, s, this.MemoryTag) : this.j_r.SetMonsterIconAsync(t, i, e, this.MemoryTag)
+        s ? this.j_r.SetMonsterIconSync(t, i, e, s, this.MemoryTag) : this.j_r.SetMonsterIconAsync(t, i, e, this
+            .MemoryTag)
     }
     SetDungeonEntranceIconSync(t, i, e, s = void 0) {
-        s ? this.j_r.SetDungeonEntranceIconSync(t, i, e, s, this.MemoryTag) : this.j_r.SetDungeonEntranceIconAsync(t, i, e, this.MemoryTag)
+        s ? this.j_r.SetDungeonEntranceIconSync(t, i, e, s, this.MemoryTag) : this.j_r
+            .SetDungeonEntranceIconAsync(t, i, e, this.MemoryTag)
     }
     SetNiagaraTextureByPath(t, i, e, s, n = void 0, h = void 0) {
-        n ? this.j_r.SetNiagaraTextureSync(t, i, e, s, n, h, this.MemoryTag) : this.j_r.SetNiagaraTextureAsync(t, i, e, s, h, this.MemoryTag)
+        n ? this.j_r.SetNiagaraTextureSync(t, i, e, s, n, h, this.MemoryTag) : this.j_r.SetNiagaraTextureAsync(
+            t, i, e, s, h, this.MemoryTag)
     }
     SetNiagaraSystemByPath(t, i, e = void 0) {
         this.W_r.SetNiagaraByPath(t, i, e)
@@ -497,7 +586,8 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
         this.QXe.Clear()
     }
     async RunAsyncTask(t) {
-        this.TaskManager || (this.TaskManager = new UiAsyncTaskManager_1.UiAsyncTaskManager), await this.TaskManager.RunTask(t)
+        this.TaskManager || (this.TaskManager = new UiAsyncTaskManager_1.UiAsyncTaskManager), await this
+            .TaskManager.RunTask(t)
     }
     CancelAllAsyncTask() {
         this.TaskManager?.CancelAllTask()
@@ -513,7 +603,8 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
     }
     eur() {
         var t;
-        !this.Parent || (t = this.Parent?.u9.indexOf(this)) < 0 || (this.Parent.u9.splice(t, 1), this.Parent = void 0)
+        !this.Parent || (t = this.Parent?.u9.indexOf(this)) < 0 || (this.Parent.u9.splice(t, 1), this.Parent =
+            void 0)
     }
     GetLastChild() {
         var t = this.u9.length;

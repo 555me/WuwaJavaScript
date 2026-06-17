@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UiPopViewData_1 = require("../../../../Ui/Define/UiPopViewData");
 class ExchangePopData extends UiPopViewData_1.UiPopViewData {
     constructor() {
-        super(...arguments), this.GoodsId = 0, this.PayShopGoods = void 0, this.ShopItemResource = "", this.GetMaxBuyCount = void 0, this.CheckIfCanBuy = void 0
+        super(...arguments), this.GoodsId = 0, this.PayShopGoods = void 0, this.ShopItemResource = "", this
+            .GetMaxBuyCount = void 0, this.CheckIfCanBuy = void 0
     }
 }
 exports.ExchangePopData = ExchangePopData;

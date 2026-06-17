@@ -12,7 +12,8 @@ class RoleSkinViewModel extends SkinViewModelBase_1.ViewModelBase {
         this.DataMap.set(1, !1)
     }
     Init(e) {
-        this.GetSelectRoleSkinId() <= 0 && (e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.RoleId), this.SetSelectRoleSkinId(e.GetRoleSkinId()))
+        this.GetSelectRoleSkinId() <= 0 && (e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e
+            .RoleId), this.SetSelectRoleSkinId(e.GetRoleSkinId()))
     }
     SetSelectRoleSkinId(e, a) {
         this.SetData(0, e, a)
@@ -27,11 +28,15 @@ class RoleSkinViewModel extends SkinViewModelBase_1.ViewModelBase {
         return this.GetData(1)
     }
     GetRoleTabCameraInputData(e, a) {
-        var n = this.GetIsWearWeaponSkin() ? ConfigManager_1.ConfigManager.PayShopConfig.GetBuySkinDetailWeaponCameraConfigId() : ConfigManager_1.ConfigManager.PayShopConfig.GetBuySkinDetailRoleCameraConfigId(),
+        var n = this.GetIsWearWeaponSkin() ? ConfigManager_1.ConfigManager.PayShopConfig
+            .GetBuySkinDetailWeaponCameraConfigId() : ConfigManager_1.ConfigManager.PayShopConfig
+            .GetBuySkinDetailRoleCameraConfigId(),
             n = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(n),
             i = a.D_K2_GetActorLocation(),
-            a = (a?.Model?.CheckGetComponent(13)).RoleConfigId,
-            a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a).RoleBody;
+            a = (a?.Model?.CheckGetComponent(13))
+            .RoleConfigId,
+            a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a)
+            .RoleBody;
         return {
             DragComponent: e,
             CameraSettingConfig: n,

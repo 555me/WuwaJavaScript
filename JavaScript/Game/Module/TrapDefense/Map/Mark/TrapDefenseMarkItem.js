@@ -6,7 +6,8 @@ const Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     TrapDefenseDefine_1 = require("../../TrapDefenseDefine");
 class TrapDefenseMarkItem {
     constructor(t, e) {
-        this.ODi = 0, this.WorldPositionVector = Vector_1.Vector.Create(), this.FDi = Vector_1.Vector.Create(), this.gql = void 0, this.EnableCachePosition = !1, this.ODi = t, this.EnableCachePosition = !0
+        this.ODi = 0, this.WorldPositionVector = Vector_1.Vector.Create(), this.FDi = Vector_1.Vector.Create(), this
+            .gql = void 0, this.EnableCachePosition = !1, this.ODi = t, this.EnableCachePosition = !0
     }
     get MarkId() {
         return this.ODi
@@ -21,7 +22,9 @@ class TrapDefenseMarkItem {
         this.gql = t
     }
     get WorldPosition() {
-        return this.EnableCachePosition || (this.TrackTarget && this.WorldPositionVector.FromUeVector(this.TrackTarget.D_K2_GetActorLocation()), this.FDi = this.eJu(this.WorldPositionVector, this.FDi)), this.WorldPositionVector
+        return this.EnableCachePosition || (this.TrackTarget && this.WorldPositionVector.FromUeVector(this
+                .TrackTarget.D_K2_GetActorLocation()), this.FDi = this.eJu(this.WorldPositionVector, this.FDi)),
+            this.WorldPositionVector
     }
     get UiPosition() {
         return this.FDi = this.eJu(this.WorldPosition, this.FDi), this.FDi

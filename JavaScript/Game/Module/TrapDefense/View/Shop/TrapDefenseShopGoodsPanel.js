@@ -25,7 +25,8 @@ class TrapDefenseShopGoodsPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () => new TrapDefenseShopGoodsContainerItem_1.TrapDefenseShopGoodsContainerItem)
+        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () =>
+            new TrapDefenseShopGoodsContainerItem_1.TrapDefenseShopGoodsContainerItem)
     }
     async RefreshAsync() {
         var e = {
@@ -37,8 +38,11 @@ class TrapDefenseShopGoodsPanel extends UiPanelBase_1.UiPanelBase {
                 GoodsList: ModelManager_1.ModelManager.TrapDefenseModel.ShopData.BuffGoodsList
             },
             r = [],
-            r = (0 < e.GoodsList.length && r.push(e), 0 < o.GoodsList.length && r.push(o), await this.xqe.RefreshByDataAsync(r), (0 < e.GoodsList.length ? e : o).GoodsList[0]);
-        r && !ModelManager_1.ModelManager.TrapDefenseModel.ViewModelShop.SelectedGoods && ModelManager_1.ModelManager.TrapDefenseModel.ViewModelShop.SelectGoods(r)
+            r = (0 < e.GoodsList.length && r.push(e), 0 < o.GoodsList.length && r.push(o), await this.xqe
+                .RefreshByDataAsync(r), (0 < e.GoodsList.length ? e : o)
+                .GoodsList[0]);
+        r && !ModelManager_1.ModelManager.TrapDefenseModel.ViewModelShop.SelectedGoods && ModelManager_1
+            .ModelManager.TrapDefenseModel.ViewModelShop.SelectGoods(r)
     }
 }
 exports.TrapDefenseShopGoodsPanel = TrapDefenseShopGoodsPanel;

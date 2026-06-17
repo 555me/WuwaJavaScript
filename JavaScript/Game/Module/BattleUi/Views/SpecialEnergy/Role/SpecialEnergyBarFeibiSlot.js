@@ -28,7 +28,9 @@ class SpecialEnergyBarFeibiSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarS
                 s = Math.floor((2 * E - e) * TOTAL_POINT_NUM) / TOTAL_POINT_NUM,
                 s = Math.max(s, 0),
                 i = (s = Math.min(s, 1)) * EFFECT_BASE_PERCENT;
-            r.UpdatePercentWithFullEffect(s, i, t), this.rdt[e] > i && !t && (r.SetChangeEffectOffsetX(CHANGE_EFFECT_OFFSET_X + CHANGE_EFFECT_WIDTH * i), r.PlayChangeEffectWithPercent(this.rdt[e] - i)), this.rdt[e] = i
+            r.UpdatePercentWithFullEffect(s, i, t), this.rdt[e] > i && !t && (r.SetChangeEffectOffsetX(
+                CHANGE_EFFECT_OFFSET_X + CHANGE_EFFECT_WIDTH * i), r.PlayChangeEffectWithPercent(this
+                .rdt[e] - i)), this.rdt[e] = i
         }
         this.KeyItem?.RefreshKeyEnable(e, t)
     }

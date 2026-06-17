@@ -12,17 +12,19 @@ const UE = require("ue"),
     PhantomArenaBattleDetailsIconItem_1 = require("./PhantomArenaBattleDetailsIconItem");
 class PhantomArenaBattleDetailsAreaItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Layout = void 0, this.RoleItem = void 0, this.SkillItem = void 0, this.FieldItem = void 0, this.Proxy = void 0, this.IsOwn = !1, this.EntityIdList = [], this.IsBattleEnd = !1, this.DetailsTipsItem = void 0, this.n8i = () => {
-            var t = new PhantomArenaBattleDetailsIconItem_1.PhantomArenaBattleDetailsMonsterItem;
-            return t.IsOwn = this.IsOwn, t.OnClickCb = this.u2u, t.RegisterProxy(this.Proxy), t
-        }, this.jNm = (t, e) => {
-            this.DetailsTipsItem.SetUiActive(!0), this.DetailsTipsItem.RefreshByCardData(t.CardData)
-        }, this.u2u = t => {
-            t = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetCardDataByEntityId(t);
-            this.DetailsTipsItem.SetUiActive(!0), this.DetailsTipsItem.RefreshByCardData(t)
-        }, this.c2u = () => {
-            this.DetailsTipsItem.SetUiActive(!1)
-        }
+        super(...arguments), this.Layout = void 0, this.RoleItem = void 0, this.SkillItem = void 0, this
+            .FieldItem = void 0, this.Proxy = void 0, this.IsOwn = !1, this.EntityIdList = [], this
+            .IsBattleEnd = !1, this.DetailsTipsItem = void 0, this.n8i = () => {
+                var t = new PhantomArenaBattleDetailsIconItem_1.PhantomArenaBattleDetailsMonsterItem;
+                return t.IsOwn = this.IsOwn, t.OnClickCb = this.u2u, t.RegisterProxy(this.Proxy), t
+            }, this.jNm = (t, e) => {
+                this.DetailsTipsItem.SetUiActive(!0), this.DetailsTipsItem.RefreshByCardData(t.CardData)
+            }, this.u2u = t => {
+                t = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetCardDataByEntityId(t);
+                this.DetailsTipsItem.SetUiActive(!0), this.DetailsTipsItem.RefreshByCardData(t)
+            }, this.c2u = () => {
+                this.DetailsTipsItem.SetUiActive(!1)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,16 +38,23 @@ class PhantomArenaBattleDetailsAreaItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async tU1() {
-        this.Layout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.n8i, this.GetItem(2).GetOwner()), await this.Layout.RefreshByDataAsync(this.EntityIdList)
+        this.Layout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.n8i, this.GetItem(2)
+            .GetOwner()), await this.Layout.RefreshByDataAsync(this.EntityIdList)
     }
     async iU1() {
-        this.RoleItem = new PhantomArenaBattleDetailsIconItem_1.PhantomArenaBattleDetailsRoleItem, this.RoleItem.RegisterViewProxy(this.Proxy), await this.RoleItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.RoleItem = new PhantomArenaBattleDetailsIconItem_1.PhantomArenaBattleDetailsRoleItem, this.RoleItem
+            .RegisterViewProxy(this.Proxy), await this.RoleItem.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     async t1o() {
-        this.SkillItem = new PhantomArenaBattleDetailsIconItem_1.PhantomArenaBattleDetailsSkillItem, await this.SkillItem.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.SetSettlePoint(0)
+        this.SkillItem = new PhantomArenaBattleDetailsIconItem_1.PhantomArenaBattleDetailsSkillItem, await this
+            .SkillItem.CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner()), this.SetSettlePoint(0)
     }
     async HNm() {
-        this.DetailsTipsItem = new PhantomArenaBattleDetailsTips_1.PhantomArenaBattleDetailsTips, await this.DetailsTipsItem.CreateThenShowByResourceIdAsync("PnlCardTips", this.GetItem(4)), this.DetailsTipsItem.SetTipsActive(0), this.DetailsTipsItem.SetUiActive(!1);
+        this.DetailsTipsItem = new PhantomArenaBattleDetailsTips_1.PhantomArenaBattleDetailsTips, await this
+            .DetailsTipsItem.CreateThenShowByResourceIdAsync("PnlCardTips", this.GetItem(4)), this
+            .DetailsTipsItem.SetTipsActive(0), this.DetailsTipsItem.SetUiActive(!1);
         var t = this.IsOwn ? 1 : 2,
             e = this.IsOwn ? 3 : 0,
             e = {
@@ -57,7 +66,14 @@ class PhantomArenaBattleDetailsAreaItem extends UiPanelBase_1.UiPanelBase {
     }
     async $Nm() {
         var t;
-        ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.GetItem(5).SetUIActive(!1) : (t = (this.IsOwn ? ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData : ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData).FieldData, this.GetItem(5).SetUIActive(!0), this.FieldItem = new PhantomArenaFieldItem_1.PhantomArenaFieldItem, this.FieldItem.SetInteractClickCallback(this.jNm), await this.FieldItem.CreateByActorAsync(this.GetItem(6).GetOwner()), await this.FieldItem.Refresh(t), this.FieldItem.SetFieldItemActive(!0))
+        ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.GetItem(5)
+            .SetUIActive(!1) : (t = (this.IsOwn ? ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData :
+                    ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData)
+                .FieldData, this.GetItem(5)
+                .SetUIActive(!0), this.FieldItem = new PhantomArenaFieldItem_1.PhantomArenaFieldItem, this
+                .FieldItem.SetInteractClickCallback(this.jNm), await this.FieldItem.CreateByActorAsync(this
+                    .GetItem(6)
+                    .GetOwner()), await this.FieldItem.Refresh(t), this.FieldItem.SetFieldItemActive(!0))
     }
     async OnBeforeStartAsync() {
         await Promise.all([this.t1o(), this.tU1(), this.iU1(), this.HNm(), this.$Nm()])

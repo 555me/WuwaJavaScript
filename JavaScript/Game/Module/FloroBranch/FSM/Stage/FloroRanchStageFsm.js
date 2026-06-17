@@ -12,11 +12,17 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     FloroRanchStageSuccessState_1 = require("./FloroRanchStageSuccessState");
 class FloroRanchStageFsm extends FloroRanchFsmBase_1.FloroRanchFsmBase {
     InitStateInstance() {
-        this.CurrentStateType = 0, this.RegisterState(1, new FloroRanchGameStartState_1.FloroRanchGameStartState(this)), this.RegisterState(2, new FloroRanchDailyInStageState_1.FloroRanchDailyInStageState(this)), this.RegisterState(3, new FloroRanchStageFailState_1.FloroRanchStageFailState(this)), this.RegisterState(4, new FloroRanchStageSuccessState_1.FloroRanchStageSuccessState(this)), this.RegisterState(5, new FloroRanchGameExitState_1.FloroRanchGameExitState(this))
+        this.CurrentStateType = 0, this.RegisterState(1, new FloroRanchGameStartState_1
+            .FloroRanchGameStartState(this)), this.RegisterState(2, new FloroRanchDailyInStageState_1
+            .FloroRanchDailyInStageState(this)), this.RegisterState(3, new FloroRanchStageFailState_1
+            .FloroRanchStageFailState(this)), this.RegisterState(4, new FloroRanchStageSuccessState_1
+            .FloroRanchStageSuccessState(this)), this.RegisterState(5, new FloroRanchGameExitState_1
+            .FloroRanchGameExitState(this))
     }
     CheckCanChangeState(e, a) {
         var t = FloroRanchDefine_1.floroRanchStageTransitionMap[e];
-        return !(!t || !t.includes(a)) || (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchStageFsm 检查状态转换失败", ["curStateType", e], ["nextStateType", a]), !1)
+        return !(!t || !t.includes(a)) || (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58,
+            "FloroRanchStageFsm 检查状态转换失败", ["curStateType", e], ["nextStateType", a]), !1)
     }
 }
 exports.FloroRanchStageFsm = FloroRanchStageFsm;

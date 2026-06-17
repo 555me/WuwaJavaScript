@@ -12,10 +12,13 @@ class TuningStandConfig extends ConfigBase_1.ConfigBase {
     GetEvent(e) {
         if (!this.CacheMap) {
             this.CacheMap = new Map;
-            for (const n of TuningNodeByAll_1.configTuningNodeByAll.GetConfigList()) this.CacheMap.set(n.Desc, n.AkEvent)
+            for (const n of TuningNodeByAll_1.configTuningNodeByAll.GetConfigList()) this.CacheMap.set(n.Desc, n
+                .AkEvent)
         }
         var o = this.CacheMap.get(e);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 77, "No TuningNode Config", ["TuningNode", e]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 77, "No TuningNode Config", [
+            "TuningNode", e
+        ]), o
     }
 }
 exports.TuningStandConfig = TuningStandConfig;

@@ -7,7 +7,8 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class XiaKongQteBar extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.lat = void 0, this.hBa = void 0, this.Lrt = !0, this.kwc = !1
+        super(...arguments), this.SPe = void 0, this.lat = void 0, this.hBa = void 0, this.Lrt = !0, this
+            .kwc = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,20 +23,27 @@ class XiaKongQteBar extends UiPanelBase_1.UiPanelBase {
         this.hBa = i
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetTexture(1).SetFillAmount(1), this.GetTexture(1).SetUIActive(!1), this.kwc = !1
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetTexture(1)
+            .SetFillAmount(1), this.GetTexture(1)
+            .SetUIActive(!1), this.kwc = !1
     }
     OnBeforeDestroy() {
         this.SPe && (this.SPe?.Clear(), this.SPe = void 0)
     }
     Tick(i) {
         var e;
-        this.hBa && (this.hBa.GetNextEndCircleIndex() >= this.hBa.GetNextGenCircleIndex() ? this.ehr(!1) : (this.ehr(!0), 1 <= (e = this.hBa.GetNextEndCircleAttrValue() / this.hBa.GetMinAttrValue()) ? this.qwc(!0) : (this.GetTexture(0)?.SetFillAmount((e - .5) / .5), this.qwc(!1))))
+        this.hBa && (this.hBa.GetNextEndCircleIndex() >= this.hBa.GetNextGenCircleIndex() ? this.ehr(!1) : (this
+            .ehr(!0), 1 <= (e = this.hBa.GetNextEndCircleAttrValue() / this.hBa.GetMinAttrValue()) ?
+            this.qwc(!0) : (this.GetTexture(0)
+                ?.SetFillAmount((e - .5) / .5), this.qwc(!1))))
     }
     ehr(i) {
         this.Lrt !== i && (this.Lrt = i, this.SetActive(i), this.lat?.SetActive(i))
     }
     qwc(i) {
-        this.kwc !== i && (this.kwc = i, this.GetTexture(1).SetUIActive(i), this.lat?.SetEnable(i), i ? this.SPe?.PlayLevelSequenceByName("Full") : this.SPe?.PlayLevelSequenceByName("Use"))
+        this.kwc !== i && (this.kwc = i, this.GetTexture(1)
+            .SetUIActive(i), this.lat?.SetEnable(i), i ? this.SPe?.PlayLevelSequenceByName("Full") : this
+            .SPe?.PlayLevelSequenceByName("Use"))
     }
 }
 exports.XiaKongQteBar = XiaKongQteBar;

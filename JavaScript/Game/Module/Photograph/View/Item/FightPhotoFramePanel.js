@@ -15,7 +15,9 @@ class FightPhotoFramePanel extends UiPanelBase_1.UiPanelBase {
             var e = new FightPhotoFrameItem_1.FightPhotoFrameItem;
             return e.OnToggleClick = this.N8e, e
         }, this.N8e = e => {
-            this.BD0.GetGenericLayout().SelectGridProxyByKey(e.Id), PhotographController_1.PhotographController.SetFightPhotographExtraOption(1, e.Id)
+            this.BD0.GetGenericLayout()
+                .SelectGridProxyByKey(e.Id), PhotographController_1.PhotographController
+                .SetFightPhotographExtraOption(1, e.Id)
         }
     }
     OnRegisterComponent() {
@@ -27,15 +29,23 @@ class FightPhotoFramePanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.BD0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.qyf);
+        this.BD0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this
+        .qyf);
         var e = ConfigManager_1.ConfigManager.PhotographConfig.GetAllFightPhotoFrameStyleConfig() ?? [],
-            t = (await this.BD0.RefreshByDataAsync(e), ModelManager_1.ModelManager.FightPhotoModel.GetFightPhotoExtraOption(1));
-        void 0 !== t && 0 !== t ? (this.BD0.GetGenericLayout().SelectGridProxyByKey(t), this.moc(t)) : 0 < e.length && this.BD0.SelectGridProxy(0), this.NOp(void 0), this.BD0.BindScrollValueChange(e => {
+            t = (await this.BD0.RefreshByDataAsync(e), ModelManager_1.ModelManager.FightPhotoModel
+                .GetFightPhotoExtraOption(1));
+        void 0 !== t && 0 !== t ? (this.BD0.GetGenericLayout()
+            .SelectGridProxyByKey(t), this.moc(t)) : 0 < e.length && this.BD0.SelectGridProxy(0), this.NOp(
+            void 0), this.BD0.BindScrollValueChange(e => {
             this.NOp(e)
         })
     }
     NOp(e) {
-        this.BD0?.IsExpand ?? !1 ? (e = e?.Y ?? 0, this.GetSprite(2).SetUIActive(0 < e), this.GetSprite(3).SetUIActive(e < 1)) : (this.GetSprite(2).SetUIActive(!1), this.GetSprite(3).SetUIActive(!1))
+        this.BD0?.IsExpand ?? !1 ? (e = e?.Y ?? 0, this.GetSprite(2)
+            .SetUIActive(0 < e), this.GetSprite(3)
+            .SetUIActive(e < 1)) : (this.GetSprite(2)
+            .SetUIActive(!1), this.GetSprite(3)
+            .SetUIActive(!1))
     }
     moc(e) {
         e = this.BD0?.GetItemByKey(e);

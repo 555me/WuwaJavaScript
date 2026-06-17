@@ -16,10 +16,12 @@ class TutorialDataItem extends UiPanelBase_1.UiPanelBase {
     }
     ClearItem() {}
     GetUsingItem(t) {
-        return (t.IsTypeTitle ? this.GetItem(0) : this.GetRootItem()).GetOwner()
+        return (t.IsTypeTitle ? this.GetItem(0) : this.GetRootItem())
+            .GetOwner()
     }
     Update(t, i) {
-        (this.RRo = t).IsTypeTitle ? this.kxt() : this.ARo()
+        (this.RRo = t)
+        .IsTypeTitle ? this.kxt() : this.ARo()
     }
     InitData(t) {
         this.RRo = t
@@ -39,21 +41,27 @@ class TutorialDataItem extends UiPanelBase_1.UiPanelBase {
         this.URo = t
     }
     kxt() {
-        this.GetItem(0).SetUIActive(!0), this.GetExtendToggle(2).RootUIComp.SetUIActive(!1);
+        this.GetItem(0)
+            .SetUIActive(!0), this.GetExtendToggle(2)
+            .RootUIComp.SetUIActive(!1);
         var t = this.GetText(1);
         this.RRo.Text ? t.SetText(this.RRo.Text) : LguiUtil_1.LguiUtil.SetLocalTextNew(t, this.RRo.TextId)
     }
     ARo() {
-        this.GetItem(0).SetUIActive(!1);
+        this.GetItem(0)
+            .SetUIActive(!1);
         var t = this.GetExtendToggle(2),
             i = (t.RootUIComp.SetUIActive(!0), this.GetText(4));
-        this.RRo.Text ? i.SetText(this.RRo.Text) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, this.RRo.TextId), this.RefreshRed(), t.SetToggleState(0, !1), this.RRo.Selected && this.OnSelected(!0)
+        this.RRo.Text ? i.SetText(this.RRo.Text) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, this.RRo.TextId), this
+            .RefreshRed(), t.SetToggleState(0, !1), this.RRo.Selected && this.OnSelected(!0)
     }
     RefreshRed() {
-        this.RRo.IsTypeTitle || this.GetItem(3).SetUIActive(this.RRo.SavedData.HasRedDot)
+        this.RRo.IsTypeTitle || this.GetItem(3)
+            .SetUIActive(this.RRo.SavedData.HasRedDot)
     }
     OnSelected(t) {
-        this.GetExtendToggle(2).SetToggleState(1, t), this.N8e(1)
+        this.GetExtendToggle(2)
+            .SetToggleState(1, t), this.N8e(1)
     }
     OnBeforeDestroy() {
         this.RRo && (this.RRo = void 0)

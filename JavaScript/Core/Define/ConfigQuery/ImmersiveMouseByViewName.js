@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configImmersiveMouseByViewName
     CONFIG_STAT_PREFIX = "configImmersiveMouseByViewName.GetConfig(";
 exports.configImmersiveMouseByViewName = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (e, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,19 @@ exports.configImmersiveMouseByViewName = {
             if (o) {
                 var t = KEY_PREFIX + `#${e})`;
                 const m = ConfigCommon_1.ConfigCommon.GetConfig(t);
-                if (m) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
+                if (m) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), m
             }
-            if (n = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, e, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["ViewName", e])) {
+            if (n = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, e, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["ViewName", e])) {
                 t = void 0;
-                if ([n, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ViewName", e]), n) {
-                    const m = ImmersiveMouse_1.ImmersiveMouse.getRootAsImmersiveMouse(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
-                    return o && (n = KEY_PREFIX + `#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, m)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
+                if ([n, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ViewName", e]),
+                    n) {
+                    const m = ImmersiveMouse_1.ImmersiveMouse.getRootAsImmersiveMouse(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(t.buffer)));
+                    return o && (n = KEY_PREFIX + `#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, m)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

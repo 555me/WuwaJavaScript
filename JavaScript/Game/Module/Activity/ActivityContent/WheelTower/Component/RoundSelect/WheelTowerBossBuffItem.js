@@ -19,7 +19,10 @@ class WheelTowerBossBuffItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBossBuffConfig(e.BuffId);
-        this.SetTextureByPath(i.SkillIcon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.SkillTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.SkillDesc), this.SetSpriteByPath(i.DetailTipBgQuality, this.GetSprite(5), !1), this.GetItem(4)?.SetUIActive(e.IsActivate)
+        this.SetTextureByPath(i.SkillIcon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(2), i.SkillTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.SkillDesc),
+            this.SetSpriteByPath(i.DetailTipBgQuality, this.GetSprite(5), !1), this.GetItem(4)
+            ?.SetUIActive(e.IsActivate)
     }
 }
 exports.WheelTowerBossBuffItem = WheelTowerBossBuffItem;

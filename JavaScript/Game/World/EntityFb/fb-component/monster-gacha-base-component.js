@@ -13,10 +13,12 @@ class MonsterGachaBaseComponent {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsMonsterGachaBaseComponent(t, s) {
-        return (s || new MonsterGachaBaseComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new MonsterGachaBaseComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMonsterGachaBaseComponent(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new MonsterGachaBaseComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new MonsterGachaBaseComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -32,11 +34,14 @@ class MonsterGachaBaseComponent {
     }
     monsterEntityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     config(t, s) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (s || new monster_gacha_slot_js_1.MonsterGachaSlot).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (s || new monster_gacha_slot_js_1.MonsterGachaSlot)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     configLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -44,7 +49,8 @@ class MonsterGachaBaseComponent {
     }
     formation(t, s) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (s || new monster_formation_js_1.MonsterFormation).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (s || new monster_formation_js_1.MonsterFormation)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     formationLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -93,7 +99,9 @@ class MonsterGachaBaseComponent {
         return t.endObject()
     }
     static createMonsterGachaBaseComponent(t, s, e, r, n) {
-        return MonsterGachaBaseComponent.startMonsterGachaBaseComponent(t), MonsterGachaBaseComponent.addDisabled(t, s), MonsterGachaBaseComponent.addMonsterEntityIds(t, e), MonsterGachaBaseComponent.addConfig(t, r), MonsterGachaBaseComponent.addFormation(t, n), MonsterGachaBaseComponent.endMonsterGachaBaseComponent(t)
+        return MonsterGachaBaseComponent.startMonsterGachaBaseComponent(t), MonsterGachaBaseComponent.addDisabled(t,
+                s), MonsterGachaBaseComponent.addMonsterEntityIds(t, e), MonsterGachaBaseComponent.addConfig(t, r),
+            MonsterGachaBaseComponent.addFormation(t, n), MonsterGachaBaseComponent.endMonsterGachaBaseComponent(t)
     }
 }
 exports.MonsterGachaBaseComponent = MonsterGachaBaseComponent;

@@ -7,7 +7,9 @@ const PhantomArenaFieldLogic_1 = require("./PhantomArenaFieldLogic"),
     PhantomArenaToolLogic_1 = require("./PhantomArenaToolLogic");
 class PhantomArenaLogicFactory {
     static CreateLogic(o, a, e) {
-        return new(1 === a ? PhantomArenaNormalLogic_1.PhantomArenaNormalLogic : 3 === a ? PhantomArenaFieldLogic_1.PhantomArenaFieldLogic : 2 === a ? PhantomArenaToolLogic_1.PhantomArenaToolLogic : PhantomArenaNormalLogic_1.PhantomArenaNormalLogic)(o, e)
+        return new(1 === a ? PhantomArenaNormalLogic_1.PhantomArenaNormalLogic : 3 === a ? PhantomArenaFieldLogic_1
+            .PhantomArenaFieldLogic : 2 === a ? PhantomArenaToolLogic_1.PhantomArenaToolLogic :
+            PhantomArenaNormalLogic_1.PhantomArenaNormalLogic)(o, e)
     }
 }
 exports.PhantomArenaLogicFactory = PhantomArenaLogicFactory;

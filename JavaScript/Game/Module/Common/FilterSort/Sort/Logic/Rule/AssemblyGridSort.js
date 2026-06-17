@@ -21,7 +21,8 @@ class AssemblyGridSort extends CommonSort_1.CommonSort {
         }
     }
     OnInitSortMap() {
-        this.SortMap.set(1, this.jDt), this.SortMap.set(3, this.HDt), this.SortMap.set(2, this.WDt), this.SortMap.set(4, this.KDt), this.SortMap.set(5, this.QDt)
+        this.SortMap.set(1, this.jDt), this.SortMap.set(3, this.HDt), this.SortMap.set(2, this.WDt), this
+            .SortMap.set(4, this.KDt), this.SortMap.set(5, this.QDt)
     }
 }
 exports.AssemblyGridSort = AssemblyGridSort;

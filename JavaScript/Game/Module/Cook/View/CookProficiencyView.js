@@ -26,7 +26,8 @@ class ProficiencyView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetButton(2).RootUIComp)
+        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetButton(2)
+            .RootUIComp)
     }
     OnBeforeDestroy() {
         this.$pt.Clear()
@@ -38,12 +39,22 @@ class ProficiencyView extends UiPanelBase_1.UiPanelBase {
         var r = i * r,
             e = e * i,
             n = r - e,
-            e = StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CumulativeProficiency"), e.toString(), r.toString());
-        0 < n ? (r = Math.min(n, i * t), i = StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById("AddProficiency"), "+" + Math.min(r, n)).concat(" ", "(", e, ")"), this.GetText(0).SetText(i)) : (t = StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById("AddProficiency"), "").concat(" ", "(", e, ")"), this.GetText(0).SetText(t))
+            e = StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById(
+                "CumulativeProficiency"), e.toString(), r.toString());
+        0 < n ? (r = Math.min(n, i * t), i = StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager
+                .TextConfig.GetTextById("AddProficiency"), "+" + Math.min(r, n))
+            .concat(" ", "(", e, ")"), this.GetText(0)
+            .SetText(i)) : (t = StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig
+                .GetTextById("AddProficiency"), "")
+            .concat(" ", "(", e, ")"), this.GetText(0)
+            .SetText(t))
     }
     SetRoleTexture(e, i) {
         var r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
-        this.SetRoleIcon(r.GetRoleConfig().RoleHeadIconLarge, this.GetTexture(1), e), CookController_1.CookController.CheckIsBuffEx(e, i) ? this.$pt.GetCurrentSequence() ? this.$pt.ReplaySequenceByKey("Show") : this.$pt.PlayLevelSequenceByName("Show") : this.$pt?.StopCurrentSequence(!1, !0)
+        this.SetRoleIcon(r.GetRoleConfig()
+                .RoleHeadIconLarge, this.GetTexture(1), e), CookController_1.CookController.CheckIsBuffEx(e,
+            i) ? this.$pt.GetCurrentSequence() ? this.$pt.ReplaySequenceByKey("Show") : this.$pt
+            .PlayLevelSequenceByName("Show") : this.$pt?.StopCurrentSequence(!1, !0)
     }
     SetTypeContent(e = void 0) {
         var i = this.GetText(3);

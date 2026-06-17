@@ -11,10 +11,12 @@ class AllKillCondition {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsAllKillCondition(i, t) {
-        return (t || new AllKillCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new AllKillCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsAllKillCondition(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AllKillCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AllKillCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class AllKillCondition {
         return i.endObject()
     }
     static createAllKillCondition(i, t) {
-        return AllKillCondition.startAllKillCondition(i), AllKillCondition.addType(i, t), AllKillCondition.endAllKillCondition(i)
+        return AllKillCondition.startAllKillCondition(i), AllKillCondition.addType(i, t), AllKillCondition
+            .endAllKillCondition(i)
     }
 }
 exports.AllKillCondition = AllKillCondition;

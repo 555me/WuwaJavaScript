@@ -19,7 +19,8 @@ class InfrPhoneTask {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsInfrPhoneTask(t, s) {
-        return (s || new InfrPhoneTask).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new InfrPhoneTask)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     taskid() {
         var t = this.J7.__offset(this.z7, 4);

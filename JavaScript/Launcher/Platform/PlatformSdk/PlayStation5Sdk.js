@@ -31,11 +31,20 @@ class AuthCodeData {
 exports.AuthCodeData = AuthCodeData;
 class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     constructor() {
-        super(...arguments), this.Vwa = void 0, this.hba = void 0, this.CFa = void 0, this.V3a = !1, this.Yza = new Map, this.zza = 0, this.Vrh = new Map, this.Hrh = new Map, this.jrh = new Map, this.wsh = "", this.Rqe = void 0, this.Rsl = new Map, this.Asl = 0, this.xsl = 0, this.FSr = "", this.Psl = 50, this.wsl = "", this.Bsl = new Array, this.uSl = !1, this.Szl = "", this.Mzl = "", this.gFa = void 0, this.pFa = 0, this.FHC = 20, this.NHC = 0
+        super(...arguments), this.Vwa = void 0, this.hba = void 0, this.CFa = void 0, this.V3a = !1, this.Yza =
+            new Map, this.zza = 0, this.Vrh = new Map, this.Hrh = new Map, this.jrh = new Map, this.wsh = "",
+            this.Rqe = void 0, this.Rsl = new Map, this.Asl = 0, this.xsl = 0, this.FSr = "", this.Psl = 50,
+            this.wsl = "", this.Bsl = new Array, this.uSl = !1, this.Szl = "", this.Mzl = "", this.gFa = void 0,
+            this.pFa = 0, this.FHC = 20, this.NHC = 0
     }
     OnInit() {
         var t, e = this.ZAa("psn:s2s openid id_token:psn.basic_claims");
-        return !!e && (t = this.GetUserId(), this.Vwa = new UniversalDataSystemManager_1.UniversalDataSystemManager, this.Vwa.Initialize(t), this.Vwa.Start(), this.hba = new PlayStationTrophy_1.PlayStationTrophy, this.hba.Init(this.Vwa, this), this.CFa = e, (t = ue_1.KuroStaticPS5Library.GetCacheMapElement(CACHEAGREEKEY)) && t === AGREEVALUE && (this.V3a = !0), e = new PlatformSdkReportData_1.PlatformReportLaunchGame, this.ReportToThirdParty(e), !0)
+        return !!e && (t = this.GetUserId(), this.Vwa = new UniversalDataSystemManager_1
+            .UniversalDataSystemManager, this.Vwa.Initialize(t), this.Vwa.Start(), this.hba =
+            new PlayStationTrophy_1.PlayStationTrophy, this.hba.Init(this.Vwa, this), this.CFa = e, (t =
+                ue_1.KuroStaticPS5Library.GetCacheMapElement(CACHEAGREEKEY)) && t === AGREEVALUE && (this
+                .V3a = !0), e = new PlatformSdkReportData_1.PlatformReportLaunchGame, this
+            .ReportToThirdParty(e), !0)
     }
     InitPlatformSdkReportData() {
         var t = PlatformSdkConfig_1.PlatformSdkConfig.GetProductId(),
@@ -49,12 +58,29 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
             d = this.InitTime.toString(),
             u = this.GetGameId(),
             h = this.ThirdUnionId;
-        PlatformSdkReportData_1.PlatformSdkReportBaseData.InitSdkBaseValue(t, e, r, "PlayStation", "", s, a, i, o, n, d, u, h)
+        PlatformSdkReportData_1.PlatformSdkReportBaseData.InitSdkBaseValue(t, e, r, "PlayStation", "", s, a, i,
+            o, n, d, u, h)
     }
     OnInitDataReport() {
         var t, e, r = UE.ThinkingAnalytics.HasInstanceInitialized(this.Psl),
             a = UE.KuroAnalytics.HasInstanceInitialized(this.Psl);
-        r && a || (r || (r = PlatformSdkConfig_1.PlatformSdkConfig.GetDataReportUrl(), t = PlatformSdkConfig_1.PlatformSdkConfig.GetDataReportId(), e = PlatformSdkReportData_1.PlatformSdkReportBaseData.GetPuid().toString(), e = new UE.CreateInstanceParam(this.Psl, r, t, UE.ThinkingAnalytics.GetMachineID(), e, "SdkData", "", 1e3, 0, 0, 0, !0, !1, !1, !0, EXIT_WAIT_TIME, MAX_PENDING_LOG, SEND_HTTP_TIMEOUT, !0, CALIBRATE_INTERVAL, CALIBRATE_STOP_TIMER, !1), LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] InitThinkingDataReport", ["url", r], ["appId", t]), UE.ThinkingAnalytics.CreateSimpleInstance(e)), a) || (r = PlatformSdkConfig_1.PlatformSdkConfig.GetKuroDataReportUrl(), t = PlatformSdkConfig_1.PlatformSdkConfig.GetDataReportId(), e = PlatformSdkReportData_1.PlatformSdkReportBaseData.GetPuid().toString(), a = new UE.KACreateInstanceParam(this.Psl, r, t, UE.KuroAnalytics.GetMachineID(), e, "SdkData", "", 1e3, 0, 0, 0, !0, !1, !1, !0, EXIT_WAIT_TIME, MAX_PENDING_LOG, SEND_HTTP_TIMEOUT, !0, CALIBRATE_INTERVAL, CALIBRATE_STOP_TIMER, !1), LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] InitKuroDataReport", ["url", r], ["appId", t]), UE.KuroAnalytics.CreateSimpleInstance(a)), this.zQl()
+        r && a || (r || (r = PlatformSdkConfig_1.PlatformSdkConfig.GetDataReportUrl(), t = PlatformSdkConfig_1
+            .PlatformSdkConfig.GetDataReportId(), e = PlatformSdkReportData_1.PlatformSdkReportBaseData
+            .GetPuid()
+            .toString(), e = new UE.CreateInstanceParam(this.Psl, r, t, UE.ThinkingAnalytics
+                .GetMachineID(), e, "SdkData", "", 1e3, 0, 0, 0, !0, !1, !1, !0, EXIT_WAIT_TIME,
+                MAX_PENDING_LOG, SEND_HTTP_TIMEOUT, !0, CALIBRATE_INTERVAL, CALIBRATE_STOP_TIMER, !1),
+            LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] InitThinkingDataReport",
+                ["url", r], ["appId", t]), UE.ThinkingAnalytics.CreateSimpleInstance(e)), a) || (r =
+            PlatformSdkConfig_1.PlatformSdkConfig.GetKuroDataReportUrl(), t = PlatformSdkConfig_1
+            .PlatformSdkConfig.GetDataReportId(), e = PlatformSdkReportData_1.PlatformSdkReportBaseData
+            .GetPuid()
+            .toString(), a = new UE.KACreateInstanceParam(this.Psl, r, t, UE.KuroAnalytics.GetMachineID(),
+                e, "SdkData", "", 1e3, 0, 0, 0, !0, !1, !1, !0, EXIT_WAIT_TIME, MAX_PENDING_LOG,
+                SEND_HTTP_TIMEOUT, !0, CALIBRATE_INTERVAL, CALIBRATE_STOP_TIMER, !1), LauncherLog_1
+            .LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] InitKuroDataReport", ["url", r], ["appId",
+                t
+            ]), UE.KuroAnalytics.CreateSimpleInstance(a)), this.zQl()
     }
     zQl() {
         if (0 < this.Bsl.length) {
@@ -64,19 +90,22 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     }
     dic() {
         var t = this.GetIdToken("psn:s2s openid id_token:psn.basic_claims id_token:duid");
-        return (t = t && this.Osl(t)) ? (LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] DeviceId", ["DeviceId", this.FSr]), t.duid) : ""
+        return (t = t && this.Osl(t)) ? (LauncherLog_1.LauncherLog.Debug(
+            "[PlatformSdkNew][PlayStation5Sdk] DeviceId", ["DeviceId", this.FSr]), t.duid) : ""
     }
     Osl(t) {
         var t = t.split(".")[1];
-        if (t) return t = ue_1.KuroStaticLibrary.Base64Decode(t), LauncherLog_1.LauncherLog.Info("[PlatformSdkNew][PlayStation5Sdk] TryDecodeJtwToken", ["decodedPayload", t]), JSON.parse(t)
+        if (t) return t = ue_1.KuroStaticLibrary.Base64Decode(t), LauncherLog_1.LauncherLog.Info(
+            "[PlatformSdkNew][PlayStation5Sdk] TryDecodeJtwToken", ["decodedPayload", t]), JSON.parse(t)
     }
     ksl(t) {
         this.Asl++, this.Rsl.set(this.Asl, t), this.Nsl()
     }
     Nsl() {
-        !this.Rqe && this.TickInnerState && (this.Rqe = new UE.KuroTickManager(this.WorldContext), this.Rqe.AddTick(0, (0, puerts_1.toManualReleaseDelegate)(t => {
-            this.J_(t)
-        })))
+        !this.Rqe && this.TickInnerState && (this.Rqe = new UE.KuroTickManager(this.WorldContext), this.Rqe
+            .AddTick(0, (0, puerts_1.toManualReleaseDelegate)(t => {
+                this.J_(t)
+            })))
     }
     J_(t) {
         if (0 !== this.Rsl.size) {
@@ -108,7 +137,10 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
             r = (0, puerts_1.$ref)(""),
             a = (0, puerts_1.$ref)(0),
             e = ue_1.KuroStaticPS5Library.GetAuthCode(e, t, r, a);
-        if (0 === e) return LauncherLog_1.LauncherLog.Info("[PlatformSdkNew][PlayStation5Sdk] GetAuthCode", ["result", e], ["authCode", r], ["issuerId", a]), t = new PlatformSdkReportData_1.PlatformReportGetPsnAuth, this.ReportToThirdParty(t), new AuthCodeData((0, puerts_1.$unref)(r), (0, puerts_1.$unref)(a));
+        if (0 === e) return LauncherLog_1.LauncherLog.Info("[PlatformSdkNew][PlayStation5Sdk] GetAuthCode", [
+                "result", e
+            ], ["authCode", r], ["issuerId", a]), t = new PlatformSdkReportData_1.PlatformReportGetPsnAuth,
+            this.ReportToThirdParty(t), new AuthCodeData((0, puerts_1.$unref)(r), (0, puerts_1.$unref)(a));
         LauncherLog_1.LauncherLog.Error("[PlatformSdkNew][PlayStation5Sdk] GetAuthCode failed", ["result", e])
     }
     GetIdToken(t) {
@@ -117,7 +149,10 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
             t = (0, puerts_1.$ref)(t),
             a = (0, puerts_1.$ref)(""),
             e = ue_1.KuroStaticPS5Library.GetIdToken(e, r, t, a);
-        if (0 === e) return LauncherLog_1.LauncherLog.Info("[PlatformSdkNew][PlayStation5Sdk] GetIdToken", ["result", e], ["idToken", a]), r = new PlatformSdkReportData_1.PlatformReportPsnAccessId, this.ReportToThirdParty(r), (0, puerts_1.$unref)(a);
+        if (0 === e) return LauncherLog_1.LauncherLog.Info("[PlatformSdkNew][PlayStation5Sdk] GetIdToken", [
+                "result", e
+            ], ["idToken", a]), r = new PlatformSdkReportData_1.PlatformReportPsnAccessId, this
+            .ReportToThirdParty(r), (0, puerts_1.$unref)(a);
         LauncherLog_1.LauncherLog.Error("[PlatformSdkNew][PlayStation5Sdk] GetIdToken failed", ["result", e])
     }
     NeedPrivacyProtocol() {
@@ -125,20 +160,35 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     }
     GetDeviceId() {
         var t, e, r, a = new PlatformSdkReportData_1.PlatformReportGetDid;
-        return this.ReportToThirdParty(a), "" === this.FSr && (a = this.dic(), this.FSr = a, a = new PlatformSdkReportData_1.PlatformReportFirstGetDid, r = PlatformSdkConfig_1.PlatformSdkConfig.GetProjectId(), t = PlatformSdkConfig_1.PlatformSdkConfig.GetChannelId(), e = this.FSr, a.first_check_id = r + `_${t}_` + e, this.ReportToThirdParty(a)), "" === this.FSr ? (LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] GetDeviceId failed, empty DeviceId"), "") : (r = new PlatformSdkReportData_1.PlatformReportGetDidSuccess, this.ReportToThirdParty(r), this.FSr)
+        return this.ReportToThirdParty(a), "" === this.FSr && (a = this.dic(), this.FSr = a, a =
+            new PlatformSdkReportData_1.PlatformReportFirstGetDid, r = PlatformSdkConfig_1.PlatformSdkConfig
+            .GetProjectId(), t = PlatformSdkConfig_1.PlatformSdkConfig.GetChannelId(), e = this.FSr, a
+            .first_check_id = r + `_${t}_` + e, this.ReportToThirdParty(a)), "" === this.FSr ? (
+            LauncherLog_1.LauncherLog.Debug(
+                "[PlatformSdkNew][PlayStation5Sdk] GetDeviceId failed, empty DeviceId"), "") : (r =
+            new PlatformSdkReportData_1.PlatformReportGetDidSuccess, this.ReportToThirdParty(r), this.FSr)
     }
     Login(t) {
         var e, r, a = this.ZAa("psn:s2s openid id_token:psn.basic_claims");
-        a ? (e = PlatformSdkConfig_1.PlatformSdkConfig.GetPlatformPkg(), r = PlatformSdkConfig_1.PlatformSdkConfig.GetClientId(), a = `&psnCode=${a?.AuthCode}&psnEnvIssuerId=${a?.IssuerId}&pkg=${e}&client_id=${r}&redirect_uri=1&response_type=code`, PlatformSdkServer_1.PlatformSdkServer.Login(a, t)) : (LauncherLog_1.LauncherLog.Error("[PlatformSdkNew][PlayStation5Sdk] Login failed, empty authCode"), t("PsnAuthFail", !1, !1, void 0))
+        a ? (e = PlatformSdkConfig_1.PlatformSdkConfig.GetPlatformPkg(), r = PlatformSdkConfig_1
+            .PlatformSdkConfig.GetClientId(), a =
+            `&psnCode=${a?.AuthCode}&psnEnvIssuerId=${a?.IssuerId}&pkg=${e}&client_id=${r}&redirect_uri=1&response_type=code`,
+            PlatformSdkServer_1.PlatformSdkServer.Login(a, t)) : (LauncherLog_1.LauncherLog.Error(
+            "[PlatformSdkNew][PlayStation5Sdk] Login failed, empty authCode"), t("PsnAuthFail", !1, !1,
+            void 0))
     }
     BindAccountThenLogin(e, r = "", a = "") {
         var i = this.ZAa("psn:s2s openid id_token:psn.basic_claims");
         if (i) {
             var o = PlatformSdkConfig_1.PlatformSdkConfig.GetPlatformPkg(),
                 n = PlatformSdkConfig_1.PlatformSdkConfig.GetClientId();
-            let t = `&psnCode=${i?.AuthCode}&psnEnvIssuerId=${i?.IssuerId}&pkg=${o}&client_id=${n}&redirect_uri=1&response_type=code`;
-            "" !== r && "" !== a && (t += `&email=${r}&emailCode=` + a), PlatformSdkServer_1.PlatformSdkServer.BindAccountThenLogin(t, e)
-        } else LauncherLog_1.LauncherLog.Error("[PlatformSdkNew][PlayStation5Sdk] BindAccountThenLogin failed, empty authCode"), e("PsnAuthFail", !1, !1, void 0)
+            let t =
+                `&psnCode=${i?.AuthCode}&psnEnvIssuerId=${i?.IssuerId}&pkg=${o}&client_id=${n}&redirect_uri=1&response_type=code`;
+            "" !== r && "" !== a && (t += `&email=${r}&emailCode=` + a), PlatformSdkServer_1.PlatformSdkServer
+                .BindAccountThenLogin(t, e)
+        } else LauncherLog_1.LauncherLog.Error(
+            "[PlatformSdkNew][PlayStation5Sdk] BindAccountThenLogin failed, empty authCode"), e(
+            "PsnAuthFail", !1, !1, void 0)
     }
     SetServerCommonParam() {
         var t = PlatformSdkConfig_1.PlatformSdkConfig.GetProductId(),
@@ -146,26 +196,36 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
             r = PlatformSdkConfig_1.PlatformSdkConfig.GetPlatform(),
             a = PlatformSdkConfig_1.PlatformSdkConfig.GetSdkVersion(),
             i = PlatformSdkConfig_1.PlatformSdkConfig.GetChannelId();
-        PlatformSdkServer_1.PlatformSdkServer.InitCommonParam(`productId=${t}&projectId=${e}&deviceNum=${this.GetDeviceId()}&platform=${r}&sdkVersion=${a}&channelId=` + i)
+        PlatformSdkServer_1.PlatformSdkServer.InitCommonParam(
+            `productId=${t}&projectId=${e}&deviceNum=${this.GetDeviceId()}&platform=${r}&sdkVersion=${a}&channelId=` +
+            i)
     }
     GetUserId() {
         return ue_1.KuroStaticPS5Library.GetUserId()
     }
     async Bsh() {
         var t;
-        return "" === this.wsh && (t = (await this.GetSdkAccountId([this.GetUserId()])).get(this.GetUserId())) && (this.wsh = t), this.wsh
+        return "" === this.wsh && (t = (await this.GetSdkAccountId([this.GetUserId()]))
+            .get(this.GetUserId())) && (this.wsh = t), this.wsh
     }
     GetPrivacyAgreeState() {
         var t, e;
-        return !!this.V3a || !!(e = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState)) && (t = this.qsl(), !!(e = e.get(this.GetUserId()))) && ((e = e.get(t)) && ue_1.KuroStaticPS5Library.AddCacheMapElement(CACHEAGREEKEY, AGREEVALUE), e)
+        return !!this.V3a || !!(e = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1
+            .ELauncherStorageGlobalKey.UserProtocolAgreeState)) && (t = this.qsl(), !!(e = e.get(this
+            .GetUserId()))) && ((e = e.get(t)) && ue_1.KuroStaticPS5Library.AddCacheMapElement(
+            CACHEAGREEKEY, AGREEVALUE), e)
     }
     SavePrivacyAgreeState(t) {
         var e = new PlatformSdkReportData_1.PlatformReportAgreementClick;
         this.ReportToThirdParty(e);
-        let r = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState);
+        let r = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey
+            .UserProtocolAgreeState);
         r = r || new Map;
         e = this.qsl();
-        r.get(this.GetUserId()) || r.set(this.GetUserId(), new Map), r.get(this.GetUserId()).set(e, t), LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState, r), ue_1.KuroStaticPS5Library.AddCacheMapElement(CACHEAGREEKEY, AGREEVALUE)
+        r.get(this.GetUserId()) || r.set(this.GetUserId(), new Map), r.get(this.GetUserId())
+            .set(e, t), LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1
+                .ELauncherStorageGlobalKey.UserProtocolAgreeState, r), ue_1.KuroStaticPS5Library
+            .AddCacheMapElement(CACHEAGREEKEY, AGREEVALUE)
     }
     async GetSdkOnlineId(t) {
         const r = new Map;
@@ -177,20 +237,25 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     }
     async GetSdkBlockingUser() {
         var t = Date.now();
-        return t - this.zza < 12e4 && this.uSl ? LauncherLog_1.LauncherLog.Debug("频繁调用，直接返回缓存的屏蔽用户列表") : (this.zza = t, LauncherLog_1.LauncherLog.Debug("GetSdkBlockingUser"), this.Yza = new Map, await new Promise(a => {
-            const i = t => {
-                (0, puerts_1.releaseManualReleaseDelegate)(i);
-                var e = t;
-                if (LauncherLog_1.LauncherLog.Debug("当前获取的blockingUser", ["num", e.blockUsers.Num()]), e && e.blockUsers) {
-                    var r = e.blockUsers.Num();
-                    for (let t = 0; t < r; t++) this.Yza.set(e.blockUsers.Get(t), !0)
-                }
-                this.uSl = !0, a(this.Yza)
-            };
-            var t = (0, puerts_1.$ref)(0),
-                e = (0, puerts_1.$ref)(SDKMAXBLOCKUSER);
-            ue_1.KuroStaticPS5Library.GetBlockUserListAsync(t, e, (0, puerts_1.toManualReleaseDelegate)(i))
-        })), this.Yza
+        return t - this.zza < 12e4 && this.uSl ? LauncherLog_1.LauncherLog.Debug("频繁调用，直接返回缓存的屏蔽用户列表") : (this
+            .zza = t, LauncherLog_1.LauncherLog.Debug("GetSdkBlockingUser"), this.Yza = new Map,
+            await new Promise(a => {
+                const i = t => {
+                    (0, puerts_1.releaseManualReleaseDelegate)(i);
+                    var e = t;
+                    if (LauncherLog_1.LauncherLog.Debug("当前获取的blockingUser", ["num", e.blockUsers
+                            .Num()
+                        ]), e && e.blockUsers) {
+                        var r = e.blockUsers.Num();
+                        for (let t = 0; t < r; t++) this.Yza.set(e.blockUsers.Get(t), !0)
+                    }
+                    this.uSl = !0, a(this.Yza)
+                };
+                var t = (0, puerts_1.$ref)(0),
+                    e = (0, puerts_1.$ref)(SDKMAXBLOCKUSER);
+                ue_1.KuroStaticPS5Library.GetBlockUserListAsync(t, e, (0, puerts_1
+                    .toManualReleaseDelegate)(i))
+            })), this.Yza
     }
     async GetSdkAccountId(t) {
         const r = new Map;
@@ -222,7 +287,8 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     async GetPlayStationAccountId(e) {
         return new Promise(t => {
             t({
-                AccountId: ue_1.KuroStaticPS5Library.GetAccountIdByUserId((0, puerts_1.$ref)(e)),
+                AccountId: ue_1.KuroStaticPS5Library.GetAccountIdByUserId((0, puerts_1.$ref)(
+                    e)),
                 ResultCode: 0
             })
         })
@@ -246,11 +312,13 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
         return !0
     }
     GetSdkFriendOnlyState() {
-        var t = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.PlayStationFriendOnly);
+        var t = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey
+            .PlayStationFriendOnly);
         return t || !1
     }
     SaveSdkFriendOnlyState(t) {
-        LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.PlayStationFriendOnly, t)
+        LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey
+            .PlayStationFriendOnly, t)
     }
     GetProductId() {
         return PlatformSdkConfig_1.PlatformSdkConfig.GetProductId()
@@ -259,7 +327,8 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
         const r = () => {
             e?.(), this.OnWebViewCloseCallBack?.()
         };
-        LauncherLog_1.LauncherLog.Info("OpenWebView", ["url", t]), ue_1.KuroStaticPS5Library.OpenWebBrowser((0, puerts_1.$ref)(t)), this.ksl(() => this.PollWebViewClose() ? (r(), -1) : 0)
+        LauncherLog_1.LauncherLog.Info("OpenWebView", ["url", t]), ue_1.KuroStaticPS5Library.OpenWebBrowser((0,
+            puerts_1.$ref)(t)), this.ksl(() => this.PollWebViewClose() ? (r(), -1) : 0)
     }
     CloseWebView() {
         ue_1.KuroStaticPS5Library.CloseWebBrowser()
@@ -285,9 +354,10 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     async fFa() {
         return new Promise(e => {
             var t = Date.now();
-            3e4 < t - this.pFa ? (this.pFa = t, t = UE.NewArray(UE.ProductData), this.VHC(0, this.FHC, t, t => {
-                this.gFa = t, e(this.gFa)
-            })) : e(this.gFa)
+            3e4 < t - this.pFa ? (this.pFa = t, t = UE.NewArray(UE.ProductData), this.VHC(0, this.FHC,
+                t, t => {
+                    this.gFa = t, e(this.gFa)
+                })) : e(this.gFa)
         })
     }
     VHC(t, e, r, a) {
@@ -298,49 +368,72 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     async QueryProductInfo(e) {
         var t = new PlatformSdkReportData_1.PlatformReportGetEntitlementLabelList,
             r = (this.ReportToThirdParty(t), await this.fFa());
-        if (!r || 0 === r.Num()) return LauncherLog_1.LauncherLog.Error("[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo error, psnProducts is empty"), (t = new PlatformSdkReportData_1.PlatformReportGetEntitlementLabelListFail).code = "-1", t.msg = "psnProducts is empty", this.ReportToThirdParty(t), {
-            FailReason: "psnProducts is empty",
-            NeedReLogin: !1,
-            DataList: void 0
-        };
+        if (!r || 0 === r.Num()) return LauncherLog_1.LauncherLog.Error(
+                "[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo error, psnProducts is empty"), (t =
+                new PlatformSdkReportData_1.PlatformReportGetEntitlementLabelListFail)
+            .code = "-1", t.msg = "psnProducts is empty", this.ReportToThirdParty(t), {
+                FailReason: "psnProducts is empty",
+                NeedReLogin: !1,
+                DataList: void 0
+            };
         for (let t = 0; t < r.Num(); t++) {
             var a = r.Get(t);
-            LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo psnProducts", ["index", t], ["id", a.id], ["displayName", a.displayName], ["displayPrice", a.displayPrice])
+            LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo psnProducts", [
+                "index", t
+            ], ["id", a.id], ["displayName", a.displayName], ["displayPrice", a.displayPrice])
         }
         let i = "";
         var o = e.length;
         for (let t = 0; t < o; t++) i += e[t], t !== o - 1 && (i += ",");
         var t = new PlatformSdkReportData_1.PlatformReportGetEntitlementLabelListSuccess,
-            t = (t.channel_goodsid = i, t.channel_goodsid_count = o, this.ReportToThirdParty(t), PlatformSdkConfig_1.PlatformSdkConfig.GetProductId()),
+            t = (t.channel_goodsid = i, t.channel_goodsid_count = o, this.ReportToThirdParty(t),
+                PlatformSdkConfig_1.PlatformSdkConfig.GetProductId()),
             n = PlatformSdkConfig_1.PlatformSdkConfig.GetVersion(),
             s = PlatformSdkConfig_1.PlatformSdkConfig.GetSdkVersion(),
             d = PlatformSdkServer_1.PlatformSdkServer.GeneratePayHeader(t, n, s),
             u = PlatformSdkConfig_1.PlatformSdkConfig.GetChannelId(),
             h = PlatformSdkConfig_1.PlatformSdkConfig.GetPlatformPkg(),
             _ = new PlatformSdkReportData_1.PlatformReportGetGoodsList,
-            [_, d, S] = (_.goodsid = i, _.goodsid_count = o, this.ReportToThirdParty(_), await PlatformSdkServer_1.PlatformSdkServer.QueryStoreProductsAsync(d, ["productId"], t, ["channelId"], u, ["dn"], this.GetDeviceId(), ["pkg"], h, ["vn"], n, ["svn"], s, ["plat"], 4, ["goodsIds"], i));
-        if (!S) return LauncherLog_1.LauncherLog.Error("[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo error, serverData is undefined"), {
+            [_, d, S] = (_.goodsid = i, _.goodsid_count = o, this.ReportToThirdParty(_),
+                await PlatformSdkServer_1.PlatformSdkServer.QueryStoreProductsAsync(d, ["productId"], t, [
+                    "channelId"
+                ], u, ["dn"], this.GetDeviceId(), ["pkg"], h, ["vn"], n, ["svn"], s, ["plat"], 4, [
+                    "goodsIds"
+                ], i));
+        if (!S) return LauncherLog_1.LauncherLog.Error(
+            "[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo error, serverData is undefined"), {
             FailReason: _,
             NeedReLogin: d,
             DataList: void 0
         };
-        LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo", ["serverData", S]);
+        LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo", ["serverData",
+        S]);
         let l = !1;
         var c = [];
         for (let t = 0; t < r.Num(); t++) {
             var P = r.Get(t);
             const m = P.id;
             var f, p = S.find(t => t.channelGoodsId === m);
-            p ? ((f = new PlatformSdkNew_1.DisplayProductInfo).GoodId = p.goodsId, f.Price = P.displayPrice, f.ChannelGoodId = m, f.GoodLabel = P.label, f.Desc = P.description, f.Name = P.displayName, c.push(f)) : (LauncherLog_1.LauncherLog.Error("[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo Error, PSN商品信息在SDK商品配置中找不到", ["PSN商品信息 psnId", m], ["PSN商品信息 displayName", P.displayName], ["PSN商品信息 displayPrice", P.displayPrice]), l = !0)
+            p ? ((f = new PlatformSdkNew_1.DisplayProductInfo)
+                .GoodId = p.goodsId, f.Price = P.displayPrice, f.ChannelGoodId = m, f.GoodLabel = P.label, f
+                .Desc = P.description, f.Name = P.displayName, c.push(f)) : (LauncherLog_1.LauncherLog
+                .Error("[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo Error, PSN商品信息在SDK商品配置中找不到", [
+                    "PSN商品信息 psnId", m
+                ], ["PSN商品信息 displayName", P.displayName], ["PSN商品信息 displayPrice", P.displayPrice]), l = !0
+                )
         }
         if (l) {
             LauncherLog_1.LauncherLog.Error("QueryProductInfo Error, PSN商品信息与SDK商品配置不一致", ["SDK商品列表", S]);
             for (let t = 0; t < r.Num(); t++) {
                 var k = r.Get(t);
-                LauncherLog_1.LauncherLog.Info("[PlatformSdkNew][PlayStation5Sdk] PSN商品列表", ["index", t], ["id", k.id], ["displayName", k.displayName], ["displayPrice", k.displayPrice])
+                LauncherLog_1.LauncherLog.Info("[PlatformSdkNew][PlayStation5Sdk] PSN商品列表", ["index", t], ["id",
+                    k.id
+                ], ["displayName", k.displayName], ["displayPrice", k.displayPrice])
             }
         }
-        return LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo result", ["resultList", c]), {
+        return LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] QueryProductInfo result", [
+            "resultList", c
+        ]), {
             FailReason: _,
             NeedReLogin: !1,
             DataList: c
@@ -348,8 +441,11 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     }
     OpenCheckoutDialog(t, e, r) {
         var a = new PlatformSdkReportData_1.PlatformReportOpenPsnCheckOut,
-            r = (a.product_id = r, a.goodsId = e, a.psnenvlssuer = this.CFa.IssuerId.toString(), this.Szl = r, this.Mzl = e, this.ReportToThirdParty(a), ue_1.KuroStaticPS5Library.OpenCheckoutDialog((0, puerts_1.$ref)(t)));
-        return LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] OpenCheckoutDialog", ["ret", r]), 0 === r
+            r = (a.product_id = r, a.goodsId = e, a.psnenvlssuer = this.CFa.IssuerId.toString(), this.Szl = r,
+                this.Mzl = e, this.ReportToThirdParty(a), ue_1.KuroStaticPS5Library.OpenCheckoutDialog((0,
+                    puerts_1.$ref)(t)));
+        return LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew][PlayStation5Sdk] OpenCheckoutDialog", ["ret",
+            r]), 0 === r
     }
     PollCheckoutDialogResult() {
         switch (ue_1.KuroStaticPS5Library.PollCheckoutDialogResult()) {
@@ -363,7 +459,8 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     }
     Vsl() {
         var t = new PlatformSdkReportData_1.PlatformReportClosePsnCheckOut;
-        t.product_id = this.Szl, t.goodsId = this.Mzl, t.psnenvlssuer = this.CFa.IssuerId.toString(), this.ReportToThirdParty(t)
+        t.product_id = this.Szl, t.goodsId = this.Mzl, t.psnenvlssuer = this.CFa.IssuerId.toString(), this
+            .ReportToThirdParty(t)
     }
     RequestCheckoutProduct(t, e, r) {
         var a = PlatformSdkConfig_1.PlatformSdkConfig.GetProductId(),
@@ -373,7 +470,11 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
             s = PlatformSdkConfig_1.PlatformSdkConfig.GetChannelId(),
             d = PlatformSdkConfig_1.PlatformSdkConfig.GetPlatformPkg(),
             u = this.CFa.IssuerId;
-        PlatformSdkServer_1.PlatformSdkServer.RequestCheckoutProduct(r, u, e, n, ["productId"], a, ["channelId"], s, ["dn"], this.GetDeviceId(), ["pkg"], d, ["vn"], i, ["svn"], o, ["plat"], 4, ["access_token"], t.AccessToken, ["psnEnvIssuerId"], this.CFa.IssuerId, ["serverId"], t.ServerId, ["serverName"], t.ServerName, ["roleId"], t.RoleId, ["roleName"], t.RoleName)
+        PlatformSdkServer_1.PlatformSdkServer.RequestCheckoutProduct(r, u, e, n, ["productId"], a, [
+            "channelId"], s, ["dn"], this.GetDeviceId(), ["pkg"], d, ["vn"], i, ["svn"], o, ["plat"], 4, [
+                "access_token"
+            ], t.AccessToken, ["psnEnvIssuerId"], this.CFa.IssuerId, ["serverId"], t.ServerId, [
+                "serverName"], t.ServerName, ["roleId"], t.RoleId, ["roleName"], t.RoleName)
     }
     NeedConfirmSdkProductInfo() {
         return !0
@@ -396,15 +497,18 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
                     3 === (this.xsl = t) && this.TerminateMessageBox()
                 }), 3 === this.xsl ? -1 : 0)))
             };
-            ue_1.KuroStaticPS5Library.OpenMessageDialog((0, puerts_1.$ref)(t), a, i, (0, puerts_1.toManualReleaseDelegate)(r))
+            ue_1.KuroStaticPS5Library.OpenMessageDialog((0, puerts_1.$ref)(t), a, i, (0, puerts_1
+                .toManualReleaseDelegate)(r))
         })
     }
     GetCommunicationRestricted(t, r) {
         t || r(0);
         const a = (t, e) => {
-            (0, puerts_1.releaseManualReleaseDelegate)(a), LauncherLog_1.LauncherLog.Debug("GetCommunicationRestricted", ["ret", t]), r(1 === e ? 1 : 0)
+            (0, puerts_1.releaseManualReleaseDelegate)(a), LauncherLog_1.LauncherLog.Debug(
+                "GetCommunicationRestricted", ["ret", t]), r(1 === e ? 1 : 0)
         };
-        ue_1.KuroStaticPS5Library.GetCommunicationRestrictionStatusAsync((0, puerts_1.$ref)(t), (0, puerts_1.toManualReleaseDelegate)(a))
+        ue_1.KuroStaticPS5Library.GetCommunicationRestrictionStatusAsync((0, puerts_1.$ref)(t), (0, puerts_1
+            .toManualReleaseDelegate)(a))
     }
     async GetCommunicationRestrictedAsync(t) {
         return new Promise(e => {
@@ -448,29 +552,39 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     IsPlatformNetworkReachable() {
         var t = this.GetUserId(),
             e = (0, puerts_1.$ref)(0);
-        return 0 !== ue_1.KuroStaticPS5Library.SceNpGetNpReachabilityState((0, puerts_1.$ref)(t), e) ? (LauncherLog_1.LauncherLog.Error("[PlatformSdkNew][PlayStation5Sdk] SceNpGetNpReachabilityState failed"), !1) : 2 === (0, puerts_1.$unref)(e)
+        return 0 !== ue_1.KuroStaticPS5Library.SceNpGetNpReachabilityState((0, puerts_1.$ref)(t), e) ? (
+            LauncherLog_1.LauncherLog.Error(
+                "[PlatformSdkNew][PlayStation5Sdk] SceNpGetNpReachabilityState failed"), !1) : 2 === (0,
+            puerts_1.$unref)(e)
     }
     async GetTargetRelation(t) {
         const e = await this.Bsh();
-        let r = t.filter(t => t !== e).filter(t => !this.Vrh.has(t));
+        let r = t.filter(t => t !== e)
+            .filter(t => !this.Vrh.has(t));
         if (0 === r.length) return this.Vrh;
-        if (0 === (r = r.filter(t => "" !== t)).length) return this.Vrh;
+        if (0 === (r = r.filter(t => "" !== t))
+            .length) return this.Vrh;
         const a = r.join(",");
-        if (LauncherLog_1.LauncherLog.Debug("GetTargetRelation", ["checkStr", a]), this.Hrh.has(a)) return LauncherLog_1.LauncherLog.Debug("重复获取,等待任务结束"), await this.Hrh.get(a), LauncherLog_1.LauncherLog.Debug("任务结束"), this.Vrh;
+        if (LauncherLog_1.LauncherLog.Debug("GetTargetRelation", ["checkStr", a]), this.Hrh.has(a))
+        return LauncherLog_1.LauncherLog.Debug("重复获取,等待任务结束"), await this.Hrh.get(a), LauncherLog_1
+            .LauncherLog.Debug("任务结束"), this.Vrh;
         t = new Promise(t => {
             this.jrh.set(a, t)
         });
         LauncherLog_1.LauncherLog.Debug("开始获取任务"), this.Hrh.set(a, t);
         const i = this.ZAa("psn:s2s openid id_token:psn.basic_claims");
         return i ? (LauncherLog_1.LauncherLog.Debug("AuthCode", ["authCode", i]), new Promise(r => {
-            var t = `&access_token=${this.CurrentAccessToken}&psnEnvIssuerId=${i?.IssuerId}&accountIds=` + a;
+            var t =
+                `&access_token=${this.CurrentAccessToken}&psnEnvIssuerId=${i?.IssuerId}&accountIds=` +
+                a;
             PlatformSdkServer_1.PlatformSdkServer.GetSdkRelation(t, (t, e) => {
                 t && e && e.data && e.data.blockList && e.data.blockList.forEach(t => {
                     var e = t.isBlocked || t.isBlocking;
                     this.Vrh.set(t.accountId, e ? 5 : 0)
                 }), this.jrh.get(a)(this.Vrh), r(this.Vrh)
             })
-        })) : (LauncherLog_1.LauncherLog.Error("[PlatformSdkNew][PlayStation5Sdk] Login failed, empty authCode"), this.Vrh)
+        })) : (LauncherLog_1.LauncherLog.Error(
+            "[PlatformSdkNew][PlayStation5Sdk] Login failed, empty authCode"), this.Vrh)
     }
     GetIfNeedQueryProductInfoForce() {
         return !1
@@ -479,7 +593,8 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
         const e = "&actionType=PSN_EMAIL_LOGIN&emailTo=" + t;
         return new Promise(i => {
             PlatformSdkServer_1.PlatformSdkServer.RequestEmailAddressCode(e, (t, e, r, a) => {
-                LauncherLog_1.LauncherLog.Debug("RequestEmailCode", ["success", t], ["msg", r], ["timestamp", a]);
+                LauncherLog_1.LauncherLog.Debug("RequestEmailCode", ["success", t], ["msg", r],
+                    ["timestamp", a]);
                 a = new PlatformSdkNew_1.RequestEmailCodeResponse;
                 a.Code = e, a.Msg = r, a.IfSuccess = t, i(a)
             })
@@ -501,7 +616,9 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
             h = this.GetDeviceId(),
             _ = PlatformSdkConfig_1.PlatformSdkConfig.GetSdkVersion(),
             S = this.GetRunningOnlyCode(),
-            r = r + `?__e__=1&accessToken=${u}&response_type=code&redirect_uri=1&language=${s}&isSDK=1&pkg=${d}&userID=${t}&client_id=${a}&deviceNum=${h}&gameName=${this.GetGameName()}&channelId=${n}&productId=${i}&accountType=0&projectId=${o}&sdkVersion=${_}&loginId=` + S;
+            r = r +
+            `?__e__=1&accessToken=${u}&response_type=code&redirect_uri=1&language=${s}&isSDK=1&pkg=${d}&userID=${t}&client_id=${a}&deviceNum=${h}&gameName=${this.GetGameName()}&channelId=${n}&productId=${i}&accountType=0&projectId=${o}&sdkVersion=${_}&loginId=` +
+            S;
         LauncherLog_1.LauncherLog.Info("打开用户中心开始", ["url", r]), this.OpenWebView(r, () => {
             LauncherLog_1.LauncherLog.Info("打开用户中心结束"), e?.()
         })
@@ -509,7 +626,11 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     OpenCustomerService() {
         var t, e, r, a = new PlatformSdkReportData_1.PlatformReportClickCustomerService,
             a = (this.ReportToThirdParty(a), PlatformSdkServer_1.PlatformSdkServer.IsCustomerServiceEnable);
-        a ? (a = PlatformSdkConfig_1.PlatformSdkConfig.GetCustomServiceUrl(), t = PlatformSdkConfig_1.PlatformSdkConfig.GetChannelId(), e = this.qsl(), r = this.CurrentAccessToken, a = a + `?channel_id=${t}&language=${e}&game_id=${this.GetGameId()}&token=${r}&islogin=1&source=psn`, LauncherLog_1.LauncherLog.Info("打开客服", ["url", a]), this.OpenWebView(a)) : LauncherLog_1.LauncherLog.Info("关闭了客服")
+        a ? (a = PlatformSdkConfig_1.PlatformSdkConfig.GetCustomServiceUrl(), t = PlatformSdkConfig_1
+                .PlatformSdkConfig.GetChannelId(), e = this.qsl(), r = this.CurrentAccessToken, a = a +
+                `?channel_id=${t}&language=${e}&game_id=${this.GetGameId()}&token=${r}&islogin=1&source=psn`,
+                LauncherLog_1.LauncherLog.Info("打开客服", ["url", a]), this.OpenWebView(a)) : LauncherLog_1
+            .LauncherLog.Info("关闭了客服")
     }
     ReportToServer(t, e) {
         var r = JSON.stringify(e),
@@ -517,26 +638,36 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
             i = e.roleName,
             o = e.serverId,
             n = e.serverName;
-        PlatformSdkReportData_1.PlatformSdkReportBaseData.InitSdkRoleValue(a, i, o, n), PlatformSdkServer_1.PlatformSdkServer.RequestReportData(this.CurrentAccessToken, r, (t, e, r) => {
-            LauncherLog_1.LauncherLog.Debug("ReportToServer", ["code", t], ["msg", e], ["timestamp", r])
-        }), 0 === t ? (a = new PlatformSdkReportData_1.PlatformReportCreateRole, this.ReportToThirdParty(a)) : 2 === t ? (i = new PlatformSdkReportData_1.PlatformReportUpgradeRole, this.ReportToThirdParty(i)) : 1 === t && ((o = new PlatformSdkReportData_1.PlatformReportLoginRole).level = e.roleLevel, this.ReportToThirdParty(o))
+        PlatformSdkReportData_1.PlatformSdkReportBaseData.InitSdkRoleValue(a, i, o, n), PlatformSdkServer_1
+            .PlatformSdkServer.RequestReportData(this.CurrentAccessToken, r, (t, e, r) => {
+                LauncherLog_1.LauncherLog.Debug("ReportToServer", ["code", t], ["msg", e], ["timestamp", r])
+            }), 0 === t ? (a = new PlatformSdkReportData_1.PlatformReportCreateRole, this.ReportToThirdParty(
+            a)) : 2 === t ? (i = new PlatformSdkReportData_1.PlatformReportUpgradeRole, this.ReportToThirdParty(
+                i)) : 1 === t && ((o = new PlatformSdkReportData_1.PlatformReportLoginRole)
+                .level = e.roleLevel, this.ReportToThirdParty(o))
     }
     ReportToThirdParty(t) {
         this.DataReportInitState ? this.jhl(t) : this.Bsl.push(t)
     }
     jhl(t) {
         var e;
-        PlatformSdkServer_1.PlatformSdkServer.IsReportEnable ? (e = t.GetReportEventName(), t = t.GetReportData(), LauncherLog_1.LauncherLog.Debug("ReportToThirdParty", ["eventName", e], ["data", t]), cpp_1.FThinkingAnalyticsForPuerts.Track(e, t, this.Psl), cpp_1.FKuroAnalyticsForPuerts.Track(e, t, this.Psl)) : LauncherLog_1.LauncherLog.Debug("关闭了数数上报")
+        PlatformSdkServer_1.PlatformSdkServer.IsReportEnable ? (e = t.GetReportEventName(), t = t
+            .GetReportData(), LauncherLog_1.LauncherLog.Debug("ReportToThirdParty", ["eventName", e], [
+                "data", t
+            ]), cpp_1.FThinkingAnalyticsForPuerts.Track(e, t, this.Psl), cpp_1.FKuroAnalyticsForPuerts
+            .Track(e, t, this.Psl)) : LauncherLog_1.LauncherLog.Debug("关闭了数数上报")
     }
     NotifyCurrentLanguage(t) {
         var e = new PlatformSdkReportData_1.PlatformReportGetGameLanguage;
-        this.ReportToThirdParty(e), PlatformSdkReportData_1.PlatformSdkReportBaseData.ChangeLanguage(t), PlatformSdkServer_1.PlatformSdkServer.SetLanguage(t), this.wsl = t
+        this.ReportToThirdParty(e), PlatformSdkReportData_1.PlatformSdkReportBaseData.ChangeLanguage(t),
+            PlatformSdkServer_1.PlatformSdkServer.SetLanguage(t), this.wsl = t
     }
     qsl() {
         return "" === this.wsl ? LauncherLanguageLib_1.LauncherLanguageLib.GetPackageLanguage() : this.wsl
     }
     BlockServerArea() {
-        return "Development" !== cpp_1.KuroApplication.GetAppReleaseType() && (LauncherLog_1.LauncherLog.Info("开启了锁区，注意服务器列表配置（将CDN服务器region字段修改成当前国家码可显示）"), !0)
+        return "Development" !== cpp_1.KuroApplication.GetAppReleaseType() && (LauncherLog_1.LauncherLog.Info(
+            "开启了锁区，注意服务器列表配置（将CDN服务器region字段修改成当前国家码可显示）"), !0)
     }
     GetChannelId() {
         return PlatformSdkConfig_1.PlatformSdkConfig.GetChannelId()

@@ -15,10 +15,12 @@ class WeekCardViewModel {
         this.w60 = e
     }
     Oov() {
-        return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_NewPlayerSupportActivityV2)
+        return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks
+            .Proto_NewPlayerSupportActivityV2)
     }
     b60() {
-        if (1 === this.w60) return (this.Oov()?.ActivityData?.GetConfiguredWeekCardIds() ?? [])[0] ?? 0;
+        if (1 === this.w60) return (this.Oov()
+            ?.ActivityData?.GetConfiguredWeekCardIds() ?? [])[0] ?? 0;
         for (const r of ModelManager_1.ModelManager.PayGiftModel.GetPayGiftDataByType(7)) {
             var e = ConfigManager_1.ConfigManager.WeekCardConfig.GetWeekConfigByPayGiftId(r.Id);
             if (e && 0 === ModelManager_1.ModelManager.WeekCardModel.Classify(e.Id)) return e.Id
@@ -44,40 +46,50 @@ class WeekCardViewModel {
         return !!r && (e = TimeUtil_1.TimeUtil.GetServerTime()) >= r.BeginTime && r.EndTime > e
     }
     IsBuy() {
-        return this.GetTargetCard()?.GetHasBuyWeekCard() ?? !1
+        return this.GetTargetCard()
+            ?.GetHasBuyWeekCard() ?? !1
     }
     IsBuyOpen() {
         return this.A60()
     }
     IsInRewardStage() {
-        return this.GetTargetCard()?.GetIsWeekCardInRewardStage() ?? !1
+        return this.GetTargetCard()
+            ?.GetIsWeekCardInRewardStage() ?? !1
     }
     IsKindOpen() {
         return this.IsBuy() ? this.IsInRewardStage() : this.A60()
     }
     GetCountDownLeftSec() {
         var e = this.GetTargetCard();
-        return e?.GetHasBuyWeekCard() ? TimeUtil_1.TimeUtil.SetTimeSecond(e.EndTimeStamp) - TimeUtil_1.TimeUtil.GetServerTime() : 1 === this.w60 ? (e = this.Oov()?.ActivityData) ? e.GetDisplayRemainEndTime() - TimeUtil_1.TimeUtil.GetServerTime() : 0 : (e = this.P60()) ? e.EndTime - TimeUtil_1.TimeUtil.GetServerTime() : 0
+        return e?.GetHasBuyWeekCard() ? TimeUtil_1.TimeUtil.SetTimeSecond(e.EndTimeStamp) - TimeUtil_1.TimeUtil
+            .GetServerTime() : 1 === this.w60 ? (e = this.Oov()
+                ?.ActivityData) ? e.GetDisplayRemainEndTime() - TimeUtil_1.TimeUtil.GetServerTime() : 0 : (e = this
+                .P60()) ? e.EndTime - TimeUtil_1.TimeUtil.GetServerTime() : 0
     }
     GetCountDownTextKey() {
         return this.IsBuy() ? "WeekCard_1005" : "WeekCard_1004"
     }
     GetWeekCardContentInfo(e) {
-        return this.GetTargetCard()?.GetWeekCardContentInfo(e)
+        return this.GetTargetCard()
+            ?.GetWeekCardContentInfo(e)
     }
     GetTotalRewardData() {
-        var e = this.GetTargetCard()?.GetAllWeekCardContentInfos() ?? [];
+        var e = this.GetTargetCard()
+            ?.GetAllWeekCardContentInfos() ?? [];
         const t = new Map;
         return e.forEach(e => {
-            Object.entries(e.gRf).forEach(([e, r]) => {
-                e = Number(e);
-                t.has(e) ? t.set(e, t.get(e) + r) : t.set(e, r)
-            })
-        }), Array.from(t.entries()).map(([e, r]) => ({
-            ItemId: e,
-            Count: r,
-            Tips: ""
-        })).sort((e, r) => e.ItemId - r.ItemId)
+                Object.entries(e.gRf)
+                    .forEach(([e, r]) => {
+                        e = Number(e);
+                        t.has(e) ? t.set(e, t.get(e) + r) : t.set(e, r)
+                    })
+            }), Array.from(t.entries())
+            .map(([e, r]) => ({
+                ItemId: e,
+                Count: r,
+                Tips: ""
+            }))
+            .sort((e, r) => e.ItemId - r.ItemId)
     }
     GetSendCostItemData() {
         var e = this.P60();
@@ -92,7 +104,8 @@ class WeekCardViewModel {
                         if (e) return {
                             Tips: "WeekCard_1009",
                             IconPath: t,
-                            Count: r.GetGoodsScore(e.GetGoodsData().Id)
+                            Count: r.GetGoodsScore(e.GetGoodsData()
+                                .Id)
                         }
                     }
                 }
@@ -100,23 +113,30 @@ class WeekCardViewModel {
         }
     }
     GetPrice() {
-        return (this.P60()?.GetPayShopGoods())?.GetDirectPriceText() ?? ""
+        return (this.P60()
+                ?.GetPayShopGoods())
+            ?.GetDirectPriceText() ?? ""
     }
     GetBuyButtonText() {
         return this.IsBuy() ? "WeekCard_1008" : "WeekCard_1007"
     }
     GetHelpGroupId() {
         var e = this.b60();
-        if (0 !== e) return ConfigManager_1.ConfigManager.WeekCardConfig.GetConfig(e)?.HelpGroupId
+        if (0 !== e) return ConfigManager_1.ConfigManager.WeekCardConfig.GetConfig(e)
+            ?.HelpGroupId
     }
     GetRedDotState() {
-        return this.GetTargetCard()?.GetWeekCardRedDotState() ?? !1
+        return this.GetTargetCard()
+            ?.GetWeekCardRedDotState() ?? !1
     }
     GetPayGiftId() {
-        return this.P60()?.Id
+        return this.P60()
+            ?.Id
     }
     GetPayShopGoodsId() {
-        return this.P60()?.GetPayShopGoods()?.GetGoodsId()
+        return this.P60()
+            ?.GetPayShopGoods()
+            ?.GetGoodsId()
     }
     async RequestInfo() {
         var e = this.b60();
@@ -126,13 +146,18 @@ class WeekCardViewModel {
         var e = this.b60(),
             r = 0 === e ? void 0 : ConfigManager_1.ConfigManager.WeekCardConfig.GetConfig(e),
             t = this.GetPayGiftId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周卡] VM.OnBuy", ["Kind", this.w60], ["TargetWeekCardId", e], ["ConfigPayGiftId", r?.PayGiftId ?? -1], ["ResolvedGiftId", t ?? -1]), void 0 !== t && ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(t)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周卡] VM.OnBuy", ["Kind", this.w60], [
+                "TargetWeekCardId", e
+            ], ["ConfigPayGiftId", r?.PayGiftId ?? -1], ["ResolvedGiftId", t ?? -1]), void 0 !== t &&
+            ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(t)
     }
     async OnReceiveReward(e) {
         return ControllerHolder_1.ControllerHolder.WeekCardController.RequestWeekCardReward(e)
     }
     OnAfterShow() {
-        (this.P60()?.GetPayShopGoods())?.SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime())
+        (this.P60()
+            ?.GetPayShopGoods())
+        ?.SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime())
     }
 }
 exports.WeekCardViewModel = WeekCardViewModel;

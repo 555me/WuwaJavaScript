@@ -11,14 +11,17 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     DockyardItemBlockOriginalData_1 = require("./Base/DockyardItemBlockOriginalData");
 class DockyardModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.xXl = new Map, this.AXl = new Map, this.RXl = new DockyardBackpackOriginalData_1.DockyardBackpackOriginalData, this.IsPrintLog = !0, this.IsNeedShowExitConfirmBox = !0, this.FishingCabinShape = 0
+        super(...arguments), this.xXl = new Map, this.AXl = new Map, this.RXl =
+            new DockyardBackpackOriginalData_1.DockyardBackpackOriginalData, this.IsPrintLog = !0, this
+            .IsNeedShowExitConfirmBox = !0, this.FishingCabinShape = 0
     }
     get IsTrawlOpen() {
         return ModelManager_1.ModelManager.FishingModel.GetFishingTechUnlockByEffectType(12)
     }
     get TrawlSize() {
         var e = ModelManager_1.ModelManager.FishingModel.GetFishingCurrentLevelTechEffectByEffectType(12);
-        return 0 < e ? ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(e).Params[0] : 0
+        return 0 < e ? ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(e)
+            .Params[0] : 0
     }
     SetTrawlDataListFromServer(e) {
         this.xXl.clear();
@@ -67,10 +70,13 @@ class DockyardModel extends ModelBase_1.ModelBase {
         return this.RXl.GetBackpackItemList()
     }
     AddListItemReadFlag(e) {
-        ModelManager_1.ModelManager.NewFlagModel?.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.DockyardListItemRead, e), ModelManager_1.ModelManager.NewFlagModel?.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.DockyardListItemRead)
+        ModelManager_1.ModelManager.NewFlagModel?.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .DockyardListItemRead, e), ModelManager_1.ModelManager.NewFlagModel?.SaveNewFlagConfig(
+            LocalStorageDefine_1.ELocalStoragePlayerKey.DockyardListItemRead)
     }
     CheckListItemReadFlag(e) {
-        return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.DockyardListItemRead, e)
+        return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .DockyardListItemRead, e)
     }
     get IsQuicklySellOpen() {
         return 0 !== this.RXl.QuicklySellDataId
@@ -82,7 +88,8 @@ class DockyardModel extends ModelBase_1.ModelBase {
         this.SetDockyardData(e.OT_)
     }
     SetDockyardData(e) {
-        this.UXl(e.$T_), this.RXl.SetBackpackDataListFromServer(e.HT_), this.RXl.SetQuicklySellData(e.WT_, e.XT_), this.SetTrawlDataListFromServer(e.QT_), this.wXl(e.KT_), this.RXl.RefreshPosData()
+        this.UXl(e.$T_), this.RXl.SetBackpackDataListFromServer(e.HT_), this.RXl.SetQuicklySellData(e.WT_, e
+            .XT_), this.SetTrawlDataListFromServer(e.QT_), this.wXl(e.KT_), this.RXl.RefreshPosData()
     }
     UpdateDockyardData(e) {
         this.SetDockyardData(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Dockyard", 10, "船舱数据刷新")
@@ -111,7 +118,8 @@ class DockyardModel extends ModelBase_1.ModelBase {
     }
     get ShopId() {
         var e = ModelManager_1.ModelManager.FishingModel.DockId;
-        return ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortConfig(e).ShopId
+        return ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortConfig(e)
+            .ShopId
     }
 }
 exports.DockyardModel = DockyardModel;

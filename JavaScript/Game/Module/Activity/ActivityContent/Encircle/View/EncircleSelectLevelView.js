@@ -33,7 +33,9 @@ class EncircleSelectLevelView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetTitle(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Activity_107900002_Title") ?? ""), this.lqe.SetHelpBtnActive(!0), this.lqe.SetCloseCallBack(this.Vgt), this.lqe.SetHelpCallBack(this.pcr);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetTitle(MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew("Activity_107900002_Title") ?? ""), this.lqe
+            .SetHelpBtnActive(!0), this.lqe.SetCloseCallBack(this.Vgt), this.lqe.SetHelpCallBack(this.pcr);
         var i = [];
         let r = 0;
         for (let e = 2; e <= 8; e++) {
@@ -57,7 +59,8 @@ class EncircleSelectLevelView extends UiViewBase_1.UiViewBase {
         }
         var t = i.length,
             o = this.Xbg.length;
-        for (let e = 0; e < o; e++) e < t ? (this.Xbg[e].RefreshView(i[e]), this.Xbg[e].SetUiActive(!0)) : this.Xbg[e].SetUiActive(!1)
+        for (let e = 0; e < o; e++) e < t ? (this.Xbg[e].RefreshView(i[e]), this.Xbg[e].SetUiActive(!0)) : this
+            .Xbg[e].SetUiActive(!1)
     }
     FNu() {
         var e = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
@@ -71,7 +74,8 @@ class EncircleSelectLevelView extends UiViewBase_1.UiViewBase {
                 o < 0 || t.OnLateUpdate.Bind(() => {
                     var e = 2 + r - 1,
                         e = this.GetItem(e);
-                    t.SetScrollProgress(1 - o + .15), t.OnLateUpdate.Unbind(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e, !0)
+                    t.SetScrollProgress(1 - o + .15), t.OnLateUpdate.Unbind(), ControllerHolder_1
+                        .ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e, !0)
                 })
             }
         }

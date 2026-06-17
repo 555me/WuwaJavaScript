@@ -18,7 +18,9 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ComboTeachingDefine_1 = require("./ComboTeachingDefine");
 class ComboTeachingModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.AIt = 0, this.PIt = 0, this.xIt = !1, this.wIt = !1, this.nV1 = 0, this.bIt = 0, this.qIt = [], this.GIt = [], this.NIt = 0, this.OIt = !1, this.kIt = !1, this.FIt = 0, this.cZ0 = !1
+        super(...arguments), this.AIt = 0, this.PIt = 0, this.xIt = !1, this.wIt = !1, this.nV1 = 0, this.bIt =
+            0, this.qIt = [], this.GIt = [], this.NIt = 0, this.OIt = !1, this.kIt = !1, this.FIt = 0, this
+            .cZ0 = !1
     }
     get BeforeJumpTime() {
         return this.FIt
@@ -107,7 +109,8 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
             e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e);
             t.HasTag(e) || t?.AddTag(e)
         }), this.AddBuffList.forEach(e => {
-            i?.GetBuffTotalStackById(e) && 0 < i?.GetBuffTotalStackById(e) && i?.RemoveBuff(e, -1, "ComboTeachingView.RefreshComboList")
+            i?.GetBuffTotalStackById(e) && 0 < i?.GetBuffTotalStackById(e) && i?.RemoveBuff(e, -1,
+                "ComboTeachingView.RefreshComboList")
         }), this.AddBuffList.length = 0, o.AddBuffID.forEach(e => {
             this.AddBuffList.push(e)
         }), this.AddBuffList.forEach(e => {
@@ -129,17 +132,21 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
                     t?.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
                 }), this.AddTagList.length = 0, e?.GetComponent(188));
             this.AddBuffList.forEach(e => {
-                o?.GetBuffTotalStackById(e) && 0 < o?.GetBuffTotalStackById(e) && o?.RemoveBuff(e, -1, "ComboTeachingView.OnBeforeDestroy")
+                o?.GetBuffTotalStackById(e) && 0 < o?.GetBuffTotalStackById(e) && o?.RemoveBuff(e, -1,
+                    "ComboTeachingView.OnBeforeDestroy")
             }), this.AddBuffList.length = 0
         }
     }
     CreateComboNodeInfo(e, t) {
-        const i = ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConditionConfig(t.CommandID[e]);
-        var o = ComboTeachingController_1.ComboTeachingController.GetSuccessChecker(i.CompleteCondition, i.CompleteParam);
+        const i = ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConditionConfig(t.CommandID[
+            e]);
+        var o = ComboTeachingController_1.ComboTeachingController.GetSuccessChecker(i.CompleteCondition, i
+            .CompleteParam);
         const r = [],
             s = [];
         i.FailedCondition.forEach((e, t) => {
-            var o = ComboTeachingController_1.ComboTeachingController.GetFailChecker(e, i.FailedParam[t]);
+            var o = ComboTeachingController_1.ComboTeachingController.GetFailChecker(e, i.FailedParam[
+                t]);
             switch (o.Type) {
                 case 0:
                     s.push(o);
@@ -164,7 +171,10 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
                 SuccessDelay: i.CompleteDelay,
                 FailDelay: i.FailDelay
             };
-        return a || (n = (a = t.KeyID[e].split(";")[0]).includes("#"), t = t.IconTagText.length > e && "" !== t.IconTagText[e], e = n ? Number(a.split("#")[1]) : 0, o.IsHoldAction = n, o.IsShowTag = t, o.HoldTotalTime = e, o.ActionInfo = n ? a.split("#")[0] : a), o
+        return a || (n = (a = t.KeyID[e].split(";")[0])
+            .includes("#"), t = t.IconTagText.length > e && "" !== t.IconTagText[e], e = n ? Number(a.split(
+                "#")[1]) : 0, o.IsHoldAction = n, o.IsShowTag = t, o.HoldTotalTime = e, o.ActionInfo = n ? a
+            .split("#")[0] : a), o
     }
     ResetComboConfig() {
         this.UseSkillId = 0, this.UseSkillTime = 0, this.NextAttr = !1, this.PreNextAttr = !1
@@ -172,22 +182,26 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
     CheckFailCondition(e, t) {
         var o = e.Config,
             e = e.Index;
-        return ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConditionConfig(o.CommandID[e]).FailedCondition.includes(t)
+        return ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConditionConfig(o.CommandID[e])
+            .FailedCondition.includes(t)
     }
     OnCurIndexChanged(e) {
         const o = e.Config;
         var t = e.Index,
-            t = ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConditionConfig(o.CommandID[t]),
+            t = ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConditionConfig(o.CommandID[
+                t]),
             i = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
             i = EntitySystem_1.EntitySystem.Get(i);
         if (0 < t.RemoveBuff.length) {
             var r = i?.GetComponent(188);
-            for (const n of t.RemoveBuff) r?.GetBuffTotalStackById(n) && 0 < r?.GetBuffTotalStackById(n) && r?.RemoveBuff(n, -1, "ComboTeachingView.OnNodeStart")
+            for (const n of t.RemoveBuff) r?.GetBuffTotalStackById(n) && 0 < r?.GetBuffTotalStackById(n) && r
+                ?.RemoveBuff(n, -1, "ComboTeachingView.OnNodeStart")
         }
         if (0 < t.RemoveBullet.length) {
             var i = ModelManager_1.ModelManager.BulletModel.GetBulletEntityMap(),
                 s = new Map;
-            for (const e of i) e[1].EntityData && s.set(e[1].GetBulletInfo().BulletRowName, e[1].EntityData.EntityId);
+            for (const e of i) e[1].EntityData && s.set(e[1].GetBulletInfo()
+                .BulletRowName, e[1].EntityData.EntityId);
             for (const a of t.RemoveBullet) {
                 let e = "",
                     t = !1;
@@ -203,16 +217,19 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
     CheckSummonBuffAdd(e) {
         var t = e.Config,
             o = e.Index,
-            t = ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConditionConfig(t.CommandID[o]),
+            t = ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConditionConfig(t.CommandID[
+                o]),
             o = t.SummonPos;
         if (0 === o) e.NeedTickSummon = !1;
         else {
             var i = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
-                i = PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(i, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, o);
+                i = PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(i, Protocol_1.Aki.Protocol.Summon.x3s
+                    .Proto_ESummonTypeConcomitantCustom, o);
             if (i) {
                 var r = i.Entity?.GetComponent(188);
                 if (r) {
-                    for (const s of t.SummonRemoveBuff) r.RemoveBuff(s, -1, "ComboTeachingView.SummonRemoveBuff");
+                    for (const s of t.SummonRemoveBuff) r.RemoveBuff(s, -1,
+                        "ComboTeachingView.SummonRemoveBuff");
                     for (const n of t.SummonAddBuff) r.AddBuff(n, {
                         InstigatorId: r.CreatureDataId,
                         Reason: "CombatTeachingView.SummonAddBuff"

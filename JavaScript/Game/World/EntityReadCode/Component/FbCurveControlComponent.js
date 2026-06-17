@@ -15,7 +15,10 @@ class FbCurveControlComponent {
     }
     get CurveControlConfig() {
         var t, o;
-        return !this.Zu1 && (this.Zu1 = !0, t = this.FbDataInternal.curveControlConfigType(), o = UnionCurveControlConfigHelper_1.UnionCurveControlConfigHelper.GetUnionCurveControlConfigObject(t)) && (this.ed1 = UnionCurveControlConfigHelper_1.UnionCurveControlConfigHelper.ReadUnionCurveControlConfig(t, this.FbDataInternal.curveControlConfig(o))), this.ed1
+        return !this.Zu1 && (this.Zu1 = !0, t = this.FbDataInternal.curveControlConfigType(), o =
+                UnionCurveControlConfigHelper_1.UnionCurveControlConfigHelper.GetUnionCurveControlConfigObject(t)
+                ) && (this.ed1 = UnionCurveControlConfigHelper_1.UnionCurveControlConfigHelper
+                .ReadUnionCurveControlConfig(t, this.FbDataInternal.curveControlConfig(o))), this.ed1
     }
 }
 exports.FbCurveControlComponent = FbCurveControlComponent;

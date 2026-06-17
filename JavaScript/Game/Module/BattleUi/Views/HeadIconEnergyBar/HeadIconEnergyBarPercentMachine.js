@@ -14,10 +14,13 @@ class HeadIconEnergyBarPercentMachine {
     }
     SetTargetPercent(t) {
         var s;
-        t !== this.Sst && (s = this.Sst, t > this.Sst ? (this.yst >= this.Sst && (this.XFt = this.A51), this.Sst = t, this.yst = Math.min(this.yst, t), this.Ist = (t - this.yst) / this.P51) : (this.Sst = t, this.yst = t, this.Ist = 0), this.x51?.(this.Sst, s))
+        t !== this.Sst && (s = this.Sst, t > this.Sst ? (this.yst >= this.Sst && (this.XFt = this.A51), this.Sst =
+            t, this.yst = Math.min(this.yst, t), this.Ist = (t - this.yst) / this.P51) : (this.Sst = t, this
+            .yst = t, this.Ist = 0), this.x51?.(this.Sst, s))
     }
     Update(t) {
-        return 0 !== this.Ist && (0 < this.XFt ? (this.XFt -= t, !1) : (this.yst += this.Ist * t, this.yst >= this.Sst && (this.yst = this.Sst, this.Ist = 0), !0))
+        return 0 !== this.Ist && (0 < this.XFt ? (this.XFt -= t, !1) : (this.yst += this.Ist * t, this.yst >= this
+            .Sst && (this.yst = this.Sst, this.Ist = 0), !0))
     }
     GetCurPercent() {
         return this.yst

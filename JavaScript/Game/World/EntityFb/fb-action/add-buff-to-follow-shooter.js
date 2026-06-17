@@ -11,10 +11,12 @@ class AddBuffToFollowShooter {
         return this.bb_pos = o, this.bb = t, this
     }
     static getRootAsAddBuffToFollowShooter(o, t) {
-        return (t || new AddBuffToFollowShooter).__init(o.readInt32(o.position()) + o.position(), o)
+        return (t || new AddBuffToFollowShooter)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsAddBuffToFollowShooter(o, t) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AddBuffToFollowShooter).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AddBuffToFollowShooter)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     buffIds(o) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -49,7 +51,8 @@ class AddBuffToFollowShooter {
         return o.endObject()
     }
     static createAddBuffToFollowShooter(o, t, r) {
-        return AddBuffToFollowShooter.startAddBuffToFollowShooter(o), AddBuffToFollowShooter.addBuffIds(o, t), AddBuffToFollowShooter.addFollowShooterId(o, r), AddBuffToFollowShooter.endAddBuffToFollowShooter(o)
+        return AddBuffToFollowShooter.startAddBuffToFollowShooter(o), AddBuffToFollowShooter.addBuffIds(o, t),
+            AddBuffToFollowShooter.addFollowShooterId(o, r), AddBuffToFollowShooter.endAddBuffToFollowShooter(o)
     }
 }
 exports.AddBuffToFollowShooter = AddBuffToFollowShooter;

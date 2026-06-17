@@ -19,7 +19,11 @@ const UE = require("ue"),
     YAW_MAX_ANGLE = 2 * ArtemisQteDefine_1.QTE_RING_ANGLE;
 class ArtemisQteProgressItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.GamePlayId = 0, this.GameInfo = void 0, this.RingInfo = void 0, this.cce = Rotator_1.Rotator.Create(), this.oVf = Rotator_1.Rotator.Create(), this.hc_ = Rotator_1.Rotator.Create(), this.cc_ = !1, this.Vbn = 0, this.uc_ = 0, this.K1t = 0, this.XZh = 0, this.YZh = 0, this.RotateMode = 0, this.PeriodAlphaTotalTime = 0, this.PeriodAlphaCurrentTime = 0, this.y7_ = new Map, this.Qfl = new Map, this.jfl = [], this.kzf = void 0, this.qzf = void 0, this.nVf = []
+        super(...arguments), this.GamePlayId = 0, this.GameInfo = void 0, this.RingInfo = void 0, this.cce =
+            Rotator_1.Rotator.Create(), this.oVf = Rotator_1.Rotator.Create(), this.hc_ = Rotator_1.Rotator
+            .Create(), this.cc_ = !1, this.Vbn = 0, this.uc_ = 0, this.K1t = 0, this.XZh = 0, this.YZh = 0, this
+            .RotateMode = 0, this.PeriodAlphaTotalTime = 0, this.PeriodAlphaCurrentTime = 0, this.y7_ = new Map,
+            this.Qfl = new Map, this.jfl = [], this.kzf = void 0, this.qzf = void 0, this.nVf = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,14 +39,17 @@ class ArtemisQteProgressItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(3).SetUIActive(!1)
+        this.GetItem(3)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.nVf.length = 0, this.y7_.clear(), this.Qfl.clear(), this.jfl.length = 0
     }
     Init(t, i) {
         this.GameInfo = i, this.RingInfo = this.GameInfo.GetRingInfo(), this.GamePlayId = t;
-        i = ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisQteConfigById(this.GamePlayId), this.K1t = Math.max(i.HitColdTime, MIN_ANIM_TIME), t = i.HiddenInterval[0], t = 2 * t + i.HiddenInterval[1];
+        i = ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisQteConfigById(this.GamePlayId), this
+            .K1t = Math.max(i.HitColdTime, MIN_ANIM_TIME), t = i.HiddenInterval[0], t = 2 * t + i
+            .HiddenInterval[1];
         0 < t && (this.PeriodAlphaTotalTime = t)
     }
     InitRing() {
@@ -65,22 +72,33 @@ class ArtemisQteProgressItem extends UiPanelBase_1.UiPanelBase {
                 h = (this.cce.Yaw = this.Gt_(e, i, s), this.GetItem(7));
             switch (this.RotateMode) {
                 case 0:
-                    h?.SetUIRelativeRotation(this.cce.ToUeRotator()), this.RingInfo.CurrentArrowStayCellIndex = this.Ft_();
+                    h?.SetUIRelativeRotation(this.cce.ToUeRotator()), this.RingInfo.CurrentArrowStayCellIndex =
+                        this.Ft_();
                     break;
                 case 1:
                     this.nVf.forEach(t => {
                         t = t?.GetRootItem();
                         t?.IsUIActiveSelf() && t.SetUIRelativeRotation(this.cce.ToUeRotator())
                     });
-                    for (const a of this.RingInfo.GetQteAreas().keys()) this.GetQteAreaTexture(a).SetUIRelativeRotation(this.cce.ToUeRotator());
-                    for (const n of this.RingInfo.GetPerfectAreas().keys()) this.GetPerfectAreaTexture(n).SetUIRelativeRotation(this.cce.ToUeRotator());
-                    this.RingInfo.CurrentArrowStayCellIndex = ArtemisQteDefine_1.QTE_RINGCELLCOUNT - this.Ft_() + 1
+                    for (const a of this.RingInfo.GetQteAreas()
+                            .keys()) this.GetQteAreaTexture(a)
+                        .SetUIRelativeRotation(this.cce.ToUeRotator());
+                    for (const n of this.RingInfo.GetPerfectAreas()
+                            .keys()) this.GetPerfectAreaTexture(n)
+                        .SetUIRelativeRotation(this.cce.ToUeRotator());
+                    this.RingInfo.CurrentArrowStayCellIndex = ArtemisQteDefine_1.QTE_RINGCELLCOUNT - this
+                    .Ft_() + 1
             }
             if (0 < this.PeriodAlphaTotalTime) {
                 var r = this.Nt_(this.PeriodAlphaCurrentTime);
-                for (const o of this.RingInfo.GetQteAreas().keys()) this.GetQteAreaTexture(o).SetAlpha(r);
-                for (const _ of this.RingInfo.GetPerfectAreas().keys()) this.GetPerfectAreaTexture(_).SetAlpha(r);
-                this.PeriodAlphaCurrentTime += t, this.PeriodAlphaCurrentTime >= this.PeriodAlphaTotalTime && (this.PeriodAlphaCurrentTime = 0)
+                for (const o of this.RingInfo.GetQteAreas()
+                        .keys()) this.GetQteAreaTexture(o)
+                    .SetAlpha(r);
+                for (const _ of this.RingInfo.GetPerfectAreas()
+                        .keys()) this.GetPerfectAreaTexture(_)
+                    .SetAlpha(r);
+                this.PeriodAlphaCurrentTime += t, this.PeriodAlphaCurrentTime >= this.PeriodAlphaTotalTime && (
+                    this.PeriodAlphaCurrentTime = 0)
             }
         }
     }
@@ -98,7 +116,10 @@ class ArtemisQteProgressItem extends UiPanelBase_1.UiPanelBase {
     }
     Gt_(t, i, e) {
         let s = this.cce.Yaw;
-        return this.RingInfo?.IsWholeRing ? s += t * (i * e) : ((s += t * (i * e)) < this.YZh && (s = this.YZh + 1, this.RingInfo.OnArrowDirectionReverse()), s > this.XZh && (s = this.XZh, this.RingInfo.OnArrowDirectionReverse())), 0 < s && (s -= ArtemisQteDefine_1.QTE_RING_ANGLE), s % YAW_MAX_ANGLE
+        return this.RingInfo?.IsWholeRing ? s += t * (i * e) : ((s += t * (i * e)) < this.YZh && (s = this.YZh +
+                1, this.RingInfo.OnArrowDirectionReverse()), s > this.XZh && (s = this.XZh, this.RingInfo
+                .OnArrowDirectionReverse())), 0 < s && (s -= ArtemisQteDefine_1.QTE_RING_ANGLE), s %
+            YAW_MAX_ANGLE
     }
     OnAreaClick(t, i) {
         switch (t) {
@@ -106,10 +127,13 @@ class ArtemisQteProgressItem extends UiPanelBase_1.UiPanelBase {
                 this.kzf = void 0, this.PlayAnim("Miss");
                 break;
             case 1:
-                this.PeriodAlphaCurrentTime = 0, this.kzf = void 0, this.qzf = "Success", this.StopTargetPlayingSequence("Perfect"), this.StopTargetPlayingSequence("Perfect_Light"), i && this.AnyTargetPlayAnim(t, "Success", i.ContinuousIndex, !0);
+                this.PeriodAlphaCurrentTime = 0, this.kzf = void 0, this.qzf = "Success", this
+                    .StopTargetPlayingSequence("Perfect"), this.StopTargetPlayingSequence("Perfect_Light"), i &&
+                    this.AnyTargetPlayAnim(t, "Success", i.ContinuousIndex, !0);
                 break;
             case 2:
-                this.PeriodAlphaCurrentTime = 0, this.kzf = "Perfect", this.qzf = "Perfect_Light", this.PlayAnim("Perfect"), i && this.AnyTargetPlayAnim(t, "Perfect_Light", i.ContinuousIndex, !1)
+                this.PeriodAlphaCurrentTime = 0, this.kzf = "Perfect", this.qzf = "Perfect_Light", this
+                    .PlayAnim("Perfect"), i && this.AnyTargetPlayAnim(t, "Perfect_Light", i.ContinuousIndex, !1)
         }
     }
     PlayAnim(t) {
@@ -135,34 +159,46 @@ class ArtemisQteProgressItem extends UiPanelBase_1.UiPanelBase {
         t && (e ? t.PlayAnim(i) : t.PlayLevelSequenceByName(i))
     }
     Ozf(t, i) {
-        t = (2 === t ? this.Qfl : this.y7_).get(i);
-        t && (this.kzf && t.PlayAnim(this.kzf), this.qzf) && (t.PlayLevelSequenceByName(this.qzf), this.qzf = void 0)
+        t = (2 === t ? this.Qfl : this.y7_)
+            .get(i);
+        t && (this.kzf && t.PlayAnim(this.kzf), this.qzf) && (t.PlayLevelSequenceByName(this.qzf), this.qzf =
+            void 0)
     }
     Nqe(t) {
         var i = Math.ceil(100 * t);
-        this.GetText(5).SetText(i + "%"), this.oVf.Yaw = MathUtils_1.MathUtils.Lerp(PROGRESS_START_ANGLE, PROGRESS_END_ANGLE, t), this.GetItem(6)?.SetUIRelativeRotation(this.oVf.ToUeRotator())
+        this.GetText(5)
+            .SetText(i + "%"), this.oVf.Yaw = MathUtils_1.MathUtils.Lerp(PROGRESS_START_ANGLE,
+                PROGRESS_END_ANGLE, t), this.GetItem(6)
+            ?.SetUIRelativeRotation(this.oVf.ToUeRotator())
     }
     mc_(t, i) {
         let e = t;
-        this.cc_ && (this.Vbn += i, e = PAUSE_TIME < this.Vbn && this.Vbn <= PAUSE_TIME + this.K1t ? (i = (this.Vbn - PAUSE_TIME) / this.K1t, MathUtils_1.MathUtils.Lerp(this.uc_, t, i)) : (this.cc_ = !1, t)), this.hc_.Yaw = MathUtils_1.MathUtils.Lerp(PROGRESS_START_ANGLE, PROGRESS_END_ANGLE, e)
+        this.cc_ && (this.Vbn += i, e = PAUSE_TIME < this.Vbn && this.Vbn <= PAUSE_TIME + this.K1t ? (i = (this
+            .Vbn - PAUSE_TIME) / this.K1t, MathUtils_1.MathUtils.Lerp(this.uc_, t, i)) : (this.cc_ = !1,
+            t)), this.hc_.Yaw = MathUtils_1.MathUtils.Lerp(PROGRESS_START_ANGLE, PROGRESS_END_ANGLE, e)
     }
     OnArrowStayAreaUpdate(t) {
-        var i = this.GameInfo.GetRingInfo().GetValidAreas();
+        var i = this.GameInfo.GetRingInfo()
+            .GetValidAreas();
         if (!(t < 0 || t >= i.length)) {
             i = i[t];
-            switch (this.XZh = -Math.max(i.StartCellIndex - 1, 0) * ArtemisQteDefine_1.QTE_SINGLECELL_ANGLE, this.YZh = -i.EndCellIndex * ArtemisQteDefine_1.QTE_SINGLECELL_ANGLE, this.YZh >= this.XZh && (this.YZh -= 360), i.ArrowDirection) {
+            switch (this.XZh = -Math.max(i.StartCellIndex - 1, 0) * ArtemisQteDefine_1.QTE_SINGLECELL_ANGLE,
+                this.YZh = -i.EndCellIndex * ArtemisQteDefine_1.QTE_SINGLECELL_ANGLE, this.YZh >= this.XZh && (
+                    this.YZh -= 360), i.ArrowDirection) {
                 case 0:
                     this.cce.Yaw = this.XZh;
                     break;
                 case 1:
                     this.cce.Yaw = this.YZh
             }
-            this.GetItem(7)?.SetUIRelativeRotation(this.cce.ToUeRotator())
+            this.GetItem(7)
+                ?.SetUIRelativeRotation(this.cce.ToUeRotator())
         }
     }
     dc_() {
         var t = this.GameInfo.CurrentScore,
-            i = (ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisQteConfigById(this.GamePlayId)).MaxScore;
+            i = (ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisQteConfigById(this.GamePlayId))
+            .MaxScore;
         return MathUtils_1.MathUtils.Clamp(t / i, 0, 1)
     }
     StartAnimProgress() {
@@ -206,16 +242,19 @@ class ArtemisQteProgressItem extends UiPanelBase_1.UiPanelBase {
     }
     async zt_(t, i, e, s) {
         let h = this.jfl.pop();
-        h || (h = new ArtemisQteRingSingleItem_1.ArtemisQteRingSingleItem, n = this.GetItem(3), n = LguiUtil_1.LguiUtil.CopyItem(n, this.GetItem(8)), await h.CreateByActorAsync(n.GetOwner()));
+        h || (h = new ArtemisQteRingSingleItem_1.ArtemisQteRingSingleItem, n = this.GetItem(3), n = LguiUtil_1
+            .LguiUtil.CopyItem(n, this.GetItem(8)), await h.CreateByActorAsync(n.GetOwner()));
         var r = (0, ArtemisQteDefine_1.fixedCellIndex)(e),
             a = (0, ArtemisQteDefine_1.fixedCellIndex)(r + s - 1),
             n = (r - 1) * ArtemisQteDefine_1.QTE_SINGLECELL_ANGLE;
-        switch (h.InitItem(), h.SetRotation(-n), h.SetFill(s / ArtemisQteDefine_1.QTE_RINGCELLCOUNT), h.SetType(i), i) {
+        switch (h.InitItem(), h.SetRotation(-n), h.SetFill(s / ArtemisQteDefine_1.QTE_RINGCELLCOUNT), h.SetType(
+                i), i) {
             case 1:
                 this.RingInfo.AddQteArea(t, r, a), this.y7_.set(t, h);
                 break;
             case 2:
-                this.RingInfo.AddPerfectArea(t, r, a), this.Qfl.set(t, h), h.GetRootItem().SetAsLastHierarchy()
+                this.RingInfo.AddPerfectArea(t, r, a), this.Qfl.set(t, h), h.GetRootItem()
+                    .SetAsLastHierarchy()
         }
         h.SetUiActive(!0)
     }
@@ -227,7 +266,8 @@ class ArtemisQteProgressItem extends UiPanelBase_1.UiPanelBase {
                 h = e,
                 r = (e + s) % ArtemisQteDefine_1.QTE_RINGCELLCOUNT;
             let t = e;
-            t = h <= r ? this.rvl(h, r - s + 1) : this.rvl(h, h + s - 1 - s + 1) % ArtemisQteDefine_1.QTE_RINGCELLCOUNT, await this.zt_(i, 2, t, s), this.Ozf(2, i)
+            t = h <= r ? this.rvl(h, r - s + 1) : this.rvl(h, h + s - 1 - s + 1) % ArtemisQteDefine_1
+                .QTE_RINGCELLCOUNT, await this.zt_(i, 2, t, s), this.Ozf(2, i)
         }
     }
     SpawnAreaAtValidArea(t, i) {
@@ -236,16 +276,20 @@ class ArtemisQteProgressItem extends UiPanelBase_1.UiPanelBase {
             s = ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisQteConfigById(this.GamePlayId),
             h = (0, ArtemisQteDefine_1.calculateCellSize)(e, i),
             s = this.Yt_(s.RandomArea);
-        h <= s ? this.S7_(t, e, h) : e <= i ? (i = this.rvl(e, i - s + 1), this.S7_(t, i, s)) : (i = this.rvl(e, e + h - 1 - s + 1) % ArtemisQteDefine_1.QTE_RINGCELLCOUNT, this.S7_(t, i, s))
+        h <= s ? this.S7_(t, e, h) : e <= i ? (i = this.rvl(e, i - s + 1), this.S7_(t, i, s)) : (i = this.rvl(e,
+            e + h - 1 - s + 1) % ArtemisQteDefine_1.QTE_RINGCELLCOUNT, this.S7_(t, i, s))
     }
     Jt_() {
-        var t = this.RingInfo.GetQteAreas().get(0)?.StartCellIndex ?? 0,
+        var t = this.RingInfo.GetQteAreas()
+            .get(0)
+            ?.StartCellIndex ?? 0,
             i = ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisQteConfigById(this.GamePlayId),
             e = (this.ResetAllArea(), ArtemisQteDefine_1.QTE_RINGCELLCOUNT / i.MultiBoxGroup);
         if (Number.isInteger(e)) {
             var s, h = i.MultiBoxGroup,
                 r = this.rvl(1, ArtemisQteDefine_1.QTE_RINGCELLCOUNT);
-            if (1 === h && t) s = this.Yt_(i.RandomArea), t = (t + ArtemisQteDefine_1.QTE_RINGCELLCOUNT / 2) % ArtemisQteDefine_1.QTE_RINGCELLCOUNT, this.S7_(0, t, s);
+            if (1 === h && t) s = this.Yt_(i.RandomArea), t = (t + ArtemisQteDefine_1.QTE_RINGCELLCOUNT / 2) %
+                ArtemisQteDefine_1.QTE_RINGCELLCOUNT, this.S7_(0, t, s);
             else
                 for (let t = 0; t < h; t++) {
                     var a = this.Yt_(i.RandomArea),
@@ -264,38 +308,51 @@ class ArtemisQteProgressItem extends UiPanelBase_1.UiPanelBase {
         this.RingInfo?.IsWholeRing ? this.Jt_() : this.Zt_()
     }
     SpawnContinuousArea(t, i = 1) {
-        if (this.RingInfo?.IsWholeRing) switch ((ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisQteConfigById(this.GamePlayId)).RefreshType) {
+        if (this.RingInfo?.IsWholeRing) switch ((ConfigManager_1.ConfigManager.ArtemisActivityConfig
+                ?.GetArtemisQteConfigById(this.GamePlayId))
+            .RefreshType) {
             case 0:
                 break;
             case 1:
                 this.Jt_();
                 break;
             case 2:
-                this.ResetAreaInLink(t, i), 0 === this.RingInfo.GetQteAreas().size && this.Jt_()
+                this.ResetAreaInLink(t, i), 0 === this.RingInfo.GetQteAreas()
+                    .size && this.Jt_()
         } else {
             var e = this.RingInfo.GetValidAreas();
             this.ResetAreaInLink(t, i), this.SpawnAreaAtValidArea(t, e[t])
         }
     }
     GetQteAreaTexture(t) {
-        return this.y7_.get(t).GetRootItem()
+        return this.y7_.get(t)
+            .GetRootItem()
     }
     GetPerfectAreaTexture(t) {
-        return this.Qfl.get(t).GetRootItem()
+        return this.Qfl.get(t)
+            .GetRootItem()
     }
     async SpawnBgArea() {
         const e = this.GetItem(3);
-        if (this.RingInfo.IsWholeRing) await (h = new ArtemisQteRingBgSingleItem_1.ArtemisQteRingBgSingleItem(1, ArtemisQteDefine_1.QTE_RINGCELLCOUNT, !0)).CreateThenShowByActorAsync(e.GetOwner()), this.nVf.push(h), h?.SetType(0), this.RingInfo.AddValidArea(1, ArtemisQteDefine_1.QTE_RINGCELLCOUNT);
+        if (this.RingInfo.IsWholeRing) await (h = new ArtemisQteRingBgSingleItem_1.ArtemisQteRingBgSingleItem(1,
+                ArtemisQteDefine_1.QTE_RINGCELLCOUNT, !0))
+            .CreateThenShowByActorAsync(e.GetOwner()), this.nVf.push(h), h?.SetType(0), this.RingInfo
+            .AddValidArea(1, ArtemisQteDefine_1.QTE_RINGCELLCOUNT);
         else {
             var i, s = [];
-            for (const o of (ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisQteConfigById(this.GamePlayId)).InvalidArea) Array.isArray(o) ? (i = o) && s.push([i[0], i[1]]) : (i = o) && s.push([i.ArrayInt[0], i.ArrayInt[1]]);
+            for (const o of (ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisQteConfigById(this
+                        .GamePlayId))
+                    .InvalidArea) Array.isArray(o) ? (i = o) && s.push([i[0], i[1]]) : (i = o) && s.push([i
+                .ArrayInt[0], i.ArrayInt[1]
+            ]);
             s.sort((t, i) => t[0] - i[0]);
             var h = s[s.length - 1][1];
             let t = (0, ArtemisQteDefine_1.fixedCellIndex)(h + 1);
             for (const _ of s) {
                 var r = _[0],
                     a = _[1];
-                this.RingInfo.AddValidArea(t, (0, ArtemisQteDefine_1.fixedCellIndex)(r - 1)), t = (0, ArtemisQteDefine_1.fixedCellIndex)(a + 1)
+                this.RingInfo.AddValidArea(t, (0, ArtemisQteDefine_1.fixedCellIndex)(r - 1)), t = (0,
+                    ArtemisQteDefine_1.fixedCellIndex)(a + 1)
             }
             h = this.RingInfo.GetValidAreas();
             const n = [];

@@ -15,7 +15,11 @@ class FbCheckFinishLoading {
     }
     get CheckTarget() {
         var e, i;
-        return !this.BJh && (this.BJh = !0, e = this.FbDataInternal.checkTargetType(), i = UnionCheckTargetTypeConfigHelper_1.UnionCheckTargetTypeConfigHelper.GetUnionCheckTargetTypeConfigObject(e)) && (this.qJh = UnionCheckTargetTypeConfigHelper_1.UnionCheckTargetTypeConfigHelper.ReadUnionCheckTargetTypeConfig(e, this.FbDataInternal.checkTarget(i))), this.qJh
+        return !this.BJh && (this.BJh = !0, e = this.FbDataInternal.checkTargetType(), i =
+            UnionCheckTargetTypeConfigHelper_1.UnionCheckTargetTypeConfigHelper
+            .GetUnionCheckTargetTypeConfigObject(e)) && (this.qJh = UnionCheckTargetTypeConfigHelper_1
+            .UnionCheckTargetTypeConfigHelper.ReadUnionCheckTargetTypeConfig(e, this.FbDataInternal.checkTarget(
+                i))), this.qJh
     }
 }
 exports.FbCheckFinishLoading = FbCheckFinishLoading;

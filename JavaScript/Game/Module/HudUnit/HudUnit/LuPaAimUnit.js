@@ -9,9 +9,10 @@ const UE = require("ue"),
     CLOSE_ANIM_TIME = 100;
 class LuPaAimUnit extends HudUnitBase_1.HudUnitBase {
     constructor() {
-        super(...arguments), this.Lti = !1, this.d7c = !1, this.Dxt = !1, this._at = void 0, this.uat = void 0, this.dat = () => {
-            this._at = void 0, this.uat.SetResult(), this.uat = void 0
-        }
+        super(...arguments), this.Lti = !1, this.d7c = !1, this.Dxt = !1, this._at = void 0, this.uat = void 0,
+            this.dat = () => {
+                this._at = void 0, this.uat.SetResult(), this.uat = void 0
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,10 +31,13 @@ class LuPaAimUnit extends HudUnitBase_1.HudUnitBase {
         this.StopTweenAnim(4), this.PlayTweenAnim(3)
     }
     async OnBeforeHideAsync() {
-        this.StopTweenAnim(5), this.StopTweenAnim(3), this.PlayTweenAnim(4), this.uat = new CustomPromise_1.CustomPromise, this._at = TimerSystem_1.TimerSystem.Delay(this.dat, CLOSE_ANIM_TIME), await this.uat.Promise
+        this.StopTweenAnim(5), this.StopTweenAnim(3), this.PlayTweenAnim(4), this.uat = new CustomPromise_1
+            .CustomPromise, this._at = TimerSystem_1.TimerSystem.Delay(this.dat, CLOSE_ANIM_TIME), await this
+            .uat.Promise
     }
     OnBeforeDestroy() {
-        this._at && (TimerSystem_1.TimerSystem.Remove(this._at), this._at = void 0, this.uat.SetResult(), this.uat = void 0)
+        this._at && (TimerSystem_1.TimerSystem.Remove(this._at), this._at = void 0, this.uat.SetResult(), this
+            .uat = void 0)
     }
     SetTargetVisible(t) {
         this.Lti = t, this.SetVisible(t)
@@ -45,10 +49,13 @@ class LuPaAimUnit extends HudUnitBase_1.HudUnitBase {
         t && !this.Lti || super.SetActive(t)
     }
     SetProgress(t) {
-        this.GetSprite(0)?.SetFillAmount(t)
+        this.GetSprite(0)
+            ?.SetFillAmount(t)
     }
     SetLockState(t) {
-        this.Dxt === t && this.d7c || (this.Dxt = t, this.GetItem(1).SetUIActive(!t), this.GetItem(2).SetUIActive(t), this.d7c || (this.d7c = !0), this.IsShowOrShowing && this.PlayTweenAnim(5))
+        this.Dxt === t && this.d7c || (this.Dxt = t, this.GetItem(1)
+            .SetUIActive(!t), this.GetItem(2)
+            .SetUIActive(t), this.d7c || (this.d7c = !0), this.IsShowOrShowing && this.PlayTweenAnim(5))
     }
 }
 exports.LuPaAimUnit = LuPaAimUnit;

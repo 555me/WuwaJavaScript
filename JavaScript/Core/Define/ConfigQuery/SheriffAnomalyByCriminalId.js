@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configSheriffAnomalyByCriminal
     CONFIG_STAT_PREFIX = "configSheriffAnomalyByCriminalId.GetConfig(";
 exports.configSheriffAnomalyByCriminalId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,19 @@ exports.configSheriffAnomalyByCriminalId = {
             if (n) {
                 var e = KEY_PREFIX + `#${o})`;
                 const t = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (t) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
+                if (t) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), t
             }
-            if (f = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["CriminalId", o])) {
+            if (f = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["CriminalId", o])) {
                 e = void 0;
-                if ([f, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["CriminalId", o]), f) {
-                    const t = SheriffAnomaly_1.SheriffAnomaly.getRootAsSheriffAnomaly(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return n && (f = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(f, t)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
+                if ([f, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["CriminalId", o]),
+                    f) {
+                    const t = SheriffAnomaly_1.SheriffAnomaly.getRootAsSheriffAnomaly(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(e.buffer)));
+                    return n && (f = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(f, t)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

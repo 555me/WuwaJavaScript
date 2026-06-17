@@ -22,9 +22,12 @@ class PhantomArenaStartView extends UiViewBase_1.UiViewBase {
     OnStart() {
         this.Pe = this.OpenParam;
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.Round;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Pe.ContentTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PhantomBattle_1030", e), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "回合开始", ["回合数", e]), this.vJ = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.Bfe(), this.CloseMe()
-        }, SHOW_TIME)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Pe.ContentTextId), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(0), "PhantomBattle_1030", e), Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                "PhantomArena", 10, "回合开始", ["回合数", e]), this.vJ = TimerSystem_1.GameplayTimerSystem.Delay(
+        () => {
+                this.Bfe(), this.CloseMe()
+            }, SHOW_TIME)
     }
     OnBeforeDestroy() {
         this.Bfe(), this.Pe.Callback?.()

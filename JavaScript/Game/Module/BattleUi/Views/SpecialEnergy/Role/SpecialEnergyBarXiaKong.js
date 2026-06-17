@@ -13,15 +13,16 @@ const UE = require("ue"),
     MAX_NUM = 2;
 class SpecialEnergyBarXiaKong extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.pMc = void 0, this._ii = 0, this.wca = [], this.Bca = 0, this.xN1 = !1, this.DN1 = !1, this.UN1 = !1, this.kP1 = () => {
-            this.qca()
-        }, this.BN1 = (t, i) => {
-            this.xN1 = i, this.qca()
-        }, this.kN1 = (t, i) => {
-            this.DN1 = i, this.qca()
-        }, this.Zyn = (t, i) => {
-            this.UN1 = i, this.qca()
-        }
+        super(...arguments), this.pMc = void 0, this._ii = 0, this.wca = [], this.Bca = 0, this.xN1 = !1, this
+            .DN1 = !1, this.UN1 = !1, this.kP1 = () => {
+                this.qca()
+            }, this.BN1 = (t, i) => {
+                this.xN1 = i, this.qca()
+            }, this.kN1 = (t, i) => {
+                this.DN1 = i, this.qca()
+            }, this.Zyn = (t, i) => {
+                this.UN1 = i, this.qca()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -48,34 +49,44 @@ class SpecialEnergyBarXiaKong extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
             var i = t.CustomServerEntityIds;
             for (let t = 0; t < SUMMON_NUM && !(t > i.length - 1); t++) {
                 var s = ModelManager_1.ModelManager.CreatureModel.GetEntity(i[t]);
-                s?.IsInit ? this.wca.push(s) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "夏空能量条读取幻影实体时异常", ["creatureDataId", i[t]])
+                s?.IsInit ? this.wca.push(s) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17,
+                    "夏空能量条读取幻影实体时异常", ["creatureDataId", i[t]])
             }
         }
     }
     AddEvents() {
         super.AddEvents();
-        for (const t of this.wca) EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnSetActorHidden, this.kP1);
-        this.ListenForTagAddOrRemoveChanged(420927313, this.BN1), this.ListenForTagAddOrRemoveChanged(791426644, this.kN1), this.ListenForTagAddOrRemoveChanged(-1572058059, this.Zyn)
+        for (const t of this.wca) EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName
+            .OnSetActorHidden, this.kP1);
+        this.ListenForTagAddOrRemoveChanged(420927313, this.BN1), this.ListenForTagAddOrRemoveChanged(791426644,
+            this.kN1), this.ListenForTagAddOrRemoveChanged(-1572058059, this.Zyn)
     }
     RemoveEvents() {
         super.RemoveEvents();
-        for (const t of this.wca) EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnSetActorHidden, this.kP1)
+        for (const t of this.wca) EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName
+            .OnSetActorHidden, this.kP1)
     }
     async OnBeforeStartAsync() {
         var t = [];
         t.push(this.InitBarItem()), await Promise.all(t)
     }
     async InitBarItem() {
-        this.pMc = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.pMc.InitData(this.RoleData, this.Config), this.pMc.ForceHideBottomLine = !0, await this.pMc.InitByActorAsync(this.GetItem(0).GetOwner())
+        this.pMc = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.pMc.InitData(this.RoleData, this
+            .Config), this.pMc.ForceHideBottomLine = !0, await this.pMc.InitByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
     OnStart() {
-        this.InitTweenAnim(8), this.InitTweenAnim(9), this.InitTweenAnim(10), this.InitTweenAnim(11), this.InitTweenAnim(12), this.InitTweenAnim(13), this.OnBarPercentChanged(), this.xN1 = this.TagComponent?.HasTag(420927313) ?? !1, this.DN1 = this.TagComponent?.HasTag(791426644) ?? !1, this.UN1 = this.TagComponent?.HasTag(-1572058059) ?? !1, this.qca(!0)
+        this.InitTweenAnim(8), this.InitTweenAnim(9), this.InitTweenAnim(10), this.InitTweenAnim(11), this
+            .InitTweenAnim(12), this.InitTweenAnim(13), this.OnBarPercentChanged(), this.xN1 = this.TagComponent
+            ?.HasTag(420927313) ?? !1, this.DN1 = this.TagComponent?.HasTag(791426644) ?? !1, this.UN1 = this
+            .TagComponent?.HasTag(-1572058059) ?? !1, this.qca(!0)
     }
     OnBarPercentChanged() {
         this.Owt(this.GetKeyEnable() ? 1 : 0)
     }
     Owt(t, i = !1) {
-        if (t !== this._ii || i) switch (this._ii = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "夏空能量条改变状态", ["满能量", t]), this._ii) {
+        if (t !== this._ii || i) switch (this._ii = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17,
+                "夏空能量条改变状态", ["满能量", t]), this._ii) {
             case 0:
                 this.StopTweenAnim(8), this.PlayTweenAnim(9);
                 break;
@@ -90,14 +101,18 @@ class SpecialEnergyBarXiaKong extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         let i = 0;
         if (this.UN1) this.xN1 && i++, this.DN1 && i++;
         else {
-            for (const s of this.wca)(s.Entity?.GetComponent(1))?.DisableActorHandle.Empty && i++;
+            for (const s of this.wca)(s.Entity?.GetComponent(1))
+                ?.DisableActorHandle.Empty && i++;
             i = Math.min(i, MAX_NUM)
         }
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】夏空幻影数量更新", ["", i]), this.Bca !== i || t) {
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】夏空幻影数量更新", ["", i]), this.Bca !== i ||
+            t) {
             if (i > this.Bca)
-                for (let t = this.Bca; t < i; t++) 0 === t ? (this.StopTweenAnim(11), this.PlayTweenAnim(10)) : 1 === t && (this.StopTweenAnim(13), this.PlayTweenAnim(12));
+                for (let t = this.Bca; t < i; t++) 0 === t ? (this.StopTweenAnim(11), this.PlayTweenAnim(10)) :
+                    1 === t && (this.StopTweenAnim(13), this.PlayTweenAnim(12));
             else
-                for (let t = this.Bca - 1; t >= i; t--) 0 === t ? (this.StopTweenAnim(10), this.PlayTweenAnim(11)) : 1 === t && (this.StopTweenAnim(12), this.PlayTweenAnim(13));
+                for (let t = this.Bca - 1; t >= i; t--) 0 === t ? (this.StopTweenAnim(10), this.PlayTweenAnim(
+                    11)) : 1 === t && (this.StopTweenAnim(12), this.PlayTweenAnim(13));
             this.Bca = i
         }
     }

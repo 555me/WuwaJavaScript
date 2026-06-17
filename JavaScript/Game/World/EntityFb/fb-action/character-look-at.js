@@ -12,10 +12,12 @@ class CharacterLookAt {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsCharacterLookAt(t, r) {
-        return (r || new CharacterLookAt).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new CharacterLookAt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCharacterLookAt(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new CharacterLookAt).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new CharacterLookAt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     charEntityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class CharacterLookAt {
     }
     targetType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_character_look_at_data_js_1.UnionCharacterLookAtData.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_character_look_at_data_js_1.UnionCharacterLookAtData
+            .NONE
     }
     target(t) {
         var r = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,8 @@ class CharacterLookAt {
         return t.endObject()
     }
     static createCharacterLookAt(t, r, a, e) {
-        return CharacterLookAt.startCharacterLookAt(t), CharacterLookAt.addCharEntityId(t, r), CharacterLookAt.addTargetType(t, a), CharacterLookAt.addTarget(t, e), CharacterLookAt.endCharacterLookAt(t)
+        return CharacterLookAt.startCharacterLookAt(t), CharacterLookAt.addCharEntityId(t, r), CharacterLookAt
+            .addTargetType(t, a), CharacterLookAt.addTarget(t, e), CharacterLookAt.endCharacterLookAt(t)
     }
 }
 exports.CharacterLookAt = CharacterLookAt;

@@ -30,7 +30,8 @@ function unionListToUnionNpcModelType(e, o, n) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.DaNpcModel = 1] = "DaNpcModel", e[e.MeshNpcModel = 2] = "MeshNpcModel"
-}(UnionNpcModelType = exports.UnionNpcModelType || (exports.UnionNpcModelType = {})), exports.unionToUnionNpcModelType = unionToUnionNpcModelType, exports.unionListToUnionNpcModelType = unionListToUnionNpcModelType;
+}(UnionNpcModelType = exports.UnionNpcModelType || (exports.UnionNpcModelType = {})), exports.unionToUnionNpcModelType =
+    unionToUnionNpcModelType, exports.unionListToUnionNpcModelType = unionListToUnionNpcModelType;
 //# sourceMappingURL=union-npc-model-type.js.map

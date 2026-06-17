@@ -11,11 +11,12 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 class CollectRewardPopup extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.KTt = void 0, this.QTt = void 0, this.vot = new Map, this.Cxo = void 0, this.rOe = () => {
-            return new RewardPanelItem
-        }, this.XTt = () => {
-            this.SetActive(!1)
-        }
+        super(...arguments), this.KTt = void 0, this.QTt = void 0, this.vot = new Map, this.Cxo = void 0, this
+            .rOe = () => {
+                return new RewardPanelItem
+            }, this.XTt = () => {
+                this.SetActive(!1)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,9 +50,11 @@ class CollectRewardPopup extends UiPanelBase_1.UiPanelBase {
         var t = () => {
             if (0 !== this.QTt.RewardLists.length) {
                 let e = this.QTt.MountItem.GetLGUISpaceAbsolutePosition();
-                void 0 !== this.QTt.PosBias && (e = e.op_Addition(this.QTt.PosBias)), this.GetItem(2).SetLGUISpaceAbsolutePosition(e), this.KTt.RefreshByDataAsync(this.QTt.RewardLists).then(() => {
-                    this.SetActive(!0)
-                })
+                void 0 !== this.QTt.PosBias && (e = e.op_Addition(this.QTt.PosBias)), this.GetItem(2)
+                    .SetLGUISpaceAbsolutePosition(e), this.KTt.RefreshByDataAsync(this.QTt.RewardLists)
+                    .then(() => {
+                        this.SetActive(!0)
+                    })
             }
         };
         this.QTt = e, this.InAsyncLoading() ? this.vot.set("Refresh", t) : t()
@@ -68,11 +71,13 @@ class RewardPanelItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        var e = this.GetItem(0).GetOwner();
+        var e = this.GetItem(0)
+            .GetOwner();
         this._Ne = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this._Ne.Initialize(e)
     }
     Refresh(e, t, i) {
-        this.$Tt = e, this._Ne.RefreshByConfigId(this.$Tt.Id, this.$Tt.Num), this._Ne.SetReceivedVisible(this.$Tt.Taken)
+        this.$Tt = e, this._Ne.RefreshByConfigId(this.$Tt.Id, this.$Tt.Num), this._Ne.SetReceivedVisible(this
+            .$Tt.Taken)
     }
     OnBeforeDestroy() {
         this.$Tt = void 0

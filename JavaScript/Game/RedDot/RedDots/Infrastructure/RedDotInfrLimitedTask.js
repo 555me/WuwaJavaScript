@@ -13,7 +13,8 @@ class RedDotInfrLimitedTask extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate]
     }
     OnCheck() {
-        return ModelManager_1.ModelManager.InfrastructureModel.GetActivityData()?.GetLimitedTaskReadDot() ?? !1
+        return ModelManager_1.ModelManager.InfrastructureModel.GetActivityData()
+            ?.GetLimitedTaskReadDot() ?? !1
     }
 }
 exports.RedDotInfrLimitedTask = RedDotInfrLimitedTask;

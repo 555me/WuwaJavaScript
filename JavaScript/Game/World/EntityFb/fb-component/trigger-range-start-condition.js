@@ -11,10 +11,12 @@ class TriggerRangeStartCondition {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsTriggerRangeStartCondition(t, r) {
-        return (r || new TriggerRangeStartCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new TriggerRangeStartCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTriggerRangeStartCondition(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new TriggerRangeStartCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new TriggerRangeStartCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class TriggerRangeStartCondition {
         return t.endObject()
     }
     static createTriggerRangeStartCondition(t, r, i) {
-        return TriggerRangeStartCondition.startTriggerRangeStartCondition(t), TriggerRangeStartCondition.addType(t, r), TriggerRangeStartCondition.addRange(t, i), TriggerRangeStartCondition.endTriggerRangeStartCondition(t)
+        return TriggerRangeStartCondition.startTriggerRangeStartCondition(t), TriggerRangeStartCondition.addType(t,
+                r), TriggerRangeStartCondition.addRange(t, i), TriggerRangeStartCondition
+            .endTriggerRangeStartCondition(t)
     }
 }
 exports.TriggerRangeStartCondition = TriggerRangeStartCondition;

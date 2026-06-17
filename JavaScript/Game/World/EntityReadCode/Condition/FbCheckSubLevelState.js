@@ -6,7 +6,8 @@ const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition"),
     FbCheckSubLevelStateConfig_1 = require("./FbCheckSubLevelStateConfig");
 class FbCheckSubLevelState {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.q8_ = !1, this.O8_ = void 0, this.G8_ = !1, this.F8_ = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.q8_ = !1, this.O8_ = void 0, this.G8_ = !1,
+            this.F8_ = void 0
     }
     static Create(t) {
         if (t) return new FbCheckSubLevelState(t)

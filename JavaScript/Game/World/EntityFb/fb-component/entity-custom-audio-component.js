@@ -13,10 +13,12 @@ class EntityCustomAudioComponent {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsEntityCustomAudioComponent(t, o) {
-        return (o || new EntityCustomAudioComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new EntityCustomAudioComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityCustomAudioComponent(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new EntityCustomAudioComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new EntityCustomAudioComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -67,7 +69,11 @@ class EntityCustomAudioComponent {
         return t.endObject()
     }
     static createEntityCustomAudioComponent(t, o, i, n, e, s, u) {
-        return EntityCustomAudioComponent.startEntityCustomAudioComponent(t), EntityCustomAudioComponent.addDisabled(t, o), EntityCustomAudioComponent.addAkEventTypeType(t, i), EntityCustomAudioComponent.addAkEventType(t, n), EntityCustomAudioComponent.addAudioRangeType(t, e), EntityCustomAudioComponent.addAudioControlTypeType(t, s), EntityCustomAudioComponent.addAudioControlType(t, u), EntityCustomAudioComponent.endEntityCustomAudioComponent(t)
+        return EntityCustomAudioComponent.startEntityCustomAudioComponent(t), EntityCustomAudioComponent
+            .addDisabled(t, o), EntityCustomAudioComponent.addAkEventTypeType(t, i), EntityCustomAudioComponent
+            .addAkEventType(t, n), EntityCustomAudioComponent.addAudioRangeType(t, e), EntityCustomAudioComponent
+            .addAudioControlTypeType(t, s), EntityCustomAudioComponent.addAudioControlType(t, u),
+            EntityCustomAudioComponent.endEntityCustomAudioComponent(t)
     }
 }
 exports.EntityCustomAudioComponent = EntityCustomAudioComponent;

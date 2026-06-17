@@ -12,10 +12,12 @@ class ExploreSkillPullGiant {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsExploreSkillPullGiant(t, i) {
-        return (i || new ExploreSkillPullGiant).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ExploreSkillPullGiant)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsExploreSkillPullGiant(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ExploreSkillPullGiant).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ExploreSkillPullGiant)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class ExploreSkillPullGiant {
     }
     actions(t, i) {
         var l = this.bb.__offset(this.bb_pos, 8);
-        return l ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + l) + 4 * t), this.bb) : void 0
+        return l ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + l) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class ExploreSkillPullGiant {
         return t.endObject()
     }
     static createExploreSkillPullGiant(t, i, l, e) {
-        return ExploreSkillPullGiant.startExploreSkillPullGiant(t), ExploreSkillPullGiant.addType(t, i), ExploreSkillPullGiant.addPullTime(t, l), ExploreSkillPullGiant.addActions(t, e), ExploreSkillPullGiant.endExploreSkillPullGiant(t)
+        return ExploreSkillPullGiant.startExploreSkillPullGiant(t), ExploreSkillPullGiant.addType(t, i),
+            ExploreSkillPullGiant.addPullTime(t, l), ExploreSkillPullGiant.addActions(t, e), ExploreSkillPullGiant
+            .endExploreSkillPullGiant(t)
     }
 }
 exports.ExploreSkillPullGiant = ExploreSkillPullGiant;

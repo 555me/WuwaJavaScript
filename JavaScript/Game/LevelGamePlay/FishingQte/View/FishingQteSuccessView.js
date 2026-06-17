@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FishingQteSuccessView = void 0;
 const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    DockyardItemListItem_1 = require("../../../Module/Activity/ActivityContent/Fishing/Dockyard/List/DockyardItemListItem"),
+    DockyardItemListItem_1 = require(
+        "../../../Module/Activity/ActivityContent/Fishing/Dockyard/List/DockyardItemListItem"),
     GenericScrollViewNew_1 = require("../../../Module/Util/ScrollView/GenericScrollViewNew"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 class FishingQteSuccessView extends UiViewBase_1.UiViewBase {
@@ -13,7 +14,8 @@ class FishingQteSuccessView extends UiViewBase_1.UiViewBase {
             var e = new DockyardItemListItem_1.DockyardItemListItem;
             return e.NeedInteract = !1, e
         }, this.Lxt = () => {
-            ControllerHolder_1.ControllerHolder.FishingController.OpenDockyardWareHouseView(!1), this.CloseMe()
+            ControllerHolder_1.ControllerHolder.FishingController.OpenDockyardWareHouseView(!1), this
+                .CloseMe()
         }
     }
     OnRegisterComponent() {

@@ -12,10 +12,12 @@ class TimeStopTarget {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTimeStopTarget(t, i) {
-        return (i || new TimeStopTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TimeStopTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTimeStopTarget(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TimeStopTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TimeStopTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityIds(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -27,11 +29,14 @@ class TimeStopTarget {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     entityMatch(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new dynamic_entity_match_js_1.DynamicEntityMatch).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new dynamic_entity_match_js_1.DynamicEntityMatch)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startTimeStopTarget(t) {
         t.startObject(2)

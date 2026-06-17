@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbUndergroundStateInfo_1 = require("./FbUndergroundStateInfo");
 class FbUndergroundComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Ekh = !1, this.Ikh = 0, this.Tkh = !1, this.bkh = !1, this.Lkh = !1, this.Akh = void 0, this.xkh = !1, this.Rkh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Ekh = !1, this.Ikh = 0, this.Tkh = !1, this
+            .bkh = !1, this.Lkh = !1, this.Akh = void 0, this.xkh = !1, this.Rkh = void 0
     }
     static Create(t) {
         if (t) return new FbUndergroundComponent(t)

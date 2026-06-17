@@ -8,18 +8,21 @@ const IQuest_1 = require("../../../../UniverseEditor/Interface/IQuest"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
     KurotatoBattleSkillData_1 = require("../../GameMainView/Kurotato/Data/KurotatoBattleSkillData"),
-    BehaviorTreeUpdateDelegateProxy_1 = require("../../GeneralLogicTree/BaseBehaviorTree/BehaviorTreeUpdateDelegateProxy"),
+    BehaviorTreeUpdateDelegateProxy_1 = require(
+        "../../GeneralLogicTree/BaseBehaviorTree/BehaviorTreeUpdateDelegateProxy"),
     DODGE_SKILL_ID = 700105;
 class KurotatoBattleData {
     constructor() {
-        this.BehaviorDelegate = new BehaviorTreeUpdateDelegateProxy_1.BehaviorTreeUpdateDelegateProxy, this.fXc = new Map
+        this.BehaviorDelegate = new BehaviorTreeUpdateDelegateProxy_1.BehaviorTreeUpdateDelegateProxy, this.fXc =
+            new Map
     }
     static Create() {
         return new KurotatoBattleData
     }
     InitBattleSkillData() {
         var e = new KurotatoBattleSkillData_1.KurotatoBattleSkillData(DODGE_SKILL_ID);
-        e.InitData(InputMappingsDefine_1.actionMappings.闪避), this.fXc.set(InputMappingsDefine_1.actionMappings.闪避, e)
+        e.InitData(InputMappingsDefine_1.actionMappings.闪避), this.fXc.set(InputMappingsDefine_1.actionMappings.闪避,
+            e)
     }
     GetBattleSkillData(e) {
         return this.fXc.get(e)
@@ -35,7 +38,8 @@ class KurotatoBattleData {
     }
     nYc(e) {
         for (const t of e.SkillCdInfoMap.keys())
-            for (const r of this.fXc.values()) r.GetSkillId() === t && (r.RefreshSkillCd(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh, r.GetButtonType()))
+            for (const r of this.fXc.values()) r.GetSkillId() === t && (r.RefreshSkillCd(), EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh, r.GetButtonType()))
     }
     SetBehaviorTreeVar(e) {
         var t, r, a = new Map;
@@ -83,7 +87,9 @@ class KurotatoBattleData {
     }
     GetPlayerPropertyValue(e) {
         var t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel;
-        return t ? (t.KscPlayerEntity?.GetSkillComp()?.AttrSet_?.Attrs_)?.Get(e) ?? 0 : 0
+        return t ? (t.KscPlayerEntity?.GetSkillComp()
+                ?.AttrSet_?.Attrs_)
+            ?.Get(e) ?? 0 : 0
     }
 }
 exports.KurotatoBattleData = KurotatoBattleData;

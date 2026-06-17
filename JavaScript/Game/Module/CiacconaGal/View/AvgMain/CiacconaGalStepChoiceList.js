@@ -24,7 +24,8 @@ class CiacconaGalStepChoiceList extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.iLc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.rLc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCiacconaChapterDataUpdate, this.AOe)
+        this.iLc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.rLc), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnCiacconaChapterDataUpdate, this.AOe)
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCiacconaChapterDataUpdate, this.AOe)
@@ -36,7 +37,8 @@ class CiacconaGalStepChoiceList extends UiPanelBase_1.UiPanelBase {
             var i = ModelManager_1.ModelManager.CiacconaGalModel.GetChoiceDataById(s);
             this.tLc.push(i), i.NeedInspiration && (t = !0)
         }
-        t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCiacconaAvgInspirationChoiceShow, !0), this.iLc.RefreshByData(this.tLc)
+        t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCiacconaAvgInspirationChoiceShow, !0),
+            this.iLc.RefreshByData(this.tLc)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if (0 !== e.length && ("FirstChoice" === e[0] && 1 < this.tLc.length)) {

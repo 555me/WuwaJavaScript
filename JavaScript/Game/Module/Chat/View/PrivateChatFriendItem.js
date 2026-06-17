@@ -15,9 +15,10 @@ const UE = require("ue"),
     WorldTeamChatRoom_1 = require("../WorldTeamChatRoom");
 class ChatRoomItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Eyt = void 0, this.fye = 0, this.pSt = void 0, this.oSt = void 0, this.oft = void 0, this.Syt = t => {
-            1 === t && this.oft && this.oft(this.Eyt, this.fye)
-        }
+        super(...arguments), this.Eyt = void 0, this.fye = 0, this.pSt = void 0, this.oSt = void 0, this.oft =
+            void 0, this.Syt = t => {
+                1 === t && this.oft && this.oft(this.Eyt, this.fye)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -44,24 +45,42 @@ class ChatRoomItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Clear() {}
     Refresh(t, i, e) {
-        if (this.GetItem(6).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetSprite(5).SetIsGray(!1), t instanceof PrivateChatRoom_1.PrivateChatRoom) {
+        if (this.GetItem(6)
+            .SetUIActive(!1), this.GetItem(7)
+            .SetUIActive(!1), this.GetSprite(5)
+            .SetIsGray(!1), t instanceof PrivateChatRoom_1.PrivateChatRoom) {
             var s = t.GetTargetPlayerId();
             if (this.pSt = ModelManager_1.ModelManager.FriendModel.GetFriendById(s), !this.pSt) return;
             this.Eyt = 1, this.fye = this.pSt.PlayerId, this.RefreshIsOnline(t)
-        } else t instanceof TeamChatRoom_1.TeamChatRoom ? (this.pSt = void 0, this.Eyt = 2, this.fye = ModelManager_1.ModelManager.PlayerInfoModel.GetId()) : t instanceof WorldTeamChatRoom_1.WorldChatRoom && (this.pSt = void 0, this.Eyt = 3, this.fye = ModelManager_1.ModelManager.PlayerInfoModel.GetId());
+        } else t instanceof TeamChatRoom_1.TeamChatRoom ? (this.pSt = void 0, this.Eyt = 2, this.fye =
+                ModelManager_1.ModelManager.PlayerInfoModel.GetId()) : t instanceof WorldTeamChatRoom_1
+            .WorldChatRoom && (this.pSt = void 0, this.Eyt = 3, this.fye = ModelManager_1.ModelManager
+                .PlayerInfoModel.GetId());
         s = t.GetIsShowRedDot();
-        this.GetItem(2)?.SetUIActive(s), this.RefreshPlayerTexture(), this.K7e(), this.RefreshMuteItem(), this.wA0(), this.sPa(), i ? this.SetToggleState(1) : this.SetToggleState(0)
+        this.GetItem(2)
+            ?.SetUIActive(s), this.RefreshPlayerTexture(), this.K7e(), this.RefreshMuteItem(), this.wA0(), this
+            .sPa(), i ? this.SetToggleState(1) : this.SetToggleState(0)
     }
     wA0() {
         var t;
-        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(), this.GetTexture(8)?.SetUIActive(t), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(t, this.GetTexture(8))) : this.GetTexture(8)?.SetUIActive(!1)
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = void 0 !== this
+                .pSt && "" !== this.pSt?.GetSdkUserId(), this.GetTexture(8)
+                ?.SetUIActive(t), t = ConfigManager_1.ConfigManager.UiResourceConfig
+                .GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(t, this.GetTexture(8))) : this
+            .GetTexture(8)
+            ?.SetUIActive(!1)
     }
     sPa() {
         var t;
-        void 0 !== this.Eyt && 1 === this.Eyt && ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(), this.GetItem(9)?.SetUIActive(!t)) : this.GetItem(9)?.SetUIActive(!1)
+        void 0 !== this.Eyt && 1 === this.Eyt && ControllerHolder_1.ControllerHolder.KuroSdkController
+            .NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(), this.GetItem(
+                    9)
+                ?.SetUIActive(!t)) : this.GetItem(9)
+            ?.SetUIActive(!1)
     }
     OnSelected(t) {
-        this.SetToggleState(1), this.GetItem(2)?.SetUIActive(!1)
+        this.SetToggleState(1), this.GetItem(2)
+            ?.SetUIActive(!1)
     }
     OnDeselected(t) {
         this.SetToggleState(0)
@@ -69,19 +88,28 @@ class ChatRoomItem extends GridProxyAbstract_1.GridProxyAbstract {
     RefreshIsOnline(t) {
         var i = this.GetItem(6),
             t = t.IsOnline();
-        i.SetUIActive(!t), this.GetSprite(5).SetIsGray(!t), this.GetItem(7).SetUIActive(t), this.oSt.SetIsGray(!t)
+        i.SetUIActive(!t), this.GetSprite(5)
+            .SetIsGray(!t), this.GetItem(7)
+            .SetUIActive(t), this.oSt.SetIsGray(!t)
     }
     RefreshPlayerTexture() {
         var t, i = this.GetSprite(5);
-        2 === this.Eyt || 3 === this.Eyt ? (i.SetUIActive(!0), this.oSt.SetActive(!1)) : (i?.SetUIActive(!1), (i = this.pSt?.PlayerId ?? ModelManager_1.ModelManager.PlayerInfoModel.GetId()) ? (t = ModelManager_1.ModelManager.ChatModel.GetChatPlayerData(i)?.GetPlayerIcon()) ? this.oSt.RefreshByRoleIdUseCard(t) : this.oSt.RefreshByPlayerId(i, !0) : this.oSt.SetActive(!1))
+        2 === this.Eyt || 3 === this.Eyt ? (i.SetUIActive(!0), this.oSt.SetActive(!1)) : (i?.SetUIActive(!1), (
+                i = this.pSt?.PlayerId ?? ModelManager_1.ModelManager.PlayerInfoModel.GetId()) ? (t =
+                ModelManager_1.ModelManager.ChatModel.GetChatPlayerData(i)
+                ?.GetPlayerIcon()) ? this.oSt.RefreshByRoleIdUseCard(t) : this.oSt.RefreshByPlayerId(i, !
+            0) : this.oSt.SetActive(!1))
     }
     K7e() {
         var t, i, e = this.GetText(1);
-        2 === this.Eyt || 3 === this.Eyt ? LguiUtil_1.LguiUtil.SetLocalText(e, "CurrentTeam") : (t = this.pSt.FriendRemark, StringUtils_1.StringUtils.IsEmpty(t) ? (i = this.pSt.PlayerName, e.SetText(i)) : e.SetText(t))
+        2 === this.Eyt || 3 === this.Eyt ? LguiUtil_1.LguiUtil.SetLocalText(e, "CurrentTeam") : (t = this.pSt
+            .FriendRemark, StringUtils_1.StringUtils.IsEmpty(t) ? (i = this.pSt.PlayerName, e.SetText(i)) :
+            e.SetText(t))
     }
     RefreshMuteItem() {
         var t, i = this.GetItem(3);
-        this.pSt ? (t = ModelManager_1.ModelManager.ChatModel.IsInMute(this.pSt.PlayerId), i.SetUIActive(t)) : i.SetUIActive(!1)
+        this.pSt ? (t = ModelManager_1.ModelManager.ChatModel.IsInMute(this.pSt.PlayerId), i.SetUIActive(t)) : i
+            .SetUIActive(!1)
     }
     BindOnClicked(t) {
         this.oft = t

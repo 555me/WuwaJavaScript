@@ -7,7 +7,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventEnterSequenceCamera extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, r) {
-        e && (e.ShouldEnter ? (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 26, "通过事件进入剧情相机")) : (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 26, "通过事件退出剧情相机")))
+        e && (e.ShouldEnter ? (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(3), Log_1.Log
+        .CheckDebug() && Log_1.Log.Debug("LevelEvent", 26, "通过事件进入剧情相机")) : (ModelManager_1.ModelManager
+            .PlotModel.SwitchCameraMode(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 26,
+                "通过事件退出剧情相机")))
     }
 }
 exports.LevelEventEnterSequenceCamera = LevelEventEnterSequenceCamera;

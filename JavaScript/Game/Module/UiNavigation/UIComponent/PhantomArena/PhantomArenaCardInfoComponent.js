@@ -8,7 +8,8 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     HotKeyComponent_1 = require("../HotKeyComponent");
 class PhantomArenaCardInfoComponent extends HotKeyComponent_1.HotKeyComponent {
     OnPress() {
-        var e = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener();
+        var e = ControllerHolder_1.ControllerHolder.UiNavigationNewController
+        .GetCurrentNavigationFocusListener();
         e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GamepadTriggerCardInfo, e.RootUIComp)
     }
     OnRefreshSelfHotKeyState(e) {

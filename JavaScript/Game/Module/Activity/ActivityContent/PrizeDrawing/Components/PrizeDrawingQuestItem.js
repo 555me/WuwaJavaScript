@@ -14,9 +14,11 @@ const UE = require("ue"),
 class PrizeDrawingQuestItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Z8d = -1, this.e7d = -1, this.UHs = void 0, this.Y8d = () => {
-            UiManager_1.UiManager.OpenView("QuestView", this.Z8d), ActivityControllerHolder_1.ActivityControllerHolder.PrizeDrawingController.ActivityData.ReadQuestRedDot(), this.BNe()
+            UiManager_1.UiManager.OpenView("QuestView", this.Z8d), ActivityControllerHolder_1
+                .ActivityControllerHolder.PrizeDrawingController.ActivityData.ReadQuestRedDot(), this.BNe()
         }, this.hoc = () => {
-            -1 !== this.e7d && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.e7d)
+            -1 !== this.e7d && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this
+                .e7d)
         }
     }
     OnRegisterComponent() {
@@ -34,10 +36,16 @@ class PrizeDrawingQuestItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.UHs = new SmallItemGrid_1.SmallItemGrid, this.UHs.BindOnExtendToggleClicked(this.hoc), this.UHs.BindOnCanExecuteChange(() => !1), await this.UHs.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.UHs = new SmallItemGrid_1.SmallItemGrid, this.UHs.BindOnExtendToggleClicked(this.hoc), this.UHs
+            .BindOnCanExecuteChange(() => !1), await this.UHs.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())
     }
     RefreshFinishState(e) {
-        this.GetItem(5)?.SetUIActive(e), this.GetItem(4)?.SetUIActive(!e), this.GetButton(3)?.RootUIComp.SetUIActive(!e), this.GetItem(6)?.SetUIActive(e)
+        this.GetItem(5)
+            ?.SetUIActive(e), this.GetItem(4)
+            ?.SetUIActive(!e), this.GetButton(3)
+            ?.RootUIComp.SetUIActive(!e), this.GetItem(6)
+            ?.SetUIActive(e)
     }
     RefreshByQuestId(e, i, t) {
         this.Z8d = e, this.t7d(e), this.i7d(e), this.r7d(e), this.Nqe(i, t), this.BNe()
@@ -48,7 +56,9 @@ class PrizeDrawingQuestItem extends UiPanelBase_1.UiPanelBase {
     }
     i7d(e) {
         e = ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e);
-        this.GetButton(3)?.RootUIComp.SetUIActive(!e), this.GetItem(6)?.SetUIActive(e)
+        this.GetButton(3)
+            ?.RootUIComp.SetUIActive(!e), this.GetItem(6)
+            ?.SetUIActive(e)
     }
     r7d(e) {
         var i, e = ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardCommonInfoFromQuestConfig(e);
@@ -63,8 +73,10 @@ class PrizeDrawingQuestItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Ichiban_Kuji_Progress_Task", e, i)
     }
     BNe() {
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.PrizeDrawingController.ActivityData.IsCurQuestReaded();
-        this.GetItem(7)?.SetUIActive(!e)
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.PrizeDrawingController.ActivityData
+            .IsCurQuestReaded();
+        this.GetItem(7)
+            ?.SetUIActive(!e)
     }
 }
 exports.PrizeDrawingQuestItem = PrizeDrawingQuestItem;

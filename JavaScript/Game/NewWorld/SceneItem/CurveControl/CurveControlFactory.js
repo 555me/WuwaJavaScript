@@ -7,7 +7,8 @@ class CurveControlFactory {
     static CreateCurveControl(e) {
         return void 0 !== e && (e = this.Sb1.get(e)) ? new e : void 0
     }
-}(exports.CurveControlFactory = CurveControlFactory).Sb1 = new Map([
+}(exports.CurveControlFactory = CurveControlFactory)
+.Sb1 = new Map([
     ["ChargeSlash", CurveControlDefine_1.ChargeSlashCurveControl]
 ]);
 //# sourceMappingURL=CurveControlFactory.js.map

@@ -11,10 +11,12 @@ class HitBulletTypePlayerAttack {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHitBulletTypePlayerAttack(t, e) {
-        return (e || new HitBulletTypePlayerAttack).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HitBulletTypePlayerAttack)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHitBulletTypePlayerAttack(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HitBulletTypePlayerAttack).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HitBulletTypePlayerAttack)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class HitBulletTypePlayerAttack {
         return t.endObject()
     }
     static createHitBulletTypePlayerAttack(t, e) {
-        return HitBulletTypePlayerAttack.startHitBulletTypePlayerAttack(t), HitBulletTypePlayerAttack.addType(t, e), HitBulletTypePlayerAttack.endHitBulletTypePlayerAttack(t)
+        return HitBulletTypePlayerAttack.startHitBulletTypePlayerAttack(t), HitBulletTypePlayerAttack.addType(t, e),
+            HitBulletTypePlayerAttack.endHitBulletTypePlayerAttack(t)
     }
 }
 exports.HitBulletTypePlayerAttack = HitBulletTypePlayerAttack;

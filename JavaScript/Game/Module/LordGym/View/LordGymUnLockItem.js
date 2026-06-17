@@ -19,11 +19,13 @@ class LordGymUnLockItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.bPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.bPe.BindSequenceCloseEvent(this.JTt)
+        this.bPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.bPe
+            .BindSequenceCloseEvent(this.JTt)
     }
     RefreshLord(e) {
         e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "LordGymUnLock", e.GymTitle), this.bPe.PlayLevelSequenceByName("Start")
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "LordGymUnLock", e.GymTitle), this.bPe
+            .PlayLevelSequenceByName("Start")
     }
 }
 exports.LordGymUnLockItem = LordGymUnLockItem;

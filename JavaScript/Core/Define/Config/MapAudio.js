@@ -32,7 +32,8 @@ class MapAudio {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsMapAudio(t, e) {
-        return (e || new MapAudio).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new MapAudio)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -41,32 +42,38 @@ class MapAudio {
     name(t) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     event(t) {
         var e = this.J7.__offset(this.z7, 8),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     enterevent(t) {
         var e = this.J7.__offset(this.z7, 10),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     exitevent(t) {
         var e = this.J7.__offset(this.z7, 12),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     resetevent(t) {
         var e = this.J7.__offset(this.z7, 14),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     musicresetevent(t) {
         var e = this.J7.__offset(this.z7, 16),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
 }
 exports.MapAudio = MapAudio;

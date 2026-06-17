@@ -9,7 +9,8 @@ class AutoPilotTrackedMarksView extends BattleChildView_1.BattleChildView {
         super(...arguments), this.j7m = void 0
     }
     Initialize(t) {
-        super.Initialize(t), this.j7m = new AutoPilotTrackMark_1.AutoPilotTrackMark, this.j7m.Initialize(this.RootItem)
+        super.Initialize(t), this.j7m = new AutoPilotTrackMark_1.AutoPilotTrackMark, this.j7m.Initialize(this
+            .RootItem)
     }
     Reset() {
         super.Reset(), this.j7m?.Destroy(), this.j7m = void 0

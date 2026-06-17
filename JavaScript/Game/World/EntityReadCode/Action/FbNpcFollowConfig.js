@@ -11,10 +11,12 @@ class FbNpcFollowConfig {
         if (r) return new FbNpcFollowConfig(r)
     }
     get PerformerWhenEnter() {
-        return this.ndh || (this.ndh = !0, this.sdh = FbPerformerRangeBoundaryActionTrigger_1.FbPerformerRangeBoundaryActionTrigger.Create(this.FbDataInternal.performerWhenEnter())), this.sdh
+        return this.ndh || (this.ndh = !0, this.sdh = FbPerformerRangeBoundaryActionTrigger_1
+            .FbPerformerRangeBoundaryActionTrigger.Create(this.FbDataInternal.performerWhenEnter())), this.sdh
     }
     get PerformerWhenExit() {
-        return this.adh || (this.adh = !0, this.hdh = FbPerformerRangeBoundaryActionTrigger_1.FbPerformerRangeBoundaryActionTrigger.Create(this.FbDataInternal.performerWhenExit())), this.hdh
+        return this.adh || (this.adh = !0, this.hdh = FbPerformerRangeBoundaryActionTrigger_1
+            .FbPerformerRangeBoundaryActionTrigger.Create(this.FbDataInternal.performerWhenExit())), this.hdh
     }
 }
 exports.FbNpcFollowConfig = FbNpcFollowConfig;

@@ -27,13 +27,15 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData {
         if (e) {
             for (const i of e.nBs) {
                 const e = new TimePointRewardData;
-                e.Id = i.s5n, e.RewardTime = Number(MathUtils_1.MathUtils.LongToBigInt(i.bYs)), e.HasClaimed = i.mLs, e.HasUnlock = i.Txs, this.nJs.set(i.s5n, e)
+                e.Id = i.s5n, e.RewardTime = Number(MathUtils_1.MathUtils.LongToBigInt(i.bYs)), e.HasClaimed = i
+                    .mLs, e.HasUnlock = i.Txs, this.nJs.set(i.s5n, e)
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
         }
     }
     GetClickRedDotState() {
-        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, exports.CLICKKEY, 0, 0)
+        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, exports
+            .CLICKKEY, 0, 0)
     }
     SaveClickRedDotState() {
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, exports.CLICKKEY, 0, 0, 1)
@@ -55,13 +57,15 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData {
     SetRewardToGotState(t) {
         const e = this.nJs.get(t);
         if (e) {
-            e.HasClaimed = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id);
+            e.HasClaimed = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RefreshCommonActivityRedDot, this.Id);
             for (const e of this.nJs.values())
                 if (2 !== e.RewardState) return
         }
     }
     GetRewardDataList() {
-        return Array.from(this.nJs.values()).sort((t, e) => t.Id - e.Id)
+        return Array.from(this.nJs.values())
+            .sort((t, e) => t.Id - e.Id)
     }
 }
 exports.ActivityTimePointRewardData = ActivityTimePointRewardData;

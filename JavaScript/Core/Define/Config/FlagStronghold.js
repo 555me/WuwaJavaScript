@@ -53,7 +53,8 @@ class FlagStronghold {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsFlagStronghold(t, i) {
-        return (i || new FlagStronghold).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FlagStronghold)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -86,7 +87,8 @@ class FlagStronghold {
     name(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     monsterlevel() {
         var t = this.J7.__offset(this.z7, 20);
@@ -95,12 +97,14 @@ class FlagStronghold {
     monstericonpath(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     monsterdesc(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetUirelativeposAt(t) {
         return this.uirelativepos(t)
@@ -115,7 +119,9 @@ class FlagStronghold {
     }
     uirelativeposArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     index() {
         var t = this.J7.__offset(this.z7, 28);

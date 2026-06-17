@@ -27,7 +27,8 @@ class GameCommandWithReceivers extends GameCommandWithValidators {
 }
 class GameCommandBarely extends GameCommandWithValidators {
     constructor(e, t, ...o) {
-        super(), this.Execute = void 0, this.Undo = void 0, this.Params = void 0, this.Execute = e, this.Undo = t, this.Params = o
+        super(), this.Execute = void 0, this.Undo = void 0, this.Params = void 0, this.Execute = e, this.Undo = t,
+            this.Params = o
     }
 }
 class GameCommandFactory {

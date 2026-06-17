@@ -13,10 +13,14 @@ const ModelBase_1 = require("../../../../../../../../Core/Framework/ModelBase"),
     EditTeamData_1 = require("./EditTeamData");
 class MoonChasingBusinessModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Qke = new Map, this.Xke = new Map, this.$ke = void 0, this.rha = [], this.oha = !1, this.dTa = (e, t) => {
-            var a, r;
-            return e.IsOwn !== t.IsOwn ? e.IsOwn ? -1 : 1 : e.Level !== t.Level ? e.Level > t.Level ? -1 : 1 : (a = e.GetAllCharacterValue()) !== (r = t.GetAllCharacterValue()) ? r < a ? -1 : 1 : (r = 1 === e.GetTeamDataUnLockState()) != (1 === t.GetTeamDataUnLockState()) ? r ? -1 : 1 : e.Id < t.Id ? -1 : 1
-        }
+        super(...arguments), this.Qke = new Map, this.Xke = new Map, this.$ke = void 0, this.rha = [], this
+            .oha = !1, this.dTa = (e, t) => {
+                var a, r;
+                return e.IsOwn !== t.IsOwn ? e.IsOwn ? -1 : 1 : e.Level !== t.Level ? e.Level > t.Level ? -1 :
+                    1 : (a = e.GetAllCharacterValue()) !== (r = t.GetAllCharacterValue()) ? r < a ? -1 : 1 : (
+                        r = 1 === e.GetTeamDataUnLockState()) != (1 === t.GetTeamDataUnLockState()) ? r ? -1 :
+                    1 : e.Id < t.Id ? -1 : 1
+            }
     }
     get IsInDelegate() {
         return this.oha
@@ -38,7 +42,9 @@ class MoonChasingBusinessModel extends ModelBase_1.ModelBase {
         this.Qke.set(e.X6n, t)
     }
     ReplaceDelegationData(e, t) {
-        e === t.X6n ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshDelegate, !1) : (this.Qke.delete(e), this.SetDelegationData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshDelegate, !0))
+        e === t.X6n ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshDelegate, !1) : (this.Qke
+            .delete(e), this.SetDelegationData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RefreshDelegate, !0))
     }
     ConditionUnlockDelegationData(e) {
         this.SetDelegationData(e)
@@ -50,7 +56,11 @@ class MoonChasingBusinessModel extends ModelBase_1.ModelBase {
         var e = Array.from(this.Qke.values());
         return e.sort((e, t) => {
             var a, r;
-            return e.IsVisible !== t.IsVisible ? e.IsVisible ? -1 : 1 : (a = ConfigManager_1.ConfigManager.BusinessConfig.GetDelegationConfig(e.Id), r = ConfigManager_1.ConfigManager.BusinessConfig.GetDelegationConfig(t.Id), a.Star !== r.Star ? a.Star < r.Star ? -1 : 1 : e.BestEvaluateLevel !== t.BestEvaluateLevel ? e.BestEvaluateLevel < t.BestEvaluateLevel ? -1 : 1 : e.Id < t.Id ? -1 : 1)
+            return e.IsVisible !== t.IsVisible ? e.IsVisible ? -1 : 1 : (a = ConfigManager_1
+                .ConfigManager.BusinessConfig.GetDelegationConfig(e.Id), r = ConfigManager_1
+                .ConfigManager.BusinessConfig.GetDelegationConfig(t.Id), a.Star !== r.Star ? a
+                .Star < r.Star ? -1 : 1 : e.BestEvaluateLevel !== t.BestEvaluateLevel ? e
+                .BestEvaluateLevel < t.BestEvaluateLevel ? -1 : 1 : e.Id < t.Id ? -1 : 1)
         }), e
     }
     SetAllEditTeamData(e) {
@@ -65,7 +75,9 @@ class MoonChasingBusinessModel extends ModelBase_1.ModelBase {
         return t.SetCharacterDataByEditTeamData(e), t
     }
     ConditionUnlockEditTeamData(e) {
-        this.SetEditTeamData(e), this.rha.push(e.BGs.Q6n), ModelManager_1.ModelManager.MoonChasingModel.SaveRoleIdUnlockFlag(e.BGs.Q6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ConditionUnlockRole)
+        this.SetEditTeamData(e), this.rha.push(e.BGs.Q6n), ModelManager_1.ModelManager.MoonChasingModel
+            .SaveRoleIdUnlockFlag(e.BGs.Q6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .ConditionUnlockRole)
     }
     PopUnlockRoleId() {
         return this.rha.shift()
@@ -97,7 +109,8 @@ class MoonChasingBusinessModel extends ModelBase_1.ModelBase {
         for (const t of this.Xke.values()) this.x1a(t.Type) && t.IsOwn && e.push(t);
         return e.sort((e, t) => {
             var a, r;
-            return e.Level !== t.Level ? e.Level > t.Level ? -1 : 1 : (a = e.GetAllCharacterValue()) !== (r = t.GetAllCharacterValue()) ? r < a ? -1 : 1 : e.Id < t.Id ? -1 : 1
+            return e.Level !== t.Level ? e.Level > t.Level ? -1 : 1 : (a = e.GetAllCharacterValue()) !==
+                (r = t.GetAllCharacterValue()) ? r < a ? -1 : 1 : e.Id < t.Id ? -1 : 1
         }), e
     }
     GetEditTeamDataById(e) {
@@ -120,7 +133,8 @@ class MoonChasingBusinessModel extends ModelBase_1.ModelBase {
     GetCharacterValueListByRoleIds(e, t) {
         var a = this.Yke(t);
         for (const i of e) {
-            var r = this.Xke.get(i).GetCharacterDataList();
+            var r = this.Xke.get(i)
+                .GetCharacterDataList();
             for (let e = 0; e < BusinessDefine_1.CHARACTER_MAX; ++e) {
                 var n = a[e];
                 n.SetCurrentValue(n.CurrentValue + r[e].CurrentValue)

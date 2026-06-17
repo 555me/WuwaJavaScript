@@ -21,7 +21,8 @@ class PlotOptionComponent {
     }
     SelectOption(t) {
         var o = this.Options;
-        o && (o = o[t]) && ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(t, o.Actions)
+        o && (o = o[t]) && ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(t, o
+            .Actions)
     }
 }
 exports.PlotOptionComponent = PlotOptionComponent;

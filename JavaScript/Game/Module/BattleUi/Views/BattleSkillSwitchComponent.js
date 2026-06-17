@@ -37,7 +37,9 @@ class BattleSkillSwitchComponent extends UiPanelBase_1.UiPanelBase {
     RefreshSwitch() {
         var t = () => {
             var t = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId,
-                e = ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData().GetRouletteIdList().indexOf(t);
+                e = ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData()
+                .GetRouletteIdList()
+                .indexOf(t);
             3002 === t || 3001 === t ? this.UpdateSwitch(ITEM_ANGLE_INDEX) : this.UpdateSwitch(e)
         };
         this.InAsyncLoading() ? this.vot.set("RefreshComponent", t) : t()
@@ -47,19 +49,25 @@ class BattleSkillSwitchComponent extends UiPanelBase_1.UiPanelBase {
         this.yot === s || s >= rotatorAngles.length || (t = () => {
             this.yot = s;
             var t, e = this.GetSprite(0);
-            e.SetUIActive(0 <= s), s < 0 || (this.Iot.Yaw = rotatorAngles[s], t = this.Iot.ToUeRotator(), e.SetUIRelativeRotation(t))
+            e.SetUIActive(0 <= s), s < 0 || (this.Iot.Yaw = rotatorAngles[s], t = this.Iot
+            .ToUeRotator(), e.SetUIRelativeRotation(t))
         }, this.InAsyncLoading() ? this.vot.set("UpdateSwitch", t) : t())
     }
     UpdateNumPanel(t, e) {
         var s = () => {
-            this.GetItem(1).SetUIActive(t), t && void 0 !== e && this.GetText(2).SetText(e.toString())
+            this.GetItem(1)
+                .SetUIActive(t), t && void 0 !== e && this.GetText(2)
+                .SetText(e.toString())
         };
         this.InAsyncLoading() ? this.vot.set("UpdateNumPanel", s) : s()
     }
     UpdatePointPanel(e, s, i) {
         var t = () => {
             var t;
-            this.GetItem(3).SetUIActive(e), !e || void 0 === s || void 0 === i || s < i || (t = i + "/" + s, this.GetText(4)?.SetText(t))
+            this.GetItem(3)
+                .SetUIActive(e), !e || void 0 === s || void 0 === i || s < i || (t = i + "/" + s, this
+                    .GetText(4)
+                    ?.SetText(t))
         };
         this.InAsyncLoading() ? this.vot.set("UpdatePointPanel", t) : t()
     }
@@ -75,7 +83,8 @@ class ItemUseComponent extends GridProxyAbstract_1.GridProxyAbstract {
         this.SetSpriteVisible(t)
     }
     SetSpriteVisible(t) {
-        this.GetSprite(0).SetUIActive(t)
+        this.GetSprite(0)
+            .SetUIActive(t)
     }
 }
 exports.ItemUseComponent = ItemUseComponent;

@@ -10,7 +10,8 @@ class RedDotRoleOrnamentTab extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RoleOrnamentRedDotRefresh]
     }
     OnCheck(e) {
-        return ModelManager_1.ModelManager.RoleOrnamentModel.CheckNewlyAddedOrnamentHasRedDotByRoleId(e) || ModelManager_1.ModelManager.RoleOrnamentModel.CheckNewlyAcquiredOrnamentHasRedDotByRoleId(e)
+        return ModelManager_1.ModelManager.RoleOrnamentModel.CheckNewlyAddedOrnamentHasRedDotByRoleId(e) ||
+            ModelManager_1.ModelManager.RoleOrnamentModel.CheckNewlyAcquiredOrnamentHasRedDotByRoleId(e)
     }
 }
 exports.RedDotRoleOrnamentTab = RedDotRoleOrnamentTab;

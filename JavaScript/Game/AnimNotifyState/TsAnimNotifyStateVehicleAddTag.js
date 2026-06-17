@@ -6,7 +6,8 @@ const UE = require("ue"),
     TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
 class TsAnimNotifyStateVehicleAddTag extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.Tag = void 0, this.AddToVehicle = !0, this.AddToDriver = !1, this.AddToPassengerExceptDriver = !1
+        super(...arguments), this.Tag = void 0, this.AddToVehicle = !0, this.AddToDriver = !1, this
+            .AddToPassengerExceptDriver = !1
     }
     Constructor() {}
     K2_NotifyBegin(e, t, i) {
@@ -18,8 +19,10 @@ class TsAnimNotifyStateVehicleAddTag extends UE.KuroAnimNotifyState {
         if (!e || !r) return !1;
         this.AddToVehicle && r.TagContainer.AddExactTag(4, s);
         e = e.GetComponent(250);
-        if (this.AddToDriver && e.Driver && r.AddTagForPassenger(e.Driver, 4, s), this.AddToPassengerExceptDriver)
-            for (const o of e.PassengerInfoMap.values()) !o.IsDriver && o.PassengerEntity && r.AddTagForPassenger(o.PassengerEntity, 4, s);
+        if (this.AddToDriver && e.Driver && r.AddTagForPassenger(e.Driver, 4, s), this
+            .AddToPassengerExceptDriver)
+            for (const o of e.PassengerInfoMap.values()) !o.IsDriver && o.PassengerEntity && r
+                .AddTagForPassenger(o.PassengerEntity, 4, s);
         return !0
     }
     K2_NotifyEnd(e, t) {
@@ -29,10 +32,13 @@ class TsAnimNotifyStateVehicleAddTag extends UE.KuroAnimNotifyState {
         var e = e.VehicleActorComponent?.Entity,
             s = e?.GetComponent(258);
         if (!e || !s) return !1;
-        this.AddToVehicle && (e?.GetComponent(221))?.TagContainer.RemoveExactTag(4, i);
+        this.AddToVehicle && (e?.GetComponent(221))
+            ?.TagContainer.RemoveExactTag(4, i);
         e = e.GetComponent(250);
-        if (this.AddToDriver && e.Driver && s.RemoveTagForPassenger(e.Driver, 4, i), this.AddToPassengerExceptDriver)
-            for (const r of e.PassengerInfoMap.values()) !r.IsDriver && r.PassengerEntity && s.RemoveTagForPassenger(r.PassengerEntity, 4, i);
+        if (this.AddToDriver && e.Driver && s.RemoveTagForPassenger(e.Driver, 4, i), this
+            .AddToPassengerExceptDriver)
+            for (const r of e.PassengerInfoMap.values()) !r.IsDriver && r.PassengerEntity && s
+                .RemoveTagForPassenger(r.PassengerEntity, 4, i);
         return !0
     }
     GetNotifyName() {

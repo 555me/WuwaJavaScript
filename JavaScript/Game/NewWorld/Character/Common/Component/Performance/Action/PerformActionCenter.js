@@ -19,7 +19,8 @@ const PerformPlayMontage_1 = require("./PerformPlayMontage"),
 class PerformActionPool {
     static GetAction(r, e, t, o, i, a, s) {
         let P = void 0;
-        return (P = this.RUe[r] && 0 < this.RUe[r].length ? this.RUe[r].pop() : new actionClasses[r](r)).Id = e, P.Param = t, P.PerformComp = o, P.OnFinish = i, P.OnBeforeExecute = a, P.OnAfterExecute = s, P
+        return (P = this.RUe[r] && 0 < this.RUe[r].length ? this.RUe[r].pop() : new actionClasses[r](r))
+            .Id = e, P.Param = t, P.PerformComp = o, P.OnFinish = i, P.OnBeforeExecute = a, P.OnAfterExecute = s, P
     }
     static ReturnAction(r) {
         r.Reset();
@@ -29,5 +30,6 @@ class PerformActionPool {
     static Clear() {
         this.RUe = {}
     }
-}(exports.PerformActionPool = PerformActionPool).RUe = {};
+}(exports.PerformActionPool = PerformActionPool)
+.RUe = {};
 //# sourceMappingURL=PerformActionCenter.js.map

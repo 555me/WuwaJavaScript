@@ -18,16 +18,19 @@ class RogueResTaskTheme {
         return GameUtils_1.GameUtils.ConvertToMap(this.tabnamesLength(), this.tabnamesKey, this.tabnamesValue, this)
     }
     tabnamesKey(t) {
-        return this.tabnames(t)?.key()
+        return this.tabnames(t)
+            ?.key()
     }
     tabnamesValue(t) {
-        return this.tabnames(t)?.value()
+        return this.tabnames(t)
+            ?.value()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRogueResTaskTheme(t, e) {
-        return (e || new RogueResTaskTheme).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RogueResTaskTheme)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -46,14 +49,17 @@ class RogueResTaskTheme {
     }
     roleimageArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetTabnamesAt(t, e) {
         return this.tabnames(t)
     }
     tabnames(t, e) {
         var s = this.J7.__offset(this.z7, 8);
-        return s ? (e || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     tabnamesLength() {
         var t = this.J7.__offset(this.z7, 8);

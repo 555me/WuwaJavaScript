@@ -11,7 +11,8 @@ class InventoryGiftCellItem extends SmallItemGrid_1.SmallItemGrid {
         super(...arguments), this.Tgl = void 0
     }
     RefreshByConfigId(e) {
-        if (this.Tgl = e, 1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e.ItemId)) {
+        if (this.Tgl = e, 1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e
+                .ItemId)) {
             var t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.ItemId);
             const i = {
                 Data: void 0,
@@ -48,7 +49,9 @@ class InventoryGiftCellItem extends SmallItemGrid_1.SmallItemGrid {
     }
     OnExtendToggleClicked() {
         var e = UiManager_1.UiManager.IsViewShow("InventoryView");
-        this.Tgl.PhantomItemData ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByExtraParam(this.Tgl.IncId, this.Tgl.PhantomItemData.s5n, this.Tgl.PhantomItemData, e) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(this.Tgl.IncId, this.Tgl.ItemId, e)
+        this.Tgl.PhantomItemData ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByExtraParam(
+                this.Tgl.IncId, this.Tgl.PhantomItemData.s5n, this.Tgl.PhantomItemData, e) : ControllerHolder_1
+            .ControllerHolder.ItemController.OpenItemTipsByItemUid(this.Tgl.IncId, this.Tgl.ItemId, e)
     }
 }
 exports.InventoryGiftCellItem = InventoryGiftCellItem;

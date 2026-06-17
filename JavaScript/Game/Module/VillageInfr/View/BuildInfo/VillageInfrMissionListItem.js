@@ -13,10 +13,13 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class VillageInfrMissionListItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.xe = 0, this.Xy = 0, this.r_u = 0, this.HOi = new SmallItemGrid_1.SmallItemGrid, this.GGt = () => {
-            var e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuild(this.r_u).QuestAccessPath;
-            SkipTaskManager_1.SkipTaskManager.RunByConfigId(e[this.Xy]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VillageInfrMissionItemClick)
-        }
+        super(...arguments), this.xe = 0, this.Xy = 0, this.r_u = 0, this.HOi = new SmallItemGrid_1
+            .SmallItemGrid, this.GGt = () => {
+                var e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuild(this.r_u)
+                    .QuestAccessPath;
+                SkipTaskManager_1.SkipTaskManager.RunByConfigId(e[this.Xy]), EventSystem_1.EventSystem.Emit(
+                    EventDefine_1.EEventName.VillageInfrMissionItemClick)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,7 +31,9 @@ class VillageInfrMissionListItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.HOi.Initialize(this.GetItem(0).GetOwner()), this.HOi.BindOnCanExecuteChange(() => !1), this.HOi.BindOnExtendToggleClicked(e => {
+        this.HOi.Initialize(this.GetItem(0)
+            .GetOwner()), this.HOi.BindOnCanExecuteChange(() => !1), this.HOi.BindOnExtendToggleClicked(
+        e => {
             e = e.Data;
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e[0].ItemId)
         })
@@ -38,7 +43,8 @@ class VillageInfrMissionListItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     P5e() {
         var e = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(this.xe);
-        this.GetText(1).ShowTextNew(e.Description)
+        this.GetText(1)
+            .ShowTextNew(e.Description)
     }
     jqe() {
         var e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuild(this.r_u),
@@ -53,14 +59,18 @@ class VillageInfrMissionListItem extends GridProxyAbstract_1.GridProxyAbstract {
                 }, e],
                 ItemConfigId: t,
                 BottomText: e.toString(),
-                IsReceivedVisible: ModelManager_1.ModelManager.VillageInfrModel.GetTreeFinishConditions().includes(r)
+                IsReceivedVisible: ModelManager_1.ModelManager.VillageInfrModel.GetTreeFinishConditions()
+                    .includes(r)
             };
         this.HOi.Apply(t)
     }
     zao() {
-        var e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuild(this.r_u).FinishCondition[this.Xy],
-            e = ModelManager_1.ModelManager.VillageInfrModel.GetTreeFinishConditions().includes(e);
-        this.GetButton(2).RootUIComp.SetUIActive(!e)
+        var e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuild(this.r_u)
+            .FinishCondition[this.Xy],
+            e = ModelManager_1.ModelManager.VillageInfrModel.GetTreeFinishConditions()
+            .includes(e);
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(!e)
     }
 }
 exports.VillageInfrMissionListItem = VillageInfrMissionListItem;

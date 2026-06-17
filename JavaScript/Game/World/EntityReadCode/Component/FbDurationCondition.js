@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbDurationCondition = void 0;
 class FbDurationCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.I_h = !1, this.y6o = 0, this.zqh = !1, this.Jqh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.I_h = !1, this.y6o = 0, this.zqh = !1, this
+            .Jqh = !1
     }
     static Create(t) {
         if (t) return new FbDurationCondition(t)

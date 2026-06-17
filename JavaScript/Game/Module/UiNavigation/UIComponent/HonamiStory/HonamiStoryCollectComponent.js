@@ -9,7 +9,8 @@ class HonamiStoryCollectComponent extends HonamiStoryComponentBase_1.HonamiStory
     }
     OnRefreshSelfHotKeyState(o) {
         var t;
-        !this.Logic || !(t = this.Logic.GetCurItem()) || 2 !== t.GetBackpackType() ? this.SetVisibleMode(2, !1) : this.SetVisibleMode(2, !0)
+        !this.Logic || !(t = this.Logic.GetCurItem()) || 2 !== t.GetBackpackType() ? this.SetVisibleMode(2, !
+            1) : this.SetVisibleMode(2, !0)
     }
 }
 exports.HonamiStoryCollectComponent = HonamiStoryCollectComponent;

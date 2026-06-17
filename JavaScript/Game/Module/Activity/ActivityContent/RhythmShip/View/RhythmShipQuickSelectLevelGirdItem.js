@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.RhythmShipQuickSelectLevelGirdItemLevelPanel = exports.RhythmShipQuickSelectLevelGirdItemLevel = exports.RhythmShipQuickSelectLevelGirdItemLevelData = exports.RhythmShipQuickSelectLevelGirdItemTitle = exports.RhythmShipQuickSelectLevelGirdItemTitleData = void 0;
+        value: !0
+    }), exports.RhythmShipQuickSelectLevelGirdItemLevelPanel = exports.RhythmShipQuickSelectLevelGirdItemLevel = exports
+    .RhythmShipQuickSelectLevelGirdItemLevelData = exports.RhythmShipQuickSelectLevelGirdItemTitle = exports
+    .RhythmShipQuickSelectLevelGirdItemTitleData = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
@@ -29,10 +31,11 @@ class RhythmShipQuickSelectLevelGirdItemTitle extends SyncGridProxyAbstract_1.Sy
 exports.RhythmShipQuickSelectLevelGirdItemTitle = RhythmShipQuickSelectLevelGirdItemTitle;
 class RhythmShipQuickSelectLevelGirdItemLevelData {
     constructor(e) {
-        this.Data = e, this.OnClickButtonCallBack = void 0, this.GetTemplateIndex = () => 1, this.CreateProxy = () => {
-            var e = new RhythmShipQuickSelectLevelGirdItemLevel;
-            return e.OnClickButtonCallBack = this.OnClickButtonCallBack, e
-        }
+        this.Data = e, this.OnClickButtonCallBack = void 0, this.GetTemplateIndex = () => 1, this.CreateProxy =
+        () => {
+                var e = new RhythmShipQuickSelectLevelGirdItemLevel;
+                return e.OnClickButtonCallBack = this.OnClickButtonCallBack, e
+            }
     }
 }
 exports.RhythmShipQuickSelectLevelGirdItemLevelData = RhythmShipQuickSelectLevelGirdItemLevelData;
@@ -46,7 +49,9 @@ class RhythmShipQuickSelectLevelGirdItemLevel extends SyncGridProxyAbstract_1.Sy
         ]
     }
     OnStart() {
-        this.oiC = new RhythmShipQuickSelectLevelGirdItemLevelPanel, this.oiC.CreateThenShowByActor(this.GetItem(0).GetOwner()), this.oiC.OnClickButtonCallBack = this.OnClickButtonCallBack
+        this.oiC = new RhythmShipQuickSelectLevelGirdItemLevelPanel, this.oiC.CreateThenShowByActor(this
+            .GetItem(0)
+            .GetOwner()), this.oiC.OnClickButtonCallBack = this.OnClickButtonCallBack
     }
     Refresh(e) {
         this.oiC?.RefreshPanelByLevelId(e.LevelConfig)
@@ -77,23 +82,33 @@ class RhythmShipQuickSelectLevelGirdItemLevelPanel extends UiPanelBase_1.UiPanel
     }
     OnStart() {
         var e = new StarItem,
-            t = (e.CreateThenShowByActor(this.GetItem(2).GetOwner()), new StarItem),
-            i = (t.CreateThenShowByActor(this.GetItem(3).GetOwner()), new StarItem);
-        i.CreateThenShowByActor(this.GetItem(4).GetOwner()), this.tqt.push(e, t, i)
+            t = (e.CreateThenShowByActor(this.GetItem(2)
+                .GetOwner()), new StarItem),
+            i = (t.CreateThenShowByActor(this.GetItem(3)
+                .GetOwner()), new StarItem);
+        i.CreateThenShowByActor(this.GetItem(4)
+            .GetOwner()), this.tqt.push(e, t, i)
     }
     RefreshPanelByLevelId(e) {
         this.yq = e;
         var t = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(e);
-        if (t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.DesName), this.SetTextureByPath(t.IconTexture, this.GetTexture(0)), this.GetText(7).SetText(t.TimeText), this.GetArtText(1).SetText("0" + t.SortNumber.toString()), ModelManager_1.ModelManager.RhythmShipModel.ActivityData)) {
+        if (t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Name), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(6), t.DesName), this.SetTextureByPath(t.IconTexture, this
+                    .GetTexture(0)), this.GetText(7)
+                .SetText(t.TimeText), this.GetArtText(1)
+                .SetText("0" + t.SortNumber.toString()), ModelManager_1.ModelManager.RhythmShipModel
+                .ActivityData)) {
             var i = ModelManager_1.ModelManager.RhythmShipModel.LevelSubLevelInfoMap.get(this.yq) ?? [],
                 s = ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelInfoMapByLevelId(e);
             for (let e = 0; e < this.tqt.length; e++) {
                 var r = this.tqt[e],
                     h = e < i.length;
-                r.SetUiActive(h), h && (h = s?.get(i[e])?.uxf ?? !1, r.SetLight(h))
+                r.SetUiActive(h), h && (h = s?.get(i[e])
+                    ?.uxf ?? !1, r.SetLight(h))
             }
             t = ModelManager_1.ModelManager.RhythmShipModel.GetLevelIsUnlock(this.yq);
-            this.GetItem(9).SetUIActive(!t)
+            this.GetItem(9)
+                .SetUIActive(!t)
         }
     }
 }
@@ -105,7 +120,8 @@ class StarItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetLight(e) {
-        this.GetItem(1).SetUIActive(e)
+        this.GetItem(1)
+            .SetUIActive(e)
     }
 }
 //# sourceMappingURL=RhythmShipQuickSelectLevelGirdItem.js.map

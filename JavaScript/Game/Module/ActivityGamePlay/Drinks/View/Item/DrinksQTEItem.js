@@ -26,16 +26,20 @@ class DrinksQTEButton extends UiPanelBase_1.UiPanelBase {
         this.SetSelfActive(!0)
     }
     SetSelfActive(e) {
-        this.GetSprite(1)?.SetFillAmount(e ? 1 : 0), this.CanClick = e, this.GetButton(0)?.SetSelfInteractive(e)
+        this.GetSprite(1)
+            ?.SetFillAmount(e ? 1 : 0), this.CanClick = e, this.GetButton(0)
+            ?.SetSelfInteractive(e)
     }
     OnTick(e) {
-        this.GetSprite(1)?.SetFillAmount(Math.max(0, e)), e <= 0 && this.OnClickedBtn()
+        this.GetSprite(1)
+            ?.SetFillAmount(Math.max(0, e)), e <= 0 && this.OnClickedBtn()
     }
 }
 exports.DrinksQTEButton = DrinksQTEButton;
 class DrinksQTESectionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Layout = void 0, this.LevelSequencePlayer = void 0, this.bXf = () => new DrinksQTESectionFlaovr
+        super(...arguments), this.Layout = void 0, this.LevelSequencePlayer = void 0, this.bXf = () =>
+            new DrinksQTESectionFlaovr
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -46,11 +50,13 @@ class DrinksQTESectionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Layout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.bXf)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Layout =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.bXf)
     }
     ApplyDrinkData(e) {
         var t, i, s = [];
-        for ([t, i] of ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(e).Flavor) {
+        for ([t, i] of ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(e)
+            .Flavor) {
             var r = {
                 Type: t,
                 Value: i
@@ -73,7 +79,8 @@ class DrinksQTESectionFlaovr extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         var s = ConfigManager_1.ConfigManager.DrinksConfig.GetFlavorType(e.Type);
-        this.SetTextureByPath(s.Icon, this.GetTexture(0)), this.GetText(1)?.SetText(String(e.Value))
+        this.SetTextureByPath(s.Icon, this.GetTexture(0)), this.GetText(1)
+            ?.SetText(String(e.Value))
     }
 }
 //# sourceMappingURL=DrinksQTEItem.js.map

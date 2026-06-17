@@ -11,10 +11,12 @@ class HeadStyleWeakSignal {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsHeadStyleWeakSignal(e, t) {
-        return (t || new HeadStyleWeakSignal).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new HeadStyleWeakSignal)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsHeadStyleWeakSignal(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new HeadStyleWeakSignal).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new HeadStyleWeakSignal)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class HeadStyleWeakSignal {
         return e.endObject()
     }
     static createHeadStyleWeakSignal(e, t) {
-        return HeadStyleWeakSignal.startHeadStyleWeakSignal(e), HeadStyleWeakSignal.addType(e, t), HeadStyleWeakSignal.endHeadStyleWeakSignal(e)
+        return HeadStyleWeakSignal.startHeadStyleWeakSignal(e), HeadStyleWeakSignal.addType(e, t),
+            HeadStyleWeakSignal.endHeadStyleWeakSignal(e)
     }
 }
 exports.HeadStyleWeakSignal = HeadStyleWeakSignal;

@@ -15,7 +15,8 @@ class HonamiStoryTechNodeData {
     }
     get PreNodeIsActive() {
         for (const t of this.Lo.PreId)
-            if (2 !== ModelManager_1.ModelManager.HonamiStoryModel.GetTechNodeData(t).GetNodeStatus) return !1;
+            if (2 !== ModelManager_1.ModelManager.HonamiStoryModel.GetTechNodeData(t)
+                .GetNodeStatus) return !1;
         return !0
     }
     get Id() {

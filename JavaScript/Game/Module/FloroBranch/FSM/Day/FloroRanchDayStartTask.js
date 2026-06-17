@@ -9,9 +9,10 @@ class FloroRanchDayStartTask extends FloroRanchDailyTaskBase_1.FloroRanchDailyTa
         super(), this.m_u = void 0, this.m_u = t
     }
     OnExecute() {
-        FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.DayStart(this.m_u).then(() => {
-            this.AsyncComplete()
-        })
+        FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.DayStart(this.m_u)
+            .then(() => {
+                this.AsyncComplete()
+            })
     }
 }
 exports.FloroRanchDayStartTask = FloroRanchDayStartTask;

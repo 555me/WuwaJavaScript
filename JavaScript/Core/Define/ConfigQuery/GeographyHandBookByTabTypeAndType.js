@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configGeographyHandBookByTabTy
     CONFIG_LIST_STAT_PREFIX = "configGeographyHandBookByTabTypeAndType.GetConfigList(";
 exports.configGeographyHandBookByTabTypeAndType = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (o, n, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,28 @@ exports.configGeographyHandBookByTabTypeAndType = {
             if (e) {
                 var t = KEY_PREFIX + `#${o}#${n})`;
                 const r = ConfigCommon_1.ConfigCommon.GetConfig(t);
-                if (r) return i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                if (r) return i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), r
             }
-            if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, n, ...logPair)) {
+            if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, n, ...logPair)) {
                 const r = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["GeographyTabType", o], ["Type", n])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["GeographyTabType",
+                            o], ["Type", n])) break;
                     var g = void 0;
-                    if ([a, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["GeographyTabType", o], ["Type", n]), !a) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    g = GeographyHandBook_1.GeographyHandBook.getRootAsGeographyHandBook(new byte_buffer_1.ByteBuffer(new Uint8Array(g.buffer)));
+                    if ([a, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, [
+                            "GeographyTabType", o
+                        ], ["Type", n]), !a) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i
+                        ?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon
+                        .AllConfigStatementStat.Stop();
+                    g = GeographyHandBook_1.GeographyHandBook.getRootAsGeographyHandBook(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(g.buffer)));
                     r.push(g)
                 }
-                return e && (t = KEY_PREFIX + `#${o}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, r, r.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                return e && (t = KEY_PREFIX + `#${o}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, r, r
+                        .length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(),
+                    getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

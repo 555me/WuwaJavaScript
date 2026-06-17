@@ -14,14 +14,19 @@ class TsUiNavigationPlatformChangeListener extends UE.LGUIBehaviour {
         this.IsChangeAlpha = !1
     }
     AwakeBP() {
-        GlobalData_1.GlobalData.GameInstance && (this.ChangeAlpha(), ModelManager_1.ModelManager.UiNavigationModel?.AddPlatformListener(this))
+        GlobalData_1.GlobalData.GameInstance && (this.ChangeAlpha(), ModelManager_1.ModelManager
+            .UiNavigationModel?.AddPlatformListener(this))
     }
     OnPreDestroyBP() {
-        GlobalData_1.GlobalData.GameInstance && ModelManager_1.ModelManager.UiNavigationModel?.RemovePlatformListener(this)
+        GlobalData_1.GlobalData.GameInstance && ModelManager_1.ModelManager.UiNavigationModel
+            ?.RemovePlatformListener(this)
     }
     ChangeAlpha() {
-        Info_1.Info.IsInGamepad() ? (this.IsChangeAlpha = !0, this.GetRootComponent()?.SetAlpha(0)) : this.IsChangeAlpha && (this.IsChangeAlpha = !1, this.GetRootComponent()?.SetAlpha(1))
+        Info_1.Info.IsInGamepad() ? (this.IsChangeAlpha = !0, this.GetRootComponent()
+            ?.SetAlpha(0)) : this.IsChangeAlpha && (this.IsChangeAlpha = !1, this.GetRootComponent()
+            ?.SetAlpha(1))
     }
 }
-exports.TsUiNavigationPlatformChangeListener = TsUiNavigationPlatformChangeListener, exports.default = TsUiNavigationPlatformChangeListener;
+exports.TsUiNavigationPlatformChangeListener = TsUiNavigationPlatformChangeListener, exports.default =
+    TsUiNavigationPlatformChangeListener;
 //# sourceMappingURL=TsUiNavigationPlatformChangeListener.js.map

@@ -23,7 +23,8 @@ class RoleDevelopTagItem extends UiPanelBase_1.UiPanelBase {
                 if (1 !== i) return void this.SetUiActive(!1);
                 e = "RoleProject_Review"
             }
-            this.SetUiActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.GetTexture(0).SetColor(UE.Color.FromHex(RoleDevelopDefine_1.roleDevelopHotRoleTagColor[i]))
+            this.SetUiActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.GetTexture(0)
+                .SetColor(UE.Color.FromHex(RoleDevelopDefine_1.roleDevelopHotRoleTagColor[i]))
         }
     }
 }

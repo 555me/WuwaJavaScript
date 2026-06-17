@@ -10,9 +10,10 @@ const UE = require("ue"),
     ConfirmBoxDefine_1 = require("../ConfirmBoxDefine");
 class ConfirmBoxButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Timer = void 0, this.DelayTime = 0, this.ClickFunction = void 0, this.ije = () => {
-            this.CloseView()
-        }
+        super(...arguments), this.Timer = void 0, this.DelayTime = 0, this.ClickFunction = void 0, this.ije =
+        () => {
+                this.CloseView()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,19 +27,23 @@ class ConfirmBoxButton extends UiPanelBase_1.UiPanelBase {
         this.ClickFunction && this.ClickFunction()
     }
     SetTextById(i) {
-        this.GetText(1).SetText(ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetButtonText(i))
+        this.GetText(1)
+            .SetText(ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetButtonText(i))
     }
     SetText(i) {
-        this.GetText(1).SetText(i)
+        this.GetText(1)
+            .SetText(i)
     }
     SetBtnCanClick(i) {
         var e = this.RootActor.GetComponentByClass(UE.UIInteractionGroup.StaticClass());
         e && e.SetInteractable(i)
     }
     SetTimer(i, e, t) {
-        t || this.SetBtnCanClick(t), this.DelayTime = e, this.gqt(i), this.Timer = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            --this.DelayTime, this.gqt(i), this.DelayTime <= 0 && (t ? this.CloseView() : this.SetBtnCanClick(!0))
-        }, ConfirmBoxDefine_1.BUTTON_DELAYTIME)
+        t || this.SetBtnCanClick(t), this.DelayTime = e, this.gqt(i), this.Timer = TimerSystem_1
+            .GameplayTimerSystem.Forever(() => {
+                --this.DelayTime, this.gqt(i), this.DelayTime <= 0 && (t ? this.CloseView() : this
+                    .SetBtnCanClick(!0))
+            }, ConfirmBoxDefine_1.BUTTON_DELAYTIME)
     }
     gqt(i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, 0 < this.DelayTime ? this.DelayTime : "")

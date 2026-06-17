@@ -36,13 +36,19 @@ class WorldMapNoteItem extends UiPanelBase_1.UiPanelBase {
             e = MapNoteById_1.configMapNoteById.GetConfig(e),
             r = (this.SetSpriteByPath(e.Icon, r, !0), this.GetText(1)),
             i = (i ? r.SetText(i) : r.ShowTextNew(e.Desc), e.Style);
-        this.GetItem(3).SetUIActive(0 === i), this.GetItem(6).SetUIActive(0 === i), this.GetItem(4).SetUIActive(1 === i), this.GetItem(5).SetUIActive(1 === i), this.MCt = s, this.NTt = t
+        this.GetItem(3)
+            .SetUIActive(0 === i), this.GetItem(6)
+            .SetUIActive(0 === i), this.GetItem(4)
+            .SetUIActive(1 === i), this.GetItem(5)
+            .SetUIActive(1 === i), this.MCt = s, this.NTt = t
     }
     PlayStartToPause() {
-        this.Cxo || (this.Cxo = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)), this.Cxo.PlayLevelSequenceByName("Start"), this.Cxo.PauseSequence(), this.RootItem?.SetUIActive(!1)
+        this.Cxo || (this.Cxo = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)), this.Cxo
+            .PlayLevelSequenceByName("Start"), this.Cxo.PauseSequence(), this.RootItem?.SetUIActive(!1)
     }
     async ResumeSequence(e) {
-        this.Cxo && (0 < e && await TimerSystem_1.GameplayTimerSystem.Wait(ExploreProgressDefine_1.RECOMMEND_PLAY_DELAY_TIME * e), this.RootItem?.SetUIActive(!0), this.Cxo?.ResumeSequence())
+        this.Cxo && (0 < e && await TimerSystem_1.GameplayTimerSystem.Wait(ExploreProgressDefine_1
+            .RECOMMEND_PLAY_DELAY_TIME * e), this.RootItem?.SetUIActive(!0), this.Cxo?.ResumeSequence())
     }
 }
 exports.WorldMapNoteItem = WorldMapNoteItem;

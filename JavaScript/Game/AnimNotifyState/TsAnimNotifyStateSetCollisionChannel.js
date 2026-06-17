@@ -13,7 +13,8 @@ class TsAnimNotifyStateSetCollisionChannel extends UE.KuroAnimNotifyState {
         var s = e.GetOwner();
         if (s instanceof TsBaseCharacter_1.default) {
             var a = this.IgnoreChannels.Num();
-            for (let e = 0; e < a; e++) s.CapsuleComponent.SetCollisionResponseToChannel(this.IgnoreChannels.Get(e), 0);
+            for (let e = 0; e < a; e++) s.CapsuleComponent.SetCollisionResponseToChannel(this.IgnoreChannels
+                .Get(e), 0);
             return !0
         }
         return !1
@@ -22,7 +23,8 @@ class TsAnimNotifyStateSetCollisionChannel extends UE.KuroAnimNotifyState {
         var r = e.GetOwner();
         if (r instanceof TsBaseCharacter_1.default) {
             var s = this.IgnoreChannels.Num();
-            for (let e = 0; e < s; e++) r.CapsuleComponent.SetCollisionResponseToChannel(this.IgnoreChannels.Get(e), 2);
+            for (let e = 0; e < s; e++) r.CapsuleComponent.SetCollisionResponseToChannel(this.IgnoreChannels
+                .Get(e), 2);
             return !0
         }
         return !1

@@ -203,7 +203,9 @@ class MarkItemUtil {
     }
     static CreateDynamicEntityMark(e, r, a, t, k, M) {
         r = ConfigManager_1.ConfigManager.MapConfig.GetDynamicConfigMark(r);
-        if (r) return a = new DynamicEntityMarkItem_1.DynamicEntityMarkItem(e, r, a, t, k, M), (k = ModelManager_1.ModelManager.MapModel.GetMark(r.ObjectType, e)) && (a.OverrideMapId = k.MapId), this.kQu(a, k?.MapGravity ?? 0, t), a
+        if (r) return a = new DynamicEntityMarkItem_1.DynamicEntityMarkItem(e, r, a, t, k, M), (k = ModelManager_1
+            .ModelManager.MapModel.GetMark(r.ObjectType, e)) && (a.OverrideMapId = k.MapId), this.kQu(a, k
+            ?.MapGravity ?? 0, t), a
     }
     static IsTrackPointedMarkInCurrentDungeon(e, r = !1) {
         switch (e.TrackSource) {
@@ -222,17 +224,20 @@ class MarkItemUtil {
             return t && t.MapId ? 12 === t.MarkType || a === t.MapId : r
         }
         const t = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id);
-        return t && t.MapId ? 12 === t.MarkType || a === t.MapId : (e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.Id)) && e.MapId ? a === e.MapId : r
+        return t && t.MapId ? 12 === t.MarkType || a === t.MapId : (e = ConfigManager_1.ConfigManager.MapConfig
+            .GetConfigMark(e.Id)) && e.MapId ? a === e.MapId : r
     }
     static Phf(e) {
         var r, a = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id;
-        return !a || !e.TrackInstanceId || !(!(r = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e.Id)) || !r.InstanceDungeonId || 12 !== r.MarkType) || a === e.TrackInstanceId
+        return !a || !e.TrackInstanceId || !(!(r = ModelManager_1.ModelManager.MapModel.GetDynamicMarkInfoById(e
+            .Id)) || !r.InstanceDungeonId || 12 !== r.MarkType) || a === e.TrackInstanceId
     }
     static IsHideTrackInView(e) {
         return 12 !== e.MarkType && (void 0 !== e.TrackHudEnable ? !e.TrackHudEnable : 1 === e.TrackSource)
     }
     static CanShowTrackMark(e) {
-        return void 0 !== e && MarkItemUtil.IsTrackPointedMarkInCurrentDungeon(e, !0) && !MarkItemUtil.IsHideTrackInView(e)
+        return void 0 !== e && MarkItemUtil.IsTrackPointedMarkInCurrentDungeon(e, !0) && !MarkItemUtil
+            .IsHideTrackInView(e)
     }
     static bDl(e, r) {
         e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleMark({
@@ -263,12 +268,14 @@ class MarkItemUtil {
     }
     static kQu(e, r, a) {
         e.MarkItemEntity = MarkFactory_1.MarkFactory.CreateAndAssembleDynamicConfigMark({
-            MarkId: e.MarkId,
-            MarkType: e.MarkType,
-            Gravity: r,
-            MapId: e.MapId,
-            DynamicConfig: e.MarkConfig
-        }), e.Initialize(), "number" == typeof a && (e.MarkItemEntity.GetOrAddComponent(18).EntityId = a), e.MarkItemEntity.GetOrAddComponent(18).Init()
+                MarkId: e.MarkId,
+                MarkType: e.MarkType,
+                Gravity: r,
+                MapId: e.MapId,
+                DynamicConfig: e.MarkConfig
+            }), e.Initialize(), "number" == typeof a && (e.MarkItemEntity.GetOrAddComponent(18)
+                .EntityId = a), e.MarkItemEntity.GetOrAddComponent(18)
+            .Init()
     }
 }
 exports.MarkItemUtil = MarkItemUtil;

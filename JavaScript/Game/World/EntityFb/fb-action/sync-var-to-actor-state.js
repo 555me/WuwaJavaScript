@@ -11,10 +11,12 @@ class SyncVarToActorState {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsSyncVarToActorState(t, r) {
-        return (r || new SyncVarToActorState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new SyncVarToActorState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSyncVarToActorState(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new SyncVarToActorState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new SyncVarToActorState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     varName(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class SyncVarToActorState {
         return t.endObject()
     }
     static createSyncVarToActorState(t, r, a) {
-        return SyncVarToActorState.startSyncVarToActorState(t), SyncVarToActorState.addVarName(t, r), SyncVarToActorState.addStateKey(t, a), SyncVarToActorState.endSyncVarToActorState(t)
+        return SyncVarToActorState.startSyncVarToActorState(t), SyncVarToActorState.addVarName(t, r),
+            SyncVarToActorState.addStateKey(t, a), SyncVarToActorState.endSyncVarToActorState(t)
     }
 }
 exports.SyncVarToActorState = SyncVarToActorState;

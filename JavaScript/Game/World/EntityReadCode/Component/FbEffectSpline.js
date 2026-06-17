@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     UnionEffectSplineCreateOptionHelper_1 = require("./UnionEffectSplineCreateOptionHelper");
 class FbEffectSpline {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.sUh = !1, this.aUh = void 0, this.h9h = !1, this.l9h = void 0, this.NEh = !1, this.VEh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.sUh = !1, this.aUh = void 0, this.h9h = !1,
+            this.l9h = void 0, this.NEh = !1, this.VEh = void 0
     }
     static Create(t) {
         if (t) return new FbEffectSpline(t)
@@ -20,7 +21,11 @@ class FbEffectSpline {
     }
     get CreateOption() {
         var t, e;
-        return !this.h9h && (this.h9h = !0, t = this.FbDataInternal.createOptionType(), e = UnionEffectSplineCreateOptionHelper_1.UnionEffectSplineCreateOptionHelper.GetUnionEffectSplineCreateOptionObject(t)) && (this.l9h = UnionEffectSplineCreateOptionHelper_1.UnionEffectSplineCreateOptionHelper.ReadUnionEffectSplineCreateOption(t, this.FbDataInternal.createOption(e))), this.l9h
+        return !this.h9h && (this.h9h = !0, t = this.FbDataInternal.createOptionType(), e =
+            UnionEffectSplineCreateOptionHelper_1.UnionEffectSplineCreateOptionHelper
+            .GetUnionEffectSplineCreateOptionObject(t)) && (this.l9h = UnionEffectSplineCreateOptionHelper_1
+            .UnionEffectSplineCreateOptionHelper.ReadUnionEffectSplineCreateOption(t, this.FbDataInternal
+                .createOption(e))), this.l9h
     }
     get Points() {
         if (!this.NEh) {

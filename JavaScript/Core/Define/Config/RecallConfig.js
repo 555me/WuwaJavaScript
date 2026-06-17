@@ -24,13 +24,16 @@ class RecallConfig {
         return GameUtils_1.GameUtils.ConvertToArray(this.levelplayidsLength(), this.levelplayids, this)
     }
     get RecallQuests() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.recallquestsLength(), this.recallquestsKey, this.recallquestsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.recallquestsLength(), this.recallquestsKey, this
+            .recallquestsValue, this)
     }
     recallquestsKey(t) {
-        return this.recallquests(t)?.key()
+        return this.recallquests(t)
+            ?.key()
     }
     recallquestsValue(t) {
-        return this.recallquests(t)?.value()
+        return this.recallquests(t)
+            ?.value()
     }
     get EntryTags() {
         return GameUtils_1.GameUtils.ConvertToArray(this.entrytagsLength(), this.entrytags, this)
@@ -39,7 +42,8 @@ class RecallConfig {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRecallConfig(t, s) {
-        return (s || new RecallConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RecallConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     recallid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -58,7 +62,9 @@ class RecallConfig {
     }
     questidsArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     dungeonentranceid() {
         var t = this.J7.__offset(this.z7, 8);
@@ -77,7 +83,9 @@ class RecallConfig {
     }
     dungeonidsArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetLevelplayidsAt(t) {
         return this.levelplayids(t)
@@ -92,14 +100,17 @@ class RecallConfig {
     }
     levelplayidsArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRecallquestsAt(t, s) {
         return this.recallquests(t)
     }
     recallquests(t, s) {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     recallquestsLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -111,7 +122,8 @@ class RecallConfig {
     entrytags(t, s) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     entrytagsLength() {
         var t = this.J7.__offset(this.z7, 16);

@@ -11,7 +11,8 @@ class RoleDevelopProjectPhantomVisionSuitListItem extends LoopScrollSmallItemGri
         super(...arguments), this.fGt = void 0
     }
     OnRefresh(e, o, r) {
-        (this.fGt = e).RewardData ? this.sqe(e.RewardData) : e.MonsterData && this.$hd(e.MonsterData)
+        (this.fGt = e)
+        .RewardData ? this.sqe(e.RewardData) : e.MonsterData && this.$hd(e.MonsterData)
     }
     sqe(e) {
         ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId) && (e = {
@@ -24,17 +25,21 @@ class RoleDevelopProjectPhantomVisionSuitListItem extends LoopScrollSmallItemGri
     $hd(o) {
         var r = void 0 !== ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(1, o.MonsterId),
             e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(o.RoleId),
-            t = e?.GetPhantomData()?.GetDataMap();
+            t = e?.GetPhantomData()
+            ?.GetDataMap();
         let a = 0;
         if (t)
             for (var [, i] of t)
-                if (i?.GetConfig().MonsterId === o.MonsterId) {
+                if (i?.GetConfig()
+                    .MonsterId === o.MonsterId) {
                     a = e?.GetRoleId();
                     break
-                } t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(o.MonsterId);
+                } t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(o
+            .MonsterId);
         if (t) {
             let e = void 0;
-            0 < o.QualityId && (l = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomItemIdArrayByMonsterId(o.MonsterId), e = l[o.QualityId - 1]);
+            0 < o.QualityId && (l = ModelManager_1.ModelManager.PhantomBattleModel
+                .GetPhantomItemIdArrayByMonsterId(o.MonsterId), e = l[o.QualityId - 1]);
             var l = {
                 Data: o,
                 Type: 3,
@@ -49,7 +54,9 @@ class RoleDevelopProjectPhantomVisionSuitListItem extends LoopScrollSmallItemGri
     }
     OnExtendToggleClicked() {
         var e = this.fGt;
-        e && (e.RewardData ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.RewardData.ItemId) : e.MonsterData && ControllerHolder_1.ControllerHolder.AdventureGuideController.TryJumpToTargetViewByMonsterId(e.MonsterData.MonsterId))
+        e && (e.RewardData ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e
+                .RewardData.ItemId) : e.MonsterData && ControllerHolder_1.ControllerHolder
+            .AdventureGuideController.TryJumpToTargetViewByMonsterId(e.MonsterData.MonsterId))
     }
     OnCanExecuteChange() {
         return !1

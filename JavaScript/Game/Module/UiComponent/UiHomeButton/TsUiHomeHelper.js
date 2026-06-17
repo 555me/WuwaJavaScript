@@ -19,11 +19,16 @@ class TsUiHomeHelper extends UE.LGUIBehaviour {
         }
     }
     CreateHomeBtn(e, t) {
-        this.HasCreate ? Log_1.Log.CheckError() && Log_1.Log.Error("HomeBtn", 87, "Home键被重复创建") : this.CreateHomeBtnAsync(e, t)
+        this.HasCreate ? Log_1.Log.CheckError() && Log_1.Log.Error("HomeBtn", 87, "Home键被重复创建") : this
+            .CreateHomeBtnAsync(e, t)
     }
     async CreateHomeBtnAsync(e, t) {
         var o;
-        this.HomeBtnItem || (this.HomeBtnItem = new HomeBtnItem_1.HomeBtnItem, void 0 !== (o = HomeBtnStyleById_1.configHomeBtnStyleById.GetConfig(e)) && (this.HomeBtnItem.SetFunction(this.OnBtnClick), this.HomeBtnItem.SetHomeBtnStyle(e), this.HomeBtnItem.SetSnapSize(t ?? !1), await this.HomeBtnItem.CreateThenShowByResourceIdAsync(o.ResourceId, this.RootUIComp), this.HasCreate = !0))
+        this.HomeBtnItem || (this.HomeBtnItem = new HomeBtnItem_1.HomeBtnItem, void 0 !== (o =
+            HomeBtnStyleById_1.configHomeBtnStyleById.GetConfig(e)) && (this.HomeBtnItem.SetFunction(
+            this.OnBtnClick), this.HomeBtnItem.SetHomeBtnStyle(e), this.HomeBtnItem.SetSnapSize(t ??
+            !1), await this.HomeBtnItem.CreateThenShowByResourceIdAsync(o.ResourceId, this
+            .RootUIComp), this.HasCreate = !0))
     }
 }
 exports.TsUiHomeHelper = TsUiHomeHelper, exports.default = TsUiHomeHelper;

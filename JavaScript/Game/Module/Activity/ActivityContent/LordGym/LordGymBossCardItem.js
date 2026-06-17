@@ -12,7 +12,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class LordGymBossCardItem extends AutoAttachItem_1.AutoAttachItem {
     constructor() {
-        super(...arguments), this.$be = void 0, this.hhd = [], this.q6e = void 0, this.zbe = () => new LordGymLordStarItem_1.LordGymLordStarItem
+        super(...arguments), this.$be = void 0, this.hhd = [], this.q6e = void 0, this.zbe = () =>
+            new LordGymLordStarItem_1.LordGymLordStarItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,9 +43,12 @@ class LordGymBossCardItem extends AutoAttachItem_1.AutoAttachItem {
                     e = e.MonsterList;
                     if (e && 0 !== e.length) {
                         e = MonsterInfoById_1.configMonsterInfoById.GetConfig(e[0]);
-                        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), this.SetTextureByPath(e.BigIcon, this.GetTexture(1)), this.hhd.length = t.length;
-                        for (let e = 0; e < this.hhd.length; e++) this.hhd[e] = ModelManager_1.ModelManager.LordGymModel.GetLordGymIsFinish(t[e]);
-                        this.$be || (this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.zbe)), this.$be.RefreshByData(this.hhd)
+                        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), this.SetTextureByPath(e
+                            .BigIcon, this.GetTexture(1)), this.hhd.length = t.length;
+                        for (let e = 0; e < this.hhd.length; e++) this.hhd[e] = ModelManager_1.ModelManager
+                            .LordGymModel.GetLordGymIsFinish(t[e]);
+                        this.$be || (this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3),
+                            this.zbe)), this.$be.RefreshByData(this.hhd)
                     }
                 }
             }

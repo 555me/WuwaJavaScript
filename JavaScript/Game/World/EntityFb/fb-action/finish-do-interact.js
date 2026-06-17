@@ -11,10 +11,12 @@ class FinishDoInteract {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFinishDoInteract(t, i) {
-        return (i || new FinishDoInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FinishDoInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFinishDoInteract(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FinishDoInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FinishDoInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startFinishDoInteract(t) {
         t.startObject(0)

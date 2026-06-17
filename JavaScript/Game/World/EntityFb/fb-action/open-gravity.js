@@ -11,10 +11,12 @@ class OpenGravity {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsOpenGravity(t, i) {
-        return (i || new OpenGravity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new OpenGravity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOpenGravity(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OpenGravity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OpenGravity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class OpenGravity {
         return t.endObject()
     }
     static createOpenGravity(t, i, e, r) {
-        return OpenGravity.startOpenGravity(t), OpenGravity.addType(t, i), OpenGravity.addEntityId(t, e), OpenGravity.addPositionEntityId(t, r), OpenGravity.endOpenGravity(t)
+        return OpenGravity.startOpenGravity(t), OpenGravity.addType(t, i), OpenGravity.addEntityId(t, e),
+            OpenGravity.addPositionEntityId(t, r), OpenGravity.endOpenGravity(t)
     }
 }
 exports.OpenGravity = OpenGravity;

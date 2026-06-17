@@ -14,14 +14,18 @@ class WeeklyRogueRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
                 ItemConfigId: r,
                 SkinId: e.GetRoleSkinId(),
                 BottomTextId: e.IsTrialRole() ? "WeRougeFormationMissingRole" : "Text_LevelShow_Text",
-                BottomTextParameter: e.IsTrialRole() ? void 0 : [e.GetLevelData().GetLevel()],
+                BottomTextParameter: e.IsTrialRole() ? void 0 : [e.GetLevelData()
+                    .GetLevel()
+                ],
                 Index: 0 < d ? d : void 0,
-                ElementId: e.GetRoleConfig().ElementId,
+                ElementId: e.GetRoleConfig()
+                    .ElementId,
                 IsDisable: e.IsTrialRole(),
                 Data: e,
                 SkillBranchIndex: -1 < i ? i : void 0
             },
-            e = (this.SetUseFixedAsync(!0), this.Apply(d), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(r));
+            e = (this.SetUseFixedAsync(!0), this.Apply(d), ModelManager_1.ModelManager.RoleSelectModel
+                .SelectedRoleSet.has(r));
         this.SetSelected(e, !0)
     }
     OnSelected(e) {

@@ -20,7 +20,8 @@ class ReputationDetailsView extends UiViewBase_1.UiViewBase {
             var e = this.Lo.ReputationItem;
             UiManager_1.UiManager.OpenView("ReputationTips", e)
         }, this.Nsi = () => {
-            InfluenceReputationController_1.InfluenceReputationController.RequestInfluenceReward(this.Pe.InfluenceId)
+            InfluenceReputationController_1.InfluenceReputationController.RequestInfluenceReward(this.Pe
+                .InfluenceId)
         }, this.Osi = () => {
             UiManager_1.UiManager.OpenView("ReputationRewardsView", this.Pe.InfluenceId)
         }, this.ksi = () => {
@@ -54,7 +55,8 @@ class ReputationDetailsView extends UiViewBase_1.UiViewBase {
         this.qsi = new InfluenceRewardItem_1.InfluenceRewardItem(this.GetItem(10))
     }
     OnAfterShow() {
-        this.Lo = ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(this.Pe.InfluenceId), this.InitView(), this.RefreshView()
+        this.Lo = ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(this.Pe.InfluenceId), this
+            .InitView(), this.RefreshView()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReceiveReputationReward, this.ksi)
@@ -68,13 +70,18 @@ class ReputationDetailsView extends UiViewBase_1.UiViewBase {
     RefreshView() {
         var e = ModelManager_1.ModelManager.InfluenceReputationModel.GetCanReceiveReward(this.Pe.InfluenceId),
             t = ModelManager_1.ModelManager.InfluenceReputationModel.GetReputationProgress(this.Pe.InfluenceId);
-        this.RefreshProgress(t.Current, t.Max), this.sqe(e.Reward, e.IsAllReceived), this.GetButton(2).RootUIComp.SetUIActive(!e.IsAllReceived), e.IsAllReceived || this.GetInteractionGroup(3).SetInteractable(t.Current >= e.Reward.Item1)
+        this.RefreshProgress(t.Current, t.Max), this.sqe(e.Reward, e.IsAllReceived), this.GetButton(2)
+            .RootUIComp.SetUIActive(!e.IsAllReceived), e.IsAllReceived || this.GetInteractionGroup(3)
+            .SetInteractable(t.Current >= e.Reward.Item1)
     }
     RefreshProgress(e, t) {
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(9), "ReputationNormalValue", e, t), this.GetSprite(6).SetFillAmount(e / t)
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(9), "ReputationNormalValue", e, t), this.GetSprite(6)
+            .SetFillAmount(e / t)
     }
     InitView() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), this.Lo.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), this.Lo.ExtraDesc), this.SetTextureByPath(this.Lo.Logo, this.GetTexture(5))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), this.Lo.Title), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(8), this.Lo.ExtraDesc), this.SetTextureByPath(this.Lo.Logo, this
+                .GetTexture(5))
     }
     sqe(e, t) {
         this.qsi.UpdateItem(e, t), t && this.qsi.SetAllReceivedTitle()

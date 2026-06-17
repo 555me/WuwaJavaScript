@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.BabelTowerModel = exports.BabelTowerPresetTeamData = void 0;
 const CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
-    BabelTowerDifficultyByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/BabelTowerDifficultyByActivityId"),
+    BabelTowerDifficultyByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/BabelTowerDifficultyByActivityId"),
     BabelTowerLevelById_1 = require("../../../../../Core/Define/ConfigQuery/BabelTowerLevelById"),
     ModelBase_1 = require("../../../../../Core/Framework/ModelBase"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
@@ -29,7 +30,10 @@ class BabelTowerPresetTeamData {
 exports.BabelTowerPresetTeamData = BabelTowerPresetTeamData;
 class BabelTowerModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.v_c = void 0, this.ItemCountMax = 0, this.DeTermSelectInfo = new Map, this.IsShowLeftTeamPanel = !1, this.DeTermSelectIndex = 0, this.ClearedDeTerms = new Set, this.LevelChoseHandle = 0, this.CurrentSelectLevel = 0, this.ns_ = new Map, this.xG_ = new Map, this.os_ = []
+        super(...arguments), this.v_c = void 0, this.ItemCountMax = 0, this.DeTermSelectInfo = new Map, this
+            .IsShowLeftTeamPanel = !1, this.DeTermSelectIndex = 0, this.ClearedDeTerms = new Set, this
+            .LevelChoseHandle = 0, this.CurrentSelectLevel = 0, this.ns_ = new Map, this.xG_ = new Map, this
+            .os_ = []
     }
     get CurrentChallengeInstData() {
         return this.v_c
@@ -38,26 +42,33 @@ class BabelTowerModel extends ModelBase_1.ModelBase {
         this.v_c && (this.v_c.TraceId = e)
     }
     OnInit() {
-        return this.ItemCountMax = CommonParamById_1.configCommonParamById.GetIntConfig("BabelTowerItemCountMax") ?? 0, !0
+        return this.ItemCountMax = CommonParamById_1.configCommonParamById.GetIntConfig(
+            "BabelTowerItemCountMax") ?? 0, !0
     }
     UpdateCurrentChallengeInstDataByNotify(e) {
         this.v_c || (this.v_c = new BabelTowerDefine_1.BabelTowerInstanceData);
         var t = e.NX_;
-        this.v_c.LevelId = e.gG_, this.v_c.CurStarNum = e.Whc, this.v_c.UseReviveCount = e.zX_, this.v_c.RoleCd = t, this.v_c.BuffSelection = e.Dks, this.v_c.DeTermIdList = e.GX_, 0 < t && ModelManager_1.ModelManager.SceneTeamModel.UpdateChangeRoleCooldown(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBabelActivityInstInfoUpdate)
+        this.v_c.LevelId = e.gG_, this.v_c.CurStarNum = e.Whc, this.v_c.UseReviveCount = e.zX_, this.v_c
+            .RoleCd = t, this.v_c.BuffSelection = e.Dks, this.v_c.DeTermIdList = e.GX_, 0 < t && ModelManager_1
+            .ModelManager.SceneTeamModel.UpdateChangeRoleCooldown(t), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.OnBabelActivityInstInfoUpdate)
     }
     GetIfLevelTooLow(e, t) {
         let r = 0,
             a = 0;
         for (const o of t) {
             var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(o),
-                i = (i && (r += i.GetLevelData().GetLevel(), a++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(o));
-            i && (r += i.GetLevelData().GetLevel(), a++)
+                i = (i && (r += i.GetLevelData()
+                    .GetLevel(), a++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(o));
+            i && (r += i.GetLevelData()
+                .GetLevel(), a++)
         }
         t = r / a;
         return t < this.GetRecommendLevel(e) && 0 != t
     }
     GetRecommendLevel(e) {
-        return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(e, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel)
+        return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(e, ModelManager_1
+            .ModelManager.WorldLevelModel.CurWorldLevel)
     }
     CalculateDifficultyConfigByStarNum(e, t) {
         var r = BabelTowerDifficultyByActivityId_1.configBabelTowerDifficultyByActivityId.GetConfigList(e);
@@ -73,7 +84,8 @@ class BabelTowerModel extends ModelBase_1.ModelBase {
     }
     GetCurrentDeTermStar() {
         let e = 0;
-        for (var [t, r] of this.DeTermSelectInfo) 0 === t || 2 !== r.State && 3 !== r.State || (r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(t), e += r.Star);
+        for (var [t, r] of this.DeTermSelectInfo) 0 === t || 2 !== r.State && 3 !== r.State || (r =
+            ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(t), e += r.Star);
         return e
     }
     GetSelectedDeTermCount() {
@@ -89,11 +101,14 @@ class BabelTowerModel extends ModelBase_1.ModelBase {
     }
     CheckInBattleBabelTower() {
         var e;
-        return !(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e))) || 30 !== e.InstSubType)
+        return !(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || (e = ModelManager_1
+            .ModelManager.CreatureModel.GetInstanceId(), !(e = ConfigManager_1.ConfigManager
+                .InstanceDungeonConfig.GetConfig(e))) || 30 !== e.InstSubType)
     }
     CheckCanRevive() {
         var e, t = this.CurrentChallengeInstData;
-        return !!t && (e = t.LevelId, e = BabelTowerLevelById_1.configBabelTowerLevelById.GetConfig(e).ReviveStar, t.CurStarNum >= e)
+        return !!t && (e = t.LevelId, e = BabelTowerLevelById_1.configBabelTowerLevelById.GetConfig(e)
+            .ReviveStar, t.CurStarNum >= e)
     }
     GetCurStarNum() {
         return this.CurrentChallengeInstData?.CurStarNum ?? 0
@@ -120,7 +135,8 @@ class BabelTowerModel extends ModelBase_1.ModelBase {
         var t = [];
         for (let e = 1; e <= 10; e++) {
             var r, a = ModelManager_1.ModelManager.EditFormationModel.GetFormationData(e);
-            a && 0 < (r = a.GetRoleIdList).length && r.some(e => 0 < e) && t.push(a)
+            a && 0 < (r = a.GetRoleIdList)
+                .length && r.some(e => 0 < e) && t.push(a)
         }
         return t
     }

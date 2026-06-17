@@ -19,16 +19,19 @@ class GameplayCueAnimBeam extends GameplayCueBase_1.GameplayCueBase {
         this.v$o.Tick(t, e)
     }
     OnCreate() {
-        this.v$o = GameplayCueBeamCommonItem_1.GameplayCueBeamCommonItem.Spawn(this.ActorInternal, this.CueConfig.Path)
+        this.v$o = GameplayCueBeamCommonItem_1.GameplayCueBeamCommonItem.Spawn(this.ActorInternal, this
+            .CueConfig.Path)
     }
     OnDestroy() {
         this.v$o.Destroy()
     }
     OnEnable() {
-        this.v$o.GetOwner().SetActorHiddenInGame(!1)
+        this.v$o.GetOwner()
+            .SetActorHiddenInGame(!1)
     }
     OnDisable() {
-        this.v$o.GetOwner().SetActorHiddenInGame(!0)
+        this.v$o.GetOwner()
+            .SetActorHiddenInGame(!0)
     }
 }
 exports.GameplayCueAnimBeam = GameplayCueAnimBeam;

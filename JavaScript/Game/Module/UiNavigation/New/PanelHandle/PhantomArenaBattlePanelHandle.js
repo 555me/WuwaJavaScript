@@ -12,23 +12,31 @@ class PhantomArenaBattlePanelHandle extends SpecialPanelHandleBase_1.SpecialPane
     }
     get Proxy() {
         var e;
-        return this.ProxyInternal || (e = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView"), this.ProxyInternal = e?.OpenParam), this.ProxyInternal
+        return this.ProxyInternal || (e = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView"), this
+            .ProxyInternal = e?.OpenParam), this.ProxyInternal
     }
     OnGetSuitableNavigationListenerList(e) {
-        return this.Proxy ? this.Proxy.SkillTriggerMask.IsInSkillInteract ? this.T7c() : this.Proxy.IsInPanelInteract ? this.H7c() : 0 === ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetHandCardIdList().length ? this.b7c() : this.R7c() : []
+        return this.Proxy ? this.Proxy.SkillTriggerMask.IsInSkillInteract ? this.T7c() : this.Proxy
+            .IsInPanelInteract ? this.H7c() : 0 === ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData
+            .GetHandCardIdList()
+            .length ? this.b7c() : this.R7c() : []
     }
     T7c() {
-        var e = this.GetNavigationListenerListByTypeList(["PhantomArenaOpponentBattleToggle", "PhantomArenaOwnBattleToggle"], PhantomArenaGamepadDefine_1.GROUP_TARGET);
+        var e = this.GetNavigationListenerListByTypeList(["PhantomArenaOpponentBattleToggle",
+            "PhantomArenaOwnBattleToggle"
+        ], PhantomArenaGamepadDefine_1.GROUP_TARGET);
         if (!e) return [];
         var t = [];
         for (const n of e) {
             var a = n.GetNavigationComponent();
-            "PhantomArenaOpponentBattleToggle" === a.GetType() ? a.IsInSkillInteract && t.push(n) : "PhantomArenaOwnBattleToggle" === a.GetType() && a.IsInSkillInteract && t.push(n)
+            "PhantomArenaOpponentBattleToggle" === a.GetType() ? a.IsInSkillInteract && t.push(n) :
+                "PhantomArenaOwnBattleToggle" === a.GetType() && a.IsInSkillInteract && t.push(n)
         }
         return t
     }
     H7c() {
-        return this.Proxy && this.Proxy.IsMainInVisible ? this.GetNavigationListenerListByType("PhantomArenaOwnBattleToggle") : []
+        return this.Proxy && this.Proxy.IsMainInVisible ? this.GetNavigationListenerListByType(
+            "PhantomArenaOwnBattleToggle") : []
     }
     b7c() {
         return this.GetNavigationListenerListByType("PhantomArenaOwnBattleToggle")
@@ -40,7 +48,8 @@ class PhantomArenaBattlePanelHandle extends SpecialPanelHandleBase_1.SpecialPane
         t = this.GetNavigationGroup(t);
         if (!t) return [];
         var a = [];
-        for (const n of t.ListenerList) n.GetNavigationComponent().GetType() === e && a.push(n);
+        for (const n of t.ListenerList) n.GetNavigationComponent()
+            .GetType() === e && a.push(n);
         return a
     }
     GetNavigationListenerListByTypeList(e, t) {

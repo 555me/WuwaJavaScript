@@ -12,7 +12,8 @@ class GuessJokerRemoveMiddleCardsAction extends GuessJokerActionBase_1.GuessJoke
     OnStart() {
         const e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
         e ? e.RemoveCardFromMiddleArea(() => {
-            ModelManager_1.ModelManager.GuessJokerGamePlayModel.CheckBlankCardDisable() && e.SetBlankCardDisable(), this.Done = !0
+            ModelManager_1.ModelManager.GuessJokerGamePlayModel.CheckBlankCardDisable() && e
+                .SetBlankCardDisable(), this.Done = !0
         }) : this.Done = !0
     }
 }

@@ -17,24 +17,25 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
 class EncirclePlayLevelController {
     constructor() {
         this.rxg = new EncirclePlayDataManager_1.EncirclePlayDataManager, this.hbg = {
-            [0]: 1,
-            1: 2,
-            2: 3,
-            3: 0
-        }, this.lbg = {
-            [0]: () => {
-                this._bg()
-            },
-            1: () => {
-                this.ubg()
-            },
-            2: () => {
-                this.cbg()
-            },
-            3: () => {
-                this.dbg()
-            }
-        }, this.G2e = 0, this.KDo = 0, this.hFg = 0, this.jv1 = 0, this._Dt = 0, this.hyc = 0, this.oxg = 0, this.gqg = -1, this.i$g = !1
+                [0]: 1,
+                1: 2,
+                2: 3,
+                3: 0
+            }, this.lbg = {
+                [0]: () => {
+                    this._bg()
+                },
+                1: () => {
+                    this.ubg()
+                },
+                2: () => {
+                    this.cbg()
+                },
+                3: () => {
+                    this.dbg()
+                }
+            }, this.G2e = 0, this.KDo = 0, this.hFg = 0, this.jv1 = 0, this._Dt = 0, this.hyc = 0, this.oxg = 0,
+            this.gqg = -1, this.i$g = !1
     }
     static GetInstance() {
         return this.Me || (this.Me = new EncirclePlayLevelController), this.Me
@@ -73,15 +74,17 @@ class EncirclePlayLevelController {
             var s = t.ReduceDiffCnt[e];
             this.hFg >= s && (r = e + 1, i = !0)
         }
-        return i && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(437)).FunctionMap.set(1, () => {
-            this.vbg()
-        }), e.FunctionMap.set(2, () => {
-            this.KDo = r;
-            var e = Protocol_1.Aki.Protocol.Xvg.create();
-            e.e8n = this.hyc, ActivityEncircleController_1.ActivityEncircleController.SendEnterRequest(e, () => {
+        return i && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(437))
+            .FunctionMap.set(1, () => {
                 this.vbg()
-            })
-        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)), i
+            }), e.FunctionMap.set(2, () => {
+                this.KDo = r;
+                var e = Protocol_1.Aki.Protocol.Xvg.create();
+                e.e8n = this.hyc, ActivityEncircleController_1.ActivityEncircleController.SendEnterRequest(
+                    e, () => {
+                        this.vbg()
+                    })
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)), i
     }
     GetCurrentChallengeId() {
         return this.hyc
@@ -107,7 +110,8 @@ class EncirclePlayLevelController {
         })
     }
     ClearMap() {
-        this.G2e = 0, this.jv1 = 0, this.hFg = 0, this.oxg = 0, this.gqg = TimeUtil_1.TimeUtil.GetServerTime(), this.rxg.Clear()
+        this.G2e = 0, this.jv1 = 0, this.hFg = 0, this.oxg = 0, this.gqg = TimeUtil_1.TimeUtil.GetServerTime(), this
+            .rxg.Clear()
     }
     gbg() {
         var e = this.lbg[this.G2e];
@@ -144,9 +148,10 @@ class EncirclePlayLevelController {
             Type: 1,
             Score: this.jv1 + this.oxg
         };
-        e.SetRewardInfo(t), ActivityEncircleController_1.ActivityEncircleController.SendCompleteRequest(this.Cqg(0), () => {
-            UiManager_1.UiManager.OpenView("EncircleResultView", e)
-        })
+        e.SetRewardInfo(t), ActivityEncircleController_1.ActivityEncircleController.SendCompleteRequest(this.Cqg(0),
+            () => {
+                UiManager_1.UiManager.OpenView("EncircleResultView", e)
+            })
     }
     pPg() {
         var e = new RewardData_1.RewardData,
@@ -155,15 +160,17 @@ class EncirclePlayLevelController {
                 IsSuccess: !0,
                 Type: 1,
                 Score: this.jv1 + this.oxg,
-                RecordScore: ActivityEncircleController_1.ActivityEncircleController.GetEncircleData().GetChallengeRecord(this.hyc)
+                RecordScore: ActivityEncircleController_1.ActivityEncircleController.GetEncircleData()
+                    .GetChallengeRecord(this.hyc)
             };
         e.SetRewardInfo(t), UiManager_1.UiManager.OpenView("EncircleResultView", e)
     }
     Mbg() {
         var e = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
-        e && e.CheckChallengeComplete(this.hyc) && this.pPg(), ActivityEncircleController_1.ActivityEncircleController.SendCompleteRequest(this.Cqg(1), () => {
-            this.ClearMap()
-        })
+        e && e.CheckChallengeComplete(this.hyc) && this.pPg(), ActivityEncircleController_1
+            .ActivityEncircleController.SendCompleteRequest(this.Cqg(1), () => {
+                this.ClearMap()
+            })
     }
     SetAllMonsterDead() {
         var e = UiManager_1.UiManager.GetViewByName("EncirclePlayView");
@@ -219,7 +226,8 @@ class EncirclePlayLevelController {
     }
     Cqg(e) {
         var t = Protocol_1.Aki.Protocol.zvg.create();
-        return t.e8n = this.hyc, t.sT_ = this.jv1 + this.oxg, t.j7n = e, t.Ykg = 0 < this.KDo, t.Jkg = TimeUtil_1.TimeUtil.GetServerTime() - this.gqg, t
+        return t.e8n = this.hyc, t.sT_ = this.jv1 + this.oxg, t.j7n = e, t.Ykg = 0 < this.KDo, t.Jkg = TimeUtil_1
+            .TimeUtil.GetServerTime() - this.gqg, t
     }
 }
 exports.EncirclePlayLevelController = EncirclePlayLevelController;

@@ -28,17 +28,22 @@ class DangoMonopolyRoundBuffShowView extends DangoMonopolyViewBase_1.DangoMonopo
         ]
     }
     Es_() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["DataParam", this.OpenParam])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["DataParam", this
+            .OpenParam
+        ])
     }
     async OnBeforeStartAsync() {
-        this.Es_(), await super.OnBeforeStartAsync(), this.OVc = new GenericLayout_1.GenericLayout(this.GetLayoutBase(3), this.gDo, this.GetItem(4).GetOwner())
+        this.Es_(), await super.OnBeforeStartAsync(), this.OVc = new GenericLayout_1.GenericLayout(this
+            .GetLayoutBase(3), this.gDo, this.GetItem(4)
+            .GetOwner())
     }
     OnBeforeShow() {
         this.OVc?.RefreshByData(this.qVc(), void 0, !0)
     }
     qVc() {
         var o = this.OpenParam?.BoardId ?? 0;
-        return (this.ActivityData.BoardMap.get(o) ?? this.ActivityData.CurrentBoardData)?.GetDangoBuffShowList() ?? []
+        return (this.ActivityData.BoardMap.get(o) ?? this.ActivityData.CurrentBoardData)
+            ?.GetDangoBuffShowList() ?? []
     }
     OnBeforeDestroy() {
         this.OpenParam?.Promise?.SetResult()

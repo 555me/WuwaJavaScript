@@ -53,7 +53,8 @@ class TrapDefenseTech {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsTrapDefenseTech(t, s) {
-        return (s || new TrapDefenseTech).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new TrapDefenseTech)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -66,12 +67,14 @@ class TrapDefenseTech {
     name(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     desc(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     type() {
         var t = this.J7.__offset(this.z7, 12);
@@ -94,7 +97,9 @@ class TrapDefenseTech {
     }
     funcparamsArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetGainingsAt(t) {
         return this.gainings(t)
@@ -109,7 +114,9 @@ class TrapDefenseTech {
     }
     gainingsArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetPrenodeAt(t) {
         return this.prenode(t)
@@ -124,7 +131,9 @@ class TrapDefenseTech {
     }
     prenodeArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     unlockcost() {
         var t = this.J7.__offset(this.z7, 22);
@@ -141,12 +150,14 @@ class TrapDefenseTech {
     iconpath(t) {
         var s = this.J7.__offset(this.z7, 28),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     iconpathbig(t) {
         var s = this.J7.__offset(this.z7, 30),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.TrapDefenseTech = TrapDefenseTech;

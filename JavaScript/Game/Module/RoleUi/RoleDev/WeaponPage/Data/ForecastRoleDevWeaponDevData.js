@@ -7,7 +7,8 @@ const ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     RoleDevWeaponDevItemDataBase_1 = require("./RoleDevWeaponDevItemDataBase");
 class ForecastRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.RoleDevWeaponDevItemDataBase {
     constructor() {
-        super(...arguments), this.rSd = 0, this.F7d = new ForecastRoleDevWeaponDetailItemData_1.ForecastRoleDevWeaponDetailItemData
+        super(...arguments), this.rSd = 0, this.F7d = new ForecastRoleDevWeaponDetailItemData_1
+            .ForecastRoleDevWeaponDetailItemData
     }
     InitByRoleType(e) {
         e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(e);
@@ -35,7 +36,8 @@ class ForecastRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.RoleDe
         return this.F7d.DetailItems
     }
     GetWeaponName() {
-        return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(this.rSd).WeaponTypeDescribe
+        return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(this.rSd)
+            .WeaponTypeDescribe
     }
     GetIsCanUpgrade() {
         return this.IsCanShowUpgradeItem

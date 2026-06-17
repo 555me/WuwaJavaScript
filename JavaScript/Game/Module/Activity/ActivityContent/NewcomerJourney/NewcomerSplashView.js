@@ -15,7 +15,8 @@ const UE = require("ue"),
 class NewcomerSplashView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.H3e = void 0, this.KAp = 0, this.cF0 = () => {
-            this.dF0(this.KAp) && (ActivityController_1.ActivityController.OpenActivityById(this.KAp, 3), this.CloseMe())
+            this.dF0(this.KAp) && (ActivityController_1.ActivityController.OpenActivityById(this.KAp, 3),
+                this.CloseMe())
         }, this.rOe = () => {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return e.SetAllowClickBack(!1), e
@@ -33,10 +34,14 @@ class NewcomerSplashView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
             e = "number" == typeof e ? e : Number(e);
-        this.dF0(e) && (this.KAp = e, this.H3e = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.rOe), await Promise.resolve())
+        this.dF0(e) && (this.KAp = e, this.H3e = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this
+            .rOe), await Promise.resolve())
     }
     dF0(e) {
-        return Number.isFinite(e) && !(e <= 0) && (e = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e)) && e instanceof ActivitySevenDaySignData_1.ActivitySevenDaySignData && !!e.CheckIfInShowTime() || (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ActivityAdvice"), this.CloseMe(), !1)
+        return Number.isFinite(e) && !(e <= 0) && (e = ModelManager_1.ModelManager.ActivityModel
+                ?.GetActivityById(e)) && e instanceof ActivitySevenDaySignData_1.ActivitySevenDaySignData && !!e
+            .CheckIfInShowTime() || (ControllerHolder_1.ControllerHolder.ScrollingTipsController
+                .ShowTipsByTextId("ActivityAdvice"), this.CloseMe(), !1)
     }
     OnBeforeShow() {
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("NewPlayerSplashScreenItem");
@@ -44,7 +49,8 @@ class NewcomerSplashView extends UiViewBase_1.UiViewBase {
             var r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e);
             this.H3e?.RefreshByData(r)
         } catch {
-            ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ActivityAdvice"), this.CloseMe()
+            ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ActivityAdvice"),
+                this.CloseMe()
         } finally {
             ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask(10)
         }

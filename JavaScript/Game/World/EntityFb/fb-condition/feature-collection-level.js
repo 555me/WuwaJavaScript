@@ -11,10 +11,12 @@ class FeatureCollectionLevel {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsFeatureCollectionLevel(e, t) {
-        return (t || new FeatureCollectionLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new FeatureCollectionLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsFeatureCollectionLevel(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FeatureCollectionLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FeatureCollectionLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class FeatureCollectionLevel {
         return e.endObject()
     }
     static createFeatureCollectionLevel(e, t, i, l, r) {
-        return FeatureCollectionLevel.startFeatureCollectionLevel(e), FeatureCollectionLevel.addType(e, t), FeatureCollectionLevel.addId(e, i), FeatureCollectionLevel.addCompare(e, l), FeatureCollectionLevel.addLevel(e, r), FeatureCollectionLevel.endFeatureCollectionLevel(e)
+        return FeatureCollectionLevel.startFeatureCollectionLevel(e), FeatureCollectionLevel.addType(e, t),
+            FeatureCollectionLevel.addId(e, i), FeatureCollectionLevel.addCompare(e, l), FeatureCollectionLevel
+            .addLevel(e, r), FeatureCollectionLevel.endFeatureCollectionLevel(e)
     }
 }
 exports.FeatureCollectionLevel = FeatureCollectionLevel;

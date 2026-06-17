@@ -14,7 +14,8 @@ class TrapDefenseMonsterEndlessWaveItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdateDescKey(e) {
-        this.GetText(0)?.ShowTextNew(e)
+        this.GetText(0)
+            ?.ShowTextNew(e)
     }
 }
 exports.TrapDefenseMonsterEndlessWaveItem = TrapDefenseMonsterEndlessWaveItem;

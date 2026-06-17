@@ -11,14 +11,17 @@ const puerts_1 = require("puerts"),
     ColorUtils_1 = require("../../Utils/ColorUtils");
 class TraceElementModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.JJo = void 0, this.uoe = void 0, this.CommonStartLocation = Vector_1.Vector.Create(), this.CommonEndLocation = Vector_1.Vector.Create(), this.CommonHitLocation = Vector_1.Vector.Create(), this.xEr = void 0, this.wEr = void 0, this._d1 = void 0, this.ShowDebugTrace = !1
+        super(...arguments), this.JJo = void 0, this.uoe = void 0, this.CommonStartLocation = Vector_1.Vector
+            .Create(), this.CommonEndLocation = Vector_1.Vector.Create(), this.CommonHitLocation = Vector_1
+            .Vector.Create(), this.xEr = void 0, this.wEr = void 0, this._d1 = void 0, this.ShowDebugTrace = !1
     }
     OnClear() {
         if (this._d1) {
             for (const e of this._d1.values()) e.Dispose();
             this._d1.clear(), this._d1 = void 0
         }
-        return this.JJo && (this.JJo.Dispose(), this.JJo = void 0), this.xEr && (this.xEr.Dispose(), this.xEr = void 0), this.wEr && (this.wEr.Dispose(), this.wEr = void 0), !0
+        return this.JJo && (this.JJo.Dispose(), this.JJo = void 0), this.xEr && (this.xEr.Dispose(), this.xEr =
+            void 0), this.wEr && (this.wEr.Dispose(), this.wEr = void 0), !0
     }
     GetActorTrace() {
         return this.JJo || this.zJo(), this.JJo
@@ -28,7 +31,10 @@ class TraceElementModel extends ModelBase_1.ModelBase {
     }
     zJo() {
         var e = UE.NewObject(UE.TraceSphereElement.StaticClass());
-        e.bIsSingle = !1, e.bIgnoreSelf = !0, e.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), TraceElementCommon_1.TraceElementCommon.SetTraceColor(e, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(e, ColorUtils_1.ColorUtils.LinearRed), this.JJo = e
+        e.bIsSingle = !1, e.bIgnoreSelf = !0, e.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery
+            .IkGround), TraceElementCommon_1.TraceElementCommon.SetTraceColor(e, ColorUtils_1.ColorUtils
+                .LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(e, ColorUtils_1
+                .ColorUtils.LinearRed), this.JJo = e
     }
     GetLineTrace() {
         return this.uoe || this.BEr(), this.uoe
@@ -38,7 +44,10 @@ class TraceElementModel extends ModelBase_1.ModelBase {
     }
     BEr() {
         var e = UE.NewObject(UE.TraceLineElement.StaticClass());
-        e.bIsSingle = !0, e.bIgnoreSelf = !0, e.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), TraceElementCommon_1.TraceElementCommon.SetTraceColor(e, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(e, ColorUtils_1.ColorUtils.LinearRed), this.uoe = e
+        e.bIsSingle = !0, e.bIgnoreSelf = !0, e.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery
+            .IkGround), TraceElementCommon_1.TraceElementCommon.SetTraceColor(e, ColorUtils_1.ColorUtils
+                .LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(e, ColorUtils_1
+                .ColorUtils.LinearRed), this.uoe = e
     }
     GetBoxTrace() {
         return this.xEr || this.bEr(), this.xEr
@@ -48,7 +57,10 @@ class TraceElementModel extends ModelBase_1.ModelBase {
     }
     bEr() {
         var e = UE.NewObject(UE.TraceBoxElement.StaticClass());
-        e.bIsSingle = !0, e.bIgnoreSelf = !0, e.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), TraceElementCommon_1.TraceElementCommon.SetTraceColor(e, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(e, ColorUtils_1.ColorUtils.LinearRed), this.xEr = e
+        e.bIsSingle = !0, e.bIgnoreSelf = !0, e.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery
+            .IkGround), TraceElementCommon_1.TraceElementCommon.SetTraceColor(e, ColorUtils_1.ColorUtils
+                .LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(e, ColorUtils_1
+                .ColorUtils.LinearRed), this.xEr = e
     }
     GetCapsuleTrace() {
         return this.wEr || this.qEr(), this.wEr
@@ -58,12 +70,19 @@ class TraceElementModel extends ModelBase_1.ModelBase {
     }
     qEr() {
         var e = UE.NewObject(UE.TraceCapsuleElement.StaticClass());
-        e.bIsSingle = !0, e.bIgnoreSelf = !0, e.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), TraceElementCommon_1.TraceElementCommon.SetTraceColor(e, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(e, ColorUtils_1.ColorUtils.LinearRed), this.wEr = e
+        e.bIsSingle = !0, e.bIgnoreSelf = !0, e.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery
+            .IkGround), TraceElementCommon_1.TraceElementCommon.SetTraceColor(e, ColorUtils_1.ColorUtils
+                .LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(e, ColorUtils_1
+                .ColorUtils.LinearRed), this.wEr = e
     }
     cd1(e, t, r, i) {
-        void 0 === this._d1 && (this._d1 = new Map), this._d1.has(e) || (o = UE.NewObject(e), TraceElementCommon_1.TraceElementCommon.SetTraceColor(o, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(o, ColorUtils_1.ColorUtils.LinearRed), this._d1.set(e, o));
+        void 0 === this._d1 && (this._d1 = new Map), this._d1.has(e) || (o = UE.NewObject(e),
+            TraceElementCommon_1.TraceElementCommon.SetTraceColor(o, ColorUtils_1.ColorUtils.LinearGreen),
+            TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(o, ColorUtils_1.ColorUtils.LinearRed),
+            this._d1.set(e, o));
         var o = this._d1.get(e);
-        return o.ClearCacheData(!0), o.ActorsToIgnore.Empty(), o.bIsSingle = r, o.bIgnoreSelf = i, o.WorldContextObject = t, this.ShowDebugTrace && o.SetDrawDebugTrace(2), o
+        return o.ClearCacheData(!0), o.ActorsToIgnore.Empty(), o.bIsSingle = r, o.bIgnoreSelf = i, o
+            .WorldContextObject = t, this.ShowDebugTrace && o.SetDrawDebugTrace(2), o
     }
     GetTraceTypeElement(e, t, r, i = !0, o = !0) {
         e = this.cd1(e, r, i, o);

@@ -8,7 +8,8 @@ const InputDevice_1 = require("../../InputDevice/InputDevice"),
 class HotFixListenDeviceSwitchText {
     constructor(t, e) {
         this.UiText = t, this.GamepadDataMap = e, this.CurrentTextId = "", this.CurrentArgs = [], this.T2e = () => {
-            void 0 !== this.CurrentTextId && "" !== this.CurrentTextId && this.SetLocalText(this.CurrentTextId, ...this.CurrentArgs)
+            void 0 !== this.CurrentTextId && "" !== this.CurrentTextId && this.SetLocalText(this.CurrentTextId,
+                ...this.CurrentArgs)
         }
     }
     Mv1(e, i) {
@@ -17,7 +18,9 @@ class HotFixListenDeviceSwitchText {
             i = HotPatchInputDefine_1.gamepadKeyPathMap.get(i);
             if (i) {
                 let t = void 0;
-                InputDevice_1.InputDevice.IsXboxGamepad() && i?.XBox ? t = i.XBox : InputDevice_1.InputDevice.IsPsGamepad() && (t = i.Ps), t && (this.UiText.SetRichText(!0), HotFixManager_1.HotFixManager.SetLocalText(this.UiText, e, `<texture=${t}>`))
+                InputDevice_1.InputDevice.IsXboxGamepad() && i?.XBox ? t = i.XBox : InputDevice_1.InputDevice
+                    .IsPsGamepad() && (t = i.Ps), t && (this.UiText.SetRichText(!0), HotFixManager_1.HotFixManager
+                        .SetLocalText(this.UiText, e, `<texture=${t}>`))
             }
         }
     }
@@ -30,7 +33,8 @@ class HotFixListenDeviceSwitchText {
     SetLocalText(t, ...e) {
         this.CurrentTextId = t, this.CurrentArgs = e;
         var i = this.GamepadDataMap.get(t);
-        i && InputDevice_1.InputDevice.IsInGamepad() ? this.Mv1(i[0], i[1]) : HotFixManager_1.HotFixManager.SetLocalText(this.UiText, t, ...e)
+        i && InputDevice_1.InputDevice.IsInGamepad() ? this.Mv1(i[0], i[1]) : HotFixManager_1.HotFixManager
+            .SetLocalText(this.UiText, t, ...e)
     }
     SetUiActive(t) {
         this.UiText.SetUIActive(t)

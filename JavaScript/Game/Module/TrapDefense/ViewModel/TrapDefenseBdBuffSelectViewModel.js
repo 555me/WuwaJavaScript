@@ -8,7 +8,9 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class TrapDefenseBdBuffSelectViewModel {
     constructor() {
-        this.Model = void 0, this.BdBuffDataList = [], this.CurSelectBdBuffData = void 0, this.MaxRefreshCount = 1, this.RemainRefreshCount = 0, this.RefreshBuffCostNum = 0, this.ShowingViewProcess = !1, this.BackupIdList = []
+        this.Model = void 0, this.BdBuffDataList = [], this.CurSelectBdBuffData = void 0, this.MaxRefreshCount = 1,
+            this.RemainRefreshCount = 0, this.RefreshBuffCostNum = 0, this.ShowingViewProcess = !1, this
+            .BackupIdList = []
     }
     static Create(e) {
         var t = new TrapDefenseBdBuffSelectViewModel;
@@ -25,10 +27,15 @@ class TrapDefenseBdBuffSelectViewModel {
         this.SetSelectBuff(e)
     }
     SetSelectBuff(e) {
-        this.CurSelectBdBuffData?.GetBelongBdData().SetPreAddedBuff(void 0), (this.CurSelectBdBuffData = e)?.GetBelongBdData().SetPreAddedBuff(e), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseBdBuffSelectChange, e, e.GetBelongBdData())
+        this.CurSelectBdBuffData?.GetBelongBdData()
+            .SetPreAddedBuff(void 0), (this.CurSelectBdBuffData = e)
+            ?.GetBelongBdData()
+            .SetPreAddedBuff(e), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .TrapDefenseBdBuffSelectChange, e, e.GetBelongBdData())
     }
     GetShowBdDataList() {
-        return this.Model.GetCurInstToLevelData()?.GetShowBdList() ?? this.Model.RougeModeData.BdDataListIgnoreZero
+        return this.Model.GetCurInstToLevelData()
+            ?.GetShowBdList() ?? this.Model.RougeModeData.BdDataListIgnoreZero
     }
     GetRefreshBuffCostId() {
         return ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBattleGoldToItemId()
@@ -47,7 +54,8 @@ class TrapDefenseBdBuffSelectViewModel {
     }
     GetRefreshBuffCostIconPath(e) {
         e = e ?? this.GetRefreshBuffCostId();
-        return ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e)?.IconSmall ?? e.toString()
+        return ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e)
+            ?.IconSmall ?? e.toString()
     }
     RefreshBuffIsEnoughCost(e) {
         var t = this.GetRefreshBuffCostRemainNum();
@@ -57,7 +65,10 @@ class TrapDefenseBdBuffSelectViewModel {
         this.ShowingViewProcess = !0
     }
     OnViewClose() {
-        this.BdBuffDataList.length <= 0 ? this.Model.BdBuffSelectProcessFinish() : this.CurSelectBdBuffData && (this.CurSelectBdBuffData.GetBelongBdData().SetPreAddedBuff(void 0), this.CurSelectBdBuffData.IsStrengthenFinish() || this.Model.BdBuffSelectProcessFinish())
+        this.BdBuffDataList.length <= 0 ? this.Model.BdBuffSelectProcessFinish() : this.CurSelectBdBuffData && (this
+            .CurSelectBdBuffData.GetBelongBdData()
+            .SetPreAddedBuff(void 0), this.CurSelectBdBuffData.IsStrengthenFinish() || this.Model
+            .BdBuffSelectProcessFinish())
     }
     ViewProcessFinish() {
         this.ShowingViewProcess = !1

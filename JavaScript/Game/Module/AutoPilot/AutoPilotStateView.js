@@ -27,7 +27,10 @@ class AutoPilotStateView extends UiPanelBase_1.UiPanelBase {
     }
     Owt() {
         var e = ModelManager_1.ModelManager.AutoPilotModel?.GetAutoPilotState();
-        this.GetItem(0)?.SetUIActive(1 === e), this.GetItem(1)?.SetUIActive(2 === e), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), 1 === e ? "AutoPilot_PilotMode" : "AutoPilot_LoopPilotMode")
+        this.GetItem(0)
+            ?.SetUIActive(1 === e), this.GetItem(1)
+            ?.SetUIActive(2 === e), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), 1 === e ?
+                "AutoPilot_PilotMode" : "AutoPilot_LoopPilotMode")
     }
     async OnBeforeHideAsync() {
         await this.$pt?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)

@@ -23,7 +23,8 @@ class PlotGuest {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsPlotGuest(t, s) {
-        return (s || new PlotGuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PlotGuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     guestid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -32,12 +33,14 @@ class PlotGuest {
     headiconpath(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     name(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetSpeakeridAt(t) {
         return this.speakerid(t)
@@ -52,7 +55,9 @@ class PlotGuest {
     }
     speakeridArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.PlotGuest = PlotGuest;

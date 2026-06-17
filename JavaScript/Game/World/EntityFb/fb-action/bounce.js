@@ -11,10 +11,12 @@ class Bounce {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBounce(t, e) {
-        return (e || new Bounce).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new Bounce)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBounce(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Bounce).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Bounce)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,8 @@ class Bounce {
         return t.endObject()
     }
     static createBounce(t, e, i, s, r) {
-        return Bounce.startBounce(t), Bounce.addType(t, e), Bounce.addHeight(t, i), Bounce.addTime(t, s), Bounce.addMotionCurve(t, r), Bounce.endBounce(t)
+        return Bounce.startBounce(t), Bounce.addType(t, e), Bounce.addHeight(t, i), Bounce.addTime(t, s), Bounce
+            .addMotionCurve(t, r), Bounce.endBounce(t)
     }
 }
 exports.Bounce = Bounce;

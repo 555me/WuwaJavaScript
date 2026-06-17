@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbEnterOrbitalCameraControlByMove = void 0;
 class FbEnterOrbitalCameraControlByMove {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Mbh = !1, this.Ebh = void 0, this.Ibh = !1, this.Tbh = 0, this.bbh = !1, this.Lbh = 0, this.Abh = !1, this.xbh = 0, this.Rbh = !1, this.wbh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Mbh = !1, this.Ebh = void 0, this.Ibh = !1,
+            this.Tbh = 0, this.bbh = !1, this.Lbh = 0, this.Abh = !1, this.xbh = 0, this.Rbh = !1, this.wbh = 0
     }
     static Create(t) {
         if (t) return new FbEnterOrbitalCameraControlByMove(t)

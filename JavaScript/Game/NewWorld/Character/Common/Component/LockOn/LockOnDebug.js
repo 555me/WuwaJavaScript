@@ -17,7 +17,9 @@ class LockOnDebugData {
     }
     DrawDebug(t) {
         var e = EntitySystem_1.EntitySystem.Get(this.LAe.EntityHandle.Id);
-        this.LAe.SocketName ? this.Due.DeepCopy(this.JYo(e, this.LAe.SocketName)?.GetLocation()) : this.Due.DeepCopy(e.GetComponent(1).ActorLocationProxy);
+        this.LAe.SocketName ? this.Due.DeepCopy(this.JYo(e, this.LAe.SocketName)
+            ?.GetLocation()) : this.Due.DeepCopy(e.GetComponent(1)
+            .ActorLocationProxy);
         let a = void 0;
         switch (this.ColorType) {
             case 0:
@@ -29,17 +31,27 @@ class LockOnDebugData {
             case 2:
                 a = LockOnDebugData.bAf
         }
-        UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World, t.GetComponent(1)?.ActorLocationProxy.ToUeVector(), this.Due.ToUeVector(), ARROW_SIZE, a), this.ShowTip && ((t = Vector_1.Vector.Create(this.Due.X, this.Due.Y, this.Due.Z)).Z += this.U2p(e), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t.ToUeVector(), this.ShowTip, void 0, a))
+        UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World, t.GetComponent(1)
+            ?.ActorLocationProxy.ToUeVector(), this.Due.ToUeVector(), ARROW_SIZE, a), this.ShowTip && ((t =
+                Vector_1.Vector.Create(this.Due.X, this.Due.Y, this.Due.Z))
+            .Z += this.U2p(e), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t
+                .ToUeVector(), this.ShowTip, void 0, a))
     }
     U2p(t) {
-        t = (t?.GetComponent(3)?.Actor)?.CapsuleComponent?.GetScaledCapsuleHalfHeight();
+        t = (t?.GetComponent(3)
+                ?.Actor)
+            ?.CapsuleComponent?.GetScaledCapsuleHalfHeight();
         return t && 0 < t ? t + DEBUG_TEXT_EXTRA_Z_OFFSET : DEBUG_TEXT_FALLBACK_Z_OFFSET
     }
     JYo(t, e) {
-        var t = t.GetComponent(3)?.Actor;
-        return t?.IsValid() && e && (t = t.Mesh, e = FNameUtil_1.FNameUtil.GetDynamicFName(e), t?.DoesSocketExist(e)) ? t.D_GetSocketTransform(e, 0) : MathUtils_1.MathUtils.DefaultTransformDouble
+        var t = t.GetComponent(3)
+            ?.Actor;
+        return t?.IsValid() && e && (t = t.Mesh, e = FNameUtil_1.FNameUtil.GetDynamicFName(e), t?.DoesSocketExist(
+            e)) ? t.D_GetSocketTransform(e, 0) : MathUtils_1.MathUtils.DefaultTransformDouble
     }
-}(exports.LockOnDebugData = LockOnDebugData).zYo = new UE.LinearColor(1, 0, 0, 1), LockOnDebugData.Fct = new UE.LinearColor(0, 1, 0, 1), LockOnDebugData.bAf = new UE.LinearColor(0, 0, 0, 1);
+}(exports.LockOnDebugData = LockOnDebugData)
+.zYo = new UE.LinearColor(1, 0, 0, 1), LockOnDebugData.Fct = new UE.LinearColor(0, 1, 0, 1), LockOnDebugData.bAf =
+    new UE.LinearColor(0, 0, 0, 1);
 class LockOnDebug {
     static Clear() {
         LockOnDebug.tJo.clear()
@@ -49,7 +61,9 @@ class LockOnDebug {
         LockOnDebug.IsShowDebugLine && (e = new LockOnDebugData(t), LockOnDebug.tJo.set(t, e))
     }
     static SetDebugString(t, e, a, o, i) {
-        LockOnDebug.IsShowDebugLine && (t = LockOnDebug.tJo.get(t)) && (t.ShowTip = "角度：" + LockOnDebug.FYg(e) + "\n距离：" + LockOnDebug.FYg(a) + "\n移动方向：" + LockOnDebug.D2p(o), i) && (t.ShowTip += "\n实际方向：" + LockOnDebug.D2p(i))
+        LockOnDebug.IsShowDebugLine && (t = LockOnDebug.tJo.get(t)) && (t.ShowTip = "角度：" + LockOnDebug.FYg(e) +
+            "\n距离：" + LockOnDebug.FYg(a) + "\n移动方向：" + LockOnDebug.D2p(o), i) && (t.ShowTip += "\n实际方向：" +
+            LockOnDebug.D2p(i))
     }
     static SetDebugArrow(t, e) {
         LockOnDebug.IsShowDebugLine && (t = LockOnDebug.tJo.get(t)) && (t.ColorType = e)
@@ -64,5 +78,6 @@ class LockOnDebug {
         if (LockOnDebug.IsShowDebugLine)
             for (var [e, a] of LockOnDebug.tJo) e.EntityHandle?.Valid ? a.DrawDebug(t) : LockOnDebug.tJo.delete(e)
     }
-}(exports.LockOnDebug = LockOnDebug).IsShowDebugLine = !1, LockOnDebug.tJo = new Map;
+}(exports.LockOnDebug = LockOnDebug)
+.IsShowDebugLine = !1, LockOnDebug.tJo = new Map;
 //# sourceMappingURL=LockOnDebug.js.map

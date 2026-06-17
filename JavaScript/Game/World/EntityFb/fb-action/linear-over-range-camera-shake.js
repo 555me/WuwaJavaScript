@@ -11,10 +11,12 @@ class LinearOverRangeCameraShake {
         return this.bb_pos = e, this.bb = a, this
     }
     static getRootAsLinearOverRangeCameraShake(e, a) {
-        return (a || new LinearOverRangeCameraShake).__init(e.readInt32(e.position()) + e.position(), e)
+        return (a || new LinearOverRangeCameraShake)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsLinearOverRangeCameraShake(e, a) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new LinearOverRangeCameraShake).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new LinearOverRangeCameraShake)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,10 @@ class LinearOverRangeCameraShake {
         return e.endObject()
     }
     static createLinearOverRangeCameraShake(e, a, r, t, i) {
-        return LinearOverRangeCameraShake.startLinearOverRangeCameraShake(e), LinearOverRangeCameraShake.addType(e, a), LinearOverRangeCameraShake.addCenterEntityId(e, r), LinearOverRangeCameraShake.addMinRange(e, t), LinearOverRangeCameraShake.addMaxRange(e, i), LinearOverRangeCameraShake.endLinearOverRangeCameraShake(e)
+        return LinearOverRangeCameraShake.startLinearOverRangeCameraShake(e), LinearOverRangeCameraShake.addType(e,
+                a), LinearOverRangeCameraShake.addCenterEntityId(e, r), LinearOverRangeCameraShake.addMinRange(e,
+            t), LinearOverRangeCameraShake.addMaxRange(e, i), LinearOverRangeCameraShake
+            .endLinearOverRangeCameraShake(e)
     }
 }
 exports.LinearOverRangeCameraShake = LinearOverRangeCameraShake;

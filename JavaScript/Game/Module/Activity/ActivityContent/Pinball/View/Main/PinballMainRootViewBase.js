@@ -12,29 +12,39 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     CustomPromise_1 = require("../../../../../../../Core/Common/CustomPromise");
 class PinballMainRootViewBase extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ViewModel = void 0, this.ActivityId = 0, this.ContentItem = void 0, this.DefaultChildViewName = void 0, this.OCu = new Stack_1.Stack, this.ViewMask = new UiMask_1.UiMask
+        super(...arguments), this.ViewModel = void 0, this.ActivityId = 0, this.ContentItem = void 0, this
+            .DefaultChildViewName = void 0, this.OCu = new Stack_1.Stack, this.ViewMask = new UiMask_1.UiMask
     }
     OnBeforeCreate() {
         this.OnRegisterViewData(), this.OnRegisterDefaultChildView()
     }
     async OnBeforeStartAsync() {
         var i;
-        this.OnRegisterContentItem(), this.DefaultChildViewName ? this.ContentItem ? (i = await this.qCu(this.DefaultChildViewName), this.OCu.Push(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 43, "未注册内容节点") : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 43, "未注册默认界面")
+        this.OnRegisterContentItem(), this.DefaultChildViewName ? this.ContentItem ? (i = await this.qCu(this
+            .DefaultChildViewName), this.OCu.Push(i)) : Log_1.Log.CheckError() && Log_1.Log.Error(
+            "PinballBattle", 43, "未注册内容节点") : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 43,
+            "未注册默认界面")
     }
     async OnShowAsyncImplementImplement() {
-        await Promise.all([super.OnShowAsyncImplementImplement(), this.OCu.Peek().ShowAsync()])
+        await Promise.all([super.OnShowAsyncImplementImplement(), this.OCu.Peek()
+            .ShowAsync()
+        ])
     }
     async OnHideAsyncImplementImplement() {
-        await Promise.all([super.OnHideAsyncImplementImplement(), this.OCu.Peek().HideAsync()])
+        await Promise.all([super.OnHideAsyncImplementImplement(), this.OCu.Peek()
+            .HideAsync()
+        ])
     }
     async OnDestroyAsyncImplementImplement() {
-        for (var i = []; 0 < this.OCu.Size;) i.push(this.OCu.Pop().DestroyAsync());
+        for (var i = []; 0 < this.OCu.Size;) i.push(this.OCu.Pop()
+            .DestroyAsync());
         await Promise.all(i), await super.OnDestroyAsyncImplementImplement()
     }
     async qCu(i) {
         var e = PinballViewDefine_1.pinballMainChildViewCreateInfo[i],
             s = new e[0];
-        return s.ViewModel = this.ViewModel, s.RootView = this, s.ViewName = i, s.ActivityId = this.ActivityId, await s.CreateByResourceIdAsync(e[1], this.ContentItem), s
+        return s.ViewModel = this.ViewModel, s.RootView = this, s.ViewName = i, s.ActivityId = this.ActivityId,
+            await s.CreateByResourceIdAsync(e[1], this.ContentItem), s
     }
     OpenChildView(i) {
         var e = new UiAsyncTask_1.UiAsyncTask("PinballMainRootViewOpenChild", async () => {
@@ -48,9 +58,10 @@ class PinballMainRootViewBase extends UiViewBase_1.UiViewBase {
         this.ViewMask.SetMask("PinballMainOpenChildView", !0);
         var e = this.OCu.Peek(),
             s = await this.qCu(i);
-        this.OCu.Push(s), await Promise.all([s.ShowAsync(), e?.HideAsync()]).finally(() => {
-            this.ViewMask.SetMask("PinballMainOpenChildView", !1)
-        })
+        this.OCu.Push(s), await Promise.all([s.ShowAsync(), e?.HideAsync()])
+            .finally(() => {
+                this.ViewMask.SetMask("PinballMainOpenChildView", !1)
+            })
     }
     CloseCurChildView() {
         var i = new UiAsyncTask_1.UiAsyncTask("PinballMainRootViewCloseCurChild", async () => {
@@ -62,9 +73,10 @@ class PinballMainRootViewBase extends UiViewBase_1.UiViewBase {
         this.ViewMask.SetMask("PinballMainCloseChildView", !0);
         var i = this.OCu.Pop(),
             e = this.OCu.Peek();
-        return await Promise.all([i?.DestroyAsync(), e?.ShowAsync()]).finally(() => {
-            this.ViewMask.SetMask("PinballMainCloseChildView", !1)
-        }), !0
+        return await Promise.all([i?.DestroyAsync(), e?.ShowAsync()])
+            .finally(() => {
+                this.ViewMask.SetMask("PinballMainCloseChildView", !1)
+            }), !0
     }
     CloseChildView(i) {
         var e = new UiAsyncTask_1.UiAsyncTask("PinballMainRootViewCloseChild", async () => {
@@ -73,7 +85,8 @@ class PinballMainRootViewBase extends UiViewBase_1.UiViewBase {
         this.RunAsyncTask(e)
     }
     async CloseChildViewAsync(i) {
-        return i !== this.OCu.Peek() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 43, "要关闭的界面不是当前界面"), !1) : this.CloseCurChildViewAsync()
+        return i !== this.OCu.Peek() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 43,
+            "要关闭的界面不是当前界面"), !1) : this.CloseCurChildViewAsync()
     }
     GetChildViewStackNum() {
         return this.OCu.Size
@@ -82,7 +95,9 @@ class PinballMainRootViewBase extends UiViewBase_1.UiViewBase {
         return this.OCu.Peek()
     }
     Back() {
-        1 < this.OCu.Size ? this.CloseCurChildView() : this.OpenParam.IsFromInstanceDungeon ? ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.OpenConfirmBackWorld() : this.CloseMe()
+        1 < this.OCu.Size ? this.CloseCurChildView() : this.OpenParam.IsFromInstanceDungeon ?
+            ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.OpenConfirmBackWorld() : this
+            .CloseMe()
     }
     PlaySequenceByName(i) {
         this.UiViewSequence.StopSequenceByKey(i), this.UiViewSequence.PlaySequence(i)
@@ -91,7 +106,8 @@ class PinballMainRootViewBase extends UiViewBase_1.UiViewBase {
         await this.UiViewSequence.PlaySequenceAsync(i, new CustomPromise_1.CustomPromise)
     }
     GetGuideUiItemAndUiItemForShowEx(i) {
-        if (0 !== this.OCu.Size) return this.GetCurChildView().GetGuideUiItemAndUiItemForShowEx(i)
+        if (0 !== this.OCu.Size) return this.GetCurChildView()
+            .GetGuideUiItemAndUiItemForShowEx(i)
     }
 }
 exports.PinballMainRootViewBase = PinballMainRootViewBase;

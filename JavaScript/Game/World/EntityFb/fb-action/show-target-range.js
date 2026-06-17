@@ -11,10 +11,12 @@ class ShowTargetRange {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsShowTargetRange(t, e) {
-        return (e || new ShowTargetRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ShowTargetRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsShowTargetRange(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ShowTargetRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ShowTargetRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     rangeEntities(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class ShowTargetRange {
     }
     rangeEntitiesArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     delayShow() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -53,7 +57,8 @@ class ShowTargetRange {
         return t.endObject()
     }
     static createShowTargetRange(t, e, r) {
-        return ShowTargetRange.startShowTargetRange(t), ShowTargetRange.addRangeEntities(t, e), ShowTargetRange.addDelayShow(t, r), ShowTargetRange.endShowTargetRange(t)
+        return ShowTargetRange.startShowTargetRange(t), ShowTargetRange.addRangeEntities(t, e), ShowTargetRange
+            .addDelayShow(t, r), ShowTargetRange.endShowTargetRange(t)
     }
 }
 exports.ShowTargetRange = ShowTargetRange;

@@ -13,7 +13,8 @@ class TrainDec {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsTrainDec(t, e) {
-        return (e || new TrainDec).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TrainDec)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     rolelevel() {
         var t = this.J7.__offset(this.z7, 4);

@@ -41,7 +41,8 @@ class TetrisMap {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsTetrisMap(t, i) {
-        return (i || new TetrisMap).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TetrisMap)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -53,35 +54,43 @@ class TetrisMap {
     }
     column1(t) {
         var i = this.J7.__offset(this.z7, 8);
-        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     column2(t) {
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     column3(t) {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     column4(t) {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     column5(t) {
         var i = this.J7.__offset(this.z7, 16);
-        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     column6(t) {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     column7(t) {
         var i = this.J7.__offset(this.z7, 20);
-        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     column8(t) {
         var i = this.J7.__offset(this.z7, 22);
-        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new TetrisBoardItemConfig_1.TetrisBoardItemConfig)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
 }
 exports.TetrisMap = TetrisMap;

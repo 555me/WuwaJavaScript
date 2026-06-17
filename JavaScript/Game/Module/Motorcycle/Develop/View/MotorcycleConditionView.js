@@ -9,7 +9,8 @@ const UE = require("ue"),
     MotorcycleConditionItem_1 = require("../Item/MotorcycleConditionItem");
 class MotorcycleConditionView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Pol = [], this.o8a = void 0, this.n8a = () => new MotorcycleConditionItem_1.MotorcycleConditionItem
+        super(...arguments), this.Pol = [], this.o8a = void 0, this.n8a = () => new MotorcycleConditionItem_1
+            .MotorcycleConditionItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,7 +24,9 @@ class MotorcycleConditionView extends UiViewBase_1.UiViewBase {
         this.Pol = this.OpenParam, this.CreateConditionLayout()
     }
     OnBeforeShow() {
-        this.o8a.RefreshByData(this.Pol), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "MotorBike_ExpGuide"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "MotorBike_ExpGuide_Title")
+        this.o8a.RefreshByData(this.Pol), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0),
+            "MotorBike_ExpGuide"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+            "MotorBike_ExpGuide_Title")
     }
     CreateConditionLayout() {
         var i = this.GetLoopScrollViewComponent(2),

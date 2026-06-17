@@ -12,10 +12,12 @@ class VehicleExitPlayer {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsVehicleExitPlayer(e, t) {
-        return (t || new VehicleExitPlayer).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new VehicleExitPlayer)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsVehicleExitPlayer(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleExitPlayer).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleExitPlayer)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     destroyVehicle() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class VehicleExitPlayer {
         return e.endObject()
     }
     static createVehicleExitPlayer(e, t, i, r) {
-        return VehicleExitPlayer.startVehicleExitPlayer(e), VehicleExitPlayer.addDestroyVehicle(e, t), VehicleExitPlayer.addExitTypeType(e, i), VehicleExitPlayer.addExitType(e, r), VehicleExitPlayer.endVehicleExitPlayer(e)
+        return VehicleExitPlayer.startVehicleExitPlayer(e), VehicleExitPlayer.addDestroyVehicle(e, t),
+            VehicleExitPlayer.addExitTypeType(e, i), VehicleExitPlayer.addExitType(e, r), VehicleExitPlayer
+            .endVehicleExitPlayer(e)
     }
 }
 exports.VehicleExitPlayer = VehicleExitPlayer;

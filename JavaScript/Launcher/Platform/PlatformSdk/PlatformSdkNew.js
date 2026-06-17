@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.DisplayProductInfo = exports.PlatformSdkNew = exports.ReportRoleData = exports.RequestEmailCodeResponse = void 0;
+        value: !0
+    }), exports.DisplayProductInfo = exports.PlatformSdkNew = exports.ReportRoleData = exports
+    .RequestEmailCodeResponse = void 0;
 const puerts_1 = require("puerts"),
     UE = require("ue"),
     LauncherLog_1 = require("../../Util/LauncherLog"),
@@ -21,18 +22,24 @@ class ReportRoleData {
 exports.ReportRoleData = ReportRoleData;
 class PlatformSdkNew {
     constructor() {
-        this.kPt = !1, this.aba = !1, this.WorldContext = void 0, this.usl = "", this.InitTime = 0, this.CurrentAccessToken = "", this.TickInnerState = !0, this.OnWebViewCloseCallBack = void 0, this.ThirdUnionId = "", this.DataReportInitState = !1
+        this.kPt = !1, this.aba = !1, this.WorldContext = void 0, this.usl = "", this.InitTime = 0, this
+            .CurrentAccessToken = "", this.TickInnerState = !0, this.OnWebViewCloseCallBack = void 0, this
+            .ThirdUnionId = "", this.DataReportInitState = !1
     }
     Initialize(e) {
-        if (this.WorldContext = e, this.InitTime = this.adl(), this.kPt) LauncherLog_1.LauncherLog.Error("[PlatformSdkNew]平台SDK重复初始化");
+        if (this.WorldContext = e, this.InitTime = this.adl(), this.kPt) LauncherLog_1.LauncherLog.Error(
+            "[PlatformSdkNew]平台SDK重复初始化");
         else {
-            if (this.InitPlatformSdkReportData(), this.SetServerCommonParam(), this.InitWebComponent(), !this.OnInit()) return LauncherLog_1.LauncherLog.Error("[PlatformSdkNew]平台SDK初始化失败"), !1;
+            if (this.InitPlatformSdkReportData(), this.SetServerCommonParam(), this.InitWebComponent(), !this
+                .OnInit()) return LauncherLog_1.LauncherLog.Error("[PlatformSdkNew]平台SDK初始化失败"), !1;
             this.kPt = !0
         }
         return !0
     }
     UnInitialize() {
-        return this.kPt ? this.OnUnInit() ? !(this.kPt = !1) : (LauncherLog_1.LauncherLog.Error("[PlatformSdkNew]平台SDK注销失败"), !1) : (LauncherLog_1.LauncherLog.Error("[PlatformSdkNew]平台SDK注销失败, 未初始化"), !1)
+        return this.kPt ? this.OnUnInit() ? !(this.kPt = !1) : (LauncherLog_1.LauncherLog.Error(
+            "[PlatformSdkNew]平台SDK注销失败"), !1) : (LauncherLog_1.LauncherLog.Error(
+            "[PlatformSdkNew]平台SDK注销失败, 未初始化"), !1)
     }
     OnInit() {
         return !0
@@ -209,11 +216,15 @@ class PlatformSdkNew {
     }
     adl() {
         var e = (0, puerts_1.$ref)(0);
-        return UE.KuroVariableFunctionLibrary.GetIntValue("Sdk_InitTime", e) ? (0, puerts_1.$unref)(e) : (e = Date.now(), UE.KuroVariableFunctionLibrary.SetIntValue("Sdk_InitTime", e), e)
+        return UE.KuroVariableFunctionLibrary.GetIntValue("Sdk_InitTime", e) ? (0, puerts_1.$unref)(e) : (e = Date
+            .now(), UE.KuroVariableFunctionLibrary.SetIntValue("Sdk_InitTime", e), e)
     }
     GetRunningOnlyCode() {
         var e, t;
-        return "" === this.usl && (e = (0, puerts_1.$ref)(""), UE.KuroVariableFunctionLibrary.GetStringValue(LOGINCODE, e) ? this.usl = (0, puerts_1.$unref)(e) : (e = Math.floor(Date.now() / 1e3), t = Math.floor(1e10 * Math.random()), this.usl = e + "-" + t, UE.KuroVariableFunctionLibrary.SetStringValue(LOGINCODE, this.usl))), this.usl
+        return "" === this.usl && (e = (0, puerts_1.$ref)(""), UE.KuroVariableFunctionLibrary.GetStringValue(
+            LOGINCODE, e) ? this.usl = (0, puerts_1.$unref)(e) : (e = Math.floor(Date.now() / 1e3), t = Math
+            .floor(1e10 * Math.random()), this.usl = e + "-" + t, UE.KuroVariableFunctionLibrary
+            .SetStringValue(LOGINCODE, this.usl))), this.usl
     }
     OpenCustomerService() {}
     ReportToServer(e, t) {}
@@ -260,7 +271,8 @@ class PlatformSdkNew {
 exports.PlatformSdkNew = PlatformSdkNew;
 class DisplayProductInfo {
     constructor() {
-        this.GoodId = void 0, this.ChannelGoodId = void 0, this.GoodLabel = void 0, this.Name = void 0, this.Desc = void 0, this.Price = void 0
+        this.GoodId = void 0, this.ChannelGoodId = void 0, this.GoodLabel = void 0, this.Name = void 0, this.Desc =
+            void 0, this.Price = void 0
     }
 }
 exports.DisplayProductInfo = DisplayProductInfo;

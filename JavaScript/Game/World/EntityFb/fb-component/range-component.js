@@ -12,10 +12,12 @@ class RangeComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsRangeComponent(t, e) {
-        return (e || new RangeComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RangeComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRangeComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RangeComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RangeComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class RangeComponent {
         return t.endObject()
     }
     static createRangeComponent(t, e, n, s, a) {
-        return RangeComponent.startRangeComponent(t), RangeComponent.addDisabled(t, e), RangeComponent.addShapeType(t, n), RangeComponent.addShape(t, s), RangeComponent.addExtraRange(t, a), RangeComponent.endRangeComponent(t)
+        return RangeComponent.startRangeComponent(t), RangeComponent.addDisabled(t, e), RangeComponent.addShapeType(
+                t, n), RangeComponent.addShape(t, s), RangeComponent.addExtraRange(t, a), RangeComponent
+            .endRangeComponent(t)
     }
 }
 exports.RangeComponent = RangeComponent;

@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configMapBorderByBorderIdAndMa
     CONFIG_STAT_PREFIX = "configMapBorderByBorderIdAndMapId.GetConfig(";
 exports.configMapBorderByBorderIdAndMapId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, n, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,21 @@ exports.configMapBorderByBorderIdAndMapId = {
             if (e) {
                 var i = KEY_PREFIX + `#${o}#${n})`;
                 const t = ConfigCommon_1.ConfigCommon.GetConfig(i);
-                if (t) return r?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
+                if (t) return r?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), t
             }
-            if (d = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["BorderId", o], ["MapId", n])) {
+            if (d = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["BorderId", o], ["MapId", n])) {
                 i = void 0;
-                if ([d, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["BorderId", o], ["MapId", n]), d) {
-                    const t = MapBorder_1.MapBorder.getRootAsMapBorder(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
-                    return e && (d = KEY_PREFIX + `#${o}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(d, t)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), r?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
+                if ([d, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["BorderId", o], [
+                        "MapId", n
+                    ]), d) {
+                    const t = MapBorder_1.MapBorder.getRootAsMapBorder(new byte_buffer_1.ByteBuffer(
+                        new Uint8Array(i.buffer)));
+                    return e && (d = KEY_PREFIX + `#${o}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(d, t)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), r?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

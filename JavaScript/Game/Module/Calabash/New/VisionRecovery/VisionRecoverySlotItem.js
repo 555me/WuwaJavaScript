@@ -43,7 +43,9 @@ class VisionRecoverySlotItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         this.RefreshUi(this.oMt);
         var t = void 0 !== this.rMt;
-        this.GetUiSpriteTransition(0).SetEnable(t), this.GetItem(7).SetUIActive(!1), this.tQt()
+        this.GetUiSpriteTransition(0)
+            .SetEnable(t), this.GetItem(7)
+            .SetUIActive(!1), this.tQt()
     }
     OnBeforeDestroy() {
         this.iQt()
@@ -58,7 +60,14 @@ class VisionRecoverySlotItem extends UiPanelBase_1.UiPanelBase {
         void 0 === (this.oMt = t) ? this.RefreshEmpty() : this.RefreshByData(t)
     }
     RefreshEmpty() {
-        this.GetItem(1).SetUIActive(!0), this.GetTexture(2).SetUIActive(!1), this.GetSprite(3).SetUIActive(!1), this.GetButton(5).RootUIComp.SetUIActive(!1), this.VHa.SetUiActive(!1), this.GetItem(7).SetUIActive(!1), this.GetItem(9).SetUIActive(!1), this.GetItem(10).SetUIActive(!1)
+        this.GetItem(1)
+            .SetUIActive(!0), this.GetTexture(2)
+            .SetUIActive(!1), this.GetSprite(3)
+            .SetUIActive(!1), this.GetButton(5)
+            .RootUIComp.SetUIActive(!1), this.VHa.SetUiActive(!1), this.GetItem(7)
+            .SetUIActive(!1), this.GetItem(9)
+            .SetUIActive(!1), this.GetItem(10)
+            .SetUIActive(!1)
     }
     RefreshByData(i) {
         const e = this.GetTexture(2),
@@ -69,16 +78,27 @@ class VisionRecoverySlotItem extends UiPanelBase_1.UiPanelBase {
             }), ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i.GetUniqueId())),
             s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(s.GetConfigId(!0)),
             s = (this.SetTextureByPath(s.IconMiddle, e, void 0, () => {
-                e.SetUIActive(!0), this.GetItem(1).SetUIActive(!1), this.GetButton(5).RootUIComp.SetUIActive(this.nMt);
-                var t = i.GetFetterGroupConfig();
-                void 0 !== t && this.VHa.Update(t), this.VHa.SetUiActive(!this.nMt && void 0 !== t)
-            }), i.GetConfig().Rarity),
-            s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(s).Cost;
-        this.GetItem(7).SetUIActive(!0), this.GetText(8).SetText(s.toString()), this.DVu()
+                    e.SetUIActive(!0), this.GetItem(1)
+                        .SetUIActive(!1), this.GetButton(5)
+                        .RootUIComp.SetUIActive(this.nMt);
+                    var t = i.GetFetterGroupConfig();
+                    void 0 !== t && this.VHa.Update(t), this.VHa.SetUiActive(!this.nMt && void 0 !== t)
+                }), i.GetConfig()
+                .Rarity),
+            s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(s)
+            .Cost;
+        this.GetItem(7)
+            .SetUIActive(!0), this.GetText(8)
+            .SetText(s.toString()), this.DVu()
     }
     DVu() {
-        var t = this.oMt ? ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.oMt.GetUniqueId()) : void 0;
-        t ? (this.GetItem(9).SetUIActive(t.GetIsLock()), this.GetItem(10).SetUIActive(t.GetIsDeprecated())) : (this.GetItem(9).SetUIActive(!1), this.GetItem(10).SetUIActive(!1))
+        var t = this.oMt ? ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(this.oMt
+        .GetUniqueId()) : void 0;
+        t ? (this.GetItem(9)
+            .SetUIActive(t.GetIsLock()), this.GetItem(10)
+            .SetUIActive(t.GetIsDeprecated())) : (this.GetItem(9)
+            .SetUIActive(!1), this.GetItem(10)
+            .SetUIActive(!1))
     }
 }
 exports.VisionRecoverySlotItem = VisionRecoverySlotItem;

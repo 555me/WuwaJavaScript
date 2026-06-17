@@ -20,7 +20,9 @@ class ShipTowerBuffWayItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t) {
-        this.fGt = t, this.GetText(1).SetText(this.fGt.Text), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, this.constructor.name, ["Refresh", this.fGt])
+        this.fGt = t, this.GetText(1)
+            .SetText(this.fGt.Text), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, this.constructor.name,
+                ["Refresh", this.fGt])
     }
 }
 exports.ShipTowerBuffWayItem = ShipTowerBuffWayItem;

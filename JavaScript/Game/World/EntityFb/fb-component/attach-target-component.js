@@ -12,10 +12,12 @@ class AttachTargetComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsAttachTargetComponent(t, e) {
-        return (e || new AttachTargetComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AttachTargetComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAttachTargetComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AttachTargetComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AttachTargetComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,10 @@ class AttachTargetComponent {
         return t.endObject()
     }
     static createAttachTargetComponent(t, e, a, r, s, n) {
-        return AttachTargetComponent.startAttachTargetComponent(t), AttachTargetComponent.addDisabled(t, e), AttachTargetComponent.addAttachTargetType(t, a), AttachTargetComponent.addAttachTarget(t, r), AttachTargetComponent.addPosRule(t, s), AttachTargetComponent.addRotRule(t, n), AttachTargetComponent.endAttachTargetComponent(t)
+        return AttachTargetComponent.startAttachTargetComponent(t), AttachTargetComponent.addDisabled(t, e),
+            AttachTargetComponent.addAttachTargetType(t, a), AttachTargetComponent.addAttachTarget(t, r),
+            AttachTargetComponent.addPosRule(t, s), AttachTargetComponent.addRotRule(t, n), AttachTargetComponent
+            .endAttachTargetComponent(t)
     }
 }
 exports.AttachTargetComponent = AttachTargetComponent;

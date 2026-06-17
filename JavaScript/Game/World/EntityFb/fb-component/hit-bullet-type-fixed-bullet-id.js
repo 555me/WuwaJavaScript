@@ -11,10 +11,12 @@ class HitBulletTypeFixedBulletId {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHitBulletTypeFixedBulletId(t, e) {
-        return (e || new HitBulletTypeFixedBulletId).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HitBulletTypeFixedBulletId)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHitBulletTypeFixedBulletId(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HitBulletTypeFixedBulletId).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HitBulletTypeFixedBulletId)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -56,7 +58,9 @@ class HitBulletTypeFixedBulletId {
         return t.endObject()
     }
     static createHitBulletTypeFixedBulletId(t, e, l, i) {
-        return HitBulletTypeFixedBulletId.startHitBulletTypeFixedBulletId(t), HitBulletTypeFixedBulletId.addType(t, e), HitBulletTypeFixedBulletId.addBulletId(t, l), HitBulletTypeFixedBulletId.addPlayerAttack(t, i), HitBulletTypeFixedBulletId.endHitBulletTypeFixedBulletId(t)
+        return HitBulletTypeFixedBulletId.startHitBulletTypeFixedBulletId(t), HitBulletTypeFixedBulletId.addType(t,
+                e), HitBulletTypeFixedBulletId.addBulletId(t, l), HitBulletTypeFixedBulletId.addPlayerAttack(t, i),
+            HitBulletTypeFixedBulletId.endHitBulletTypeFixedBulletId(t)
     }
 }
 exports.HitBulletTypeFixedBulletId = HitBulletTypeFixedBulletId;

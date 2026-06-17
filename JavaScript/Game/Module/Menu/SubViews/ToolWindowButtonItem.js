@@ -15,7 +15,8 @@ class ToolWindowButtonItem extends ButtonAndTextItem_1.ButtonAndTextItem {
         this.SetSpriteByPath(t, this.GetSprite(2), !1, void 0, e)
     }
     SetIconVisible(t) {
-        this.GetSprite(2).SetUIActive(t)
+        this.GetSprite(2)
+            .SetUIActive(t)
     }
 }
 exports.ToolWindowButtonItem = ToolWindowButtonItem;

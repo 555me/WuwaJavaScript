@@ -10,10 +10,13 @@ class RedDotVillageInfrTask extends RedDotBase_1.RedDotBase {
         return "VillageInfr"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, EventDefine_1.EEventName.VillageInfrScoreRewardDataUpdate]
+        return [EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, EventDefine_1.EEventName
+            .VillageInfrScoreRewardDataUpdate
+        ]
     }
     OnCheck() {
-        return ModelManager_1.ModelManager.VillageInfrModel.GetTaskRedDot() || ModelManager_1.ModelManager.VillageInfrModel.HasScoreReward()
+        return ModelManager_1.ModelManager.VillageInfrModel.GetTaskRedDot() || ModelManager_1.ModelManager
+            .VillageInfrModel.HasScoreReward()
     }
 }
 exports.RedDotVillageInfrTask = RedDotVillageInfrTask;

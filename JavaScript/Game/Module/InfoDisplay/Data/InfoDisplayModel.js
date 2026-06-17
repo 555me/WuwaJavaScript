@@ -6,7 +6,8 @@ const ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     TimeOfDayDefine_1 = require("../../TimeOfDay/TimeOfDayDefine");
 class InfoDisplayModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Fsi = 0, this.CurrentShowAttachmentType = "Image", this.Vsi = "", this.AnimName = "", this.CurrentSpineAtlasPath = "", this.CurrentSpineDataPath = ""
+        super(...arguments), this.Fsi = 0, this.CurrentShowAttachmentType = "Image", this.Vsi = "", this
+            .AnimName = "", this.CurrentSpineAtlasPath = "", this.CurrentSpineDataPath = ""
     }
     GetCurrentShowAttachmentType() {
         return this.CurrentShowAttachmentType
@@ -47,7 +48,9 @@ class InfoDisplayModel extends ModelBase_1.ModelBase {
     static ConvertToHourMinuteString(e) {
         var t = Math.floor(e / TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE),
             e = Math.floor(e - t * TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE);
-        return ("0" + t).slice(-2) + ":" + ("0" + e).slice(-2)
+        return ("0" + t)
+            .slice(-2) + ":" + ("0" + e)
+            .slice(-2)
     }
 }
 exports.InfoDisplayModel = InfoDisplayModel;

@@ -11,10 +11,12 @@ class PasserbyNpcTemplateSource {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsPasserbyNpcTemplateSource(e, t) {
-        return (t || new PasserbyNpcTemplateSource).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new PasserbyNpcTemplateSource)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPasserbyNpcTemplateSource(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PasserbyNpcTemplateSource).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PasserbyNpcTemplateSource)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -49,7 +51,9 @@ class PasserbyNpcTemplateSource {
         return e.endObject()
     }
     static createPasserbyNpcTemplateSource(e, t, s) {
-        return PasserbyNpcTemplateSource.startPasserbyNpcTemplateSource(e), PasserbyNpcTemplateSource.addType(e, t), PasserbyNpcTemplateSource.addTemplateIds(e, s), PasserbyNpcTemplateSource.endPasserbyNpcTemplateSource(e)
+        return PasserbyNpcTemplateSource.startPasserbyNpcTemplateSource(e), PasserbyNpcTemplateSource.addType(e, t),
+            PasserbyNpcTemplateSource.addTemplateIds(e, s), PasserbyNpcTemplateSource.endPasserbyNpcTemplateSource(
+                e)
     }
 }
 exports.PasserbyNpcTemplateSource = PasserbyNpcTemplateSource;

@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configBlackCoastThemeTaskReByS
     CONFIG_LIST_STAT_PREFIX = "configBlackCoastThemeTaskReByStageId.GetConfigList(";
 exports.configBlackCoastThemeTaskReByStageId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (o, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,25 @@ exports.configBlackCoastThemeTaskReByStageId = {
             if (e) {
                 var n = KEY_PREFIX + `#${o})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(n);
-                if (C) return t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if (C) return t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), C
             }
             if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair)) {
                 const C = new Array;
                 for (;;) {
                     if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["StageId", o])) break;
                     var i = void 0;
-                    if ([a, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["StageId", o]), !a) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    i = BlackCoastThemeTaskRe_1.BlackCoastThemeTaskRe.getRootAsBlackCoastThemeTaskRe(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+                    if ([a, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["StageId", o]),
+                        !a) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    i = BlackCoastThemeTaskRe_1.BlackCoastThemeTaskRe.getRootAsBlackCoastThemeTaskRe(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
                     C.push(i)
                 }
-                return e && (n = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, C, C.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                return e && (n = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, C, C.length)),
+                    ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat
+                    ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

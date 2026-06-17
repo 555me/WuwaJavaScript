@@ -29,7 +29,8 @@ class LevelFlowChangeEntityState extends LevelFlowActionBase_1.LevelFlowActionBa
         void 0 !== this.fLe ? this.CreateWaitEntityTask(this.fLe) : this.FinishExecute(!0)
     }
     ExecuteWhenEntitiesReady() {
-        for (const e of this.fLe) LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(e, this.tRl, "ShowInRefSequence");
+        for (const e of this.fLe) LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(e, this.tRl,
+            "ShowInRefSequence");
         this.FinishExecute(!0)
     }
 }

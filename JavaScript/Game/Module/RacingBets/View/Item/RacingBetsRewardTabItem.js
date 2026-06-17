@@ -6,9 +6,12 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RacingBetsRewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.bTc = void 0, this.ClickToggleCallBack = void 0, this.wp1 = ["Dango_RewardPage_RewardType_1", "Dango_CurrencyPage_DailyTask", "Dango_RewardPage_RewardType_2"], this.onl = () => {
-            this.ClickToggleCallBack && this.ClickToggleCallBack(this.bTc)
-        }, this.LTc = () => 1 !== this.GetExtendToggle(0).ToggleState
+        super(...arguments), this.bTc = void 0, this.ClickToggleCallBack = void 0, this.wp1 = [
+                "Dango_RewardPage_RewardType_1", "Dango_CurrencyPage_DailyTask", "Dango_RewardPage_RewardType_2"
+            ], this.onl = () => {
+                this.ClickToggleCallBack && this.ClickToggleCallBack(this.bTc)
+            }, this.LTc = () => 1 !== this.GetExtendToggle(0)
+            .ToggleState
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,23 +23,29 @@ class RacingBetsRewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.LTc)
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.LTc)
     }
     Refresh(t, e, s) {
         this.bTc = t, this.RefreshItem()
     }
     RefreshItem() {
-        this.bTc && (this.GetText(1).ShowTextNew(this.wp1[this.bTc.Id - 1]), this.BNe())
+        this.bTc && (this.GetText(1)
+            .ShowTextNew(this.wp1[this.bTc.Id - 1]), this.BNe())
     }
     BNe() {
-        var t = this.bTc.GetRewardDataList().some(t => t.CanReceiveReward());
-        this.GetItem(2)?.SetUIActive(t)
+        var t = this.bTc.GetRewardDataList()
+            .some(t => t.CanReceiveReward());
+        this.GetItem(2)
+            ?.SetUIActive(t)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0).SetToggleStateForce(1)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(1)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleStateForce(0)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(0)
     }
     BindClickToggleCallBack(t) {
         this.ClickToggleCallBack = t

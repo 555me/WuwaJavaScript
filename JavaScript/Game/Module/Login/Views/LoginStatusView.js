@@ -14,7 +14,9 @@ class LoginStatusView extends UiViewBase_1.UiViewBase {
             var e = ModelManager_1.ModelManager.LoginModel.GetLoginStatus(),
                 n = ModelManager_1.ModelManager.LoginModel.GetLastFailStatus();
             let t = "";
-            t = n ? `登录状态:${LoginDefine_1.ELoginStatus[e]}, 上一次失败:` + LoginDefine_1.ELoginStatus[n] : "登录状态:" + LoginDefine_1.ELoginStatus[e], this.GetText(0).SetText(t)
+            t = n ? `登录状态:${LoginDefine_1.ELoginStatus[e]}, 上一次失败:` + LoginDefine_1.ELoginStatus[n] :
+                "登录状态:" + LoginDefine_1.ELoginStatus[e], this.GetText(0)
+                .SetText(t)
         }
     }
     OnAddEventListener() {

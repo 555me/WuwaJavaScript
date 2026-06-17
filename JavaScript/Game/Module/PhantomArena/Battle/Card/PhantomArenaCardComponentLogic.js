@@ -10,7 +10,8 @@ class PhantomArenaCardComponentLogic {
         this.Component = t, this.SetActive(this.IsActive)
     }
     SetActive(t) {
-        this.IsActive = t, this.Component && (t ? this.IsNeedAutoHide ? this.Component.PlayStart() : this.Component.PlayLoop() : this.Component.PlayClose())
+        this.IsActive = t, this.Component && (t ? this.IsNeedAutoHide ? this.Component.PlayStart() : this.Component
+            .PlayLoop() : this.Component.PlayClose())
     }
 }
 exports.PhantomArenaCardComponentLogic = PhantomArenaCardComponentLogic;

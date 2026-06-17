@@ -11,10 +11,12 @@ class ChangeInteractOptionText {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeInteractOptionText(t, e) {
-        return (e || new ChangeInteractOptionText).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeInteractOptionText)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeInteractOptionText(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeInteractOptionText).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeInteractOptionText)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     tidContent(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ChangeInteractOptionText {
         return t.endObject()
     }
     static createChangeInteractOptionText(t, e) {
-        return ChangeInteractOptionText.startChangeInteractOptionText(t), ChangeInteractOptionText.addTidContent(t, e), ChangeInteractOptionText.endChangeInteractOptionText(t)
+        return ChangeInteractOptionText.startChangeInteractOptionText(t), ChangeInteractOptionText.addTidContent(t,
+            e), ChangeInteractOptionText.endChangeInteractOptionText(t)
     }
 }
 exports.ChangeInteractOptionText = ChangeInteractOptionText;

@@ -11,10 +11,12 @@ class CheckHookLockPointCondition {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsCheckHookLockPointCondition(t, o) {
-        return (o || new CheckHookLockPointCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new CheckHookLockPointCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckHookLockPointCondition(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new CheckHookLockPointCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new CheckHookLockPointCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class CheckHookLockPointCondition {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startCheckHookLockPointCondition(t) {
         t.startObject(2)
@@ -53,7 +57,9 @@ class CheckHookLockPointCondition {
         return t.endObject()
     }
     static createCheckHookLockPointCondition(t, o, i) {
-        return CheckHookLockPointCondition.startCheckHookLockPointCondition(t), CheckHookLockPointCondition.addType(t, o), CheckHookLockPointCondition.addEntityIds(t, i), CheckHookLockPointCondition.endCheckHookLockPointCondition(t)
+        return CheckHookLockPointCondition.startCheckHookLockPointCondition(t), CheckHookLockPointCondition.addType(
+                t, o), CheckHookLockPointCondition.addEntityIds(t, i), CheckHookLockPointCondition
+            .endCheckHookLockPointCondition(t)
     }
 }
 exports.CheckHookLockPointCondition = CheckHookLockPointCondition;

@@ -24,7 +24,9 @@ class ActivityMowingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
                 MarkId: CommonParamById_1.configCommonParamById.GetIntConfig("MowingMark"),
                 MarkType: CommonParamById_1.configCommonParamById.GetIntConfig("MowingMarkType"),
                 OpenFogId: 0
-            }, WorldMapController_1.WorldMapController.OpenView(2, !1, i), this.D2e.ReadNewInstance()) : UiManager_1.UiManager.OpenView("QuestView", this.D2e.GetUnFinishPreGuideQuestId())
+            }, WorldMapController_1.WorldMapController.OpenView(2, !1, i), this.D2e
+            .ReadNewInstance()) : UiManager_1.UiManager.OpenView("QuestView", this.D2e
+                .GetUnFinishPreGuideQuestId())
         }
     }
     OnRegisterComponent() {
@@ -48,11 +50,13 @@ class ActivityMowingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     async OnBeforeStartAsync() {
         var i = this.GetItem(6);
-        this.ANe = new ActivityFunctionalArea_1.ActivityFunctionalArea(this.ActivityBaseData), await this.ANe.CreateThenShowByActorAsync(i.GetOwner())
+        this.ANe = new ActivityFunctionalArea_1.ActivityFunctionalArea(this.ActivityBaseData), await this.ANe
+            .CreateThenShowByActorAsync(i.GetOwner())
     }
     OnStart() {
         var i = this.GetScrollViewWithScrollbar(5);
-        this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(i, this.JGe), this.ANe.SetRewardButtonFunction(this.R2e), this.ANe.FunctionButton.SetFunction(this.U2e)
+        this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(i, this.JGe), this.ANe
+            .SetRewardButtonFunction(this.R2e), this.ANe.FunctionButton.SetFunction(this.U2e)
     }
     OnSetData() {
         this.D2e = this.ActivityBaseData
@@ -65,16 +69,22 @@ class ActivityMowingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     P2e() {
         var i = this.D2e.IsNewInstanceOpen(),
             e = this.D2e.GetPreGuideQuestFinishState();
-        i && e && (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityMowing_Newlevelunlock"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(i))
+        i && e && (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityMowing_Newlevelunlock"),
+            ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(i))
     }
     OnTimer(i) {
         var [e, t] = this.GetTimeVisibleAndRemainTime();
-        this.GetText(10).SetUIActive(e), e && this.GetText(10).SetText(t)
+        this.GetText(10)
+            .SetUIActive(e), e && this.GetText(10)
+            .SetText(t)
     }
     T2e() {
         var i = this.D2e.GetTitle(),
-            i = (this.GetText(1)?.SetText(i), this.D2e.GetDesc());
-        this.GetText(3)?.SetText(i), this.GetText(14)?.ShowTextNew("CollectActivity_Button_ahead")
+            i = (this.GetText(1)
+                ?.SetText(i), this.D2e.GetDesc());
+        this.GetText(3)
+            ?.SetText(i), this.GetText(14)
+            ?.ShowTextNew("CollectActivity_Button_ahead")
     }
     A2e() {
         var i = this.ActivityBaseData.GetPreviewReward();
@@ -82,7 +92,9 @@ class ActivityMowingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     _Oe() {
         var i = this.ActivityBaseData.IsUnLock();
-        this.ANe.SetPanelConditionVisible(!i), i || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id), this.GetItem(11)?.SetUIActive(i)
+        this.ANe.SetPanelConditionVisible(!i), i || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData
+                .ConditionGroupId, this.ActivityBaseData.Id), this.GetItem(11)
+            ?.SetUIActive(i)
     }
     BNe() {
         var i = this.D2e.IsHaveRewardToGet(),

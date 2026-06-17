@@ -31,7 +31,8 @@ class RogueSelectResultBaseView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = 0 === ModelManager_1.ModelManager.RoguelikeModel.GetDescModel() ? 1 : 0;
-        this.GetExtendToggle(1)?.SetToggleState(e, !0)
+        this.GetExtendToggle(1)
+            ?.SetToggleState(e, !0)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeDataUpdate, this.OnDescModelChange)

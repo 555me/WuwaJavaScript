@@ -23,31 +23,48 @@ class PreDownloadController extends UiControllerBase_1.UiControllerBase {
     static OnAddEvents() {}
     static OnRemoveEvents() {}
     static OnPreDownloadBtnClick(e) {
-        PreDownloadManager_1.PreDownloadManager.Get().IsComplete() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PreDownload_Complete") : (e = new LogReportDefine_1.PreDownloadEntranceRecord(e ? 1 : 2), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), ModelManager_1.ModelManager.PreDownloadModel.GetHasStartDownload() ? PreDownloadController.RCc() : PreDownloadController.ACc())
+        PreDownloadManager_1.PreDownloadManager.Get()
+            .IsComplete() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(
+                "PreDownload_Complete") : (e = new LogReportDefine_1.PreDownloadEntranceRecord(e ? 1 : 2),
+                ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), ModelManager_1
+                .ModelManager.PreDownloadModel.GetHasStartDownload() ? PreDownloadController.RCc() :
+                PreDownloadController.ACc())
     }
     static ACc() {
         var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(264),
             o = PreDownloadManager_1.PreDownloadManager.Get(),
-            r = (o.GetDownloadSize() / BigInt(1048576)).toString() + "MB",
-            o = (o.GetNeedSpace() / BigInt(1048576)).toString() + "MB";
+            r = (o.GetDownloadSize() / BigInt(1048576))
+            .toString() + "MB",
+            o = (o.GetNeedSpace() / BigInt(1048576))
+            .toString() + "MB";
         e.FunctionMap.set(2, () => {
             PreDownloadController.RCc()
-        }), e.SetTextArgs(r, o), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+        }), e.SetTextArgs(r, o), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(
+            e)
     }
     static RCc() {
         var e;
-        RemoteConfig_1.RemoteInfo.PreVerConfig && (e = RemoteConfig_1.RemoteInfo.PreVerConfig.PackageVersion, LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PreDownloadVersionRecord, e)), UiManager_1.UiManager.OpenView("PreDownloadView")
+        RemoteConfig_1.RemoteInfo.PreVerConfig && (e = RemoteConfig_1.RemoteInfo.PreVerConfig.PackageVersion,
+            LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey
+                .PreDownloadVersionRecord, e)), UiManager_1.UiManager.OpenView("PreDownloadView")
     }
     static ClosePreDownloadView() {
-        UiManager_1.UiManager.CloseView("PreDownloadView"), PreDownloadManager_1.PreDownloadManager.Get().IsDownloading() && ModelManager_1.ModelManager.PreDownloadModel.SetDownloadMode(0)
+        UiManager_1.UiManager.CloseView("PreDownloadView"), PreDownloadManager_1.PreDownloadManager.Get()
+            .IsDownloading() && ModelManager_1.ModelManager.PreDownloadModel.SetDownloadMode(0)
     }
     static OnCellNetTypeChanged() {
         var e;
-        UiManager_1.UiManager.IsViewShow("PreDownloadView") ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(267)).FunctionMap.set(1, () => {
-            !ModelManager_1.ModelManager.PreDownloadModel.GetHasStartDownload() && UiManager_1.UiManager.IsViewShow("PreDownloadView") && UiManager_1.UiManager.CloseView("PreDownloadView")
-        }), e.FunctionMap.set(2, () => {
-            ModelManager_1.ModelManager.PreDownloadModel.ResumePreDownload()
-        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PreDownload_ChangeCellNet")
+        UiManager_1.UiManager.IsViewShow("PreDownloadView") ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(
+                    267))
+                .FunctionMap.set(1, () => {
+                    !ModelManager_1.ModelManager.PreDownloadModel.GetHasStartDownload() && UiManager_1
+                        .UiManager.IsViewShow("PreDownloadView") && UiManager_1.UiManager.CloseView(
+                            "PreDownloadView")
+                }), e.FunctionMap.set(2, () => {
+                    ModelManager_1.ModelManager.PreDownloadModel.ResumePreDownload()
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) :
+            ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(
+                "PreDownload_ChangeCellNet")
     }
     static GetLocalText(e, ...o) {
         e = LauncherConfigLib_1.LauncherConfigLib.GetHotPatchText(e);
@@ -57,7 +74,8 @@ class PreDownloadController extends UiControllerBase_1.UiControllerBase {
             for (let e = 0; e < o.length; e++) {
                 var n = o[e],
                     a = `{${e}}`;
-                r = r.split(a).join(n)
+                r = r.split(a)
+                    .join(n)
             }
         return r
     }

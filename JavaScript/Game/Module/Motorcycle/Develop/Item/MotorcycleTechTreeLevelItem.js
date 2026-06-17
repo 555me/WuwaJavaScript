@@ -12,7 +12,8 @@ class MotorcycleTechTreeLevelItem extends GridProxyAbstract_1.GridProxyAbstract 
     }
     Refresh(e, r, t) {
         e = e.TargetLevel <= e.CurLevel;
-        this.GetSprite(0).SetUIActive(e)
+        this.GetSprite(0)
+            .SetUIActive(e)
     }
 }
 exports.MotorcycleTechTreeLevelItem = MotorcycleTechTreeLevelItem;

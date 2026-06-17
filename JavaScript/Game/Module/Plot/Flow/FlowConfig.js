@@ -16,14 +16,17 @@ class FlowConfig extends ConfigBase_1.ConfigBase {
         super(...arguments), this.$Xi = void 0
     }
     OnInit() {
-        return this.$Xi = new Map, PublicUtil_1.PublicUtil.UseDbConfig() || (FlowListData.AudioCache = new Set, this.lte()), !0
+        return this.$Xi = new Map, PublicUtil_1.PublicUtil.UseDbConfig() || (FlowListData.AudioCache = new Set,
+            this.lte()), !0
     }
     OnClear() {
         return this.$Xi = void 0, !(FlowListData.AudioCache = void 0)
     }
     GetRandomFlow(t, e, o, i) {
         let l = void 0;
-        if (l = (l = i ? this.GetFlowStateActions(t, e, i) : l) || this.YXi(t, e, o)) return l.find(t => "ShowTalk" === t.Name)?.Params;
+        if (l = (l = i ? this.GetFlowStateActions(t, e, i) : l) || this.YXi(t, e, o)) return l.find(t =>
+                "ShowTalk" === t.Name)
+            ?.Params;
         Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 18, "找不到剧情配置", ["flowListName", t], ["flowId", e])
     }
     GetFlowStateActions(t, e, o) {
@@ -58,32 +61,41 @@ class FlowConfig extends ConfigBase_1.ConfigBase {
         if (PublicUtil_1.PublicUtil.UseDbConfig()) {
             var i = t + "_" + e;
             const l = FlowById_1.configFlowById.GetConfig(i);
-            return l ? (i = ObjectUtils_1.ObjectUtils.GetRandomArrayItem(l.States), this.GetFlowStateActions(t, e, i)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 18, "找不到剧情配置", ["flowListName", t], ["flowId", e]))
+            return l ? (i = ObjectUtils_1.ObjectUtils.GetRandomArrayItem(l.States), this.GetFlowStateActions(t,
+                e, i)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 18, "找不到剧情配置", [
+                "flowListName", t
+            ], ["flowId", e]))
         }
         const l = this.ZXi(t, e, o);
         if (l && l.States && 0 !== l.States.length) {
             i = ObjectUtils_1.ObjectUtils.GetRandomArrayItem(l.States);
             if (i) return i.Actions;
             Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 18, "剧情状态为空", ["flowListName", t], ["flowId", e])
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "找不到剧情配置", ["flowListName", t], ["flowId", e])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "找不到剧情配置", ["flowListName", t], ["flowId",
+            e
+        ])
     }
     zXi(t, e, o, i) {
         t = this.ZXi(t, e, i);
-        if (t) return (i = t.States.find(t => t.Id === o)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 18, "[StartFlow] 无法找到对应剧情的状态", ["FlowId", e], ["StateId", o]), i
+        if (t) return (i = t.States.find(t => t.Id === o)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level",
+            18, "[StartFlow] 无法找到对应剧情的状态", ["FlowId", e], ["StateId", o]), i
     }
     e$i(t, e) {
         this.$Xi || (this.$Xi = new Map);
         let o = this.$Xi.get(t);
         if (!o) {
             var i = PublicUtil_1.PublicUtil.GetFlowListInfo(t);
-            if (!i || !i.Flows || 0 === i.Flows.length) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "FlowListName配置错误", ["Value", t], ["Name", e]));
-            (o = new FlowListData).Init(i), this.$Xi.set(t, o), PublicUtil_1.PublicUtil.RegisterFlowTextLocalConfig(t)
+            if (!i || !i.Flows || 0 === i.Flows.length) return void(Log_1.Log.CheckError() && Log_1.Log.Error(
+                "Level", 29, "FlowListName配置错误", ["Value", t], ["Name", e]));
+            (o = new FlowListData)
+            .Init(i), this.$Xi.set(t, o), PublicUtil_1.PublicUtil.RegisterFlowTextLocalConfig(t)
         }
         return o.UpdateTime(), o
     }
     ZXi(t, e, o) {
         t = this.e$i(t, o);
-        if (t) return (o = t.GetFlowInfo(e)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 7, "[PlotController.StartPlotNetwork] 无法找到对应剧情", ["PlotName", e]), o
+        if (t) return (o = t.GetFlowInfo(e)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 7,
+            "[PlotController.StartPlotNetwork] 无法找到对应剧情", ["PlotName", e]), o
     }
     lte() {
         if (GlobalData_1.GlobalData.IsPlayInEditor) {
@@ -94,16 +106,20 @@ class FlowConfig extends ConfigBase_1.ConfigBase {
                 o = (FlowListData.AudioCache.clear(), e.mSheets.Num());
             for (let t = 0; t < o; t++) {
                 var i = e.mSheets.Get(t);
-                if (i.GetName().endsWith("|PlotAudio")) {
+                if (i.GetName()
+                    .endsWith("|PlotAudio")) {
                     var l = i.RowCount();
                     for (let t = 6; t < l; t++) {
-                        var r = i.ReadStr(t, 0)?.startsWith("#"),
+                        var r = i.ReadStr(t, 0)
+                            ?.startsWith("#"),
                             a = i.ReadStr(t, 4);
                         StringUtils_1.StringUtils.IsEmpty(a) || r || FlowListData.AudioCache.add(a)
                     }
                 }
             }
-            e.Dispose(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "检索到条音频", ["FlowListData.AudioCache!.size", FlowListData.AudioCache.size])
+            e.Dispose(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "检索到条音频", [
+                "FlowListData.AudioCache!.size", FlowListData.AudioCache.size
+            ])
         }
     }
     ResetLocalFlowConfig() {

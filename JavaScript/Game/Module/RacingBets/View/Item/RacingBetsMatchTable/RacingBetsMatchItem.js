@@ -60,11 +60,14 @@ class RacingBetsMatchItem extends RacingBetsMatchItemBase_1.RacingBetsMatchItemB
         ]
     }
     async OnBeforeStartAsync() {
-        this.DangoLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), () => new RacingBetsMatchTableDangoItem_1.RacingBetsMatchTableDangoItem);
+        this.DangoLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), () =>
+            new RacingBetsMatchTableDangoItem_1.RacingBetsMatchTableDangoItem);
         var e = this.OkC.GetInGameDangoList(),
             i = this.OkC.GetPromoteDangoList(),
             s = this.OkC.IsGroupMatchFinished(),
-            a = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().GetCurLegMatchData()?.ParentGroupMatchData === this.OkC,
+            a = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()
+            .GetCurLegMatchData()
+            ?.ParentGroupMatchData === this.OkC,
             h = 2 === this.MatchType,
             c = h && this.OkC.IsGroupMatchFinished(),
             r = [];
@@ -86,20 +89,37 @@ class RacingBetsMatchItem extends RacingBetsMatchItemBase_1.RacingBetsMatchItemB
         super.OnBeforeShow();
         var t = typeToBgPath[this.MatchType],
             t = (this.SetTextureByPath(t, this.GetTexture(0)), typeToEmojiPath[this.MatchType]),
-            t = (this.SetSpriteByPath(t, this.GetSprite(1), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.OkC.Name), this.OkC.GetLegMatchList()),
+            t = (this.SetSpriteByPath(t, this.GetSprite(1), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(2), this.OkC.Name), this.OkC.GetLegMatchList()),
             e = t[0],
             t = t[1];
-        this.GetItem(5)?.SetUIActive(void 0 === t), this.GetItem(10)?.SetUIActive(void 0 !== t), this.GetText(9)?.SetText(TimeUtil_1.TimeUtil.DateFormat6String(e.MatchStartTime)), this.GetText(15)?.SetText(TimeUtil_1.TimeUtil.DateFormat6String(e.MatchStartTime)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.SimpleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), e.SimpleName), t && (this.GetText(18)?.SetText(TimeUtil_1.TimeUtil.DateFormat6String(t.MatchStartTime)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), t.SimpleName)), this.RefreshStatus()
+        this.GetItem(5)
+            ?.SetUIActive(void 0 === t), this.GetItem(10)
+            ?.SetUIActive(void 0 !== t), this.GetText(9)
+            ?.SetText(TimeUtil_1.TimeUtil.DateFormat6String(e.MatchStartTime)), this.GetText(15)
+            ?.SetText(TimeUtil_1.TimeUtil.DateFormat6String(e.MatchStartTime)), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(8), e.SimpleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                14), e.SimpleName), t && (this.GetText(18)
+                ?.SetText(TimeUtil_1.TimeUtil.DateFormat6String(t.MatchStartTime)), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(17), t.SimpleName)), this.RefreshStatus()
     }
     RefreshStatus() {
         var t = this.OkC.GetLegMatchList(),
             e = t[0],
             t = t[1],
-            i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().GetCurLegMatchData();
-        i && (this.GetItem(6)?.SetUIActive(i.Id === e.Id), this.GetItem(11)?.SetUIActive(i.Id === e.Id), this.GetItem(12)?.SetUIActive(t && i.Id === t.Id)), this.GetButton(7)?.RootUIComp.SetUIActive(e.IsLegMatchFinished()), this.GetButton(13)?.RootUIComp.SetUIActive(e.IsLegMatchFinished()), this.GetButton(16)?.RootUIComp.SetUIActive(t && t.IsLegMatchFinished())
+            i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()
+            .GetCurLegMatchData();
+        i && (this.GetItem(6)
+                ?.SetUIActive(i.Id === e.Id), this.GetItem(11)
+                ?.SetUIActive(i.Id === e.Id), this.GetItem(12)
+                ?.SetUIActive(t && i.Id === t.Id)), this.GetButton(7)
+            ?.RootUIComp.SetUIActive(e.IsLegMatchFinished()), this.GetButton(13)
+            ?.RootUIComp.SetUIActive(e.IsLegMatchFinished()), this.GetButton(16)
+            ?.RootUIComp.SetUIActive(t && t.IsLegMatchFinished())
     }
     SetMatchId(t) {
-        this.GroupMatchId = t, this.OkC = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(this.GroupMatchId)
+        this.GroupMatchId = t, this.OkC = ModelManager_1.ModelManager.RacingBetsModel
+            .GetRacingBetsGroupMatchData(this.GroupMatchId)
     }
 }
 exports.RacingBetsMatchItem = RacingBetsMatchItem;

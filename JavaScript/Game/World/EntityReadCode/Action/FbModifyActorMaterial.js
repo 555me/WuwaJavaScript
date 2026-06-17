@@ -26,7 +26,11 @@ class FbModifyActorMaterial {
     }
     get Config() {
         var t, r;
-        return !this.bSh && (this.bSh = !0, t = this.FbDataInternal.configType(), r = UnionModifyActorMaterialTypeHelper_1.UnionModifyActorMaterialTypeHelper.GetUnionModifyActorMaterialTypeObject(t)) && (this.TAe = UnionModifyActorMaterialTypeHelper_1.UnionModifyActorMaterialTypeHelper.ReadUnionModifyActorMaterialType(t, this.FbDataInternal.config(r))), this.TAe
+        return !this.bSh && (this.bSh = !0, t = this.FbDataInternal.configType(), r =
+            UnionModifyActorMaterialTypeHelper_1.UnionModifyActorMaterialTypeHelper
+            .GetUnionModifyActorMaterialTypeObject(t)) && (this.TAe = UnionModifyActorMaterialTypeHelper_1
+            .UnionModifyActorMaterialTypeHelper.ReadUnionModifyActorMaterialType(t, this.FbDataInternal.config(
+                r))), this.TAe
     }
 }
 exports.FbModifyActorMaterial = FbModifyActorMaterial;

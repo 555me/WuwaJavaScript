@@ -20,7 +20,8 @@ class TipsListView {
     }
     AddItemByKey(t) {
         var e = this.U2o.GetLayoutItemByKey(t);
-        return e || (this.U2o.AddItemToLayout([t]), (e = this.U2o.GetLayoutItemByKey(t)).SetStarVisible(!1), e.SetIconVisible(!1), e.SetLeftText(""), e.SetRightText("")), e
+        return e || (this.U2o.AddItemToLayout([t]), (e = this.U2o.GetLayoutItemByKey(t))
+            .SetStarVisible(!1), e.SetIconVisible(!1), e.SetLeftText(""), e.SetRightText("")), e
     }
     Clear() {
         this.U2o.ClearChildren()
@@ -48,25 +49,32 @@ class InstanceDungeonCostTip extends UiComponentsAction_1.UiComponentsAction {
         this.gFo = t
     }
     SetLeftText(t) {
-        this.GetText(0).SetText(t)
+        this.GetText(0)
+            .SetText(t)
     }
     SetRightText(t) {
-        this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetText(t)
     }
     SetHelpButtonVisible(t) {
-        this.GetButton(2).RootUIComp.SetUIActive(t)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(t)
     }
     SetIconVisible(t) {
-        this.GetTexture(3).SetUIActive(t)
+        this.GetTexture(3)
+            .SetUIActive(t)
     }
     SetStarVisible(t) {
-        this.GetSprite(4).SetUIActive(t)
+        this.GetSprite(4)
+            .SetUIActive(t)
     }
     SetIconByPath(t) {
-        this.GetTexture(3).SetUIActive(!0), this.SetTextureByPath(t, this.GetTexture(3))
+        this.GetTexture(3)
+            .SetUIActive(!0), this.SetTextureByPath(t, this.GetTexture(3))
     }
     SetIconByItemId(t) {
-        this.GetTexture(3).SetUIActive(!0), this.SetItemIcon(this.GetTexture(3), t)
+        this.GetTexture(3)
+            .SetUIActive(!0), this.SetItemIcon(this.GetTexture(3), t)
     }
 }
 exports.InstanceDungeonCostTip = InstanceDungeonCostTip;

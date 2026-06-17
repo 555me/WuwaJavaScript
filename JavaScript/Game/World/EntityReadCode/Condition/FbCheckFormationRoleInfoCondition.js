@@ -15,7 +15,11 @@ class FbCheckFormationRoleInfoCondition {
     }
     get Option() {
         var o, t;
-        return !this.s_h && (this.s_h = !0, o = this.FbDataInternal.optionType(), t = UnionCheckFormationRoleInfoHelper_1.UnionCheckFormationRoleInfoHelper.GetUnionCheckFormationRoleInfoObject(o)) && (this.Hye = UnionCheckFormationRoleInfoHelper_1.UnionCheckFormationRoleInfoHelper.ReadUnionCheckFormationRoleInfo(o, this.FbDataInternal.option(t))), this.Hye
+        return !this.s_h && (this.s_h = !0, o = this.FbDataInternal.optionType(), t =
+            UnionCheckFormationRoleInfoHelper_1.UnionCheckFormationRoleInfoHelper
+            .GetUnionCheckFormationRoleInfoObject(o)) && (this.Hye = UnionCheckFormationRoleInfoHelper_1
+            .UnionCheckFormationRoleInfoHelper.ReadUnionCheckFormationRoleInfo(o, this.FbDataInternal.option(t))
+            ), this.Hye
     }
 }
 exports.FbCheckFormationRoleInfoCondition = FbCheckFormationRoleInfoCondition;

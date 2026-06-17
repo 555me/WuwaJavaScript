@@ -10,7 +10,9 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     QuestTreeMainViewModel_1 = require("./ViewModel/QuestTreeMainViewModel");
 class QuestTreeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.QMd = new Map, this.ViewModelMain = QuestTreeMainViewModel_1.QuestTreeMainViewModel.Create(), this.ViewModelChapter = QuestTreeChapterViewModel_1.QuestTreeChapterViewModel.Create(), this.VVd = void 0
+        super(...arguments), this.QMd = new Map, this.ViewModelMain = QuestTreeMainViewModel_1
+            .QuestTreeMainViewModel.Create(), this.ViewModelChapter = QuestTreeChapterViewModel_1
+            .QuestTreeChapterViewModel.Create(), this.VVd = void 0
     }
     OnInit() {
         for (const t of ConfigManager_1.ConfigManager.QuestTreeConfig.GetAllChapters()) {

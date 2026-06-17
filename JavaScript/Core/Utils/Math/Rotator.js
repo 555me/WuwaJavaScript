@@ -44,11 +44,13 @@ class Rotator {
     }
     static Create(...t) {
         var o, a, r = new Rotator;
-        return 1 === t.length && t[0] ? r.FromUeRotator(t[0]) : void 0 !== t[0] && "number" != typeof t[0] || (o = t[0], a = t[1], t = t[2], r.Set(o || 0, a || 0, t || 0)), r
+        return 1 === t.length && t[0] ? r.FromUeRotator(t[0]) : void 0 !== t[0] && "number" != typeof t[0] || (o =
+            t[0], a = t[1], t = t[2], r.Set(o || 0, a || 0, t || 0)), r
     }
     ToUeRotator() {
         var t = this.Tuple;
-        return void 0 === this.oz ? this.oz = new UE.Rotator(t[0], t[1], t[2]) : (this.oz.Pitch = t[0], this.oz.Yaw = t[1], this.oz.Roll = t[2]), this.oz
+        return void 0 === this.oz ? this.oz = new UE.Rotator(t[0], t[1], t[2]) : (this.oz.Pitch = t[0], this.oz
+            .Yaw = t[1], this.oz.Roll = t[2]), this.oz
     }
     static NormalizeAxis(t) {
         let o = this.ClampAxis(t);
@@ -57,7 +59,8 @@ class Rotator {
     Normalize(t) {
         var o = this.Tuple,
             a = t.Tuple;
-        return a[0] = Rotator.NormalizeAxis(o[0]), a[1] = Rotator.NormalizeAxis(o[1]), a[2] = Rotator.NormalizeAxis(o[2]), t
+        return a[0] = Rotator.NormalizeAxis(o[0]), a[1] = Rotator.NormalizeAxis(o[1]), a[2] = Rotator.NormalizeAxis(
+            o[2]), t
     }
     static ClampAxis(t) {
         let o = t % MathCommon_1.MathCommon.RoundAngle;
@@ -105,16 +108,19 @@ class Rotator {
     IsNearlyZero() {
         var t = MathCommon_1.MathCommon.KindaSmallNumber,
             o = this.Tuple;
-        return !(Math.abs(Rotator.NormalizeAxis(o[1])) > t || Math.abs(Rotator.NormalizeAxis(o[0])) > t || Math.abs(Rotator.NormalizeAxis(o[2])) > t)
+        return !(Math.abs(Rotator.NormalizeAxis(o[1])) > t || Math.abs(Rotator.NormalizeAxis(o[0])) > t || Math.abs(
+            Rotator.NormalizeAxis(o[2])) > t)
     }
     Equals(t, o = MathCommon_1.MathCommon.KindaSmallNumber) {
         var a = this.Tuple,
             t = t.Tuple;
-        return !(Math.abs(Rotator.NormalizeAxis(a[1] - t[1])) > o || Math.abs(Rotator.NormalizeAxis(a[0] - t[0])) > o || Math.abs(Rotator.NormalizeAxis(a[2] - t[2])) > o)
+        return !(Math.abs(Rotator.NormalizeAxis(a[1] - t[1])) > o || Math.abs(Rotator.NormalizeAxis(a[0] - t[0])) >
+            o || Math.abs(Rotator.NormalizeAxis(a[2] - t[2])) > o)
     }
     Equals2(t, o = MathCommon_1.MathCommon.KindaSmallNumber) {
         var a = this.Tuple;
-        return !(Math.abs(Rotator.NormalizeAxis(a[1] - t.Yaw)) > o || Math.abs(Rotator.NormalizeAxis(a[0] - t.Pitch)) > o || Math.abs(Rotator.NormalizeAxis(a[2] - t.Roll)) > o)
+        return !(Math.abs(Rotator.NormalizeAxis(a[1] - t.Yaw)) > o || Math.abs(Rotator.NormalizeAxis(a[0] - t
+            .Pitch)) > o || Math.abs(Rotator.NormalizeAxis(a[2] - t.Roll)) > o)
     }
     AdditionEqual(t) {
         var o = this.Tuple;
@@ -143,11 +149,14 @@ class Rotator {
         var h = r.Tuple,
             o = o.Tuple,
             t = t.Tuple;
-        h[0] = o[0] - t[0], h[1] = o[1] - t[1], h[2] = o[2] - t[2], MathCommon_1.MathCommon.VectorNormalizeRotator(r), h[0] = h[0] * a, h[1] = h[1] * a, h[2] = h[2] * a, h[0] += t[0], h[1] += t[1], h[2] += t[2], MathCommon_1.MathCommon.VectorNormalizeRotator(r)
+        h[0] = o[0] - t[0], h[1] = o[1] - t[1], h[2] = o[2] - t[2], MathCommon_1.MathCommon.VectorNormalizeRotator(
+                r), h[0] = h[0] * a, h[1] = h[1] * a, h[2] = h[2] * a, h[0] += t[0], h[1] += t[1], h[2] += t[2],
+            MathCommon_1.MathCommon.VectorNormalizeRotator(r)
     }
     static AxisLerp(t, o, a) {
         o = (o = MathCommon_1.MathCommon.WrapAngle(o - t)) * a + t;
         return MathCommon_1.MathCommon.WrapAngle(o)
     }
-}(exports.Rotator = Rotator).ZeroRotatorProxy = Rotator.Create(0, 0, 0), Rotator.ZeroRotator = Rotator.ZeroRotatorProxy.ToUeRotator();
+}(exports.Rotator = Rotator)
+.ZeroRotatorProxy = Rotator.Create(0, 0, 0), Rotator.ZeroRotator = Rotator.ZeroRotatorProxy.ToUeRotator();
 //# sourceMappingURL=Rotator.js.map

@@ -18,13 +18,17 @@ const UE = require("ue"),
     InfrArchiveRoleCardItem_1 = require("./InfrArchiveRoleCardItem");
 class InfrArchiveMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.p5m = void 0, this.v5m = void 0, this.y5m = void 0, this.aOm = 1, this.S5m = () => {
-            UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", ModelManager_1.ModelManager.InfrastructureModel.GetScoreRewardData(), (e, r) => {
-                e && UiManager_1.UiManager.IsViewShow("InfrArchiveMainView") && UiManager_1.UiManager.GetViewByName("InfrArchiveMainView")?.AddChildViewById(r)
-            })
-        }, this.rQm = () => {
-            this.w5m()
-        }
+        super(...arguments), this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.p5m = void 0, this.v5m =
+            void 0, this.y5m = void 0, this.aOm = 1, this.S5m = () => {
+                UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", ModelManager_1.ModelManager
+                    .InfrastructureModel.GetScoreRewardData(), (e, r) => {
+                        e && UiManager_1.UiManager.IsViewShow("InfrArchiveMainView") && UiManager_1
+                            .UiManager.GetViewByName("InfrArchiveMainView")
+                            ?.AddChildViewById(r)
+                    })
+            }, this.rQm = () => {
+                this.w5m()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -72,7 +76,8 @@ class InfrArchiveMainView extends UiViewBase_1.UiViewBase {
         this.v5m.SetActive(1 === this.aOm), this.y5m.SetActive(0 === this.aOm)
     }
     async e7a() {
-        await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
     async M5m() {
         this.p5m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => {
@@ -97,7 +102,8 @@ class InfrArchiveMainView extends UiViewBase_1.UiViewBase {
         })
     }
     I5m() {
-        this.y5m = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), () => new InfrArchiveCollectCardItem_1.InfrArchiveCollectCardItem)
+        this.y5m = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), () =>
+            new InfrArchiveCollectCardItem_1.InfrArchiveCollectCardItem)
     }
     cQa() {
         this.Qyi.SetCloseCallBack(() => {
@@ -107,27 +113,34 @@ class InfrArchiveMainView extends UiViewBase_1.UiViewBase {
     R5m() {
         var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetInfrPhoneMessageConfigList();
         const a = ModelManager_1.ModelManager.PhoneMsgModel;
-        e = e.map(e => e.Id).sort((e, r) => {
-            var i = a.IsPhoneMsgUnlock(e) ? 0 : 1,
-                t = a.IsPhoneMsgUnlock(r) ? 0 : 1;
-            return i != t ? i - t : e - r
-        });
+        e = e.map(e => e.Id)
+            .sort((e, r) => {
+                var i = a.IsPhoneMsgUnlock(e) ? 0 : 1,
+                    t = a.IsPhoneMsgUnlock(r) ? 0 : 1;
+                return i != t ? i - t : e - r
+            });
         this.v5m.RefreshByData(e)
     }
     w5m() {
-        var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemIdConfigList().map(e => e.Id).sort((e, r) => {
-            var i = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(e),
-                i = 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i.ItemId) ? 0 : 1,
-                t = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(r),
-                t = 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.ItemId) ? 0 : 1;
-            return i != t ? i - t : e - r
-        });
+        var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemIdConfigList()
+            .map(e => e.Id)
+            .sort((e, r) => {
+                var i = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(e),
+                    i = 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i.ItemId) ?
+                    0 : 1,
+                    t = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(r),
+                    t = 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.ItemId) ?
+                    0 : 1;
+                return i != t ? i - t : e - r
+            });
         this.y5m.RefreshByData(e)
     }
     L5m(r) {
-        this.aOm = r, this.p5m?.GetLayoutItemList().filter(e => e.CardType !== r).forEach(e => {
-            e.SetToggleSelected(0)
-        }), this.b5m()
+        this.aOm = r, this.p5m?.GetLayoutItemList()
+            .filter(e => e.CardType !== r)
+            .forEach(e => {
+                e.SetToggleSelected(0)
+            }), this.b5m()
     }
     P5m(e) {
         var e = this.v5m.GetScrollItemByIndex(e);
@@ -145,7 +158,8 @@ class InfrArchiveMainView extends UiViewBase_1.UiViewBase {
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         var r;
-        return 0 !== e.length && "MenuItem" === e[0] ? (r = Number(e[1]), (this.p5m?.GetLayoutItemByIndex(r))?.GetGuideUiItemAndUiItemForShowEx(e)) : void 0
+        return 0 !== e.length && "MenuItem" === e[0] ? (r = Number(e[1]), (this.p5m?.GetLayoutItemByIndex(r))
+            ?.GetGuideUiItemAndUiItemForShowEx(e)) : void 0
     }
 }
 exports.InfrArchiveMainView = InfrArchiveMainView;

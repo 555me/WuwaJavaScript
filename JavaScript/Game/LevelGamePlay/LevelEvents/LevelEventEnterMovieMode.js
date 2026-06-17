@@ -15,13 +15,15 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
 class LevelEventEnterMovieMode extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, t) {
         var i = {
-            BlendTime: e.BorderAnimDuration ?? CommonParamById_1.configCommonParamById.GetIntConfig("EnterMovieModeTimeThreshold") ?? 1,
+            BlendTime: e.BorderAnimDuration ?? CommonParamById_1.configCommonParamById.GetIntConfig(
+                "EnterMovieModeTimeThreshold") ?? 1,
             MovieCameraConfig: e.MovieCameraConfig,
             DelayDuration: e.EnableFuncConfig?.DelayDuration,
             IsEnableEsc: e.EnableFuncConfig?.IsEnableEsc,
             IsEnablePhoto: e.EnableFuncConfig?.IsEnablePhoto,
             IsAutoExitInFlowSequence: e.AutoExitInFlow,
-            IsBanAdaptation: !GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation)
+            IsBanAdaptation: !GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1
+                .EFunction.FlowAdaptation)
         };
         this.j1f(i, e.DurationType)
     }
@@ -29,13 +31,16 @@ class LevelEventEnterMovieMode extends LevelGeneralBase_1.LevelEventBase {
         const i = new CustomPromise_1.CustomPromise;
         ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(e, e => {
             i.SetResult()
-        }), t && ("BorderAnimFinished" === t.Type ? await i.Promise : "FixedTime" === t.Type && await TimerSystem_1.GameplayTimerSystem.Wait(t.Duration * TimeUtil_1.TimeUtil.InverseMillisecond)), this.FinishExecute(!0)
+        }), t && ("BorderAnimFinished" === t.Type ? await i.Promise : "FixedTime" === t.Type &&
+            await TimerSystem_1.GameplayTimerSystem.Wait(t.Duration * TimeUtil_1.TimeUtil
+                .InverseMillisecond)), this.FinishExecute(!0)
     }
     ExecuteInGm(e, t) {
         this.FinishExecute(!0)
     }
     OnUpdateGuarantee() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction, this.Type, this.BaseContext, {
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction, this.Type, this
+        .BaseContext, {
             Name: "ActionExitMovieMode"
         })
     }

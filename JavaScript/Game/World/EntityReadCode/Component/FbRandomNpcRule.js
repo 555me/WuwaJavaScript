@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbProbabilityRefreshGroup_1 = require("./FbProbabilityRefreshGroup");
 class FbRandomNpcRule {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.aBh = !1, this.hBh = void 0, this.lBh = !1, this._Bh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.aBh = !1, this.hBh = void 0, this.lBh = !1,
+            this._Bh = void 0
     }
     static Create(t) {
         if (t) return new FbRandomNpcRule(t)
@@ -28,7 +29,8 @@ class FbRandomNpcRule {
         return this.hBh
     }
     get ProbabilityRefreshGroup() {
-        return this.lBh || (this.lBh = !0, this._Bh = FbProbabilityRefreshGroup_1.FbProbabilityRefreshGroup.Create(this.FbDataInternal.probabilityRefreshGroup())), this._Bh
+        return this.lBh || (this.lBh = !0, this._Bh = FbProbabilityRefreshGroup_1.FbProbabilityRefreshGroup.Create(
+            this.FbDataInternal.probabilityRefreshGroup())), this._Bh
     }
 }
 exports.FbRandomNpcRule = FbRandomNpcRule;

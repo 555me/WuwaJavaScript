@@ -27,7 +27,8 @@ class ComicView extends UiViewBase_1.UiViewBase {
     }
     GetExtraResourceId(e) {
         e = e.ComicId;
-        return ConfigManager_1.ConfigManager.ComicConfig.GetComicDisplayConfig(e)?.ResourceId ?? ""
+        return ConfigManager_1.ConfigManager.ComicConfig.GetComicDisplayConfig(e)
+            ?.ResourceId ?? ""
     }
     async OnBeforeStartAsync() {
         this.RootActor.OnSequencePlayEvent.Bind(this.Wpu);
@@ -37,13 +38,18 @@ class ComicView extends UiViewBase_1.UiViewBase {
                 OnSkip: this.alp,
                 OnComplete: this.hlp
             });
-        await this.slp.CreateThenShowByActorAsync(this.GetItem(0).GetOwner(), e), this.slp.NextPageDelegate = this.aPe
+        await this.slp.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner(), e), this.slp.NextPageDelegate = this.aPe
     }
     async NextPageAsync() {
-        this.KFp || (this.KFp = new CustomPromise_1.CustomPromise, this.UiViewSequence?.PlayOrReplaySequenceByName("Switch", !0), await this.KFp.Promise, this.KFp = void 0, this.slp?.NextPage())
+        this.KFp || (this.KFp = new CustomPromise_1.CustomPromise, this.UiViewSequence
+            ?.PlayOrReplaySequenceByName("Switch", !0), await this.KFp.Promise, this.KFp = void 0, this.slp
+            ?.NextPage())
     }
     async OnBeforeHideAsync() {
-        this.OpenParam.FadeBeforeHide && (ControllerHolder_1.ControllerHolder.ComicController.IsFadeBeforeHide = !1, await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, "ComicView_OnBeforeHide"))
+        this.OpenParam.FadeBeforeHide && (ControllerHolder_1.ControllerHolder.ComicController
+            .IsFadeBeforeHide = !1, await ControllerHolder_1.ControllerHolder.LevelLoadingController
+            .WaitOpenLoading(0, 3, "ComicView_OnBeforeHide"))
     }
 }
 exports.ComicView = ComicView;

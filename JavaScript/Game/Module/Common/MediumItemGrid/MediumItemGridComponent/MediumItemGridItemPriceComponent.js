@@ -17,7 +17,8 @@ class MediumItemGridItemPriceComponent extends MediumItemGridComponent_1.MediumI
         ]
     }
     OnRefresh(e) {
-        e ? (this.SetPrice(e.CurPrice, e.OriginalPrice, e.CurrencyNotEnough), this.SetTexture(e.TexPath), this.SetActive(!0)) : this.SetActive(!1)
+        e ? (this.SetPrice(e.CurPrice, e.OriginalPrice, e.CurrencyNotEnough), this.SetTexture(e.TexPath), this
+            .SetActive(!0)) : this.SetActive(!1)
     }
     SetPrice(e, i, t) {
         if (void 0 !== i && e !== i) {

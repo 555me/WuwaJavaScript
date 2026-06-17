@@ -25,8 +25,11 @@ class TotalTopUpPickRoleChoicePanel extends UiPanelBase_1.UiPanelBase {
         for (let e = 0; e < this.avt.length; e++) {
             var o = this.avt[e],
                 i = posNodeList[e];
-            if (void 0 === i) return void TotalTopUpDefine_1.TotalTopUpUtil.Error("角色试用奖励位置节点不存在", ["Index", e], ["DataLength", this.avt.length]);
-            o = new TotalTopUpPickRoleRewardItem_1.TotalTopUpPickRoleRewardItem(o), o = (o.SetSelectCallback(this.gBg), this.vQa.push(o), o.CreateByResourceIdAsync("UiItem_TotalTopUpTogRoleTrial", this.GetItem(i)));
+            if (void 0 === i) return void TotalTopUpDefine_1.TotalTopUpUtil.Error("角色试用奖励位置节点不存在", ["Index", e],
+                ["DataLength", this.avt.length]);
+            o = new TotalTopUpPickRoleRewardItem_1.TotalTopUpPickRoleRewardItem(o), o = (o.SetSelectCallback(
+                this.gBg), this.vQa.push(o), o.CreateByResourceIdAsync("UiItem_TotalTopUpTogRoleTrial",
+                this.GetItem(i)));
             t.push(o)
         }
         await Promise.all(t);

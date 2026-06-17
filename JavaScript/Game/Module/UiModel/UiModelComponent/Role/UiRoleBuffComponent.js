@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, n, o) {
+var __decorate = this && this.__decorate || function (e, t, n, o) {
     var i, s = arguments.length,
         f = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) f = Reflect.decorate(e, t, n, o);
     else
-        for (var r = e.length - 1; 0 <= r; r--)(i = e[r]) && (f = (s < 3 ? i(f) : 3 < s ? i(t, n, f) : i(t, n)) || f);
+        for (var r = e.length - 1; 0 <= r; r--)(i = e[r]) && (f = (s < 3 ? i(f) : 3 < s ? i(t, n, f) : i(t, n)) ||
+            f);
     return 3 < s && f && Object.defineProperty(t, n, f), f
 };
 Object.defineProperty(exports, "__esModule", {
@@ -30,11 +31,16 @@ let UiRoleBuffComponent = class UiRoleBuffComponent extends UiModelBuffComponent
         super.OnInit(), this.mBr = this.Owner.CheckGetComponent(13)
     }
     OnStart() {
-        super.OnStart(), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.r6l), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.X8c)
+        super.OnStart(), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName
+            .OnUiModelLoadComplete, this.r6l), EventSystem_1.EventSystem.AddWithTarget(this.Owner,
+            EventDefine_1.EEventName.BeforeUiModelLoadStart, this.X8c)
     }
     OnEnd() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.r6l), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.X8c), super.OnEnd()
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete,
+            this.r6l), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName
+            .BeforeUiModelLoadStart, this.X8c), super.OnEnd()
     }
 };
-UiRoleBuffComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(23)], UiRoleBuffComponent), exports.UiRoleBuffComponent = UiRoleBuffComponent;
+UiRoleBuffComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(23)], UiRoleBuffComponent),
+    exports.UiRoleBuffComponent = UiRoleBuffComponent;
 //# sourceMappingURL=UiRoleBuffComponent.js.map

@@ -10,7 +10,9 @@ class RedDotFriendNewApplication extends RedDotBase_1.RedDotBase {
         return "FunctionFriend"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.RefreshFriendApplicationRedDot, EventDefine_1.EEventName.UpdateFriendViewShow]
+        return [EventDefine_1.EEventName.RefreshFriendApplicationRedDot, EventDefine_1.EEventName
+            .UpdateFriendViewShow
+        ]
     }
     OnCheck() {
         return ModelManager_1.ModelManager.FriendModel.HasNewFriendApplication()

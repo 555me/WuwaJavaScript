@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.BulletCasterUtils = void 0;
 class BulletCasterUtils {
     static SetTimerHandleTimeDilation(e, t) {
-        e.Valid() && (0 === t ? e.IsPause() || e.Pause() : 0 < t && (e.IsPause() && e.Resume(), e.ChangeDilation(t)))
+        e.Valid() && (0 === t ? e.IsPause() || e.Pause() : 0 < t && (e.IsPause() && e.Resume(), e.ChangeDilation(
+            t)))
     }
 }
 exports.BulletCasterUtils = BulletCasterUtils;

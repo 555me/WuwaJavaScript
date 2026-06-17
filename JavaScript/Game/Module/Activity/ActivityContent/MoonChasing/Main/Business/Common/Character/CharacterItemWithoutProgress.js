@@ -16,10 +16,13 @@ class CharacterItemWithoutProgress extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     async OnBeforeStartAsync() {
-        this.NameItem = new CharacterNameItem_1.CharacterNameItem, await this.NameItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.NameItem = new CharacterNameItem_1.CharacterNameItem, await this.NameItem
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     Refresh(t) {
-        this.NameItem.Refresh(t), this.GetText(1).SetText(t.CurrentValue.toString())
+        this.NameItem.Refresh(t), this.GetText(1)
+            .SetText(t.CurrentValue.toString())
     }
 }
 exports.CharacterItemWithoutProgress = CharacterItemWithoutProgress;

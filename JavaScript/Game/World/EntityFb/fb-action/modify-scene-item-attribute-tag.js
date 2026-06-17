@@ -11,10 +11,12 @@ class ModifySceneItemAttributeTag {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsModifySceneItemAttributeTag(t, e) {
-        return (e || new ModifySceneItemAttributeTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ModifySceneItemAttributeTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsModifySceneItemAttributeTag(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ModifySceneItemAttributeTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ModifySceneItemAttributeTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -34,7 +36,9 @@ class ModifySceneItemAttributeTag {
     }
     performanceTagArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startModifySceneItemAttributeTag(t) {
         t.startObject(3)
@@ -60,7 +64,9 @@ class ModifySceneItemAttributeTag {
         return t.endObject()
     }
     static createModifySceneItemAttributeTag(t, e, i, r) {
-        return ModifySceneItemAttributeTag.startModifySceneItemAttributeTag(t), ModifySceneItemAttributeTag.addType(t, e), ModifySceneItemAttributeTag.addIsAddTag(t, i), ModifySceneItemAttributeTag.addPerformanceTag(t, r), ModifySceneItemAttributeTag.endModifySceneItemAttributeTag(t)
+        return ModifySceneItemAttributeTag.startModifySceneItemAttributeTag(t), ModifySceneItemAttributeTag.addType(
+            t, e), ModifySceneItemAttributeTag.addIsAddTag(t, i), ModifySceneItemAttributeTag.addPerformanceTag(
+            t, r), ModifySceneItemAttributeTag.endModifySceneItemAttributeTag(t)
     }
 }
 exports.ModifySceneItemAttributeTag = ModifySceneItemAttributeTag;

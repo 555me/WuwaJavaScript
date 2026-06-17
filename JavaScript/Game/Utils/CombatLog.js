@@ -13,7 +13,9 @@ class CombatLog {
         let i = 0,
             c = "",
             _ = "";
-        "number" == typeof e ? i = e : ((n = e?.GetComponent(0)) && (i = n.GetCreatureDataId(), c = Protocol_1.Aki.Protocol.kks[n.GetEntityType()]), (n = e?.GetComponent(3))?.Actor?.IsValid() && (_ = n.Actor.GetName()));
+        "number" == typeof e ? i = e : ((n = e?.GetComponent(0)) && (i = n.GetCreatureDataId(), c = Protocol_1.Aki
+                .Protocol.kks[n.GetEntityType()]), (n = e?.GetComponent(3))
+            ?.Actor?.IsValid() && (_ = n.Actor.GetName()));
         var n, g = `[${r}][EntityId:${i}:${c}:${_}] ` + t;
         switch (o) {
             case 0:
@@ -26,7 +28,8 @@ class CombatLog {
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("CombatInfo", 14, g, ...a);
                 break;
             case 3:
-                s ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("CombatInfo", 14, g, s, ...a) : Log_1.Log.CheckError() && Log_1.Log.Error("CombatInfo", 14, g, ...a)
+                s ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("CombatInfo", 14, g, s, ...a) : Log_1.Log
+                    .CheckError() && Log_1.Log.Error("CombatInfo", 14, g, ...a)
         }
     }
     static Info(o, r, e, ...t) {
@@ -41,5 +44,6 @@ class CombatLog {
     static ErrorWithStack(o, r, e, t, ...a) {
         t instanceof Error ? this.A5(3, o, r, e, a, t) : this.A5(3, o, r, e, [...a, ["error", t]])
     }
-}(exports.CombatLog = CombatLog).DebugCombatInfo = new Set;
+}(exports.CombatLog = CombatLog)
+.DebugCombatInfo = new Set;
 //# sourceMappingURL=CombatLog.js.map

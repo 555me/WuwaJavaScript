@@ -13,18 +13,22 @@ class CondtionListener {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCondtionListener(t, i) {
-        return (i || new CondtionListener).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CondtionListener)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCondtionListener(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CondtionListener).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CondtionListener)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     condition(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     actions(t, i) {
         var n = this.bb.__offset(this.bb_pos, 6);
-        return n ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
+        return n ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -51,7 +55,8 @@ class CondtionListener {
         return t.endObject()
     }
     static createCondtionListener(t, i, n) {
-        return CondtionListener.startCondtionListener(t), CondtionListener.addCondition(t, i), CondtionListener.addActions(t, n), CondtionListener.endCondtionListener(t)
+        return CondtionListener.startCondtionListener(t), CondtionListener.addCondition(t, i), CondtionListener
+            .addActions(t, n), CondtionListener.endCondtionListener(t)
     }
 }
 exports.CondtionListener = CondtionListener;

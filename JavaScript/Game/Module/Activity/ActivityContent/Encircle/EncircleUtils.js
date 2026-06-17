@@ -28,7 +28,8 @@ class EncircleUtils {
             PosY: o
         }
     }
-}(exports.EncircleUtils = EncircleUtils).sVg = 100, EncircleUtils.Directions = [{
+}(exports.EncircleUtils = EncircleUtils)
+.sVg = 100, EncircleUtils.Directions = [{
     PosX: 2,
     PosY: 0
 }, {

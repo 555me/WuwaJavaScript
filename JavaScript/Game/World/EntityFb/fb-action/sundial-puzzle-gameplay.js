@@ -11,10 +11,12 @@ class SundialPuzzleGameplay {
         return this.bb_pos = e, this.bb = a, this
     }
     static getRootAsSundialPuzzleGameplay(e, a) {
-        return (a || new SundialPuzzleGameplay).__init(e.readInt32(e.position()) + e.position(), e)
+        return (a || new SundialPuzzleGameplay)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSundialPuzzleGameplay(e, a) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new SundialPuzzleGameplay).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new SundialPuzzleGameplay)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class SundialPuzzleGameplay {
         return e.endObject()
     }
     static createSundialPuzzleGameplay(e, a) {
-        return SundialPuzzleGameplay.startSundialPuzzleGameplay(e), SundialPuzzleGameplay.addType(e, a), SundialPuzzleGameplay.endSundialPuzzleGameplay(e)
+        return SundialPuzzleGameplay.startSundialPuzzleGameplay(e), SundialPuzzleGameplay.addType(e, a),
+            SundialPuzzleGameplay.endSundialPuzzleGameplay(e)
     }
 }
 exports.SundialPuzzleGameplay = SundialPuzzleGameplay;

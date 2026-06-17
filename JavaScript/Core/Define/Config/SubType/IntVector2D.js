@@ -16,7 +16,8 @@ class IntVector2D {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsIntVector2D(t, s) {
-        return (s || new IntVector2D).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new IntVector2D)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     x() {
         var t = this.J7.__offset(this.z7, 4);

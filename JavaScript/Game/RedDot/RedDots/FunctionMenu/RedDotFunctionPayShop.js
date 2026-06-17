@@ -10,7 +10,9 @@ class RedDotFunctionPayShop extends RedDotBase_1.RedDotBase {
         return "BattleViewMenu"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnFunctionViewShow, EventDefine_1.EEventName.RefreshAllPayShop, EventDefine_1.EEventName.RefreshPayShopEntranceRedDot]
+        return [EventDefine_1.EEventName.OnFunctionViewShow, EventDefine_1.EEventName.RefreshAllPayShop,
+            EventDefine_1.EEventName.RefreshPayShopEntranceRedDot
+        ]
     }
     OnCheck() {
         return ModelManager_1.ModelManager.PayShopModel.CheckPayShopEntranceHasRedDot()

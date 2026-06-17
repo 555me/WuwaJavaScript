@@ -25,7 +25,8 @@ function unionListToUnionWeaponLevel(e, n, o) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.SpecifyRoleWeaponLevel = 1] = "SpecifyRoleWeaponLevel"
-}(UnionWeaponLevel = exports.UnionWeaponLevel || (exports.UnionWeaponLevel = {})), exports.unionToUnionWeaponLevel = unionToUnionWeaponLevel, exports.unionListToUnionWeaponLevel = unionListToUnionWeaponLevel;
+}(UnionWeaponLevel = exports.UnionWeaponLevel || (exports.UnionWeaponLevel = {})), exports.unionToUnionWeaponLevel =
+    unionToUnionWeaponLevel, exports.unionListToUnionWeaponLevel = unionListToUnionWeaponLevel;
 //# sourceMappingURL=union-weapon-level.js.map

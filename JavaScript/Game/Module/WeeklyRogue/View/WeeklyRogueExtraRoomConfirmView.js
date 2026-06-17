@@ -28,7 +28,8 @@ class WeeklyRogueExtraRoomConfirmView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var i = this.OpenParam;
-        i && (this.Data = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WeRogueScorePopupText", i.CurScore, i.MaxScore), this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.qLn))
+        i && (this.Data = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WeRogueScorePopupText", i
+            .CurScore, i.MaxScore), this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.qLn))
     }
 }
 exports.WeeklyRogueExtraRoomConfirmView = WeeklyRogueExtraRoomConfirmView;

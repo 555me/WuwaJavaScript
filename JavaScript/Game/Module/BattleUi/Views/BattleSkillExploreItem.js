@@ -15,7 +15,10 @@ class BattleSkillExploreItem extends BattleSkillItem_1.BattleSkillItem {
             this.IsLongPress || this.Jtt.GetOwner() === t && (this.ztt = e)
         }, this.OnTouch = (e, t) => {
             var r;
-            this.IsLongPress || (e = Number(e), (r = TouchFingerManager_1.TouchFingerManager.GetTouchFingerData(e)?.GetPointerEventData()?.pressComponent) && r.GetOwner() === this.Jtt.GetOwner() && (this.ztt = e))
+            this.IsLongPress || (e = Number(e), (r = TouchFingerManager_1.TouchFingerManager
+                .GetTouchFingerData(e)
+                ?.GetPointerEventData()
+                ?.pressComponent) && r.GetOwner() === this.Jtt.GetOwner() && (this.ztt = e))
         }
     }
     GetPointEventButton() {
@@ -25,10 +28,12 @@ class BattleSkillExploreItem extends BattleSkillItem_1.BattleSkillItem {
         super.OnRegisterComponent(), this.ComponentRegisterInfos.push([13, UE.UIButtonComponent])
     }
     Initialize(e) {
-        this.Jtt = this.GetButton(13), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideTouchIdInject, this.Ztt), super.Initialize(e)
+        this.Jtt = this.GetButton(13), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .GuideTouchIdInject, this.Ztt), super.Initialize(e)
     }
     Reset() {
-        this.Jtt = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideTouchIdInject, this.Ztt), super.Reset()
+        this.Jtt = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideTouchIdInject, this
+            .Ztt), super.Reset()
     }
     IsNeedLongPress() {
         return this.SkillButtonData.IsEnableLongPress()
@@ -43,7 +48,8 @@ class BattleSkillExploreItem extends BattleSkillItem_1.BattleSkillItem {
         this.OnSkillButtonReleased()
     }
     OnLongPressButton() {
-        super.OnLongPressButton(), ModelManager_1.ModelManager.BattleUiModel.IsLongPressExploreButton = !0, void 0 !== this.ztt && (this.OpenRouletteMainView(this.ztt), this.ztt = void 0)
+        super.OnLongPressButton(), ModelManager_1.ModelManager.BattleUiModel.IsLongPressExploreButton = !0,
+            void 0 !== this.ztt && (this.OpenRouletteMainView(this.ztt), this.ztt = void 0)
     }
     OpenRouletteMainView(e) {
         var t = ControllerHolder_1.ControllerHolder.RouletteController.GetCurrentRouletteMainViewProxy();

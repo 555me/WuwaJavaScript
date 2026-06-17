@@ -13,10 +13,14 @@ class GuessJokerActionRunner {
         this.Queue.push(...t)
     }
     Tick(t) {
-        this.CurrentAction || (this.CurrentAction = this.GetNextAction(), this.CurrentAction && this.CurrentAction.Start()), this.CurrentAction && (this.CurrentAction.Tick(t), this.CurrentAction.IsDone()) && (this.OnActionDone(this.CurrentAction), this.CurrentAction.Finish(), this.CurrentAction = void 0), this.OnTick(t)
+        this.CurrentAction || (this.CurrentAction = this.GetNextAction(), this.CurrentAction && this.CurrentAction
+                .Start()), this.CurrentAction && (this.CurrentAction.Tick(t), this.CurrentAction.IsDone()) && (this
+                .OnActionDone(this.CurrentAction), this.CurrentAction.Finish(), this.CurrentAction = void 0), this
+            .OnTick(t)
     }
     Destroy() {
-        this.OnDestroy(), this.CurrentAction && this.CurrentAction.Finish(), this.Queue.length = 0, this.CurrentAction = void 0
+        this.OnDestroy(), this.CurrentAction && this.CurrentAction.Finish(), this.Queue.length = 0, this
+            .CurrentAction = void 0
     }
     GetNextAction() {
         return this.Queue.shift()

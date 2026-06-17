@@ -29,7 +29,8 @@ class DrinksRoleInvite {
         return this.drinksfavor()
     }
     get DrinksFavorBatching() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.drinksfavorbatchingLength(), this.drinksfavorbatching, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.drinksfavorbatchingLength(), this.drinksfavorbatching,
+            this)
     }
     get DrinksFavorOrnament() {
         return this.drinksfavorornament()
@@ -68,7 +69,8 @@ class DrinksRoleInvite {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsDrinksRoleInvite(t, i) {
-        return (i || new DrinksRoleInvite).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DrinksRoleInvite)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -89,7 +91,8 @@ class DrinksRoleInvite {
     locktxt(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     firstaward() {
         var t = this.J7.__offset(this.z7, 14);
@@ -112,7 +115,9 @@ class DrinksRoleInvite {
     }
     drinksfavorbatchingArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     drinksfavorornament() {
         var t = this.J7.__offset(this.z7, 20);
@@ -121,12 +126,14 @@ class DrinksRoleInvite {
     drinkslock(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     drinksunlock(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     cameraid() {
         var t = this.J7.__offset(this.z7, 26);
@@ -135,12 +142,14 @@ class DrinksRoleInvite {
     drinksequence(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     aftertalk(t) {
         var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetAftertalkstateidAt(t) {
         return this.aftertalkstateid(t)
@@ -155,12 +164,15 @@ class DrinksRoleInvite {
     }
     aftertalkstateidArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     cupmesh(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     cupzoffset() {
         var t = this.J7.__offset(this.z7, 36);
@@ -169,7 +181,8 @@ class DrinksRoleInvite {
     ornamentcamera(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetFlowrotationAt(t) {
         return this.flowrotation(t)
@@ -184,7 +197,9 @@ class DrinksRoleInvite {
     }
     flowrotationArray() {
         var t = this.J7.__offset(this.z7, 40);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.DrinksRoleInvite = DrinksRoleInvite;

@@ -9,7 +9,8 @@ const UE = require("ue"),
     ModelManager_1 = require("../Manager/ModelManager");
 class TsAnimNotifyDestroySpecBullet extends TsAnimNotifyBase_1.default {
     constructor() {
-        super(...arguments), this.bulletName = void 0, this.是否召唤子子弹 = !1, this.立即销毁子弹特效 = !1, this.角色拥有标签执行判定 = void 0
+        super(...arguments), this.bulletName = void 0, this.是否召唤子子弹 = !1, this.立即销毁子弹特效 = !1, this.角色拥有标签执行判定 =
+            void 0
     }
     Constructor() {
         super.Constructor()
@@ -25,9 +26,11 @@ class TsAnimNotifyDestroySpecBullet extends TsAnimNotifyBase_1.default {
             const s = [],
                 i = this.bulletName.toString();
             if (t?.forEach(e => {
-                    i === e.GetBulletInfo()?.BulletDataMain.BulletName && s.push(e.Id)
+                    i === e.GetBulletInfo()
+                        ?.BulletDataMain.BulletName && s.push(e.Id)
                 }), 0 === s.length) return !1;
-            for (let e = s.length - 1; 0 <= e; e--) ControllerHolder_1.ControllerHolder.BulletController.DestroyBullet(s[e], this.是否召唤子子弹, 0, this.立即销毁子弹特效)
+            for (let e = s.length - 1; 0 <= e; e--) ControllerHolder_1.ControllerHolder.BulletController
+                .DestroyBullet(s[e], this.是否召唤子子弹, 0, this.立即销毁子弹特效)
         }
         return !0
     }

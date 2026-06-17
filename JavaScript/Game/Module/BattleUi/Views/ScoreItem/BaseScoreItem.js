@@ -21,10 +21,12 @@ class BaseScoreItem extends BattleChildView_1.BattleChildView {
                 if (i && this.IsValidScore(t)) {
                     this.IsScoreEnable = !0;
                     break
-                } EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleScoreChanged, this.Vmu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleScoreEnableChanged, this.jmu)
+                } EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleScoreChanged, this.Vmu),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleScoreEnableChanged, this.jmu)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleScoreChanged, this.Vmu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleScoreEnableChanged, this.jmu)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleScoreChanged, this.Vmu), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.BattleScoreEnableChanged, this.jmu)
     }
     OnShowFirstTime() {
         this.IsScoreEnable && this.ShowScore()

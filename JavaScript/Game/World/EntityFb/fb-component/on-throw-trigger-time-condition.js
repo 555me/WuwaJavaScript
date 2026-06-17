@@ -11,10 +11,12 @@ class OnThrowTriggerTimeCondition {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsOnThrowTriggerTimeCondition(i, t) {
-        return (t || new OnThrowTriggerTimeCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new OnThrowTriggerTimeCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsOnThrowTriggerTimeCondition(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OnThrowTriggerTimeCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OnThrowTriggerTimeCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class OnThrowTriggerTimeCondition {
         return i.endObject()
     }
     static createOnThrowTriggerTimeCondition(i, t, r, e) {
-        return OnThrowTriggerTimeCondition.startOnThrowTriggerTimeCondition(i), OnThrowTriggerTimeCondition.addType(i, t), OnThrowTriggerTimeCondition.addBulletId(i, r), OnThrowTriggerTimeCondition.addTriggerTime(i, e), OnThrowTriggerTimeCondition.endOnThrowTriggerTimeCondition(i)
+        return OnThrowTriggerTimeCondition.startOnThrowTriggerTimeCondition(i), OnThrowTriggerTimeCondition.addType(
+            i, t), OnThrowTriggerTimeCondition.addBulletId(i, r), OnThrowTriggerTimeCondition.addTriggerTime(i,
+            e), OnThrowTriggerTimeCondition.endOnThrowTriggerTimeCondition(i)
     }
 }
 exports.OnThrowTriggerTimeCondition = OnThrowTriggerTimeCondition;

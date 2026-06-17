@@ -21,7 +21,9 @@ class TsPureTouchHandle {
         this.R$e = void 0, this.vDa = void 0
     }
     BindTouch() {
-        cpp_1.FKuroInputInterface.RegisterTouchBinding(0, this.R$e, this, this.OnTouchBegin), cpp_1.FKuroInputInterface.RegisterTouchBinding(1, this.R$e, this, this.OnTouchEnd), cpp_1.FKuroInputInterface.RegisterTouchBinding(2, this.R$e, this, this.OnTouchMove)
+        cpp_1.FKuroInputInterface.RegisterTouchBinding(0, this.R$e, this, this.OnTouchBegin), cpp_1
+            .FKuroInputInterface.RegisterTouchBinding(1, this.R$e, this, this.OnTouchEnd), cpp_1.FKuroInputInterface
+            .RegisterTouchBinding(2, this.R$e, this, this.OnTouchMove)
     }
 }
 exports.TsPureTouchHandle = TsPureTouchHandle;

@@ -16,8 +16,10 @@ class PhotographTab extends UiPanelBase_1.UiPanelBase {
         this.RefreshRedDot()
     }
     RefreshRedDot() {
-        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FilterRedPoint);
-        this.GetItem(1)?.SetUIActive(e.Get() ?? !0)
+        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+            .Proto_FilterRedPoint);
+        this.GetItem(1)
+            ?.SetUIActive(e.Get() ?? !0)
     }
 }
 exports.PhotographTab = PhotographTab;

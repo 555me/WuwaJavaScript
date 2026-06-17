@@ -10,7 +10,8 @@ class TsAnimNotifyResetPositionToGround extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, s) {
         e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e.CharacterActorComponent.FixBornLocation("AN.重置到地面", !1, void 0, !0), !0)
+        return e instanceof TsBaseCharacter_1.default && (e.CharacterActorComponent.FixBornLocation("AN.重置到地面",
+            !1, void 0, !0), !0)
     }
     GetNotifyName() {
         return "重置角色到地面"

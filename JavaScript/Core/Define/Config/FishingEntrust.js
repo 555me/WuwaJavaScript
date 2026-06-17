@@ -37,43 +37,53 @@ class FishingEntrust {
         return this.unlockcondition()
     }
     get EntrustTarget() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.entrusttargetLength(), this.entrusttargetKey, this.entrusttargetValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.entrusttargetLength(), this.entrusttargetKey, this
+            .entrusttargetValue, this)
     }
     entrusttargetKey(t) {
-        return this.entrusttarget(t)?.key()
+        return this.entrusttarget(t)
+            ?.key()
     }
     entrusttargetValue(t) {
-        return this.entrusttarget(t)?.value()
+        return this.entrusttarget(t)
+            ?.value()
     }
     get EntrustDestination() {
         return this.entrustdestination()
     }
     get EntrustReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.entrustrewardLength(), this.entrustrewardKey, this.entrustrewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.entrustrewardLength(), this.entrustrewardKey, this
+            .entrustrewardValue, this)
     }
     entrustrewardKey(t) {
-        return this.entrustreward(t)?.key()
+        return this.entrustreward(t)
+            ?.key()
     }
     entrustrewardValue(t) {
-        return this.entrustreward(t)?.value()
+        return this.entrustreward(t)
+            ?.value()
     }
     get AccessPath() {
         return this.accesspath()
     }
     get TargetDesText() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.targetdestextLength(), this.targetdestextKey, this.targetdestextValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.targetdestextLength(), this.targetdestextKey, this
+            .targetdestextValue, this)
     }
     targetdestextKey(t) {
-        return this.targetdestext(t)?.key()
+        return this.targetdestext(t)
+            ?.key()
     }
     targetdestextValue(t) {
-        return this.targetdestext(t)?.value()
+        return this.targetdestext(t)
+            ?.value()
     }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsFishingEntrust(t, s) {
-        return (s || new FishingEntrust).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new FishingEntrust)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -82,7 +92,8 @@ class FishingEntrust {
     name(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     isnight() {
         var t = this.J7.__offset(this.z7, 8);
@@ -91,7 +102,8 @@ class FishingEntrust {
     desc(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     previewitem() {
         var t = this.J7.__offset(this.z7, 12);
@@ -118,7 +130,8 @@ class FishingEntrust {
     }
     entrusttarget(t, s) {
         var r = this.J7.__offset(this.z7, 22);
-        return r ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     entrusttargetLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -133,7 +146,8 @@ class FishingEntrust {
     }
     entrustreward(t, s) {
         var r = this.J7.__offset(this.z7, 26);
-        return r ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     entrustrewardLength() {
         var t = this.J7.__offset(this.z7, 26);
@@ -148,7 +162,8 @@ class FishingEntrust {
     }
     targetdestext(t, s) {
         var r = this.J7.__offset(this.z7, 30);
-        return r ? (s || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (s || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     targetdestextLength() {
         var t = this.J7.__offset(this.z7, 30);

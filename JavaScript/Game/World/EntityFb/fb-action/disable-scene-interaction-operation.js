@@ -11,10 +11,13 @@ class DisableSceneInteractionOperation {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsDisableSceneInteractionOperation(e, t) {
-        return (t || new DisableSceneInteractionOperation).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new DisableSceneInteractionOperation)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsDisableSceneInteractionOperation(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableSceneInteractionOperation).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new DisableSceneInteractionOperation)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class DisableSceneInteractionOperation {
         return e.endObject()
     }
     static createDisableSceneInteractionOperation(e, t) {
-        return DisableSceneInteractionOperation.startDisableSceneInteractionOperation(e), DisableSceneInteractionOperation.addType(e, t), DisableSceneInteractionOperation.endDisableSceneInteractionOperation(e)
+        return DisableSceneInteractionOperation.startDisableSceneInteractionOperation(e),
+            DisableSceneInteractionOperation.addType(e, t), DisableSceneInteractionOperation
+            .endDisableSceneInteractionOperation(e)
     }
 }
 exports.DisableSceneInteractionOperation = DisableSceneInteractionOperation;

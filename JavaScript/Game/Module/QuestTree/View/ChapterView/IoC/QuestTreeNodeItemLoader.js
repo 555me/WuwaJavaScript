@@ -16,7 +16,8 @@ class QuestTreeNodeItemBase extends GridProxyAbstract_1.GridProxyAbstract {
     }
     UpdateDataList(e) {}
     LocateSelf(e = !0) {
-        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocatingHelper?.LocateToNode(this.GetRootItem(), e)
+        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.LocatingHelper?.LocateToNode(this
+            .GetRootItem(), e)
     }
 }
 exports.QuestTreeNodeItemBase = QuestTreeNodeItemBase;
@@ -30,16 +31,19 @@ class QuestTreeNodeItemLoader {
     async LoadNodeItem(e, t) {
         if (0 !== e.State) {
             var r = this.FRd.get(e.Config.NodeType);
-            if (r) return (r = new r).Init(this), await r.CreateSelf(t), r.UpdateData(e), r
+            if (r) return (r = new r)
+                .Init(this), await r.CreateSelf(t), r.UpdateData(e), r
         }
     }
     async LoadNodeContainer(e, t) {
         var r = this.FRd.get(4);
-        if (r) return (r = new r).Init(this), await r.CreateSelf(t), r.UpdateDataList?.(e), r
+        if (r) return (r = new r)
+            .Init(this), await r.CreateSelf(t), r.UpdateDataList?.(e), r
     }
     CreateLogicalNodeItem(e) {
         var e = this.FRd.get(e);
-        if (e) return (e = new e).Init(this), e
+        if (e) return (e = new e)
+            .Init(this), e
     }
 }
 exports.QuestTreeNodeItemLoader = QuestTreeNodeItemLoader;

@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbTrampleUe5Component {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.ckh = !1, this.ukh = !1, this.dkh = !1, this.mkh = void 0, this.Ckh = !1, this.gkh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.ckh = !1, this.ukh = !1, this.dkh = !1, this
+            .mkh = void 0, this.Ckh = !1, this.gkh = void 0
     }
     static Create(t) {
         if (t) return new FbTrampleUe5Component(t)

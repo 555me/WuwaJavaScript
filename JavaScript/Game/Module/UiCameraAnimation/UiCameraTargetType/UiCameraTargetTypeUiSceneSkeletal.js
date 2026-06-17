@@ -6,11 +6,15 @@ const SkeletalObserverManager_1 = require("../../SkeletalObserver/SkeletalObserv
     UiCameraTargetTypeBase_1 = require("./UiCameraTargetTypeBase");
 class UiCameraTargetTypeUiSceneSkeletal extends UiCameraTargetTypeBase_1.UiCameraTargetTypeBase {
     GetTargetActor() {
-        return (SkeletalObserverManager_1.SkeletalObserverManager.GetLastSkeletalObserver()?.Model?.CheckGetComponent(1))?.Actor
+        return (SkeletalObserverManager_1.SkeletalObserverManager.GetLastSkeletalObserver()
+                ?.Model?.CheckGetComponent(1))
+            ?.Actor
     }
     GetTargetBodyKey() {}
     GetTargetSkeletalMesh() {
-        return (SkeletalObserverManager_1.SkeletalObserverManager.GetLastSkeletalObserver()?.Model?.CheckGetComponent(1))?.MainMeshComponent
+        return (SkeletalObserverManager_1.SkeletalObserverManager.GetLastSkeletalObserver()
+                ?.Model?.CheckGetComponent(1))
+            ?.MainMeshComponent
     }
 }
 exports.UiCameraTargetTypeUiSceneSkeletal = UiCameraTargetTypeUiSceneSkeletal;

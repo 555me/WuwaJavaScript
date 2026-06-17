@@ -8,7 +8,8 @@ const FlagChallengeMonsterLevelItem_1 = require("../../../Battle/FlagChallenge/V
 
 function getExtraItemParamsByCreatureData(e) {
     var r;
-    if (e) return (r = e.GetAttributeComponent()?.MoraleLevel ?? 0) ? {
+    if (e) return (r = e.GetAttributeComponent()
+        ?.MoraleLevel ?? 0) ? {
         Type: 1,
         ResourceId: "UiItem_MonsterMoraleLevel",
         MoraleLevel: r,
@@ -24,7 +25,8 @@ function getExtraItemParamsByCreatureData(e) {
             var e = new HonamiStoryMonsterLevelItem_1.HonamiStoryMonsterLevelItem;
             return e.InitExtraItemType(2), e
         }
-    } : (r = e.GetAttributeComponent()?.FlagChallengeMonsterLevel ?? 0) ? {
+    } : (r = e.GetAttributeComponent()
+        ?.FlagChallengeMonsterLevel ?? 0) ? {
         Type: 3,
         ResourceId: "UiItem_MonsterFlagChallengeLevel",
         FlagChallengeLevel: r,

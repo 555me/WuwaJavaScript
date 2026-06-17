@@ -10,13 +10,17 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     TimeUtil_1 = require("../../../../../Common/TimeUtil");
 class MultiSkillInfo {
     constructor() {
-        this.FirstSkillId = 0, this.CurSkillId = 0, this.NextSkillId = void 0, this.StartTime = -0, this.MultiSkillStartStamp = 0, this.StopTime = -0, this.MultiSkillStopStamp = 0, this.IsReset = !1, this.IsResetOnChangeRole = !1, this.StartTimerHandle = void 0, this.StopTimerHandle = void 0
+        this.FirstSkillId = 0, this.CurSkillId = 0, this.NextSkillId = void 0, this.StartTime = -0, this
+            .MultiSkillStartStamp = 0, this.StopTime = -0, this.MultiSkillStopStamp = 0, this.IsReset = !1, this
+            .IsResetOnChangeRole = !1, this.StartTimerHandle = void 0, this.StopTimerHandle = void 0
     }
     get RemainingStartTime() {
-        return 0 === this.MultiSkillStartStamp ? 0 : (this.MultiSkillStartStamp - Time_1.Time.FlowTime) * TimeUtil_1.TimeUtil.Millisecond
+        return 0 === this.MultiSkillStartStamp ? 0 : (this.MultiSkillStartStamp - Time_1.Time.FlowTime) * TimeUtil_1
+            .TimeUtil.Millisecond
     }
     get RemainingStopTime() {
-        return 0 === this.MultiSkillStopStamp ? 0 : (this.MultiSkillStopStamp - Time_1.Time.FlowTime) * TimeUtil_1.TimeUtil.Millisecond
+        return 0 === this.MultiSkillStopStamp ? 0 : (this.MultiSkillStopStamp - Time_1.Time.FlowTime) * TimeUtil_1
+            .TimeUtil.Millisecond
     }
 }
 exports.MultiSkillInfo = MultiSkillInfo;
@@ -34,14 +38,29 @@ class MultiSkillData {
         var i = t.SkillId,
             e = this.MultiSkillInfoMap.get(i),
             t = t.SkillInfo.CooldownConfig;
-        return e ? e.NextSkillId ? e.NextSkillId !== i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能使用的不是下一段技能", ["传入技能Id", i], ["下一段技能Id", e.NextSkillId]), !1) : !(0 < e.RemainingStartTime && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能还没到下一段技能可使用的时间", ["技能Id", i]), 1)) : e.FirstSkillId === i || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能必须从第一段技能开始", ["传入技能Id", i], ["第一段技能Id", e.FirstSkillId]), !1) : t.SectionCount - t.SectionRemaining == 1 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能必须从第一段技能开始", ["传入技能Id", i], ["段数", t.SectionCount - t.SectionRemaining]), !1)
+        return e ? e.NextSkillId ? e.NextSkillId !== i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17,
+                "多段技能使用的不是下一段技能", ["传入技能Id", i], ["下一段技能Id", e.NextSkillId]), !1) : !(0 < e.RemainingStartTime && (
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能还没到下一段技能可使用的时间", ["技能Id", i]), 1)) : e
+            .FirstSkillId === i || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能必须从第一段技能开始", [
+                "传入技能Id", i
+            ], ["第一段技能Id", e.FirstSkillId]), !1) : t.SectionCount - t.SectionRemaining == 1 || (Log_1.Log
+                .CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能必须从第一段技能开始", ["传入技能Id", i], ["段数", t
+                    .SectionCount - t.SectionRemaining
+                ]), !1)
     }
     StartMultiSkill(t, i = !0) {
         if (i && !this.CanStartMultiSkill(t)) return !1;
         i = t.SkillId;
         let e = this.MultiSkillInfoMap.get(i);
         t = t.SkillInfo.CooldownConfig;
-        return e || ((e = new MultiSkillInfo).FirstSkillId = i, this.MultiSkillInfoMap.set(i, e), this.MultiSkillInfos.push(e)), e.CurSkillId = i, e.NextSkillId = Number(t.NextSkillId), e.IsReset = t.IsReset, e.IsResetOnChangeRole = t.IsResetOnChangeRole, 0 === e.NextSkillId ? this.Tzo(e) : (e.StartTime = t.StartTime, e.MultiSkillStartStamp = Time_1.Time.FlowTime + t.StartTime * TimeUtil_1.TimeUtil.InverseMillisecond, e.StopTime = t.StopTime, e.MultiSkillStopStamp = Time_1.Time.FlowTime + t.StopTime * TimeUtil_1.TimeUtil.InverseMillisecond, this.MultiSkillInfoMap.set(e.NextSkillId, e), this.V5_(e), this.Tzo(e)), !0
+        return e || ((e = new MultiSkillInfo)
+                .FirstSkillId = i, this.MultiSkillInfoMap.set(i, e), this.MultiSkillInfos.push(e)), e.CurSkillId =
+            i, e.NextSkillId = Number(t.NextSkillId), e.IsReset = t.IsReset, e.IsResetOnChangeRole = t
+            .IsResetOnChangeRole, 0 === e.NextSkillId ? this.Tzo(e) : (e.StartTime = t.StartTime, e
+                .MultiSkillStartStamp = Time_1.Time.FlowTime + t.StartTime * TimeUtil_1.TimeUtil.InverseMillisecond,
+                e.StopTime = t.StopTime, e.MultiSkillStopStamp = Time_1.Time.FlowTime + t.StopTime * TimeUtil_1
+                .TimeUtil.InverseMillisecond, this.MultiSkillInfoMap.set(e.NextSkillId, e), this.V5_(e), this.Tzo(e)
+                ), !0
     }
     InitMultiSkillInfo(e) {
         for (var [s, l] of e) {
@@ -57,7 +76,8 @@ class MultiSkillData {
                         i--;
                         var o = e.get(t);
                         if (!o) break;
-                        if (this.MultiSkillInfoMap.set(t, r), !(t = o?.SkillInfo?.CooldownConfig.NextSkillId ? Number(o?.SkillInfo?.CooldownConfig.NextSkillId) : 0)) break
+                        if (this.MultiSkillInfoMap.set(t, r), !(t = o?.SkillInfo?.CooldownConfig.NextSkillId ?
+                                Number(o?.SkillInfo?.CooldownConfig.NextSkillId) : 0)) break
                     }
                 }
             }
@@ -66,17 +86,22 @@ class MultiSkillData {
     V5_(t) {
         this.pjp(t), 0 < t.StartTime && (t.StartTimerHandle = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
             t.MultiSkillStartStamp = 0, this.Lzo(t), t.StartTimerHandle = void 0
-        }, t.StartTime * TimeUtil_1.TimeUtil.InverseMillisecond)), 0 < t.StopTime && (t.StopTimerHandle = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
-            t.MultiSkillStopStamp = 0, t.NextSkillId = 0, this.Tzo(t), t.StopTimerHandle = void 0
-        }, t.StopTime * TimeUtil_1.TimeUtil.InverseMillisecond))
+        }, t.StartTime * TimeUtil_1.TimeUtil.InverseMillisecond)), 0 < t.StopTime && (t.StopTimerHandle =
+            TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
+                t.MultiSkillStopStamp = 0, t.NextSkillId = 0, this.Tzo(t), t.StopTimerHandle = void 0
+            }, t.StopTime * TimeUtil_1.TimeUtil.InverseMillisecond))
     }
     pjp(t) {
         var i = t.StartTimerHandle,
-            i = (i && (TimerSystem_1.FlowTimeTimerSystem.Remove(i), t.StartTimerHandle = void 0), t.StopTimerHandle);
+            i = (i && (TimerSystem_1.FlowTimeTimerSystem.Remove(i), t.StartTimerHandle = void 0), t
+            .StopTimerHandle);
         i && (TimerSystem_1.FlowTimeTimerSystem.Remove(i), t.StopTimerHandle = void 0)
     }
     j5_(t, i) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "提前结束多段技能", ["技能Id", t.CurSkillId], ["reason", i], ["entity", this.EntityId], ["vision", this.VisionEntityId]), t.NextSkillId = 0, t.MultiSkillStartStamp = 0, t.MultiSkillStopStamp = 0, this.Tzo(t), this.pjp(t)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "提前结束多段技能", ["技能Id", t.CurSkillId], ["reason", i], [
+                "entity", this.EntityId
+            ], ["vision", this.VisionEntityId]), t.NextSkillId = 0, t.MultiSkillStartStamp = 0, t
+            .MultiSkillStopStamp = 0, this.Tzo(t), this.pjp(t)
     }
     ResetMultiSkills(t, i = !1) {
         var e = this.MultiSkillInfoMap.get(t);
@@ -96,10 +121,16 @@ class MultiSkillData {
         return this.MultiSkillInfoMap.get(t)
     }
     Tzo(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能Id变化", ["当前技能Id", t.CurSkillId], ["下一段技能Id", t.NextSkillId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMultiSkillIdChanged, this.EntityId, t, this.VisionEntityId)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能Id变化", ["当前技能Id", t.CurSkillId], ["下一段技能Id", t
+            .NextSkillId
+        ]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMultiSkillIdChanged, this.EntityId, t,
+            this.VisionEntityId)
     }
     Lzo(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能可用", ["当前技能Id", t.CurSkillId], ["下一段技能Id", t.NextSkillId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMultiSkillEnable, this.EntityId, t, this.VisionEntityId)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "多段技能可用", ["当前技能Id", t.CurSkillId], ["下一段技能Id", t
+            .NextSkillId
+        ]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMultiSkillEnable, this.EntityId, t, this
+            .VisionEntityId)
     }
 }
 exports.MultiSkillData = MultiSkillData;

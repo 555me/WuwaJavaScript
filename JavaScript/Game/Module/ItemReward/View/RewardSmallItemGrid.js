@@ -18,16 +18,19 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
         this.SetUseFixedAsync(!0)
     }
     OnAddEvents() {
-        super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange, this.xVu)
+        super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange, this
+            .xVu)
     }
     OnRemoveEvents() {
-        super.OnRemoveEvents(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange, this.xVu)
+        super.OnRemoveEvents(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange,
+            this.xVu)
     }
     OnRefresh(e, o, t) {
         this.c4e(e)
     }
     c4e(e) {
-        var o = (this.fGt = e).GetConfig(),
+        var o = (this.fGt = e)
+            .GetConfig(),
             t = e.ConfigId;
         let a = void 0,
             r = void 0,
@@ -35,10 +38,15 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
             n = !1;
         switch (e.GetDropItemType()) {
             case 1:
-                ModelManager_1.ModelManager.DailyActivityModel.ShouldShowLivenessRewardDoubleTag(t) ? n = !0 : (a = "Reward_Tag_Extra", r = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Extra_Bg_Color"), i = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Extra_Text_Color"));
+                ModelManager_1.ModelManager.DailyActivityModel.ShouldShowLivenessRewardDoubleTag(t) ? n = !0 : (
+                    a = "Reward_Tag_Extra", r = CommonParamById_1.configCommonParamById.GetStringConfig(
+                        "Reward_Tag_Extra_Bg_Color"), i = CommonParamById_1.configCommonParamById
+                    .GetStringConfig("Reward_Tag_Extra_Text_Color"));
                 break;
             case 2:
-                a = "Reward_Tag_Magnification", r = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Magnification_Bg_Color"), i = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Magnification_Text_Color")
+                a = "Reward_Tag_Magnification", r = CommonParamById_1.configCommonParamById.GetStringConfig(
+                        "Reward_Tag_Magnification_Bg_Color"), i = CommonParamById_1.configCommonParamById
+                    .GetStringConfig("Reward_Tag_Magnification_Text_Color")
         }
         let s = !0;
         switch (o.ItemDataType) {
@@ -58,7 +66,8 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
                 return void this.Apply(l)
             }
             case 3: {
-                if (0 !== ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t).ParentMonsterId) break;
+                if (0 !== ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t)
+                    .ParentMonsterId) break;
                 var m = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.UniqueId),
                     d = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
                 const l = {

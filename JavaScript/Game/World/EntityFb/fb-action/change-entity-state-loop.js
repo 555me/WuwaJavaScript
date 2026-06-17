@@ -11,10 +11,12 @@ class ChangeEntityStateLoop {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeEntityStateLoop(t, e) {
-        return (e || new ChangeEntityStateLoop).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeEntityStateLoop)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeEntityStateLoop(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeEntityStateLoop).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeEntityStateLoop)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class ChangeEntityStateLoop {
         return t.endObject()
     }
     static createChangeEntityStateLoop(t, e, i, a) {
-        return ChangeEntityStateLoop.startChangeEntityStateLoop(t), ChangeEntityStateLoop.addType(t, e), ChangeEntityStateLoop.addEntityId(t, i), ChangeEntityStateLoop.addCirculation(t, a), ChangeEntityStateLoop.endChangeEntityStateLoop(t)
+        return ChangeEntityStateLoop.startChangeEntityStateLoop(t), ChangeEntityStateLoop.addType(t, e),
+            ChangeEntityStateLoop.addEntityId(t, i), ChangeEntityStateLoop.addCirculation(t, a),
+            ChangeEntityStateLoop.endChangeEntityStateLoop(t)
     }
 }
 exports.ChangeEntityStateLoop = ChangeEntityStateLoop;

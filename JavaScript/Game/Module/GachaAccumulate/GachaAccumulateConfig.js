@@ -11,10 +11,12 @@ class GachaAccumulateConfig extends ConfigBase_1.ConfigBase {
         return GachaAccumulateById_1.configGachaAccumulateById.GetConfig(e)
     }
     GetGachaAccumulateTipsPrefabPath(e) {
-        return GachaAccumulateById_1.configGachaAccumulateById.GetConfig(e).TipsPrefabPath
+        return GachaAccumulateById_1.configGachaAccumulateById.GetConfig(e)
+            .TipsPrefabPath
     }
     GetGachaAccumulatePrefabPath(e) {
-        return GachaAccumulateById_1.configGachaAccumulateById.GetConfig(e).GachaAccumulatePrefabPath
+        return GachaAccumulateById_1.configGachaAccumulateById.GetConfig(e)
+            .GachaAccumulatePrefabPath
     }
     GetSelectRolePerformanceConfig(e) {
         return SelectRolePerformanceById_1.configSelectRolePerformanceById.GetConfig(e)

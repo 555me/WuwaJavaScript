@@ -13,10 +13,12 @@ class ActiveRenjuPiece {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsActiveRenjuPiece(e, t) {
-        return (t || new ActiveRenjuPiece).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ActiveRenjuPiece)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsActiveRenjuPiece(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ActiveRenjuPiece).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ActiveRenjuPiece)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class ActiveRenjuPiece {
     }
     renjuConfig(e, t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new renju_config_js_1.RenjuConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
+        return i ? (t || new renju_config_js_1.RenjuConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
     }
     renjuConfigLength() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -32,7 +35,8 @@ class ActiveRenjuPiece {
     }
     exitMatchedConfig(e, t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new jigsaw_item_matched_config_js_1.JigsawItemMatchedConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
+        return i ? (t || new jigsaw_item_matched_config_js_1.JigsawItemMatchedConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
     }
     exitMatchedConfigLength() {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -70,7 +74,9 @@ class ActiveRenjuPiece {
         return e.endObject()
     }
     static createActiveRenjuPiece(e, t, i, s) {
-        return ActiveRenjuPiece.startActiveRenjuPiece(e), ActiveRenjuPiece.addType(e, t), ActiveRenjuPiece.addRenjuConfig(e, i), ActiveRenjuPiece.addExitMatchedConfig(e, s), ActiveRenjuPiece.endActiveRenjuPiece(e)
+        return ActiveRenjuPiece.startActiveRenjuPiece(e), ActiveRenjuPiece.addType(e, t), ActiveRenjuPiece
+            .addRenjuConfig(e, i), ActiveRenjuPiece.addExitMatchedConfig(e, s), ActiveRenjuPiece
+            .endActiveRenjuPiece(e)
     }
 }
 exports.ActiveRenjuPiece = ActiveRenjuPiece;

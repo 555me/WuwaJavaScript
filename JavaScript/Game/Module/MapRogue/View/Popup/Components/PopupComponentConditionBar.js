@@ -24,16 +24,19 @@ class PopupComponentConditionBar extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t, e)
     }
     SetTextByText(t) {
-        this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetText(t)
     }
     GetIconSprite() {
         return this.GetSprite(0)
     }
     SetSpriteVisible(t) {
-        this.GetSprite(0).SetUIActive(t)
+        this.GetSprite(0)
+            .SetUIActive(t)
     }
     SetButtonVisible(t) {
-        this.GetButton(2).RootUIComp.SetUIActive(t)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(t)
     }
 }
 exports.PopupComponentConditionBar = PopupComponentConditionBar;

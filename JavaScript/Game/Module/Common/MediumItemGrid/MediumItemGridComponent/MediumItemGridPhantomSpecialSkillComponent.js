@@ -17,7 +17,8 @@ class MediumItemGridPhantomSpecialSkillComponent extends MediumItemGridComponent
         var t = 0 !== i;
         if (this.SetActive(t), t) {
             let e = void 0;
-            e = 1 === i ? "/Game/Aki/UI/UIResources/Common/Atlas/SP_ItemVision.SP_ItemVision" : "/Game/Aki/UI/UIResources/Common/Atlas/SP_ItemVisionB.SP_ItemVisionB";
+            e = 1 === i ? "/Game/Aki/UI/UIResources/Common/Atlas/SP_ItemVision.SP_ItemVision" :
+                "/Game/Aki/UI/UIResources/Common/Atlas/SP_ItemVisionB.SP_ItemVisionB";
             t = this.GetSprite(0);
             this.SetSpriteByPath(e, t, !1)
         }

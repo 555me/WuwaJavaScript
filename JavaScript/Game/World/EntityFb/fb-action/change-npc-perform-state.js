@@ -11,10 +11,12 @@ class ChangeNpcPerformState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeNpcPerformState(t, e) {
-        return (e || new ChangeNpcPerformState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeNpcPerformState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeNpcPerformState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeNpcPerformState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeNpcPerformState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ChangeNpcPerformState {
         return t.endObject()
     }
     static createChangeNpcPerformState(t, e, r) {
-        return ChangeNpcPerformState.startChangeNpcPerformState(t), ChangeNpcPerformState.addEntityId(t, e), ChangeNpcPerformState.addState(t, r), ChangeNpcPerformState.endChangeNpcPerformState(t)
+        return ChangeNpcPerformState.startChangeNpcPerformState(t), ChangeNpcPerformState.addEntityId(t, e),
+            ChangeNpcPerformState.addState(t, r), ChangeNpcPerformState.endChangeNpcPerformState(t)
     }
 }
 exports.ChangeNpcPerformState = ChangeNpcPerformState;

@@ -39,17 +39,22 @@ class TrapDefenseRouletteMainViewProxy extends RouletteMainViewProxyBase_1.Roule
         ], this.Cpo = void 0, this.ItemTips = void 0
     }
     async OnBeforeStartAsync() {
-        this.ItemTips = new TrapDefenseRouletteItemTips_1.TrapDefenseRouletteItemTips, await this.ItemTips.CreateByResourceIdAsync("UiItem_PropEffect", this.View.GetRootItem())
+        this.ItemTips = new TrapDefenseRouletteItemTips_1.TrapDefenseRouletteItemTips, await this.ItemTips
+            .CreateByResourceIdAsync("UiItem_PropEffect", this.View.GetRootItem())
     }
     OnBeforeShow() {
         var e;
-        Info_1.Info.IsInTouch() || (e = this.GetActionName(), ModelManager_1.ModelManager.InputDistributeModel.IsActionInPress(e)) || this.View.CloseSelf()
+        Info_1.Info.IsInTouch() || (e = this.GetActionName(), ModelManager_1.ModelManager.InputDistributeModel
+            .IsActionInPress(e)) || this.View.CloseSelf()
     }
     OnCanOpenView() {
-        return ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!0) && ModelManager_1.ModelManager.TrapDefenseModel.GetCurInstToLevelDataHasShop()
+        return ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!0) && ModelManager_1
+            .ModelManager.TrapDefenseModel.GetCurInstToLevelDataHasShop()
     }
     OnGetRouletteComponent() {
-        return this.Cpo || (this.Cpo = new RouletteComponentMain_1.RouletteComponentMainExplore, this.Cpo.RegisterViewProxy(this), this.Cpo.SetRootActor(this.View.RouletteUiItem.GetOwner(), !0)), this.Cpo
+        return this.Cpo || (this.Cpo = new RouletteComponentMain_1.RouletteComponentMainExplore, this.Cpo
+                .RegisterViewProxy(this), this.Cpo.SetRootActor(this.View.RouletteUiItem.GetOwner(), !0)), this
+            .Cpo
     }
     OnGetRouletteType() {
         return 0
@@ -67,14 +72,17 @@ class TrapDefenseRouletteMainViewProxy extends RouletteMainViewProxyBase_1.Roule
         return this.hFm
     }
     OnGetRouletteGridId(e, t) {
-        return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(this.RouletteType).GetRouletteGridId(e, t, !0)
+        return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(this.RouletteType)
+            .GetRouletteGridId(e, t, !0)
     }
     OnGetActionName() {
         return InputMappingsDefine_1.actionMappings.塔防轮盘
     }
     OnRefreshTips() {
         var e = this.Cpo?.GetCurrentGrid();
-        e && e.Data && 0 < e.Data.Id ? (e = e.Data.Id, e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseItemByExploreToolId(e), this.ItemTips.RefreshTips(e?.Desc)) : this.ItemTips.RefreshTips(void 0)
+        e && e.Data && 0 < e.Data.Id ? (e = e.Data.Id, e = ConfigManager_1.ConfigManager.TrapDefenseConfig
+                .GetTrapDefenseItemByExploreToolId(e), this.ItemTips.RefreshTips(e?.Desc)) : this.ItemTips
+            .RefreshTips(void 0)
     }
     OnDestroy() {
         this.Cpo && (this.Cpo.Destroy(), this.Cpo = void 0)

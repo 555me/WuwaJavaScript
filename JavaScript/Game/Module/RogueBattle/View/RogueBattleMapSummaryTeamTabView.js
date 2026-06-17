@@ -26,7 +26,11 @@ class RogueBattleMapSummaryTeamTabView extends UiTabViewBase_1.UiTabViewBase {
         this.UiViewSequence.PlaySequence("Start")
     }
     async OnBeforeStartAsync() {
-        this.ky1 = new RogueBattleMapRoleAttrInfo_1.RogueBattleMapRoleAttributeItem, await this.ky1.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Vlo = new RogueBattleMapRoleListPanel_1.RogueBattleMapRoleListPanel, await this.Vlo.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.ky1 = new RogueBattleMapRoleAttrInfo_1.RogueBattleMapRoleAttributeItem, await this.ky1
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.Vlo = new RogueBattleMapRoleListPanel_1.RogueBattleMapRoleListPanel,
+            await this.Vlo.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())
     }
     OnBeforeDestroy() {
         this.ky1 = void 0, this.Vlo = void 0

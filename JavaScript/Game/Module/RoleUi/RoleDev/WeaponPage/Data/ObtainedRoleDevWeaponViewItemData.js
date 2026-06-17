@@ -12,14 +12,17 @@ class ObtainedRoleDevWeaponViewItemData extends RoleDevWeaponViewItemDataBase_1.
     }
     InitByRoleType(e) {
         var t;
-        this.pie(e), this.lSd(e), this.RoleDevViewModelInternal?.CheckRoleIdIsCreated(e) ? this.jPd || this.RoleDevViewModelInternal.SetRoleWeaponTabType(e, 2) : (t = this.jPd ? 1 : 2, this.RoleDevViewModelInternal.SetRoleWeaponTabType(e, t))
+        this.pie(e), this.lSd(e), this.RoleDevViewModelInternal?.CheckRoleIdIsCreated(e) ? this.jPd || this
+            .RoleDevViewModelInternal.SetRoleWeaponTabType(e, 2) : (t = this.jPd ? 1 : 2, this
+                .RoleDevViewModelInternal.SetRoleWeaponTabType(e, t))
     }
     pie(e) {
         e = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(e);
         this.jPd = !e || ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(e)
     }
     lSd(e) {
-        this.tSd = RoleDevWeaponDevItemDataFactory_1.RoleDevWeaponDevItemDataFactory.Create(e), this.iSd = RoleDevWeaponRecommendItemDataFactory_1.RoleDevWeaponRecommendItemDataFactory.Create(e)
+        this.tSd = RoleDevWeaponDevItemDataFactory_1.RoleDevWeaponDevItemDataFactory.Create(e), this.iSd =
+            RoleDevWeaponRecommendItemDataFactory_1.RoleDevWeaponRecommendItemDataFactory.Create(e)
     }
     GetIsRoleObtained() {
         return !0

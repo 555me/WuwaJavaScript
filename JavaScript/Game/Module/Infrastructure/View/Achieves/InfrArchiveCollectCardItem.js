@@ -15,7 +15,11 @@ class InfrArchiveCollectCardItem extends GridProxyAbstract_1.GridProxyAbstract {
         super(...arguments), this.ePf = 0, this.f5m = () => {
             var r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(this.ePf),
                 e = 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r.ItemId);
-            r && e && (ModelManager_1.ModelManager.InfrastructureModel.GetArchiveIsUnRead(this.ePf) && InfrastructureController_1.InfrastructureController.RequestInfrArchiveReadRequest([this.ePf]), ControllerHolder_1.ControllerHolder.InfoDisplayController.OpenInfoDisplay(r.InfoDisplayId, void 0, void 0, !1, UiLayerType_1.ELayerType.Pop))
+            r && e && (ModelManager_1.ModelManager.InfrastructureModel.GetArchiveIsUnRead(this.ePf) &&
+                InfrastructureController_1.InfrastructureController.RequestInfrArchiveReadRequest([this
+                    .ePf
+                ]), ControllerHolder_1.ControllerHolder.InfoDisplayController.OpenInfoDisplay(r
+                    .InfoDisplayId, void 0, void 0, !1, UiLayerType_1.ELayerType.Pop))
         }, this.g5m = () => {
             var r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(this.ePf);
             r && SkipTaskManager_1.SkipTaskManager.RunByConfigId(r.AccessPath)
@@ -46,8 +50,16 @@ class InfrArchiveCollectCardItem extends GridProxyAbstract_1.GridProxyAbstract {
         var r = ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemConfig(this.ePf),
             e = 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r.ItemId),
             i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(r.ItemId),
-            e = (this.GetItem(1).SetUIActive(!e), this.GetItem(5).SetUIActive(e), this.SetTextureByPath(i.Icon, this.GetTexture(2)), this.SetTextureByPath(i.Icon, this.GetTexture(6)), this.GetText(7).ShowTextNew(i.Name), ConfigManager_1.ConfigManager.InfrastructureConfig.GetArchiveItemQualityPath(i.QualityId));
-        this.SetTextureByPath(e, this.GetTexture(8)), this.GetItem(9).SetUIActive(ModelManager_1.ModelManager.InfrastructureModel.GetArchiveIsUnRead(this.ePf)), this.GetUiNiagara(10).SetNiagaraVarInt("Subuv", r.EffectId)
+            e = (this.GetItem(1)
+                .SetUIActive(!e), this.GetItem(5)
+                .SetUIActive(e), this.SetTextureByPath(i.Icon, this.GetTexture(2)), this.SetTextureByPath(i
+                    .Icon, this.GetTexture(6)), this.GetText(7)
+                .ShowTextNew(i.Name), ConfigManager_1.ConfigManager.InfrastructureConfig
+                .GetArchiveItemQualityPath(i.QualityId));
+        this.SetTextureByPath(e, this.GetTexture(8)), this.GetItem(9)
+            .SetUIActive(ModelManager_1.ModelManager.InfrastructureModel.GetArchiveIsUnRead(this.ePf)), this
+            .GetUiNiagara(10)
+            .SetNiagaraVarInt("Subuv", r.EffectId)
     }
 }
 exports.InfrArchiveCollectCardItem = InfrArchiveCollectCardItem;

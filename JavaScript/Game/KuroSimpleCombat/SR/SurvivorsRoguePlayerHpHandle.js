@@ -9,9 +9,10 @@ const TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
     LOW_HP_PERCENT = .3;
 class SurvivorsRoguePlayerHpHandle {
     constructor() {
-        this.gU = !1, this.zna = 0, this.aeu = void 0, this.wem = 0, this.Lem = 0, this.IRe = void 0, this.r1t = 500, this.q7e = () => {
-            this.IRe = void 0, this.Pem()
-        }
+        this.gU = !1, this.zna = 0, this.aeu = void 0, this.wem = 0, this.Lem = 0, this.IRe = void 0, this.r1t =
+            500, this.q7e = () => {
+                this.IRe = void 0, this.Pem()
+            }
     }
     Init() {
         this.gU = !0;
@@ -19,7 +20,8 @@ class SurvivorsRoguePlayerHpHandle {
         i?.Valid && (this.aeu = i.Entity.GetComponent(21))
     }
     OnPlayerHpChange(i) {
-        !this.gU || i.MaxHp <= 0 || (i.Hp < this.zna && i.Hp < i.MaxHp && this.Aem(), this.zna = i.Hp, i.Hp / i.MaxHp <= LOW_HP_PERCENT ? this.Dem() : this.Uem())
+        !this.gU || i.MaxHp <= 0 || (i.Hp < this.zna && i.Hp < i.MaxHp && this.Aem(), this.zna = i.Hp, i.Hp / i
+            .MaxHp <= LOW_HP_PERCENT ? this.Dem() : this.Uem())
     }
     Dem() {
         0 < this.wem || this.aeu && (this.wem = this.aeu.AddCue(LOW_HP_CUE_ID))

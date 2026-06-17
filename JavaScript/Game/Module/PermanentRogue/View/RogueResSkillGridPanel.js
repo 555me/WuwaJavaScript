@@ -8,7 +8,8 @@ const UE = require("ue"),
     RogueResSkillNode_1 = require("./RogueResSkillNode");
 class RogueResSkillGridPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.NodeMap = [], this.NodeDataList = []
+        super(), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.NodeMap = [],
+            this.NodeDataList = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,9 +27,11 @@ class RogueResSkillGridPanel extends UiPanelBase_1.UiPanelBase {
             var e = RogueResSortById_1.configRogueResSortById.GetConfig(i.Id),
                 s = this.GetItem(0 + e.Row);
             const t = new RogueResSkillNode_1.RogueResSkillNode(s, i, this.RootItem);
-            (this.NodeMap[e.Row] = t).CreateThenShowByResourceIdAsync("RoguelikeSkillNodeB", s).then(() => {
-                t.Refresh()
-            })
+            (this.NodeMap[e.Row] = t)
+            .CreateThenShowByResourceIdAsync("RoguelikeSkillNodeB", s)
+                .then(() => {
+                    t.Refresh()
+                })
         }
     }
     Refresh(e, s, i) {

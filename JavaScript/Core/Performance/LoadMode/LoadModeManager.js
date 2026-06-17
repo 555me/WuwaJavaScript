@@ -49,11 +49,16 @@ class LoadModeManager {
     }
     static pVg() {
         let e = "InGame";
-        for (const o of this.vVg.values()) loadModeToDataRecord[o].Priority > loadModeToDataRecord[e].Priority && (e = o);
+        for (const o of this.vVg.values()) loadModeToDataRecord[o].Priority > loadModeToDataRecord[e].Priority && (
+            e = o);
         return e
     }
     static CVg(e) {
-        e !== this.Iwa && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 39, "[LoadModeManager] UpdateLoadMode", ["OldLoadMode", this.Iwa], ["NewLoadMode", e]), this.mVg(this.Iwa).ExitMode(Info_1.Info.GameInstance), this.Iwa = e, this.mVg(e).EnterMode(Info_1.Info.GameInstance), this.yVg())
+        e !== this.Iwa && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 39,
+                "[LoadModeManager] UpdateLoadMode", ["OldLoadMode", this.Iwa], ["NewLoadMode", e]), this.mVg(
+                this.Iwa)
+            .ExitMode(Info_1.Info.GameInstance), this.Iwa = e, this.mVg(e)
+            .EnterMode(Info_1.Info.GameInstance), this.yVg())
     }
     static yVg() {
         this.SVg();
@@ -62,19 +67,30 @@ class LoadModeManager {
     }
     static MVg(e) {
         this.SVg(), this.EVg = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 39, "[LoadModeManager] 长时间处于限时LoadMode中，触发超时重置保底", ["LoadMode", this.Iwa]), this.SVg(), this.ClearReasonAndResetLoadMode("LoadModeManager内部超时重置保底")
+            Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 39,
+                    "[LoadModeManager] 长时间处于限时LoadMode中，触发超时重置保底", ["LoadMode", this.Iwa]), this.SVg(), this
+                .ClearReasonAndResetLoadMode("LoadModeManager内部超时重置保底")
         }, e, void 0, "LoadModeResetTimer", !1)
     }
     static SVg() {
-        this.EVg && TimerSystem_1.GameplayTimerSystem.Has(this.EVg) && TimerSystem_1.GameplayTimerSystem.Remove(this.EVg), this.EVg = void 0
+        this.EVg && TimerSystem_1.GameplayTimerSystem.Has(this.EVg) && TimerSystem_1.GameplayTimerSystem.Remove(this
+            .EVg), this.EVg = void 0
     }
     static GetLoadMode() {
         return this.Iwa
     }
     static SetLoadModeByReason(e, o) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 39, "[LoadModeManager] SetLoadModeByReason", ["LoadMode", e], ["Reason", o]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 39, "[LoadModeManager] SetLoadModeByReason", [
+            "LoadMode", e
+        ], ["Reason", o]);
         let a = e;
-        "None" === e && (Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 39, "[LoadModeManager] SetLoadModeByReason时发现传入了不允许外部设置的LoadMode，自动转为InGame", ["Reason", o]), a = "InGame"), "InGame" === a ? ("None" === this.Iwa || this.IsReasonTargetNotDefault(o) || Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 39, "[LoadModeManager] SetLoadModeByReason时发现不成对", ["TargetLoadMode", a], ["CurrentLoadMode", this.vVg.get(o)], ["Reason", o]), this.vVg.delete(o)) : this.vVg.set(o, a), this.gVg()
+        "None" === e && (Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 39,
+                    "[LoadModeManager] SetLoadModeByReason时发现传入了不允许外部设置的LoadMode，自动转为InGame", ["Reason", o]), a =
+                "InGame"), "InGame" === a ? ("None" === this.Iwa || this.IsReasonTargetNotDefault(o) || Log_1.Log
+                .CheckError() && Log_1.Log.Error("GameMode", 39, "[LoadModeManager] SetLoadModeByReason时发现不成对", [
+                    "TargetLoadMode", a
+                ], ["CurrentLoadMode", this.vVg.get(o)], ["Reason", o]), this.vVg.delete(o)) : this.vVg.set(o, a),
+            this.gVg()
     }
     static ResetLoadModeByReason(e) {
         this.SetLoadModeByReason("InGame", e)
@@ -84,10 +100,14 @@ class LoadModeManager {
         return void 0 !== e && "InGame" !== e
     }
     static ClearReasonAndResetLoadMode(e) {
-        (this.vVg.size || "InGame" !== this.GetLoadMode()) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameMode", 39, "[LoadModeManager] 调用了特殊接口清除所有设置LoadMode的原因并重置LoadMode", ["DebugReason", e], ["CurrentLoadMode", this.GetLoadMode()], ["CurrentReasonMap", this.vVg]), this.vVg.clear(), this.gVg()
+        (this.vVg.size || "InGame" !== this.GetLoadMode()) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameMode",
+            39, "[LoadModeManager] 调用了特殊接口清除所有设置LoadMode的原因并重置LoadMode", ["DebugReason", e], ["CurrentLoadMode",
+                this.GetLoadMode()
+            ], ["CurrentReasonMap", this.vVg]), this.vVg.clear(), this.gVg()
     }
     static IsLoadModeInGameOrForceInGame() {
         return "InGame" === this.Iwa || "ForceInGame" === this.Iwa
     }
-}(exports.LoadModeManager = LoadModeManager).Iwa = "None", LoadModeManager.fVg = new Map, LoadModeManager.vVg = new Map, LoadModeManager.EVg = void 0;
+}(exports.LoadModeManager = LoadModeManager)
+.Iwa = "None", LoadModeManager.fVg = new Map, LoadModeManager.vVg = new Map, LoadModeManager.EVg = void 0;
 //# sourceMappingURL=LoadModeManager.js.map

@@ -12,7 +12,8 @@ class FishingQtePauseView extends UiViewBase_1.UiViewBase {
                 e && this.CloseMe()
             })
         }, this.Mt_ = () => {
-            ControllerHolder_1.ControllerHolder.FishingController.OpenDockyardWareHouseView(!0), this.CloseMe()
+            ControllerHolder_1.ControllerHolder.FishingController.OpenDockyardWareHouseView(!0), this
+                .CloseMe()
         }, this.Et_ = () => {
             this.CloseMe()
         }

@@ -15,34 +15,41 @@ class FloroRanchBuffType {
         return GameUtils_1.GameUtils.ConvertToMap(this.param1Length(), this.param1Key, this.param1Value, this)
     }
     param1Key(t) {
-        return this.param1(t)?.key()
+        return this.param1(t)
+            ?.key()
     }
     param1Value(t) {
-        return this.param1(t)?.value()
+        return this.param1(t)
+            ?.value()
     }
     get Param2() {
         return GameUtils_1.GameUtils.ConvertToMap(this.param2Length(), this.param2Key, this.param2Value, this)
     }
     param2Key(t) {
-        return this.param2(t)?.key()
+        return this.param2(t)
+            ?.key()
     }
     param2Value(t) {
-        return this.param2(t)?.value()
+        return this.param2(t)
+            ?.value()
     }
     get Param3() {
         return GameUtils_1.GameUtils.ConvertToMap(this.param3Length(), this.param3Key, this.param3Value, this)
     }
     param3Key(t) {
-        return this.param3(t)?.key()
+        return this.param3(t)
+            ?.key()
     }
     param3Value(t) {
-        return this.param3(t)?.value()
+        return this.param3(t)
+            ?.value()
     }
     __init(t, r) {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsFloroRanchBuffType(t, r) {
-        return (r || new FloroRanchBuffType).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new FloroRanchBuffType)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -53,7 +60,8 @@ class FloroRanchBuffType {
     }
     param1(t, r) {
         var i = this.J7.__offset(this.z7, 6);
-        return i ? (r || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new DicStringString_1.DicStringString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     param1Length() {
         var t = this.J7.__offset(this.z7, 6);
@@ -64,7 +72,8 @@ class FloroRanchBuffType {
     }
     param2(t, r) {
         var i = this.J7.__offset(this.z7, 8);
-        return i ? (r || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new DicStringString_1.DicStringString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     param2Length() {
         var t = this.J7.__offset(this.z7, 8);
@@ -75,7 +84,8 @@ class FloroRanchBuffType {
     }
     param3(t, r) {
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (r || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new DicStringString_1.DicStringString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     param3Length() {
         var t = this.J7.__offset(this.z7, 10);

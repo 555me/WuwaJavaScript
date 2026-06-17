@@ -28,7 +28,9 @@ class SurvivorsItemTabView extends SurvivorsTabViewBase_1.SurvivorsTabViewBase {
         ], this.BtnBindInfo = []
     }
     async InitSubComponents() {
-        this.Xqd = new SurvivorsRogueCardBase_1.SurvivorsRogueCardBase, await this.Xqd.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
+        this.Xqd = new SurvivorsRogueCardBase_1.SurvivorsRogueCardBase, await this.Xqd
+            .CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner())
     }
     OnBeforeDestroy() {
         this.Xqd?.Destroy(), this.Xqd = void 0
@@ -49,7 +51,9 @@ class SurvivorsItemTabView extends SurvivorsTabViewBase_1.SurvivorsTabViewBase {
         for (const i of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllSurvivorsItemByActId(e)) {
             var t = SurvivorsRogueCardDataFactory_1.SurvivorsRogueCardDataFactory.CreateGeneralItem(i.Id);
             if (!t) return [];
-            t.LockState = ModelManager_1.ModelManager.SurvivorsRogueModel.GetItemIsLock(this.ItemType, i.Id), t.IsNew = ModelManager_1.ModelManager.SurvivorsRogueModel.GetItemIsNew(this.ItemType, i.Id), t.LockState && (t.TitleId = "Text_Unknown_Text", t.DescId = "SurvivorsItem_Lock_Desc"), r.push(t)
+            t.LockState = ModelManager_1.ModelManager.SurvivorsRogueModel.GetItemIsLock(this.ItemType, i.Id), t
+                .IsNew = ModelManager_1.ModelManager.SurvivorsRogueModel.GetItemIsNew(this.ItemType, i.Id), t
+                .LockState && (t.TitleId = "Text_Unknown_Text", t.DescId = "SurvivorsItem_Lock_Desc"), r.push(t)
         }
         return this.OMm(r), r
     }
@@ -57,10 +61,12 @@ class SurvivorsItemTabView extends SurvivorsTabViewBase_1.SurvivorsTabViewBase {
         var t = new UiAsyncTask_1.UiAsyncTask("SurvivorsRogueCardBase.Apply", async () => {
             await this.Xqd?.Apply(e)
         });
-        this.RunAsyncTask(t), r && (this.UiViewSequence?.StopSequenceByKey("Switch"), this.UiViewSequence?.PlaySequence("Switch"))
+        this.RunAsyncTask(t), r && (this.UiViewSequence?.StopSequenceByKey("Switch"), this.UiViewSequence
+            ?.PlaySequence("Switch"))
     }
     OMm(e) {
-        e && e.sort((e, r) => e.LockState !== r.LockState ? e.LockState ? 1 : -1 : e.QualityId !== r.QualityId ? r.QualityId - e.QualityId : e.Id - r.Id)
+        e && e.sort((e, r) => e.LockState !== r.LockState ? e.LockState ? 1 : -1 : e.QualityId !== r.QualityId ?
+            r.QualityId - e.QualityId : e.Id - r.Id)
     }
 }
 exports.SurvivorsItemTabView = SurvivorsItemTabView;
@@ -73,7 +79,8 @@ class SurvivorsItemTabItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumIt
             Type: 4,
             Data: e,
             QualityId: e.QualityId,
-            IconPath: ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsItem(e.Id).Icon,
+            IconPath: ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsItem(e.Id)
+                .Icon,
             IsNewVisible: !e.LockState && e.IsNew,
             BottomTextId: e.TitleId,
             IsProhibit: e.LockState
@@ -81,7 +88,8 @@ class SurvivorsItemTabItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumIt
         this.Apply(e), this.SetSelected(r, !0)
     }
     OnSelected(e) {
-        this.SetSelected(!0, !0), e && this.OnExtendToggleStateChanged(this.GetItemGridExtendToggle().ToggleState)
+        this.SetSelected(!0, !0), e && this.OnExtendToggleStateChanged(this.GetItemGridExtendToggle()
+            .ToggleState)
     }
     OnDeselected(e) {
         this.SetSelected(!1, !0)

@@ -6,7 +6,8 @@ const AiStateMachine_1 = require("../AiStateMachine"),
     AiStateMachineState_1 = require("./AiStateMachineState");
 class AiStateMachineStateCue extends AiStateMachineState_1.AiStateMachineState {
     constructor() {
-        super(...arguments), this.Vre = void 0, this.Ine = !1, this.Tne = void 0, this.Lne = 0, this.Dne = !1, this.Rne = void 0
+        super(...arguments), this.Vre = void 0, this.Ine = !1, this.Tne = void 0, this.Lne = 0, this.Dne = !1,
+            this.Rne = void 0
     }
     OnInit(t) {
         this.Ine = t.BindCue.HideOnLoading, this.Vre = [];
@@ -14,7 +15,8 @@ class AiStateMachineStateCue extends AiStateMachineState_1.AiStateMachineState {
         return !0
     }
     OnActivate() {
-        this.Tne = [], this.Lne = 0, this.Dne = !0, this.Ine && !this.Rne && (this.Rne = this.Node.ActorComponent.DisableActor("状态机加载特效或材质"));
+        this.Tne = [], this.Lne = 0, this.Dne = !0, this.Ine && !this.Rne && (this.Rne = this.Node
+            .ActorComponent.DisableActor("状态机加载特效或材质"));
         for (const i of this.Vre) {
             var t = this.Node.GameplayCueComponent.AddCue(i, {
                 BeginCallback: () => {
@@ -30,7 +32,8 @@ class AiStateMachineStateCue extends AiStateMachineState_1.AiStateMachineState {
         this.Tne.length = 0
     }
     Une(t) {
-        this.Node.Activated && (this.Lne++, this.Ine) && this.Lne >= this.Vre.length && (this.Node.ActorComponent.EnableActor(this.Rne), this.Rne = void 0, this.Dne = !1)
+        this.Node.Activated && (this.Lne++, this.Ine) && this.Lne >= this.Vre.length && (this.Node
+            .ActorComponent.EnableActor(this.Rne), this.Rne = void 0, this.Dne = !1)
     }
     OnClear() {
         if (this.Tne && 0 < this.Tne.length) {

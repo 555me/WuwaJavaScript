@@ -11,10 +11,12 @@ class HitLogicChangeCountDownState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHitLogicChangeCountDownState(t, e) {
-        return (e || new HitLogicChangeCountDownState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HitLogicChangeCountDownState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHitLogicChangeCountDownState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HitLogicChangeCountDownState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HitLogicChangeCountDownState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class HitLogicChangeCountDownState {
         return t.endObject()
     }
     static createHitLogicChangeCountDownState(t, e) {
-        return HitLogicChangeCountDownState.startHitLogicChangeCountDownState(t), HitLogicChangeCountDownState.addType(t, e), HitLogicChangeCountDownState.endHitLogicChangeCountDownState(t)
+        return HitLogicChangeCountDownState.startHitLogicChangeCountDownState(t), HitLogicChangeCountDownState
+            .addType(t, e), HitLogicChangeCountDownState.endHitLogicChangeCountDownState(t)
     }
 }
 exports.HitLogicChangeCountDownState = HitLogicChangeCountDownState;

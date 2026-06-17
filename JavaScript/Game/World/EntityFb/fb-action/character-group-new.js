@@ -11,10 +11,12 @@ class CharacterGroupNew {
         return this.bb_pos = r, this.bb = t, this
     }
     static getRootAsCharacterGroupNew(r, t) {
-        return (t || new CharacterGroupNew).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new CharacterGroupNew)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsCharacterGroupNew(r, t) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CharacterGroupNew).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CharacterGroupNew)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     characterId() {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CharacterGroupNew {
         return r.endObject()
     }
     static createCharacterGroupNew(r, t, e) {
-        return CharacterGroupNew.startCharacterGroupNew(r), CharacterGroupNew.addCharacterId(r, t), CharacterGroupNew.addIsAiCharacter(r, e), CharacterGroupNew.endCharacterGroupNew(r)
+        return CharacterGroupNew.startCharacterGroupNew(r), CharacterGroupNew.addCharacterId(r, t),
+            CharacterGroupNew.addIsAiCharacter(r, e), CharacterGroupNew.endCharacterGroupNew(r)
     }
 }
 exports.CharacterGroupNew = CharacterGroupNew;

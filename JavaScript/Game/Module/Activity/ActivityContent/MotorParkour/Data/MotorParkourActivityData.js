@@ -31,7 +31,8 @@ class MotorParkourActivityData extends ActivityData_1.ActivityBaseData {
         return !0
     }
     XTf() {
-        for (const e of ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourLevelByActivityId(this.Id)) {
+        for (const e of ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourLevelByActivityId(this
+                .Id)) {
             var t = new MotorParkourLevelData_1.MotorParkourLevelData(e);
             this.KTf.set(e.Id, t), this.dQa.push(t)
         }
@@ -43,7 +44,8 @@ class MotorParkourActivityData extends ActivityData_1.ActivityBaseData {
             var e = r.$If,
                 e = this.KTf.get(e);
             if (!e) return;
-            e.UpdateTaskStatus(r.WIf), e.UnlockTime = MathUtils_1.MathUtils.LongToNumber(r.yzs), e.BestRecordTime = r.QIf
+            e.UpdateTaskStatus(r.WIf), e.UnlockTime = MathUtils_1.MathUtils.LongToNumber(r.yzs), e
+                .BestRecordTime = r.QIf
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }

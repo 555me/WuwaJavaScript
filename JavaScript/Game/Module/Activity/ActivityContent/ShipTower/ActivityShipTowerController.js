@@ -38,9 +38,11 @@ class ActivityShipTowerController extends ActivityControllerBase_1.ActivityContr
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenActivityViewShipTower, this.J7_)
     }
     static RefreshActivityRedDot() {
-        ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_SlashAndTowerLevelPlay).forEach(e => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id)
-        })
+        ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks
+                .Proto_SlashAndTowerLevelPlay)
+            .forEach(e => {
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id)
+            })
     }
 }
 exports.ActivityShipTowerController = ActivityShipTowerController;

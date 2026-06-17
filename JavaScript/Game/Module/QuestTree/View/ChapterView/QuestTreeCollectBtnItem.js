@@ -10,7 +10,11 @@ class QuestTreeCollectBtnItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.Pe = e, this.aKd = () => {
             var e = this.Pe.GetAcceptableNodeList();
-            0 !== e.length && (ControllerHolder_1.ControllerHolder.QuestTreeController.OpenAvailableListView(e), this.GetItem(2).SetUIActive(!1), (e = new LogReportDefine_1.QuestTreeClickAcceptableLogEvent).i_chapter_id = this.Pe.Id, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
+            0 !== e.length && (ControllerHolder_1.ControllerHolder.QuestTreeController
+                .OpenAvailableListView(e), this.GetItem(2)
+                .SetUIActive(!1), (e = new LogReportDefine_1.QuestTreeClickAcceptableLogEvent)
+                .i_chapter_id = this.Pe.Id, ControllerHolder_1.ControllerHolder.LogReportController
+                .LogReport(e))
         }
     }
     OnRegisterComponent() {
@@ -26,8 +30,10 @@ class QuestTreeCollectBtnItem extends UiPanelBase_1.UiPanelBase {
         this.Refresh()
     }
     Refresh() {
-        var e = this.Pe.GetAcceptableNodeList().some(e => e.HasNewTag());
-        this.GetItem(2).SetUIActive(e)
+        var e = this.Pe.GetAcceptableNodeList()
+            .some(e => e.HasNewTag());
+        this.GetItem(2)
+            .SetUIActive(e)
     }
     RefreshByData(e) {
         this.Pe = e, this.Refresh()

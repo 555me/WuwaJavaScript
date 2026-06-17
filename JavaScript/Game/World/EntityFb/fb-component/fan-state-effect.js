@@ -12,10 +12,12 @@ class FanStateEffect {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFanStateEffect(t, e) {
-        return (e || new FanStateEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FanStateEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFanStateEffect(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FanStateEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FanStateEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityState(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class FanStateEffect {
     }
     effectConfig(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new fan_effect_config_js_1.FanEffectConfig).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new fan_effect_config_js_1.FanEffectConfig)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startFanStateEffect(t) {
         t.startObject(2)

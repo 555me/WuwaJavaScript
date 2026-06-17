@@ -23,13 +23,15 @@ class MotorFramePart {
         return GameUtils_1.GameUtils.ConvertToArray(this.editcameraidsLength(), this.editcameraids, this)
     }
     get EditDetailCameraIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.editdetailcameraidsLength(), this.editdetailcameraids, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.editdetailcameraidsLength(), this.editdetailcameraids,
+            this)
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsMotorFramePart(t, i) {
-        return (i || new MotorFramePart).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MotorFramePart)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -38,7 +40,8 @@ class MotorFramePart {
     icon(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetCameraidsAt(t) {
         return this.cameraids(t)
@@ -46,7 +49,8 @@ class MotorFramePart {
     cameraids(t, i) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     cameraidsLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -58,7 +62,8 @@ class MotorFramePart {
     detailcameraids(t, i) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     detailcameraidsLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -70,7 +75,8 @@ class MotorFramePart {
     editcameraids(t, i) {
         var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     editcameraidsLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -82,7 +88,8 @@ class MotorFramePart {
     editdetailcameraids(t, i) {
         var s = this.J7.__offset(this.z7, 14),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     editdetailcameraidsLength() {
         var t = this.J7.__offset(this.z7, 14);

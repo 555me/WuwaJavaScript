@@ -28,5 +28,6 @@ class NormalLoadingViewGlobalData {
     static ResetNotifyCloseView() {
         this.Evi = !1
     }
-}(exports.NormalLoadingViewGlobalData = NormalLoadingViewGlobalData).vvi = void 0, NormalLoadingViewGlobalData.Mvi = void 0, NormalLoadingViewGlobalData.Evi = !1;
+}(exports.NormalLoadingViewGlobalData = NormalLoadingViewGlobalData)
+.vvi = void 0, NormalLoadingViewGlobalData.Mvi = void 0, NormalLoadingViewGlobalData.Evi = !1;
 //# sourceMappingURL=NormalLoadingViewGlobalData.js.map

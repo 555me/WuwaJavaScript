@@ -1,7 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.LevelConditionOnTrapDefenseMainLevelViewOpen = exports.LevelConditionCheckTrapDefenseMachineLevel = exports.LevelConditionCheckTrapDefenseTalentUnlock = exports.LevelConditionOnTrapDefenseBuildingDevelopBottomLayoutShow = exports.LevelConditionOnTrapDefenseDeployingBuilding = exports.LevelConditionOnTrapDefenseBuildingDevelopPreviewBtnShow = exports.LevelConditionOnTrapDefenseBuffGroupUpgrade = exports.LevelConditionCheckTrapDefenseRogueUnlock = exports.LevelConditionCheckTrapDefenseLevelFinish = exports.LevelConditionOnTrapDefenseMachineCanChooseBranch = exports.LevelConditionOnTrapDefenseAuxiliaryMachineUpgradeToMax = exports.LevelConditionCheckTrapDefenseHasCanUpgradeMachine = exports.LevelConditionCheckTrapDefenseTalentCanUnlock = void 0;
+        value: !0
+    }), exports.LevelConditionOnTrapDefenseMainLevelViewOpen = exports.LevelConditionCheckTrapDefenseMachineLevel =
+    exports.LevelConditionCheckTrapDefenseTalentUnlock = exports
+    .LevelConditionOnTrapDefenseBuildingDevelopBottomLayoutShow = exports.LevelConditionOnTrapDefenseDeployingBuilding =
+    exports.LevelConditionOnTrapDefenseBuildingDevelopPreviewBtnShow = exports
+    .LevelConditionOnTrapDefenseBuffGroupUpgrade = exports.LevelConditionCheckTrapDefenseRogueUnlock = exports
+    .LevelConditionCheckTrapDefenseLevelFinish = exports.LevelConditionOnTrapDefenseMachineCanChooseBranch = exports
+    .LevelConditionOnTrapDefenseAuxiliaryMachineUpgradeToMax = exports
+    .LevelConditionCheckTrapDefenseHasCanUpgradeMachine = exports.LevelConditionCheckTrapDefenseTalentCanUnlock =
+    void 0;
 const ModelManager_1 = require("../../Manager/ModelManager"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCheckTrapDefenseTalentCanUnlock extends LevelGeneralBase_1.LevelConditionBase {
@@ -24,7 +32,8 @@ class LevelConditionOnTrapDefenseAuxiliaryMachineUpgradeToMax extends LevelGener
         return !!a && a.GetHasBranch() && a.GetIsUnlock() && !a.IsBuilding
     }
 }
-exports.LevelConditionOnTrapDefenseAuxiliaryMachineUpgradeToMax = LevelConditionOnTrapDefenseAuxiliaryMachineUpgradeToMax;
+exports.LevelConditionOnTrapDefenseAuxiliaryMachineUpgradeToMax =
+    LevelConditionOnTrapDefenseAuxiliaryMachineUpgradeToMax;
 class LevelConditionOnTrapDefenseMachineCanChooseBranch extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n, ...a) {
         a = a[0];
@@ -36,7 +45,11 @@ class LevelConditionCheckTrapDefenseLevelFinish extends LevelGeneralBase_1.Level
     Check(e, n) {
         const a = Number(e.LimitParams.get("TargetLevelId"));
         var r;
-        return !(!a || isNaN(a)) && (e = ModelManager_1.ModelManager.TrapDefenseModel.LevelModeData.LevelDataList.find(e => e.Id === a)?.IsPassed ?? !1, r = ModelManager_1.ModelManager.TrapDefenseModel.RougeModeData.LevelDataList.find(e => e.Id === a)?.IsPassed ?? !1, e || r)
+        return !(!a || isNaN(a)) && (e = ModelManager_1.ModelManager.TrapDefenseModel.LevelModeData
+            .LevelDataList.find(e => e.Id === a)
+            ?.IsPassed ?? !1, r = ModelManager_1.ModelManager.TrapDefenseModel.RougeModeData.LevelDataList
+            .find(e => e.Id === a)
+            ?.IsPassed ?? !1, e || r)
     }
 }
 exports.LevelConditionCheckTrapDefenseLevelFinish = LevelConditionCheckTrapDefenseLevelFinish;
@@ -59,7 +72,8 @@ class LevelConditionOnTrapDefenseBuildingDevelopPreviewBtnShow extends LevelGene
         return a
     }
 }
-exports.LevelConditionOnTrapDefenseBuildingDevelopPreviewBtnShow = LevelConditionOnTrapDefenseBuildingDevelopPreviewBtnShow;
+exports.LevelConditionOnTrapDefenseBuildingDevelopPreviewBtnShow =
+    LevelConditionOnTrapDefenseBuildingDevelopPreviewBtnShow;
 class LevelConditionOnTrapDefenseDeployingBuilding extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n, ...a) {
         e = Number(e.LimitParams.get("MachineId"));
@@ -73,11 +87,14 @@ class LevelConditionOnTrapDefenseBuildingDevelopBottomLayoutShow extends LevelGe
         return a
     }
 }
-exports.LevelConditionOnTrapDefenseBuildingDevelopBottomLayoutShow = LevelConditionOnTrapDefenseBuildingDevelopBottomLayoutShow;
+exports.LevelConditionOnTrapDefenseBuildingDevelopBottomLayoutShow =
+    LevelConditionOnTrapDefenseBuildingDevelopBottomLayoutShow;
 class LevelConditionCheckTrapDefenseTalentUnlock extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
         e = Number(e.LimitParams.get("TalentId"));
-        return !(!e || isNaN(e)) && (ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.NodeIdMap.get(e)?.IsUnlock ?? !1)
+        return !(!e || isNaN(e)) && (ModelManager_1.ModelManager.TrapDefenseModel.TalentTreeData.NodeIdMap.get(
+                e)
+            ?.IsUnlock ?? !1)
     }
 }
 exports.LevelConditionCheckTrapDefenseTalentUnlock = LevelConditionCheckTrapDefenseTalentUnlock;

@@ -14,24 +14,26 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class BossRushRewardView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.mll = void 0, this.dll = void 0, this.H3e = void 0, this.pyn = void 0, this.SPe = void 0, this.Cll = () => {
-            var e = new BossRushRewardTabItem;
-            return e.SetClickCallBack(this.gll), e
-        }, this.pll = () => {
-            return new BossRushRewardItem
-        }, this.gll = e => {
-            this.dll?.SetToggleUnCheck(), this.dll = e, this.Z3e()
-        }, this.Z3e = () => {
-            var e = [];
-            for (const s of this.pyn.GetTabRewardData(this.dll?.GetTab()?.TabId ?? 0)) {
-                var t = new RewardContentData;
-                t.RewardData = s, e.push(t)
+        super(...arguments), this.mll = void 0, this.dll = void 0, this.H3e = void 0, this.pyn = void 0, this
+            .SPe = void 0, this.Cll = () => {
+                var e = new BossRushRewardTabItem;
+                return e.SetClickCallBack(this.gll), e
+            }, this.pll = () => {
+                return new BossRushRewardItem
+            }, this.gll = e => {
+                this.dll?.SetToggleUnCheck(), this.dll = e, this.Z3e()
+            }, this.Z3e = () => {
+                var e = [];
+                for (const s of this.pyn.GetTabRewardData(this.dll?.GetTab()
+                        ?.TabId ?? 0)) {
+                    var t = new RewardContentData;
+                    t.RewardData = s, e.push(t)
+                }
+                this.H3e?.RefreshByData(e, void 0, !0);
+                var i = this.mll?.GetLayoutItemList();
+                if (i)
+                    for (const r of i) r.RefreshRedDot()
             }
-            this.H3e?.RefreshByData(e, void 0, !0);
-            var i = this.mll?.GetLayoutItemList();
-            if (i)
-                for (const r of i) r.RefreshRedDot()
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -48,8 +50,11 @@ class BossRushRewardView extends UiTabViewBase_1.UiTabViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BossRefreshBossRushReward, this.Z3e)
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.mll = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.Cll), this.H3e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.pll);
-        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ModelManager_1.ModelManager.BossRushModel.CurrentSelectActivityId);
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.mll = new GenericLayout_1
+            .GenericLayout(this.GetVerticalLayout(0), this.Cll), this.H3e = new GenericLayout_1.GenericLayout(
+                this.GetVerticalLayout(2), this.pll);
+        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ModelManager_1.ModelManager
+            .BossRushModel.CurrentSelectActivityId);
         this.pyn = e
     }
     OnBeforeShow() {
@@ -81,22 +86,27 @@ class BossRushRewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, i) {
-        this.PB_ = e, 0 === i ? (this.ClickCallBack?.(this), this.GetExtendToggle(0).SetToggleState(1)) : this.SetToggleUnCheck();
+        this.PB_ = e, 0 === i ? (this.ClickCallBack?.(this), this.GetExtendToggle(0)
+            .SetToggleState(1)) : this.SetToggleUnCheck();
         i = e;
-        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.TabTitle), this.SetTextureByPath(i.Texture, this.GetTexture(2)), this.RefreshRedDot())
+        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.TabTitle), this.SetTextureByPath(i.Texture,
+            this.GetTexture(2)), this.RefreshRedDot())
     }
     RefreshRedDot() {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.PB_.ActivityId).GetTabRedDotState(this.PB_.TabId);
+        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.PB_.ActivityId)
+            .GetTabRedDotState(this.PB_.TabId);
         this.SetRedDotActive(e)
     }
     SetToggleUnCheck() {
-        this.GetExtendToggle(0).SetToggleState(0)
+        this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     GetTab() {
         return this.PB_
     }
     SetRedDotActive(e) {
-        this.GetItem(3)?.SetUIActive(e)
+        this.GetItem(3)
+            ?.SetUIActive(e)
     }
 }
 class RewardContentData {
@@ -129,8 +139,14 @@ class BossRushRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.W2e)
     }
     Refresh(e, t, i) {
-        e = (this.$Tt = e).RewardData;
-        e.NameTextArgs && (this.GetText(1).SetText(e.NameTextArgs[0] + "/" + e.NameTextArgs[1]), this.GetText(0).SetText(e.NameText ?? "")), this.GetButton(4).RootUIComp.SetUIActive(1 === e.RewardState), this.GetItem(5)?.SetUIActive(0 === e.RewardState), this.GetItem(6)?.SetUIActive(2 === e.RewardState), this.s4e?.RefreshByData(e.RewardList ?? [])
+        e = (this.$Tt = e)
+            .RewardData;
+        e.NameTextArgs && (this.GetText(1)
+                .SetText(e.NameTextArgs[0] + "/" + e.NameTextArgs[1]), this.GetText(0)
+                .SetText(e.NameText ?? "")), this.GetButton(4)
+            .RootUIComp.SetUIActive(1 === e.RewardState), this.GetItem(5)
+            ?.SetUIActive(0 === e.RewardState), this.GetItem(6)
+            ?.SetUIActive(2 === e.RewardState), this.s4e?.RefreshByData(e.RewardList ?? [])
     }
 }
 //# sourceMappingURL=BossRushRewardView.js.map

@@ -15,7 +15,9 @@ class FbCloseSkiConfig {
     }
     get Target() {
         var t, i;
-        return !this.ldh && (this.ldh = !0, t = this.FbDataInternal.targetType(), i = UnionTargetEntityHelper_1.UnionTargetEntityHelper.GetUnionTargetEntityObject(t)) && (this.NHo = UnionTargetEntityHelper_1.UnionTargetEntityHelper.ReadUnionTargetEntity(t, this.FbDataInternal.target(i))), this.NHo
+        return !this.ldh && (this.ldh = !0, t = this.FbDataInternal.targetType(), i = UnionTargetEntityHelper_1
+            .UnionTargetEntityHelper.GetUnionTargetEntityObject(t)) && (this.NHo = UnionTargetEntityHelper_1
+            .UnionTargetEntityHelper.ReadUnionTargetEntity(t, this.FbDataInternal.target(i))), this.NHo
     }
 }
 exports.FbCloseSkiConfig = FbCloseSkiConfig;

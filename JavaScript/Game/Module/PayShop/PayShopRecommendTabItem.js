@@ -19,11 +19,13 @@ class PayShopRecommendTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetExtendToggle(0).SetToggleState(0)
+        super.OnStart(), this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     OnUpdateTabIcon(e) {}
     OnSetToggleState(e, t) {
-        this.GetExtendToggle(0).SetToggleState(e, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(e, t)
     }
     GetTabToggle() {
         return this.GetExtendToggle(0)

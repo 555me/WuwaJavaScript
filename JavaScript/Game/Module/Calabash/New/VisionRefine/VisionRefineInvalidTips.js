@@ -15,7 +15,8 @@ class VisionRefineInvalidTips extends UiPanelBase_1.UiPanelBase {
     }
     RefreshExternalByData(i) {
         var e = this.GetText(1);
-        i.LockDescriptionTextId ? (e?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(e, i.LockDescriptionTextId, i.LockDescriptionTextArgs)) : e?.SetUIActive(!1)
+        i.LockDescriptionTextId ? (e?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(e, i
+            .LockDescriptionTextId, i.LockDescriptionTextArgs)) : e?.SetUIActive(!1)
     }
 }
 exports.VisionRefineInvalidTips = VisionRefineInvalidTips;

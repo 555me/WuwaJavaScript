@@ -19,31 +19,34 @@ const SCALE_TOLERATION = .003,
     LERP_ANIM_TIME = 200;
 class MonsterNpcAttackHeadState extends HeadStateViewBase_1.HeadStateViewBase {
     constructor() {
-        super(...arguments), this.HeadStateData = void 0, this.SPe = void 0, this.mkn = new BuffItemContainer_1.BuffItemContainer, this.YCd = new MonsterNpcAttackMachine_1.MonsterNpcAttackMachine, this.nnt = 0, this.pnt = 0, this.zCd = 0, this.OnAddOrRemoveBuff = (t, e, i, s) => {
-            this.HeadStateData.GetEntityId() === t && (i ? this.mkn.AddBuffByCue(e, s, !0) : this.mkn.RemoveBuffByCue(e, s, !0))
-        }, this.OnShieldChanged = t => {
-            this.RefreshHpAndShield(!0)
-        }, this.OnLevelChanged = (t, e, i) => {
-            this.Olt()
-        }, this.OnRoleLevelChange = (t, e, i) => {
-            this.Olt()
-        }, this.OnChangeTeam = () => {
-            this.Olt()
-        }, this.JCd = (t, e, i) => {
-            this.ZCd(!0)
-        }, this.epd = (t, e) => {
-            this.tpd(e)
-        }, this.ipd = (t, e) => {
-            this.rpd(e)
-        }, this.opd = (t, e) => {
-            this.npd(e)
-        }, this.spd = (t, e) => {
-            this.apd(e)
-        }, this.hpd = (t, e) => {
-            this.lpd(e)
-        }, this._pd = (t, e) => {
-            this.upd(e)
-        }, this.Hnt = new Map
+        super(...arguments), this.HeadStateData = void 0, this.SPe = void 0, this.mkn = new BuffItemContainer_1
+            .BuffItemContainer, this.YCd = new MonsterNpcAttackMachine_1.MonsterNpcAttackMachine, this.nnt = 0,
+            this.pnt = 0, this.zCd = 0, this.OnAddOrRemoveBuff = (t, e, i, s) => {
+                this.HeadStateData.GetEntityId() === t && (i ? this.mkn.AddBuffByCue(e, s, !0) : this.mkn
+                    .RemoveBuffByCue(e, s, !0))
+            }, this.OnShieldChanged = t => {
+                this.RefreshHpAndShield(!0)
+            }, this.OnLevelChanged = (t, e, i) => {
+                this.Olt()
+            }, this.OnRoleLevelChange = (t, e, i) => {
+                this.Olt()
+            }, this.OnChangeTeam = () => {
+                this.Olt()
+            }, this.JCd = (t, e, i) => {
+                this.ZCd(!0)
+            }, this.epd = (t, e) => {
+                this.tpd(e)
+            }, this.ipd = (t, e) => {
+                this.rpd(e)
+            }, this.opd = (t, e) => {
+                this.npd(e)
+            }, this.spd = (t, e) => {
+                this.apd(e)
+            }, this.hpd = (t, e) => {
+                this.lpd(e)
+            }, this._pd = (t, e) => {
+                this.upd(e)
+            }, this.Hnt = new Map
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -77,13 +80,26 @@ class MonsterNpcAttackHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         ], this.ScaleToleration = SCALE_TOLERATION
     }
     ActiveBattleHeadState(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[MonsterNpcAttackHeadState]激活血条"), super.ActiveBattleHeadState(t), this.o1t(), this.RefreshHpAndShield(), this.Olt(), this.RefreshHeadStateRotation(), this.klt(), this.Flt(), this.Vlt(), this.tst(), this.Hlt(), this.ZCd(!1), this.tpd(), this.rpd(), this.npd(), this.apd(), this.lpd(), this.upd()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[MonsterNpcAttackHeadState]激活血条"), super
+            .ActiveBattleHeadState(t), this.o1t(), this.RefreshHpAndShield(), this.Olt(), this
+            .RefreshHeadStateRotation(), this.klt(), this.Flt(), this.Vlt(), this.tst(), this.Hlt(), this.ZCd(!
+                1), this.tpd(), this.rpd(), this.npd(), this.apd(), this.lpd(), this.upd()
     }
     OnStart() {
-        this.Qnt(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.nnt = CommonParamById_1.configCommonParamById.GetIntConfig("HitLargeBufferPercent") / 1e4, this.pnt = this.GetSprite(2).GetParentAsUIItem().GetWidth(), this.GetItem(21)?.SetUIActive(!1), this.GetUiNiagara(16)?.SetUIActive(!1), this.GetUiNiagara(18)?.SetUIActive(!1), this.GetUiNiagara(17)?.SetUIActive(!1), this.GetUiNiagara(19)?.SetUIActive(!1), this.mkn.Init(this.GetItem(8), void 0, !0)
+        this.Qnt(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.nnt =
+            CommonParamById_1.configCommonParamById.GetIntConfig("HitLargeBufferPercent") / 1e4, this.pnt = this
+            .GetSprite(2)
+            .GetParentAsUIItem()
+            .GetWidth(), this.GetItem(21)
+            ?.SetUIActive(!1), this.GetUiNiagara(16)
+            ?.SetUIActive(!1), this.GetUiNiagara(18)
+            ?.SetUIActive(!1), this.GetUiNiagara(17)
+            ?.SetUIActive(!1), this.GetUiNiagara(19)
+            ?.SetUIActive(!1), this.mkn.Init(this.GetItem(8), void 0, !0)
     }
     OnBeforeDestroy() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[MonsterNpcAttackHeadState]销毁血条"), this.SPe.Clear(), this.SPe = void 0
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[MonsterNpcAttackHeadState]销毁血条"), this.SPe
+            .Clear(), this.SPe = void 0
     }
     ResetBattleHeadState() {
         this.mkn.ClearAll(), super.ResetBattleHeadState()
@@ -92,23 +108,28 @@ class MonsterNpcAttackHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         return "UiItem_EnergyBarAogusita"
     }
     OnRefresh(t, e, i) {
-        super.OnRefresh(t, e, i), this.IsActivated && (this.klt(), this.Flt(), this.Vlt(), this.jlt(i), this.cpd(i))
+        super.OnRefresh(t, e, i), this.IsActivated && (this.klt(), this.Flt(), this.Vlt(), this.jlt(i), this
+            .cpd(i))
     }
     tst() {
         var t;
-        this.HeadStateData ? (t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(this.HeadStateData.GetEntityId()), this.mkn.RefreshBuff(t)) : this.mkn.ClearAll()
+        this.HeadStateData ? (t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(this.HeadStateData
+            .GetEntityId()), this.mkn.RefreshBuff(t)) : this.mkn.ClearAll()
     }
     klt() {
         var t = this.IsDetailVisible();
-        this.GetItem(5).SetUIActive(t)
+        this.GetItem(5)
+            .SetUIActive(t)
     }
     Flt() {
         var t = this.IsLevelTextVisible();
-        this.GetText(4).SetUIActive(t)
+        this.GetText(4)
+            .SetUIActive(t)
     }
     Vlt() {
         var t = this.IsBuffVisible();
-        this.GetItem(8).SetUIActive(t)
+        this.GetItem(8)
+            .SetUIActive(t)
     }
     jlt(t) {
         this.IsBuffVisible() && this.mkn.Tick(t)
@@ -118,23 +139,27 @@ class MonsterNpcAttackHeadState extends HeadStateViewBase_1.HeadStateViewBase {
     }
     o1t() {
         var t = this.HeadStateData.ActorComponent;
-        (0, RegisterComponent_1.isComponentInstance)(t, 3) && t.HalfHeight > this.HeadStateData.CommonParam.OutMonsterHalfHeight && (this.NeedCorrectionOutside = !0)
+        (0, RegisterComponent_1.isComponentInstance)(t, 3) && t.HalfHeight > this.HeadStateData.CommonParam
+            .OutMonsterHalfHeight && (this.NeedCorrectionOutside = !0)
     }
     RefreshHpAndShield(t = !1) {
         var [e, i] = this.GetHpAndShieldPercent();
-        this.Cst(e), this.gst(i), t ? (e < this.CurrentBarPercent && (this.CurrentBarPercent, this.nnt), this.PlayBarAnimation(e)) : this.StopBarLerpAnimation()
+        this.Cst(e), this.gst(i), t ? (e < this.CurrentBarPercent && (this.CurrentBarPercent, this.nnt), this
+            .PlayBarAnimation(e)) : this.StopBarLerpAnimation()
     }
     OnBeginBarAnimation(t) {
         this.ast(t)
     }
     StopBarLerpAnimation() {
-        super.StopBarLerpAnimation(), this.GetSprite(1).SetUIActive(!1)
+        super.StopBarLerpAnimation(), this.GetSprite(1)
+            .SetUIActive(!1)
     }
     OnLerpBarBufferPercent(t) {
         this.ast(t)
     }
     Cst(t) {
-        this.GetSprite(0).SetFillAmount(t)
+        this.GetSprite(0)
+            .SetFillAmount(t)
     }
     ast(t) {
         var e = this.GetSprite(1),
@@ -146,24 +171,39 @@ class MonsterNpcAttackHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         0 < t ? (e.SetFillAmount(t), e.SetUIActive(!0)) : e.SetUIActive(!1)
     }
     BindCallback() {
-        super.BindCallback(), this.HeadStateData.BindOnSpecialEnergy4Changed(this.JCd), this.HeadStateData.BindOnSlowChargeStateChanged(this.epd), this.HeadStateData.BindOnFastChargeStateChanged(this.ipd), this.HeadStateData.BindOnAttackReadyStateChanged(this.opd), this.HeadStateData.BindOnAttackBeginStateChanged(this.spd), this.HeadStateData.BindOnAttackEndStateChanged(this.hpd), this.HeadStateData.BindOnAttackBrokenStateChanged(this._pd)
+        super.BindCallback(), this.HeadStateData.BindOnSpecialEnergy4Changed(this.JCd), this.HeadStateData
+            .BindOnSlowChargeStateChanged(this.epd), this.HeadStateData.BindOnFastChargeStateChanged(this.ipd),
+            this.HeadStateData.BindOnAttackReadyStateChanged(this.opd), this.HeadStateData
+            .BindOnAttackBeginStateChanged(this.spd), this.HeadStateData.BindOnAttackEndStateChanged(this.hpd),
+            this.HeadStateData.BindOnAttackBrokenStateChanged(this._pd)
     }
     OnHealthChanged() {
         this.RefreshHpAndShield(!0)
     }
     Olt() {
         var t, e, i;
-        this.HeadStateData && (t = this.GetLevel(), e = this.GetText(4), i = ConfigManager_1.ConfigManager.BattleUiConfig.GetThreadColor(t, this.HeadStateData.Camp), e.SetColor(UE.Color.FromHex(i)), LguiUtil_1.LguiUtil.SetLocalText(e, "LevelShow", t))
+        this.HeadStateData && (t = this.GetLevel(), e = this.GetText(4), i = ConfigManager_1.ConfigManager
+            .BattleUiConfig.GetThreadColor(t, this.HeadStateData.Camp), e.SetColor(UE.Color.FromHex(i)),
+            LguiUtil_1.LguiUtil.SetLocalText(e, "LevelShow", t))
     }
     RefreshOnCampChanged() {
         this.Olt(), this.Hlt()
     }
     Hlt() {
         var t = this.GetHpColor();
-        t && (t = UE.Color.FromHex(t), this.GetSprite(0)?.SetColor(t))
+        t && (t = UE.Color.FromHex(t), this.GetSprite(0)
+            ?.SetColor(t))
     }
     Mic(t) {
-        t <= 0 ? this.GetItem(21)?.SetUIActive(!1) : (this.GetItem(21)?.SetUIActive(!0), this.GetSlider(10)?.SetValue(t), this.GetSlider(12)?.SetValue(t), 1 <= this.zCd && (this.GetUiNiagara(16)?.SetUIActive(!1), this.GetUiNiagara(18)?.SetUIActive(!1), this.GetUiNiagara(17)?.SetUIActive(!1), this.GetUiNiagara(19)?.SetUIActive(!1)))
+        t <= 0 ? this.GetItem(21)
+            ?.SetUIActive(!1) : (this.GetItem(21)
+                ?.SetUIActive(!0), this.GetSlider(10)
+                ?.SetValue(t), this.GetSlider(12)
+                ?.SetValue(t), 1 <= this.zCd && (this.GetUiNiagara(16)
+                    ?.SetUIActive(!1), this.GetUiNiagara(18)
+                    ?.SetUIActive(!1), this.GetUiNiagara(17)
+                    ?.SetUIActive(!1), this.GetUiNiagara(19)
+                    ?.SetUIActive(!1)))
     }
     ZCd(t) {
         var e = this.HeadStateData.GetAttributeCurrentValueById(EAttributeId.Proto_SpecialEnergy4),
@@ -172,14 +212,23 @@ class MonsterNpcAttackHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         e !== this.zCd && (this.zCd = e, this.YCd.SetTargetPercent(e, t ? LERP_ANIM_TIME : 0))
     }
     tpd(t) {
-        t ?? this.HeadStateData.ContainsTagById(792676641) ? this.dpd() || (this.GetUiNiagara(16)?.SetUIActive(!0), this.GetUiNiagara(18)?.SetUIActive(!0)) : (this.GetUiNiagara(16)?.SetUIActive(!1), this.GetUiNiagara(18)?.SetUIActive(!1))
+        t ?? this.HeadStateData.ContainsTagById(792676641) ? this.dpd() || (this.GetUiNiagara(16)
+            ?.SetUIActive(!0), this.GetUiNiagara(18)
+            ?.SetUIActive(!0)) : (this.GetUiNiagara(16)
+            ?.SetUIActive(!1), this.GetUiNiagara(18)
+            ?.SetUIActive(!1))
     }
     rpd(t) {
-        t ?? this.HeadStateData.ContainsTagById(-325960901) ? this.dpd() || (this.GetUiNiagara(17)?.SetUIActive(!0), this.GetUiNiagara(19)?.SetUIActive(!0)) : (this.GetUiNiagara(17)?.SetUIActive(!1), this.GetUiNiagara(19)?.SetUIActive(!1))
+        t ?? this.HeadStateData.ContainsTagById(-325960901) ? this.dpd() || (this.GetUiNiagara(17)
+            ?.SetUIActive(!0), this.GetUiNiagara(19)
+            ?.SetUIActive(!0)) : (this.GetUiNiagara(17)
+            ?.SetUIActive(!1), this.GetUiNiagara(19)
+            ?.SetUIActive(!1))
     }
     npd(t) {
         t = t ?? this.HeadStateData.ContainsTagById(314261857);
-        this.GetItem(20)?.SetUIActive(t), t ? this.bnt(25) : (this.Gnt(25), this.bnt(26))
+        this.GetItem(20)
+            ?.SetUIActive(t), t ? this.bnt(25) : (this.Gnt(25), this.bnt(26))
     }
     apd(t) {
         t ?? this.HeadStateData.ContainsTagById(1921770646) ? this.bnt(22) : this.Gnt(22)
@@ -198,7 +247,9 @@ class MonsterNpcAttackHeadState extends HeadStateViewBase_1.HeadStateViewBase {
     }
     Est(t) {
         var e = [],
-            i = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
+            i = this.GetItem(t)
+            .GetOwner()
+            .K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
             s = i.Num();
         for (let t = 0; t < s; t++) e.push(i.Get(t));
         this.Hnt.set(t, e)

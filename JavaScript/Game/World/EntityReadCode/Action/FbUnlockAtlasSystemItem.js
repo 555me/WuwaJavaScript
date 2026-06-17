@@ -15,7 +15,11 @@ class FbUnlockAtlasSystemItem {
     }
     get UnlockOption() {
         var t, s;
-        return !this.eyh && (this.eyh = !0, t = this.FbDataInternal.unlockOptionType(), s = UnionUnlockAtlasSystemOptionHelper_1.UnionUnlockAtlasSystemOptionHelper.GetUnionUnlockAtlasSystemOptionObject(t)) && (this.tyh = UnionUnlockAtlasSystemOptionHelper_1.UnionUnlockAtlasSystemOptionHelper.ReadUnionUnlockAtlasSystemOption(t, this.FbDataInternal.unlockOption(s))), this.tyh
+        return !this.eyh && (this.eyh = !0, t = this.FbDataInternal.unlockOptionType(), s =
+            UnionUnlockAtlasSystemOptionHelper_1.UnionUnlockAtlasSystemOptionHelper
+            .GetUnionUnlockAtlasSystemOptionObject(t)) && (this.tyh = UnionUnlockAtlasSystemOptionHelper_1
+            .UnionUnlockAtlasSystemOptionHelper.ReadUnionUnlockAtlasSystemOption(t, this.FbDataInternal
+                .unlockOption(s))), this.tyh
     }
 }
 exports.FbUnlockAtlasSystemItem = FbUnlockAtlasSystemItem;

@@ -19,9 +19,11 @@ class GuessJokerCollectCardsAction extends GuessJokerActionBase_1.GuessJokerActi
                     var r = [];
                     for (const n of t.map(e => e.Id)) {
                         var o, i = e.GetCardItemById(n);
-                        i && (o = i.GetPositionType()) !== this.l$t && ((o = e.GetPositionPanel(o)) && o.RemoveCardByCardId(n), r.push(i))
+                        i && (o = i.GetPositionType()) !== this.l$t && ((o = e.GetPositionPanel(o)) && o
+                            .RemoveCardByCardId(n), r.push(i))
                     }
-                    r.sort((e, s) => e.GetGlobalIndex() - s.GetGlobalIndex()), s.AddCardByItemList(r), e.UpdateCardItemsHierarchyIndex();
+                    r.sort((e, s) => e.GetGlobalIndex() - s.GetGlobalIndex()), s.AddCardByItemList(r), e
+                        .UpdateCardItemsHierarchyIndex();
                     for (const c of r) {
                         var a = c.Data;
                         c.CardFlip(1 !== a.GetBelongPlayerType())

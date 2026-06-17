@@ -65,16 +65,19 @@ class ByteBuffer {
         return this.bytes_[offset] | this.bytes_[offset + 1] << 8;
     }
     readInt32(offset) {
-        return this.bytes_[offset] | this.bytes_[offset + 1] << 8 | this.bytes_[offset + 2] << 16 | this.bytes_[offset + 3] << 24;
+        return this.bytes_[offset] | this.bytes_[offset + 1] << 8 | this.bytes_[offset + 2] << 16 | this.bytes_[
+            offset + 3] << 24;
     }
     readUint32(offset) {
         return this.readInt32(offset) >>> 0;
     }
     readInt64(offset) {
-        return BigInt.asIntN(64, BigInt(this.readUint32(offset)) + (BigInt(this.readUint32(offset + 4)) << BigInt(32)));
+        return BigInt.asIntN(64, BigInt(this.readUint32(offset)) + (BigInt(this.readUint32(offset + 4)) << BigInt(
+            32)));
     }
     readUint64(offset) {
-        return BigInt.asUintN(64, BigInt(this.readUint32(offset)) + (BigInt(this.readUint32(offset + 4)) << BigInt(32)));
+        return BigInt.asUintN(64, BigInt(this.readUint32(offset)) + (BigInt(this.readUint32(offset + 4)) << BigInt(
+            32)));
     }
     readFloat32(offset) {
         utils_js_1.int32[0] = this.readInt32(offset);

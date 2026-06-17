@@ -11,10 +11,12 @@ class MorseCode {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsMorseCode(e, t) {
-        return (t || new MorseCode).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new MorseCode)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsMorseCode(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MorseCode).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MorseCode)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class MorseCode {
         return e.endObject()
     }
     static createMorseCode(e, t, s) {
-        return MorseCode.startMorseCode(e), MorseCode.addType(e, t), MorseCode.addMorseCodeId(e, s), MorseCode.endMorseCode(e)
+        return MorseCode.startMorseCode(e), MorseCode.addType(e, t), MorseCode.addMorseCodeId(e, s), MorseCode
+            .endMorseCode(e)
     }
 }
 exports.MorseCode = MorseCode;

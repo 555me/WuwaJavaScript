@@ -37,20 +37,24 @@ class HonamiStoryTechnologyAreaItem extends GridProxyAbstract_1.GridProxyAbstrac
     }
     Refresh(e, r, t) {
         var e = e.NodeIds,
-            t = (t + 1).toString(),
-            o = (this.SetSpriteByPath(StringUtils_1.StringUtils.Format(ROME_ICON_PATH, t, t), this.GetSprite(14), !0), new Array),
+            t = (t + 1)
+            .toString(),
+            o = (this.SetSpriteByPath(StringUtils_1.StringUtils.Format(ROME_ICON_PATH, t, t), this.GetSprite(
+                14), !0), new Array),
             s = new Array;
         for (const a of e) {
             var i = ModelManager_1.ModelManager.HonamiStoryModel.GetTechNodeData(a);
             i && (o.push(i.GetConfig.IndexId), s.push(i))
         }
-        for (let e = 0; e <= 6; e++) this.GetItem(e).SetUIActive(o.includes(e + 1));
+        for (let e = 0; e <= 6; e++) this.GetItem(e)
+            .SetUIActive(o.includes(e + 1));
         this.RefreshArea(s)
     }
     RefreshArea(e) {
         new UiAsyncTask_1.UiAsyncTask("RefreshArea", async () => {
-            await this.RefreshAreaItemAsync(e)
-        }).Run()
+                await this.RefreshAreaItemAsync(e)
+            })
+            .Run()
     }
     async RefreshAreaItemAsync(e) {
         var r = [],
@@ -58,7 +62,9 @@ class HonamiStoryTechnologyAreaItem extends GridProxyAbstract_1.GridProxyAbstrac
         for (const h of e) {
             var o = h.GetConfig.Id,
                 s = this.Kim.get(o);
-            s || (s = new HonamiStoryTechnologyNodeItem_1.HonamiStoryTechnologyNodeItem, this.Kim.set(o, s), r.push(s.CreateThenShowByActorAsync(this.GetItem(h.GetConfig.IndexId - 1).GetOwner()))), t.set(o, h)
+            s || (s = new HonamiStoryTechnologyNodeItem_1.HonamiStoryTechnologyNodeItem, this.Kim.set(o, s), r
+                .push(s.CreateThenShowByActorAsync(this.GetItem(h.GetConfig.IndexId - 1)
+                    .GetOwner()))), t.set(o, h)
         }
         await Promise.all(r);
         var i = [];
@@ -71,7 +77,8 @@ class HonamiStoryTechnologyAreaItem extends GridProxyAbstract_1.GridProxyAbstrac
         for (const m of this.Kim.values()) this.OnAfterRefreshOneNode?.(m)
     }
     CloseLineRight() {
-        this.GetItem(10).SetUIActive(!1)
+        this.GetItem(10)
+            .SetUIActive(!1)
     }
 }
 exports.HonamiStoryTechnologyAreaItem = HonamiStoryTechnologyAreaItem;

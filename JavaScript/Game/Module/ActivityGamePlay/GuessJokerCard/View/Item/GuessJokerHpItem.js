@@ -16,13 +16,18 @@ class GuessJokerHpItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetSprite(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.eGg = !0
+        this.GetSprite(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1), this.eGg = !0
     }
     Refresh(e, t, s) {
-        this.eGg && !e && this.ShowBrokenAnim(), this.GetSprite(0).SetUIActive(e), this.GetItem(1).SetUIActive(!e), this.eGg = e
+        this.eGg && !e && this.ShowBrokenAnim(), this.GetSprite(0)
+            .SetUIActive(e), this.GetItem(1)
+            .SetUIActive(!e), this.eGg = e
     }
     ShowBrokenAnim() {
-        this.SPe || (this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())), this.SPe.PlayLevelSequenceByName("Damage")
+        this.SPe || (this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())), this.SPe
+            .PlayLevelSequenceByName("Damage")
     }
 }
 exports.GuessJokerHpItem = GuessJokerHpItem;

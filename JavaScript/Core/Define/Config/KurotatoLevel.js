@@ -35,7 +35,8 @@ class KurotatoLevel {
         return GameUtils_1.GameUtils.ConvertToArray(this.charactersLength(), this.characters, this)
     }
     get RecommendCharacters() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recommendcharactersLength(), this.recommendcharacters, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendcharactersLength(), this.recommendcharacters,
+            this)
     }
     get SaveWaveIds() {
         return GameUtils_1.GameUtils.ConvertToArray(this.savewaveidsLength(), this.savewaveids, this)
@@ -92,7 +93,8 @@ class KurotatoLevel {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsKurotatoLevel(t, s) {
-        return (s || new KurotatoLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new KurotatoLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -139,7 +141,9 @@ class KurotatoLevel {
     }
     charactersArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRecommendcharactersAt(t) {
         return this.recommendcharacters(t)
@@ -154,7 +158,9 @@ class KurotatoLevel {
     }
     recommendcharactersArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSavewaveidsAt(t) {
         return this.savewaveids(t)
@@ -169,7 +175,9 @@ class KurotatoLevel {
     }
     savewaveidsArray() {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetTargetwaveidsAt(t) {
         return this.targetwaveids(t)
@@ -184,7 +192,9 @@ class KurotatoLevel {
     }
     targetwaveidsArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUnlockcharactersAt(t) {
         return this.unlockcharacters(t)
@@ -199,7 +209,9 @@ class KurotatoLevel {
     }
     unlockcharactersArray() {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUnlockeditemsAt(t) {
         return this.unlockeditems(t)
@@ -214,7 +226,9 @@ class KurotatoLevel {
     }
     unlockeditemsArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUnlockedweaponsAt(t) {
         return this.unlockedweapons(t)
@@ -229,27 +243,33 @@ class KurotatoLevel {
     }
     unlockedweaponsArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     icon(t) {
         var s = this.J7.__offset(this.z7, 34),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     name(t) {
         var s = this.J7.__offset(this.z7, 36),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     picture(t) {
         var s = this.J7.__offset(this.z7, 38),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     number(t) {
         var s = this.J7.__offset(this.z7, 40),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetSpawnpointsAt(t) {
         return this.spawnpoints(t)
@@ -264,17 +284,21 @@ class KurotatoLevel {
     }
     spawnpointsArray() {
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     levelrange(t) {
         var s = this.J7.__offset(this.z7, 44),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     detaildesc(t) {
         var s = this.J7.__offset(this.z7, 46),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetDetaildescparamsAt(t) {
         return this.detaildescparams(t)
@@ -282,7 +306,8 @@ class KurotatoLevel {
     detaildescparams(t, s) {
         var i = this.J7.__offset(this.z7, 48),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     detaildescparamsLength() {
         var t = this.J7.__offset(this.z7, 48);
@@ -294,7 +319,8 @@ class KurotatoLevel {
     targetdesc(t, s) {
         var i = this.J7.__offset(this.z7, 50),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     targetdescLength() {
         var t = this.J7.__offset(this.z7, 50);
@@ -317,7 +343,9 @@ class KurotatoLevel {
     }
     boundcenterArray() {
         var t = this.J7.__offset(this.z7, 54);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     boundradius() {
         var t = this.J7.__offset(this.z7, 56);

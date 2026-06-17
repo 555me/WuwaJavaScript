@@ -12,7 +12,8 @@ class DropCatchStarItemView extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t) {
-        this.GetSprite(1)?.SetUIActive(t)
+        this.GetSprite(1)
+            ?.SetUIActive(t)
     }
 }
 exports.DropCatchStarItemView = DropCatchStarItemView;

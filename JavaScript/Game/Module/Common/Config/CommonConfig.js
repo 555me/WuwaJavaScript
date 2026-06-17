@@ -58,7 +58,11 @@ class CommonConfig extends ConfigBase_1.ConfigBase {
         return LongPressConfigById_1.configLongPressConfigById.GetConfig(e)
     }
     GetDebugGmViewPath(e) {
-        return "GmView" === e ? Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetStringConfig("GmViewPath") : CommonParamById_1.configCommonParamById.GetStringConfig("GmPcViewPath") : "LoginDebugView" === e ? Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetStringConfig("GmLoginViewPath") : CommonParamById_1.configCommonParamById.GetStringConfig("GmPcLoginViewPath") : void 0
+        return "GmView" === e ? Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById
+            .GetStringConfig("GmViewPath") : CommonParamById_1.configCommonParamById.GetStringConfig(
+                "GmPcViewPath") : "LoginDebugView" === e ? Info_1.Info.IsInTouch() ? CommonParamById_1
+            .configCommonParamById.GetStringConfig("GmLoginViewPath") : CommonParamById_1.configCommonParamById
+            .GetStringConfig("GmPcLoginViewPath") : void 0
     }
     GetNewMailGap() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("NewMailGap")
@@ -115,7 +119,9 @@ class CommonConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetStringConfig("GuideOverseaLink") ?? ""
     }
     GetPhantomArenaBattleSpeed() {
-        return CommonParamById_1.configCommonParamById.GetFloatArrayConfig("PhantomArenaBattleSpeed") ?? [1, 1.5, 2]
+        return CommonParamById_1.configCommonParamById.GetFloatArrayConfig("PhantomArenaBattleSpeed") ?? [1,
+            1.5, 2
+        ]
     }
     GetGiftMaxNineNineNine() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("GiftMaxNineNineNine") ?? 0

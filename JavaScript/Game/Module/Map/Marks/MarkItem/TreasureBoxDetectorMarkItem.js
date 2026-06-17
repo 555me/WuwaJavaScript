@@ -19,7 +19,8 @@ class TreasureBoxDetectorMarkItem extends ServerMarkItem_1.ServerMarkItem {
     OnInitialize() {
         super.OnInitialize();
         var e = this.ServerMarkInfo;
-        this.SetTrackData(e.TrackTarget), this.SetConfigId(this.ConfigId), this.MarkItemEntity.ViewLifeCircle.EnableVerticalPointer = !1, this.UpdateVisibleRelativeState()
+        this.SetTrackData(e.TrackTarget), this.SetConfigId(this.ConfigId), this.MarkItemEntity.ViewLifeCircle
+            .EnableVerticalPointer = !1, this.UpdateVisibleRelativeState()
     }
     GetMarkItemViewType() {
         return 26
@@ -32,7 +33,8 @@ class TreasureBoxDetectorMarkItem extends ServerMarkItem_1.ServerMarkItem {
     }
     OnSetConfigId(e) {
         e = ConfigManager_1.ConfigManager.MapConfig.GetTreasureBoxDetectorMarkConfig(e);
-        this.MarkItemEntity.GetOrAddComponent(15).TreasureBoxDetectorMarkConfig = e, this.OnAfterSetConfigId(e)
+        this.MarkItemEntity.GetOrAddComponent(15)
+            .TreasureBoxDetectorMarkConfig = e, this.OnAfterSetConfigId(e)
     }
     SetIsNew(e) {
         this.NDi = e

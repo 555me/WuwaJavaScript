@@ -11,10 +11,12 @@ class TimePathConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTimePathConfig(t, i) {
-        return (i || new TimePathConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TimePathConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTimePathConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TimePathConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TimePathConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     totalTime() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class TimePathConfig {
         return t.endObject()
     }
     static createTimePathConfig(t, i, e) {
-        return TimePathConfig.startTimePathConfig(t), TimePathConfig.addTotalTime(t, i), TimePathConfig.addTimePathCurve(t, e), TimePathConfig.endTimePathConfig(t)
+        return TimePathConfig.startTimePathConfig(t), TimePathConfig.addTotalTime(t, i), TimePathConfig
+            .addTimePathCurve(t, e), TimePathConfig.endTimePathConfig(t)
     }
 }
 exports.TimePathConfig = TimePathConfig;

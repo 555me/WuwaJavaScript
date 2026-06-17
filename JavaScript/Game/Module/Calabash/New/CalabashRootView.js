@@ -33,45 +33,50 @@ const UE = require("ue"),
     ]);
 class CalabashRootView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.yvt = void 0, this.Ivt = void 0, this.Tvt = void 0, this.Lvt = void 0, this.Dvt = !1, this.t5e = 0, this.Rvt = () => {
-            this.g1c() || this.CloseMe()
-        }, this.dpt = () => {
-            HelpController_1.HelpController.OpenHelpById(this.t5e)
-        }, this.Uvt = e => {
-            var t = this.yvt.findIndex(e => "CalabashCollectTabView" === e.ChildViewName),
-                e = {
-                    MonsterId: e
-                };
-            this.Lvt ? (this.Lvt.TabViewName = "CalabashCollectTabView", this.Lvt.Param = e) : this.Lvt = {
-                TabViewName: "CalabashCollectTabView",
-                Param: e
-            }, this.Ivt.SelectToggleByIndex(t)
-        }, this.Avt = e => {
-            var t = this.yvt.findIndex(e => "PhantomBattleFettersTabView" === e.ChildViewName);
-            this.Lvt ? (this.Lvt.TabViewName = "PhantomBattleFettersTabView", this.Lvt.Param = e) : this.Lvt = {
-                TabViewName: "PhantomBattleFettersTabView",
-                Param: e
-            }, this.Ivt.SelectToggleByIndex(t)
-        }, this.fqe = e => new CalabashTabItem_1.CalabashTabItem, this.pqe = e => {
-            var t = this.yvt[e],
-                i = t.ChildViewName,
-                e = this.Ivt.GetTabItemByIndex(e),
-                a = i === this.Lvt?.TabViewName ? this.Lvt?.Param : void 0;
-            this.Tvt.ToggleCallBackNew(t, i, e, a), this.Lvt && (this.Lvt.Param = void 0), this.t5e = viewHelpId.get(i) ?? -1, this.Ivt.SetHelpButtonShowState(0 < this.t5e), this.ZhC(i), this.ShowCostItemCaption([])
-        }, this.yqe = e => {
-            e = this.yvt[e];
-            return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
-        }, this.Bvt = e => {
-            ModelManager_1.ModelManager.CalabashModel.SaveIfSimpleState(!e)
-        }, this.elC = () => {
-            UiManager_1.UiManager.OpenView("PhantomManagerConfigSharePopItem")
-        }, this.Pvt = () => {
-            this.Ivt?.HideItem()
-        }, this.xvt = () => {
-            this.Ivt?.ShowItem()
-        }, this.wvt = e => {
-            e ? this.UiViewSequence.PlaySequence("SwitchA") : this.UiViewSequence.PlaySequence("SwitchB")
-        }
+        super(...arguments), this.yvt = void 0, this.Ivt = void 0, this.Tvt = void 0, this.Lvt = void 0, this
+            .Dvt = !1, this.t5e = 0, this.Rvt = () => {
+                this.g1c() || this.CloseMe()
+            }, this.dpt = () => {
+                HelpController_1.HelpController.OpenHelpById(this.t5e)
+            }, this.Uvt = e => {
+                var t = this.yvt.findIndex(e => "CalabashCollectTabView" === e.ChildViewName),
+                    e = {
+                        MonsterId: e
+                    };
+                this.Lvt ? (this.Lvt.TabViewName = "CalabashCollectTabView", this.Lvt.Param = e) : this.Lvt = {
+                    TabViewName: "CalabashCollectTabView",
+                    Param: e
+                }, this.Ivt.SelectToggleByIndex(t)
+            }, this.Avt = e => {
+                var t = this.yvt.findIndex(e => "PhantomBattleFettersTabView" === e.ChildViewName);
+                this.Lvt ? (this.Lvt.TabViewName = "PhantomBattleFettersTabView", this.Lvt.Param = e) : this
+                    .Lvt = {
+                        TabViewName: "PhantomBattleFettersTabView",
+                        Param: e
+                    }, this.Ivt.SelectToggleByIndex(t)
+            }, this.fqe = e => new CalabashTabItem_1.CalabashTabItem, this.pqe = e => {
+                var t = this.yvt[e],
+                    i = t.ChildViewName,
+                    e = this.Ivt.GetTabItemByIndex(e),
+                    a = i === this.Lvt?.TabViewName ? this.Lvt?.Param : void 0;
+                this.Tvt.ToggleCallBackNew(t, i, e, a), this.Lvt && (this.Lvt.Param = void 0), this.t5e =
+                    viewHelpId.get(i) ?? -1, this.Ivt.SetHelpButtonShowState(0 < this.t5e), this.ZhC(i), this
+                    .ShowCostItemCaption([])
+            }, this.yqe = e => {
+                e = this.yvt[e];
+                return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e
+                    .TabName))
+            }, this.Bvt = e => {
+                ModelManager_1.ModelManager.CalabashModel.SaveIfSimpleState(!e)
+            }, this.elC = () => {
+                UiManager_1.UiManager.OpenView("PhantomManagerConfigSharePopItem")
+            }, this.Pvt = () => {
+                this.Ivt?.HideItem()
+            }, this.xvt = () => {
+                this.Ivt?.ShowItem()
+            }, this.wvt = e => {
+                e ? this.UiViewSequence.PlaySequence("SwitchA") : this.UiViewSequence.PlaySequence("SwitchB")
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -87,32 +92,49 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.JumpToCalabashCollect, this.Uvt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.JumpToPhantomBattleFettersTabView, this.Avt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CalabashEnterInternalView, this.Pvt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CalabashQuitInternalView, this.xvt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshCalabashTabShowState, this.wvt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.JumpToCalabashCollect, this.Uvt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.JumpToPhantomBattleFettersTabView, this.Avt),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CalabashEnterInternalView, this.Pvt),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CalabashQuitInternalView, this.xvt),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshCalabashTabShowState, this.wvt)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.JumpToCalabashCollect, this.Uvt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.JumpToPhantomBattleFettersTabView, this.Avt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CalabashEnterInternalView, this.Pvt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CalabashQuitInternalView, this.xvt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshCalabashTabShowState, this.wvt)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.JumpToCalabashCollect, this.Uvt),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.JumpToPhantomBattleFettersTabView, this
+                .Avt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CalabashEnterInternalView, this
+                .Pvt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CalabashQuitInternalView, this
+                .xvt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshCalabashTabShowState,
+                this.wvt)
     }
     async OnBeforeStartAsync() {
-        this.Dvt = !0, await HandBookController_1.HandBookController.SendIllustratedInfoRequestAsync([1]), ModelManager_1.ModelManager.CalabashModel.CheckSimpleStateSave();
+        this.Dvt = !0, await HandBookController_1.HandBookController.SendIllustratedInfoRequestAsync([1]),
+            ModelManager_1.ModelManager.CalabashModel.CheckSimpleStateSave();
         var e = ModelManager_1.ModelManager.CalabashModel.GetIfSimpleState() ? 0 : 1;
-        this.GetExtendToggle(2)?.SetToggleState(e), this.Lvt = this.OpenParam, this.bvt(), await this.qvt(), this.Gvt()
+        this.GetExtendToggle(2)
+            ?.SetToggleState(e), this.Lvt = this.OpenParam, this.bvt(), await this.qvt(), this.Gvt()
     }
     OnStart() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionRefineSubNeedAck);
         var e = this.Lvt?.TabViewName,
             t = this.Lvt?.Param;
-        "CalabashCollectTabView" === e && t?.OnlyShow && ControllerHolder_1.ControllerHolder.BlackScreenController.AddBlackScreen("None", "CalabashCollectOnlyShow")
+        "CalabashCollectTabView" === e && t?.OnlyShow && ControllerHolder_1.ControllerHolder
+            .BlackScreenController.AddBlackScreen("None", "CalabashCollectOnlyShow")
     }
     bvt() {
         this.yvt = ModelManager_1.ModelManager.CalabashModel?.GetViewTabList()
     }
     ZhC(e) {
         var t = "CalabashCollectTabView" === e || "PhantomManageConfigNewView" === e;
-        this.GetItem(3)?.SetUIActive(t), t && (this.GetExtendToggle(2)?.RootUIComp.SetUIActive("CalabashCollectTabView" === e), this.GetText(5)?.SetUIActive("CalabashCollectTabView" === e), this.GetButton(4)?.RootUIComp.SetUIActive("PhantomManageConfigNewView" === e))
+        this.GetItem(3)
+            ?.SetUIActive(t), t && (this.GetExtendToggle(2)
+                ?.RootUIComp.SetUIActive("CalabashCollectTabView" === e), this.GetText(5)
+                ?.SetUIActive("CalabashCollectTabView" === e), this.GetButton(4)
+                ?.RootUIComp.SetUIActive("PhantomManageConfigNewView" === e))
     }
     async qvt() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.fqe, this.pqe, this.yqe),
-            e = (this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), e, this.Rvt), this.Ivt.SetHelpButtonCallBack(this.dpt), this.yvt.length);
+            e = (this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), e,
+                this.Rvt), this.Ivt.SetHelpButtonCallBack(this.dpt), this.yvt.length);
         await this.Ivt.RefreshTabItemByLengthAsync(e)
     }
     Gvt() {
@@ -122,10 +144,12 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
         const t = this.Lvt?.TabViewName;
         let e = 0;
         var i;
-        e = t ? this.yvt.findIndex(e => e.ChildViewName === t) : (i = this.Ivt.GetSelectedIndex()) !== CommonDefine_1.INVALID_VALUE ? i : 0, this.Ivt.SelectToggleByIndex(e)
+        e = t ? this.yvt.findIndex(e => e.ChildViewName === t) : (i = this.Ivt.GetSelectedIndex()) !==
+            CommonDefine_1.INVALID_VALUE ? i : 0, this.Ivt.SelectToggleByIndex(e)
     }
     K8e() {
-        this.p1c("CalabashLevelUpTabView", "CalabashTab", !0), this.p1c("VisionRecoveryTabView", "VisionRecovery", !0), this.p1c("VisionRefineTabView", "VisionRefine", !0)
+        this.p1c("CalabashLevelUpTabView", "CalabashTab", !0), this.p1c("VisionRecoveryTabView",
+            "VisionRecovery", !0), this.p1c("VisionRefineTabView", "VisionRefine", !0)
     }
     p1c(t, e, i) {
         var a = this.yvt.findIndex(e => e.ChildViewName === t);
@@ -142,25 +166,31 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
         void 0 !== e && e.RemoveAllVisionItemOutside()
     }
     Ovt() {
-        this.p1c("CalabashLevelUpTabView", "CalabashTab", !1), this.p1c("VisionRecoveryTabView", "VisionRecovery", !1), this.p1c("VisionRefineTabView", "VisionRefine", !1)
+        this.p1c("CalabashLevelUpTabView", "CalabashTab", !1), this.p1c("VisionRecoveryTabView",
+            "VisionRecovery", !1), this.p1c("VisionRefineTabView", "VisionRefine", !1)
     }
     OnBeforeDestroy() {
         this.Ivt.Destroy(), this.Tvt.DestroyTabViewComponent()
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        if ("Tab" === e[0]) return this.Tvt.GetCurrentTabView()?.GetGuideUiItemAndUiItemForShowEx(e.slice(1));
+        if ("Tab" === e[0]) return this.Tvt.GetCurrentTabView()
+            ?.GetGuideUiItemAndUiItemForShowEx(e.slice(1));
         const t = Number(e[0]);
-        var i = this.Ivt.GetTabItemByIndex(this.yvt.findIndex(e => e.Id === t))?.GetRootItem();
+        var i = this.Ivt.GetTabItemByIndex(this.yvt.findIndex(e => e.Id === t))
+            ?.GetRootItem();
         if (i) return [i, i];
         Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", e])
     }
     g1c() {
-        if (this.Tvt && "VisionRefineTabView" === this.Tvt.GetCurrentTabViewName()) return this.Tvt.GetCurrentTabView()?.OnClickCloseRoot();
+        if (this.Tvt && "VisionRefineTabView" === this.Tvt.GetCurrentTabViewName()) return this.Tvt
+            .GetCurrentTabView()
+            ?.OnClickCloseRoot();
         return !1
     }
     GetIsVisionRecoveryTabViewOpen() {
         var e = this.Tvt.GetTabViewByTabKey("VisionRecoveryTabView");
-        return void 0 !== e && e.GetRootItem().IsUIActiveSelf()
+        return void 0 !== e && e.GetRootItem()
+            .IsUIActiveSelf()
     }
     ShowCostItemCaption(e) {
         this.Ivt?.SetCurrencyItemList(e)

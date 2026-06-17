@@ -11,10 +11,12 @@ class CheckGuestCharacter {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckGuestCharacter(t, e) {
-        return (e || new CheckGuestCharacter).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckGuestCharacter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckGuestCharacter(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckGuestCharacter).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckGuestCharacter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CheckGuestCharacter {
         return t.endObject()
     }
     static createCheckGuestCharacter(t, e, r) {
-        return CheckGuestCharacter.startCheckGuestCharacter(t), CheckGuestCharacter.addType(t, e), CheckGuestCharacter.addGuestCharacterId(t, r), CheckGuestCharacter.endCheckGuestCharacter(t)
+        return CheckGuestCharacter.startCheckGuestCharacter(t), CheckGuestCharacter.addType(t, e),
+            CheckGuestCharacter.addGuestCharacterId(t, r), CheckGuestCharacter.endCheckGuestCharacter(t)
     }
 }
 exports.CheckGuestCharacter = CheckGuestCharacter;

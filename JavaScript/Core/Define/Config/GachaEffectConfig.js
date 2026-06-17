@@ -45,7 +45,8 @@ class GachaEffectConfig {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsGachaEffectConfig(t, s) {
-        return (s || new GachaEffectConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new GachaEffectConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -62,15 +63,18 @@ class GachaEffectConfig {
     finalshowsequencepath(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     defaultcolor(t) {
         var s = this.J7.__offset(this.z7, 12);
-        return s ? (t || new Color_1.Color).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Color_1.Color)
+            .__init(this.J7.__indirect(this.z7 + s), this.J7) : null
     }
     finalcolor(t) {
         var s = this.J7.__offset(this.z7, 14);
-        return s ? (t || new Color_1.Color).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Color_1.Color)
+            .__init(this.J7.__indirect(this.z7 + s), this.J7) : null
     }
     defaultprocess() {
         var t = this.J7.__offset(this.z7, 16);
@@ -91,7 +95,8 @@ class GachaEffectConfig {
     slidecurveassetpath(t) {
         var s = this.J7.__offset(this.z7, 24),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.GachaEffectConfig = GachaEffectConfig;

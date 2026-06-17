@@ -11,7 +11,8 @@ class WeeklyChallengeTagItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, r) {
-        this.GetText(0).ShowTextNew(e)
+        this.GetText(0)
+            .ShowTextNew(e)
     }
 }
 exports.WeeklyChallengeTagItem = WeeklyChallengeTagItem;

@@ -37,9 +37,12 @@ class MotorcycleDiyStickerItem extends GridProxyAbstract_1.GridProxyAbstract {
                 n = this.GetItem(5),
                 c = this.GetItem(6),
                 h = this.GetItem(7);
-            if (i.SetUIActive(!1), s.SetUIActive(!1), a.SetUIActive(!1), o.SetUIActive(!1), n.SetUIActive(!1), c.SetUIActive(!1), h.SetUIActive(!1), e.StickerId <= 0) {
+            if (i.SetUIActive(!1), s.SetUIActive(!1), a.SetUIActive(!1), o.SetUIActive(!1), n.SetUIActive(!1), c
+                .SetUIActive(!1), h.SetUIActive(!1), e.StickerId <= 0) {
                 s.SetUIActive(!0);
-                s = CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerIcon"), s = (this.SetTextureByPath(s, a), ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultSticker(e.StickerPart));
+                s = CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerIcon"), s = (this
+                    .SetTextureByPath(s, a), ModelManager_1.ModelManager.MotorcycleDiyModel
+                    .IsEquipDefaultSticker(e.StickerPart));
                 c.SetUIActive(s)
             } else {
                 s = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e.StickerId);
@@ -63,8 +66,10 @@ class MotorcycleDiyStickerItem extends GridProxyAbstract_1.GridProxyAbstract {
                 }
                 h.SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewItem(e.StickerId))
             }
-            const M = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerId(e.StickerPart) === e.StickerId ? 1 : 0;
-            this.GetExtendToggle(0).SetToggleState(M, !1)
+            const M = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerId(e.StickerPart) === e
+                .StickerId ? 1 : 0;
+            this.GetExtendToggle(0)
+                .SetToggleState(M, !1)
         }
     }
     OnSelected() {

@@ -11,10 +11,12 @@ class EntityTemplateContext {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEntityTemplateContext(t, e) {
-        return (e || new EntityTemplateContext).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EntityTemplateContext)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityTemplateContext(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityTemplateContext).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityTemplateContext)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EntityTemplateContext {
         return t.endObject()
     }
     static createEntityTemplateContext(t, e, i) {
-        return EntityTemplateContext.startEntityTemplateContext(t), EntityTemplateContext.addType(t, e), EntityTemplateContext.addId(t, i), EntityTemplateContext.endEntityTemplateContext(t)
+        return EntityTemplateContext.startEntityTemplateContext(t), EntityTemplateContext.addType(t, e),
+            EntityTemplateContext.addId(t, i), EntityTemplateContext.endEntityTemplateContext(t)
     }
 }
 exports.EntityTemplateContext = EntityTemplateContext;

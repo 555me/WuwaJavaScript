@@ -37,10 +37,15 @@ class RogueBattleElementPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.TipPanel = new RogueBattleElementTipPanel_1.RogueBattleElementTipPanel, this.ElementLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.jli);
+        this.TipPanel = new RogueBattleElementTipPanel_1.RogueBattleElementTipPanel, this.ElementLayout =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.jli);
         var e = ModelManager_1.ModelManager.RogueBattleModel.GetTotalElementInfo(),
             t = ModelManager_1.ModelManager.RogueBattleModel?.GetTotalElementCount();
-        this.GetText(1).SetText("" + t), await Promise.all([this.ElementLayout.RefreshByDataAsync(e), this.TipPanel.CreateByActorAsync(this.GetItem(4).GetOwner())])
+        this.GetText(1)
+            .SetText("" + t), await Promise.all([this.ElementLayout.RefreshByDataAsync(e), this.TipPanel
+                .CreateByActorAsync(this.GetItem(4)
+                    .GetOwner())
+            ])
     }
     UpdateElementLayout(e = []) {
         const t = ModelManager_1.ModelManager.RogueBattleModel.GetTotalElementInfo(e);
@@ -48,7 +53,8 @@ class RogueBattleElementPanel extends UiPanelBase_1.UiPanelBase {
                 await this.ElementLayout.RefreshByDataAsync(t)
             }),
             a = ModelManager_1.ModelManager.RogueBattleModel?.GetTotalElementCount();
-        this.GetText(1).SetText("" + a), this.RunAsyncTask(e)
+        this.GetText(1)
+            .SetText("" + a), this.RunAsyncTask(e)
     }
 }
 exports.RogueBattleElementPanel = RogueBattleElementPanel;

@@ -12,7 +12,8 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     MapUtil_1 = require("../Map/MapUtil");
 class LevelPlayReportModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.gLl = new Map, this.pLl = new Map, this.fLl = new Map, this.cWl = new Map, this.Ox_ = new Map, this.Op1 = new Map, this.WSd = new Map, this.x5f = new Map, this.B5f = new Map
+        super(...arguments), this.gLl = new Map, this.pLl = new Map, this.fLl = new Map, this.cWl = new Map,
+            this.Ox_ = new Map, this.Op1 = new Map, this.WSd = new Map, this.x5f = new Map, this.B5f = new Map
     }
     HasRequestDetail(e, t) {
         e = this.vLl(e, t);
@@ -42,7 +43,8 @@ class LevelPlayReportModel extends ModelBase_1.ModelBase {
             var s = d.r6n;
             for (const p of d.Uxs) {
                 var i = this.vLl(s, p);
-                this.cWl.delete(i), this.Ox_.delete(i), this.Op1.delete(i), this.WSd.delete(i), this.x5f.delete(i), this.B5f.delete(i)
+                this.cWl.delete(i), this.Ox_.delete(i), this.Op1.delete(i), this.WSd.delete(i), this.x5f.delete(
+                    i), this.B5f.delete(i)
             }
         }
         for (const u of t) {
@@ -51,11 +53,18 @@ class LevelPlayReportModel extends ModelBase_1.ModelBase {
                 o = u.X4_,
                 n = u.ASd,
                 h = u.x3f;
-            for (const f of new Set(Array.from(Object.keys(r).concat(Object.keys(a)).concat(Object.keys(o)).concat(Object.keys(n)).concat(Object.keys(h))))) {
+            for (const f of new Set(Array.from(Object.keys(r)
+                    .concat(Object.keys(a))
+                    .concat(Object.keys(o))
+                    .concat(Object.keys(n))
+                    .concat(Object.keys(h))))) {
                 var l = Number(f),
                     v = !!o[l] ? 5 : r[l],
                     M = this.vLl(u.r6n, l);
-                void 0 !== v && this.cWl.set(M, v), void 0 !== a[l] && this.Ox_.set(M, a[l]), void 0 !== o[l] ? this.Op1.set(M, o[l]) : this.Op1.delete(M), void 0 !== n[l] ? this.WSd.set(M, n[l]) : this.WSd.delete(M), void 0 !== h[l] ? (this.x5f.set(M, h[l].ogf), this.B5f.set(M, h[l].ngf)) : (this.x5f.delete(M), this.B5f.delete(M))
+                void 0 !== v && this.cWl.set(M, v), void 0 !== a[l] && this.Ox_.set(M, a[l]), void 0 !== o[l] ?
+                    this.Op1.set(M, o[l]) : this.Op1.delete(M), void 0 !== n[l] ? this.WSd.set(M, n[l]) : this
+                    .WSd.delete(M), void 0 !== h[l] ? (this.x5f.set(M, h[l].ogf), this.B5f.set(M, h[l].ngf)) : (
+                        this.x5f.delete(M), this.B5f.delete(M))
             }
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LevelPlayStateDetailUpdate)
@@ -84,7 +93,9 @@ class LevelPlayReportModel extends ModelBase_1.ModelBase {
     }
     IsCommonLevelPlayComplete(e, t) {
         var s = this.vLl(e, t);
-        return 3 === (this.cWl.get(s) ?? 0) || !((this.Ox_.get(s) ?? 0) <= 0) && 1 === ConfigManager_1.ConfigManager.MapConfig.GetMapMarkByRelativeId(t, e)?.HistoryState
+        return 3 === (this.cWl.get(s) ?? 0) || !((this.Ox_.get(s) ?? 0) <= 0) && 1 === ConfigManager_1
+            .ConfigManager.MapConfig.GetMapMarkByRelativeId(t, e)
+            ?.HistoryState
     }
     IsCommonLevelPlayHide(e, t) {
         e = this.vLl(e, t);
@@ -99,7 +110,8 @@ class LevelPlayReportModel extends ModelBase_1.ModelBase {
     }
     UpdateDetailReportMsg(e, t, s) {
         var i = this.vLl(e, t);
-        this.fLl.set(i, s), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LevelPlayReportDetailUpdate, e, t)
+        this.fLl.set(i, s), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LevelPlayReportDetailUpdate,
+            e, t)
     }
     GetVar(e, t, s) {
         e = this.vLl(e, t), t = this.fLl.get(e);
@@ -129,12 +141,14 @@ class LevelPlayReportModel extends ModelBase_1.ModelBase {
     }
     IsLevelPlayReportComplete(e, t) {
         let s = 1;
-        for (const i of ConfigManager_1.ConfigManager.LevelPlayReportConfig.GetLevelPlayReportConfig(t)?.Vars ?? []) this.GetVar(e, t, i) || (s = 0);
+        for (const i of ConfigManager_1.ConfigManager.LevelPlayReportConfig.GetLevelPlayReportConfig(t)
+                ?.Vars ?? []) this.GetVar(e, t, i) || (s = 0);
         return 1 === s
     }
     HaveLevelPlayReportRewardCanGet(e, t) {
         var s = ConfigManager_1.ConfigManager.LevelPlayReportConfig.GetLevelPlayReportConfig(t),
-            i = this.GetSimpleReportMsg(e, t)?.Fb_ ?? 0;
+            i = this.GetSimpleReportMsg(e, t)
+            ?.Fb_ ?? 0;
         let r = 0;
         for (const a of s.Vars) this.GetVar(e, t, a) && (r += 1);
         return i < r
@@ -145,12 +159,14 @@ class LevelPlayReportModel extends ModelBase_1.ModelBase {
             ConditionTxtIds: [],
             GetBoxNum: 0
         };
-        for (const o of ConfigManager_1.ConfigManager.LevelPlayReportConfig.GetLevelPlayReportConfig(t)?.Vars ?? []) this.GetVar(e, t, o) ? s.States.push(1) : s.States.push(0);
+        for (const o of ConfigManager_1.ConfigManager.LevelPlayReportConfig.GetLevelPlayReportConfig(t)
+                ?.Vars ?? []) this.GetVar(e, t, o) ? s.States.push(1) : s.States.push(0);
         var i = ConfigManager_1.ConfigManager.WorldMapConfig.GetPunishReportConfig(t),
             r = i?.CondDescription1 ?? "",
             a = i?.CondDescription2 ?? "",
             i = i?.CondDescription3 ?? "",
-            r = (s.ConditionTxtIds.push(r), s.ConditionTxtIds.push(a), s.ConditionTxtIds.push(i), this.GetSimpleReportMsg(e, t));
+            r = (s.ConditionTxtIds.push(r), s.ConditionTxtIds.push(a), s.ConditionTxtIds.push(i), this
+                .GetSimpleReportMsg(e, t));
         return s.GetBoxNum = r?.Fb_ ?? 0, s
     }
     GetLevelPlayRewardNodeIds(e, t) {

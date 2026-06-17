@@ -11,10 +11,12 @@ class CharacterLookAtEntityData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsCharacterLookAtEntityData(t, a) {
-        return (a || new CharacterLookAtEntityData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new CharacterLookAtEntityData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCharacterLookAtEntityData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CharacterLookAtEntityData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CharacterLookAtEntityData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CharacterLookAtEntityData {
         return t.endObject()
     }
     static createCharacterLookAtEntityData(t, a, r) {
-        return CharacterLookAtEntityData.startCharacterLookAtEntityData(t), CharacterLookAtEntityData.addType(t, a), CharacterLookAtEntityData.addEntityId(t, r), CharacterLookAtEntityData.endCharacterLookAtEntityData(t)
+        return CharacterLookAtEntityData.startCharacterLookAtEntityData(t), CharacterLookAtEntityData.addType(t, a),
+            CharacterLookAtEntityData.addEntityId(t, r), CharacterLookAtEntityData.endCharacterLookAtEntityData(t)
     }
 }
 exports.CharacterLookAtEntityData = CharacterLookAtEntityData;

@@ -66,7 +66,8 @@ class DangoAbyssConfig extends ConfigBase_1.ConfigBase {
         if (!(e <= 0)) return AbyssItemById_1.configAbyssItemById.GetConfig(e)
     }
     GetSlotTypeByIndex(e) {
-        return AbyssRoleSlotById_1.configAbyssRoleSlotById.GetConfig(e)?.SlotType ?? 0
+        return AbyssRoleSlotById_1.configAbyssRoleSlotById.GetConfig(e)
+            ?.SlotType ?? 0
     }
     GetDangoCastDescById(e) {
         return AbyssCastDescById_1.configAbyssCastDescById.GetConfig(e)
@@ -106,13 +107,15 @@ class DangoAbyssConfig extends ConfigBase_1.ConfigBase {
         return AbyssActivityByActivityId_1.configAbyssActivityByActivityId.GetConfig(e)
     }
     GetAbyssRouteByRouteIdAndFloorId(e, r) {
-        return AbyssRouteByRouterAndFloor_1.configAbyssRouteByRouterAndFloor.GetConfigList(e, r)?.[0]
+        return AbyssRouteByRouterAndFloor_1.configAbyssRouteByRouterAndFloor.GetConfigList(e, r)
+            ?.[0]
     }
     GetAbyssRewardTabById(e) {
         return AbyssRewardTabById_1.configAbyssRewardTabById.GetConfig(e)
     }
     GetAbyssMarkByActivityId(e) {
-        return AbyssActivityByActivityId_1.configAbyssActivityByActivityId.GetConfig(e).MarkId
+        return AbyssActivityByActivityId_1.configAbyssActivityByActivityId.GetConfig(e)
+            .MarkId
     }
     GetAbyssSettleById(e) {
         return AbyssSettleById_1.configAbyssSettleById.GetConfig(e)
@@ -170,7 +173,8 @@ class DangoAbyssConfig extends ConfigBase_1.ConfigBase {
     GetItemBgDesc(e) {
         var e = this.GetDangoItemById(e),
             r = e.BgDescription;
-        return "" === r ? "" : (e = 0 < e.LevelDescStrArray.length ? e.LevelDescStrArray[0].ArrayString : [], StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r), ...e))
+        return "" === r ? "" : (e = 0 < e.LevelDescStrArray.length ? e.LevelDescStrArray[0].ArrayString : [],
+            StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r), ...e))
     }
 }
 exports.DangoAbyssConfig = DangoAbyssConfig;

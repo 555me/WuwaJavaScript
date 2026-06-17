@@ -8,7 +8,9 @@ const Log_1 = require("../../../../Core/Common/Log"),
 class GolemHackingConfig extends ConfigBase_1.ConfigBase {
     GetPlayConfig(e) {
         var o = DaemonHackConfigCsvById_1.configDaemonHackConfigCsvById.GetConfig(e);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("GolemHacking", 77, "DaemonHackConfigCsv数据无效", ["Id", e]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("GolemHacking", 77, "DaemonHackConfigCsv数据无效", [
+            "Id", e
+        ]), o
     }
 }
 exports.GolemHackingConfig = GolemHackingConfig;

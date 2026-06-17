@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configAbnormalDamageConfigByLe
     CONFIG_STAT_PREFIX = "configAbnormalDamageConfigByLevel.GetConfig(";
 exports.configAbnormalDamageConfigByLevel = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,18 @@ exports.configAbnormalDamageConfigByLevel = {
             if (n) {
                 var a = KEY_PREFIX + `#${o})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(a);
-                if (g) return e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if (g) return e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), g
             }
-            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Level", o])) {
+            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["Level", o])) {
                 a = void 0;
                 if ([i, a] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Level", o]), i) {
-                    const g = AbnormalDamageConfig_1.AbnormalDamageConfig.getRootAsAbnormalDamageConfig(new byte_buffer_1.ByteBuffer(new Uint8Array(a.buffer)));
-                    return n && (i = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                    const g = AbnormalDamageConfig_1.AbnormalDamageConfig.getRootAsAbnormalDamageConfig(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(a.buffer)));
+                    return n && (i = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, g)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

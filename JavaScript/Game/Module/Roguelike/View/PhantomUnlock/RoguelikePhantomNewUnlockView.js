@@ -29,7 +29,9 @@ class RoguelikePhantomNewUnlockView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RoguePhantomList", this.GetItem(5)), this.yho = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.QqC);
+        await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RoguePhantomList", this.GetItem(5)), this
+            .yho = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this
+            .QqC);
         var i = this.OpenParam,
             t = [];
         for (let e = 0; e < i.length; e++) {
@@ -40,9 +42,10 @@ class RoguelikePhantomNewUnlockView extends UiViewBase_1.UiViewBase {
             };
             t.push(s)
         }
-        await this.yho.RefreshByDataAsync(t), this.yho.GetScrollItemList().forEach(e => {
-            e.SetToggleInteractive(!1)
-        })
+        await this.yho.RefreshByDataAsync(t), this.yho.GetScrollItemList()
+            .forEach(e => {
+                e.SetToggleInteractive(!1)
+            })
     }
 }
 exports.RoguelikePhantomNewUnlockView = RoguelikePhantomNewUnlockView;

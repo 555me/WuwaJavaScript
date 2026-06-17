@@ -13,10 +13,12 @@ class TsBoxRangeItem extends UE.KuroEffectActor {
         super.EditorInit(), this.RangeId = this.ActorGuid?.ToString()
     }
     ReceiveBeginPlay() {
-        ModelManager_1.ModelManager.RangeItemModel && this.RangeId ? (ModelManager_1.ModelManager.RangeItemModel.AddBoxRange(this.RangeId, this), this.SetActorTickEnabled(!1)) : this.SetActorTickEnabled(!0)
+        ModelManager_1.ModelManager.RangeItemModel && this.RangeId ? (ModelManager_1.ModelManager.RangeItemModel
+            .AddBoxRange(this.RangeId, this), this.SetActorTickEnabled(!1)) : this.SetActorTickEnabled(!0)
     }
     ReceiveTick(e) {
-        ModelManager_1.ModelManager.RangeItemModel && this.RangeId && (ModelManager_1.ModelManager.RangeItemModel.AddBoxRange(this.RangeId, this), this.SetActorTickEnabled(!1))
+        ModelManager_1.ModelManager.RangeItemModel && this.RangeId && (ModelManager_1.ModelManager
+            .RangeItemModel.AddBoxRange(this.RangeId, this), this.SetActorTickEnabled(!1))
     }
     ReceiveEndPlay() {
         this.RangeId && ModelManager_1.ModelManager.RangeItemModel.RemoveBoxRange(this.RangeId)

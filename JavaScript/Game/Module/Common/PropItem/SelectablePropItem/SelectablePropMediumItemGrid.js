@@ -10,7 +10,8 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
 class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
         super(...arguments), this.SelectablePropData = void 0, this.zBt = void 0, this.ZBt = () => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectItemAdd, this.SelectablePropData.ItemId, this.SelectablePropData.IncId)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectItemAdd, this.SelectablePropData
+                .ItemId, this.SelectablePropData.IncId)
         }
     }
     OnSelected(e) {
@@ -26,10 +27,12 @@ class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
         this.RefreshUi(this.SelectablePropData), super.SetSelected(e, t)
     }
     OnStart() {
-        this.GetItemGridExtendToggle().FocusListenerDelegate.Bind(this.ZBt)
+        this.GetItemGridExtendToggle()
+            .FocusListenerDelegate.Bind(this.ZBt)
     }
     OnBeforeDestroy() {
-        this.GetItemGridExtendToggle().FocusListenerDelegate.Unbind(), this.zBt = void 0
+        this.GetItemGridExtendToggle()
+            .FocusListenerDelegate.Unbind(), this.zBt = void 0
     }
     OnRefresh(e, t, i) {
         this.SelectablePropData = e, this.SetSelected(0 < e.SelectedCount, !0), this.zBt && this.zBt(this)
@@ -59,7 +62,9 @@ class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
                 };
             switch (r) {
                 case 0:
-                    d.BuffIconType = o.ItemBuffType, d.IsOmitBottomText = !1, 0 < a ? (d.BottomTextId = "Text_ItemEnoughText_Text", d.BottomTextParameter = [a, h]) : d.BottomText = h.toString();
+                    d.BuffIconType = o.ItemBuffType, d.IsOmitBottomText = !1, 0 < a ? (d.BottomTextId =
+                            "Text_ItemEnoughText_Text", d.BottomTextParameter = [a, h]) : d.BottomText = h
+                        .toString();
                     break;
                 case 2:
                     var l = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(i),
@@ -68,10 +73,14 @@ class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
                     break;
                 case 3:
                     u = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i);
-                    d.ItemConfigId = u.GetConfigId(!0), d.QualityId = u.GetQuality(), d.Level = u.GetCost(), d.IsLevelTextUseChangeColor = !0, d.BottomTextId = "VisionLevel", d.BottomTextParameter = [u.GetPhantomLevel()], d.VisionFetterGroupId = u.GetFetterGroupId(), d.IsOmitBottomText = !0;
+                    d.ItemConfigId = u.GetConfigId(!0), d.QualityId = u.GetQuality(), d.Level = u.GetCost(), d
+                        .IsLevelTextUseChangeColor = !0, d.BottomTextId = "VisionLevel", d
+                        .BottomTextParameter = [u.GetPhantomLevel()], d.VisionFetterGroupId = u
+                        .GetFetterGroupId(), d.IsOmitBottomText = !0;
                     break;
                 default:
-                    0 < a ? (d.BottomTextId = "Text_ItemEnoughText_Text", d.BottomTextParameter = [a, h]) : d.BottomText = h.toString()
+                    0 < a ? (d.BottomTextId = "Text_ItemEnoughText_Text", d.BottomTextParameter = [a, h]) : d
+                        .BottomText = h.toString()
             }
             this.Apply(d)
         }
@@ -83,13 +92,15 @@ class SelectablePropMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
                 i = this.SelectablePropData.Count;
             switch (e) {
                 case 0:
-                    0 < t ? this.SetBottomTextId("Text_ItemEnoughText_Text", [t, i]) : this.SetBottomText(this.SelectablePropData.Count.toString());
+                    0 < t ? this.SetBottomTextId("Text_ItemEnoughText_Text", [t, i]) : this.SetBottomText(this
+                        .SelectablePropData.Count.toString());
                     break;
                 case 2:
                 case 3:
                     break;
                 default:
-                    0 < t ? this.SetBottomTextId("Text_ItemEnoughText_Text", [t, i]) : this.SetBottomText(this.SelectablePropData.Count.toString())
+                    0 < t ? this.SetBottomTextId("Text_ItemEnoughText_Text", [t, i]) : this.SetBottomText(this
+                        .SelectablePropData.Count.toString())
             }
         }
     }

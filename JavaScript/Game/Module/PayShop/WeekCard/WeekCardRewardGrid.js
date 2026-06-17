@@ -21,7 +21,8 @@ class WeekCardRewardGrid extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(r) {
-        this.ETt = r.ItemId, this.SetItemIcon(this.GetTexture(1), r.ItemId), this.GetText(2).SetText(r.Count.toString())
+        this.ETt = r.ItemId, this.SetItemIcon(this.GetTexture(1), r.ItemId), this.GetText(2)
+            .SetText(r.Count.toString())
     }
 }
 exports.WeekCardRewardGrid = WeekCardRewardGrid;

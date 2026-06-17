@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSceneItemNewSplineMoveTarget = void 0;
 class FbSceneItemNewSplineMoveTarget {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.zuh = !1, this.Juh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.zuh = !1, this
+            .Juh = !1
     }
     static Create(t) {
         if (t) return new FbSceneItemNewSplineMoveTarget(t)

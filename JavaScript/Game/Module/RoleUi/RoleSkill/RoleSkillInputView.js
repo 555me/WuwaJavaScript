@@ -23,8 +23,11 @@ class RoleSkillInputView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
-            i = (this.Dmo = new RoleSkillInputPanel_1.RoleSkillInputPanel, this.GetItem(1).GetOwner()),
-            i = (await this.Dmo.CreateThenShowByActorAsync(i), await this.Dmo.RefreshUiAsync(e.GetRoleId(), e.IsTrialRole(), !0), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.pFe), new LogReportDefine_1.RoleSkillInputLogEvent);
+            i = (this.Dmo = new RoleSkillInputPanel_1.RoleSkillInputPanel, this.GetItem(1)
+                .GetOwner()),
+            i = (await this.Dmo.CreateThenShowByActorAsync(i), await this.Dmo.RefreshUiAsync(e.GetRoleId(), e
+                    .IsTrialRole(), !0), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)),
+                this.lqe.SetCloseCallBack(this.pFe), new LogReportDefine_1.RoleSkillInputLogEvent);
         LogReportController_1.LogReportController.LogReport(i)
     }
 }

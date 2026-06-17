@@ -10,7 +10,8 @@ class RogueBattleTeamEditTab extends CommonTabItemBase_1.CommonTabItemBase {
             1 === t && this.SelectedCallBack(this.GridIndex)
         }, this.RefreshTransition = () => {
             var t = this.GetUiExtendToggleSpriteTransition(3);
-            t && t.SetAllStateSprite(this.GetSprite(0).GetSprite())
+            t && t.SetAllStateSprite(this.GetSprite(0)
+                .GetSprite())
         }
     }
     OnRegisterComponent() {
@@ -25,7 +26,9 @@ class RogueBattleTeamEditTab extends CommonTabItemBase_1.CommonTabItemBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetTabToggle().SetToggleState(0, !1), this.GetItem(2).SetUIActive(!1)
+        super.OnStart(), this.GetTabToggle()
+            .SetToggleState(0, !1), this.GetItem(2)
+            .SetUIActive(!1)
     }
     OnRefresh(t, e, s) {
         this.UpdateTabIcon(t.Data.GetIcon())
@@ -34,7 +37,8 @@ class RogueBattleTeamEditTab extends CommonTabItemBase_1.CommonTabItemBase {
         this.SetSpriteByPath(t, this.GetSprite(0), !1, void 0, this.RefreshTransition)
     }
     OnSetToggleState(t, e) {
-        this.GetTabToggle().SetToggleState(t, e)
+        this.GetTabToggle()
+            .SetToggleState(t, e)
     }
     GetTabToggle() {
         return this.GetExtendToggle(1)

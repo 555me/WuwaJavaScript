@@ -11,10 +11,12 @@ class RogueActivatePortal {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsRogueActivatePortal(t, e) {
-        return (e || new RogueActivatePortal).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RogueActivatePortal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRogueActivatePortal(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RogueActivatePortal).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RogueActivatePortal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startRogueActivatePortal(t) {
         t.startObject(0)

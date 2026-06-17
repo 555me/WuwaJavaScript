@@ -8,7 +8,8 @@ const ParkourChallengeByMarkId_1 = require("../../../../../Core/Define/ConfigQue
 class ParkourMarkItem extends SceneGameplayMarkItem_1.SceneGameplayMarkItem {
     CheckCanShowView() {
         var e = ParkourChallengeByMarkId_1.configParkourChallengeByMarkId.GetConfig(this.MarkId);
-        return void 0 !== e && (ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(e.Id)?.GetIsShow() ?? !1)
+        return void 0 !== e && (ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(e.Id)
+            ?.GetIsShow() ?? !1)
     }
 }
 exports.ParkourMarkItem = ParkourMarkItem;

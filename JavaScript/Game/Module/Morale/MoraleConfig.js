@@ -57,7 +57,8 @@ class MoraleConfig extends ConfigBase_1.ConfigBase {
         return !!CommonParamById_1.configCommonParamById.GetBoolConfig("MoraleIsShowSmallFlagProgress")
     }
     GetMoraleHighFlagUnFinishIsShowExploreBoxProgress() {
-        return !!CommonParamById_1.configCommonParamById.GetBoolConfig("MoraleHighFlagUnFinishIsShowExploreBoxProgress")
+        return !!CommonParamById_1.configCommonParamById.GetBoolConfig(
+            "MoraleHighFlagUnFinishIsShowExploreBoxProgress")
     }
 }
 exports.MoraleConfig = MoraleConfig;

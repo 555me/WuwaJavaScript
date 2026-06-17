@@ -8,7 +8,8 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     CardDetailEntryDescItem_1 = require("./CardDetailEntryDescItem");
 class CardDetailEntryDescLayoutItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, t) {
-        super(), this.fA1 = void 0, this.gA1 = () => new CardDetailEntryDescItem_1.CardDetailEntryDescItem, this.fA1 = new GenericLayout_1.GenericLayout(e, this.gA1, t?.GetOwner())
+        super(), this.fA1 = void 0, this.gA1 = () => new CardDetailEntryDescItem_1.CardDetailEntryDescItem, this
+            .fA1 = new GenericLayout_1.GenericLayout(e, this.gA1, t?.GetOwner())
     }
     Refresh(e) {
         this.fA1.RefreshByData(e)
@@ -17,7 +18,8 @@ class CardDetailEntryDescLayoutItem extends UiPanelBase_1.UiPanelBase {
         var t = [];
         t.push(...e.EntryIdList);
         for (const a of e.CardFactorId) {
-            var r = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleFactorConfig(a).EntryId;
+            var r = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleFactorConfig(a)
+                .EntryId;
             0 < r && !t.includes(r) && t.push(r)
         }
         this.Refresh(t)

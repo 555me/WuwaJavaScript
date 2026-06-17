@@ -10,10 +10,14 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class PhotoShareBtnItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.pKi = 0, this.vKi = void 0, this.L6e = 0, this.NTt = void 0, this.aTn = 1, this.FWt = () => {
-            var t, i = TimeUtil_1.TimeUtil.GetServerTime();
-            i - this.L6e < this.aTn ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotShare") : (this.L6e = i, i = this.pKi, t = SharePlatformById_1.configSharePlatformById.GetConfig(i).ShareId, this.NTt?.(t, i))
-        }
+        super(...arguments), this.pKi = 0, this.vKi = void 0, this.L6e = 0, this.NTt = void 0, this.aTn = 1,
+            this.FWt = () => {
+                var t, i = TimeUtil_1.TimeUtil.GetServerTime();
+                i - this.L6e < this.aTn ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(
+                    "CannotShare") : (this.L6e = i, i = this.pKi, t = SharePlatformById_1
+                    .configSharePlatformById.GetConfig(i)
+                    .ShareId, this.NTt?.(t, i))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,7 +28,10 @@ class PhotoShareBtnItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.aTn = ConfigManager_1.ConfigManager.CommonConfig.GetShareGap() ? ConfigManager_1.ConfigManager.CommonConfig.GetShareGap() : 1, this.vKi = this.GetSprite(0).GetOwner().GetComponentByClass(UE.UISpriteTransition.StaticClass())
+        this.aTn = ConfigManager_1.ConfigManager.CommonConfig.GetShareGap() ? ConfigManager_1.ConfigManager
+            .CommonConfig.GetShareGap() : 1, this.vKi = this.GetSprite(0)
+            .GetOwner()
+            .GetComponentByClass(UE.UISpriteTransition.StaticClass())
     }
     SetClickCallBack(t) {
         this.NTt = t
@@ -38,7 +45,8 @@ class PhotoShareBtnItem extends GridProxyAbstract_1.GridProxyAbstract {
     RefreshPanel() {
         var t = SharePlatformById_1.configSharePlatformById.GetConfig(this.pKi);
         t && this.SetSpriteByPath(t.Icon, this.GetSprite(0), !1, void 0, t => {
-            this.vKi?.SetAllTransitionSprite(this.GetSprite(0).GetSprite())
+            this.vKi?.SetAllTransitionSprite(this.GetSprite(0)
+                .GetSprite())
         })
     }
     OnBeforeDestroy() {

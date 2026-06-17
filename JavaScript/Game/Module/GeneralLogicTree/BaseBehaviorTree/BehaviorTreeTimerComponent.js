@@ -22,7 +22,8 @@ class BehaviorTreeTimerCenter {
     }
     UpdateTimerInfo(e) {
         var i, r, t;
-        e && (i = e.c9n, !e.dps || 0 === (r = MathUtils_1.MathUtils.LongToNumber(e.dps)) ? this.dQt(i) : (t = MathUtils_1.MathUtils.LongToNumber(e.QE_), this.CQt(i, r, t, e.b5n)))
+        e && (i = e.c9n, !e.dps || 0 === (r = MathUtils_1.MathUtils.LongToNumber(e.dps)) ? this.dQt(i) : (t =
+            MathUtils_1.MathUtils.LongToNumber(e.QE_), this.CQt(i, r, t, e.b5n)))
     }
     CQt(r, e, i, t) {
         let s = void 0;
@@ -38,24 +39,35 @@ class BehaviorTreeTimerCenter {
                     var a = this.Yre.GetNode(t);
                     let e = 0,
                         i = "";
-                    "QuestFailed" === a?.NodeType ? (e = a.TimerUiConfig?.UiType ?? 0, i = a.TimerUiConfig?.TidTitle ? PublicUtil_1.PublicUtil.GetConfigTextByKey(a.TimerUiConfig?.TidTitle) ?? this.Yre.TreeConfigId + "-" + t : this.Yre.TreeConfigId + "-" + t) : "ChildQuest" === a?.NodeType && a.ChildQuestType === IQuest_1.EChildQuest.Timer && (a = a.TimerUiConfig, e = a?.UiType ?? 0, i = a?.TidTitle ? PublicUtil_1.PublicUtil.GetConfigTextByKey(a?.TidTitle) ?? this.Yre.TreeConfigId + "-" + t : this.Yre.TreeConfigId + "-" + t), s = new CountDownTimer_1.CountDownTimer(this.$mt, t, r, e, i, TICK_INTETVAL_TIME), this.SJ.set(r, s)
+                    "QuestFailed" === a?.NodeType ? (e = a.TimerUiConfig?.UiType ?? 0, i = a.TimerUiConfig
+                            ?.TidTitle ? PublicUtil_1.PublicUtil.GetConfigTextByKey(a.TimerUiConfig?.TidTitle) ??
+                            this.Yre.TreeConfigId + "-" + t : this.Yre.TreeConfigId + "-" + t) : "ChildQuest" === a
+                        ?.NodeType && a.ChildQuestType === IQuest_1.EChildQuest.Timer && (a = a.TimerUiConfig, e = a
+                            ?.UiType ?? 0, i = a?.TidTitle ? PublicUtil_1.PublicUtil.GetConfigTextByKey(a
+                            ?.TidTitle) ?? this.Yre.TreeConfigId + "-" + t : this.Yre.TreeConfigId + "-" + t), s =
+                        new CountDownTimer_1.CountDownTimer(this.$mt, t, r, e, i, TICK_INTETVAL_TIME), this.SJ.set(
+                            r, s)
                 }
                 break;
             case "WaitTime":
-                (s = this.GetTimer(r)) || (s = new NoUiTimer_1.NoUiTimer(this.$mt, r, !0, TICK_INTETVAL_TIME), this.SJ.set(r, s));
+                (s = this.GetTimer(r)) || (s = new NoUiTimer_1.NoUiTimer(this.$mt, r, !0, TICK_INTETVAL_TIME), this
+                    .SJ.set(r, s));
                 break;
             case "GameStartCountDown":
-                (s = this.GetTimer(r)) || (s = new LevelPlayPrepareTimer_1.LevelPlayPrepareTimer(this.$mt, r, !1), this.SJ.set(r, s));
+                (s = this.GetTimer(r)) || (s = new LevelPlayPrepareTimer_1.LevelPlayPrepareTimer(this.$mt, r, !1),
+                    this.SJ.set(r, s));
                 break;
             case GeneralLogicTreeDefine_1.OUTRANGEFAILED_TIMERTYPE:
                 s = this.GetTimer("CountDownChallenge");
                 a = this.GetRemainTime("CountDownChallenge");
-                void 0 !== s && a <= 10 || (s = this.GetTimer(r)) || (s = new FailRangeTimer_1.FailRangeTimer(this.$mt, r, FAILEDRANGE_INTERTVAL), this.SJ.set(r, s));
+                void 0 !== s && a <= 10 || (s = this.GetTimer(r)) || (s = new FailRangeTimer_1.FailRangeTimer(this
+                    .$mt, r, FAILEDRANGE_INTERTVAL), this.SJ.set(r, s));
                 break;
             case GeneralLogicTreeDefine_1.NPCFARAWAY_TIMERTYPE:
                 s = this.GetTimer("CountDownChallenge");
                 a = this.GetRemainTime("CountDownChallenge");
-                void 0 !== s && a <= 10 || (s = this.GetTimer(r)) || (s = new FailRangeTimer_1.FailRangeTimer(this.$mt, r, FAILEDRANGE_INTERTVAL), this.SJ.set(r, s))
+                void 0 !== s && a <= 10 || (s = this.GetTimer(r)) || (s = new FailRangeTimer_1.FailRangeTimer(this
+                    .$mt, r, FAILEDRANGE_INTERTVAL), this.SJ.set(r, s))
         }
         s?.StartShowTimer(e, i)
     }
@@ -75,7 +87,8 @@ class BehaviorTreeTimerCenter {
         return this.SJ.get(e)
     }
     GetRemainTime(e = "CountDownChallenge") {
-        return this.GetTimer(e)?.GetRemainTime() ?? 0
+        return this.GetTimer(e)
+            ?.GetRemainTime() ?? 0
     }
 }
 exports.BehaviorTreeTimerCenter = BehaviorTreeTimerCenter;

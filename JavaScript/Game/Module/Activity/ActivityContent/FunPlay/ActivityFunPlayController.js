@@ -44,18 +44,26 @@ class ActivityFunPlayController extends ActivityControllerBase_1.ActivityControl
     ChallengeAwardRequest(e) {
         var t = new Protocol_1.Aki.Protocol.W$c;
         t.e8n = e, Net_1.Net.Call(27622, t, e => {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27622) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "领取奖励回包为空")
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27622) : Log_1.Log.CheckError() &&
+                Log_1.Log.Error("ActivityFunPlay", 87, "领取奖励回包为空")
         })
     }
     async RequestEnterChallengeAsync(e) {
         var t, r = ConfigManager_1.ConfigManager.ActivityFunPlayConfig.GetFunPlayActivityChallenge(e);
         r ? (t = {
-            e8n: e
-        }, Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 87, "进入趣味活动副本", ["挑战id", e]), ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.tWc = t, e = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? [], await ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(r.InstId, e, 0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "找不到对应的趣味活动挑战配置")
+                e8n: e
+            }, Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 87, "进入趣味活动副本", ["挑战id", e]),
+            ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.tWc = t, e =
+            ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? [],
+            await ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(r
+                .InstId, e, 0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87,
+            "找不到对应的趣味活动挑战配置")
     }
     async OpenActivityFunPlayView() {
         let e = void 0;
-        for (const r of ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap().values())
+        for (const r of ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap()
+                .values())
             if (r.Type === Protocol_1.Aki.Protocol.uks.Proto_FunPlay) {
                 var t = r;
                 e = t;

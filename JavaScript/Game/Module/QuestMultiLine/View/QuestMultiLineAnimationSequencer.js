@@ -41,10 +41,13 @@ class QuestMultiLineAnimationSequencer {
         var s = i.MapPanel,
             a = i.TimeLinePanel,
             n = this.oY0(t);
-        0 === n.length || (await this.nY0(t, i, n, 0), this.eY0) || (await this.sY0(a.PlayShowAnimAsync()), this.eY0) || s.ShowScreenEffectInstant(t.ScreenEffect)
+        0 === n.length || (await this.nY0(t, i, n, 0), this.eY0) || (await this.sY0(a.PlayShowAnimAsync()), this
+            .eY0) || s.ShowScreenEffectInstant(t.ScreenEffect)
     }
     oY0(t) {
-        return this.aY0(t).slice().sort((t, i) => t - i)
+        return this.aY0(t)
+            .slice()
+            .sort((t, i) => t - i)
     }
     aY0(t) {
         var i = [];
@@ -67,7 +70,10 @@ class QuestMultiLineAnimationSequencer {
                 var i = this._Y0(t.BranchComponents, i.UnlockComponent),
                     a = i.filter(t => 1 === t.Type),
                     i = i.filter(t => 1 !== t.Type);
-                if (await this.hY0(a, async t => n.PlayComponentAppearAsync(t)), !(this.eY0 || (await this.hY0(a, async t => n.PlayPathAppearAsync(t)), this.eY0) || (await this.hY0(a, async t => n.PlayComponentMoveAlongPathAsync(t)), this.eY0) || (await this.hY0(i, async t => n.PlayComponentAppearAsync(t)), this.eY0))) {
+                if (await this.hY0(a, async t => n.PlayComponentAppearAsync(t)), !(this.eY0 || (await this.hY0(a,
+                        async t => n.PlayPathAppearAsync(t)), this.eY0) || (await this.hY0(a, async t => n
+                        .PlayComponentMoveAlongPathAsync(t)), this.eY0) || (await this.hY0(i, async t => n
+                        .PlayComponentAppearAsync(t)), this.eY0))) {
                     a = t.ShownArea ?? [];
                     for (const h of a) n.ShowFightArea(h);
                     0 < a.length && await this.sY0(s.PlayFightLightAsync())
@@ -85,7 +91,10 @@ class QuestMultiLineAnimationSequencer {
             var s = s.View,
                 a = t.filter(t => 1 === t.Type),
                 t = t.filter(t => 1 !== t.Type);
-            if (await this.hY0(a, async t => n.PlayComponentAppearAsync(t)), !(this.eY0 || (await this.hY0(a, async t => n.PlayPathAppearAsync(t)), this.eY0) || (await this.hY0(a, async t => n.PlayComponentMoveAlongPathAsync(t)), this.eY0) || (await this.hY0(t, async t => n.PlayComponentAppearAsync(t)), this.eY0))) {
+            if (await this.hY0(a, async t => n.PlayComponentAppearAsync(t)), !(this.eY0 || (await this.hY0(a,
+                async t => n.PlayPathAppearAsync(t)), this.eY0) || (await this.hY0(a, async t => n
+                    .PlayComponentMoveAlongPathAsync(t)), this.eY0) || (await this.hY0(t, async t => n
+                    .PlayComponentAppearAsync(t)), this.eY0))) {
                 for (const h of i) n.ShowFightArea(h);
                 0 < i.length && await this.sY0(s.PlayFightLightAsync())
             }

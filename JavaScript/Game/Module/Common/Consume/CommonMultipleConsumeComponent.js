@@ -14,16 +14,20 @@ const UE = require("ue"),
     ConsumeItem_1 = require("./ConsumeItem");
 class CommonMultipleConsumeComponent extends UiPanelBase_1.UiPanelBase {
     constructor(t, i, e = !0, s = void 0) {
-        super(), this.ConsumeFunction = i, this.NeedConditionFilter = e, this.BelongView = s, this.StrengthItem = void 0, this.LoopScrollView = void 0, this.ConsumeList = [], this.CommonConditionFilterComponent = void 0, this.MaxCount = 0, this.EnoughMoney = !0, this.QualityId = 0, this.zTt = !0, this.ZTt = "WeaponLevelUpText", this.eLt = void 0, this.tLt = () => {
-            this.ConsumeFunction.AutoFunction && this.ConsumeFunction.AutoFunction(this.QualityId)
-        }, this.iLt = () => {
-            this.CommonConditionFilterComponent.UpdateComponent(this.QualityId)
-        }, this.oLt = (t, i) => {
-            this.QualityId = t, this.GetText(10).ShowTextNew(i), this.eLt && this.eLt(t)
-        }, this.sGe = () => {
-            var t = new ConsumeItem_1.ConsumeItem(void 0, this.BelongView);
-            return t.SetButtonFunction(this.ConsumeFunction.MaterialItemFunction), t
-        }, this.Xqe = t => this.ConsumeList[t], this.CreateThenShowByActor(t.GetOwner())
+        super(), this.ConsumeFunction = i, this.NeedConditionFilter = e, this.BelongView = s, this
+            .StrengthItem = void 0, this.LoopScrollView = void 0, this.ConsumeList = [], this
+            .CommonConditionFilterComponent = void 0, this.MaxCount = 0, this.EnoughMoney = !0, this.QualityId =
+            0, this.zTt = !0, this.ZTt = "WeaponLevelUpText", this.eLt = void 0, this.tLt = () => {
+                this.ConsumeFunction.AutoFunction && this.ConsumeFunction.AutoFunction(this.QualityId)
+            }, this.iLt = () => {
+                this.CommonConditionFilterComponent.UpdateComponent(this.QualityId)
+            }, this.oLt = (t, i) => {
+                this.QualityId = t, this.GetText(10)
+                    .ShowTextNew(i), this.eLt && this.eLt(t)
+            }, this.sGe = () => {
+                var t = new ConsumeItem_1.ConsumeItem(void 0, this.BelongView);
+                return t.SetButtonFunction(this.ConsumeFunction.MaterialItemFunction), t
+            }, this.Xqe = t => this.ConsumeList[t], this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -48,26 +52,42 @@ class CommonMultipleConsumeComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.StrengthItem = new ButtonItem_1.ButtonItem(this.GetItem(7)), this.StrengthItem.SetFunction(this.ConsumeFunction.StrengthFunction);
+        this.StrengthItem = new ButtonItem_1.ButtonItem(this.GetItem(7)), this.StrengthItem.SetFunction(this
+            .ConsumeFunction.StrengthFunction);
         var t = this.GetLoopScrollViewComponent(4),
-            i = this.GetItem(8).GetOwner();
-        this.LoopScrollView = new LoopScrollView_1.LoopScrollView(t, i, this.sGe), this.GetButton(9).RootUIComp.SetUIActive(this.NeedConditionFilter), this.NeedConditionFilter && (this.CommonConditionFilterComponent = new CommonConditionFilterComponent_1.CommonConditionFilterComponent(this.GetItem(11), this.oLt), this.CommonConditionFilterComponent.RefreshQualityList(ConfigManager_1.ConfigManager.CommonConfig.GetItemQualityList()), this.CommonConditionFilterComponent.SetActive(!1)), this.MaxCount = ConfigManager_1.ConfigManager.WeaponConfig.GetMaterialItemMaxCount()
+            i = this.GetItem(8)
+            .GetOwner();
+        this.LoopScrollView = new LoopScrollView_1.LoopScrollView(t, i, this.sGe), this.GetButton(9)
+            .RootUIComp.SetUIActive(this.NeedConditionFilter), this.NeedConditionFilter && (this
+                .CommonConditionFilterComponent = new CommonConditionFilterComponent_1
+                .CommonConditionFilterComponent(this.GetItem(11), this.oLt), this.CommonConditionFilterComponent
+                .RefreshQualityList(ConfigManager_1.ConfigManager.CommonConfig.GetItemQualityList()), this
+                .CommonConditionFilterComponent.SetActive(!1)), this.MaxCount = ConfigManager_1.ConfigManager
+            .WeaponConfig.GetMaterialItemMaxCount()
     }
     RefreshConditionFilter(t, i) {
-        this.QualityId = t, this.GetText(10).ShowTextNew(i)
+        this.QualityId = t, this.GetText(10)
+            .ShowTextNew(i)
     }
     OnBeforeDestroy() {
-        this.StrengthItem && (this.StrengthItem.Destroy(), this.StrengthItem = void 0), this.CommonConditionFilterComponent && (this.CommonConditionFilterComponent.Destroy(), this.CommonConditionFilterComponent = void 0)
+        this.StrengthItem && (this.StrengthItem.Destroy(), this.StrengthItem = void 0), this
+            .CommonConditionFilterComponent && (this.CommonConditionFilterComponent.Destroy(), this
+                .CommonConditionFilterComponent = void 0)
     }
     UpdateComponent(t, i, e) {
-        this.SetMaxState(!1), this.ConsumeList = e, this.LoopScrollView.ReloadProxyData(this.Xqe, this.MaxCount), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "WeaponMaterialLengthText", e.length, this.MaxCount);
+        this.SetMaxState(!1), this.ConsumeList = e, this.LoopScrollView.ReloadProxyData(this.Xqe, this
+            .MaxCount), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "WeaponMaterialLengthText", e.length,
+                this.MaxCount);
         var e = this.GetText(1),
             s = this.GetText(3),
             t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerMoney(t);
         this.EnoughMoney = UiComponentUtil_1.UiComponentUtil.SetMoneyState(e, s, i, t)
     }
     SetMaxState(t) {
-        this.GetItem(12).SetUIActive(!t), this.zTt && this.GetItem(13).SetUIActive(!t), this.SetStrengthItemEnable(!t), t ? this.SetStrengthItemText("LevelUpMax") : this.SetStrengthItemText(this.ZTt)
+        this.GetItem(12)
+            .SetUIActive(!t), this.zTt && this.GetItem(13)
+            .SetUIActive(!t), this.SetStrengthItemEnable(!t), t ? this.SetStrengthItemText("LevelUpMax") : this
+            .SetStrengthItemText(this.ZTt)
     }
     SetStrengthItemText(t) {
         this.StrengthItem.SetLocalText(t)
@@ -88,13 +108,16 @@ class CommonMultipleConsumeComponent extends UiPanelBase_1.UiPanelBase {
         this.zTt = t
     }
     ShowMaterialItem(t) {
-        this.GetItem(13).SetUIActive(t)
+        this.GetItem(13)
+            .SetUIActive(t)
     }
     ShowConditionViewItem(t) {
-        this.GetItem(11).SetUIActive(t)
+        this.GetItem(11)
+            .SetUIActive(t)
     }
     SetIsNeedShowTitleLayout(t) {
-        this.GetItem(14).SetUIActive(t)
+        this.GetItem(14)
+            .SetUIActive(t)
     }
     SetMaxCount(t) {
         this.MaxCount = t
@@ -112,7 +135,8 @@ class CommonMultipleConsumeComponent extends UiPanelBase_1.UiPanelBase {
 exports.CommonMultipleConsumeComponent = CommonMultipleConsumeComponent;
 class CommonMultipleConsumeFunction {
     constructor() {
-        this.AutoFunction = void 0, this.DeleteSelectFunction = void 0, this.MaterialItemFunction = void 0, this.StrengthFunction = void 0, this.ReduceItemFunction = void 0, this.ItemClickFunction = void 0
+        this.AutoFunction = void 0, this.DeleteSelectFunction = void 0, this.MaterialItemFunction = void 0, this
+            .StrengthFunction = void 0, this.ReduceItemFunction = void 0, this.ItemClickFunction = void 0
     }
 }
 exports.CommonMultipleConsumeFunction = CommonMultipleConsumeFunction;

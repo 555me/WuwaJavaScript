@@ -13,10 +13,12 @@ class AttributeComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsAttributeComponent(t, e) {
-        return (e || new AttributeComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AttributeComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAttributeComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AttributeComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AttributeComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -56,7 +58,8 @@ class AttributeComponent {
     }
     fightMusicsType() {
         var t = this.bb.__offset(this.bb_pos, 22);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_fight_musics_switch_type_js_1.UnionFightMusicsSwitchType.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_fight_musics_switch_type_js_1
+            .UnionFightMusicsSwitchType.NONE
     }
     fightMusics(t) {
         var e = this.bb.__offset(this.bb_pos, 24);
@@ -142,7 +145,14 @@ class AttributeComponent {
         return t.endObject()
     }
     static createAttributeComponent(t, e, i, s, r, n, o, u, h, d, a, p, c, l, b, _) {
-        return AttributeComponent.startAttributeComponent(t), AttributeComponent.addDisabled(t, e), AttributeComponent.addPropertyId(t, i), AttributeComponent.addMonsterPropExtraRateId(t, s), AttributeComponent.addMonsterPropGrowthId(t, r), AttributeComponent.addLevel(t, n), AttributeComponent.addMoraleLevel(t, o), AttributeComponent.addRageModeId(t, u), AttributeComponent.addHardnessModeId(t, h), AttributeComponent.addWorldLevelBonusId(t, d), AttributeComponent.addFightMusicsType(t, a), AttributeComponent.addFightMusics(t, p), AttributeComponent.addFightMusic(t, c), AttributeComponent.addAppendBuffIds(t, l), AttributeComponent.addWorldLevelBonusTypeType(t, b), AttributeComponent.addWorldLevelBonusType(t, _), AttributeComponent.endAttributeComponent(t)
+        return AttributeComponent.startAttributeComponent(t), AttributeComponent.addDisabled(t, e),
+            AttributeComponent.addPropertyId(t, i), AttributeComponent.addMonsterPropExtraRateId(t, s),
+            AttributeComponent.addMonsterPropGrowthId(t, r), AttributeComponent.addLevel(t, n), AttributeComponent
+            .addMoraleLevel(t, o), AttributeComponent.addRageModeId(t, u), AttributeComponent.addHardnessModeId(t,
+                h), AttributeComponent.addWorldLevelBonusId(t, d), AttributeComponent.addFightMusicsType(t, a),
+            AttributeComponent.addFightMusics(t, p), AttributeComponent.addFightMusic(t, c), AttributeComponent
+            .addAppendBuffIds(t, l), AttributeComponent.addWorldLevelBonusTypeType(t, b), AttributeComponent
+            .addWorldLevelBonusType(t, _), AttributeComponent.endAttributeComponent(t)
     }
 }
 exports.AttributeComponent = AttributeComponent;

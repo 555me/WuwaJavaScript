@@ -18,22 +18,28 @@ class PhantomCollectActivity {
         return this.phantomreward()
     }
     get PhantomDesc() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.phantomdescLength(), this.phantomdescKey, this.phantomdescValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.phantomdescLength(), this.phantomdescKey, this
+            .phantomdescValue, this)
     }
     phantomdescKey(t) {
-        return this.phantomdesc(t)?.key()
+        return this.phantomdesc(t)
+            ?.key()
     }
     phantomdescValue(t) {
-        return this.phantomdesc(t)?.value()
+        return this.phantomdesc(t)
+            ?.value()
     }
     get PhantomActivityImage() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.phantomactivityimageLength(), this.phantomactivityimageKey, this.phantomactivityimageValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.phantomactivityimageLength(), this.phantomactivityimageKey,
+            this.phantomactivityimageValue, this)
     }
     phantomactivityimageKey(t) {
-        return this.phantomactivityimage(t)?.key()
+        return this.phantomactivityimage(t)
+            ?.key()
     }
     phantomactivityimageValue(t) {
-        return this.phantomactivityimage(t)?.value()
+        return this.phantomactivityimage(t)
+            ?.value()
     }
     get DataDockLevel() {
         return this.datadocklevel()
@@ -51,7 +57,8 @@ class PhantomCollectActivity {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPhantomCollectActivity(t, i) {
-        return (i || new PhantomCollectActivity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PhantomCollectActivity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -70,7 +77,9 @@ class PhantomCollectActivity {
     }
     phantomsArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     phantomreward() {
         var t = this.J7.__offset(this.z7, 8);
@@ -81,7 +90,8 @@ class PhantomCollectActivity {
     }
     phantomdesc(t, i) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     phantomdescLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -92,7 +102,8 @@ class PhantomCollectActivity {
     }
     phantomactivityimage(t, i) {
         var s = this.J7.__offset(this.z7, 12);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     phantomactivityimageLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -119,7 +130,9 @@ class PhantomCollectActivity {
     }
     phantomsidequestArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     phantomsidequestreward() {
         var t = this.J7.__offset(this.z7, 20);

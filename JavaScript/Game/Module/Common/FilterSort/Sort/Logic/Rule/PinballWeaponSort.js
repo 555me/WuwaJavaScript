@@ -7,7 +7,9 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
 class PinballWeaponSort extends CommonSort_1.CommonSort {
     constructor() {
         super(...arguments), this.KDt = (t, r, o) => {
-            t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(t.Id).QualityId, r = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(r.Id).QualityId;
+            t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(t.Id)
+                .QualityId, r = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(r.Id)
+                .QualityId;
             return t !== r ? (t - r) * (o ? 1 : -1) : 0
         }, this.wZ1 = (t, r, o) => {
             return 0 < t.RoleId && r.RoleId <= 0 ? 1 : t.RoleId <= 0 && 0 < r.RoleId ? -1 : 0

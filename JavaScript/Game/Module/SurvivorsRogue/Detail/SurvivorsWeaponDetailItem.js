@@ -34,7 +34,8 @@ class SurvivorsWeaponDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.fNd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9), this.qFd, this.GetItem(10).GetOwner());
+        this.fNd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9), this.qFd, this.GetItem(10)
+            .GetOwner());
         var t = {
             UiText: this.GetText(11),
             ViewType: 0,
@@ -43,35 +44,53 @@ class SurvivorsWeaponDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(t)
     }
     SetIsCurrentState(t) {
-        this.GetItem(12)?.SetUIActive(t), this.GetTexture(15)?.SetUIActive(t)
+        this.GetItem(12)
+            ?.SetUIActive(t), this.GetTexture(15)
+            ?.SetUIActive(t)
     }
     SetIsLocked(t) {
-        this.GetItem(14)?.SetUIActive(t)
+        this.GetItem(14)
+            ?.SetUIActive(t)
     }
     Refresh(t, e, r) {
         this.RefreshByWeaponEvolveId(t)
     }
     RefreshByWeaponEvolveId(t) {
         var t = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeaponEvolve(t),
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.EvolveName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Describe), ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(t.WeaponId)),
-            e = (this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(8)), ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetQualityConfig(t.Quality));
-        this.gNd(e.WeaponColor), this.SetTextureShowUntilLoaded(e.WeaponEvolvePath, this.GetTexture(3)), this.CNd(t)
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.EvolveName), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(11), t.Describe), ConfigManager_1.ConfigManager
+                .SurvivorsRogueConfig.GetSurvivorsWeapon(t.WeaponId)),
+            e = (this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(8)), ConfigManager_1.ConfigManager
+                .SurvivorsRogueConfig.GetQualityConfig(t.Quality));
+        this.gNd(e.WeaponColor), this.SetTextureShowUntilLoaded(e.WeaponEvolvePath, this.GetTexture(3)), this
+            .CNd(t)
     }
     CNd(s) {
         const o = [];
-        Array.from(s.ConditionArgs.keys()).forEach((t, e) => {
-            var r = s.ConditionArgs.get(t),
-                i = [];
-            i.push(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(t).Name)), i.push(r.toString()), o.push({
-                Text: s.UnlockDesc[e],
-                Args: i,
-                Color: ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetQualityConfig(s.Quality).WeaponColor
-            })
-        }), this.fNd.RefreshByData(o)
+        Array.from(s.ConditionArgs.keys())
+            .forEach((t, e) => {
+                var r = s.ConditionArgs.get(t),
+                    i = [];
+                i.push(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(ConfigManager_1.ConfigManager
+                    .SurvivorsRogueConfig.GetSurvivorsWeapon(t)
+                    .Name)), i.push(r.toString()), o.push({
+                    Text: s.UnlockDesc[e],
+                    Args: i,
+                    Color: ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetQualityConfig(s
+                            .Quality)
+                        .WeaponColor
+                })
+            }), this.fNd.RefreshByData(o)
     }
     gNd(t) {
         t = UE.Color.FromHex(t);
-        this.GetSprite(0)?.SetColor(t), this.GetSprite(1)?.SetColor(t), this.GetSprite(2)?.SetColor(t), this.GetSprite(4)?.SetColor(t), this.GetSprite(5)?.SetColor(t), this.GetSprite(7)?.SetColor(t)
+        this.GetSprite(0)
+            ?.SetColor(t), this.GetSprite(1)
+            ?.SetColor(t), this.GetSprite(2)
+            ?.SetColor(t), this.GetSprite(4)
+            ?.SetColor(t), this.GetSprite(5)
+            ?.SetColor(t), this.GetSprite(7)
+            ?.SetColor(t)
     }
 }
 exports.SurvivorsWeaponDetailItem = SurvivorsWeaponDetailItem;
@@ -99,7 +118,10 @@ class EntryItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     SetColorFromHex(t) {
         t = UE.Color.FromHex(t);
-        this.GetTexture(0)?.SetColor(t), this.GetSprite(1)?.SetColor(t), this.GetText(2)?.SetColor(t)
+        this.GetTexture(0)
+            ?.SetColor(t), this.GetSprite(1)
+            ?.SetColor(t), this.GetText(2)
+            ?.SetColor(t)
     }
 }
 //# sourceMappingURL=SurvivorsWeaponDetailItem.js.map

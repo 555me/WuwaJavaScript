@@ -23,7 +23,8 @@ class TowerDefenseInBattleTips extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.DOt = new SmallItemGrid_1.SmallItemGrid, await this.DOt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.DOt = new SmallItemGrid_1.SmallItemGrid, await this.DOt.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
     OnStart() {
         this.bl()
@@ -34,13 +35,18 @@ class TowerDefenseInBattleTips extends UiTickViewBase_1.UiTickViewBase {
     bl() {
         this.ioa = ModelManager_1.ModelManager.TowerDefenseModel.GetCurrentPhantomLevelInBattle();
         var e = TowerDefenceController_1.TowerDefenseController.BuildPhantomIconInBattleData(),
-            e = (this.DOt.Apply(e), TowerDefenceController_1.TowerDefenseController.BuildPhantomTipsInBattleData());
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TitleTextId), e.DescArgs ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.DescTextId, ...e.DescArgs) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.DescTextId)
+            e = (this.DOt.Apply(e), TowerDefenceController_1.TowerDefenseController
+                .BuildPhantomTipsInBattleData());
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TitleTextId), e.DescArgs ? LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(3), e.DescTextId, ...e.DescArgs) : LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(3), e.DescTextId)
     }
     OnAfterPlayStartSequence() {
-        this.ZMa().finally(() => {
-            TowerDefenceController_1.TowerDefenseController.ResetCurrentPhantomLevelUpFlag(this.ioa), this.CloseMe()
-        })
+        this.ZMa()
+            .finally(() => {
+                TowerDefenceController_1.TowerDefenseController.ResetCurrentPhantomLevelUpFlag(this.ioa),
+                    this.CloseMe()
+            })
     }
     async ZMa() {
         await TimerSystem_1.TimerSystem.Wait(WAITING_TO_CLOSE)

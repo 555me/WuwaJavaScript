@@ -11,10 +11,12 @@ class SwitchPermission {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSwitchPermission(t, i) {
-        return (i || new SwitchPermission).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SwitchPermission)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSwitchPermission(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SwitchPermission).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SwitchPermission)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -56,7 +58,8 @@ class SwitchPermission {
         return t.endObject()
     }
     static createSwitchPermission(t, i, s, e) {
-        return SwitchPermission.startSwitchPermission(t), SwitchPermission.addType(t, i), SwitchPermission.addIsAllowClientSwitch(t, s), SwitchPermission.addLevels(t, e), SwitchPermission.endSwitchPermission(t)
+        return SwitchPermission.startSwitchPermission(t), SwitchPermission.addType(t, i), SwitchPermission
+            .addIsAllowClientSwitch(t, s), SwitchPermission.addLevels(t, e), SwitchPermission.endSwitchPermission(t)
     }
 }
 exports.SwitchPermission = SwitchPermission;

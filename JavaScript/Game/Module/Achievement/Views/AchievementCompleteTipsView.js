@@ -12,7 +12,8 @@ const UE = require("ue"),
     CLOSE_LESS_TIME = 1500;
 class AchievementCompleteTipsView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.$be = void 0, this.Ybe = 0, this.lhg = !0, this.vNi = !1, this.zbe = () => new AchievementCompleteTipsStarItem_1.AchievementCompleteTipsStarItem
+        super(...arguments), this.$be = void 0, this.Ybe = 0, this.lhg = !0, this.vNi = !1, this.zbe = () =>
+            new AchievementCompleteTipsStarItem_1.AchievementCompleteTipsStarItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,10 +25,15 @@ class AchievementCompleteTipsView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         var e, t = this.OpenParam;
-        void 0 !== t && (this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.zbe), e = t.GetGroupId(), e = ModelManager_1.ModelManager.AchievementModel.GetAchievementGroupData(e), StringUtils_1.StringUtils.IsEmpty(e.GetTexture()) || this.SetTextureByPath(e.GetTexture(), this.GetTexture(0)), this.GetText(1).SetText(t.GetTitle()), this.Zbe(t))
+        void 0 !== t && (this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.zbe),
+            e = t.GetGroupId(), e = ModelManager_1.ModelManager.AchievementModel.GetAchievementGroupData(e),
+            StringUtils_1.StringUtils.IsEmpty(e.GetTexture()) || this.SetTextureByPath(e.GetTexture(), this
+                .GetTexture(0)), this.GetText(1)
+            .SetText(t.GetTitle()), this.Zbe(t))
     }
     OnBeforeShow() {
-        this.Ybe < CLOSE_LESS_TIME && !this.lhg && (this.Ybe = 0, this.UiViewSequence.PlaySequence("Start")), this.lhg = !1
+        this.Ybe < CLOSE_LESS_TIME && !this.lhg && (this.Ybe = 0, this.UiViewSequence.PlaySequence("Start")),
+            this.lhg = !1
     }
     OnTick(e) {
         this.vNi || (this.Ybe += e, this.Ybe >= CLOSE_TIME && (this.vNi = !0, this.CloseMe()))

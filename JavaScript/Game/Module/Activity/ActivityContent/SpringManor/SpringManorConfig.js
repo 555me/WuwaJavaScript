@@ -14,12 +14,16 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     SpringFestivalByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalByActivityId"),
     SpringFestivalMainTaskAll_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalMainTaskAll"),
     SpringFestivalMainTaskById_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalMainTaskById"),
-    SpringFestivalMainTaskByQuestId_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalMainTaskByQuestId"),
-    SpringFestivalRewardByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalRewardByActivityId"),
+    SpringFestivalMainTaskByQuestId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/SpringFestivalMainTaskByQuestId"),
+    SpringFestivalRewardByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/SpringFestivalRewardByActivityId"),
     SpringFestivalRewardById_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalRewardById"),
-    SpringFestivalRewardTabByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalRewardTabByActivityId"),
+    SpringFestivalRewardTabByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/SpringFestivalRewardTabByActivityId"),
     SpringFestivalRewardTabById_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalRewardTabById"),
-    SpringFestivalScoreRewardByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalScoreRewardByActivityId"),
+    SpringFestivalScoreRewardByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/SpringFestivalScoreRewardByActivityId"),
     SpringFestivalScoreRewardById_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalScoreRewardById"),
     SpringFestivalSkipEntryById_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalSkipEntryById"),
     SpringFestivalSubTaskAll_1 = require("../../../../../Core/Define/ConfigQuery/SpringFestivalSubTaskAll"),
@@ -54,9 +58,10 @@ class SpringManorConfig extends ConfigBase_1.ConfigBase {
     }
     GetLevelConfigByActivityId(r) {
         const i = [];
-        return AtmosphereLevelAll_1.configAtmosphereLevelAll.GetConfigList()?.forEach(e => {
-            e.ActivityId === r && i.push(e)
-        }), i
+        return AtmosphereLevelAll_1.configAtmosphereLevelAll.GetConfigList()
+            ?.forEach(e => {
+                e.ActivityId === r && i.push(e)
+            }), i
     }
     GetSkipEntryConfigById(e) {
         return SpringFestivalSkipEntryById_1.configSpringFestivalSkipEntryById.GetConfig(e)
@@ -77,15 +82,18 @@ class SpringManorConfig extends ConfigBase_1.ConfigBase {
         return SpringFestivalScoreRewardById_1.configSpringFestivalScoreRewardById.GetConfig(e)
     }
     GetScoreRewardConfigListByActivityId(e) {
-        return SpringFestivalScoreRewardByActivityId_1.configSpringFestivalScoreRewardByActivityId.GetConfigList(e)
+        return SpringFestivalScoreRewardByActivityId_1.configSpringFestivalScoreRewardByActivityId
+            .GetConfigList(e)
     }
     GetMapIdByActivityId(e) {
         var e = this.GetActivityConfigByActivityId(e);
-        return (e = e && e.InstanceId) ? ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetInstanceMapConfigId(e) ?? 0 : 0
+        return (e = e && e.InstanceId) ? ConfigManager_1.ConfigManager.InstanceDungeonConfig
+            ?.GetInstanceMapConfigId(e) ?? 0 : 0
     }
     GetPhantomExtraConfigByBodySize(e) {
         var r = ExhibitPhantomByBodyType_1.configExhibitPhantomByBodyType.GetConfigList(e);
-        return void 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 58, "PhantomExtraConfig Invalid size", ["size", e]), []) : r
+        return void 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 58,
+            "PhantomExtraConfig Invalid size", ["size", e]), []) : r
     }
     GetFunctionConfigById(e) {
         return SpringFestivalUnlockById_1.configSpringFestivalUnlockById.GetConfig(e)
@@ -102,7 +110,8 @@ class SpringManorConfig extends ConfigBase_1.ConfigBase {
     GetRewardItem(e) {
         var r = [];
         if (e && 0 !== e) {
-            e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)?.DropPreview;
+            e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)
+                ?.DropPreview;
             if (e)
                 for (var [i, n] of e) {
                     i = [{

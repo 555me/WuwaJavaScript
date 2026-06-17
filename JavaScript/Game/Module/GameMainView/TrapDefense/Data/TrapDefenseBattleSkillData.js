@@ -11,11 +11,16 @@ const CommonDefine_1 = require("../../../../../Core/Define/CommonDefine"),
     BattleSkillDataBase_1 = require("../../Data/BattleSkillDataBase");
 class TrapDefenseBattleSkillData extends BattleSkillDataBase_1.BattleSkillDataBase {
     constructor() {
-        super(...arguments), this.LongPressTime = 0, this.Config = void 0, this.EntityHandle = void 0, this.GameplayTagComponent = void 0, this.CharacterSkillCdComponent = void 0, this.SkillTexturePath = void 0, this.IsEnableInternal = !0, this._hd = !1
+        super(...arguments), this.LongPressTime = 0, this.Config = void 0, this.EntityHandle = void 0, this
+            .GameplayTagComponent = void 0, this.CharacterSkillCdComponent = void 0, this.SkillTexturePath =
+            void 0, this.IsEnableInternal = !0, this._hd = !1
     }
     OnInitData() {
         var t;
-        this.Config = this.GetSkillDataConfig(this.GetActionName()), this.EntityHandle = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.EntityHandle && (t = this.EntityHandle.Entity, this.GameplayTagComponent = t.GetComponent(221), this.CharacterSkillCdComponent = t.GetComponent(224)), this.Config && this.InitSkill()
+        this.Config = this.GetSkillDataConfig(this.GetActionName()), this.EntityHandle = ModelManager_1
+            .ModelManager.SceneTeamModel.GetCurrentEntity, this.EntityHandle && (t = this.EntityHandle.Entity,
+                this.GameplayTagComponent = t.GetComponent(221), this.CharacterSkillCdComponent = t
+                .GetComponent(224)), this.Config && this.InitSkill()
     }
     InitSkill() {
         this.RefreshSkillTexturePath()
@@ -33,7 +38,8 @@ class TrapDefenseBattleSkillData extends BattleSkillDataBase_1.BattleSkillDataBa
         return this.SkillTexturePath
     }
     RefreshLongPressTime() {
-        this.Config && (this.LongPressTime = this.Config.LongPressTime / CommonDefine_1.MILLIONSECOND_PER_SECOND)
+        this.Config && (this.LongPressTime = this.Config.LongPressTime / CommonDefine_1
+            .MILLIONSECOND_PER_SECOND)
     }
     GetLongPressTime() {
         return this.LongPressTime
@@ -68,10 +74,13 @@ class TrapDefenseBattleSkillData extends BattleSkillDataBase_1.BattleSkillDataBa
     }
     IsCdVisible() {
         var t;
-        return !this._hd && !!(t = TDPlayerController_1.TowerDefensePlayerController.GetFollowerProxyId()) && 1 === ConfigManager_1.ConfigManager.TrapDefenseConfig.GetAuxiliaryById(t)?.CDSkill
+        return !this._hd && !!(t = TDPlayerController_1.TowerDefensePlayerController.GetFollowerProxyId()) &&
+            1 === ConfigManager_1.ConfigManager.TrapDefenseConfig.GetAuxiliaryById(t)
+            ?.CDSkill
     }
     GetSkillIconName() {
-        if (this.Config && (this.GetActionName() !== InputMappingsDefine_1.actionMappings.塔防射击 || this._hd)) return this.Config.Name
+        if (this.Config && (this.GetActionName() !== InputMappingsDefine_1.actionMappings.塔防射击 || this._hd))
+            return this.Config.Name
     }
 }
 exports.TrapDefenseBattleSkillData = TrapDefenseBattleSkillData;

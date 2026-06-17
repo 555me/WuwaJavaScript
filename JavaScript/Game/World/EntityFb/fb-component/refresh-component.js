@@ -12,10 +12,12 @@ class RefreshComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRefreshComponent(e, t) {
-        return (t || new RefreshComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RefreshComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRefreshComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RefreshComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RefreshComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class RefreshComponent {
         return e.endObject()
     }
     static createRefreshComponent(e, t, s, r, n) {
-        return RefreshComponent.startRefreshComponent(e), RefreshComponent.addDisabled(e, t), RefreshComponent.addRefreshRuleType(e, s), RefreshComponent.addRefreshRule(e, r), RefreshComponent.addIsDisableRefreshAfterDroppingReward(e, n), RefreshComponent.endRefreshComponent(e)
+        return RefreshComponent.startRefreshComponent(e), RefreshComponent.addDisabled(e, t), RefreshComponent
+            .addRefreshRuleType(e, s), RefreshComponent.addRefreshRule(e, r), RefreshComponent
+            .addIsDisableRefreshAfterDroppingReward(e, n), RefreshComponent.endRefreshComponent(e)
     }
 }
 exports.RefreshComponent = RefreshComponent;

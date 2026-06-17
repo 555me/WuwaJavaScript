@@ -30,7 +30,10 @@ class ShipTowerLevelInfoView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)).SetCloseCallBack(this.CloseMe.bind(this)), this.MZc = new ShipTowerBurningTideItem_1.ShipTowerBurningTideItem, await this.MZc.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())
+        new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0))
+            .SetCloseCallBack(this.CloseMe.bind(this)), this.MZc = new ShipTowerBurningTideItem_1
+            .ShipTowerBurningTideItem, await this.MZc.CreateThenShowByActorAsync(this.GetItem(10)
+                .GetOwner())
     }
     OnBeforeShow() {
         var e = this.OpenParam;
@@ -38,17 +41,24 @@ class ShipTowerLevelInfoView extends UiViewBase_1.UiViewBase {
     }
     EZc() {
         var e = ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStageTeamData();
-        e && (this.GetText(2).ShowTextNew("GhostShipMonster_Text1"), e = e.GetInstanceDungeonCfg(), this.GetText(3).ShowTextNew(e.DungeonDesc))
+        e && (this.GetText(2)
+            .ShowTextNew("GhostShipMonster_Text1"), e = e.GetInstanceDungeonCfg(), this.GetText(3)
+            .ShowTextNew(e.DungeonDesc))
     }
     ryn() {
         var e = ModelManager_1.ModelManager.ShipTowerModel.GetInTheBattleBuffInfo(),
             i = this.GetText(5),
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.TitleKey), this.GetText(6));
-        e.SubTitleKey ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.SubTitleKey) : i?.SetText(""), e.DescTitleKey && this.GetText(7)?.ShowTextNew(e.DescTitleKey), 0 < e.DescInfoList.length && this.GetText(8)?.ShowTextNew(e.DescInfoList[0].DescKey)
+        e.SubTitleKey ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.SubTitleKey) : i?.SetText(""), e
+            .DescTitleKey && this.GetText(7)
+            ?.ShowTextNew(e.DescTitleKey), 0 < e.DescInfoList.length && this.GetText(8)
+            ?.ShowTextNew(e.DescInfoList[0].DescKey)
     }
     IZc() {
         var e = ModelManager_1.ModelManager.ShipTowerModel.CurSeasonCfg;
-        e && (this.GetText(11)?.ShowTextNew(e.HotDesc), this.GetText(12)?.ShowTextNew(e.BuringTideDesc))
+        e && (this.GetText(11)
+            ?.ShowTextNew(e.HotDesc), this.GetText(12)
+            ?.ShowTextNew(e.BuringTideDesc))
     }
     TZc(e, i) {
         this.MZc?.UpdateValue(e, i)

@@ -35,7 +35,8 @@ class AtmosphereLevel {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAtmosphereLevel(t, s) {
-        return (s || new AtmosphereLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AtmosphereLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -74,7 +75,9 @@ class AtmosphereLevel {
     }
     unlockfunctionArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUpgradewayAt(t) {
         return this.upgradeway(t)
@@ -89,7 +92,9 @@ class AtmosphereLevel {
     }
     upgradewayArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.AtmosphereLevel = AtmosphereLevel;

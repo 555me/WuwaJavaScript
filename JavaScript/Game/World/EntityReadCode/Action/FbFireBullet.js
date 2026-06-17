@@ -12,7 +12,9 @@ class FbFireBullet {
     }
     get Type() {
         var e, t;
-        return !this.u_h && (this.u_h = !0, e = this.FbDataInternal.typeType(), t = UnionFireBulletHelper_1.UnionFireBulletHelper.GetUnionFireBulletObject(e)) && (this.f8o = UnionFireBulletHelper_1.UnionFireBulletHelper.ReadUnionFireBullet(e, this.FbDataInternal.type(t))), this.f8o
+        return !this.u_h && (this.u_h = !0, e = this.FbDataInternal.typeType(), t = UnionFireBulletHelper_1
+            .UnionFireBulletHelper.GetUnionFireBulletObject(e)) && (this.f8o = UnionFireBulletHelper_1
+            .UnionFireBulletHelper.ReadUnionFireBullet(e, this.FbDataInternal.type(t))), this.f8o
     }
 }
 exports.FbFireBullet = FbFireBullet;

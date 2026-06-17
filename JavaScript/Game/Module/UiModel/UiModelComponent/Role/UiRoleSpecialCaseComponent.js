@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, i, o) {
+var __decorate = this && this.__decorate || function (e, t, i, o) {
     var n, s = arguments.length,
         a = s < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, t, i, o);
     else
-        for (var r = e.length - 1; 0 <= r; r--)(n = e[r]) && (a = (s < 3 ? n(a) : 3 < s ? n(t, i, a) : n(t, i)) || a);
+        for (var r = e.length - 1; 0 <= r; r--)(n = e[r]) && (a = (s < 3 ? n(a) : 3 < s ? n(t, i, a) : n(t, i)) ||
+            a);
     return 3 < s && a && Object.defineProperty(t, i, a), a
 };
 Object.defineProperty(exports, "__esModule", {
@@ -27,10 +28,12 @@ let UiRoleSpecialCaseComponent = class UiRoleSpecialCaseComponent extends UiMode
         this.mBr = this.Owner.CheckGetComponent(13), this.Xte = this.Owner.CheckGetComponent(7)
     }
     OnStart() {
-        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelRoleConfigIdChange, this.CBr), this.bl()
+        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName
+            .OnUiModelRoleConfigIdChange, this.CBr), this.bl()
     }
     OnEnd() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelRoleConfigIdChange, this.CBr), this.xrv = void 0
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName
+            .OnUiModelRoleConfigIdChange, this.CBr), this.xrv = void 0
     }
     bl() {
         var e = this.mBr?.RoleConfigId ?? 0,
@@ -41,21 +44,31 @@ let UiRoleSpecialCaseComponent = class UiRoleSpecialCaseComponent extends UiMode
         if (e && this.Xte && e.Tags)
             for (const i of e.Tags) {
                 var t = this.krv(i);
-                void 0 !== t && (this.Xte.AddTagById(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiComponent", 97, "UiRoleSpecialCaseComponent: 添加Tag", ["tagName", i], ["roleConfigId", this.mBr?.RoleConfigId])
+                void 0 !== t && (this.Xte.AddTagById(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug(
+                    "UiComponent", 97, "UiRoleSpecialCaseComponent: 添加Tag", ["tagName", i], ["roleConfigId",
+                        this.mBr?.RoleConfigId
+                    ])
             }
     }
     Brv(e) {
         if (e && this.Xte && e.Tags)
             for (const i of e.Tags) {
                 var t = this.krv(i);
-                void 0 !== t && (this.Xte.ReduceTagById(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiComponent", 97, "UiRoleSpecialCaseComponent: 移除Tag", ["tagName", i], ["roleConfigId", this.mBr?.RoleConfigId])
+                void 0 !== t && (this.Xte.ReduceTagById(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug(
+                    "UiComponent", 97, "UiRoleSpecialCaseComponent: 移除Tag", ["tagName", i], ["roleConfigId",
+                        this.mBr?.RoleConfigId
+                    ])
             }
     }
     krv(e) {
         var t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e);
         if (GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 97, "UiRoleSpecialCaseComponent: GameplayTag 不存在", ["tagName", e], ["roleConfigId", this.mBr?.RoleConfigId])
+        Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 97,
+            "UiRoleSpecialCaseComponent: GameplayTag 不存在", ["tagName", e], ["roleConfigId", this.mBr
+                ?.RoleConfigId
+            ])
     }
 };
-UiRoleSpecialCaseComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(25)], UiRoleSpecialCaseComponent), exports.UiRoleSpecialCaseComponent = UiRoleSpecialCaseComponent;
+UiRoleSpecialCaseComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(25)],
+    UiRoleSpecialCaseComponent), exports.UiRoleSpecialCaseComponent = UiRoleSpecialCaseComponent;
 //# sourceMappingURL=UiRoleSpecialCaseComponent.js.map

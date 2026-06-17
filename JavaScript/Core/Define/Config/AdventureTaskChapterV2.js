@@ -41,7 +41,8 @@ class AdventureTaskChapterV2 {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAdventureTaskChapterV2(t, s) {
-        return (s || new AdventureTaskChapterV2).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AdventureTaskChapterV2)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -58,7 +59,8 @@ class AdventureTaskChapterV2 {
     name(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     dropid() {
         var t = this.J7.__offset(this.z7, 12);
@@ -77,7 +79,9 @@ class AdventureTaskChapterV2 {
     }
     rolesArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     levelunlockcount() {
         var t = this.J7.__offset(this.z7, 16);
@@ -90,12 +94,14 @@ class AdventureTaskChapterV2 {
     lockeddesc(t) {
         var s = this.J7.__offset(this.z7, 20),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     chaptertitle(t) {
         var s = this.J7.__offset(this.z7, 22),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.AdventureTaskChapterV2 = AdventureTaskChapterV2;

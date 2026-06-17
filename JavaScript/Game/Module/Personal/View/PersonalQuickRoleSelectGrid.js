@@ -20,9 +20,11 @@ class PersonalQuickRoleSelectGrid extends TeamRoleGrid_1.TeamRoleGrid {
                 BottomTextParameter: [r.GetLevel()],
                 Index: 0 < l ? l : void 0,
                 HighlightIndex: d,
-                ElementId: e.GetRoleConfig().ElementId,
+                ElementId: e.GetRoleConfig()
+                    .ElementId,
                 Data: e,
-                IsNewVisible: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PersonalDataItem, t)
+                IsNewVisible: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1
+                    .ELocalStoragePlayerKey.PersonalDataItem, t)
             },
             r = (this.Apply(i), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(t));
         this.SetSelected(r, !0)

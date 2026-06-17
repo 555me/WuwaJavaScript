@@ -17,9 +17,10 @@ const Log_1 = require("../../../../Core/Common/Log"),
     LoadingShowData_1 = require("../Data/LoadingShowData");
 class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Uvi = 0, this.ttd = 0, this.ShowData = void 0, this.wvi = !1, this.fla = void 0, this.eu1 = e => {
-            this.OnLevelSequencePlayerBandStateChange(e)
-        }
+        super(...arguments), this.Uvi = 0, this.ttd = 0, this.ShowData = void 0, this.wvi = !1, this.fla =
+            void 0, this.eu1 = e => {
+                this.OnLevelSequencePlayerBandStateChange(e)
+            }
     }
     OnBeforeCreate() {
         ModelManager_1.ModelManager.LoadingModel.SetIsLoadingView(!0)
@@ -38,25 +39,36 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase {
     PPc() {
         this.ShowData = new LoadingShowData_1.LoadingShowData, this.ShowData.Initialize();
         let e = this.GetGenderImage(this.ShowData.GetImageId());
-        BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && (e = "/Game/Aki/UI/UIResources/Common/Image/BgCg/T_Bgloadin10_UI.T_Bgloadin10_UI"), void 0 !== (e = ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride ? ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride : e) && (ModelManager_1.ModelManager.LoadingModel.SetLoadingTexturePath(e), this.UpdateBgUi(e))
+        BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && (e =
+            "/Game/Aki/UI/UIResources/Common/Image/BgCg/T_Bgloadin10_UI.T_Bgloadin10_UI"), void 0 !== (e =
+            ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride ? ModelManager_1
+            .ModelManager.LoadingModel.LoadingTexturePathOverride : e) && (ModelManager_1.ModelManager
+            .LoadingModel.SetLoadingTexturePath(e), this.UpdateBgUi(e))
     }
     UpdateBgUi(e) {}
     OnStart() {
         var e;
-        HotFixSceneManager_1.HotFixSceneManager.StopHotPatchBgm(), this.PPc(), this.Nvi(), this.ChangeShowTips(), ModelManager_1.ModelManager.LoginModel.HasBackToGameData() && (e = ModelManager_1.ModelManager.LoginModel.GetBackToGameData(), this.fla = new BackToGameDefine_1.BackToGameLoadingViewData, this.fla.LoadingWidget = e.LoadingWidget, this.fla.RebootFinished(), ModelManager_1.ModelManager.LoginModel.RemoveBackToGameData())
+        HotFixSceneManager_1.HotFixSceneManager.StopHotPatchBgm(), this.PPc(), this.Nvi(), this
+        .ChangeShowTips(), ModelManager_1.ModelManager.LoginModel.HasBackToGameData() && (e = ModelManager_1
+                .ModelManager.LoginModel.GetBackToGameData(), this.fla = new BackToGameDefine_1
+                .BackToGameLoadingViewData, this.fla.LoadingWidget = e.LoadingWidget, this.fla.RebootFinished(),
+                ModelManager_1.ModelManager.LoginModel.RemoveBackToGameData())
     }
     ChangeShowTips() {
         this.Uvi = 0;
         var e = this.ShowData.GetNextTip();
-        e && (ModelManager_1.ModelManager.LoadingModel.SetLoadingTitle(e.Title), ModelManager_1.ModelManager.LoadingModel.SetLoadingTips(e.TipsText), this.UpdateShowTipsUi(e.Title, e.TipsText))
+        e && (ModelManager_1.ModelManager.LoadingModel.SetLoadingTitle(e.Title), ModelManager_1.ModelManager
+            .LoadingModel.SetLoadingTips(e.TipsText), this.UpdateShowTipsUi(e.Title, e.TipsText))
     }
     UpdateShowTipsUi(e, i) {}
     OnAfterShow() {
-        this.fla && this.GetRootItem().SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadingViewOnAfterShow)
+        this.fla && this.GetRootItem()
+            .SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadingViewOnAfterShow)
     }
     OnTick(e) {
         e /= TimeUtil_1.TimeUtil.InverseMillisecond;
-        this.ttd += e, this.kvi(e), this.Uvi += e, this.Uvi >= ModelManager_1.ModelManager.LoadingModel.TipTime && this.ChangeShowTips()
+        this.ttd += e, this.kvi(e), this.Uvi += e, this.Uvi >= ModelManager_1.ModelManager.LoadingModel
+            .TipTime && this.ChangeShowTips()
     }
     kvi(e) {
         if (!this.wvi) {
@@ -68,10 +80,12 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase {
             for (i.CurrentProgress = a, this.cEo(e, a); i.ReachHandleQueue.Size;) {
                 var r = i.ReachHandleQueue.Front;
                 if (r[0] > a) break;
-                i.ReachHandleQueue.Pop(), r[1](), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 16, "TickProgress", ["progress", a])
+                i.ReachHandleQueue.Pop(), r[1](), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 16,
+                    "TickProgress", ["progress", a])
             }
             e = this.ShowData.GetDuringTime();
-            !this.wvi && t <= a && this.ttd >= e && (this.wvi = !0, UiManager_1.UiManager.CloseView(this.Info.Name), this.fla?.Close(), this.fla = void 0)
+            !this.wvi && t <= a && this.ttd >= e && (this.wvi = !0, UiManager_1.UiManager.CloseView(this.Info
+                .Name), this.fla?.Close(), this.fla = void 0)
         }
     }
     Nvi() {
@@ -86,17 +100,23 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase {
     OnBeforeDestroyImplement() {
         var e = ModelManager_1.ModelManager.LoadingModel;
         if (e)
-            for (e.SetIsLoadingView(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor); e.ReachHandleQueue.Size;) e.ReachHandleQueue.Pop()[1](), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 16, "OnBeforeDestroyImplement", ["loadingModel.ReachHandleQueue.Size", e.ReachHandleQueue.Size])
+            for (e.SetIsLoadingView(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RefreshCursor); e.ReachHandleQueue.Size;) e.ReachHandleQueue.Pop()[1](), Log_1.Log
+            .CheckInfo() && Log_1.Log.Info("Loading", 16, "OnBeforeDestroyImplement", [
+                    "loadingModel.ReachHandleQueue.Size", e.ReachHandleQueue.Size
+                ])
     }
     OnAfterDestroy() {
         this.fla?.Close()
     }
     SetTextProgressValue(e, i, t = "") {
         i = Math.round(i);
-        this.GetText(e).SetText("" + i + t)
+        this.GetText(e)
+            .SetText("" + i + t)
     }
     SetTextureProgressRate(e, i) {
-        this.GetTexture(e).SetFillAmount(i)
+        this.GetTexture(e)
+            .SetFillAmount(i)
     }
 }
 exports.LoadingViewBase = LoadingViewBase;

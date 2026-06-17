@@ -11,10 +11,12 @@ class TalkOptionRogueRandomEvent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTalkOptionRogueRandomEvent(t, e) {
-        return (e || new TalkOptionRogueRandomEvent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TalkOptionRogueRandomEvent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTalkOptionRogueRandomEvent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TalkOptionRogueRandomEvent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TalkOptionRogueRandomEvent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class TalkOptionRogueRandomEvent {
         return t.endObject()
     }
     static createTalkOptionRogueRandomEvent(t, e, o) {
-        return TalkOptionRogueRandomEvent.startTalkOptionRogueRandomEvent(t), TalkOptionRogueRandomEvent.addType(t, e), TalkOptionRogueRandomEvent.addOptionId(t, o), TalkOptionRogueRandomEvent.endTalkOptionRogueRandomEvent(t)
+        return TalkOptionRogueRandomEvent.startTalkOptionRogueRandomEvent(t), TalkOptionRogueRandomEvent.addType(t,
+                e), TalkOptionRogueRandomEvent.addOptionId(t, o), TalkOptionRogueRandomEvent
+            .endTalkOptionRogueRandomEvent(t)
     }
 }
 exports.TalkOptionRogueRandomEvent = TalkOptionRogueRandomEvent;

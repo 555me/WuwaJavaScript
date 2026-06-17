@@ -21,7 +21,12 @@ const Log_1 = require("../../../Core/Common/Log"),
     WEAPONLEVEL_EFFECTSHOW_TAG = 32;
 class RogueBattleModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.TotalGainDataMap = new Map, this.GainDataMap = new Map, this.ElementMap = new Map, this.RoleFetterMap = new Map, this.BondAllRoleMap = new Map, this.FormationData = [], this.DescMode = 0, this.SelectGainData = void 0, this.CurrentBindId = 0, this.CurrentRoomTypeId = "", this.CurrentRoomId = 0, this.CurrentMapSummaryBond = 0, this.IsMapSummaryBondJumping = !1, this.MaxRoleStar = 0, this.SummaryRoleList = [], this.lec = new StateRef_1.StateRef("game_rogue_room_type", "none"), this.v5i = new Map
+        super(...arguments), this.TotalGainDataMap = new Map, this.GainDataMap = new Map, this.ElementMap =
+            new Map, this.RoleFetterMap = new Map, this.BondAllRoleMap = new Map, this.FormationData = [], this
+            .DescMode = 0, this.SelectGainData = void 0, this.CurrentBindId = 0, this.CurrentRoomTypeId = "",
+            this.CurrentRoomId = 0, this.CurrentMapSummaryBond = 0, this.IsMapSummaryBondJumping = !1, this
+            .MaxRoleStar = 0, this.SummaryRoleList = [], this.lec = new StateRef_1.StateRef(
+                "game_rogue_room_type", "none"), this.v5i = new Map
     }
     get CurrentRoomMusicState() {
         return this.lec.State
@@ -30,7 +35,8 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
         this.lec.State = t ?? "none"
     }
     ChangeDescMode() {
-        this.DescMode = 0 === this.DescMode ? 1 : 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueBattleDescModeChange)
+        this.DescMode = 0 === this.DescMode ? 1 : 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RogueBattleDescModeChange)
     }
     GetOptionDataById(t) {
         return this.v5i.get(t)
@@ -45,14 +51,19 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
         this.FormationData[t] = e
     }
     GetPhantomData() {
-        if (this.TotalGainDataMap.has(Protocol_1.Aki.Protocol.hIc.hxs)) return Array.from(this.TotalGainDataMap.get(Protocol_1.Aki.Protocol.hIc.hxs).values())[0] ?? void 0
+        if (this.TotalGainDataMap.has(Protocol_1.Aki.Protocol.hIc.hxs)) return Array.from(this.TotalGainDataMap
+            .get(Protocol_1.Aki.Protocol.hIc.hxs)
+            .values())[0] ?? void 0
     }
     GetTokenData() {
-        return this.TotalGainDataMap.has(Protocol_1.Aki.Protocol.hIc.$9n) ? Array.from(this.TotalGainDataMap.get(Protocol_1.Aki.Protocol.hIc.$9n).values()) : []
+        return this.TotalGainDataMap.has(Protocol_1.Aki.Protocol.hIc.$9n) ? Array.from(this.TotalGainDataMap
+            .get(Protocol_1.Aki.Protocol.hIc.$9n)
+            .values()) : []
     }
     GetRoleInfoById(t) {
         var e = this.TotalGainDataMap.get(Protocol_1.Aki.Protocol.hIc.RUs);
-        if (e) return e.get(t)?.mIc;
+        if (e) return e.get(t)
+            ?.mIc;
         Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "没有角色数据")
     }
     GetIncIdByRoleId(t) {
@@ -67,7 +78,10 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
         var e = [];
         for (const o of t.values()) {
             let t = void 0;
-            (t = new(o.mIc.if1 > RoleDefine_1.ROBOT_DATA_MIN_ID ? RoleRobotData_1.RoleRobotData : RogueBattleRoleData_1.RogueBattleRoleData)(o.mIc.if1)).GetLevelData().SetLevel(ModelManager_1.ModelManager.MapRogueModel.GetRogueRoleLevel()), t && e.push(t)
+            (t = new(o.mIc.if1 > RoleDefine_1.ROBOT_DATA_MIN_ID ? RoleRobotData_1.RoleRobotData :
+                RogueBattleRoleData_1.RogueBattleRoleData)(o.mIc.if1))
+            .GetLevelData()
+                .SetLevel(ModelManager_1.ModelManager.MapRogueModel.GetRogueRoleLevel()), t && e.push(t)
         }
         return e
     }
@@ -83,7 +97,8 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
         return this.RoleFetterMap.has(t) ? this.RoleFetterMap.get(t) : {
             v9n: t,
             Whc: 0,
-            ef1: ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(t)?.StarMap.get(1) ?? 0,
+            ef1: ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(t)
+                ?.StarMap.get(1) ?? 0,
             F6n: 0
         }
     }
@@ -93,7 +108,10 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
         let i = 0,
             s = 0,
             f = 0;
-        for (f = void 0 !== o && void 0 !== r ? (i = o, s = r + e, n.StarMap.get(Math.min(i + 1, this.MaxRoleStar))) : a ? (i = a.F6n, s = a.Whc + e, a.ef1) : (s = e, n.StarMap.get(1)); s >= f && (i = Math.min(i + 1, this.MaxRoleStar), f = n.StarMap.get(Math.min(i + 1, this.MaxRoleStar)), i !== this.MaxRoleStar););
+        for (f = void 0 !== o && void 0 !== r ? (i = o, s = r + e, n.StarMap.get(Math.min(i + 1, this
+                .MaxRoleStar))) : a ? (i = a.F6n, s = a.Whc + e, a.ef1) : (s = e, n.StarMap.get(1)); s >= f && (
+                i = Math.min(i + 1, this.MaxRoleStar), f = n.StarMap.get(Math.min(i + 1, this.MaxRoleStar)),
+                i !== this.MaxRoleStar););
         return {
             v9n: t,
             Whc: s,
@@ -103,7 +121,8 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
     }
     GetBondRoleCount(t) {
         let e = 0;
-        for (const o of ConfigManager_1.ConfigManager.RogueBattleConfig.GetAllRogueResBondRole()) o.BondIds.includes(t) && (this.IsRoleGot(o.RoleId) || this.IsRoleGot(o.TrialRoleId)) && e++;
+        for (const o of ConfigManager_1.ConfigManager.RogueBattleConfig.GetAllRogueResBondRole()) o.BondIds
+            .includes(t) && (this.IsRoleGot(o.RoleId) || this.IsRoleGot(o.TrialRoleId)) && e++;
         return e
     }
     GetLinkIdByRoleList(t) {
@@ -115,7 +134,8 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
         var e = new Map,
             o = new Set;
         for (const s of t)
-            for (const f of ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(s).BondIds) {
+            for (const f of ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(s)
+                    .BondIds) {
                 o.add(f);
                 var r = e.get(f) ?? 0;
                 e.set(f, r + 1)
@@ -161,15 +181,22 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
     UpdateGainData(t) {
         for (const r of t.gIc) {
             let t = r.w5n;
-            r.hIc === Protocol_1.Aki.Protocol.hIc.RUs && (t = r.mIc.if1, this.SetRogueResNewRoleFlag(!0)), this.GainDataMap.set(r.w5n, r), this.TotalGainDataMap.has(r.hIc) || this.TotalGainDataMap.set(r.hIc, new Map), this.TotalGainDataMap.get(r.hIc).set(t, r)
+            r.hIc === Protocol_1.Aki.Protocol.hIc.RUs && (t = r.mIc.if1, this.SetRogueResNewRoleFlag(!0)), this
+                .GainDataMap.set(r.w5n, r), this.TotalGainDataMap.has(r.hIc) || this.TotalGainDataMap.set(r.hIc,
+                    new Map), this.TotalGainDataMap.get(r.hIc)
+                .set(t, r)
         }
         for (const n of t.CIc) {
             let t = n.w5n;
-            n.hIc === Protocol_1.Aki.Protocol.hIc.RUs && (t = n.mIc.if1), this.GainDataMap.set(n.w5n, n), this.TotalGainDataMap.has(n.hIc) || this.TotalGainDataMap.set(n.hIc, new Map), this.TotalGainDataMap.get(n.hIc).set(t, n)
+            n.hIc === Protocol_1.Aki.Protocol.hIc.RUs && (t = n.mIc.if1), this.GainDataMap.set(n.w5n, n), this
+                .TotalGainDataMap.has(n.hIc) || this.TotalGainDataMap.set(n.hIc, new Map), this.TotalGainDataMap
+                .get(n.hIc)
+                .set(t, n)
         }
         for (const a of t.pIc) {
             var e, o = this.GainDataMap.get(a);
-            o && (this.GainDataMap.delete(a), e = this.TotalGainDataMap.get(o.hIc)) && (o.hIc === Protocol_1.Aki.Protocol.hIc.RUs ? (o = o.mIc.if1, e.delete(o)) : e.delete(a))
+            o && (this.GainDataMap.delete(a), e = this.TotalGainDataMap.get(o.hIc)) && (o.hIc === Protocol_1.Aki
+                .Protocol.hIc.RUs ? (o = o.mIc.if1, e.delete(o)) : e.delete(a))
         }
     }
     UpdateElementData(t) {
@@ -186,8 +213,12 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
         }
     }
     InitGainData(t) {
-        this.RoleFetterMap.clear(), this.TotalGainDataMap.clear(), this.GainDataMap.clear(), this.RoleFetterMap.clear(), this.ElementMap.clear();
-        for (const e of t.fIc) this.TotalGainDataMap.has(e.hIc) || this.TotalGainDataMap.set(e.hIc, new Map), e.hIc === Protocol_1.Aki.Protocol.hIc.RUs ? this.TotalGainDataMap.get(e.hIc).set(e.mIc.if1, e) : this.TotalGainDataMap.get(e.hIc).set(e.w5n, e), this.GainDataMap.set(e.w5n, e);
+        this.RoleFetterMap.clear(), this.TotalGainDataMap.clear(), this.GainDataMap.clear(), this.RoleFetterMap
+            .clear(), this.ElementMap.clear();
+        for (const e of t.fIc) this.TotalGainDataMap.has(e.hIc) || this.TotalGainDataMap.set(e.hIc, new Map), e
+            .hIc === Protocol_1.Aki.Protocol.hIc.RUs ? this.TotalGainDataMap.get(e.hIc)
+            .set(e.mIc.if1, e) : this.TotalGainDataMap.get(e.hIc)
+            .set(e.w5n, e), this.GainDataMap.set(e.w5n, e);
         this.ElementMap.set(1, {
             o5c: 1,
             m9n: 0
@@ -210,7 +241,9 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
         this.FormationData = t
     }
     OnClear() {
-        return this.v5i.clear(), this.TotalGainDataMap.clear(), this.GainDataMap.clear(), this.ElementMap.clear(), this.SelectGainData = void 0, this.CurrentBindId = 0, this.CurrentRoomTypeId = "", this.CurrentRoomId = 0, this.CurrentRoomMusicState = "none", !0
+        return this.v5i.clear(), this.TotalGainDataMap.clear(), this.GainDataMap.clear(), this.ElementMap
+            .clear(), this.SelectGainData = void 0, this.CurrentBindId = 0, this.CurrentRoomTypeId = "", this
+            .CurrentRoomId = 0, this.CurrentRoomMusicState = "none", !0
     }
     GetTotalElementInfo(t = []) {
         var e, o = new Map;
@@ -222,12 +255,14 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
             };
             o.set(n.o5c, r)
         }
-        for (const a of this.ElementMap.values()) o.has(a.o5c) ? o.get(a.o5c).Count += a.m9n : (e = {
-            ElementId: a.o5c,
-            Count: a.m9n,
-            IsPreview: !1
-        }, o.set(a.o5c, e));
-        return Array.from(o.values()).sort((t, e) => t.ElementId - e.ElementId)
+        for (const a of this.ElementMap.values()) o.has(a.o5c) ? o.get(a.o5c)
+            .Count += a.m9n : (e = {
+                ElementId: a.o5c,
+                Count: a.m9n,
+                IsPreview: !1
+            }, o.set(a.o5c, e));
+        return Array.from(o.values())
+            .sort((t, e) => t.ElementId - e.ElementId)
     }
     GetTotalElementCount() {
         let t = 0;
@@ -245,19 +280,23 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
     CheckPhantomAffixCanUnlock(t) {
         let e = !0;
         for (const o of t.ZVc)
-            if (this.ElementMap.get(o.o5c).m9n < o.m9n) {
+            if (this.ElementMap.get(o.o5c)
+                .m9n < o.m9n) {
                 e = !1;
                 break
             } return e
     }
     GetCurrentSeasonId() {
         var t = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId;
-        return 0 === t ? 0 : (t = RogueResDungeonConfigById_1.configRogueResDungeonConfigById.GetConfig(t)) ? t.SeasonId : ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetNewSeasonId()
+        return 0 === t ? 0 : (t = RogueResDungeonConfigById_1.configRogueResDungeonConfigById.GetConfig(t)) ? t
+            .SeasonId : ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetNewSeasonId()
     }
     GetRoleListByBond(t) {
         if (0 === this.BondAllRoleMap.size)
             for (const f of ConfigManager_1.ConfigManager.RogueBattleConfig.GetAllRogueResBondRole())
-                for (const h of f.BondIds) this.BondAllRoleMap.get(h) || this.BondAllRoleMap.set(h, []), this.BondAllRoleMap.get(h).push(f.RoleId);
+                for (const h of f.BondIds) this.BondAllRoleMap.get(h) || this.BondAllRoleMap.set(h, []), this
+                    .BondAllRoleMap.get(h)
+                    .push(f.RoleId);
         t = this.BondAllRoleMap.get(t);
         if (!t) return [];
         var e = new Array,
@@ -286,7 +325,8 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
                 let t = 0;
                 s = {
                     IsGain: !1,
-                    ConfigId: t = n.includes(i.TrialRoleId) || a.includes(i.TrialRoleId) ? i.TrialRoleId : g,
+                    ConfigId: t = n.includes(i.TrialRoleId) || a.includes(i.TrialRoleId) ? i.TrialRoleId :
+                        g,
                     NeedLevel: !1
                 };
                 o.push(s)
@@ -308,11 +348,13 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
     }
     GetRoleCantGet(t) {
         var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
-        return !ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(t) && !ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.Id)
+        return !ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(t) && !ModelManager_1.ModelManager
+            .RoleModel.GetRoleInstanceById(e.Id)
     }
     GetRoleIsRogueTrial(t) {
         var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
-        return ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(t) && !ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e.Id)
+        return ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(t) && !ModelManager_1.ModelManager.RoleModel
+            .GetRoleInstanceById(e.Id)
     }
     GetEffectList() {
         var t = new Map,
@@ -326,46 +368,56 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
             if (2 === s.LevelRange.length && 0 < s.RangeEffects.length && e >= s.LevelRange[0])
                 for (const f of s.RangeEffects) {
                     var o, r, n = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResEffectById(f);
-                    n && (o = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResEffectTagById(n.Tag), r = e >= s.LevelRange[1] ? s.LevelRange[1] - s.LevelRange[0] + 1 : e - s.LevelRange[0] + 1, t.get(o.Text) ? t.get(o.Text).Count += r * n.DescIntParam : (r = {
-                        TagKey: o.Text,
-                        Count: r * n.DescIntParam,
-                        IsRatio: o.IsRatio,
-                        Icon: o.Icon
-                    }, t.set(o.Text, r)))
+                    n && (o = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResEffectTagById(n.Tag),
+                        r = e >= s.LevelRange[1] ? s.LevelRange[1] - s.LevelRange[0] + 1 : e - s.LevelRange[
+                            0] + 1, t.get(o.Text) ? t.get(o.Text)
+                        .Count += r * n.DescIntParam : (r = {
+                            TagKey: o.Text,
+                            Count: r * n.DescIntParam,
+                            IsRatio: o.IsRatio,
+                            Icon: o.Icon
+                        }, t.set(o.Text, r)))
                 }
             if (0 !== s.TargetLevel && e >= s.TargetLevel && 0 < s.TargetEffects.length)
                 for (const h of s.TargetEffects) {
                     var a, i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResEffectById(h);
-                    i && (a = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResEffectTagById(i.Tag), t.get(a.Text) ? t.get(a.Text).Count += i.DescIntParam : (i = {
-                        TagKey: a.Text,
-                        Count: i.DescIntParam,
-                        IsRatio: a.IsRatio,
-                        Icon: a.Icon
-                    }, t.set(a.Text, i)))
+                    i && (a = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResEffectTagById(i.Tag),
+                        t.get(a.Text) ? t.get(a.Text)
+                        .Count += i.DescIntParam : (i = {
+                            TagKey: a.Text,
+                            Count: i.DescIntParam,
+                            IsRatio: a.IsRatio,
+                            Icon: a.Icon
+                        }, t.set(a.Text, i)))
                 }
         }
     }
     sq1(t) {
         var e, o = ModelManager_1.ModelManager.MapRogueModel.GameInfo.TeamLv,
             r = ConfigManager_1.ConfigManager.RogueBattleConfig.GetAllRogueResTeamLvRule(),
-            n = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResEffectTagById(ROLELEVEL_EFFECTSHOW_TAG),
+            n = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResEffectTagById(
+                ROLELEVEL_EFFECTSHOW_TAG),
             a = {
                 TagKey: n.Text,
                 Count: 0,
                 IsRatio: !1,
                 Icon: n.Icon
             },
-            i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResEffectTagById(WEAPONLEVEL_EFFECTSHOW_TAG),
+            i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResEffectTagById(
+                WEAPONLEVEL_EFFECTSHOW_TAG),
             s = {
                 TagKey: i.Text,
                 Count: 0,
                 IsRatio: !1,
                 Icon: i.Icon
             };
-        for (const g of r) 2 === g.LevelRange.length && 0 < g.RoleLevel && o >= g.LevelRange[0] && (e = o >= g.LevelRange[1] ? g.LevelRange[1] - g.LevelRange[0] + 1 : o - g.LevelRange[0] + 1, a.Count += e * g.RoleLevel);
+        for (const g of r) 2 === g.LevelRange.length && 0 < g.RoleLevel && o >= g.LevelRange[0] && (e = o >= g
+            .LevelRange[1] ? g.LevelRange[1] - g.LevelRange[0] + 1 : o - g.LevelRange[0] + 1, a.Count += e *
+            g.RoleLevel);
         s.Count = a.Count;
         var f = [...ConfigManager_1.ConfigManager.RogueBattleConfig.GetAllRogueResSkillLvRule()],
-            r = (f.sort((t, e) => t.Level - e.Level), ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResEffectTagById(SKILLLEVEL_EFFECTSHOW_TAG)),
+            r = (f.sort((t, e) => t.Level - e.Level), ConfigManager_1.ConfigManager.RogueBattleConfig
+                .GetRogueResEffectTagById(SKILLLEVEL_EFFECTSHOW_TAG)),
             h = {
                 TagKey: r.Text,
                 Count: 0,
@@ -383,24 +435,32 @@ class RogueBattleModel extends ModelBase_1.ModelBase {
             if (0 !== n.F6n) {
                 var e, o, r = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(n.v9n);
                 if (r && 0 !== r.ExploreEffect.size)
-                    for (const a of r.ExploreEffect) n.F6n < a[0] || (o = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResEffectById(a[1]), e = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResEffectTagById(o.Tag), t.get(e.Text) ? t.get(e.Text).Count += o.DescIntParam : (o = {
-                        TagKey: e.Text,
-                        Count: o.DescIntParam,
-                        IsRatio: e.IsRatio,
-                        Icon: e.Icon
-                    }, t.set(e.Text, o)))
+                    for (const a of r.ExploreEffect) n.F6n < a[0] || (o = ConfigManager_1.ConfigManager
+                        .RogueBattleConfig.GetRogueResEffectById(a[1]), e = ConfigManager_1.ConfigManager
+                        .RogueBattleConfig?.GetRogueResEffectTagById(o.Tag), t.get(e.Text) ? t.get(e.Text)
+                        .Count += o.DescIntParam : (o = {
+                            TagKey: e.Text,
+                            Count: o.DescIntParam,
+                            IsRatio: e.IsRatio,
+                            Icon: e.Icon
+                        }, t.set(e.Text, o)))
             }
     }
     GetRogueResNewRoleFlag() {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResNewRoleFlag, !1);
+        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RogueResNewRoleFlag, !1);
         return void 0 !== t && t
     }
     SetRogueResNewRoleFlag(t) {
-        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResNewRoleFlag, !1);
-        void 0 !== e && e === t || (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RogueResNewRoleFlag, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResNewRoleFlagChange))
+        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RogueResNewRoleFlag, !1);
+        void 0 !== e && e === t || (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.RogueResNewRoleFlag, t), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.RogueResNewRoleFlagChange))
     }
     ClearData() {
-        this.TotalGainDataMap.clear(), this.BondAllRoleMap.clear(), this.GainDataMap.clear(), this.ElementMap.clear(), this.RoleFetterMap.clear(), this.FormationData = []
+        this.TotalGainDataMap.clear(), this.BondAllRoleMap.clear(), this.GainDataMap.clear(), this.ElementMap
+            .clear(), this.RoleFetterMap.clear(), this.FormationData = []
     }
 }
 exports.RogueBattleModel = RogueBattleModel;

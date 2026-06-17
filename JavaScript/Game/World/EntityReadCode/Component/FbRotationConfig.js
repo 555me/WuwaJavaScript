@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbRotationConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Fph = !1, this.Nph = 0, this.zDh = !1, this.JDh = 0, this.dqh = !1, this.mqh = void 0, this.Cqh = !1, this.gqh = void 0, this.fqh = !1, this.pqh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Fph = !1, this.Nph = 0, this.zDh = !1, this
+            .JDh = 0, this.dqh = !1, this.mqh = void 0, this.Cqh = !1, this.gqh = void 0, this.fqh = !1, this.pqh =
+            0
     }
     static Create(t) {
         if (t) return new FbRotationConfig(t)
@@ -23,7 +25,8 @@ class FbRotationConfig {
         return this.dqh || (this.dqh = !0, this.mqh = this.FbDataInternal.curve()), this.mqh
     }
     get Axis() {
-        return this.Cqh || (this.Cqh = !0, this.gqh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.axis())), this.gqh
+        return this.Cqh || (this.Cqh = !0, this.gqh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .axis())), this.gqh
     }
     get Angle() {
         return this.fqh || (this.fqh = !0, this.pqh = this.FbDataInternal.angle()), this.pqh

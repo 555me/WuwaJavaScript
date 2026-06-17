@@ -32,13 +32,20 @@ class AudioController {
         this.PostEvent(t, void 0, o, e, i)
     }
     static PostEvent(t, o, e, i, r, l, s = !0, a = "") {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[AudioController.PostEvent] 播放AkEvent: ", ["eventPath", t], ["callbackMask", i]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[AudioController.PostEvent] 播放AkEvent: ", [
+            "eventPath", t
+        ], ["callbackMask", i]);
         let n = 0;
 
         function u() {
-            n = AudioController.PlayAudioByEventPath(t, o, i, r, l, s, a), e && (e.AddPlayingId(n), e.CallbackIds = []), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[AudioController.PostEvent] PlayAudioByEventPath", ["eventPath", t], ["callbackMask", i], ["playingId", n], ["playingIds", e?.PlayingIds])
+            n = AudioController.PlayAudioByEventPath(t, o, i, r, l, s, a), e && (e.AddPlayingId(n), e
+                .CallbackIds = []), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39,
+                "[AudioController.PostEvent] PlayAudioByEventPath", ["eventPath", t], ["callbackMask", i], [
+                    "playingId", n
+                ], ["playingIds", e?.PlayingIds])
         }
-        e && (e.EventPath = t), AudioController.GetAudioEvent(t, !1) ? u() : AudioController.LoadAndAddCallback(t, () => {
+        e && (e.EventPath = t), AudioController.GetAudioEvent(t, !1) ? u() : AudioController.LoadAndAddCallback(t,
+        () => {
             u()
         }, e)
     }
@@ -48,7 +55,8 @@ class AudioController {
         function n() {
             a = AudioController.P6(t, o, r, l, s), e && (e.AddPlayingId(a), e.CallbackIds = []), i && i()
         }
-        e && (e.EventPath = t), AudioController.GetAudioEvent(t, !1) ? n() : AudioController.LoadAndAddCallback(t, () => {
+        e && (e.EventPath = t), AudioController.GetAudioEvent(t, !1) ? n() : AudioController.LoadAndAddCallback(t,
+        () => {
             n()
         }, e)
     }
@@ -58,12 +66,14 @@ class AudioController {
             t.PlayingIds = []
         }
         if (0 < t.CallbackIds.length) {
-            for (const r of t.CallbackIds) AudioController.x6(t.EventPath, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 33, "停止加载音频", ["eventPath", t.EventPath], ["CallbackId", r]);
+            for (const r of t.CallbackIds) AudioController.x6(t.EventPath, r), Log_1.Log.CheckInfo() && Log_1.Log
+                .Info("Audio", 33, "停止加载音频", ["eventPath", t.EventPath], ["CallbackId", r]);
             t.CallbackIds = []
         }
     }
     static LoadAudioEvent(t) {
-        return t && 0 !== t.length ? void 0 !== AudioController.w6.GetAudioPool(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "没有传入音频事件资源路径"), !1)
+        return t && 0 !== t.length ? void 0 !== AudioController.w6.GetAudioPool(t) : (Log_1.Log.CheckError() &&
+            Log_1.Log.Error("Audio", 21, "没有传入音频事件资源路径"), !1)
     }
     static AddAudioEventCallback(t, o) {
         return AudioController.w6.AddCallbackToLoad(t, o)
@@ -80,13 +90,18 @@ class AudioController {
         if (o && n) {
             AudioController.w6.SetPlayFlag(o);
             let t = 0;
-            return t = e ? s ? UE.AkGameplayStatics.PostEvent(n, e, i, r, l, a) : UE.AkGameplayStatics.D_PostEventAtLocation(n, e.D_K2_GetActorLocation(), new UE.Rotator(0, 0, 0), a, e.GetWorld()) : n.PostOnActor(void 0, r, i ?? 0, !1), this.B6.Stop(), t
+            return t = e ? s ? UE.AkGameplayStatics.PostEvent(n, e, i, r, l, a) : UE.AkGameplayStatics
+                .D_PostEventAtLocation(n, e.D_K2_GetActorLocation(), new UE.Rotator(0, 0, 0), a, e.GetWorld()) : n
+                .PostOnActor(void 0, r, i ?? 0, !1), this.B6.Stop(), t
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "没有对应的音频事件资源，请检查是否已经加载！", ["eventPath", o]), this.B6.Stop()
+        Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "没有对应的音频事件资源，请检查是否已经加载！", ["eventPath", o]), this.B6
+            .Stop()
     }
     static P6(t, o, e, i, r = !0) {
         var l = AudioController.GetAudioEvent(t, !1);
-        if (l) return AudioController.w6.SetPlayFlag(t), o ? r ? o.PostAkEvent(l, e, i, l.GetName()) : UE.AkGameplayStatics.D_PostEventAtLocation(l, o.D_K2_GetComponentLocation(), new UE.Rotator(0, 0, 0), "", o.GetWorld()) : l.PostOnActor(void 0, i, e ?? 0, !1);
+        if (l) return AudioController.w6.SetPlayFlag(t), o ? r ? o.PostAkEvent(l, e, i, l.GetName()) : UE
+            .AkGameplayStatics.D_PostEventAtLocation(l, o.D_K2_GetComponentLocation(), new UE.Rotator(0, 0, 0),
+                "", o.GetWorld()) : l.PostOnActor(void 0, i, e ?? 0, !1);
         Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "没有对应的音频事件资源，请检查是否已经加载！", ["eventPath", t])
     }
     static StopAudio(t) {
@@ -127,25 +142,36 @@ class AudioController {
         Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "没有传入音频事件资源路径")
     }
     static PostEventNotInputPool(t, e, i, r, l, s, a = !0) {
-        StringUtils_1.StringUtils.IsNothing(t) ? i && i(void 0) : ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AkAudioEvent, o => {
-            if (o?.IsValid()) {
-                let t = 0;
-                t = e ? a ? UE.AkGameplayStatics.PostEvent(o, e, r, l, s) : UE.AkGameplayStatics.D_PostEventAtLocation(o, e.D_K2_GetActorLocation(), new UE.Rotator(0, 0, 0), "", e.GetWorld()) : o.PostOnActor(void 0, l, r ?? 0, !1), i && i(o, t)
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "不进入缓存池音效加载资源失败：", ["eventPath: ", t]), i && i(void 0)
-        })
+        StringUtils_1.StringUtils.IsNothing(t) ? i && i(void 0) : ResourceSystem_1.ResourceSystem.LoadAsync(t, UE
+            .AkAudioEvent, o => {
+                if (o?.IsValid()) {
+                    let t = 0;
+                    t = e ? a ? UE.AkGameplayStatics.PostEvent(o, e, r, l, s) : UE.AkGameplayStatics
+                        .D_PostEventAtLocation(o, e.D_K2_GetActorLocation(), new UE.Rotator(0, 0, 0), "", e
+                            .GetWorld()) : o.PostOnActor(void 0, l, r ?? 0, !1), i && i(o, t)
+                } else Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "不进入缓存池音效加载资源失败：", ["eventPath: ",
+                    t
+                ]), i && i(void 0)
+            })
     }
     static PostEventByExternalSourcesByUi(t, o, e, i, r, l, s) {
         this.PostEventByExternalSources(t, void 0, o, e, i, r, l, s)
     }
     static PostEventByExternalSources(t, o, e, i, r, l, s, a) {
-        (StringUtils_1.StringUtils.IsNothing(e) || StringUtils_1.StringUtils.IsNothing(i)) && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "输入MediaName 或者 ExternalSourceName 异常", ["MediaName", e], ["ExternalSourceName", i]), UE.WwiseExternalSourceStatics.SetExternalSourceMediaByName(i, e), AudioController.PostEvent(t, o, r, s, a)
+        (StringUtils_1.StringUtils.IsNothing(e) || StringUtils_1.StringUtils.IsNothing(i)) && Log_1.Log
+        .CheckError() && Log_1.Log.Error("Audio", 21, "输入MediaName 或者 ExternalSourceName 异常", ["MediaName", e], [
+                "ExternalSourceName", i
+            ]), UE.WwiseExternalSourceStatics.SetExternalSourceMediaByName(i, e), AudioController.PostEvent(t, o, r,
+                s, a)
     }
     static SetMultiplePositions(t, o, e) {
         UE.AkGameplayStatics.D_SetMultiplePositions(t, o, e)
     }
     static PostSelectableAudioEvent(t, o) {
         o = this.b6(t, o.GetName()), o = this.q6(o);
-        o ? (AudioController.PostEventByUi(t, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 21, "点击声音!!!!!!!!!!!", ["eventPath", t])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 21, "没有点击声音!!!!!!!!")
+        o ? (AudioController.PostEventByUi(t, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 21,
+            "点击声音!!!!!!!!!!!", ["eventPath", t])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 21,
+            "没有点击声音!!!!!!!!")
     }
     static StopSelectableAudioEventByName(t) {
         t = this.G6(t);
@@ -176,7 +202,8 @@ class AudioController {
         return o && this.k6.delete(t), o
     }
     static b6(t, o) {
-        t = new StringBuilder_1.StringBuilder(t, o).ToString();
+        t = new StringBuilder_1.StringBuilder(t, o)
+            .ToString();
         let e = this.V6.get(o);
         return e || (e = new Set, this.V6.set(o, e)), e.add(t), t
     }
@@ -186,5 +213,7 @@ class AudioController {
     static Clear() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 21, "缓存音效数据清除"), this.F6()
     }
-}(exports.AudioController = AudioController).w6 = new AudioPool_1.AudioPool, AudioController.V6 = new Map, AudioController.k6 = new Map, AudioController.B6 = Stats_1.Stat.Create("PlayAudioByEventPath");
+}(exports.AudioController = AudioController)
+.w6 = new AudioPool_1.AudioPool, AudioController.V6 = new Map, AudioController.k6 = new Map, AudioController.B6 =
+    Stats_1.Stat.Create("PlayAudioByEventPath");
 //# sourceMappingURL=AudioController.js.map

@@ -7,9 +7,11 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class CollectRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Jkt = -1, this.RewardType = 0, this.CallbackClickReward = void 0, this.hoc = () => {
+        super(...arguments), this.Jkt = -1, this.RewardType = 0, this.CallbackClickReward = void 0, this.hoc =
+        () => {
             var t;
-            this.CallbackClickReward && (t = this.GetButton(0).RootUIComp, this.CallbackClickReward(this.Jkt, t))
+            this.CallbackClickReward && (t = this.GetButton(0)
+                .RootUIComp, this.CallbackClickReward(this.Jkt, t))
         }
     }
     OnRegisterComponent() {
@@ -32,7 +34,20 @@ class CollectRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Jkt = t;
         let i = 1,
             r = 0;
-        0 === this.RewardType ? (i = ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeRewardStateById(this.Jkt), r = ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeRewardNeedCountById(this.Jkt)) : 1 === this.RewardType && (i = ModelManager_1.ModelManager.PhantomArenaModel.GetCardRewardStateById(this.Jkt), r = ModelManager_1.ModelManager.PhantomArenaModel.GetCardRewardNeedCountById(this.Jkt)), this.GetSprite(1)?.SetUIActive(!0), this.GetSprite(2)?.SetUIActive(2 === i), this.GetSprite(3)?.SetUIActive(3 === i), this.GetSprite(4)?.SetUIActive(2 === i), this.GetSprite(5)?.SetUIActive(1 === i), this.GetSprite(6)?.SetUIActive(3 === i), this.GetSprite(7)?.SetUIActive(!0), this.GetSprite(8)?.SetUIActive(1 !== i), this.GetText(9).SetText(r.toString())
+        0 === this.RewardType ? (i = ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeRewardStateById(this
+                .Jkt), r = ModelManager_1.ModelManager.PhantomArenaModel.GetBadgeRewardNeedCountById(this
+                .Jkt)) : 1 === this.RewardType && (i = ModelManager_1.ModelManager.PhantomArenaModel
+                .GetCardRewardStateById(this.Jkt), r = ModelManager_1.ModelManager.PhantomArenaModel
+                .GetCardRewardNeedCountById(this.Jkt)), this.GetSprite(1)
+            ?.SetUIActive(!0), this.GetSprite(2)
+            ?.SetUIActive(2 === i), this.GetSprite(3)
+            ?.SetUIActive(3 === i), this.GetSprite(4)
+            ?.SetUIActive(2 === i), this.GetSprite(5)
+            ?.SetUIActive(1 === i), this.GetSprite(6)
+            ?.SetUIActive(3 === i), this.GetSprite(7)
+            ?.SetUIActive(!0), this.GetSprite(8)
+            ?.SetUIActive(1 !== i), this.GetText(9)
+            .SetText(r.toString())
     }
 }
 exports.CollectRewardItem = CollectRewardItem;

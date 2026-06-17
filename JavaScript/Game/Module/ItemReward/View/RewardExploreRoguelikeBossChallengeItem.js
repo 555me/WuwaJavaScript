@@ -19,7 +19,9 @@ class RoguelikeResultRecordItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        this.GetText(1).SetText(TimeUtil_1.TimeUtil.GetTimeString(e.PassTime)), this.GetItem(2).SetUIActive(e.IsNewRecord)
+        this.GetText(1)
+            .SetText(TimeUtil_1.TimeUtil.GetTimeString(e.PassTime)), this.GetItem(2)
+            .SetUIActive(e.IsNewRecord)
     }
 }
 class RewardExploreRoguelikeBossChallengeItem extends UiPanelBase_1.UiPanelBase {
@@ -41,8 +43,11 @@ class RewardExploreRoguelikeBossChallengeItem extends UiPanelBase_1.UiPanelBase 
         ]
     }
     async OnBeforeStartAsync() {
-        this.og0 = new RoguelikeResultRecordItem, await this.og0.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-        var e = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RougueBossItem", this.GetHorizontalLayout(1).RootUIComp);
+        this.og0 = new RoguelikeResultRecordItem, await this.og0.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner());
+        var e = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RougueBossItem", this
+            .GetHorizontalLayout(1)
+            .RootUIComp);
         this.ng0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.oof, e)
     }
     Refresh(e) {
@@ -55,7 +60,10 @@ class RewardExploreRoguelikeBossChallengeItem extends UiPanelBase_1.UiPanelBase 
                 t = [];
             for (let e = 0; e < i.BossTotalCount; e++) {
                 var o = new RoguelikeBossChallengeDefine_1.RoguelikeBossChallengeBossData;
-                e < i.FinishedBossIdList.length ? (o.Id = i.FinishedBossIdList[e], o.State = 0) : e === i.FinishedBossIdList.length && void 0 !== i.CurrentBossId && 0 !== i.CurrentBossId ? (o.Id = i.CurrentBossId, o.State = 1) : (o.Id = 0, o.State = 2), o.IsSpecial = s === e, t.push(o)
+                e < i.FinishedBossIdList.length ? (o.Id = i.FinishedBossIdList[e], o.State = 0) : e === i
+                    .FinishedBossIdList.length && void 0 !== i.CurrentBossId && 0 !== i.CurrentBossId ? (o.Id =
+                        i.CurrentBossId, o.State = 1) : (o.Id = 0, o.State = 2), o.IsSpecial = s === e, t.push(
+                        o)
             }
             this.ng0?.RefreshByData(t, this.sg0)
         }

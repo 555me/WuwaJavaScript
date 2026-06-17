@@ -11,10 +11,13 @@ class EntityGroupFailureArbitraryState {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsEntityGroupFailureArbitraryState(t, r) {
-        return (r || new EntityGroupFailureArbitraryState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new EntityGroupFailureArbitraryState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityGroupFailureArbitraryState(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new EntityGroupFailureArbitraryState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r ||
+                new EntityGroupFailureArbitraryState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class EntityGroupFailureArbitraryState {
         return t.endObject()
     }
     static createEntityGroupFailureArbitraryState(t, r, i) {
-        return EntityGroupFailureArbitraryState.startEntityGroupFailureArbitraryState(t), EntityGroupFailureArbitraryState.addType(t, r), EntityGroupFailureArbitraryState.addState(t, i), EntityGroupFailureArbitraryState.endEntityGroupFailureArbitraryState(t)
+        return EntityGroupFailureArbitraryState.startEntityGroupFailureArbitraryState(t),
+            EntityGroupFailureArbitraryState.addType(t, r), EntityGroupFailureArbitraryState.addState(t, i),
+            EntityGroupFailureArbitraryState.endEntityGroupFailureArbitraryState(t)
     }
 }
 exports.EntityGroupFailureArbitraryState = EntityGroupFailureArbitraryState;

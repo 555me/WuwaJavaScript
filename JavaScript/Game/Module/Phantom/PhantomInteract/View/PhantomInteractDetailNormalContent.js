@@ -13,7 +13,8 @@ class PhantomInteractDetailNormalContent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PhantomDisplay_GeneralSkillTitle"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "PhantomDisplay_GeneralDesc")
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PhantomDisplay_GeneralSkillTitle"), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(1), "PhantomDisplay_GeneralDesc")
     }
     Refresh(e) {
         e = e.Name, e = new LguiUtil_1.TableTextArgNew(e);

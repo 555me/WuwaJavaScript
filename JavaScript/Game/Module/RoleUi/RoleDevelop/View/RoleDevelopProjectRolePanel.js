@@ -25,15 +25,25 @@ const UE = require("ue"),
     };
 class RoleDevelopProjectRolePanel extends RoleDevelopProjectBasePanel_1.RoleDevelopProjectBasePanel {
     constructor() {
-        super(...arguments), this.Wvd = void 0, this.vpm = void 0, this.ypm = void 0, this.s4e = void 0, this.U1d = () => {
-            var e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(this.Data.GetId(), !0);
-            UiManager_1.UiManager.OpenView("GachaMainView", e[0])
-        }, this.i9i = () => {
-            var e, t, i = this.Data.GetId();
-            ModelManager_1.ModelManager.RoleModel.IsRoleOwned(i) && (e = this.Data.GetDevelopRoleData().IsRoleNeedBreakUp(), (t = new RoleViewViewModel_1.RoleViewViewModel(i, !UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor())).FadeInCurveId = "RoleFadeInCurve", t.FadeOutCurveId = "RoleFadeOutCurve", t.NeedShowOnViewPlayingStartSequence = !0, t.NeedHideOnViewPlayingCloseSequence = !0, t.RoleStatePlayContextOnShow = void 0, t.RoleStatePlayContextOnHide = void 0, e ? ControllerHolder_1.ControllerHolder.RoleController.OpenRoleViewByViewModel("RoleBreachView", t) : ControllerHolder_1.ControllerHolder.RoleController.OpenRoleViewByViewModel("RoleLevelUpView", t), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(i, 1, 1, 3))
-        }, this.PVp = () => !1, this.Bqe = () => {
-            return new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem
-        }
+        super(...arguments), this.Wvd = void 0, this.vpm = void 0, this.ypm = void 0, this.s4e = void 0, this
+            .U1d = () => {
+                var e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(this.Data.GetId(), !0);
+                UiManager_1.UiManager.OpenView("GachaMainView", e[0])
+            }, this.i9i = () => {
+                var e, t, i = this.Data.GetId();
+                ModelManager_1.ModelManager.RoleModel.IsRoleOwned(i) && (e = this.Data.GetDevelopRoleData()
+                    .IsRoleNeedBreakUp(), (t = new RoleViewViewModel_1.RoleViewViewModel(i, !
+                        UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor()))
+                    .FadeInCurveId = "RoleFadeInCurve", t.FadeOutCurveId = "RoleFadeOutCurve", t
+                    .NeedShowOnViewPlayingStartSequence = !0, t.NeedHideOnViewPlayingCloseSequence = !0, t
+                    .RoleStatePlayContextOnShow = void 0, t.RoleStatePlayContextOnHide = void 0, e ?
+                    ControllerHolder_1.ControllerHolder.RoleController.OpenRoleViewByViewModel(
+                        "RoleBreachView", t) : ControllerHolder_1.ControllerHolder.RoleController
+                    .OpenRoleViewByViewModel("RoleLevelUpView", t), ControllerHolder_1.ControllerHolder
+                    .RoleController.LogRoleDevelopClick(i, 1, 1, 3))
+            }, this.PVp = () => !1, this.Bqe = () => {
+                return new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -56,10 +66,15 @@ class RoleDevelopProjectRolePanel extends RoleDevelopProjectBasePanel_1.RoleDeve
         this.Qvd(), this.Oa1(), this.dAn()
     }
     Qvd() {
-        this.Wvd = new SmallItemGrid_1.SmallItemGrid, this.Wvd.Initialize(this.GetItem(0).GetOwner()), this.Wvd.BindOnCanExecuteChange(this.PVp), this.Wvd.SetExtendToggleEnable(!1), this.Wvd.SetToggleInteractive(!1)
+        this.Wvd = new SmallItemGrid_1.SmallItemGrid, this.Wvd.Initialize(this.GetItem(0)
+                .GetOwner()), this.Wvd.BindOnCanExecuteChange(this.PVp), this.Wvd.SetExtendToggleEnable(!1),
+            this.Wvd.SetToggleInteractive(!1)
     }
     Oa1() {
-        this.vpm = new ButtonItem_1.ButtonItem(this.GetItem(4)), this.vpm.SetLocalTextNew("RoleProject_Button01"), this.vpm.SetFunction(this.i9i), this.ypm = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.ypm.SetLocalTextNew("RoleProject_Button01"), this.ypm.SetFunction(this.i9i)
+        this.vpm = new ButtonItem_1.ButtonItem(this.GetItem(4)), this.vpm.SetLocalTextNew(
+            "RoleProject_Button01"), this.vpm.SetFunction(this.i9i), this.ypm = new ButtonItem_1.ButtonItem(
+            this.GetItem(5)), this.ypm.SetLocalTextNew("RoleProject_Button01"), this.ypm.SetFunction(this
+            .i9i)
     }
     dAn() {
         this.s4e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(8), this.Bqe)
@@ -79,8 +94,13 @@ class RoleDevelopProjectRolePanel extends RoleDevelopProjectBasePanel_1.RoleDeve
                 Data: this.Data,
                 RoleId: e
             },
-            o = (this.Wvd.Apply(o), this.GetText(1).SetText(t.GetName()), this.GetItem(3).SetUIActive(!1), this.GetText(2).SetUIActive(!0), RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(e, !0)),
-            t = (this.GetButton(6).RootUIComp.SetUIActive(0 < o.length), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoleProject_TargetLevel", i.GetRoleTargetLevel()), i.GetRoleDevelopProjectViewItems());
+            o = (this.Wvd.Apply(o), this.GetText(1)
+                .SetText(t.GetName()), this.GetItem(3)
+                .SetUIActive(!1), this.GetText(2)
+                .SetUIActive(!0), RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(e, !0)),
+            t = (this.GetButton(6)
+                .RootUIComp.SetUIActive(0 < o.length), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2),
+                    "RoleProject_TargetLevel", i.GetRoleTargetLevel()), i.GetRoleDevelopProjectViewItems());
         this.s4e.RefreshByData(t)
     }
     AVp() {
@@ -93,13 +113,18 @@ class RoleDevelopProjectRolePanel extends RoleDevelopProjectBasePanel_1.RoleDeve
             s = this.GetItem(4),
             a = this.GetItem(5),
             n = this.GetItem(7),
-            h = (this.GetText(1).SetText(this.Data.GetDevelopRoleData().GetName()), this.GetItem(3).SetUIActive(!0), RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(i, !0)),
-            h = (this.GetButton(6).RootUIComp.SetUIActive(0 < h.length), e.GetRoleDevelopProjectViewItems());
+            h = (this.GetText(1)
+                .SetText(this.Data.GetDevelopRoleData()
+                    .GetName()), this.GetItem(3)
+                .SetUIActive(!0), RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(i, !0)),
+            h = (this.GetButton(6)
+                .RootUIComp.SetUIActive(0 < h.length), e.GetRoleDevelopProjectViewItems());
         if (h.forEach(e => {
                 var t = roleDevelopMaterialTypeToLogSubPageMap[e.GroupItem.Type];
                 t && (e.LogSubPage = t, e.LogRoleId = i, e.LogMainPage = 1)
             }), this.s4e.RefreshByData(h), o) {
-            e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i), h = e.GetLevelData(), o = h.GetLevel();
+            e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i), h = e.GetLevelData(), o = h
+        .GetLevel();
             const _ = {
                 Type: 2,
                 ItemConfigId: e.GetDataId(),
@@ -107,13 +132,19 @@ class RoleDevelopProjectRolePanel extends RoleDevelopProjectBasePanel_1.RoleDeve
                 BottomTextId: "Text_LevelShow_Text",
                 BottomTextParameter: [o],
                 Data: this.Data,
-                ElementId: e.GetElementInfo().Id
+                ElementId: e.GetElementInfo()
+                    .Id
             };
             this.Wvd.Apply(_);
             e = t <= o, o = h.GetRoleIsMaxLevel();
-            e && o ? (r.SetUIActive(!1), s.SetUIActive(!1), a.SetUIActive(!1), n.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_Tips06")) : (r.SetUIActive(!0), n.SetUIActive(!1), e ? LguiUtil_1.LguiUtil.SetLocalTextNew(r, "RoleProject_Tips04") : LguiUtil_1.LguiUtil.SetLocalTextNew(r, "RoleProject_TargetLevel", t), this.DVp())
+            e && o ? (r.SetUIActive(!1), s.SetUIActive(!1), a.SetUIActive(!1), n.SetUIActive(!0), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(l, "RoleProject_Tips06")) : (r.SetUIActive(!0), n.SetUIActive(!1),
+                e ? LguiUtil_1.LguiUtil.SetLocalTextNew(r, "RoleProject_Tips04") : LguiUtil_1.LguiUtil
+                .SetLocalTextNew(r, "RoleProject_TargetLevel", t), this.DVp())
         } else {
-            r.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(r, "RoleProject_TargetLevel", t), s.SetUIActive(!1), a.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_Tips07");
+            r.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(r, "RoleProject_TargetLevel", t), s
+                .SetUIActive(!1), a.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(l,
+                    "RoleProject_Tips07");
             h = RoleDevelopUtil_1.RoleDevelopUtil.IsCurrentVersionProspectRoleInProspect(i);
             if (n.SetUIActive(!h), h) {
                 const _ = {
@@ -139,12 +170,15 @@ class RoleDevelopProjectRolePanel extends RoleDevelopProjectBasePanel_1.RoleDeve
             t = this.Data.GetDevelopRoleData(),
             i = this.Data.GetProjectData(),
             t = t.IsRoleNeedBreakUp();
-        if (t && 4 === ModelManager_1.ModelManager.RoleModel.GetRoleBreachState(e)) return void this.xVp(!1, "RoleProject_Button02");
-        t = i.GetRoleDevelopNeedItems(), e = RoleDevelopUtil_1.RoleDevelopUtil.CheckIsAllNeedItemsEnoughOrCanBeFilled(t);
+        if (t && 4 === ModelManager_1.ModelManager.RoleModel.GetRoleBreachState(e)) return void this.xVp(!1,
+            "RoleProject_Button02");
+        t = i.GetRoleDevelopNeedItems(), e = RoleDevelopUtil_1.RoleDevelopUtil
+            .CheckIsAllNeedItemsEnoughOrCanBeFilled(t);
         this.xVp(e, "RoleProject_Button01")
     }
     xVp(e, t) {
-        this.vpm.SetUiActive(!e), this.ypm.SetUiActive(e), (e ? this.ypm : this.vpm).SetLocalTextNew(t)
+        this.vpm.SetUiActive(!e), this.ypm.SetUiActive(e), (e ? this.ypm : this.vpm)
+            .SetLocalTextNew(t)
     }
 }
 exports.RoleDevelopProjectRolePanel = RoleDevelopProjectRolePanel;

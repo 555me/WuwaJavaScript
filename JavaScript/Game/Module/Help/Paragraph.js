@@ -15,7 +15,10 @@ class Paragraph extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        "" === e.Picture ? this.GetTexture(0).SetUIActive(!1) : this.SetTextureByPath(e.Picture, this.GetTexture(0)), e.Content ? this.GetText(1).ShowTextNew(e.Content) : this.GetText(1).SetUIActive(!1)
+        "" === e.Picture ? this.GetTexture(0)
+            .SetUIActive(!1) : this.SetTextureByPath(e.Picture, this.GetTexture(0)), e.Content ? this.GetText(1)
+            .ShowTextNew(e.Content) : this.GetText(1)
+            .SetUIActive(!1)
     }
 }
 exports.Paragraph = Paragraph;

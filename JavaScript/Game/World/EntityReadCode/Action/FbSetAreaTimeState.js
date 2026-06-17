@@ -12,7 +12,10 @@ class FbSetAreaTimeState {
     }
     get SetAreaTimeConfig() {
         var e, t;
-        return !this.t0c && (this.t0c = !0, e = this.FbDataInternal.setAreaTimeConfigType(), t = UnionSetAreaTimeTypeHelper_1.UnionSetAreaTimeTypeHelper.GetUnionSetAreaTimeTypeObject(e)) && (this.i0c = UnionSetAreaTimeTypeHelper_1.UnionSetAreaTimeTypeHelper.ReadUnionSetAreaTimeType(e, this.FbDataInternal.setAreaTimeConfig(t))), this.i0c
+        return !this.t0c && (this.t0c = !0, e = this.FbDataInternal.setAreaTimeConfigType(), t =
+            UnionSetAreaTimeTypeHelper_1.UnionSetAreaTimeTypeHelper.GetUnionSetAreaTimeTypeObject(e)) && (this
+            .i0c = UnionSetAreaTimeTypeHelper_1.UnionSetAreaTimeTypeHelper.ReadUnionSetAreaTimeType(e, this
+                .FbDataInternal.setAreaTimeConfig(t))), this.i0c
     }
 }
 exports.FbSetAreaTimeState = FbSetAreaTimeState;

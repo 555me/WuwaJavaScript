@@ -45,18 +45,25 @@ class HandBookPhotoView extends UiViewBase_1.UiViewBase {
     }
     Qei(t) {
         var i = this.Wei.TextureList.length,
-            i = (this.GetButton(9).RootUIComp.SetUIActive(!(0 === t)), this.GetButton(10).RootUIComp.SetUIActive(!(t === i - 1)), this.GetText(6)),
-            i = (this.Wei.DateText ? (i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(i, "DateOfAcquisition", this.Wei.DateText[t])) : i.SetUIActive(!1), this.GetText(5)),
-            i = (this.Wei.NameText ? (i.SetUIActive(!0), i.SetText(this.Wei.NameText[t])) : i.SetUIActive(!1), this.GetText(4)),
-            i = (this.Wei.TypeText ? (i.SetUIActive(!0), i.SetText(this.Wei.TypeText[t])) : i.SetUIActive(!1), this.GetText(8)),
-            i = (this.Wei.DescrtptionText ? (i.SetUIActive(!0), i.SetText(this.Wei.DescrtptionText[t])) : i.SetUIActive(!1), this.GetTexture(3));
+            i = (this.GetButton(9)
+                .RootUIComp.SetUIActive(!(0 === t)), this.GetButton(10)
+                .RootUIComp.SetUIActive(!(t === i - 1)), this.GetText(6)),
+            i = (this.Wei.DateText ? (i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(i,
+                "DateOfAcquisition", this.Wei.DateText[t])) : i.SetUIActive(!1), this.GetText(5)),
+            i = (this.Wei.NameText ? (i.SetUIActive(!0), i.SetText(this.Wei.NameText[t])) : i.SetUIActive(!1),
+                this.GetText(4)),
+            i = (this.Wei.TypeText ? (i.SetUIActive(!0), i.SetText(this.Wei.TypeText[t])) : i.SetUIActive(!1),
+                this.GetText(8)),
+            i = (this.Wei.DescrtptionText ? (i.SetUIActive(!0), i.SetText(this.Wei.DescrtptionText[t])) : i
+                .SetUIActive(!1), this.GetTexture(3));
         this.Wei.TextureList ? (i.SetUIActive(!0), this.UTt(this.Wei.TextureList[t])) : i.SetUIActive(!1)
     }
     UTt(t) {
         this.SetTextureByPath(t, this.GetTexture(3))
     }
     bl() {
-        2 === this.Wei.HandBookType ? this.Xei(this.Kei) : 6 === this.Wei.HandBookType ? this.$ei(this.Kei) : 7 === this.Wei.HandBookType && this.Yei(this.Kei)
+        2 === this.Wei.HandBookType ? this.Xei(this.Kei) : 6 === this.Wei.HandBookType ? this.$ei(this.Kei) :
+            7 === this.Wei.HandBookType && this.Yei(this.Kei)
     }
     $ei(t) {
         t = this.Wei.TextureList[t];
@@ -79,7 +86,8 @@ class HandBookPhotoView extends UiViewBase_1.UiViewBase {
         i && !i.IsRead && HandBookController_1.HandBookController.SendIllustratedReadRequest(7, t)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotoSelect, this.Wei.ConfigId[this.Kei]), this.Wei = void 0, this.Kei = 0
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotoSelect, this.Wei.ConfigId[this.Kei]),
+            this.Wei = void 0, this.Kei = 0
     }
 }
 exports.HandBookPhotoView = HandBookPhotoView;

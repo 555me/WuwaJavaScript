@@ -16,14 +16,18 @@ class RogueBattleSelectTokenView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lV_ = void 0, this.Otl = void 0, this.ilo = () => {
             var e = this.lV_.GetSelectedGridIndex();
-            e < 0 || ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam).Select(e)
+            e < 0 || ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam)
+                .Select(e)
         }, this.vlo = () => {}, this.UOe = () => {
             UiManager_1.UiManager.OpenView("RogueBattleSummary")
         }, this.tV_ = () => {
             var e = new RogueBattleTokenItem_1.RogueBattleTokenItem;
             return e.OnClickHandle = this.gqc, e
         }, this.gqc = e => {
-            void 0 === e ? (this.lV_?.DeselectCurrentGridProxy(), this.GetButton(5).SetSelfInteractive(!1)) : (this.GetButton(5).SetSelfInteractive(!0), this.lV_?.SelectGridProxy(e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueBattleSelectOptionPreview)
+            void 0 === e ? (this.lV_?.DeselectCurrentGridProxy(), this.GetButton(5)
+                .SetSelfInteractive(!1)) : (this.GetButton(5)
+                .SetSelfInteractive(!0), this.lV_?.SelectGridProxy(e)), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.RogueBattleSelectOptionPreview)
         }
     }
     OnRegisterComponent() {
@@ -51,10 +55,16 @@ class RogueBattleSelectTokenView extends UiViewBase_1.UiViewBase {
             }, e.UpdateViewFunc = () => {
                 this.mH1()
             }, e.Data.GEc?.QEc);
-        e ? (this.Otl = new RogueBattleTopPanel_1.RogueBattleTopPanel, this.Otl.ClickDetailCallback = this.UOe, this.GetButton(6).RootUIComp.SetUIActive(!1), await Promise.all([this.Otl.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.lV_.RefreshByDataAsync(e.fIc)]), this.Otl.SetCloseBtnActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "没有肉鸽界面数据!, RogueBattleSelectTokenView")
+        e ? (this.Otl = new RogueBattleTopPanel_1.RogueBattleTopPanel, this.Otl.ClickDetailCallback = this.UOe,
+                this.GetButton(6)
+                .RootUIComp.SetUIActive(!1), await Promise.all([this.Otl.CreateThenShowByActorAsync(this
+                    .GetItem(1)
+                    .GetOwner()), this.lV_.RefreshByDataAsync(e.fIc)]), this.Otl.SetCloseBtnActive(!1)) : Log_1
+            .Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "没有肉鸽界面数据!, RogueBattleSelectTokenView")
     }
     mH1() {
-        var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam).Data.GEc?.QEc?.fIc;
+        var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam)
+            .Data.GEc?.QEc?.fIc;
         e && this.lV_?.RefreshByData(e)
     }
 }

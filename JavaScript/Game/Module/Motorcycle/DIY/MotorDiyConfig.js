@@ -20,7 +20,8 @@ const Log_1 = require("../../../../Core/Common/Log"),
 class MotorDiyConfig extends ConfigBase_1.ConfigBase {
     GetAllMotorSkinList() {
         var o = MotorSkinAll_1.configMotorSkinAll.GetConfigList();
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorSkin表无效All"), []) : o
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorSkin表无效All"), []) :
+            o
     }
     GetMotorSkinConfig(o) {
         return MotorSkinById_1.configMotorSkinById.GetConfig(o)
@@ -51,7 +52,8 @@ class MotorDiyConfig extends ConfigBase_1.ConfigBase {
     }
     GetAllMotorPresetList() {
         var o = MotorLoadProjectAll_1.configMotorLoadProjectAll.GetConfigList();
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorLoadProject表无效All"), []) : o
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorLoadProject表无效All"),
+            []) : o
     }
     GetMotorPresetConfig(o) {
         return MotorLoadProjectById_1.configMotorLoadProjectById.GetConfig(o)

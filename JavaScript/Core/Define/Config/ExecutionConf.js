@@ -23,7 +23,8 @@ class ExecutionConf {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsExecutionConf(t, i) {
-        return (i || new ExecutionConf).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ExecutionConf)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -43,7 +44,8 @@ class ExecutionConf {
     limitexecutiontags(t, i) {
         var e = this.J7.__offset(this.z7, 10),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     limitexecutiontagsLength() {
         var t = this.J7.__offset(this.z7, 10);

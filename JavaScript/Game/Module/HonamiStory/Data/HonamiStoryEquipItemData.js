@@ -6,12 +6,17 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     HonamiStoryItemDataBase_1 = require("./HonamiStoryItemDataBase");
 class HonamiStoryEquipItemData extends HonamiStoryItemDataBase_1.HonamiStoryItemDataBase {
     constructor() {
-        super(...arguments), this.MainPropLibraryId = -1, this.OriBuffTempId = [], this.ChildBuffTempId = [], this.GroupId = -1, this.RoleId = -1, this.RoleEnhance = -1, this.BaseEnhance = -1, this.WeaponTag = -1, this.WeaponEnhance = -1
+        super(...arguments), this.MainPropLibraryId = -1, this.OriBuffTempId = [], this.ChildBuffTempId = [],
+            this.GroupId = -1, this.RoleId = -1, this.RoleEnhance = -1, this.BaseEnhance = -1, this
+            .WeaponTag = -1, this.WeaponEnhance = -1
     }
     Init(t) {
         super.Init(t);
         var t = t.U$d;
-        t && (this.MainPropLibraryId = t.kmd, this.OriBuffTempId = t.Omd, this.ChildBuffTempId = t.qmd, t = this.GetConfig(), this.RoleId = t.RoleId, this.GroupId = t.GroupId, this.BaseEnhance = t.EnhanceLevel, this.WeaponTag = t.Tag, this.WeaponEnhance = t.TagEnhanceLevel, this.RoleEnhance = t.RoleEnhanceLevel)
+        t && (this.MainPropLibraryId = t.kmd, this.OriBuffTempId = t.Omd, this.ChildBuffTempId = t.qmd, t = this
+            .GetConfig(), this.RoleId = t.RoleId, this.GroupId = t.GroupId, this.BaseEnhance = t
+            .EnhanceLevel, this.WeaponTag = t.Tag, this.WeaponEnhance = t.TagEnhanceLevel, this
+            .RoleEnhance = t.RoleEnhanceLevel)
     }
     GetConfig() {
         return ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryEquip(this.GetItemId())

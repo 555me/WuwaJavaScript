@@ -9,7 +9,8 @@ class UnionDetectBattleConditionTypeHelper {
         if (t === fb_action_1.UnionDetectBattleConditionType.DetectBattleTag) return new fb_action_1.DetectBattleTag
     }
     static ReadUnionDetectBattleConditionType(t, e) {
-        return void 0 !== e && t === fb_action_1.UnionDetectBattleConditionType.DetectBattleTag ? FbDetectBattleTag_1.FbDetectBattleTag.Create(e) : void 0
+        return void 0 !== e && t === fb_action_1.UnionDetectBattleConditionType.DetectBattleTag ?
+            FbDetectBattleTag_1.FbDetectBattleTag.Create(e) : void 0
     }
 }
 exports.UnionDetectBattleConditionTypeHelper = UnionDetectBattleConditionTypeHelper;

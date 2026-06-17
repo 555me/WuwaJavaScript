@@ -19,9 +19,16 @@ class SceneItemManipulableCastFreeState extends SceneItemManipulableCastState_1.
         let e = 1,
             t = 0;
         var r = this.SceneItem.Config.ThrowCfg.MotionConfig,
-            r = (r.Type === IComponent_1.EThrowMotion.Projectile && (e = r.Velocity, t = r.AngularVelocity), this.SceneItem.IsCanBeHeld = !1, this.NeedResetPhysicsMode && (this.SceneItem.ActorComp.PhysicsMode = 3), this.NeedNotifyServer && LevelGamePlayController_1.LevelGamePlayController.ManipulatableBeCastOrDrop2Server(this.SceneItem.Entity.Id, Protocol_1.Aki.Protocol.Zw_.Proto_EControlStateFreeThrowing), UE.KismetMathLibrary.RandomUnitVector()),
+            r = (r.Type === IComponent_1.EThrowMotion.Projectile && (e = r.Velocity, t = r.AngularVelocity),
+                this.SceneItem.IsCanBeHeld = !1, this.NeedResetPhysicsMode && (this.SceneItem.ActorComp
+                    .PhysicsMode = 3), this.NeedNotifyServer && LevelGamePlayController_1
+                .LevelGamePlayController.ManipulatableBeCastOrDrop2Server(this.SceneItem.Entity.Id, Protocol_1
+                    .Aki.Protocol.Zw_.Proto_EControlStateFreeThrowing), UE.KismetMathLibrary.RandomUnitVector()
+                ),
             o = this.SceneItem.ActorComp.GetPrimitiveComponent();
-        o.SetPhysicsLinearVelocity(this.Fnr.op_Multiply(e)), o.SetPhysicsAngularVelocityInDegrees(r.op_Multiply(t)), this.SceneItem.TargetActorComponent = void 0, this.SceneItem.TargetOutletComponent = void 0, this.EnterCallback && this.EnterCallback()
+        o.SetPhysicsLinearVelocity(this.Fnr.op_Multiply(e)), o.SetPhysicsAngularVelocityInDegrees(r.op_Multiply(
+                t)), this.SceneItem.TargetActorComponent = void 0, this.SceneItem.TargetOutletComponent =
+            void 0, this.EnterCallback && this.EnterCallback()
     }
     OnTick(e) {
         return this.UpdateRotationAccordingToVelocity(), !0

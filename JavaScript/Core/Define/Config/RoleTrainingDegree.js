@@ -25,7 +25,8 @@ class RoleTrainingDegree {
         return this.z7 = e, this.J7 = t, this
     }
     static getRootAsRoleTrainingDegree(e, t) {
-        return (t || new RoleTrainingDegree).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RoleTrainingDegree)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     difficultylevel() {
         var e = this.J7.__offset(this.z7, 4);

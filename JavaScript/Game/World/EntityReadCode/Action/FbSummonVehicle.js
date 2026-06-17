@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSummonVehicle = void 0;
 class FbSummonVehicle {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.q$h = !1, this.k$h = void 0, this.S0h = !1, this.M0h = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.q$h = !1, this.k$h = void 0, this.S0h = !1,
+            this.M0h = 0
     }
     static Create(t) {
         if (t) return new FbSummonVehicle(t)

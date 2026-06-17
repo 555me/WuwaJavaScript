@@ -7,7 +7,9 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../../RedDotBase");
 class RedDotGuessJokerUnlockLevel extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnGuessJokerRedDotNotify, EventDefine_1.EEventName.SpringManorFunctionOpenNotify]
+        return [EventDefine_1.EEventName.OnGuessJokerRedDotNotify, EventDefine_1.EEventName
+            .SpringManorFunctionOpenNotify
+        ]
     }
     OnCheck() {
         return ModelManager_1.ModelManager.GuessJokerGamePlayModel.CheckRedDot()

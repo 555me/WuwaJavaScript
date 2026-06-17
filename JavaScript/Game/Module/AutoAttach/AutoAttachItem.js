@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
 class AutoAttachItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.CurrentShowItemIndex = 0, this.DKe = 0, this.RKe = 0, this.SelectState = !1, this.UKe = !1, this.AKe = !1, this.SourceView = void 0, this.CurrentMoveDirection = void 0, this.AllData = void 0, this.DragState = !1, t && this.CreateThenShowByActor(t)
+        super(), this.CurrentShowItemIndex = 0, this.DKe = 0, this.RKe = 0, this.SelectState = !1, this.UKe = !
+            1, this.AKe = !1, this.SourceView = void 0, this.CurrentMoveDirection = void 0, this.AllData =
+            void 0, this.DragState = !1, t && this.CreateThenShowByActor(t)
     }
     SetData(t) {
         this.AllData = t
@@ -23,7 +25,9 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase {
         return this.DKe
     }
     InitItem() {
-        this.RKe = this.SourceView.GetDataLength(), this.DKe < this.RKe || !this.SourceView.GetIfCircle() ? this.CurrentShowItemIndex = this.DKe : this.CurrentShowItemIndex = this.DKe - this.SourceView.GetShowItemNum(), this.PKe()
+        this.RKe = this.SourceView.GetDataLength(), this.DKe < this.RKe || !this.SourceView.GetIfCircle() ? this
+            .CurrentShowItemIndex = this.DKe : this.CurrentShowItemIndex = this.DKe - this.SourceView
+            .GetShowItemNum(), this.PKe()
     }
     PKe() {
         if (this.xKe(), this.SourceView) {
@@ -31,7 +35,8 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase {
                 s = this.SourceView.GetItemSize(),
                 h = this.SourceView.GetGap();
             let t = 0;
-            t = this.SourceView.GetIfCircle() || 0 === this.CurrentMoveDirection ? (this.DKe - i) * (s + h) : (i - this.DKe) * (s + h), this.MoveItem(t)
+            t = this.SourceView.GetIfCircle() || 0 === this.CurrentMoveDirection ? (this.DKe - i) * (s + h) : (
+                i - this.DKe) * (s + h), this.MoveItem(t)
         }
     }
     xKe() {
@@ -40,7 +45,10 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase {
     MoveItem(t) {
         var i = this.CurrentShowItemIndex,
             t = this.wKe(t);
-        this.CurrentShowItemIndex = t[1], 0 === this.CurrentMoveDirection ? this.RootItem.SetAnchorOffsetX(t[0]) : this.RootItem.SetAnchorOffsetY(t[0]), this.SourceView.GetIfCircle() || this.UKe || (t = 0 <= this.CurrentShowItemIndex && this.CurrentShowItemIndex < this.RKe || this.AKe, this.RootItem.SetUIActive(t)), i !== this.CurrentShowItemIndex && this.RefreshItem(), this.OnMoveItem()
+        this.CurrentShowItemIndex = t[1], 0 === this.CurrentMoveDirection ? this.RootItem.SetAnchorOffsetX(t[
+            0]) : this.RootItem.SetAnchorOffsetY(t[0]), this.SourceView.GetIfCircle() || this.UKe || (t = 0 <=
+                this.CurrentShowItemIndex && this.CurrentShowItemIndex < this.RKe || this.AKe, this.RootItem
+                .SetUIActive(t)), i !== this.CurrentShowItemIndex && this.RefreshItem(), this.OnMoveItem()
     }
     GetCurrentMovePercentage() {
         var t = this.SourceView.GetViewSize();
@@ -75,9 +83,11 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase {
             r = this.SourceView.GetShowItemNum();
         if (this.qKe(i)) {
             if (!this.GKe(i))
-                for (; !this.GKe(i);) i += (h + e) * Math.ceil(r + 1), 0 === this.CurrentMoveDirection ? s += r + 1 : s -= r + 1
+                for (; !this.GKe(i);) i += (h + e) * Math.ceil(r + 1), 0 === this.CurrentMoveDirection ? s +=
+                    r + 1 : s -= r + 1
         } else
-            for (; !this.qKe(i);) i -= (h + e) * Math.ceil(r + 1), 0 === this.CurrentMoveDirection ? s -= r + 1 : s += r + 1;
+            for (; !this.qKe(i);) i -= (h + e) * Math.ceil(r + 1), 0 === this.CurrentMoveDirection ? s -= r +
+                1 : s += r + 1;
         return [i, s]
     }
     GetCurrentShowItemIndex() {
@@ -102,7 +112,8 @@ class AutoAttachItem extends UiPanelBase_1.UiPanelBase {
         this.SelectState = !1, this.OnUnSelect()
     }
     GetCurrentPosition() {
-        return 0 === this.CurrentMoveDirection ? this.RootItem.GetAnchorOffsetX() : this.RootItem.GetAnchorOffsetY()
+        return 0 === this.CurrentMoveDirection ? this.RootItem.GetAnchorOffsetX() : this.RootItem
+            .GetAnchorOffsetY()
     }
     RefreshItem() {
         var t = this.AllData[this.CurrentShowItemIndex];

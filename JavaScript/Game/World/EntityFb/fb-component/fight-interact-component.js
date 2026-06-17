@@ -12,10 +12,12 @@ class FightInteractComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFightInteractComponent(t, e) {
-        return (e || new FightInteractComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FightInteractComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFightInteractComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FightInteractComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FightInteractComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class FightInteractComponent {
     }
     lockOffset(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startFightInteractComponent(t) {
         t.startObject(3)

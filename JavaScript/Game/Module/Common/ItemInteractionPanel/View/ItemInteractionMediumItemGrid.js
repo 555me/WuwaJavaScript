@@ -9,8 +9,10 @@ class ItemInteractionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrol
         super(...arguments), this.hPt = 0, this.WPt = void 0
     }
     OnRefresh(e, t, i) {
-        var s = (this.WPt = e).ItemConfigId,
-            o = (this.hPt = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(s), e.GetCurrentCount()),
+        var s = (this.WPt = e)
+            .ItemConfigId,
+            o = (this.hPt = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(s), e
+                .GetCurrentCount()),
             r = e.NeedCount,
             s = {
                 Data: e,
@@ -18,10 +20,12 @@ class ItemInteractionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrol
                 ItemConfigId: s,
                 IsDisable: !e.IsEnable()
             };
-        0 < o ? (s.BottomTextId = "ItemCountSelected", s.BottomTextParameter = [o, this.hPt], s.ReduceButtonInfo = {
-            IsVisible: !0,
-            LongPressConfigId: 1
-        }) : this.hPt < r ? (s.BottomTextId = "ItemCountNotEnough", s.BottomTextParameter = [this.hPt]) : s.BottomText = this.hPt.toString(), this.Apply(s), this.SetSelected(e.IsSelected, !0)
+        0 < o ? (s.BottomTextId = "ItemCountSelected", s.BottomTextParameter = [o, this.hPt], s
+                .ReduceButtonInfo = {
+                    IsVisible: !0,
+                    LongPressConfigId: 1
+                }) : this.hPt < r ? (s.BottomTextId = "ItemCountNotEnough", s.BottomTextParameter = [this
+            .hPt]) : s.BottomText = this.hPt.toString(), this.Apply(s), this.SetSelected(e.IsSelected, !0)
     }
     OnSelected(e) {
         this.WPt && (this.WPt.IsSelected = !0), this.SetSelected(!0)

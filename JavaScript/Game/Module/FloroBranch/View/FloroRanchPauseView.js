@@ -13,7 +13,9 @@ class FloroRanchPauseView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.yxu = () => {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(345);
             e.FunctionMap.set(2, () => {
-                ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsEndlessMode ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.ChangeState(4) : ModelManager_1.ModelManager.FloroRanchGamePlayModel.ChangeState(3)
+                ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsEndlessMode ? ModelManager_1
+                    .ModelManager.FloroRanchGamePlayModel.ChangeState(4) : ModelManager_1
+                    .ModelManager.FloroRanchGamePlayModel.ChangeState(3)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         }, this.Sxu = () => {
             ModelManager_1.ModelManager.FloroRanchGamePlayModel.ReStartGame()
@@ -22,7 +24,9 @@ class FloroRanchPauseView extends UiViewBase_1.UiViewBase {
                 ModelManager_1.ModelManager.FloroRanchGamePlayModel.ResumeGame()
             })
         }, this.WHu = () => {
-            FloroRanchController_1.FloroRanchController.SendFloroRanchOutRequest(ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActivityId, ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId), ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!1)
+            FloroRanchController_1.FloroRanchController.SendFloroRanchOutRequest(ModelManager_1.ModelManager
+                .FloroRanchGamePlayModel.ActivityId, ModelManager_1.ModelManager.FloroRanchGamePlayModel
+                .SubInstanceId), ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!1)
         }
     }
     OnRegisterComponent() {

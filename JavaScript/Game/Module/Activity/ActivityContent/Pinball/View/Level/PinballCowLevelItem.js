@@ -42,7 +42,9 @@ class PinballCowLevelItem extends UiPanelBase_1.UiPanelBase {
         var s = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e.LevelId),
             t = this.rmp(e.LevelId),
             e = 0 === e.PassStatus;
-        this.GetItem(1).SetUIActive(t), this.GetItem(3).SetUIActive(e), this.SetTextureByPath(s.Icon, this.GetTexture(2))
+        this.GetItem(1)
+            .SetUIActive(t), this.GetItem(3)
+            .SetUIActive(e), this.SetTextureByPath(s.Icon, this.GetTexture(2))
     }
     SelectLevel() {
         this.pfm()

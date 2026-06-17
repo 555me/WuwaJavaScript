@@ -12,10 +12,12 @@ class SceneBulletComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSceneBulletComponent(e, t) {
-        return (t || new SceneBulletComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SceneBulletComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSceneBulletComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SceneBulletComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SceneBulletComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class SceneBulletComponent {
     }
     bulletGroups(e, t) {
         var n = this.bb.__offset(this.bb_pos, 8);
-        return n ? (t || new scene_bullet_group_js_1.SceneBulletGroup).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * e), this.bb) : void 0
+        return n ? (t || new scene_bullet_group_js_1.SceneBulletGroup)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * e), this.bb) : void 0
     }
     bulletGroupsLength() {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class SceneBulletComponent {
         return e.endObject()
     }
     static createSceneBulletComponent(e, t, n, s) {
-        return SceneBulletComponent.startSceneBulletComponent(e), SceneBulletComponent.addDisabled(e, t), SceneBulletComponent.addDisableGenerateByRange(e, n), SceneBulletComponent.addBulletGroups(e, s), SceneBulletComponent.endSceneBulletComponent(e)
+        return SceneBulletComponent.startSceneBulletComponent(e), SceneBulletComponent.addDisabled(e, t),
+            SceneBulletComponent.addDisableGenerateByRange(e, n), SceneBulletComponent.addBulletGroups(e, s),
+            SceneBulletComponent.endSceneBulletComponent(e)
     }
 }
 exports.SceneBulletComponent = SceneBulletComponent;

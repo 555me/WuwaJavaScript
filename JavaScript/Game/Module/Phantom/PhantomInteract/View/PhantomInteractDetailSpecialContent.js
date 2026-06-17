@@ -18,7 +18,8 @@ class PhantomInteractDetailSpecialContent extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PhantomDisplay_SpecialSkillTitle")
     }
     Refresh(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.SkillDescription), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.SkillName);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.SkillDescription), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(2), e.SkillName);
         var t = this.GetTexture(1);
         this.SetTextureByPath(e.SkillPicturePath, t)
     }

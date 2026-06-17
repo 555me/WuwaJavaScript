@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ue_1 = require("ue");
 class TsCharacterEntityBase extends ue_1.KuroEffectActor {
     constructor() {
-        super(...arguments), this.bEditorTickBySelected = !1, this.bSetActorComponentTickEnabledByFocus = !1, this.Id = 0
+        super(...arguments), this.bEditorTickBySelected = !1, this.bSetActorComponentTickEnabledByFocus = !1,
+            this.Id = 0
     }
     Constructor() {}
     EditorFocusIn() {}

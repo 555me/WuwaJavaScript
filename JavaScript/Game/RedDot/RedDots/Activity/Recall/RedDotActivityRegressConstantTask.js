@@ -10,7 +10,8 @@ class RedDotActivityRegressConstantTask extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RecallActivityInfoUpdate]
     }
     OnCheck(e) {
-        return ModelManager_1.ModelManager.ActivityRegressModel.ActivityData?.HasReachableConstantTask() || ModelManager_1.ModelManager.ActivityRegressModel.ActivityData?.CheckRegressScoreRewardReached()
+        return ModelManager_1.ModelManager.ActivityRegressModel.ActivityData?.HasReachableConstantTask() ||
+            ModelManager_1.ModelManager.ActivityRegressModel.ActivityData?.CheckRegressScoreRewardReached()
     }
 }
 exports.RedDotActivityRegressConstantTask = RedDotActivityRegressConstantTask;

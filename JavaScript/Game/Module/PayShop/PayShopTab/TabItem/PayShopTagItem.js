@@ -16,13 +16,15 @@ class PayShopTagItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetText(e) {
-        this.GetText(0)?.SetText(e)
+        this.GetText(0)
+            ?.SetText(e)
     }
     SetTextByTextId(e, t = 0) {
         this.TextParam = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e, t)
     }
     SetMaskVisible(e) {
-        this.GetTexture(1)?.SetUIActive(e)
+        this.GetTexture(1)
+            ?.SetUIActive(e)
     }
 }
 exports.PayShopTagItem = PayShopTagItem;

@@ -11,10 +11,12 @@ class ResetSelfPosComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsResetSelfPosComponent(e, t) {
-        return (t || new ResetSelfPosComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ResetSelfPosComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsResetSelfPosComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ResetSelfPosComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ResetSelfPosComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -58,7 +60,10 @@ class ResetSelfPosComponent {
         return e.endObject()
     }
     static createResetSelfPosComponent(e, t, s, o, i, r) {
-        return ResetSelfPosComponent.startResetSelfPosComponent(e), ResetSelfPosComponent.addDisabled(e, t), ResetSelfPosComponent.addResetRadius(e, s), ResetSelfPosComponent.addIsDisableResetPosAfterThrow(e, o), ResetSelfPosComponent.addIsResetPosAfterThrow(e, i), ResetSelfPosComponent.addResetPosDelayTime(e, r), ResetSelfPosComponent.endResetSelfPosComponent(e)
+        return ResetSelfPosComponent.startResetSelfPosComponent(e), ResetSelfPosComponent.addDisabled(e, t),
+            ResetSelfPosComponent.addResetRadius(e, s), ResetSelfPosComponent.addIsDisableResetPosAfterThrow(e, o),
+            ResetSelfPosComponent.addIsResetPosAfterThrow(e, i), ResetSelfPosComponent.addResetPosDelayTime(e, r),
+            ResetSelfPosComponent.endResetSelfPosComponent(e)
     }
 }
 exports.ResetSelfPosComponent = ResetSelfPosComponent;

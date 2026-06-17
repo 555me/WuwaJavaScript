@@ -17,7 +17,8 @@ class MarkCommonGamePlayStateComponent extends MapComponent_1.MapComponent {
         }, this.EventUpdateLevelPlayState = e => {
             var t = this.GetRelativeId(),
                 n = this.GetRelativeDungeonId();
-            t === e && void 0 !== n && (ControllerHolder_1.ControllerHolder.LevelPlayReportController.RequestSingleLevelPlayStateListAsync(n, t), this.dWl())
+            t === e && void 0 !== n && (ControllerHolder_1.ControllerHolder.LevelPlayReportController
+                .RequestSingleLevelPlayStateListAsync(n, t), this.dWl())
         }
     }
     get ComponentType() {
@@ -27,10 +28,16 @@ class MarkCommonGamePlayStateComponent extends MapComponent_1.MapComponent {
         this.dWl()
     }
     OnAdd() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.OnLevelPlayStateUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelPlayStateChange, this.EventUpdateLevelPlayState), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.OnLevelPlayStateUpdate)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this
+            .OnLevelPlayStateUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .OnLevelPlayStateChange, this.EventUpdateLevelPlayState), EventSystem_1.EventSystem.Add(
+            EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.OnLevelPlayStateUpdate)
     }
     OnRemove() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.OnLevelPlayStateUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelPlayStateChange, this.EventUpdateLevelPlayState), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.OnLevelPlayStateUpdate)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this
+            .OnLevelPlayStateUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .OnLevelPlayStateChange, this.EventUpdateLevelPlayState), EventSystem_1.EventSystem.Remove(
+            EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.OnLevelPlayStateUpdate)
     }
     dWl() {
         var t = this.GetRelativeId(),
@@ -38,17 +45,24 @@ class MarkCommonGamePlayStateComponent extends MapComponent_1.MapComponent {
         if (void 0 !== t && void 0 !== n) {
             n = ModelManager_1.ModelManager.LevelPlayReportModel.IsCommonLevelPlayHide(n, t);
             let e = 0;
-            t = this.ParentEntity.GetComponent(15)?.Config?.MarkId, n = (n ? e = 3 : void 0 !== t && MarkItemDataUtil_1.MarkItemDataUtil.IsCommonGamePlayMarkComplete(t) && (e = 2), this.ParentEntity.GetComponent(10));
-            n.GamePlayState !== e && (n.GamePlayState = e, t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, t)
+            t = this.ParentEntity.GetComponent(15)
+                ?.Config?.MarkId, n = (n ? e = 3 : void 0 !== t && MarkItemDataUtil_1.MarkItemDataUtil
+                    .IsCommonGamePlayMarkComplete(t) && (e = 2), this.ParentEntity.GetComponent(10));
+            n.GamePlayState !== e && (n.GamePlayState = e, t) && EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.CommonPlayMarkGamePlayStateUpdate, t)
         }
     }
     GetRelativeId() {
-        var e = this.ParentEntity.GetComponent(15)?.Config;
-        if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e.RelativeId
+        var e = this.ParentEntity.GetComponent(15)
+            ?.Config;
+        if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e
+            .RelativeId
     }
     GetRelativeDungeonId() {
-        var e = this.ParentEntity.GetComponent(15)?.Config;
-        if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e.RelativeDungeonId
+        var e = this.ParentEntity.GetComponent(15)
+            ?.Config;
+        if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e
+            .RelativeDungeonId
     }
     NeedRequestGamePlayState() {
         return !this.HasRequestGamePlay && 0 !== (this.GetRelativeId() ?? 0)

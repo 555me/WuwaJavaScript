@@ -12,10 +12,12 @@ class BatchBulletItem {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBatchBulletItem(t, e) {
-        return (e || new BatchBulletItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BatchBulletItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBatchBulletItem(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BatchBulletItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BatchBulletItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     time() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class BatchBulletItem {
     }
     casterList(t, e) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (e || new batch_bullet_caster_js_1.BatchBulletCaster).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new batch_bullet_caster_js_1.BatchBulletCaster)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     casterListLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class BatchBulletItem {
         return t.endObject()
     }
     static createBatchBulletItem(t, e, s) {
-        return BatchBulletItem.startBatchBulletItem(t), BatchBulletItem.addTime(t, e), BatchBulletItem.addCasterList(t, s), BatchBulletItem.endBatchBulletItem(t)
+        return BatchBulletItem.startBatchBulletItem(t), BatchBulletItem.addTime(t, e), BatchBulletItem
+            .addCasterList(t, s), BatchBulletItem.endBatchBulletItem(t)
     }
 }
 exports.BatchBulletItem = BatchBulletItem;

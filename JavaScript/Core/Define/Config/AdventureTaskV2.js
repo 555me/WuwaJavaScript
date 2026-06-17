@@ -27,10 +27,12 @@ class AdventureTaskV2 {
         return GameUtils_1.GameUtils.ConvertToMap(this.jumptoLength(), this.jumptoKey, this.jumptoValue, this)
     }
     jumptoKey(t) {
-        return this.jumpto(t)?.key()
+        return this.jumpto(t)
+            ?.key()
     }
     jumptoValue(t) {
-        return this.jumpto(t)?.value()
+        return this.jumpto(t)
+            ?.value()
     }
     get TaskType() {
         return this.tasktype()
@@ -39,7 +41,8 @@ class AdventureTaskV2 {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsAdventureTaskV2(t, i) {
-        return (i || new AdventureTaskV2).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AdventureTaskV2)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -52,7 +55,8 @@ class AdventureTaskV2 {
     tasktext(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     chapterid() {
         var t = this.J7.__offset(this.z7, 10);
@@ -67,7 +71,8 @@ class AdventureTaskV2 {
     }
     jumpto(t, i) {
         var s = this.J7.__offset(this.z7, 14);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     jumptoLength() {
         var t = this.J7.__offset(this.z7, 14);

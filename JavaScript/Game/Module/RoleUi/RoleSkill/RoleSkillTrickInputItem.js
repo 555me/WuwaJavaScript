@@ -17,7 +17,8 @@ class RoleSkillTrickInputItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.fFe, this.GetItem(1).GetOwner())
+        this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.fFe, this.GetItem(1)
+            .GetOwner())
     }
     async RefreshAsync(e) {
         await this.eGe.RefreshByDataAsync(e)

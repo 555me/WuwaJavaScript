@@ -35,7 +35,9 @@ function unionListToUnionRange(e, n, r) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.BoxRange = 1] = "BoxRange", e[e.CircleRange = 2] = "CircleRange", e[e.Cylinder = 3] = "Cylinder"
-}(UnionRange = exports.UnionRange || (exports.UnionRange = {})), exports.unionToUnionRange = unionToUnionRange, exports.unionListToUnionRange = unionListToUnionRange;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.BoxRange = 1] = "BoxRange", e[e.CircleRange = 2] = "CircleRange", e[e.Cylinder = 3] =
+        "Cylinder"
+}(UnionRange = exports.UnionRange || (exports.UnionRange = {})), exports.unionToUnionRange = unionToUnionRange, exports
+    .unionListToUnionRange = unionListToUnionRange;
 //# sourceMappingURL=union-range.js.map

@@ -6,7 +6,9 @@ const IComponent_1 = require("../../../../../../UniverseEditor/Interface/ICompon
     ManipulateInteractHandlerBase_1 = require("./ManipulateInteractHandlerBase");
 class QuantumDiffusionInteractHandler extends ManipulateInteractHandlerBase_1.ManipulateInteractHandlerBase {
     Start() {
-        return !!this.Context.CheckBeforeInteract(IComponent_1.EExploreSkillInteractType.QuantumDiffusion) && (this.Context.SelectedTargetInternal = this.Context.ChooseTargetOnStartSkill ?? this.Context.BestTargetInternal, this.Context.RequestInteractAction(), !0)
+        return !!this.Context.CheckBeforeInteract(IComponent_1.EExploreSkillInteractType.QuantumDiffusion) && (
+            this.Context.SelectedTargetInternal = this.Context.ChooseTargetOnStartSkill ?? this.Context
+            .BestTargetInternal, this.Context.RequestInteractAction(), !0)
     }
     End() {}
 }

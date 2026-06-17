@@ -12,10 +12,13 @@ class PullingCategoryMatchingFoundation {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsPullingCategoryMatchingFoundation(t, i) {
-        return (i || new PullingCategoryMatchingFoundation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PullingCategoryMatchingFoundation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPullingCategoryMatchingFoundation(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PullingCategoryMatchingFoundation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new PullingCategoryMatchingFoundation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +30,8 @@ class PullingCategoryMatchingFoundation {
     }
     matchingConfigs(t, i) {
         var n = this.bb.__offset(this.bb_pos, 8);
-        return n ? (i || new category_matching_config_base_js_1.CategoryMatchingConfigBase).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
+        return n ? (i || new category_matching_config_base_js_1.CategoryMatchingConfigBase)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
     }
     matchingConfigsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +61,10 @@ class PullingCategoryMatchingFoundation {
         return t.endObject()
     }
     static createPullingCategoryMatchingFoundation(t, i, n, a) {
-        return PullingCategoryMatchingFoundation.startPullingCategoryMatchingFoundation(t), PullingCategoryMatchingFoundation.addType(t, i), PullingCategoryMatchingFoundation.addInitMatchEntity(t, n), PullingCategoryMatchingFoundation.addMatchingConfigs(t, a), PullingCategoryMatchingFoundation.endPullingCategoryMatchingFoundation(t)
+        return PullingCategoryMatchingFoundation.startPullingCategoryMatchingFoundation(t),
+            PullingCategoryMatchingFoundation.addType(t, i), PullingCategoryMatchingFoundation.addInitMatchEntity(t,
+                n), PullingCategoryMatchingFoundation.addMatchingConfigs(t, a), PullingCategoryMatchingFoundation
+            .endPullingCategoryMatchingFoundation(t)
     }
 }
 exports.PullingCategoryMatchingFoundation = PullingCategoryMatchingFoundation;

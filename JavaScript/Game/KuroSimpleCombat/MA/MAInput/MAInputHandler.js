@@ -15,7 +15,8 @@ class MotorcycleArrowInputHandler {
         this.InputGroup = void 0, this.AxisValues = new Map, this.H6r = new Array, this.pyg = 0
     }
     Init() {
-        this.InputGroup = new InputFilter_1.InputFilter(InputFilterManager_1.InputFilterManager.CharacterActions, void 0, InputFilterManager_1.InputFilterManager.CharacterAxes, void 0)
+        this.InputGroup = new InputFilter_1.InputFilter(InputFilterManager_1.InputFilterManager.CharacterActions,
+            void 0, InputFilterManager_1.InputFilterManager.CharacterAxes, void 0)
     }
     GetPriority() {
         return MOTORARROW_PRIORITY
@@ -24,7 +25,8 @@ class MotorcycleArrowInputHandler {
         return this.InputGroup || this.Init(), this.InputGroup
     }
     HandlePressEvent(e, t) {
-        ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(e) && this.H6r.push(new CharacterInputComponent_1.InputEvent(e, 1, t, this.pyg++))
+        ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(e) && this.H6r.push(
+            new CharacterInputComponent_1.InputEvent(e, 1, t, this.pyg++))
     }
     HandleReleaseEvent(e, t) {}
     HandleHoldEvent(e, t) {}
@@ -59,7 +61,8 @@ class MotorcycleArrowBlockHandler {
         return MOTORARROW_BLOCK_PRIORITY
     }
     GetInputFilter() {
-        return new InputFilter_1.InputFilter(void 0, InputFilterManager_1.InputFilterManager.CharacterActions, void 0, InputFilterManager_1.InputFilterManager.CharacterAxes)
+        return new InputFilter_1.InputFilter(void 0, InputFilterManager_1.InputFilterManager.CharacterActions,
+            void 0, InputFilterManager_1.InputFilterManager.CharacterAxes)
     }
     HandlePressEvent(e, t) {}
     HandleReleaseEvent(e, t) {}

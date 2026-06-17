@@ -12,10 +12,13 @@ class LevelSequenceFrameEventComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsLevelSequenceFrameEventComponent(e, t) {
-        return (t || new LevelSequenceFrameEventComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new LevelSequenceFrameEventComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsLevelSequenceFrameEventComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelSequenceFrameEventComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new LevelSequenceFrameEventComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class LevelSequenceFrameEventComponent {
     }
     forwardSections(e, t) {
         var n = this.bb.__offset(this.bb_pos, 6);
-        return n ? (t || new level_sequence_section_info_js_1.LevelSequenceSectionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * e), this.bb) : void 0
+        return n ? (t || new level_sequence_section_info_js_1.LevelSequenceSectionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * e), this.bb) : void 0
     }
     forwardSectionsLength() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -31,7 +35,8 @@ class LevelSequenceFrameEventComponent {
     }
     backWardSections(e, t) {
         var n = this.bb.__offset(this.bb_pos, 8);
-        return n ? (t || new level_sequence_section_info_js_1.LevelSequenceSectionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * e), this.bb) : void 0
+        return n ? (t || new level_sequence_section_info_js_1.LevelSequenceSectionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * e), this.bb) : void 0
     }
     backWardSectionsLength() {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -69,7 +74,10 @@ class LevelSequenceFrameEventComponent {
         return e.endObject()
     }
     static createLevelSequenceFrameEventComponent(e, t, n, r) {
-        return LevelSequenceFrameEventComponent.startLevelSequenceFrameEventComponent(e), LevelSequenceFrameEventComponent.addDisabled(e, t), LevelSequenceFrameEventComponent.addForwardSections(e, n), LevelSequenceFrameEventComponent.addBackWardSections(e, r), LevelSequenceFrameEventComponent.endLevelSequenceFrameEventComponent(e)
+        return LevelSequenceFrameEventComponent.startLevelSequenceFrameEventComponent(e),
+            LevelSequenceFrameEventComponent.addDisabled(e, t), LevelSequenceFrameEventComponent.addForwardSections(
+                e, n), LevelSequenceFrameEventComponent.addBackWardSections(e, r), LevelSequenceFrameEventComponent
+            .endLevelSequenceFrameEventComponent(e)
     }
 }
 exports.LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent;

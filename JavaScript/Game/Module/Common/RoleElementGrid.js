@@ -21,7 +21,8 @@ class RoleElementGrid extends UiPanelBase_1.UiPanelBase {
     gbt() {
         var e, t, i = this.GetTexture(0),
             s = this.GetSprite(1);
-        i && s && (e = this.Lo) && (t = e.ElementColor, t = UE.Color.FromHex(t), s.SetColor(t), "" !== (s = e.Icon)) && 0 !== s.length && this.SetElementIcon(s, i, this.ZIt)
+        i && s && (e = this.Lo) && (t = e.ElementColor, t = UE.Color.FromHex(t), s.SetColor(t), "" !== (s = e
+            .Icon)) && 0 !== s.length && this.SetElementIcon(s, i, this.ZIt)
     }
     Refresh(e) {
         this.ZIt = e, this.gbt()

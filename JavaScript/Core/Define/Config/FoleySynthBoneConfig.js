@@ -71,7 +71,8 @@ class FoleySynthBoneConfig {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsFoleySynthBoneConfig(t, e) {
-        return (e || new FoleySynthBoneConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FoleySynthBoneConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -80,12 +81,14 @@ class FoleySynthBoneConfig {
     name(t) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     bonename(t) {
         var e = this.J7.__offset(this.z7, 8),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     model1ceil() {
         var t = this.J7.__offset(this.z7, 10);
@@ -94,7 +97,8 @@ class FoleySynthBoneConfig {
     model1ceileventpath(t) {
         var e = this.J7.__offset(this.z7, 12),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     model1floor() {
         var t = this.J7.__offset(this.z7, 14);
@@ -103,7 +107,8 @@ class FoleySynthBoneConfig {
     model1flooreventpath(t) {
         var e = this.J7.__offset(this.z7, 16),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     model1ceilinterpolation() {
         var t = this.J7.__offset(this.z7, 18);
@@ -116,7 +121,8 @@ class FoleySynthBoneConfig {
     model1rtpcpath(t) {
         var e = this.J7.__offset(this.z7, 22),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     model2ceil() {
         var t = this.J7.__offset(this.z7, 24);
@@ -125,7 +131,8 @@ class FoleySynthBoneConfig {
     model2ceileventpath(t) {
         var e = this.J7.__offset(this.z7, 26),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     model2floor() {
         var t = this.J7.__offset(this.z7, 28);
@@ -134,7 +141,8 @@ class FoleySynthBoneConfig {
     model2floorpath(t) {
         var e = this.J7.__offset(this.z7, 30),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     model2floorprecent() {
         var t = this.J7.__offset(this.z7, 32);
@@ -143,17 +151,20 @@ class FoleySynthBoneConfig {
     model2rptcvelocitymax(t) {
         var e = this.J7.__offset(this.z7, 34),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     model2rptcaccelerationmax(t) {
         var e = this.J7.__offset(this.z7, 36),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     model2rptcvelocityduring(t) {
         var e = this.J7.__offset(this.z7, 38),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     model2ceilinterpolation() {
         var t = this.J7.__offset(this.z7, 40);

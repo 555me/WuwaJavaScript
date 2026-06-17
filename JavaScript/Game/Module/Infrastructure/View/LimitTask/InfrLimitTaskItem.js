@@ -11,11 +11,12 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
 class InfrLimitTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.OnClickToGet = i => {}, this.T8e = void 0, this.GKc = void 0, this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.zNd = () => {
-            0 !== this.Pe.JumpId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.JumpId)
-        }, this.U5m = () => {
-            this.GKc?.()
-        }
+        super(...arguments), this.Pe = void 0, this.OnClickToGet = i => {}, this.T8e = void 0, this.GKc =
+            void 0, this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.zNd = () => {
+                0 !== this.Pe.JumpId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.JumpId)
+            }, this.U5m = () => {
+                this.GKc?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -45,7 +46,17 @@ class InfrLimitTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
             o = (this.T8e.RefreshByData(o, () => {
                 this.T8e.ScrollToLeft(0)
             }), i.Status);
-        this.GetArtText(0).SetText(i.Index.toString()), this.GetText(5).SetUIActive(o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning), this.GetSprite(6).SetUIActive(o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), this.GetSprite(7).SetUIActive(o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), this.GetItem(8).SetUIActive(o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this.GetButton(9).RootUIComp.SetUIActive(0 !== this.Pe.JumpId && o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning), this.GetButton(10).RootUIComp.SetUIActive(o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this.GetText(1).ShowTextNew(r.TaskDes), this.GetText(2).SetText(this.Pe.Current + "/" + this.Pe.Target)
+        this.GetArtText(0)
+            .SetText(i.Index.toString()), this.GetText(5)
+            .SetUIActive(o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning), this.GetSprite(6)
+            .SetUIActive(o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), this.GetSprite(7)
+            .SetUIActive(o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), this.GetItem(8)
+            .SetUIActive(o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this.GetButton(9)
+            .RootUIComp.SetUIActive(0 !== this.Pe.JumpId && o === Protocol_1.Aki.Protocol.I$s
+                .Proto_ActivityTaskRunning), this.GetButton(10)
+            .RootUIComp.SetUIActive(o === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this.GetText(1)
+            .ShowTextNew(r.TaskDes), this.GetText(2)
+            .SetText(this.Pe.Current + "/" + this.Pe.Target)
     }
     SetOnClickRewardCb(i) {
         this.GKc = i

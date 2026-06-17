@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const UiPopViewData_1 = require("../../Ui/Define/UiPopViewData");
 class AcquireData extends UiPopViewData_1.UiPopViewData {
     constructor() {
-        super(...arguments), this.RGe = 0, this.UGe = 0, this.AGe = 0, this.PGe = void 0, this.xGe = void 0, this.wGe = void 0, this.BGe = void 0, this.bGe = void 0, this.qGe = void 0, this.GGe = 0, this.NGe = void 0, this.Mne = 0
+        super(...arguments), this.RGe = 0, this.UGe = 0, this.AGe = 0, this.PGe = void 0, this.xGe = void 0,
+            this.wGe = void 0, this.BGe = void 0, this.bGe = void 0, this.qGe = void 0, this.GGe = 0, this.NGe =
+            void 0, this.Mne = 0
     }
     SetAcquireViewType(t) {
         this.RGe = t

@@ -1,10 +1,11 @@
 "use strict";
-var SceneItemGravityFlipComponent_1, __decorate = this && this.__decorate || function(t, e, i, s) {
+var SceneItemGravityFlipComponent_1, __decorate = this && this.__decorate || function (t, e, i, s) {
     var n, o = arguments.length,
         r = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, s);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(n = t[a]) && (r = (o < 3 ? n(r) : 3 < o ? n(e, i, r) : n(e, i)) || r);
+        for (var a = t.length - 1; 0 <= a; a--)(n = t[a]) && (r = (o < 3 ? n(r) : 3 < o ? n(e, i, r) : n(e, i)) ||
+            r);
     return 3 < o && r && Object.defineProperty(e, i, r), r
 };
 Object.defineProperty(exports, "__esModule", {
@@ -66,172 +67,245 @@ const UE = require("ue"),
         [270, 3]
     ]),
     lockStateMap = 8;
-let SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = class SceneItemGravityFlipComponent extends EntityComponent_1.EntityComponent {
-    constructor() {
-        super(...arguments), this.Lo = void 0, this.EIe = void 0, this.Hte = void 0, this.Lie = void 0, this._un = void 0, this.JK_ = !1, this.CurGravityDirection = 0, this.upn = void 0, this.qZ_ = -1, this.IsInteracting = !1, this.i1c = !1, this.Rjt = !1, this.Tqc = !1, this.bFc = void 0, this.LFc = void 0, this.wFc = void 0, this.Rnn = () => {
-            this.Rtn(), this.RemoveInteractTag(), this.UpdatePrefabState(!0)
-        }, this.F0n = t => {
-            this.Rjt = t, this.Rjt ? (this.Lie?.RemoveTag(-674731505), this.Lie?.RemoveTag(1272257853)) : (this.Lie?.AddTag(notInteractEffectTagMap.get(this.CurGravityDirection)), this._Ac(), this.Tqc && this.bqc()), this.UpdatePrefabState(!0)
-        }, this.Etn = t => {
-            this.Tqc = t, this.Rjt || this.i1c || (t ? this.bqc() : this.Lie?.RemoveTag(this.qZ_))
-        }, this.RFc = (t, e) => {
-            if (e) switch (t) {
-                case 1586172671:
-                    this.PlayRotateSequence(90);
-                    break;
-                case 887665186:
-                    this.PlayRotateSequence(270);
-                    break;
-                case -1670724542:
-                    this.PlayRotateSequence(180)
-            }
+let SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 =
+    class SceneItemGravityFlipComponent extends EntityComponent_1.EntityComponent {
+        constructor() {
+            super(...arguments), this.Lo = void 0, this.EIe = void 0, this.Hte = void 0, this.Lie = void 0, this
+                ._un = void 0, this.JK_ = !1, this.CurGravityDirection = 0, this.upn = void 0, this.qZ_ = -1, this
+                .IsInteracting = !1, this.i1c = !1, this.Rjt = !1, this.Tqc = !1, this.bFc = void 0, this.LFc =
+                void 0, this.wFc = void 0, this.Rnn = () => {
+                    this.Rtn(), this.RemoveInteractTag(), this.UpdatePrefabState(!0)
+                }, this.F0n = t => {
+                    this.Rjt = t, this.Rjt ? (this.Lie?.RemoveTag(-674731505), this.Lie?.RemoveTag(1272257853)) : (
+                        this.Lie?.AddTag(notInteractEffectTagMap.get(this.CurGravityDirection)), this._Ac(),
+                        this.Tqc && this.bqc()), this.UpdatePrefabState(!0)
+                }, this.Etn = t => {
+                    this.Tqc = t, this.Rjt || this.i1c || (t ? this.bqc() : this.Lie?.RemoveTag(this.qZ_))
+                }, this.RFc = (t, e) => {
+                    if (e) switch (t) {
+                        case 1586172671:
+                            this.PlayRotateSequence(90);
+                            break;
+                        case 887665186:
+                            this.PlayRotateSequence(270);
+                            break;
+                        case -1670724542:
+                            this.PlayRotateSequence(180)
+                    }
+                }
         }
-    }
-    OnInitData(t) {
-        t = t.GetParam(SceneItemGravityFlipComponent_1)[0];
-        return this.Lo = t, !0
-    }
-    OnStart() {
-        this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(218), this.Lie = this.Entity.GetComponent(212), this._un = this.Entity.GetComponent(144);
-        var t = this.EIe?.PbGravityFlipDirection;
-        return this.SetGravityDirection(t) || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemGravityFlipComponent] InitGravityDirection Failed", ["Id", this.EIe?.GetPbDataId()], ["index", this.EIe?.PbGravityFlipDirection]), this.CurGravityDirection = 0), this.Rjt = this._un?.IsLocked ?? !1, this.AFc(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.F0n), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Etn), this.Lie?.AddTagAddOrRemoveListener(1586172671, this.RFc), this.Lie?.AddTagAddOrRemoveListener(887665186, this.RFc), this.Lie?.AddTagAddOrRemoveListener(-1670724542, this.RFc), !0
-    }
-    OnEnd() {
-        if (this.upn) {
-            const t = this.upn;
-            TimerSystem_1.TimerSystem.Next(() => {
-                ActorSystem_1.ActorSystem.Put("SceneItemGravityFlipComponent.OnEnd", t)
+        OnInitData(t) {
+            t = t.GetParam(SceneItemGravityFlipComponent_1)[0];
+            return this.Lo = t, !0
+        }
+        OnStart() {
+            this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(218), this.Lie = this.Entity
+                .GetComponent(212), this._un = this.Entity.GetComponent(144);
+            var t = this.EIe?.PbGravityFlipDirection;
+            return this.SetGravityDirection(t) || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31,
+                        "[SceneItemGravityFlipComponent] InitGravityDirection Failed", ["Id", this.EIe
+                        ?.GetPbDataId()], ["index", this.EIe?.PbGravityFlipDirection]), this.CurGravityDirection =
+                    0), this.Rjt = this._un?.IsLocked ?? !1, this.AFc(), EventSystem_1.EventSystem.AddWithTarget(
+                    this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), EventSystem_1
+                .EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this
+                    .F0n), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName
+                    .OnMyPlayerInOutRangeLocal, this.Etn), this.Lie?.AddTagAddOrRemoveListener(1586172671, this
+                .RFc), this.Lie?.AddTagAddOrRemoveListener(887665186, this.RFc), this.Lie
+                ?.AddTagAddOrRemoveListener(-1670724542, this.RFc), !0
+        }
+        OnEnd() {
+            if (this.upn) {
+                const t = this.upn;
+                TimerSystem_1.TimerSystem.Next(() => {
+                    ActorSystem_1.ActorSystem.Put("SceneItemGravityFlipComponent.OnEnd", t)
+                })
+            }
+            return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName
+                    .OnSceneInteractionLoadCompleted, this.Rnn), EventSystem_1.EventSystem.RemoveWithTarget(this
+                    .Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.F0n), EventSystem_1
+                .EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this
+                    .Etn), this.Lie?.RemoveTagAddOrRemoveListener(1586172671, this.RFc), this.Lie
+                ?.RemoveTagAddOrRemoveListener(887665186, this.RFc), this.Lie?.RemoveTagAddOrRemoveListener(-
+                    1670724542, this.RFc), !0
+        }
+        SetGravityDirection(t) {
+            return void 0 !== t && (this.CurGravityDirection = this.FZ_(t), this.UpdatePrefabState(!0), !0)
+        }
+        AFc() {
+            ResourceSystem_1.ResourceSystem.LoadAsync(SEQ_ROTATE_LEFT_90, UE.LevelSequence, t => {
+                t ? this.bFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31,
+                    "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path",
+                        SEQ_ROTATE_LEFT_90
+                    ])
+            }), ResourceSystem_1.ResourceSystem.LoadAsync(SEQ_ROTATE_RIGHT_90, UE.LevelSequence, t => {
+                t ? this.LFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31,
+                    "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path",
+                        SEQ_ROTATE_RIGHT_90
+                    ])
+            }), ResourceSystem_1.ResourceSystem.LoadAsync(SEQ_ROTATE_LEFT_180, UE.LevelSequence, t => {
+                t ? this.wFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31,
+                    "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path",
+                        SEQ_ROTATE_LEFT_180
+                    ])
             })
         }
-        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.F0n), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Etn), this.Lie?.RemoveTagAddOrRemoveListener(1586172671, this.RFc), this.Lie?.RemoveTagAddOrRemoveListener(887665186, this.RFc), this.Lie?.RemoveTagAddOrRemoveListener(-1670724542, this.RFc), !0
-    }
-    SetGravityDirection(t) {
-        return void 0 !== t && (this.CurGravityDirection = this.FZ_(t), this.UpdatePrefabState(!0), !0)
-    }
-    AFc() {
-        ResourceSystem_1.ResourceSystem.LoadAsync(SEQ_ROTATE_LEFT_90, UE.LevelSequence, t => {
-            t ? this.bFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path", SEQ_ROTATE_LEFT_90])
-        }), ResourceSystem_1.ResourceSystem.LoadAsync(SEQ_ROTATE_RIGHT_90, UE.LevelSequence, t => {
-            t ? this.LFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path", SEQ_ROTATE_RIGHT_90])
-        }), ResourceSystem_1.ResourceSystem.LoadAsync(SEQ_ROTATE_LEFT_180, UE.LevelSequence, t => {
-            t ? this.wFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path", SEQ_ROTATE_LEFT_180])
-        })
-    }
-    Rtn() {
-        var t, e, i, s;
-        this.JK_ || (t = this.EIe?.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "[SceneItemGravityFlipComponent] CreateInteractOption", ["PbDataId", t]), (e = this.Entity.GetComponent(213)) ? ((e = e.GetInteractController()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_1", ["EntityId", t]), i = new CodeDefineLevelConditionInfo_1.LevelConditionGroup, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo).EntityId = this.Entity.Id, i.Conditions?.push(s), (s = new LevelGameplayActionsDefine_1.ActionInteractGravityFlip).EntityId = this.Entity.Id, e.AddClientInteractOption(s, i, "Direct"), this.JK_ = !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_0", ["pbDataId", t]))
-    }
-    ExecuteInteract() {
-        ModelManager_1.ModelManager.GravityFlipModel.InitGravityFlipParams(this);
-        FlowController_1.FlowController.StartFlowForView("剧情_2_2_重力机关交互表现", 1, 1, {
-            HideAllUi: !0
-        })
-    }
-    GetGravityFlipDirection() {
-        return this.Lo?.Config
-    }
-    Qpn() {
-        void 0 === this.upn && (this.upn = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0, !1), this.upn.bOverrideInstanceData = !0)
-    }
-    PlayRotateSequence(t, e) {
-        let i = "",
-            s = void 0;
-        switch (t) {
-            case 90:
-                i = SEQ_ROTATE_LEFT_90, s = this.bFc;
-                break;
-            case 270:
-                i = SEQ_ROTATE_RIGHT_90, s = this.LFc;
-                break;
-            case 180:
-                i = SEQ_ROTATE_LEFT_180, s = this.wFc
+        Rtn() {
+            var t, e, i, s;
+            this.JK_ || (t = this.EIe?.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31,
+                    "[SceneItemGravityFlipComponent] CreateInteractOption", ["PbDataId", t]), (e = this.Entity
+                    .GetComponent(213)) ? ((e = e.GetInteractController()) || Log_1.Log.CheckWarn() && Log_1.Log
+                    .Warn("SceneItem", 31, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_1", [
+                        "EntityId", t
+                    ]), i = new CodeDefineLevelConditionInfo_1.LevelConditionGroup, (s =
+                        new CodeDefineLevelConditionInfo_1
+                        .LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo)
+                    .EntityId = this.Entity.Id, i.Conditions?.push(s), (s = new LevelGameplayActionsDefine_1
+                        .ActionInteractGravityFlip)
+                    .EntityId = this.Entity.Id, e.AddClientInteractOption(s, i, "Direct"), this.JK_ = !0) :
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31,
+                    "[SceneItemGravityFlipComponent]CreateInteractOption Failed_0", ["pbDataId", t]))
         }
-        var n, o;
-        s || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GravityFlipModel] 未找到对应的Sequence", ["path", i]), s = ResourceSystem_1.ResourceSystem.Load(i, UE.LevelSequence)) ? (void 0 === this.upn && this.Qpn(), t = this.upn.DefaultInstanceData, n = this.Hte.ActorLocationProxy, o = this.Hte.ActorRotationProxy, o = Transform_1.Transform.Create(o.Quaternion(void 0), n, Vector_1.Vector.OneVectorProxy), t.TransformOrigin = o.ToUeTransformOld(), t.TransformOriginActor = this.Hte.Owner, this.upn && (this.upn.SetActorTickEnabled(!0), this.upn.SetSequence(s), this.upn.SequencePlayer.OnFinished.Clear(), this.upn.AddBindingByTag(BINDING_TAG, this.Hte.Owner), this.upn.SequencePlayer.IsValid()) && (this.upn.SequencePlayer.SetPlayRate(1), this.upn.SequencePlayer.Play(), this.upn.SequencePlayer.OnFinished.Add(() => {
-            this.upn.RemoveBindingByTag(BINDING_TAG, this.Hte.Owner), e?.()
-        }))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GravityFlipModel] 尝试重新同步加载后仍未找到Sequence", ["path", i])
-    }
-    CheckPlayerGravityDirectionAsSelf() {
-        var t, e;
-        return !!(this.bFc && this.LFc && this.wFc) && ((t = Vector_1.Vector.Create(this.Hte?.ActorUp)).MultiplyEqual(-1), (e = Global_1.Global.BaseCharacter?.CharacterActorComponent) ? .99 < Vector_1.Vector.Create(e.ActorGravityDirectProxy).DotProduct(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GravityFlipModel] 未找到角色"), !1))
-    }
-    OnNotifyUpdateGravityDirection(t) {
-        this.i1c = !0, this.Lie?.RemoveTag(this.qZ_), this.Lie?.RemoveTag(notInteractEffectTagMap.get(this.CurGravityDirection));
-        var t = this.FZ_(t),
-            e = (e = t - this.CurGravityDirection) < 0 ? 360 + e : e,
-            i = (this.CurGravityDirection = t, () => {
-                this.OnExitInteract(!0), this.RemoveInteractTag(), this.i1c = !1
-            });
-        switch (e) {
-            case 90:
-                this.PlayRotateSequence(90, i);
-                break;
-            case 180:
-                this.PlayRotateSequence(180, i);
-                break;
-            case 270:
-                this.PlayRotateSequence(270, i)
+        ExecuteInteract() {
+            ModelManager_1.ModelManager.GravityFlipModel.InitGravityFlipParams(this);
+            FlowController_1.FlowController.StartFlowForView("剧情_2_2_重力机关交互表现", 1, 1, {
+                HideAllUi: !0
+            })
         }
-        this.Lie?.RemoveTag(this.qZ_);
-        e = notInteractStateMap.get(t);
-        this.Hte.SwitchToState(e, !0, !1)
-    }
-    FZ_(t) {
-        switch (t) {
-            case Protocol_1.Aki.Protocol.AY_.Proto_GravityLeft:
-                return 90;
-            case Protocol_1.Aki.Protocol.AY_.Proto_GravityRight:
-                return 270;
-            case Protocol_1.Aki.Protocol.AY_.Proto_GravityUp:
-                return 180;
-            case Protocol_1.Aki.Protocol.AY_.Proto_GravityDown:
-                return 0
+        GetGravityFlipDirection() {
+            return this.Lo?.Config
         }
-        return 0
-    }
-    AddInteractTag() {
-        var t = interactEffectTagMap.get(this.CurGravityDirection);
-        this.Lie?.HasTag(t) || this.Lie?.AddTag(t), this.Lie?.RemoveTag(-674731505), this.UpdatePrefabState()
-    }
-    RemoveInteractTag() {
-        this.Lie?.RemoveTag(589539912);
-        var t = notInteractEffectTagMap.get(this.CurGravityDirection);
-        this.Lie?.HasTag(t) || this.Rjt || this.Lie?.AddTag(t)
-    }
-    OnEnterInteract() {
-        this.Lie?.RemoveTag(this.qZ_), this.IsInteracting = !0
-    }
-    OnExitInteract(t = !1) {
-        var e = t ? this.CurGravityDirection : ModelManager_1.ModelManager.GravityFlipModel.CurrentGravityDirection;
-        this.Tqc && (e = enterEffectTagMap.get(e), this.Lie?.HasTag(e) || this.Lie?.AddTag(e), this.qZ_ = e), this.IsInteracting = !1, this.UpdatePrefabState(t)
-    }
-    UpdatePrefabState(t = !1) {
-        this.Rjt ? (this.Hte.SwitchToState(lockStateMap, !0, !1), this.Lie?.RemoveTag(this.qZ_), this.cAc()) : (t = t ? this.CurGravityDirection : ModelManager_1.ModelManager.GravityFlipModel.CurrentGravityDirection, t = (this.IsInteracting ? interactingStateMap : notInteractStateMap).get(t), this.Hte.SwitchToState(t, !0, !1))
-    }
-    cAc() {
-        var t = this.Hte?.GetInteractionMainActor();
-        t ? (t.GetActorByKey(POINT_LIGHT_DOWN)?.SetActorHiddenInGame(!0), t.GetActorByKey(POINT_LIGHT_UP)?.SetActorHiddenInGame(!0), t.GetActorByKey(POINT_LIGHT_LEFT_RIGHT)?.SetActorHiddenInGame(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[HideAllHalo] 找不到sceneInteractionActor")
-    }
-    _Ac() {
-        let t = "";
-        switch (this.CurGravityDirection) {
-            case 0:
-                t = POINT_LIGHT_DOWN;
-                break;
-            case 180:
-                t = POINT_LIGHT_UP;
-                break;
-            case 90:
-            case 270:
-                t = POINT_LIGHT_LEFT_RIGHT
+        Qpn() {
+            void 0 === this.upn && (this.upn = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(),
+                    MathUtils_1.MathUtils.DefaultTransformDouble, void 0, !1), this.upn
+                .bOverrideInstanceData = !0)
         }
-        var e = this.Hte?.GetInteractionMainActor();
-        e ? e.GetActorByKey(t)?.SetActorHiddenInGame(!1) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[ShowDirectionHalo] 找不到sceneInteractionActor")
-    }
-    bqc() {
-        var t = enterEffectTagMap.get(this.CurGravityDirection);
-        this.Lie?.HasTag(t) || this.Lie?.AddTag(t), this.qZ_ = t
-    }
-};
-SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(318)], SceneItemGravityFlipComponent), exports.SceneItemGravityFlipComponent = SceneItemGravityFlipComponent;
+        PlayRotateSequence(t, e) {
+            let i = "",
+                s = void 0;
+            switch (t) {
+                case 90:
+                    i = SEQ_ROTATE_LEFT_90, s = this.bFc;
+                    break;
+                case 270:
+                    i = SEQ_ROTATE_RIGHT_90, s = this.LFc;
+                    break;
+                case 180:
+                    i = SEQ_ROTATE_LEFT_180, s = this.wFc
+            }
+            var n, o;
+            s || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GravityFlipModel] 未找到对应的Sequence", [
+                "path", i
+            ]), s = ResourceSystem_1.ResourceSystem.Load(i, UE.LevelSequence)) ? (void 0 === this.upn && this
+                .Qpn(), t = this.upn.DefaultInstanceData, n = this.Hte.ActorLocationProxy, o = this.Hte
+                .ActorRotationProxy, o = Transform_1.Transform.Create(o.Quaternion(void 0), n, Vector_1.Vector
+                    .OneVectorProxy), t.TransformOrigin = o.ToUeTransformOld(), t.TransformOriginActor = this
+                .Hte.Owner, this.upn && (this.upn.SetActorTickEnabled(!0), this.upn.SetSequence(s), this.upn
+                    .SequencePlayer.OnFinished.Clear(), this.upn.AddBindingByTag(BINDING_TAG, this.Hte.Owner),
+                    this.upn.SequencePlayer.IsValid()) && (this.upn.SequencePlayer.SetPlayRate(1), this.upn
+                    .SequencePlayer.Play(), this.upn.SequencePlayer.OnFinished.Add(() => {
+                        this.upn.RemoveBindingByTag(BINDING_TAG, this.Hte.Owner), e?.()
+                    }))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31,
+                "[GravityFlipModel] 尝试重新同步加载后仍未找到Sequence", ["path", i])
+        }
+        CheckPlayerGravityDirectionAsSelf() {
+            var t, e;
+            return !!(this.bFc && this.LFc && this.wFc) && ((t = Vector_1.Vector.Create(this.Hte?.ActorUp))
+                .MultiplyEqual(-1), (e = Global_1.Global.BaseCharacter?.CharacterActorComponent) ? .99 <
+                Vector_1.Vector.Create(e.ActorGravityDirectProxy)
+                .DotProduct(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31,
+                    "[GravityFlipModel] 未找到角色"), !1))
+        }
+        OnNotifyUpdateGravityDirection(t) {
+            this.i1c = !0, this.Lie?.RemoveTag(this.qZ_), this.Lie?.RemoveTag(notInteractEffectTagMap.get(this
+                .CurGravityDirection));
+            var t = this.FZ_(t),
+                e = (e = t - this.CurGravityDirection) < 0 ? 360 + e : e,
+                i = (this.CurGravityDirection = t, () => {
+                    this.OnExitInteract(!0), this.RemoveInteractTag(), this.i1c = !1
+                });
+            switch (e) {
+                case 90:
+                    this.PlayRotateSequence(90, i);
+                    break;
+                case 180:
+                    this.PlayRotateSequence(180, i);
+                    break;
+                case 270:
+                    this.PlayRotateSequence(270, i)
+            }
+            this.Lie?.RemoveTag(this.qZ_);
+            e = notInteractStateMap.get(t);
+            this.Hte.SwitchToState(e, !0, !1)
+        }
+        FZ_(t) {
+            switch (t) {
+                case Protocol_1.Aki.Protocol.AY_.Proto_GravityLeft:
+                    return 90;
+                case Protocol_1.Aki.Protocol.AY_.Proto_GravityRight:
+                    return 270;
+                case Protocol_1.Aki.Protocol.AY_.Proto_GravityUp:
+                    return 180;
+                case Protocol_1.Aki.Protocol.AY_.Proto_GravityDown:
+                    return 0
+            }
+            return 0
+        }
+        AddInteractTag() {
+            var t = interactEffectTagMap.get(this.CurGravityDirection);
+            this.Lie?.HasTag(t) || this.Lie?.AddTag(t), this.Lie?.RemoveTag(-674731505), this.UpdatePrefabState()
+        }
+        RemoveInteractTag() {
+            this.Lie?.RemoveTag(589539912);
+            var t = notInteractEffectTagMap.get(this.CurGravityDirection);
+            this.Lie?.HasTag(t) || this.Rjt || this.Lie?.AddTag(t)
+        }
+        OnEnterInteract() {
+            this.Lie?.RemoveTag(this.qZ_), this.IsInteracting = !0
+        }
+        OnExitInteract(t = !1) {
+            var e = t ? this.CurGravityDirection : ModelManager_1.ModelManager.GravityFlipModel
+                .CurrentGravityDirection;
+            this.Tqc && (e = enterEffectTagMap.get(e), this.Lie?.HasTag(e) || this.Lie?.AddTag(e), this.qZ_ = e),
+                this.IsInteracting = !1, this.UpdatePrefabState(t)
+        }
+        UpdatePrefabState(t = !1) {
+            this.Rjt ? (this.Hte.SwitchToState(lockStateMap, !0, !1), this.Lie?.RemoveTag(this.qZ_), this.cAc()) : (
+                t = t ? this.CurGravityDirection : ModelManager_1.ModelManager.GravityFlipModel
+                .CurrentGravityDirection, t = (this.IsInteracting ? interactingStateMap : notInteractStateMap)
+                .get(t), this.Hte.SwitchToState(t, !0, !1))
+        }
+        cAc() {
+            var t = this.Hte?.GetInteractionMainActor();
+            t ? (t.GetActorByKey(POINT_LIGHT_DOWN)
+                ?.SetActorHiddenInGame(!0), t.GetActorByKey(POINT_LIGHT_UP)
+                ?.SetActorHiddenInGame(!0), t.GetActorByKey(POINT_LIGHT_LEFT_RIGHT)
+                ?.SetActorHiddenInGame(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31,
+                "[HideAllHalo] 找不到sceneInteractionActor")
+        }
+        _Ac() {
+            let t = "";
+            switch (this.CurGravityDirection) {
+                case 0:
+                    t = POINT_LIGHT_DOWN;
+                    break;
+                case 180:
+                    t = POINT_LIGHT_UP;
+                    break;
+                case 90:
+                case 270:
+                    t = POINT_LIGHT_LEFT_RIGHT
+            }
+            var e = this.Hte?.GetInteractionMainActor();
+            e ? e.GetActorByKey(t)
+                ?.SetActorHiddenInGame(!1) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31,
+                    "[ShowDirectionHalo] 找不到sceneInteractionActor")
+        }
+        bqc() {
+            var t = enterEffectTagMap.get(this.CurGravityDirection);
+            this.Lie?.HasTag(t) || this.Lie?.AddTag(t), this.qZ_ = t
+        }
+    };
+SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)
+    (318)
+], SceneItemGravityFlipComponent), exports.SceneItemGravityFlipComponent = SceneItemGravityFlipComponent;
 //# sourceMappingURL=SceneItemGravityFlipComponent.js.map

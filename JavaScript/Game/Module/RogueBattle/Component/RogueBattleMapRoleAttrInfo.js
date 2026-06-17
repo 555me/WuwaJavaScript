@@ -15,11 +15,14 @@ const UE = require("ue"),
     RogueBattleMapRoleAttrNameItem_1 = require("./RogueBattleMapRoleAttrNameItem");
 class RogueBattleMapRoleAttributeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.dFe = 0, this.Py1 = void 0, this.xy1 = void 0, this.ySn = void 0, this.p5t = () => {
+        super(...arguments), this.dFe = 0, this.Py1 = void 0, this.xy1 = void 0, this.ySn = void 0, this.p5t =
+        () => {
             var e = !ModelManager_1.ModelManager.RogueBattleModel.IsRoleGot(this.dFe);
             if (!e) {
                 var t, i = [];
-                for (const o of ModelManager_1.ModelManager.RogueBattleModel.SummaryRoleList) o >= RoleDefine_1.ROBOT_DATA_MIN_ID ? i.push(o) : (t = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(o), i.push(t.TrialRoleId));
+                for (const o of ModelManager_1.ModelManager.RogueBattleModel.SummaryRoleList) o >=
+                    RoleDefine_1.ROBOT_DATA_MIN_ID ? i.push(o) : (t = ConfigManager_1.ConfigManager
+                        .RogueBattleConfig.GetRogueResBondRole(o), i.push(t.TrialRoleId));
                 RoleController_1.RoleController.OpenRoleMainView(1, this.dFe, i, "RoleSkillTabView")
             }
         }, this.fPi = e => {
@@ -44,7 +47,13 @@ class RogueBattleMapRoleAttributeItem extends UiPanelBase_1.UiPanelBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResMapSummaryTeamUpdate, this.fPi)
     }
     async OnBeforeStartAsync() {
-        this.Py1 = new RogueBattleMapRoleAttrNameItem_1.RogueBattleMapRoleAttributeNameItem, await this.Py1.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.xy1 = new RogueBattleMapRoleAttrFettersItem_1.RogueBattleMapRoleAttributeFettersItem, await this.xy1.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ySn = new RogueBattleMapRoleAttrBuffItem_1.RogueBattleMapRoleAttributeBuffsItem, await this.ySn.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.Py1 = new RogueBattleMapRoleAttrNameItem_1.RogueBattleMapRoleAttributeNameItem, await this.Py1
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.xy1 = new RogueBattleMapRoleAttrFettersItem_1
+            .RogueBattleMapRoleAttributeFettersItem, await this.xy1.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner()), this.ySn = new RogueBattleMapRoleAttrBuffItem_1
+            .RogueBattleMapRoleAttributeBuffsItem, await this.ySn.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())
     }
     OnBeforeDestroy() {
         this.Py1 = void 0, this.xy1 = void 0, this.ySn = void 0
@@ -52,7 +61,10 @@ class RogueBattleMapRoleAttributeItem extends UiPanelBase_1.UiPanelBase {
     Refresh(e) {
         this.dFe = e;
         var t = ModelManager_1.ModelManager.RogueBattleModel.IsRoleGot(e);
-        this.GetButton(3)?.RootUIComp.SetUIActive(t), this.GetItem(4)?.SetUIActive(!t), this.Py1.Refresh(e), this.xy1.Refresh(e), t ? (this.ySn.SetUiActive(!0), this.ySn.Refresh(e)) : this.ySn.SetUiActive(!1)
+        this.GetButton(3)
+            ?.RootUIComp.SetUIActive(t), this.GetItem(4)
+            ?.SetUIActive(!t), this.Py1.Refresh(e), this.xy1.Refresh(e), t ? (this.ySn.SetUiActive(!0), this.ySn
+                .Refresh(e)) : this.ySn.SetUiActive(!1)
     }
 }
 exports.RogueBattleMapRoleAttributeItem = RogueBattleMapRoleAttributeItem;

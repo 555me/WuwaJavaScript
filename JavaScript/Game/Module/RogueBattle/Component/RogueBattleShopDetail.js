@@ -12,9 +12,11 @@ const UE = require("ue"),
 class RogueBattleShopDetail extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.ilo = () => {
-            this.GetButton(7)?.SetSelfInteractive(!1);
+            this.GetButton(7)
+                ?.SetSelfInteractive(!1);
             var e = ModelManager_1.ModelManager.RogueBattleModel.SelectGainData;
-            void 0 !== e && ControllerHolder_1.ControllerHolder.RogueBattleController.SelectTokenRequest(e._Ic.c5n)
+            void 0 !== e && ControllerHolder_1.ControllerHolder.RogueBattleController.SelectTokenRequest(e
+                ._Ic.c5n)
         }
     }
     OnRegisterComponent() {
@@ -37,7 +39,21 @@ class RogueBattleShopDetail extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i, r, t, o = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBuffPoolById(e._Ic.v9n);
-        void 0 !== o && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), o.BuffName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), o.BuffDesc, ...o.BuffDescParam), i = (o = e._Ic.qN_ !== e._Ic.kN_) ? e._Ic.qN_ : e._Ic.kN_, r = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCurrencyConfig(RoguelikeDefine_1.INSIDE_CURRENCY_ID), t = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeCurrency(RoguelikeDefine_1.INSIDE_CURRENCY_ID), o ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RogueShopOriginPriceDiscount", e._Ic.kN_.toString()) : this.GetText(10)?.SetText(""), this.GetText(9)?.SetText(i.toString()), this.GetText(9).useChangeColor = t < i, this.SetTextureByPath(r?.IconSmall ?? "", this.GetTexture(8)), this.GetItem(6)?.SetUIActive(!e._Ic.O2s), this.GetButton(7)?.SetSelfInteractive(!0), this.GetButton(7)?.RootUIComp.SetUIActive(!e._Ic.O2s), this.GetHorizontalLayout(11)?.RootUIComp.SetUIActive(!1))
+        void 0 !== o && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), o.BuffName), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(3), o.BuffDesc, ...o.BuffDescParam), i = (o = e._Ic.qN_ !== e._Ic
+                .kN_) ? e._Ic.qN_ : e._Ic.kN_, r = ConfigManager_1.ConfigManager.RoguelikeConfig
+            .GetRogueCurrencyConfig(RoguelikeDefine_1.INSIDE_CURRENCY_ID), t = ModelManager_1.ModelManager
+            .RoguelikeModel.GetRoguelikeCurrency(RoguelikeDefine_1.INSIDE_CURRENCY_ID), o ? LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(10), "RogueShopOriginPriceDiscount", e._Ic.kN_
+            .toString()) : this.GetText(10)
+            ?.SetText(""), this.GetText(9)
+            ?.SetText(i.toString()), this.GetText(9)
+            .useChangeColor = t < i, this.SetTextureByPath(r?.IconSmall ?? "", this.GetTexture(8)), this
+            .GetItem(6)
+            ?.SetUIActive(!e._Ic.O2s), this.GetButton(7)
+            ?.SetSelfInteractive(!0), this.GetButton(7)
+            ?.RootUIComp.SetUIActive(!e._Ic.O2s), this.GetHorizontalLayout(11)
+            ?.RootUIComp.SetUIActive(!1))
     }
 }
 exports.RogueBattleShopDetail = RogueBattleShopDetail;

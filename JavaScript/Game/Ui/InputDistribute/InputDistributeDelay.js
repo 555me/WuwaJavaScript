@@ -12,7 +12,8 @@ class InputDistributeDelay {
         this.Fmr = new Queue_1.Queue, this.Vmr = new Queue_1.Queue
     }
     StartDelay(e, i) {
-        (i ? this.Fmr : this.Vmr).Push(Time_1.Time.Now + e)
+        (i ? this.Fmr : this.Vmr)
+        .Push(Time_1.Time.Now + e)
     }
     IsInputActive(e) {
         let i = void 0;
@@ -24,7 +25,8 @@ class InputDistributeDelay {
         return !1
     }
     CheckCondition(e, i) {
-        return e === InputMappingsDefine_1.actionMappings.通用交互 && !UiManager_1.UiManager.IsViewCreating("InteractionHintView") && !UiManager_1.UiManager.IsViewDestroying("InteractionHintView")
+        return e === InputMappingsDefine_1.actionMappings.通用交互 && !UiManager_1.UiManager.IsViewCreating(
+            "InteractionHintView") && !UiManager_1.UiManager.IsViewDestroying("InteractionHintView")
     }
 }
 exports.InputDistributeDelay = InputDistributeDelay;

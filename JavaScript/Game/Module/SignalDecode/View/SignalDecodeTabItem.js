@@ -18,7 +18,8 @@ class SignalDecodeTabItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(3).SetText(this.TabIndex.toString())
+        this.GetText(3)
+            .SetText(this.TabIndex.toString())
     }
     OnProcess(e) {
         var e = this.TabIndex === e,
@@ -28,10 +29,15 @@ class SignalDecodeTabItem extends UiPanelBase_1.UiPanelBase {
         e ? (s.SetColor(UE.Color.FromHex(BLACK_COLOR)), s.SetAnchorOffsetY(30)) : s.SetAnchorOffsetY(0)
     }
     UpdateColor(e) {
-        e && (this.GetSprite(0).SetColor(UE.Color.FromHex(e.ActiveColor)), this.GetText(3).SetColor(UE.Color.FromHex(e.ActiveColor)), this.GetSprite(1).SetColor(UE.Color.FromHex(e.ActiveColor)), this.GetSprite(2).SetColor(UE.Color.FromHex(e.ActiveColor)))
+        e && (this.GetSprite(0)
+            .SetColor(UE.Color.FromHex(e.ActiveColor)), this.GetText(3)
+            .SetColor(UE.Color.FromHex(e.ActiveColor)), this.GetSprite(1)
+            .SetColor(UE.Color.FromHex(e.ActiveColor)), this.GetSprite(2)
+            .SetColor(UE.Color.FromHex(e.ActiveColor)))
     }
     SetComplete() {
-        this.GetSprite(2).SetUIActive(!0)
+        this.GetSprite(2)
+            .SetUIActive(!0)
     }
 }
 exports.SignalDecodeTabItem = SignalDecodeTabItem;

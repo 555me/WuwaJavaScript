@@ -16,5 +16,6 @@ class FNameUtil {
     static IsNothing(t) {
         return this.IsEmpty(t) || t.op_Equality(this.NONE)
     }
-}(exports.FNameUtil = FNameUtil).EMPTY = new UE.FName(""), FNameUtil.NONE = new UE.FName("None"), FNameUtil.BJ = new Map;
+}(exports.FNameUtil = FNameUtil)
+.EMPTY = new UE.FName(""), FNameUtil.NONE = new UE.FName("None"), FNameUtil.BJ = new Map;
 //# sourceMappingURL=FNameUtil.js.map

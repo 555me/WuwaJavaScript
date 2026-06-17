@@ -21,9 +21,13 @@ class TowerDetailInformationBuffSubItem extends UiPanelBase_1.UiPanelBase {
     }
     Og() {
         var t = this.Pe.Desc,
-            t = (this.GetText(2).SetText(t), this.Pe.Name),
-            t = (this.GetText(1).SetText(t), this.Pe.IconPath);
-        "" !== t && void 0 !== t || (StringUtils_1.StringUtils.IsEmpty(t) ? this.GetTexture(0).SetUIActive(!1) : (this.SetTextureByPath(t, this.GetTexture(0)), this.GetTexture(0).SetUIActive(!0)))
+            t = (this.GetText(2)
+                .SetText(t), this.Pe.Name),
+            t = (this.GetText(1)
+                .SetText(t), this.Pe.IconPath);
+        "" !== t && void 0 !== t || (StringUtils_1.StringUtils.IsEmpty(t) ? this.GetTexture(0)
+            .SetUIActive(!1) : (this.SetTextureByPath(t, this.GetTexture(0)), this.GetTexture(0)
+                .SetUIActive(!0)))
     }
 }
 exports.TowerDetailInformationBuffSubItem = TowerDetailInformationBuffSubItem;

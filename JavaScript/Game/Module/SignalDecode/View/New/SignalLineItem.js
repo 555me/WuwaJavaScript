@@ -37,7 +37,9 @@ class SignalLineItem extends SignalItemBase_1.SignalItemBase {
     }
     OnUpdate() {
         var t, i;
-        return !!super.OnUpdate() && (i = -this.DecisionShowSize / 2, t = this.REo.GetFillAmount(), this.CurrentRelativeX < i ? 0 !== t && this.REo.SetFillAmount(0) : t !== (i = this.GetProgress()) && this.REo.SetFillAmount(i), !0)
+        return !!super.OnUpdate() && (i = -this.DecisionShowSize / 2, t = this.REo.GetFillAmount(), this
+            .CurrentRelativeX < i ? 0 !== t && this.REo.SetFillAmount(0) : t !== (i = this.GetProgress()) &&
+            this.REo.SetFillAmount(i), !0)
     }
     GetProgress() {
         var t = -this.DecisionShowSize / 2,

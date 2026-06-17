@@ -12,16 +12,22 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     PhantomCardData_1 = require("./PhantomCardData");
 class PhantomArenaOwnData {
     constructor() {
-        this.RoleId = 0, this.FightId = 0, this.CardLibraryNum = 0, this.Xou = new Map, this.You = new Map, this.xD1 = new Map, this.Fcu = [], this.pD1 = new Map, this.vD1 = new Map, this.TaskData = void 0, this.FieldData = void 0, this.RecycleData = void 0, this.CanEvolveNum = 0, this.CanShowFourCostView = !1, this.CoreCardId = 0, this.DiscardCardNum = 0, this.RequestCardId = 0, this.IsFieldActive = !1, this.PrevShowLifeInternal = 0
+        this.RoleId = 0, this.FightId = 0, this.CardLibraryNum = 0, this.Xou = new Map, this.You = new Map, this
+            .xD1 = new Map, this.Fcu = [], this.pD1 = new Map, this.vD1 = new Map, this.TaskData = void 0, this
+            .FieldData = void 0, this.RecycleData = void 0, this.CanEvolveNum = 0, this.CanShowFourCostView = !1,
+            this.CoreCardId = 0, this.DiscardCardNum = 0, this.RequestCardId = 0, this.IsFieldActive = !1, this
+            .PrevShowLifeInternal = 0
     }
     DD1(t) {
-        this.pD1.set(t.CardId, t), this.vD1.set(t.Index, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshBattleCardNum)
+        this.pD1.set(t.CardId, t), this.vD1.set(t.Index, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshBattleCardNum)
     }
     UD1(t) {
         var e = this.pD1.delete(t.CardId);
         let a = !1;
         var r = this.vD1.get(t.Index);
-        return r && (r.CardId === t.CardId && this.vD1.delete(t.Index), a = !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshBattleCardNum), e && a
+        return r && (r.CardId === t.CardId && this.vD1.delete(t.Index), a = !0), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.RefreshBattleCardNum), e && a
     }
     BD1(t) {
         var e = new PhantomCardData_1.PhantomCardData;
@@ -42,22 +48,29 @@ class PhantomArenaOwnData {
     AddHandDataList(t, e = !0) {
         var a = [];
         for (const r of t) this.xD1.get(r.$g1) || this.BD1(r), a.push(r.$g1);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "新增手牌数据", ["数据", a]), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OwnHandCardAdd, a)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "新增手牌数据", ["数据", a]), e && EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.OwnHandCardAdd, a)
     }
     RemoveHandDataList(t) {
         for (const e of t) this.RemoveHandCardByCardId(e);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除手牌数据", ["数据", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OwnHandCardRemove, t)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除手牌数据", ["数据", t]), EventSystem_1.EventSystem
+            .Emit(EventDefine_1.EEventName.OwnHandCardRemove, t)
     }
     RemoveHandCardByCardId(t) {
         this.xD1.delete(t);
         var e = this.Fcu.indexOf(t);
-        0 <= e && this.Fcu.splice(e, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除手牌数据", ["CardId", t])
+        0 <= e && this.Fcu.splice(e, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "移除手牌数据", [
+            "CardId", t
+        ])
     }
     AddFourCostCard(t) {
-        this.BD1(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "新增4Cost手牌", ["CardId", t.$g1]), this.CanShowFourCostView = !0, this.CoreCardId = t.$g1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OwnHandCardAddFourCost, t.$g1)
+        this.BD1(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "新增4Cost手牌", ["CardId", t.$g1]),
+            this.CanShowFourCostView = !0, this.CoreCardId = t.$g1, EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.OwnHandCardAddFourCost, t.$g1)
     }
     InitPlayerData(t) {
-        this.Xou.clear(), this.You.clear(), this.RoleId = t.Ng1, this.RefreshCardLibraryNum(t.jg1), this.RefreshCanEvolveNum(t.eC1), this.Vvu(t.Vg1), this.jvu(t.uz1)
+        this.Xou.clear(), this.You.clear(), this.RoleId = t.Ng1, this.RefreshCardLibraryNum(t.jg1), this
+            .RefreshCanEvolveNum(t.eC1), this.Vvu(t.Vg1), this.jvu(t.uz1)
     }
     jvu(t) {
         var e = [];
@@ -82,7 +95,9 @@ class PhantomArenaOwnData {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OwnBattleStatusChange, e)
     }
     RefreshBattleHpStatus(t, e) {
-        this.Xou.set(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleLife, t), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OwnBattleStatusChange, [Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleLife])
+        this.Xou.set(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleLife, t), e && EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.OwnBattleStatusChange, [Protocol_1.Aki.Protocol.qC1
+                .Proto_PhantomBattleLife])
     }
     RefreshBattleAttr(t) {
         var e = [];
@@ -162,12 +177,18 @@ class PhantomArenaOwnData {
     }
     NotifyExchangeBattleCard(t) {
         var e, a = this.GetCardDataByFightId(t[0].dX1);
-        a && (a && t[1] && a.Index !== t[1].mX1 ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "卡牌A位置不正确,不满足交换条件", ["AfterPos", t[0].mX1], ["Index", a.Index]) : (e = this.vD1.get(t[0].mX1)) && t[1] && e.FightId !== t[1].dX1 ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "卡牌B位置不正确,不满足交换条件", ["AfterPos", t[1].mX1], ["Index", e.Index]) : (this.ExchangeBattleCardData(t[0].mX1, a.Index), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyBattleCardChange, !1, a.Index, t[1].mX1)))
+        a && (a && t[1] && a.Index !== t[1].mX1 ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10,
+                "卡牌A位置不正确,不满足交换条件", ["AfterPos", t[0].mX1], ["Index", a.Index]) : (e = this.vD1.get(t[0]
+            .mX1)) && t[1] && e.FightId !== t[1].dX1 ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena",
+                10, "卡牌B位置不正确,不满足交换条件", ["AfterPos", t[1].mX1], ["Index", e.Index]) : (this
+                .ExchangeBattleCardData(t[0].mX1, a.Index), EventSystem_1.EventSystem.Emit(EventDefine_1
+                    .EEventName.NotifyBattleCardChange, !1, a.Index, t[1].mX1)))
     }
     ExchangeBattleCardData(t, e) {
         var a = this.vD1.get(e),
             r = this.vD1.get(t);
-        this.vD1.delete(e), this.vD1.delete(t), a && (a.Index = t, this.vD1.set(a.Index, a)), r && (r.Index = e, this.vD1.set(r.Index, r))
+        this.vD1.delete(e), this.vD1.delete(t), a && (a.Index = t, this.vD1.set(a.Index, a)), r && (r.Index = e,
+            this.vD1.set(r.Index, r))
     }
     EvolveBattleCardData(t, e) {
         this.RefreshCanEvolveNum(e.eC1), this.RefreshCardLibraryNum(e.jg1);
@@ -196,7 +217,8 @@ class PhantomArenaOwnData {
     }
     HandleFunctionalAreaCard(t) {
         var e = this.xD1.get(t.uC1);
-        e && (this.RemoveHandCardByCardId(t.uC1), e.IsField) && this.FieldData.SetCardData(e), this.RefreshCardLibraryNum(t.ztu)
+        e && (this.RemoveHandCardByCardId(t.uC1), e.IsField) && this.FieldData.SetCardData(e), this
+            .RefreshCardLibraryNum(t.ztu)
     }
     RefreshCardLibraryNum(t) {
         this.CardLibraryNum = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OwnCardLibraryChange)
@@ -225,7 +247,8 @@ class PhantomArenaOwnData {
         this.TaskData = new PhantomArenaCardTaskData_1.PhantomArenaCardTaskData(!0), this.TaskData.SetTaskData(t)
     }
     RefreshTaskData(t) {
-        this.TaskData ? this.TaskData.SetTaskData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "任务数据为空")
+        this.TaskData ? this.TaskData.SetTaskData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10,
+            "任务数据为空")
     }
     InitFieldData() {
         this.FieldData = new PhantomArenaFieldData_1.PhantomArenaFieldData
@@ -237,7 +260,8 @@ class PhantomArenaOwnData {
         this.RecycleData = new PhantomArenaRecycleData_1.PhantomArenaRecycleData
     }
     RefreshRecycleLockData(t, e = !0) {
-        this.RecycleData && (this.RecycleData.SealRemainRound = t, e) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OwnSealRecycleChange, t)
+        this.RecycleData && (this.RecycleData.SealRemainRound = t, e) && EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.OwnSealRecycleChange, t)
     }
     get RecycleIsInSeal() {
         return this.RecycleData?.IsSeal ?? !1

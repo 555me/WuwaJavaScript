@@ -7,7 +7,8 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckMoraleLevelRange extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, a) {
         var r;
-        return !!e && (r = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleLevel()) >= e.MinMoraleLevel && r <= e.MaxMoraleLevel
+        return !!e && (r = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleLevel()) >= e
+            .MinMoraleLevel && r <= e.MaxMoraleLevel
     }
 }
 exports.LevelConditionCheckMoraleLevelRange = LevelConditionCheckMoraleLevelRange;

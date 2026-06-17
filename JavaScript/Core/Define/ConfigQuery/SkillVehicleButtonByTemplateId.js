@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configSkillVehicleButtonByTemp
     CONFIG_LIST_STAT_PREFIX = "configSkillVehicleButtonByTemplateId.GetConfigList(";
 exports.configSkillVehicleButtonByTemplateId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (t, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,26 @@ exports.configSkillVehicleButtonByTemplateId = {
             if (o) {
                 var n = KEY_PREFIX + `#${t})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(n);
-                if (C) return i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if (C) return i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), C
             }
             if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair)) {
                 const C = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["TemplateId", t])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["TemplateId", t]))
+                        break;
                     var l = void 0;
-                    if ([e, l] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["TemplateId", t]), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    l = SkillVehicleButton_1.SkillVehicleButton.getRootAsSkillVehicleButton(new byte_buffer_1.ByteBuffer(new Uint8Array(l.buffer)));
+                    if ([e, l] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["TemplateId",
+                            t]), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    l = SkillVehicleButton_1.SkillVehicleButton.getRootAsSkillVehicleButton(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(l.buffer)));
                     C.push(l)
                 }
-                return o && (n = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, C, C.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                return o && (n = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, C, C.length)),
+                    ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat
+                    ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

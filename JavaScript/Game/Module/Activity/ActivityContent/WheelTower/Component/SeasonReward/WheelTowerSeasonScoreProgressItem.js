@@ -23,10 +23,13 @@ class WheelTowerSeasonScoreProgressItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.RfC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.kim, this.GetItem(3).GetOwner())
+        this.RfC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.kim, this.GetItem(3)
+            .GetOwner())
     }
     Refresh(e, r) {
-        this.GetText(0).SetText(e.toString()), this.RfC.RefreshByData(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTower_SeasonScore_TotalScore")
+        this.GetText(0)
+            .SetText(e.toString()), this.RfC.RefreshByData(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                1), "WheelTower_SeasonScore_TotalScore")
     }
 }
 exports.WheelTowerSeasonScoreProgressItem = WheelTowerSeasonScoreProgressItem;

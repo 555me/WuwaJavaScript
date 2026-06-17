@@ -8,10 +8,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class ActivityButtonItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.l4e = void 0, this.c8a = 0, this.UJa = new Set, this.Gke = void 0, this.ije = () => {
-            this.Gke?.();
-            for (const t of this.UJa) t()
-        }
+        super(...arguments), this.l4e = void 0, this.c8a = 0, this.UJa = new Set, this.Gke = void 0, this.ije =
+            () => {
+                this.Gke?.();
+                for (const t of this.UJa) t()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,11 +27,13 @@ class ActivityButtonItem extends UiPanelBase_1.UiPanelBase {
         this.Gke = void 0, this.UJa.clear(), this.UnBindGivenUid(this.c8a)
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        var i = this.GetButton(0)?.RootUIComp;
+        var i = this.GetButton(0)
+            ?.RootUIComp;
         if (void 0 !== i) return [i, i]
     }
     SetButtonAllowEventBubbleUp(t) {
-        this.GetButton(0).AllowEventBubbleUp = t
+        this.GetButton(0)
+            .AllowEventBubbleUp = t
     }
     SetText(t) {
         var i = this.GetText(1);
@@ -40,10 +43,12 @@ class ActivityButtonItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t, ...i)
     }
     SetShowText(t) {
-        this.GetText(1).ShowTextNew(t)
+        this.GetText(1)
+            .ShowTextNew(t)
     }
     SetEnableClick(t) {
-        this.GetButton(0)?.SetSelfInteractive(t)
+        this.GetButton(0)
+            ?.SetSelfInteractive(t)
     }
     SetFunction(t) {
         this.Gke = t
@@ -55,17 +60,21 @@ class ActivityButtonItem extends UiPanelBase_1.UiPanelBase {
         this.UJa.delete(t)
     }
     SetRedDotVisible(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     BindRedDot(t, i = 0) {
         var e = this.GetItem(2);
-        e && (this.l4e = t, this.c8a = i, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t, e, void 0, i)
+        e && (this.l4e = t, this.c8a = i, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t, e,
+            void 0, i)
     }
     UnBindGivenUid(t) {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2), t), this.l4e = void 0, this.c8a = 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2), t), this.l4e =
+            void 0, this.c8a = 0)
     }
     UnBindRedDot() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindRedDot(this.l4e), this.l4e = void 0, this.c8a = 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindRedDot(this.l4e), this.l4e = void 0, this.c8a =
+            0)
     }
 }
 exports.ActivityButtonItem = ActivityButtonItem;

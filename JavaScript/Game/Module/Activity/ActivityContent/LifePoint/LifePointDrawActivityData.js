@@ -15,18 +15,21 @@ class LifePointDrawActivityData extends ActivityData_1.ActivityBaseData {
     }
     PhraseEx(e) {
         e.iAu?.mps.forEach(e => {
-            var t = this.GetChallengeData(e.e8n);
-            t ? t.Phrase(e) : ((t = new LifePointDrawDataDefine_1.LifePointChallengeData).Phrase(e), this.LPu.set(t.GetId(), t))
-        }), ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointEntranceById(this.Id).GroupList.forEach(e => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshLifePointDrawGroupRedDot, e)
-        })
+                var t = this.GetChallengeData(e.e8n);
+                t ? t.Phrase(e) : ((t = new LifePointDrawDataDefine_1.LifePointChallengeData)
+                    .Phrase(e), this.LPu.set(t.GetId(), t))
+            }), ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointEntranceById(this.Id)
+            .GroupList.forEach(e => {
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshLifePointDrawGroupRedDot, e)
+            })
     }
     GetChallengeData(e) {
         return this.LPu.get(e)
     }
     OnLifePointChallengeDataUpdate(e) {
         var t = this.GetChallengeData(e.e8n);
-        t ? t.Phrase(e) : ((t = new LifePointDrawDataDefine_1.LifePointChallengeData).Phrase(e), this.LPu.set(t.GetId(), t))
+        t ? t.Phrase(e) : ((t = new LifePointDrawDataDefine_1.LifePointChallengeData)
+            .Phrase(e), this.LPu.set(t.GetId(), t))
     }
     GetChallengeNumber() {
         return this.LPu.size
@@ -39,12 +42,14 @@ class LifePointDrawActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetGroupChallengeNumber(e) {
         let t = 0;
-        for (const r of ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointGroupByGroupId(e).ChallengeList) this.GetChallengeData(r) && t++;
+        for (const r of ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointGroupByGroupId(e)
+                .ChallengeList) this.GetChallengeData(r) && t++;
         return t
     }
     GetGroupUnlockTime(e) {
         let t = 0;
-        for (const i of ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointGroupByGroupId(e).ChallengeList) {
+        for (const i of ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointGroupByGroupId(e)
+                .ChallengeList) {
             var r = this.GetChallengeData(i);
             r && r.GetOpenTime() > t && (t = r.GetOpenTime())
         }
@@ -55,7 +60,8 @@ class LifePointDrawActivityData extends ActivityData_1.ActivityBaseData {
         return this.GetGroupUnlockTime(e) <= t
     }
     GetGroupHasGetReward(e) {
-        for (const r of ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointGroupByGroupId(e).ChallengeList) {
+        for (const r of ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointGroupByGroupId(e)
+                .ChallengeList) {
             var t = this.GetChallengeData(r);
             if (t && !t.GetHasGetReward()) return !1
         }
@@ -63,7 +69,8 @@ class LifePointDrawActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetGroupRewardProgress(e) {
         let t = 0;
-        for (const i of ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointGroupByGroupId(e).ChallengeList) {
+        for (const i of ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointGroupByGroupId(e)
+                .ChallengeList) {
             var r = this.GetChallengeData(i);
             r && r.GetHasGetReward() && t++
         }
@@ -83,7 +90,8 @@ class LifePointDrawActivityData extends ActivityData_1.ActivityBaseData {
     GetExDataRedPointShowState() {
         if (this.GetPreGuideQuestFinishState())
             for (const e of this.LPu.values())
-                if (ModelManager_1.ModelManager.LifePointDrawModel.GetChallengeRedDotState(e.GetId())) return !0;
+                if (ModelManager_1.ModelManager.LifePointDrawModel.GetChallengeRedDotState(e.GetId())) return !
+                0;
         return !1
     }
 }

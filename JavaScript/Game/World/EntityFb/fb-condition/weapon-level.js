@@ -12,10 +12,12 @@ class WeaponLevel {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsWeaponLevel(e, t) {
-        return (t || new WeaponLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new WeaponLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsWeaponLevel(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new WeaponLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new WeaponLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class WeaponLevel {
         return e.endObject()
     }
     static createWeaponLevel(e, t, i, n) {
-        return WeaponLevel.startWeaponLevel(e), WeaponLevel.addType(e, t), WeaponLevel.addOptionType(e, i), WeaponLevel.addOption(e, n), WeaponLevel.endWeaponLevel(e)
+        return WeaponLevel.startWeaponLevel(e), WeaponLevel.addType(e, t), WeaponLevel.addOptionType(e, i),
+            WeaponLevel.addOption(e, n), WeaponLevel.endWeaponLevel(e)
     }
 }
 exports.WeaponLevel = WeaponLevel;

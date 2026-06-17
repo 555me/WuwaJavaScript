@@ -33,7 +33,11 @@ class TrapDefenseShopCheckBuffItem extends UiPanelBase_1.UiPanelBase {
         await this.SetSpriteAsync(e, this.GetSprite(7), !1)
     }
     OnStart() {
-        this.GetItem(2).SetUIActive(!1), this.GetTexture(0).SetUIActive(!1), this.GetSprite(7).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "TrapDefenseShopBuffViewEntry")
+        this.GetItem(2)
+            .SetUIActive(!1), this.GetTexture(0)
+            .SetUIActive(!1), this.GetSprite(7)
+            .SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+                "TrapDefenseShopBuffViewEntry")
     }
 }
 exports.TrapDefenseShopCheckBuffItem = TrapDefenseShopCheckBuffItem;

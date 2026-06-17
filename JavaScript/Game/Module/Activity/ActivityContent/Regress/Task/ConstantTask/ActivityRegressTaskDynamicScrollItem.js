@@ -21,19 +21,25 @@ class ActivityRegressTaskDynamicScrollItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         this.uma = new ActivityRegressTaskScrollItemPanel_1.ActivityRegressTaskScrollItemPanel;
-        var e = this.GetItem(0).GetOwner(),
-            e = (await this.uma.CreateThenShowByActorAsync(e, void 0, !0), this.gLt = new ActivityRegressTaskTitlePanel_1.ActivityRegressTaskTitlePanel, this.GetItem(1).GetOwner());
+        var e = this.GetItem(0)
+            .GetOwner(),
+            e = (await this.uma.CreateThenShowByActorAsync(e, void 0, !0), this.gLt =
+                new ActivityRegressTaskTitlePanel_1.ActivityRegressTaskTitlePanel, this.GetItem(1)
+                .GetOwner());
         await this.gLt.CreateThenShowByActorAsync(e, void 0, !0)
     }
     GetUsingItem(e) {
         return 0 === e.ItemType ? this.cma(1) : 1 === e.ItemType ? this.cma(0) : void 0
     }
     cma(e) {
-        return this.GetItem(e).GetOwner()
+        return this.GetItem(e)
+            .GetOwner()
     }
     Update(e, t) {
         var s = 0 === e.ItemType;
-        this.gLt.SetUiActive(s), this.uma.SetUiActive(!s), s ? this.gLt.RefreshByData(e) : s || (this.uma.GetRootItem().SetAnchorOffsetY(0), this.uma.RefreshByData(e))
+        this.gLt.SetUiActive(s), this.uma.SetUiActive(!s), s ? this.gLt.RefreshByData(e) : s || (this.uma
+            .GetRootItem()
+            .SetAnchorOffsetY(0), this.uma.RefreshByData(e))
     }
     ClearItem() {
         this.Destroy()

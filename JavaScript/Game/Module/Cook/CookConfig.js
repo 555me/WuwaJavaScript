@@ -20,18 +20,22 @@ class CookConfig extends ConfigBase_1.ConfigBase {
     }
     GetCookFormulaByFormulaItemId(o) {
         var e = CookFormulaByFormulaItemId_1.configCookFormulaByFormulaItemId.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Cook", 49, "烹饪配方获取失败，请检查烹饪配方配置表是否正确", ["FormulaItemId=", o]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Cook", 49, "烹饪配方获取失败，请检查烹饪配方配置表是否正确", [
+            "FormulaItemId=", o
+        ]), e
     }
     GetCookFormula() {
         return CookFormulaAll_1.configCookFormulaAll.GetConfigList()
     }
     GetCookFormulaById(o) {
         var e = CookFormulaById_1.configCookFormulaById.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Cook", 49, "烹饪配方获取失败，请检查烹饪配方配置表是否正确", ["Id=", o]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Cook", 49, "烹饪配方获取失败，请检查烹饪配方配置表是否正确", ["Id=",
+            o]), e
     }
     GetCookProcessedById(o) {
         var e = CookProcessedById_1.configCookProcessedById.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Cook", 49, "食材加工获取失败，请检查食材加工配置表是否正确", ["Id=", o]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Cook", 49, "食材加工获取失败，请检查食材加工配置表是否正确", ["Id=",
+            o]), e
     }
     GetCookProcessed() {
         var o = CookProcessedAll_1.configCookProcessedAll.GetConfigList();
@@ -39,7 +43,8 @@ class CookConfig extends ConfigBase_1.ConfigBase {
     }
     GetCookProcessMsgById(o) {
         var e = CookProcessMsgById_1.configCookProcessMsgById.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Cook", 49, "食材加工获取失败，请检查食材加工配置表是否正确", ["Id=", o]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Cook", 49, "食材加工获取失败，请检查食材加工配置表是否正确", ["Id=",
+            o]), e
     }
     GetCookLevel() {
         var o = CookLevelAll_1.configCookLevelAll.GetConfigList();
@@ -51,7 +56,9 @@ class CookConfig extends ConfigBase_1.ConfigBase {
     }
     GetCookFixToolById(o) {
         var e = CookFixToolById_1.configCookFixToolById.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Cook", 49, "食材修理工具获取失败，请检查食材修理工具配置表是否正确", ["Id=", o]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Cook", 49, "食材修理工具获取失败，请检查食材修理工具配置表是否正确", ["Id=",
+            o
+        ]), e
     }
 }
 exports.CookConfig = CookConfig;

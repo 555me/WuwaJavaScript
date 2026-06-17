@@ -16,9 +16,10 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollViewNew");
 class MapTravelSubViewQuest extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.ActivityBaseData = e, this.LevelSequencePlayer = void 0, this.AreaLayoutList = void 0, this.NeedDestroySelf = !0, this.sGe = () => {
-            return new AreaLayout(this.ActivityBaseData)
-        }
+        super(), this.ActivityBaseData = e, this.LevelSequencePlayer = void 0, this.AreaLayoutList = void 0,
+            this.NeedDestroySelf = !0, this.sGe = () => {
+                return new AreaLayout(this.ActivityBaseData)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,10 +28,13 @@ class MapTravelSubViewQuest extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.AreaLayoutList = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.sGe)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .AreaLayoutList = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(
+                0), this.sGe)
     }
     async Refresh() {
-        var t = this.ActivityBaseData.GetAllAreaData().filter(e => 0 < e.PhantomTaskIdSet.size);
+        var t = this.ActivityBaseData.GetAllAreaData()
+            .filter(e => 0 < e.PhantomTaskIdSet.size);
         let [i, r] = [-1, -1];
         for (let e = 0; e < t.length; e++)
             for (const s of Array.from(t[e].PhantomTaskIdSet)) {
@@ -45,7 +49,8 @@ class MapTravelSubViewQuest extends UiPanelBase_1.UiPanelBase {
         e && this.AreaLayoutList.LateScrollTo(e)
     }
     async PlayStartSequence() {
-        await this.Refresh(), await this.LevelSequencePlayer.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise, !0)
+        await this.Refresh(), await this.LevelSequencePlayer.PlaySequenceAsync("Start", new CustomPromise_1
+            .CustomPromise, !0)
     }
     async PlayCloseSequence() {
         await this.LevelSequencePlayer.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise, !0)
@@ -76,26 +81,33 @@ class AreaLayout extends GridProxyAbstract_1.GridProxyAbstract {
         var t = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(e.AreaId);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Title);
         let [i, r] = [0, 0];
-        t = Array.from(e.PhantomTaskIdSet).sort(this.ActivityBaseData.SortPhantomQuestItem);
+        t = Array.from(e.PhantomTaskIdSet)
+            .sort(this.ActivityBaseData.SortPhantomQuestItem);
         for (const o of t) {
             var s = ConfigManager_1.ConfigManager.ActivityMapTravelConfig.GetQuestConfig(o),
                 a = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(s.QuestId),
-                s = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s.QuestReward)[0][1];
+                s = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s.QuestReward)[0][
+                    1];
             3 === a && (i += s), r += s
         }
-        this.QuestLayout.RefreshByData(t, void 0, !0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "TravelPhantomQuest_Progress", i, r)
+        this.QuestLayout.RefreshByData(t, void 0, !0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3),
+            "TravelPhantomQuest_Progress", i, r)
     }
 }
 class QuestCardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(e) {
-        super(), this.ActivityBaseData = e, this.PhantomTaskId = 0, this.LevelSequencePlayer = void 0, this.UFe = () => {
-            var e = 0 < this.mVl(),
-                t = ConfigManager_1.ConfigManager.ActivityMapTravelConfig.GetQuestConfig(this.PhantomTaskId);
-            e ? (this.ActivityBaseData.SaveFirstCheckRedDotState(2, this.PhantomTaskId), this.CVl(), ModelManager_1.ModelManager.MapModel.CreateTempMapMark(t.MapMarkId), e = {
-                MarkId: t.MapMarkId,
-                MarkType: 30
-            }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(1, !1, e)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(t.UnlockTips)
-        }
+        super(), this.ActivityBaseData = e, this.PhantomTaskId = 0, this.LevelSequencePlayer = void 0, this
+            .UFe = () => {
+                var e = 0 < this.mVl(),
+                    t = ConfigManager_1.ConfigManager.ActivityMapTravelConfig.GetQuestConfig(this
+                    .PhantomTaskId);
+                e ? (this.ActivityBaseData.SaveFirstCheckRedDotState(2, this.PhantomTaskId), this.CVl(),
+                        ModelManager_1.ModelManager.MapModel.CreateTempMapMark(t.MapMarkId), e = {
+                            MarkId: t.MapMarkId,
+                            MarkType: 30
+                        }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(1, !1, e)) :
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(t.UnlockTips)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -118,14 +130,22 @@ class QuestCardItem extends GridProxyAbstract_1.GridProxyAbstract {
             t = this.mVl(),
             i = 0 < t,
             t = 3 === t;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i ? e.Name : e.LockName), this.GetTexture(1).SetUIActive(i), i && this.SetTextureShowUntilLoaded(e.Texture, this.GetTexture(1)), this.GetItem(2).SetUIActive(t), this.CVl(), this.vjl()
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i ? e.Name : e.LockName), this.GetTexture(1)
+            .SetUIActive(i), i && this.SetTextureShowUntilLoaded(e.Texture, this.GetTexture(1)), this.GetItem(2)
+            .SetUIActive(t), this.CVl(), this.vjl()
     }
     CVl() {
-        this.GetItem(3).SetUIActive(this.ActivityBaseData.GetPhantomQuestNewState(this.PhantomTaskId))
+        this.GetItem(3)
+            .SetUIActive(this.ActivityBaseData.GetPhantomQuestNewState(this.PhantomTaskId))
     }
     vjl() {
         let e = !1;
-        this.ActivityBaseData.GetPhantomQuestNewUnlockState(this.PhantomTaskId) && (this.ActivityBaseData.SaveFirstCheckRedDotState(6, this.PhantomTaskId), this.LevelSequencePlayer.PlayLevelSequenceByName("Unlock"), e = !0), this.ActivityBaseData.GetPhantomQuestDoneCheckState(this.PhantomTaskId) && (this.ActivityBaseData.SaveFirstCheckRedDotState(3, this.PhantomTaskId), e || this.LevelSequencePlayer.PlayLevelSequenceByName("Complete"))
+        this.ActivityBaseData.GetPhantomQuestNewUnlockState(this.PhantomTaskId) && (this.ActivityBaseData
+                .SaveFirstCheckRedDotState(6, this.PhantomTaskId), this.LevelSequencePlayer
+                .PlayLevelSequenceByName("Unlock"), e = !0), this.ActivityBaseData
+            .GetPhantomQuestDoneCheckState(this.PhantomTaskId) && (this.ActivityBaseData
+                .SaveFirstCheckRedDotState(3, this.PhantomTaskId), e || this.LevelSequencePlayer
+                .PlayLevelSequenceByName("Complete"))
     }
     mVl() {
         var e = ConfigManager_1.ConfigManager.ActivityMapTravelConfig.GetQuestConfig(this.PhantomTaskId);

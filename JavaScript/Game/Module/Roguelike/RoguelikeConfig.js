@@ -16,7 +16,8 @@ const ElementLevelByLevel_1 = require("../../../Core/Define/ConfigQuery/ElementL
     RogueInstByInstId_1 = require("../../../Core/Define/ConfigQuery/RogueInstByInstId"),
     RogueParamById_1 = require("../../../Core/Define/ConfigQuery/RogueParamById"),
     RoguePokemonById_1 = require("../../../Core/Define/ConfigQuery/RoguePokemonById"),
-    RoguePopularEntrieArgBySeasonIdAndInstId_1 = require("../../../Core/Define/ConfigQuery/RoguePopularEntrieArgBySeasonIdAndInstId"),
+    RoguePopularEntrieArgBySeasonIdAndInstId_1 = require(
+        "../../../Core/Define/ConfigQuery/RoguePopularEntrieArgBySeasonIdAndInstId"),
     RogueQualityConfigById_1 = require("../../../Core/Define/ConfigQuery/RogueQualityConfigById"),
     RogueRoomPoolById_1 = require("../../../Core/Define/ConfigQuery/RogueRoomPoolById"),
     RogueRoomShowConfigById_1 = require("../../../Core/Define/ConfigQuery/RogueRoomShowConfigById"),
@@ -104,7 +105,8 @@ class RoguelikeConfig extends ConfigBase_1.ConfigBase {
         return RougeMiraclecreationColorById_1.configRougeMiraclecreationColorById.GetConfig(e)
     }
     GetRoguePopularEntrieArg(e, o) {
-        return RoguePopularEntrieArgBySeasonIdAndInstId_1.configRoguePopularEntrieArgBySeasonIdAndInstId.GetConfig(e, o)
+        return RoguePopularEntrieArgBySeasonIdAndInstId_1.configRoguePopularEntrieArgBySeasonIdAndInstId
+            .GetConfig(e, o)
     }
     GetRogueRoomShowConfig(e) {
         return RogueRoomShowConfigById_1.configRogueRoomShowConfigById.GetConfig(e)

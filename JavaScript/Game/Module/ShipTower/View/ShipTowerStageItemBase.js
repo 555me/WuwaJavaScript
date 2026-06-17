@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.ShipTowerStageItemEndless = exports.ShipTowerStageItemRefresh = exports.ShipTowerStageItemOneTime = exports.ShipTowerStageItemBase = void 0;
+        value: !0
+    }), exports.ShipTowerStageItemEndless = exports.ShipTowerStageItemRefresh = exports.ShipTowerStageItemOneTime =
+    exports.ShipTowerStageItemBase = void 0;
 const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
@@ -9,7 +10,8 @@ const UE = require("ue"),
 class ShipTowerStageItemBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.StageItem = void 0, this.ItemDataId = void 0, this.OnClickBtnEnter = () => {
-            ModelManager_1.ModelManager.ShipTowerModel.TowerStageDataMap.get(this.ItemDataId)?.OpenViewStageDesc()
+            ModelManager_1.ModelManager.ShipTowerModel.TowerStageDataMap.get(this.ItemDataId)
+                ?.OpenViewStageDesc()
         }
     }
     async Init(e, t) {
@@ -25,13 +27,15 @@ class ShipTowerStageItemBase extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(0);
-        this.StageItem = new ShipTowerStageItem_1.ShipTowerStageItem, await this.StageItem.Init(e, this.ItemDataId)
+        this.StageItem = new ShipTowerStageItem_1.ShipTowerStageItem, await this.StageItem.Init(e, this
+            .ItemDataId)
     }
     UpdateData() {
         this.StageItem.UpdateData()
     }
     SetClickEnable(e) {
-        this.GetButton(1)?.SetSelfInteractive(e)
+        this.GetButton(1)
+            ?.SetSelfInteractive(e)
     }
 }
 class ShipTowerStageItemOneTime extends(exports.ShipTowerStageItemBase = ShipTowerStageItemBase) {}

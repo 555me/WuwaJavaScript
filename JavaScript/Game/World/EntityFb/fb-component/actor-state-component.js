@@ -11,10 +11,12 @@ class ActorStateComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsActorStateComponent(t, e) {
-        return (e || new ActorStateComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ActorStateComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorStateComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ActorStateComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ActorStateComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ActorStateComponent {
         return t.endObject()
     }
     static createActorStateComponent(t, e, o) {
-        return ActorStateComponent.startActorStateComponent(t), ActorStateComponent.addDisabled(t, e), ActorStateComponent.addInitState(t, o), ActorStateComponent.endActorStateComponent(t)
+        return ActorStateComponent.startActorStateComponent(t), ActorStateComponent.addDisabled(t, e),
+            ActorStateComponent.addInitState(t, o), ActorStateComponent.endActorStateComponent(t)
     }
 }
 exports.ActorStateComponent = ActorStateComponent;

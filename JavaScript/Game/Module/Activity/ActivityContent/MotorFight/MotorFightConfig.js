@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MotorFightConfig = void 0;
-const MotorFightActivityByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/MotorFightActivityByActivityId"),
+const MotorFightActivityByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/MotorFightActivityByActivityId"),
     MotorFightAttrShowAll_1 = require("../../../../../Core/Define/ConfigQuery/MotorFightAttrShowAll"),
     MotorFightAttrShowById_1 = require("../../../../../Core/Define/ConfigQuery/MotorFightAttrShowById"),
     MotorFightItemById_1 = require("../../../../../Core/Define/ConfigQuery/MotorFightItemById"),

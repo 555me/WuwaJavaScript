@@ -34,17 +34,22 @@ class TrapDefenseTalentTreeRowLineListItem extends UiPanelBase_1.UiPanelBase {
     }
     GetDotByIndex(e) {
         var n;
-        if (!(e < 0 || e >= TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW)) return n = this.GetItem(e), [this.GetItem(TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW + e), n]
+        if (!(e < 0 || e >= TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW)) return n = this.GetItem(e), [this
+            .GetItem(TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW + e), n
+        ]
     }
     GetLinesByIndexInLineId(e) {
         var n, e = e - TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_LEFT_LINE_OFFSET;
-        if (!(e < 0 || e >= TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW - 1)) return n = this.GetItem(2 * TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW + e), [this.GetItem(2 * TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW + TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW - 1 + e), n]
+        if (!(e < 0 || e >= TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW - 1)) return n = this.GetItem(2 *
+            TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW + e), [this.GetItem(2 * TrapDefenseDefine_1
+            .MAX_TALENT_NODES_IN_ROW + TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW - 1 + e), n]
     }
     GetAllLines() {
         var n = [];
         for (let e = 0; e < TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW - 1; e++) {
             var r = this.GetItem(2 * TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW + e),
-                s = this.GetItem(2 * TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW + TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW - 1 + e);
+                s = this.GetItem(2 * TrapDefenseDefine_1.MAX_TALENT_NODES_IN_ROW + TrapDefenseDefine_1
+                    .MAX_TALENT_NODES_IN_ROW - 1 + e);
             n.push(r, s)
         }
         return n
@@ -60,7 +65,8 @@ class TrapDefenseTalentTreeRowLineListItem extends UiPanelBase_1.UiPanelBase {
     GetDotsByIndexInLineId(e) {
         var n = [],
             r = (0, TrapDefenseDefine_1.lineIndex2NodeIndex)(e);
-        return r !== e && (n.push(this.GetDotByIndex(r)), e >= TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_LEFT_LINE_OFFSET) && n.push(this.GetDotByIndex(r + 1)), n
+        return r !== e && (n.push(this.GetDotByIndex(r)), e >= TrapDefenseDefine_1
+            .TRAP_DEFENSE_TALENT_TREE_LEFT_LINE_OFFSET) && n.push(this.GetDotByIndex(r + 1)), n
     }
 }
 exports.TrapDefenseTalentTreeRowLineListItem = TrapDefenseTalentTreeRowLineListItem;

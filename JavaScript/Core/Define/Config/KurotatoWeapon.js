@@ -58,22 +58,28 @@ class KurotatoWeapon {
         return this.shopsellmutiply()
     }
     get InheritScale() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.inheritscaleLength(), this.inheritscaleKey, this.inheritscaleValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.inheritscaleLength(), this.inheritscaleKey, this
+            .inheritscaleValue, this)
     }
     inheritscaleKey(t) {
-        return this.inheritscale(t)?.key()
+        return this.inheritscale(t)
+            ?.key()
     }
     inheritscaleValue(t) {
-        return this.inheritscale(t)?.value()
+        return this.inheritscale(t)
+            ?.value()
     }
     get InheritSource() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.inheritsourceLength(), this.inheritsourceKey, this.inheritsourceValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.inheritsourceLength(), this.inheritsourceKey, this
+            .inheritsourceValue, this)
     }
     inheritsourceKey(t) {
-        return this.inheritsource(t)?.key()
+        return this.inheritsource(t)
+            ?.key()
     }
     inheritsourceValue(t) {
-        return this.inheritsource(t)?.value()
+        return this.inheritsource(t)
+            ?.value()
     }
     get AttackSpeedBasic() {
         return this.attackspeedbasic()
@@ -100,7 +106,8 @@ class KurotatoWeapon {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsKurotatoWeapon(t, s) {
-        return (s || new KurotatoWeapon).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new KurotatoWeapon)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -127,7 +134,9 @@ class KurotatoWeapon {
     }
     showpropertyArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEffectAt(t) {
         return this.effect(t)
@@ -142,7 +151,9 @@ class KurotatoWeapon {
     }
     effectArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     simplecombatsubtypeid() {
         var t = this.J7.__offset(this.z7, 14);
@@ -161,12 +172,15 @@ class KurotatoWeapon {
     }
     initbuffsArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     name(t) {
         var s = this.J7.__offset(this.z7, 18),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     sortid() {
         var t = this.J7.__offset(this.z7, 20);
@@ -175,7 +189,8 @@ class KurotatoWeapon {
     desc(t) {
         var s = this.J7.__offset(this.z7, 22),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetDescparamsAt(t) {
         return this.descparams(t)
@@ -183,7 +198,8 @@ class KurotatoWeapon {
     descparams(t, s) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     descparamsLength() {
         var t = this.J7.__offset(this.z7, 24);
@@ -192,12 +208,14 @@ class KurotatoWeapon {
     bgdesc(t) {
         var s = this.J7.__offset(this.z7, 26),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     icon(t) {
         var s = this.J7.__offset(this.z7, 28),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     quality() {
         var t = this.J7.__offset(this.z7, 30);
@@ -216,7 +234,8 @@ class KurotatoWeapon {
     }
     inheritscale(t, s) {
         var i = this.J7.__offset(this.z7, 36);
-        return i ? (s || new DicIntFloat_1.DicIntFloat).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntFloat_1.DicIntFloat)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     inheritscaleLength() {
         var t = this.J7.__offset(this.z7, 36);
@@ -227,7 +246,8 @@ class KurotatoWeapon {
     }
     inheritsource(t, s) {
         var i = this.J7.__offset(this.z7, 38);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     inheritsourceLength() {
         var t = this.J7.__offset(this.z7, 38);
@@ -256,7 +276,8 @@ class KurotatoWeapon {
     attackdes(t) {
         var s = this.J7.__offset(this.z7, 50),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetAttackdesparamAt(t) {
         return this.attackdesparam(t)
@@ -264,7 +285,8 @@ class KurotatoWeapon {
     attackdesparam(t, s) {
         var i = this.J7.__offset(this.z7, 52),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     attackdesparamLength() {
         var t = this.J7.__offset(this.z7, 52);

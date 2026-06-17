@@ -10,9 +10,10 @@ const UE = require("ue"),
     FlagChallengeUtils_1 = require("../FlagChallengeUtils");
 class FlagChallengeLevelAreaItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.Xy = void 0, this._hC = void 0, this.uhC = void 0, this.nqe = () => {
-            this.uhC?.(this.Pe.Id)
-        }
+        super(...arguments), this.Pe = void 0, this.Xy = void 0, this._hC = void 0, this.uhC = void 0, this
+            .nqe = () => {
+                this.uhC?.(this.Pe.Id)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,20 +41,29 @@ class FlagChallengeLevelAreaItem extends UiPanelBase_1.UiPanelBase {
         if (this.Pe && this.Xy) {
             var i = this.Pe,
                 s = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(i.ActivityId),
-                t = s.GetLevelData(i.GetLevelId()).GetUiStyle(),
+                t = s.GetLevelData(i.GetLevelId())
+                .GetUiStyle(),
                 a = FlagChallengeDefine_1.flagChallengeStyleRes[t],
                 t = FlagChallengeUtils_1.FlagChallengeUtils.GetDynamicRes(t, "AreaItemMap", this._hC),
                 h = ConfigManager_1.ConfigManager.UiResourceConfig,
                 t = h.GetResourcePath(t),
-                t = (this.SetTextureByPath(t, this.GetTexture(1)), this.SetTextureByPath(t, this.GetTexture(9)), this.SetTextureByPath(h.GetResourcePath(a.AreaItemBg), this.GetTexture(2)), this.SetTextureByPath(i.Config.IconPath, this.GetTexture(5)), this.SetSpriteByPath(h.GetResourcePath(a.AreaItemLevelBg), this.GetSprite(3), !1), this.SetSpriteByPath(h.GetResourcePath("SP_MoraleRome" + this.Pe.Config.UiPos), this.GetSprite(6), !1), i.GetRecommendLevel());
-            this.GetArtText(4).SetText(t[1].toString()), this.GetItem(8)?.SetUIActive(s.IsAreaAllBossStrongholdPass(this.Pe.Id));
+                t = (this.SetTextureByPath(t, this.GetTexture(1)), this.SetTextureByPath(t, this.GetTexture(9)),
+                    this.SetTextureByPath(h.GetResourcePath(a.AreaItemBg), this.GetTexture(2)), this
+                    .SetTextureByPath(i.Config.IconPath, this.GetTexture(5)), this.SetSpriteByPath(h
+                        .GetResourcePath(a.AreaItemLevelBg), this.GetSprite(3), !1), this.SetSpriteByPath(h
+                        .GetResourcePath("SP_MoraleRome" + this.Pe.Config.UiPos), this.GetSprite(6), !1), i
+                    .GetRecommendLevel());
+            this.GetArtText(4)
+                .SetText(t[1].toString()), this.GetItem(8)
+                ?.SetUIActive(s.IsAreaAllBossStrongholdPass(this.Pe.Id));
             let e = 0;
             a = i.GetStrongholds();
             for (const r of a) {
                 var l = s.GetStrongholdData(r);
                 l && l.IsPass && e++
             }
-            this.GetText(7).SetText(e + "/" + a.length)
+            this.GetText(7)
+                .SetText(e + "/" + a.length)
         }
     }
     SetButtonClickCallback(e) {

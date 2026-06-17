@@ -22,25 +22,39 @@ class GameWindowStateData {
         this.status = void 0
     }
 }
-const canUseSdk = () => !PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && ue_1.KuroStaticLibrary.IsModuleLoaded("KuroSDK") && BaseConfigController_1.BaseConfigController.GetPublicValue("UseSDK") === BaseDefine_1.USESDK;
+const canUseSdk = () => !PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && ue_1.KuroStaticLibrary.IsModuleLoaded(
+    "KuroSDK") && BaseConfigController_1.BaseConfigController.GetPublicValue("UseSDK") === BaseDefine_1.USESDK;
 exports.canUseSdk = canUseSdk;
 class LauncherSdk {
     static Get() {
-        return LauncherSdk.Sff || ((0, exports.canUseSdk)() ? Platform_1.Platform.IsAndroidPlatform() ? LauncherSdk.Sff = new LauncherSdkAndroid : Platform_1.Platform.IsIOSPlatform() ? LauncherSdk.Sff = new LauncherSdkIosGlobal : Platform_1.Platform.IsWindowsPlatform() ? "Android" === Platform_1.Platform.CloudGamePlatform || "IOS" === Platform_1.Platform.CloudGamePlatform || "Mac" === Platform_1.Platform.CloudGamePlatform || "Windows" === Platform_1.Platform.CloudGamePlatform ? LauncherSdk.Sff = new LauncherSdkCloud : LauncherSdk.Sff = new(this.IsGlobalSdk() ? LauncherSdkWindowsGlobal : LauncherSdkWindows) : Platform_1.Platform.IsMacPlatform() && (LauncherSdk.Sff = new LauncherSdkMacGlobal) : LauncherSdk.Sff = new LauncherSdkBase, LauncherSdk.Sff) || (LauncherLog_1.LauncherLog.Error("LauncherSdkInstance is undefined"), LauncherSdk.Sff = new LauncherSdkBase), LauncherSdk.Sff
+        return LauncherSdk.Sff || ((0, exports.canUseSdk)() ? Platform_1.Platform.IsAndroidPlatform() ? LauncherSdk
+            .Sff = new LauncherSdkAndroid : Platform_1.Platform.IsIOSPlatform() ? LauncherSdk.Sff =
+            new LauncherSdkIosGlobal : Platform_1.Platform.IsWindowsPlatform() ? "Android" === Platform_1
+            .Platform.CloudGamePlatform || "IOS" === Platform_1.Platform.CloudGamePlatform || "Mac" ===
+            Platform_1.Platform.CloudGamePlatform || "Windows" === Platform_1.Platform.CloudGamePlatform ?
+            LauncherSdk.Sff = new LauncherSdkCloud : LauncherSdk.Sff = new(this.IsGlobalSdk() ?
+                LauncherSdkWindowsGlobal : LauncherSdkWindows) : Platform_1.Platform.IsMacPlatform() && (
+                LauncherSdk.Sff = new LauncherSdkMacGlobal) : LauncherSdk.Sff = new LauncherSdkBase, LauncherSdk
+            .Sff) || (LauncherLog_1.LauncherLog.Error("LauncherSdkInstance is undefined"), LauncherSdk.Sff =
+            new LauncherSdkBase), LauncherSdk.Sff
     }
     static Init() {
-        LauncherSdk.Get().Init()
+        LauncherSdk.Get()
+            .Init()
     }
     static IsGlobalSdk() {
-        return "CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea") || PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && PlatformSdkConfig_1.PlatformSdkConfig.IsGlobal
+        return "CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea") ||
+            PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && PlatformSdkConfig_1.PlatformSdkConfig.IsGlobal
     }
-}(exports.LauncherSdk = LauncherSdk).Sff = void 0;
+}(exports.LauncherSdk = LauncherSdk)
+.Sff = void 0;
 class LauncherSdkBase {
     constructor() {
         this.eAf = !1, this.CacheLoginData = void 0, this.Mff = void 0, this.LauncherTraceId = "", this.OmC = !1
     }
     Init() {
-        LauncherLog_1.LauncherLog.Info("LauncherSdkBase Init"), (0, exports.canUseSdk)() && (this.Eff(), this.tAf(), this.g7f(), this.k_g(), this.$pg()), this.OmC = LauncherSdk.IsGlobalSdk()
+        LauncherLog_1.LauncherLog.Info("LauncherSdkBase Init"), (0, exports.canUseSdk)() && (this.Eff(), this.tAf(),
+            this.g7f(), this.k_g(), this.$pg()), this.OmC = LauncherSdk.IsGlobalSdk()
     }
     umr() {
         var e = UE.BlueprintPathsLibrary.ProjectContentDir() + "/Aki/Cursor/CursorNor.png";
@@ -50,40 +64,59 @@ class LauncherSdkBase {
         return this.eAf
     }
     tAf() {
-        ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Clear(), ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Add(e => {
-            e = JSON.parse(e);
-            let r = !1;
-            e && "0" === e.status && (r = !0), this.eAf = r, LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkFocusCallback", ["sdkGetFocus", r])
-        })
+        ue_1.KuroSDKManager.Get()
+            .GameStateChangeCallBack.Clear(), ue_1.KuroSDKManager.Get()
+            .GameStateChangeCallBack.Add(e => {
+                e = JSON.parse(e);
+                let r = !1;
+                e && "0" === e.status && (r = !0), this.eAf = r, LauncherLog_1.LauncherLog.Info(
+                    "LauncherSdkBase BindSdkFocusCallback", ["sdkGetFocus", r])
+            })
     }
     g7f() {
-        ue_1.KuroSDKManager.Get().ExitDelegate.Clear(), ue_1.KuroSDKManager.Get().ExitDelegate.Add(() => {
-            LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkExitCallback"), cpp_1.KuroApplication.ExitWithReason(!1, "SDK")
-        })
+        ue_1.KuroSDKManager.Get()
+            .ExitDelegate.Clear(), ue_1.KuroSDKManager.Get()
+            .ExitDelegate.Add(() => {
+                LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkExitCallback"), cpp_1.KuroApplication
+                    .ExitWithReason(!1, "SDK")
+            })
     }
     $pg() {
-        ue_1.KuroSDKManager.Get().KickDelegate.Clear(), ue_1.KuroSDKManager.Get().KickDelegate.Add(() => {
-            LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkKickCallback"), this.ClearCacheLoginData()
-        })
+        ue_1.KuroSDKManager.Get()
+            .KickDelegate.Clear(), ue_1.KuroSDKManager.Get()
+            .KickDelegate.Add(() => {
+                LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkKickCallback"), this
+                .ClearCacheLoginData()
+            })
     }
     k_g() {
-        ue_1.KuroSDKManager.Get().LogoutDelegate.Clear(), ue_1.KuroSDKManager.Get().LogoutDelegate.Add(() => {
-            LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkLogoutCallback"), this.ClearCacheLoginData()
-        })
+        ue_1.KuroSDKManager.Get()
+            .LogoutDelegate.Clear(), ue_1.KuroSDKManager.Get()
+            .LogoutDelegate.Add(() => {
+                LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkLogoutCallback"), this
+                    .ClearCacheLoginData()
+            })
     }
     Eff() {
-        ue_1.KuroSDKManager.Get().LoginDelegate.Clear(), ue_1.KuroSDKManager.Get().LoginDelegate.Add(e => {
-            e && (LauncherLog_1.LauncherLog.Info("收到登录回调", ["state", e.LoginCode], ["name", e.UserName], ["uid", e.Uid]), this.CacheLoginData = e, this.Mff?.(e))
-        })
+        ue_1.KuroSDKManager.Get()
+            .LoginDelegate.Clear(), ue_1.KuroSDKManager.Get()
+            .LoginDelegate.Add(e => {
+                e && (LauncherLog_1.LauncherLog.Info("收到登录回调", ["state", e.LoginCode], ["name", e.UserName], [
+                    "uid", e.Uid
+                ]), this.CacheLoginData = e, this.Mff?.(e))
+            })
     }
     Login(e) {
-        this.umr(), this.LauncherTraceId = UE.KismetGuidLibrary.NewGuid().ToString(), this.Mff = e, (0, exports.canUseSdk)() && (this.SetFont(), ue_1.KuroSDKManager.KuroSDKEvent(0, ""))
+        this.umr(), this.LauncherTraceId = UE.KismetGuidLibrary.NewGuid()
+            .ToString(), this.Mff = e, (0, exports.canUseSdk)() && (this.SetFont(), ue_1.KuroSDKManager
+                .KuroSDKEvent(0, ""))
     }
     SetCursor(e) {
         ue_1.KuroSDKManager.SetCursor(e)
     }
     Logout() {
-        (0, exports.canUseSdk)() && (LauncherLog_1.LauncherLog.Info("HotFixView SDKLogOut"), this.ClearCacheLoginData(), ue_1.KuroSDKManager.KuroSDKEvent(6, ""))
+        (0, exports.canUseSdk)() && (LauncherLog_1.LauncherLog.Info("HotFixView SDKLogOut"), this
+            .ClearCacheLoginData(), ue_1.KuroSDKManager.KuroSDKEvent(6, ""))
     }
     ClearCacheLoginData() {
         LauncherLog_1.LauncherLog.Info("LauncherSdkBase ClearCacheLoginData"), this.CacheLoginData = void 0
@@ -92,14 +125,16 @@ class LauncherSdkBase {
         return ""
     }
     OpenUrl(e, r, t, a, n, o = 0) {
-        (0, exports.canUseSdk)() && (e = this.GetSdkOpenUrlWndInfo(e, r), ue_1.KuroSDKManager.KuroSDKEvent(9, e ?? ""))
+        (0, exports.canUseSdk)() && (e = this.GetSdkOpenUrlWndInfo(e, r), ue_1.KuroSDKManager.KuroSDKEvent(9, e ??
+            ""))
     }
     GetPlatformFontStr() {
         return ""
     }
     SetFont() {
         var e;
-        (0, exports.canUseSdk)() && "" !== (e = this.GetPlatformFontStr()) && (LauncherLog_1.LauncherLog.Info("LauncherSdkBase SetFont", ["fontStr", e]), ue_1.KuroSDKManager.SetFont(e))
+        (0, exports.canUseSdk)() && "" !== (e = this.GetPlatformFontStr()) && (LauncherLog_1.LauncherLog.Info(
+            "LauncherSdkBase SetFont", ["fontStr", e]), ue_1.KuroSDKManager.SetFont(e))
     }
     JUu() {
         switch (LauncherLanguageLib_1.LauncherLanguageLib.GetPackageLanguage() ?? "") {
@@ -144,10 +179,14 @@ class LauncherSdkBase {
         return this.RJs(e)
     }
     RJs(e) {
-        return Platform_1.Platform.IsIOSPlatform() || Platform_1.Platform.IsMacPlatform() ? e === LAGUSANSBOLD ? "LaguSans-Bold.otf" : e === H7GBKHEAVY ? "ARFangXinShuH7GBK-Heavy.TTF" : e === MOTOYTA ? "MotoyaAporoStd-W5.otf" : e === SUITEBOLD ? "SUITE-Bold.otf" : e === KANIT ? "Kanit-Medium.ttf" : e : e
+        return Platform_1.Platform.IsIOSPlatform() || Platform_1.Platform.IsMacPlatform() ? e === LAGUSANSBOLD ?
+            "LaguSans-Bold.otf" : e === H7GBKHEAVY ? "ARFangXinShuH7GBK-Heavy.TTF" : e === MOTOYTA ?
+            "MotoyaAporoStd-W5.otf" : e === SUITEBOLD ? "SUITE-Bold.otf" : e === KANIT ? "Kanit-Medium.ttf" : e : e
     }
     CloseWebView(e) {
-        LauncherLog_1.LauncherLog.Info("LauncherSdkBase CloseWebView", ["reason", e]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().CloseWebView() : (0, exports.canUseSdk)() && ue_1.KuroSDKManager.CloseWebView("Default")
+        LauncherLog_1.LauncherLog.Info("LauncherSdkBase CloseWebView", ["reason", e]), PlatformSdkManagerNew_1
+            .PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+            .CloseWebView() : (0, exports.canUseSdk)() && ue_1.KuroSDKManager.CloseWebView("Default")
     }
     GetSdkOpenUrlWndInfo(e, r) {
         return JSON.stringify({
@@ -169,7 +208,8 @@ class LauncherSdkBase {
         (0, exports.canUseSdk)() && ue_1.KuroSDKManager.LogMarketingEvent(e.GetReportString())
     }
     AdditionReportForSdk(e, r) {
-        Platform_1.Platform.IsMacPlatform() || (this.ReportChannelEvent(e), this.OmC && this.ReportMarketingEvent(r))
+        Platform_1.Platform.IsMacPlatform() || (this.ReportChannelEvent(e), this.OmC && this.ReportMarketingEvent(
+            r))
     }
 }
 class LauncherSdkCloud extends(exports.LauncherSdkBase = LauncherSdkBase) {
@@ -208,7 +248,8 @@ class LauncherSdkAndroid extends LauncherSdkBase {
         })
     }
     GetChannelId() {
-        for (const r of ue_1.KuroSDKManager.GetSdkParams("").split(",")) {
+        for (const r of ue_1.KuroSDKManager.GetSdkParams("")
+                .split(",")) {
             var e = r.split("=");
             if (2 === e.length && "channelId" === e[0]) return e[1]
         }
@@ -224,7 +265,8 @@ class LauncherSdkIosGlobal extends LauncherSdkBase {
     }
     GetChannelId() {
         var e = ue_1.KuroSDKManager.GetSdkParams("");
-        return this.IsValidJsonStr(e) ? JSON.parse(e)?.channelId ?? "" : ""
+        return this.IsValidJsonStr(e) ? JSON.parse(e)
+            ?.channelId ?? "" : ""
     }
 }
 class LauncherSdkMacGlobal extends LauncherSdkBase {
@@ -236,7 +278,8 @@ class LauncherSdkMacGlobal extends LauncherSdkBase {
     }
     GetChannelId() {
         var e = ue_1.KuroSDKManager.GetSdkParams("");
-        return this.IsValidJsonStr(e) ? JSON.parse(e)?.channelId ?? "" : ""
+        return this.IsValidJsonStr(e) ? JSON.parse(e)
+            ?.channelId ?? "" : ""
     }
 }
 class LauncherSdkWindows extends LauncherSdkBase {
@@ -262,7 +305,8 @@ class LauncherSdkWindows extends LauncherSdkBase {
     }
     GetChannelId() {
         var e = ue_1.KuroSDKManager.GetSdkParams("");
-        return this.IsValidJsonStr(e) ? JSON.parse(e)?.channelId ?? "" : ""
+        return this.IsValidJsonStr(e) ? JSON.parse(e)
+            ?.channelId ?? "" : ""
     }
 }
 class LauncherSdkWindowsGlobal extends LauncherSdkBase {
@@ -291,7 +335,8 @@ class LauncherSdkWindowsGlobal extends LauncherSdkBase {
     }
     GetChannelId() {
         var e = ue_1.KuroSDKManager.GetSdkParams("");
-        return this.IsValidJsonStr(e) ? JSON.parse(e)?.channelId ?? "" : ""
+        return this.IsValidJsonStr(e) ? JSON.parse(e)
+            ?.channelId ?? "" : ""
     }
 }
 //# sourceMappingURL=LauncherSdk.js.map

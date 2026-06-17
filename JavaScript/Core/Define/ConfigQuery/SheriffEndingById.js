@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configSheriffEndingById.Init")
     CONFIG_STAT_PREFIX = "configSheriffEndingById.GetConfig(";
 exports.configSheriffEndingById = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (n, i = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,18 @@ exports.configSheriffEndingById = {
             if (i) {
                 var e = KEY_PREFIX + `#${n})`;
                 const t = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (t) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
+                if (t) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), t
             }
-            if (f = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", n])) {
+            if (f = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, n, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", n])) {
                 e = void 0;
                 if ([f, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", n]), f) {
-                    const t = SheriffEnding_1.SheriffEnding.getRootAsSheriffEnding(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return i && (f = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(f, t)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
+                    const t = SheriffEnding_1.SheriffEnding.getRootAsSheriffEnding(new byte_buffer_1.ByteBuffer(
+                        new Uint8Array(e.buffer)));
+                    return i && (f = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(f, t)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

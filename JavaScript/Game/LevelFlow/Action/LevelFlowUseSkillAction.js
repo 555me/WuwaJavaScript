@@ -16,10 +16,14 @@ class LevelFlowUseSkillAction extends LevelFlowActionBase_1.LevelFlowActionBase 
         var e = EntitySystem_1.EntitySystem.GetComponent(this.E0, 44);
         e ? (e.BeginSkillAsync(this.wmo, {
             Reason: "LevelFlowUseSkillAction"
-        }), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `LevelFlowUseSkillAction OnExecute entityId: ${this.E0} not found BaseSkillComponent`), this.FinishExecute(!1))
+        }), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58,
+                `LevelFlowUseSkillAction OnExecute entityId: ${this.E0} not found BaseSkillComponent`), this
+            .FinishExecute(!1))
     }
     LogExecuteInfo() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], ["ActionName", this.constructor.name], ["EntityId", this.E0], ["SkillId", this.wmo])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], [
+            "ActionName", this.constructor.name
+        ], ["EntityId", this.E0], ["SkillId", this.wmo])
     }
 }
 exports.LevelFlowUseSkillAction = LevelFlowUseSkillAction;

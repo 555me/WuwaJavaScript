@@ -29,7 +29,10 @@ class LevelConditionCheckTargetAttribute extends LevelGeneralBase_1.LevelConditi
         for (const o of e) {
             let e = !0;
             for (const i of r)
-                if (i.Type === ICondition_1.EPlayerAttributeType.Health ? e &&= this.rLe(o, i) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 93, "检测目标战斗属性 队伍任意角色属性检查", ["不支持的属性类型", i.Type]), !e) break;
+                if (i.Type === ICondition_1.EPlayerAttributeType.Health ? e &&= this.rLe(o, i) : Log_1.Log
+                    .CheckError() && Log_1.Log.Error("LevelCondition", 93, "检测目标战斗属性 队伍任意角色属性检查", ["不支持的属性类型", i
+                        .Type
+                    ]), !e) break;
             if (t ||= e) return !0
         }
         return t
@@ -37,12 +40,16 @@ class LevelConditionCheckTargetAttribute extends LevelGeneralBase_1.LevelConditi
     Tnm(e) {
         let r = !0;
         for (const t of e)
-            if (t.Type === ICondition_1.EPlayerAttributeType.StabilityPoint ? r &&= this.rLm(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 93, "检测目标战斗属性 队伍属性检查", ["不支持的属性类型", t.Type]), r = !1), !r) return !1;
+            if (t.Type === ICondition_1.EPlayerAttributeType.StabilityPoint ? r &&= this.rLm(t) : (Log_1.Log
+                    .CheckError() && Log_1.Log.Error("LevelCondition", 93, "检测目标战斗属性 队伍属性检查", ["不支持的属性类型", t
+                        .Type
+                    ]), r = !1), !r) return !1;
         return !0
     }
     rLe(e, r) {
         var t, e = e.Entity?.GetComponent(186);
-        return !!e && (t = e.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), e = e.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n), this.Rnm(r.Compare, t / e * 100, r.Value))
+        return !!e && (t = e.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), e = e.GetCurrentValue(
+            Protocol_1.Aki.Protocol.Vks.l5n), this.Rnm(r.Compare, t / e * 100, r.Value))
     }
     bnm(e, r, t) {
         r = ControllerHolder_1.ControllerHolder.FormationAttributeController.GetValue(r);
@@ -51,7 +58,8 @@ class LevelConditionCheckTargetAttribute extends LevelGeneralBase_1.LevelConditi
     rLm(e) {
         var r = e;
         let t = !0;
-        return r.ValueGroup && 0 < r.ValueGroup ? (r = HonamiStoryUtil_1.HonamiStoryUtil.GetSteadyConsumeByCostGroup(r.ValueGroup), t &&= this.bnm(e, 13, r)) : t &&= this.bnm(e, 13), t
+        return r.ValueGroup && 0 < r.ValueGroup ? (r = HonamiStoryUtil_1.HonamiStoryUtil
+            .GetSteadyConsumeByCostGroup(r.ValueGroup), t &&= this.bnm(e, 13, r)) : t &&= this.bnm(e, 13), t
     }
     Rnm(e, r, t) {
         switch (e) {

@@ -33,7 +33,9 @@ class PinballMonsterRiskTypeTitleItem extends SyncGridProxyAbstract_1.SyncGridPr
         var e = UE.Color.FromHex(t.TitleColor),
             i = UE.Color.FromHex(t.TitleOutlineColor),
             r = this.GetText(2);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(r, t.Name), r.SetColor(e), r.SetFontOutlineColor(i), this.GetSprite(0).SetColor(e)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(r, t.Name), r.SetColor(e), r.SetFontOutlineColor(i), this.GetSprite(
+                0)
+            .SetColor(e)
     }
 }
 exports.PinballMonsterRiskTypeTitleItem = PinballMonsterRiskTypeTitleItem;

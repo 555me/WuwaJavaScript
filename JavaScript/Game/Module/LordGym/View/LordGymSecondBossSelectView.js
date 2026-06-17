@@ -19,16 +19,23 @@ class LordGymSecondBossSelectView extends LordGymLordEntranceSelectView_1.LordGy
     InitSelect() {
         let e = 0;
         var r = ModelManager_1.ModelManager.LordGymModel.EntranceEntityId,
-            o = (0 < r && this.LordEntranceList && 0 <= (r = this.LordEntranceList.indexOf(r)) && (e = r), this.SelectLordEntranceByIndex(e), this.ScrollEntranceIntoView(e), this.RefreshLordGymCurrency(), ModelManager_1.ModelManager.LordGymModel);
+            o = (0 < r && this.LordEntranceList && 0 <= (r = this.LordEntranceList.indexOf(r)) && (e = r), this
+                .SelectLordEntranceByIndex(e), this.ScrollEntranceIntoView(e), this.RefreshLordGymCurrency(),
+                ModelManager_1.ModelManager.LordGymModel);
         for (const n of this.LordEntranceList) o.RecordNewLordGymEntrance(n)
     }
     OnCloseBtnClick() {
         var e;
-        ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(534)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () => {
-            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon().finally(() => {
-                this.CloseMe()
-            })
-        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.CloseMe()
+        ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() ? ((e =
+                    new ConfirmBoxDefine_1.ConfirmBoxDataNew(534))
+                .IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () => {
+                    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController
+                        .LeaveInstanceDungeon()
+                        .finally(() => {
+                            this.CloseMe()
+                        })
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this
+            .CloseMe()
     }
 }
 exports.LordGymSecondBossSelectView = LordGymSecondBossSelectView;

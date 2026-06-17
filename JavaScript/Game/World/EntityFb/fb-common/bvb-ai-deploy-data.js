@@ -12,10 +12,12 @@ class BvbAiDeployData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBvbAiDeployData(t, a) {
-        return (a || new BvbAiDeployData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BvbAiDeployData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbAiDeployData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbAiDeployData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbAiDeployData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,9 @@ class BvbAiDeployData {
         return t.endObject()
     }
     static createBvbAiDeployData(t, a, i, e, r, s) {
-        return BvbAiDeployData.startBvbAiDeployData(t), BvbAiDeployData.addType(t, a), BvbAiDeployData.addHandCardType(t, i), BvbAiDeployData.addHandCard(t, e), BvbAiDeployData.addBoardPosType(t, r), BvbAiDeployData.addBoardPos(t, s), BvbAiDeployData.endBvbAiDeployData(t)
+        return BvbAiDeployData.startBvbAiDeployData(t), BvbAiDeployData.addType(t, a), BvbAiDeployData
+            .addHandCardType(t, i), BvbAiDeployData.addHandCard(t, e), BvbAiDeployData.addBoardPosType(t, r),
+            BvbAiDeployData.addBoardPos(t, s), BvbAiDeployData.endBvbAiDeployData(t)
     }
 }
 exports.BvbAiDeployData = BvbAiDeployData;

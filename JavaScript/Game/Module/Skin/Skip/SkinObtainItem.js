@@ -9,7 +9,8 @@ const UE = require("ue"),
 class SkinObtainItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.eTt = () => {
-            2 === this.Pe.Type && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.Id, this.Pe.ConfigId)
+            2 === this.Pe.Type && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.Id, this.Pe
+                .ConfigId)
         }
     }
     OnRegisterComponent() {
@@ -26,7 +27,10 @@ class SkinObtainItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(i, t, s) {
         this.Pe = i;
         i = 2 === this.Pe.Type;
-        this.GetItem(1)?.SetUIActive(i), this.GetItem(2)?.SetUIActive(!i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.Pe.Text), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.Pe.Text)
+        this.GetItem(1)
+            ?.SetUIActive(i), this.GetItem(2)
+            ?.SetUIActive(!i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.Pe.Text), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(4), this.Pe.Text)
     }
 }
 exports.SkinObtainItem = SkinObtainItem;

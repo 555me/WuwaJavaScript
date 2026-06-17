@@ -23,7 +23,8 @@ class QuestRefMapBlockConfig {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsQuestRefMapBlockConfig(t, s) {
-        return (s || new QuestRefMapBlockConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new QuestRefMapBlockConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     questid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -42,7 +43,9 @@ class QuestRefMapBlockConfig {
     }
     mapblockidArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRefdungeonidsAt(t) {
         return this.refdungeonids(t)
@@ -57,7 +60,9 @@ class QuestRefMapBlockConfig {
     }
     refdungeonidsArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetReachableblockidsAt(t) {
         return this.reachableblockids(t)
@@ -72,7 +77,9 @@ class QuestRefMapBlockConfig {
     }
     reachableblockidsArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.QuestRefMapBlockConfig = QuestRefMapBlockConfig;

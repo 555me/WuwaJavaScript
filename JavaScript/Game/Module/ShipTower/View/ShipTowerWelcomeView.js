@@ -14,9 +14,10 @@ class ShipTowerWelcomeView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        this.GetText(0)?.SetUIActive(!1), this.UiViewSequence?.AddSequenceFinishEvent("Start", () => {
-            this.OpenParam?.Promise.SetResult(!0)
-        })
+        this.GetText(0)
+            ?.SetUIActive(!1), this.UiViewSequence?.AddSequenceFinishEvent("Start", () => {
+                this.OpenParam?.Promise.SetResult(!0)
+            })
     }
 }
 exports.ShipTowerWelcomeView = ShipTowerWelcomeView;

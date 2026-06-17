@@ -9,7 +9,9 @@ class BackToLibraryOperation extends NpcAiOperation_1.NpcAiOperation {
         super(), this.Info = e
     }
     async ExecuteAiOperation(e) {
-        await e.OpponentArea.HandArea.BackToRecycle(1), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.BackToLibrary(this.Info), await e.OpponentArea.HandArea.RefreshHandCardNum(this.Info.Hg1)
+        await e.OpponentArea.HandArea.BackToRecycle(1), ModelManager_1.ModelManager.PhantomArenaBattleModel
+            .OpponentData.BackToLibrary(this.Info), await e.OpponentArea.HandArea.RefreshHandCardNum(this.Info
+                .Hg1)
     }
 }
 exports.BackToLibraryOperation = BackToLibraryOperation;

@@ -14,16 +14,23 @@ const UE = require("ue"),
     FloroRanchRaceItem_1 = require("./Item/FloroRanchRaceItem");
 class FloroRanchDungeonSelectRightPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.jAu = void 0, this.HAu = void 0, this.$Au = void 0, this.ZEu = void 0, this.OnSelectDifficultyCallBack = void 0, this.WAu = e => {
-            this.HAu = e, this.OnSelectDifficultyCallBack?.(e.Id), this.$Au.SelectGridProxyByKey(e.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Farm_DungeonTarget", e.GetMaxStage(), e.GetStageDay()), this.GetText(3)?.SetText(e.FirstReward.toString()), this.GetText(4)?.SetText(e.AgainReward.toString()), this.GetItem(11)?.SetUIActive(0 !== e.AgainReward);
-            e = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTagConfig(e.TagId);
-            e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.Name), this.RefreshRaceList(this.HAu.SelectedRaceIds)
-        }, this.QAu = () => {
-            var e = new FloroRanchDifficultyItem_1.FloroRanchDifficultyItem;
-            return e.SetToggleCallBack(this.WAu), e
-        }, this.KAu = () => {
-            return new FloroRanchRaceItem_1.FloroRanchRaceItem
-        }
+        super(...arguments), this.jAu = void 0, this.HAu = void 0, this.$Au = void 0, this.ZEu = void 0, this
+            .OnSelectDifficultyCallBack = void 0, this.WAu = e => {
+                this.HAu = e, this.OnSelectDifficultyCallBack?.(e.Id), this.$Au.SelectGridProxyByKey(e.Id),
+                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Farm_DungeonTarget", e.GetMaxStage(),
+                        e.GetStageDay()), this.GetText(3)
+                    ?.SetText(e.FirstReward.toString()), this.GetText(4)
+                    ?.SetText(e.AgainReward.toString()), this.GetItem(11)
+                    ?.SetUIActive(0 !== e.AgainReward);
+                e = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTagConfig(e.TagId);
+                e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.Name), this.RefreshRaceList(this.HAu
+                    .SelectedRaceIds)
+            }, this.QAu = () => {
+                var e = new FloroRanchDifficultyItem_1.FloroRanchDifficultyItem;
+                return e.SetToggleCallBack(this.WAu), e
+            }, this.KAu = () => {
+                return new FloroRanchRaceItem_1.FloroRanchRaceItem
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,7 +49,8 @@ class FloroRanchDungeonSelectRightPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.$Au = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.QAu), this.ZEu = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9), this.KAu);
+        this.$Au = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.QAu), this.ZEu =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9), this.KAu);
         var e = {
             UiText: this.GetText(5),
             ViewType: 1,
@@ -54,7 +62,10 @@ class FloroRanchDungeonSelectRightPanel extends UiPanelBase_1.UiPanelBase {
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(e)
     }
     RefreshDungeonInfo(e, t) {
-        if (this.jAu = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.GetDungeonName()), this.GetItem(6)?.SetUIActive(!e.IsUnLock), this.GetItem(10)?.SetUIActive(e.IsUnLock), e.IsUnLock) {
+        if (this.jAu = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.GetDungeonName()), this
+            .GetItem(6)
+            ?.SetUIActive(!e.IsUnLock), this.GetItem(10)
+            ?.SetUIActive(e.IsUnLock), e.IsUnLock) {
             const i = e.GetSubDungeonData();
             this.$Au.DeselectCurrentGridProxy(), this.$Au.RefreshByData(i, () => {
                 var e = t ?? i[0];

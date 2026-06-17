@@ -19,25 +19,32 @@ const UE = require("ue"),
     SoarChallengeTabDynamicScrollItem_1 = require("./SoarChallengeTabDynamicScrollItem");
 class MapTravelSubViewSoarChallenge extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.ActivityBaseData = e, this.LayoutList = void 0, this.TabLayout = void 0, this.LevelSequencePlayer = void 0, this.fVl = -1, this.Hwn = (e, i, t) => {
-            var s = new SoarChallengeTabDynamicScrollItem_1.SoarChallengeTabDynamicScrollItem;
-            return s.BindSelectedCallBack(this.pVl), s.BindIsSelectedOn(this.vIl), s
-        }, this.sGe = () => {
-            var e = new SoarChallengeItem(this.ActivityBaseData);
-            return e.SetClickRewardCb(this.GKc), e
-        }, this.GKc = () => {
-            var e = this.ActivityBaseData.GetAllSoarTabData()[this.fVl],
-                e = this.ActivityBaseData.GetSoarItemDataList(e.RewardIds).filter(e => 0 === e.Status).map(e => e.Id);
-            ActivityMapTravelController_1.ActivityMapTravelController.RequestMultiTakeSoarChallengeReward(e)
-        }, this.vVl = () => {
-            var e = this.ActivityBaseData.GetAllSoarTabData()[this.fVl];
-            this.TabLayout.GetScrollItemFromIndex(this.fVl).Update(e, this.fVl), this.Dke(e)
-        }, this.pVl = e => {
-            0 <= this.fVl && e.TabIndex !== this.fVl && this.XN(this.fVl, !1, !1), this.fVl = e.TabIndex, e.IsUnlock && !this.ActivityBaseData.SaveFirstCheckRedDotState(7, e.PlayId) && this.TabLayout.GetScrollItemFromIndex(this.fVl)?.SetItemNewVisible(!1), this.Dke(e)
-        }, this.vIl = e => this.fVl === e.TabIndex, this.yVl = () => {
-            var e = this.ActivityBaseData.GetAllSoarTabData()[this.fVl];
-            SkipTaskManager_1.SkipTaskManager.RunByConfigId(e.JumpId)
-        }
+        super(), this.ActivityBaseData = e, this.LayoutList = void 0, this.TabLayout = void 0, this
+            .LevelSequencePlayer = void 0, this.fVl = -1, this.Hwn = (e, i, t) => {
+                var s = new SoarChallengeTabDynamicScrollItem_1.SoarChallengeTabDynamicScrollItem;
+                return s.BindSelectedCallBack(this.pVl), s.BindIsSelectedOn(this.vIl), s
+            }, this.sGe = () => {
+                var e = new SoarChallengeItem(this.ActivityBaseData);
+                return e.SetClickRewardCb(this.GKc), e
+            }, this.GKc = () => {
+                var e = this.ActivityBaseData.GetAllSoarTabData()[this.fVl],
+                    e = this.ActivityBaseData.GetSoarItemDataList(e.RewardIds)
+                    .filter(e => 0 === e.Status)
+                    .map(e => e.Id);
+                ActivityMapTravelController_1.ActivityMapTravelController.RequestMultiTakeSoarChallengeReward(e)
+            }, this.vVl = () => {
+                var e = this.ActivityBaseData.GetAllSoarTabData()[this.fVl];
+                this.TabLayout.GetScrollItemFromIndex(this.fVl)
+                    .Update(e, this.fVl), this.Dke(e)
+            }, this.pVl = e => {
+                0 <= this.fVl && e.TabIndex !== this.fVl && this.XN(this.fVl, !1, !1), this.fVl = e.TabIndex, e
+                    .IsUnlock && !this.ActivityBaseData.SaveFirstCheckRedDotState(7, e.PlayId) && this.TabLayout
+                    .GetScrollItemFromIndex(this.fVl)
+                    ?.SetItemNewVisible(!1), this.Dke(e)
+            }, this.vIl = e => this.fVl === e.TabIndex, this.yVl = () => {
+                var e = this.ActivityBaseData.GetAllSoarTabData()[this.fVl];
+                SkipTaskManager_1.SkipTaskManager.RunByConfigId(e.JumpId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -55,7 +62,11 @@ class MapTravelSubViewSoarChallenge extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.LayoutList = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.sGe), this.TabLayout = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(0), this.GetItem(1), new MapTravelTabDynamicItem_1.SoarTabDynamicItem, this.Hwn), e.push(this.TabLayout.Init()), this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await Promise.all(e)
+        this.LayoutList = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2),
+                this.sGe), this.TabLayout = new DynScrollView_1.DynamicScrollView(this
+                .GetUIDynScrollViewComponent(0), this.GetItem(1), new MapTravelTabDynamicItem_1
+                .SoarTabDynamicItem, this.Hwn), e.push(this.TabLayout.Init()), this.LevelSequencePlayer =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await Promise.all(e)
     }
     OnBeforeShow() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapTravelSoarRefresh, this.vVl)
@@ -74,18 +85,24 @@ class MapTravelSubViewSoarChallenge extends UiPanelBase_1.UiPanelBase {
             } this.XN(t, !0, !0)
     }
     XN(e, i, t) {
-        this.TabLayout.GetScrollItemFromIndex(e).SetSelected(i, t)
+        this.TabLayout.GetScrollItemFromIndex(e)
+            .SetSelected(i, t)
     }
     Dke(e) {
         var i = e.IsUnlock,
             t = i ? this.ActivityBaseData.GetSoarItemDataList(e.RewardIds) : [];
-        this.LayoutList.RefreshByData(t, void 0, !0), this.GetItem(4).SetUIActive(!i), i || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), this.ActivityBaseData.GetSoarPlayLockTips(e.PlayId)), this.GetButton(6).RootUIComp.SetUIActive(i)
+        this.LayoutList.RefreshByData(t, void 0, !0), this.GetItem(4)
+            .SetUIActive(!i), i || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), this.ActivityBaseData
+                .GetSoarPlayLockTips(e.PlayId)), this.GetButton(6)
+            .RootUIComp.SetUIActive(i)
     }
     async PlayStartSequence() {
-        await this.Refresh(), await this.LevelSequencePlayer.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise, !0)
+        await this.Refresh(), await this.LevelSequencePlayer.PlaySequenceAsync("Start", new CustomPromise_1
+            .CustomPromise, !0)
     }
     async PlayCloseSequence() {
-        await this.LevelSequencePlayer.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise, !0), this.XN(this.fVl, !1, !1), this.fVl = -1
+        await this.LevelSequencePlayer.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise, !0), this
+            .XN(this.fVl, !1, !1), this.fVl = -1
     }
 }
 exports.MapTravelSubViewSoarChallenge = MapTravelSubViewSoarChallenge;
@@ -99,7 +116,11 @@ class SoarChallengeItem extends MapTravelTaskItem_1.TaskItemBase {
         this.TaskData = e;
         var i = ConfigManager_1.ConfigManager.ActivityMapTravelConfig.GetSoarChallengeConfig(this.TaskData.Id),
             t = 2 === e.Status;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.ScoreText), this.GetText(1).SetText(e.Current + "/" + e.Target), this.SVl(i.Reward), this.RewardButtonItem.SetUiActive(0 === e.Status), this.GetItem(6).SetUIActive(1 === e.Status), this.GetItem(5).SetUIActive(t)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.ScoreText), this.GetText(1)
+            .SetText(e.Current + "/" + e.Target), this.SVl(i.Reward), this.RewardButtonItem.SetUiActive(0 === e
+                .Status), this.GetItem(6)
+            .SetUIActive(1 === e.Status), this.GetItem(5)
+            .SetUIActive(t)
     }
     SetClickRewardCb(e) {
         this.GKc = e

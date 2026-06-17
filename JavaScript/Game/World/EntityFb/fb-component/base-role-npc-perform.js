@@ -11,10 +11,12 @@ class BaseRoleNpcPerform {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsBaseRoleNpcPerform(e, r) {
-        return (r || new BaseRoleNpcPerform).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new BaseRoleNpcPerform)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsBaseRoleNpcPerform(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new BaseRoleNpcPerform).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new BaseRoleNpcPerform)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BaseRoleNpcPerform {
         return e.endObject()
     }
     static createBaseRoleNpcPerform(e, r) {
-        return BaseRoleNpcPerform.startBaseRoleNpcPerform(e), BaseRoleNpcPerform.addType(e, r), BaseRoleNpcPerform.endBaseRoleNpcPerform(e)
+        return BaseRoleNpcPerform.startBaseRoleNpcPerform(e), BaseRoleNpcPerform.addType(e, r), BaseRoleNpcPerform
+            .endBaseRoleNpcPerform(e)
     }
 }
 exports.BaseRoleNpcPerform = BaseRoleNpcPerform;

@@ -8,9 +8,11 @@ const Macro_1 = require("../../../../../Core/Preprocessor/Macro"),
     LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class TrapDefenseMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor(e = !1) {
-        super(), this.IsWave = e, this.BdBuffData = void 0, this.OnSelectMonsterItemCallback = void 0, this.OnClickMonsterItemCallback = void 0, this.CanExecuteChangeCallback = void 0, this.OnShowNumCallback = void 0, this.r5d = () => {
-            this.BdBuffData !== this.Data && this.UpdateBuffInfo()
-        }
+        super(), this.IsWave = e, this.BdBuffData = void 0, this.OnSelectMonsterItemCallback = void 0, this
+            .OnClickMonsterItemCallback = void 0, this.CanExecuteChangeCallback = void 0, this
+            .OnShowNumCallback = void 0, this.r5d = () => {
+                this.BdBuffData !== this.Data && this.UpdateBuffInfo()
+            }
     }
     OnStart() {
         this.AllComponentLoadedCallback = this.r5d
@@ -30,7 +32,9 @@ class TrapDefenseMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
         }, this.Apply(t))
     }
     CheckWaveUpdate(e) {
-        this.IsWave && (e = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelMonster.IsSameWaveAndMonster(e, this.BdBuffData), this.IsSelected && !e && this.ScrollViewDelegate?.ClearSelectInfo(), this.SetSelected(e))
+        this.IsWave && (e = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelMonster.IsSameWaveAndMonster(
+                e, this.BdBuffData), this.IsSelected && !e && this.ScrollViewDelegate?.ClearSelectInfo(),
+            this.SetSelected(e))
     }
     OnSelected() {
         this.SetSelected(!0), this.OnSelectMonsterItemCallback?.(this.BdBuffData)
@@ -40,7 +44,8 @@ class TrapDefenseMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
     }
     OnBeforeDestroy() {}
     OnExtendToggleStateChanged(e) {
-        1 === e ? this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1) : this.IsSelected && this.SetSelected(!0)
+        1 === e ? this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1) : this
+            .IsSelected && this.SetSelected(!0)
     }
     OnCanExecuteChange() {
         return this.CanExecuteChangeCallback?.(this.BdBuffData) ?? !0

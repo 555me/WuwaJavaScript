@@ -13,10 +13,12 @@ class CheckEntityGravityDirection {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCheckEntityGravityDirection(t, i) {
-        return (i || new CheckEntityGravityDirection).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CheckEntityGravityDirection)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckEntityGravityDirection(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckEntityGravityDirection).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckEntityGravityDirection)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -60,7 +62,10 @@ class CheckEntityGravityDirection {
         return t.endObject()
     }
     static createCheckEntityGravityDirection(t, i, r, e, n, c) {
-        return CheckEntityGravityDirection.startCheckEntityGravityDirection(t), CheckEntityGravityDirection.addType(t, i), CheckEntityGravityDirection.addTargetType(t, r), CheckEntityGravityDirection.addTarget(t, e), CheckEntityGravityDirection.addGravityDirectionType(t, n), CheckEntityGravityDirection.addGravityDirection(t, c), CheckEntityGravityDirection.endCheckEntityGravityDirection(t)
+        return CheckEntityGravityDirection.startCheckEntityGravityDirection(t), CheckEntityGravityDirection.addType(
+                t, i), CheckEntityGravityDirection.addTargetType(t, r), CheckEntityGravityDirection.addTarget(t, e),
+            CheckEntityGravityDirection.addGravityDirectionType(t, n), CheckEntityGravityDirection
+            .addGravityDirection(t, c), CheckEntityGravityDirection.endCheckEntityGravityDirection(t)
     }
 }
 exports.CheckEntityGravityDirection = CheckEntityGravityDirection;

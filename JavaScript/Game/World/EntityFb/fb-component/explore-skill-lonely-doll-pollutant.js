@@ -11,10 +11,13 @@ class ExploreSkillLonelyDollPollutant {
         return this.bb_pos = l, this.bb = t, this
     }
     static getRootAsExploreSkillLonelyDollPollutant(l, t) {
-        return (t || new ExploreSkillLonelyDollPollutant).__init(l.readInt32(l.position()) + l.position(), l)
+        return (t || new ExploreSkillLonelyDollPollutant)
+            .__init(l.readInt32(l.position()) + l.position(), l)
     }
     static getSizePrefixedRootAsExploreSkillLonelyDollPollutant(l, t) {
-        return l.setPosition(l.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ExploreSkillLonelyDollPollutant).__init(l.readInt32(l.position()) + l.position(), l)
+        return l.setPosition(l.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new ExploreSkillLonelyDollPollutant)
+            .__init(l.readInt32(l.position()) + l.position(), l)
     }
     type(l) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class ExploreSkillLonelyDollPollutant {
         return l.endObject()
     }
     static createExploreSkillLonelyDollPollutant(l, t) {
-        return ExploreSkillLonelyDollPollutant.startExploreSkillLonelyDollPollutant(l), ExploreSkillLonelyDollPollutant.addType(l, t), ExploreSkillLonelyDollPollutant.endExploreSkillLonelyDollPollutant(l)
+        return ExploreSkillLonelyDollPollutant.startExploreSkillLonelyDollPollutant(l),
+            ExploreSkillLonelyDollPollutant.addType(l, t), ExploreSkillLonelyDollPollutant
+            .endExploreSkillLonelyDollPollutant(l)
     }
 }
 exports.ExploreSkillLonelyDollPollutant = ExploreSkillLonelyDollPollutant;

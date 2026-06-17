@@ -8,7 +8,12 @@ const Log_1 = require("../../../Core/Common/Log"),
     ConfigManager_1 = require("../../Manager/ConfigManager");
 class ProtoGachaPoolInfo {
     constructor(t) {
-        this.Id = 0, this.BeginTime = 0, this.EndTime = 0, this.Sort = 0, this.Title = "", this.Description = "", this.UiType = 0, this.ThemeColor = "", this.ShowIdList = [], this.UpList = [], this.PreviewIdList = [], this.ComplianceDetail = "", this.Id = t.s5n, this.BeginTime = MathUtils_1.MathUtils.LongToNumber(t.cps), this.EndTime = MathUtils_1.MathUtils.LongToNumber(t.dps), this.Title = t.tbs, this.Description = t.fb_, this.UiType = t.Cb_, this.ThemeColor = t.gb_, this.ShowIdList = t.pb_, this.UpList = t.vb_, this.PreviewIdList = t.yb_, this.ComplianceDetail = t.Wzd;
+        this.Id = 0, this.BeginTime = 0, this.EndTime = 0, this.Sort = 0, this.Title = "", this.Description = "",
+            this.UiType = 0, this.ThemeColor = "", this.ShowIdList = [], this.UpList = [], this.PreviewIdList = [],
+            this.ComplianceDetail = "", this.Id = t.s5n, this.BeginTime = MathUtils_1.MathUtils.LongToNumber(t.cps),
+            this.EndTime = MathUtils_1.MathUtils.LongToNumber(t.dps), this.Title = t.tbs, this.Description = t.fb_,
+            this.UiType = t.Cb_, this.ThemeColor = t.gb_, this.ShowIdList = t.pb_, this.UpList = t.vb_, this
+            .PreviewIdList = t.yb_, this.ComplianceDetail = t.Wzd;
         t = ConfigManager_1.ConfigManager.GachaConfig.GetGachaPoolConfig(this.Id);
         t && (this.Sort = t.Sort)
     }
@@ -16,11 +21,17 @@ class ProtoGachaPoolInfo {
 exports.ProtoGachaPoolInfo = ProtoGachaPoolInfo;
 class ProtoGachaInfo {
     constructor(t) {
-        this.Id = 0, this.TodayTimes = 0, this.TotalTimes = 0, this.ItemId = 0, this.GachaConsumes = void 0, this.UsePoolId = 0, this.bKt = [], this.BeginTime = 0, this.EndTime = 0, this.DailyLimitTimes = 0, this.TotalLimitTimes = 0, this.ResourcesId = "", this.GroupId = 0, this.Sort = 0, this.GachaAccumulateId = 0, this.Id = t.s5n, this.TodayTimes = t._9n, this.TotalTimes = t.u9n, this.ItemId = t.L8n, this.GachaConsumes = t.WUs, this.UsePoolId = t.KUs, this.GachaAccumulateId = t.iIp;
+        this.Id = 0, this.TodayTimes = 0, this.TotalTimes = 0, this.ItemId = 0, this.GachaConsumes = void 0, this
+            .UsePoolId = 0, this.bKt = [], this.BeginTime = 0, this.EndTime = 0, this.DailyLimitTimes = 0, this
+            .TotalLimitTimes = 0, this.ResourcesId = "", this.GroupId = 0, this.Sort = 0, this.GachaAccumulateId =
+            0, this.Id = t.s5n, this.TodayTimes = t._9n, this.TotalTimes = t.u9n, this.ItemId = t.L8n, this
+            .GachaConsumes = t.WUs, this.UsePoolId = t.KUs, this.GachaAccumulateId = t.iIp;
         var i = t.QUs;
         if (i)
             for (const s of i) this.bKt.push(new ProtoGachaPoolInfo(s));
-        this.BeginTime = MathUtils_1.MathUtils.LongToNumber(t.cps), this.EndTime = MathUtils_1.MathUtils.LongToNumber(t.dps), this.DailyLimitTimes = t.XUs, this.TotalLimitTimes = t.YUs, this.ResourcesId = t.JUs;
+        this.BeginTime = MathUtils_1.MathUtils.LongToNumber(t.cps), this.EndTime = MathUtils_1.MathUtils
+            .LongToNumber(t.dps), this.DailyLimitTimes = t.XUs, this.TotalLimitTimes = t.YUs, this.ResourcesId = t
+            .JUs;
         i = ConfigManager_1.ConfigManager.GachaConfig.GetGachaConfig(this.Id);
         i && (this.Sort = i.Sort, this.GroupId = i.RuleGroupId)
     }

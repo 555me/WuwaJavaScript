@@ -34,7 +34,8 @@ class RewardExploreTargetReachedList extends UiPanelBase_1.UiPanelBase {
     Cfi(e) {
         var t = LguiUtil_1.LguiUtil.DuplicateActor(this._fi.GetOwner(), this.ufi),
             t = new RewardExploreTargetReached_1.RewardExploreTargetReached(t);
-        t.Refresh(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 5, e?.DescriptionTextId), t.SetActive(!0), this.Y0i.push(t)
+        t.Refresh(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 5, e?.DescriptionTextId), t.SetActive(!
+            0), this.Y0i.push(t)
     }
     cfi() {
         for (const e of this.Y0i) e.Destroy();

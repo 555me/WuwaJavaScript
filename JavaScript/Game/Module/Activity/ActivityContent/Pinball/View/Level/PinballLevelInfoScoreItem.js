@@ -30,7 +30,12 @@ class PinballLevelInfoScoreItem extends UiPanelBase_1.UiPanelBase {
             s = r[0].ItemId,
             r = r[1],
             s = (this.Xkt = s, ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(s));
-        this.SetTextureByPath(s.Icon, this.GetTexture(6)), this.GetItem(0).SetUIActive(e.CurScore >= e.ConfigScore), this.GetSprite(5).SetUIActive(e.CurScore >= e.ConfigScore), this.GetText(1).SetText(r.toString()), this.GetText(2).SetText(e.ConfigScore.toString()), this.GetText(3).SetText(e.ConfigScore.toString())
+        this.SetTextureByPath(s.Icon, this.GetTexture(6)), this.GetItem(0)
+            .SetUIActive(e.CurScore >= e.ConfigScore), this.GetSprite(5)
+            .SetUIActive(e.CurScore >= e.ConfigScore), this.GetText(1)
+            .SetText(r.toString()), this.GetText(2)
+            .SetText(e.ConfigScore.toString()), this.GetText(3)
+            .SetText(e.ConfigScore.toString())
     }
 }
 exports.PinballLevelInfoScoreItem = PinballLevelInfoScoreItem;

@@ -11,10 +11,13 @@ class HideWorldEntityAndLevelPlayGroup {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHideWorldEntityAndLevelPlayGroup(t, e) {
-        return (e || new HideWorldEntityAndLevelPlayGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HideWorldEntityAndLevelPlayGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHideWorldEntityAndLevelPlayGroup(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HideWorldEntityAndLevelPlayGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new HideWorldEntityAndLevelPlayGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class HideWorldEntityAndLevelPlayGroup {
     }
     hideRangeEntitiesArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     excludeEntities(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -42,7 +47,9 @@ class HideWorldEntityAndLevelPlayGroup {
     }
     excludeEntitiesArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     excludeLevelPlays(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -54,7 +61,9 @@ class HideWorldEntityAndLevelPlayGroup {
     }
     excludeLevelPlaysArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     appendEntities(t) {
         var e = this.bb.__offset(this.bb_pos, 12);
@@ -66,7 +75,9 @@ class HideWorldEntityAndLevelPlayGroup {
     }
     appendEntitiesArray() {
         var t = this.bb.__offset(this.bb_pos, 12);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     appendLevelPlays(t) {
         var e = this.bb.__offset(this.bb_pos, 14);
@@ -78,7 +89,9 @@ class HideWorldEntityAndLevelPlayGroup {
     }
     appendLevelPlaysArray() {
         var t = this.bb.__offset(this.bb_pos, 14);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startHideWorldEntityAndLevelPlayGroup(t) {
         t.startObject(6)
@@ -145,7 +158,12 @@ class HideWorldEntityAndLevelPlayGroup {
         return t.endObject()
     }
     static createHideWorldEntityAndLevelPlayGroup(t, e, i, s, r, n, a) {
-        return HideWorldEntityAndLevelPlayGroup.startHideWorldEntityAndLevelPlayGroup(t), HideWorldEntityAndLevelPlayGroup.addType(t, e), HideWorldEntityAndLevelPlayGroup.addHideRangeEntities(t, i), HideWorldEntityAndLevelPlayGroup.addExcludeEntities(t, s), HideWorldEntityAndLevelPlayGroup.addExcludeLevelPlays(t, r), HideWorldEntityAndLevelPlayGroup.addAppendEntities(t, n), HideWorldEntityAndLevelPlayGroup.addAppendLevelPlays(t, a), HideWorldEntityAndLevelPlayGroup.endHideWorldEntityAndLevelPlayGroup(t)
+        return HideWorldEntityAndLevelPlayGroup.startHideWorldEntityAndLevelPlayGroup(t),
+            HideWorldEntityAndLevelPlayGroup.addType(t, e), HideWorldEntityAndLevelPlayGroup.addHideRangeEntities(t,
+                i), HideWorldEntityAndLevelPlayGroup.addExcludeEntities(t, s), HideWorldEntityAndLevelPlayGroup
+            .addExcludeLevelPlays(t, r), HideWorldEntityAndLevelPlayGroup.addAppendEntities(t, n),
+            HideWorldEntityAndLevelPlayGroup.addAppendLevelPlays(t, a), HideWorldEntityAndLevelPlayGroup
+            .endHideWorldEntityAndLevelPlayGroup(t)
     }
 }
 exports.HideWorldEntityAndLevelPlayGroup = HideWorldEntityAndLevelPlayGroup;

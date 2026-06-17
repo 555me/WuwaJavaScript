@@ -30,7 +30,9 @@ function unionListToUnionPostAkEvent(t, e, n) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.PostAkEventGlobal = 1] = "PostAkEventGlobal", t[t.PostAkEventTargeted = 2] = "PostAkEventTargeted"
-}(UnionPostAkEvent = exports.UnionPostAkEvent || (exports.UnionPostAkEvent = {})), exports.unionToUnionPostAkEvent = unionToUnionPostAkEvent, exports.unionListToUnionPostAkEvent = unionListToUnionPostAkEvent;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.PostAkEventGlobal = 1] = "PostAkEventGlobal", t[t.PostAkEventTargeted = 2] =
+        "PostAkEventTargeted"
+}(UnionPostAkEvent = exports.UnionPostAkEvent || (exports.UnionPostAkEvent = {})), exports.unionToUnionPostAkEvent =
+    unionToUnionPostAkEvent, exports.unionListToUnionPostAkEvent = unionListToUnionPostAkEvent;
 //# sourceMappingURL=union-post-ak-event.js.map

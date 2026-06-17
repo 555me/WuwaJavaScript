@@ -11,10 +11,12 @@ class FightMusicSwitchByTag {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFightMusicSwitchByTag(t, i) {
-        return (i || new FightMusicSwitchByTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FightMusicSwitchByTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFightMusicSwitchByTag(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FightMusicSwitchByTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FightMusicSwitchByTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     fightMusic(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class FightMusicSwitchByTag {
         return t.endObject()
     }
     static createFightMusicSwitchByTag(t, i, s) {
-        return FightMusicSwitchByTag.startFightMusicSwitchByTag(t), FightMusicSwitchByTag.addFightMusic(t, i), FightMusicSwitchByTag.addActivateTag(t, s), FightMusicSwitchByTag.endFightMusicSwitchByTag(t)
+        return FightMusicSwitchByTag.startFightMusicSwitchByTag(t), FightMusicSwitchByTag.addFightMusic(t, i),
+            FightMusicSwitchByTag.addActivateTag(t, s), FightMusicSwitchByTag.endFightMusicSwitchByTag(t)
     }
 }
 exports.FightMusicSwitchByTag = FightMusicSwitchByTag;

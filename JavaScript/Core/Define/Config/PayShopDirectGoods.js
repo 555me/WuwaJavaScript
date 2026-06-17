@@ -16,7 +16,8 @@ class PayShopDirectGoods {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsPayShopDirectGoods(t, s) {
-        return (s || new PayShopDirectGoods).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PayShopDirectGoods)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     goodsid() {
         var t = this.J7.__offset(this.z7, 4);

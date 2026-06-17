@@ -12,7 +12,9 @@ class SwitchRef {
         return this.Cbo
     }
     set State(t) {
-        this.OC?.IsValid() ? this.Cbo !== t && (this.Cbo = t, AudioSystem_1.AudioSystem.SetSwitch(this.hs, this.State, this.OC)) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 56, "[Core.SwitchRef] 绑定对象无效", ["Group", this.hs])
+        this.OC?.IsValid() ? this.Cbo !== t && (this.Cbo = t, AudioSystem_1.AudioSystem.SetSwitch(this.hs, this
+            .State, this.OC)) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 56,
+            "[Core.SwitchRef] 绑定对象无效", ["Group", this.hs])
     }
     Bind(t) {
         this.OC = t, AudioSystem_1.AudioSystem.SetSwitch(this.hs, this.State, this.OC)

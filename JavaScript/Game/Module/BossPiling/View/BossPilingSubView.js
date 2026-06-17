@@ -18,7 +18,10 @@ class BossPilingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             UiManager_1.UiManager.OpenView("BossPilingTaskView")
         }, this.iGu = () => {
             var e;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("BossPilingMainView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BossPilingQuestClicked, !0), UiManager_1.UiManager.OpenView("QuestView", e))
+            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView(
+                "BossPilingMainView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(),
+                LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                    .BossPilingQuestClicked, !0), UiManager_1.UiManager.OpenView("QuestView", e))
         }
     }
     OnRegisterComponent() {
@@ -29,15 +32,27 @@ class BossPilingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [],
-            e = (this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), e.push(this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.BtnReward = new ButtonItem_1.ButtonItem(this.GetItem(1)), await Promise.all(e), this.CommonInfoPanel.SetClickFunc(this.iGu), ModelManager_1.ModelManager.BossPilingModel.GetActivityData().CheckLevelRedDot()),
-            e = (this.CommonInfoPanel.SetFunctionRedDotVisible(e), this.ActivityBaseData.GetPreGuideQuestFinishState() ? "BossPilingActivity_Go" : "JumpToQuestText");
+            e = (this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this
+                .CommonInfoPanel.SetData(this.ActivityBaseData), e.push(this.CommonInfoPanel
+                    .CreateThenShowByActorAsync(this.GetItem(0)
+                        .GetOwner())), this.BtnReward = new ButtonItem_1.ButtonItem(this.GetItem(1)),
+                await Promise.all(e), this.CommonInfoPanel.SetClickFunc(this.iGu), ModelManager_1.ModelManager
+                .BossPilingModel.GetActivityData()
+                .CheckLevelRedDot()),
+            e = (this.CommonInfoPanel.SetFunctionRedDotVisible(e), this.ActivityBaseData
+                .GetPreGuideQuestFinishState() ? "BossPilingActivity_Go" : "JumpToQuestText");
         this.CommonInfoPanel.SetBtnText(e), this.BtnReward.SetFunction(this.K4g)
     }
     OnRefreshView() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ActivityBaseData.Id), this.CommonInfoPanel?.OnRefreshView();
-        var e = ModelManager_1.ModelManager.BossPilingModel.GetActivityData().CheckLevelRedDot();
-        this.CommonInfoPanel.SetFunctionRedDotVisible(e), this.BtnReward.SetUiActive(this.ActivityBaseData?.IsUnLock() ?? !1), this.BtnReward.UnBindRedDot(), this.BtnReward.BindRedDot("BossPilingReward");
-        e = ModelManager_1.ModelManager.BossPilingModel.GetActivityData().GetTaskNumState();
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this
+            .ActivityBaseData.Id), this.CommonInfoPanel?.OnRefreshView();
+        var e = ModelManager_1.ModelManager.BossPilingModel.GetActivityData()
+            .CheckLevelRedDot();
+        this.CommonInfoPanel.SetFunctionRedDotVisible(e), this.BtnReward.SetUiActive(this.ActivityBaseData
+            ?.IsUnLock() ?? !1), this.BtnReward.UnBindRedDot(), this.BtnReward.BindRedDot(
+            "BossPilingReward");
+        e = ModelManager_1.ModelManager.BossPilingModel.GetActivityData()
+            .GetTaskNumState();
         this.BtnReward.SetText(e[0] + "/" + e[1])
     }
     OnBeforeHide() {

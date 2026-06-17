@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configActivityPermanentFilterB
     CONFIG_STAT_PREFIX = "configActivityPermanentFilterById.GetConfig(";
 exports.configActivityPermanentFilterById = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (t, i = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,19 @@ exports.configActivityPermanentFilterById = {
             if (i) {
                 var e = KEY_PREFIX + `#${t})`;
                 const r = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (r) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                if (r) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), r
             }
-            if (o = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", t])) {
+            if (o = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", t])) {
                 e = void 0;
                 if ([o, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", t]), o) {
-                    const r = ActivityPermanentFilter_1.ActivityPermanentFilter.getRootAsActivityPermanentFilter(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return i && (o = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(o, r)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                    const r = ActivityPermanentFilter_1.ActivityPermanentFilter
+                        .getRootAsActivityPermanentFilter(new byte_buffer_1.ByteBuffer(new Uint8Array(e
+                            .buffer)));
+                    return i && (o = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(o, r)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

@@ -15,14 +15,16 @@ const UE = require("ue"),
     TimePointRewardItem_1 = require("./TimePointRewardItem");
 class ActivitySubViewTimePointReward extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityTimePointRewardData = void 0, this.LNe = void 0, this.Tei = void 0, this.iJs = void 0, this.sGe = () => {
-            var e = new TimePointRewardItem_1.TimePointRewardItem;
-            return e.OnClickToGet = this.rJs, e
-        }, this.wNe = e => {
-            this.ActivityBaseData.Id === e && this.Z3e()
-        }, this.rJs = e => {
-            ActivityTimePointRewardController_1.ActivityTimePointRewardController.GetRewardById(this.ActivityTimePointRewardData.Id, e)
-        }
+        super(...arguments), this.ActivityTimePointRewardData = void 0, this.LNe = void 0, this.Tei = void 0,
+            this.iJs = void 0, this.sGe = () => {
+                var e = new TimePointRewardItem_1.TimePointRewardItem;
+                return e.OnClickToGet = this.rJs, e
+            }, this.wNe = e => {
+                this.ActivityBaseData.Id === e && this.Z3e()
+            }, this.rJs = e => {
+                ActivityTimePointRewardController_1.ActivityTimePointRewardController.GetRewardById(this
+                    .ActivityTimePointRewardData.Id, e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -39,13 +41,19 @@ class ActivitySubViewTimePointReward extends ActivitySubViewBase_1.ActivitySubVi
     async OnBeforeStartAsync() {
         var e = [],
             i = this.GetItem(0),
-            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, e.push(this.LNe.CreateThenShowByActorAsync(i.GetOwner())), this.Tei = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.sGe), ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetConfigByActivityId(this.ActivityBaseData.Id));
-        this.iJs = new UiPanelBase_1.UiPanelBase, e.push(this.iJs.CreateThenShowByResourceIdAsync(i.UiPrefab, this.GetItem(4))), await Promise.all(e)
+            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, e.push(this.LNe
+                    .CreateThenShowByActorAsync(i.GetOwner())), this.Tei = new GenericLayout_1.GenericLayout(
+                    this.GetHorizontalLayout(2), this.sGe), ConfigManager_1.ConfigManager
+                .ActivityTimePointRewardConfig.GetConfigByActivityId(this.ActivityBaseData.Id));
+        this.iJs = new UiPanelBase_1.UiPanelBase, e.push(this.iJs.CreateThenShowByResourceIdAsync(i.UiPrefab,
+            this.GetItem(4))), await Promise.all(e)
     }
     OnStart() {
         var e = this.ActivityTimePointRewardData.LocalConfig,
-            i = (this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), !StringUtils_1.StringUtils.IsEmpty(e?.DescTheme)),
-            i = (this.LNe.SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(e.DescTheme), this.GetText(1)),
+            i = (this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this
+                .ActivityBaseData.GetTitle()), !StringUtils_1.StringUtils.IsEmpty(e?.DescTheme)),
+            i = (this.LNe.SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(e.DescTheme), this.GetText(
+                1)),
             t = !StringUtils_1.StringUtils.IsEmpty(e?.Desc);
         i.SetUIActive(t), t && i.ShowTextNew(e.Desc)
     }

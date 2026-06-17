@@ -11,7 +11,8 @@ const UE = require("ue"),
     GeneralLogicTreeUtil_1 = require("../GeneralLogicTreeUtil");
 class BehaviorTreeSuspendComponent {
     constructor(e, t) {
-        this.$mt = BigInt(0), this.Yre = void 0, this._Qt = void 0, this.Wjs = 0, this.Yre = t, this._Qt = [], this.$mt = e
+        this.$mt = BigInt(0), this.Yre = void 0, this._Qt = void 0, this.Wjs = 0, this.Yre = t, this._Qt = [], this
+            .$mt = e
     }
     GetSuspendType() {
         return this.Wjs ? 2 == (2 & this.Wjs) ? 2 : 1 == (1 & this.Wjs) ? 1 : 0 : 0
@@ -47,7 +48,8 @@ class BehaviorTreeSuspendComponent {
                 var s = MathUtils_1.MathUtils.LongToBigInt(n.w5n),
                     s = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(s);
                 let e = "";
-                s && (s = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetLogicTreeContainer(s.BtType, s.TreeConfigId), e = s.Name), this._Qt.push({
+                s && (s = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetLogicTreeContainer(s.BtType, s
+                    .TreeConfigId), e = s.Name), this._Qt.push({
                     ResourceName: n.qEs,
                     QuestName: e,
                     TreeIncId: MathUtils_1.MathUtils.LongToBigInt(n.w5n)
@@ -55,11 +57,15 @@ class BehaviorTreeSuspendComponent {
             }
             this.Yre.AddTag(9);
             t = this.GetSuspendType();
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.$mt, e, t), EventSystem_1.EventSystem.EmitWithTarget(this.Yre, EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.$mt, e, t)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.$mt, e, t),
+                EventSystem_1.EventSystem.EmitWithTarget(this.Yre, EventDefine_1.EEventName.GeneralLogicTreeSuspend,
+                    this.$mt, e, t)
         }
     }
     ClearOccupations() {
-        this._Qt.splice(0, this._Qt.length), this.Yre.RemoveTag(9), this.Yre.RemoveTag(10), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend, this.$mt), EventSystem_1.EventSystem.EmitWithTarget(this.Yre, EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend, this.$mt)
+        this._Qt.splice(0, this._Qt.length), this.Yre.RemoveTag(9), this.Yre.RemoveTag(10), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend, this.$mt), EventSystem_1
+            .EventSystem.EmitWithTarget(this.Yre, EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend, this.$mt)
     }
 }
 exports.BehaviorTreeSuspendComponent = BehaviorTreeSuspendComponent;

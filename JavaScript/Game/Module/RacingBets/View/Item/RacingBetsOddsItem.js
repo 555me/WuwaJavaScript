@@ -20,7 +20,11 @@ class RacingBetsOddsItem extends UiPanelBase_1.UiPanelBase {
         this.RefreshUi(this.ITc, this.on1, this.aM1)
     }
     RefreshUi(s, e, t) {
-        this.ITc = s, this.on1 = e, this.aM1 = t, this.IsShowOrShowing && (this.GetArtText(0).SetText(s.toString()), this.GetArtText(1).SetText(e.toString()), this.GetItem(2).SetUIActive(0 < e), this.GetItem(3).SetUIActive(t))
+        this.ITc = s, this.on1 = e, this.aM1 = t, this.IsShowOrShowing && (this.GetArtText(0)
+            .SetText(s.toString()), this.GetArtText(1)
+            .SetText(e.toString()), this.GetItem(2)
+            .SetUIActive(0 < e), this.GetItem(3)
+            .SetUIActive(t))
     }
     SetItemOffset(s) {
         this.RootItem?.SetAnchorOffset(s)

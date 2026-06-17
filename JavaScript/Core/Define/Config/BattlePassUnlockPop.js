@@ -18,19 +18,23 @@ class BattlePassUnlockPop {
         return this.unlocktext()
     }
     get UnlockReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.unlockrewardLength(), this.unlockrewardKey, this.unlockrewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.unlockrewardLength(), this.unlockrewardKey, this
+            .unlockrewardValue, this)
     }
     unlockrewardKey(t) {
-        return this.unlockreward(t)?.key()
+        return this.unlockreward(t)
+            ?.key()
     }
     unlockrewardValue(t) {
-        return this.unlockreward(t)?.value()
+        return this.unlockreward(t)
+            ?.value()
     }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsBattlePassUnlockPop(t, s) {
-        return (s || new BattlePassUnlockPop).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new BattlePassUnlockPop)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     tpyeid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -39,19 +43,22 @@ class BattlePassUnlockPop {
     unlocktitle(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     unlocktext(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetUnlockrewardAt(t, s) {
         return this.unlockreward(t)
     }
     unlockreward(t, s) {
         var e = this.J7.__offset(this.z7, 10);
-        return e ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     unlockrewardLength() {
         var t = this.J7.__offset(this.z7, 10);

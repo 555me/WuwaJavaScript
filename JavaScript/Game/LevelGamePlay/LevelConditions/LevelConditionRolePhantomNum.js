@@ -21,7 +21,9 @@ class LevelConditionRolePhantomNum extends LevelGeneralBase_1.LevelConditionBase
         return !1
     }
     mLe(e, r, a) {
-        return !!ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e) && this.CheckCompareValue(a, ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e).GetEquippedNum(), r)
+        return !!ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e) && this.CheckCompareValue(a,
+            ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e)
+            .GetEquippedNum(), r)
     }
 }
 exports.LevelConditionRolePhantomNum = LevelConditionRolePhantomNum;

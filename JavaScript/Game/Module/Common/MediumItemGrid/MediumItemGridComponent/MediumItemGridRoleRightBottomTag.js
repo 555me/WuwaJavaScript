@@ -15,7 +15,9 @@ class MediumItemGridRoleRightBottomTag extends MediumItemGridComponent_1.MediumI
         return "UiItem_ItemTeanTag"
     }
     OnRefresh(e) {
-        this.GetItem(0).SetUIActive(e.IsRecommendRole), this.GetItem(1).SetUIActive(e.IsTrialRole), this.SetActive(e.IsRecommendRole || e.IsTrialRole)
+        this.GetItem(0)
+            .SetUIActive(e.IsRecommendRole), this.GetItem(1)
+            .SetUIActive(e.IsTrialRole), this.SetActive(e.IsRecommendRole || e.IsTrialRole)
     }
 }
 exports.MediumItemGridRoleRightBottomTag = MediumItemGridRoleRightBottomTag;

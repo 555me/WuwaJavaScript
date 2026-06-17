@@ -19,18 +19,21 @@ const UE = require("ue"),
     ActivityNewPlayerSupportTaskItem_1 = require("./ActivityNewPlayerSupportTaskItem");
 class ActivityNewPlayerSupportSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.Kqf = void 0, this.dNe = !1, this.Ftl = "", this.A5f = "", this.qoh = void 0, this.mQf = void 0, this.Xqf = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.OpenTrialRoleView()
-        }, this.I_1 = () => new ActivityNewPlayerSupportTaskItem_1.ActivityNewPlayerSupportTaskItem, this.Ymf = () => {
-            this.Yqf()
-        }, this.zqf = () => {
-            this.Jqf()
-        }, this.gQf = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
-                SubView: 3,
-                OpenType: 1
-            })
-        }
+        super(...arguments), this.CNe = void 0, this.Kqf = void 0, this.dNe = !1, this.Ftl = "", this.A5f = "",
+            this.qoh = void 0, this.mQf = void 0, this.Xqf = () => {
+                ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController
+                    ?.OpenTrialRoleView()
+            }, this.I_1 = () => new ActivityNewPlayerSupportTaskItem_1.ActivityNewPlayerSupportTaskItem, this
+            .Ymf = () => {
+                this.Yqf()
+            }, this.zqf = () => {
+                this.Jqf()
+            }, this.gQf = () => {
+                UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
+                    SubView: 3,
+                    OpenType: 1
+                })
+            }
     }
     OnSetData() {
         this.CNe = this.ActivityBaseData
@@ -58,25 +61,40 @@ class ActivityNewPlayerSupportSubView extends ActivitySubViewBase_1.ActivitySubV
         ]
     }
     async OnBeforeStartAsync() {
-        this.mQf = new ActivityNewPlayerSupportEntranceItem, this.mQf.SetEntranceFunc(this.gQf), await this.mQf.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.mQf.BindRedDot("RedDotNewPlayerSupportAdventure")
+        this.mQf = new ActivityNewPlayerSupportEntranceItem, this.mQf.SetEntranceFunc(this.gQf), await this.mQf
+            .CreateThenShowByActorAsync(this.GetItem(6)
+                .GetOwner()), this.mQf.BindRedDot("RedDotNewPlayerSupportAdventure")
     }
     OnStart() {
-        this.Ftl = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"), this.A5f = CommonParamById_1.configCommonParamById.GetStringConfig("NewPlayerSupportTrialRoleChosenDesc"), this.qoh = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9), this.I_1), this.Kqf = this.GetText(1), this.dNe = 0 !== this.CNe.EndShowTime, this.Kqf.SetUIActive(this.dNe), this.GetText(0).SetText(this.CNe.GetTitle()), this.GetText(2).SetText(this.CNe.GetDesc()), RedDotController_1.RedDotController.BindRedDot("RedDotNewPlayerSupportTrialRoleEntrance", this.GetItem(12))
+        this.Ftl = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"), this.A5f =
+            CommonParamById_1.configCommonParamById.GetStringConfig("NewPlayerSupportTrialRoleChosenDesc"), this
+            .qoh = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9), this.I_1), this.Kqf = this
+            .GetText(1), this.dNe = 0 !== this.CNe.EndShowTime, this.Kqf.SetUIActive(this.dNe), this.GetText(0)
+            .SetText(this.CNe.GetTitle()), this.GetText(2)
+            .SetText(this.CNe.GetDesc()), RedDotController_1.RedDotController.BindRedDot(
+                "RedDotNewPlayerSupportTrialRoleEntrance", this.GetItem(12))
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("RedDotNewPlayerSupportTrialRoleEntrance", this.GetItem(12))
+        RedDotController_1.RedDotController.UnBindGivenUi("RedDotNewPlayerSupportTrialRoleEntrance", this
+            .GetItem(12))
     }
     OnBeforeShow() {
-        this.Jqf(), this.Yqf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportEntranceRedDotUpdate)
+        this.Jqf(), this.Yqf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnActivityNewPlayerSupportEntranceRedDotUpdate)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityNewPlayerSupportTaskUpdate, this.Ymf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityNewPlayerSupportCurTrialRoleChange, this.zqf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityNewPlayerSupportTaskUpdate, this.Ymf),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityNewPlayerSupportCurTrialRoleChange,
+                this.zqf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityNewPlayerSupportTaskUpdate, this.Ymf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityNewPlayerSupportCurTrialRoleChange, this.zqf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityNewPlayerSupportTaskUpdate, this
+            .Ymf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .OnActivityNewPlayerSupportCurTrialRoleChange, this.zqf)
     }
     OnRefreshView() {
-        this.Jqf(), this.Yqf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportEntranceRedDotUpdate)
+        this.Jqf(), this.Yqf(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnActivityNewPlayerSupportEntranceRedDotUpdate)
     }
     pNe(e) {
         this.dNe !== e && (this.dNe = e, this.Kqf.SetUIActive(e))
@@ -86,7 +104,8 @@ class ActivityNewPlayerSupportSubView extends ActivitySubViewBase_1.ActivitySubV
         this.pNe(e), e && this.Kqf.SetText(t)
     }
     D5f() {
-        return this.CNe.CheckIfInShowTime() ? [!0, ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.EndShowTime, this.Ftl)] : [!1, ""]
+        return this.CNe.CheckIfInShowTime() ? [!0, ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(
+            this.CNe.EndShowTime, this.Ftl)] : [!1, ""]
     }
     OnTimer(e) {
         this.fNe()
@@ -100,9 +119,15 @@ class ActivityNewPlayerSupportSubView extends ActivitySubViewBase_1.ActivitySubV
             s = (r.SetUIActive(t), this.GetText(13)),
             n = (s.SetUIActive(!t), this.GetItem(14)),
             o = this.GetItem(15);
-        t ? (e = (t = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetRoleConfigByTrialRoleId(e.TrialRoleId)).FormationRoleCard, this.SetTextureByPath(e, i, void 0, () => {
-            i.SetSizeFromTexture()
-        }), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) ?? "", t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.A5f) ?? "", r.SetText(e + ` <color=#e6efff><size=-6>${t}</size></color>`), LguiUtil_1.LguiUtil.SetLocalTextNew(s, this.A5f), n.SetUIActive(!1), o.SetUIActive(!1)) : (r = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(), n.SetUIActive(1 === r), o.SetUIActive(0 === r), LguiUtil_1.LguiUtil.SetLocalTextNew(s, "PrefabTextItem_436156489_Text"))
+        t ? (e = (t = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetRoleConfigByTrialRoleId(e.TrialRoleId))
+            .FormationRoleCard, this.SetTextureByPath(e, i, void 0, () => {
+                i.SetSizeFromTexture()
+            }), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) ?? "", t = MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew(this.A5f) ?? "", r.SetText(e +
+                ` <color=#e6efff><size=-6>${t}</size></color>`), LguiUtil_1.LguiUtil.SetLocalTextNew(s, this
+                .A5f), n.SetUIActive(!1), o.SetUIActive(!1)) : (r = ModelManager_1.ModelManager
+            .PlayerInfoModel.GetPlayerGender(), n.SetUIActive(1 === r), o.SetUIActive(0 === r), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(s, "PrefabTextItem_436156489_Text"))
     }
     Yqf() {
         var t = this.CNe?.GetTaskDataList();
@@ -118,7 +143,10 @@ class ActivityNewPlayerSupportSubView extends ActivitySubViewBase_1.ActivitySubV
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         var t, i, e = e[0];
-        if ("NewPlayer_Award" === e || e.includes("NewPlayer_AwardSlot")) return i = (t = this.qoh?.GetLayoutItemByIndex(0))?.GetReceiveBtn(), "NewPlayer_Award" === e ? i ? [i, i] : void 0 : (e = t?.GetGuideUiItem("0")) && i ? [i, e] : void 0
+        if ("NewPlayer_Award" === e || e.includes("NewPlayer_AwardSlot")) return i = (t = this.qoh
+                ?.GetLayoutItemByIndex(0))
+            ?.GetReceiveBtn(), "NewPlayer_Award" === e ? i ? [i, i] : void 0 : (e = t?.GetGuideUiItem(
+            "0")) && i ? [i, e] : void 0
     }
 }
 exports.ActivityNewPlayerSupportSubView = ActivityNewPlayerSupportSubView;
@@ -138,7 +166,8 @@ class ActivityNewPlayerSupportEntranceItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeDestroy() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2)), this.l4e = void 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2)), this.l4e =
+            void 0)
     }
     SetEntranceFunc(e) {
         this.vQf = e

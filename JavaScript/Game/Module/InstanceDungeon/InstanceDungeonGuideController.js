@@ -39,7 +39,8 @@ class InstanceDungeonGuideController extends ControllerBase_1.ControllerBase {
                 UiManager_1.UiManager.OpenView("InstanceDungeonGuideView");
                 break;
             case 3:
-                UiManager_1.UiManager.IsViewShow("GuideTutorialTipsView") || GuideController_1.GuideController.TryStartGuide(n);
+                UiManager_1.UiManager.IsViewShow("GuideTutorialTipsView") || GuideController_1.GuideController
+                    .TryStartGuide(n);
                 break;
             case 4:
                 UiManager_1.UiManager.OpenView("RoleIntroductionView", n)
@@ -49,7 +50,9 @@ class InstanceDungeonGuideController extends ControllerBase_1.ControllerBase {
         return 0 !== ModelManager_1.ModelManager.InstanceDungeonGuideModel.GetCurrentInstanceDungeonGuideType()
     }
 }
-exports.InstanceDungeonGuideController = InstanceDungeonGuideController, (_a = InstanceDungeonGuideController).nye = () => {
-    ModelManager_1.ModelManager.InstanceDungeonGuideModel.RefreshCurrentDungeonGuide(), ModelManager_1.ModelManager.InstanceDungeonGuideModel.GetHaveGuide() && _a.StartReplayGuide()
-};
+exports.InstanceDungeonGuideController = InstanceDungeonGuideController, (_a = InstanceDungeonGuideController)
+    .nye = () => {
+        ModelManager_1.ModelManager.InstanceDungeonGuideModel.RefreshCurrentDungeonGuide(), ModelManager_1.ModelManager
+            .InstanceDungeonGuideModel.GetHaveGuide() && _a.StartReplayGuide()
+    };
 //# sourceMappingURL=InstanceDungeonGuideController.js.map

@@ -8,7 +8,8 @@ class NetInfo {
         return NetInfo.iY
     }
     static SetRttMs(t) {
-        t < NetInfo.iY ? NetInfo.iY = t : NetInfo.iY = .9 * NetInfo.iY + .1 * t, PerfSight_1.PerfSight.IsEnable && PerfSight_1.PerfSight.PostNetworkLatency(t)
+        t < NetInfo.iY ? NetInfo.iY = t : NetInfo.iY = .9 * NetInfo.iY + .1 * t, PerfSight_1.PerfSight.IsEnable &&
+            PerfSight_1.PerfSight.PostNetworkLatency(t)
     }
     static get LoginTraceId() {
         return NetInfo.CEi
@@ -58,5 +59,7 @@ class NetInfo {
     static set DisableCrc(t) {
         this.TGd = t
     }
-}(exports.NetInfo = NetInfo).iY = 0, NetInfo.CEi = void 0, NetInfo.svu = void 0, NetInfo.HbC = void 0, NetInfo.jbC = void 0, NetInfo.hvu = void 0, NetInfo._vu = 0, NetInfo.uvu = 0, NetInfo.TGd = !1, NetInfo.TcpMaxRetry = 1;
+}(exports.NetInfo = NetInfo)
+.iY = 0, NetInfo.CEi = void 0, NetInfo.svu = void 0, NetInfo.HbC = void 0, NetInfo.jbC = void 0, NetInfo.hvu = void 0,
+    NetInfo._vu = 0, NetInfo.uvu = 0, NetInfo.TGd = !1, NetInfo.TcpMaxRetry = 1;
 //# sourceMappingURL=NetInfo.js.map

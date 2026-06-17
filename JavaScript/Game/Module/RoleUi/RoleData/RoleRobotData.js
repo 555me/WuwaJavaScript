@@ -30,14 +30,16 @@ class RoleRobotData extends RoleDataBase_1.RoleDataBase {
     s_o() {
         var a = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(this.Id),
             e = this.GetSkillData(),
-            t = this.GetRoleConfig().SkillId,
+            t = this.GetRoleConfig()
+            .SkillId,
             r = this.GetRoleId(),
             i = ModelManager_1.ModelManager.RoleModel.ClientCheckRoleIsUpgradeLightMainRole(r);
         for (const l of e.GetSkillList()) {
             var n = this.__o(l.Id),
                 n = n < a.UnlockSkillLevel ? n : a.UnlockSkillLevel,
                 o = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndSkillId(t, l.Id);
-            (o || i) && (3 === o?.NodeType ? e.SetSkillLevel(l.Id, 0) : e.SetSkillLevel(l.Id, n), e.SetSkillReferenceMapBySkillId(l.Id))
+            (o || i) && (3 === o?.NodeType ? e.SetSkillLevel(l.Id, 0) : e.SetSkillLevel(l.Id, n), e
+                .SetSkillReferenceMapBySkillId(l.Id))
         }
         var s = new Map;
         for (const _ of a.UnlockSkillNodeList) this.z8g(t, _, s);
@@ -46,19 +48,23 @@ class RoleRobotData extends RoleDataBase_1.RoleDataBase {
     z8g(a, e, t) {
         var a = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(a, e),
             e = a?.NodeType;
-        4 !== e && 3 !== e || (e = a.Id, a = new SkillNodeDataInfo_1.SkillNodeDataInfo(e, !0, a.SkillId), t.set(e, a))
+        4 !== e && 3 !== e || (e = a.Id, a = new SkillNodeDataInfo_1.SkillNodeDataInfo(e, !0, a.SkillId), t.set(
+            e, a))
     }
     __o(a) {
-        a = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillLevelConfigList(a)), a.sort((a, e) => a.Id - e.Id), a = a[a.length - 1];
+        a = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.RoleSkillConfig
+            .GetSkillLevelConfigList(a)), a.sort((a, e) => a.Id - e.Id), a = a[a.length - 1];
         return a.SkillId
     }
     a_o() {
         var a = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(this.Id);
-        this.GetResonanceData().SetResonantChainGroupIndex(a.ResonanceLevel)
+        this.GetResonanceData()
+            .SetResonantChainGroupIndex(a.ResonanceLevel)
     }
     h_o() {
         var a = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(this.Id);
-        this.r_o = new WeaponTrialData_1.WeaponTrialData, this.r_o.SetTrialId(a.TrailWeapon), this.r_o.SetRoleId(this.Id)
+        this.r_o = new WeaponTrialData_1.WeaponTrialData, this.r_o.SetTrialId(a.TrailWeapon), this.r_o
+            .SetRoleId(this.Id)
     }
     l_o() {
         var t = this.GetPhantomData(),
@@ -67,10 +73,13 @@ class RoleRobotData extends RoleDataBase_1.RoleDataBase {
             var i = r.PhantomEquipList[a],
                 n = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetTrialPhantomPropConfig(i.Item2),
                 o = new PhantomTrialBattleData_1.PhantomTrialBattleData;
-            o.SetIncId(PhantomTrialBattleData_1.PhantomTrialBattleData.GenerateLocalUniqueId(this.GetRoleId(), a)), o.SetConfigId(i.Item1), o.SetPhantomLevel(n.Level), o.SetSlotIndex(a), o.SetFetterGroupId(n.FetterGroupId);
+            o.SetIncId(PhantomTrialBattleData_1.PhantomTrialBattleData.GenerateLocalUniqueId(this.GetRoleId(),
+                    a)), o.SetConfigId(i.Item1), o.SetPhantomLevel(n.Level), o.SetSlotIndex(a), o
+                .SetFetterGroupId(n.FetterGroupId);
             for (const g of n.MainProps) {
                 var s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetTrailPhantomPropItemById(g),
-                    l = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomGrowthValueByGrowthIdAndLevel(n.MainPropGrowth, n.Level),
+                    l = ConfigManager_1.ConfigManager.PhantomBattleConfig
+                    .GetPhantomGrowthValueByGrowthIdAndLevel(n.MainPropGrowth, n.Level),
                     l = AttributeModel_1.TipsDataTool.GetAttributeValue(s.Value, l, !1);
                 o.SetMainPropValue(s.Id, l, s.IsRatio)
             }
@@ -78,7 +87,8 @@ class RoleRobotData extends RoleDataBase_1.RoleDataBase {
                 var _ = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetTrailPhantomPropItemById(h);
                 o.SetSubPropValue(_.Id, _.Value, _.IsRatio)
             }
-            t.SetDataMap(a, o), ModelManager_1.ModelManager.PhantomBattleModel.SetRobotPhantomData(o.GetIncrId(), o)
+            t.SetDataMap(a, o), ModelManager_1.ModelManager.PhantomBattleModel.SetRobotPhantomData(o
+            .GetIncrId(), o)
         }
     }
     Cbl() {
@@ -86,13 +96,15 @@ class RoleRobotData extends RoleDataBase_1.RoleDataBase {
         0 < a.RoleSkin && this.SetRoleSkinId(a.RoleSkin)
     }
     GetRoleId() {
-        return ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(this.Id).ParentId
+        return ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(this.Id)
+            .ParentId
     }
     IsTrialRole() {
         return !0
     }
     GetName(a) {
-        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(this.GetRoleConfig().Name)
+        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(this.GetRoleConfig()
+            .Name)
     }
     SetName(a) {
         this.Name = a

@@ -11,10 +11,12 @@ class RogueReceiveReward {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRogueReceiveReward(e, t) {
-        return (t || new RogueReceiveReward).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RogueReceiveReward)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRogueReceiveReward(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RogueReceiveReward).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RogueReceiveReward)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     rogueRewardReceiveType(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class RogueReceiveReward {
         return e.endObject()
     }
     static createRogueReceiveReward(e, t) {
-        return RogueReceiveReward.startRogueReceiveReward(e), RogueReceiveReward.addRogueRewardReceiveType(e, t), RogueReceiveReward.endRogueReceiveReward(e)
+        return RogueReceiveReward.startRogueReceiveReward(e), RogueReceiveReward.addRogueRewardReceiveType(e, t),
+            RogueReceiveReward.endRogueReceiveReward(e)
     }
 }
 exports.RogueReceiveReward = RogueReceiveReward;

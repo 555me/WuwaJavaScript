@@ -6,7 +6,8 @@ const CommonFilter_1 = require("./CommonFilter");
 class SilentAreaDetectFilter extends CommonFilter_1.CommonFilter {
     constructor() {
         super(...arguments), this.iDt = e => {
-            return e.SilentAreaDetectionData ? e.SilentAreaDetectionData.Conf.Secondary : e.SilentAreaTitleData.TypeDescription
+            return e.SilentAreaDetectionData ? e.SilentAreaDetectionData.Conf.Secondary : e
+                .SilentAreaTitleData.TypeDescription
         }
     }
     OnInitFilterMap() {

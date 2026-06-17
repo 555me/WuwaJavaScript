@@ -19,7 +19,8 @@ class CircumScoreReward {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsCircumScoreReward(t, r) {
-        return (r || new CircumScoreReward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new CircumScoreReward)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

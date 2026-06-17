@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, n, o) {
+var __decorate = this && this.__decorate || function (e, t, n, o) {
     var r, a = arguments.length,
         c = a < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) c = Reflect.decorate(e, t, n, o);
     else
-        for (var s = e.length - 1; 0 <= s; s--)(r = e[s]) && (c = (a < 3 ? r(c) : 3 < a ? r(t, n, c) : r(t, n)) || c);
+        for (var s = e.length - 1; 0 <= s; s--)(r = e[s]) && (c = (a < 3 ? r(c) : 3 < a ? r(t, n, c) : r(t, n)) ||
+            c);
     return 3 < a && c && Object.defineProperty(t, n, c), c
 };
 Object.defineProperty(exports, "__esModule", {
@@ -21,5 +22,6 @@ let PawnInteractBaseComponent = class PawnInteractBaseComponent extends EntityCo
     }
     get OwnerActor() {}
 };
-PawnInteractBaseComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(132)], PawnInteractBaseComponent), exports.PawnInteractBaseComponent = PawnInteractBaseComponent;
+PawnInteractBaseComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(132)], PawnInteractBaseComponent),
+    exports.PawnInteractBaseComponent = PawnInteractBaseComponent;
 //# sourceMappingURL=PawnInteractBaseComponent.js.map

@@ -12,10 +12,12 @@ class UndergroundComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsUndergroundComponent(t, e) {
-        return (e || new UndergroundComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new UndergroundComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUndergroundComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new UndergroundComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new UndergroundComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -39,7 +41,8 @@ class UndergroundComponent {
     }
     stateInfo(t, e) {
         var r = this.bb.__offset(this.bb_pos, 12);
-        return r ? (e || new underground_state_info_js_1.UndergroundStateInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new underground_state_info_js_1.UndergroundStateInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     stateInfoLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -83,7 +86,10 @@ class UndergroundComponent {
         return t.endObject()
     }
     static createUndergroundComponent(t, e, r, n, s, o) {
-        return UndergroundComponent.startUndergroundComponent(t), UndergroundComponent.addDisabled(t, e), UndergroundComponent.addTestState(t, r), UndergroundComponent.addIsRestartPlayer(t, n), UndergroundComponent.addDestroyTag(t, s), UndergroundComponent.addStateInfo(t, o), UndergroundComponent.endUndergroundComponent(t)
+        return UndergroundComponent.startUndergroundComponent(t), UndergroundComponent.addDisabled(t, e),
+            UndergroundComponent.addTestState(t, r), UndergroundComponent.addIsRestartPlayer(t, n),
+            UndergroundComponent.addDestroyTag(t, s), UndergroundComponent.addStateInfo(t, o), UndergroundComponent
+            .endUndergroundComponent(t)
     }
 }
 exports.UndergroundComponent = UndergroundComponent;

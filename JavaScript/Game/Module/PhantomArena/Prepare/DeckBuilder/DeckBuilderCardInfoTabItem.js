@@ -29,10 +29,12 @@ class DeckBuilderCardInfoTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Pe = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.TabNameTextId)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0).SetToggleState(1, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(1, t)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleState(0, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(0, t)
     }
 }
 exports.DeckBuilderCardInfoTabItem = DeckBuilderCardInfoTabItem;

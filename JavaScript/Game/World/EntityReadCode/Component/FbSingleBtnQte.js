@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbQteCallback_1 = require("./FbQteCallback");
 class FbSingleBtnQte {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.jYh = !1, this.HYh = 0, this.WYh = !1, this.QYh = void 0, this.KYh = !1, this.$Yh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.jYh = !1, this.HYh = 0, this.WYh = !1, this
+            .QYh = void 0, this.KYh = !1, this.$Yh = void 0
     }
     static Create(t) {
         if (t) return new FbSingleBtnQte(t)
@@ -17,10 +18,12 @@ class FbSingleBtnQte {
         return this.jYh || (this.jYh = !0, this.HYh = this.FbDataInternal.qteId()), this.HYh
     }
     get SuccessCallback() {
-        return this.WYh || (this.WYh = !0, this.QYh = FbQteCallback_1.FbQteCallback.Create(this.FbDataInternal.successCallback())), this.QYh
+        return this.WYh || (this.WYh = !0, this.QYh = FbQteCallback_1.FbQteCallback.Create(this.FbDataInternal
+            .successCallback())), this.QYh
     }
     get FailureCallback() {
-        return this.KYh || (this.KYh = !0, this.$Yh = FbQteCallback_1.FbQteCallback.Create(this.FbDataInternal.failureCallback())), this.$Yh
+        return this.KYh || (this.KYh = !0, this.$Yh = FbQteCallback_1.FbQteCallback.Create(this.FbDataInternal
+            .failureCallback())), this.$Yh
     }
 }
 exports.FbSingleBtnQte = FbSingleBtnQte;

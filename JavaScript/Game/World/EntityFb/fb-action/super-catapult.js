@@ -12,10 +12,12 @@ class SuperCatapult {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsSuperCatapult(t, a) {
-        return (a || new SuperCatapult).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new SuperCatapult)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSuperCatapult(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new SuperCatapult).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new SuperCatapult)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class SuperCatapult {
     }
     param(t) {
         var a = this.bb.__offset(this.bb_pos, 6);
-        return a ? (t || new catapult_param_js_1.CatapultParam).__init(this.bb.__indirect(this.bb_pos + a), this.bb) : void 0
+        return a ? (t || new catapult_param_js_1.CatapultParam)
+            .__init(this.bb.__indirect(this.bb_pos + a), this.bb) : void 0
     }
     static startSuperCatapult(t) {
         t.startObject(2)

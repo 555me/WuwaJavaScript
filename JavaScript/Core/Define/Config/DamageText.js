@@ -62,16 +62,20 @@ class DamageText {
         return this.ispreload()
     }
     get OwnCommonDamageCurvePath() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.owncommondamagecurvepathLength(), this.owncommondamagecurvepath, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.owncommondamagecurvepathLength(), this
+            .owncommondamagecurvepath, this)
     }
     get OwnCriticalDamageCurvePath() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.owncriticaldamagecurvepathLength(), this.owncriticaldamagecurvepath, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.owncriticaldamagecurvepathLength(), this
+            .owncriticaldamagecurvepath, this)
     }
     get MonsterCommonDamageCurvePath() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.monstercommondamagecurvepathLength(), this.monstercommondamagecurvepath, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.monstercommondamagecurvepathLength(), this
+            .monstercommondamagecurvepath, this)
     }
     get MonsterCriticalDamageCurvePath() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.monstercriticaldamagecurvepathLength(), this.monstercriticaldamagecurvepath, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.monstercriticaldamagecurvepathLength(), this
+            .monstercriticaldamagecurvepath, this)
     }
     get UseForOptimization() {
         return this.useforoptimization()
@@ -86,7 +90,8 @@ class DamageText {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsDamageText(t, i) {
-        return (i || new DamageText).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DamageText)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -95,37 +100,44 @@ class DamageText {
     commonicon(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     criticon(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     critniagarapath(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     textcolor(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     strokecolor(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     crittextcolor(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     critstrokecolor(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     mindeviationx() {
         var t = this.J7.__offset(this.z7, 20);
@@ -146,27 +158,32 @@ class DamageText {
     owndamagesequence(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     owncriticaldamagesequence(t) {
         var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     monsterdamagesequence(t) {
         var i = this.J7.__offset(this.z7, 32),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     monstercriticaldamagesequence(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     damagetextsequence(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     ispreload() {
         var t = this.J7.__offset(this.z7, 38);
@@ -178,7 +195,8 @@ class DamageText {
     owncommondamagecurvepath(t, i) {
         var e = this.J7.__offset(this.z7, 40),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     owncommondamagecurvepathLength() {
         var t = this.J7.__offset(this.z7, 40);
@@ -190,7 +208,8 @@ class DamageText {
     owncriticaldamagecurvepath(t, i) {
         var e = this.J7.__offset(this.z7, 42),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     owncriticaldamagecurvepathLength() {
         var t = this.J7.__offset(this.z7, 42);
@@ -202,7 +221,8 @@ class DamageText {
     monstercommondamagecurvepath(t, i) {
         var e = this.J7.__offset(this.z7, 44),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     monstercommondamagecurvepathLength() {
         var t = this.J7.__offset(this.z7, 44);
@@ -214,7 +234,8 @@ class DamageText {
     monstercriticaldamagecurvepath(t, i) {
         var e = this.J7.__offset(this.z7, 46),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     monstercriticaldamagecurvepathLength() {
         var t = this.J7.__offset(this.z7, 46);
@@ -227,7 +248,8 @@ class DamageText {
     icon(t) {
         var i = this.J7.__offset(this.z7, 50),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     iconscale() {
         var t = this.J7.__offset(this.z7, 52);

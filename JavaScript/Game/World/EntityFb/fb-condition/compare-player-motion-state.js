@@ -12,10 +12,12 @@ class ComparePlayerMotionState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsComparePlayerMotionState(t, e) {
-        return (e || new ComparePlayerMotionState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ComparePlayerMotionState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsComparePlayerMotionState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ComparePlayerMotionState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ComparePlayerMotionState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class ComparePlayerMotionState {
     }
     onlinePlayerConditionTargetOptionType() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1.UnionOnlinePlayerConditionTarget.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1
+            .UnionOnlinePlayerConditionTarget.NONE
     }
     onlinePlayerConditionTargetOption(t) {
         var e = this.bb.__offset(this.bb_pos, 12);
@@ -59,7 +62,10 @@ class ComparePlayerMotionState {
         return t.endObject()
     }
     static createComparePlayerMotionState(t, e, o, i, a, r) {
-        return ComparePlayerMotionState.startComparePlayerMotionState(t), ComparePlayerMotionState.addType(t, e), ComparePlayerMotionState.addMotionState(t, o), ComparePlayerMotionState.addCompare(t, i), ComparePlayerMotionState.addOnlinePlayerConditionTargetOptionType(t, a), ComparePlayerMotionState.addOnlinePlayerConditionTargetOption(t, r), ComparePlayerMotionState.endComparePlayerMotionState(t)
+        return ComparePlayerMotionState.startComparePlayerMotionState(t), ComparePlayerMotionState.addType(t, e),
+            ComparePlayerMotionState.addMotionState(t, o), ComparePlayerMotionState.addCompare(t, i),
+            ComparePlayerMotionState.addOnlinePlayerConditionTargetOptionType(t, a), ComparePlayerMotionState
+            .addOnlinePlayerConditionTargetOption(t, r), ComparePlayerMotionState.endComparePlayerMotionState(t)
     }
 }
 exports.ComparePlayerMotionState = ComparePlayerMotionState;

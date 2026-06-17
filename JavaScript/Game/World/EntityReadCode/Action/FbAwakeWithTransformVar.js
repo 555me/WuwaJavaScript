@@ -15,7 +15,9 @@ class FbAwakeWithTransformVar {
     }
     get TransformVar() {
         var r, t;
-        return !this.z11 && (this.z11 = !0, r = this.FbDataInternal.transformVarType(), t = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(r)) && (this.J11 = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(r, this.FbDataInternal.transformVar(t))), this.J11
+        return !this.z11 && (this.z11 = !0, r = this.FbDataInternal.transformVarType(), t = UnionVarRefHelper_1
+            .UnionVarRefHelper.GetUnionVarRefObject(r)) && (this.J11 = UnionVarRefHelper_1.UnionVarRefHelper
+            .ReadUnionVarRef(r, this.FbDataInternal.transformVar(t))), this.J11
     }
 }
 exports.FbAwakeWithTransformVar = FbAwakeWithTransformVar;

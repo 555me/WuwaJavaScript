@@ -6,7 +6,8 @@ const AttributeDefine_1 = require("../../../Attribute/AttributeDefine"),
     PhantomBattleData_1 = require("../PhantomBattleData");
 class PhantomTrialBattleData extends PhantomBattleData_1.PhantomBattleData {
     constructor() {
-        super(...arguments), this.kVi = new Map, this.FVi = void 0, this.VVi = new Map, this.wVi = 0, this.HVi = 0
+        super(...arguments), this.kVi = new Map, this.FVi = void 0, this.VVi = new Map, this.wVi = 0, this.HVi =
+            0
     }
     SetMainPropValue(t, e, r) {
         e = new AttributeDefine_1.AttributeValueData(t, e, r);

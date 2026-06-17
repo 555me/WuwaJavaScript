@@ -48,7 +48,8 @@ class QuestTimeComponentConfig {
         return GameUtils_1.GameUtils.ConvertToArray(this.animmovepointLength(), this.animmovepoint, this)
     }
     get BranchFinishQuestNode() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.branchfinishquestnodeLength(), this.branchfinishquestnode, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.branchfinishquestnodeLength(), this.branchfinishquestnode,
+            this)
     }
     get OnGoingDesc() {
         return this.ongoingdesc()
@@ -66,7 +67,8 @@ class QuestTimeComponentConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsQuestTimeComponentConfig(t, i) {
-        return (i || new QuestTimeComponentConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new QuestTimeComponentConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -74,7 +76,8 @@ class QuestTimeComponentConfig {
     }
     location(t) {
         var i = this.J7.__offset(this.z7, 6);
-        return i ? (t || new IntVector2D_1.IntVector2D).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new IntVector2D_1.IntVector2D)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     type() {
         var t = this.J7.__offset(this.z7, 8);
@@ -90,7 +93,8 @@ class QuestTimeComponentConfig {
     componenticon(t, i) {
         var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     componenticonLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -99,44 +103,52 @@ class QuestTimeComponentConfig {
     componentqualityframe(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     componentqualityframehold(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     tipsqualitybg(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     tipstitle(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     tipsdesc(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     tipsarea(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     tipsstatusdesc(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetAnimmovepointAt(t, i) {
         return this.animmovepoint(t)
     }
     animmovepoint(t, i) {
         var s = this.J7.__offset(this.z7, 28);
-        return s ? (i || new IntVector2D_1.IntVector2D).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntVector2D_1.IntVector2D)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     animmovepointLength() {
         var t = this.J7.__offset(this.z7, 28);
@@ -155,12 +167,15 @@ class QuestTimeComponentConfig {
     }
     branchfinishquestnodeArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     ongoingdesc(t) {
         var i = this.J7.__offset(this.z7, 32),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     movespeed() {
         var t = this.J7.__offset(this.z7, 34);
@@ -173,7 +188,8 @@ class QuestTimeComponentConfig {
     headloopeffect(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.QuestTimeComponentConfig = QuestTimeComponentConfig;

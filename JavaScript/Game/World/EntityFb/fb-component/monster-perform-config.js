@@ -12,14 +12,17 @@ class MonsterPerformConfig {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsMonsterPerformConfig(t, o) {
-        return (o || new MonsterPerformConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new MonsterPerformConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMonsterPerformConfig(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new MonsterPerformConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new MonsterPerformConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     showOnDeathType() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_monster_show_on_death_config_js_1.UnionMonsterShowOnDeathConfig.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_monster_show_on_death_config_js_1
+            .UnionMonsterShowOnDeathConfig.NONE
     }
     showOnDeath(t) {
         var o = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,8 @@ class MonsterPerformConfig {
         return t.endObject()
     }
     static createMonsterPerformConfig(t, o, r) {
-        return MonsterPerformConfig.startMonsterPerformConfig(t), MonsterPerformConfig.addShowOnDeathType(t, o), MonsterPerformConfig.addShowOnDeath(t, r), MonsterPerformConfig.endMonsterPerformConfig(t)
+        return MonsterPerformConfig.startMonsterPerformConfig(t), MonsterPerformConfig.addShowOnDeathType(t, o),
+            MonsterPerformConfig.addShowOnDeath(t, r), MonsterPerformConfig.endMonsterPerformConfig(t)
     }
 }
 exports.MonsterPerformConfig = MonsterPerformConfig;

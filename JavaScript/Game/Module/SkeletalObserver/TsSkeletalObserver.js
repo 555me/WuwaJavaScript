@@ -15,13 +15,20 @@ class TsSkeletalObserver extends UE.Actor {
         this.Model = void 0
     }
     Init(e) {
-        this.SetTickableWhenPaused(!0), this.SetActorTickEnabled(!0), this.CustomTimeDilation = ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, UE.KuroRenderingRuntimeBPPluginBPLibrary.SetActorUISceneRendering(this, !0), this.UseWay = e, this.Model = UiModelSystem_1.UiModelSystem.CreateUiModelByUseWay(e, this), this.Model?.Init(), this.Model?.Start(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "TsSkeletalObserver Init", ["UseWay", this.UseWay])
+        this.SetTickableWhenPaused(!0), this.SetActorTickEnabled(!0), this.CustomTimeDilation = ModelManager_1
+            .ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, UE
+            .KuroRenderingRuntimeBPPluginBPLibrary.SetActorUISceneRendering(this, !0), this.UseWay = e, this
+            .Model = UiModelSystem_1.UiModelSystem.CreateUiModelByUseWay(e, this), this.Model?.Init(), this
+            .Model?.Start(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "TsSkeletalObserver Init",
+                ["UseWay", this.UseWay])
     }
     ReceiveTick(e) {
         this.Model?.Tick(e)
     }
     Destroy() {
-        this.Model?.End(), this.Model?.Clear(), this.Model = void 0, ActorSystem_1.ActorSystem.Put("TsSkeletalObserver.Destroy", this), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "TsSkeletalObserver Destroy", ["UseWay", this.UseWay])
+        this.Model?.End(), this.Model?.Clear(), this.Model = void 0, ActorSystem_1.ActorSystem.Put(
+            "TsSkeletalObserver.Destroy", this), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27,
+            "TsSkeletalObserver Destroy", ["UseWay", this.UseWay])
     }
 }
 exports.TsSkeletalObserver = TsSkeletalObserver, exports.default = TsSkeletalObserver;

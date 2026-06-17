@@ -18,19 +18,21 @@ const UE = require("ue"),
     PinballLevelInfoStarItem_1 = require("./PinballLevelInfoStarItem");
 class PinballLevelInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.SNC = void 0, this.$be = void 0, this.MNC = [], this.ucc = void 0, this.uVd = void 0, this.vke = () => {
-            return new PinballLevelInfoStarItem_1.PinballLevelInfoStarItem
-        }, this.W2e = () => {
-            var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = this.nmp, e
-        }, this.nmp = e => !!this.Pe && (this.Pe.RewardReceived ?? !1), this.ENC = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenMonsterDetailView(this.Pe.RealLevelId)
-        }, this.Qho = () => {
-            var e = {
-                LevelId: this.Pe.LevelId
-            };
-            UiManager_1.UiManager.OpenView("PinballFormationView", e)
-        }
+        super(...arguments), this.Pe = void 0, this.SNC = void 0, this.$be = void 0, this.MNC = [], this.ucc =
+            void 0, this.uVd = void 0, this.vke = () => {
+                return new PinballLevelInfoStarItem_1.PinballLevelInfoStarItem
+            }, this.W2e = () => {
+                var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+                return e.ShowReceivedCallBack = this.nmp, e
+            }, this.nmp = e => !!this.Pe && (this.Pe.RewardReceived ?? !1), this.ENC = () => {
+                ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenMonsterDetailView(this
+                    .Pe.RealLevelId)
+            }, this.Qho = () => {
+                var e = {
+                    LevelId: this.Pe.LevelId
+                };
+                UiManager_1.UiManager.OpenView("PinballFormationView", e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -64,14 +66,26 @@ class PinballLevelInfoPanel extends UiPanelBase_1.UiPanelBase {
         var e = new PinballLevelInfoScoreItem_1.PinballLevelInfoScoreItem,
             i = new PinballLevelInfoScoreItem_1.PinballLevelInfoScoreItem,
             t = new PinballLevelInfoScoreItem_1.PinballLevelInfoScoreItem;
-        this.ucc = new ButtonItem_1.ButtonItem, this.uVd = new ActivityFunctionalTypeA_1.FunctionalPanelConditionActivate, await Promise.all([e.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), i.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), t.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.ucc.CreateThenShowByActorAsync(this.GetButton(13).GetOwner()), this.uVd.CreateThenShowByActorAsync(this.GetItem(17).GetOwner())]), this.MNC.push(e, i, t), this.ucc.SetFunction(this.Qho), this.ucc.SetRedDotVisible(!1)
+        this.ucc = new ButtonItem_1.ButtonItem, this.uVd = new ActivityFunctionalTypeA_1
+            .FunctionalPanelConditionActivate, await Promise.all([e.CreateThenShowByActorAsync(this.GetItem(7)
+                .GetOwner()), i.CreateThenShowByActorAsync(this.GetItem(8)
+                .GetOwner()), t.CreateThenShowByActorAsync(this.GetItem(9)
+                .GetOwner()), this.ucc.CreateThenShowByActorAsync(this.GetButton(13)
+                .GetOwner()), this.uVd.CreateThenShowByActorAsync(this.GetItem(17)
+                .GetOwner())]), this.MNC.push(e, i, t), this.ucc.SetFunction(this.Qho), this.ucc
+            .SetRedDotVisible(!1)
     }
     OnStart() {
-        this.SNC = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10), this.W2e), this.$be = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(14), this.vke, this.GetItem(15).GetOwner())
+        this.SNC = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10), this
+            .W2e), this.$be = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(14), this.vke, this
+            .GetItem(15)
+            .GetOwner())
     }
     TZc(i) {
         var t = this.Pe.LevelScore ?? 0,
-            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Pinball_Level_Score", t), Array.from(i.keys()).sort((e, i) => e - i)),
+            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Pinball_Level_Score", t), Array.from(i
+                    .keys())
+                .sort((e, i) => e - i)),
             n = [this.GetSprite(5), this.GetSprite(6)];
         for (let e = 0; e < r.length; e++) {
             var s = r[e],
@@ -80,7 +94,8 @@ class PinballLevelInfoPanel extends UiPanelBase_1.UiPanelBase {
                 CurScore: t,
                 ConfigScore: s,
                 ConfigDropId: o
-            }), 0 !== e && (o = r[e - 1], s = Math.min(1, Math.max(0, (t - o) / (s - o))), n[e - 1].SetFillAmount(s))
+            }), 0 !== e && (o = r[e - 1], s = Math.min(1, Math.max(0, (t - o) / (s - o))), n[e - 1]
+                .SetFillAmount(s))
         }
     }
     INC(e, i) {
@@ -103,20 +118,35 @@ class PinballLevelInfoPanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         this.Pe = e;
-        var i, t, r, n, s, o, a, l, h = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e.LevelId);
-        h && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), h.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), h.Desc), a = this.GetText(2), l = this.GetVerticalLayout(14).RootUIComp, i = this.GetItem(16), t = this.GetItem(3), r = this.GetButton(13), n = this.GetText(18), s = this.GetText(19), o = this.GetTexture(20), a.SetUIActive(e.ShowDesc ?? !1), e.ShowDesc && !StringUtils_1.StringUtils.IsBlank(h.ScoreDesc) && LguiUtil_1.LguiUtil.SetLocalTextNew(a, h.ScoreDesc), l.SetUIActive(e.ShowStar ?? !1), e.ShowStar && void 0 !== e.LevelStarConditionIds && this.INC(e.LevelStarConditionIds, h.StarCond), i.SetUIActive(e.ShowReward ?? !1), e.ShowReward && (a = e.RewardDropId ?? h.FirstClearDropId, this.TNC(a)), t.SetUIActive(e.ShowScore ?? !1), e.ShowScore && this.TZc(h.ScoreLevelReward), e.RewardClearTitle && LguiUtil_1.LguiUtil.SetLocalTextNew(n, e.RewardClearTitle), s.SetUIActive(!1), o.SetUIActive(!1), l = e.LevelLock ?? !1, r.RootUIComp.SetUIActive(!l), this.uVd.SetUiActive(l), this.uVd.SetTextByText(e.LevelLockTexts ?? ""))
+        var i, t, r, n, s, o, a, l, h = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e
+            .LevelId);
+        h && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), h.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(1), h.Desc), a = this.GetText(2), l = this.GetVerticalLayout(14)
+            .RootUIComp, i = this.GetItem(16), t = this.GetItem(3), r = this.GetButton(13), n = this
+            .GetText(18), s = this.GetText(19), o = this.GetTexture(20), a.SetUIActive(e.ShowDesc ?? !1), e
+            .ShowDesc && !StringUtils_1.StringUtils.IsBlank(h.ScoreDesc) && LguiUtil_1.LguiUtil
+            .SetLocalTextNew(a, h.ScoreDesc), l.SetUIActive(e.ShowStar ?? !1), e.ShowStar && void 0 !== e
+            .LevelStarConditionIds && this.INC(e.LevelStarConditionIds, h.StarCond), i.SetUIActive(e
+                .ShowReward ?? !1), e.ShowReward && (a = e.RewardDropId ?? h.FirstClearDropId, this.TNC(a)),
+            t.SetUIActive(e.ShowScore ?? !1), e.ShowScore && this.TZc(h.ScoreLevelReward), e
+            .RewardClearTitle && LguiUtil_1.LguiUtil.SetLocalTextNew(n, e.RewardClearTitle), s.SetUIActive(!
+                1), o.SetUIActive(!1), l = e.LevelLock ?? !1, r.RootUIComp.SetUIActive(!l), this.uVd
+            .SetUiActive(l), this.uVd.SetTextByText(e.LevelLockTexts ?? ""))
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         let i = void 0;
         switch (e[0]) {
             case "BtnGo":
-                i = this.GetButton(13).RootUIComp;
+                i = this.GetButton(13)
+                    .RootUIComp;
                 break;
             case "BtnDetail":
-                i = this.GetButton(12).RootUIComp;
+                i = this.GetButton(12)
+                    .RootUIComp;
                 break;
             case "Reward":
-                i = this.GetScrollViewWithScrollbar(10).RootUIComp;
+                i = this.GetScrollViewWithScrollbar(10)
+                    .RootUIComp;
                 break;
             case "Scroll":
                 i = this.GetItem(21);

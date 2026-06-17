@@ -22,7 +22,10 @@ class SheriffMapSubTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, s, i) {
-        this.Pe = t, this.GetText(2)?.SetText(t.TabTxt), this.TrySetSpriteByPath(t.TabIcon, this.GetSprite(1), !1), this.GetItem(3).SetUIActive(!t.IsFinished), this.GetItem(4).SetUIActive(t.IsFinished)
+        this.Pe = t, this.GetText(2)
+            ?.SetText(t.TabTxt), this.TrySetSpriteByPath(t.TabIcon, this.GetSprite(1), !1), this.GetItem(3)
+            .SetUIActive(!t.IsFinished), this.GetItem(4)
+            .SetUIActive(t.IsFinished)
     }
 }
 exports.SheriffMapSubTabItem = SheriffMapSubTabItem;

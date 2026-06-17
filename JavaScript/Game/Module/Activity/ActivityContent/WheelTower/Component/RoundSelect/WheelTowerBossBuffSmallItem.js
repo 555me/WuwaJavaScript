@@ -30,8 +30,11 @@ class WheelTowerBossBuffSmallItem extends GridProxyAbstract_1.GridProxyAbstract 
     }
     Refresh(e, i, r) {
         this.eHr = e;
-        e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBossBuffConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SkillTitle), this.SetTextureByPath(e.SmallIcon, this.GetTexture(2)), e = UE.Color.FromHex(e.BuffColor);
-        this.GetSprite(0)?.SetColor(e)
+        e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBossBuffConfig(e), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), e.SkillTitle), this.SetTextureByPath(e.SmallIcon, this.GetTexture(
+                2)), e = UE.Color.FromHex(e.BuffColor);
+        this.GetSprite(0)
+            ?.SetColor(e)
     }
 }
 exports.WheelTowerBossBuffSmallItem = WheelTowerBossBuffSmallItem;

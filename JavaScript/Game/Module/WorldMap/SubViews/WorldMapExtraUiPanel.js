@@ -5,10 +5,11 @@ Object.defineProperty(exports, "__esModule", {
 const UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class WorldMapExtraUiPanel extends UiPanelBase_1.UiPanelBase {
     constructor(e, r) {
-        super(), this.PanelName = e, this.ExtraUiPanelComponent = r, this.OpenParam = void 0, this.ClickMarkItemRet = {
-            IsExtraUiLogic: !1,
-            IsNeedSelected: !0
-        }
+        super(), this.PanelName = e, this.ExtraUiPanelComponent = r, this.OpenParam = void 0, this
+            .ClickMarkItemRet = {
+                IsExtraUiLogic: !1,
+                IsNeedSelected: !0
+            }
     }
     GetScaleSlider() {}
     OnHandleShowParam(e) {}

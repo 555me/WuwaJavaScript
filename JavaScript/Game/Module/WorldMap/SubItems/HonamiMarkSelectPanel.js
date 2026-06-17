@@ -20,7 +20,10 @@ class HonamiMarkSelectPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), () => {
             return new HonamiMarkSelectItem_1.HonamiMarkSelectItem
-        }), await this.xqe.RefreshByDataAsync(ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiMapMarkList().map(e => e.Id).sort((e, r) => e - r))
+        }), await this.xqe.RefreshByDataAsync(ConfigManager_1.ConfigManager.HonamiStoryConfig
+            .GetHonamiMapMarkList()
+            .map(e => e.Id)
+            .sort((e, r) => e - r))
     }
     SetWorldMapSelfShow(e) {
         this.ShowMode = e

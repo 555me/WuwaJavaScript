@@ -12,10 +12,12 @@ class ChessmanPickInteraction {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsChessmanPickInteraction(t, s) {
-        return (s || new ChessmanPickInteraction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new ChessmanPickInteraction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChessmanPickInteraction(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new ChessmanPickInteraction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new ChessmanPickInteraction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ChessmanPickInteraction {
     }
     checkedActions(t, s) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (s || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (s || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     checkedActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -31,7 +34,8 @@ class ChessmanPickInteraction {
     }
     uncheckedActions(t, s) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (s || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (s || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     uncheckedActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -83,7 +87,10 @@ class ChessmanPickInteraction {
         return t.endObject()
     }
     static createChessmanPickInteraction(t, s, i, e, n, c) {
-        return ChessmanPickInteraction.startChessmanPickInteraction(t), ChessmanPickInteraction.addType(t, s), ChessmanPickInteraction.addCheckedActions(t, i), ChessmanPickInteraction.addUncheckedActions(t, e), ChessmanPickInteraction.addTargetChessboard(t, n), ChessmanPickInteraction.addAvailablePosEffect(t, c), ChessmanPickInteraction.endChessmanPickInteraction(t)
+        return ChessmanPickInteraction.startChessmanPickInteraction(t), ChessmanPickInteraction.addType(t, s),
+            ChessmanPickInteraction.addCheckedActions(t, i), ChessmanPickInteraction.addUncheckedActions(t, e),
+            ChessmanPickInteraction.addTargetChessboard(t, n), ChessmanPickInteraction.addAvailablePosEffect(t, c),
+            ChessmanPickInteraction.endChessmanPickInteraction(t)
     }
 }
 exports.ChessmanPickInteraction = ChessmanPickInteraction;

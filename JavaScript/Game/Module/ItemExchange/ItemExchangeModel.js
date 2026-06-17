@@ -33,10 +33,12 @@ class ItemExchangeModel extends ModelBase_1.ModelBase {
         for (const t of e) this.Dgi.set(t.L8n, t)
     }
     GetExchangeInfo(e) {
-        return this.Dgi.get(e) || Log_1.Log.CheckError() && Log_1.Log.Error("ItemExchange", 8, "前后端版本可能不一致, 当前兑换的道具并没有后端配置!", ["itemId", e]), this.Dgi.get(e)
+        return this.Dgi.get(e) || Log_1.Log.CheckError() && Log_1.Log.Error("ItemExchange", 8,
+            "前后端版本可能不一致, 当前兑换的道具并没有后端配置!", ["itemId", e]), this.Dgi.get(e)
     }
     GetExChangeTime(e) {
-        return this.Dgi.get(e)?._9n ?? 0
+        return this.Dgi.get(e)
+            ?._9n ?? 0
     }
     AddExchangeTime(e, t) {
         e = this.Dgi.get(e);
@@ -55,7 +57,9 @@ class ItemExchangeModel extends ModelBase_1.ModelBase {
                 var u = c[e];
                 if (f >= u.Times) {
                     t = e;
-                    const i = u.Consume.keys().next()?.value;
+                    const i = u.Consume.keys()
+                        .next()
+                        ?.value;
                     r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i);
                     break
                 }
@@ -68,9 +72,13 @@ class ItemExchangeModel extends ModelBase_1.ModelBase {
                 var M = c[t],
                     m = t < x ? c[t + 1] : void 0;
                 let e = Math.ceil((g - n) / M.GainCount);
-                m && (m = m.Times - M.Times, e = Math.min(e, m)), (e = 0 < s && e + a > s ? s - a : e) + a > l && (e = l - a);
-                m = M.Consume.values().next()?.value;
-                if (!h && o + e * m > r && (e = Math.floor((r - o) / m)), o += e * m, a += e, (n += e * M.GainCount) >= g || 0 < s && a >= s || a >= l || o >= r) break;
+                m && (m = m.Times - M.Times, e = Math.min(e, m)), (e = 0 < s && e + a > s ? s - a : e) + a >
+                    l && (e = l - a);
+                m = M.Consume.values()
+                    .next()
+                    ?.value;
+                if (!h && o + e * m > r && (e = Math.floor((r - o) / m)), o += e * m, a += e, (n += e * M
+                        .GainCount) >= g || 0 < s && a >= s || a >= l || o >= r) break;
                 t++
             }
             e = new ExchangeSimulation;
@@ -101,7 +109,8 @@ class ItemExchangeModel extends ModelBase_1.ModelBase {
     }
     GetMaxExChangeTime(e) {
         var t = this.Rgi(e);
-        return this.CalculateConsume(e, 0, t)?.ExChangeTime ?? 0
+        return this.CalculateConsume(e, 0, t)
+            ?.ExChangeTime ?? 0
     }
 }
 exports.ItemExchangeModel = ItemExchangeModel;

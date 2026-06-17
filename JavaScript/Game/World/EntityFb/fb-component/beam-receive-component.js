@@ -12,10 +12,12 @@ class BeamReceiveComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBeamReceiveComponent(t, e) {
-        return (e || new BeamReceiveComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BeamReceiveComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBeamReceiveComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BeamReceiveComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BeamReceiveComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class BeamReceiveComponent {
     }
     beginActions(t, e) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     beginActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -35,7 +38,8 @@ class BeamReceiveComponent {
     }
     completeActions(t, e) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     completeActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -43,7 +47,8 @@ class BeamReceiveComponent {
     }
     stopActions(t, e) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     stopActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -95,7 +100,10 @@ class BeamReceiveComponent {
         return t.endObject()
     }
     static createBeamReceiveComponent(t, e, i, s, o, n) {
-        return BeamReceiveComponent.startBeamReceiveComponent(t), BeamReceiveComponent.addDisabled(t, e), BeamReceiveComponent.addDuration(t, i), BeamReceiveComponent.addBeginActions(t, s), BeamReceiveComponent.addCompleteActions(t, o), BeamReceiveComponent.addStopActions(t, n), BeamReceiveComponent.endBeamReceiveComponent(t)
+        return BeamReceiveComponent.startBeamReceiveComponent(t), BeamReceiveComponent.addDisabled(t, e),
+            BeamReceiveComponent.addDuration(t, i), BeamReceiveComponent.addBeginActions(t, s), BeamReceiveComponent
+            .addCompleteActions(t, o), BeamReceiveComponent.addStopActions(t, n), BeamReceiveComponent
+            .endBeamReceiveComponent(t)
     }
 }
 exports.BeamReceiveComponent = BeamReceiveComponent;

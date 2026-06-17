@@ -13,15 +13,24 @@ const LordGymEntranceSetById_1 = require("../../../../Core/Define/ConfigQuery/Lo
 class LordGymFirstDifficultySelectView extends LordGymDifficultySelectView_1.LordGymDifficultySelectView {
     CreateItem() {
         var e = new LordGymFirstDifficultyItem_1.LordGymFirstDifficultyItem;
-        return e.OnToggleClick = this.OnLordDifficultyToggleClick, e.CanExecuteChangeCallBack = this.CanLordDifficultyToggleChange, e
+        return e.OnToggleClick = this.OnLordDifficultyToggleClick, e.CanExecuteChangeCallBack = this
+            .CanLordDifficultyToggleChange, e
     }
     OnStartChallenge() {
         var e;
-        ModelManager_1.ModelManager.LordGymModel.LastChallengeEntryFromGuide ? LordGymController_1.LordGymController.IsInEntranceEntity() ? (e = this.LordDifficultyScrollView.GetSelectedGridIndex(), e = this.LordList[e], ModelManager_1.ModelManager.LordGymModel.EntryChallengeId = e, (e = LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(this.LordEntranceSetId)) && (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = e.DungeonId, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.ContinueEntranceFlow())) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("LordGymOpen_ErrorTipText") : super.OnStartChallenge()
+        ModelManager_1.ModelManager.LordGymModel.LastChallengeEntryFromGuide ? LordGymController_1
+            .LordGymController.IsInEntranceEntity() ? (e = this.LordDifficultyScrollView.GetSelectedGridIndex(),
+                e = this.LordList[e], ModelManager_1.ModelManager.LordGymModel.EntryChallengeId = e, (e =
+                    LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(this.LordEntranceSetId)) &&
+                (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = e.DungeonId,
+                    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.ContinueEntranceFlow()
+                    )) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                "LordGymOpen_ErrorTipText") : super.OnStartChallenge()
     }
     OnCloseBtnClick() {
         var e;
-        UiManager_1.UiManager.IsViewOpen("LordGymFirstBossSelectView") || UiManager_1.UiManager.IsViewHide("LordGymFirstBossSelectView") ? this.CloseMe() : (e = {
+        UiManager_1.UiManager.IsViewOpen("LordGymFirstBossSelectView") || UiManager_1.UiManager.IsViewHide(
+            "LordGymFirstBossSelectView") ? this.CloseMe() : (e = {
             EntranceSetId: this.LordEntranceSetId,
             IsPlaySpecialSequence: !1,
             NeedBlackScreenAnim: !1

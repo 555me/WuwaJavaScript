@@ -14,13 +14,20 @@ class LguiEventSystemManager {
     }
     static async Initialize() {
         var e;
-        LguiEventSystemManager.ZCe || (LguiEventSystemManager.ZCe = !0, e = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_LGUIEventSystem_Actor", void 0, GlobalData_1.GlobalData.World, 100, "Ui"), LguiEventSystemManager.Odr = e, LguiUtil_1.LguiUtil.SetActorIsPermanent(LguiEventSystemManager.Odr, !0, !0)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadLguiEventSystemActor), LguiEventSystemManager.Odr.InitializeLguiEventSystemActor(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitializeLguiEventSystemActor), this.Eym()
+        LguiEventSystemManager.ZCe || (LguiEventSystemManager.ZCe = !0, e = await LguiUtil_1.LguiUtil
+                .LoadPrefabByResourceIdAsync("UiItem_LGUIEventSystem_Actor", void 0, GlobalData_1.GlobalData.World,
+                    100, "Ui"), LguiEventSystemManager.Odr = e, LguiUtil_1.LguiUtil.SetActorIsPermanent(
+                    LguiEventSystemManager.Odr, !0, !0)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .LoadLguiEventSystemActor), LguiEventSystemManager.Odr.InitializeLguiEventSystemActor(),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitializeLguiEventSystemActor), this.Eym()
     }
     static Eym() {
-        EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.OnTsLguiEventSystemInit, LguiEventSystemManager.Odr)
+        EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.OnTsLguiEventSystemInit,
+            LguiEventSystemManager.Odr)
     }
     static Clear() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DestroyLguiEventSystemActor), LguiEventSystemManager.Odr.ResetLguiEventSystemActor()
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DestroyLguiEventSystemActor), LguiEventSystemManager
+            .Odr.ResetLguiEventSystemActor()
     }
     static ClickedMouse(e, t) {
         var n = LguiEventSystemManager.Odr;
@@ -97,5 +104,6 @@ class LguiEventSystemManager {
         e = LguiEventSystemManager.GetPointerEventData(e);
         return !!e && e.nowIsTriggerPressed
     }
-}(exports.LguiEventSystemManager = LguiEventSystemManager).ZCe = !1;
+}(exports.LguiEventSystemManager = LguiEventSystemManager)
+.ZCe = !1;
 //# sourceMappingURL=LguiEventSystemManager.js.map

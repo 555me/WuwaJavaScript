@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.TicTacToeController = void 0;
 class TicTacToeController {
     constructor() {
-        this.SelfCamp = 1, this.SelectIndex = -1, this.WinLineCount = 3, this.ChessBoard = void 0, this.OnPieceMove = void 0
+        this.SelfCamp = 1, this.SelectIndex = -1, this.WinLineCount = 3, this.ChessBoard = void 0, this
+            .OnPieceMove = void 0
     }
     Init(t, e) {
         this.ChessBoard = t, this.SelfCamp = e
@@ -36,7 +37,9 @@ class TicTacToeController {
         this.OnPieceMove = t
     }
     MovePiece(t) {
-        return this.ChessBoard?.CheckPieceMove(this.SelectIndex, t, this.SelfCamp) && this.ChessBoard?.OnPieceMove(this.SelectIndex, t) ? (this.OnPieceMove && this.OnPieceMove(this.SelectIndex, t), this.SelectIndex = -1, !0) : !(this.SelectIndex = -1)
+        return this.ChessBoard?.CheckPieceMove(this.SelectIndex, t, this.SelfCamp) && this.ChessBoard?.OnPieceMove(
+            this.SelectIndex, t) ? (this.OnPieceMove && this.OnPieceMove(this.SelectIndex, t), this
+            .SelectIndex = -1, !0) : !(this.SelectIndex = -1)
     }
     OnResetGame() {
         this.OnStartGame()

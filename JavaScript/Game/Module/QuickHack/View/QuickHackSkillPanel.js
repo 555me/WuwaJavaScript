@@ -27,7 +27,9 @@ class QuickHackSkillPanel {
         }
     }
     Select(t) {
-        t === this.NOe || t >= this.det.length || (this.YBi?.OnDeselected(), this.NOe = t, t = this.det[t], (this.YBi = t).OnSelected())
+        t === this.NOe || t >= this.det.length || (this.YBi?.OnDeselected(), this.NOe = t, t = this.det[t], (this
+                .YBi = t)
+            .OnSelected())
     }
 }
 exports.QuickHackSkillPanel = QuickHackSkillPanel;

@@ -37,7 +37,8 @@ class NetworkDetectionPingMgr {
             let t = 0,
                 e = 0,
                 r = 0;
-            for (const a of s) 0 === a.ResponseState ? (t += a.Time, ++e, i.Min = 0 === i.Min ? a.Time : Math.min(i.Min, a.Time), i.Max = Math.min(i.Max, a.Time)) : ++r;
+            for (const a of s) 0 === a.ResponseState ? (t += a.Time, ++e, i.Min = 0 === i.Min ? a.Time : Math.min(i
+                .Min, a.Time), i.Max = Math.min(i.Max, a.Time)) : ++r;
             i.Avg = 0 === e ? 0 : t / e, i.Loss = r / s.length
         }
         return i

@@ -34,7 +34,8 @@ class ReportRowView extends GridProxyAbstract_1.GridProxyAbstract {
         this.ToggleFunction = t
     }
     SetToggleState(t) {
-        this.GetExtendToggle(1).SetToggleState(t ? 1 : 0, !0)
+        this.GetExtendToggle(1)
+            .SetToggleState(t ? 1 : 0, !0)
     }
 }
 exports.ReportRowView = ReportRowView;

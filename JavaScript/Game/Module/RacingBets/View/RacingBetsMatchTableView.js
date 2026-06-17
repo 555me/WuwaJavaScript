@@ -15,14 +15,15 @@ const UE = require("ue"),
     RacingBetsMatchTableTabItem_1 = require("./Item/RacingBetsMatchTable/RacingBetsMatchTableTabItem");
 class RacingBetsMatchTableView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.t4p = 1, this.HkC = void 0, this.jkC = void 0, this.$kC = void 0, this.B7t = void 0, this.n81 = e => {
-            this.B7t?.SelectGridProxyByKey(e), this.ShowContent(e)
-        }, this.Hwn = () => {
-            var e = new RacingBetsMatchTableTabItem_1.RacingBetsMatchTableTabItem;
-            return e.OnToggleCallBack = this.n81, e
-        }, this.AMo = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.t4p = 1, this.HkC = void 0, this.jkC = void 0, this.$kC = void 0, this.B7t =
+            void 0, this.n81 = e => {
+                this.B7t?.SelectGridProxyByKey(e), this.ShowContent(e)
+            }, this.Hwn = () => {
+                var e = new RacingBetsMatchTableTabItem_1.RacingBetsMatchTableTabItem;
+                return e.OnToggleCallBack = this.n81, e
+            }, this.AMo = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,17 +44,21 @@ class RacingBetsMatchTableView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.Hwn);
         var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData(),
-            t = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigBySeasonId(e.Id).map(e => e.Id);
+            t = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigBySeasonId(e.Id)
+            .map(e => e.Id);
         let i = 1;
         e = e.GetCurLegMatchData(), e && (i = this.Eap(t, e.Id)), e = [];
-        e.push(this.B7t.RefreshByDataAsync(t)), e.push(this.ShowContent(i)), await Promise.all(e), this.B7t.SelectGridProxyByKey(i)
+        e.push(this.B7t.RefreshByDataAsync(t)), e.push(this.ShowContent(i)), await Promise.all(e), this.B7t
+            .SelectGridProxyByKey(i)
     }
     Eap(e, t) {
         for (const n of e) {
             var i = [];
-            for (const s of ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigById(n).GroupMatchList) {
+            for (const s of ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigById(n)
+                    .GroupMatchList) {
                 var a = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(s);
-                i.push(...a.GetLegMatchList().map(e => e.Id))
+                i.push(...a.GetLegMatchList()
+                    .map(e => e.Id))
             }
             if (i.includes(t)) return n
         }
@@ -62,15 +67,22 @@ class RacingBetsMatchTableView extends UiViewBase_1.UiViewBase {
     async ShowContent(e) {
         switch (this.t4p = e) {
             case 1:
-                this.HkC || (this.HkC = new RacingBetsGroupMatchPanel_1.RacingBetsGroupMatchPanel, await this.HkC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateA", this.GetItem(4)));
+                this.HkC || (this.HkC = new RacingBetsGroupMatchPanel_1.RacingBetsGroupMatchPanel, await this
+                    .HkC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateA", this.GetItem(4)));
                 break;
             case 2:
-                this.jkC || (this.jkC = new RacingBetsEliminationMatchPanel_1.RacingBetsEliminationMatchPanel, await this.jkC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateB", this.GetItem(4)));
+                this.jkC || (this.jkC = new RacingBetsEliminationMatchPanel_1.RacingBetsEliminationMatchPanel,
+                    await this.jkC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateB", this.GetItem(
+                        4)));
                 break;
             case 3:
-                this.$kC || (this.$kC = new RacingBetsFinalMatchPanel_1.RacingBetsFinalMatchPanel, await this.$kC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateC", this.GetItem(4))), this.$kC?.PlayAnim()
+                this.$kC || (this.$kC = new RacingBetsFinalMatchPanel_1.RacingBetsFinalMatchPanel, await this
+                        .$kC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateC", this.GetItem(4))), this
+                    .$kC?.PlayAnim()
         }
-        this.HkC?.SetActive(1 === this.t4p), this.jkC?.SetActive(2 === this.t4p), this.$kC?.SetActive(3 === this.t4p), this.GetItem(1)?.SetUIActive(3 === this.t4p)
+        this.HkC?.SetActive(1 === this.t4p), this.jkC?.SetActive(2 === this.t4p), this.$kC?.SetActive(3 === this
+                .t4p), this.GetItem(1)
+            ?.SetUIActive(3 === this.t4p)
     }
 }
 exports.RacingBetsMatchTableView = RacingBetsMatchTableView;

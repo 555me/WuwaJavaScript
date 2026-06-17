@@ -28,7 +28,8 @@ class DropGroup {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsDropGroup(t, r) {
-        return (r || new DropGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new DropGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     unitid() {
         var t = this.J7.__offset(this.z7, 4);

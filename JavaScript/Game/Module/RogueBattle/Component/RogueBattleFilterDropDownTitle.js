@@ -17,11 +17,17 @@ class RogueBattleFilterDropDownTitle extends TitleItemBase_1.TitleItemBase {
     }
     ShowTemp(e, t) {
         var i, r;
-        0 === e.v9n ? this.wLu() : (i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(e.v9n)) && (e = ModelManager_1.ModelManager.RogueBattleModel.IsBondLinkCanActivate(e.v9n), r = this.GetTexture(1), this.SetTextureShowUntilLoaded(i.Icon, r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Name), this.GetItem(2).SetUIActive(e))
+        0 === e.v9n ? this.wLu() : (i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(e
+            .v9n)) && (e = ModelManager_1.ModelManager.RogueBattleModel.IsBondLinkCanActivate(e.v9n), r = this
+                .GetTexture(1), this.SetTextureShowUntilLoaded(i.Icon, r), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                    this.GetText(0), i.Name), this.GetItem(2)
+                .SetUIActive(e))
     }
     wLu() {
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_RogueSelectAll");
-        this.SetTextureShowUntilLoaded(e, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "RogueRes_BondSelect_Desc"), this.GetItem(2).SetUIActive(!1)
+        this.SetTextureShowUntilLoaded(e, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                0), "RogueRes_BondSelect_Desc"), this.GetItem(2)
+            .SetUIActive(!1)
     }
 }
 exports.RogueBattleFilterDropDownTitle = RogueBattleFilterDropDownTitle;

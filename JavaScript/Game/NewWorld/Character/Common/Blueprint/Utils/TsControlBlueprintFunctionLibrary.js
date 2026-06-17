@@ -27,21 +27,27 @@ class TsControlBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetMoveVector(t) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 69);
-        if (t) return t.GetMoveVector(tmpVector), tmpVector2D.X = tmpVector.X, tmpVector2D.Y = tmpVector.Y, tmpVector2D
+        if (t) return t.GetMoveVector(tmpVector), tmpVector2D.X = tmpVector.X, tmpVector2D.Y = tmpVector.Y,
+            tmpVector2D
     }
     static GetMoveDirection(t) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 69);
-        if (t) return t.GetMoveDirection(tmpVector), tmpVector2D.X = tmpVector.X, tmpVector2D.Y = tmpVector.Y, tmpVector2D
+        if (t) return t.GetMoveDirection(tmpVector), tmpVector2D.X = tmpVector.X, tmpVector2D.Y = tmpVector.Y,
+            tmpVector2D
     }
     static PlayKuroForceFeedback(t, e, r, o, c) {
-        Info_1.Info.IsInGamepad() && Global_1.Global.CharacterController && ControllerHolder_1.ControllerHolder.GamepadController.PlayKuroForceFeedback(t, e, r, o, c)
+        Info_1.Info.IsInGamepad() && Global_1.Global.CharacterController && ControllerHolder_1.ControllerHolder
+            .GamepadController.PlayKuroForceFeedback(t, e, r, o, c)
     }
     static StopKuroForceFeedback(t, e) {
         Global_1.Global.CharacterController && Global_1.Global.CharacterController.StopKuroForceFeedback(t, e)
     }
     static BpInputReceiveEndPlay(t) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        !t || t.IsEnd || UE.KuroStaticLibrary.IsWorldTearingDown(Info_1.Info.World) || Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "Bp Input Destroy at Wrong Time.", ["Actor", t.GetComponent(3)?.Actor?.GetName()])
+        !t || t.IsEnd || UE.KuroStaticLibrary.IsWorldTearingDown(Info_1.Info.World) || Log_1.Log.CheckError() &&
+            Log_1.Log.Error("Test", 6, "Bp Input Destroy at Wrong Time.", ["Actor", t.GetComponent(3)
+                ?.Actor?.GetName()
+            ])
     }
     static SetUseControllerRotationYaw(t, e) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 3);

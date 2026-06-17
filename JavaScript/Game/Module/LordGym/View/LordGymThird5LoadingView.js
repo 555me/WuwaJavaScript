@@ -21,7 +21,8 @@ class LordGymThird5LoadingView extends LoadingViewBase_1.LoadingViewBase {
     }
     SetTextProgressValue(e, i) {
         i = Math.round(i);
-        this.GetText(e).SetText(i.toString() + "%")
+        this.GetText(e)
+            .SetText(i.toString() + "%")
     }
 }
 exports.LordGymThird5LoadingView = LordGymThird5LoadingView;

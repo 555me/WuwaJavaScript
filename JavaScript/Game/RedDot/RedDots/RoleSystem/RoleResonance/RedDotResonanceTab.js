@@ -10,7 +10,9 @@ class RedDotResonanceTab extends RedDotBase_1.RedDotBase {
         return !0
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.RedDotRefreshItemData, EventDefine_1.EEventName.UpdateRoleResonanceDetailView, EventDefine_1.EEventName.RoleSystemChangeRole]
+        return [EventDefine_1.EEventName.RedDotRefreshItemData, EventDefine_1.EEventName
+            .UpdateRoleResonanceDetailView, EventDefine_1.EEventName.RoleSystemChangeRole
+        ]
     }
     OnCheck(e) {
         return ModelManager_1.ModelManager.RoleModel.RedDotResonanceTabCondition(e)

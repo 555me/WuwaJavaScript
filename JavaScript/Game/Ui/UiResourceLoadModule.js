@@ -8,7 +8,8 @@ class UiResourceHandle {
         this.ResourceId = ResourceSystem_1.ResourceSystem.InvalidId, this.Object = e
     }
     CancelResource() {
-        this.ResourceId !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.ResourceId)
+        this.ResourceId !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem
+            .CancelAsyncLoad(this.ResourceId)
     }
 }
 exports.UiResourceHandle = UiResourceHandle;

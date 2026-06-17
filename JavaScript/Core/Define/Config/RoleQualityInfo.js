@@ -27,19 +27,23 @@ class RoleQualityInfo {
         return this.gachaqualityimage()
     }
     get SpiloverCompensate() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.spilovercompensateLength(), this.spilovercompensateKey, this.spilovercompensateValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.spilovercompensateLength(), this.spilovercompensateKey, this
+            .spilovercompensateValue, this)
     }
     spilovercompensateKey(t) {
-        return this.spilovercompensate(t)?.key()
+        return this.spilovercompensate(t)
+            ?.key()
     }
     spilovercompensateValue(t) {
-        return this.spilovercompensate(t)?.value()
+        return this.spilovercompensate(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRoleQualityInfo(t, i) {
-        return (i || new RoleQualityInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RoleQualityInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -48,34 +52,40 @@ class RoleQualityInfo {
     name(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     icon(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     qualitycolor(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     image(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     gachaqualityimage(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetSpilovercompensateAt(t, i) {
         return this.spilovercompensate(t)
     }
     spilovercompensate(t, i) {
         var e = this.J7.__offset(this.z7, 16);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     spilovercompensateLength() {
         var t = this.J7.__offset(this.z7, 16);

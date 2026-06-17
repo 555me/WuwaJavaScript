@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckTrackMoonPopularity = void 0;
 class FbCheckTrackMoonPopularity {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._ch = !1, this.cch = void 0, this.vJh = !1, this.yJh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._ch = !1, this.cch = void 0, this.vJh = !1,
+            this.yJh = 0
     }
     static Create(t) {
         if (t) return new FbCheckTrackMoonPopularity(t)

@@ -23,7 +23,8 @@ class VillageInfrTreeMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     }
     GamePlayIsFinish() {
         var e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeConfigByMarkId(this.MarkId);
-        return ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(e.Id)?.Status === Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete
+        return ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(e.Id)
+            ?.Status === Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete
     }
     UpdateGamePlayState() {
         this.MarkItemEntity.GamePlay.GamePlayState = this.GamePlayIsFinish() ? 2 : 1

@@ -11,8 +11,10 @@ const MultiTextLang_1 = require("../../../../../../../../Core/Define/ConfigQuery
     CharacterData_1 = require("./CharacterData");
 class EditTeamData {
     constructor(e, t, a) {
-        this.Id = e, this.Type = t, this.UnLockCondition = a, this.CharacterDataList = [], this.jGi = 1, this.IsOwn = !1;
-        for (let e = 1; e <= BusinessDefine_1.CHARACTER_MAX; e++) this.CharacterDataList.push(new CharacterData_1.CharacterData(e))
+        this.Id = e, this.Type = t, this.UnLockCondition = a, this.CharacterDataList = [], this.jGi = 1, this
+            .IsOwn = !1;
+        for (let e = 1; e <= BusinessDefine_1.CHARACTER_MAX; e++) this.CharacterDataList.push(new CharacterData_1
+            .CharacterData(e))
     }
     get Level() {
         return this.jGi
@@ -20,16 +22,20 @@ class EditTeamData {
     get Name() {
         var e = ModelManager_1.ModelManager.PlayerInfoModel,
             t = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(this.Id);
-        return 1 === t.Type && 1 === e.GetPlayerGender() || 2 === t.Type && 0 === e.GetPlayerGender() ? e.GetAccountName() : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name)
+        return 1 === t.Type && 1 === e.GetPlayerGender() || 2 === t.Type && 0 === e.GetPlayerGender() ? e
+            .GetAccountName() : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name)
     }
     GetCharacterDataList() {
         return this.CharacterDataList
     }
     SetCharacterDataList(e) {
-        this.CharacterDataList[0].SetCurrentValue(e.GGs), this.CharacterDataList[1].SetCurrentValue(e.OGs), this.CharacterDataList[2].SetCurrentValue(e.kGs), this.jGi = e.F6n
+        this.CharacterDataList[0].SetCurrentValue(e.GGs), this.CharacterDataList[1].SetCurrentValue(e.OGs), this
+            .CharacterDataList[2].SetCurrentValue(e.kGs), this.jGi = e.F6n
     }
     SetCharacterDataByEditTeamData(e) {
-        this.CharacterDataList[0].SetCurrentValue(e.CharacterDataList[0].CurrentValue), this.CharacterDataList[1].SetCurrentValue(e.CharacterDataList[1].CurrentValue), this.CharacterDataList[2].SetCurrentValue(e.CharacterDataList[2].CurrentValue), this.jGi = e.Level
+        this.CharacterDataList[0].SetCurrentValue(e.CharacterDataList[0].CurrentValue), this.CharacterDataList[1]
+            .SetCurrentValue(e.CharacterDataList[1].CurrentValue), this.CharacterDataList[2].SetCurrentValue(e
+                .CharacterDataList[2].CurrentValue), this.jGi = e.Level
     }
     GetAllCharacterValue() {
         let e = 0;
@@ -47,7 +53,15 @@ class EditTeamData {
     }
     GetUnLockConditionDesc() {
         var e = this.GetTeamDataUnLockState();
-        return 2 === e ? StringUtils_1.EMPTY_STRING : 0 === e && 2 === ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(this.Id).JumpType ? (e = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingIdByRoleId(this.Id)) <= 0 ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Moonfiesta_InviteCondition2") : (e = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingDataById(e), StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Moonfiesta_InviteCondition1"), e.GetBuildingName())) : (e = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(this.UnLockCondition), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e))
+        return 2 === e ? StringUtils_1.EMPTY_STRING : 0 === e && 2 === ConfigManager_1.ConfigManager.BusinessConfig
+            .GetEntrustRoleById(this.Id)
+            .JumpType ? (e = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingIdByRoleId(this.Id)) <=
+            0 ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Moonfiesta_InviteCondition2") : (e =
+                ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingDataById(e), StringUtils_1
+                .StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                    "Moonfiesta_InviteCondition1"), e.GetBuildingName())) : (e = LevelGeneralCommons_1
+                .LevelGeneralCommons.GetConditionGroupHintText(this.UnLockCondition), MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew(e))
     }
 }
 exports.EditTeamData = EditTeamData;

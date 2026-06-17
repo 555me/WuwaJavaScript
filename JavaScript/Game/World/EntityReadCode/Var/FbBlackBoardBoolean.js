@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbBlackBoardBoolean = void 0;
 class FbBlackBoardBoolean {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.ubh = !1, this.dbh = void 0, this.kmh = !1, this.Gmh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.ubh = !1, this.dbh = void 0, this.kmh = !1,
+            this.Gmh = !1
     }
     static Create(t) {
         if (t) return new FbBlackBoardBoolean(t)

@@ -9,7 +9,8 @@ class LevelEventToggleDragActorPlay extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, r) {
         switch (e.Config.Type) {
             case IAction_1.EToggleDragActorPlayType.Enable:
-                ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.EnableDragActorPlay(e.Config);
+                ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.EnableDragActorPlay(e
+                    .Config);
                 break;
             case IAction_1.EToggleDragActorPlayType.Disable:
                 ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.DisableDragActorPlay()

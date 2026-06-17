@@ -12,7 +12,8 @@ class ActiveGreenItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetText(e) {
-        this.GetText(1)?.SetText(e)
+        this.GetText(1)
+            ?.SetText(e)
     }
 }
 exports.ActiveGreenItem = ActiveGreenItem;

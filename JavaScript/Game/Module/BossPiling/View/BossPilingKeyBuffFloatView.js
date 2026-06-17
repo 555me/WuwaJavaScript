@@ -23,7 +23,11 @@ class BossPilingKeyBuffFloatView extends UiViewBase_1.UiViewBase {
     }
     RefreshBuffInfo() {
         var e;
-        return 0 === ModelManager_1.ModelManager.BossPilingModel.InstKeyBuffList.length ? (this.CloseMe(), !1) : (e = ModelManager_1.ModelManager.BossPilingModel.InstKeyBuffList.shift(), e = ConfigManager_1.ConfigManager.BossPilingConfig.GetBuffInfo(e), this.SetTextureByPath(e.Icon, this.GetTexture(0)), this.GetText(1)?.ShowTextNew(e.Name), !0)
+        return 0 === ModelManager_1.ModelManager.BossPilingModel.InstKeyBuffList.length ? (this.CloseMe(), !1) :
+            (e = ModelManager_1.ModelManager.BossPilingModel.InstKeyBuffList.shift(), e = ConfigManager_1
+                .ConfigManager.BossPilingConfig.GetBuffInfo(e), this.SetTextureByPath(e.Icon, this.GetTexture(
+                    0)), this.GetText(1)
+                ?.ShowTextNew(e.Name), !0)
     }
 }
 exports.BossPilingKeyBuffFloatView = BossPilingKeyBuffFloatView;

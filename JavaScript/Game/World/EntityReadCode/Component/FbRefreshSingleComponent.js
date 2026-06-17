@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbRefreshSingleComponent = void 0;
 class FbRefreshSingleComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.xBh = !1, this.RBh = 0, this.wBh = !1, this.PBh = !1, this.Iph = !1, this.Tph = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.xBh = !1, this.RBh = 0, this.wBh = !1, this
+            .PBh = !1, this.Iph = !1, this.Tph = void 0
     }
     static Create(t) {
         if (t) return new FbRefreshSingleComponent(t)

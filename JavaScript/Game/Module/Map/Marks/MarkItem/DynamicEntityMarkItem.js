@@ -10,7 +10,8 @@ class DynamicEntityMarkItem extends DynamicConfigMarkItem_1.DynamicConfigMarkIte
         super(e, t, i, a, n, 1), this.TrackTarget = r
     }
     OnInitialize() {
-        this.MarkConfig.Scale && this.SetConfigScale(this.MarkConfig.Scale), this.InitShowCondition(), this.UpdateVisibleRelativeState()
+        this.MarkConfig.Scale && this.SetConfigScale(this.MarkConfig.Scale), this.InitShowCondition(), this
+            .UpdateVisibleRelativeState()
     }
     GetMarkItemViewType() {
         return 6
@@ -19,7 +20,8 @@ class DynamicEntityMarkItem extends DynamicConfigMarkItem_1.DynamicConfigMarkIte
         return new DynamicEntityMarkItemView_1.DynamicEntityMarkItemView(this)
     }
     CheckCanShowView() {
-        return ("number" != typeof this.TrackTarget || !!ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget)) && super.CheckCanShowView()
+        return ("number" != typeof this.TrackTarget || !!ModelManager_1.ModelManager.CreatureModel
+            .CheckEntityVisible(this.TrackTarget)) && super.CheckCanShowView()
     }
 }
 exports.DynamicEntityMarkItem = DynamicEntityMarkItem;

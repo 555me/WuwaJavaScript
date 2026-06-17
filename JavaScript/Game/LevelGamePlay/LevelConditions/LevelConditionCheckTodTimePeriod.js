@@ -14,7 +14,9 @@ class LevelConditionCheckTodTimePeriod extends LevelGeneralBase_1.LevelCondition
         if (!e) return !1;
         let i = 0,
             T = 0;
-        T = "DayTime" === e.TimePeriod ? (i = DAYTIME_HOUR_START * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR, DAYTIME_HOUR_END * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR) : (i = NIGHT_HOUR_START * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR, NIGHT_HOUR_END * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR);
+        T = "DayTime" === e.TimePeriod ? (i = DAYTIME_HOUR_START * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR,
+            DAYTIME_HOUR_END * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR) : (i = NIGHT_HOUR_START *
+            TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR, NIGHT_HOUR_END * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR);
         var _ = ControllerHolder_1.ControllerHolder.TimeOfDayController.CheckInMinuteSpan(i, T);
         return "Eq" === e.Compare ? _ : !_
     }

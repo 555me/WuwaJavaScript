@@ -33,13 +33,16 @@ class SelectedFriendItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.oft = e
     }
     async OnBeforeStartAsync() {
-        this.gLt = new PlayerTitleItem_1.PlayerTitleItem, await this.gLt?.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())
+        this.gLt = new PlayerTitleItem_1.PlayerTitleItem, await this.gLt?.CreateThenShowByActorAsync(this
+            .GetItem(7)
+            .GetOwner())
     }
     OnBeforeDestroy() {
         this.oft = void 0, this.gLt?.Destroy()
     }
     Refresh(e, t, i) {
-        this.pSt = ModelManager_1.ModelManager.FriendModel.GetFriendById(e), this.pSt && (this.Zke(), this.P5e(), this.pmt(), this.wyt(), this.Byt(), this.Gac())
+        this.pSt = ModelManager_1.ModelManager.FriendModel.GetFriendById(e), this.pSt && (this.Zke(), this
+        .P5e(), this.pmt(), this.wyt(), this.Byt(), this.Gac())
     }
     Zke() {
         var e = this.pSt.PlayerHeadPhoto,
@@ -49,8 +52,10 @@ class SelectedFriendItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     P5e() {
         var e = this.GetText(2),
-            t = (this.GetText(3)?.SetUIActive(!1), this.pSt.FriendRemark);
-        t ? (e.SetText(this.pSt.FriendRemark), e?.SetColor(ChatDefine_1.playerMarkNameColor)) : (e.SetText(this.pSt.PlayerName), e?.SetColor(ChatDefine_1.playerRealNameColor))
+            t = (this.GetText(3)
+                ?.SetUIActive(!1), this.pSt.FriendRemark);
+        t ? (e.SetText(this.pSt.FriendRemark), e?.SetColor(ChatDefine_1.playerMarkNameColor)) : (e.SetText(this
+            .pSt.PlayerName), e?.SetColor(ChatDefine_1.playerRealNameColor))
     }
     pmt() {
         var e = this.pSt.PlayerLevel,
@@ -62,10 +67,13 @@ class SelectedFriendItem extends GridProxyAbstract_1.GridProxyAbstract {
             t = this.GetText(4),
             i = e ? "00D67E" : "D64600",
             i = UE.Color.FromHex(i);
-        t.SetColor(i), e ? LguiUtil_1.LguiUtil.SetLocalText(t, "FriendOnline") : 0 === this.pSt.PlayerLastOfflineTime ? t.SetText("") : (i = this.pSt.GetOfflineDay(), e = FriendController_1.FriendController.GetOfflineTimeString(i), LguiUtil_1.LguiUtil.SetLocalText(t, e, i))
+        t.SetColor(i), e ? LguiUtil_1.LguiUtil.SetLocalText(t, "FriendOnline") : 0 === this.pSt
+            .PlayerLastOfflineTime ? t.SetText("") : (i = this.pSt.GetOfflineDay(), e = FriendController_1
+                .FriendController.GetOfflineTimeString(i), LguiUtil_1.LguiUtil.SetLocalText(t, e, i))
     }
     Byt() {
-        this.GetItem(6).SetUIActive(!1)
+        this.GetItem(6)
+            .SetUIActive(!1)
     }
     Gac() {
         this.gLt?.Refresh(this.pSt.PlayerTitleId, this.pSt.PlayerTitleStarLevel, this.pSt.PlayerSex)

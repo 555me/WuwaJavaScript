@@ -11,10 +11,13 @@ class ComposeStructureSort extends CommonSort_1.CommonSort {
         }, this.zDt = (r, t, e) => {
             var o = r.IsUnlock,
                 s = t.IsUnlock;
-            return o !== s ? e ? s - o : o - s : (e = ModelManager_1.ModelManager.ComposeModel.CheckBaseItemData(r) ? 0 : 1) != (o = ModelManager_1.ModelManager.ComposeModel.CheckBaseItemData(t) ? 0 : 1) ? e - o : r.SortId - t.SortId
+            return o !== s ? e ? s - o : o - s : (e = ModelManager_1.ModelManager.ComposeModel
+                .CheckBaseItemData(r) ? 0 : 1) != (o = ModelManager_1.ModelManager.ComposeModel
+                .CheckBaseItemData(t) ? 0 : 1) ? e - o : r.SortId - t.SortId
         }, this.KDt = (r, t, e) => {
             var o;
-            return t.IsUnlock !== r.IsUnlock ? (o = t.IsUnlock - r.IsUnlock, e ? o : -o) : r.Quality !== t.Quality ? (t.Quality - r.Quality) * (e ? -1 : 1) : r.SortId - t.SortId
+            return t.IsUnlock !== r.IsUnlock ? (o = t.IsUnlock - r.IsUnlock, e ? o : -o) : r.Quality !== t
+                .Quality ? (t.Quality - r.Quality) * (e ? -1 : 1) : r.SortId - t.SortId
         }
     }
     OnInitSortMap() {

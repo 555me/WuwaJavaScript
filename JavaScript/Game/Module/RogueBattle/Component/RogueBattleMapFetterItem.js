@@ -32,11 +32,15 @@ class RogueBattleMapFetterInfoDescItem extends GridProxyAbstract_1.GridProxyAbst
         ]
     }
     Refresh(e, t, r) {
-        e.Param ? (o = e.Param.split("#"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextId, ...o)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextId);
-        var o = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RogueBattleDefine_1.fetterTypeIconMap.get(e.EffectType));
+        e.Param ? (o = e.Param.split("#"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextId, ...
+            o)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextId);
+        var o = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RogueBattleDefine_1
+            .fetterTypeIconMap.get(e.EffectType));
         this.SetTextureByPath(o, this.GetTexture(0), void 0, () => {
-            this.GetTexture(0).SetColor(UE.Color.FromHex(iconColor.get(e.IsReached)))
-        }), this.GetText(1).SetColor(UE.Color.FromHex(descColor.get(e.IsReached)))
+                this.GetTexture(0)
+                    .SetColor(UE.Color.FromHex(iconColor.get(e.IsReached)))
+            }), this.GetText(1)
+            .SetColor(UE.Color.FromHex(descColor.get(e.IsReached)))
     }
 }
 exports.RogueBattleMapFetterInfoDescItem = RogueBattleMapFetterInfoDescItem;
@@ -61,7 +65,9 @@ class RogueBattleMapFetterInfoItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(e, t, r) {
         var o, i, s, a = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(e.ConfigId),
-            n = (this.GetText(1)?.SetText("Lv." + e.Level), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RogueRes_Overall_Synergy_6", a.StarMap.get(e.Level)), []);
+            n = (this.GetText(1)
+                ?.SetText("Lv." + e.Level), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2),
+                    "RogueRes_Overall_Synergy_6", a.StarMap.get(e.Level)), []);
         let u = 0;
         for (const l of a.BattleEffect) l[0] === e.Level && (o = {
             TextId: a.FightEffectDesc[u],
@@ -82,11 +88,15 @@ class RogueBattleMapFetterInfoItem extends GridProxyAbstract_1.GridProxyAbstract
             IsReached: e.IsReached,
             EffectType: 2
         }, n.push(s));
-        this.Gxt.RefreshByData(n), this.GetSprite(0).SetColor(UE.Color.FromHex(bgColor.get(e.IsReached))), this.GetText(2).SetColor(UE.Color.FromHex(txtColor.get(e.IsReached)))
+        this.Gxt.RefreshByData(n), this.GetSprite(0)
+            .SetColor(UE.Color.FromHex(bgColor.get(e.IsReached))), this.GetText(2)
+            .SetColor(UE.Color.FromHex(txtColor.get(e.IsReached)))
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         var t, r;
-        if (e && !(e.length < 3)) return "Star" === (r = e[2]) ? (t = this.GetGuideUiItem("0")) ? [t, t] : void 0 : "Item" === r && !(e.length < 4) && (t = Number(e[3]), r = this.Gxt?.GetItemByIndex(t - 1)) ? [r, r] : void 0
+        if (e && !(e.length < 3)) return "Star" === (r = e[2]) ? (t = this.GetGuideUiItem("0")) ? [t, t] :
+            void 0 : "Item" === r && !(e.length < 4) && (t = Number(e[3]), r = this.Gxt?.GetItemByIndex(t -
+                1)) ? [r, r] : void 0
     }
 }
 exports.RogueBattleMapFetterInfoItem = RogueBattleMapFetterInfoItem;

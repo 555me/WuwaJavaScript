@@ -16,7 +16,8 @@ class QuestRewardItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.ItemGrid.Initialize(this.GetItem(0).GetOwner())
+        this.ItemGrid.Initialize(this.GetItem(0)
+            .GetOwner())
     }
     Refresh(e, t, r) {
         var i = e.GetConfig(),
@@ -27,7 +28,8 @@ class QuestRewardItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
                 BottomText: "x" + e.Count,
                 QualityType: "MediumItemGridQualitySpritePath"
             };
-        this.ItemGrid.Apply(e), this.GetText(1)?.ShowTextNew(i.Name)
+        this.ItemGrid.Apply(e), this.GetText(1)
+            ?.ShowTextNew(i.Name)
     }
 }
 exports.QuestRewardItemGrid = QuestRewardItemGrid;

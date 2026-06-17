@@ -16,11 +16,13 @@ const UE = require("ue"),
     LineCrossClawItem_1 = require("./LineCrossClawItem");
 class LineCrossDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.bid = [], this.lqe = void 0, this.Rid = void 0, this.H3e = void 0, this.wid = void 0, this.YP = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.LineCrossActivityController?.RequestStartChallenge(this.Rid.LineCrossActivityData.Id, this.Rid.GetCurrentChallengeId())
-        }, this.AMo = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.bid = [], this.lqe = void 0, this.Rid = void 0, this.H3e = void 0, this.wid =
+            void 0, this.YP = () => {
+                ActivityControllerHolder_1.ActivityControllerHolder.LineCrossActivityController
+                    ?.RequestStartChallenge(this.Rid.LineCrossActivityData.Id, this.Rid.GetCurrentChallengeId())
+            }, this.AMo = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.Rid = this.OpenParam, this.Rid.RegisterView(this), this.ComponentRegisterInfos = [
@@ -41,15 +43,24 @@ class LineCrossDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.lqe.SetTitle(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LineCrossDetailTitle") ?? ""), this.lqe.SetHelpBtnActive(!0), this.lqe.SetCloseCallBack(this.AMo);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            .AMo), this.lqe.SetTitle(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "LineCrossDetailTitle") ?? ""), this.lqe.SetHelpBtnActive(!0), this.lqe.SetCloseCallBack(this
+                .AMo);
         var i = new Array,
-            e = (this.H3e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), () => {
-                var i = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-                return i.ShowReceivedCallBack = i => this.Rid.GetCurrentChallengeFinishRewardState(), i
-            }), new DifficultLineCrossItem),
-            e = (i.push(e.CreateByActorAsync(this.GetItem(1).GetOwner())), this.bid.push(e), new DifficultLineCrossItem),
-            e = (i.push(e.CreateByActorAsync(this.GetItem(2).GetOwner())), this.bid.push(e), new DifficultLineCrossItem);
-        i.push(e.CreateByActorAsync(this.GetItem(3).GetOwner())), this.bid.push(e), this.wid = new LineCrossClawItem_1.LineCrossClawItem, i.push(this.wid.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), await Promise.all(i)
+            e = (this.H3e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7),
+                () => {
+                    var i = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+                    return i.ShowReceivedCallBack = i => this.Rid.GetCurrentChallengeFinishRewardState(), i
+                }), new DifficultLineCrossItem),
+            e = (i.push(e.CreateByActorAsync(this.GetItem(1)
+                .GetOwner())), this.bid.push(e), new DifficultLineCrossItem),
+            e = (i.push(e.CreateByActorAsync(this.GetItem(2)
+                .GetOwner())), this.bid.push(e), new DifficultLineCrossItem);
+        i.push(e.CreateByActorAsync(this.GetItem(3)
+            .GetOwner())), this.bid.push(e), this.wid = new LineCrossClawItem_1.LineCrossClawItem, i.push(
+            this.wid.CreateThenShowByActorAsync(this.GetItem(10)
+                .GetOwner())), await Promise.all(i)
     }
     RefreshRewardLayout(i) {
         this.H3e.RefreshByData(i)
@@ -67,7 +78,8 @@ class LineCrossDetailView extends UiViewBase_1.UiViewBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), i)
     }
     RefreshNumText(i) {
-        this.GetText(4).SetText(i.toString())
+        this.GetText(4)
+            .SetText(i.toString())
     }
     RefreshDifficultItem(e, t) {
         for (let i = 0; i < this.bid.length; i++) {
@@ -89,7 +101,8 @@ exports.LineCrossDetailView = LineCrossDetailView;
 class DifficultLineCrossItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Rid = void 0, this.Pe = void 0, this.gke = () => {
-            return !this.Rid?.GetChallengeLockState(this.Pe) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("LineCross_Locked"), !1)
+            return !this.Rid?.GetChallengeLockState(this.Pe) || (ScrollingTipsController_1
+                .ScrollingTipsController.ShowTipsByTextId("LineCross_Locked"), !1)
         }, this.kqe = () => {
             this.Rid?.OnSelectChallenge(this.Pe)
         }
@@ -111,14 +124,21 @@ class DifficultLineCrossItem extends UiPanelBase_1.UiPanelBase {
     Refresh(i, e) {
         this.Pe = i;
         var t = this.Rid?.GetChallengeTitleId(i),
-            t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t), this.RefreshToggle(e), RedDotController_1.RedDotController.UnBindGivenUi("LineCrossChallengeRedDot", this.GetItem(3), i), RedDotController_1.RedDotController.BindRedDot("LineCrossChallengeRedDot", this.GetItem(3), void 0, i), this.Rid?.GetChallengeFinishState(i));
-        this.GetItem(2)?.SetUIActive(!!t)
+            t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t), this.RefreshToggle(e),
+                RedDotController_1.RedDotController.UnBindGivenUi("LineCrossChallengeRedDot", this.GetItem(3),
+                    i), RedDotController_1.RedDotController.BindRedDot("LineCrossChallengeRedDot", this.GetItem(
+                    3), void 0, i), this.Rid?.GetChallengeFinishState(i));
+        this.GetItem(2)
+            ?.SetUIActive(!!t)
     }
     RefreshToggle(i) {
         var e = this.Rid?.GetChallengeLockState(this.Pe),
-            i = (this.GetExtendToggle(0).CanExecuteChange.Unbind(), this.Pe === i),
+            i = (this.GetExtendToggle(0)
+                .CanExecuteChange.Unbind(), this.Pe === i),
             e = e ? 2 : i ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(e, !1), this.GetExtendToggle(0).CanExecuteChange.Bind(this.gke)
+        this.GetExtendToggle(0)
+            .SetToggleState(e, !1), this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.gke)
     }
 }
 //# sourceMappingURL=LineCrossDetailView.js.map

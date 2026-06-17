@@ -13,7 +13,8 @@ class OpenRacingBetsGamePlayPreviewViewCommand extends RacingBetsCommandBase_1.R
         this.U8i = e
     }
     async OnExecute() {
-        await UiManager_1.UiManager.OpenViewAsync("RacingBetsGamePlayPreviewView", this.U8i), UiSceneDangoActorManager_1.UiSceneDangoActorManager.SetAllActorVisible(!1)
+        await UiManager_1.UiManager.OpenViewAsync("RacingBetsGamePlayPreviewView", this.U8i),
+            UiSceneDangoActorManager_1.UiSceneDangoActorManager.SetAllActorVisible(!1)
     }
     LogInfo() {
         return "RacingBetsGamePlayPreviewView"

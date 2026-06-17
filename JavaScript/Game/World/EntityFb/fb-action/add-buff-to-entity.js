@@ -11,10 +11,12 @@ class AddBuffToEntity {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsAddBuffToEntity(t, s) {
-        return (s || new AddBuffToEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AddBuffToEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAddBuffToEntity(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AddBuffToEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AddBuffToEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class AddBuffToEntity {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     buffIds(t) {
         var s = this.bb.__offset(this.bb_pos, 8);
@@ -91,7 +95,9 @@ class AddBuffToEntity {
         return t.endObject()
     }
     static createAddBuffToEntity(t, s, i, r, f) {
-        return AddBuffToEntity.startAddBuffToEntity(t), AddBuffToEntity.addEntityId(t, s), AddBuffToEntity.addEntityIds(t, i), AddBuffToEntity.addBuffIds(t, r), AddBuffToEntity.addPersistOnOfflineBuffIds(t, f), AddBuffToEntity.endAddBuffToEntity(t)
+        return AddBuffToEntity.startAddBuffToEntity(t), AddBuffToEntity.addEntityId(t, s), AddBuffToEntity
+            .addEntityIds(t, i), AddBuffToEntity.addBuffIds(t, r), AddBuffToEntity.addPersistOnOfflineBuffIds(t, f),
+            AddBuffToEntity.endAddBuffToEntity(t)
     }
 }
 exports.AddBuffToEntity = AddBuffToEntity;

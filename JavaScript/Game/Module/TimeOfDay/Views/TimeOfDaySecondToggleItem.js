@@ -22,13 +22,17 @@ class TimeOfDaySecondToggleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, i) {
-        this.GetExtendToggle(0).SetToggleState(t ? 1 : 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title)
+        this.GetExtendToggle(0)
+            .SetToggleState(t ? 1 : 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title)
     }
     OnSelected(e) {
-        this.GetExtendToggle(0).SetToggleState(1), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectTimePreset, this.GridIndex)
+        this.GetExtendToggle(0)
+            .SetToggleState(1), e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectTimePreset,
+                this.GridIndex)
     }
     OnDeselected(e) {
-        this.GetExtendToggle(0).SetToggleState(0)
+        this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
 }
 exports.TimeOfDaySecondToggleItem = TimeOfDaySecondToggleItem;

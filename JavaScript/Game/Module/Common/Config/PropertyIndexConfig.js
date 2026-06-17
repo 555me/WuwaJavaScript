@@ -11,14 +11,16 @@ class PropertyIndexConfig extends ConfigBase_1.ConfigBase {
         return PropertyIndexById_1.configPropertyIndexById.GetConfig(e)
     }
     GetPropertyIndexIcon(e) {
-        return this.GetPropertyIndexInfo(e).Icon
+        return this.GetPropertyIndexInfo(e)
+            .Icon
     }
     GetPropertyIndexLocalName(e) {
         e = this.GetPropertyIndexInfo(e);
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name) ?? ""
     }
     GetPropertyIndexName(e) {
-        return this.GetPropertyIndexInfo(e).Name
+        return this.GetPropertyIndexInfo(e)
+            .Name
     }
     GetPropertyIndexList() {
         return PropertyIndexAll_1.configPropertyIndexAll.GetConfigList()

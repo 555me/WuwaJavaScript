@@ -17,7 +17,8 @@ class UiPopFrameView extends UiPanelBase_1.UiPanelBase {
     OnBeforeCreate() {
         var e = UiPopFrameViewStorage_1.UiPopFrameViewStorage.GetUiBehaviourPopInfo(this.our.CommonPopBg),
             i = e[0];
-        this.PopItem = new e[1], this.SetRootActorLoadInfo(i, UiLayer_1.UiLayer.GetLayerRootUiItem(this.our.Type), !1)
+        this.PopItem = new e[1], this.SetRootActorLoadInfo(i, UiLayer_1.UiLayer.GetLayerRootUiItem(this.our
+            .Type), !1)
     }
     async OnBeforeHideAsync() {
         var e = new CustomPromise_1.CustomPromise;
@@ -25,15 +26,18 @@ class UiPopFrameView extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         await this.PopItem.OnlyCreateByActorAsync(this.GetOriginalActor()), this.PopItem.SetViewInfo(this.our);
-        var e = this.Parent.GetOriginalActor().GetComponentByClass(UE.UIItem.StaticClass());
-        this.PopItem.AttachItem(e, this.Parent.GetRootItem()), this.PopItem.SetPopupViewBase(), this.AddChild(this.PopItem), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem)
+        var e = this.Parent.GetOriginalActor()
+            .GetComponentByClass(UE.UIItem.StaticClass());
+        this.PopItem.AttachItem(e, this.Parent.GetRootItem()), this.PopItem.SetPopupViewBase(), this.AddChild(
+            this.PopItem), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem)
     }
     async OnShowAsyncImplementImplement() {
         var e = new CustomPromise_1.CustomPromise;
         const i = new CustomPromise_1.CustomPromise;
-        this.$pt.PlaySequenceAsync("Start", e).finally(() => {
-            i.SetResult(!0)
-        }), await i.Promise
+        this.$pt.PlaySequenceAsync("Start", e)
+            .finally(() => {
+                i.SetResult(!0)
+            }), await i.Promise
     }
     OnBeforeShow() {}
     OnAutoDestroy() {

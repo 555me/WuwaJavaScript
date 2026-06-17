@@ -11,7 +11,9 @@ class FloroRanchStageFailState extends FloroRanchStateBase_1.FloroRanchStateBase
             a = e.ActivityId,
             e = e.SubInstanceId;
         FloroRanchController_1.FloroRanchController.SendFloroRanchSettleDataRequest(a, e, e => {
-            e?.yQu ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.OpenAndRecordView("FloroRanchDungeonFailSettleView", e) : ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!0)
+            e?.yQu ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.OpenAndRecordView(
+                    "FloroRanchDungeonFailSettleView", e) : ModelManager_1.ModelManager
+                .FloroRanchGamePlayModel.ExitGame(!0)
         })
     }
 }

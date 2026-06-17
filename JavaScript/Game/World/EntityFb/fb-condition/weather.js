@@ -11,10 +11,12 @@ class Weather {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsWeather(t, e) {
-        return (e || new Weather).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new Weather)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsWeather(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Weather).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Weather)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,8 @@ class Weather {
         return t.endObject()
     }
     static createWeather(t, e, r, s, a) {
-        return Weather.startWeather(t), Weather.addType(t, e), Weather.addCompare(t, r), Weather.addWeather(t, s), Weather.addWeatherId(t, a), Weather.endWeather(t)
+        return Weather.startWeather(t), Weather.addType(t, e), Weather.addCompare(t, r), Weather.addWeather(t, s),
+            Weather.addWeatherId(t, a), Weather.endWeather(t)
     }
 }
 exports.Weather = Weather;

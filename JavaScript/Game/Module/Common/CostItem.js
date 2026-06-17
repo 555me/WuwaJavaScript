@@ -14,7 +14,8 @@ class CostItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var s = this.GetText(1);
-        s.SetText(e.Cost.toString()), this.SetItemIcon(this.GetTexture(2), e.ItemId), s.SetChangeColor(e.Cost > e.Count, s.changeColor)
+        s.SetText(e.Cost.toString()), this.SetItemIcon(this.GetTexture(2), e.ItemId), s.SetChangeColor(e.Cost >
+            e.Count, s.changeColor)
     }
     RefreshCost(e) {
         this.SetUiActive(!1), 0 < e.length && (this.SetUiActive(!0), e = e[0], this.Refresh(e))

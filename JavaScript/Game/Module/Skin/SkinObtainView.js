@@ -29,11 +29,17 @@ class SkinObtainView extends UiViewBase_1.UiViewBase {
             let e = this.Vyl.GetRoleId(),
                 i = this.Vyl.GetIfHaveRole();
             var t;
-            ModelManager_1.ModelManager.RoleModel.IsMainRole(e) && (e = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId(), i = !0), i ? (BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "OpenRoleSkinView"), this.CloseMe(() => {
-                ControllerHolder_1.ControllerHolder.SkinController.SkipToSkinView(e, "RoleSkinTabView", !0, this.Vyl.GetItemId(), () => {
-                    BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "OpenRoleSkinView")
-                })
-            })) : (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(233), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(t))
+            ModelManager_1.ModelManager.RoleModel.IsMainRole(e) && (e = ModelManager_1.ModelManager
+                .RoleModel.GetCurSelectMainRoleId(), i = !0), i ? (BlackScreenController_1
+                .BlackScreenController.AddBlackScreenAsync("Start", "OpenRoleSkinView"), this.CloseMe(
+                () => {
+                        ControllerHolder_1.ControllerHolder.SkinController.SkipToSkinView(e,
+                            "RoleSkinTabView", !0, this.Vyl.GetItemId(), () => {
+                                BlackScreenController_1.BlackScreenController.RemoveBlackScreen(
+                                    "Close", "OpenRoleSkinView")
+                            })
+                    })) : (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(233), ControllerHolder_1
+                .ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(t))
         }, this.JWi = () => {
             var e = {
                 ScreenShot: !1,
@@ -89,27 +95,39 @@ class SkinObtainView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeHide() {}
     Og() {
-        this.P5e(this.Vyl), this.jyl(this.Vyl), this.v4e(this.Vyl), this.P3l(this.Vyl), this.Wyl(this.Vyl), this.Qyl(this.Vyl)
+        this.P5e(this.Vyl), this.jyl(this.Vyl), this.v4e(this.Vyl), this.P3l(this.Vyl), this.Wyl(this.Vyl), this
+            .Qyl(this.Vyl)
     }
     P5e(e) {
-        e ? (e = e.GetTitleName(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e)) : this.GetText(2).SetText("")
+        e ? (e = e.GetTitleName(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e)) : this.GetText(2)
+            .SetText("")
     }
     jyl(e) {
-        e ? (e = e.GetSubTitle(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e)) : this.GetText(3).SetText("")
+        e ? (e = e.GetSubTitle(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e)) : this.GetText(3)
+            .SetText("")
     }
     v4e(e) {
         var i;
-        this.Hyl ? (i = this.Hyl, this.s4e?.SetActive(0 !== i.length), this.s4e?.RefreshByData(i)) : this.s4e?.SetActive(!1)
+        this.Hyl ? (i = this.Hyl, this.s4e?.SetActive(0 !== i.length), this.s4e?.RefreshByData(i)) : this.s4e
+            ?.SetActive(!1)
     }
     async P3l(e) {
         var i;
-        e && (i = e.GetSmallSpineAtlas(), e = e.GetSpineSkeletonData(), await this.SetSpineAssetByPath(i, e, this.GetSpine(1)), this.GetSpine(1).SetAnimation(0, "idle", !0))
+        e && (i = e.GetSmallSpineAtlas(), e = e.GetSpineSkeletonData(), await this.SetSpineAssetByPath(i, e,
+                this.GetSpine(1)), this.GetSpine(1)
+            .SetAnimation(0, "idle", !0))
     }
     Wyl(e) {
-        e ? (this.GetTexture(8).SetUIActive(!0), e = e.GetObtainFrameColor1(), e = UE.Color.FromHex(e), this.GetTexture(8).SetColor(e)) : this.GetTexture(8).SetUIActive(!1)
+        e ? (this.GetTexture(8)
+                .SetUIActive(!0), e = e.GetObtainFrameColor1(), e = UE.Color.FromHex(e), this.GetTexture(8)
+                .SetColor(e)) : this.GetTexture(8)
+            .SetUIActive(!1)
     }
     Qyl(e) {
-        e ? (this.GetTexture(9).SetUIActive(!0), e = e.GetObtainFrameColor2(), e = UE.Color.FromHex(e), this.GetTexture(9).SetColor(e)) : this.GetTexture(9).SetUIActive(!1)
+        e ? (this.GetTexture(9)
+                .SetUIActive(!0), e = e.GetObtainFrameColor2(), e = UE.Color.FromHex(e), this.GetTexture(9)
+                .SetColor(e)) : this.GetTexture(9)
+            .SetUIActive(!1)
     }
 }
 exports.SkinObtainView = SkinObtainView;

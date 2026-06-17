@@ -12,10 +12,12 @@ class SingleBtnQte {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSingleBtnQte(t, e) {
-        return (e || new SingleBtnQte).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SingleBtnQte)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSingleBtnQte(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SingleBtnQte).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SingleBtnQte)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,11 +29,13 @@ class SingleBtnQte {
     }
     successCallback(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (t || new qte_callback_js_1.QteCallback).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new qte_callback_js_1.QteCallback)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     failureCallback(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (t || new qte_callback_js_1.QteCallback).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new qte_callback_js_1.QteCallback)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startSingleBtnQte(t) {
         t.startObject(4)

@@ -22,25 +22,33 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configRealmBetweenChallengeAll
     getConfigListStat = Stats_1.Stat.CreateNoFlameGraph("configRealmBetweenChallengeAll.GetConfigList");
 exports.configRealmBetweenChallengeAll = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (e = !0) => {
         var n;
-        if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), n = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
+        if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), n =
+            ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
             if (e) {
                 var o = KEY_PREFIX + ")";
                 const i = ConfigCommon_1.ConfigCommon.GetConfig(o);
-                if (i) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
+                if (i) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                    .Stop(), i
             }
             const i = new Array;
             for (;;) {
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
                 var t = void 0;
-                if ([n, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                t = RealmBetweenChallenge_1.RealmBetweenChallenge.getRootAsRealmBetweenChallenge(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
+                if ([n, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !n)
+                return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(),
+                    void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                t = RealmBetweenChallenge_1.RealmBetweenChallenge.getRootAsRealmBetweenChallenge(
+                    new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
                 i.push(t)
             }
-            return e && (o = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(o, i, i.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
+            return e && (o = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(o, i, i.length)),
+                ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(),
+                ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
         }
         getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }

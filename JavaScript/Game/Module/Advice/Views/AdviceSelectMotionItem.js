@@ -42,7 +42,12 @@ class AdviceSelectMotionItem extends UiPanelBase_1.UiPanelBase {
     }
     tje() {
         var e;
-        0 < ModelManager_1.ModelManager.AdviceModel.PreSelectRoleId ? (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(ModelManager_1.ModelManager.AdviceModel.PreSelectRoleId).Name), this.GetText(1).SetText(e)) : this.GetText(1).SetText("")
+        0 < ModelManager_1.ModelManager.AdviceModel.PreSelectRoleId ? (e = ConfigManager_1.ConfigManager
+                .RoleConfig.GetRoleName(ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(ModelManager_1
+                        .ModelManager.AdviceModel.PreSelectRoleId)
+                    .Name), this.GetText(1)
+                .SetText(e)) : this.GetText(1)
+            .SetText("")
     }
     OnBeforeDestroy() {
         this.ZHe.ClearChildren()
@@ -57,12 +62,15 @@ class AdviceSelectMotionContent extends UiPanelBase_1.UiPanelBase {
                 t = ModelManager_1.ModelManager.MotionModel.GetRoleMotionState(t, e.GetIndex()),
                 t = 0 === t || 1 === t;
             if (!t || -1 === e.GetIndex()) {
-                if (ModelManager_1.ModelManager.AdviceModel.PreSelectMotionId !== this.Pe.GetIndex()) return !0;
+                if (ModelManager_1.ModelManager.AdviceModel.PreSelectMotionId !== this.Pe.GetIndex())
+                return !0;
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickAdviceMotion)
             }
             return !1
         }, this.ije = () => {
-            ModelManager_1.ModelManager.AdviceModel.PreSelectMotionId = this.Pe.GetIndex(), ModelManager_1.ModelManager.AdviceModel.CurrentSelectMotionId = this.Pe.GetIndex(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickAdviceMotion)
+            ModelManager_1.ModelManager.AdviceModel.PreSelectMotionId = this.Pe.GetIndex(), ModelManager_1
+                .ModelManager.AdviceModel.CurrentSelectMotionId = this.Pe.GetIndex(), EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.OnClickAdviceMotion)
         }, this.x7e = () => {
             this.Oqe()
         }, this.CreateThenShowByActor(e.GetOwner())
@@ -83,16 +91,28 @@ class AdviceSelectMotionContent extends UiPanelBase_1.UiPanelBase {
     }
     RefreshView(e) {
         let t = "";
-        (this.Pe = e).GetIndex() === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ? (t = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSpecialParamsContent(e.GetIndex()), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "NoneMotion")) : (t = ConfigManager_1.ConfigManager.MotionConfig.GetMotionTitle(e.GetIndex()), this.GetText(2).SetText(t)), this.oje(), this.Oqe()
+        (this.Pe = e)
+        .GetIndex() === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ? (t =
+            ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSpecialParamsContent(e.GetIndex()),
+            LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "NoneMotion")) : (t = ConfigManager_1
+            .ConfigManager.MotionConfig.GetMotionTitle(e.GetIndex()), this.GetText(2)
+            .SetText(t)), this.oje(), this.Oqe()
     }
     Oqe() {
-        var e = this.GetExtendToggle(0).ToggleState,
+        var e = this.GetExtendToggle(0)
+            .ToggleState,
             t = ModelManager_1.ModelManager.AdviceModel.PreSelectMotionId === this.Pe.GetIndex() ? 1 : 0;
-        e !== t && this.GetExtendToggle(0).SetToggleStateForce(t, !1)
+        e !== t && this.GetExtendToggle(0)
+            .SetToggleStateForce(t, !1)
     }
     oje() {
         var e, t = this.Pe;
-        t.GetIndex() === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ? this.GetSprite(1).SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.MotionConfig.GetMotionRoleId(t.GetIndex()), t = 0 === (e = ModelManager_1.ModelManager.MotionModel.GetRoleMotionState(e, t.GetIndex())) || 1 === e, this.GetSprite(1).SetUIActive(t))
+        t.GetIndex() === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ? this
+            .GetSprite(1)
+            .SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.MotionConfig.GetMotionRoleId(t.GetIndex()),
+                t = 0 === (e = ModelManager_1.ModelManager.MotionModel.GetRoleMotionState(e, t.GetIndex())) ||
+                1 === e, this.GetSprite(1)
+                .SetUIActive(t))
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClickAdviceMotion, this.x7e)

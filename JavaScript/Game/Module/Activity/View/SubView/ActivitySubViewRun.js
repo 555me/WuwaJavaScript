@@ -16,7 +16,10 @@ class ActivitySubViewRun extends ActivitySubViewBase_1.ActivitySubViewBase {
         super(...arguments), this.bOe = void 0, this.F5e = !1, this.JGe = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }, this.L3e = () => {
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? (ActivityController_1.ActivityController.RequestReadActivity(this.ActivityBaseData), ActivityController_1.ActivityController.OpenActivityContentView(this.ActivityBaseData)) : UiManager_1.UiManager.OpenView("QuestView", this.ActivityBaseData.GetUnFinishPreGuideQuestId())
+            this.ActivityBaseData.GetPreGuideQuestFinishState() ? (ActivityController_1.ActivityController
+                .RequestReadActivity(this.ActivityBaseData), ActivityController_1.ActivityController
+                .OpenActivityContentView(this.ActivityBaseData)) : UiManager_1.UiManager.OpenView(
+                "QuestView", this.ActivityBaseData.GetUnFinishPreGuideQuestId())
         }
     }
     OnRegisterComponent() {
@@ -45,19 +48,26 @@ class ActivitySubViewRun extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.FNe(), this.A2e(), this.mGe(), this.Dke(), this.BindRedPoint(), this.M3e(), this.V5e()
     }
     BindRedPoint() {
-        this.F5e || (this.F5e = !0, RedDotController_1.RedDotController.BindRedDot("CommonActivityPage", this.GetItem(6), void 0, this.ActivityBaseData.Id))
+        this.F5e || (this.F5e = !0, RedDotController_1.RedDotController.BindRedDot("CommonActivityPage", this
+            .GetItem(6), void 0, this.ActivityBaseData.Id))
     }
     OnTimer(t) {
         this.FNe()
     }
     mGe() {
-        this.GetText(0).SetText(this.ActivityBaseData.GetTitle())
+        this.GetText(0)
+            .SetText(this.ActivityBaseData.GetTitle())
     }
     Dke() {
-        this.GetText(1).ShowTextNew(this.ActivityBaseData.LocalConfig.Desc), this.ActivityBaseData.IsUnLock() && this.ActivityBaseData.GetPreGuideQuestFinishState() ? this.GetText(5).ShowTextNew("ReadyToFightText") : this.GetText(5).ShowTextNew("JumpToQuestText")
+        this.GetText(1)
+            .ShowTextNew(this.ActivityBaseData.LocalConfig.Desc), this.ActivityBaseData.IsUnLock() && this
+            .ActivityBaseData.GetPreGuideQuestFinishState() ? this.GetText(5)
+            .ShowTextNew("ReadyToFightText") : this.GetText(5)
+            .ShowTextNew("JumpToQuestText")
     }
     M3e() {
-        this.GetButton(3).RootUIComp.SetUIActive(this.ActivityBaseData.IsUnLock())
+        this.GetButton(3)
+            .RootUIComp.SetUIActive(this.ActivityBaseData.IsUnLock())
     }
     A2e() {
         var t = this.ActivityBaseData.GetPreviewReward();
@@ -65,20 +75,26 @@ class ActivitySubViewRun extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     FNe() {
         var [t, i] = this.GetTimeVisibleAndRemainTime();
-        this.GetText(2).SetUIActive(t), t && this.GetText(2).SetText(i)
+        this.GetText(2)
+            .SetUIActive(t), t && this.GetText(2)
+            .SetText(i)
     }
     V5e() {
         var t = this.GetText(7),
             i = !this.ActivityBaseData.IsUnLock() || !this.ActivityBaseData.GetPreGuideQuestFinishState();
-        this.GetItem(8).SetUIActive(i), i && t.SetText(this.GetCurrentLockConditionText())
+        this.GetItem(8)
+            .SetUIActive(i), i && t.SetText(this.GetCurrentLockConditionText())
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("CommonActivityPage", this.GetItem(6), this.ActivityBaseData.Id)
+        RedDotController_1.RedDotController.UnBindGivenUi("CommonActivityPage", this.GetItem(6), this
+            .ActivityBaseData.Id)
     }
     GetCurrentLockConditionText() {
         var t = super.GetCurrentLockConditionText();
         let i = "" === t ? t : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t);
-        return StringUtils_1.StringUtils.IsEmpty(i) && (t = this.ActivityBaseData.GetPreShowGuideQuestName(), i = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ActivityNeedPreGiideQuest_Text"), t)), i
+        return StringUtils_1.StringUtils.IsEmpty(i) && (t = this.ActivityBaseData.GetPreShowGuideQuestName(),
+            i = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "Text_ActivityNeedPreGiideQuest_Text"), t)), i
     }
 }
 exports.ActivitySubViewRun = ActivitySubViewRun;

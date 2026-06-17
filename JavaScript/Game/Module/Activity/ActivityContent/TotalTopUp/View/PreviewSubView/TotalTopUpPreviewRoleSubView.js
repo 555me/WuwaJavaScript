@@ -24,7 +24,8 @@ class TotalTopUpPreviewRoleSubView extends TotalTopUpPreviewSubViewBase_1.TotalT
         ]
     }
     ShowPreview(e) {
-        e && e.RewardData?.TotalTopUpRolePackageData && (e = e.RewardData.TotalTopUpRolePackageData, this.fkg = [...e.RoleTrialIdList], this.gkg = e.ItemId)
+        e && e.RewardData?.TotalTopUpRolePackageData && (e = e.RewardData.TotalTopUpRolePackageData, this
+            .fkg = [...e.RoleTrialIdList], this.gkg = e.ItemId)
     }
 }
 exports.TotalTopUpPreviewRoleSubView = TotalTopUpPreviewRoleSubView;

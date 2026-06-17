@@ -13,16 +13,20 @@ const UE = require("ue"),
     MoraleScoreProgressRewardItem_1 = require("./MoraleScoreProgressRewardItem");
 class MoraleScoreProgressPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RewardPercentLayout = void 0, this.RewardRewardLayout = void 0, this.UpdatePercentHandle = () => {
-            this.RewardPercentLayout?.GetLayoutItemList().forEach(e => {
-                e.UpdatePercentHandle()
-            })
-        }, this.Q$1 = () => new MoraleScoreProgressPercentItem_1.MoraleScoreProgressPercentItem, this.rOe = () => {
-            var e = new MoraleScoreProgressRewardItem_1.MoraleScoreProgressRewardItem;
-            return e.ClickCallBack = this.K$1, e
-        }, this.K$1 = e => {
-            e.IsCanReceived ? ModelManager_1.ModelManager.MoraleModel.RequestProgressReward(e.Id, !0) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemId)
-        }
+        super(...arguments), this.RewardPercentLayout = void 0, this.RewardRewardLayout = void 0, this
+            .UpdatePercentHandle = () => {
+                this.RewardPercentLayout?.GetLayoutItemList()
+                    .forEach(e => {
+                        e.UpdatePercentHandle()
+                    })
+            }, this.Q$1 = () => new MoraleScoreProgressPercentItem_1.MoraleScoreProgressPercentItem, this.rOe =
+            () => {
+                var e = new MoraleScoreProgressRewardItem_1.MoraleScoreProgressRewardItem;
+                return e.ClickCallBack = this.K$1, e
+            }, this.K$1 = e => {
+                e.IsCanReceived ? ModelManager_1.ModelManager.MoraleModel.RequestProgressReward(e.Id, !0) :
+                    ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemId)
+            }
     }
     async Init(e) {
         await this.CreateThenShowByActorAsync(e.GetOwner())
@@ -40,22 +44,29 @@ class MoraleScoreProgressPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(2),
-            r = this.GetItem(3)?.GetOwner(),
-            e = (this.RewardPercentLayout = new GenericLayout_1.GenericLayout(e, this.Q$1, r), this.GetLayoutBase(4)),
-            r = this.GetItem(5)?.GetOwner();
+            r = this.GetItem(3)
+            ?.GetOwner(),
+            e = (this.RewardPercentLayout = new GenericLayout_1.GenericLayout(e, this.Q$1, r), this
+                .GetLayoutBase(4)),
+            r = this.GetItem(5)
+            ?.GetOwner();
         this.RewardRewardLayout = new GenericLayout_1.GenericLayout(e, this.rOe, r)
     }
     UpdateData() {
-        this.UpdateDataExcludeReward(), this.RewardRewardLayout?.RefreshByData(ModelManager_1.ModelManager.MoraleModel.ProgressRewardList)
+        this.UpdateDataExcludeReward(), this.RewardRewardLayout?.RefreshByData(ModelManager_1.ModelManager
+            .MoraleModel.ProgressRewardList)
     }
     UpdateDataExcludeReward() {
         var e = ModelManager_1.ModelManager.MoraleModel,
-            r = (this.RewardPercentLayout?.RefreshByData(e.ProgressRewardList, this.UpdatePercentHandle), this.RewardPercentLayout?.BindLateUpdate(() => {
-                TimerSystem_1.TimerSystem.Next(this.UpdatePercentHandle), this.RewardPercentLayout?.UnBindLateUpdate()
-            }), e.GetCurrentProgressScore()),
+            r = (this.RewardPercentLayout?.RefreshByData(e.ProgressRewardList, this.UpdatePercentHandle), this
+                .RewardPercentLayout?.BindLateUpdate(() => {
+                    TimerSystem_1.TimerSystem.Next(this.UpdatePercentHandle), this.RewardPercentLayout
+                        ?.UnBindLateUpdate()
+                }), e.GetCurrentProgressScore()),
             e = e.GetProgressTotalScore(),
             t = this.GetText(0);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Morale_title_17", r, e), this.GetText(1)?.ShowTextNew("Morale_title_1")
+        LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Morale_title_17", r, e), this.GetText(1)
+            ?.ShowTextNew("Morale_title_1")
     }
 }
 exports.MoraleScoreProgressPanel = MoraleScoreProgressPanel;

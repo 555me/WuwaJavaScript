@@ -28,7 +28,9 @@ class SurvivorsWeaponUnlockView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e;
-        ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData ? (e = this.OpenParam, this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () => new CardScrollItem, void 0, !0), this.xqe.RefreshByData(e)) : this.CloseMe()
+        ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData ? (e = this.OpenParam, this.xqe =
+            new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () =>
+                new CardScrollItem, void 0, !0), this.xqe.RefreshByData(e)) : this.CloseMe()
     }
 }
 exports.SurvivorsWeaponUnlockView = SurvivorsWeaponUnlockView;

@@ -30,7 +30,10 @@ class UidView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         let e = "";
-        FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check() && (e = " " + ConfigManager_1.ConfigManager.TextConfig.GetTextById("BetaVersionTip")), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "FriendMyUid", "" + ModelManager_1.ModelManager.FunctionModel.PlayerId.toString() + e)
+        FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check() && (e = " " +
+                ConfigManager_1.ConfigManager.TextConfig.GetTextById("BetaVersionTip")), LguiUtil_1.LguiUtil
+            .SetLocalText(this.GetText(0), "FriendMyUid", "" + ModelManager_1.ModelManager.FunctionModel
+                .PlayerId.toString() + e)
     }
 }
 exports.UidView = UidView;

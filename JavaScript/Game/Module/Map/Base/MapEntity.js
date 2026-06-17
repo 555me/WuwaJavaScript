@@ -6,7 +6,8 @@ const PropertyMap_1 = require("../Container/PropertyMap"),
     MapComponentContainer_1 = require("./MapComponentContainer");
 class MapEntity {
     constructor() {
-        this.MapComponentContainer = new MapComponentContainer_1.MapComponentContainer, this.PropertyMap = new PropertyMap_1.PropertyMap
+        this.MapComponentContainer = new MapComponentContainer_1.MapComponentContainer, this.PropertyMap =
+            new PropertyMap_1.PropertyMap
     }
     Init() {
         this.OnInit(), this.MapComponentContainer.Init()

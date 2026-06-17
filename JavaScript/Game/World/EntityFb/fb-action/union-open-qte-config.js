@@ -30,7 +30,9 @@ function unionListToUnionOpenQteConfig(e, n, t) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.OpenLevelQte = 1] = "OpenLevelQte", e[e.OpenPanelQteQte = 2] = "OpenPanelQteQte"
-}(UnionOpenQteConfig = exports.UnionOpenQteConfig || (exports.UnionOpenQteConfig = {})), exports.unionToUnionOpenQteConfig = unionToUnionOpenQteConfig, exports.unionListToUnionOpenQteConfig = unionListToUnionOpenQteConfig;
+}(UnionOpenQteConfig = exports.UnionOpenQteConfig || (exports.UnionOpenQteConfig = {})), exports
+    .unionToUnionOpenQteConfig = unionToUnionOpenQteConfig, exports.unionListToUnionOpenQteConfig =
+    unionListToUnionOpenQteConfig;
 //# sourceMappingURL=union-open-qte-config.js.map

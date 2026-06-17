@@ -16,7 +16,9 @@ class TetrisLevelDetailGridView extends GridProxyAbstract_1.GridProxyAbstract {
         super(...arguments), this.Rbg = void 0, this.aui = !1, this.HpC = () => {
             this.DSC(), this.Oqe()
         }, this.Lbg = e => {
-            this.Rbg && ActivityTetrisController_1.ActivityTetrisController.GetTetrisData() && (UiManager_1.UiManager.GetViewByName("TetrisLevelDetailView").ChangeDifficultyIndex(this.Rbg.Mode), 1 === e) && this.SetClickRedDotState()
+            this.Rbg && ActivityTetrisController_1.ActivityTetrisController.GetTetrisData() && (UiManager_1
+                .UiManager.GetViewByName("TetrisLevelDetailView")
+                .ChangeDifficultyIndex(this.Rbg.Mode), 1 === e) && this.SetClickRedDotState()
         }
     }
     OnRegisterComponent() {
@@ -47,7 +49,10 @@ class TetrisLevelDetailGridView extends GridProxyAbstract_1.GridProxyAbstract {
     }
     DSC() {
         var e, t = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData();
-        t && this.Rbg && (e = t.CheckPreChallengeComplete(this.Rbg.Id), t = t.CheckChallengeComplete(this.Rbg.Id), this.GetItem(2)?.SetUIActive(!e), this.GetItem(4)?.SetUIActive(t))
+        t && this.Rbg && (e = t.CheckPreChallengeComplete(this.Rbg.Id), t = t.CheckChallengeComplete(this.Rbg
+                .Id), this.GetItem(2)
+            ?.SetUIActive(!e), this.GetItem(4)
+            ?.SetUIActive(t))
     }
     mGe() {
         var e = 0 === this.Rbg?.Mode ? "Tetristext_06" : "Tetristext_07";
@@ -59,12 +64,15 @@ class TetrisLevelDetailGridView extends GridProxyAbstract_1.GridProxyAbstract {
     Oqe() {
         if (ActivityTetrisController_1.ActivityTetrisController.GetTetrisData() && this.Rbg) {
             let e = 0;
-            this.aui && (e = 1), this.GetExtendToggle(0)?.SetToggleState(e)
+            this.aui && (e = 1), this.GetExtendToggle(0)
+                ?.SetToggleState(e)
         }
     }
     SetClickRedDotState() {
         var e = ActivityTetrisController_1.ActivityTetrisController.ActivityId;
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(e, TerisDefine_1.TETRIS_REDPOINT_KEY, this.Rbg.Id, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(e, TerisDefine_1.TETRIS_REDPOINT_KEY, this
+            .Rbg.Id, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot, e)
     }
     OnBeforeDestroy() {
         this.RemoveEventListener()

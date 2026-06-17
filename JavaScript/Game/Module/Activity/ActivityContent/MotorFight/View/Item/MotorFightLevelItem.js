@@ -17,13 +17,26 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../../Util/LguiUtil"),
     ActivityControllerHolder_1 = require("../../../../ActivityControllerHolder"),
     MotorFightLevelDetailView_1 = require("../MotorFightLevelDetailView"),
-    MOTOR_FIGHT_LOCK_LEVEL_TEXTURE_PATH = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity31/MotorcycleBattle/Level/T_MotorcycleLevelLock.T_MotorcycleLevelLock";
+    MOTOR_FIGHT_LOCK_LEVEL_TEXTURE_PATH =
+    "/Game/Aki/UI/UIResources/UiActivity/Image/Activity31/MotorcycleBattle/Level/T_MotorcycleLevelLock.T_MotorcycleLevelLock";
 class MotorFightLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.m_i = void 0, this.TDe = void 0, this.SPe = void 0, this.Fr = () => {
-            if (!this.m_i.IsUnLock) return this.m_i.IsReachUnlockTime() ? void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MotorFightGame_LevelCondition_01") : (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MotorFightGame_LevelCondition_02"), e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.m_i.UnlockTime, e), void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e));
-            var e = ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.GetMotorFightActivityData();
-            e.HasLastSavedLevelData() ? UiManager_1.UiManager.OpenView("MotorFightArchiveTip", this.m_i.Id) : (e = new MotorFightLevelDetailView_1.MotorFightLevelDetailViewModel(e, this.m_i), UiManager_1.UiManager.OpenView("MotorFightLevelDetailView", e), this.m_i.HasLevelRedDot && (this.m_i.ReadLevelRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.m_i.ActivityId)), this.GetItem(10)?.SetUIActive(!1))
+            if (!this.m_i.IsUnLock) return this.m_i.IsReachUnlockTime() ? void ScrollingTipsController_1
+                .ScrollingTipsController.ShowTipsByTextId("MotorFightGame_LevelCondition_01") : (e =
+                    MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                        "MotorFightGame_LevelCondition_02"), e = ModelManager_1.ModelManager
+                    .ActivityModel.GetRemainTimeText(this.m_i.UnlockTime, e),
+                    void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e));
+            var e = ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController
+                .GetMotorFightActivityData();
+            e.HasLastSavedLevelData() ? UiManager_1.UiManager.OpenView("MotorFightArchiveTip", this.m_i
+                .Id) : (e = new MotorFightLevelDetailView_1.MotorFightLevelDetailViewModel(e, this.m_i),
+                    UiManager_1.UiManager.OpenView("MotorFightLevelDetailView", e), this.m_i
+                    .HasLevelRedDot && (this.m_i.ReadLevelRedDot(), EventSystem_1.EventSystem.Emit(
+                        EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.m_i.ActivityId)), this
+                    .GetItem(10)
+                    ?.SetUIActive(!1))
         }
     }
     OnRegisterComponent() {
@@ -55,22 +68,44 @@ class MotorFightLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(e) {
-        var i = (this.m_i = e).IsUnLock ? e.Type : 3,
+        var i = (this.m_i = e)
+            .IsUnLock ? e.Type : 3,
             i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightLevelType(i),
-            i = (this.SetTextureByPath(i.Hold, this.GetTexture(1)), this.SetTextureByPath(i.Mask, this.GetTexture(2)), this.SetTextureByPath(i.Light, this.GetTexture(3)), this.SetTextureByPath(i.Bg, this.GetTexture(4)), this.SetTextureByPath(i.Title, this.GetTexture(6)), e.IsUnLock ? e.LevelTexture : MOTOR_FIGHT_LOCK_LEVEL_TEXTURE_PATH),
+            i = (this.SetTextureByPath(i.Hold, this.GetTexture(1)), this.SetTextureByPath(i.Mask, this
+                    .GetTexture(2)), this.SetTextureByPath(i.Light, this.GetTexture(3)), this.SetTextureByPath(i
+                    .Bg, this.GetTexture(4)), this.SetTextureByPath(i.Title, this.GetTexture(6)), e.IsUnLock ? e
+                .LevelTexture : MOTOR_FIGHT_LOCK_LEVEL_TEXTURE_PATH),
             i = (this.SetTextureByPath(i, this.GetTexture(5)), 2 === e.Type);
-        this.GetArtText(7)?.SetUIActive(!i), this.GetArtText(7)?.SetText(e.Number), this.GetSprite(8)?.SetUIActive(i), this.GetItem(9)?.SetUIActive(!e.IsUnLock), this.GetItem(10)?.SetUIActive(e.HasLevelRedDot), this.GetItem(11)?.SetUIActive(!i && e.IsFinished), this.GetTexture(12)?.SetUIActive(!1), this.GetTexture(14)?.SetUIActive(!1), this.GetTexture(13)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(i && e.IsUnLock), this.lwr(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "MotorFightGame_LevelBestScore", e.BestScore), this.MOg(), e.PreMotorFightLevelData && (i = e.Row - e.PreMotorFightLevelData.Row, e = this.vah(i), this.GetTexture(e)?.SetUIActive(!0)), this.m_i && !this.m_i.IsUnLock ? this.kot() : this.xHe()
+        this.GetArtText(7)
+            ?.SetUIActive(!i), this.GetArtText(7)
+            ?.SetText(e.Number), this.GetSprite(8)
+            ?.SetUIActive(i), this.GetItem(9)
+            ?.SetUIActive(!e.IsUnLock), this.GetItem(10)
+            ?.SetUIActive(e.HasLevelRedDot), this.GetItem(11)
+            ?.SetUIActive(!i && e.IsFinished), this.GetTexture(12)
+            ?.SetUIActive(!1), this.GetTexture(14)
+            ?.SetUIActive(!1), this.GetTexture(13)
+            ?.SetUIActive(!1), this.GetItem(16)
+            ?.SetUIActive(i && e.IsUnLock), this.lwr(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17),
+                "MotorFightGame_LevelBestScore", e.BestScore), this.MOg(), e.PreMotorFightLevelData && (i = e
+                .Row - e.PreMotorFightLevelData.Row, e = this.vah(i), this.GetTexture(e)
+                ?.SetUIActive(!0)), this.m_i && !this.m_i.IsUnLock ? this.kot() : this.xHe()
     }
     MOg() {
         var e;
-        this.m_i.IsUnLock || (this.m_i.IsReachUnlockTime() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "MotorFightGame_LevelCondition_01") : (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MotorFightGame_LevelCondition_02"), e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.m_i.UnlockTime, e), this.GetText(15)?.SetText(e)))
+        this.m_i.IsUnLock || (this.m_i.IsReachUnlockTime() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+            15), "MotorFightGame_LevelCondition_01") : (e = MultiTextLang_1.configMultiTextLang
+            .GetLocalTextNew("MotorFightGame_LevelCondition_02"), e = ModelManager_1.ModelManager
+            .ActivityModel.GetRemainTimeText(this.m_i.UnlockTime, e), this.GetText(15)
+            ?.SetText(e)))
     }
     vah(e) {
         return 0 === e ? 12 : -1 === e ? 13 : 14
     }
     lwr() {
         var e;
-        (this.m_i.HasLevelRedDot || this.m_i.IsFinished) && (e = this.m_i.HasLevelRedDot ? "NewLevel" : "Complete", this.SPe?.PlayLevelSequenceByName(e))
+        (this.m_i.HasLevelRedDot || this.m_i.IsFinished) && (e = this.m_i.HasLevelRedDot ? "NewLevel" :
+            "Complete", this.SPe?.PlayLevelSequenceByName(e))
     }
     hmd() {
         this.m_i && this.m_i.IsUnLock && this.Refresh(this.m_i)

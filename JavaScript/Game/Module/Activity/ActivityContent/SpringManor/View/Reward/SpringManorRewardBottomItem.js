@@ -31,15 +31,21 @@ class SpringManorRewardBottomItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.W0g = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.Q0g), this.Afl = this.GetSprite(4).GetWidth()
+        this.W0g = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.Q0g), this.Afl = this
+            .GetSprite(4)
+            .GetWidth()
     }
     Refresh() {
         var e = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetCurrentMilestone(),
-            t = ModelManager_1.ModelManager.SpringManorModel.GetScoreRewardConfigList().map(e => e.Id);
+            t = ModelManager_1.ModelManager.SpringManorModel.GetScoreRewardConfigList()
+            .map(e => e.Id);
         this.RefreshProgressItem(e, t)
     }
     async RefreshProgressItem(t, r) {
-        this.GetText(0)?.SetText(t.toString()), this.GetSprite(3)?.SetChangeColor(0 < t, this.GetSprite(3).changeColor);
+        this.GetText(0)
+            ?.SetText(t.toString()), this.GetSprite(3)
+            ?.SetChangeColor(0 < t, this.GetSprite(3)
+                .changeColor);
         let i = 0,
             s = 0;
         var a = r.length;
@@ -57,16 +63,21 @@ class SpringManorRewardBottomItem extends UiPanelBase_1.UiPanelBase {
             }
             o = n.Score
         }
-        this.GetSprite(4).SetFillAmount(i + s), await this.W0g?.RefreshByDataAsync(r)
+        this.GetSprite(4)
+            .SetFillAmount(i + s), await this.W0g?.RefreshByDataAsync(r)
     }
 }
 exports.SpringManorRewardBottomItem = SpringManorRewardBottomItem;
 class GiftItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Mne = 0, this.K0g = void 0, this.sft = void 0, this.ReceiveCallback = void 0, this.hJs = () => {
-            var e = ConfigManager_1.ConfigManager.SpringManorConfig.GetScoreRewardConfigById(this.Mne);
-            ModelManager_1.ModelManager.SpringManorModel.ActivityData.IsScoreRewardCanReceived(e.Id) ? ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController?.RequestScoreRewardReceive(this.ReceiveCallback) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.sft[0].ItemId)
-        }
+        super(...arguments), this.Mne = 0, this.K0g = void 0, this.sft = void 0, this.ReceiveCallback = void 0,
+            this.hJs = () => {
+                var e = ConfigManager_1.ConfigManager.SpringManorConfig.GetScoreRewardConfigById(this.Mne);
+                ModelManager_1.ModelManager.SpringManorModel.ActivityData.IsScoreRewardCanReceived(e.Id) ?
+                    ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController
+                    ?.RequestScoreRewardReceive(this.ReceiveCallback) : ControllerHolder_1.ControllerHolder
+                    .ItemController.OpenItemTipsByItemId(this.sft[0].ItemId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -76,14 +87,20 @@ class GiftItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.K0g = new SmallItemGrid_1.SmallItemGrid, this.K0g.Initialize(this.GetItem(2).GetOwner()), this.K0g.BindOnCanExecuteChange(() => !1), this.K0g.BindOnExtendToggleClicked(this.hJs)
+        this.K0g = new SmallItemGrid_1.SmallItemGrid, this.K0g.Initialize(this.GetItem(2)
+            .GetOwner()), this.K0g.BindOnCanExecuteChange(() => !1), this.K0g.BindOnExtendToggleClicked(this
+            .hJs)
     }
     Refresh(e, t, r) {
         this.Mne = e;
         var e = ConfigManager_1.ConfigManager.SpringManorConfig.GetScoreRewardConfigById(e),
-            i = (this.GetText(1).SetText(e.Score.toString()), ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetCurrentMilestone()),
+            i = (this.GetText(1)
+                .SetText(e.Score.toString()), ModelManager_1.ModelManager.SpringManorModel.ActivityData
+                .GetCurrentMilestone()),
             i = i >= e.Score,
-            i = (this.GetSprite(0).SetUIActive(i), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.DropId));
+            i = (this.GetSprite(0)
+                .SetUIActive(i), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e
+                    .DropId));
         this.sft = i[0], this.cNe(e)
     }
     cNe(e) {

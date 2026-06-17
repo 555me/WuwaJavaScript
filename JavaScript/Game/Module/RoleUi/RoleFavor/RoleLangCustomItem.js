@@ -21,16 +21,21 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.ScrollView = void 0, this.RoleId = 0, this.lLt = void 0, this.Sl0 = () => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HELP_ID)
         }, this.Ml0 = () => {
-            ModelManager_1.ModelManager.RoleLangCustomModel.RoleViewRoleId = this.RoleId, UiManager_1.UiManager.OpenView("RoleLangCustomView", this.RoleId)
+            ModelManager_1.ModelManager.RoleLangCustomModel.RoleViewRoleId = this.RoleId, UiManager_1
+                .UiManager.OpenView("RoleLangCustomView", this.RoleId)
         }, this.Bqe = () => {
             var e = new RoleLangCustomTabItem;
             return e.OnClickedCallback = this.El0, e
         }, this.rl0 = () => !0, this.sui = e => {
-            this.ScrollView.SetActive(1 === e), 1 === e ? this.MLt() : this.TLt(), 1 === e && ModelManager_1.ModelManager.RoleLangCustomModel.CheckServerVoiceDataSame()
+            this.ScrollView.SetActive(1 === e), 1 === e ? this.MLt() : this.TLt(), 1 === e && ModelManager_1
+                .ModelManager.RoleLangCustomModel.CheckServerVoiceDataSame()
         }, this.El0 = e => {
-            ModelManager_1.ModelManager.RoleLangCustomModel.SetPlayerVoice(this.RoleId, e.LangIndex), this.Refresh(this.RoleId), this.GetExtendToggle(0).SetToggleState(0, !0)
+            ModelManager_1.ModelManager.RoleLangCustomModel.SetPlayerVoice(this.RoleId, e.LangIndex), this
+                .Refresh(this.RoleId), this.GetExtendToggle(0)
+                .SetToggleState(0, !0)
         }, this.sO1 = () => {
-            this.GetExtendToggle(0).SetToggleState(0, !0)
+            this.GetExtendToggle(0)
+                .SetToggleState(0, !0)
         }
     }
     OnRegisterComponent() {
@@ -47,16 +52,24 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.ScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.Bqe), this.GetExtendToggle(0).CanExecuteChange.Bind(this.rl0), this.GetExtendToggle(0).OnStateChange.Add(this.sui)
+        this.ScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4),
+                this.Bqe), this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.rl0), this.GetExtendToggle(0)
+            .OnStateChange.Add(this.sui)
     }
     OnBeforeDestroy() {
-        this.lLt?.Destroy(), this.GetExtendToggle(0).CanExecuteChange.Unbind(), this.GetExtendToggle(0).OnStateChange.Remove(this.sui)
+        this.lLt?.Destroy(), this.GetExtendToggle(0)
+            .CanExecuteChange.Unbind(), this.GetExtendToggle(0)
+            .OnStateChange.Remove(this.sui)
     }
     Refresh(e) {
         this.RoleId = e;
         var t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleLangStateGroup(e),
             t = StringUtils_1.StringUtils.IsBlank(t);
-        this.SetUiActive(!t), t || (t = this.GetRoleLangCustomInfo(), this.ScrollView.RefreshByData(t), t = ModelManager_1.ModelManager.RoleLangCustomModel.GetRoleLangType(e), e = ConfigManager_1.ConfigManager.MenuBaseConfig.GetRoleLangCustomConfigById(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Text))
+        this.SetUiActive(!t), t || (t = this.GetRoleLangCustomInfo(), this.ScrollView.RefreshByData(t), t =
+            ModelManager_1.ModelManager.RoleLangCustomModel.GetRoleLangType(e), e = ConfigManager_1
+            .ConfigManager.MenuBaseConfig.GetRoleLangCustomConfigById(t), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), e.Text))
     }
     GetRoleLangCustomInfo() {
         var e = [],
@@ -75,10 +88,13 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase {
     }
     IsInBattle() {
         var e = ModelManager_1.ModelManager.SceneTeamModel;
-        return !(e.IsPhantomTeam || !(e = e.GetCurrentEntity)?.Valid || !(e = e.Entity.GetComponent(221))?.Valid || !e.HasTag(1996802261))
+        return !(e.IsPhantomTeam || !(e = e.GetCurrentEntity)
+            ?.Valid || !(e = e.Entity.GetComponent(221))
+            ?.Valid || !e.HasTag(1996802261))
     }
     async MLt() {
-        this.lLt || (this.lLt = new DynamicMaskButton_1.DynamicMaskButton, this.lLt.SetButtonFunction(this.sO1), await this.lLt.Init()), this.lLt.SetAttachChildItem(this.RootItem), this.lLt.SetActive(!0)
+        this.lLt || (this.lLt = new DynamicMaskButton_1.DynamicMaskButton, this.lLt.SetButtonFunction(this.sO1),
+            await this.lLt.Init()), this.lLt.SetAttachChildItem(this.RootItem), this.lLt.SetActive(!0)
     }
     TLt() {
         this.lLt && (this.lLt.ResetItemParent(), this.lLt.SetActive(!1))
@@ -87,9 +103,10 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase {
 exports.RoleLangCustomItem = RoleLangCustomItem;
 class RoleLangCustomTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnClickedCallback = void 0, this.ItemData = void 0, this.rl0 = () => !0, this.sui = e => {
-            this.OnClickedCallback?.(this.ItemData)
-        }
+        super(...arguments), this.OnClickedCallback = void 0, this.ItemData = void 0, this.rl0 = () => !0, this
+            .sui = e => {
+                this.OnClickedCallback?.(this.ItemData)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -104,14 +121,19 @@ class RoleLangCustomTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.rl0), this.GetExtendToggle(0).OnStateChange.Add(this.sui)
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.rl0), this.GetExtendToggle(0)
+            .OnStateChange.Add(this.sui)
     }
     Refresh(e, t, i) {
         this.ItemData = e;
         var s = ConfigManager_1.ConfigManager.MenuBaseConfig.GetRoleLangCustomConfigById(e.LangIndex),
-            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Text), ModelManager_1.ModelManager.RoleLangCustomModel.GetRoleLangType(e.RoleId)),
-            s = (this.GetItem(2).SetActive(s === e.LangIndex), s === e.LangIndex ? 1 : 0);
-        this.GetExtendToggle(0)?.SetToggleState(s)
+            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Text), ModelManager_1.ModelManager
+                .RoleLangCustomModel.GetRoleLangType(e.RoleId)),
+            s = (this.GetItem(2)
+                .SetActive(s === e.LangIndex), s === e.LangIndex ? 1 : 0);
+        this.GetExtendToggle(0)
+            ?.SetToggleState(s)
     }
 }
 //# sourceMappingURL=RoleLangCustomItem.js.map

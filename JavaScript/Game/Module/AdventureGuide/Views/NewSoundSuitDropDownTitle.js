@@ -23,16 +23,30 @@ class NewSoundSuitDropDownTitle extends TitleItemBase_1.TitleItemBase {
     }
     ShowTemp(t, e) {
         if (this.hI0) {
-            this.GetItem(1)?.SetUIActive(!1);
+            this.GetItem(1)
+                ?.SetUIActive(!1);
             var i = this.GetTexture(2);
             i?.SetUIActive(!0);
             let e = "";
-            0 < t ? (n = ConfigManager_1.ConfigManager.MappingConfig.GetWeaponConfList()?.find(e => e.Value === t)) && (o = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(n.Icon), this.SetTextureShowUntilLoaded(o, i), e = ConfigManager_1.ConfigManager.MappingConfig.GetWeaponConfComment(n.Comment)) : (i?.SetUIActive(!1), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_FilterTextAllVisionFetter_Text") ?? ""), this.GetText(0).SetText(e)
+            0 < t ? (n = ConfigManager_1.ConfigManager.MappingConfig.GetWeaponConfList()
+                    ?.find(e => e.Value === t)) && (o = ConfigManager_1.ConfigManager.UiResourceConfig
+                    .GetResourcePath(n.Icon), this.SetTextureShowUntilLoaded(o, i), e = ConfigManager_1
+                    .ConfigManager.MappingConfig.GetWeaponConfComment(n.Comment)) : (i?.SetUIActive(!1), e =
+                    MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                    "Text_FilterTextAllVisionFetter_Text") ?? ""), this.GetText(0)
+                .SetText(e)
         } else {
-            this.GetTexture(2)?.SetUIActive(!1), this.bxt || (this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(1)), this.bxt.Init().finally(() => {}));
+            this.GetTexture(2)
+                ?.SetUIActive(!1), this.bxt || (this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this
+                        .GetItem(1)), this.bxt.Init()
+                    .finally(() => {}));
             var n, o = t;
             let e = "";
-            e = 0 < t ? (n = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(t), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.FetterGroupName) ?? "") : MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_FilterTextAllVisionFetter_Text") ?? "", this.GetText(0).SetText(e);
+            e = 0 < t ? (n = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(t),
+                    MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.FetterGroupName) ?? "") :
+                MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_FilterTextAllVisionFetter_Text") ??
+                "", this.GetText(0)
+                .SetText(e);
             i = o ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(o) : void 0;
             this.bxt.Update(i), this.bxt.SetActive(!0)
         }

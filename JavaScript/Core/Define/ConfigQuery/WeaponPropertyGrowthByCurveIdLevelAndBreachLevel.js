@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configWeaponPropertyGrowthByCu
     CONFIG_STAT_PREFIX = "configWeaponPropertyGrowthByCurveIdLevelAndBreachLevel.GetConfig(";
 exports.configWeaponPropertyGrowthByCurveIdLevelAndBreachLevel = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, e, n, r = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,22 @@ exports.configWeaponPropertyGrowthByCurveIdLevelAndBreachLevel = {
             if (r) {
                 var C = KEY_PREFIX + `#${o}#${e}#${n})`;
                 const a = ConfigCommon_1.ConfigCommon.GetConfig(C);
-                if (a) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if (a) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), a
             }
-            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, e, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 3, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["CurveId", o], ["Level", e], ["BreachLevel", n])) {
+            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, e, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(
+                    handleId, 3, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...
+                    logPair, ["CurveId", o], ["Level", e], ["BreachLevel", n])) {
                 C = void 0;
-                if ([i, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["CurveId", o], ["Level", e], ["BreachLevel", n]), i) {
-                    const a = WeaponPropertyGrowth_1.WeaponPropertyGrowth.getRootAsWeaponPropertyGrowth(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
-                    return r && (i = KEY_PREFIX + `#${o}#${e}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if ([i, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["CurveId", o], [
+                        "Level", e
+                    ], ["BreachLevel", n]), i) {
+                    const a = WeaponPropertyGrowth_1.WeaponPropertyGrowth.getRootAsWeaponPropertyGrowth(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
+                    return r && (i = KEY_PREFIX + `#${o}#${e}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(i,
+                            a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(),
+                        getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

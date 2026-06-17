@@ -24,9 +24,13 @@ class WheelTowerScoreLevelTargetItem extends GridProxyAbstract_1.GridProxyAbstra
     }
     Refresh(e, r, t) {
         var a = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(e.LevelId),
-            a = (this.SetTextureByPath(a.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTower_ScoreReach", e.Score), ModelManager_1.ModelManager.WheelTowerModel.GetRoundTotalScore(ModelManager_1.ModelManager.WheelTowerModel.SelectedRound)),
+            a = (this.SetTextureByPath(a.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                    .GetText(1), "WheelTower_ScoreReach", e.Score), ModelManager_1.ModelManager.WheelTowerModel
+                .GetRoundTotalScore(ModelManager_1.ModelManager.WheelTowerModel.SelectedRound)),
             a = a >= e.Score;
-        this.GetItem(2)?.SetUIActive(a), this.GetText(3)?.SetUIActive(!a)
+        this.GetItem(2)
+            ?.SetUIActive(a), this.GetText(3)
+            ?.SetUIActive(!a)
     }
 }
 exports.WheelTowerScoreLevelTargetItem = WheelTowerScoreLevelTargetItem;

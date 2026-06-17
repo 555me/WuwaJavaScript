@@ -11,10 +11,12 @@ class CombatComponent {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsCombatComponent(t, o) {
-        return (o || new CombatComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new CombatComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCombatComponent(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new CombatComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new CombatComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class CombatComponent {
         return t.endObject()
     }
     static createCombatComponent(t, o) {
-        return CombatComponent.startCombatComponent(t), CombatComponent.addDisabled(t, o), CombatComponent.endCombatComponent(t)
+        return CombatComponent.startCombatComponent(t), CombatComponent.addDisabled(t, o), CombatComponent
+            .endCombatComponent(t)
     }
 }
 exports.CombatComponent = CombatComponent;

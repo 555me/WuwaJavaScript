@@ -15,7 +15,9 @@ class FbSetNumberVar {
     }
     get Value() {
         var t, e;
-        return !this.kmh && (this.kmh = !0, t = this.FbDataInternal.valueType(), e = UnionVarHelper_1.UnionVarHelper.GetUnionVarObject(t)) && (this.Gmh = UnionVarHelper_1.UnionVarHelper.ReadUnionVar(t, this.FbDataInternal.value(e))), this.Gmh
+        return !this.kmh && (this.kmh = !0, t = this.FbDataInternal.valueType(), e = UnionVarHelper_1.UnionVarHelper
+            .GetUnionVarObject(t)) && (this.Gmh = UnionVarHelper_1.UnionVarHelper.ReadUnionVar(t, this
+            .FbDataInternal.value(e))), this.Gmh
     }
 }
 exports.FbSetNumberVar = FbSetNumberVar;

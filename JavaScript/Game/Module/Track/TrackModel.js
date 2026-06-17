@@ -8,32 +8,38 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     ConfigManager_1 = require("../../Manager/ConfigManager");
 class TrackModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.pRo = void 0, this.vRo = void 0, this.MRo = void 0, this.DefaultTrackHideDis = 0, this.d4u = !1
+        super(...arguments), this.pRo = void 0, this.vRo = void 0, this.MRo = void 0, this.DefaultTrackHideDis =
+            0, this.d4u = !1
     }
     OnInit() {
-        return this.pRo = new Map, this.vRo = new Map, this.MRo = new Map, this.DefaultTrackHideDis = parseInt(ConfigManager_1.ConfigManager.QuestNewConfig.GetGlobalConfig("TrackMarkHideDis")), !0
+        return this.pRo = new Map, this.vRo = new Map, this.MRo = new Map, this.DefaultTrackHideDis = parseInt(
+            ConfigManager_1.ConfigManager.QuestNewConfig.GetGlobalConfig("TrackMarkHideDis")), !0
     }
     OnClear() {
-        return this.pRo && (this.pRo.clear(), this.pRo = void 0), this.vRo && (this.vRo.clear(), this.vRo = void 0), this.MRo && (this.MRo.clear(), this.MRo = void 0), !0
+        return this.pRo && (this.pRo.clear(), this.pRo = void 0), this.vRo && (this.vRo.clear(), this.vRo =
+            void 0), this.MRo && (this.MRo.clear(), this.MRo = void 0), !0
     }
     OnLeaveLevel() {
         return !0
     }
     AddTrackData(e) {
         let t = this.GetTracksByType(e.TrackSource);
-        t || (t = new Map, this.pRo.set(e.TrackSource, t)), e.TrackHideDis || (e.TrackHideDis = this.DefaultTrackHideDis), t.set(e.Id, e), this.ERo(e)
+        t || (t = new Map, this.pRo.set(e.TrackSource, t)), e.TrackHideDis || (e.TrackHideDis = this
+            .DefaultTrackHideDis), t.set(e.Id, e), this.ERo(e)
     }
     RemoveTrackData(e, t) {
         var i, e = this.GetTracksByType(e);
         e && (i = e.get(t), e.delete(t), this.SRo(i))
     }
     ClearTrackData() {
-        this.pRo.clear(), this.vRo.clear(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearTrackMark)
+        this.pRo.clear(), this.vRo.clear(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .ClearTrackMark)
     }
     ERo(t) {
         if (t && void 0 !== t.ShowGroupId) {
             let e = this.vRo.get(t.ShowGroupId);
-            (e = e || new Map).set(t.Id, t)
+            (e = e || new Map)
+            .set(t.Id, t)
         }
     }
     SRo(e) {
@@ -53,7 +59,8 @@ class TrackModel extends ModelBase_1.ModelBase {
     }
     UpdateTrackData(e, t, i) {
         var r = this.GetTrackData(e, t);
-        r && (r.TrackTarget = i, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateTrackTarget, e, t, i))
+        r && (r.TrackTarget = i, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateTrackTarget, e,
+            t, i))
     }
     GetTracksByType(e) {
         return this.pRo.get(e)

@@ -12,10 +12,12 @@ class TimeStopComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTimeStopComponent(t, e) {
-        return (e || new TimeStopComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TimeStopComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTimeStopComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TimeStopComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TimeStopComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class TimeStopComponent {
     }
     target(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (t || new time_stop_target_js_1.TimeStopTarget).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new time_stop_target_js_1.TimeStopTarget)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startTimeStopComponent(t) {
         t.startObject(4)

@@ -24,10 +24,13 @@ class WheelTowerRoleEnhanceSkillItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     OnStart() {
-        this.GetItem(5)?.SetUIActive(!1)
+        this.GetItem(5)
+            ?.SetUIActive(!1)
     }
     Refresh(e, t, i) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.SkillName), this.SetSpriteByPath(e.SkillIcon, this.GetSprite(6), !1), this.GetText(4)?.SetText(e.SkillDesc)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.SkillName), this.SetSpriteByPath(e.SkillIcon,
+                this.GetSprite(6), !1), this.GetText(4)
+            ?.SetText(e.SkillDesc)
     }
 }
 exports.WheelTowerRoleEnhanceSkillItem = WheelTowerRoleEnhanceSkillItem;

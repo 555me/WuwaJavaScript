@@ -15,7 +15,11 @@ class FbPlayGuestUiAnimation {
     }
     get PlayGuestUiAnimation() {
         var i, t;
-        return !this.f2c && (this.f2c = !0, i = this.FbDataInternal.playGuestUiAnimationType(), t = UnionPlayGuestUiAnimationTypeHelper_1.UnionPlayGuestUiAnimationTypeHelper.GetUnionPlayGuestUiAnimationTypeObject(i)) && (this.g2c = UnionPlayGuestUiAnimationTypeHelper_1.UnionPlayGuestUiAnimationTypeHelper.ReadUnionPlayGuestUiAnimationType(i, this.FbDataInternal.playGuestUiAnimation(t))), this.g2c
+        return !this.f2c && (this.f2c = !0, i = this.FbDataInternal.playGuestUiAnimationType(), t =
+            UnionPlayGuestUiAnimationTypeHelper_1.UnionPlayGuestUiAnimationTypeHelper
+            .GetUnionPlayGuestUiAnimationTypeObject(i)) && (this.g2c = UnionPlayGuestUiAnimationTypeHelper_1
+            .UnionPlayGuestUiAnimationTypeHelper.ReadUnionPlayGuestUiAnimationType(i, this.FbDataInternal
+                .playGuestUiAnimation(t))), this.g2c
     }
 }
 exports.FbPlayGuestUiAnimation = FbPlayGuestUiAnimation;

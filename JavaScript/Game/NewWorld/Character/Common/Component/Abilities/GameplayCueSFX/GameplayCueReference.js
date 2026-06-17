@@ -22,7 +22,8 @@ class GameplayCueReference extends GameplayCueBase_1.GameplayCueBase {
                     var t = e.AddCue(s, {
                         Instant: this.IsInstant
                     });
-                    t !== GameplayCueController_1.INVALID_CUE_HANDLE && t !== GameplayCueController_1.INSTANT_CUE_HANDLE && this.ODf.push(t)
+                    t !== GameplayCueController_1.INVALID_CUE_HANDLE && t !== GameplayCueController_1
+                        .INSTANT_CUE_HANDLE && this.ODf.push(t)
                 }
             }
         }
@@ -36,7 +37,8 @@ class GameplayCueReference extends GameplayCueBase_1.GameplayCueBase {
         this.qDf.length = 0, this.ODf.length = 0, this.Dng = void 0
     }
     GDf() {
-        if (0 === this.kDf) return this.EntityHandle.Entity?.GetComponent(246)?.VehicleEntity?.GetComponent(242)
+        if (0 === this.kDf) return this.EntityHandle.Entity?.GetComponent(246)
+            ?.VehicleEntity?.GetComponent(242)
     }
 }
 exports.GameplayCueReference = GameplayCueReference;

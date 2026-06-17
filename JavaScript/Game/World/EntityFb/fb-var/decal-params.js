@@ -11,10 +11,12 @@ class DecalParams {
         return this.bb_pos = a, this.bb = t, this
     }
     static getRootAsDecalParams(a, t) {
-        return (t || new DecalParams).__init(a.readInt32(a.position()) + a.position(), a)
+        return (t || new DecalParams)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsDecalParams(a, t) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DecalParams).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DecalParams)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class DecalParams {
         return a.endObject()
     }
     static createDecalParams(a, t, s, e) {
-        return DecalParams.startDecalParams(a), DecalParams.addType(a, t), DecalParams.addSpreadRadius(a, s), DecalParams.addSpreadTime(a, e), DecalParams.endDecalParams(a)
+        return DecalParams.startDecalParams(a), DecalParams.addType(a, t), DecalParams.addSpreadRadius(a, s),
+            DecalParams.addSpreadTime(a, e), DecalParams.endDecalParams(a)
     }
 }
 exports.DecalParams = DecalParams;

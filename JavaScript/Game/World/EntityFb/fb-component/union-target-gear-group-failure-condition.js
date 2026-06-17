@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionTargetGearGroupFailureCondition = exports.unionToUnionTargetGearGroupFailureCondition = exports.UnionTargetGearGroupFailureCondition = void 0;
+        value: !0
+    }), exports.unionListToUnionTargetGearGroupFailureCondition = exports.unionToUnionTargetGearGroupFailureCondition =
+    exports.UnionTargetGearGroupFailureCondition = void 0;
 const failure_condition_arbitrary_state_js_1 = require("../fb-component/failure-condition-arbitrary-state.js"),
     failure_condition_hit_target_entity_js_1 = require("../fb-component/failure-condition-hit-target-entity.js"),
     failure_condition_sequential_state_js_1 = require("../fb-component/failure-condition-sequential-state.js");
@@ -35,7 +36,12 @@ function unionListToUnionTargetGearGroupFailureCondition(t, i, e) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.FailureConditionArbitraryState = 1] = "FailureConditionArbitraryState", t[t.FailureConditionHitTargetEntity = 2] = "FailureConditionHitTargetEntity", t[t.FailureConditionSequentialState = 3] = "FailureConditionSequentialState"
-}(UnionTargetGearGroupFailureCondition = exports.UnionTargetGearGroupFailureCondition || (exports.UnionTargetGearGroupFailureCondition = {})), exports.unionToUnionTargetGearGroupFailureCondition = unionToUnionTargetGearGroupFailureCondition, exports.unionListToUnionTargetGearGroupFailureCondition = unionListToUnionTargetGearGroupFailureCondition;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.FailureConditionArbitraryState = 1] = "FailureConditionArbitraryState", t[t
+        .FailureConditionHitTargetEntity = 2] = "FailureConditionHitTargetEntity", t[t
+        .FailureConditionSequentialState = 3] = "FailureConditionSequentialState"
+}(UnionTargetGearGroupFailureCondition = exports.UnionTargetGearGroupFailureCondition || (exports
+    .UnionTargetGearGroupFailureCondition = {})), exports.unionToUnionTargetGearGroupFailureCondition =
+    unionToUnionTargetGearGroupFailureCondition, exports.unionListToUnionTargetGearGroupFailureCondition =
+    unionListToUnionTargetGearGroupFailureCondition;
 //# sourceMappingURL=union-target-gear-group-failure-condition.js.map

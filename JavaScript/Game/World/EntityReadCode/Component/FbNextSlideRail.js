@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbNextSlideRail = void 0;
 class FbNextSlideRail {
     constructor(t) {
-        this.FbDataInternal = t, this.t2c = !1, this.i2c = void 0, this.Iv1 = !1, this.Tv1 = 0, this.r2c = !1, this.o2c = !1
+        this.FbDataInternal = t, this.t2c = !1, this.i2c = void 0, this.Iv1 = !1, this.Tv1 = 0, this.r2c = !1, this
+            .o2c = !1
     }
     static Create(t) {
         if (t) return new FbNextSlideRail(t)

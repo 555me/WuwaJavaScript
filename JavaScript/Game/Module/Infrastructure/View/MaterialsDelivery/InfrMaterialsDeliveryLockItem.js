@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.InfrMaterialsDeliveryDoneItem = exports.InfrMaterialsDeliveryLockItem = exports.InfrMaterialsDeliveryLockItemBase = void 0;
+        value: !0
+    }), exports.InfrMaterialsDeliveryDoneItem = exports.InfrMaterialsDeliveryLockItem = exports
+    .InfrMaterialsDeliveryLockItemBase = void 0;
 const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
@@ -11,7 +12,8 @@ class InfrMaterialsDeliveryLockItemBase extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.LockDescriptionTextId, e.LockDescriptionTextArgs)
     }
 }
-class InfrMaterialsDeliveryLockItem extends(exports.InfrMaterialsDeliveryLockItemBase = InfrMaterialsDeliveryLockItemBase) {
+class InfrMaterialsDeliveryLockItem extends(exports.InfrMaterialsDeliveryLockItemBase =
+    InfrMaterialsDeliveryLockItemBase) {
     constructor() {
         super(...arguments), this.HVm = void 0, this.GGt = () => {
             this.HVm?.()

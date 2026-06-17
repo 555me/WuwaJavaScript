@@ -75,16 +75,20 @@ class NewTowerWave {
         return GameUtils_1.GameUtils.ConvertToArray(this.showbuffidsLength(), this.showbuffids, this)
     }
     get HandBookBuff() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.handbookbuffLength(), this.handbookbuffKey, this.handbookbuffValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.handbookbuffLength(), this.handbookbuffKey, this
+            .handbookbuffValue, this)
     }
     handbookbuffKey(t) {
-        return this.handbookbuff(t)?.key()
+        return this.handbookbuff(t)
+            ?.key()
     }
     handbookbuffValue(t) {
-        return this.handbookbuff(t)?.value()
+        return this.handbookbuff(t)
+            ?.value()
     }
     get RecommendTeamFeature() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recommendteamfeatureLength(), this.recommendteamfeature, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendteamfeatureLength(), this.recommendteamfeature,
+            this)
     }
     get DamegaRateShow() {
         return this.damegarateshow()
@@ -93,7 +97,8 @@ class NewTowerWave {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsNewTowerWave(t, i) {
-        return (i || new NewTowerWave).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NewTowerWave)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -138,22 +143,26 @@ class NewTowerWave {
     icon(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     name(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     desc(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     smallicon(t) {
         var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetBigiconAt(t) {
         return this.bigicon(t)
@@ -161,7 +170,8 @@ class NewTowerWave {
     bigicon(t, i) {
         var s = this.J7.__offset(this.z7, 32),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     bigiconLength() {
         var t = this.J7.__offset(this.z7, 32);
@@ -180,27 +190,33 @@ class NewTowerWave {
     }
     tagidlistArray() {
         var t = this.J7.__offset(this.z7, 34);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     smalliconinmodeview(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bigiconinmodeview(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     smalliconhandbook(t) {
         var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     monsterportrait(t) {
         var i = this.J7.__offset(this.z7, 42),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     elementid() {
         var t = this.J7.__offset(this.z7, 44);
@@ -219,14 +235,17 @@ class NewTowerWave {
     }
     showbuffidsArray() {
         var t = this.J7.__offset(this.z7, 46);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetHandbookbuffAt(t, i) {
         return this.handbookbuff(t)
     }
     handbookbuff(t, i) {
         var s = this.J7.__offset(this.z7, 48);
-        return s ? (i || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntIntArray_1.DicIntIntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     handbookbuffLength() {
         var t = this.J7.__offset(this.z7, 48);
@@ -245,7 +264,9 @@ class NewTowerWave {
     }
     recommendteamfeatureArray() {
         var t = this.J7.__offset(this.z7, 50);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     damegarateshow() {
         var t = this.J7.__offset(this.z7, 52);

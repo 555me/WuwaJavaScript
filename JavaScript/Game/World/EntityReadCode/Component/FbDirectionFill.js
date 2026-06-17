@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbDirectionFill = void 0;
 class FbDirectionFill {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.iNh = !1, this.rNh = !1, this.oNh = !1, this.nNh = !1, this.Uuh = !1, this.Duh = !1, this.sNh = !1, this.aNh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.iNh = !1, this.rNh = !1, this.oNh = !1, this
+            .nNh = !1, this.Uuh = !1, this.Duh = !1, this.sNh = !1, this.aNh = !1
     }
     static Create(t) {
         if (t) return new FbDirectionFill(t)

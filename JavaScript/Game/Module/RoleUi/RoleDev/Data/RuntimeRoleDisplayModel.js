@@ -23,7 +23,8 @@ class RuntimeRoleDisplayModel extends RoleDevDisplayModelBase_1.RoleDisplayModel
             Name: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Name),
             SkinId: e.GetRoleSkinId(),
             ElementId: r.ElementId,
-            Level: e.GetLevelData().GetLevel(),
+            Level: e.GetLevelData()
+                .GetLevel(),
             IsInTeam: i,
             IsTrial: !1,
             IsNew: e.GetIsNew(),

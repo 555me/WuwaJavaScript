@@ -11,10 +11,13 @@ class RewardInstanceController {
         this.uOn = t
     }
     async InitMainView() {
-        this.uOn.InitTabViewComponent(), await Promise.all([this.uOn.InitTabComponent(), this.uOn.InitCaption(), this.uOn.InitGrandItem()])
+        this.uOn.InitTabViewComponent(), await Promise.all([this.uOn.InitTabComponent(), this.uOn.InitCaption(),
+            this.uOn.InitGrandItem()
+        ])
     }
     RefreshTabList() {
-        this.TabDataList = ModelManager_1.ModelManager.MoonChasingModel.GetRewardTabList(), this.uOn.SetTabState(0, !0, !0)
+        this.TabDataList = ModelManager_1.ModelManager.MoonChasingModel.GetRewardTabList(), this.uOn.SetTabState(0,
+            !0, !0)
     }
     TabItemToggleClick(t) {
         t !== this.Cua && this.uOn.SetTabState(this.Cua, !1, !0), this.Cua = t;

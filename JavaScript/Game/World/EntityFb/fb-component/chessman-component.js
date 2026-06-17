@@ -12,10 +12,12 @@ class ChessmanComponent {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsChessmanComponent(t, s) {
-        return (s || new ChessmanComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new ChessmanComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChessmanComponent(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new ChessmanComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new ChessmanComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ChessmanComponent {
     }
     startMovingActions(t, s) {
         var n = this.bb.__offset(this.bb_pos, 6);
-        return n ? (s || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
+        return n ? (s || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
     }
     startMovingActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -31,7 +34,8 @@ class ChessmanComponent {
     }
     endMovingActions(t, s) {
         var n = this.bb.__offset(this.bb_pos, 8);
-        return n ? (s || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
+        return n ? (s || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
     }
     endMovingActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -69,7 +73,9 @@ class ChessmanComponent {
         return t.endObject()
     }
     static createChessmanComponent(t, s, n, e) {
-        return ChessmanComponent.startChessmanComponent(t), ChessmanComponent.addDisabled(t, s), ChessmanComponent.addStartMovingActions(t, n), ChessmanComponent.addEndMovingActions(t, e), ChessmanComponent.endChessmanComponent(t)
+        return ChessmanComponent.startChessmanComponent(t), ChessmanComponent.addDisabled(t, s), ChessmanComponent
+            .addStartMovingActions(t, n), ChessmanComponent.addEndMovingActions(t, e), ChessmanComponent
+            .endChessmanComponent(t)
     }
 }
 exports.ChessmanComponent = ChessmanComponent;

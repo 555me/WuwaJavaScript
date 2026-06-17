@@ -15,22 +15,28 @@ class BattlePassReward {
         return this.level()
     }
     get FreeReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.freerewardLength(), this.freerewardKey, this.freerewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.freerewardLength(), this.freerewardKey, this.freerewardValue,
+            this)
     }
     freerewardKey(t) {
-        return this.freereward(t)?.key()
+        return this.freereward(t)
+            ?.key()
     }
     freerewardValue(t) {
-        return this.freereward(t)?.value()
+        return this.freereward(t)
+            ?.value()
     }
     get PayReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.payrewardLength(), this.payrewardKey, this.payrewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.payrewardLength(), this.payrewardKey, this.payrewardValue,
+            this)
     }
     payrewardKey(t) {
-        return this.payreward(t)?.key()
+        return this.payreward(t)
+            ?.key()
     }
     payrewardValue(t) {
-        return this.payreward(t)?.value()
+        return this.payreward(t)
+            ?.value()
     }
     get IsMilestone() {
         return this.ismilestone()
@@ -42,7 +48,8 @@ class BattlePassReward {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsBattlePassReward(t, e) {
-        return (e || new BattlePassReward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BattlePassReward)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     battlepassid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -57,7 +64,8 @@ class BattlePassReward {
     }
     freereward(t, e) {
         var r = this.J7.__offset(this.z7, 8);
-        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     freerewardLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -68,7 +76,8 @@ class BattlePassReward {
     }
     payreward(t, e) {
         var r = this.J7.__offset(this.z7, 10);
-        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     payrewardLength() {
         var t = this.J7.__offset(this.z7, 10);

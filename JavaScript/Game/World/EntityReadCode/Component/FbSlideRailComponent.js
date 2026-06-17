@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbExchangeSlideRailConfig_1 = require("./FbExchangeSlideRailConfig");
 class FbSlideRailComponent {
     constructor(i) {
-        this.FbDataInternal = i, this.q_h = !1, this.k_h = !1, this.n2c = !1, this.s2c = 0, this.a2c = !1, this.h2c = 0, this.l2c = !1, this._2c = void 0
+        this.FbDataInternal = i, this.q_h = !1, this.k_h = !1, this.n2c = !1, this.s2c = 0, this.a2c = !1, this
+            .h2c = 0, this.l2c = !1, this._2c = void 0
     }
     static Create(i) {
         if (i) return new FbSlideRailComponent(i)

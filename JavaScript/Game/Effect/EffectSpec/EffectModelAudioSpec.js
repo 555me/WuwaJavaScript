@@ -15,11 +15,20 @@ class EffectModelAudioSpec extends EffectSpec_1.EffectSpec {
     }
     OnPlay() {
         var t;
-        (this.EffectModel?.AudioEvent)?.IsValid() ? this.EffectModel ? (t = this.Handle?.GetContext(), 0 !== this.N2c && this.V2c("OnPlay"), t instanceof EffectAudioContext_1.EffectAudioContext ? this.N2c = EffectAudioController_1.EffectAudioController.AddPlayEffectAudio(this.EffectModel, this.ege, t.HitEffectType, t.FromPrimaryRole ? 0 : 2, () => {
-            this.N2c = 0
-        }) : this.N2c = EffectAudioController_1.EffectAudioController.AddPlayEffectAudio(this.EffectModel, this.ege, t?.HitEffectType, void 0, () => {
-            this.N2c = 0
-        })) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Game.EffectAudio] 无效的 EffectModel") : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 56, "[Game.Effect] 无效的 AudioEvent", ["EffectModel", this.EffectModel?.GetName()], ["EffectActor", this.ege?.GetName()])
+        (this.EffectModel?.AudioEvent)
+        ?.IsValid() ? this.EffectModel ? (t = this.Handle?.GetContext(), 0 !== this.N2c && this.V2c("OnPlay"),
+            t instanceof EffectAudioContext_1.EffectAudioContext ? this.N2c = EffectAudioController_1
+            .EffectAudioController.AddPlayEffectAudio(this.EffectModel, this.ege, t.HitEffectType, t
+                .FromPrimaryRole ? 0 : 2, () => {
+                    this.N2c = 0
+                }) : this.N2c = EffectAudioController_1.EffectAudioController.AddPlayEffectAudio(this
+                .EffectModel, this.ege, t?.HitEffectType, void 0, () => {
+                    this.N2c = 0
+                })) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42,
+            "[Game.EffectAudio] 无效的 EffectModel") : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 56,
+            "[Game.Effect] 无效的 AudioEvent", ["EffectModel", this.EffectModel?.GetName()], ["EffectActor",
+                this.ege?.GetName()
+            ])
     }
     OnClear() {
         return this.V2c("OnClear"), !0
@@ -28,7 +37,8 @@ class EffectModelAudioSpec extends EffectSpec_1.EffectSpec {
         this.V2c("OnStop")
     }
     V2c(t) {
-        0 !== this.N2c && (EffectAudioController_1.EffectAudioController.OnStopEffectAudio(this.N2c, t, !1), this.N2c = 0)
+        0 !== this.N2c && (EffectAudioController_1.EffectAudioController.OnStopEffectAudio(this.N2c, t, !1),
+            this.N2c = 0)
     }
 }
 exports.EffectModelAudioSpec = EffectModelAudioSpec;

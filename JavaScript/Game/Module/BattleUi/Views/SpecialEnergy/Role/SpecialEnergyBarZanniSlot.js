@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
 class SpecialEnergyBarZanniSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot {
     constructor() {
-        super(...arguments), this.BottomLineLight = void 0, this.DarkItemList = [], this.FullEffectWhenEnable = !1, this.ac = 0
+        super(...arguments), this.BottomLineLight = void 0, this.DarkItemList = [], this
+            .FullEffectWhenEnable = !1, this.ac = 0
     }
     RefreshBarPercent(e = !1) {
         var s = this.PercentMachine.GetCurPercent();

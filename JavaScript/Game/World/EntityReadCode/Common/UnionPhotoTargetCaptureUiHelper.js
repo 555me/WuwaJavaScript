@@ -27,11 +27,13 @@ class UnionPhotoTargetCaptureUiHelper {
             case fb_common_1.UnionPhotoTargetCaptureUi.PhotoTargetCaptureUiCustomPoints:
                 return FbPhotoTargetCaptureUiCustomPoints_1.FbPhotoTargetCaptureUiCustomPoints.Create(t);
             case fb_common_1.UnionPhotoTargetCaptureUi.PhotoTargetCaptureUiEachRequiredPoints:
-                return FbPhotoTargetCaptureUiEachRequiredPoints_1.FbPhotoTargetCaptureUiEachRequiredPoints.Create(t);
+                return FbPhotoTargetCaptureUiEachRequiredPoints_1.FbPhotoTargetCaptureUiEachRequiredPoints
+                    .Create(t);
             case fb_common_1.UnionPhotoTargetCaptureUi.PhotoTargetCaptureUiEntityZero:
                 return FbPhotoTargetCaptureUiEntityZero_1.FbPhotoTargetCaptureUiEntityZero.Create(t);
             case fb_common_1.UnionPhotoTargetCaptureUi.PhotoTargetCaptureUiRequiredPointsCenter:
-                return FbPhotoTargetCaptureUiRequiredPointsCenter_1.FbPhotoTargetCaptureUiRequiredPointsCenter.Create(t);
+                return FbPhotoTargetCaptureUiRequiredPointsCenter_1.FbPhotoTargetCaptureUiRequiredPointsCenter
+                    .Create(t);
             default:
                 return
         }

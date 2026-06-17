@@ -14,7 +14,8 @@ class PhantomInteractListItemSkillTagPanel extends UiPanelBase_1.UiPanelBase {
         var t = 0 !== s;
         if (this.RootItem?.SetUIActive(t), t) {
             let e = void 0;
-            e = 1 === s ? "/Game/Aki/UI/UIResources/Common/Atlas/SP_ItemVision.SP_ItemVision" : "/Game/Aki/UI/UIResources/Common/Atlas/SP_ItemVisionB.SP_ItemVisionB";
+            e = 1 === s ? "/Game/Aki/UI/UIResources/Common/Atlas/SP_ItemVision.SP_ItemVision" :
+                "/Game/Aki/UI/UIResources/Common/Atlas/SP_ItemVisionB.SP_ItemVisionB";
             t = this.GetSprite(0);
             this.SetSpriteByPath(e, t, !1)
         }

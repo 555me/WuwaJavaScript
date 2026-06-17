@@ -9,11 +9,14 @@ class NavigationRoleResonanceLockToggle extends NavigationToggle_1.NavigationTog
     OnStart() {
         var i = this.Selectable,
             t = this.PanelHandle;
-        t.AddLockNavigationListener(this.Listener), StringUtils_1.StringUtils.IsBlank(t.GroupName) || (i.bToggleOnSelect = !0, t.SetDefaultNavigationListener(this.Listener), UiNavigationNewController_1.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty())
+        t.AddLockNavigationListener(this.Listener), StringUtils_1.StringUtils.IsBlank(t.GroupName) || (i
+            .bToggleOnSelect = !0, t.SetDefaultNavigationListener(this.Listener),
+            UiNavigationNewController_1.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty())
     }
     OnToggleClick() {
         var i = this.PanelHandle;
-        i.SetDefaultNavigationListener(this.Listener), StringUtils_1.StringUtils.IsBlank(i.GroupName) && i.SetToggleSelectByGroupName(this.Listener.GroupName)
+        i.SetDefaultNavigationListener(this.Listener), StringUtils_1.StringUtils.IsBlank(i.GroupName) && i
+            .SetToggleSelectByGroupName(this.Listener.GroupName)
     }
 }
 exports.NavigationRoleResonanceLockToggle = NavigationRoleResonanceLockToggle;

@@ -15,7 +15,8 @@ class SceneItemBuffController extends ControllerBase_1.ControllerBase {
             let r = !1;
             e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (r = !0);
             var o = MathUtils_1.MathUtils.LongToNumber(e.oKn);
-            ModelManager_1.ModelManager.CreatureModel.GetEntity(o)?.IsInit && t && t(e.nKn, r)
+            ModelManager_1.ModelManager.CreatureModel.GetEntity(o)
+                ?.IsInit && t && t(e.nKn, r)
         })
     }
 }

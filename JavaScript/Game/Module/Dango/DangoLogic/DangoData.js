@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
 class DangoData {
     constructor(t) {
-        this.Id = 0, this.NameKey = "", this.DiceId = 0, this.SkillId = 0, this.ModelId = 0, this.Icon = "", this.IconDamage = "", this.IconDamageLarge = "", this.IconAttack = "", this.IconAttackLarge = "", this.DangoSay = "", this.DangoVoice = "", this.ModelHeight = 0, this.DangoConfig = void 0, this.Id = t
+        this.Id = 0, this.NameKey = "", this.DiceId = 0, this.SkillId = 0, this.ModelId = 0, this.Icon = "", this
+            .IconDamage = "", this.IconDamageLarge = "", this.IconAttack = "", this.IconAttackLarge = "", this
+            .DangoSay = "", this.DangoVoice = "", this.ModelHeight = 0, this.DangoConfig = void 0, this.Id = t
     }
     static Create(t) {
         t = new DangoData(t);
@@ -13,7 +15,10 @@ class DangoData {
     }
     AU() {
         var t = ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(this.Id);
-        t && (this.DangoConfig = t, this.NameKey = t.Name, this.DiceId = t.DiceId, this.SkillId = t.SkillId, this.ModelId = t.ModelId, this.Icon = t.Icon, this.IconDamage = t.IconDamage, this.IconDamageLarge = t.IconDamageLarge, this.IconAttack = t.IconAttack, this.IconAttackLarge = t.IconAttackLarge, this.DangoSay = t.Dialog, this.DangoVoice = t.Audio, this.ModelHeight = t.ModelHeight)
+        t && (this.DangoConfig = t, this.NameKey = t.Name, this.DiceId = t.DiceId, this.SkillId = t.SkillId, this
+            .ModelId = t.ModelId, this.Icon = t.Icon, this.IconDamage = t.IconDamage, this.IconDamageLarge = t
+            .IconDamageLarge, this.IconAttack = t.IconAttack, this.IconAttackLarge = t.IconAttackLarge, this
+            .DangoSay = t.Dialog, this.DangoVoice = t.Audio, this.ModelHeight = t.ModelHeight)
     }
     GetDiceConfig() {
         return ConfigManager_1.ConfigManager.DangoConfig?.GetDiceById(this.DiceId)

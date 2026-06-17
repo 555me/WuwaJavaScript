@@ -46,7 +46,8 @@ class TrailPhantomProp {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsTrailPhantomProp(t, r) {
-        return (r || new TrailPhantomProp).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new TrailPhantomProp)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -58,18 +59,21 @@ class TrailPhantomProp {
     }
     mainprop(t) {
         var r = this.J7.__offset(this.z7, 8);
-        return r ? (t || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.z7 + r), this.J7) : null
+        return r ? (t || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.z7 + r), this.J7) : null
     }
     breachprop(t) {
         var r = this.J7.__offset(this.z7, 10);
-        return r ? (t || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.z7 + r), this.J7) : null
+        return r ? (t || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.z7 + r), this.J7) : null
     }
     GetSubpropAt(t, r) {
         return this.subprop(t)
     }
     subprop(t, r) {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (r || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     subpropLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -88,7 +92,9 @@ class TrailPhantomProp {
     }
     mainpropsArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     mainpropgrowth() {
         var t = this.J7.__offset(this.z7, 16);
@@ -99,7 +105,8 @@ class TrailPhantomProp {
     }
     subprops(t, r) {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (r || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new IntArray_1.IntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     subpropsLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -118,7 +125,9 @@ class TrailPhantomProp {
     }
     subproplistArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     fettergroupid() {
         var t = this.J7.__offset(this.z7, 22);

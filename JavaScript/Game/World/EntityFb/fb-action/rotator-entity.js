@@ -12,10 +12,12 @@ class RotatorEntity {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsRotatorEntity(t, i) {
-        return (i || new RotatorEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RotatorEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRotatorEntity(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RotatorEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RotatorEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class RotatorEntity {
         return t.endObject()
     }
     static createRotatorEntity(t, i, r) {
-        return RotatorEntity.startRotatorEntity(t), RotatorEntity.addEntityType(t, i), RotatorEntity.addEntity(t, r), RotatorEntity.endRotatorEntity(t)
+        return RotatorEntity.startRotatorEntity(t), RotatorEntity.addEntityType(t, i), RotatorEntity.addEntity(t,
+            r), RotatorEntity.endRotatorEntity(t)
     }
 }
 exports.RotatorEntity = RotatorEntity;

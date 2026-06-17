@@ -9,7 +9,8 @@ class LevelConditionCheckPositionRolePhantomSkillEquip extends LevelGeneralBase_
     Check(e, o) {
         var e = parseInt(e.LimitParams.get("Pos")),
             r = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0)[e - 1];
-        return !!r?.IsMyRole() && 0 !== ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipByIndex(r.GetConfigId, e - 1)
+        return !!r?.IsMyRole() && 0 !== ControllerHolder_1.ControllerHolder.PhantomBattleController
+            .GetEquipByIndex(r.GetConfigId, e - 1)
     }
 }
 exports.LevelConditionCheckPositionRolePhantomSkillEquip = LevelConditionCheckPositionRolePhantomSkillEquip;

@@ -17,18 +17,20 @@ const UE = require("ue"),
     RoleController_1 = require("../RoleController");
 class ResonanceChainInfoItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.dFe = 0, this.Aco = void 0, this.p9t = void 0, this.Pco = void 0, this.$pt = void 0, this.xco = () => {
-            var e = ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceById(this.Aco);
-            if (e) {
-                let i = !0;
-                e.ActivateConsume.forEach((e, t) => {
-                    t = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(t);
-                    i = i && e <= t
-                }), i ? RoleController_1.RoleController.SendResonanceUnlockRequest(this.dFe) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ResonanceItemNotEnough")
+        super(...arguments), this.dFe = 0, this.Aco = void 0, this.p9t = void 0, this.Pco = void 0, this.$pt =
+            void 0, this.xco = () => {
+                var e = ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceById(this.Aco);
+                if (e) {
+                    let i = !0;
+                    e.ActivateConsume.forEach((e, t) => {
+                            t = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(t);
+                            i = i && e <= t
+                        }), i ? RoleController_1.RoleController.SendResonanceUnlockRequest(this.dFe) :
+                        ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ResonanceItemNotEnough")
+                }
+            }, this.xpt = () => {
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleInternalViewQuit)
             }
-        }, this.xpt = () => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleInternalViewQuit)
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,7 +51,11 @@ class ResonanceChainInfoItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.p9t.SetFunction(this.xco), this.Pco = new MediumItemGrid_1.MediumItemGrid, this.Pco.Initialize(this.GetItem(4).GetOwner()), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(2), 1, 7, 2)
+        this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.p9t.SetFunction(this.xco), this.Pco =
+            new MediumItemGrid_1.MediumItemGrid, this.Pco.Initialize(this.GetItem(4)
+                .GetOwner()), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()),
+            ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(2),
+                1, 7, 2)
     }
     OnBeforeDestroy() {
         ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(2))
@@ -62,16 +68,31 @@ class ResonanceChainInfoItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e = !1) {
         var t, i = ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceById(this.Aco);
-        i && (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe), t = ModelManager_1.ModelManager.RoleModel.GetRoleResonanceState(t, i.GroupIndex), this.cYp(i.GroupIndex), this.GetItem(5).SetUIActive(1 === t && !e), this.GetItem(6).SetUIActive(2 === t && !e), this.GetItem(7).SetUIActive(0 === t && !e), this.Pco.GetRootItem().SetUIActive(2 !== t && !e), this.GetItem(10).SetUIActive(2 !== t && !e), this.GetText(0).ShowTextNew(i.NodeName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.AttributesDescription, ...i.AttributesDescriptionParams), this.GetText(8).ShowTextNew(i.BgDescription), t = ModelManager_1.ModelManager.RoleModel.RedDotResonanceTabHoleCondition(this.dFe, i.GroupIndex), this.p9t.SetRedDotVisible(t), e || i.ActivateConsume.forEach((e, t) => {
-            var i = {
-                    Type: 4,
-                    ItemConfigId: t
-                },
-                r = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(t);
-            i.BottomTextId = "Text_ItemEnoughText_Text", r < e && (i.BottomTextId = "Text_ItemNotEnoughText_Text"), i.BottomTextParameter = [r, e], this.Pco.Apply(i), this.Pco.BindOnCanExecuteChange(() => !1), this.Pco.BindOnExtendToggleClicked(() => {
-                ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t)
-            })
-        }))
+        i && (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe), t = ModelManager_1
+            .ModelManager.RoleModel.GetRoleResonanceState(t, i.GroupIndex), this.cYp(i.GroupIndex), this
+            .GetItem(5)
+            .SetUIActive(1 === t && !e), this.GetItem(6)
+            .SetUIActive(2 === t && !e), this.GetItem(7)
+            .SetUIActive(0 === t && !e), this.Pco.GetRootItem()
+            .SetUIActive(2 !== t && !e), this.GetItem(10)
+            .SetUIActive(2 !== t && !e), this.GetText(0)
+            .ShowTextNew(i.NodeName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i
+                .AttributesDescription, ...i.AttributesDescriptionParams), this.GetText(8)
+            .ShowTextNew(i.BgDescription), t = ModelManager_1.ModelManager.RoleModel
+            .RedDotResonanceTabHoleCondition(this.dFe, i.GroupIndex), this.p9t.SetRedDotVisible(t), e || i
+            .ActivateConsume.forEach((e, t) => {
+                var i = {
+                        Type: 4,
+                        ItemConfigId: t
+                    },
+                    r = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(t);
+                i.BottomTextId = "Text_ItemEnoughText_Text", r < e && (i.BottomTextId =
+                        "Text_ItemNotEnoughText_Text"), i.BottomTextParameter = [r, e], this.Pco.Apply(
+                        i), this.Pco.BindOnCanExecuteChange(() => !1), this.Pco
+                    .BindOnExtendToggleClicked(() => {
+                        ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t)
+                    })
+            }))
     }
     Update(e, t, i = !1) {
         this.dFe = e, this.Aco = t, this.Refresh(i)
@@ -84,7 +105,9 @@ class ResonanceChainInfoItem extends UiPanelBase_1.UiPanelBase {
         return this.Aco
     }
     GetUiItemForGuide() {
-        return this.p9t?.GetBtn()?.GetOwner().GetComponentByClass(UE.UIItem.StaticClass())
+        return this.p9t?.GetBtn()
+            ?.GetOwner()
+            .GetComponentByClass(UE.UIItem.StaticClass())
     }
 }
 exports.ResonanceChainInfoItem = ResonanceChainInfoItem;

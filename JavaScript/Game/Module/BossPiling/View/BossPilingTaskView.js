@@ -15,21 +15,23 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class BossPilingTaskView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.mll = void 0, this.dll = void 0, this.H3e = void 0, this.CNe = void 0, this.g3e = t => {
-            ModelManager_1.ModelManager.BossPilingModel.CloseActivityView(t)
-        }, this.a4C = () => {
-            var t = new BossPilingRewardTabItem;
-            return t.SetClickCallBack(this.gll), t
-        }, this.rOe = () => {
-            return new BossPilingRewardItem
-        }, this.gll = t => {
-            this.dll?.SetToggleUnCheck(), this.dll = t, this.Z3e()
-        }, this.Z3e = () => {
-            var t;
-            this.dll && (t = this.CNe.GetTaskGroupByLevel(this.dll.GetLevelId()), this.H3e?.RefreshByData(t, () => {
-                for (const t of this.mll.GetLayoutItemList()) t.RefreshRedDot()
-            }, !0))
-        }
+        super(...arguments), this.lqe = void 0, this.mll = void 0, this.dll = void 0, this.H3e = void 0, this
+            .CNe = void 0, this.g3e = t => {
+                ModelManager_1.ModelManager.BossPilingModel.CloseActivityView(t)
+            }, this.a4C = () => {
+                var t = new BossPilingRewardTabItem;
+                return t.SetClickCallBack(this.gll), t
+            }, this.rOe = () => {
+                return new BossPilingRewardItem
+            }, this.gll = t => {
+                this.dll?.SetToggleUnCheck(), this.dll = t, this.Z3e()
+            }, this.Z3e = () => {
+                var t;
+                this.dll && (t = this.CNe.GetTaskGroupByLevel(this.dll.GetLevelId()), this.H3e?.RefreshByData(t,
+                    () => {
+                        for (const t of this.mll.GetLayoutItemList()) t.RefreshRedDot()
+                    }, !0))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,11 +44,17 @@ class BossPilingTaskView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBossPilingReward, this.Z3e), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), this.lqe.SetTitleByTextIdAndArgNew("BossPilingActivity_RewardTitle"), this.mll = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.a4C), this.H3e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.rOe), this.CNe = ModelManager_1.ModelManager.BossPilingModel.GetActivityData();
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBossPilingReward, this.Z3e), this.lqe =
+            new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(() => {
+                this.CloseMe()
+            }), this.lqe.SetTitleByTextIdAndArgNew("BossPilingActivity_RewardTitle"), this.mll =
+            new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.a4C), this.H3e =
+            new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.rOe), this.CNe = ModelManager_1
+            .ModelManager.BossPilingModel.GetActivityData();
         var [t, i] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.CNe);
-        this.GetText(5)?.SetUIActive(t), this.GetText(5)?.SetText(i)
+        this.GetText(5)
+            ?.SetUIActive(t), this.GetText(5)
+            ?.SetText(i)
     }
     OnBeforeShow() {
         var t = this.CNe.GetTaskTabList();
@@ -63,7 +71,9 @@ class BossPilingTaskView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnTick(t) {
         var [i, e] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.CNe);
-        this.GetText(5)?.SetUIActive(i), this.GetText(5)?.SetText(e)
+        this.GetText(5)
+            ?.SetUIActive(i), this.GetText(5)
+            ?.SetText(e)
     }
 }
 exports.BossPilingTaskView = BossPilingTaskView;
@@ -87,16 +97,21 @@ class BossPilingRewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, i, e) {
-        this.xe = t, 0 === e ? (this.ClickCallBack?.(this), this.GetExtendToggle(0).SetToggleState(1)) : this.SetToggleUnCheck();
+        this.xe = t, 0 === e ? (this.ClickCallBack?.(this), this.GetExtendToggle(0)
+            .SetToggleState(1)) : this.SetToggleUnCheck();
         e = ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(t);
-        e && (this.GetText(1).ShowTextNew(e.LevelName), this.SetTextureByPath(e.TaskIndexTex, this.GetTexture(2)), this.RefreshRedDot())
+        e && (this.GetText(1)
+            .ShowTextNew(e.LevelName), this.SetTextureByPath(e.TaskIndexTex, this.GetTexture(2)), this
+            .RefreshRedDot())
     }
     RefreshRedDot() {
         var t = ModelManager_1.ModelManager.BossPilingModel.GetActivityData();
-        this.GetItem(3)?.SetUIActive(t.CheckLevelTaskRedDot(this.xe))
+        this.GetItem(3)
+            ?.SetUIActive(t.CheckLevelTaskRedDot(this.xe))
     }
     SetToggleUnCheck() {
-        this.GetExtendToggle(0).SetToggleState(0)
+        this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     GetLevelId() {
         return this.xe
@@ -127,7 +142,12 @@ class BossPilingRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.W2e)
     }
     Refresh(t, i, e) {
-        this.$Tt = t, this.GetText(1).SetText(t.NameTextArgs[0] + "/" + t.NameTextArgs[1]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "BossPilingActivity_Reward08", t.NameTextArgs[1]), this.GetButton(4).RootUIComp.SetUIActive(1 === t.RewardState), this.GetItem(5)?.SetUIActive(0 === t.RewardState), this.GetItem(6)?.SetUIActive(2 === t.RewardState), this.s4e?.RefreshByData(t.RewardList ?? [])
+        this.$Tt = t, this.GetText(1)
+            .SetText(t.NameTextArgs[0] + "/" + t.NameTextArgs[1]), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(0), "BossPilingActivity_Reward08", t.NameTextArgs[1]), this.GetButton(4)
+            .RootUIComp.SetUIActive(1 === t.RewardState), this.GetItem(5)
+            ?.SetUIActive(0 === t.RewardState), this.GetItem(6)
+            ?.SetUIActive(2 === t.RewardState), this.s4e?.RefreshByData(t.RewardList ?? [])
     }
 }
 //# sourceMappingURL=BossPilingTaskView.js.map

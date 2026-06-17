@@ -21,7 +21,8 @@ class UiTabCamera extends UiTabViewBehavior_1.UiTabViewBehavior {
         DynamicTabCamera_1.DynamicTabCamera.PlayTabUiCamera(this.TabData.ChildViewName), this.Ore()
     }
     ShowFromToggle() {
-        DynamicTabCamera_1.DynamicTabCamera.PlayTabUiCamera(this.TabData.ChildViewName, this.TabData.BackViewBlendName)
+        DynamicTabCamera_1.DynamicTabCamera.PlayTabUiCamera(this.TabData.ChildViewName, this.TabData
+            .BackViewBlendName)
     }
     ShowFromView() {
         DynamicTabCamera_1.DynamicTabCamera.PlayTabUiCamera(this.TabData.ChildViewName)

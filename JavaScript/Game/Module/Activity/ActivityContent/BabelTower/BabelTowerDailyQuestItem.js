@@ -24,13 +24,15 @@ class BabelTowerDailyQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
             BabelTowerController_1.BabelTowerController.BabelTowerDailyTaskRewardRequest(this.BOe)
         }, this.PMc = () => {
             var e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDailyQuest(this.BOe);
-            e && (ModelManager_1.ModelManager.BabelTowerModel.LevelChoseHandle = e.JumpToLevelId, UiManager_1.UiManager.IsViewHide("BabelTowerHardLevelChoseView") ? UiManager_1.UiManager.NormalResetToView("BabelTowerHardLevelChoseView", () => {
-                UiManager_1.UiManager.CloseView("BabelTowerQuestView")
-            }) : UiManager_1.UiManager.NormalResetToView("BabelTowerMainView", () => {
-                UiManager_1.UiManager.OpenView("BabelTowerHardLevelChoseView", void 0, () => {
+            e && (ModelManager_1.ModelManager.BabelTowerModel.LevelChoseHandle = e.JumpToLevelId,
+                UiManager_1.UiManager.IsViewHide("BabelTowerHardLevelChoseView") ? UiManager_1.UiManager
+                .NormalResetToView("BabelTowerHardLevelChoseView", () => {
                     UiManager_1.UiManager.CloseView("BabelTowerQuestView")
-                })
-            }))
+                }) : UiManager_1.UiManager.NormalResetToView("BabelTowerMainView", () => {
+                    UiManager_1.UiManager.OpenView("BabelTowerHardLevelChoseView", void 0, () => {
+                        UiManager_1.UiManager.CloseView("BabelTowerQuestView")
+                    })
+                }))
         }
     }
     OnRegisterComponent() {
@@ -50,17 +52,28 @@ class BabelTowerDailyQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetText(4).SetUIActive(!1), this.Wec = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.jWt), this.Qec = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.xDo)
+        this.GetText(4)
+            .SetUIActive(!1), this.Wec = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(1), this.jWt), this.Qec = new GenericLayout_1.GenericLayout(this
+                .GetHorizontalLayout(6), this.xDo)
     }
     Refresh(e, r, i) {
         this.BOe = e;
         var o = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDailyQuest(e);
         if (o) {
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), o.Title);
-            var t = 0 < o.DropId ? ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(o.DropId) : [];
+            var t = 0 < o.DropId ? ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(o
+                .DropId) : [];
             this.Wec?.RefreshByData(t);
-            var t = BabelTowerController_1.BabelTowerController.GetBabelTowerData().DailyQuest.get(e)?.H6n ?? Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning,
-                a = (this.GetButton(3).RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this.GetButton(5).RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning), this.GetItem(8).SetUIActive(t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), []);
+            var t = BabelTowerController_1.BabelTowerController.GetBabelTowerData()
+                .DailyQuest.get(e)
+                ?.H6n ?? Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning,
+                a = (this.GetButton(3)
+                    .RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this
+                    .GetButton(5)
+                    .RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning), this
+                    .GetItem(8)
+                    .SetUIActive(t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), []);
             for (const l of o.ShowDeTerm) {
                 const e = {
                     IsDeTerm: !0,

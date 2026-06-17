@@ -13,36 +13,65 @@ const AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     TickBehaviorNode_1 = require("./TickBehaviorNode"),
-    POST_EFFECT_PATH = "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Post_ForTimeStop_White.DA_Fx_Group_Post_ForTimeStop_White",
-    SCREEN_EFFECT_PATH = "/Game/Aki/Effect/DataAsset/ScreenDA/SD_Fight/Bigworld/DA_Fx_Screen_ForTimeStop_White.DA_Fx_Screen_ForTimeStop_White";
+    POST_EFFECT_PATH =
+    "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Post_ForTimeStop_White.DA_Fx_Group_Post_ForTimeStop_White",
+    SCREEN_EFFECT_PATH =
+    "/Game/Aki/Effect/DataAsset/ScreenDA/SD_Fight/Bigworld/DA_Fx_Screen_ForTimeStop_White.DA_Fx_Screen_ForTimeStop_White";
 class TakePicturesWithTimeScaleChildQuestNode extends TickBehaviorNode_1.TickBehaviorNode {
     constructor() {
-        super(...arguments), this.TipType = void 0, this.PhotographCondition = void 0, this.CameraCondition = void 0, this.i6d = !1, this.YQd = !1, this.FBm = !1, this.q6d = 0, this.Lod = 0, this.XQd = !1, this.PPd = () => {
-            this.SubmitNode()
-        }, this.F6d = (e, t) => {
-            5 === e && this.zQd()
-        }, this.FQe = e => {
-            "FightPhotographView" === e && (this.XQd = !0, this.G6d())
-        }, this.$Ge = e => {
-            "FightPhotographView" === e && (this.XQd = !1, this.FBm = !0)
-        }
+        super(...arguments), this.TipType = void 0, this.PhotographCondition = void 0, this.CameraCondition =
+            void 0, this.i6d = !1, this.YQd = !1, this.FBm = !1, this.q6d = 0, this.Lod = 0, this.XQd = !1, this
+            .PPd = () => {
+                this.SubmitNode()
+            }, this.F6d = (e, t) => {
+                5 === e && this.zQd()
+            }, this.FQe = e => {
+                "FightPhotographView" === e && (this.XQd = !0, this.G6d())
+            }, this.$Ge = e => {
+                "FightPhotographView" === e && (this.XQd = !1, this.FBm = !0)
+            }
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && (e = e.Condition).Type === IQuest_1.EChildQuest.TakePicturesWithTimeScale && (this.TipType = e.ViewFinderTip, this.PhotographCondition = e.PhotographCondition, 0 !== e.CameraCondition.Condition.Conditions.length && (this.CameraCondition = e.CameraCondition), this.YQd = !1, this.q6d = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, POST_EFFECT_PATH, "TackPictureQuest_effect", void 0, 3, void 0, this.F6d, void 0, !0), ModelManager_1.ModelManager.FightPhotoModel.IsNewTaskCreated = !0)
+        return !!super.OnCreate(e) && (e = e.Condition)
+            .Type === IQuest_1.EChildQuest.TakePicturesWithTimeScale && (this.TipType = e.ViewFinderTip, this
+                .PhotographCondition = e.PhotographCondition, 0 !== e.CameraCondition.Condition.Conditions
+                .length && (this.CameraCondition = e.CameraCondition), this.YQd = !1, this.q6d = EffectSystem_1
+                .EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils
+                    .DefaultTransformDouble, POST_EFFECT_PATH, "TackPictureQuest_effect", void 0, 3, void 0,
+                    this.F6d, void 0, !0), ModelManager_1.ModelManager.FightPhotoModel.IsNewTaskCreated = !0)
     }
     AddEventsOnChildQuestStart() {
-        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish, this.PPd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge)
+        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .NotifyBtFightPhotoTaskFinish, this.PPd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .OpenView, this.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this
+            .$Ge)
     }
     RemoveEventsOnChildQuestEnd() {
-        super.RemoveEventsOnChildQuestEnd(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish, this.PPd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge)
+        super.RemoveEventsOnChildQuestEnd(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .NotifyBtFightPhotoTaskFinish, this.PPd), EventSystem_1.EventSystem.Remove(EventDefine_1
+            .EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .CloseView, this.$Ge)
     }
     OnTick(e) {
-        ControllerHolder_1.ControllerHolder.PhotographController.CheckIfInFightPhotographCamera() ? this.i6d && (this.i6d = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !1)) : 0 !== this.TipType && (ModelManager_1.ModelManager.FightPhotoModel.CheckRoleInCamera(this.PhotographCondition) && ModelManager_1.ModelManager.FightPhotoModel.CheckPhotographCondition(this.PhotographCondition) ? !this.FBm && this.i6d || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !0), this.r6d(!0), this.i6d = !0, this.FBm = !1, 2 === this.TipType && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(ModelManager_1.ModelManager.BattleUiModel.TimeDilationSkillRatio), this.YQd = !0, this.G6d())) : (this.FBm || this.i6d) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !1), this.r6d(!1), this.i6d = !1, this.FBm = !1, 2 === this.TipType) && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), this.YQd = !1, this.G6d()))
+        ControllerHolder_1.ControllerHolder.PhotographController.CheckIfInFightPhotographCamera() ? this.i6d &&
+            (this.i6d = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !
+                1)) : 0 !== this.TipType && (ModelManager_1.ModelManager.FightPhotoModel.CheckRoleInCamera(this
+                    .PhotographCondition) && ModelManager_1.ModelManager.FightPhotoModel
+                .CheckPhotographCondition(this.PhotographCondition) ? !this.FBm && this.i6d || (EventSystem_1
+                    .EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !0), this.r6d(!0),
+                    this.i6d = !0, this.FBm = !1, 2 === this.TipType && (ModelManager_1.ModelManager
+                        .PhotographModel.SetPhotographTimeDilation(ModelManager_1.ModelManager.BattleUiModel
+                            .TimeDilationSkillRatio), this.YQd = !0, this.G6d())) : (this.FBm || this.i6d) && (
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !1), this
+                    .r6d(!1), this.i6d = !1, this.FBm = !1, 2 === this.TipType) && (ModelManager_1.ModelManager
+                    .PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState(
+                        "game_sys_fightphoto", "none"), this.YQd = !1, this.G6d()))
     }
     r6d(e) {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(60);
-        t && (e ? t.ShowHighlightExploreSkill(1029, -1, !1, "系统.活动.拍照活动.时停技能高亮") : t.HideHighlightExploreSkill())
+        t && (e ? t.ShowHighlightExploreSkill(1029, -1, !1, "系统.活动.拍照活动.时停技能高亮") : t
+        .HideHighlightExploreSkill())
     }
     GetTargetRoleId() {
         if (this.PhotographCondition) {
@@ -54,13 +83,20 @@ class TakePicturesWithTimeScaleChildQuestNode extends TickBehaviorNode_1.TickBeh
         this.zQd(), this.V6d()
     }
     zQd() {
-        EffectSystem_1.EffectSystem.IsValid(this.q6d) && (this.YQd && !this.XQd ? (EffectSystem_1.EffectSystem.ReplayEffect(this.q6d, "[TackPictureQuest.ReplayEffect]"), EffectSystem_1.EffectSystem.SetEffectHidden(this.q6d, !1)) : EffectSystem_1.EffectSystem.SetEffectHidden(this.q6d, !0))
+        EffectSystem_1.EffectSystem.IsValid(this.q6d) && (this.YQd && !this.XQd ? (EffectSystem_1.EffectSystem
+            .ReplayEffect(this.q6d, "[TackPictureQuest.ReplayEffect]"), EffectSystem_1.EffectSystem
+            .SetEffectHidden(this.q6d, !1)) : EffectSystem_1.EffectSystem.SetEffectHidden(this.q6d, !0))
     }
     V6d() {
-        this.Lod && ModelManager_1.ModelManager.ScreenEffectModel?.EndScreenEffect(this.Lod), this.YQd && !this.XQd && (this.Lod = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(SCREEN_EFFECT_PATH))
+        this.Lod && ModelManager_1.ModelManager.ScreenEffectModel?.EndScreenEffect(this.Lod), this.YQd && !this
+            .XQd && (this.Lod = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(
+                SCREEN_EFFECT_PATH))
     }
     OnEnd(e) {
-        this.YQd && ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), this.r6d(!1), this.YQd = !1, this.q6d && (EffectSystem_1.EffectSystem.StopEffectById(this.q6d, "[TackPictureQuest]OnEnd", !0), this.q6d = 0), this.Lod && (ModelManager_1.ModelManager.ScreenEffectModel?.EndScreenEffect(this.Lod), this.Lod = 0), super.OnEnd(e)
+        this.YQd && ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), this.r6d(!1), this
+            .YQd = !1, this.q6d && (EffectSystem_1.EffectSystem.StopEffectById(this.q6d,
+                "[TackPictureQuest]OnEnd", !0), this.q6d = 0), this.Lod && (ModelManager_1.ModelManager
+                .ScreenEffectModel?.EndScreenEffect(this.Lod), this.Lod = 0), super.OnEnd(e)
     }
 }
 exports.TakePicturesWithTimeScaleChildQuestNode = TakePicturesWithTimeScaleChildQuestNode;

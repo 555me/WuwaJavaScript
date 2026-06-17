@@ -18,29 +18,34 @@ const UE = require("ue"),
     RoleVisionAttribute_1 = require("./RoleVisionAttribute");
 class RoleVisionInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.d1o = void 0, this.u9i = void 0, this.m9i = void 0, this.FCo = void 0, this.wqe = void 0, this.wCo = !1, this.VCo = () => {
-            const e = this.d1o.GetCurSelectRoleData(),
-                t = [0, 0, 0, 0, 0];
-            var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(144);
-            i.FunctionMap.set(1, () => {
-                ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
-            }), i.FunctionMap.set(2, () => {
-                ControllerHolder_1.ControllerHolder.PhantomBattleController.SendPhantomAutoPutRequest(e.GetRoleId(), t), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), UiManager_1.UiManager.CloseView("VisionRecommendView")
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
-        }, this.HCo = () => {
-            var e = {
-                RoleId: this.d1o.GetCurSelectRoleId(),
-                IsFromRoleDev: !1
-            };
-            UiManager_1.UiManager.OpenView("VisionRecommendView", e)
-        }, this.D3e = () => {
-            var e, t = this.d1o.GetCurSelectRoleData();
-            t && (e = [], e = ModelManager_1.ModelManager.PhantomBattleModel.GetExtraAttrList(t.GetDataId()), UiManager_1.UiManager.OpenView("RoleAttributeDetailView", e))
-        }, this.sOt = () => {
-            this.FCo?.()
-        }, this.WCo = () => {
-            this.Hqe()
-        }, this.wqe = e
+        super(), this.d1o = void 0, this.u9i = void 0, this.m9i = void 0, this.FCo = void 0, this.wqe = void 0,
+            this.wCo = !1, this.VCo = () => {
+                const e = this.d1o.GetCurSelectRoleData(),
+                    t = [0, 0, 0, 0, 0];
+                var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(144);
+                i.FunctionMap.set(1, () => {
+                    ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
+                }), i.FunctionMap.set(2, () => {
+                    ControllerHolder_1.ControllerHolder.PhantomBattleController
+                        .SendPhantomAutoPutRequest(e.GetRoleId(), t), ControllerHolder_1
+                        .ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), UiManager_1
+                        .UiManager.CloseView("VisionRecommendView")
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
+            }, this.HCo = () => {
+                var e = {
+                    RoleId: this.d1o.GetCurSelectRoleId(),
+                    IsFromRoleDev: !1
+                };
+                UiManager_1.UiManager.OpenView("VisionRecommendView", e)
+            }, this.D3e = () => {
+                var e, t = this.d1o.GetCurSelectRoleData();
+                t && (e = [], e = ModelManager_1.ModelManager.PhantomBattleModel.GetExtraAttrList(t
+                .GetDataId()), UiManager_1.UiManager.OpenView("RoleAttributeDetailView", e))
+            }, this.sOt = () => {
+                this.FCo?.()
+            }, this.WCo = () => {
+                this.Hqe()
+            }, this.wqe = e
     }
     async Init() {
         await this.CreateByActorAsync(this.wqe.GetOwner())
@@ -62,17 +67,21 @@ class RoleVisionInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.m9i = new VisionDetailDescComponent_1.VisionDetailDescComponent(this.GetItem(2)), await this.m9i.Init()
+        this.m9i = new VisionDetailDescComponent_1.VisionDetailDescComponent(this.GetItem(2)), await this.m9i
+            .Init()
     }
     OnStart() {
-        this.m9i.SetActive(!0), this.u9i = new RoleVisionAttribute_1.RoleVisionAttribute(this.GetItem(0)), this.u9i.Init(), this.AddEventListener()
+        this.m9i.SetActive(!0), this.u9i = new RoleVisionAttribute_1.RoleVisionAttribute(this.GetItem(0)), this
+            .u9i.Init(), this.AddEventListener()
     }
     K8e() {
         var e;
-        this.wCo || (this.wCo = !0, e = this.d1o.GetCurSelectRoleId(), RedDotController_1.RedDotController.BindRedDot("VisionOneKeyEquip", this.GetItem(6), void 0, e))
+        this.wCo || (this.wCo = !0, e = this.d1o.GetCurSelectRoleId(), RedDotController_1.RedDotController
+            .BindRedDot("VisionOneKeyEquip", this.GetItem(6), void 0, e))
     }
     Ovt() {
-        this.wCo && (this.wCo = !1, RedDotController_1.RedDotController.UnBindGivenUi("VisionOneKeyEquip", this.GetItem(6)))
+        this.wCo && (this.wCo = !1, RedDotController_1.RedDotController.UnBindGivenUi("VisionOneKeyEquip", this
+            .GetItem(6)))
     }
     GetTxtItemByIndex(e) {
         return this.m9i?.GetTxtItemByIndex(e)
@@ -81,14 +90,17 @@ class RoleVisionInfoPanel extends UiPanelBase_1.UiPanelBase {
         this.FCo = e
     }
     RefreshButtonShowState() {
-        var e = this.d1o.GetCurSelectRoleData().IsTrialRole();
+        var e = this.d1o.GetCurSelectRoleData()
+            .IsTrialRole();
         this.RefreshConfirmButtonState(!e), this.RefreshOneKeyButtonState(!e)
     }
     RefreshConfirmButtonState(e) {
-        this.GetButton(3).RootUIComp.SetUIActive(e)
+        this.GetButton(3)
+            .RootUIComp.SetUIActive(e)
     }
     RefreshOneKeyButtonState(e) {
-        this.GetButton(5).RootUIComp.SetUIActive(e)
+        this.GetButton(5)
+            .RootUIComp.SetUIActive(e)
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquip, this.WCo)
@@ -105,7 +117,8 @@ class RoleVisionInfoPanel extends UiPanelBase_1.UiPanelBase {
     fvt() {
         let i;
         var e = this.d1o.GetCurSelectRoleData();
-        const o = (i = ModelManager_1.ModelManager.PhantomBattleModel.GetShowAttrList(e.GetDataId())).length;
+        const o = (i = ModelManager_1.ModelManager.PhantomBattleModel.GetShowAttrList(e.GetDataId()))
+            .length;
         e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionMainViewShowAttribute");
         const n = [];
         let r = !1;
@@ -121,31 +134,41 @@ class RoleVisionInfoPanel extends UiPanelBase_1.UiPanelBase {
     }
     KCo() {
         var e = this.d1o.GetCurSelectRoleData(),
-            t = e.GetPhantomData().GetDataByIndex(0);
+            t = e.GetPhantomData()
+            .GetDataByIndex(0);
         const i = new Array;
-        t ? VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionSkillDescToDescData(t.GetNormalSkillConfig(), t.GetPhantomLevel(), !0, !1, t.GetQuality()).forEach(e => {
-            i.push(e)
-        }) : VisionDetailDescComponent_1.VisionDetailDesc.CreateEmptySkillDescData().forEach(e => {
-            i.push(e)
-        });
-        t = e.GetPhantomData().GetPhantomFettersData();
-        0 === t.length ? VisionDetailDescComponent_1.VisionDetailDesc.CreateEmptyFetterDescData().forEach(e => {
-            i.push(e)
-        }) : VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionFetterDataToDetailDescData(t, !1).forEach(e => {
-            i.push(e)
-        }), i.forEach(e => {
-            e.DoNotNeedCheckSimplyState = !0
-        }), this.m9i.Refresh(i)
+        t ? VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionSkillDescToDescData(t
+                .GetNormalSkillConfig(), t.GetPhantomLevel(), !0, !1, t.GetQuality())
+            .forEach(e => {
+                i.push(e)
+            }) : VisionDetailDescComponent_1.VisionDetailDesc.CreateEmptySkillDescData()
+            .forEach(e => {
+                i.push(e)
+            });
+        t = e.GetPhantomData()
+            .GetPhantomFettersData();
+        0 === t.length ? VisionDetailDescComponent_1.VisionDetailDesc.CreateEmptyFetterDescData()
+            .forEach(e => {
+                i.push(e)
+            }) : VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionFetterDataToDetailDescData(t, !1)
+            .forEach(e => {
+                i.push(e)
+            }), i.forEach(e => {
+                e.DoNotNeedCheckSimplyState = !0
+            }), this.m9i.Refresh(i)
     }
     QCo() {
         var e = this.d1o.GetCurSelectRoleData();
-        if (e.IsTrialRole()) this.RefreshOneKeyButtonState(!1), this.GetButton(4).RootUIComp.SetUIActive(!1);
+        if (e.IsTrialRole()) this.RefreshOneKeyButtonState(!1), this.GetButton(4)
+            .RootUIComp.SetUIActive(!1);
         else {
-            e = e.GetPhantomData().GetDataMap();
+            e = e.GetPhantomData()
+                .GetDataMap();
             let i = 0;
             e.forEach((e, t) => {
-                e && i++
-            }), this.GetButton(4).RootUIComp.SetUIActive(1 <= i)
+                    e && i++
+                }), this.GetButton(4)
+                .RootUIComp.SetUIActive(1 <= i)
         }
     }
     OnBeforeDestroy() {

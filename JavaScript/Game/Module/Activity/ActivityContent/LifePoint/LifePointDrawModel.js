@@ -14,7 +14,9 @@ class LifePointDrawModel extends ModelBase_1.ModelBase {
     }
     GetProgressByActivityId(e, r) {
         var t, e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e);
-        return e ? (t = e.GetFinishChallengeNumber(), e = e.GetChallengeNumber(), StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r) ?? "", t.toString(), e.toString())) : ""
+        return e ? (t = e.GetFinishChallengeNumber(), e = e.GetChallengeNumber(), StringUtils_1.StringUtils
+            .Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r) ?? "", t.toString(), e
+            .toString())) : ""
     }
     GetGroupUnlockState(e, r) {
         e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e);
@@ -30,7 +32,9 @@ class LifePointDrawModel extends ModelBase_1.ModelBase {
     }
     GetGroupRewardProgress(e, r) {
         var t, e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e);
-        return e ? (t = e.GetGroupRewardProgress(r), e = e.GetGroupChallengeNumber(r), StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Colorful_Challenge_Progress") ?? "", t.toString(), e.toString())) : ""
+        return e ? (t = e.GetGroupRewardProgress(r), e = e.GetGroupChallengeNumber(r), StringUtils_1.StringUtils
+            .Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Colorful_Challenge_Progress") ??
+                "", t.toString(), e.toString())) : ""
     }
     GetGroupRedDotState(e) {
         e = ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointGroupByGroupId(e);
@@ -57,7 +61,10 @@ class LifePointDrawModel extends ModelBase_1.ModelBase {
                     a = n;
                     break
                 }
-            } return !!a && (r = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(a.Id, 0, e, 0, 0), t = ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointChallengeById(e).GroupId, o = this.GetChallengeRequireFinishState(a.Id, e), 0 === r) && a.GetGroupIfOverUnlockTime(t) && o
+            } return !!a && (r = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(a.Id, 0, e, 0,
+                    0), t = ConfigManager_1.ConfigManager.LifePointDrawConfig.GetLifePointChallengeById(e)
+                .GroupId, o = this.GetChallengeRequireFinishState(a.Id, e), 0 === r) && a
+            .GetGroupIfOverUnlockTime(t) && o
     }
     SaveChallengeRedDotState(e, r) {
         let t = void 0;

@@ -17,7 +17,10 @@ class LandscapeMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
     }
     async fRi() {
         var e = MarkEffectByMarkId_1.configMarkEffectByMarkId.GetConfig(this.Holder.MarkId);
-        e && (e = await this.LoadPrefabAsync(e.EffectResourcePath, this.RootItem), this.gRi = e.GetComponentByClass(UE.UIItem.StaticClass()), e = e.GetComponentByClass(UE.UINiagara.StaticClass()), 2 === this.Holder?.MapType ? e.bAdaptPosAndSizeChanged = !1 : e.bAdaptPosAndSizeChanged = !0)
+        e && (e = await this.LoadPrefabAsync(e.EffectResourcePath, this.RootItem), this.gRi = e
+            .GetComponentByClass(UE.UIItem.StaticClass()), e = e.GetComponentByClass(UE.UINiagara
+                .StaticClass()), 2 === this.Holder?.MapType ? e.bAdaptPosAndSizeChanged = !1 : e
+            .bAdaptPosAndSizeChanged = !0)
     }
     d8_() {
         this.gRi && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.gRi.GetOwner(), !0), this.gRi = void 0)

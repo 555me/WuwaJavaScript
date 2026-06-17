@@ -11,7 +11,9 @@ class CooperationModel extends ModelBase_1.ModelBase {
         super(...arguments), this.vYo = void 0
     }
     OnInit() {
-        return this.vYo = [new LinkCooperationHandler_1.LinkCooperationHandler, new QteCooperationHandler_1.QteCooperationHandler, new SceneTeamCooperationHandler_1.SceneTeamCooperationHandler], !0
+        return this.vYo = [new LinkCooperationHandler_1.LinkCooperationHandler, new QteCooperationHandler_1
+            .QteCooperationHandler, new SceneTeamCooperationHandler_1.SceneTeamCooperationHandler
+        ], !0
     }
     OnLeaveLevel() {
         if (this.vYo)

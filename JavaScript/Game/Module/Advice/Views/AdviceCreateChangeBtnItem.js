@@ -34,7 +34,9 @@ class AdviceCreateChangeBtnItem extends UiPanelBase_1.UiPanelBase {
         this.X7e(e)
     }
     X7e(e) {
-        0 === e ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "ChangeOneLineWord") : 0 === this.Xy ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "ChangeFirstLineWord") : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "ChangeLastLineWord")
+        0 === e ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "ChangeOneLineWord") : 0 === this.Xy ?
+            LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "ChangeFirstLineWord") : LguiUtil_1.LguiUtil
+            .SetLocalText(this.GetText(1), "ChangeLastLineWord")
     }
 }
 exports.AdviceCreateChangeBtnItem = AdviceCreateChangeBtnItem;

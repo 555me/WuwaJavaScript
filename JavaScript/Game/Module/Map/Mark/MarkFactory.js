@@ -28,28 +28,34 @@ class MarkFactory {
     }
     static sf1(t) {
         var r = new MarkItemEntity_1.MarkItemEntity;
-        return r.GamePlay.MarkId = t.MarkId, r.GamePlay.MarkType = t.MarkType, r.GamePlay.Gravity = t.Gravity, r.GamePlay.MapId = t.MapId, r
+        return r.GamePlay.MarkId = t.MarkId, r.GamePlay.MarkType = t.MarkType, r.GamePlay.Gravity = t.Gravity, r
+            .GamePlay.MapId = t.MapId, r
     }
 }
-exports.MarkFactory = MarkFactory, (_a = MarkFactory).vn_ = t => {
-    var r = _a.sf1(t);
-    return r.AddComponent(15).MapMarkConfig = t.Config, r.AddComponent(18).EntityId = t.EntityId, r
-}, MarkFactory.af1 = t => {
-    var r = _a.sf1(t);
-    return r.AddComponent(18).EntityId = t.EntityId, r
-}, MarkFactory.BQu = t => {
-    var r = _a.sf1(t);
-    return r.AddComponent(15).DynamicConfig = t.DynamicConfig, r
-}, MarkFactory.fn_ = new Map([
-    [29, [14]],
-    [28, [14]],
-    [10, [13]],
-    [32, [16, 15]],
-    [31, [15]],
-    [7, [14]],
-    [36, [15]],
-    [37, [15]],
-    [38, [15]],
-    [42, [14]]
-]);
+exports.MarkFactory = MarkFactory, (_a = MarkFactory)
+    .vn_ = t => {
+        var r = _a.sf1(t);
+        return r.AddComponent(15)
+            .MapMarkConfig = t.Config, r.AddComponent(18)
+            .EntityId = t.EntityId, r
+    }, MarkFactory.af1 = t => {
+        var r = _a.sf1(t);
+        return r.AddComponent(18)
+            .EntityId = t.EntityId, r
+    }, MarkFactory.BQu = t => {
+        var r = _a.sf1(t);
+        return r.AddComponent(15)
+            .DynamicConfig = t.DynamicConfig, r
+    }, MarkFactory.fn_ = new Map([
+        [29, [14]],
+        [28, [14]],
+        [10, [13]],
+        [32, [16, 15]],
+        [31, [15]],
+        [7, [14]],
+        [36, [15]],
+        [37, [15]],
+        [38, [15]],
+        [42, [14]]
+    ]);
 //# sourceMappingURL=MarkFactory.js.map

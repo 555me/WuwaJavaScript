@@ -6,7 +6,8 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     ConfigManager_1 = require("../../../Manager/ConfigManager");
 class InfrastructureLimitTaskData {
     constructor(t) {
-        this.ConfigId = 0, this.Current = 0, this.Target = 1, this.Index = 0, this.Status = Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning, this.ConfigId = t
+        this.ConfigId = 0, this.Current = 0, this.Target = 1, this.Index = 0, this.Status = Protocol_1.Aki.Protocol
+            .I$s.Proto_ActivityTaskRunning, this.ConfigId = t
     }
     get Lo() {
         return ConfigManager_1.ConfigManager.InfrastructureConfig.GetInfrActivityTaskConfig(this.ConfigId)

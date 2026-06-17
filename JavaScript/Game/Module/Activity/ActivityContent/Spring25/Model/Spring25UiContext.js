@@ -16,10 +16,12 @@ class Spring25UiContext {
         this.$Gl = e
     }
     get CurrentLetterSignId() {
-        return void 0 === this.XGl && Log_1.Log.CheckError() && Log_1.Log.Error("Spring25", 64, "打开面板之前，未能获得TaskId，请确认Letter TaskId 是否已赋值"), this.XGl
+        return void 0 === this.XGl && Log_1.Log.CheckError() && Log_1.Log.Error("Spring25", 64,
+            "打开面板之前，未能获得TaskId，请确认Letter TaskId 是否已赋值"), this.XGl
     }
     set CurrentLetterSignId(e) {
-        void 0 !== (this.XGl = e) && (this.i5l.SetLetterClickedBySignId(e, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Spring25SelectLetter, e))
+        void 0 !== (this.XGl = e) && (this.i5l.SetLetterClickedBySignId(e, !0), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.Spring25SelectLetter, e))
     }
     Dispose() {
         this.$Gl = void 0

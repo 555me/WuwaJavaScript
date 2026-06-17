@@ -15,7 +15,9 @@ class FishingHandBookTagItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, i, r) {
         var e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTagConfig(e);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), e = UE.Color.FromHex(e.Color), this.GetItem(1).SetColor(e))
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), e = UE.Color.FromHex(e.Color), this
+            .GetItem(1)
+            .SetColor(e))
     }
 }
 exports.FishingHandBookTagItem = FishingHandBookTagItem;

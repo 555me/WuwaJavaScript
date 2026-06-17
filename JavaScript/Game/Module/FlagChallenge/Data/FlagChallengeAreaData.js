@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
 class FlagChallengeAreaData {
     constructor(e, t) {
-        this.ActivityId = void 0, this.Id = void 0, this.Config = void 0, this.Id = e, this.ActivityId = t, this.Config = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetAreaConfig(e)
+        this.ActivityId = void 0, this.Id = void 0, this.Config = void 0, this.Id = e, this.ActivityId = t, this
+            .Config = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetAreaConfig(e)
     }
     GetLevelId() {
         return this.Config.LevelId

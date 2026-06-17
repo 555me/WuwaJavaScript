@@ -15,16 +15,19 @@ class PhantomVicePolishConfig {
         return GameUtils_1.GameUtils.ConvertToMap(this.costLength(), this.costKey, this.costValue, this)
     }
     costKey(t) {
-        return this.cost(t)?.key()
+        return this.cost(t)
+            ?.key()
     }
     costValue(t) {
-        return this.cost(t)?.value()
+        return this.cost(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPhantomVicePolishConfig(t, i) {
-        return (i || new PhantomVicePolishConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PhantomVicePolishConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     propcount() {
         var t = this.J7.__offset(this.z7, 4);
@@ -35,7 +38,8 @@ class PhantomVicePolishConfig {
     }
     cost(t, i) {
         var s = this.J7.__offset(this.z7, 6);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     costLength() {
         var t = this.J7.__offset(this.z7, 6);

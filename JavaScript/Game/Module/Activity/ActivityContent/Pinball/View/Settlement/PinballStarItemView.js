@@ -11,7 +11,8 @@ class PinballStarItemView extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e) {
-        this.GetSprite(0)?.SetUIActive(e)
+        this.GetSprite(0)
+            ?.SetUIActive(e)
     }
 }
 exports.PinballStarItemView = PinballStarItemView;

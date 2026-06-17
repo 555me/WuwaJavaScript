@@ -12,11 +12,12 @@ const UE = require("ue"),
     PopupCaptionToggleItem_1 = require("./PopupCaptionToggleItem");
 class PopupCaptionItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.ucr = void 0, this.S1a = void 0, this.NUc = void 0, this.OnClickCloseBtnCall = () => {}, this.OnClickHelpBtnCall = () => {}, this.Jvt = () => {
-            this.OnClickCloseBtnCall && this.OnClickCloseBtnCall()
-        }, this.pcr = () => {
-            this.OnClickHelpBtnCall && this.OnClickHelpBtnCall()
-        }, void 0 !== t && this.CreateThenShowByActor(t.GetOwner())
+        super(), this.ucr = void 0, this.S1a = void 0, this.NUc = void 0, this.OnClickCloseBtnCall = () => {},
+            this.OnClickHelpBtnCall = () => {}, this.Jvt = () => {
+                this.OnClickCloseBtnCall && this.OnClickCloseBtnCall()
+            }, this.pcr = () => {
+                this.OnClickHelpBtnCall && this.OnClickHelpBtnCall()
+            }, void 0 !== t && this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -37,10 +38,12 @@ class PopupCaptionItem extends UiPanelBase_1.UiPanelBase {
         this.ucr = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(this.GetItem(4))
     }
     SetCloseBtnActive(t) {
-        this.GetButton(3).RootUIComp.SetUIActive(t), this.SetHomeBtnShowState(t)
+        this.GetButton(3)
+            .RootUIComp.SetUIActive(t), this.SetHomeBtnShowState(t)
     }
     SetHelpBtnActive(t) {
-        this.GetButton(2).RootUIComp.SetUIActive(t)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(t)
     }
     SetCloseCallBack(t) {
         this.OnClickCloseBtnCall = t
@@ -49,16 +52,20 @@ class PopupCaptionItem extends UiPanelBase_1.UiPanelBase {
         this.OnClickHelpBtnCall = t
     }
     SetCloseBtnRaycast(t) {
-        this.GetButton(3).RootUIComp.SetRaycastTarget(t)
+        this.GetButton(3)
+            .RootUIComp.SetRaycastTarget(t)
     }
     SetCloseBtnShowState(t) {
-        this.GetButton(3).RootUIComp.SetUIActive(t), this.SetHomeBtnShowState(t)
+        this.GetButton(3)
+            .RootUIComp.SetUIActive(t), this.SetHomeBtnShowState(t)
     }
     SetHomeBtnShowState(t) {
-        this.GetItem(6).SetUIActive(t)
+        this.GetItem(6)
+            .SetUIActive(t)
     }
     SetTitle(t) {
-        this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetText(t)
     }
     SetTitleByTextIdAndArg(t, ...e) {
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), t, e)
@@ -80,13 +87,16 @@ class PopupCaptionItem extends UiPanelBase_1.UiPanelBase {
         this.SetSpriteByPath(t, this.GetSprite(0), !1)
     }
     SetTitleTextActive(t) {
-        this.GetText(1).SetUIActive(t)
+        this.GetText(1)
+            .SetUIActive(t)
     }
     SetTitleIconVisible(t) {
-        this.GetSprite(0).SetUIActive(t)
+        this.GetSprite(0)
+            .SetUIActive(t)
     }
     SetCurrencyItemVisible(t) {
-        this.GetItem(4).SetUIActive(t)
+        this.GetItem(4)
+            .SetUIActive(t)
     }
     SetCurrencyItemResourceId(t) {
         this.ucr?.SetResourceId(t)
@@ -98,11 +108,13 @@ class PopupCaptionItem extends UiPanelBase_1.UiPanelBase {
         return this.ucr?.GetCurrencyItemList()
     }
     SetCurrencyItemBtnFunction(e, t) {
-        var i = this.ucr?.GetCurrencyItemList()?.find(t => t.ItemId === e);
+        var i = this.ucr?.GetCurrencyItemList()
+            ?.find(t => t.ItemId === e);
         i && i.SetButtonFunction(t)
     }
     async CreateToggleTab(t) {
-        this.S1a = new PopupCaptionToggleItem_1.PopupCaptionToggleItem, await this.S1a.CreateByResourceIdAsync("TogTabCName", this.GetItem(5)), this.S1a.SetClickToggleCallback(t)
+        this.S1a = new PopupCaptionToggleItem_1.PopupCaptionToggleItem, await this.S1a.CreateByResourceIdAsync(
+            "TogTabCName", this.GetItem(5)), this.S1a.SetClickToggleCallback(t)
     }
     SetToggleName(t) {
         this.S1a?.SetNameText(t)
@@ -117,7 +129,8 @@ class PopupCaptionItem extends UiPanelBase_1.UiPanelBase {
         return this.GetItem(4)
     }
     async CreateCaptionStateItem(t) {
-        this.NUc = new PopupCaptionStateItem_1.PopupCaptionStateItem, await this.NUc.CreateByResourceIdAsync("PnlCaptionStateA", this.GetItem(5)), this.NUc.BindClick(t)
+        this.NUc = new PopupCaptionStateItem_1.PopupCaptionStateItem, await this.NUc.CreateByResourceIdAsync(
+            "PnlCaptionStateA", this.GetItem(5)), this.NUc.BindClick(t)
     }
     SetCaptionStateTip(t) {
         this.NUc?.SetTipsLocalText(t)

@@ -10,5 +10,6 @@ class LevelConditionCheckIsShowProgressBarInMapExploreDetailView extends LevelGe
         return void 0 !== a && (a.IsShowProgressBar ?? !1)
     }
 }
-exports.LevelConditionCheckIsShowProgressBarInMapExploreDetailView = LevelConditionCheckIsShowProgressBarInMapExploreDetailView;
+exports.LevelConditionCheckIsShowProgressBarInMapExploreDetailView =
+    LevelConditionCheckIsShowProgressBarInMapExploreDetailView;
 //# sourceMappingURL=LevelConditionCheckIsShowProgressBarInMapExploreDetailView.js.map

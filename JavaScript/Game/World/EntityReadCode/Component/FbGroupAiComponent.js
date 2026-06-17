@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionGroupAiOptionHelper_1 = require("./UnionGroupAiOptionHelper");
 class FbGroupAiComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Ayh = !1, this.xyh = void 0, this.s_h = !1, this.Hye = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Ayh = !1, this.xyh = void 0, this.s_h = !1, this
+            .Hye = void 0
     }
     static Create(t) {
         if (t) return new FbGroupAiComponent(t)
@@ -24,7 +25,9 @@ class FbGroupAiComponent {
     }
     get Option() {
         var t, i;
-        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), i = UnionGroupAiOptionHelper_1.UnionGroupAiOptionHelper.GetUnionGroupAiOptionObject(t)) && (this.Hye = UnionGroupAiOptionHelper_1.UnionGroupAiOptionHelper.ReadUnionGroupAiOption(t, this.FbDataInternal.option(i))), this.Hye
+        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), i = UnionGroupAiOptionHelper_1
+            .UnionGroupAiOptionHelper.GetUnionGroupAiOptionObject(t)) && (this.Hye = UnionGroupAiOptionHelper_1
+            .UnionGroupAiOptionHelper.ReadUnionGroupAiOption(t, this.FbDataInternal.option(i))), this.Hye
     }
 }
 exports.FbGroupAiComponent = FbGroupAiComponent;

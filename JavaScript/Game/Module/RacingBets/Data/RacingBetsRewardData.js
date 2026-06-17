@@ -6,7 +6,8 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     ConfigManager_1 = require("../../../Manager/ConfigManager");
 class RacingBetsRewardData {
     constructor(t) {
-        this.Id = void 0, this.RewardConfig = void 0, this.hTc = void 0, this.lTc = 0, this._Tc = 0, this.Id = t, this.RewardConfig = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsReward(t)
+        this.Id = void 0, this.RewardConfig = void 0, this.hTc = void 0, this.lTc = 0, this._Tc = 0, this.Id = t,
+            this.RewardConfig = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsReward(t)
     }
     Refresh(t) {
         this.hTc = t.H6n, this.lTc = t.cqs, this._Tc = t.j6n
@@ -26,7 +27,8 @@ class RacingBetsRewardData {
         return this.RewardConfig.RewardName
     }
     GetProgressText() {
-        return this.hTc === Protocol_1.Aki.Protocol.$J_.Proto_Undone ? this.lTc + "/" + this._Tc : this._Tc + "/" + this._Tc
+        return this.hTc === Protocol_1.Aki.Protocol.$J_.Proto_Undone ? this.lTc + "/" + this._Tc : this._Tc + "/" +
+            this._Tc
     }
     GetTaskStatus() {
         return this.hTc

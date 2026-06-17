@@ -8,9 +8,11 @@ class BattleSkillSwitchInteractItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.IsEnable = !1
     }
     Init(e) {
-        this.CreateThenShowByResourceIdAsync("UiItem_HandleSkillSwitchIcon", e).then(() => {
-            this.RefreshVisible()
-        }).catch(() => {})
+        this.CreateThenShowByResourceIdAsync("UiItem_HandleSkillSwitchIcon", e)
+            .then(() => {
+                this.RefreshVisible()
+            })
+            .catch(() => {})
     }
     RefreshEnable(e) {
         this.IsEnable = e, this.RefreshVisible()

@@ -12,10 +12,12 @@ class SettingSpringDir {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSettingSpringDir(t, i) {
-        return (i || new SettingSpringDir).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SettingSpringDir)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSettingSpringDir(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SettingSpringDir).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SettingSpringDir)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isSettingDir() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class SettingSpringDir {
     }
     springDir(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startSettingSpringDir(t) {
         t.startObject(3)

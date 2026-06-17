@@ -15,7 +15,10 @@ class FbSceneItemAiComponent {
     }
     get AiConfig() {
         var e, t;
-        return !this.IYh && (this.IYh = !0, e = this.FbDataInternal.aiConfigType(), t = UnionSceneItemAiTypeHelper_1.UnionSceneItemAiTypeHelper.GetUnionSceneItemAiTypeObject(e)) && (this.TYh = UnionSceneItemAiTypeHelper_1.UnionSceneItemAiTypeHelper.ReadUnionSceneItemAiType(e, this.FbDataInternal.aiConfig(t))), this.TYh
+        return !this.IYh && (this.IYh = !0, e = this.FbDataInternal.aiConfigType(), t = UnionSceneItemAiTypeHelper_1
+            .UnionSceneItemAiTypeHelper.GetUnionSceneItemAiTypeObject(e)) && (this.TYh =
+            UnionSceneItemAiTypeHelper_1.UnionSceneItemAiTypeHelper.ReadUnionSceneItemAiType(e, this
+                .FbDataInternal.aiConfig(t))), this.TYh
     }
 }
 exports.FbSceneItemAiComponent = FbSceneItemAiComponent;

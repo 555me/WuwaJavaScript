@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbRushWarningEffectParams = void 0;
 class FbRushWarningEffectParams {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.H9h = !1, this.W9h = 0, this.V9h = !1, this.j9h = 0, this.Fph = !1, this.Nph = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.H9h = !1, this.W9h = 0, this.V9h = !1, this
+            .j9h = 0, this.Fph = !1, this.Nph = 0
     }
     static Create(t) {
         if (t) return new FbRushWarningEffectParams(t)

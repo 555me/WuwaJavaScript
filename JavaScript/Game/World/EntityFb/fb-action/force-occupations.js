@@ -11,10 +11,12 @@ class ForceOccupations {
         return this.bb_pos = t, this.bb = c, this
     }
     static getRootAsForceOccupations(t, c) {
-        return (c || new ForceOccupations).__init(t.readInt32(t.position()) + t.position(), t)
+        return (c || new ForceOccupations)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsForceOccupations(t, c) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (c || new ForceOccupations).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (c || new ForceOccupations)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     occupationType(t) {
         var c = this.bb.__offset(this.bb_pos, 4);
@@ -49,7 +51,8 @@ class ForceOccupations {
         return t.endObject()
     }
     static createForceOccupations(t, c, s) {
-        return ForceOccupations.startForceOccupations(t), ForceOccupations.addOccupationType(t, c), ForceOccupations.addOccupations(t, s), ForceOccupations.endForceOccupations(t)
+        return ForceOccupations.startForceOccupations(t), ForceOccupations.addOccupationType(t, c), ForceOccupations
+            .addOccupations(t, s), ForceOccupations.endForceOccupations(t)
     }
 }
 exports.ForceOccupations = ForceOccupations;

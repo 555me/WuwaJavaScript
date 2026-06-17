@@ -6,7 +6,9 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbVisibleConditionGroup_1 = require("./FbVisibleConditionGroup");
 class FbEntityVisibleComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Gch = !1, this.Och = !1, this.s5h = !1, this.a5h = !1, this.h5h = !1, this.l5h = !1, this._5h = !1, this.c5h = !1, this.u5h = !1, this.d5h = void 0, this.m5h = !1, this.C5h = 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Gch = !1, this.Och = !1, this.s5h = !1, this
+            .a5h = !1, this.h5h = !1, this.l5h = !1, this._5h = !1, this.c5h = !1, this.u5h = !1, this.d5h = void 0,
+            this.m5h = !1, this.C5h = 0
     }
     static Create(t) {
         if (t) return new FbEntityVisibleComponent(t)

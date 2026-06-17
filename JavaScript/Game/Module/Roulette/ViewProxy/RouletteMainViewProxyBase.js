@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RouletteMainViewProxyBase = void 0;
 class RouletteMainViewProxyBase {
     constructor() {
-        this.RouletteType = 0, this.CanSwitchType = !1, this.ActionType = 1, this.TouchId = void 0, this.View = void 0
+        this.RouletteType = 0, this.CanSwitchType = !1, this.ActionType = 1, this.TouchId = void 0, this.View =
+            void 0
     }
     RegisterView(t) {
         this.View = t

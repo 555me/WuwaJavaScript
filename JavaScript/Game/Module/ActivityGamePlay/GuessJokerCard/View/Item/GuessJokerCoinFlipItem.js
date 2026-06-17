@@ -29,7 +29,14 @@ class GuessJokerCoinFlipItem extends UiPanelBase_1.UiPanelBase {
         var e, i = ModelManager_1.ModelManager.GuessJokerGamePlayModel.FirstPlayerTurn,
             s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId(),
             s = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(s);
-        void 0 !== s && (s = s.CoinIconPath, e = ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Boy ? "T_GhostCardFlipCoin_Boy" : "T_GhostCardFlipCoin_Girl", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), 1 === i ? (this.SetTextureByPath(s, this.GetTexture(1)), this.SetTextureByPath(s, this.GetTexture(4)), this.SetTextureByPath(e, this.GetTexture(3))) : (this.SetTextureByPath(e, this.GetTexture(1)), this.SetTextureByPath(e, this.GetTexture(4)), this.SetTextureByPath(s, this.GetTexture(3))), e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetPlayerNameByType(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "GuessJoker_FirstPlayerText", e))
+        void 0 !== s && (s = s.CoinIconPath, e = ModelManager_1.ModelManager.WorldLevelModel.Sex ===
+            LoginDefine_1.ELoginSex.Boy ? "T_GhostCardFlipCoin_Boy" : "T_GhostCardFlipCoin_Girl", e =
+            ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), 1 === i ? (this
+                .SetTextureByPath(s, this.GetTexture(1)), this.SetTextureByPath(s, this.GetTexture(4)), this
+                .SetTextureByPath(e, this.GetTexture(3))) : (this.SetTextureByPath(e, this.GetTexture(1)),
+                this.SetTextureByPath(e, this.GetTexture(4)), this.SetTextureByPath(s, this.GetTexture(3))),
+            e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetPlayerNameByType(i), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(2), "GuessJoker_FirstPlayerText", e))
     }
     SetClickCallback(e) {
         this.NTt = e

@@ -10,7 +10,8 @@ class Theme26StageTaskView extends SevenHillsStageTaskView_1.SevenHillsStageTask
     }
     RefreshTitleIcon() {}
     GetExtraResourceId(e) {
-        return ActivityLongShanController_1.ActivityLongShanController.GetActivityUiConfig(e[0].Id).RewardViewId
+        return ActivityLongShanController_1.ActivityLongShanController.GetActivityUiConfig(e[0].Id)
+            .RewardViewId
     }
 }
 exports.Theme26StageTaskView = Theme26StageTaskView;

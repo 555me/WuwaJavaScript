@@ -16,7 +16,9 @@ class TowerStarsComplexItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, r) {
-        this.GetItem(0).SetUIActive(t[0]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t[1].DesText, ...t[1].Params)
+        this.GetItem(0)
+            .SetUIActive(t[0]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t[1].DesText, ...t[1]
+                .Params)
     }
 }
 exports.TowerStarsComplexItem = TowerStarsComplexItem;

@@ -15,12 +15,15 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
     TWO_THOUSAND = 2e3;
 class BirthdayModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.PI1 = !1, this.ResetYear = 0, this.xI1 = new Map, this.ThisBirthdayYear = 0, this.IsReceiveBirthdayReward = !1
+        super(...arguments), this.PI1 = !1, this.ResetYear = 0, this.xI1 = new Map, this.ThisBirthdayYear = 0,
+            this.IsReceiveBirthdayReward = !1
     }
     IsDuringBirthday() {
         if (!this.PI1) return !1;
-        var e = new Date(TimeUtil_1.TimeUtil.GetServerTimeStamp()).getFullYear(),
-            t = (this.ThisBirthdayYear = e, BirthDayByYear_1.configBirthDayByYear.GetConfig(e).ValidDay + 1);
+        var e = new Date(TimeUtil_1.TimeUtil.GetServerTimeStamp())
+            .getFullYear(),
+            t = (this.ThisBirthdayYear = e, BirthDayByYear_1.configBirthDayByYear.GetConfig(e)
+                .ValidDay + 1);
         let r = 0;
         if (e - 1 >= this.ResetYear) {
             var i = this.GetBirthdayDate(e - 1);
@@ -33,16 +36,20 @@ class BirthdayModel extends ModelBase_1.ModelBase {
         var t = ModelManager_1.ModelManager.PersonalModel.GetBirthday(),
             r = Math.floor(t / 100);
         let i = t % 100;
-        return e % 4 == 0 && e % 100 != 0 || e % 400 == 0 || 2 === r && 29 === i && (i -= 1), new Date(e, r - 1, i)
+        return e % 4 == 0 && e % 100 != 0 || e % 400 == 0 || 2 === r && 29 === i && (i -= 1), new Date(e, r - 1,
+            i)
     }
     CalculateDayGapBetweenNow(e) {
-        return (TimeUtil_1.TimeUtil.GetServerTimeStamp() - e.getTime()) / TimeUtil_1.TimeUtil.InverseMillisecond / 86400
+        return (TimeUtil_1.TimeUtil.GetServerTimeStamp() - e.getTime()) / TimeUtil_1.TimeUtil
+            .InverseMillisecond / 86400
     }
     UpdateBirthdayInfo(e) {
-        if (this.PI1 = e.WS1, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncBirthdayResetState, this.PI1), e.WS1) {
+        if (this.PI1 = e.WS1, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName
+                .TsSyncBirthdayResetState, this.PI1), e.WS1) {
             for (const r of e.fUs) this.xI1.set(r.$S1, r.RUs);
             var t = this.IsDuringBirthday();
-            e.QS1 === this.ThisBirthdayYear && (this.IsReceiveBirthdayReward = !0), !this.IsReceiveBirthdayReward && t && BirthdayController_1.BirthdayController.TryOpenBirthdayView()
+            e.QS1 === this.ThisBirthdayYear && (this.IsReceiveBirthdayReward = !0), !this
+                .IsReceiveBirthdayReward && t && BirthdayController_1.BirthdayController.TryOpenBirthdayView()
         }
     }
     GetRoleIdList() {
@@ -58,7 +65,9 @@ class BirthdayModel extends ModelBase_1.ModelBase {
         return e
     }
     ResetBirthday() {
-        this.PI1 = !0, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncBirthdayResetState, this.PI1), this.IsDuringBirthday() && BirthdayController_1.BirthdayController.TryOpenBirthdayView()
+        this.PI1 = !0, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName
+                .TsSyncBirthdayResetState, this.PI1), this.IsDuringBirthday() && BirthdayController_1
+            .BirthdayController.TryOpenBirthdayView()
     }
     IsRoleSelected(e) {
         for (var [, t] of this.xI1)
@@ -95,10 +104,12 @@ class BirthdayModel extends ModelBase_1.ModelBase {
         return e === DEFAULT_YEAR ? "" : "UiView_BirthdayConfirm" + e % TWO_THOUSAND
     }
     GetLetterViewBgm(e) {
-        return CommonParamById_1.configCommonParamById.GetStringConfig("BirthdayLetterBGM20" + e % TWO_THOUSAND) ?? ""
+        return CommonParamById_1.configCommonParamById.GetStringConfig("BirthdayLetterBGM20" + e %
+            TWO_THOUSAND) ?? ""
     }
     GetLetterExitConfirmId(e) {
-        return CommonParamById_1.configCommonParamById.GetIntConfig("BirthdayLetterExitConfirmId20" + e % TWO_THOUSAND) ?? 302
+        return CommonParamById_1.configCommonParamById.GetIntConfig("BirthdayLetterExitConfirmId20" + e %
+            TWO_THOUSAND) ?? 302
     }
     GetPlayTimeOffset() {
         return CommonParamById_1.configCommonParamById.GetFloatConfig("BirthdayTextPlayTimeOffset") ?? 0

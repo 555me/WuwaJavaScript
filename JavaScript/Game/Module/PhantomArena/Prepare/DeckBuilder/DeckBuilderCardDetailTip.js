@@ -12,11 +12,14 @@ const UE = require("ue"),
     CardDetailItem_1 = require("../../Common/CardDetail/CardDetailItem");
 class DeckBuilderCardDetailTip extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.DetailItem = void 0, this.EntryDescLayoutItem = void 0, this.TDe = void 0, this.IsEntryShow = !1, this.IsMouseInSlotItem = !1, this.Bgf = () => {
-            !this.RootItem || this.IsMouseInSlotItem ? this.RemoveTimer() : LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0, !0).enterComponentStack.Contains(this.RootItem) || (this.SetUiActive(!1), this.RemoveTimer())
-        }, this.cgu = () => {
-            this.IsEntryShow = !this.IsEntryShow, this.RefreshEntryShowState()
-        }
+        super(...arguments), this.DetailItem = void 0, this.EntryDescLayoutItem = void 0, this.TDe = void 0,
+            this.IsEntryShow = !1, this.IsMouseInSlotItem = !1, this.Bgf = () => {
+                !this.RootItem || this.IsMouseInSlotItem ? this.RemoveTimer() : LguiEventSystemManager_1
+                    .LguiEventSystemManager.GetPointerEventData(0, !0)
+                    .enterComponentStack.Contains(this.RootItem) || (this.SetUiActive(!1), this.RemoveTimer())
+            }, this.cgu = () => {
+                this.IsEntryShow = !this.IsEntryShow, this.RefreshEntryShowState()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,10 +38,15 @@ class DeckBuilderCardDetailTip extends UiPanelBase_1.UiPanelBase {
         await Promise.all([this.InitDetailsItem()]), this.IsEntryShow = !1, this.RefreshEntryShowState()
     }
     async InitDetailsItem() {
-        this.DetailItem = new CardDetailItem_1.CardDetailItem, await this.DetailItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.DetailItem = new CardDetailItem_1.CardDetailItem, await this.DetailItem.CreateThenShowByActorAsync(
+            this.GetItem(2)
+            .GetOwner())
     }
     OnStart() {
-        this.GetButton(6)?.RootUIComp.SetUIActive(!1), this.EntryDescLayoutItem = new CardDetailEntryDescLayoutItem_1.CardDetailEntryDescLayoutItem(this.GetLayoutBase(3), this.GetItem(4)), this.GetItem(1).SetHierarchyIndex(0), this.RootItem?.SetRaycastTarget(!0)
+        this.GetButton(6)
+            ?.RootUIComp.SetUIActive(!1), this.EntryDescLayoutItem = new CardDetailEntryDescLayoutItem_1
+            .CardDetailEntryDescLayoutItem(this.GetLayoutBase(3), this.GetItem(4)), this.GetItem(1)
+            .SetHierarchyIndex(0), this.RootItem?.SetRaycastTarget(!0)
     }
     OnBeforeHide() {
         this.RemoveTimer()
@@ -52,11 +60,13 @@ class DeckBuilderCardDetailTip extends UiPanelBase_1.UiPanelBase {
         void 0 !== this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
     RefreshCard(e, t) {
-        t = ModelManager_1.ModelManager.PhantomArenaModel.GetDetailViewDetailItemData(e, t), this.DetailItem.Refresh(t), t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e);
+        t = ModelManager_1.ModelManager.PhantomArenaModel.GetDetailViewDetailItemData(e, t), this.DetailItem
+            .Refresh(t), t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(e);
         this.EntryDescLayoutItem.RefreshByCardConfig(t), this.IsEntryShow = !1, this.RefreshEntryShowState()
     }
     RefreshEntryShowState() {
-        this.GetItem(1).SetUIActive(this.IsEntryShow)
+        this.GetItem(1)
+            .SetUIActive(this.IsEntryShow)
     }
 }
 exports.DeckBuilderCardDetailTip = DeckBuilderCardDetailTip;

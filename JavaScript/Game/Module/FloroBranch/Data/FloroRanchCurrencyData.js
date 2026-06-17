@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ModelManager_1 = require("../../../Manager/ModelManager");
 class FloroRanchCurrencyData {
     constructor(t) {
-        this.UGe = 0, this.gDu = 0, this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(t)
+        this.UGe = 0, this.gDu = 0, this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager
+            .FloroRanchModel.GetFloroRanchCurrencyConfig(t)
     }
     ChangeAmount(t) {
         this.UGe += t

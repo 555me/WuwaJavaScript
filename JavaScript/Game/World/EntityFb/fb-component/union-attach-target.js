@@ -35,7 +35,9 @@ function unionListToUnionAttachTarget(t, a, e) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.ActorAttachTarget = 1] = "ActorAttachTarget", t[t.DynamicAttachTarget = 2] = "DynamicAttachTarget", t[t.EntityAttachTarget = 3] = "EntityAttachTarget"
-}(UnionAttachTarget = exports.UnionAttachTarget || (exports.UnionAttachTarget = {})), exports.unionToUnionAttachTarget = unionToUnionAttachTarget, exports.unionListToUnionAttachTarget = unionListToUnionAttachTarget;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.ActorAttachTarget = 1] = "ActorAttachTarget", t[t.DynamicAttachTarget = 2] =
+        "DynamicAttachTarget", t[t.EntityAttachTarget = 3] = "EntityAttachTarget"
+}(UnionAttachTarget = exports.UnionAttachTarget || (exports.UnionAttachTarget = {})), exports.unionToUnionAttachTarget =
+    unionToUnionAttachTarget, exports.unionListToUnionAttachTarget = unionListToUnionAttachTarget;
 //# sourceMappingURL=union-attach-target.js.map

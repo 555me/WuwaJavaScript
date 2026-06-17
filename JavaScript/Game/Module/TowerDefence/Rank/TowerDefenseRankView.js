@@ -27,7 +27,8 @@ class RankTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => this.R$l.TabItemCanExecuteChange(this.Esc))
+        this.GetExtendToggle(0)
+            ?.CanExecuteChange.Bind(() => this.R$l.TabItemCanExecuteChange(this.Esc))
     }
     GetKey(e, t) {
         return e
@@ -37,18 +38,20 @@ class RankTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     SetToggleState(e, t = !1) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleState(e, t)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(e, t)
     }
 }
 class TowerDefenseRankView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.B7t = void 0, this.Isc = void 0, this.Tsc = void 0, this.HLn = void 0, this.C5e = () => {
-            var e = new RankTabItem;
-            return e.OpenParam = this.HLn, e
-        }, this.bsc = () => {
-            var e = new TowerDefenseRankItem_1.TowerDefenseRankItem(!1);
-            return e.OpenParam = this.HLn, e
-        }
+        super(...arguments), this.B7t = void 0, this.Isc = void 0, this.Tsc = void 0, this.HLn = void 0, this
+            .C5e = () => {
+                var e = new RankTabItem;
+                return e.OpenParam = this.HLn, e
+            }, this.bsc = () => {
+                var e = new TowerDefenseRankItem_1.TowerDefenseRankItem(!1);
+                return e.OpenParam = this.HLn, e
+            }
     }
     OnRegisterComponent() {
         this.HLn = this.OpenParam, this.HLn.RegisterView(this), this.ComponentRegisterInfos = [
@@ -67,32 +70,45 @@ class TowerDefenseRankView extends UiViewBase_1.UiViewBase {
         await Promise.all([this.HLn.RequestRankData(), this.Lsc(), this.wsc()]), this.Rsc(), this.Asc()
     }
     OnStart() {
-        (ModelManager_1.ModelManager.TowerDefenseModel.RankData.IsOwnSingleBestScore(this.HLn.InstanceId) ? this.B7t.GetLayoutItemByIndex(TowerDefenceDefine_1.ETabType.Single) : this.B7t.GetLayoutItemByIndex(TowerDefenceDefine_1.ETabType.Online))?.SetToggleState(!0, !0)
+        (ModelManager_1.ModelManager.TowerDefenseModel.RankData.IsOwnSingleBestScore(this.HLn.InstanceId) ? this
+            .B7t.GetLayoutItemByIndex(TowerDefenceDefine_1.ETabType.Single) : this.B7t.GetLayoutItemByIndex(
+                TowerDefenceDefine_1.ETabType.Online))
+        ?.SetToggleState(!0, !0)
     }
     async wsc() {
-        this.B7t = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.C5e, this.GetItem(1).GetOwner());
-        var e = Object.values(TowerDefenceDefine_1.ETabType).filter(e => "number" == typeof e);
+        this.B7t = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.C5e, this.GetItem(1)
+            .GetOwner());
+        var e = Object.values(TowerDefenceDefine_1.ETabType)
+            .filter(e => "number" == typeof e);
         await this.B7t.RefreshByDataAsync(e)
     }
     Rsc() {
-        this.Isc = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.bsc)
+        this.Isc = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3)
+            .GetOwner(), this.bsc)
     }
     Asc() {
         var e = ModelManager_1.ModelManager.TowerDefenseModel.RankData.IsOpenAnonymousName ? 1 : 0;
-        this.GetExtendToggle(5).SetToggleState(e)
+        this.GetExtendToggle(5)
+            .SetToggleState(e)
     }
     async Lsc() {
-        this.Tsc = new TowerDefenseRankItem_1.TowerDefenseRankItem(!0), this.Tsc.OpenParam = this.HLn, await this.Tsc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
+        this.Tsc = new TowerDefenseRankItem_1.TowerDefenseRankItem(!0), this.Tsc.OpenParam = this.HLn,
+            await this.Tsc.CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner())
     }
     async Psc(e) {
         var t = ModelManager_1.ModelManager.TowerDefenseModel.RankData.GetRankDataListByTabType(e),
             i = 0 < t.length,
-            i = (this.GetItem(6)?.SetUIActive(!i), this.Isc.SetTargetRootComponentActive(i), 0 < t.length && await this.Isc.RefreshByDataAsync(t), ModelManager_1.ModelManager.TowerDefenseModel.RankData.GetSelfRankDataByTabType(e));
+            i = (this.GetItem(6)
+                ?.SetUIActive(!i), this.Isc.SetTargetRootComponentActive(i), 0 < t.length && await this.Isc
+                .RefreshByDataAsync(t), ModelManager_1.ModelManager.TowerDefenseModel.RankData
+                .GetSelfRankDataByTabType(e));
         this.Tsc.Refresh(i)
     }
     xsc(e) {
         e = ModelManager_1.ModelManager.TowerDefenseModel.RankData.GetSelfRankDataByTabType(e);
-        this.GetExtendToggle(5).RootUIComp.SetUIActive(e.IsInRank)
+        this.GetExtendToggle(5)
+            .RootUIComp.SetUIActive(e.IsInRank)
     }
     ResetLastTabItemSelected(e) {
         e = this.B7t.GetLayoutItemByIndex(e);
@@ -109,7 +125,8 @@ class TowerDefenseRankView extends UiViewBase_1.UiViewBase {
             i = this.Isc.NCi;
         for (let e = t; e <= i; ++e) {
             var s = this.Isc.TryGetCachedData(e);
-            s && s.IsSelfInData && this.Isc.UnsafeGetGridProxy(e)?.RefreshPlayerName()
+            s && s.IsSelfInData && this.Isc.UnsafeGetGridProxy(e)
+                ?.RefreshPlayerName()
         }
     }
 }

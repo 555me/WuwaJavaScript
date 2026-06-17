@@ -25,14 +25,16 @@ class BigStuffedDollChallengeFailItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.LevelSequencePlayer.BindSequenceCloseEvent(this.yct)
+        super.OnStart(), this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this
+            .RootItem), this.LevelSequencePlayer.BindSequenceCloseEvent(this.yct)
     }
     OnBeforeDestroy() {
         this.LevelSequencePlayer?.Clear(), this.LevelSequencePlayer = void 0
     }
     ShowTip(e) {
         var t = this.GetText(0);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, e), this.ShowAsync(), this.LevelSequencePlayer.PlayLevelSequenceByName("Start")
+        LguiUtil_1.LguiUtil.SetLocalTextNew(t, e), this.ShowAsync(), this.LevelSequencePlayer
+            .PlayLevelSequenceByName("Start")
     }
 }
 exports.BigStuffedDollChallengeFailItem = BigStuffedDollChallengeFailItem;

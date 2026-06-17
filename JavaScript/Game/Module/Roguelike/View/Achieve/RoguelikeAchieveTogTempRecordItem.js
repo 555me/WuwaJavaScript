@@ -24,31 +24,40 @@ class RoguelikeAchieveTogTempRecordItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SetUiActive(!1), this.GetText(2)?.SetUIActive(!1), this.Dg0(!1), this.SetToggleState(!1, !1)
+        this.SetUiActive(!1), this.GetText(2)
+            ?.SetUIActive(!1), this.Dg0(!1), this.SetToggleState(!1, !1)
     }
     OnBeforeDestroy() {
         this.sui = void 0
     }
     Refresh(e, i) {
-        e ? (this.SetUiActive(!0), this.Eg0(i), this.Ug0(e)) : (this.SetUiActive(!1), this.SetToggleState(!1, !1))
+        e ? (this.SetUiActive(!0), this.Eg0(i), this.Ug0(e)) : (this.SetUiActive(!1), this.SetToggleState(!1, !
+            1))
     }
     BindOnToggleStateChanged(e) {
         this.sui = e
     }
     SetToggleState(e, i) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleStateForce(e, i)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(e, i)
     }
     Eg0(e) {
-        e = e ? RoguelikeAchieveDefine_1.RoguelikeAchieveDefine.RoguelikeAchieveUnSavedStateIconPath : RoguelikeAchieveDefine_1.RoguelikeAchieveDefine.RoguelikeAchieveSavedStateIconPath;
+        e = e ? RoguelikeAchieveDefine_1.RoguelikeAchieveDefine.RoguelikeAchieveUnSavedStateIconPath :
+            RoguelikeAchieveDefine_1.RoguelikeAchieveDefine.RoguelikeAchieveSavedStateIconPath;
         this.SetSpriteByPath(e, this.GetSprite(1), !1)
     }
     Ug0(e) {
         var i, t, e = e.RoguelikeInfo?.RoleEntry.ConfigId ?? 0;
-        !(e <= 0) && (i = (t = (e = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(e))?.GetRoleConfig())?.RoleHeadIconCircle, e) && t && i ? (t = e.GetRoleSkinId(), this.Dg0(!0), this.SetRoleSkinIcon(i, this.GetTexture(4), t)) : this.Dg0(!1)
+        !(e <= 0) && (i = (t = (e = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(e))
+                ?.GetRoleConfig())
+            ?.RoleHeadIconCircle, e) && t && i ? (t = e.GetRoleSkinId(), this.Dg0(!0), this.SetRoleSkinIcon(i,
+            this.GetTexture(4), t)) : this.Dg0(!1)
     }
     Dg0(e) {
-        this.GetItem(3)?.SetUIActive(e), this.GetTexture(4)?.SetUIActive(e)
+        this.GetItem(3)
+            ?.SetUIActive(e), this.GetTexture(4)
+            ?.SetUIActive(e)
     }
 }
 exports.RoguelikeAchieveTogTempRecordItem = RoguelikeAchieveTogTempRecordItem;

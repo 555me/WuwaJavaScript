@@ -12,7 +12,8 @@ class WeeklyRoguePreviewRoleData extends RoleDataBase_1.RoleDataBase {
         return !0
     }
     GetName(e) {
-        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(this.GetRoleConfig().Name)
+        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(this.GetRoleConfig()
+            .Name)
     }
     GetRoleId() {
         return this.Id

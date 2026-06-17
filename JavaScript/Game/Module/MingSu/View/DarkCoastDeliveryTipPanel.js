@@ -28,9 +28,17 @@ class DarkCoastDeliveryTipPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshUi(i) {
-        this.Pe = i, this.SetTextureShowUntilLoaded(i.Config.TipIcon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.Config.TipName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Config.TipDesc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.Config.UnlockCondition), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "DarkShoreRewardNumber", i.Config.RewardCount);
+        this.Pe = i, this.SetTextureShowUntilLoaded(i.Config.TipIcon, this.GetTexture(0)), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), i.Config.TipName), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(2), i.Config.TipDesc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.Config
+                .UnlockCondition), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "DarkShoreRewardNumber",
+                i.Config.RewardCount);
         i = i.GetDarkCoastDeliveryGuardState();
-        this.GetItem(5).SetUIActive(0 === i), this.GetButton(4).RootUIComp.SetUIActive(0 !== i), this.GetItem(7).SetUIActive(3 === i), this.GetItem(8).SetUIActive(4 === i)
+        this.GetItem(5)
+            .SetUIActive(0 === i), this.GetButton(4)
+            .RootUIComp.SetUIActive(0 !== i), this.GetItem(7)
+            .SetUIActive(3 === i), this.GetItem(8)
+            .SetUIActive(4 === i)
     }
 }
 exports.DarkCoastDeliveryTipPanel = DarkCoastDeliveryTipPanel;

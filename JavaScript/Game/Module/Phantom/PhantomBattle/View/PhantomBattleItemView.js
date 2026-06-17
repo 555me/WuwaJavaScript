@@ -35,9 +35,12 @@ class PhantomFettersItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(2)), this.bxt.Init().finally(() => {
-            this.bxt.SetActive(!0)
-        }), this.GetItem(3).SetUIActive(!1), this.GetExtendToggle(0).SetToggleState(0)
+        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(2)), this.bxt.Init()
+            .finally(() => {
+                this.bxt.SetActive(!0)
+            }), this.GetItem(3)
+            .SetUIActive(!1), this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     Refresh(t, e, i) {
         this.fGt = t, this.RefreshName(), this.m8i(), this.RefreshUnlockText(), this.Eo_(), this.N6e(e, !1)
@@ -50,10 +53,12 @@ class PhantomFettersItem extends GridProxyAbstract_1.GridProxyAbstract {
                 if (i.GetRecommendFetterGroupId() === this.fGt.PhantomFetterGroup.Id) {
                     e = !0;
                     break
-                } this.GetItem(5).SetUIActive(e)
+                } this.GetItem(5)
+            .SetUIActive(e)
     }
     RefreshName() {
-        this.GetText(1).ShowTextNew(this.fGt.PhantomFetterGroup.FetterGroupName)
+        this.GetText(1)
+            .ShowTextNew(this.fGt.PhantomFetterGroup.FetterGroupName)
     }
     RefreshUnlockText() {
         var t = this.fGt.PhantomFetterGroup.Id,
@@ -82,7 +87,8 @@ exports.PhantomFettersItem = PhantomFettersItem;
 class PhantomFettersObtainItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
         super(), this.u8i = 0, this.ndi = void 0, this.wqe = void 0, this.d8i = () => {
-            this.ndi && (UiManager_1.UiManager.CloseView("PhantomBattleFettersObtainView"), this.ndi(this.u8i))
+            this.ndi && (UiManager_1.UiManager.CloseView("PhantomBattleFettersObtainView"), this.ndi(this
+                .u8i))
         }, this.wqe = t
     }
     Init() {
@@ -99,7 +105,11 @@ class PhantomFettersObtainItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Update(t) {
-        this.u8i = t.Id, t.IsGet ? (this.SetTextureByPath(t.Icon, this.GetTexture(0)), this.GetText(1).ShowTextNew(t.Name)) : (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_IconMonsterHead00_UI"), this.SetTextureByPath(t, this.GetTexture(0)), this.GetText(1).SetText("???")), this.GetText(2).SetUIActive(!1)
+        this.u8i = t.Id, t.IsGet ? (this.SetTextureByPath(t.Icon, this.GetTexture(0)), this.GetText(1)
+                .ShowTextNew(t.Name)) : (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                    "T_IconMonsterHead00_UI"), this.SetTextureByPath(t, this.GetTexture(0)), this.GetText(1)
+                .SetText("???")), this.GetText(2)
+            .SetUIActive(!1)
     }
     BindOnItemButtonClickedCallback(t) {
         this.ndi = t

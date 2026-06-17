@@ -11,7 +11,8 @@ const UE = require("ue"),
 class QuestReviewTipsView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.oZ1 = void 0, this.nZ1 = 0, this.sZ1 = !1, this.eTt = () => {
-            this.oZ1 && (ControllerHolder_1.ControllerHolder.QuestReviewController.OpenQuestReview(this.oZ1.Id), this.UiViewSequence.PlaySequence("CloseTips", !0))
+            this.oZ1 && (ControllerHolder_1.ControllerHolder.QuestReviewController.OpenQuestReview(this.oZ1
+                .Id), this.UiViewSequence.PlaySequence("CloseTips", !0))
         }, this.aZ1 = () => {
             this.UiViewSequence.PlaySequence("StartAtOnce"), this.sZ1 = !0
         }, this.hZ1 = () => {
@@ -35,14 +36,20 @@ class QuestReviewTipsView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         var i = this.OpenParam.EntryId;
-        this.oZ1 = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewEntryDataById(i), this.nZ1 = 0, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "StoryReview_Tips_Content"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "StoryReview_Tips_Title"), this.UiViewSequence.AddSequenceFinishEvent("StartTips", this.aZ1), this.UiViewSequence.AddSequenceFinishEvent("CloseTips", this.hZ1)
+        this.oZ1 = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewEntryDataById(i), this.nZ1 = 0,
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "StoryReview_Tips_Content"), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(4), "StoryReview_Tips_Title"), this.UiViewSequence
+            .AddSequenceFinishEvent("StartTips", this.aZ1), this.UiViewSequence.AddSequenceFinishEvent(
+                "CloseTips", this.hZ1)
     }
     OnAfterShow() {
         this.UiViewSequence.PlaySequence("StartTips")
     }
     OnTick(i) {
         var t;
-        this.oZ1 && this.sZ1 && (this.nZ1 >= this.oZ1.TimerDurationMs ? (this.UiViewSequence.PlaySequence("CloseTips", !0), this.sZ1 = !1) : (t = this.GetSprite(3), this.nZ1 += i, i = Math.max(this.oZ1.TimerDurationMs - this.nZ1, 0), t?.SetFillAmount(i / this.oZ1.TimerDurationMs)))
+        this.oZ1 && this.sZ1 && (this.nZ1 >= this.oZ1.TimerDurationMs ? (this.UiViewSequence.PlaySequence(
+            "CloseTips", !0), this.sZ1 = !1) : (t = this.GetSprite(3), this.nZ1 += i, i = Math.max(this
+            .oZ1.TimerDurationMs - this.nZ1, 0), t?.SetFillAmount(i / this.oZ1.TimerDurationMs)))
     }
 }
 exports.QuestReviewTipsView = QuestReviewTipsView;

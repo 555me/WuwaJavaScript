@@ -9,7 +9,8 @@ class DockyardShopBackpackPanelModel extends DockyardBackpackPanelModelBase_1.Do
         super(...arguments), this.IsAllSellOpen = !0, this.IsDeleteOpen = !1
     }
     GetIsTrawlOpen() {
-        return ModelManager_1.ModelManager.FishingModel.IsInDock && ModelManager_1.ModelManager.DockyardModel.IsTrawlOpen
+        return ModelManager_1.ModelManager.FishingModel.IsInDock && ModelManager_1.ModelManager.DockyardModel
+            .IsTrawlOpen
     }
     GetIsBackToWareHouseOpen() {
         return !1

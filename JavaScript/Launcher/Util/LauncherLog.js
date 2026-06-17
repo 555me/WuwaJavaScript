@@ -74,34 +74,43 @@ class LauncherLog {
         return `${r.getHours()}.${r.getMinutes()}.${r.getSeconds()}:` + r.getMilliseconds()
     }
     static DHa(r) {
-        return JSON.stringify(r, this.RHa).replace(/"/g, "")
+        return JSON.stringify(r, this.RHa)
+            .replace(/"/g, "")
     }
     static O8(r) {
         try {
             return this.DHa(r)
         } catch (r) {
-            r instanceof Error ? LauncherLog.ErrorWithStack("Log 序列化异常", r, ["error", r.message]) : LauncherLog.Error("Log 序列化异常", ["error", r])
+            r instanceof Error ? LauncherLog.ErrorWithStack("Log 序列化异常", r, ["error", r.message]) : LauncherLog
+                .Error("Log 序列化异常", ["error", r])
         }
     }
     static G8(r) {
-        return void 0 === r ? "undefined" : null === r ? "null" : "string" == typeof r ? r : LauncherLog.k8 && "object" == typeof r ? LauncherLog.O8(r) ?? "" : r.toString()
+        return void 0 === r ? "undefined" : null === r ? "null" : "string" == typeof r ? r : LauncherLog.k8 &&
+            "object" == typeof r ? LauncherLog.O8(r) ?? "" : r.toString()
     }
     static N8(a, n) {
         var r = Error.prepareStackTrace;
         Error.prepareStackTrace = LauncherLog.F8;
         let o = void 0;
-        if (a ? o = a.stack : (Error.captureStackTrace(LauncherLog.V8, LauncherLog.N8), o = LauncherLog.V8.stack, LauncherLog.V8.stack = void 0), Error.prepareStackTrace = r, o && Array.isArray(o)) {
+        if (a ? o = a.stack : (Error.captureStackTrace(LauncherLog.V8, LauncherLog.N8), o = LauncherLog.V8.stack,
+                LauncherLog.V8.stack = void 0), Error.prepareStackTrace = r, o && Array.isArray(o)) {
             let e = "",
                 t = "";
             for (let r = n; r < o.length; ++r) {
                 var c, u, L, i, g = o[r];
-                g && (c = ((c = g.getTypeName()) ? c + "." : "") + (g.getFunctionName() ?? ""), i = g.getFileName() ?? void 0, u = g.getLineNumber() ?? -1, g = g.getColumnNumber() ?? -1, L = LauncherLog.H8(i, "JavaScript", 1), e += `	${c} (${L}:${u}:${g})
-`, puerts_1.convertSourceMap) && i && 0 !== i.length && ((L = (0, puerts_1.convertSourceMap)(i + ".map", u, g)) ? (i = LauncherLog.H8(L.source, "Src", 1), t += `	${c} (${i}:${L.line}:${L.column})
+                g && (c = ((c = g.getTypeName()) ? c + "." : "") + (g.getFunctionName() ?? ""), i = g
+                .getFileName() ?? void 0, u = g.getLineNumber() ?? -1, g = g.getColumnNumber() ?? -1, L =
+                    LauncherLog.H8(i, "JavaScript", 1), e += `	${c} (${L}:${u}:${g})
+`, puerts_1.convertSourceMap) && i && 0 !== i.length && ((L = (0, puerts_1.convertSourceMap)(i + ".map", u, g)) ? (i =
+                    LauncherLog.H8(L.source, "Src", 1), t += `	${c} (${i}:${L.line}:${L.column})
 `) : t += "\tconvert source map fail\n")
             }
             let r = `JS 堆栈 ${LauncherLog.U8}:
 `;
-            return r += e, 0 < t.length && (r = (r += "TS 堆栈:a\n") + t), r = UE.KuroStaticLibrary.GetBlueprintCallstack && (a = UE.KuroStaticLibrary.GetBlueprintCallstack()) && 0 < a.length ? r + "BP 堆栈:\n" + a : r
+            return r += e, 0 < t.length && (r = (r += "TS 堆栈:a\n") + t), r = UE.KuroStaticLibrary
+                .GetBlueprintCallstack && (a = UE.KuroStaticLibrary.GetBlueprintCallstack()) && 0 < a.length ? r +
+                "BP 堆栈:\n" + a : r
         }
     }
     static H8(r, e, t) {
@@ -109,44 +118,45 @@ class LauncherLog {
         return r && 0 !== r.length ? 0 < (a = r.indexOf(e)) ? r.substring(a + e.length + t) : r : "unknown"
     }
 }
-exports.LauncherLog = LauncherLog, (_a = LauncherLog).B8 = 3, LauncherLog.k8 = !0, LauncherLog.o6 = 0, LauncherLog.U8 = "", LauncherLog.RHa = (r, t) => {
-    if (void 0 === t) return "undefined";
-    if (null === t) return "null";
-    var e = typeof t;
-    if ("bigint" == e) return t.toString() + "n";
-    if ("function" == e) return t.toString();
-    if ("function" == typeof t.ToString) return t.ToString();
-    if (t instanceof Set) {
-        let r = "";
-        for (const n of t) 0 === r.length ? r += "Set(" : r += ",", r += _a.DHa(n);
-        return r += ")"
-    }
-    if (t instanceof Map) {
-        let r = "";
-        for (const o of t) 0 === r.length ? r += "Map(" : r += ",", r += `[${_a.DHa(o[0])}, ${_a.DHa(o[1])}]`;
-        return r += ")"
-    }
-    if (t instanceof UE.TMap) {
-        let e = "";
-        for (let r = 0; r < t.Num(); r++) {
-            0 === e.length ? e += "TMap(" : e += ",";
-            var a = t.GetKey(r);
-            e += `[${_a.DHa(a)}, ${_a.DHa(t.Get(a))}]`
+exports.LauncherLog = LauncherLog, (_a = LauncherLog)
+    .B8 = 3, LauncherLog.k8 = !0, LauncherLog.o6 = 0, LauncherLog.U8 = "", LauncherLog.RHa = (r, t) => {
+        if (void 0 === t) return "undefined";
+        if (null === t) return "null";
+        var e = typeof t;
+        if ("bigint" == e) return t.toString() + "n";
+        if ("function" == e) return t.toString();
+        if ("function" == typeof t.ToString) return t.ToString();
+        if (t instanceof Set) {
+            let r = "";
+            for (const n of t) 0 === r.length ? r += "Set(" : r += ",", r += _a.DHa(n);
+            return r += ")"
         }
-        return e += ")"
-    }
-    if (t instanceof UE.TArray) {
-        let e = "";
-        for (let r = 0; r < t.Num(); r++) 0 === e.length ? e += "TArray(" : e += ",", e += `[${_a.DHa(t.Get(r))}]`;
-        return e += ")"
-    }
-    if (t instanceof UE.TSet) {
-        let e = "";
-        for (let r = 0; r < t.Num(); r++) 0 === e.length ? e += "TSet(" : e += ",", e += `[${_a.DHa(t.Get(r))}]`;
-        return e += ")"
-    }
-    return t
-}, LauncherLog.F8 = (r, e) => e, LauncherLog.V8 = {
-    stack: void 0
-};
+        if (t instanceof Map) {
+            let r = "";
+            for (const o of t) 0 === r.length ? r += "Map(" : r += ",", r += `[${_a.DHa(o[0])}, ${_a.DHa(o[1])}]`;
+            return r += ")"
+        }
+        if (t instanceof UE.TMap) {
+            let e = "";
+            for (let r = 0; r < t.Num(); r++) {
+                0 === e.length ? e += "TMap(" : e += ",";
+                var a = t.GetKey(r);
+                e += `[${_a.DHa(a)}, ${_a.DHa(t.Get(a))}]`
+            }
+            return e += ")"
+        }
+        if (t instanceof UE.TArray) {
+            let e = "";
+            for (let r = 0; r < t.Num(); r++) 0 === e.length ? e += "TArray(" : e += ",", e += `[${_a.DHa(t.Get(r))}]`;
+            return e += ")"
+        }
+        if (t instanceof UE.TSet) {
+            let e = "";
+            for (let r = 0; r < t.Num(); r++) 0 === e.length ? e += "TSet(" : e += ",", e += `[${_a.DHa(t.Get(r))}]`;
+            return e += ")"
+        }
+        return t
+    }, LauncherLog.F8 = (r, e) => e, LauncherLog.V8 = {
+        stack: void 0
+    };
 //# sourceMappingURL=LauncherLog.js.map

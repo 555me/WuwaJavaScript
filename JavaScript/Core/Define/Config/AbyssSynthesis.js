@@ -15,19 +15,23 @@ class AbyssSynthesis {
         return this.quality()
     }
     get DecomposeInfo() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.decomposeinfoLength(), this.decomposeinfoKey, this.decomposeinfoValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.decomposeinfoLength(), this.decomposeinfoKey, this
+            .decomposeinfoValue, this)
     }
     decomposeinfoKey(t) {
-        return this.decomposeinfo(t)?.key()
+        return this.decomposeinfo(t)
+            ?.key()
     }
     decomposeinfoValue(t) {
-        return this.decomposeinfo(t)?.value()
+        return this.decomposeinfo(t)
+            ?.value()
     }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAbyssSynthesis(t, s) {
-        return (s || new AbyssSynthesis).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AbyssSynthesis)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -42,7 +46,8 @@ class AbyssSynthesis {
     }
     decomposeinfo(t, s) {
         var i = this.J7.__offset(this.z7, 8);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     decomposeinfoLength() {
         var t = this.J7.__offset(this.z7, 8);

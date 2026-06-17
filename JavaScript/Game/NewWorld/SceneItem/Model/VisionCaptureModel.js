@@ -12,7 +12,9 @@ class VisionCaptureModel extends ModelBase_1.ModelBase {
         return this.jsr = new Map, this.Vku = new Map, this.onf = new Map, !0
     }
     AddVisionCapture(i, e) {
-        i && (this.jsr.has(i) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 7, "[VisionCaptureModel]重复添加收服声骸", ["Capture Owner ID:", i]), this.jsr.set(i, e)), this.onf.set(e, !0)
+        i && (this.jsr.has(i) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 7,
+            "[VisionCaptureModel]重复添加收服声骸", ["Capture Owner ID:", i]), this.jsr.set(i, e)), this.onf.set(e,
+            !0)
     }
     AddVisionCaptureFinish(i, e) {
         i && this.Vku.set(i, e)

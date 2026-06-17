@@ -10,7 +10,8 @@ class RedDotKurotatoNormalRewardBtn extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.OnRefreshKurotatoNormalRewardData]
     }
     OnCheck(e = 0) {
-        var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData();
+        var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+    .GetActivityData();
         return !!t && t.IsNormalRewardViewHasRedDot()
     }
 }

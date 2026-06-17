@@ -12,14 +12,20 @@ const UE = require("ue"),
     ActivityTrapDefenseRewardBtn_1 = require("./ActivityTrapDefenseRewardBtn");
 class ActivitySubViewTrapDefense extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this.FixedRewardItem = void 0, this.LimitRewardItem = void 0, this.PanelRougeModeTips = void 0, this.Jk_ = () => {
-            var e;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? (ModelManager_1.ModelManager.TrapDefenseModel?.OpenMainEntryView(), ModelManager_1.ModelManager.TrapDefenseModel?.RougeModeData.CheckModeOpenSubState() && this.UpdateRougeModeTips()) : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
-        }, this.OnClickBtnFixedReward = () => {
-            ModelManager_1.ModelManager.TrapDefenseModel?.OpenViewFixedReward()
-        }, this.OnClickBtnLimitReward = () => {
-            ModelManager_1.ModelManager.TrapDefenseModel?.OpenViewLimitReward()
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this
+            .FixedRewardItem = void 0, this.LimitRewardItem = void 0, this.PanelRougeModeTips = void 0, this
+            .Jk_ = () => {
+                var e;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? (ModelManager_1.ModelManager
+                    .TrapDefenseModel?.OpenMainEntryView(), ModelManager_1.ModelManager.TrapDefenseModel
+                    ?.RougeModeData.CheckModeOpenSubState() && this.UpdateRougeModeTips()) : (e = this
+                    .ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView(
+                        "QuestView", e))
+            }, this.OnClickBtnFixedReward = () => {
+                ModelManager_1.ModelManager.TrapDefenseModel?.OpenViewFixedReward()
+            }, this.OnClickBtnLimitReward = () => {
+                ModelManager_1.ModelManager.TrapDefenseModel?.OpenViewLimitReward()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -32,30 +38,47 @@ class ActivitySubViewTrapDefense extends ActivitySubViewBase_1.ActivitySubViewBa
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData);
-        var e = this.GetItem(0).GetOwner(),
-            e = (await this.CommonInfoPanel.CreateThenShowByActorAsync(e), this.CommonInfoPanel.SetClickFunc(this.Jk_), this.CommonInfoPanel.HideRemainTime(), this.CommonInfoPanel.SetBtnText("TrapDefense_GoToMainView"), this.GetItem(2)),
-            e = (this.FixedRewardItem = new ActivityTrapDefenseRewardBtn_1.ActivityTrapDefenseRewardBtn, this.FixedRewardItem.OnClickBtnCallback = this.OnClickBtnFixedReward, await this.FixedRewardItem.Init(e), this.GetItem(3)),
-            e = (this.LimitRewardItem = new ActivityTrapDefenseRewardBtn_1.ActivityTrapDefenseRewardBtn, this.LimitRewardItem.OnClickBtnCallback = this.OnClickBtnLimitReward, await this.LimitRewardItem.Init(e), this.GetItem(4));
-        this.PanelRougeModeTips = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, await this.PanelRougeModeTips.CreateByActorAsync(e.GetOwner()), this.PanelRougeModeTips.SetBtnActive(!1), await this.UpdateSpine()
+        await super.OnBeforeStartAsync(), this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1
+            .ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData);
+        var e = this.GetItem(0)
+            .GetOwner(),
+            e = (await this.CommonInfoPanel.CreateThenShowByActorAsync(e), this.CommonInfoPanel.SetClickFunc(
+                this.Jk_), this.CommonInfoPanel.HideRemainTime(), this.CommonInfoPanel.SetBtnText(
+                "TrapDefense_GoToMainView"), this.GetItem(2)),
+            e = (this.FixedRewardItem = new ActivityTrapDefenseRewardBtn_1.ActivityTrapDefenseRewardBtn, this
+                .FixedRewardItem.OnClickBtnCallback = this.OnClickBtnFixedReward, await this.FixedRewardItem
+                .Init(e), this.GetItem(3)),
+            e = (this.LimitRewardItem = new ActivityTrapDefenseRewardBtn_1.ActivityTrapDefenseRewardBtn, this
+                .LimitRewardItem.OnClickBtnCallback = this.OnClickBtnLimitReward, await this.LimitRewardItem
+                .Init(e), this.GetItem(4));
+        this.PanelRougeModeTips = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, await this
+            .PanelRougeModeTips.CreateByActorAsync(e.GetOwner()), this.PanelRougeModeTips.SetBtnActive(!1),
+            await this.UpdateSpine()
     }
     OnAddEventListener() {
-        this.CommonInfoPanel?.GetFunctional()?.FunctionButton?.BindRedDot("TrapDefense"), this.FixedRewardItem.BindRedDot("TrapDefenseFixedReward"), this.LimitRewardItem.BindRedDot("TrapDefenseLimitReward")
+        this.CommonInfoPanel?.GetFunctional()
+            ?.FunctionButton?.BindRedDot("TrapDefense"), this.FixedRewardItem.BindRedDot(
+                "TrapDefenseFixedReward"), this.LimitRewardItem.BindRedDot("TrapDefenseLimitReward")
     }
     OnRemoveEventListener() {
-        this.CommonInfoPanel?.GetFunctional()?.FunctionButton?.UnBindGivenUid(0), this.FixedRewardItem.UnBindGivenUid(0), this.LimitRewardItem.UnBindGivenUid(0)
+        this.CommonInfoPanel?.GetFunctional()
+            ?.FunctionButton?.UnBindGivenUid(0), this.FixedRewardItem.UnBindGivenUid(0), this.LimitRewardItem
+            .UnBindGivenUid(0)
     }
     OnRefreshView() {
         this.UpdateFixedReward(), this.UpdateLimitReward(), this.UpdateRougeModeTips()
     }
     UpdateFixedReward() {
         var [e, i] = ModelManager_1.ModelManager.TrapDefenseModel.RewardData.GetFixedRewardTotalProgress();
-        this.FixedRewardItem.GetProgressText().SetText(e + "/" + i)
+        this.FixedRewardItem.GetProgressText()
+            .SetText(e + "/" + i)
     }
     UpdateLimitReward() {
         var e = ModelManager_1.ModelManager.TrapDefenseModel.RewardData,
             i = e.IsOpenLimitReward();
-        this.LimitRewardItem.SetActive(i), i && ([i, e] = e.GetLimitRewardTotalProgress(), this.LimitRewardItem.GetProgressText().SetText(i + "/" + e), this.UpdateLimitRewardDownTime())
+        this.LimitRewardItem.SetActive(i), i && ([i, e] = e.GetLimitRewardTotalProgress(), this.LimitRewardItem
+            .GetProgressText()
+            .SetText(i + "/" + e), this.UpdateLimitRewardDownTime())
     }
     UpdateLimitRewardDownTime() {
         var e = this.GetText(1),
@@ -68,7 +91,11 @@ class ActivitySubViewTrapDefense extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     async UpdateSpine() {
         var e, i, t = this.GetSpine(5);
-        t && (e = (i = 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()) ? "TrapDefenseActivitySpineFemaleAtlas" : "TrapDefenseActivitySpineMaleAtlas", i = i ? "TrapDefenseActivitySpineFemaleData" : "TrapDefenseActivitySpineMaleData", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), await this.SetSpineAssetByPath(e, i, t))
+        t && (e = (i = 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()) ?
+            "TrapDefenseActivitySpineFemaleAtlas" : "TrapDefenseActivitySpineMaleAtlas", i = i ?
+            "TrapDefenseActivitySpineFemaleData" : "TrapDefenseActivitySpineMaleData", e = ConfigManager_1
+            .ConfigManager.UiResourceConfig.GetResourcePath(e), i = ConfigManager_1.ConfigManager
+            .UiResourceConfig.GetResourcePath(i), await this.SetSpineAssetByPath(e, i, t))
     }
     UpdateRougeModeTips() {
         var e = ModelManager_1.ModelManager.TrapDefenseModel.RougeModeData.IsShowRougeModeTipsToActivity();

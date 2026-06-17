@@ -7,7 +7,8 @@ const UE = require("ue"),
     BattleUiTweenAnimPlayer_1 = require("../../BattleUiTweenAnimPlayer");
 class SpecialEnergyBarFuLuoLuoNoteItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.x5e = [], this.Wju = -1, this.Dxt = !1, this.Qju = !1, this.ac = 0
+        super(...arguments), this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.x5e = [],
+            this.Wju = -1, this.Dxt = !1, this.Qju = !1, this.ac = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,17 +23,21 @@ class SpecialEnergyBarFuLuoLuoNoteItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.x5e.push(this.GetItem(0)), this.x5e.push(this.GetItem(1)), this.x5e.push(this.GetItem(2)), this.InitTweenAnim(3), this.InitTweenAnim(4), this.InitTweenAnim(5), this.InitTweenAnim(6), this.InitTweenAnim(7), this.PlayTweenAnim(3)
+        super.OnStart(), this.x5e.push(this.GetItem(0)), this.x5e.push(this.GetItem(1)), this.x5e.push(this
+                .GetItem(2)), this.InitTweenAnim(3), this.InitTweenAnim(4), this.InitTweenAnim(5), this
+            .InitTweenAnim(6), this.InitTweenAnim(7), this.PlayTweenAnim(3)
     }
     SetParent(t) {
-        this.ParentUiItem !== t && (this.ParentUiItem = t, t = this.GetRootItem()) && t.SetUIParent(this.ParentUiItem)
+        this.ParentUiItem !== t && (this.ParentUiItem = t, t = this.GetRootItem()) && t.SetUIParent(this
+            .ParentUiItem)
     }
     SetEnergyType(i) {
         if (i !== this.Wju) {
             var t = this.Wju;
             this.Wju = i;
             for (let t = 0; t < this.x5e.length; t++) this.x5e[t].SetUIActive(i === t + 1);
-            this._Oe(), 0 === t && 0 !== this.Wju ? this.PlayTweenAnim(6) : 0 === t || 0 !== this.Wju || this.Qju || this.PlayTweenAnim(7)
+            this._Oe(), 0 === t && 0 !== this.Wju ? this.PlayTweenAnim(6) : 0 === t || 0 !== this.Wju || this
+                .Qju || this.PlayTweenAnim(7)
         }
     }
     SetLockState(t) {
@@ -43,7 +48,10 @@ class SpecialEnergyBarFuLuoLuoNoteItem extends UiPanelBase_1.UiPanelBase {
     }
     _Oe() {
         let t = 0;
-        this.Qju ? t = 1 : this.Dxt && 0 < this.Wju && (t = 2), this.ac !== t && (0 === this.ac ? this.StopTweenAnim(3) : 1 === this.ac ? this.StopTweenAnim(5) : 2 === this.ac && this.StopTweenAnim(4), this.ac = t, 0 === this.ac ? this.PlayTweenAnim(3) : 1 === this.ac ? this.PlayTweenAnim(5) : 2 === this.ac && this.PlayTweenAnim(4))
+        this.Qju ? t = 1 : this.Dxt && 0 < this.Wju && (t = 2), this.ac !== t && (0 === this.ac ? this
+            .StopTweenAnim(3) : 1 === this.ac ? this.StopTweenAnim(5) : 2 === this.ac && this.StopTweenAnim(
+                4), this.ac = t, 0 === this.ac ? this.PlayTweenAnim(3) : 1 === this.ac ? this.PlayTweenAnim(
+                5) : 2 === this.ac && this.PlayTweenAnim(4))
     }
     InitTweenAnim(t) {
         this.Eah.InitTweenAnim(t, this.GetItem(t))

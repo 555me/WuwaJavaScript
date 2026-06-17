@@ -16,7 +16,9 @@ class WeekCardCostGrid extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(t) {
         var i = this.GetText(0);
-        i.SetUIActive(!StringUtils_1.StringUtils.IsEmpty(t.Tips)), StringUtils_1.StringUtils.IsEmpty(t.Tips) || LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Tips), this.GetText(1).SetText(t.Count.toString()), this.SetItemIcon(this.GetTexture(2), t.ItemId)
+        i.SetUIActive(!StringUtils_1.StringUtils.IsEmpty(t.Tips)), StringUtils_1.StringUtils.IsEmpty(t.Tips) ||
+            LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Tips), this.GetText(1)
+            .SetText(t.Count.toString()), this.SetItemIcon(this.GetTexture(2), t.ItemId)
     }
 }
 exports.WeekCardCostGrid = WeekCardCostGrid;

@@ -20,7 +20,8 @@ class FbTimeStopTarget {
         return this.j1h
     }
     get EntityMatch() {
-        return this.gFh || (this.gFh = !0, this.fFh = FbDynamicEntityMatch_1.FbDynamicEntityMatch.Create(this.FbDataInternal.entityMatch())), this.fFh
+        return this.gFh || (this.gFh = !0, this.fFh = FbDynamicEntityMatch_1.FbDynamicEntityMatch.Create(this
+            .FbDataInternal.entityMatch())), this.fFh
     }
 }
 exports.FbTimeStopTarget = FbTimeStopTarget;

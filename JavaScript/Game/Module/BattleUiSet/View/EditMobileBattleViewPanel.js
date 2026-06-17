@@ -17,23 +17,28 @@ class EditMobileBattleViewPanel extends UiPanelBase_1.UiPanelBase {
         this.Kgt = void 0, this.PanelData = void 0, this.Xgt = void 0, this.Wgt.clear()
     }
     async Qgt(e, t) {
-        this.PanelData = e, this.Xgt = t, this.Kgt = this.RootActor.GetComponentByClass(UE.LGUIComponentsRegistry.StaticClass());
+        this.PanelData = e, this.Xgt = t, this.Kgt = this.RootActor.GetComponentByClass(UE
+            .LGUIComponentsRegistry.StaticClass());
         var i = [],
             a = e?.GetPanelItemDataMap();
         if (e?.IsOnlyPanelEdit) t = {
-            PanelItemData: a.get(-1),
-            PanelItem: this.RootItem,
-            BattleViewBaseActor: this.Xgt
-        }, t = (e = new EditMobileBattleViewPanelItem_1.EditMobileBattleViewPanelItem).CreateThenShowByActorAsync(this.RootActor, t), i.push(t), this.Wgt.set(-1, e);
+                PanelItemData: a.get(-1),
+                PanelItem: this.RootItem,
+                BattleViewBaseActor: this.Xgt
+            }, t = (e = new EditMobileBattleViewPanelItem_1.EditMobileBattleViewPanelItem)
+            .CreateThenShowByActorAsync(this.RootActor, t), i.push(t), this.Wgt.set(-1, e);
         else {
             var s = this.Kgt.Components;
             for (let e = 0; e < s.Num(); e++) {
                 var r, l, n = s.Get(e);
-                n && n.GetUIItem().IsUIActiveSelf() && n.GetComponentByClass(UE.LGUIComponentsRegistry.StaticClass()) && (r = {
-                    PanelItemData: a?.get(e),
-                    PanelItem: this.RootItem,
-                    BattleViewBaseActor: this.Xgt
-                }, n = (l = new EditMobileBattleViewPanelItem_1.EditMobileBattleViewPanelItem).CreateThenShowByActorAsync(n, r), i.push(n), this.Wgt.set(e, l))
+                n && n.GetUIItem()
+                    .IsUIActiveSelf() && n.GetComponentByClass(UE.LGUIComponentsRegistry.StaticClass()) && (
+                        r = {
+                            PanelItemData: a?.get(e),
+                            PanelItem: this.RootItem,
+                            BattleViewBaseActor: this.Xgt
+                        }, n = (l = new EditMobileBattleViewPanelItem_1.EditMobileBattleViewPanelItem)
+                        .CreateThenShowByActorAsync(n, r), i.push(n), this.Wgt.set(e, l))
             }
             await Promise.all(i)
         }
@@ -63,7 +68,8 @@ class EditMobileBattleViewPanel extends UiPanelBase_1.UiPanelBase {
                     a = i.Get(e);
                     if (a && a instanceof UE.UIBaseActor) {
                         a = a.GetUIItem();
-                        if (a.IsUIActiveInHierarchy() && a.IsRaycastTarget() && a !== t && a.GetOverlapWith(t)) return !0
+                        if (a.IsUIActiveInHierarchy() && a.IsRaycastTarget() && a !== t && a.GetOverlapWith(t))
+                            return !0
                     }
                 }
             }

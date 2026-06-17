@@ -46,28 +46,35 @@ class KurotatoStructure {
         return this.param6()
     }
     get InheritScale() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.inheritscaleLength(), this.inheritscaleKey, this.inheritscaleValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.inheritscaleLength(), this.inheritscaleKey, this
+            .inheritscaleValue, this)
     }
     inheritscaleKey(t) {
-        return this.inheritscale(t)?.key()
+        return this.inheritscale(t)
+            ?.key()
     }
     inheritscaleValue(t) {
-        return this.inheritscale(t)?.value()
+        return this.inheritscale(t)
+            ?.value()
     }
     get InheritSource() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.inheritsourceLength(), this.inheritsourceKey, this.inheritsourceValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.inheritsourceLength(), this.inheritsourceKey, this
+            .inheritsourceValue, this)
     }
     inheritsourceKey(t) {
-        return this.inheritsource(t)?.key()
+        return this.inheritsource(t)
+            ?.key()
     }
     inheritsourceValue(t) {
-        return this.inheritsource(t)?.value()
+        return this.inheritsource(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsKurotatoStructure(t, i) {
-        return (i || new KurotatoStructure).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new KurotatoStructure)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -98,49 +105,59 @@ class KurotatoStructure {
     }
     deathrattlesArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     type(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     param1(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     param2(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     param3(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     param4(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     param5(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     param6(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetInheritscaleAt(t, i) {
         return this.inheritscale(t)
     }
     inheritscale(t, i) {
         var r = this.J7.__offset(this.z7, 28);
-        return r ? (i || new DicIntFloat_1.DicIntFloat).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntFloat_1.DicIntFloat)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     inheritscaleLength() {
         var t = this.J7.__offset(this.z7, 28);
@@ -151,7 +168,8 @@ class KurotatoStructure {
     }
     inheritsource(t, i) {
         var r = this.J7.__offset(this.z7, 30);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     inheritsourceLength() {
         var t = this.J7.__offset(this.z7, 30);

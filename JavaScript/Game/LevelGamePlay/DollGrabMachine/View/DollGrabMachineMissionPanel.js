@@ -20,10 +20,13 @@ class DollGrabMachineMissionPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeCreate() {
-        this.RootItem?.SetUIActive(!1), this.kU0 = this.GetText(1), this.kU0?.SetText("娃娃机玩法"), this.qU0 = this.GetText(2), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineGrabDoll, this.GU0)
+        this.RootItem?.SetUIActive(!1), this.kU0 = this.GetText(1), this.kU0?.SetText("娃娃机玩法"), this.qU0 = this
+            .GetText(2), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineGrabDoll, this
+                .GU0)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineGrabDoll, this.GU0) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineGrabDoll, this.GU0)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineGrabDoll, this.GU0) &&
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineGrabDoll, this.GU0)
     }
     SetLeaveDollCount(e) {
         this.RootItem?.SetUIActive(!0), this.qU0?.SetText("剩余奖品数量：" + e)

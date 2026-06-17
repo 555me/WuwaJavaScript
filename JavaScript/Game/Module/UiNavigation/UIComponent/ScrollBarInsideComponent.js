@@ -12,11 +12,17 @@ class ScrollBarInsideComponent extends HotKeyComponent_1.HotKeyComponent {
         super(...arguments), this.BBo = 0
     }
     OnInputAxis(t, o) {
-        Math.abs(o) <= THRESHOLD ? 0 !== this.BBo && (this.BBo = 0, UiNavigationNewController_1.UiNavigationNewController.ScrollbarInsideComponentSetValue(this.GetBindButtonTag(), 0)) : (this.BBo = o, UiNavigationNewController_1.UiNavigationNewController.ScrollbarInsideComponentSetValue(this.GetBindButtonTag(), o))
+        Math.abs(o) <= THRESHOLD ? 0 !== this.BBo && (this.BBo = 0, UiNavigationNewController_1
+            .UiNavigationNewController.ScrollbarInsideComponentSetValue(this.GetBindButtonTag(), 0)) : (this
+            .BBo = o, UiNavigationNewController_1.UiNavigationNewController
+            .ScrollbarInsideComponentSetValue(this.GetBindButtonTag(), o))
     }
     OnRefreshSelfHotKeyState(t) {
         var o = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(o) ? Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigationHotKey", 10, "ScrollBar需要配置tag") : (t = t.GetFocusListener()) ? (t = UiNavigationNewController_1.UiNavigationNewController.GetFocusListenerInsideListenerByTag(t, o), this.SetVisibleMode(2, t?.IsListenerActive() ?? !1)) : this.SetVisibleMode(2, !1)
+        StringUtils_1.StringUtils.IsEmpty(o) ? Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigationHotKey",
+            10, "ScrollBar需要配置tag") : (t = t.GetFocusListener()) ? (t = UiNavigationNewController_1
+            .UiNavigationNewController.GetFocusListenerInsideListenerByTag(t, o), this.SetVisibleMode(2, t
+                ?.IsListenerActive() ?? !1)) : this.SetVisibleMode(2, !1)
     }
 }
 exports.ScrollBarInsideComponent = ScrollBarInsideComponent;

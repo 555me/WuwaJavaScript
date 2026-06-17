@@ -19,7 +19,8 @@ class SlidingBlocksGlobal {
                 ResourceSystem_1.ResourceSystem.LoadAsync(SETTING_DA_PATH, UE.Bp_Tetris_C, i => {
                     l.SetResult(i)
                 })
-            }), this.kKm = await l.Promise, this.kKm?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "Load Setting Failed", ["Path", SETTING_DA_PATH])
+            }), this.kKm = await l.Promise, this.kKm?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error(
+                "SlidingBlocks", 18, "Load Setting Failed", ["Path", SETTING_DA_PATH])
         }
         return this.kKm
     }
@@ -122,5 +123,6 @@ class SlidingBlocksGlobal {
         }
         return l
     }
-}(exports.SlidingBlocksGlobal = SlidingBlocksGlobal).kKm = void 0;
+}(exports.SlidingBlocksGlobal = SlidingBlocksGlobal)
+.kKm = void 0;
 //# sourceMappingURL=SlidingBlocksGlobal.js.map

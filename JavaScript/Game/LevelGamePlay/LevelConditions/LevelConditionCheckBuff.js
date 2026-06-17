@@ -14,10 +14,12 @@ class LevelConditionCheckBuff extends LevelGeneralBase_1.LevelConditionBase {
             e = Number(UE.KismetStringLibrary.Conv_StringToInt64(e.LimitParams.get("BuffId")));
         if (a) {
             a = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint();
-            const l = EntitySystem_1.EntitySystem.Get(a)?.GetComponent(188);
+            const l = EntitySystem_1.EntitySystem.Get(a)
+                ?.GetComponent(188);
             return !!l?.GetBuffTotalStackById(e)
         }
-        const l = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity?.GetComponent(188);
+        const l = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)
+            ?.Entity?.GetComponent(188);
         return !!l?.GetBuffTotalStackById(e)
     }
 }

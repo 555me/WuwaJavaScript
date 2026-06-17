@@ -20,19 +20,30 @@ const UE = require("ue"),
 class RenderUtil {
     static GetRenderComps(e, r, a) {
         var t = new Array;
-        switch (r ? (t.push(new CharMaterialControllerV2_1.CharMaterialControllerV2), t.push(new CharMaterialContainerV2_1.CharMaterialContainerV2)) : (t.push(new CharMaterialController_1.CharMaterialController), t.push(new CharMaterialContainer_1.CharMaterialContainer)), e) {
+        switch (r ? (t.push(new CharMaterialControllerV2_1.CharMaterialControllerV2), t.push(
+                new CharMaterialContainerV2_1.CharMaterialContainerV2)) : (t.push(new CharMaterialController_1
+                .CharMaterialController), t.push(new CharMaterialContainer_1.CharMaterialContainer)), e) {
             case 0:
             case 1:
-                t.push(new CharDitherEffect_1.CharDitherEffect), t.push(new CharSceneInteraction_1.CharSceneInteraction), t.push(new CharPropertyModifier_1.CharPropertyModifier), t.push(new CharBodyEffect_1.CharBodyEffect), t.push(new CharDecalShadow_1.CharDecalShadow), t.push(new CharGrassInteraction_1.CharGrassInteraction), t.push(new CharEnviInteractionEffect_1.CharEnviInteractionEffect);
+                t.push(new CharDitherEffect_1.CharDitherEffect), t.push(new CharSceneInteraction_1
+                    .CharSceneInteraction), t.push(new CharPropertyModifier_1.CharPropertyModifier), t.push(
+                    new CharBodyEffect_1.CharBodyEffect), t.push(new CharDecalShadow_1.CharDecalShadow), t.push(
+                    new CharGrassInteraction_1.CharGrassInteraction), t.push(new CharEnviInteractionEffect_1
+                    .CharEnviInteractionEffect);
                 break;
             case 3:
-                t.push(new CharDitherEffect_1.CharDitherEffect), t.push(new CharDecalShadow_1.CharDecalShadow), t.push(new CharGrassInteraction_1.CharGrassInteraction);
+                t.push(new CharDitherEffect_1.CharDitherEffect), t.push(new CharDecalShadow_1.CharDecalShadow), t
+                    .push(new CharGrassInteraction_1.CharGrassInteraction);
                 break;
             case 2:
-                t.push(new CharDitherEffect_1.CharDitherEffect), t.push(new CharSceneInteraction_1.CharSceneInteraction), t.push(new CharPropertyModifier_1.CharPropertyModifier), t.push(new CharDecalShadow_1.CharDecalShadow), t.push(new CharGrassInteraction_1.CharGrassInteraction), a && t.push(new CharBodyEffect_1.CharBodyEffect);
+                t.push(new CharDitherEffect_1.CharDitherEffect), t.push(new CharSceneInteraction_1
+                    .CharSceneInteraction), t.push(new CharPropertyModifier_1.CharPropertyModifier), t.push(
+                    new CharDecalShadow_1.CharDecalShadow), t.push(new CharGrassInteraction_1
+                    .CharGrassInteraction), a && t.push(new CharBodyEffect_1.CharBodyEffect);
                 break;
             case 4:
-                t.push(new CharDitherEffect_1.CharDitherEffect), t.push(new CharSceneInteraction_1.CharSceneInteraction), t.push(new CharDecalShadow_1.CharDecalShadow);
+                t.push(new CharDitherEffect_1.CharDitherEffect), t.push(new CharSceneInteraction_1
+                    .CharSceneInteraction), t.push(new CharDecalShadow_1.CharDecalShadow);
                 break;
             case 5:
                 t.push(new CharDitherEffect_1.CharDitherEffect);
@@ -54,11 +65,14 @@ class RenderUtil {
     static GetFloatFromGroup(e, r) {
         switch (r.Type) {
             case 0:
-                return void 0 !== e.StartConstant ? e.StartConstant : UE.KuroCurveLibrary.GetValue_Float(e.Start, r.Factor);
+                return void 0 !== e.StartConstant ? e.StartConstant : UE.KuroCurveLibrary.GetValue_Float(e.Start, r
+                    .Factor);
             case 1:
-                return void 0 !== e.LoopConstant ? e.LoopConstant : UE.KuroCurveLibrary.GetValue_Float(e.Loop, r.Factor);
+                return void 0 !== e.LoopConstant ? e.LoopConstant : UE.KuroCurveLibrary.GetValue_Float(e.Loop, r
+                    .Factor);
             case 2:
-                return void 0 !== e.EndConstant ? e.EndConstant : UE.KuroCurveLibrary.GetValue_Float(e.End, r.Factor);
+                return void 0 !== e.EndConstant ? e.EndConstant : UE.KuroCurveLibrary.GetValue_Float(e.End, r
+                    .Factor);
             default:
                 return e.Loop.Constant
         }
@@ -127,34 +141,58 @@ class RenderUtil {
         }
     }
     static OpenToonSceneShadow() {
-        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ToonSceneShadowIntensity 1")
+        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+            "r.Shadow.ToonSceneShadowIntensity 1")
     }
     static CloseToonSceneShadow() {
-        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ToonSceneShadowIntensity 0")
+        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+            "r.Shadow.ToonSceneShadowIntensity 0")
     }
     static OpenMobileSpotLightShadow() {
-        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.EnableKuroSpotlightsShadow 1")
+        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+            "r.Mobile.EnableKuroSpotlightsShadow 1")
     }
     static CloseMobileSpotLightShadow() {
-        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.EnableKuroSpotlightsShadow 0")
+        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+            "r.Mobile.EnableKuroSpotlightsShadow 0")
     }
     static CloseVelocityScreenSizeCull() {
-        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.VelocityScreenSizeCull 0")
+        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+            "r.VelocityScreenSizeCull 0")
     }
     static EnableVelocityScreenSizeCull() {
-        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.VelocityScreenSizeCull 0.01")
+        GlobalData_1.GlobalData.World && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+            "r.VelocityScreenSizeCull 0.01")
     }
     static BeginPSOSyncMode() {
-        GlobalData_1.GlobalData.World && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderUtil", 46, "Begin pso sync mode"), RenderUtil.Sel = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.PSO.CompilationMode"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.PSO.CompilationMode 1"), 2 === Info_1.Info.PlatformType ? (RenderUtil.d6c = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.OpenGL.ProgramBinarySyncCreate"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.OpenGL.ProgramBinarySyncCreate 1")) : 3 === Info_1.Info.PlatformType && (RenderUtil.yh_ = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.DX11AsyncCompileShader"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX11AsyncCompileShader 0")))
+        GlobalData_1.GlobalData.World && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderUtil", 46,
+            "Begin pso sync mode"), RenderUtil.Sel = UE.KismetSystemLibrary.GetConsoleVariableIntValue(
+            "r.PSO.CompilationMode"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData
+            .World, "r.PSO.CompilationMode 1"), 2 === Info_1.Info.PlatformType ? (RenderUtil.d6c = UE
+            .KismetSystemLibrary.GetConsoleVariableIntValue("r.OpenGL.ProgramBinarySyncCreate"), UE
+            .KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+                "r.OpenGL.ProgramBinarySyncCreate 1")) : 3 === Info_1.Info.PlatformType && (RenderUtil.yh_ =
+            UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.DX11AsyncCompileShader"), UE
+            .KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+                "r.DX11AsyncCompileShader 0")))
     }
     static EndPSOSyncMode() {
-        GlobalData_1.GlobalData.World && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderUtil", 46, "End pso sync mode"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.PSO.CompilationMode " + RenderUtil.Sel), 2 === Info_1.Info.PlatformType ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.OpenGL.ProgramBinarySyncCreate " + RenderUtil.d6c) : 3 === Info_1.Info.PlatformType && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DX11AsyncCompileShader " + RenderUtil.yh_))
+        GlobalData_1.GlobalData.World && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderUtil", 46,
+                "End pso sync mode"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData
+                .World, "r.PSO.CompilationMode " + RenderUtil.Sel), 2 === Info_1.Info.PlatformType ? UE
+            .KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+                "r.OpenGL.ProgramBinarySyncCreate " + RenderUtil.d6c) : 3 === Info_1.Info.PlatformType && UE
+            .KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+                "r.DX11AsyncCompileShader " + RenderUtil.yh_))
     }
     static SetNeedRenderKuroToonDepth() {
-        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.kuro.NeedRenderKuroToonDepth 1")
+        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+            "r.kuro.NeedRenderKuroToonDepth 1")
     }
     static UnsetNeedRenderKuroToonDepth() {
-        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.kuro.NeedRenderKuroToonDepth 0")
+        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+            "r.kuro.NeedRenderKuroToonDepth 0")
     }
-}(exports.RenderUtil = RenderUtil).Sel = 0, RenderUtil.d6c = 0, RenderUtil.yh_ = 0;
+}(exports.RenderUtil = RenderUtil)
+.Sel = 0, RenderUtil.d6c = 0, RenderUtil.yh_ = 0;
 //# sourceMappingURL=RenderUtil.js.map

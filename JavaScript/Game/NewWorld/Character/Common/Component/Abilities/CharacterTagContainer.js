@@ -17,7 +17,8 @@ exports.channelDebugName = {
 };
 class TagContainer {
     constructor() {
-        this.PQo = new Map, this.xQo = new Map, this.wQo = new Map, this.BQo = new Set, this.bQo = new Set, this.qQo = void 0
+        this.PQo = new Map, this.xQo = new Map, this.wQo = new Map, this.BQo = new Set, this.bQo = new Set, this
+            .qQo = void 0
     }
     GetAllExactTags() {
         return this.xQo.keys()
@@ -35,7 +36,8 @@ class TagContainer {
         }
     }
     Clear() {
-        return this.xQo.clear(), this.PQo.clear(), this.wQo.clear(), this.BQo.clear(), this.bQo.clear(), !(this.qQo = void 0)
+        return this.xQo.clear(), this.PQo.clear(), this.wQo.clear(), this.BQo.clear(), this.bQo.clear(), !(this
+            .qQo = void 0)
     }
     ClearObject() {
         return this.Clear()
@@ -54,7 +56,8 @@ class TagContainer {
             const r = this.wQo.get(n) ?? 0;
             var s = this.xQo.get(n) ?? 0;
             const e = Math.max(0, r + a);
-            e <= 0 ? this.wQo.delete(n) : this.wQo.set(n, e), i.push([n, e + s, r + s, !1, t]), n = GameplayTagUtils_1.GameplayTagUtils.GetParentTag(n)
+            e <= 0 ? this.wQo.delete(n) : this.wQo.set(n, e), i.push([n, e + s, r + s, !1, t]), n =
+                GameplayTagUtils_1.GameplayTagUtils.GetParentTag(n)
         }
         TagContainer.w__.Stop(), TagContainer.U__.Start();
         var o = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t);
@@ -68,12 +71,16 @@ class TagContainer {
                     for (const s of this.bQo) try {
                         s(a, r, e, i)
                     } catch (t) {
-                        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 19, "执行Tag监听回调时出错", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "执行Tag监听回调时出错", ["error", t])
+                        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 19,
+                                "执行Tag监听回调时出错", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log
+                            .Error("Character", 19, "执行Tag监听回调时出错", ["error", t])
                     }
                 for (const o of this.BQo) try {
                     o(a, r, e, i)
                 } catch (t) {
-                    t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 19, "执行Tag监听回调时出错", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "执行Tag监听回调时出错", ["error", t])
+                    t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 19,
+                            "执行Tag监听回调时出错", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log
+                        .Error("Character", 19, "执行Tag监听回调时出错", ["error", t])
                 }
             }
             TagContainer.D__.Stop()
@@ -131,7 +138,8 @@ class TagContainer {
         return this.xQo.has(t)
     }
     GetRawTagCount(t, a) {
-        return this.PQo.get(t)?.get(a) ?? 0
+        return this.PQo.get(t)
+            ?.get(a) ?? 0
     }
     GetTagCount(t) {
         return (this.xQo.get(t) ?? 0) + (this.wQo.get(t) ?? 0)
@@ -153,18 +161,24 @@ class TagContainer {
     }
     GetDebugString() {
         var t = "汇总tag:\n";
-        return t + this.GetExactTagsDebugString() + "\n\n父tag:\n" + [...this.wQo.entries()].map(([t, a]) => GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` * ${a}
-`).sort((t, a) => t.localeCompare(a)).join("")
+        return t + this.GetExactTagsDebugString() + "\n\n父tag:\n" + [...this.wQo.entries()].map(([t, a]) =>
+                GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` * ${a}
+`)
+            .sort((t, a) => t.localeCompare(a))
+            .join("")
     }
     GetExactTagsDebugString() {
         return [...this.xQo.entries()].map(([t, a]) => {
-            let r = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` x ${a}(`;
-            for (const n of this.PQo.keys()) {
-                var e = this.PQo.get(n)?.get(t);
-                e && (r += exports.channelDebugName[n] + " x " + e)
-            }
-            return r + ")\n"
-        }).sort((t, a) => t.localeCompare(a)).join("")
+                let r = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` x ${a}(`;
+                for (const n of this.PQo.keys()) {
+                    var e = this.PQo.get(n)
+                        ?.get(t);
+                    e && (r += exports.channelDebugName[n] + " x " + e)
+                }
+                return r + ")\n"
+            })
+            .sort((t, a) => t.localeCompare(a))
+            .join("")
     }
     HasAnyTag(t) {
         for (const a of t.GetAllExactTags())
@@ -186,5 +200,10 @@ class TagContainer {
             if (this.ContainsTag(a)) return !1;
         return !0
     }
-}(exports.TagContainer = TagContainer).P__ = Stats_1.Stat.Create("TagContainer.ModifyTagInner", StatDefine_1.BATTLESTAT_GROUP), TagContainer.w__ = Stats_1.Stat.Create("TagContainer.ModifyTagInner.ModifyCount", StatDefine_1.BATTLESTAT_GROUP), TagContainer.U__ = Stats_1.Stat.Create("TagContainer.ModifyTagInner.UpdateUe", StatDefine_1.BATTLESTAT_GROUP), TagContainer.D__ = Stats_1.Stat.Create("TagContainer.InvokeEvents", StatDefine_1.BATTLESTAT_GROUP), TagContainer.B__ = Stats_1.Stat.Create("TagContainer.UpdateExactTag", StatDefine_1.BATTLESTAT_GROUP);
+}(exports.TagContainer = TagContainer)
+.P__ = Stats_1.Stat.Create("TagContainer.ModifyTagInner", StatDefine_1.BATTLESTAT_GROUP), TagContainer.w__ = Stats_1
+    .Stat.Create("TagContainer.ModifyTagInner.ModifyCount", StatDefine_1.BATTLESTAT_GROUP), TagContainer.U__ = Stats_1
+    .Stat.Create("TagContainer.ModifyTagInner.UpdateUe", StatDefine_1.BATTLESTAT_GROUP), TagContainer.D__ = Stats_1.Stat
+    .Create("TagContainer.InvokeEvents", StatDefine_1.BATTLESTAT_GROUP), TagContainer.B__ = Stats_1.Stat.Create(
+        "TagContainer.UpdateExactTag", StatDefine_1.BATTLESTAT_GROUP);
 //# sourceMappingURL=CharacterTagContainer.js.map

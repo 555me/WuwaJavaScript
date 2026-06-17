@@ -19,13 +19,16 @@ class EnrichmentAreaItemView extends ServerMarkItemView_1.ServerMarkItemView {
     OnViewRefresh() {
         this.Holder.MarkItemEntity.ViewLifeCircle.EnableVerticalPointer = !1;
         var e = this.Holder.CheckCanShowView();
-        this.MarkItemRangeHandle.SetVisible(e), this.UpdateMultiMapFloorSelectedState(), this.OnIconPathChanged(this.Holder.IconPath)
+        this.MarkItemRangeHandle.SetVisible(e), this.UpdateMultiMapFloorSelectedState(), this.OnIconPathChanged(
+            this.Holder.IconPath)
     }
     RegisterEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.Zbn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMapMark, this.Qtf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.Zbn), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.TrackMapMark, this.Qtf)
     }
     UnRegisterEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.Zbn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMapMark, this.Qtf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSelectMultiMap, this.Zbn),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMapMark, this.Qtf)
     }
     OnIconPathChanged(e) {
         var t = this.Holder.CheckCanShowIcon(),
@@ -35,7 +38,8 @@ class EnrichmentAreaItemView extends ServerMarkItemView_1.ServerMarkItemView {
     UpdateMultiMapFloorSelectedState() {
         var e = this.Holder,
             t = this.Holder.IsSelectThisFloor;
-        this.Holder.IsSelectThisFloor = e.GetIsSelectThisFloor(), t !== this.Holder.IsSelectThisFloor && this.OnIconPathChanged(e.IconPath)
+        this.Holder.IsSelectThisFloor = e.GetIsSelectThisFloor(), t !== this.Holder.IsSelectThisFloor && this
+            .OnIconPathChanged(e.IconPath)
     }
     CreateRangeHandle(e) {
         return new EnrichmentAreaItemRangeHandle_1.EnrichmentAreaItemRangeHandle(e)

@@ -16,28 +16,31 @@ const UE = require("ue"),
     BlackCoastStageItem_1 = require("./BlackCoastStageItem");
 class BlackCoastActivityMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.lqe = void 0, this.KTt = void 0, this.S2t = void 0, this.Vja = void 0, this.Hja = () => {
-            var t = new BlackCoastStageItem_1.BlackCoastStageItem;
-            return t.OpenTaskView = this.jja, t.NewFlagRedDot = t => this.ActivityBaseData.HasNewStageFlag(t), t
-        }, this.Wja = t => {
-            this.ActivityBaseData && this.ActivityBaseData.Id === t && this.KTt.RefreshLayout()
-        }, this.m7s = t => {
-            this.S2t.Refresh(t)
-        }, this.AMo = () => {
-            this.CloseMe()
-        }, this.jja = t => {
-            UiManager_1.UiManager.OpenView("BlackCoastActivityTaskView", [this.ActivityBaseData, t])
-        }, this.Qja = () => {
-            var t = {
-                WeaponDataList: this.ActivityBaseData.GetPreviewWeaponDataList(),
-                SelectedIndex: 0
-            };
-            UiManager_1.UiManager.OpenView("WeaponPreviewView", t)
-        }, this.axt = () => {
-            UiManager_1.UiManager.OpenView("QuestView", this.ActivityBaseData.GetCurrentLockQuestId())
-        }, this.SWa = () => {
-            ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ActivityBaseData.GetProgressItemId)
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.lqe = void 0, this.KTt = void 0, this.S2t =
+            void 0, this.Vja = void 0, this.Hja = () => {
+                var t = new BlackCoastStageItem_1.BlackCoastStageItem;
+                return t.OpenTaskView = this.jja, t.NewFlagRedDot = t => this.ActivityBaseData.HasNewStageFlag(
+                    t), t
+            }, this.Wja = t => {
+                this.ActivityBaseData && this.ActivityBaseData.Id === t && this.KTt.RefreshLayout()
+            }, this.m7s = t => {
+                this.S2t.Refresh(t)
+            }, this.AMo = () => {
+                this.CloseMe()
+            }, this.jja = t => {
+                UiManager_1.UiManager.OpenView("BlackCoastActivityTaskView", [this.ActivityBaseData, t])
+            }, this.Qja = () => {
+                var t = {
+                    WeaponDataList: this.ActivityBaseData.GetPreviewWeaponDataList(),
+                    SelectedIndex: 0
+                };
+                UiManager_1.UiManager.OpenView("WeaponPreviewView", t)
+            }, this.axt = () => {
+                UiManager_1.UiManager.OpenView("QuestView", this.ActivityBaseData.GetCurrentLockQuestId())
+            }, this.SWa = () => {
+                ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ActivityBaseData
+                    .GetProgressItemId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -59,7 +62,14 @@ class BlackCoastActivityMainView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var t, e;
-        this.ActivityBaseData = this.OpenParam, this.ActivityBaseData ? (t = [], e = this.GetItem(5), this.KTt = new BlackCoastRewardPanel_1.BlackCoastRewardPanel(this.ActivityBaseData), t.push(this.KTt.CreateThenShowByActorAsync(e.GetOwner())), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.lqe.SetTitle(this.ActivityBaseData.GetTitle()), this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this.GetRootItem()), this.Vja = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), this.Hja), await Promise.all(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[BlackCoastActivity] 活动主页无数据")
+        this.ActivityBaseData = this.OpenParam, this.ActivityBaseData ? (t = [], e = this.GetItem(5), this.KTt =
+            new BlackCoastRewardPanel_1.BlackCoastRewardPanel(this.ActivityBaseData), t.push(this.KTt
+                .CreateThenShowByActorAsync(e.GetOwner())), this.lqe = new PopupCaptionItem_1
+            .PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.lqe.SetTitle(this
+                .ActivityBaseData.GetTitle()), this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this
+                .GetRootItem()), this.Vja = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7),
+                this.Hja), await Promise.all(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37,
+            "[BlackCoastActivity] 活动主页无数据")
     }
     OnStart() {
         const t = this.GetTexture(2);
@@ -68,16 +78,24 @@ class BlackCoastActivityMainView extends UiViewBase_1.UiViewBase {
         })
     }
     OnBeforeShow() {
-        ControllerHolder_1.ControllerHolder.ActivityController.CheckIsActivityClose(void 0, this.ActivityBaseData.Id), this.Kja(), this.$ja(), this.GetButton(6).RootUIComp.SetUIActive(void 0 !== this.ActivityBaseData.GetCurrentLockQuestId())
+        ControllerHolder_1.ControllerHolder.ActivityController.CheckIsActivityClose(void 0, this
+                .ActivityBaseData.Id), this.Kja(), this.$ja(), this.GetButton(6)
+            .RootUIComp.SetUIActive(void 0 !== this.ActivityBaseData.GetCurrentLockQuestId())
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Wja)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Wja)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Wja)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Wja)
     }
     Kja() {
-        this.GetText(3).SetText(this.ActivityBaseData.GetProgressItemCount().toString() + "/"), this.GetText(4).SetText(this.ActivityBaseData.GetProgressItemTotal().toString()), this.KTt.Refresh()
+        this.GetText(3)
+            .SetText(this.ActivityBaseData.GetProgressItemCount()
+                .toString() + "/"), this.GetText(4)
+            .SetText(this.ActivityBaseData.GetProgressItemTotal()
+                .toString()), this.KTt.Refresh()
     }
     $ja() {
         this.Vja.RefreshByData(this.ActivityBaseData.GetAllStages())

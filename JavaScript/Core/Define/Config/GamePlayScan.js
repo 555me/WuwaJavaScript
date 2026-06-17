@@ -30,7 +30,8 @@ class GamePlayScan {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsGamePlayScan(t, e) {
-        return (e || new GamePlayScan).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new GamePlayScan)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     uid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -39,7 +40,8 @@ class GamePlayScan {
     iconpath(t) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     interval() {
         var t = this.J7.__offset(this.z7, 8);
@@ -47,12 +49,14 @@ class GamePlayScan {
     }
     offset(t) {
         var e = this.J7.__offset(this.z7, 10);
-        return e ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + e), this.J7) : null
+        return e ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + e), this.J7) : null
     }
     resourcepath(t) {
         var e = this.J7.__offset(this.z7, 12),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     color() {
         var t = this.J7.__offset(this.z7, 14);

@@ -12,7 +12,11 @@ class FbLeisureInteract {
     }
     get Option() {
         var t, e;
-        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), e = UnionLeisureInteractOptionHelper_1.UnionLeisureInteractOptionHelper.GetUnionLeisureInteractOptionObject(t)) && (this.Hye = UnionLeisureInteractOptionHelper_1.UnionLeisureInteractOptionHelper.ReadUnionLeisureInteractOption(t, this.FbDataInternal.option(e))), this.Hye
+        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), e =
+                UnionLeisureInteractOptionHelper_1.UnionLeisureInteractOptionHelper
+                .GetUnionLeisureInteractOptionObject(t)) && (this.Hye = UnionLeisureInteractOptionHelper_1
+                .UnionLeisureInteractOptionHelper.ReadUnionLeisureInteractOption(t, this.FbDataInternal.option(e))),
+            this.Hye
     }
     get SceneEntity() {
         return this.fec || (this.fec = !0, this.gec = this.FbDataInternal.sceneEntity()), this.gec

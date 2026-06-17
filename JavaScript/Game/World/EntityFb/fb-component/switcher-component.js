@@ -12,10 +12,12 @@ class SwitcherComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSwitcherComponent(t, i) {
-        return (i || new SwitcherComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SwitcherComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSwitcherComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SwitcherComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SwitcherComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class SwitcherComponent {
     }
     onActions(t, i) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     onActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -39,7 +42,8 @@ class SwitcherComponent {
     }
     offActions(t, i) {
         var e = this.bb.__offset(this.bb_pos, 12);
-        return e ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     offActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -83,7 +87,9 @@ class SwitcherComponent {
         return t.endObject()
     }
     static createSwitcherComponent(t, i, e, n, s, o) {
-        return SwitcherComponent.startSwitcherComponent(t), SwitcherComponent.addDisabled(t, i), SwitcherComponent.addContent(t, e), SwitcherComponent.addIcon(t, n), SwitcherComponent.addOnActions(t, s), SwitcherComponent.addOffActions(t, o), SwitcherComponent.endSwitcherComponent(t)
+        return SwitcherComponent.startSwitcherComponent(t), SwitcherComponent.addDisabled(t, i), SwitcherComponent
+            .addContent(t, e), SwitcherComponent.addIcon(t, n), SwitcherComponent.addOnActions(t, s),
+            SwitcherComponent.addOffActions(t, o), SwitcherComponent.endSwitcherComponent(t)
     }
 }
 exports.SwitcherComponent = SwitcherComponent;

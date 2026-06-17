@@ -12,10 +12,12 @@ class SetSportsState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetSportsState(t, e) {
-        return (e || new SetSportsState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetSportsState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetSportsState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetSportsState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetSportsState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     configType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class SetSportsState {
         return t.endObject()
     }
     static createSetSportsState(t, e, s) {
-        return SetSportsState.startSetSportsState(t), SetSportsState.addConfigType(t, e), SetSportsState.addConfig(t, s), SetSportsState.endSetSportsState(t)
+        return SetSportsState.startSetSportsState(t), SetSportsState.addConfigType(t, e), SetSportsState.addConfig(
+            t, s), SetSportsState.endSetSportsState(t)
     }
 }
 exports.SetSportsState = SetSportsState;

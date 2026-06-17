@@ -32,11 +32,13 @@ class ActivityTetrisData extends ActivityData_1.ActivityBaseData {
     }
     CheckChallengeIsOpen(e) {
         var t = TimeUtil_1.TimeUtil.GetServerTime();
-        return !!this.qTg.get(e) && Number(MathUtils_1.MathUtils.LongToBigInt(this.qTg.get(e).yzs)) <= t
+        return !!this.qTg.get(e) && Number(MathUtils_1.MathUtils.LongToBigInt(this.qTg.get(e)
+            .yzs)) <= t
     }
     UpdateChallengeState(e, t) {
         var r = this.qTg.get(e);
-        r && (r.Y4n = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, e))
+        r && (r.Y4n = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate,
+            e))
     }
     CheckGroupRedPointShow(e) {
         for (const t of e)
@@ -46,12 +48,16 @@ class ActivityTetrisData extends ActivityData_1.ActivityBaseData {
     CheckChallengeRedPointShow(e) {
         var t = ActivityTetrisController_1.ActivityTetrisController.ActivityId,
             r = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(e);
-        return !this.CheckChallengeComplete(e) && !!this.CheckChallengeIsOpen(e) && !(0 !== r.UnlockId && !this.CheckChallengeComplete(r.UnlockId) || ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(t, 0, TerisDefine_1.TETRIS_REDPOINT_KEY, e, 0))
+        return !this.CheckChallengeComplete(e) && !!this.CheckChallengeIsOpen(e) && !(0 !== r.UnlockId && !this
+            .CheckChallengeComplete(r.UnlockId) || ModelManager_1.ModelManager.ActivityModel
+            .GetActivityCacheData(t, 0, TerisDefine_1.TETRIS_REDPOINT_KEY, e, 0))
     }
     GetUnlockDesc(e) {
-        var e = Number(MathUtils_1.MathUtils.LongToBigInt(this.qTg.get(e).yzs)),
+        var e = Number(MathUtils_1.MathUtils.LongToBigInt(this.qTg.get(e)
+                .yzs)),
             t = TimeUtil_1.TimeUtil.GetServerTime();
-        return !(e <= t) && TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e - t).CountDownText || ""
+        return !(e <= t) && TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e - t)
+            .CountDownText || ""
     }
     GetCompleteChallengeCount() {
         let e = 0;
@@ -73,7 +79,8 @@ class ActivityTetrisData extends ActivityData_1.ActivityBaseData {
         return this.GetCompleteChallengeCount() === this.GetCurrentChallengeCount()
     }
     GetExDataRedPointShowState() {
-        return this.GetPreGuideQuestFinishState() && ActivityTetrisController_1.ActivityTetrisController.GetRedPointShow()
+        return this.GetPreGuideQuestFinishState() && ActivityTetrisController_1.ActivityTetrisController
+            .GetRedPointShow()
     }
 }
 exports.ActivityTetrisData = ActivityTetrisData;

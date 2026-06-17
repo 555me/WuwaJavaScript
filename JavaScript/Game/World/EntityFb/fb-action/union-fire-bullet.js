@@ -35,7 +35,9 @@ function unionListToUnionFireBullet(e, r, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.FireBulletForwardFront = 1] = "FireBulletForwardFront", e[e.FireBulletTrackPosition = 2] = "FireBulletTrackPosition", e[e.FireBulletTrackTarget = 3] = "FireBulletTrackTarget"
-}(UnionFireBullet = exports.UnionFireBullet || (exports.UnionFireBullet = {})), exports.unionToUnionFireBullet = unionToUnionFireBullet, exports.unionListToUnionFireBullet = unionListToUnionFireBullet;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.FireBulletForwardFront = 1] = "FireBulletForwardFront", e[e.FireBulletTrackPosition =
+        2] = "FireBulletTrackPosition", e[e.FireBulletTrackTarget = 3] = "FireBulletTrackTarget"
+}(UnionFireBullet = exports.UnionFireBullet || (exports.UnionFireBullet = {})), exports.unionToUnionFireBullet =
+    unionToUnionFireBullet, exports.unionListToUnionFireBullet = unionListToUnionFireBullet;
 //# sourceMappingURL=union-fire-bullet.js.map

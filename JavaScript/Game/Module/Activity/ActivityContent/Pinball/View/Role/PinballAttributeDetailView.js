@@ -9,9 +9,11 @@ const UE = require("ue"),
     PinballAttributeDetailItem_1 = require("./PinballAttributeDetailItem");
 class PinballAttributeDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.AttributeDataList = void 0, this.CaptionItem = void 0, this.AttrScrollView = void 0, this.zLg = () => new PinballAttributeDetailItem_1.PinballAttributeDetailItem, this.dV1 = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.AttributeDataList = void 0, this.CaptionItem = void 0, this.AttrScrollView =
+            void 0, this.zLg = () => new PinballAttributeDetailItem_1.PinballAttributeDetailItem, this.dV1 =
+        () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,7 +23,13 @@ class PinballAttributeDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.AttributeDataList = this.OpenParam, this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem, this.AttrScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.zLg), await Promise.all([this.AttrScrollView.RefreshByDataAsync(this.AttributeDataList), this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]), this.CaptionItem.SetCloseCallBack(this.dV1)
+        this.AttributeDataList = this.OpenParam, this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem,
+            this.AttrScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(1), this.zLg), await Promise.all([this.AttrScrollView
+                .RefreshByDataAsync(this.AttributeDataList), this.CaptionItem.CreateThenShowByActorAsync(
+                    this.GetItem(0)
+                    .GetOwner())
+            ]), this.CaptionItem.SetCloseCallBack(this.dV1)
     }
 }
 exports.PinballAttributeDetailView = PinballAttributeDetailView;

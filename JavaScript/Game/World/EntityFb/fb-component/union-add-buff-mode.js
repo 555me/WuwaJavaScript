@@ -35,7 +35,9 @@ function unionListToUnionAddBuffMode(d, e, f) {
         default:
             return
     }
-}! function(d) {
-    d[d.NONE = 0] = "NONE", d[d.AdsorbAddBuff = 1] = "AdsorbAddBuff", d[d.FireBulletAddBuff = 2] = "FireBulletAddBuff", d[d.ImmediateAddBuff = 3] = "ImmediateAddBuff"
-}(UnionAddBuffMode = exports.UnionAddBuffMode || (exports.UnionAddBuffMode = {})), exports.unionToUnionAddBuffMode = unionToUnionAddBuffMode, exports.unionListToUnionAddBuffMode = unionListToUnionAddBuffMode;
+}! function (d) {
+    d[d.NONE = 0] = "NONE", d[d.AdsorbAddBuff = 1] = "AdsorbAddBuff", d[d.FireBulletAddBuff = 2] = "FireBulletAddBuff",
+        d[d.ImmediateAddBuff = 3] = "ImmediateAddBuff"
+}(UnionAddBuffMode = exports.UnionAddBuffMode || (exports.UnionAddBuffMode = {})), exports.unionToUnionAddBuffMode =
+    unionToUnionAddBuffMode, exports.unionListToUnionAddBuffMode = unionListToUnionAddBuffMode;
 //# sourceMappingURL=union-add-buff-mode.js.map

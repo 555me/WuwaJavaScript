@@ -20,7 +20,8 @@ class WriteLetter {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsWriteLetter(t, e) {
-        return (e || new WriteLetter).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new WriteLetter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -29,7 +30,8 @@ class WriteLetter {
     style(t) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     GetFlowAt(t) {
         return this.flow(t)
@@ -37,7 +39,8 @@ class WriteLetter {
     flow(t, e) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, e) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     flowLength() {
         var t = this.J7.__offset(this.z7, 8);

@@ -18,13 +18,19 @@ class WorldMapFishingShipSecondaryPanel extends WorldMapSecondaryUiLayoutA_1.Wor
         return "UiItem_GeneralPanel_Prefab"
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.Tn_ = new WorldMapSecondaryTipListPanel_1.WorldMapSecondaryTipListPanel, await this.Tn_.CreateThenShowByResourceIdAsync("PnlMapTipListItemA", this.LayoutContext.PanelProgressItem)
+        await super.OnBeforeStartAsync(), this.Tn_ = new WorldMapSecondaryTipListPanel_1
+            .WorldMapSecondaryTipListPanel, await this.Tn_.CreateThenShowByResourceIdAsync("PnlMapTipListItemA",
+                this.LayoutContext.PanelProgressItem)
     }
     SetupWorldMapSecondaryUiLayout() {
-        super.SetupWorldMapSecondaryUiLayout(), this.LayoutContext.AreaText.SetUIActive(!1), this.LayoutContext.PanelListLayout.RootUIComp.SetUIActive(!1)
+        super.SetupWorldMapSecondaryUiLayout(), this.LayoutContext.AreaText.SetUIActive(!1), this.LayoutContext
+            .PanelListLayout.RootUIComp.SetUIActive(!1)
     }
     OnShowWorldMapSecondaryUi(e) {
-        this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext), this.LayoutContext?.SetConfirmBtnText("Fishing_FastOnBoat"), this.bn_(), this.UpdateQuickGotoActive(!1)
+        this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper
+            .UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1
+            .WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext), this.LayoutContext
+            ?.SetConfirmBtnText("Fishing_FastOnBoat"), this.bn_(), this.UpdateQuickGotoActive(!1)
     }
     bn_() {
         var e = [this.An_()];
@@ -35,7 +41,8 @@ class WorldMapFishingShipSecondaryPanel extends WorldMapSecondaryUiLayoutA_1.Wor
             a = ModelManager_1.ModelManager.DockyardModel.BackpackSize;
         return {
             Name: ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Fishing_MarkText1"),
-            Desc: ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Fishing_QTE_Count", e.toString(), a.toString())
+            Desc: ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Fishing_QTE_Count", e.toString(), a
+                .toString())
         }
     }
 }

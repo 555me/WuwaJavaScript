@@ -15,7 +15,9 @@ class FbBvbAiRecycleData {
     }
     get BoardCard() {
         var e, t;
-        return !this.Zw1 && (this.Zw1 = !0, e = this.FbDataInternal.boardCardType(), t = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(e)) && (this.eA1 = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(e, this.FbDataInternal.boardCard(t))), this.eA1
+        return !this.Zw1 && (this.Zw1 = !0, e = this.FbDataInternal.boardCardType(), t = UnionVarRefHelper_1
+            .UnionVarRefHelper.GetUnionVarRefObject(e)) && (this.eA1 = UnionVarRefHelper_1.UnionVarRefHelper
+            .ReadUnionVarRef(e, this.FbDataInternal.boardCard(t))), this.eA1
     }
 }
 exports.FbBvbAiRecycleData = FbBvbAiRecycleData;

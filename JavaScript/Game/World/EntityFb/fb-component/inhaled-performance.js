@@ -11,10 +11,12 @@ class InhaledPerformance {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsInhaledPerformance(e, r) {
-        return (r || new InhaledPerformance).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new InhaledPerformance)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsInhaledPerformance(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new InhaledPerformance).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new InhaledPerformance)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     inhaledTime() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class InhaledPerformance {
         return e.endObject()
     }
     static createInhaledPerformance(e, r) {
-        return InhaledPerformance.startInhaledPerformance(e), InhaledPerformance.addInhaledTime(e, r), InhaledPerformance.endInhaledPerformance(e)
+        return InhaledPerformance.startInhaledPerformance(e), InhaledPerformance.addInhaledTime(e, r),
+            InhaledPerformance.endInhaledPerformance(e)
     }
 }
 exports.InhaledPerformance = InhaledPerformance;

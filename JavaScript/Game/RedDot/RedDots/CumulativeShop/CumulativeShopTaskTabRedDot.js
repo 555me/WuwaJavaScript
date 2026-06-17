@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CumulativeShopTaskTabRedDot = void 0;
 const EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    CumulativeShopController_1 = require("../../../Module/Activity/ActivityContent/CumulativeShop/CumulativeShopController"),
+    CumulativeShopController_1 = require(
+        "../../../Module/Activity/ActivityContent/CumulativeShop/CumulativeShopController"),
     RedDotBase_1 = require("../../RedDotBase");
 class CumulativeShopTaskTabRedDot extends RedDotBase_1.RedDotBase {
     OnGetEvents() {

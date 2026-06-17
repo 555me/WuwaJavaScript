@@ -33,10 +33,12 @@ class KurotatoRoleOverviewTabView extends UiTabViewBase_1.UiTabViewBase {
         e && this.G1c.SetSavePropertyMap(e.oNp), await Promise.all([this.MdC()]), this.oEt(e), this.U5t(e)
     }
     async MdC() {
-        await this.G1c.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        await this.G1c.CreateThenShowByActorAsync(this.GetItem(2)
+            .GetOwner())
     }
     OnShowUiTabViewFromToggle() {
-        this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.PlaySequence("Switch");
+        this.GetTabBehavior(UiTabSequence_1.UiTabSequence)
+            ?.PlaySequence("Switch");
         var e = this.ExtraParams;
         this.oEt(e), this.U5t(e), e ? this.G1c.SetSavePropertyMap(e.oNp) : this.G1c.SetSavePropertyMap(void 0)
     }
@@ -50,9 +52,13 @@ class KurotatoRoleOverviewTabView extends UiTabViewBase_1.UiTabViewBase {
             o = t.GetMaxLevel(e.ActivityId),
             n = t.GetExpByLevel(i, e.ActivityId),
             s = this.GetSprite(0);
-        o <= i ? s.SetFillAmount(1) : (o = t.GetExpByLevel(i + 1, e.ActivityId), s.SetFillAmount((a - n) / (o - n))), this.GetText(1).SetText(i.toString());
+        o <= i ? s.SetFillAmount(1) : (o = t.GetExpByLevel(i + 1, e.ActivityId), s.SetFillAmount((a - n) / (o -
+                n))), this.GetText(1)
+            .SetText(i.toString());
         const l = ConfigManager_1.ConfigManager.KurotatoConfig;
-        t = KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(r.InitItemIds.flatMap(e => l.GetItemConfigByItemId(e)?.Effect ?? [])), e = r.InitItemIds.flatMap(e => {
+        t = KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(r.InitItemIds.flatMap(e => l
+            .GetItemConfigByItemId(e)
+            ?.Effect ?? [])), e = r.InitItemIds.flatMap(e => {
             e = l.GetItemConfigByItemId(e);
             return e ? [KurotatoUtil_1.KurotatoUtil.GetCardDesc(e.Desc, e.DescParams)] : []
         }), s = [...t.map(e => e.Text), ...e];
@@ -64,11 +70,15 @@ class KurotatoRoleOverviewTabView extends UiTabViewBase_1.UiTabViewBase {
             e = ModelManager_1.ModelManager.KurotatoModel.GetRoleDataByKurotatoRoleId(e),
             e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e.GetRoleSkinId());
         const r = this.GetSpine(3),
-            i = r.GetOwner().GetComponentByClass(UE.UIItem.StaticClass()),
+            i = r.GetOwner()
+            .GetComponentByClass(UE.UIItem.StaticClass()),
             a = e.SpineParam;
-        this.SetSpineAssetByPath(e.FormationSpineAtlas, e.FormationSpineSkeletonData, r).then(() => {
-            r.SetAnimation(0, "idle", !0), i.SetAnchorOffsetX(a[0]), i.SetAnchorOffsetY(a[1]), i.SetUIItemScale(new UE.Vector(a[2], a[2], a[2]))
-        }), this.GetText(4).ShowTextNew(t.Name)
+        this.SetSpineAssetByPath(e.FormationSpineAtlas, e.FormationSpineSkeletonData, r)
+            .then(() => {
+                r.SetAnimation(0, "idle", !0), i.SetAnchorOffsetX(a[0]), i.SetAnchorOffsetY(a[1]), i
+                    .SetUIItemScale(new UE.Vector(a[2], a[2], a[2]))
+            }), this.GetText(4)
+            .ShowTextNew(t.Name)
     }
 }
 exports.KurotatoRoleOverviewTabView = KurotatoRoleOverviewTabView;
@@ -87,7 +97,8 @@ class SkillInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(e)
     }
     Refresh(e, t, r) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
 }
 //# sourceMappingURL=KurotatoRoleOverviewTabView.js.map

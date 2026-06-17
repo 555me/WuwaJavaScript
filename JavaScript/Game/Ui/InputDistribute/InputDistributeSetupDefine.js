@@ -16,5 +16,13 @@ const AutoPilotInputDistribute_1 = require("./InputDistributeSetup/AutoPilotInpu
     RoleMorphInputDistribute_1 = require("./InputDistributeSetup/RoleMorphInputDistribute"),
     UiInputDistribute_1 = require("./InputDistributeSetup/UiInputDistribute"),
     UiProhibitFightInputDistribute_1 = require("./InputDistributeSetup/UiProhibitFightInputDistribute");
-exports.inputDistributeSetups = [BlockInputDistribute_1.BlockInputDistribute, ReconnectInputDistribute_1.ReconnectInputDistribute, PlotInputDistribute_1.PlotInputDistribute, GuideInputDistributeSetup_1.GuideInputDistributeSetup, CreateCharacterInputDistribute_1.CreateCharacterInputDistribute, LoginInputDistribute_1.LoginInputDistribute, UiProhibitFightInputDistribute_1.UiProhibitFightInputDistribute, ExploreInputDistribute_1.ExploreInputDistribute, RoleMorphInputDistribute_1.RoleMorphInputDistribute, LevelEventInputDistribute_1.LevelEventInputDistribute, InteractionInputDistribute_1.InteractionInputDistribute, AutoPilotInputDistribute_1.AutoPilotInputDistribute, FightInputDistribute_1.FightInputDistribute, UiInputDistribute_1.UiInputDistribute];
+exports.inputDistributeSetups = [BlockInputDistribute_1.BlockInputDistribute, ReconnectInputDistribute_1
+    .ReconnectInputDistribute, PlotInputDistribute_1.PlotInputDistribute, GuideInputDistributeSetup_1
+    .GuideInputDistributeSetup, CreateCharacterInputDistribute_1.CreateCharacterInputDistribute,
+    LoginInputDistribute_1.LoginInputDistribute, UiProhibitFightInputDistribute_1.UiProhibitFightInputDistribute,
+    ExploreInputDistribute_1.ExploreInputDistribute, RoleMorphInputDistribute_1.RoleMorphInputDistribute,
+    LevelEventInputDistribute_1.LevelEventInputDistribute, InteractionInputDistribute_1.InteractionInputDistribute,
+    AutoPilotInputDistribute_1.AutoPilotInputDistribute, FightInputDistribute_1.FightInputDistribute,
+    UiInputDistribute_1.UiInputDistribute
+];
 //# sourceMappingURL=InputDistributeSetupDefine.js.map

@@ -14,21 +14,24 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class PersonalHeadPhotoComponent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.PlayerHeadDataList = [], this.P7e = void 0, this.OnClickConfirm = () => {
-            PersonalController_1.PersonalController.SendChangeHeadPhotoRequest(this.p3l.Id)
-        }, this.Og = () => {
-            this.PlayerHeadDataList = this.fwd(), this.xqe.RefreshByData(this.PlayerHeadDataList);
-            for (let e = 0; e < this.PlayerHeadDataList.length; e++) this.xqe.GetScrollItemByIndex(e).RefreshEquipHeadIconItem();
-            this.xqe.ScrollTo(this.xqe.GetItemByIndex(0)), this.aVi(this.PlayerHeadDataList[0])
-        }, this.Y5i = () => {
-            var e = new PersonalRoleSmallItemGrid_1.PersonalRoleSmallItemGrid;
-            return e.BindToggleClickCallBack(this.sVi), e
-        }, this.sVi = e => {
-            this.aVi(e)
-        }
+        super(...arguments), this.xqe = void 0, this.PlayerHeadDataList = [], this.P7e = void 0, this
+            .OnClickConfirm = () => {
+                PersonalController_1.PersonalController.SendChangeHeadPhotoRequest(this.p3l.Id)
+            }, this.Og = () => {
+                this.PlayerHeadDataList = this.fwd(), this.xqe.RefreshByData(this.PlayerHeadDataList);
+                for (let e = 0; e < this.PlayerHeadDataList.length; e++) this.xqe.GetScrollItemByIndex(e)
+                    .RefreshEquipHeadIconItem();
+                this.xqe.ScrollTo(this.xqe.GetItemByIndex(0)), this.aVi(this.PlayerHeadDataList[0])
+            }, this.Y5i = () => {
+                var e = new PersonalRoleSmallItemGrid_1.PersonalRoleSmallItemGrid;
+                return e.BindToggleClickCallBack(this.sVi), e
+            }, this.sVi = e => {
+                this.aVi(e)
+            }
     }
     get p3l() {
-        var e = this.xqe.GetGenericLayout().GetSelectedGridIndex();
+        var e = this.xqe.GetGenericLayout()
+            .GetSelectedGridIndex();
         if (!(e < 0 || e >= this.PlayerHeadDataList.length)) return this.PlayerHeadDataList[e]
     }
     OnRegisterComponent() {
@@ -40,10 +43,14 @@ class PersonalHeadPhotoComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.PlayerHeadDataList = ModelManager_1.ModelManager.PersonalModel.GetPlayerShowHeadDataList(), this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.Y5i), this.AddEventListener()
+        this.PlayerHeadDataList = ModelManager_1.ModelManager.PersonalModel.GetPlayerShowHeadDataList(), this
+            .xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this
+            .Y5i), this.AddEventListener()
     }
     async OnBeforeShowAsyncImplement() {
-        this.PlayerHeadDataList = this.fwd(), 0 < this.PlayerHeadDataList.length && (await this.xqe.RefreshByDataAsync(this.PlayerHeadDataList), this.xqe.ScrollTo(this.xqe.GetItemByIndex(0)), this.aVi(this.PlayerHeadDataList[0]))
+        this.PlayerHeadDataList = this.fwd(), 0 < this.PlayerHeadDataList.length && (await this.xqe
+            .RefreshByDataAsync(this.PlayerHeadDataList), this.xqe.ScrollTo(this.xqe.GetItemByIndex(0)),
+            this.aVi(this.PlayerHeadDataList[0]))
     }
     OnBeforeDestroy() {
         this.RemoveEventListener()
@@ -59,13 +66,17 @@ class PersonalHeadPhotoComponent extends UiPanelBase_1.UiPanelBase {
     }
     aVi(t) {
         var e = this.PlayerHeadDataList.findIndex(e => e === t),
-            e = (this.xqe?.GetGenericLayout()?.SelectGridProxy(e), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(this.xqe.GetItemByIndex(e), !0), ModelManager_1.ModelManager.PersonalModel.GetHeadPhotoId()),
+            e = (this.xqe?.GetGenericLayout()
+                ?.SelectGridProxy(e), ControllerHolder_1.ControllerHolder.UiNavigationNewController
+                .SetNavigationFocusForView(this.xqe.GetItemByIndex(e), !0), ModelManager_1.ModelManager
+                .PersonalModel.GetHeadPhotoId()),
             i = !t.Lock && e !== t.Id;
         this.P7e && this.P7e(i, e === t.Id);
         const r = this.GetTexture(1);
         r.SetUIActive(!1), this.SetTextureShowUntilLoaded(t.GetRoleHeadIconCircle(), r, () => {
-            r.SetUIActive(!0)
-        }), this.GetText(2).ShowTextNew(t.GetName());
+                r.SetUIActive(!0)
+            }), this.GetText(2)
+            .ShowTextNew(t.GetName());
         i = this.GetText(3);
         i.SetUIActive(t.Lock), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Config.Tips)
     }

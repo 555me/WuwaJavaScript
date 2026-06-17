@@ -11,10 +11,12 @@ class RandomBatchPoolRefresh {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsRandomBatchPoolRefresh(t, e) {
-        return (e || new RandomBatchPoolRefresh).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RandomBatchPoolRefresh)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRandomBatchPoolRefresh(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RandomBatchPoolRefresh).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RandomBatchPoolRefresh)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class RandomBatchPoolRefresh {
     }
     entityBatchesTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     entityBatches(t, e) {
         var s = this.bb.__offset(this.bb_pos, 8);
@@ -79,7 +83,10 @@ class RandomBatchPoolRefresh {
         return t.endObject()
     }
     static createRandomBatchPoolRefresh(t, e, s, h, a) {
-        return RandomBatchPoolRefresh.startRandomBatchPoolRefresh(t), RandomBatchPoolRefresh.addType(t, e), RandomBatchPoolRefresh.addEntityBatchesType(t, s), RandomBatchPoolRefresh.addEntityBatches(t, h), RandomBatchPoolRefresh.addIsRestartAfterAllBatchesFinished(t, a), RandomBatchPoolRefresh.endRandomBatchPoolRefresh(t)
+        return RandomBatchPoolRefresh.startRandomBatchPoolRefresh(t), RandomBatchPoolRefresh.addType(t, e),
+            RandomBatchPoolRefresh.addEntityBatchesType(t, s), RandomBatchPoolRefresh.addEntityBatches(t, h),
+            RandomBatchPoolRefresh.addIsRestartAfterAllBatchesFinished(t, a), RandomBatchPoolRefresh
+            .endRandomBatchPoolRefresh(t)
     }
 }
 exports.RandomBatchPoolRefresh = RandomBatchPoolRefresh;

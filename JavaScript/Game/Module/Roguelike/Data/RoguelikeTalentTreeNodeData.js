@@ -9,10 +9,12 @@ class RoguelikeTalentTreeNodeData {
         this.Id = 0, this.TAe = void 0, this.HBC = void 0, this.SetNodeToggleState = void 0, this.Id = e
     }
     get Config() {
-        return void 0 === this.TAe && (this.TAe = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeById(this.Id)), this.TAe
+        return void 0 === this.TAe && (this.TAe = ConfigManager_1.ConfigManager.RoguelikeConfig
+            .GetRogueTalentTreeById(this.Id)), this.TAe
     }
     get DescConfig() {
-        return void 0 === this.HBC && (this.HBC = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeDescConfig(this.Config.Describe)), this.HBC
+        return void 0 === this.HBC && (this.HBC = ConfigManager_1.ConfigManager.RoguelikeConfig
+            .GetRogueTalentTreeDescConfig(this.Config.Describe)), this.HBC
     }
     get Index() {
         return this.Col - 1
@@ -33,7 +35,8 @@ class RoguelikeTalentTreeNodeData {
     GetCostData() {
         var e;
         return 1 === this.State ? [] : [{
-            ItemId: e = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().SkillPoint,
+            ItemId: e = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId()
+                .SkillPoint,
             Count: ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(e) ?? 0,
             Cost: this.Config.Consule[this.CurLevel] ?? 0
         }]

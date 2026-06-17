@@ -23,7 +23,15 @@ class VisionSlotItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Update(s) {
-        this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), 0 === s.SlotState ? this.GetItem(0).SetUIActive(!0) : 2 === s.SlotState ? this.GetItem(1).SetUIActive(!0) : 1 === s.SlotState ? this.GetItem(2).SetUIActive(!0) : 3 === s.SlotState && this.GetItem(3).SetUIActive(!0)
+        this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1), this.GetItem(2)
+            .SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(!1), 0 === s.SlotState ? this.GetItem(0)
+            .SetUIActive(!0) : 2 === s.SlotState ? this.GetItem(1)
+            .SetUIActive(!0) : 1 === s.SlotState ? this.GetItem(2)
+            .SetUIActive(!0) : 3 === s.SlotState && this.GetItem(3)
+            .SetUIActive(!0)
     }
 }
 exports.VisionSlotItem = VisionSlotItem;

@@ -7,7 +7,9 @@ const TrapDefenseDefine_1 = require("../TrapDefenseDefine"),
 class TrapDefenseLevelModeData extends TrapDefenseLevelModeDataBase_1.TrapDefenseLevelModeDataBase {
     Init() {}
     GetDifficultyTypeList() {
-        return [TrapDefenseDefine_1.trapDefenseDifficultyLevelRecord[1], TrapDefenseDefine_1.trapDefenseDifficultyLevelRecord[2], TrapDefenseDefine_1.trapDefenseDifficultyLevelRecord[3]]
+        return [TrapDefenseDefine_1.trapDefenseDifficultyLevelRecord[1], TrapDefenseDefine_1
+            .trapDefenseDifficultyLevelRecord[2], TrapDefenseDefine_1.trapDefenseDifficultyLevelRecord[3]
+        ]
     }
     GetLevelDataListByDifficulty(a) {
         var e = this.LevelDataList.filter(e => e.IsDifficulty(a));

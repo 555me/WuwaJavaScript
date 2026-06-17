@@ -27,16 +27,20 @@ class MoraleBuffAddAreaItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Jdu(.3)
     }
     Ydu(t) {
-        this.GetSprite(2)?.SetUIActive(t)
+        this.GetSprite(2)
+            ?.SetUIActive(t)
     }
     zdu(t) {
-        this.GetText(1)?.ShowTextNew(t)
+        this.GetText(1)
+            ?.ShowTextNew(t)
     }
     Jdu(t) {
-        this.GetItem(0)?.SetAlpha(t)
+        this.GetItem(0)
+            ?.SetAlpha(t)
     }
     Uar(t) {
-        this.GetItem(3)?.SetUIActive(t)
+        this.GetItem(3)
+            ?.SetUIActive(t)
     }
 }
 exports.MoraleBuffAddAreaItem = MoraleBuffAddAreaItem;

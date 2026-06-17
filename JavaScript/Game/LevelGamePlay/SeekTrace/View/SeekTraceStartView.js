@@ -18,7 +18,9 @@ class SeekTraceStartView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Oid = new SeekTraceClawItem_1.SeekTraceClawItem, await this.Oid.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.Oid = new SeekTraceClawItem_1.SeekTraceClawItem, await this.Oid.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner())
     }
     OnStart() {
         TimerSystem_1.TimerSystem.Delay(() => {

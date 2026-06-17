@@ -19,7 +19,9 @@ class BattleSkillExtraEffectRhythmItem extends BattleSkillExtraEffectItem_1.Batt
         ]
     }
     OnStart() {
-        this.Gca = new BattleUiNiagaraItem_1.BattleUiNiagaraItem(this.GetUiNiagara(0)), 0 < this.ExtraEffectDuration && (this.Gca.Duration = this.ExtraEffectDuration * TimeUtil_1.TimeUtil.InverseMillisecond), super.OnStart()
+        this.Gca = new BattleUiNiagaraItem_1.BattleUiNiagaraItem(this.GetUiNiagara(0)), 0 < this
+            .ExtraEffectDuration && (this.Gca.Duration = this.ExtraEffectDuration * TimeUtil_1.TimeUtil
+                .InverseMillisecond), super.OnStart()
     }
     OnRefresh() {
         this.Gca?.Play()

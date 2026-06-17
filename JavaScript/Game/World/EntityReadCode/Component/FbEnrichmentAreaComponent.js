@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbEnrichmentAreaComponent = void 0;
 class FbEnrichmentAreaComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.GXh = !1, this.OXh = void 0, this.FXh = !1, this.NXh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.GXh = !1, this.OXh = void 0, this.FXh = !1, this
+            .NXh = void 0
     }
     static Create(t) {
         if (t) return new FbEnrichmentAreaComponent(t)

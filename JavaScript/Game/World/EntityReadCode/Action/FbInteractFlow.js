@@ -14,7 +14,8 @@ class FbInteractFlow {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Flow() {
-        return this.F_h || (this.F_h = !0, this.N_h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.flow())), this.N_h
+        return this.F_h || (this.F_h = !0, this.N_h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.flow())),
+            this.N_h
     }
 }
 exports.FbInteractFlow = FbInteractFlow;

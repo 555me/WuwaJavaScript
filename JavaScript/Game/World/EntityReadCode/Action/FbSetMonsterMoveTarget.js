@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSetMonsterMoveTarget = void 0;
 class FbSetMonsterMoveTarget {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Vvh = !1, this.jvh = 0, this.Hvh = !1, this.Wvh = void 0, this.Qvh = !1, this.Kvh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Vvh = !1, this.jvh = 0, this.Hvh = !1, this
+            .Wvh = void 0, this.Qvh = !1, this.Kvh = void 0
     }
     static Create(t) {
         if (t) return new FbSetMonsterMoveTarget(t)

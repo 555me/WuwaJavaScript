@@ -20,13 +20,19 @@ class AchievementSearchResultItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        void 0 === this.SGe && (this.SGe = new AchievementSearchDescItem_1.AchievementSearchDescItem(this.GetItem(0)), await this.SGe.Init()), void 0 === this.yGe && (this.yGe = new AchievementDataItem_1.AchievementDataItem, await this.yGe.Init(this.GetItem(1)))
+        void 0 === this.SGe && (this.SGe = new AchievementSearchDescItem_1.AchievementSearchDescItem(this
+            .GetItem(0)), await this.SGe.Init()), void 0 === this.yGe && (this.yGe =
+            new AchievementDataItem_1.AchievementDataItem, await this.yGe.Init(this.GetItem(1)))
     }
     GetUsingItem(e) {
-        return e.AchievementSearchGroupData ? this.GetItem(0).GetOwner() : e.AchievementData ? this.GetItem(1).GetOwner() : void 0
+        return e.AchievementSearchGroupData ? this.GetItem(0)
+            .GetOwner() : e.AchievementData ? this.GetItem(1)
+            .GetOwner() : void 0
     }
     Update(e, t) {
-        this.Data = e, this.SGe.SetActive(!1), this.yGe.SetActive(!1), e.AchievementSearchGroupData ? (this.SGe.SetActive(!0), this.SGe.Update(e)) : e.AchievementData && (this.yGe.SetActive(!0), this.yGe.RefreshUi(e.AchievementData))
+        this.Data = e, this.SGe.SetActive(!1), this.yGe.SetActive(!1), e.AchievementSearchGroupData ? (this.SGe
+            .SetActive(!0), this.SGe.Update(e)) : e.AchievementData && (this.yGe.SetActive(!0), this.yGe
+            .RefreshUi(e.AchievementData))
     }
     ClearItem() {
         this.Destroy()

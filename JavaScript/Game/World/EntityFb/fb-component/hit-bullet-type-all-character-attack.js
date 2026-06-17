@@ -11,10 +11,13 @@ class HitBulletTypeAllCharacterAttack {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHitBulletTypeAllCharacterAttack(t, e) {
-        return (e || new HitBulletTypeAllCharacterAttack).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HitBulletTypeAllCharacterAttack)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHitBulletTypeAllCharacterAttack(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HitBulletTypeAllCharacterAttack).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new HitBulletTypeAllCharacterAttack)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class HitBulletTypeAllCharacterAttack {
         return t.endObject()
     }
     static createHitBulletTypeAllCharacterAttack(t, e) {
-        return HitBulletTypeAllCharacterAttack.startHitBulletTypeAllCharacterAttack(t), HitBulletTypeAllCharacterAttack.addType(t, e), HitBulletTypeAllCharacterAttack.endHitBulletTypeAllCharacterAttack(t)
+        return HitBulletTypeAllCharacterAttack.startHitBulletTypeAllCharacterAttack(t),
+            HitBulletTypeAllCharacterAttack.addType(t, e), HitBulletTypeAllCharacterAttack
+            .endHitBulletTypeAllCharacterAttack(t)
     }
 }
 exports.HitBulletTypeAllCharacterAttack = HitBulletTypeAllCharacterAttack;

@@ -11,10 +11,12 @@ class CommonTipPrepareCountdown {
         return this.bb_pos = o, this.bb = t, this
     }
     static getRootAsCommonTipPrepareCountdown(o, t) {
-        return (t || new CommonTipPrepareCountdown).__init(o.readInt32(o.position()) + o.position(), o)
+        return (t || new CommonTipPrepareCountdown)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsCommonTipPrepareCountdown(o, t) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CommonTipPrepareCountdown).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CommonTipPrepareCountdown)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     type() {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class CommonTipPrepareCountdown {
         return o.endObject()
     }
     static createCommonTipPrepareCountdown(o, t) {
-        return CommonTipPrepareCountdown.startCommonTipPrepareCountdown(o), CommonTipPrepareCountdown.addType(o, t), CommonTipPrepareCountdown.endCommonTipPrepareCountdown(o)
+        return CommonTipPrepareCountdown.startCommonTipPrepareCountdown(o), CommonTipPrepareCountdown.addType(o, t),
+            CommonTipPrepareCountdown.endCommonTipPrepareCountdown(o)
     }
 }
 exports.CommonTipPrepareCountdown = CommonTipPrepareCountdown;

@@ -10,7 +10,8 @@ class NavigationChatPhraseToggle extends NavigationButton_1.NavigationButton {
     }
     get Proxy() {
         var t;
-        return this.ProxyInternal || (t = UiManager_1.UiManager.GetViewByName("PhoneMsgPanelViewBig")) && (this.ProxyInternal = t.GetProxy()), this.ProxyInternal
+        return this.ProxyInternal || (t = UiManager_1.UiManager.GetViewByName("PhoneMsgPanelViewBig")) && (this
+            .ProxyInternal = t.GetProxy()), this.ProxyInternal
     }
     OnNotifyFocusListener(t) {
         this.Proxy && !t && this.Proxy.SetChatSelectPanelBlackMarkEnable(!0)

@@ -39,11 +39,19 @@ class BattlePassUnlockView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam,
-            t = (this.ZOi = [], ConfigManager_1.ConfigManager.BattlePassConfig.GetBattlePassUnlockReward(e, this.ZOi), this.F2i = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.rOe), this.F2i.RefreshByData(this.ZOi), ConfigManager_1.ConfigManager.BattlePassConfig.GetBattlePassUnlock(e));
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.UnlockTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.UnlockText), this.GetItem(2).SetUIActive(1 === e), this.GetItem(3).SetUIActive(1 !== e)
+            t = (this.ZOi = [], ConfigManager_1.ConfigManager.BattlePassConfig.GetBattlePassUnlockReward(e, this
+                    .ZOi), this.F2i = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.rOe),
+                this.F2i.RefreshByData(this.ZOi), ConfigManager_1.ConfigManager.BattlePassConfig
+                .GetBattlePassUnlock(e));
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.UnlockTitle), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(5), t.UnlockText), this.GetItem(2)
+            .SetUIActive(1 === e), this.GetItem(3)
+            .SetUIActive(1 !== e)
     }
     OnBeforeDestroy() {
-        this.ZOi.length = 0, this.ZOi = void 0, this.F2i = void 0, 1 === this.OpenParam ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattlePassFirstUnlockAnime) : BattlePassController_1.BattlePassController.PopHighUnlockReward()
+        this.ZOi.length = 0, this.ZOi = void 0, this.F2i = void 0, 1 === this.OpenParam ? EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.BattlePassFirstUnlockAnime) : BattlePassController_1
+            .BattlePassController.PopHighUnlockReward()
     }
 }
 exports.BattlePassUnlockView = BattlePassUnlockView;

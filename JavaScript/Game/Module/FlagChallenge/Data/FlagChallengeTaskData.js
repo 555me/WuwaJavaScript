@@ -6,7 +6,8 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     ConfigManager_1 = require("../../../Manager/ConfigManager");
 class FlagChallengeTaskData {
     constructor(t) {
-        this.Id = void 0, this.TaskConfig = void 0, this.hTc = void 0, this.Zqf = 0, this._Tc = 0, this.Id = t, this.TaskConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetTaskConfig(t)
+        this.Id = void 0, this.TaskConfig = void 0, this.hTc = void 0, this.Zqf = 0, this._Tc = 0, this.Id = t, this
+            .TaskConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetTaskConfig(t)
     }
     Refresh(t) {
         this.hTc = t.H6n, this.Zqf = t.lMs, this._Tc = t.j6n
@@ -19,7 +20,8 @@ class FlagChallengeTaskData {
         return this.TaskConfig.RewardName
     }
     GetProgressText() {
-        return this.hTc === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning ? this.Zqf + "/" + this._Tc : this._Tc + "/" + this._Tc
+        return this.hTc === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning ? this.Zqf + "/" + this._Tc :
+            this._Tc + "/" + this._Tc
     }
     SetTaskStatus(t) {
         this.hTc = t

@@ -12,7 +12,9 @@ class FbSetExploreState {
     }
     get Config() {
         var e, t;
-        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), t = UnionExploreStateHelper_1.UnionExploreStateHelper.GetUnionExploreStateObject(e)) && (this.TAe = UnionExploreStateHelper_1.UnionExploreStateHelper.ReadUnionExploreState(e, this.FbDataInternal.config(t))), this.TAe
+        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), t = UnionExploreStateHelper_1
+            .UnionExploreStateHelper.GetUnionExploreStateObject(e)) && (this.TAe = UnionExploreStateHelper_1
+            .UnionExploreStateHelper.ReadUnionExploreState(e, this.FbDataInternal.config(t))), this.TAe
     }
 }
 exports.FbSetExploreState = FbSetExploreState;

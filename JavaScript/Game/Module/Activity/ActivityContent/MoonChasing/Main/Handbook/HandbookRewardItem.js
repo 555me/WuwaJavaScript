@@ -44,11 +44,16 @@ class HandbookRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetUiNiagara(6).SetAlpha(0), this.GetUiNiagara(6).SetUIActive(!0), this.GetUiNiagara(7).SetUIActive(!1)
+        this.GetUiNiagara(6)
+            .SetAlpha(0), this.GetUiNiagara(6)
+            .SetUIActive(!0), this.GetUiNiagara(7)
+            .SetUIActive(!1)
     }
     Refresh(e, t, r) {
         var s, e = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookRewardDataById(e);
-        e && (this.Pe = e, s = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookUnlockCount(), s = e.GetState(s), this.SetRewardGoalValue(s, e.Goal), this.RefreshRewardState(s, void 0 === this._7s))
+        e && (this.Pe = e, s = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookUnlockCount(), s = e
+            .GetState(s), this.SetRewardGoalValue(s, e.Goal), this.RefreshRewardState(s, void 0 === this
+                ._7s))
     }
     SetRewardGoalValue(t, r) {
         var s = [this.GetText(0), this.GetText(10), this.GetText(9)];
@@ -62,10 +67,14 @@ class HandbookRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         if (r.SetUIActive(!1), r.Deactivate(), e || this._7s !== t) {
             var s = [this.GetSprite(2), this.GetSprite(4), this.GetSprite(3)];
             for (let e = 0; e < s.length; e++) s[e].SetUIActive(e === t);
-            this.GetItem(8).SetUIActive(1 === t);
+            this.GetItem(8)
+                .SetUIActive(1 === t);
             var i = 0 === t ? REWARD_BACKGROUND_COLOR_UNFINISHED : REWARD_BACKGROUND_COLOR_FINISHED,
                 i = UE.Color.FromHex(i);
-            this.GetSprite(5).SetColor(i), this.GetUiNiagara(6).SetAlpha(1 === t ? 1 : 0), 2 !== t || e || (r.SetUIActive(!0), r.ActivateSystem(!0)), this._7s = t
+            this.GetSprite(5)
+                .SetColor(i), this.GetUiNiagara(6)
+                .SetAlpha(1 === t ? 1 : 0), 2 !== t || e || (r.SetUIActive(!0), r.ActivateSystem(!0)), this
+                ._7s = t
         }
     }
     e2t() {
@@ -83,7 +92,8 @@ class HandbookRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
         var s = {
             RewardLists: t,
-            MountItem: this.GetButton(1).RootUIComp,
+            MountItem: this.GetButton(1)
+                .RootUIComp,
             PosBias: new UE.Vector(0, Y_BIAS, 0)
         };
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshRewardPopUp, s)

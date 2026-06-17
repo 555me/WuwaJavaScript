@@ -30,23 +30,29 @@ class RewardExploreRecord extends UiPanelBase_1.UiPanelBase {
     Refresh(e) {
         var t = e.TitleTextId,
             i = !StringUtils_1.StringUtils.IsEmpty(t);
-        i && this.Ubt(t), this.mfi(i), this.Dfi(e.IsNewRecord), void 0 !== e.RecordRollingTo ? this.lsa(e.RecordRollingTo) : this.Lfi(e.Record)
+        i && this.Ubt(t), this.mfi(i), this.Dfi(e.IsNewRecord), void 0 !== e.RecordRollingTo ? this.lsa(e
+            .RecordRollingTo) : this.Lfi(e.Record)
     }
     Ubt(e) {
         var t = this.GetText(0);
         StringUtils_1.StringUtils.IsEmpty(e) || LguiUtil_1.LguiUtil.SetLocalTextNew(t, e)
     }
     mfi(e) {
-        this.GetText(0).SetUIActive(e)
+        this.GetText(0)
+            .SetUIActive(e)
     }
     Lfi(e) {
-        this.GetText(1).SetText(e)
+        this.GetText(1)
+            .SetText(e)
     }
     Dfi(e) {
-        this.GetItem(2).SetUIActive(e), e && (this.Hea || (this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)), this.Hea.PlayLevelSequenceByName("Start"))
+        this.GetItem(2)
+            .SetUIActive(e), e && (this.Hea || (this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this
+                .RootItem)), this.Hea.PlayLevelSequenceByName("Start"))
     }
     lsa(e) {
-        this.asa = UE.LTweenBPLibrary.IntTo(this.RootActor, (0, puerts_1.toManualReleaseDelegate)(this.hsa), 0, e, ROLLING_DURATION, 0, 2), this.asa.OnCompleteCallBack.Bind(this.Zna)
+        this.asa = UE.LTweenBPLibrary.IntTo(this.RootActor, (0, puerts_1.toManualReleaseDelegate)(this.hsa), 0,
+            e, ROLLING_DURATION, 0, 2), this.asa.OnCompleteCallBack.Bind(this.Zna)
     }
     n1a() {
         this.Hea?.StopCurrentSequence(), this.Hea = void 0

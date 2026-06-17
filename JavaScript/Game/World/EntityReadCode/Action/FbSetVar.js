@@ -12,11 +12,15 @@ class FbSetVar {
     }
     get VarLeft() {
         var e, t;
-        return !this.cCh && (this.cCh = !0, e = this.FbDataInternal.varLeftType(), t = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(e)) && (this.uCh = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(e, this.FbDataInternal.varLeft(t))), this.uCh
+        return !this.cCh && (this.cCh = !0, e = this.FbDataInternal.varLeftType(), t = UnionVarRefHelper_1
+            .UnionVarRefHelper.GetUnionVarRefObject(e)) && (this.uCh = UnionVarRefHelper_1.UnionVarRefHelper
+            .ReadUnionVarRef(e, this.FbDataInternal.varLeft(t))), this.uCh
     }
     get VarRight() {
         var e, t;
-        return !this.dCh && (this.dCh = !0, e = this.FbDataInternal.varRightType(), t = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(e)) && (this.mCh = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(e, this.FbDataInternal.varRight(t))), this.mCh
+        return !this.dCh && (this.dCh = !0, e = this.FbDataInternal.varRightType(), t = UnionVarRefHelper_1
+            .UnionVarRefHelper.GetUnionVarRefObject(e)) && (this.mCh = UnionVarRefHelper_1.UnionVarRefHelper
+            .ReadUnionVarRef(e, this.FbDataInternal.varRight(t))), this.mCh
     }
 }
 exports.FbSetVar = FbSetVar;

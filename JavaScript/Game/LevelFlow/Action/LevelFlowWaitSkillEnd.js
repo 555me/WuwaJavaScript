@@ -22,7 +22,9 @@ class LevelFlowWaitSkillEnd extends LevelFlowActionBase_1.LevelFlowActionBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd, this.bJe)
     }
     LogExecuteInfo() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], ["ActionName", this.constructor.name], ["EntityId", this.E0], ["SkillId", this.wmo])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], [
+            "ActionName", this.constructor.name
+        ], ["EntityId", this.E0], ["SkillId", this.wmo])
     }
 }
 exports.LevelFlowWaitSkillEnd = LevelFlowWaitSkillEnd;

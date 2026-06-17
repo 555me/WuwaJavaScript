@@ -13,12 +13,20 @@ class BulletLogicSummonRandom extends BulletLogicController_1.BulletLogicControl
     BulletLogicAction() {
         var e = this.Bullet.GetBulletInfo(),
             o = e.Attacker,
-            e = new UE.TransformDouble(e.GetActorRotation().ToUeRotator(), e.GetActorLocation().ToUeVector(), Vector_1.Vector.OneVectorDouble);
-        ControllerHolder_1.ControllerHolder.CreatureController.SummonRandomRequest(o.Id, this.LogicController.SummonIndex, e, this.LogicController.SkillId, this.LogicController.IsVisible)
+            e = new UE.TransformDouble(e.GetActorRotation()
+                .ToUeRotator(), e.GetActorLocation()
+                .ToUeVector(), Vector_1.Vector.OneVectorDouble);
+        ControllerHolder_1.ControllerHolder.CreatureController.SummonRandomRequest(o.Id, this.LogicController
+            .SummonIndex, e, this.LogicController.SkillId, this.LogicController.IsVisible)
     }
     OnBulletDestroy() {
         var e, o;
-        this.LogicController.DestroySummonOnDestroy && (o = (e = this.Bullet.GetBulletInfo().Attacker).GetComponent(0).GetSummonRandomEntityId(this.LogicController.SummonIndex)) && ControllerHolder_1.ControllerHolder.CreatureController.RemoveSummonEntityByServerIdRequest(this.LogicController.SkillId, e.Id, o)
+        this.LogicController.DestroySummonOnDestroy && (o = (e = this.Bullet.GetBulletInfo()
+                    .Attacker)
+                .GetComponent(0)
+                .GetSummonRandomEntityId(this.LogicController.SummonIndex)) && ControllerHolder_1
+            .ControllerHolder.CreatureController.RemoveSummonEntityByServerIdRequest(this.LogicController
+                .SkillId, e.Id, o)
     }
 }
 exports.BulletLogicSummonRandom = BulletLogicSummonRandom;

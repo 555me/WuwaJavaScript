@@ -16,7 +16,8 @@ class PackageCapacity {
         return this.z7 = t, this.J7 = a, this
     }
     static getRootAsPackageCapacity(t, a) {
-        return (a || new PackageCapacity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new PackageCapacity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     packageid() {
         var t = this.J7.__offset(this.z7, 4);

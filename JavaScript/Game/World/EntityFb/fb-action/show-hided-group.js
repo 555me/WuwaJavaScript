@@ -11,10 +11,12 @@ class ShowHidedGroup {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsShowHidedGroup(t, e) {
-        return (e || new ShowHidedGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ShowHidedGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsShowHidedGroup(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ShowHidedGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ShowHidedGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     groupKey(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ShowHidedGroup {
         return t.endObject()
     }
     static createShowHidedGroup(t, e, r) {
-        return ShowHidedGroup.startShowHidedGroup(t), ShowHidedGroup.addGroupKey(t, e), ShowHidedGroup.addDelayShow(t, r), ShowHidedGroup.endShowHidedGroup(t)
+        return ShowHidedGroup.startShowHidedGroup(t), ShowHidedGroup.addGroupKey(t, e), ShowHidedGroup.addDelayShow(
+            t, r), ShowHidedGroup.endShowHidedGroup(t)
     }
 }
 exports.ShowHidedGroup = ShowHidedGroup;

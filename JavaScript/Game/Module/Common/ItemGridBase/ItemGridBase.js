@@ -7,50 +7,71 @@ const Log_1 = require("../../../../Core/Common/Log"),
     LongPressButtonItem_1 = require("../Button/LongPressButtonItem");
 class ItemGridBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.mPt = new Map, this.dPt = new Set, this.CPt = new Set, this.uh1 = [], this.gPt = [], this.fPt = [], this.pPt = void 0, this.vPt = void 0, this.dh1 = void 0, this.LongPressButton = new LongPressButtonItem_1.LongPressButtonItem, this.IsHover = !1, this.IsSelected = !1, this.IsForceSelected = !1, this.MPt = !0, this.IsAnyComponentLoading = !1, this.UseFixedAsync = !1, this.AllComponentLoadedCallback = void 0, this.SPt = void 0, this.yPt = void 0, this.IPt = void 0, this.TPt = void 0, this.LPt = void 0, this.DPt = void 0, this.RPt = void 0, this.UPt = () => {
-            var t;
-            this.OnExtendTogglePress(), this.yPt && (t = {
-                MediumItemGrid: this,
-                State: this.GetItemGridExtendToggle().GetToggleState(),
-                Data: this.Data
-            }, this.yPt(t))
-        }, this.APt = () => {
-            var t;
-            this.OnExtendToggleRelease(), this.IPt && (t = {
-                MediumItemGrid: this,
-                State: this.GetItemGridExtendToggle().GetToggleState(),
-                Data: this.Data
-            }, this.IPt(t)), this.OnExtendToggleClicked(), this.TPt && (t = {
-                MediumItemGrid: this,
-                State: this.GetItemGridExtendToggle().GetToggleState(),
-                Data: this.Data
-            }, this.TPt(t))
-        }, this.PPt = t => {
-            this.OnExtendToggleStateChanged(t), this.SPt && (t = {
-                MediumItemGrid: this,
-                State: t,
-                Data: this.Data
-            }, this.SPt(t))
-        }, this.Lke = () => this.LPt ? this.LPt(this.Data, this.IsForceSelected, this.GetItemGridExtendToggle().GetToggleState()) : this.OnCanExecuteChange(), this.xPt = () => {
-            this.IsHover = !0
-        }, this.wPt = () => {
-            this.IsHover = !1
-        }, this.OnLongPressActivate = t => {
-            this.DPt && this.DPt(t, this, this.Data)
-        }, this.CanItemLongPressClick = () => !this.RPt || this.RPt(this, this.Data), this.RYu = (t, i) => {
-            i ? this.CPt.add(t) : this.CPt.delete(t)
-        }, this.BPt = t => {
-            this.UseFixedAsync || this.bPt(t), this.dPt.delete(t), 0 < this.dPt.size || (this.IsAnyComponentLoading = !1, this.RefreshComponentVisible(), this.RefreshComponentHierarchyIndex(), this.AllComponentLoadedCallback?.())
-        }
+        super(...arguments), this.Data = void 0, this.mPt = new Map, this.dPt = new Set, this.CPt = new Set,
+            this.uh1 = [], this.gPt = [], this.fPt = [], this.pPt = void 0, this.vPt = void 0, this.dh1 =
+            void 0, this.LongPressButton = new LongPressButtonItem_1.LongPressButtonItem, this.IsHover = !1,
+            this.IsSelected = !1, this.IsForceSelected = !1, this.MPt = !0, this.IsAnyComponentLoading = !1,
+            this.UseFixedAsync = !1, this.AllComponentLoadedCallback = void 0, this.SPt = void 0, this.yPt =
+            void 0, this.IPt = void 0, this.TPt = void 0, this.LPt = void 0, this.DPt = void 0, this.RPt =
+            void 0, this.UPt = () => {
+                var t;
+                this.OnExtendTogglePress(), this.yPt && (t = {
+                    MediumItemGrid: this,
+                    State: this.GetItemGridExtendToggle()
+                        .GetToggleState(),
+                    Data: this.Data
+                }, this.yPt(t))
+            }, this.APt = () => {
+                var t;
+                this.OnExtendToggleRelease(), this.IPt && (t = {
+                    MediumItemGrid: this,
+                    State: this.GetItemGridExtendToggle()
+                        .GetToggleState(),
+                    Data: this.Data
+                }, this.IPt(t)), this.OnExtendToggleClicked(), this.TPt && (t = {
+                    MediumItemGrid: this,
+                    State: this.GetItemGridExtendToggle()
+                        .GetToggleState(),
+                    Data: this.Data
+                }, this.TPt(t))
+            }, this.PPt = t => {
+                this.OnExtendToggleStateChanged(t), this.SPt && (t = {
+                    MediumItemGrid: this,
+                    State: t,
+                    Data: this.Data
+                }, this.SPt(t))
+            }, this.Lke = () => this.LPt ? this.LPt(this.Data, this.IsForceSelected, this
+                .GetItemGridExtendToggle()
+                .GetToggleState()) : this.OnCanExecuteChange(), this.xPt = () => {
+                this.IsHover = !0
+            }, this.wPt = () => {
+                this.IsHover = !1
+            }, this.OnLongPressActivate = t => {
+                this.DPt && this.DPt(t, this, this.Data)
+            }, this.CanItemLongPressClick = () => !this.RPt || this.RPt(this, this.Data), this.RYu = (t, i) => {
+                i ? this.CPt.add(t) : this.CPt.delete(t)
+            }, this.BPt = t => {
+                this.UseFixedAsync || this.bPt(t), this.dPt.delete(t), 0 < this.dPt.size || (this
+                    .IsAnyComponentLoading = !1, this.RefreshComponentVisible(), this
+                    .RefreshComponentHierarchyIndex(), this.AllComponentLoadedCallback?.())
+            }
     }
     Initialize(t) {
         t && this.CreateThenShowByActor(t)
     }
     OnStartImplement() {
-        this.pPt = this.OnSetTopAdditionItem(), this.vPt = this.OnSetBottomAdditionItem(), this.dh1 = this.OnSetUnderTextAdditionItem(), this.LongPressButton.Initialize(this.GetItemGridExtendToggle(), this.OnLongPressActivate, this.UPt, this.APt), this.LongPressButton.SetTickConditionDelegate(this.CanItemLongPressClick), this.AddEvents()
+        this.pPt = this.OnSetTopAdditionItem(), this.vPt = this.OnSetBottomAdditionItem(), this.dh1 = this
+            .OnSetUnderTextAdditionItem(), this.LongPressButton.Initialize(this.GetItemGridExtendToggle(), this
+                .OnLongPressActivate, this.UPt, this.APt), this.LongPressButton.SetTickConditionDelegate(this
+                .CanItemLongPressClick), this.AddEvents()
     }
     OnBeforeDestroyImplement() {
-        this.pPt = void 0, this.vPt = void 0, this.dh1 = void 0, this.uh1.length = 0, this.gPt.length = 0, this.fPt.length = 0, this.LongPressButton?.Clear(), this.LongPressButton = void 0, this.IsAnyComponentLoading = !1, this.UnBindOnExtendTogglePress(), this.UnBindOnExtendToggleRelease(), this.UnBindOnExtendToggleStateChanged(), this.UnBindOnExtendToggleClicked(), this.UnBindOnCanExecuteChange(), this.UnBindLongPress(), this.UnBindComponentEvents(), this.ClearVisibleComponent(), this.ClearItemGridComponents(), this.RemoveEvents()
+        this.pPt = void 0, this.vPt = void 0, this.dh1 = void 0, this.uh1.length = 0, this.gPt.length = 0, this
+            .fPt.length = 0, this.LongPressButton?.Clear(), this.LongPressButton = void 0, this
+            .IsAnyComponentLoading = !1, this.UnBindOnExtendTogglePress(), this.UnBindOnExtendToggleRelease(),
+            this.UnBindOnExtendToggleStateChanged(), this.UnBindOnExtendToggleClicked(), this
+            .UnBindOnCanExecuteChange(), this.UnBindLongPress(), this.UnBindComponentEvents(), this
+            .ClearVisibleComponent(), this.ClearItemGridComponents(), this.RemoveEvents()
     }
     OnSetUnderTextAdditionItem() {
         Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 75, "没有实现OnSetUnderTextAdditionItem")
@@ -66,11 +87,13 @@ class ItemGridBase extends UiPanelBase_1.UiPanelBase {
     }
     AddEvents() {
         var t = this.GetItemGridExtendToggle();
-        t.OnStateChange.Add(this.PPt), t.CanExecuteChange.Bind(this.Lke), t.OnHover.Add(this.xPt), t.OnUnHover.Add(this.wPt), this.OnAddEvents()
+        t.OnStateChange.Add(this.PPt), t.CanExecuteChange.Bind(this.Lke), t.OnHover.Add(this.xPt), t.OnUnHover
+            .Add(this.wPt), this.OnAddEvents()
     }
     RemoveEvents() {
         var t = this.GetItemGridExtendToggle();
-        t.OnStateChange.Remove(this.PPt), t.CanExecuteChange.Unbind(), t.OnHover.Remove(this.xPt), t.OnUnHover.Remove(this.wPt), this.OnRemoveEvents()
+        t.OnStateChange.Remove(this.PPt), t.CanExecuteChange.Unbind(), t.OnHover.Remove(this.xPt), t.OnUnHover
+            .Remove(this.wPt), this.OnRemoveEvents()
     }
     UnBindComponentEvents() {}
     OnAddEvents() {}
@@ -84,11 +107,13 @@ class ItemGridBase extends UiPanelBase_1.UiPanelBase {
     }
     SetSelected(t, i = !1) {
         var s = this.GetItemGridExtendToggle();
-        t ? i ? s.SetToggleStateForce(1, !1) : s.SetToggleState(1, !1) : i ? s.SetToggleStateForce(0, !1) : s.SetToggleState(0, !1), this.IsSelected = t, this.IsForceSelected = i
+        t ? i ? s.SetToggleStateForce(1, !1) : s.SetToggleState(1, !1) : i ? s.SetToggleStateForce(0, !1) : s
+            .SetToggleState(0, !1), this.IsSelected = t, this.IsForceSelected = i
     }
     SetExtendToggleEnable(t, i = !1) {
         var s;
-        this.MPt === t && !i || (this.MPt = t, s = this.GetItemGridExtendToggle(), t ? this.SetSelected(this.IsSelected, i) : s.SetToggleState(2))
+        this.MPt === t && !i || (this.MPt = t, s = this.GetItemGridExtendToggle(), t ? this.SetSelected(this
+            .IsSelected, i) : s.SetToggleState(2))
     }
     BindOnExtendTogglePress(t) {
         this.yPt = t
@@ -128,7 +153,8 @@ class ItemGridBase extends UiPanelBase_1.UiPanelBase {
     }
     RefreshComponent(t, i, s) {
         let e = this.GetItemGridComponent(t);
-        return void 0 === s ? (e?.SetActive(!1), this.CPt.delete(e)) : (e = !e && i ? this.qPt(t) : e) && (e.Refresh(s), this.GPt(e), this.UseFixedAsync || e.IsCreating || this.bPt(e)), e
+        return void 0 === s ? (e?.SetActive(!1), this.CPt.delete(e)) : (e = !e && i ? this.qPt(t) : e) && (e
+            .Refresh(s), this.GPt(e), this.UseFixedAsync || e.IsCreating || this.bPt(e)), e
     }
     bPt(t) {
         t.IsShowOrShowing ? this.CPt.add(t) : this.CPt.delete(t)
@@ -139,7 +165,8 @@ class ItemGridBase extends UiPanelBase_1.UiPanelBase {
     qPt(t) {
         var i = this.mPt.get(t);
         if (!i) {
-            switch ((i = new t).GetLayoutLevel()) {
+            switch ((i = new t)
+                .GetLayoutLevel()) {
                 case 0:
                     i.Initialize(this.pPt, this.UseFixedAsync);
                     break;
@@ -149,7 +176,9 @@ class ItemGridBase extends UiPanelBase_1.UiPanelBase {
                 case 2:
                     i.Initialize(this.dh1, this.UseFixedAsync)
             }
-            this.UseFixedAsync && (i.OnComponentVisibleChanged = this.RYu), this.mPt.set(t, i), this.dPt.add(i), this.IsAnyComponentLoading = !0, i.Load().then(this.BPt, () => {})
+            this.UseFixedAsync && (i.OnComponentVisibleChanged = this.RYu), this.mPt.set(t, i), this.dPt.add(i),
+                this.IsAnyComponentLoading = !0, i.Load()
+                .then(this.BPt, () => {})
         }
         return i
     }
@@ -192,13 +221,15 @@ class ItemGridBase extends UiPanelBase_1.UiPanelBase {
         for (const t of this.mPt.values()) t.SetActive(!1)
     }
     SetItemGridComponentVisible(t, i) {
-        this.mPt.get(t)?.SetActive(i)
+        this.mPt.get(t)
+            ?.SetActive(i)
     }
     ClearItemGridComponents() {
         this.mPt.clear(), this.dPt.clear(), this.ClearComponentList()
     }
     SetToggleInteractive(t) {
-        this.GetItemGridExtendToggle().SetSelfInteractive(t)
+        this.GetItemGridExtendToggle()
+            .SetSelfInteractive(t)
     }
     SetUseFixedAsync(t) {
         this.UseFixedAsync = t

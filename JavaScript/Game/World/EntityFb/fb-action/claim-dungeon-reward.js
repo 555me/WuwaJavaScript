@@ -11,10 +11,12 @@ class ClaimDungeonReward {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsClaimDungeonReward(e, t) {
-        return (t || new ClaimDungeonReward).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ClaimDungeonReward)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsClaimDungeonReward(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ClaimDungeonReward).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ClaimDungeonReward)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static startClaimDungeonReward(e) {
         e.startObject(0)

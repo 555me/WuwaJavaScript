@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckEntityHasSceneItemAttributeTag = void 0;
 class FbCheckEntityHasSceneItemAttributeTag {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.wJh = !1, this.PJh = void 0, this.a_h = !1, this.I9o = 0, this.UJh = !1, this.DJh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.wJh = !1, this.PJh = void 0, this.a_h = !1,
+            this.I9o = 0, this.UJh = !1, this.DJh = void 0
     }
     static Create(t) {
         if (t) return new FbCheckEntityHasSceneItemAttributeTag(t)

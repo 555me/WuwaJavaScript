@@ -12,10 +12,12 @@ class MovementPointHook {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsMovementPointHook(t, o) {
-        return (o || new MovementPointHook).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new MovementPointHook)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMovementPointHook(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new MovementPointHook).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new MovementPointHook)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class MovementPointHook {
     }
     hookActions(t, o) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (o || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (o || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     hookActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -31,7 +34,8 @@ class MovementPointHook {
     }
     exitHookActions(t, o) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (o || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (o || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     exitHookActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -39,7 +43,8 @@ class MovementPointHook {
     }
     finishActions(t, o) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (o || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (o || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     finishActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -88,7 +93,9 @@ class MovementPointHook {
         return t.endObject()
     }
     static createMovementPointHook(t, o, i, s, e) {
-        return MovementPointHook.startMovementPointHook(t), MovementPointHook.addType(t, o), MovementPointHook.addHookActions(t, i), MovementPointHook.addExitHookActions(t, s), MovementPointHook.addFinishActions(t, e), MovementPointHook.endMovementPointHook(t)
+        return MovementPointHook.startMovementPointHook(t), MovementPointHook.addType(t, o), MovementPointHook
+            .addHookActions(t, i), MovementPointHook.addExitHookActions(t, s), MovementPointHook.addFinishActions(t,
+                e), MovementPointHook.endMovementPointHook(t)
     }
 }
 exports.MovementPointHook = MovementPointHook;

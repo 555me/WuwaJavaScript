@@ -12,7 +12,9 @@ const UE = require("ue"),
     RoleVisionCommonItem_1 = require("./RoleVisionCommonItem");
 class RoleVisionDragHeadItem extends RoleVisionCommonItem_1.RoleVisionCommonItem {
     constructor() {
-        super(...arguments), this.ClickFunction = void 0, this.bxt = void 0, this.wYe = void 0, this.wCo = !1, this.BCo = 0, this.SPe = void 0, this.bCo = "", this.qCo = void 0, this.nZ_ = void 0, this.Yl_ = !0, this.Lke = () => !1
+        super(...arguments), this.ClickFunction = void 0, this.bxt = void 0, this.wYe = void 0, this.wCo = !1,
+            this.BCo = 0, this.SPe = void 0, this.bCo = "", this.qCo = void 0, this.nZ_ = void 0, this.Yl_ = !0,
+            this.Lke = () => !1
     }
     GetPlusItem() {
         return this.GetItem(6)
@@ -61,45 +63,72 @@ class RoleVisionDragHeadItem extends RoleVisionCommonItem_1.RoleVisionCommonItem
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(7)), t.push(this.bxt.Init()), this.wYe = new CommonWarningItem_1.CommonWarningItem, t.push(this.wYe.CreateByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(t)
+        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(7)), t.push(this.bxt.Init()),
+            this.wYe = new CommonWarningItem_1.CommonWarningItem, t.push(this.wYe.CreateByActorAsync(this
+                .GetItem(16)
+                .GetOwner())), await Promise.all(t)
     }
     SetAniLightState(t) {
-        this.GetItem(11).SetUIActive(t)
+        this.GetItem(11)
+            .SetUIActive(t)
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(8).SetUIActive(!1);
-        this.GetExtendToggle(0).CanExecuteChange.Bind(() => this.Lke())
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(8)
+            .SetUIActive(!1);
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(() => this.Lke())
     }
     OnSetClickCallBack(t) {
         this.ClickFunction = t
     }
     OnDragBegin() {
-        this.bxt.GetRootItem().SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.GetItem(14)?.SetUIActive(!1), this.GCo(!0)
+        this.bxt.GetRootItem()
+            .SetUIActive(!1), this.GetItem(4)
+            .SetUIActive(!1), this.GetItem(14)
+            ?.SetUIActive(!1), this.GCo(!0)
     }
     OnDragEnd() {
-        this.bxt.GetRootItem().SetUIActive(!0), this.GCo(!1)
+        this.bxt.GetRootItem()
+            .SetUIActive(!0), this.GCo(!1)
     }
     OnUpdateItem(t) {
         var i;
-        t && (this.GetText(5).SetText(t.GetCost().toString()), i = t.GetFetterGroupConfig(), this.bxt.Update(i)), this.NCo(), this.OCo(t), this.kCo(t), this.Ovt(), this.K8e(t), this.GCo(void 0 === t), this.Olt(t), this.GetItem(12)?.SetUIActive(!1), this.GvC(t)
+        t && (this.GetText(5)
+                .SetText(t.GetCost()
+                    .toString()), i = t.GetFetterGroupConfig(), this.bxt.Update(i)), this.NCo(), this.OCo(t),
+            this.kCo(t), this.Ovt(), this.K8e(t), this.GCo(void 0 === t), this.Olt(t), this.GetItem(12)
+            ?.SetUIActive(!1), this.GvC(t)
     }
     Olt(t) {
-        t && this.Yl_ && (t = t.GetPhantomLevel(), this.GetItem(14)?.SetUIActive(!0), this.GetText(15)?.SetText("+" + t.toString()))
+        t && this.Yl_ && (t = t.GetPhantomLevel(), this.GetItem(14)
+            ?.SetUIActive(!0), this.GetText(15)
+            ?.SetText("+" + t.toString()))
     }
     GCo(t) {
-        this.GetItem(10)?.SetUIActive(t), this.GetItem(13)?.SetUIActive(t)
+        this.GetItem(10)
+            ?.SetUIActive(t), this.GetItem(13)
+            ?.SetUIActive(t)
     }
     kCo(t) {
-        this.GetItem(9).SetUIActive(void 0 !== t)
+        this.GetItem(9)
+            .SetUIActive(void 0 !== t)
     }
     NCo() {
-        !this.AnimationState && this.CurrentData ? (this.GetItem(4).SetUIActive(!0), this.bxt.GetRootItem().SetUIActive(!0), this.Yl_ && this.GetItem(14)?.SetUIActive(!0)) : (this.bxt.GetRootItem().SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.GetItem(14)?.SetUIActive(!1))
+        !this.AnimationState && this.CurrentData ? (this.GetItem(4)
+            .SetUIActive(!0), this.bxt.GetRootItem()
+            .SetUIActive(!0), this.Yl_ && this.GetItem(14)
+            ?.SetUIActive(!0)) : (this.bxt.GetRootItem()
+            .SetUIActive(!1), this.GetItem(4)
+            .SetUIActive(!1), this.GetItem(14)
+            ?.SetUIActive(!1))
     }
     OnScrollToScrollViewEvent() {
-        this.GetItem(12)?.SetUIActive(!0), this.GCo(!1)
+        this.GetItem(12)
+            ?.SetUIActive(!0), this.GCo(!1)
     }
     OnRemoveFromScrollViewEvent() {
-        this.GetItem(12)?.SetUIActive(!1), this.GCo(!0)
+        this.GetItem(12)
+            ?.SetUIActive(!1), this.GCo(!0)
     }
     OnChangeAnimationState() {
         this.NCo()
@@ -115,21 +144,40 @@ class RoleVisionDragHeadItem extends RoleVisionCommonItem_1.RoleVisionCommonItem
     }
     K8e(t) {
         var i;
-        !this.RoleData || this.RoleData.IsTrialRole() ? this.GetItem(8)?.SetUIActive(!1) : !this.wCo && this.NeedRedDot && void 0 === t ? (this.wCo = !0, RedDotController_1.RedDotController.BindRedDot("VisionGridRedDot", this.GetItem(8), void 0, this.RoleData.GetRoleId()), this.BCo = 0, this.nZ_ = this.RoleData) : !this.wCo && this.NeedRedDot && t && (this.wCo = !0, i = t.GetIncrId(), RedDotController_1.RedDotController.BindRedDot("IdentifyTab", this.GetItem(8), void 0, i), this.BCo = 1, this.qCo = t)
+        !this.RoleData || this.RoleData.IsTrialRole() ? this.GetItem(8)
+            ?.SetUIActive(!1) : !this.wCo && this.NeedRedDot && void 0 === t ? (this.wCo = !0,
+                RedDotController_1.RedDotController.BindRedDot("VisionGridRedDot", this.GetItem(8), void 0, this
+                    .RoleData.GetRoleId()), this.BCo = 0, this.nZ_ = this.RoleData) : !this.wCo && this
+            .NeedRedDot && t && (this.wCo = !0, i = t.GetIncrId(), RedDotController_1.RedDotController
+                .BindRedDot("IdentifyTab", this.GetItem(8), void 0, i), this.BCo = 1, this.qCo = t)
     }
     Ovt() {
-        this.wCo && (this.wCo = !1, 0 === this.BCo ? RedDotController_1.RedDotController.UnBindGivenUi("VisionGridRedDot", this.GetItem(8), this.nZ_.GetRoleId()) : RedDotController_1.RedDotController.UnBindGivenUi("IdentifyTab", this.GetItem(8), this.qCo?.GetIncrId()))
+        this.wCo && (this.wCo = !1, 0 === this.BCo ? RedDotController_1.RedDotController.UnBindGivenUi(
+                "VisionGridRedDot", this.GetItem(8), this.nZ_.GetRoleId()) : RedDotController_1
+            .RedDotController.UnBindGivenUi("IdentifyTab", this.GetItem(8), this.qCo?.GetIncrId()))
     }
     OCo(t) {
-        void 0 !== t ? (t = t.GetQuality(), t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityBgSprite(t), this.SetSpriteByPath(t, this.GetSprite(3), !1)) : (t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityBgSprite(0), this.SetSpriteByPath(t, this.GetSprite(3), !1))
+        void 0 !== t ? (t = t.GetQuality(), t = ConfigManager_1.ConfigManager.PhantomBattleConfig
+            .GetPhantomQualityBgSprite(t), this.SetSpriteByPath(t, this.GetSprite(3), !1)) : (t =
+            ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityBgSprite(0), this
+            .SetSpriteByPath(t, this.GetSprite(3), !1))
     }
     GvC(t) {
         var i, e, s = this.RoleData?.GetRoleId();
-        if (t && s && 1 === this.Source) return t = t.GetIncrId(), (i = !(e = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo).GetPhantomCanUse(t, s)) && (e = e.GetPhantomOccupyRoleId(t, s), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), this.wYe?.SetWarningIcon(t.Card), this.wYe?.SetLocalTextNew("WheelTower_Occupy_Tip")), this.wYe?.SetUiActive(i && this.NeedShowOccupyDetail), void this.GetItem(17)?.SetUIActive(i && !this.NeedShowOccupyDetail);
-        this.wYe?.SetUiActive(!1), this.GetItem(17)?.SetUIActive(!1)
+        if (t && s && 1 === this.Source) return t = t.GetIncrId(), (i = !(e = ModelManager_1.ModelManager
+                    .WheelTowerModel.SelectedEnergyInfo)
+                .GetPhantomCanUse(t, s)) && (e = e.GetPhantomOccupyRoleId(t, s), t = ConfigManager_1
+                .ConfigManager.RoleConfig.GetRoleConfig(e), this.wYe?.SetWarningIcon(t.Card), this.wYe
+                ?.SetLocalTextNew("WheelTower_Occupy_Tip")), this.wYe?.SetUiActive(i && this
+                .NeedShowOccupyDetail), void this.GetItem(17)
+            ?.SetUIActive(i && !this.NeedShowOccupyDetail);
+        this.wYe?.SetUiActive(!1), this.GetItem(17)
+            ?.SetUIActive(!1)
     }
     OnResetPosition() {
-        this.GetDragComponent()?.RootUIComp.SetAsLastHierarchy(), "HighLight" === this.bCo ? (this.PlaySequence("Normal"), this.SPe.StopCurrentSequence(!1, !0)) : this.bCo = "Normal", this.AnimationState = !1, this.NCo()
+        this.GetDragComponent()
+            ?.RootUIComp.SetAsLastHierarchy(), "HighLight" === this.bCo ? (this.PlaySequence("Normal"), this.SPe
+                .StopCurrentSequence(!1, !0)) : this.bCo = "Normal", this.AnimationState = !1, this.NCo()
     }
     OnBeforeClearComponent() {
         this.Ovt()

@@ -25,7 +25,11 @@ class WheelTowerCoverRecordResetBossItem extends UiPanelBase_1.UiPanelBase {
             e = i.BossWave,
             i = i.NeedChallengeBossWaveNum,
             e = StringUtils_1.StringUtils.Format("{0}/{1}", e.toString(), i.toString());
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTowerEndlessFinishedNum", s.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTowerEndlessFinishedNum", t.toString()), this.GetText(2).SetText(r), this.GetText(4).SetText(e)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTowerEndlessFinishedNum", s.toString()),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTowerEndlessFinishedNum", t.toString()),
+            this.GetText(2)
+            .SetText(r), this.GetText(4)
+            .SetText(e)
     }
 }
 exports.WheelTowerCoverRecordResetBossItem = WheelTowerCoverRecordResetBossItem;

@@ -10,8 +10,10 @@ const UE = require("ue"),
     ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 class SolarSpeedRolePanelBase extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.DataCache = void 0, this.RoleItem = void 0, this.HandleOnClickFunction = () => {
-            void 0 !== this.DataCache?.PlayerId && ActivityControllerHolder_1.ActivityControllerHolder.ActivitySolarSpeedController.HandleClickPlayerInResultView(this.DataCache.PlayerId)
+        super(...arguments), this.DataCache = void 0, this.RoleItem = void 0, this.HandleOnClickFunction =
+    () => {
+            void 0 !== this.DataCache?.PlayerId && ActivityControllerHolder_1.ActivityControllerHolder
+                .ActivitySolarSpeedController.HandleClickPlayerInResultView(this.DataCache.PlayerId)
         }
     }
     OnRegisterComponent() {
@@ -40,27 +42,40 @@ class SolarSpeedRolePanelBase extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.RoleItem = new SolarSpeedRoleIconPanel, await this.RoleItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.RoleItem = new SolarSpeedRoleIconPanel, await this.RoleItem.CreateThenShowByActorAsync(this
+            .GetItem(2)
+            .GetOwner())
     }
     slc(t) {
         var e = this.GetTexture(8);
-        t && !StringUtils_1.StringUtils.IsBlank(t) ? (e.SetUIActive(!0), this.SetTextureByPath(t, e)) : e.SetUIActive(!1)
+        t && !StringUtils_1.StringUtils.IsBlank(t) ? (e.SetUIActive(!0), this.SetTextureByPath(t, e)) : e
+            .SetUIActive(!1)
     }
     Refresh(t, e, i) {
-        this.DataCache = t, this.RoleItem.Refresh(t.IconData), this.GetButton(7)?.RootUIComp.SetUIActive(t.IsAddButtonAvailable), this.GetItem(10)?.SetUIActive(!1);
+        this.DataCache = t, this.RoleItem.Refresh(t.IconData), this.GetButton(7)
+            ?.RootUIComp.SetUIActive(t.IsAddButtonAvailable), this.GetItem(10)
+            ?.SetUIActive(!1);
         var s = UE.Color.FromHex(t.MedalColorHex),
-            s = (this.GetTexture(0)?.SetColor(s), UE.Color.FromHex(t.FxColorHex));
-        this.GetUiNiagara(9)?.SetColor(s), this.SetTextureByPath(t.BgPath, this.GetTexture(1)), this.slc(t.MedalTexturePath), this.TrySetSpriteByPath(t.PlayerIndexIconPath, this.GetSprite(3), !1), this.GetText(6)?.SetText(t.NameText), this.OnRefresh(t)
+            s = (this.GetTexture(0)
+                ?.SetColor(s), UE.Color.FromHex(t.FxColorHex));
+        this.GetUiNiagara(9)
+            ?.SetColor(s), this.SetTextureByPath(t.BgPath, this.GetTexture(1)), this.slc(t.MedalTexturePath),
+            this.TrySetSpriteByPath(t.PlayerIndexIconPath, this.GetSprite(3), !1), this.GetText(6)
+            ?.SetText(t.NameText), this.OnRefresh(t)
     }
     RefreshAddFriendByPlayerIdExternal(t) {
         var e = this.DataCache;
-        void 0 !== e && t === e.PlayerId && e.IsAddButtonAvailable && (this.GetItem(10)?.SetUIActive(!0), this.GetButton(7)?.RootUIComp.SetUIActive(!1))
+        void 0 !== e && t === e.PlayerId && e.IsAddButtonAvailable && (this.GetItem(10)
+            ?.SetUIActive(!0), this.GetButton(7)
+            ?.RootUIComp.SetUIActive(!1))
     }
     SetFriendItemState(t) {
-        this.GetItem(17)?.SetUIActive(t)
+        this.GetItem(17)
+            ?.SetUIActive(t)
     }
     OnRefresh(t) {
-        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), t.DescTextId), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(4), t.TitleTextId)
+        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), t.DescTextId), LguiUtil_1.LguiUtil
+            .TrySetLocalTextNew(this.GetText(4), t.TitleTextId)
     }
 }
 exports.SolarSpeedRolePanelBase = SolarSpeedRolePanelBase;

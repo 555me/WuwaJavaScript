@@ -12,10 +12,12 @@ class RoleLevel {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRoleLevel(e, t) {
-        return (t || new RoleLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RoleLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRoleLevel(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RoleLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RoleLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class RoleLevel {
         return e.endObject()
     }
     static createRoleLevel(e, t, i, l) {
-        return RoleLevel.startRoleLevel(e), RoleLevel.addType(e, t), RoleLevel.addOptionType(e, i), RoleLevel.addOption(e, l), RoleLevel.endRoleLevel(e)
+        return RoleLevel.startRoleLevel(e), RoleLevel.addType(e, t), RoleLevel.addOptionType(e, i), RoleLevel
+            .addOption(e, l), RoleLevel.endRoleLevel(e)
     }
 }
 exports.RoleLevel = RoleLevel;

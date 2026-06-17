@@ -14,7 +14,8 @@ const UE = require("ue"),
 class CoopActivityView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.Data = void 0, this.GeneralInfo = void 0, this.uuf = void 0, this.wNe = e => {
-            e === this.Data?.Id && (this.GeneralInfo?.SetFunctionRedDotVisible(this.Data.IsAnyRoleHasRedDot() || this.Data.IsHasCoopSpRewardRedDot()), this.Kwn())
+            e === this.Data?.Id && (this.GeneralInfo?.SetFunctionRedDotVisible(this.Data
+            .IsAnyRoleHasRedDot() || this.Data.IsHasCoopSpRewardRedDot()), this.Kwn())
         }, this.eje = () => {
             UiManager_1.UiManager.OpenView("CoopEntranceView", this.Data)
         }, this.YDo = () => {
@@ -36,12 +37,24 @@ class CoopActivityView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [],
-            e = (this.GeneralInfo = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.uuf = new CoopEntranceView_1.CoopRewardButton, this.uuf.ClickCallback = this.YDo, this.GeneralInfo.SetData(this.Data), this.GeneralInfo.SetClickFunc(this.eje), e.push(this.uuf.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), e.push(this.GeneralInfo.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e), ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()),
+            e = (this.GeneralInfo = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.uuf =
+                new CoopEntranceView_1.CoopRewardButton, this.uuf.ClickCallback = this.YDo, this.GeneralInfo
+                .SetData(this.Data), this.GeneralInfo.SetClickFunc(this.eje), e.push(this.uuf
+                    .CreateThenShowByActorAsync(this.GetItem(5)
+                        .GetOwner())), e.push(this.GeneralInfo.CreateThenShowByActorAsync(this.GetItem(0)
+                    .GetOwner())), await Promise.all(e), ModelManager_1.ModelManager.PlayerInfoModel
+                .GetPlayerGender()),
             e = 0 === e;
-        this.GetItem(3)?.SetUIActive(e), this.GetItem(1)?.SetUIActive(!e), this.GetItem(4)?.SetUIActive(e), this.GetItem(2)?.SetUIActive(!e)
+        this.GetItem(3)
+            ?.SetUIActive(e), this.GetItem(1)
+            ?.SetUIActive(!e), this.GetItem(4)
+            ?.SetUIActive(e), this.GetItem(2)
+            ?.SetUIActive(!e)
     }
     OnBeforeShow() {
-        this.GeneralInfo?.SetBtnText(CoopDefines_1.COOP_ROLE_TRACKING_TASK), this.GeneralInfo?.SetFunctionRedDotVisible(this.Data.IsAnyRoleHasRedDot() || this.Data.IsHasCoopSpRewardRedDot()), this.Kwn()
+        this.GeneralInfo?.SetBtnText(CoopDefines_1.COOP_ROLE_TRACKING_TASK), this.GeneralInfo
+            ?.SetFunctionRedDotVisible(this.Data.IsAnyRoleHasRedDot() || this.Data.IsHasCoopSpRewardRedDot()),
+            this.Kwn()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)

@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(i, l, e, a) {
+var __decorate = this && this.__decorate || function (i, l, e, a) {
     var S, t = arguments.length,
         c = t < 3 ? l : null === a ? a = Object.getOwnPropertyDescriptor(l, e) : a;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) c = Reflect.decorate(i, l, e, a);
     else
-        for (var r = i.length - 1; 0 <= r; r--)(S = i[r]) && (c = (t < 3 ? S(c) : 3 < t ? S(l, e, c) : S(l, e)) || c);
+        for (var r = i.length - 1; 0 <= r; r--)(S = i[r]) && (c = (t < 3 ? S(c) : 3 < t ? S(l, e, c) : S(l, e)) ||
+            c);
     return 3 < t && c && Object.defineProperty(l, e, c), c
 };
 Object.defineProperty(exports, "__esModule", {
@@ -57,10 +58,16 @@ let CharacterSpecialSkillComponent = class CharacterSpecialSkillComponent extend
     OnStart() {
         var i = this.Entity.GetComponent(0);
         let l = i.GetPbDataId();
-        if (i?.IsRole()) l && l > RoleDefine_1.ROBOT_DATA_MIN_ID && ConfigManager_1.ConfigManager.RoleConfig && ((e = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(l)) ? l = e.ParentId : CombatLog_1.CombatLog.Error("Skill", this.Entity, "无法找到试用角色数据", ["pbDataId", l]));
+        if (i?.IsRole()) l && l > RoleDefine_1.ROBOT_DATA_MIN_ID && ConfigManager_1.ConfigManager.RoleConfig &&
+            ((e = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(l)) ? l = e.ParentId : CombatLog_1
+                .CombatLog.Error("Skill", this.Entity, "无法找到试用角色数据", ["pbDataId", l]));
         else if (i?.IsMonster()) {
             if (i.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.lTs) return !0;
-            i.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n && ((e = ModelManager_1.ModelManager.CreatureModel.GetEntityData(i.GetPbDataId())) ? (i = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e.BlueprintType)) ? l = i.Id : CombatLog_1.CombatLog.Error("Skill", this.Entity, "无法找到templateData", ["pbDataId", l]) : CombatLog_1.CombatLog.Error("Skill", this.Entity, "无法找到entityData", ["pbDataId", l]))
+            i.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n && ((e = ModelManager_1.ModelManager
+                    .CreatureModel.GetEntityData(i.GetPbDataId())) ? (i = ModelManager_1.ModelManager
+                    .CreatureModel.GetEntityTemplate(e.BlueprintType)) ? l = i.Id : CombatLog_1.CombatLog
+                .Error("Skill", this.Entity, "无法找到templateData", ["pbDataId", l]) : CombatLog_1.CombatLog
+                .Error("Skill", this.Entity, "无法找到entityData", ["pbDataId", l]))
         }
         var e = specialSkillTypes.get(l);
         return e && (this.SpecialSkill = e.Spawn(this), this.SpecialSkill.OnStart()), !0
@@ -81,8 +88,10 @@ let CharacterSpecialSkillComponent = class CharacterSpecialSkillComponent extend
         this.SpecialSkill?.OnDisable()
     }
     static SetOptimizeEnable(i, l) {
-        specialSkillTypes.get(i)?.SetOptimizeEnable(l)
+        specialSkillTypes.get(i)
+            ?.SetOptimizeEnable(l)
     }
 };
-CharacterSpecialSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(287)], CharacterSpecialSkillComponent), exports.CharacterSpecialSkillComponent = CharacterSpecialSkillComponent;
+CharacterSpecialSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(287)],
+    CharacterSpecialSkillComponent), exports.CharacterSpecialSkillComponent = CharacterSpecialSkillComponent;
 //# sourceMappingURL=CharacterSpecialSkillComponent.js.map

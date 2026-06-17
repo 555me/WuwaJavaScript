@@ -17,10 +17,12 @@ class NpcConfigModel extends ModelBase_1.ModelBase {
     XZ() {
         this.jZ = new Map;
         let e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.MontageConfigPath);
-        PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.MontageConfigPath));
+        PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1
+            .globalConfigTemp.MontageConfigPath));
         var t = (0, puerts_1.$ref)("");
         if (UE.KuroStaticLibrary.LoadFileToString(t, e), t = (0, puerts_1.$unref)(t))
-            for (const r of JSON.parse(t).Montages) this.jZ.set(r.Id, r)
+            for (const r of JSON.parse(t)
+                    .Montages) this.jZ.set(r.Id, r)
     }
     GetMontageConfig(e) {
         return this.jZ.get(e)

@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configPinballRoleLevelConfigBy
     CONFIG_STAT_PREFIX = "configPinballRoleLevelConfigByGroupIdAndLevel.GetConfig(";
 exports.configPinballRoleLevelConfigByGroupIdAndLevel = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, n, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,21 @@ exports.configPinballRoleLevelConfigByGroupIdAndLevel = {
             if (e) {
                 var t = KEY_PREFIX + `#${o}#${n})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(t);
-                if (C) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if (C) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), C
             }
-            if (l = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["GroupId", o], ["Level", n])) {
+            if (l = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["GroupId", o], ["Level", n])) {
                 t = void 0;
-                if ([l, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["GroupId", o], ["Level", n]), l) {
-                    const C = PinballRoleLevelConfig_1.PinballRoleLevelConfig.getRootAsPinballRoleLevelConfig(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
-                    return e && (l = KEY_PREFIX + `#${o}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(l, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if ([l, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["GroupId", o], [
+                        "Level", n
+                    ]), l) {
+                    const C = PinballRoleLevelConfig_1.PinballRoleLevelConfig.getRootAsPinballRoleLevelConfig(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
+                    return e && (l = KEY_PREFIX + `#${o}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(l, C)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

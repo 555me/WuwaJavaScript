@@ -60,7 +60,8 @@ class PinballAvgUtils {
         }
     }
     static GetMoveAkEvent(e) {
-        return e < PinballPlotDefine_1.PINBALL_PLOT_AVG_CHARACTER_QUICK_MOVE_MIN_SPEED ? "play_ui_catapultstory_avg_role_move_slow" : "play_ui_catapultstory_avg_role_move_fast"
+        return e < PinballPlotDefine_1.PINBALL_PLOT_AVG_CHARACTER_QUICK_MOVE_MIN_SPEED ?
+            "play_ui_catapultstory_avg_role_move_slow" : "play_ui_catapultstory_avg_role_move_fast"
     }
 }
 exports.PinballAvgUtils = PinballAvgUtils;

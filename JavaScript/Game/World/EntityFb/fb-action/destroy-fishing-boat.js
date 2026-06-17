@@ -11,10 +11,12 @@ class DestroyFishingBoat {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsDestroyFishingBoat(t, s) {
-        return (s || new DestroyFishingBoat).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new DestroyFishingBoat)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDestroyFishingBoat(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DestroyFishingBoat).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DestroyFishingBoat)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startDestroyFishingBoat(t) {
         t.startObject(0)

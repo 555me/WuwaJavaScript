@@ -25,13 +25,16 @@ class BehaviorCommonButton {
         return this.skillid()
     }
     get SkillIdTagMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.skillidtagmapLength(), this.skillidtagmapKey, this.skillidtagmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.skillidtagmapLength(), this.skillidtagmapKey, this
+            .skillidtagmapValue, this)
     }
     skillidtagmapKey(t) {
-        return this.skillidtagmap(t)?.key()
+        return this.skillidtagmap(t)
+            ?.key()
     }
     skillidtagmapValue(t) {
-        return this.skillidtagmap(t)?.value()
+        return this.skillidtagmap(t)
+            ?.value()
     }
     get SkillIcons() {
         return GameUtils_1.GameUtils.ConvertToArray(this.skilliconsLength(), this.skillicons, this)
@@ -43,13 +46,16 @@ class BehaviorCommonButton {
         return GameUtils_1.GameUtils.ConvertToArray(this.disabletagsLength(), this.disabletags, this)
     }
     get DisableSkillIdTags() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.disableskillidtagsLength(), this.disableskillidtagsKey, this.disableskillidtagsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.disableskillidtagsLength(), this.disableskillidtagsKey, this
+            .disableskillidtagsValue, this)
     }
     disableskillidtagsKey(t) {
-        return this.disableskillidtags(t)?.key()
+        return this.disableskillidtags(t)
+            ?.key()
     }
     disableskillidtagsValue(t) {
-        return this.disableskillidtags(t)?.value()
+        return this.disableskillidtags(t)
+            ?.value()
     }
     get VisibleTags() {
         return GameUtils_1.GameUtils.ConvertToArray(this.visibletagsLength(), this.visibletags, this)
@@ -58,19 +64,23 @@ class BehaviorCommonButton {
         return GameUtils_1.GameUtils.ConvertToArray(this.hiddentagsLength(), this.hiddentags, this)
     }
     get DynamicEffectTagMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.dynamiceffecttagmapLength(), this.dynamiceffecttagmapKey, this.dynamiceffecttagmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.dynamiceffecttagmapLength(), this.dynamiceffecttagmapKey,
+            this.dynamiceffecttagmapValue, this)
     }
     dynamiceffecttagmapKey(t) {
-        return this.dynamiceffecttagmap(t)?.key()
+        return this.dynamiceffecttagmap(t)
+            ?.key()
     }
     dynamiceffecttagmapValue(t) {
-        return this.dynamiceffecttagmap(t)?.value()
+        return this.dynamiceffecttagmap(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsBehaviorCommonButton(t, i) {
-        return (i || new BehaviorCommonButton).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new BehaviorCommonButton)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -79,7 +89,8 @@ class BehaviorCommonButton {
     name(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     buttontype() {
         var t = this.J7.__offset(this.z7, 8);
@@ -98,7 +109,8 @@ class BehaviorCommonButton {
     }
     skillidtagmap(t, i) {
         var s = this.J7.__offset(this.z7, 14);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     skillidtagmapLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -110,7 +122,8 @@ class BehaviorCommonButton {
     skillicons(t, i) {
         var s = this.J7.__offset(this.z7, 16),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     skilliconsLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -129,7 +142,9 @@ class BehaviorCommonButton {
     }
     skillicontagsArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDisabletagsAt(t) {
         return this.disabletags(t)
@@ -144,14 +159,17 @@ class BehaviorCommonButton {
     }
     disabletagsArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDisableskillidtagsAt(t, i) {
         return this.disableskillidtags(t)
     }
     disableskillidtags(t, i) {
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (i || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntIntArray_1.DicIntIntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     disableskillidtagsLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -170,7 +188,9 @@ class BehaviorCommonButton {
     }
     visibletagsArray() {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetHiddentagsAt(t) {
         return this.hiddentags(t)
@@ -185,14 +205,17 @@ class BehaviorCommonButton {
     }
     hiddentagsArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDynamiceffecttagmapAt(t, i) {
         return this.dynamiceffecttagmap(t)
     }
     dynamiceffecttagmap(t, i) {
         var s = this.J7.__offset(this.z7, 28);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     dynamiceffecttagmapLength() {
         var t = this.J7.__offset(this.z7, 28);

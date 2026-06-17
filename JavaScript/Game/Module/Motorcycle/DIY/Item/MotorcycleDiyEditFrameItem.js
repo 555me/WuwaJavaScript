@@ -37,13 +37,17 @@ class MotorcycleDiyEditFrameItem extends GridProxyAbstract_1.GridProxyAbstract {
             n = this.GetItem(6),
             M = this.GetItem(7),
             d = this.GetItem(8),
-            n = (n.SetUIActive(!1), M.SetUIActive(!1), d.SetUIActive(!1), o.SetUIActive(!1), ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId()),
+            n = (n.SetUIActive(!1), M.SetUIActive(!1), d.SetUIActive(!1), o.SetUIActive(!1), ModelManager_1
+                .ModelManager.MotorcycleDiyModel.GetSelectedFrameId()),
             d = n === t.ItemId,
             o = (h.SetUIActive(d), ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(t.ItemId)),
-            n = (4 === o && M.SetUIActive(!0), ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(t.ItemId)),
+            n = (4 === o && M.SetUIActive(!0), ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(
+                t.ItemId)),
             h = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(n.QualityId),
-            o = (this.SetTextureByPath(n.ModelIconPath, r), this.SetTextureByPath(h.FramePath, s), this.SetTextureByPath(h.FrameShinePath, a), d ? 1 : 0);
-        this.GetExtendToggle(0).SetToggleState(o, !1)
+            o = (this.SetTextureByPath(n.ModelIconPath, r), this.SetTextureByPath(h.FramePath, s), this
+                .SetTextureByPath(h.FrameShinePath, a), d ? 1 : 0);
+        this.GetExtendToggle(0)
+            .SetToggleState(o, !1)
     }
     OnSelected() {
         this.jbe()

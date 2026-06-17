@@ -14,7 +14,8 @@ class CoopSubConditionItem extends GridProxyAbstract_1.GridProxyAbstract {
             var i = ConfigManager_1.ConfigManager.CoopConfig.GetCoopTaskConfigById(this.Pe.Id);
             switch (this.Pe.TaskType) {
                 case 2:
-                    i.ItemId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(CoopDefines_1.FUJI_ACCESSID, i.ItemId), i.Condition2MapId && i.Condition2MarkId && this.Pe?.OnJumpClick();
+                    i.ItemId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(CoopDefines_1.FUJI_ACCESSID,
+                        i.ItemId), i.Condition2MapId && i.Condition2MarkId && this.Pe?.OnJumpClick();
                     break;
                 case 3:
                 case 4:
@@ -33,9 +34,16 @@ class CoopSubConditionItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(i, e, t) {
-        this.Pe = i, this.GetItem(0).SetUIActive(!i.IsTaskDone()), this.GetItem(2).SetUIActive(i.IsTaskDone()), 0 < i.Target ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Title, i.Current.toString(), i.Target.toString()) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Title), this.GetText(3).SetFontOutlineColor(UE.Color.FromHex(i.IsTaskDone() ? CoopDefines_1.COOPLV_FINISH_OUTLINE_COLOR : CoopDefines_1.COOPLV_UNFINISH_OUTLINE_COLOR));
+        this.Pe = i, this.GetItem(0)
+            .SetUIActive(!i.IsTaskDone()), this.GetItem(2)
+            .SetUIActive(i.IsTaskDone()), 0 < i.Target ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i
+                .Title, i.Current.toString(), i.Target.toString()) : LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(3), i.Title), this.GetText(3)
+            .SetFontOutlineColor(UE.Color.FromHex(i.IsTaskDone() ? CoopDefines_1.COOPLV_FINISH_OUTLINE_COLOR :
+                CoopDefines_1.COOPLV_UNFINISH_OUTLINE_COLOR));
         i = i.IsShowJumpBtn();
-        this.GetButton(1).RootUIComp.SetUIActive(i)
+        this.GetButton(1)
+            .RootUIComp.SetUIActive(i)
     }
 }
 exports.CoopSubConditionItem = CoopSubConditionItem;

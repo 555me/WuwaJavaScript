@@ -34,15 +34,26 @@ class FloroRanchGoodsItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(i, t, s) {
         this.Data = i, this.SetTextureByPath(this.Data.GetIcon(), this.GetTexture(2));
         var e = this.Data.GetQualityData(),
-            e = (this.SetSpriteByPath(e.GetRarityShopItemBg(), this.GetSprite(3), !0), this.GetItem(11)?.SetUIActive(this.Data.GetIsSpecialPhantom()), ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData),
+            e = (this.SetSpriteByPath(e.GetRarityShopItemBg(), this.GetSprite(3), !0), this.GetItem(11)
+                ?.SetUIActive(this.Data.GetIsSpecialPhantom()), ModelManager_1.ModelManager
+                .FloroRanchGamePlayModel.DiamondData),
             o = (this.SetTextureByPath(e.ConfigData.GetSmallIcon(), this.GetTexture(4)), this.Data.Price),
             e = e.GetAmount() >= o,
             r = this.GetText(5),
-            e = (r.SetText(o.toString()), r.SetChangeColor(!e, r.changeColor), this.GetText(6)?.SetUIActive(!1), this.GetItem(7)?.SetUIActive(!1), this.GetItem(9)?.SetUIActive(!1), i.Type === Protocol_1.Aki.Protocol.bou.Proto_ShopToy && (o = i.GetToyRaceData()) && (this.SetTextureByPath(o.SmallIcon, this.GetTexture(10)), this.GetItem(9)?.SetUIActive(!0)), this.GetItem(8)?.SetUIActive(this.Data.IsSold), ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData());
+            e = (r.SetText(o.toString()), r.SetChangeColor(!e, r.changeColor), this.GetText(6)
+                ?.SetUIActive(!1), this.GetItem(7)
+                ?.SetUIActive(!1), this.GetItem(9)
+                ?.SetUIActive(!1), i.Type === Protocol_1.Aki.Protocol.bou.Proto_ShopToy && (o = i
+                    .GetToyRaceData()) && (this.SetTextureByPath(o.SmallIcon, this.GetTexture(10)), this
+                    .GetItem(9)
+                    ?.SetUIActive(!0)), this.GetItem(8)
+                ?.SetUIActive(this.Data.IsSold), ModelManager_1.ModelManager.FloroRanchGamePlayModel
+                .GetCurrentActivityData());
         if (e) {
             r = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;
             let t;
-            i.Type === Protocol_1.Aki.Protocol.bou.Proto_ShopToy ? t = 1 : i.Type === Protocol_1.Aki.Protocol.bou.Sdu && (t = 0);
+            i.Type === Protocol_1.Aki.Protocol.bou.Proto_ShopToy ? t = 1 : i.Type === Protocol_1.Aki.Protocol
+                .bou.Sdu && (t = 0);
             o = void 0 !== t && e.IsSubDungeonRecommendItem(r, i.Id, t), e = this.GetSprite(12);
             o ? e?.SetUIActive(!0) : e?.SetUIActive(!1)
         }
@@ -51,7 +62,8 @@ class FloroRanchGoodsItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.NTt = t
     }
     SetSelectState(t) {
-        this.GetExtendToggle(0)?.SetToggleState(t ? 1 : 0, !1)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(t ? 1 : 0, !1)
     }
 }
 exports.FloroRanchGoodsItem = FloroRanchGoodsItem;

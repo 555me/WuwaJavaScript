@@ -30,14 +30,23 @@ class VillageTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.T8e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
+        this.T8e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
     }
     Refresh(t, i, e) {
         this.Pe = t;
         var r = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrActivityTaskConfig(this.Pe.ConfigId),
             o = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(this.Pe.TaskReward),
             o = (this.T8e.RefreshByData(o), t.Status);
-        this.GetButton(4).RootUIComp.SetUIActive(!1), this.GetText(5).SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning), this.GetSprite(6).SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken), this.GetItem(7).SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), this.GetButton(8).RootUIComp.SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), this.GetText(0).ShowTextNew(r.Desc), this.GetText(1).SetText(this.Pe.Current + "/" + this.Pe.Target)
+        this.GetButton(4)
+            .RootUIComp.SetUIActive(!1), this.GetText(5)
+            .SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning), this.GetSprite(6)
+            .SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken), this.GetItem(7)
+            .SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), this.GetButton(8)
+            .RootUIComp.SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), this.GetText(
+                0)
+            .ShowTextNew(r.Desc), this.GetText(1)
+            .SetText(this.Pe.Current + "/" + this.Pe.Target)
     }
     SetOnClickConfirm(t) {
         this.f9C = t

@@ -26,7 +26,8 @@ class SheriffStartTrackPopupView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        e && (e = ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(e.AnomalyId), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), e?.Name))
+        e && (e = ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(e.AnomalyId), LguiUtil_1
+            .LguiUtil.TrySetLocalTextNew(this.GetText(0), e?.Name))
     }
     OnAfterPlayStartSequence() {
         this.IRe = TimerSystem_1.TimerSystem.Delay(() => {

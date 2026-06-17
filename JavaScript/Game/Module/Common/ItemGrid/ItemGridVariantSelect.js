@@ -7,15 +7,19 @@ const UE = require("ue"),
     ItemGridVariantOne_1 = require("./ItemGridVariantOne");
 class ItemGridVariantSelect extends ItemGridAbstract_1.ItemGridAbstract {
     constructor() {
-        super(...arguments), this.IsItemGridVariantOne = !0, this.IsItemGrid = !0, this.IsItemGridVariantSelect = !0, this._Pt = void 0, this.uPt = void 0, this.cPt = void 0, this.sMt = () => {
-            this._Pt?.()
-        }
+        super(...arguments), this.IsItemGridVariantOne = !0, this.IsItemGrid = !0, this
+            .IsItemGridVariantSelect = !0, this._Pt = void 0, this.uPt = void 0, this.cPt = void 0, this.sMt =
+            () => {
+                this._Pt?.()
+            }
     }
     RefreshItemShowState(t) {
-        this.GetItem(0).SetUIActive(t)
+        this.GetItem(0)
+            .SetUIActive(t)
     }
     RefreshReduceButtonShowState(t) {
-        this.GetButton(4).RootUIComp.SetUIActive(t)
+        this.GetButton(4)
+            .RootUIComp.SetUIActive(t)
     }
     GetFinishSelectItem() {
         return this.GetItem(1)
@@ -54,7 +58,8 @@ class ItemGridVariantSelect extends ItemGridAbstract_1.ItemGridAbstract {
         ]
     }
     OnStart() {
-        this.cPt = new ItemGridVariantOne_1.ItemGridVariantOne(this.GetItem(0).GetOwner(), this, this.GetBelongView()), this.RefreshReduceButtonShowState(!1)
+        this.cPt = new ItemGridVariantOne_1.ItemGridVariantOne(this.GetItem(0)
+            .GetOwner(), this, this.GetBelongView()), this.RefreshReduceButtonShowState(!1)
     }
     RefreshQualitySprite() {
         this.cPt.RefreshQualitySprite()

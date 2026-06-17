@@ -20,13 +20,18 @@ class PayShopTabItem extends CommonTabItem_1.CommonTabItem {
     async RefreshContentItem(e) {
         this.AFi && 0 < this.AFi && (i = this.Mqp.get(this.AFi)) && i.SetUIActive(!1), this.AFi = e;
         var t, i = ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoById(e);
-        i && ((t = this.Mqp.get(e)) ? t.SetUIActive(!0) : (t = i.TabContentPath) && (i = (await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(t, this.GetItem(6))).GetComponentByClass(UE.UIItem.StaticClass()), this.Mqp.set(e, i), i.SetUIActive(!0)))
+        i && ((t = this.Mqp.get(e)) ? t.SetUIActive(!0) : (t = i.TabContentPath) && (i = (await LguiUtil_1
+                .LguiUtil.LoadPrefabByResourceIdAsync(t, this.GetItem(6)))
+            .GetComponentByClass(UE.UIItem.StaticClass()), this.Mqp.set(e, i), i.SetUIActive(!0)))
     }
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
     Refresh(e, t, i) {
-        super.Refresh(e, t, i), this.GetTabToggle().RootUIComp.SetUIActive(!1), this.GetTabToggle().RootUIComp.SetUIActive(!0)
+        super.Refresh(e, t, i), this.GetTabToggle()
+            .RootUIComp.SetUIActive(!1), this.GetTabToggle()
+            .RootUIComp.SetUIActive(!0)
     }
     BindRedDot(e, t = 0) {
         super.BindRedDot(e, t), this.eBl = t

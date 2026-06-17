@@ -8,32 +8,39 @@ const UE = require("ue"),
     LguiUtil_1 = require("../LguiUtil");
 class GenericLayoutNew {
     constructor(t, i, e = void 0) {
-        this.cGo = void 0, this.Kqo = void 0, this.xqe = void 0, this.SGo = [], this.yGo = [], this.bxo = void 0, this.AQ = new Map, this.x5e = new Array, this.Qqo = void 0, this.IGo = 0, this.vK = !1, this.TGo = void 0, this.P7t = !0, this.LGo = !0, this.Kqo = t, this.Qqo = i, this.DGo(e), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController()
+        this.cGo = void 0, this.Kqo = void 0, this.xqe = void 0, this.SGo = [], this.yGo = [], this.bxo = void 0,
+            this.AQ = new Map, this.x5e = new Array, this.Qqo = void 0, this.IGo = 0, this.vK = !1, this.TGo =
+            void 0, this.P7t = !0, this.LGo = !0, this.Kqo = t, this.Qqo = i, this.DGo(e), this.cGo =
+            new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController()
     }
     get TempOriginalItem() {
         return this.bxo
     }
     RGo() {
-        for (const t of this.AQ.values()) t instanceof UiComponentsAction_1.UiComponentsAction && UE.LGUIBPLibrary.DestroyActorWithHierarchy(t.GetRootActor(), !0);
+        for (const t of this.AQ.values()) t instanceof UiComponentsAction_1.UiComponentsAction && UE.LGUIBPLibrary
+            .DestroyActorWithHierarchy(t.GetRootActor(), !0);
         this.AQ.clear(), this.x5e = []
     }
     DGo(i) {
         if (!this.bxo) {
             let t = void 0;
-            (t = void 0 === i ? this.GetItemByIndex(0) : i).SetUIActive(!1), t.SetUIParent(this.UGo()), this.bxo = t, this.TGo = t.displayName
+            (t = void 0 === i ? this.GetItemByIndex(0) : i)
+            .SetUIActive(!1), t.SetUIParent(this.UGo()), this.bxo = t, this.TGo = t.displayName
         }
     }
     SetScrollView(t) {
         this.xqe = t, this.LGo = !1, this.cGo?.RegisterAnimController()
     }
     PreLoadCopyItem(i) {
-        for (let t = 0; t < i; ++t) this.AGo().SetUIActive(!1)
+        for (let t = 0; t < i; ++t) this.AGo()
+            .SetUIActive(!1)
     }
     GetRootUiItem() {
         return this.Kqo.RootUIComp
     }
     UGo() {
-        return this.GetRootUiItem().GetParentAsUIItem()
+        return this.GetRootUiItem()
+            .GetParentAsUIItem()
     }
     PGo() {
         var t = this.SGo.pop();
@@ -45,7 +52,8 @@ class GenericLayoutNew {
     }
     xGo() {
         var t = this.yGo.pop();
-        t ? (t.SetUIActive(!0), this.SGo.push(t)) : this.AGo().SetUIActive(!0)
+        t ? (t.SetUIActive(!0), this.SGo.push(t)) : this.AGo()
+            .SetUIActive(!0)
     }
     wGo() {
         this.bxo && (this.bxo.SetUIActive(!0), this.bxo.SetUIParent(this.GetRootUiItem()), this.bxo = void 0)
@@ -90,7 +98,8 @@ class GenericLayoutNew {
     }
     GetItemByIndex(t) {
         if (this.Kqo) {
-            var i = this.GetRootUiItem().GetAttachUIChildren();
+            var i = this.GetRootUiItem()
+                .GetAttachUIChildren();
             if (t < i.Num()) return i.Get(t)
         }
     }
@@ -149,7 +158,9 @@ class GenericLayoutNew {
         this.Kqo.SetInAnimation(!1)
     }
     GetUiAnimController() {
-        return this.LGo ? this.Kqo?.GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()) : (this.xqe?.GetContent())?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+        return this.LGo ? this.Kqo?.GetOwner()
+            .GetComponentByClass(UE.UIInturnAnimController.StaticClass()) : (this.xqe?.GetContent())
+            ?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
 }
 exports.GenericLayoutNew = GenericLayoutNew;

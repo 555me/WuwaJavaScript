@@ -10,7 +10,8 @@ class RacingBetsLoadingView extends LoadingViewBase_1.LoadingViewBase {
         super(...arguments), this.wt1 = 0
     }
     OnStart() {
-        super.OnStart(), this.wt1 = this.GetItem(1)?.Width ?? 0
+        super.OnStart(), this.wt1 = this.GetItem(1)
+            ?.Width ?? 0
     }
     OnBeforeShow() {
         GameAudioController_1.GameAudioController.UpdateLoadingType(1)
@@ -28,7 +29,8 @@ class RacingBetsLoadingView extends LoadingViewBase_1.LoadingViewBase {
     UpdateProgressRate(e) {
         this.SetTextureProgressRate(0, e);
         e = this.wt1 * e;
-        this.GetUiNiagara(2)?.SetAnchorOffsetX(e)
+        this.GetUiNiagara(2)
+            ?.SetAnchorOffsetX(e)
     }
     UpdateProgressValue(e) {}
     OnLevelSequencePlayerBandStateChange(e) {

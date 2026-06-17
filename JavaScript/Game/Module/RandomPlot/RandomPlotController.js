@@ -27,7 +27,9 @@ class RandomPlotController extends ControllerBase_1.ControllerBase {
         return !0
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstanceChange, this.jUc), this.yJd(), ModelManager_1.ModelManager.RandomPlotModel.RandomPlotMap.clear(), ModelManager_1.ModelManager.RandomPlotModel.InstanceTriggerGroupMap.clear(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstanceChange, this.jUc), this
+        .yJd(), ModelManager_1.ModelManager.RandomPlotModel.RandomPlotMap.clear(), ModelManager_1.ModelManager
+            .RandomPlotModel.InstanceTriggerGroupMap.clear(), !0
     }
     static OnLeaveLevel() {
         return ModelManager_1.ModelManager.RandomPlotModel.RandomPlotMap.clear(), !0
@@ -37,41 +39,50 @@ class RandomPlotController extends ControllerBase_1.ControllerBase {
         if (!o) {
             var r = RandomPlotById_1.configRandomPlotById.GetConfig(e);
             if (!r) return;
-            o = RandomPlotItem_1.RandomPlotItem.Create(r), ModelManager_1.ModelManager.RandomPlotModel.RandomPlotMap.set(e, o)
+            o = RandomPlotItem_1.RandomPlotItem.Create(r), ModelManager_1.ModelManager.RandomPlotModel
+                .RandomPlotMap.set(e, o)
         }
         o.PlayRandomPlot()
     }
     static yJd() {
         var e = ModelManager_1.ModelManager.RandomPlotModel.InstanceConditionMap;
         if (e) {
-            for (const o of e.values()) LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(o.ConditionGroupId, o.Callback);
+            for (const o of e.values()) LevelConditionRegistry_1.LevelConditionRegistry
+                .UnRegisterConditionGroup(o.ConditionGroupId, o.Callback);
             e.clear()
         }
         ModelManager_1.ModelManager.RandomPlotModel.InstanceConditionMap = void 0
     }
 }
-exports.RandomPlotController = RandomPlotController, (_a = RandomPlotController).jUc = (e, o) => {
-    if (e !== o) {
-        _a.yJd();
-        e = ModelManager_1.ModelManager.RandomPlotModel.InstanceTriggerGroupMap.get(o);
-        if (e && !(e.length <= 0)) {
-            ModelManager_1.ModelManager.RandomPlotModel.InstanceConditionMap = new Map;
-            var r = ModelManager_1.ModelManager.RandomPlotModel.InstanceConditionMap;
-            for (const i of e) {
-                var n = RandomPlotTriggerByTriggerGroupId_1.configRandomPlotTriggerByTriggerGroupId.GetConfigList(i);
-                if (n)
-                    for (const d of n) {
-                        var t, a, l = d.Id;
-                        r.has(l) || (t = d.TriggerCondition, a = d.ResetCondition, a = new LevelConditionRegistry_1.ConditionPassCallback(_a.SJd, [d.RandomPlotId, a, l]), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(t, a), r.set(l, {
-                            ConditionGroupId: t,
-                            Callback: a
-                        }))
-                    }
+exports.RandomPlotController = RandomPlotController, (_a = RandomPlotController)
+    .jUc = (e, o) => {
+        if (e !== o) {
+            _a.yJd();
+            e = ModelManager_1.ModelManager.RandomPlotModel.InstanceTriggerGroupMap.get(o);
+            if (e && !(e.length <= 0)) {
+                ModelManager_1.ModelManager.RandomPlotModel.InstanceConditionMap = new Map;
+                var r = ModelManager_1.ModelManager.RandomPlotModel.InstanceConditionMap;
+                for (const i of e) {
+                    var n = RandomPlotTriggerByTriggerGroupId_1.configRandomPlotTriggerByTriggerGroupId.GetConfigList(
+                    i);
+                    if (n)
+                        for (const d of n) {
+                            var t, a, l = d.Id;
+                            r.has(l) || (t = d.TriggerCondition, a = d.ResetCondition, a = new LevelConditionRegistry_1
+                                .ConditionPassCallback(_a.SJd, [d.RandomPlotId, a, l]), LevelConditionRegistry_1
+                                .LevelConditionRegistry.RegisterConditionGroup(t, a), r.set(l, {
+                                    ConditionGroupId: t,
+                                    Callback: a
+                                }))
+                        }
+                }
             }
         }
-    }
-}, RandomPlotController.SJd = e => {
-    var o;
-    e && (o = e[0], _a.PlayRandomPlot(o), e[1]) && (o = ModelManager_1.ModelManager.RandomPlotModel.InstanceConditionMap?.get(e[2])) && (e = o.ConditionGroupId, o = o.Callback, LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(e, o), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(e, o))
-};
+    }, RandomPlotController.SJd = e => {
+        var o;
+        e && (o = e[0], _a.PlayRandomPlot(o), e[1]) && (o = ModelManager_1.ModelManager.RandomPlotModel
+            .InstanceConditionMap?.get(e[2])) && (e = o.ConditionGroupId, o = o.Callback, LevelConditionRegistry_1
+            .LevelConditionRegistry.UnRegisterConditionGroup(e, o), LevelConditionRegistry_1.LevelConditionRegistry
+            .RegisterConditionGroup(e, o))
+    };
 //# sourceMappingURL=RandomPlotController.js.map

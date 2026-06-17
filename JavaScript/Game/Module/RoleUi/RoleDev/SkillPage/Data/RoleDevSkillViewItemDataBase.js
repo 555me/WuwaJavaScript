@@ -81,13 +81,15 @@ class RoleDevSkillViewItemDataBase {
     GetButtonState() {
         return {
             Text: this.IsRoleOwned ? "RoleProject_Button01" : "RoleProject_Button02",
-            IsHighlight: this.IsRoleOwned && (this.IsPerfectPlan ? this.IsPerfectMaterialEnough : this.IsNormalAllMaterialEnough)
+            IsHighlight: this.IsRoleOwned && (this.IsPerfectPlan ? this.IsPerfectMaterialEnough : this
+                .IsNormalAllMaterialEnough)
         }
     }
     GetPlanSwitchButtonState() {
         return {
             IsShow: 0 < this.PerfectGoalUpgradeLevel.length,
-            Text: this.IsPerfectPlan ? "RoleProject_Button_SkillUpgradeBasic" : "RoleProject_Button_SkillUpgradePrefect",
+            Text: this.IsPerfectPlan ? "RoleProject_Button_SkillUpgradeBasic" :
+                "RoleProject_Button_SkillUpgradePrefect",
             IsHighlight: !this.IsPerfectPlan && this.IsNormalPlanFinished && !this.IsPerfectPlanFinished
         }
     }

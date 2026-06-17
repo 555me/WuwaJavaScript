@@ -26,7 +26,10 @@ class RoleSkinObtainItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(i, t, s) {
         this.Pe = i;
         i = 2 === this.Pe.Type;
-        this.GetItem(1)?.SetUIActive(i), this.GetItem(2)?.SetUIActive(!i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.Pe.Text), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.Pe.Text)
+        this.GetItem(1)
+            ?.SetUIActive(i), this.GetItem(2)
+            ?.SetUIActive(!i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.Pe.Text), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(4), this.Pe.Text)
     }
 }
 exports.RoleSkinObtainItem = RoleSkinObtainItem;

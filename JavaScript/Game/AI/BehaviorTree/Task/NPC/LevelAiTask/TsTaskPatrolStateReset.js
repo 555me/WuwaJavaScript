@@ -15,7 +15,17 @@ class TsTaskPatrolStateReset extends TsTaskAbortImmediatelyBase_1.default {
     }
     ReceiveExecuteAI(e, r) {
         var o, s = e.AiController;
-        s ? (o = ControllerHolder_1.ControllerHolder.BlackboardController.GetStringValueByEntity(s.CharAiDesignComp.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolStateName))?.endsWith(this.SplineId.toString()) && o !== BehaviorTreeDefines_1.BehaviorTreeDefines.PatrolFinishName || (o = BehaviorTreeDefines_1.BehaviorTreeDefines.GetPatrolStateName(this.SplineId), ControllerHolder_1.ControllerHolder.BlackboardController.SetStringValueByEntity(s.CharAiDesignComp.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines.BehaviorTreePatrolStateName, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()]), this.FinishExecute(!0)
+        s ? (o = ControllerHolder_1.ControllerHolder.BlackboardController.GetStringValueByEntity(s
+                .CharAiDesignComp.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines
+                .BehaviorTreePatrolStateName))
+            ?.endsWith(this.SplineId.toString()) && o !== BehaviorTreeDefines_1.BehaviorTreeDefines
+            .PatrolFinishName || (o = BehaviorTreeDefines_1.BehaviorTreeDefines.GetPatrolStateName(this
+                .SplineId), ControllerHolder_1.ControllerHolder.BlackboardController.SetStringValueByEntity(
+                s.CharAiDesignComp.Entity.Id, BehaviorTreeDefines_1.BehaviorTreeDefines
+                .BehaviorTreePatrolStateName, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6,
+                "错误的Controller类型", ["Type", e.GetClass()
+                    .GetName()
+                ]), this.FinishExecute(!0)
     }
 }
 exports.default = TsTaskPatrolStateReset;

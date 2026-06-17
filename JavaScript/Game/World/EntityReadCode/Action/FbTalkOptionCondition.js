@@ -14,7 +14,8 @@ class FbTalkOptionCondition {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Conditions() {
-        return this.ich || (this.ich = !0, this.rch = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.conditions())), this.rch
+        return this.ich || (this.ich = !0, this.rch = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .conditions())), this.rch
     }
 }
 exports.FbTalkOptionCondition = FbTalkOptionCondition;

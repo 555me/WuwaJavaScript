@@ -17,15 +17,21 @@ const UE = require("ue"),
     TrapDefenseSpecialRewardItem_1 = require("./TrapDefenseSpecialRewardItem");
 class TrapDefenseRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Z51 = void 0, this.lqe = void 0, this.h9u = void 0, this.pcl = void 0, this.o0d = !1, this.a9u = e => {
-            this.o0d && (this.h9u.GetGenericLayout().GetUiAnimController().StartTime = 0), this.h9u.RefreshByData(ModelManager_1.ModelManager.TrapDefenseModel.RewardData.GetRewardListByType(e), void 0, !0)
-        }, this.lXc = () => {
-            var e = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.CurSelectRewardType,
-                e = ModelManager_1.ModelManager.TrapDefenseModel.RewardData.GetRewardListByType(e);
-            this.Z51.RefreshByData(ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.GetRewardTypeDataList()), this.h9u.RefreshByData(e), this.pcl.Refresh(ModelManager_1.ModelManager.TrapDefenseModel.RewardData.SpecialRewardData)
-        }, this.yJc = e => {
-            ModelManager_1.ModelManager.TrapDefenseModel.RewardData.RequestClaimRewardByType(e.Type)
-        }
+        super(...arguments), this.Z51 = void 0, this.lqe = void 0, this.h9u = void 0, this.pcl = void 0, this
+            .o0d = !1, this.a9u = e => {
+                this.o0d && (this.h9u.GetGenericLayout()
+                    .GetUiAnimController()
+                    .StartTime = 0), this.h9u.RefreshByData(ModelManager_1.ModelManager.TrapDefenseModel
+                    .RewardData.GetRewardListByType(e), void 0, !0)
+            }, this.lXc = () => {
+                var e = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.CurSelectRewardType,
+                    e = ModelManager_1.ModelManager.TrapDefenseModel.RewardData.GetRewardListByType(e);
+                this.Z51.RefreshByData(ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward
+                    .GetRewardTypeDataList()), this.h9u.RefreshByData(e), this.pcl.Refresh(ModelManager_1
+                    .ModelManager.TrapDefenseModel.RewardData.SpecialRewardData)
+            }, this.yJc = e => {
+                ModelManager_1.ModelManager.TrapDefenseModel.RewardData.RequestClaimRewardByType(e.Type)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -41,17 +47,25 @@ class TrapDefenseRewardView extends UiTickViewBase_1.UiTickViewBase {
     async OnBeforeStartAsync() {
         var e = [];
         this.h9u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), () => {
-            var e = new TrapDefenseRewardItem_1.TrapDefenseRewardItem;
-            return e.OnClaimRewardCallback = this.yJc, e
-        }), this.pcl = new TrapDefenseSpecialRewardItem_1.TrapDefenseSpecialRewardItem, e.push(this.pcl.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.Z51 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => new TrapDefenseRewardTabItem_1.TrapDefenseRewardTabItem), e.push(this.Z51.RefreshByDataAsync(ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.GetRewardTypeDataList(), !0)), await Promise.all(e)
+                var e = new TrapDefenseRewardItem_1.TrapDefenseRewardItem;
+                return e.OnClaimRewardCallback = this.yJc, e
+            }), this.pcl = new TrapDefenseSpecialRewardItem_1.TrapDefenseSpecialRewardItem, e.push(this.pcl
+                .CreateThenShowByActorAsync(this.GetItem(6)
+                    .GetOwner())), this.Z51 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () =>
+                new TrapDefenseRewardTabItem_1.TrapDefenseRewardTabItem), e.push(this.Z51.RefreshByDataAsync(
+                ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.GetRewardTypeDataList(), !0)),
+            await Promise.all(e)
     }
     OnStart() {
-        ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.RegisterOnSelectRewardTypeChange(this.a9u), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), this.lqe.SetHelpCallBack(() => {
-            var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdFixedReward();
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
-        }), this.pcl.Refresh(ModelManager_1.ModelManager.TrapDefenseModel.RewardData.SpecialRewardData), this.Z51.SelectGridProxy(0), this.o0d = !0
+        ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.RegisterOnSelectRewardTypeChange(this.a9u),
+            this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(
+        () => {
+                this.CloseMe()
+            }), this.lqe.SetHelpCallBack(() => {
+                var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdFixedReward();
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
+            }), this.pcl.Refresh(ModelManager_1.ModelManager.TrapDefenseModel.RewardData.SpecialRewardData),
+            this.Z51.SelectGridProxy(0), this.o0d = !0
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrapDefenseRewardUpdate, this.lXc)
@@ -61,10 +75,12 @@ class TrapDefenseRewardView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnTick(e) {
         var r = ModelManager_1.ModelManager.TrapDefenseModel.RewardData.GetLimitRewardRemainTimeStr();
-        this.GetText(3).SetText(r)
+        this.GetText(3)
+            .SetText(r)
     }
     OnBeforeDestroy() {
-        ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.UnregisterOnSelectRewardTypeChange(this.a9u), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.Clear()
+        ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.UnregisterOnSelectRewardTypeChange(this
+            .a9u), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.Clear()
     }
 }
 exports.TrapDefenseRewardView = TrapDefenseRewardView;

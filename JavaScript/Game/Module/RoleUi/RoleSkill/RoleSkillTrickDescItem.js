@@ -8,7 +8,8 @@ const UE = require("ue"),
     RoleSkillInputDescItem_1 = require("./RoleSkillInputDescItem");
 class RoleSkillTrickDescItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.eGe = void 0, this.rUd = () => new RoleSkillInputDescItem_1.RoleSkillInputDescItem
+        super(...arguments), this.eGe = void 0, this.rUd = () => new RoleSkillInputDescItem_1
+            .RoleSkillInputDescItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

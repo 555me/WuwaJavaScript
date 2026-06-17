@@ -15,7 +15,9 @@ class ShipTowerTeamRecommendView extends UiViewBase_1.UiViewBase {
             var e = new ShipTowerTeamRecommendItem_1.ShipTowerTeamRecommendItem;
             return e.ClickCallBack = this.qD_, e
         }, this.qD_ = e => {
-            !!this.OpenParam?.StageData.IsCanApplyTeamRecommend(e) && this.OpenParam?.StageData.UseTeamRecommend(e) && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.TeamUsed), this.CloseMe())
+            !!this.OpenParam?.StageData.IsCanApplyTeamRecommend(e) && this.OpenParam?.StageData
+                .UseTeamRecommend(e) && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                    ShipTowerDefine_1.shipTowerTextKey.TeamUsed), this.CloseMe())
         }
     }
     OnRegisterComponent() {
@@ -28,14 +30,17 @@ class ShipTowerTeamRecommendView extends UiViewBase_1.UiViewBase {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam", this.OpenParam?.StageData.Id])
     }
     async OnBeforeStartAsync() {
-        this.Es_(), await super.OnBeforeStartAsync(), await this.OpenParam?.StageData.RequestTeamRecommendList(), this.BD_ = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.kD_)
+        this.Es_(), await super.OnBeforeStartAsync(), await this.OpenParam?.StageData
+        .RequestTeamRecommendList(), this.BD_ = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(0), this.kD_)
     }
     OnBeforeShow() {
         this.UpdateData()
     }
     UpdateData() {
         var e = this.OpenParam?.StageData.TeamRecommendList ?? [];
-        this.BD_?.RefreshByData(e), this.GetText(1)?.SetUIActive(e.length <= 0)
+        this.BD_?.RefreshByData(e), this.GetText(1)
+            ?.SetUIActive(e.length <= 0)
     }
 }
 exports.ShipTowerTeamRecommendView = ShipTowerTeamRecommendView;

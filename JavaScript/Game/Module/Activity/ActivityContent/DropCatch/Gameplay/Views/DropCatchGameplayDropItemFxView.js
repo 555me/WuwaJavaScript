@@ -19,30 +19,40 @@ class DropCatchGameplayDropItemFxView extends DropCatchGameplayPoolPanelBase_1.D
         ]
     }
     OnBeforeShow() {
-        this.jm(), this.GetUiNiagara(0)?.SetUIActive(!1), this.GetUiNiagara(1)?.SetUIActive(!1), this.GetUiNiagara(2)?.SetUIActive(!1), this.GetUiNiagara(3)?.SetUIActive(!1);
+        this.jm(), this.GetUiNiagara(0)
+            ?.SetUIActive(!1), this.GetUiNiagara(1)
+            ?.SetUIActive(!1), this.GetUiNiagara(2)
+            ?.SetUIActive(!1), this.GetUiNiagara(3)
+            ?.SetUIActive(!1);
         var e = this.OpenParam;
         switch (this.InitPos(e.Pos), e.Type) {
             case 0:
-                this.GetUiNiagara(0)?.SetUIActive(!0);
+                this.GetUiNiagara(0)
+                    ?.SetUIActive(!0);
                 break;
             case 1:
-                this.GetUiNiagara(1)?.SetUIActive(!0);
+                this.GetUiNiagara(1)
+                    ?.SetUIActive(!0);
                 break;
             case 2:
-                this.GetUiNiagara(2)?.SetUIActive(!0);
+                this.GetUiNiagara(2)
+                    ?.SetUIActive(!0);
                 break;
             case 3:
-                this.GetUiNiagara(3)?.SetUIActive(!0)
+                this.GetUiNiagara(3)
+                    ?.SetUIActive(!0)
         }
         this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
             this.OnRecycle?.(this)
         }, RECYCLE_TIME)
     }
     InitPos(e) {
-        this.GetRootItem().SetAnchorOffset(e.ToUeVector2D(!0))
+        this.GetRootItem()
+            .SetAnchorOffset(e.ToUeVector2D(!0))
     }
     jm() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.TDe) && TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0
+        TimerSystem_1.GameplayTimerSystem.Has(this.TDe) && TimerSystem_1.GameplayTimerSystem.Remove(this.TDe),
+            this.TDe = void 0
     }
     OnBeforeDestroy() {
         this.jm()

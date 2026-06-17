@@ -9,7 +9,8 @@ const ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     RoleDevWeaponDevItemDataBase_1 = require("./RoleDevWeaponDevItemDataBase");
 class ObtainedRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.RoleDevWeaponDevItemDataBase {
     constructor() {
-        super(...arguments), this.T9d = void 0, this.F7d = new ObtainedRoleDevWeaponDetailItemData_1.ObtainedRoleDevWeaponDetailItemData
+        super(...arguments), this.T9d = void 0, this.F7d = new ObtainedRoleDevWeaponDetailItemData_1
+            .ObtainedRoleDevWeaponDetailItemData
     }
     InitByRoleType(e) {
         this.T9d = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(e), this.N7d()
@@ -24,10 +25,12 @@ class ObtainedRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.RoleDe
         return this.T9d.GetBreachLevel()
     }
     GetWeaponGoalUpgradeLevel() {
-        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId).WeaponLevel
+        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId)
+            .WeaponLevel
     }
     GetWeaponGoalBreakLevel() {
-        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId).WeaponBreachLevel
+        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId)
+            .WeaponBreachLevel
     }
     GetMaxLevel() {
         return this.T9d.GetMaxLevel()
@@ -36,7 +39,8 @@ class ObtainedRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.RoleDe
         return this.F7d.DetailItems
     }
     GetWeaponName() {
-        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(this.T9d.GetItemId()).WeaponName
+        return ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(this.T9d.GetItemId())
+            .WeaponName
     }
     GetIsCanUpgrade() {
         return this.IsCanShowUpgradeItem && this.T9d.GetLevel() < this.T9d.GetCurrentMaxLevel()
@@ -47,7 +51,8 @@ class ObtainedRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.RoleDe
     }
     GetIsCall() {
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponIdByRoleDataId(this.RoleId) ?? 0;
-        return 0 < RoleDevUtils_1.RoleDevUtils.GetRoleGachaIds(e).length
+        return 0 < RoleDevUtils_1.RoleDevUtils.GetRoleGachaIds(e)
+            .length
     }
     GetGachaId() {
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponIdByRoleDataId(this.RoleId) ?? 0,

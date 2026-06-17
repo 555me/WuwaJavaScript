@@ -9,7 +9,8 @@ class TutorialConfig extends ConfigBase_1.ConfigBase {
         return GuideTutorialById_1.configGuideTutorialById.GetConfig(e)
     }
     HasUnlockReward(e) {
-        return !1 === this.GetTutorial(e)?.DisableDropReward
+        return !1 === this.GetTutorial(e)
+            ?.DisableDropReward
     }
 }
 exports.TutorialConfig = TutorialConfig;

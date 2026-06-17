@@ -9,28 +9,33 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class MapRogueGrid extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.Uk1 = 0, this.ow1 = !1, this.OnExtendTogglePointerDown = void 0, this.OnExtendToggleStateChanged = void 0, this.OnCanExecuteChangeFunc = void 0, this.OnHoverFunc = void 0, this.OnUnHoverFunc = void 0, this.SelectPanel = [], this._Bd = !0, this.Ngo = t => {
-            this.SelectPanel.forEach(t => {
-                t[0].PlaySequence("Pre"), t[1].PlaySequence("Pre")
-            }), this.OnExtendTogglePointerDown?.(t, this.Pe)
-        }, this.GFo = t => {
-            this.SelectPanel.forEach(t => {
-                t[0].PlaySequence("PreUp"), t[1].PlaySequence("PreUp")
-            })
-        }, this.PPt = t => {
-            const i = 1 === t ? "Sle" : "UnSle";
-            this.SelectPanel.forEach(t => {
-                t[0].PlaySequence(i, !0), t[1].PlaySequence(i, !0)
-            }), this.OnExtendToggleStateChanged?.(t, this.Pe)
-        }, this.Lke = () => !this.OnCanExecuteChangeFunc || this.OnCanExecuteChangeFunc(this.GetExtendToggle(0).GetToggleState(), this.Pe), this._ui = () => {
-            this.OnHoverFunc?.(this.Pe), Info_1.Info.IsInTouch() || this.SelectPanel.forEach(t => {
-                t[0].PlaySequence("Float"), t[1].PlaySequence("Float")
-            })
-        }, this.uui = () => {
-            this.SelectPanel.forEach(t => {
-                t[0].PlaySequence("Move"), t[1].PlaySequence("Move")
-            }), this.OnUnHoverFunc?.(this.Pe)
-        }, this.mL1 = !1
+        super(...arguments), this.Pe = void 0, this.Uk1 = 0, this.ow1 = !1, this.OnExtendTogglePointerDown =
+            void 0, this.OnExtendToggleStateChanged = void 0, this.OnCanExecuteChangeFunc = void 0, this
+            .OnHoverFunc = void 0, this.OnUnHoverFunc = void 0, this.SelectPanel = [], this._Bd = !0, this.Ngo =
+            t => {
+                this.SelectPanel.forEach(t => {
+                    t[0].PlaySequence("Pre"), t[1].PlaySequence("Pre")
+                }), this.OnExtendTogglePointerDown?.(t, this.Pe)
+            }, this.GFo = t => {
+                this.SelectPanel.forEach(t => {
+                    t[0].PlaySequence("PreUp"), t[1].PlaySequence("PreUp")
+                })
+            }, this.PPt = t => {
+                const i = 1 === t ? "Sle" : "UnSle";
+                this.SelectPanel.forEach(t => {
+                    t[0].PlaySequence(i, !0), t[1].PlaySequence(i, !0)
+                }), this.OnExtendToggleStateChanged?.(t, this.Pe)
+            }, this.Lke = () => !this.OnCanExecuteChangeFunc || this.OnCanExecuteChangeFunc(this
+                .GetExtendToggle(0)
+                .GetToggleState(), this.Pe), this._ui = () => {
+                this.OnHoverFunc?.(this.Pe), Info_1.Info.IsInTouch() || this.SelectPanel.forEach(t => {
+                    t[0].PlaySequence("Float"), t[1].PlaySequence("Float")
+                })
+            }, this.uui = () => {
+                this.SelectPanel.forEach(t => {
+                    t[0].PlaySequence("Move"), t[1].PlaySequence("Move")
+                }), this.OnUnHoverFunc?.(this.Pe)
+            }, this.mL1 = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -45,14 +50,19 @@ class MapRogueGrid extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var t = this.GetExtendToggle(0);
-        t.OnPointDownCallBack.Unbind(), t.OnPointDownCallBack.Bind(this.Ngo), t.OnPointUpCallBack.Unbind(), t.OnPointUpCallBack.Bind(this.GFo), t.OnStateChange.Clear(), t.OnStateChange.Add(this.PPt), t.CanExecuteChange.Unbind(), t.CanExecuteChange.Bind(this.Lke), t.OnHover.Clear(), t.OnHover.Add(this._ui), t.OnUnHover.Clear(), t.OnUnHover.Add(this.uui)
+        t.OnPointDownCallBack.Unbind(), t.OnPointDownCallBack.Bind(this.Ngo), t.OnPointUpCallBack.Unbind(), t
+            .OnPointUpCallBack.Bind(this.GFo), t.OnStateChange.Clear(), t.OnStateChange.Add(this.PPt), t
+            .CanExecuteChange.Unbind(), t.CanExecuteChange.Bind(this.Lke), t.OnHover.Clear(), t.OnHover.Add(this
+                ._ui), t.OnUnHover.Clear(), t.OnUnHover.Add(this.uui)
     }
     OnBeforeDestroy() {}
     SetGridToggleState(t, i = !1) {
         if (this.Pe.Walkable) {
-            var s = 1 === this.GetExtendToggle(0).GetToggleState(),
+            var s = 1 === this.GetExtendToggle(0)
+                .GetToggleState(),
                 e = t ? 1 : 0;
-            if (this.GetExtendToggle(0).SetToggleStateForce(e, i), s !== t) {
+            if (this.GetExtendToggle(0)
+                .SetToggleStateForce(e, i), s !== t) {
                 const h = t ? "Sle" : "UnSle";
                 this.SelectPanel.forEach(t => {
                     t[0].PlaySequence(h, !0), t[1].PlaySequence(h, !0)
@@ -66,8 +76,12 @@ class MapRogueGrid extends UiPanelBase_1.UiPanelBase {
         }))
     }
     SetSelectPanel(t, i) {
-        t.GetRootItem().SetUIParent(this.GetPanelSelectBack()), i.GetRootItem().SetUIParent(this.GetPanelSelectFront()), t.ResetAllSequence(), i.ResetAllSequence(), this.SelectPanel.push([t, i]);
-        const s = 1 === this.GetExtendToggle(0).GetToggleState();
+        t.GetRootItem()
+            .SetUIParent(this.GetPanelSelectBack()), i.GetRootItem()
+            .SetUIParent(this.GetPanelSelectFront()), t.ResetAllSequence(), i.ResetAllSequence(), this
+            .SelectPanel.push([t, i]);
+        const s = 1 === this.GetExtendToggle(0)
+            .GetToggleState();
         this.SelectPanel.forEach(t => {
             t[0].SetSelected(s), t[1].SetSelected(s), t[0].SetState(this._Bd), t[1].SetState(this._Bd)
         }), t.SetUiActive(!0), i.SetUiActive(!0)
@@ -109,23 +123,28 @@ class MapRogueGrid extends UiPanelBase_1.UiPanelBase {
                 a = (o.RemoveAt(0), o.Num()),
                 n = Math.max(a, s.ExtraPathList.length);
             for (let i = 0; i < n; i++)
-                if (i >= s.ExtraPathList.length) o.Get(i).SetUIActive(!1);
+                if (i >= s.ExtraPathList.length) o.Get(i)
+                    .SetUIActive(!1);
                 else {
                     let t = void 0;
                     t = i < a ? o.Get(i) : LguiUtil_1.LguiUtil.CopyItem(c, h);
                     var l = s.ExtraOffsetList.at(i) ?? 0;
-                    t.SetAnchorOffsetY(r + l), t.SetUIActive(!1), this.SetSpriteByPath(s.ExtraPathList[i], t, !0, void 0, () => {
-                        t.SetUIActive(!0)
-                    })
+                    t.SetAnchorOffsetY(r + l), t.SetUIActive(!1), this.SetSpriteByPath(s.ExtraPathList[i], t, !
+                        0, void 0, () => {
+                            t.SetUIActive(!0)
+                        })
                 } this._Bd = this.Pe.Walkable;
-            const u = 1 === this.GetExtendToggle(0).GetToggleState();
+            const u = 1 === this.GetExtendToggle(0)
+                .GetToggleState();
             this.SelectPanel.forEach(t => {
-                t[0].SetSelected(u), t[1].SetSelected(u), t[0].SetState(this._Bd), t[1].SetState(this._Bd)
+                t[0].SetSelected(u), t[1].SetSelected(u), t[0].SetState(this._Bd), t[1].SetState(this
+                    ._Bd)
             }), this.SetActive(!0)
         }
     }
     SetVision(t) {
-        this.mL1 && this.GetItem(6).SetUIActive(t)
+        this.mL1 && this.GetItem(6)
+            .SetUIActive(t)
     }
     SetPerspectiveMode(t) {
         if (this.mL1) {
@@ -133,7 +152,9 @@ class MapRogueGrid extends UiPanelBase_1.UiPanelBase {
             var i = 0 < this.Uk1;
             if (this.ow1 !== i) {
                 var s = (this.ow1 = t) ? 0 : 1,
-                    e = this.GetItem(6).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
+                    e = this.GetItem(6)
+                    .GetOwner()
+                    .K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
                     h = e.Num();
                 for (let t = 0; t < h; t++) {
                     var r = e.Get(t);

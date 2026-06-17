@@ -7,7 +7,9 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
 class MotorcycleControlPanelBase extends BattleVisibleChildView_1.BattleVisibleChildView {
     Tick(e) {}
     async Init(e, t) {
-        await this.CreateByResourceIdAsync(t, e), this.Initialize(), await this.InitializeAsync(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving && this.ShowBattleVisibleChildView()
+        await this.CreateByResourceIdAsync(t, e), this.Initialize(), await this.InitializeAsync(),
+            ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving && this
+            .ShowBattleVisibleChildView()
     }
     OnBeforeDestroy() {
         super.OnBeforeDestroy(), this.Reset()

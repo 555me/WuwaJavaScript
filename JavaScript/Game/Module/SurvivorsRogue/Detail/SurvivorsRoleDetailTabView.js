@@ -14,7 +14,8 @@ const UE = require("ue"),
     SurvivorsAttributeItem_1 = require("./SurvivorsAttributeItem");
 class SurvivorsRoleDetailTabView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OFd = void 0, this.kuo = void 0, this.qFd = () => new SurvivorsAttributeItem_1.SurvivorsAttributeItem
+        super(...arguments), this.OFd = void 0, this.kuo = void 0, this.qFd = () => new SurvivorsAttributeItem_1
+            .SurvivorsAttributeItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,14 +32,19 @@ class SurvivorsRoleDetailTabView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.OFd = new RoleCardItem, await this.OFd.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.kuo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5), this.GetItem(6).GetOwner(), this.qFd)
+        this.OFd = new RoleCardItem, await this.OFd.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner()), this.kuo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5),
+            this.GetItem(6)
+            .GetOwner(), this.qFd)
     }
     OnStart() {
         var e = ModelManager_1.ModelManager.SurvivorsRogueModel.GainData.GetRoleGainData(),
             i = e.ConfigId,
             r = e.Data.F6n,
             e = e.GetCurrentEvolveId(),
-            t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.KscPlayerEntity.GetSkillComp().AttrSet_.Attrs_,
+            t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.KscPlayerEntity
+            .GetSkillComp()
+            .AttrSet_.Attrs_,
             r = (this.U5t(i, r), this.GFd(t.Get(3), t.Get(2), t.Get(4)), this.FFd(i, t), this.Jlo(e), {
                 UiText: this.GetText(9),
                 ViewType: 0,
@@ -47,31 +53,38 @@ class SurvivorsRoleDetailTabView extends UiPanelBase_1.UiPanelBase {
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(r)
     }
     U5t(e, i) {
-        this.OFd?.RefreshBySurvivorRoleId(e), this.OFd?.SetLevel(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), SurvivorsRogueUiDefine_1.SURVIVORS_LV_KEY, i)
+        this.OFd?.RefreshBySurvivorRoleId(e), this.OFd?.SetLevel(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(1), SurvivorsRogueUiDefine_1.SURVIVORS_LV_KEY, i)
     }
     GFd(e, i, r) {
         var t = 0 !== i ? e / i : 0,
             r = 0 !== i ? r / i : 0;
-        this.GetSprite(2)?.SetFillAmount(t), this.GetSprite(3)?.SetFillAmount(r), this.GetText(4)?.SetText(e + "/" + i)
+        this.GetSprite(2)
+            ?.SetFillAmount(t), this.GetSprite(3)
+            ?.SetFillAmount(r), this.GetText(4)
+            ?.SetText(e + "/" + i)
     }
     Jlo(e) {
         e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRoleEvolve(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e.Describe), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.EvolveName), this.SetTextureByPath(e.Icon, this.GetTexture(7))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e.Describe), LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(8), e.EvolveName), this.SetTextureByPath(e.Icon, this.GetTexture(7))
     }
     FFd(e, o) {
         e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(e);
         const s = new Set(e.RecommendProperty),
             a = [];
         e.PropertyList.forEach(e => {
-            var i, r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetPropertyConfig(e);
-            let t = 0;
-            0 !== (t = r.IsSpecial ? ModelManager_1.ModelManager.SurvivorsRogueModel.GainData.GetRoleSpecialPropertyValue(e) : o.Get(e) ?? 0) && (i = r.IsBasePermyriad, e = {
-                AttrId: e,
-                IsRecommend: s.has(e),
-                Value: i ? t / SurvivorsRogueModel_1.PERMYRIAD_RATIO : t,
-                IsAddition: r.IsSpecial
-            }, a.push(e))
-        }), a.sort((e, i) => e.IsRecommend !== i.IsRecommend ? e.IsRecommend ? -1 : 1 : e.AttrId - i.AttrId), this.kuo.RefreshByData(a)
+                var i, r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetPropertyConfig(e);
+                let t = 0;
+                0 !== (t = r.IsSpecial ? ModelManager_1.ModelManager.SurvivorsRogueModel.GainData
+                    .GetRoleSpecialPropertyValue(e) : o.Get(e) ?? 0) && (i = r.IsBasePermyriad, e = {
+                    AttrId: e,
+                    IsRecommend: s.has(e),
+                    Value: i ? t / SurvivorsRogueModel_1.PERMYRIAD_RATIO : t,
+                    IsAddition: r.IsSpecial
+                }, a.push(e))
+            }), a.sort((e, i) => e.IsRecommend !== i.IsRecommend ? e.IsRecommend ? -1 : 1 : e.AttrId - i
+            .AttrId), this.kuo.RefreshByData(a)
     }
 }
 exports.SurvivorsRoleDetailTabView = SurvivorsRoleDetailTabView;
@@ -84,8 +97,10 @@ class RoleCardItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshBySurvivorRoleId(e) {
-        e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(e).TrialRoleId, e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), this.SetTextureShowUntilLoaded(e.FormationRoleCard, this.GetTexture(0))
+        e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(e)
+            .TrialRoleId, e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), this.SetTextureShowUntilLoaded(e
+            .FormationRoleCard, this.GetTexture(0))
     }
     SetLevel(e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), SurvivorsRogueUiDefine_1.SURVIVORS_LV_KEY, e)

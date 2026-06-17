@@ -7,7 +7,9 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../RedDotBase");
 class RedDotComposeLevel extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.UpdateComposeInfo, EventDefine_1.EEventName.GetComposeData, EventDefine_1.EEventName.ComposeSuccess, EventDefine_1.EEventName.UpgradeComposeLevel]
+        return [EventDefine_1.EEventName.UpdateComposeInfo, EventDefine_1.EEventName.GetComposeData,
+            EventDefine_1.EEventName.ComposeSuccess, EventDefine_1.EEventName.UpgradeComposeLevel
+        ]
     }
     OnCheck() {
         return ComposeController_1.ComposeController.CheckCanGetComposeLevel()

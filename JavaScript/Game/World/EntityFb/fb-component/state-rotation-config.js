@@ -13,10 +13,12 @@ class StateRotationConfig {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsStateRotationConfig(t, o) {
-        return (o || new StateRotationConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new StateRotationConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStateRotationConfig(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new StateRotationConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new StateRotationConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     state(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -32,7 +34,8 @@ class StateRotationConfig {
     }
     rotationConfig(t, o) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (o || new rotation_config_js_1.RotationConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (o || new rotation_config_js_1.RotationConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     rotationConfigLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -40,7 +43,8 @@ class StateRotationConfig {
     }
     keyRotatorConfig(t, o) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (o || new key_rotator_config_js_1.KeyRotatorConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (o || new key_rotator_config_js_1.KeyRotatorConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     keyRotatorConfigLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -91,7 +95,10 @@ class StateRotationConfig {
         return t.endObject()
     }
     static createStateRotationConfig(t, o, i, a, e, n, s) {
-        return StateRotationConfig.startStateRotationConfig(t), StateRotationConfig.addState(t, o), StateRotationConfig.addIsLoop(t, i), StateRotationConfig.addRotatePoint(t, a), StateRotationConfig.addRotationConfig(t, e), StateRotationConfig.addKeyRotatorConfig(t, n), StateRotationConfig.addKeepLastRotation(t, s), StateRotationConfig.endStateRotationConfig(t)
+        return StateRotationConfig.startStateRotationConfig(t), StateRotationConfig.addState(t, o),
+            StateRotationConfig.addIsLoop(t, i), StateRotationConfig.addRotatePoint(t, a), StateRotationConfig
+            .addRotationConfig(t, e), StateRotationConfig.addKeyRotatorConfig(t, n), StateRotationConfig
+            .addKeepLastRotation(t, s), StateRotationConfig.endStateRotationConfig(t)
     }
 }
 exports.StateRotationConfig = StateRotationConfig;

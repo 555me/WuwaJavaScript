@@ -24,7 +24,8 @@ class TowerRewardView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.sbi), this.Og()
+        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this
+            .sbi), this.Og()
     }
     OnBeforeDestroy() {
         this.T8e = void 0
@@ -39,10 +40,12 @@ class TowerRewardView extends UiViewBase_1.UiViewBase {
         var e = this.OpenParam ?? ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties,
             r = ModelManager_1.ModelManager.TowerModel.GetDifficultyReward(e);
         r && (r.sort((e, r) => {
-            var t = e.IsReceived ? 1 : 0,
-                i = r.IsReceived ? 1 : 0;
-            return t != i ? t - i : e.Index - r.Index
-        }), this.T8e.RefreshByData(r), this.GetText(1).SetText(ModelManager_1.ModelManager.TowerModel.GetDifficultyMaxStars(e) + "/" + ModelManager_1.ModelManager.TowerModel.GetDifficultyAllStars(e)))
+                var t = e.IsReceived ? 1 : 0,
+                    i = r.IsReceived ? 1 : 0;
+                return t != i ? t - i : e.Index - r.Index
+            }), this.T8e.RefreshByData(r), this.GetText(1)
+            .SetText(ModelManager_1.ModelManager.TowerModel.GetDifficultyMaxStars(e) + "/" + ModelManager_1
+                .ModelManager.TowerModel.GetDifficultyAllStars(e)))
     }
 }
 exports.TowerRewardView = TowerRewardView;

@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configActivityLinkageUrlByIdAn
     CONFIG_STAT_PREFIX = "configActivityLinkageUrlByIdAndIsNational.GetConfig(";
 exports.configActivityLinkageUrlByIdAndIsNational = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (i, n, t = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,21 @@ exports.configActivityLinkageUrlByIdAndIsNational = {
             if (t) {
                 var e = KEY_PREFIX + `#${i}#${n})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (g) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if (g) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), g
             }
-            if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && ConfigCommon_1.ConfigCommon.BindBool(handleId, 2, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["ActivityLinkageId", i], ["IsNational", n])) {
+            if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindBool(handleId, 2, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["ActivityLinkageId", i], ["IsNational", n])) {
                 e = void 0;
-                if ([a, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityLinkageId", i], ["IsNational", n]), a) {
-                    const g = ActivityLinkageUrl_1.ActivityLinkageUrl.getRootAsActivityLinkageUrl(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return t && (a = KEY_PREFIX + `#${i}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if ([a, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityLinkageId",
+                        i
+                    ], ["IsNational", n]), a) {
+                    const g = ActivityLinkageUrl_1.ActivityLinkageUrl.getRootAsActivityLinkageUrl(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
+                    return t && (a = KEY_PREFIX + `#${i}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, g)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

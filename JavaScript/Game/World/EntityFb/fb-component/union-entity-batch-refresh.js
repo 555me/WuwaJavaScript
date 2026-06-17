@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionEntityBatchRefresh = exports.unionToUnionEntityBatchRefresh = exports.UnionEntityBatchRefresh = void 0;
+        value: !0
+    }), exports.unionListToUnionEntityBatchRefresh = exports.unionToUnionEntityBatchRefresh = exports
+    .UnionEntityBatchRefresh = void 0;
 const random_batch_pool_refresh_js_1 = require("../fb-component/random-batch-pool-refresh.js"),
     random_batch_refresh_js_1 = require("../fb-component/random-batch-refresh.js"),
     sequence_batch_refresh_js_1 = require("../fb-component/sequence-batch-refresh.js");
@@ -35,7 +36,10 @@ function unionListToUnionEntityBatchRefresh(e, r, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.RandomBatchPoolRefresh = 1] = "RandomBatchPoolRefresh", e[e.RandomBatchRefresh = 2] = "RandomBatchRefresh", e[e.SequenceBatchRefresh = 3] = "SequenceBatchRefresh"
-}(UnionEntityBatchRefresh = exports.UnionEntityBatchRefresh || (exports.UnionEntityBatchRefresh = {})), exports.unionToUnionEntityBatchRefresh = unionToUnionEntityBatchRefresh, exports.unionListToUnionEntityBatchRefresh = unionListToUnionEntityBatchRefresh;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.RandomBatchPoolRefresh = 1] = "RandomBatchPoolRefresh", e[e.RandomBatchRefresh = 2] =
+        "RandomBatchRefresh", e[e.SequenceBatchRefresh = 3] = "SequenceBatchRefresh"
+}(UnionEntityBatchRefresh = exports.UnionEntityBatchRefresh || (exports.UnionEntityBatchRefresh = {})), exports
+    .unionToUnionEntityBatchRefresh = unionToUnionEntityBatchRefresh, exports.unionListToUnionEntityBatchRefresh =
+    unionListToUnionEntityBatchRefresh;
 //# sourceMappingURL=union-entity-batch-refresh.js.map

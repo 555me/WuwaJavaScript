@@ -8,7 +8,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbFinishStateTrigger_1 = require("./FbFinishStateTrigger");
 class FbEntityGroupComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.V1h = !1, this.j1h = void 0, this.gVh = !1, this.fVh = void 0, this.pVh = !1, this.vVh = void 0, this.yVh = !1, this.SVh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.V1h = !1, this.j1h = void 0, this.gVh = !1, this
+            .fVh = void 0, this.pVh = !1, this.vVh = void 0, this.yVh = !1, this.SVh = void 0
     }
     static Create(t) {
         if (t) return new FbEntityGroupComponent(t)
@@ -38,10 +39,12 @@ class FbEntityGroupComponent {
         return this.fVh
     }
     get FinishState() {
-        return this.pVh || (this.pVh = !0, this.vVh = FbFinishStateTrigger_1.FbFinishStateTrigger.Create(this.FbDataInternal.finishState())), this.vVh
+        return this.pVh || (this.pVh = !0, this.vVh = FbFinishStateTrigger_1.FbFinishStateTrigger.Create(this
+            .FbDataInternal.finishState())), this.vVh
     }
     get FailureState() {
-        return this.yVh || (this.yVh = !0, this.SVh = FbFailureStateTrigger_1.FbFailureStateTrigger.Create(this.FbDataInternal.failureState())), this.SVh
+        return this.yVh || (this.yVh = !0, this.SVh = FbFailureStateTrigger_1.FbFailureStateTrigger.Create(this
+            .FbDataInternal.failureState())), this.SVh
     }
 }
 exports.FbEntityGroupComponent = FbEntityGroupComponent;

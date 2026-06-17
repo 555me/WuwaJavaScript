@@ -15,10 +15,12 @@ class TriggerComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTriggerComponent(t, i) {
-        return (i || new TriggerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TriggerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTriggerComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TriggerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TriggerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,8 @@ class TriggerComponent {
     }
     match(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new entity_match_js_1.EntityMatch).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new entity_match_js_1.EntityMatch)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     maxTriggerTimes() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -38,11 +41,13 @@ class TriggerComponent {
     }
     condition(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     actions(t, i) {
         var e = this.bb.__offset(this.bb_pos, 14);
-        return e ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -50,7 +55,8 @@ class TriggerComponent {
     }
     exitConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (t || new trigger_exit_config_js_1.TriggerExitConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new trigger_exit_config_js_1.TriggerExitConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     matchRoleOptionType(t) {
         var i = this.bb.__offset(this.bb_pos, 18);
@@ -62,7 +68,9 @@ class TriggerComponent {
     }
     matchRoleOptionTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 18);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     matchRoleOption(t, i) {
         var e = this.bb.__offset(this.bb_pos, 20);

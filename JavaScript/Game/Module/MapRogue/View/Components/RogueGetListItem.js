@@ -20,7 +20,8 @@ class RogueGetListItem extends ListSliderControl_1.SliderItem {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.LevelSequencePlayer.BindSequenceCloseEvent(this.K3t)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .LevelSequencePlayer.BindSequenceCloseEvent(this.K3t)
     }
     OnBeforeDestroy() {
         this.LevelSequencePlayer && (this.LevelSequencePlayer.Clear(), this.LevelSequencePlayer = void 0)
@@ -33,11 +34,14 @@ class RogueGetListItem extends ListSliderControl_1.SliderItem {
     }
     OnActiveStatusChange(e) {}
     async AsyncLoadUiResource() {
-        this.Data = ModelManager_1.ModelManager.MapRogueModel.ShiftGetItemData(), this.Data && await this.Refresh(this.Data)
+        this.Data = ModelManager_1.ModelManager.MapRogueModel.ShiftGetItemData(), this.Data && await this
+            .Refresh(this.Data)
     }
     async Refresh(e) {
         var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId);
-        t && (this.SetTextureShowUntilLoaded(t.IconSmall, this.GetTexture(0)), t = 0 < e.ChangeCount ? "+" + e.ChangeCount : e.ChangeCount.toString(), this.GetText(1).SetText(t))
+        t && (this.SetTextureShowUntilLoaded(t.IconSmall, this.GetTexture(0)), t = 0 < e.ChangeCount ? "+" + e
+            .ChangeCount : e.ChangeCount.toString(), this.GetText(1)
+            .SetText(t))
     }
 }
 exports.RogueGetListItem = RogueGetListItem;

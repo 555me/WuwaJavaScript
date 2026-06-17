@@ -13,10 +13,14 @@ class QuickHackFormationAttributeRamManager extends QuickHackRamManager_1.QuickH
         }
     }
     Init(r, t, e) {
-        super.Init(r, t, e), this.ine = r, t && ControllerHolder_1.ControllerHolder.FormationAttributeController.AddValueListener(this.ine, this.KGC), e && ControllerHolder_1.ControllerHolder.FormationAttributeController.AddMaxListener(this.ine, this.QGC)
+        super.Init(r, t, e), this.ine = r, t && ControllerHolder_1.ControllerHolder.FormationAttributeController
+            .AddValueListener(this.ine, this.KGC), e && ControllerHolder_1.ControllerHolder
+            .FormationAttributeController.AddMaxListener(this.ine, this.QGC)
     }
     Clear() {
-        this.OnCurrentRamChange && ControllerHolder_1.ControllerHolder.FormationAttributeController.RemoveValueListener(this.ine, this.KGC), this.OnMaxRamChange && ControllerHolder_1.ControllerHolder.FormationAttributeController.RemoveMaxListener(this.ine, this.QGC), this.ine = 0, super.Clear()
+        this.OnCurrentRamChange && ControllerHolder_1.ControllerHolder.FormationAttributeController
+            .RemoveValueListener(this.ine, this.KGC), this.OnMaxRamChange && ControllerHolder_1.ControllerHolder
+            .FormationAttributeController.RemoveMaxListener(this.ine, this.QGC), this.ine = 0, super.Clear()
     }
     GetCurrentRam() {
         return ControllerHolder_1.ControllerHolder.FormationAttributeController.GetValue(this.ine)

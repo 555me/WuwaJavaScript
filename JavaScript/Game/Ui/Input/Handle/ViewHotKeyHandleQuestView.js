@@ -7,10 +7,12 @@ const HonamiStoryUtil_1 = require("../../../Module/HonamiStory/HonamiStoryUtil")
     ViewHotKeyHandle_1 = require("../ViewHotKeyHandle");
 class ViewHotKeyHandleQuestView extends ViewHotKeyHandle_1.ViewHotKeyHandle {
     get ViewName() {
-        return HonamiStoryUtil_1.HonamiStoryUtil.CheckHonamiQuestOpen() ? "HonamiStoryQuestView" : this.DefaultViewName
+        return HonamiStoryUtil_1.HonamiStoryUtil.CheckHonamiQuestOpen() ? "HonamiStoryQuestView" : this
+            .DefaultViewName
     }
     OnOpenViewImplement() {
-        HonamiStoryUtil_1.HonamiStoryUtil.CheckHonamiQuestOpen() ? UiManager_1.UiManager.OpenView("HonamiStoryQuestView") : super.OnOpenViewImplement()
+        HonamiStoryUtil_1.HonamiStoryUtil.CheckHonamiQuestOpen() ? UiManager_1.UiManager.OpenView(
+            "HonamiStoryQuestView") : super.OnOpenViewImplement()
     }
 }
 exports.ViewHotKeyHandleQuestView = ViewHotKeyHandleQuestView;

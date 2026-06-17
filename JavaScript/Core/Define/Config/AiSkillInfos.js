@@ -30,7 +30,8 @@ class AiSkillInfos {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsAiSkillInfos(t, i) {
-        return (i || new AiSkillInfos).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AiSkillInfos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -47,11 +48,13 @@ class AiSkillInfos {
     skillid(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     skillcdrange(t) {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     skilltype() {
         var t = this.J7.__offset(this.z7, 14);

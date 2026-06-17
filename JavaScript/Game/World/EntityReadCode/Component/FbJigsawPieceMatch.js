@@ -14,7 +14,8 @@ class FbJigsawPieceMatch {
         return this.a_h || (this.a_h = !0, this.I9o = this.FbDataInternal.entityId()), this.I9o
     }
     get Index() {
-        return this.Afh || (this.Afh = !0, this.V_i = FbPieceIndex_1.FbPieceIndex.Create(this.FbDataInternal.index())), this.V_i
+        return this.Afh || (this.Afh = !0, this.V_i = FbPieceIndex_1.FbPieceIndex.Create(this.FbDataInternal
+        .index())), this.V_i
     }
 }
 exports.FbJigsawPieceMatch = FbJigsawPieceMatch;

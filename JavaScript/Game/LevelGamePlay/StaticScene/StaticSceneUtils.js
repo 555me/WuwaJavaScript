@@ -14,8 +14,11 @@ class StaticSceneUtils {
                     a = a + "." + o[o.length - 1],
                     o = e,
                     e = t.get(a);
-                if (e) return (t = e.get(o)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 7, "[StaticSceneUtils]无actor引用", ["levelPath", a], ["pbDataId", o]), t;
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 7, "[StaticSceneUtils]未读到对应Level配置", ["levelPath", a])
+                if (e) return (t = e.get(o)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 7,
+                    "[StaticSceneUtils]无actor引用", ["levelPath", a], ["pbDataId", o]), t;
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 7, "[StaticSceneUtils]未读到对应Level配置", [
+                    "levelPath", a
+                ])
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 7, "[StaticSceneUtils]ActorRefConfig配置文件读取失败")
         }
     }

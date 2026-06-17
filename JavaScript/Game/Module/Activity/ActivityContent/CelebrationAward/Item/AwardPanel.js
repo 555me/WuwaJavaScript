@@ -16,7 +16,8 @@ const UE = require("ue"),
 class AwardPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Pe = void 0, this.LOe = void 0, this.TWC = [], this.FVc = () => {
-            1 === this.Pe.RewardState && ActivityTimePointRewardController_1.ActivityTimePointRewardController.GetRewardById(this.LOe, this.Pe.Id)
+            1 === this.Pe.RewardState && ActivityTimePointRewardController_1
+                .ActivityTimePointRewardController.GetRewardById(this.LOe, this.Pe.Id)
         }, this.RWC = () => {
             this.jbe(0)
         }, this.LWC = () => {
@@ -54,7 +55,8 @@ class AwardPanel extends UiPanelBase_1.UiPanelBase {
         let t = 1;
         for (let e = 0; e < REWARD_COUNT; e++) {
             var r = new AwardItem_1.AwardItem;
-            this.TWC.push(r), i.push(r.CreateThenShowByActorAsync(this.GetButton(t++).GetOwner()))
+            this.TWC.push(r), i.push(r.CreateThenShowByActorAsync(this.GetButton(t++)
+                .GetOwner()))
         }
         await Promise.all(i)
     }
@@ -74,10 +76,21 @@ class AwardPanel extends UiPanelBase_1.UiPanelBase {
         var t = 0 === i.RewardState,
             r = 1 === i.RewardState,
             n = 2 === i.RewardState,
-            r = (this.GetItem(10).SetUIActive(t), this.GetItem(11).SetUIActive(r), this.GetItem(12).SetUIActive(n), this.GetItem(13).SetUIActive(n), this.GetItem(14).SetUIActive(n), this.GetItem(8).SetUIActive(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e), this.GetItem(6).SetUIActive(t), this.GetItem(4).SetUIActive(t), t && (n = i.RewardTime - TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.w11(n), n <= 1) && (i.HasUnlock = !0), ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(i.Id));
+            r = (this.GetItem(10)
+                .SetUIActive(t), this.GetItem(11)
+                .SetUIActive(r), this.GetItem(12)
+                .SetUIActive(n), this.GetItem(13)
+                .SetUIActive(n), this.GetItem(14)
+                .SetUIActive(n), this.GetItem(8)
+                .SetUIActive(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e), this.GetItem(6)
+                .SetUIActive(t), this.GetItem(4)
+                .SetUIActive(t), t && (n = i.RewardTime - TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.w11(n),
+                    n <= 1) && (i.HasUnlock = !0), ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig
+                .GetTimePointRewardById(i.Id));
         if (r) {
             for (let e = 0; e < REWARD_COUNT; e++) this.TWC[e].RefreshState(i);
-            this.GetItem(0).SetUIActive(1 === i.RewardState), this.LXC(i)
+            this.GetItem(0)
+                .SetUIActive(1 === i.RewardState), this.LXC(i)
         }
     }
     LXC(i) {
@@ -85,11 +98,29 @@ class AwardPanel extends UiPanelBase_1.UiPanelBase {
     }
     w11(e) {
         var i, t, e = e * TimeUtil_1.TimeUtil.Millisecond;
-        e >= CommonDefine_1.SECOND_PER_DAY ? (t = e / TimeUtil_1.TimeUtil.Hour, i = Math.floor(t / TimeUtil_1.TimeUtil.OneDayHourCount), t = Math.floor(t - i * TimeUtil_1.TimeUtil.OneDayHourCount), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "AnniversaryWelfare_LeftTime_Day", `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${i}</color>`, `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${t}</color>`)) : e >= CommonDefine_1.SECOND_PER_HOUR ? (i = e / TimeUtil_1.TimeUtil.Minute, t = Math.floor(i / TimeUtil_1.TimeUtil.Minute), i = Math.floor(i - t * TimeUtil_1.TimeUtil.Minute), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "AnniversaryWelfare_LeftTime_Hour", `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${t}</color>`, `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${i}</color>`)) : e >= CommonDefine_1.SECOND_PER_MINUTE ? (t = e, i = Math.floor(e / TimeUtil_1.TimeUtil.Minute), t = Math.floor(t - i * TimeUtil_1.TimeUtil.Minute), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "AnniversaryWelfare_LeftTime_Second", `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${i}</color>`, `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${t}</color>`)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "AnniversaryWelfare_LeftTime_LessSecond", `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${Math.max(Math.floor(e),1)}</color>`)
+        e >= CommonDefine_1.SECOND_PER_DAY ? (t = e / TimeUtil_1.TimeUtil.Hour, i = Math.floor(t / TimeUtil_1
+                    .TimeUtil.OneDayHourCount), t = Math.floor(t - i * TimeUtil_1.TimeUtil.OneDayHourCount),
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "AnniversaryWelfare_LeftTime_Day",
+                    `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${i}</color>`,
+                    `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${t}</color>`)) : e >=
+            CommonDefine_1.SECOND_PER_HOUR ? (i = e / TimeUtil_1.TimeUtil.Minute, t = Math.floor(i / TimeUtil_1
+                    .TimeUtil.Minute), i = Math.floor(i - t * TimeUtil_1.TimeUtil.Minute), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(5), "AnniversaryWelfare_LeftTime_Hour",
+                    `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${t}</color>`,
+                    `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${i}</color>`)) : e >=
+            CommonDefine_1.SECOND_PER_MINUTE ? (t = e, i = Math.floor(e / TimeUtil_1.TimeUtil.Minute), t = Math
+                .floor(t - i * TimeUtil_1.TimeUtil.Minute), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5),
+                    "AnniversaryWelfare_LeftTime_Second",
+                    `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${i}</color>`,
+                    `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${t}</color>`)) : LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(5), "AnniversaryWelfare_LeftTime_LessSecond",
+                `<color=${AnniversaryCelebrationDefine_1.TINE_LEFT_COLOR}>${Math.max(Math.floor(e),1)}</color>`)
     }
     jbe(e) {
         var i;
-        this.Pe && (i = ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(this.Pe.Id)) && (i = i.Rewards[e]) && (e = i.Item1, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e))
+        this.Pe && (i = ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(this
+            .Pe.Id)) && (i = i.Rewards[e]) && (e = i.Item1, ControllerHolder_1.ControllerHolder
+            .ItemController.OpenItemTipsByItemId(e))
     }
 }
 exports.AwardPanel = AwardPanel;

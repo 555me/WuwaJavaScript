@@ -12,10 +12,12 @@ class EnableActor {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsEnableActor(t, r) {
-        return (r || new EnableActor).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new EnableActor)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnableActor(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new EnableActor).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new EnableActor)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     actorType(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class EnableActor {
     }
     targets(t, r) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (r || new actor_ref_js_1.ActorRef).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (r || new actor_ref_js_1.ActorRef)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     targetsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -64,7 +67,8 @@ class EnableActor {
         return t.endObject()
     }
     static createEnableActor(t, r, e, s, a) {
-        return EnableActor.startEnableActor(t), EnableActor.addActorType(t, r), EnableActor.addTargets(t, e), EnableActor.addEnable(t, s), EnableActor.addSyncChildActor(t, a), EnableActor.endEnableActor(t)
+        return EnableActor.startEnableActor(t), EnableActor.addActorType(t, r), EnableActor.addTargets(t, e),
+            EnableActor.addEnable(t, s), EnableActor.addSyncChildActor(t, a), EnableActor.endEnableActor(t)
     }
 }
 exports.EnableActor = EnableActor;

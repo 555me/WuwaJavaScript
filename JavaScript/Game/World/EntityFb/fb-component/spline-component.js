@@ -12,10 +12,12 @@ class SplineComponent {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsSplineComponent(t, n) {
-        return (n || new SplineComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new SplineComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSplineComponent(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new SplineComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new SplineComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class SplineComponent {
         return t.endObject()
     }
     static createSplineComponent(t, n, e, i) {
-        return SplineComponent.startSplineComponent(t), SplineComponent.addDisabled(t, n), SplineComponent.addOptionType(t, e), SplineComponent.addOption(t, i), SplineComponent.endSplineComponent(t)
+        return SplineComponent.startSplineComponent(t), SplineComponent.addDisabled(t, n), SplineComponent
+            .addOptionType(t, e), SplineComponent.addOption(t, i), SplineComponent.endSplineComponent(t)
     }
 }
 exports.SplineComponent = SplineComponent;

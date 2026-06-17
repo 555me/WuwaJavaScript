@@ -10,7 +10,8 @@ class MappingConfig extends ConfigBase_1.ConfigBase {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""
     }
     GetWeaponConfList() {
-        return MappingBySheetNameAndFieldName_1.configMappingBySheetNameAndFieldName.GetConfigList("WeaponConf", "WeaponType")
+        return MappingBySheetNameAndFieldName_1.configMappingBySheetNameAndFieldName.GetConfigList("WeaponConf",
+            "WeaponType")
     }
 }
 exports.MappingConfig = MappingConfig;

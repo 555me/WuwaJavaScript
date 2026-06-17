@@ -11,10 +11,12 @@ class RefreshSingleComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRefreshSingleComponent(e, t) {
-        return (t || new RefreshSingleComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RefreshSingleComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRefreshSingleComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RefreshSingleComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RefreshSingleComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class RefreshSingleComponent {
         return e.endObject()
     }
     static createRefreshSingleComponent(e, t, s, n, i) {
-        return RefreshSingleComponent.startRefreshSingleComponent(e), RefreshSingleComponent.addDisabled(e, t), RefreshSingleComponent.addRefreshInterval(e, s), RefreshSingleComponent.addDelayRefresh(e, n), RefreshSingleComponent.addTemplateGuid(e, i), RefreshSingleComponent.endRefreshSingleComponent(e)
+        return RefreshSingleComponent.startRefreshSingleComponent(e), RefreshSingleComponent.addDisabled(e, t),
+            RefreshSingleComponent.addRefreshInterval(e, s), RefreshSingleComponent.addDelayRefresh(e, n),
+            RefreshSingleComponent.addTemplateGuid(e, i), RefreshSingleComponent.endRefreshSingleComponent(e)
     }
 }
 exports.RefreshSingleComponent = RefreshSingleComponent;

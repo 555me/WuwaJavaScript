@@ -17,7 +17,8 @@ const puerts_1 = require("puerts"),
     FormationAttributeController_1 = require("../Module/Abilities/FormationAttributeController"),
     FormationDataController_1 = require("../Module/Abilities/FormationDataController"),
     CharacterAttributeTypes_1 = require("../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes"),
-    CharacterPassiveSkillComponent_1 = require("../NewWorld/Character/Common/Component/Abilities/CharacterPassiveSkillComponent"),
+    CharacterPassiveSkillComponent_1 = require(
+        "../NewWorld/Character/Common/Component/Abilities/CharacterPassiveSkillComponent"),
     CharacterTagContainer_1 = require("../NewWorld/Character/Common/Component/Abilities/CharacterTagContainer"),
     TriggerType_1 = require("../NewWorld/Character/Common/Component/Abilities/Trigger/TriggerType"),
     CombatDebugController_1 = require("./CombatDebugController"),
@@ -80,29 +81,45 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         CombatDebugController_1.CombatDebugController.RefreshServerDebugInfo()
     }
     static GetBuffComponent(t, e) {
-        t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(226);
-        return t?.GetBuffByHandle(e) ? t : t && (0, RegisterComponent_1.isComponentInstance)(t, 206) && t.GetFormationBuffComp()?.GetBuffByHandle(e) ? t.GetFormationBuffComp() : void 0
+        t = EntitySystem_1.EntitySystem.Get(t)
+            ?.GetComponent(226);
+        return t?.GetBuffByHandle(e) ? t : t && (0, RegisterComponent_1.isComponentInstance)(t, 206) && t
+            .GetFormationBuffComp()
+            ?.GetBuffByHandle(e) ? t.GetFormationBuffComp() : void 0
     }
     static GetServerBuffRemainDuration(t, e) {
-        return (CombatDebugBlueprintFunctionLibrary.GetBuffComponent(t, e)?.Entity.GetComponent(24))?.GetServerBuffRemainDuration(e) ?? -1
+        return (CombatDebugBlueprintFunctionLibrary.GetBuffComponent(t, e)
+                ?.Entity.GetComponent(24))
+            ?.GetServerBuffRemainDuration(e) ?? -1
     }
     static GetServerBuffTotalDuration(t, e) {
-        return (CombatDebugBlueprintFunctionLibrary.GetBuffComponent(t, e)?.Entity.GetComponent(24))?.GetServerBuffTotalDuration(e) ?? -1
+        return (CombatDebugBlueprintFunctionLibrary.GetBuffComponent(t, e)
+                ?.Entity.GetComponent(24))
+            ?.GetServerBuffTotalDuration(e) ?? -1
     }
     static GetDebugBuff(t, e) {
-        var t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(226),
+        var t = EntitySystem_1.EntitySystem.Get(t)
+            ?.GetComponent(226),
             r = t?.GetBuffByHandle(e);
-        return r || (!r && (0, RegisterComponent_1.isComponentInstance)(t, 206) ? t.GetFormationBuffComp().GetBuffByHandle(e) : void 0)
+        return r || (!r && (0, RegisterComponent_1.isComponentInstance)(t, 206) ? t.GetFormationBuffComp()
+            .GetBuffByHandle(e) : void 0)
     }
     static GetBuffRemainDuration(t, e) {
-        return CombatDebugBlueprintFunctionLibrary.GetDebugBuff(t, e)?.GetRemainDuration() ?? -1
+        return CombatDebugBlueprintFunctionLibrary.GetDebugBuff(t, e)
+            ?.GetRemainDuration() ?? -1
     }
     static GetBuffTotalDuration(t, e) {
-        return CombatDebugBlueprintFunctionLibrary.GetDebugBuff(t, e)?.Duration ?? -1
+        return CombatDebugBlueprintFunctionLibrary.GetDebugBuff(t, e)
+            ?.Duration ?? -1
     }
     static HasServerBuff(t, e) {
-        var r = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(24);
-        return !!r && (t = (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(206))?.GetFormationBuffComp()?.Entity.GetComponent(24), r.HasServerBuff(e) || t?.HasServerBuff(e) || !(r.HasBuffRequest(e) || t?.HasBuffRequest(e)))
+        var r = EntitySystem_1.EntitySystem.Get(t)
+            ?.GetComponent(24);
+        return !!r && (t = (EntitySystem_1.EntitySystem.Get(t)
+                ?.GetComponent(206))
+            ?.GetFormationBuffComp()
+            ?.Entity.GetComponent(24), r.HasServerBuff(e) || t?.HasServerBuff(e) || !(r.HasBuffRequest(e) ||
+                t?.HasBuffRequest(e)))
     }
     static GetAttributeDebugString(t, e = "") {
         var r = new Set([...e.matchAll(/[0-9]+/g)].map(t => Number(t[0] ?? 0))),
@@ -118,10 +135,15 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         if (u)
             for (const f of u) l[f.tSs] = f;
         for (let t = 1; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; t++)
-            if (!(CharacterAttributeTypes_1.attributeIdsWithMax.has(t) || a.has(t) || CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.has(t) || i.has(t) || o.has(t) || 0 < r.size && !r.has(t))) {
-                var [C, c] = [n.GetBaseValue(t), n.GetCurrentValue(t)], b = c.toFixed(0), c = c === C ? "" : (C < c ? "(+" : "(") + (c - C).toFixed(0) + ")";
+            if (!(CharacterAttributeTypes_1.attributeIdsWithMax.has(t) || a.has(t) || CharacterAttributeTypes_1
+                    .attrsAutoRecoverSpeedMap.has(t) || i.has(t) || o.has(t) || 0 < r.size && !r.has(t))) {
+                var [C, c] = [n.GetBaseValue(t), n.GetCurrentValue(t)], b = c.toFixed(0), c = c === C ? "" : (
+                        C < c ? "(+" : "(") + (c - C)
+                    .toFixed(0) + ")";
                 const u = l[t];
-                var [C, y] = [u?.eSs ?? 0, u?.y6n ?? 0], m = y.toFixed(0), y = y === C ? "" : (C < y ? "(+" : "(") + (y - C).toFixed(0) + ")";
+                var [C, y] = [u?.eSs ?? 0, u?.y6n ?? 0], m = y.toFixed(0), y = y === C ? "" : (C < y ? "(+" :
+                        "(") + (y - C)
+                    .toFixed(0) + ")";
                 s += `#${t} undefined C:${b}${c} | S:${m}${y}
 `
             } return s.trim()
@@ -137,12 +159,24 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         if (i)
             for (const y of i) o[y.tSs] = y;
         for (let t = 1; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; t++)
-            if ((CharacterAttributeTypes_1.attributeIdsWithMax.has(t) || CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.has(t)) && (!(0 < r.size) || r.has(t))) {
-                var s = n.GetBaseValue(t).toFixed(0);
+            if ((CharacterAttributeTypes_1.attributeIdsWithMax.has(t) || CharacterAttributeTypes_1
+                    .attrsAutoRecoverSpeedMap.has(t)) && (!(0 < r.size) || r.has(t))) {
+                var s = n.GetBaseValue(t)
+                    .toFixed(0);
                 const i = o[t];
-                var u, l, C, c, b = (i?.eSs ?? 0).toFixed(0);
-                CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.has(t) ? (u = CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.get(t) ?? 0, c = CharacterAttributeTypes_1.attrsAutoRecoverMaxMap.get(t) ?? 0, l = n.GetCurrentValue(c).toFixed(0), c = (o[c]?.y6n ?? 0).toFixed(0), C = n.GetCurrentValue(u).toFixed(0), u = (o[u]?.y6n ?? 0).toFixed(0), a += `#${t} undefined C:${s}/${l} (${C}/s) | S:${b}/${c} (${u}/s)
-`) : CharacterAttributeTypes_1.attributeIdsWithMax.has(t) && (l = CharacterAttributeTypes_1.attributeIdsWithMax.get(t) ?? 0, C = n.GetCurrentValue(l).toFixed(0), c = (o[l]?.y6n ?? 0).toFixed(0), a += `#${t} undefined C:${s}/${C} | S:${b}/${c}
+                var u, l, C, c, b = (i?.eSs ?? 0)
+                    .toFixed(0);
+                CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.has(t) ? (u = CharacterAttributeTypes_1
+                    .attrsAutoRecoverSpeedMap.get(t) ?? 0, c = CharacterAttributeTypes_1
+                    .attrsAutoRecoverMaxMap.get(t) ?? 0, l = n.GetCurrentValue(c)
+                    .toFixed(0), c = (o[c]?.y6n ?? 0)
+                    .toFixed(0), C = n.GetCurrentValue(u)
+                    .toFixed(0), u = (o[u]?.y6n ?? 0)
+                    .toFixed(0), a += `#${t} undefined C:${s}/${l} (${C}/s) | S:${b}/${c} (${u}/s)
+`) : CharacterAttributeTypes_1.attributeIdsWithMax.has(t) && (l = CharacterAttributeTypes_1.attributeIdsWithMax.get(
+                    t) ?? 0, C = n.GetCurrentValue(l)
+                    .toFixed(0), c = (o[l]?.y6n ?? 0)
+                    .toFixed(0), a += `#${t} undefined C:${s}/${C} | S:${b}/${c}
 `)
             } return a.trim()
     }
@@ -155,7 +189,12 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
             c = new Array;
         if (t)
             for (const b of t) c[b.E6n] = b;
-        for (const y of FormationPropertyAll_1.configFormationPropertyAll.GetConfigList()) 0 < r.size && !r.has(y.Id) || (a = y.Id, i = FormationAttributeController_1.FormationAttributeController.GetValue(a), o = FormationAttributeController_1.FormationAttributeController.GetMax(a), s = FormationAttributeController_1.FormationAttributeController.GetSpeed(a), u = (C = c[a])?.y6n.toFixed(0) ?? "???", l = C?.I6n.toFixed(0) ?? "???", C = C?.L6n.toFixed(0) ?? "???", n += `#${a} C:${i?.toFixed(0)}/${o?.toFixed(0)} (${s?.toFixed(0)}/s)` + ` | S:${u}/${l} (${C}/s)
+        for (const y of FormationPropertyAll_1.configFormationPropertyAll.GetConfigList()) 0 < r.size && !r.has(
+            y.Id) || (a = y.Id, i = FormationAttributeController_1.FormationAttributeController.GetValue(a),
+            o = FormationAttributeController_1.FormationAttributeController.GetMax(a), s =
+            FormationAttributeController_1.FormationAttributeController.GetSpeed(a), u = (C = c[a])
+            ?.y6n.toFixed(0) ?? "???", l = C?.I6n.toFixed(0) ?? "???", C = C?.L6n.toFixed(0) ?? "???", n +=
+            `#${a} C:${i?.toFixed(0)}/${o?.toFixed(0)} (${s?.toFixed(0)}/s)` + ` | S:${u}/${l} (${C}/s)
 `);
         return n.trim()
     }
@@ -180,7 +219,8 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         var e = UE.NewArray(UE.BuiltinString);
         if (t) {
             var r = new Set;
-            for (const a of t.matchAll(/[A-Za-z_\u3400-\u9fff][A-Za-z0-9_\u3400-\u9fff]*(?:\.[A-Za-z0-9_\u3400-\u9fff]+)+/g)) {
+            for (const a of t.matchAll(
+                    /[A-Za-z_\u3400-\u9fff][A-Za-z0-9_\u3400-\u9fff]*(?:\.[A-Za-z0-9_\u3400-\u9fff]+)+/g)) {
                 var n = a[0]?.trim();
                 n && r.add(n)
             }
@@ -203,11 +243,13 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
             n = EntitySystem_1.EntitySystem.GetComponent(t, 30);
         if (!e) return "";
         let a = "";
-        if (0 < e.GetAllPassiveSkills().length) {
+        if (0 < e.GetAllPassiveSkills()
+            .length) {
             var i = EntitySystem_1.EntitySystem.GetComponent(t, 223);
             a += "----- 客户端被动技能 -----\n";
             for (const l of e.GetAllPassiveSkills())
-                if (!(0 < r.length) || r.some(t => String(l.SkillId).startsWith(t))) {
+                if (!(0 < r.length) || r.some(t => String(l.SkillId)
+                        .startsWith(t))) {
                     n?.GetTrigger(l.TriggerHandle);
                     var o = PassiveSkillById_1.configPassiveSkillById.GetConfig(l.SkillId),
                         s = i?.GetPassiveSkillCdInfo(l.SkillId),
@@ -258,7 +300,8 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
                     a += "\n\n"
                 }
         }
-        e = EntitySystem_1.EntitySystem.GetComponent(t, 24)?.ServerDebugInfo?.nT_;
+        e = EntitySystem_1.EntitySystem.GetComponent(t, 24)
+            ?.ServerDebugInfo?.nT_;
         if (e)
             if (0 === r.length) a = a + "----- 服务端被动技能 -----\n" + e;
             else {
@@ -267,11 +310,15 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
             } return a.trim()
     }
     static IsRegexFuzzyMatch(t, e) {
-        return new RegExp(e.split("").join(".*")).test(t)
+        return new RegExp(e.split("")
+                .join(".*"))
+            .test(t)
     }
     static GetTagsDebugString(t, e = "") {
-        const s = e.split(/[,，]/).map(t => t.trim());
-        const o = EntitySystem_1.EntitySystem.GetComponent(t, 221)?.TagContainer;
+        const s = e.split(/[,，]/)
+            .map(t => t.trim());
+        const o = EntitySystem_1.EntitySystem.GetComponent(t, 221)
+            ?.TagContainer;
         e = EntitySystem_1.EntitySystem.GetComponent(t, 24);
         if (!e || !o) return "";
         var t = e?.ServerDebugInfo?.bAs,
@@ -290,39 +337,51 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
             for (const l of e) r.set(l.m5n, r.get(l.m5n) ?? 0 + l.m9n), a.set(l.m5n, l.m9n)
         }
         return ("【客户端】\n" + [...o.GetAllExactTags()].map(t => {
-            const e = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t);
-            if (e && 0 < s.length && !s.some(t => CombatDebugBlueprintFunctionLibrary.IsRegexFuzzyMatch(e, t))) return "";
-            var r = o.GetExactTagCount(t);
-            let n = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` x ${r}(`;
-            for (const i of o.GetAllChannels()) {
-                var a = o.GetRawTagCount(i, t);
-                a && (n += CharacterTagContainer_1.channelDebugName[i] + ` x ${a} `)
-            }
-            return n.trimEnd() + ")\n"
-        }).sort((t, e) => t.localeCompare(e)).join("") + "\n【服务端】\n" + [...r.entries()].map(([t, e]) => {
-            const r = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t);
-            if (r && 0 < s.length && !s.some(t => CombatDebugBlueprintFunctionLibrary.IsRegexFuzzyMatch(r, t))) return "";
-            let n = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` x ${e}(`;
-            var a, i;
-            for ([a, i] of u.entries()) {
-                var o = i.get(t);
-                o && (n += a + ` x ${o} `)
-            }
-            return n.trimEnd() + ")\n"
-        }).sort((t, e) => t.localeCompare(e)).join("")).trim()
+                    const e = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t);
+                    if (e && 0 < s.length && !s.some(t => CombatDebugBlueprintFunctionLibrary
+                            .IsRegexFuzzyMatch(e, t))) return "";
+                    var r = o.GetExactTagCount(t);
+                    let n = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` x ${r}(`;
+                    for (const i of o.GetAllChannels()) {
+                        var a = o.GetRawTagCount(i, t);
+                        a && (n += CharacterTagContainer_1.channelDebugName[i] + ` x ${a} `)
+                    }
+                    return n.trimEnd() + ")\n"
+                })
+                .sort((t, e) => t.localeCompare(e))
+                .join("") + "\n【服务端】\n" + [...r.entries()].map(([t, e]) => {
+                    const r = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t);
+                    if (r && 0 < s.length && !s.some(t => CombatDebugBlueprintFunctionLibrary
+                            .IsRegexFuzzyMatch(r, t))) return "";
+                    let n = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t) + ` x ${e}(`;
+                    var a, i;
+                    for ([a, i] of u.entries()) {
+                        var o = i.get(t);
+                        o && (n += a + ` x ${o} `)
+                    }
+                    return n.trimEnd() + ")\n"
+                })
+                .sort((t, e) => t.localeCompare(e))
+                .join(""))
+            .trim()
     }
     static GetCueDebugString(e, t = "") {
         var r = EntitySystem_1.EntitySystem.GetComponent(e, 242);
         if (!r) return "";
         let n = "实体Cue:\n";
         var a = [...t.matchAll(/[0-9]+/g)].map(t => t[0] ?? "");
-        for (const i of r.GetAllCurrentCueRef()) 0 < a.length && !a.some(t => String(i.CueConfig.Id).includes(t)) || (n += `CueId: ${i.CueConfig.Id} CueHandleId: ${[...i.CueHandleIds]} CueType: ${i.CueConfig.CueType} BuffId: ${i.BuffId}
+        for (const i of r.GetAllCurrentCueRef()) 0 < a.length && !a.some(t => String(i.CueConfig.Id)
+            .includes(t)) || (n += `CueId: ${i.CueConfig.Id} CueHandleId: ${[...i.CueHandleIds]} CueType: ${i.CueConfig.CueType} BuffId: ${i.BuffId}
 `);
-        if (ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities().some(t => t.Id === e)) {
+        if (ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()
+            .some(t => t.Id === e)) {
             n += "\n编队Cue:\n";
-            t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(243);
+            t = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager
+                    .CreatureModel.GetPlayerId())
+                ?.GetComponent(243);
             if (t)
-                for (const o of t.GetAllCurrentCueRef()) 0 < a.length && !a.some(t => String(o.CueConfig.Id).includes(t)) || (n += `CueId: ${o.CueConfig.Id} CueHandleId: ${[...o.CueHandleIds]} CueType: ${o.CueConfig.CueType} BuffId: ${o.BuffId}
+                for (const o of t.GetAllCurrentCueRef()) 0 < a.length && !a.some(t => String(o.CueConfig.Id)
+                    .includes(t)) || (n += `CueId: ${o.CueConfig.Id} CueHandleId: ${[...o.CueHandleIds]} CueType: ${o.CueConfig.CueType} BuffId: ${o.BuffId}
 `)
         }
         return n
@@ -332,7 +391,8 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetDebugStateMachine(t, e) {
         var r = (0, puerts_1.$unref)(e),
-            e = EntitySystem_1.EntitySystem.GetComponent(t, 83)?.StateMachineGroup;
+            e = EntitySystem_1.EntitySystem.GetComponent(t, 83)
+            ?.StateMachineGroup;
         if (e) {
             e.RequestServerDebugInfo();
             t = e.ToString();
@@ -344,20 +404,28 @@ class CombatDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         let r = "";
         var n = EntitySystem_1.EntitySystem.GetComponent(e, 44);
         if (n) {
-            var a = EntitySystem_1.EntitySystem.GetComponent(e, 0)?.IsVehicle() ?? !1,
+            var a = EntitySystem_1.EntitySystem.GetComponent(e, 0)
+                ?.IsVehicle() ?? !1,
                 i = a ? void 0 : EntitySystem_1.EntitySystem.GetComponent(e, 224);
             let t = !1;
             for (const c of n.GetAllActivatedSkill()) t = !0, r += `#${c.SkillId} ${c.SkillName} | 技能组: ${c.SkillInfo.GroupId} | 打断等级: ${c.InterruptLevel} | CD: ${i?.GetGroupSkillCdInfo(c.SkillId)?.CurRemainingCd?.toFixed(2)??0}s
 `;
             t && (r += "\n");
-            var o, s, u, n = (a ? EntitySystem_1.EntitySystem.GetComponent(e, 252) : EntitySystem_1.EntitySystem.GetComponent(e, 191))?.MainAnimInstance,
+            var o, s, u, n = (a ? EntitySystem_1.EntitySystem.GetComponent(e, 252) : EntitySystem_1.EntitySystem
+                    .GetComponent(e, 191))
+                ?.MainAnimInstance,
                 a = n?.GetCurrentActiveMontage(),
-                l = (n?.IsAnyMontagePlaying() && a ? (e = a.GetName(), o = n.Montage_GetCurrentSection(a).toString(), s = n.Montage_GetPosition(a), u = a.GetPlayLength(), a = n.Montage_GetPlayRate(a), r += `Montage: ${e} | Section: ${o} | Time: ${s.toFixed(2)}/${u.toFixed(2)} | Rate: ` + a.toFixed(2)) : (e = n?.GetMainAnimsDebugText(), r += "" + e), n?.ActiveAnimNotifyState);
+                l = (n?.IsAnyMontagePlaying() && a ? (e = a.GetName(), o = n.Montage_GetCurrentSection(a)
+                    .toString(), s = n.Montage_GetPosition(a), u = a.GetPlayLength(), a = n
+                    .Montage_GetPlayRate(a), r +=
+                    `Montage: ${e} | Section: ${o} | Time: ${s.toFixed(2)}/${u.toFixed(2)} | Rate: ` + a
+                    .toFixed(2)) : (e = n?.GetMainAnimsDebugText(), r += "" + e), n?.ActiveAnimNotifyState);
             if (l && 0 < l.Num()) {
                 r += "\n\n";
                 for (let t = 0; t < l.Num(); t++) {
                     var C = l.Get(t);
-                    C.NotifyStateClass.IsA(UE.KuroAnimNotifyState.StaticClass()) && (C = C.NotifyStateClass, r += `exportIndex:${C.exportIndex}--${C.GetNotifyName()}
+                    C.NotifyStateClass.IsA(UE.KuroAnimNotifyState.StaticClass()) && (C = C.NotifyStateClass,
+                        r += `exportIndex:${C.exportIndex}--${C.GetNotifyName()}
 `)
                 }
             }

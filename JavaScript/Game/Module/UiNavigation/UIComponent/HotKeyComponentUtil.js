@@ -43,9 +43,10 @@ class HotKeyComponentUtil {
         return t.length
     }
     static $Rp(t, e, o, a) {
-        t.CacheHotKeyComponentCallbackMap || (t.CacheHotKeyComponentCallbackMap = new Map), t.CacheHotKeyComponentCallbackMap.set(e, t => {
-            for (const e of t.GetHotKeyComponentArray()) e instanceof o && e.SetDataCallback(a)
-        })
+        t.CacheHotKeyComponentCallbackMap || (t.CacheHotKeyComponentCallbackMap = new Map), t
+            .CacheHotKeyComponentCallbackMap.set(e, t => {
+                for (const e of t.GetHotKeyComponentArray()) e instanceof o && e.SetDataCallback(a)
+            })
     }
     static GetCacheCallback(t, e) {
         return t.CacheHotKeyComponentCallbackMap?.get(e)

@@ -11,10 +11,12 @@ class DurabilityWorn {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsDurabilityWorn(t, r) {
-        return (r || new DurabilityWorn).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new DurabilityWorn)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDurabilityWorn(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new DurabilityWorn).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new DurabilityWorn)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     slightWear() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class DurabilityWorn {
         return t.endObject()
     }
     static createDurabilityWorn(t, r, i) {
-        return DurabilityWorn.startDurabilityWorn(t), DurabilityWorn.addSlightWear(t, r), DurabilityWorn.addSevereWear(t, i), DurabilityWorn.endDurabilityWorn(t)
+        return DurabilityWorn.startDurabilityWorn(t), DurabilityWorn.addSlightWear(t, r), DurabilityWorn
+            .addSevereWear(t, i), DurabilityWorn.endDurabilityWorn(t)
     }
 }
 exports.DurabilityWorn = DurabilityWorn;

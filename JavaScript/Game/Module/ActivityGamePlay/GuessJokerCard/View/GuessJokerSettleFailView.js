@@ -16,7 +16,8 @@ class GuessJokerSettleFailView extends GuessJokerSettleViewBase_1.GuessJokerSett
     GetEmojiTexturePath() {
         var e, r = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId(),
             r = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(r);
-        return void 0 === r || (e = ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Girl ? 1 : 0, void 0 === (r = r.FailEmojiPath[e])) ? "" : r
+        return void 0 === r || (e = ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex
+            .Girl ? 1 : 0, void 0 === (r = r.FailEmojiPath[e])) ? "" : r
     }
     GetDescText() {
         var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId(),
@@ -26,7 +27,8 @@ class GuessJokerSettleFailView extends GuessJokerSettleViewBase_1.GuessJokerSett
             t = ModelManager_1.ModelManager.GuessJokerGamePlayModel.RoundNumber;
         let n = 0,
             o = "";
-        for ([r, a] of Object.entries(e)) Number(r) >= t && (0 === n || Number(r) < n) && (n = Number(r), o = a);
+        for ([r, a] of Object.entries(e)) Number(r) >= t && (0 === n || Number(r) < n) && (n = Number(r), o =
+        a);
         return 0 === n ? e.get(0) : o
     }
     GetViewName() {

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbLevitateMagnetComponent = void 0;
 class FbLevitateMagnetComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.YHh = !1, this.zHh = 0, this.U7h = !1, this.D7h = 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.YHh = !1, this.zHh = 0, this.U7h = !1, this
+            .D7h = 0
     }
     static Create(t) {
         if (t) return new FbLevitateMagnetComponent(t)

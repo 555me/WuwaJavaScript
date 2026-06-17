@@ -40,7 +40,8 @@ class UnionTeleportTransitionOptionHelper {
             case fb_action_1.UnionTeleportTransitionOption.TeleportTransitionWithCenterText:
                 return FbTeleportTransitionWithCenterText_1.FbTeleportTransitionWithCenterText.Create(t);
             case fb_action_1.UnionTeleportTransitionOption.TeleportTransitionWithCharacterDisplay:
-                return FbTeleportTransitionWithCharacterDisplay_1.FbTeleportTransitionWithCharacterDisplay.Create(t);
+                return FbTeleportTransitionWithCharacterDisplay_1.FbTeleportTransitionWithCharacterDisplay
+                    .Create(t);
             case fb_action_1.UnionTeleportTransitionOption.TeleportTransitionWithEffect:
                 return FbTeleportTransitionWithEffect_1.FbTeleportTransitionWithEffect.Create(t);
             case fb_action_1.UnionTeleportTransitionOption.TeleportTransitionWithFadeInScreen:

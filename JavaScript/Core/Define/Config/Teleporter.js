@@ -38,7 +38,8 @@ class Teleporter {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsTeleporter(t, r) {
-        return (r || new Teleporter).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new Teleporter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -67,7 +68,8 @@ class Teleporter {
     plot(t) {
         var r = this.J7.__offset(this.z7, 16),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     afternetworkaction() {
         var t = this.J7.__offset(this.z7, 18);

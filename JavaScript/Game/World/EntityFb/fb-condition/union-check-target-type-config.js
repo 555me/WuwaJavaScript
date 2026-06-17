@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionCheckTargetTypeConfig = exports.unionToUnionCheckTargetTypeConfig = exports.UnionCheckTargetTypeConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionCheckTargetTypeConfig = exports.unionToUnionCheckTargetTypeConfig = exports
+    .UnionCheckTargetTypeConfig = void 0;
 const all_player_type_js_1 = require("../fb-condition/all-player-type.js");
 var UnionCheckTargetTypeConfig;
 
@@ -25,7 +26,9 @@ function unionListToUnionCheckTargetTypeConfig(e, n, o) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.AllPlayerType = 1] = "AllPlayerType"
-}(UnionCheckTargetTypeConfig = exports.UnionCheckTargetTypeConfig || (exports.UnionCheckTargetTypeConfig = {})), exports.unionToUnionCheckTargetTypeConfig = unionToUnionCheckTargetTypeConfig, exports.unionListToUnionCheckTargetTypeConfig = unionListToUnionCheckTargetTypeConfig;
+}(UnionCheckTargetTypeConfig = exports.UnionCheckTargetTypeConfig || (exports.UnionCheckTargetTypeConfig = {})), exports
+    .unionToUnionCheckTargetTypeConfig = unionToUnionCheckTargetTypeConfig, exports
+    .unionListToUnionCheckTargetTypeConfig = unionListToUnionCheckTargetTypeConfig;
 //# sourceMappingURL=union-check-target-type-config.js.map

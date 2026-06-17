@@ -13,10 +13,12 @@ class RhythmShipCoolDownPanel extends UiPanelBase_1.UiPanelBase {
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.RootItem?.SetUIActive(!1)
     }
     PlayCoolDownSequence(e) {
-        this.RootItem?.SetUIActive(!0), this.$pt?.PlayLevelSequenceByName("Start"), e && (this.B7 = e, this.ZVC = TimerSystem_1.TimerSystem.Delay(this.B7, 3e3))
+        this.RootItem?.SetUIActive(!0), this.$pt?.PlayLevelSequenceByName("Start"), e && (this.B7 = e, this
+            .ZVC = TimerSystem_1.TimerSystem.Delay(this.B7, 3e3))
     }
     StopCoolDownSequence() {
-        this.$pt?.StopPlayingSequence(), this.ZVC?.Valid() && (TimerSystem_1.TimerSystem.Remove(this.ZVC), this.ZVC = void 0), this.B7 = void 0
+        this.$pt?.StopPlayingSequence(), this.ZVC?.Valid() && (TimerSystem_1.TimerSystem.Remove(this.ZVC), this
+            .ZVC = void 0), this.B7 = void 0
     }
 }
 exports.RhythmShipCoolDownPanel = RhythmShipCoolDownPanel;

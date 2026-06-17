@@ -12,9 +12,16 @@ const Log_1 = require("../../../Core/Common/Log"),
 class LevelEventPlayRegisteredMontage extends LevelGeneralBase_1.LevelEventBase {
     constructor() {
         super(...arguments), this.gLe = void 0, this.sDe = void 0, this.zpe = (e, t) => {
-            this.sDe === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 26, "实体被移除，PlayRegisteredMontaged保底结束", ["PbDataId", t.PbDataId]), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.FinishExecute(!0))
+            this.sDe === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 26,
+                    "实体被移除，PlayRegisteredMontaged保底结束", ["PbDataId", t.PbDataId]), EventSystem_1
+                .EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) &&
+                EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName
+                    .RemoveEntity, this.zpe), this.FinishExecute(!0))
         }, this.ej_ = () => {
-            EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe), (this.sDe?.Entity?.GetComponent(203))?.ResumeAi(KEY), this.FinishExecute(!0)
+            EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this
+                    .zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName
+                    .RemoveEntity, this.zpe), (this.sDe?.Entity?.GetComponent(203))
+                ?.ResumeAi(KEY), this.FinishExecute(!0)
         }
     }
     ExecuteInGm(e, t) {
@@ -26,9 +33,16 @@ class LevelEventPlayRegisteredMontage extends LevelGeneralBase_1.LevelEventBase 
     ExecuteWhenEntitiesReady() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.gLe.EntityId);
         if (t) {
-            (this.sDe = t).Entity.GetComponent(52)?.IsAiDriver && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 26, "NpcAi与行为并行，将停止Ai，注意表现", ["PbDataId", t.PbDataId]);
+            (this.sDe = t)
+            .Entity.GetComponent(52)
+                ?.IsAiDriver && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 26,
+                    "NpcAi与行为并行，将停止Ai，注意表现", ["PbDataId", t.PbDataId]);
             let e = void 0;
-            var i = (e = this.gLe.IsOverlayMontage ? ModelManager_1.ModelManager.PlotModel.GetOverlayAbpMontageConfig(this.gLe.MontageId) : this.gLe.IsAbpMontage ? ModelManager_1.ModelManager.PlotModel.GetAbpMontageConfig(this.gLe.MontageId) : ModelManager_1.ModelManager.PlotModel.GetMontageConfig(this.gLe.MontageId))?.ActionMontage;
+            var i = (e = this.gLe.IsOverlayMontage ? ModelManager_1.ModelManager.PlotModel
+                    .GetOverlayAbpMontageConfig(this.gLe.MontageId) : this.gLe.IsAbpMontage ? ModelManager_1
+                    .ModelManager.PlotModel.GetAbpMontageConfig(this.gLe.MontageId) : ModelManager_1
+                    .ModelManager.PlotModel.GetMontageConfig(this.gLe.MontageId))
+                ?.ActionMontage;
             if (StringUtils_1.StringUtils.IsEmpty(i)) this.FinishExecute(!0);
             else {
                 var s = t.Entity?.GetComponent(51);
@@ -39,8 +53,13 @@ class LevelEventPlayRegisteredMontage extends LevelGeneralBase_1.LevelEventBase 
                     };
                     const h = t.Entity?.GetComponent(203);
                     h?.PauseAi(KEY), this.IsAsync ? (s.VolatileMontagePlayByLoad(2, i, n, void 0, () => {
-                        h?.ResumeAi(KEY)
-                    }, this.gLe?.LoopDuration, this.gLe?.RepeatTimes, this.gLe?.KeepMontageAfterFlow, this.gLe?.IsOverlayMontage), this.FinishExecute(!0)) : (EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity, this.zpe), s.VolatileMontagePlayByLoad(2, i, n, void 0, this.ej_, this.gLe?.LoopDuration, this.gLe?.RepeatTimes, this.gLe?.KeepMontageAfterFlow, this.gLe?.IsOverlayMontage))
+                            h?.ResumeAi(KEY)
+                        }, this.gLe?.LoopDuration, this.gLe?.RepeatTimes, this.gLe
+                        ?.KeepMontageAfterFlow, this.gLe?.IsOverlayMontage), this.FinishExecute(!0)) : (
+                        EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity,
+                            this.zpe), s.VolatileMontagePlayByLoad(2, i, n, void 0, this.ej_, this.gLe
+                            ?.LoopDuration, this.gLe?.RepeatTimes, this.gLe?.KeepMontageAfterFlow, this.gLe
+                            ?.IsOverlayMontage))
                 } else this.FinishExecute(!0)
             }
         } else this.FinishExecute(!0)

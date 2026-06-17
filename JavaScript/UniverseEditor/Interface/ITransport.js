@@ -16,15 +16,17 @@ function packageToString(t) {
         default:
             return "unknown"
     }
-}! function(t) {
+}! function (t) {
     t.Message = "M", t.Connect = "C", t.ConnectAck = "CA"
 }(EPackage = EPackage || {}),
-function(t) {
+function (t) {
     t[t.Disconnected = 0] = "Disconnected", t[t.Connecting = 1] = "Connecting", t[t.Connected = 2] = "Connected"
 }(EConnectStatus = EConnectStatus || {});
 class Stcp {
     constructor(t, e, i, s) {
-        this.Name = t, this.sFn = e, this.x5 = i, this.IsServer = s, this.S5 = [], this.W3 = [], this.E5 = 0, this.R5 = 0, this.I5 = 0, this.N5 = 0, this.L5 = !1, this.w5 = EConnectStatus.Disconnected, this.M5 = 0, this.Verbose = !1, s || (this.M5 = Stcp.F5())
+        this.Name = t, this.sFn = e, this.x5 = i, this.IsServer = s, this.S5 = [], this.W3 = [], this.E5 = 0, this
+            .R5 = 0, this.I5 = 0, this.N5 = 0, this.L5 = !1, this.w5 = EConnectStatus.Disconnected, this.M5 = 0,
+            this.Verbose = !1, s || (this.M5 = Stcp.F5())
     }
     static F5() {
         return Stcp.P5++, Stcp.P5
@@ -39,8 +41,10 @@ class Stcp {
             Msgs: []
         };
         for (const e of this.S5)
-            if (t.Msgs.push(e), JSON.stringify(t).length >= MAX_MESSAGE_LENGTH) {
-                this.x5.Error(`${this.Name} send package length exceed ${MAX_MESSAGE_LENGTH}, package: ` + packageToString(t)), t.Msgs.pop();
+            if (t.Msgs.push(e), JSON.stringify(t)
+                .length >= MAX_MESSAGE_LENGTH) {
+                this.x5.Error(`${this.Name} send package length exceed ${MAX_MESSAGE_LENGTH}, package: ` +
+                    packageToString(t)), t.Msgs.pop();
                 break
             } return t
     }
@@ -60,7 +64,8 @@ class Stcp {
     }
     b5() {
         var t;
-        0 === this.S5.length && !this.L5 || (t = this.O5(), this.sFn.Send(t), 0 === this.S5.length && (this.L5 = !1), this.A5(this.Name + " send " + packageToString(t)))
+        0 === this.S5.length && !this.L5 || (t = this.O5(), this.sFn.Send(t), 0 === this.S5.length && (this.L5 = !
+            1), this.A5(this.Name + " send " + packageToString(t)))
     }
     q5() {
         switch (this.w5) {
@@ -92,7 +97,9 @@ class Stcp {
         this.sFn.Send(t)
     }
     B5(t) {
-        if (t.Type !== EPackage.Message) t.Type === EPackage.Connect ? this.IsServer ? t.ConnectId > this.M5 ? this.G5(t) : t.ConnectId === this.M5 && this.U5(t.ConnectId) : this.x5.Error("client recv connect") : this.IsServer && this.x5.Error("sv recv connect ack");
+        if (t.Type !== EPackage.Message) t.Type === EPackage.Connect ? this.IsServer ? t.ConnectId > this.M5 ? this
+            .G5(t) : t.ConnectId === this.M5 && this.U5(t.ConnectId) : this.x5.Error("client recv connect") : this
+            .IsServer && this.x5.Error("sv recv connect ack");
         else {
             if (0 < t.Msgs.length && (this.L5 = !0), t.Ack > this.I5)
                 for (this.I5 = t.Ack; 0 < this.S5.length && this.S5[0].Seq < this.I5;) this.S5.shift();
@@ -108,10 +115,12 @@ class Stcp {
         this.IsServer ? this.x5.Error("sv can not reset") : this.H5()
     }
     H5() {
-        this.S5 = [], this.W3 = [], this.E5 = 0, this.R5 = 0, this.I5 = 0, this.N5 = 0, this.L5 = !1, this.w5 = EConnectStatus.Disconnected, this.M5 = Stcp.F5()
+        this.S5 = [], this.W3 = [], this.E5 = 0, this.R5 = 0, this.I5 = 0, this.N5 = 0, this.L5 = !1, this.w5 =
+            EConnectStatus.Disconnected, this.M5 = Stcp.F5()
     }
     Q5() {
-        this.S5 = [], this.W3 = [], this.E5 = 0, this.R5 = 0, this.I5 = 0, this.N5 = 0, this.L5 = !1, this.w5 = EConnectStatus.Disconnected
+        this.S5 = [], this.W3 = [], this.E5 = 0, this.R5 = 0, this.I5 = 0, this.N5 = 0, this.L5 = !1, this.w5 =
+            EConnectStatus.Disconnected
     }
     j5() {
         this.w5 = EConnectStatus.Connected
@@ -143,7 +152,8 @@ class Stcp {
         for (; this.X5(););
     }
     Recv() {
-        return this.J5(), this.W3.shift()?.Payload
+        return this.J5(), this.W3.shift()
+            ?.Payload
     }
     Update() {
         this.J5(), this.q5()
@@ -168,7 +178,8 @@ class Stcp {
     Stop() {
         this.j3 && (clearInterval(this.j3), this.j3 = void 0)
     }
-}(exports.Stcp = Stcp).RefreshInterval = 20, Stcp.MaxSeqId = 256, Stcp.P5 = 0;
+}(exports.Stcp = Stcp)
+.RefreshInterval = 20, Stcp.MaxSeqId = 256, Stcp.P5 = 0;
 class RpcServer {
     constructor(t, e, i) {
         this.G3 = t, this.Y5 = e, this.x5 = i
@@ -182,22 +193,23 @@ class RpcServer {
                 var t, i = void 0;
                 try {
                     (i = e(...s.Args)) instanceof Promise ? i.then(t => {
-                        t = {
+                            t = {
+                                Id: s.Id,
+                                Result: t
+                            };
+                            this.G3.Send(t)
+                        })
+                        .catch(t => {
+                            t = {
+                                Id: s.Id,
+                                Result: void 0,
+                                Error: t.message + " " + t.stack
+                            };
+                            this.G3.Send(t)
+                        }) : (t = {
                             Id: s.Id,
-                            Result: t
-                        };
-                        this.G3.Send(t)
-                    }).catch(t => {
-                        t = {
-                            Id: s.Id,
-                            Result: void 0,
-                            Error: t.message + " " + t.stack
-                        };
-                        this.G3.Send(t)
-                    }) : (t = {
-                        Id: s.Id,
-                        Result: i
-                    }, this.G3.Send(t))
+                            Result: i
+                        }, this.G3.Send(t))
                 } catch (t) {
                     e = {
                         Id: s.Id,

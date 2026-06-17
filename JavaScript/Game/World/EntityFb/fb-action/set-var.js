@@ -12,10 +12,12 @@ class SetVar {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsSetVar(t, r) {
-        return (r || new SetVar).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new SetVar)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetVar(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new SetVar).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new SetVar)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     varLeftType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,8 @@ class SetVar {
         return t.endObject()
     }
     static createSetVar(t, r, e, a, s) {
-        return SetVar.startSetVar(t), SetVar.addVarLeftType(t, r), SetVar.addVarLeft(t, e), SetVar.addVarRightType(t, a), SetVar.addVarRight(t, s), SetVar.endSetVar(t)
+        return SetVar.startSetVar(t), SetVar.addVarLeftType(t, r), SetVar.addVarLeft(t, e), SetVar.addVarRightType(
+            t, a), SetVar.addVarRight(t, s), SetVar.endSetVar(t)
     }
 }
 exports.SetVar = SetVar;

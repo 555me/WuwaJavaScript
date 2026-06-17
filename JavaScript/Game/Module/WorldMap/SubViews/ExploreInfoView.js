@@ -43,7 +43,9 @@ class ExploreProgressView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.WorldMapModel.GetAreaExploreInfo(),
             i = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(e.AreaId),
             i = ConfigManager_1.ConfigManager.AreaConfig.GetAreaLocalName(i.Title),
-            i = (this.GetText(1).SetText(i), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "ExplorationDegree", e.ExplorePercent), ModelManager_1.ModelManager.WorldMapModel.GetAreaExploreInfo());
+            i = (this.GetText(1)
+                .SetText(i), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "ExplorationDegree", e
+                    .ExplorePercent), ModelManager_1.ModelManager.WorldMapModel.GetAreaExploreInfo());
         this.D2o.RefreshByData(i.ExploreProgress)
     }
 }
@@ -65,9 +67,11 @@ class ExploreProgressItem extends UiPanelBase_1.UiPanelBase {
             i = ConfigManager_1.ConfigManager.ExploreProgressConfig.GetExploreTypeByType(i.ExploreType);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Name);
         let r = 0;
-        e.ExplorePercent && (r = e.ExplorePercent), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "ExplorationDegree", r);
+        e.ExplorePercent && (r = e.ExplorePercent), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1),
+            "ExplorationDegree", r);
         i = MathUtils_1.MathUtils.GetFloatPointFloor(MathUtils_1.MathUtils.SafeDivide(r, ONEHUNDRED), 2);
-        this.GetSprite(2).SetFillAmount(i)
+        this.GetSprite(2)
+            .SetFillAmount(i)
     }
 }
 //# sourceMappingURL=ExploreInfoView.js.map

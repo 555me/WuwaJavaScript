@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckChessWinner = void 0;
 class FbCheckChessWinner {
     constructor(s) {
-        this.FbDataInternal = s, this.u_h = !1, this.f8o = void 0, this.NJh = !1, this.VJh = 0, this.jJh = !1, this.HJh = void 0
+        this.FbDataInternal = s, this.u_h = !1, this.f8o = void 0, this.NJh = !1, this.VJh = 0, this.jJh = !1, this
+            .HJh = void 0
     }
     static Create(s) {
         if (s) return new FbCheckChessWinner(s)

@@ -13,7 +13,8 @@ class RedDotKurotatoLimitRewardTabItem extends RedDotBase_1.RedDotBase {
         return !0
     }
     OnCheck(e) {
-        var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData();
+        var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+    .GetActivityData();
         return !!t && t.IsLimitedTimeTaskTabHasAnyClaimable(e)
     }
 }

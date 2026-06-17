@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbTalkSequenceTransition = void 0;
 class FbTalkSequenceTransition {
     constructor(t) {
-        this.FbDataInternal = t, this.gph = !1, this.fph = void 0, this.pph = !1, this.vph = void 0, this.yph = !1, this.Sph = 0
+        this.FbDataInternal = t, this.gph = !1, this.fph = void 0, this.pph = !1, this.vph = void 0, this.yph = !1,
+            this.Sph = 0
     }
     static Create(t) {
         if (t) return new FbTalkSequenceTransition(t)

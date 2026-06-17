@@ -11,10 +11,12 @@ class PatrolCycleOncely {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPatrolCycleOncely(t, e) {
-        return (e || new PatrolCycleOncely).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PatrolCycleOncely)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPatrolCycleOncely(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PatrolCycleOncely).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PatrolCycleOncely)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class PatrolCycleOncely {
         return t.endObject()
     }
     static createPatrolCycleOncely(t, e) {
-        return PatrolCycleOncely.startPatrolCycleOncely(t), PatrolCycleOncely.addType(t, e), PatrolCycleOncely.endPatrolCycleOncely(t)
+        return PatrolCycleOncely.startPatrolCycleOncely(t), PatrolCycleOncely.addType(t, e), PatrolCycleOncely
+            .endPatrolCycleOncely(t)
     }
 }
 exports.PatrolCycleOncely = PatrolCycleOncely;

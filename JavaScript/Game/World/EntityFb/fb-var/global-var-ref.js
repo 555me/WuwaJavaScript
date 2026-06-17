@@ -11,10 +11,12 @@ class GlobalVarRef {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsGlobalVarRef(t, e) {
-        return (e || new GlobalVarRef).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new GlobalVarRef)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGlobalVarRef(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new GlobalVarRef).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new GlobalVarRef)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class GlobalVarRef {
         return t.endObject()
     }
     static createGlobalVarRef(t, e, r, a) {
-        return GlobalVarRef.startGlobalVarRef(t), GlobalVarRef.addType(t, e), GlobalVarRef.addSource(t, r), GlobalVarRef.addKeyword(t, a), GlobalVarRef.endGlobalVarRef(t)
+        return GlobalVarRef.startGlobalVarRef(t), GlobalVarRef.addType(t, e), GlobalVarRef.addSource(t, r),
+            GlobalVarRef.addKeyword(t, a), GlobalVarRef.endGlobalVarRef(t)
     }
 }
 exports.GlobalVarRef = GlobalVarRef;

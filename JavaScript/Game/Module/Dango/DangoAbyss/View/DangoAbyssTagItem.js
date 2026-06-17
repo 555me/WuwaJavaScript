@@ -21,8 +21,11 @@ class DangoAbyssTagItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, r, t) {
         var i = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoPluginPropDescById(e.TagId),
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.Name), UE.Color.FromHex(i.BgColor)),
-            i = (this.GetSprite(0).SetColor(i), ModelManager_1.ModelManager.DangoAbyssModel.GetFormatAttributeValueByTagId(e.Value, e.TagId, this.GetValueByTips));
-        this.GetText(2).SetText(i)
+            i = (this.GetSprite(0)
+                .SetColor(i), ModelManager_1.ModelManager.DangoAbyssModel.GetFormatAttributeValueByTagId(e
+                    .Value, e.TagId, this.GetValueByTips));
+        this.GetText(2)
+            .SetText(i)
     }
 }
 exports.DangoAbyssTagItem = DangoAbyssTagItem;

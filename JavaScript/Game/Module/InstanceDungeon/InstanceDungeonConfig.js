@@ -22,15 +22,26 @@ const Log_1 = require("../../../Core/Common/Log"),
 class InstanceDungeonConfig extends ConfigBase_1.ConfigBase {
     constructor() {
         super(...arguments), this.thi = new Map, this._ec = new Map, this.cec = () => {
-            return ModelManager_1.ModelManager.TowerModel.CheckInTower() ? !this.uec() : ModelManager_1.ModelManager.ShipTowerModel?.CheckInBattleShipTower() ? !UiManager_1.UiManager.IsViewOpen("ShipTowerDescView") : ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() ? !this.uec() : ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() ? !UiManager_1.UiManager.IsViewOpen("WheelTowerTeamSelectView") : !ModelManager_1.ModelManager.BossPilingModel.CheckIsBossPiling() && !AdamSmasherController_1.AdamSmasherController.IsInAdamSmasherDungeon() || !this.uec()
-        }, this.mec = () => this.cec(), this.uec = () => !(!UiManager_1.UiManager.IsViewOpen("TeamRoleSelectView") && (!UiManager_1.UiManager.IsViewOpen("MultiTeamRoleSelectView") && !UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") && !UiManager_1.UiManager.IsViewOpen("AdamSmasherFormationView")))
+            return ModelManager_1.ModelManager.TowerModel.CheckInTower() ? !this.uec() : ModelManager_1
+                .ModelManager.ShipTowerModel?.CheckInBattleShipTower() ? !UiManager_1.UiManager.IsViewOpen(
+                    "ShipTowerDescView") : ControllerHolder_1.ControllerHolder.LordGymController
+                .IsInLordGymDungeon() ? !this.uec() : ModelManager_1.ModelManager.WheelTowerModel
+                .CheckInInstanceDungeon() ? !UiManager_1.UiManager.IsViewOpen("WheelTowerTeamSelectView") :
+                !ModelManager_1.ModelManager.BossPilingModel.CheckIsBossPiling() && !AdamSmasherController_1
+                .AdamSmasherController.IsInAdamSmasherDungeon() || !this.uec()
+        }, this.mec = () => this.cec(), this.uec = () => !(!UiManager_1.UiManager.IsViewOpen(
+            "TeamRoleSelectView") && (!UiManager_1.UiManager.IsViewOpen("MultiTeamRoleSelectView") && !
+            UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") && !UiManager_1.UiManager
+            .IsViewOpen("AdamSmasherFormationView")))
     }
     OnInit() {
         return this._ec.set("RoleRootView", this.cec), this._ec.set("WeaponRootView", this.mec), !0
     }
     ihi(e) {
         let n = this.thi.get(e);
-        return n || (n = new Array, (n = Array.from(this.GetConfig(e).RecommendLevel)).sort((e, n) => e[0] - n[0]), this.thi.set(e, n)), n
+        return n || (n = new Array, (n = Array.from(this.GetConfig(e)
+                .RecommendLevel))
+            .sort((e, n) => e[0] - n[0]), this.thi.set(e, n)), n
     }
     GetConfig(e) {
         var n = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(e);
@@ -58,17 +69,21 @@ class InstanceDungeonConfig extends ConfigBase_1.ConfigBase {
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 48, "获取副本玩法模式配置错误", ["id", e])
     }
     GetLimitChallengeTimes(e) {
-        return this.GetCountConfig(e)?.EnterCount ?? 0
+        return this.GetCountConfig(e)
+            ?.EnterCount ?? 0
     }
     CheckViewShield(e, n) {
         e = this.GetConfig(e);
-        return !!e?.LimitViewName?.length && !!e.LimitViewName.some(e => e === n) && (!this._ec.has(n) || this._ec.get(n)())
+        return !!e?.LimitViewName?.length && !!e.LimitViewName.some(e => e === n) && (!this._ec.has(n) || this
+            ._ec.get(n)())
     }
     GetUnlockCondition(e) {
-        return this.GetConfig(e)?.EnterCondition ?? void 0
+        return this.GetConfig(e)
+            ?.EnterCondition ?? void 0
     }
     GetUnlockConditionGroupHintText(e) {
-        return this.GetConfig(e).EnterConditionText ?? void 0
+        return this.GetConfig(e)
+            .EnterConditionText ?? void 0
     }
     GetRecommendLevel(e, n) {
         e = this.ihi(e);
@@ -78,13 +93,16 @@ class InstanceDungeonConfig extends ConfigBase_1.ConfigBase {
         return r
     }
     GetInstanceRewardId(e) {
-        return this.GetConfig(e)?.RewardId
+        return this.GetConfig(e)
+            ?.RewardId
     }
     GetInstanceFirstRewardId(e) {
-        return this.GetConfig(e)?.FirstRewardId
+        return this.GetConfig(e)
+            ?.FirstRewardId
     }
     IsMiniMapShow(e) {
-        return 0 !== (this.GetConfig(e)?.MiniMapId ?? 0)
+        return 0 !== (this.GetConfig(e)
+            ?.MiniMapId ?? 0)
     }
     GetGuide(e) {
         e = this.GetConfig(e);
@@ -109,7 +127,8 @@ class InstanceDungeonConfig extends ConfigBase_1.ConfigBase {
         return TowerDefencePhantomById_1.configTowerDefencePhantomById.GetConfig(e)
     }
     GetInstanceMapConfigId(e) {
-        return this.GetConfig(e)?.MapConfigId
+        return this.GetConfig(e)
+            ?.MapConfigId
     }
 }
 exports.InstanceDungeonConfig = InstanceDungeonConfig;

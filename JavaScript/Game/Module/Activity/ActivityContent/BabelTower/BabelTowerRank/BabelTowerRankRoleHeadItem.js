@@ -14,7 +14,9 @@ class BabelTowerRankRoleHeadItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, r, t) {
         var a = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleHeadIcon(e.RoleId);
-        a && this.SetTextureByPath(a, this.GetTexture(0)), this.GetText(1)?.SetUIActive(!0), this.GetText(1)?.SetText("" + e.Level)
+        a && this.SetTextureByPath(a, this.GetTexture(0)), this.GetText(1)
+            ?.SetUIActive(!0), this.GetText(1)
+            ?.SetText("" + e.Level)
     }
 }
 exports.BabelTowerRankRoleHeadItem = BabelTowerRankRoleHeadItem;

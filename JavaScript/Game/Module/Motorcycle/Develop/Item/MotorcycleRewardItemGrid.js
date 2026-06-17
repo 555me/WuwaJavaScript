@@ -12,7 +12,8 @@ class MotorcycleRewardItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmall
     OnRefresh(e, t, o) {
         var r = e[0],
             i = e[1],
-            r = (this.Mne = r.ItemId, ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(this.Mne));
+            r = (this.Mne = r.ItemId, ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(this
+                .Mne));
         r ? (r = {
             Data: e,
             Type: 4,

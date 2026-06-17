@@ -18,10 +18,30 @@ class SpecialEnergyBarKeyInfo {
 exports.SpecialEnergyBarKeyInfo = SpecialEnergyBarKeyInfo;
 class SpecialEnergyBarInfo {
     constructor() {
-        this.Id = 0, this.PrefabType = 0, this.ExtraType = 0, this.SlotNum = 0, this.ExtraFloatParams = [], this.PrefabPath = "", this.AttributeId = 0, this.MaxAttributeId = 0, this.BuffId = 0, this.KeyEnableTagId = 0, this.TagEnergyBarIdMap = void 0, this.EffectColor = void 0, this.OtherEffectColorList = [], this.PointColor = void 0, this.PointColorList = [], this.IconPath = void 0, this.EnableIconPath = void 0, this.FrontIconPath = void 0, this.NiagaraPathList = [], this.KeyEnableNiagaraIndex = 0, this.KeyType = 0, this.DisableKeyOnPercent = 0, this.KeyInfoList = []
+        this.Id = 0, this.PrefabType = 0, this.ExtraType = 0, this.SlotNum = 0, this.ExtraFloatParams = [], this
+            .PrefabPath = "", this.AttributeId = 0, this.MaxAttributeId = 0, this.BuffId = 0, this.KeyEnableTagId =
+            0, this.TagEnergyBarIdMap = void 0, this.EffectColor = void 0, this.OtherEffectColorList = [], this
+            .PointColor = void 0, this.PointColorList = [], this.IconPath = void 0, this.EnableIconPath = void 0,
+            this.FrontIconPath = void 0, this.NiagaraPathList = [], this.KeyEnableNiagaraIndex = 0, this.KeyType =
+            0, this.DisableKeyOnPercent = 0, this.KeyInfoList = []
     }
     Init(t, i) {
-        this.Id = t, this.PrefabType = i.PrefabType, this.ExtraType = i.ExtraType, this.SlotNum = i.SlotNum, this.C$e(i.ExtraFloatParams, this.ExtraFloatParams), this.PrefabPath = i.PrefabPath.ToAssetPathName(), this.AttributeId = i.AttributeId, this.MaxAttributeId = i.MaxAttributeId, this.BuffId = Number(i.BuffId), this.TagEnergyBarIdMap = this.g$e(i.TagEnergyBarIdMap), i.EffectColor ? (t = i.EffectColor.split("#"), this.EffectColor = t.shift(), this.OtherEffectColorList = t) : this.EffectColor = void 0, StringUtils_1.StringUtils.IsEmpty(i.PointColor) ? this.PointColor = void 0 : (t = i.PointColor.split("#"), this.PointColor = t[0], this.PointColorList = t), this.IconPath = i.TexturePath.ToAssetPathName(), this.EnableIconPath = i.EnableTexturePath.ToAssetPathName(), this.FrontIconPath = i.FrontTexturePath.ToAssetPathName(), this.ANn(i.NiagaraList, this.NiagaraPathList), this.KeyEnableNiagaraIndex = i.KeyEnableNiagaraIndex, this.KeyEnableNiagaraIndex >= this.NiagaraPathList.length && (this.KeyEnableNiagaraIndex = -1, Log_1.Log.CheckError()) && Log_1.Log.Error("Battle", 17, "能量条配置错误, 可用时粒子特效索引超出粒子数组长度", ["", i.Name], ["索引", this.KeyEnableNiagaraIndex], ["数组长度", this.NiagaraPathList.length]), this.KeyType = i.KeyType, this.DisableKeyOnPercent = i.DisableKeyOnPercent / 100, i.KeyEnableTag && i.KeyEnableTag?.TagName !== StringUtils_1.NONE_STRING ? this.KeyEnableTagId = i.KeyEnableTag.TagId : this.KeyEnableTagId = 0, this.f$e(i.KeyInfoList)
+        this.Id = t, this.PrefabType = i.PrefabType, this.ExtraType = i.ExtraType, this.SlotNum = i.SlotNum, this
+            .C$e(i.ExtraFloatParams, this.ExtraFloatParams), this.PrefabPath = i.PrefabPath.ToAssetPathName(), this
+            .AttributeId = i.AttributeId, this.MaxAttributeId = i.MaxAttributeId, this.BuffId = Number(i.BuffId),
+            this.TagEnergyBarIdMap = this.g$e(i.TagEnergyBarIdMap), i.EffectColor ? (t = i.EffectColor.split("#"),
+                this.EffectColor = t.shift(), this.OtherEffectColorList = t) : this.EffectColor = void 0,
+            StringUtils_1.StringUtils.IsEmpty(i.PointColor) ? this.PointColor = void 0 : (t = i.PointColor.split(
+                "#"), this.PointColor = t[0], this.PointColorList = t), this.IconPath = i.TexturePath
+            .ToAssetPathName(), this.EnableIconPath = i.EnableTexturePath.ToAssetPathName(), this.FrontIconPath = i
+            .FrontTexturePath.ToAssetPathName(), this.ANn(i.NiagaraList, this.NiagaraPathList), this
+            .KeyEnableNiagaraIndex = i.KeyEnableNiagaraIndex, this.KeyEnableNiagaraIndex >= this.NiagaraPathList
+            .length && (this.KeyEnableNiagaraIndex = -1, Log_1.Log.CheckError()) && Log_1.Log.Error("Battle", 17,
+                "能量条配置错误, 可用时粒子特效索引超出粒子数组长度", ["", i.Name], ["索引", this.KeyEnableNiagaraIndex], ["数组长度", this
+                    .NiagaraPathList.length
+                ]), this.KeyType = i.KeyType, this.DisableKeyOnPercent = i.DisableKeyOnPercent / 100, i
+            .KeyEnableTag && i.KeyEnableTag?.TagName !== StringUtils_1.NONE_STRING ? this.KeyEnableTagId = i
+            .KeyEnableTag.TagId : this.KeyEnableTagId = 0, this.f$e(i.KeyInfoList)
     }
     f$e(i) {
         var s = i.Num();
@@ -62,7 +82,8 @@ class SpecialEnergyBarInfo {
 exports.SpecialEnergyBarInfo = SpecialEnergyBarInfo;
 class BattleUiSpecialEnergyBarData {
     constructor() {
-        this.IsOpenLog = !1, this.IsSpecialEnergyBarEditorModeOpen = !1, this.p$e = void 0, this.EnvironmentPropertyList = [], this.SpecialEnergyBarInfoMap = new Map, this.gU = !1, this.v$e = !1
+        this.IsOpenLog = !1, this.IsSpecialEnergyBarEditorModeOpen = !1, this.p$e = void 0, this
+            .EnvironmentPropertyList = [], this.SpecialEnergyBarInfoMap = new Map, this.gU = !1, this.v$e = !1
     }
     Init() {}
     async Preload() {
@@ -74,14 +95,18 @@ class BattleUiSpecialEnergyBarData {
         }), i.Promise
     }
     OnLeaveLevel() {
-        this.gU = !1, this.v$e = !1, this.p$e = void 0, this.EnvironmentPropertyList.length = 0, this.SpecialEnergyBarInfoMap.clear()
+        this.gU = !1, this.v$e = !1, this.p$e = void 0, this.EnvironmentPropertyList.length = 0, this
+            .SpecialEnergyBarInfoMap.clear()
     }
     Clear() {}
     GetSpecialEnergyBarInfo(i) {
         if (this.gU) {
             let t = this.SpecialEnergyBarInfoMap.get(i);
             var s;
-            return t || (s = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.p$e, i.toString()), (t = new SpecialEnergyBarInfo).Init(i, s), GlobalData_1.GlobalData.IsPlayInEditor) || this.SpecialEnergyBarInfoMap.set(i, t), t
+            return t || (s = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.p$e, i.toString()), (t =
+                        new SpecialEnergyBarInfo)
+                    .Init(i, s), GlobalData_1.GlobalData.IsPlayInEditor) || this.SpecialEnergyBarInfoMap.set(i, t),
+                t
         }
     }
 }

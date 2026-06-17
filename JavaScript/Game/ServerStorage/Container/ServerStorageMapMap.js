@@ -19,7 +19,8 @@ class ServerStorageMapMap extends ServerStorageContainerEntry_1.ServerStorageCon
                     for ([o, i] of Object.entries(t.R5n)) S.set(Number(o), Number(i));
                     a.set(Number(r), S)
                 }
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageMapMap Serialize error, Proto_MapMapData is null", ["key", this.Key], ["info", e])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58,
+            "ServerStorageMapMap Serialize error, Proto_MapMapData is null", ["key", this.Key], ["info", e])
     }
     Deserialize() {
         var e = this.GetContainer();
@@ -49,10 +50,13 @@ class ServerStorageMapMap extends ServerStorageContainerEntry_1.ServerStorageCon
         a && a.delete(r) && (0 === a.size && t.delete(e), this.MarkDirty())
     }
     Get(e, r) {
-        return this.GetContainer().get(e)?.get(r)
+        return this.GetContainer()
+            .get(e)
+            ?.get(r)
     }
     Size() {
-        return this.GetContainer().size
+        return this.GetContainer()
+            .size
     }
 }
 exports.ServerStorageMapMap = ServerStorageMapMap;

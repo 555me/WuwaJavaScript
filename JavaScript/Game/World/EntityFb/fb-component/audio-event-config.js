@@ -11,10 +11,12 @@ class AudioEventConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsAudioEventConfig(t, i) {
-        return (i || new AudioEventConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AudioEventConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAudioEventConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AudioEventConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AudioEventConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     collectAkEvent(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class AudioEventConfig {
         return t.endObject()
     }
     static createAudioEventConfig(t, i) {
-        return AudioEventConfig.startAudioEventConfig(t), AudioEventConfig.addCollectAkEvent(t, i), AudioEventConfig.endAudioEventConfig(t)
+        return AudioEventConfig.startAudioEventConfig(t), AudioEventConfig.addCollectAkEvent(t, i), AudioEventConfig
+            .endAudioEventConfig(t)
     }
 }
 exports.AudioEventConfig = AudioEventConfig;

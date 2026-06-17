@@ -28,16 +28,25 @@ class RoleFavorBaseInfoComponent extends RoleFavorViewComponentBase_1.RoleFavorV
     }
     OnRefreshView() {
         var e, o;
-        this.dFe && (e = this.GetText(0), o = ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorRoleInfoConfig(this.dFe), LguiUtil_1.LguiUtil.SetLocalText(e, "FavorBaseInfo"), this.GetText(2).SetUIActive(!1), this.GetText(3).ShowTextNew(o.Sex), this.GetText(4).ShowTextNew(o.Country), this.GetText(5).ShowTextNew(o.Influence), this.GetText(6).ShowTextNew(o.Info))
+        this.dFe && (e = this.GetText(0), o = ConfigManager_1.ConfigManager.RoleFavorConfig
+            .GetFavorRoleInfoConfig(this.dFe), LguiUtil_1.LguiUtil.SetLocalText(e, "FavorBaseInfo"), this
+            .GetText(2)
+            .SetUIActive(!1), this.GetText(3)
+            .ShowTextNew(o.Sex), this.GetText(4)
+            .ShowTextNew(o.Country), this.GetText(5)
+            .ShowTextNew(o.Influence), this.GetText(6)
+            .ShowTextNew(o.Info))
     }
     OnStart() {
         var e = this.GetText(6);
-        ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(e) || ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(e, 1, 5, 1)
+        ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(e) ||
+            ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(e, 1, 5, 1)
     }
     OnBeforeDestroy() {
         this.dFe = void 0;
         var e = this.GetText(6);
-        ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(e) && ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(e)
+        ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(e) &&
+            ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(e)
     }
 }
 exports.RoleFavorBaseInfoComponent = RoleFavorBaseInfoComponent;

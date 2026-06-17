@@ -37,13 +37,16 @@ class PhantomBattleChallenge {
         return this.instid()
     }
     get DialogMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.dialogmapLength(), this.dialogmapKey, this.dialogmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.dialogmapLength(), this.dialogmapKey, this.dialogmapValue,
+            this)
     }
     dialogmapKey(t) {
-        return this.dialogmap(t)?.key()
+        return this.dialogmap(t)
+            ?.key()
     }
     dialogmapValue(t) {
-        return this.dialogmap(t)?.value()
+        return this.dialogmap(t)
+            ?.value()
     }
     get OpenConditionGroupId() {
         return this.openconditiongroupid()
@@ -58,13 +61,16 @@ class PhantomBattleChallenge {
         return this.firstpassdropid()
     }
     get PassDropId() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.passdropidLength(), this.passdropidKey, this.passdropidValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.passdropidLength(), this.passdropidKey, this.passdropidValue,
+            this)
     }
     passdropidKey(t) {
-        return this.passdropid(t)?.key()
+        return this.passdropid(t)
+            ?.key()
     }
     passdropidValue(t) {
-        return this.passdropid(t)?.value()
+        return this.passdropid(t)
+            ?.value()
     }
     get CardRoleId() {
         return this.cardroleid()
@@ -91,7 +97,8 @@ class PhantomBattleChallenge {
         return this.recovercostpoint()
     }
     get NpcChallengeSkillId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.npcchallengeskillidLength(), this.npcchallengeskillid, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.npcchallengeskillidLength(), this.npcchallengeskillid,
+            this)
     }
     get NpcSkillIconList() {
         return GameUtils_1.GameUtils.ConvertToArray(this.npcskilliconlistLength(), this.npcskilliconlist, this)
@@ -103,7 +110,8 @@ class PhantomBattleChallenge {
         return GameUtils_1.GameUtils.ConvertToArray(this.npcskilldesclistLength(), this.npcskilldesclist, this)
     }
     get NpcSkillDescParamsList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.npcskilldescparamslistLength(), this.npcskilldescparamslist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.npcskilldescparamslistLength(), this
+            .npcskilldescparamslist, this)
     }
     get ChallengeName() {
         return this.challengename()
@@ -193,7 +201,8 @@ class PhantomBattleChallenge {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPhantomBattleChallenge(t, i) {
-        return (i || new PhantomBattleChallenge).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PhantomBattleChallenge)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -236,7 +245,8 @@ class PhantomBattleChallenge {
     }
     dialogmap(t, i) {
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     dialogmapLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -263,7 +273,8 @@ class PhantomBattleChallenge {
     }
     passdropid(t, i) {
         var s = this.J7.__offset(this.z7, 32);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     passdropidLength() {
         var t = this.J7.__offset(this.z7, 32);
@@ -314,7 +325,9 @@ class PhantomBattleChallenge {
     }
     npcchallengeskillidArray() {
         var t = this.J7.__offset(this.z7, 50);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetNpcskilliconlistAt(t) {
         return this.npcskilliconlist(t)
@@ -322,7 +335,8 @@ class PhantomBattleChallenge {
     npcskilliconlist(t, i) {
         var s = this.J7.__offset(this.z7, 52),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     npcskilliconlistLength() {
         var t = this.J7.__offset(this.z7, 52);
@@ -334,7 +348,8 @@ class PhantomBattleChallenge {
     npcskillnamelist(t, i) {
         var s = this.J7.__offset(this.z7, 54),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     npcskillnamelistLength() {
         var t = this.J7.__offset(this.z7, 54);
@@ -346,7 +361,8 @@ class PhantomBattleChallenge {
     npcskilldesclist(t, i) {
         var s = this.J7.__offset(this.z7, 56),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     npcskilldesclistLength() {
         var t = this.J7.__offset(this.z7, 56);
@@ -357,7 +373,8 @@ class PhantomBattleChallenge {
     }
     npcskilldescparamslist(t, i) {
         var s = this.J7.__offset(this.z7, 58);
-        return s ? (i || new StringArray_1.StringArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new StringArray_1.StringArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     npcskilldescparamslistLength() {
         var t = this.J7.__offset(this.z7, 58);
@@ -366,12 +383,14 @@ class PhantomBattleChallenge {
     challengename(t) {
         var i = this.J7.__offset(this.z7, 60),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     npcname(t) {
         var i = this.J7.__offset(this.z7, 62),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetElementsAt(t) {
         return this.elements(t)
@@ -386,12 +405,15 @@ class PhantomBattleChallenge {
     }
     elementsArray() {
         var t = this.J7.__offset(this.z7, 64);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     npctitle(t) {
         var i = this.J7.__offset(this.z7, 66),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     npclevel() {
         var t = this.J7.__offset(this.z7, 68);
@@ -400,37 +422,44 @@ class PhantomBattleChallenge {
     npcchallengeicon(t) {
         var i = this.J7.__offset(this.z7, 70),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     npclevelicon(t) {
         var i = this.J7.__offset(this.z7, 72),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     npclevelbgicon(t) {
         var i = this.J7.__offset(this.z7, 74),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     npcdesc(t) {
         var i = this.J7.__offset(this.z7, 76),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     npcicon(t) {
         var i = this.J7.__offset(this.z7, 78),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     npchead(t) {
         var i = this.J7.__offset(this.z7, 80),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     npcnumber(t) {
         var i = this.J7.__offset(this.z7, 82),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     teleporterid() {
         var t = this.J7.__offset(this.z7, 84);
@@ -439,7 +468,8 @@ class PhantomBattleChallenge {
     passconditiondesc(t) {
         var i = this.J7.__offset(this.z7, 86),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     deckcorecardlocked() {
         var t = this.J7.__offset(this.z7, 88);
@@ -448,37 +478,44 @@ class PhantomBattleChallenge {
     bvbbattleloadingbg(t) {
         var i = this.J7.__offset(this.z7, 90),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bvbloadingbg(t) {
         var i = this.J7.__offset(this.z7, 92),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bvbloadingtrianglebg(t) {
         var i = this.J7.__offset(this.z7, 94),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bvbloadinglefthand(t) {
         var i = this.J7.__offset(this.z7, 96),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bvbloadingrighthand(t) {
         var i = this.J7.__offset(this.z7, 98),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bvbloadinghandshadow(t) {
         var i = this.J7.__offset(this.z7, 100),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     fieldinfodesc(t) {
         var i = this.J7.__offset(this.z7, 102),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     recommendcardgroupid() {
         var t = this.J7.__offset(this.z7, 104);
@@ -495,7 +532,8 @@ class PhantomBattleChallenge {
     npcmaphead(t) {
         var i = this.J7.__offset(this.z7, 110),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetPreguidequestAt(t) {
         return this.preguidequest(t)
@@ -510,7 +548,9 @@ class PhantomBattleChallenge {
     }
     preguidequestArray() {
         var t = this.J7.__offset(this.z7, 112);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     isworldmapshowmark() {
         var t = this.J7.__offset(this.z7, 114);

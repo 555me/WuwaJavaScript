@@ -11,10 +11,12 @@ class FbAdsortTransform {
         if (t) return new FbAdsortTransform(t)
     }
     get Pos() {
-        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.pos())), this.dch
+        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .pos())), this.dch
     }
     get Rot() {
-        return this.Aph || (this.Aph = !0, this.xph = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.rot())), this.xph
+        return this.Aph || (this.Aph = !0, this.xph = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .rot())), this.xph
     }
 }
 exports.FbAdsortTransform = FbAdsortTransform;

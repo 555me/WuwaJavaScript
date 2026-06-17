@@ -29,7 +29,13 @@ class SheriffArrestPopupView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e, i = this.OpenParam;
-        i && (e = ModelManager_1.ModelManager.SheriffModel.GetCriminalInfo(i.CriminalId).Identity, i = ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(i.CriminalId), i = (i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(i?.DropId ?? 0)) ? Array.from(i.DropPreview.values())[0] ?? 0 : 0, LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), "Sheriff_HudDesc_8", i), i = ConfigManager_1.ConfigManager.SheriffConfig?.GetIdentityConfigById(e), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), i?.Name), i?.IconConfirm) && this.SetTextureByPath(i.IconConfirm, this.GetTexture(2))
+        i && (e = ModelManager_1.ModelManager.SheriffModel.GetCriminalInfo(i.CriminalId)
+            .Identity, i = ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(i.CriminalId),
+            i = (i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(i?.DropId ?? 0)) ? Array
+            .from(i.DropPreview.values())[0] ?? 0 : 0, LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(
+                1), "Sheriff_HudDesc_8", i), i = ConfigManager_1.ConfigManager.SheriffConfig
+            ?.GetIdentityConfigById(e), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), i?.Name), i
+            ?.IconConfirm) && this.SetTextureByPath(i.IconConfirm, this.GetTexture(2))
     }
     OnAfterPlayStartSequence() {
         this.IRe = TimerSystem_1.TimerSystem.Delay(() => {

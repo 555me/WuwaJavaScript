@@ -19,7 +19,8 @@ class InventoryMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediu
         this.SetUseFixedAsync(!0)
     }
     OnRefresh(e, t, i) {
-        var o = (this.rdi = e).GetItemViewInfo(),
+        var o = (this.rdi = e)
+            .GetItemViewInfo(),
             r = o.ItemDataType,
             l = o.QualityId,
             s = 1 === e.GetItemOperationType(),
@@ -48,33 +49,56 @@ class InventoryMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediu
                 this.dQp(a, l);
                 break;
             default:
-                a.BottomText = e.GetCount().toString()
+                a.BottomText = e.GetCount()
+                    .toString()
         }
-        this.Apply(a), this.SetCheckTickPerformance(o.IsSelectOn, RED_TICK_HEX, RED_TICK_ALPHA, TICK_COLOR_HEX), this.SetSelected(t)
+        this.Apply(a), this.SetCheckTickPerformance(o.IsSelectOn, RED_TICK_HEX, RED_TICK_ALPHA, TICK_COLOR_HEX),
+            this.SetSelected(t)
     }
     uQp(e, t, i) {
         var o, r = this.rdi.GetItemDataBase(),
-            i = (i.SelectOnNum ? (o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemRecycleChosen_text"), o = StringUtils_1.StringUtils.Format(o, i.SelectOnNum.toString(), t.GetCount().toString()), e.BottomText = o) : e.BottomText = t.GetCount().toString(), e.IsTimeFlagVisible = r.IsLimitTimeItem(), e.BuffIconType = r.GetConfig().ItemBuffType, e.IsOmitBottomText = !1, ModelManager_1.ModelManager.RoleDevelopModel);
-        i && 0 !== i.DevTargetRoleId && (o = t.GetConfigId(), r = 2 === (t = ModelManager_1.ModelManager.InventoryModel).GetCurrentMainTypeId() && r.GetShowTypeList().includes(12), t.IsResourceOrMaterialTab() || r) && i.IsDevelopRoleNeedItem(o) && (t = i.DevTargetRoleId, r = RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(t) ? i.GetRoleDevelopData(t).GetDevelopRoleData().GetRoleSmallIconPath() : "", e.RoleHeadInfo = {
-            RoleConfigId: t,
-            RoleIconPath: r
-        })
+            i = (i.SelectOnNum ? (o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                    "Text_ItemRecycleChosen_text"), o = StringUtils_1.StringUtils.Format(o, i.SelectOnNum
+                    .toString(), t.GetCount()
+                    .toString()), e.BottomText = o) : e.BottomText = t.GetCount()
+                .toString(), e.IsTimeFlagVisible = r.IsLimitTimeItem(), e.BuffIconType = r.GetConfig()
+                .ItemBuffType, e.IsOmitBottomText = !1, ModelManager_1.ModelManager.RoleDevelopModel);
+        i && 0 !== i.DevTargetRoleId && (o = t.GetConfigId(), r = 2 === (t = ModelManager_1.ModelManager
+                .InventoryModel)
+            .GetCurrentMainTypeId() && r.GetShowTypeList()
+            .includes(12), t.IsResourceOrMaterialTab() || r) && i.IsDevelopRoleNeedItem(o) && (t = i
+            .DevTargetRoleId, r = RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(t) ? i
+            .GetRoleDevelopData(t)
+            .GetDevelopRoleData()
+            .GetRoleSmallIconPath() : "", e.RoleHeadInfo = {
+                RoleConfigId: t,
+                RoleIconPath: r
+            })
     }
     cQp(e) {
-        var t = this.rdi.GetItemDataBase().GetUniqueId(),
+        var t = this.rdi.GetItemDataBase()
+            .GetUniqueId(),
             t = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(t);
-        e.BottomTextId = "Text_LevelShow_Text", e.BottomTextParameter = [t.GetLevel()], e.Level = t.GetResonanceLevel(), e.RoleHeadInfo = {
-            RoleConfigId: t.GetRoleId()
-        }
+        e.BottomTextId = "Text_LevelShow_Text", e.BottomTextParameter = [t.GetLevel()], e.Level = t
+            .GetResonanceLevel(), e.RoleHeadInfo = {
+                RoleConfigId: t.GetRoleId()
+            }
     }
     dQp(e, t) {
-        var i, o, r = this.rdi.GetItemDataBase().GetUniqueId(),
+        var i, o, r = this.rdi.GetItemDataBase()
+            .GetUniqueId(),
             l = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r),
             s = l.GetCurrentSlotData();
-        e.ItemConfigId = l.GetConfigId(!0), e.QualityId = t, e.Level = l.GetCost(), e.IsLevelTextUseChangeColor = !0, e.BottomText = "+" + l.GetPhantomLevel().toString(), e.IsOmitBottomText = !0, 0 < s.length && (i = s[0]?.SlotState, o = s[1]?.SlotState, s = s[2]?.SlotState, e.VisionSlotStateList = this.mQp(t, i ?? 0, o ?? 0, s ?? 0)), ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(r) && (t = l.GetUniqueId(), i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(t), o = ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(t), e.VisionRoleHeadInfo = {
-            RoleConfigId: i,
-            VisionUniqueId: t
-        }, e.IsMainVisionVisible = o), e.VisionFetterGroupId = l.GetFetterGroupId()
+        e.ItemConfigId = l.GetConfigId(!0), e.QualityId = t, e.Level = l.GetCost(), e
+            .IsLevelTextUseChangeColor = !0, e.BottomText = "+" + l.GetPhantomLevel()
+            .toString(), e.IsOmitBottomText = !0, 0 < s.length && (i = s[0]?.SlotState, o = s[1]?.SlotState, s =
+                s[2]?.SlotState, e.VisionSlotStateList = this.mQp(t, i ?? 0, o ?? 0, s ?? 0)),
+            ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(r) && (t = l.GetUniqueId(),
+                i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(t), o =
+                ModelManager_1.ModelManager.PhantomBattleModel.CheckPhantomIsMain(t), e.VisionRoleHeadInfo = {
+                    RoleConfigId: i,
+                    VisionUniqueId: t
+                }, e.IsMainVisionVisible = o), e.VisionFetterGroupId = l.GetFetterGroupId()
     }
     mQp(e, t, i, o) {
         switch (e) {

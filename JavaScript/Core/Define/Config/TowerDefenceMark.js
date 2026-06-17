@@ -16,7 +16,8 @@ class TowerDefenceMark {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsTowerDefenceMark(t, e) {
-        return (e || new TowerDefenceMark).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TowerDefenceMark)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     activityid() {
         var t = this.J7.__offset(this.z7, 4);

@@ -12,7 +12,9 @@ class FbOpenSimpleGameplay {
     }
     get GameplayConfig() {
         var e, i;
-        return !this.cIh && (this.cIh = !0, e = this.FbDataInternal.gameplayConfigType(), i = UnionUiGameHelper_1.UnionUiGameHelper.GetUnionUiGameObject(e)) && (this.uIh = UnionUiGameHelper_1.UnionUiGameHelper.ReadUnionUiGame(e, this.FbDataInternal.gameplayConfig(i))), this.uIh
+        return !this.cIh && (this.cIh = !0, e = this.FbDataInternal.gameplayConfigType(), i = UnionUiGameHelper_1
+            .UnionUiGameHelper.GetUnionUiGameObject(e)) && (this.uIh = UnionUiGameHelper_1.UnionUiGameHelper
+            .ReadUnionUiGame(e, this.FbDataInternal.gameplayConfig(i))), this.uIh
     }
     get FinishSendSelfEvent() {
         return this.dIh || (this.dIh = !0, this.mIh = this.FbDataInternal.finishSendSelfEvent()), this.mIh

@@ -35,7 +35,10 @@ function unionListToUnionTargetVehicle(e, i, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.AppointedVehicle = 1] = "AppointedVehicle", e[e.CurrentVehicle = 2] = "CurrentVehicle", e[e.FishingBoatVehicle = 3] = "FishingBoatVehicle"
-}(UnionTargetVehicle = exports.UnionTargetVehicle || (exports.UnionTargetVehicle = {})), exports.unionToUnionTargetVehicle = unionToUnionTargetVehicle, exports.unionListToUnionTargetVehicle = unionListToUnionTargetVehicle;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.AppointedVehicle = 1] = "AppointedVehicle", e[e.CurrentVehicle = 2] = "CurrentVehicle",
+        e[e.FishingBoatVehicle = 3] = "FishingBoatVehicle"
+}(UnionTargetVehicle = exports.UnionTargetVehicle || (exports.UnionTargetVehicle = {})), exports
+    .unionToUnionTargetVehicle = unionToUnionTargetVehicle, exports.unionListToUnionTargetVehicle =
+    unionListToUnionTargetVehicle;
 //# sourceMappingURL=union-target-vehicle.js.map

@@ -10,7 +10,8 @@ const UE = require("ue"),
 class BlackCoastStageItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.eTt = () => {
-            this.Pe && (this.Pe.IsUnlock ? this.OpenTaskView?.(this.Pe.StageId) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(this.Pe.GetLockConditionText()))
+            this.Pe && (this.Pe.IsUnlock ? this.OpenTaskView?.(this.Pe.StageId) : ScrollingTipsController_1
+                .ScrollingTipsController.ShowTipsByTextId(this.Pe.GetLockConditionText()))
         }, this.NewFlagRedDot = void 0, this.OpenTaskView = void 0
     }
     OnRegisterComponent() {
@@ -41,7 +42,11 @@ class BlackCoastStageItem extends GridProxyAbstract_1.GridProxyAbstract {
         var s = 0 === t,
             r = 1 === t,
             t = 2 === t;
-        if (this.GetItem(1).SetUIActive(r || t), this.GetItem(4).SetUIActive(s), this.GetItem(3).SetUIActive(t), this.GetText(2).SetUIActive(r), s) {
+        if (this.GetItem(1)
+            .SetUIActive(r || t), this.GetItem(4)
+            .SetUIActive(s), this.GetItem(3)
+            .SetUIActive(t), this.GetText(2)
+            .SetUIActive(r), s) {
             t = this.GetUiTextureTransitionComponent(12);
             this.SetTextureTransitionByPath(i.TextureNormal, t)
         } else {
@@ -51,11 +56,14 @@ class BlackCoastStageItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     T2e(t, i) {
         var s;
-        1 === t && (s = this.Pe.GetTaskProgress(), this.GetText(2).SetText(s + "%")), 0 === t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), this.Pe.GetLockConditionText()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), i.Title)
+        1 === t && (s = this.Pe.GetTaskProgress(), this.GetText(2)
+            .SetText(s + "%")), 0 === t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), this.Pe
+            .GetLockConditionText()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), i.Title)
     }
     BNe() {
         var t = this.NewFlagRedDot?.(this.Pe.StageId) ?? !1;
-        this.GetItem(8).SetUIActive(this.Pe.GetRewardState() || t)
+        this.GetItem(8)
+            .SetUIActive(this.Pe.GetRewardState() || t)
     }
 }
 exports.BlackCoastStageItem = BlackCoastStageItem;

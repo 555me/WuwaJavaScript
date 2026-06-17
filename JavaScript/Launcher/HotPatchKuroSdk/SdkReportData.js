@@ -1,12 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.SdkResourceDownloadFail = exports.SdkResourceDownloadEnd = exports.SdkResourceDownloadStart = exports.SdkCheckVersionFail = exports.SdkCheckVersionEnd = exports.SdkCheckVersionStart = exports.SdkLogoReportData = exports.HotPatchReportData = exports.SdkReportData = void 0;
+        value: !0
+    }), exports.SdkResourceDownloadFail = exports.SdkResourceDownloadEnd = exports.SdkResourceDownloadStart = exports
+    .SdkCheckVersionFail = exports.SdkCheckVersionEnd = exports.SdkCheckVersionStart = exports.SdkLogoReportData =
+    exports.HotPatchReportData = exports.SdkReportData = void 0;
 const BaseConfigController_1 = require("../BaseConfig/BaseConfigController"),
     LauncherLog_1 = require("../Util/LauncherLog");
 class SdkReportData {
     constructor(e) {
-        this.IfGlobalSdk = !1, this.EventData = void 0, this.EventData = e, this.IfGlobalSdk = "CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea")
+        this.IfGlobalSdk = !1, this.EventData = void 0, this.EventData = e, this.IfGlobalSdk = "CN" !==
+            BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea")
     }
     GetEventName() {
         return LauncherLog_1.LauncherLog.Debug("当前LogReport没有重写EventName,请重写EventName"), ""
@@ -33,9 +36,14 @@ class SdkReportData {
 exports.SdkReportData = SdkReportData;
 class HotPatchReportData {
     static CreateData(e, t) {
-        if ("CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea")) return 0 === this.OSr.size && (this.OSr.set(Number(0), SdkLogoReportData), this.OSr.set(Number(1), SdkCheckVersionStart), this.OSr.set(Number(2), SdkCheckVersionEnd), this.OSr.set(Number(3), SdkCheckVersionFail), this.OSr.set(Number(4), SdkResourceDownloadStart), this.OSr.set(Number(5), SdkResourceDownloadEnd), this.OSr.set(Number(6), SdkResourceDownloadFail)), new(this.OSr.get(e))(t)
+        if ("CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea")) return 0 === this.OSr
+            .size && (this.OSr.set(Number(0), SdkLogoReportData), this.OSr.set(Number(1), SdkCheckVersionStart),
+                this.OSr.set(Number(2), SdkCheckVersionEnd), this.OSr.set(Number(3), SdkCheckVersionFail), this
+                .OSr.set(Number(4), SdkResourceDownloadStart), this.OSr.set(Number(5), SdkResourceDownloadEnd),
+                this.OSr.set(Number(6), SdkResourceDownloadFail)), new(this.OSr.get(e))(t)
     }
-}(exports.HotPatchReportData = HotPatchReportData).OSr = new Map;
+}(exports.HotPatchReportData = HotPatchReportData)
+.OSr = new Map;
 class SdkLogoReportData extends SdkReportData {
     GetEventName() {
         return this.IfGlobalSdk ? "Logo" : ""

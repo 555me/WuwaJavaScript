@@ -12,10 +12,15 @@ class DockyardCageListPanelModel extends DockyardItemListPanelModel_1.DockyardIt
         super(...arguments), this.Mne = 0, this.$Xt = 0
     }
     OnInit() {
-        this.ComponentData.TitleText = "Fishing_CageText3", this.ComponentData.HelpBtnId = FishingDefine_1.CAGE_LIST_HELPID;
+        this.ComponentData.TitleText = "Fishing_CageText3", this.ComponentData.HelpBtnId = FishingDefine_1
+            .CAGE_LIST_HELPID;
         var e = ModelManager_1.ModelManager.FishingModel.GetCageDataByConfigId(this.Mne),
-            e = (this.$Xt = e ? e.Data.zT_ : 0, this.ComponentData.GetCountText = () => this.ShowItemList.length + "/" + this.$Xt, this.GetShowItemList());
-        e.length < this.$Xt && (e = (ModelManager_1.ModelManager.FishingModel.GetShipCageNextHarvestTimeStamp(this.Mne) - TimeUtil_1.TimeUtil.GetServerTimeStamp()) / TimeUtil_1.TimeUtil.InverseMillisecond, e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat4(e).CountDownText, this.ComponentData.TimeText = e)
+            e = (this.$Xt = e ? e.Data.zT_ : 0, this.ComponentData.GetCountText = () => this.ShowItemList
+                .length + "/" + this.$Xt, this.GetShowItemList());
+        e.length < this.$Xt && (e = (ModelManager_1.ModelManager.FishingModel.GetShipCageNextHarvestTimeStamp(
+                this.Mne) - TimeUtil_1.TimeUtil.GetServerTimeStamp()) / TimeUtil_1.TimeUtil
+            .InverseMillisecond, e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat4(e)
+            .CountDownText, this.ComponentData.TimeText = e)
     }
     Init(e) {
         this.Mne = e
@@ -25,7 +30,8 @@ class DockyardCageListPanelModel extends DockyardItemListPanelModel_1.DockyardIt
     }
     CheckOtherCanDragCondition(e) {
         var i;
-        return !!this.CheckSelectedInList() || (i = this.ShowItemList.length < this.$Xt, e && !i && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Fishing_CageFull"), i)
+        return !!this.CheckSelectedInList() || (i = this.ShowItemList.length < this.$Xt, e && !i &&
+            ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Fishing_CageFull"), i)
     }
 }
 exports.DockyardCageListPanelModel = DockyardCageListPanelModel;

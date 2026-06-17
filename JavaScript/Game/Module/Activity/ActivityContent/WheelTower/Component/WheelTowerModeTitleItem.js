@@ -14,7 +14,9 @@ class WheelTowerModeTitleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        this.GetTexture(0).SetUIActive(!e), this.GetTexture(1).SetUIActive(e);
+        this.GetTexture(0)
+            .SetUIActive(!e), this.GetTexture(1)
+            .SetUIActive(e);
         var t = this.GetText(2),
             i = e ? "WheelTowerModeTitle_Endless" : "WheelTowerModeTitle_Normal";
         t?.SetChangeColor(e, t.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(t, i)
@@ -31,11 +33,14 @@ class WheelTowerModeSettlementTitleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        this.GetTexture(0).SetUIActive(!e), this.GetTexture(1).SetUIActive(e);
+        this.GetTexture(0)
+            .SetUIActive(!e), this.GetTexture(1)
+            .SetUIActive(e);
         var t = this.GetTexture(2),
             i = this.GetText(3),
             s = e ? "WheelTowerModeTitle_Endless" : "WheelTowerModeTitle_Normal";
-        t?.SetChangeColor(e, t.changeColor), i?.SetChangeColor(e, i.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(i, s)
+        t?.SetChangeColor(e, t.changeColor), i?.SetChangeColor(e, i.changeColor), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(i, s)
     }
 }
 exports.WheelTowerModeSettlementTitleItem = WheelTowerModeSettlementTitleItem;

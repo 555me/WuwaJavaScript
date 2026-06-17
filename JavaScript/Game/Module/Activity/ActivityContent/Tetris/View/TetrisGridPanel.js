@@ -18,7 +18,9 @@ class TetrisGridPanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var s = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGemConfig(e.ColorId);
-        this.GetSprite(1).SetUIActive(!0), this.SetSpriteByPath(0 === e.GemType ? s.IconPath : s.GemPath, this.GetSprite(1), !1), this.SetSpriteByPath(s.BgPath, this.GetSprite(0), !1)
+        this.GetSprite(1)
+            .SetUIActive(!0), this.SetSpriteByPath(0 === e.GemType ? s.IconPath : s.GemPath, this.GetSprite(1),
+                !1), this.SetSpriteByPath(s.BgPath, this.GetSprite(0), !1)
     }
 }
 exports.TetrisGridPanel = TetrisGridPanel;

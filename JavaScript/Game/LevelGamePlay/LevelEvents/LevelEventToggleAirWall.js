@@ -11,9 +11,15 @@ class LevelEventToggleAirWall extends LevelGeneralBase_1.LevelEventBase {
             var l = t;
             if (l) {
                 var r = EntitySystem_1.EntitySystem.Get(l.EntityId);
-                if (!r?.Valid) return e.ActorRefs?.length ? void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "状态控制entity不存在", ["EntityId", l.EntityId], ["ActorRef", e.ActorRefs[0]?.PathName])) : void 0;
-                r.GetComponent(218)?.Owner ? (l = r.GetComponent(177)) && l.HandleAirWall(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "状态控制actor不存在")
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "此LevelEvent只能配置在SceneActorRefComponent中")
+                if (!r?.Valid) return e.ActorRefs?.length ? void(Log_1.Log.CheckError() && Log_1.Log.Error(
+                    "LevelEvent", 39, "状态控制entity不存在", ["EntityId", l.EntityId], ["ActorRef", e
+                        .ActorRefs[0]?.PathName
+                    ])) : void 0;
+                r.GetComponent(218)
+                    ?.Owner ? (l = r.GetComponent(177)) && l.HandleAirWall(e, t) : Log_1.Log.CheckError() &&
+                    Log_1.Log.Error("LevelEvent", 7, "状态控制actor不存在")
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7,
+                "此LevelEvent只能配置在SceneActorRefComponent中")
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "参数类型错误")
     }
 }

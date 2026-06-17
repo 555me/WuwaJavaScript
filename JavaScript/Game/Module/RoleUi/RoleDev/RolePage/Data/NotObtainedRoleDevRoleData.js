@@ -9,7 +9,8 @@ const MultiTextLang_1 = require("../../../../../../Core/Define/ConfigQuery/Multi
     RoleDevRoleViewItemDataBase_1 = require("./RoleDevRoleViewItemDataBase");
 class NotObtainedRoleDevRoleData extends RoleDevRoleViewItemDataBase_1.RoleDevRoleViewItemDataBase {
     constructor() {
-        super(...arguments), this.F7d = new NotObtainedRoleDevRoleDetailItemData_1.NotObtainedRoleDevRoleDetailItemData
+        super(...arguments), this.F7d = new NotObtainedRoleDevRoleDetailItemData_1
+            .NotObtainedRoleDevRoleDetailItemData
     }
     InitByRoleType(e) {
         this.N7d()
@@ -24,10 +25,12 @@ class NotObtainedRoleDevRoleData extends RoleDevRoleViewItemDataBase_1.RoleDevRo
         return 0
     }
     GetRoleGoalUpgradeLevel() {
-        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId).RoleLevel
+        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId)
+            .RoleLevel
     }
     GetRoleGoalBreakLevel() {
-        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId).RoleBreachLevel
+        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId)
+            .RoleBreachLevel
     }
     GetMaxLevel() {
         return 0
@@ -36,7 +39,8 @@ class NotObtainedRoleDevRoleData extends RoleDevRoleViewItemDataBase_1.RoleDevRo
         return this.F7d.DetailItems
     }
     GetRoleName() {
-        var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId).Name;
+        var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId)
+            .Name;
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""
     }
     GetIsCanUpgrade() {
@@ -46,11 +50,15 @@ class NotObtainedRoleDevRoleData extends RoleDevRoleViewItemDataBase_1.RoleDevRo
         return !0
     }
     GetIsCall() {
-        return !!RoleDevUtils_1.RoleDevUtils.IsHotRole(this.RoleId) && 0 < RoleDevUtils_1.RoleDevUtils.GetRoleGachaIds(this.RoleId).length
+        return !!RoleDevUtils_1.RoleDevUtils.IsHotRole(this.RoleId) && 0 < RoleDevUtils_1.RoleDevUtils
+            .GetRoleGachaIds(this.RoleId)
+            .length
     }
     GetGachaId() {
         var e;
-        return RoleDevUtils_1.RoleDevUtils.IsHotRole(this.RoleId) && 0 < (e = RoleDevUtils_1.RoleDevUtils.GetRoleGachaIds(this.RoleId)).length ? e[0] : 0
+        return RoleDevUtils_1.RoleDevUtils.IsHotRole(this.RoleId) && 0 < (e = RoleDevUtils_1.RoleDevUtils
+                .GetRoleGachaIds(this.RoleId))
+            .length ? e[0] : 0
     }
     GetIsForecast() {
         return !1

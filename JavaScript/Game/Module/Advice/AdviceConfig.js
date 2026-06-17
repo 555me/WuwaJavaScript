@@ -55,7 +55,8 @@ class AdviceConfig extends ConfigBase_1.ConfigBase {
         return AdviceWordTypeById_1.configAdviceWordTypeById.GetConfig(e)
     }
     GetAdviceWordType(e) {
-        return this.GetAdviceWordConfig(e)?.Type
+        return this.GetAdviceWordConfig(e)
+            ?.Type
     }
     GetAdviceSentenceText(e) {
         e = this.GetAdviceSentenceConfig(e);
@@ -104,7 +105,11 @@ class AdviceConfig extends ConfigBase_1.ConfigBase {
     GetAdviceCreateText(e) {
         let i = "";
         var r;
-        return i = 0 === e ? (r = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("AdviceCreate_1"), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r)) : 1 === e ? (r = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("AdviceCreate_2"), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r)) : (e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("AdviceCreate_3"), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e))
+        return i = 0 === e ? (r = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(
+            "AdviceCreate_1"), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r)) : 1 === e ? (r =
+            ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("AdviceCreate_2"), MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew(r)) : (e = ConfigManager_1.ConfigManager.TextConfig
+            .GetTextContentIdById("AdviceCreate_3"), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e))
     }
     GetAdviceTemplateText() {
         var e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("AdviceCreate_Template");

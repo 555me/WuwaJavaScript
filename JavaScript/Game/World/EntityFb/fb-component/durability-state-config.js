@@ -12,10 +12,12 @@ class DurabilityStateConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsDurabilityStateConfig(t, i) {
-        return (i || new DurabilityStateConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DurabilityStateConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDurabilityStateConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DurabilityStateConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DurabilityStateConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     nonDestructable() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class DurabilityStateConfig {
     }
     durabilityStates(t, i) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (i || new durability_state_js_1.DurabilityState).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new durability_state_js_1.DurabilityState)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     durabilityStatesLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class DurabilityStateConfig {
         return t.endObject()
     }
     static createDurabilityStateConfig(t, i, e) {
-        return DurabilityStateConfig.startDurabilityStateConfig(t), DurabilityStateConfig.addNonDestructable(t, i), DurabilityStateConfig.addDurabilityStates(t, e), DurabilityStateConfig.endDurabilityStateConfig(t)
+        return DurabilityStateConfig.startDurabilityStateConfig(t), DurabilityStateConfig.addNonDestructable(t, i),
+            DurabilityStateConfig.addDurabilityStates(t, e), DurabilityStateConfig.endDurabilityStateConfig(t)
     }
 }
 exports.DurabilityStateConfig = DurabilityStateConfig;

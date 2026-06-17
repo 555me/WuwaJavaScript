@@ -25,7 +25,8 @@ class AiStateMachineStateDeathMontage extends AiStateMachineState_1.AiStateMachi
         this.Node.DeathComponent?.ResetDeathMontage(this.Handle), this.Handle = -1
     }
     OnInit(t) {
-        return this.DeathType = t.BindDeathMontage.DeathType, this.MontageName = t.BindDeathMontage.MontageName, !0
+        return this.DeathType = t.BindDeathMontage.DeathType, this.MontageName = t.BindDeathMontage.MontageName,
+            !0
     }
     ToString(t, e = 0) {
         (0, AiStateMachine_1.appendDepthSpace)(t, e)

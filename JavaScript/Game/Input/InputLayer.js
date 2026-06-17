@@ -13,7 +13,8 @@ class InputLayer {
         return 0
     }
     static GetSwallowCommand() {
-        return InputLayer.SwallowCommand || (InputLayer.SwallowCommand = new UE.SInputCommand(11, 0, void 0)), InputLayer.SwallowCommand
+        return InputLayer.SwallowCommand || (InputLayer.SwallowCommand = new UE.SInputCommand(11, 0, void 0)),
+            InputLayer.SwallowCommand
     }
     HandlePress(e, t) {}
     HandleRelease(e, t) {}
@@ -38,19 +39,24 @@ class InputLayer {
     DispatchReleaseEventEx(e, t, r = 0) {
         this.DispatchReleaseEvent(e, t)
     }
-}(exports.InputLayer = InputLayer).IsTestMode = !1, InputLayer.SwallowCommand = void 0;
+}(exports.InputLayer = InputLayer)
+.IsTestMode = !1, InputLayer.SwallowCommand = void 0;
 class InputLayerUnit {
     constructor() {
         this.LayerMap = new Map, this.Phh = []
     }
     Add(e) {
         var t = e.GetLayerType(),
-            r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]添加InputLayer", ["LayerType", t]), this.LayerMap.get(t));
-        r && (r.Clear(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Input", 67, "[InputLayerUnit]添加的InputLayer类型已存在", ["LayerType", t]), this.LayerMap.set(t, e), this.Sort()
+            r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]添加InputLayer", [
+                "LayerType", t
+            ]), this.LayerMap.get(t));
+        r && (r.Clear(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Input", 67, "[InputLayerUnit]添加的InputLayer类型已存在",
+            ["LayerType", t]), this.LayerMap.set(t, e), this.Sort()
     }
     Remove(e) {
         e = e.GetLayerType();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]移除InputLayer", ["LayerType", e]), this.LayerMap.has(e) && (this.LayerMap.delete(e), this.Sort())
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]移除InputLayer", ["LayerType", e]),
+            this.LayerMap.has(e) && (this.LayerMap.delete(e), this.Sort())
     }
     Sort() {
         this.Phh = [...this.LayerMap.values()], this.Phh.sort((e, t) => t.GetLayerType() - e.GetLayerType())

@@ -17,7 +17,8 @@ class QuestRefMapBlockTable extends LauncherTable_1.TableReader {
         var t = new QuestRefMapBlockRow,
             r = e.readInt32(e.position()) + e.position(),
             s = e.__offset(r, 4);
-        return t.QuestId = s ? e.readInt32(r + s) : 0, t.MapBlockId = LauncherTable_1.TableReaderUtil.ReadArray(6, e, r, (e, t) => e.readInt32(t)), t
+        return t.QuestId = s ? e.readInt32(r + s) : 0, t.MapBlockId = LauncherTable_1.TableReaderUtil.ReadArray(
+            6, e, r, (e, t) => e.readInt32(t)), t
     }
 }
 exports.QuestRefMapBlockTable = QuestRefMapBlockTable;

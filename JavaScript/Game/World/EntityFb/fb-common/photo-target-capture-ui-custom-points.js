@@ -12,10 +12,13 @@ class PhotoTargetCaptureUiCustomPoints {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsPhotoTargetCaptureUiCustomPoints(t, o) {
-        return (o || new PhotoTargetCaptureUiCustomPoints).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new PhotoTargetCaptureUiCustomPoints)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPhotoTargetCaptureUiCustomPoints(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new PhotoTargetCaptureUiCustomPoints).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o ||
+                new PhotoTargetCaptureUiCustomPoints)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class PhotoTargetCaptureUiCustomPoints {
     }
     points(t, o) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (o || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (o || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     pointsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +54,9 @@ class PhotoTargetCaptureUiCustomPoints {
         return t.endObject()
     }
     static createPhotoTargetCaptureUiCustomPoints(t, o, s) {
-        return PhotoTargetCaptureUiCustomPoints.startPhotoTargetCaptureUiCustomPoints(t), PhotoTargetCaptureUiCustomPoints.addType(t, o), PhotoTargetCaptureUiCustomPoints.addPoints(t, s), PhotoTargetCaptureUiCustomPoints.endPhotoTargetCaptureUiCustomPoints(t)
+        return PhotoTargetCaptureUiCustomPoints.startPhotoTargetCaptureUiCustomPoints(t),
+            PhotoTargetCaptureUiCustomPoints.addType(t, o), PhotoTargetCaptureUiCustomPoints.addPoints(t, s),
+            PhotoTargetCaptureUiCustomPoints.endPhotoTargetCaptureUiCustomPoints(t)
     }
 }
 exports.PhotoTargetCaptureUiCustomPoints = PhotoTargetCaptureUiCustomPoints;

@@ -21,7 +21,9 @@ class FishingRoundItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetSprite(1).SetUIActive(!1)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetSprite(
+                1)
+            .SetUIActive(!1)
     }
     Refresh(e, i, r) {}
     ShowIcon(e) {

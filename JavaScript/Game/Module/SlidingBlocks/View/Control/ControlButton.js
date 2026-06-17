@@ -16,7 +16,8 @@ class ControlButton extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.Button = this.GetButton(5), this.ClickEffect = new BattleUiNiagaraItem_1.BattleUiNiagaraItem(this.GetUiNiagara(10))
+        await super.OnBeforeStartAsync(), this.Button = this.GetButton(5), this.ClickEffect =
+            new BattleUiNiagaraItem_1.BattleUiNiagaraItem(this.GetUiNiagara(10))
     }
     PlayClickEffect() {
         this.ClickEffect?.Play()

@@ -13,20 +13,23 @@ const UE = require("ue"),
     PhantomArenaBattleTips_1 = require("./Panel/PhantomArenaBattleTips");
 class PhantomArenaChangeCardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Layout = void 0, this._U1 = void 0, this.Qi1 = new Set, this.uU1 = -1, this.Ki1 = () => {
-            var e = new PhantomArenaReplaceCard_1.PhantomArenaReplaceCard;
-            return e.ClickCallback = this.Ui1, e
-        }, this.qAt = () => {
-            ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.RequestPhantomBattleDealCardReplace(Array.from(this.Qi1))
-        }, this.Xi1 = () => {
-            this.cU1()
-        }, this.Ui1 = (e, t) => {
-            t ? this.Qi1.add(e) : this.Qi1.delete(e), this.dU1(e)
-        }, this.Yi1 = () => {
-            this.CloseMe(() => {
-                ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.SwitchPhantomArenaBattleViewState(3)
-            })
-        }
+        super(...arguments), this.Layout = void 0, this._U1 = void 0, this.Qi1 = new Set, this.uU1 = -1, this
+            .Ki1 = () => {
+                var e = new PhantomArenaReplaceCard_1.PhantomArenaReplaceCard;
+                return e.ClickCallback = this.Ui1, e
+            }, this.qAt = () => {
+                ControllerHolder_1.ControllerHolder.PhantomArenaBattleController
+                    .RequestPhantomBattleDealCardReplace(Array.from(this.Qi1))
+            }, this.Xi1 = () => {
+                this.cU1()
+            }, this.Ui1 = (e, t) => {
+                t ? this.Qi1.add(e) : this.Qi1.delete(e), this.dU1(e)
+            }, this.Yi1 = () => {
+                this.CloseMe(() => {
+                    ControllerHolder_1.ControllerHolder.PhantomArenaBattleController
+                        .SwitchPhantomArenaBattleViewState(3)
+                })
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -41,10 +44,13 @@ class PhantomArenaChangeCardView extends UiViewBase_1.UiViewBase {
         ]
     }
     async rU1() {
-        this._U1 = new PhantomArenaBattleTips_1.PhantomArenaBattleTips, await this._U1.CreateByActorAsync(this.GetItem(4).GetOwner())
+        this._U1 = new PhantomArenaBattleTips_1.PhantomArenaBattleTips, await this._U1.CreateByActorAsync(this
+            .GetItem(4)
+            .GetOwner())
     }
     async dAn() {
-        this.Layout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.Ki1, this.GetItem(1)?.GetOwner());
+        this.Layout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.Ki1, this.GetItem(1)
+            ?.GetOwner());
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.ReplaceCardData.GetReplaceCardDataList();
         await this.Layout.RefreshByDataAsync(e, !0)
     }
@@ -59,13 +65,17 @@ class PhantomArenaChangeCardView extends UiViewBase_1.UiViewBase {
     }
     dU1(e) {
         var t;
-        this.uU1 !== e && (-1 !== this.uU1 && this.Layout.GetLayoutItemByKey(this.uU1)?.SetSelectState(!1), (t = this.Layout.GetLayoutItemByKey(e)) && (t.SetSelectState(!0), this._U1.RefreshTips(t.Card.Data, !1), this._U1.SetTipsActive(!0)), this.uU1 = e)
+        this.uU1 !== e && (-1 !== this.uU1 && this.Layout.GetLayoutItemByKey(this.uU1)
+            ?.SetSelectState(!1), (t = this.Layout.GetLayoutItemByKey(e)) && (t.SetSelectState(!0), this._U1
+                .RefreshTips(t.Card.Data, !1), this._U1.SetTipsActive(!0)), this.uU1 = e)
     }
     cU1() {
-        -1 !== this.uU1 && (this.Layout.GetLayoutItemByKey(this.uU1)?.SetSelectState(!1), this.uU1 = -1, this._U1.SetTipsActive(!1))
+        -1 !== this.uU1 && (this.Layout.GetLayoutItemByKey(this.uU1)
+            ?.SetSelectState(!1), this.uU1 = -1, this._U1.SetTipsActive(!1))
     }
     GetExtraResourceId(e) {
-        return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "UiView_CardChage" : "UiView_CardChageNew"
+        return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "UiView_CardChage" :
+            "UiView_CardChageNew"
     }
 }
 exports.PhantomArenaChangeCardView = PhantomArenaChangeCardView;

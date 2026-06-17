@@ -11,10 +11,12 @@ class CompareFishingTechLevel {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsCompareFishingTechLevel(e, i) {
-        return (i || new CompareFishingTechLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new CompareFishingTechLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCompareFishingTechLevel(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareFishingTechLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareFishingTechLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class CompareFishingTechLevel {
         return e.endObject()
     }
     static createCompareFishingTechLevel(e, i, t, s, h) {
-        return CompareFishingTechLevel.startCompareFishingTechLevel(e), CompareFishingTechLevel.addType(e, i), CompareFishingTechLevel.addTechId(e, t), CompareFishingTechLevel.addCompare(e, s), CompareFishingTechLevel.addTechLevel(e, h), CompareFishingTechLevel.endCompareFishingTechLevel(e)
+        return CompareFishingTechLevel.startCompareFishingTechLevel(e), CompareFishingTechLevel.addType(e, i),
+            CompareFishingTechLevel.addTechId(e, t), CompareFishingTechLevel.addCompare(e, s),
+            CompareFishingTechLevel.addTechLevel(e, h), CompareFishingTechLevel.endCompareFishingTechLevel(e)
     }
 }
 exports.CompareFishingTechLevel = CompareFishingTechLevel;

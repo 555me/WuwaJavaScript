@@ -11,10 +11,12 @@ class Manipulate {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsManipulate(t, e) {
-        return (e || new Manipulate).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new Manipulate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsManipulate(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Manipulate).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Manipulate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class Manipulate {
         return t.endObject()
     }
     static createManipulate(t, e, a) {
-        return Manipulate.startManipulate(t), Manipulate.addType(t, e), Manipulate.addTargetEntityId(t, a), Manipulate.endManipulate(t)
+        return Manipulate.startManipulate(t), Manipulate.addType(t, e), Manipulate.addTargetEntityId(t, a),
+            Manipulate.endManipulate(t)
     }
 }
 exports.Manipulate = Manipulate;

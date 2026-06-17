@@ -25,13 +25,15 @@ class HelpView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.GetItem(2).SetUIActive(!1), this.AU()
+        this.GetItem(2)
+            .SetUIActive(!1), this.AU()
     }
     AU() {
         var e = this.OpenParam,
             r = ConfigManager_1.ConfigManager.HelpConfig.GetHelpContentInfoByGroupId(e);
         if (0 < r.length) {
-            this.GetText(0).ShowTextNew(r[0].Title);
+            this.GetText(0)
+                .ShowTextNew(r[0].Title);
             var a, s = r.length,
                 n = (this.cti.forEach(e => {
                     e.SetActive(!1)
@@ -40,7 +42,9 @@ class HelpView extends UiViewBase_1.UiViewBase {
             let t = 0;
             for (let i = 0; i < s; i++) {
                 let e = void 0;
-                t > this.cti.length - 1 ? (a = LguiUtil_1.LguiUtil.CopyItem(n, l), e = new Paragraph_1.Paragraph(a.GetOwner()), this.cti.push(e)) : e = this.cti[t], e.Refresh(r[i]), e.SetActive(!0), t++
+                t > this.cti.length - 1 ? (a = LguiUtil_1.LguiUtil.CopyItem(n, l), e = new Paragraph_1
+                        .Paragraph(a.GetOwner()), this.cti.push(e)) : e = this.cti[t], e.Refresh(r[i]), e
+                    .SetActive(!0), t++
             }
         }
     }

@@ -11,7 +11,11 @@ class SunSpiritNoneState extends SunSpiritBaseState_1.SunSpiritBaseState {
     }
     OnEnter() {
         var r;
-        return this.SunSpiritData.GetSunSpiritPerform() instanceof SunSpiritNonePerform_1.SunSpiritNonePerform || (r = Transform_1.Transform.Create(), this.SunSpiritData.GetSunSpiritPerform().GetTransform(r), this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritNonePerform_1.SunSpiritNonePerform(this.SunSpiritData, r))), !0
+        return this.SunSpiritData.GetSunSpiritPerform() instanceof SunSpiritNonePerform_1
+            .SunSpiritNonePerform || (r = Transform_1.Transform.Create(), this.SunSpiritData
+                .GetSunSpiritPerform()
+                .GetTransform(r), this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritNonePerform_1
+                    .SunSpiritNonePerform(this.SunSpiritData, r))), !0
     }
 }
 exports.SunSpiritNoneState = SunSpiritNoneState;

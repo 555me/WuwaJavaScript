@@ -11,7 +11,9 @@ class SpecialItemLogicEntityCamera extends SpecialItemLogicBase_1.SpecialItemLog
         return !0
     }
     OnUse() {
-        UiManager_1.UiManager.IsViewOpen("PhotographView") || ControllerHolder_1.ControllerHolder.PhotographController.TryOpenPhotograph(1) && TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("PhotographView")
+        UiManager_1.UiManager.IsViewOpen("PhotographView") || ControllerHolder_1.ControllerHolder
+            .PhotographController.TryOpenPhotograph(1) && TsInteractionUtils_1.TsInteractionUtils
+            .RegisterOpenViewName("PhotographView")
     }
 }
 exports.SpecialItemLogicEntityCamera = SpecialItemLogicEntityCamera;

@@ -28,7 +28,12 @@ class FloroRanchTerrainTipItem extends UiPanelBase_1.UiPanelBase {
         this.Y_u(e)
     }
     Y_u(e) {
-        (e = e && e.CheckGetComponent(2)?.TerrainData) ? (this.GetText(0)?.SetText(e.Name), this.GetText(1)?.SetText(e.Desc), this.GetRootItem()?.SetUIActive(!0)) : this.GetRootItem()?.SetUIActive(!1)
+        (e = e && e.CheckGetComponent(2)
+            ?.TerrainData) ? (this.GetText(0)
+            ?.SetText(e.Name), this.GetText(1)
+            ?.SetText(e.Desc), this.GetRootItem()
+            ?.SetUIActive(!0)) : this.GetRootItem()
+            ?.SetUIActive(!1)
     }
 }
 exports.FloroRanchTerrainTipItem = FloroRanchTerrainTipItem;

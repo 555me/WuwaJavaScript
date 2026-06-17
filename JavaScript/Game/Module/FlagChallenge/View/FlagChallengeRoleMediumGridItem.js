@@ -7,9 +7,10 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class FlagChallengeRoleMediumGridItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.UB_ = void 0, this.b5t = void 0, this.nJf = void 0, this.IhC = (e, t, i) => this.nJf?.(e.GetDataId(), i) ?? !0, this.RFe = e => {
-            this.b5t?.(this.Pe.GetDataId(), e.State)
-        }
+        super(...arguments), this.Pe = void 0, this.UB_ = void 0, this.b5t = void 0, this.nJf = void 0, this
+            .IhC = (e, t, i) => this.nJf?.(e.GetDataId(), i) ?? !0, this.RFe = e => {
+                this.b5t?.(this.Pe.GetDataId(), e.State)
+            }
     }
     SetCanSelectRole(e) {
         this.nJf = e
@@ -18,7 +19,9 @@ class FlagChallengeRoleMediumGridItem extends GridProxyAbstract_1.GridProxyAbstr
         this.b5t = e
     }
     async OnBeforeStartAsync() {
-        this.UB_ = new MediumItemGrid_1.MediumItemGrid, this.UB_.BindOnExtendToggleStateChanged(this.RFe), this.UB_.BindOnCanExecuteChange(this.IhC), await this.UB_.CreateByActorAsync(this.GetRootItem().GetOwner())
+        this.UB_ = new MediumItemGrid_1.MediumItemGrid, this.UB_.BindOnExtendToggleStateChanged(this.RFe), this
+            .UB_.BindOnCanExecuteChange(this.IhC), await this.UB_.CreateByActorAsync(this.GetRootItem()
+                .GetOwner())
     }
     Refresh(e, t, i) {
         this.Pe = e, this.Og(e)
@@ -37,7 +40,9 @@ class FlagChallengeRoleMediumGridItem extends GridProxyAbstract_1.GridProxyAbstr
                 Data: e,
                 IsTrialRoleVisible: e.IsTrialRole(),
                 BottomTextId: "Text_LevelShow_Text",
-                BottomTextParameter: [e.GetLevelData().GetLevel()]
+                BottomTextParameter: [e.GetLevelData()
+                    .GetLevel()
+                ]
             },
             s = (this.UB_.Apply(r), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(t));
         this.UB_.SetSelected(s, !0)

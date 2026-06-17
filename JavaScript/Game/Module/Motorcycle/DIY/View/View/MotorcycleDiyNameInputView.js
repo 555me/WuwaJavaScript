@@ -32,7 +32,12 @@ class MotorcycleDiyNameInputView extends CommonInputViewBase_1.CommonInputViewBa
     Hqe() {
         var e = this.InputText.GetText(),
             t = StringUtils_1.StringUtils.GetStringRealCount(e);
-        t > this.GetMaxLimit() ? this.ConfirmButton.SetSelfInteractive(!1) : (e = !0 === this.InputData.NeedCheckBlank && 0 < e.length && StringUtils_1.StringUtils.CheckIsOnlyBlank(e), this.InputData.IsCheckNone && (0 === t || e) ? (0 === t && (t = this.GetText(DEFAULT_TEXT_COMPONENT_INDEX), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "DIYProjectTips01")), super.RefreshTips(e ? 5 : 1), this.ConfirmButton.SetSelfInteractive(!1)) : (super.RefreshTips(0), this.ConfirmButton.SetSelfInteractive(!0)))
+        t > this.GetMaxLimit() ? this.ConfirmButton.SetSelfInteractive(!1) : (e = !0 === this.InputData
+            .NeedCheckBlank && 0 < e.length && StringUtils_1.StringUtils.CheckIsOnlyBlank(e), this.InputData
+            .IsCheckNone && (0 === t || e) ? (0 === t && (t = this.GetText(DEFAULT_TEXT_COMPONENT_INDEX),
+                LguiUtil_1.LguiUtil.SetLocalTextNew(t, "DIYProjectTips01")), super.RefreshTips(e ? 5 :
+                1), this.ConfirmButton.SetSelfInteractive(!1)) : (super.RefreshTips(0), this.ConfirmButton
+                .SetSelfInteractive(!0)))
     }
 }
 exports.MotorcycleDiyNameInputView = MotorcycleDiyNameInputView;

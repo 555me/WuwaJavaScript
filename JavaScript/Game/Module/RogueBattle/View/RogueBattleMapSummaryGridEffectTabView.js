@@ -12,12 +12,17 @@ const UE = require("ue"),
 class RogueBattleMapSummaryGridEffectTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
         super(...arguments), this.eGe = void 0, this.VR1 = () => {
-            this.GetItem(0)?.SetUIActive(!0), this.GetItem(3)?.SetUIActive(!1);
+            this.GetItem(0)
+                ?.SetUIActive(!0), this.GetItem(3)
+                ?.SetUIActive(!1);
             var e = ModelManager_1.ModelManager.RogueBattleModel.GetEffectList(),
-                e = (this.eGe?.RefreshByData(e, void 0, !0), ModelManager_1.ModelManager.MapRogueModel.GameInfo.TeamLv),
+                e = (this.eGe?.RefreshByData(e, void 0, !0), ModelManager_1.ModelManager.MapRogueModel
+                    .GameInfo.TeamLv),
                 e = 10 < e ? e.toString() : "0" + e;
-            this.GetArtText(1).SetText(e)
-        }, this.sGe = () => new RogueBattleMapGridEffectItem_1.RogueBattleMapGridEffectTabItem, this.jR1 = () => {
+            this.GetArtText(1)
+                .SetText(e)
+        }, this.sGe = () => new RogueBattleMapGridEffectItem_1.RogueBattleMapGridEffectTabItem, this.jR1 =
+        () => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MORE_HELPID)
         }
     }

@@ -25,7 +25,8 @@ function unionListToUnionRoleLevel(e, o, n) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.SpecifyRoleLevel = 1] = "SpecifyRoleLevel"
-}(UnionRoleLevel = exports.UnionRoleLevel || (exports.UnionRoleLevel = {})), exports.unionToUnionRoleLevel = unionToUnionRoleLevel, exports.unionListToUnionRoleLevel = unionListToUnionRoleLevel;
+}(UnionRoleLevel = exports.UnionRoleLevel || (exports.UnionRoleLevel = {})), exports.unionToUnionRoleLevel =
+    unionToUnionRoleLevel, exports.unionListToUnionRoleLevel = unionListToUnionRoleLevel;
 //# sourceMappingURL=union-role-level.js.map

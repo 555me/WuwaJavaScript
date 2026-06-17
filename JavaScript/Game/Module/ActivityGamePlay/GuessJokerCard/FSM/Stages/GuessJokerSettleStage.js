@@ -12,7 +12,9 @@ class GuessJokerSettleStage extends GuessJokerStageBase_1.GuessJokerStageBase {
         const s = e ? 13 : 14;
         e = e ? "GuessJokerSettleFailView" : "GuessJokerSettleWinView";
         UiManager_1.UiManager.OpenView(e, void 0, () => {
-            ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushPlotActions([new GuessJokerPlotAction_1.GuessJokerPlotAction(1, s)])
+            ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushPlotActions([
+                new GuessJokerPlotAction_1.GuessJokerPlotAction(1, s)
+            ])
         }), ModelManager_1.ModelManager.GuessJokerGamePlayModel.SettleGameClear()
     }
 }

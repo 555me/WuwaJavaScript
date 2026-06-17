@@ -7,12 +7,14 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RoguelikePhantomSelectDragItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnSelectCallback = void 0, this.CanToggleStateChange = void 0, this.$8i = void 0, this.T2C = () => {
-            var t;
-            return !this.CanToggleStateChange || (t = this.GetExtendToggle(0).GetToggleState(), this.CanToggleStateChange(1 === t))
-        }, this.kqe = t => {
-            this.OnSelectCallback?.(this.$8i, 1 === t)
-        }
+        super(...arguments), this.OnSelectCallback = void 0, this.CanToggleStateChange = void 0, this.$8i =
+            void 0, this.T2C = () => {
+                var t;
+                return !this.CanToggleStateChange || (t = this.GetExtendToggle(0)
+                    .GetToggleState(), this.CanToggleStateChange(1 === t))
+            }, this.kqe = t => {
+                this.OnSelectCallback?.(this.$8i, 1 === t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,21 +26,26 @@ class RoguelikePhantomSelectDragItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.T2C)
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.T2C)
     }
     SetToggleInteractive(t) {
-        this.GetExtendToggle(0).SetSelfInteractive(t)
+        this.GetExtendToggle(0)
+            .SetSelfInteractive(t)
     }
     Refresh(t, e, i) {
-        this.$8i = t, this.GetItem(2).SetUIActive(t.IsLock);
+        this.$8i = t, this.GetItem(2)
+            .SetUIActive(t.IsLock);
         t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(t.PhantomId);
         t && this.SetTextureByPath(t.PokemonIcon, this.GetTexture(1))
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleState(0, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(0, t)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0).SetToggleState(1, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(1, t)
     }
 }
 exports.RoguelikePhantomSelectDragItem = RoguelikePhantomSelectDragItem;

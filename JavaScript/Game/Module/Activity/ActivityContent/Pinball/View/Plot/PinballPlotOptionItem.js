@@ -24,7 +24,8 @@ class PinballPlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, i, r) {
         this.Pe = t;
         var e = ConfigManager_1.ConfigManager.PinballConfig.CovertOptionIndexToText(t.OptionIndex),
-            e = (this.GetText(1).SetText(e), t.OptionText),
+            e = (this.GetText(1)
+                .SetText(e), t.OptionText),
             t = e.TextKey ?? "",
             e = e.Params ?? [];
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t, ...e)

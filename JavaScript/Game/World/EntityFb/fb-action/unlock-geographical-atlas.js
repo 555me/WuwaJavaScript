@@ -11,10 +11,12 @@ class UnlockGeographicalAtlas {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsUnlockGeographicalAtlas(t, a) {
-        return (a || new UnlockGeographicalAtlas).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new UnlockGeographicalAtlas)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUnlockGeographicalAtlas(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new UnlockGeographicalAtlas).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new UnlockGeographicalAtlas)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class UnlockGeographicalAtlas {
         return t.endObject()
     }
     static createUnlockGeographicalAtlas(t, a, s) {
-        return UnlockGeographicalAtlas.startUnlockGeographicalAtlas(t), UnlockGeographicalAtlas.addType(t, a), UnlockGeographicalAtlas.addId(t, s), UnlockGeographicalAtlas.endUnlockGeographicalAtlas(t)
+        return UnlockGeographicalAtlas.startUnlockGeographicalAtlas(t), UnlockGeographicalAtlas.addType(t, a),
+            UnlockGeographicalAtlas.addId(t, s), UnlockGeographicalAtlas.endUnlockGeographicalAtlas(t)
     }
 }
 exports.UnlockGeographicalAtlas = UnlockGeographicalAtlas;

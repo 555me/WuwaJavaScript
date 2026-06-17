@@ -12,10 +12,12 @@ class MonitorComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsMonitorComponent(t, e) {
-        return (e || new MonitorComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new MonitorComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMonitorComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new MonitorComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new MonitorComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class MonitorComponent {
     }
     range(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new cone_trigger_shape_js_1.ConeTriggerShape).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new cone_trigger_shape_js_1.ConeTriggerShape)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     availableStates(t, e) {
         var i = this.bb.__offset(this.bb_pos, 8);

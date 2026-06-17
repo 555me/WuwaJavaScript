@@ -21,7 +21,8 @@ class FurnitureGroupEntityItem extends FurnitureSceneItemBase_1.FurnitureSceneIt
         var t = [];
         for (const s of r) {
             var n = s.EntityData,
-                i = TemplateConfigByBlueprintType_1.configTemplateConfigByBlueprintType.GetConfig(n.BlueprintType),
+                i = TemplateConfigByBlueprintType_1.configTemplateConfigByBlueprintType.GetConfig(n
+                    .BlueprintType),
                 i = JSON.parse(i.ComponentsData),
                 i = (0, IComponent_1.getComponent)(i, "ModelComponent");
             if (!i) return !1;
@@ -29,10 +30,12 @@ class FurnitureGroupEntityItem extends FurnitureSceneItemBase_1.FurnitureSceneIt
             i = i.ModelType.PrefabPath;
             if (!i || StringUtils_1.StringUtils.IsBlank(i)) return !1;
             var o = Transform_1.Transform.Create(),
-                n = (ModelManager_1.ModelManager.FurnitureModel.CoverTransform(n.Transform).ComposeTransforms(e, o), new FurnitureSceneItemBase_1.FurnitureLevelContext(o, i));
+                n = (ModelManager_1.ModelManager.FurnitureModel.CoverTransform(n.Transform)
+                    .ComposeTransforms(e, o), new FurnitureSceneItemBase_1.FurnitureLevelContext(o, i));
             this.wag.push(n), t.push(this.LoadLevelInstanceAsync(n))
         }
-        return (await Promise.all(t)).every(e => e)
+        return (await Promise.all(t))
+            .every(e => e)
     }
     ShowImplement() {
         for (const e of this.wag) this.ShowLevelInstance(e)

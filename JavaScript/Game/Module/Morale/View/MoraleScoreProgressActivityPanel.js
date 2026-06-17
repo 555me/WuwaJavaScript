@@ -12,13 +12,16 @@ const UE = require("ue"),
     MoraleScoreProgressPercentItem_1 = require("./MoraleScoreProgressPercentItem");
 class MoraleScoreProgressActivityPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.PercentLayout = void 0, this.PointLayout = void 0, this.UpdatePercentHandle = () => {
-            this.PercentLayout?.GetLayoutItemList().forEach(e => {
-                e.UpdatePercentHandle()
-            })
-        }, this.Q$1 = () => new MoraleScoreProgressPercentItem_1.MoraleScoreProgressPercentItem, this.l_u = () => {
-            return new MoraleAreaProgressPointItem_1.MoraleAreaProgressPointItem
-        }
+        super(...arguments), this.PercentLayout = void 0, this.PointLayout = void 0, this.UpdatePercentHandle =
+            () => {
+                this.PercentLayout?.GetLayoutItemList()
+                    .forEach(e => {
+                        e.UpdatePercentHandle()
+                    })
+            }, this.Q$1 = () => new MoraleScoreProgressPercentItem_1.MoraleScoreProgressPercentItem, this.l_u =
+            () => {
+                return new MoraleAreaProgressPointItem_1.MoraleAreaProgressPointItem
+            }
     }
     async Init(e) {
         await this.CreateThenShowByActorAsync(e.GetOwner())
@@ -36,19 +39,24 @@ class MoraleScoreProgressActivityPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(2),
-            r = this.GetItem(3)?.GetOwner(),
+            r = this.GetItem(3)
+            ?.GetOwner(),
             e = (this.PercentLayout = new GenericLayout_1.GenericLayout(e, this.Q$1, r), this.GetLayoutBase(4)),
-            r = this.GetItem(5)?.GetOwner();
+            r = this.GetItem(5)
+            ?.GetOwner();
         this.PointLayout = new GenericLayout_1.GenericLayout(e, this.l_u, r)
     }
     UpdateData() {
         var e = ModelManager_1.ModelManager.MoraleModel,
-            r = (this.PercentLayout?.RefreshByData(e.ProgressRewardList, this.UpdatePercentHandle), this.PointLayout?.RefreshByData(e.ProgressRewardList), this.PercentLayout?.BindLateUpdate(() => {
-                TimerSystem_1.TimerSystem.Next(this.UpdatePercentHandle), this.PercentLayout?.UnBindLateUpdate()
-            }), e.GetCurrentProgressScore()),
+            r = (this.PercentLayout?.RefreshByData(e.ProgressRewardList, this.UpdatePercentHandle), this
+                .PointLayout?.RefreshByData(e.ProgressRewardList), this.PercentLayout?.BindLateUpdate(() => {
+                    TimerSystem_1.TimerSystem.Next(this.UpdatePercentHandle), this.PercentLayout
+                        ?.UnBindLateUpdate()
+                }), e.GetCurrentProgressScore()),
             e = e.GetProgressTotalScore(),
             t = this.GetText(0);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Morale_title_17", r, e), this.GetText(1)?.ShowTextNew("Morale_title_1")
+        LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Morale_title_17", r, e), this.GetText(1)
+            ?.ShowTextNew("Morale_title_1")
     }
 }
 exports.MoraleScoreProgressActivityPanel = MoraleScoreProgressActivityPanel;

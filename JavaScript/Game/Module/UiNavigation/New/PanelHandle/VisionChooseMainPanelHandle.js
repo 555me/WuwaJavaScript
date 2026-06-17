@@ -10,13 +10,18 @@ class VisionChooseMainPanelHandle extends SpecialPanelHandleBase_1.SpecialPanelH
     }
     get ChangeListenerList() {
         var i;
-        return this.O8a || (this.O8a = [...this.DefaultNavigationListener], 2 <= this.O8a.length && (i = this.O8a[0], this.O8a[0] = this.O8a[1], this.O8a[1] = i)), this.O8a
+        return this.O8a || (this.O8a = [...this.DefaultNavigationListener], 2 <= this.O8a.length && (i = this
+            .O8a[0], this.O8a[0] = this.O8a[1], this.O8a[1] = i)), this.O8a
     }
     OnGetSuitableNavigationListenerList(i) {
-        return this.IsFindChangeListenerList ? this.ChangeListenerList : i ? UiNavigationGlobalData_1.UiNavigationGlobalData.VisionReplaceViewFindDefault ? (i = this.C8a(this.DefaultNavigationListener[0])) ? [i] : this.DefaultNavigationListener : this.ChangeListenerList : this.DefaultNavigationListener
+        return this.IsFindChangeListenerList ? this.ChangeListenerList : i ? UiNavigationGlobalData_1
+            .UiNavigationGlobalData.VisionReplaceViewFindDefault ? (i = this.C8a(this.DefaultNavigationListener[
+                0])) ? [i] : this.DefaultNavigationListener : this.ChangeListenerList : this
+            .DefaultNavigationListener
     }
     OnNotifyFindResult(i) {
-        i.IsInLoopingProcess() || (UiNavigationGlobalData_1.UiNavigationGlobalData.VisionReplaceViewFindDefault = !0, this.IsFindChangeListenerList = !1)
+        i.IsInLoopingProcess() || (UiNavigationGlobalData_1.UiNavigationGlobalData
+            .VisionReplaceViewFindDefault = !0, this.IsFindChangeListenerList = !1)
     }
     C8a(e) {
         let a = void 0;

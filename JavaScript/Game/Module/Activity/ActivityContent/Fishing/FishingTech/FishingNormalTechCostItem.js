@@ -39,19 +39,26 @@ class FishingNormalTechCostItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Cde()
     }
     dde() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveCommonItem, this.LTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountRefresh, this.DTt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnRemoveCommonItem, this.LTt), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.OnCommonItemCountRefresh, this.DTt)
     }
     Cde() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveCommonItem, this.LTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountRefresh, this.DTt)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnRemoveCommonItem, this.LTt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountRefresh, this.DTt)
     }
     Refresh(e, t, i) {
         this.ETt = e;
         var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
-        e && (this.SetTextureByPath(e.IconSmall, this.GetTexture(2)), e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ETt), this.GetText(3).SetText("" + e))
+        e && (this.SetTextureByPath(e.IconSmall, this.GetTexture(2)), e = ModelManager_1.ModelManager
+            .InventoryModel.GetItemCountByConfigId(this.ETt), this.GetText(3)
+            .SetText("" + e))
     }
     Jbi() {
         var e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ETt);
-        this.GetText(3).SetText("" + e)
+        this.GetText(3)
+            .SetText("" + e)
     }
 }
 exports.FishingNormalTechCostItem = FishingNormalTechCostItem;

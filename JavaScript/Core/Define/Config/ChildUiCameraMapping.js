@@ -30,25 +30,31 @@ class ChildUiCameraMapping {
         return this.bodytargettype()
     }
     get BodyCameraSettingsNameMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.bodycamerasettingsnamemapLength(), this.bodycamerasettingsnamemapKey, this.bodycamerasettingsnamemapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.bodycamerasettingsnamemapLength(), this
+            .bodycamerasettingsnamemapKey, this.bodycamerasettingsnamemapValue, this)
     }
     bodycamerasettingsnamemapKey(t) {
-        return this.bodycamerasettingsnamemap(t)?.key()
+        return this.bodycamerasettingsnamemap(t)
+            ?.key()
     }
     bodycamerasettingsnamemapValue(t) {
-        return this.bodycamerasettingsnamemap(t)?.value()
+        return this.bodycamerasettingsnamemap(t)
+            ?.value()
     }
     get DefaultCameraBlendName() {
         return this.defaultcamerablendname()
     }
     get UiCameraBlendNameMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.uicamerablendnamemapLength(), this.uicamerablendnamemapKey, this.uicamerablendnamemapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.uicamerablendnamemapLength(), this.uicamerablendnamemapKey,
+            this.uicamerablendnamemapValue, this)
     }
     uicamerablendnamemapKey(t) {
-        return this.uicamerablendnamemap(t)?.key()
+        return this.uicamerablendnamemap(t)
+            ?.key()
     }
     uicamerablendnamemapValue(t) {
-        return this.uicamerablendnamemap(t)?.value()
+        return this.uicamerablendnamemap(t)
+            ?.value()
     }
     get UiCameraDelayTime() {
         return this.uicameradelaytime()
@@ -57,7 +63,8 @@ class ChildUiCameraMapping {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsChildUiCameraMapping(t, e) {
-        return (e || new ChildUiCameraMapping).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChildUiCameraMapping)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -66,12 +73,14 @@ class ChildUiCameraMapping {
     viewname(t) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     defaultuicamerasettingsname(t) {
         var e = this.J7.__offset(this.z7, 8),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     ischeckspecialstate() {
         var t = this.J7.__offset(this.z7, 10);
@@ -80,7 +89,8 @@ class ChildUiCameraMapping {
     specialstatecamerasettingname(t) {
         var e = this.J7.__offset(this.z7, 12),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     bplayloadingcameraanimation() {
         var t = this.J7.__offset(this.z7, 14);
@@ -95,7 +105,8 @@ class ChildUiCameraMapping {
     }
     bodycamerasettingsnamemap(t, e) {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (e || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicStringString_1.DicStringString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     bodycamerasettingsnamemapLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -104,14 +115,16 @@ class ChildUiCameraMapping {
     defaultcamerablendname(t) {
         var e = this.J7.__offset(this.z7, 20),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     GetUicamerablendnamemapAt(t, e) {
         return this.uicamerablendnamemap(t)
     }
     uicamerablendnamemap(t, e) {
         var i = this.J7.__offset(this.z7, 22);
-        return i ? (e || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicStringString_1.DicStringString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     uicamerablendnamemapLength() {
         var t = this.J7.__offset(this.z7, 22);

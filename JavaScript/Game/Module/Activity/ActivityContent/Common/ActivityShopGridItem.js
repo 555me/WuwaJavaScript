@@ -14,7 +14,8 @@ class ActivityShopGridItem extends PayShopItem_1.PayShopItem {
         super.OnStart(), this.SetExtraFunction(this.b2a), this.SetRedDotState(!1)
     }
     Refresh(t, o, e) {
-        t instanceof PayShopGoods_1.PayShopGoods && (super.Refresh(t, o, e), this.SetNewFlagState(t.GetIfNeedRemind()))
+        t instanceof PayShopGoods_1.PayShopGoods && (super.Refresh(t, o, e), this.SetNewFlagState(t
+            .GetIfNeedRemind()))
     }
 }
 exports.ActivityShopGridItem = ActivityShopGridItem;

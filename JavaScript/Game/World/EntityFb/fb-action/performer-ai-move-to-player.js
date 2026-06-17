@@ -11,10 +11,12 @@ class PerformerAiMoveToPlayer {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsPerformerAiMoveToPlayer(e, r) {
-        return (r || new PerformerAiMoveToPlayer).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new PerformerAiMoveToPlayer)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPerformerAiMoveToPlayer(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new PerformerAiMoveToPlayer).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new PerformerAiMoveToPlayer)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class PerformerAiMoveToPlayer {
         return e.endObject()
     }
     static createPerformerAiMoveToPlayer(e, r) {
-        return PerformerAiMoveToPlayer.startPerformerAiMoveToPlayer(e), PerformerAiMoveToPlayer.addType(e, r), PerformerAiMoveToPlayer.endPerformerAiMoveToPlayer(e)
+        return PerformerAiMoveToPlayer.startPerformerAiMoveToPlayer(e), PerformerAiMoveToPlayer.addType(e, r),
+            PerformerAiMoveToPlayer.endPerformerAiMoveToPlayer(e)
     }
 }
 exports.PerformerAiMoveToPlayer = PerformerAiMoveToPlayer;

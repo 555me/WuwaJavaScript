@@ -26,7 +26,10 @@ class BuildingMapShowRoleModule extends UiPanelBase_1.UiPanelBase {
     }
     GetRoleTextureList() {
         var e = [];
-        return e.push(this.GetTexture(0)), e.push(this.GetTexture(1)), e.push(this.GetTexture(2)), e.push(this.GetTexture(3)), e.push(this.GetTexture(4)), e.push(this.GetTexture(5)), e.push(this.GetTexture(6)), e.push(this.GetTexture(7)), e.push(this.GetTexture(8)), e.push(this.GetTexture(9)), e.push(this.GetTexture(10)), e.push(this.GetTexture(11)), e.push(this.GetTexture(12)), e
+        return e.push(this.GetTexture(0)), e.push(this.GetTexture(1)), e.push(this.GetTexture(2)), e.push(this
+            .GetTexture(3)), e.push(this.GetTexture(4)), e.push(this.GetTexture(5)), e.push(this.GetTexture(
+            6)), e.push(this.GetTexture(7)), e.push(this.GetTexture(8)), e.push(this.GetTexture(9)), e.push(
+            this.GetTexture(10)), e.push(this.GetTexture(11)), e.push(this.GetTexture(12)), e
     }
     async OnBeforeStartAsync() {
         var e = this.GetRoleTextureList(),

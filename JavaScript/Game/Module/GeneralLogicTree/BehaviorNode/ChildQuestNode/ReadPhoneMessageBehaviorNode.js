@@ -16,7 +16,9 @@ class ReadPhoneMessageBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBa
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && (e = e.Condition).Type === IQuest_1.EChildQuest.ReadPhoneMessage && !!e.PhoneMessageId && (this.ATf = e.PhoneMessageId, !0)
+        return !!super.OnCreate(e) && (e = e.Condition)
+            .Type === IQuest_1.EChildQuest.ReadPhoneMessage && !!e.PhoneMessageId && (this.ATf = e
+                .PhoneMessageId, !0)
     }
     OnStart() {
         this.QXt = !1
@@ -25,10 +27,12 @@ class ReadPhoneMessageBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBa
         super.OnDestroy()
     }
     AddEventsOnChildQuestStart() {
-        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgReadProgressUpdate, this.DTf)
+        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .OnPhoneMsgReadProgressUpdate, this.DTf)
     }
     RemoveEventsOnChildQuestEnd() {
-        super.RemoveEventsOnChildQuestEnd(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgReadProgressUpdate, this.DTf)
+        super.RemoveEventsOnChildQuestEnd(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .OnPhoneMsgReadProgressUpdate, this.DTf)
     }
 }
 exports.ReadPhoneMessageBehaviorNode = ReadPhoneMessageBehaviorNode;

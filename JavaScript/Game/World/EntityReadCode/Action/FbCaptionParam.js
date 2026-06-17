@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCaptionParam = void 0;
 class FbCaptionParam {
     constructor(t) {
-        this.FbDataInternal = t, this.Dgh = !1, this.Bgh = 0, this.SCh = !1, this.MCh = 0, this.qgh = !1, this.kgh = 0
+        this.FbDataInternal = t, this.Dgh = !1, this.Bgh = 0, this.SCh = !1, this.MCh = 0, this.qgh = !1, this.kgh =
+            0
     }
     static Create(t) {
         if (t) return new FbCaptionParam(t)

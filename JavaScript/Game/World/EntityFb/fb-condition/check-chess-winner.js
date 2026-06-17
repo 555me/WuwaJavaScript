@@ -11,10 +11,12 @@ class CheckChessWinner {
         return this.bb_pos = e, this.bb = s, this
     }
     static getRootAsCheckChessWinner(e, s) {
-        return (s || new CheckChessWinner).__init(e.readInt32(e.position()) + e.position(), e)
+        return (s || new CheckChessWinner)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckChessWinner(e, s) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CheckChessWinner).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CheckChessWinner)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class CheckChessWinner {
         return e.endObject()
     }
     static createCheckChessWinner(e, s, t, i) {
-        return CheckChessWinner.startCheckChessWinner(e), CheckChessWinner.addType(e, s), CheckChessWinner.addChessboardId(e, t), CheckChessWinner.addWinner(e, i), CheckChessWinner.endCheckChessWinner(e)
+        return CheckChessWinner.startCheckChessWinner(e), CheckChessWinner.addType(e, s), CheckChessWinner
+            .addChessboardId(e, t), CheckChessWinner.addWinner(e, i), CheckChessWinner.endCheckChessWinner(e)
     }
 }
 exports.CheckChessWinner = CheckChessWinner;

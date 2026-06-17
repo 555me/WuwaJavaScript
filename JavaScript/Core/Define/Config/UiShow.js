@@ -129,22 +129,26 @@ class UiShow {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsUiShow(t, i) {
-        return (i || new UiShow).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new UiShow)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     viewname(t) {
         var i = this.J7.__offset(this.z7, 4),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     memorymoduletag(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     type(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     loadasync() {
         var t = this.J7.__offset(this.z7, 10);
@@ -160,7 +164,8 @@ class UiShow {
     obstructui(t, i) {
         var e = this.J7.__offset(this.z7, 14),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     obstructuiLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -169,37 +174,44 @@ class UiShow {
     effectstart(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     effectbone(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     montagestart(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     audioevent(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     openaudioevent(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     loopaudioevent(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     closeaudioevent(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     keeploopevent() {
         var t = this.J7.__offset(this.z7, 30);
@@ -236,7 +248,8 @@ class UiShow {
     scenepointtag(t) {
         var i = this.J7.__offset(this.z7, 46),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     needgc() {
         var t = this.J7.__offset(this.z7, 48);
@@ -253,12 +266,14 @@ class UiShow {
     commonpopbgkey(t) {
         var i = this.J7.__offset(this.z7, 54),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     scenepath(t) {
         var i = this.J7.__offset(this.z7, 56),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetExtrascenepathAt(t) {
         return this.extrascenepath(t)
@@ -266,7 +281,8 @@ class UiShow {
     extrascenepath(t, i) {
         var e = this.J7.__offset(this.z7, 58),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     extrascenepathLength() {
         var t = this.J7.__offset(this.z7, 58);
@@ -278,11 +294,13 @@ class UiShow {
     }
     startblackscreen(t) {
         var i = this.J7.__offset(this.z7, 62);
-        return i ? (t || new BlackScreen_1.BlackScreen).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new BlackScreen_1.BlackScreen)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     closeblackscreen(t) {
         var i = this.J7.__offset(this.z7, 64);
-        return i ? (t || new BlackScreen_1.BlackScreen).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new BlackScreen_1.BlackScreen)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     skipanim() {
         var t = this.J7.__offset(this.z7, 66);
@@ -295,7 +313,8 @@ class UiShow {
     audiofilter(t) {
         var i = this.J7.__offset(this.z7, 70),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     allowautomoving() {
         var t = this.J7.__offset(this.z7, 72);

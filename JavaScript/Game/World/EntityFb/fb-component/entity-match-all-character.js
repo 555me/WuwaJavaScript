@@ -11,10 +11,12 @@ class EntityMatchAllCharacter {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsEntityMatchAllCharacter(t, a) {
-        return (a || new EntityMatchAllCharacter).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new EntityMatchAllCharacter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityMatchAllCharacter(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new EntityMatchAllCharacter).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new EntityMatchAllCharacter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class EntityMatchAllCharacter {
         return t.endObject()
     }
     static createEntityMatchAllCharacter(t, a) {
-        return EntityMatchAllCharacter.startEntityMatchAllCharacter(t), EntityMatchAllCharacter.addType(t, a), EntityMatchAllCharacter.endEntityMatchAllCharacter(t)
+        return EntityMatchAllCharacter.startEntityMatchAllCharacter(t), EntityMatchAllCharacter.addType(t, a),
+            EntityMatchAllCharacter.endEntityMatchAllCharacter(t)
     }
 }
 exports.EntityMatchAllCharacter = EntityMatchAllCharacter;

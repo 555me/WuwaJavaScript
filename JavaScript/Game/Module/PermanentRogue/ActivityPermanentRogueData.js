@@ -26,7 +26,9 @@ const RogueResCollectionByIdKey_1 = require("../../../Core/Define/ConfigQuery/Ro
     ]);
 class ActivityPermanentRogueData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.D6c = new Map, this.U6c = new Map, this.B6c = new Map, this.k6c = new Map, this.O6c = new Map, this.q6c = new Map, this.TaskEndTime = 0, this.G6c = new Map, this.Ts1 = new Map, this.tm1 = new Map, this.im1 = new Map, this.rm1 = new Map, this.F6c = 0
+        super(...arguments), this.D6c = new Map, this.U6c = new Map, this.B6c = new Map, this.k6c = new Map,
+            this.O6c = new Map, this.q6c = new Map, this.TaskEndTime = 0, this.G6c = new Map, this.Ts1 =
+            new Map, this.tm1 = new Map, this.im1 = new Map, this.rm1 = new Map, this.F6c = 0
     }
     GetExDataFinishShowState() {
         if (!this.GetPreGuideQuestFinishState()) return !1;
@@ -40,17 +42,23 @@ class ActivityPermanentRogueData extends ActivityData_1.ActivityBaseData {
     }
     GetExDataRedPointShowState() {
         var e, t;
-        return !(!this.GetPreGuideQuestFinishState() || !this.CheckAllRightSideRedDot() && (e = ModelManager_1.ModelManager.ActivityPermanentRogueModel, t = this.GetNewSeasonId(), !e.CheckAllTaskRedDot()) && !e.CheckShopRedDot(t))
+        return !(!this.GetPreGuideQuestFinishState() || !this.CheckAllRightSideRedDot() && (e = ModelManager_1
+            .ModelManager.ActivityPermanentRogueModel, t = this.GetNewSeasonId(), !e
+            .CheckAllTaskRedDot()) && !e.CheckShopRedDot(t))
     }
     GetFirstCheckRedDotState(e) {
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, e, 0, 0)
     }
     SaveFirstCheckRedDotState(e) {
-        return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, e, 0, 0) || (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, e, 0, 0, 1), !1)
+        return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, e, 0, 0) || (
+            ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, e, 0, 0, 1), !1)
     }
     CheckAllRightSideRedDot() {
         var e, t;
-        return !!(this.GetPreGuideQuestFinishState() && (e = this.GetNewSeasonId(), (t = ModelManager_1.ModelManager.ActivityPermanentRogueModel).CheckSkillTreeRedDot(e) || t.CheckIllustratedRedDot() || t.CheckEndingAwardRedDot(e) || t.CheckDungeonRedDot(e)))
+        return !!(this.GetPreGuideQuestFinishState() && (e = this.GetNewSeasonId(), (t = ModelManager_1
+                .ModelManager.ActivityPermanentRogueModel)
+            .CheckSkillTreeRedDot(e) || t.CheckIllustratedRedDot() || t.CheckEndingAwardRedDot(e) || t
+            .CheckDungeonRedDot(e)))
     }
     IsIllustratedReward() {
         for (const e of this.U6c)
@@ -87,49 +95,62 @@ class ActivityPermanentRogueData extends ActivityData_1.ActivityBaseData {
         0 === this.B6c.size && this.H6c();
         for (const o of Object.keys(e.$Bc.vhc)) {
             var t = Number(o),
-                t = (this.U6c.set(t, e.$Bc.vhc[o]), RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(t));
+                t = (this.U6c.set(t, e.$Bc.vhc[o]), RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey
+                    .GetConfig(t));
             0 === t.Type ? this.$6c(Number(o)) : 1 === t.Type ? this.W6c(Number(o)) : this.Q6c(Number(o))
         }
     }
     H6c() {
         var e = RogueResThemeAll_1.configRogueResThemeAll.GetConfigList();
-        if (this.B6c.set(ALL_SEASON_ID, new Set), this.k6c.set(ALL_SEASON_ID, new Set), this.O6c.set(ALL_SEASON_ID, new Set), e)
-            for (const t of e) this.B6c.set(t.Id, new Set), this.k6c.set(t.Id, new Set), this.O6c.set(t.Id, new Set)
+        if (this.B6c.set(ALL_SEASON_ID, new Set), this.k6c.set(ALL_SEASON_ID, new Set), this.O6c.set(
+                ALL_SEASON_ID, new Set), e)
+            for (const t of e) this.B6c.set(t.Id, new Set), this.k6c.set(t.Id, new Set), this.O6c.set(t.Id,
+                new Set)
     }
     $6c(e) {
-        this.B6c.get(ALL_SEASON_ID).add(e);
+        this.B6c.get(ALL_SEASON_ID)
+            .add(e);
         var t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e),
             o = RogueResCollectionRuleById_1.configRogueResCollectionRuleById.GetConfig(t.RuleId),
             r = !o || 2 === o.Type;
         for (const i of this.B6c) {
             var s = i[0];
-            r ? o && o.Seasons.includes(s) || this.B6c.get(s).add(e) : o && o.Seasons.includes(s) && this.B6c.get(s).add(e)
+            r ? o && o.Seasons.includes(s) || this.B6c.get(s)
+                .add(e) : o && o.Seasons.includes(s) && this.B6c.get(s)
+                .add(e)
         }
     }
     W6c(e) {
-        this.k6c.get(ALL_SEASON_ID).add(e);
+        this.k6c.get(ALL_SEASON_ID)
+            .add(e);
         var t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e),
             o = RogueResCollectionRuleById_1.configRogueResCollectionRuleById.GetConfig(t.RuleId),
             r = !o || 2 === o.Type;
         for (const i of this.k6c) {
             var s = i[0];
-            r ? o && o.Seasons.includes(s) || this.k6c.get(s).add(e) : o && o.Seasons.includes(s) && this.k6c.get(s).add(e)
+            r ? o && o.Seasons.includes(s) || this.k6c.get(s)
+                .add(e) : o && o.Seasons.includes(s) && this.k6c.get(s)
+                .add(e)
         }
     }
     Q6c(e) {
-        this.O6c.get(ALL_SEASON_ID).add(e);
+        this.O6c.get(ALL_SEASON_ID)
+            .add(e);
         var t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e),
             o = RogueResCollectionRuleById_1.configRogueResCollectionRuleById.GetConfig(t.RuleId),
             r = !o || 2 === o.Type;
         for (const i of this.O6c) {
             var s = i[0];
-            r ? o && o.Seasons.includes(s) || this.O6c.get(s).add(e) : o && o.Seasons.includes(s) && this.O6c.get(s).add(e)
+            r ? o && o.Seasons.includes(s) || this.O6c.get(s)
+                .add(e) : o && o.Seasons.includes(s) && this.O6c.get(s)
+                .add(e)
         }
     }
     UpdateIllustrateState(e) {
         for (const o of Object.keys(e.vhc)) {
             var t = Number(o),
-                t = (this.U6c.set(t, e.vhc[o]), RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(t));
+                t = (this.U6c.set(t, e.vhc[o]), RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey
+                    .GetConfig(t));
             0 === t.Type ? this.$6c(Number(o)) : 1 === t.Type ? this.W6c(Number(o)) : this.Q6c(Number(o))
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PermanentRogueRewardUpdate)
@@ -177,8 +198,10 @@ class ActivityPermanentRogueData extends ActivityData_1.ActivityBaseData {
                 for (const r of t.TabNames) this.G6c.set(r[0], []);
                 for (const s of e.ONc.Chc) {
                     var o = new RogueTaskData_1.RogueTaskData(s.s5n),
-                        o = (o.Current = s.lMs, o.Target = s.j6n, o.Status = s.H6n, this.q6c.set(s.s5n, o), RogueResTaskById_1.configRogueResTaskById.GetConfig(s.s5n));
-                    this.G6c.get(o.Type).push(s.s5n)
+                        o = (o.Current = s.lMs, o.Target = s.j6n, o.Status = s.H6n, this.q6c.set(s.s5n, o),
+                            RogueResTaskById_1.configRogueResTaskById.GetConfig(s.s5n));
+                    this.G6c.get(o.Type)
+                        .push(s.s5n)
                 }
             }
         }
@@ -193,14 +216,19 @@ class ActivityPermanentRogueData extends ActivityData_1.ActivityBaseData {
         return this.F6c
     }
     SetTaskRewardGot(e) {
-        this.q6c.get(e) && (this.q6c.get(e).Status = Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken)
+        this.q6c.get(e) && (this.q6c.get(e)
+            .Status = Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken)
     }
     UpdateTaskNotify(e) {
         if (e.ONc) {
             for (const o of e.ONc.Chc) {
                 var t = new RogueTaskData_1.RogueTaskData(o.s5n),
-                    t = (t.Current = o.lMs, t.Target = o.j6n, t.Status = o.H6n, this.q6c.set(o.s5n, t), RogueResTaskById_1.configRogueResTaskById.GetConfig(o.s5n).Type);
-                this.G6c.get(t).includes(o.s5n) || this.G6c.get(t).push(o.s5n)
+                    t = (t.Current = o.lMs, t.Target = o.j6n, t.Status = o.H6n, this.q6c.set(o.s5n, t),
+                        RogueResTaskById_1.configRogueResTaskById.GetConfig(o.s5n)
+                        .Type);
+                this.G6c.get(t)
+                    .includes(o.s5n) || this.G6c.get(t)
+                    .push(o.s5n)
             }
             0 !== e.ONc.qNc && (this.F6c = e.ONc.qNc)
         }
@@ -209,13 +237,17 @@ class ActivityPermanentRogueData extends ActivityData_1.ActivityBaseData {
     bs1(e) {
         for (const t of e) {
             this.Ts1.get(t.UHn) || this.Ts1.set(t.UHn, new Set);
-            for (const o of t.dhc) this.Ts1.get(t.UHn)?.add(o);
+            for (const o of t.dhc) this.Ts1.get(t.UHn)
+                ?.add(o);
             this.tm1.get(t.UHn) || this.tm1.set(t.UHn, []);
-            for (const r of t.mhc) this.tm1.get(t.UHn).includes(r.s5n) || (this.tm1.get(t.UHn)?.push(r.s5n), this.om1(r))
+            for (const r of t.mhc) this.tm1.get(t.UHn)
+                .includes(r.s5n) || (this.tm1.get(t.UHn)
+                    ?.push(r.s5n), this.om1(r))
         }
     }
     GetEndingReachedById(e, t) {
-        return this.Ts1.get(e)?.has(t) ?? !1
+        return this.Ts1.get(e)
+            ?.has(t) ?? !1
     }
     UpdateEndingAward(e) {
         var t = this.im1.get(e);
@@ -225,18 +257,24 @@ class ActivityPermanentRogueData extends ActivityData_1.ActivityBaseData {
         var t = new Set;
         for (const s of e.dhc) {
             var o = RogueResEndById_1.configRogueResEndById.GetConfig(s);
-            this.Ts1.get(o.SeasonId) || this.Ts1.set(o.SeasonId, new Set), this.Ts1.get(o.SeasonId)?.add(s)
+            this.Ts1.get(o.SeasonId) || this.Ts1.set(o.SeasonId, new Set), this.Ts1.get(o.SeasonId)
+                ?.add(s)
         }
         for (const i of e.mhc) {
             var r = RogueResEndAwardById_1.configRogueResEndAwardById.GetConfig(i.s5n);
-            t.add(r.SeasonId), this.tm1.get(r.SeasonId) || this.tm1.set(r.SeasonId, []), this.tm1.get(r.SeasonId).includes(i.s5n) || this.tm1.get(r.SeasonId)?.push(i.s5n), this.om1(i)
+            t.add(r.SeasonId), this.tm1.get(r.SeasonId) || this.tm1.set(r.SeasonId, []), this.tm1.get(r
+                    .SeasonId)
+                .includes(i.s5n) || this.tm1.get(r.SeasonId)
+                ?.push(i.s5n), this.om1(i)
         }
-        for (const n of t) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PermanentRogueSeasonRedDotUpdate, n)
+        for (const n of t) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .PermanentRogueSeasonRedDotUpdate, n)
     }
     om1(e) {
         let t = this.im1.get(e.s5n);
         var o = 1 === taskStateToRewardState.get(e.H6n) ? "Moonfiesta_AwardGet" : "Moonfiesta_Underway";
-        if (t) t.NameTextArgs = [e.lMs + "/" + e.j6n], t.RewardState = taskStateToRewardState.get(e.H6n), t.RewardButtonTextId = o;
+        if (t) t.NameTextArgs = [e.lMs + "/" + e.j6n], t.RewardState = taskStateToRewardState.get(e.H6n), t
+            .RewardButtonTextId = o;
         else {
             const r = RogueResEndAwardById_1.configRogueResEndAwardById.GetConfig(e.s5n);
             t = {
@@ -247,7 +285,8 @@ class ActivityPermanentRogueData extends ActivityData_1.ActivityBaseData {
                 RewardList: this.GetPreviewReward(r.Award),
                 RewardState: taskStateToRewardState.get(e.H6n),
                 ClickFunction: () => {
-                    ActivityPermanentRogueController_1.ActivityPermanentRogueController.RequestRogueResEndingReward(r.SeasonId, e.s5n, r.Index)
+                    ActivityPermanentRogueController_1.ActivityPermanentRogueController
+                        .RequestRogueResEndingReward(r.SeasonId, e.s5n, r.Index)
                 },
                 RewardButtonTextId: o
             }
@@ -272,7 +311,8 @@ class ActivityPermanentRogueData extends ActivityData_1.ActivityBaseData {
     }
     UpgradeSkill(e, t) {
         var o = RogueResTalentTreeById_1.configRogueResTalentTreeById.GetConfig(e);
-        this.GetSeasonDataById(o.SeasonId).Mqs[e] = t
+        this.GetSeasonDataById(o.SeasonId)
+            .Mqs[e] = t
     }
 }
 exports.ActivityPermanentRogueData = ActivityPermanentRogueData;

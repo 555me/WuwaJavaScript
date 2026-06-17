@@ -15,7 +15,10 @@ class SceneBattleInteractPool {
         return this.Ljo(UE.TraceSphereElement.StaticClass(), this.Ujo, e)
     }
     static Ljo(e, t, a, r = !1) {
-        return 0 < t.length ? (t = t.pop()).SetTraceTypeQuery(a) : ((t = UE.NewObject(e)).WorldContextObject = GlobalData_1.GlobalData.World, t.SetTraceTypeQuery(a), t.bTraceComplex = !1, t.bIgnoreSelf = !0), t.bIsSingle = r, t
+        return 0 < t.length ? (t = t.pop())
+            .SetTraceTypeQuery(a) : ((t = UE.NewObject(e))
+                .WorldContextObject = GlobalData_1.GlobalData.World, t.SetTraceTypeQuery(a), t.bTraceComplex = !1, t
+                .bIgnoreSelf = !0), t.bIsSingle = r, t
     }
     static RecycleTraceCapsuleElement(e) {
         e && (e.ClearCacheData(), this.SU1.push(e))
@@ -29,5 +32,6 @@ class SceneBattleInteractPool {
     static Clear() {
         this.SU1.length = 0, this.Rjo.length = 0, this.Ujo.length = 0
     }
-}(exports.SceneBattleInteractPool = SceneBattleInteractPool).SU1 = new Array, SceneBattleInteractPool.Rjo = new Array, SceneBattleInteractPool.Ujo = new Array;
+}(exports.SceneBattleInteractPool = SceneBattleInteractPool)
+.SU1 = new Array, SceneBattleInteractPool.Rjo = new Array, SceneBattleInteractPool.Ujo = new Array;
 //# sourceMappingURL=SceneBattleInteractPool.js.map

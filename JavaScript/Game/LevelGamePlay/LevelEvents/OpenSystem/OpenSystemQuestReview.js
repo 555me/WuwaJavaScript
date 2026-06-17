@@ -9,7 +9,8 @@ class OpenSystemQuestReviewMainView extends OpenSystemBase_1.OpenSystemBase {
         return "QuestReviewMainView"
     }
     async ExecuteOpenView(e, s) {
-        return !!e.BoardId && ControllerHolder_1.ControllerHolder.QuestReviewController.OpenQuestReviewAsync(e.BoardId, !1)
+        return !!e.BoardId && ControllerHolder_1.ControllerHolder.QuestReviewController.OpenQuestReviewAsync(e
+            .BoardId, !1)
     }
 }
 exports.OpenSystemQuestReviewMainView = OpenSystemQuestReviewMainView;
@@ -18,7 +19,8 @@ class OpenSystemQuestReviewTipsView extends OpenSystemBase_1.OpenSystemBase {
         return "QuestReviewTipsView"
     }
     async ExecuteOpenView(e, s) {
-        return !!e.BoardId && ControllerHolder_1.ControllerHolder.QuestReviewController.OpenQuestReviewTipsViewAsync(e.BoardId, e.PlotReviewJumpTipsNodeId ?? 0)
+        return !!e.BoardId && ControllerHolder_1.ControllerHolder.QuestReviewController
+            .OpenQuestReviewTipsViewAsync(e.BoardId, e.PlotReviewJumpTipsNodeId ?? 0)
     }
 }
 exports.OpenSystemQuestReviewTipsView = OpenSystemQuestReviewTipsView;

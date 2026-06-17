@@ -11,10 +11,12 @@ class EnableSkillOperation {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEnableSkillOperation(t, e) {
-        return (e || new EnableSkillOperation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EnableSkillOperation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnableSkillOperation(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EnableSkillOperation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EnableSkillOperation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class EnableSkillOperation {
         return t.endObject()
     }
     static createEnableSkillOperation(t, e) {
-        return EnableSkillOperation.startEnableSkillOperation(t), EnableSkillOperation.addType(t, e), EnableSkillOperation.endEnableSkillOperation(t)
+        return EnableSkillOperation.startEnableSkillOperation(t), EnableSkillOperation.addType(t, e),
+            EnableSkillOperation.endEnableSkillOperation(t)
     }
 }
 exports.EnableSkillOperation = EnableSkillOperation;

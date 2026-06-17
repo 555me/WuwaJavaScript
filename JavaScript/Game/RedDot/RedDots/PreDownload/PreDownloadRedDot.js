@@ -10,7 +10,8 @@ class RedDotPreDownload extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.PreDownloadStateUpdate]
     }
     OnCheck() {
-        return ModelManager_1.ModelManager.PreDownloadModel.HasClickBtnCheck() && !ModelManager_1.ModelManager.PreDownloadModel.IsComplete()
+        return ModelManager_1.ModelManager.PreDownloadModel.HasClickBtnCheck() && !ModelManager_1.ModelManager
+            .PreDownloadModel.IsComplete()
     }
 }
 exports.RedDotPreDownload = RedDotPreDownload;

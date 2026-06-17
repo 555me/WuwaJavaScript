@@ -8,17 +8,23 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     PinballSettleResultStrategyBase_1 = require("./PinballSettleResultStrategyBase");
 class PinballSettleResultDailyStrategy extends PinballSettleResultStrategyBase_1.PinballSettleResultStrategyBase {
     GetIsNeedRewardView() {
-        return this.Context.GetOpenParam().IsWin
+        return this.Context.GetOpenParam()
+            .IsWin
     }
     GetIsNeedDialogView() {
-        return !this.Context.GetOpenParam().IsWin
+        return !this.Context.GetOpenParam()
+            .IsWin
     }
     GetIsNeedFailTipsView() {
-        return !this.Context.GetOpenParam().IsWin
+        return !this.Context.GetOpenParam()
+            .IsWin
     }
     RefreshRewards() {
         var e;
-        this.Context.GetOpenParam().IsWin && (e = ModelManager_1.ModelManager.PinballModel.ActivityData.GetCurDailyRewardDropId(), e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e), this.Context.ShowRewards(e))
+        this.Context.GetOpenParam()
+            .IsWin && (e = ModelManager_1.ModelManager.PinballModel.ActivityData.GetCurDailyRewardDropId(), e =
+                ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e), this.Context
+                .ShowRewards(e))
     }
     RefreshButtons() {
         this.Context.BindRestartButton(), this.Context.BindBackButton()
@@ -27,7 +33,9 @@ class PinballSettleResultDailyStrategy extends PinballSettleResultStrategyBase_1
         this.Context.GetNeedAdjustFormation() ? this.OpenFormationView() : this.RestartImmediate(), e()
     }
     OnClickBtnBack(e) {
-        this.Context.GetOpenParam().IsWin ? this.OpenMainRootView() : ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenDailyLevelView(!0), e()
+        this.Context.GetOpenParam()
+            .IsWin ? this.OpenMainRootView() : ActivityControllerHolder_1.ActivityControllerHolder
+            .PinballController.OpenDailyLevelView(!0), e()
     }
 }
 exports.PinballSettleResultDailyStrategy = PinballSettleResultDailyStrategy;

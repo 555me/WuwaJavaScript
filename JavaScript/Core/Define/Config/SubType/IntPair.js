@@ -16,7 +16,8 @@ class IntPair {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsIntPair(t, i) {
-        return (i || new IntPair).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new IntPair)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     item1() {
         var t = this.J7.__offset(this.z7, 4);

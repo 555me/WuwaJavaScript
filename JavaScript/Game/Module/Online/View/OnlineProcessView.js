@@ -20,24 +20,32 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class OnlineProcessView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.H8t = void 0, this.j8t = void 0, this.W8t = void 0, this.K8t = void 0, this.Q8t = void 0, this.X8t = void 0, this.$8t = void 0, this.Y8t = void 0, this.g8t = void 0, this.gLt = void 0, this.PA0 = () => {
-            var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData?.ThirdPartyUserId;
-            e && "" !== e && ControllerHolder_1.ControllerHolder.KuroSdkController.OpenProfileCard(e)
-        }, this.J8t = (e, t, i) => {
-            t = new PersonalOptionItem_1.PersonalOptionItem(t);
-            return t.Refresh(e, !1, i), 1 === e ? this.j8t = t : 2 === e ? this.W8t = t : 3 === e ? this.K8t = t : 4 === e ? this.Q8t = t : 5 === e ? this.X8t = t : 12 === e ? this.$8t = t : 13 === e && (this.Y8t = t), {
-                Key: i,
-                Value: t
+        super(...arguments), this.H8t = void 0, this.j8t = void 0, this.W8t = void 0, this.K8t = void 0, this
+            .Q8t = void 0, this.X8t = void 0, this.$8t = void 0, this.Y8t = void 0, this.g8t = void 0, this
+            .gLt = void 0, this.PA0 = () => {
+                var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData?.ThirdPartyUserId;
+                e && "" !== e && ControllerHolder_1.ControllerHolder.KuroSdkController.OpenProfileCard(e)
+            }, this.J8t = (e, t, i) => {
+                t = new PersonalOptionItem_1.PersonalOptionItem(t);
+                return t.Refresh(e, !1, i), 1 === e ? this.j8t = t : 2 === e ? this.W8t = t : 3 === e ? this
+                    .K8t = t : 4 === e ? this.Q8t = t : 5 === e ? this.X8t = t : 12 === e ? this.$8t = t :
+                    13 === e && (this.Y8t = t), {
+                        Key: i,
+                        Value: t
+                    }
+            }, this.Byt = e => {
+                this.j8t.GetRootItem()
+                    .SetUIActive(!1), this.W8t.GetRootItem()
+                    .SetUIActive(!1);
+                var t = ModelManager_1.ModelManager.OnlineModel.CachePlayerData;
+                e === t?.PlayerId && ModelManager_1.ModelManager.ChatModel.IsInMute(t.PlayerId), this
+                    .RefreshMute()
+            }, this.Z8t = () => {
+                UiManager_1.UiManager.CloseView("OnlineProcessView"), ChatController_1.ChatController
+                    .OpenFriendChat(ModelManager_1.ModelManager.OnlineModel.CachePlayerData.PlayerId)
+            }, this.e9t = () => {
+                ModelManager_1.ModelManager.OnlineModel.CachePlayerData ? this.t9t() : this.CloseMe()
             }
-        }, this.Byt = e => {
-            this.j8t.GetRootItem().SetUIActive(!1), this.W8t.GetRootItem().SetUIActive(!1);
-            var t = ModelManager_1.ModelManager.OnlineModel.CachePlayerData;
-            e === t?.PlayerId && ModelManager_1.ModelManager.ChatModel.IsInMute(t.PlayerId), this.RefreshMute()
-        }, this.Z8t = () => {
-            UiManager_1.UiManager.CloseView("OnlineProcessView"), ChatController_1.ChatController.OpenFriendChat(ModelManager_1.ModelManager.OnlineModel.CachePlayerData.PlayerId)
-        }, this.e9t = () => {
-            ModelManager_1.ModelManager.OnlineModel.CachePlayerData ? this.t9t() : this.CloseMe()
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -67,39 +75,56 @@ class OnlineProcessView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.gLt = new PlayerTitleItem_1.PlayerTitleItem, await this.gLt.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())
+        this.gLt = new PlayerTitleItem_1.PlayerTitleItem, await this.gLt.CreateThenShowByActorAsync(this
+            .GetItem(14)
+            .GetOwner())
     }
     OnStart() {
-        this.g8t = new PlayerHeadItem_1.PlayerHeadItem(this.GetItem(0).GetOwner()), this.GetText(4).SetText(""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "OnlineProcessTitle"), this.i9t(), this.t9t()
+        this.g8t = new PlayerHeadItem_1.PlayerHeadItem(this.GetItem(0)
+                .GetOwner()), this.GetText(4)
+            .SetText(""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "OnlineProcessTitle"), this
+            .i9t(), this.t9t()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateFriendViewShow, this.e9t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddMutePlayer, this.Byt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveMutePlayer, this.Byt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateFriendViewShow, this.e9t), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnAddMutePlayer, this.Byt), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnRemoveMutePlayer, this.Byt)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateFriendViewShow, this.e9t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddMutePlayer, this.Byt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveMutePlayer, this.Byt)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateFriendViewShow, this.e9t), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnAddMutePlayer, this.Byt), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.OnRemoveMutePlayer, this.Byt)
     }
     i9t() {
-        this.H8t && this.H8t.ClearChildren(), this.H8t = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(9), this.J8t), this.H8t.RebuildLayoutByDataNew(this.o9t())
+        this.H8t && this.H8t.ClearChildren(), this.H8t = new GenericLayoutNew_1.GenericLayoutNew(this
+            .GetGridLayout(9), this.J8t), this.H8t.RebuildLayoutByDataNew(this.o9t())
     }
     o9t() {
         var e = [];
-        for (const t of ConfigManager_1.ConfigManager.FriendConfig.GetProcessViewFunctionList()) 12 === t && !ModelManager_1.ModelManager.FunctionModel.IsOpen(10060) || e.push(t);
+        for (const t of ConfigManager_1.ConfigManager.FriendConfig.GetProcessViewFunctionList()) 12 === t && !
+            ModelManager_1.ModelManager.FunctionModel.IsOpen(10060) || e.push(t);
         return e
     }
     t9t() {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData;
-        ModelManager_1.ModelManager.FriendModel.SelectedPlayerId = e.PlayerId, ModelManager_1.ModelManager.FriendModel.SetCurrentOperationPlayerId(e.PlayerId), this.w8t(), this.g8t.RefreshByHeadPhotoId(e.HeadId), this.GetText(5).SetText(e.Level.toString()), this.Byt(e.PlayerId)
+        ModelManager_1.ModelManager.FriendModel.SelectedPlayerId = e.PlayerId, ModelManager_1.ModelManager
+            .FriendModel.SetCurrentOperationPlayerId(e.PlayerId), this.w8t(), this.g8t.RefreshByHeadPhotoId(e
+                .HeadId), this.GetText(5)
+            .SetText(e.Level.toString()), this.Byt(e.PlayerId)
     }
     RefreshMute() {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData,
             e = ModelManager_1.ModelManager.ChatModel.IsInMute(e.PlayerId);
-        this.GetItem(8).SetUIActive(e)
+        this.GetItem(8)
+            .SetUIActive(e)
     }
     P5e() {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData,
             t = ModelManager_1.ModelManager.FriendModel.IsMyFriend(e.PlayerId),
             i = this.GetText(2);
-        t && void 0 !== (t = ModelManager_1.ModelManager.FriendModel.GetFriendById(e.PlayerId)?.FriendRemark) && "" !== t ? (i.SetText(`(${t})`), i.useChangeColor = !0) : (i.SetText(e?.Name), i.useChangeColor = !1)
+        t && void 0 !== (t = ModelManager_1.ModelManager.FriendModel.GetFriendById(e.PlayerId)
+            ?.FriendRemark) && "" !== t ? (i.SetText(`(${t})`), i.useChangeColor = !0) : (i.SetText(e
+            ?.Name), i.useChangeColor = !1)
     }
     r9t() {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData?.Signature,
@@ -108,7 +133,17 @@ class OnlineProcessView extends UiViewBase_1.UiViewBase {
     }
     Nxa() {
         var e, t;
-        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.OnlineModel.CachePlayerData?.ThirdPartyUserId, this.GetItem(12)?.SetUIActive(e && Info_1.Info.IsPs5Platform()), this.GetButton(18)?.RootUIComp.SetUIActive(e && Info_1.Info.IsXboxPlatform()), t = ModelManager_1.ModelManager.OnlineModel.CachePlayerData.ThirdPartyUserId, e && Info_1.Info.IsPs5Platform() ? this.GetText(13)?.SetText(t) : e && Info_1.Info.IsXboxPlatform() && this.GetText(19)?.SetText(t), this.GetItem(16)?.SetUIActive(!e)) : (this.GetItem(12)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(!1))
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = "" !==
+            ModelManager_1.ModelManager.OnlineModel.CachePlayerData?.ThirdPartyUserId, this.GetItem(12)
+            ?.SetUIActive(e && Info_1.Info.IsPs5Platform()), this.GetButton(18)
+            ?.RootUIComp.SetUIActive(e && Info_1.Info.IsXboxPlatform()), t = ModelManager_1.ModelManager
+            .OnlineModel.CachePlayerData.ThirdPartyUserId, e && Info_1.Info.IsPs5Platform() ? this.GetText(
+                13)
+            ?.SetText(t) : e && Info_1.Info.IsXboxPlatform() && this.GetText(19)
+            ?.SetText(t), this.GetItem(16)
+            ?.SetUIActive(!e)) : (this.GetItem(12)
+            ?.SetUIActive(!1), this.GetItem(16)
+            ?.SetUIActive(!1))
     }
     Gac() {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData;
@@ -116,12 +151,20 @@ class OnlineProcessView extends UiViewBase_1.UiViewBase {
     }
     Drg() {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData;
-        e && (e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e.CurUsingCardId, !1)) && this.SetTextureByPath(e.FunctionViewCardPath, this.GetTexture(17))
+        e && (e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e.CurUsingCardId, !1)) && this
+            .SetTextureByPath(e.FunctionViewCardPath, this.GetTexture(17))
     }
     w8t() {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData,
-            e = (this.P5e(), this.r9t(), this.Nxa(), this.Gac(), this.Drg(), ModelManager_1.ModelManager.FriendModel.IsMyFriend(e.PlayerId));
-        this.Y8t.GetRootItem().SetUIActive(e), this.W8t.GetRootItem().SetUIActive(!1), this.X8t.GetRootItem().SetUIActive(!0), this.K8t.GetRootItem().SetUIActive(!1), this.Q8t.GetRootItem().SetUIActive(e), this.GetButton(6).RootUIComp.SetUIActive(e), this.$8t?.SetActive(!0)
+            e = (this.P5e(), this.r9t(), this.Nxa(), this.Gac(), this.Drg(), ModelManager_1.ModelManager
+                .FriendModel.IsMyFriend(e.PlayerId));
+        this.Y8t.GetRootItem()
+            .SetUIActive(e), this.W8t.GetRootItem()
+            .SetUIActive(!1), this.X8t.GetRootItem()
+            .SetUIActive(!0), this.K8t.GetRootItem()
+            .SetUIActive(!1), this.Q8t.GetRootItem()
+            .SetUIActive(e), this.GetButton(6)
+            .RootUIComp.SetUIActive(e), this.$8t?.SetActive(!0)
     }
     OnBeforeDestroy() {
         this.H8t && (this.H8t.ClearChildren(), this.H8t = void 0)

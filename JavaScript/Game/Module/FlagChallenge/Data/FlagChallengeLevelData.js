@@ -8,7 +8,8 @@ const MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class FlagChallengeLevelData {
     constructor(e) {
-        this.Id = void 0, this.LevelConfig = void 0, this.kaC = void 0, this.Gol = 0, this.qaC = 0, this.Id = e, this.LevelConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(e)
+        this.Id = void 0, this.LevelConfig = void 0, this.kaC = void 0, this.Gol = 0, this.qaC = 0, this.Id = e,
+            this.LevelConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(e)
     }
     get Index() {
         return this.kaC
@@ -47,7 +48,9 @@ class FlagChallengeLevelData {
         return this.LevelConfig.IsHiddenLevel
     }
     IsHidden() {
-        return !!this.IsHiddenLevel() && !ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LevelConfig.ActivityId).IsAllLevelPassWithoutHidden()
+        return !!this.IsHiddenLevel() && !ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this
+                .LevelConfig.ActivityId)
+            .IsAllLevelPassWithoutHidden()
     }
     GetRecommendLevel() {
         return this.LevelConfig.RecommendLevels

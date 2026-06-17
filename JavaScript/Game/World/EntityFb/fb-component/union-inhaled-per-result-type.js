@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionInhaledPerResultType = exports.unionToUnionInhaledPerResultType = exports.UnionInhaledPerResultType = void 0;
+        value: !0
+    }), exports.unionListToUnionInhaledPerResultType = exports.unionToUnionInhaledPerResultType = exports
+    .UnionInhaledPerResultType = void 0;
 const inhaled_change_self_state_js_1 = require("../fb-component/inhaled-change-self-state.js"),
     inhaled_destroy_self_js_1 = require("../fb-component/inhaled-destroy-self.js");
 var UnionInhaledPerResultType;
@@ -30,7 +31,10 @@ function unionListToUnionInhaledPerResultType(e, n, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.InhaledChangeSelfState = 1] = "InhaledChangeSelfState", e[e.InhaledDestroySelf = 2] = "InhaledDestroySelf"
-}(UnionInhaledPerResultType = exports.UnionInhaledPerResultType || (exports.UnionInhaledPerResultType = {})), exports.unionToUnionInhaledPerResultType = unionToUnionInhaledPerResultType, exports.unionListToUnionInhaledPerResultType = unionListToUnionInhaledPerResultType;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.InhaledChangeSelfState = 1] = "InhaledChangeSelfState", e[e.InhaledDestroySelf = 2] =
+        "InhaledDestroySelf"
+}(UnionInhaledPerResultType = exports.UnionInhaledPerResultType || (exports.UnionInhaledPerResultType = {})), exports
+    .unionToUnionInhaledPerResultType = unionToUnionInhaledPerResultType, exports.unionListToUnionInhaledPerResultType =
+    unionListToUnionInhaledPerResultType;
 //# sourceMappingURL=union-inhaled-per-result-type.js.map

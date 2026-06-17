@@ -10,15 +10,16 @@ const UE = require("ue"),
     ArtemisDialogueParentItem_1 = require("./ArtemisDialogueParentItem");
 class ArtemisDialogueBoxPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.pef = void 0, this.s4e = void 0, this.vef = !1, this.Y_c = void 0, this.JYf = !1, this.UiScrollView = void 0, this.W2e = () => {
-            var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = () => this.vef, e
-        }, this.DelayScrollToBotttom = () => {
-            this.Y_c = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                var e = this.JYf ? this.pef?.GetFirstItem() : this.pef?.GetLastItem();
-                e && (this.UiScrollView?.StopMovement(), this.UiScrollView.ScrollTo(e))
-            }, 100)
-        }
+        super(...arguments), this.pef = void 0, this.s4e = void 0, this.vef = !1, this.Y_c = void 0, this
+            .JYf = !1, this.UiScrollView = void 0, this.W2e = () => {
+                var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+                return e.ShowReceivedCallBack = () => this.vef, e
+            }, this.DelayScrollToBotttom = () => {
+                this.Y_c = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                    var e = this.JYf ? this.pef?.GetFirstItem() : this.pef?.GetLastItem();
+                    e && (this.UiScrollView?.StopMovement(), this.UiScrollView.ScrollTo(e))
+                }, 100)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,17 +34,20 @@ class ArtemisDialogueBoxPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         this.pef = new ArtemisDialogueParentItem_1.ArtemisDialogueParentItem;
-        var e = this.GetVerticalLayout(1).GetOwner();
+        var e = this.GetVerticalLayout(1)
+            .GetOwner();
         await this.pef.CreateThenShowByActorAsync(e), this.pef.WaitCallback = this.DelayScrollToBotttom
     }
     OnStart() {
-        this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.W2e), this.UiScrollView = this.GetScrollViewWithScrollbar(0)
+        this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.W2e), this.UiScrollView =
+            this.GetScrollViewWithScrollbar(0)
     }
     OnBeforeDestroy() {
         this.Y_c?.Valid() && (this.Y_c.Remove(), this.Y_c = void 0)
     }
     SetShowRewardItems(e) {
-        this.GetItem(2)?.SetUIActive(e)
+        this.GetItem(2)
+            ?.SetUIActive(e)
     }
     SetRewardItems(e, t) {
         this.vef = t, this.s4e?.SetActive(0 !== e?.length), 0 !== e?.length && this.s4e?.RefreshByData(e)

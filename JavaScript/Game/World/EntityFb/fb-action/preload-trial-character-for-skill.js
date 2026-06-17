@@ -12,10 +12,13 @@ class PreloadTrialCharacterForSkill {
         return this.bb_pos = r, this.bb = t, this
     }
     static getRootAsPreloadTrialCharacterForSkill(r, t) {
-        return (t || new PreloadTrialCharacterForSkill).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new PreloadTrialCharacterForSkill)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsPreloadTrialCharacterForSkill(r, t) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PreloadTrialCharacterForSkill).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new PreloadTrialCharacterForSkill)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     type(r) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class PreloadTrialCharacterForSkill {
     }
     characterGroupNew(r, t) {
         var a = this.bb.__offset(this.bb_pos, 6);
-        return a ? (t || new character_group_new_js_1.CharacterGroupNew).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + a) + 4 * r), this.bb) : void 0
+        return a ? (t || new character_group_new_js_1.CharacterGroupNew)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + a) + 4 * r), this.bb) : void 0
     }
     characterGroupNewLength() {
         var r = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +54,9 @@ class PreloadTrialCharacterForSkill {
         return r.endObject()
     }
     static createPreloadTrialCharacterForSkill(r, t, a) {
-        return PreloadTrialCharacterForSkill.startPreloadTrialCharacterForSkill(r), PreloadTrialCharacterForSkill.addType(r, t), PreloadTrialCharacterForSkill.addCharacterGroupNew(r, a), PreloadTrialCharacterForSkill.endPreloadTrialCharacterForSkill(r)
+        return PreloadTrialCharacterForSkill.startPreloadTrialCharacterForSkill(r), PreloadTrialCharacterForSkill
+            .addType(r, t), PreloadTrialCharacterForSkill.addCharacterGroupNew(r, a), PreloadTrialCharacterForSkill
+            .endPreloadTrialCharacterForSkill(r)
     }
 }
 exports.PreloadTrialCharacterForSkill = PreloadTrialCharacterForSkill;

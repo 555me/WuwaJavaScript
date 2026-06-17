@@ -11,10 +11,12 @@ class VehicleMontagePlayConfig {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsVehicleMontagePlayConfig(e, t) {
-        return (t || new VehicleMontagePlayConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new VehicleMontagePlayConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsVehicleMontagePlayConfig(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleMontagePlayConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleMontagePlayConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     minMontageSpeedFactor() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -58,7 +60,10 @@ class VehicleMontagePlayConfig {
         return e.endObject()
     }
     static createVehicleMontagePlayConfig(e, t, i, a, n, o) {
-        return VehicleMontagePlayConfig.startVehicleMontagePlayConfig(e), VehicleMontagePlayConfig.addMinMontageSpeedFactor(e, t), VehicleMontagePlayConfig.addMaxMontageSpeedFactor(e, i), VehicleMontagePlayConfig.addMinVehicleSpeed(e, a), VehicleMontagePlayConfig.addMaxVehicleSpeed(e, n), VehicleMontagePlayConfig.addTargetState(e, o), VehicleMontagePlayConfig.endVehicleMontagePlayConfig(e)
+        return VehicleMontagePlayConfig.startVehicleMontagePlayConfig(e), VehicleMontagePlayConfig
+            .addMinMontageSpeedFactor(e, t), VehicleMontagePlayConfig.addMaxMontageSpeedFactor(e, i),
+            VehicleMontagePlayConfig.addMinVehicleSpeed(e, a), VehicleMontagePlayConfig.addMaxVehicleSpeed(e, n),
+            VehicleMontagePlayConfig.addTargetState(e, o), VehicleMontagePlayConfig.endVehicleMontagePlayConfig(e)
     }
 }
 exports.VehicleMontagePlayConfig = VehicleMontagePlayConfig;

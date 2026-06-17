@@ -29,7 +29,8 @@ class PhoneMsgTipViewA extends UiPanelBase_1.UiPanelBase {
         this.wlf = e;
         var s, e = this.wlf.WhichChat,
             e = ModelManager_1.ModelManager.PhoneMsgModel.GetChatPartnerConfigNew(e);
-        this.wlf && e && ((s = this.GetText(6)).bGameRichText = !0, s.richText = !0, s = e.Icon, this.SetTextureByPath(s, this.GetTexture(1)))
+        this.wlf && e && ((s = this.GetText(6))
+            .bGameRichText = !0, s.richText = !0, s = e.Icon, this.SetTextureByPath(s, this.GetTexture(1)))
     }
     OnBeforeDestroy() {
         this.Hea?.Clear(), this.Hea = void 0, this.RootActor.OnSequencePlayEvent.Unbind()

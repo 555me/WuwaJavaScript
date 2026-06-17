@@ -23,35 +23,48 @@ const Log_1 = require("../../../Core/Common/Log"),
     PhoneSystemDefine_1 = require("./PhoneSystemDefine");
 class PhoneMsgModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.NormalDungeonSet = new Set, this.MsgInputTimeList = [], this.aq0 = !1, this.CurrentUsingChatDialogId = 0, this.CurrentUsingChatBgId = 0, this.PAf = new Set, this.AAf = new Set, this.hq0 = void 0, this.lq0 = void 0, this.CurrentToBeNotifiedMsgArray = new Array, this.CurrentToBeNotifiedMsgInSmallHeadQueue = [], this.CurrentShowingMsgIdInSmallHead = 0, this.ChatPartnerIdList = new Array, this.ChatPartnerId2ShortMessagesIdsDict = new Map, this.Id2ShortMessagesDict = new Map, this.Wu0 = void 0, this.UZ0 = void 0, this.DZ0 = void 0, this.Jy0 = 0, this.Zy0 = 0, this.WE0 = new Map, this.KE0 = new Set, this.z80 = new Map, this.J80 = new Map
+        super(...arguments), this.NormalDungeonSet = new Set, this.MsgInputTimeList = [], this.aq0 = !1, this
+            .CurrentUsingChatDialogId = 0, this.CurrentUsingChatBgId = 0, this.PAf = new Set, this.AAf =
+            new Set, this.hq0 = void 0, this.lq0 = void 0, this.CurrentToBeNotifiedMsgArray = new Array, this
+            .CurrentToBeNotifiedMsgInSmallHeadQueue = [], this.CurrentShowingMsgIdInSmallHead = 0, this
+            .ChatPartnerIdList = new Array, this.ChatPartnerId2ShortMessagesIdsDict = new Map, this
+            .Id2ShortMessagesDict = new Map, this.Wu0 = void 0, this.UZ0 = void 0, this.DZ0 = void 0, this.Jy0 =
+            0, this.Zy0 = 0, this.WE0 = new Map, this.KE0 = new Set, this.z80 = new Map, this.J80 = new Map
     }
     get IsChatShowInitDone() {
-        return this.aq0 || Log_1.Log.CheckInfo() && Log_1.Log.Info("PhoneSystem", 43, "手机外观设置未初始化，请检查手机系统是否开启！"), this.aq0
+        return this.aq0 || Log_1.Log.CheckInfo() && Log_1.Log.Info("PhoneSystem", 43,
+            "手机外观设置未初始化，请检查手机系统是否开启！"), this.aq0
     }
     get IsUsingDefaultChatBg() {
         return this.IsDefaultChatBg(this.CurrentUsingChatBgId)
     }
     _q0() {
-        this.hq0 = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PhoneMsgChatShowRedDot), this.lq0 = new Map, this.lq0.set(0, new Set), this.lq0.set(1, new Set), this.lq0.set(2, new Set);
+        this.hq0 = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+            .Proto_PhoneMsgChatShowRedDot), this.lq0 = new Map, this.lq0.set(0, new Set), this.lq0.set(1,
+            new Set), this.lq0.set(2, new Set);
         for (const i of this.hq0.GetContainer()) {
             var e = i % 10,
                 t = Math.floor(i / 10);
-            this.lq0.has(e) ? this.lq0.get(e).add(t) : this.lq0.set(e, new Set([t]))
+            this.lq0.has(e) ? this.lq0.get(e)
+                .add(t) : this.lq0.set(e, new Set([t]))
         }
     }
     uq0(e, t) {
         return 10 * t + e
     }
     cq0(e, t) {
-        void 0 === this.lq0 && (this.lq0 = new Map), this.lq0.has(e) ? this.lq0.get(e).add(t) : this.lq0.set(e, new Set([t]));
+        void 0 === this.lq0 && (this.lq0 = new Map), this.lq0.has(e) ? this.lq0.get(e)
+            .add(t) : this.lq0.set(e, new Set([t]));
         e = this.uq0(e, t);
         this.hq0 && this.hq0.Add(e)
     }
     dq0(e, t) {
-        void 0 !== this.lq0 && (this.lq0.has(e) && this.lq0.get(e).delete(t), e = this.uq0(e, t), this.hq0) && this.hq0.Remove(e)
+        void 0 !== this.lq0 && (this.lq0.has(e) && this.lq0.get(e)
+            .delete(t), e = this.uq0(e, t), this.hq0) && this.hq0.Remove(e)
     }
     OnInit() {
-        for (const t of PhoneTipShowListAll_1.configPhoneTipShowListAll.GetConfigList()) this.NormalDungeonSet.add(t.DungeonSubType);
+        for (const t of PhoneTipShowListAll_1.configPhoneTipShowListAll.GetConfigList()) this.NormalDungeonSet
+            .add(t.DungeonSubType);
         for (const i of PhoneInputTimeAll_1.configPhoneInputTimeAll.GetConfigList()) {
             var e = new PhoneSystemDefine_1.PhoneMsgInputTimeData(i);
             this.MsgInputTimeList.push(e)
@@ -59,7 +72,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
         return this.InitFilterSets(), !0
     }
     InitChatShow(e, t, i, r) {
-        this.CurrentUsingChatDialogId = e, this.CurrentUsingChatBgId = t, this.SetUnLockChatDialogIds(i), this.SetUnLockChatBgIds(r), this.aq0 = !0, this._q0()
+        this.CurrentUsingChatDialogId = e, this.CurrentUsingChatBgId = t, this.SetUnLockChatDialogIds(i), this
+            .SetUnLockChatBgIds(r), this.aq0 = !0, this._q0()
     }
     CheckIsInWhiteList() {
         if ("BattleView" !== BattleUiControl_1.BattleUiControl.GetMainViewName()) {
@@ -67,7 +81,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
                 e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
             if (!e || !this.NormalDungeonSet.has(e.InstSubType)) return !1;
             if (12 === e.InstSubType)
-                if (!PhoneTipShowListByDungeonSubType_1.configPhoneTipShowListByDungeonSubType.GetConfig(12).WorldDungeonSubTypeList.includes(e.WorldDungeonSubType)) return !1
+                if (!PhoneTipShowListByDungeonSubType_1.configPhoneTipShowListByDungeonSubType.GetConfig(12)
+                    .WorldDungeonSubTypeList.includes(e.WorldDungeonSubType)) return !1
         }
         return !0
     }
@@ -86,7 +101,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
             this.SetUnLockChatBgIds(e.Haf);
             for (const i of e.Haf) this.cq0(0, i)
         }
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhoneMsgDialogAndBgUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhoneMsgDialogAndBgRedDotUpdate)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhoneMsgDialogAndBgUpdate), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.PhoneMsgDialogAndBgRedDotUpdate)
     }
     IsChatDialogUnlocked(e) {
         return this.PAf.has(e)
@@ -95,7 +111,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
         return this.AAf.has(e)
     }
     IsChatShowHasRedDotById(e) {
-        return !!this.lq0 && (this.lq0.get(0)?.has(e) ?? !1)
+        return !!this.lq0 && (this.lq0.get(0)
+            ?.has(e) ?? !1)
     }
     RemoveChatShowRedDotById(e) {
         this.dq0(0, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhoneMsgDialogAndBgRedDotUpdate)
@@ -115,9 +132,14 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
         for (const n of e.pIc) {
             this.Id2ShortMessagesDict.has(n) && this.Id2ShortMessagesDict.delete(n);
             var i, r, s = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(n);
-            s && this.ChatPartnerId2ShortMessagesIdsDict.has(s.WhichChat) && (-1 !== (r = (i = this.ChatPartnerId2ShortMessagesIdsDict.get(s.WhichChat)).indexOf(n)) && i.splice(r, 1), 0 === i.length) && (this.ChatPartnerId2ShortMessagesIdsDict.delete(s.WhichChat), this.ChatPartnerIdList) && this.ChatPartnerIdList.includes(s.WhichChat) && this.ChatPartnerIdList.splice(this.ChatPartnerIdList.indexOf(s.WhichChat), 1)
+            s && this.ChatPartnerId2ShortMessagesIdsDict.has(s.WhichChat) && (-1 !== (r = (i = this
+                    .ChatPartnerId2ShortMessagesIdsDict.get(s.WhichChat))
+                .indexOf(n)) && i.splice(r, 1), 0 === i.length) && (this.ChatPartnerId2ShortMessagesIdsDict
+                .delete(s.WhichChat), this.ChatPartnerIdList) && this.ChatPartnerIdList.includes(s
+                .WhichChat) && this.ChatPartnerIdList.splice(this.ChatPartnerIdList.indexOf(s.WhichChat), 1)
         }
-        0 < e.pIc.length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove), this.UpdateNewPartnerAndSpeakerSet(e.dy0)
+        0 < e.pIc.length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove),
+            this.UpdateNewPartnerAndSpeakerSet(e.dy0)
     }
     AddMessages(e, t = void 0, i = !0) {
         let r = i,
@@ -127,7 +149,9 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
                 o = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(n);
             if (o) {
                 var a = new PhoneSystemDefine_1.PhoneMsgShortMsgData(n),
-                    h = (this.Id2ShortMessagesDict.set(n, a), a.IsRead = l.qSs, a.IsReceived = l.Gaf, a.LatestProgress = l.Oaf, a.UnLockTime = l.yzs, ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(n)),
+                    h = (this.Id2ShortMessagesDict.set(n, a), a.IsRead = l.qSs, a.IsReceived = l.Gaf, a
+                        .LatestProgress = l.Oaf, a.UnLockTime = l.yzs, ConfigManager_1.ConfigManager
+                        .PhoneMsgConfig.GetPhoneMsgConfig(n)),
                     f = Number(MathUtils_1.MathUtils.LongToBigInt(a.UnLockTime)),
                     _ = (!a.IsRead && 1 === h.TipType && f > s && (s = f), l.to1);
                 for (const u of Object.keys(_)) {
@@ -135,18 +159,26 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
                     a.SelectedOptionsDict.set(Number(u), g)
                 }
                 h = o.WhichChat;
-                switch (this.ChatPartnerIdList.includes(h) || this.ChatPartnerIdList.push(h), this.ChatPartnerId2ShortMessagesIdsDict.has(h) ? (f = this.ChatPartnerId2ShortMessagesIdsDict.get(h)).includes(n) || f.push(n) : this.ChatPartnerId2ShortMessagesIdsDict.set(h, [n]), t) {
+                switch (this.ChatPartnerIdList.includes(h) || this.ChatPartnerIdList.push(h), this
+                    .ChatPartnerId2ShortMessagesIdsDict.has(h) ? (f = this.ChatPartnerId2ShortMessagesIdsDict
+                        .get(h))
+                    .includes(n) || f.push(n) : this.ChatPartnerId2ShortMessagesIdsDict.set(h, [n]), t) {
                     case Protocol_1.Aki.Protocol.Qaf.Proto_None:
-                        Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "短信通知原因为Proto_None, 请联系后端"), r = !1;
+                        Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43,
+                            "短信通知原因为Proto_None, 请联系后端"), r = !1;
                         break;
                     case Protocol_1.Aki.Protocol.Qaf.Proto_QuestFix:
                     case Protocol_1.Aki.Protocol.Qaf.Proto_ActionRevert:
                         r = !1
                 }
-                r && o.TipType && ((1 === o.TipType ? this.CurrentToBeNotifiedMsgInSmallHeadQueue : this.CurrentToBeNotifiedMsgArray).push(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNewPhoneMsgNeedShowTips))
+                r && o.TipType && ((1 === o.TipType ? this.CurrentToBeNotifiedMsgInSmallHeadQueue : this
+                        .CurrentToBeNotifiedMsgArray)
+                    .push(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                        .OnNewPhoneMsgNeedShowTips))
             }
         }
-        this.SetLatestShortMsgTime(s), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgAdd, 0), this.SortChatPartnerAndMessages()
+        this.SetLatestShortMsgTime(s), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgAdd,
+            0), this.SortChatPartnerAndMessages()
     }
     SortChatPartnerAndMessages() {
         this.SortAllMessages(), this.SortChatPartnerList()
@@ -160,18 +192,22 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
                     for (const n of s) {
                         var i = this.Id2ShortMessagesDict.get(n),
                             r = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(n);
-                        (i && r && 6 === r.FinallPopType && !i.IsReceived ? e : t).push(n)
+                        (i && r && 6 === r.FinallPopType && !i.IsReceived ? e : t)
+                        .push(n)
                     }
                     t.sort((e, t) => {
                         var e = this.Id2ShortMessagesDict.get(e),
                             t = this.Id2ShortMessagesDict.get(t);
-                        return !e.IsRead && t.IsRead ? -1 : e.IsRead && !t.IsRead ? 1 : (e = e.UnLockTime) === (t = t.UnLockTime) ? 0 : e < t ? 1 : -1
+                        return !e.IsRead && t.IsRead ? -1 : e.IsRead && !t.IsRead ? 1 : (e = e
+                            .UnLockTime) === (t = t.UnLockTime) ? 0 : e < t ? 1 : -1
                     }), s.length = 0, s.push(...e, ...t)
                 }
     }
     SortChatPartnerList() {
         this.Wu0 = [], this.UZ0 = [], this.DZ0 = [];
-        for (const e of this.ChatPartnerIdList)(this.IsSomeOneHasUnReceivedMsg(e) ? this.Wu0 : this.xZ0(e) ? this.UZ0 : this.DZ0).push(e);
+        for (const e of this.ChatPartnerIdList)(this.IsSomeOneHasUnReceivedMsg(e) ? this.Wu0 : this.xZ0(e) ?
+                this.UZ0 : this.DZ0)
+            .push(e);
         this.SortReceivedPartnerList(), this.ChatPartnerIdList = [...this.Wu0, ...this.UZ0, ...this.DZ0]
     }
     xZ0(e) {
@@ -182,7 +218,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
         return !1
     }
     SortReceivedPartnerList() {
-        this.UZ0 && 0 < this.UZ0.length && this.UZ0.sort((e, t) => this.BZ0(e, t)), this.DZ0 && 0 < this.DZ0.length && this.DZ0.sort((e, t) => this.BZ0(e, t))
+        this.UZ0 && 0 < this.UZ0.length && this.UZ0.sort((e, t) => this.BZ0(e, t)), this.DZ0 && 0 < this.DZ0
+            .length && this.DZ0.sort((e, t) => this.BZ0(e, t))
     }
     BZ0(e, t) {
         var e = this.ChatPartnerId2ShortMessagesIdsDict.get(e),
@@ -213,17 +250,21 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
     }
     GetFirstMsgDataByShortMsgId(e) {
         if (this.GetPhoneMsgShortMsgDataByShortMsgId(e)) {
-            e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(e), e = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(e.FlowParam[0], Number(e.FlowParam[1]), Number(e.FlowParam[2]));
+            e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(e), e = ConfigManager_1
+                .ConfigManager.FlowConfig.GetFlowStateActions(e.FlowParam[0], Number(e.FlowParam[1]), Number(e
+                    .FlowParam[2]));
             if (e)
                 if (e[0])
                     for (const n of e)
                         if ("ShowTalk" === n.Name)
                             for (const o of n.Params.TalkItems)
                                 if (!this.BAf(o)) {
-                                    var t = o.WhoId ? SpeakerById_1.configSpeakerById.GetConfig(o.WhoId) : void 0;
+                                    var t = o.WhoId ? SpeakerById_1.configSpeakerById.GetConfig(o.WhoId) :
+                                        void 0;
                                     if (!t) return;
                                     var t = PublicUtil_1.PublicUtil.GetConfigTextByTable(0, t.Id) ?? "",
-                                        i = SpeakerById_1.configSpeakerById.GetConfig(o.WhoId).HeadIconAsset;
+                                        i = SpeakerById_1.configSpeakerById.GetConfig(o.WhoId)
+                                        .HeadIconAsset;
                                     let e = "";
                                     switch (o.Type) {
                                         case "Talk":
@@ -234,12 +275,17 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
                                             switch (r.MessageType.Type) {
                                                 case "Emoji":
                                                     var s = r.MessageType.EmojiId,
-                                                        s = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(s).Name,
-                                                        s = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(s) ?? "";
-                                                    e = ConfigManager_1.ConfigManager.TextConfig.GetMultiText("ChatBubble_Content_Expression", s);
+                                                        s = ConfigManager_1.ConfigManager.ChatConfig
+                                                        .GetExpressionConfig(s)
+                                                        .Name,
+                                                        s = ConfigManager_1.ConfigManager.TextConfig
+                                                        .GetMultiText(s) ?? "";
+                                                    e = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(
+                                                        "ChatBubble_Content_Expression", s);
                                                     break;
                                                 case "Attachment":
-                                                    e = ConfigManager_1.ConfigManager.TextConfig.GetMultiText("ChatBubble_Content_Attachment") ?? ""
+                                                    e = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(
+                                                        "ChatBubble_Content_Attachment") ?? ""
                                             }
                                     }
                                     return [t, i, e]
@@ -293,7 +339,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
     }
     SetShortMsgOptionData(e, t, i) {
         var r = this.GetPhoneMsgShortMsgDataByShortMsgId(e);
-        r && (r.SelectedOptionsDict.set(t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUpdateShortMsgOptionData, e))
+        r && (r.SelectedOptionsDict.set(t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnUpdateShortMsgOptionData, e))
     }
     GetShortMsgHasAnySelectedOption(e) {
         e = this.GetPhoneMsgShortMsgDataByShortMsgId(e);
@@ -310,9 +357,16 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
     CreateShortMessageDisplayData(e) {
         var t, i = e.ShortMsgId,
             r = new PhoneSystemDefine_1.ShortMessageDisplayData(i),
-            e = (r.ReadIndex = this.CoverServerProgressToReadIndex(e.LatestProgress), r.OptionSelectedMap = new Map(e.SelectedOptionsDict), r.IsReceivedReward = e.IsReceived, r.ChatDataList.length = 0, ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(i)),
-            i = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(e.FlowParam[0], Number(e.FlowParam[1]), Number(e.FlowParam[2]));
-        return i && ((t = i.find(e => "SetPlotMode" === e.Name)) && (t = t.Params, this.Lkf(t, r)), (t = i.find(e => "ShowTalk" === e.Name)) && (i = t.Params, r.InitTalkItemData(i), this.wkf(i, e, r)), r.IsJumpToFirstOption && 0 === r.OptionSelectedMap.size && (r.ReadIndex = r.ChatDataList.length - 1), r.ReadIndex = MathCommon_1.MathCommon.Clamp(r.ReadIndex, -1, r.ChatDataList.length - 1)), r
+            e = (r.ReadIndex = this.CoverServerProgressToReadIndex(e.LatestProgress), r.OptionSelectedMap =
+                new Map(e.SelectedOptionsDict), r.IsReceivedReward = e.IsReceived, r.ChatDataList.length = 0,
+                ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(i)),
+            i = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(e.FlowParam[0], Number(e.FlowParam[
+                1]), Number(e.FlowParam[2]));
+        return i && ((t = i.find(e => "SetPlotMode" === e.Name)) && (t = t.Params, this.Lkf(t, r)), (t = i.find(
+                    e => "ShowTalk" === e.Name)) && (i = t.Params, r.InitTalkItemData(i), this.wkf(i, e, r)), r
+                .IsJumpToFirstOption && 0 === r.OptionSelectedMap.size && (r.ReadIndex = r.ChatDataList.length -
+                    1), r.ReadIndex = MathCommon_1.MathCommon.Clamp(r.ReadIndex, -1, r.ChatDataList.length - 1)
+                ), r
     }
     GetLastChatTextByShortMsgId(e) {
         e = this.CreateShortMessageDisplayDataByShortMsgId(e);
@@ -336,14 +390,16 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
     }
     _ag(e, t) {
         let i = "";
-        if (!e) return (t = ModelManager_1.ModelManager.PhoneMsgModel.GetFirstMsgDataByShortMsgId(t.ShortMsgId)) ? t[2] : "";
+        if (!e) return (t = ModelManager_1.ModelManager.PhoneMsgModel.GetFirstMsgDataByShortMsgId(t
+            .ShortMsgId)) ? t[2] : "";
         switch (e.ContentType) {
             case 1:
                 i = e.ContentStr;
                 break;
             case 2:
                 var r = e.ContentNum,
-                    r = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(r).Name,
+                    r = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(r)
+                    .Name,
                     r = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(r) ?? "";
                 i = ConfigManager_1.ConfigManager.TextConfig.GetMultiText("ChatBubble_Content_Expression", r);
                 break;
@@ -368,7 +424,11 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
         let n = void 0,
             o = -1,
             a = !1;
-        if (this.BAf(s) ? n = this.CreateSystemTipChatData(s) : this.Gqf(s) ? i.OptionSelectedMap.has(r) ? o = this.xAf(e, r, i) : (n = this.CreateSelfPhoneMsgChatData(s, !0), a = !0) : n = s.WhoId === PlotDefine_1.PLOT_SELF_SPEAKER_ID || s.WhoId === PlotDefine_1.PLOT_MESSAGE_SELF_SPEAKER_ID ? this.CreateSelfPhoneMsgChatData(s) : this.CreateOtherPhoneMsgChatData(s), n && i.ChatDataList.push(n), 0 <= o) return o;
+        if (this.BAf(s) ? n = this.CreateSystemTipChatData(s) : this.Gqf(s) ? i.OptionSelectedMap.has(r) ? o =
+            this.xAf(e, r, i) : (n = this.CreateSelfPhoneMsgChatData(s, !0), a = !0) : n = s.WhoId ===
+            PlotDefine_1.PLOT_SELF_SPEAKER_ID || s.WhoId === PlotDefine_1.PLOT_MESSAGE_SELF_SPEAKER_ID ? this
+            .CreateSelfPhoneMsgChatData(s) : this.CreateOtherPhoneMsgChatData(s), n && i.ChatDataList.push(n),
+            0 <= o) return o;
         if (a) return -1;
         var h = s.Actions?.[0];
         if (h) switch (h.Name) {
@@ -390,14 +450,18 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
             e = e[t].Options;
         if (!e) return r;
         t = i.OptionSelectedMap.get(t);
-        if (void 0 === t || t < 0 || t >= e.length) Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[短信剧本配置ERROR] 选项选择索引错误", ["短信ID", i.ShortMsgId]);
+        if (void 0 === t || t < 0 || t >= e.length) Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43,
+            "[短信剧本配置ERROR] 选项选择索引错误", ["短信ID", i.ShortMsgId]);
         else {
             e = e[t];
             if (!e.Actions || 0 === e.Actions.length) return r + 1;
             t = e.Actions.find(e => "JumpTalk" === e.Name);
             if (t) return this.lWf(t, i);
             r = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(i.ShortMsgId);
-            Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[短信剧本配置ERROR] 选项配置中找不到JumpTalk类型，注意！JumpTalk必须指向玩家选项所对应的完整发言，而非下一句NPC发言，否则将不显示玩家发言", ["短信ID", i.ShortMsgId], ["剧本ID", r.FlowParam[0]])
+            Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43,
+                "[短信剧本配置ERROR] 选项配置中找不到JumpTalk类型，注意！JumpTalk必须指向玩家选项所对应的完整发言，而非下一句NPC发言，否则将不显示玩家发言", [
+                    "短信ID", i.ShortMsgId
+                ], ["剧本ID", r.FlowParam[0]])
         }
         return -1
     }
@@ -407,11 +471,14 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
     }
     lWf(e, t) {
         e = t.IdToIndexMap.get(e.Params.TalkId);
-        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[短信剧本配置ERROR] JumpTalk指向的选项Index不存在", ["短信ID", t.ShortMsgId]), -1) : e
+        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43,
+            "[短信剧本配置ERROR] JumpTalk指向的选项Index不存在", ["短信ID", t.ShortMsgId]), -1) : e
     }
     ProcessAfterAnswer(e, t) {
         var i, r;
-        t < 0 || (i = e.ShowTalkConfig) && (e.ChatDataList.splice(e.ChatDataList.length - 1, 1), (t = this.xAf(i.TalkItems, t, e)) < 0 || (r = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(e.ShortMsgId), this.wkf(i, r, e, t)))
+        t < 0 || (i = e.ShowTalkConfig) && (e.ChatDataList.splice(e.ChatDataList.length - 1, 1), (t = this.xAf(i
+            .TalkItems, t, e)) < 0 || (r = ConfigManager_1.ConfigManager.PhoneMsgConfig
+            .GetPhoneMsgConfig(e.ShortMsgId), this.wkf(i, r, e, t)))
     }
     BAf(e) {
         return "PhoneMessage" === e.Type && "SystemTip" === e.MessageType.Type
@@ -451,14 +518,16 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
             i = i[0];
             let e = void 0;
             if (i.TypeParams) {
-                if ("PhoneMessageEmoji" !== i.TypeParams.Type) return void(Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[短信剧本配置ERROR] 选项配置中找不到选项类型"));
+                if ("PhoneMessageEmoji" !== i.TypeParams.Type) return void(Log_1.Log.CheckError() && Log_1.Log
+                    .Error("PhoneSystem", 43, "[短信剧本配置ERROR] 选项配置中找不到选项类型"));
                 e = 9
             } else e = 8;
             t.ContentType = e
         } else Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[短信剧本配置ERROR] 选项配置中找不到选项")
     }
     uWf(e, t) {
-        e.IsSendError = "PhoneSendError" === t.Style?.Type, e.ContentStr = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidTalk) ?? "", this.SetDialogChatData(e, t)
+        e.IsSendError = "PhoneSendError" === t.Style?.Type, e.ContentStr = PublicUtil_1.PublicUtil
+            .GetFlowConfigLocalText(t.TidTalk) ?? "", this.SetDialogChatData(e, t)
     }
     cWf(e, t) {
         var i = t;
@@ -480,11 +549,14 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
             r = (i.TalkItem = e, ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId()),
             r = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinIdByRoleId(r),
             r = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(r);
-        return i.SpeakerHeadIconPath = r.RoleHeadIconCircle, i.SpeakerName = ModelManager_1.ModelManager.FunctionModel.GetPlayerName(), this.qAf(i, e, t), i
+        return i.SpeakerHeadIconPath = r.RoleHeadIconCircle, i.SpeakerName = ModelManager_1.ModelManager
+            .FunctionModel.GetPlayerName(), this.qAf(i, e, t), i
     }
     CreateSystemTipChatData(e) {
         var t;
-        if ("SystemTip" === e.MessageType.Type) return (t = new PhoneSystemDefine_1.PhoneMsgChatData(2)).TalkItem = e, t.ContentType = 7, t.ContentStr = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(e.TidTalk) ?? "", t
+        if ("SystemTip" === e.MessageType.Type) return (t = new PhoneSystemDefine_1.PhoneMsgChatData(2))
+            .TalkItem = e, t.ContentType = 7, t.ContentStr = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(
+                e.TidTalk) ?? "", t
     }
     SetDialogChatData(e, t) {
         e.ContentType = 1, e.ContentStr = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidTalk) ?? ""
@@ -493,7 +565,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
         "Emoji" === t.MessageType.Type && (t = t.MessageType, e.ContentType = 2, e.ContentNum = t.EmojiId)
     }
     SetAttachmentChatData(e, t) {
-        "Attachment" === t.MessageType.Type && (t = t.MessageType, e.ContentType = 3, e.ContentNum = t.AttachmentId)
+        "Attachment" === t.MessageType.Type && (t = t.MessageType, e.ContentType = 3, e.ContentNum = t
+            .AttachmentId)
     }
     kAf(e, t) {
         if (e.FinallPopType) {
@@ -512,7 +585,9 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
             }
             var s = e.WhichChat,
                 s = this.GetChatPartnerConfigNew(s);
-            return i.IsGroupChat = s?.IsGroupChat ?? !1, i.ShortMessageId = e.Id, i.ChatParnetId = e.WhichChat, i.UnLockTime = this.Id2ShortMessagesDict.get(e.Id)?.UnLockTime ?? 0, i
+            return i.IsGroupChat = s?.IsGroupChat ?? !1, i.ShortMessageId = e.Id, i.ChatParnetId = e.WhichChat,
+                i.UnLockTime = this.Id2ShortMessagesDict.get(e.Id)
+                ?.UnLockTime ?? 0, i
         }
     }
     CoverServerProgressToReadIndex(e) {
@@ -523,7 +598,9 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
     }
     GetEmojiTexturePathByEmojiId(e) {
         var t, i = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(e);
-        return i ? (t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(), i.MaleVariant && 1 === t ? i.MaleVariant : i.ExpressionTexturePath) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[短信表情包配置ERROR] 表情包配置中不存在对应Id" + e), "")
+        return i ? (t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(), i.MaleVariant && 1 ===
+            t ? i.MaleVariant : i.ExpressionTexturePath) : (Log_1.Log.CheckError() && Log_1.Log.Error(
+            "PhoneSystem", 43, "[短信表情包配置ERROR] 表情包配置中不存在对应Id" + e), "")
     }
     UpdateNewPartnerAndSpeakerSet(e) {
         for (const i of e) {
@@ -541,7 +618,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
         this.cq0(2, e)
     }
     TryGetVoiceRedDot(e) {
-        return (this.lq0?.get(2))?.has(e) ?? !1
+        return (this.lq0?.get(2))
+            ?.has(e) ?? !1
     }
     get SelectedFilterIdSet() {
         const t = new Set;
@@ -567,7 +645,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
         for (const s of e)
             for (var [t, i] of this.z80)
                 if (i.has(s)) {
-                    this.J80.get(t).add(s);
+                    this.J80.get(t)
+                        .add(s);
                     break
                 } EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgFilterChanged)
     }
@@ -582,7 +661,8 @@ class PhoneMsgModel extends ModelBase_1.ModelBase {
         if (!e) return !1;
         for (const i of e)
             if (!this.IsThisMessageCanShow(i.ShortMsgId)) return !1;
-        e = t.IsGroupChat ? PhoneSystemDefine_1.GROUP_CHAT_FILTER_ID : t.TypeFilter, e = this.Z80(e), t = this.Z80(t.RegionFilter);
+        e = t.IsGroupChat ? PhoneSystemDefine_1.GROUP_CHAT_FILTER_ID : t.TypeFilter, e = this.Z80(e), t = this
+            .Z80(t.RegionFilter);
         return e && t
     }
     IsThisMessageCanShow(e) {

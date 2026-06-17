@@ -8,13 +8,15 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbEntityGroupCondition_1 = require("../Condition/FbEntityGroupCondition");
 class FbEntityStateTrigger {
     constructor(t) {
-        this.FbDataInternal = t, this.MVh = !1, this.EVh = void 0, this.IVh = !1, this.TVh = void 0, this.bVh = !1, this.LVh = void 0, this.f_h = !1, this.X6o = void 0
+        this.FbDataInternal = t, this.MVh = !1, this.EVh = void 0, this.IVh = !1, this.TVh = void 0, this.bVh = !1,
+            this.LVh = void 0, this.f_h = !1, this.X6o = void 0
     }
     static Create(t) {
         if (t) return new FbEntityStateTrigger(t)
     }
     get GroupCondition() {
-        return this.MVh || (this.MVh = !0, this.EVh = FbEntityGroupCondition_1.FbEntityGroupCondition.Create(this.FbDataInternal.groupCondition())), this.EVh
+        return this.MVh || (this.MVh = !0, this.EVh = FbEntityGroupCondition_1.FbEntityGroupCondition.Create(this
+            .FbDataInternal.groupCondition())), this.EVh
     }
     get SuccessActions() {
         if (!this.IVh) {
@@ -41,7 +43,8 @@ class FbEntityStateTrigger {
         return this.LVh
     }
     get Condition() {
-        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition())), this.X6o
+        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .condition())), this.X6o
     }
 }
 exports.FbEntityStateTrigger = FbEntityStateTrigger;

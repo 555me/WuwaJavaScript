@@ -24,7 +24,9 @@ class WeeklyRogueRewardPreviewView extends UiViewBase_1.UiViewBase {
     OnStart() {
         this.ItemLayout = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.emu);
         var e = ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityDataNew;
-        e && this.ItemLayout.RefreshByData(ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(e.GetCycleConfig().BlackFlowerAward, e.WorldLevel))
+        e && this.ItemLayout.RefreshByData(ConfigManager_1.ConfigManager.ExchangeRewardConfig
+            .GetExchangeRewardPreviewRewardList(e.GetCycleConfig()
+                .BlackFlowerAward, e.WorldLevel))
     }
 }
 exports.WeeklyRogueRewardPreviewView = WeeklyRogueRewardPreviewView;

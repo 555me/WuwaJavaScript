@@ -14,7 +14,10 @@ class DrinksSoftDrinkData {
         if (!(0 < this.FlavorRange.size))
             for (var [, t] of this.CountMap) {
                 var r, s, e, i;
-                for ([r, s] of ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(t).Flavor) this.FlavorRange.has(r) ? ([e, i] = this.FlavorRange.get(r), s < e ? this.FlavorRange.set(r, [s, i]) : s > i && this.FlavorRange.set(r, [e, s])) : this.FlavorRange.set(r, [s, s])
+                for ([r, s] of ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(t)
+                    .Flavor) this.FlavorRange.has(r) ? ([e, i] = this.FlavorRange.get(r), s < e ? this.FlavorRange
+                    .set(r, [s, i]) : s > i && this.FlavorRange.set(r, [e, s])) : this.FlavorRange.set(r, [s,
+                    s])
             }
         return this.FlavorRange
     }

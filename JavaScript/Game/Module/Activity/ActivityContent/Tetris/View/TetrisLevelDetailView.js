@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.TetrisDetailIconPanel = exports.LockBtnPanel = exports.TetrisTargetItemPanel = exports.TetrisLevelDetailView = void 0;
+        value: !0
+    }), exports.TetrisDetailIconPanel = exports.LockBtnPanel = exports.TetrisTargetItemPanel = exports
+    .TetrisLevelDetailView = void 0;
 const UE = require("ue"),
     EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
@@ -24,37 +25,41 @@ const UE = require("ue"),
     HELP_ID = 528;
 class TetrisLevelDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.pDe = void 0, this.lqe = void 0, this.vkC = void 0, this.$hC = void 0, this.Pbg = void 0, this.UgC = void 0, this.Abg = 0, this.jK1 = void 0, this._Vf = void 0, this.nxg = [], this.SUC = void 0, this.HpC = () => {
-            this.Dbg(), this.USC(), this.Refresh()
-        }, this.kgC = () => {
-            var e, t, i = [];
-            for ([e, t] of this.jK1[this.Abg].TargetResults[0].MapIntInt) i.push({
-                Icon: ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGemConfig(e).TargetIconPath,
-                Num: t,
-                Tip: 0 === e ? "Tetristext_09" : "Tetristext_10"
-            });
-            return i
-        }, this.COn = () => {
-            return new TetrisTargetItemPanel
-        }, this.InitRewardItem = () => {
-            var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = () => {
-                var e = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData(),
-                    t = this.jK1[this.Abg];
-                return e.CheckChallengeComplete(t.Id)
-            }, e
-        }, this.WhC = () => {
-            var e = new TetrisLevelDetailGridView_1.TetrisLevelDetailGridView;
-            return this.nxg.push(e), e
-        }, this.Lbg = () => {
-            ControllerHolder_1.ControllerHolder.TetrisController.OpenActivityTetris(this.jK1[this.Abg].Id)
-        }, this.Vgt = () => {
-            UiManager_1.UiManager.CloseView("TetrisLevelDetailView")
-        }, this.pcr = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HELP_ID)
-        }, this.g3e = e => {
-            e.has(ActivityTetrisController_1.ActivityTetrisController.ActivityId) && ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView()
-        }
+        super(...arguments), this.pDe = void 0, this.lqe = void 0, this.vkC = void 0, this.$hC = void 0, this
+            .Pbg = void 0, this.UgC = void 0, this.Abg = 0, this.jK1 = void 0, this._Vf = void 0, this.nxg = [],
+            this.SUC = void 0, this.HpC = () => {
+                this.Dbg(), this.USC(), this.Refresh()
+            }, this.kgC = () => {
+                var e, t, i = [];
+                for ([e, t] of this.jK1[this.Abg].TargetResults[0].MapIntInt) i.push({
+                    Icon: ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGemConfig(e)
+                        .TargetIconPath,
+                    Num: t,
+                    Tip: 0 === e ? "Tetristext_09" : "Tetristext_10"
+                });
+                return i
+            }, this.COn = () => {
+                return new TetrisTargetItemPanel
+            }, this.InitRewardItem = () => {
+                var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+                return e.ShowReceivedCallBack = () => {
+                    var e = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData(),
+                        t = this.jK1[this.Abg];
+                    return e.CheckChallengeComplete(t.Id)
+                }, e
+            }, this.WhC = () => {
+                var e = new TetrisLevelDetailGridView_1.TetrisLevelDetailGridView;
+                return this.nxg.push(e), e
+            }, this.Lbg = () => {
+                ControllerHolder_1.ControllerHolder.TetrisController.OpenActivityTetris(this.jK1[this.Abg].Id)
+            }, this.Vgt = () => {
+                UiManager_1.UiManager.CloseView("TetrisLevelDetailView")
+            }, this.pcr = () => {
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HELP_ID)
+            }, this.g3e = e => {
+                e.has(ActivityTetrisController_1.ActivityTetrisController.ActivityId) && ControllerHolder_1
+                    .ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -77,24 +82,35 @@ class TetrisLevelDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose, this.g3e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.HpC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose, this.g3e), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.HpC)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.HpC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.HpC)
     }
     async OnBeforeStartAsync() {
-        this.SUC = new LockBtnPanel, await this.SUC.CreateThenShowByActorAsync(this.GetItem(13).GetOwner()), this.vkC = new TetrisDetailIconPanel, await this.vkC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.SUC = new LockBtnPanel, await this.SUC.CreateThenShowByActorAsync(this.GetItem(13)
+            .GetOwner()), this.vkC = new TetrisDetailIconPanel, await this.vkC.CreateThenShowByActorAsync(
+            this.GetItem(1)
+            .GetOwner())
     }
     OnStart() {
-        this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Vgt), this.lqe.SetHelpCallBack(this.pcr), this.pDe = this.OpenParam;
+        this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.lqe =
+            new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Vgt), this
+            .lqe.SetHelpCallBack(this.pcr), this.pDe = this.OpenParam;
         var e = ActivityTetrisController_1.ActivityTetrisController.ActivityId;
-        this.jK1 = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGroupLevels(e, this.pDe.GroupId), this.Pbg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(8), this.WhC), this.$hC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11), this.InitRewardItem), this.UgC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.COn)
+        this.jK1 = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGroupLevels(e, this.pDe.GroupId), this
+            .Pbg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(8), this.WhC), this.$hC =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11), this.InitRewardItem), this.UgC =
+            new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.COn)
     }
     Dbg() {
         if (this.jK1) {
             var t = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData();
             if (t)
-                for (let e = 0; e < this.jK1.length; e++)(0 === this.jK1[e].UnlockId || t.CheckChallengeComplete(this.jK1[e].UnlockId)) && (this.Abg = e)
+                for (let e = 0; e < this.jK1.length; e++)(0 === this.jK1[e].UnlockId || t
+                    .CheckChallengeComplete(this.jK1[e].UnlockId)) && (this.Abg = e)
         }
     }
     OnBeforeShow() {
@@ -113,7 +129,12 @@ class TetrisLevelDetailView extends UiViewBase_1.UiViewBase {
         }
     }
     Pqe(e = 0) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(this.pDe.ChallengeIds[this.Abg]).LevelName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(this.pDe.ChallengeIds[this.Abg]).LevelDes), this.GetArtText(12).SetText(this.pDe.GroupId.toString())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), ConfigManager_1.ConfigManager.ActivityTetrisConfig
+                .GetLevelConfig(this.pDe.ChallengeIds[this.Abg])
+                .LevelName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), ConfigManager_1.ConfigManager
+                .ActivityTetrisConfig.GetLevelConfig(this.pDe.ChallengeIds[this.Abg])
+                .LevelDes), this.GetArtText(12)
+            .SetText(this.pDe.GroupId.toString())
     }
     jqe() {
         var e = this.jK1[this.Abg].DropId,
@@ -125,17 +146,21 @@ class TetrisLevelDetailView extends UiViewBase_1.UiViewBase {
     }
     MUC() {
         var e = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData();
-        e && (e = e.CheckPreChallengeComplete(this.jK1[this.Abg].Id), this.GetItem(13).SetUIActive(!e), this.GetButton(7)?.RootUIComp.SetUIActive(e))
+        e && (e = e.CheckPreChallengeComplete(this.jK1[this.Abg].Id), this.GetItem(13)
+            .SetUIActive(!e), this.GetButton(7)
+            ?.RootUIComp.SetUIActive(e))
     }
     bqe() {
-        TetrisUtils_1.TetrisUtils.IsEggLevel(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(this.pDe.ChallengeIds[this.Abg])) ? this.yjC() : this.Pbg.RefreshByData(this.jK1, () => {
+        TetrisUtils_1.TetrisUtils.IsEggLevel(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(
+            this.pDe.ChallengeIds[this.Abg])) ? this.yjC() : this.Pbg.RefreshByData(this.jK1, () => {
             this.USC()
         })
     }
     yjC() {
         var e = ActivityTetrisController_1.ActivityTetrisController.ActivityId,
             t = this.pDe.ChallengeIds[this.Abg];
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(e, TerisDefine_1.TETRIS_REDPOINT_KEY, t, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(e, TerisDefine_1.TETRIS_REDPOINT_KEY, t, 0,
+            1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e)
     }
     ChangeDifficultyIndex(e) {
         this.Abg = e, this.USC(), this.Refresh(!0)
@@ -151,7 +176,8 @@ class TetrisTargetItemPanel extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, i) {
-        this.SetSpriteByPath(e.Icon, this.GetSprite(0), !1), this.GetText(1).SetText(e.Num.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Tip)
+        this.SetSpriteByPath(e.Icon, this.GetSprite(0), !1), this.GetText(1)
+            .SetText(e.Num.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Tip)
     }
 }
 exports.TetrisTargetItemPanel = TetrisTargetItemPanel;
@@ -164,7 +190,8 @@ class LockBtnPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Tetristext_14"), this.GetItem(2).SetUIActive(!1)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Tetristext_14"), this.GetItem(2)
+            .SetUIActive(!1)
     }
 }
 exports.LockBtnPanel = LockBtnPanel;
@@ -192,19 +219,53 @@ class TetrisDetailIconPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        this.m_i = e, this.hyc = this.m_i.ChallengeIds[0], this.jFe = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().CheckChallengeIsOpen(this.m_i.ChallengeIds[0]), this.n5g = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData().CheckPreChallengeComplete(this.m_i.ChallengeIds[0]), this.QSa = this.kwC(), this.PKt()
+        this.m_i = e, this.hyc = this.m_i.ChallengeIds[0], this.jFe = ActivityTetrisController_1
+            .ActivityTetrisController.GetTetrisData()
+            .CheckChallengeIsOpen(this.m_i.ChallengeIds[0]), this.n5g = ActivityTetrisController_1
+            .ActivityTetrisController.GetTetrisData()
+            .CheckPreChallengeComplete(this.m_i.ChallengeIds[0]), this.QSa = this.kwC(), this.PKt()
     }
     PKt() {
-        this.GetArtText(7)?.SetText("0"), this.GetArtText(8)?.SetText(this.m_i.GroupId.toString()), this.QSa ? this.JbC() : this.jFe && this.n5g ? this.ZbC() : this.jFe && this.n5g || this.Kdf()
+        this.GetArtText(7)
+            ?.SetText("0"), this.GetArtText(8)
+            ?.SetText(this.m_i.GroupId.toString()), this.QSa ? this.JbC() : this.jFe && this.n5g ? this.ZbC() :
+            this.jFe && this.n5g || this.Kdf()
     }
     JbC() {
-        TetrisUtils_1.TetrisUtils.IsEggLevel(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(this.hyc)) ? (this.GetItem(14)?.SetUIActive(!0), this.GetItem(13)?.SetUIActive(!1), this.GetArtText(7)?.SetText(""), this.GetArtText(8)?.SetText("")) : (this.GetItem(13)?.SetUIActive(!0), this.GetItem(14)?.SetUIActive(!1)), this.GetItem(1)?.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!1), this.GetArtText(7)?.SetColor(UE.Color.FromHex(TerisDefine_1.COMPLETE_COLOR_0)), this.GetArtText(8)?.SetColor(UE.Color.FromHex(TerisDefine_1.COMPLETE_COLOR_1))
+        TetrisUtils_1.TetrisUtils.IsEggLevel(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(
+                this.hyc)) ? (this.GetItem(14)
+                ?.SetUIActive(!0), this.GetItem(13)
+                ?.SetUIActive(!1), this.GetArtText(7)
+                ?.SetText(""), this.GetArtText(8)
+                ?.SetText("")) : (this.GetItem(13)
+                ?.SetUIActive(!0), this.GetItem(14)
+                ?.SetUIActive(!1)), this.GetItem(1)
+            ?.SetUIActive(!0), this.GetItem(2)
+            ?.SetUIActive(!1), this.GetItem(3)
+            ?.SetUIActive(!1), this.GetArtText(7)
+            ?.SetColor(UE.Color.FromHex(TerisDefine_1.COMPLETE_COLOR_0)), this.GetArtText(8)
+            ?.SetColor(UE.Color.FromHex(TerisDefine_1.COMPLETE_COLOR_1))
     }
     ZbC() {
-        this.GetArtText(7)?.SetColor(UE.Color.FromHex(TerisDefine_1.OPEN_COLOR_0)), this.GetArtText(8)?.SetColor(UE.Color.FromHex(TerisDefine_1.OPEN_COLOR_1)), TetrisUtils_1.TetrisUtils.IsEggLevel(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(this.hyc)) && (this.GetItem(6)?.SetUIActive(!0), this.GetItem(5)?.SetUIActive(!1), this.GetArtText(7)?.SetText(""), this.GetArtText(8)?.SetText("")), this.GetItem(2)?.SetUIActive(!0), this.GetItem(1)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!1)
+        this.GetArtText(7)
+            ?.SetColor(UE.Color.FromHex(TerisDefine_1.OPEN_COLOR_0)), this.GetArtText(8)
+            ?.SetColor(UE.Color.FromHex(TerisDefine_1.OPEN_COLOR_1)), TetrisUtils_1.TetrisUtils.IsEggLevel(
+                ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(this.hyc)) && (this.GetItem(6)
+                ?.SetUIActive(!0), this.GetItem(5)
+                ?.SetUIActive(!1), this.GetArtText(7)
+                ?.SetText(""), this.GetArtText(8)
+                ?.SetText("")), this.GetItem(2)
+            ?.SetUIActive(!0), this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(3)
+            ?.SetUIActive(!1)
     }
     Kdf() {
-        this.GetArtText(7)?.SetColor(UE.Color.FromHex(TerisDefine_1.LOCK_COLOR_0)), this.GetArtText(8)?.SetColor(UE.Color.FromHex(TerisDefine_1.LOCK_COLOR_1)), this.GetItem(3)?.SetUIActive(!0), this.GetItem(1)?.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!1)
+        this.GetArtText(7)
+            ?.SetColor(UE.Color.FromHex(TerisDefine_1.LOCK_COLOR_0)), this.GetArtText(8)
+            ?.SetColor(UE.Color.FromHex(TerisDefine_1.LOCK_COLOR_1)), this.GetItem(3)
+            ?.SetUIActive(!0), this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(2)
+            ?.SetUIActive(!1)
     }
     kwC() {
         var e = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData();

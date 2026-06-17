@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configOnlineMotorBroadcastByBr
     CONFIG_LIST_STAT_PREFIX = "configOnlineMotorBroadcastByBroadcastGroup.GetConfigList(";
 exports.configOnlineMotorBroadcastByBroadcastGroup = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (o, t = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,27 @@ exports.configOnlineMotorBroadcastByBroadcastGroup = {
             if (t) {
                 var a = KEY_PREFIX + `#${o})`;
                 const e = ConfigCommon_1.ConfigCommon.GetConfig(a);
-                if (e) return n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+                if (e) return n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), e
             }
             if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair)) {
                 const e = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["BroadcastGroup", o])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["BroadcastGroup", o]))
+                        break;
                     var r = void 0;
-                    if ([i, r] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["BroadcastGroup", o]), !i) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    r = OnlineMotorBroadcast_1.OnlineMotorBroadcast.getRootAsOnlineMotorBroadcast(new byte_buffer_1.ByteBuffer(new Uint8Array(r.buffer)));
+                    if ([i, r] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, [
+                            "BroadcastGroup", o
+                        ]), !i) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    r = OnlineMotorBroadcast_1.OnlineMotorBroadcast.getRootAsOnlineMotorBroadcast(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(r.buffer)));
                     e.push(r)
                 }
-                return t && (a = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, e, e.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+                return t && (a = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, e, e.length)),
+                    ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat
+                    ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

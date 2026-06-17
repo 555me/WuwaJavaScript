@@ -20,7 +20,9 @@ class MotorcycleDiySkinListItem extends GridProxyAbstract_1.GridProxyAbstract {
             t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t),
             o = MotorcycleDiyDefine_1.outlookToSkinCustomlizeNameMap.get(e.OutlookType),
             e = e.CanCustomizeNum;
-        o && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), o), t && this.SetTextureByPath(t, this.GetTexture(0)), this.GetText(2).SetText(e.toString()), this.RootItem?.SetAlpha(0 < e ? 1 : .5)
+        o && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), o), t && this.SetTextureByPath(t, this
+                .GetTexture(0)), this.GetText(2)
+            .SetText(e.toString()), this.RootItem?.SetAlpha(0 < e ? 1 : .5)
     }
 }
 exports.MotorcycleDiySkinListItem = MotorcycleDiySkinListItem;

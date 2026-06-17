@@ -17,11 +17,17 @@ class TsAnimNotifySummonRandom extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, r) {
         var t, i, e = e.GetOwner();
-        return !!(e && e instanceof TsBaseCharacter_1.default) && !(!e?.CharacterActorComponent?.IsAutonomousProxy || !(e = e?.CharacterActorComponent?.Entity)?.Valid || !((i = e.GetComponent(45)) && i.CurrentSkill && this.Action) || (i = {
-            Entity: e,
-            SkillComponent: i,
-            Skill: i.CurrentSkill
-        }, t = SkillBehaviorAction_1.SkillBehaviorAction.CalculateLocation(this.Action, i), i = SkillBehaviorAction_1.SkillBehaviorAction.CalculateRotation(this.Action, i), i = new UE.TransformDouble(i, t, Vector_1.Vector.OneVectorDouble), CreatureController_1.CreatureController.SummonRandomRequest(e.Id, this.SummonIndex, i, this.SkillId, this.IsVisible), 0))
+        return !!(e && e instanceof TsBaseCharacter_1.default) && !(!e?.CharacterActorComponent
+            ?.IsAutonomousProxy || !(e = e?.CharacterActorComponent?.Entity)
+            ?.Valid || !((i = e.GetComponent(45)) && i.CurrentSkill && this.Action) || (i = {
+                    Entity: e,
+                    SkillComponent: i,
+                    Skill: i.CurrentSkill
+                }, t = SkillBehaviorAction_1.SkillBehaviorAction.CalculateLocation(this.Action, i), i =
+                SkillBehaviorAction_1.SkillBehaviorAction.CalculateRotation(this.Action, i), i = new UE
+                .TransformDouble(i, t, Vector_1.Vector.OneVectorDouble), CreatureController_1
+                .CreatureController.SummonRandomRequest(e.Id, this.SummonIndex, i, this.SkillId, this
+                    .IsVisible), 0))
     }
     GetNotifyName() {
         return "随机召唤"

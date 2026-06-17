@@ -39,7 +39,10 @@ class WorldMapStreamingComponent extends MapComponent_1.MapComponent {
     }
     IsInStreamingRange(t) {
         var e, n, r, o;
-        return !t.IsStreaming || (n = this.NYa.MoveComponent, e = this.NYa.OutOfViewPortSize, n = n.MapUiPosition, o = t.GetUiPosition(), r = ModelManager_1.ModelManager.WorldMapModel.MapScale, this.t1_.Set(o.X * r + n.X, o.Y * r + n.Y), o = t.GetPreloadThreshold(), Math.abs(this.t1_.X) <= e.X + o.X && Math.abs(this.t1_.Y) <= e.Y + o.Y)
+        return !t.IsStreaming || (n = this.NYa.MoveComponent, e = this.NYa.OutOfViewPortSize, n = n
+            .MapUiPosition, o = t.GetUiPosition(), r = ModelManager_1.ModelManager.WorldMapModel.MapScale,
+            this.t1_.Set(o.X * r + n.X, o.Y * r + n.Y), o = t.GetPreloadThreshold(), Math.abs(this.t1_.X) <=
+            e.X + o.X && Math.abs(this.t1_.Y) <= e.Y + o.Y)
     }
 }
 exports.WorldMapStreamingComponent = WorldMapStreamingComponent;

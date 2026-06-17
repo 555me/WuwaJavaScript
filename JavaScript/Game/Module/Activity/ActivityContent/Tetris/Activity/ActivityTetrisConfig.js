@@ -8,7 +8,8 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     TetrisById_1 = require("../../../../../../Core/Define/ConfigQuery/TetrisById"),
     TetrisGemById_1 = require("../../../../../../Core/Define/ConfigQuery/TetrisGemById"),
     TetrisMapByMapId_1 = require("../../../../../../Core/Define/ConfigQuery/TetrisMapByMapId"),
-    TetrisPresetByLevelIdAndRound_1 = require("../../../../../../Core/Define/ConfigQuery/TetrisPresetByLevelIdAndRound"),
+    TetrisPresetByLevelIdAndRound_1 = require(
+    "../../../../../../Core/Define/ConfigQuery/TetrisPresetByLevelIdAndRound"),
     TetrisSettingByKey_1 = require("../../../../../../Core/Define/ConfigQuery/TetrisSettingByKey"),
     TetrisShapeAll_1 = require("../../../../../../Core/Define/ConfigQuery/TetrisShapeAll"),
     TetrisShapeById_1 = require("../../../../../../Core/Define/ConfigQuery/TetrisShapeById"),
@@ -18,7 +19,8 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
 class ActivityTetrisConfig extends ConfigBase_1.ConfigBase {
     GetAllShape() {
         var e = [];
-        for (const r of TetrisShapeAll_1.configTetrisShapeAll.GetConfigList()) e.push(this.GetTetrisShape(r.Id));
+        for (const r of TetrisShapeAll_1.configTetrisShapeAll.GetConfigList()) e.push(this.GetTetrisShape(r
+        .Id));
         return e
     }
     GetTetrisShape(e) {
@@ -53,7 +55,8 @@ class ActivityTetrisConfig extends ConfigBase_1.ConfigBase {
         for (let r = 0; r < TerisDefine_1.BOARDROWS; r++) {
             i[r] = [];
             for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++) {
-                var o = StringUtils_1.StringUtils.Format("Column{0}", (e + 1).toString()),
+                var o = StringUtils_1.StringUtils.Format("Column{0}", (e + 1)
+                        .toString()),
                     o = t[r][o];
                 i[r][e] = o
             }
@@ -73,9 +76,12 @@ class ActivityTetrisConfig extends ConfigBase_1.ConfigBase {
     }
     GetAllGroupByActivityId(e) {
         var r = TetrisByActivityId_1.configTetrisByActivityId.GetConfigList(e);
-        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "俄罗斯方块配置找不到对应的活动id", ["activityId", e]), [];
+        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "俄罗斯方块配置找不到对应的活动id", ["activityId",
+            e
+        ]), [];
         var i = new Map;
-        for (const s of r) i.has(s.GroupId) || i.set(s.GroupId, []), i.get(s.GroupId).push(s.Id);
+        for (const s of r) i.has(s.GroupId) || i.set(s.GroupId, []), i.get(s.GroupId)
+            .push(s.Id);
         var t, o, n = [];
         for ([t, o] of i) n.push({
             GroupId: t,
@@ -89,7 +95,9 @@ class ActivityTetrisConfig extends ConfigBase_1.ConfigBase {
     }
     GetGroupLevels(e, r) {
         var i = TetrisByActivityIdAndGroupId_1.configTetrisByActivityIdAndGroupId.GetConfigList(e, r);
-        return i || Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "俄罗斯方块找不到对应关卡配置", ["activityId", e], ["groupId", r]), i
+        return i || Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "俄罗斯方块找不到对应关卡配置", ["activityId", e], [
+            "groupId", r
+        ]), i
     }
     GetSetting(e) {
         var r = TetrisSettingByKey_1.configTetrisSettingByKey.GetConfig(e);

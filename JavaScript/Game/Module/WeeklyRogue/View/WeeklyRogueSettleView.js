@@ -7,18 +7,22 @@ const UE = require("ue"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    ActivityCorniceMeetingSettleView_1 = require("../../Activity/ActivityContent/CorniceMeeting/ActivityCorniceMeetingSettleView"),
+    ActivityCorniceMeetingSettleView_1 = require(
+        "../../Activity/ActivityContent/CorniceMeeting/ActivityCorniceMeetingSettleView"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     WeeklyRogueSettleInfoPanel_1 = require("../Components/WeeklyRogueSettleInfoPanel"),
     WeeklyRogueController_1 = require("../WeeklyRogueController"),
     LEAVETIME = 30;
 class WeeklyRogueSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ButtonMap = void 0, this.$Fe = void 0, this.Data = void 0, this.InfoPanel = void 0, this.zFe = () => {
-            WeeklyRogueController_1.WeeklyRogueController.Instance?.MarkAutoOpenDailyActivityWeekly(), this.CloseMe(e => {
-                e && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
-            })
-        }
+        super(...arguments), this.ButtonMap = void 0, this.$Fe = void 0, this.Data = void 0, this.InfoPanel =
+            void 0, this.zFe = () => {
+                WeeklyRogueController_1.WeeklyRogueController.Instance?.MarkAutoOpenDailyActivityWeekly(), this
+                    .CloseMe(e => {
+                        e && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController
+                            .LeaveInstanceDungeon()
+                    })
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,7 +34,10 @@ class WeeklyRogueSettleView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Data = this.OpenParam, this.ButtonMap = new Map, this.InfoPanel = new WeeklyRogueSettleInfoPanel_1.WeeklyRogueSettleInfoPanel, await Promise.all([this.ZFe(), this.InfoPanel.CreateThenShowByResourceIdAsync("UiItem_ResultScoreB", this.GetItem(20))]), this.InfoPanel.UpdateData(this.Data)
+        this.Data = this.OpenParam, this.ButtonMap = new Map, this.InfoPanel = new WeeklyRogueSettleInfoPanel_1
+            .WeeklyRogueSettleInfoPanel, await Promise.all([this.ZFe(), this.InfoPanel
+                .CreateThenShowByResourceIdAsync("UiItem_ResultScoreB", this.GetItem(20))
+            ]), this.InfoPanel.UpdateData(this.Data)
     }
     OnBeforeShow() {
         this.e3e(), this.RefreshTitle()
@@ -40,19 +47,26 @@ class WeeklyRogueSettleView extends UiViewBase_1.UiViewBase {
     }
     RefreshTitle() {
         var e;
-        void 0 !== this.Data && (e = this.GetText(1), this.GetTexture(2)?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Text_ChallengeFinish_Text"), this.PlaySequence("Success"))
+        void 0 !== this.Data && (e = this.GetText(1), this.GetTexture(2)
+            ?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Text_ChallengeFinish_Text"), this
+            .PlaySequence("Success"))
     }
     o3e() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.$Fe) && TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.$Fe = void 0
+        TimerSystem_1.GameplayTimerSystem.Has(this.$Fe) && TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe),
+            this.$Fe = void 0
     }
     e3e() {
         let e = LEAVETIME + 1;
         this.$Fe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            e <= 0 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.zFe()) : this.ButtonMap.get(0).SetFloatText("InstanceDungeonLeftTimeToAutoLeave", (e--).toString())
+            e <= 0 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.zFe()) : this.ButtonMap
+                .get(0)
+                .SetFloatText("InstanceDungeonLeftTimeToAutoLeave", (e--)
+                    .toString())
         }, CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     async ZFe() {
-        this.GetItem(5)?.SetUIActive(!1), await this.i3e(this.GetItem(5), 0, this.zFe);
+        this.GetItem(5)
+            ?.SetUIActive(!1), await this.i3e(this.GetItem(5), 0, this.zFe);
         var e = this.ButtonMap.get(0);
         e.SetBtnText("Leave"), e.SetFloatText("InstanceDungeonLeftTimeToAutoLeave", LEAVETIME.toString())
     }

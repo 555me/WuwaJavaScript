@@ -9,11 +9,16 @@ const Log_1 = require("../../../Core/Common/Log"),
     ShipTowerDefine_1 = require("./ShipTowerDefine");
 class ShipTowerTeamData {
     constructor() {
-        this.InstId = 0, this.Index = 0, this.RoleList = [], this.BuffData = void 0, this.BuffDataEdit = void 0, this.StageId = 0, this.CurrentScore = 0, this.NewChallengeScore = 0, this.TeamInstName = "", this.AreaName = "", this.TeamName = ""
+        this.InstId = 0, this.Index = 0, this.RoleList = [], this.BuffData = void 0, this.BuffDataEdit = void 0,
+            this.StageId = 0, this.CurrentScore = 0, this.NewChallengeScore = 0, this.TeamInstName = "", this
+            .AreaName = "", this.TeamName = ""
     }
     Init(e, t, i) {
-        this.InstId = e, this.Index = t, this.StageId = i, this.TeamInstName = this.GetInstanceDungeonCfg()?.MapName ?? "MapName";
-        e = 0 === t ? ShipTowerDefine_1.shipTowerTextKey.TeamName1 : ShipTowerDefine_1.shipTowerTextKey.TeamName2, this.TeamName = e, i = 0 === t ? ShipTowerDefine_1.shipTowerTextKey.TeamAreaNameUp : ShipTowerDefine_1.shipTowerTextKey.TeamAreaNameDown;
+        this.InstId = e, this.Index = t, this.StageId = i, this.TeamInstName = this.GetInstanceDungeonCfg()
+            ?.MapName ?? "MapName";
+        e = 0 === t ? ShipTowerDefine_1.shipTowerTextKey.TeamName1 : ShipTowerDefine_1.shipTowerTextKey.TeamName2,
+            this.TeamName = e, i = 0 === t ? ShipTowerDefine_1.shipTowerTextKey.TeamAreaNameUp : ShipTowerDefine_1
+            .shipTowerTextKey.TeamAreaNameDown;
         this.AreaName = i;
         for (let e = 0; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) {
             var o = {
@@ -53,7 +58,8 @@ class ShipTowerTeamData {
         const i = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         this.RoleList.forEach(e => {
             var t = this.GetRoleIndexInAllTeam(e.PositionIndex + 1),
-                t = i.get(t)?.GetDataId() ?? 0;
+                t = i.get(t)
+                ?.GetDataId() ?? 0;
             this.pA_(e, t)
         })
     }
@@ -72,7 +78,10 @@ class ShipTowerTeamData {
     }
     yA_(e, t = !0) {
         var i = this.GetRoleIndexInAllTeam(e.PositionIndex + 1);
-        e.RoleIdEdit ? (e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.RoleIdEdit)) && (ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.set(i, e), t) && ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(e.GetDataId()) : ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.delete(i)
+        e.RoleIdEdit ? (e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.RoleIdEdit)) && (ModelManager_1
+                .ModelManager.RoleSelectModel.RoleIndexMap.set(i, e), t) && ModelManager_1.ModelManager
+            .RoleSelectModel.SelectedRoleSet.add(e.GetDataId()) : ModelManager_1.ModelManager.RoleSelectModel
+            .RoleIndexMap.delete(i)
     }
     GetRoleIndexInAllTeam(e) {
         return this.Index * EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM + e
@@ -129,7 +138,8 @@ class ShipTowerTeamData {
     }
     ProtoSetRole(e, t) {
         var i = this.RoleList[t];
-        i ? (this.SA_(i, e), this.pA_(i, e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ProtoSetRole", ["index", t])
+        i ? (this.SA_(i, e), this.pA_(i, e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69,
+            "ProtoSetRole", ["index", t])
     }
     ProtoSetBuff(e = 0) {
         e = ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e);
@@ -137,7 +147,8 @@ class ShipTowerTeamData {
     }
     ProtoSetSkillBranch(e, t) {
         var i = this.RoleList[t];
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoSetSkillBranch", ["roleId", i.RoleId], ["skillBranchId", e], ["index", t]), i && (i.SkillBranchId = e, i.SkillBranchIdEdit = e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoSetSkillBranch", ["roleId", i.RoleId],
+            ["skillBranchId", e], ["index", t]), i && (i.SkillBranchId = e, i.SkillBranchIdEdit = e)
     }
     UpdateCurrentScore(e) {
         this.CurrentScore = e
@@ -162,7 +173,9 @@ class ShipTowerTeamData {
         e.RoleId = t
     }
     pA_(e, t = 0, i = !1) {
-        (e.RoleIdEdit = t) <= 0 ? e.RoleIdEdit = 0 : i ? e.RoleIdEdit = ModelManager_1.ModelManager.ShipTowerModel.IsCanUseRole(t) ? t : 0 : ModelManager_1.ModelManager.RoleModel?.IsMainRole(t) && (e.RoleIdEdit = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId() ?? t)
+        (e.RoleIdEdit = t) <= 0 ? e.RoleIdEdit = 0 : i ? e.RoleIdEdit = ModelManager_1.ModelManager.ShipTowerModel
+            .IsCanUseRole(t) ? t : 0 : ModelManager_1.ModelManager.RoleModel?.IsMainRole(t) && (e.RoleIdEdit =
+                ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId() ?? t)
     }
     MA_(e) {
         this.BuffData = e
@@ -182,7 +195,9 @@ class ShipTowerTeamData {
         e?.RL_.forEach((e, t) => {
             this.pA_(this.RoleList[t], e)
         }), this.UpdateBuffIdEdit(e?.AL_), e?.sjC.forEach((e, t) => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoTeamEditFromResult", ["roleId", this.RoleList[t].RoleId], ["skillBranchId", e], ["index", t]), this.RoleList[t].SkillBranchIdEdit = e
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoTeamEditFromResult", [
+                "roleId", this.RoleList[t].RoleId
+            ], ["skillBranchId", e], ["index", t]), this.RoleList[t].SkillBranchIdEdit = e
         })
     }
     ProtoSetNewChallengeScore(e) {
@@ -195,7 +210,8 @@ class ShipTowerTeamData {
         var e = ModelManager_1.ModelManager.ShipTowerModel.CurSeason;
         let t = void 0,
             i = 0;
-        for (const o of ConfigManager_1.ConfigManager.ShipTowerConfig.GetStageInfoCfgByInstId(this.InstId)) e >= o.SeasonVersion && o.SeasonVersion >= i && (i = o.SeasonVersion, t = o);
+        for (const o of ConfigManager_1.ConfigManager.ShipTowerConfig.GetStageInfoCfgByInstId(this.InstId)) e >= o
+            .SeasonVersion && o.SeasonVersion >= i && (i = o.SeasonVersion, t = o);
         return t
     }
     GetInfoAttr() {
@@ -214,13 +230,15 @@ class ShipTowerTeamData {
         const i = [];
         e?.BuffId?.forEach(e => {
             var t = ConfigManager_1.ConfigManager.ShipTowerConfig.GetWordInfoCfgById(e);
-            t && (e = this.OG_(e, t), t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t.Desc, t.Desc), i.push({
+            t && (e = this.OG_(e, t), t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t.Desc,
+                t.Desc), i.push({
                 Desc: t,
                 ...e
             }))
-        }), i.length || (e = ShipTowerDefine_1.shipTowerTextKey.WordNull, e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e), i.push({
-            Desc: e
-        }));
+        }), i.length || (e = ShipTowerDefine_1.shipTowerTextKey.WordNull, e = ConfigManager_1.ConfigManager
+            .TextConfig.GetMultiTextByKey(e, e), i.push({
+                Desc: e
+            }));
         e = ShipTowerDefine_1.shipTowerTextKey.MonsterWord;
         return {
             Title: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e),
@@ -270,7 +288,8 @@ class ShipTowerTeamData {
     }
     UpdateMainRoleToEdit() {
         this.RoleList.forEach(e => {
-            0 < e.RoleIdEdit && ModelManager_1.ModelManager.RoleModel?.IsMainRole(e.RoleIdEdit) && this.pA_(e, e.RoleIdEdit)
+            0 < e.RoleIdEdit && ModelManager_1.ModelManager.RoleModel?.IsMainRole(e.RoleIdEdit) && this.pA_(
+                e, e.RoleIdEdit)
         })
     }
 }

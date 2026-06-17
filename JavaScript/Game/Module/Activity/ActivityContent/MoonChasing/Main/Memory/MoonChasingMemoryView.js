@@ -14,9 +14,11 @@ const UE = require("ue"),
     BuildingMapTileModule_1 = require("../Build/BuildingMapTileModule");
 class MoonChasingMemoryView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.kDn = void 0, this.o4o = void 0, this.lqe = void 0, this.Cho = void 0, this.v7s = [], this.M7s = () => {
-            UiManager_1.UiManager.OpenView("MoonChasingMemoryDetailView", this.v7s), ModelManager_1.ModelManager.MoonChasingModel.RemoveMemoryRedDot()
-        }
+        super(...arguments), this.kDn = void 0, this.o4o = void 0, this.lqe = void 0, this.Cho = void 0, this
+            .v7s = [], this.M7s = () => {
+                UiManager_1.UiManager.OpenView("MoonChasingMemoryDetailView", this.v7s), ModelManager_1
+                    .ModelManager.MoonChasingModel.RemoveMemoryRedDot()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,7 +28,9 @@ class MoonChasingMemoryView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await ControllerHolder_1.ControllerHolder.MoonChasingController.TrackMoonAllDataRequest(), await this.JDn(), this.S7s(), this.VKs(), this.v7s = await ControllerHolder_1.ControllerHolder.MoonChasingController.TrackMoonMemoryInfoRequest()
+        await ControllerHolder_1.ControllerHolder.MoonChasingController.TrackMoonAllDataRequest(), await this
+            .JDn(), this.S7s(), this.VKs(), this.v7s = await ControllerHolder_1.ControllerHolder
+            .MoonChasingController.TrackMoonMemoryInfoRequest()
     }
     OnStart() {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(() => {
@@ -49,7 +53,9 @@ class MoonChasingMemoryView extends UiViewBase_1.UiViewBase {
         this.o4o.SetScaleSafeArea(e, 2), this.o4o.SetScale(e, 5)
     }
     async JDn() {
-        this.kDn = new BuildingMapTileModule_1.BuildingMapTileModule(!1, !0), await this.kDn.CreateThenShowByActorAsync(this.GetDraggable(2).GetOwner()), this.kDn.SetAllBuildingExhibitionMode(!0)
+        this.kDn = new BuildingMapTileModule_1.BuildingMapTileModule(!1, !0), await this.kDn
+            .CreateThenShowByActorAsync(this.GetDraggable(2)
+                .GetOwner()), this.kDn.SetAllBuildingExhibitionMode(!0)
     }
 }
 exports.MoonChasingMemoryView = MoonChasingMemoryView;

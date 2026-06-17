@@ -38,34 +38,54 @@ class PhantomArenaFieldData {
         return !!this.HasClickActiveSkill && !this.IsInSkillCd
     }
     get FieldName() {
-        return this.CardData ? ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId).Name : ""
+        return this.CardData ? ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this
+                .CardData.ConfigId)
+            .Name : ""
     }
     get FieldEffectResource() {
         var e;
-        return this.CardData ? (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleElementConfig(e.Element).FieldActivateUi) : ""
+        return this.CardData ? (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this
+                .CardData.ConfigId), ConfigManager_1.ConfigManager.PhantomArenaConfig
+            .GetPhantomBattleElementConfig(e.Element)
+            .FieldActivateUi) : ""
     }
     get FieldActivateMaterial() {
         var e;
-        return this.CardData ? (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleElementConfig(e.Element).FieldActivateMaterial) : ""
+        return this.CardData ? (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this
+                .CardData.ConfigId), ConfigManager_1.ConfigManager.PhantomArenaConfig
+            .GetPhantomBattleElementConfig(e.Element)
+            .FieldActivateMaterial) : ""
     }
     get FieldBg() {
-        return this.CardData ? ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId).FieldBg : ""
+        return this.CardData ? ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this
+                .CardData.ConfigId)
+            .FieldBg : ""
     }
     get FieldElementNiagara() {
         var e;
-        return this.CardData ? (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleElementConfig(e.Element).FieldElementNiagara) : ""
+        return this.CardData ? (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this
+                .CardData.ConfigId), ConfigManager_1.ConfigManager.PhantomArenaConfig
+            .GetPhantomBattleElementConfig(e.Element)
+            .FieldElementNiagara) : ""
     }
     get FieldActivateElementNiagara() {
         var e;
-        return this.CardData ? (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleElementConfig(e.Element).FieldActivateElementNiagara) : ""
+        return this.CardData ? (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this
+                .CardData.ConfigId), ConfigManager_1.ConfigManager.PhantomArenaConfig
+            .GetPhantomBattleElementConfig(e.Element)
+            .FieldActivateElementNiagara) : ""
     }
     get FieldAudio() {
         var e;
-        return this.CardData ? (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleElementConfig(e.Element).FieldAudio) : ""
+        return this.CardData ? (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this
+                .CardData.ConfigId), ConfigManager_1.ConfigManager.PhantomArenaConfig
+            .GetPhantomBattleElementConfig(e.Element)
+            .FieldAudio) : ""
     }
     get BaseColor() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.BaseColor
         }
@@ -73,7 +93,8 @@ class PhantomArenaFieldData {
     }
     get BackGroundColor() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.BackGroundColor
         }
@@ -81,7 +102,8 @@ class PhantomArenaFieldData {
     }
     get FieldIcon() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldIcon
         }
@@ -89,7 +111,8 @@ class PhantomArenaFieldData {
     }
     get FieldRing() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldRing
         }
@@ -97,7 +120,8 @@ class PhantomArenaFieldData {
     }
     get FieldActivateIcon() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldActivateIcon
         }
@@ -105,7 +129,8 @@ class PhantomArenaFieldData {
     }
     get FieldActivateRing() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldActivateRing
         }
@@ -113,7 +138,8 @@ class PhantomArenaFieldData {
     }
     get FieldButtonColor() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldButtonColor
         }
@@ -121,7 +147,8 @@ class PhantomArenaFieldData {
     }
     get FieldNorColor() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldNorColor
         }
@@ -129,7 +156,8 @@ class PhantomArenaFieldData {
     }
     get FieldActivateColor() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldActivateColor
         }
@@ -137,7 +165,8 @@ class PhantomArenaFieldData {
     }
     get FieldLightColor() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldLightColor
         }
@@ -145,7 +174,8 @@ class PhantomArenaFieldData {
     }
     get FieldReleaseColor() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldReleaseColor
         }
@@ -153,7 +183,8 @@ class PhantomArenaFieldData {
     }
     get FieldSkillTexRelease() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldSkillTexRelease
         }
@@ -161,7 +192,8 @@ class PhantomArenaFieldData {
     }
     get FieldSkillTexBg() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldSkillTexBg
         }
@@ -169,7 +201,8 @@ class PhantomArenaFieldData {
     }
     get FieldSkillTexIcon() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldSkillTexIcon
         }
@@ -177,7 +210,8 @@ class PhantomArenaFieldData {
     }
     get FieldTexSmokeColor() {
         if (this.CardData) {
-            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData.ConfigId),
+            var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.CardData
+                    .ConfigId),
                 e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEffectConfig(e.EffectId);
             if (e) return e.FieldTexSmokeColor
         }

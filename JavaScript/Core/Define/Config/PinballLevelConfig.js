@@ -48,13 +48,16 @@ class PinballLevelConfig {
         return this.scoredesc()
     }
     get ScoreLevelReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.scorelevelrewardLength(), this.scorelevelrewardKey, this.scorelevelrewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.scorelevelrewardLength(), this.scorelevelrewardKey, this
+            .scorelevelrewardValue, this)
     }
     scorelevelrewardKey(t) {
-        return this.scorelevelreward(t)?.key()
+        return this.scorelevelreward(t)
+            ?.key()
     }
     scorelevelrewardValue(t) {
-        return this.scorelevelreward(t)?.value()
+        return this.scorelevelreward(t)
+            ?.value()
     }
     get LevelTime() {
         return this.leveltime()
@@ -96,7 +99,8 @@ class PinballLevelConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPinballLevelConfig(t, i) {
-        return (i || new PinballLevelConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PinballLevelConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -123,7 +127,9 @@ class PinballLevelConfig {
     }
     prelevelidsArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     firstcleardropid() {
         var t = this.J7.__offset(this.z7, 12);
@@ -136,17 +142,20 @@ class PinballLevelConfig {
     name(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     desc(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     icon(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetStarcondAt(t) {
         return this.starcond(t)
@@ -161,7 +170,9 @@ class PinballLevelConfig {
     }
     starcondArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRecommendroleAt(t) {
         return this.recommendrole(t)
@@ -176,7 +187,9 @@ class PinballLevelConfig {
     }
     recommendroleArray() {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetTrailroleAt(t) {
         return this.trailrole(t)
@@ -191,19 +204,23 @@ class PinballLevelConfig {
     }
     trailroleArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     scoredesc(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetScorelevelrewardAt(t, i) {
         return this.scorelevelreward(t)
     }
     scorelevelreward(t, i) {
         var s = this.J7.__offset(this.z7, 30);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     scorelevelrewardLength() {
         var t = this.J7.__offset(this.z7, 30);
@@ -236,12 +253,14 @@ class PinballLevelConfig {
     failtipstxt(t) {
         var i = this.J7.__offset(this.z7, 44),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     levelbg(t) {
         var i = this.J7.__offset(this.z7, 46),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     nextlevelid() {
         var t = this.J7.__offset(this.z7, 48);
@@ -258,7 +277,8 @@ class PinballLevelConfig {
     feverbarmaterialpath(t) {
         var i = this.J7.__offset(this.z7, 54),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.PinballLevelConfig = PinballLevelConfig;

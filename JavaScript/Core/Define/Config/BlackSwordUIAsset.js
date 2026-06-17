@@ -26,7 +26,8 @@ class BlackSwordUIAsset {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsBlackSwordUIAsset(t, s) {
-        return (s || new BlackSwordUIAsset).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new BlackSwordUIAsset)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -38,7 +39,8 @@ class BlackSwordUIAsset {
     levelcolors(t, s) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     levelcolorsLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -50,7 +52,8 @@ class BlackSwordUIAsset {
     patternpaths(t, s) {
         var e = this.J7.__offset(this.z7, 8),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     patternpathsLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -62,7 +65,8 @@ class BlackSwordUIAsset {
     starpaths(t, s) {
         var e = this.J7.__offset(this.z7, 10),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     starpathsLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -74,7 +78,8 @@ class BlackSwordUIAsset {
     countdowntextasset(t, s) {
         var e = this.J7.__offset(this.z7, 12),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     countdowntextassetLength() {
         var t = this.J7.__offset(this.z7, 12);

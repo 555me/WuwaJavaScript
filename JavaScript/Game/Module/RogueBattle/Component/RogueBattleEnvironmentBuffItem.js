@@ -13,7 +13,8 @@ class RogueBattleEnvironmentBuffItemWithTexture extends GridProxyAbstract_1.Grid
         ]
     }
     Refresh(t, e, i) {
-        this.SetTextureByPath(t.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.TextId, ...t.Param)
+        this.SetTextureByPath(t.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+            t.TextId, ...t.Param)
     }
 }
 exports.RogueBattleEnvironmentBuffItemWithTexture = RogueBattleEnvironmentBuffItemWithTexture;
@@ -25,7 +26,8 @@ class RogueBattleEnvironmentBuffItemWithSprite extends GridProxyAbstract_1.GridP
         ]
     }
     Refresh(t, e, i) {
-        this.SetSpriteByPath(t.Icon, this.GetSprite(0), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.TextId, ...t.Param)
+        this.SetSpriteByPath(t.Icon, this.GetSprite(0), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+            1), t.TextId, ...t.Param)
     }
 }
 exports.RogueBattleEnvironmentBuffItemWithSprite = RogueBattleEnvironmentBuffItemWithSprite;

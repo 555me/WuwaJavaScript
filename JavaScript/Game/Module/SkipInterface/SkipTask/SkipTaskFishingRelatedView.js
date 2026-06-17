@@ -15,11 +15,14 @@ class SkipTaskFishingRelatedView extends SkipTask_1.SkipTask {
         }, this.JO_ = () => {
             this.lY_("FishingHandBookView") || UiManager_1.UiManager.OpenView("FishingHandBookView")
         }, this.eG_ = () => {
-            this.lY_("DockyardView") || ControllerHolder_1.ControllerHolder.FishingController.OpenDockyardView()
+            this.lY_("DockyardView") || ControllerHolder_1.ControllerHolder.FishingController
+                .OpenDockyardView()
         }, this.tG_ = () => {
-            this.lY_("DockyardShopMainView") || ControllerHolder_1.ControllerHolder.FishingController.OpenDockyardShopView(1)
+            this.lY_("DockyardShopMainView") || ControllerHolder_1.ControllerHolder.FishingController
+                .OpenDockyardShopView(1)
         }, this.iG_ = () => {
-            this.lY_("DockyardShopMainView") || ControllerHolder_1.ControllerHolder.FishingController.OpenDockyardShopView(0)
+            this.lY_("DockyardShopMainView") || ControllerHolder_1.ControllerHolder.FishingController
+                .OpenDockyardShopView(0)
         }
     }
     OnRun(e, i, a) {
@@ -54,13 +57,16 @@ class SkipTaskFishingRelatedView extends SkipTask_1.SkipTask {
         return void 0 !== UiManager_1.UiManager.GetViewByName("FishingDockView")
     }
     CheckIsInSailing() {
-        return ModelManager_1.ModelManager.FishingModel.GetShipData()?.IsShipDriving() ?? !1
+        return ModelManager_1.ModelManager.FishingModel.GetShipData()
+            ?.IsShipDriving() ?? !1
     }
     SkipToMap() {
-        let e = ModelManager_1.ModelManager.FishingModel.GetShipData().GetLastPortId();
+        let e = ModelManager_1.ModelManager.FishingModel.GetShipData()
+            .GetLastPortId();
         e <= 0 && (e = DEFAULT_PORT_ID);
         var i = {
-            MarkId: ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortConfig(e).MarkId,
+            MarkId: ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortConfig(e)
+                .MarkId,
             MarkType: 34
         };
         ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, i)
@@ -72,7 +78,8 @@ class SkipTaskFishingRelatedView extends SkipTask_1.SkipTask {
         this.CheckMainViewOpen() || this.CheckIsInSailing() ? e() : this.SkipToMap()
     }
     lY_(e) {
-        return !!UiManager_1.UiManager.IsViewOpen(e) || void 0 !== UiManager_1.UiManager.GetViewByName(e) && (UiManager_1.UiManager.NormalResetToView(e), !0)
+        return !!UiManager_1.UiManager.IsViewOpen(e) || void 0 !== UiManager_1.UiManager.GetViewByName(e) && (
+            UiManager_1.UiManager.NormalResetToView(e), !0)
     }
 }
 exports.SkipTaskFishingRelatedView = SkipTaskFishingRelatedView;

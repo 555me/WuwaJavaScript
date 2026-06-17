@@ -11,7 +11,9 @@ class InstanceDungeonAreaView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.qWe = () => {
             var e;
-            this.GetText(0) && (e = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonName()) && this.GetText(0).SetText(e)
+            this.GetText(0) && (e = ModelManager_1.ModelManager.InstanceDungeonModel
+                .GetInstanceDungeonName()) && this.GetText(0)
+                .SetText(e)
         }
     }
     OnRegisterComponent() {

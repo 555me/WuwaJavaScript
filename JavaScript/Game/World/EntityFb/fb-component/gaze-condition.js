@@ -12,10 +12,12 @@ class GazeCondition {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsGazeCondition(t, e) {
-        return (e || new GazeCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new GazeCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGazeCondition(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new GazeCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new GazeCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     gazeInDistance() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class GazeCondition {
     }
     scanRange(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new cone_trigger_shape_js_1.ConeTriggerShape).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new cone_trigger_shape_js_1.ConeTriggerShape)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startGazeCondition(t) {
         t.startObject(2)

@@ -12,8 +12,10 @@ class NotObtainedRoleDevRoleDetailItemData {
     }
     InitByRoleId(e) {
         this.E1d = [];
-        var t = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e).RoleLevel,
-            a = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e).RoleBreachLevel;
+        var t = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e)
+            .RoleLevel,
+            a = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e)
+            .RoleBreachLevel;
         this.kyd(e, 1, t), this.Oyd(e, 0, a)
     }
     kyd(e, t, a) {
@@ -39,7 +41,8 @@ class NotObtainedRoleDevRoleDetailItemData {
     }
     J7d(e) {
         return e.sort((e, t) => {
-            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
+            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t =
+                ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
             return (e?.QualityId ?? 0) - (t?.QualityId ?? 0)
         })
     }
@@ -68,10 +71,11 @@ class NotObtainedRoleDevRoleDetailItemData {
     }
     r9d(e, t, a, r) {
         var i;
-        t <= r || (e = e[e.length - 1], i = ModelManager_1.ModelManager.RoleModel.GetRoleExpItemExp(e.ItemId), t = Math.ceil((t - r) / i), a.push({
-            ItemId: e.ItemId,
-            RequiredCount: t
-        }))
+        t <= r || (e = e[e.length - 1], i = ModelManager_1.ModelManager.RoleModel.GetRoleExpItemExp(e.ItemId), t =
+            Math.ceil((t - r) / i), a.push({
+                ItemId: e.ItemId,
+                RequiredCount: t
+            }))
     }
     R1d(e, t, a) {
         if (!(a <= t)) {
@@ -98,7 +102,8 @@ class NotObtainedRoleDevRoleDetailItemData {
         })
     }
     X7d(e, t) {
-        t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t), e = RoleDevUtils_1.RoleDevUtils.BuildDetailItemData(e, t, 1);
+        t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t), e = RoleDevUtils_1.RoleDevUtils
+            .BuildDetailItemData(e, t, 1);
         return 0 < e.length ? e : []
     }
     get DetailItems() {

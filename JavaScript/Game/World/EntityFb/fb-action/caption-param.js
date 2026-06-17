@@ -11,10 +11,12 @@ class CaptionParam {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsCaptionParam(t, a) {
-        return (a || new CaptionParam).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new CaptionParam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCaptionParam(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CaptionParam).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CaptionParam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     startTime() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class CaptionParam {
         return t.endObject()
     }
     static createCaptionParam(t, a, i, r) {
-        return CaptionParam.startCaptionParam(t), CaptionParam.addStartTime(t, a), CaptionParam.addTotalTime(t, i), CaptionParam.addIntervalTime(t, r), CaptionParam.endCaptionParam(t)
+        return CaptionParam.startCaptionParam(t), CaptionParam.addStartTime(t, a), CaptionParam.addTotalTime(t, i),
+            CaptionParam.addIntervalTime(t, r), CaptionParam.endCaptionParam(t)
     }
 }
 exports.CaptionParam = CaptionParam;

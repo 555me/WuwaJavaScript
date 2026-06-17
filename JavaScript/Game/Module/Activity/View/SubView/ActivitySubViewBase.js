@@ -10,16 +10,21 @@ const TimeUtil_1 = require("../../../../Common/TimeUtil"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class ActivitySubViewBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ActivityRemainTimeText = "", this.ActivityBaseData = void 0, this.LevelSequencePlayer = void 0, this.SubViewOpenParam = void 0, this.MBn = e => {
-            this.OnSequenceStart(e)
-        }, this.yTn = e => {
-            this.OnSequenceClose(e)
-        }, this.kOe = () => {
-            this.OnTimer(TimeUtil_1.TimeUtil.InverseMillisecond)
-        }
+        super(...arguments), this.ActivityRemainTimeText = "", this.ActivityBaseData = void 0, this
+            .LevelSequencePlayer = void 0, this.SubViewOpenParam = void 0, this.MBn = e => {
+                this.OnSequenceStart(e)
+            }, this.yTn = e => {
+                this.OnSequenceClose(e)
+            }, this.kOe = () => {
+                this.OnTimer(TimeUtil_1.TimeUtil.InverseMillisecond)
+            }
     }
     OnBeforeShowImplement() {
-        this.jm(), ControllerHolder_1.ControllerHolder.ActivityController.RegisterRefreshTimerDelegate(this.kOe), this.LevelSequencePlayer || (this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.LevelSequencePlayer.BindSequenceStartEvent(this.MBn), this.LevelSequencePlayer.BindSequenceCloseEvent(this.yTn)), this.kOe(), this.OnAddEventListener()
+        this.jm(), ControllerHolder_1.ControllerHolder.ActivityController.RegisterRefreshTimerDelegate(this
+            .kOe), this.LevelSequencePlayer || (this.LevelSequencePlayer = new LevelSequencePlayer_1
+                .LevelSequencePlayer(this.RootItem), this.LevelSequencePlayer.BindSequenceStartEvent(this.MBn),
+                this.LevelSequencePlayer.BindSequenceCloseEvent(this.yTn)), this.kOe(), this
+            .OnAddEventListener()
     }
     OnSequenceStart(e) {}
     OnSequenceClose(e) {}
@@ -37,7 +42,8 @@ class ActivitySubViewBase extends UiPanelBase_1.UiPanelBase {
     }
     OnSetData() {}
     RefreshView() {
-        this.ActivityBaseData && ModelManager_1.ModelManager.ActivityModel.SendActivityTabViewOpenLogData(this.ActivityBaseData), this.OnRefreshView()
+        this.ActivityBaseData && ModelManager_1.ModelManager.ActivityModel.SendActivityTabViewOpenLogData(this
+            .ActivityBaseData), this.OnRefreshView()
     }
     async BeforeShowSelfAsync() {
         await this.OnBeforeShowSelfAsync()
@@ -52,14 +58,16 @@ class ActivitySubViewBase extends UiPanelBase_1.UiPanelBase {
     async OnBeforeShowSelfAsync() {}
     async OnBeforeHideSelfAsync() {}
     PlaySubViewSequence(e, t = !1) {
-        this.LevelSequencePlayer.CheckSeqActorIsSeqPlaying(e) ? this.LevelSequencePlayer.ReplaySequenceByKey(e) : this.LevelSequencePlayer.PlayLevelSequenceByName(e, t)
+        this.LevelSequencePlayer.CheckSeqActorIsSeqPlaying(e) ? this.LevelSequencePlayer.ReplaySequenceByKey(
+            e) : this.LevelSequencePlayer.PlayLevelSequenceByName(e, t)
     }
     GetTimeVisibleAndRemainTime() {
         return ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.ActivityBaseData)
     }
     GetCurrentLockConditionText() {
         var e;
-        return this.ActivityBaseData.IsUnLock() ? "" : (e = this.ActivityBaseData.ConditionGroupId, LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e) ?? "")
+        return this.ActivityBaseData.IsUnLock() ? "" : (e = this.ActivityBaseData.ConditionGroupId,
+            LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e) ?? "")
     }
     OnTimer(e) {}
     OnBeforeDestroyImplement() {

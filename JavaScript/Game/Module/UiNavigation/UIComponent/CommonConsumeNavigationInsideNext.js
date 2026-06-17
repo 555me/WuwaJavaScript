@@ -10,7 +10,8 @@ class CommonConsumeNavigationInsideNext extends HotKeyComponent_1.HotKeyComponen
     }
     OnRefreshSelfHotKeyState(e) {
         e = e.GetFocusListener();
-        e && this.IsLinkListener(e.GetOwner()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCanFocusInsideListener(e) ? this.SetVisibleMode(2, !0) : this.SetVisibleMode(2, !1)
+        e && this.IsLinkListener(e.GetOwner()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController
+            .GetCanFocusInsideListener(e) ? this.SetVisibleMode(2, !0) : this.SetVisibleMode(2, !1)
     }
 }
 exports.CommonConsumeNavigationInsideNext = CommonConsumeNavigationInsideNext;

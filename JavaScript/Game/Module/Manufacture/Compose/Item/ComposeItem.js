@@ -32,15 +32,18 @@ class ComposeItem extends GridProxyAbstract_1.GridProxyAbstract {
     P5e() {
         var i = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(this.fGt.ConfigId),
             i = ConfigManager_1.ConfigManager.ComposeConfig.GetLocalText(i.Name);
-        this.GetText(12).SetText(i)
+        this.GetText(12)
+            .SetText(i)
     }
     BGt() {
         switch (this.fGt.MainType) {
             case 1:
-                if (35 === this.fGt.SubType) return void this.SetItemQualityIcon(this.GetSprite(10), this.fGt.ConfigId);
+                if (35 === this.fGt.SubType) return void this.SetItemQualityIcon(this.GetSprite(10), this.fGt
+                    .ConfigId);
                 break;
             case 2:
-                if (37 === this.fGt.SubType) return void this.SetItemQualityIcon(this.GetSprite(10), this.fGt.ConfigId)
+                if (37 === this.fGt.SubType) return void this.SetItemQualityIcon(this.GetSprite(10), this.fGt
+                    .ConfigId)
         }
         var i = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(this.fGt.ConfigId);
         this.SetItemQualityIcon(this.GetSprite(10), i.ItemId)
@@ -48,11 +51,15 @@ class ComposeItem extends GridProxyAbstract_1.GridProxyAbstract {
     Kbe() {
         switch (this.fGt.MainType) {
             case 1:
-                if (0 === this.fGt.SubType) return i = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(this.fGt.ConfigId), void this.SetItemIcon(this.GetTexture(11), i.ItemId);
+                if (0 === this.fGt.SubType) return i = ConfigManager_1.ConfigManager.ComposeConfig
+                    .GetSynthesisFormulaById(this.fGt.ConfigId), void this.SetItemIcon(this.GetTexture(11),
+                        i.ItemId);
                 this.SetItemIcon(this.GetTexture(11), this.fGt.ConfigId);
                 break;
             case 2:
-                if (0 === this.fGt.SubType) return i = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(this.fGt.ConfigId), void this.SetItemIcon(this.GetTexture(11), i.ItemId);
+                if (0 === this.fGt.SubType) return i = ConfigManager_1.ConfigManager.ComposeConfig
+                    .GetSynthesisFormulaById(this.fGt.ConfigId), void this.SetItemIcon(this.GetTexture(11),
+                        i.ItemId);
                 this.SetItemIcon(this.GetTexture(11), this.fGt.ConfigId);
                 break;
             case 3:
@@ -68,42 +75,58 @@ class ComposeItem extends GridProxyAbstract_1.GridProxyAbstract {
         switch (this.fGt.MainType) {
             case 1:
             case 2:
-                this.GetItem(7).SetUIActive(!1);
+                this.GetItem(7)
+                    .SetUIActive(!1);
                 break;
             case 3:
                 var i = this.fGt;
-                this.GetItem(7).SetUIActive(!i.IsUnlock);
+                this.GetItem(7)
+                    .SetUIActive(!i.IsUnlock);
                 break;
             case 5:
                 i = this.fGt;
-                this.GetItem(7).SetUIActive(!i.IsUnlock)
+                this.GetItem(7)
+                    .SetUIActive(!i.IsUnlock)
         }
     }
     qGt() {
         switch (this.fGt.MainType) {
             case 1:
                 var i = this.fGt;
-                35 === i.SubType ? this.GetItem(8).SetUIActive(!1) : (i = ComposeController_1.ComposeController.CheckCanReagentProduction(i.ConfigId), this.GetItem(8).SetUIActive(!i));
+                35 === i.SubType ? this.GetItem(8)
+                    .SetUIActive(!1) : (i = ComposeController_1.ComposeController.CheckCanReagentProduction(i
+                            .ConfigId), this.GetItem(8)
+                        .SetUIActive(!i));
                 break;
             case 2:
                 var i = this.fGt;
-                37 === i.SubType ? this.GetItem(8).SetUIActive(!1) : (i = ComposeController_1.ComposeController.CheckCanStructure(i.ConfigId), this.GetItem(8).SetUIActive(!i));
+                37 === i.SubType ? this.GetItem(8)
+                    .SetUIActive(!1) : (i = ComposeController_1.ComposeController.CheckCanStructure(i.ConfigId),
+                        this.GetItem(8)
+                        .SetUIActive(!i));
                 break;
             case 3:
                 i = this.fGt;
-                if (0 === ModelManager_1.ModelManager.ComposeModel.GetPurificationDataById(i.ConfigId).IsUnlock) return void this.GetItem(8).SetUIActive(!0);
+                if (0 === ModelManager_1.ModelManager.ComposeModel.GetPurificationDataById(i.ConfigId)
+                    .IsUnlock) return void this.GetItem(8)
+                    .SetUIActive(!0);
                 i = ComposeController_1.ComposeController.CheckCanPurification(i.ConfigId);
-                this.GetItem(8).SetUIActive(!i);
+                this.GetItem(8)
+                    .SetUIActive(!i);
                 break;
             case 5:
                 i = this.fGt;
-                if (0 === ModelManager_1.ModelManager.ComposeModel.GetCollectDataById(i.ConfigId).IsUnlock) return void this.GetItem(8).SetUIActive(!0);
+                if (0 === ModelManager_1.ModelManager.ComposeModel.GetCollectDataById(i.ConfigId)
+                    .IsUnlock) return void this.GetItem(8)
+                    .SetUIActive(!0);
                 i = ComposeController_1.ComposeController.CheckCanCollect(i.ConfigId);
-                this.GetItem(8).SetUIActive(!i)
+                this.GetItem(8)
+                    .SetUIActive(!i)
         }
     }
     bGt() {
-        this.GetItem(9).SetUIActive(this.fGt.IsNew)
+        this.GetItem(9)
+            .SetUIActive(this.fGt.IsNew)
     }
     BindOnClickedCallback(i) {
         this.oft = i

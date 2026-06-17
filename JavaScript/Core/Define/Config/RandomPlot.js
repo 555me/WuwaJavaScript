@@ -17,13 +17,15 @@ class RandomPlot {
         return this.cooldown()
     }
     get ClientPlotReferenceList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.clientplotreferencelistLength(), this.clientplotreferencelist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.clientplotreferencelistLength(), this
+            .clientplotreferencelist, this)
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRandomPlot(t, i) {
-        return (i || new RandomPlot).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RandomPlot)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -50,7 +52,9 @@ class RandomPlot {
     }
     clientplotreferencelistArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RandomPlot = RandomPlot;

@@ -12,7 +12,9 @@ class BattleUiSpecialRoleDataLuoSeLa extends BattleUiSpecialRoleDataBase_1.Battl
         }
     }
     OnInit() {
-        this.RoleData && (this.RoleData.CheckEnergyTag = !0, this.RoleData.ListenForTagSignificantChanged(293327046, this.Cu0, !0), this.RoleData.ListenForTagSignificantChanged(293749884, this.vu0, !0))
+        this.RoleData && (this.RoleData.CheckEnergyTag = !0, this.RoleData.ListenForTagSignificantChanged(
+            293327046, this.Cu0, !0), this.RoleData.ListenForTagSignificantChanged(293749884, this.vu0,
+            !0))
     }
     pu0() {
         this.RoleData.SetHasEnergyTag(this.gu0 && !this.fu0)

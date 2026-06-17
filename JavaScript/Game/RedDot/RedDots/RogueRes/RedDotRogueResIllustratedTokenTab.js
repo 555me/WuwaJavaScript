@@ -10,7 +10,9 @@ class RedDotRogueResIllustratedTokenTab extends RedDotBase_1.RedDotBase {
         return "RogueResIllustrated"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.PermanentRogueRewardUpdate, EventDefine_1.EEventName.PermanentRogueSeasonRedDotUpdate]
+        return [EventDefine_1.EEventName.PermanentRogueRewardUpdate, EventDefine_1.EEventName
+            .PermanentRogueSeasonRedDotUpdate
+        ]
     }
     OnCheck(e) {
         return ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetHaveTokenAward(e)

@@ -35,8 +35,10 @@ class WheelTowerTeamItem extends UiPanelBase_1.UiPanelBase {
         e = ModelManager_1.ModelManager.WheelTowerModel.CheckCurrentSelectConflict();
         let t = !1;
         e.forEach(e => {
-            0 < ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo.GetRoleEnergy(e.RoleId) && (t = !0)
-        }), this.GetItem(3)?.SetUIActive(t)
+                0 < ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo.GetRoleEnergy(e
+                    .RoleId) && (t = !0)
+            }), this.GetItem(3)
+            ?.SetUIActive(t)
     }
 }
 exports.WheelTowerTeamItem = WheelTowerTeamItem;
@@ -61,14 +63,34 @@ class RoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, i) {
         var r = t.RoleId,
             s = 0 < r;
-        if (this.GetTexture(1)?.SetUIActive(s), this.GetItem(2)?.SetUIActive(s && !this.IsOnlyShowIcon), this.GetText(3)?.SetUIActive(s), this.GetItem(4)?.SetUIActive(s && !this.IsOnlyShowIcon), this.GetItem(5)?.SetUIActive(s), this.GetItem(6)?.SetUIActive(!s && this.CanClick), this.GetItem(7)?.SetUIActive(s && !this.IsOnlyShowIcon), this.GetItem(8)?.SetUIActive(!s && !this.CanClick), s) {
+        if (this.GetTexture(1)
+            ?.SetUIActive(s), this.GetItem(2)
+            ?.SetUIActive(s && !this.IsOnlyShowIcon), this.GetText(3)
+            ?.SetUIActive(s), this.GetItem(4)
+            ?.SetUIActive(s && !this.IsOnlyShowIcon), this.GetItem(5)
+            ?.SetUIActive(s), this.GetItem(6)
+            ?.SetUIActive(!s && this.CanClick), this.GetItem(7)
+            ?.SetUIActive(s && !this.IsOnlyShowIcon), this.GetItem(8)
+            ?.SetUIActive(!s && !this.CanClick), s) {
             var s = ModelManager_1.ModelManager.WheelTowerModel,
                 a = s.TryGetRealRoleId(r);
-            let e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r).SkinId;
+            let e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r)
+                .SkinId;
             var o = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r),
-                o = (o && (e = o.GetRoleSkinId()), ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e).Card);
-            this.SetTextureShowUntilLoaded(o, this.GetTexture(1)), this.GetItem(9)?.SetUIActive(0 < t.RoleId && -1 < t.SkillBranchIndex), this.XxC(0 === t.SkillBranchIndex), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] BossRushItem刷新角色技能分支", ["roleId", r], ["skillBranchIndex", t.SkillBranchIndex]), this.IsOnlyShowIcon || (o = s.SelectedEnergyInfo.GetRoleEnergy(a), (t = this.GetText(3))?.SetText(o.toString()), t?.SetChangeColor(o <= 0, TowerData_1.redColor), t = s.IsEnhanceRole(a), this.GetItem(4)?.SetUIActive(t), o = void 0 !== s.CheckConflict(r), this.GetItem(7)?.SetUIActive(o))
-        } else this.GetItem(9)?.SetUIActive(!1)
+                o = (o && (e = o.GetRoleSkinId()), ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)
+                    .Card);
+            this.SetTextureShowUntilLoaded(o, this.GetTexture(1)), this.GetItem(9)
+                ?.SetUIActive(0 < t.RoleId && -1 < t.SkillBranchIndex), this.XxC(0 === t.SkillBranchIndex),
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] BossRushItem刷新角色技能分支", [
+                    "roleId", r
+                ], ["skillBranchIndex", t.SkillBranchIndex]), this.IsOnlyShowIcon || (o = s.SelectedEnergyInfo
+                    .GetRoleEnergy(a), (t = this.GetText(3))
+                    ?.SetText(o.toString()), t?.SetChangeColor(o <= 0, TowerData_1.redColor), t = s
+                    .IsEnhanceRole(a), this.GetItem(4)
+                    ?.SetUIActive(t), o = void 0 !== s.CheckConflict(r), this.GetItem(7)
+                    ?.SetUIActive(o))
+        } else this.GetItem(9)
+            ?.SetUIActive(!1)
     }
     XxC(e) {
         var t = this.GetItem(9),

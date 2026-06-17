@@ -15,7 +15,8 @@ class MediumItemGridSpriteIconComponent extends MediumItemGridComponent_1.Medium
     }
     OnRefresh(e) {
         var t;
-        void 0 === e || "" === e ? this.SetActive(!1) : (t = this.GetSprite(0), this.SetSpriteByPath(e, t, !1), this.SetActive(!0))
+        void 0 === e || "" === e ? this.SetActive(!1) : (t = this.GetSprite(0), this.SetSpriteByPath(e, t, !1),
+            this.SetActive(!0))
     }
 }
 exports.MediumItemGridSpriteIconComponent = MediumItemGridSpriteIconComponent;

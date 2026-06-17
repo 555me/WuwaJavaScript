@@ -12,10 +12,12 @@ class DungeonAutoExitFloatTips extends GenericPromptFloatTipsBase_1.GenericPromp
         }
     }
     OnAddEventListener() {
-        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGamePlayCdChanged, this.PYt)
+        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGamePlayCdChanged,
+            this.PYt)
     }
     OnRemoveEventListener() {
-        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGamePlayCdChanged, this.PYt)
+        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .OnGamePlayCdChanged, this.PYt)
     }
 }
 exports.DungeonAutoExitFloatTips = DungeonAutoExitFloatTips;

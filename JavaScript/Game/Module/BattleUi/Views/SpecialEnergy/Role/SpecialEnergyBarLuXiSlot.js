@@ -15,7 +15,8 @@ class SpecialEnergyBarLuXiSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSl
         if (this.ForbidFullEffect) {
             var e = this.PercentMachine.GetCurPercent(),
                 s = this.GetKeyEnable();
-            for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].UpdatePercent(e * this.SlotNum - t, !1);
+            for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].UpdatePercent(e * this
+                .SlotNum - t, !1);
             this.KeyItem?.RefreshKeyEnable(s, t)
         } else super.RefreshBarPercent(t)
     }

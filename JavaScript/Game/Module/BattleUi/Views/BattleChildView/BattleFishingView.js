@@ -22,7 +22,9 @@ class BattleFishingView extends BattleVisibleChildView_1.BattleVisibleChildView 
         super.Initialize(i), this.InitChildType(3)
     }
     async InitializeAsync(i) {
-        await Promise.all([this.EW_(0, InputMappingsDefine_1.actionMappings.切换角色1), this.EW_(1, InputMappingsDefine_1.actionMappings.切换角色2), this.EW_(2, InputMappingsDefine_1.actionMappings.切换角色3), this.EW_(3, InputMappingsDefine_1.actionMappings.切换角色4)])
+        await Promise.all([this.EW_(0, InputMappingsDefine_1.actionMappings.切换角色1), this.EW_(1,
+            InputMappingsDefine_1.actionMappings.切换角色2), this.EW_(2, InputMappingsDefine_1
+            .actionMappings.切换角色3), this.EW_(3, InputMappingsDefine_1.actionMappings.切换角色4)])
     }
     Reset() {
         this.Het.length = 0, super.Reset()
@@ -32,13 +34,16 @@ class BattleFishingView extends BattleVisibleChildView_1.BattleVisibleChildView 
                 ActionName: e
             },
             t = new FishingButton_1.FishingButton;
-        await t.CreateThenShowByActorAsync(this.GetItem(i).GetOwner(), e), this.Het.push(t)
+        await t.CreateThenShowByActorAsync(this.GetItem(i)
+            .GetOwner(), e), this.Het.push(t)
     }
     SetDriveFishingShipVisible(i) {
         this.SetVisible(7, i)
     }
     GetGuideUiItemAndUiItemForShowEx(i) {
-        if (2 === i.length) return i = Number(i[1]), !(Number.isNaN(i) || i < 0 || i >= this.BtnBindInfo.length) && (i = this.GetButton(i)?.GetRootComponent()) ? [i, i] : void 0
+        if (2 === i.length) return i = Number(i[1]), !(Number.isNaN(i) || i < 0 || i >= this.BtnBindInfo
+            .length) && (i = this.GetButton(i)
+                ?.GetRootComponent()) ? [i, i] : void 0
     }
 }
 exports.BattleFishingView = BattleFishingView;

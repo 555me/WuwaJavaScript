@@ -12,7 +12,8 @@ class InfrastructureLoadingPanel extends UiPanelBase_1.UiPanelBase {
         }
     }
     OnStart() {
-        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Hea.BindSequenceCloseEvent(this.yct), this.Hea.PlayLevelSequenceByName("Start")
+        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Hea
+            .BindSequenceCloseEvent(this.yct), this.Hea.PlayLevelSequenceByName("Start")
     }
     CloseSelf() {
         this.Hea?.PlayLevelSequenceByName("Close")

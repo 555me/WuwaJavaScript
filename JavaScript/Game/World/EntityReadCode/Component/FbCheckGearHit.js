@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckGearHit = void 0;
 class FbCheckGearHit {
     constructor(t) {
-        this.FbDataInternal = t, this.VOh = !1, this.jOh = 0, this.HOh = !1, this.WOh = void 0, this.QOh = !1, this.KOh = void 0
+        this.FbDataInternal = t, this.VOh = !1, this.jOh = 0, this.HOh = !1, this.WOh = void 0, this.QOh = !1, this
+            .KOh = void 0
     }
     static Create(t) {
         if (t) return new FbCheckGearHit(t)

@@ -30,13 +30,20 @@ class InfoDisplayCircleAttachItem extends AutoAttachItem_1.AutoAttachItem {
         ]
     }
     OnRefreshItem(t) {
-        this.rai = t, this.Aqe(), this.GetRootItem().SetHierarchyIndex(0)
+        this.rai = t, this.Aqe(), this.GetRootItem()
+            .SetHierarchyIndex(0)
     }
     OnMoveItem() {
         var t, e = this.GetCurrentMovePercentage(),
             i = this.RootItem.RelativeScale3D;
         let s = 0;
-        e >= LEFT_RANGE && e <= RIGHT_RANGE ? (e >= LEFT_RANGE && e <= MIDDLE_RANGE ? (s = e - LEFT_RANGE, t = MathUtils_1.MathUtils.Lerp(ANIMAL_SCALE, 1, 10 * s), t = new UE.Vector(t, t, t), this.RootItem.SetUIItemScale(t)) : (s = e - MIDDLE_RANGE, t = MathUtils_1.MathUtils.Lerp(1, ANIMAL_SCALE, 10 * s), e = new UE.Vector(t, t, t), this.RootItem.SetUIItemScale(e)), this.GetRootItem().SetHierarchyIndex(FRONT_HIERACHY)) : i.X !== this.nai.X && this.RootItem.SetUIItemScale(this.nai)
+        e >= LEFT_RANGE && e <= RIGHT_RANGE ? (e >= LEFT_RANGE && e <= MIDDLE_RANGE ? (s = e - LEFT_RANGE, t =
+                MathUtils_1.MathUtils.Lerp(ANIMAL_SCALE, 1, 10 * s), t = new UE.Vector(t, t, t), this
+                .RootItem.SetUIItemScale(t)) : (s = e - MIDDLE_RANGE, t = MathUtils_1.MathUtils.Lerp(1,
+                ANIMAL_SCALE, 10 * s), e = new UE.Vector(t, t, t), this.RootItem.SetUIItemScale(e)), this
+            .GetRootItem()
+            .SetHierarchyIndex(FRONT_HIERACHY)) : i.X !== this.nai.X && this.RootItem.SetUIItemScale(this
+            .nai)
     }
     Aqe() {
         "" !== this.rai && this.SetTextureByPath(this.rai, this.GetTexture(1))
@@ -45,7 +52,10 @@ class InfoDisplayCircleAttachItem extends AutoAttachItem_1.AutoAttachItem {
     OnUnSelect() {}
     jbe() {
         var t = this.GetCurrentMovePercentage();
-        t >= LEFT_RANGE && t <= RIGHT_RANGE ? (ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationTexture(this.rai), InfoDisplayController_1.InfoDisplayController.OpenInfoDisplayImgView()) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClickDisplayItem, this)
+        t >= LEFT_RANGE && t <= RIGHT_RANGE ? (ModelManager_1.ModelManager.InfoDisplayModel
+            .SetCurrentOpenInformationTexture(this.rai), InfoDisplayController_1.InfoDisplayController
+            .OpenInfoDisplayImgView()) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .ClickDisplayItem, this)
     }
 }
 exports.InfoDisplayCircleAttachItem = InfoDisplayCircleAttachItem;

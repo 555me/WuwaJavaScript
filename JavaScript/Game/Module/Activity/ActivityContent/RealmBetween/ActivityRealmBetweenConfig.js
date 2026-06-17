@@ -7,9 +7,11 @@ const RealmBetweenAreaByActivityId_1 = require("../../../../../Core/Define/Confi
     RealmBetweenChallengeAll_1 = require("../../../../../Core/Define/ConfigQuery/RealmBetweenChallengeAll"),
     RealmBetweenChallengeById_1 = require("../../../../../Core/Define/ConfigQuery/RealmBetweenChallengeById"),
     RealmBetweenConfigByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/RealmBetweenConfigByActivityId"),
-    RealmBetweenLevelExpByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/RealmBetweenLevelExpByActivityId"),
+    RealmBetweenLevelExpByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/RealmBetweenLevelExpByActivityId"),
     RealmBetweenLevelExpById_1 = require("../../../../../Core/Define/ConfigQuery/RealmBetweenLevelExpById"),
-    RealmBetweenPhantomGainByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/RealmBetweenPhantomGainByActivityId"),
+    RealmBetweenPhantomGainByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/RealmBetweenPhantomGainByActivityId"),
     RealmBetweenPhantomGainById_1 = require("../../../../../Core/Define/ConfigQuery/RealmBetweenPhantomGainById"),
     RealmBetweenTaskByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/RealmBetweenTaskByActivityId"),
     RealmBetweenTaskByTaskId_1 = require("../../../../../Core/Define/ConfigQuery/RealmBetweenTaskByTaskId"),
@@ -40,7 +42,8 @@ class ActivityRealmBetweenConfig extends ConfigBase_1.ConfigBase {
         return RealmBetweenPhantomGainById_1.configRealmBetweenPhantomGainById.GetConfig(e)
     }
     GetAllPhantomConfig(e) {
-        return RealmBetweenPhantomGainByActivityId_1.configRealmBetweenPhantomGainByActivityId.GetConfigList(e) ?? []
+        return RealmBetweenPhantomGainByActivityId_1.configRealmBetweenPhantomGainByActivityId.GetConfigList(
+            e) ?? []
     }
     GetAllMotorChallengeConfig() {
         return RealmBetweenChallengeAll_1.configRealmBetweenChallengeAll.GetConfigList() ?? []

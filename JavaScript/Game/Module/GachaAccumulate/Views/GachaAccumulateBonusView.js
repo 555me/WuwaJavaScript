@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.GachaAccumulateRewardItem = exports.GachaAccumulateBonusViewContent = exports.GachaAccumulateBonusView = void 0;
+        value: !0
+    }), exports.GachaAccumulateRewardItem = exports.GachaAccumulateBonusViewContent = exports.GachaAccumulateBonusView =
+    void 0;
 const UE = require("ue"),
     CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
@@ -39,10 +40,12 @@ class GachaAccumulateBonusView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
-            e = (this.Dqp = e, ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetGachaAccumulatePrefabPath(e)),
+            e = (this.Dqp = e, ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetGachaAccumulatePrefabPath(
+                e)),
             t = new GachaAccumulateBonusViewContent,
             e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e),
-            e = (await t.CreateThenShowByPathAsync(e, this.GetItem(0)), (this.zz = t).SetOnClickBackButtonCallBack(this.xpt), UiManager_1.UiManager.GetViewByName("GachaMainView"));
+            e = (await t.CreateThenShowByPathAsync(e, this.GetItem(0)), (this.zz = t)
+                .SetOnClickBackButtonCallBack(this.xpt), UiManager_1.UiManager.GetViewByName("GachaMainView"));
         e && e.AddChildViewById(this.GetViewId())
     }
     OnAddEventListener() {
@@ -65,9 +68,10 @@ class GachaAccumulateBonusView extends UiViewBase_1.UiViewBase {
 exports.GachaAccumulateBonusView = GachaAccumulateBonusView;
 class GachaAccumulateBonusViewContent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.rcr = void 0, this.eGe = void 0, this.xqp = () => {}, this.d2t = () => new GachaAccumulateRewardItem, this.xpt = () => {
-            this.xqp()
-        }
+        super(...arguments), this.rcr = void 0, this.eGe = void 0, this.xqp = () => {}, this.d2t = () =>
+            new GachaAccumulateRewardItem, this.xpt = () => {
+                this.xqp()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -80,7 +84,8 @@ class GachaAccumulateBonusViewContent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.rcr = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.d2t)
+        this.rcr = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.eGe = new GenericLayout_1
+            .GenericLayout(this.GetHorizontalLayout(2), this.d2t)
     }
     async PlayStartSequence() {
         var e = new CustomPromise_1.CustomPromise;
@@ -112,15 +117,21 @@ class GachaAccumulateBonusViewContent extends UiPanelBase_1.UiPanelBase {
     RefreshSlider() {
         var t = this.eGe.GetDisplayGridNum();
         if (1 < t) {
-            var i = this.eGe.GetGrid(1).GetAnchorOffsetX() - this.eGe.GetGrid(0).GetAnchorOffsetX();
-            for (let e = 1; e < t; e++) this.eGe.GetLayoutItemByIndex(e).RefreshSpriteWidth(i)
+            var i = this.eGe.GetGrid(1)
+                .GetAnchorOffsetX() - this.eGe.GetGrid(0)
+                .GetAnchorOffsetX();
+            for (let e = 1; e < t; e++) this.eGe.GetLayoutItemByIndex(e)
+                .RefreshSpriteWidth(i)
         }
     }
     abn(e) {
-        var t = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e).GroupData.RewardInfos,
+        var t = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e)
+            .GroupData.RewardInfos,
             t = t[t.length - 1].GachaNum,
-            e = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e).CurGachaNum;
-        t <= e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "GachaAccumulateAllFinishProgressText") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "GachaAccumulateProgressText", e, t)
+            e = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e)
+            .CurGachaNum;
+        t <= e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "GachaAccumulateAllFinishProgressText") :
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "GachaAccumulateProgressText", e, t)
     }
 }
 exports.GachaAccumulateBonusViewContent = GachaAccumulateBonusViewContent;
@@ -136,19 +147,25 @@ class GachaAccumulateRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
                 if (this.Pe.IfSpecial) {
                     const i = new ItemRewardSelectViewDefine_1.ItemRewardSelectViewOpenParam;
                     var e = this.Pe.Data.GetRewardItemList()[0].ConfigId,
-                        e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e).Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift) ?? 0;
+                        e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e)
+                        .Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift) ?? 0;
                     i.GiftPackageId = e, i.AccumulateSourceId = this.Pe.AccumulateId;
                     i.OnSelectItemCallBack = (e, t) => {
-                        ControllerHolder_1.ControllerHolder.GachaAccumulateController.ClaimAccumulateRewardAsync(this.Pe.AccumulateId, [this.Pe.Data.Id], [t])
+                        ControllerHolder_1.ControllerHolder.GachaAccumulateController
+                            .ClaimAccumulateRewardAsync(this.Pe.AccumulateId, [this.Pe.Data.Id], [t])
                     }, UiManager_1.UiManager.CloseView("GachaAccumulateBonusView", () => {
                         UiManager_1.UiManager.OpenView("ItemRewardSelectView", i)
                     })
                 } else {
                     var t = [];
-                    for (const s of ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(this.Pe.AccumulateId).GroupData.RewardInfos) 1 !== s.Status || s.GetIfResonantGift() || t.push(s.Id);
-                    ControllerHolder_1.ControllerHolder.GachaAccumulateController.ClaimAccumulateRewardAsync(this.Pe.AccumulateId, t, [])
+                    for (const s of ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(this
+                                .Pe.AccumulateId)
+                            .GroupData.RewardInfos) 1 !== s.Status || s.GetIfResonantGift() || t.push(s.Id);
+                    ControllerHolder_1.ControllerHolder.GachaAccumulateController
+                        .ClaimAccumulateRewardAsync(this.Pe.AccumulateId, t, [])
                 }
-            else ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Pe.Data.GetRewardItemList()[0].ConfigId)
+            else ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Pe.Data
+                .GetRewardItemList()[0].ConfigId)
         }
     }
     OnRegisterComponent() {
@@ -172,22 +189,28 @@ class GachaAccumulateRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.U2i = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.U2i.Initialize(this.GetItem(5).GetOwner()), this.U2i.SetAllowClickBack(!1)
+        this.U2i = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.U2i.Initialize(this.GetItem(5)
+            .GetOwner()), this.U2i.SetAllowClickBack(!1)
     }
     RefreshSpriteWidth(e) {
-        this.GetSprite(11).SetWidth(e)
+        this.GetSprite(11)
+            .SetWidth(e)
     }
     Refresh(e, t, i) {
-        this.Pe = e, this.rQp(e), this.e6e(e), this.Bqp(e), this.Qbe(e), this.kqp(e), this.sbi(e), this.BNe(e), this.qqp(e)
+        this.Pe = e, this.rQp(e), this.e6e(e), this.Bqp(e), this.Qbe(e), this.kqp(e), this.sbi(e), this.BNe(e),
+            this.qqp(e)
     }
     qqp(e) {
         var t = this.GetSprite(11),
-            i = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e.AccumulateId).CurGachaNum,
+            i = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e.AccumulateId)
+            .CurGachaNum,
             s = e.Data?.GachaNum ?? 0;
-        s <= i ? t.fillAmount = 1 : (e = e.LastData?.GachaNum ?? 0, t.fillAmount = (t = (i - e) / (s - e)) < 0 ? 0 : 1 < t ? 1 : t)
+        s <= i ? t.fillAmount = 1 : (e = e.LastData?.GachaNum ?? 0, t.fillAmount = (t = (i - e) / (s - e)) < 0 ?
+            0 : 1 < t ? 1 : t)
     }
     Qbe(e) {
-        this.GetText(6).SetText(e.Data.GachaNum.toString())
+        this.GetText(6)
+            .SetText(e.Data.GachaNum.toString())
     }
     sbi(e) {
         e = e.Data.GetRewardItemList()[0], e = [{
@@ -204,17 +227,28 @@ class GachaAccumulateRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     rQp(e) {
         var t = 2 === e.Data.Status || 1 === e.Data.Status;
-        this.GetItem(3).SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), (e.IfSpecial ? t ? this.GetItem(3) : this.GetItem(4) : t ? this.GetItem(1) : this.GetItem(2)).SetUIActive(!0)
+        this.GetItem(3)
+            .SetUIActive(!1), this.GetItem(4)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1), this.GetItem(2)
+            .SetUIActive(!1), (e.IfSpecial ? t ? this.GetItem(3) : this.GetItem(4) : t ? this.GetItem(1) : this
+                .GetItem(2))
+            .SetUIActive(!0)
     }
     e6e(e) {
         var t = 2 === e.Data.Status;
-        this.GetItem(14).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), (e.IfSpecial ? this.GetItem(14) : this.GetItem(13)).SetUIActive(t)
+        this.GetItem(14)
+            .SetUIActive(!1), this.GetItem(13)
+            .SetUIActive(!1), (e.IfSpecial ? this.GetItem(14) : this.GetItem(13))
+            .SetUIActive(t)
     }
     Bqp(e) {
-        this.GetItem(9).SetUIActive(e.IfSpecial)
+        this.GetItem(9)
+            .SetUIActive(e.IfSpecial)
     }
     BNe(e) {
-        this.GetItem(10).SetUIActive(1 === e.Data.Status)
+        this.GetItem(10)
+            .SetUIActive(1 === e.Data.Status)
     }
 }
 exports.GachaAccumulateRewardItem = GachaAccumulateRewardItem;

@@ -11,10 +11,12 @@ class NearestEntity {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsNearestEntity(t, e) {
-        return (e || new NearestEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new NearestEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNearestEntity(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NearestEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NearestEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class NearestEntity {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startNearestEntity(t) {
         t.startObject(2)
@@ -53,7 +57,8 @@ class NearestEntity {
         return t.endObject()
     }
     static createNearestEntity(t, e, s) {
-        return NearestEntity.startNearestEntity(t), NearestEntity.addType(t, e), NearestEntity.addEntityIds(t, s), NearestEntity.endNearestEntity(t)
+        return NearestEntity.startNearestEntity(t), NearestEntity.addType(t, e), NearestEntity.addEntityIds(t, s),
+            NearestEntity.endNearestEntity(t)
     }
 }
 exports.NearestEntity = NearestEntity;

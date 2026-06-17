@@ -19,5 +19,6 @@ class RoleDisplayModelFactory {
         var a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
         return a ? o.InitByRoleData(a) : o.InitByRoleId(e), o
     }
-}(exports.RoleDisplayModelFactory = RoleDisplayModelFactory).cj = void 0;
+}(exports.RoleDisplayModelFactory = RoleDisplayModelFactory)
+.cj = void 0;
 //# sourceMappingURL=RoleDisplayModelFactory.js.map

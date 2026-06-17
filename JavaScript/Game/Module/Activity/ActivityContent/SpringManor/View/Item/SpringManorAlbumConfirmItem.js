@@ -17,12 +17,20 @@ class SpringManorAlbumConfirmItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetState(e, t) {
-        this.GetItem(2)?.SetUIActive(1 === e);
+        this.GetItem(2)
+            ?.SetUIActive(1 === e);
         t = ModelManager_1.ModelManager.SpringManorModel.IsQuestTracking(t);
-        0 === e ? t ? this.GetText(5)?.ShowTextNew("PictureAlbum_BtnName_UnTrack") : this.GetText(5)?.ShowTextNew("PictureAlbum_BtnName_Track") : 1 === e && this.GetText(1)?.ShowTextNew("PictureAlbum_BtnName_Receive"), this.SetBtnBg(0 === e)
+        0 === e ? t ? this.GetText(5)
+            ?.ShowTextNew("PictureAlbum_BtnName_UnTrack") : this.GetText(5)
+            ?.ShowTextNew("PictureAlbum_BtnName_Track") : 1 === e && this.GetText(1)
+            ?.ShowTextNew("PictureAlbum_BtnName_Receive"), this.SetBtnBg(0 === e)
     }
     SetBtnBg(e) {
-        this.GetSprite(3)?.SetUIActive(!e), this.GetSprite(4)?.SetUIActive(e), this.GetText(1)?.SetUIActive(!e), this.GetText(5)?.SetUIActive(e)
+        this.GetSprite(3)
+            ?.SetUIActive(!e), this.GetSprite(4)
+            ?.SetUIActive(e), this.GetText(1)
+            ?.SetUIActive(!e), this.GetText(5)
+            ?.SetUIActive(e)
     }
 }
 exports.SpringManorAlbumConfirmItem = SpringManorAlbumConfirmItem;

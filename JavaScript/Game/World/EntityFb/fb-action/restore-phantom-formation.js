@@ -11,10 +11,12 @@ class RestorePhantomFormation {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsRestorePhantomFormation(t, o) {
-        return (o || new RestorePhantomFormation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new RestorePhantomFormation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRestorePhantomFormation(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new RestorePhantomFormation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new RestorePhantomFormation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     teleportEntityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class RestorePhantomFormation {
         return t.endObject()
     }
     static createRestorePhantomFormation(t, o, e) {
-        return RestorePhantomFormation.startRestorePhantomFormation(t), RestorePhantomFormation.addTeleportEntityId(t, o), RestorePhantomFormation.addRetainPhantom(t, e), RestorePhantomFormation.endRestorePhantomFormation(t)
+        return RestorePhantomFormation.startRestorePhantomFormation(t), RestorePhantomFormation.addTeleportEntityId(
+                t, o), RestorePhantomFormation.addRetainPhantom(t, e), RestorePhantomFormation
+            .endRestorePhantomFormation(t)
     }
 }
 exports.RestorePhantomFormation = RestorePhantomFormation;

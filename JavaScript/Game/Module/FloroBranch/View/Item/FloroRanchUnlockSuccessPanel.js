@@ -21,10 +21,12 @@ class FloroRanchUnlockSuccessPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeCreate() {
-        this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiLevelSequence)
+        this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this
+            .UiLevelSequence)
     }
     RefreshPanel(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.SetUiActive(!0), this.UiLevelSequence?.PlaySequence("Start")
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.SetUiActive(!0), this.UiLevelSequence
+            ?.PlaySequence("Start")
     }
 }
 exports.FloroRanchUnlockSuccessPanel = FloroRanchUnlockSuccessPanel;

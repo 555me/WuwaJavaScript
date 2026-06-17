@@ -12,7 +12,8 @@ class MarkBlueRangeImageComponent extends MarkRangeImageComponent_1.MarkRangeIma
         await this.SetTextureAsync(e, this.RangeImage)
     }
     OnStart() {
-        this.RootItem.SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector), this.RootItem.SetUIItemScale(Vector_1.Vector.OneVector), this.RangeSprite?.SetUIActive(!1), this.RangeImage?.SetUIActive(!0)
+        this.RootItem.SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector), this.RootItem.SetUIItemScale(Vector_1
+            .Vector.OneVector), this.RangeSprite?.SetUIActive(!1), this.RangeImage?.SetUIActive(!0)
     }
 }
 exports.MarkBlueRangeImageComponent = MarkBlueRangeImageComponent;

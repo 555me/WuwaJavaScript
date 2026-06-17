@@ -11,9 +11,10 @@ const UE = require("ue"),
     RoleTagDetailItem_1 = require("./RoleTagDetailItem");
 class RoleTagDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.Klo = void 0, this.bdo = void 0, this.qdo = () => new RoleTagDetailItem_1.RoleTagDetailItem, this.Obt = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.lqe = void 0, this.Klo = void 0, this.bdo = void 0, this.qdo = () =>
+            new RoleTagDetailItem_1.RoleTagDetailItem, this.Obt = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,7 +26,14 @@ class RoleTagDetailView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleTagDetailView无效tagList") : (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Obt), this.Klo = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.qdo, this.GetItem(3).GetOwner()), this.bdo = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.qdo, this.GetItem(3).GetOwner()), this.Klo.RefreshByData(e), e = ConfigManager_1.ConfigManager.RoleConfig.GetAllRoleTagList(), this.bdo.RefreshByData(e))
+        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleTagDetailView无效tagList") : (
+            this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(
+                this.Obt), this.Klo = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.qdo,
+                this.GetItem(3)
+                .GetOwner()), this.bdo = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this
+                .qdo, this.GetItem(3)
+                .GetOwner()), this.Klo.RefreshByData(e), e = ConfigManager_1.ConfigManager.RoleConfig
+            .GetAllRoleTagList(), this.bdo.RefreshByData(e))
     }
 }
 exports.RoleTagDetailView = RoleTagDetailView;

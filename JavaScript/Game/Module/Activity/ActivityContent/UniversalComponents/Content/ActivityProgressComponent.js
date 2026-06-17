@@ -15,22 +15,26 @@ class ActivityProgressComponents extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetProgressPercent(e) {
-        this.GetSprite(0).SetFillAmount(e)
+        this.GetSprite(0)
+            .SetFillAmount(e)
     }
     SetProgressTextByText(e) {
-        this.GetText(1).SetText(e)
+        this.GetText(1)
+            .SetText(e)
     }
     SetTitleByTextId(e, ...t) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e, t)
     }
     SetTitleByText(e) {
-        this.GetText(2).SetText(e)
+        this.GetText(2)
+            .SetText(e)
     }
     SetDescriptionByTextId(e, ...t) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e, t)
     }
     SetDescriptionByText(e) {
-        this.GetText(3).SetText(e)
+        this.GetText(3)
+            .SetText(e)
     }
 }
 exports.ActivityProgressComponents = ActivityProgressComponents;

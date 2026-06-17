@@ -11,7 +11,8 @@ const UE = require("ue"),
     VisionDetailUnderComponent_1 = require("./VisionDetailUnderComponent");
 class VisionDetailComponent extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.H8i = !1, this.dFe = 0, this.i6 = 0, this.j8i = void 0, this.wqe = void 0, this.W8i = void 0, this.K8i = void 0, this.OnClickMainItem = () => {}, this.wqe = t
+        super(), this.H8i = !1, this.dFe = 0, this.i6 = 0, this.j8i = void 0, this.wqe = void 0, this.W8i =
+            void 0, this.K8i = void 0, this.OnClickMainItem = () => {}, this.wqe = t
     }
     async Init() {
         await this.CreateByActorAsync(this.wqe.GetOwner())
@@ -23,10 +24,12 @@ class VisionDetailComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.K8i = new VisionDetailInfoComponent_1.VisionDetailInfoComponent(this.GetItem(1)), await this.K8i.Init()
+        this.K8i = new VisionDetailInfoComponent_1.VisionDetailInfoComponent(this.GetItem(1)), await this.K8i
+            .Init()
     }
     OnStart() {
-        this.W8i = new VisionDetailUnderComponent_1.VisionDetailUnderComponent(this.GetItem(0)), this.K8i.SetClickCallBack(this.OnClickMainItem)
+        this.W8i = new VisionDetailUnderComponent_1.VisionDetailUnderComponent(this.GetItem(0)), this.K8i
+            .SetClickCallBack(this.OnClickMainItem)
     }
     GetTxtItemByIndex(t) {
         return this.K8i?.GetTxtItemByIndex(t)
@@ -48,20 +51,30 @@ class VisionDetailComponent extends UiPanelBase_1.UiPanelBase {
             n = this.j8i.IfEquipSameNameMonsterOnRole(i, this.dFe),
             o = this.j8i.IfEquipOverNeedOnRole(s);
         let a = !1;
-        var r = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe).GetPhantomData().GetDataByIndex(0);
-        r && r?.GetIncrId() === this.j8i.GetUniqueId() || (a = !0), VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionSkillDescToDescData(this.j8i.GetNormalSkillConfig(), this.j8i.GetPhantomLevel(), 0 === i || -1 === i, a, this.j8i.GetQuality()).forEach(t => {
-            e.AddDescData(t)
-        }), VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionFetterDataToDetailDescData(s, n, o, () => {
-            ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(this.j8i.GetFetterGroupId(), this.dFe)
-        }).forEach(t => {
-            e.AddDescData(t)
-        }), this.H8i && e.DescData?.forEach(t => {
-            t.AnimationState = !1, t.CompareState = this.H8i
-        }), n && VisionDetailDescComponent_1.VisionDetailDesc.CreateSameMonsterTips().forEach(t => {
-            e.AddDescData(t)
-        }), o && VisionDetailDescComponent_1.VisionDetailDesc.CreateOverNeedTips().forEach(t => {
-            e.AddDescData(t)
-        }), this.K8i.Refresh(e, this.H8i, t), this.K8i.SetActive(!0)
+        var r = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe)
+            .GetPhantomData()
+            .GetDataByIndex(0);
+        r && r?.GetIncrId() === this.j8i.GetUniqueId() || (a = !0), VisionDetailDescComponent_1.VisionDetailDesc
+            .ConvertVisionSkillDescToDescData(this.j8i.GetNormalSkillConfig(), this.j8i.GetPhantomLevel(), 0 ===
+                i || -1 === i, a, this.j8i.GetQuality())
+            .forEach(t => {
+                e.AddDescData(t)
+            }), VisionDetailDescComponent_1.VisionDetailDesc.ConvertVisionFetterDataToDetailDescData(s, n, o,
+            () => {
+                    ControllerHolder_1.ControllerHolder.PhantomBattleController.OpenPhantomBattleFetterView(this
+                        .j8i.GetFetterGroupId(), this.dFe)
+                })
+            .forEach(t => {
+                e.AddDescData(t)
+            }), this.H8i && e.DescData?.forEach(t => {
+                t.AnimationState = !1, t.CompareState = this.H8i
+            }), n && VisionDetailDescComponent_1.VisionDetailDesc.CreateSameMonsterTips()
+            .forEach(t => {
+                e.AddDescData(t)
+            }), o && VisionDetailDescComponent_1.VisionDetailDesc.CreateOverNeedTips()
+            .forEach(t => {
+                e.AddDescData(t)
+            }), this.K8i.Refresh(e, this.H8i, t), this.K8i.SetActive(!0)
     }
     SetButtonPanelShowState(t) {
         this.W8i.SetActive(t)

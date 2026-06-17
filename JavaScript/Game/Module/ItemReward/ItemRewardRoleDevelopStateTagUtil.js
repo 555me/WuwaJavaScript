@@ -26,13 +26,15 @@ class ItemRewardRoleDevelopStateTagUtil {
         if (a && t && a.DevTargetRoleId) {
             e = e.ConfigId;
             if (a.IsDevelopRoleNeedItem(e)) {
-                t = t.GetItemJumpGroupConfig(e)?.ItemType;
+                t = t.GetItemJumpGroupConfig(e)
+                    ?.ItemType;
                 if (1 === t || 2 === t) {
                     t = ItemRewardRoleDevelopStateTagUtil.pQp(e), t = ItemRewardRoleDevelopStateTagUtil.xu0(t);
                     if (void 0 !== t) return t
                 }
                 t = a.GetDevelopRoleNeedItemCount(e);
-                if (!(t <= 0)) return t <= ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) ? 3 : a.IsDevelopRoleNeedItemCanBeSupplemented(e) ? 2 : 1
+                if (!(t <= 0)) return t <= ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) ?
+                    3 : a.IsDevelopRoleNeedItemCanBeSupplemented(e) ? 2 : 1
             }
         }
     }

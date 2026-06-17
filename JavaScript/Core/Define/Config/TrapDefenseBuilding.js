@@ -30,10 +30,12 @@ class TrapDefenseBuilding {
         return this.damagetype()
     }
     get SimpleCombatSubtypeIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.simplecombatsubtypeidsLength(), this.simplecombatsubtypeids, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.simplecombatsubtypeidsLength(), this
+            .simplecombatsubtypeids, this)
     }
     get BattleLevelUpgradeCondition() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.battlelevelupgradeconditionLength(), this.battlelevelupgradecondition, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.battlelevelupgradeconditionLength(), this
+            .battlelevelupgradecondition, this)
     }
     get InitBuffs() {
         return GameUtils_1.GameUtils.ConvertToArray(this.initbuffsLength(), this.initbuffs, this)
@@ -75,7 +77,8 @@ class TrapDefenseBuilding {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsTrapDefenseBuilding(t, s) {
-        return (s || new TrapDefenseBuilding).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new TrapDefenseBuilding)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -84,7 +87,8 @@ class TrapDefenseBuilding {
     desc(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetDescargsAt(t) {
         return this.descargs(t)
@@ -92,7 +96,8 @@ class TrapDefenseBuilding {
     descargs(t, s) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     descargsLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -101,7 +106,8 @@ class TrapDefenseBuilding {
     descdetail(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetDescdetailargsAt(t) {
         return this.descdetailargs(t)
@@ -109,7 +115,8 @@ class TrapDefenseBuilding {
     descdetailargs(t, s) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     descdetailargsLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -136,14 +143,17 @@ class TrapDefenseBuilding {
     }
     simplecombatsubtypeidsArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetBattlelevelupgradeconditionAt(t, s) {
         return this.battlelevelupgradecondition(t)
     }
     battlelevelupgradecondition(t, s) {
         var i = this.J7.__offset(this.z7, 20);
-        return i ? (s || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new IntArray_1.IntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     battlelevelupgradeconditionLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -162,7 +172,9 @@ class TrapDefenseBuilding {
     }
     initbuffsArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     level() {
         var t = this.J7.__offset(this.z7, 24);
@@ -175,7 +187,8 @@ class TrapDefenseBuilding {
     branchdesc(t) {
         var s = this.J7.__offset(this.z7, 28),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetBranchdescargsAt(t) {
         return this.branchdescargs(t)
@@ -183,7 +196,8 @@ class TrapDefenseBuilding {
     branchdescargs(t, s) {
         var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     branchdescargsLength() {
         var t = this.J7.__offset(this.z7, 30);
@@ -206,7 +220,8 @@ class TrapDefenseBuilding {
     }
     battlelogic(t, s) {
         var i = this.J7.__offset(this.z7, 38);
-        return i ? (s || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new IntArray_1.IntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     battlelogicLength() {
         var t = this.J7.__offset(this.z7, 38);

@@ -9,7 +9,8 @@ class SpecialEnergyBarZheZhiSlotItem extends SpecialEnergyBarSlotItem_1.SpecialE
         super(...arguments), this.Gca = void 0
     }
     async OnBeforeStartAsync() {
-        this.Gca = new SpecialEnergyBarZheZhiEffectItem_1.SpecialEnergyBarZheZhiEffectItem, await this.Gca.InitAsync(this.RootItem)
+        this.Gca = new SpecialEnergyBarZheZhiEffectItem_1.SpecialEnergyBarZheZhiEffectItem, await this.Gca
+            .InitAsync(this.RootItem)
     }
     SetEffectItemVisible(e) {
         this.Gca?.SetVisible(e)

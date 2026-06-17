@@ -28,11 +28,18 @@ class PhantomArenaBattleLoadingItem extends GridProxyAbstract_1.GridProxyAbstrac
         ]
     }
     async OnBeforeStartAsync() {
-        this.CardItem = new PhantomArenaCard_1.PhantomArenaCard, await this.CardItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.CardItem = new PhantomArenaCard_1.PhantomArenaCard, await this.CardItem.CreateThenShowByActorAsync(
+            this.GetItem(0)
+            .GetOwner())
     }
     Refresh(t, e, i) {
         var a;
-        t.CardData ? (this.CardItem.SetUiActive(!0), this.GetSprite(1)?.SetUIActive(!1), this.CardItem.Refresh(t.CardData)) : (this.CardItem.SetUiActive(!1), this.GetSprite(1)?.SetUIActive(!0), t.IsMe ? (a = t.Index < CARD_FRONT ? "SP_LoadingMeFront" : "SP_LoadingMeBack", this.RefreshCardFaceByResource(a)) : (a = t.Index >= CARD_FRONT ? "SP_LoadingPlayerFront" : "SP_LoadingPlayerBack", this.RefreshCardFaceByResource(a)))
+        t.CardData ? (this.CardItem.SetUiActive(!0), this.GetSprite(1)
+            ?.SetUIActive(!1), this.CardItem.Refresh(t.CardData)) : (this.CardItem.SetUiActive(!1), this
+            .GetSprite(1)
+            ?.SetUIActive(!0), t.IsMe ? (a = t.Index < CARD_FRONT ? "SP_LoadingMeFront" :
+                "SP_LoadingMeBack", this.RefreshCardFaceByResource(a)) : (a = t.Index >= CARD_FRONT ?
+                "SP_LoadingPlayerFront" : "SP_LoadingPlayerBack", this.RefreshCardFaceByResource(a)))
     }
     RefreshCardFaceByResource(t) {
         var e, t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
@@ -41,7 +48,10 @@ class PhantomArenaBattleLoadingItem extends GridProxyAbstract_1.GridProxyAbstrac
 }
 class PhantomArenaBattleLoading extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.OpponentLayout = void 0, this.OwnLayout = void 0, this.IsLoadStart = !1, this.IsLoadEnd = !1, this.NotNeedEntity = !1, this.NotNeedTimeCount = 0, this.WaitTask = void 0, this.EntityTotal = 0, this.CurCount = 0, this.CountSpeed = 1, this.sU1 = () => new PhantomArenaBattleLoadingItem
+        super(...arguments), this.OpponentLayout = void 0, this.OwnLayout = void 0, this.IsLoadStart = !1, this
+            .IsLoadEnd = !1, this.NotNeedEntity = !1, this.NotNeedTimeCount = 0, this.WaitTask = void 0, this
+            .EntityTotal = 0, this.CurCount = 0, this.CountSpeed = 1, this.sU1 = () =>
+            new PhantomArenaBattleLoadingItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -81,7 +91,8 @@ class PhantomArenaBattleLoading extends UiTickViewBase_1.UiTickViewBase {
             };
             e.get(t) && (a.CardData = e.get(t)), i.push(a)
         }
-        this.OpponentLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.sU1, this.GetItem(1).GetOwner()), await this.OpponentLayout.RefreshByDataAsync(i)
+        this.OpponentLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.sU1, this.GetItem(1)
+            .GetOwner()), await this.OpponentLayout.RefreshByDataAsync(i)
     }
     Psu(t) {
         return t < CARD_FRONT ? CARD_FRONT + t : t - CARD_FRONT
@@ -98,33 +109,48 @@ class PhantomArenaBattleLoading extends UiTickViewBase_1.UiTickViewBase {
             };
             e.get(t) && (a.CardData = e.get(t)), i.push(a)
         }
-        this.OwnLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2), this.sU1, this.GetItem(3).GetOwner()), await this.OwnLayout.RefreshByDataAsync(i)
+        this.OwnLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2), this.sU1, this.GetItem(3)
+            .GetOwner()), await this.OwnLayout.RefreshByDataAsync(i)
     }
     async OnBeforeStartAsync() {
-        await ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.PrepareLoadingPromise?.Promise, await Promise.all([this.aU1(), this.hU1(), this.XTm()]), this.WaitEntityLoadFinish()
+        await ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.PrepareLoadingPromise?.Promise,
+            await Promise.all([this.aU1(), this.hU1(), this.XTm()]), this.WaitEntityLoadFinish()
     }
     WaitEntityLoadFinish() {
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetAllEntityIdList();
-        0 === t.length ? this.NotNeedEntity = !0 : (this.NotNeedEntity = !1, this.EntityTotal = t.length, this.CurCount = 0, this.CountSpeed = PER_INTERVAL * this.EntityTotal, this.WaitTask = WaitEntityTask_1.WaitEntityTask.Create("PhantomArenaEntityNotify", t, () => {})), this.IsLoadStart = !0
+        0 === t.length ? this.NotNeedEntity = !0 : (this.NotNeedEntity = !1, this.EntityTotal = t.length, this
+                .CurCount = 0, this.CountSpeed = PER_INTERVAL * this.EntityTotal, this.WaitTask =
+                WaitEntityTask_1.WaitEntityTask.Create("PhantomArenaEntityNotify", t, () => {})), this
+            .IsLoadStart = !0
     }
     OnTick(t) {
         if (this.IsLoadStart && !this.IsLoadEnd) {
-            if (this.NotNeedEntity) return this.NotNeedTimeCount += t, 2 <= this.NotNeedTimeCount ? (this.NotNeedTimeCount = 2, this.SetLoadingValue(1), void this.OnLoadingEnd()) : void this.SetLoadingValue(this.NotNeedTimeCount / 2);
+            if (this.NotNeedEntity) return this.NotNeedTimeCount += t, 2 <= this.NotNeedTimeCount ? (this
+                    .NotNeedTimeCount = 2, this.SetLoadingValue(1), void this.OnLoadingEnd()) : void this
+                .SetLoadingValue(this.NotNeedTimeCount / 2);
             var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.CurrentLoading,
-                t = (this.CurCount < e && (t = t * this.CountSpeed / 1e3, this.CurCount = Math.min(this.CurCount + t, e), this.CurCount = Math.min(this.CurCount, this.EntityTotal)), this.CurCount / this.EntityTotal);
+                t = (this.CurCount < e && (t = t * this.CountSpeed / 1e3, this.CurCount = Math.min(this
+                        .CurCount + t, e), this.CurCount = Math.min(this.CurCount, this.EntityTotal)), this
+                    .CurCount / this.EntityTotal);
             this.SetLoadingValue(t), this.CurCount >= this.EntityTotal && this.OnLoadingEnd()
         }
     }
     SetLoadingValue(t) {
-        this.GetSlider(4)?.SetValue(t), this.GetSlider(5)?.SetValue(t), this.GetText(6)?.SetText(Math.floor(100 * t) + "%")
+        this.GetSlider(4)
+            ?.SetValue(t), this.GetSlider(5)
+            ?.SetValue(t), this.GetText(6)
+            ?.SetText(Math.floor(100 * t) + "%")
     }
     OnLoadingEnd() {
         this.IsLoadEnd = !0, UiManager_1.UiManager.OpenView("PhantomArenaBattleVsView", void 0, () => {
-            ModelManager_1.ModelManager.PhantomArenaBattleModel.IsBattleLoading = !1, ModelManager_1.ModelManager.PhantomArenaBattleModel.CurrentLoading = 0, UiManager_1.UiManager.CloseView("PhantomArenaBattleLoading")
+            ModelManager_1.ModelManager.PhantomArenaBattleModel.IsBattleLoading = !1, ModelManager_1
+                .ModelManager.PhantomArenaBattleModel.CurrentLoading = 0, UiManager_1.UiManager
+                .CloseView("PhantomArenaBattleLoading")
         })
     }
     GetExtraResourceId(t) {
-        return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "UiView_DesktopLoading" : "UiView_DesktopLoadingNew"
+        return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "UiView_DesktopLoading" :
+            "UiView_DesktopLoadingNew"
     }
 }
 exports.PhantomArenaBattleLoading = PhantomArenaBattleLoading;

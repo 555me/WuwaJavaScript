@@ -7,7 +7,9 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckDungeonFinished extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
         var a;
-        return !!e.LimitParams && !!(a = e.LimitParams.get("InstanceId")) && (e = e.LimitParams.get("Finish"), !!a) && (a = parseInt(a), 1 === parseInt(e) === ModelManager_1.ModelManager.ExchangeRewardModel?.IsFinishInstance(a))
+        return !!e.LimitParams && !!(a = e.LimitParams.get("InstanceId")) && (e = e.LimitParams.get("Finish"), !
+            !a) && (a = parseInt(a), 1 === parseInt(e) === ModelManager_1.ModelManager.ExchangeRewardModel
+            ?.IsFinishInstance(a))
     }
 }
 exports.LevelConditionCheckDungeonFinished = LevelConditionCheckDungeonFinished;

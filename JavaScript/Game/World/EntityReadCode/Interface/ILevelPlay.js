@@ -2,13 +2,16 @@
 var ELevelPlayExploratoryCheckTiming, ELevelPlayInteractResetTime, ELevelPlayInfoMappingType;
 Object.defineProperty(exports, "__esModule", {
         value: !0
-    }), exports.ELevelPlayInfoMappingType = exports.decisionBtTypeNameMap = exports.levelPlayTypeNameMap = exports.ELevelPlayInteractResetTime = exports.ELevelPlayExploratoryCheckTiming = void 0,
-    function(e) {
+    }), exports.ELevelPlayInfoMappingType = exports.decisionBtTypeNameMap = exports.levelPlayTypeNameMap = exports
+    .ELevelPlayInteractResetTime = exports.ELevelPlayExploratoryCheckTiming = void 0,
+    function (e) {
         e[e.OnCompletion = 0] = "OnCompletion"
-    }(ELevelPlayExploratoryCheckTiming = exports.ELevelPlayExploratoryCheckTiming || (exports.ELevelPlayExploratoryCheckTiming = {})),
-    function(e) {
+    }(ELevelPlayExploratoryCheckTiming = exports.ELevelPlayExploratoryCheckTiming || (exports
+        .ELevelPlayExploratoryCheckTiming = {})),
+    function (e) {
         e.Weekly = "Weekly", e.Daily = "Daily", e.MidNight = "MidNight"
-    }(ELevelPlayInteractResetTime = exports.ELevelPlayInteractResetTime || (exports.ELevelPlayInteractResetTime = {})), exports.levelPlayTypeNameMap = {
+    }(ELevelPlayInteractResetTime = exports.ELevelPlayInteractResetTime || (exports.ELevelPlayInteractResetTime = {})),
+    exports.levelPlayTypeNameMap = {
         SilentArea: "无音区",
         MonsterTreasure: "怪守宝箱",
         LordGym: "全息战略",
@@ -23,7 +26,7 @@ Object.defineProperty(exports, "__esModule", {
     }, exports.decisionBtTypeNameMap = {
         Bvb: "声骸竞技场"
     },
-    function(e) {
+    function (e) {
         e[e.PunishReport = 0] = "PunishReport", e[e.SoaringChallenge = 1] = "SoaringChallenge"
     }(ELevelPlayInfoMappingType = exports.ELevelPlayInfoMappingType || (exports.ELevelPlayInfoMappingType = {}));
 //# sourceMappingURL=ILevelPlay.js.map

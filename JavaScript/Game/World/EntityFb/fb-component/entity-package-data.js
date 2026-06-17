@@ -12,10 +12,12 @@ class EntityPackageData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsEntityPackageData(t, a) {
-        return (a || new EntityPackageData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new EntityPackageData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityPackageData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new EntityPackageData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new EntityPackageData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     packagedLevelId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class EntityPackageData {
     }
     packageTree(t, a) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (a || new entity_package_node_js_1.EntityPackageNode).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (a || new entity_package_node_js_1.EntityPackageNode)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     packageTreeLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class EntityPackageData {
         return t.endObject()
     }
     static createEntityPackageData(t, a, e, i) {
-        return EntityPackageData.startEntityPackageData(t), EntityPackageData.addPackagedLevelId(t, a), EntityPackageData.addPackageEntityId(t, e), EntityPackageData.addPackageTree(t, i), EntityPackageData.endEntityPackageData(t)
+        return EntityPackageData.startEntityPackageData(t), EntityPackageData.addPackagedLevelId(t, a),
+            EntityPackageData.addPackageEntityId(t, e), EntityPackageData.addPackageTree(t, i), EntityPackageData
+            .endEntityPackageData(t)
     }
 }
 exports.EntityPackageData = EntityPackageData;

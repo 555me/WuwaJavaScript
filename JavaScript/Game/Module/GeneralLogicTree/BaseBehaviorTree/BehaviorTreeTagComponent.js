@@ -9,7 +9,8 @@ class BehaviorTreeTagContainer {
     }
     AddTag(e, t = DEFAULET_REASON) {
         let s = this.mQt.get(e);
-        (s = s || new Set).add(t), this.mQt.set(e, s)
+        (s = s || new Set)
+        .add(t), this.mQt.set(e, s)
     }
     RemoveTag(e, t = DEFAULET_REASON) {
         var s = this.mQt.get(e);

@@ -12,10 +12,12 @@ class FireBulletAddBuff {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFireBulletAddBuff(t, e) {
-        return (e || new FireBulletAddBuff).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FireBulletAddBuff)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFireBulletAddBuff(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FireBulletAddBuff).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FireBulletAddBuff)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class FireBulletAddBuff {
     }
     bulletOffset(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startFireBulletAddBuff(t) {
         t.startObject(3)

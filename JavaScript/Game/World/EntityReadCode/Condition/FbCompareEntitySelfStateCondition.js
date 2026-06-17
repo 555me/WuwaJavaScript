@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCompareEntitySelfStateCondition = void 0;
 class FbCompareEntitySelfStateCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Bch = !1, this.Cbo = void 0, this._ch = !1, this.cch = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Bch = !1, this.Cbo = void 0, this._ch = !1,
+            this.cch = void 0
     }
     static Create(t) {
         if (t) return new FbCompareEntitySelfStateCondition(t)

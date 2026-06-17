@@ -24,13 +24,16 @@ class SurvivorsWeapon {
         return GameUtils_1.GameUtils.ConvertToArray(this.bindweaponsidLength(), this.bindweaponsid, this)
     }
     get EvolveIds() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.evolveidsLength(), this.evolveidsKey, this.evolveidsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.evolveidsLength(), this.evolveidsKey, this.evolveidsValue,
+            this)
     }
     evolveidsKey(t) {
-        return this.evolveids(t)?.key()
+        return this.evolveids(t)
+            ?.key()
     }
     evolveidsValue(t) {
-        return this.evolveids(t)?.value()
+        return this.evolveids(t)
+            ?.value()
     }
     get Name() {
         return this.name()
@@ -54,7 +57,8 @@ class SurvivorsWeapon {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSurvivorsWeapon(t, i) {
-        return (i || new SurvivorsWeapon).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SurvivorsWeapon)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -85,14 +89,17 @@ class SurvivorsWeapon {
     }
     bindweaponsidArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEvolveidsAt(t, i) {
         return this.evolveids(t)
     }
     evolveids(t, i) {
         var s = this.J7.__offset(this.z7, 14);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     evolveidsLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -101,12 +108,14 @@ class SurvivorsWeapon {
     name(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     icon(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     sortid() {
         var t = this.J7.__offset(this.z7, 20);
@@ -125,7 +134,9 @@ class SurvivorsWeapon {
     }
     recommendpropertyArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetPropertylistAt(t) {
         return this.propertylist(t)
@@ -140,7 +151,9 @@ class SurvivorsWeapon {
     }
     propertylistArray() {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     templateid() {
         var t = this.J7.__offset(this.z7, 26);

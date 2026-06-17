@@ -9,12 +9,14 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class CollectBadgeItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.atu = 0, this.CallbackClickBadge = void 0, this.CallbackCanChange = void 0, this.ntu = () => {
-            this.CallbackClickBadge && 0 < this.atu && this.CallbackClickBadge(this.atu)
-        }, this.stu = () => {
-            var t;
-            return !!(this.CallbackCanChange && 0 < this.atu) && (t = this.GetExtendToggle(0).GetToggleState(), this.CallbackCanChange(this.atu, t))
-        }
+        super(...arguments), this.atu = 0, this.CallbackClickBadge = void 0, this.CallbackCanChange = void 0,
+            this.ntu = () => {
+                this.CallbackClickBadge && 0 < this.atu && this.CallbackClickBadge(this.atu)
+            }, this.stu = () => {
+                var t;
+                return !!(this.CallbackCanChange && 0 < this.atu) && (t = this.GetExtendToggle(0)
+                    .GetToggleState(), this.CallbackCanChange(this.atu, t))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,22 +31,28 @@ class CollectBadgeItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.stu)
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.stu)
     }
     Refresh(t, e, i) {
         var t = this.atu = t,
             s = ModelManager_1.ModelManager.PhantomArenaModel.IsBadgeUnlock(t),
-            s = (this.GetItem(1).SetUIActive(!s), this.GetItem(3).SetUIActive(s), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleBadgeById(t));
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), s.Name), this.SetSpriteByPath(s.ShowIcon, this.GetSprite(4), !1), this.SetSpriteByPath(s.ShowIcon, this.GetSprite(2), !1), this.Oei(e)
+            s = (this.GetItem(1)
+                .SetUIActive(!s), this.GetItem(3)
+                .SetUIActive(s), ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleBadgeById(t));
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), s.Name), this.SetSpriteByPath(s.ShowIcon, this
+            .GetSprite(4), !1), this.SetSpriteByPath(s.ShowIcon, this.GetSprite(2), !1), this.Oei(e)
     }
     Oei(t) {
         t ? this.OnSelected(!1) : this.OnDeselected(!1)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0).SetToggleState(1)
+        this.GetExtendToggle(0)
+            .SetToggleState(1)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleState(0)
+        this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     GetKey(t, e) {
         return this.atu

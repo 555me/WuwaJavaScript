@@ -58,7 +58,8 @@ class LinkageRewardActivityController extends ActivityControllerBase_1.ActivityC
             l = (o.B6n = n, o.h5n = r, ModelManager_1.ModelManager.ActivityModel.GetActivityById(e));
         l && l.SetRewardsToGotState(n, r), Net_1.Net.Call(28423, o, e => {
             var t = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs;
-            t || (l?.RevertOptimisticClaimReward(n, r), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25674)), i?.(t)
+            t || (l?.RevertOptimisticClaimReward(n, r), ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25674)), i?.(t)
         })
     }
     static RSc(e) {
@@ -69,9 +70,11 @@ class LinkageRewardActivityController extends ActivityControllerBase_1.ActivityC
         for (const _ of e) {
             var a = ConfigManager_1.ConfigManager.LinkageRewardActivityConfig?.GetById(_);
             if (a) {
-                var i, o, a = t === Protocol_1.Aki.Protocol.QZC.Proto_KeepCheckIn && a.KeepDropId && 0 < a.KeepDropId ? a.KeepDropId : a.DropId;
+                var i, o, a = t === Protocol_1.Aki.Protocol.QZC.Proto_KeepCheckIn && a.KeepDropId && 0 < a
+                    .KeepDropId ? a.KeepDropId : a.DropId;
                 if (a && !(a <= 0))
-                    for ([i, o] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(a)) {
+                    for ([i, o] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(
+                        a)) {
                         var n = i.ItemId,
                             l = i.IncId ?? 0,
                             s = "" + n,

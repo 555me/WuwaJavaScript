@@ -18,7 +18,8 @@ class HonamiStoryLeaveTipAction extends InteractConfirmActionBase_1.InteractConf
         return UiManager_1.UiManager.OpenView("HonamiStoryLeaveTip", a), !0
     }
     OnCancel() {
-        UiManager_1.UiManager.IsViewOpen("HonamiStoryLeaveTip") && UiManager_1.UiManager.CloseView("HonamiStoryLeaveTip"), this.ExecuteFinish(!1)
+        UiManager_1.UiManager.IsViewOpen("HonamiStoryLeaveTip") && UiManager_1.UiManager.CloseView(
+            "HonamiStoryLeaveTip"), this.ExecuteFinish(!1)
     }
 }
 exports.HonamiStoryLeaveTipAction = HonamiStoryLeaveTipAction;

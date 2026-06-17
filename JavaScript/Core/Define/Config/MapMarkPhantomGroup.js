@@ -20,7 +20,8 @@ class MapMarkPhantomGroup {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsMapMarkPhantomGroup(t, s) {
-        return (s || new MapMarkPhantomGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new MapMarkPhantomGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     markid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -39,7 +40,9 @@ class MapMarkPhantomGroup {
     }
     showrangeArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShowphantomAt(t) {
         return this.showphantom(t)
@@ -54,7 +57,9 @@ class MapMarkPhantomGroup {
     }
     showphantomArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.MapMarkPhantomGroup = MapMarkPhantomGroup;

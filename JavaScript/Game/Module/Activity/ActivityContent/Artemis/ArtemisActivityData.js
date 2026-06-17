@@ -18,7 +18,8 @@ class ArtemisActivityData extends ActivityData_1.ActivityBaseData {
         return this.TIf
     }
     PhraseEx(t) {
-        t && (t = t.zEm) && (this.SetCacheActivityId(t.w6n), this.SetUnlockIndex(t.CIf), this.SetRewardedIndex(t.pIf))
+        t && (t = t.zEm) && (this.SetCacheActivityId(t.w6n), this.SetUnlockIndex(t.CIf), this.SetRewardedIndex(t
+            .pIf))
     }
     SetCacheActivityId(t) {
         this.EIf = t
@@ -55,7 +56,8 @@ class ArtemisActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetExDataFinishShowState() {
         var t;
-        return this.IIf === this.TIf && (t = ConfigManager_1.ConfigManager.ArtemisActivityConfig?.GetArtemisGroupByActivityId(this.EIf), this.IIf === t?.length)
+        return this.IIf === this.TIf && (t = ConfigManager_1.ConfigManager.ArtemisActivityConfig
+            ?.GetArtemisGroupByActivityId(this.EIf), this.IIf === t?.length)
     }
 }
 exports.ArtemisActivityData = ArtemisActivityData;

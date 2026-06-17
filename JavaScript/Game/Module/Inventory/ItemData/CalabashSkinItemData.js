@@ -24,19 +24,23 @@ class CalabashSkinItemData extends ItemDataBase_1.ItemDataBase {
         return 1
     }
     GetQuality() {
-        return this.GetConfig()?.QualityId
+        return this.GetConfig()
+            ?.QualityId
     }
     GetSortIndex() {
-        return this.GetConfig()?.SortIndex
+        return this.GetConfig()
+            ?.SortIndex
     }
     GetItemAccess() {
-        return this.GetConfig()?.ItemAccess
+        return this.GetConfig()
+            ?.ItemAccess
     }
     GetUseCountLimit() {
         return 1
     }
     GetRedDotDisableRule() {
-        return this.GetConfig().RedDotDisableRule
+        return this.GetConfig()
+            .RedDotDisableRule
     }
     HasRedDot() {
         var e = this.GetConfigId();
@@ -46,10 +50,12 @@ class CalabashSkinItemData extends ItemDataBase_1.ItemDataBase {
         return !0
     }
     GetIsShowUseButton() {
-        return this.GetConfig().ShowUseButton
+        return this.GetConfig()
+            .ShowUseButton
     }
     OnIsShowInInventory() {
-        return 0 !== this.GetType() && this.GetConfig().ShowInInventory
+        return 0 !== this.GetType() && this.GetConfig()
+            .ShowInInventory
     }
     GetItemViewDataInfo(e) {
         var t, a, r = this.GetConfig();

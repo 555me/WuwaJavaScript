@@ -20,7 +20,8 @@ class WheelTowerResultBossList extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Tei = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.drf, void 0), this.ujr = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.Tei = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.drf, void 0), this.ujr =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy() {
         this.ujr?.Clear()
@@ -42,7 +43,9 @@ class BossSmallItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.mrf = new WheelTowerBossItem_1.WheelTowerBossItem, await this.mrf.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.mrf = new WheelTowerBossItem_1.WheelTowerBossItem, await this.mrf.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner())
     }
     Refresh(e, s, t) {
         this.mrf?.Refresh(e, s, t), this.mrf?.SetTagVisible(!1)

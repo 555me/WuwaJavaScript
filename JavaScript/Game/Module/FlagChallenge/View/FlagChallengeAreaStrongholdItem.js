@@ -37,7 +37,8 @@ class FlagChallengeAreaStrongholdItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.PlaySequencePurely("Start");
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.gke);
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.gke);
         var e, t, i = this.Pe.StrongholdConfig.ChallengeLevelId,
             i = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(i),
             s = this.Pe.GetType(),
@@ -48,7 +49,21 @@ class FlagChallengeAreaStrongholdItem extends UiPanelBase_1.UiPanelBase {
             o = this.GetSprite(7),
             n = this.GetSprite(8),
             g = this.GetTexture(4);
-        this.GetText(5).SetText(this.Pe.GetIndex().toString()), h ? (h = i.UiStyle, i = ConfigManager_1.ConfigManager.UiResourceConfig, e = this.Pe.IsPass, l.SetUIActive(!e), a.SetUIActive(e), r.SetUIActive(!1), t = FlagChallengeUtils_1.FlagChallengeUtils.GetDynamicRes(h, "StrongholdItemIncompleteBg", s), this.SetTextureByPath(i.GetResourcePath(t), l), t = FlagChallengeUtils_1.FlagChallengeUtils.GetDynamicRes(h, "StrongholdItemCompleteBg", s), this.SetTextureByPath(i.GetResourcePath(t), a), e = e ? "StrongholdItemCompleteIcon" : "StrongholdItemIncompleteIcon", t = FlagChallengeUtils_1.FlagChallengeUtils.GetDynamicRes(h, e, s), this.SetTextureByPath(i.GetResourcePath(t), g), o.SetUIActive(this.Pe.IsPass), n.SetUIActive(!this.Pe.IsPass), this.Pe.IsBossStronghold() && ((e = this.GetTexture(9))?.SetUIActive(!0), e?.SetColor(UE.Color.FromHex(rollTexColor[h])))) : (l.SetUIActive(!1), a.SetUIActive(!1), r.SetUIActive(!0), o.SetUIActive(!1), n.SetUIActive(!1), g.SetUIActive(!1), this.Pe.IsBossStronghold() && this.GetTexture(9)?.SetUIActive(!1))
+        this.GetText(5)
+            .SetText(this.Pe.GetIndex()
+                .toString()), h ? (h = i.UiStyle, i = ConfigManager_1.ConfigManager.UiResourceConfig, e = this
+                .Pe.IsPass, l.SetUIActive(!e), a.SetUIActive(e), r.SetUIActive(!1), t = FlagChallengeUtils_1
+                .FlagChallengeUtils.GetDynamicRes(h, "StrongholdItemIncompleteBg", s), this.SetTextureByPath(i
+                    .GetResourcePath(t), l), t = FlagChallengeUtils_1.FlagChallengeUtils.GetDynamicRes(h,
+                    "StrongholdItemCompleteBg", s), this.SetTextureByPath(i.GetResourcePath(t), a), e = e ?
+                "StrongholdItemCompleteIcon" : "StrongholdItemIncompleteIcon", t = FlagChallengeUtils_1
+                .FlagChallengeUtils.GetDynamicRes(h, e, s), this.SetTextureByPath(i.GetResourcePath(t), g), o
+                .SetUIActive(this.Pe.IsPass), n.SetUIActive(!this.Pe.IsPass), this.Pe.IsBossStronghold() && ((
+                        e = this.GetTexture(9))
+                    ?.SetUIActive(!0), e?.SetColor(UE.Color.FromHex(rollTexColor[h])))) : (l.SetUIActive(!1), a
+                .SetUIActive(!1), r.SetUIActive(!0), o.SetUIActive(!1), n.SetUIActive(!1), g.SetUIActive(!1),
+                this.Pe.IsBossStronghold() && this.GetTexture(9)
+                ?.SetUIActive(!1))
     }
     OnBeforeDestroy() {
         this.$pt?.Clear(), this.$pt = void 0
@@ -58,7 +73,9 @@ class FlagChallengeAreaStrongholdItem extends UiPanelBase_1.UiPanelBase {
     }
     SetSelected(e, t = !1) {
         var i = e ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleStateForce(i, t), this.GetItem(6).SetUIActive(e), this.aui = e
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(i, t), this.GetItem(6)
+            .SetUIActive(e), this.aui = e
     }
     GetIsBoss() {
         return this.Pe.IsBossStronghold()

@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbEntityBundleChildInfo_1 = require("./FbEntityBundleChildInfo");
 class FbEntityBundleComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.j9l = !1, this.H9l = 0, this.W9l = !1, this.Q9l = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.j9l = !1, this.H9l = 0, this.W9l = !1, this
+            .Q9l = void 0
     }
     static Create(t) {
         if (t) return new FbEntityBundleComponent(t)

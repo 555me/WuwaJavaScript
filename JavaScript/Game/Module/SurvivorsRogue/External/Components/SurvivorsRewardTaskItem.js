@@ -11,10 +11,12 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class SurvivorsRewardTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.sOn = void 0, this.OnGetBtnClick = () => {}, this.T8e = void 0, this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.nIu = () => {
-            var i;
-            this.sOn && (i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTask(this.sOn.Id)) && SkipTaskManager_1.SkipTaskManager.RunByConfigId(i.JumpId)
-        }
+        super(...arguments), this.sOn = void 0, this.OnGetBtnClick = () => {}, this.T8e = void 0, this.rOe =
+        () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.nIu = () => {
+                var i;
+                this.sOn && (i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTask(this.sOn
+                    .Id)) && SkipTaskManager_1.SkipTaskManager.RunByConfigId(i.JumpId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,7 +40,15 @@ class SurvivorsRewardTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(i, t, r) {
         this.sOn = i;
         var e, s, a, o = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTask(i.Id);
-        o && (e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(o.DropId), this.T8e.RefreshByData(e), e = 2 === i.Status, s = 0 === i.Status, a = 1 === i.Status, this.GetButton(4).RootUIComp.SetUIActive(s), this.GetItem(7).SetUIActive(s), this.GetSprite(6).SetUIActive(e), this.GetText(5).SetUIActive(a && 0 === o.JumpId), this.GetButton(8)?.RootUIComp.SetUIActive(a && 0 < o.JumpId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), o.TaskName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "SurvivorsNowProgress", i.Current, i.Target))
+        o && (e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(o.DropId), this.T8e
+            .RefreshByData(e), e = 2 === i.Status, s = 0 === i.Status, a = 1 === i.Status, this.GetButton(4)
+            .RootUIComp.SetUIActive(s), this.GetItem(7)
+            .SetUIActive(s), this.GetSprite(6)
+            .SetUIActive(e), this.GetText(5)
+            .SetUIActive(a && 0 === o.JumpId), this.GetButton(8)
+            ?.RootUIComp.SetUIActive(a && 0 < o.JumpId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                0), o.TaskName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+                "SurvivorsNowProgress", i.Current, i.Target))
     }
 }
 exports.SurvivorsRewardTaskItem = SurvivorsRewardTaskItem;

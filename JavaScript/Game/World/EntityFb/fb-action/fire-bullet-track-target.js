@@ -12,10 +12,12 @@ class FireBulletTrackTarget {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFireBulletTrackTarget(t, e) {
-        return (e || new FireBulletTrackTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FireBulletTrackTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFireBulletTrackTarget(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FireBulletTrackTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FireBulletTrackTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -66,7 +68,10 @@ class FireBulletTrackTarget {
         return t.endObject()
     }
     static createFireBulletTrackTarget(t, e, r, i, a, s, u) {
-        return FireBulletTrackTarget.startFireBulletTrackTarget(t), FireBulletTrackTarget.addType(t, e), FireBulletTrackTarget.addBulletId(t, r), FireBulletTrackTarget.addLauncherType(t, i), FireBulletTrackTarget.addLauncher(t, a), FireBulletTrackTarget.addTargetType(t, s), FireBulletTrackTarget.addTarget(t, u), FireBulletTrackTarget.endFireBulletTrackTarget(t)
+        return FireBulletTrackTarget.startFireBulletTrackTarget(t), FireBulletTrackTarget.addType(t, e),
+            FireBulletTrackTarget.addBulletId(t, r), FireBulletTrackTarget.addLauncherType(t, i),
+            FireBulletTrackTarget.addLauncher(t, a), FireBulletTrackTarget.addTargetType(t, s),
+            FireBulletTrackTarget.addTarget(t, u), FireBulletTrackTarget.endFireBulletTrackTarget(t)
     }
 }
 exports.FireBulletTrackTarget = FireBulletTrackTarget;

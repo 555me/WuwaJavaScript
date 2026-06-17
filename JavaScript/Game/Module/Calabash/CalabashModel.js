@@ -56,10 +56,15 @@ class CalabashDevelopRewardData {
 exports.CalabashDevelopRewardData = CalabashDevelopRewardData;
 class CalabashModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.OnlyShowBattleFettersTab = !1, this.OnlyMonsterCostShowMaxLevel = void 0, this.OnlyShowPhantomFetterGroupIdList = void 0, this.Me = void 0, this.ept = void 0, this.tpt = void 0, this.ipt = void 0, this.HideVisionRecoveryConfirmBox = !1, this.opt = new Array, this.DirectionalFusionTime = 0, this.DirectionalFusionTimeMax = 0, this.DirectionalFusionTargetFetterGroup = 0
+        super(...arguments), this.OnlyShowBattleFettersTab = !1, this.OnlyMonsterCostShowMaxLevel = void 0, this
+            .OnlyShowPhantomFetterGroupIdList = void 0, this.Me = void 0, this.ept = void 0, this.tpt = void 0,
+            this.ipt = void 0, this.HideVisionRecoveryConfirmBox = !1, this.opt = new Array, this
+            .DirectionalFusionTime = 0, this.DirectionalFusionTimeMax = 0, this
+            .DirectionalFusionTargetFetterGroup = 0
     }
     OnInit() {
-        return this.DirectionalFusionTimeMax = CommonParamById_1.configCommonParamById.GetIntConfig("PhantomDirectRefiningWeekTimes") ?? 0, !0
+        return this.DirectionalFusionTimeMax = CommonParamById_1.configCommonParamById.GetIntConfig(
+            "PhantomDirectRefiningWeekTimes") ?? 0, !0
     }
     rpt() {
         this.CalabashInstance = new CalabashInstance_1.CalabashInstance, this.npt(), this.InitMonsterIdRecord()
@@ -92,11 +97,13 @@ class CalabashModel extends ModelBase_1.ModelBase {
         this.CalabashInstance || this.rpt(), this.CalabashInstance.SetConfigInfo(e)
     }
     InitMonsterIdRecord() {
-        this.ipt = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashCollect) ?? [], this.tpt = new Set;
+        this.ipt = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .CalabashCollect) ?? [], this.tpt = new Set;
         for (const e of this.ipt) this.tpt.add(e)
     }
     SetCalabashLevel(e) {
-        this.CalabashInstance.CalabashCurrentLevel = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CalabashLevelUpdate)
+        this.CalabashInstance.CalabashCurrentLevel = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .CalabashLevelUpdate)
     }
     GetCalabashLevel() {
         return this.CalabashInstance.CalabashCurrentLevel
@@ -112,13 +119,15 @@ class CalabashModel extends ModelBase_1.ModelBase {
     }
     GetLeftIntensifyCaptureGuarantee() {
         var e = this.CalabashInstance.CalabashCurrentLevel,
-            e = (ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(e))?.IntensifyCaptureGuarantee ?? 0,
+            e = (ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(e))
+            ?.IntensifyCaptureGuarantee ?? 0,
             t = ModelManager_1.ModelManager.CalabashModel?.GetIdentifyGuaranteeCount() ?? 0;
         return Math.max(e - t, 0)
     }
     GetLeftLowCostIntensifyCaptureGuarantee() {
         var e = this.CalabashInstance.CalabashCurrentLevel,
-            e = (ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(e))?.LowCostIntensifyCaptureGuarantee ?? 0,
+            e = (ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(e))
+            ?.LowCostIntensifyCaptureGuarantee ?? 0,
             t = ModelManager_1.ModelManager.CalabashModel?.GetLowCostIdentifyGuaranteeCount() ?? 0;
         return Math.max(e - t, 0)
     }
@@ -148,7 +157,8 @@ class CalabashModel extends ModelBase_1.ModelBase {
             for (const n of t.DevelopReward.DevelopCondition) {
                 var r = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConditionById(n),
                     r = {
-                        IsUnlock: void 0 !== t.GetUnlockConditionMap().get(r.Id),
+                        IsUnlock: void 0 !== t.GetUnlockConditionMap()
+                            .get(r.Id),
                         Info: r.Description,
                         Num: ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConditionRewardExp(r)
                     };
@@ -163,7 +173,9 @@ class CalabashModel extends ModelBase_1.ModelBase {
         if (a)
             for (const n of a.DevelopReward.DevelopCondition) {
                 var r = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConditionById(n);
-                a.GetUnlockConditionMap().get(r.Id) && (t += ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConditionRewardExp(r))
+                a.GetUnlockConditionMap()
+                    .get(r.Id) && (t += ConfigManager_1.ConfigManager.CalabashConfig
+                        .GetCalabashConditionRewardExp(r))
             }
         return t
     }
@@ -191,19 +203,27 @@ class CalabashModel extends ModelBase_1.ModelBase {
         a.MonsterItemId = e, a.UnlockQuality = t, this.opt.push(a)
     }
     SetCalabashLevelsReward(e) {
-        this.CalabashInstance.SetRewardedLevelsSet(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GetCalabashReward)
+        this.CalabashInstance.SetRewardedLevelsSet(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .GetCalabashReward)
     }
     GetCurrentExpByLevel(e) {
-        return e < this.CalabashInstance.CalabashCurrentLevel ? ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(e).LevelUpExp : e === this.CalabashInstance.CalabashCurrentLevel ? this.CalabashInstance.CalabashCurrentExp : 0
+        return e < this.CalabashInstance.CalabashCurrentLevel ? ConfigManager_1.ConfigManager.CalabashConfig
+            .GetCalabashConfigByLevel(e)
+            .LevelUpExp : e === this.CalabashInstance.CalabashCurrentLevel ? this.CalabashInstance
+            .CalabashCurrentExp : 0
     }
     GetMaxExpByLevel(e) {
-        return ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(e).LevelUpExp
+        return ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(e)
+            .LevelUpExp
     }
     GetReceiveRewardStateByLevel(e) {
-        return 0 === e ? 0 : this.CalabashInstance.IsRewardedByLevel(e) ? 3 : e > this.CalabashInstance.CalabashCurrentLevel ? 1 : 2
+        return 0 === e ? 0 : this.CalabashInstance.IsRewardedByLevel(e) ? 3 : e > this.CalabashInstance
+            .CalabashCurrentLevel ? 1 : 2
     }
     IsLimitToLevelUp(e) {
-        return e === this.CalabashInstance.CalabashCurrentLevel && (e = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(e), this.CalabashInstance.CalabashCurrentExp >= e.LevelUpExp)
+        return e === this.CalabashInstance.CalabashCurrentLevel && (e = ConfigManager_1.ConfigManager
+            .CalabashConfig.GetCalabashConfigByLevel(e), this.CalabashInstance.CalabashCurrentExp >= e
+            .LevelUpExp)
     }
     GetCatchGainByLevel(e) {
         return this.CalabashInstance.GetCatchGainByLevel(e) ?? 0
@@ -215,31 +235,39 @@ class CalabashModel extends ModelBase_1.ModelBase {
         return !1
     }
     RecordMonsterId(e) {
-        return !this.tpt?.has(e) && (this.tpt?.add(e), this.ipt?.push(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashCollect, this.ipt), !0)
+        return !this.tpt?.has(e) && (this.tpt?.add(e), this.ipt?.push(e), LocalStorage_1.LocalStorage.SetPlayer(
+            LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashCollect, this.ipt), !0)
     }
     CheckMonsterIdInRecord(e) {
         return this.tpt.has(e)
     }
     CheckSimpleStateSave() {
-        void 0 === LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashCollectIsSimpleDetail) && this.SaveIfSimpleState(!0)
+        void 0 === LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .CalabashCollectIsSimpleDetail) && this.SaveIfSimpleState(!0)
     }
     GetIfSimpleState() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashCollectIsSimpleDetail)
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .CalabashCollectIsSimpleDetail)
     }
     SaveIfSimpleState(e) {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashCollectIsSimpleDetail);
-        void 0 !== t && t === e || (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashCollectIsSimpleDetail, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeCalabashCollectSimplyState))
+        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .CalabashCollectIsSimpleDetail);
+        void 0 !== t && t === e || (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.CalabashCollectIsSimpleDetail, e), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.ChangeCalabashCollectSimplyState))
     }
     GetViewTabList() {
         var e = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("CalabashRootView");
-        if (this.OnlyShowBattleFettersTab) return e.filter(e => "PhantomBattleFettersTabView" === e.ChildViewName);
+        if (this.OnlyShowBattleFettersTab) return e.filter(e => "PhantomBattleFettersTabView" === e
+            .ChildViewName);
         const t = [];
         return e.forEach(e => {
             ModelManager_1.ModelManager.FunctionModel.IsOpen(e.FunctionId) && t.push(e)
         }), t
     }
     GetPhantomFetterGroupList() {
-        if (!this.OnlyShowBattleFettersTab) return ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterGroupList());
+        if (!this.OnlyShowBattleFettersTab) return ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1
+            .ConfigManager.PhantomBattleConfig.GetPhantomFetterGroupList());
         var e = [];
         for (const a of this.OnlyShowPhantomFetterGroupIdList ?? []) {
             var t = PhantomFetterGroupById_1.configPhantomFetterGroupById.GetConfig(a);
@@ -262,7 +290,8 @@ class CalabashModel extends ModelBase_1.ModelBase {
         this.OnlyShowBattleFettersTab = !1, this.OnlyMonsterCostShowMaxLevel = void 0
     }
     SetDirectionalFusionTargetFetter(e) {
-        this.DirectionalFusionTargetFetterGroup = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SelectDirectionalFusionTarget)
+        this.DirectionalFusionTargetFetterGroup = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .SelectDirectionalFusionTarget)
     }
 }
 exports.CalabashModel = CalabashModel;

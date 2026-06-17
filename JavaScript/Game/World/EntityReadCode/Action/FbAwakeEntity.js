@@ -5,14 +5,18 @@ Object.defineProperty(exports, "__esModule", {
 const UnionAwakePosOptionHelper_1 = require("./UnionAwakePosOptionHelper");
 class FbAwakeEntity {
     constructor(t) {
-        this.FbDataInternal = t, this.dph = !1, this.Cqn = void 0, this.X11 = !1, this.Y11 = !1, this.V1h = !1, this.j1h = void 0
+        this.FbDataInternal = t, this.dph = !1, this.Cqn = void 0, this.X11 = !1, this.Y11 = !1, this.V1h = !1, this
+            .j1h = void 0
     }
     static Create(t) {
         if (t) return new FbAwakeEntity(t)
     }
     get Position() {
         var t, i;
-        return !this.dph && (this.dph = !0, t = this.FbDataInternal.positionType(), i = UnionAwakePosOptionHelper_1.UnionAwakePosOptionHelper.GetUnionAwakePosOptionObject(t)) && (this.Cqn = UnionAwakePosOptionHelper_1.UnionAwakePosOptionHelper.ReadUnionAwakePosOption(t, this.FbDataInternal.position(i))), this.Cqn
+        return !this.dph && (this.dph = !0, t = this.FbDataInternal.positionType(), i = UnionAwakePosOptionHelper_1
+            .UnionAwakePosOptionHelper.GetUnionAwakePosOptionObject(t)) && (this.Cqn =
+            UnionAwakePosOptionHelper_1.UnionAwakePosOptionHelper.ReadUnionAwakePosOption(t, this.FbDataInternal
+                .position(i))), this.Cqn
     }
     get IsSnap() {
         return this.X11 || (this.X11 = !0, this.Y11 = this.FbDataInternal.isSnap()), this.Y11

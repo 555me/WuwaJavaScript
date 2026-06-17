@@ -8,7 +8,8 @@ const cpp_1 = require("cpp"),
     LauncherLog_1 = require("../Util/LauncherLog");
 class Platform {
     static get Type() {
-        return Platform.kPt || (LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew]平台类型未初始化,初始化平台信息"), this.aGe()), Platform.f8o
+        return Platform.kPt || (LauncherLog_1.LauncherLog.Debug("[PlatformSdkNew]平台类型未初始化,初始化平台信息"), this.aGe()),
+            Platform.f8o
     }
     static IsAndroidPlatform() {
         return 1 === Platform.Type
@@ -65,14 +66,19 @@ class Platform {
         this.Vu_ = t
     }
     static IsHuaWeiDevice() {
-        return ue_1.KuroStaticLibrary.GetVendorInfo().toUpperCase().includes("HUAWEI")
+        return ue_1.KuroStaticLibrary.GetVendorInfo()
+            .toUpperCase()
+            .includes("HUAWEI")
     }
     static IsHonorDevice() {
-        return ue_1.KuroStaticLibrary.GetVendorInfo().toUpperCase().includes("HONOR")
+        return ue_1.KuroStaticLibrary.GetVendorInfo()
+            .toUpperCase()
+            .includes("HONOR")
     }
     static IsRedMagicDeviceLow() {
         var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMobileDeviceModel();
-        return t.includes("NX789J") || t.includes("NP05J") || t.includes("NX799J") || t.includes("NX809J") || t.includes("NP06J")
+        return t.includes("NX789J") || t.includes("NP05J") || t.includes("NX799J") || t.includes("NX809J") || t
+            .includes("NP06J")
     }
     static IsRedMagicDeviceHigh() {
         return !1
@@ -81,7 +87,9 @@ class Platform {
         return this.IsRedMagicDeviceLow() || this.IsRedMagicDeviceHigh()
     }
     static IsFoldingScreen() {
-        var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetAndroidRawResolution().X / UE.KuroRenderingRuntimeBPPluginBPLibrary.GetAndroidRawResolution().Y;
+        var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetAndroidRawResolution()
+            .X / UE.KuroRenderingRuntimeBPPluginBPLibrary.GetAndroidRawResolution()
+            .Y;
         return (t < 1.8 || 2.6 < t) && (LauncherLog_1.LauncherLog.Info("折叠屏适配", ["ScreenRatio", t]), !0)
     }
     static IsGamepadPlatform() {
@@ -126,10 +134,14 @@ class Platform {
                 Platform.f8o = 0
         }
         var t = ue_1.KismetSystemLibrary.GetCommandLine();
-        Platform.lXi = t.includes("-CloudGame") ?? !1, Platform.t5l = t.includes("-CloudGameHotPatch") ?? !1, Platform.kPt = !0, LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]初始化平台类型", ["PlatformType", Platform.f8o], ["CloudGame", Platform.lXi], ["CloudGameHotPatch", Platform.t5l])
+        Platform.lXi = t.includes("-CloudGame") ?? !1, Platform.t5l = t.includes("-CloudGameHotPatch") ?? !1,
+            Platform.kPt = !0, LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]初始化平台类型", ["PlatformType", Platform
+                .f8o
+            ], ["CloudGame", Platform.lXi], ["CloudGameHotPatch", Platform.t5l])
     }
     static CheckAssetPlatformInclude(t) {
         return UE.KuroActorSubsystem.CheckAssetPlatformInclude(t)
     }
-}(exports.Platform = Platform).kPt = !1, Platform.f8o = 0, Platform.lXi = !1, Platform.t5l = !1, Platform.Vu_ = "", Platform.QKm = !1;
+}(exports.Platform = Platform)
+.kPt = !1, Platform.f8o = 0, Platform.lXi = !1, Platform.t5l = !1, Platform.Vu_ = "", Platform.QKm = !1;
 //# sourceMappingURL=Platform.js.map

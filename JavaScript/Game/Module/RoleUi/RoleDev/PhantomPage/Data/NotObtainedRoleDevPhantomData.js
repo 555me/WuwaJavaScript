@@ -11,14 +11,20 @@ class NotObtainedRoleDevPhantomData extends RoleDevPhantomViewItemDataBase_1.Rol
     }
     InitByRoleType(t) {
         var e;
-        this.RoleDevViewModelInternal && !this.RoleDevViewModelInternal.CheckRoleIdIsCreated(this.RoleId) && (e = RoleDevPhantomDataUtils_1.RoleDevPhantomDataUtils.GetDefaultRecommendFetterGroupId(this.RoleId), this.RoleDevViewModelInternal.SetRoleRecommendFetterGroupId(this.RoleId, e)), this.RefreshSuitDataList()
+        this.RoleDevViewModelInternal && !this.RoleDevViewModelInternal.CheckRoleIdIsCreated(this.RoleId) && (
+                e = RoleDevPhantomDataUtils_1.RoleDevPhantomDataUtils.GetDefaultRecommendFetterGroupId(this
+                    .RoleId), this.RoleDevViewModelInternal.SetRoleRecommendFetterGroupId(this.RoleId, e)), this
+            .RefreshSuitDataList()
     }
     GetSuitDataList() {
         return this.Mvd
     }
     RefreshSuitDataList() {
         var t, e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.RoleId);
-        e && this.RoleDevViewModelInternal && (RoleDevPhantomDataUtils_1.RoleDevPhantomDataUtils.SortRecommendInfo(e), t = this.RoleDevViewModelInternal.GetRoleRecommendFetterGroupId(this.RoleId), this.Mvd = RoleDevPhantomDataUtils_1.RoleDevPhantomDataUtils.RefreshSuitDataListByRecommendInfo(this.RoleId, e, t))
+        e && this.RoleDevViewModelInternal && (RoleDevPhantomDataUtils_1.RoleDevPhantomDataUtils
+            .SortRecommendInfo(e), t = this.RoleDevViewModelInternal.GetRoleRecommendFetterGroupId(this
+                .RoleId), this.Mvd = RoleDevPhantomDataUtils_1.RoleDevPhantomDataUtils
+            .RefreshSuitDataListByRecommendInfo(this.RoleId, e, t))
     }
 }
 exports.NotObtainedRoleDevPhantomData = NotObtainedRoleDevPhantomData;

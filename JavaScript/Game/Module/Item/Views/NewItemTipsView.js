@@ -29,32 +29,40 @@ class NewItemTipsView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async K3e() {
-        this.GridItem = new SmallItemGrid_1.SmallItemGrid, await this.GridItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.GridItem = new SmallItemGrid_1.SmallItemGrid, await this.GridItem.CreateThenShowByActorAsync(this
+            .GetItem(2)
+            .GetOwner())
     }
     ytp(e) {
         e = {
             Data: e,
             Type: 4,
             ItemConfigId: e,
-            IconPath: ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e).Icon
+            IconPath: ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e)
+                .Icon
         };
         this.GridItem.Apply(e)
     }
     async Stp() {
         var e = this.OpenParam;
-        if (void 0 === e) Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品id!"), this.CloseMe();
+        if (void 0 === e) Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品id!"), this
+            .CloseMe();
         else {
             var i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
-            if (void 0 === i) Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品配置!", ["itemId", e]), this.CloseMe();
+            if (void 0 === i) Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品配置!", [
+                "itemId", e
+            ]), this.CloseMe();
             else {
                 e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByConfig(i);
                 const t = UE.Color.FromHex(e.TextColor);
                 this.rgi = 5 <= (e?.Id ?? 0);
-                i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.rgi ? "NS_Fx_LGUI_Item_Golden" : "NS_Fx_LGUI_Item_Other");
+                i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.rgi ?
+                    "NS_Fx_LGUI_Item_Golden" : "NS_Fx_LGUI_Item_Other");
                 const r = new CustomPromise_1.CustomPromise;
                 ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.NiagaraSystem, e => {
                     var i = this.GetUiNiagara(5);
-                    i.SetNiagaraSystem(e), this.rgi || (i.ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(t)), r.SetResult(void 0)
+                    i.SetNiagaraSystem(e), this.rgi || (i.ColorParameter.Get("Color")
+                        .Constant = UE.LinearColor.FromSRGBColor(t)), r.SetResult(void 0)
                 }, 100, this.MemoryTag), await r.Promise
             }
         }
@@ -64,9 +72,18 @@ class NewItemTipsView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         var e, i, t = this.OpenParam;
-        void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品id!"), this.CloseMe()) : void 0 === (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品配置!", ["itemId", t]), this.CloseMe()) : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.ObtainedShowDescription), this.k3i(i.TextureAcquireBg, i.TextureAcquireFlow), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(e => {
-            "Golden" !== e && "Start01" !== e || this.CloseMe()
-        }), (i = ConfigManager_1.ConfigManager.ItemConfig.GetMainTypeConfig(e.MainTypeId))?.IconFirstAchieve && this.SetTextureByPath(i.IconFirstAchieve, this.GetTexture(0)), this.ytp(t))
+        void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品id!"), this
+            .CloseMe()) : void 0 === (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t)) ?
+            (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品配置!", ["itemId", t]), this
+                .CloseMe()) : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByConfig(e),
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(3), e.ObtainedShowDescription), this.k3i(i.TextureAcquireBg, i
+                    .TextureAcquireFlow), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this
+                    .RootItem), this.SPe.BindSequenceCloseEvent(e => {
+                    "Golden" !== e && "Start01" !== e || this.CloseMe()
+                }), (i = ConfigManager_1.ConfigManager.ItemConfig.GetMainTypeConfig(e.MainTypeId))
+                ?.IconFirstAchieve && this.SetTextureByPath(i.IconFirstAchieve, this.GetTexture(0)), this.ytp(t)
+                )
     }
     k3i(e, i) {
         this.SetTextureByPath(e, this.GetTexture(4)), this.SetTextureByPath(i, this.GetTexture(7))

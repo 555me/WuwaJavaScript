@@ -7,7 +7,9 @@ const Log_1 = require("../../../../Core/Common/Log"),
     BulletConstant_1 = require("../BulletConstant");
 class BulletActionBase {
     constructor(t) {
-        this.IsInPool = !1, this.Index = 0, this.IsFinish = !1, this.BulletInfo = void 0, this.ActionInfo = void 0, this.gW = void 0, this.Type = t, BulletConstant_1.BulletConstant.OpenAllActionStat && (this.gW = Stats_1.Stat.CreateNoFlameGraph("BulletActionTick" + t))
+        this.IsInPool = !1, this.Index = 0, this.IsFinish = !1, this.BulletInfo = void 0, this.ActionInfo = void 0,
+            this.gW = void 0, this.Type = t, BulletConstant_1.BulletConstant.OpenAllActionStat && (this.gW = Stats_1
+                .Stat.CreateNoFlameGraph("BulletActionTick" + t))
     }
     Execute(t, e) {
         this.BulletInfo = t, this.ActionInfo = e, this.OnExecute()
@@ -27,7 +29,9 @@ class BulletActionBase {
 }
 class BulletActionTest extends(exports.BulletActionBase = BulletActionBase) {
     OnExecute() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 17, "BulletActionTest", ["BulletId", this.BulletInfo.BulletRowName])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 17, "BulletActionTest", ["BulletId", this.BulletInfo
+            .BulletRowName
+        ])
     }
 }
 exports.BulletActionTest = BulletActionTest;

@@ -29,7 +29,8 @@ class PinballWeaponEquipTitleItem extends SyncGridProxyAbstract_1.SyncGridProxyA
     Refresh(e) {
         var t = this.GetText(2),
             i = e.DescTextData;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, i.TextKey ?? "", ...i.Params), this.SetSpriteByPath(e.TypeIconPath, this.GetSprite(1), !1)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(t, i.TextKey ?? "", ...i.Params), this.SetSpriteByPath(e
+            .TypeIconPath, this.GetSprite(1), !1)
     }
 }
 exports.PinballWeaponEquipTitleItem = PinballWeaponEquipTitleItem;

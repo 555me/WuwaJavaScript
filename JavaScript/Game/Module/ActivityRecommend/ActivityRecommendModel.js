@@ -12,13 +12,19 @@ const Log_1 = require("../../../Core/Common/Log"),
     PERIOD_FILTER_TAB_TYPE = 3;
 class ActivityRecommendModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CurrentGroupId = 0, this.LatestBranch = 0, this.w$f = [], this.P$f = [], this.LV0 = new Map
+        super(...arguments), this.CurrentGroupId = 0, this.LatestBranch = 0, this.w$f = [], this.P$f = [], this
+            .LV0 = new Map
     }
     OnInit() {
-        return this.CurrentGroupId = ConfigManager_1.ConfigManager.ActivityRecommendConfig?.GetCurrentGroupId() ?? 0, this.LatestBranch = CommonParamById_1.configCommonParamById.GetIntConfig("LatestBranch") ?? 0, this.w$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchOneMainQuest") ?? [], this.P$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchTwoMainQuest") ?? [], !0
+        return this.CurrentGroupId = ConfigManager_1.ConfigManager.ActivityRecommendConfig
+        ?.GetCurrentGroupId() ?? 0, this.LatestBranch = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "LatestBranch") ?? 0, this.w$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig(
+                "BranchOneMainQuest") ?? [], this.P$f = CommonParamById_1.configCommonParamById
+            .GetIntArrayConfig("BranchTwoMainQuest") ?? [], !0
     }
     OnClear() {
-        return this.CurrentGroupId = 0, this.LatestBranch = 0, this.w$f = [], this.P$f = [], this.LV0.clear(), !0
+        return this.CurrentGroupId = 0, this.LatestBranch = 0, this.w$f = [], this.P$f = [], this.LV0.clear(), !
+            0
     }
     SetRecommendFallback(e) {
         this.LV0.clear();
@@ -64,11 +70,19 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase {
                 PeriodFinishedList: l,
                 PreOpenList: M
             } = i,
-            r = (t.sort(r), n.sort(r), a.sort(r), s.sort(r), o.sort(r), d.sort(r), h.sort(r), l.sort(r), M.sort((e, i) => e.PreOpenTime !== i.PreOpenTime ? e.PreOpenTime - i.PreOpenTime : e.Sort - i.Sort), [...t.map(e => e.Id), ...n.map(e => e.Id), ...a.map(e => e.Id), ...s.map(e => e.Id)]),
+            r = (t.sort(r), n.sort(r), a.sort(r), s.sort(r), o.sort(r), d.sort(r), h.sort(r), l.sort(r), M.sort(
+                    (e, i) => e.PreOpenTime !== i.PreOpenTime ? e.PreOpenTime - i.PreOpenTime : e.Sort - i.Sort
+                    ), [...t.map(e => e.Id), ...n.map(e => e.Id), ...a.map(e => e.Id), ...s.map(e => e.Id)]),
             t = [...e.GetRecommendByType(4)].sort((e, i) => {
-                return e.Sort !== i.Sort ? e.Sort - i.Sort : (e = ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(e.JumpParam), i = ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(i.JumpParam), (e?.GetProgress() ?? 0) - (i?.GetProgress() ?? 0))
-            }).find(e => !ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(e.JumpParam)?.IsReachMaxProgress);
-        return t && r.push(t.Id), r.push(...M.map(e => e.Id), ...o.map(e => e.Id), ...d.map(e => e.Id), ...h.map(e => e.Id), ...l.map(e => e.Id)), r
+                return e.Sort !== i.Sort ? e.Sort - i.Sort : (e = ModelManager_1.ModelManager
+                    .ExploreProgressModel.GetExploreAreaData(e.JumpParam), i = ModelManager_1
+                    .ModelManager.ExploreProgressModel.GetExploreAreaData(i.JumpParam), (e
+                    ?.GetProgress() ?? 0) - (i?.GetProgress() ?? 0))
+            })
+            .find(e => !ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(e.JumpParam)
+                ?.IsReachMaxProgress);
+        return t && r.push(t.Id), r.push(...M.map(e => e.Id), ...o.map(e => e.Id), ...d.map(e => e.Id), ...h
+            .map(e => e.Id), ...l.map(e => e.Id)), r
     }
     wov(e, i) {
         switch (e.Type) {
@@ -84,16 +98,24 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase {
         }
     }
     bov(e, i) {
-        ModelManager_1.ModelManager.FunctionModel?.IsOpen(10023005) && (ModelManager_1.ModelManager.DailyActivityModel?.CheckIsFinish() ?? !1 ? i.DailyFinishedList : i.DailyUnFinishedList).push(e)
+        ModelManager_1.ModelManager.FunctionModel?.IsOpen(10023005) && (ModelManager_1.ModelManager
+                .DailyActivityModel?.CheckIsFinish() ?? !1 ? i.DailyFinishedList : i.DailyUnFinishedList)
+            .push(e)
     }
     Pov(e, i) {
         var r = ModelManager_1.ModelManager.FunctionModel?.IsOpen(10155) ?? !1,
             t = ModelManager_1.ModelManager.WeeklyChallengeModel?.WeeklyConfigId ?? 0;
-        r && 0 !== t && (ModelManager_1.ModelManager.WeeklyChallengeModel?.CheckIsFinish() ?? !1 ? i.WeeklyFinishedList : i.WeeklyUnFinishedList).push(e)
+        r && 0 !== t && (ModelManager_1.ModelManager.WeeklyChallengeModel?.CheckIsFinish() ?? !1 ? i
+                .WeeklyFinishedList : i.WeeklyUnFinishedList)
+            .push(e)
     }
     Aov(e, i) {
         var r, t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e.JumpParam);
-        t && t.CheckIfInShowTime() ? (r = !!t.FinishShowState, ((t.LocalConfig?.FilterTabType ?? ConfigManager_1.ConfigManager.ActivityConfig?.GetActivityConfig(e.JumpParam)?.FilterTabType) === PERIOD_FILTER_TAB_TYPE ? r ? i.PeriodFinishedList : i.PeriodUnFinishedList : r ? i.ActivityCurrentFinishedList : i.ActivityCurrentUnFinishedList).push(e)) : void 0 !== (t = this.GetActivityPreOpenTime(e.JumpParam)) && i.PreOpenList.push({
+        t && t.CheckIfInShowTime() ? (r = !!t.FinishShowState, ((t.LocalConfig?.FilterTabType ?? ConfigManager_1
+                    .ConfigManager.ActivityConfig?.GetActivityConfig(e.JumpParam)
+                    ?.FilterTabType) === PERIOD_FILTER_TAB_TYPE ? r ? i.PeriodFinishedList : i
+                .PeriodUnFinishedList : r ? i.ActivityCurrentFinishedList : i.ActivityCurrentUnFinishedList)
+            .push(e)) : void 0 !== (t = this.GetActivityPreOpenTime(e.JumpParam)) && i.PreOpenList.push({
             Id: e.Id,
             Sort: e.Sort,
             PreOpenTime: t
@@ -143,7 +165,8 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase {
                 IncId: 0,
                 ItemId: t
             }, n]);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 95, "活动推荐->掉落包预览道具不存在", ["dropId:", e]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 95, "活动推荐->掉落包预览道具不存在", ["dropId:",
+        e]);
         return r
     }
 }

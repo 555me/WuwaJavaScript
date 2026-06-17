@@ -16,7 +16,8 @@ class KurotatoCountItemPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.cKC = this.GetText(0), this.eUp = this.GetSprite(1), this.eUp.SetUIActive(!1), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
+        this.cKC = this.GetText(0), this.eUp = this.GetSprite(1), this.eUp.SetUIActive(!1), this.Hea =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
     Refresh(e) {
         this.cKC.SetText(e.toString())

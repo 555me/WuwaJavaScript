@@ -22,25 +22,33 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configKurotatoLimitAwardAll.In
     getConfigListStat = Stats_1.Stat.CreateNoFlameGraph("configKurotatoLimitAwardAll.GetConfigList");
 exports.configKurotatoLimitAwardAll = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (o = !0) => {
         var t;
-        if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), t = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
+        if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), t =
+            ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
             if (o) {
                 var i = KEY_PREFIX + ")";
                 const r = ConfigCommon_1.ConfigCommon.GetConfig(i);
-                if (r) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                if (r) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                    .Stop(), r
             }
             const r = new Array;
             for (;;) {
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
                 var n = void 0;
-                if ([t, n] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !t) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                n = KurotatoLimitAward_1.KurotatoLimitAward.getRootAsKurotatoLimitAward(new byte_buffer_1.ByteBuffer(new Uint8Array(n.buffer)));
+                if ([t, n] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !t)
+                return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(),
+                    void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                n = KurotatoLimitAward_1.KurotatoLimitAward.getRootAsKurotatoLimitAward(new byte_buffer_1
+                    .ByteBuffer(new Uint8Array(n.buffer)));
                 r.push(n)
             }
-            return o && (i = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(i, r, r.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+            return o && (i = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(i, r, r.length)),
+                ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(),
+                ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
         }
         getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }

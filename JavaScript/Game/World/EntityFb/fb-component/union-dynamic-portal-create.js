@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionDynamicPortalCreate = exports.unionToUnionDynamicPortalCreate = exports.UnionDynamicPortalCreate = void 0;
+        value: !0
+    }), exports.unionListToUnionDynamicPortalCreate = exports.unionToUnionDynamicPortalCreate = exports
+    .UnionDynamicPortalCreate = void 0;
 const dynamic_portal_by_bullet_js_1 = require("../fb-component/dynamic-portal-by-bullet.js");
 var UnionDynamicPortalCreate;
 
@@ -25,7 +26,9 @@ function unionListToUnionDynamicPortalCreate(t, n, e) {
         default:
             return
     }
-}! function(t) {
+}! function (t) {
     t[t.NONE = 0] = "NONE", t[t.DynamicPortalByBullet = 1] = "DynamicPortalByBullet"
-}(UnionDynamicPortalCreate = exports.UnionDynamicPortalCreate || (exports.UnionDynamicPortalCreate = {})), exports.unionToUnionDynamicPortalCreate = unionToUnionDynamicPortalCreate, exports.unionListToUnionDynamicPortalCreate = unionListToUnionDynamicPortalCreate;
+}(UnionDynamicPortalCreate = exports.UnionDynamicPortalCreate || (exports.UnionDynamicPortalCreate = {})), exports
+    .unionToUnionDynamicPortalCreate = unionToUnionDynamicPortalCreate, exports.unionListToUnionDynamicPortalCreate =
+    unionListToUnionDynamicPortalCreate;
 //# sourceMappingURL=union-dynamic-portal-create.js.map

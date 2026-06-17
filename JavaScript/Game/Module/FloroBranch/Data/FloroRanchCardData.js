@@ -7,7 +7,8 @@ const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLa
     FloroRanchTagData_1 = require("./FloroRanchTagData");
 class FloroRanchCardData {
     constructor(t) {
-        this.Lo = void 0, this.TagData = new FloroRanchTagData_1.FloroRanchTagData, this.Lo = t, this.TagData.SetTagId(this.Lo.Tag)
+        this.Lo = void 0, this.TagData = new FloroRanchTagData_1.FloroRanchTagData, this.Lo = t, this.TagData
+            .SetTagId(this.Lo.Tag)
     }
     get Id() {
         return this.Lo.Id
@@ -33,7 +34,8 @@ class FloroRanchCardData {
     }
     GetRaceName() {
         var t = this.Lo.Race;
-        return ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(t).GetRaceName()
+        return ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(t)
+            .GetRaceName()
     }
     GetBasicSalary() {
         return this.Lo.Salary

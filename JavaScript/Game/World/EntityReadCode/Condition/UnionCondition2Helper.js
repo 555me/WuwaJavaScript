@@ -276,7 +276,8 @@ class UnionCondition2Helper {
             case fb_condition_1.UnionCondition2.CompareEntitySelfStateCondition:
                 return FbCompareEntitySelfStateCondition_1.FbCompareEntitySelfStateCondition.Create(n);
             case fb_condition_1.UnionCondition2.CompareLevelPlayRewardStateCondition:
-                return FbCompareLevelPlayRewardStateCondition_1.FbCompareLevelPlayRewardStateCondition.Create(n);
+                return FbCompareLevelPlayRewardStateCondition_1.FbCompareLevelPlayRewardStateCondition.Create(
+                n);
             case fb_condition_1.UnionCondition2.HourToHourCondition:
                 return FbHourToHourCondition_1.FbHourToHourCondition.Create(n);
             case fb_condition_1.UnionCondition2.RangeSphere:
@@ -332,13 +333,15 @@ class UnionCondition2Helper {
             case fb_condition_1.UnionCondition2.CheckPlayerSkillReadyCondition:
                 return FbCheckPlayerSkillReadyCondition_1.FbCheckPlayerSkillReadyCondition.Create(n);
             case fb_condition_1.UnionCondition2.CheckPlayerStateRestrictionCondition:
-                return FbCheckPlayerStateRestrictionCondition_1.FbCheckPlayerStateRestrictionCondition.Create(n);
+                return FbCheckPlayerStateRestrictionCondition_1.FbCheckPlayerStateRestrictionCondition.Create(
+                n);
             case fb_condition_1.UnionCondition2.CheckLordGymFinishCondition:
                 return FbCheckLordGymFinishCondition_1.FbCheckLordGymFinishCondition.Create(n);
             case fb_condition_1.UnionCondition2.CheckCalabashDevelopRewardCondition:
                 return FbCheckCalabashDevelopRewardCondition_1.FbCheckCalabashDevelopRewardCondition.Create(n);
             case fb_condition_1.UnionCondition2.CompareFishingPrestigeLevelCondition:
-                return FbCompareFishingPrestigeLevelCondition_1.FbCompareFishingPrestigeLevelCondition.Create(n);
+                return FbCompareFishingPrestigeLevelCondition_1.FbCompareFishingPrestigeLevelCondition.Create(
+                n);
             case fb_condition_1.UnionCondition2.CheckCertainFishingItemCount:
                 return FbCheckCertainFishingItemCount_1.FbCheckCertainFishingItemCount.Create(n);
             case fb_condition_1.UnionCondition2.CompleteCertainFishingEntrust:

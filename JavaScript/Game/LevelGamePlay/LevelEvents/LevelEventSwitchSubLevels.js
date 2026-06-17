@@ -34,19 +34,23 @@ class LevelEventSwitchLevels extends LevelGeneralBase_1.LevelEventBase {
         this.FinishExecute(!0)
     }
     QRe(e) {
-        ControllerHolder_1.ControllerHolder.SubLevelController.PreloadSubLevel(e.PreloadLevels), this.FinishExecute(!0)
+        ControllerHolder_1.ControllerHolder.SubLevelController.PreloadSubLevel(e.PreloadLevels), this
+            .FinishExecute(!0)
     }
     KRe(e) {
         let r = void 0,
             t = void 0;
         if (e.TeleportEntityId) {
             var o = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.TeleportEntityId);
-            if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 3, "[ControllerHolder.CreatureController.SceneSubLevelsChangedNotify] 要传送的TeleportEntityId不存在。", ["TeleportEntityId", e.TeleportEntityId]));
+            if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 3,
+                "[ControllerHolder.CreatureController.SceneSubLevelsChangedNotify] 要传送的TeleportEntityId不存在。",
+                ["TeleportEntityId", e.TeleportEntityId]));
             var l = o.Transform.Pos,
                 l = (l && (r = Vector_1.Vector.Create(l.X ?? 0, l.Y ?? 0, l.Z ?? 0)), o.Transform.Rot);
             l && (t = Rotator_1.Rotator.Create(l.Y ?? 0, l.Z ?? 0, l.X ?? 0))
         }
-        ControllerHolder_1.ControllerHolder.SubLevelController.ChangeSubLevel(e.UnloadLevels, e.LoadLevels, 0, r, t, this.WRe)
+        ControllerHolder_1.ControllerHolder.SubLevelController.ChangeSubLevel(e.UnloadLevels, e.LoadLevels, 0,
+            r, t, this.WRe)
     }
 }
 exports.LevelEventSwitchLevels = LevelEventSwitchLevels;

@@ -33,7 +33,8 @@ class RoleDevProject {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsRoleDevProject(t, r) {
-        return (r || new RoleDevProject).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new RoleDevProject)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     roleid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -52,7 +53,9 @@ class RoleDevProject {
     }
     projectgroupArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     weapontype() {
         var t = this.J7.__offset(this.z7, 8);
@@ -71,14 +74,17 @@ class RoleDevProject {
     }
     recommandweaponArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSkillitemjumptypeAt(t, r) {
         return this.skillitemjumptype(t)
     }
     skillitemjumptype(t, r) {
         var e = this.J7.__offset(this.z7, 12);
-        return e ? (r || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (r || new IntArray_1.IntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     skillitemjumptypeLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -101,7 +107,9 @@ class RoleDevProject {
     }
     propertyvalueArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RoleDevProject = RoleDevProject;

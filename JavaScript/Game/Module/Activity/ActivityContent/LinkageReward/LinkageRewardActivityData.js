@@ -26,7 +26,11 @@ class LinkageRewardActivityData extends ActivityData_1.ActivityBaseData {
                     var n = a[t],
                         o = LinkageRewardActivityData.t2p(t),
                         s = new ActivityTimePointRewardData_1.TimePointRewardData;
-                    s.Id = n.Id, s.RewardTime = o, s.HasClaimed = i.has(n.Id), s.HasUnlock = !s.HasClaimed && o <= e, this.Jkp.set(n.Id, s), 0 < n.KeepDropId && ((s = new ActivityTimePointRewardData_1.TimePointRewardData).Id = n.Id, s.RewardTime = o, s.HasClaimed = r.has(n.Id), s.HasUnlock = !s.HasClaimed && o <= e, this.Zkp.set(n.Id, s))
+                    s.Id = n.Id, s.RewardTime = o, s.HasClaimed = i.has(n.Id), s.HasUnlock = !s.HasClaimed &&
+                        o <= e, this.Jkp.set(n.Id, s), 0 < n.KeepDropId && ((s =
+                                new ActivityTimePointRewardData_1.TimePointRewardData)
+                            .Id = n.Id, s.RewardTime = o, s.HasClaimed = r.has(n.Id), s.HasUnlock = !s
+                            .HasClaimed && o <= e, this.Zkp.set(n.Id, s))
                 }
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
@@ -76,14 +80,17 @@ class LinkageRewardActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetUnlockUnclaimedRewardIds(t) {
         var e = [];
-        for (const i of (t === Protocol_1.Aki.Protocol.QZC.Proto_KeepCheckIn ? this.Zkp : this.Jkp).values()) 1 === i.RewardState && e.push(i.Id);
+        for (const i of (t === Protocol_1.Aki.Protocol.QZC.Proto_KeepCheckIn ? this.Zkp : this.Jkp)
+                .values()) 1 === i.RewardState && e.push(i.Id);
         return e
     }
     GetRewardDataList() {
-        return Array.from(this.Jkp.values()).sort((t, e) => t.Id - e.Id)
+        return Array.from(this.Jkp.values())
+            .sort((t, e) => t.Id - e.Id)
     }
     GetKeepRewardDataList() {
-        return Array.from(this.Zkp.values()).sort((t, e) => t.Id - e.Id)
+        return Array.from(this.Zkp.values())
+            .sort((t, e) => t.Id - e.Id)
     }
     GetCurrentCheckInDay() {
         return this.e2p

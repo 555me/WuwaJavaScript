@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.TowerDefenseEventModel = void 0;
-const TrapDefenseWaveByTrapDefenseLevelId_1 = require("../../../../Core/Define/ConfigQuery/TrapDefenseWaveByTrapDefenseLevelId"),
+const TrapDefenseWaveByTrapDefenseLevelId_1 = require(
+        "../../../../Core/Define/ConfigQuery/TrapDefenseWaveByTrapDefenseLevelId"),
     ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     TowerDefenseEventEntityModel_1 = require("./TowerDefenseEventEntityModel");
@@ -12,7 +13,8 @@ class TowerDefenseEventModel extends ModelBase_1.ModelBase {
     }
     InitInstance(e) {
         if (this.Ped.length = 0, e) {
-            e = TrapDefenseWaveByTrapDefenseLevelId_1.configTrapDefenseWaveByTrapDefenseLevelId.GetConfigList(e.Id);
+            e = TrapDefenseWaveByTrapDefenseLevelId_1.configTrapDefenseWaveByTrapDefenseLevelId.GetConfigList(e
+                .Id);
             if (e && 0 < e.length) {
                 for (const r of e) this.Ped.push(r);
                 this.Ped.sort((e, r) => e.WaveId - r.WaveId)
@@ -33,7 +35,8 @@ class TowerDefenseEventModel extends ModelBase_1.ModelBase {
     }
     IsEnoughGoldToBuildTrap(e) {
         var r = ModelManager_1.ModelManager.TrapDefenseModel.BattleData.GetGoldNum(),
-            e = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.InBuildingDataMap.get(e.TrapId);
+            e = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.InBuildingDataMap.get(e
+                .TrapId);
         return !!e && e.GetBuildingCost(!0) <= r
     }
     ValidateBuildTrap(e) {
@@ -41,7 +44,8 @@ class TowerDefenseEventModel extends ModelBase_1.ModelBase {
     }
     TryAddEntity(e) {
         var r;
-        return e && e.IsValid() ? (r = e.Uid, this.HNu.has(r) ? "实体数据已存在" : (this.HNu.set(r, e), void((0, TowerDefenseEventEntityModel_1.isTypeOfTrapInfo)(e) && this.MYc.set(r, e)))) : "实体数据无效"
+        return e && e.IsValid() ? (r = e.Uid, this.HNu.has(r) ? "实体数据已存在" : (this.HNu.set(r, e), void((0,
+            TowerDefenseEventEntityModel_1.isTypeOfTrapInfo)(e) && this.MYc.set(r, e)))) : "实体数据无效"
     }
     GetEntity(e) {
         return this.HNu.get(e)
@@ -65,7 +69,8 @@ class TowerDefenseEventModel extends ModelBase_1.ModelBase {
     }
     GetMachineIdByIndex(e) {
         var r = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.GetSlotData();
-        if (!(e < 0 || e >= r.length)) return r[e].GetSlotData()?.Id
+        if (!(e < 0 || e >= r.length)) return r[e].GetSlotData()
+            ?.Id
     }
 }
 exports.TowerDefenseEventModel = TowerDefenseEventModel;

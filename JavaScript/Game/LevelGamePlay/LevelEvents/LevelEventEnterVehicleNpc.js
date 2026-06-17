@@ -11,7 +11,8 @@ class LevelEventEnterVehicleNpc extends LevelGeneralBase_1.LevelEventBase {
         super(...arguments), this.OPt = void 0, this.nx = void 0
     }
     ExecuteNew(e, t) {
-        this.OPt = e, this.nx = t, this.OPt && this.OPt.Target ? this.CreateWaitEntityTask(this.OPt.Target) : this.FinishExecute(!1)
+        this.OPt = e, this.nx = t, this.OPt && this.OPt.Target ? this.CreateWaitEntityTask(this.OPt.Target) :
+            this.FinishExecute(!1)
     }
     ExecuteWhenEntitiesReady() {
         var e = this.OPt,
@@ -20,8 +21,12 @@ class LevelEventEnterVehicleNpc extends LevelGeneralBase_1.LevelEventBase {
     }
     _bl(e, t) {
         var i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity,
-            s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.Target)?.Entity;
-        i ? (s = s?.GetComponent(250)) ? (s.TryEnter(i, e.Seat), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "进入载具NPC时获取目标载具实体失败", ["TargetVehicle", e.Target]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "进入载具NPC时无法获取目标乘客"), this.FinishExecute(!1))
+            s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.Target)
+            ?.Entity;
+        i ? (s = s?.GetComponent(250)) ? (s.TryEnter(i, e.Seat), this.FinishExecute(!0)) : (Log_1.Log
+            .CheckError() && Log_1.Log.Error("Vehicle", 50, "进入载具NPC时获取目标载具实体失败", ["TargetVehicle", e
+                .Target]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle",
+            50, "进入载具NPC时无法获取目标乘客"), this.FinishExecute(!1))
     }
 }
 exports.LevelEventEnterVehicleNpc = LevelEventEnterVehicleNpc;

@@ -28,11 +28,22 @@ class ChatContentDynamicItem extends UiPanelBase_1.UiPanelBase {
         switch (t.Type) {
             case 0:
             case 1: {
-                var a = this.GetItem(6).GetHeight();
+                var a = this.GetItem(6)
+                    .GetHeight();
                 let e = 0;
                 var r = t.ChatContentData.TimeStamp,
                     s = t.ChatContentData.LastTimeStamp;
-                return (e = r - s < ModelManager_1.ModelManager.ChatModel.ShowTimeDifferent && 0 !== s ? 0 : this.GetItem(5).GetHeight(), t.ChatContentData.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji) ? (r = this.GetItem(4).GetHeight(), new UE.Vector2D(this.GetItem(1).GetWidth(), a + (0 < e ? e + SPACING : NOTIME_SPACING) + r)) : ((s = this.GetText(7)).SetText(t.ChatContentData.Content), r = s.GetTextRenderSize().Y, s = this.GetItem(3).GetHeight(), new UE.Vector2D(this.GetItem(1).GetWidth(), a + (0 < e ? e + SPACING : NOTIME_SPACING) + r + s))
+                return (e = r - s < ModelManager_1.ModelManager.ChatModel.ShowTimeDifferent && 0 !== s ? 0 :
+                        this.GetItem(5)
+                        .GetHeight(), t.ChatContentData.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji
+                        ) ? (r = this.GetItem(4)
+                        .GetHeight(), new UE.Vector2D(this.GetItem(1)
+                            .GetWidth(), a + (0 < e ? e + SPACING : NOTIME_SPACING) + r)) : ((s = this.GetText(
+                            7))
+                        .SetText(t.ChatContentData.Content), r = s.GetTextRenderSize()
+                        .Y, s = this.GetItem(3)
+                        .GetHeight(), new UE.Vector2D(this.GetItem(1)
+                            .GetWidth(), a + (0 < e ? e + SPACING : NOTIME_SPACING) + r + s))
             }
             case 2:
                 a = this.GetItem(0);

@@ -15,22 +15,25 @@ const UE = require("ue"),
     ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 class MotorFightLevelDetailViewModel {
     constructor(i, t) {
-        this.ActivityData = i, this.LevelData = t, this.SelectedRoleId = 0, this.SelectedRoleId = this.ActivityData.GetLevelUsedRole(this.LevelData.Id)
+        this.ActivityData = i, this.LevelData = t, this.SelectedRoleId = 0, this.SelectedRoleId = this.ActivityData
+            .GetLevelUsedRole(this.LevelData.Id)
     }
 }
 exports.MotorFightLevelDetailViewModel = MotorFightLevelDetailViewModel;
 class MotorFightLevelDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.m_i = void 0, this.yil = void 0, this.lqe = void 0, this.H3e = void 0, this.Bqe = () => {
-            var i = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return i.ShowReceivedCallBack = () => this.m_i.IsFinished, i
-        }, this.AMo = () => {
-            this.CloseMe()
-        }, this.Icg = () => {
-            UiManager_1.UiManager.OpenView("MotorFightRoleSelectView", this.yil)
-        }, this.dxl = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.EnterMotorFightDungeonDirectly(this.m_i.Id, this.yil.SelectedRoleId)
-        }
+        super(...arguments), this.m_i = void 0, this.yil = void 0, this.lqe = void 0, this.H3e = void 0, this
+            .Bqe = () => {
+                var i = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+                return i.ShowReceivedCallBack = () => this.m_i.IsFinished, i
+            }, this.AMo = () => {
+                this.CloseMe()
+            }, this.Icg = () => {
+                UiManager_1.UiManager.OpenView("MotorFightRoleSelectView", this.yil)
+            }, this.dxl = () => {
+                ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController
+                    .EnterMotorFightDungeonDirectly(this.m_i.Id, this.yil.SelectedRoleId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -61,34 +64,49 @@ class MotorFightLevelDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.yil = this.OpenParam, this.m_i = this.yil.LevelData, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo);
+        this.yil = this.OpenParam, this.m_i = this.yil.LevelData, this.lqe = new PopupCaptionItem_1
+            .PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo);
         var i = [],
             t = 0 !== this.m_i.RewardId;
-        this.GetItem(13)?.SetUIActive(t), t && (this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(15), this.Bqe), t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(this.m_i.RewardId), i.push(this.H3e.RefreshByDataAsync(t, !0))), await Promise.all(i)
+        this.GetItem(13)
+            ?.SetUIActive(t), t && (this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(15),
+                this.Bqe), t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(this
+                .m_i.RewardId), i.push(this.H3e.RefreshByDataAsync(t, !0))), await Promise.all(i)
     }
     OnHandleLoadScene() {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.CreateMotor(20);
-        var i = this.yil.ActivityData.GetMotorFightRoleData(this.yil.SelectedRoleId).TrialRoleId,
+        var i = this.yil.ActivityData.GetMotorFightRoleData(this.yil.SelectedRoleId)
+            .TrialRoleId,
             i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i);
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadEquippedMotorAndRole(i.GetRoleId(), i.GetRoleSkinId())
     }
     OnBeforeShow() {
-        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), this.m_i.LevelName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), this.m_i.LevelDesc);
+        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(8), this.m_i.LevelName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), this.m_i
+            .LevelDesc);
         var i = 1 === this.m_i.Type,
             t = 2 === this.m_i.Type,
             e = this.GetArtText(10),
-            e = (e.SetUIActive(!t), e.SetText(this.m_i.Number), e.SetChangeColor(i, e.changeColor), ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightLevelType(this.m_i.Type)),
-            e = (this.SetTextureByPath(e.SelectLevelStateBg, this.GetTexture(4)), this.SetTextureByPath(this.m_i.LevelBg, this.GetTexture(5)), this.GetTexture(6)),
+            e = (e.SetUIActive(!t), e.SetText(this.m_i.Number), e.SetChangeColor(i, e.changeColor),
+                ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightLevelType(this.m_i.Type)),
+            e = (this.SetTextureByPath(e.SelectLevelStateBg, this.GetTexture(4)), this.SetTextureByPath(this.m_i
+                .LevelBg, this.GetTexture(5)), this.GetTexture(6)),
             e = (e.SetChangeColor(i, e.changeColor), this.GetSprite(7)),
             e = (e.SetChangeColor(i, e.changeColor), this.GetSprite(11)),
-            i = (e.SetChangeColor(i, e.changeColor), this.GetSprite(12)?.SetUIActive(t), this.GetText(17));
-        0 !== this.m_i.BestScore && i.SetText(this.m_i.BestScore.toString()), this.U5t(), this.GetItem(20)?.SetUIActive(this.yil.ActivityData.IsRoleHasRedDot())
+            i = (e.SetChangeColor(i, e.changeColor), this.GetSprite(12)
+                ?.SetUIActive(t), this.GetText(17));
+        0 !== this.m_i.BestScore && i.SetText(this.m_i.BestScore.toString()), this.U5t(), this.GetItem(20)
+            ?.SetUIActive(this.yil.ActivityData.IsRoleHasRedDot())
     }
     U5t() {
         var i = this.yil.SelectedRoleId,
             i = this.yil.ActivityData.GetMotorFightRoleData(i),
-            t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.RoleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(19), i.BuffName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.BuffDesc, ...i.BuffDescParams), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i.TrialRoleId));
-        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.RefreshRoleInMotor(t.GetRoleId(), t.GetRoleSkinId(), i.AnimPath)
+            t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.RoleName), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(19), i.BuffName), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                    .GetText(2), i.BuffDesc, ...i.BuffDescParams), ModelManager_1.ModelManager.RoleModel
+                .GetRoleDataById(i.TrialRoleId));
+        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.RefreshRoleInMotor(t.GetRoleId(), t.GetRoleSkinId(), i
+            .AnimPath)
     }
     OnHandleReleaseScene() {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.DestroyMotor()

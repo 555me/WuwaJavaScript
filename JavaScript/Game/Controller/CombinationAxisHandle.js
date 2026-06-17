@@ -12,19 +12,23 @@ const Info_1 = require("../../Core/Common/Info"),
     InputDistributeDefine_1 = require("../Ui/InputDistribute/InputDistributeDefine");
 class CombinationAxisHandle {
     constructor() {
-        this.Hde = void 0, this.PressMainKeyTimeStamp = 0, this.Jde = void 0, this.n$g = new Set, this.InCombinationAxis = !1, this.M7a = new Set
+        this.Hde = void 0, this.PressMainKeyTimeStamp = 0, this.Jde = void 0, this.n$g = new Set, this
+            .InCombinationAxis = !1, this.M7a = new Set
     }
     Clear() {
         this.Jde = void 0
     }
     PressAnyKey(t) {
-        this.Hde ? 0 < this.n$g.size && this.n$g.add(t) : InputSettingsManager_1.InputSettingsManager.IsCombinationAxisMainKey(t) ? this.Xde(t) : this.n$g.add(t)
+        this.Hde ? 0 < this.n$g.size && this.n$g.add(t) : InputSettingsManager_1.InputSettingsManager
+            .IsCombinationAxisMainKey(t) ? this.Xde(t) : this.n$g.add(t)
     }
     ReleaseAnyKey(t) {
         this.Hde === t ? this.Yde() : this.n$g.delete(t)
     }
     Xde(t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[Input]按下组合Axis主键", ["MainKeyName", t]), this.Hde = t, this.PressMainKeyTimeStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.Jde = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingMapByMainKeyName(t)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[Input]按下组合Axis主键", ["MainKeyName", t]), this
+            .Hde = t, this.PressMainKeyTimeStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.Jde =
+            InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingMapByMainKeyName(t)
     }
     Yde() {
         for (const i of this.Jde.values())
@@ -48,7 +52,9 @@ class CombinationAxisHandle {
                             r = i.GetInputAnalogKeyState(n);
                         for (const p of s) {
                             var o, a = p.GetAxisName();
-                            a && !this.M7a.has(a) && (0 !== r && this.M7a.add(a), o = r * p.GetSourceAxisValue(e), t = t || Math.abs(o) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(a, o))
+                            a && !this.M7a.has(a) && (0 !== r && this.M7a.add(a), o = r * p.GetSourceAxisValue(e),
+                                t = t || Math.abs(o) > InputDistributeDefine_1.AXIS_TOLERANCE,
+                                ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(a, o))
                         }
                     }
                 } else
@@ -58,7 +64,8 @@ class CombinationAxisHandle {
                         for (const I of u) {
                             var f = I.GetAxisName(),
                                 g = _ * I.GetSourceAxisValue(h);
-                            t = t || Math.abs(g) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(f, g)
+                            t = t || Math.abs(g) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1
+                                .ControllerHolder.InputDistributeController.InputAxis(f, g)
                         }
                     }
                 this.InCombinationAxis = t
@@ -72,7 +79,11 @@ class CombinationAxisHandle {
                 var e = [];
                 i.GetKeyNameList(e);
                 for (const s of e)
-                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAxis(this.Hde, s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键Axis主键，现在按下了任意组合键Axis副键，不会执行副键自己的Axis输入", ["axisName", t], ["keyName", s]), !1
+                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAxis(this.Hde, s)) return Log_1.Log
+                        .CheckDebug() && Log_1.Log.Debug("InputSettings", 10,
+                            "[Input]当前已经按下组合键Axis主键，现在按下了任意组合键Axis副键，不会执行副键自己的Axis输入", ["axisName", t], [
+                                "keyName", s
+                            ]), !1
             }
         }
         return !0

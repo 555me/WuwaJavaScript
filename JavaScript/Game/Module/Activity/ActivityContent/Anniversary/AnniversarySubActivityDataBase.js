@@ -35,7 +35,9 @@ class AnniversarySubActivityDataBase {
         ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.ActivityId)
     }
     NeedPlayUnlockSequence() {
-        return !!ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId) && !ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_AnniversaryActivityFirstClick)?.Has(this.ActivityId)
+        return !!ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId) && !ModelManager_1
+            .ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_AnniversaryActivityFirstClick)
+            ?.Has(this.ActivityId)
     }
 }
 exports.AnniversarySubActivityDataBase = AnniversarySubActivityDataBase;

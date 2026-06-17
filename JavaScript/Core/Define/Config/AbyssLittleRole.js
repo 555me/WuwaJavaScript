@@ -26,7 +26,8 @@ class AbyssLittleRole {
         return GameUtils_1.GameUtils.ConvertToArray(this.abyssrolebuffLength(), this.abyssrolebuff, this)
     }
     get AbyssRolePhantomBuff() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.abyssrolephantombuffLength(), this.abyssrolephantombuff, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.abyssrolephantombuffLength(), this.abyssrolephantombuff,
+            this)
     }
     get TagList() {
         return GameUtils_1.GameUtils.ConvertToArray(this.taglistLength(), this.taglist, this)
@@ -53,7 +54,8 @@ class AbyssLittleRole {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAbyssLittleRole(t, s) {
-        return (s || new AbyssLittleRole).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AbyssLittleRole)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -74,7 +76,8 @@ class AbyssLittleRole {
     skilldesc(t) {
         var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetAbyssrolebuffAt(t) {
         return this.abyssrolebuff(t)
@@ -89,7 +92,9 @@ class AbyssLittleRole {
     }
     abyssrolebuffArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetAbyssrolephantombuffAt(t) {
         return this.abyssrolephantombuff(t)
@@ -104,7 +109,9 @@ class AbyssLittleRole {
     }
     abyssrolephantombuffArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetTaglistAt(t) {
         return this.taglist(t)
@@ -119,27 +126,33 @@ class AbyssLittleRole {
     }
     taglistArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     formationicon(t) {
         var s = this.J7.__offset(this.z7, 20),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     icon(t) {
         var s = this.J7.__offset(this.z7, 22),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     unlockdesc(t) {
         var s = this.J7.__offset(this.z7, 24),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     name(t) {
         var s = this.J7.__offset(this.z7, 26),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     quality() {
         var t = this.J7.__offset(this.z7, 28);

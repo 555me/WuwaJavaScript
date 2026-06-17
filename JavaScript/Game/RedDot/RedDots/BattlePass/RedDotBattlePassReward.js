@@ -13,7 +13,9 @@ class RedDotBattlePassReward extends RedDotBase_1.RedDotBase {
         return ModelManager_1.ModelManager.BattlePassModel.CheckHasRewardWaitTake()
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.GetBattlePassRewardEvent, EventDefine_1.EEventName.ReceiveBattlePassDataEvent, EventDefine_1.EEventName.OnBattlePassLevelUpEvent]
+        return [EventDefine_1.EEventName.GetBattlePassRewardEvent, EventDefine_1.EEventName
+            .ReceiveBattlePassDataEvent, EventDefine_1.EEventName.OnBattlePassLevelUpEvent
+        ]
     }
     IsAllEventParamAsUId() {
         return !1

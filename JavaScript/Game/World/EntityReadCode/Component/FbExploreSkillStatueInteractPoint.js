@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbExploreSkillStatueInteractPoint = void 0;
 class FbExploreSkillStatueInteractPoint {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.FWh = !1, this.NWh = 0, this.HWh = !1, this.WWh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.FWh = !1, this.NWh = 0, this.HWh = !1, this
+            .WWh = void 0
     }
     static Create(t) {
         if (t) return new FbExploreSkillStatueInteractPoint(t)

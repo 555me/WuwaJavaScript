@@ -10,7 +10,8 @@ const UE = require("ue"),
 class WheelTowerSmallBuffItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.eje = () => {
-            UiManager_1.UiManager.OpenView("WheelTowerBuffSelectView", WheelTowerDefine_1.WHEEL_TOWER_VERSION_32)
+            UiManager_1.UiManager.OpenView("WheelTowerBuffSelectView", WheelTowerDefine_1
+                .WHEEL_TOWER_VERSION_32)
         }
     }
     OnRegisterComponent() {
@@ -25,7 +26,10 @@ class WheelTowerSmallBuffItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var r = 0 < e;
-        this.GetItem(1)?.SetUIActive(!r), this.GetItem(2)?.SetUIActive(r), r && (r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBuffConfigById(e), this.SetTextureShowUntilLoaded(r.Icon, this.GetTexture(3)))
+        this.GetItem(1)
+            ?.SetUIActive(!r), this.GetItem(2)
+            ?.SetUIActive(r), r && (r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBuffConfigById(e),
+                this.SetTextureShowUntilLoaded(r.Icon, this.GetTexture(3)))
     }
 }
 exports.WheelTowerSmallBuffItem = WheelTowerSmallBuffItem;

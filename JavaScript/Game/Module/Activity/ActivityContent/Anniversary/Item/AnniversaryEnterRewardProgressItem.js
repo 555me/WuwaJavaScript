@@ -13,8 +13,11 @@ class AnniversaryEnterRewardProgressItem extends GridProxyAbstract_1.GridProxyAb
         ]
     }
     Refresh(r, e, s) {
-        var [t, i] = r.GetCurrentProgress(), t = (this.GetText(1)?.SetText(t + "/" + i), ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(r?.GetActivityId()));
-        this.GetText(0)?.ShowTextNew(t?.Title ?? "")
+        var [t, i] = r.GetCurrentProgress(), t = (this.GetText(1)
+            ?.SetText(t + "/" + i), ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(r
+                ?.GetActivityId()));
+        this.GetText(0)
+            ?.ShowTextNew(t?.Title ?? "")
     }
 }
 exports.AnniversaryEnterRewardProgressItem = AnniversaryEnterRewardProgressItem;

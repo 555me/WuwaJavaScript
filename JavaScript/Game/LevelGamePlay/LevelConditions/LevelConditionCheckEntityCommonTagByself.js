@@ -22,15 +22,19 @@ class LevelConditionCheckEntityCommonTagBySelf extends LevelGeneralBase_1.LevelC
             var o = e.LimitParams.get("EntityCommonTag");
             if (!o) return !1;
             o = o.split("-");
-            (n = new ConditionExParamsCheckEntityCommonTagBySelf).TagIds = new Array;
+            (n = new ConditionExParamsCheckEntityCommonTagBySelf)
+            .TagIds = new Array;
             for (const a of o) {
                 var r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a);
-                void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 17, "不存在Tag,请检查条件配置", ["tag", a], ["条件Id", e.Id]) : n.TagIds.push(r)
+                void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 17, "不存在Tag,请检查条件配置", ["tag",
+                    a
+                ], ["条件Id", e.Id]) : n.TagIds.push(r)
             }
             LevelConditionCenter_1.LevelConditionCenter.SetConditionExParams(e.Id, n)
         }
         if (n.TagIds && 0 < n.TagIds.length) {
-            if (!UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CreatureInterface_C.StaticClass())) return !1;
+            if (!UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CreatureInterface_C
+                .StaticClass())) return !1;
             o = t, t = EntitySystem_1.EntitySystem.Get(o.GetEntityId());
             if (!t) return !1;
             var i = t.GetComponent(212);

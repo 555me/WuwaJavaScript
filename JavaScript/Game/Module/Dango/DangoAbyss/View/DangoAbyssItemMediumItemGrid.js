@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid"),
-    SelectablePropMediumItemGrid_1 = require("../../../Common/PropItem/SelectablePropItem/SelectablePropMediumItemGrid");
+    SelectablePropMediumItemGrid_1 = require(
+    "../../../Common/PropItem/SelectablePropItem/SelectablePropMediumItemGrid");
 class DangoAbyssItemPropMediumItemGrid extends SelectablePropMediumItemGrid_1.SelectablePropMediumItemGrid {
     constructor() {
         super(...arguments), this.StateForEquip = !0
@@ -29,16 +30,18 @@ class DangoAbyssItemPropMediumItemGrid extends SelectablePropMediumItemGrid_1.Se
         }, t.ReduceButtonInfo = o), this.Apply(t))
     }
     OnSelected(e) {
-        e && (this.SetSelected(!0, !0), this.StateForEquip ? this.SetReduceButton(void 0) : this.SetReduceButton({
-            IsVisible: !0,
-            LongPressConfigId: 1
-        }))
+        e && (this.SetSelected(!0, !0), this.StateForEquip ? this.SetReduceButton(void 0) : this
+            .SetReduceButton({
+                IsVisible: !0,
+                LongPressConfigId: 1
+            }))
     }
 }
 exports.DangoAbyssItemPropMediumItemGrid = DangoAbyssItemPropMediumItemGrid;
 class DangoAbyssItemMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     OnRefresh(e, o, i) {
-        var t, s = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityByPluginItemId(e.GetConfigId());
+        var t, s = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityByPluginItemId(e
+    .GetConfigId());
         e && s && (s = e.GetConfig(), t = {
             DangoConfigId: e.GetRoleId()
         }, s = {

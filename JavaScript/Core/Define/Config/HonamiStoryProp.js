@@ -25,7 +25,8 @@ class HonamiStoryProp {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsHonamiStoryProp(t, r) {
-        return (r || new HonamiStoryProp).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new HonamiStoryProp)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

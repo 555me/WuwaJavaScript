@@ -13,17 +13,21 @@ class LongTimeToTriggerComponent extends HotKeyComponent_1.HotKeyComponent {
             this.vqo += TimerSystem_1.MIN_TIME;
             var e, t = this.GetHotKeyConfig();
             let i = 0;
-            this.vqo > t.ReleaseFailureTime && (this.yqo(), e = t.LongPressTime, i = (this.vqo - t.ReleaseFailureTime) / e), 1 <= i ? (this.OnHandleLongPressRefresh(i), this.ReleaseWithoutCheck()) : (this.cAm(i), this.eJd(0 < i ? 1 : 0))
+            this.vqo > t.ReleaseFailureTime && (this.yqo(), e = t.LongPressTime, i = (this.vqo - t
+                .ReleaseFailureTime) / e), 1 <= i ? (this.OnHandleLongPressRefresh(i), this
+                .ReleaseWithoutCheck()) : (this.cAm(i), this.eJd(0 < i ? 1 : 0))
         }
     }
     OnPress(e) {
         this.Iqo(), this.Tqo(), this.OnPressAction()
     }
     OnRelease(e) {
-        this.vqo >= e.LongPressTime + e.ReleaseFailureTime && this.ClickButton(e.BindButtonTag), this.cAm(0), this.eJd(0), this.Iqo(), this.OnReleaseAction(), this.Eqo = !1
+        this.vqo >= e.LongPressTime + e.ReleaseFailureTime && this.ClickButton(e.BindButtonTag), this.cAm(0),
+            this.eJd(0), this.Iqo(), this.OnReleaseAction(), this.Eqo = !1
     }
     ClickButton(e) {
-        e === HotKeyViewDefine_1.EXIT_TAG ? UiNavigationNewController_1.UiNavigationNewController.HotKeyCloseView() : UiNavigationNewController_1.UiNavigationNewController.ClickButton(e)
+        e === HotKeyViewDefine_1.EXIT_TAG ? UiNavigationNewController_1.UiNavigationNewController
+            .HotKeyCloseView() : UiNavigationNewController_1.UiNavigationNewController.ClickButton(e)
     }
     OnUnRegisterMe() {
         this.Iqo()
@@ -38,7 +42,8 @@ class LongTimeToTriggerComponent extends HotKeyComponent_1.HotKeyComponent {
         this.CurComponent.SetLongPressState(e), this.OnHandleLongPressRefresh(e)
     }
     eJd(e) {
-        6 === this.GetHotKeyConfig().ApplicableType && this.CurComponent.SetLongPressItemAlpha(e)
+        6 === this.GetHotKeyConfig()
+            .ApplicableType && this.CurComponent.SetLongPressItemAlpha(e)
     }
     yqo() {
         if (!this.Eqo) {

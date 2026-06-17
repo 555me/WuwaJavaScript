@@ -11,10 +11,12 @@ class SettlementDungeon {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSettlementDungeon(e, t) {
-        return (t || new SettlementDungeon).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SettlementDungeon)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSettlementDungeon(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SettlementDungeon).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SettlementDungeon)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static startSettlementDungeon(e) {
         e.startObject(0)

@@ -11,10 +11,12 @@ class RemoveBuffFromEntity {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsRemoveBuffFromEntity(t, e) {
-        return (e || new RemoveBuffFromEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RemoveBuffFromEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRemoveBuffFromEntity(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RemoveBuffFromEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RemoveBuffFromEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class RemoveBuffFromEntity {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     buffIds(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -72,7 +76,9 @@ class RemoveBuffFromEntity {
         return t.endObject()
     }
     static createRemoveBuffFromEntity(t, e, i, s) {
-        return RemoveBuffFromEntity.startRemoveBuffFromEntity(t), RemoveBuffFromEntity.addEntityId(t, e), RemoveBuffFromEntity.addEntityIds(t, i), RemoveBuffFromEntity.addBuffIds(t, s), RemoveBuffFromEntity.endRemoveBuffFromEntity(t)
+        return RemoveBuffFromEntity.startRemoveBuffFromEntity(t), RemoveBuffFromEntity.addEntityId(t, e),
+            RemoveBuffFromEntity.addEntityIds(t, i), RemoveBuffFromEntity.addBuffIds(t, s), RemoveBuffFromEntity
+            .endRemoveBuffFromEntity(t)
     }
 }
 exports.RemoveBuffFromEntity = RemoveBuffFromEntity;

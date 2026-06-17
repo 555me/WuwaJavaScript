@@ -16,9 +16,12 @@ class MediumItemListItem extends GridProxyAbstract_1.GridProxyAbstract {
         super(...arguments), this.Q$l = void 0, this.ETt = void 0, this.GetBottomTextCallback = void 0
     }
     async OnBeforeStartAsync() {
-        this.Q$l = new MediumItemGrid_1.MediumItemGrid, await this.Q$l.CreateThenShowByActorAsync(this.GetRootActor()), this.Q$l.BindOnCanExecuteChange(() => !1), this.Q$l.BindOnExtendToggleClicked(() => {
-            this.ETt && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ETt)
-        })
+        this.Q$l = new MediumItemGrid_1.MediumItemGrid, await this.Q$l.CreateThenShowByActorAsync(this
+            .GetRootActor()), this.Q$l.BindOnCanExecuteChange(() => !1), this.Q$l.BindOnExtendToggleClicked(
+            () => {
+                this.ETt && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this
+                    .ETt)
+            })
     }
     Refresh(e) {
         var t = e[0].ItemId,
@@ -37,7 +40,8 @@ class MediumItemListItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     GetBottomText(e) {
         var t = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(this.ETt);
-        return this.GetBottomTextCallback ? this.GetBottomTextCallback(e) : `<color=${e<=t?"Highlight":"RedA"}>${t}</color>/` + e
+        return this.GetBottomTextCallback ? this.GetBottomTextCallback(e) :
+            `<color=${e<=t?"Highlight":"RedA"}>${t}</color>/` + e
     }
 }
 class MediumItemListPanel extends UiPanelBase_1.UiPanelBase {
@@ -55,7 +59,8 @@ class MediumItemListPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.H3e = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.K3e), this.GetText(0).SetText("")
+        this.H3e = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.K3e), this.GetText(0)
+            .SetText("")
     }
     Refresh(e) {
         this.H3e.RefreshByDataAsync(e)

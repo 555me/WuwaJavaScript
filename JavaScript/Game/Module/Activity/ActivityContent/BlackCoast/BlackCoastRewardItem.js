@@ -38,21 +38,29 @@ class BlackCoastRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetUiNiagara(6).SetAlpha(0), this.GetUiNiagara(6).SetUIActive(!0), this.GetUiNiagara(7).SetUIActive(!1)
+        this.GetUiNiagara(6)
+            .SetAlpha(0), this.GetUiNiagara(6)
+            .SetUIActive(!0), this.GetUiNiagara(7)
+            .SetUIActive(!1)
     }
     Refresh(t, e, s) {
-        var i = (this.Pe = t).GetState();
+        var i = (this.Pe = t)
+            .GetState();
         this.SetRewardGoalValue(t.Goal), this.RefreshRewardState(i, void 0 === this._7s)
     }
     SetRewardGoalValue(t) {
-        this.GetText(0).SetText(t.toString())
+        this.GetText(0)
+            .SetText(t.toString())
     }
     RefreshRewardState(e, t) {
         var s = this.GetUiNiagara(7);
         if (s.SetUIActive(!1), s.Deactivate(), t || this._7s !== e) {
             var i = [this.GetSprite(4), this.GetSprite(2), this.GetSprite(3)];
             for (let t = 0; t < i.length; t++) i[t].SetUIActive(t === e);
-            this.GetItem(8).SetUIActive(0 === e), this.GetUiNiagara(6).SetAlpha(0 === e ? 1 : 0), 2 !== e || t || (s.SetUIActive(!0), s.ActivateSystem(!0)), this._7s = e
+            this.GetItem(8)
+                .SetUIActive(0 === e), this.GetUiNiagara(6)
+                .SetAlpha(0 === e ? 1 : 0), 2 !== e || t || (s.SetUIActive(!0), s.ActivateSystem(!0)), this
+                ._7s = e
         }
     }
     Zkt(t) {
@@ -67,7 +75,8 @@ class BlackCoastRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
         var i = {
             RewardLists: e,
-            MountItem: this.GetButton(1).RootUIComp,
+            MountItem: this.GetButton(1)
+                .RootUIComp,
             PosBias: new UE.Vector(0, Y_BIAS, 0)
         };
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshRewardPopUp, i)

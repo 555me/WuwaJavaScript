@@ -12,10 +12,13 @@ class OpenFishingItemDeliveryWithReturn {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsOpenFishingItemDeliveryWithReturn(e, t) {
-        return (t || new OpenFishingItemDeliveryWithReturn).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new OpenFishingItemDeliveryWithReturn)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsOpenFishingItemDeliveryWithReturn(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OpenFishingItemDeliveryWithReturn).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new OpenFishingItemDeliveryWithReturn)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +55,10 @@ class OpenFishingItemDeliveryWithReturn {
         return e.endObject()
     }
     static createOpenFishingItemDeliveryWithReturn(e, t, i, r, n) {
-        return OpenFishingItemDeliveryWithReturn.startOpenFishingItemDeliveryWithReturn(e), OpenFishingItemDeliveryWithReturn.addType(e, t), OpenFishingItemDeliveryWithReturn.addPresetId(e, i), OpenFishingItemDeliveryWithReturn.addReturnVarType(e, r), OpenFishingItemDeliveryWithReturn.addReturnVar(e, n), OpenFishingItemDeliveryWithReturn.endOpenFishingItemDeliveryWithReturn(e)
+        return OpenFishingItemDeliveryWithReturn.startOpenFishingItemDeliveryWithReturn(e),
+            OpenFishingItemDeliveryWithReturn.addType(e, t), OpenFishingItemDeliveryWithReturn.addPresetId(e, i),
+            OpenFishingItemDeliveryWithReturn.addReturnVarType(e, r), OpenFishingItemDeliveryWithReturn
+            .addReturnVar(e, n), OpenFishingItemDeliveryWithReturn.endOpenFishingItemDeliveryWithReturn(e)
     }
 }
 exports.OpenFishingItemDeliveryWithReturn = OpenFishingItemDeliveryWithReturn;

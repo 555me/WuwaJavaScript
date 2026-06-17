@@ -12,10 +12,12 @@ class ClientPreEnableSubLevels {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsClientPreEnableSubLevels(e, t) {
-        return (t || new ClientPreEnableSubLevels).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ClientPreEnableSubLevels)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsClientPreEnableSubLevels(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ClientPreEnableSubLevels).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ClientPreEnableSubLevels)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     enableLevels(e, t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -35,7 +37,8 @@ class ClientPreEnableSubLevels {
     }
     transitionOptionType() {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_enable_sub_level_transition_js_1.UnionEnableSubLevelTransition.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_enable_sub_level_transition_js_1
+            .UnionEnableSubLevelTransition.NONE
     }
     transitionOption(e) {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -76,7 +79,10 @@ class ClientPreEnableSubLevels {
         return e.endObject()
     }
     static createClientPreEnableSubLevels(e, t, s, i, n) {
-        return ClientPreEnableSubLevels.startClientPreEnableSubLevels(e), ClientPreEnableSubLevels.addEnableLevels(e, t), ClientPreEnableSubLevels.addDisableLevels(e, s), ClientPreEnableSubLevels.addTransitionOptionType(e, i), ClientPreEnableSubLevels.addTransitionOption(e, n), ClientPreEnableSubLevels.endClientPreEnableSubLevels(e)
+        return ClientPreEnableSubLevels.startClientPreEnableSubLevels(e), ClientPreEnableSubLevels.addEnableLevels(
+                e, t), ClientPreEnableSubLevels.addDisableLevels(e, s), ClientPreEnableSubLevels
+            .addTransitionOptionType(e, i), ClientPreEnableSubLevels.addTransitionOption(e, n),
+            ClientPreEnableSubLevels.endClientPreEnableSubLevels(e)
     }
 }
 exports.ClientPreEnableSubLevels = ClientPreEnableSubLevels;

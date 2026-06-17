@@ -12,7 +12,9 @@ class KurotatoSettleTipInfoItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e, t) {
-        this.GetText(0).ShowTextNew(e), this.GetText(1).SetText(t)
+        this.GetText(0)
+            .ShowTextNew(e), this.GetText(1)
+            .SetText(t)
     }
 }
 exports.KurotatoSettleTipInfoItem = KurotatoSettleTipInfoItem;

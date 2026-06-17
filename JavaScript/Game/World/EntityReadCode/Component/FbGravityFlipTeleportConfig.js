@@ -13,10 +13,14 @@ class FbGravityFlipTeleportConfig {
     }
     get GravityDirection() {
         var i, t;
-        return !this.yUh && (this.yUh = !0, i = this.FbDataInternal.gravityDirectionType(), t = UnionGravityDirectionHelper_1.UnionGravityDirectionHelper.GetUnionGravityDirectionObject(i)) && (this.SUh = UnionGravityDirectionHelper_1.UnionGravityDirectionHelper.ReadUnionGravityDirection(i, this.FbDataInternal.gravityDirection(t))), this.SUh
+        return !this.yUh && (this.yUh = !0, i = this.FbDataInternal.gravityDirectionType(), t =
+            UnionGravityDirectionHelper_1.UnionGravityDirectionHelper.GetUnionGravityDirectionObject(i)) && (
+            this.SUh = UnionGravityDirectionHelper_1.UnionGravityDirectionHelper.ReadUnionGravityDirection(i,
+                this.FbDataInternal.gravityDirection(t))), this.SUh
     }
     get SafeLocation() {
-        return this.HVh || (this.HVh = !0, this.WVh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.safeLocation())), this.WVh
+        return this.HVh || (this.HVh = !0, this.WVh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .safeLocation())), this.WVh
     }
 }
 exports.FbGravityFlipTeleportConfig = FbGravityFlipTeleportConfig;

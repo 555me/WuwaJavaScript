@@ -12,22 +12,27 @@ class CommonSplinePoint {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCommonSplinePoint(t, i) {
-        return (i || new CommonSplinePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CommonSplinePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCommonSplinePoint(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CommonSplinePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CommonSplinePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     position(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     arriveTangent(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     leaveTangent(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     lineType(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
@@ -35,7 +40,8 @@ class CommonSplinePoint {
     }
     rotation(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startCommonSplinePoint(t) {
         t.startObject(5)

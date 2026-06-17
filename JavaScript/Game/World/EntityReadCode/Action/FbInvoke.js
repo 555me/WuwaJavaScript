@@ -14,7 +14,8 @@ class FbInvoke {
         return this.i_h || (this.i_h = !0, this.r_h = this.FbDataInternal.who()), this.r_h
     }
     get ActionInfo() {
-        return this.puh || (this.puh = !0, this.vuh = FbActionInfo_1.FbActionInfo.Create(this.FbDataInternal.actionInfo())), this.vuh
+        return this.puh || (this.puh = !0, this.vuh = FbActionInfo_1.FbActionInfo.Create(this.FbDataInternal
+            .actionInfo())), this.vuh
     }
 }
 exports.FbInvoke = FbInvoke;

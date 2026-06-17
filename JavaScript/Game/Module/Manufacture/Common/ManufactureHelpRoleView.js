@@ -16,18 +16,22 @@ const UE = require("ue"),
     CommonManager_1 = require("./CommonManager");
 class ManufactureHelpRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.hNt = void 0, this.lNt = void 0, this.ETt = 0, this.GIi = 0, this.cHe = () => {
+        super(...arguments), this.hNt = void 0, this.lNt = void 0, this.ETt = 0, this.GIi = 0, this.cHe =
+    () => {
             var e = new HelpRoleItem;
             return e.BindOnClickedCallback(this.Tke), e
         }, this.xIi = () => {
-            this.lNt = CommonManager_1.CommonManager.GetHelpRoleItemDataList(this.ETt), this.hNt.ReloadData(this.lNt), this.wIi()
+            this.lNt = CommonManager_1.CommonManager.GetHelpRoleItemDataList(this.ETt), this.hNt.ReloadData(
+                this.lNt), this.wIi()
         }, this.Tke = e => {
             this.GIi = e;
             let t = 0;
             for (this.hNt.DeselectCurrentGridProxy(); t < this.lNt.length && e !== this.lNt[t].RoleId; t++);
             this.hNt.IsGridDisplaying(t) && (this.hNt.SelectGridProxy(t), this.hNt.RefreshGridProxy(t))
         }, this.Mke = () => {
-            CommonManager_1.CommonManager.SetCurrentRoleId(this.GIi), UiManager_1.UiManager.CloseView("ManufactureHelpRoleView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseHelpRole)
+            CommonManager_1.CommonManager.SetCurrentRoleId(this.GIi), UiManager_1.UiManager.CloseView(
+                "ManufactureHelpRoleView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .CloseHelpRole)
         }
     }
     OnRegisterComponent() {
@@ -44,7 +48,11 @@ class ManufactureHelpRoleView extends UiViewBase_1.UiViewBase {
         this.hNt && (this.hNt.ClearGridProxies(), this.hNt = void 0)
     }
     OnStart() {
-        this.hNt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.cHe), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "ComposeSelectRoleButtonText"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SwitchViewType, 0), this.ETt = this.OpenParam, this.GIi = CommonManager_1.CommonManager.GetCurrentRoleId(), this.xIi()
+        this.hNt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1)
+                .GetOwner(), this.cHe), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3),
+                "ComposeSelectRoleButtonText"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .SwitchViewType, 0), this.ETt = this.OpenParam, this.GIi = CommonManager_1.CommonManager
+            .GetCurrentRoleId(), this.xIi()
     }
     OnBeforeShow() {
         this.ChildPopView?.PopItem?.SetTexBgVisible(!1)
@@ -73,7 +81,8 @@ class HelpRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.sft = new SmallItemGrid_1.SmallItemGrid, this.sft.Initialize(this.GetItem(3).GetOwner())
+        this.sft = new SmallItemGrid_1.SmallItemGrid, this.sft.Initialize(this.GetItem(3)
+            .GetOwner())
     }
     Refresh(e, t, i) {
         e = {
@@ -83,22 +92,29 @@ class HelpRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
             IsCookUp: e.IsBuff,
             IsReceivedVisible: ModelManager_1.ModelManager.CookModel.CurrentCookRoleId === e.RoleId
         };
-        this.sft.Apply(e), this.qWe(), this.rNt(), this.N6e(t, !1), this.GetText(2).OnSelfLanguageChange.Bind(() => {
-            this.rNt()
-        })
+        this.sft.Apply(e), this.qWe(), this.rNt(), this.N6e(t, !1), this.GetText(2)
+            .OnSelfLanguageChange.Bind(() => {
+                this.rNt()
+            })
     }
     Clear() {
-        this.GetText(2).OnSelfLanguageChange.Unbind()
+        this.GetText(2)
+            .OnSelfLanguageChange.Unbind()
     }
     OnBeforeDestroy() {
         this.sft = void 0
     }
     qWe() {
-        this.GetText(1).SetText(this.fGt.RoleName)
+        this.GetText(1)
+            .SetText(this.fGt.RoleName)
     }
     rNt() {
         var e;
-        CommonManager_1.CommonManager.CheckIsBuff(this.fGt.RoleId, this.fGt.ItemId) ? (e = CommonManager_1.CommonManager.GetInfoText(this.fGt.RoleId), this.GetText(2).SetText(e)) : (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById(CommonManager_1.CommonManager.GetDefaultRoleText()), this.GetText(2).SetText(e))
+        CommonManager_1.CommonManager.CheckIsBuff(this.fGt.RoleId, this.fGt.ItemId) ? (e = CommonManager_1
+            .CommonManager.GetInfoText(this.fGt.RoleId), this.GetText(2)
+            .SetText(e)) : (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById(CommonManager_1
+                .CommonManager.GetDefaultRoleText()), this.GetText(2)
+            .SetText(e))
     }
     BindOnClickedCallback(e) {
         this.oft = e

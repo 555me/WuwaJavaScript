@@ -8,7 +8,8 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
 
 function battleQteChangeRole(r) {
     var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem;
-    if (!e?.EntityHandle?.Entity?.GetComponent(221)?.HasTag(-1697149502)) {
+    if (!e?.EntityHandle?.Entity?.GetComponent(221)
+        ?.HasTag(-1697149502)) {
         var a = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(),
             n = a.length,
             t = a.indexOf(e);
@@ -18,7 +19,8 @@ function battleQteChangeRole(r) {
             var i = a[e];
             if (r)
                 if (ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(i.GetConfigId) !== r) continue;
-            if (0 === i?.CanGoBattle()) return void CooperationController_1.CooperationController.TryCooperate(i.GetCreatureDataId())
+            if (0 === i?.CanGoBattle()) return void CooperationController_1.CooperationController.TryCooperate(i
+                .GetCreatureDataId())
         }
     }
 }

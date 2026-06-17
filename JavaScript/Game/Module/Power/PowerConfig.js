@@ -11,7 +11,8 @@ class PowerConfig extends ConfigBase_1.ConfigBase {
     }
     GetConfSortRule() {
         var e = new Map;
-        for (const n of CommonParamById_1.configCommonParamById.GetStringConfig("energy_sort").split(",")) {
+        for (const n of CommonParamById_1.configCommonParamById.GetStringConfig("energy_sort")
+                .split(",")) {
             var r = n.split(":"),
                 o = Number(r[0]),
                 r = Number(r[1]);

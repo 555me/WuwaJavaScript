@@ -8,7 +8,8 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
 class InfrRoadMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
     constructor(e) {
         super(e), this.Arg = () => {
-            this.Holder.UpdateGamePlayState(), this.MarkItemTopRightIconHandle.Update(), this.MarkItemTopRightIconHandle.ApplyModified()
+            this.Holder.UpdateGamePlayState(), this.MarkItemTopRightIconHandle.Update(), this
+                .MarkItemTopRightIconHandle.ApplyModified()
         }
     }
     RegisterEvents() {

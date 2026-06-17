@@ -1,10 +1,11 @@
 "use strict";
-var RenderMaskComponent_1, __decorate = this && this.__decorate || function(t, e, i, s) {
+var RenderMaskComponent_1, __decorate = this && this.__decorate || function (t, e, i, s) {
     var o, a = arguments.length,
         r = a < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, s);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (r = (a < 3 ? o(r) : 3 < a ? o(e, i, r) : o(e, i)) || r);
+        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (r = (a < 3 ? o(r) : 3 < a ? o(e, i, r) : o(e, i)) ||
+            r);
     return 3 < a && r && Object.defineProperty(e, i, r), r
 };
 Object.defineProperty(exports, "__esModule", {
@@ -34,25 +35,37 @@ const UE = require("ue"),
     MAX_SPEED = 600;
 let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Lo = void 0, this.Jnl = !1, this.Znl = 0, this.bsr = void 0, this.esl = !1, this.tsl = void 0, this.fll = 0, this.vll = "", this.Hte = void 0, this.DebugMode = !1, this.FollowEntity = void 0, this.Yrc = !1, this.f11 = void 0, this.kRe = void 0, this.g11 = void 0, this._un = void 0
+        super(...arguments), this.Lo = void 0, this.Jnl = !1, this.Znl = 0, this.bsr = void 0, this.esl = !1,
+            this.tsl = void 0, this.fll = 0, this.vll = "", this.Hte = void 0, this.DebugMode = !1, this
+            .FollowEntity = void 0, this.Yrc = !1, this.f11 = void 0, this.kRe = void 0, this.g11 = void 0, this
+            ._un = void 0
     }
     OnInitData(t) {
         t = t.GetParam(RenderMaskComponent_1)[0];
         if (this.Lo = t, !this.Lo) return !1;
         switch (this.Lo.RenderConfig.Type) {
             case IComponent_1.ERenderSpecifiedRangeType.FlowerBridge:
-                this.Znl = this.Lo.RenderConfig.Radius, this.tsl = FNameUtil_1.FNameUtil.GetDynamicFName("PCG_FlowerBridge"), this.vll = (0, AudioSystem_1.parseAudioEventPath)(this.Lo.RenderConfig.AkEvent), this.Yrc = !0;
+                this.Znl = this.Lo.RenderConfig.Radius, this.tsl = FNameUtil_1.FNameUtil.GetDynamicFName(
+                    "PCG_FlowerBridge"), this.vll = (0, AudioSystem_1.parseAudioEventPath)(this.Lo
+                    .RenderConfig.AkEvent), this.Yrc = !0;
                 break;
             case IComponent_1.ERenderSpecifiedRangeType.BookPage:
-                this.Znl = this.Lo.RenderConfig.Radius, this.vll = (0, AudioSystem_1.parseAudioEventPath)(this.Lo.RenderConfig.AkEvent);
+                this.Znl = this.Lo.RenderConfig.Radius, this.vll = (0, AudioSystem_1.parseAudioEventPath)(this
+                    .Lo.RenderConfig.AkEvent);
                 break;
             case IComponent_1.ERenderSpecifiedRangeType.FogBarrier:
-                this.f11 = Vector_1.Vector.Create(), this.f11.FromConfigVector(this.Lo.RenderConfig.Size), this.f11.MultiplyEqual(2)
+                this.f11 = Vector_1.Vector.Create(), this.f11.FromConfigVector(this.Lo.RenderConfig.Size), this
+                    .f11.MultiplyEqual(2)
         }
         return !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(1), this.Lo?.RenderConfig.Type === IComponent_1.ERenderSpecifiedRangeType.FlowerBridge && (this.bsr = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.bsr.bIsSingle = !1, this.bsr.bTraceComplex = !1, this.bsr.bIgnoreSelf = !0, this.bsr.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.bsr.Radius = this.Znl, this.bsr.WorldContextObject = GlobalData_1.GlobalData.World), !0
+        return this.Hte = this.Entity.GetComponent(1), this.Lo?.RenderConfig.Type === IComponent_1
+            .ERenderSpecifiedRangeType.FlowerBridge && (this.bsr = UE.NewObject(UE.TraceSphereElement
+                    .StaticClass()), this.bsr.bIsSingle = !1, this.bsr.bTraceComplex = !1, this.bsr
+                .bIgnoreSelf = !0, this.bsr.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery
+                    .WorldStatic), this.bsr.Radius = this.Znl, this.bsr.WorldContextObject = GlobalData_1
+                .GlobalData.World), !0
     }
     OnEnd() {
         return this.isl(), this.bsr && (this.bsr.Dispose(), this.bsr = void 0), !0
@@ -76,16 +89,24 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
                 switch (this.Lo?.RenderConfig.Type) {
                     case IComponent_1.ERenderSpecifiedRangeType.FlowerBridge:
                     case IComponent_1.ERenderSpecifiedRangeType.BookPage:
-                        var e = UE.KismetMaterialLibrary.GetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("FlowerBridge_Radius"));
-                        UE.KuroMaterialParameterCollectionManager.SetScalarParameterValueTimeCurve(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("FlowerBridge_Radius"), this.Znl, e, .4, GlobalData_1.GlobalData.GameInstance.GetWorld(), !1);
+                        var e = UE.KismetMaterialLibrary.GetScalarParameterValue(GlobalData_1.GlobalData
+                            .GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName(
+                                "FlowerBridge_Radius"));
+                        UE.KuroMaterialParameterCollectionManager.SetScalarParameterValueTimeCurve(GlobalData_1
+                            .GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName(
+                                "FlowerBridge_Radius"), this.Znl, e, .4, GlobalData_1.GlobalData
+                            .GameInstance.GetWorld(), !1);
                         break;
                     case IComponent_1.ERenderSpecifiedRangeType.FogBarrier:
-                        UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("WidthHeight"), UE.KismetMathLibrary.Conv_VectorDoubleToLinearColor(this.f11.ToUeVector()));
+                        UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance
+                            .GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("WidthHeight"), UE
+                            .KismetMathLibrary.Conv_VectorDoubleToLinearColor(this.f11.ToUeVector()));
                         break;
                     default:
                         return
                 }
-                this.fll || !this.Hte || StringUtils_1.StringUtils.IsEmpty(this.vll) || (this.fll = AudioSystem_1.AudioSystem.PostEvent(this.vll, this.Hte.Owner)), this.esl = !0
+                this.fll || !this.Hte || StringUtils_1.StringUtils.IsEmpty(this.vll) || (this.fll =
+                    AudioSystem_1.AudioSystem.PostEvent(this.vll, this.Hte.Owner)), this.esl = !0
             }
         }
     }
@@ -96,11 +117,18 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
                 switch (this.Lo?.RenderConfig.Type) {
                     case IComponent_1.ERenderSpecifiedRangeType.FlowerBridge:
                     case IComponent_1.ERenderSpecifiedRangeType.BookPage:
-                        var e = UE.KismetMaterialLibrary.GetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("FlowerBridge_Radius"));
-                        UE.KuroMaterialParameterCollectionManager.SetScalarParameterValueTimeCurve(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("FlowerBridge_Radius"), 0, e, .4, GlobalData_1.GlobalData.GameInstance.GetWorld(), !1);
+                        var e = UE.KismetMaterialLibrary.GetScalarParameterValue(GlobalData_1.GlobalData
+                            .GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName(
+                                "FlowerBridge_Radius"));
+                        UE.KuroMaterialParameterCollectionManager.SetScalarParameterValueTimeCurve(GlobalData_1
+                            .GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName(
+                                "FlowerBridge_Radius"), 0, e, .4, GlobalData_1.GlobalData.GameInstance
+                            .GetWorld(), !1);
                         break;
                     case IComponent_1.ERenderSpecifiedRangeType.FogBarrier:
-                        UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("WidthHeight"), UE.KismetMathLibrary.Conv_VectorToLinearColor(Vector_1.Vector.ZeroVector));
+                        UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance
+                            .GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("WidthHeight"), UE
+                            .KismetMathLibrary.Conv_VectorToLinearColor(Vector_1.Vector.ZeroVector));
                         break;
                     default:
                         return
@@ -111,17 +139,27 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     Cl() {
         var t, e;
-        this.p11()?.IsValid() && (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity) && ((t = t.Entity?.GetComponent(192)) && this.Yrc && (e = MathUtils_1.MathUtils.RangeClamp(t.Speed, 0, MAX_SPEED, 0, 1), this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 7, "RenderMaskComponent", ["CurSpeed", t.Speed], ["RtpcValue", e]), AudioSystem_1.AudioSystem.SetRtpcValue("interact_level_chun_huaqiao", e)), this.C11())
+        this.p11()
+            ?.IsValid() && (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity) && ((t = t.Entity
+                ?.GetComponent(192)) && this.Yrc && (e = MathUtils_1.MathUtils.RangeClamp(t.Speed, 0,
+                    MAX_SPEED, 0, 1), this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+                    "SceneGameplay", 7, "RenderMaskComponent", ["CurSpeed", t.Speed], ["RtpcValue", e]),
+                AudioSystem_1.AudioSystem.SetRtpcValue("interact_level_chun_huaqiao", e)), this.C11())
     }
     nsl() {
         if (this.Lo?.RenderConfig.Type !== IComponent_1.ERenderSpecifiedRangeType.FlowerBridge) return !0;
         if (this.bsr?.IsValid() && Global_1.Global.BaseCharacter?.IsValid() && this.tsl) {
-            this.bsr.HitResult?.Clear(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.bsr, Global_1.Global.BaseCharacter?.D_K2_GetActorLocation()), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.bsr, Global_1.Global.BaseCharacter?.D_K2_GetActorLocation());
-            var t = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.bsr, "RenderMaskComponent.RangeCheck");
+            this.bsr.HitResult?.Clear(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.bsr,
+                    Global_1.Global.BaseCharacter?.D_K2_GetActorLocation()), TraceElementCommon_1
+                .TraceElementCommon.SetEndLocation(this.bsr, Global_1.Global.BaseCharacter
+                    ?.D_K2_GetActorLocation());
+            var t = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.bsr,
+                "RenderMaskComponent.RangeCheck");
             if (!t) return t;
             var e = this.bsr.HitResult.GetHitCount() ?? 0;
             for (let t = 0; t < e; ++t) {
-                var i = (this.bsr.HitResult?.Actors?.Get(t))?.Tags.Contains(this.tsl);
+                var i = (this.bsr.HitResult?.Actors?.Get(t))
+                    ?.Tags.Contains(this.tsl);
                 if (i) return i
             }
         }
@@ -129,10 +167,15 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
     }
     osl() {
         var t;
-        return !this._un?.IsLocked && (!(t = this.Lo?.Condition) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t, void 0, LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)))
+        return !this._un?.IsLocked && (!(t = this.Lo?.Condition) || ControllerHolder_1.ControllerHolder
+            .LevelGeneralController.CheckConditionNew(t, void 0, LevelGeneralContextDefine_1.EntityContext
+                .Create(this.Entity.Id)))
     }
     ToggleDebugMode(t) {
-        Info_1.Info.IsBuildDevelopmentOrDebug && (this.DebugMode = t, this.bsr) && (TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.bsr, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.bsr, ColorUtils_1.ColorUtils.LinearRed), this.bsr.SetDrawDebugTrace(this.DebugMode ? 1 : 0))
+        Info_1.Info.IsBuildDevelopmentOrDebug && (this.DebugMode = t, this.bsr) && (TraceElementCommon_1
+            .TraceElementCommon.SetTraceColor(this.bsr, ColorUtils_1.ColorUtils.LinearGreen),
+            TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.bsr, ColorUtils_1.ColorUtils
+                .LinearRed), this.bsr.SetDrawDebugTrace(this.DebugMode ? 1 : 0))
     }
     C11() {
         var t = this.p11();
@@ -141,13 +184,33 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
             if (e) switch (this.Lo?.RenderConfig.Type) {
                 case IComponent_1.ERenderSpecifiedRangeType.FlowerBridge:
                 case IComponent_1.ERenderSpecifiedRangeType.BookPage:
-                    UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("FlowerBridge_CenterPosition"), UE.KismetMathLibrary.Conv_VectorDoubleToLinearColor(e.ActorLocationProxy.ToUeVector()));
+                    UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance
+                        .GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName(
+                            "FlowerBridge_CenterPosition"), UE.KismetMathLibrary
+                        .Conv_VectorDoubleToLinearColor(e.ActorLocationProxy.ToUeVector()));
                     break;
                 case IComponent_1.ERenderSpecifiedRangeType.FogBarrier:
-                    this.kRe || (this.kRe = Vector_1.Vector.Create()), this.g11 || (this.g11 = Quat_1.Quat.Create()), MathUtils_1.MathUtils.CommonTempRotator.Set(this.Lo.RenderConfig.Rotator?.Y ?? 0, this.Lo.RenderConfig.Rotator?.Z ?? 0, this.Lo.RenderConfig.Rotator?.X ?? 0), e.ActorRotationProxy.Quaternion().Multiply(MathUtils_1.MathUtils.CommonTempRotator.Quaternion(), this.g11), MathUtils_1.MathUtils.CommonTempVector.FromConfigVector(this.Lo.RenderConfig.Center), this.g11.RotateVector(MathUtils_1.MathUtils.CommonTempVector, this.kRe), this.kRe.AdditionEqual(e.ActorLocationProxy);
+                    this.kRe || (this.kRe = Vector_1.Vector.Create()), this.g11 || (this.g11 = Quat_1.Quat
+                            .Create()), MathUtils_1.MathUtils.CommonTempRotator.Set(this.Lo.RenderConfig
+                            .Rotator?.Y ?? 0, this.Lo.RenderConfig.Rotator?.Z ?? 0, this.Lo.RenderConfig
+                            .Rotator?.X ?? 0), e.ActorRotationProxy.Quaternion()
+                        .Multiply(MathUtils_1.MathUtils.CommonTempRotator.Quaternion(), this.g11),
+                        MathUtils_1.MathUtils.CommonTempVector.FromConfigVector(this.Lo.RenderConfig
+                        .Center), this.g11.RotateVector(MathUtils_1.MathUtils.CommonTempVector, this.kRe),
+                        this.kRe.AdditionEqual(e.ActorLocationProxy);
                     var i = this.kRe.ToUeVector(),
-                        s = this.g11.GetForwardVector(MathUtils_1.MathUtils.CommonTempVector).ToUeVectorOld();
-                    UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("CenterPoint"), UE.KismetMathLibrary.Conv_VectorDoubleToLinearColor(i)), UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("ForwardVector"), UE.KismetMathLibrary.Conv_VectorToLinearColor(s)), this.DebugMode && UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World, this.kRe.ToUeVector(), this.f11.Multiply(.5, MathUtils_1.MathUtils.CommonTempVector).ToUeVector(), ColorUtils_1.ColorUtils.LinearRed, this.g11.Rotator().ToUeRotator(), 1, 1)
+                        s = this.g11.GetForwardVector(MathUtils_1.MathUtils.CommonTempVector)
+                        .ToUeVectorOld();
+                    UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance
+                            .GetWorld(), t, FNameUtil_1.FNameUtil.GetDynamicFName("CenterPoint"), UE
+                            .KismetMathLibrary.Conv_VectorDoubleToLinearColor(i)), UE.KismetMaterialLibrary
+                        .SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), t,
+                            FNameUtil_1.FNameUtil.GetDynamicFName("ForwardVector"), UE.KismetMathLibrary
+                            .Conv_VectorToLinearColor(s)), this.DebugMode && UE.KismetSystemLibrary
+                        .D_DrawDebugBox(GlobalData_1.GlobalData.World, this.kRe.ToUeVector(), this.f11
+                            .Multiply(.5, MathUtils_1.MathUtils.CommonTempVector)
+                            .ToUeVector(), ColorUtils_1.ColorUtils.LinearRed, this.g11.Rotator()
+                            .ToUeRotator(), 1, 1)
             }
         }
     }
@@ -161,7 +224,9 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
                 this.FollowEntity = this.Entity;
                 break;
             case "Target":
-                this.FollowEntity = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t.CenterTarget.EntityId)?.Entity
+                this.FollowEntity = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t
+                        .CenterTarget.EntityId)
+                    ?.Entity
         }
     }
     p11() {
@@ -169,13 +234,16 @@ let RenderMaskComponent = RenderMaskComponent_1 = class RenderMaskComponent exte
         switch (this.Lo?.RenderConfig.Type) {
             case IComponent_1.ERenderSpecifiedRangeType.FlowerBridge:
             case IComponent_1.ERenderSpecifiedRangeType.BookPage:
-                t = RenderDataManager_1.RenderDataManager.Get().GetSceneInteractionMaterialParameterCollection();
+                t = RenderDataManager_1.RenderDataManager.Get()
+                    .GetSceneInteractionMaterialParameterCollection();
                 break;
             case IComponent_1.ERenderSpecifiedRangeType.FogBarrier:
-                t = RenderDataManager_1.RenderDataManager.Get().GetGroundFogMaskMaterialParameterCollection()
+                t = RenderDataManager_1.RenderDataManager.Get()
+                    .GetGroundFogMaskMaterialParameterCollection()
         }
         if (t?.IsValid()) return t
     }
 };
-RenderMaskComponent = RenderMaskComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(286)], RenderMaskComponent), exports.RenderMaskComponent = RenderMaskComponent;
+RenderMaskComponent = RenderMaskComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(286)],
+    RenderMaskComponent), exports.RenderMaskComponent = RenderMaskComponent;
 //# sourceMappingURL=RenderMaskComponent.js.map

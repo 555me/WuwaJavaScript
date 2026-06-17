@@ -18,7 +18,11 @@ class SelectedFriendChatView extends UiViewBase_1.UiViewBase {
             var e = new SelectedFriendItem_1.SelectedFriendItem;
             return e.BindOnClicked(this.Pyt), e
         }, this.Pyt = e => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "选择玩家", ["playerId", e]), ModelManager_1.ModelManager.FriendModel.IsMyFriend(e) ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectChatFriend, e), UiManager_1.UiManager.CloseView("SelectedFriendChatView")) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("SelectChatNoFriendText"), this.bl())
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "选择玩家", ["playerId", e]), ModelManager_1
+                .ModelManager.FriendModel.IsMyFriend(e) ? (EventSystem_1.EventSystem.Emit(EventDefine_1
+                    .EEventName.OnSelectChatFriend, e), UiManager_1.UiManager.CloseView(
+                    "SelectedFriendChatView")) : (ScrollingTipsController_1.ScrollingTipsController
+                    .ShowTipsById("SelectChatNoFriendText"), this.bl())
         }
     }
     OnRegisterComponent() {
@@ -29,8 +33,10 @@ class SelectedFriendChatView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        var e = this.GetItem(1).GetOwner();
-        this.Ayt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), e, this.cHe, !0), this.bl()
+        var e = this.GetItem(1)
+            .GetOwner();
+        this.Ayt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), e, this.cHe, !0),
+            this.bl()
     }
     OnBeforeDestroy() {
         this.Ayt = void 0
@@ -39,8 +45,10 @@ class SelectedFriendChatView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.FriendModel,
             r = ModelManager_1.ModelManager.ChatModel,
             i = [];
-        for (const t of e.GetFriendSortedListIds()) r.IsInPrivateChatRoom(t) || e.HasBlockedPlayer(t) || i.push(t);
-        this.Ayt.ReloadData(i), this.GetItem(2).SetUIActive(i.length <= 0)
+        for (const t of e.GetFriendSortedListIds()) r.IsInPrivateChatRoom(t) || e.HasBlockedPlayer(t) || i.push(
+            t);
+        this.Ayt.ReloadData(i), this.GetItem(2)
+            .SetUIActive(i.length <= 0)
     }
 }
 exports.SelectedFriendChatView = SelectedFriendChatView;

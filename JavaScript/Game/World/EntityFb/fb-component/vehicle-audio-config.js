@@ -11,10 +11,12 @@ class VehicleAudioConfig {
         return this.bb_pos = i, this.bb = e, this
     }
     static getRootAsVehicleAudioConfig(i, e) {
-        return (e || new VehicleAudioConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return (e || new VehicleAudioConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsVehicleAudioConfig(i, e) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VehicleAudioConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VehicleAudioConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     minVehicleSpeed() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class VehicleAudioConfig {
         return i.endObject()
     }
     static createVehicleAudioConfig(i, e, t, o) {
-        return VehicleAudioConfig.startVehicleAudioConfig(i), VehicleAudioConfig.addMinVehicleSpeed(i, e), VehicleAudioConfig.addMaxVehicleSpeed(i, t), VehicleAudioConfig.addAudioEvent(i, o), VehicleAudioConfig.endVehicleAudioConfig(i)
+        return VehicleAudioConfig.startVehicleAudioConfig(i), VehicleAudioConfig.addMinVehicleSpeed(i, e),
+            VehicleAudioConfig.addMaxVehicleSpeed(i, t), VehicleAudioConfig.addAudioEvent(i, o), VehicleAudioConfig
+            .endVehicleAudioConfig(i)
     }
 }
 exports.VehicleAudioConfig = VehicleAudioConfig;

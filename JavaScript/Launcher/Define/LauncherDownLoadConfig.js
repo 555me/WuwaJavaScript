@@ -15,8 +15,10 @@ class LauncherDownLoadConfig {
             o = (0, puerts_1.$ref)(void 0);
         if (e.GetString("Title", o) && e.GetString("ContentTitle", t)) {
             var r = (0, puerts_1.$ref)(void 0);
-            if (e.GetString("Content", r)) return new LauncherDownLoadConfig((0, puerts_1.$unref)(o), (0, puerts_1.$unref)(t), (0, puerts_1.$unref)(r))
+            if (e.GetString("Content", r)) return new LauncherDownLoadConfig((0, puerts_1.$unref)(o), (0, puerts_1
+                .$unref)(t), (0, puerts_1.$unref)(r))
         }
     }
-}(exports.LauncherDownLoadConfig = LauncherDownLoadConfig)._Sr = "DownLoadTab";
+}(exports.LauncherDownLoadConfig = LauncherDownLoadConfig)
+._Sr = "DownLoadTab";
 //# sourceMappingURL=LauncherDownLoadConfig.js.map

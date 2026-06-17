@@ -35,7 +35,9 @@ class ActivityBeginnerBookController extends ActivityControllerBase_1.ActivityCo
         i.AllBeginnerTargetList.sort((e, r) => {
             var t = i.FinishBeginnerMap.get(e) ? 1 : 0,
                 o = i.FinishBeginnerMap.get(r) ? 1 : 0;
-            return t == o ? (e = ConfigManager_1.ConfigManager.ActivityBeginnerBookConfig?.GetActivityBeginnerConfig(e), r = ConfigManager_1.ConfigManager.ActivityBeginnerBookConfig?.GetActivityBeginnerConfig(r), e.Sort - r.Sort) : t - o
+            return t == o ? (e = ConfigManager_1.ConfigManager.ActivityBeginnerBookConfig
+                ?.GetActivityBeginnerConfig(e), r = ConfigManager_1.ConfigManager
+                .ActivityBeginnerBookConfig?.GetActivityBeginnerConfig(r), e.Sort - r.Sort) : t - o
         })
     }
     OnInit() {

@@ -13,10 +13,12 @@ class CategoryMatchingSucceed {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCategoryMatchingSucceed(t, e) {
-        return (e || new CategoryMatchingSucceed).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CategoryMatchingSucceed)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCategoryMatchingSucceed(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CategoryMatchingSucceed).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CategoryMatchingSucceed)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isSilent() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -40,15 +42,18 @@ class CategoryMatchingSucceed {
     }
     changeItemState(t) {
         var e = this.bb.__offset(this.bb_pos, 14);
-        return e ? (t || new entity_state_js_1.EntityState).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new entity_state_js_1.EntityState)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     changeItemStateAfterDischarged(t) {
         var e = this.bb.__offset(this.bb_pos, 16);
-        return e ? (t || new entity_state_js_1.EntityState).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new entity_state_js_1.EntityState)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     changeAdsorbateState(t) {
         var e = this.bb.__offset(this.bb_pos, 18);
-        return e ? (t || new item_change_adsorbate_state_js_1.ItemChangeAdsorbateState).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new item_change_adsorbate_state_js_1.ItemChangeAdsorbateState)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     dischargeSequence(t) {
         var e = this.bb.__offset(this.bb_pos, 20);

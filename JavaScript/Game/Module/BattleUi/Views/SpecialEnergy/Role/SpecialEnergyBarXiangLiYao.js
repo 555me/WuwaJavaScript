@@ -7,7 +7,8 @@ const SpecialEnergyBarMorph_1 = require("../SpecialEnergyBarMorph"),
 class SpecialEnergyBarXiangLiYao extends SpecialEnergyBarMorph_1.SpecialEnergyBarMorph {
     OnBeforeShow() {
         var e;
-        super.OnBeforeShow(), this.NiagaraList[0] && ((e = this.BarItem).ReplaceFullEffect(this.NiagaraList[0]), e.UpdateFullEffectOffsetBySlotWidth())
+        super.OnBeforeShow(), this.NiagaraList[0] && ((e = this.BarItem)
+            .ReplaceFullEffect(this.NiagaraList[0]), e.UpdateFullEffectOffsetBySlotWidth())
     }
     GetSpecialEnergyBarClass() {
         return SpecialEnergyBarSlot_1.SpecialEnergyBarSlot

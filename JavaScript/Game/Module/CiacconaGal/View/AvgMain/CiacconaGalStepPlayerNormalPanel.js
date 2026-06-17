@@ -19,15 +19,17 @@ const puerts_1 = require("puerts"),
     CiacconaGalStepItemContainer_1 = require("./CiacconaGalStepItemContainer");
 class CiacconaGalStepPlayerNormalPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.dLc = void 0, this.nVc = void 0, this.QL1 = void 0, this.Hea = void 0, this.mLc = () => {
-            return new CiacconaGalStepItemContainer_1.CiacconaGalStepItemContainer
-        }, this.du1 = e => {
-            e && void 0 === e.dragComponent && ControllerHolder_1.ControllerHolder.CiacconaGalController.GalPlayer.OnClick()
-        }, this.qR1 = () => {
-            this.dLc?.ContentUIItem.SetBubbleUpToParent(!1)
-        }, this.GR1 = () => {
-            this.dLc?.ContentUIItem.SetBubbleUpToParent(!0)
-        }
+        super(...arguments), this.xqe = void 0, this.dLc = void 0, this.nVc = void 0, this.QL1 = void 0, this
+            .Hea = void 0, this.mLc = () => {
+                return new CiacconaGalStepItemContainer_1.CiacconaGalStepItemContainer
+            }, this.du1 = e => {
+                e && void 0 === e.dragComponent && ControllerHolder_1.ControllerHolder.CiacconaGalController
+                    .GalPlayer.OnClick()
+            }, this.qR1 = () => {
+                this.dLc?.ContentUIItem.SetBubbleUpToParent(!1)
+            }, this.GR1 = () => {
+                this.dLc?.ContentUIItem.SetBubbleUpToParent(!0)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -37,13 +39,18 @@ class CiacconaGalStepPlayerNormalPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.dLc = this.GetScrollViewWithScrollbar(0), this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.dLc, this.mLc), this.dLc.OnScrollViewDownUpCallback.Bind(this.du1), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.dLc = this.GetScrollViewWithScrollbar(0), this.xqe = new GenericScrollViewNew_1
+            .GenericScrollViewNew(this.dLc, this.mLc), this.dLc.OnScrollViewDownUpCallback.Bind(this.du1), this
+            .Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     async OnBeforeStartAsync() {
-        this.nVc = new CiacconaGalFinishBtnItem, await this.nVc.CreateByActorAsync(this.GetItem(2).GetOwner()), this.nVc.SetLocalText(CiacconaGalDefine_1.TEXT_CIACCONA_FINISH_AVG)
+        this.nVc = new CiacconaGalFinishBtnItem, await this.nVc.CreateByActorAsync(this.GetItem(2)
+            .GetOwner()), this.nVc.SetLocalText(CiacconaGalDefine_1.TEXT_CIACCONA_FINISH_AVG)
     }
     OnBeforeDestroy() {
-        this.dLc?.OnScrollViewDownUpCallback.Unbind(), this.dLc?.Tweener?.OnStartCallBack.Unbind(), this.dLc?.Tweener?.OnCompleteCallBack.Unbind(), this.QL1 && TimerSystem_1.TimerSystem.Has(this.QL1) && (TimerSystem_1.TimerSystem.Remove(this.QL1), this.QL1 = void 0)
+        this.dLc?.OnScrollViewDownUpCallback.Unbind(), this.dLc?.Tweener?.OnStartCallBack.Unbind(), this.dLc
+            ?.Tweener?.OnCompleteCallBack.Unbind(), this.QL1 && TimerSystem_1.TimerSystem.Has(this.QL1) && (
+                TimerSystem_1.TimerSystem.Remove(this.QL1), this.QL1 = void 0)
     }
     Refresh() {
         this.fLc()
@@ -56,14 +63,20 @@ class CiacconaGalStepPlayerNormalPanel extends UiPanelBase_1.UiPanelBase {
     }
     async fLc() {
         const t = ModelManager_1.ModelManager.CiacconaGalModel.GetCurStepDataList();
-        await this.xqe.RefreshByDataAsync(t), this.QL1 && TimerSystem_1.TimerSystem.Has(this.QL1) && (TimerSystem_1.TimerSystem.Remove(this.QL1), this.QL1 = void 0), this.QL1 = TimerSystem_1.TimerSystem.Delay(() => {
-            var e = (0, puerts_1.$ref)(new UE.Vector2D(this.dLc.ContentUIItem.RelativeLocation)),
-                i = this.xqe.GetItemByIndex(t.length - 1);
-            i && i.IsValid() && (this.dLc.ScrollToBottom(e, i, !0), this.dLc.Tweener?.OnStartCallBack.Unbind(), this.dLc.Tweener?.OnCompleteCallBack.Unbind(), this.dLc.Tweener?.OnStartCallBack.Bind(this.qR1), this.dLc.Tweener?.OnCompleteCallBack.Bind(this.GR1))
-        }, CiacconaGalDefine_1.DELAY_SHOW_FOR_TEXT_ANIM + 100);
+        await this.xqe.RefreshByDataAsync(t), this.QL1 && TimerSystem_1.TimerSystem.Has(this.QL1) && (
+                TimerSystem_1.TimerSystem.Remove(this.QL1), this.QL1 = void 0), this.QL1 = TimerSystem_1
+            .TimerSystem.Delay(() => {
+                var e = (0, puerts_1.$ref)(new UE.Vector2D(this.dLc.ContentUIItem.RelativeLocation)),
+                    i = this.xqe.GetItemByIndex(t.length - 1);
+                i && i.IsValid() && (this.dLc.ScrollToBottom(e, i, !0), this.dLc.Tweener?.OnStartCallBack
+                    .Unbind(), this.dLc.Tweener?.OnCompleteCallBack.Unbind(), this.dLc.Tweener
+                    ?.OnStartCallBack.Bind(this.qR1), this.dLc.Tweener?.OnCompleteCallBack.Bind(this
+                        .GR1))
+            }, CiacconaGalDefine_1.DELAY_SHOW_FOR_TEXT_ANIM + 100);
         var e = ControllerHolder_1.ControllerHolder.CiacconaGalController.GalPlayer.CurHandlingStepId,
             e = ModelManager_1.ModelManager.CiacconaGalModel.GetStepDataById(e);
-        this.nVc.SetActive(3 === e.Type && 5 === ControllerHolder_1.ControllerHolder.CiacconaGalController.GalPlayer.GetCurState())
+        this.nVc.SetActive(3 === e.Type && 5 === ControllerHolder_1.ControllerHolder.CiacconaGalController
+            .GalPlayer.GetCurState())
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if (0 !== e.length) {
@@ -81,7 +94,11 @@ class CiacconaGalFinishBtnItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.mRo = !1, this.GP1 = void 0, this.Hea = void 0, this.QUc = () => {
             var e;
-            this.mRo && (e = ControllerHolder_1.ControllerHolder.CiacconaGalController.GalPlayer.CurHandlingStepId, e = ModelManager_1.ModelManager.CiacconaGalModel.GetStepDataById(e).SubEndingId, ModelManager_1.ModelManager.CiacconaGalModel.GetSubEndingDataById(e).ClientSetFinished(!0), ControllerHolder_1.ControllerHolder.CiacconaGalController.ExitAvg())
+            this.mRo && (e = ControllerHolder_1.ControllerHolder.CiacconaGalController.GalPlayer
+                .CurHandlingStepId, e = ModelManager_1.ModelManager.CiacconaGalModel.GetStepDataById(e)
+                .SubEndingId, ModelManager_1.ModelManager.CiacconaGalModel.GetSubEndingDataById(e)
+                .ClientSetFinished(!0), ControllerHolder_1.ControllerHolder.CiacconaGalController
+                .ExitAvg())
         }
     }
     OnRegisterComponent() {
@@ -94,20 +111,23 @@ class CiacconaGalFinishBtnItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await this.SetExtendToggleTextureTransitionByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_PlotReasoningIcon03"), this.GetUiExtendToggleTextureTransition(2))
+        await this.SetExtendToggleTextureTransitionByPath(ConfigManager_1.ConfigManager.UiResourceConfig
+            .GetResourcePath("T_PlotReasoningIcon03"), this.GetUiExtendToggleTextureTransition(2))
     }
     OnStart() {
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnAfterShow() {
         this.mRo = !1;
-        var e = CiacconaGalUtils_1.CiacconaGalUtils.GetAvgChoiceProtectingTime() * TimeUtil_1.TimeUtil.InverseMillisecond;
+        var e = CiacconaGalUtils_1.CiacconaGalUtils.GetAvgChoiceProtectingTime() * TimeUtil_1.TimeUtil
+            .InverseMillisecond;
         this.GP1 = TimerSystem_1.TimerSystem.Delay(() => {
             this.mRo = !0
         }, e), this.Hea?.PlayLevelSequenceByName("Start")
     }
     OnBeforeDestroy() {
-        this.GP1 && TimerSystem_1.TimerSystem.Has(this.GP1) && (TimerSystem_1.TimerSystem.Remove(this.GP1), this.GP1 = void 0)
+        this.GP1 && TimerSystem_1.TimerSystem.Has(this.GP1) && (TimerSystem_1.TimerSystem.Remove(this.GP1), this
+            .GP1 = void 0)
     }
     SetLocalText(e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e)

@@ -10,7 +10,8 @@ const UE = require("ue"),
     DropCatchDropItem_1 = require("./Item/DropCatchDropItem");
 class DropCatchDropItemDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.MSr = void 0, this.lqe = void 0, this.s4e = void 0, this.IiC = 0, this.sGe = () => {
+        super(...arguments), this.MSr = void 0, this.lqe = void 0, this.s4e = void 0, this.IiC = 0, this.sGe =
+        () => {
             return new DropCatchDropItem_1.DropCatchDropItem
         }
     }
@@ -33,7 +34,9 @@ class DropCatchDropItemDetailView extends UiViewBase_1.UiViewBase {
         })), this.s4e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.sGe)
     }
     OnBeforeShow() {
-        this.MSr = this.OpenParam, this.IiC = this.MSr?.GetCurGameplayId(), this.TiC(), this.RiC(), this.GetSpine(4)?.SetAnimation(0, "idle_L", !0)
+        this.MSr = this.OpenParam, this.IiC = this.MSr?.GetCurGameplayId(), this.TiC(), this.RiC(), this
+            .GetSpine(4)
+            ?.SetAnimation(0, "idle_L", !0)
     }
     TiC() {
         var e = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayById(this.IiC);
@@ -41,7 +44,8 @@ class DropCatchDropItemDetailView extends UiViewBase_1.UiViewBase {
     }
     RiC() {
         var e = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayById(this.IiC);
-        e && this.GetText(3)?.ShowTextNew(e.Desc)
+        e && this.GetText(3)
+            ?.ShowTextNew(e.Desc)
     }
 }
 exports.DropCatchDropItemDetailView = DropCatchDropItemDetailView;

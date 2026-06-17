@@ -19,7 +19,8 @@ class JoinTeamView extends UiViewBase_1.UiViewBase {
                 i = ModelManager_1.ModelManager.JoinTeamModel.GetRoleDescriptionId(),
                 i = ConfigManager_1.ConfigManager.JoinTeamConfig.GetRoleConfigId(i),
                 e = e.GetRoleDataById(i);
-            JoinTeamController_1.JoinTeamController.CloseJoinTeamView(), e && RoleController_1.RoleController.OpenRoleMainView(0, e.GetRoleId())
+            JoinTeamController_1.JoinTeamController.CloseJoinTeamView(), e && RoleController_1
+                .RoleController.OpenRoleMainView(0, e.GetRoleId())
         }, this.Vgt = () => {
             JoinTeamController_1.JoinTeamController.CloseJoinTeamView()
         }, this.Wfi = () => {
@@ -42,7 +43,9 @@ class JoinTeamView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart(e = !1) {
-        this.Hfi = e, this.GetTexture(1)?.SetUIActive(!1), this.GetButton(4)?.RootUIComp.SetUIActive(!e), this.Kfi(), this.Ore()
+        this.Hfi = e, this.GetTexture(1)
+            ?.SetUIActive(!1), this.GetButton(4)
+            ?.RootUIComp.SetUIActive(!e), this.Kfi(), this.Ore()
     }
     OnBeforeDestroy() {
         this.kre(), this.Vfi && (this.Vfi.Destroy(), this.Vfi = void 0)
@@ -55,25 +58,35 @@ class JoinTeamView extends UiViewBase_1.UiViewBase {
     }
     Kfi() {
         var e, i, t, r, s = ModelManager_1.ModelManager.JoinTeamModel.GetRoleDescriptionId();
-        s && (e = (r = ConfigManager_1.ConfigManager.JoinTeamConfig).GetRoleNameId(s), i = r.GetRoleTexturePath(s), t = r.GetRoleElementId(s), r = r.GetRoleDescriptionId(s), this.Qfi(t), this.Xfi(i), this.$fi(e), this.Yfi(r), this.GetUiNiagara(2).ActivateSystem(!0), this.Jfi())
+        s && (e = (r = ConfigManager_1.ConfigManager.JoinTeamConfig)
+            .GetRoleNameId(s), i = r.GetRoleTexturePath(s), t = r.GetRoleElementId(s), r = r
+            .GetRoleDescriptionId(s), this.Qfi(t), this.Xfi(i), this.$fi(e), this.Yfi(r), this.GetUiNiagara(
+                2)
+            .ActivateSystem(!0), this.Jfi())
     }
     Qfi(e) {
-        var i = this.GetItem(5).GetOwner();
+        var i = this.GetItem(5)
+            .GetOwner();
         this.Vfi = new MiniElementItem_1.MiniElementItem(e, void 0, i)
     }
     $fi(e) {
-        this.GetText(0).ShowTextNew(e)
+        this.GetText(0)
+            .ShowTextNew(e)
     }
     Xfi(e) {
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture, e => {
-            this.GetTexture(1)?.SetTexture(e), this.GetTexture(1)?.SetUIActive(!0)
+            this.GetTexture(1)
+                ?.SetTexture(e), this.GetTexture(1)
+                ?.SetUIActive(!0)
         }, 100, this.MemoryTag)
     }
     Yfi(e) {
-        this.GetText(3).ShowTextNew(e)
+        this.GetText(3)
+            .ShowTextNew(e)
     }
     Jfi() {
-        this.GetItem(7)?.SetUIActive(this.Hfi)
+        this.GetItem(7)
+            ?.SetUIActive(this.Hfi)
     }
 }
 exports.JoinTeamView = JoinTeamView;

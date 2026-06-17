@@ -25,11 +25,15 @@ class ItemInspectEffectDefine {
 class ItemInspectEffectCenter {
     constructor() {
         this.JWu = new Map, this.szu = new Set, this.eQu = void 0, this.GVd = void 0, this.iQu = (e, t) => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视效果执行完成", ["EffectType", t.GetEffectType()], ["Result", e]), this.szu.delete(t), this.kxe()
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视效果执行完成", ["EffectType", t
+                .GetEffectType()
+            ], ["Result", e]), this.szu.delete(t), this.kxe()
         }
     }
     Init() {
-        this.oQu(0, ItemInspectEffectModifyTipText_1.ItemInspectEffectModifyTipText, !0), this.oQu(1, ItemInspectEffectPlayPerform_1.ItemInspectEffectPlayPerform), this.oQu(2, ItemInspectEffectTriggerDialogues_1.ItemInspectEffectTriggerDialogues, !0)
+        this.oQu(0, ItemInspectEffectModifyTipText_1.ItemInspectEffectModifyTipText, !0), this.oQu(1,
+            ItemInspectEffectPlayPerform_1.ItemInspectEffectPlayPerform), this.oQu(2,
+            ItemInspectEffectTriggerDialogues_1.ItemInspectEffectTriggerDialogues, !0)
     }
     oQu(e, t, i = !1) {
         var s = new ItemInspectEffectDefine;

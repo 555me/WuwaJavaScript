@@ -12,10 +12,12 @@ class CheckGameplayTagCondition {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsCheckGameplayTagCondition(t, a) {
-        return (a || new CheckGameplayTagCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new CheckGameplayTagCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckGameplayTagCondition(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CheckGameplayTagCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CheckGameplayTagCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,10 @@ class CheckGameplayTagCondition {
         return t.endObject()
     }
     static createCheckGameplayTagCondition(t, a, i, e, n, o) {
-        return CheckGameplayTagCondition.startCheckGameplayTagCondition(t), CheckGameplayTagCondition.addType(t, a), CheckGameplayTagCondition.addTargetType(t, i), CheckGameplayTagCondition.addTarget(t, e), CheckGameplayTagCondition.addGameplayTag(t, n), CheckGameplayTagCondition.addCompare(t, o), CheckGameplayTagCondition.endCheckGameplayTagCondition(t)
+        return CheckGameplayTagCondition.startCheckGameplayTagCondition(t), CheckGameplayTagCondition.addType(t, a),
+            CheckGameplayTagCondition.addTargetType(t, i), CheckGameplayTagCondition.addTarget(t, e),
+            CheckGameplayTagCondition.addGameplayTag(t, n), CheckGameplayTagCondition.addCompare(t, o),
+            CheckGameplayTagCondition.endCheckGameplayTagCondition(t)
     }
 }
 exports.CheckGameplayTagCondition = CheckGameplayTagCondition;

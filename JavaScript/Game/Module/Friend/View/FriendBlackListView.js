@@ -36,16 +36,19 @@ class FriendBlackListView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateBlackListShow, this._8t)
     }
     OnStart() {
-        this.c8t(), this.h8t = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.sGe), FriendController_1.FriendController.RequestBlackList()
+        this.c8t(), this.h8t = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(
+            2), this.sGe), FriendController_1.FriendController.RequestBlackList()
     }
     u8t() {
-        this.l8t = FriendController_1.FriendController.CreateFriendItemSt(ModelManager_1.ModelManager.FriendModel.GetBlackListIds(), 0), this.h8t.RefreshByData(this.l8t), this.c8t()
+        this.l8t = FriendController_1.FriendController.CreateFriendItemSt(ModelManager_1.ModelManager
+            .FriendModel.GetBlackListIds(), 0), this.h8t.RefreshByData(this.l8t), this.c8t()
     }
     c8t() {
         var e = this.GetText(0),
             i = CommonParamById_1.configCommonParamById.GetIntConfig("blocklist_limit"),
             t = this.l8t.length;
-        LguiUtil_1.LguiUtil.SetLocalText(e, "FriendBlackListCount", t, i), this.GetItem(3).SetUIActive(this.l8t.length <= 0)
+        LguiUtil_1.LguiUtil.SetLocalText(e, "FriendBlackListCount", t, i), this.GetItem(3)
+            .SetUIActive(this.l8t.length <= 0)
     }
     OnBeforeDestroy() {
         this.l8t.length = 0, ModelManager_1.ModelManager.FriendModel.ResetShowingView()

@@ -11,10 +11,12 @@ class Prompt {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsPrompt(t, r) {
-        return (r || new Prompt).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new Prompt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPrompt(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new Prompt).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new Prompt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     generalTextId() {
         var t = this.bb.__offset(this.bb_pos, 4);

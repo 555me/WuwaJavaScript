@@ -13,7 +13,9 @@ const Log_1 = require("../../../Core/Common/Log"),
     OVERPOWERSHOPID = 17;
 class PowerModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.VXs = new Map, this.CurrentNeedPower = 0, this.PowerItemKeyArray = new Array(ItemDefines_1.EItemId.Power, ItemDefines_1.EItemId.OverPower), this.HXs = new Map, this.roo = void 0, this.v_l = !0
+        super(...arguments), this.VXs = new Map, this.CurrentNeedPower = 0, this.PowerItemKeyArray = new Array(
+                ItemDefines_1.EItemId.Power, ItemDefines_1.EItemId.OverPower), this.HXs = new Map, this.roo =
+            void 0, this.v_l = !0
     }
     get PowerItemInfoList() {
         if (void 0 === this.roo) {
@@ -36,8 +38,14 @@ class PowerModel extends ModelBase_1.ModelBase {
         for (const I of this.roo) {
             var n, i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(I.ItemId),
                 i = (I.StackValue = i || 0, this.Eoo(I.ShopId)),
-                s = (-1 === i.findIndex((e, r, t) => !e.IsSoldOut() && e.Price.has(I.ItemId)) && (n = i[i.length - 1], I.RenewValue = I.ItemId === ItemDefines_1.EItemId.OverPower ? 0 : n.StackSize ?? 0, I.CostValue = n.GetPrice(I.ItemId), I.GoodsId = n.Id, I.RemainCount = I.ItemId === ItemDefines_1.EItemId.OverPower ? I.StackValue : 0), n = i.findIndex((e, r, t) => e.IsUnlocked() && !e.IsSoldOut() && e.Price.has(I.ItemId)), i[n]);
-            s && (I.RenewValue = I.ItemId === ItemDefines_1.EItemId.OverPower ? 0 : s.StackSize ?? 0, I.CostValue = s.GetPrice(I.ItemId), I.GoodsId = s.Id, s = s.BuyLimit < 0 ? s.BuyLimit : i.length - n, I.RemainCount = s)
+                s = (-1 === i.findIndex((e, r, t) => !e.IsSoldOut() && e.Price.has(I.ItemId)) && (n = i[i
+                        .length - 1], I.RenewValue = I.ItemId === ItemDefines_1.EItemId.OverPower ? 0 : n
+                    .StackSize ?? 0, I.CostValue = n.GetPrice(I.ItemId), I.GoodsId = n.Id, I.RemainCount = I
+                    .ItemId === ItemDefines_1.EItemId.OverPower ? I.StackValue : 0), n = i.findIndex((e, r,
+                    t) => e.IsUnlocked() && !e.IsSoldOut() && e.Price.has(I.ItemId)), i[n]);
+            s && (I.RenewValue = I.ItemId === ItemDefines_1.EItemId.OverPower ? 0 : s.StackSize ?? 0, I
+                .CostValue = s.GetPrice(I.ItemId), I.GoodsId = s.Id, s = s.BuyLimit < 0 ? s.BuyLimit : i
+                .length - n, I.RemainCount = s)
         }
         return this.roo
     }
@@ -46,10 +54,12 @@ class PowerModel extends ModelBase_1.ModelBase {
             if (r.ItemId === e) return r
     }
     get NeedUpdateCountDown() {
-        return this.GetPowerDataById(ItemDefines_1.EItemId.Power).GetNeedUpdateFlag()
+        return this.GetPowerDataById(ItemDefines_1.EItemId.Power)
+            .GetNeedUpdateFlag()
     }
     get PowerCount() {
-        return this.GetPowerDataById(ItemDefines_1.EItemId.Power).GetCurrentPower()
+        return this.GetPowerDataById(ItemDefines_1.EItemId.Power)
+            .GetCurrentPower()
     }
     get PowerWithConvertedCount() {
         var e = this.GetPowerDataById(ItemDefines_1.EItemId.Power),
@@ -57,7 +67,8 @@ class PowerModel extends ModelBase_1.ModelBase {
         return e.GetCurrentPower() + r.GetCurrentPower()
     }
     OnInit() {
-        return this.VXs.set(10800, ItemDefines_1.EItemId.Power), this.VXs.set(ItemDefines_1.EItemId.OverPower, ItemDefines_1.EItemId.OverPower), this.v_l = !0
+        return this.VXs.set(10800, ItemDefines_1.EItemId.Power), this.VXs.set(ItemDefines_1.EItemId.OverPower,
+            ItemDefines_1.EItemId.OverPower), this.v_l = !0
     }
     OnClear() {
         return !(this.v_l = !1)
@@ -73,7 +84,8 @@ class PowerModel extends ModelBase_1.ModelBase {
     }
     RefreshPowerInfos(e) {
         var r;
-        e && (r = e.s5n, this.GetPowerDataById(r).Phrase(r, e.UPs, e.wPs))
+        e && (r = e.s5n, this.GetPowerDataById(r)
+            .Phrase(r, e.UPs, e.wPs))
     }
     CheckItemIfPowerItem(e) {
         return this.PowerItemKeyArray.includes(e)
@@ -81,11 +93,13 @@ class PowerModel extends ModelBase_1.ModelBase {
     GetPowerDataById(e) {
         let r = e,
             t = (this.VXs.has(e) && (r = this.VXs.get(e)), this.HXs.get(r));
-        return t || (t = new(e === ItemDefines_1.EItemId.OverPower ? PowerData_1.OverPowerData : PowerData_1.PowerData), this.HXs.set(r, t)), t
+        return t || (t = new(e === ItemDefines_1.EItemId.OverPower ? PowerData_1.OverPowerData : PowerData_1
+            .PowerData), this.HXs.set(r, t)), t
     }
     Eoo(e) {
         e = ModelManager_1.ModelManager.ShopModel.GetShopItemList(e);
-        return e && 0 !== e.length ? (e.sort((e, r) => e.Id - r.Id), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("PowerModule", 49, "体力系统获取商店数据失败"), [])
+        return e && 0 !== e.length ? (e.sort((e, r) => e.Id - r.Id), e) : (Log_1.Log.CheckError() && Log_1.Log
+            .Error("PowerModule", 49, "体力系统获取商店数据失败"), [])
     }
     IsPowerEnough(e) {
         return !e || this.PowerCount >= e
@@ -97,7 +111,8 @@ class PowerModel extends ModelBase_1.ModelBase {
         return !this.IsPowerEnough(e) && e ? e - this.PowerCount : 0
     }
     GetOverPowerShopConfig() {
-        return ConfigManager_1.ConfigManager.ShopConfig.GetShopFixedInfoByItemId(PowerDefines_1.EPowerShopType.BuyWithItem, OVERPOWERSHOPID)
+        return ConfigManager_1.ConfigManager.ShopConfig.GetShopFixedInfoByItemId(PowerDefines_1.EPowerShopType
+            .BuyWithItem, OVERPOWERSHOPID)
     }
     GetCanShowPowerTip() {
         return this.v_l

@@ -18,7 +18,8 @@ class ActivityRegressCaptionNameListPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         this.Kda = new ActivityRegressCaptionPanel_1.ActivityRecallCaptionPanel;
-        var e = this.GetItem(0).GetOwner();
+        var e = this.GetItem(0)
+            .GetOwner();
         await this.Kda.CreateThenShowByActorAsync(e)
     }
     OnAfterShow() {}

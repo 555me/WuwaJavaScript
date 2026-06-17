@@ -12,12 +12,19 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
 class GachaUiSceneManager {
     static async OpenUiScene() {
         const e = new CustomPromise_1.CustomPromise;
-        return RenderModuleController_1.RenderModuleController.DebugNewUiSceneWorkflow, UiSceneManager_1.UiSceneManager.OpenUiScene(GachaDefine_1.GACHA_3D_SCENE_PATH, [], () => {
-            e.SetResult(!0)
-        }), await e.Promise, GlobalData_1.GlobalData.World && CameraController_1.CameraController.EnterCameraMode(2, 0, 2, 0), !0
+        return RenderModuleController_1.RenderModuleController.DebugNewUiSceneWorkflow, UiSceneManager_1
+            .UiSceneManager.OpenUiScene(GachaDefine_1.GACHA_3D_SCENE_PATH, [], () => {
+                e.SetResult(!0)
+            }), await e.Promise, GlobalData_1.GlobalData.World && CameraController_1.CameraController
+            .EnterCameraMode(2, 0, 2, 0), !0
     }
     static async CloseUiScene() {
-        return await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "GachaScene"), GlobalData_1.GlobalData.World && (CameraController_1.CameraController.ExitCameraMode(2, 0, 2, 0), CameraController_1.CameraController.MainModel.WidgetCamera.GetComponent(12).CineCamera.CameraComponent.SetFieldOfView(90)), UiSceneManager_1.UiSceneManager.ForceCloseUiScene(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "GachaScene"), !0
+        return await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "GachaScene"),
+            GlobalData_1.GlobalData.World && (CameraController_1.CameraController.ExitCameraMode(2, 0, 2, 0),
+                CameraController_1.CameraController.MainModel.WidgetCamera.GetComponent(12)
+                .CineCamera.CameraComponent.SetFieldOfView(90)), UiSceneManager_1.UiSceneManager
+        .ForceCloseUiScene(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close",
+            "GachaScene"), !0
     }
 }
 exports.GachaUiSceneManager = GachaUiSceneManager;

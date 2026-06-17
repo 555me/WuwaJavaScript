@@ -9,7 +9,9 @@ const UE = require("ue"),
 exports.PATH_LENGTH = 3;
 class RefCompControllerBase {
     constructor(e, o, r) {
-        this.Entity = e, this.CreatureDataId = o, this.PbDataId = r, this.ActorSubsystem = void 0, this.ActorSubsystem = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass())
+        this.Entity = e, this.CreatureDataId = o, this.PbDataId = r, this.ActorSubsystem = void 0, this
+            .ActorSubsystem = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World,
+                UE.KuroActorSubsystem.StaticClass())
     }
     OnStart() {}
     OnEnd() {}
@@ -17,14 +19,20 @@ class RefCompControllerBase {
         try {
             this.OnTick(e)
         } catch (e) {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("SceneItem", 72, "[RefCompControllerBase:TickController] 执行TickController时出错", e, ["error", e.message], ["Type", this.Type]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[RefCompControllerBase:TickController] 执行TickController时出错", ["error", e], ["Type", this.Type])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("SceneItem", 72,
+                "[RefCompControllerBase:TickController] 执行TickController时出错", e, ["error", e.message], ["Type",
+                    this.Type
+                ]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72,
+                "[RefCompControllerBase:TickController] 执行TickController时出错", ["error", e], ["Type", this.Type])
         }
     }
     OnTick(e) {}
     GetActorByActorRef(e, o) {
         var r = e.PathName.split(".");
-        if (!(r.length < exports.PATH_LENGTH)) return r = r[1] + "." + r[2], r = FNameUtil_1.FNameUtil.GetDynamicFName(r), this.ActorSubsystem?.GetActor(r);
-        Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[RefCompControllerBase:GetActorByActorRef] actor路径错误", ["RefPath", e], ["Reason", o])
+        if (!(r.length < exports.PATH_LENGTH)) return r = r[1] + "." + r[2], r = FNameUtil_1.FNameUtil
+            .GetDynamicFName(r), this.ActorSubsystem?.GetActor(r);
+        Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72,
+            "[RefCompControllerBase:GetActorByActorRef] actor路径错误", ["RefPath", e], ["Reason", o])
     }
 }
 exports.RefCompControllerBase = RefCompControllerBase;

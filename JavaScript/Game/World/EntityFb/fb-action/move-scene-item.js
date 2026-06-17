@@ -12,10 +12,12 @@ class MoveSceneItem {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsMoveSceneItem(e, t) {
-        return (t || new MoveSceneItem).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new MoveSceneItem)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsMoveSceneItem(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MoveSceneItem).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MoveSceneItem)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     entityId() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,9 @@ class MoveSceneItem {
         return e.endObject()
     }
     static createMoveSceneItem(e, t, s, i, n, o) {
-        return MoveSceneItem.startMoveSceneItem(e), MoveSceneItem.addEntityId(e, t), MoveSceneItem.addStopBeforeMove(e, s), MoveSceneItem.addMoveConfigType(e, i), MoveSceneItem.addMoveConfig(e, n), MoveSceneItem.addBypassClientResponse(e, o), MoveSceneItem.endMoveSceneItem(e)
+        return MoveSceneItem.startMoveSceneItem(e), MoveSceneItem.addEntityId(e, t), MoveSceneItem
+            .addStopBeforeMove(e, s), MoveSceneItem.addMoveConfigType(e, i), MoveSceneItem.addMoveConfig(e, n),
+            MoveSceneItem.addBypassClientResponse(e, o), MoveSceneItem.endMoveSceneItem(e)
     }
 }
 exports.MoveSceneItem = MoveSceneItem;

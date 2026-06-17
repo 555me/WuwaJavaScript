@@ -12,10 +12,12 @@ class FinishStateTrigger {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFinishStateTrigger(t, i) {
-        return (i || new FinishStateTrigger).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FinishStateTrigger)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFinishStateTrigger(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FinishStateTrigger).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FinishStateTrigger)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isSilenceEntities() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class FinishStateTrigger {
     }
     groupCondition(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new entity_group_condition_js_1.EntityGroupCondition).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new entity_group_condition_js_1.EntityGroupCondition)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startFinishStateTrigger(t) {
         t.startObject(2)

@@ -11,7 +11,8 @@ class FbNpcBumpShow {
         if (e) return new FbNpcBumpShow(e)
     }
     get BumpBubble() {
-        return this.q4h || (this.q4h = !0, this.k4h = FbNpcPerformBubble_1.FbNpcPerformBubble.Create(this.FbDataInternal.bumpBubble())), this.k4h
+        return this.q4h || (this.q4h = !0, this.k4h = FbNpcPerformBubble_1.FbNpcPerformBubble.Create(this
+            .FbDataInternal.bumpBubble())), this.k4h
     }
 }
 exports.FbNpcBumpShow = FbNpcBumpShow;

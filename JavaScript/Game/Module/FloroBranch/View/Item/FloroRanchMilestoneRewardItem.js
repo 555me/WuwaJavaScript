@@ -8,9 +8,11 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class FloroRanchMilestoneRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.qsi = void 0, this.OnClickToGet = void 0, this.hJs = () => {
-            this.Pe.IsFinished && !this.Pe.IsReceive ? this.OnClickToGet?.() : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId)
-        }
+        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.qsi = void 0, this.OnClickToGet = void 0,
+            this.hJs = () => {
+                this.Pe.IsFinished && !this.Pe.IsReceive ? this.OnClickToGet?.() : ControllerHolder_1
+                    .ControllerHolder.ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,10 +22,14 @@ class FloroRanchMilestoneRewardItem extends GridProxyAbstract_1.GridProxyAbstrac
         ]
     }
     OnStart() {
-        this.gOe = new SmallItemGrid_1.SmallItemGrid, this.gOe.Initialize(this.GetItem(2).GetOwner()), this.gOe.BindOnCanExecuteChange(() => !1), this.gOe.BindOnExtendToggleClicked(this.hJs)
+        this.gOe = new SmallItemGrid_1.SmallItemGrid, this.gOe.Initialize(this.GetItem(2)
+            .GetOwner()), this.gOe.BindOnCanExecuteChange(() => !1), this.gOe.BindOnExtendToggleClicked(this
+            .hJs)
     }
     Refresh(t, i, e) {
-        this.Pe = t, this.GetText(1).SetText(t.Goal.toString()), this.GetSprite(0).SetUIActive(t.IsFinished), this.qsi = t.RewardList[0], this.cNe()
+        this.Pe = t, this.GetText(1)
+            .SetText(t.Goal.toString()), this.GetSprite(0)
+            .SetUIActive(t.IsFinished), this.qsi = t.RewardList[0], this.cNe()
     }
     cNe() {
         var t = !this.Pe.IsFinished,

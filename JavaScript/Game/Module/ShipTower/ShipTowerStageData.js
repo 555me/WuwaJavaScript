@@ -13,19 +13,31 @@ const Log_1 = require("../../../Core/Common/Log"),
     ShipTowerTeamData_1 = require("./ShipTowerTeamData");
 class ShipTowerStageData {
     constructor() {
-        this.Id = 0, this.OrderIndex = 1, this.StageType = 0, this.Season = 0, this.IsEndLess = !1, this.IsQuickPass = !1, this.InstIds = [], this.PreLevel = [], this.TitleKey = "", this.DescKey = "", this.TargetScoreList = [], this.ScoreStageList = [], this.CurrentScore = 0, this.PassScore = 0, this.PassReward = 0, this.cs_ = [], this.TeamDataList = [], this.ProtoIsUnLocked = !1, this.NewChallengeScore = 0, this.IsHaveProtoData = !1, this.LastIsPass = !1, this.LastScore = 0, this.IsNeedSureScore = !1, this.BelongToSeason = 0, this.ProtoIsPassed = !1, this.TeamRecommendList = [], this.CurSelectTeamIndex = 0
+        this.Id = 0, this.OrderIndex = 1, this.StageType = 0, this.Season = 0, this.IsEndLess = !1, this
+            .IsQuickPass = !1, this.InstIds = [], this.PreLevel = [], this.TitleKey = "", this.DescKey = "", this
+            .TargetScoreList = [], this.ScoreStageList = [], this.CurrentScore = 0, this.PassScore = 0, this
+            .PassReward = 0, this.cs_ = [], this.TeamDataList = [], this.ProtoIsUnLocked = !1, this
+            .NewChallengeScore = 0, this.IsHaveProtoData = !1, this.LastIsPass = !1, this.LastScore = 0, this
+            .IsNeedSureScore = !1, this.BelongToSeason = 0, this.ProtoIsPassed = !1, this.TeamRecommendList = [],
+            this.CurSelectTeamIndex = 0
     }
     Init(e) {
-        this.Id = e.Id, this.Season = e.Season, this.IsEndLess = e.EndLess, this.InstIds = e.InstIds, this.PreLevel = e.PreLevel, this.PassScore = e.PassScore, this.PassReward = e.LevelPassReward, this.TitleKey = e.Title, this.DescKey = e.Desc, this.TargetScoreList = e.TargetScore, this.ScoreStageList = e.ScoreStage, this.BelongToSeason = e.Season, this.us_()
+        this.Id = e.Id, this.Season = e.Season, this.IsEndLess = e.EndLess, this.InstIds = e.InstIds, this
+            .PreLevel = e.PreLevel, this.PassScore = e.PassScore, this.PassReward = e.LevelPassReward, this
+            .TitleKey = e.Title, this.DescKey = e.Desc, this.TargetScoreList = e.TargetScore, this.ScoreStageList =
+            e.ScoreStage, this.BelongToSeason = e.Season, this.us_()
     }
     us_() {
-        this.IsEndLess ? this.StageType = 2 : 0 === this.Season ? this.StageType = 0 : this.StageType = 1, this.InstIds.forEach((e, t) => {
-            var i = new ShipTowerTeamData_1.ShipTowerTeamData;
-            i.Init(e, t, this.Id), this.TeamDataList.push(i)
-        })
+        this.IsEndLess ? this.StageType = 2 : 0 === this.Season ? this.StageType = 0 : this.StageType = 1, this
+            .InstIds.forEach((e, t) => {
+                var i = new ShipTowerTeamData_1.ShipTowerTeamData;
+                i.Init(e, t, this.Id), this.TeamDataList.push(i)
+            })
     }
     IsUnLocked() {
-        return this.IsHaveProtoData ? this.ProtoIsUnLocked : 0 === this.PreLevel.length || this.PreLevel.every(e => ModelManager_1.ModelManager.ShipTowerModel.GetStageDataById(e).IsPassed())
+        return this.IsHaveProtoData ? this.ProtoIsUnLocked : 0 === this.PreLevel.length || this.PreLevel.every(e =>
+            ModelManager_1.ModelManager.ShipTowerModel.GetStageDataById(e)
+            .IsPassed())
     }
     IsPassed() {
         return this.IsHaveProtoData ? this.ProtoIsPassed : this.CurrentIsPassed()
@@ -52,7 +64,9 @@ class ShipTowerStageData {
         var e;
         this.IsUnLocked() ? ModelManager_1.ModelManager.ShipTowerModel.OpenViewDesc({
             StageId: this.Id
-        }) : (e = ShipTowerDefine_1.shipTowerTextKey.StageNotUnLock, e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e))
+        }) : (e = ShipTowerDefine_1.shipTowerTextKey.StageNotUnLock, e = ConfigManager_1.ConfigManager
+            .TextConfig.GetMultiTextByKey(e, e), ScrollingTipsController_1.ScrollingTipsController
+            .ShowTipsByText(e))
     }
     OpenViewPassBuffShow() {
         ModelManager_1.ModelManager.ShipTowerModel.OpenViewPassBuffShow({
@@ -78,14 +92,15 @@ class ShipTowerStageData {
     }
     ZH_() {
         var e, t;
-        if (!this.IsEndLess) return e = ShipTowerDefine_1.shipTowerTextKey.PassTarget, t = ShipTowerDefine_1.shipTowerTextKey.ScoreTarget, {
-            Title: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e),
-            TargetList: [{
-                Title: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t, t),
-                ScoreTarget: this.PassScore,
-                IsFinish: this.CurrentIsPassed()
-            }]
-        }
+        if (!this.IsEndLess) return e = ShipTowerDefine_1.shipTowerTextKey.PassTarget, t = ShipTowerDefine_1
+            .shipTowerTextKey.ScoreTarget, {
+                Title: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e, e),
+                TargetList: [{
+                    Title: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t, t),
+                    ScoreTarget: this.PassScore,
+                    IsFinish: this.CurrentIsPassed()
+                }]
+            }
     }
     e9_() {
         const i = ShipTowerDefine_1.shipTowerTextKey.ScoreTarget;
@@ -106,18 +121,22 @@ class ShipTowerStageData {
         }), e
     }
     GetStageGradeResIdByScore(e) {
-        return ModelManager_1.ModelManager.ShipTowerModel.GetStageGradeResIdByScore(e, this.TargetScoreList, this.ScoreStageList)
+        return ModelManager_1.ModelManager.ShipTowerModel.GetStageGradeResIdByScore(e, this.TargetScoreList, this
+            .ScoreStageList)
     }
     GetPassUnlockBuffList() {
-        return 0 < this.PassReward && 0 === this.cs_.length && ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(this.PassReward)?.DropPreview.forEach((e, t) => {
-            this.cs_.push([{
-                ItemId: t,
-                IncId: 0
-            }, 0])
-        }), this.cs_
+        return 0 < this.PassReward && 0 === this.cs_.length && ConfigManager_1.ConfigManager.RewardConfig
+            .GetDropPackage(this.PassReward)
+            ?.DropPreview.forEach((e, t) => {
+                this.cs_.push([{
+                    ItemId: t,
+                    IncId: 0
+                }, 0])
+            }), this.cs_
     }
     UpdateCurSelectTeamIndex(e) {
-        this.CurSelectTeamIndex === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 78, "UpdateCurSelectTeamIndex", ["index", e]) : this.CurSelectTeamIndex = e
+        this.CurSelectTeamIndex === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 78,
+            "UpdateCurSelectTeamIndex", ["index", e]) : this.CurSelectTeamIndex = e
     }
     UpdateOtherTeamRoleToModel(t) {
         ModelManager_1.ModelManager.ShipTowerModel.ClearOtherTeamRoleData(), this.TeamDataList.forEach(e => {
@@ -141,11 +160,15 @@ class ShipTowerStageData {
         if (!e) {
             const t = this.GetCurSelectTeamData();
             e = this.TeamDataList.find(e => e !== t);
-            t && e && (t.ExChangeTeamData(e), this.UpdateOtherTeamRoleToModel(t.Index), this.UpdateAllTeamRoleToModel())
+            t && e && (t.ExChangeTeamData(e), this.UpdateOtherTeamRoleToModel(t.Index), this
+                .UpdateAllTeamRoleToModel())
         }
     }
     StartChallenge() {
-        return this.IsTeamSetRoleFinishEdit() ? this.IsTeamSetBuffFinishEdit() ? (ModelManager_1.ModelManager.ShipTowerModel.StartChallenge(this), !0) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.BuffNotFull), !1) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.TeamNotFull), !1)
+        return this.IsTeamSetRoleFinishEdit() ? this.IsTeamSetBuffFinishEdit() ? (ModelManager_1.ModelManager
+            .ShipTowerModel.StartChallenge(this), !0) : (ScrollingTipsController_1.ScrollingTipsController
+            .ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.BuffNotFull), !1) : (ScrollingTipsController_1
+            .ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.TeamNotFull), !1)
     }
     IsTeamSetRoleFinish() {
         return this.TeamDataList.every(e => e.IsSetRoleFinish())
@@ -189,13 +212,16 @@ class ShipTowerStageData {
         }), r.ProtoSetBuff(i.DL_?.AL_), r.UpdateCurrentScore(i.xL_)
     }
     ProtoNotifyInitData(e) {
-        this.ProtoUpdateDataBase(e), this.Cs_(), this.SaveLastData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerStageUpdate, this.Id)
+        this.ProtoUpdateDataBase(e), this.Cs_(), this.SaveLastData(), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.ShipTowerStageUpdate, this.Id)
     }
     ProtoNotifyUpdateData(e) {
-        this.ProtoUpdateDataBase(e), this.Cs_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerStageUpdate, this.Id)
+        this.ProtoUpdateDataBase(e), this.Cs_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .ShipTowerStageUpdate, this.Id)
     }
     SaveLastData() {
-        this.LastIsPass = this.IsPassed(), this.LastScore = this.CurrentScore, this.IsNeedSureScore = 0 < this.LastScore
+        this.LastIsPass = this.IsPassed(), this.LastScore = this.CurrentScore, this.IsNeedSureScore = 0 < this
+            .LastScore
     }
     CheckPass(e = 0) {
         return e >= this.PassScore
@@ -299,14 +325,22 @@ class ShipTowerStageData {
     UseTeamRecommend(e) {
         var t = this.TeamDataList[0],
             i = this.TeamDataList[1];
-        return t.CopyIdsToEdit(e.RoleIdList1.map(e => e.Id)), i.CopyIdsToEdit(e.RoleIdList2.map(e => e.Id)), t.CopyBuffIdToEdit(e.Buff1, this.Id), i.CopyBuffIdToEdit(e.Buff2, this.Id), e.RoleIdList1.forEach(e => {
-            ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(e.Id, e.SkillBranchId, "ShipTower")
-        }), e.RoleIdList2.forEach(e => {
-            ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(e.Id, e.SkillBranchId, "ShipTower")
-        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerTeamRecommendApplyFinish, this.Id), !0
+        return t.CopyIdsToEdit(e.RoleIdList1.map(e => e.Id)), i.CopyIdsToEdit(e.RoleIdList2.map(e => e.Id)), t
+            .CopyBuffIdToEdit(e.Buff1, this.Id), i.CopyBuffIdToEdit(e.Buff2, this.Id), e.RoleIdList1.forEach(e => {
+                ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(e.Id, e.SkillBranchId,
+                    "ShipTower")
+            }), e.RoleIdList2.forEach(e => {
+                ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(e.Id, e.SkillBranchId,
+                    "ShipTower")
+            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerTeamRecommendApplyFinish, this.Id),
+            !0
     }
     IsCanApplyTeamRecommend(e) {
-        return !!ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e.Buff1)?.IsCanUse(this.Id) || !!ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e.Buff2)?.IsCanUse(this.Id) || !!e.RoleIdList1.some(e => ModelManager_1.ModelManager.ShipTowerModel.IsCanUseRole(e.Id)) || e.RoleIdList2.some(e => ModelManager_1.ModelManager.ShipTowerModel.IsCanUseRole(e.Id))
+        return !!ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e.Buff1)
+            ?.IsCanUse(this.Id) || !!ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e.Buff2)
+            ?.IsCanUse(this.Id) || !!e.RoleIdList1.some(e => ModelManager_1.ModelManager.ShipTowerModel
+                .IsCanUseRole(e.Id)) || e.RoleIdList2.some(e => ModelManager_1.ModelManager.ShipTowerModel
+                .IsCanUseRole(e.Id))
     }
     UpdateMainRoleToEdit() {
         this.TeamDataList.forEach(e => {
@@ -314,7 +348,8 @@ class ShipTowerStageData {
         })
     }
     IsOldSeasonData() {
-        return !(!this.IsTeamSetRoleFinish() || this.IsTeamSetBuffFinish()) || this.TeamDataList.some(e => !!e.BuffData && ModelManager_1.ModelManager.ShipTowerModel?.IsOldSeason(e.BuffData.Season))
+        return !(!this.IsTeamSetRoleFinish() || this.IsTeamSetBuffFinish()) || this.TeamDataList.some(e => !!e
+            .BuffData && ModelManager_1.ModelManager.ShipTowerModel?.IsOldSeason(e.BuffData.Season))
     }
     GetCurrentTeamData() {
         const t = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();

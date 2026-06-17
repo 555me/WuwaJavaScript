@@ -13,7 +13,9 @@ class RedDotPhoneMsgChatPartner extends RedDotBase_1.RedDotBase {
         return !1
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnPhoneMsgSetAsRead, EventDefine_1.EEventName.OnPhoneMsgSetReceived, EventDefine_1.EEventName.OnPhoneMsgPanelOpen]
+        return [EventDefine_1.EEventName.OnPhoneMsgSetAsRead, EventDefine_1.EEventName.OnPhoneMsgSetReceived,
+            EventDefine_1.EEventName.OnPhoneMsgPanelOpen
+        ]
     }
     OnCheck(e) {
         var n = ModelManager_1.ModelManager.PhoneMsgModel.IsSomeOneHasUnReadMsg(e),

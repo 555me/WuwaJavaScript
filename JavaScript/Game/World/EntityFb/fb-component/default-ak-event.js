@@ -11,10 +11,12 @@ class DefaultAkEvent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsDefaultAkEvent(t, e) {
-        return (e || new DefaultAkEvent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new DefaultAkEvent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDefaultAkEvent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DefaultAkEvent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DefaultAkEvent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class DefaultAkEvent {
         return t.endObject()
     }
     static createDefaultAkEvent(t, e) {
-        return DefaultAkEvent.startDefaultAkEvent(t), DefaultAkEvent.addType(t, e), DefaultAkEvent.endDefaultAkEvent(t)
+        return DefaultAkEvent.startDefaultAkEvent(t), DefaultAkEvent.addType(t, e), DefaultAkEvent
+            .endDefaultAkEvent(t)
     }
 }
 exports.DefaultAkEvent = DefaultAkEvent;

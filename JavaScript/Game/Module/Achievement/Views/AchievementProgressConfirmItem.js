@@ -22,7 +22,8 @@ class AchievementProgressConfirmItem extends UiPanelBase_1.UiPanelBase {
         this.Zqe = e
     }
     RefreshRedPoint(e) {
-        this.GetItem(1).SetUIActive(e)
+        this.GetItem(1)
+            .SetUIActive(e)
     }
 }
 exports.AchievementProgressConfirmItem = AchievementProgressConfirmItem;

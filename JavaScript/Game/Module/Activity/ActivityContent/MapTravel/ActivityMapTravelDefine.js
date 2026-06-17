@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.MapTravelLockAreaData = exports.FinalTravelTaskData = exports.SoarChallengePlayData = exports.MapTravelAreaData = void 0;
+        value: !0
+    }), exports.MapTravelLockAreaData = exports.FinalTravelTaskData = exports.SoarChallengePlayData = exports
+    .MapTravelAreaData = void 0;
 class MapTravelAreaData {
     constructor(t) {
         this.AreaId = t, this.TravelTaskIdSet = new Set, this.PhantomTaskIdSet = new Set, this.IsUnlock = !1
@@ -10,7 +11,9 @@ class MapTravelAreaData {
 exports.MapTravelAreaData = MapTravelAreaData;
 class SoarChallengePlayData {
     constructor() {
-        this.TabIndex = 0, this.PlayId = 0, this.JumpId = 0, this.NameTextId = "", this.RewardIds = [], this.IsUnlock = !1, this.IsNew = !1, this.HighestPoint = 0, this.CheckRedDot = void 0, this.CheckFinished = void 0
+        this.TabIndex = 0, this.PlayId = 0, this.JumpId = 0, this.NameTextId = "", this.RewardIds = [], this
+            .IsUnlock = !1, this.IsNew = !1, this.HighestPoint = 0, this.CheckRedDot = void 0, this.CheckFinished =
+            void 0
     }
     get HasRedDot() {
         return this.CheckRedDot(this.RewardIds)

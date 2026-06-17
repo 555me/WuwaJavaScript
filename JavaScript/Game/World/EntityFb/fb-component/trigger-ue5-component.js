@@ -12,10 +12,12 @@ class TriggerUe5Component {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTriggerUe5Component(t, e) {
-        return (e || new TriggerUe5Component).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TriggerUe5Component)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTriggerUe5Component(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TriggerUe5Component).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TriggerUe5Component)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class TriggerUe5Component {
     }
     triggerActions(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (t || new trigger_actions_js_1.TriggerActions).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new trigger_actions_js_1.TriggerActions)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startTriggerUe5Component(t) {
         t.startObject(4)

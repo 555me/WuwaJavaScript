@@ -7,7 +7,9 @@ const ActivityControllerHolder_1 = require("../../Module/Activity/ActivityContro
 class LevelConditionCheckKurotatoLevelFinished extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, t) {
         var r;
-        return !!e.LimitParams && !!(e = e.LimitParams.get("LevelId")) && !!(r = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController?.GetActivityData()) && r.IsLevelFinished(parseInt(e))
+        return !!e.LimitParams && !!(e = e.LimitParams.get("LevelId")) && !!(r = ActivityControllerHolder_1
+            .ActivityControllerHolder.KurotatoActivityController?.GetActivityData()) && r.IsLevelFinished(
+            parseInt(e))
     }
 }
 exports.LevelConditionCheckKurotatoLevelFinished = LevelConditionCheckKurotatoLevelFinished;

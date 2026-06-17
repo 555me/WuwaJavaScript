@@ -5,8 +5,10 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../Core/Common/Log"),
     AxisRevertByRevertType_1 = require("../../../Core/Define/ConfigQuery/AxisRevertByRevertType"),
     KeyExclusiveTypeById_1 = require("../../../Core/Define/ConfigQuery/KeyExclusiveTypeById"),
-    KeySettingByTypeIdAndInputControllerType_1 = require("../../../Core/Define/ConfigQuery/KeySettingByTypeIdAndInputControllerType"),
-    KeySettingByTypeIdAndInputControllerTypeExclusive_1 = require("../../../Core/Define/ConfigQuery/KeySettingByTypeIdAndInputControllerTypeExclusive"),
+    KeySettingByTypeIdAndInputControllerType_1 = require(
+        "../../../Core/Define/ConfigQuery/KeySettingByTypeIdAndInputControllerType"),
+    KeySettingByTypeIdAndInputControllerTypeExclusive_1 = require(
+        "../../../Core/Define/ConfigQuery/KeySettingByTypeIdAndInputControllerTypeExclusive"),
     KeyTypeAll_1 = require("../../../Core/Define/ConfigQuery/KeyTypeAll"),
     MainTypeAll_1 = require("../../../Core/Define/ConfigQuery/MainTypeAll"),
     MainTypeById_1 = require("../../../Core/Define/ConfigQuery/MainTypeById"),
@@ -44,13 +46,15 @@ class MenuBaseConfig extends ConfigBase_1.ConfigBase {
         return KeyTypeAll_1.configKeyTypeAll.GetConfigList()
     }
     GetKeySettingConfigListByTypeIdAndInputControllerType(e, n) {
-        return KeySettingByTypeIdAndInputControllerType_1.configKeySettingByTypeIdAndInputControllerType.GetConfigList(e, n)
+        return KeySettingByTypeIdAndInputControllerType_1.configKeySettingByTypeIdAndInputControllerType
+            .GetConfigList(e, n)
     }
     GetAxisRevertConfigListByRevertType(e) {
         return AxisRevertByRevertType_1.configAxisRevertByRevertType.GetConfigList(e)
     }
     GetExclusiveKeySettingConfigByTypeIdAndInputControllerType(e, n, i) {
-        return KeySettingByTypeIdAndInputControllerTypeExclusive_1.configKeySettingByTypeIdAndInputControllerTypeExclusive.GetConfigList(e, n, i)
+        return KeySettingByTypeIdAndInputControllerTypeExclusive_1
+            .configKeySettingByTypeIdAndInputControllerTypeExclusive.GetConfigList(e, n, i)
     }
     GetExclusiveTypeConfigById(e) {
         return KeyExclusiveTypeById_1.configKeyExclusiveTypeById.GetConfig(e)

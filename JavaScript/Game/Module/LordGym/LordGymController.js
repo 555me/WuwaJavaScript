@@ -36,35 +36,48 @@ class LordGymController extends ControllerBase_1.ControllerBase {
         return this.OnUnRegisterNetEvent(), this.OnRemoveEvents(), !0
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(25080, this.PSi), Net_1.Net.Register(16399, this.xSi), Net_1.Net.Register(28320, this.EK0)
+        Net_1.Net.Register(25080, this.PSi), Net_1.Net.Register(16399, this.xSi), Net_1.Net.Register(28320, this
+            .EK0)
     }
     static OnUnRegisterNetEvent() {
         Net_1.Net.UnRegister(25080), Net_1.Net.UnRegister(16399), Net_1.Net.UnRegister(28320)
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.$5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.$5e), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.$5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.$5e), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe)
     }
     static async LordGymInfoRequest(e = 0) {
         var r = Protocol_1.Aki.Protocol.Ass.create({}),
             r = await Net_1.Net.CallAsync(22969, r, e);
         if (!r) return !1;
-        if (0 < r.jxs?.length && (ModelManager_1.ModelManager.LordGymModel.UnLockLordGym = r.jxs, ModelManager_1.ModelManager.LordGymModel.UnLockLordGym.sort((e, r) => e - r)), r.Wxs?.length && (ModelManager_1.ModelManager.LordGymModel.ReadLoadGymIds = r.Wxs), 0 < r.Kxs?.length)
+        if (0 < r.jxs?.length && (ModelManager_1.ModelManager.LordGymModel.UnLockLordGym = r.jxs, ModelManager_1
+                .ModelManager.LordGymModel.UnLockLordGym.sort((e, r) => e - r)), r.Wxs?.length && (
+                ModelManager_1.ModelManager.LordGymModel.ReadLoadGymIds = r.Wxs), 0 < r.Kxs?.length)
             for (const t of r.Kxs) ModelManager_1.ModelManager.LordGymModel.LordGymRecord.set(t.y7n, t);
-        return ModelManager_1.ModelManager.LordGymModel.UpdateLordGymGroupInfos(r.D60), ModelManager_1.ModelManager.LordGymModel.PhraseEntranceInfo(r.rsd), !0
+        return ModelManager_1.ModelManager.LordGymModel.UpdateLordGymGroupInfos(r.D60), ModelManager_1
+            .ModelManager.LordGymModel.PhraseEntranceInfo(r.rsd), !0
     }
     static async LordGymBeginRequest(e) {
         var r = Protocol_1.Aki.Protocol.wss.create(),
             r = (r.y7n = e, await Net_1.Net.CallAsync(20019, r));
-        return !!r && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 20019), !1) : ((r = ModelManager_1.ModelManager.LordGymModel).CurrentChallengeLordGymId = e, r.IsCurrentChallengeFromGuide = r.LastChallengeEntryFromGuide, ModelManager_1.ModelManager.LordGymModel.GetLordGymHasRead(e) || LordGymController.ReadLordGym(e), !0))
+        return !!r && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController
+            .OpenErrorCodeTipView(r.Q4n, 20019), !1) : ((r = ModelManager_1.ModelManager.LordGymModel)
+            .CurrentChallengeLordGymId = e, r.IsCurrentChallengeFromGuide = r
+            .LastChallengeEntryFromGuide, ModelManager_1.ModelManager.LordGymModel.GetLordGymHasRead(
+            e) || LordGymController.ReadLordGym(e), !0))
     }
     static async OpenLordGymEntrance(e, r = 0) {
-        return await this.LordGymInfoRequest(), ModelManager_1.ModelManager.LordGymModel.EntranceEntityId = r, ModelManager_1.ModelManager.LordGymModel.LastChallengeEntryFromGuide = !1, void 0 !== await UiManager_1.UiManager.OpenViewAsync("LordGymEntranceView", e)
+        return await this.LordGymInfoRequest(), ModelManager_1.ModelManager.LordGymModel.EntranceEntityId = r,
+            ModelManager_1.ModelManager.LordGymModel.LastChallengeEntryFromGuide = !1, void 0 !==
+            await UiManager_1.UiManager.OpenViewAsync("LordGymEntranceView", e)
     }
     static async OpenLordGymLordEntranceSelectView(e, r = 0, t = !1) {
-        ModelManager_1.ModelManager.LordGymModel.EntranceEntityId = r, ModelManager_1.ModelManager.LordGymModel.EntranceSetId = e, ModelManager_1.ModelManager.LordGymModel.LastChallengeEntryFromGuide = !1;
+        ModelManager_1.ModelManager.LordGymModel.EntranceEntityId = r, ModelManager_1.ModelManager.LordGymModel
+            .EntranceSetId = e, ModelManager_1.ModelManager.LordGymModel.LastChallengeEntryFromGuide = !1;
         r = {
             EntranceSetId: e,
             IsPlaySpecialSequence: t
@@ -72,7 +85,8 @@ class LordGymController extends ControllerBase_1.ControllerBase {
         return void 0 !== await UiManager_1.UiManager.OpenViewAsync("LordGymLordEntranceSelectView", r)
     }
     static OpenGymUnlockTipView(e) {
-        UiManager_1.UiManager.OpenView("LordGymUnlockTipView", e), ModelManager_1.ModelManager.LordGymModel.FirstUnLockLordGym = []
+        UiManager_1.UiManager.OpenView("LordGymUnlockTipView", e), ModelManager_1.ModelManager.LordGymModel
+            .FirstUnLockLordGym = []
     }
     static async ReadLordGym(e) {
         ModelManager_1.ModelManager.LordGymModel.ReadLordGym(e);
@@ -95,11 +109,14 @@ class LordGymController extends ControllerBase_1.ControllerBase {
     }
     static async OpenLordGymViaGuide(e, r) {
         var t, e = LordGymController.GetLordGymGuideEntranceId(e);
-        return !!e && ((t = ModelManager_1.ModelManager.LordGymModel).EntranceEntityId = r, t.EntryChallengeId = 0, t.LastChallengeEntryFromGuide = !0, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e))
+        return !!e && ((t = ModelManager_1.ModelManager.LordGymModel)
+            .EntranceEntityId = r, t.EntryChallengeId = 0, t.LastChallengeEntryFromGuide = !0,
+            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e))
     }
     static async EnterLordGymDungeon() {
         var e, r = ModelManager_1.ModelManager.LordGymModel.EntryChallengeId;
-        return !!r && ((e = await LordGymController.LordGymBeginRequest(r)) && (ModelManager_1.ModelManager.LordGymModel.LastChallengeLordEntranceId = r), e)
+        return !!r && ((e = await LordGymController.LordGymBeginRequest(r)) && (ModelManager_1.ModelManager
+            .LordGymModel.LastChallengeLordEntranceId = r), e)
     }
     static IK0(e, r) {
         var t = {
@@ -117,7 +134,8 @@ class LordGymController extends ControllerBase_1.ControllerBase {
             IsTimeDownCloseView: !1,
             IsClickedCloseView: !0,
             OnClickedCallback: () => {
-                ModelManager_1.ModelManager.LordGymModel.EntryChallengeId = e, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()
+                ModelManager_1.ModelManager.LordGymModel.EntryChallengeId = e, ControllerHolder_1
+                    .ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()
             }
         }] : [t]
     }
@@ -176,7 +194,8 @@ class LordGymController extends ControllerBase_1.ControllerBase {
             Record: TimeUtil_1.TimeUtil.GetTimeString(e.Qxs),
             IsNewRecord: e.Yxs
         };
-        const l = o && !ModelManager_1.ModelManager.LordGymModel.GetLordGymHasRead(o) && ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(o);
+        const l = o && !ModelManager_1.ModelManager.LordGymModel.GetLordGymHasRead(o) && ModelManager_1
+            .ModelManager.LordGymModel.GetLordGymIsUnLock(o);
         ItemRewardController_1.ItemRewardController.OpenExploreRewardViewNew({
             ConfigId: ItemRewardDefine_1.LORD_GYM_RESULT,
             IsSuccess: !0,
@@ -268,7 +287,8 @@ class LordGymController extends ControllerBase_1.ControllerBase {
             IsTimeDownCloseView: !1,
             IsClickedCloseView: !0,
             OnClickedCallback: () => {
-                ModelManager_1.ModelManager.LordGymModel.EntryChallengeId = e, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()
+                ModelManager_1.ModelManager.LordGymModel.EntryChallengeId = e, ControllerHolder_1
+                    .ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()
             }
         }] : [t, {
             ButtonTextId: "Text_GymReturnToWorld_Text",
@@ -276,13 +296,16 @@ class LordGymController extends ControllerBase_1.ControllerBase {
             IsTimeDownCloseView: !1,
             IsClickedCloseView: !0,
             OnClickedCallback: () => {
-                ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
+                ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController
+                    .LeaveInstanceDungeon()
             }
         }]
     }
     static IsInEntranceEntity() {
         var e = ModelManager_1.ModelManager.LordGymModel.EntranceEntityId;
-        return !e || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e))?.IsInit || (e.Entity?.GetComponent(133)?.IsInInteractRange ?? !1)
+        return !e || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e))
+            ?.IsInit || (e.Entity?.GetComponent(133)
+                ?.IsInInteractRange ?? !1)
     }
     static CreateLordModelByEntranceId() {
         var e = UiSceneManager_1.UiSceneManager.GetLordSkeletalHandle();
@@ -292,8 +315,10 @@ class LordGymController extends ControllerBase_1.ControllerBase {
         if (UiSceneManager_1.UiSceneManager.GetLordSkeletalHandle()) {
             const s = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceConfig(a);
             var e = s.MeshId;
-            const _ = UiSceneManager_1.UiSceneManager.GetLordSkeletalHandle().Model;
-            var r = _.CheckGetComponent(0).ModelConfigId;
+            const _ = UiSceneManager_1.UiSceneManager.GetLordSkeletalHandle()
+                .Model;
+            var r = _.CheckGetComponent(0)
+                .ModelConfigId;
             if (r !== e) {
                 const c = _.CheckGetComponent(10),
                     u = _.CheckGetComponent(2),
@@ -303,7 +328,8 @@ class LordGymController extends ControllerBase_1.ControllerBase {
                     t = s.LordIdleMaterialController,
                     i = s.LordStartMaterialController,
                     o = [C];
-                StringUtils_1.StringUtils.IsBlank(r) || o.push(r), StringUtils_1.StringUtils.IsBlank(t) || o.push(t), StringUtils_1.StringUtils.IsBlank(i) || o.push(i);
+                StringUtils_1.StringUtils.IsBlank(r) || o.push(r), StringUtils_1.StringUtils.IsBlank(t) || o
+                    .push(t), StringUtils_1.StringUtils.IsBlank(i) || o.push(i);
                 const M = new CustomPromise_1.CustomPromise;
                 u?.LoadModelByModelId(e, !0, () => {
                     M.SetResult();
@@ -313,17 +339,35 @@ class LordGymController extends ControllerBase_1.ControllerBase {
                         i = e.CacheScale,
                         o = e.CacheTransform;
                     var n = s.Location,
-                        n = (r ? r.Set(n[0], n[1], n[2]) : (r = new UE.Vector(n[0], n[1], n[2]), e.CacheLocation = r), s.Rotator),
-                        n = (t ? (t.Pitch = n[0], t.Yaw = n[1], t.Roll = n[2]) : (t = new UE.Rotator(n[0], n[1], n[2]), e.CacheRotator = t), s.Zoom),
-                        n = (i ? i.Set(n[0], n[1], n[2]) : (i = new UE.Vector(n[0], n[1], n[2]), e.CacheScale = i), o ? (o.SetLocation(r), o.SetRotation(t.Quaternion()), o.SetScale3D(i)) : (o = new UE.Transform(t, r, i), e.CacheTransform = o), m.SetAllMeshComponentRelativeTransform(o, !1, void 0, !1), u?.GetLoadedResource(C));
-                    n || Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "[LordGym] 道馆界面待机动画预加载失败"), c.PlayAnimation(n, !0), l && this.PlayLordModelMaterialAnimationByEntranceId(a, _, u, d)
+                        n = (r ? r.Set(n[0], n[1], n[2]) : (r = new UE.Vector(n[0], n[1], n[2]), e
+                            .CacheLocation = r), s.Rotator),
+                        n = (t ? (t.Pitch = n[0], t.Yaw = n[1], t.Roll = n[2]) : (t = new UE.Rotator(n[
+                            0], n[1], n[2]), e.CacheRotator = t), s.Zoom),
+                        n = (i ? i.Set(n[0], n[1], n[2]) : (i = new UE.Vector(n[0], n[1], n[2]), e
+                                .CacheScale = i), o ? (o.SetLocation(r), o.SetRotation(t.Quaternion()),
+                                o.SetScale3D(i)) : (o = new UE.Transform(t, r, i), e.CacheTransform =
+                            o), m.SetAllMeshComponentRelativeTransform(o, !1, void 0, !1), u
+                            ?.GetLoadedResource(C));
+                    n || Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43,
+                            "[LordGym] 道馆界面待机动画预加载失败"), c.PlayAnimation(n, !0), l && this
+                        .PlayLordModelMaterialAnimationByEntranceId(a, _, u, d)
                 }, o), await M.Promise
             }
         }
     }
     static PlayLordModelMaterialAnimationByEntranceId(e, r, t, i = !0, o = !1) {
         var n, a;
-        UiSceneManager_1.UiSceneManager.GetLordSkeletalHandle() && (i && AudioSystem_1.AudioSystem.PostEvent(LordGymDefine_1.LORD_GYM_THIRD_AUDIO_BOSS), e = (i = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceConfig(e)).LordStartMaterialController, a = i.LordChangeMaterialController, n = i.LordIdleMaterialController, o = o && !StringUtils_1.StringUtils.IsBlank(e) ? e : a, e = UiSceneManager_1.UiSceneManager.GetLordSkeletalHandle(), a = r ?? e.Model, r = t ?? a.CheckGetComponent(2), e = a.CheckGetComponent(5), StringUtils_1.StringUtils.IsBlank(o) || (t = r.GetLoadedResource(o)) && (i.IsGroup ? e?.AddRenderingMaterialGroup(t) : e?.AddRenderingMaterialByData(t)), StringUtils_1.StringUtils.IsBlank(n) || (a = r.GetLoadedResource(n)) && (i.IsGroup ? e?.AddRenderingMaterialGroup(a) : e?.AddRenderingMaterialByData(a)))
+        UiSceneManager_1.UiSceneManager.GetLordSkeletalHandle() && (i && AudioSystem_1.AudioSystem.PostEvent(
+                LordGymDefine_1.LORD_GYM_THIRD_AUDIO_BOSS), e = (i = ConfigManager_1.ConfigManager
+                .LordGymConfig.GetLordGymEntranceConfig(e))
+            .LordStartMaterialController, a = i.LordChangeMaterialController, n = i
+            .LordIdleMaterialController, o = o && !StringUtils_1.StringUtils.IsBlank(e) ? e : a, e =
+            UiSceneManager_1.UiSceneManager.GetLordSkeletalHandle(), a = r ?? e.Model, r = t ?? a
+            .CheckGetComponent(2), e = a.CheckGetComponent(5), StringUtils_1.StringUtils.IsBlank(o) || (t =
+                r.GetLoadedResource(o)) && (i.IsGroup ? e?.AddRenderingMaterialGroup(t) : e
+                ?.AddRenderingMaterialByData(t)), StringUtils_1.StringUtils.IsBlank(n) || (a = r
+                .GetLoadedResource(n)) && (i.IsGroup ? e?.AddRenderingMaterialGroup(a) : e
+                ?.AddRenderingMaterialByData(a)))
     }
     static IsInLordGymDungeon() {
         var e = ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon;
@@ -331,25 +375,28 @@ class LordGymController extends ControllerBase_1.ControllerBase {
     }
     static IsInLordGymThird5Dungeon() {
         const r = ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon;
-        return 48 === r?.InstSubType && (LordGymEntranceSetAll_1.configLordGymEntranceSetAll.GetConfigList()?.find(e => e.DungeonId === r.Id))?.Id === LordGymDefine_1.THIRD5_VIES_PARAM
+        return 48 === r?.InstSubType && (LordGymEntranceSetAll_1.configLordGymEntranceSetAll.GetConfigList()
+                ?.find(e => e.DungeonId === r.Id))
+            ?.Id === LordGymDefine_1.THIRD5_VIES_PARAM
     }
     static ClearChallengeFailViewDelay() {
         void 0 !== this.VDg && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.VDg), this.VDg = void 0)
     }
 }
-exports.LordGymController = LordGymController, (_a = LordGymController).VDg = void 0, LordGymController.$5e = () => {
-    ModelManager_1.ModelManager.LordGymModel?.InitNewLordGymEntranceIdRecord(), _a.LordGymInfoRequest()
-}, LordGymController.FWe = () => {
-    _a.IsInLordGymDungeon() && _a.EnterLordGymDungeon()
-}, LordGymController.PSi = e => {
-    ModelManager_1.ModelManager.LordGymModel.FirstUnLockLordGym = e.jxs
-}, LordGymController.EK0 = e => {
-    ModelManager_1.ModelManager.LordGymModel.UpdateLordGymGroupInfos(e.D60)
-}, LordGymController.xSi = e => {
-    var r = ModelManager_1.ModelManager.LordGymModel,
-        t = r.IsDeadInChallenge,
-        i = (r.IsDeadInChallenge = !1, e.Jxs.y7n),
-        o = (r.LordGymRecord.set(i, e.Jxs), r.IsCurrentChallengeFromGuide);
-    r.IsCurrentChallengeFromGuide = !1, e.Mws ? _a.DK0(e, i, o) : _a.TK0(e, o, t)
-};
+exports.LordGymController = LordGymController, (_a = LordGymController)
+    .VDg = void 0, LordGymController.$5e = () => {
+        ModelManager_1.ModelManager.LordGymModel?.InitNewLordGymEntranceIdRecord(), _a.LordGymInfoRequest()
+    }, LordGymController.FWe = () => {
+        _a.IsInLordGymDungeon() && _a.EnterLordGymDungeon()
+    }, LordGymController.PSi = e => {
+        ModelManager_1.ModelManager.LordGymModel.FirstUnLockLordGym = e.jxs
+    }, LordGymController.EK0 = e => {
+        ModelManager_1.ModelManager.LordGymModel.UpdateLordGymGroupInfos(e.D60)
+    }, LordGymController.xSi = e => {
+        var r = ModelManager_1.ModelManager.LordGymModel,
+            t = r.IsDeadInChallenge,
+            i = (r.IsDeadInChallenge = !1, e.Jxs.y7n),
+            o = (r.LordGymRecord.set(i, e.Jxs), r.IsCurrentChallengeFromGuide);
+        r.IsCurrentChallengeFromGuide = !1, e.Mws ? _a.DK0(e, i, o) : _a.TK0(e, o, t)
+    };
 //# sourceMappingURL=LordGymController.js.map

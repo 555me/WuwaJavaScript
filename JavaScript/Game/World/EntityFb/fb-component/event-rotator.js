@@ -12,14 +12,17 @@ class EventRotator {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsEventRotator(t, s) {
-        return (s || new EventRotator).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new EventRotator)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEventRotator(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new EventRotator).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new EventRotator)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     startActions(t, s) {
         var r = this.bb.__offset(this.bb_pos, 4);
-        return r ? (s || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (s || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     startActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +30,8 @@ class EventRotator {
     }
     endActions(t, s) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (s || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (s || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     endActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -62,7 +66,8 @@ class EventRotator {
         return t.endObject()
     }
     static createEventRotator(t, s, r) {
-        return EventRotator.startEventRotator(t), EventRotator.addStartActions(t, s), EventRotator.addEndActions(t, r), EventRotator.endEventRotator(t)
+        return EventRotator.startEventRotator(t), EventRotator.addStartActions(t, s), EventRotator.addEndActions(t,
+            r), EventRotator.endEventRotator(t)
     }
 }
 exports.EventRotator = EventRotator;

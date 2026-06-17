@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.LevelRangeDebugDrawModel = exports.LevelRangeDrawVolumeCache = exports.LevelRangeDrawData = exports.LevelRangeTreeReferenceData = void 0;
+        value: !0
+    }), exports.LevelRangeDebugDrawModel = exports.LevelRangeDrawVolumeCache = exports.LevelRangeDrawData = exports
+    .LevelRangeTreeReferenceData = void 0;
 const ModelBase_1 = require("../../../Core/Framework/ModelBase");
 class LevelRangeTreeReferenceData {
     constructor() {
@@ -23,7 +24,9 @@ class LevelRangeDrawVolumeCache {
 exports.LevelRangeDrawVolumeCache = LevelRangeDrawVolumeCache;
 class LevelRangeDebugDrawModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.DrawDataMap = void 0, this.DrawMode = 0, this.DrawRemainTime = 0, this.QuestReferenceDataMap = void 0, this.LevelPlayReferenceDataMap = void 0, this.DrawVolumeCache = void 0
+        super(...arguments), this.DrawDataMap = void 0, this.DrawMode = 0, this.DrawRemainTime = 0, this
+            .QuestReferenceDataMap = void 0, this.LevelPlayReferenceDataMap = void 0, this.DrawVolumeCache =
+            void 0
     }
 }
 exports.LevelRangeDebugDrawModel = LevelRangeDebugDrawModel;

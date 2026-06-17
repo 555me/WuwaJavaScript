@@ -11,10 +11,12 @@ class MontageId {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsMontageId(t, e) {
-        return (e || new MontageId).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new MontageId)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMontageId(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new MontageId).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new MontageId)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     montageId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class MontageId {
         return t.endObject()
     }
     static createMontageId(t, e, s) {
-        return MontageId.startMontageId(t), MontageId.addMontageId(t, e), MontageId.addIsAbp(t, s), MontageId.endMontageId(t)
+        return MontageId.startMontageId(t), MontageId.addMontageId(t, e), MontageId.addIsAbp(t, s), MontageId
+            .endMontageId(t)
     }
 }
 exports.MontageId = MontageId;

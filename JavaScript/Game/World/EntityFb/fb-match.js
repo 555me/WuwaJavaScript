@@ -5,19 +5,19 @@ Object.defineProperty(exports, "__esModule", {
 var match_phantom_role_js_1 = require("./fb-match/match-phantom-role.js"),
     match_player_role_js_1 = (Object.defineProperty(exports, "MatchPhantomRole", {
         enumerable: !0,
-        get: function() {
+        get: function () {
             return match_phantom_role_js_1.MatchPhantomRole
         }
     }), require("./fb-match/match-player-role.js")),
     union_match_role_option_js_1 = (Object.defineProperty(exports, "MatchPlayerRole", {
         enumerable: !0,
-        get: function() {
+        get: function () {
             return match_player_role_js_1.MatchPlayerRole
         }
     }), require("./fb-match/union-match-role-option.js"));
 Object.defineProperty(exports, "UnionMatchRoleOption", {
     enumerable: !0,
-    get: function() {
+    get: function () {
         return union_match_role_option_js_1.UnionMatchRoleOption
     }
 });

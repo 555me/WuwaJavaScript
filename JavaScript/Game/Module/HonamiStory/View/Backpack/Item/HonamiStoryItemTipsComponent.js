@@ -14,7 +14,9 @@ const UE = require("ue"),
     HonamiStoryTipsPropertyItem_1 = require("./HonamiStoryTipsPropertyItem");
 class HonamiStoryItemTipsComponent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.Ihm = void 0, this.jlo = void 0, this.vId = () => new HonamiStoryTipsPropertyItem_1.HonamiStoryTipsPropertyItem, this.yId = () => new HonamiStoryTipsPropertyItem_1.HonamiStoryTipsTextItem
+        super(...arguments), this.SPe = void 0, this.Ihm = void 0, this.jlo = void 0, this.vId = () =>
+            new HonamiStoryTipsPropertyItem_1.HonamiStoryTipsPropertyItem, this.yId = () =>
+            new HonamiStoryTipsPropertyItem_1.HonamiStoryTipsTextItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -47,7 +49,20 @@ class HonamiStoryItemTipsComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(14).SetUIActive(!1), this.GetItem(15).SetUIActive(!1), this.GetItem(17).SetUIActive(!1), this.GetItem(18).SetUIActive(!1), this.GetItem(20).SetUIActive(!1), this.GetItem(21).SetUIActive(!1), this.GetExtendToggle(6).RootUIComp.SetUIActive(!1), this.GetItem(24)?.SetUIActive(!1), this.GetItem(23)?.SetUIActive(!1), this.Ihm = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9), this.vId), this.jlo = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(11), this.yId), this.GetRootItem().SetPivot(new UE.Vector2D(.5, .5)), this.GetRootItem().SetAnchorOffset(new UE.Vector2D(0, 0))
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(14)
+            .SetUIActive(!1), this.GetItem(15)
+            .SetUIActive(!1), this.GetItem(17)
+            .SetUIActive(!1), this.GetItem(18)
+            .SetUIActive(!1), this.GetItem(20)
+            .SetUIActive(!1), this.GetItem(21)
+            .SetUIActive(!1), this.GetExtendToggle(6)
+            .RootUIComp.SetUIActive(!1), this.GetItem(24)
+            ?.SetUIActive(!1), this.GetItem(23)
+            ?.SetUIActive(!1), this.Ihm = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9), this
+            .vId), this.jlo = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(11), this.yId), this
+            .GetRootItem()
+            .SetPivot(new UE.Vector2D(.5, .5)), this.GetRootItem()
+            .SetAnchorOffset(new UE.Vector2D(0, 0))
     }
     OnBeforeShow() {
         this.bco()
@@ -64,11 +79,16 @@ class HonamiStoryItemTipsComponent extends UiPanelBase_1.UiPanelBase {
         if (i) {
             var t = i.Name,
                 t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t), i.AttributesDescription),
-                t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), t), this.GetItem(7).SetUIActive(!1), 1 === i.ItemType ? "SP_TipsTypeIcon1" : "SP_TipsTypeIcon2"),
+                t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), t), this.GetItem(7)
+                    .SetUIActive(!1), 1 === i.ItemType ? "SP_TipsTypeIcon1" : "SP_TipsTypeIcon2"),
                 t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t),
-                t = (this.SetSpriteByPath(t, this.GetSprite(2), !1), HonamiStoryDefine_1.honamiItemTypeMap.get(i.ItemType) ?? ""),
-                t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t), ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryQuality(i.QualityId)),
-                t = (this.SetSpriteByPath(t.Bg, this.GetSprite(1), !1), this.GetText(5).SetText("" + i.SellPrice), this.SetItemIcon(this.GetTexture(22), i.Id), ModelManager_1.ModelManager.HonamiStoryModel.GetItemData(e.IncId));
+                t = (this.SetSpriteByPath(t, this.GetSprite(2), !1), HonamiStoryDefine_1.honamiItemTypeMap.get(i
+                    .ItemType) ?? ""),
+                t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t), ConfigManager_1.ConfigManager
+                    .HonamiStoryConfig.GetHonamiStoryQuality(i.QualityId)),
+                t = (this.SetSpriteByPath(t.Bg, this.GetSprite(1), !1), this.GetText(5)
+                    .SetText("" + i.SellPrice), this.SetItemIcon(this.GetTexture(22), i.Id), ModelManager_1
+                    .ModelManager.HonamiStoryModel.GetItemData(e.IncId));
             if (t && 2 !== t.GetItemType()) {
                 i = ModelManager_1.ModelManager.HonamiStoryModel.GetItemData(e.IncId);
                 if (i) {

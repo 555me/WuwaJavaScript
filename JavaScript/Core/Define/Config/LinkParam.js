@@ -18,37 +18,47 @@ class LinkParam {
         return GameUtils_1.GameUtils.ConvertToArray(this.instidlistLength(), this.instidlist, this)
     }
     get LinkBuffRoleMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.linkbuffrolemapLength(), this.linkbuffrolemapKey, this.linkbuffrolemapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.linkbuffrolemapLength(), this.linkbuffrolemapKey, this
+            .linkbuffrolemapValue, this)
     }
     linkbuffrolemapKey(t) {
-        return this.linkbuffrolemap(t)?.key()
+        return this.linkbuffrolemap(t)
+            ?.key()
     }
     linkbuffrolemapValue(t) {
-        return this.linkbuffrolemap(t)?.value()
+        return this.linkbuffrolemap(t)
+            ?.value()
     }
     get ChangeGenderMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.changegendermapLength(), this.changegendermapKey, this.changegendermapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.changegendermapLength(), this.changegendermapKey, this
+            .changegendermapValue, this)
     }
     changegendermapKey(t) {
-        return this.changegendermap(t)?.key()
+        return this.changegendermap(t)
+            ?.key()
     }
     changegendermapValue(t) {
-        return this.changegendermap(t)?.value()
+        return this.changegendermap(t)
+            ?.value()
     }
     get MorphModelIdMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.morphmodelidmapLength(), this.morphmodelidmapKey, this.morphmodelidmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.morphmodelidmapLength(), this.morphmodelidmapKey, this
+            .morphmodelidmapValue, this)
     }
     morphmodelidmapKey(t) {
-        return this.morphmodelidmap(t)?.key()
+        return this.morphmodelidmap(t)
+            ?.key()
     }
     morphmodelidmapValue(t) {
-        return this.morphmodelidmap(t)?.value()
+        return this.morphmodelidmap(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsLinkParam(t, i) {
-        return (i || new LinkParam).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new LinkParam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -67,7 +77,9 @@ class LinkParam {
     }
     instsubtypelistArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetInstidlistAt(t) {
         return this.instidlist(t)
@@ -82,14 +94,17 @@ class LinkParam {
     }
     instidlistArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetLinkbuffrolemapAt(t, i) {
         return this.linkbuffrolemap(t)
     }
     linkbuffrolemap(t, i) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     linkbuffrolemapLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -100,7 +115,8 @@ class LinkParam {
     }
     changegendermap(t, i) {
         var s = this.J7.__offset(this.z7, 12);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     changegendermapLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -111,7 +127,8 @@ class LinkParam {
     }
     morphmodelidmap(t, i) {
         var s = this.J7.__offset(this.z7, 14);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     morphmodelidmapLength() {
         var t = this.J7.__offset(this.z7, 14);

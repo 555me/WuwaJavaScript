@@ -8,9 +8,10 @@ const UE = require("ue"),
     PhonographNewMusicItem_1 = require("../Component/PhonographNewMusicItem");
 class PhonographNewMusicView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.GenericLayout = void 0, this.yUc = void 0, this.OnCreateItem = () => new PhonographNewMusicItem_1.PhonographNewMusicItem, this.OnBtnMask = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.GenericLayout = void 0, this.yUc = void 0, this.OnCreateItem = () =>
+            new PhonographNewMusicItem_1.PhonographNewMusicItem, this.OnBtnMask = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,7 +23,9 @@ class PhonographNewMusicView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.yUc = this.OpenParam, this.yUc && (this.GenericLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.OnCreateItem), await this.GenericLayout.RefreshByDataAsync(this.yUc.UnlockMusicList, !0))
+        this.yUc = this.OpenParam, this.yUc && (this.GenericLayout = new GenericLayout_1.GenericLayout(this
+            .GetVerticalLayout(1), this.OnCreateItem), await this.GenericLayout.RefreshByDataAsync(this
+            .yUc.UnlockMusicList, !0))
     }
     OnBeforeDestroy() {
         this.yUc?.CloseCallback?.()

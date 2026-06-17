@@ -8,7 +8,8 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
 class UiCameraTargetTypeUiSceneInfr extends UiCameraTargetTypeBase_1.UiCameraTargetTypeBase {
     GetTargetActor() {}
     GetTargetBodyKey() {
-        var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigById(ModelManager_1.ModelManager.InfrastructureModel.InteractingRoadId);
+        var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigById(ModelManager_1.ModelManager
+            .InfrastructureModel.InteractingRoadId);
         if (e) return e.BodyCameraSettingsName
     }
     GetTargetSkeletalMesh() {}

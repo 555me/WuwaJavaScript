@@ -35,7 +35,8 @@ class HonamiStoryQuestFinishView extends UiViewBase_1.UiViewBase {
                 r = this.GetText(1),
                 i = i.Config;
             let e = "";
-            e = 1 !== i.TaskType ? (r?.SetRichText(!1), t) : (r?.SetRichText(!0), StringUtils_1.StringUtils.Format(HonamiStoryDefine_1.RICHTXT_QUEST, t)), r?.SetText(e)
+            e = 1 !== i.TaskType ? (r?.SetRichText(!1), t) : (r?.SetRichText(!0), StringUtils_1.StringUtils
+                .Format(HonamiStoryDefine_1.RICHTXT_QUEST, t)), r?.SetText(e)
         }
     }
 }

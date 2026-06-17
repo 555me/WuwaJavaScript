@@ -12,10 +12,13 @@ class MediumItemGridWarningPanelComponent extends MediumItemGridComponent_1.Medi
         return "UiItem_RoleComOccupy"
     }
     async OnBeforeStartAsync() {
-        this.wYe = new CommonWarningItem_1.CommonWarningItem, await this.wYe.CreateByActorAsync(this.GetRootItem().GetOwner())
+        this.wYe = new CommonWarningItem_1.CommonWarningItem, await this.wYe.CreateByActorAsync(this
+            .GetRootItem()
+            .GetOwner())
     }
     OnRefresh(e) {
-        e ? (e.IconPath && this.wYe?.SetWarningIcon(e.IconPath), this.wYe?.SetIconVisible(void 0 !== e.IconPath), this.wYe?.SetShowText(e.TipText), this.SetActive(!0)) : this.SetActive(!1)
+        e ? (e.IconPath && this.wYe?.SetWarningIcon(e.IconPath), this.wYe?.SetIconVisible(void 0 !== e
+            .IconPath), this.wYe?.SetShowText(e.TipText), this.SetActive(!0)) : this.SetActive(!1)
     }
 }
 exports.MediumItemGridWarningPanelComponent = MediumItemGridWarningPanelComponent;

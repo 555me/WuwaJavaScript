@@ -11,10 +11,12 @@ class InteractiveComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsInteractiveComponent(t, e) {
-        return (e || new InteractiveComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new InteractiveComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInteractiveComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new InteractiveComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new InteractiveComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class InteractiveComponent {
         return t.endObject()
     }
     static createInteractiveComponent(t, e, n, i) {
-        return InteractiveComponent.startInteractiveComponent(t), InteractiveComponent.addDisabled(t, e), InteractiveComponent.addContent(t, n), InteractiveComponent.addIcon(t, i), InteractiveComponent.endInteractiveComponent(t)
+        return InteractiveComponent.startInteractiveComponent(t), InteractiveComponent.addDisabled(t, e),
+            InteractiveComponent.addContent(t, n), InteractiveComponent.addIcon(t, i), InteractiveComponent
+            .endInteractiveComponent(t)
     }
 }
 exports.InteractiveComponent = InteractiveComponent;

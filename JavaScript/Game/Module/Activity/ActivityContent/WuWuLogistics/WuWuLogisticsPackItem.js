@@ -37,12 +37,19 @@ class WuWuLogisticsPackItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.NTt = e
     }
     SetPackToggleInteractive(e) {
-        this.GetExtendToggle(0)?.SetSelfInteractive(e)
+        this.GetExtendToggle(0)
+            ?.SetSelfInteractive(e)
     }
     Refresh(e, t, i) {
         this.AQo = e, this.SetToggleSelect(t);
-        e = ConfigManager_1.ConfigManager.WuWuLogisticsConfig.GetTaskPackageById(this.AQo), e && this.GetText(5)?.ShowTextNew(e.Title), t = "SP_TurntableNormal_Index0" + this.AQo, e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), this.SetSpriteByPath(e, this.GetSprite(4), !1), this.Anp(), this.PlaySequencePurely(), t = ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController.GetActivityData(), e = t?.TargetPackChildTaskHasReceiveReward(this.AQo) || t?.TargetPackHasReceiveReward(this.AQo);
-        this.GetItem(9)?.SetUIActive(e)
+        e = ConfigManager_1.ConfigManager.WuWuLogisticsConfig.GetTaskPackageById(this.AQo), e && this.GetText(5)
+            ?.ShowTextNew(e.Title), t = "SP_TurntableNormal_Index0" + this.AQo, e = ConfigManager_1
+            .ConfigManager.UiResourceConfig.GetResourcePath(t), this.SetSpriteByPath(e, this.GetSprite(4), !1),
+            this.Anp(), this.PlaySequencePurely(), t = ActivityControllerHolder_1.ActivityControllerHolder
+            .WuWuLogisticsActivityController.GetActivityData(), e = t?.TargetPackChildTaskHasReceiveReward(this
+                .AQo) || t?.TargetPackHasReceiveReward(this.AQo);
+        this.GetItem(9)
+            ?.SetUIActive(e)
     }
     Anp() {
         var e = this.GetItem(1),
@@ -51,9 +58,13 @@ class WuWuLogisticsPackItem extends GridProxyAbstract_1.GridProxyAbstract {
             r = this.GetTexture(8),
             s = this.GetSprite(7),
             o = this.GetItem(6),
-            h = (e?.SetUIActive(!1), t?.SetUIActive(!1), i?.SetUIActive(!1), r?.SetUIActive(!1), s?.SetUIActive(!1), o?.SetUIActive(!1), ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController.ActivityId),
+            h = (e?.SetUIActive(!1), t?.SetUIActive(!1), i?.SetUIActive(!1), r?.SetUIActive(!1), s?.SetUIActive(
+                    !1), o?.SetUIActive(!1), ActivityControllerHolder_1.ActivityControllerHolder
+                .WuWuLogisticsActivityController.ActivityId),
             h = ModelManager_1.ModelManager.ActivityModel.GetActivityById(h);
-        h && h.GetTaskPackById(this.AQo) && (h.TargetPackIsFullyRewarded(this.AQo) ? (i?.SetUIActive(!0), o?.SetUIActive(!0), s?.SetUIActive(!0)) : h.IsPackUnlocked(this.AQo) ? (t?.SetUIActive(!0), o?.SetUIActive(!1)) : (o?.SetUIActive(!0), e?.SetUIActive(!0), r?.SetUIActive(!0)))
+        h && h.GetTaskPackById(this.AQo) && (h.TargetPackIsFullyRewarded(this.AQo) ? (i?.SetUIActive(!0), o
+            ?.SetUIActive(!0), s?.SetUIActive(!0)) : h.IsPackUnlocked(this.AQo) ? (t?.SetUIActive(!0), o
+            ?.SetUIActive(!1)) : (o?.SetUIActive(!0), e?.SetUIActive(!0), r?.SetUIActive(!0)))
     }
     OnSelected(e) {
         this.SetToggleSelect(!0)
@@ -62,7 +73,8 @@ class WuWuLogisticsPackItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.SetToggleSelect(!1)
     }
     SetToggleSelect(e) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(e ? 1 : 0, !1);
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(e ? 1 : 0, !1);
         var t = this.GetSprite(4),
             i = t.changeColor;
         t.SetChangeColor(e, i)

@@ -13,10 +13,12 @@ class EntityStateAudioComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEntityStateAudioComponent(t, e) {
-        return (e || new EntityStateAudioComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EntityStateAudioComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityStateAudioComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityStateAudioComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityStateAudioComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -36,7 +38,8 @@ class EntityStateAudioComponent {
     }
     config(t, e) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (e || new entity_state_audio_config_js_1.EntityStateAudioConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new entity_state_audio_config_js_1.EntityStateAudioConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     configLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -72,7 +75,10 @@ class EntityStateAudioComponent {
         return t.endObject()
     }
     static createEntityStateAudioComponent(t, e, i, n, o, s) {
-        return EntityStateAudioComponent.startEntityStateAudioComponent(t), EntityStateAudioComponent.addDisabled(t, e), EntityStateAudioComponent.addAkEventTypeType(t, i), EntityStateAudioComponent.addAkEventType(t, n), EntityStateAudioComponent.addAudioRangeType(t, o), EntityStateAudioComponent.addConfig(t, s), EntityStateAudioComponent.endEntityStateAudioComponent(t)
+        return EntityStateAudioComponent.startEntityStateAudioComponent(t), EntityStateAudioComponent.addDisabled(t,
+                e), EntityStateAudioComponent.addAkEventTypeType(t, i), EntityStateAudioComponent.addAkEventType(t,
+                n), EntityStateAudioComponent.addAudioRangeType(t, o), EntityStateAudioComponent.addConfig(t, s),
+            EntityStateAudioComponent.endEntityStateAudioComponent(t)
     }
 }
 exports.EntityStateAudioComponent = EntityStateAudioComponent;

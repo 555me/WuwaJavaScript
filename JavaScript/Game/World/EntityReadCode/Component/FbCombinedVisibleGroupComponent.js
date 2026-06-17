@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCombinedVisibleGroupComponent = void 0;
 class FbCombinedVisibleGroupComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.g5h = !1, this.f5h = void 0, this.p5h = !1, this.v5h = !1, this.V1h = !1, this.j1h = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.g5h = !1, this.f5h = void 0, this.p5h = !1, this
+            .v5h = !1, this.V1h = !1, this.j1h = void 0
     }
     static Create(t) {
         if (t) return new FbCombinedVisibleGroupComponent(t)

@@ -10,12 +10,13 @@ const UE = require("ue"),
     CollectBadgeItem_1 = require("./CollectBadgeItem");
 class CollectBadgeGroupItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this._Dt = 0, this.rtu = void 0, this.CallbackClickBadge = void 0, this.CallbackCanChange = void 0, this.otu = () => {
-            var t = new CollectBadgeItem_1.CollectBadgeItem;
-            return t.CallbackClickBadge = this.ntu, t.CallbackCanChange = this.stu, t
-        }, this.ntu = t => {
-            this.CallbackClickBadge && 0 < this._Dt && this.CallbackClickBadge(t, this)
-        }, this.stu = (t, e) => !!(this.CallbackCanChange && 0 < this._Dt) && this.CallbackCanChange(t, e)
+        super(...arguments), this._Dt = 0, this.rtu = void 0, this.CallbackClickBadge = void 0, this
+            .CallbackCanChange = void 0, this.otu = () => {
+                var t = new CollectBadgeItem_1.CollectBadgeItem;
+                return t.CallbackClickBadge = this.ntu, t.CallbackCanChange = this.stu, t
+            }, this.ntu = t => {
+                this.CallbackClickBadge && 0 < this._Dt && this.CallbackClickBadge(t, this)
+            }, this.stu = (t, e) => !!(this.CallbackCanChange && 0 < this._Dt) && this.CallbackCanChange(t, e)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

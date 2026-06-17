@@ -11,7 +11,9 @@ const UE = require("ue"),
 class RoguelikeBossChallengeDebuffItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.CurrentData = void 0, this.$pt = void 0, this.Lg0 = () => {
-            this.CurrentData && UiManager_1.UiManager.OpenView("RoguelikeBossChallengeBuffDetailView", [this.CurrentData.BossId, this.CurrentData.Id])
+            this.CurrentData && UiManager_1.UiManager.OpenView("RoguelikeBossChallengeBuffDetailView", [this
+                .CurrentData.BossId, this.CurrentData.Id
+            ])
         }
     }
     OnRegisterComponent() {
@@ -33,10 +35,14 @@ class RoguelikeBossChallengeDebuffItem extends GridProxyAbstract_1.GridProxyAbst
     Refresh(e, i, t) {
         this.CurrentData = e;
         var s = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerBuffConfig(e.Id);
-        s && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s.Name), this.Pqe(s), this.SetTextureByPath(s.Icon, this.GetTexture(1)), this.GetItem(4).SetUIActive(e.IsNew), this.GetItem(6).SetUIActive(e.IsActive))
+        s && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s.Name), this.Pqe(s), this.SetTextureByPath(s
+                .Icon, this.GetTexture(1)), this.GetItem(4)
+            .SetUIActive(e.IsNew), this.GetItem(6)
+            .SetUIActive(e.IsActive))
     }
     SetNewTipsVisible(e) {
-        this.GetItem(4).SetUIActive(e)
+        this.GetItem(4)
+            .SetUIActive(e)
     }
     IsCurrentBossBuff(e) {
         return this.CurrentData?.BossId === e

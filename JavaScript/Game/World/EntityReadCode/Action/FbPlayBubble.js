@@ -14,7 +14,8 @@ class FbPlayBubble {
         return this.a_h || (this.a_h = !0, this.I9o = this.FbDataInternal.entityId()), this.I9o
     }
     get Flow() {
-        return this.F_h || (this.F_h = !0, this.N_h = FbBubbleIndex_1.FbBubbleIndex.Create(this.FbDataInternal.flow())), this.N_h
+        return this.F_h || (this.F_h = !0, this.N_h = FbBubbleIndex_1.FbBubbleIndex.Create(this.FbDataInternal
+        .flow())), this.N_h
     }
 }
 exports.FbPlayBubble = FbPlayBubble;

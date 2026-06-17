@@ -11,10 +11,12 @@ class ExitOrbitalCamera {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsExitOrbitalCamera(t, r) {
-        return (r || new ExitOrbitalCamera).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ExitOrbitalCamera)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsExitOrbitalCamera(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ExitOrbitalCamera).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ExitOrbitalCamera)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startExitOrbitalCamera(t) {
         t.startObject(0)

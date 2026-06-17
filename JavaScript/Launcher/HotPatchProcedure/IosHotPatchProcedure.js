@@ -10,7 +10,10 @@ class IosHotPatchProcedure extends MobileHotPatchProcedure_1.MobileHotPatchProce
         super(e, o)
     }
     async DownloadFiles(e, ...o) {
-        return BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && this.UpdateSize && 0n < this.UpdateSize && await this.ViewMgr?.ShowDialog(!1, "DownloadTitle", "FirstDownloadTip", void 0, void 0, "ConfirmText", LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this.UpdateSize)), super.DownloadFiles(e, ...o)
+        return BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && this.UpdateSize &&
+            0n < this.UpdateSize && await this.ViewMgr?.ShowDialog(!1, "DownloadTitle", "FirstDownloadTip",
+                void 0, void 0, "ConfirmText", LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this
+                    .UpdateSize)), super.DownloadFiles(e, ...o)
     }
 }
 exports.IosHotPatchProcedure = IosHotPatchProcedure;

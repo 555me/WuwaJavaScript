@@ -11,7 +11,9 @@ class FishingNormalTechNodeRedDot extends RedDotBase_1.RedDotBase {
         return "FishingNormalTech"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnFishingTechNodeRefresh, EventDefine_1.EEventName.OnFishingTechNodeRedDotRefresh]
+        return [EventDefine_1.EEventName.OnFishingTechNodeRefresh, EventDefine_1.EEventName
+            .OnFishingTechNodeRedDotRefresh
+        ]
     }
     OnCheck(e) {
         var n = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(e);

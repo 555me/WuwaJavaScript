@@ -11,10 +11,12 @@ class CompareFishingBoatState {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCompareFishingBoatState(t, i) {
-        return (i || new CompareFishingBoatState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CompareFishingBoatState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCompareFishingBoatState(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareFishingBoatState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareFishingBoatState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CompareFishingBoatState {
         return t.endObject()
     }
     static createCompareFishingBoatState(t, i, a, e) {
-        return CompareFishingBoatState.startCompareFishingBoatState(t), CompareFishingBoatState.addType(t, i), CompareFishingBoatState.addIsStop(t, a), CompareFishingBoatState.addFishingPort(t, e), CompareFishingBoatState.endCompareFishingBoatState(t)
+        return CompareFishingBoatState.startCompareFishingBoatState(t), CompareFishingBoatState.addType(t, i),
+            CompareFishingBoatState.addIsStop(t, a), CompareFishingBoatState.addFishingPort(t, e),
+            CompareFishingBoatState.endCompareFishingBoatState(t)
     }
 }
 exports.CompareFishingBoatState = CompareFishingBoatState;

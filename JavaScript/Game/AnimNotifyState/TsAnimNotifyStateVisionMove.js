@@ -16,11 +16,15 @@ class TsAnimNotifyStateVisionMove extends UE.KuroAnimNotifyState {
     K2_NotifyBegin(t, e, i) {
         this.Init();
         t = t.GetOwner();
-        return !!UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.BP_BASEVISION) && (this.Velocity.FromUeVector(this.移动速度), !0)
+        return !!UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines
+            .BP_BASEVISION) && (this.Velocity.FromUeVector(this.移动速度), !0)
     }
     K2_NotifyTick(t, e, i) {
         var t = t.GetOwner();
-        return !!UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.BP_BASEVISION) && !!(t = EntitySystem_1.EntitySystem.GetComponent(t.EntityId, 3))?.Valid && (t.AddActorLocalOffset(this.Velocity.Multiply(i, this.TmpVector).ToUeVector(), "TsAnimNotifyStateVisionMove", !0), !0)
+        return !!UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines
+                .BP_BASEVISION) && !!(t = EntitySystem_1.EntitySystem.GetComponent(t.EntityId, 3))
+            ?.Valid && (t.AddActorLocalOffset(this.Velocity.Multiply(i, this.TmpVector)
+                .ToUeVector(), "TsAnimNotifyStateVisionMove", !0), !0)
     }
     Init() {
         this.Velocity = Vector_1.Vector.Create(), this.TmpVector = Vector_1.Vector.Create()

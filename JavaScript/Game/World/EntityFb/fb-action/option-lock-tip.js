@@ -11,10 +11,12 @@ class OptionLockTip {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsOptionLockTip(t, i) {
-        return (i || new OptionLockTip).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new OptionLockTip)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOptionLockTip(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OptionLockTip).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OptionLockTip)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     tidAppendText(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class OptionLockTip {
         return t.endObject()
     }
     static createOptionLockTip(t, i, s, e, o) {
-        return OptionLockTip.startOptionLockTip(t), OptionLockTip.addTidAppendText(t, i), OptionLockTip.addTidHintText(t, s), OptionLockTip.addAppendTextId(t, e), OptionLockTip.addHintTextId(t, o), OptionLockTip.endOptionLockTip(t)
+        return OptionLockTip.startOptionLockTip(t), OptionLockTip.addTidAppendText(t, i), OptionLockTip
+            .addTidHintText(t, s), OptionLockTip.addAppendTextId(t, e), OptionLockTip.addHintTextId(t, o),
+            OptionLockTip.endOptionLockTip(t)
     }
 }
 exports.OptionLockTip = OptionLockTip;

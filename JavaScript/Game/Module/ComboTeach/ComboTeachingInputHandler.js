@@ -14,7 +14,10 @@ class ComboTeachingInputHandler {
         return 1
     }
     GetInputFilter() {
-        return this.InputFilter || (this.InputFilter = new InputFilter_1.InputFilter([InputEnums_1.EInputAction.攻击, InputEnums_1.EInputAction.大招, InputEnums_1.EInputAction.跳跃, InputEnums_1.EInputAction.闪避, InputEnums_1.EInputAction.技能1, InputEnums_1.EInputAction.瞄准], void 0, void 0, void 0)), this.InputFilter
+        return this.InputFilter || (this.InputFilter = new InputFilter_1.InputFilter([InputEnums_1.EInputAction.攻击,
+            InputEnums_1.EInputAction.大招, InputEnums_1.EInputAction.跳跃, InputEnums_1.EInputAction.闪避,
+            InputEnums_1.EInputAction.技能1, InputEnums_1.EInputAction.瞄准
+        ], void 0, void 0, void 0)), this.InputFilter
     }
     HandlePressEvent(e, n) {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComboTeachingPress, e, n)

@@ -7,9 +7,11 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
 class MonsterHandBookFilter extends CommonFilter_1.CommonFilter {
     constructor() {
         super(...arguments), this.eDt = e => {
-            return (ConfigManager_1.ConfigManager.HandBookConfig?.GetMonsterHandBookConfigById(e))?.Type ?? 0
+            return (ConfigManager_1.ConfigManager.HandBookConfig?.GetMonsterHandBookConfigById(e))
+                ?.Type ?? 0
         }, this.tDt = e => {
-            return (ConfigManager_1.ConfigManager.HandBookConfig?.GetMonsterHandBookConfigById(e))?.Classification ?? 0
+            return (ConfigManager_1.ConfigManager.HandBookConfig?.GetMonsterHandBookConfigById(e))
+                ?.Classification ?? 0
         }
     }
     OnInitFilterMap() {

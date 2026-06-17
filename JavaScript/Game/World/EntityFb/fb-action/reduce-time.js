@@ -12,10 +12,12 @@ class ReduceTime {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsReduceTime(e, t) {
-        return (t || new ReduceTime).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ReduceTime)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsReduceTime(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ReduceTime).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ReduceTime)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,8 @@ class ReduceTime {
         return e.endObject()
     }
     static createReduceTime(e, t, i, r, s) {
-        return ReduceTime.startReduceTime(e), ReduceTime.addType(e, t), ReduceTime.addTime(e, i), ReduceTime.addVarForTimeType(e, r), ReduceTime.addVarForTime(e, s), ReduceTime.endReduceTime(e)
+        return ReduceTime.startReduceTime(e), ReduceTime.addType(e, t), ReduceTime.addTime(e, i), ReduceTime
+            .addVarForTimeType(e, r), ReduceTime.addVarForTime(e, s), ReduceTime.endReduceTime(e)
     }
 }
 exports.ReduceTime = ReduceTime;

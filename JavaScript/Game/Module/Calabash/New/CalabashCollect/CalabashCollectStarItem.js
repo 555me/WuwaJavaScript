@@ -11,7 +11,8 @@ class CalabashCollectStarItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, r) {
-        this.GetItem(0)?.SetUIActive(t)
+        this.GetItem(0)
+            ?.SetUIActive(t)
     }
 }
 exports.CalabashCollectStarItem = CalabashCollectStarItem;

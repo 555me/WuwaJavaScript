@@ -122,7 +122,8 @@ class Activity {
         return GameUtils_1.GameUtils.ConvertToArray(this.arealistLength(), this.arealist, this)
     }
     get DownLoadSubPackageList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.downloadsubpackagelistLength(), this.downloadsubpackagelist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.downloadsubpackagelistLength(), this
+            .downloadsubpackagelist, this)
     }
     get AreaTips() {
         return this.areatips()
@@ -140,7 +141,8 @@ class Activity {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsActivity(t, i) {
-        return (i || new Activity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new Activity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -193,7 +195,8 @@ class Activity {
     preopentext(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     showunlocktip() {
         var t = this.J7.__offset(this.z7, 30);
@@ -212,7 +215,9 @@ class Activity {
     }
     preshowguidequestArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     ifshowquestlefttime() {
         var t = this.J7.__offset(this.z7, 34);
@@ -225,12 +230,14 @@ class Activity {
     tabresource(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     tabresource2(t) {
         var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetTabtextureAt(t) {
         return this.tabtexture(t)
@@ -238,7 +245,8 @@ class Activity {
     tabtexture(t, i) {
         var s = this.J7.__offset(this.z7, 42),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     tabtextureLength() {
         var t = this.J7.__offset(this.z7, 42);
@@ -247,27 +255,32 @@ class Activity {
     name(t) {
         var i = this.J7.__offset(this.z7, 44),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     title(t) {
         var i = this.J7.__offset(this.z7, 46),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     desctheme(t) {
         var i = this.J7.__offset(this.z7, 48),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     desc(t) {
         var i = this.J7.__offset(this.z7, 50),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bgresource(t) {
         var i = this.J7.__offset(this.z7, 52),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     previewdrop() {
         var t = this.J7.__offset(this.z7, 54);
@@ -284,12 +297,14 @@ class Activity {
     descthemeicon(t) {
         var i = this.J7.__offset(this.z7, 60),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     tabtagicon(t) {
         var i = this.J7.__offset(this.z7, 62),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     filtertabtype() {
         var t = this.J7.__offset(this.z7, 64);
@@ -306,7 +321,8 @@ class Activity {
     typepicicon(t) {
         var i = this.J7.__offset(this.z7, 70),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     showtabtypeid() {
         var t = this.J7.__offset(this.z7, 72);
@@ -325,7 +341,9 @@ class Activity {
     }
     showacttypeidsArray() {
         var t = this.J7.__offset(this.z7, 74);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     timeshowid() {
         var t = this.J7.__offset(this.z7, 76);
@@ -344,7 +362,9 @@ class Activity {
     }
     arealistArray() {
         var t = this.J7.__offset(this.z7, 78);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDownloadsubpackagelistAt(t) {
         return this.downloadsubpackagelist(t)
@@ -359,12 +379,15 @@ class Activity {
     }
     downloadsubpackagelistArray() {
         var t = this.J7.__offset(this.z7, 80);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     areatips(t) {
         var i = this.J7.__offset(this.z7, 82),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     hidetabsidebar() {
         var t = this.J7.__offset(this.z7, 84);

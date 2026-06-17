@@ -12,10 +12,12 @@ class NearbyTrackingComponent {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsNearbyTrackingComponent(t, n) {
-        return (n || new NearbyTrackingComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new NearbyTrackingComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNearbyTrackingComponent(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new NearbyTrackingComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new NearbyTrackingComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -66,7 +68,10 @@ class NearbyTrackingComponent {
         return t.endObject()
     }
     static createNearbyTrackingComponent(t, n, e, i, r, a, s) {
-        return NearbyTrackingComponent.startNearbyTrackingComponent(t), NearbyTrackingComponent.addDisabled(t, n), NearbyTrackingComponent.addIsEnable(t, e), NearbyTrackingComponent.addIsEnableWhileUnlock(t, i), NearbyTrackingComponent.addIsEnbaleWhileHoming(t, r), NearbyTrackingComponent.addTrackingTypeType(t, a), NearbyTrackingComponent.addTrackingType(t, s), NearbyTrackingComponent.endNearbyTrackingComponent(t)
+        return NearbyTrackingComponent.startNearbyTrackingComponent(t), NearbyTrackingComponent.addDisabled(t, n),
+            NearbyTrackingComponent.addIsEnable(t, e), NearbyTrackingComponent.addIsEnableWhileUnlock(t, i),
+            NearbyTrackingComponent.addIsEnbaleWhileHoming(t, r), NearbyTrackingComponent.addTrackingTypeType(t, a),
+            NearbyTrackingComponent.addTrackingType(t, s), NearbyTrackingComponent.endNearbyTrackingComponent(t)
     }
 }
 exports.NearbyTrackingComponent = NearbyTrackingComponent;

@@ -13,10 +13,12 @@ class OpenSplineMove {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsOpenSplineMove(t, e) {
-        return (e || new OpenSplineMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new OpenSplineMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOpenSplineMove(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new OpenSplineMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new OpenSplineMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -67,7 +69,9 @@ class OpenSplineMove {
         return t.endObject()
     }
     static createOpenSplineMove(t, e, i, n, s, r, p) {
-        return OpenSplineMove.startOpenSplineMove(t), OpenSplineMove.addType(t, e), OpenSplineMove.addTargetType(t, i), OpenSplineMove.addTarget(t, n), OpenSplineMove.addSplineEntityId(t, s), OpenSplineMove.addPatternType(t, r), OpenSplineMove.addPattern(t, p), OpenSplineMove.endOpenSplineMove(t)
+        return OpenSplineMove.startOpenSplineMove(t), OpenSplineMove.addType(t, e), OpenSplineMove.addTargetType(t,
+                i), OpenSplineMove.addTarget(t, n), OpenSplineMove.addSplineEntityId(t, s), OpenSplineMove
+            .addPatternType(t, r), OpenSplineMove.addPattern(t, p), OpenSplineMove.endOpenSplineMove(t)
     }
 }
 exports.OpenSplineMove = OpenSplineMove;

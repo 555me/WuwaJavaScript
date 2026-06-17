@@ -11,10 +11,12 @@ class BvbBurnBuffTimeUpData {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBvbBurnBuffTimeUpData(t, e) {
-        return (e || new BvbBurnBuffTimeUpData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BvbBurnBuffTimeUpData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbBurnBuffTimeUpData(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbBurnBuffTimeUpData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbBurnBuffTimeUpData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BvbBurnBuffTimeUpData {
         return t.endObject()
     }
     static createBvbBurnBuffTimeUpData(t, e) {
-        return BvbBurnBuffTimeUpData.startBvbBurnBuffTimeUpData(t), BvbBurnBuffTimeUpData.addType(t, e), BvbBurnBuffTimeUpData.endBvbBurnBuffTimeUpData(t)
+        return BvbBurnBuffTimeUpData.startBvbBurnBuffTimeUpData(t), BvbBurnBuffTimeUpData.addType(t, e),
+            BvbBurnBuffTimeUpData.endBvbBurnBuffTimeUpData(t)
     }
 }
 exports.BvbBurnBuffTimeUpData = BvbBurnBuffTimeUpData;

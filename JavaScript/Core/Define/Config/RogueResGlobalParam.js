@@ -17,25 +17,32 @@ class RogueResGlobalParam {
         return GameUtils_1.GameUtils.ConvertToArray(this.eventstartseqtypeLength(), this.eventstartseqtype, this)
     }
     get EventStartSpineType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.eventstartspinetypeLength(), this.eventstartspinetype, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.eventstartspinetypeLength(), this.eventstartspinetype,
+            this)
     }
     get GridTakeTipsEventType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.gridtaketipseventtypeLength(), this.gridtaketipseventtype, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.gridtaketipseventtypeLength(), this.gridtaketipseventtype,
+            this)
     }
     get GridTakeSpineEventType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.gridtakespineeventtypeLength(), this.gridtakespineeventtype, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.gridtakespineeventtypeLength(), this
+            .gridtakespineeventtype, this)
     }
     get EventDisappearEventType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.eventdisappeareventtypeLength(), this.eventdisappeareventtype, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.eventdisappeareventtypeLength(), this
+            .eventdisappeareventtype, this)
     }
     get ShowMoodChangeEventType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.showmoodchangeeventtypeLength(), this.showmoodchangeeventtype, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.showmoodchangeeventtypeLength(), this
+            .showmoodchangeeventtype, this)
     }
     get ShowLvChangeEventType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.showlvchangeeventtypeLength(), this.showlvchangeeventtype, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.showlvchangeeventtypeLength(), this.showlvchangeeventtype,
+            this)
     }
     get ShowCurrencyChangeEventType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.showcurrencychangeeventtypeLength(), this.showcurrencychangeeventtype, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.showcurrencychangeeventtypeLength(), this
+            .showcurrencychangeeventtype, this)
     }
     get FocusTime() {
         return this.focustime()
@@ -59,7 +66,8 @@ class RogueResGlobalParam {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRogueResGlobalParam(t, e) {
-        return (e || new RogueResGlobalParam).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RogueResGlobalParam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -78,7 +86,9 @@ class RogueResGlobalParam {
     }
     limitedrolesArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEventstartseqtypeAt(t) {
         return this.eventstartseqtype(t)
@@ -93,7 +103,9 @@ class RogueResGlobalParam {
     }
     eventstartseqtypeArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEventstartspinetypeAt(t) {
         return this.eventstartspinetype(t)
@@ -108,7 +120,9 @@ class RogueResGlobalParam {
     }
     eventstartspinetypeArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetGridtaketipseventtypeAt(t) {
         return this.gridtaketipseventtype(t)
@@ -123,7 +137,9 @@ class RogueResGlobalParam {
     }
     gridtaketipseventtypeArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetGridtakespineeventtypeAt(t) {
         return this.gridtakespineeventtype(t)
@@ -138,7 +154,9 @@ class RogueResGlobalParam {
     }
     gridtakespineeventtypeArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEventdisappeareventtypeAt(t) {
         return this.eventdisappeareventtype(t)
@@ -153,7 +171,9 @@ class RogueResGlobalParam {
     }
     eventdisappeareventtypeArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShowmoodchangeeventtypeAt(t) {
         return this.showmoodchangeeventtype(t)
@@ -168,7 +188,9 @@ class RogueResGlobalParam {
     }
     showmoodchangeeventtypeArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShowlvchangeeventtypeAt(t) {
         return this.showlvchangeeventtype(t)
@@ -183,7 +205,9 @@ class RogueResGlobalParam {
     }
     showlvchangeeventtypeArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShowcurrencychangeeventtypeAt(t) {
         return this.showcurrencychangeeventtype(t)
@@ -198,7 +222,9 @@ class RogueResGlobalParam {
     }
     showcurrencychangeeventtypeArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     focustime() {
         var t = this.J7.__offset(this.z7, 24);
@@ -210,7 +236,8 @@ class RogueResGlobalParam {
     mainhelpimagedesc(t, e) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, e) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     mainhelpimagedescLength() {
         var t = this.J7.__offset(this.z7, 26);
@@ -222,7 +249,8 @@ class RogueResGlobalParam {
     mainhelpimagefig(t, e) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, e) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     mainhelpimagefigLength() {
         var t = this.J7.__offset(this.z7, 28);
@@ -231,7 +259,8 @@ class RogueResGlobalParam {
     mainhelpruledesc(t) {
         var e = this.J7.__offset(this.z7, 30),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     gridvalidrangetolerance() {
         var t = this.J7.__offset(this.z7, 32);

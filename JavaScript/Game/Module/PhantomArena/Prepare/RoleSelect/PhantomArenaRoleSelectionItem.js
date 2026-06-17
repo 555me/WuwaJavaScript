@@ -7,7 +7,8 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     LoopScrollSmallItemGrid_1 = require("../../../Common/SmallItemGrid/LoopScrollSmallItemGrid");
 class PhantomArenaRoleSelectionItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
     OnRefresh(e, o, r) {
-        var a = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(e.CardRoleId).RoleConfigId,
+        var a = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(e.CardRoleId)
+            .RoleConfigId,
             t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a),
             a = {
                 Type: 2,

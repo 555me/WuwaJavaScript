@@ -11,10 +11,12 @@ class VisionSkillReady {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsVisionSkillReady(i, t) {
-        return (t || new VisionSkillReady).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new VisionSkillReady)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsVisionSkillReady(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VisionSkillReady).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VisionSkillReady)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class VisionSkillReady {
         return i.endObject()
     }
     static createVisionSkillReady(i, t) {
-        return VisionSkillReady.startVisionSkillReady(i), VisionSkillReady.addType(i, t), VisionSkillReady.endVisionSkillReady(i)
+        return VisionSkillReady.startVisionSkillReady(i), VisionSkillReady.addType(i, t), VisionSkillReady
+            .endVisionSkillReady(i)
     }
 }
 exports.VisionSkillReady = VisionSkillReady;

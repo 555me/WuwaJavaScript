@@ -14,7 +14,8 @@ class FbAudioVehicleFeature {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get AudioConfigs() {
-        return this.Oq_ || (this.Oq_ = !0, this.Gq_ = FbVehicleAudioConfig_1.FbVehicleAudioConfig.Create(this.FbDataInternal.audioConfigs())), this.Gq_
+        return this.Oq_ || (this.Oq_ = !0, this.Gq_ = FbVehicleAudioConfig_1.FbVehicleAudioConfig.Create(this
+            .FbDataInternal.audioConfigs())), this.Gq_
     }
 }
 exports.FbAudioVehicleFeature = FbAudioVehicleFeature;

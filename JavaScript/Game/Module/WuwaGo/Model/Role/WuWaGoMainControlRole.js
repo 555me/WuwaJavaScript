@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const WuWaGoRole_1 = require("./WuWaGoRole");
 class WuWaGoMainControlRole extends WuWaGoRole_1.WuWaGoRole {
     constructor(o, e) {
-        super("AircraftSoldiers", o, e), this.Actionable = !0, this.MoveAbility = !0, this.IsAcceptingInput = !1, this.DeathCount = 0
+        super("AircraftSoldiers", o, e), this.Actionable = !0, this.MoveAbility = !0, this.IsAcceptingInput = !
+            1, this.DeathCount = 0
     }
 }
 exports.WuWaGoMainControlRole = WuWaGoMainControlRole;

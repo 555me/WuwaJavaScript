@@ -9,9 +9,10 @@ const UE = require("ue"),
     ActivityButtonItem_1 = require("../../../UniversalComponents/Functional/ActivityButtonItem");
 class TaskItemBase extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(t) {
-        super(), this.ActivityBaseData = t, this.RewardScrollView = void 0, this.ButtonItem = void 0, this.RewardButtonItem = void 0, this.TaskData = void 0, this.sGe = () => {
-            return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
-        }, this.OnClickedButton = () => {}, this.OnClickedRewardButton = () => {}
+        super(), this.ActivityBaseData = t, this.RewardScrollView = void 0, this.ButtonItem = void 0, this
+            .RewardButtonItem = void 0, this.TaskData = void 0, this.sGe = () => {
+                return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
+            }, this.OnClickedButton = () => {}, this.OnClickedRewardButton = () => {}
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,11 +28,16 @@ class TaskItemBase extends GridProxyAbstract_1.GridProxyAbstract {
     }
     async OnBeforeStartAsync() {
         var t = this.GetItem(4),
-            t = (this.ButtonItem = new ActivityButtonItem_1.ActivityButtonItem, await this.ButtonItem.CreateByActorAsync(t.GetOwner()), this.ButtonItem.SetFunction(this.OnClickedButton), this.GetItem(7));
-        this.RewardButtonItem = new ActivityButtonItem_1.ActivityButtonItem, await this.RewardButtonItem.CreateByActorAsync(t.GetOwner()), this.RewardButtonItem.SetFunction(this.OnClickedRewardButton)
+            t = (this.ButtonItem = new ActivityButtonItem_1.ActivityButtonItem, await this.ButtonItem
+                .CreateByActorAsync(t.GetOwner()), this.ButtonItem.SetFunction(this.OnClickedButton), this
+                .GetItem(7));
+        this.RewardButtonItem = new ActivityButtonItem_1.ActivityButtonItem, await this.RewardButtonItem
+            .CreateByActorAsync(t.GetOwner()), this.RewardButtonItem.SetFunction(this.OnClickedRewardButton)
     }
     OnStart() {
-        this.RewardScrollView = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.sGe), this.ButtonItem.SetLocalTextNew("MapTravelJump_Text"), this.RewardButtonItem.SetLocalTextNew("MapTravelGetReward_Text")
+        this.RewardScrollView = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.sGe), this
+            .ButtonItem.SetLocalTextNew("MapTravelJump_Text"), this.RewardButtonItem.SetLocalTextNew(
+                "MapTravelGetReward_Text")
     }
     Refresh(t) {
         this.TaskData = t

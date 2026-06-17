@@ -9,9 +9,10 @@ const UE = require("ue"),
     numTagId = -328548082;
 class SpecialEnergyBarKeLaiTaUltra extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.qdt = 0, this.S4l = [], this.M4l = [], this.bst = void 0, this.p2a = 0, this.Yjl = !1, this.E4l = t => {
-            this.dbl(t)
-        }
+        super(...arguments), this.qdt = 0, this.S4l = [], this.M4l = [], this.bst = void 0, this.p2a = 0, this
+            .Yjl = !1, this.E4l = t => {
+                this.dbl(t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,7 +41,8 @@ class SpecialEnergyBarKeLaiTaUltra extends SpecialEnergyBarBase_1.SpecialEnergyB
         t.push(this.LoadEffects()), t.push(this.InitKeyItem(this.GetItem(0))), await Promise.all(t)
     }
     OnStart() {
-        for (let t = 0; t < NUM; t++) this.S4l.push(this.GetItem(1 + t)), this.M4l.push(this.GetItem(5 + t)), this.InitTweenAnim(11 + t);
+        for (let t = 0; t < NUM; t++) this.S4l.push(this.GetItem(1 + t)), this.M4l.push(this.GetItem(5 + t)),
+            this.InitTweenAnim(11 + t);
         this.InitTweenAnim(15), this.dbl(-1, !0)
     }
     AddEvents() {
@@ -74,13 +76,16 @@ class SpecialEnergyBarKeLaiTaUltra extends SpecialEnergyBarBase_1.SpecialEnergyB
         return this.qdt >= NUM
     }
     Tick(t) {
-        super.Tick(t), this.bst && this.BuffComponent?.GetBuffByHandle(this.p2a) || this.tst(), this.bst && this.zjl(this.bst.GetRemainDuration() < this.Config.ExtraFloatParams[0])
+        super.Tick(t), this.bst && this.BuffComponent?.GetBuffByHandle(this.p2a) || this.tst(), this.bst && this
+            .zjl(this.bst.GetRemainDuration() < this.Config.ExtraFloatParams[0])
     }
     tst() {
-        this.Config?.BuffId ? (this.bst = this.BuffComponent?.GetBuffById(this.Config.BuffId), this.p2a = this.bst?.Handle ?? 0) : (this.bst = void 0, this.p2a = 0)
+        this.Config?.BuffId ? (this.bst = this.BuffComponent?.GetBuffById(this.Config.BuffId), this.p2a = this
+            .bst?.Handle ?? 0) : (this.bst = void 0, this.p2a = 0)
     }
     zjl(t) {
-        t !== this.Yjl && ((this.Yjl = t) ? this.PlayTweenAnim(15) : (this.StopTweenAnim(15), this.GetItem(16)?.SetAlpha(1)))
+        t !== this.Yjl && ((this.Yjl = t) ? this.PlayTweenAnim(15) : (this.StopTweenAnim(15), this.GetItem(16)
+            ?.SetAlpha(1)))
     }
 }
 exports.SpecialEnergyBarKeLaiTaUltra = SpecialEnergyBarKeLaiTaUltra;

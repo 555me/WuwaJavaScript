@@ -11,7 +11,8 @@ const UE = require("ue"),
     VisionIdentifyItem_1 = require("./VisionIdentifyItem");
 class LevelUpIdentifyComponent extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.Layout = void 0, this.IHi = void 0, this.THi = void 0, this.LHi = void 0, this.sGe = () => new VisionIdentifyItem_1.VisionIdentifyItem, this.IHi = e
+        super(), this.Layout = void 0, this.IHi = void 0, this.THi = void 0, this.LHi = void 0, this.sGe = () =>
+            new VisionIdentifyItem_1.VisionIdentifyItem, this.IHi = e
     }
     async Init(e) {
         this.THi = e, await this.CreateByActorAsync(this.IHi.GetOwner(), void 0)
@@ -23,7 +24,8 @@ class LevelUpIdentifyComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Layout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.sGe), this.GetItem(1).SetUIActive(!1)
+        this.Layout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.sGe), this.GetItem(1)
+            .SetUIActive(!1)
     }
     async PlayUpdateAnimation(e) {
         await this.LHi?.Promise;
@@ -31,7 +33,8 @@ class LevelUpIdentifyComponent extends UiPanelBase_1.UiPanelBase {
         const i = [],
             s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionIdentifyAnimationTime();
         e.forEach(e => {
-            e = this.Layout.GetLayoutItemByKey(e).PlaySequenceAndUpdate(t, s);
+            e = this.Layout.GetLayoutItemByKey(e)
+                .PlaySequenceAndUpdate(t, s);
             i.push(e), t += s
         }), await Promise.all(i)
     }

@@ -11,10 +11,12 @@ class SpecifyRoleWeaponLevel {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSpecifyRoleWeaponLevel(e, t) {
-        return (t || new SpecifyRoleWeaponLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SpecifyRoleWeaponLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSpecifyRoleWeaponLevel(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SpecifyRoleWeaponLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SpecifyRoleWeaponLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class SpecifyRoleWeaponLevel {
         return e.endObject()
     }
     static createSpecifyRoleWeaponLevel(e, t, i, s, o) {
-        return SpecifyRoleWeaponLevel.startSpecifyRoleWeaponLevel(e), SpecifyRoleWeaponLevel.addType(e, t), SpecifyRoleWeaponLevel.addIndex(e, i), SpecifyRoleWeaponLevel.addCompare(e, s), SpecifyRoleWeaponLevel.addLevel(e, o), SpecifyRoleWeaponLevel.endSpecifyRoleWeaponLevel(e)
+        return SpecifyRoleWeaponLevel.startSpecifyRoleWeaponLevel(e), SpecifyRoleWeaponLevel.addType(e, t),
+            SpecifyRoleWeaponLevel.addIndex(e, i), SpecifyRoleWeaponLevel.addCompare(e, s), SpecifyRoleWeaponLevel
+            .addLevel(e, o), SpecifyRoleWeaponLevel.endSpecifyRoleWeaponLevel(e)
     }
 }
 exports.SpecifyRoleWeaponLevel = SpecifyRoleWeaponLevel;

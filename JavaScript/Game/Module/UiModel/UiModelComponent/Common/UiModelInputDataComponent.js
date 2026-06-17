@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, o, n) {
+var __decorate = this && this.__decorate || function (e, t, o, n) {
     var i, p = arguments.length,
         s = p < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, o, n);
     else
-        for (var r = e.length - 1; 0 <= r; r--)(i = e[r]) && (s = (p < 3 ? i(s) : 3 < p ? i(t, o, s) : i(t, o)) || s);
+        for (var r = e.length - 1; 0 <= r; r--)(i = e[r]) && (s = (p < 3 ? i(s) : 3 < p ? i(t, o, s) : i(t, o)) ||
+            s);
     return 3 < p && s && Object.defineProperty(t, o, s), s
 };
 Object.defineProperty(exports, "__esModule", {
@@ -27,5 +28,6 @@ let UiModelInputDataComponent = class UiModelInputDataComponent extends UiModelC
         this.cb0[e] = t
     }
 };
-UiModelInputDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(44)], UiModelInputDataComponent), exports.UiModelInputDataComponent = UiModelInputDataComponent;
+UiModelInputDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(44)],
+    UiModelInputDataComponent), exports.UiModelInputDataComponent = UiModelInputDataComponent;
 //# sourceMappingURL=UiModelInputDataComponent.js.map

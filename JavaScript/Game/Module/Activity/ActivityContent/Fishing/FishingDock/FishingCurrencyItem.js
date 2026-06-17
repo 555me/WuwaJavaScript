@@ -8,7 +8,8 @@ const UE = require("ue"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
-    CharacterAttributeTypes_1 = require("../../../../../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes"),
+    CharacterAttributeTypes_1 = require(
+        "../../../../../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes"),
     UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase"),
     HelpController_1 = require("../../../../Help/HelpController"),
     FishingDefine_1 = require("../FishingDefine");
@@ -21,7 +22,8 @@ class FishingCurrencyItem extends UiPanelBase_1.UiPanelBase {
         }, this._k_ = () => {
             this.RefreshItem();
             var e = ModelManager_1.ModelManager.FishingModel.GetShipData();
-            e.AddAttributeListener(CharacterAttributeTypes_1.EAttributeId.Proto_Life, this.NIc), e.AddAttributeListener(CharacterAttributeTypes_1.EAttributeId.l5n, this.NIc)
+            e.AddAttributeListener(CharacterAttributeTypes_1.EAttributeId.Proto_Life, this.NIc), e
+                .AddAttributeListener(CharacterAttributeTypes_1.EAttributeId.l5n, this.NIc)
         }
     }
     OnRegisterComponent() {
@@ -40,18 +42,26 @@ class FishingCurrencyItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.cU_ = new UiPanelBase_1.UiPanelBase, await this.cU_.CreateThenShowByResourceIdAsync("PnlNavigationMainCostTip", this.RootItem)
+        this.cU_ = new UiPanelBase_1.UiPanelBase, await this.cU_.CreateThenShowByResourceIdAsync(
+            "PnlNavigationMainCostTip", this.RootItem)
     }
     OnStart() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FishingShipDataRefresh, this._k_), this.GetTexture(0)?.SetUIActive(!1), this.GetButton(2)?.RootUIComp.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1), this.GetItem(8)?.SetUIActive(!1);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FishingShipDataRefresh, this._k_), this
+            .GetTexture(0)
+            ?.SetUIActive(!1), this.GetButton(2)
+            ?.RootUIComp.SetUIActive(!1), this.GetItem(5)
+            ?.SetUIActive(!1), this.GetItem(8)
+            ?.SetUIActive(!1);
         var e = this.GetSprite(7),
-            t = (e.SetUIActive(!0), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_FightHp"));
+            t = (e.SetUIActive(!0), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                "SP_FightHp"));
         this.SetSpriteByPath(t, e, !1)
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FishingShipDataRefresh, this._k_);
         var e = ModelManager_1.ModelManager.FishingModel.GetShipData();
-        e.RemoveAttributeListener(CharacterAttributeTypes_1.EAttributeId.Proto_Life, this.NIc), e.RemoveAttributeListener(CharacterAttributeTypes_1.EAttributeId.l5n, this.NIc)
+        e.RemoveAttributeListener(CharacterAttributeTypes_1.EAttributeId.Proto_Life, this.NIc), e
+            .RemoveAttributeListener(CharacterAttributeTypes_1.EAttributeId.l5n, this.NIc)
     }
     OnBeforeShow() {
         this.RefreshItem()
@@ -60,7 +70,9 @@ class FishingCurrencyItem extends UiPanelBase_1.UiPanelBase {
         var e = ModelManager_1.ModelManager.FishingModel.GetShipData(),
             t = e.GetCurrentHp(),
             e = e.GetMaxHp(),
-            e = (this.GetText(1).SetText(t + "/" + e), CommonParamById_1.configCommonParamById.GetIntConfig("FishingLowFixTips") ?? 0);
+            e = (this.GetText(1)
+                .SetText(t + "/" + e), CommonParamById_1.configCommonParamById.GetIntConfig(
+                "FishingLowFixTips") ?? 0);
         this.cU_?.SetUiActive(t < e)
     }
 }

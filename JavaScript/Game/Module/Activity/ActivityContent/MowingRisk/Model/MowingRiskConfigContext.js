@@ -3,13 +3,15 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MowingRiskConfigContext = void 0;
 const RiskHarvestArtifactById_1 = require("../../../../../../Core/Define/ConfigQuery/RiskHarvestArtifactById"),
-    RiskHarvestBuffGroupByActivityId_1 = require("../../../../../../Core/Define/ConfigQuery/RiskHarvestBuffGroupByActivityId"),
+    RiskHarvestBuffGroupByActivityId_1 = require(
+        "../../../../../../Core/Define/ConfigQuery/RiskHarvestBuffGroupByActivityId"),
     RiskHarvestBuffGroupById_1 = require("../../../../../../Core/Define/ConfigQuery/RiskHarvestBuffGroupById"),
     RiskHarvestInstAll_1 = require("../../../../../../Core/Define/ConfigQuery/RiskHarvestInstAll"),
     RiskHarvestInstByActivityId_1 = require("../../../../../../Core/Define/ConfigQuery/RiskHarvestInstByActivityId"),
     RiskHarvestInstById_1 = require("../../../../../../Core/Define/ConfigQuery/RiskHarvestInstById"),
     RiskHarvestInstByInstanceID_1 = require("../../../../../../Core/Define/ConfigQuery/RiskHarvestInstByInstanceID"),
-    RiskHarvestScoreRewardByActivityId_1 = require("../../../../../../Core/Define/ConfigQuery/RiskHarvestScoreRewardByActivityId"),
+    RiskHarvestScoreRewardByActivityId_1 = require(
+        "../../../../../../Core/Define/ConfigQuery/RiskHarvestScoreRewardByActivityId"),
     LocalStorage_1 = require("../../../../../Common/LocalStorage"),
     LocalStorageDefine_1 = require("../../../../../Common/LocalStorageDefine"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
@@ -34,7 +36,8 @@ class MowingRiskConfigContext {
     Dispose() {}
     GetBuffHexColorById(e) {
         e = RiskHarvestBuffGroupById_1.configRiskHarvestBuffGroupById.GetConfig(e);
-        return void 0 === e ? "FFFFFFFF" : type2QualityData.get(e.BuffType)?.HexColor ?? "FFFFFFFF"
+        return void 0 === e ? "FFFFFFFF" : type2QualityData.get(e.BuffType)
+            ?.HexColor ?? "FFFFFFFF"
     }
     GetBuffNameTextIdById(e) {
         e = RiskHarvestBuffGroupById_1.configRiskHarvestBuffGroupById.GetConfig(e);
@@ -56,30 +59,38 @@ class MowingRiskConfigContext {
         e = RiskHarvestBuffGroupById_1.configRiskHarvestBuffGroupById.GetConfig(e);
         if (void 0 !== e) {
             e = type2QualityData.get(e.BuffType);
-            if (void 0 !== e) return ConfigManager_1.ConfigManager.CommonConfig?.GetItemQualityById(e.CfgQualityInfoId)
+            if (void 0 !== e) return ConfigManager_1.ConfigManager.CommonConfig?.GetItemQualityById(e
+                .CfgQualityInfoId)
         }
     }
     GetBuffQualityPathById(e) {
-        return this.GetBuffQualityInfoById(e)?.MediumItemGridQualitySpritePath ?? ""
+        return this.GetBuffQualityInfoById(e)
+            ?.MediumItemGridQualitySpritePath ?? ""
     }
     GetNewBuffNameHexColorById(e) {
-        return this.GetBuffQualityInfoById(e)?.TextColor ?? "FFFFFFFF"
+        return this.GetBuffQualityInfoById(e)
+            ?.TextColor ?? "FFFFFFFF"
     }
     GetNewBuffQualityTexPathById(e) {
-        return this.GetBuffQualityInfoById(e)?.TextureAcquireBg ?? ""
+        return this.GetBuffQualityInfoById(e)
+            ?.TextureAcquireBg ?? ""
     }
     GetNewBuffQualityFlowTexPathById(e) {
-        return this.GetBuffQualityInfoById(e)?.TextureAcquireFlow ?? ""
+        return this.GetBuffQualityInfoById(e)
+            ?.TextureAcquireFlow ?? ""
     }
     IsNewBuffGoldenById(e) {
-        return 5 === this.GetBuffQualityInfoById(e)?.Id
+        return 5 === this.GetBuffQualityInfoById(e)
+            ?.Id
     }
     GetBuffIntroduceBackgroundPath(e) {
         var e = RiskHarvestBuffGroupById_1.configRiskHarvestBuffGroupById.GetConfig(e);
-        return void 0 === e || void 0 === (e = type2QualityData.get(e.BuffType)) ? "" : (e = e.BackgroundResource, ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e))
+        return void 0 === e || void 0 === (e = type2QualityData.get(e.BuffType)) ? "" : (e = e.BackgroundResource,
+            ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e))
     }
     GetBuffMaxCountByArtifactId(e) {
-        return RiskHarvestArtifactById_1.configRiskHarvestArtifactById.GetConfig(e)?.BasicBuffGroup.at(-1) ?? 0
+        return RiskHarvestArtifactById_1.configRiskHarvestArtifactById.GetConfig(e)
+            ?.BasicBuffGroup.at(-1) ?? 0
     }
     GetProgressLevel(e, t) {
         e = this.GetArtifactConfig(e);
@@ -93,20 +104,24 @@ class MowingRiskConfigContext {
     }
     GetProgressOverallPercentage(e, t) {
         var r = this.GetArtifactConfig(e);
-        return r ? (r = r.BasicBuffGroup)[r.length - 1] <= t ? 1 : (t - (t = 0 < (e = this.GetProgressLevel(e, t)) ? r[e - 1] : 0)) / (r[e] - t) : 0
+        return r ? (r = r.BasicBuffGroup)[r.length - 1] <= t ? 1 : (t - (t = 0 < (e = this.GetProgressLevel(e, t)) ?
+            r[e - 1] : 0)) / (r[e] - t) : 0
     }
     GetProgressPartialPercentage(e, t) {
         var r, i = this.GetArtifactConfig(e);
-        return i ? (r = i.BasicBuffGroup)[r.length - 1] <= t ? 1 : (r = this.GetProgressLevel(e, t), (this.GetProgressOverallPercentage(e, t) + r) / i.BuffGroup.length) : 0
+        return i ? (r = i.BasicBuffGroup)[r.length - 1] <= t ? 1 : (r = this.GetProgressLevel(e, t), (this
+            .GetProgressOverallPercentage(e, t) + r) / i.BuffGroup.length) : 0
     }
     GetArtifactConfig(e) {
         return RiskHarvestArtifactById_1.configRiskHarvestArtifactById.GetConfig(e)
     }
     GetBuffThresholdByArtifactIdAndIndex(e, t) {
-        return this.GetArtifactConfig(e).BasicBuffGroup[t]
+        return this.GetArtifactConfig(e)
+            .BasicBuffGroup[t]
     }
     GetBuffIdByArtifactIdAndIndex(e, t) {
-        return this.GetArtifactConfig(e).BuffGroup[t]
+        return this.GetArtifactConfig(e)
+            .BuffGroup[t]
     }
     GetBuffConfigById(e) {
         return RiskHarvestBuffGroupById_1.configRiskHarvestBuffGroupById.GetConfig(e)
@@ -120,7 +135,8 @@ class MowingRiskConfigContext {
         if (void 0 !== e) return e.Id
     }
     GetInstanceRewardScoreById(e) {
-        return RiskHarvestInstById_1.configRiskHarvestInstById.GetConfig(e)?.RewardScore ?? 0
+        return RiskHarvestInstById_1.configRiskHarvestInstById.GetConfig(e)
+            ?.RewardScore ?? 0
     }
     GetScoreToUnlockById(e) {
         e = RiskHarvestInstById_1.configRiskHarvestInstById.GetConfig(e);
@@ -140,18 +156,21 @@ class MowingRiskConfigContext {
         return !1
     }
     get IsInstanceNewCache() {
-        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MowingRiskIsInstanceNew);
+        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .MowingRiskIsInstanceNew);
         if (void 0 !== e) return e;
         var t = new Map,
             e = RiskHarvestInstAll_1.configRiskHarvestInstAll.GetConfigList();
         if (void 0 !== e) {
             for (const r of e) t.set(r.Id, !0);
-            LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MowingRiskIsInstanceNew, t)
+            LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .MowingRiskIsInstanceNew, t)
         }
         return t
     }
     set IsInstanceNewCache(e) {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MowingRiskIsInstanceNew, e)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MowingRiskIsInstanceNew,
+            e)
     }
     GetRiskHarvestInstByActivityId(e) {
         return RiskHarvestInstByActivityId_1.configRiskHarvestInstByActivityId.GetConfigList(e) ?? []

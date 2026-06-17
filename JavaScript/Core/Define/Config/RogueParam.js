@@ -60,34 +60,42 @@ class RogueParam {
         return GameUtils_1.GameUtils.ConvertToArray(this.guideinstarrayLength(), this.guideinstarray, this)
     }
     get GuideInstRoleIdArray() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.guideinstroleidarrayLength(), this.guideinstroleidarray, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.guideinstroleidarrayLength(), this.guideinstroleidarray,
+            this)
     }
     get DungeonList() {
         return GameUtils_1.GameUtils.ConvertToArray(this.dungeonlistLength(), this.dungeonlist, this)
     }
     get ValidRoleOpenTimeMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.validroleopentimemapLength(), this.validroleopentimemapKey, this.validroleopentimemapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.validroleopentimemapLength(), this.validroleopentimemapKey,
+            this.validroleopentimemapValue, this)
     }
     validroleopentimemapKey(t) {
-        return this.validroleopentimemap(t)?.key()
+        return this.validroleopentimemap(t)
+            ?.key()
     }
     validroleopentimemapValue(t) {
-        return this.validroleopentimemap(t)?.value()
+        return this.validroleopentimemap(t)
+            ?.value()
     }
     get DungeonRoleOpenTimeMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.dungeonroleopentimemapLength(), this.dungeonroleopentimemapKey, this.dungeonroleopentimemapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.dungeonroleopentimemapLength(), this
+            .dungeonroleopentimemapKey, this.dungeonroleopentimemapValue, this)
     }
     dungeonroleopentimemapKey(t) {
-        return this.dungeonroleopentimemap(t)?.key()
+        return this.dungeonroleopentimemap(t)
+            ?.key()
     }
     dungeonroleopentimemapValue(t) {
-        return this.dungeonroleopentimemap(t)?.value()
+        return this.dungeonroleopentimemap(t)
+            ?.value()
     }
     get BlackFlowerDropId() {
         return this.blackflowerdropid()
     }
     get BlackFlowerInstList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.blackflowerinstlistLength(), this.blackflowerinstlist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.blackflowerinstlistLength(), this.blackflowerinstlist,
+            this)
     }
     get ElementList() {
         return GameUtils_1.GameUtils.ConvertToArray(this.elementlistLength(), this.elementlist, this)
@@ -96,7 +104,8 @@ class RogueParam {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRogueParam(t, i) {
-        return (i || new RogueParam).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RogueParam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -105,22 +114,26 @@ class RogueParam {
     roguelikesettlebgs(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     roguelikesettlebgnormal(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     roguelikeroomfloattipsnoheadicon(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     roguelikeroomfloattipsspecialicon(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     roguelikesettles() {
         var t = this.J7.__offset(this.z7, 14);
@@ -179,7 +192,9 @@ class RogueParam {
     }
     guideinstarrayArray() {
         var t = this.J7.__offset(this.z7, 36);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetGuideinstroleidarrayAt(t) {
         return this.guideinstroleidarray(t)
@@ -194,7 +209,9 @@ class RogueParam {
     }
     guideinstroleidarrayArray() {
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDungeonlistAt(t) {
         return this.dungeonlist(t)
@@ -209,14 +226,17 @@ class RogueParam {
     }
     dungeonlistArray() {
         var t = this.J7.__offset(this.z7, 40);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetValidroleopentimemapAt(t, i) {
         return this.validroleopentimemap(t)
     }
     validroleopentimemap(t, i) {
         var e = this.J7.__offset(this.z7, 42);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     validroleopentimemapLength() {
         var t = this.J7.__offset(this.z7, 42);
@@ -227,7 +247,8 @@ class RogueParam {
     }
     dungeonroleopentimemap(t, i) {
         var e = this.J7.__offset(this.z7, 44);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     dungeonroleopentimemapLength() {
         var t = this.J7.__offset(this.z7, 44);
@@ -250,7 +271,9 @@ class RogueParam {
     }
     blackflowerinstlistArray() {
         var t = this.J7.__offset(this.z7, 48);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetElementlistAt(t) {
         return this.elementlist(t)
@@ -265,7 +288,9 @@ class RogueParam {
     }
     elementlistArray() {
         var t = this.J7.__offset(this.z7, 50);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RogueParam = RogueParam;

@@ -11,10 +11,12 @@ class ICenterTextTypeWriter {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsICenterTextTypeWriter(e, t) {
-        return (t || new ICenterTextTypeWriter).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ICenterTextTypeWriter)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsICenterTextTypeWriter(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ICenterTextTypeWriter).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ICenterTextTypeWriter)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ICenterTextTypeWriter {
         return e.endObject()
     }
     static createICenterTextTypeWriter(e, t, r) {
-        return ICenterTextTypeWriter.startICenterTextTypeWriter(e), ICenterTextTypeWriter.addType(e, t), ICenterTextTypeWriter.addTextCountPerSecond(e, r), ICenterTextTypeWriter.endICenterTextTypeWriter(e)
+        return ICenterTextTypeWriter.startICenterTextTypeWriter(e), ICenterTextTypeWriter.addType(e, t),
+            ICenterTextTypeWriter.addTextCountPerSecond(e, r), ICenterTextTypeWriter.endICenterTextTypeWriter(e)
     }
 }
 exports.ICenterTextTypeWriter = ICenterTextTypeWriter;

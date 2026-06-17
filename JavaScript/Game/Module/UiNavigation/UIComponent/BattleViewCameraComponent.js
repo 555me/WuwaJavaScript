@@ -9,10 +9,12 @@ class BattleViewCameraComponent extends HotKeyComponent_1.HotKeyComponent {
     constructor(e) {
         super(e), this.P0a = !1, this.RZe = (e, t) => {
             this.P0a = 0 === t, this.SetVisibleMode(2, this.P0a)
-        }, ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.组合主键, this.RZe)
+        }, ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1
+            .actionMappings.组合主键, this.RZe)
     }
     OnClear() {
-        ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.组合主键, this.RZe)
+        ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1
+            .actionMappings.组合主键, this.RZe)
     }
     OnRefreshSelfHotKeyState(e) {
         this.SetVisibleMode(2, this.P0a)

@@ -16,7 +16,8 @@ class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
     PhraseEx(e) {
         e.kLm?.nAu.forEach(e => {
             var t = new ActivityCommonDefine_1.ActivityTaskData;
-            t.Id = e.s5n, t.Current = e.lMs, t.Target = e.j6n, t.Status = this.tDm(e.H6n), this.eDm.set(e.s5n, t)
+            t.Id = e.s5n, t.Current = e.lMs, t.Target = e.j6n, t.Status = this.tDm(e.H6n), this.eDm.set(
+                e.s5n, t)
         })
     }
     CanSubViewPlayShowView() {
@@ -31,7 +32,9 @@ class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
             [],
             []
         ];
-        for (const n of ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetQuestConfigListByIpId(e))(this.IsQuestCanReceive(n.TaskId) ? t[0] : this.IsQuestRewardReceived(n.TaskId) ? t[2] : t[1]).push(n);
+        for (const n of ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetQuestConfigListByIpId(e))(
+                this.IsQuestCanReceive(n.TaskId) ? t[0] : this.IsQuestRewardReceived(n.TaskId) ? t[2] : t[1])
+            .push(n);
         var r = [];
         for (const i of t) {
             i.sort((e, t) => e.Sort - t.Sort);
@@ -40,7 +43,9 @@ class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
         return r
     }
     GetSortedIpList() {
-        return [...ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfigAll()].sort((e, t) => e.Sort - t.Sort).map(e => e.Id)
+        return [...ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfigAll()].sort((e, t) => e
+                .Sort - t.Sort)
+            .map(e => e.Id)
     }
     IsStickerReceived(e) {
         return 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e)
@@ -54,15 +59,18 @@ class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
         return e ? e.Target : 0
     }
     IsQuestCanReceive(e) {
-        return 0 === this.eDm.get(e)?.Status
+        return 0 === this.eDm.get(e)
+            ?.Status
     }
     IsQuestRewardReceived(e) {
-        return 2 === this.eDm.get(e)?.Status
+        return 2 === this.eDm.get(e)
+            ?.Status
     }
     OnQuestUpdateNotify(e) {
         var t = e.vlu?.s5n,
             t = t ? this.eDm.get(t) : void 0;
-        t && (t.Current = e.vlu.lMs, t.Target = e.vlu.j6n, t.Status = this.tDm(e.vlu.H6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
+        t && (t.Current = e.vlu.lMs, t.Target = e.vlu.j6n, t.Status = this.tDm(e.vlu.H6n), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
     }
     OnRewardReceiveNotify(e) {
         e.forEach(e => {
@@ -77,15 +85,17 @@ class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
     }
     GetAllIpTotalProgress() {
         let t = 0;
-        return ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfigAll().forEach(e => {
-            t += this.GetIpTotalProgress(e.Id)
-        }), t
+        return ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfigAll()
+            .forEach(e => {
+                t += this.GetIpTotalProgress(e.Id)
+            }), t
     }
     GetAllIpCurrentProgress() {
         let t = 0;
-        return ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfigAll().forEach(e => {
-            t += this.GetIpCurrentProgress(e.Id)
-        }), t
+        return ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfigAll()
+            .forEach(e => {
+                t += this.GetIpCurrentProgress(e.Id)
+            }), t
     }
     IpHasAnyRewardCanReceive(e) {
         for (const t of ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetQuestConfigListByIpId(e))
@@ -93,7 +103,8 @@ class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     GetIpTotalProgress(e) {
-        return ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetQuestConfigListByIpId(e).length
+        return ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetQuestConfigListByIpId(e)
+            .length
     }
     GetIpCurrentProgress(e) {
         e = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetQuestConfigListByIpId(e);
@@ -120,16 +131,20 @@ class ActivityMotorLinkageData extends ActivityData_1.ActivityBaseData {
         return 1
     }
     ReadRedDot() {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0, 0, 0, 1), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     HasSkipRedDot() {
-        return !!this.IsUnLock() && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 1, 0, 0)
+        return !!this.IsUnLock() && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this
+            .Id, 0, 1, 0, 0)
     }
     ReadSkipRedDot() {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 1, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 1, 0, 0, 1), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     GetExDataRedPointShowState() {
-        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 0, 0, 0) || !!this.HasSkipRedDot() || !this.IsActivityCompleted() && !!this.HasAnyRewardCanReceive()
+        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 0, 0, 0) || !!
+            this.HasSkipRedDot() || !this.IsActivityCompleted() && !!this.HasAnyRewardCanReceive()
     }
     GetExDataFinishShowState() {
         return this.IsActivityCompleted()

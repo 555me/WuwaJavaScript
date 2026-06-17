@@ -20,11 +20,17 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase 
             return new LguiUtil_1.TableTextArgNew(e.TextId)
         }, this.sYp = () => {
             this.MarkPhotoSetupRedDotAsRead(() => {
-                this.GetItem(2)?.SetUIActive(!1)
+                this.GetItem(2)
+                    ?.SetUIActive(!1)
             })
         }, this.ELt = (e, t) => {
             var o;
-            8 === this.SetupValueType && PhotographController_1.PhotographController.SetPhotographOption(this.SetupConfig.ValueType, t.Id), this.SetupConfig.IsLocalStorage && ((o = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).set(this.SetupValueType, t.Id), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption, o))
+            8 === this.SetupValueType && PhotographController_1.PhotographController.SetPhotographOption(
+                this.SetupConfig.ValueType, t.Id), this.SetupConfig.IsLocalStorage && ((o =
+                    LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey
+                        .PhotographSetupOption) ?? new Map)
+                .set(this.SetupValueType, t.Id), LocalStorage_1.LocalStorage.SetGlobal(
+                    LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption, o))
         }
     }
     OnRegisterComponent() {
@@ -35,7 +41,9 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase 
         ]
     }
     async OnBeforeStartAsync() {
-        this.hbi = new CommonDropDown_1.CommonDropDown(this.GetItem(1), e => new OneTextDropDownItem_1.OneTextDropDownItem(e), e => new OneTextTitleItem_1.OneTextTitleItem(e)), await this.hbi.Init(), this.hbi.SetOnSelectCall(this.ELt), this.hbi.SetOnOpenCall(this.sYp)
+        this.hbi = new CommonDropDown_1.CommonDropDown(this.GetItem(1), e => new OneTextDropDownItem_1
+                .OneTextDropDownItem(e), e => new OneTextTitleItem_1.OneTextTitleItem(e)), await this.hbi
+        .Init(), this.hbi.SetOnSelectCall(this.ELt), this.hbi.SetOnOpenCall(this.sYp)
     }
     OnStart() {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
@@ -52,7 +60,9 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase 
     }
     Refresh() {
         var e, t;
-        this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfig(this.SetupValueType), 2 === this.SetupConfig.Type && (e = this.SetupConfig.Name, t = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, e), this._bi())
+        this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfig(this
+            .SetupValueType), 2 === this.SetupConfig.Type && (e = this.SetupConfig.Name, t = this.GetText(
+            0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, e), this._bi())
     }
     _bi() {
         var e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoDropDownDataList(this.SetupValueType);

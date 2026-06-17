@@ -1,11 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.InitStatConsoleCommand = exports.battleStat = exports.BATTLESTAT_GROUP = exports.BATTLESTAT_ENABLED = void 0;
+        value: !0
+    }), exports.InitStatConsoleCommand = exports.battleStat = exports.BATTLESTAT_GROUP = exports.BATTLESTAT_ENABLED =
+    void 0;
 const cpp_1 = require("cpp"),
     UE = require("ue"),
     Stats_1 = require("../../Core/Common/Stats");
-exports.BATTLESTAT_ENABLED = !0, exports.BATTLESTAT_GROUP = "STATGROUP_KuroBattle", exports.battleStat = function() {
+exports.BATTLESTAT_ENABLED = !0, exports.BATTLESTAT_GROUP = "STATGROUP_KuroBattle", exports.battleStat = function () {
     var e = {
             BulletTick: ["Bullet Tick"],
             BulletAfterTick: ["Bullet AfterTick"],
@@ -31,7 +32,8 @@ function StatConsoleCommand(e, t, o) {
 }
 
 function InitStatConsoleCommand() {
-    orgExecuteConsoleCommand = UE.KismetSystemLibrary.ExecuteConsoleCommand, UE.KismetSystemLibrary.ExecuteConsoleCommand = StatConsoleCommand
+    orgExecuteConsoleCommand = UE.KismetSystemLibrary.ExecuteConsoleCommand, UE.KismetSystemLibrary
+        .ExecuteConsoleCommand = StatConsoleCommand
 }
 exports.InitStatConsoleCommand = InitStatConsoleCommand;
 //# sourceMappingURL=StatDefine.js.map

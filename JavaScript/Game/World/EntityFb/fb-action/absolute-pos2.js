@@ -12,10 +12,12 @@ class AbsolutePos2 {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsAbsolutePos2(t, s) {
-        return (s || new AbsolutePos2).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AbsolutePos2)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAbsolutePos2(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AbsolutePos2).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AbsolutePos2)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class AbsolutePos2 {
     }
     pos(t) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startAbsolutePos2(t) {
         t.startObject(2)

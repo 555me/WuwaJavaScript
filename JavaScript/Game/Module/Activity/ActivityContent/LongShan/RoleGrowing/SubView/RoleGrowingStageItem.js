@@ -33,8 +33,16 @@ class RoleGrowingStageItem extends UiPanelBase_1.UiPanelBase {
             t = LongShanStageById_1.configLongShanStageById.GetConfig(this.StageId),
             i = void 0 === i,
             s = e.GetProgress(this.StageId);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "LongShanStage_ProgressPercentage02", s), this.GetItem(1).SetUIActive(100 === s);
-        this.GetExtendToggle(0).SetToggleState(0), this.GetItem(5).SetUIActive(i), this.GetItem(6).SetUIActive(!i), i ? (s = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t.OpenConditionId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.Title), this.GetItem(4).SetUIActive(e.CheckStageRed(this.StageId))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "LongShanStage_ProgressPercentage02", s), this
+            .GetItem(1)
+            .SetUIActive(100 === s);
+        this.GetExtendToggle(0)
+            .SetToggleState(0), this.GetItem(5)
+            .SetUIActive(i), this.GetItem(6)
+            .SetUIActive(!i), i ? (s = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t
+                .OpenConditionId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s)) : LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(3), t.Title), this.GetItem(4)
+            .SetUIActive(e.CheckStageRed(this.StageId))
     }
 }
 exports.RoleGrowingStageItem = RoleGrowingStageItem;

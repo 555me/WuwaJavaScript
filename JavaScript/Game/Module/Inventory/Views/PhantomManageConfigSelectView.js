@@ -36,10 +36,13 @@ class PhantomManageConfigSelectView extends UiViewBase_1.UiViewBase {
         var e = this.C0t.GridType,
             i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e),
             t = await this.LoadPrefabAsync(i, void 0);
-        t?.IsValid() ? this.sft = t.GetUIItem() : Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 75, "动态加载筛选格子失败", ["GridType", e], ["路径", i])
+        t?.IsValid() ? this.sft = t.GetUIItem() : Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 75,
+            "动态加载筛选格子失败", ["GridType", e], ["路径", i])
     }
     OnStart() {
-        this.sft.SetUIParent(this.GetScrollViewWithScrollbar(0).ContentUIItem), this.Scroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.eGu, this.sft.GetOwner());
+        this.sft.SetUIParent(this.GetScrollViewWithScrollbar(0)
+            .ContentUIItem), this.Scroll = new GenericScrollViewNew_1.GenericScrollViewNew(this
+            .GetScrollViewWithScrollbar(0), this.eGu, this.sft.GetOwner());
         var e = this.oGu();
         this.Scroll.RefreshByData(e)
     }
@@ -47,7 +50,8 @@ class PhantomManageConfigSelectView extends UiViewBase_1.UiViewBase {
         var e = this.C0t,
             i = e.RuleIdList,
             t = e.FilterId,
-            r = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(t).IsSupportSelectAll,
+            r = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(t)
+            .IsSupportSelectAll,
             a = [];
         for (const n of i) {
             var o = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(n),

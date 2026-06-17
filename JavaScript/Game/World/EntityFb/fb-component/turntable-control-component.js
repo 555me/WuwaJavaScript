@@ -12,10 +12,12 @@ class TurntableControlComponent {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsTurntableControlComponent(t, n) {
-        return (n || new TurntableControlComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new TurntableControlComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTurntableControlComponent(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new TurntableControlComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new TurntableControlComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class TurntableControlComponent {
     }
     configType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_turntable_controller_js_1.UnionTurntableController.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_turntable_controller_js_1.UnionTurntableController
+            .NONE
     }
     config(t) {
         var n = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,9 @@ class TurntableControlComponent {
         return t.endObject()
     }
     static createTurntableControlComponent(t, n, o, e) {
-        return TurntableControlComponent.startTurntableControlComponent(t), TurntableControlComponent.addDisabled(t, n), TurntableControlComponent.addConfigType(t, o), TurntableControlComponent.addConfig(t, e), TurntableControlComponent.endTurntableControlComponent(t)
+        return TurntableControlComponent.startTurntableControlComponent(t), TurntableControlComponent.addDisabled(t,
+                n), TurntableControlComponent.addConfigType(t, o), TurntableControlComponent.addConfig(t, e),
+            TurntableControlComponent.endTurntableControlComponent(t)
     }
 }
 exports.TurntableControlComponent = TurntableControlComponent;

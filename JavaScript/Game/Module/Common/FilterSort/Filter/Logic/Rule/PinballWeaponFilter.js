@@ -8,10 +8,12 @@ class PinballWeaponFilter extends CommonFilter_1.CommonFilter {
     constructor() {
         super(...arguments), this.GetPinballWeaponType = e => {
             e = e.Id;
-            return ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(e).Type
+            return ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(e)
+                .Type
         }, this.GetPinballWeaponQuality = e => {
             e = e.Id;
-            return ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(e).QualityId
+            return ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(e)
+                .QualityId
         }
     }
     OnInitFilterMap() {

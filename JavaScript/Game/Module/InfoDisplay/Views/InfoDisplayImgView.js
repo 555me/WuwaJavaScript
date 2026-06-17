@@ -28,7 +28,8 @@ class InfoDisplayImgView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.InfoDisplayModel.CurrentCurrentInformationTexture();
         const r = this.GetTexture(0);
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture, (e, s) => {
-            e.IsValid() && r.IsValid() && (r.SetTexture(e), r.SetHeight(e.GetTextureSizeY()), r.SetWidth(e.GetTextureSizeX()))
+            e.IsValid() && r.IsValid() && (r.SetTexture(e), r.SetHeight(e.GetTextureSizeY()), r
+                .SetWidth(e.GetTextureSizeX()))
         }, 100, this.MemoryTag)
     }
 }

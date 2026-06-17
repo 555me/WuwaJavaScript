@@ -6,7 +6,8 @@ const CommonFilter_1 = require("./CommonFilter");
 class WeaponFilter extends CommonFilter_1.CommonFilter {
     constructor() {
         super(...arguments), this.GetWeaponType = t => {
-            return t?.GetConfig().WeaponType ?? 0
+            return t?.GetConfig()
+                .WeaponType ?? 0
         }, this.GetItemQuality = t => {
             return t?.GetQuality() ?? 0
         }

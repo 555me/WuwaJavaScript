@@ -24,7 +24,8 @@ class MarkSpritePool {
         if (void 0 !== i) {
             for (const e of i) {
                 var s = this.LW_.get(e);
-                void 0 !== s && (--s.Ref, s.Ref <= 0) && (s.RecycleTimeStamp = Time_1.Time.ServerTimeStamp, this.LW_.delete(e))
+                void 0 !== s && (--s.Ref, s.Ref <= 0) && (s.RecycleTimeStamp = Time_1.Time.ServerTimeStamp, this.LW_
+                    .delete(e))
             }
             this.wW_.delete(t)
         }
@@ -40,5 +41,6 @@ class MarkSpritePool {
     static Dispose() {
         this.wW_.clear(), this.LW_.clear()
     }
-}(exports.MarkSpritePool = MarkSpritePool).wW_ = new Map, MarkSpritePool.LW_ = new Map, MarkSpritePool.RW_ = [];
+}(exports.MarkSpritePool = MarkSpritePool)
+.wW_ = new Map, MarkSpritePool.LW_ = new Map, MarkSpritePool.RW_ = [];
 //# sourceMappingURL=MarkSpritePool.js.map

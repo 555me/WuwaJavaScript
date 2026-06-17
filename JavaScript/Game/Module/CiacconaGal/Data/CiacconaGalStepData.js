@@ -23,7 +23,8 @@ class CiacconaGalStepData {
     }
     get ImagePath() {
         var t;
-        return this.Lo.ImageMale ? !this.Lo.ImageFemale || 1 === (t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()) ? this.Lo.ImageMale : 0 === t ? this.Lo.ImageFemale : "" : this.Lo.ImageFemale
+        return this.Lo.ImageMale ? !this.Lo.ImageFemale || 1 === (t = ModelManager_1.ModelManager.PlayerInfoModel
+            .GetPlayerGender()) ? this.Lo.ImageMale : 0 === t ? this.Lo.ImageFemale : "" : this.Lo.ImageFemale
     }
     get AudioEvent() {
         return this.Lo.Audio

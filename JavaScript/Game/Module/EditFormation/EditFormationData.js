@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const RoleUtils_1 = require("../RoleUi/RoleUtils");
 class EditFormationRoleData {
     constructor(t, i, s, e, r, o) {
-        this.Position = 0, this.ConfigId = 0, this.RoleSkinId = 0, this.PlayerId = 0, this.Level = 0, this.MultiSkillBranchIndex = 0, this.Position = t, this.ConfigId = i, this.RoleSkinId = s, this.PlayerId = r, this.Level = e, this.MultiSkillBranchIndex = o
+        this.Position = 0, this.ConfigId = 0, this.RoleSkinId = 0, this.PlayerId = 0, this.Level = 0, this
+            .MultiSkillBranchIndex = 0, this.Position = t, this.ConfigId = i, this.RoleSkinId = s, this.PlayerId =
+            r, this.Level = e, this.MultiSkillBranchIndex = o
     }
 }
 class EditFormationData {

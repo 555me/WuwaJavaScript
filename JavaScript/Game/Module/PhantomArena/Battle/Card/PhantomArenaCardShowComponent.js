@@ -11,19 +11,22 @@ class PhantomArenaCardShowComponent extends UiPanelBase_1.UiPanelBase {
         }
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.Nno)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence
+            .BindOnEndSequenceEvent(this.Nno)
     }
     OnDestroy() {
         this.Sequence.Clear()
     }
     PlayStart() {
-        this.SkipDisActive = !1, this.SetActive(!0), this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequencePurely("Start")
+        this.SkipDisActive = !1, this.SetActive(!0), this.Sequence.StopPrevSequence(!1, !0), this.Sequence
+            .PlaySequencePurely("Start")
     }
     PlayClose() {
         this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequencePurely("Close")
     }
     PlayLoop() {
-        this.SkipDisActive = !0, this.SetActive(!0), this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequencePurely("Start"), this.Sequence.PlaySequencePurely("Loop")
+        this.SkipDisActive = !0, this.SetActive(!0), this.Sequence.StopPrevSequence(!1, !0), this.Sequence
+            .PlaySequencePurely("Start"), this.Sequence.PlaySequencePurely("Loop")
     }
 }
 exports.PhantomArenaCardShowComponent = PhantomArenaCardShowComponent;

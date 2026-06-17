@@ -28,7 +28,8 @@ class TrapDefensePhantomPointMarkItem extends TrapDefenseMarkItem_1.TrapDefenseM
         return this.PhantomPoint
     }
     IsActivated() {
-        return ModelManager_1.ModelManager.TrapDefenseModel.GetCurrentBatchData().SplineList.includes(this.SplineId)
+        return ModelManager_1.ModelManager.TrapDefenseModel.GetCurrentBatchData()
+            .SplineList.includes(this.SplineId)
     }
 }
 exports.TrapDefensePhantomPointMarkItem = TrapDefensePhantomPointMarkItem;

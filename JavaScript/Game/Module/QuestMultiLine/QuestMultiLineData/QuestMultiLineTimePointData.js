@@ -7,7 +7,8 @@ const QuestMultiLineConfig_1 = require("../QuestMultiLineConfig"),
     QuestMultiLineComponentData_1 = require("./QuestMultiLineComponentData");
 class QuestMultiLineTimePointData {
     constructor(t) {
-        this.Mne = 0, this.ybp = !1, this.Sbp = void 0, this.Mbp = void 0, this.Ebp = void 0, this.Ibp = new Map, this.Tbp = new Map, this.Lo = void 0, this.Lo = t, this.Mne = t.Id
+        this.Mne = 0, this.ybp = !1, this.Sbp = void 0, this.Mbp = void 0, this.Ebp = void 0, this.Ibp = new Map,
+            this.Tbp = new Map, this.Lo = void 0, this.Lo = t, this.Mne = t.Id
     }
     RefreshUnComponentGroups(t) {
         this.Sbp = [];
@@ -77,7 +78,8 @@ class QuestMultiLineTimePointData {
                 var t = QuestMultiLineConfig_1.QuestMultiLineConfig.GetBranchComponentGroupConfig(e);
                 if (t) {
                     for (const i of t.ShownArea) this.Tbp.get(i) || this.Tbp.set(i, !0);
-                    for (const s of t.BranchComponents) this.Ibp.get(s) || this.Ibp.set(s, new QuestMultiLineComponentData_1.QuestMultiLineComponentData(s))
+                    for (const s of t.BranchComponents) this.Ibp.get(s) || this.Ibp.set(s,
+                        new QuestMultiLineComponentData_1.QuestMultiLineComponentData(s))
                 }
             }
     }
@@ -86,7 +88,8 @@ class QuestMultiLineTimePointData {
             s5n: this.BranchPage,
             cCp: 0,
             dCp: []
-        }, this.Ebp = t, this.Mbp = new QuestMultiLineBranchPageData_1.QuestMultiLineBranchPageData(this.Ebp))
+        }, this.Ebp = t, this.Mbp = new QuestMultiLineBranchPageData_1.QuestMultiLineBranchPageData(this
+            .Ebp))
     }
     get BranchPageData() {
         return this.Mbp

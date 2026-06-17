@@ -14,7 +14,8 @@ class DockyardShopGridItem extends PayShopItem_1.PayShopItem {
         super.OnStart(), this.SetExtraFunction(this.b2a), this.SetRedDotState(!1)
     }
     Refresh(o, e, t) {
-        o instanceof PayShopGoods_1.PayShopGoods && (super.Refresh(o, e, t), this.SetNewFlagState(o.GetIfNeedRemind()))
+        o instanceof PayShopGoods_1.PayShopGoods && (super.Refresh(o, e, t), this.SetNewFlagState(o
+            .GetIfNeedRemind()))
     }
 }
 exports.DockyardShopGridItem = DockyardShopGridItem;

@@ -12,14 +12,17 @@ class TeleportToAndEnterVehicle {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsTeleportToAndEnterVehicle(e, t) {
-        return (t || new TeleportToAndEnterVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new TeleportToAndEnterVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsTeleportToAndEnterVehicle(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TeleportToAndEnterVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TeleportToAndEnterVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     toVehicleType() {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_teleport_to_and_enter_vehicle_type_js_1.UnionTeleportToAndEnterVehicleType.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_teleport_to_and_enter_vehicle_type_js_1
+            .UnionTeleportToAndEnterVehicleType.NONE
     }
     toVehicle(e) {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,9 @@ class TeleportToAndEnterVehicle {
         return e.endObject()
     }
     static createTeleportToAndEnterVehicle(e, t, r) {
-        return TeleportToAndEnterVehicle.startTeleportToAndEnterVehicle(e), TeleportToAndEnterVehicle.addToVehicleType(e, t), TeleportToAndEnterVehicle.addToVehicle(e, r), TeleportToAndEnterVehicle.endTeleportToAndEnterVehicle(e)
+        return TeleportToAndEnterVehicle.startTeleportToAndEnterVehicle(e), TeleportToAndEnterVehicle
+            .addToVehicleType(e, t), TeleportToAndEnterVehicle.addToVehicle(e, r), TeleportToAndEnterVehicle
+            .endTeleportToAndEnterVehicle(e)
     }
 }
 exports.TeleportToAndEnterVehicle = TeleportToAndEnterVehicle;

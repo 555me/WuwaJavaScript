@@ -10,8 +10,13 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     BOSS_ENTRANCE_ID = 5;
 class SkipTaskCyberPunkAdamSmasher extends SkipTask_1.SkipTask {
     OnRun() {
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData();
-        e && ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerUnlockConfigById(BOSS_ENTRANCE_ID) && (e.IsFunctionUnlocked(BOSS_ENTRANCE_ID) ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(CyberPunkDefine_1.ADAM_SMASHER_ENTRANCE_ID) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("AdamChallengeBlockTip")), this.Finish()
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController
+        ?.GetCurrentActivityData();
+        e && ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerUnlockConfigById(BOSS_ENTRANCE_ID) && (
+            e.IsFunctionUnlocked(BOSS_ENTRANCE_ID) ? ControllerHolder_1.ControllerHolder
+            .InstanceDungeonEntranceController.EnterEntrance(CyberPunkDefine_1.ADAM_SMASHER_ENTRANCE_ID) :
+            ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(
+                "AdamChallengeBlockTip")), this.Finish()
     }
 }
 exports.SkipTaskCyberPunkAdamSmasher = SkipTaskCyberPunkAdamSmasher;

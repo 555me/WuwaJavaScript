@@ -8,7 +8,8 @@ const StringUtils_1 = require("../../../Core/Utils/StringUtils"),
 class LevelConditionIsPlayer extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, l) {
         var r;
-        return !(!e.LimitParams || !l) && (r = Global_1.Global.BaseCharacter, e.LimitParams.get("IsPlayer") === StringUtils_1.ONE_STRING ? r === l : r !== l)
+        return !(!e.LimitParams || !l) && (r = Global_1.Global.BaseCharacter, e.LimitParams.get("IsPlayer") ===
+            StringUtils_1.ONE_STRING ? r === l : r !== l)
     }
 }
 exports.LevelConditionIsPlayer = LevelConditionIsPlayer;

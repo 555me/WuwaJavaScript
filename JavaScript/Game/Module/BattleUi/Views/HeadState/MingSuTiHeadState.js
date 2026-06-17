@@ -37,7 +37,12 @@ class MingSuTiHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         return "UiItem_MingsutiState_Prefab"
     }
     OnStart() {
-        this.R_t = [this.GetSprite(1), this.GetSprite(2), this.GetSprite(3), this.GetSprite(4), this.GetSprite(5), this.GetSprite(6), this.GetSprite(7), this.GetSprite(8), this.GetSprite(9), this.GetSprite(10), this.GetSprite(11), this.GetSprite(12), this.GetSprite(13), this.GetSprite(14), this.GetSprite(15), this.GetSprite(16), this.GetSprite(17), this.GetSprite(18), this.GetSprite(19), this.GetSprite(20)]
+        this.R_t = [this.GetSprite(1), this.GetSprite(2), this.GetSprite(3), this.GetSprite(4), this.GetSprite(
+                5), this.GetSprite(6), this.GetSprite(7), this.GetSprite(8), this.GetSprite(9), this
+            .GetSprite(10), this.GetSprite(11), this.GetSprite(12), this.GetSprite(13), this.GetSprite(14),
+            this.GetSprite(15), this.GetSprite(16), this.GetSprite(17), this.GetSprite(18), this.GetSprite(
+                19), this.GetSprite(20)
+        ]
     }
     ActiveBattleHeadState(t) {
         super.ActiveBattleHeadState(t), this.Rst(), this.Hlt(), this.A_t()
@@ -61,7 +66,8 @@ class MingSuTiHeadState extends HeadStateViewBase_1.HeadStateViewBase {
     A_t() {
         for (let t = this.GetMaxHp(); t < this.R_t.length; t++) {
             var e = this.P_t(t);
-            e && e.GetParentAsUIItem().SetUIActive(!1)
+            e && e.GetParentAsUIItem()
+                .SetUIActive(!1)
         }
     }
     Hlt() {

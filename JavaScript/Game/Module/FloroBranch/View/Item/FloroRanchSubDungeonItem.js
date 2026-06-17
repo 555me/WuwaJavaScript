@@ -14,7 +14,11 @@ class FloroRanchSubDungeonItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, r) {
-        this.GetSprite(3)?.SetUIActive(0 !== r), this.GetSprite(0)?.SetUIActive(e.IsFinished), this.GetSprite(2)?.SetUIActive(e.IsFinished && 0 !== r), this.GetSprite(1)?.SetUIActive(!e.IsUnLock)
+        this.GetSprite(3)
+            ?.SetUIActive(0 !== r), this.GetSprite(0)
+            ?.SetUIActive(e.IsFinished), this.GetSprite(2)
+            ?.SetUIActive(e.IsFinished && 0 !== r), this.GetSprite(1)
+            ?.SetUIActive(!e.IsUnLock)
     }
 }
 exports.FloroRanchSubDungeonItem = FloroRanchSubDungeonItem;

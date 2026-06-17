@@ -14,13 +14,25 @@ class PersonalQuickRoleSelectView extends QuickRoleSelectView_1.QuickRoleSelectV
     constructor() {
         super(...arguments), this.O1l = () => {
             var e = new PersonalQuickRoleSelectGrid_1.PersonalQuickRoleSelectGrid;
-            return e.BindOnExtendToggleStateChanged(this.ToggleFunction), e.BindOnCanExecuteChange(this.CanExecuteChange), e
+            return e.BindOnExtendToggleStateChanged(this.ToggleFunction), e.BindOnCanExecuteChange(this
+                .CanExecuteChange), e
         }, this.CanExecuteChange = (e, i, o) => {
-            return 0 !== o || (o = e, ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PersonalDataItem, o.GetDataId()) && (ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PersonalDataItem, o.GetDataId()), e = this.RoleList.indexOf(o), this.RoleScrollView.RefreshGridProxy(e)), (o = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.size >= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM) && (this.Data?.OnRoleSelectFull ? this.Data?.OnRoleSelectFull() : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull")), !o)
+            return 0 !== o || (o = e, ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.PersonalDataItem, o.GetDataId()) && (
+                ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1
+                    .ELocalStoragePlayerKey.PersonalDataItem, o.GetDataId()), e = this.RoleList
+                .indexOf(o), this.RoleScrollView.RefreshGridProxy(e)), (o = ModelManager_1
+                .ModelManager.RoleSelectModel.RoleIndexMap.size >= EditFormationDefine_1
+                .EDITE_FORAMTION_MAX_NUM) && (this.Data?.OnRoleSelectFull ? this.Data
+                ?.OnRoleSelectFull() : ScrollingTipsController_1.ScrollingTipsController
+                .ShowTipsById("EditBattleTeamRoleFull")), !o)
         }
     }
     OnStart() {
-        this.Data = this.OpenParam, this.RoleScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(10).GetOwner(), this.O1l), this.LoadingSequencePlayer = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(13))
+        this.Data = this.OpenParam, this.RoleScrollView = new LoopScrollView_1.LoopScrollView(this
+            .GetLoopScrollViewComponent(1), this.GetItem(10)
+            .GetOwner(), this.O1l), this.LoadingSequencePlayer = new UiSequencePlayer_1.UiSequencePlayer(
+            this.GetItem(13))
     }
     OnBeforeShow() {
         this.RefreshRoleList()

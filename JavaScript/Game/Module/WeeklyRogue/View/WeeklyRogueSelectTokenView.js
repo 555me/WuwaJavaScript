@@ -17,7 +17,9 @@ class WeeklyRogueSelectTokenView extends UiViewBase_1.UiViewBase {
             var e = new WeeklyRogueTokenItem_1.WeeklyRogueTokenItem;
             return e.OnSelectedChange = this.ELt, e
         }, this.ELt = e => {
-            void 0 === e ? (this.lV_?.DeselectCurrentGridProxy(), this.GetButton(1).SetSelfInteractive(!1)) : (this.lV_?.SelectGridProxy(e), this.GetButton(1).SetSelfInteractive(!0))
+            void 0 === e ? (this.lV_?.DeselectCurrentGridProxy(), this.GetButton(1)
+                .SetSelfInteractive(!1)) : (this.lV_?.SelectGridProxy(e), this.GetButton(1)
+                .SetSelfInteractive(!0))
         }, this.ilo = () => {
             WeeklyRogueController_1.WeeklyRogueController.Instance?.SelectOptionRequest(), this.CloseMe()
         }, this.tlo = () => {
@@ -47,11 +49,16 @@ class WeeklyRogueSelectTokenView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.lV_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.tV_);
         var e = this.OpenParam;
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.lV_.RefreshByDataAsync(e.UN_)]), await this.lqe.SetCurrencyItemList([RoguelikeDefine_1.INSIDE_CURRENCY_ID]), this.GetButton(1).SetSelfInteractive(!1)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await Promise.all([this.lqe
+                .CreateThenShowByActorAsync(this.GetItem(6)
+                    .GetOwner()), this.lV_.RefreshByDataAsync(e.UN_)
+            ]), await this.lqe.SetCurrencyItemList([RoguelikeDefine_1.INSIDE_CURRENCY_ID]), this.GetButton(1)
+            .SetSelfInteractive(!1)
     }
     OnBeforeShow() {
         var e = 0 === ModelManager_1.ModelManager.WeeklyRogueModel.DescMode ? 1 : 0;
-        this.GetExtendToggle(4).SetToggleState(e)
+        this.GetExtendToggle(4)
+            .SetToggleState(e)
     }
 }
 exports.WeeklyRogueSelectTokenView = WeeklyRogueSelectTokenView;

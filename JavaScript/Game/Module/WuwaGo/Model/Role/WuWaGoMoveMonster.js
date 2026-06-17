@@ -23,7 +23,8 @@ class MoveMonsterRollbackCapture extends WuWaGoRole_1.RoleRollbackCapture {
 }
 class WuWaGoMoveMonster extends WuWaGoRole_1.WuWaGoRole {
     constructor(t, e) {
-        super("DiffractionEnemy", t, e), this.Actionable = !0, this.MoveAbility = !0, this.hz0 = [], this.lz0 = !1, this._z0 = WuWaGoDefine_1.INVALID_UNIT_ID
+        super("DiffractionEnemy", t, e), this.Actionable = !0, this.MoveAbility = !0, this.hz0 = [], this
+            .lz0 = !1, this._z0 = WuWaGoDefine_1.INVALID_UNIT_ID
     }
     get Footprints() {
         return this.hz0

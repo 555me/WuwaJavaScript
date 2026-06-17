@@ -15,7 +15,11 @@ class FbCharacterConnectorComponent {
     }
     get LogicType() {
         var t, e;
-        return !this.h$h && (this.h$h = !0, t = this.FbDataInternal.logicTypeType(), e = UnionCharacterConnectorLogicHelper_1.UnionCharacterConnectorLogicHelper.GetUnionCharacterConnectorLogicObject(t)) && (this.l$h = UnionCharacterConnectorLogicHelper_1.UnionCharacterConnectorLogicHelper.ReadUnionCharacterConnectorLogic(t, this.FbDataInternal.logicType(e))), this.l$h
+        return !this.h$h && (this.h$h = !0, t = this.FbDataInternal.logicTypeType(), e =
+            UnionCharacterConnectorLogicHelper_1.UnionCharacterConnectorLogicHelper
+            .GetUnionCharacterConnectorLogicObject(t)) && (this.l$h = UnionCharacterConnectorLogicHelper_1
+            .UnionCharacterConnectorLogicHelper.ReadUnionCharacterConnectorLogic(t, this.FbDataInternal
+                .logicType(e))), this.l$h
     }
 }
 exports.FbCharacterConnectorComponent = FbCharacterConnectorComponent;

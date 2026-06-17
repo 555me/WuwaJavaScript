@@ -12,10 +12,12 @@ class CheckSubLevelState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckSubLevelState(t, e) {
-        return (e || new CheckSubLevelState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckSubLevelState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckSubLevelState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckSubLevelState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckSubLevelState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class CheckSubLevelState {
     }
     checkList(t, e) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (e || new check_sub_level_state_config_js_1.CheckSubLevelStateConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new check_sub_level_state_config_js_1.CheckSubLevelStateConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     checkListLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class CheckSubLevelState {
         return t.endObject()
     }
     static createCheckSubLevelState(t, e, s, i) {
-        return CheckSubLevelState.startCheckSubLevelState(t), CheckSubLevelState.addType(t, e), CheckSubLevelState.addConditionCount(t, s), CheckSubLevelState.addCheckList(t, i), CheckSubLevelState.endCheckSubLevelState(t)
+        return CheckSubLevelState.startCheckSubLevelState(t), CheckSubLevelState.addType(t, e), CheckSubLevelState
+            .addConditionCount(t, s), CheckSubLevelState.addCheckList(t, i), CheckSubLevelState
+            .endCheckSubLevelState(t)
     }
 }
 exports.CheckSubLevelState = CheckSubLevelState;

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FloroRanchUnlockDataBase = void 0;
 class FloroRanchUnlockDataBase {
     constructor(t, s, o, e) {
-        this.Id = 0, this.Type = 0, this.IsUnLock = !1, this.ConditionId = 0, this.Id = t, this.IsUnLock = s, this.ConditionId = o, this.Type = e
+        this.Id = 0, this.Type = 0, this.IsUnLock = !1, this.ConditionId = 0, this.Id = t, this.IsUnLock = s, this
+            .ConditionId = o, this.Type = e
     }
     UpdateInfo(t, s) {
         this.IsUnLock = t, this.ConditionId = s

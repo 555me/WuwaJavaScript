@@ -18,10 +18,12 @@ class CommonModifyNameInputView extends CommonInputViewBase_1.CommonInputViewBas
         }
     }
     OnAddEventListener() {
-        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnModifyNameStateChange, this.Pha)
+        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .OnModifyNameStateChange, this.Pha)
     }
     OnRemoveEventListener() {
-        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnModifyNameStateChange, this.Pha)
+        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .OnModifyNameStateChange, this.Pha)
     }
     GetMaxLimit() {
         return CommonInputViewDefine_1.MAX_SINGLE_LENGTH
@@ -37,17 +39,21 @@ class CommonModifyNameInputView extends CommonInputViewBase_1.CommonInputViewBas
     }
     Hqe() {
         var e = ModelManager_1.ModelManager.PersonalModel.GetPersonalModifyNameState(),
-            e = (this.SetBottomTipsShowState(!0), 0 === e || 2 === e ? this.SetBottomTipsTextAndColor("PersonalProfile_ChangeNameLimit", UE.Color.FromHex("6E6A62FF")) : 1 === e && this.SetBottomTipsTextAndColor("PersonalProfile_ChangeNameProcess", UE.Color.FromHex("C25757FF")), 0 === e),
+            e = (this.SetBottomTipsShowState(!0), 0 === e || 2 === e ? this.SetBottomTipsTextAndColor(
+                    "PersonalProfile_ChangeNameLimit", UE.Color.FromHex("6E6A62FF")) : 1 === e && this
+                .SetBottomTipsTextAndColor("PersonalProfile_ChangeNameProcess", UE.Color.FromHex("C25757FF")),
+                0 === e),
             t = this.InputText.Text !== this.InputData.InputText,
             i = StringUtils_1.StringUtils.GetStringRealCount(this.InputText.Text) > this.GetMaxLimit();
         this.ConfirmButton.SetSelfInteractive(e && t && !i)
     }
     ExecuteInputConfirm(e) {
-        this.InputData.ConfirmFunc?.(e).then(e => {
-            e === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord && this.RefreshTips(4)
-        }, () => {
-            Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 10, "通用输入框执行出现未知错误")
-        })
+        this.InputData.ConfirmFunc?.(e)
+            .then(e => {
+                e === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord && this.RefreshTips(4)
+            }, () => {
+                Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 10, "通用输入框执行出现未知错误")
+            })
     }
 }
 exports.CommonModifyNameInputView = CommonModifyNameInputView;

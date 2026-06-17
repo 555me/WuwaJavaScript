@@ -11,10 +11,12 @@ class PasserbyNpcMoveState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPasserbyNpcMoveState(t, e) {
-        return (e || new PasserbyNpcMoveState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PasserbyNpcMoveState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPasserbyNpcMoveState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PasserbyNpcMoveState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PasserbyNpcMoveState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     moveState() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class PasserbyNpcMoveState {
         return t.endObject()
     }
     static createPasserbyNpcMoveState(t, e, s, a) {
-        return PasserbyNpcMoveState.startPasserbyNpcMoveState(t), PasserbyNpcMoveState.addMoveState(t, e), PasserbyNpcMoveState.addCharPositionState(t, s), PasserbyNpcMoveState.addMoveSpeed(t, a), PasserbyNpcMoveState.endPasserbyNpcMoveState(t)
+        return PasserbyNpcMoveState.startPasserbyNpcMoveState(t), PasserbyNpcMoveState.addMoveState(t, e),
+            PasserbyNpcMoveState.addCharPositionState(t, s), PasserbyNpcMoveState.addMoveSpeed(t, a),
+            PasserbyNpcMoveState.endPasserbyNpcMoveState(t)
     }
 }
 exports.PasserbyNpcMoveState = PasserbyNpcMoveState;

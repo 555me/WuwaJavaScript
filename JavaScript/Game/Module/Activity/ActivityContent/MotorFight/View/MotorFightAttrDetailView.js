@@ -13,16 +13,17 @@ const UE = require("ue"),
     MotorFightDetailAttrItem_1 = require("./Item/MotorFightDetailAttrItem");
 class MotorFightAttrDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.XLg = new Map, this.YLg = [], this.lqe = void 0, this.B7t = void 0, this.R0m = void 0, this.HEu = t => {
-            this.B7t.SelectGridProxyByKey(t);
-            t = this.JLg(t);
-            this.R0m?.RefreshByData(t)
-        }, this.Hwn = () => {
-            var t = new MotorFightAttrTabItem;
-            return t.OnToggleClickCallBack = this.HEu, t
-        }, this.zLg = () => new MotorFightDetailAttrItem_1.MotorFightDetailAttrItem, this.AMo = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.XLg = new Map, this.YLg = [], this.lqe = void 0, this.B7t = void 0, this.R0m =
+            void 0, this.HEu = t => {
+                this.B7t.SelectGridProxyByKey(t);
+                t = this.JLg(t);
+                this.R0m?.RefreshByData(t)
+            }, this.Hwn = () => {
+                var t = new MotorFightAttrTabItem;
+                return t.OnToggleClickCallBack = this.HEu, t
+            }, this.zLg = () => new MotorFightDetailAttrItem_1.MotorFightDetailAttrItem, this.AMo = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -32,7 +33,9 @@ class MotorFightAttrDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.Hwn), this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.zLg);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            .AMo), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.Hwn), this
+            .R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.zLg);
         var t = [],
             i = (t.push(this.B7t.RefreshByDataAsync([0, 1, 2])), this.JLg(0));
         t.push(this.R0m.RefreshByDataAsync(i)), await Promise.all(t), this.B7t.SelectGridProxy(0)
@@ -40,7 +43,9 @@ class MotorFightAttrDetailView extends UiViewBase_1.UiViewBase {
     JLg(t) {
         const i = this.XLg.get(t);
         if (i) return i;
-        0 === this.YLg.length && (this.YLg = [...ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightAttrShow()]);
+        0 === this.YLg.length && (this.YLg = [...ConfigManager_1.ConfigManager.MotorFightConfig
+            .GetMotorFightAttrShow()
+        ]);
         var e = [];
         for (const r of this.YLg)
             if (0 === t && r.ShowInMainGun || 1 === t && r.ShowInWingman || 2 === t && r.ShowInCommon) {
@@ -60,7 +65,8 @@ class MotorFightAttrTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
     }
     OnStart() {
-        this.GetExtendToggle(1).bLockStateOnSelect = !0, this.SetToggleState(!1)
+        this.GetExtendToggle(1)
+            .bLockStateOnSelect = !0, this.SetToggleState(!1)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -72,14 +78,17 @@ class MotorFightAttrTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, i, e) {
-        this.E9 = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), MotorFightDefine_1.motorFightAttrShowTypeToName[t]), this.GetItem(2)?.SetUIActive(!1)
+        this.E9 = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), MotorFightDefine_1
+                .motorFightAttrShowTypeToName[t]), this.GetItem(2)
+            ?.SetUIActive(!1)
     }
     GetKey(t, i) {
         return t
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(1).SetToggleState(t)
+        this.GetExtendToggle(1)
+            .SetToggleState(t)
     }
     OnSelected(t) {
         this.SetToggleState(!0)

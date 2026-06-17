@@ -15,7 +15,9 @@ class FbPlayEffect {
     }
     get Pos2() {
         var t, s;
-        return !this.Wdh && (this.Wdh = !0, t = this.FbDataInternal.pos2Type(), s = UnionPos2Helper_1.UnionPos2Helper.GetUnionPos2Object(t)) && (this.Qdh = UnionPos2Helper_1.UnionPos2Helper.ReadUnionPos2(t, this.FbDataInternal.pos2(s))), this.Qdh
+        return !this.Wdh && (this.Wdh = !0, t = this.FbDataInternal.pos2Type(), s = UnionPos2Helper_1
+            .UnionPos2Helper.GetUnionPos2Object(t)) && (this.Qdh = UnionPos2Helper_1.UnionPos2Helper
+            .ReadUnionPos2(t, this.FbDataInternal.pos2(s))), this.Qdh
     }
 }
 exports.FbPlayEffect = FbPlayEffect;

@@ -11,7 +11,8 @@ class BagFullTip extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetAdjustPanelVisible(e) {
-        this.GetItem(0).SetUIActive(e)
+        this.GetItem(0)
+            .SetUIActive(e)
     }
 }
 exports.BagFullTip = BagFullTip;

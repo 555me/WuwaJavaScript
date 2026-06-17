@@ -11,10 +11,12 @@ class FishingRoulette {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFishingRoulette(t, e) {
-        return (e || new FishingRoulette).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FishingRoulette)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFishingRoulette(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FishingRoulette).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FishingRoulette)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class FishingRoulette {
         return t.endObject()
     }
     static createFishingRoulette(t, e) {
-        return FishingRoulette.startFishingRoulette(t), FishingRoulette.addType(t, e), FishingRoulette.endFishingRoulette(t)
+        return FishingRoulette.startFishingRoulette(t), FishingRoulette.addType(t, e), FishingRoulette
+            .endFishingRoulette(t)
     }
 }
 exports.FishingRoulette = FishingRoulette;

@@ -7,7 +7,8 @@ const UE = require("ue"),
     FloroRanchTechNodeItem_1 = require("./FloroRanchTechNodeItem");
 class FloroRanchTechGridPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.b3u = [], this.ScrollViewDelegate = void 0, this.OnSelectTechNode = e => {}, this.GridIndex = 0, this.DisplayIndex = 0
+        super(...arguments), this.b3u = [], this.ScrollViewDelegate = void 0, this.OnSelectTechNode = e => {},
+            this.GridIndex = 0, this.DisplayIndex = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,9 +24,10 @@ class FloroRanchTechGridPanel extends UiPanelBase_1.UiPanelBase {
             if (i) i.Refresh();
             else {
                 const h = new FloroRanchTechNodeItem_1.FloroRanchTechNodeItem(o, r, this.RootItem);
-                h.CreateThenShowByResourceIdAsync("UiItem_PastureSkillA", o).then(() => {
-                    h.OnClickCallback = this.OnSelectTechNode, h.Refresh()
-                }), this.b3u[r.Row] = h
+                h.CreateThenShowByResourceIdAsync("UiItem_PastureSkillA", o)
+                    .then(() => {
+                        h.OnClickCallback = this.OnSelectTechNode, h.Refresh()
+                    }), this.b3u[r.Row] = h
             }
         }
     }

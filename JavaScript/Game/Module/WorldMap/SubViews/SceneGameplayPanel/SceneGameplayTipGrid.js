@@ -9,9 +9,10 @@ const ue_1 = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class SceneGameplayTipGrid extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnClickPreviewCall = void 0, this.uFo = void 0, this.a_i = !1, this.h_i = [], this.aFo = () => {
-            this.OnClickPreviewCall?.()
-        }
+        super(...arguments), this.OnClickPreviewCall = void 0, this.uFo = void 0, this.a_i = !1, this.h_i = [],
+            this.aFo = () => {
+                this.OnClickPreviewCall?.()
+            }
     }
     Initialize(e) {
         this.CreateThenShowByActor(e)
@@ -28,27 +29,33 @@ class SceneGameplayTipGrid extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(2).SetUIActive(!1)
+        this.GetItem(2)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.h_i.length = 0, this.OnClickPreviewCall = void 0
     }
     Refresh(e, i, t = !1, s = !1, r = !1) {
-        this.uFo = e, t ? this.cFo(i) : this.qEi(i), this.GetItem(4)?.SetUIActive(r), this.Yli(s)
+        this.uFo = e, t ? this.cFo(i) : this.qEi(i), this.GetItem(4)
+            ?.SetUIActive(r), this.Yli(s)
     }
     SetBtnPreviewVisible(e) {
-        this.GetButton(3).RootUIComp.SetUIActive(e)
+        this.GetButton(3)
+            .RootUIComp.SetUIActive(e)
     }
     Yli(t = !1) {
         this.a_i = !!this.uFo && 0 < this.uFo.size;
         let s = 0;
         if (this.a_i) {
-            var r = this.GetItem(2).GetOwner(),
+            var r = this.GetItem(2)
+                .GetOwner(),
                 a = this.GetItem(1);
             let i = 0;
             for (const h of this.uFo) {
                 let e = this.h_i[i];
-                e || ((e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid).Initialize(LguiUtil_1.LguiUtil.DuplicateActor(r, a)), this.h_i.push(e)), this.OnRefreshItemGrid(e, h[0], h[1], t), e.SetActive(!0), i++
+                e || ((e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
+                        .Initialize(LguiUtil_1.LguiUtil.DuplicateActor(r, a)), this.h_i.push(e)), this
+                    .OnRefreshItemGrid(e, h[0], h[1], t), e.SetActive(!0), i++
             }
             s = this.uFo.size
         }
@@ -67,10 +74,12 @@ class SceneGameplayTipGrid extends UiPanelBase_1.UiPanelBase {
 class SceneGameplayTipGridMonster extends(exports.SceneGameplayTipGrid = SceneGameplayTipGrid) {
     OnRefreshItemGrid(e, i, t, s = 0) {
         e.ApplyPropSmallItemGrid({
-            Data: i,
-            Type: 4,
-            IconPath: ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(i).Icon
-        }), e.SetAllowClickBack(!1), e.GetItemGridExtendToggle()?.SetToggleStateForce(2, !1)
+                Data: i,
+                Type: 4,
+                IconPath: ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(i)
+                    .Icon
+            }), e.SetAllowClickBack(!1), e.GetItemGridExtendToggle()
+            ?.SetToggleStateForce(2, !1)
     }
 }
 exports.SceneGameplayTipGridMonster = SceneGameplayTipGridMonster;

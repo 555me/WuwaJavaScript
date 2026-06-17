@@ -13,10 +13,12 @@ class CreatePrefab {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCreatePrefab(e, t) {
-        return (t || new CreatePrefab).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CreatePrefab)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCreatePrefab(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CreatePrefab).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CreatePrefab)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     posEntityId() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -60,7 +62,9 @@ class CreatePrefab {
         return e.endObject()
     }
     static createCreatePrefab(e, t, r, a, i, s) {
-        return CreatePrefab.startCreatePrefab(e), CreatePrefab.addPosEntityId(e, t), CreatePrefab.addConfigType(e, r), CreatePrefab.addConfig(e, a), CreatePrefab.addVarNameType(e, i), CreatePrefab.addVarName(e, s), CreatePrefab.endCreatePrefab(e)
+        return CreatePrefab.startCreatePrefab(e), CreatePrefab.addPosEntityId(e, t), CreatePrefab.addConfigType(e,
+                r), CreatePrefab.addConfig(e, a), CreatePrefab.addVarNameType(e, i), CreatePrefab.addVarName(e, s),
+            CreatePrefab.endCreatePrefab(e)
     }
 }
 exports.CreatePrefab = CreatePrefab;

@@ -23,9 +23,10 @@ const UE = require("ue"),
     playerItemSeqNames = [SEQ_NAME_PLAYER_01, SEQ_NAME_PLAYER_02, SEQ_NAME_PLAYER_03];
 class RewardExploreOnlineChallengePlayer extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.c9_ = !1, this.u9_ = [], this.d9_ = [], this.m9_ = [], this.SPe = void 0, this.SWs = () => {
-            this.FullRefresh()
-        }
+        super(...arguments), this.c9_ = !1, this.u9_ = [], this.d9_ = [], this.m9_ = [], this.SPe = void 0, this
+            .SWs = () => {
+                this.FullRefresh()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -51,18 +52,21 @@ class RewardExploreOnlineChallengePlayer extends UiPanelBase_1.UiPanelBase {
         this.bNe(), this.Og()
     }
     async SHe() {
-        this.GetText(0).SetUIActive(!1), this.u9_ = [];
+        this.GetText(0)
+            .SetUIActive(!1), this.u9_ = [];
         var t = [];
         for (let e = 0; e < MAX_PLAYER_COUNT; e++) {
             var i = new RewardExploreOnlineChallengePlayerItem_1.RewardExploreOnlineChallengePlayerItem;
-            this.u9_.push(i), t.push(i.CreateByActorAsync(this.GetItem(playerItemChildTypes[e]).GetOwner()))
+            this.u9_.push(i), t.push(i.CreateByActorAsync(this.GetItem(playerItemChildTypes[e])
+                .GetOwner()))
         }
         await Promise.all(t)
     }
     bNe() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetAllScenePlayers();
         this.d9_ = this.m9_, this.m9_ = [];
-        for (const t of e) 0 === ModelManager_1.ModelManager.OnlineModel.GetContinuingChallengeConfirmState(t.GetPlayerId()) && this.m9_.push(t.GetPlayerId())
+        for (const t of e) 0 === ModelManager_1.ModelManager.OnlineModel.GetContinuingChallengeConfirmState(t
+            .GetPlayerId()) && this.m9_.push(t.GetPlayerId())
     }
     Og() {
         this.C9_(), this.p9_()
@@ -72,11 +76,14 @@ class RewardExploreOnlineChallengePlayer extends UiPanelBase_1.UiPanelBase {
         else {
             this.SetUiActive(!0);
             var t = playerItemIndicesUsedBySeq[this.m9_.length - 1];
-            for (let e = 0; e < MAX_PLAYER_COUNT; e++) e < this.m9_.length ? (this.u9_[t[e]].SetUiActive(!0), this.u9_[t[e]].Refresh(this.m9_[e])) : this.u9_[t[e]].SetUiActive(!1)
+            for (let e = 0; e < MAX_PLAYER_COUNT; e++) e < this.m9_.length ? (this.u9_[t[e]].SetUiActive(!0),
+                this.u9_[t[e]].Refresh(this.m9_[e])) : this.u9_[t[e]].SetUiActive(!1)
         }
     }
     p9_() {
-        this.m9_.length <= this.d9_.length || (this.SPe?.PlayLevelSequenceByName(playerItemSeqNames[this.m9_.length - 1]), this.c9_) || (this.GetText(0).SetUIActive(!0), this.SPe?.PlayLevelSequenceByName(SEQ_NAME_TEX), this.c9_ = !0)
+        this.m9_.length <= this.d9_.length || (this.SPe?.PlayLevelSequenceByName(playerItemSeqNames[this.m9_
+            .length - 1]), this.c9_) || (this.GetText(0)
+            .SetUIActive(!0), this.SPe?.PlayLevelSequenceByName(SEQ_NAME_TEX), this.c9_ = !0)
     }
 }
 exports.RewardExploreOnlineChallengePlayer = RewardExploreOnlineChallengePlayer;

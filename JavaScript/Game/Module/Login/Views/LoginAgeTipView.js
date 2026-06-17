@@ -9,8 +9,10 @@ const UE = require("ue"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
     UiManager_1 = require("../../../Ui/UiManager");
 var ELoginShowType;
-! function(e) {
-    e[e.AgeTip = 0] = "AgeTip", e[e.UserAgreement = 1] = "UserAgreement", e[e.PrivacyAgreement = 2] = "PrivacyAgreement", e[e.ChildPrivacyAgreement = 3] = "ChildPrivacyAgreement", e[e.LoginNotice = 4] = "LoginNotice"
+! function (e) {
+    e[e.AgeTip = 0] = "AgeTip", e[e.UserAgreement = 1] = "UserAgreement", e[e.PrivacyAgreement = 2] =
+        "PrivacyAgreement", e[e.ChildPrivacyAgreement = 3] = "ChildPrivacyAgreement", e[e.LoginNotice = 4] =
+        "LoginNotice"
 }(ELoginShowType = exports.ELoginShowType || (exports.ELoginShowType = {}));
 class LoginAgeTipView extends UiViewBase_1.UiViewBase {
     constructor() {
@@ -39,7 +41,9 @@ class LoginAgeTipView extends UiViewBase_1.UiViewBase {
     bEi(e) {
         switch (e) {
             case ELoginShowType.AgeTip:
-                this.GetText(0).SetUIActive(!0), this.GetText(0).SetText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("AgeTip"));
+                this.GetText(0)
+                    .SetUIActive(!0), this.GetText(0)
+                    .SetText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("AgeTip"));
                 break;
             case ELoginShowType.UserAgreement:
             case ELoginShowType.PrivacyAgreement:
@@ -47,7 +51,8 @@ class LoginAgeTipView extends UiViewBase_1.UiViewBase {
                 this.GEi(ConfigManager_1.ConfigManager.TextConfig.GetTextById(ELoginShowType[e]));
                 break;
             case ELoginShowType.LoginNotice:
-                ModelManager_1.ModelManager.LoginModel.LoginNotice && this.GEi(ModelManager_1.ModelManager.LoginModel.LoginNotice.content)
+                ModelManager_1.ModelManager.LoginModel.LoginNotice && this.GEi(ModelManager_1.ModelManager
+                    .LoginModel.LoginNotice.content)
         }
     }
     GEi(e) {
@@ -55,11 +60,15 @@ class LoginAgeTipView extends UiViewBase_1.UiViewBase {
         for (let e = 0; e < 3; e++) {
             var a = i.indexOf("\n", 6e3);
             if (-1 === a) {
-                i.length < 6e3 && (this.GetText(0 + e).SetUIActive(!0), this.GetText(0 + e).SetText(i));
+                i.length < 6e3 && (this.GetText(0 + e)
+                    .SetUIActive(!0), this.GetText(0 + e)
+                    .SetText(i));
                 break
             }
             var r = i.substr(0, a);
-            this.GetText(0 + e).SetUIActive(!0), this.GetText(0 + e).SetText(r), i = i.substr(a + 1)
+            this.GetText(0 + e)
+                .SetUIActive(!0), this.GetText(0 + e)
+                .SetText(r), i = i.substr(a + 1)
         }
     }
     qEi(e) {
@@ -78,10 +87,12 @@ class LoginAgeTipView extends UiViewBase_1.UiViewBase {
                 i = "ChildPrivacyTitle";
                 break;
             case ELoginShowType.LoginNotice:
-                return void(ModelManager_1.ModelManager.LoginModel.LoginNotice && this.GetText(4).SetText(ModelManager_1.ModelManager.LoginModel.LoginNotice.Title))
+                return void(ModelManager_1.ModelManager.LoginModel.LoginNotice && this.GetText(4)
+                    .SetText(ModelManager_1.ModelManager.LoginModel.LoginNotice.Title))
         }
         e = ConfigManager_1.ConfigManager.TextConfig.GetTextById(i);
-        this.GetText(4).SetText(e)
+        this.GetText(4)
+            .SetText(e)
     }
 }
 exports.LoginAgeTipView = LoginAgeTipView;

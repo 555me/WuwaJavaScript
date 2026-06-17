@@ -11,7 +11,8 @@ class RoleDevelopHotRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMe
         this.SetSelected(!1, !0)
     }
     OnRefresh(e, t, o) {
-        var r = (this.Data = e).GetDevelopRoleData(),
+        var r = (this.Data = e)
+            .GetDevelopRoleData(),
             r = {
                 Type: 5,
                 Data: e,

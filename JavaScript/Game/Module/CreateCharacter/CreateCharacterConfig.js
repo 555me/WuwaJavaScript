@@ -8,7 +8,8 @@ const Log_1 = require("../../../Core/Common/Log"),
 class CreateCharacterConfig extends ConfigBase_1.ConfigBase {
     GetInitialRoles() {
         var e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("initial_role");
-        return 2 !== e.length && Log_1.Log.CheckError() && Log_1.Log.Error("CreateCharacter", 8, "初始化角色数量错误, 应该为2", ["count", e.length]), e
+        return 2 !== e.length && Log_1.Log.CheckError() && Log_1.Log.Error("CreateCharacter", 8,
+            "初始化角色数量错误, 应该为2", ["count", e.length]), e
     }
     GetInitName() {
         return CommonParamById_1.configCommonParamById.GetStringConfig("default_name_prefix")

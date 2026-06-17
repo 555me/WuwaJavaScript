@@ -10,7 +10,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class RolePreviewDescribeTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.CharacterVoiceTitleText = void 0, this.CharacterVoiceNameText = void 0, this.AttributeIconTexture = void 0, this.AttributeText = void 0
+        super(...arguments), this.CharacterVoiceTitleText = void 0, this.CharacterVoiceNameText = void 0, this
+            .AttributeIconTexture = void 0, this.AttributeText = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,12 +29,20 @@ class RolePreviewDescribeTabView extends UiTabViewBase_1.UiTabViewBase {
         this.gCt(), this.PlayMontageStart()
     }
     OnBeforeDestroy() {
-        this.CharacterVoiceTitleText = void 0, this.CharacterVoiceNameText = void 0, this.AttributeIconTexture = void 0, this.AttributeText = void 0
+        this.CharacterVoiceTitleText = void 0, this.CharacterVoiceNameText = void 0, this.AttributeIconTexture =
+            void 0, this.AttributeText = void 0
     }
     gCt() {
         var e, i = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleInstance(),
             i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i.GetRoleId());
-        i && (this.GetText(0).ShowTextNew(i.Name), e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponTypeName(i.WeaponType), this.GetText(1).SetText(e), this.GetText(2).ShowTextNew(i.Introduction)), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "RoleFilterWeapon"), this.CharacterVoiceTitleText = this.GetText(4), this.CharacterVoiceNameText = this.GetText(5), this.AttributeIconTexture = this.GetTexture(6), this.AttributeText = this.GetText(7), this.SetCharacterVoiceInfo(), this.SetAttributeInfo()
+        i && (this.GetText(0)
+                .ShowTextNew(i.Name), e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponTypeName(i
+                    .WeaponType), this.GetText(1)
+                .SetText(e), this.GetText(2)
+                .ShowTextNew(i.Introduction)), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3),
+                "RoleFilterWeapon"), this.CharacterVoiceTitleText = this.GetText(4), this
+            .CharacterVoiceNameText = this.GetText(5), this.AttributeIconTexture = this.GetTexture(6), this
+            .AttributeText = this.GetText(7), this.SetCharacterVoiceInfo(), this.SetAttributeInfo()
     }
     SetCharacterVoiceInfo() {
         this.CharacterVoiceTitleText.SetUIActive(!1), this.CharacterVoiceNameText.SetUIActive(!1)

@@ -18,7 +18,8 @@ class ShipTowerBuffTips extends UiPanelBase_1.UiPanelBase {
         await this.CreateThenShowByActorAsync(e.GetOwner())
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.s4e = new GenericLayout_1.GenericLayout(this.GetGridLayout(9), this.vs_)
+        await super.OnBeforeStartAsync(), this.s4e = new GenericLayout_1.GenericLayout(this.GetGridLayout(9),
+            this.vs_)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,8 +44,12 @@ class ShipTowerBuffTips extends UiPanelBase_1.UiPanelBase {
         this.Pe = e;
         var e = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(this.Pe.ItemId),
             i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.Pe.ItemId),
-            i = (this.GetText(2).ShowTextNew(e.Title), this.GetText(3).ShowTextNew(i.BgDescription), this.SetTextureByPath(i.IconMiddle, this.GetTexture(4)), !!e.GetWayData?.length);
-        this.GetGridLayout(9).RootUIComp.SetUIActive(i), i && this.s4e?.RefreshByDataAsync(e.GetWayData)
+            i = (this.GetText(2)
+                .ShowTextNew(e.Title), this.GetText(3)
+                .ShowTextNew(i.BgDescription), this.SetTextureByPath(i.IconMiddle, this.GetTexture(4)), !!e
+                .GetWayData?.length);
+        this.GetGridLayout(9)
+            .RootUIComp.SetUIActive(i), i && this.s4e?.RefreshByDataAsync(e.GetWayData)
     }
 }
 exports.ShipTowerBuffTips = ShipTowerBuffTips;

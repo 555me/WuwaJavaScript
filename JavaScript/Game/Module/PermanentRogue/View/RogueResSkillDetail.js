@@ -20,18 +20,22 @@ class RogueResSkillDetail extends UiPanelBase_1.UiPanelBase {
                 e = RogueResThemeById_1.configRogueResThemeById.GetConfig(e.SeasonId),
                 e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCurrency(e.SkillItem),
                 i = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetSkillLevelById(this.Data.Id);
-            e < (this.Data?.Consule[i] ?? 0) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_200003_Text") : ActivityPermanentRogueController_1.ActivityPermanentRogueController.RequestRogueResTalentSkillLevel(this.Data.Id).then(() => {
-                this.Refresh(this.Data);
-                var e = RogueResTalentTreeDescById_1.configRogueResTalentTreeDescById.GetConfig(this.Data.Describe),
-                    e = {
-                        Title: "Text_ResonanceUnlockSuccess_Text",
-                        TextList: [{
-                            TextId: e.TalentDesc,
-                            Params: e.Args
-                        }]
-                    };
-                RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.OpenSuccessEffectView(e)
-            })
+            e < (this.Data?.Consule[i] ?? 0) ? ScrollingTipsController_1.ScrollingTipsController
+                .ShowTipsByTextId("ErrorCode_200003_Text") : ActivityPermanentRogueController_1
+                .ActivityPermanentRogueController.RequestRogueResTalentSkillLevel(this.Data.Id)
+                .then(() => {
+                    this.Refresh(this.Data);
+                    var e = RogueResTalentTreeDescById_1.configRogueResTalentTreeDescById.GetConfig(this
+                            .Data.Describe),
+                        e = {
+                            Title: "Text_ResonanceUnlockSuccess_Text",
+                            TextList: [{
+                                TextId: e.TalentDesc,
+                                Params: e.Args
+                            }]
+                        };
+                    RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.OpenSuccessEffectView(e)
+                })
         }
     }
     OnRegisterComponent() {
@@ -58,24 +62,57 @@ class RogueResSkillDetail extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(2)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1), this.GetText(0)?.SetText(""), this.GetText(3)?.SetText(""), this.GetText(4)?.SetText(""), this.GetText(6)?.SetText(""), this.GetText(7)?.SetText(""), this.GetText(8)?.SetText("")
+        this.GetItem(2)
+            ?.SetUIActive(!1), this.GetItem(5)
+            ?.SetUIActive(!1), this.GetText(0)
+            ?.SetText(""), this.GetText(3)
+            ?.SetText(""), this.GetText(4)
+            ?.SetText(""), this.GetText(6)
+            ?.SetText(""), this.GetText(7)
+            ?.SetText(""), this.GetText(8)
+            ?.SetText("")
     }
     Refresh(e) {
         this.Data = e;
         var i = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetSkillLevelById(e.Id),
             t = RogueResTalentTreeDescById_1.configRogueResTalentTreeDescById.GetConfig(e.Describe),
             s = i >= e.Consule.length,
-            t = (this.SetSpriteByPath(t.TalentIcon, this.GetSprite(1), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.TalentName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_LevelNumber_Text", i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.TalentDesc, t.Args[i <= 0 ? 0 : i - 1]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "Text_LevelNumber_Text", i + 1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.TalentDesc, t.Args[s ? i - 1 : i]), RogueResTalentTreeById_1.configRogueResTalentTreeById.GetConfig(this.Data.Id)),
+            t = (this.SetSpriteByPath(t.TalentIcon, this.GetSprite(1), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                    this.GetText(0), t.TalentName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3),
+                    "Text_LevelNumber_Text", i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t
+                    .TalentDesc, t.Args[i <= 0 ? 0 : i - 1]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                    6), "Text_LevelNumber_Text", i + 1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t
+                    .TalentDesc, t.Args[s ? i - 1 : i]), RogueResTalentTreeById_1.configRogueResTalentTreeById
+                .GetConfig(this.Data.Id)),
             t = RogueResThemeById_1.configRogueResThemeById.GetConfig(t.SeasonId),
             r = RogueResCurrencyById_1.configRogueResCurrencyById.GetConfig(t.SkillItem),
             t = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCurrency(t.SkillItem),
             e = e.Consule[i],
             t = e <= t,
             o = this.GetText(8);
-        o.SetText(e?.toString()), t ? o.SetChangeColor(!1, o.changeColor) : o.SetChangeColor(!0, o.changeColor), this.SetTextureByPath(r.IconSmall, this.GetTexture(12)), this.UpdateDetail(i, s)
+        o.SetText(e?.toString()), t ? o.SetChangeColor(!1, o.changeColor) : o.SetChangeColor(!0, o.changeColor),
+            this.SetTextureByPath(r.IconSmall, this.GetTexture(12)), this.UpdateDetail(i, s)
     }
     UpdateDetail(e, i) {
-        e < 0 ? (this.GetItem(2).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetItem(16).SetUIActive(!1), this.GetButton(9).RootUIComp.SetUIActive(!1), this.GetItem(14).SetUIActive(!0), this.GetItem(13).SetUIActive(!1)) : 0 === e ? (this.GetItem(2).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetItem(16).SetUIActive(!0), this.GetButton(9).RootUIComp.SetUIActive(!0), this.GetItem(14).SetUIActive(!1), this.GetItem(13).SetUIActive(!1)) : (this.GetItem(2).SetUIActive(!i), this.GetItem(5).SetUIActive(!i), this.GetItem(16).SetUIActive(!i), this.GetButton(9).RootUIComp.SetUIActive(!i), this.GetItem(14).SetUIActive(!1), this.GetItem(13).SetUIActive(i))
+        e < 0 ? (this.GetItem(2)
+            .SetUIActive(!1), this.GetItem(5)
+            .SetUIActive(!1), this.GetItem(16)
+            .SetUIActive(!1), this.GetButton(9)
+            .RootUIComp.SetUIActive(!1), this.GetItem(14)
+            .SetUIActive(!0), this.GetItem(13)
+            .SetUIActive(!1)) : 0 === e ? (this.GetItem(2)
+            .SetUIActive(!1), this.GetItem(5)
+            .SetUIActive(!1), this.GetItem(16)
+            .SetUIActive(!0), this.GetButton(9)
+            .RootUIComp.SetUIActive(!0), this.GetItem(14)
+            .SetUIActive(!1), this.GetItem(13)
+            .SetUIActive(!1)) : (this.GetItem(2)
+            .SetUIActive(!i), this.GetItem(5)
+            .SetUIActive(!i), this.GetItem(16)
+            .SetUIActive(!i), this.GetButton(9)
+            .RootUIComp.SetUIActive(!i), this.GetItem(14)
+            .SetUIActive(!1), this.GetItem(13)
+            .SetUIActive(i))
     }
 }
 exports.RogueResSkillDetail = RogueResSkillDetail;

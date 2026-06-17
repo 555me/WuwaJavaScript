@@ -42,7 +42,8 @@ class AiBattleWanderGroup {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAiBattleWanderGroup(t, s) {
-        return (s || new AiBattleWanderGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AiBattleWanderGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -61,7 +62,9 @@ class AiBattleWanderGroup {
     }
     distancerangeArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetNearactionratesAt(t) {
         return this.nearactionrates(t)
@@ -76,7 +79,9 @@ class AiBattleWanderGroup {
     }
     nearactionratesArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetMiddleactionratesAt(t) {
         return this.middleactionrates(t)
@@ -91,7 +96,9 @@ class AiBattleWanderGroup {
     }
     middleactionratesArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFaractionratesAt(t) {
         return this.faractionrates(t)
@@ -106,7 +113,9 @@ class AiBattleWanderGroup {
     }
     faractionratesArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetTurnspeedsAt(t) {
         return this.turnspeeds(t)
@@ -121,7 +130,9 @@ class AiBattleWanderGroup {
     }
     turnspeedsArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     runturnspeed() {
         var t = this.J7.__offset(this.z7, 16);
@@ -129,11 +140,13 @@ class AiBattleWanderGroup {
     }
     wandertime(t) {
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + s), this.J7) : null
     }
     sumwandertime(t) {
         var s = this.J7.__offset(this.z7, 20);
-        return s ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + s), this.J7) : null
     }
     onlyforward() {
         var t = this.J7.__offset(this.z7, 22);

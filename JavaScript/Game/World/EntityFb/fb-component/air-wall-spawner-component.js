@@ -12,10 +12,12 @@ class AirWallSpawnerComponent {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsAirWallSpawnerComponent(t, r) {
-        return (r || new AirWallSpawnerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new AirWallSpawnerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAirWallSpawnerComponent(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new AirWallSpawnerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new AirWallSpawnerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,8 @@ class AirWallSpawnerComponent {
     }
     wallActorsRef(t, r) {
         var e = this.bb.__offset(this.bb_pos, 20);
-        return e ? (r || new actor_ref_js_1.ActorRef).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (r || new actor_ref_js_1.ActorRef)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     wallActorsRefLength() {
         var t = this.bb.__offset(this.bb_pos, 20);
@@ -99,7 +102,12 @@ class AirWallSpawnerComponent {
         return t.endObject()
     }
     static createAirWallSpawnerComponent(t, r, e, i, a, s, n, o, l, h) {
-        return AirWallSpawnerComponent.startAirWallSpawnerComponent(t), AirWallSpawnerComponent.addDisabled(t, r), AirWallSpawnerComponent.addSplineEntity(t, e), AirWallSpawnerComponent.addWallName(t, i), AirWallSpawnerComponent.addThickness(t, a), AirWallSpawnerComponent.addHeight(t, s), AirWallSpawnerComponent.addBiasDirection(t, n), AirWallSpawnerComponent.addIsExtend(t, o), AirWallSpawnerComponent.addHasCover(t, l), AirWallSpawnerComponent.addWallActorsRef(t, h), AirWallSpawnerComponent.endAirWallSpawnerComponent(t)
+        return AirWallSpawnerComponent.startAirWallSpawnerComponent(t), AirWallSpawnerComponent.addDisabled(t, r),
+            AirWallSpawnerComponent.addSplineEntity(t, e), AirWallSpawnerComponent.addWallName(t, i),
+            AirWallSpawnerComponent.addThickness(t, a), AirWallSpawnerComponent.addHeight(t, s),
+            AirWallSpawnerComponent.addBiasDirection(t, n), AirWallSpawnerComponent.addIsExtend(t, o),
+            AirWallSpawnerComponent.addHasCover(t, l), AirWallSpawnerComponent.addWallActorsRef(t, h),
+            AirWallSpawnerComponent.endAirWallSpawnerComponent(t)
     }
 }
 exports.AirWallSpawnerComponent = AirWallSpawnerComponent;

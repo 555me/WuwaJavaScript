@@ -13,7 +13,8 @@ const UE = require("ue"),
 class CommonQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
     constructor() {
         super(...arguments), this.wrp = () => {
-            this.UseCurrentSkill(), QuickHackController_1.QuickHackController.CheckRamEnoughUseAnySkill() || QuickHackController_1.QuickHackController.InteractFinish()
+            this.UseCurrentSkill(), QuickHackController_1.QuickHackController.CheckRamEnoughUseAnySkill() ||
+                QuickHackController_1.QuickHackController.InteractFinish()
         }, this.Ezu = () => {
             QuickHackController_1.QuickHackController.InteractFinish()
         }, this.k9a = () => {
@@ -22,7 +23,10 @@ class CommonQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
             QuickHackController_1.QuickHackController.LookAtNextEnableLockTarget(!1)
         }, this.cci = (e, r) => {
             var t;
-            0 !== r && (t = ModelManager_1.ModelManager.QuickHackModel.CurrentSkillList) && 0 !== t.length && (AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_SELECT_SKILL), QuickHackController_1.QuickHackController.SelectNextSkill(r < 0, !1))
+            0 !== r && (t = ModelManager_1.ModelManager.QuickHackModel.CurrentSkillList) && 0 !== t
+                .length && (AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1
+                        .QUICK_HACK_AUDIO_COMMON_SELECT_SKILL), QuickHackController_1.QuickHackController
+                    .SelectNextSkill(r < 0, !1))
         }
     }
     OnRegisterComponent() {
@@ -114,17 +118,21 @@ class CommonQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
         }
     }
     RefreshInput(e) {
-        e ? ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci) : ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci)
+        e ? ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1
+                .axisMappings.WheelAxis, this.cci) : ControllerHolder_1.ControllerHolder
+            .InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci)
     }
     OnUpdateCurrentSkillCanUse(e) {
-        this.GetButton(14).SetSelfInteractive(e)
+        this.GetButton(14)
+            .SetSelfInteractive(e)
     }
     GetSelectSkillAudioPath() {
         return QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_SELECT_SKILL
     }
     GetSkillItems() {
         var e = [];
-        return e.push(this.GetItem(6)), e.push(this.GetItem(30)), e.push(this.GetItem(31)), e.push(this.GetItem(32)), e
+        return e.push(this.GetItem(6)), e.push(this.GetItem(30)), e.push(this.GetItem(31)), e.push(this.GetItem(
+            32)), e
     }
 }
 exports.CommonQuickHackView = CommonQuickHackView;

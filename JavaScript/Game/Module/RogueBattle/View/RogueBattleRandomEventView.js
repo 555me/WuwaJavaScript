@@ -8,7 +8,8 @@ const UE = require("ue"),
     RogueBattleRandomEventItem_1 = require("../Component/RogueBattleRandomEventItem");
 class RogueBattleRandomEventView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OptionLayout = void 0, this.Bqe = () => new RogueBattleRandomEventItem_1.RogueBattleRandomEventItem
+        super(...arguments), this.OptionLayout = void 0, this.Bqe = () => new RogueBattleRandomEventItem_1
+            .RogueBattleRandomEventItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

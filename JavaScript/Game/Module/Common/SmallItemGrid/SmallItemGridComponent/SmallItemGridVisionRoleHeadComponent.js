@@ -21,7 +21,8 @@ class SmallItemGridVisionRoleHeadComponent extends SmallItemGridComponent_1.Smal
             var t = e;
             if (t && 0 !== t) {
                 const r = this.GetTexture(0);
-                var i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t)?.Card;
+                var i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t)
+                    ?.Card;
                 i ? (r.SetUIActive(!1), this.SetRoleIcon(i, r, t, void 0, () => {
                     r.SetUIActive(!0)
                 }), this.qwt(e), this.Gwt(e), this.SetActive(!0)) : this.SetActive(!1)
@@ -29,10 +30,12 @@ class SmallItemGridVisionRoleHeadComponent extends SmallItemGridComponent_1.Smal
         } else this.SetActive(!1)
     }
     qwt(e) {
-        this.GetSprite(2).SetUIActive(!1)
+        this.GetSprite(2)
+            .SetUIActive(!1)
     }
     Gwt(e) {
-        this.GetSprite(1).SetUIActive(!0)
+        this.GetSprite(1)
+            .SetUIActive(!0)
     }
 }
 exports.SmallItemGridVisionRoleHeadComponent = SmallItemGridVisionRoleHeadComponent;

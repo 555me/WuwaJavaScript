@@ -30,10 +30,14 @@ class FormationHeadIconEnergyBar {
     }
     InitData(e, a, r, n) {
         var i, o = r?.EntityHandle?.Id;
-        o && !this.Qn1.has(o) && (this.hdt.has(o) ? this.RefreshVisible(o, r.IsCurEntity, n) : (i = r.HeadIconEnergyBarConfig) && (a = a.PlayerId === ModelManager_1.ModelManager.PlayerInfoModel.GetId(), i.FormationVisible || a) ? (a = 0 <= n ? this.Wn1[n] : this.Wn1[0], this.cdt(a, r, o, i), this.RefreshVisible(o, r.IsCurEntity)) : this.Qn1.add(o))
+        o && !this.Qn1.has(o) && (this.hdt.has(o) ? this.RefreshVisible(o, r.IsCurEntity, n) : (i = r
+            .HeadIconEnergyBarConfig) && (a = a.PlayerId === ModelManager_1.ModelManager.PlayerInfoModel
+            .GetId(), i.FormationVisible || a) ? (a = 0 <= n ? this.Wn1[n] : this.Wn1[0], this.cdt(a, r, o,
+            i), this.RefreshVisible(o, r.IsCurEntity)) : this.Qn1.add(o))
     }
     RefreshVisible(e, a, r = -1) {
-        e && (e = this.hdt.get(e)) && (a ? e.SetVisible(!1, 1) : (e.SetVisible(!0, 1), 0 <= r && (a = this.Wn1[r]) && e.ChangeParent(a)))
+        e && (e = this.hdt.get(e)) && (a ? e.SetVisible(!1, 1) : (e.SetVisible(!0, 1), 0 <= r && (a = this.Wn1[
+            r]) && e.ChangeParent(a)))
     }
     Destroy() {
         for (const e of this.hdt.values()) e.Destroy();

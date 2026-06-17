@@ -14,14 +14,19 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     SurvivorsActivityDefine_1 = require("./SurvivorsActivityDefine");
 class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.ActId = 0, this.RewardTaskMap = new Map, this.RewardType2TaskIdList = new Map, this.ox_ = new Map, this.MilestoneRewardMaxCount = 0, this.MilestoneItemId = 0, this.LevelMap = new Map, this.TalentNodeMap = new Map, this.TalentAreaMap = new Map, this.CurrentSelectNode = void 0, this.RoleMap = new Map, this.WeaponMap = new Map, this.ItemMap = new Map
+        super(...arguments), this.ActId = 0, this.RewardTaskMap = new Map, this.RewardType2TaskIdList = new Map,
+            this.ox_ = new Map, this.MilestoneRewardMaxCount = 0, this.MilestoneItemId = 0, this.LevelMap =
+            new Map, this.TalentNodeMap = new Map, this.TalentAreaMap = new Map, this.CurrentSelectNode =
+            void 0, this.RoleMap = new Map, this.WeaponMap = new Map, this.ItemMap = new Map
     }
     OnInit(t) {
-        var e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsActivityConfigByActivityId(this.Id);
+        var e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsActivityConfigByActivityId(this
+            .Id);
         e && (this.ActId = e.Id, this.bfm(), this.sx_(), this.OKs(), this.QSd(), this.sGe(), this.KSd())
     }
     PhraseEx(t) {
-        this.CheckIfInShowTime() && ModelManager_1.ModelManager.SurvivorsRogueModel.SetCurrentActivityId(this.Id);
+        this.CheckIfInShowTime() && ModelManager_1.ModelManager.SurvivorsRogueModel.SetCurrentActivityId(this
+            .Id);
         var e = t.LDd;
         if (e) {
             for (const i of e.ZBd) this.LevelMap.set(i.gG_, i);
@@ -38,7 +43,8 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
         return this.GetActivityRedDotState()
     }
     GetActivityRedDotState() {
-        return this.GetActivityUnlockRedDotState() || this.GetRewardRedDotState() || this.GetLevelUnlockRedDotState()
+        return this.GetActivityUnlockRedDotState() || this.GetRewardRedDotState() || this
+            .GetLevelUnlockRedDotState()
     }
     GetActivityUnlockRedDotState() {
         for (const t of this.LevelMap.values())
@@ -46,13 +52,15 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 0, 0, 0)
     }
     SaveCacheState(t, e, i = 0, r = 1) {
-        return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t, e, i) === r || (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, t, e, i, r), !1)
+        return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t, e, i) === r || (
+            ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, t, e, i, r), !1)
     }
     RefreshActivityRedDot() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     OnQuestStateChange(t, e) {
-        !this.LocalConfig.PreShowGuideQuest.includes(t) || e < Protocol_1.Aki.Protocol.hTs.a3_ || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        !this.LocalConfig.PreShowGuideQuest.includes(t) || e < Protocol_1.Aki.Protocol.hTs.a3_ || EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     get NotTipsEnterInst() {
         return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 6, 0, 0)
@@ -61,21 +69,26 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
         this.SaveCacheState(6, 0, 0, t ? 1 : 0)
     }
     bfm() {
-        for (const t of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTaskByActId(this.ActId)) this.Rfm(t.Id)
+        for (const t of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTaskByActId(this.ActId))
+            this.Rfm(t.Id)
     }
     RefreshRewardTaskData(t) {
         let e = this.RewardTaskMap.get(t.s5n);
-        (e = e || this.Rfm(t.s5n)).Refresh(t)
+        (e = e || this.Rfm(t.s5n))
+        .Refresh(t)
     }
     Rfm(t) {
         var e = new ActivityCommonDefine_1.ActivityTaskData,
-            i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTask(t)?.PageType ?? 0;
+            i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTask(t)
+            ?.PageType ?? 0;
         e.TypeId = i, e.Id = t, this.RewardTaskMap.set(t, e);
         let r = this.RewardType2TaskIdList.get(i);
-        return (r = r || new Array).push(t), this.RewardType2TaskIdList.set(i, r), e
+        return (r = r || new Array)
+            .push(t), this.RewardType2TaskIdList.set(i, r), e
     }
     SetRewardTaskDataDone(t) {
-        this.RewardTaskMap.get(t).Status = 2
+        this.RewardTaskMap.get(t)
+            .Status = 2
     }
     GetFinishedRewardTaskCount() {
         let t = 0;
@@ -94,11 +107,13 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
         t = this.RewardType2TaskIdList.get(t);
         if (t)
             for (const e of t)
-                if (0 === this.RewardTaskMap.get(e).Status) return !0;
+                if (0 === this.RewardTaskMap.get(e)
+                    .Status) return !0;
         return !1
     }
     GetRewardRedDotState() {
-        if (0 < this.GetAllAvailableGetMilestoneRewardIds().length) return !0;
+        if (0 < this.GetAllAvailableGetMilestoneRewardIds()
+            .length) return !0;
         for (const t of this.RewardTaskMap.values())
             if (0 === t.Status) return !0;
         return !1
@@ -106,21 +121,27 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
     lVl() {
         return (t, e) => {
             var i, r;
-            return t.Status === e.Status ? (i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTask(t.Id), r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsTask(e.Id), i.SortId === r.SortId ? t.Id - e.Id : i.SortId - r.SortId) : t.Status - e.Status
+            return t.Status === e.Status ? (i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig
+                    .GetSurvivorsTask(t.Id), r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig
+                    .GetSurvivorsTask(e.Id), i.SortId === r.SortId ? t.Id - e.Id : i.SortId - r.SortId) : t
+                .Status - e.Status
         }
     }
     GetAvailableGetTaskRewardIdsByType(t) {
         var e = [],
             t = this.RewardType2TaskIdList.get(t);
         if (t)
-            for (const i of t) 0 === this.RewardTaskMap.get(i).Status && e.push(i);
+            for (const i of t) 0 === this.RewardTaskMap.get(i)
+                .Status && e.push(i);
         return e
     }
     sx_() {
-        var t = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsActivityConfigByActivityId(this.Id);
+        var t = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsActivityConfigByActivityId(this
+            .Id);
         this.MilestoneItemId = t.ScoreItemId, this.ox_.clear();
         let e = -1;
-        for (const r of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllSurvivorsScoreRewardByActId(this.ActId)) {
+        for (const r of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllSurvivorsScoreRewardByActId(
+                this.ActId)) {
             var i = new SurvivorsActivityDefine_1.SurvivorsMilestoneData(r.Id, r.Index, r.Score, r.DropId);
             this.ox_.set(r.Id, i), e = Math.max(e, r.Score)
         }
@@ -134,7 +155,8 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
         return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.MilestoneItemId)
     }
     GetAllMilestoneReward() {
-        return Array.from(this.ox_.values()).sort((t, e) => t.SortId - e.SortId)
+        return Array.from(this.ox_.values())
+            .sort((t, e) => t.SortId - e.SortId)
     }
     GetAllAvailableGetMilestoneRewardIds() {
         var t, e, i = [],
@@ -143,7 +165,8 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
         return i
     }
     GetAllLevelId() {
-        return Array.from(this.LevelMap.keys()).sort((t, e) => t - e)
+        return Array.from(this.LevelMap.keys())
+            .sort((t, e) => t - e)
     }
     GetCurrentLevelInfoByLevelId(t) {
         var e = this.LevelMap.get(t);
@@ -168,9 +191,11 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
     }
     uOd(t) {
         var e = t.Qkd;
-        if (e && this.GetLevelUnlockState(t.gG_, !1) && !e.CM_ && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 1, t.gG_, 0)) return !0;
+        if (e && this.GetLevelUnlockState(t.gG_, !1) && !e.CM_ && 0 === ModelManager_1.ModelManager
+            .ActivityModel.GetActivityCacheData(this.Id, 0, 1, t.gG_, 0)) return !0;
         e = t.Kkd;
-        if (e && this.GetLevelUnlockState(t.gG_, !0) && !e.vDd && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 1, t.gG_, 1)) return !0;
+        if (e && this.GetLevelUnlockState(t.gG_, !0) && !e.vDd && 0 === ModelManager_1.ModelManager
+            .ActivityModel.GetActivityCacheData(this.Id, 0, 1, t.gG_, 1)) return !0;
         return !1
     }
     TryRemoveLevelNewUnlock(t, e) {
@@ -190,13 +215,16 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
             if (this.GetLevelUnlockState(e.gG_, !0)) {
                 t = !0;
                 break
-            } return !!t && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 4, 0, 0)
+            } return !!t && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 4,
+            0, 0)
     }
     GetLevelUnlockRemainTime(t) {
         t = this.LevelMap.get(t);
         if (t) {
             t = Number(MathUtils_1.MathUtils.LongToBigInt(t.pDs));
-            if (!(t <= TimeUtil_1.TimeUtil.GetServerTime())) return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t - TimeUtil_1.TimeUtil.GetServerTime()).CountDownText
+            if (!(t <= TimeUtil_1.TimeUtil.GetServerTime())) return TimeUtil_1.TimeUtil
+                .GetRemainTimeDataFormat3(t - TimeUtil_1.TimeUtil.GetServerTime())
+                .CountDownText
         }
     }
     GetLevelTimeUnlockState(t) {
@@ -207,7 +235,9 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
         t = this.LevelMap.get(t);
         if (!t) return !1;
         let i = !1;
-        return !!(i = (e && t.Kkd ? t.Kkd : t.Qkd).K6n) && Number(MathUtils_1.MathUtils.LongToBigInt(t.pDs)) <= TimeUtil_1.TimeUtil.GetServerTime()
+        return !!(i = (e && t.Kkd ? t.Kkd : t.Qkd)
+            .K6n) && Number(MathUtils_1.MathUtils.LongToBigInt(t.pDs)) <= TimeUtil_1.TimeUtil
+        .GetServerTime()
     }
     GetFocusLevelId() {
         var t = this.GetAllLevelId();
@@ -227,7 +257,9 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
         return e
     }
     GetCurrentUnlockDiffId() {
-        var e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsActivityConfigByActivityId(this.Id).AreaBoundLevelId;
+        var e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsActivityConfigByActivityId(this
+                .Id)
+            .AreaBoundLevelId;
         let i = 0;
         for (let t = 1; t < e.length; t++) {
             var r = e[t],
@@ -324,27 +356,36 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
                 i.push(h)
             } else s && !e && (e = h)
         }
-        this.CurrentSelectNode = e || this.GetFirstTalentNode(), t ? this.CurrentSelectNode = t : 0 < i.length && (this.CurrentSelectNode = i[0])
+        this.CurrentSelectNode = e || this.GetFirstTalentNode(), t ? this.CurrentSelectNode = t : 0 < i
+            .length && (this.CurrentSelectNode = i[0])
     }
     KSd() {
         this.TalentNodeMap.clear(), this.TalentAreaMap.clear();
-        for (const i of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllTalentTreeNodeByActId(this.ActId)) {
+        for (const i of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllTalentTreeNodeByActId(this
+                .ActId)) {
             let t = this.TalentAreaMap.get(i.Area),
-                e = (t || ((t = new SurvivorsActivityDefine_1.SurvivorsTalentAreaData).AreaId = i.Area, t.NodeIds = new Array), t.NodeIds.push(i.Id), this.TalentAreaMap.set(i.Area, t), this.TalentNodeMap.get(i.Id));
-            e || ((e = new SurvivorsActivityDefine_1.SurvivorsTalentNode(i.Id, i.Area, i.PreNode, i.Effect, i.IndexId, i.IndexSortId)).Status = -1), this.TalentNodeMap.set(i.Id, e)
+                e = (t || ((t = new SurvivorsActivityDefine_1.SurvivorsTalentAreaData)
+                    .AreaId = i.Area, t.NodeIds = new Array), t.NodeIds.push(i.Id), this.TalentAreaMap.set(i
+                    .Area, t), this.TalentNodeMap.get(i.Id));
+            e || ((e = new SurvivorsActivityDefine_1.SurvivorsTalentNode(i.Id, i.Area, i.PreNode, i.Effect, i
+                    .IndexId, i.IndexSortId))
+                .Status = -1), this.TalentNodeMap.set(i.Id, e)
         }
     }
     OKs() {
         this.RoleMap.clear();
-        for (const t of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllSurvivorsRoleByActId(this.ActId)) this.RoleMap.set(t.Id, !1)
+        for (const t of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllSurvivorsRoleByActId(this
+                .ActId)) this.RoleMap.set(t.Id, !1)
     }
     QSd() {
         this.WeaponMap.clear();
-        for (const t of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllSurvivorsWeaponByActId(this.ActId)) this.WeaponMap.set(t.Id, !1)
+        for (const t of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllSurvivorsWeaponByActId(this
+                .ActId)) this.WeaponMap.set(t.Id, !1)
     }
     sGe() {
         this.ItemMap.clear();
-        for (const t of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllSurvivorsItemByActId(this.ActId)) this.ItemMap.set(t.Id, !1)
+        for (const t of ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetAllSurvivorsItemByActId(this
+                .ActId)) this.ItemMap.set(t.Id, !1)
     }
     GetShowRoleList() {
         var t = [];
@@ -353,7 +394,8 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
             var i = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(t),
                 r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(e),
                 s = this.RoleMap.get(t);
-            return s !== this.RoleMap.get(e) ? s ? -1 : 1 : i.SortId === r.SortId ? t - e : i.SortId - r.SortId
+            return s !== this.RoleMap.get(e) ? s ? -1 : 1 : i.SortId === r.SortId ? t - e : i.SortId - r
+                .SortId
         })
     }
     IsRoleIdCanShow(t) {
@@ -366,7 +408,9 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
             e = e.GetRoleId(),
             r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e),
             r = 0 !== r.ParentId ? r.ParentId : e;
-        if (ModelManager_1.ModelManager.RoleModel.IsMainRole(r) && ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(t).Gender !== i) return !1;
+        if (ModelManager_1.ModelManager.RoleModel.IsMainRole(r) && ConfigManager_1.ConfigManager.RoleConfig
+            .GetTrialRoleConfig(t)
+            .Gender !== i) return !1;
         return !0
     }
     GetAllNeedPopupWeaponId() {
@@ -384,7 +428,8 @@ class SurvivorsActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetAllItemCount() {
         var t = 0;
-        return (t += this.GetShowRoleList().length) + this.WeaponMap.size + this.ItemMap.size
+        return (t += this.GetShowRoleList()
+            .length) + this.WeaponMap.size + this.ItemMap.size
     }
 }
 exports.SurvivorsActivityData = SurvivorsActivityData;

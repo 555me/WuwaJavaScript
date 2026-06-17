@@ -13,7 +13,8 @@ class FlagChallengeLockItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetText(e) {
-        this.GetText(1).ShowTextNew(e)
+        this.GetText(1)
+            .ShowTextNew(e)
     }
 }
 exports.FlagChallengeLockItem = FlagChallengeLockItem;
@@ -25,7 +26,8 @@ class FlagChallengeCompleteItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetText(e) {
-        this.GetText(1).ShowTextNew(e)
+        this.GetText(1)
+            .ShowTextNew(e)
     }
 }
 exports.FlagChallengeCompleteItem = FlagChallengeCompleteItem;

@@ -35,24 +35,32 @@ class NavigationToggle extends NavigationSelectableBase_1.NavigationSelectableBa
     }
     OnToggleClick(e) {}
     ScrollToSelectableComponent(e) {
-        this.Listener.HasDynamicScrollView() || this.Listener.HasMultiTemplateScrollView() || this.Listener.ScrollProxy?.ScrollView && this.Listener.ScrollProxy.ScrollView.ScrollToSelectableComponent(e)
+        this.Listener.HasDynamicScrollView() || this.Listener.HasMultiTemplateScrollView() || this.Listener
+            .ScrollProxy?.ScrollView && this.Listener.ScrollProxy.ScrollView.ScrollToSelectableComponent(e)
     }
     NeedAddToggleClick() {
         return "Toggle" !== this.GetType()
     }
     OnCanFocusInScrollOrLayout() {
         var e;
-        return !!this.IsInteractive && !(1 !== (e = this.Selectable).ToggleState && e.bCheckToggleSelected || !this.Selectable.RootUIComp.IsUIActiveInHierarchy())
+        return !!this.IsInteractive && !(1 !== (e = this.Selectable)
+            .ToggleState && e.bCheckToggleSelected || !this.Selectable.RootUIComp.IsUIActiveInHierarchy())
     }
     OnGetTipsTextId() {
-        return 1 === this.Selectable.ToggleState ? this.Listener.HotKeyTipsTextIdMap.Get(2) : this.Listener.HotKeyTipsTextIdMap.Get(1)
+        return 1 === this.Selectable.ToggleState ? this.Listener.HotKeyTipsTextIdMap.Get(2) : this.Listener
+            .HotKeyTipsTextIdMap.Get(1)
     }
     OnHandlePointerEnter(e) {
         return !this.Selectable.bToggleOnSelect
     }
     OnHandlePointerSelect(e) {
         var t;
-        return !!this.OnHandlePointerSelectInheritance(e) && (0 === (t = this.Selectable).ToggleState ? (e && 1 === e.inputType && t.bToggleOnSelect && t.SetToggleState(1, !0), this.ScrollToSelectableComponent(t)) : 2 === t.ToggleState ? (this.ScrollToSelectableComponent(t), e && 1 === e.inputType && t.bToggleOnSelect && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SimulateClickItem(t.RootUIComp)) : this.ScrollToSelectableComponent(t), !!this.IsAllowNavigationByGroup())
+        return !!this.OnHandlePointerSelectInheritance(e) && (0 === (t = this.Selectable)
+            .ToggleState ? (e && 1 === e.inputType && t.bToggleOnSelect && t.SetToggleState(1, !0), this
+                .ScrollToSelectableComponent(t)) : 2 === t.ToggleState ? (this.ScrollToSelectableComponent(
+                    t), e && 1 === e.inputType && t.bToggleOnSelect && ControllerHolder_1.ControllerHolder
+                .UiNavigationNewController.SimulateClickItem(t.RootUIComp)) : this
+            .ScrollToSelectableComponent(t), !!this.IsAllowNavigationByGroup())
     }
     OnHandlePointerSelectInheritance(e) {
         return !0

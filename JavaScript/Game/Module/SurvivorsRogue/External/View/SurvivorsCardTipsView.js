@@ -20,7 +20,9 @@ class SurvivorsCardTipsView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.eVi = new SurvivorsRogueCardBase_1.SurvivorsRogueCardBase, await this.eVi.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.eVi = new SurvivorsRogueCardBase_1.SurvivorsRogueCardBase, await this.eVi
+            .CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())
     }
     OnStart() {
         var s = this.OpenParam;

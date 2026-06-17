@@ -13,7 +13,8 @@ class CommonCurrencyItemListComponent {
         this.NPt = e
     }
     qXs(e) {
-        return new(ModelManager_1.ModelManager.PowerModel.CheckItemIfPowerItem(e) ? PowerCurrencyItem_1.PowerCurrencyItem : CommonCurrencyItem_1.CommonCurrencyItem)
+        return new(ModelManager_1.ModelManager.PowerModel.CheckItemIfPowerItem(e) ? PowerCurrencyItem_1
+            .PowerCurrencyItem : CommonCurrencyItem_1.CommonCurrencyItem)
     }
     async SetCurrencyItemList(t) {
         this.PTt || (this.PTt = new Array, this.nGe = []);
@@ -29,7 +30,8 @@ class CommonCurrencyItemListComponent {
             const r = this.PTt[e];
             r.RefreshTemp(t[e]), r.SetActive(!0), r.RefreshAddButtonActive()
         }
-        for (let e = t.length; e < this.PTt.length; e++)(r = this.PTt[e]).SetActive(!1)
+        for (let e = t.length; e < this.PTt.length; e++)(r = this.PTt[e])
+            .SetActive(!1)
     }
     GetCurrencyItemList() {
         return this.PTt

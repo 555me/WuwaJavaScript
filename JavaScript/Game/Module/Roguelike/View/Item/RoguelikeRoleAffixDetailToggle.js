@@ -22,13 +22,16 @@ class RoguelikeRoleAffixDetailToggle extends GridProxyAbstract_1.GridProxyAbstra
     Refresh(e, t, i) {
         this.Id = e;
         e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterBuffConfig(e);
-        e && (this.SetSpriteByPath(e.AffixIcon, this.GetSprite(0), !1), this.GetExtendToggle(1)?.SetToggleState(t ? 1 : 0, !1))
+        e && (this.SetSpriteByPath(e.AffixIcon, this.GetSprite(0), !1), this.GetExtendToggle(1)
+            ?.SetToggleState(t ? 1 : 0, !1))
     }
     OnSelected(e) {
-        this.GetExtendToggle(1).SetToggleState(1, !1)
+        this.GetExtendToggle(1)
+            .SetToggleState(1, !1)
     }
     OnDeselected(e) {
-        this.GetExtendToggle(1).SetToggleState(0, !1)
+        this.GetExtendToggle(1)
+            .SetToggleState(0, !1)
     }
 }
 exports.RoguelikeRoleAffixDetailToggle = RoguelikeRoleAffixDetailToggle;

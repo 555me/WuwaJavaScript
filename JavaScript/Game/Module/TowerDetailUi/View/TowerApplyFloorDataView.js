@@ -56,9 +56,10 @@ class TowerApplyFloorDataView extends UiViewBase_1.UiViewBase {
             for (const h of _) {
                 var n = LguiUtil_1.LguiUtil.CopyItem(l, s);
                 const x = new TowerRoleComplexItem_1.TowerRoleComplexItem;
-                x.CreateThenShowByActorAsync(n.GetOwner()).finally(() => {
-                    x.RefreshRoleId(h)
-                })
+                x.CreateThenShowByActorAsync(n.GetOwner())
+                    .finally(() => {
+                        x.RefreshRoleId(h)
+                    })
             }
             var g = this.GetItem(2),
                 w = [];
@@ -66,13 +67,17 @@ class TowerApplyFloorDataView extends UiViewBase_1.UiViewBase {
             for (const f of w) {
                 var T = LguiUtil_1.LguiUtil.CopyItem(l, g);
                 const c = new TowerRoleComplexItem_1.TowerRoleComplexItem;
-                c.CreateThenShowByActorAsync(T.GetOwner()).finally(() => {
-                    c.RefreshRoleId(f)
-                })
+                c.CreateThenShowByActorAsync(T.GetOwner())
+                    .finally(() => {
+                        c.RefreshRoleId(f)
+                    })
             }
             l.SetUIActive(!1);
             let e = "";
-            r.Difficulties === TowerData_1.LOW_RISK_DIFFICULTY ? e = "Text_LowRiskAreaFloor_Text" : r.Difficulties === TowerData_1.HIGH_RISK_DIFFICULTY ? e = "Text_HighRiskAreaFloor_Text" : r.Difficulties === TowerData_1.VARIATION_RISK_DIFFICULTY ? e = "Text_VariationAreaFloor_Text" : r.Difficulties === TowerData_1.OVERLOCK_RISK_DIFFICULTY && (e = "Text_OverLockAreaFloor_Text");
+            r.Difficulties === TowerData_1.LOW_RISK_DIFFICULTY ? e = "Text_LowRiskAreaFloor_Text" : r
+                .Difficulties === TowerData_1.HIGH_RISK_DIFFICULTY ? e = "Text_HighRiskAreaFloor_Text" : r
+                .Difficulties === TowerData_1.VARIATION_RISK_DIFFICULTY ? e = "Text_VariationAreaFloor_Text" : r
+                .Difficulties === TowerData_1.OVERLOCK_RISK_DIFFICULTY && (e = "Text_OverLockAreaFloor_Text");
             var U = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerAreaName(r.TowerId);
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, U, r.FloorNumber)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("CycleTower", 5, "打开爬塔成绩确认框时失败，未能获取到新挑战数据")

@@ -11,10 +11,12 @@ class SkyboxDistanceTrigger {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSkyboxDistanceTrigger(t, e) {
-        return (e || new SkyboxDistanceTrigger).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SkyboxDistanceTrigger)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSkyboxDistanceTrigger(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SkyboxDistanceTrigger).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SkyboxDistanceTrigger)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class SkyboxDistanceTrigger {
         return t.endObject()
     }
     static createSkyboxDistanceTrigger(t, e, i) {
-        return SkyboxDistanceTrigger.startSkyboxDistanceTrigger(t), SkyboxDistanceTrigger.addType(t, e), SkyboxDistanceTrigger.addDistance(t, i), SkyboxDistanceTrigger.endSkyboxDistanceTrigger(t)
+        return SkyboxDistanceTrigger.startSkyboxDistanceTrigger(t), SkyboxDistanceTrigger.addType(t, e),
+            SkyboxDistanceTrigger.addDistance(t, i), SkyboxDistanceTrigger.endSkyboxDistanceTrigger(t)
     }
 }
 exports.SkyboxDistanceTrigger = SkyboxDistanceTrigger;

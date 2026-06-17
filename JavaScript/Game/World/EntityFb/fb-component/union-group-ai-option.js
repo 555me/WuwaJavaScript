@@ -25,7 +25,9 @@ function unionListToUnionGroupAiOption(o, n, r) {
         default:
             return
     }
-}! function(o) {
+}! function (o) {
     o[o.NONE = 0] = "NONE", o[o.GroupAiPatrol = 1] = "GroupAiPatrol"
-}(UnionGroupAiOption = exports.UnionGroupAiOption || (exports.UnionGroupAiOption = {})), exports.unionToUnionGroupAiOption = unionToUnionGroupAiOption, exports.unionListToUnionGroupAiOption = unionListToUnionGroupAiOption;
+}(UnionGroupAiOption = exports.UnionGroupAiOption || (exports.UnionGroupAiOption = {})), exports
+    .unionToUnionGroupAiOption = unionToUnionGroupAiOption, exports.unionListToUnionGroupAiOption =
+    unionListToUnionGroupAiOption;
 //# sourceMappingURL=union-group-ai-option.js.map

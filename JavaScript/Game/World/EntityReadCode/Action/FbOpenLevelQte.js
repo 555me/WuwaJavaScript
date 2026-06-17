@@ -15,7 +15,10 @@ class FbOpenLevelQte {
     }
     get LevelQteEntity() {
         var t, e;
-        return !this.LSh && (this.LSh = !0, t = this.FbDataInternal.levelQteEntityType(), e = UnionTargetEntityHelper_1.UnionTargetEntityHelper.GetUnionTargetEntityObject(t)) && (this.ASh = UnionTargetEntityHelper_1.UnionTargetEntityHelper.ReadUnionTargetEntity(t, this.FbDataInternal.levelQteEntity(e))), this.ASh
+        return !this.LSh && (this.LSh = !0, t = this.FbDataInternal.levelQteEntityType(), e =
+            UnionTargetEntityHelper_1.UnionTargetEntityHelper.GetUnionTargetEntityObject(t)) && (this.ASh =
+            UnionTargetEntityHelper_1.UnionTargetEntityHelper.ReadUnionTargetEntity(t, this.FbDataInternal
+                .levelQteEntity(e))), this.ASh
     }
 }
 exports.FbOpenLevelQte = FbOpenLevelQte;

@@ -8,7 +8,8 @@ const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
 class ViewHotKeyHandleTrapDefenseRoulette extends ViewHotKeyHandleRoulette_1.ViewHotKeyHandleRoulette {
     OnOpenViewImplement() {
         var e = new TrapDefenseRouletteMainViewProxy_1.TrapDefenseRouletteMainViewProxy;
-        e.ActionType = Number(this.ViewParam[0]), ControllerHolder_1.ControllerHolder.RouletteController.OpenRouletteMainView(e)
+        e.ActionType = Number(this.ViewParam[0]), ControllerHolder_1.ControllerHolder.RouletteController
+            .OpenRouletteMainView(e)
     }
 }
 exports.ViewHotKeyHandleTrapDefenseRoulette = ViewHotKeyHandleTrapDefenseRoulette;

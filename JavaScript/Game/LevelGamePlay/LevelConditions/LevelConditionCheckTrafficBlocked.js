@@ -18,7 +18,9 @@ class LevelConditionCheckTrafficBlocked extends LevelGeneralBase_1.LevelConditio
             case "Self":
                 a = ActorUtils_1.ActorUtils.GetEntityByActor(r)
         }
-        return !!(a && a.Entity?.Valid && (e = (e = a.Entity.GetComponent(353)) && e.GetVehicleTeamMember())) && (void 0 !== (e = e.GetBlockTarget()) && (void 0 === i.MatchTarget || (0, VehicleStreamDefine_1.checkObstacleDetectionTypeMatch)(i.MatchTarget, e)) ? i.IsBlocked : !i.IsBlocked)
+        return !!(a && a.Entity?.Valid && (e = (e = a.Entity.GetComponent(353)) && e.GetVehicleTeamMember())) &&
+            (void 0 !== (e = e.GetBlockTarget()) && (void 0 === i.MatchTarget || (0, VehicleStreamDefine_1
+                .checkObstacleDetectionTypeMatch)(i.MatchTarget, e)) ? i.IsBlocked : !i.IsBlocked)
     }
 }
 exports.LevelConditionCheckTrafficBlocked = LevelConditionCheckTrafficBlocked;

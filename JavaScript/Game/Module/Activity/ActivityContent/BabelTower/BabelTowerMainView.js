@@ -18,9 +18,12 @@ const UE = require("ue"),
 class BabelTowerMainView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Pe = void 0, this.lqe = void 0, this.AMo = () => {
-            this.Pe?.IfLeaveInstanceDungeonWhenClose ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon() : this.CloseMe()
+            this.Pe?.IfLeaveInstanceDungeonWhenClose ? InstanceDungeonEntranceController_1
+                .InstanceDungeonEntranceController.LeaveInstanceDungeon() : this.CloseMe()
         }, this.Ud_ = () => {
-            BabelTowerController_1.BabelTowerController.GetBabelTowerData().CheckIfInOpenTime() ? UiManager_1.UiManager.OpenView("BabelTowerQuestView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BabelTowerIsNotOpen")
+            BabelTowerController_1.BabelTowerController.GetBabelTowerData()
+                .CheckIfInOpenTime() ? UiManager_1.UiManager.OpenView("BabelTowerQuestView") :
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BabelTowerIsNotOpen")
         }, this.Qoc = () => {
             UiManager_1.UiManager.OpenView("BabelTowerNormalLevelChoseView")
         }, this.Koc = () => {
@@ -53,26 +56,49 @@ class BabelTowerMainView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Pe = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(this.AMo)
+        this.Pe = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.lqe.SetCloseCallBack(this.AMo)
     }
     OnStart() {
-        this.GetItem(1)?.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!1), RedDotController_1.RedDotController.BindRedDot("BabelTowerNewLevelDifficulty", this.GetItem(15), void 0, 1), RedDotController_1.RedDotController.BindRedDot("BabelTowerNewLevelDifficulty", this.GetItem(16), void 0, 0), RedDotController_1.RedDotController.BindRedDot("BabelTowerQuestRedDot", this.GetItem(4));
-        var e = BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetNewLevel();
-        e && !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevel)?.get(e) ?? !1) && UiManager_1.UiManager.OpenView("BabelTowerNewLevelTipsView", e)
+        this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(2)
+            ?.SetUIActive(!1), RedDotController_1.RedDotController.BindRedDot("BabelTowerNewLevelDifficulty",
+                this.GetItem(15), void 0, 1), RedDotController_1.RedDotController.BindRedDot(
+                "BabelTowerNewLevelDifficulty", this.GetItem(16), void 0, 0), RedDotController_1
+            .RedDotController.BindRedDot("BabelTowerQuestRedDot", this.GetItem(4));
+        var e = BabelTowerController_1.BabelTowerController.GetBabelTowerData()
+            .GetNewLevel();
+        e && !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .BabelTowerNewLevel)
+            ?.get(e) ?? !1) && UiManager_1.UiManager.OpenView("BabelTowerNewLevelTipsView", e)
     }
     OnBeforeShow() {
         this.Og()
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerNewLevelDifficulty", this.GetItem(15), 1), RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerNewLevelDifficulty", this.GetItem(16), 0), RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerQuestRedDot", this.GetItem(4)), ModelManager_1.ModelManager.BabelTowerModel.CurrentSelectLevel = 0
+        RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerNewLevelDifficulty", this.GetItem(15), 1),
+            RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerNewLevelDifficulty", this.GetItem(16),
+                0), RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerQuestRedDot", this.GetItem(4)),
+            ModelManager_1.ModelManager.BabelTowerModel.CurrentSelectLevel = 0
     }
     Og() {
         var e, o = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
-        o && ((e = o.GetNextLevelOpenTimeText()) ? (this.GetItem(8).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BabelUiTimeNew", e)) : (e = 0 === o.EndOpenTime ? 0 : o.EndOpenTime - TimeUtil_1.TimeUtil.GetServerTime(), e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e).CountDownText, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BabelTowerCloseTime", e)), e = o.GetNormalLevelPassText(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "BabelTowerNormalLevelTips", e), e = o.GetHardLevelStarText(), this.GetArtText(12).SetText(e), this.r60())
+        o && ((e = o.GetNextLevelOpenTimeText()) ? (this.GetItem(8)
+                .SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BabelUiTimeNew", e)
+                ) : (e = 0 === o.EndOpenTime ? 0 : o.EndOpenTime - TimeUtil_1.TimeUtil.GetServerTime(), e =
+                TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e)
+                .CountDownText, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BabelTowerCloseTime",
+                    e)), e = o.GetNormalLevelPassText(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                10), "BabelTowerNormalLevelTips", e), e = o.GetHardLevelStarText(), this.GetArtText(12)
+            .SetText(e), this.r60())
     }
     r60() {
-        var [e, o] = BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetNormalQuestCount();
-        this.GetText(5).SetText("/" + o), this.GetText(6).SetText("" + e)
+        var [e, o] = BabelTowerController_1.BabelTowerController.GetBabelTowerData()
+            .GetNormalQuestCount();
+        this.GetText(5)
+            .SetText("/" + o), this.GetText(6)
+            .SetText("" + e)
     }
 }
 exports.BabelTowerMainView = BabelTowerMainView;

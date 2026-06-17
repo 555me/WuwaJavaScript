@@ -22,7 +22,8 @@ class RegressTrialRole {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRegressTrialRole(t, i) {
-        return (i || new RegressTrialRole).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RegressTrialRole)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

@@ -20,12 +20,14 @@ class ImmersiveMouse {
         return this.z7 = e, this.J7 = t, this
     }
     static getRootAsImmersiveMouse(e, t) {
-        return (t || new ImmersiveMouse).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ImmersiveMouse)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     viewname(e) {
         var t = this.J7.__offset(this.z7, 4),
             t = t ? this.J7.__string(this.z7 + t, e) : null;
-        return "string" == typeof t && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(t), t
+        return "string" == typeof t && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(t), t
     }
     autohidetime() {
         var e = this.J7.__offset(this.z7, 6);

@@ -8,9 +8,10 @@ const UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
 class BattlePassFirstOpenView extends UiViewBase_1.UiViewBase {
     OnBeforeShow() {
         BattlePassController_1.BattlePassController.SetBattlePassEnter(), this.PlaySequence("BpStart", () => {
-            UiManager_1.UiManager.OpenViewAsync("BattlePassMainView").finally(() => {
-                this.CloseMe()
-            })
+            UiManager_1.UiManager.OpenViewAsync("BattlePassMainView")
+                .finally(() => {
+                    this.CloseMe()
+                })
         })
     }
 }

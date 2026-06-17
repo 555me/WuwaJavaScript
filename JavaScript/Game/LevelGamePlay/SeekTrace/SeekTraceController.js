@@ -16,8 +16,16 @@ const Log_1 = require("../../../Core/Common/Log"),
 class SeekTraceController extends ControllerBase_1.ControllerBase {
     static OpenSeekTrace(e, r, o) {
         var a = ModelManager_1.ModelManager.SeekTraceModel,
-            t = (a.Config = e).BoardConfig.BoardSize;
-        t ? (a.PanelWidth = t?.X ?? DEFAULT_PANEL_SIZE, a.PanelHeight = t?.Y ?? DEFAULT_PANEL_SIZE, a.IconType = e.ImageResourceType, a.CurrentInteractEntityId = r, a.RemainUiAfterCompletion = e.RemainUiAfterCompletion ?? !1, a.ItemDataList = new Array, a.EnableGridList = [], a.SelectedStartFilledIndexSet = new Set, a.IndexToItemMap = new Map, a.PreSelectedIndexToItemsMap = new Map, a.ItemToPreSelectedIndexSetMap = new Map, a.MainItemMap = new Map, a.OnSeekTraceFinish = o, this.Jrd(), UiManager_1.UiManager.OpenView("SeekTraceStartView")) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "SeekTrace初始化失败，缺少面板大小配置")
+            t = (a.Config = e)
+            .BoardConfig.BoardSize;
+        t ? (a.PanelWidth = t?.X ?? DEFAULT_PANEL_SIZE, a.PanelHeight = t?.Y ?? DEFAULT_PANEL_SIZE, a.IconType =
+            e.ImageResourceType, a.CurrentInteractEntityId = r, a.RemainUiAfterCompletion = e
+            .RemainUiAfterCompletion ?? !1, a.ItemDataList = new Array, a.EnableGridList = [], a
+            .SelectedStartFilledIndexSet = new Set, a.IndexToItemMap = new Map, a
+            .PreSelectedIndexToItemsMap = new Map, a.ItemToPreSelectedIndexSetMap = new Map, a.MainItemMap =
+            new Map, a.OnSeekTraceFinish = o, this.Jrd(), UiManager_1.UiManager.OpenView(
+                "SeekTraceStartView")) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48,
+            "SeekTrace初始化失败，缺少面板大小配置")
     }
     static ResetSeekTrace(e) {
         const o = ModelManager_1.ModelManager.SeekTraceModel,
@@ -33,15 +41,23 @@ class SeekTraceController extends ControllerBase_1.ControllerBase {
                 var n = c.RestartCount;
                 n <= i && n > r && (e = c.AddStep, r = n)
             }
-            o.AddStep === e ? a() : ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(366)).FunctionMap.set(1, a), t.FunctionMap.set(2, () => {
-                o.AddStep = e, a()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
+            o.AddStep === e ? a() : ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(366))
+                .FunctionMap.set(1, a), t.FunctionMap.set(2, () => {
+                    o.AddStep = e, a()
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
         } else a()
     }
     static FinishSeekTrace() {
         var e = ModelManager_1.ModelManager.SeekTraceModel,
             r = e.GameFinishResult;
-        r && ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_TraceTracing, ""), e.OnSeekTraceFinish?.(r), e.IsGameFinish = !1, e.GameFinishResult = !1, e.Config = void 0, e.PanelWidth = 0, e.PanelHeight = 0, e.ResetTimes = 0, e.IconType = IAction_1.ETraceTracingImageType.Type1, e.RemainUiAfterCompletion = !1, e.OnSeekTraceFinish = void 0, e.StepLimit = 0, e.AddStep = 0, e.ItemDataList = void 0, e.EnableGridList = void 0, e.SelectedItem = void 0, e.SelectedStartPosition = void 0, e.SelectedStartFilledIndexSet = void 0, e.IndexToItemMap = void 0, e.PreSelectedIndexToItemsMap = void 0, e.ItemToPreSelectedIndexSetMap = void 0, e.MainItemMap = void 0
+        r && ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1
+                .Aki.Protocol.h3s.Proto_TraceTracing, ""), e.OnSeekTraceFinish?.(r), e.IsGameFinish = !1, e
+            .GameFinishResult = !1, e.Config = void 0, e.PanelWidth = 0, e.PanelHeight = 0, e.ResetTimes = 0, e
+            .IconType = IAction_1.ETraceTracingImageType.Type1, e.RemainUiAfterCompletion = !1, e
+            .OnSeekTraceFinish = void 0, e.StepLimit = 0, e.AddStep = 0, e.ItemDataList = void 0, e
+            .EnableGridList = void 0, e.SelectedItem = void 0, e.SelectedStartPosition = void 0, e
+            .SelectedStartFilledIndexSet = void 0, e.IndexToItemMap = void 0, e.PreSelectedIndexToItemsMap =
+            void 0, e.ItemToPreSelectedIndexSetMap = void 0, e.MainItemMap = void 0
     }
     static Jrd() {
         var e = ModelManager_1.ModelManager.SeekTraceModel,
@@ -53,7 +69,8 @@ class SeekTraceController extends ControllerBase_1.ControllerBase {
                 i = e.IndexToItemMap,
                 o = e.PreSelectedIndexToItemsMap,
                 n = e.MainItemMap,
-                c = (e.IsGameFinish = !1, e.GameFinishResult = !1, e.SelectedItem = void 0, a.length = 0, t.length = 0, i.clear(), o.clear(), n.clear(), e.PanelWidth),
+                c = (e.IsGameFinish = !1, e.GameFinishResult = !1, e.SelectedItem = void 0, a.length = 0, t
+                    .length = 0, i.clear(), o.clear(), n.clear(), e.PanelWidth),
                 f = r.BoardConfig.Grids;
             for (let o = 0; o < f.length; o++) {
                 var l, s, v = f[o];
@@ -74,11 +91,16 @@ class SeekTraceController extends ControllerBase_1.ControllerBase {
                     case IAction_1.ETraceTracingGridType.Chess3:
                         r = 2
                 }
-                t.push(e), v !== IAction_1.ETraceTracingGridType.Block && v !== IAction_1.ETraceTracingGridType.Empty && ((v = new SeekTraceModel_1.SeekTraceItemData).ItemType = r, l = o % c, s = Math.floor(o / c), v.BasePosition[0] = l, v.BasePosition[1] = s, v.FilledIndexSet.add(o), v.FilledPositionOffsetList.push([0, 0]), a.push(v), i.set(o, v))
+                t.push(e), v !== IAction_1.ETraceTracingGridType.Block && v !== IAction_1.ETraceTracingGridType
+                    .Empty && ((v = new SeekTraceModel_1.SeekTraceItemData)
+                        .ItemType = r, l = o % c, s = Math.floor(o / c), v.BasePosition[0] = l, v.BasePosition[
+                            1] = s, v.FilledIndexSet.add(o), v.FilledPositionOffsetList.push([0, 0]), a.push(v),
+                        i.set(o, v))
             }
             for (const _ of a)
                 if (_.IsValid) {
-                    if (1 !== _.FilledPositionOffsetList.length) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "SeekTrace数据初始化失败，已填充数量错误"));
+                    if (1 !== _.FilledPositionOffsetList.length) return void(Log_1.Log.CheckError() && Log_1.Log
+                        .Error("LevelPlay", 48, "SeekTrace数据初始化失败，已填充数量错误"));
                     this.Zrd(_, _.BasePosition), 1 < _.FilledPositionOffsetList.length && n.set(_.ItemType, _)
                 }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "SeekTrace初始化失败，缺少配置")
@@ -113,7 +135,8 @@ class SeekTraceController extends ControllerBase_1.ControllerBase {
                                     var I = g + L[0],
                                         C = k + L[1],
                                         T = C * a + I;
-                                    o.FilledIndexSet.add(T), o.FilledPositionOffsetList.push([I - u, C - S]), n.set(T, o)
+                                    o.FilledIndexSet.add(T), o.FilledPositionOffsetList.push([I - u, C - S]), n
+                                        .set(T, o)
                                 }
                                 this.eod(d), this.Zrd(o, _)
                             }
@@ -135,7 +158,8 @@ class SeekTraceController extends ControllerBase_1.ControllerBase {
         if (!e) return !1;
         var t = r.MainItemMap.get(e.ItemType);
         if (t && e !== t) return !1;
-        var t = (r.SelectedItem = e).BasePosition,
+        var t = (r.SelectedItem = e)
+            .BasePosition,
             i = (r.SelectedStartPosition = [t[0], t[1]], r.SelectedStartFilledIndexSet);
         i.clear();
         for (const a of e.FilledIndexSet) i.add(a), o.delete(a);
@@ -221,7 +245,8 @@ class SeekTraceController extends ControllerBase_1.ControllerBase {
                                 var d = v + T[0],
                                     M = _ + T[1],
                                     u = M * n + d;
-                                r.FilledIndexSet.add(u), r.FilledPositionOffsetList.push([d - a, M - t]), c.set(u, r)
+                                r.FilledIndexSet.add(u), r.FilledPositionOffsetList.push([d - a, M - t]), c.set(
+                                    u, r)
                             }
                             this.eod(C)
                         }
@@ -230,7 +255,8 @@ class SeekTraceController extends ControllerBase_1.ControllerBase {
             else {
                 i = e.ItemToPreSelectedIndexSetMap.get(r);
                 if (i) {
-                    for (const A of i) l.get(A)?.delete(r);
+                    for (const A of i) l.get(A)
+                        ?.delete(r);
                     e.ItemToPreSelectedIndexSetMap.delete(r)
                 }
                 this.Zrd(r, r.BasePosition)
@@ -248,7 +274,8 @@ class SeekTraceController extends ControllerBase_1.ControllerBase {
         return 0
     }
     static eod(e) {
-        e.BasePosition[0] = 0, e.BasePosition[1] = 0, e.FilledPositionOffsetList.length = 0, e.FilledIndexSet.clear(), e.IsValid = !1
+        e.BasePosition[0] = 0, e.BasePosition[1] = 0, e.FilledPositionOffsetList.length = 0, e.FilledIndexSet
+            .clear(), e.IsValid = !1
     }
 }
 exports.SeekTraceController = SeekTraceController;

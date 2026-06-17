@@ -11,7 +11,8 @@ class FbCategoryMatchingCondition {
         if (t) return new FbCategoryMatchingCondition(t)
     }
     get EntityMatch() {
-        return this.gFh || (this.gFh = !0, this.fFh = FbDynamicEntityMatch_1.FbDynamicEntityMatch.Create(this.FbDataInternal.entityMatch())), this.fFh
+        return this.gFh || (this.gFh = !0, this.fFh = FbDynamicEntityMatch_1.FbDynamicEntityMatch.Create(this
+            .FbDataInternal.entityMatch())), this.fFh
     }
     get SelfState() {
         return this.pFh || (this.pFh = !0, this.vFh = this.FbDataInternal.selfState()), this.vFh

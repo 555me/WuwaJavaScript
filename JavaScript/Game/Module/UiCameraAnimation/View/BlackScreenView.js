@@ -14,7 +14,8 @@ class BlackScreenView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     GetBlackScreenTextureActor() {
-        return this.GetTexture(0).GetOwner()
+        return this.GetTexture(0)
+            .GetOwner()
     }
 }
 exports.BlackScreenView = BlackScreenView;

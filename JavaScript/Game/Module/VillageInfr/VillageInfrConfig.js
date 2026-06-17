@@ -19,9 +19,12 @@ class VillageInfrConfig extends ConfigBase_1.ConfigBase {
         super(...arguments), this.v9C = new Set, this.rWC = new Map
     }
     OnInit() {
-        return this.v9C.clear(), this.rWC.clear(), this.GetInfrTreeBuildAll().forEach(e => {
-            this.v9C.add(e.AreaId), this.rWC.set(e.Requirement.keys().next().value, e.Id)
-        }), !0
+        return this.v9C.clear(), this.rWC.clear(), this.GetInfrTreeBuildAll()
+            .forEach(e => {
+                this.v9C.add(e.AreaId), this.rWC.set(e.Requirement.keys()
+                    .next()
+                    .value, e.Id)
+            }), !0
     }
     OnClear() {
         return this.v9C.clear(), this.rWC.clear(), !0
@@ -42,7 +45,8 @@ class VillageInfrConfig extends ConfigBase_1.ConfigBase {
         return InfrV2LevelAll_1.configInfrV2LevelAll.GetConfigList() ?? []
     }
     GetInfrMaxLevel() {
-        return this.GetInfrLevelAll().reduce((e, r) => Math.max(e, r.Level), 0)
+        return this.GetInfrLevelAll()
+            .reduce((e, r) => Math.max(e, r.Level), 0)
     }
     GetScoreReward() {
         return InfrV2ScoreRewardAll_1.configInfrV2ScoreRewardAll.GetConfigList() ?? []

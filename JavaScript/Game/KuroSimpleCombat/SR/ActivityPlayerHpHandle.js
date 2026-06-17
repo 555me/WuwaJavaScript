@@ -9,17 +9,21 @@ const TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
     LOW_HP_PERCENT = .3;
 class ActivityPlayerHpHandle {
     constructor() {
-        this.gU = !1, this.zna = 0, this.aeu = void 0, this.wem = 0, this.Lem = 0, this.IRe = void 0, this.r1t = 500, this.LowHpCueId = LOW_HP_CUE_ID, this.HurtCueId = HURT_CUE_ID, this.LowHpPercent = LOW_HP_PERCENT, this.q7e = () => {
-            this.IRe = void 0, this.Pem()
-        }
+        this.gU = !1, this.zna = 0, this.aeu = void 0, this.wem = 0, this.Lem = 0, this.IRe = void 0, this.r1t =
+            500, this.LowHpCueId = LOW_HP_CUE_ID, this.HurtCueId = HURT_CUE_ID, this.LowHpPercent = LOW_HP_PERCENT,
+            this.q7e = () => {
+                this.IRe = void 0, this.Pem()
+            }
     }
     Init(i, t, s, e) {
-        this.gU = !0, void 0 !== i && (this.LowHpCueId = i), void 0 !== s && (this.HurtCueId = s), void 0 !== t && (this.LowHpPercent = t), void 0 !== e && (this.r1t = e);
+        this.gU = !0, void 0 !== i && (this.LowHpCueId = i), void 0 !== s && (this.HurtCueId = s), void 0 !== t && (
+            this.LowHpPercent = t), void 0 !== e && (this.r1t = e);
         i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
         i?.Valid && (this.aeu = i.Entity.GetComponent(23))
     }
     OnPlayerHpChange(i) {
-        !this.gU || i.MaxHp <= 0 || (i.Hp < this.zna && i.Hp < i.MaxHp && this.Aem(), this.zna = i.Hp, i.Hp / i.MaxHp <= this.LowHpPercent ? this.Dem() : this.Uem())
+        !this.gU || i.MaxHp <= 0 || (i.Hp < this.zna && i.Hp < i.MaxHp && this.Aem(), this.zna = i.Hp, i.Hp / i
+            .MaxHp <= this.LowHpPercent ? this.Dem() : this.Uem())
     }
     Dem() {
         0 < this.wem || this.aeu && 0 < this.LowHpCueId && (this.wem = this.aeu.AddCue(this.LowHpCueId))

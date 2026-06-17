@@ -12,16 +12,19 @@ const UE = require("ue"),
     ReportRowView_1 = require("./ReportRowView");
 class ReportView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.tao = void 0, this.iao = -1, this.oao = void 0, this.rao = void 0, this.CreateGrid = () => {
-            var i = new ReportRowView_1.ReportRowView;
-            return i.SetToggleFunction(this.N8e), i
-        }, this.uHe = () => {
-            UiManager_1.UiManager.CloseView("ReportView")
-        }, this.L3e = () => {
-            var i = this.GetInputText(2); - 1 === this.iao ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ReportReasonNotSelect") : ReportController_1.ReportController.ReportPlayerRequest(this.tao, this.iao, i.GetText())
-        }, this.N8e = i => {
-            this.iao = i
-        }
+        super(...arguments), this.tao = void 0, this.iao = -1, this.oao = void 0, this.rao = void 0, this
+            .CreateGrid = () => {
+                var i = new ReportRowView_1.ReportRowView;
+                return i.SetToggleFunction(this.N8e), i
+            }, this.uHe = () => {
+                UiManager_1.UiManager.CloseView("ReportView")
+            }, this.L3e = () => {
+                var i = this.GetInputText(2); - 1 === this.iao ? ScrollingTipsController_1
+                    .ScrollingTipsController.ShowTipsById("ReportReasonNotSelect") : ReportController_1
+                    .ReportController.ReportPlayerRequest(this.tao, this.iao, i.GetText())
+            }, this.N8e = i => {
+                this.iao = i
+            }
     }
     OnRegisterComponent() {
         super.OnRegisterComponent(), this.ComponentRegisterInfos = [
@@ -36,7 +39,11 @@ class ReportView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.tao = this.OpenParam, this.rao = ConfigManager_1.ConfigManager.ReportConfig.GetReportConfigList(), void 0 === this.rao && (this.rao = []), this.oao = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3), this.GetItem(4).GetOwner(), this.CreateGrid), 0 < this.rao.length && (this.iao = this.rao[0].Id), this.oao.ReloadData(this.rao)
+        this.tao = this.OpenParam, this.rao = ConfigManager_1.ConfigManager.ReportConfig.GetReportConfigList(),
+            void 0 === this.rao && (this.rao = []), this.oao = new LoopScrollView_1.LoopScrollView(this
+                .GetLoopScrollViewComponent(3), this.GetItem(4)
+                .GetOwner(), this.CreateGrid), 0 < this.rao.length && (this.iao = this.rao[0].Id), this.oao
+            .ReloadData(this.rao)
     }
     OnBeforeDestroy() {
         this.oao && this.oao.ClearGridProxies()

@@ -28,10 +28,19 @@ class BabelTowerLevelBuffItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(8).SetUIActive(!1)
+        this.GetItem(8)
+            .SetUIActive(!1)
     }
     RefreshItem(e, i) {
-        this.eHr = i, this.GetItem(1).SetUIActive(e || !i), this.GetItem(2).SetUIActive(!e && 0 !== i), e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "BabelBuffDisableTips"), this.GetButton(0).SetSelfInteractive(!1)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "BabelBuffSelectTips"), i && (e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerBuff(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.NameText), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.DesText), this.SetTextureByPath(e.Texture, this.GetTexture(4))))
+        this.eHr = i, this.GetItem(1)
+            .SetUIActive(e || !i), this.GetItem(2)
+            .SetUIActive(!e && 0 !== i), e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3),
+                    "BabelBuffDisableTips"), this.GetButton(0)
+                .SetSelfInteractive(!1)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3),
+                "BabelBuffSelectTips"), i && (e = ConfigManager_1.ConfigManager.BabelTowerConfig
+                .GetBabelTowerBuff(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.NameText),
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.DesText), this.SetTextureByPath(e
+                    .Texture, this.GetTexture(4))))
     }
 }
 exports.BabelTowerLevelBuffItem = BabelTowerLevelBuffItem;

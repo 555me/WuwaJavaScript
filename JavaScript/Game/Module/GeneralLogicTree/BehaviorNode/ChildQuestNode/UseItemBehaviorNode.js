@@ -10,7 +10,8 @@ class UseItemBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.UseItem && (this.TrackTextRuleInner = 1, !0)
+        return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.UseItem && (this
+            .TrackTextRuleInner = 1, !0)
     }
     OnUpdateProgress(e) {
         return !!e.bVn && (this.xXt = e.bVn, !0)

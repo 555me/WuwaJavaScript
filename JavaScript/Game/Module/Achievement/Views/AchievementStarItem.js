@@ -6,7 +6,9 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class AchievementStarItem extends UiPanelBase_1.UiPanelBase {
     constructor(t, e, i) {
-        super(), this.TGe = 0, this.LGe = new Array, this.Pe = void 0, this.TGe = t, this.Pe = e, this.CreateThenShowByResourceIdAsync(this.DGe(t), i).then(() => {}, () => {})
+        super(), this.TGe = 0, this.LGe = new Array, this.Pe = void 0, this.TGe = t, this.Pe = e, this
+            .CreateThenShowByResourceIdAsync(this.DGe(t), i)
+            .then(() => {}, () => {})
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [];

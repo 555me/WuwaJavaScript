@@ -12,7 +12,9 @@ class GameplayActionManager {
     constructor() {
         this.O4f = 0, this.G4f = new Map, this.F4f = void 0, this.q4f = t => {
             var s = this.G4f.get(t);
-            s && ((s = s.Queue).Pop(), 0 < s.Size ? s.Front.ExecuteActionGroup(this.F4f, this.q4f) : (this.G4f.get(t)?.OnFinish?.(), this.G4f.delete(t)))
+            s && ((s = s.Queue)
+                .Pop(), 0 < s.Size ? s.Front.ExecuteActionGroup(this.F4f, this.q4f) : (this.G4f.get(t)
+                    ?.OnFinish?.(), this.G4f.delete(t)))
         }
     }
     Init(t) {
@@ -24,7 +26,8 @@ class GameplayActionManager {
     Interrupt() {
         this.F4f?.Clear();
         for (const s of this.G4f.values())
-            for (var t = s.Queue; 0 < t.Size;) t.Pop().InterruptActionGroup();
+            for (var t = s.Queue; 0 < t.Size;) t.Pop()
+                .InterruptActionGroup();
         this.G4f.clear()
     }
     ExecuteActionGroups(t, s) {

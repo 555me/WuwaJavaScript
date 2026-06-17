@@ -39,7 +39,8 @@ class ShipTowerDescLeftPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.Ps_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6), () => new ShipTowerScoreInfoItem_1.ShipTowerScoreInfoItem);
+        await super.OnBeforeStartAsync(), this.Ps_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(
+            6), () => new ShipTowerScoreInfoItem_1.ShipTowerScoreInfoItem);
         var e = this.GetMultiTemplateLayout(7);
         this.H3e = new GenericLayout_1.GenericLayout(e, this.t8_)
     }
@@ -50,15 +51,22 @@ class ShipTowerDescLeftPanel extends UiPanelBase_1.UiPanelBase {
         this.Ns_ = e, this.GetActive() ? this.Slo(this.Ns_) : this.SetActive(!0)
     }
     Slo(e) {
-        this.Ns_ = e, this.Hgi(), this.GetText(3).ShowTextNew(this.Ns_.TitleKey);
+        this.Ns_ = e, this.Hgi(), this.GetText(3)
+            .ShowTextNew(this.Ns_.TitleKey);
         var e = ShipTowerDefine_1.shipTowerTextKey.ScorePoint,
             i = this.GetText(4),
-            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, e, this.Ns_.CurrentScore.toString()), this.GetText(5).ShowTextNew(this.Ns_.DescKey), this.oCo(), this.Ps_?.RefreshByData(this.Ns_.GetTargetScoreInfoList()), this.Ns_.GetPassUnlockBuffList());
-        this.GetItem(10)?.SetUIActive(!!i.length), i.length && this.H3e?.RefreshByData(i)
+            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, e, this.Ns_.CurrentScore.toString()), this.GetText(5)
+                .ShowTextNew(this.Ns_.DescKey), this.oCo(), this.Ps_?.RefreshByData(this.Ns_
+                    .GetTargetScoreInfoList()), this.Ns_.GetPassUnlockBuffList());
+        this.GetItem(10)
+            ?.SetUIActive(!!i.length), i.length && this.H3e?.RefreshByData(i)
     }
     Hgi() {
         var e = this.Ns_.IsEndLess;
-        this.GetTexture(2).SetUIActive(e), this.GetTexture(0).SetUIActive(!e), e || this.GetText(1).SetText(this.Ns_.OrderIndex.toString())
+        this.GetTexture(2)
+            .SetUIActive(e), this.GetTexture(0)
+            .SetUIActive(!e), e || this.GetText(1)
+            .SetText(this.Ns_.OrderIndex.toString())
     }
     oCo() {}
 }

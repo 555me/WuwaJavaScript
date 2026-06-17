@@ -12,10 +12,12 @@ class PickInteractComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPickInteractComponent(t, e) {
-        return (e || new PickInteractComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PickInteractComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPickInteractComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PickInteractComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PickInteractComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class PickInteractComponent {
         return t.endObject()
     }
     static createPickInteractComponent(t, e, n, i) {
-        return PickInteractComponent.startPickInteractComponent(t), PickInteractComponent.addDisabled(t, e), PickInteractComponent.addPickInteractTypeType(t, n), PickInteractComponent.addPickInteractType(t, i), PickInteractComponent.endPickInteractComponent(t)
+        return PickInteractComponent.startPickInteractComponent(t), PickInteractComponent.addDisabled(t, e),
+            PickInteractComponent.addPickInteractTypeType(t, n), PickInteractComponent.addPickInteractType(t, i),
+            PickInteractComponent.endPickInteractComponent(t)
     }
 }
 exports.PickInteractComponent = PickInteractComponent;

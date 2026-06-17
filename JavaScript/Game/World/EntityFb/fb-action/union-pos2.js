@@ -35,7 +35,9 @@ function unionListToUnionPos2(s, o, e) {
         default:
             return
     }
-}! function(s) {
-    s[s.NONE = 0] = "NONE", s[s.AbsolutePos2 = 1] = "AbsolutePos2", s[s.EntityPos2 = 2] = "EntityPos2", s[s.PlayerPos2 = 3] = "PlayerPos2"
-}(UnionPos2 = exports.UnionPos2 || (exports.UnionPos2 = {})), exports.unionToUnionPos2 = unionToUnionPos2, exports.unionListToUnionPos2 = unionListToUnionPos2;
+}! function (s) {
+    s[s.NONE = 0] = "NONE", s[s.AbsolutePos2 = 1] = "AbsolutePos2", s[s.EntityPos2 = 2] = "EntityPos2", s[s.PlayerPos2 =
+        3] = "PlayerPos2"
+}(UnionPos2 = exports.UnionPos2 || (exports.UnionPos2 = {})), exports.unionToUnionPos2 = unionToUnionPos2, exports
+    .unionListToUnionPos2 = unionListToUnionPos2;
 //# sourceMappingURL=union-pos2.js.map

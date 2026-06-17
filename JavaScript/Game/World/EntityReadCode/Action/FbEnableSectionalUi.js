@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbEnableSectionalUi = void 0;
 class FbEnableSectionalUi {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.iSh = !1, this.rSh = !1, this.oSh = !1, this.nSh = !1, this.sSh = !1, this.aSh = !1, this.hSh = !1, this.lSh = !1, this._Sh = !1, this.cSh = !1, this.uSh = !1, this.dSh = !1, this.xPc = !1, this.DPc = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.iSh = !1, this.rSh = !1, this.oSh = !1, this
+            .nSh = !1, this.sSh = !1, this.aSh = !1, this.hSh = !1, this.lSh = !1, this._Sh = !1, this.cSh = !1,
+            this.uSh = !1, this.dSh = !1, this.xPc = !1, this.DPc = void 0
     }
     static Create(t) {
         if (t) return new FbEnableSectionalUi(t)

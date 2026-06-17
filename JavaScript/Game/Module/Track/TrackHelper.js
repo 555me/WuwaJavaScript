@@ -11,10 +11,12 @@ class TrackHelper {
     static SetMarkItemTrack(r, a) {
         if (r instanceof TaskMarkItem_1.TaskMarkItem)
             if (0 !== r.NodeId) {
-                var e = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(r?.InstanceDungeonId ?? 0))?.RelatedQuestId ?? 0,
+                var e = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(r?.InstanceDungeonId ?? 0))
+                    ?.RelatedQuestId ?? 0,
                     o = r.TreeConfigId,
                     l = ModelManager_1.ModelManager.QuestNewModel;
-                (0 !== e ? l.IsTrackingQuest(e) : l.IsTrackingQuest(o)) ? a?.(): QuestController_1.QuestNewController.RequestTrackQuest(0 !== e ? e : r.TreeConfigId, !0, 1, 0, a)
+                (0 !== e ? l.IsTrackingQuest(e) : l.IsTrackingQuest(o)) ? a?.(): QuestController_1
+                    .QuestNewController.RequestTrackQuest(0 !== e ? e : r.TreeConfigId, !0, 1, 0, a)
             } else {
                 l = ModelManager_1.ModelManager.MapModel.GetCurTrackMark();
                 let e = !1;

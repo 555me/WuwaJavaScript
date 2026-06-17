@@ -6,14 +6,17 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class TrapDefenseMonsterData {
     constructor(t) {
-        this.Id = 0, this.IconPath = "", this.QualityId = 0, this.NameKey = "", this.Config = void 0, this.ConfigType = void 0, this.InTheInstance = !1, this.SortId = 0, this.Id = t
+        this.Id = 0, this.IconPath = "", this.QualityId = 0, this.NameKey = "", this.Config = void 0, this
+            .ConfigType = void 0, this.InTheInstance = !1, this.SortId = 0, this.Id = t
     }
     static Create(t) {
         var e = new TrapDefenseMonsterData(t.Id);
         return e.Config = t, e.AU(), e
     }
     AU() {
-        this.ConfigType = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetMonsterTypeConfigById(this.Config.MonsterType), this.IconPath = this.ConfigType.Icon, this.NameKey = this.Config.Name, this.SortId = this.Config.Sort
+        this.ConfigType = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetMonsterTypeConfigById(this.Config
+                .MonsterType), this.IconPath = this.ConfigType.Icon, this.NameKey = this.Config.Name, this.SortId =
+            this.Config.Sort
     }
     GetShowActorLabelStr() {
         var t = this.Id,
@@ -21,10 +24,12 @@ class TrapDefenseMonsterData {
         return `Monster_${t}_tId-${this.ConfigType.TemplateId}_subId-${e}_inInst-` + this.InTheInstance
     }
     GetQualityPathDesc() {
-        return this.GetRiskData()?.Config.DescQualityPath ?? "RiskType-QualityDesc-" + this.ConfigType.RiskType
+        return this.GetRiskData()
+            ?.Config.DescQualityPath ?? "RiskType-QualityDesc-" + this.ConfigType.RiskType
     }
     GetQualityPathGrid() {
-        return this.GetRiskData()?.Config.GridQualityPath ?? "RiskType-QualityGrid-" + this.ConfigType.RiskType
+        return this.GetRiskData()
+            ?.Config.GridQualityPath ?? "RiskType-QualityGrid-" + this.ConfigType.RiskType
     }
     GetRiskData() {
         var t = this.ConfigType.RiskType;
@@ -34,12 +39,14 @@ class TrapDefenseMonsterData {
         return 3 === this.ConfigType.RiskType
     }
     GetRiskTypeNameKey() {
-        return this.GetRiskData()?.Config.Name ?? "RiskType-Name-" + this.ConfigType.RiskType
+        return this.GetRiskData()
+            ?.Config.Name ?? "RiskType-Name-" + this.ConfigType.RiskType
     }
     GetBodyTypeNameKey() {
         var t = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelMonster.GetMonsterBodyMap(),
             e = this.ConfigType.BodyType;
-        return t.get(e)?.Name ?? "BodyType-Name-" + e
+        return t.get(e)
+            ?.Name ?? "BodyType-Name-" + e
     }
     GetAttrDataShowList() {
         var t = this.Config.SimpleCombatSubtypeId,
@@ -79,7 +86,9 @@ class TrapDefenseMonsterData {
     }
     GetGridTagPathList() {
         var t = this.GetTagDataShowList();
-        return 0 < t.length ? t.map(t => t.IconPath) : [ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("MonsterTagUnStateIcon") ?? "MonsterTagUnStateIcon"]
+        return 0 < t.length ? t.map(t => t.IconPath) : [ConfigManager_1.ConfigManager.UiResourceConfig
+            ?.GetResourcePath("MonsterTagUnStateIcon") ?? "MonsterTagUnStateIcon"
+        ]
     }
     SetIsInTheInstance(t) {
         this.InTheInstance = t

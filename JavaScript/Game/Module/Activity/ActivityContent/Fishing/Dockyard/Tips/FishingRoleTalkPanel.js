@@ -30,9 +30,10 @@ class FishingRoleTalkPanel extends UiPanelBase_1.UiPanelBase {
     }
     PlayAnim(e, i) {
         var r = new CustomPromise_1.CustomPromise;
-        this.LevelSequencePlayer.PlaySequenceAsync(e, r).then(() => {
-            i?.()
-        })
+        this.LevelSequencePlayer.PlaySequenceAsync(e, r)
+            .then(() => {
+                i?.()
+            })
     }
 }
 exports.FishingRoleTalkPanel = FishingRoleTalkPanel;

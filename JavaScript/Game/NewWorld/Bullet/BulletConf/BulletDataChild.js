@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.BulletDataChild = void 0;
 class BulletDataChild {
     constructor(t) {
-        this.W6o = void 0, this.K6o = void 0, this.Q6o = void 0, this.e6o = void 0, this.X6o = void 0, this.$6o = void 0, this.Pe = t
+        this.W6o = void 0, this.K6o = void 0, this.Q6o = void 0, this.e6o = void 0, this.X6o = void 0, this.$6o =
+            void 0, this.Pe = t
     }
     get RowName() {
         return void 0 === this.W6o && (this.W6o = this.Pe.召唤子弹ID), this.W6o

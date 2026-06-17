@@ -55,10 +55,16 @@ class TipsGetWayItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         switch (this.Gke = this.Pe.Function, this.Pe.Type) {
             case 2:
-                this.GetButton(0).RootUIComp.SetUIActive(!0), this.GetButton(1).RootUIComp.SetUIActive(!1), this.GetText(2).ShowTextNew(this.Pe.Text);
+                this.GetButton(0)
+                    .RootUIComp.SetUIActive(!0), this.GetButton(1)
+                    .RootUIComp.SetUIActive(!1), this.GetText(2)
+                    .ShowTextNew(this.Pe.Text);
                 break;
             case 1:
-                this.GetButton(0).RootUIComp.SetUIActive(!1), this.GetButton(1).RootUIComp.SetUIActive(!0), this.GetText(3).ShowTextNew(this.Pe.Text)
+                this.GetButton(0)
+                    .RootUIComp.SetUIActive(!1), this.GetButton(1)
+                    .RootUIComp.SetUIActive(!0), this.GetText(3)
+                    .ShowTextNew(this.Pe.Text)
         }
     }
     OnBeforeDestroy() {

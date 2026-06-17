@@ -23,7 +23,8 @@ class OpponentMonsterProxy extends OpponentFunctionAreaProxy_1.OpponentFunctionA
         this.Card || (this.Card = await this.AddFightCardById(t), await this.Card.ShowCopyEffect())
     }
     async lau(t) {
-        t && (PhantomArenaAssetManager_1.PhantomArenaAssetManager.RemovePhantomArenaAssetByCardConfigId(t.Data.ConfigId), await t.DestroyAsync())
+        t && (PhantomArenaAssetManager_1.PhantomArenaAssetManager.RemovePhantomArenaAssetByCardConfigId(t.Data
+            .ConfigId), await t.DestroyAsync())
     }
 }
 exports.OpponentMonsterProxy = OpponentMonsterProxy;

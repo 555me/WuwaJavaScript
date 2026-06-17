@@ -13,10 +13,12 @@ class VehicleMoveWithPathLine {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsVehicleMoveWithPathLine(e, t) {
-        return (t || new VehicleMoveWithPathLine).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new VehicleMoveWithPathLine)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsVehicleMoveWithPathLine(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleMoveWithPathLine).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleMoveWithPathLine)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     targetVehicleType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -60,7 +62,10 @@ class VehicleMoveWithPathLine {
         return e.endObject()
     }
     static createVehicleMoveWithPathLine(e, t, i, h, n, s) {
-        return VehicleMoveWithPathLine.startVehicleMoveWithPathLine(e), VehicleMoveWithPathLine.addTargetVehicleType(e, t), VehicleMoveWithPathLine.addTargetVehicle(e, i), VehicleMoveWithPathLine.addSplineEntityId(e, h), VehicleMoveWithPathLine.addControlTypeType(e, n), VehicleMoveWithPathLine.addControlType(e, s), VehicleMoveWithPathLine.endVehicleMoveWithPathLine(e)
+        return VehicleMoveWithPathLine.startVehicleMoveWithPathLine(e), VehicleMoveWithPathLine
+            .addTargetVehicleType(e, t), VehicleMoveWithPathLine.addTargetVehicle(e, i), VehicleMoveWithPathLine
+            .addSplineEntityId(e, h), VehicleMoveWithPathLine.addControlTypeType(e, n), VehicleMoveWithPathLine
+            .addControlType(e, s), VehicleMoveWithPathLine.endVehicleMoveWithPathLine(e)
     }
 }
 exports.VehicleMoveWithPathLine = VehicleMoveWithPathLine;

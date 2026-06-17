@@ -41,7 +41,13 @@ class ChatTeamTipsContent extends UiPanelBase_1.UiPanelBase {
             i = this.yOd.TimeStamp,
             t = this.yOd.LastTimeStamp,
             r = TimeUtil_1.TimeUtil.GetServerTime();
-        i - t < ModelManager_1.ModelManager.ChatModel.ShowTimeDifferent && 0 !== t ? e.SetUIActive(!1) : (t = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(i), i = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(r), t.Day === i.Day ? (LguiUtil_1.LguiUtil.SetLocalText(e, "HourText", t.Hour, t.Minute), e.SetUIActive(!0)) : t.Day !== i.Day && t.Year === i.Year ? (LguiUtil_1.LguiUtil.SetLocalText(e, "DayText", t.Month, t.Day, t.Hour, t.Minute), e.SetUIActive(!0)) : t.Year !== i.Year ? (LguiUtil_1.LguiUtil.SetLocalText(e, "YearText", t.Year, t.Month, t.Day, t.Hour, t.Minute), e.SetUIActive(!0)) : e.SetUIActive(!1))
+        i - t < ModelManager_1.ModelManager.ChatModel.ShowTimeDifferent && 0 !== t ? e.SetUIActive(!1) : (t =
+            TimeUtil_1.TimeUtil.GetDataFromTimeStamp(i), i = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(r), t
+            .Day === i.Day ? (LguiUtil_1.LguiUtil.SetLocalText(e, "HourText", t.Hour, t.Minute), e
+                .SetUIActive(!0)) : t.Day !== i.Day && t.Year === i.Year ? (LguiUtil_1.LguiUtil
+                .SetLocalText(e, "DayText", t.Month, t.Day, t.Hour, t.Minute), e.SetUIActive(!0)) : t
+            .Year !== i.Year ? (LguiUtil_1.LguiUtil.SetLocalText(e, "YearText", t.Year, t.Month, t.Day, t
+                .Hour, t.Minute), e.SetUIActive(!0)) : e.SetUIActive(!1))
     }
 }
 exports.ChatTeamTipsContent = ChatTeamTipsContent;

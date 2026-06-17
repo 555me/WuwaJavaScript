@@ -11,10 +11,12 @@ class HitTimeScaleRatio {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsHitTimeScaleRatio(t, i) {
-        return (i || new HitTimeScaleRatio).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new HitTimeScaleRatio)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHitTimeScaleRatio(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HitTimeScaleRatio).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HitTimeScaleRatio)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     timeRatio() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class HitTimeScaleRatio {
         return t.endObject()
     }
     static createHitTimeScaleRatio(t, i, e, a) {
-        return HitTimeScaleRatio.startHitTimeScaleRatio(t), HitTimeScaleRatio.addTimeRatio(t, i), HitTimeScaleRatio.addMaxExtraTime(t, e), HitTimeScaleRatio.addValueRatio(t, a), HitTimeScaleRatio.endHitTimeScaleRatio(t)
+        return HitTimeScaleRatio.startHitTimeScaleRatio(t), HitTimeScaleRatio.addTimeRatio(t, i), HitTimeScaleRatio
+            .addMaxExtraTime(t, e), HitTimeScaleRatio.addValueRatio(t, a), HitTimeScaleRatio.endHitTimeScaleRatio(t)
     }
 }
 exports.HitTimeScaleRatio = HitTimeScaleRatio;

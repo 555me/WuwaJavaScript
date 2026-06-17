@@ -12,7 +12,9 @@ class FbBvbSendSystemEvent {
     }
     get EventData() {
         var t, e;
-        return !this.yM1 && (this.yM1 = !0, t = this.FbDataInternal.eventDataType(), e = UnionBvbEventDataHelper_1.UnionBvbEventDataHelper.GetUnionBvbEventDataObject(t)) && (this.SM1 = UnionBvbEventDataHelper_1.UnionBvbEventDataHelper.ReadUnionBvbEventData(t, this.FbDataInternal.eventData(e))), this.SM1
+        return !this.yM1 && (this.yM1 = !0, t = this.FbDataInternal.eventDataType(), e = UnionBvbEventDataHelper_1
+            .UnionBvbEventDataHelper.GetUnionBvbEventDataObject(t)) && (this.SM1 = UnionBvbEventDataHelper_1
+            .UnionBvbEventDataHelper.ReadUnionBvbEventData(t, this.FbDataInternal.eventData(e))), this.SM1
     }
 }
 exports.FbBvbSendSystemEvent = FbBvbSendSystemEvent;

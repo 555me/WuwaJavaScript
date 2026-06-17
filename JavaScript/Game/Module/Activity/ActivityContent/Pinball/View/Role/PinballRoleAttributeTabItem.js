@@ -24,7 +24,8 @@ class PinballRoleAttributeTabItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshSelectState(e) {
         var t = this.Data?.IsSelected ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleState(t, !1, !1, e)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(t, !1, !1, e)
     }
 }
 exports.PinballRoleAttributeTabItem = PinballRoleAttributeTabItem;

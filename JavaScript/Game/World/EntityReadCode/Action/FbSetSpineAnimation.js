@@ -12,7 +12,10 @@ class FbSetSpineAnimation {
     }
     get Config() {
         var i, e;
-        return !this.bSh && (this.bSh = !0, i = this.FbDataInternal.configType(), e = UnionSetSpineAnimationHelper_1.UnionSetSpineAnimationHelper.GetUnionSetSpineAnimationObject(i)) && (this.TAe = UnionSetSpineAnimationHelper_1.UnionSetSpineAnimationHelper.ReadUnionSetSpineAnimation(i, this.FbDataInternal.config(e))), this.TAe
+        return !this.bSh && (this.bSh = !0, i = this.FbDataInternal.configType(), e = UnionSetSpineAnimationHelper_1
+            .UnionSetSpineAnimationHelper.GetUnionSetSpineAnimationObject(i)) && (this.TAe =
+            UnionSetSpineAnimationHelper_1.UnionSetSpineAnimationHelper.ReadUnionSetSpineAnimation(i, this
+                .FbDataInternal.config(e))), this.TAe
     }
 }
 exports.FbSetSpineAnimation = FbSetSpineAnimation;

@@ -11,10 +11,12 @@ class ShowMessage {
         return this.bb_pos = e, this.bb = s, this
     }
     static getRootAsShowMessage(e, s) {
-        return (s || new ShowMessage).__init(e.readInt32(e.position()) + e.position(), e)
+        return (s || new ShowMessage)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsShowMessage(e, s) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new ShowMessage).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new ShowMessage)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     content(e) {
         var s = this.bb.__offset(this.bb_pos, 4);

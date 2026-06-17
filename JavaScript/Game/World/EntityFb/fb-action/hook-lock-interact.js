@@ -11,10 +11,12 @@ class HookLockInteract {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsHookLockInteract(t, o) {
-        return (o || new HookLockInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new HookLockInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHookLockInteract(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new HookLockInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new HookLockInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class HookLockInteract {
         return t.endObject()
     }
     static createHookLockInteract(t, o, e) {
-        return HookLockInteract.startHookLockInteract(t), HookLockInteract.addType(t, o), HookLockInteract.addEntityId(t, e), HookLockInteract.endHookLockInteract(t)
+        return HookLockInteract.startHookLockInteract(t), HookLockInteract.addType(t, o), HookLockInteract
+            .addEntityId(t, e), HookLockInteract.endHookLockInteract(t)
     }
 }
 exports.HookLockInteract = HookLockInteract;

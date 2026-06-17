@@ -22,7 +22,8 @@ class PinballPlotSelectionItem extends UiPanelBase_1.UiPanelBase {
     Refresh(e) {
         this.Pe = e;
         e = ConfigManager_1.ConfigManager.PinballConfig.CovertOptionIndexToText(e.OptionIndex);
-        this.GetText(1).SetText(e)
+        this.GetText(1)
+            .SetText(e)
     }
 }
 exports.PinballPlotSelectionItem = PinballPlotSelectionItem;

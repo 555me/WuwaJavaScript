@@ -21,16 +21,19 @@ class ItemExchangeContent {
         return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(), this.consumeKey, this.consumeValue, this)
     }
     consumeKey(t) {
-        return this.consume(t)?.key()
+        return this.consume(t)
+            ?.key()
     }
     consumeValue(t) {
-        return this.consume(t)?.value()
+        return this.consume(t)
+            ?.value()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsItemExchangeContent(t, e) {
-        return (e || new ItemExchangeContent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ItemExchangeContent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     itemid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -49,7 +52,8 @@ class ItemExchangeContent {
     }
     consume(t, e) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     consumeLength() {
         var t = this.J7.__offset(this.z7, 10);

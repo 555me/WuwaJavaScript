@@ -19,9 +19,10 @@ class RoleListItemData {
 }
 class BabelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnRoleSelect = void 0, this.OnMaxSelectReached = void 0, this.Ytv = void 0, this.adi = void 0, this.Vlo = [], this.Gua = (e, t, i) => {
-            t && (this.Vlo = e, this.kDt())
-        }
+        super(...arguments), this.OnRoleSelect = void 0, this.OnMaxSelectReached = void 0, this.Ytv = void 0,
+            this.adi = void 0, this.Vlo = [], this.Gua = (e, t, i) => {
+                t && (this.Vlo = e, this.kDt())
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,7 +31,8 @@ class BabelTowerRoleSelectPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Ytv = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(0));
+        this.Ytv = new MultiTemplateScrollView_1.MultiTemplateScrollView(this
+            .GetMultiTemplateScrollViewComponent(0));
         var e = this.GetItem(1);
         this.adi = new FilterSortEntrance_1.FilterSortEntrance(e, this.Gua)
     }
@@ -103,7 +105,12 @@ class RoleGroupTitleItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         ]
     }
     Refresh(e) {
-        e.IsEmpty ? (this.GetText(0)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!0)) : (this.GetText(0)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TitleTextId, e.TitleParam), this.GetItem(3)?.SetUIActive(!1))
+        e.IsEmpty ? (this.GetText(0)
+            ?.SetUIActive(!1), this.GetItem(3)
+            ?.SetUIActive(!0)) : (this.GetText(0)
+            ?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TitleTextId, e
+                .TitleParam), this.GetItem(3)
+            ?.SetUIActive(!1))
     }
 }
 class RoleGroupTitleData {
@@ -119,22 +126,36 @@ class RoleGroupTitleData {
 }
 class RoleListItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.Data = void 0, this.pAd = new MediumItemGrid_1.MediumItemGrid, this.Ztv = e => {
+        super(...arguments), this.Data = void 0, this.pAd = new MediumItemGrid_1.MediumItemGrid, this.Ztv =
+        e => {
             var t = this.Data.OwnerPanel;
             if (t) {
                 var i, e = 1 === e.State;
                 const r = this.Data.RoleData.GetDataId(),
                     l = this.Data.RoleData.GetRoleId(),
                     s = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
-                e ? s.size >= MAX_SELECT_ROLE_COUNT && !s.has(r) ? (this.pAd.GetItemGridExtendToggle().SetToggleStateForce(0, !1), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamRoleFull"), t.OnMaxSelectReached?.()) : (e = ModelManager_1.ModelManager.RoleModel.GetRoleList(), i = t.GetTrialRoleList(), [...e, ...i].filter(e => s.has(e.GetDataId())).some(e => e.GetRoleId() === l && e.GetDataId() !== r) ? (this.pAd.GetItemGridExtendToggle().SetToggleStateForce(0, !1), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamSameRole")) : s.has(r) || (s.add(r), t.OnRoleSelect?.(this.Data.RoleData, !0))) : s.has(r) && (s.delete(r), t.OnRoleSelect?.(this.Data.RoleData, !1))
+                e ? s.size >= MAX_SELECT_ROLE_COUNT && !s.has(r) ? (this.pAd.GetItemGridExtendToggle()
+                    .SetToggleStateForce(0, !1), ScrollingTipsController_1.ScrollingTipsController
+                    .ShowTipsById("EditBattleTeamRoleFull"), t.OnMaxSelectReached?.()) : (e =
+                    ModelManager_1.ModelManager.RoleModel.GetRoleList(), i = t.GetTrialRoleList(), [...
+                        e, ...i
+                    ].filter(e => s.has(e.GetDataId()))
+                    .some(e => e.GetRoleId() === l && e.GetDataId() !== r) ? (this.pAd
+                        .GetItemGridExtendToggle()
+                        .SetToggleStateForce(0, !1), ScrollingTipsController_1.ScrollingTipsController
+                        .ShowTipsById("EditBattleTeamSameRole")) : s.has(r) || (s.add(r), t.OnRoleSelect
+                        ?.(this.Data.RoleData, !0))) : s.has(r) && (s.delete(r), t.OnRoleSelect?.(this
+                    .Data.RoleData, !1))
             }
         }
     }
     OnStart() {
-        this.pAd.Initialize(this.RootActor), this.pAd.SetToggleInteractive(!0), this.pAd.BindOnExtendToggleStateChanged(this.Ztv)
+        this.pAd.Initialize(this.RootActor), this.pAd.SetToggleInteractive(!0), this.pAd
+            .BindOnExtendToggleStateChanged(this.Ztv)
     }
     Refresh(e) {
-        var e = (this.Data = e).RoleData,
+        var e = (this.Data = e)
+            .RoleData,
             t = e.GetDataId(),
             i = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(t),
             r = e.GetLevelData(),
@@ -147,11 +168,13 @@ class RoleListItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
                 IsTrialRoleVisible: e.IsTrialRole(),
                 BottomTextId: "Text_LevelShow_Text",
                 BottomTextParameter: [r.GetLevel()],
-                ElementId: e.GetRoleConfig().ElementId,
+                ElementId: e.GetRoleConfig()
+                    .ElementId,
                 Data: e,
                 SkillBranchIndex: -1 < l ? l : void 0
             };
-        this.pAd.Apply(t), this.pAd.GetItemGridExtendToggle().SetToggleStateForce(i ? 1 : 0, !1)
+        this.pAd.Apply(t), this.pAd.GetItemGridExtendToggle()
+            .SetToggleStateForce(i ? 1 : 0, !1)
     }
 }
 class RoleListData {

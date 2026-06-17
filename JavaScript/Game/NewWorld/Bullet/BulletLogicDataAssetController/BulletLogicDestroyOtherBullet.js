@@ -10,12 +10,14 @@ class BulletLogicDestroyOtherBullet extends BulletLogicController_1.BulletLogicC
         super(t, l)
     }
     OnInit() {
-        this.Bullet.GetBulletInfo().BulletDataMain.Execution.SupportCamp.push(this.LogicController.Camp)
+        this.Bullet.GetBulletInfo()
+            .BulletDataMain.Execution.SupportCamp.push(this.LogicController.Camp)
     }
     BulletLogicAction(t) {
         var l = t.GetBulletInfo(),
             e = this.LogicController.BulletId;
-        !StringUtils_1.StringUtils.IsEmpty(e) && e !== l.BulletRowName || BulletController_1.BulletController.DestroyBullet(t.Id, this.LogicController.SummonChildBullet)
+        !StringUtils_1.StringUtils.IsEmpty(e) && e !== l.BulletRowName || BulletController_1.BulletController
+            .DestroyBullet(t.Id, this.LogicController.SummonChildBullet)
     }
 }
 exports.BulletLogicDestroyOtherBullet = BulletLogicDestroyOtherBullet;

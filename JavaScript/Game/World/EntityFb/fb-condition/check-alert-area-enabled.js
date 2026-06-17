@@ -11,10 +11,12 @@ class CheckAlertAreaEnabled {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCheckAlertAreaEnabled(e, t) {
-        return (t || new CheckAlertAreaEnabled).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CheckAlertAreaEnabled)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckAlertAreaEnabled(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckAlertAreaEnabled).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckAlertAreaEnabled)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CheckAlertAreaEnabled {
         return e.endObject()
     }
     static createCheckAlertAreaEnabled(e, t, r) {
-        return CheckAlertAreaEnabled.startCheckAlertAreaEnabled(e), CheckAlertAreaEnabled.addType(e, t), CheckAlertAreaEnabled.addAreaId(e, r), CheckAlertAreaEnabled.endCheckAlertAreaEnabled(e)
+        return CheckAlertAreaEnabled.startCheckAlertAreaEnabled(e), CheckAlertAreaEnabled.addType(e, t),
+            CheckAlertAreaEnabled.addAreaId(e, r), CheckAlertAreaEnabled.endCheckAlertAreaEnabled(e)
     }
 }
 exports.CheckAlertAreaEnabled = CheckAlertAreaEnabled;

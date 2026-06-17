@@ -10,12 +10,16 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class ActivitySubMapExploreItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.fGt = void 0, this.ClickCallBack = void 0, this.qsi = void 0, this.GetRewardCallBack = void 0, this.hoc = () => {
-            var t;
-            this.fGt.IsCanGet ? this.rJs() : (t = this.fGt.RewardItemId, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t))
-        }, this.rJs = () => {
-            this.fGt.IsComplete || (this.qA_()?.SetToggleStateForce(1), this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1), this.fGt.IsCanGet && this.GetRewardCallBack?.(this.fGt))
-        }
+        super(...arguments), this.fGt = void 0, this.ClickCallBack = void 0, this.qsi = void 0, this
+            .GetRewardCallBack = void 0, this.hoc = () => {
+                var t;
+                this.fGt.IsCanGet ? this.rJs() : (t = this.fGt.RewardItemId, ControllerHolder_1.ControllerHolder
+                    .ItemController.OpenItemTipsByItemId(t))
+            }, this.rJs = () => {
+                this.fGt.IsComplete || (this.qA_()
+                    ?.SetToggleStateForce(1), this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this
+                        .DisplayIndex, !1), this.fGt.IsCanGet && this.GetRewardCallBack?.(this.fGt))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,28 +33,40 @@ class ActivitySubMapExploreItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.qsi = new SmallItemGrid_1.SmallItemGrid, this.qsi.Initialize(this.GetItem(1).GetOwner()), this.qsi.BindOnExtendToggleClicked(this.hoc), this.qsi.BindOnCanExecuteChange(() => !1)
+        await super.OnBeforeStartAsync(), this.qsi = new SmallItemGrid_1.SmallItemGrid, this.qsi.Initialize(this
+            .GetItem(1)
+            .GetOwner()), this.qsi.BindOnExtendToggleClicked(this.hoc), this.qsi.BindOnCanExecuteChange(
+        () => !1)
     }
     Refresh(t) {
         this.fGt = t;
-        t = this.fGt.RewardDesc, t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t, t), this.GetText(3).SetText(t), this.qsi.Apply({
-            Data: this.fGt,
-            Type: 4,
-            ItemConfigId: this.fGt.RewardItemId,
-            BottomText: this.fGt.RewardItemCount?.toString() ?? "",
-            IsReceivedVisible: this.fGt.IsComplete,
-            IsReceivableVisible: this.fGt.IsCanGet
-        }), this.GetTexture(2).SetUIActive(this.fGt.IsCanGet), this.GetItem(4).SetUIActive(this.fGt.IsCanGet), t = this.fGt.IsComplete, t = t ? 2 : 0;
-        this.qA_()?.SetToggleStateForce(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "", ["", this.fGt])
+        t = this.fGt.RewardDesc, t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t, t), this
+            .GetText(3)
+            .SetText(t), this.qsi.Apply({
+                Data: this.fGt,
+                Type: 4,
+                ItemConfigId: this.fGt.RewardItemId,
+                BottomText: this.fGt.RewardItemCount?.toString() ?? "",
+                IsReceivedVisible: this.fGt.IsComplete,
+                IsReceivableVisible: this.fGt.IsCanGet
+            }), this.GetTexture(2)
+            .SetUIActive(this.fGt.IsCanGet), this.GetItem(4)
+            .SetUIActive(this.fGt.IsCanGet), t = this.fGt.IsComplete, t = t ? 2 : 0;
+        this.qA_()
+            ?.SetToggleStateForce(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "", ["",
+                this.fGt
+            ])
     }
     qA_() {
         return this.GetExtendToggle(0)
     }
     OnSelected(t) {
-        this.qA_()?.SetToggleStateForce(1)
+        this.qA_()
+            ?.SetToggleStateForce(1)
     }
     OnDeselected(t) {
-        this.qA_()?.SetToggleStateForce(0)
+        this.qA_()
+            ?.SetToggleStateForce(0)
     }
 }
 exports.ActivitySubMapExploreItem = ActivitySubMapExploreItem;

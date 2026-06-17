@@ -17,11 +17,15 @@ class MotorDecalLinkController extends ActivityControllerBase_1.ActivityControll
         super(...arguments), this.dzC = e => {
             var t = e.vlu?.s5n;
             if (void 0 !== t) {
-                var r = ModelManager_1.ModelManager.ActivityModel?.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_MotorDecalActivity);
+                var r = ModelManager_1.ModelManager.ActivityModel?.GetCurrentActivitiesByType(Protocol_1.Aki
+                    .Protocol.uks.Proto_MotorDecalActivity);
                 if (r)
                     for (const n of r) {
                         var o = n;
-                        if (o.ContainsTaskId(t)) return o.OnTaskUpdateNotify(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, o.Id), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, o.Id)
+                        if (o.ContainsTaskId(t)) return o.OnTaskUpdateNotify(e), EventSystem_1.EventSystem
+                            .Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, o.Id),
+                            void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                                .RefreshCommonActivityRedDot, o.Id)
                     }
             }
         }
@@ -51,16 +55,29 @@ class MotorDecalLinkController extends ActivityControllerBase_1.ActivityControll
             var r = new Protocol_1.Aki.Protocol.v$C;
             r.w6n = e;
             const o = await Net_1.Net.CallAsync(28710, r);
-            void 0 !== o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 15320) : (MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("随机IP结果", ["response.Proto_MotorIp", o.qLm]), e = t.MainViewModel.IpList.findIndex(e => e.IpId === o.qLm), t.MainViewModel.SelectIpIndex(0 <= e ? e : 0)))
+            void 0 !== o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 15320) : (MotorDecalLinkUtil_1
+                    .MotorDecalLinkUtil.Debug("随机IP结果", ["response.Proto_MotorIp", o.qLm]), e = t
+                    .MainViewModel.IpList.findIndex(e => e.IpId === o.qLm), t.MainViewModel.SelectIpIndex(
+                        0 <= e ? e : 0)))
         }
     }
     async ReceiveRewardByIpRequest(e, t) {
         var r, e = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e);
-        MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("ReceiveRewardByIpRequest", ["ipId", t]), e && e.CheckIfInOpenTime() && ((r = new Protocol_1.Aki.Protocol.f$C).qLm = t, void 0 !== (r = await Net_1.Net.CallAsync(26765, r))) && (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 21976) : (MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("领奖请求", ["requestIpId", t], ["successTaskIds", r.BVn]), e.OnRewardReceiveByTaskIds(r.BVn ?? []), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id)))
+        MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("ReceiveRewardByIpRequest", ["ipId", t]), e && e
+            .CheckIfInOpenTime() && ((r = new Protocol_1.Aki.Protocol.f$C)
+                .qLm = t, void 0 !== (r = await Net_1.Net.CallAsync(26765, r))) && (r.Q4n !== Protocol_1.Aki
+                .Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController
+                .OpenErrorCodeTipView(r.Q4n, 21976) : (MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("领奖请求", [
+                        "requestIpId", t
+                    ], ["successTaskIds", r.BVn]), e.OnRewardReceiveByTaskIds(r.BVn ?? []), EventSystem_1
+                    .EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, e.Id), EventSystem_1
+                    .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id)))
     }
     OnFirstRead(e) {
         var t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e);
-        t && (t.SetHasFirstRead(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e))
+        t && (t.SetHasFirstRead(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot, e))
     }
 }
 exports.MotorDecalLinkController = MotorDecalLinkController;

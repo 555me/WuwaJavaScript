@@ -20,10 +20,13 @@ class TrapDefenseRoundTips extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.Data = this.OpenParam, this.GetArtText(0)?.SetText(this.Data.Round.toString());
+        this.Data = this.OpenParam, this.GetArtText(0)
+            ?.SetText(this.Data.Round.toString());
         var e = ModelManager_1.ModelManager.TrapDefenseModel.GetCurrentBatchData(),
             i = !StringUtils_1.StringUtils.IsBlank(e.WaveWarningTips);
-        this.GetItem(1)?.SetUIActive(i), i && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.WaveWarningTips), this.tGo()
+        this.GetItem(1)
+            ?.SetUIActive(i), i && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.WaveWarningTips), this
+            .tGo()
     }
     OnBeforeDestroy() {
         var e = this.Data?.Callback;

@@ -15,7 +15,9 @@ class RoguelikePhantomAffixStateItem extends GridProxyAbstract_1.GridProxyAbstra
         this.df0(t.IsUnlock)
     }
     df0(t) {
-        this.GetItem(0).SetUIActive(t), this.GetItem(1).SetUIActive(!t)
+        this.GetItem(0)
+            .SetUIActive(t), this.GetItem(1)
+            .SetUIActive(!t)
     }
 }
 exports.RoguelikePhantomAffixStateItem = RoguelikePhantomAffixStateItem;

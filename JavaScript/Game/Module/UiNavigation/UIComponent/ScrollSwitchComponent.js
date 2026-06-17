@@ -13,7 +13,8 @@ class ScrollSwitchComponent extends HotKeyComponent_1.HotKeyComponent {
         UiNavigationNewController_1.UiNavigationNewController.FindScrollbar(!0)
     }
     OnInputAxis(e, t) {
-        this.Uqo ? 0 === t && (this.Uqo = !1) : Math.abs(t) <= THRESHOLD || (UiNavigationNewController_1.UiNavigationNewController.FindScrollbar(t < 0), this.Uqo = !0)
+        this.Uqo ? 0 === t && (this.Uqo = !1) : Math.abs(t) <= THRESHOLD || (UiNavigationNewController_1
+            .UiNavigationNewController.FindScrollbar(t < 0), this.Uqo = !0)
     }
     OnRefreshSelfHotKeyState(e) {
         e = e.GetScrollbarData();

@@ -11,10 +11,12 @@ class DaolingAuthentication {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsDaolingAuthentication(t, i) {
-        return (i || new DaolingAuthentication).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DaolingAuthentication)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDaolingAuthentication(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DaolingAuthentication).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DaolingAuthentication)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class DaolingAuthentication {
         return t.endObject()
     }
     static createDaolingAuthentication(t, i) {
-        return DaolingAuthentication.startDaolingAuthentication(t), DaolingAuthentication.addType(t, i), DaolingAuthentication.endDaolingAuthentication(t)
+        return DaolingAuthentication.startDaolingAuthentication(t), DaolingAuthentication.addType(t, i),
+            DaolingAuthentication.endDaolingAuthentication(t)
     }
 }
 exports.DaolingAuthentication = DaolingAuthentication;

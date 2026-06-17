@@ -8,7 +8,11 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckCalabashChildFunctionOpen extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
         const a = e.LimitParams?.get("ChildViewName");
-        return !!a && !!ModelManager_1.ModelManager.CalabashModel.GetViewTabList().some(e => e.ChildViewName === a) && !!(e = UiManager_1.UiManager.GetViewByName("VisionIntensifyView")) && (e = e.GetCurrentUniqueId(), ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e)?.GetVisionIfCanRefine(0) ?? !1)
+        return !!a && !!ModelManager_1.ModelManager.CalabashModel.GetViewTabList()
+            .some(e => e.ChildViewName === a) && !!(e = UiManager_1.UiManager.GetViewByName(
+                "VisionIntensifyView")) && (e = e.GetCurrentUniqueId(), ModelManager_1.ModelManager
+                .PhantomBattleModel.GetPhantomBattleData(e)
+                ?.GetVisionIfCanRefine(0) ?? !1)
     }
 }
 exports.LevelConditionCheckCalabashChildFunctionOpen = LevelConditionCheckCalabashChildFunctionOpen;

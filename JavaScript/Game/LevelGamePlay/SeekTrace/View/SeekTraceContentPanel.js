@@ -23,45 +23,69 @@ const UE = require("ue"),
     NIAGARA_DURATION = 400;
 class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.tod = [], this.iod = UE.NewArray(UE.BuiltinInt), this.rod = UE.NewArray(UE.BuiltinInt), this.ood = UE.NewArray(UE.BuiltinInt), this.sdd = UE.NewArray(UE.BuiltinInt), this.sod = new UE.FName("GridArray"), this.aod = new UE.FName("StateArray"), this._od = void 0, this.hql = void 0, this.hod = [5, 6], this.lod = [9, 10], this.hdd = [5, 6, 9, 10], this.bad = !1, this.uod = 1, this.ldd = 0, this.cod = 1, this.Zud = !1, this.Zdd = [-1, -1], this.ecd = void 0, this.Q_t = Vector2D_1.Vector2D.Create(), this.LLe = [0, 0], this.dod = [0, 0], this._dd = [0, 0], this.udd = [0, 0], this.fod = Vector2D_1.Vector2D.Create(), this.GIl = void 0, this.god = void 0, this.Cod = () => {
-            var t = new Map;
-            for (const U of this.hdd) {
-                var i = this.GetUiNiagara(U).NiagaraComponent;
-                if (!i) return void TimerSystem_1.TimerSystem.Next(this.Cod);
-                t.set(U, i)
+        super(...arguments), this.tod = [], this.iod = UE.NewArray(UE.BuiltinInt), this.rod = UE.NewArray(UE
+                .BuiltinInt), this.ood = UE.NewArray(UE.BuiltinInt), this.sdd = UE.NewArray(UE.BuiltinInt), this
+            .sod = new UE.FName("GridArray"), this.aod = new UE.FName("StateArray"), this._od = void 0, this
+            .hql = void 0, this.hod = [5, 6], this.lod = [9, 10], this.hdd = [5, 6, 9, 10], this.bad = !1, this
+            .uod = 1, this.ldd = 0, this.cod = 1, this.Zud = !1, this.Zdd = [-1, -1], this.ecd = void 0, this
+            .Q_t = Vector2D_1.Vector2D.Create(), this.LLe = [0, 0], this.dod = [0, 0], this._dd = [0, 0], this
+            .udd = [0, 0], this.fod = Vector2D_1.Vector2D.Create(), this.GIl = void 0, this.god = void 0, this
+            .Cod = () => {
+                var t = new Map;
+                for (const U of this.hdd) {
+                    var i = this.GetUiNiagara(U)
+                        .NiagaraComponent;
+                    if (!i) return void TimerSystem_1.TimerSystem.Next(this.Cod);
+                    t.set(U, i)
+                }
+                var e, s, h = ModelManager_1.ModelManager.SeekTraceModel.PanelWidth,
+                    r = h === DEFAULT_GRID_SIZE ? 0 : 1,
+                    a = new UE.FName("NiagaraType"),
+                    o = new UE.FName("XSize"),
+                    n = new UE.FName("YSize"),
+                    l = UE.NewArray(UE.BuiltinInt),
+                    _ = h * h;
+                for (let t = 0; t < _; t++) this.ood.Add(0), this.sdd.Add(0), l.Add(3);
+                for ([e, s] of t) switch (s.SetIntParameter(a, r), s.SetIntParameter(o, h), s.SetIntParameter(n,
+                        h), e) {
+                    case 5:
+                    case 6:
+                        UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(s, this.sod, this
+                            .iod), UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(s,
+                            this.aod, this.rod);
+                        break;
+                    case 9:
+                    case 10:
+                        UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(s, this.sod, this
+                            .sdd), UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(s,
+                            this.aod, l)
+                }
+            }, this.tcd = t => {
+                "Move" === t && this.icd()
+            }, this.cdd = t => {
+                var i, e, s, h, r, a;
+                !t || (a = ModelManager_1.ModelManager.SeekTraceModel)
+                    .SelectedItem || this.bad && (i = this.Q_t, LguiUtil_1.LguiUtil
+                        .ConvertPointerPositionToLguiCenterPosition(t.pointerPosition, i), t = i.X / this.cod +
+                        this.uod, e = -i.Y / this.cod + this.uod, (s = this.LLe)[0] = Math.ceil(t), s[1] = Math
+                        .ceil(e), ControllerHolder_1.ControllerHolder.SeekTraceController.SelectItem(s)) && (h =
+                        s[0], r = s[1], this._dd[0] = h, this._dd[1] = r, a = a.SelectedItem.BasePosition, this
+                        .dod[0] = h - a[0], this.dod[1] = r - a[1], this.fod.X = -(t - s[0] + .5) * this.cod,
+                        this.fod.Y = (e - s[1] + .5) * this.cod, this.Iod(!0), this.ddd(i, !0), this.GIl?.())
+            }, this.vKe = t => {
+                var i;
+                t && ModelManager_1.ModelManager.SeekTraceModel.SelectedItem && (i = this.Q_t, LguiUtil_1
+                    .LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition, i), (t = this
+                        .LLe)[0] = Math.ceil(i.X / this.cod + this.uod) - this.dod[0], t[1] = Math.ceil(-i
+                        .Y / this.cod + this.uod) - this.dod[1], ControllerHolder_1.ControllerHolder
+                    .SeekTraceController.MoveSelectedItem(t), this.V7e(), this.ddd(i, !1))
+            }, this.mdd = t => {
+                this.yod(!1, !1)
+            }, this.Sod = () => {
+                return new SeekTraceGridStateView_1.SeekTraceGridStateView
+            }, this.Mod = () => {
+                return new SeekTraceGridBackgroundView_1.SeekTraceGridBackgroundView
             }
-            var e, s, h = ModelManager_1.ModelManager.SeekTraceModel.PanelWidth,
-                r = h === DEFAULT_GRID_SIZE ? 0 : 1,
-                a = new UE.FName("NiagaraType"),
-                o = new UE.FName("XSize"),
-                n = new UE.FName("YSize"),
-                l = UE.NewArray(UE.BuiltinInt),
-                _ = h * h;
-            for (let t = 0; t < _; t++) this.ood.Add(0), this.sdd.Add(0), l.Add(3);
-            for ([e, s] of t) switch (s.SetIntParameter(a, r), s.SetIntParameter(o, h), s.SetIntParameter(n, h), e) {
-                case 5:
-                case 6:
-                    UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(s, this.sod, this.iod), UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(s, this.aod, this.rod);
-                    break;
-                case 9:
-                case 10:
-                    UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(s, this.sod, this.sdd), UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(s, this.aod, l)
-            }
-        }, this.tcd = t => {
-            "Move" === t && this.icd()
-        }, this.cdd = t => {
-            var i, e, s, h, r, a;
-            !t || (a = ModelManager_1.ModelManager.SeekTraceModel).SelectedItem || this.bad && (i = this.Q_t, LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition, i), t = i.X / this.cod + this.uod, e = -i.Y / this.cod + this.uod, (s = this.LLe)[0] = Math.ceil(t), s[1] = Math.ceil(e), ControllerHolder_1.ControllerHolder.SeekTraceController.SelectItem(s)) && (h = s[0], r = s[1], this._dd[0] = h, this._dd[1] = r, a = a.SelectedItem.BasePosition, this.dod[0] = h - a[0], this.dod[1] = r - a[1], this.fod.X = -(t - s[0] + .5) * this.cod, this.fod.Y = (e - s[1] + .5) * this.cod, this.Iod(!0), this.ddd(i, !0), this.GIl?.())
-        }, this.vKe = t => {
-            var i;
-            t && ModelManager_1.ModelManager.SeekTraceModel.SelectedItem && (i = this.Q_t, LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.pointerPosition, i), (t = this.LLe)[0] = Math.ceil(i.X / this.cod + this.uod) - this.dod[0], t[1] = Math.ceil(-i.Y / this.cod + this.uod) - this.dod[1], ControllerHolder_1.ControllerHolder.SeekTraceController.MoveSelectedItem(t), this.V7e(), this.ddd(i, !1))
-        }, this.mdd = t => {
-            this.yod(!1, !1)
-        }, this.Sod = () => {
-            return new SeekTraceGridStateView_1.SeekTraceGridStateView
-        }, this.Mod = () => {
-            return new SeekTraceGridBackgroundView_1.SeekTraceGridBackgroundView
-        }
     }
     SetItemCallback(t, i) {
         this.GIl = t, this.god = i
@@ -89,18 +113,33 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
         var t = ModelManager_1.ModelManager.SeekTraceModel.PanelWidth,
             i = t * t;
         for (let t = 0; t < i; t++) this.iod.Add(0), this.rod.Add(0);
-        this.Eod(), this._od = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), this.Mod, this.GetItem(1).GetOwner()), await this._od.RefreshByDataAsync(ModelManager_1.ModelManager.SeekTraceModel.EnableGridList), this.hql = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.Sod, this.GetItem(3).GetOwner()), await this.hql.RefreshByDataAsync(this.tod)
+        this.Eod(), this._od = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), this.Mod, this.GetItem(
+                1)
+            .GetOwner()), await this._od.RefreshByDataAsync(ModelManager_1.ModelManager.SeekTraceModel
+            .EnableGridList), this.hql = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.Sod,
+            this.GetItem(3)
+            .GetOwner()), await this.hql.RefreshByDataAsync(this.tod)
     }
     OnStart() {
         var t, i = ModelManager_1.ModelManager.SeekTraceModel.PanelWidth;
-        0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "SeekTrace初始化时面板大小为0") : (t = this.GetGridLayout(0).RootUIComp.Width, this.cod = t / i, this.uod = i / 2 - 1, this.ldd = this.uod + .5, (t = this.GetDraggable(7)).OnPointerBeginDragCallBack.Bind(this.cdd), t.OnPointerDragCallBack.Bind(this.vKe), t.OnPointerEndDragCallBack.Bind(this.mdd), t.OnPointerDownCallBack.Bind(this.cdd), t.OnPointerCancelCallBack.Bind(this.mdd), t.OnPointerUpCallBack.Bind(this.mdd), this.GetItem(4).SetUIActive(!0), this.GetItem(8).SetUIActive(!0), this.icd(), this.Cod())
+        0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "SeekTrace初始化时面板大小为0") : (t = this
+            .GetGridLayout(0)
+            .RootUIComp.Width, this.cod = t / i, this.uod = i / 2 - 1, this.ldd = this.uod + .5, (t = this
+                .GetDraggable(7))
+            .OnPointerBeginDragCallBack.Bind(this.cdd), t.OnPointerDragCallBack.Bind(this.vKe), t
+            .OnPointerEndDragCallBack.Bind(this.mdd), t.OnPointerDownCallBack.Bind(this.cdd), t
+            .OnPointerCancelCallBack.Bind(this.mdd), t.OnPointerUpCallBack.Bind(this.mdd), this.GetItem(4)
+            .SetUIActive(!0), this.GetItem(8)
+            .SetUIActive(!0), this.icd(), this.Cod())
     }
     OnBeforeShow() {
         this.fdd(12, NIAGARA_DURATION)
     }
     OnBeforeDestroy() {
         var t = this.GetDraggable(7);
-        t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerDownCallBack.Unbind(), t.OnPointerCancelCallBack.Unbind(), t.OnPointerUpCallBack.Unbind()
+        t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack
+            .Unbind(), t.OnPointerDownCallBack.Unbind(), t.OnPointerCancelCallBack.Unbind(), t
+            .OnPointerUpCallBack.Unbind()
     }
     SetInteractEnable(t) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "寻痕玩法设置可否交互", ["Enable", t]), this.bad = t
@@ -108,7 +147,8 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
     ResetView() {
         this.Iod(!1), this.fdd(13, NIAGARA_DURATION, () => {
             for (const i of this.hod) {
-                var t = this.GetUiNiagara(i).NiagaraComponent;
+                var t = this.GetUiNiagara(i)
+                    .NiagaraComponent;
                 UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(t, this.sod, this.sdd)
             }
         }, () => {
@@ -116,7 +156,8 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
         })
     }
     OnInputControllerChange() {
-        ModelManager_1.ModelManager.SeekTraceModel.SelectedItem && this.yod(!0, Info_1.Info.IsInGamepad()), this.icd()
+        ModelManager_1.ModelManager.SeekTraceModel.SelectedItem && this.yod(!0, Info_1.Info.IsInGamepad()), this
+            .icd()
     }
     OnSeekTraceSucceed() {
         this.fdd(14, NIAGARA_DURATION)
@@ -125,18 +166,28 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
         var t = Info_1.Info.IsInTouch(),
             i = !t,
             e = (this.Zud = i, this.GetItem(11));
-        e.SetUIActive(i), t ? (this.ecd?.Clear(), this.ecd = void 0) : (this.ecd || (this.ecd = new UiSequencePlayer_1.UiSequencePlayer(e), this.ecd.BindOnEndSequenceEvent(this.tcd)), this.udd[0] = 0, this.udd[1] = 0, this.gdd(0, 0))
+        e.SetUIActive(i), t ? (this.ecd?.Clear(), this.ecd = void 0) : (this.ecd || (this.ecd =
+                new UiSequencePlayer_1.UiSequencePlayer(e), this.ecd.BindOnEndSequenceEvent(this.tcd)), this
+            .udd[0] = 0, this.udd[1] = 0, this.gdd(0, 0))
     }
     UpdateKeyBoardSelectFrame() {
         var t, i, e, s;
-        !Info_1.Info.IsInKeyBoard() || (s = ModelManager_1.ModelManager.SeekTraceModel).SelectedItem || (t = Global_1.Global.CharacterController) && (t = t.GetCursorPosition()) && (i = this.Q_t, LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.ToUeVector2D(), i), t = Math.ceil(i.X / this.cod + this.uod), i = Math.ceil(-i.Y / this.cod + this.uod), e = s.PanelWidth, s = s.PanelHeight, t < 0 || e <= t || i < 0 || s <= i || this.gdd(t, i))
+        !Info_1.Info.IsInKeyBoard() || (s = ModelManager_1.ModelManager.SeekTraceModel)
+            .SelectedItem || (t = Global_1.Global.CharacterController) && (t = t.GetCursorPosition()) && (i =
+                this.Q_t, LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t.ToUeVector2D(), i),
+                t = Math.ceil(i.X / this.cod + this.uod), i = Math.ceil(-i.Y / this.cod + this.uod), e = s
+                .PanelWidth, s = s.PanelHeight, t < 0 || e <= t || i < 0 || s <= i || this.gdd(t, i))
     }
     gdd(t, i) {
         var e;
-        t === this.Zdd[0] && i === this.Zdd[1] || (this.ecd?.StopPrevSequence(!1, !0), this.ecd?.PlaySequencePurely("Float"), this.Zdd[0] = t, this.Zdd[1] = i, (e = this.Q_t).X = (t - this.ldd) * this.cod, e.Y = -(i - this.ldd) * this.cod, this.GetItem(11).SetAnchorOffset(e.ToUeVector2D()))
+        t === this.Zdd[0] && i === this.Zdd[1] || (this.ecd?.StopPrevSequence(!1, !0), this.ecd
+            ?.PlaySequencePurely("Float"), this.Zdd[0] = t, this.Zdd[1] = i, (e = this.Q_t)
+            .X = (t - this.ldd) * this.cod, e.Y = -(i - this.ldd) * this.cod, this.GetItem(11)
+            .SetAnchorOffset(e.ToUeVector2D()))
     }
     Bud() {
-        this.Zud && !ModelManager_1.ModelManager.SeekTraceModel.SelectedItem && (this.ecd.StopPrevSequence(!1, !0), this.ecd.PlaySequencePurely("Move"))
+        this.Zud && !ModelManager_1.ModelManager.SeekTraceModel.SelectedItem && (this.ecd.StopPrevSequence(!1, !
+            0), this.ecd.PlaySequencePurely("Move"))
     }
     GamePadMovePosition(t, i) {
         var e = ModelManager_1.ModelManager.SeekTraceModel,
@@ -152,11 +203,21 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
     }
     pdd() {
         var t, i, e;
-        ModelManager_1.ModelManager.SeekTraceModel.SelectedItem && (t = this.udd[0], i = this.udd[1], (e = this.Q_t).X = (t - this.ldd - this._dd[0]) * this.cod, e.Y = -(i - this.ldd - this._dd[1]) * this.cod, this.GetItem(8).SetAnchorOffset(e.ToUeVector2D()), (e = this.LLe)[0] = t - this.dod[0], e[1] = i - this.dod[1], ControllerHolder_1.ControllerHolder.SeekTraceController.MoveSelectedItem(e), this.V7e())
+        ModelManager_1.ModelManager.SeekTraceModel.SelectedItem && (t = this.udd[0], i = this.udd[1], (e = this
+                .Q_t)
+            .X = (t - this.ldd - this._dd[0]) * this.cod, e.Y = -(i - this.ldd - this._dd[1]) * this.cod,
+            this.GetItem(8)
+            .SetAnchorOffset(e.ToUeVector2D()), (e = this.LLe)[0] = t - this.dod[0], e[1] = i - this.dod[1],
+            ControllerHolder_1.ControllerHolder.SeekTraceController.MoveSelectedItem(e), this.V7e())
     }
     GamePadSelectItem() {
         var t, i, e;
-        this.bad && ((t = ModelManager_1.ModelManager.SeekTraceModel).SelectedItem ? this.yod(!1, !0) : ControllerHolder_1.ControllerHolder.SeekTraceController.SelectItem(this.udd) && (e = this.udd, t = t.SelectedItem.BasePosition, i = e[0], e = e[1], this._dd[0] = i, this._dd[1] = e, this.dod[0] = i - t[0], this.dod[1] = e - t[1], this.pdd(), this.Iod(!0), this.ecd.StopPrevSequence(!1, !0), this.ecd.PlaySequencePurely("Sle"), this.GIl?.()))
+        this.bad && ((t = ModelManager_1.ModelManager.SeekTraceModel)
+            .SelectedItem ? this.yod(!1, !0) : ControllerHolder_1.ControllerHolder.SeekTraceController
+            .SelectItem(this.udd) && (e = this.udd, t = t.SelectedItem.BasePosition, i = e[0], e = e[1],
+                this._dd[0] = i, this._dd[1] = e, this.dod[0] = i - t[0], this.dod[1] = e - t[1], this
+            .pdd(), this.Iod(!0), this.ecd.StopPrevSequence(!1, !0), this.ecd.PlaySequencePurely("Sle"),
+                this.GIl?.()))
     }
     GamePadResetItem() {
         this.yod(!0, !0)
@@ -172,11 +233,14 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
                     var r = e.ItemType,
                         a = this.iod.Num();
                     for (let t = 0; t < a; t++) this.iod.Set(t, h.has(t) ? r : 0);
-                    this.fdd(12, NIAGARA_DURATION), AudioSystem_1.AudioSystem.PostEvent("play_ui_seektrace_gem_moved")
+                    this.fdd(12, NIAGARA_DURATION), AudioSystem_1.AudioSystem.PostEvent(
+                        "play_ui_seektrace_gem_moved")
                 }
             } else {
                 s = ModelManager_1.ModelManager.SeekTraceModel.SelectedStartPosition;
-                ControllerHolder_1.ControllerHolder.SeekTraceController.MoveSelectedItem(s), ControllerHolder_1.ControllerHolder.SeekTraceController.PlaceSelectedItem(), 2 === t && this.Bud(), i && this.Cdd(this._dd[0], this._dd[1])
+                ControllerHolder_1.ControllerHolder.SeekTraceController.MoveSelectedItem(s), ControllerHolder_1
+                    .ControllerHolder.SeekTraceController.PlaceSelectedItem(), 2 === t && this.Bud(), i && this
+                    .Cdd(this._dd[0], this._dd[1])
             }
             e = this.Zdd;
             e[0] = -1, e[1] = -1, this.V7e(), this.Iod(!1), this.god?.()
@@ -194,7 +258,8 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
         }
         var r = t ? this.ood : this.sdd;
         for (const o of this.lod) {
-            var a = this.GetUiNiagara(o).NiagaraComponent;
+            var a = this.GetUiNiagara(o)
+                .NiagaraComponent;
             UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(a, this.sod, r)
         }
     }
@@ -204,13 +269,19 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
             s = (UiLayer_1.UiLayer.UiRootItem.GetHeight() - this.cod) / 2,
             h = this._dd[0] * this.cod,
             r = this._dd[1] * this.cod;
-        t.X = MathUtils_1.MathUtils.Clamp(t.X, -e, e), t.Y = MathUtils_1.MathUtils.Clamp(t.Y, -s, s), this.Zud && (this.GetItem(11).SetAnchorOffset(t.ToUeVector2D()), i) && (this.ecd.StopPrevSequence(!1, !0), this.ecd.PlaySequencePurely("Sle")), t.X -= h, t.Y += r, this.GetItem(8).SetAnchorOffset(t.ToUeVector2D())
+        t.X = MathUtils_1.MathUtils.Clamp(t.X, -e, e), t.Y = MathUtils_1.MathUtils.Clamp(t.Y, -s, s), this
+            .Zud && (this.GetItem(11)
+                .SetAnchorOffset(t.ToUeVector2D()), i) && (this.ecd.StopPrevSequence(!1, !0), this.ecd
+                .PlaySequencePurely("Sle")), t.X -= h, t.Y += r, this.GetItem(8)
+            .SetAnchorOffset(t.ToUeVector2D())
     }
     V7e() {
         this.Eod();
         for (const i of this.hod) {
-            var t = this.GetUiNiagara(i).NiagaraComponent;
-            UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(t, this.sod, this.iod), UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(t, this.aod, this.rod)
+            var t = this.GetUiNiagara(i)
+                .NiagaraComponent;
+            UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(t, this.sod, this.iod), UE
+                .NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(t, this.aod, this.rod)
         }
         this.hql?.RefreshByData(this.tod)
     }
@@ -237,7 +308,8 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
                 c = r.SelectedStartPosition;
             if (v[0] !== c[0] || v[1] !== c[1]) {
                 let t = 0;
-                var M = 0 === ControllerHolder_1.ControllerHolder.SeekTraceController.CheckCanPlaceSelectedItem(),
+                var M = 0 === ControllerHolder_1.ControllerHolder.SeekTraceController
+                    .CheckCanPlaceSelectedItem(),
                     f = (t = M ? 2 : 3, r.PanelWidth),
                     u = r.PanelHeight,
                     E = r.IndexToItemMap,
@@ -248,7 +320,8 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
                     var y = T % f,
                         A = Math.floor(T / f);
                     if (!(y < 0 || f <= y || A < 0 || u <= A))
-                        if (E.get(T) ? i[T] = 3 : d.has(T) ? i[T] = t : (i[T] = U[T] ? t : 0, e.Set(T, 0), s.Set(T, 2), h.add(T)), M) {
+                        if (E.get(T) ? i[T] = 3 : d.has(T) ? i[T] = t : (i[T] = U[T] ? t : 0, e.Set(T, 0), s
+                                .Set(T, 2), h.add(T)), M) {
                             y = S.get(T);
                             if (y)
                                 for (const C of y) C !== a && C.IsValid && C.ItemType === g && m.add(C)
@@ -261,15 +334,22 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase {
         for (let t = 0; t < U.length; t++) h.has(t) || (i[t] = 0, e.Set(t, 0), s.Set(t, 2))
     }
     fdd(t, i, e, s) {
-        this.GetUiNiagara(t).SetUIActive(!0), this.vdd(t, () => {
-            e?.(), s && TimerSystem_1.TimerSystem.Delay(s, i)
-        })
+        this.GetUiNiagara(t)
+            .SetUIActive(!0), this.vdd(t, () => {
+                e?.(), s && TimerSystem_1.TimerSystem.Delay(s, i)
+            })
     }
     vdd(t, i) {
         var e, s, h, r, a, o;
-        12 !== t && 13 !== t && 14 !== t ? i() : (e = this.GetUiNiagara(t).NiagaraComponent) ? (e.ResetOverrideParametersAndActivate(), h = (s = ModelManager_1.ModelManager.SeekTraceModel.PanelWidth) === DEFAULT_GRID_SIZE ? 0 : 1, r = new UE.FName("NiagaraType"), a = new UE.FName("XSize"), o = new UE.FName("YSize"), e.SetIntParameter(r, h), e.SetIntParameter(a, s), e.SetIntParameter(o, s), UE.NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(e, this.sod, this.iod), i()) : TimerSystem_1.TimerSystem.Next(() => {
-            this.vdd(t, i)
-        })
+        12 !== t && 13 !== t && 14 !== t ? i() : (e = this.GetUiNiagara(t)
+                .NiagaraComponent) ? (e.ResetOverrideParametersAndActivate(), h = (s = ModelManager_1
+                    .ModelManager.SeekTraceModel.PanelWidth) === DEFAULT_GRID_SIZE ? 0 : 1, r = new UE.FName(
+                    "NiagaraType"), a = new UE.FName("XSize"), o = new UE.FName("YSize"), e.SetIntParameter(r,
+                    h), e.SetIntParameter(a, s), e.SetIntParameter(o, s), UE
+                .NiagaraDataInterfaceArrayFunctionLibrary.SetNiagaraArrayInt32(e, this.sod, this.iod), i()) :
+            TimerSystem_1.TimerSystem.Next(() => {
+                this.vdd(t, i)
+            })
     }
 }
 exports.SeekTraceContentPanel = SeekTraceContentPanel;

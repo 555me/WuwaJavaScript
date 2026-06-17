@@ -11,10 +11,12 @@ class GameplayPose1Interact {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsGameplayPose1Interact(t, e) {
-        return (e || new GameplayPose1Interact).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new GameplayPose1Interact)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGameplayPose1Interact(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new GameplayPose1Interact).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new GameplayPose1Interact)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class GameplayPose1Interact {
         return t.endObject()
     }
     static createGameplayPose1Interact(t, e) {
-        return GameplayPose1Interact.startGameplayPose1Interact(t), GameplayPose1Interact.addType(t, e), GameplayPose1Interact.endGameplayPose1Interact(t)
+        return GameplayPose1Interact.startGameplayPose1Interact(t), GameplayPose1Interact.addType(t, e),
+            GameplayPose1Interact.endGameplayPose1Interact(t)
     }
 }
 exports.GameplayPose1Interact = GameplayPose1Interact;

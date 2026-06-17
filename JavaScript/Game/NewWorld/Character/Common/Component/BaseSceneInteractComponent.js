@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, o, n) {
+var __decorate = this && this.__decorate || function (t, e, o, n) {
     var r, i = arguments.length,
         s = i < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, o) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, o, n);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (s = (i < 3 ? r(s) : 3 < i ? r(e, o, s) : r(e, o)) || s);
+        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (s = (i < 3 ? r(s) : 3 < i ? r(e, o, s) : r(e, o)) ||
+            s);
     return 3 < i && s && Object.defineProperty(e, o, s), s
 };
 Object.defineProperty(exports, "__esModule", {
@@ -24,7 +25,8 @@ class HookPointUtils {
     static HookPointEqual(t, e) {
         return t.Point === e.Point && t.PortalPairId === e.PortalPairId && t.PortalA2B === e.PortalA2B
     }
-    static HookPointSetAdd(t, e, o = e instanceof HookPointInfo ? e.PortalPairId : 0, n = !(e instanceof HookPointInfo) || e.PortalA2B) {
+    static HookPointSetAdd(t, e, o = e instanceof HookPointInfo ? e.PortalPairId : 0, n = !(
+        e instanceof HookPointInfo) || e.PortalA2B) {
         var r = e instanceof HookPointInfo ? e.Point : e;
         let i = t.get(r);
         if (i) {
@@ -32,15 +34,18 @@ class HookPointUtils {
         } else i = [], t.set(r, i);
         return i.push([o, n]), t
     }
-    static HookPointSetHas(t, e, o = e instanceof HookPointInfo ? e.PortalPairId : 0, n = !(e instanceof HookPointInfo) || e.PortalA2B) {
+    static HookPointSetHas(t, e, o = e instanceof HookPointInfo ? e.PortalPairId : 0, n = !(
+        e instanceof HookPointInfo) || e.PortalA2B) {
         var r = e instanceof HookPointInfo ? e.Point : e,
             t = t?.get(r);
         return !!t && -1 !== t.findIndex((t, e) => t[0] === o && t[1] === n)
     }
-    static HookPointSetDelete(t, e, o = e instanceof HookPointInfo ? e.PortalPairId : 0, n = !(e instanceof HookPointInfo) || e.PortalA2B) {
+    static HookPointSetDelete(t, e, o = e instanceof HookPointInfo ? e.PortalPairId : 0, n = !(
+        e instanceof HookPointInfo) || e.PortalA2B) {
         var r, i = e instanceof HookPointInfo ? e.Point : e,
             s = t.get(i);
-        return !!s && (-1 !== (r = s.findIndex((t, e) => t[0] === o && t[1] === n)) && s.splice(r, 1), 0 === s.length && t.delete(i), -1 !== r)
+        return !!s && (-1 !== (r = s.findIndex((t, e) => t[0] === o && t[1] === n)) && s.splice(r, 1), 0 === s
+            .length && t.delete(i), -1 !== r)
     }
     static HookPointSetForEach(t, o) {
         t?.forEach((t, e) => {
@@ -53,14 +58,19 @@ class HookPointUtils {
 exports.HookPointUtils = HookPointUtils;
 let BaseSceneInteractComponent = class BaseSceneInteractComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.ExploreComponent = void 0, this.CurrentInteractingTargetWrapper = void 0, this.SimulateHookTargetEntity = void 0, this.SimulateHookTargetLocation = void 0, this.CurrentPathways = [], this.CurrentPathwayIndex = -1
+        super(...arguments), this.ActorComp = void 0, this.ExploreComponent = void 0, this
+            .CurrentInteractingTargetWrapper = void 0, this.SimulateHookTargetEntity = void 0, this
+            .SimulateHookTargetLocation = void 0, this.CurrentPathways = [], this.CurrentPathwayIndex = -1
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(1), this.ExploreComponent = this.Entity.GetComponent(59), !0
+        return this.ActorComp = this.Entity.GetComponent(1), this.ExploreComponent = this.Entity.GetComponent(
+            59), !0
     }
     get CurrentInteractingTarget() {
         var t = this.ExploreComponent.InteractingTarget;
-        if (t) return this.CurrentInteractingTargetWrapper ? this.CurrentInteractingTargetWrapper.Point = t : this.CurrentInteractingTargetWrapper = new HookPointInfo(t), this.CurrentInteractingTargetWrapper
+        if (t) return this.CurrentInteractingTargetWrapper ? this.CurrentInteractingTargetWrapper.Point = t :
+            this.CurrentInteractingTargetWrapper = new HookPointInfo(t), this
+            .CurrentInteractingTargetWrapper
     }
     set CurrentInteractingTarget(t) {
         this.ExploreComponent.InteractingTarget = t?.Point
@@ -69,39 +79,53 @@ let BaseSceneInteractComponent = class BaseSceneInteractComponent extends Entity
         return this.CurrentInteractingTarget?.Point
     }
     GetCurrentTargetActor() {
-        return this.CurrentInteractingTarget?.Point.Entity.GetComponent(1)?.Owner
+        return this.CurrentInteractingTarget?.Point.Entity.GetComponent(1)
+            ?.Owner
     }
     GetCurrentTargetEnterPortalCapture() {
         var t = this.CurrentInteractingTarget;
         if (t?.Point && t.PortalPairId) {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(232);
-            if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(t), (0, puerts_1.$unref)(t))
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)
+                ?.Entity?.GetComponent(232);
+            if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(
+                t), (0, puerts_1.$unref)(t))
         }
     }
     GetCurrentTargetExitPortalCapture() {
         var t = this.CurrentInteractingTarget;
         if (t?.Point && t.PortalPairId) {
-            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)?.Entity?.GetComponent(232);
-            if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(t), (0, puerts_1.$unref)(t))
+            var e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(t.PortalPairId)
+                ?.Entity?.GetComponent(232);
+            if (e) return e = e?.PortalCapture, t.PortalA2B ? e : (t = (0, puerts_1.$ref)(void 0), e?.GetPair(
+                t), (0, puerts_1.$unref)(t))
         }
     }
     GetCurrentTargetEntity() {
-        return this.ActorComp?.IsAutonomousProxy ? this.CurrentInteractingTarget ? ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.CurrentInteractingTarget.Point.Entity.Id) : void 0 : this.SimulateHookTargetEntity
+        return this.ActorComp?.IsAutonomousProxy ? this.CurrentInteractingTarget ? ModelManager_1.ModelManager
+            .CreatureModel.GetEntityById(this.CurrentInteractingTarget.Point.Entity.Id) : void 0 : this
+            .SimulateHookTargetEntity
     }
     GetCurrentTargetLocation() {
         let t = void 0;
-        return (t = this.ActorComp?.IsAutonomousProxy ? this.CurrentInteractingTarget?.Point.HookLocation : this.SimulateHookTargetEntity?.Entity?.GetComponent(92)?.HookLocation ?? this.SimulateHookTargetLocation) ?? this.ActorComp.ActorLocationProxy
+        return (t = this.ActorComp?.IsAutonomousProxy ? this.CurrentInteractingTarget?.Point.HookLocation : this
+            .SimulateHookTargetEntity?.Entity?.GetComponent(92)
+            ?.HookLocation ?? this.SimulateHookTargetLocation) ?? this.ActorComp.ActorLocationProxy
     }
     GetCurrentPathwayEndLocation() {
         let t = void 0;
-        return (t = this.ActorComp?.IsAutonomousProxy && 0 <= this.CurrentPathwayIndex && this.CurrentPathwayIndex < this.CurrentPathways.length ? this.CurrentPathways[this.CurrentPathwayIndex][1] : t) ?? this.CurrentInteractingTarget?.Point.HookLocation ?? this.ActorComp.ActorLocationProxy
+        return (t = this.ActorComp?.IsAutonomousProxy && 0 <= this.CurrentPathwayIndex && this
+                .CurrentPathwayIndex < this.CurrentPathways.length ? this.CurrentPathways[this
+                    .CurrentPathwayIndex][1] : t) ?? this.CurrentInteractingTarget?.Point.HookLocation ?? this
+            .ActorComp.ActorLocationProxy
     }
     GetCurrentPathways() {
         return this.CurrentPathways
     }
     GetIsInLastPathway() {
-        return !(0 <= this.CurrentPathwayIndex && this.CurrentPathwayIndex < this.CurrentPathways.length) || this.CurrentPathwayIndex >= this.CurrentPathways.length - 1
+        return !(0 <= this.CurrentPathwayIndex && this.CurrentPathwayIndex < this.CurrentPathways.length) ||
+            this.CurrentPathwayIndex >= this.CurrentPathways.length - 1
     }
 };
-BaseSceneInteractComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(109)], BaseSceneInteractComponent), exports.BaseSceneInteractComponent = BaseSceneInteractComponent;
+BaseSceneInteractComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(109)], BaseSceneInteractComponent),
+    exports.BaseSceneInteractComponent = BaseSceneInteractComponent;
 //# sourceMappingURL=BaseSceneInteractComponent.js.map

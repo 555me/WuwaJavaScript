@@ -15,14 +15,22 @@ class FunctionViewPanelHandle extends SpecialPanelHandleBase_1.SpecialPanelHandl
     }
     AddNavigationListener(e) {
         var i;
-        this.Zwo.add(e), this.Jwo.has(e.LayoutActor) || (i = (i = e.LayoutActor.GetUIItem().GetParentAsUIItem()).GetParentAsUIItem().UIChildren.FindIndex(i), this.Jwo.add(e.LayoutActor), this.zwo.set(i, e), 1 === i && this.tBo(i, e))
+        this.Zwo.add(e), this.Jwo.has(e.LayoutActor) || (i = (i = e.LayoutActor.GetUIItem()
+                .GetParentAsUIItem())
+            .GetParentAsUIItem()
+            .UIChildren.FindIndex(i), this.Jwo.add(e.LayoutActor), this.zwo.set(i, e), 1 === i && this.tBo(
+                i, e))
     }
     tBo(e, i) {
-        this.eBo = e, this.SetNavigationGroupDefaultListener(i), this.DefaultNavigationListener = [], this.DefaultNavigationListener.push(i)
+        this.eBo = e, this.SetNavigationGroupDefaultListener(i), this.DefaultNavigationListener = [], this
+            .DefaultNavigationListener.push(i)
     }
     iBo(e) {
         var i, t = this.zwo.get(e);
-        t && ((i = UiNavigationNewController_1.UiNavigationNewController.GetCurrentNavigationFocusListener()) && this.Zwo.has(i) ? (this.tBo(e, t), UiNavigationNewController_1.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty(), ModelManager_1.ModelManager.UiNavigationModel.SetCursorActiveDelayTime(350)) : this.tBo(e, t))
+        t && ((i = UiNavigationNewController_1.UiNavigationNewController.GetCurrentNavigationFocusListener()) &&
+            this.Zwo.has(i) ? (this.tBo(e, t), UiNavigationNewController_1.UiNavigationNewController
+                .MarkViewHandleRefreshNavigationDirty(), ModelManager_1.ModelManager.UiNavigationModel
+                .SetCursorActiveDelayTime(350)) : this.tBo(e, t))
     }
     FindNextFocusListener() {
         this.iBo(this.eBo + 1)

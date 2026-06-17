@@ -12,10 +12,12 @@ class NotifyMonsterPerception {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsNotifyMonsterPerception(t, e) {
-        return (e || new NotifyMonsterPerception).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new NotifyMonsterPerception)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNotifyMonsterPerception(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NotifyMonsterPerception).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NotifyMonsterPerception)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -31,11 +33,14 @@ class NotifyMonsterPerception {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     perceptionBehaviorOptionType() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_battle_state_perception_behavior_js_1.UnionBattleStatePerceptionBehavior.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_battle_state_perception_behavior_js_1
+            .UnionBattleStatePerceptionBehavior.NONE
     }
     perceptionBehaviorOption(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -68,7 +73,10 @@ class NotifyMonsterPerception {
         return t.endObject()
     }
     static createNotifyMonsterPerception(t, e, i, r, s) {
-        return NotifyMonsterPerception.startNotifyMonsterPerception(t), NotifyMonsterPerception.addType(t, e), NotifyMonsterPerception.addEntityIds(t, i), NotifyMonsterPerception.addPerceptionBehaviorOptionType(t, r), NotifyMonsterPerception.addPerceptionBehaviorOption(t, s), NotifyMonsterPerception.endNotifyMonsterPerception(t)
+        return NotifyMonsterPerception.startNotifyMonsterPerception(t), NotifyMonsterPerception.addType(t, e),
+            NotifyMonsterPerception.addEntityIds(t, i), NotifyMonsterPerception.addPerceptionBehaviorOptionType(t,
+                r), NotifyMonsterPerception.addPerceptionBehaviorOption(t, s), NotifyMonsterPerception
+            .endNotifyMonsterPerception(t)
     }
 }
 exports.NotifyMonsterPerception = NotifyMonsterPerception;

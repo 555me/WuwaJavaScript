@@ -13,7 +13,8 @@ class MailDropDownTitle extends TitleItemBase_1.TitleItemBase {
         ]
     }
     ShowTemp(e, t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), this.GetText(1).SetText(t.GetTitleText())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), this.GetText(1)
+            .SetText(t.GetTitleText())
     }
 }
 exports.MailDropDownTitle = MailDropDownTitle;

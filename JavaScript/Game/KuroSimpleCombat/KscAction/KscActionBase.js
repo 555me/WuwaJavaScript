@@ -10,13 +10,15 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     KscLog_1 = require("../KscLog");
 class KscActionBase {
     constructor(s) {
-        this.EntityId = 0, this.Promise = void 0, this.IsCancel = !1, this.TaskInternal = void 0, this.KscCtrl = void 0, this.EntityId = s, this.KscCtrl = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController
+        this.EntityId = 0, this.Promise = void 0, this.IsCancel = !1, this.TaskInternal = void 0, this.KscCtrl =
+            void 0, this.EntityId = s, this.KscCtrl = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController
     }
     get Name() {
         return `KscAction_[${this.EntityId}]`
     }
     async Run() {
-        this.Promise || this.IsCancel || (this.Promise = new CustomPromise_1.CustomPromise, await this.RunContent(), await this.Promise.Promise)
+        this.Promise || this.IsCancel || (this.Promise = new CustomPromise_1.CustomPromise, await this.RunContent(),
+            await this.Promise.Promise)
     }
     Cancel() {
         this.IsCancel = !0, this.CancelContent()
@@ -25,7 +27,8 @@ class KscActionBase {
         this.Promise?.SetResult()
     }
     get Task() {
-        return this.TaskInternal || (this.TaskInternal = new UiAsyncTask_1.UiAsyncTask(this.Name, this.Run.bind(this), this.Cancel.bind(this), this.LogInfo.bind(this))), this.TaskInternal
+        return this.TaskInternal || (this.TaskInternal = new UiAsyncTask_1.UiAsyncTask(this.Name, this.Run.bind(
+            this), this.Cancel.bind(this), this.LogInfo.bind(this))), this.TaskInternal
     }
     LogInfo() {
         return `${this.constructor.name}[S: ${this.TaskInternal?.Status}]`

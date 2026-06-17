@@ -11,10 +11,12 @@ class SummonVehicle {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSummonVehicle(t, e) {
-        return (e || new SummonVehicle).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SummonVehicle)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSummonVehicle(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SummonVehicle).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SummonVehicle)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class SummonVehicle {
         return t.endObject()
     }
     static createSummonVehicle(t, e, i, s) {
-        return SummonVehicle.startSummonVehicle(t), SummonVehicle.addType(t, e), SummonVehicle.addTemplateId(t, i), SummonVehicle.addPositionEntityId(t, s), SummonVehicle.endSummonVehicle(t)
+        return SummonVehicle.startSummonVehicle(t), SummonVehicle.addType(t, e), SummonVehicle.addTemplateId(t, i),
+            SummonVehicle.addPositionEntityId(t, s), SummonVehicle.endSummonVehicle(t)
     }
 }
 exports.SummonVehicle = SummonVehicle;

@@ -9,7 +9,9 @@ const UE = require("ue"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem");
 class ManipulaterModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.PYo = 0, this.xYo = Vector_1.Vector.ZeroVectorProxy, this.ExitHoldingStateCameraLocation = void 0, this.wYo = 0, this.BYo = new Set, this.k0a = void 0, this.G0a = void 0, this.N0a = void 0
+        super(...arguments), this.PYo = 0, this.xYo = Vector_1.Vector.ZeroVectorProxy, this
+            .ExitHoldingStateCameraLocation = void 0, this.wYo = 0, this.BYo = new Set, this.k0a = void 0, this
+            .G0a = void 0, this.N0a = void 0
     }
     SetManipulateMode(t) {
         this.PYo = t
@@ -27,10 +29,12 @@ class ManipulaterModel extends ModelBase_1.ModelBase {
         return 0 < this.wYo
     }
     AddShowLandTipsCount(t) {
-        this.BYo.has(t) || (0 === this.wYo && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateShowLandTips, !0), this.wYo++, this.BYo.add(t))
+        this.BYo.has(t) || (0 === this.wYo && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnManipulateShowLandTips, !0), this.wYo++, this.BYo.add(t))
     }
     RemoveShowLandTipsCount(t) {
-        this.BYo.has(t) && 0 !== this.wYo && (this.BYo.delete(t), this.wYo--, 0 === this.wYo) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateShowLandTips, !1)
+        this.BYo.has(t) && 0 !== this.wYo && (this.BYo.delete(t), this.wYo--, 0 === this.wYo) && EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.OnManipulateShowLandTips, !1)
     }
     GetProjectilePath() {
         return void 0 === this.k0a && (this.k0a = UE.NewArray(UE.VectorDouble)), this.k0a

@@ -11,10 +11,12 @@ class ChargingDevice {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChargingDevice(t, e) {
-        return (e || new ChargingDevice).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChargingDevice)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChargingDevice(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChargingDevice).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChargingDevice)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -65,7 +67,10 @@ class ChargingDevice {
         return t.endObject()
     }
     static createChargingDevice(t, e, i, r, s, a, h) {
-        return ChargingDevice.startChargingDevice(t), ChargingDevice.addType(t, e), ChargingDevice.addMaxValue(t, i), ChargingDevice.addInitValue(t, r), ChargingDevice.addProgressPerformanceAttribute(t, s), ChargingDevice.addIncreaseSpeed(t, a), ChargingDevice.addHitExtraValue(t, h), ChargingDevice.endChargingDevice(t)
+        return ChargingDevice.startChargingDevice(t), ChargingDevice.addType(t, e), ChargingDevice.addMaxValue(t,
+            i), ChargingDevice.addInitValue(t, r), ChargingDevice.addProgressPerformanceAttribute(t, s),
+            ChargingDevice.addIncreaseSpeed(t, a), ChargingDevice.addHitExtraValue(t, h), ChargingDevice
+            .endChargingDevice(t)
     }
 }
 exports.ChargingDevice = ChargingDevice;

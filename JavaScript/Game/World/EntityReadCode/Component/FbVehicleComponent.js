@@ -8,7 +8,10 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     UnionVehicleFeatureHelper_1 = require("./UnionVehicleFeatureHelper");
 class FbVehicleComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.bSh = !1, this.TAe = void 0, this.ijl = !1, this.rjl = void 0, this.ojl = !1, this.njl = void 0, this.sjl = !1, this.ajl = void 0, this.SCc = !1, this.MCc = void 0, this.Z8l = !1, this.eHl = void 0, this.RXh = !1, this.wXh = void 0, this.PXh = !1, this.UXh = void 0, this.hjl = !1, this.ljl = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.bSh = !1, this.TAe = void 0, this.ijl = !1, this
+            .rjl = void 0, this.ojl = !1, this.njl = void 0, this.sjl = !1, this.ajl = void 0, this.SCc = !1, this
+            .MCc = void 0, this.Z8l = !1, this.eHl = void 0, this.RXh = !1, this.wXh = void 0, this.PXh = !1, this
+            .UXh = void 0, this.hjl = !1, this.ljl = void 0
     }
     static Create(t) {
         if (t) return new FbVehicleComponent(t)
@@ -47,7 +50,8 @@ class FbVehicleComponent {
         return this.ajl
     }
     get TeleportPlayersWhenDestroyed() {
-        return this.SCc || (this.SCc = !0, this.MCc = FbPassengerTeleportConfig_1.FbPassengerTeleportConfig.Create(this.FbDataInternal.teleportPlayersWhenDestroyed())), this.MCc
+        return this.SCc || (this.SCc = !0, this.MCc = FbPassengerTeleportConfig_1.FbPassengerTeleportConfig.Create(
+            this.FbDataInternal.teleportPlayersWhenDestroyed())), this.MCc
     }
     get VehicleFeatures() {
         if (!this.Z8l) {
@@ -57,7 +61,9 @@ class FbVehicleComponent {
                 for (let t = 0; t < i; ++t) {
                     var e = this.FbDataInternal.vehicleFeaturesType(t),
                         s = UnionVehicleFeatureHelper_1.UnionVehicleFeatureHelper.GetUnionVehicleFeatureObject(e);
-                    s && void 0 !== (e = UnionVehicleFeatureHelper_1.UnionVehicleFeatureHelper.ReadUnionVehicleFeature(e, this.FbDataInternal.vehicleFeatures(t, s))) && this.eHl.push(e)
+                    s && void 0 !== (e = UnionVehicleFeatureHelper_1.UnionVehicleFeatureHelper
+                            .ReadUnionVehicleFeature(e, this.FbDataInternal.vehicleFeatures(t, s))) && this.eHl
+                        .push(e)
                 }
         }
         return this.eHl

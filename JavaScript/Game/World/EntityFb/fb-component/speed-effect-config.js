@@ -11,10 +11,12 @@ class SpeedEffectConfig {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSpeedEffectConfig(e, t) {
-        return (t || new SpeedEffectConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SpeedEffectConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSpeedEffectConfig(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SpeedEffectConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SpeedEffectConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     minVehicleSpeed() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -56,7 +58,9 @@ class SpeedEffectConfig {
         return e.endObject()
     }
     static createSpeedEffectConfig(e, t, i, s) {
-        return SpeedEffectConfig.startSpeedEffectConfig(e), SpeedEffectConfig.addMinVehicleSpeed(e, t), SpeedEffectConfig.addMaxVehicleSpeed(e, i), SpeedEffectConfig.addGameplayCueIds(e, s), SpeedEffectConfig.endSpeedEffectConfig(e)
+        return SpeedEffectConfig.startSpeedEffectConfig(e), SpeedEffectConfig.addMinVehicleSpeed(e, t),
+            SpeedEffectConfig.addMaxVehicleSpeed(e, i), SpeedEffectConfig.addGameplayCueIds(e, s), SpeedEffectConfig
+            .endSpeedEffectConfig(e)
     }
 }
 exports.SpeedEffectConfig = SpeedEffectConfig;

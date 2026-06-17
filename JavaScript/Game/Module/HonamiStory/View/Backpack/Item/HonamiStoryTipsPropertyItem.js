@@ -24,10 +24,13 @@ class HonamiStoryTipsPropertyItem extends GridProxyAbstract_1.GridProxyAbstract 
             r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryProp(r);
         if (r) {
             var a = ConfigManager_1.ConfigManager.PropertyIndexConfig?.GetPropertyIndexName(r.PropId),
-                a = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), a), ConfigManager_1.ConfigManager.PropertyIndexConfig?.GetPropertyIndexIcon(r.PropId)),
+                a = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), a), ConfigManager_1.ConfigManager
+                    .PropertyIndexConfig?.GetPropertyIndexIcon(r.PropId)),
                 a = (this.SetTextureByPath(a, this.GetTexture(1)), t.PropertyNumber ?? r.StandardProperty);
             let e = "";
-            e = r.ShowPercent ? (a / 100).toFixed(1) + "%" : String(a), this.GetText(3)?.SetText(e)
+            e = r.ShowPercent ? (a / 100)
+                .toFixed(1) + "%" : String(a), this.GetText(3)
+                ?.SetText(e)
         }
     }
 }
@@ -71,13 +74,27 @@ class HonamiStoryTipsTextItem extends GridProxyAbstract_1.GridProxyAbstract {
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(e)
     }
     async OnBeforeStartAsync() {
-        this.It_ = new HonamiStoryWeaponTagItem_1.HonamiStoryWeaponTagItem, await this.It_.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.x3_ = new HonamiStoryTipsRoleItem, await this.x3_.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())
+        this.It_ = new HonamiStoryWeaponTagItem_1.HonamiStoryWeaponTagItem, await this.It_
+            .CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner()), this.x3_ = new HonamiStoryTipsRoleItem, await this.x3_.CreateThenShowByActorAsync(
+                this.GetItem(5)
+                .GetOwner())
     }
     Refresh(e, t, i) {
         var r = e.BuffId,
             a = e.RoleId,
             r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryBuffTemp(r),
-            a = (void 0 !== a ? (this.GetItem(4)?.SetUIActive(!1), o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a), o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(o.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "HonamiStory_TipsCharacterEffect", o), this.GetText(3)?.SetUIActive(!0), o = void 0 !== (o = ModelManager_1.ModelManager.RoleModel?.GetCorrectMainRoleConfig(a)) ? o.Id : a, this.x3_.Refresh(o)) : (this.GetText(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!0), this.GetText(0)?.ShowTextNew(r.Name), e.TagId ? (this.It_?.SetUiActive(!0), this.It_.Refresh(e.TagId, !1, -1)) : this.It_?.SetUiActive(!1)), ModelManager_1.ModelManager.HonamiStoryModel.GetSkillDescMode()),
+            a = (void 0 !== a ? (this.GetItem(4)
+                    ?.SetUIActive(!1), o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a), o =
+                    ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(o.Name), LguiUtil_1.LguiUtil
+                    .SetLocalTextNew(this.GetText(3), "HonamiStory_TipsCharacterEffect", o), this.GetText(3)
+                    ?.SetUIActive(!0), o = void 0 !== (o = ModelManager_1.ModelManager.RoleModel
+                        ?.GetCorrectMainRoleConfig(a)) ? o.Id : a, this.x3_.Refresh(o)) : (this.GetText(3)
+                    ?.SetUIActive(!1), this.GetItem(4)
+                    ?.SetUIActive(!0), this.GetText(0)
+                    ?.ShowTextNew(r.Name), e.TagId ? (this.It_?.SetUiActive(!0), this.It_.Refresh(e.TagId, !1, -
+                        1)) : this.It_?.SetUiActive(!1)), ModelManager_1.ModelManager.HonamiStoryModel
+                .GetSkillDescMode()),
             o = a ? r.DescSimple : r.Desc,
             e = a ? r.DescSimpleArgs : r.DescArgs;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), o, ...e)

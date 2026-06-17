@@ -19,7 +19,8 @@ class WheelTowerResultScoreList extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Crf = new GenericLayout_1.GenericLayout(this.RootItem.GetOwner().GetComponentByClass(UE.UIVerticalLayout.StaticClass()), this.prf, void 0)
+        this.Crf = new GenericLayout_1.GenericLayout(this.RootItem.GetOwner()
+            .GetComponentByClass(UE.UIVerticalLayout.StaticClass()), this.prf, void 0)
     }
     Refresh(e, r) {
         this.SetUiActive(!0);
@@ -48,13 +49,16 @@ class ScoreInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.eel = new WheelTowerScoreItem_1.WheelTowerScoreItem(this, this.GetItem(1)), this.ujr = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.eel = new WheelTowerScoreItem_1.WheelTowerScoreItem(this, this.GetItem(1)), this.ujr =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy() {
         this.ujr?.Clear()
     }
     Refresh(e, r, t) {
-        this.GetText(0)?.ShowTextNew(e.Desc), this.GetText(2)?.SetText(e.Score), this.eel?.Refresh(e.ScoreLevel), this.ujr?.PlaySequencePurely("Start")
+        this.GetText(0)
+            ?.ShowTextNew(e.Desc), this.GetText(2)
+            ?.SetText(e.Score), this.eel?.Refresh(e.ScoreLevel), this.ujr?.PlaySequencePurely("Start")
     }
 }
 //# sourceMappingURL=WheelTowerResultScoreList.js.map

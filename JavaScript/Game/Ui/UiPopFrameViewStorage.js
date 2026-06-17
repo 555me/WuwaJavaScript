@@ -9,5 +9,6 @@ class UiPopFrameViewStorage {
     static GetUiBehaviourPopInfo(e) {
         return UiPopFrameViewStorage.igr.get(e)
     }
-}(exports.UiPopFrameViewStorage = UiPopFrameViewStorage).igr = new Map;
+}(exports.UiPopFrameViewStorage = UiPopFrameViewStorage)
+.igr = new Map;
 //# sourceMappingURL=UiPopFrameViewStorage.js.map

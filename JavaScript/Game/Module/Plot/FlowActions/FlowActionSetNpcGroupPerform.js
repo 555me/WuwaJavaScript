@@ -9,11 +9,16 @@ const UE = require("ue"),
 class FlowActionSetNpcGroupPerform extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         var e = this.ActionInfo.Params,
-            o = (e && e.PerformType || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "FlowActionSetNpcGroupPerform"), e.PerformType.Key),
+            o = (e && e.PerformType || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45,
+                "FlowActionSetNpcGroupPerform"), e.PerformType.Key),
             r = new UE.FName(o);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "FlowActionSetNpcGroupPerform", ["key", o], ["keyName", r]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "FlowActionSetNpcGroupPerform", ["key", o], [
+            "keyName", r
+        ]);
         let t = void 0;
-        (t = 0 === e.PerformType.Type ? ModelManager_1.ModelManager.HoldingHandsModel.GetRelation(o) : t) && (ModelManager_1.ModelManager.SequenceModel.NpcGroupPerform.push(r), ModelManager_1.ModelManager.SequenceModel.NpcRelationMap.set(r, t)), this.FinishExecute(!0)
+        (t = 0 === e.PerformType.Type ? ModelManager_1.ModelManager.HoldingHandsModel.GetRelation(o) : t) && (
+            ModelManager_1.ModelManager.SequenceModel.NpcGroupPerform.push(r), ModelManager_1.ModelManager
+            .SequenceModel.NpcRelationMap.set(r, t)), this.FinishExecute(!0)
     }
     OnInterruptExecute() {
         this.OnExecute()

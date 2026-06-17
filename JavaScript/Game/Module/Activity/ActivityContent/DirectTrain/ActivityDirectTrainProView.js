@@ -12,12 +12,15 @@ const UE = require("ue"),
     DirectTrainSubActivityItem_1 = require("./MainActivity/DirectTrainSubActivityItem");
 class ActivityDirectTrainProView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.s4e = void 0, this.lu0 = () => new DirectTrainSubActivityItem_1.DirectTrainSubActivityItem, this.fFo = () => {
-            var e = ModelManager_1.ModelManager.DirectTrainModel?.GetProMainActivityHelpId() ?? 0;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainPro] ProView 点击Help", ["helpId", e]), e <= 0 || ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
-        }, this.$Ge = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.lqe = void 0, this.s4e = void 0, this.lu0 = () =>
+            new DirectTrainSubActivityItem_1.DirectTrainSubActivityItem, this.fFo = () => {
+                var e = ModelManager_1.ModelManager.DirectTrainModel?.GetProMainActivityHelpId() ?? 0;
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95,
+                        "[DirectTrainPro] ProView 点击Help", ["helpId", e]), e <= 0 || ControllerHolder_1
+                    .ControllerHolder.HelpController.OpenHelpById(e)
+            }, this.$Ge = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,12 +30,14 @@ class ActivityDirectTrainProView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.$Ge), this.lqe.SetHelpCallBack(this.fFo), this.lqe.SetTitleLocalText("Activity_Title");
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            .$Ge), this.lqe.SetHelpCallBack(this.fFo), this.lqe.SetTitleLocalText("Activity_Title");
         var e = this.GetHorizontalLayout(1);
         return e && (this.s4e = new GenericLayout_1.GenericLayout(e, this.lu0)), Promise.resolve()
     }
     OnStart() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainPro] ProView OnStart"), this.d4e()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95,
+            "[DirectTrainPro] ProView OnStart"), this.d4e()
     }
     OnBeforeShow() {
         this.d4e();
@@ -41,7 +46,12 @@ class ActivityDirectTrainProView extends UiViewBase_1.UiViewBase {
     }
     d4e() {
         var e, i;
-        this.s4e && (e = ModelManager_1.ModelManager.DirectTrainModel?.GetAllProSubActivityCaches(), i = ModelManager_1.ModelManager.DirectTrainModel?.GetProMainActivityId(), i = ModelManager_1.ModelManager.DirectTrainModel?.BuildSubActivityViewModels(i, e) ?? [], Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainPro] 列表刷新", ["子活动VM数量", i.length]), this.s4e.RefreshByData(i))
+        this.s4e && (e = ModelManager_1.ModelManager.DirectTrainModel?.GetAllProSubActivityCaches(), i =
+            ModelManager_1.ModelManager.DirectTrainModel?.GetProMainActivityId(), i = ModelManager_1
+            .ModelManager.DirectTrainModel?.BuildSubActivityViewModels(i, e) ?? [], Log_1.Log
+        .CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainPro] 列表刷新", ["子活动VM数量", i
+                .length
+            ]), this.s4e.RefreshByData(i))
     }
 }
 exports.ActivityDirectTrainProView = ActivityDirectTrainProView;

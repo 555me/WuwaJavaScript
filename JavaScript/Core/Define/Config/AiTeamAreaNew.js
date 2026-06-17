@@ -33,7 +33,8 @@ class AiTeamAreaNew {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsAiTeamAreaNew(t, e) {
-        return (e || new AiTeamAreaNew).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AiTeamAreaNew)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -45,7 +46,8 @@ class AiTeamAreaNew {
     }
     reactiontime(t) {
         var e = this.J7.__offset(this.z7, 8);
-        return e ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + e), this.J7) : null
+        return e ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + e), this.J7) : null
     }
     GetChartypesAt(t) {
         return this.chartypes(t)
@@ -60,7 +62,9 @@ class AiTeamAreaNew {
     }
     chartypesArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     areaangle() {
         var t = this.J7.__offset(this.z7, 12);
@@ -68,7 +72,8 @@ class AiTeamAreaNew {
     }
     areadistance(t) {
         var e = this.J7.__offset(this.z7, 14);
-        return e ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + e), this.J7) : null
+        return e ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + e), this.J7) : null
     }
     attackweightid() {
         var t = this.J7.__offset(this.z7, 16);

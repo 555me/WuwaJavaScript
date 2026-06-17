@@ -22,7 +22,8 @@ class FeiXuePreheatRewardView extends UiTickViewBase_1.UiTickViewBase {
             var e = new FeiXuePreheatTaskItem;
             return e.OnRewardBtnClick = this.g6e, e
         }, this.g6e = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityFeiXuePreheatController.RequestTaskReward(this.CNe.Id)
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityFeiXuePreheatController
+                .RequestTaskReward(this.CNe.Id)
         }, this.AMo = () => {
             this.CloseMe()
         }
@@ -36,7 +37,9 @@ class FeiXuePreheatRewardView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        this.CNe = this.OpenParam, new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)).SetCloseCallBack(this.AMo), this.qoh = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.VOe), this.Ooh(!0)
+        this.CNe = this.OpenParam, new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0))
+            .SetCloseCallBack(this.AMo), this.qoh = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(1), this.VOe), this.Ooh(!0)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
@@ -47,11 +50,13 @@ class FeiXuePreheatRewardView extends UiTickViewBase_1.UiTickViewBase {
     OnTick(e) {
         var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"),
             t = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.EndShowTime, t);
-        this.GetText(3)?.SetText(t)
+        this.GetText(3)
+            ?.SetText(t)
     }
     Ooh(e = !1) {
         this.qoh.RefreshByData(this.CNe.GetTaskDataSortList(), () => {
-            this.GetScrollViewWithScrollbar(1)?.SetScrollProgress(0)
+            this.GetScrollViewWithScrollbar(1)
+                ?.SetScrollProgress(0)
         }, e)
     }
 }
@@ -82,8 +87,16 @@ class FeiXuePreheatTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         this.sOn = e, this.T8e.RefreshByData(e.RewardList, () => {
-            this.T8e.ScrollToLeft(0)
-        }), this.GetButton(6).RootUIComp.SetUIActive(e.IsUnclaimed), this.GetItem(5).SetUIActive(e.IsUnclaimed), this.GetSprite(1).SetUIActive(e.IsFinished), this.GetText(0).SetUIActive(e.IsLock || e.IsDoing), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.QuestDesc), this.GetText(7).SetUIActive(0 !== e.Target), this.GetText(7).SetText(e.Current + "/" + e.Target), this.GetItem(2).SetUIActive(e.IsFinished)
+                this.T8e.ScrollToLeft(0)
+            }), this.GetButton(6)
+            .RootUIComp.SetUIActive(e.IsUnclaimed), this.GetItem(5)
+            .SetUIActive(e.IsUnclaimed), this.GetSprite(1)
+            .SetUIActive(e.IsFinished), this.GetText(0)
+            .SetUIActive(e.IsLock || e.IsDoing), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e
+                .QuestDesc), this.GetText(7)
+            .SetUIActive(0 !== e.Target), this.GetText(7)
+            .SetText(e.Current + "/" + e.Target), this.GetItem(2)
+            .SetUIActive(e.IsFinished)
     }
 }
 exports.FeiXuePreheatTaskItem = FeiXuePreheatTaskItem;

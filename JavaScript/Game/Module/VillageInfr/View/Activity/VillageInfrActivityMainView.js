@@ -12,12 +12,16 @@ const UE = require("ue"),
     VillageInfrController_1 = require("../../VillageInfrController");
 class VillageInfrActivityMainView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.uuf = new ButtonItem_1.ButtonItem, this.tWt = () => {
-            var e = this.ActivityBaseData?.GetPreGuideQuestIds() ?? [];
-            !(0 < e.length) || (e = e[0], ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e)) ? VillageInfrController_1.VillageInfrController.OpenVillageInfrMainView(): UiManager_1.UiManager.OpenView("QuestView", e)
-        }, this.R2e = () => {
-            UiManager_1.UiManager.OpenView("VillageInfrTaskMainView")
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel =
+            new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.uuf = new ButtonItem_1.ButtonItem,
+            this.tWt = () => {
+                var e = this.ActivityBaseData?.GetPreGuideQuestIds() ?? [];
+                !(0 < e.length) || (e = e[0], ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e)) ?
+                VillageInfrController_1.VillageInfrController.OpenVillageInfrMainView(): UiManager_1.UiManager
+                    .OpenView("QuestView", e)
+            }, this.R2e = () => {
+                UiManager_1.UiManager.OpenView("VillageInfrTaskMainView")
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,13 +32,18 @@ class VillageInfrActivityMainView extends ActivitySubViewBase_1.ActivitySubViewB
         ]
     }
     async OnBeforeStartAsync() {
-        this.CommonInfoPanel.SetData(this.ActivityBaseData), await Promise.all([this.CJC(), this.b7C(), this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())])
+        this.CommonInfoPanel.SetData(this.ActivityBaseData), await Promise.all([this.CJC(), this.b7C(), this
+            .CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
+        ])
     }
     async CJC() {
-        return !ModelManager_1.ModelManager.FunctionModel.IsOpen(10150) || VillageInfrController_1.VillageInfrController.RequestInfrV2Info()
+        return !ModelManager_1.ModelManager.FunctionModel.IsOpen(10150) || VillageInfrController_1
+            .VillageInfrController.RequestInfrV2Info()
     }
     async b7C() {
-        await this.uuf.CreateThenShowByActorAsync(this.GetButton(1).GetOwner()), this.uuf.SetFunction(this.R2e)
+        await this.uuf.CreateThenShowByActorAsync(this.GetButton(1)
+            .GetOwner()), this.uuf.SetFunction(this.R2e)
     }
     OnStart() {
         this.G_l(), this.w7C()
@@ -43,7 +52,8 @@ class VillageInfrActivityMainView extends ActivitySubViewBase_1.ActivitySubViewB
         this.w7C()
     }
     G_l() {
-        this.CommonInfoPanel.SetBtnText("LongShanStage_Join01"), this.CommonInfoPanel.SetClickFunc(this.tWt), this.CommonInfoPanel.SetFunctionRedDotVisible(this.ActivityBaseData.CheckRedDot());
+        this.CommonInfoPanel.SetBtnText("LongShanStage_Join01"), this.CommonInfoPanel.SetClickFunc(this.tWt),
+            this.CommonInfoPanel.SetFunctionRedDotVisible(this.ActivityBaseData.CheckRedDot());
         var e = this.CommonInfoPanel.GetFunctional(),
             i = {
                 UnlockBtnTextId: "LongShanStage_Join01",
@@ -53,7 +63,11 @@ class VillageInfrActivityMainView extends ActivitySubViewBase_1.ActivitySubViewB
     }
     w7C() {
         var e, i;
-        ModelManager_1.ModelManager.FunctionModel.IsOpen(10150) ? (this.uuf.SetUiActive(!0), this.uuf.BindRedDot("VillageInfrTask"), i = (e = ModelManager_1.ModelManager.VillageInfrModel.GetActivityTaskDataList()).filter(e => e.Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken).length, this.uuf.SetText(i + "/" + e.length)) : this.uuf.SetUiActive(!1)
+        ModelManager_1.ModelManager.FunctionModel.IsOpen(10150) ? (this.uuf.SetUiActive(!0), this.uuf
+            .BindRedDot("VillageInfrTask"), i = (e = ModelManager_1.ModelManager.VillageInfrModel
+                .GetActivityTaskDataList())
+            .filter(e => e.Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken)
+            .length, this.uuf.SetText(i + "/" + e.length)) : this.uuf.SetUiActive(!1)
     }
 }
 exports.VillageInfrActivityMainView = VillageInfrActivityMainView;

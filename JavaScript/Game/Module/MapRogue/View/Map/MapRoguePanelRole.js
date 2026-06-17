@@ -8,15 +8,22 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     ListSliderControl_1 = require("../../../ItemHint/Views/ListSliderControl"),
     RogueGetListItem_1 = require("../Components/RogueGetListItem"),
-    MALE_L_SPINE_ATLAS = "/Game/Aki/UI/UIResources/Common/Spine/RogueNanzhu/Avatar_HeroL/Avatar_HeroL.Avatar_HeroL-atlas",
-    MALE_L_SPINE_SKELETON = "/Game/Aki/UI/UIResources/Common/Spine/RogueNanzhu/Avatar_HeroL/Avatar_HeroL.Avatar_HeroL-data",
-    MALE_R_SPINE_ATLAS = "/Game/Aki/UI/UIResources/Common/Spine/RogueNanzhu/Avatar_HeroR/Avatar_HeroR.Avatar_HeroR-atlas",
-    MALE_R_SPINE_SKELETON = "/Game/Aki/UI/UIResources/Common/Spine/RogueNanzhu/Avatar_HeroR/Avatar_HeroR.Avatar_HeroR-data";
+    MALE_L_SPINE_ATLAS =
+    "/Game/Aki/UI/UIResources/Common/Spine/RogueNanzhu/Avatar_HeroL/Avatar_HeroL.Avatar_HeroL-atlas",
+    MALE_L_SPINE_SKELETON =
+    "/Game/Aki/UI/UIResources/Common/Spine/RogueNanzhu/Avatar_HeroL/Avatar_HeroL.Avatar_HeroL-data",
+    MALE_R_SPINE_ATLAS =
+    "/Game/Aki/UI/UIResources/Common/Spine/RogueNanzhu/Avatar_HeroR/Avatar_HeroR.Avatar_HeroR-atlas",
+    MALE_R_SPINE_SKELETON =
+    "/Game/Aki/UI/UIResources/Common/Spine/RogueNanzhu/Avatar_HeroR/Avatar_HeroR.Avatar_HeroR-data";
 class MapRoguePanelRole extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.GameInfo = e, this.ListSliderControl = void 0, this._v1 = CommonParamById_1.configCommonParamById.GetIntConfig("MapRogueGetListMaxCount") ?? 1, this.cv1 = CommonParamById_1.configCommonParamById.GetFloatConfig("MapRogueGetListIntervalTime") ?? 0, this.DirectionRight = !0, this.Vld = () => {
-            return new RogueGetListItem_1.RogueGetListItem
-        }, this.r0i = () => !this.GameInfo.IsGetItemDataEmpty()
+        super(), this.GameInfo = e, this.ListSliderControl = void 0, this._v1 = CommonParamById_1
+            .configCommonParamById.GetIntConfig("MapRogueGetListMaxCount") ?? 1, this.cv1 = CommonParamById_1
+            .configCommonParamById.GetFloatConfig("MapRogueGetListIntervalTime") ?? 0, this.DirectionRight = !0,
+            this.Vld = () => {
+                return new RogueGetListItem_1.RogueGetListItem
+            }, this.r0i = () => !this.GameInfo.IsGetItemDataEmpty()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,38 +45,56 @@ class MapRoguePanelRole extends UiPanelBase_1.UiPanelBase {
     async OKs() {
         var e = this.GetSpine(3),
             t = this.GetSpine(5);
-        1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() && await Promise.all([this.SetSpineAssetByPath(MALE_L_SPINE_ATLAS, MALE_L_SPINE_SKELETON, e), this.SetSpineAssetByPath(MALE_R_SPINE_ATLAS, MALE_R_SPINE_SKELETON, t)]), this.GetItem(4).SetUIActive(!1), this.GetItem(6).SetUIActive(!0), e.SetAnimation(0, "Idle", !0), t.SetAnimation(0, "Idle", !0), this.SetRolePosItemVisible(!0)
+        1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() && await Promise.all([this
+                .SetSpineAssetByPath(MALE_L_SPINE_ATLAS, MALE_L_SPINE_SKELETON, e), this
+                .SetSpineAssetByPath(MALE_R_SPINE_ATLAS, MALE_R_SPINE_SKELETON, t)
+            ]), this.GetItem(4)
+            .SetUIActive(!1), this.GetItem(6)
+            .SetUIActive(!0), e.SetAnimation(0, "Idle", !0), t.SetAnimation(0, "Idle", !0), this
+            .SetRolePosItemVisible(!0)
     }
     SetRoleDirection(e) {
-        this.DirectionRight = e, this.GetItem(4).SetUIActive(!e), this.GetItem(6).SetUIActive(e)
+        this.DirectionRight = e, this.GetItem(4)
+            .SetUIActive(!e), this.GetItem(6)
+            .SetUIActive(e)
     }
     SetRoleAnim(e, t = !0) {
-        const i = this.GetSpine(3).SetAnimation(0, e, t),
-            o = this.GetSpine(5).SetAnimation(0, e, t);
+        const i = this.GetSpine(3)
+            .SetAnimation(0, e, t),
+            o = this.GetSpine(5)
+            .SetAnimation(0, e, t);
         if (!t) {
             const a = () => {
-                this.GetSpine(3).SetAnimation(0, "Idle", !0), this.GetSpine(5).SetAnimation(0, "Idle", !0), i.AnimationComplete.Remove(a), o.AnimationComplete.Remove(a)
+                this.GetSpine(3)
+                    .SetAnimation(0, "Idle", !0), this.GetSpine(5)
+                    .SetAnimation(0, "Idle", !0), i.AnimationComplete.Remove(a), o.AnimationComplete.Remove(
+                        a)
             };
             i.AnimationComplete.Add(a), o.AnimationComplete.Add(a)
         }
     }
     SetRolePosItemVisible(e) {
-        this.GetItem(0).SetUIActive(e)
+        this.GetItem(0)
+            .SetUIActive(e)
     }
     SetListRootItem(e) {
-        this.GetVerticalLayout(1).RootUIComp.SetUIItemScale(e.ToUeVectorOld())
+        this.GetVerticalLayout(1)
+            .RootUIComp.SetUIItemScale(e.ToUeVectorOld())
     }
     WE1() {
         this.ListSliderControl = new ListSliderControl_1.ListSliderControl({
             CreateProxyFunction: this.Vld,
-            ParentUi: this.GetItem(2).GetParentAsUIItem(),
+            ParentUi: this.GetItem(2)
+                .GetParentAsUIItem(),
             CheckNext: this.r0i,
             ChildTemplate: this.GetItem(2),
             MaxShowCount: this._v1,
             AddItemTime: this.cv1,
             TickMode: 1,
-            ItemShowTime: CommonParamById_1.configCommonParamById.GetFloatConfig("MapRogueGetListShowTime"),
-            ItemSliderTime: CommonParamById_1.configCommonParamById.GetFloatConfig("MapRogueGetListSilderTime")
+            ItemShowTime: CommonParamById_1.configCommonParamById.GetFloatConfig(
+                "MapRogueGetListShowTime"),
+            ItemSliderTime: CommonParamById_1.configCommonParamById.GetFloatConfig(
+                "MapRogueGetListSilderTime")
         }), this.ListSliderControl.DisEnableParentLayout()
     }
 }

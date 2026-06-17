@@ -7,9 +7,12 @@ const ConfigManager_1 = require("../../Manager/ConfigManager"),
 
 function isThirdLordGymInstance(e) {
     var i = ModelManager_1.ModelManager.LordGymModel?.CurrentChallengeLordGymId ?? 0;
-    return !(i <= 0) && 3 === (ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i))?.Version
+    return !(i <= 0) && 3 === (ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i))
+        ?.Version
 }
-exports.loadingViewList = ["LoadingView", "RacingBetsLoadingView", "DangoAbyssWorldLoadingView", "RoleLoadingView", "PhantomArenaCardBattleLoadingView", "Spring26LoadingView"], exports.dungeonToLoadingViewMap = new Map([
+exports.loadingViewList = ["LoadingView", "RacingBetsLoadingView", "DangoAbyssWorldLoadingView", "RoleLoadingView",
+    "PhantomArenaCardBattleLoadingView", "Spring26LoadingView"
+], exports.dungeonToLoadingViewMap = new Map([
     [31, {
         View: "RacingBetsLoadingView"
     }],

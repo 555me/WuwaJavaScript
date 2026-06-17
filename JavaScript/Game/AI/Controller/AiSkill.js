@@ -9,10 +9,12 @@ const Time_1 = require("../../../Core/Common/Time"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class AiSkill {
     constructor(t) {
-        this.BaseSkill = void 0, this.SkillInfos = new Map, this.SkillPreconditionMap = new Map, this.PreconditionTagMap = new Map, this.Tre = new Map, this.ActiveSkillGroup = new Set, this.Bte = t
+        this.BaseSkill = void 0, this.SkillInfos = new Map, this.SkillPreconditionMap = new Map, this
+            .PreconditionTagMap = new Map, this.Tre = new Map, this.ActiveSkillGroup = new Set, this.Bte = t
     }
     ActivateSkillGroup(t, i) {
-        0 <= t && t < this.BaseSkill.RandomSkills.length && (i ? this.ActiveSkillGroup.add(t) : this.ActiveSkillGroup.delete(t))
+        0 <= t && t < this.BaseSkill.RandomSkills.length && (i ? this.ActiveSkillGroup.add(t) : this
+            .ActiveSkillGroup.delete(t))
     }
     AddSkillCd(t, i) {
         this.Bte.AddCoolDownTime(t, i)
@@ -22,7 +24,8 @@ class AiSkill {
     }
     SetSkillCdFromNow(t) {
         var i;
-        t && (i = this.SkillInfos.get(t)) && this.Bte.AddCoolDownTime(t, MathUtils_1.MathUtils.GetRandomRange(i.SkillCdRange.Min, i.SkillCdRange.Max))
+        t && (i = this.SkillInfos.get(t)) && this.Bte.AddCoolDownTime(t, MathUtils_1.MathUtils.GetRandomRange(i
+            .SkillCdRange.Min, i.SkillCdRange.Max))
     }
     GetSkillWeight(t) {
         var i = this.Tre.get(t);
@@ -33,11 +36,13 @@ class AiSkill {
     }
     InitTagMap() {
         this.PreconditionTagMap.clear();
-        for (var [t, i] of this.SkillPreconditionMap) i.NeedTag && (i = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(i.NeedTag)) && this.PreconditionTagMap.set(t, i)
+        for (var [t, i] of this.SkillPreconditionMap) i.NeedTag && (i = GameplayTagUtils_1.GameplayTagUtils
+            .GetGameplayTagByName(i.NeedTag)) && this.PreconditionTagMap.set(t, i)
     }
     GetCdDebugString() {
         let t = "";
-        var i, e, s = ModelManager_1.ModelManager.GameModeModel.IsMulti ? TimeUtil_1.TimeUtil.GetServerTimeStamp() : Time_1.Time.WorldTime;
+        var i, e, s = ModelManager_1.ModelManager.GameModeModel.IsMulti ? TimeUtil_1.TimeUtil.GetServerTimeStamp() :
+            Time_1.Time.WorldTime;
         for ([i, [e]] of this.Bte.AiCoolDownList) t += "\n\t\t\t" + i + " : " + Math.max(0, e - s);
         return t
     }

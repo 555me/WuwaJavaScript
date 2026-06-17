@@ -11,7 +11,8 @@ class TsAnimNotifyBonesShowControl extends TsAnimNotifyBase_1.default {
         super.Constructor()
     }
     K2_Notify(s, t) {
-        return s.IsBoneHiddenByName(this.BoneName) === this.Show && (this.Show ? s.UnHideBoneByName(this.BoneName) : s.HideBoneByName(this.BoneName, 0)), !0
+        return s.IsBoneHiddenByName(this.BoneName) === this.Show && (this.Show ? s.UnHideBoneByName(this
+            .BoneName) : s.HideBoneByName(this.BoneName, 0)), !0
     }
     GetNotifyName() {
         return "控制骨骼显隐"

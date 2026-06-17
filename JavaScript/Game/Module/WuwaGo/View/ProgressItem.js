@@ -12,7 +12,9 @@ class ProgressItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetActive(e) {
-        this.GetItem(0)?.SetUIActive(!e), this.GetItem(1)?.SetUIActive(e)
+        this.GetItem(0)
+            ?.SetUIActive(!e), this.GetItem(1)
+            ?.SetUIActive(e)
     }
 }
 exports.ProgressItem = ProgressItem;

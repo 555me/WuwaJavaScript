@@ -11,10 +11,12 @@ class ActorTurnToPlayerData {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsActorTurnToPlayerData(t, r) {
-        return (r || new ActorTurnToPlayerData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ActorTurnToPlayerData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorTurnToPlayerData(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorTurnToPlayerData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorTurnToPlayerData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ActorTurnToPlayerData {
         return t.endObject()
     }
     static createActorTurnToPlayerData(t, r) {
-        return ActorTurnToPlayerData.startActorTurnToPlayerData(t), ActorTurnToPlayerData.addType(t, r), ActorTurnToPlayerData.endActorTurnToPlayerData(t)
+        return ActorTurnToPlayerData.startActorTurnToPlayerData(t), ActorTurnToPlayerData.addType(t, r),
+            ActorTurnToPlayerData.endActorTurnToPlayerData(t)
     }
 }
 exports.ActorTurnToPlayerData = ActorTurnToPlayerData;

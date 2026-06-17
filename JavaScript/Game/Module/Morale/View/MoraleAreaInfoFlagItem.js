@@ -9,12 +9,14 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class MoraleAreaInfoFlagItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.FlagData = void 0, this.ClickCallback = void 0, this.Sequence = void 0, this.rV_ = () => {
-            this.ClickCallback?.(this.FlagData)
-        }
+        super(...arguments), this.FlagData = void 0, this.ClickCallback = void 0, this.Sequence = void 0, this
+            .rV_ = () => {
+                this.ClickCallback?.(this.FlagData)
+            }
     }
     async Init(e, t, s) {
-        this.FlagData = s, await this.CreateThenShowByPathAsync(e, t), this.RootItem?.SetPivot(new UE.Vector2D(.5, 0)), this.Sequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.FlagData = s, await this.CreateThenShowByPathAsync(e, t), this.RootItem?.SetPivot(new UE.Vector2D(
+            .5, 0)), this.Sequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -32,12 +34,14 @@ class MoraleAreaInfoFlagItem extends UiPanelBase_1.UiPanelBase {
         await super.OnBeforeStartAsync()
     }
     OnStart() {
-        this.GetText(2)?.ShowTextNew(this.FlagData.Config.Index)
+        this.GetText(2)
+            ?.ShowTextNew(this.FlagData.Config.Index)
     }
     UpdateData() {
         this.UpdateSelectState();
         var e = this.FlagData.HasBoxCanGet(),
-            e = (this.GetItem(5)?.SetUIActive(e), this.FlagData.IsActive),
+            e = (this.GetItem(5)
+                ?.SetUIActive(e), this.FlagData.IsActive),
             t = this.FlagData.TypeConfig.IconPathNormal,
             s = this.FlagData.TypeConfig.IconPathActive,
             i = this.GetTexture(1),
@@ -50,10 +54,12 @@ class MoraleAreaInfoFlagItem extends UiPanelBase_1.UiPanelBase {
     }
     UpdateSelectState() {
         var e = this.FlagData.IsSelect ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleStateForce(e)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(e)
     }
     PlayStartSequence() {
-        this.Sequence?.PlaySequencePurely("Start"), this.FlagData.IsSelect && this.Sequence?.PlaySequencePurely("Select")
+        this.Sequence?.PlaySequencePurely("Start"), this.FlagData.IsSelect && this.Sequence?.PlaySequencePurely(
+            "Select")
     }
 }
 exports.MoraleAreaInfoFlagItem = MoraleAreaInfoFlagItem;

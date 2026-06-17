@@ -15,9 +15,10 @@ const UE = require("ue"),
     PinballWeaponTipsTopView_1 = require("./PinballWeaponTipsTopView");
 class PinballWeaponEquipTipItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.q9C = void 0, this.G9C = void 0, this.O9C = void 0, this.u7i = () => {
-            this.Pe && this.Pe.ConfirmDelegate?.()
-        }
+        super(...arguments), this.Pe = void 0, this.q9C = void 0, this.G9C = void 0, this.O9C = void 0, this
+            .u7i = () => {
+                this.Pe && this.Pe.ConfirmDelegate?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -32,7 +33,13 @@ class PinballWeaponEquipTipItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.q9C = new PinballWeaponTipsTopView_1.PinballWeaponTipsTopView, this.G9C = new PinballWeaponAttrView_1.PinballWeaponAttrView, this.O9C = new ButtonItem_1.ButtonItem, await Promise.all([this.q9C.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.G9C.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.O9C.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]), this.O9C?.SetFunction(this.u7i), this.O9C.SetRedDotVisible(!1), this.GetText(7).SetUIActive(Info_1.Info.IsBuildDevelopmentOrDebug)
+        this.q9C = new PinballWeaponTipsTopView_1.PinballWeaponTipsTopView, this.G9C =
+            new PinballWeaponAttrView_1.PinballWeaponAttrView, this.O9C = new ButtonItem_1.ButtonItem,
+            await Promise.all([this.q9C.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.G9C.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner()), this.O9C.CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner())]), this.O9C?.SetFunction(this.u7i), this.O9C.SetRedDotVisible(!1), this.GetText(7)
+            .SetUIActive(Info_1.Info.IsBuildDevelopmentOrDebug)
     }
     SetLockToggleShowState(e) {
         this.q9C?.SetLockToggleShowState(e)
@@ -42,14 +49,21 @@ class PinballWeaponEquipTipItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshUi() {
         var e;
-        this.Pe && (e = this.Pe.WeaponData, this.q9C?.Refresh(e), this.G9C?.Refresh(e), this.RefreshRoleItem(), this.RefreshStateItem())
+        this.Pe && (e = this.Pe.WeaponData, this.q9C?.Refresh(e), this.G9C?.Refresh(e), this.RefreshRoleItem(),
+            this.RefreshStateItem())
     }
     RefreshLockToggleShowState() {
         this.q9C?.RefreshLockToggleShowState()
     }
     RefreshRoleItem() {
         var e;
-        this.Pe && !((e = this.Pe.WeaponData.RoleId) <= 0) && (e = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballRoleConfigById(e)) ? (this.GetItem(4).SetUIActive(!0), this.TrySetTextureByPath(e.SmallIcon, this.GetTexture(5)), e = ModelManager_1.ModelManager.PinballModel.GetRoleNameByPinballRoleConfig(e), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(6), "Pinball_Weapon_ArmedInfo2", e)) : this.GetItem(4).SetUIActive(!1)
+        this.Pe && !((e = this.Pe.WeaponData.RoleId) <= 0) && (e = ConfigManager_1.ConfigManager.PinballConfig
+                ?.GetPinballRoleConfigById(e)) ? (this.GetItem(4)
+                .SetUIActive(!0), this.TrySetTextureByPath(e.SmallIcon, this.GetTexture(5)), e = ModelManager_1
+                .ModelManager.PinballModel.GetRoleNameByPinballRoleConfig(e), e = MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew(e), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(6),
+                    "Pinball_Weapon_ArmedInfo2", e)) : this.GetItem(4)
+            .SetUIActive(!1)
     }
     RefreshStateItem() {
         if (this.Pe) {

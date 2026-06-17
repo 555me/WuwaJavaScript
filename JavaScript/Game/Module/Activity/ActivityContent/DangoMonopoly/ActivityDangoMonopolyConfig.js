@@ -8,7 +8,8 @@ const CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/Commo
     DangoMonopolyByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/DangoMonopolyByActivityId"),
     DangoMonopolyGridByGroup_1 = require("../../../../../Core/Define/ConfigQuery/DangoMonopolyGridByGroup"),
     DangoMonopolyGridById_1 = require("../../../../../Core/Define/ConfigQuery/DangoMonopolyGridById"),
-    DangoMonopolyMapPointByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/DangoMonopolyMapPointByActivityId"),
+    DangoMonopolyMapPointByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/DangoMonopolyMapPointByActivityId"),
     DangoMonopolyPropertyById_1 = require("../../../../../Core/Define/ConfigQuery/DangoMonopolyPropertyById"),
     DangoMonopolyTaskByGroup_1 = require("../../../../../Core/Define/ConfigQuery/DangoMonopolyTaskByGroup"),
     DangoMonopolyTaskById_1 = require("../../../../../Core/Define/ConfigQuery/DangoMonopolyTaskById"),
@@ -48,7 +49,8 @@ class ActivityDangoMonopolyConfig extends ConfigBase_1.ConfigBase {
         return DangoMonopolyPropertyById_1.configDangoMonopolyPropertyById.GetConfig(o)
     }
     GetGridPoint(o) {
-        return DangoMonopolyMapPointByActivityId_1.configDangoMonopolyMapPointByActivityId.GetConfigList(o) ?? []
+        return DangoMonopolyMapPointByActivityId_1.configDangoMonopolyMapPointByActivityId.GetConfigList(o) ??
+        []
     }
     GetBattleConfigPath() {
         return "/Game/Aki/Character/NPC/Tuanzi/CommonConfig/DangoGlobalConfig_Monopoly.DangoGlobalConfig_Monopoly"
@@ -57,7 +59,8 @@ class ActivityDangoMonopolyConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("DangoMonopolyActiveDangoAni") ?? []
     }
     GetIsOpenHintShow() {
-        return void 0 === this.QT1 && (this.QT1 = CommonParamById_1.configCommonParamById.GetBoolConfig("DangoMonopolyIsOpenHintShow") ?? !1), this.QT1
+        return void 0 === this.QT1 && (this.QT1 = CommonParamById_1.configCommonParamById.GetBoolConfig(
+            "DangoMonopolyIsOpenHintShow") ?? !1), this.QT1
     }
     SetPushHintState(o) {
         this.HR1 = o

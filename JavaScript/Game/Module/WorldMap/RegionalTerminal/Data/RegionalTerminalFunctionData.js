@@ -14,17 +14,20 @@ class RegionalTerminalFunctionData extends RegionalTerminalGameplayData_1.Region
     constructor() {
         super(...arguments), this.FNf = () => {
             var a = [];
-            const n = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(this.GameplayId).OpenConditionId;
+            const n = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(this.GameplayId)
+                .OpenConditionId;
             var e = ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(n);
             for (const n of e) {
                 var r, t = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(n);
                 let e = -1;
                 if (!StringUtils_1.StringUtils.IsEmpty(t.Description)) {
-                    t.AccessId && (r = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(t.AccessId), e = r.SkipName);
+                    t.AccessId && (r = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(t.AccessId),
+                        e = r.SkipName);
                     const o = {
                         ConditionId: n,
                         ConditionTextId: t.Description,
-                        IsFinished: ModelManager_1.ModelManager.RegionalTerminalModel.GetFuncIdConditionFinishedState(this.GameplayId, n),
+                        IsFinished: ModelManager_1.ModelManager.RegionalTerminalModel
+                            .GetFuncIdConditionFinishedState(this.GameplayId, n),
                         AccessId: t.AccessId,
                         AccessType: e
                     };
@@ -39,20 +42,23 @@ class RegionalTerminalFunctionData extends RegionalTerminalGameplayData_1.Region
         ControllerHolder_1.ControllerHolder.FunctionController.OpenFunctionRelateView(this.GameplayId), e?.(!0)
     }
     BarFunction() {
-        this.GetLockState() ? ControllerHolder_1.ControllerHolder.RegionalTerminalController.OpenTerminalOverviewView(this.Id) : this.TerminalFunction()
+        this.GetLockState() ? ControllerHolder_1.ControllerHolder.RegionalTerminalController
+            .OpenTerminalOverviewView(this.Id) : this.TerminalFunction()
     }
     GetShowState() {
         return ModelManager_1.ModelManager.FunctionModel.IsShow(this.GameplayId)
     }
     GetRedDotName() {
-        if (!this.GetLockState()) return ModelManager_1.ModelManager.FunctionModel.GetFunctionItemRedDotName(this.GameplayId)
+        if (!this.GetLockState()) return ModelManager_1.ModelManager.FunctionModel.GetFunctionItemRedDotName(
+            this.GameplayId)
     }
     GetRedDotId() {
         return 0
     }
     GetRedDotState() {
         var e;
-        return !(this.GetLockState() || !(e = this.GetRedDotName()) || !(e = ModelManager_1.ModelManager.RedDotModel.GetRedDot(e)) || !e.IsRedDotActive())
+        return !(this.GetLockState() || !(e = this.GetRedDotName()) || !(e = ModelManager_1.ModelManager
+            .RedDotModel.GetRedDot(e)) || !e.IsRedDotActive())
     }
     GetLockState() {
         return !ModelManager_1.ModelManager.FunctionModel.IsOpen(this.GameplayId)
@@ -64,8 +70,10 @@ class RegionalTerminalFunctionData extends RegionalTerminalGameplayData_1.Region
             ShowLockPanel: a,
             ShowButton: !a,
             LockClickFunc: this.FNf,
-            LockTxtId: 0 < e.OpenConditionId ? LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(e.OpenConditionId) ?? "" : "",
-            ButtonTxtId: this.GetGameplayConfig().UnlockButtonText
+            LockTxtId: 0 < e.OpenConditionId ? LevelGeneralCommons_1.LevelGeneralCommons
+                .GetConditionGroupHintText(e.OpenConditionId) ?? "" : "",
+            ButtonTxtId: this.GetGameplayConfig()
+                .UnlockButtonText
         }
     }
 }

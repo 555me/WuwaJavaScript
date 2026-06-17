@@ -15,7 +15,8 @@ class FunctionTabItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetToggleState(t) {
-        this.GetExtendToggle(0).SetToggleState(t ? 1 : 0, !1)
+        this.GetExtendToggle(0)
+            .SetToggleState(t ? 1 : 0, !1)
     }
 }
 class FunctionTabLayout extends UiPanelBase_1.UiPanelBase {
@@ -40,7 +41,8 @@ class FunctionTabLayout extends UiPanelBase_1.UiPanelBase {
         this.B7t.ClearChildren()
     }
     RefreshTab(t) {
-        1 < (this.q7t = t) ? (this.SetActive(!0), this.B7t.RebuildLayoutByDataNew(void 0, t)) : this.SetActive(!1)
+        1 < (this.q7t = t) ? (this.SetActive(!0), this.B7t.RebuildLayoutByDataNew(void 0, t)) : this.SetActive(!
+            1)
     }
     SetToggleSelectByIndex(t) {
         if (!(this.q7t <= 1) && this.b7t !== t) {

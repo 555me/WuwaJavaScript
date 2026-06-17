@@ -11,10 +11,13 @@ class CheckEntityHasSceneItemAttributeTag {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckEntityHasSceneItemAttributeTag(t, e) {
-        return (e || new CheckEntityHasSceneItemAttributeTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckEntityHasSceneItemAttributeTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckEntityHasSceneItemAttributeTag(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckEntityHasSceneItemAttributeTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new CheckEntityHasSceneItemAttributeTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +41,9 @@ class CheckEntityHasSceneItemAttributeTag {
     }
     tagsArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startCheckEntityHasSceneItemAttributeTag(t) {
         t.startObject(4)
@@ -67,7 +72,10 @@ class CheckEntityHasSceneItemAttributeTag {
         return t.endObject()
     }
     static createCheckEntityHasSceneItemAttributeTag(t, e, i, s, a) {
-        return CheckEntityHasSceneItemAttributeTag.startCheckEntityHasSceneItemAttributeTag(t), CheckEntityHasSceneItemAttributeTag.addType(t, e), CheckEntityHasSceneItemAttributeTag.addCheckType(t, i), CheckEntityHasSceneItemAttributeTag.addEntityId(t, s), CheckEntityHasSceneItemAttributeTag.addTags(t, a), CheckEntityHasSceneItemAttributeTag.endCheckEntityHasSceneItemAttributeTag(t)
+        return CheckEntityHasSceneItemAttributeTag.startCheckEntityHasSceneItemAttributeTag(t),
+            CheckEntityHasSceneItemAttributeTag.addType(t, e), CheckEntityHasSceneItemAttributeTag.addCheckType(t,
+                i), CheckEntityHasSceneItemAttributeTag.addEntityId(t, s), CheckEntityHasSceneItemAttributeTag
+            .addTags(t, a), CheckEntityHasSceneItemAttributeTag.endCheckEntityHasSceneItemAttributeTag(t)
     }
 }
 exports.CheckEntityHasSceneItemAttributeTag = CheckEntityHasSceneItemAttributeTag;

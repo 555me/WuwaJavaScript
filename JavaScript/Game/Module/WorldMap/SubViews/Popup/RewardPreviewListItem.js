@@ -49,7 +49,8 @@ class RewardItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
 exports.RewardItem = RewardItem;
 class RewardPreviewListItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.X2o = void 0, this.$2o = void 0, this.Y2o = () => new RewardItem
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this
+            .X2o = void 0, this.$2o = void 0, this.Y2o = () => new RewardItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -68,7 +69,8 @@ class RewardPreviewListItem extends UiPanelBase_1.UiPanelBase {
             i = this.X2o[1],
             i = DropPackageById_1.configDropPackageById.GetConfig(i),
             a = e === ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel,
-            o = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "World_Level_Text", e), this.GetItem(1).SetUIActive(a), []),
+            o = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "World_Level_Text", e), this.GetItem(1)
+                .SetUIActive(a), []),
             e = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
             s = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(e);
         for (const d of i.DropPreview) {

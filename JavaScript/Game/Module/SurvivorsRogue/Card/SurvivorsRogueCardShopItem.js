@@ -16,26 +16,34 @@ const UE = require("ue"),
     SEQ_CLOSE = "Close";
 class SurvivorsRogueCardShopItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.o6d = void 0, this.CardItem = void 0, this.Pe = void 0, this.GYd = !1, this.Twd = void 0, this.bwd = [], this.OnPurchaseBtnClickCallback = void 0, this.OnClickLockCallback = void 0, this.OnStateChangeCallback = void 0, this.U0n = !1, this.Rwd = () => {
-            this.HasImportantNode() ? (this.n6d(!0), this.KJd().then(() => {
-                this.OnPurchaseBtnClickCallback?.(this.Pe)
-            })) : this.OnPurchaseBtnClickCallback?.(this.Pe)
-        }, this.ahh = (t, e) => {
-            this.OnClickLockCallback?.(this.Pe, e)
-        }, this.oFe = (t, e) => {
-            this.OnStateChangeCallback?.(this.Pe, 1 === e)
-        }, this._ui = (t, e) => {
-            1 !== e && this.Pwd(!0, !0)
-        }, this.uui = (t, e) => {
-            1 !== e && this.Pwd(!1, !0)
-        }, this.wwd = () => {
-            return new SurvivorsRogueLvNode_1.SurvivorsRogueLvNode
-        }, this.Wpu = (t, e) => {
-            "None" !== t || "PlayStart" !== e || this.Pe && !this.Pe.Y5n && this.SPe?.PlayOrReplaySequenceByName("Start")
-        }, this.iFi = () => {
-            var t;
-            this.Pe && (t = ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.GetCurrencyCount() >= this.Pe.qN_, this.CardItem?.RefreshCost(this.Pe.qN_, !1, !this.Pe.O2s), this.GetButton(1).SetSelfInteractive(t))
-        }
+        super(...arguments), this.SPe = void 0, this.o6d = void 0, this.CardItem = void 0, this.Pe = void 0,
+            this.GYd = !1, this.Twd = void 0, this.bwd = [], this.OnPurchaseBtnClickCallback = void 0, this
+            .OnClickLockCallback = void 0, this.OnStateChangeCallback = void 0, this.U0n = !1, this.Rwd =
+        () => {
+                this.HasImportantNode() ? (this.n6d(!0), this.KJd()
+                    .then(() => {
+                        this.OnPurchaseBtnClickCallback?.(this.Pe)
+                    })) : this.OnPurchaseBtnClickCallback?.(this.Pe)
+            }, this.ahh = (t, e) => {
+                this.OnClickLockCallback?.(this.Pe, e)
+            }, this.oFe = (t, e) => {
+                this.OnStateChangeCallback?.(this.Pe, 1 === e)
+            }, this._ui = (t, e) => {
+                1 !== e && this.Pwd(!0, !0)
+            }, this.uui = (t, e) => {
+                1 !== e && this.Pwd(!1, !0)
+            }, this.wwd = () => {
+                return new SurvivorsRogueLvNode_1.SurvivorsRogueLvNode
+            }, this.Wpu = (t, e) => {
+                "None" !== t || "PlayStart" !== e || this.Pe && !this.Pe.Y5n && this.SPe
+                    ?.PlayOrReplaySequenceByName("Start")
+            }, this.iFi = () => {
+                var t;
+                this.Pe && (t = ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.GetCurrencyCount() >=
+                    this.Pe.qN_, this.CardItem?.RefreshCost(this.Pe.qN_, !1, !this.Pe.O2s), this.GetButton(
+                        1)
+                    .SetSelfInteractive(t))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -55,16 +63,28 @@ class SurvivorsRogueCardShopItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.o6d = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(8)), this.CardItem = new SurvivorsRogueCardBase_1.SurvivorsRogueCardBase, t.push(this.CardItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Twd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.wwd), await Promise.all(t), this.CardItem.BindLockFunction(this.ahh), this.CardItem.BindOnStateChangeCallback(this.oFe), this.CardItem.BindOnHoverCallback(this._ui), this.CardItem.BindOnUnHoverCallback(this.uui), this.GetItem(8).SetUIActive(!1), this.RefreshPurchased(!0), this.RootActor.OnSequencePlayEvent.Bind(this.Wpu)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.o6d =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(8)), this.CardItem =
+            new SurvivorsRogueCardBase_1.SurvivorsRogueCardBase, t.push(this.CardItem
+                .CreateThenShowByActorAsync(this.GetItem(0)
+                    .GetOwner())), this.Twd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this
+                .wwd), await Promise.all(t), this.CardItem.BindLockFunction(this.ahh), this.CardItem
+            .BindOnStateChangeCallback(this.oFe), this.CardItem.BindOnHoverCallback(this._ui), this.CardItem
+            .BindOnUnHoverCallback(this.uui), this.GetItem(8)
+            .SetUIActive(!1), this.RefreshPurchased(!0), this.RootActor.OnSequencePlayEvent.Bind(this.Wpu)
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.Gold, this.iFi)
+        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(
+            IQuest_1.ESurvivorsRougeSystemVarType.Gold, this.iFi)
     }
     OnBeforeDestroy() {
-        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.Gold, this.iFi), this.RootActor.OnSequencePlayEvent.Unbind()
+        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(
+                IQuest_1.ESurvivorsRougeSystemVarType.Gold, this.iFi), this.RootActor.OnSequencePlayEvent
+            .Unbind()
     }
     async RefreshAsync(t, e, i) {
-        var s = (this.Pe = t).O2s,
+        var s = (this.Pe = t)
+            .O2s,
             r = t.VTd;
         let o = [];
         switch (r.R5n) {
@@ -89,32 +109,38 @@ class SurvivorsRogueCardShopItem extends GridProxyAbstract_1.GridProxyAbstract {
                         Cost: s ? void 0 : t.qN_,
                         TagVisible: !1
                     };
-                o = this.Lwd(h.DTd.wJs, Array.from(a.EvolveIds.values()), h.DTd.F6n, n.Level), await this.CardItem.Apply(v);
+                o = this.Lwd(h.DTd.wJs, Array.from(a.EvolveIds.values()), h.DTd.F6n, n.Level), await this
+                    .CardItem.Apply(v);
                 break;
             case "qTd":
-                a = r.qTd, h = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(a.zys), n = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeaponLv(r.v9n), v = {
-                    Type: 1,
-                    Id: a.zys,
-                    Index: i,
-                    QualityId: n.Quality,
-                    TitleId: h.Name,
-                    DescId: n.Describe,
-                    UseToggle: !0,
-                    IsLevelUp: !s,
-                    NeedLock: !s,
-                    LockState: t.Y5n,
-                    PropertyId: n.PropertyId,
-                    LvUpCount: n.Level,
-                    Cost: t.qN_,
-                    TagVisible: !1
-                };
-                o = this.Lwd(a.xTd.wJs, Array.from(h.EvolveIds.values()), a.xTd.F6n, n.Level), await this.CardItem.Apply(v);
+                a = r.qTd, h = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(a.zys), n =
+                    ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeaponLv(r.v9n), v = {
+                        Type: 1,
+                        Id: a.zys,
+                        Index: i,
+                        QualityId: n.Quality,
+                        TitleId: h.Name,
+                        DescId: n.Describe,
+                        UseToggle: !0,
+                        IsLevelUp: !s,
+                        NeedLock: !s,
+                        LockState: t.Y5n,
+                        PropertyId: n.PropertyId,
+                        LvUpCount: n.Level,
+                        Cost: t.qN_,
+                        TagVisible: !1
+                    };
+                o = this.Lwd(a.xTd.wJs, Array.from(h.EvolveIds.values()), a.xTd.F6n, n.Level), await this
+                    .CardItem.Apply(v);
                 break;
             case "UTd":
                 h = SurvivorsRogueCardDataFactory_1.SurvivorsRogueCardDataFactory.CreateGeneralItem(r.v9n);
-                h.Index = i, h.UseToggle = !0, h.NeedLock = !s, h.LockState = t.Y5n, h.Cost = t.qN_, h.TagVisible = !s, this.bwd.length = 0, await this.CardItem.Apply(h)
+                h.Index = i, h.UseToggle = !0, h.NeedLock = !s, h.LockState = t.Y5n, h.Cost = t.qN_, h
+                    .TagVisible = !s, this.bwd.length = 0, await this.CardItem.Apply(h)
         }
-        s || (this.GetItem(5).SetUIActive(!1), this.GYd = 0 < o.length, this.GYd && await this.Twd.RefreshByDataAsync(o)), this.Pwd(e), this.iFi(), this.RefreshPurchased(s)
+        s || (this.GetItem(5)
+                .SetUIActive(!1), this.GYd = 0 < o.length, this.GYd && await this.Twd.RefreshByDataAsync(o)),
+            this.Pwd(e), this.iFi(), this.RefreshPurchased(s)
     }
     Lwd(t, i, s, r) {
         if (this.bwd.length = 0, t <= s) return [];
@@ -132,10 +158,16 @@ class SurvivorsRogueCardShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         return o.reverse()
     }
     RefreshPurchased(t) {
-        this.GetItem(6).SetUIActive(t), this.GetItem(7).SetUIActive(t), this.GetButton(1).RootUIComp.SetUIActive(!t), this.GetItem(2).SetUIActive(!t && this.GYd), this.GetItem(8).SetUIActive(!t && this.GYd)
+        this.GetItem(6)
+            .SetUIActive(t), this.GetItem(7)
+            .SetUIActive(t), this.GetButton(1)
+            .RootUIComp.SetUIActive(!t), this.GetItem(2)
+            .SetUIActive(!t && this.GYd), this.GetItem(8)
+            .SetUIActive(!t && this.GYd)
     }
     Pwd(e, i = !1) {
-        if (i || this.CardItem.SetSelected(e, !1), this.Pe.O2s) this.GetItem(9).SetUIActive(!1);
+        if (i || this.CardItem.SetSelected(e, !1), this.Pe.O2s) this.GetItem(9)
+            .SetUIActive(!1);
         else {
             let t = !1;
             for (const h of this.bwd) {
@@ -144,15 +176,19 @@ class SurvivorsRogueCardShopItem extends GridProxyAbstract_1.GridProxyAbstract {
                 r?.RefreshState(s), r?.Data.IsImportant && (t = !0)
             }
             var o = this.bwd.at(-1);
-            void 0 !== o && (o = this.Twd.GetItemByKey(o)) && this.GetItem(5).SetAnchorOffsetY(o.GetAnchorOffsetY()), this.GetItem(9).SetUIActive(!i && e && t), this.n6d(e)
+            void 0 !== o && (o = this.Twd.GetItemByKey(o)) && this.GetItem(5)
+                .SetAnchorOffsetY(o.GetAnchorOffsetY()), this.GetItem(9)
+                .SetUIActive(!i && e && t), this.n6d(e)
         }
     }
     n6d(t) {
-        t !== this.U0n && (this.U0n = t, this.o6d.StopPlayingSequence(!1, !0), this.GetItem(5).SetUIActive(!0), this.o6d.PlayLevelSequenceByName(t ? SEQ_LIGHT : SEQ_CLOSE))
+        t !== this.U0n && (this.U0n = t, this.o6d.StopPlayingSequence(!1, !0), this.GetItem(5)
+            .SetUIActive(!0), this.o6d.PlayLevelSequenceByName(t ? SEQ_LIGHT : SEQ_CLOSE))
     }
     HasImportantNode() {
         for (const t of this.bwd)
-            if (this.Twd.GetLayoutItemByKey(t)?.Data.IsImportant) return !0;
+            if (this.Twd.GetLayoutItemByKey(t)
+                ?.Data.IsImportant) return !0;
         return !1
     }
     async KJd() {
@@ -173,7 +209,8 @@ class SurvivorsRogueCardShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         return t.VTd.w5n
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        return !(t.length <= 0) && "EvolveBar" === t[0] && (t = this.GetVerticalLayout(3)?.GetRootComponent()) ? [t, t] : void 0
+        return !(t.length <= 0) && "EvolveBar" === t[0] && (t = this.GetVerticalLayout(3)
+            ?.GetRootComponent()) ? [t, t] : void 0
     }
 }
 exports.SurvivorsRogueCardShopItem = SurvivorsRogueCardShopItem;

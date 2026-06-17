@@ -33,18 +33,26 @@ class KurotatoWeaponTagItem extends UiPanelBase_1.UiPanelBase {
             a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(a.Name) ?? "",
             s = i.GetWeaponBuildLevelByBuildId(s.BuildId),
             a = this.IsOutside ? a : a + ` (${s})`,
-            s = (this.GetText(1).SetText(a), 1 < e.length);
-        this.GetText(3).SetUIActive(s), this.GetSprite(4).SetUIActive(s), s && (a = e[1], s = t.GetWeaponBuildById(a.BuildId), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(s.Name) ?? "", t = i.GetWeaponBuildLevelByBuildId(a.BuildId), s = this.IsOutside ? e : e + ` (${t})`, this.GetText(3).SetText(s))
+            s = (this.GetText(1)
+                .SetText(a), 1 < e.length);
+        this.GetText(3)
+            .SetUIActive(s), this.GetSprite(4)
+            .SetUIActive(s), s && (a = e[1], s = t.GetWeaponBuildById(a.BuildId), e = MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew(s.Name) ?? "", t = i.GetWeaponBuildLevelByBuildId(a
+                    .BuildId), s = this.IsOutside ? e : e + ` (${t})`, this.GetText(3)
+                .SetText(s))
     }
     SetClickCb(e) {
         this.adC = e
     }
     SetChecked(e) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(2).SetToggleStateForce(e, !1)
+        this.GetExtendToggle(2)
+            .SetToggleStateForce(e, !1)
     }
     IsChecked() {
-        return 1 === this.GetExtendToggle(2).GetToggleState()
+        return 1 === this.GetExtendToggle(2)
+            .GetToggleState()
     }
     GetDataList() {
         return this.ypt

@@ -24,10 +24,12 @@ class InActiveRedItem extends UiPanelBase_1.UiPanelBase {
         this.Fvc = e
     }
     SetDetailButtonVisible(e) {
-        this.GetButton(2).RootUIComp.SetUIActive(e)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(e)
     }
     SetLockItemVisible(e) {
-        this.GetItem(0).SetUIActive(e)
+        this.GetItem(0)
+            .SetUIActive(e)
     }
     SetText(e, ...t) {
         var i = this.GetText(1);

@@ -12,10 +12,12 @@ class FightMusicsSwitchByTagList {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFightMusicsSwitchByTagList(t, i) {
-        return (i || new FightMusicsSwitchByTagList).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FightMusicsSwitchByTagList)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFightMusicsSwitchByTagList(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FightMusicsSwitchByTagList).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FightMusicsSwitchByTagList)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class FightMusicsSwitchByTagList {
     }
     element(t, i) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (i || new fight_music_switch_by_tag_js_1.FightMusicSwitchByTag).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new fight_music_switch_by_tag_js_1.FightMusicSwitchByTag)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     elementLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,9 @@ class FightMusicsSwitchByTagList {
         return t.endObject()
     }
     static createFightMusicsSwitchByTagList(t, i, s) {
-        return FightMusicsSwitchByTagList.startFightMusicsSwitchByTagList(t), FightMusicsSwitchByTagList.addType(t, i), FightMusicsSwitchByTagList.addElement(t, s), FightMusicsSwitchByTagList.endFightMusicsSwitchByTagList(t)
+        return FightMusicsSwitchByTagList.startFightMusicsSwitchByTagList(t), FightMusicsSwitchByTagList.addType(t,
+                i), FightMusicsSwitchByTagList.addElement(t, s), FightMusicsSwitchByTagList
+            .endFightMusicsSwitchByTagList(t)
     }
 }
 exports.FightMusicsSwitchByTagList = FightMusicsSwitchByTagList;

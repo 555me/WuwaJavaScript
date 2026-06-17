@@ -21,7 +21,10 @@ class BossPilingBuffSimpleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetSprite(4)?.SetUIActive(!1), this.GetText(3)?.SetUIActive(!1), this.GetExtendToggle(7)?.SetSelfInteractive(!1)
+        this.GetSprite(4)
+            ?.SetUIActive(!1), this.GetText(3)
+            ?.SetUIActive(!1), this.GetExtendToggle(7)
+            ?.SetSelfInteractive(!1)
     }
     Refresh(e, t, i) {
         e = ConfigManager_1.ConfigManager.BossPilingConfig.GetBuffInfo(e);

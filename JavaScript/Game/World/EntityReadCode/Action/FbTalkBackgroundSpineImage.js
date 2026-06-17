@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbTalkBackgroundSpineImage = void 0;
 class FbTalkBackgroundSpineImage {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tgh = !1, this.FFe = 0, this.Dfh = !1, this.Bfh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tgh = !1, this.FFe = 0, this.Dfh = !1, this
+            .Bfh = !1
     }
     static Create(t) {
         if (t) return new FbTalkBackgroundSpineImage(t)

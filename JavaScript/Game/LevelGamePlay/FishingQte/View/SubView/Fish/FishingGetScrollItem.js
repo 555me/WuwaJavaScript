@@ -35,7 +35,8 @@ class FishingGetScrollItem extends UiPanelBase_1.UiPanelBase {
             ChildTemplate: e,
             MaxShowCount: MAX_LIST_COUNT,
             AddItemTime: ITEM_INTERVAL_TIME,
-            ItemShowTime: CommonParamById_1.configCommonParamById.GetIntConfig("FishingQteGetListItemShowTime"),
+            ItemShowTime: CommonParamById_1.configCommonParamById.GetIntConfig(
+                "FishingQteGetListItemShowTime"),
             ItemSliderTime: ITEM_SILDER_TIME,
             TickMode: 1
         }), this.ListSlideControl.DisEnableParentLayout()
@@ -47,9 +48,10 @@ class FishingGetScrollItem extends UiPanelBase_1.UiPanelBase {
 exports.FishingGetScrollItem = FishingGetScrollItem;
 class FishingGetItem extends ListSliderControl_1.SliderItem {
     constructor() {
-        super(...arguments), this.LevelSequencePlayer = void 0, this.Data = void 0, this.TagItem = void 0, this.K3t = e => {
-            "Start" === e ? this.FinishPlayStart() : "Close" === e && this.FinishPlayEnd()
-        }
+        super(...arguments), this.LevelSequencePlayer = void 0, this.Data = void 0, this.TagItem = void 0, this
+            .K3t = e => {
+                "Start" === e ? this.FinishPlayStart() : "Close" === e && this.FinishPlayEnd()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -66,7 +68,8 @@ class FishingGetItem extends ListSliderControl_1.SliderItem {
         this.TagItem = new FishingGetTagItem, await this.TagItem.CreateByActorAsync(e.GetOwner())
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.LevelSequencePlayer.BindSequenceCloseEvent(this.K3t)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .LevelSequencePlayer.BindSequenceCloseEvent(this.K3t)
     }
     OnBeforeDestroy() {
         this.LevelSequencePlayer && (this.LevelSequencePlayer.Clear(), this.LevelSequencePlayer = void 0)
@@ -79,11 +82,14 @@ class FishingGetItem extends ListSliderControl_1.SliderItem {
     }
     OnActiveStatusChange(e) {}
     async AsyncLoadUiResource() {
-        this.Data = ModelManager_1.ModelManager.FishingQteModel.ShiftTempGetData(), this.Data && await this.Refresh(this.Data)
+        this.Data = ModelManager_1.ModelManager.FishingQteModel.ShiftTempGetData(), this.Data && await this
+            .Refresh(this.Data)
     }
     async Refresh(e) {
         var i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(e.ItemId),
-            i = (this.BGt(e.Quality), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), await this.SetTextureAsync(i.Icon, this.GetTexture(1)), ModelManager_1.ModelManager.FishingQteModel.GetTempGetDataTag(e.IncId)),
+            i = (this.BGt(e.Quality), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), await this
+                .SetTextureAsync(i.Icon, this.GetTexture(1)), ModelManager_1.ModelManager.FishingQteModel
+                .GetTempGetDataTag(e.IncId)),
             e = 0 !== i;
         this.TagItem.SetActive(e), e && this.TagItem.RefreshTag(i)
     }
@@ -93,8 +99,11 @@ class FishingGetItem extends ListSliderControl_1.SliderItem {
         t.SetUIActive(!1), this.SetSpriteByPath(i.TexBg, t, !1, void 0, e => {
             t.SetUIActive(!0)
         });
-        i = UE.Color.FromHex(i.TxtColor), this.GetText(2).SetColor(i), i = e === SPECIAL_QUALITY_ID;
-        this.GetItem(4).SetUIActive(i), this.GetItem(5).SetUIActive(!i)
+        i = UE.Color.FromHex(i.TxtColor), this.GetText(2)
+            .SetColor(i), i = e === SPECIAL_QUALITY_ID;
+        this.GetItem(4)
+            .SetUIActive(i), this.GetItem(5)
+            .SetUIActive(!i)
     }
 }
 class FishingGetTagItem extends UiPanelBase_1.UiPanelBase {
@@ -110,12 +119,19 @@ class FishingGetTagItem extends UiPanelBase_1.UiPanelBase {
             a = void 0;
         switch (e) {
             case 2:
-                i = "Reward_Tag_Extra", t = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Extra_Bg_Color"), a = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Extra_Text_Color");
+                i = "Reward_Tag_Extra", t = CommonParamById_1.configCommonParamById.GetStringConfig(
+                        "Reward_Tag_Extra_Bg_Color"), a = CommonParamById_1.configCommonParamById
+                    .GetStringConfig("Reward_Tag_Extra_Text_Color");
                 break;
             case 1:
-                i = "Reward_Tag_Magnification", t = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Magnification_Bg_Color"), a = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Magnification_Text_Color")
+                i = "Reward_Tag_Magnification", t = CommonParamById_1.configCommonParamById.GetStringConfig(
+                        "Reward_Tag_Magnification_Bg_Color"), a = CommonParamById_1.configCommonParamById
+                    .GetStringConfig("Reward_Tag_Magnification_Text_Color")
         }
-        i && this.GetText(1).ShowTextNew(i), a && this.GetText(1).SetColor(UE.Color.FromHex(a)), t && this.GetSprite(0).SetColor(UE.Color.FromHex(t))
+        i && this.GetText(1)
+            .ShowTextNew(i), a && this.GetText(1)
+            .SetColor(UE.Color.FromHex(a)), t && this.GetSprite(0)
+            .SetColor(UE.Color.FromHex(t))
     }
 }
 //# sourceMappingURL=FishingGetScrollItem.js.map

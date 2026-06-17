@@ -14,7 +14,8 @@ class FbTeleportDungeonPos {
         return this.MMh || (this.MMh = !0, this.EMh = this.FbDataInternal.dungeonId()), this.EMh
     }
     get TeleportPos() {
-        return this.VVh || (this.VVh = !0, this.jVh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.teleportPos())), this.jVh
+        return this.VVh || (this.VVh = !0, this.jVh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .teleportPos())), this.jVh
     }
 }
 exports.FbTeleportDungeonPos = FbTeleportDungeonPos;

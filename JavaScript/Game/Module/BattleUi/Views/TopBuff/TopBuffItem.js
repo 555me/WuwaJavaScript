@@ -11,7 +11,8 @@ class TopBuffItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.InnerVisibleState = 1, this.TweenAnimPlayer = void 0
     }
     SetActive(e) {
-        this.GetVisible() !== e ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "不要直接调用SetActive, 请调用SetVisible") : super.SetActive(e)
+        this.GetVisible() !== e ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17,
+            "不要直接调用SetActive, 请调用SetVisible") : super.SetActive(e)
     }
     SetVisible(e, i) {
         var t = this.GetVisible(),
@@ -25,7 +26,8 @@ class TopBuffItem extends UiPanelBase_1.UiPanelBase {
         return 0 === this.InnerVisibleState
     }
     InitTweenAnim(e) {
-        this.TweenAnimPlayer || (this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer), this.TweenAnimPlayer.InitTweenAnim(e, this.GetItem(e))
+        this.TweenAnimPlayer || (this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer),
+            this.TweenAnimPlayer.InitTweenAnim(e, this.GetItem(e))
     }
     PlayTweenAnim(e) {
         this.TweenAnimPlayer?.PlayTweenAnim(e)

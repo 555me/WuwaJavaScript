@@ -13,14 +13,17 @@ class TimelineControlGroup {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTimelineControlGroup(t, i) {
-        return (i || new TimelineControlGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TimelineControlGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTimelineControlGroup(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TimelineControlGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TimelineControlGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     condition(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     tidContent(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -40,7 +43,9 @@ class TimelineControlGroup {
     }
     controlConfigsTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     controlConfigs(t, i) {
         var o = this.bb.__offset(this.bb_pos, 12);
@@ -52,7 +57,8 @@ class TimelineControlGroup {
     }
     controlPointEvents(t, i) {
         var o = this.bb.__offset(this.bb_pos, 14);
-        return o ? (i || new control_point_event_config_js_1.ControlPointEventConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new control_point_event_config_js_1.ControlPointEventConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     controlPointEventsLength() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -114,7 +120,11 @@ class TimelineControlGroup {
         return t.endObject()
     }
     static createTimelineControlGroup(t, i, o, r, n, e, s, l) {
-        return TimelineControlGroup.startTimelineControlGroup(t), TimelineControlGroup.addCondition(t, i), TimelineControlGroup.addTidContent(t, o), TimelineControlGroup.addSegmentTime(t, r), TimelineControlGroup.addControlConfigsType(t, n), TimelineControlGroup.addControlConfigs(t, e), TimelineControlGroup.addControlPointEvents(t, s), TimelineControlGroup.addDescription(t, l), TimelineControlGroup.endTimelineControlGroup(t)
+        return TimelineControlGroup.startTimelineControlGroup(t), TimelineControlGroup.addCondition(t, i),
+            TimelineControlGroup.addTidContent(t, o), TimelineControlGroup.addSegmentTime(t, r),
+            TimelineControlGroup.addControlConfigsType(t, n), TimelineControlGroup.addControlConfigs(t, e),
+            TimelineControlGroup.addControlPointEvents(t, s), TimelineControlGroup.addDescription(t, l),
+            TimelineControlGroup.endTimelineControlGroup(t)
     }
 }
 exports.TimelineControlGroup = TimelineControlGroup;

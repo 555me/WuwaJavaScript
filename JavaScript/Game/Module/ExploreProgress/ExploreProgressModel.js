@@ -15,7 +15,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     ExploreProgressDefine_1 = require("./ExploreProgressDefine");
 class ExploreProgressModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.YVt = new Map, this.QVt = new Map, this.JVt = [], this.SelectedCountryId = 0, this.SelectedAreaId = 0, this.AOl = new Map, this.DOl = new Set, this.ROl = !1, this.OnlinePlayersAreaMap = new Map, this.TrackTaskAreaId = 0, this.TrackTaskIconPath = "", this.E8l = void 0, this.IQl = new Set
+        super(...arguments), this.YVt = new Map, this.QVt = new Map, this.JVt = [], this.SelectedCountryId = 0,
+            this.SelectedAreaId = 0, this.AOl = new Map, this.DOl = new Set, this.ROl = !1, this
+            .OnlinePlayersAreaMap = new Map, this.TrackTaskAreaId = 0, this.TrackTaskIconPath = "", this.E8l =
+            void 0, this.IQl = new Set
     }
     get GetIsRedDotAreaRewardBox() {
         return this.ROl
@@ -33,20 +36,31 @@ class ExploreProgressModel extends ModelBase_1.ModelBase {
         for (const s of e) {
             var r, a, o = new ExploreCountryData_1.ExploreCountryData,
                 i = (o.Initialize(s), this.YVt.set(s.Id, o), t.GetAreaConfigByCountryAndLevel(s.Id, 2));
-            for (const n of i) n.IsDisableInExplore || (r = n.AreaId, a = o.AddExploreAreaData(n), this.QVt.set(r, a), this.JVt.push(r));
+            for (const n of i) n.IsDisableInExplore || (r = n.AreaId, a = o.AddExploreAreaData(n), this.QVt.set(
+                r, a), this.JVt.push(r));
             o.UpdateStateAreaDataListSort()
         }
     }
     InitializeCurrentCountryIdAndAreaId() {
         var e = ModelManager_1.ModelManager.AreaModel,
-            e = (this.SelectedCountryId = e.GetAreaCountryId() ?? 0, this.SelectedCountryId <= 0 && (this.SelectedCountryId = ExploreProgressDefine_1.DEFAULT_COUNTRY_ID, Log_1.Log.CheckInfo()) && Log_1.Log.Info("ExploreProgress", 63, "初始化所有探索度区域数据时，找不到所在国家则选中皇龙", ["CountryId", this.SelectedCountryId]), MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId());
-        this.GetExploreAreaData(e) ? this.SelectedAreaId = e : (e = this.GetExploreCountryData(this.SelectedCountryId).GetExploreAreaDataList(), this.SelectedAreaId = e[0].AreaId, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreProgress", 63, "初始化所有探索度区域数据时，若玩家当前所在区域没有在对应区域探索数据，则选中当前国家的第一个区域", ["AreaId", this.SelectedAreaId]))
+            e = (this.SelectedCountryId = e.GetAreaCountryId() ?? 0, this.SelectedCountryId <= 0 && (this
+                    .SelectedCountryId = ExploreProgressDefine_1.DEFAULT_COUNTRY_ID, Log_1.Log.CheckInfo()) &&
+                Log_1.Log.Info("ExploreProgress", 63, "初始化所有探索度区域数据时，找不到所在国家则选中皇龙", ["CountryId", this
+                    .SelectedCountryId
+                ]), MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId());
+        this.GetExploreAreaData(e) ? this.SelectedAreaId = e : (e = this.GetExploreCountryData(this
+                .SelectedCountryId)
+            .GetExploreAreaDataList(), this.SelectedAreaId = e[0].AreaId, Log_1.Log.CheckInfo() && Log_1.Log
+            .Info("ExploreProgress", 63, "初始化所有探索度区域数据时，若玩家当前所在区域没有在对应区域探索数据，则选中当前国家的第一个区域", ["AreaId", this
+                .SelectedAreaId
+            ]))
     }
     ClearExploreAreaData() {
         this.YVt.clear(), this.QVt.clear(), this.JVt.length = 0
     }
     RefreshExploreAreaData(e) {
-        this.QVt.get(e.p6n)?.Refresh(e)
+        this.QVt.get(e.p6n)
+            ?.Refresh(e)
     }
     GetExploreCountryData(e) {
         return this.YVt.get(e)
@@ -71,13 +85,15 @@ class ExploreProgressModel extends ModelBase_1.ModelBase {
     }
     InitAreaStageRewardIdToAreaIdMap() {
         if (!(0 < this.AOl.size))
-            for (const e of ConfigManager_1.ConfigManager.ExploreProgressConfig.GetAreaStageRewardConfigList()) this.AOl.set(e.Id, e.Area)
+            for (const e of ConfigManager_1.ConfigManager.ExploreProgressConfig.GetAreaStageRewardConfigList())
+                this.AOl.set(e.Id, e.Area)
     }
     UpdateAreaStageRewardDataList(e) {
         this.InitAreaStageRewardIdToAreaIdMap();
         for (const r of e) {
             var t = this.AOl.get(r);
-            void 0 !== t && this.GetExploreAreaData(t)?.UpdateAchievedStageReward(r), this.DOl.add(r)
+            void 0 !== t && this.GetExploreAreaData(t)
+                ?.UpdateAchievedStageReward(r), this.DOl.add(r)
         }
         this.POl(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMapAreaBoxReward)
     }
@@ -89,20 +105,24 @@ class ExploreProgressModel extends ModelBase_1.ModelBase {
     }
     POl() {
         for (const e of this.JVt)
-            if (this.GetExploreAreaData(e)?.HasCanTakeStageReward()) return void(this.ROl = !0);
+            if (this.GetExploreAreaData(e)
+                ?.HasCanTakeStageReward()) return void(this.ROl = !0);
         this.ROl = !1
     }
     SureHasAreaRewardBox() {
         this.ROl = !0
     }
     IsCollectAllStageReward() {
-        return this.JVt.every(e => !!this.GetExploreAreaData(e)?.IsCollectAllStageReward())
+        return this.JVt.every(e => !!this.GetExploreAreaData(e)
+            ?.IsCollectAllStageReward())
     }
     UpdatePlayPointState(e, t) {
-        this.GetExploreAreaData(e)?.UpdatePlayPointData(t)
+        this.GetExploreAreaData(e)
+            ?.UpdatePlayPointData(t)
     }
     UpdateTraceEntities(e, t, r) {
-        this.GetExploreAreaData(e)?.UpdateTraceEntities(t, r)
+        this.GetExploreAreaData(e)
+            ?.UpdateTraceEntities(t, r)
     }
     UpdateOnlinePlayersArea(e) {
         this.OnlinePlayersAreaMap.clear();
@@ -115,7 +135,9 @@ class ExploreProgressModel extends ModelBase_1.ModelBase {
     GetOnlinePlayerIndexListByAreaId(r) {
         const a = [];
         return this.OnlinePlayersAreaMap.forEach((e, t) => {
-            ConfigManager_1.ConfigManager.AreaConfig.GetLevelOneAreaId(e) === r && (e = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(t))?.PlayerNumber && a.push(e.PlayerNumber)
+            ConfigManager_1.ConfigManager.AreaConfig.GetLevelOneAreaId(e) === r && (e = ModelManager_1
+                    .ModelManager.OnlineModel?.GetCurrentTeamListById(t))
+                ?.PlayerNumber && a.push(e.PlayerNumber)
         }), a
     }
     SetTrackTaskAreaId(e, t) {
@@ -149,10 +171,12 @@ class ExploreProgressModel extends ModelBase_1.ModelBase {
         this.IQl.add(e)
     }
     SaveToLocalShowNoteIdMap() {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShowNoteIdMap, this.IQl)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShowNoteIdMap, this
+            .IQl)
     }
     LoadLocalShowNoteIdMap() {
-        this.IQl = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShowNoteIdMap) ?? new Set
+        this.IQl = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .ShowNoteIdMap) ?? new Set
     }
     ClearShowNoteIdMap() {
         this.IQl.clear()

@@ -36,24 +36,33 @@ class ExchangeRewardModel extends ModelBase_1.ModelBase {
         }
     }
     GetInstanceDungeonIfCanExchange(e) {
-        e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).RewardId;
+        e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)
+            .RewardId;
         if (!e) return !0;
         var a = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeShareId(e);
         let n = 0,
             r = 0;
-        return r = (a ? (n = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetShareMaxCount(a), this.bai.get(a)) : (n = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardMaxCount(e), this.FQ.get(e)))?.GetCount(), !(n && r && r >= n)
+        return r = (a ? (n = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetShareMaxCount(a), this.bai
+                .get(a)) : (n = ConfigManager_1.ConfigManager.ExchangeRewardConfig
+                .GetExchangeRewardMaxCount(e), this.FQ.get(e)))
+            ?.GetCount(), !(n && r && r >= n)
     }
     GetRewardIfCanExchange(e) {
         var a = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeShareId(e);
         let n = 0,
             r = 0;
-        return r = (a ? (n = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetShareMaxCount(a), this.bai.get(a)) : (n = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardMaxCount(e), this.FQ.get(e)))?.GetCount(), !(n && r && r >= n)
+        return r = (a ? (n = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetShareMaxCount(a), this.bai
+                .get(a)) : (n = ConfigManager_1.ConfigManager.ExchangeRewardConfig
+                .GetExchangeRewardMaxCount(e), this.FQ.get(e)))
+            ?.GetCount(), !(n && r && r >= n)
     }
     GetExchangeRewardShareCount(e) {
-        return this.bai.get(e)?.GetCount() ?? 0
+        return this.bai.get(e)
+            ?.GetCount() ?? 0
     }
     GetExchangeNormalConsume(e) {
-        e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).RewardId;
+        e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)
+            .RewardId;
         if (e) {
             var a, n, r = [];
             for ([a, n] of ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeCost(e)) {
@@ -68,11 +77,16 @@ class ExchangeRewardModel extends ModelBase_1.ModelBase {
     }
     IsFinishInstance(e) {
         var a, e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetInstanceFirstRewardId(e);
-        return !!e && (a = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardMaxCount(e), e = this.FQ.get(e)?.GetCount(), !!(a && e && a <= e))
+        return !!e && (a = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardMaxCount(e), e =
+            this.FQ.get(e)
+            ?.GetCount(), !!(a && e && a <= e))
     }
     IsFinishInstanceCompatible(e) {
-        var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)?.RewardId;
-        return !!e && 1 === ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardMaxCount(e) && !!((e = this.FQ.get(e)?.GetCount()) && 1 <= e)
+        var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)
+            ?.RewardId;
+        return !!e && 1 === ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardMaxCount(e) && !
+            !((e = this.FQ.get(e)
+                ?.GetCount()) && 1 <= e)
     }
 }
 exports.ExchangeRewardModel = ExchangeRewardModel;

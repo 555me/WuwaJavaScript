@@ -14,7 +14,10 @@ class TowerDefenseRankTimeModel extends RankTimeItemModel_1.RankTimeItemModelBas
     }
     OnGetContent() {
         var e;
-        return ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.IsPassedInstance(this.InstanceId) ? (e = ModelManager_1.ModelManager.TowerDefenseModel.RankData.GetBestScoreText(this.InstanceId), new LguiUtil_1.TableTextArgNew("ChallengeOL_Bestrecord", e)) : new LguiUtil_1.TableTextArgNew("ChallengeOL_Norecord")
+        return ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.IsPassedInstance(this
+                .InstanceId) ? (e = ModelManager_1.ModelManager.TowerDefenseModel.RankData.GetBestScoreText(this
+                .InstanceId), new LguiUtil_1.TableTextArgNew("ChallengeOL_Bestrecord", e)) : new LguiUtil_1
+            .TableTextArgNew("ChallengeOL_Norecord")
     }
 }
 exports.TowerDefenseRankTimeModel = TowerDefenseRankTimeModel;

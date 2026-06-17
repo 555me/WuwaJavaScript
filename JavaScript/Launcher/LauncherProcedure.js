@@ -8,7 +8,8 @@ const AppLinks_1 = require("./AppLinks"),
 class LauncherProcedure {
     static Init() {}
     static Destroy() {
-        AppLinks_1.AppLinks.Destroy(), LauncherAudio_1.LauncherAudio.Destroy(), PakKeyUpdate_1.PakKeyUpdate.Destroy()
+        AppLinks_1.AppLinks.Destroy(), LauncherAudio_1.LauncherAudio.Destroy(), PakKeyUpdate_1.PakKeyUpdate
+        .Destroy()
     }
 }
 exports.LauncherProcedure = LauncherProcedure;

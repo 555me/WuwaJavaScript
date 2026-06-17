@@ -16,16 +16,22 @@ const Info_1 = require("../../../../Core/Common/Info"),
     UiNavigationUtil_1 = require("../UiNavigationUtil");
 class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.HotKeyMapIndex = 0, this.CurComponent = void 0, this.IsPress = !1, this.nqo = void 0, this.sqo = 0, this.HotKeyTextId = void 0, this.w7t = void 0, this.aqo = void 0, this.Xnl = void 0, this.$4g = !1, this.Dut = t => {
-            var i = this.GetActionName();
-            StringUtils_1.StringUtils.IsEmpty(i) || i !== t || this.hqo()
-        }, this.lqo = !1, this._qo = !1, this.HotKeyMapIndex = t, this.nqo = ConfigManager_1.ConfigManager.UiNavigationConfig.GetHotKeyMapConfig(this.HotKeyMapIndex)
+        super(), this.HotKeyMapIndex = 0, this.CurComponent = void 0, this.IsPress = !1, this.nqo = void 0, this
+            .sqo = 0, this.HotKeyTextId = void 0, this.w7t = void 0, this.aqo = void 0, this.Xnl = void 0, this
+            .$4g = !1, this.Dut = t => {
+                var i = this.GetActionName();
+                StringUtils_1.StringUtils.IsEmpty(i) || i !== t || this.hqo()
+            }, this.lqo = !1, this._qo = !1, this.HotKeyMapIndex = t, this.nqo = ConfigManager_1.ConfigManager
+            .UiNavigationConfig.GetHotKeyMapConfig(this.HotKeyMapIndex)
     }
     OnBeforeCreateImplement() {
         this.OnInit()
     }
     async OnBeforeStartAsync() {
-        this._qo = this.GetIsLongPress(), this.CurComponent = new HotKeyCombineComponent_1.HotKeyCombineComponent, this.CurComponent.SetConfig(this.GetHotKeyConfig()), this.CurComponent.SetIsNeedLongPress(this._qo), await this.CurComponent.BeforeStartAsync(this.RootActor), this.aqo = UiNavigationUtil_1.UiNavigationUtil.GetFullPathOfActor(this.CurComponent.GetRootActor())
+        this._qo = this.GetIsLongPress(), this.CurComponent = new HotKeyCombineComponent_1
+            .HotKeyCombineComponent, this.CurComponent.SetConfig(this.GetHotKeyConfig()), this.CurComponent
+            .SetIsNeedLongPress(this._qo), await this.CurComponent.BeforeStartAsync(this.RootActor), this.aqo =
+            UiNavigationUtil_1.UiNavigationUtil.GetFullPathOfActor(this.CurComponent.GetRootActor())
     }
     cqo() {
         return 0 === this.sqo
@@ -46,20 +52,28 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
         return this.nqo
     }
     Cqo(t, i) {
-        ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 10, "[LogicMode]模式设置", ["配置id", this.HotKeyMapIndex], ["Tag", this.GetBindButtonTag()], ["模式", HotKeyViewDefine_1.logicModeLogString[t]], ["值", i]), i ? this.sqo & t && (this.sqo = this.sqo ^ t) : this.sqo = this.sqo | t
+        ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log.Info(
+            "UiNavigationHotKey", 10, "[LogicMode]模式设置", ["配置id", this.HotKeyMapIndex], ["Tag", this
+                .GetBindButtonTag()
+            ], ["模式", HotKeyViewDefine_1.logicModeLogString[t]], ["值", i]), i ? this.sqo & t && (this.sqo =
+            this.sqo ^ t) : this.sqo = this.sqo | t
     }
     RefreshHotKeyNameText() {
-        var t = this.HotKeyTextId ?? this.GetHotKeyConfig().TextId;
+        var t = this.HotKeyTextId ?? this.GetHotKeyConfig()
+            .TextId;
         this.CurComponent.RefreshNameText(t)
     }
     OnRefreshSelfHotKeyState(t) {
         var i = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(i) || (t = t.GetActiveListenerByTag(i), this.SetVisibleMode(2, void 0 !== t))
+        StringUtils_1.StringUtils.IsEmpty(i) || (t = t.GetActiveListenerByTag(i), this.SetVisibleMode(2,
+            void 0 !== t))
     }
     OnRefreshHotKeyText(t) {}
     OnRefreshHotKeyTextId(t) {
         var i;
-        this.CurComponent.GetIsForceSetText() || (i = this.GetBindButtonTag(), StringUtils_1.StringUtils.IsEmpty(i)) || (t = t.GetActiveListenerByTag(i)?.GetTipsTextIdByState(), this.SetHotKeyTextId(t), this.RefreshHotKeyNameText())
+        this.CurComponent.GetIsForceSetText() || (i = this.GetBindButtonTag(), StringUtils_1.StringUtils
+            .IsEmpty(i)) || (t = t.GetActiveListenerByTag(i)
+            ?.GetTipsTextIdByState(), this.SetHotKeyTextId(t), this.RefreshHotKeyNameText())
     }
     OnRefreshHotKeyShield(t) {
         t = t.GetFocusListener();
@@ -67,7 +81,25 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
     }
     gqo(t = !1) {
         var i, e, s = this.nqo.ApplicableType;
-        0 === s ? this.SetVisibleMode(64, !0, !0) : 1 === s ? this.SetVisibleMode(64, Info_1.Info.IsInKeyBoard(), t) : 2 === s ? this.SetVisibleMode(64, Info_1.Info.IsInGamepad(), t) : 3 === s ? (e = Info_1.Info.IsInKeyBoard(), this.RootItem.SetAlpha(e ? 0 : 1), this.SetVisibleMode(64, !0, t), ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 10, "仅键鼠透明", ["配置id", this.HotKeyMapIndex], ["Tag", this.GetBindButtonTag()])) : 4 === s ? (e = Info_1.Info.IsInGamepad(), this.RootItem.SetAlpha(e ? 0 : 1), this.SetVisibleMode(64, !0, t), ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 10, "仅手柄透明", ["配置id", this.HotKeyMapIndex], ["Tag", this.GetBindButtonTag()])) : 5 === s ? (e = Info_1.Info.IsInKeyBoard(), i = Info_1.Info.IsInGamepad(), this.RootItem.SetAlpha(e || i ? 0 : 1), this.SetVisibleMode(64, !0, !0), ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 10, "键盘和手柄透明", ["配置id", this.HotKeyMapIndex], ["Tag", this.GetBindButtonTag()])) : 6 === s && (e = Info_1.Info.IsInKeyBoard(), this.RootItem.SetAlpha(e ? 0 : 1), this.SetVisibleMode(64, e, t), ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 87, "仅键鼠可用且透明,长按时不透明", ["配置id", this.HotKeyMapIndex], ["Tag", this.GetBindButtonTag()])
+        0 === s ? this.SetVisibleMode(64, !0, !0) : 1 === s ? this.SetVisibleMode(64, Info_1.Info
+            .IsInKeyBoard(), t) : 2 === s ? this.SetVisibleMode(64, Info_1.Info.IsInGamepad(), t) : 3 === s ? (
+                e = Info_1.Info.IsInKeyBoard(), this.RootItem.SetAlpha(e ? 0 : 1), this.SetVisibleMode(64, !0,
+                    t), ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog && Log_1.Log.CheckInfo() &&
+                Log_1.Log.Info("UiNavigationHotKey", 10, "仅键鼠透明", ["配置id", this.HotKeyMapIndex], ["Tag", this
+                    .GetBindButtonTag()
+                ])) : 4 === s ? (e = Info_1.Info.IsInGamepad(), this.RootItem.SetAlpha(e ? 0 : 1), this
+                .SetVisibleMode(64, !0, t), ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog && Log_1.Log
+                .CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 10, "仅手柄透明", ["配置id", this.HotKeyMapIndex],
+                    ["Tag", this.GetBindButtonTag()])) : 5 === s ? (e = Info_1.Info.IsInKeyBoard(), i = Info_1
+                .Info.IsInGamepad(), this.RootItem.SetAlpha(e || i ? 0 : 1), this.SetVisibleMode(64, !0, !0),
+                ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log
+                .Info("UiNavigationHotKey", 10, "键盘和手柄透明", ["配置id", this.HotKeyMapIndex], ["Tag", this
+                    .GetBindButtonTag()
+                ])) : 6 === s && (e = Info_1.Info.IsInKeyBoard(), this.RootItem.SetAlpha(e ? 0 : 1), this
+                .SetVisibleMode(64, e, t), ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog) && Log_1.Log
+            .CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 87, "仅键鼠可用且透明,长按时不透明", ["配置id", this
+                .HotKeyMapIndex
+            ], ["Tag", this.GetBindButtonTag()])
     }
     InitHotKeyLogicMode() {
         this.SetVisibleMode(16, !Info_1.Info.IsInTouch()), this.SetVisibleMode(2, !1, !0), this.gqo()
@@ -79,14 +111,21 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
         this.Cde(), this.OnUnRegisterMe(), this.fqo(this.GetAxisName())
     }
     dde() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActionKeyChanged, this.Dut), this.OnAddEventListener()
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActionKeyChanged, this.Dut), this
+            .OnAddEventListener()
     }
     Cde() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActionKeyChanged, this.Dut), this.OnRemoveEventListener()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActionKeyChanged, this.Dut), this
+            .OnRemoveEventListener()
     }
     SetVisibleMode(t, i, e = !1) {
         var s = this.sqo;
-        this.Cqo(t, i), (this.sqo !== s || e || this.$4g) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigationHotKey", 10, "[LogicMode]当前设置可见性模式", ["配置id", this.HotKeyMapIndex], ["this.LogicMode", MathUtils_1.MathUtils.DecimalToBinary(this.sqo)], ["lastLogicMode", MathUtils_1.MathUtils.DecimalToBinary(s)], ["Tag", this.GetBindButtonTag()], ["Path", this.aqo]), this.$4g = !1, this.mqo(this.cqo()))
+        this.Cqo(t, i), (this.sqo !== s || e || this.$4g) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+            "UiNavigationHotKey", 10, "[LogicMode]当前设置可见性模式", ["配置id", this.HotKeyMapIndex], [
+                "this.LogicMode", MathUtils_1.MathUtils.DecimalToBinary(this.sqo)
+            ], ["lastLogicMode", MathUtils_1.MathUtils.DecimalToBinary(s)], ["Tag", this
+                .GetBindButtonTag()
+            ], ["Path", this.aqo]), this.$4g = !1, this.mqo(this.cqo()))
     }
     OnlySetVisibleMode(t, i) {
         this.$4g = !0, this.Cqo(t, i)
@@ -107,7 +146,8 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
         return 0 === this.sqo || this.lqo
     }
     RefreshMode() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 10, "切换了控制器,强制刷新表现"), this.gqo(!0), this.CurComponent?.RefreshPcAndGamepad(), this.OnRefreshByControllerChange()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 10, "切换了控制器,强制刷新表现"), this.gqo(!0), this
+            .CurComponent?.RefreshPcAndGamepad(), this.OnRefreshByControllerChange()
     }
     Press() {
         this.cqo() && (this.IsPress = !0, this.OnPress(this.GetHotKeyConfig()))
@@ -157,7 +197,8 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
         return this.OnIsOccupancyFightInput()
     }
     RefreshSelfHotKeyState(t) {
-        this.OnRefreshHotKeyShield(t), this.OnRefreshSelfHotKeyState(t), this.gqo(), this.HandleLogicAfterRefresh(t)
+        this.OnRefreshHotKeyShield(t), this.OnRefreshSelfHotKeyState(t), this.gqo(), this
+            .HandleLogicAfterRefresh(t)
     }
     RefreshSelfHotKeyText(t) {
         this.OnRefreshHotKeyText(t), this.OnRefreshHotKeyTextId(t)

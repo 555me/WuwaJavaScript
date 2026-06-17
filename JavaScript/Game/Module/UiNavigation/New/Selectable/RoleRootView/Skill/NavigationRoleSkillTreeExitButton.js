@@ -6,8 +6,10 @@ const UiNavigationViewManager_1 = require("../../../UiNavigationViewManager"),
     NavigationButton_1 = require("../../NavigationButton");
 class NavigationRoleSkillTreeExitButton extends NavigationButton_1.NavigationButton {
     OnButtonClick() {
-        var i = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle().GetPanelConfigByType("RoleSkill");
-        i && (i?.GetPanelHandle()).ResetToggleSelect()
+        var i = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle()
+            .GetPanelConfigByType("RoleSkill");
+        i && (i?.GetPanelHandle())
+            .ResetToggleSelect()
     }
 }
 exports.NavigationRoleSkillTreeExitButton = NavigationRoleSkillTreeExitButton;

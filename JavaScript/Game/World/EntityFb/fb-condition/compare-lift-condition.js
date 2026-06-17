@@ -11,10 +11,12 @@ class CompareLiftCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCompareLiftCondition(t, i) {
-        return (i || new CompareLiftCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CompareLiftCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCompareLiftCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareLiftCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareLiftCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -58,7 +60,10 @@ class CompareLiftCondition {
         return t.endObject()
     }
     static createCompareLiftCondition(t, i, o, e, r, s) {
-        return CompareLiftCondition.startCompareLiftCondition(t), CompareLiftCondition.addType(t, i), CompareLiftCondition.addIsSelf(t, o), CompareLiftCondition.addEntityId(t, e), CompareLiftCondition.addCompare(t, r), CompareLiftCondition.addLocation(t, s), CompareLiftCondition.endCompareLiftCondition(t)
+        return CompareLiftCondition.startCompareLiftCondition(t), CompareLiftCondition.addType(t, i),
+            CompareLiftCondition.addIsSelf(t, o), CompareLiftCondition.addEntityId(t, e), CompareLiftCondition
+            .addCompare(t, r), CompareLiftCondition.addLocation(t, s), CompareLiftCondition.endCompareLiftCondition(
+                t)
     }
 }
 exports.CompareLiftCondition = CompareLiftCondition;

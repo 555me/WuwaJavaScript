@@ -21,7 +21,8 @@ class RolePhantomData extends RoleModuleDataBase_1.RoleModuleDataBase {
     }
     GetDataMap() {
         if (!this.Hfi) {
-            var e = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(this.RoleId).GetIncrIdList();
+            var e = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(this.RoleId)
+                .GetIncrIdList();
             if (e)
                 for (let t = 0, a = e.length; t < a; ++t) {
                     var r = e[t],
@@ -32,19 +33,23 @@ class RolePhantomData extends RoleModuleDataBase_1.RoleModuleDataBase {
         return this.NQ
     }
     GetIncrIdList() {
-        return ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(this.RoleId).GetIncrIdList()
+        return ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(this.RoleId)
+            .GetIncrIdList()
     }
     GetDataByIndex(t) {
-        return this.GetDataMap().get(t)
+        return this.GetDataMap()
+            .get(t)
     }
     GetPhantomFettersData() {
         const s = new Array;
-        return this.GetPhantomFetterMap().forEach((t, r) => {
-            t.forEach((t, a) => {
-                var e = new PhantomDataBase_1.VisionFetterData;
-                e.FetterGroupId = r, e.FetterId = a, e.NeedActiveNum = t, e.ActiveFetterGroupNum = t, e.ActiveState = !0, s.push(e)
-            })
-        }), s
+        return this.GetPhantomFetterMap()
+            .forEach((t, r) => {
+                t.forEach((t, a) => {
+                    var e = new PhantomDataBase_1.VisionFetterData;
+                    e.FetterGroupId = r, e.FetterId = a, e.NeedActiveNum = t, e
+                        .ActiveFetterGroupNum = t, e.ActiveState = !0, s.push(e)
+                })
+            }), s
     }
     GetPhantomFetterMap() {
         var t = this.J1o();
@@ -52,7 +57,8 @@ class RolePhantomData extends RoleModuleDataBase_1.RoleModuleDataBase {
     }
     GetPhantomFettersList() {
         var t = this.J1o();
-        return this.Y1o = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterResultBySuitMap(t), this.Y1o
+        return this.Y1o = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterResultBySuitMap(t), this
+            .Y1o
     }
     J1o() {
         var t = this.GetDataMap();

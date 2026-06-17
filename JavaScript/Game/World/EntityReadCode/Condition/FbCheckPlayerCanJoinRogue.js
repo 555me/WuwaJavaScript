@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckPlayerCanJoinRogue = void 0;
 class FbCheckPlayerCanJoinRogue {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.lJh = !1, this._Jh = !1, this.cJh = !1, this.uJh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.lJh = !1, this._Jh = !1, this.cJh = !1, this
+            .uJh = void 0
     }
     static Create(t) {
         if (t) return new FbCheckPlayerCanJoinRogue(t)

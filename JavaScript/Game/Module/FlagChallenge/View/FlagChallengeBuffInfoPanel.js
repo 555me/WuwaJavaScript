@@ -27,10 +27,13 @@ class FlagChallengeBuffInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(0).SetUIActive(!1)
+        this.GetItem(0)
+            .SetUIActive(!1)
     }
     RefreshView(t) {
-        this.dDo = t, this.Usi(), this.GetText(2).ShowTextNew(t.Config.BuffName), this.GetText(3).ShowTextNew(t.Config.BuffDescDetail)
+        this.dDo = t, this.Usi(), this.GetText(2)
+            .ShowTextNew(t.Config.BuffName), this.GetText(3)
+            .ShowTextNew(t.Config.BuffDescDetail)
     }
     Usi() {
         switch (this.dDo.GetBuffStatus()) {
@@ -45,13 +48,19 @@ class FlagChallengeBuffInfoPanel extends UiPanelBase_1.UiPanelBase {
         }
     }
     SetStateActive() {
-        this.bJ1("Morale_32_Buff_Activated"), this.RJ1("SP_FrameActivated"), this.Ost(this.dDo.Config.IconPathActive), this.vOe(!0), this.LJ1("T_FlagChallengeBuffBgActivate"), this.wJ1(7), this.AJ1()
+        this.bJ1("Morale_32_Buff_Activated"), this.RJ1("SP_FrameActivated"), this.Ost(this.dDo.Config
+                .IconPathActive), this.vOe(!0), this.LJ1("T_FlagChallengeBuffBgActivate"), this.wJ1(7), this
+            .AJ1()
     }
     SetStateTempActive() {
-        this.bJ1("Morale_32_Buff_TempActivated"), this.RJ1("SP_FrameActivated"), this.Ost(this.dDo.Config.IconPathActive), this.vOe(!0), this.LJ1("T_FlagChallengeBuffBgActivateTemp"), this.wJ1(8), this.AJ1(9)
+        this.bJ1("Morale_32_Buff_TempActivated"), this.RJ1("SP_FrameActivated"), this.Ost(this.dDo.Config
+                .IconPathActive), this.vOe(!0), this.LJ1("T_FlagChallengeBuffBgActivateTemp"), this.wJ1(8), this
+            .AJ1(9)
     }
     SetStateNotActive() {
-        this.bJ1("Morale_32_Buff_NotActivated", !0), this.RJ1("SP_FrameUnactivated"), this.Ost(this.dDo.Config.IconPathNormal), this.vOe(!1), this.LJ1("T_FlagChallengeBuffBgUnactivated"), this.wJ1(5), this.AJ1(6)
+        this.bJ1("Morale_32_Buff_NotActivated", !0), this.RJ1("SP_FrameUnactivated"), this.Ost(this.dDo.Config
+                .IconPathNormal), this.vOe(!1), this.LJ1("T_FlagChallengeBuffBgUnactivated"), this.wJ1(5), this
+            .AJ1(6)
     }
     bJ1(t, e = !1) {
         var i = this.GetText(12);
@@ -76,10 +85,12 @@ class FlagChallengeBuffInfoPanel extends UiPanelBase_1.UiPanelBase {
         this.SetTextureByPath(t, e)
     }
     wJ1(t) {
-        for (const e of [7, 8, 5]) this.GetUiNiagara(e)?.SetUIActive(t === e)
+        for (const e of [7, 8, 5]) this.GetUiNiagara(e)
+            ?.SetUIActive(t === e)
     }
     AJ1(t) {
-        for (const e of [9, 6]) this.GetItem(e)?.SetUIActive(t === e)
+        for (const e of [9, 6]) this.GetItem(e)
+            ?.SetUIActive(t === e)
     }
 }
 exports.FlagChallengeBuffInfoPanel = FlagChallengeBuffInfoPanel;

@@ -12,10 +12,12 @@ class HasBuff {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsHasBuff(t, i) {
-        return (i || new HasBuff).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new HasBuff)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHasBuff(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HasBuff).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HasBuff)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class HasBuff {
     }
     onlinePlayerConditionTargetOptionType() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1.UnionOnlinePlayerConditionTarget.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1
+            .UnionOnlinePlayerConditionTarget.NONE
     }
     onlinePlayerConditionTargetOption(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
@@ -59,7 +62,9 @@ class HasBuff {
         return t.endObject()
     }
     static createHasBuff(t, i, s, e, n, a) {
-        return HasBuff.startHasBuff(t), HasBuff.addType(t, i), HasBuff.addBuffId(t, s), HasBuff.addCompare(t, e), HasBuff.addOnlinePlayerConditionTargetOptionType(t, n), HasBuff.addOnlinePlayerConditionTargetOption(t, a), HasBuff.endHasBuff(t)
+        return HasBuff.startHasBuff(t), HasBuff.addType(t, i), HasBuff.addBuffId(t, s), HasBuff.addCompare(t, e),
+            HasBuff.addOnlinePlayerConditionTargetOptionType(t, n), HasBuff.addOnlinePlayerConditionTargetOption(t,
+                a), HasBuff.endHasBuff(t)
     }
 }
 exports.HasBuff = HasBuff;

@@ -9,13 +9,16 @@ class RoleAttrListScrollData extends AttrListScrollData_1.AttrListScrollData {
         return ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(this.Id)
     }
     GetName() {
-        return this.rTo().Name
+        return this.rTo()
+            .Name
     }
     GetIcon() {
-        return this.rTo().Icon
+        return this.rTo()
+            .Icon
     }
     GetDesc() {
-        return this.rTo().Dec
+        return this.rTo()
+            .Dec
     }
 }
 exports.RoleAttrListScrollData = RoleAttrListScrollData;

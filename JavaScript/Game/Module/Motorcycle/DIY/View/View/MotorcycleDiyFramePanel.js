@@ -35,10 +35,12 @@ class MotorcycleDiyFramePanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e);
-        this.SetTextureByPath(e.ModelIconPath, this.GetTexture(2)), this.GetItem(4).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewFrame())
+        this.SetTextureByPath(e.ModelIconPath, this.GetTexture(2)), this.GetItem(4)
+            .SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewFrame())
     }
     SetEditable(e) {
-        this.GetItem(5).SetUIActive(!e)
+        this.GetItem(5)
+            .SetUIActive(!e)
     }
 }
 exports.MotorcycleDiyFramePanel = MotorcycleDiyFramePanel;

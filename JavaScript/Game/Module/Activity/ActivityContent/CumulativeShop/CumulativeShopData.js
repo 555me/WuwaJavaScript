@@ -8,17 +8,22 @@ const ConsumptiveActivityById_1 = require("../../../../../Core/Define/ConfigQuer
     CumulativeShopController_1 = require("./CumulativeShopController");
 class CumulativeShopData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.TaskDataMap = new Map, this.TaskTabMap = new Map, this.ShopId = 0, this.CurrencyId = 0, this.TotalScore = 0
+        super(...arguments), this.TaskDataMap = new Map, this.TaskTabMap = new Map, this.ShopId = 0, this
+            .CurrencyId = 0, this.TotalScore = 0
     }
     PhraseEx(t) {
         this.TaskDataMap.clear(), this.TaskTabMap.clear();
         var i = t.Vm1,
-            i = (this.CheckIfInOpenTime() && i ? this.TotalScore = i.Yma : (this.TotalScore = 0, CumulativeShopController_1.CumulativeShopController.ConsumptiveActivityScoreRequest()), i?.cMs ?? []);
+            i = (this.CheckIfInOpenTime() && i ? this.TotalScore = i.Yma : (this.TotalScore = 0,
+                    CumulativeShopController_1.CumulativeShopController.ConsumptiveActivityScoreRequest()), i
+                ?.cMs ?? []);
         for (const r of i) {
             this.TaskDataMap.set(r.s5n, r);
-            var e = ConfigManager_1.ConfigManager.CumulativeShopConfig.GetCumulativeShopTaskConfig(r.s5n).TaskTab;
+            var e = ConfigManager_1.ConfigManager.CumulativeShopConfig.GetCumulativeShopTaskConfig(r.s5n)
+                .TaskTab;
             let t = this.TaskTabMap.get(e);
-            (t = t || []).push(r.s5n), this.TaskTabMap.set(e, t)
+            (t = t || [])
+            .push(r.s5n), this.TaskTabMap.set(e, t)
         }
         this.CurrencyId = 0, this.ShopId = 0;
         i = ConsumptiveActivityById_1.configConsumptiveActivityById.GetConfig(t.s5n);
@@ -31,7 +36,8 @@ class CumulativeShopData extends ActivityData_1.ActivityBaseData {
     }
     GetTaskTabRedDot(t) {
         for (const i of this.TaskTabMap.get(t))
-            if (0 < this.TaskDataMap.get(i).DS_.jm1) return !0;
+            if (0 < this.TaskDataMap.get(i)
+                .DS_.jm1) return !0;
         return !1
     }
     GetExDataRedPointShowState() {
@@ -40,9 +46,13 @@ class CumulativeShopData extends ActivityData_1.ActivityBaseData {
     GetTabTaskList(t) {
         t = this.TaskTabMap.get(t);
         return t?.sort((t, i) => {
-            var e = this.TaskDataMap.get(t).DS_,
-                r = this.TaskDataMap.get(i).DS_;
-            return e.jm1 !== r.jm1 ? (0 < e.jm1 ? -1 : 1) - (0 < r.jm1 ? -1 : 1) : 0 === e.Hm1 && 0 === r.Hm1 ? t - i : (0 === e.Hm1 || e.mLs < e.Hm1 ? -1 : 1) - (0 === r.Hm1 || r.mLs < r.Hm1 ? -1 : 1)
+            var e = this.TaskDataMap.get(t)
+                .DS_,
+                r = this.TaskDataMap.get(i)
+                .DS_;
+            return e.jm1 !== r.jm1 ? (0 < e.jm1 ? -1 : 1) - (0 < r.jm1 ? -1 : 1) : 0 === e.Hm1 && 0 ===
+                r.Hm1 ? t - i : (0 === e.Hm1 || e.mLs < e.Hm1 ? -1 : 1) - (0 === r.Hm1 || r.mLs < r
+                    .Hm1 ? -1 : 1)
         }), t ?? []
     }
 }

@@ -17,7 +17,8 @@ class PhantomArenaDialogItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.Nno)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence
+            .BindOnEndSequenceEvent(this.Nno)
     }
     OnDestroy() {
         this.Sequence.Clear()
@@ -26,7 +27,8 @@ class PhantomArenaDialogItem extends UiPanelBase_1.UiPanelBase {
         return this.GetText(0)
     }
     SetDialogActive(e) {
-        e ? (this.SetActive(!0), this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequencePurely("Start")) : (this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequencePurely("Close"))
+        e ? (this.SetActive(!0), this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequencePurely(
+            "Start")) : (this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequencePurely("Close"))
     }
 }
 exports.PhantomArenaDialogItem = PhantomArenaDialogItem;

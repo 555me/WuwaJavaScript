@@ -34,7 +34,8 @@ class PhantomBattleCard {
         return GameUtils_1.GameUtils.ConvertToArray(this.unlockconsumeitemsLength(), this.unlockconsumeitems, this)
     }
     get UpOutLookConsumeItems() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.upoutlookconsumeitemsLength(), this.upoutlookconsumeitems, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.upoutlookconsumeitemsLength(), this.upoutlookconsumeitems,
+            this)
     }
     get Name() {
         return this.name()
@@ -97,13 +98,16 @@ class PhantomBattleCard {
         return GameUtils_1.GameUtils.ConvertToArray(this.cardfactoridLength(), this.cardfactorid, this)
     }
     get InitAttack() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.initattackLength(), this.initattackKey, this.initattackValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.initattackLength(), this.initattackKey, this.initattackValue,
+            this)
     }
     initattackKey(t) {
-        return this.initattack(t)?.key()
+        return this.initattack(t)
+            ?.key()
     }
     initattackValue(t) {
-        return this.initattack(t)?.value()
+        return this.initattack(t)
+            ?.value()
     }
     get EntityConfigId() {
         return this.entityconfigid()
@@ -118,19 +122,22 @@ class PhantomBattleCard {
         return this.cardeffectdescription()
     }
     get CardEffectDescriptionParams() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.cardeffectdescriptionparamsLength(), this.cardeffectdescriptionparams, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.cardeffectdescriptionparamsLength(), this
+            .cardeffectdescriptionparams, this)
     }
     get DurableSkillDescription() {
         return this.durableskilldescription()
     }
     get DurableSkillDescriptionParams() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.durableskilldescriptionparamsLength(), this.durableskilldescriptionparams, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.durableskilldescriptionparamsLength(), this
+            .durableskilldescriptionparams, this)
     }
     get CountSkillDescription() {
         return this.countskilldescription()
     }
     get CountSkillDescriptionParams() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.countskilldescriptionparamsLength(), this.countskilldescriptionparams, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.countskilldescriptionparamsLength(), this
+            .countskilldescriptionparams, this)
     }
     get EntryIdList() {
         return GameUtils_1.GameUtils.ConvertToArray(this.entryidlistLength(), this.entryidlist, this)
@@ -217,7 +224,8 @@ class PhantomBattleCard {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPhantomBattleCard(t, i) {
-        return (i || new PhantomBattleCard).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PhantomBattleCard)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -252,7 +260,8 @@ class PhantomBattleCard {
     }
     unlockconsumeitems(t, i) {
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (i || new OneItemConfig_1.OneItemConfig).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new OneItemConfig_1.OneItemConfig)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     unlockconsumeitemsLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -263,7 +272,8 @@ class PhantomBattleCard {
     }
     upoutlookconsumeitems(t, i) {
         var s = this.J7.__offset(this.z7, 20);
-        return s ? (i || new OneItemConfig_1.OneItemConfig).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new OneItemConfig_1.OneItemConfig)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     upoutlookconsumeitemsLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -272,7 +282,8 @@ class PhantomBattleCard {
     name(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     battlepower() {
         var t = this.J7.__offset(this.z7, 24);
@@ -311,7 +322,9 @@ class PhantomBattleCard {
     }
     cardaddtendencyArray() {
         var t = this.J7.__offset(this.z7, 36);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetPassiveskillidAt(t) {
         return this.passiveskillid(t)
@@ -326,7 +339,9 @@ class PhantomBattleCard {
     }
     passiveskillidArray() {
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     countskill() {
         var t = this.J7.__offset(this.z7, 40);
@@ -355,22 +370,26 @@ class PhantomBattleCard {
     fieldconditiondesc(t) {
         var i = this.J7.__offset(this.z7, 52),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     fieldunlockconditiondesc(t) {
         var i = this.J7.__offset(this.z7, 54),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     fieldconditionicon(t) {
         var i = this.J7.__offset(this.z7, 56),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     fieldtriggerdesc(t) {
         var i = this.J7.__offset(this.z7, 58),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetCardfactoridAt(t) {
         return this.cardfactorid(t)
@@ -385,14 +404,17 @@ class PhantomBattleCard {
     }
     cardfactoridArray() {
         var t = this.J7.__offset(this.z7, 60);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetInitattackAt(t, i) {
         return this.initattack(t)
     }
     initattack(t, i) {
         var s = this.J7.__offset(this.z7, 62);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     initattackLength() {
         var t = this.J7.__offset(this.z7, 62);
@@ -413,7 +435,8 @@ class PhantomBattleCard {
     cardeffectdescription(t) {
         var i = this.J7.__offset(this.z7, 70),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetCardeffectdescriptionparamsAt(t) {
         return this.cardeffectdescriptionparams(t)
@@ -421,7 +444,8 @@ class PhantomBattleCard {
     cardeffectdescriptionparams(t, i) {
         var s = this.J7.__offset(this.z7, 72),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     cardeffectdescriptionparamsLength() {
         var t = this.J7.__offset(this.z7, 72);
@@ -430,7 +454,8 @@ class PhantomBattleCard {
     durableskilldescription(t) {
         var i = this.J7.__offset(this.z7, 74),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetDurableskilldescriptionparamsAt(t) {
         return this.durableskilldescriptionparams(t)
@@ -438,7 +463,8 @@ class PhantomBattleCard {
     durableskilldescriptionparams(t, i) {
         var s = this.J7.__offset(this.z7, 76),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     durableskilldescriptionparamsLength() {
         var t = this.J7.__offset(this.z7, 76);
@@ -447,7 +473,8 @@ class PhantomBattleCard {
     countskilldescription(t) {
         var i = this.J7.__offset(this.z7, 78),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetCountskilldescriptionparamsAt(t) {
         return this.countskilldescriptionparams(t)
@@ -455,7 +482,8 @@ class PhantomBattleCard {
     countskilldescriptionparams(t, i) {
         var s = this.J7.__offset(this.z7, 80),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     countskilldescriptionparamsLength() {
         var t = this.J7.__offset(this.z7, 80);
@@ -474,32 +502,39 @@ class PhantomBattleCard {
     }
     entryidlistArray() {
         var t = this.J7.__offset(this.z7, 82);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     cardfacetexture(t) {
         var i = this.J7.__offset(this.z7, 84),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     deckfacetexture(t) {
         var i = this.J7.__offset(this.z7, 86),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bvbicon(t) {
         var i = this.J7.__offset(this.z7, 88),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     spineatlas(t) {
         var i = this.J7.__offset(this.z7, 90),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     spineskeleton(t) {
         var i = this.J7.__offset(this.z7, 92),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     qualityid() {
         var t = this.J7.__offset(this.z7, 94);
@@ -508,7 +543,8 @@ class PhantomBattleCard {
     conditiondesc(t) {
         var i = this.J7.__offset(this.z7, 96),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     enablebuy() {
         var t = this.J7.__offset(this.z7, 98);
@@ -517,42 +553,50 @@ class PhantomBattleCard {
     typedescription(t) {
         var i = this.J7.__offset(this.z7, 100),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     attributesdescription(t) {
         var i = this.J7.__offset(this.z7, 102),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bgdescription(t) {
         var i = this.J7.__offset(this.z7, 104),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     icon(t) {
         var i = this.J7.__offset(this.z7, 106),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     iconmiddle(t) {
         var i = this.J7.__offset(this.z7, 108),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     iconsmall(t) {
         var i = this.J7.__offset(this.z7, 110),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     mesh(t) {
         var i = this.J7.__offset(this.z7, 112),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     obtainedshowdescription(t) {
         var i = this.J7.__offset(this.z7, 114),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     showinbag() {
         var t = this.J7.__offset(this.z7, 116);
@@ -571,7 +615,9 @@ class PhantomBattleCard {
     }
     itemaccessArray() {
         var t = this.J7.__offset(this.z7, 118);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     sortindex() {
         var t = this.J7.__offset(this.z7, 120);
@@ -584,7 +630,8 @@ class PhantomBattleCard {
     atmosphereeffect(t) {
         var i = this.J7.__offset(this.z7, 124),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetSettingeffectAt(t) {
         return this.settingeffect(t)
@@ -592,7 +639,8 @@ class PhantomBattleCard {
     settingeffect(t, i) {
         var s = this.J7.__offset(this.z7, 126),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     settingeffectLength() {
         var t = this.J7.__offset(this.z7, 126);
@@ -601,12 +649,14 @@ class PhantomBattleCard {
     taskbg(t) {
         var i = this.J7.__offset(this.z7, 128),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     fieldbg(t) {
         var i = this.J7.__offset(this.z7, 130),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     effectid() {
         var t = this.J7.__offset(this.z7, 132);

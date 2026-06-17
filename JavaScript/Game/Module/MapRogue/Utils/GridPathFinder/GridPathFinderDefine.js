@@ -5,9 +5,12 @@ Object.defineProperty(exports, "__esModule", {
 class Node {
     constructor(t) {
         this.Id = 0, this.Position = {
-            X: 0,
-            Y: 0
-        }, this.F = 0, this.G = 0, this.H = 0, this.Cost = 0, this.ParentNode = void 0, this.IsOnClosedList = !1, this.IsOnOpenList = !1, this.IsWalkable = !0, this.Id = t.GridId, this.Position = t.Position, this.Cost = t.Cost, this.H = 0, this.G = 0, this.F = 0, this.ParentNode = void 0, this.IsOnClosedList = !1, this.IsOnOpenList = !1, this.IsWalkable = t.Walkable ?? !0
+                X: 0,
+                Y: 0
+            }, this.F = 0, this.G = 0, this.H = 0, this.Cost = 0, this.ParentNode = void 0, this.IsOnClosedList = !
+            1, this.IsOnOpenList = !1, this.IsWalkable = !0, this.Id = t.GridId, this.Position = t.Position, this
+            .Cost = t.Cost, this.H = 0, this.G = 0, this.F = 0, this.ParentNode = void 0, this.IsOnClosedList = !1,
+            this.IsOnOpenList = !1, this.IsWalkable = t.Walkable ?? !0
     }
     nFc() {
         this.F = this.G + this.H
@@ -25,7 +28,8 @@ class Node {
 exports.Node = Node;
 class Grids {
     constructor(i) {
-        this.Width = 0, this.Height = 0, this.GridNodes = [], this.Width = i.Width, this.Height = i.Height, this.GridNodes = [];
+        this.Width = 0, this.Height = 0, this.GridNodes = [], this.Width = i.Width, this.Height = i.Height, this
+            .GridNodes = [];
         let e = 0;
         for (let s = 0; s < this.Height; s++) {
             var r = [];

@@ -6,7 +6,8 @@ const UE = require("ue"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.TurnLimit = void 0, this.LookUpLimit = void 0, this.TurnSpeed = void 0, this.LookUpSpeed = void 0, this.TurnOffset = -0, this.LookUpOffset = -0
+        super(...arguments), this.TurnLimit = void 0, this.LookUpLimit = void 0, this.TurnSpeed = void 0, this
+            .LookUpSpeed = void 0, this.TurnOffset = -0, this.LookUpOffset = -0
     }
     Constructor() {}
     K2_NotifyBegin(i, t, e) {
@@ -16,7 +17,9 @@ class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState {
             if (!(i && i.MainAnimInstance && i.MainAnimInstance instanceof UE.KuroAnimInstance)) return !1;
             let t = 1,
                 e = (this.TurnSpeed && (t = this.TurnSpeed.GetFloatValue(0)), 1);
-            this.LookUpSpeed && (e = this.LookUpSpeed.GetFloatValue(0)), i.MainAnimInstance.SetBoneRotateToLocationInfoRunBegin(t, e, this.TurnLimit, this.LookUpLimit, this.TurnOffset, this.LookUpOffset)
+            this.LookUpSpeed && (e = this.LookUpSpeed.GetFloatValue(0)), i.MainAnimInstance
+                .SetBoneRotateToLocationInfoRunBegin(t, e, this.TurnLimit, this.LookUpLimit, this.TurnOffset,
+                    this.LookUpOffset)
         }
         return !0
     }
@@ -38,7 +41,8 @@ class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState {
             var s = this.GetCurrentTriggerOffsetInThisNotifyTick();
             let t = 1,
                 e = (this.TurnSpeed && (t = this.TurnSpeed.GetFloatValue(s)), 1);
-            this.LookUpSpeed && (e = this.LookUpSpeed.GetFloatValue(s)), i.MainAnimInstance.SetBoneRotateToLocationInfoRunTick(t, e)
+            this.LookUpSpeed && (e = this.LookUpSpeed.GetFloatValue(s)), i.MainAnimInstance
+                .SetBoneRotateToLocationInfoRunTick(t, e)
         }
         return !0
     }

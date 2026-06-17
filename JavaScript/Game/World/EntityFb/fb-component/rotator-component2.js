@@ -12,10 +12,12 @@ class RotatorComponent2 {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsRotatorComponent2(t, o) {
-        return (o || new RotatorComponent2).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new RotatorComponent2)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRotatorComponent2(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new RotatorComponent2).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new RotatorComponent2)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class RotatorComponent2 {
     }
     config(t, o) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (o || new state_rotation_config_js_1.StateRotationConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (o || new state_rotation_config_js_1.StateRotationConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     configLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class RotatorComponent2 {
         return t.endObject()
     }
     static createRotatorComponent2(t, o, e) {
-        return RotatorComponent2.startRotatorComponent2(t), RotatorComponent2.addDisabled(t, o), RotatorComponent2.addConfig(t, e), RotatorComponent2.endRotatorComponent2(t)
+        return RotatorComponent2.startRotatorComponent2(t), RotatorComponent2.addDisabled(t, o), RotatorComponent2
+            .addConfig(t, e), RotatorComponent2.endRotatorComponent2(t)
     }
 }
 exports.RotatorComponent2 = RotatorComponent2;

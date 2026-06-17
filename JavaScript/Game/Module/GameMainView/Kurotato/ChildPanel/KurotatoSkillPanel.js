@@ -25,13 +25,15 @@ class KurotatoSkillPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         ]
     }
     async InitializeAsync() {
-        this.DodgeSkillItem = await this.NewStaticChildViewAsync(this.GetItem(0).GetOwner(), BattleSkillItem_1.BattleSkillItem)
+        this.DodgeSkillItem = await this.NewStaticChildViewAsync(this.GetItem(0)
+            .GetOwner(), BattleSkillItem_1.BattleSkillItem)
     }
     OnStart() {
         ModelManager_1.ModelManager.KurotatoModel.BattleData.InitBattleSkillData(), this.GUd()
     }
     GUd() {
-        this.DodgeSkillItem.Refresh(ModelManager_1.ModelManager.KurotatoModel.BattleData.GetBattleSkillData(InputMappingsDefine_1.actionMappings.闪避))
+        this.DodgeSkillItem.Refresh(ModelManager_1.ModelManager.KurotatoModel.BattleData.GetBattleSkillData(
+            InputMappingsDefine_1.actionMappings.闪避))
     }
     OnHideBattleChildViewPanel() {
         this.DodgeSkillItem.TryReleaseButton()
@@ -40,10 +42,14 @@ class KurotatoSkillPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.Visible && this.DodgeSkillItem.Tick(e)
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
     }
 }
 exports.KurotatoSkillPanel = KurotatoSkillPanel;

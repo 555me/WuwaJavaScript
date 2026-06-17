@@ -11,10 +11,12 @@ class SpecifyRoleLevel {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSpecifyRoleLevel(e, t) {
-        return (t || new SpecifyRoleLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SpecifyRoleLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSpecifyRoleLevel(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SpecifyRoleLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SpecifyRoleLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class SpecifyRoleLevel {
         return e.endObject()
     }
     static createSpecifyRoleLevel(e, t, i, s, l) {
-        return SpecifyRoleLevel.startSpecifyRoleLevel(e), SpecifyRoleLevel.addType(e, t), SpecifyRoleLevel.addIndex(e, i), SpecifyRoleLevel.addCompare(e, s), SpecifyRoleLevel.addLevel(e, l), SpecifyRoleLevel.endSpecifyRoleLevel(e)
+        return SpecifyRoleLevel.startSpecifyRoleLevel(e), SpecifyRoleLevel.addType(e, t), SpecifyRoleLevel.addIndex(
+                e, i), SpecifyRoleLevel.addCompare(e, s), SpecifyRoleLevel.addLevel(e, l), SpecifyRoleLevel
+            .endSpecifyRoleLevel(e)
     }
 }
 exports.SpecifyRoleLevel = SpecifyRoleLevel;

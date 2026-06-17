@@ -12,10 +12,12 @@ class SceneBulletGroup {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSceneBulletGroup(t, e) {
-        return (e || new SceneBulletGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SceneBulletGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSceneBulletGroup(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SceneBulletGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SceneBulletGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityState(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,11 +29,13 @@ class SceneBulletGroup {
     }
     range(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     offset(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startSceneBulletGroup(t) {
         t.startObject(4)

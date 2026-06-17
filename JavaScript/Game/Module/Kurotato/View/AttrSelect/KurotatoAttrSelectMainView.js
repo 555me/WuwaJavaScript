@@ -16,19 +16,23 @@ const UE = require("ue"),
     KurotatoCommonPopupPanel_1 = require("./KurotatoCommonPopupPanel");
 class KurotatoAttrSelectMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OcC = new KurotatoCommonPopupPanel_1.KurotatoCommonPopupPanel, this.GcC = void 0, this.FcC = () => {
-            var e = ModelManager_1.ModelManager.KurotatoModel;
-            e.BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") : ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardRefresh()
-        }, this.NcC = e => {
-            this.VcC(e)
-        }, this.HcC = () => {
-            this.jcC(), this.$cC(), this.e_0()
-        }, this.Rhv = (e, t, r) => {
-            if (t) {
-                this.OcC.ShowAttrPreview(r);
-                for (const i of this.GcC?.GetLayoutItemList() ?? []) i.GetSelectionId() !== e && i.ClearAttrPreviewSelection()
-            } else this.OcC.ClearAttrPreview()
-        }
+        super(...arguments), this.OcC = new KurotatoCommonPopupPanel_1.KurotatoCommonPopupPanel, this.GcC =
+            void 0, this.FcC = () => {
+                var e = ModelManager_1.ModelManager.KurotatoModel;
+                e.BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder
+                    .ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") :
+                    ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoUpgradeRewardRefresh()
+            }, this.NcC = e => {
+                this.VcC(e)
+            }, this.HcC = () => {
+                this.jcC(), this.$cC(), this.e_0()
+            }, this.Rhv = (e, t, r) => {
+                if (t) {
+                    this.OcC.ShowAttrPreview(r);
+                    for (const i of this.GcC?.GetLayoutItemList() ?? []) i.GetSelectionId() !== e && i
+                        .ClearAttrPreviewSelection()
+                } else this.OcC.ClearAttrPreview()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -53,7 +57,8 @@ class KurotatoAttrSelectMainView extends UiViewBase_1.UiViewBase {
         this.WcC(), await Promise.all([this.KcC()])
     }
     async KcC() {
-        await this.OcC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.OcC.SetCloseCb(() => {
+        await this.OcC.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner()), this.OcC.SetCloseCb(() => {
             UiManager_1.UiManager.OpenView("KurotatoPauseView")
         }), this.OcC.SetHelpButtonCallBack(() => {
             var e = ConfigManager_1.ConfigManager.KurotatoConfig.GetHelpIdAttrSelect();
@@ -78,20 +83,24 @@ class KurotatoAttrSelectMainView extends UiViewBase_1.UiViewBase {
             a = t?.ExcludedRecommendItemIds ?? [];
         this.OcC.ClearAttrPreview();
         for (const r of this.GcC?.GetLayoutItemList() ?? []) r.ClearAttrPreviewSelection();
-        this.GcC.RefreshByData(e.GetUpgradeRewardData().map(e => {
-            const t = i.GetItemConfigByItemId(e.L8n)?.Tags ?? [];
-            var r = a.includes(e.L8n);
-            return {
-                ItemId: e.L8n,
-                SelectionId: e.IJg,
-                IsRecommend: !r && o.some(e => t.includes(e)),
-                SelectType: 1
-            }
-        }), void 0, !0)
+        this.GcC.RefreshByData(e.GetUpgradeRewardData()
+            .map(e => {
+                const t = i.GetItemConfigByItemId(e.L8n)
+                    ?.Tags ?? [];
+                var r = a.includes(e.L8n);
+                return {
+                    ItemId: e.L8n,
+                    SelectionId: e.IJg,
+                    IsRecommend: !r && o.some(e => t.includes(e)),
+                    SelectType: 1
+                }
+            }), void 0, !0)
     }
     $cC() {
         var e = ModelManager_1.ModelManager.KurotatoModel.GetRefreshCost();
-        this.GetText(5).SetText(e.toString()), this.GetText(6).SetUIActive(!1)
+        this.GetText(5)
+            .SetText(e.toString()), this.GetText(6)
+            .SetUIActive(!1)
     }
     e_0() {
         var e = ModelManager_1.ModelManager.KurotatoModel,

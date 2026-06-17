@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const FbFloorSettings_1 = require("./FbFloorSettings");
 class FbTeleportTransitionInSeamlessType {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.q0h = !1, this.k0h = void 0, this.G0h = !1, this.O0h = 0, this.F0h = !1, this.N0h = 0, this.V0h = !1, this.j0h = 0, this.cc1 = !1, this.uc1 = void 0, this.H0h = !1, this.W0h = void 0, this.dc1 = !1, this.mc1 = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.q0h = !1, this.k0h = void 0, this.G0h = !1,
+            this.O0h = 0, this.F0h = !1, this.N0h = 0, this.V0h = !1, this.j0h = 0, this.cc1 = !1, this.uc1 =
+            void 0, this.H0h = !1, this.W0h = void 0, this.dc1 = !1, this.mc1 = !1
     }
     static Create(t) {
         if (t) return new FbTeleportTransitionInSeamlessType(t)
@@ -29,7 +31,8 @@ class FbTeleportTransitionInSeamlessType {
         return this.cc1 || (this.cc1 = !0, this.uc1 = this.FbDataInternal.transitionWeatherDaPath()), this.uc1
     }
     get FloorSettings() {
-        return this.H0h || (this.H0h = !0, this.W0h = FbFloorSettings_1.FbFloorSettings.Create(this.FbDataInternal.floorSettings())), this.W0h
+        return this.H0h || (this.H0h = !0, this.W0h = FbFloorSettings_1.FbFloorSettings.Create(this.FbDataInternal
+            .floorSettings())), this.W0h
     }
     get IsTeleportInPlace() {
         return this.dc1 || (this.dc1 = !0, this.mc1 = this.FbDataInternal.isTeleportInPlace()), this.mc1

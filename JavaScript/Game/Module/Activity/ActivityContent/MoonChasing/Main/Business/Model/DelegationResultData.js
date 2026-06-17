@@ -7,7 +7,10 @@ const Protocol_1 = require("../../../../../../../../Core/Define/Net/Protocol"),
     ModelManager_1 = require("../../../../../../../Manager/ModelManager");
 class DelegationResultData {
     constructor(t) {
-        this.EntrustId = t, this.IsTriggerEvent = !1, this.TriggerEventRoleId = 0, this.Hke = 0, this.Gold = 0, this.BaseGold = 0, this.CostGold = 0, this.OriginGold = 0, this.Wish = 0, this.BaseWish = 0, this.Ratio = 0, this.IsInvestSuccess = !1, this.IsBest = !1, this.jke = new Map, this.nDa = [], this.Wke = [], this.Kke = [], this.LastPopularity = 0
+        this.EntrustId = t, this.IsTriggerEvent = !1, this.TriggerEventRoleId = 0, this.Hke = 0, this.Gold = 0, this
+            .BaseGold = 0, this.CostGold = 0, this.OriginGold = 0, this.Wish = 0, this.BaseWish = 0, this.Ratio = 0,
+            this.IsInvestSuccess = !1, this.IsBest = !1, this.jke = new Map, this.nDa = [], this.Wke = [], this
+            .Kke = [], this.LastPopularity = 0
     }
     SetRoleResultData(t, e) {
         for (const i of e) {
@@ -18,7 +21,8 @@ class DelegationResultData {
                 });
             this.jke.set(i.Q6n, s)
         }
-        for (const a of t) this.jke.get(a.Q6n).SuccessResult = a.j7n
+        for (const a of t) this.jke.get(a.Q6n)
+            .SuccessResult = a.j7n
     }
     SaveInvestProperData(t) {
         let e = 0,
@@ -28,7 +32,8 @@ class DelegationResultData {
         this.nDa.push(e), this.nDa.push(s), this.nDa.push(i)
     }
     UseInvestProperData() {
-        this.Kke[0].SetCurrentValue(this.nDa[0]), this.Kke[1].SetCurrentValue(this.nDa[1]), this.Kke[2].SetCurrentValue(this.nDa[2])
+        this.Kke[0].SetCurrentValue(this.nDa[0]), this.Kke[1].SetCurrentValue(this.nDa[1]), this.Kke[2]
+            .SetCurrentValue(this.nDa[2])
     }
     SetRoleIdList(t) {
         this.Wke = t
@@ -52,7 +57,8 @@ class DelegationResultData {
         return this.Hke
     }
     GetRoleDialog() {
-        var t = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustFinishDialogByIdAndLevel(this.EntrustId, this.EvaluationLevel),
+        var t = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustFinishDialogByIdAndLevel(this.EntrustId, this
+                .EvaluationLevel),
             e = ModelManager_1.ModelManager.MoonChasingModel.GetPopularityValue() - this.LastPopularity,
             s = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         return 0 < e ? s ? t.UpDialog : t.UpDialogGirl : s ? t.UnchangedDialog : t.UnchangedDialogGirl

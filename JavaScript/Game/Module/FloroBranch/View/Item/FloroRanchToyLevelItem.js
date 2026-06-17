@@ -18,10 +18,14 @@ class FloroRanchToyLevelItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetText(2).SetUIActive(!1)
+        this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1), this.GetText(2)
+            .SetUIActive(!1)
     }
     Refresh(e) {
-        this.Level !== e && (this.Level = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Farm_ToyLevelText", this.Level))
+        this.Level !== e && (this.Level = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3),
+            "Farm_ToyLevelText", this.Level))
     }
 }
 exports.FloroRanchToyLevelItem = FloroRanchToyLevelItem;

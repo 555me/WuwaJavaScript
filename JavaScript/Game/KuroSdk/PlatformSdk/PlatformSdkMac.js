@@ -23,32 +23,47 @@ class PlatformSdkMac extends PlatformSdkBase_1.PlatformSdkBase {
     constructor() {
         super(...arguments), this.wSe = new Map, this.CustomerServiceResultCallBack = e => {
             var r = Json_1.Json.Parse(e);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", e]), r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", r.isredot]), this.CurrentCustomerShowState = 0 < r.isredot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", e]), r && (Log_1
+                .Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", r.isredot]),
+                this.CurrentCustomerShowState = 0 < r.isredot), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
         }
     }
     OnInit() {
-        this.CurrentDid = ue_1.KuroSDKManager.GetBasicInfo().DeviceId, ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && UE.KuroLauncherLibrary.IsFirstIntoLauncher() && ue_1.KuroSDKManager.PostSplashScreenEndSuccess(), cpp_1.FCrashSightProxy.SetCustomData("SdkDeviceId", this.CurrentDid), cpp_1.FCrashSightProxy.SetCustomData("SdkChannelId", this.GetChannelId())
+        this.CurrentDid = ue_1.KuroSDKManager.GetBasicInfo()
+            .DeviceId, ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && UE
+            .KuroLauncherLibrary.IsFirstIntoLauncher() && ue_1.KuroSDKManager.PostSplashScreenEndSuccess(),
+            cpp_1.FCrashSightProxy.SetCustomData("SdkDeviceId", this.CurrentDid), cpp_1.FCrashSightProxy
+            .SetCustomData("SdkChannelId", this.GetChannelId())
     }
     BindSpecialEvent() {
-        ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Clear(), ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Add(this.CustomerServiceResultCallBack)
+        ue_1.KuroSDKManager.Get()
+            .CustomerServiceResultDelegate.Clear(), ue_1.KuroSDKManager.Get()
+            .CustomerServiceResultDelegate.Add(this.CustomerServiceResultCallBack)
     }
     OpenCustomerService(e) {
         var r = ModelManager_1.ModelManager.LoginModel,
             t = ModelManager_1.ModelManager.PlayerInfoModel,
             o = new KuroSdkData_1.OpenCustomerServiceParamMac,
-            e = (o.islogin = r.IsSdkLoggedIn() ? 1 : 0, o.from = e, o.RoleId = this.GetCustomServerRoleId(), o.RoleName = t.GetAccountName() ?? "", o.ServerId = r.GetServerId() ?? "", o.ServerName = r.GetServerName() ?? "", o.RoleLevel = t.GetPlayerLevel() ? t.GetPlayerLevel().toString() : "", o.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(o));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "MacCustomerService", ["json", e]), ue_1.KuroSDKManager.OpenCustomerService(e)
+            e = (o.islogin = r.IsSdkLoggedIn() ? 1 : 0, o.from = e, o.RoleId = this.GetCustomServerRoleId(), o
+                .RoleName = t.GetAccountName() ?? "", o.ServerId = r.GetServerId() ?? "", o.ServerName = r
+                .GetServerName() ?? "", o.RoleLevel = t.GetPlayerLevel() ? t.GetPlayerLevel()
+                .toString() : "", o.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(o));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "MacCustomerService", ["json", e]), ue_1
+            .KuroSDKManager.OpenCustomerService(e)
     }
     GetChannelId() {
         return this.BSe("channelId")
     }
     SetFont() {
         var e = ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "Mac SetFont", ["fontPath", e]), ue_1.KuroSDKManager.SetFont(e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "Mac SetFont", ["fontPath", e]), ue_1
+            .KuroSDKManager.SetFont(e)
     }
     BSe(e) {
         if (0 === this.wSe.size) {
-            var r = ue_1.KuroSDKManager.GetSdkParams("").split(","),
+            var r = ue_1.KuroSDKManager.GetSdkParams("")
+                .split(","),
                 t = r.length;
             for (let e = 0; e < t; e++) {
                 var o = r[e].split("=");

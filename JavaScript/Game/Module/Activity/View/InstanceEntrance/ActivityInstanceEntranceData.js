@@ -1,12 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.ActivityEntranceMonsterPreviewData = exports.ActivityEntranceDropDownContentData = exports.ActivityEntranceDropDownData = exports.ActivityEntranceSelectItemSubData = exports.ActivityEntranceSelectItemBaseData = exports.ActivityEntranceItemData = exports.ActivityEntranceSelectItemData = exports.ActivityEntranceDescInfoData = exports.ActivityEntrancePointData = exports.ActivityEntranceCaptionItemData = exports.ActivityInstanceEntranceData = void 0;
+        value: !0
+    }), exports.ActivityEntranceMonsterPreviewData = exports.ActivityEntranceDropDownContentData = exports
+    .ActivityEntranceDropDownData = exports.ActivityEntranceSelectItemSubData = exports
+    .ActivityEntranceSelectItemBaseData = exports.ActivityEntranceItemData = exports.ActivityEntranceSelectItemData =
+    exports.ActivityEntranceDescInfoData = exports.ActivityEntrancePointData = exports.ActivityEntranceCaptionItemData =
+    exports.ActivityInstanceEntranceData = void 0;
 const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager");
 class ActivityInstanceEntranceData {
     constructor() {
-        this.Wwl = void 0, this.Qwl = void 0, this.Kwl = void 0, this.$wl = void 0, this.Xwl = void 0, this.rOl = void 0, this.Ywl = void 0
+        this.Wwl = void 0, this.Qwl = void 0, this.Kwl = void 0, this.$wl = void 0, this.Xwl = void 0, this.rOl =
+            void 0, this.Ywl = void 0
     }
     GetActivityEntrancePointData() {
         return this.Wwl
@@ -56,7 +61,8 @@ class ActivityEntranceCaptionItemData {
 exports.ActivityEntranceCaptionItemData = ActivityEntranceCaptionItemData;
 class ActivityEntrancePointData {
     constructor() {
-        this.Jwl = 0, this.Zwl = 0, this.l4e = void 0, this.eBl = 0, this.$Tt = void 0, this.tBl = void 0, this.oOl = void 0
+        this.Jwl = 0, this.Zwl = 0, this.l4e = void 0, this.eBl = 0, this.$Tt = void 0, this.tBl = void 0, this
+            .oOl = void 0
     }
     GetCurrentPoint() {
         return this.Jwl
@@ -114,7 +120,8 @@ class ActivityEntranceSelectItemData {
     }
     GetCurrentSelectData() {
         let t = void 0;
-        for (const e of this.sBl) e.MainData ? e.MainData.GetSelectState() && (t = e) : e.SubData && e.SubData.GetSelectState() && (t = e);
+        for (const e of this.sBl) e.MainData ? e.MainData.GetSelectState() && (t = e) : e.SubData && e.SubData
+            .GetSelectState() && (t = e);
         return t = t || this.sBl[0]
     }
     aBl() {
@@ -196,10 +203,12 @@ class ActivityEntranceItemData {
         if (0 !== t) return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)
     }
     GetInstanceDifficultIconPath() {
-        return this.GetInstanceConfig()?.DifficultyIcon ?? ""
+        return this.GetInstanceConfig()
+            ?.DifficultyIcon ?? ""
     }
     GetInstanceName() {
-        var t = this.GetInstanceConfig()?.MapName;
+        var t = this.GetInstanceConfig()
+            ?.MapName;
         return t && "" !== t ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t) : ""
     }
     GetSelectCallBack() {
@@ -230,7 +239,9 @@ class ActivityEntranceItemData {
 exports.ActivityEntranceItemData = ActivityEntranceItemData;
 class ActivityEntranceSelectItemBaseData {
     constructor() {
-        this.lkn = !1, this.lBl = 0, this.hBl = 0, this.iBl = void 0, this.rBl = void 0, this._Bl = void 0, this.uBl = void 0, this.cBl = void 0, this.mBl = void 0, this.dBl = void 0, this.CBl = void 0, this.gBl = void 0, this.pBl = void 0, this.U3l = void 0, this.rMt = void 0, this.fBl = []
+        this.lkn = !1, this.lBl = 0, this.hBl = 0, this.iBl = void 0, this.rBl = void 0, this._Bl = void 0, this
+            .uBl = void 0, this.cBl = void 0, this.mBl = void 0, this.dBl = void 0, this.CBl = void 0, this.gBl =
+            void 0, this.pBl = void 0, this.U3l = void 0, this.rMt = void 0, this.fBl = []
     }
     GetSelectState() {
         return this.lkn
@@ -285,10 +296,12 @@ class ActivityEntranceSelectItemBaseData {
     }
     static Create(t, e, i, r, n, s, a, h, c, o, v, u, D, l, G) {
         var d = new ActivityEntranceSelectItemBaseData;
-        return d.lkn = !1, d.lBl = t, d.hBl = e, d.iBl = r, d.rBl = n, d._Bl = s, d.uBl = a, d.mBl = h, d.cBl = c, d.dBl = o, d.gBl = G, d.pBl = u, d.CBl = v, d.U3l = D, d.rMt = l, d.fBl = i, d
+        return d.lkn = !1, d.lBl = t, d.hBl = e, d.iBl = r, d.rBl = n, d._Bl = s, d.uBl = a, d.mBl = h, d.cBl = c, d
+            .dBl = o, d.gBl = G, d.pBl = u, d.CBl = v, d.U3l = D, d.rMt = l, d.fBl = i, d
     }
 }
-class ActivityEntranceSelectItemSubData extends(exports.ActivityEntranceSelectItemBaseData = ActivityEntranceSelectItemBaseData) {}
+class ActivityEntranceSelectItemSubData extends(exports.ActivityEntranceSelectItemBaseData =
+    ActivityEntranceSelectItemBaseData) {}
 exports.ActivityEntranceSelectItemSubData = ActivityEntranceSelectItemSubData;
 class ActivityEntranceDropDownData {
     constructor() {

@@ -21,14 +21,18 @@ class MarkGamePlayStateComponent extends MapComponent_1.MapComponent {
         this.UpdateLevelPlayState()
     }
     OnAdd() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelPlayStateChange, this.EventUpdateLevelPlayState)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelPlayStateChange, this
+            .EventUpdateLevelPlayState)
     }
     OnRemove() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelPlayStateChange, this.EventUpdateLevelPlayState)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelPlayStateChange, this
+            .EventUpdateLevelPlayState)
     }
     UQu() {
-        var e = this.ParentEntity.GetComponent(15)?.Config;
-        if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e.RelativeId
+        var e = this.ParentEntity.GetComponent(15)
+            ?.Config;
+        if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e
+            .RelativeId
     }
     UpdateLevelPlayState() {
         var t = this.UQu();
@@ -49,7 +53,9 @@ class MarkGamePlayStateComponent extends MapComponent_1.MapComponent {
                         e = 1
                 }
                 var t = this.ParentEntity.GetComponent(10);
-                t.GamePlayState !== e && (t.GamePlayState = e, t = this.ParentEntity.GetComponent(15)?.Config?.MarkId) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, t)
+                t.GamePlayState !== e && (t.GamePlayState = e, t = this.ParentEntity.GetComponent(15)
+                    ?.Config?.MarkId) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .LevelPlayMarkGamePlayStateUpdate, t)
             }
         }
     }

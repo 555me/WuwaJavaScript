@@ -11,10 +11,12 @@ class BlackBoardEntityId {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsBlackBoardEntityId(t, i) {
-        return (i || new BlackBoardEntityId).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new BlackBoardEntityId)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBlackBoardEntityId(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new BlackBoardEntityId).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new BlackBoardEntityId)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class BlackBoardEntityId {
         return t.endObject()
     }
     static createBlackBoardEntityId(t, i, a, r) {
-        return BlackBoardEntityId.startBlackBoardEntityId(t), BlackBoardEntityId.addType(t, i), BlackBoardEntityId.addKey(t, a), BlackBoardEntityId.addEntityId(t, r), BlackBoardEntityId.endBlackBoardEntityId(t)
+        return BlackBoardEntityId.startBlackBoardEntityId(t), BlackBoardEntityId.addType(t, i), BlackBoardEntityId
+            .addKey(t, a), BlackBoardEntityId.addEntityId(t, r), BlackBoardEntityId.endBlackBoardEntityId(t)
     }
 }
 exports.BlackBoardEntityId = BlackBoardEntityId;

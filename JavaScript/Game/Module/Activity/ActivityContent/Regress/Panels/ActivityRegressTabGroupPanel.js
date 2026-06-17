@@ -6,17 +6,20 @@ const TabComponent_1 = require("../../../../Common/TabComponent/TabComponent"),
     ActivityRegressTabSwitchItemPanel_1 = require("./ActivityRegressTabSwitchItemPanel");
 class ActivityRegressTabGroupPanel {
     constructor(t, s, e) {
-        this.TabLayout = t, this.TabItem = s, this.TabCallBack = e, this._He = void 0, this.Gda = void 0, this.fqe = (t, s) => {
-            return new ActivityRegressTabSwitchItemPanel_1.ActivityRegressTabSwitchItemPanel
-        }, this.pqe = t => {
-            this.TabCallBack?.(t)
-        }
+        this.TabLayout = t, this.TabItem = s, this.TabCallBack = e, this._He = void 0, this.Gda = void 0, this.fqe =
+            (t, s) => {
+                return new ActivityRegressTabSwitchItemPanel_1.ActivityRegressTabSwitchItemPanel
+            }, this.pqe = t => {
+                this.TabCallBack?.(t)
+            }
     }
     Init() {
-        this._He = new TabComponent_1.TabComponent(this.TabLayout.GetRootComponent(), this.fqe, this.pqe, this.TabItem)
+        this._He = new TabComponent_1.TabComponent(this.TabLayout.GetRootComponent(), this.fqe, this.pqe, this
+            .TabItem)
     }
     RefreshByData(t, s) {
-        0 < (this.Gda = t).length && this.CHe(s)
+        0 < (this.Gda = t)
+            .length && this.CHe(s)
     }
     CHe(t) {
         var s = this.Gda.length;

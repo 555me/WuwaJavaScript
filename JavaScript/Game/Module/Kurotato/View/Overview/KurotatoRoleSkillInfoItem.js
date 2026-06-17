@@ -13,7 +13,8 @@ class KurotatoRoleSkillInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, r, t) {
         e = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(e.AttrId);
-        this.GetText(0).SetText(e.Desc)
+        this.GetText(0)
+            .SetText(e.Desc)
     }
 }
 exports.KurotatoRoleSkillInfoItem = KurotatoRoleSkillInfoItem;

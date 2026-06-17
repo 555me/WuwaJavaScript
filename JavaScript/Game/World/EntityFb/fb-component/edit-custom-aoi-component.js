@@ -11,10 +11,12 @@ class EditCustomAoiComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEditCustomAoiComponent(t, i) {
-        return (i || new EditCustomAoiComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EditCustomAoiComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEditCustomAoiComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EditCustomAoiComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EditCustomAoiComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class EditCustomAoiComponent {
     }
     entitiesArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startEditCustomAoiComponent(t) {
         t.startObject(2)
@@ -53,7 +57,8 @@ class EditCustomAoiComponent {
         return t.endObject()
     }
     static createEditCustomAoiComponent(t, i, s) {
-        return EditCustomAoiComponent.startEditCustomAoiComponent(t), EditCustomAoiComponent.addDisabled(t, i), EditCustomAoiComponent.addEntities(t, s), EditCustomAoiComponent.endEditCustomAoiComponent(t)
+        return EditCustomAoiComponent.startEditCustomAoiComponent(t), EditCustomAoiComponent.addDisabled(t, i),
+            EditCustomAoiComponent.addEntities(t, s), EditCustomAoiComponent.endEditCustomAoiComponent(t)
     }
 }
 exports.EditCustomAoiComponent = EditCustomAoiComponent;

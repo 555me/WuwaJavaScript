@@ -15,19 +15,23 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RegionalTerminalDefine_1 = require("./RegionalTerminalDefine");
 class RegionalTerminalModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.GroupDataMap = new Map, this.GameplayDataMap = new Map, this.G1g = new Map, this.F1g = 0, this.N1g = new Map, this.V1g = !1, this.Kvg = new Set, this.eJm = {
-            [0]: RegionalTerminalActivityData_1.RegionalTerminalActivityData,
-            1: RegionalTerminalFunctionData_1.RegionalTerminalFunctionData
-        }, this.tJm = [], this.VNf = new Map, this.WNf = void 0, this.SortGameplayData = (e, t) => {
-            var i = this.IsGameplayPin(e.Id);
-            return i !== this.IsGameplayPin(t.Id) || (i = !e.GetLockState()) != !t.GetLockState() ? i ? -1 : 1 : e.SortId !== t.SortId ? t.SortId - e.SortId : t.Id - e.Id
-        }
+        super(...arguments), this.GroupDataMap = new Map, this.GameplayDataMap = new Map, this.G1g = new Map,
+            this.F1g = 0, this.N1g = new Map, this.V1g = !1, this.Kvg = new Set, this.eJm = {
+                [0]: RegionalTerminalActivityData_1.RegionalTerminalActivityData,
+                1: RegionalTerminalFunctionData_1.RegionalTerminalFunctionData
+            }, this.tJm = [], this.VNf = new Map, this.WNf = void 0, this.SortGameplayData = (e, t) => {
+                var i = this.IsGameplayPin(e.Id);
+                return i !== this.IsGameplayPin(t.Id) || (i = !e.GetLockState()) != !t.GetLockState() ? i ? -1 :
+                    1 : e.SortId !== t.SortId ? t.SortId - e.SortId : t.Id - e.Id
+            }
     }
     get CurrentAreaMapGroupId() {
         return this.F1g
     }
     set CurrentAreaMapGroupId(e) {
-        this.F1g !== (this.F1g = e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 37, "[RegionalTerminal] CurrentAreaMapGroupIdChanged", ["CurrentAreaMapGroupId", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AreaMapGroupIdChanged))
+        this.F1g !== (this.F1g = e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 37,
+                "[RegionalTerminal] CurrentAreaMapGroupIdChanged", ["CurrentAreaMapGroupId", e]),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AreaMapGroupIdChanged))
     }
     get CurrentUnlockAreaMapGroupId() {
         return this.Kvg.has(this.F1g) ? this.F1g : 0
@@ -39,7 +43,8 @@ class RegionalTerminalModel extends ModelBase_1.ModelBase {
             if (!e) {
                 var i = ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAreaTerminalGroup(r.GroupId);
                 if (!i) continue;
-                (e = new RegionalTerminalDefine_1.RegionalTerminalGroupData).GroupId = r.GroupId, e.SortId = i.SortId, this.GroupDataMap.set(r.GroupId, e)
+                (e = new RegionalTerminalDefine_1.RegionalTerminalGroupData)
+                .GroupId = r.GroupId, e.SortId = i.SortId, this.GroupDataMap.set(r.GroupId, e)
             }
             e.GameplayDataList.push(t)
         }
@@ -50,7 +55,8 @@ class RegionalTerminalModel extends ModelBase_1.ModelBase {
     }
     iJm(e) {
         var t = new this.eJm[e.GamePlayType];
-        t.Id = e.Id, t.GameplayId = e.GamePlayId, t.SortId = e.SortId, t.GroupId = e.GroupId, this.GameplayDataMap.set(e.Id, t);
+        t.Id = e.Id, t.GameplayId = e.GamePlayId, t.SortId = e.SortId, t.GroupId = e.GroupId, this
+            .GameplayDataMap.set(e.Id, t);
         for (const r of e.AreaMapGroup) {
             var i = this.G1g.get(r) ?? [];
             i.push(e.Id), this.G1g.set(r, i)
@@ -67,7 +73,8 @@ class RegionalTerminalModel extends ModelBase_1.ModelBase {
             var r = this.GameplayDataMap.get(o);
             r && r.GetShowState() && i.add(r)
         }
-        return Array.from(i).sort(this.SortGameplayData)
+        return Array.from(i)
+            .sort(this.SortGameplayData)
     }
     GetAreaMapGroupIdByInstanceId(e) {
         if (!this.V1g) {
@@ -81,11 +88,14 @@ class RegionalTerminalModel extends ModelBase_1.ModelBase {
         this.Kvg.add(e)
     }
     InitGameplayPin(e) {
-        this.tJm = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 37, "[RegionalTerminal] 初始化终端信息", ["PinnedIdList", e])
+        this.tJm = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 37, "[RegionalTerminal] 初始化终端信息", [
+            "PinnedIdList", e
+        ])
     }
     UpdateGameplayPin(e, t) {
         var i = this.tJm.indexOf(e);
-        t ? -1 === i && this.tJm.push(e) : -1 !== i && this.tJm.splice(i, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RegionalTerminalGameplayPinUpdate, e, t)
+        t ? -1 === i && this.tJm.push(e) : -1 !== i && this.tJm.splice(i, 1), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.RegionalTerminalGameplayPinUpdate, e, t)
     }
     IsGameplayPin(e) {
         return this.tJm.includes(e)
@@ -99,22 +109,26 @@ class RegionalTerminalModel extends ModelBase_1.ModelBase {
         }, RegionalTerminalDefine_1.PIN_CD_TIME)
     }
     ClearPinCdTimer() {
-        this.WNf && TimerSystem_1.GameplayTimerSystem.Has(this.WNf) && TimerSystem_1.GameplayTimerSystem.Remove(this.WNf), this.WNf = void 0
+        this.WNf && TimerSystem_1.GameplayTimerSystem.Has(this.WNf) && TimerSystem_1.GameplayTimerSystem.Remove(
+            this.WNf), this.WNf = void 0
     }
     get IsInPinCd() {
         return void 0 !== this.WNf
     }
     get BarFoldState() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RegionalTerminalBarFoldState, !1) ?? !1
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RegionalTerminalBarFoldState, !1) ?? !1
     }
     set BarFoldState(e) {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RegionalTerminalBarFoldState, e)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RegionalTerminalBarFoldState, e)
     }
     UpdateFuncIdConditionFinishedState(e, t) {
         this.VNf.set(e, t)
     }
     GetFuncIdConditionFinishedState(e, t) {
-        return this.VNf.get(e)?.includes(t) ?? !1
+        return this.VNf.get(e)
+            ?.includes(t) ?? !1
     }
 }
 exports.RegionalTerminalModel = RegionalTerminalModel;

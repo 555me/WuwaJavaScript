@@ -9,7 +9,8 @@ class Theme26UnlockTipView extends UiViewBase_1.UiViewBase {
         this.CloseMe()
     }
     GetExtraResourceId(e) {
-        return ActivityLongShanController_1.ActivityLongShanController.GetActivityUiConfig(e.Id).OpenTipId
+        return ActivityLongShanController_1.ActivityLongShanController.GetActivityUiConfig(e.Id)
+            .OpenTipId
     }
 }
 exports.Theme26UnlockTipView = Theme26UnlockTipView;

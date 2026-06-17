@@ -6,7 +6,8 @@ const ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     PhantomArenaBattleDialog_1 = require("../../Dialog/PhantomArenaBattleDialog");
 class PhantomArenaBattleDetailsViewProxy {
     constructor() {
-        this.Yzt = void 0, this.Nj1 = new Map, this.Vj1 = new Map, this.DialogManager = new PhantomArenaBattleDialog_1.PhantomArenaBattleDialog, this.aqu = !1
+        this.Yzt = void 0, this.Nj1 = new Map, this.Vj1 = new Map, this.DialogManager =
+            new PhantomArenaBattleDialog_1.PhantomArenaBattleDialog, this.aqu = !1
     }
     RegisterView(t) {
         this.Yzt = t

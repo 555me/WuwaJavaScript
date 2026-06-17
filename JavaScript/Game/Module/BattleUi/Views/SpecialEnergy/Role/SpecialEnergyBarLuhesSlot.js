@@ -8,7 +8,11 @@ class SpecialEnergyBarLuhesSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarS
         super(...arguments), this.UIC = !1
     }
     SwitchKeyItem(t) {
-        t && (this.Config = t, this.KeyItem?.SetConfig(t), this.AttributeId = t.AttributeId, this.MaxAttributeId = t.MaxAttributeId, this.RemoveEvents(), this.AddEvents(), this.OnAttributeChanged(), this.ClearAllTagCountChangedCallback(), this.InitKeyEnableTag(), this.KeyItem?.SwitchToKeyInfoList(t.KeyInfoList), this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), !1))
+        t && (this.Config = t, this.KeyItem?.SetConfig(t), this.AttributeId = t.AttributeId, this
+            .MaxAttributeId = t.MaxAttributeId, this.RemoveEvents(), this.AddEvents(), this
+            .OnAttributeChanged(), this.ClearAllTagCountChangedCallback(), this.InitKeyEnableTag(), this
+            .KeyItem?.SwitchToKeyInfoList(t.KeyInfoList), this.KeyItem?.RefreshKeyEnable(this
+            .GetKeyEnable(), !1))
     }
     SetBarState(t = !1) {
         this.UIC = t, this.RefreshBarPercent()
@@ -16,7 +20,8 @@ class SpecialEnergyBarLuhesSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarS
     RefreshBarPercent(t = !1) {
         var s = this.PercentMachine.GetCurPercent(),
             e = this.GetKeyEnable();
-        for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].UpdatePercent(s * this.SlotNum - t, this.UIC);
+        for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].UpdatePercent(s * this.SlotNum -
+            t, this.UIC);
         this.KeyItem?.RefreshKeyEnable(e, t)
     }
 }

@@ -34,8 +34,10 @@ class ResDownLoadMeOutOfMemoryView extends UiViewBase_1.UiViewBase {
     }
     Og() {
         var e = Number(VideoResUpdate_1.VideoResUpdate.GetVideoResSize(5)),
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "DownLoadText_NeedSpace", HotFixManager_1.HotFixManager.ByteConverter(e)), VideoResUpdate_1.VideoResUpdate.GetFreeSpace());
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "DownLoadText_LeftSpace", `<color=#c25757>${HotFixManager_1.HotFixManager.ByteConverter(e)}</color>`)
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "DownLoadText_NeedSpace", HotFixManager_1
+                .HotFixManager.ByteConverter(e)), VideoResUpdate_1.VideoResUpdate.GetFreeSpace());
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "DownLoadText_LeftSpace",
+            `<color=#c25757>${HotFixManager_1.HotFixManager.ByteConverter(e)}</color>`)
     }
 }
 exports.ResDownLoadMeOutOfMemoryView = ResDownLoadMeOutOfMemoryView;

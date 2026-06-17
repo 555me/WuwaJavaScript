@@ -12,10 +12,12 @@ class EntityScanFunction {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsEntityScanFunction(t, n) {
-        return (n || new EntityScanFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new EntityScanFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityScanFunction(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new EntityScanFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new EntityScanFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     scanId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class EntityScanFunction {
     }
     traceEffect(t) {
         var n = this.bb.__offset(this.bb_pos, 8);
-        return n ? (t || new scan_trace_effect_js_1.ScanTraceEffect).__init(this.bb.__indirect(this.bb_pos + n), this.bb) : void 0
+        return n ? (t || new scan_trace_effect_js_1.ScanTraceEffect)
+            .__init(this.bb.__indirect(this.bb_pos + n), this.bb) : void 0
     }
     static startEntityScanFunction(t) {
         t.startObject(3)

@@ -24,11 +24,16 @@ class PhotographSetupBase extends UiPanelBase_1.UiPanelBase {
         return this.SetupConfig
     }
     IsPhotoSetupRedDotVisible() {
-        return !!this.SetupConfig?.IsShowRedDot && !ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_Photography).Has(this.SetupConfig.Id)
+        return !!this.SetupConfig?.IsShowRedDot && !ModelManager_1.ModelManager.ServerStorageModel.Get(
+                Protocol_1.Aki.Protocol.Wjg.Proto_Photography)
+            .Has(this.SetupConfig.Id)
     }
     MarkPhotoSetupRedDotAsRead(e) {
         var t;
-        !this.SetupConfig?.IsShowRedDot || (t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_Photography)).Has(this.SetupConfig.Id) || (t.Add(this.SetupConfig.Id), e(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotPhotoSetup))
+        !this.SetupConfig?.IsShowRedDot || (t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1
+                .Aki.Protocol.Wjg.Proto_Photography))
+            .Has(this.SetupConfig.Id) || (t.Add(this.SetupConfig.Id), e(), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.RedDotPhotoSetup))
     }
 }
 exports.PhotographSetupBase = PhotographSetupBase;

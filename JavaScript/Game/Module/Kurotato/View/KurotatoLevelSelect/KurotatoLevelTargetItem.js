@@ -21,7 +21,10 @@ class KurotatoLevelTargetItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(t, e, r) {
         var s = this.GetText(0);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(s, t.Text), s?.SetChangeColor(t.IsFinish, s.changeColor), this.GetItem(1)?.SetUIActive(!t.IsEndless && t.IsFinish), this.GetItem(2)?.SetUIActive(!t.IsEndless && !t.IsFinish)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(s, t.Text), s?.SetChangeColor(t.IsFinish, s.changeColor), this
+            .GetItem(1)
+            ?.SetUIActive(!t.IsEndless && t.IsFinish), this.GetItem(2)
+            ?.SetUIActive(!t.IsEndless && !t.IsFinish)
     }
 }
 exports.KurotatoLevelTargetItem = KurotatoLevelTargetItem;

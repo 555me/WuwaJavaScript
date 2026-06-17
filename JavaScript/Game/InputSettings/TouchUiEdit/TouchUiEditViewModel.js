@@ -40,5 +40,6 @@ class TouchUiEditViewModel {
             t(e)
         })
     }
-}(exports.TouchUiEditViewModel = TouchUiEditViewModel).UVi = void 0, TouchUiEditViewModel.xTt = void 0, TouchUiEditViewModel.mgt = new Map, TouchUiEditViewModel.wQu = [];
+}(exports.TouchUiEditViewModel = TouchUiEditViewModel)
+.UVi = void 0, TouchUiEditViewModel.xTt = void 0, TouchUiEditViewModel.mgt = new Map, TouchUiEditViewModel.wQu = [];
 //# sourceMappingURL=TouchUiEditViewModel.js.map

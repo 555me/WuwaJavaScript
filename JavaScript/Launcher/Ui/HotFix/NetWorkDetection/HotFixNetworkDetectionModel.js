@@ -13,11 +13,14 @@ class HotFixNetworkDetectionModel {
     static GetLoginServersByClientRegion() {
         if (!this.Eml) {
             var e = BaseConfigController_1.BaseConfigController.GetLoginServers();
-            if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().BlockServerArea()) {
+            if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+                .BlockServerArea()) {
                 this.Eml = new Array;
-                var t, r = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetSdkCountry();
+                var t, r = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+                    .GetSdkCountry();
                 LauncherLog_1.LauncherLog.Info("锁区", ["currentCountryCode", r]);
-                for (const o of e) o.Region && (t = LauncherConfigLib_1.LauncherConfigLib.GetServerLimitConfig(o.Region)) && r && t.CountryCodes.includes(r) && this.Eml.push(o);
+                for (const o of e) o.Region && (t = LauncherConfigLib_1.LauncherConfigLib.GetServerLimitConfig(o
+                    .Region)) && r && t.CountryCodes.includes(r) && this.Eml.push(o);
                 if (0 === this.Eml.length)
                     for (const i of e)
                         if (i.Region === SEASERVER) {
@@ -52,7 +55,8 @@ class HotFixNetworkDetectionModel {
         return e
     }
     static NeedInterruptDetectionDoubleCheckTips() {
-        return Date.now() * LauncherNetworkDetectionDefine_1.MS_TO_SECONDS - this.xic >= LauncherNetworkDetectionDefine_1.DOUBLE_CHECK_INTERVAL
+        return Date.now() * LauncherNetworkDetectionDefine_1.MS_TO_SECONDS - this.xic >=
+            LauncherNetworkDetectionDefine_1.DOUBLE_CHECK_INTERVAL
     }
     static ConfirmInterruptDetection() {
         var e = Date.now() * LauncherNetworkDetectionDefine_1.MS_TO_SECONDS;
@@ -66,5 +70,7 @@ class HotFixNetworkDetectionModel {
         for (const r of e) void 0 !== r.ErrorCodeText && "" !== r.ErrorCodeText && t.push(r.ErrorCodeText);
         return t.join("\n")
     }
-}(exports.HotFixNetworkDetectionModel = HotFixNetworkDetectionModel).Eml = void 0, HotFixNetworkDetectionModel.CurrentUiSelectSeverData = void 0, HotFixNetworkDetectionModel.CurrentSelectServerData = void 0, HotFixNetworkDetectionModel.xic = 0;
+}(exports.HotFixNetworkDetectionModel = HotFixNetworkDetectionModel)
+.Eml = void 0, HotFixNetworkDetectionModel.CurrentUiSelectSeverData = void 0, HotFixNetworkDetectionModel
+    .CurrentSelectServerData = void 0, HotFixNetworkDetectionModel.xic = 0;
 //# sourceMappingURL=HotFixNetworkDetectionModel.js.map

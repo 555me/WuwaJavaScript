@@ -11,7 +11,10 @@ class SkipTaskWorldMap extends SkipTask_1.SkipTask {
     OnRun(r, e) {
         var a, r = Number(r),
             e = Number(e);
-        UiManager_1.UiManager.IsViewShow("WorldMapView") && (a = ModelManager_1.ModelManager.WorldMapModel).CurrentFocalMarkType === r && a.CurrentFocalMarkId === e ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("IsInView") : WorldMapController_1.WorldMapController.FocalMarkItem(r, e), this.Finish()
+        UiManager_1.UiManager.IsViewShow("WorldMapView") && (a = ModelManager_1.ModelManager.WorldMapModel)
+            .CurrentFocalMarkType === r && a.CurrentFocalMarkId === e ? ControllerHolder_1.ControllerHolder
+            .GenericPromptController.ShowPromptByCode("IsInView") : WorldMapController_1.WorldMapController
+            .FocalMarkItem(r, e), this.Finish()
     }
 }
 exports.SkipTaskWorldMap = SkipTaskWorldMap;

@@ -11,10 +11,12 @@ class ImmediateStartCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsImmediateStartCondition(t, i) {
-        return (i || new ImmediateStartCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ImmediateStartCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsImmediateStartCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ImmediateStartCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ImmediateStartCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ImmediateStartCondition {
         return t.endObject()
     }
     static createImmediateStartCondition(t, i) {
-        return ImmediateStartCondition.startImmediateStartCondition(t), ImmediateStartCondition.addType(t, i), ImmediateStartCondition.endImmediateStartCondition(t)
+        return ImmediateStartCondition.startImmediateStartCondition(t), ImmediateStartCondition.addType(t, i),
+            ImmediateStartCondition.endImmediateStartCondition(t)
     }
 }
 exports.ImmediateStartCondition = ImmediateStartCondition;

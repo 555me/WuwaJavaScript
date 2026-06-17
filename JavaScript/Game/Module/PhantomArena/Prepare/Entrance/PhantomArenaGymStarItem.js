@@ -12,7 +12,9 @@ class GymStarItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, r) {
-        this.GetSprite(0).SetUIActive(!0), this.GetSprite(1).SetUIActive(2 === e.State)
+        this.GetSprite(0)
+            .SetUIActive(!0), this.GetSprite(1)
+            .SetUIActive(2 === e.State)
     }
     OnSelected(e) {}
     OnDeselected(e) {}

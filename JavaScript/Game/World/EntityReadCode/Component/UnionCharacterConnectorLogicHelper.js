@@ -6,10 +6,12 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbCharacterConnectorRange_1 = require("./FbCharacterConnectorRange");
 class UnionCharacterConnectorLogicHelper {
     static GetUnionCharacterConnectorLogicObject(e) {
-        if (e === fb_component_1.UnionCharacterConnectorLogic.CharacterConnectorRange) return new fb_component_1.CharacterConnectorRange
+        if (e === fb_component_1.UnionCharacterConnectorLogic.CharacterConnectorRange) return new fb_component_1
+            .CharacterConnectorRange
     }
     static ReadUnionCharacterConnectorLogic(e, o) {
-        return void 0 !== o && e === fb_component_1.UnionCharacterConnectorLogic.CharacterConnectorRange ? FbCharacterConnectorRange_1.FbCharacterConnectorRange.Create(o) : void 0
+        return void 0 !== o && e === fb_component_1.UnionCharacterConnectorLogic.CharacterConnectorRange ?
+            FbCharacterConnectorRange_1.FbCharacterConnectorRange.Create(o) : void 0
     }
 }
 exports.UnionCharacterConnectorLogicHelper = UnionCharacterConnectorLogicHelper;

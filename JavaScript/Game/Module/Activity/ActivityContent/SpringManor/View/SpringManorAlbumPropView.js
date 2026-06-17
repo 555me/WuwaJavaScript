@@ -14,7 +14,8 @@ class SpringManorAlbumPropView extends UiViewBase_1.UiViewBase {
             this.C5t = void 0, this.CloseMe()
         }, this.nqe = () => {
             var e = this.OpenParam,
-                e = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBrochureById(e.BrochureId);
+                e = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBrochureById(e
+                    .BrochureId);
             e && (e = {
                 OpenTab: e.Type
             }, UiManager_1.UiManager.OpenView("Spring26AlbumView", e), this.CloseMe())
@@ -39,8 +40,16 @@ class SpringManorAlbumPropView extends UiViewBase_1.UiViewBase {
     Og() {
         var e, i = this.OpenParam,
             r = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBrochureById(i.BrochureId),
-            r = (r && (0 === (r = r.Type) ? (this.GetText(2)?.ShowTextNew("PrefabTextItem_1493464652_Text"), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_AlbumPropIcon01"), this.SetTextureByPath(e, this.GetTexture(1))) : 1 === r && (this.GetText(2)?.ShowTextNew("PrefabTextItem_3103733560_Text"), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_AlbumPropIcon00"), this.SetTextureByPath(e, this.GetTexture(1)))), ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBookItemById(i.ConfigId));
-        r && this.GetText(3)?.ShowTextNew(r?.DescriptionTitle)
+            r = (r && (0 === (r = r.Type) ? (this.GetText(2)
+                    ?.ShowTextNew("PrefabTextItem_1493464652_Text"), e = ConfigManager_1.ConfigManager
+                    .UiResourceConfig.GetResourcePath("T_AlbumPropIcon01"), this.SetTextureByPath(e, this
+                        .GetTexture(1))) : 1 === r && (this.GetText(2)
+                    ?.ShowTextNew("PrefabTextItem_3103733560_Text"), e = ConfigManager_1.ConfigManager
+                    .UiResourceConfig.GetResourcePath("T_AlbumPropIcon00"), this.SetTextureByPath(e, this
+                        .GetTexture(1)))), ConfigManager_1.ConfigManager.SpringManorConfig
+                ?.GetSpringManorBookItemById(i.ConfigId));
+        r && this.GetText(3)
+            ?.ShowTextNew(r?.DescriptionTitle)
     }
     Dyg() {
         this.C5t?.Valid() && (TimerSystem_1.TimerSystem.Remove(this.C5t), this.C5t = void 0)

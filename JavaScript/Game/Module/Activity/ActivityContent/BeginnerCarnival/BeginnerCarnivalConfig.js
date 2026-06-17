@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.BeginnerCarnivalConfig = void 0;
-const NewbieCarnivalParamByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/NewbieCarnivalParamByActivityId"),
+const NewbieCarnivalParamByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/NewbieCarnivalParamByActivityId"),
     NewbieCarnivalRoleByRoleId_1 = require("../../../../../Core/Define/ConfigQuery/NewbieCarnivalRoleByRoleId"),
     NewbieCarnivalTaskByTaskId_1 = require("../../../../../Core/Define/ConfigQuery/NewbieCarnivalTaskByTaskId"),
     NewbieCarnivalTaskByTaskType_1 = require("../../../../../Core/Define/ConfigQuery/NewbieCarnivalTaskByTaskType"),

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.ChatRowDynamicItemInSide = exports.ChatRowDynamicItemSize = exports.ChatRowDynamicItem = exports.ChatRowLoopItem = exports.ChatRowItem = void 0;
+        value: !0
+    }), exports.ChatRowDynamicItemInSide = exports.ChatRowDynamicItemSize = exports.ChatRowDynamicItem = exports
+    .ChatRowLoopItem = exports.ChatRowItem = void 0;
 const UE = require("ue"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
@@ -39,12 +40,19 @@ class ChatRowItem extends BattleChildView_1.BattleChildView {
             if (!l) return;
             o = o.GetFriendById(l);
             if (!o) return;
-            _ = `<color=#e5d5a1>[${_=o.PlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(r, "Text_FriendTag_Text"), t?.SetUIActive(!0), a?.SetUIActive(!1)
+            _ = `<color=#e5d5a1>[${_=o.PlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(r,
+                "Text_FriendTag_Text"), t?.SetUIActive(!0), a?.SetUIActive(!1)
         } else {
-            l = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(T)?.PlayerNumber;
-            _ = `<color=#aadcef>[${l}P][${_=e.SenderPlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(r, "Text_TeamTag_Text"), t?.SetUIActive(!1), a?.SetUIActive(!0)
+            l = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(T)
+                ?.PlayerNumber;
+            _ = `<color=#aadcef>[${l}P][${_=e.SenderPlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(
+                r, "Text_TeamTag_Text"), t?.SetUIActive(!1), a?.SetUIActive(!0)
         }
-        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? s === T ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TalkToFriendWithOutTag_Text", _, n) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_FriendTalkToMeExpressionWithOutTag_Text", _, n) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TeamTalkWithoutTag_Text", _, n), i.SetUIActive(!0), i.bBestFit = !1), e.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji) {
+        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? s === T ?
+                LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TalkToFriendWithOutTag_Text", _, n) : LguiUtil_1
+                .LguiUtil.SetLocalTextNew(i, "Text_FriendTalkToMeExpressionWithOutTag_Text", _, n) : LguiUtil_1
+                .LguiUtil.SetLocalTextNew(i, "Text_TeamTalkWithoutTag_Text", _, n), i.SetUIActive(!0), i
+                .bBestFit = !1), e.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji) {
             o = Number(e.Content), l = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(o);
             let t = "";
             if (l) {
@@ -52,7 +60,11 @@ class ChatRowItem extends BattleChildView_1.BattleChildView {
                 if (!r) return;
                 t = `<texture=${r},0.3/>`
             }
-            1 === e.ContentChatRoomType ? s === T ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TalkToFriendWithOutTag_Text", _, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_FriendTalkToMeExpressionWithOutTag_Text", _, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TeamTalkWithoutTag_Text", _, t), i.SetUIActive(!0), this.GetHorizontalLayout(0)?.SetAlign(6)
+            1 === e.ContentChatRoomType ? s === T ? LguiUtil_1.LguiUtil.SetLocalTextNew(i,
+                    "Text_TalkToFriendWithOutTag_Text", _, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(i,
+                    "Text_FriendTalkToMeExpressionWithOutTag_Text", _, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(
+                    i, "Text_TeamTalkWithoutTag_Text", _, t), i.SetUIActive(!0), this.GetHorizontalLayout(0)
+                ?.SetAlign(6)
         }
     }
     Reset() {
@@ -92,12 +104,19 @@ class ChatRowLoopItem extends GridProxyAbstract_1.GridProxyAbstract {
             if (!_) return;
             T = T.GetFriendById(_);
             if (!T) return;
-            g = `<color=#e5d5a1>[${g=T.PlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(s, "Text_FriendTag_Text"), r?.SetUIActive(!0), o?.SetUIActive(!1)
+            g = `<color=#e5d5a1>[${g=T.PlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(s,
+                "Text_FriendTag_Text"), r?.SetUIActive(!0), o?.SetUIActive(!1)
         } else {
-            _ = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(n)?.PlayerNumber;
-            g = `<color=#aadcef>[${_}P][${g=e.SenderPlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(s, "Text_TeamTag_Text"), r?.SetUIActive(!1), o?.SetUIActive(!0)
+            _ = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(n)
+                ?.PlayerNumber;
+            g = `<color=#aadcef>[${_}P][${g=e.SenderPlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(
+                s, "Text_TeamTag_Text"), r?.SetUIActive(!1), o?.SetUIActive(!0)
         }
-        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? l === n ? LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_TalkToFriendWithOutTag_Text", g, u) : LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_FriendTalkToMeExpressionWithOutTag_Text", g, u) : LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_TeamTalkWithoutTag_Text", g, u), a.SetUIActive(!0), a.bBestFit = !1), e.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji) {
+        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? l === n ?
+                LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_TalkToFriendWithOutTag_Text", g, u) : LguiUtil_1
+                .LguiUtil.SetLocalTextNew(a, "Text_FriendTalkToMeExpressionWithOutTag_Text", g, u) : LguiUtil_1
+                .LguiUtil.SetLocalTextNew(a, "Text_TeamTalkWithoutTag_Text", g, u), a.SetUIActive(!0), a
+                .bBestFit = !1), e.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji) {
             T = Number(e.Content), _ = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(T);
             let t = "";
             if (_) {
@@ -105,7 +124,11 @@ class ChatRowLoopItem extends GridProxyAbstract_1.GridProxyAbstract {
                 if (!s) return;
                 t = `<texture=${s},0.3/>`
             }
-            1 === e.ContentChatRoomType ? l === n ? LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_TalkToFriendWithOutTag_Text", g, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_FriendTalkToMeExpressionWithOutTag_Text", g, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Text_TeamTalkWithoutTag_Text", g, t), a.SetUIActive(!0), this.GetHorizontalLayout(0)?.SetAlign(6)
+            1 === e.ContentChatRoomType ? l === n ? LguiUtil_1.LguiUtil.SetLocalTextNew(a,
+                    "Text_TalkToFriendWithOutTag_Text", g, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(a,
+                    "Text_FriendTalkToMeExpressionWithOutTag_Text", g, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(
+                    a, "Text_TeamTalkWithoutTag_Text", g, t), a.SetUIActive(!0), this.GetHorizontalLayout(0)
+                ?.SetAlign(6)
         }
     }
     GetChatRowData() {
@@ -124,7 +147,8 @@ class ChatRowDynamicItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     GetUsingItem(t) {
-        return this.GetItem(1).GetOwner()
+        return this.GetItem(1)
+            .GetOwner()
     }
     Update(t, e) {
         this.JAg?.Update(t, e)
@@ -133,7 +157,8 @@ class ChatRowDynamicItem extends UiPanelBase_1.UiPanelBase {
         await super.CreateByActorAsync(t.GetOwner(), void 0, !0), await this.WZt()
     }
     async WZt() {
-        this.JAg = new ChatRowDynamicItemInSide, await this.JAg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.JAg = new ChatRowDynamicItemInSide, await this.JAg.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner())
     }
     ClearItem() {
         this.Destroy()
@@ -148,8 +173,10 @@ class ChatRowDynamicItemSize extends UiPanelBase_1.UiPanelBase {
         ]
     }
     GetItemSize(t) {
-        var e = this.GetItem(1).GetWidth(),
-            i = this.GetItem(1).GetHeight();
+        var e = this.GetItem(1)
+            .GetWidth(),
+            i = this.GetItem(1)
+            .GetHeight();
         return new UE.Vector2D(e, i)
     }
     async Init(t) {
@@ -183,12 +210,20 @@ class ChatRowDynamicItemInSide extends UiPanelBase_1.UiPanelBase {
             if (!n) return;
             s = s.GetFriendById(n);
             if (!s) return;
-            u = `<color=#e5d5a1>[${u=s.PlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(o, "Text_FriendTag_Text"), a?.SetUIActive(!0), r?.SetUIActive(!1)
+            u = `<color=#e5d5a1>[${u=s.PlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(o,
+                "Text_FriendTag_Text"), a?.SetUIActive(!0), r?.SetUIActive(!1)
         } else {
-            const t = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(l)?.PlayerNumber;
-            u = `<color=#aadcef>[${t}P][${u=e.SenderPlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(o, "Text_TeamTag_Text"), a?.SetUIActive(!1), r?.SetUIActive(!0)
+            const t = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(l)
+                ?.PlayerNumber;
+            u = `<color=#aadcef>[${t}P][${u=e.SenderPlayerName}]</color>`, LguiUtil_1.LguiUtil.SetLocalTextNew(
+                o, "Text_TeamTag_Text"), a?.SetUIActive(!1), r?.SetUIActive(!0)
         }
-        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? T === l ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TalkToFriendWithOutTag_Text", u, _) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_FriendTalkToMeExpressionWithOutTag_Text", u, _) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TeamTalkWithoutTag_Text", u, _), i.SetUIActive(!0), i.bBestFit = !1, this.GetHorizontalLayout(0)?.SetAlign(0)), e.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji) {
+        if (e.ContentType === Protocol_1.Aki.Protocol.p8n.DIs && (1 === e.ContentChatRoomType ? T === l ?
+                LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TalkToFriendWithOutTag_Text", u, _) : LguiUtil_1
+                .LguiUtil.SetLocalTextNew(i, "Text_FriendTalkToMeExpressionWithOutTag_Text", u, _) : LguiUtil_1
+                .LguiUtil.SetLocalTextNew(i, "Text_TeamTalkWithoutTag_Text", u, _), i.SetUIActive(!0), i
+                .bBestFit = !1, this.GetHorizontalLayout(0)
+                ?.SetAlign(0)), e.ContentType === Protocol_1.Aki.Protocol.p8n.Proto_Emoji) {
             n = Number(e.Content), s = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(n);
             let t = "";
             if (s) {
@@ -196,7 +231,11 @@ class ChatRowDynamicItemInSide extends UiPanelBase_1.UiPanelBase {
                 if (!o) return;
                 t = `<texture=${o},0.3/>`
             }
-            1 === e.ContentChatRoomType ? T === l ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TalkToFriendWithOutTag_Text", u, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_FriendTalkToMeExpressionWithOutTag_Text", u, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_TeamTalkWithoutTag_Text", u, t), i.SetUIActive(!0), this.GetHorizontalLayout(0)?.SetAlign(6)
+            1 === e.ContentChatRoomType ? T === l ? LguiUtil_1.LguiUtil.SetLocalTextNew(i,
+                    "Text_TalkToFriendWithOutTag_Text", u, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(i,
+                    "Text_FriendTalkToMeExpressionWithOutTag_Text", u, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(
+                    i, "Text_TeamTalkWithoutTag_Text", u, t), i.SetUIActive(!0), this.GetHorizontalLayout(0)
+                ?.SetAlign(6)
         }
     }
 }

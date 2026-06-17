@@ -14,7 +14,8 @@ class MapMoraleWarnItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdateTitle(e) {
-        this.GetText(0)?.ShowTextNew(e)
+        this.GetText(0)
+            ?.ShowTextNew(e)
     }
 }
 exports.MapMoraleWarnItem = MapMoraleWarnItem;

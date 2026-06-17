@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbPointAkEvent = void 0;
 class FbPointAkEvent {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.F8h = !1, this.N8h = void 0, this.V8h = !1, this.j8h = !1, this.NP_ = !1, this.VP_ = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.F8h = !1, this.N8h = void 0, this.V8h = !1,
+            this.j8h = !1, this.NP_ = !1, this.VP_ = !1
     }
     static Create(t) {
         if (t) return new FbPointAkEvent(t)

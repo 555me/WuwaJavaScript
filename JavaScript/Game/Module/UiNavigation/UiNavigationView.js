@@ -21,7 +21,8 @@ class UiNavigationView extends UiPanelBase_1.UiPanelBase {
         this.RootItem?.IsValid() && this.SetActive(!1)
     }
     Fq() {
-        this.ViewName = this.GetRootItem().GetDisplayName()
+        this.ViewName = this.GetRootItem()
+            .GetDisplayName()
     }
 }
 exports.UiNavigationView = UiNavigationView;

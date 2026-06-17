@@ -13,7 +13,9 @@ class ActivitySevenDaySignData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.B3e = void 0, this.sq0 = !1
     }
     PhraseEx(t) {
-        this.B3e = t.Ops.pps, this.sq0 = t.Ops.SP0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[ActivitySevenDaySign][Phrase]签到活动签到状态打印", ["ActivityId", this.Id], ["SignStateList", this.B3e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Id)
+        this.B3e = t.Ops.pps, this.sq0 = t.Ops.SP0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37,
+            "[ActivitySevenDaySign][Phrase]签到活动签到状态打印", ["ActivityId", this.Id], ["SignStateList", this.B3e]
+            ), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Id)
     }
     GetExDataFinishShowState() {
         return !this.B3e.some(t => t !== Protocol_1.Aki.Protocol.zps.ovs)
@@ -24,7 +26,10 @@ class ActivitySevenDaySignData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     UpdateActivityData(t) {
-        this.B3e[t.c5n] = t.zps, this.CheckGrandRewardRefresh(t.c5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[ActivitySevenDaySign][UpdateData]签到活动签到状态改变", ["ActivityId", this.Id], ["SignIndex", t.c5n], ["SignState", t.zps], ["SignStateList", this.B3e])
+        this.B3e[t.c5n] = t.zps, this.CheckGrandRewardRefresh(t.c5n), Log_1.Log.CheckInfo() && Log_1.Log.Info(
+            "Activity", 37, "[ActivitySevenDaySign][UpdateData]签到活动签到状态改变", ["ActivityId", this.Id], [
+                "SignIndex", t.c5n
+            ], ["SignState", t.zps], ["SignStateList", this.B3e])
     }
     CheckGrandRewardRefresh(e) {
         var t = ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig?.GetActivitySignById(this.Id);
@@ -41,7 +46,8 @@ class ActivitySevenDaySignData extends ActivityData_1.ActivityBaseData {
         if (t) return [t]
     }
     GetBigRewardIcon(t) {
-        return ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig.GetActivitySignById(t)?.ImportantRewardIcon
+        return ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig.GetActivitySignById(t)
+            ?.ImportantRewardIcon
     }
     GetRewardStateByDay(t) {
         return this.B3e[t]

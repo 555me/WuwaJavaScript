@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.skipConditionCheckerMap = exports.TeleportStateConditionChecker = exports.QuestStateConditionChecker = exports.SystemFunctionConditionChecker = void 0;
+        value: !0
+    }), exports.skipConditionCheckerMap = exports.TeleportStateConditionChecker = exports.QuestStateConditionChecker =
+    exports.SystemFunctionConditionChecker = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
 class SystemFunctionConditionChecker {
     Parse(e) {
@@ -11,7 +12,8 @@ class SystemFunctionConditionChecker {
         }
     }
     Check(e) {
-        e = this.Parse(e).FunctionType;
+        e = this.Parse(e)
+            .FunctionType;
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(e)
     }
 }

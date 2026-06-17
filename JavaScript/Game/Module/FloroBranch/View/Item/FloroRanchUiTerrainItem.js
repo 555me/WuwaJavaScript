@@ -23,23 +23,31 @@ class FloroRanchUiTerrainItem extends FloroRanchUiItemBase_1.FloroRanchUiItemBas
         this.scu = t
     }
     async RefreshItem() {
-        var t = this.Entity.CheckGetComponent(2).TerrainData;
+        var t = this.Entity.CheckGetComponent(2)
+            .TerrainData;
         await this.SetTextureAsync(t.Icon, this.GetTexture(2))
     }
     GetRewardPopTransform() {
-        return this.GetRootActor().GetTransform()
+        return this.GetRootActor()
+            .GetTransform()
     }
     async PlayShowAnim() {
-        await this.RefreshItem(), this.GetTexture(2).SetUIActive(!0), this.GetSprite(1).SetUIActive(!1)
+        await this.RefreshItem(), this.GetTexture(2)
+            .SetUIActive(!0), this.GetSprite(1)
+            .SetUIActive(!1)
     }
     async PlayHideAnim() {
-        this.GetSprite(1).SetUIActive(!0), this.GetTexture(2).SetUIActive(!1), await Promise.resolve()
+        this.GetSprite(1)
+            .SetUIActive(!0), this.GetTexture(2)
+            .SetUIActive(!1), await Promise.resolve()
     }
     SetSelectState(t) {
-        this.GetExtendToggle(0)?.SetToggleState(t ? 1 : 0)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(t ? 1 : 0)
     }
     SetInteractive(t) {
-        this.GetExtendToggle(0)?.SetSelfInteractive(t)
+        this.GetExtendToggle(0)
+            ?.SetSelfInteractive(t)
     }
 }
 exports.FloroRanchUiTerrainItem = FloroRanchUiTerrainItem;

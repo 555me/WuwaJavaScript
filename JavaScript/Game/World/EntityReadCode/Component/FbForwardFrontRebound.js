@@ -14,7 +14,8 @@ class FbForwardFrontRebound {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get ReboundPoint() {
-        return this.w7h || (this.w7h = !0, this.P7h = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.reboundPoint())), this.P7h
+        return this.w7h || (this.w7h = !0, this.P7h = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .reboundPoint())), this.P7h
     }
 }
 exports.FbForwardFrontRebound = FbForwardFrontRebound;

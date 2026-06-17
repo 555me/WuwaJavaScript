@@ -19,7 +19,8 @@ class PunishReportTargetListPanel {
     }
     AddItemByKey(e) {
         var t = this.J7a.GetLayoutItemByKey(e);
-        return t || (this.J7a.AddItemToLayout([e]), (t = this.J7a.GetLayoutItemByKey(e)).SetDescTxt(""), t.SetNumTxt(""), t.SetState(0)), t
+        return t || (this.J7a.AddItemToLayout([e]), (t = this.J7a.GetLayoutItemByKey(e))
+            .SetDescTxt(""), t.SetNumTxt(""), t.SetState(0)), t
     }
     Clear() {
         this.J7a.ClearChildren()

@@ -10,7 +10,9 @@ const Log_1 = require("../../../Core/Common/Log"),
     ChatContentData_1 = require("./ChatContentData");
 class ChatRoom {
     constructor(t, e) {
-        this.ChatRoomType = 0, this.ChatContentList = [], this.eSt = -1, this.tSt = !1, this.Mne = 0, this.EarliestHistoryContentUniqueId = "", this.jFe = !1, this.LocalSaveMsgLimit = 0, this.ChatCd = 0, this.ChatRoomType = t, this.Mne = e, this.jFe = !1;
+        this.ChatRoomType = 0, this.ChatContentList = [], this.eSt = -1, this.tSt = !1, this.Mne = 0, this
+            .EarliestHistoryContentUniqueId = "", this.jFe = !1, this.LocalSaveMsgLimit = 0, this.ChatCd = 0, this
+            .ChatRoomType = t, this.Mne = e, this.jFe = !1;
         t = ConfigManager_1.ConfigManager.ChatConfig.GetChatConfig(this.Mne);
         t && (this.LocalSaveMsgLimit = t.LocalSaveMsgLimit, this.ChatCd = t.ChatCd)
     }
@@ -18,10 +20,12 @@ class ChatRoom {
         this.ChatContentList.length = 0, this.eSt = -1, this.jFe = !1
     }
     Open() {
-        this.jFe || (this.eSt = TimeUtil_1.TimeUtil.GetServerTime(), this.jFe = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, " 打开聊天室", ["uniqueId", this.GetUniqueId()]))
+        this.jFe || (this.eSt = TimeUtil_1.TimeUtil.GetServerTime(), this.jFe = !0, Log_1.Log.CheckInfo() && Log_1
+            .Log.Info("Chat", 5, " 打开聊天室", ["uniqueId", this.GetUniqueId()]))
     }
     Close() {
-        this.jFe && (this.ChatContentList.length = 0, this.eSt = -1, this.jFe = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Chat", 5, " 关闭聊天室", ["uniqueId", this.GetUniqueId()])
+        this.jFe && (this.ChatContentList.length = 0, this.eSt = -1, this.jFe = !1, Log_1.Log.CheckInfo()) && Log_1
+            .Log.Info("Chat", 5, " 关闭聊天室", ["uniqueId", this.GetUniqueId()])
     }
     GetIsOpen() {
         return this.jFe
@@ -69,7 +73,9 @@ class ChatRoom {
         t.sort((t, e) => {
             var i = t.UtcTime,
                 s = e.UtcTime;
-            return i && s ? "number" == typeof i && "number" == typeof s ? i - s : Number(MathUtils_1.MathUtils.LongToBigInt(i)) - Number(MathUtils_1.MathUtils.LongToBigInt(s)) : t.SenderUid - e.SenderUid
+            return i && s ? "number" == typeof i && "number" == typeof s ? i - s : Number(MathUtils_1
+                    .MathUtils.LongToBigInt(i)) - Number(MathUtils_1.MathUtils.LongToBigInt(s)) : t
+                .SenderUid - e.SenderUid
         }), this.EarliestHistoryContentUniqueId = t[0].MsgId;
         var i = [];
         let s = void 0;
@@ -81,9 +87,11 @@ class ChatRoom {
                 a = u.MsgId,
                 C = u.UtcTime;
             let t = 0,
-                e = (t = "number" == typeof C ? C : C ? Number(MathUtils_1.MathUtils.LongToBigInt(u.UtcTime)) : TimeUtil_1.TimeUtil.GetServerTime(), 0);
+                e = (t = "number" == typeof C ? C : C ? Number(MathUtils_1.MathUtils.LongToBigInt(u.UtcTime)) :
+                    TimeUtil_1.TimeUtil.GetServerTime(), 0);
             s && (e = s.TimeStamp);
-            C = new ChatContentData_1.ChatContentData(a, r, h, o, Protocol_1.Aki.Protocol.GFs.Proto_None, n, t, e, this.ChatRoomType, void 0, void 0);
+            C = new ChatContentData_1.ChatContentData(a, r, h, o, Protocol_1.Aki.Protocol.GFs.Proto_None, n, t, e,
+                this.ChatRoomType, void 0, void 0);
             s = C, i.push(C)
         }
         this.ChatContentList = i.concat(this.ChatContentList)

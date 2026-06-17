@@ -19,14 +19,18 @@ const UE = require("ue"),
     BossRushController_1 = require("./BossRushController");
 class BossRushSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.pyn = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.xB_ = () => {
-            ModelManager_1.ModelManager.BossRushModel.OnlyOpenRewardView = !0, BossRushController_1.BossRushController.OpenBossRushView(this.ActivityBaseData.Id)
-        }, this.lDn = () => {
-            this.BNe()
-        }, this.DFe = () => {
-            var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? BossRushController_1.BossRushController.OpenBossRushView(this.ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
-        }
+        super(...arguments), this.pyn = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this
+            .ANe = void 0, this.xB_ = () => {
+                ModelManager_1.ModelManager.BossRushModel.OnlyOpenRewardView = !0, BossRushController_1
+                    .BossRushController.OpenBossRushView(this.ActivityBaseData.Id)
+            }, this.lDn = () => {
+                this.BNe()
+            }, this.DFe = () => {
+                var i;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? BossRushController_1.BossRushController
+                    .OpenBossRushView(this.ActivityBaseData.Id) : (i = this.ActivityBaseData
+                        .GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,7 +56,12 @@ class BossRushSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, this.GetItem(1)),
             e = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, this.GetItem(2)),
             s = (this.UNe = new ActivityRewardList_1.ActivityRewardList, this.GetItem(3));
-        this.ANe = new ActivityFunctionalArea_1.ActivityFunctionalArea(this.ActivityBaseData), await Promise.all([this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.DNe.CreateThenShowByActorAsync(t.GetOwner()), this.UNe.CreateThenShowByActorAsync(e.GetOwner()), this.ANe.CreateThenShowByActorAsync(s.GetOwner())]), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.ANe.FunctionButton.SetFunction(this.DFe), this.ANe.SetRewardButtonVisible(!1)
+        this.ANe = new ActivityFunctionalArea_1.ActivityFunctionalArea(this.ActivityBaseData), await Promise
+            .all([this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.DNe.CreateThenShowByActorAsync(t
+                    .GetOwner()), this.UNe.CreateThenShowByActorAsync(e.GetOwner()), this.ANe
+                .CreateThenShowByActorAsync(s.GetOwner())
+            ]), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.ANe.FunctionButton.SetFunction(this
+                .DFe), this.ANe.SetRewardButtonVisible(!1)
     }
     OnStart() {
         this.pyn = this.ActivityBaseData
@@ -64,12 +73,14 @@ class BossRushSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this._Dn()
     }
     OnRefreshView() {
-        this.ActivityBaseData.LocalConfig && (this.Pqe(), this.mGe(), this.jqe(), this.VNe(), this.BNe(), this._Oe(), this.Eyn(), this.Qbe())
+        this.ActivityBaseData.LocalConfig && (this.Pqe(), this.mGe(), this.jqe(), this.VNe(), this.BNe(), this
+            ._Oe(), this.Eyn(), this.Qbe())
     }
     Qbe() {
         var i = this.pyn.GetFinishTaskCount(),
             t = this.pyn.GetAllTaskCount();
-        this.GetText(5).SetText(i + "/" + t)
+        this.GetText(5)
+            .SetText(i + "/" + t)
     }
     K8e() {
         RedDotController_1.RedDotController.BindRedDot("BossRushReward", this.GetItem(6), void 0, this.pyn.Id)
@@ -79,14 +90,18 @@ class BossRushSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     Eyn() {
         var i;
-        this.pyn.GetNewUnlockState() && (this.pyn.CacheNewUnlock(), (i = new DifficultUnlockTipView_1.DifficultUnlockTipsData).Text = "BossRushUnlockTips", UiManager_1.UiManager.OpenView("DifficultUnlockTipView", i))
+        this.pyn.GetNewUnlockState() && (this.pyn.CacheNewUnlock(), (i = new DifficultUnlockTipView_1
+                .DifficultUnlockTipsData)
+            .Text = "BossRushUnlockTips", UiManager_1.UiManager.OpenView("DifficultUnlockTipView", i))
     }
     _Oe() {
         var i = this.ActivityBaseData.IsUnLock();
-        this.ANe.SetPanelConditionVisible(!i), i || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id), this.ANe.FunctionButton.SetUiActive(i)
+        this.ANe.SetPanelConditionVisible(!i), i || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData
+            .ConditionGroupId, this.ActivityBaseData.Id), this.ANe.FunctionButton.SetUiActive(i)
     }
     mGe() {
-        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
+        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData
+            .GetTitle());
         var [i, t] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
     }

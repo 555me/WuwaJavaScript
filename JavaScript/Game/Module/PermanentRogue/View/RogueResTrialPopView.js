@@ -62,11 +62,19 @@ class RogueResTrialTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         const o = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         var i = i.filter(e => {
                 e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e);
-                return !ModelManager_1.ModelManager.RoleModel.IsMainRole(e) || ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(e).Gender === o
+                return !ModelManager_1.ModelManager.RoleModel.IsMainRole(e) || ConfigManager_1.ConfigManager
+                    .RoleConfig.GetMainRoleById(e)
+                    .Gender === o
             }),
             i = (this.eGe?.RefreshByData(i), UE.Color.FromHex(tabColor.get(e))),
-            i = (this.GetSprite(4)?.SetColor(i), UE.Color.FromHex(txtColor.get(e)));
-        this.GetText(1).SetColor(i), this.GetItem(6)?.SetUIActive(!1), this.GetText(5)?.SetUIActive(!1), 1 === e && (i = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTrailRemainTime(this.SeasonId), this.GetText(5)?.SetText(i)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), tabText.get(e))
+            i = (this.GetSprite(4)
+                ?.SetColor(i), UE.Color.FromHex(txtColor.get(e)));
+        this.GetText(1)
+            .SetColor(i), this.GetItem(6)
+            ?.SetUIActive(!1), this.GetText(5)
+            ?.SetUIActive(!1), 1 === e && (i = ModelManager_1.ModelManager.ActivityPermanentRogueModel
+                .GetTrailRemainTime(this.SeasonId), this.GetText(5)
+                ?.SetText(i)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), tabText.get(e))
     }
 }
 exports.RogueResTrialTabItem = RogueResTrialTabItem;
@@ -90,7 +98,8 @@ class RogueResTrialView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.nm1 = this.OpenParam, this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this._yn)
+        this.nm1 = this.OpenParam, this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this
+            .GetScrollViewWithScrollbar(1), this._yn)
     }
     OnBeforeShow() {
         this.RefreshTab()

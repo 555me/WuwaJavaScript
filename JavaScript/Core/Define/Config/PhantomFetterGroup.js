@@ -12,13 +12,16 @@ class PhantomFetterGroup {
         return this.id()
     }
     get FetterMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.fettermapLength(), this.fettermapKey, this.fettermapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.fettermapLength(), this.fettermapKey, this.fettermapValue,
+            this)
     }
     fettermapKey(t) {
-        return this.fettermap(t)?.key()
+        return this.fettermap(t)
+            ?.key()
     }
     fettermapValue(t) {
-        return this.fettermap(t)?.value()
+        return this.fettermap(t)
+            ?.value()
     }
     get FetterType() {
         return this.fettertype()
@@ -48,7 +51,8 @@ class PhantomFetterGroup {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsPhantomFetterGroup(t, e) {
-        return (e || new PhantomFetterGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PhantomFetterGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -59,7 +63,8 @@ class PhantomFetterGroup {
     }
     fettermap(t, e) {
         var r = this.J7.__offset(this.z7, 6);
-        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     fettermapLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -72,7 +77,8 @@ class PhantomFetterGroup {
     fettergroupname(t) {
         var e = this.J7.__offset(this.z7, 10),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     accessid() {
         var t = this.J7.__offset(this.z7, 12);
@@ -81,7 +87,8 @@ class PhantomFetterGroup {
     fettergroupdesc(t) {
         var e = this.J7.__offset(this.z7, 14),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     sortid() {
         var t = this.J7.__offset(this.z7, 16);
@@ -90,17 +97,20 @@ class PhantomFetterGroup {
     fetterelementcolor(t) {
         var e = this.J7.__offset(this.z7, 18),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     fetterelementpath(t) {
         var e = this.J7.__offset(this.z7, 20),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     aimmodelelementpath(t) {
         var e = this.J7.__offset(this.z7, 22),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
 }
 exports.PhantomFetterGroup = PhantomFetterGroup;

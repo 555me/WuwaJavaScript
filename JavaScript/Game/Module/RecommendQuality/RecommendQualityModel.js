@@ -14,11 +14,17 @@ const Info_1 = require("../../../Core/Common/Info"),
     UiManager_1 = require("../../Ui/UiManager");
 class RecommendQualityModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.QualityRangeMap = void 0, this.nml = void 0, this.sml = 0, this.aml = !1, this.IsNeedApply = !1, this.NeedApplyQuality = 2
+        super(...arguments), this.QualityRangeMap = void 0, this.nml = void 0, this.sml = 0, this.aml = !1, this
+            .IsNeedApply = !1, this.NeedApplyQuality = 2
     }
     OnInit() {
         var e;
-        return CloudGameManager_1.CloudGameManager.IsCloudGame ? (this.aml = !0, void 0 !== (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv()) && (this.SaveApply(e), !0)) : Info_1.Info.IsHomeConsolePlatform() ? this.aml = !0 : (this.aml = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsFinishRecommendQuality, !1), this.aml || (this.InitQualityRangeMap(), this.InitQualityList()), !0)
+        return CloudGameManager_1.CloudGameManager.IsCloudGame ? (this.aml = !0, void 0 !== (e =
+            GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv()) && (this
+            .SaveApply(e), !0)) : Info_1.Info.IsHomeConsolePlatform() ? this.aml = !0 : (this.aml =
+            LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey
+                .IsFinishRecommendQuality, !1), this.aml || (this.InitQualityRangeMap(), this
+                .InitQualityList()), !0)
     }
     OnClear() {
         return !0
@@ -38,7 +44,8 @@ class RecommendQualityModel extends ModelBase_1.ModelBase {
             e = this.QualityRangeMap?.get(e);
         if (e) {
             this.nml = [];
-            const n = GameSettingsManager_1.GameSettingsManager.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.IMAGEQUALITY),
+            const n = GameSettingsManager_1.GameSettingsManager.ValidApplyConfigMap.get(GameSettingsDefine_1
+                    .EFunction.IMAGEQUALITY),
                 r = n?.OptionsName ?? [],
                 o = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv();
             e.forEach((e, t) => {
@@ -65,10 +72,13 @@ class RecommendQualityModel extends ModelBase_1.ModelBase {
         this.IsNeedApply = !0, this.NeedApplyQuality = e
     }
     FinishRecommendQualityShow() {
-        LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsFinishRecommendQuality, !0)
+        LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey
+            .IsFinishRecommendQuality, !0)
     }
     CheckOpenRecommendQuality() {
-        this.aml || GameSettingsManager_1.GameSettingsManager.HasImageQualityOrSubSettingLoginOverride() ? UiManager_1.UiManager.CloseView("CreateCharacterView") : UiManager_1.UiManager.OpenView("RecommendQualityView")
+        this.aml || GameSettingsManager_1.GameSettingsManager.HasImageQualityOrSubSettingLoginOverride() ?
+            UiManager_1.UiManager.CloseView("CreateCharacterView") : UiManager_1.UiManager.OpenView(
+                "RecommendQualityView")
     }
 }
 exports.RecommendQualityModel = RecommendQualityModel;

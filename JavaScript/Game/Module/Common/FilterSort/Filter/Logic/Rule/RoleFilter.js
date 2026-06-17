@@ -7,9 +7,11 @@ const ModelManager_1 = require("../../../../../../Manager/ModelManager"),
 class RoleFilter extends CommonFilter_1.CommonFilter {
     constructor() {
         super(...arguments), this.GetElementConfigId = e => {
-            return e.GetElementInfo().Id
+            return e.GetElementInfo()
+                .Id
         }, this.GetWeaponType = e => {
-            return e.GetRoleConfig().WeaponType
+            return e.GetRoleConfig()
+                .WeaponType
         }, this.GetRoleTagIdList = e => {
             return ModelManager_1.ModelManager.RoleModel.GetRoleTagByRoleInfo(e.GetRoleConfig())
         }, this.GetRoleLangCustom = e => {
@@ -17,7 +19,8 @@ class RoleFilter extends CommonFilter_1.CommonFilter {
         }
     }
     OnInitFilterMap() {
-        this.FilterMap.set(1, this.GetElementConfigId), this.FilterMap.set(2, this.GetWeaponType), this.FilterMap.set(27, this.GetRoleTagIdList), this.FilterMap.set(47, this.GetRoleLangCustom)
+        this.FilterMap.set(1, this.GetElementConfigId), this.FilterMap.set(2, this.GetWeaponType), this
+            .FilterMap.set(27, this.GetRoleTagIdList), this.FilterMap.set(47, this.GetRoleLangCustom)
     }
 }
 class EditFormationRoleFilter extends(exports.RoleFilter = RoleFilter) {

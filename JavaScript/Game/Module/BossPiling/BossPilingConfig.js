@@ -14,19 +14,25 @@ class BossPilingConfig extends ConfigBase_1.ConfigBase {
     }
     GetLevelInfo(s) {
         var e = BossPilingLevelsById_1.configBossPilingLevelsById.GetConfig(s);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("BossPiling", 77, "BossPilingLevels数据无效", ["Id", s]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("BossPiling", 77, "BossPilingLevels数据无效", ["Id",
+            s]), e
     }
     GetBuffInfo(s) {
         var e = BossPilingBuffById_1.configBossPilingBuffById.GetConfig(s);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("BossPiling", 77, "BossPilingBuff数据无效", ["Id", s]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("BossPiling", 77, "BossPilingBuff数据无效", ["Id",
+            s]), e
     }
     GetTaskInfo(s) {
         var e = BossPilingTaskById_1.configBossPilingTaskById.GetConfig(s);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("BossPiling", 77, "BossPilingTask数据无效", ["Id", s]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("BossPiling", 77, "BossPilingTask数据无效", ["Id",
+            s]), e
     }
     GetTipsPlayRate() {
         var s, e;
-        return this.RateConfig || (s = (CommonParamById_1.configCommonParamById.GetIntConfig("BossPilingBuffTipsNormalPlayRate") ?? 1e3) / 1e3, e = (CommonParamById_1.configCommonParamById.GetIntConfig("BossPilingBuffTipsFastPlayRate") ?? 2e3) / 1e3, this.RateConfig = [s, e]), this.RateConfig
+        return this.RateConfig || (s = (CommonParamById_1.configCommonParamById.GetIntConfig(
+                "BossPilingBuffTipsNormalPlayRate") ?? 1e3) / 1e3, e = (CommonParamById_1
+                .configCommonParamById.GetIntConfig("BossPilingBuffTipsFastPlayRate") ?? 2e3) / 1e3, this
+            .RateConfig = [s, e]), this.RateConfig
     }
 }
 exports.BossPilingConfig = BossPilingConfig;

@@ -11,10 +11,12 @@ class NotifyMonsterPlayStandbyTags {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsNotifyMonsterPlayStandbyTags(t, s) {
-        return (s || new NotifyMonsterPlayStandbyTags).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new NotifyMonsterPlayStandbyTags)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNotifyMonsterPlayStandbyTags(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new NotifyMonsterPlayStandbyTags).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new NotifyMonsterPlayStandbyTags)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -49,7 +51,9 @@ class NotifyMonsterPlayStandbyTags {
         return t.endObject()
     }
     static createNotifyMonsterPlayStandbyTags(t, s, a) {
-        return NotifyMonsterPlayStandbyTags.startNotifyMonsterPlayStandbyTags(t), NotifyMonsterPlayStandbyTags.addType(t, s), NotifyMonsterPlayStandbyTags.addStandbyTags(t, a), NotifyMonsterPlayStandbyTags.endNotifyMonsterPlayStandbyTags(t)
+        return NotifyMonsterPlayStandbyTags.startNotifyMonsterPlayStandbyTags(t), NotifyMonsterPlayStandbyTags
+            .addType(t, s), NotifyMonsterPlayStandbyTags.addStandbyTags(t, a), NotifyMonsterPlayStandbyTags
+            .endNotifyMonsterPlayStandbyTags(t)
     }
 }
 exports.NotifyMonsterPlayStandbyTags = NotifyMonsterPlayStandbyTags;

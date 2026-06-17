@@ -25,15 +25,25 @@ const UE = require("ue"),
     NpcIconComponentView_1 = require("./NpcIconComponentView");
 class NpcIconComponent {
     constructor(t) {
-        this.Eqi = void 0, this.n8 = "", this.HeadView = void 0, this.Pe = void 0, this.Sqi = -1, this.yqi = 0, this.MaxShowQuestDisSquared = 0, this.Tqi = 0, this.Lqi = void 0, this.Dqi = void 0, this.Rqi = 0, this.pL0 = !1, this.Kr = !1, this.yW = void 0, this.Uqi = 0, this.Aqi = !1, this.tF1 = !1, this.Lz = Vector_1.Vector.Create(), this.G1l = !1, this.k1l = !0, this.R21 = !1, this.LocationProxyFunction = void 0, this.Pe = t, this.yqi = ConfigManager_1.ConfigManager.NpcIconConfig.NpcIconHeadInfoLimitMaxDistanceSquared
+        this.Eqi = void 0, this.n8 = "", this.HeadView = void 0, this.Pe = void 0, this.Sqi = -1, this.yqi = 0, this
+            .MaxShowQuestDisSquared = 0, this.Tqi = 0, this.Lqi = void 0, this.Dqi = void 0, this.Rqi = 0, this
+            .pL0 = !1, this.Kr = !1, this.yW = void 0, this.Uqi = 0, this.Aqi = !1, this.tF1 = !1, this.Lz =
+            Vector_1.Vector.Create(), this.G1l = !1, this.k1l = !0, this.R21 = !1, this.LocationProxyFunction =
+            void 0, this.Pe = t, this.yqi = ConfigManager_1.ConfigManager.NpcIconConfig
+            .NpcIconHeadInfoLimitMaxDistanceSquared
     }
     RegisterTick() {
-        this.yW && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("HudUnit", 36, "NpcIconComponent RegisterTick: 重复注册Tick", ["NpcIconComponent", this.constructor.name], ["Path", this.n8]), this.UnregisterTick());
+        this.yW && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("HudUnit", 36,
+            "NpcIconComponent RegisterTick: 重复注册Tick", ["NpcIconComponent", this.constructor.name], ["Path",
+                this.n8
+            ]), this.UnregisterTick());
         var t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsHUDTickConfig;
-        this.yW = GameBudgetInterfaceController_1.GameBudgetInterfaceController.RegisterTick(t.GroupName, t.SignificanceGroup, this, this.Eqi?.Actor)
+        this.yW = GameBudgetInterfaceController_1.GameBudgetInterfaceController.RegisterTick(t.GroupName, t
+            .SignificanceGroup, this, this.Eqi?.Actor)
     }
     UnregisterTick() {
-        this.yW && (GameBudgetInterfaceController_1.GameBudgetInterfaceController.UnregisterTick(this), this.yW = void 0)
+        this.yW && (GameBudgetInterfaceController_1.GameBudgetInterfaceController.UnregisterTick(this), this.yW =
+            void 0)
     }
     ScheduledTick(t, e, i) {}
     ScheduledAfterTick(t, e, i) {
@@ -71,17 +81,31 @@ class NpcIconComponent {
     }
     async AddNpcIconAsync() {
         return UiManager_1.UiManager.IsInited || (this.Lqi = new CustomPromise_1.CustomPromise, this.Dqi = () => {
-            this.Lqi.SetResult(void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit, this.Dqi)
-        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit, this.Dqi), await this.Lqi.Promise), this.CreateNpcIcon()
+                this.Lqi.SetResult(void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                    .UiManagerInit, this.Dqi)
+            }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit, this.Dqi), await this.Lqi
+            .Promise), this.CreateNpcIcon()
     }
     async CreateNpcIcon() {
         var t;
-        return this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_NPCIcon_Prefab"), this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, UiLayer_1.UiLayer.WorldSpaceUiRootItem), this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (t = this.Pe.GetAttachToMeshComponent(), this.Eqi.Actor.K2_AttachToComponent(t, void 0, 2, 0, 1, !1), this.Eqi.Actor.SetActorHiddenInGame(!1), this.HeadView = new NpcIconComponentView_1.NpcIconComponentView, UiModel_1.UiModel.AddNpcIconViewUnit(this.HeadView), await this.HeadView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this.HeadView.SetHeadInfoNameState(!1), this.HeadView.SetDialogueActive(!1), this.HeadView.SetDialogWorldScale3D(this.Pe.GetDialogWorldScale3D()), this.RegisterTick(), this.Tick(Time_1.Time.DeltaTime * CommonDefine_1.MILLIONSECOND_PER_SECOND, !0), !0))
+        return this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_NPCIcon_Prefab"),
+            this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, UiLayer_1.UiLayer.WorldSpaceUiRootItem),
+            this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (t = this.Pe
+                .GetAttachToMeshComponent(), this.Eqi.Actor.K2_AttachToComponent(t, void 0, 2, 0, 1, !1), this.Eqi
+                .Actor.SetActorHiddenInGame(!1), this.HeadView = new NpcIconComponentView_1.NpcIconComponentView,
+                UiModel_1.UiModel.AddNpcIconViewUnit(this.HeadView), await this.HeadView.CreateByActorAsync(this.Eqi
+                    .Actor), !this.Kr && (this.HeadView.SetHeadInfoNameState(!1), this.HeadView.SetDialogueActive(!
+                        1), this.HeadView.SetDialogWorldScale3D(this.Pe.GetDialogWorldScale3D()), this
+                    .RegisterTick(), this.Tick(Time_1.Time.DeltaTime * CommonDefine_1.MILLIONSECOND_PER_SECOND, !0),
+                    !0))
     }
     SetCharacterIconLocation() {
         var t = this.Pe.GetAttachToMeshComponent(),
-            t = (t.IsA(UE.StaticMeshComponent.StaticClass()) ? this.Lz.FromUeVector(t.D_K2_GetComponentLocation()) : this.Pe.GetAttachToLocation(this.Lz), this.Pe.GetAddOffsetZ()),
-            t = (this.Pe.IsShowPlayerInfo() ? ConfigManager_1.ConfigManager.NpcIconConfig.GetPlayerInfoIconLocationOffsetZ() : ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconLocationOffsetZ()) + t;
+            t = (t.IsA(UE.StaticMeshComponent.StaticClass()) ? this.Lz.FromUeVector(t.D_K2_GetComponentLocation()) :
+                this.Pe.GetAttachToLocation(this.Lz), this.Pe.GetAddOffsetZ()),
+            t = (this.Pe.IsShowPlayerInfo() ? ConfigManager_1.ConfigManager.NpcIconConfig
+                .GetPlayerInfoIconLocationOffsetZ() : ConfigManager_1.ConfigManager.NpcIconConfig
+                .GetNpcIconLocationOffsetZ()) + t;
         this.HeadView.InitItemLocation(this.Lz.ToUeVector(), t)
     }
     SetCharacterName(t) {
@@ -124,7 +148,8 @@ class NpcIconComponent {
         this.Uqi = t
     }
     SetDialogueText(t, e = -1, i = !1) {
-        this.Sqi = e * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.HeadView?.SetDialogueActive(!0, i), this.HeadView?.SetDialogueText(t), i && this.wqi(!0)
+        this.Sqi = e * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.HeadView?.SetDialogueActive(!0, i), this
+            .HeadView?.SetDialogueText(t), i && this.wqi(!0)
     }
     HideDialogueText() {
         this.Sqi = -1, this.HeadView?.SetDialogueActive(!1), this.wqi(!1)
@@ -153,19 +178,27 @@ class NpcIconComponent {
     }
     Bqi() {
         var t;
-        ModelManager_1.ModelManager.CameraModel && (t = Vector_1.Vector.DistSquared(ModelManager_1.ModelManager.CameraModel.MainModel.CameraLocation, this.Pe.GetSelfLocation()), this.bqi(t), this.qqi())
+        ModelManager_1.ModelManager.CameraModel && (t = Vector_1.Vector.DistSquared(ModelManager_1.ModelManager
+            .CameraModel.MainModel.CameraLocation, this.Pe.GetSelfLocation()), this.bqi(t), this.qqi())
     }
     qqi() {
         var t;
-        this.HeadView && (t = CameraController_1.CameraController.MainModel.CameraRotator) && this.HeadView.UpdateRotation(t.Yaw, t.Pitch)
+        this.HeadView && (t = CameraController_1.CameraController.MainModel.CameraRotator) && this.HeadView
+            .UpdateRotation(t.Yaw, t.Pitch)
     }
     Gqi(t) {
-        var e = this.Pe.IsInHeadItemShowRange(t, this.yqi, ConfigManager_1.ConfigManager.NpcIconConfig.NpcIconHeadInfoLimitMinDistanceSquared) && !this.R21;
-        this.SetHeadItemState(e), this.$1l(), 0 < this.Sqi && (this.Rqi < ConfigManager_1.ConfigManager.NpcIconConfig.NpcIconHeadInfoLimitMinDistanceSquared || this.Rqi > this.yqi) && this.HideDialogueText(), e && this.Nqi(t)
+        var e = this.Pe.IsInHeadItemShowRange(t, this.yqi, ConfigManager_1.ConfigManager.NpcIconConfig
+            .NpcIconHeadInfoLimitMinDistanceSquared) && !this.R21;
+        this.SetHeadItemState(e), this.$1l(), 0 < this.Sqi && (this.Rqi < ConfigManager_1.ConfigManager
+                .NpcIconConfig.NpcIconHeadInfoLimitMinDistanceSquared || this.Rqi > this.yqi) && this
+            .HideDialogueText(), e && this.Nqi(t)
     }
     $1l() {
         var t, e;
-        this.R21 ? this.SetQuestTrackCellState(!0) : (e = ModelManager_1.ModelManager.TrackModel.IsTargetTracking(this.Uqi), t = MarkItemUtil_1.MarkItemUtil.CanShowTrackMark(e), e = !!e && 5 === e.TrackSource, this.SetQuestTrackCellState(e), e || this.HeadView && (this.HeadView.ForceHideDialog = t, this.HeadView.ForceHideRootItem = t))
+        this.R21 ? this.SetQuestTrackCellState(!0) : (e = ModelManager_1.ModelManager.TrackModel.IsTargetTracking(
+                this.Uqi), t = MarkItemUtil_1.MarkItemUtil.CanShowTrackMark(e), e = !!e && 5 === e.TrackSource,
+            this.SetQuestTrackCellState(e), e || this.HeadView && (this.HeadView.ForceHideDialog = t, this
+                .HeadView.ForceHideRootItem = t))
     }
     Oqi(t) {
         var e = ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconHeadInfoNameLimitDistance();
@@ -181,9 +214,12 @@ class NpcIconComponent {
     }
     kqi(t) {
         var e, i;
-        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t), e = this.fGg(t), this.SetNameTextState(i), this.SetPlayerInfoIconState(e), this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t)) !== this.GetHeadInfoNameState() && (i ? this.pL0 || (this.pL0 = !0, TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !1, t => {
-            this.pL0 && (this.pL0 = !1, this.SetHeadInfoNameState(!0))
-        })) : this.SetHeadInfoNameState(i))
+        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t), e = this.fGg(t), this.SetNameTextState(i), this
+            .SetPlayerInfoIconState(e), this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this
+            .Oqi(t)) !== this.GetHeadInfoNameState() && (i ? this.pL0 || (this.pL0 = !0, TickProcessSystem_1
+            .TickProcessSystem.RegisterOnceTickProcess(0, !1, t => {
+                this.pL0 && (this.pL0 = !1, this.SetHeadInfoNameState(!0))
+            })) : this.SetHeadInfoNameState(i))
     }
     Fqi(t) {
         return 0 === this.MaxShowQuestDisSquared || t <= this.MaxShowQuestDisSquared * this.MaxShowQuestDisSquared
@@ -193,7 +229,8 @@ class NpcIconComponent {
     }
     Hqi(t) {
         var e;
-        this.Pe.IsShowQuestInfo() && (e = this.Fqi(t), this.SetQuestInfoState(e), e = this.Vqi(t), this.SetQuestTrackEffectState(e))
+        this.Pe.IsShowQuestInfo() && (e = this.Fqi(t), this.SetQuestInfoState(e), e = this.Vqi(t), this
+            .SetQuestTrackEffectState(e))
     }
     bqi(t) {
         this.Rqi !== t && (this.Rqi = t, this.Gqi(t), this.kqi(t), this.Hqi(t))
@@ -214,7 +251,10 @@ class NpcIconComponent {
         this.HeadView?.SetNameTextItemState(t)
     }
     Destroy() {
-        this.Kr = !0, this.HeadView && (UiModel_1.UiModel.RemoveNpcIconViewUnit(this.HeadView), this.HeadView.Destroy(), this.HeadView = void 0), this.Eqi && (this.Eqi.Actor?.DetachRootComponentFromParent(), UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), this.Eqi = void 0, this.Pe = void 0), this.UnregisterTick()
+        this.Kr = !0, this.HeadView && (UiModel_1.UiModel.RemoveNpcIconViewUnit(this.HeadView), this.HeadView
+                .Destroy(), this.HeadView = void 0), this.Eqi && (this.Eqi.Actor?.DetachRootComponentFromParent(),
+                UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), this.Eqi = void 0, this.Pe = void 0),
+            this.UnregisterTick()
     }
 }
 exports.NpcIconComponent = NpcIconComponent;

@@ -14,7 +14,10 @@ class TsAnimNotifyAddCharRendering extends TsAnimNotifyBase_1.default {
     }
     Received_Notify(e, i) {
         e = e.GetOwner();
-        return e instanceof UE.KuroRecordCharacter && (e.D_AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, e.D_GetTransform(), !1, FNameUtil_1.FNameUtil.GetDynamicFName("CharRenderingComponent")).Init(this.RenderType), !0)
+        return e instanceof UE.KuroRecordCharacter && (e.D_AddComponentByClass(UE.CharRenderingComponent_C
+                .StaticClass(), !1, e.D_GetTransform(), !1, FNameUtil_1.FNameUtil.GetDynamicFName(
+                    "CharRenderingComponent"))
+            .Init(this.RenderType), !0)
     }
 }
 exports.default = TsAnimNotifyAddCharRendering;

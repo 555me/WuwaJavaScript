@@ -7,7 +7,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     LevelAiPlan_1 = require("./LevelAiPlan");
 class PlanningContext {
     constructor(t, i, e, s, n) {
-        this.sTe = void 0, this.aTe = void 0, this.hTe = void 0, this.lTe = void 0, this._Te = void 0, this.sTe = t, this.aTe = i, this.hTe = e, this.lTe = s, this._Te = n
+        this.sTe = void 0, this.aTe = void 0, this.hTe = void 0, this.lTe = void 0, this._Te = void 0, this.sTe = t,
+            this.aTe = i, this.hTe = e, this.lTe = s, this._Te = n
     }
     get CurrentLevelIndex() {
         return this.lTe.LevelIndex
@@ -42,7 +43,9 @@ class PlanningContext {
 exports.PlanningContext = PlanningContext;
 class LevelAiPlanner {
     constructor() {
-        this.RIe = void 0, this.uTe = void 0, this.lTe = new LevelAiPlan_1.LevelAiPlanStepId, this.cTe = void 0, this.mTe = void 0, this.dTe = !1, this.CTe = new PriorityQueue_1.PriorityQueue((t, i) => t.Cost - i.Cost), this.gTe = !1, this.OnPlanningFinished = void 0
+        this.RIe = void 0, this.uTe = void 0, this.lTe = new LevelAiPlan_1.LevelAiPlanStepId, this.cTe = void 0,
+            this.mTe = void 0, this.dTe = !1, this.CTe = new PriorityQueue_1.PriorityQueue((t, i) => t.Cost - i
+                .Cost), this.gTe = !1, this.OnPlanningFinished = void 0
     }
     get WasCanceled() {
         return this.dTe
@@ -78,11 +81,16 @@ class LevelAiPlanner {
         if (!this.CTe.Empty) return this.CTe.Pop()
     }
     vTe() {
-        if (!this.uTe.FindStepToAddAfter(this.lTe) || this.lTe.Equal(LevelAiPlan_1.LevelAiPlanStepId.None)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "没有未完成的任务层", ["Owner", this.RIe.GetCreatureDataComponent().GetPbDataId()]);
+        if (!this.uTe.FindStepToAddAfter(this.lTe) || this.lTe.Equal(LevelAiPlan_1.LevelAiPlanStepId.None)) Log_1
+            .Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "没有未完成的任务层", ["Owner", this.RIe
+                .GetCreatureDataComponent()
+                .GetPbDataId()
+            ]);
         else {
             var t, i = this.uTe.GetNextNodes(this.lTe),
                 e = this.uTe.GetWorldState(this.lTe);
-            for (const s of i) this.RIe.WorldStateProxy = e, LevelAiPlanner.ETe(s) && (t = new PlanningContext(this, s, this.uTe, this.lTe, e), s.MakePlanExpansions(t, e));
+            for (const s of i) this.RIe.WorldStateProxy = e, LevelAiPlanner.ETe(s) && (t = new PlanningContext(this,
+                s, this.uTe, this.lTe, e), s.MakePlanExpansions(t, e));
             this.MTe()
         }
     }

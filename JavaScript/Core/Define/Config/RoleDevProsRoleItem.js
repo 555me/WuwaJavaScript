@@ -21,7 +21,8 @@ class RoleDevProsRoleItem {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRoleDevProsRoleItem(t, e) {
-        return (e || new RoleDevProsRoleItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RoleDevProsRoleItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     itemgroupid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -36,7 +37,8 @@ class RoleDevProsRoleItem {
     }
     itemgroup(t, e) {
         var i = this.J7.__offset(this.z7, 8);
-        return i ? (e || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new IntPair_1.IntPair)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     itemgroupLength() {
         var t = this.J7.__offset(this.z7, 8);

@@ -10,10 +10,12 @@ const Log_1 = require("../../../Core/Common/Log"),
     GM_TEST_PARAM = "GuideTestFocus";
 class GuideTestParam {
     constructor() {
-        this.ViewName = "", this.HookName = "", this.HookNameForShow = "", this.MarkName = "", this.MarkNameForShow = "", this.ExtraParams = []
+        this.ViewName = "", this.HookName = "", this.HookNameForShow = "", this.MarkName = "", this
+            .MarkNameForShow = "", this.ExtraParams = []
     }
     Clear() {
-        this.ViewName = "", this.HookName = "", this.HookNameForShow = "", this.MarkName = "", this.MarkNameForShow = "", this.ExtraParams.length = 0
+        this.ViewName = "", this.HookName = "", this.HookNameForShow = "", this.MarkName = "", this
+            .MarkNameForShow = "", this.ExtraParams.length = 0
     }
 }
 exports.GuideTestParam = GuideTestParam;
@@ -60,5 +62,6 @@ class GuideTestUtil {
         }
         return ControllerHolder_1.ControllerHolder.GuideController.TryStartGuide(TEST_GROUP_ID), !0
     }
-}(exports.GuideTestUtil = GuideTestUtil).GuideTestParams = new GuideTestParam;
+}(exports.GuideTestUtil = GuideTestUtil)
+.GuideTestParams = new GuideTestParam;
 //# sourceMappingURL=GuideTestUtil.js.map

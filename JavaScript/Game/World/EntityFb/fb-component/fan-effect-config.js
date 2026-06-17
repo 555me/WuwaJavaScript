@@ -11,10 +11,12 @@ class FanEffectConfig {
         return this.bb_pos = t, this.bb = f, this
     }
     static getRootAsFanEffectConfig(t, f) {
-        return (f || new FanEffectConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (f || new FanEffectConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFanEffectConfig(t, f) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (f || new FanEffectConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (f || new FanEffectConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     effectPath(t) {
         var f = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class FanEffectConfig {
         return t.endObject()
     }
     static createFanEffectConfig(t, f, e, i) {
-        return FanEffectConfig.startFanEffectConfig(t), FanEffectConfig.addEffectPath(t, f), FanEffectConfig.addDefaultEffectLength(t, e), FanEffectConfig.addHitEffectPath(t, i), FanEffectConfig.endFanEffectConfig(t)
+        return FanEffectConfig.startFanEffectConfig(t), FanEffectConfig.addEffectPath(t, f), FanEffectConfig
+            .addDefaultEffectLength(t, e), FanEffectConfig.addHitEffectPath(t, i), FanEffectConfig
+            .endFanEffectConfig(t)
     }
 }
 exports.FanEffectConfig = FanEffectConfig;

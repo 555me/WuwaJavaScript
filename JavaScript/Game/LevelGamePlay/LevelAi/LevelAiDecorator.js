@@ -5,7 +5,10 @@ Object.defineProperty(exports, "__esModule", {
 const LevelAiNode_1 = require("./LevelAiNode");
 class LevelAiDecorator extends LevelAiNode_1.LevelAiNode {
     constructor() {
-        super(...arguments), this.InverseCondition = !1, this.NotifyExecutionStart = !0, this.NotifyExecutionFinish = !0, this.CheckConditionOnPlanEnter = !0, this.CheckConditionOnPlanRecheck = !0, this.CheckConditionOnTick = !1, this.Params = void 0, this.pIe = 1
+        super(...arguments), this.InverseCondition = !1, this.NotifyExecutionStart = !0, this
+            .NotifyExecutionFinish = !0, this.CheckConditionOnPlanEnter = !0, this
+            .CheckConditionOnPlanRecheck = !0, this.CheckConditionOnTick = !1, this.Params = void 0, this.pIe =
+            1
     }
     Serialize(t, e, i, s) {
         super.Serialize(t, e, i), this.Params = s
@@ -22,7 +25,9 @@ class LevelAiDecorator extends LevelAiNode_1.LevelAiNode {
     WrappedCheckCondition(t) {
         let e = 1;
         var i;
-        return this.vIe(t) ? (i = this.CheckCondition(t), i = this.InverseCondition ? !i : i, e = i ? 1 : 0, this.pIe = e, this.PrintDescription("Check Condition", ["CheckResult", e])) : 2 === t && (e = this.pIe), e
+        return this.vIe(t) ? (i = this.CheckCondition(t), i = this.InverseCondition ? !i : i, e = i ? 1 : 0,
+            this.pIe = e, this.PrintDescription("Check Condition", ["CheckResult", e])) : 2 === t && (e =
+            this.pIe), e
     }
     vIe(t) {
         switch (t) {

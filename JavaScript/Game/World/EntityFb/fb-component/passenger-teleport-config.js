@@ -12,14 +12,17 @@ class PassengerTeleportConfig {
         return this.bb_pos = e, this.bb = s, this
     }
     static getRootAsPassengerTeleportConfig(e, s) {
-        return (s || new PassengerTeleportConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (s || new PassengerTeleportConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPassengerTeleportConfig(e, s) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PassengerTeleportConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PassengerTeleportConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     posA(e) {
         var s = this.bb.__offset(this.bb_pos, 4);
-        return s ? (e || new pos_a_js_1.PosA).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (e || new pos_a_js_1.PosA)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startPassengerTeleportConfig(e) {
         e.startObject(1)
@@ -31,7 +34,8 @@ class PassengerTeleportConfig {
         return e.endObject()
     }
     static createPassengerTeleportConfig(e, s) {
-        return PassengerTeleportConfig.startPassengerTeleportConfig(e), PassengerTeleportConfig.addPosA(e, s), PassengerTeleportConfig.endPassengerTeleportConfig(e)
+        return PassengerTeleportConfig.startPassengerTeleportConfig(e), PassengerTeleportConfig.addPosA(e, s),
+            PassengerTeleportConfig.endPassengerTeleportConfig(e)
     }
 }
 exports.PassengerTeleportConfig = PassengerTeleportConfig;

@@ -11,10 +11,12 @@ class LevelPlayVarContext {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsLevelPlayVarContext(t, e) {
-        return (e || new LevelPlayVarContext).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new LevelPlayVarContext)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLevelPlayVarContext(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LevelPlayVarContext).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LevelPlayVarContext)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class LevelPlayVarContext {
         return t.endObject()
     }
     static createLevelPlayVarContext(t, e, a) {
-        return LevelPlayVarContext.startLevelPlayVarContext(t), LevelPlayVarContext.addType(t, e), LevelPlayVarContext.addId(t, a), LevelPlayVarContext.endLevelPlayVarContext(t)
+        return LevelPlayVarContext.startLevelPlayVarContext(t), LevelPlayVarContext.addType(t, e),
+            LevelPlayVarContext.addId(t, a), LevelPlayVarContext.endLevelPlayVarContext(t)
     }
 }
 exports.LevelPlayVarContext = LevelPlayVarContext;

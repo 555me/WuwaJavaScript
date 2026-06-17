@@ -14,7 +14,8 @@ class FbFinishStateTrigger {
         return this.AVh || (this.AVh = !0, this.xVh = this.FbDataInternal.isSilenceEntities()), this.xVh
     }
     get GroupCondition() {
-        return this.MVh || (this.MVh = !0, this.EVh = FbEntityGroupCondition_1.FbEntityGroupCondition.Create(this.FbDataInternal.groupCondition())), this.EVh
+        return this.MVh || (this.MVh = !0, this.EVh = FbEntityGroupCondition_1.FbEntityGroupCondition.Create(this
+            .FbDataInternal.groupCondition())), this.EVh
     }
 }
 exports.FbFinishStateTrigger = FbFinishStateTrigger;

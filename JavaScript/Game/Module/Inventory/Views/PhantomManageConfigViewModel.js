@@ -30,7 +30,8 @@ class ViewModelBase {
 }
 class PhantomManageConfigViewModel extends ViewModelBase {
     constructor() {
-        super(), this.DataMap.set(0, Protocol_1.Aki.Protocol.Oxu.Proto_AutoLock), this.DataMap.set(1, void 0), this.DataMap.set(2, void 0), this.DataMap.set(3, !1), this.DataMap.set(4, void 0), this.DataMap.set(5, !1)
+        super(), this.DataMap.set(0, Protocol_1.Aki.Protocol.Oxu.Proto_AutoLock), this.DataMap.set(1, void 0), this
+            .DataMap.set(2, void 0), this.DataMap.set(3, !1), this.DataMap.set(4, void 0), this.DataMap.set(5, !1)
     }
     SetSelectType(t, e) {
         this.SetData(0, t, e)
@@ -40,7 +41,8 @@ class PhantomManageConfigViewModel extends ViewModelBase {
     }
     SetSelectIndex(t, e, i) {
         let s = this.GetData(1);
-        (s = s || new Map).set(t, e), this.SetData(1, s, i)
+        (s = s || new Map)
+        .set(t, e), this.SetData(1, s, i)
     }
     GetSelectIndex(t) {
         var e = this.GetData(1);
@@ -79,7 +81,8 @@ class PhantomManageConfigViewModel extends ViewModelBase {
         }
     }
     SetEditDataById(t, e, i, s) {
-        let r = this.GetEditDataByRuleId(t).get(t) ?? [];
+        let r = this.GetEditDataByRuleId(t)
+            .get(t) ?? [];
         r = i ? this.OGu(r, e) : this.qGu(r, e);
         var h, o = this.GetData(4);
         for ([h] of o) t === h && o.set(h, r);
@@ -94,7 +97,8 @@ class PhantomManageConfigViewModel extends ViewModelBase {
         return t.filter(t => t !== e)
     }
     OGu(t, e) {
-        return new Set(t).has(e) ? t : [...t, e]
+        return new Set(t)
+            .has(e) ? t : [...t, e]
     }
 }
 exports.PhantomManageConfigViewModel = PhantomManageConfigViewModel;

@@ -11,10 +11,12 @@ class ShowMapMark {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsShowMapMark(t, a) {
-        return (a || new ShowMapMark).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new ShowMapMark)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsShowMapMark(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ShowMapMark).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ShowMapMark)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class ShowMapMark {
         return t.endObject()
     }
     static createShowMapMark(t, a, r, s) {
-        return ShowMapMark.startShowMapMark(t), ShowMapMark.addType(t, a), ShowMapMark.addMarkId(t, r), ShowMapMark.addIsFocusOnFirstShow(t, s), ShowMapMark.endShowMapMark(t)
+        return ShowMapMark.startShowMapMark(t), ShowMapMark.addType(t, a), ShowMapMark.addMarkId(t, r), ShowMapMark
+            .addIsFocusOnFirstShow(t, s), ShowMapMark.endShowMapMark(t)
     }
 }
 exports.ShowMapMark = ShowMapMark;

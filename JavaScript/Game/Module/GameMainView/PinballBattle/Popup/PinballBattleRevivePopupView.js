@@ -31,11 +31,14 @@ class PinballBattleRevivePopupView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.pDe = this.OpenParam, this.G5C = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.a5C, this.GetItem(1).GetOwner());
+        this.pDe = this.OpenParam, this.G5C = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0),
+            this.a5C, this.GetItem(1)
+            .GetOwner());
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel,
             t = e.FormationData?.map(e => e.Q6n) ?? [],
             t = (this.G5C?.RefreshByData(t), e.MaxReviveTime - e.UsedReviveTime);
-        this.GetText(2)?.SetText(t + "/" + e.MaxReviveTime)
+        this.GetText(2)
+            ?.SetText(t + "/" + e.MaxReviveTime)
     }
     OnBeforeShow() {
         this.ChildPopView?.SetBackBtnShowState(!1), this.ChildPopView?.PopItem.SetMaskResponsibleState(!1)

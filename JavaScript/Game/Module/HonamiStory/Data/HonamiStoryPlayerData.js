@@ -8,7 +8,8 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     INVALID_NUM = -1;
 class HonamiStoryPlayerData {
     constructor() {
-        this.PowerLevel = INVALID_NUM, this.LifeSupportLevel = INVALID_NUM, this.LifeSupportId = INVALID_NUM, this.l0m = "", this._0m = "", this.u0m = "", this.w6d = new Map
+        this.PowerLevel = INVALID_NUM, this.LifeSupportLevel = INVALID_NUM, this.LifeSupportId = INVALID_NUM, this
+            .l0m = "", this._0m = "", this.u0m = "", this.w6d = new Map
     }
     static Create() {
         return new HonamiStoryPlayerData
@@ -21,17 +22,20 @@ class HonamiStoryPlayerData {
             for (const t of r) this.w6d.set(t.Level, t.Id)
         }
         r = this.w6d.get(e);
-        r && (r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLifeSupport(r)) && (this.LifeSupportLevel = e, this.LifeSupportId = r.Id)
+        r && (r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLifeSupport(r)) && (this.LifeSupportLevel = e,
+            this.LifeSupportId = r.Id)
     }
     GetCurLevelId(e) {
         return this.w6d.get(e) ?? 0
     }
     GetCurMaxValue() {
         var e = this.w6d.get(this.LifeSupportLevel);
-        return e ? ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLifeSupport(e).SteadyValue : 0
+        return e ? ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLifeSupport(e)
+            .SteadyValue : 0
     }
     UpdatePowerLevel() {
-        this.PowerLevel = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerBackpackData().GetPowerLevel(!0)
+        this.PowerLevel = ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerBackpackData()
+            .GetPowerLevel(!0)
     }
     GetLifeSupportMaxLevel() {
         let e = 0;
@@ -40,7 +44,13 @@ class HonamiStoryPlayerData {
     }
     GetLifeSupportIcon() {
         var e;
-        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10105) ? (e = ControllerHolder_1.ControllerHolder.FormationAttributeController.GetValue(13), ControllerHolder_1.ControllerHolder.FormationAttributeController.GetMax(13) / 2 < e ? ("" === this.l0m && (this.l0m = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MainBarIcon")), this.l0m) : ("" === this._0m && (this._0m = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MainBarIconDanger")), this._0m)) : ("" === this.u0m && (this.u0m = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MainBarIconFirst")), this.u0m)
+        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10105) ? (e = ControllerHolder_1.ControllerHolder
+            .FormationAttributeController.GetValue(13), ControllerHolder_1.ControllerHolder
+            .FormationAttributeController.GetMax(13) / 2 < e ? ("" === this.l0m && (this.l0m = ConfigManager_1
+                .ConfigManager.UiResourceConfig.GetResourcePath("SP_MainBarIcon")), this.l0m) : ("" === this
+                ._0m && (this._0m = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                    "SP_MainBarIconDanger")), this._0m)) : ("" === this.u0m && (this.u0m = ConfigManager_1
+            .ConfigManager.UiResourceConfig.GetResourcePath("SP_MainBarIconFirst")), this.u0m)
     }
 }
 exports.HonamiStoryPlayerData = HonamiStoryPlayerData;

@@ -6,7 +6,8 @@ const ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventStopMotorCruise extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, r) {
-        ControllerHolder_1.ControllerHolder.AutoPilotController.ExitAutoPilot("LevelEvent"), this.FinishExecute(!0)
+        ControllerHolder_1.ControllerHolder.AutoPilotController.ExitAutoPilot("LevelEvent"), this.FinishExecute(
+            !0)
     }
     ExecuteInGm(e, r) {
         this.FinishExecute(!0)

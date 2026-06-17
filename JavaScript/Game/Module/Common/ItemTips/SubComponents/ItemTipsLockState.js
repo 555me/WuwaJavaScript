@@ -24,10 +24,12 @@ class ItemTipsLockState extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdateData(t) {
-        this.PanelData = t, this.GetSprite(0).SetUIActive(!!t?.IsShowLockIcon);
+        this.PanelData = t, this.GetSprite(0)
+            .SetUIActive(!!t?.IsShowLockIcon);
         var i = t?.TipsTextKey ?? "GenericPrompt_Short_TipsText",
             e = this.GetText(1);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(e, i, t?.TipsTextParams), this.GetButton(2).RootUIComp.SetUIActive(!!t?.IsShowHelpButton), this.SetActive(!0)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(e, i, t?.TipsTextParams), this.GetButton(2)
+            .RootUIComp.SetUIActive(!!t?.IsShowHelpButton), this.SetActive(!0)
     }
 }
 exports.ItemTipsLockState = ItemTipsLockState;

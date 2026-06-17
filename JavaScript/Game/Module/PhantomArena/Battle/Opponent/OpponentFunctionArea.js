@@ -30,13 +30,22 @@ class OpponentFunctionArea extends UiPanelBase_1.UiPanelBase {
         await this.Ri1()
     }
     async Ri1() {
-        var a = [this.GetItem(0), this.GetItem(1), this.GetItem(2), this.GetItem(3), this.GetItem(4), this.GetItem(5), this.GetItem(6)],
+        var a = [this.GetItem(0), this.GetItem(1), this.GetItem(2), this.GetItem(3), this.GetItem(4), this
+                .GetItem(5), this.GetItem(6)
+            ],
             e = a.length,
             r = [];
         for (let t = 0; t < PhantomArenaDefine_1.functionAreaTypeList.length && !(t >= e); t++) {
             var n, o = a[t];
             let e = void 0;
-            0 === PhantomArenaDefine_1.functionAreaTypeList[t] ? (n = new PhantomArenaAreaMonsterItem_1.PhantomArenaAreaMonsterItem, r.push(n.CreateThenShowByActorAsync(o.GetOwner())), (e = new OpponentMonsterProxy_1.OpponentMonsterProxy(t, this)).SetAreaItem(n)) : (n = new PhantomArenaAreaFunctionalItem_1.PhantomArenaAreaFunctionalItem, r.push(n.CreateThenShowByActorAsync(o.GetOwner())), (e = new OpponentFunctionalProxy_1.OpponentFunctionalProxy(t, this)).SetAreaItem(n)), this.CardProxyMap.set(t, e), this.ParentArea.ViewProxy.CanvasManager.AddAreaCanvas(e)
+            0 === PhantomArenaDefine_1.functionAreaTypeList[t] ? (n = new PhantomArenaAreaMonsterItem_1
+                    .PhantomArenaAreaMonsterItem, r.push(n.CreateThenShowByActorAsync(o.GetOwner())), (e =
+                        new OpponentMonsterProxy_1.OpponentMonsterProxy(t, this))
+                    .SetAreaItem(n)) : (n = new PhantomArenaAreaFunctionalItem_1.PhantomArenaAreaFunctionalItem,
+                    r.push(n.CreateThenShowByActorAsync(o.GetOwner())), (e = new OpponentFunctionalProxy_1
+                        .OpponentFunctionalProxy(t, this))
+                    .SetAreaItem(n)), this.CardProxyMap.set(t, e), this.ParentArea.ViewProxy.CanvasManager
+                .AddAreaCanvas(e)
         }
         await Promise.all(r)
     }
@@ -64,7 +73,11 @@ class OpponentFunctionArea extends UiPanelBase_1.UiPanelBase {
             } t && await t.UseCardSkill(e)
     }
     async TryChangeCard(e, t) {
-        var a, r; - 1 === e || -1 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "Npc交换卡牌索引不能为-1") : e === t ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "Npc交换卡牌索引不能一样") : (e = this.CardProxyMap.get(e), t = this.CardProxyMap.get(t), a = e.Card, r = t.Card, a || r ? await Promise.all([e.ChangeCard(r), t.ChangeCard(a)]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "Npc交换卡牌不能都为空"))
+        var a, r; - 1 === e || -1 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10,
+            "Npc交换卡牌索引不能为-1") : e === t ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10,
+            "Npc交换卡牌索引不能一样") : (e = this.CardProxyMap.get(e), t = this.CardProxyMap.get(t), a = e.Card, r =
+            t.Card, a || r ? await Promise.all([e.ChangeCard(r), t.ChangeCard(a)]) : Log_1.Log
+        .CheckError() && Log_1.Log.Error("PhantomArena", 10, "Npc交换卡牌不能都为空"))
     }
     async BackToRecycle(e) {
         e = this.CardProxyMap.get(e);
@@ -73,7 +86,8 @@ class OpponentFunctionArea extends UiPanelBase_1.UiPanelBase {
     ShowAddBuffEffect(e, t) {
         for (const r of this.CardProxyMap.values()) {
             var a;
-            r.Card && t.includes(r.Card.Data.FightId) && (a = r, 1 === e ? a.AreaItem.SetBuffUpActive(!0) : 2 === e && a.AreaItem.SetBuffDownActive(!0))
+            r.Card && t.includes(r.Card.Data.FightId) && (a = r, 1 === e ? a.AreaItem.SetBuffUpActive(!0) :
+                2 === e && a.AreaItem.SetBuffDownActive(!0))
         }
     }
     async DestroyCardByIndex(e) {
@@ -100,7 +114,8 @@ class OpponentFunctionArea extends UiPanelBase_1.UiPanelBase {
     async CopyCardListToFight(e) {
         var t = [];
         for (const r of e) {
-            var a = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleCardByCardId(r.kg1),
+            var a = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleCardByCardId(r
+                    .kg1),
                 a = this.CardProxyMap.get(a.Index);
             t.push(a.CopyCard(r.kg1))
         }
@@ -121,7 +136,8 @@ class OpponentFunctionArea extends UiPanelBase_1.UiPanelBase {
     GetGuideUiItemAndUiItemForShowEx(e) {
         if (e && !(e.length < 3)) {
             var t = e[0];
-            if ("BattleCard" === t) return a = parseInt(e[2]), this.CardProxyMap.get(a)?.Card?.GetGuideUiItemAndUiItemForShowEx(e);
+            if ("BattleCard" === t) return a = parseInt(e[2]), this.CardProxyMap.get(a)
+                ?.Card?.GetGuideUiItemAndUiItemForShowEx(e);
             if ("BattleCardById" === t || "BattleCardSkillById" === t) {
                 var a = Array.from(this.CardProxyMap.values()),
                     r = parseInt(e[2]);

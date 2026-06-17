@@ -7,7 +7,8 @@ const UE = require("ue"),
     PlotTipsViewBase_1 = require("./PlotTipsViewBase");
 class PlotBattleTipsView extends PlotTipsViewBase_1.PlotTipsViewBase {
     constructor() {
-        super(), this.ResourceId = "UiView_BattleTips_Prefab", this.OverrideAudioEventName = "play_external_vo_subtitle_assist", this.OverrideAudioSrcName = "external_plot_voice_assist"
+        super(), this.ResourceId = "UiView_BattleTips_Prefab", this.OverrideAudioEventName =
+            "play_external_vo_subtitle_assist", this.OverrideAudioSrcName = "external_plot_voice_assist"
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

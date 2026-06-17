@@ -12,10 +12,12 @@ class NpcModel {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsNpcModel(t, e) {
-        return (e || new NpcModel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new NpcModel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcModel(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NpcModel).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NpcModel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -118,7 +120,10 @@ class NpcModel {
         return t.endObject()
     }
     static createNpcModel(t, e, s, i, r, o, c, a, d, h, l) {
-        return NpcModel.startNpcModel(t), NpcModel.addType(t, e), NpcModel.addBlueprintPath(t, s), NpcModel.addNpcModelType(t, i), NpcModel.addNpcModel(t, r), NpcModel.addAbp(t, o), NpcModel.addBattleSockets(t, c), NpcModel.addNormalSockets(t, a), NpcModel.addLookingUpAngle(t, d), NpcModel.addBodyType(t, h), NpcModel.addNameZaxisOffset(t, l), NpcModel.endNpcModel(t)
+        return NpcModel.startNpcModel(t), NpcModel.addType(t, e), NpcModel.addBlueprintPath(t, s), NpcModel
+            .addNpcModelType(t, i), NpcModel.addNpcModel(t, r), NpcModel.addAbp(t, o), NpcModel.addBattleSockets(t,
+                c), NpcModel.addNormalSockets(t, a), NpcModel.addLookingUpAngle(t, d), NpcModel.addBodyType(t, h),
+            NpcModel.addNameZaxisOffset(t, l), NpcModel.endNpcModel(t)
     }
 }
 exports.NpcModel = NpcModel;

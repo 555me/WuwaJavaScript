@@ -11,10 +11,12 @@ class ICenterTextFadeOut {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsICenterTextFadeOut(t, e) {
-        return (e || new ICenterTextFadeOut).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ICenterTextFadeOut)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsICenterTextFadeOut(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ICenterTextFadeOut).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ICenterTextFadeOut)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class ICenterTextFadeOut {
         return t.endObject()
     }
     static createICenterTextFadeOut(t, e, r, s) {
-        return ICenterTextFadeOut.startICenterTextFadeOut(t), ICenterTextFadeOut.addType(t, e), ICenterTextFadeOut.addFadeInTime(t, r), ICenterTextFadeOut.addFadeOutTime(t, s), ICenterTextFadeOut.endICenterTextFadeOut(t)
+        return ICenterTextFadeOut.startICenterTextFadeOut(t), ICenterTextFadeOut.addType(t, e), ICenterTextFadeOut
+            .addFadeInTime(t, r), ICenterTextFadeOut.addFadeOutTime(t, s), ICenterTextFadeOut.endICenterTextFadeOut(
+                t)
     }
 }
 exports.ICenterTextFadeOut = ICenterTextFadeOut;

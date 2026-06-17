@@ -19,14 +19,17 @@ class HonamiStoryHoverDescItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(0).SetUIActive(!1)
+        this.GetText(0)
+            .SetUIActive(!1)
     }
     Refresh() {
         var e = ModelManager_1.ModelManager.HonamiStoryModel.PollutionLevel,
             t = ModelManager_1.ModelManager.HonamiStoryModel.PollutionLevelMap?.get(e),
             i = (t?.PersistMilliseconds ?? 0) * MathUtils_1.MathUtils.MillisecondToSecond,
             t = t?.MonsterEnhanceLevel ?? 0;
-        HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryTopTower() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "HonamiStory_PollutionTowerLevelTips", e, t) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "HonamiStory_PollutionLevelTips", e, i, t)
+        HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryTopTower() ? LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(1), "HonamiStory_PollutionTowerLevelTips", e, t) : LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), "HonamiStory_PollutionLevelTips", e, i, t)
     }
 }
 class HonamiStoryHoverInfoItem extends UiPanelBase_1.UiPanelBase {
@@ -41,7 +44,8 @@ class HonamiStoryHoverInfoItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.SGe = new HonamiStoryHoverDescItem, await this.SGe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.SGe = new HonamiStoryHoverDescItem, await this.SGe.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner())
     }
     OnStart() {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "HonamiStory_PollutionLevel")
@@ -64,19 +68,23 @@ class BattleHonamiStoryMapLevelHoverItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.xKt = new HonamiStoryHoverInfoItem, await this.xKt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.xKt = new HonamiStoryHoverInfoItem, await this.xKt.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner())
     }
     OnStart() {
         var e = this.RootItem;
-        e.SetAnchorHAlign(2), e.SetAnchorVAlign(1), e.SetAnchorOffsetX(0), e.SetAnchorOffsetY(0), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(e)
+        e.SetAnchorHAlign(2), e.SetAnchorVAlign(1), e.SetAnchorOffsetX(0), e.SetAnchorOffsetY(0), this.$pt =
+            new UiSequencePlayer_1.UiSequencePlayer(e)
     }
     OnBeforeShow() {
-        this.$pt.StopPrevSequence(!1, !0), this.$pt.PlaySequencePurely("Start"), this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.TDe = void 0, this.$pt?.StopPrevSequence(!1, !0), this.SetActive(!1), this.vOm?.()
-        }, 8e3)
+        this.$pt.StopPrevSequence(!1, !0), this.$pt.PlaySequencePurely("Start"), this.TDe = TimerSystem_1
+            .GameplayTimerSystem.Delay(() => {
+                this.TDe = void 0, this.$pt?.StopPrevSequence(!1, !0), this.SetActive(!1), this.vOm?.()
+            }, 8e3)
     }
     async OnBeforeHideAsync() {
-        this.TDe?.Remove(), this.TDe = void 0, this.$pt.StopPrevSequence(!1, !0), await this.$pt?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
+        this.TDe?.Remove(), this.TDe = void 0, this.$pt.StopPrevSequence(!1, !0), await this.$pt
+            ?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
     Refresh() {
         this.xKt?.Refresh()

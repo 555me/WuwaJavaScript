@@ -6,7 +6,8 @@ const CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/Commo
     FishingActivityByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/FishingActivityByActivityId"),
     FishingActivityGroupAll_1 = require("../../../../../Core/Define/ConfigQuery/FishingActivityGroupAll"),
     FishingActivityGroupById_1 = require("../../../../../Core/Define/ConfigQuery/FishingActivityGroupById"),
-    FishingActivityLimitTaskByTaskId_1 = require("../../../../../Core/Define/ConfigQuery/FishingActivityLimitTaskByTaskId"),
+    FishingActivityLimitTaskByTaskId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/FishingActivityLimitTaskByTaskId"),
     FishingActivityMilestoneAll_1 = require("../../../../../Core/Define/ConfigQuery/FishingActivityMilestoneAll"),
     FishingActivityMilestoneById_1 = require("../../../../../Core/Define/ConfigQuery/FishingActivityMilestoneById"),
     FishingDeliveryById_1 = require("../../../../../Core/Define/ConfigQuery/FishingDeliveryById"),
@@ -18,7 +19,8 @@ const CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/Commo
     FishingIllustratedRewardById_1 = require("../../../../../Core/Define/ConfigQuery/FishingIllustratedRewardById"),
     FishingItemAll_1 = require("../../../../../Core/Define/ConfigQuery/FishingItemAll"),
     FishingItemById_1 = require("../../../../../Core/Define/ConfigQuery/FishingItemById"),
-    FishingManualRefreshByEntrustPoolTypeAndStar_1 = require("../../../../../Core/Define/ConfigQuery/FishingManualRefreshByEntrustPoolTypeAndStar"),
+    FishingManualRefreshByEntrustPoolTypeAndStar_1 = require(
+        "../../../../../Core/Define/ConfigQuery/FishingManualRefreshByEntrustPoolTypeAndStar"),
     FishingManualRefreshById_1 = require("../../../../../Core/Define/ConfigQuery/FishingManualRefreshById"),
     FishingNoticeById_1 = require("../../../../../Core/Define/ConfigQuery/FishingNoticeById"),
     FishingNpcPerformById_1 = require("../../../../../Core/Define/ConfigQuery/FishingNpcPerformById"),
@@ -119,7 +121,8 @@ class FishingConfig extends ConfigBase_1.ConfigBase {
         return FishingManualRefreshById_1.configFishingManualRefreshById.GetConfig(i)
     }
     GetFishingManualRefreshByEntrustPoolTypeAndStar(i, e) {
-        return FishingManualRefreshByEntrustPoolTypeAndStar_1.configFishingManualRefreshByEntrustPoolTypeAndStar.GetConfigList(i, e)
+        return FishingManualRefreshByEntrustPoolTypeAndStar_1.configFishingManualRefreshByEntrustPoolTypeAndStar
+            .GetConfigList(i, e)
     }
     GetFishingPointByShowItem(i) {
         return FishingPointByShowItem_1.configFishingPointByShowItem.GetConfigList(i)

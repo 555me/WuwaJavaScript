@@ -11,10 +11,12 @@ class SetTimeLockState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetTimeLockState(t, e) {
-        return (e || new SetTimeLockState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetTimeLockState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetTimeLockState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetTimeLockState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetTimeLockState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     lockState(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class SetTimeLockState {
         return t.endObject()
     }
     static createSetTimeLockState(t, e) {
-        return SetTimeLockState.startSetTimeLockState(t), SetTimeLockState.addLockState(t, e), SetTimeLockState.endSetTimeLockState(t)
+        return SetTimeLockState.startSetTimeLockState(t), SetTimeLockState.addLockState(t, e), SetTimeLockState
+            .endSetTimeLockState(t)
     }
 }
 exports.SetTimeLockState = SetTimeLockState;

@@ -22,10 +22,13 @@ class ActivitySoarData extends ActivityData_1.ActivityBaseData {
         return !this.GetExDataFinishShowState() && this.IsFirstClick()
     }
     IsFirstClick() {
-        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, SOAR_RED_DOT_CACHE_KEY, 0, 0)
+        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0,
+            SOAR_RED_DOT_CACHE_KEY, 0, 0)
     }
     SaveFirstClick() {
-        this.IsFirstClick() && (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, SOAR_RED_DOT_CACHE_KEY, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
+        this.IsFirstClick() && (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id,
+            SOAR_RED_DOT_CACHE_KEY, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot, this.Id))
     }
     GetQuestId() {
         return this.FRe

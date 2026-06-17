@@ -49,36 +49,51 @@ class ChannelController extends UiControllerBase_1.UiControllerBase {
     }
     static OpenGameIntroduction() {
         let e = ModelManager_1.ModelManager.ChannelModel.GameIntroductionUrl;
-        "" === e && (e = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? ConfigManager_1.ConfigManager.CommonConfig.GetGameIntroductionGlobalUrl() : ConfigManager_1.ConfigManager.CommonConfig.GetGameIntroductionUrl());
+        "" === e && (e = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ?
+            ConfigManager_1.ConfigManager.CommonConfig.GetGameIntroductionGlobalUrl() : ConfigManager_1
+            .ConfigManager.CommonConfig.GetGameIntroductionUrl());
         var r = PublicUtil_1.PublicUtil.GetExternalUrl(e, 2) ?? "",
             o = new LogReportDefine_1.GameInformationClickLogEvent;
-        ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenWebView("", r, !0, !0, !0)
+        ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o), ControllerHolder_1
+            .ControllerHolder.KuroSdkController.OpenWebView("", r, !0, !0, !0)
     }
     static OpenGameIntroductionByRoleId(e) {
         let r = ModelManager_1.ModelManager.ChannelModel.GameIntroductionUrl;
-        "" === r && (r = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? ConfigManager_1.ConfigManager.CommonConfig.GetGameIntroductionGlobalUrl() : ConfigManager_1.ConfigManager.CommonConfig.GetGameIntroductionUrl());
+        "" === r && (r = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ?
+            ConfigManager_1.ConfigManager.CommonConfig.GetGameIntroductionGlobalUrl() : ConfigManager_1
+            .ConfigManager.CommonConfig.GetGameIntroductionUrl());
         var e = (PublicUtil_1.PublicUtil.GetExternalUrl(r, 2) ?? "") + "&role_id=" + e,
             o = new LogReportDefine_1.GameInformationClickLogEvent;
-        ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenWebView("", e, !0, !0, !0)
+        ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o), ControllerHolder_1
+            .ControllerHolder.KuroSdkController.OpenWebView("", e, !0, !0, !0)
     }
     static RequestFirstShareReward(r) {
         var e = new Protocol_1.Aki.Protocol.BCs;
         e.x8n = r, Net_1.Net.Call(28082, e, e => {
-            e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ModelManager_1.ModelManager.ChannelModel.MarkActionShared(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFirstShare))
+            e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ModelManager_1.ModelManager.ChannelModel
+                .MarkActionShared(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .OnFirstShare))
         })
     }
     static GetOpenedShareIds() {
         return ModelManager_1.ModelManager.ChannelModel.GetOpenedShareIds()
     }
     static CouldShare() {
-        return 0 < ModelManager_1.ModelManager.ChannelModel.GetOpenedShareIds().length
+        return 0 < ModelManager_1.ModelManager.ChannelModel.GetOpenedShareIds()
+            .length
     }
     static ShareChannel(e, r, o, t) {
-        r ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 53, "分享图片", ["channel", e], ["shareConfigId", t], ["arraySize", r.Num()]), ModelManager_1.ModelManager.ChannelModel.SharingActionId = o, ModelManager_1.ModelManager.ChannelModel.SharingConfigId = t, (o = new KuroSdkData_1.ShareData).platform = String(e), ControllerHolder_1.ControllerHolder.KuroSdkController.ShareByteData(o, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 53, "分享图片数据为空")
+        r ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 53, "分享图片", ["channel", e], ["shareConfigId",
+                t
+            ], ["arraySize", r.Num()]), ModelManager_1.ModelManager.ChannelModel.SharingActionId = o,
+            ModelManager_1.ModelManager.ChannelModel.SharingConfigId = t, (o = new KuroSdkData_1.ShareData)
+            .platform = String(e), ControllerHolder_1.ControllerHolder.KuroSdkController.ShareByteData(o, r)
+            ) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 53, "分享图片数据为空")
     }
     static CL1(e, r, o) {
         var t = new LogReportDefine_1.ShareEvent;
-        t.i_share_channel = r, t.i_share_result = o ? 1 : 0, t.i_share_scene = e, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
+        t.i_share_channel = r, t.i_share_result = o ? 1 : 0, t.i_share_scene = e, ControllerHolder_1
+            .ControllerHolder.LogReportController.LogReport(t)
     }
     static ShareGacha(e) {
         e = {
@@ -90,11 +105,13 @@ class ChannelController extends UiControllerBase_1.UiControllerBase {
         UiManager_1.UiManager.OpenView("PhotoSaveView", e)
     }
 }
-exports.ChannelController = ChannelController, (_a = ChannelController).dEt = e => {
-    for (const r of e.mGs) ModelManager_1.ModelManager.ChannelModel.MarkActionShared(r)
-}, ChannelController.CEt = e => {
-    var r = ModelManager_1.ModelManager.ChannelModel.SharingActionId,
-        o = ModelManager_1.ModelManager.ChannelModel.SharingConfigId;
-    e && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(r) && _a.RequestFirstShareReward(r), _a.CL1(r, o, e)
-};
+exports.ChannelController = ChannelController, (_a = ChannelController)
+    .dEt = e => {
+        for (const r of e.mGs) ModelManager_1.ModelManager.ChannelModel.MarkActionShared(r)
+    }, ChannelController.CEt = e => {
+        var r = ModelManager_1.ModelManager.ChannelModel.SharingActionId,
+            o = ModelManager_1.ModelManager.ChannelModel.SharingConfigId;
+        e && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(r) && _a.RequestFirstShareReward(r), _a.CL1(r,
+            o, e)
+    };
 //# sourceMappingURL=ChannelController.js.map

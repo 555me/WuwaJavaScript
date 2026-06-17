@@ -7,7 +7,8 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     SkinViewModelBase_1 = require("../../SkinViewModelBase");
 class RoleOrnamentViewModel extends SkinViewModelBase_1.ViewModelBase {
     constructor() {
-        super(), this.O9m = void 0, this.DataMap.set(0, void 0), this.DataMap.set(1, void 0), this.DataMap.set(2, void 0)
+        super(), this.O9m = void 0, this.DataMap.set(0, void 0), this.DataMap.set(1, void 0), this.DataMap.set(
+            2, void 0)
     }
     get ViewData() {
         return this.O9m
@@ -42,16 +43,19 @@ class RoleOrnamentViewModel extends SkinViewModelBase_1.ViewModelBase {
         return {
             DragComponent: e,
             CameraSettingConfig: ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(a),
-            CameraOffsetConfig: n ? ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraOffsetConfig(n) : void 0,
+            CameraOffsetConfig: n ? ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraOffsetConfig(
+                n) : void 0,
             SourceLocation: t.D_K2_GetActorLocation()
         }
     }
     GetDefaultSkinId(e) {
         e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataList(e);
         const t = ModelManager_1.ModelManager.RoleOrnamentModel,
-            n = e => 0 < t.GetSkinAllOrnaments(e.GetItemId()).length;
+            n = e => 0 < t.GetSkinAllOrnaments(e.GetItemId())
+            .length;
         var r = e.find(e => e.IsWear() && n(e));
-        return (r || e.find(n) || e[0]).GetItemId()
+        return (r || e.find(n) || e[0])
+            .GetItemId()
     }
     GetDefaultOrnamentId(e) {
         return ModelManager_1.ModelManager.RoleOrnamentModel.GetSkinAllOrnaments(e, !0)[0]

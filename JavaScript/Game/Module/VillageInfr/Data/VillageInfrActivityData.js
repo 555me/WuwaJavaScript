@@ -14,12 +14,17 @@ class VillageInfrActivityData extends ActivityData_1.ActivityBaseData {
     }
     CheckRedDot() {
         var e;
-        return !!this.IsUnLock() && ((e = ModelManager_1.ModelManager.VillageInfrModel).HasTreeCanLevelUp() || e.GetCanVillageLevelUp() || e.HasScoreReward() || e.GetTaskRedDot())
+        return !!this.IsUnLock() && ((e = ModelManager_1.ModelManager.VillageInfrModel)
+            .HasTreeCanLevelUp() || e.GetCanVillageLevelUp() || e.HasScoreReward() || e.GetTaskRedDot())
     }
     GetExDataFinishShowState() {
         const t = ModelManager_1.ModelManager.VillageInfrModel;
         var e = ConfigManager_1.ConfigManager.VillageInfrConfig;
-        return !t.GetAllTreeData().some(e => e.Status !== Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete) && !(t.GetVillageLevel() < e.GetInfrMaxLevel() || e.GetScoreReward().some(e => !t.IsScoreRewardReceived(e.Id)) || t.GetActivityTaskDataList().some(e => e.Status !== Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken))
+        return !t.GetAllTreeData()
+            .some(e => e.Status !== Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete) && !(t
+                .GetVillageLevel() < e.GetInfrMaxLevel() || e.GetScoreReward()
+                .some(e => !t.IsScoreRewardReceived(e.Id)) || t.GetActivityTaskDataList()
+                .some(e => e.Status !== Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken))
     }
     GetExternalButtonRedPointName() {
         return "VillageInfr"

@@ -11,10 +11,12 @@ class ConnectorEffectConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsConnectorEffectConfig(t, e) {
-        return (e || new ConnectorEffectConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ConnectorEffectConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsConnectorEffectConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ConnectorEffectConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ConnectorEffectConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     effectPath(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class ConnectorEffectConfig {
         return t.endObject()
     }
     static createConnectorEffectConfig(t, e, n, o) {
-        return ConnectorEffectConfig.startConnectorEffectConfig(t), ConnectorEffectConfig.addEffectPath(t, e), ConnectorEffectConfig.addStartPoint(t, n), ConnectorEffectConfig.addEndPoint(t, o), ConnectorEffectConfig.endConnectorEffectConfig(t)
+        return ConnectorEffectConfig.startConnectorEffectConfig(t), ConnectorEffectConfig.addEffectPath(t, e),
+            ConnectorEffectConfig.addStartPoint(t, n), ConnectorEffectConfig.addEndPoint(t, o),
+            ConnectorEffectConfig.endConnectorEffectConfig(t)
     }
 }
 exports.ConnectorEffectConfig = ConnectorEffectConfig;

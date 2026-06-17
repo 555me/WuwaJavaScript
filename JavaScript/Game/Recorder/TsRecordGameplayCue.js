@@ -12,7 +12,8 @@ const UE = require("ue"),
     tmpVector2 = Vector_1.Vector.Create();
 class TsRecordGameplayCue extends UE.KuroRecordEffect {
     constructor() {
-        super(...arguments), this.Path = "", this.Position0 = new UE.Vector, this.BeamData = void 0, this.CurrentTime = 0, this.CurrentIndex = 0, this.SplineComponent = void 0
+        super(...arguments), this.Path = "", this.Position0 = new UE.Vector, this.BeamData = void 0, this
+            .CurrentTime = 0, this.CurrentIndex = 0, this.SplineComponent = void 0
     }
     Constructor() {
         this.CurrentTime = 0, this.CurrentIndex = 0, this.SplineComponent = void 0
@@ -35,15 +36,27 @@ class TsRecordGameplayCue extends UE.KuroRecordEffect {
         if (this.CurrentTime += t, this.BeamData) {
             var e = this.BeamData.TimeLine.Num();
             if (!(e < 1)) {
-                for (; this.CurrentIndex < e && this.BeamData.TimeLine.Get(this.CurrentIndex) < this.CurrentTime;) ++this.CurrentIndex;
+                for (; this.CurrentIndex < e && this.BeamData.TimeLine.Get(this.CurrentIndex) < this
+                    .CurrentTime;) ++this.CurrentIndex;
                 var i, s, r, t = this.BeamData.PointPositions.Get(this.CurrentIndex);
-                this.BeamData.TimeLine.Get(this.CurrentIndex) < this.CurrentTime ? this.SetSpline(1, t, t) : 1 < this.CurrentIndex && (i = this.BeamData.PointPositions.Get(this.CurrentIndex - 1), s = this.BeamData.TimeLine.Get(this.CurrentIndex - 1), r = this.BeamData.TimeLine.Get(this.CurrentIndex), this.SetSpline((this.CurrentTime - s) / (r - s), i, t))
+                this.BeamData.TimeLine.Get(this.CurrentIndex) < this.CurrentTime ? this.SetSpline(1, t, t) : 1 <
+                    this.CurrentIndex && (i = this.BeamData.PointPositions.Get(this.CurrentIndex - 1), s = this
+                        .BeamData.TimeLine.Get(this.CurrentIndex - 1), r = this.BeamData.TimeLine.Get(this
+                            .CurrentIndex), this.SetSpline((this.CurrentTime - s) / (r - s), i, t))
             }
         }
     }
     SpawnHookActorRecord() {
         var t, e = ResourceSystem_1.ResourceSystem.Load(this.Path, UE.NiagaraSystem);
-        e?.IsValid() && this.IsValid() && ((t = this.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)).SetAsset(e), this.BeamData ? (this.SetActorTickEnabled(!0), this.SplineComponent = this.AddComponentByClass(UE.SplineComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.SplineComponent.ClearSplinePoints(), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSplineComponent(t, "NewSpline", this.SplineComponent)) : (this.SetActorTickEnabled(!1), e = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, new UE.VectorDouble(this.Position0)), t.SetNiagaraVariableVec3("End", e)))
+        e?.IsValid() && this.IsValid() && ((t = this.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1,
+                MathUtils_1.MathUtils.DefaultTransform, !1))
+            .SetAsset(e), this.BeamData ? (this.SetActorTickEnabled(!0), this.SplineComponent = this
+                .AddComponentByClass(UE.SplineComponent.StaticClass(), !1, MathUtils_1.MathUtils
+                    .DefaultTransform, !1), this.SplineComponent.ClearSplinePoints(), UE
+                .KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSplineComponent(t, "NewSpline", this
+                    .SplineComponent)) : (this.SetActorTickEnabled(!1), e = UE.KismetMathLibrary
+                .WD_WorldToLocal(GlobalData_1.GlobalData.World, new UE.VectorDouble(this.Position0)), t
+                .SetNiagaraVariableVec3("End", e)))
     }
     SetSpline(e, i, s) {
         if (this.SplineComponent) {
@@ -55,11 +68,16 @@ class TsRecordGameplayCue extends UE.KuroRecordEffect {
                 if (r < a)
                     for (let t = r; t < a; ++t) {
                         var c = t,
-                            c = new UE.SplinePoint(c, Vector_1.Vector.ZeroVector, Vector_1.Vector.ZeroVector, Vector_1.Vector.ZeroVector, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.OneVector, 0);
+                            c = new UE.SplinePoint(c, Vector_1.Vector.ZeroVector, Vector_1.Vector.ZeroVector,
+                                Vector_1.Vector.ZeroVector, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector
+                                .OneVector, 0);
                         this.SplineComponent.AddPoint(c)
                     } else if (a < r)
                         for (let t = r - 1; t >= a; --t) this.SplineComponent.RemoveSplinePoint(t);
-                for (let t = 0; t < a; ++t) tmpVector.FromUeVector(i.Vectors.Get(Math.min(t, h - 1))), tmpVector2.FromUeVector(s.Vectors.Get(Math.min(t, o - 1))), Vector_1.Vector.Lerp(tmpVector, tmpVector2, e, tmpVector), this.SplineComponent.D_SetLocationAtSplinePoint(t, tmpVector.ToUeVector(), 1)
+                for (let t = 0; t < a; ++t) tmpVector.FromUeVector(i.Vectors.Get(Math.min(t, h - 1))),
+                    tmpVector2.FromUeVector(s.Vectors.Get(Math.min(t, o - 1))), Vector_1.Vector.Lerp(tmpVector,
+                        tmpVector2, e, tmpVector), this.SplineComponent.D_SetLocationAtSplinePoint(t, tmpVector
+                        .ToUeVector(), 1)
             }
         }
     }

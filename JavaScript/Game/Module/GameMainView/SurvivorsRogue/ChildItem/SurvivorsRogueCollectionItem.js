@@ -7,7 +7,8 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class SurvivorsRogueCollectionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.CollectionNumText = void 0, this.CollectionEfficiencyTipsSprite = void 0, this.SequencePlayer = void 0
+        super(...arguments), this.CollectionNumText = void 0, this.CollectionEfficiencyTipsSprite = void 0, this
+            .SequencePlayer = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -16,13 +17,15 @@ class SurvivorsRogueCollectionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.CollectionNumText = this.GetText(0), this.CollectionEfficiencyTipsSprite = this.GetSprite(1), this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
+        this.CollectionNumText = this.GetText(0), this.CollectionEfficiencyTipsSprite = this.GetSprite(1), this
+            .SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
     OnBeforeShow() {
         this.SequencePlayer.StopPlayingSequence(), this.SequencePlayer.PlayLevelSequenceByName("Start")
     }
     Refresh(e, s, t) {
-        t && this.SequencePlayer.PlayOrReplaySequenceByName(s ? "BuffAdd" : "Add"), this.CollectionNumText.SetText(e.toString())
+        t && this.SequencePlayer.PlayOrReplaySequenceByName(s ? "BuffAdd" : "Add"), this.CollectionNumText
+            .SetText(e.toString())
     }
 }
 exports.SurvivorsRogueCollectionItem = SurvivorsRogueCollectionItem;

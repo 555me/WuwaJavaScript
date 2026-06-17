@@ -25,7 +25,8 @@ class ExploreProgressReward {
         return this.z7 = r, this.J7 = t, this
     }
     static getRootAsExploreProgressReward(r, t) {
-        return (t || new ExploreProgressReward).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new ExploreProgressReward)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     id() {
         var r = this.J7.__offset(this.z7, 4);

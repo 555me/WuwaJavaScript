@@ -69,7 +69,8 @@ class DrinksConfig extends ConfigBase_1.ConfigBase {
     }
     GetFlavorRangeGroup(r) {
         var i = DrinksFlavorRangeByGroupId_1.configDrinksFlavorRangeByGroupId.GetConfigList(r);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksFlavorRange表无效Group", ["Group", r]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77,
+            "DrinksFlavorRange表无效Group", ["Group", r]), []) : i
     }
     GetFlavorType(r) {
         var i = DrinksFlavorTypeById_1.configDrinksFlavorTypeById.GetConfig(r);
@@ -83,11 +84,13 @@ class DrinksConfig extends ConfigBase_1.ConfigBase {
     }
     GetAllMix() {
         var r = DrinksDrinkMixAll_1.configDrinksDrinkMixAll.GetConfigList();
-        return void 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksDrinkMix表无效"), []) : r
+        return void 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksDrinkMix表无效"),
+        []) : r
     }
     GetRequireListByRole(r) {
         var i = DrinksRequireListByRoleId_1.configDrinksRequireListByRoleId.GetConfigList(r);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksRequireList表无效role", ["role", r]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77,
+            "DrinksRequireList表无效role", ["role", r]), []) : i
     }
     GetStepConfig(r) {
         var i = DrinksStepConfigById_1.configDrinksStepConfigById.GetConfig(r);

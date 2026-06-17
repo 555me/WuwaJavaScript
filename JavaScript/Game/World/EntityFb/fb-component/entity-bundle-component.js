@@ -12,10 +12,12 @@ class EntityBundleComponent {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsEntityBundleComponent(t, n) {
-        return (n || new EntityBundleComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new EntityBundleComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityBundleComponent(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new EntityBundleComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new EntityBundleComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class EntityBundleComponent {
     }
     childInfos(t, n) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (n || new entity_bundle_child_info_js_1.EntityBundleChildInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (n || new entity_bundle_child_info_js_1.EntityBundleChildInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     childInfosLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class EntityBundleComponent {
         return t.endObject()
     }
     static createEntityBundleComponent(t, n, e, i) {
-        return EntityBundleComponent.startEntityBundleComponent(t), EntityBundleComponent.addDisabled(t, n), EntityBundleComponent.addBundleId(t, e), EntityBundleComponent.addChildInfos(t, i), EntityBundleComponent.endEntityBundleComponent(t)
+        return EntityBundleComponent.startEntityBundleComponent(t), EntityBundleComponent.addDisabled(t, n),
+            EntityBundleComponent.addBundleId(t, e), EntityBundleComponent.addChildInfos(t, i),
+            EntityBundleComponent.endEntityBundleComponent(t)
     }
 }
 exports.EntityBundleComponent = EntityBundleComponent;

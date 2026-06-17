@@ -21,7 +21,15 @@ class InstanceDungeonScoreListItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshItem(e) {
         var i = void 0 === e || void 0 === e.MedalPathId;
-        this.GetItem(0)?.SetUIActive(!i), this.GetItem(6)?.SetUIActive(i), this.GetText(5)?.SetUIActive(!1), i || (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), e.TitleTextId1), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), e.TitleTextId2), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), e.TitleTextId3), this.GetText(2)?.SetText(e.ScoreText1), this.GetText(4)?.SetText(e.ScoreText2), this.GetText(8)?.SetText(e.ScoreText3), this.TrySetTextureByPath(e?.MedalPathId, this.GetTexture(7)))
+        this.GetItem(0)
+            ?.SetUIActive(!i), this.GetItem(6)
+            ?.SetUIActive(i), this.GetText(5)
+            ?.SetUIActive(!1), i || (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), e.TitleTextId1),
+                LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), e.TitleTextId2), LguiUtil_1.LguiUtil
+                .TrySetLocalTextNew(this.GetText(5), e.TitleTextId3), this.GetText(2)
+                ?.SetText(e.ScoreText1), this.GetText(4)
+                ?.SetText(e.ScoreText2), this.GetText(8)
+                ?.SetText(e.ScoreText3), this.TrySetTextureByPath(e?.MedalPathId, this.GetTexture(7)))
     }
 }
 exports.InstanceDungeonScoreListItem = InstanceDungeonScoreListItem;

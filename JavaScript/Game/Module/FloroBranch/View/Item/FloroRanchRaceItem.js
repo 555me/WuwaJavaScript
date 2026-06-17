@@ -31,15 +31,22 @@ class FloroRanchRaceItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.HAu = e.SubDungeonData, this.hDp = e.ActivityDataType;
         var r = this.HAu.RaceList,
             s = e.RaceId;
-        if (this.GetSprite(1)?.SetUIActive(0 === s), 0 === s) {
-            this.GetSprite(3)?.SetUIActive(!1), this.GetTexture(2)?.SetUIActive(!1);
+        if (this.GetSprite(1)
+            ?.SetUIActive(0 === s), 0 === s) {
+            this.GetSprite(3)
+                ?.SetUIActive(!1), this.GetTexture(2)
+                ?.SetUIActive(!1);
             const a = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(e.ActivityDataType);
-            void this.GetItem(4)?.SetUIActive(a?.IsOtherRaceHasRedDot(r) ?? !1)
+            void this.GetItem(4)
+                ?.SetUIActive(a?.IsOtherRaceHasRedDot(r) ?? !1)
         } else {
-            r = r.includes(s), r = (this.GetSprite(3)?.SetUIActive(r), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(s));
-            this.GetTexture(2)?.SetUIActive(!0), this.SetTextureByPath(r.Icon, this.GetTexture(2));
+            r = r.includes(s), r = (this.GetSprite(3)
+                ?.SetUIActive(r), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(s));
+            this.GetTexture(2)
+                ?.SetUIActive(!0), this.SetTextureByPath(r.Icon, this.GetTexture(2));
             const a = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(e.ActivityDataType);
-            this.GetItem(4)?.SetUIActive(a?.IsRaceItemHasRedDot(e.RaceId) ?? !1)
+            this.GetItem(4)
+                ?.SetUIActive(a?.IsRaceItemHasRedDot(e.RaceId) ?? !1)
         }
     }
 }

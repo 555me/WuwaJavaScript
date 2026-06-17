@@ -6,7 +6,8 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class TimeTrackControlModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.zxe = void 0, this.Zxe = void 0, this.ewe = void 0, this.twe = 0, this.iwe = 0, this.owe = !1, this.rwe = 0, this.FBn = 0, this.nwe = void 0, this.swe = void 0
+        super(...arguments), this.zxe = void 0, this.Zxe = void 0, this.ewe = void 0, this.twe = 0, this.iwe =
+            0, this.owe = !1, this.rwe = 0, this.FBn = 0, this.nwe = void 0, this.swe = void 0
     }
     get CreatureDataId() {
         return this.twe
@@ -42,7 +43,8 @@ class TimeTrackControlModel extends ModelBase_1.ModelBase {
     }
     awe() {
         var t;
-        this.zxe && void 0 !== this.Zxe && (t = this.zxe.Entity.GetComponent(148)) && (this.ewe = t.GetTimeTrackControlConfig(this.Zxe))
+        this.zxe && void 0 !== this.Zxe && (t = this.zxe.Entity.GetComponent(148)) && (this.ewe = t
+            .GetTimeTrackControlConfig(this.Zxe))
     }
     GetConfigStatesCounts() {
         if (this.ewe)
@@ -61,11 +63,14 @@ class TimeTrackControlModel extends ModelBase_1.ModelBase {
     UpdatePointsUsable() {
         var i = this.GetConfigStatesCounts();
         if (i) {
-            this.swe ? this.swe.fill(!1) : this.swe = new Array(i).fill(!1);
+            this.swe ? this.swe.fill(!1) : this.swe = new Array(i)
+                .fill(!1);
             var s = this.nwe[this.iwe];
             this.swe[this.iwe] = (s.gGs || s.fGs) ?? !1;
-            for (let t = this.iwe - 1; 0 <= t; t--) s.gGs && this.swe[t + 1] ? this.swe[t] = this.nwe[t + 1].gGs ?? !1 : this.swe[t] = !1;
-            for (let t = this.iwe + 1; t < i; t++) s.fGs && this.swe[t - 1] ? this.swe[t] = this.nwe[t - 1].fGs ?? !1 : this.swe[t] = !1
+            for (let t = this.iwe - 1; 0 <= t; t--) s.gGs && this.swe[t + 1] ? this.swe[t] = this.nwe[t + 1]
+                .gGs ?? !1 : this.swe[t] = !1;
+            for (let t = this.iwe + 1; t < i; t++) s.fGs && this.swe[t - 1] ? this.swe[t] = this.nwe[t - 1]
+                .fGs ?? !1 : this.swe[t] = !1
         }
     }
     IsControlPointUsable(t) {

@@ -15,7 +15,11 @@ class KeySettingRowTypeItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i, t, s;
-        1 === e.GetRowType() && (s = e.KeyTypeIconSpritePath, i = this.GetSprite(0), t = this.GetText(1), StringUtils_1.StringUtils.IsEmpty(s) ? i.SetUIActive(!1) : (this.SetSpriteByPath(e.KeyTypeIconSpritePath, i, !1), i.SetUIActive(!0)), s = e.KeyTypeName, StringUtils_1.StringUtils.IsEmpty(s) ? t.SetUIActive(!1) : (LguiUtil_1.LguiUtil.SetLocalTextNew(t, s), t.SetUIActive(!0)))
+        1 === e.GetRowType() && (s = e.KeyTypeIconSpritePath, i = this.GetSprite(0), t = this.GetText(1),
+            StringUtils_1.StringUtils.IsEmpty(s) ? i.SetUIActive(!1) : (this.SetSpriteByPath(e
+                .KeyTypeIconSpritePath, i, !1), i.SetUIActive(!0)), s = e.KeyTypeName, StringUtils_1
+            .StringUtils.IsEmpty(s) ? t.SetUIActive(!1) : (LguiUtil_1.LguiUtil.SetLocalTextNew(t, s), t
+                .SetUIActive(!0)))
     }
 }
 exports.KeySettingRowTypeItem = KeySettingRowTypeItem;

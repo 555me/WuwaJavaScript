@@ -23,13 +23,15 @@ class RecommendQuestTipsSubPanel extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e, t)
     }
     SetTipsTxt(e) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
     BindClickBtnTipsCallBack(e) {
         this.pxl = e
     }
     SetBtnActive(e) {
-        this.GetButton(1)?.RootUIComp.SetUIActive(e)
+        this.GetButton(1)
+            ?.RootUIComp.SetUIActive(e)
     }
 }
 exports.RecommendQuestTipsSubPanel = RecommendQuestTipsSubPanel;

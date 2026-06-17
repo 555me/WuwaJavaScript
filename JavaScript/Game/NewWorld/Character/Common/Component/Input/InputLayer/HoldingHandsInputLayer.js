@@ -26,10 +26,15 @@ class HoldingHandsInputLayer extends InputLayer_1.InputLayer {
         if (e === InputEnums_1.EInputAction.技能1) return HoldingHandsInputLayer.GetSwallowCommand()
     }
     HandleHold(e, n) {
-        if (e === InputEnums_1.EInputAction.技能1) return this.GetIsHoldingHands() && (this.MWu.has(e) || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillLongPressStart, e), n > this.LongHoldLeaveTime && (this.SWu?.ReleaseAllHands("长按技能键", !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillLongPressEnd, e)), this.MWu.set(e, !0)), HoldingHandsInputLayer.GetSwallowCommand()
+        if (e === InputEnums_1.EInputAction.技能1) return this.GetIsHoldingHands() && (this.MWu.has(e) ||
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillLongPressStart, e), n > this
+                .LongHoldLeaveTime && (this.SWu?.ReleaseAllHands("长按技能键", !0), EventSystem_1.EventSystem
+                    .Emit(EventDefine_1.EEventName.SkillLongPressEnd, e)), this.MWu.set(e, !0)),
+            HoldingHandsInputLayer.GetSwallowCommand()
     }
     HandleRelease(e, n) {
-        if (this.MWu.delete(e), e === InputEnums_1.EInputAction.技能1) return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillLongPressEnd, e), HoldingHandsInputLayer.GetSwallowCommand()
+        if (this.MWu.delete(e), e === InputEnums_1.EInputAction.技能1) return EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.SkillLongPressEnd, e), HoldingHandsInputLayer.GetSwallowCommand()
     }
     IsHoldingAction(e) {
         return this.MWu.has(e)

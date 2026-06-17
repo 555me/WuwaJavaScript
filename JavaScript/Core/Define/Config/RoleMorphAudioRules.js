@@ -26,7 +26,8 @@ class RoleMorphAudioRules {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRoleMorphAudioRules(t, i) {
-        return (i || new RoleMorphAudioRules).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RoleMorphAudioRules)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     morphid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -35,12 +36,14 @@ class RoleMorphAudioRules {
     entermorphswitch(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     exitmorphevent(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetIgnoredtypelistAt(t) {
         return this.ignoredtypelist(t)
@@ -55,7 +58,9 @@ class RoleMorphAudioRules {
     }
     ignoredtypelistArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetIgnoredeventlistAt(t) {
         return this.ignoredeventlist(t)
@@ -63,7 +68,8 @@ class RoleMorphAudioRules {
     ignoredeventlist(t, i) {
         var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     ignoredeventlistLength() {
         var t = this.J7.__offset(this.z7, 12);

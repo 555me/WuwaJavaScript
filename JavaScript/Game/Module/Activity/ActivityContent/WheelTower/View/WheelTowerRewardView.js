@@ -16,19 +16,23 @@ const UE = require("ue"),
     wheelTowerDiffList = [0, 1];
 class ActivityWheelTowerRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.ruf = void 0, this.T8e = void 0, this.ouf = !1, this.Hwn = () => {
-            var e = new RewardTabItem;
-            return e.SetToggleClickCallback(this.pqe), e
-        }, this.pqe = e => {
-            this.ruf?.SelectGridProxy(e), this.ouf = 1 === e, this.nuf()
-        }, this.rOe = () => {
-            var e = new RewardItem;
-            return e.SetOnClickReceiveCallback(this.suf), e
-        }, this.suf = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestTaskReceive(this.ouf).then(() => {
-                this.ruf?.GetGenericLayout()?.RefreshWithoutDataSync(), this.nuf()
-            })
-        }
+        super(...arguments), this.Qyi = void 0, this.ruf = void 0, this.T8e = void 0, this.ouf = !1, this.Hwn =
+            () => {
+                var e = new RewardTabItem;
+                return e.SetToggleClickCallback(this.pqe), e
+            }, this.pqe = e => {
+                this.ruf?.SelectGridProxy(e), this.ouf = 1 === e, this.nuf()
+            }, this.rOe = () => {
+                var e = new RewardItem;
+                return e.SetOnClickReceiveCallback(this.suf), e
+            }, this.suf = () => {
+                ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestTaskReceive(this
+                        .ouf)
+                    .then(() => {
+                        this.ruf?.GetGenericLayout()
+                            ?.RefreshWithoutDataSync(), this.nuf()
+                    })
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,11 +44,16 @@ class ActivityWheelTowerRewardView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.ruf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Hwn, void 0), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.rOe, void 0)
+        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, await this.Qyi.CreateThenShowByActorAsync(this
+                .GetItem(0)
+                .GetOwner()), this.ruf = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(1), this.Hwn, void 0), this.T8e = new GenericScrollViewNew_1
+            .GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.rOe, void 0)
     }
     OnStart() {
         this.ruf?.RefreshByData(wheelTowerDiffList, () => {
-            this.ruf?.GetScrollItemByIndex(0)?.SetToggleStateForce(!0, !0)
+            this.ruf?.GetScrollItemByIndex(0)
+                ?.SetToggleStateForce(!0, !0)
         }, !0), this.Qyi?.SetCloseCallBack(() => {
             this.CloseMe()
         })
@@ -90,23 +99,28 @@ class RewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     OnStart() {
         const e = this.GetExtendToggle(0);
-        e.CanExecuteChange.Bind(() => 1 !== e.ToggleState), ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.RecordReadReward()
+        e.CanExecuteChange.Bind(() => 1 !== e.ToggleState), ModelManager_1.ModelManager.WheelTowerModel
+            ?.ActivityData.RecordReadReward()
     }
     Refresh(e, t, i) {
         var e = 1 === (this.auf = e),
             r = e ? "WheelBattleMode_Endless" : "WheelBattleMode_Normal",
-            r = (this.GetText(2)?.ShowTextNew(r), ModelManager_1.ModelManager.WheelTowerModel.ActivityData),
+            r = (this.GetText(2)
+                ?.ShowTextNew(r), ModelManager_1.ModelManager.WheelTowerModel.ActivityData),
             e = e ? 2 : 1,
             s = r.GetTotalRewardProgress(e),
             o = r.GetCurrentRewardProgress(e),
-            o = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelBattleMode_Progress", o, s), r.HasAnyRewardCanReceive(e));
-        this.GetItem(1)?.SetUIActive(o)
+            o = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelBattleMode_Progress", o, s), r
+                .HasAnyRewardCanReceive(e));
+        this.GetItem(1)
+            ?.SetUIActive(o)
     }
     SetToggleClickCallback(e) {
         this.Erf = e
     }
     SetToggleStateForce(e, t) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(e ? 1 : 0, t)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(e ? 1 : 0, t)
     }
     OnDeselected(e) {
         this.SetToggleStateForce(!1, !1)
@@ -132,16 +146,23 @@ class RewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, void 0)
+        this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, void 0)
     }
     Refresh(e, t, i) {
         var r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetRewardConfigById(e),
-            r = (this.GetText(0)?.ShowTextNew(r.Desc), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(r.DropId)),
+            r = (this.GetText(0)
+                ?.ShowTextNew(r.Desc), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(
+                    r.DropId)),
             r = (this.H3e?.RefreshByData(r), ModelManager_1.ModelManager.WheelTowerModel.ActivityData),
             s = r.IsRewardCanReceive(e),
             o = r.IsRewardCompleted(e),
-            s = (this.GetButton(4)?.RootUIComp.SetUIActive(s), this.GetItem(6)?.SetUIActive(o), this.GetItem(5)?.SetUIActive(!s && !o), r.GetTask(e));
-        this.GetText(1)?.SetText(s.Current + "/" + s.Target)
+            s = (this.GetButton(4)
+                ?.RootUIComp.SetUIActive(s), this.GetItem(6)
+                ?.SetUIActive(o), this.GetItem(5)
+                ?.SetUIActive(!s && !o), r.GetTask(e));
+        this.GetText(1)
+            ?.SetText(s.Current + "/" + s.Target)
     }
     SetOnClickReceiveCallback(e) {
         this.huf = e

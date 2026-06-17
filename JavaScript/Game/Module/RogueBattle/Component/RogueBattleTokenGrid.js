@@ -9,7 +9,8 @@ class RogueBattleTokenGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumIt
         super(...arguments), this.Data = void 0, this.SelectCallback = void 0
     }
     OnRefresh(e, t, i) {
-        var o = (this.Data = e).lIc;
+        var o = (this.Data = e)
+            .lIc;
         o && (o = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResBuffPoolById(o.v9n)) && (e = {
             Type: 4,
             Data: e,

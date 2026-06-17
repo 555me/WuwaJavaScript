@@ -19,18 +19,24 @@ const UE = require("ue"),
     ActivityRoleGuideRoleItem_1 = require("./ActivityRoleGuideRoleItem");
 class ActivitySubViewRoleGuide extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.j2e = void 0, this.ANe = void 0, this.W2e = () => {
-            return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
-        }, this.K2e = () => {
-            var i = this.ActivityBaseData.ShowQuestId;
-            2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i) ? UiManager_1.UiManager.OpenView("QuestView", i) : (i = this.ActivityBaseData.RoleGuideConfig.ShowQuestGetWay, StringUtils_1.StringUtils.IsEmpty(i) || (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i), StringUtils_1.StringUtils.IsEmpty(i)) || ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(i))
-        }, this.Q2e = () => {
-            var i = this.ActivityBaseData.RoleQuestId;
-            2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i) && UiManager_1.UiManager.OpenView("QuestView", i)
-        }, this.X2e = () => {
-            var i = [this.ActivityBaseData.RoleTrialId];
-            RoleController_1.RoleController.OpenRoleMainView(1, 0, i)
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe =
+            void 0, this.j2e = void 0, this.ANe = void 0, this.W2e = () => {
+                return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
+            }, this.K2e = () => {
+                var i = this.ActivityBaseData.ShowQuestId;
+                2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i) ? UiManager_1.UiManager
+                    .OpenView("QuestView", i) : (i = this.ActivityBaseData.RoleGuideConfig.ShowQuestGetWay,
+                        StringUtils_1.StringUtils.IsEmpty(i) || (i = MultiTextLang_1.configMultiTextLang
+                            .GetLocalTextNew(i), StringUtils_1.StringUtils.IsEmpty(i)) ||
+                        ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(i))
+            }, this.Q2e = () => {
+                var i = this.ActivityBaseData.RoleQuestId;
+                2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i) && UiManager_1.UiManager
+                    .OpenView("QuestView", i)
+            }, this.X2e = () => {
+                var i = [this.ActivityBaseData.RoleTrialId];
+                RoleController_1.RoleController.OpenRoleMainView(1, 0, i)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -53,17 +59,30 @@ class ActivitySubViewRoleGuide extends ActivitySubViewBase_1.ActivitySubViewBase
     OnSetData() {}
     async OnBeforeStartAsync() {
         var i = this.GetItem(0),
-            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(1)),
-            i = (this.DNe = new ActivityDescriptionTypeB_1.ActivityDescriptionTypeB, await this.DNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
-            i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(4)),
-            i = (this.j2e = new ActivityRoleDescribeComponent_1.ActivityRoleDescribeComponent, await this.j2e.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(3)),
-            i = (this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.ANe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(9)),
+            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(1)),
+            i = (this.DNe = new ActivityDescriptionTypeB_1.ActivityDescriptionTypeB, await this.DNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
+            i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(4)),
+            i = (this.j2e = new ActivityRoleDescribeComponent_1.ActivityRoleDescribeComponent, await this.j2e
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(3)),
+            i = (this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData),
+                await this.ANe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(9)),
             t = this.ActivityBaseData.GetRoleResourcePath();
-        StringUtils_1.StringUtils.IsEmpty(t) || await (new ActivityRoleGuideRoleItem_1.ActivityRoleGuideRoleItem).CreateThenShowByPathAsync(t, i)
+        StringUtils_1.StringUtils.IsEmpty(t) || await (new ActivityRoleGuideRoleItem_1
+                .ActivityRoleGuideRoleItem)
+            .CreateThenShowByPathAsync(t, i)
     }
     OnStart() {
         var i = this.ActivityBaseData.LocalConfig,
-            i = (this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe.SetSubTitleVisible(!StringUtils_1.StringUtils.IsEmpty(i?.DescTheme)), i?.DescTheme && this.LNe.SetSubTitleByTextId(i.DescTheme), this.DNe.SetContentVisible(!StringUtils_1.StringUtils.IsEmpty(i?.Desc)), i?.Desc && this.DNe.SetContentByTextId(i.Desc), this.UNe.SetTitleByTextId("Activity_RoleGuideActivity_RewardDesc"), this.UNe.InitGridLayout(this.W2e), this.ANe.FunctionButton.SetFunction(this.Q2e), MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead"));
+            i = (this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this
+                    .ActivityBaseData.GetTitle()), this.LNe.SetSubTitleVisible(!StringUtils_1.StringUtils
+                    .IsEmpty(i?.DescTheme)), i?.DescTheme && this.LNe.SetSubTitleByTextId(i.DescTheme), this.DNe
+                .SetContentVisible(!StringUtils_1.StringUtils.IsEmpty(i?.Desc)), i?.Desc && this.DNe
+                .SetContentByTextId(i.Desc), this.UNe.SetTitleByTextId("Activity_RoleGuideActivity_RewardDesc"),
+                this.UNe.InitGridLayout(this.W2e), this.ANe.FunctionButton.SetFunction(this.Q2e),
+                MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead"));
         this.ANe.FunctionButton.SetText(i), this.j2e.Update(this.ActivityBaseData.RoleId), this.OnRefreshView()
     }
     OnRefreshView() {
@@ -74,10 +93,18 @@ class ActivitySubViewRoleGuide extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     $2e() {
         var i, t = this.ActivityBaseData?.ShowQuestId;
-        t ? (t = 3 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t), i = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.ActivityBaseData.RoleQuestId), t = t && !(3 === i), this.GetItem(6).SetUIActive(t), t && (i = this.ActivityBaseData.RoleGuideConfig.ShowQuestTips, t = !StringUtils_1.StringUtils.IsEmpty(i), this.GetText(7).SetUIActive(t), t) && this.GetText(7).ShowTextNew(i)) : this.GetItem(6).SetUIActive(!1)
+        t ? (t = 3 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t), i = ModelManager_1
+                .ModelManager.QuestNewModel.GetQuestState(this.ActivityBaseData.RoleQuestId), t = t && !(3 ===
+                    i), this.GetItem(6)
+                .SetUIActive(t), t && (i = this.ActivityBaseData.RoleGuideConfig.ShowQuestTips, t = !
+                    StringUtils_1.StringUtils.IsEmpty(i), this.GetText(7)
+                    .SetUIActive(t), t) && this.GetText(7)
+                .ShowTextNew(i)) : this.GetItem(6)
+            .SetUIActive(!1)
     }
     jqe() {
-        var i = 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.ActivityBaseData.RoleQuestId),
+        var i = 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.ActivityBaseData
+            .RoleQuestId),
             t = [];
         for (const s of this.ActivityBaseData.GetPreviewReward()) {
             var e = {
@@ -92,7 +119,10 @@ class ActivitySubViewRoleGuide extends ActivitySubViewBase_1.ActivitySubViewBase
         var i = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.ActivityBaseData.RoleQuestId),
             t = this.ActivityBaseData.IsUnLock(),
             i = 3 === i;
-        t || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id), this.ANe.SetPanelConditionVisible(!t), this.ANe.FunctionButton.SetActive(t && !i), this.GetItem(5)?.SetUIActive(t && i)
+        t || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData
+                .Id), this.ANe.SetPanelConditionVisible(!t), this.ANe.FunctionButton.SetActive(t && !i), this
+            .GetItem(5)
+            ?.SetUIActive(t && i)
     }
 }
 exports.ActivitySubViewRoleGuide = ActivitySubViewRoleGuide;

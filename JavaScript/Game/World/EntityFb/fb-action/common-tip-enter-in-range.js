@@ -11,10 +11,12 @@ class CommonTipEnterInRange {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsCommonTipEnterInRange(t, n) {
-        return (n || new CommonTipEnterInRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new CommonTipEnterInRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCommonTipEnterInRange(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new CommonTipEnterInRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new CommonTipEnterInRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CommonTipEnterInRange {
         return t.endObject()
     }
     static createCommonTipEnterInRange(t, n, e) {
-        return CommonTipEnterInRange.startCommonTipEnterInRange(t), CommonTipEnterInRange.addType(t, n), CommonTipEnterInRange.addTidText(t, e), CommonTipEnterInRange.endCommonTipEnterInRange(t)
+        return CommonTipEnterInRange.startCommonTipEnterInRange(t), CommonTipEnterInRange.addType(t, n),
+            CommonTipEnterInRange.addTidText(t, e), CommonTipEnterInRange.endCommonTipEnterInRange(t)
     }
 }
 exports.CommonTipEnterInRange = CommonTipEnterInRange;

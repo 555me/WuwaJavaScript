@@ -10,11 +10,13 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class PhantomArenaBattleSkillTips extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Sequence = void 0, this.IsInActive = !1, this.TimerHandle = void 0, this.Nno = e => {
-            "Close" === e && this.SetActive(!1)
-        }, this.Bgf = () => {
-            this.RootItem ? LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0, !0).enterComponentStack.Contains(this.RootItem) || this.dbu() : this.FBd()
-        }
+        super(...arguments), this.Sequence = void 0, this.IsInActive = !1, this.TimerHandle = void 0, this.Nno =
+            e => {
+                "Close" === e && this.SetActive(!1)
+            }, this.Bgf = () => {
+                this.RootItem ? LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0, !0)
+                    .enterComponentStack.Contains(this.RootItem) || this.dbu() : this.FBd()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,7 +25,8 @@ class PhantomArenaBattleSkillTips extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.Nno)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence
+            .BindOnEndSequenceEvent(this.Nno)
     }
     OnBeforeDestroy() {
         this.Sequence.Clear(), this.FBd()
@@ -38,16 +41,19 @@ class PhantomArenaBattleSkillTips extends UiPanelBase_1.UiPanelBase {
         }, 100)
     }
     FBd() {
-        this.TimerHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this.TimerHandle), this.TimerHandle = void 0)
+        this.TimerHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this.TimerHandle), this.TimerHandle =
+            void 0)
     }
     jt_() {
-        this.FBd(), this.SetActive(!0), this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequence("Start")
+        this.FBd(), this.SetActive(!0), this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequence(
+            "Start")
     }
     dbu() {
         this.FBd(), this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequence("Close")
     }
     Refresh(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.SkillName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SkillDesc, ...e.SkillDescParams)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.SkillName), LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(1), e.SkillDesc, ...e.SkillDescParams)
     }
     SetTipsPosition(e, i) {
         this.RootItem?.SetUIParent(e), i ? this.QNm(1, 0, 3) : this.QNm(0, 1, 1)

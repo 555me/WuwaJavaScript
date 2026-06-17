@@ -11,11 +11,17 @@ class FloroRanchEntityBase {
     }
     AddComponent(t) {
         var o = t.Id;
-        if (o < 0) Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "组件未注册, 请检查是否使用装饰器RegisterFloroRanchEntityComponent注册", ["entityName", this.constructor.name], ["componentName", t.name]);
+        if (o < 0) Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58,
+            "组件未注册, 请检查是否使用装饰器RegisterFloroRanchEntityComponent注册", ["entityName", this.constructor.name], [
+                "componentName", t.name
+            ]);
         else {
             if (o >= this.xxo.length)
                 for (let t = this.xxo.length; t <= o; t++) this.xxo.push(void 0);
-            this.xxo[o] ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "添加组件失败：组件已存在，请勿重复添加！", ["entityName", this.constructor.name], ["componentName", t.name]) : ((t = new t).Create(this), this.xxo[o] = t)
+            this.xxo[o] ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58,
+                "添加组件失败：组件已存在，请勿重复添加！", ["entityName", this.constructor.name], ["componentName", t.name]) : ((
+                    t = new t)
+                .Create(this), this.xxo[o] = t)
         }
     }
     GetComponent(t) {
@@ -23,17 +29,23 @@ class FloroRanchEntityBase {
     }
     CheckGetComponent(t) {
         var o = this.GetComponent(t);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "获取组件失败", ["entityId", this.EntityId], ["entityName", this.constructor.name], ["component", t]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "获取组件失败", ["entityId", this
+            .EntityId
+        ], ["entityName", this.constructor.name], ["component", t]), o
     }
     GetDataComponentList() {
         var t = [];
-        for (const o of this.xxo) void 0 !== o && o instanceof FloroRanchEntityDataBaseComponent_1.FloroRanchEntityDataBaseComponent && t.push(o);
+        for (const o of this.xxo) void 0 !== o && o instanceof FloroRanchEntityDataBaseComponent_1
+            .FloroRanchEntityDataBaseComponent && t.push(o);
         return t
     }
     GetUiItemComponent() {
         for (const t of this.xxo)
-            if (void 0 !== t && t instanceof FloroRanchUiItemBaseComponent_1.FloroRanchUiItemBaseComponent) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "获取组件失败", ["entityId", this.EntityId], ["entityName", this.constructor.name], ["component", "FloroRanchUiItemBaseComponent"])
+            if (void 0 !== t && t instanceof FloroRanchUiItemBaseComponent_1.FloroRanchUiItemBaseComponent)
+        return t;
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "获取组件失败", ["entityId", this.EntityId], [
+            "entityName", this.constructor.name
+        ], ["component", "FloroRanchUiItemBaseComponent"])
     }
     Init() {
         for (const t of this.xxo) t?.Init()
@@ -55,10 +67,12 @@ class FloroRanchEntityBase {
         let t = -1;
         switch (this.EntityType) {
             case 1:
-                t = this.CheckGetComponent(1).CardData?.GetRarity() ?? -1;
+                t = this.CheckGetComponent(1)
+                    .CardData?.GetRarity() ?? -1;
                 break;
             case 2:
-                t = this.CheckGetComponent(3).ToyData?.GetRarity() ?? -1
+                t = this.CheckGetComponent(3)
+                    .ToyData?.GetRarity() ?? -1
         }
         return t
     }
@@ -66,10 +80,12 @@ class FloroRanchEntityBase {
         let t = -1;
         switch (this.EntityType) {
             case 1:
-                t = this.CheckGetComponent(1).CardData?.GetRace() ?? -1;
+                t = this.CheckGetComponent(1)
+                    .CardData?.GetRace() ?? -1;
                 break;
             case 2:
-                t = this.CheckGetComponent(3).ToyData?.GetRace() ?? -1
+                t = this.CheckGetComponent(3)
+                    .ToyData?.GetRace() ?? -1
         }
         return t
     }

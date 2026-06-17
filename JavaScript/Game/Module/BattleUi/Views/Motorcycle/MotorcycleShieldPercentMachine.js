@@ -14,7 +14,9 @@ class MotorcycleShieldPercentMachine {
         t !== this.Sst && (this.Sst = t, this.Ist = (t - this.yst) / this.Duration)
     }
     Update(t) {
-        return 0 !== this.Ist && (0 < this.Ist ? (this.yst += this.Ist * t, this.yst >= this.Sst && (this.yst = this.Sst, this.Ist = 0)) : (this.yst += this.Ist * t, this.yst <= this.Sst && (this.yst = this.Sst, this.Ist = 0)), !0)
+        return 0 !== this.Ist && (0 < this.Ist ? (this.yst += this.Ist * t, this.yst >= this.Sst && (this.yst = this
+            .Sst, this.Ist = 0)) : (this.yst += this.Ist * t, this.yst <= this.Sst && (this.yst = this.Sst,
+            this.Ist = 0)), !0)
     }
     GetCurPercent() {
         return this.yst

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionDetectBattleConditionType = exports.unionToUnionDetectBattleConditionType = exports.UnionDetectBattleConditionType = void 0;
+        value: !0
+    }), exports.unionListToUnionDetectBattleConditionType = exports.unionToUnionDetectBattleConditionType = exports
+    .UnionDetectBattleConditionType = void 0;
 const detect_battle_tag_js_1 = require("../fb-action/detect-battle-tag.js");
 var UnionDetectBattleConditionType;
 
@@ -25,7 +26,10 @@ function unionListToUnionDetectBattleConditionType(t, e, n) {
         default:
             return
     }
-}! function(t) {
+}! function (t) {
     t[t.NONE = 0] = "NONE", t[t.DetectBattleTag = 1] = "DetectBattleTag"
-}(UnionDetectBattleConditionType = exports.UnionDetectBattleConditionType || (exports.UnionDetectBattleConditionType = {})), exports.unionToUnionDetectBattleConditionType = unionToUnionDetectBattleConditionType, exports.unionListToUnionDetectBattleConditionType = unionListToUnionDetectBattleConditionType;
+}(UnionDetectBattleConditionType = exports.UnionDetectBattleConditionType || (exports
+    .UnionDetectBattleConditionType = {})), exports.unionToUnionDetectBattleConditionType =
+    unionToUnionDetectBattleConditionType, exports.unionListToUnionDetectBattleConditionType =
+    unionListToUnionDetectBattleConditionType;
 //# sourceMappingURL=union-detect-battle-condition-type.js.map

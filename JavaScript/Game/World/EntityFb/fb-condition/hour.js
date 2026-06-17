@@ -11,10 +11,12 @@ class Hour {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsHour(t, r) {
-        return (r || new Hour).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new Hour)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHour(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new Hour).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new Hour)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     hour() {
         var t = this.bb.__offset(this.bb_pos, 4);

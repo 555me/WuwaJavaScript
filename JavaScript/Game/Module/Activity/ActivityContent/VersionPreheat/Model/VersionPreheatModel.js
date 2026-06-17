@@ -16,10 +16,12 @@ const ModelBase_1 = require("../../../../../../Core/Framework/ModelBase"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 class VersionPreheatModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CurrentUsingVersionPreheatId = void 0, this.I_l = void 0, this.FCl = void 0, this.VCl = void 0, this.HCl = void 0, this.T_l = void 0, this.UVa = void 0
+        super(...arguments), this.CurrentUsingVersionPreheatId = void 0, this.I_l = void 0, this.FCl = void 0,
+            this.VCl = void 0, this.HCl = void 0, this.T_l = void 0, this.UVa = void 0
     }
     OnInit() {
-        return this.T_l = new VersionPreheatActivityContext_1.VersionPreheatActivityContext, this.UVa = new VersionPreheatConfigContext_1.VersionPreheatConfigContext, !0
+        return this.T_l = new VersionPreheatActivityContext_1.VersionPreheatActivityContext, this.UVa =
+            new VersionPreheatConfigContext_1.VersionPreheatConfigContext, !0
     }
     OnClear() {
         return this.T_l.Dispose(), !0
@@ -37,7 +39,8 @@ class VersionPreheatModel extends ModelBase_1.ModelBase {
         if (this.IsBonusAvailable && !this.IsBonusClicked()) return !0;
         for (const e of this.UVa.AllQuestCfg) {
             var t = this.T_l.QuestCache.get(e.Id);
-            if (void 0 !== t && (0 !== this.GetQuestStateById(e.Id) && !this.IsQuestClickedById(e.Id))) return !0
+            if (void 0 !== t && (0 !== this.GetQuestStateById(e.Id) && !this.IsQuestClickedById(e.Id))) return !
+                0
         }
         return !1
     }
@@ -61,7 +64,8 @@ class VersionPreheatModel extends ModelBase_1.ModelBase {
                 Id: t,
                 State: this.R_l(e),
                 NumberTextId: "Preheating_Serial_Number",
-                NumberTextArg: t.toString().padStart(2, "0"),
+                NumberTextArg: t.toString()
+                    .padStart(2, "0"),
                 TitleTextId: this.UVa.GetQuestTitleTextIdById(t),
                 UnlockTimestamp: e.UnlockTimestamp
             };
@@ -130,13 +134,15 @@ class VersionPreheatModel extends ModelBase_1.ModelBase {
             LeftToggleData: {
                 Id: t,
                 ContentTextId: this.UVa.GetVoteLeftTipsTextIdById(t),
-                ClickFunc: ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.HandleVoteClickAsync,
+                ClickFunc: ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance
+                    .HandleVoteClickAsync,
                 ClickPassData: !0
             },
             RightToggleData: {
                 Id: t,
                 ContentTextId: this.UVa.GetVoteRightTipsTextIdById(t),
-                ClickFunc: ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.HandleVoteClickAsync,
+                ClickFunc: ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance
+                    .HandleVoteClickAsync,
                 ClickPassData: !1
             },
             ItemListData: this.UVa.GetQuestRewardItemListById(t),
@@ -146,32 +152,44 @@ class VersionPreheatModel extends ModelBase_1.ModelBase {
     R_l(t) {
         if (TimeUtil_1.TimeUtil.GetServerTimeStamp() < t.UnlockTimestamp) return 0;
         var e = this.UVa.GetPreIdById(t.Id);
-        if (0 < e && (void 0 === this.T_l.QuestCache.get(e) || !ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.IsQuestFinishedById(e))) return 0;
-        return ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.IsQuestFinishedById(t.Id) ? 3 : t.Rewarded ? 2 : 1
+        if (0 < e && (void 0 === this.T_l.QuestCache.get(e) || !ActivityVersionPreheatController_1
+                .ActivityVersionPreheatController.Instance.IsQuestFinishedById(e))) return 0;
+        return ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.IsQuestFinishedById(
+            t.Id) ? 3 : t.Rewarded ? 2 : 1
     }
     IsQuestClickedById(t) {
-        return void 0 === this.I_l && (this.I_l = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VersionPreheatToQuestClicked)), this.I_l?.get(t) ?? !1
+        return void 0 === this.I_l && (this.I_l = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.VersionPreheatToQuestClicked)), this.I_l?.get(t) ?? !1
     }
     SetQuestClickedById(t) {
-        void 0 === this.I_l && (this.I_l = new Map), this.I_l.set(t, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VersionPreheatToQuestClicked, this.I_l), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.T_l.Id)
+        void 0 === this.I_l && (this.I_l = new Map), this.I_l.set(t, !0), LocalStorage_1.LocalStorage.SetPlayer(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.VersionPreheatToQuestClicked, this.I_l),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.T_l.Id)
     }
     IsQuestPlayedById(t) {
-        return void 0 === this.VCl && (this.VCl = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VersionPreheatToQuestPlayed)), this.VCl?.get(t) ?? !1
+        return void 0 === this.VCl && (this.VCl = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.VersionPreheatToQuestPlayed)), this.VCl?.get(t) ?? !1
     }
     SetQuestPlayedById(t) {
-        void 0 === this.VCl && (this.VCl = new Map), this.VCl.set(t, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VersionPreheatToQuestPlayed, this.VCl)
+        void 0 === this.VCl && (this.VCl = new Map), this.VCl.set(t, !0), LocalStorage_1.LocalStorage.SetPlayer(
+            LocalStorageDefine_1.ELocalStoragePlayerKey.VersionPreheatToQuestPlayed, this.VCl)
     }
     IsBonusClicked() {
-        return void 0 === this.FCl && (this.FCl = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VersionPreheatBonusClicked)), this.FCl ?? !1
+        return void 0 === this.FCl && (this.FCl = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.VersionPreheatBonusClicked)), this.FCl ?? !1
     }
     SetBonusClicked() {
-        void 0 === this.FCl && (this.FCl = !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VersionPreheatBonusClicked, this.FCl), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.T_l.Id)
+        void 0 === this.FCl && (this.FCl = !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.VersionPreheatBonusClicked, this.FCl), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.T_l.Id)
     }
     IsBonusPlayed() {
-        return void 0 === this.HCl && (this.HCl = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VersionPreheatBonusPlayed)), this.HCl ?? !1
+        return void 0 === this.HCl && (this.HCl = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.VersionPreheatBonusPlayed)), this.HCl ?? !1
     }
     SetBonusPlayed() {
-        void 0 === this.HCl && (this.HCl = !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VersionPreheatBonusPlayed, this.HCl)
+        void 0 === this.HCl && (this.HCl = !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.VersionPreheatBonusPlayed, this.HCl)
     }
     x_l(t) {
         var e = this.UVa,
@@ -218,17 +236,20 @@ class VersionPreheatModel extends ModelBase_1.ModelBase {
         }
     }
     w_l(t, e) {
-        if (!(e < 2)) return e = 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? VersionPreheatDefine_1.HERO_ROLE_ID : VersionPreheatDefine_1.HEROINE_ROLE_ID, {
-            NpcIconPath: ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(e)?.RoleHeadIconCircle ?? "",
-            NpcContentTextId: this.UVa.GetSelfChatContentTextIdById(t)
-        }
+        if (!(e < 2)) return e = 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ?
+            VersionPreheatDefine_1.HERO_ROLE_ID : VersionPreheatDefine_1.HEROINE_ROLE_ID, {
+                NpcIconPath: ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(e)
+                    ?.RoleHeadIconCircle ?? "",
+                NpcContentTextId: this.UVa.GetSelfChatContentTextIdById(t)
+            }
     }
     A_l(t, e) {
         return {
             QuestContentTextId: this.UVa.GetQuestContentTextIdById(t),
             ItemListData: this.UVa.GetQuestRewardItemListById(t),
             IsReceived: 2 === e,
-            ClickFunc: ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.HandleQuestDetailClickInReward,
+            ClickFunc: ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance
+                .HandleQuestDetailClickInReward,
             ClickPassData: this.UVa.GetQuestIdById(t)
         }
     }

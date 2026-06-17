@@ -15,20 +15,23 @@ const UE = require("ue"),
     FlagChallengeRewardItem_1 = require("./FlagChallengeRewardItem");
 class FlagChallengeRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.LOe = 0, this.zJa = void 0, this.T8e = void 0, this.TYe = void 0, this.CNe = void 0, this.i0C = "", this.V2i = () => {
-            this.CloseMe()
-        }, this.rOe = () => {
-            var e = new FlagChallengeRewardItem_1.FlagChallengeRewardItem;
-            return e.SetReceiveCallback(this.lwg), e
-        }, this.JGn = () => {
-            var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRewardHelpId();
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
-        }, this.lwg = e => {
-            var i = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetCanReceiveTaskIdList();
-            ControllerHolder_1.ControllerHolder.FlagChallengeController.RequestFlagChallengeReward(this.LOe, i)
-        }, this.Ymf = e => {
-            e === this.LOe && this.Esi()
-        }
+        super(...arguments), this.LOe = 0, this.zJa = void 0, this.T8e = void 0, this.TYe = void 0, this.CNe =
+            void 0, this.i0C = "", this.V2i = () => {
+                this.CloseMe()
+            }, this.rOe = () => {
+                var e = new FlagChallengeRewardItem_1.FlagChallengeRewardItem;
+                return e.SetReceiveCallback(this.lwg), e
+            }, this.JGn = () => {
+                var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRewardHelpId();
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
+            }, this.lwg = e => {
+                var i = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe)
+                    .GetCanReceiveTaskIdList();
+                ControllerHolder_1.ControllerHolder.FlagChallengeController.RequestFlagChallengeReward(this.LOe,
+                    i)
+            }, this.Ymf = e => {
+                e === this.LOe && this.Esi()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -39,11 +42,16 @@ class FlagChallengeRewardView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        this.LOe = this.OpenParam, this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.V2i);
-        ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRewardHelpId() ? (this.zJa.SetHelpBtnActive(!0), this.zJa.SetHelpCallBack(this.JGn)) : this.zJa.SetHelpBtnActive(!1);
+        this.LOe = this.OpenParam, this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa
+            .SetCloseCallBack(this.V2i);
+        ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRewardHelpId() ? (this.zJa.SetHelpBtnActive(!0),
+            this.zJa.SetHelpCallBack(this.JGn)) : this.zJa.SetHelpBtnActive(!1);
         var e = this.GetScrollViewWithScrollbar(1),
-            i = this.GetItem(2).GetOwner();
-        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.rOe, i), this.Esi(), this.TYe = this.GetText(3), this.CNe = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LOe), this.i0C = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"), this.tEC()
+            i = this.GetItem(2)
+            .GetOwner();
+        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.rOe, i), this.Esi(), this.TYe = this
+            .GetText(3), this.CNe = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LOe), this
+            .i0C = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"), this.tEC()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeTaskUpdate, this.Ymf)
@@ -56,10 +64,12 @@ class FlagChallengeRewardView extends UiTickViewBase_1.UiTickViewBase {
     }
     tEC() {
         var e;
-        this.TYe && this.CNe && (e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.EndShowTime, this.i0C), this.TYe.SetText(e))
+        this.TYe && this.CNe && (e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe
+            .EndShowTime, this.i0C), this.TYe.SetText(e))
     }
     Esi() {
-        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetTaskDataList();
+        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe)
+            .GetTaskDataList();
         this.T8e.RefreshByData(e, void 0, !0)
     }
 }

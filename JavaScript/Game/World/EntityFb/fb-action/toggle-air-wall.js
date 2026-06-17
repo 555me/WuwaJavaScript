@@ -13,10 +13,12 @@ class ToggleAirWall {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsToggleAirWall(t, r) {
-        return (r || new ToggleAirWall).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ToggleAirWall)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsToggleAirWall(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ToggleAirWall).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ToggleAirWall)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     optionType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +30,8 @@ class ToggleAirWall {
     }
     actorRefs(t, r) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (r || new actor_ref_js_1.ActorRef).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (r || new actor_ref_js_1.ActorRef)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     actorRefsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -58,7 +61,8 @@ class ToggleAirWall {
         return t.endObject()
     }
     static createToggleAirWall(t, r, e, i) {
-        return ToggleAirWall.startToggleAirWall(t), ToggleAirWall.addOptionType(t, r), ToggleAirWall.addOption(t, e), ToggleAirWall.addActorRefs(t, i), ToggleAirWall.endToggleAirWall(t)
+        return ToggleAirWall.startToggleAirWall(t), ToggleAirWall.addOptionType(t, r), ToggleAirWall.addOption(t,
+            e), ToggleAirWall.addActorRefs(t, i), ToggleAirWall.endToggleAirWall(t)
     }
 }
 exports.ToggleAirWall = ToggleAirWall;

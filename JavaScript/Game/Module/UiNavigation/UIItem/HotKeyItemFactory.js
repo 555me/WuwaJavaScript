@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.HotKeyItemFactory = void 0;
 const Log_1 = require("../../../../Core/Common/Log"),
-    ProjectionPhotoItemDragCancelComponent_1 = require("../../../LevelGamePlay/ProjectionPhotoGameplay/ProjectionPhotoItemDragCancelComponent"),
+    ProjectionPhotoItemDragCancelComponent_1 = require(
+        "../../../LevelGamePlay/ProjectionPhotoGameplay/ProjectionPhotoItemDragCancelComponent"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     AutoPilotRideShareBtnComponent_1 = require("../UIComponent/AutoPilot/AutoPilotRideShareBtnComponent"),
     BackComponent_1 = require("../UIComponent/BackComponent"),
@@ -53,12 +54,17 @@ const Log_1 = require("../../../../Core/Common/Log"),
     MotorMusicSortCancelComponent_1 = require("../UIComponent/MotorMusicSortCancelComponent"),
     NavigationGroupComponent_1 = require("../UIComponent/NavigationGroupComponent"),
     OpenRouletteSetViewComponent_1 = require("../UIComponent/OpenRouletteSetViewComponent"),
-    PhantomArenaBattleCardCancelComponent_1 = require("../UIComponent/PhantomArena/PhantomArenaBattleCardCancelComponent"),
-    PhantomArenaBattleCardRecycleComponent_1 = require("../UIComponent/PhantomArena/PhantomArenaBattleCardRecycleComponent"),
-    PhantomArenaBattleCardSelectComponent_1 = require("../UIComponent/PhantomArena/PhantomArenaBattleCardSelectComponent"),
+    PhantomArenaBattleCardCancelComponent_1 = require(
+        "../UIComponent/PhantomArena/PhantomArenaBattleCardCancelComponent"),
+    PhantomArenaBattleCardRecycleComponent_1 = require(
+        "../UIComponent/PhantomArena/PhantomArenaBattleCardRecycleComponent"),
+    PhantomArenaBattleCardSelectComponent_1 = require(
+        "../UIComponent/PhantomArena/PhantomArenaBattleCardSelectComponent"),
     PhantomArenaBattleCardTipsComponent_1 = require("../UIComponent/PhantomArena/PhantomArenaBattleCardTipsComponent"),
-    PhantomArenaBattleLayoutHoistComponent_1 = require("../UIComponent/PhantomArena/PhantomArenaBattleLayoutHoistComponent"),
-    PhantomArenaBattleNavigationNextComponent_1 = require("../UIComponent/PhantomArena/PhantomArenaBattleNavigationNextComponent"),
+    PhantomArenaBattleLayoutHoistComponent_1 = require(
+        "../UIComponent/PhantomArena/PhantomArenaBattleLayoutHoistComponent"),
+    PhantomArenaBattleNavigationNextComponent_1 = require(
+        "../UIComponent/PhantomArena/PhantomArenaBattleNavigationNextComponent"),
     PhantomArenaCardInfoComponent_1 = require("../UIComponent/PhantomArena/PhantomArenaCardInfoComponent"),
     PhotographSetVisibleComponent_1 = require("../UIComponent/PhotographSetVisibleComponent"),
     PlotInteractComponent_1 = require("../UIComponent/PlotInteractComponent"),
@@ -91,7 +97,9 @@ class HotKeyItemFactory {
             case "MultipleHotKey":
                 return HotKeyItemFactory.Bqe(o, MultipleHotKeyItem_1.MultipleHotKeyItem, n);
             default:
-                return void(Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "导航快捷键的参数配置错误!", ["Mode", e], ["index", n]))
+                return void(Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "导航快捷键的参数配置错误!", ["Mode",
+                    e
+                ], ["index", n]))
         }
     }
     static async Bqe(o, e, n) {
@@ -102,14 +110,17 @@ class HotKeyItemFactory {
         var t = ConfigManager_1.ConfigManager.UiNavigationConfig.GetHotKeyMapConfig(e);
         if (t) {
             var a = this.Aqo.get(t.Type);
-            if (a) return (a = this.Pqo(a, e)).SetHotKeyFunctionType(t.Type), await a.CreateThenShowByActorAsync(o), a.SetHotKeyType(n), a.InitHotKeyLogicMode(), a;
+            if (a) return (a = this.Pqo(a, e))
+                .SetHotKeyFunctionType(t.Type), await a.CreateThenShowByActorAsync(o), a.SetHotKeyType(n), a
+                .InitHotKeyLogicMode(), a;
             Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "热键组件类型不存在!代码未进行注册", ["type", t.Type])
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiNavigation", 10, "导航组中单个配置找不到", ["hotKeyMapId", e])
     }
     static Pqo(o, e) {
         return new o(e)
     }
-}(exports.HotKeyItemFactory = HotKeyItemFactory).Aqo = new Map([
+}(exports.HotKeyItemFactory = HotKeyItemFactory)
+.Aqo = new Map([
     ["MarkBookNext", MarkBookComponent_1.MarkBookNextComponent],
     ["MarkBookPrev", MarkBookComponent_1.MarkBookPrevComponent],
     ["NavigationNext", NavigationGroupComponent_1.NavigationGroupNextComponent],
@@ -160,7 +171,8 @@ class HotKeyItemFactory {
     ["FollowItem", FollowItemComponent_1.FollowItemComponent],
     ["BagTagNavigationNext", BagTagNavigationNextComponent_1.BagTagNavigationNextComponent],
     ["CommonConsumeNavigationNext", CommonConsumeNavigationNext_1.CommonConsumeNavigationNext],
-    ["CommonConsumeNavigationInsideNext", CommonConsumeNavigationInsideNext_1.CommonConsumeNavigationInsideNext],
+    ["CommonConsumeNavigationInsideNext", CommonConsumeNavigationInsideNext_1
+    .CommonConsumeNavigationInsideNext],
     ["BattleViewCamera", BattleViewCameraComponent_1.BattleViewCameraComponent],
     ["RouletteNavigation", RouletteNavigationComponent_1.RouletteNavigationComponent],
     ["SettingSliderIncreaseInside", SliderInsideComponent_1.SettingSliderIncreaseInsideComponent],
@@ -195,7 +207,8 @@ class HotKeyItemFactory {
     ["OpenRouletteSetView", OpenRouletteSetViewComponent_1.OpenRouletteSetViewComponent],
     ["RouletteSwitchToggle", RouletteSwitchToggleComponent_1.RouletteSwitchToggleComponent],
     ["PhotographSetVisible", PhotographSetVisibleComponent_1.PhotographSetVisibleComponent],
-    ["MapTravelTaskNavigationNext", MapTravelTaskNavigationNextComponent_1.MapTravelTaskNavigationNextComponent],
+    ["MapTravelTaskNavigationNext", MapTravelTaskNavigationNextComponent_1
+    .MapTravelTaskNavigationNextComponent],
     ["ShipTowerSwitchRightTeam", ShipTowerSwitchRightTeamComponent_1.ShipTowerSwitchRightTeamComponent],
     ["ShipTowerAutoLeftTeam", ShipTowerAutoLeftTeamComponent_1.ShipTowerAutoLeftTeamComponent],
     ["OpenTermExplanationView", TermExplanationComponent_1.TermExplanationComponent],
@@ -205,12 +218,22 @@ class HotKeyItemFactory {
     ["DangoLevelUp", InstanceDungeonWorldClickComponent_1.InstanceDungeonWorldClickComponent],
     ["DangoShop", InstanceDungeonWorldClickComponent_1.InstanceDungeonWorldClickComponent],
     ["PhantomArenaBattleCardTips", PhantomArenaBattleCardTipsComponent_1.PhantomArenaBattleCardTipsComponent],
-    ["PhantomArenaBattleCardCancel", PhantomArenaBattleCardCancelComponent_1.PhantomArenaBattleCardCancelComponent],
-    ["PhantomArenaBattleCardSelect", PhantomArenaBattleCardSelectComponent_1.PhantomArenaBattleCardSelectComponent],
-    ["PhantomArenaBattleLayoutHoist", PhantomArenaBattleLayoutHoistComponent_1.PhantomArenaBattleLayoutHoistComponent],
-    ["PhantomArenaBattleCardRecycle", PhantomArenaBattleCardRecycleComponent_1.PhantomArenaBattleCardRecycleComponent],
+    ["PhantomArenaBattleCardCancel", PhantomArenaBattleCardCancelComponent_1
+        .PhantomArenaBattleCardCancelComponent
+    ],
+    ["PhantomArenaBattleCardSelect", PhantomArenaBattleCardSelectComponent_1
+        .PhantomArenaBattleCardSelectComponent
+    ],
+    ["PhantomArenaBattleLayoutHoist", PhantomArenaBattleLayoutHoistComponent_1
+        .PhantomArenaBattleLayoutHoistComponent
+    ],
+    ["PhantomArenaBattleCardRecycle", PhantomArenaBattleCardRecycleComponent_1
+        .PhantomArenaBattleCardRecycleComponent
+    ],
     ["PhantomArenaCardInfo", PhantomArenaCardInfoComponent_1.PhantomArenaCardInfoComponent],
-    ["PhantomArenaBattleNavigationNext", PhantomArenaBattleNavigationNextComponent_1.PhantomArenaBattleNavigationNextComponent],
+    ["PhantomArenaBattleNavigationNext", PhantomArenaBattleNavigationNextComponent_1
+        .PhantomArenaBattleNavigationNextComponent
+    ],
     ["SeekTraceMoveUp", SeekTraceInteractComponent_1.SeekTraceMoveUpComponent],
     ["SeekTraceMoveDown", SeekTraceInteractComponent_1.SeekTraceMoveDownComponent],
     ["SeekTraceMoveLeft", SeekTraceInteractComponent_1.SeekTraceMoveLeftComponent],
@@ -236,6 +259,8 @@ class HotKeyItemFactory {
     ["MotorMusicSortDragCancel", MotorMusicSortCancelComponent_1.MotorMusicSortDragCancelComponent],
     ["FormationChoseRole", FormationChoseRoleComponent_1.FormationChoseRoleComponent],
     ["FormationCancelChoseRole", FormationCancelChoseRoleComponent_1.FormationCancelChoseRoleComponent],
-    ["ProjectionPhotoItemDragCancel", ProjectionPhotoItemDragCancelComponent_1.ProjectionPhotoItemDragCancelComponent]
+    ["ProjectionPhotoItemDragCancel", ProjectionPhotoItemDragCancelComponent_1
+        .ProjectionPhotoItemDragCancelComponent
+    ]
 ]);
 //# sourceMappingURL=HotKeyItemFactory.js.map

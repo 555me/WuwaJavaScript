@@ -13,7 +13,9 @@ class VisionRefineMainAttributeItem extends GridProxyAbstract_1.GridProxyAbstrac
         ]
     }
     Refresh(t, e, i) {
-        this.GetText(0)?.ShowTextNew(t.NameTextId), this.GetText(1)?.SetText(t.NumberText ?? ""), this.SetTextureByPath(t.IconPath ?? "", this.GetTexture(2))
+        this.GetText(0)
+            ?.ShowTextNew(t.NameTextId), this.GetText(1)
+            ?.SetText(t.NumberText ?? ""), this.SetTextureByPath(t.IconPath ?? "", this.GetTexture(2))
     }
 }
 exports.VisionRefineMainAttributeItem = VisionRefineMainAttributeItem;

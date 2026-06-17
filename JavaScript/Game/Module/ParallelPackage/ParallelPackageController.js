@@ -25,28 +25,38 @@ class ParallelPackageController extends ControllerBase_1.ControllerBase {
         return this.zUd(), !0
     }
     static TestParallelPackage() {
-        this.GmTest = !0, BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().ParallelPackageDescUrl = {
-            MainUrl: "https://gm-test.aki-game.com/force_update/OptionalUpdate.json",
-            SubUrl: "https://gm-test.aki-game.com/force_update/OptionalUpdate.json"
-        }, this.zUd()
+        this.GmTest = !0, BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo()
+            .ParallelPackageDescUrl = {
+                MainUrl: "https://gm-test.aki-game.com/force_update/OptionalUpdate.json",
+                SubUrl: "https://gm-test.aki-game.com/force_update/OptionalUpdate.json"
+            }, this.zUd()
     }
     static zUd() {
         var e = UE.KuroLauncherLibrary.GetAppParallel();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "InitParallelPackageConfig", ["parallelName", e]), this.JUd(!1, this.ZUd)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "InitParallelPackageConfig", ["parallelName",
+            e]), this.JUd(!1, this.ZUd)
     }
     static Nrd(e, o, a = 0) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "InitParallelPackageConfig", ["url", e]), Http_1.Http.Get(e, void 0, (e, a, r) => {
-            o(!(!e || 200 !== a), a, r)
-        })
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "InitParallelPackageConfig", ["url", e]), Http_1
+            .Http.Get(e, void 0, (e, a, r) => {
+                o(!(!e || 200 !== a), a, r)
+            })
     }
     static JUd(o, t) {
         let l;
-        l = BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().ParallelPackageDescUrl ? o ? BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().ParallelPackageDescUrl.MainUrl : BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().ParallelPackageDescUrl.SubUrl : "", this.Nrd(l, (e, a, r) => {
-            e ? t(e, r) : o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "InitParallelPackageConfig", ["Failed to get parallel package config", l]), t(e, r)) : this.JUd(!0, t)
-        })
+        l = BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo()
+            .ParallelPackageDescUrl ? o ? BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo()
+            .ParallelPackageDescUrl.MainUrl : BaseConfigController_1.BaseConfigController
+            .GetCdnReturnConfigInfo()
+            .ParallelPackageDescUrl.SubUrl : "", this.Nrd(l, (e, a, r) => {
+                e ? t(e, r) : o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27,
+                    "InitParallelPackageConfig", ["Failed to get parallel package config", l]), t(e,
+                    r)) : this.JUd(!0, t)
+            })
     }
     static oxd() {
-        var e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ParallelPackageVersion);
+        var e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey
+            .ParallelPackageVersion);
         return void 0 === e ? "" : e
     }
     static CheckParallelPackageWithCache() {
@@ -55,7 +65,10 @@ class ParallelPackageController extends ControllerBase_1.ControllerBase {
     }
     static CheckParallelPackage() {
         var e, a, r;
-        return !(!Info_1.Info.IsMobilePlatform() || void 0 === this.Lo || !(e = this.sxd()) || (a = e.parentVersion, e = e.childVersion, r = UE.KuroLauncherLibrary.GetAppVersion(), this.Nnm(a) !== this.Nnm(r)) || (a = Number(e), r = Number(UE.KuroLauncherLibrary.GetAppChangeList()), isNaN(a)) || isNaN(r)) && r < a
+        return !(!Info_1.Info.IsMobilePlatform() || void 0 === this.Lo || !(e = this.sxd()) || (a = e
+            .parentVersion, e = e.childVersion, r = UE.KuroLauncherLibrary.GetAppVersion(), this.Nnm(
+            a) !== this.Nnm(r)) || (a = Number(e), r = Number(UE.KuroLauncherLibrary
+        .GetAppChangeList()), isNaN(a)) || isNaN(r)) && r < a
     }
     static Nnm(e) {
         var a = e.split(".");
@@ -75,7 +88,8 @@ class ParallelPackageController extends ControllerBase_1.ControllerBase {
     }
     static sxd() {
         if (void 0 !== this.Lo && void 0 !== this.Lo.version) {
-            var e = PublicUtil_1.PublicUtil.OverridePackageId ?? ControllerHolder_1.ControllerHolder.KuroSdkController.GetPackageId();
+            var e = PublicUtil_1.PublicUtil.OverridePackageId ?? ControllerHolder_1.ControllerHolder
+                .KuroSdkController.GetPackageId();
             for (const a of this.Lo.packageConfig ?? [])
                 if (a.packageId === e) return a
         }
@@ -87,7 +101,11 @@ class ParallelPackageController extends ControllerBase_1.ControllerBase {
                 l = LanguageSystem_1.LanguageSystem.PackageLanguage;
             let e = this.lxd(l),
                 a = this.hxd(l),
-                r = ("" === e && (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ParallelPackageUpdateDefaultTitle") ?? ""), "" === a && (a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ParallelPackageUpdateDefaultDesc") ?? ""), t.SetTitle(e), t.SetTextArgs(a), t.HasToggle = !0, !(t.ToggleTextKey = "ParallelPackageVersionTip"));
+                r = ("" === e && (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                        "ParallelPackageUpdateDefaultTitle") ?? ""), "" === a && (a = MultiTextLang_1
+                        .configMultiTextLang.GetLocalTextNew("ParallelPackageUpdateDefaultDesc") ?? ""), t
+                    .SetTitle(e), t.SetTextArgs(a), t.HasToggle = !0, !(t.ToggleTextKey =
+                        "ParallelPackageVersionTip"));
             t.SetToggleFunction(e => {
                 r = e
             }), t.CanExecuteCloseFunc = e => 2 !== e, t.FunctionMap.set(2, () => {
@@ -100,12 +118,21 @@ class ParallelPackageController extends ControllerBase_1.ControllerBase {
                 e.i_type = 2, LogReportController_1.LogReportController.LogReport(e)
             }), t.SetCloseFunction(() => {
                 var e;
-                r && (e = this.axd(), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ParallelPackageVersion, e))
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t), 0 === o && (l = new LogReportDefine_1.AutoShowParallelDownloadConfirmBox, LogReportController_1.LogReportController.LogReport(l))
+                r && (e = this.axd(), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1
+                    .ELocalStorageGlobalKey.ParallelPackageVersion, e))
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t), 0 === o && (
+                l = new LogReportDefine_1.AutoShowParallelDownloadConfirmBox, LogReportController_1
+                .LogReportController.LogReport(l))
         }
     }
 }
-exports.ParallelPackageController = ParallelPackageController, (_a = ParallelPackageController).GmTest = !1, ParallelPackageController.Lo = void 0, ParallelPackageController.nxd = !1, ParallelPackageController.ZUd = (e, a) => {
-    e ? _a.Lo = Json_1.Json.Parse(a) : Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "InitParallelPackageConfig fail", [a, BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().ParallelPackageDescUrl])
-};
+exports.ParallelPackageController = ParallelPackageController, (_a = ParallelPackageController)
+    .GmTest = !1, ParallelPackageController.Lo = void 0, ParallelPackageController.nxd = !1, ParallelPackageController
+    .ZUd = (e, a) => {
+        e ? _a.Lo = Json_1.Json.Parse(a) : Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27,
+            "InitParallelPackageConfig fail", [a, BaseConfigController_1.BaseConfigController
+                .GetCdnReturnConfigInfo()
+                .ParallelPackageDescUrl
+            ])
+    };
 //# sourceMappingURL=ParallelPackageController.js.map

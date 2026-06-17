@@ -133,7 +133,8 @@ class WeaponConf {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsWeaponConf(t, i) {
-        return (i || new WeaponConf).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new WeaponConf)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     itemid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -146,7 +147,8 @@ class WeaponConf {
     weaponname(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     qualityid() {
         var t = this.J7.__offset(this.z7, 10);
@@ -177,7 +179,9 @@ class WeaponConf {
     }
     modelsArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetModelsindexAt(t) {
         return this.modelsindex(t)
@@ -192,7 +196,9 @@ class WeaponConf {
     }
     modelsindexArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     resonlevellimit() {
         var t = this.J7.__offset(this.z7, 22);
@@ -200,7 +206,8 @@ class WeaponConf {
     }
     firstpropid(t) {
         var i = this.J7.__offset(this.z7, 24);
-        return i ? (t || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     firstcurve() {
         var t = this.J7.__offset(this.z7, 26);
@@ -208,7 +215,8 @@ class WeaponConf {
     }
     secondpropid(t) {
         var i = this.J7.__offset(this.z7, 28);
-        return i ? (t || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     secondcurve() {
         var t = this.J7.__offset(this.z7, 30);
@@ -232,7 +240,8 @@ class WeaponConf {
     standanim(t, i) {
         var s = this.J7.__offset(this.z7, 38),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     standanimLength() {
         var t = this.J7.__offset(this.z7, 38);
@@ -241,14 +250,16 @@ class WeaponConf {
     desc(t) {
         var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetDescparamsAt(t, i) {
         return this.descparams(t)
     }
     descparams(t, i) {
         var s = this.J7.__offset(this.z7, 42);
-        return s ? (i || new StringArray_1.StringArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new StringArray_1.StringArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     descparamsLength() {
         var t = this.J7.__offset(this.z7, 42);
@@ -257,42 +268,50 @@ class WeaponConf {
     typedescription(t) {
         var i = this.J7.__offset(this.z7, 44),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     attributesdescription(t) {
         var i = this.J7.__offset(this.z7, 46),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bgdescription(t) {
         var i = this.J7.__offset(this.z7, 48),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     icon(t) {
         var i = this.J7.__offset(this.z7, 50),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     iconmiddle(t) {
         var i = this.J7.__offset(this.z7, 52),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     iconsmall(t) {
         var i = this.J7.__offset(this.z7, 54),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     iconbig(t) {
         var i = this.J7.__offset(this.z7, 56),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     mesh(t) {
         var i = this.J7.__offset(this.z7, 58),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     maxcapcity() {
         var t = this.J7.__offset(this.z7, 60);
@@ -311,7 +330,9 @@ class WeaponConf {
     }
     itemaccessArray() {
         var t = this.J7.__offset(this.z7, 62);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     obtainedshow() {
         var t = this.J7.__offset(this.z7, 64);
@@ -320,7 +341,8 @@ class WeaponConf {
     obtainedshowdescription(t) {
         var i = this.J7.__offset(this.z7, 66),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     numlimit() {
         var t = this.J7.__offset(this.z7, 68);
@@ -337,7 +359,8 @@ class WeaponConf {
     resonanceicon(t) {
         var i = this.J7.__offset(this.z7, 74),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     hiddentime() {
         var t = this.J7.__offset(this.z7, 76);

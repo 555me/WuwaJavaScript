@@ -11,7 +11,8 @@ class StringBuilder {
         return this.kz
     }
     Append(...t) {
-        for (const r of t) "string" == typeof r ? this.kz.push(r) : r instanceof Array ? this.kz.push(...r) : r instanceof StringBuilder ? this.kz.push(...r.Store) : this.kz.push(r)
+        for (const r of t) "string" == typeof r ? this.kz.push(r) : r instanceof Array ? this.kz.push(...r) :
+            r instanceof StringBuilder ? this.kz.push(...r.Store) : this.kz.push(r)
     }
     RemoveLast(r) {
         for (let t = 0; t < r; ++t) this.kz.pop()

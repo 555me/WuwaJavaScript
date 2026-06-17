@@ -32,11 +32,16 @@ class AutoPilotUtil {
             c = 0,
             u = !1,
             _ = !1;
-        return 1 === e && r && a ? (n = this.GetDistanceAlongSplineAtWorldLocation(t, r), h = this.GetDistanceAlongSplineAtWorldLocation(t, a), c = h - n, u = !0, _ = !0) : 0 === i && r ? (n = this.GetDistanceAlongSplineAtWorldLocation(t, r), c = l - n, u = !0) : i === e - 1 && a ? (h = this.GetDistanceAlongSplineAtWorldLocation(t, a), c = h, _ = !0) : c = l, this.V_g.Stop(), this.GenerateSplinePoints(t, n, h, o, u, _, s), c
+        return 1 === e && r && a ? (n = this.GetDistanceAlongSplineAtWorldLocation(t, r), h = this
+                .GetDistanceAlongSplineAtWorldLocation(t, a), c = h - n, u = !0, _ = !0) : 0 === i && r ? (n = this
+                .GetDistanceAlongSplineAtWorldLocation(t, r), c = l - n, u = !0) : i === e - 1 && a ? (h = this
+                .GetDistanceAlongSplineAtWorldLocation(t, a), c = h, _ = !0) : c = l, this.V_g.Stop(), this
+            .GenerateSplinePoints(t, n, h, o, u, _, s), c
     }
     static GetDistanceAlongSplineAtWorldLocation(t, i) {
         this._gg.Start();
-        i = t.D_FindInputKeyClosestToWorldLocation(i.ToUeVector(!0)), t = t.GetDistanceAlongSplineAtSplineInputKey(i);
+        i = t.D_FindInputKeyClosestToWorldLocation(i.ToUeVector(!0)), t = t.GetDistanceAlongSplineAtSplineInputKey(
+            i);
         return this._gg.Stop(), t
     }
     static GenerateSplinePoints(i, e, t, o, r, a, s) {
@@ -53,7 +58,8 @@ class AutoPilotUtil {
         }
     }
     static d0n(t, i) {
-        i = i.D_GetLocationAtDistanceAlongSpline(t, 1), this.CTn.Set(i.X, i.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn, this.Q8m), t = this.Q8m.ToUeVector2D(!0);
+        i = i.D_GetLocationAtDistanceAlongSpline(t, 1), this.CTn.Set(i.X, i.Y), MapUtil_1.MapUtil
+            .WorldPosition2UiPosition2D(this.CTn, this.Q8m), t = this.Q8m.ToUeVector2D(!0);
         return t
     }
     static ProcessSplinePointsForAutoPilotRoute(t, i, o, r) {
@@ -81,7 +87,8 @@ class AutoPilotUtil {
     }
     static CheckReachEnd(t, i, e, o = 1e3) {
         this.N_g.Start();
-        i = this.GetDistanceAlongSplineAtWorldLocation(t, i), t = this.GetDistanceAlongSplineAtWorldLocation(t, e) - i;
+        i = this.GetDistanceAlongSplineAtWorldLocation(t, i), t = this.GetDistanceAlongSplineAtWorldLocation(t, e) -
+            i;
         return this.N_g.Stop(), t < o
     }
     static IsNearRoadWay(t, i) {
@@ -89,11 +96,19 @@ class AutoPilotUtil {
         this.F_g.Start();
         var e = t.RoadSpline.D_FindInputKeyClosestToWorldLocation(i.ToUeVector(!0)),
             e = t.RoadSpline.D_GetLocationAtSplineInputKey(e, 1),
-            o = (ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode && (0, o = new UE.LinearColor(1, 0, 0, 0), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e, 30, 30, o, 30)), this.Wye.FromUeVector(e), Vector_1.Vector.DistSquared(i, this.Wye)),
+            o = (ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode && (0, o = new UE.LinearColor(1, 0, 0, 0),
+                    UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e, 30, 30, o, 30)), this
+                .Wye.FromUeVector(e), Vector_1.Vector.DistSquared(i, this.Wye)),
             e = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotRoadWayWidthOffset,
             i = t.Width / 2 + e,
             t = i * i;
         return this.F_g.Stop(), o <= t
     }
-}(exports.AutoPilotUtil = AutoPilotUtil).CTn = Vector2D_1.Vector2D.Create(), AutoPilotUtil.Q8m = Vector2D_1.Vector2D.Create(), AutoPilotUtil.gz = [], AutoPilotUtil.Wye = Vector_1.Vector.Create(), AutoPilotUtil.G_g = Stats_1.Stat.Create("GenerateSplinePoints"), AutoPilotUtil.F_g = Stats_1.Stat.Create("IsNearRoadWay"), AutoPilotUtil.V_g = Stats_1.Stat.Create("ProcessRoadwaySpline"), AutoPilotUtil.N_g = Stats_1.Stat.Create("CheckReachEnd"), AutoPilotUtil.ugg = Stats_1.Stat.Create("ProcessSplinePointsForAutoPilotRoute"), AutoPilotUtil._gg = Stats_1.Stat.Create("GetDistanceAlongSplineAtWorldLocation");
+}(exports.AutoPilotUtil = AutoPilotUtil)
+.CTn = Vector2D_1.Vector2D.Create(), AutoPilotUtil.Q8m = Vector2D_1.Vector2D.Create(), AutoPilotUtil.gz = [],
+    AutoPilotUtil.Wye = Vector_1.Vector.Create(), AutoPilotUtil.G_g = Stats_1.Stat.Create("GenerateSplinePoints"),
+    AutoPilotUtil.F_g = Stats_1.Stat.Create("IsNearRoadWay"), AutoPilotUtil.V_g = Stats_1.Stat.Create(
+        "ProcessRoadwaySpline"), AutoPilotUtil.N_g = Stats_1.Stat.Create("CheckReachEnd"), AutoPilotUtil.ugg = Stats_1
+    .Stat.Create("ProcessSplinePointsForAutoPilotRoute"), AutoPilotUtil._gg = Stats_1.Stat.Create(
+        "GetDistanceAlongSplineAtWorldLocation");
 //# sourceMappingURL=AutoPilotUtil.js.map

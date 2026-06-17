@@ -30,7 +30,8 @@ function unionListToUnionFillConfig(i, n, e) {
         default:
             return
     }
-}! function(i) {
+}! function (i) {
     i[i.NONE = 0] = "NONE", i[i.DirectionFill = 1] = "DirectionFill", i[i.FixedFill = 2] = "FixedFill"
-}(UnionFillConfig = exports.UnionFillConfig || (exports.UnionFillConfig = {})), exports.unionToUnionFillConfig = unionToUnionFillConfig, exports.unionListToUnionFillConfig = unionListToUnionFillConfig;
+}(UnionFillConfig = exports.UnionFillConfig || (exports.UnionFillConfig = {})), exports.unionToUnionFillConfig =
+    unionToUnionFillConfig, exports.unionListToUnionFillConfig = unionListToUnionFillConfig;
 //# sourceMappingURL=union-fill-config.js.map

@@ -11,10 +11,12 @@ class CheckCollectionShopState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckCollectionShopState(t, e) {
-        return (e || new CheckCollectionShopState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckCollectionShopState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckCollectionShopState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckCollectionShopState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckCollectionShopState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CheckCollectionShopState {
         return t.endObject()
     }
     static createCheckCollectionShopState(t, e, o) {
-        return CheckCollectionShopState.startCheckCollectionShopState(t), CheckCollectionShopState.addType(t, e), CheckCollectionShopState.addShopType(t, o), CheckCollectionShopState.endCheckCollectionShopState(t)
+        return CheckCollectionShopState.startCheckCollectionShopState(t), CheckCollectionShopState.addType(t, e),
+            CheckCollectionShopState.addShopType(t, o), CheckCollectionShopState.endCheckCollectionShopState(t)
     }
 }
 exports.CheckCollectionShopState = CheckCollectionShopState;

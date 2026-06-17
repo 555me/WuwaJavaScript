@@ -11,10 +11,12 @@ class Wait {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsWait(t, i) {
-        return (i || new Wait).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new Wait)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsWait(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new Wait).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new Wait)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     min() {
         var t = this.bb.__offset(this.bb_pos, 4);

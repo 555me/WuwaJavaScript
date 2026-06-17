@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionCondition2Helper_1 = require("../Condition/UnionCondition2Helper");
 class FbCompleteGuide {
     constructor(i) {
-        this.FbDataInternal = i, this.u_h = !1, this.f8o = void 0, this.ich = !1, this.rch = void 0, this.guh = !1, this.fuh = 0
+        this.FbDataInternal = i, this.u_h = !1, this.f8o = void 0, this.ich = !1, this.rch = void 0, this.guh = !1,
+            this.fuh = 0
     }
     static Create(i) {
         if (i) return new FbCompleteGuide(i)
@@ -21,7 +22,8 @@ class FbCompleteGuide {
                 for (let i = 0; i < t; ++i) {
                     var e = this.FbDataInternal.conditionsExtType(i),
                         s = UnionCondition2Helper_1.UnionCondition2Helper.GetUnionCondition2Object(e),
-                        e = UnionCondition2Helper_1.UnionCondition2Helper.ReadUnionCondition2(e, this.FbDataInternal.conditions(i, s));
+                        e = UnionCondition2Helper_1.UnionCondition2Helper.ReadUnionCondition2(e, this.FbDataInternal
+                            .conditions(i, s));
                     void 0 !== e && this.rch.push(e)
                 }
         }

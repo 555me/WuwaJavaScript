@@ -55,12 +55,15 @@ class AiInteractionItemQueryManager {
     onr(t, e, r) {
         var i, s, o = new Array,
             n = e * e;
-        for (const a of this.enr) this.nnr(a, r) || (i = this.snr(t, a)) <= n && ((s = new ItemQueryResult).Entity = a, s.Length = Math.sqrt(i), o.push(s));
+        for (const a of this.enr) this.nnr(a, r) || (i = this.snr(t, a)) <= n && ((s = new ItemQueryResult)
+            .Entity = a, s.Length = Math.sqrt(i), o.push(s));
         return o
     }
     rnr(t, e, r, i) {
         var s, o, n = new Array;
-        for (const a of this.enr) this.nnr(a, i) || (s = this.anr(t, a, r))[1] && (s = s[0]) <= e && ((o = new ItemQueryResult).Entity = a, o.Length = s, n.push(o));
+        for (const a of this.enr) this.nnr(a, i) || (s = this.anr(t, a, r))[1] && (s = s[0]) <= e && ((o =
+                new ItemQueryResult)
+            .Entity = a, o.Length = s, n.push(o));
         return n
     }
     tnr(t, e) {
@@ -73,19 +76,24 @@ class AiInteractionItemQueryManager {
     inr(t, e, r) {
         var i, s = new ItemQueryResult;
         s.Length = MathUtils_1.MathUtils.MaxFloat;
-        for (const o of this.enr) this.nnr(o, r) || (i = this.anr(t, o, e))[1] && (i = i[0]) <= s.Length && (s.Entity = o, s.Length = i);
+        for (const o of this.enr) this.nnr(o, r) || (i = this.anr(t, o, e))[1] && (i = i[0]) <= s.Length && (s
+            .Entity = o, s.Length = i);
         return s
     }
     snr(t, e) {
         var r = this.cz,
-            t = (r.FromUeVector(t), e.GetComponent(218).ActorLocation),
+            t = (r.FromUeVector(t), e.GetComponent(218)
+                .ActorLocation),
             e = (r.Subtraction(Vector_1.Vector.Create(t), r), r.SizeSquared());
         return e
     }
     anr(t, e, r) {
         var i = new Array,
-            e = e.GetComponent(218).ActorLocation;
-        return AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(r, t, e, i) ? [AiContollerLibrary_1.AiControllerLibrary.GetPathLength(t, i), !0] : [-1, !1]
+            e = e.GetComponent(218)
+            .ActorLocation;
+        return AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(r, t, e, i) ? [AiContollerLibrary_1
+            .AiControllerLibrary.GetPathLength(t, i), !0
+        ] : [-1, !1]
     }
     nnr(e, r) {
         var t = e.GetComponent(158);
@@ -95,11 +103,13 @@ class AiInteractionItemQueryManager {
             if (t.IsSearchByAi !== r.IsSearchedMarkByAi) return !0;
             if (r) {
                 let t = !1;
-                for (const i of r.Tag)("Weapon" !== i || ModelManager_1.ModelManager.AiWeaponModel.HasWeaponConfig(e, r.Entity)) && (t = !0);
+                for (const i of r.Tag)("Weapon" !== i || ModelManager_1.ModelManager.AiWeaponModel.HasWeaponConfig(
+                    e, r.Entity)) && (t = !0);
                 if (!t) return !0
             }
         }
         return !1
     }
-}(exports.AiInteractionItemQueryManager = AiInteractionItemQueryManager).za = void 0;
+}(exports.AiInteractionItemQueryManager = AiInteractionItemQueryManager)
+.za = void 0;
 //# sourceMappingURL=AiInteractionItemQueryManager.js.map

@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const FbRenderTrajectoryConfig_1 = require("./FbRenderTrajectoryConfig");
 class FbCircumnutation {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.x2h = !1, this.R2h = 0, this.w2h = !1, this.P2h = void 0, this.tdh = !1, this.idh = void 0, this.U2h = !1, this.D2h = 0, this.B2h = !1, this.q2h = 0, this.k2h = !1, this.G2h = void 0, this.O2h = !1, this.F2h = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.x2h = !1, this.R2h = 0, this.w2h = !1, this
+            .P2h = void 0, this.tdh = !1, this.idh = void 0, this.U2h = !1, this.D2h = 0, this.B2h = !1, this.q2h =
+            0, this.k2h = !1, this.G2h = void 0, this.O2h = !1, this.F2h = void 0
     }
     static Create(t) {
         if (t) return new FbCircumnutation(t)
@@ -32,7 +34,8 @@ class FbCircumnutation {
         return this.k2h || (this.k2h = !0, this.G2h = this.FbDataInternal.angularVelocityCurve()), this.G2h
     }
     get RenderTrajectoryConfig() {
-        return this.O2h || (this.O2h = !0, this.F2h = FbRenderTrajectoryConfig_1.FbRenderTrajectoryConfig.Create(this.FbDataInternal.renderTrajectoryConfig())), this.F2h
+        return this.O2h || (this.O2h = !0, this.F2h = FbRenderTrajectoryConfig_1.FbRenderTrajectoryConfig.Create(
+            this.FbDataInternal.renderTrajectoryConfig())), this.F2h
     }
 }
 exports.FbCircumnutation = FbCircumnutation;

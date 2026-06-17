@@ -9,7 +9,11 @@ const Log_1 = require("../../../../Core/Common/Log"),
 class OpenSystemRoleDescription extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, r) {
         var i;
-        return e.BoardId ? !!(i = ConfigManager_1.ConfigManager.JoinTeamConfig.GetRoleDescriptionConfig(e.BoardId)) && void 0 !== await UiManager_1.UiManager.OpenViewAsync("RoleNewJoinTipView", i.RoleId) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 35, "角色入队界面参数有误", ["BoardId", e.BoardId]), !1)
+        return e.BoardId ? !!(i = ConfigManager_1.ConfigManager.JoinTeamConfig.GetRoleDescriptionConfig(e
+            .BoardId)) && void 0 !== await UiManager_1.UiManager.OpenViewAsync("RoleNewJoinTipView", i
+            .RoleId) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 35, "角色入队界面参数有误", ["BoardId", e
+            .BoardId
+        ]), !1)
     }
     GetViewName(e, r) {
         return "RoleNewJoinTipView"

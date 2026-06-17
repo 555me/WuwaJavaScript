@@ -21,7 +21,9 @@ class UpRoleGachaPoolItem extends GachaPoolItem_1.GachaPoolItem {
         ]
     }
     async OnBeforeStartAsync() {
-        this.mWt = new RoleDescribeComponent_1.RoleDescribeComponent, await this.mWt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.mWt = new RoleDescribeComponent_1.RoleDescribeComponent, await this.mWt.CreateThenShowByActorAsync(
+            this.GetItem(1)
+            .GetOwner())
     }
     Refresh() {
         if (this.GachaViewInfo) {
@@ -29,13 +31,18 @@ class UpRoleGachaPoolItem extends GachaPoolItem_1.GachaPoolItem {
             this.mWt.Update(t, 6 !== this.GachaType);
             const i = this.GetTexture(0),
                 s = (this.SetTextureByPath(this.GachaViewInfo.ContentTexturePath, i, void 0, () => {
-                    i.SetSizeFromTexture()
-                }), this.SetTextureByPath(this.GachaViewInfo.TextTexture, this.GetTexture(3)), this.GetTexture(2));
+                        i.SetSizeFromTexture()
+                    }), this.SetTextureByPath(this.GachaViewInfo.TextTexture, this.GetTexture(3)), this
+                    .GetTexture(2));
             this.SetTextureByPath(this.GachaViewInfo.ContentTextureBgPath, s, void 0, () => {
                 s.SetSizeFromTexture()
             });
             t = !StringUtils_1.StringUtils.IsBlank(this.GachaViewInfo.EffectPath);
-            this.GetItem(4).SetUIActive(t), t && (this.SetNiagaraSystemByPath(this.GachaViewInfo.EffectPath, this.GetUiNiagara(5), void 0), this.GachaViewInfo.EffectLocation) && (this.GetItem(4).SetAnchorOffsetX(this.GachaViewInfo.EffectLocation.X), this.GetItem(4).SetAnchorOffsetY(this.GachaViewInfo.EffectLocation.Y))
+            this.GetItem(4)
+                .SetUIActive(t), t && (this.SetNiagaraSystemByPath(this.GachaViewInfo.EffectPath, this
+                    .GetUiNiagara(5), void 0), this.GachaViewInfo.EffectLocation) && (this.GetItem(4)
+                    .SetAnchorOffsetX(this.GachaViewInfo.EffectLocation.X), this.GetItem(4)
+                    .SetAnchorOffsetY(this.GachaViewInfo.EffectLocation.Y))
         }
     }
     SetDescUiActive(t) {

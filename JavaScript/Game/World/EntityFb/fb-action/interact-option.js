@@ -15,10 +15,12 @@ class InteractOption {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsInteractOption(t, i) {
-        return (i || new InteractOption).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InteractOption)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInteractOption(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InteractOption).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InteractOption)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     guid(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -42,7 +44,8 @@ class InteractOption {
     }
     condition(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     uniquenessTest(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
@@ -58,11 +61,13 @@ class InteractOption {
     }
     duration(t) {
         var i = this.bb.__offset(this.bb_pos, 22);
-        return i ? (t || new duration_interact_js_1.DurationInteract).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new duration_interact_js_1.DurationInteract)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     optionLockTip(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (t || new option_lock_tip_js_1.OptionLockTip).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new option_lock_tip_js_1.OptionLockTip)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startInteractOption(t) {
         t.startObject(11)

@@ -15,7 +15,8 @@ class SmallItemGridDisableComponent extends SmallItemGridComponent_1.SmallItemGr
     }
     SetSpriteColor(e) {
         e = UE.Color.FromHex(e);
-        this.GetSprite(0).SetColor(e)
+        this.GetSprite(0)
+            .SetColor(e)
     }
     GetResourceId() {
         return "UiItem_SmallItemDark"

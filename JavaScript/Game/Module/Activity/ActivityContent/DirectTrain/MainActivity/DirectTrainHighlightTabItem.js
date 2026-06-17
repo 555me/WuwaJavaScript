@@ -9,7 +9,9 @@ const UE = require("ue"),
 class DirectTrainHighlightTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.UIi = void 0, this.N8e = () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] HighlightTab点击", ["id", this.Pe?.Id ?? 0]), this.Pe && this.UIi?.(this.Pe)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95,
+                "[DirectTrainMain] HighlightTab点击", ["id", this.Pe?.Id ?? 0]), this.Pe && this.UIi?.(
+                this.Pe)
         }
     }
     OnRegisterComponent() {
@@ -24,7 +26,8 @@ class DirectTrainHighlightTabItem extends GridProxyAbstract_1.GridProxyAbstract 
         this.UIi = t
     }
     Refresh(t, i, e) {
-        this.Pe = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.TabTitle), this.RefreshToggleState(i)
+        this.Pe = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.TabTitle), this.RefreshToggleState(
+            i)
     }
     GetKey(t, i) {
         return t.Id

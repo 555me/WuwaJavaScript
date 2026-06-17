@@ -74,7 +74,8 @@ class BuffItemConfig extends ConfigBase_1.ConfigBase {
         return !!f && !!f.IsBuffItem && void 0 !== this.GetBuffItemConfig(e)
     }
     IsEquipBuffItem(e) {
-        return !!ItemInfoById_1.configItemInfoById.GetConfig(e) && 0 < this.GetBuffEquipItemByItemId(e).length
+        return !!ItemInfoById_1.configItemInfoById.GetConfig(e) && 0 < this.GetBuffEquipItemByItemId(e)
+            .length
     }
     GetBuffEquipItemByRoleId(e) {
         return BuffEquipItemByRoleId_1.configBuffEquipItemByRoleId.GetConfigList(e) ?? []

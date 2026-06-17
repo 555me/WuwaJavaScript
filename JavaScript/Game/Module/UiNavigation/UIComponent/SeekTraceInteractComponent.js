@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.SeekTraceResetItemComponent = exports.SeekTraceSelectItemComponent = exports.SeekTraceMoveRightComponent = exports.SeekTraceMoveLeftComponent = exports.SeekTraceMoveDownComponent = exports.SeekTraceMoveUpComponent = void 0;
+        value: !0
+    }), exports.SeekTraceResetItemComponent = exports.SeekTraceSelectItemComponent = exports
+    .SeekTraceMoveRightComponent = exports.SeekTraceMoveLeftComponent = exports.SeekTraceMoveDownComponent = exports
+    .SeekTraceMoveUpComponent = void 0;
 const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
@@ -11,13 +13,16 @@ class SeekTraceBaseMoveComponent extends HotKeyComponent_1.HotKeyComponent {
         this.SetVisibleMode(2, !0)
     }
     OnPress(e) {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SeekTraceMoveActionInput, this.GetMoveDirection(), !0)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SeekTraceMoveActionInput, this
+        .GetMoveDirection(), !0)
     }
     OnRelease(e) {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SeekTraceMoveActionInput, this.GetMoveDirection(), !1)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SeekTraceMoveActionInput, this
+        .GetMoveDirection(), !1)
     }
     OnInputAxis(e, t) {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SeekTraceMoveAxisInput, this.GetMoveDirection(), t)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SeekTraceMoveAxisInput, this.GetMoveDirection(),
+            t)
     }
 }
 class SeekTraceMoveUpComponent extends SeekTraceBaseMoveComponent {

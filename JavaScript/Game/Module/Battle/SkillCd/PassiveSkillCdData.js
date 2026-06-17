@@ -18,27 +18,38 @@ class PassiveSkillCdData {
 exports.PassiveSkillCdData = PassiveSkillCdData;
 class WorldPassiveSkillCdData {
     constructor() {
-        this.EntitySkillCdMap = new Map, this.AllShareSkillCdData = new PassiveSkillCdData, this.OffRoleSkillCdMap = new Map
+        this.EntitySkillCdMap = new Map, this.AllShareSkillCdData = new PassiveSkillCdData, this.OffRoleSkillCdMap =
+            new Map
     }
     Clear() {
         this.EntitySkillCdMap.clear(), this.AllShareSkillCdData.Clear(), this.OffRoleSkillCdMap.clear()
     }
     InitPassiveSkillCd(i, e) {
         let s = e.CdThreshold;
-        return s < 0 && (s = CommonParamById_1.configCommonParamById.GetFloatConfig("PassiveSkillCdThreshold") ?? 0), this.InitSkillCdCommon(i, e.Id, e.CDTime, e.IsShareAllCdSkill, s)
+        return s < 0 && (s = CommonParamById_1.configCommonParamById.GetFloatConfig("PassiveSkillCdThreshold") ??
+            0), this.InitSkillCdCommon(i, e.Id, e.CDTime, e.IsShareAllCdSkill, s)
     }
     InitSkillCdCommon(i, e, s, t, a) {
         let o = void 0;
         var r, l, n = i.Id;
-        t ? o = this.AllShareSkillCdData : (l = void 0, (o = this.EntitySkillCdMap.get(n)) || (o = i.GetComponent(0).IsRole() && (r = i.GetComponent(0).GetPbDataId(), l = this.OffRoleSkillCdMap.get(r)) ? (this.OffRoleSkillCdMap.delete(r), l) : new PassiveSkillCdData, this.EntitySkillCdMap.set(n, o)));
+        t ? o = this.AllShareSkillCdData : (l = void 0, (o = this.EntitySkillCdMap.get(n)) || (o = i.GetComponent(0)
+            .IsRole() && (r = i.GetComponent(0)
+                .GetPbDataId(), l = this.OffRoleSkillCdMap.get(r)) ? (this.OffRoleSkillCdMap.delete(r), l) :
+            new PassiveSkillCdData, this.EntitySkillCdMap.set(n, o)));
         let d = o.SkillCdInfoMap.get(e);
-        return d || ((d = new PassiveSkillCdInfo_1.PassiveSkillCdInfo).SkillId = e, d.SkillCd = s, void 0 !== a && (d.Threshold = a), d.IsShareAllCdSkill = t, d.CurMaxCd = 0, (r = o.ServerSkillCd.get(e)) && ((l = Time_1.Time.ServerTimeStamp) < r && d.SkillCdFinishStampMap.set(n, Time_1.Time.FlowTime + (r - l)), o.ServerSkillCd.delete(e)), o.SkillCdInfoMap.set(e, d)), d.EntityIds.add(i.Id), d
+        return d || ((d = new PassiveSkillCdInfo_1.PassiveSkillCdInfo)
+            .SkillId = e, d.SkillCd = s, void 0 !== a && (d.Threshold = a), d.IsShareAllCdSkill = t, d
+            .CurMaxCd = 0, (r = o.ServerSkillCd.get(e)) && ((l = Time_1.Time.ServerTimeStamp) < r && d
+                .SkillCdFinishStampMap.set(n, Time_1.Time.FlowTime + (r - l)), o.ServerSkillCd.delete(e)), o
+            .SkillCdInfoMap.set(e, d)), d.EntityIds.add(i.Id), d
     }
     RemoveEntity(i) {
         var e = i.Id,
             s = this.EntitySkillCdMap.get(e);
-        if (s && (this.EntitySkillCdMap.delete(e), i.GetComponent(0).IsRole())) {
-            i = i.GetComponent(0).GetPbDataId();
+        if (s && (this.EntitySkillCdMap.delete(e), i.GetComponent(0)
+                .IsRole())) {
+            i = i.GetComponent(0)
+                .GetPbDataId();
             for (const t of s.SkillCdInfoMap.values()) t.EntityIds.clear();
             this.OffRoleSkillCdMap.set(i, s)
         }
@@ -51,7 +62,9 @@ class WorldPassiveSkillCdData {
             e || (e = new PassiveSkillCdData, this.OffRoleSkillCdMap.set(r.Q6n, e));
             for (const l of r.HBs) {
                 var t, a, o = MathUtils_1.MathUtils.LongToNumber(l.$Bs);
-                o <= s || (t = MathUtils_1.MathUtils.LongToNumber(l.r5n), (a = e.SkillCdInfoMap.get(t)) && i ? (a.SkillCdFinishStampMap.delete(i), a.SkillCdFinishStampMap.set(i, Time_1.Time.FlowTime + (o - s))) : e.ServerSkillCd.set(t, o))
+                o <= s || (t = MathUtils_1.MathUtils.LongToNumber(l.r5n), (a = e.SkillCdInfoMap.get(t)) && i ? (a
+                    .SkillCdFinishStampMap.delete(i), a.SkillCdFinishStampMap.set(i, Time_1.Time.FlowTime +
+                        (o - s))) : e.ServerSkillCd.set(t, o))
             }
         }
     }
@@ -63,8 +76,10 @@ class WorldPassiveSkillCdData {
             if (s?.Valid) {
                 s = s.Entity;
                 if (!e)
-                    if (s.GetComponent(0).IsRole())
-                        if (s.GetComponent(0).GetPbDataId() === i) return [t, e]
+                    if (s.GetComponent(0)
+                        .IsRole())
+                        if (s.GetComponent(0)
+                            .GetPbDataId() === i) return [t, e]
             }
         }
         return [void 0, void 0]

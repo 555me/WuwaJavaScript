@@ -13,18 +13,19 @@ const UE = require("ue"),
     BabelTowerBuffItem_1 = require("./BabelTowerBuffItem");
 class BabelTowerBuffView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.e_c = void 0, this.Ept = void 0, this.t_c = void 0, this.lqe = void 0, this.i_c = void 0, this.cu1 = void 0, this.r_c = -1, this.AMo = () => {
-            this.CloseMe()
-        }, this.gDo = () => {
-            var e = new BabelTowerBuffItem_1.BabelTowerBuffItem;
-            return e.OnToggleClick = this.o_c, e
-        }, this.o_c = e => {
-            this.n_c(e)
-        }, this.s_c = () => {
-            this.a_c()
-        }, this.ERc = () => {
-            this.IRc()
-        }
+        super(...arguments), this.Pe = void 0, this.e_c = void 0, this.Ept = void 0, this.t_c = void 0, this
+            .lqe = void 0, this.i_c = void 0, this.cu1 = void 0, this.r_c = -1, this.AMo = () => {
+                this.CloseMe()
+            }, this.gDo = () => {
+                var e = new BabelTowerBuffItem_1.BabelTowerBuffItem;
+                return e.OnToggleClick = this.o_c, e
+            }, this.o_c = e => {
+                this.n_c(e)
+            }, this.s_c = () => {
+                this.a_c()
+            }, this.ERc = () => {
+                this.IRc()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -44,7 +45,16 @@ class BabelTowerBuffView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Pe = this.OpenParam, this.Pe ? (this.GetButton(1)?.RootUIComp.SetUIActive(!1), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.Ept = new BabelTowerBuffDetailItem_1.BabelTowerBuffDetailItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Ept.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())]), this.lqe.SetCloseCallBack(this.AMo), this.e_c = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4), this.GetItem(5).GetOwner(), this.gDo, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "Data为空")
+        this.Pe = this.OpenParam, this.Pe ? (this.GetButton(1)
+            ?.RootUIComp.SetUIActive(!1), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.Ept =
+            new BabelTowerBuffDetailItem_1.BabelTowerBuffDetailItem, await Promise.all([this.lqe
+                .CreateThenShowByActorAsync(this.GetItem(0)
+                    .GetOwner()), this.Ept.CreateThenShowByActorAsync(this.GetItem(8)
+                    .GetOwner())
+            ]), this.lqe.SetCloseCallBack(this.AMo), this.e_c = new LoopScrollView_1.LoopScrollView(this
+                .GetLoopScrollViewComponent(4), this.GetItem(5)
+                .GetOwner(), this.gDo, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43,
+            "Data为空")
     }
     OnBeforeShow() {
         this.t_c || this.a_c()
@@ -86,11 +96,14 @@ class BabelTowerBuffView extends UiViewBase_1.UiViewBase {
         !this.i_c || this.r_c < 0 || this.r_c >= this.i_c.length || this.Ept.Update(this.i_c[this.r_c])
     }
     f_c(e) {
-        if (this.GetItem(6).SetUIActive(e), e) {
+        if (this.GetItem(6)
+            .SetUIActive(e), e) {
             let e = "";
-            0 === this.cu1 ? e = "PrefabTextItem_1001383652_Text" : 1 === this.cu1 && (e = "PrefabTextItem_438129107_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e)
+            0 === this.cu1 ? e = "PrefabTextItem_1001383652_Text" : 1 === this.cu1 && (e =
+                "PrefabTextItem_438129107_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e)
         }
-        this.GetLoopScrollViewComponent(4).RootUIComp.SetUIActive(!e), this.Ept.SetActive(!e)
+        this.GetLoopScrollViewComponent(4)
+            .RootUIComp.SetUIActive(!e), this.Ept.SetActive(!e)
     }
     n_c(e) {
         !this.i_c || e < 0 || e >= this.i_c.length || (this.r_c = e, this.e_c?.SelectGridProxy(e), this.C_c())

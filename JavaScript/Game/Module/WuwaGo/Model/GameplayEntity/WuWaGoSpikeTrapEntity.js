@@ -7,7 +7,8 @@ const IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent
     WuWaGoGameplayEntityBase_1 = require("./WuWaGoGameplayEntityBase");
 class SpikeTrapRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntityRollbackCapture {
     constructor(t) {
-        super(t), this.QQd = 0, this.dv0 = 0, this.mv0 = 0, this.wf = !1, this.QQd = t.CurrentStepCount, this.dv0 = t.PeekOccupantId(), this.mv0 = t.PeekPrevOccupantId(), this.wf = t.PeekIsDirty()
+        super(t), this.QQd = 0, this.dv0 = 0, this.mv0 = 0, this.wf = !1, this.QQd = t.CurrentStepCount, this
+            .dv0 = t.PeekOccupantId(), this.mv0 = t.PeekPrevOccupantId(), this.wf = t.PeekIsDirty()
     }
     Restore() {
         super.Restore(), this.Entity.RestoreOccupantTrackingForRollback(this.QQd, this.dv0, this.mv0, this.wf)
@@ -15,9 +16,10 @@ class SpikeTrapRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntity
 }
 class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase {
     constructor(t, e, i, s) {
-        super(IComponent_1.EWuWaGoEntityType.SpikeTrap, t, e, i), this.QQd = 0, this.dv0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.mv0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.wf = !1, this.Hp0 = (t, e, i) => {
-            this.VN0(i)
-        }
+        super(IComponent_1.EWuWaGoEntityType.SpikeTrap, t, e, i), this.QQd = 0, this.dv0 = WuWaGoDefine_1
+            .INVALID_UNIT_ID, this.mv0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.wf = !1, this.Hp0 = (t, e, i) => {
+                this.VN0(i)
+            }
     }
     get IsCompleted() {
         return "关卡.Common.状态.完成" === this.State
@@ -26,7 +28,8 @@ class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnt
         return this.QQd
     }
     Destroy() {
-        this.QQd = 0, this.dv0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.mv0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.wf = !1, super.Destroy()
+        this.QQd = 0, this.dv0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.mv0 = WuWaGoDefine_1.INVALID_UNIT_ID, this
+            .wf = !1, super.Destroy()
     }
     CaptureRollback() {
         return new SpikeTrapRollbackCapture(this)
@@ -60,11 +63,13 @@ class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnt
     }
     ConsumeEnterOccupantId() {
         var t, e;
-        if (this.wf) return this.MarkRollbackDirty(), this.wf = !1, t = this.mv0 !== WuWaGoDefine_1.INVALID_UNIT_ID, e = this.dv0 !== WuWaGoDefine_1.INVALID_UNIT_ID, !t && e ? this.dv0 : void 0
+        if (this.wf) return this.MarkRollbackDirty(), this.wf = !1, t = this.mv0 !== WuWaGoDefine_1
+            .INVALID_UNIT_ID, e = this.dv0 !== WuWaGoDefine_1.INVALID_UNIT_ID, !t && e ? this.dv0 : void 0
     }
     OnStepped() {
         if ("关卡.Common.状态.完成" !== this.State) {
-            if (this.MarkRollbackDirty(), this.QQd++, 1 === this.QQd) return this.SetState("关卡.Common.状态.激活"), !1;
+            if (this.MarkRollbackDirty(), this.QQd++, 1 === this.QQd) return this.SetState("关卡.Common.状态.激活"), !
+                1;
             this.SetState("关卡.Common.状态.完成")
         }
         return !0

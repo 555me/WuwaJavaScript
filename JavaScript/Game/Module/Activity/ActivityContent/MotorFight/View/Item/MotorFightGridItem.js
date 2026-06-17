@@ -7,7 +7,8 @@ const UE = require("ue"),
     MotorFightGridMediumItemGrid_1 = require("./MotorFightGridMediumItemGrid");
 class MotorFightGridItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.Data = void 0, this.IsSelected = t => !1, this.Q$l = void 0, this.OnClickCb = void 0
+        super(...arguments), this.Data = void 0, this.IsSelected = t => !1, this.Q$l = void 0, this.OnClickCb =
+            void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -15,7 +16,9 @@ class MotorFightGridItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         ]
     }
     OnStart() {
-        this.Q$l = new MotorFightGridMediumItemGrid_1.MotorFightGridMediumItemGrid, this.Q$l.CreateThenShowByActor(this.GetItem(0).GetOwner()), this.Q$l.OnClickCallBack = this.OnClickCb
+        this.Q$l = new MotorFightGridMediumItemGrid_1.MotorFightGridMediumItemGrid, this.Q$l
+            .CreateThenShowByActor(this.GetItem(0)
+                .GetOwner()), this.Q$l.OnClickCallBack = this.OnClickCb
     }
     Refresh(t) {
         this.Data = t, this.Q$l?.Refresh(t);

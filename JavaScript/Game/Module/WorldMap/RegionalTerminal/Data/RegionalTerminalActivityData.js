@@ -17,20 +17,29 @@ class RegionalTerminalActivityData extends RegionalTerminalGameplayData_1.Region
             if (this.GetShowState()) {
                 var t = new LogReportDefine_1.AreaTerminalActivitySkipLogEvent,
                     r = (t.i_id = this.Id, this.b4c.CanPreOpen() && !this.b4c.IsUnLock());
-                if (r) ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.b4c.Id), e?.(!0), t.i_type = 3, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
-                else if (ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckActivityTeleportHaveSubPackage(this.b4c.Id)) ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.b4c), e?.(!0), this.b4c.GetPreGuideQuestFinishState() ? t.i_type = 4 : t.i_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
+                if (r) ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.b4c.Id), e?.(!
+                    0), t.i_type = 3, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
+                else if (ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckActivityTeleportHaveSubPackage(
+                        this.b4c.Id)) ControllerHolder_1.ControllerHolder.ActivityController
+                    .OpenActivityContentView(this.b4c), e?.(!0), this.b4c.GetPreGuideQuestFinishState() ? t.i_type =
+                    4 : t.i_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
                 else {
                     r = this.b4c.LocalConfig.DownLoadSubPackageList;
                     for (const o of r)
-                        for (const i of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(o)?.Area ?? [])
-                            if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(i)) return void ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm();
-                    ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirmBySubPackageIds(this.b4c.LocalConfig.AreaTips, r)
+                        for (const i of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(o)
+                                ?.Area ?? [])
+                            if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(i))
+                                return void ModelManager_1.ModelManager.SubPackageDownLoadModel
+                                    .OpenBlockNeedReLoginConfirm();
+                    ModelManager_1.ModelManager.SubPackageDownLoadModel
+                        .OpenSubPackageDownLoadConfirmBySubPackageIds(this.b4c.LocalConfig.AreaTips, r)
                 }
             } else e?.(!1);
         else e?.(!1)
     }
     BarFunction() {
-        this.GetLockState() ? ControllerHolder_1.ControllerHolder.RegionalTerminalController.OpenTerminalOverviewView(this.Id) : this.TerminalFunction()
+        this.GetLockState() ? ControllerHolder_1.ControllerHolder.RegionalTerminalController
+            .OpenTerminalOverviewView(this.Id) : this.TerminalFunction()
     }
     GetShowState() {
         return ModelManager_1.ModelManager.ActivityModel.IsActivityOpen(this.GameplayId)
@@ -56,17 +65,22 @@ class RegionalTerminalActivityData extends RegionalTerminalGameplayData_1.Region
             t = this.b4c.CanPreOpen() && e,
             e = !t && e;
         let r = 0;
-        return this.b4c.HasPreOpenCondition() ? t || (r = this.b4c.PreOpenConditionGroupId) : r = this.b4c.ConditionGroupId, {
-            ShowLockPanel: e,
-            ShowButton: !e,
-            LockClickFunc: () => {
-                ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(this.b4c.Id);
-                var e = new LogReportDefine_1.AreaTerminalActivitySkipLogEvent;
-                e.i_id = this.Id, e.i_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
-            },
-            LockTxtId: 0 < r ? LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(r) ?? "" : "",
-            ButtonTxtId: t ? "Terminal_Area_UnlockInAdvance" : this.GetGameplayConfig().UnlockButtonText
-        }
+        return this.b4c.HasPreOpenCondition() ? t || (r = this.b4c.PreOpenConditionGroupId) : r = this.b4c
+            .ConditionGroupId, {
+                ShowLockPanel: e,
+                ShowButton: !e,
+                LockClickFunc: () => {
+                    ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(this.b4c
+                        .Id);
+                    var e = new LogReportDefine_1.AreaTerminalActivitySkipLogEvent;
+                    e.i_id = this.Id, e.i_type = 1, ControllerHolder_1.ControllerHolder.LogReportController
+                        .LogReport(e)
+                },
+                LockTxtId: 0 < r ? LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(r) ?? "" :
+                    "",
+                ButtonTxtId: t ? "Terminal_Area_UnlockInAdvance" : this.GetGameplayConfig()
+                    .UnlockButtonText
+            }
     }
 }
 exports.RegionalTerminalActivityData = RegionalTerminalActivityData;

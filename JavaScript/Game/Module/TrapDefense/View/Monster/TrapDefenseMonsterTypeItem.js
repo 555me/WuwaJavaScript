@@ -9,12 +9,15 @@ const UE = require("ue"),
     TrapDefenseMonsterItem_1 = require("./TrapDefenseMonsterItem");
 class TrapDefenseMonsterTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.ItemData = void 0, this.ClickCallBack = void 0, this.OnSelectMonsterCallBack = void 0, this.LayoutMonster = void 0, this.LastSelectMonsterIndex = CommonDefine_1.INVALID_VALUE, this.IsFireForBuffClick = !1, this.CreateItemMonster = () => {
-            var e = new TrapDefenseMonsterItem_1.TrapDefenseMonsterItem;
-            return e.OnSelectMonsterItemCallback = this.jjc, e
-        }, this.jjc = e => {
-            this.IsFireForBuffClick = !0, this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1), this.OnSelectMonsterCallBack?.(e), this.IsFireForBuffClick = !1
-        }
+        super(...arguments), this.ItemData = void 0, this.ClickCallBack = void 0, this.OnSelectMonsterCallBack =
+            void 0, this.LayoutMonster = void 0, this.LastSelectMonsterIndex = CommonDefine_1.INVALID_VALUE,
+            this.IsFireForBuffClick = !1, this.CreateItemMonster = () => {
+                var e = new TrapDefenseMonsterItem_1.TrapDefenseMonsterItem;
+                return e.OnSelectMonsterItemCallback = this.jjc, e
+            }, this.jjc = e => {
+                this.IsFireForBuffClick = !0, this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this
+                    .DisplayIndex, !1), this.OnSelectMonsterCallBack?.(e), this.IsFireForBuffClick = !1
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,13 +30,16 @@ class TrapDefenseMonsterTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(2),
-            t = this.GetItem(3)?.GetOwner();
+            t = this.GetItem(3)
+            ?.GetOwner();
         this.LayoutMonster = new GenericLayout_1.GenericLayout(e, this.CreateItemMonster, t)
     }
     async RefreshAsync(e) {
         this.ItemData = e;
         var t = this.GetSprite(0);
-        this.SetSpriteByPath(e.Config.Icon, t, !1), this.GetText(1)?.ShowTextNew(e.Config.Name), this.LastSelectMonsterIndex = this.LayoutMonster.GetSelectedGridIndex(), await this.LayoutMonster.RefreshByDataAsync(e.GetMonsterDataList(), !0)
+        this.SetSpriteByPath(e.Config.Icon, t, !1), this.GetText(1)
+            ?.ShowTextNew(e.Config.Name), this.LastSelectMonsterIndex = this.LayoutMonster
+            .GetSelectedGridIndex(), await this.LayoutMonster.RefreshByDataAsync(e.GetMonsterDataList(), !0)
     }
     OnSelected() {
         this.IsFireForBuffClick || this.LayoutMonster.SelectGridProxy(Math.max(this.LastSelectMonsterIndex, 0))

@@ -11,10 +11,13 @@ class EffectSplineEquidistantPointMode {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEffectSplineEquidistantPointMode(t, i) {
-        return (i || new EffectSplineEquidistantPointMode).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EffectSplineEquidistantPointMode)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEffectSplineEquidistantPointMode(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EffectSplineEquidistantPointMode).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new EffectSplineEquidistantPointMode)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class EffectSplineEquidistantPointMode {
         return t.endObject()
     }
     static createEffectSplineEquidistantPointMode(t, i, e) {
-        return EffectSplineEquidistantPointMode.startEffectSplineEquidistantPointMode(t), EffectSplineEquidistantPointMode.addType(t, i), EffectSplineEquidistantPointMode.addSpace(t, e), EffectSplineEquidistantPointMode.endEffectSplineEquidistantPointMode(t)
+        return EffectSplineEquidistantPointMode.startEffectSplineEquidistantPointMode(t),
+            EffectSplineEquidistantPointMode.addType(t, i), EffectSplineEquidistantPointMode.addSpace(t, e),
+            EffectSplineEquidistantPointMode.endEffectSplineEquidistantPointMode(t)
     }
 }
 exports.EffectSplineEquidistantPointMode = EffectSplineEquidistantPointMode;

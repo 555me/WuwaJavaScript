@@ -12,28 +12,34 @@ class LineCrossDetailViewModel {
     }
     RegisterView(e) {
         this.Xmt = e;
-        e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(this.GroupId).ChallengeList;
+        e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(this.GroupId)
+            .ChallengeList;
         this.QPu = e[0];
         for (const t of e)
-            if (!ModelManager_1.ModelManager.LineCrossModel.GetChallengeFinishState(this.LineCrossActivityData.Id, t)) {
+            if (!ModelManager_1.ModelManager.LineCrossModel.GetChallengeFinishState(this.LineCrossActivityData.Id,
+                    t)) {
                 this.QPu = t;
                 break
             }
     }
     OnSelectChallenge(e) {
-        this.QPu = e, this.RefreshRewardLayout(), this.Nft(), this.Lid(), this.Iwn(), this.Aid(), this.SaveCurrentChallengeRedDotState(), this.sFe()
+        this.QPu = e, this.RefreshRewardLayout(), this.Nft(), this.Lid(), this.Iwn(), this.Aid(), this
+            .SaveCurrentChallengeRedDotState(), this.sFe()
     }
     OnShowView() {
-        this.RefreshRewardLayout(), this.XPu(), this.Iwn(), this.Nft(), this.Lid(), this.Did(), this.Aid(), this.xid(), this.SaveCurrentChallengeRedDotState()
+        this.RefreshRewardLayout(), this.XPu(), this.Iwn(), this.Nft(), this.Lid(), this.Did(), this.Aid(), this
+            .xid(), this.SaveCurrentChallengeRedDotState()
     }
     GetCurrentChallengeFinishRewardState() {
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LineCrossActivityData.Id);
         return !!e && e.GetChallengeIfGetReward(this.QPu)
     }
     RefreshRewardLayout() {
-        var e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(this.QPu).RewardId,
+        var e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(this.QPu)
+            .RewardId,
             t = [],
-            e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)?.DropPreview;
+            e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)
+            ?.DropPreview;
         if (void 0 !== e) {
             for (var [i, s] of e) {
                 i = [{
@@ -46,7 +52,8 @@ class LineCrossDetailViewModel {
         }
     }
     Did() {
-        var e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(this.GroupId).ChallengeList;
+        var e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(this.GroupId)
+            .ChallengeList;
         this.Xmt?.RefreshDifficultItem(e, this.QPu)
     }
     Aid() {
@@ -57,30 +64,37 @@ class LineCrossDetailViewModel {
         this.Xmt?.RefreshNumText(e)
     }
     Nft() {
-        var e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(this.QPu).Name;
+        var e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(this.QPu)
+            .Name;
         this.Xmt?.RefreshTitleText(e)
     }
     Lid() {
-        var e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(this.QPu).DifficultDesc;
+        var e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(this.QPu)
+            .DifficultDesc;
         this.Xmt?.RefreshDifficultDescText(e)
     }
     Iwn() {
-        var e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(this.QPu).Desc;
+        var e = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(this.QPu)
+            .Desc;
         this.Xmt?.ShowDescText(e)
     }
     xid() {
-        var e = ModelManager_1.ModelManager.LineCrossModel.GetIfHiddenGroup(this.LineCrossActivityData.Id, this.GroupId),
-            t = ModelManager_1.ModelManager.LineCrossModel.GetGroupState(this.LineCrossActivityData.Id, this.GroupId);
+        var e = ModelManager_1.ModelManager.LineCrossModel.GetIfHiddenGroup(this.LineCrossActivityData.Id, this
+                .GroupId),
+            t = ModelManager_1.ModelManager.LineCrossModel.GetGroupState(this.LineCrossActivityData.Id, this
+                .GroupId);
         this.Xmt?.RefreshMiddleByChallengeState(e, t)
     }
     sFe() {
         this.Xmt?.PlaySwitchSequence()
     }
     GetChallengeTitleId(e) {
-        return ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(e).SubTitle
+        return ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(e)
+            .SubTitle
     }
     GetChallengeLockState(e) {
-        return !ModelManager_1.ModelManager.LineCrossModel.GetChallengeRequireFinishState(this.LineCrossActivityData.Id, e)
+        return !ModelManager_1.ModelManager.LineCrossModel.GetChallengeRequireFinishState(this.LineCrossActivityData
+            .Id, e)
     }
     GetChallengeFinishState(e) {
         var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LineCrossActivityData.Id);
@@ -91,7 +105,9 @@ class LineCrossDetailViewModel {
     }
     SaveCurrentChallengeRedDotState() {
         var e = this.GetCurrentChallengeId();
-        ModelManager_1.ModelManager.LineCrossModel.SaveChallengeRedDotState(this.LineCrossActivityData.Id, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshLineCrossGroupRedDot, this.GroupId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshLineCrossChallengeRedDot, e)
+        ModelManager_1.ModelManager.LineCrossModel.SaveChallengeRedDotState(this.LineCrossActivityData.Id, e),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshLineCrossGroupRedDot, this.GroupId),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshLineCrossChallengeRedDot, e)
     }
 }
 exports.LineCrossDetailViewModel = LineCrossDetailViewModel;

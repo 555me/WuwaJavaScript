@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ActivityDailyAdventureConfig = void 0;
-const DailyAdventureActivityByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/DailyAdventureActivityByActivityId"),
+const DailyAdventureActivityByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/DailyAdventureActivityByActivityId"),
     DailyAdventurePointById_1 = require("../../../../../Core/Define/ConfigQuery/DailyAdventurePointById"),
     DailyAdventureTaskByTaskId_1 = require("../../../../../Core/Define/ConfigQuery/DailyAdventureTaskByTaskId"),
     ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");

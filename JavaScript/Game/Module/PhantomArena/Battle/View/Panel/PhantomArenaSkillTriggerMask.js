@@ -18,7 +18,8 @@ class PhantomArenaSkillTriggerMask extends UiPanelBase_1.UiPanelBase {
         return this.V7c
     }
     set IsInSkillInteract(e) {
-        this.V7c = e, ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()
+        this.V7c = e, ControllerHolder_1.ControllerHolder.UiNavigationNewController
+            .MarkViewHandleRefreshNavigationDirty()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,16 +39,19 @@ class PhantomArenaSkillTriggerMask extends UiPanelBase_1.UiPanelBase {
         this.ts1.CanvasManager.AddAreaCanvas(this)
     }
     ShowTriggerMask(e) {
-        this.GetItem(1)?.SetUIActive(void 0 !== e), this.SetActive(!0), this.IsInSkillInteract = !0
+        this.GetItem(1)
+            ?.SetUIActive(void 0 !== e), this.SetActive(!0), this.IsInSkillInteract = !0
     }
     RefreshTips(e, t) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "PhantomBattle_1068", t, e, t)
     }
     RefreshSkill(e, t, i) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t, ...i)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(3), t, ...i)
     }
     RefreshCancelBtnActive(e) {
-        this.GetButton(6)?.RootUIComp.SetUIActive(!e)
+        this.GetButton(6)
+            ?.RootUIComp.SetUIActive(!e)
     }
     HideTriggerMask() {
         this.SetActive(!1), this.IsInSkillInteract = !1

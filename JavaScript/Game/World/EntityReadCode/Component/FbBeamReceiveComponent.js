@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbBeamReceiveComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.I_h = !1, this.y6o = 0, this.bKh = !1, this.LKh = void 0, this.AKh = !1, this.xKh = void 0, this.RKh = !1, this.wKh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.I_h = !1, this.y6o = 0, this.bKh = !1, this
+            .LKh = void 0, this.AKh = !1, this.xKh = void 0, this.RKh = !1, this.wKh = void 0
     }
     static Create(t) {
         if (t) return new FbBeamReceiveComponent(t)

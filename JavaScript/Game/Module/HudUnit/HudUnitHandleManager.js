@@ -25,7 +25,12 @@ const AimHandle_1 = require("./HudUnitHandle/AimHandle"),
     HudUnitManager_1 = require("./HudUnitManager");
 class HudUnitHandleManager {
     static Init() {
-        HudUnitManager_1.HudUnitManager.HudUnitHandleClassArray = [LockCursorHandle_1.LockCursorHandle, StrengthHandle_1.StrengthHandle, AimHandle_1.AimHandle, MonsterCursorHandle_1.MonsterCursorHandle, ManipulateCursorHandle_1.ManipulateCursorHandle, ManipulateAimHandle_1.ManipulateAimHandle, LockExecutionHandle_1.LockExecutionHandle, CameraAimHandle_1.CameraAimHandle, LockPredictedHandle_1.LockPredictedHandle, RoleSideEnergyHandle_1.RoleSideEnergyHandle, SlowTimeHandle_1.SlowTimeHandle], HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap = new Map([
+        HudUnitManager_1.HudUnitManager.HudUnitHandleClassArray = [LockCursorHandle_1.LockCursorHandle,
+            StrengthHandle_1.StrengthHandle, AimHandle_1.AimHandle, MonsterCursorHandle_1.MonsterCursorHandle,
+            ManipulateCursorHandle_1.ManipulateCursorHandle, ManipulateAimHandle_1.ManipulateAimHandle,
+            LockExecutionHandle_1.LockExecutionHandle, CameraAimHandle_1.CameraAimHandle, LockPredictedHandle_1
+            .LockPredictedHandle, RoleSideEnergyHandle_1.RoleSideEnergyHandle, SlowTimeHandle_1.SlowTimeHandle
+        ], HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap = new Map([
             [0, MigrationStrengthHandle_1.MigrationStrengthHandle],
             [1, FollowShootAimHandle_1.FollowShootAimHandle],
             [2, FollowShootAutoAimHandle_1.FollowShootAutoAimHandle],

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionVarRefHelper_1 = require("../Var/UnionVarRefHelper");
 class FbOpenConfirmBoxWithReturn {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tgh = !1, this.FFe = 0, this.mxh = !1, this.Cxh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tgh = !1, this.FFe = 0, this.mxh = !1, this
+            .Cxh = void 0
     }
     static Create(t) {
         if (t) return new FbOpenConfirmBoxWithReturn(t)
@@ -18,7 +19,9 @@ class FbOpenConfirmBoxWithReturn {
     }
     get ReturnVar() {
         var t, e;
-        return !this.mxh && (this.mxh = !0, t = this.FbDataInternal.returnVarType(), e = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(t)) && (this.Cxh = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(t, this.FbDataInternal.returnVar(e))), this.Cxh
+        return !this.mxh && (this.mxh = !0, t = this.FbDataInternal.returnVarType(), e = UnionVarRefHelper_1
+            .UnionVarRefHelper.GetUnionVarRefObject(t)) && (this.Cxh = UnionVarRefHelper_1.UnionVarRefHelper
+            .ReadUnionVarRef(t, this.FbDataInternal.returnVar(e))), this.Cxh
     }
 }
 exports.FbOpenConfirmBoxWithReturn = FbOpenConfirmBoxWithReturn;

@@ -47,11 +47,17 @@ class WorldNavigation {
     }
     static GQ1(o) {
         var a;
-        !o.DistanceThreshold || !o.TryFindPathTimes || o.TryFindPathTimes <= 0 || (o.TryFindPathTimes--, (a = o.MoveComponent?.ActorComp?.ActorLocation) && UE.VectorDouble.Dist(a, o.DestPosition.ToUeVector()) > o.DistanceThreshold && (o.SourcePosition = Vector_1.Vector.Create(a.X, a.Y, a.Z), WorldNavigation.FindPath(o)))
+        !o.DistanceThreshold || !o.TryFindPathTimes || o.TryFindPathTimes <= 0 || (o.TryFindPathTimes--, (a = o
+            .MoveComponent?.ActorComp?.ActorLocation) && UE.VectorDouble.Dist(a, o.DestPosition
+        .ToUeVector()) > o.DistanceThreshold && (o.SourcePosition = Vector_1.Vector.Create(a.X, a.Y, a.Z),
+            WorldNavigation.FindPath(o)))
     }
     static TestFindPath(o, a) {
         var e, t;
-        WorldNavigation.EnableDebug && (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(50), t = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(3))?.ActorLocation) && (t = {
+        WorldNavigation.EnableDebug && (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity
+            ?.GetComponent(50), t = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity
+                ?.GetComponent(3))
+            ?.ActorLocation) && (t = {
             SourcePosition: Vector_1.Vector.Create(t.X, t.Y, t.Z),
             DestPosition: o,
             MapId: ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId,
@@ -65,9 +71,11 @@ class WorldNavigation {
         var a = DEBUG_SPHERE_DEFAULT_RADIUS,
             e = DEBUG_SPHERE_DEFAULT_DURATION,
             t = new UE.LinearColor(1, 0, 0, 0);
-        for (const i of o) UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, i.ToUeVector(!0), a, DEBUG_SPHERE_DEFAULT_SEGMENTS, t, e)
+        for (const i of o) UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, i.ToUeVector(!0),
+            a, DEBUG_SPHERE_DEFAULT_SEGMENTS, t, e)
     }
-}(exports.WorldNavigation = WorldNavigation).EnableDebug = !1, WorldNavigation.OQ1 = (a, o) => {
+}(exports.WorldNavigation = WorldNavigation)
+.EnableDebug = !1, WorldNavigation.OQ1 = (a, o) => {
     var e = [],
         t = [];
     if (a) {

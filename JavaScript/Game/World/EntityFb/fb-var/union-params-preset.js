@@ -30,7 +30,9 @@ function unionListToUnionParamsPreset(r, e, a) {
         default:
             return
     }
-}! function(r) {
-    r[r.NONE = 0] = "NONE", r[r.DecalParams = 1] = "DecalParams", r[r.RushWarningEffectParams = 2] = "RushWarningEffectParams"
-}(UnionParamsPreset = exports.UnionParamsPreset || (exports.UnionParamsPreset = {})), exports.unionToUnionParamsPreset = unionToUnionParamsPreset, exports.unionListToUnionParamsPreset = unionListToUnionParamsPreset;
+}! function (r) {
+    r[r.NONE = 0] = "NONE", r[r.DecalParams = 1] = "DecalParams", r[r.RushWarningEffectParams = 2] =
+        "RushWarningEffectParams"
+}(UnionParamsPreset = exports.UnionParamsPreset || (exports.UnionParamsPreset = {})), exports.unionToUnionParamsPreset =
+    unionToUnionParamsPreset, exports.unionListToUnionParamsPreset = unionListToUnionParamsPreset;
 //# sourceMappingURL=union-params-preset.js.map

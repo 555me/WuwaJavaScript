@@ -11,10 +11,12 @@ class TriggerCountConfig {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsTriggerCountConfig(t, r) {
-        return (r || new TriggerCountConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new TriggerCountConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTriggerCountConfig(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new TriggerCountConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new TriggerCountConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     triggerCount() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class TriggerCountConfig {
         return t.endObject()
     }
     static createTriggerCountConfig(t, r, i) {
-        return TriggerCountConfig.startTriggerCountConfig(t), TriggerCountConfig.addTriggerCount(t, r), TriggerCountConfig.addTriggerInterval(t, i), TriggerCountConfig.endTriggerCountConfig(t)
+        return TriggerCountConfig.startTriggerCountConfig(t), TriggerCountConfig.addTriggerCount(t, r),
+            TriggerCountConfig.addTriggerInterval(t, i), TriggerCountConfig.endTriggerCountConfig(t)
     }
 }
 exports.TriggerCountConfig = TriggerCountConfig;

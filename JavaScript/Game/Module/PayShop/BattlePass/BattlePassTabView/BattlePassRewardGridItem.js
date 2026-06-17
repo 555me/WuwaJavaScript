@@ -68,22 +68,34 @@ class BattlePassRewardGridItem extends GridProxyAbstract_1.GridProxyAbstract {
         ], this.BtnBindInfo = []
     }
     jbe(t, s, e) {
-        1 === t ? BattlePassController_1.BattlePassController.RequestTakeBattlePassReward(e, this.$Tt.Level, s, this.GridIndex) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(s)
+        1 === t ? BattlePassController_1.BattlePassController.RequestTakeBattlePassReward(e, this.$Tt.Level, s,
+            this.GridIndex) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(s)
     }
     OnStart() {
         var t = new BattlePassSmallGridItem_1.BattlePassSmallGridItem,
-            t = (t.Initialize(this.GetItem(1).GetOwner()), t.BindOnExtendToggleClicked(this.d2i), this.m2i.push(t), new BattlePassSmallGridItem_1.BattlePassSmallGridItem),
-            t = (t.Initialize(this.GetItem(2).GetOwner()), t.BindOnExtendToggleClicked(this.C2i), this.m2i.push(t), new BattlePassSmallGridItem_1.BattlePassSmallGridItem);
-        t.Initialize(this.GetItem(3).GetOwner()), t.BindOnExtendToggleClicked(this.g2i), this.m2i.push(t)
+            t = (t.Initialize(this.GetItem(1)
+                    .GetOwner()), t.BindOnExtendToggleClicked(this.d2i), this.m2i.push(t),
+                new BattlePassSmallGridItem_1.BattlePassSmallGridItem),
+            t = (t.Initialize(this.GetItem(2)
+                    .GetOwner()), t.BindOnExtendToggleClicked(this.C2i), this.m2i.push(t),
+                new BattlePassSmallGridItem_1.BattlePassSmallGridItem);
+        t.Initialize(this.GetItem(3)
+            .GetOwner()), t.BindOnExtendToggleClicked(this.g2i), this.m2i.push(t)
     }
     Refresh(t, s, e) {
-        if (this.$Tt = t, this.GetText(0).SetText(t.Level.toString()), 1 === t.FreeRewardItem.length) {
+        if (this.$Tt = t, this.GetText(0)
+            .SetText(t.Level.toString()), 1 === t.FreeRewardItem.length) {
             const e = 0;
             var r = this.m2i[0];
             r.SetActive(!0), r.RefreshItem(t.FreeRewardItem[0].Item, t.FreeRewardItem[0].ItemType)
         } else this.m2i[0].SetActive(!1);
         var i;
-        2 === t.PayRewardItem.length ? (r = this.m2i[1], i = this.m2i[2], r.SetActive(!0), i.SetActive(!0), r.RefreshItem(t.PayRewardItem[0].Item, t.PayRewardItem[0].ItemType), i.RefreshItem(t.PayRewardItem[1].Item, t.PayRewardItem[1].ItemType)) : 1 === t.PayRewardItem.length ? (this.m2i[1].SetActive(!0), this.m2i[2].SetActive(!1), this.m2i[1].RefreshItem(t.PayRewardItem[0].Item, t.PayRewardItem[0].ItemType)) : (this.m2i[1].SetActive(!1), this.m2i[2].SetActive(!1))
+        2 === t.PayRewardItem.length ? (r = this.m2i[1], i = this.m2i[2], r.SetActive(!0), i.SetActive(!0), r
+            .RefreshItem(t.PayRewardItem[0].Item, t.PayRewardItem[0].ItemType), i.RefreshItem(t
+                .PayRewardItem[1].Item, t.PayRewardItem[1].ItemType)) : 1 === t.PayRewardItem.length ? (this
+            .m2i[1].SetActive(!0), this.m2i[2].SetActive(!1), this.m2i[1].RefreshItem(t.PayRewardItem[0]
+                .Item, t.PayRewardItem[0].ItemType)) : (this.m2i[1].SetActive(!1), this.m2i[2].SetActive(!
+            1))
     }
     GetGirdLevel() {
         return this.$Tt?.Level ?? -1

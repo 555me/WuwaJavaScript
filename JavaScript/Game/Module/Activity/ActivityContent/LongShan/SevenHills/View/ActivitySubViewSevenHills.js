@@ -22,12 +22,15 @@ class ActivitySubViewSevenHills extends ActivitySubViewGeneralInfo_1.ActivitySub
         ]
     }
     OnBeforeShow() {
-        this.SetClickFunc(this.OnConfirmBtnClick), this.SetBtnText("LongShanStage_Join01"), this.BNe(), this.iDu()
+        this.SetClickFunc(this.OnConfirmBtnClick), this.SetBtnText("LongShanStage_Join01"), this.BNe(), this
+            .iDu()
     }
     iDu() {
         var e = this.ActivityBaseData.GetScoreItemCount(),
-            e = (this.GetText(4)?.SetText(e.toString()), this.ActivityBaseData.ScoreItemTotal);
-        this.GetText(5)?.SetText("/" + e)
+            e = (this.GetText(4)
+                ?.SetText(e.toString()), this.ActivityBaseData.ScoreItemTotal);
+        this.GetText(5)
+            ?.SetText("/" + e)
     }
     OnRefreshView() {
         this.RefreshFunction(), this.RefreshTimerText(), this.BNe(), this.iDu()

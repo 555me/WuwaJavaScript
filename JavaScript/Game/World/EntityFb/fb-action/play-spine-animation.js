@@ -11,10 +11,12 @@ class PlaySpineAnimation {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsPlaySpineAnimation(i, t) {
-        return (t || new PlaySpineAnimation).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new PlaySpineAnimation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsPlaySpineAnimation(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PlaySpineAnimation).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PlaySpineAnimation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class PlaySpineAnimation {
         return i.endObject()
     }
     static createPlaySpineAnimation(i, t, n, a) {
-        return PlaySpineAnimation.startPlaySpineAnimation(i), PlaySpineAnimation.addType(i, t), PlaySpineAnimation.addName(i, n), PlaySpineAnimation.addIsLoop(i, a), PlaySpineAnimation.endPlaySpineAnimation(i)
+        return PlaySpineAnimation.startPlaySpineAnimation(i), PlaySpineAnimation.addType(i, t), PlaySpineAnimation
+            .addName(i, n), PlaySpineAnimation.addIsLoop(i, a), PlaySpineAnimation.endPlaySpineAnimation(i)
     }
 }
 exports.PlaySpineAnimation = PlaySpineAnimation;

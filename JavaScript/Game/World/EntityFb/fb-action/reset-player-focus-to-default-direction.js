@@ -11,10 +11,13 @@ class ResetPlayerFocusToDefaultDirection {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsResetPlayerFocusToDefaultDirection(e, t) {
-        return (t || new ResetPlayerFocusToDefaultDirection).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ResetPlayerFocusToDefaultDirection)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsResetPlayerFocusToDefaultDirection(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ResetPlayerFocusToDefaultDirection).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new ResetPlayerFocusToDefaultDirection)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class ResetPlayerFocusToDefaultDirection {
         return e.endObject()
     }
     static createResetPlayerFocusToDefaultDirection(e, t) {
-        return ResetPlayerFocusToDefaultDirection.startResetPlayerFocusToDefaultDirection(e), ResetPlayerFocusToDefaultDirection.addType(e, t), ResetPlayerFocusToDefaultDirection.endResetPlayerFocusToDefaultDirection(e)
+        return ResetPlayerFocusToDefaultDirection.startResetPlayerFocusToDefaultDirection(e),
+            ResetPlayerFocusToDefaultDirection.addType(e, t), ResetPlayerFocusToDefaultDirection
+            .endResetPlayerFocusToDefaultDirection(e)
     }
 }
 exports.ResetPlayerFocusToDefaultDirection = ResetPlayerFocusToDefaultDirection;

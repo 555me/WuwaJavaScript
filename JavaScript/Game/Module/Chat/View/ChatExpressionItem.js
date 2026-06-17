@@ -27,7 +27,8 @@ class ChatExpressionItem extends GridProxyAbstract_1.GridProxyAbstract {
             r.SetUIActive(!0)
         });
         e = t.Name;
-        this.GetText(1).ShowTextNew(e)
+        this.GetText(1)
+            .ShowTextNew(e)
     }
     BindOnClicked(t) {
         this.jYe = t

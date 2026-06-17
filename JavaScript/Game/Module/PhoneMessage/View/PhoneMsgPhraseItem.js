@@ -23,7 +23,8 @@ class PhoneMsgPhraseItem extends GridProxyAbstract_1.GridProxyAbstract {
         t.OnPointDownCallBack.Bind(this.kqe), t.CanExecuteChange.Bind(this.Lke)
     }
     Refresh(t, s, e) {
-        this.Data = t, this.GetText(1).SetText(t)
+        this.Data = t, this.GetText(1)
+            .SetText(t)
     }
 }
 exports.PhoneMsgPhraseItem = PhoneMsgPhraseItem;

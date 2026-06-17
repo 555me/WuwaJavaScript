@@ -36,28 +36,45 @@ class PowerController extends UiControllerBase_1.UiControllerBase {
         Net_1.Net.UnRegister(26029)
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BackLoginView, this.loo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BackLoginView, this.loo), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BackLoginView, this.loo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BackLoginView, this.loo), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt)
     }
     static OpenPowerView(o = 2, n = 0) {
-        !ModelManager_1.ModelManager.FunctionModel.IsOpen(10017) || UiManager_1.UiManager.IsViewOpen("PowerView") || (ModelManager_1.ModelManager.PowerModel.PowerCount >= ConfigManager_1.ConfigManager.PowerConfig.GetPowerChargeLimit() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PowerBound") : this.eFa().then(() => {
-            var e = 0 === n,
-                r = (ModelManager_1.ModelManager.PowerModel.CurrentNeedPower = e ? DEFAULTEXCHANGETIME : n, e ? ConfigManager_1.ConfigManager.PowerConfig.GetPowerChargeLimit() : n + ModelManager_1.ModelManager.PowerModel.PowerCount),
-                e = new PowerDefines_1.PowerConfirmBoxData(ModelManager_1.ModelManager.PowerModel.PowerCount, o, !e, r);
-            UiManager_1.UiManager.OpenView("PowerView", e)
-        }))
+        !ModelManager_1.ModelManager.FunctionModel.IsOpen(10017) || UiManager_1.UiManager.IsViewOpen(
+            "PowerView") || (ModelManager_1.ModelManager.PowerModel.PowerCount >= ConfigManager_1
+            .ConfigManager.PowerConfig.GetPowerChargeLimit() ? ScrollingTipsController_1
+            .ScrollingTipsController.ShowTipsById("PowerBound") : this.eFa()
+            .then(() => {
+                var e = 0 === n,
+                    r = (ModelManager_1.ModelManager.PowerModel.CurrentNeedPower = e ?
+                        DEFAULTEXCHANGETIME : n, e ? ConfigManager_1.ConfigManager.PowerConfig
+                        .GetPowerChargeLimit() : n + ModelManager_1.ModelManager.PowerModel.PowerCount),
+                    e = new PowerDefines_1.PowerConfirmBoxData(ModelManager_1.ModelManager.PowerModel
+                        .PowerCount, o, !e, r);
+                UiManager_1.UiManager.OpenView("PowerView", e)
+            }))
     }
     static async czc(r, o) {
         var e;
-        ModelManager_1.ModelManager.FunctionModel.IsOpen(10017) ? (await this.eFa(), e = ModelManager_1.ModelManager.PowerModel.GetPowerItemInfos(r), ModelManager_1.ModelManager.PowerModel.PowerCount + e.RenewValue * o > ConfigManager_1.ConfigManager.PowerConfig.GetPowerChargeLimit() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PowerBound") : ShopController_1.ShopController.SendShopBuyRequest(e.ShopId, e.GoodsId, e.ItemId, o, () => {
-            var e = ModelManager_1.ModelManager.PowerModel.GetPowerItemInfos(r);
-            ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PowerBuySucceed", e.RenewValue * o)
-        })) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Function_notopen_tili")
+        ModelManager_1.ModelManager.FunctionModel.IsOpen(10017) ? (await this.eFa(), e = ModelManager_1
+            .ModelManager.PowerModel.GetPowerItemInfos(r), ModelManager_1.ModelManager.PowerModel
+            .PowerCount + e.RenewValue * o > ConfigManager_1.ConfigManager.PowerConfig
+        .GetPowerChargeLimit() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(
+                "PowerBound") : ShopController_1.ShopController.SendShopBuyRequest(e.ShopId, e.GoodsId, e
+                .ItemId, o, () => {
+                    var e = ModelManager_1.ModelManager.PowerModel.GetPowerItemInfos(r);
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PowerBuySucceed", e
+                        .RenewValue * o)
+                })) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+            "Function_notopen_tili")
     }
     static async eFa() {
-        await ShopController_1.ShopController.SendShopInfoRequest(ModelManager_1.ModelManager.ShopModel.VersionId);
+        await ShopController_1.ShopController.SendShopInfoRequest(ModelManager_1.ModelManager.ShopModel
+            .VersionId);
         var e = ConfigManager_1.ConfigManager.PowerConfig.GetPowerShopIds();
         const r = [];
         e.forEach(e => {
@@ -65,7 +82,8 @@ class PowerController extends UiControllerBase_1.UiControllerBase {
         }), await Promise.all(r)
     }
     static R6t() {
-        void 0 !== PowerController.vea && (TimerSystem_1.TimerSystem.Remove(PowerController.vea), PowerController.vea = void 0)
+        void 0 !== PowerController.vea && (TimerSystem_1.TimerSystem.Remove(PowerController.vea),
+            PowerController.vea = void 0)
     }
     static GetIfCanRequestNewPower() {
         return TimeUtil_1.TimeUtil.GetServerTime() - this.Mea > REQUESTPOWERGAP
@@ -74,11 +92,17 @@ class PowerController extends UiControllerBase_1.UiControllerBase {
         var r = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(ItemDefines_1.EItemId.Power),
             o = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(ItemDefines_1.EItemId.OverPower),
             n = ConfigManager_1.ConfigManager.PowerConfig.GetPowerChargeLimit() - r.GetCurrentPower();
-        if (0 == n) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PowerMaxCannotExchange"));
-        else if (0 === o.GetCurrentPower()) t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(ItemInfoById_1.configItemInfoById.GetConfig(ItemDefines_1.EItemId.OverPower).Name), t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PowerPropsCannotExchange"), t), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t);
+        if (0 == n) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew("PowerMaxCannotExchange"));
+        else if (0 === o.GetCurrentPower()) t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                ItemInfoById_1.configItemInfoById.GetConfig(ItemDefines_1.EItemId.OverPower)
+                .Name), t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang
+                .GetLocalTextNew("PowerPropsCannotExchange"), t), ScrollingTipsController_1
+            .ScrollingTipsController.ShowTipsByText(t);
         else {
             var t = new CommonExchangeData_1.CommonExchangeData,
-                r = (t.InitBySrcAndDestItemId(ItemDefines_1.EItemId.OverPower, ItemDefines_1.EItemId.Power, o.GetCurrentPower(), r.GetCurrentPower()), t.ConfirmCallBack = (e, r) => {
+                r = (t.InitBySrcAndDestItemId(ItemDefines_1.EItemId.OverPower, ItemDefines_1.EItemId.Power, o
+                    .GetCurrentPower(), r.GetCurrentPower()), t.ConfirmCallBack = (e, r) => {
                     var o = ModelManager_1.ModelManager.PowerModel.GetOverPowerShopConfig(),
                         n = o?.Price;
                     let t = ItemDefines_1.EItemId.OverPower;
@@ -88,13 +112,21 @@ class PowerController extends UiControllerBase_1.UiControllerBase {
                             break
                         }
                     ShopController_1.ShopController.SendShopBuyRequest(o.ShopId, o.Id, t, r, () => {
-                        ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PowerBuySucceed", r)
+                        ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(
+                            "PowerBuySucceed", r)
                     })
                 }, new CommonExchangeData_1.CommonExchangeViewData),
                 a = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.GetSrcItemId());
-            r.GetGainCount = (e, r) => r, r.GetConsumeCount = (e, r) => r, r.GetConsumeTotalCount = (e, r) => r, r.ShowCurrencyList = [ItemDefines_1.EItemId.OverPower, ItemDefines_1.EItemId.Power], 0 < ModelManager_1.ModelManager.PowerModel.CurrentNeedPower && (r.StartSliderValue = ModelManager_1.ModelManager.PowerModel.CurrentNeedPower <= o.GetCurrentPower() ? ModelManager_1.ModelManager.PowerModel.CurrentNeedPower : o.GetCurrentPower());
+            r.GetGainCount = (e, r) => r, r.GetConsumeCount = (e, r) => r, r.GetConsumeTotalCount = (e, r) => r,
+                r.ShowCurrencyList = [ItemDefines_1.EItemId.OverPower, ItemDefines_1.EItemId.Power], 0 <
+                ModelManager_1.ModelManager.PowerModel.CurrentNeedPower && (r.StartSliderValue = ModelManager_1
+                    .ModelManager.PowerModel.CurrentNeedPower <= o.GetCurrentPower() ? ModelManager_1
+                    .ModelManager.PowerModel.CurrentNeedPower : o.GetCurrentPower());
             let e = ConfigManager_1.ConfigManager.PowerConfig.GetSingleTimeExchangePowerLimit();
-            (e = n < ConfigManager_1.ConfigManager.PowerConfig.GetSingleTimeExchangePowerLimit() ? n : e) > o.GetCurrentPower() && (e = o.GetCurrentPower()), r.StartSliderValue = r.StartSliderValue > e ? e : r.StartSliderValue, r.CreateData(t, e, a), UiManager_1.UiManager.OpenView("CommonExchangeView", r)
+            (e = n < ConfigManager_1.ConfigManager.PowerConfig.GetSingleTimeExchangePowerLimit() ? n : e) > o
+                .GetCurrentPower() && (e = o.GetCurrentPower()), r.StartSliderValue = r.StartSliderValue > e ?
+                e : r.StartSliderValue, r.CreateData(t, e, a), UiManager_1.UiManager.OpenView(
+                    "CommonExchangeView", r)
         }
     }
     static async OpenPowerRecoveryExchangeView(o) {
@@ -106,32 +138,48 @@ class PowerController extends UiControllerBase_1.UiControllerBase {
             const i = e.RenewValue;
             var t, a, e = Math.floor((r - ModelManager_1.ModelManager.PowerModel.PowerCount) / i),
                 e = Math.min(e, n);
-            ModelManager_1.ModelManager.PowerModel.PowerCount + i > r ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PowerBound") : ((r = new CommonExchangeData_1.CommonExchangeData).InitBySrcAndDestItemId(o, ItemDefines_1.EItemId.Power, e, i), r.ConfirmCallBack = (e, r) => {
-                this.czc(o, r)
-            }, (t = new CommonExchangeData_1.CommonExchangeViewData).GetGainCount = (e, r) => r * i, t.GetConsumeCount = (e, r) => r, t.GetConsumeTotalCount = (e, r) => r, t.ShowCurrencyList = [o, ItemDefines_1.EItemId.Power], 0 < ModelManager_1.ModelManager.PowerModel.CurrentNeedPower && (a = n * i, ModelManager_1.ModelManager.PowerModel.CurrentNeedPower <= a) && (t.StartSliderValue = Math.ceil(ModelManager_1.ModelManager.PowerModel.CurrentNeedPower / i)), t.CreateData(r, e, n), UiManager_1.UiManager.OpenView("CommonExchangeView", t))
+            ModelManager_1.ModelManager.PowerModel.PowerCount + i > r ? ScrollingTipsController_1
+                .ScrollingTipsController.ShowTipsById("PowerBound") : ((r = new CommonExchangeData_1
+                        .CommonExchangeData)
+                    .InitBySrcAndDestItemId(o, ItemDefines_1.EItemId.Power, e, i), r.ConfirmCallBack = (e,
+                    r) => {
+                        this.czc(o, r)
+                    }, (t = new CommonExchangeData_1.CommonExchangeViewData)
+                    .GetGainCount = (e, r) => r * i, t.GetConsumeCount = (e, r) => r, t.GetConsumeTotalCount = (
+                        e, r) => r, t.ShowCurrencyList = [o, ItemDefines_1.EItemId.Power], 0 < ModelManager_1
+                    .ModelManager.PowerModel.CurrentNeedPower && (a = n * i, ModelManager_1.ModelManager
+                        .PowerModel.CurrentNeedPower <= a) && (t.StartSliderValue = Math.ceil(ModelManager_1
+                        .ModelManager.PowerModel.CurrentNeedPower / i)), t.CreateData(r, e, n), UiManager_1
+                    .UiManager.OpenView("CommonExchangeView", t))
         }
     }
     static async UseSinglePowerRecoveryItem() {
         return Promise.resolve()
     }
     static ExchangePower(e, r, o) {
-        e.ItemId === ItemDefines_1.EItemId.OverPower ? this.OpenOverPowerExchangeView() : 10800 === e.ItemId ? this.OpenPowerRecoveryExchangeView(e.ItemId) : ShopController_1.ShopController.SendShopBuyRequest(e.ShopId, e.GoodsId, e.ItemId, r, o)
+        e.ItemId === ItemDefines_1.EItemId.OverPower ? this.OpenOverPowerExchangeView() : 10800 === e.ItemId ?
+            this.OpenPowerRecoveryExchangeView(e.ItemId) : ShopController_1.ShopController.SendShopBuyRequest(e
+                .ShopId, e.GoodsId, e.ItemId, r, o)
     }
     static Clear() {
         return this.R6t(), super.Clear()
     }
 }
-exports.PowerController = PowerController, (_a = PowerController).IsTickEvenPausedInternal = !0, PowerController.vea = void 0, PowerController.Mea = 0, PowerController.loo = () => {
-    UiManager_1.UiManager.IsViewShow("PowerView") && UiManager_1.UiManager.CloseView("PowerView")
-}, PowerController.xkt = () => {
-    _a.SendUpdatePowerRequest(ModelManager_1.ModelManager.PowerModel.PowerItemKeyArray), _a.R6t(), PowerController.vea = TimerSystem_1.TimerSystem.Forever(PowerController.Sea, CHECKPOWERGAP)
-}, PowerController.Sea = () => {
-    ModelManager_1.ModelManager.PowerModel.UpdatePowerRenewTimer()
-}, PowerController.SendUpdatePowerRequest = e => {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("PowerModule", 27, "体力拉取", ["itemList", e]);
-    var r = Protocol_1.Aki.Protocol.YZn.create();
-    r.BVn = e, _a.Mea = TimeUtil_1.TimeUtil.GetServerTime(), Net_1.Net.Call(16979, r, e => {
-        e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PowerModel.UpdatePowerData(e.uXs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25219))
-    })
-};
+exports.PowerController = PowerController, (_a = PowerController)
+    .IsTickEvenPausedInternal = !0, PowerController.vea = void 0, PowerController.Mea = 0, PowerController.loo = () => {
+        UiManager_1.UiManager.IsViewShow("PowerView") && UiManager_1.UiManager.CloseView("PowerView")
+    }, PowerController.xkt = () => {
+        _a.SendUpdatePowerRequest(ModelManager_1.ModelManager.PowerModel.PowerItemKeyArray), _a.R6t(), PowerController
+            .vea = TimerSystem_1.TimerSystem.Forever(PowerController.Sea, CHECKPOWERGAP)
+    }, PowerController.Sea = () => {
+        ModelManager_1.ModelManager.PowerModel.UpdatePowerRenewTimer()
+    }, PowerController.SendUpdatePowerRequest = e => {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PowerModule", 27, "体力拉取", ["itemList", e]);
+        var r = Protocol_1.Aki.Protocol.YZn.create();
+        r.BVn = e, _a.Mea = TimeUtil_1.TimeUtil.GetServerTime(), Net_1.Net.Call(16979, r, e => {
+            e && (e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.PowerModel
+                .UpdatePowerData(e.uXs) : ControllerHolder_1.ControllerHolder.ErrorCodeController
+                .OpenErrorCodeTipView(e.G9n, 25219))
+        })
+    };
 //# sourceMappingURL=PowerController.js.map

@@ -29,11 +29,21 @@ class InstanceDungeonGuideView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.GetButton(4).RootUIComp.SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this._1i()
+        this.GetButton(4)
+            .RootUIComp.SetUIActive(!1), this.GetItem(7)
+            .SetUIActive(!1), this.GetItem(5)
+            .SetUIActive(!1), this.GetItem(8)
+            .SetUIActive(!1), this.GetItem(2)
+            .SetUIActive(!1), this._1i()
     }
     _1i() {
         var e = ModelManager_1.ModelManager.InstanceDungeonGuideModel.GetCurrentInstanceDungeonGuideValue();
-        !e || !(e = ConfigManager_1.ConfigManager.HelpConfig.GetHelpContentInfoByGroupId(e)) || e.length < 1 || (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e[0].Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e[0].Content), (e = e[0].Picture) && "" !== e ? (this.GetTexture(1).SetUIActive(!0), this.SetTextureByPath(e, this.GetTexture(1))) : this.GetTexture(1).SetUIActive(!1))
+        !e || !(e = ConfigManager_1.ConfigManager.HelpConfig.GetHelpContentInfoByGroupId(e)) || e.length < 1 ||
+            (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e[0].Title), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(3), e[0].Content), (e = e[0].Picture) && "" !== e ? (this
+                    .GetTexture(1)
+                    .SetUIActive(!0), this.SetTextureByPath(e, this.GetTexture(1))) : this.GetTexture(1)
+                .SetUIActive(!1))
     }
 }
 exports.InstanceDungeonGuideView = InstanceDungeonGuideView;

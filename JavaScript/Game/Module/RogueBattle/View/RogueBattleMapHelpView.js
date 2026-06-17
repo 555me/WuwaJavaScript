@@ -19,7 +19,8 @@ class RogueBattleMapHelpView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.iO1 = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), () => new RogueBattleEnvironmentBuffItem_1.RogueBattleEnvironmentBuffItemWithTexture);
+        this.iO1 = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), () =>
+            new RogueBattleEnvironmentBuffItem_1.RogueBattleEnvironmentBuffItemWithTexture);
         var t = ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig(),
             i = t.MainHelpImageDesc.length,
             r = [];
@@ -31,7 +32,8 @@ class RogueBattleMapHelpView extends UiViewBase_1.UiViewBase {
             };
             r.push(a)
         }
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.MainHelpRuleDesc), await this.iO1.RefreshByDataAsync(r)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.MainHelpRuleDesc), await this.iO1
+            .RefreshByDataAsync(r)
     }
 }
 exports.RogueBattleMapHelpView = RogueBattleMapHelpView;

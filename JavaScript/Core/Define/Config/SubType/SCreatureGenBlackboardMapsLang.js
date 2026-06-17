@@ -10,44 +10,53 @@ class SCreatureGenBlackboardMapsLang {
         this.J7 = null, this.z7 = 0
     }
     get MapString() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.mapstringLength(), this.mapstringKey, this.mapstringValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.mapstringLength(), this.mapstringKey, this.mapstringValue,
+            this)
     }
     mapstringKey(t) {
-        return this.mapstring(t)?.key()
+        return this.mapstring(t)
+            ?.key()
     }
     mapstringValue(t) {
-        return this.mapstring(t)?.value()
+        return this.mapstring(t)
+            ?.value()
     }
     get MapInt() {
         return GameUtils_1.GameUtils.ConvertToMap(this.mapintLength(), this.mapintKey, this.mapintValue, this)
     }
     mapintKey(t) {
-        return this.mapint(t)?.key()
+        return this.mapint(t)
+            ?.key()
     }
     mapintValue(t) {
-        return this.mapint(t)?.value()
+        return this.mapint(t)
+            ?.value()
     }
     get MapBool() {
         return GameUtils_1.GameUtils.ConvertToMap(this.mapboolLength(), this.mapboolKey, this.mapboolValue, this)
     }
     mapboolKey(t) {
-        return this.mapbool(t)?.key()
+        return this.mapbool(t)
+            ?.key()
     }
     mapboolValue(t) {
-        return this.mapbool(t)?.value()
+        return this.mapbool(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSCreatureGenBlackboardMapsLang(t, i) {
-        return (i || new SCreatureGenBlackboardMapsLang).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SCreatureGenBlackboardMapsLang)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     GetMapstringAt(t, i) {
         return this.mapstring(t)
     }
     mapstring(t, i) {
         var r = this.J7.__offset(this.z7, 4);
-        return r ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicStringInt_1.DicStringInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     mapstringLength() {
         var t = this.J7.__offset(this.z7, 4);
@@ -58,7 +67,8 @@ class SCreatureGenBlackboardMapsLang {
     }
     mapint(t, i) {
         var r = this.J7.__offset(this.z7, 6);
-        return r ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicStringInt_1.DicStringInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     mapintLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -69,7 +79,8 @@ class SCreatureGenBlackboardMapsLang {
     }
     mapbool(t, i) {
         var r = this.J7.__offset(this.z7, 8);
-        return r ? (i || new DicStringBool_1.DicStringBool).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicStringBool_1.DicStringBool)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     mapboolLength() {
         var t = this.J7.__offset(this.z7, 8);

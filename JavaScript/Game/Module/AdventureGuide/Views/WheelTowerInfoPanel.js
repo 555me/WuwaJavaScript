@@ -21,9 +21,20 @@ class WheelTowerInfoPanel extends UiPanelBase_1.UiPanelBase {
     Refresh(e) {
         var i, s = ModelManager_1.ModelManager.WheelTowerModel,
             r = s.ActivityData.GetTotalScore(e),
-            r = (this.GetText(7)?.SetText(r.toString()), s.GetTotalScoreLevel(r, e)),
-            r = (this.GetItem(0)?.SetUIActive(0 < r), 0 < r && (r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(r), this.SetTextureByPath(r.Icon, this.GetTexture(2)), this.GetTexture(1)?.SetColor(UE.Color.FromHex(r.BgColor))), s.ActivityData.IsLevelUnlocked(!0));
-        e && !r ? (this.GetText(3)?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "WheelTower_Endless_NoRecord")) : ([r, i] = s.GetBossProgress(s.GetMaxChallengeRound(e), e), this.GetText(5)?.SetText(`(${r}/${i})`), this.GetText(3)?.SetUIActive(e), e && (r = s.GetLastBossInfo(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTowerEndlessFinishedNum", r.UJ_)))
+            r = (this.GetText(7)
+                ?.SetText(r.toString()), s.GetTotalScoreLevel(r, e)),
+            r = (this.GetItem(0)
+                ?.SetUIActive(0 < r), 0 < r && (r = ConfigManager_1.ConfigManager.WheelTowerConfig
+                    .GetScoreLevelConfigById(r), this.SetTextureByPath(r.Icon, this.GetTexture(2)), this
+                    .GetTexture(1)
+                    ?.SetColor(UE.Color.FromHex(r.BgColor))), s.ActivityData.IsLevelUnlocked(!0));
+        e && !r ? (this.GetText(3)
+            ?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5),
+                "WheelTower_Endless_NoRecord")) : ([r, i] = s.GetBossProgress(s.GetMaxChallengeRound(e), e),
+            this.GetText(5)
+            ?.SetText(`(${r}/${i})`), this.GetText(3)
+            ?.SetUIActive(e), e && (r = s.GetLastBossInfo(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(3), "WheelTowerEndlessFinishedNum", r.UJ_)))
     }
 }
 exports.WheelTowerInfoPanel = WheelTowerInfoPanel;

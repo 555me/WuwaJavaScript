@@ -10,7 +10,8 @@ class TsAnimNotifyBreakPoint extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, s) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity.GetComponent(69)) && e.AnimBreakPoint(), !0
+        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity.GetComponent(
+            69)) && e.AnimBreakPoint(), !0
     }
     GetNotifyName() {
         return "打断点（强制执行一次按键缓存检测）"

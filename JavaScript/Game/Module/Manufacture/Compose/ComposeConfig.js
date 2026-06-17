@@ -19,18 +19,24 @@ class ComposeConfig extends ConfigBase_1.ConfigBase {
     }
     GetSynthesisFormulaByFormulaItemId(e) {
         var r = SynthesisFormulaByFormulaItemId_1.configSynthesisFormulaByFormulaItemId.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 49, "合成配方获取失败，请检查合成配方配置表是否正确", ["FormulaItemId=", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 49, "合成配方获取失败，请检查合成配方配置表是否正确", [
+            "FormulaItemId=", e
+        ]), r
     }
     GetSynthesisFormulaByItemId(e) {
         return SynthesisFormulaByItemId_1.configSynthesisFormulaByItemId.GetConfig(e)
     }
     GetSynthesisFormulaById(e) {
         var r = SynthesisFormulaById_1.configSynthesisFormulaById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 49, "合成配方获取失败，请检查合成配方配置表是否正确", ["Id=", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 49, "合成配方获取失败，请检查合成配方配置表是否正确", ["Id=",
+            e
+        ]), r
     }
     GetComposeListByType(e) {
         var r = SynthesisFormulaByFormulaType_1.configSynthesisFormulaByFormulaType.GetConfigList(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 49, "获取对应类型合成数据失败，请检查合成配方配置表是否正确", ["FormulaType=", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 49, "获取对应类型合成数据失败，请检查合成配方配置表是否正确", [
+            "FormulaType=", e
+        ]), r
     }
     GetExchangeList() {
         var e = MaterialReplaceAll_1.configMaterialReplaceAll.GetConfigList();

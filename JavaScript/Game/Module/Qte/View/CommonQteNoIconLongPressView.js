@@ -13,7 +13,8 @@ const UE = require("ue"),
     CommonQteViewBase_1 = require("./CommonQteViewBase");
 class CommonQteLongPressItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.$Xu = void 0, this.Tyr = void 0, this.Qtt = void 0, this.WXu = void 0, this.eUl = !1
+        super(...arguments), this.$Xu = void 0, this.Tyr = void 0, this.Qtt = void 0, this.WXu = void 0, this
+            .eUl = !1
     }
     OnRegisterComponent() {
         this.eUl = Info_1.Info.IsInTouch(), this.eUl ? this.ComponentRegisterInfos = [
@@ -33,19 +34,22 @@ class CommonQteLongPressItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var t;
-        !this.eUl && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, t = this.GetItem(3)) && await this.Qtt?.CreateByActorAsync(t.GetOwner())
+        !this.eUl && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, t = this.GetItem(3)) && await this
+            .Qtt?.CreateByActorAsync(t.GetOwner())
     }
     OnStart() {
-        this.eUl, this.$Xu = this.GetButton(0), this.Tyr = this.GetTexture(1), this.GetSprite(2)?.SetUIActive(!1), this.Tyr?.SetFillAmount(0), this.$Xu?.OnPointDownCallBack.Bind(() => {
-            this.WXu?.OnPress()
-        }), this.$Xu?.OnPointUpCallBack.Bind(() => {
-            this.WXu?.OnRelease()
-        }), this.$Xu?.OnPointCancelCallBack.Bind(() => {
-            this.WXu?.OnRelease()
-        }), this.Qtt?.Hide()
+        this.eUl, this.$Xu = this.GetButton(0), this.Tyr = this.GetTexture(1), this.GetSprite(2)
+            ?.SetUIActive(!1), this.Tyr?.SetFillAmount(0), this.$Xu?.OnPointDownCallBack.Bind(() => {
+                this.WXu?.OnPress()
+            }), this.$Xu?.OnPointUpCallBack.Bind(() => {
+                this.WXu?.OnRelease()
+            }), this.$Xu?.OnPointCancelCallBack.Bind(() => {
+                this.WXu?.OnRelease()
+            }), this.Qtt?.Hide()
     }
     OnBeforeDestroy() {
-        this.$Xu?.OnPointDownCallBack.Unbind(), this.$Xu?.OnPointUpCallBack.Unbind(), this.$Xu?.OnPointCancelCallBack.Unbind(), this.WXu = void 0
+        this.$Xu?.OnPointDownCallBack.Unbind(), this.$Xu?.OnPointUpCallBack.Unbind(), this.$Xu
+            ?.OnPointCancelCallBack.Unbind(), this.WXu = void 0
     }
     SetQteView(t) {
         this.WXu = t || void 0
@@ -66,13 +70,18 @@ class CommonQteLongPressItem extends UiPanelBase_1.UiPanelBase {
     }
     SetQteText(t) {
         var e;
-        t ? (e = this.GetText(this.eUl ? 4 : 5), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t), e?.SetUIActive(!0), this.GetItem(this.eUl ? 3 : 4)?.SetUIActive(!0)) : this.GetItem(this.eUl ? 3 : 4)?.SetUIActive(!1)
+        t ? (e = this.GetText(this.eUl ? 4 : 5), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t), e?.SetUIActive(!0),
+                this.GetItem(this.eUl ? 3 : 4)
+                ?.SetUIActive(!0)) : this.GetItem(this.eUl ? 3 : 4)
+            ?.SetUIActive(!1)
     }
 }
 class CommonQteNoIconLongPressView extends CommonQteViewBase_1.CommonQteViewBase {
     constructor() {
         super(...arguments), this.QXu = void 0, this.SPe = void 0, this.$xt = t => {
-            "StartHaste" === t ? this.IsQteEnd || (this.IsMobile || this.QXu?.ShowKeyItem(), this.IsQteStart = !0, this.IsQteInteractive = !0) : "Close" === t && UiManager_1.UiManager.CloseView("CommonQteNoIconLongPressView")
+            "StartHaste" === t ? this.IsQteEnd || (this.IsMobile || this.QXu?.ShowKeyItem(), this
+                    .IsQteStart = !0, this.IsQteInteractive = !0) : "Close" === t && UiManager_1.UiManager
+                .CloseView("CommonQteNoIconLongPressView")
         }
     }
     OnRegisterComponent() {
@@ -86,7 +95,8 @@ class CommonQteNoIconLongPressView extends CommonQteViewBase_1.CommonQteViewBase
         t && (await this.QXu?.CreateByActorAsync(t.GetOwner()), this.QXu.SetQteView(this))
     }
     OnStart() {
-        super.OnStart(), this.QXu?.SetUiActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(0)), this.SPe.BindSequenceCloseEvent(this.$xt)
+        super.OnStart(), this.QXu?.SetUiActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(
+            this.GetItem(0)), this.SPe.BindSequenceCloseEvent(this.$xt)
     }
     OnBeforeDestroy() {
         super.OnBeforeDestroy(), this.SPe?.Clear(), this.QXu?.SetQteView(void 0)
@@ -125,7 +135,10 @@ class CommonQteNoIconLongPressView extends CommonQteViewBase_1.CommonQteViewBase
     }
     RefreshUiOffset() {
         var t;
-        this.CommonQteContext && (t = this.CommonQteContext.GetUiConfig()) && (t = t.UIConfig, this.QXu?.GetRootItem().SetAnchorAlign(t.AnchorHAlign, t.AnchorVAlign), this.QXu?.GetRootItem().SetAnchorOffset(t.AnchorOffset))
+        this.CommonQteContext && (t = this.CommonQteContext.GetUiConfig()) && (t = t.UIConfig, this.QXu
+            ?.GetRootItem()
+            .SetAnchorAlign(t.AnchorHAlign, t.AnchorVAlign), this.QXu?.GetRootItem()
+            .SetAnchorOffset(t.AnchorOffset))
     }
 }
 exports.CommonQteNoIconLongPressView = CommonQteNoIconLongPressView;

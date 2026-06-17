@@ -9,7 +9,10 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbEntityStateComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.u_h = !1, this.f8o = void 0, this.Bch = !1, this.Cbo = void 0, this.DUh = !1, this.BUh = void 0, this.qUh = !1, this.kUh = void 0, this.HG_ = !1, this.$G_ = !1, this.GUh = !1, this.OUh = void 0, this.FUh = !1, this.NUh = void 0, this.VUh = !1, this.jUh = void 0, this.HUh = !1, this.WUh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.u_h = !1, this.f8o = void 0, this.Bch = !1, this
+            .Cbo = void 0, this.DUh = !1, this.BUh = void 0, this.qUh = !1, this.kUh = void 0, this.HG_ = !1, this
+            .$G_ = !1, this.GUh = !1, this.OUh = void 0, this.FUh = !1, this.NUh = void 0, this.VUh = !1, this.jUh =
+            void 0, this.HUh = !1, this.WUh = void 0
     }
     static Create(t) {
         if (t) return new FbEntityStateComponent(t)
@@ -24,7 +27,8 @@ class FbEntityStateComponent {
         return this.Bch || (this.Bch = !0, this.Cbo = this.FbDataInternal.state()), this.Cbo
     }
     get StateChangeCondition() {
-        return this.DUh || (this.DUh = !0, this.BUh = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.stateChangeCondition())), this.BUh
+        return this.DUh || (this.DUh = !0, this.BUh = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .stateChangeCondition())), this.BUh
     }
     get StateChangeBehaviors() {
         if (!this.qUh) {
@@ -42,7 +46,8 @@ class FbEntityStateComponent {
         return this.HG_ || (this.HG_ = !0, this.$G_ = this.FbDataInternal.instantActionsOnStateChange()), this.$G_
     }
     get LockConfig() {
-        return this.GUh || (this.GUh = !0, this.OUh = FbLockConfig_1.FbLockConfig.Create(this.FbDataInternal.lockConfig())), this.OUh
+        return this.GUh || (this.GUh = !0, this.OUh = FbLockConfig_1.FbLockConfig.Create(this.FbDataInternal
+            .lockConfig())), this.OUh
     }
     get StateConfigs() {
         if (!this.FUh) {

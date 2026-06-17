@@ -12,10 +12,12 @@ class ExploreSkillPullStatue {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsExploreSkillPullStatue(t, i) {
-        return (i || new ExploreSkillPullStatue).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ExploreSkillPullStatue)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsExploreSkillPullStatue(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ExploreSkillPullStatue).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ExploreSkillPullStatue)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ExploreSkillPullStatue {
     }
     condition(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new category_matching_condition_js_1.CategoryMatchingCondition).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new category_matching_condition_js_1.CategoryMatchingCondition)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     statueInteractPointId() {
         var t = this.bb.__offset(this.bb_pos, 8);

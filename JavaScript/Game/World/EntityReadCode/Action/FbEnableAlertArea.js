@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionDisableAlertConditionHelper_1 = require("./UnionDisableAlertConditionHelper");
 class FbEnableAlertArea {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Yph = !1, this.zph = 0, this.Dch = !1, this.bSo = !1, this.jSh = !1, this.HSh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Yph = !1, this.zph = 0, this.Dch = !1, this
+            .bSo = !1, this.jSh = !1, this.HSh = void 0
     }
     static Create(t) {
         if (t) return new FbEnableAlertArea(t)
@@ -21,7 +22,11 @@ class FbEnableAlertArea {
     }
     get AutoDisableCondition() {
         var t, i;
-        return !this.jSh && (this.jSh = !0, t = this.FbDataInternal.autoDisableConditionType(), i = UnionDisableAlertConditionHelper_1.UnionDisableAlertConditionHelper.GetUnionDisableAlertConditionObject(t)) && (this.HSh = UnionDisableAlertConditionHelper_1.UnionDisableAlertConditionHelper.ReadUnionDisableAlertCondition(t, this.FbDataInternal.autoDisableCondition(i))), this.HSh
+        return !this.jSh && (this.jSh = !0, t = this.FbDataInternal.autoDisableConditionType(), i =
+            UnionDisableAlertConditionHelper_1.UnionDisableAlertConditionHelper
+            .GetUnionDisableAlertConditionObject(t)) && (this.HSh = UnionDisableAlertConditionHelper_1
+            .UnionDisableAlertConditionHelper.ReadUnionDisableAlertCondition(t, this.FbDataInternal
+                .autoDisableCondition(i))), this.HSh
     }
 }
 exports.FbEnableAlertArea = FbEnableAlertArea;

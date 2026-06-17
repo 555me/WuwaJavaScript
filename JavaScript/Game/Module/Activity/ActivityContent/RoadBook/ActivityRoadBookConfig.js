@@ -9,7 +9,8 @@ const MotorcycleChallengeAll_1 = require("../../../../../Core/Define/ConfigQuery
     RoadBookConfigByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/RoadBookConfigByActivityId"),
     RoadBookLevelExpByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/RoadBookLevelExpByActivityId"),
     RoadBookLevelExpById_1 = require("../../../../../Core/Define/ConfigQuery/RoadBookLevelExpById"),
-    RoadBookPhantomGainByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/RoadBookPhantomGainByActivityId"),
+    RoadBookPhantomGainByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/RoadBookPhantomGainByActivityId"),
     RoadBookPhantomGainById_1 = require("../../../../../Core/Define/ConfigQuery/RoadBookPhantomGainById"),
     RoadBookTaskByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/RoadBookTaskByActivityId"),
     RoadBookTaskByTaskId_1 = require("../../../../../Core/Define/ConfigQuery/RoadBookTaskByTaskId"),

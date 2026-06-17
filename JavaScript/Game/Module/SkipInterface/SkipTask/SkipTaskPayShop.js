@@ -13,9 +13,21 @@ const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLa
 class SkipTaskPayShop extends SkipTask_1.SkipTask {
     OnRun(e, r, o) {
         var i;
-        this.Finish(), UiManager_1.UiManager.IsViewShow("PayShopRootView") ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("IsInView") : ((i = new PayShopViewData_1.PayShopViewData).PayShopId = 4, ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopView(i, (e, r) => {
-            e && (UiManager_1.UiManager.IsViewOpen("PayShopRootView") ? StringUtils_1.StringUtils.IsEmpty(o) || 0 === Number(o) ? (e = ModelManager_1.ModelManager.ItemTipsModel.GetCurrentItemTipsData()) ? (e = ModelManager_1.ModelManager.PayShopModel.GetGoodsInTab(4, e.ConfigId)) ? ControllerHolder_1.ControllerHolder.PayShopController.OpenExchangePopView(e.GetGoodsId()) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Shop_UnableBuy_Desc01")), this.Finish()) : this.Finish() : ControllerHolder_1.ControllerHolder.PayShopController.OpenExchangePopView(Number(o)) : this.Finish())
-        }))
+        this.Finish(), UiManager_1.UiManager.IsViewShow("PayShopRootView") ? ControllerHolder_1.ControllerHolder
+            .GenericPromptController.ShowPromptByCode("IsInView") : ((i = new PayShopViewData_1.PayShopViewData)
+                .PayShopId = 4, ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopView(i, (e,
+                    r) => {
+                        e && (UiManager_1.UiManager.IsViewOpen("PayShopRootView") ? StringUtils_1.StringUtils
+                            .IsEmpty(o) || 0 === Number(o) ? (e = ModelManager_1.ModelManager.ItemTipsModel
+                                .GetCurrentItemTipsData()) ? (e = ModelManager_1.ModelManager.PayShopModel
+                                .GetGoodsInTab(4, e.ConfigId)) ? ControllerHolder_1.ControllerHolder
+                            .PayShopController.OpenExchangePopView(e.GetGoodsId()) : (
+                                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(
+                                    MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                                        "Shop_UnableBuy_Desc01")), this.Finish()) : this.Finish() :
+                            ControllerHolder_1.ControllerHolder.PayShopController.OpenExchangePopView(
+                                Number(o)) : this.Finish())
+                    }))
     }
 }
 exports.SkipTaskPayShop = SkipTaskPayShop;

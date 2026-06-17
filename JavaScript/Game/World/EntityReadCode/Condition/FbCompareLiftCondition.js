@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCompareLiftCondition = void 0;
 class FbCompareLiftCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tIh = !1, this.iIh = !1, this.a_h = !1, this.I9o = 0, this._ch = !1, this.cch = void 0, this.rIh = !1, this.oIh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tIh = !1, this.iIh = !1, this.a_h = !1, this
+            .I9o = 0, this._ch = !1, this.cch = void 0, this.rIh = !1, this.oIh = 0
     }
     static Create(t) {
         if (t) return new FbCompareLiftCondition(t)

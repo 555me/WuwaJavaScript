@@ -11,7 +11,8 @@ class WeekCardData {
         this.pLg = 0, this.vLg = 0, this.yLg = 0, this.SLg = 0, this.T60 = [], this.Update(e)
     }
     Update(e) {
-        this.pLg = e.ukf, this.vLg = e.Pbs, this.yLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.ckf)), this.SLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.EndTimeStamp)), this.T60 = e.dkf
+        this.pLg = e.ukf, this.vLg = e.Pbs, this.yLg = Number(MathUtils_1.MathUtils.LongToBigInt(e.ckf)), this.SLg =
+            Number(MathUtils_1.MathUtils.LongToBigInt(e.EndTimeStamp)), this.T60 = e.dkf
     }
     get WeekCardId() {
         return this.pLg
@@ -33,13 +34,16 @@ class WeekCardData {
     }
     GetWeekCardGiftData() {
         const t = ConfigManager_1.ConfigManager.WeekCardConfig.GetConfig(this.pLg);
-        if (t) return ModelManager_1.ModelManager.PayGiftModel.GetPayGiftDataByType(7).find(e => e.Id === t.PayGiftId)
+        if (t) return ModelManager_1.ModelManager.PayGiftModel.GetPayGiftDataByType(7)
+            .find(e => e.Id === t.PayGiftId)
     }
     GetActivityBeginTime() {
-        return this.GetWeekCardGiftData()?.BeginTime ?? 0
+        return this.GetWeekCardGiftData()
+            ?.BeginTime ?? 0
     }
     GetActivityEndTime() {
-        return this.GetWeekCardGiftData()?.EndTime ?? 0
+        return this.GetWeekCardGiftData()
+            ?.EndTime ?? 0
     }
     GetIsWeekCardBuyOpen() {
         var e = TimeUtil_1.TimeUtil.GetServerTime();
@@ -49,13 +53,16 @@ class WeekCardData {
         return 0 < this.SLg
     }
     GetIsWeekCardInRewardStage() {
-        return this.GetHasBuyWeekCard() && TimeUtil_1.TimeUtil.SetTimeSecond(this.SLg) > TimeUtil_1.TimeUtil.GetServerTime()
+        return this.GetHasBuyWeekCard() && TimeUtil_1.TimeUtil.SetTimeSecond(this.SLg) > TimeUtil_1.TimeUtil
+            .GetServerTime()
     }
     HasRewardUnReceive() {
         return this.GetIsWeekCardInRewardStage() && this.T60.some(e => 1 === e.H6n)
     }
     GetWeekCardRedDotState() {
-        return this.HasRewardUnReceive() || (this.GetWeekCardGiftData()?.GetPayShopGoods()?.GetIfNeedRemind() ?? !1)
+        return this.HasRewardUnReceive() || (this.GetWeekCardGiftData()
+            ?.GetPayShopGoods()
+            ?.GetIfNeedRemind() ?? !1)
     }
     GetWeekCardIsOpen() {
         return this.GetHasBuyWeekCard() ? this.GetIsWeekCardInRewardStage() : this.GetIsWeekCardBuyOpen()

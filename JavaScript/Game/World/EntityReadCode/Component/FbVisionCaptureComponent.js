@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbVisionCaptureComponent = void 0;
 class FbVisionCaptureComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.uVh = !1, this.dVh = 0, this.mVh = !1, this.CVh = 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.uVh = !1, this.dVh = 0, this.mVh = !1, this
+            .CVh = 0
     }
     static Create(t) {
         if (t) return new FbVisionCaptureComponent(t)

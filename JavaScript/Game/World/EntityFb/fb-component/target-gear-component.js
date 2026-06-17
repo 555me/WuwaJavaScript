@@ -16,10 +16,12 @@ class TargetGearComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTargetGearComponent(t, i) {
-        return (i || new TargetGearComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TargetGearComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTargetGearComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TargetGearComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TargetGearComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -35,15 +37,18 @@ class TargetGearComponent {
     }
     attackerHitTimeScaleRatio(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     victimHitTimeScaleRatio(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     aimParts(t, i) {
         var e = this.bb.__offset(this.bb_pos, 14);
-        return e ? (i || new aim_part_js_1.AimPart).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new aim_part_js_1.AimPart)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     aimPartsLength() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -79,7 +84,8 @@ class TargetGearComponent {
     }
     patrol(t) {
         var i = this.bb.__offset(this.bb_pos, 28);
-        return i ? (t || new spline_move_js_1.SplineMove).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new spline_move_js_1.SplineMove)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     hitCd() {
         var t = this.bb.__offset(this.bb_pos, 30);

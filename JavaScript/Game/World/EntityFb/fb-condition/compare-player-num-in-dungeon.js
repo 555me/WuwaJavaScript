@@ -12,10 +12,12 @@ class ComparePlayerNumInDungeon {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsComparePlayerNumInDungeon(e, r) {
-        return (r || new ComparePlayerNumInDungeon).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new ComparePlayerNumInDungeon)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsComparePlayerNumInDungeon(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ComparePlayerNumInDungeon).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ComparePlayerNumInDungeon)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,10 @@ class ComparePlayerNumInDungeon {
         return e.endObject()
     }
     static createComparePlayerNumInDungeon(e, r, a, t, n) {
-        return ComparePlayerNumInDungeon.startComparePlayerNumInDungeon(e), ComparePlayerNumInDungeon.addType(e, r), ComparePlayerNumInDungeon.addCompareType(e, a), ComparePlayerNumInDungeon.addCompareValueType(e, t), ComparePlayerNumInDungeon.addCompareValue(e, n), ComparePlayerNumInDungeon.endComparePlayerNumInDungeon(e)
+        return ComparePlayerNumInDungeon.startComparePlayerNumInDungeon(e), ComparePlayerNumInDungeon.addType(e, r),
+            ComparePlayerNumInDungeon.addCompareType(e, a), ComparePlayerNumInDungeon.addCompareValueType(e, t),
+            ComparePlayerNumInDungeon.addCompareValue(e, n), ComparePlayerNumInDungeon.endComparePlayerNumInDungeon(
+                e)
     }
 }
 exports.ComparePlayerNumInDungeon = ComparePlayerNumInDungeon;

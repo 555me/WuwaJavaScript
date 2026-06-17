@@ -23,10 +23,12 @@ class ShipTowerMonsterWordItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.LD_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Bqe)
+        await super.OnBeforeStartAsync(), this.LD_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(
+            1), this.Bqe)
     }
     UpdateData(e) {
-        this.GetText(0).SetText(e.Title), this.LD_?.RefreshByData(e.InfoList)
+        this.GetText(0)
+            .SetText(e.Title), this.LD_?.RefreshByData(e.InfoList)
     }
 }
 exports.ShipTowerMonsterWordItem = ShipTowerMonsterWordItem;

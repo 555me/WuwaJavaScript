@@ -8,7 +8,8 @@ class RoleFavorViewComponentBase extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.ContentData = void 0, this.IsActive = !1
     }
     SetData(e, t = !0) {
-        this.ContentData = e, this.IsActive = t, this.OnSetData(e), t && this.OnRefreshView(), this.SetComponentActive(t)
+        this.ContentData = e, this.IsActive = t, this.OnSetData(e), t && this.OnRefreshView(), this
+            .SetComponentActive(t)
     }
     OnSetData(e) {}
     OnRefreshView() {}

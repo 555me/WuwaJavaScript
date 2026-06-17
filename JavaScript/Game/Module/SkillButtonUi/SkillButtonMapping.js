@@ -9,12 +9,14 @@ class SkillButtonMapping {
     Add(t, e) {
         for (const s of t) {
             let t = this.Ryo.get(s);
-            t ? t.add(e) : ((t = new Set).add(e), this.Ryo.set(s, t))
+            t ? t.add(e) : ((t = new Set)
+                .add(e), this.Ryo.set(s, t))
         }
     }
     AddSingle(t, e) {
         let s = this.Ryo.get(t);
-        s ? s.add(e) : ((s = new Set).add(e), this.Ryo.set(t, s))
+        s ? s.add(e) : ((s = new Set)
+            .add(e), this.Ryo.set(t, s))
     }
     RemoveSingle(t, e) {
         t = this.Ryo.get(t);

@@ -11,10 +11,12 @@ class GroupAiPatrol {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsGroupAiPatrol(t, r) {
-        return (r || new GroupAiPatrol).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new GroupAiPatrol)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGroupAiPatrol(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new GroupAiPatrol).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new GroupAiPatrol)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class GroupAiPatrol {
         return t.endObject()
     }
     static createGroupAiPatrol(t, r, i, s) {
-        return GroupAiPatrol.startGroupAiPatrol(t), GroupAiPatrol.addType(t, r), GroupAiPatrol.addLeader(t, i), GroupAiPatrol.addSplineEntityId(t, s), GroupAiPatrol.endGroupAiPatrol(t)
+        return GroupAiPatrol.startGroupAiPatrol(t), GroupAiPatrol.addType(t, r), GroupAiPatrol.addLeader(t, i),
+            GroupAiPatrol.addSplineEntityId(t, s), GroupAiPatrol.endGroupAiPatrol(t)
     }
 }
 exports.GroupAiPatrol = GroupAiPatrol;

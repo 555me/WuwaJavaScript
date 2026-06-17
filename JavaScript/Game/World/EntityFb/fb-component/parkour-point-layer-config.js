@@ -11,10 +11,12 @@ class ParkourPointLayerConfig {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsParkourPointLayerConfig(t, r) {
-        return (r || new ParkourPointLayerConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ParkourPointLayerConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsParkourPointLayerConfig(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ParkourPointLayerConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ParkourPointLayerConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     width() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ParkourPointLayerConfig {
         return t.endObject()
     }
     static createParkourPointLayerConfig(t, r, i) {
-        return ParkourPointLayerConfig.startParkourPointLayerConfig(t), ParkourPointLayerConfig.addWidth(t, r), ParkourPointLayerConfig.addLength(t, i), ParkourPointLayerConfig.endParkourPointLayerConfig(t)
+        return ParkourPointLayerConfig.startParkourPointLayerConfig(t), ParkourPointLayerConfig.addWidth(t, r),
+            ParkourPointLayerConfig.addLength(t, i), ParkourPointLayerConfig.endParkourPointLayerConfig(t)
     }
 }
 exports.ParkourPointLayerConfig = ParkourPointLayerConfig;

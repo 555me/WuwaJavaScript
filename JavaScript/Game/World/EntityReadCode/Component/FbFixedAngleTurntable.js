@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbFixedAngleItem_1 = require("./FbFixedAngleItem");
 class FbFixedAngleTurntable {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.B2h = !1, this.q2h = 0, this.l7h = !1, this._7h = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.B2h = !1, this.q2h = 0, this.l7h = !1, this
+            ._7h = void 0
     }
     static Create(t) {
         if (t) return new FbFixedAngleTurntable(t)

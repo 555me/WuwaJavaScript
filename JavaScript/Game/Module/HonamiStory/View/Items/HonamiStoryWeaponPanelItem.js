@@ -16,10 +16,11 @@ const UE = require("ue"),
     ]);
 class HonamiStoryWeaponPanelItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.izd = void 0, this.rzd = void 0, this.oam = [], this.ozd = () => {
-            var e = new HonamiStoryWeaponToggleItem_1.HonamiStoryWeaponToggleItem;
-            return e.BindWeaponToggleClick(this.izd), this.oam.push(e), e
-        }
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this
+            .izd = void 0, this.rzd = void 0, this.oam = [], this.ozd = () => {
+                var e = new HonamiStoryWeaponToggleItem_1.HonamiStoryWeaponToggleItem;
+                return e.BindWeaponToggleClick(this.izd), this.oam.push(e), e
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -37,9 +38,11 @@ class HonamiStoryWeaponPanelItem extends UiPanelBase_1.UiPanelBase {
             o = [],
             n = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(BARSPRITE_MAP.get(e)) ?? "",
             n = (this.SetSpriteByPath(n, this.GetSprite(3), !1), "HonamiStory_Weapon_Type_" + e),
-            r = (this.GetText(2)?.ShowTextNew(n), HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon());
+            r = (this.GetText(2)
+                ?.ShowTextNew(n), HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon());
         a.sort((e, t) => e.WeaponId - t.WeaponId);
-        for (const s of a)(!r || void 0 !== ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponEquipState(s.WeaponId)) && o.push({
+        for (const s of a)(!r || void 0 !== ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponEquipState(s
+            .WeaponId)) && o.push({
             WeaponId: s.WeaponId,
             UseWay: 1
         });

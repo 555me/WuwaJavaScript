@@ -12,7 +12,8 @@ const ue_1 = require("ue"),
 class InstanceDungeonSolarSpeedPanelItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Uth = void 0, this.hih = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivitySolarSpeedController.HandleOnClickRewardInActivitySubView()
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivitySolarSpeedController
+                .HandleOnClickRewardInActivitySubView()
         }, this.O6_ = () => {
             this.RefreshItem()
         }
@@ -28,10 +29,12 @@ class InstanceDungeonSolarSpeedPanelItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), "BossRushCollectReward"), this.Uth?.HaveRefresh && this.RefreshItem()
+        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), "BossRushCollectReward"), this.Uth
+            ?.HaveRefresh && this.RefreshItem()
     }
     async OnBeforeStartAsync() {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SolarSpeedRewarded, this.O6_), Promise.resolve()
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SolarSpeedRewarded, this.O6_), Promise
+            .resolve()
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SolarSpeedRewarded, this.O6_)
@@ -40,7 +43,9 @@ class InstanceDungeonSolarSpeedPanelItem extends UiPanelBase_1.UiPanelBase {
         var e;
         this.InAsyncLoading() ? this.Uth = {
             HaveRefresh: !0
-        } : (e = ModelManager_1.ModelManager.SolarSpeedModel, this.GetItem(2).SetUIActive(e.HasRewardRedDot), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), "parkour_award_2_1", e.CurrentCompletedCount, e.TotalRewardCount))
+        } : (e = ModelManager_1.ModelManager.SolarSpeedModel, this.GetItem(2)
+            .SetUIActive(e.HasRewardRedDot), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3),
+                "parkour_award_2_1", e.CurrentCompletedCount, e.TotalRewardCount))
     }
 }
 exports.InstanceDungeonSolarSpeedPanelItem = InstanceDungeonSolarSpeedPanelItem;

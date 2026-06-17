@@ -9,7 +9,8 @@ const UE = require("ue"),
 class TrapDefenseLevelMapPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.LevelData = void 0, this.IsInstance = !1, this.OnClickBtnMonsterDesc = () => {
-            ModelManager_1.ModelManager.TrapDefenseModel?.OpenViewMonster(this.LevelData.Config.InstId, void 0, this.IsInstance)
+            ModelManager_1.ModelManager.TrapDefenseModel?.OpenViewMonster(this.LevelData.Config.InstId,
+                void 0, this.IsInstance)
         }
     }
     async Init(e) {
@@ -36,8 +37,9 @@ class TrapDefenseLevelMapPanel extends UiPanelBase_1.UiPanelBase {
         this.LevelData = e;
         const t = this.GetTexture(0);
         this.SetTextureByPath(e.GetPreviewMapResource(), t, void 0, e => {
-            e && t.SetSizeFromTexture()
-        }), this.GetText(2)?.ShowTextNew("TrapDefenseLevelDescTitle");
+                e && t.SetSizeFromTexture()
+            }), this.GetText(2)
+            ?.ShowTextNew("TrapDefenseLevelDescTitle");
         var s = this.GetText(3);
         LguiUtil_1.LguiUtil.SetLocalTextNew(s, e.Config.DifficultyDesc, ...e.Config.DifficultyDescArgs)
     }

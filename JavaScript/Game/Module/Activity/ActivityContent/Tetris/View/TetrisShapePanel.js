@@ -28,7 +28,8 @@ class TetrisShapePanel extends UiPanelBase_1.UiPanelBase {
                 s = Number.MAX_VALUE,
                 r = -Number.MAX_VALUE;
             o.Offsets.forEach(e => {
-                e.Row < t && (t = e.Row), e.Row > i && (i = e.Row), e.Column < s && (s = e.Column), e.Column > r && (r = e.Column)
+                e.Row < t && (t = e.Row), e.Row > i && (i = e.Row), e.Column < s && (s = e.Column), e
+                    .Column > r && (r = e.Column)
             });
             var e = r - s + 1,
                 a = i - t + 1;

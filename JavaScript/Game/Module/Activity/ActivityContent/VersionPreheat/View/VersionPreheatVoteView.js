@@ -36,23 +36,36 @@ class VersionPreheatVoteView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.rul = new VersionPreheatToggleItem, await this.rul.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.oul = new VersionPreheatToggleItem, await this.oul.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.a4e), this.RefreshExternal(this.OpenParam)
+        this.rul = new VersionPreheatToggleItem, await this.rul.CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner()), this.oul = new VersionPreheatToggleItem, await this.oul
+            .CreateThenShowByActorAsync(this.GetItem(5)
+                .GetOwner()), this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this
+                .a4e), this.RefreshExternal(this.OpenParam)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VersionPreheatRewardResponse, this.z_l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VersionPreheatOnClickVote, this.sul)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VersionPreheatRewardResponse, this.z_l),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VersionPreheatOnClickVote, this.sul)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VersionPreheatRewardResponse, this.z_l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VersionPreheatOnClickVote, this.sul)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VersionPreheatRewardResponse, this.z_l),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VersionPreheatOnClickVote, this.sul)
     }
     RefreshExternal(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TitleTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.ContentTextId), this.GetItem(0)?.SetUIActive(0 === e.CrestIndex), this.GetItem(1)?.SetUIActive(1 === e.CrestIndex), this.rul.RefreshExternal(e.LeftToggleData), this.oul.RefreshExternal(e.RightToggleData), this.s4e.RefreshByData(e.ItemListData), void 0 === e.IsLeftChosen ? (this.rul.RefreshToggleDirectly(!1), this.oul.RefreshToggleDirectly(!1)) : this.sul(e.IsLeftChosen)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TitleTextId), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(3), e.ContentTextId), this.GetItem(0)
+            ?.SetUIActive(0 === e.CrestIndex), this.GetItem(1)
+            ?.SetUIActive(1 === e.CrestIndex), this.rul.RefreshExternal(e.LeftToggleData), this.oul
+            .RefreshExternal(e.RightToggleData), this.s4e.RefreshByData(e.ItemListData), void 0 === e
+            .IsLeftChosen ? (this.rul.RefreshToggleDirectly(!1), this.oul.RefreshToggleDirectly(!1)) : this.sul(
+                e.IsLeftChosen)
     }
 }
 exports.VersionPreheatVoteView = VersionPreheatVoteView;
 class VersionPreheatToggleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this._9a = void 0, this.p9a = () => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VersionPreheatOnClickVote, this._9a.ClickPassData);
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VersionPreheatOnClickVote, this._9a
+                .ClickPassData);
             var e = this._9a;
             e.ClickFunc(e.Id, e.ClickPassData)
         }
@@ -66,14 +79,17 @@ class VersionPreheatToggleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshExternal(e) {
-        this._9a = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.ContentTextId), this.GetExtendToggle(0).SetToggleState(0)
+        this._9a = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.ContentTextId), this
+            .GetExtendToggle(0)
+            .SetToggleState(0)
     }
     RefreshToggle(e) {
         var t = this.GetExtendToggle(0);
         t.SetToggleState(e ? 1 : 0), t.IsSelfInteractive = !1
     }
     RefreshToggleDirectly(e) {
-        this.GetExtendToggle(0).SetToggleState(e ? 1 : 0)
+        this.GetExtendToggle(0)
+            .SetToggleState(e ? 1 : 0)
     }
 }
 //# sourceMappingURL=VersionPreheatVoteView.js.map

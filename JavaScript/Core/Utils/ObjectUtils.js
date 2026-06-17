@@ -8,14 +8,18 @@ const Long = require("../Define/Net/long"),
     MathUtils_1 = require("./MathUtils");
 class ObjectUtils {
     static CopyValue(e, a) {
-        Object.keys(e).forEach(t => {
-            void 0 !== a[t] && (a[t] = e[t])
-        })
+        Object.keys(e)
+            .forEach(t => {
+                void 0 !== a[t] && (a[t] = e[t])
+            })
     }
     static DeepCopyValue(e, a) {
-        Object.keys(e).forEach(t => {
-            e[t] instanceof Long ? void 0 !== a[t] && (a[t] = MathUtils_1.MathUtils.LongToBigInt(e[t])) : "object" == typeof e[t] ? ObjectUtils.DeepCopyValue(e[t], a[t]) : void 0 !== a[t] && (a[t] = e[t])
-        })
+        Object.keys(e)
+            .forEach(t => {
+                e[t] instanceof Long ? void 0 !== a[t] && (a[t] = MathUtils_1.MathUtils.LongToBigInt(e[t])) :
+                    "object" == typeof e[t] ? ObjectUtils.DeepCopyValue(e[t], a[t]) : void 0 !== a[t] && (a[t] =
+                        e[t])
+            })
     }
     static SettingValue(t, e) {
         for (var [a, r] of t) e[a] = r
@@ -27,7 +31,8 @@ class ObjectUtils {
         return !!t && !FNameUtil_1.FNameUtil.IsNothing(t.AssetPathName)
     }
     static SoftObjectReferenceValid(t) {
-        return !!t && 0 < (t = t?.ToAssetPathName())?.length && "None" !== t
+        return !!t && 0 < (t = t?.ToAssetPathName())
+            ?.length && "None" !== t
     }
     static GetGameplayTags(t) {
         var e = new Array;

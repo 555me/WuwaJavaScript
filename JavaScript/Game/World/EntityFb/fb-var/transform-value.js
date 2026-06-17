@@ -12,14 +12,17 @@ class TransformValue {
         return this.bb_pos = r, this.bb = s, this
     }
     static getRootAsTransformValue(r, s) {
-        return (s || new TransformValue).__init(r.readInt32(r.position()) + r.position(), r)
+        return (s || new TransformValue)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsTransformValue(r, s) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new TransformValue).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new TransformValue)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     v(r) {
         var s = this.bb.__offset(this.bb_pos, 4);
-        return s ? (r || new pos_and_rot_js_1.PosAndRot).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (r || new pos_and_rot_js_1.PosAndRot)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startTransformValue(r) {
         r.startObject(1)

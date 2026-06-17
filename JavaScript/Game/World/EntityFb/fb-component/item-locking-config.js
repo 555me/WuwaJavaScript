@@ -11,10 +11,12 @@ class ItemLockingConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsItemLockingConfig(t, i) {
-        return (i || new ItemLockingConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ItemLockingConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsItemLockingConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ItemLockingConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ItemLockingConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     effectPath(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ItemLockingConfig {
         return t.endObject()
     }
     static createItemLockingConfig(t, i, e) {
-        return ItemLockingConfig.startItemLockingConfig(t), ItemLockingConfig.addEffectPath(t, i), ItemLockingConfig.addTeleControlPerform(t, e), ItemLockingConfig.endItemLockingConfig(t)
+        return ItemLockingConfig.startItemLockingConfig(t), ItemLockingConfig.addEffectPath(t, i), ItemLockingConfig
+            .addTeleControlPerform(t, e), ItemLockingConfig.endItemLockingConfig(t)
     }
 }
 exports.ItemLockingConfig = ItemLockingConfig;

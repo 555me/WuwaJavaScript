@@ -20,7 +20,8 @@ class InfrMaterialsDeliveryConsumeItem extends LoopScrollMediumItemGrid_1.LoopSc
                 Type: 4,
                 Data: r,
                 IsOmitBottomText: !0,
-                BottomText: e = i < r[1] ? `<color=#9d2437>${i}</color>/` + r[1] : `<color=#ffd12f>${i}</color>/` + r[1],
+                BottomText: e = i < r[1] ? `<color=#9d2437>${i}</color>/` + r[1] :
+                    `<color=#ffd12f>${i}</color>/` + r[1],
                 ItemConfigId: this.ETt,
                 StarLevel: t.QualityId
             };

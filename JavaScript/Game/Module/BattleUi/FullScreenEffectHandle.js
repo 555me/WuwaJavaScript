@@ -9,7 +9,8 @@ class FullScreenEffectHandle {
         this.xpe = new Map, this.UniqueId = e, this.NiagaraPath = t
     }
     SetFloatParameter(e, t) {
-        this.xpe.set(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeFullScreenNiagaraFloatParameter, this.UniqueId, e, t)
+        this.xpe.set(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnChangeFullScreenNiagaraFloatParameter, this.UniqueId, e, t)
     }
     GetFloatParameterMap() {
         return this.xpe

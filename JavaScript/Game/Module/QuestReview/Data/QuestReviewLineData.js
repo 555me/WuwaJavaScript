@@ -52,21 +52,31 @@ class QuestReviewLineData {
         return this.Id === QuestReviewDefine_1.NEW_QUEST_LINE ? this.HasFused : 0 !== this.State
     }
     get IsFirstTimeShow() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineUnlockAnim)?.get(this.Id) ?? !0
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .QuestReviewLineUnlockAnim)
+            ?.get(this.Id) ?? !0
     }
     set IsFirstTimeShow(e) {
-        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineUnlockAnim);
-        (t = t || new Map).set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineUnlockAnim, t)
+        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewLineUnlockAnim);
+        (t = t || new Map)
+        .set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewLineUnlockAnim, t)
     }
     get IsDestroy() {
         return 2 === this.State
     }
     get IsFirstTimeDestroy() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineDestroyAnim)?.get(this.Id) ?? !0
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .QuestReviewLineDestroyAnim)
+            ?.get(this.Id) ?? !0
     }
     set IsFirstTimeDestroy(e) {
-        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineDestroyAnim);
-        (t = t || new Map).set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewLineDestroyAnim, t)
+        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewLineDestroyAnim);
+        (t = t || new Map)
+        .set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewLineDestroyAnim, t)
     }
     get IsFusionLine() {
         return "Change" === this.DestroySeqName
@@ -78,10 +88,12 @@ class QuestReviewLineData {
         this.Alu = e
     }
     get HasFused() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewNewLineHasFused) ?? !1
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewNewLineHasFused) ?? !1
     }
     set HasFused(e) {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewNewLineHasFused, e)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewNewLineHasFused, e)
     }
     UpdateByServerData(e) {
         e.uJ1 ? this.Cbo = 2 : e._J1 ? this.Cbo = 1 : this.Cbo = 0

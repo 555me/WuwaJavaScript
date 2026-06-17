@@ -31,16 +31,23 @@ function pickShapeParam(p) {
 }
 Object.defineProperty(exports, "__esModule", {
         value: !0
-    }), exports.pickShapeParam = exports.shapeStructTemplates = exports.ETipsActorTransformType = exports.ETipsActorColorType = exports.ETipsActorType = exports.checkInSphere = exports.checkInBox = void 0, exports.checkInBox = checkInBox, exports.checkInSphere = checkInSphere,
-    function(p) {
-        p[p.Sphere = 0] = "Sphere", p[p.Box = 1] = "Box", p[p.Cylinder = 2] = "Cylinder", p[p.CylinderSector = 3] = "CylinderSector", p[p.HollowCylinder = 4] = "HollowCylinder", p[p.HollowSphere = 5] = "HollowSphere", p[p.Cone = 6] = "Cone", p[p.Sector = 7] = "Sector", p[p.TargetPoint = 8] = "TargetPoint", p[p.Laser = 9] = "Laser", p[p.Spline = 10] = "Spline", p[p.SplineEffect = 11] = "SplineEffect", p[p.Track = 12] = "Track", p[p.BottomAlignSemiBox = 13] = "BottomAlignSemiBox"
+    }), exports.pickShapeParam = exports.shapeStructTemplates = exports.ETipsActorTransformType = exports
+    .ETipsActorColorType = exports.ETipsActorType = exports.checkInSphere = exports.checkInBox = void 0, exports
+    .checkInBox = checkInBox, exports.checkInSphere = checkInSphere,
+    function (p) {
+        p[p.Sphere = 0] = "Sphere", p[p.Box = 1] = "Box", p[p.Cylinder = 2] = "Cylinder", p[p.CylinderSector = 3] =
+            "CylinderSector", p[p.HollowCylinder = 4] = "HollowCylinder", p[p.HollowSphere = 5] = "HollowSphere", p[p
+                .Cone = 6] = "Cone", p[p.Sector = 7] = "Sector", p[p.TargetPoint = 8] = "TargetPoint", p[p.Laser = 9] =
+            "Laser", p[p.Spline = 10] = "Spline", p[p.SplineEffect = 11] = "SplineEffect", p[p.Track = 12] = "Track", p[
+                p.BottomAlignSemiBox = 13] = "BottomAlignSemiBox"
     }(ETipsActorType = exports.ETipsActorType || (exports.ETipsActorType = {})),
-    function(p) {
+    function (p) {
         p[p.Inner = 0] = "Inner", p[p.Outer = 1] = "Outer"
     }(ETipsActorColorType = exports.ETipsActorColorType || (exports.ETipsActorColorType = {})),
-    function(p) {
+    function (p) {
         p[p.Absolute = 0] = "Absolute", p[p.Relative = 1] = "Relative"
-    }(ETipsActorTransformType = exports.ETipsActorTransformType || (exports.ETipsActorTransformType = {})), exports.shapeStructTemplates = {
+    }(ETipsActorTransformType = exports.ETipsActorTransformType || (exports.ETipsActorTransformType = {})), exports
+    .shapeStructTemplates = {
         [ETipsActorType.Box]: {
             X: 0,
             Y: 0,

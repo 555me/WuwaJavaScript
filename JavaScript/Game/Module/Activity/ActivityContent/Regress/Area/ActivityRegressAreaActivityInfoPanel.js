@@ -14,12 +14,13 @@ const UE = require("ue"),
     ActivityRegressHelper_1 = require("../Misc/ActivityRegressHelper");
 class ActivityRegressAreaActivityInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Lo = void 0, this.Pda = void 0, this.xda = void 0, this.bda = void 0, this.Bda = void 0, this.qda = () => {
-            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024(3);
-            var i = this.Lo.ArgId[0],
-                t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(i);
-            MapController_1.MapController.OpenMapViewAndFocusMark(t.ObjectType, i, void 0, !1)
-        }
+        super(...arguments), this.Lo = void 0, this.Pda = void 0, this.xda = void 0, this.bda = void 0, this
+            .Bda = void 0, this.qda = () => {
+                ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024(3);
+                var i = this.Lo.ArgId[0],
+                    t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(i);
+                MapController_1.MapController.OpenMapViewAndFocusMark(t.ObjectType, i, void 0, !1)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,10 +35,16 @@ class ActivityRegressAreaActivityInfoPanel extends UiPanelBase_1.UiPanelBase {
             t = (this.Pda = new ActivityTitleTypeA_1.ActivityTitleTypeA, this.GetItem(1)),
             e = (this.xda = new ActivityDescriptionTypeB_1.ActivityDescriptionTypeB, this.GetItem(2)),
             s = (e.SetUIActive(!1), this.bda = new ActivityRewardList_1.ActivityRewardList, this.GetItem(3));
-        this.Bda = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(void 0), await Promise.all([this.Pda.CreateThenShowByActorAsync(i.GetOwner()), this.xda.CreateThenShowByActorAsync(t.GetOwner()), this.bda.CreateByActorAsync(e.GetOwner()), this.Bda.CreateThenShowByActorAsync(s.GetOwner())])
+        this.Bda = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(void 0), await Promise.all([this.Pda
+            .CreateThenShowByActorAsync(i.GetOwner()), this.xda.CreateThenShowByActorAsync(t
+        .GetOwner()), this.bda.CreateByActorAsync(e.GetOwner()), this.Bda.CreateThenShowByActorAsync(s
+                .GetOwner())
+        ])
     }
     OnStart() {
-        this.Bda.FunctionButton.SetFunction(this.qda), this.Bda.FunctionButton.SetLocalTextNew("RecallActivity_Go"), this.bda.InitGridLayout(this.bda.InitCommonGridItem), this.Pda.SetTimeTextVisible(!1)
+        this.Bda.FunctionButton.SetFunction(this.qda), this.Bda.FunctionButton.SetLocalTextNew(
+                "RecallActivity_Go"), this.bda.InitGridLayout(this.bda.InitCommonGridItem), this.Pda
+            .SetTimeTextVisible(!1)
     }
     RefreshByData(i) {
         this.Lo = i, this.mGe(), this.Pqe(), this.jqe()

@@ -35,7 +35,8 @@ class MotorcycleDiyOutlookBoxItem extends GridProxyAbstract_1.GridProxyAbstract 
         ]
     }
     Refresh(e, i, t) {
-        if (e) switch (this.GetItem(4).SetUIActive(!1), this.Pe = e, this.Pe.OutlookType) {
+        if (e) switch (this.GetItem(4)
+            .SetUIActive(!1), this.Pe = e, this.Pe.OutlookType) {
             case 2:
                 this.Zkf();
                 break;
@@ -46,12 +47,29 @@ class MotorcycleDiyOutlookBoxItem extends GridProxyAbstract_1.GridProxyAbstract 
     Zkf() {
         var e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(this.Pe.JumpIndex + 1),
             i = 0 === this.Pe.ItemId;
-        this.SetTextureByPath(e.Icon, this.GetTexture(3)), this.GetSprite(5).SetUIActive(!1), this.GetItem(2).SetUIActive(i), this.GetTexture(1).SetUIActive(!i), i || (e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerId(this.Pe.JumpIndex + 1)) && (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e), e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(i.QualityId), this.GetSprite(5).SetUIActive(!0), this.SetSpriteByPath(e.Path, this.GetSprite(5), !1), this.SetTextureByPath(i.StickerIconPath, this.GetTexture(1)))
+        this.SetTextureByPath(e.Icon, this.GetTexture(3)), this.GetSprite(5)
+            .SetUIActive(!1), this.GetItem(2)
+            .SetUIActive(i), this.GetTexture(1)
+            .SetUIActive(!i), i || (e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerId(this
+                .Pe.JumpIndex + 1)) && (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(
+                    e), e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(i.QualityId),
+                this.GetSprite(5)
+                .SetUIActive(!0), this.SetSpriteByPath(e.Path, this.GetSprite(5), !1), this.SetTextureByPath(i
+                    .StickerIconPath, this.GetTexture(1)))
     }
     nEg() {
-        var e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationPartConfig(this.Pe.JumpIndex + 1),
+        var e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationPartConfig(this.Pe.JumpIndex +
+            1),
             i = 0 === this.Pe.ItemId;
-        this.SetTextureByPath(e.Icon, this.GetTexture(3)), this.GetSprite(5).SetUIActive(!1), this.GetItem(2).SetUIActive(i), this.GetTexture(1).SetUIActive(!i), i || (e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedDecorationId(this.Pe.JumpIndex + 1)) && (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e), e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(i.QualityId), this.GetSprite(5).SetUIActive(!0), this.SetSpriteByPath(e.Path, this.GetSprite(5), !1), this.SetTextureByPath(i.DecorationsIconPath, this.GetTexture(1)))
+        this.SetTextureByPath(e.Icon, this.GetTexture(3)), this.GetSprite(5)
+            .SetUIActive(!1), this.GetItem(2)
+            .SetUIActive(i), this.GetTexture(1)
+            .SetUIActive(!i), i || (e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedDecorationId(
+                this.Pe.JumpIndex + 1)) && (i = ConfigManager_1.ConfigManager.MotorDiyConfig
+                .GetMotorDecorationConfig(e), e = ConfigManager_1.ConfigManager.MotorDiyConfig
+                .GetMotorQualityConfig(i.QualityId), this.GetSprite(5)
+                .SetUIActive(!0), this.SetSpriteByPath(e.Path, this.GetSprite(5), !1), this.SetTextureByPath(i
+                    .DecorationsIconPath, this.GetTexture(1)))
     }
     oEg() {
         UiManager_1.UiManager.OpenView("MotorcycleDiyRootView", {
@@ -65,7 +83,8 @@ class MotorcycleDiyOutlookBoxItem extends GridProxyAbstract_1.GridProxyAbstract 
             PartTabIndex: e + 1,
             IsNeedResetMotor: !0
         };
-        UiManager_1.UiManager.OpenView("MotorcycleDiyRootView", e), this.GetExtendToggle(0).SetToggleState(0)
+        UiManager_1.UiManager.OpenView("MotorcycleDiyRootView", e), this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     Lyf(e) {
         e = {
@@ -73,7 +92,8 @@ class MotorcycleDiyOutlookBoxItem extends GridProxyAbstract_1.GridProxyAbstract 
             PartTabIndex: e + 1,
             IsNeedResetMotor: !0
         };
-        UiManager_1.UiManager.OpenView("MotorcycleDiyRootView", e), this.GetExtendToggle(0).SetToggleState(0)
+        UiManager_1.UiManager.OpenView("MotorcycleDiyRootView", e), this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
 }
 exports.MotorcycleDiyOutlookBoxItem = MotorcycleDiyOutlookBoxItem;

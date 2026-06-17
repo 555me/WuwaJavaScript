@@ -7,17 +7,20 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     MapRogueOp_1 = require("./MapRogueOp");
 class MapRogueOpSelectView extends MapRogueOp_1.MapRogueOp {
     constructor() {
-        super(...arguments), this.CloseViewFunc = void 0, this.UpdateViewFunc = void 0, this.StepSize = 1, this.MaxSelectCount = 0, this.CurrentSelectCount = 0, this.CanGiveUp = !1, this.Ujt = !1
+        super(...arguments), this.CloseViewFunc = void 0, this.UpdateViewFunc = void 0, this.StepSize = 1, this
+            .MaxSelectCount = 0, this.CurrentSelectCount = 0, this.CanGiveUp = !1, this.Ujt = !1
     }
     get IsMax() {
         return this.CurrentSelectCount >= this.MaxSelectCount
     }
     ToString() {
-        return `[SelectView] IncId:${this.IncId} Type:${this.Data.GEc?.QEc?.hIc} Cur:${this.CurrentSelectCount} Max:${this.MaxSelectCount} Lock:` + this.Ujt
+        return `[SelectView] IncId:${this.IncId} Type:${this.Data.GEc?.QEc?.hIc} Cur:${this.CurrentSelectCount} Max:${this.MaxSelectCount} Lock:` +
+            this.Ujt
     }
     OnUpdate() {
         var e = this.Data.GEc.QEc;
-        this.MaxSelectCount = e.po1, this.CurrentSelectCount = e.vo1, this.CanGiveUp = e.lkc, this.UpdateViewFunc?.(), this.Ujt = !1
+        this.MaxSelectCount = e.po1, this.CurrentSelectCount = e.vo1, this.CanGiveUp = e.lkc, this
+            .UpdateViewFunc?.(), this.Ujt = !1
     }
     GetGainDataList() {
         return this.Data.GEc?.QEc?.fIc ?? []

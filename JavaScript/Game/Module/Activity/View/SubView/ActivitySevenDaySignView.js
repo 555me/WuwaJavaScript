@@ -17,9 +17,11 @@ const UE = require("ue"),
 class ActivitySevenDaySignView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.x5e = void 0, this.w5e = void 0, this.k3e = e => {
-            this.F3e(e) ? ActivitySevenDaySignController_1.ActivitySevenDaySignController.GetRewardByDay(this.w5e.Id, e) : e === this.w5e.GetImportantItemIndex() && this.B5e()
+            this.F3e(e) ? ActivitySevenDaySignController_1.ActivitySevenDaySignController.GetRewardByDay(
+                this.w5e.Id, e) : e === this.w5e.GetImportantItemIndex() && this.B5e()
         }, this.B5e = () => {
-            var e = ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig?.GetActivitySignById(this.w5e.Id);
+            var e = ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig?.GetActivitySignById(this.w5e
+                .Id);
             switch (e.ImportantRewardType) {
                 case 1:
                     RoleController_1.RoleController.OpenRoleMainView(1, 0, e.PreviewList);
@@ -61,7 +63,10 @@ class ActivitySevenDaySignView extends ActivitySubViewBase_1.ActivitySubViewBase
         for (let i = 0; i < SIGN_DAY_COUNT; i++) {
             let e = void 0;
             var n = this.GetItem(ITEM_START_INDEX + i);
-            0 <= r && r === i ? (e = new ActivitySevenDaySignDefine_1.ImportantRewardItem).BigIconPath = this.w5e?.GetBigRewardIcon(this.w5e.Id) ?? "" : e = new ActivitySevenDaySignDefine_1.NormalRewardItem, this.x5e.push(e), e.SkipDestroyActor = !0, e.OnClickToGet = this.k3e, t.push(e.CreateThenShowByActorAsync(n.GetOwner()))
+            0 <= r && r === i ? (e = new ActivitySevenDaySignDefine_1.ImportantRewardItem)
+                .BigIconPath = this.w5e?.GetBigRewardIcon(this.w5e.Id) ?? "" : e =
+                new ActivitySevenDaySignDefine_1.NormalRewardItem, this.x5e.push(e), e.SkipDestroyActor = !0, e
+                .OnClickToGet = this.k3e, t.push(e.CreateThenShowByActorAsync(n.GetOwner()))
         }
         await Promise.all(t)
     }
@@ -73,7 +78,9 @@ class ActivitySevenDaySignView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnTimer(e) {
         var [i, t] = this.GetTimeVisibleAndRemainTime();
-        this.GetText(1).SetUIActive(i), i && this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetUIActive(i), i && this.GetText(1)
+            .SetText(t)
     }
     OnBeforeDestroy() {
         for (const e of this.x5e) this.AddChild(e)
@@ -82,7 +89,9 @@ class ActivitySevenDaySignView extends ActivitySubViewBase_1.ActivitySubViewBase
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.w5e.LocalConfig.Desc)
     }
     OnRefreshView() {
-        this.GetText(0).SetText(this.w5e.GetTitle()), this.GetText(2).SetText(this.b5e()), this.jqe()
+        this.GetText(0)
+            .SetText(this.w5e.GetTitle()), this.GetText(2)
+            .SetText(this.b5e()), this.jqe()
     }
     jqe() {
         this.OnTimer(1);
@@ -94,7 +103,9 @@ class ActivitySevenDaySignView extends ActivitySubViewBase_1.ActivitySubViewBase
             r && r.RefreshByData(i, t, e)
         }
         var e = 0 !== this.w5e.GetImportantRewardType();
-        this.GetButton(3)?.RootUIComp.SetUIActive(e), this.GetButton(3)?.RootUIComp.SetRaycastTarget(e)
+        this.GetButton(3)
+            ?.RootUIComp.SetUIActive(e), this.GetButton(3)
+            ?.RootUIComp.SetRaycastTarget(e)
     }
     F3e(e) {
         return this.w5e.GetRewardStateByDay(e) === Protocol_1.Aki.Protocol.zps.CMs

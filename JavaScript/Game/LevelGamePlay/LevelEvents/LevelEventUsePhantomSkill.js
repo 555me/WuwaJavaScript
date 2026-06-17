@@ -11,11 +11,16 @@ class LevelEventUsePhantomSkill extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, l) {
         if (e && ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam) {
             var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-            if (void 0 !== e.BlackboardPos && ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(r.Entity.Id, e.BlackboardPos.Key, e.BlackboardPos.Value.X ?? 0, e.BlackboardPos.Value.Y ?? 0, e.BlackboardPos.Value.Z ?? 0), void 0 !== e.BlackboardRot) {
+            if (void 0 !== e.BlackboardPos && ControllerHolder_1.ControllerHolder.BlackboardController
+                .SetVectorValueByEntity(r.Entity.Id, e.BlackboardPos.Key, e.BlackboardPos.Value.X ?? 0, e
+                    .BlackboardPos.Value.Y ?? 0, e.BlackboardPos.Value.Z ?? 0), void 0 !== e.BlackboardRot) {
                 if (!Global_1.Global.BaseCharacter) return;
-                ControllerHolder_1.ControllerHolder.BlackboardController.SetRotatorValueByEntity(r.Entity.Id, e.BlackboardRot.Key, e.BlackboardRot.Value.Y ?? 0, e.BlackboardRot.Value.X ?? 0, e.BlackboardRot.Value.Z ?? 0)
+                ControllerHolder_1.ControllerHolder.BlackboardController.SetRotatorValueByEntity(r.Entity.Id, e
+                    .BlackboardRot.Key, e.BlackboardRot.Value.Y ?? 0, e.BlackboardRot.Value.X ?? 0, e
+                    .BlackboardRot.Value.Z ?? 0)
             }
-            r.Entity.GetComponent(221).AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.SkillType))
+            r.Entity.GetComponent(221)
+                .AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.SkillType))
         }
     }
 }

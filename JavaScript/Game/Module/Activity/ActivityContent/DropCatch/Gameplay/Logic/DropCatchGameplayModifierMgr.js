@@ -6,7 +6,8 @@ const TimeUtil_1 = require("../../../../../../Common/TimeUtil"),
     DropCatchGameplayBaseMgr_1 = require("./DropCatchGameplayBaseMgr");
 class DropCatchGameplayModifierMgr extends DropCatchGameplayBaseMgr_1.DropCatchGameplayBaseMgr {
     constructor() {
-        super(...arguments), this.VKg = new Map, this.HKg = 0, this.jKg = new Set, this.$Kg = new Set, this.WKg = new Map
+        super(...arguments), this.VKg = new Map, this.HKg = 0, this.jKg = new Set, this.$Kg = new Set, this
+            .WKg = new Map
     }
     Init() {
         this.VKg.clear(), this.HKg = 0, this.jKg.clear(), this.$Kg.clear()
@@ -16,7 +17,8 @@ class DropCatchGameplayModifierMgr extends DropCatchGameplayBaseMgr_1.DropCatchG
         for (var [e, s] of this.VKg) {
             this.$Kg.clear();
             let t = !1;
-            for (var [r, o] of s) !o.Duration || o.Duration <= 0 || (o.Duration -= i, o.Duration <= 0 && (this.$Kg.add(r), t = !0));
+            for (var [r, o] of s) !o.Duration || o.Duration <= 0 || (o.Duration -= i, o.Duration <= 0 && (this
+                .$Kg.add(r), t = !0));
             for (const a of this.$Kg) s.delete(a);
             t && this.jKg.add(e)
         }

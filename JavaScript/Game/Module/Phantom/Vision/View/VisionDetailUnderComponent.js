@@ -11,11 +11,12 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class VisionDetailUnderComponent extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.M9i = void 0, this.E9i = void 0, this.S9i = void 0, this.iNe = void 0, this.tNe = void 0, this.y9i = () => {
-            this.iNe?.()
-        }, this.I9i = () => {
-            this.tNe?.()
-        }, this.CreateThenShowByActor(e.GetOwner())
+        super(), this.M9i = void 0, this.E9i = void 0, this.S9i = void 0, this.iNe = void 0, this.tNe = void 0,
+            this.y9i = () => {
+                this.iNe?.()
+            }, this.I9i = () => {
+                this.tNe?.()
+            }, this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,7 +26,9 @@ class VisionDetailUnderComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.E9i = new ButtonItem_1.ButtonItem(this.GetItem(0)), this.E9i.SetFunction(this.y9i), this.S9i = new ButtonItem_1.ButtonItem(this.GetItem(1)), this.S9i.SetFunction(this.I9i), this.M9i = new EquipRoleAttribute(this.GetItem(2))
+        this.E9i = new ButtonItem_1.ButtonItem(this.GetItem(0)), this.E9i.SetFunction(this.y9i), this.S9i =
+            new ButtonItem_1.ButtonItem(this.GetItem(1)), this.S9i.SetFunction(this.I9i), this.M9i =
+            new EquipRoleAttribute(this.GetItem(2))
     }
     RefreshRightButtonText(e) {
         this.E9i.SetLocalText(e)
@@ -43,7 +46,8 @@ class VisionDetailUnderComponent extends UiPanelBase_1.UiPanelBase {
         this.S9i.SetActive(!e), this.E9i.SetActive(!e)
     }
     Update(e) {
-        this.M9i.SetActive(ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(e.GetUniqueId())), this.M9i.Update(e)
+        this.M9i.SetActive(ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(e
+            .GetUniqueId())), this.M9i.Update(e)
     }
 }
 exports.VisionDetailUnderComponent = VisionDetailUnderComponent;
@@ -60,7 +64,8 @@ class EquipRoleAttribute extends UiPanelBase_1.UiPanelBase {
     Update(i) {
         if (ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(i.GetUniqueId())) {
             var o = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(i.GetUniqueId()),
-                i = (ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinDataByRoleId(o)).GetRoleSkinConfig(),
+                i = (ModelManager_1.ModelManager.RoleSkinModel?.GetRoleSkinDataByRoleId(o))
+                .GetRoleSkinConfig(),
                 r = ConfigManager_1.ConfigManager.ComponentConfig.GetRoleSkinConfigParam("RoleIcon1");
             this.SetTextureByPath(i[r], this.GetTexture(0));
             let e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(i.Name);
@@ -71,7 +76,8 @@ class EquipRoleAttribute extends UiPanelBase_1.UiPanelBase {
                 if (s[e].Id === o) {
                     t = !0;
                     break
-                } t && (e = ModelManager_1.ModelManager.FunctionModel.GetPlayerName()), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "VisionEquipping", e)
+                } t && (e = ModelManager_1.ModelManager.FunctionModel.GetPlayerName()), LguiUtil_1.LguiUtil
+                .SetLocalText(this.GetText(1), "VisionEquipping", e)
         }
     }
 }

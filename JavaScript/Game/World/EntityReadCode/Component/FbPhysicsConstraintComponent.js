@@ -6,7 +6,8 @@ const UnionPhysicsAttachTargetHelper_1 = require("./UnionPhysicsAttachTargetHelp
     FbPhysicsAngularLimit_1 = require("../Physics/FbPhysicsAngularLimit");
 class FbPhysicsConstraintComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.xEh = !1, this.REh = void 0, this.S7h = !1, this.M7h = void 0, this.o$h = !1, this.n$h = void 0, this.H7_ = !1, this.$7_ = 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.xEh = !1, this.REh = void 0, this.S7h = !1, this
+            .M7h = void 0, this.o$h = !1, this.n$h = void 0, this.H7_ = !1, this.$7_ = 0
     }
     static Create(t) {
         if (t) return new FbPhysicsConstraintComponent(t)
@@ -19,10 +20,14 @@ class FbPhysicsConstraintComponent {
     }
     get AttachTarget() {
         var t, i;
-        return !this.S7h && (this.S7h = !0, t = this.FbDataInternal.attachTargetType(), i = UnionPhysicsAttachTargetHelper_1.UnionPhysicsAttachTargetHelper.GetUnionPhysicsAttachTargetObject(t)) && (this.M7h = UnionPhysicsAttachTargetHelper_1.UnionPhysicsAttachTargetHelper.ReadUnionPhysicsAttachTarget(t, this.FbDataInternal.attachTarget(i))), this.M7h
+        return !this.S7h && (this.S7h = !0, t = this.FbDataInternal.attachTargetType(), i =
+            UnionPhysicsAttachTargetHelper_1.UnionPhysicsAttachTargetHelper.GetUnionPhysicsAttachTargetObject(t)
+            ) && (this.M7h = UnionPhysicsAttachTargetHelper_1.UnionPhysicsAttachTargetHelper
+            .ReadUnionPhysicsAttachTarget(t, this.FbDataInternal.attachTarget(i))), this.M7h
     }
     get AngularLimit() {
-        return this.o$h || (this.o$h = !0, this.n$h = FbPhysicsAngularLimit_1.FbPhysicsAngularLimit.Create(this.FbDataInternal.angularLimit())), this.n$h
+        return this.o$h || (this.o$h = !0, this.n$h = FbPhysicsAngularLimit_1.FbPhysicsAngularLimit.Create(this
+            .FbDataInternal.angularLimit())), this.n$h
     }
     get DampingCoefficient() {
         return this.H7_ || (this.H7_ = !0, this.$7_ = this.FbDataInternal.dampingCoefficient()), this.$7_

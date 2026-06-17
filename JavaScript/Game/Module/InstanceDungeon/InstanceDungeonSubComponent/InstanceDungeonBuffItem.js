@@ -38,7 +38,11 @@ class InstanceDungeonBuffItem extends UiPanelBase_1.UiPanelBase {
             case 1:
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "WeeklyBossInfo_OuterTitle")
         }
-        this.GetButton(1).RootUIComp.SetUIActive(t), e ? (this.GetText(0).SetUIActive(!0), this.GetText(0).ShowTextNew(e)) : this.GetText(0).SetUIActive(!1)
+        this.GetButton(1)
+            .RootUIComp.SetUIActive(t), e ? (this.GetText(0)
+                .SetUIActive(!0), this.GetText(0)
+                .ShowTextNew(e)) : this.GetText(0)
+            .SetUIActive(!1)
     }
 }
 exports.InstanceDungeonBuffItem = InstanceDungeonBuffItem;

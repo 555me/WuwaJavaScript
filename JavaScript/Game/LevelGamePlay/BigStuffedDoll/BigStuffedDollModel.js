@@ -15,34 +15,44 @@ const puerts_1 = require("puerts"),
     BigStuffedDefine_1 = require("./BigStuffedDefine");
 class BigStuffedDollModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.nfl = 0, this.BehaviorTreeConfigId = 0, this.BrokenRockEntityPbDataId = 0, this.BrokenRockEntityCreatureDataId = 0, this.GSl = void 0, this.kSl = void 0, this.OSl = void 0, this.GameInfo = new BigStuffedDefine_1.BigStuffedGameInfo, this.afl = 0, this.GameResult = !1, this.CurrentScore = 0, this.CurrentArrowDirection = 0, this.LastGameStage = 0
+        super(...arguments), this.nfl = 0, this.BehaviorTreeConfigId = 0, this.BrokenRockEntityPbDataId = 0,
+            this.BrokenRockEntityCreatureDataId = 0, this.GSl = void 0, this.kSl = void 0, this.OSl = void 0,
+            this.GameInfo = new BigStuffedDefine_1.BigStuffedGameInfo, this.afl = 0, this.GameResult = !1, this
+            .CurrentScore = 0, this.CurrentArrowDirection = 0, this.LastGameStage = 0
     }
     get Config() {
         return PublicUtil_1.PublicUtil.UseDbConfig() ? this.GSl : this.kSl
     }
     GameplayStart(e, t) {
-        this.nfl = e, this.BehaviorTreeConfigId = t, this.SetGameStage(0), this.GameInfo.Clear(), this.CurrentScore = 0, this.CurrentArrowDirection = 0, this.InitialConfig(), this.Config && (e = this.Config.EntityUid.split("_"), this.BrokenRockEntityPbDataId = Number(e[2]))
+        this.nfl = e, this.BehaviorTreeConfigId = t, this.SetGameStage(0), this.GameInfo.Clear(), this
+            .CurrentScore = 0, this.CurrentArrowDirection = 0, this.InitialConfig(), this.Config && (e = this
+                .Config.EntityUid.split("_"), this.BrokenRockEntityPbDataId = Number(e[2]))
     }
     InitialConfig() {
-        if (PublicUtil_1.PublicUtil.UseDbConfig()) this.GSl = BrokenRockConfigById_1.configBrokenRockConfigById.GetConfig(this.nfl);
+        if (PublicUtil_1.PublicUtil.UseDbConfig()) this.GSl = BrokenRockConfigById_1.configBrokenRockConfigById
+            .GetConfig(this.nfl);
         else {
             var e = IGlobal_1.globalConfig.BrokenRockConfig;
             if (e) {
                 var e = (0, PublicUtil_1.getConfigPath)(e),
                     t = (0, puerts_1.$ref)(""),
-                    i = (ue_1.KuroStaticLibrary.LoadFileToString(t, e), e = (0, puerts_1.$unref)(t), JSON.parse(e));
+                    i = (ue_1.KuroStaticLibrary.LoadFileToString(t, e), e = (0, puerts_1.$unref)(t), JSON.parse(
+                        e));
                 if (i && (this.kSl = i.Config.find(e => e.Id === this.nfl), this.kSl)) {
                     this.OSl = new Map;
                     for (const r of this.kSl.Rings) {
                         var s = i.Rings.find(e => e.Id === r);
-                        s && (s.BonusRate = this.FSl(s.BonusRate), s.Speed = this.FSl(s.Speed), this.OSl.set(r, s))
+                        s && (s.BonusRate = this.FSl(s.BonusRate), s.Speed = this.FSl(s.Speed), this.OSl.set(r,
+                            s))
                     }
                 }
             } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 18, "大个布偶坚固岩石玩法找不到Json数据配置")
         }
     }
     FSl(e) {
-        var e = e.replace("[", "").replace("]", "").split(","),
+        var e = e.replace("[", "")
+            .replace("]", "")
+            .split(","),
             t = new Map;
         for (const s of e) {
             var i = s.split(":");
@@ -54,13 +64,15 @@ class BigStuffedDollModel extends ModelBase_1.ModelBase {
         return this.nfl
     }
     SetGameStage(e) {
-        this.LastGameStage = this.afl, this.afl = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBigStuffedDollGameStageUpdate, this.afl)
+        this.LastGameStage = this.afl, this.afl = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnBigStuffedDollGameStageUpdate, this.afl)
     }
     GetGameStage() {
         return this.afl
     }
     EnterNextGameStage() {
-        this.LastGameStage = this.afl, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBigStuffedDollGameStageUpdate, ++this.afl)
+        this.LastGameStage = this.afl, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnBigStuffedDollGameStageUpdate, ++this.afl)
     }
     ArrowEnterNextValidArea() {
         var e = this.GameInfo.GetValidAreaNum();
@@ -73,7 +85,12 @@ class BigStuffedDollModel extends ModelBase_1.ModelBase {
                 case 1:
                     this.GameInfo.CurrentArrowStayTotalIndex--
             }
-            this.GameInfo.CurrentArrowStayTotalIndex > e - 1 ? this.GameInfo.CurrentArrowStayTotalIndex = 0 : this.GameInfo.CurrentArrowStayTotalIndex < 0 && (this.GameInfo.CurrentArrowStayTotalIndex = e - 1), t !== this.GameInfo.CurrentArrowStayTotalIndex && (e = this.GameInfo.CurrentArrowStayRingId, this.GameInfo.UpdateCurrentArrowStayInfo(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBigStuffedDollArrowStayAreaUpdate, e, this.GameInfo.CurrentArrowStayRingId, this.GameInfo.CurrentArrowStayRelativeValidAreaIndex))
+            this.GameInfo.CurrentArrowStayTotalIndex > e - 1 ? this.GameInfo.CurrentArrowStayTotalIndex = 0 :
+                this.GameInfo.CurrentArrowStayTotalIndex < 0 && (this.GameInfo.CurrentArrowStayTotalIndex = e -
+                    1), t !== this.GameInfo.CurrentArrowStayTotalIndex && (e = this.GameInfo
+                    .CurrentArrowStayRingId, this.GameInfo.UpdateCurrentArrowStayInfo(), EventSystem_1
+                    .EventSystem.Emit(EventDefine_1.EEventName.OnBigStuffedDollArrowStayAreaUpdate, e, this
+                        .GameInfo.CurrentArrowStayRingId, this.GameInfo.CurrentArrowStayRelativeValidAreaIndex))
         }
     }
     GetGlobalTime() {
@@ -83,7 +100,8 @@ class BigStuffedDollModel extends ModelBase_1.ModelBase {
         return PublicUtil_1.PublicUtil.UseDbConfig() ? this.GSl?.ScoreDown ?? 0 : this.kSl?.ScoreDown ?? 0
     }
     GetRingConfig(e) {
-        return PublicUtil_1.PublicUtil.UseDbConfig() ? BrokenRockRingById_1.configBrokenRockRingById.GetConfig(e) : this.OSl?.get(e)
+        return PublicUtil_1.PublicUtil.UseDbConfig() ? BrokenRockRingById_1.configBrokenRockRingById.GetConfig(
+            e) : this.OSl?.get(e)
     }
     GetArrowSpeed(e) {
         let t = 0;

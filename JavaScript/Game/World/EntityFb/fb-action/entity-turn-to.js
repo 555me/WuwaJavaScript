@@ -12,10 +12,12 @@ class EntityTurnTo {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsEntityTurnTo(t, r) {
-        return (r || new EntityTurnTo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new EntityTurnTo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityTurnTo(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new EntityTurnTo).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new EntityTurnTo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class EntityTurnTo {
         return t.endObject()
     }
     static createEntityTurnTo(t, r, i, n) {
-        return EntityTurnTo.startEntityTurnTo(t), EntityTurnTo.addEntityId(t, r), EntityTurnTo.addTargetType(t, i), EntityTurnTo.addTarget(t, n), EntityTurnTo.endEntityTurnTo(t)
+        return EntityTurnTo.startEntityTurnTo(t), EntityTurnTo.addEntityId(t, r), EntityTurnTo.addTargetType(t, i),
+            EntityTurnTo.addTarget(t, n), EntityTurnTo.endEntityTurnTo(t)
     }
 }
 exports.EntityTurnTo = EntityTurnTo;

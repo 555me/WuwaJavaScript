@@ -9,7 +9,8 @@ class UnionSetSpineAnimationHelper {
         if (i === fb_action_1.UnionSetSpineAnimation.PlaySpineAnimation) return new fb_action_1.PlaySpineAnimation
     }
     static ReadUnionSetSpineAnimation(i, n) {
-        return void 0 !== n && i === fb_action_1.UnionSetSpineAnimation.PlaySpineAnimation ? FbPlaySpineAnimation_1.FbPlaySpineAnimation.Create(n) : void 0
+        return void 0 !== n && i === fb_action_1.UnionSetSpineAnimation.PlaySpineAnimation ? FbPlaySpineAnimation_1
+            .FbPlaySpineAnimation.Create(n) : void 0
     }
 }
 exports.UnionSetSpineAnimationHelper = UnionSetSpineAnimationHelper;

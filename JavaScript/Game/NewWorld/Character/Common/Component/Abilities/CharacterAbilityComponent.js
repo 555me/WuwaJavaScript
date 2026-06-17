@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, o, n) {
+var __decorate = this && this.__decorate || function (e, t, o, n) {
     var i, r = arguments.length,
         s = r < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, o, n);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(i = e[a]) && (s = (r < 3 ? i(s) : 3 < r ? i(t, o, s) : i(t, o)) || s);
+        for (var a = e.length - 1; 0 <= a; a--)(i = e[a]) && (s = (r < 3 ? i(s) : 3 < r ? i(t, o, s) : i(t, o)) ||
+            s);
     return 3 < r && s && Object.defineProperty(t, o, s), s
 };
 Object.defineProperty(exports, "__esModule", {
@@ -18,5 +19,6 @@ let CharacterAbilityComponent = class CharacterAbilityComponent extends BaseAbil
         if (e) return e.Actor.TryAddTsAbilitySystemComponent(), e.Actor.AbilitySystemComponent
     }
 };
-CharacterAbilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(20)], CharacterAbilityComponent), exports.CharacterAbilityComponent = CharacterAbilityComponent;
+CharacterAbilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(20)], CharacterAbilityComponent),
+    exports.CharacterAbilityComponent = CharacterAbilityComponent;
 //# sourceMappingURL=CharacterAbilityComponent.js.map

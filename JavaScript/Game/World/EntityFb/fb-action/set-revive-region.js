@@ -11,10 +11,12 @@ class SetReviveRegion {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSetReviveRegion(e, t) {
-        return (t || new SetReviveRegion).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SetReviveRegion)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSetReviveRegion(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetReviveRegion).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetReviveRegion)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     setReviveType(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class SetReviveRegion {
         return e.endObject()
     }
     static createSetReviveRegion(e, t, i) {
-        return SetReviveRegion.startSetReviveRegion(e), SetReviveRegion.addSetReviveType(e, t), SetReviveRegion.addReviveId(e, i), SetReviveRegion.endSetReviveRegion(e)
+        return SetReviveRegion.startSetReviveRegion(e), SetReviveRegion.addSetReviveType(e, t), SetReviveRegion
+            .addReviveId(e, i), SetReviveRegion.endSetReviveRegion(e)
     }
 }
 exports.SetReviveRegion = SetReviveRegion;

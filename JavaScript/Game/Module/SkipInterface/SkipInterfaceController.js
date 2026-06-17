@@ -18,10 +18,12 @@ class SkipInterfaceController extends ControllerBase_1.ControllerBase {
         return this.kre(), SkipTaskManager_1.SkipTaskManager.Clear(), !0
     }
     static Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewBegined, this.vIo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterGameSuccess, this.GFl)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewBegined, this.vIo), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.EnterGameSuccess, this.GFl)
     }
     static kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenViewBegined, this.vIo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterGameSuccess, this.GFl)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenViewBegined, this.vIo), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.EnterGameSuccess, this.GFl)
     }
     static async gFl() {
         var e = Protocol_1.Aki.Protocol.pv_.create(),
@@ -29,9 +31,10 @@ class SkipInterfaceController extends ControllerBase_1.ControllerBase {
         e && ModelManager_1.ModelManager.SkipInterfaceModel.FullUpdateAccessPathTimeServerConfig(e.Pb_)
     }
 }
-exports.SkipInterfaceController = SkipInterfaceController, (_a = SkipInterfaceController).vIo = e => {
-    SkipTaskManager_1.SkipTaskManager.CheckContainRingView(e)
-}, SkipInterfaceController.GFl = () => {
-    _a.gFl()
-};
+exports.SkipInterfaceController = SkipInterfaceController, (_a = SkipInterfaceController)
+    .vIo = e => {
+        SkipTaskManager_1.SkipTaskManager.CheckContainRingView(e)
+    }, SkipInterfaceController.GFl = () => {
+        _a.gFl()
+    };
 //# sourceMappingURL=SkipInterfaceController.js.map

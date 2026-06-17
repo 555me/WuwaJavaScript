@@ -12,10 +12,12 @@ class CaptureStrategicPoint {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCaptureStrategicPoint(t, e) {
-        return (e || new CaptureStrategicPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CaptureStrategicPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCaptureStrategicPoint(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CaptureStrategicPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CaptureStrategicPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -47,7 +49,8 @@ class CaptureStrategicPoint {
     }
     enemyEntitiyMatch(t) {
         var e = this.bb.__offset(this.bb_pos, 18);
-        return e ? (t || new static_entitiy_match_js_1.StaticEntitiyMatch).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new static_entitiy_match_js_1.StaticEntitiyMatch)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     captureType() {
         var t = this.bb.__offset(this.bb_pos, 20);

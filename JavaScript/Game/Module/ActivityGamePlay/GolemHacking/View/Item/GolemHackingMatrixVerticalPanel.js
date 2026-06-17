@@ -8,10 +8,12 @@ const UE = require("ue"),
     GolemHackingMatrixCodeButton_1 = require("./GolemHackingMatrixCodeButton");
 class GolemHackingMatrixVerticalPanel extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(t) {
-        super(), this.Proxy = t, this.OnHoverCallback = void 0, this.OnUnHoverCallback = void 0, this.OnClickedCallback = void 0, this.Layout = void 0, this.V2e = () => {
-            var t = new GolemHackingMatrixCodeButton_1.GolemHackingMatrixCodeButton(this.Proxy);
-            return t.OnHoverCallback = this.OnHoverCallback, t.OnUnHoverCallback = this.OnUnHoverCallback, t.OnClickedCallback = this.OnClickedCallback, t
-        }
+        super(), this.Proxy = t, this.OnHoverCallback = void 0, this.OnUnHoverCallback = void 0, this
+            .OnClickedCallback = void 0, this.Layout = void 0, this.V2e = () => {
+                var t = new GolemHackingMatrixCodeButton_1.GolemHackingMatrixCodeButton(this.Proxy);
+                return t.OnHoverCallback = this.OnHoverCallback, t.OnUnHoverCallback = this.OnUnHoverCallback, t
+                    .OnClickedCallback = this.OnClickedCallback, t
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

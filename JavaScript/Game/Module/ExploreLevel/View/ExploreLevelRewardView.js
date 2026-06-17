@@ -32,7 +32,14 @@ class ExploreLevelRewardView extends UiViewBase_1.UiViewBase {
         this.$Tt = this.OpenParam;
         var e, i, t = this.$Tt.GetItemList(),
             r = ModelManager_1.ModelManager.ExploreLevelModel.GetCurrentCountryExploreLevelData();
-        r && (e = (i = this.$Tt.GetRewardInfo()).CurrentExploreLevel, i = i.TargetExploreLevel, r = r.GetExploreLevelRewardData(i)) && (r = r.GetScoreTexturePath(), this.SetTextureByPath(r, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "ExploreLevelRewardTitleText"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Text_PlayerLevelNum_Text", e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "Text_PlayerLevelNum_Text", i), r = this.GetItem(2), this.sOe = new RewardItemList_1.RewardItemList, await this.sOe.CreateThenShowByActorAsync(r.GetOwner(), r), this.sOe.Refresh(t))
+        r && (e = (i = this.$Tt.GetRewardInfo())
+            .CurrentExploreLevel, i = i.TargetExploreLevel, r = r.GetExploreLevelRewardData(i)) && (r = r
+            .GetScoreTexturePath(), this.SetTextureByPath(r, this.GetTexture(0)), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), "ExploreLevelRewardTitleText"), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(4), "Text_PlayerLevelNum_Text", e), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(5), "Text_PlayerLevelNum_Text", i), r = this.GetItem(2), this
+            .sOe = new RewardItemList_1.RewardItemList, await this.sOe.CreateThenShowByActorAsync(r
+                .GetOwner(), r), this.sOe.Refresh(t))
     }
     OnBeforeDestroy() {
         this.sOe = void 0

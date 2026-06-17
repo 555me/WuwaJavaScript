@@ -15,7 +15,8 @@ class MarkTrackComponent extends MarkPanelBase_1.MarkPanelBase {
     }
     OnStart() {
         var e = this.GetUiNiagara(0),
-            e = (e && (2 === this.MapType ? e.bAdaptPosAndSizeChanged = !0 : e.bAdaptPosAndSizeChanged = !1), new UE.Vector(this.TrackFxScale, this.TrackFxScale, 1));
+            e = (e && (2 === this.MapType ? e.bAdaptPosAndSizeChanged = !0 : e.bAdaptPosAndSizeChanged = !1),
+                new UE.Vector(this.TrackFxScale, this.TrackFxScale, 1));
         this.RootItem.SetUIRelativeScale3D(e)
     }
 }

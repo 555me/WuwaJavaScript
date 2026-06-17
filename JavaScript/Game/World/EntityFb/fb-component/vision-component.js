@@ -11,10 +11,12 @@ class VisionComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsVisionComponent(t, i) {
-        return (i || new VisionComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new VisionComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVisionComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new VisionComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new VisionComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class VisionComponent {
         return t.endObject()
     }
     static createVisionComponent(t, i, n) {
-        return VisionComponent.startVisionComponent(t), VisionComponent.addDisabled(t, i), VisionComponent.addVisionId(t, n), VisionComponent.endVisionComponent(t)
+        return VisionComponent.startVisionComponent(t), VisionComponent.addDisabled(t, i), VisionComponent
+            .addVisionId(t, n), VisionComponent.endVisionComponent(t)
     }
 }
 exports.VisionComponent = VisionComponent;

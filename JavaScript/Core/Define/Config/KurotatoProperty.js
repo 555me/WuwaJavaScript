@@ -23,7 +23,8 @@ class KurotatoProperty {
         return this.weaponpropertydesc()
     }
     get WeaponPropertyDescParam() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.weaponpropertydescparamLength(), this.weaponpropertydescparam, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.weaponpropertydescparamLength(), this
+            .weaponpropertydescparam, this)
     }
     get Priority() {
         return this.priority()
@@ -62,7 +63,8 @@ class KurotatoProperty {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsKurotatoProperty(t, s) {
-        return (s || new KurotatoProperty).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new KurotatoProperty)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -71,22 +73,26 @@ class KurotatoProperty {
     name(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     kscbasepropertyvarname(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     showname(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     weaponpropertydesc(t) {
         var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetWeaponpropertydescparamAt(t) {
         return this.weaponpropertydescparam(t)
@@ -94,7 +100,8 @@ class KurotatoProperty {
     weaponpropertydescparam(t, s) {
         var r = this.J7.__offset(this.z7, 14),
             r = r ? this.J7.__string(this.J7.__vector(this.z7 + r) + 4 * t, s) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     weaponpropertydescparamLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -107,7 +114,8 @@ class KurotatoProperty {
     desc(t) {
         var s = this.J7.__offset(this.z7, 18),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetDescparamsAt(t) {
         return this.descparams(t)
@@ -115,7 +123,8 @@ class KurotatoProperty {
     descparams(t, s) {
         var r = this.J7.__offset(this.z7, 20),
             r = r ? this.J7.__string(this.J7.__vector(this.z7 + r) + 4 * t, s) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     descparamsLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -136,7 +145,8 @@ class KurotatoProperty {
     icon(t) {
         var s = this.J7.__offset(this.z7, 28),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     roletype() {
         var t = this.J7.__offset(this.z7, 30);

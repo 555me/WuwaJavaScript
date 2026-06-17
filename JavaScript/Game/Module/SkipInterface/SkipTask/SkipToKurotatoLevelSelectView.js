@@ -11,9 +11,13 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
 class SkipToKurotatoLevelSelectView extends SkipTask_1.SkipTask {
     OnRun(e) {
         this.Finish();
-        var r = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController?.GetActivityData(),
+        var r = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+            ?.GetActivityData(),
             o = ConfigManager_1.ConfigManager.KurotatoConfig?.GetLevelConfig(e);
-        r && o && r.IsStageEntranceUnLock(o.LevelGroup) ? ((r = new KurotatoLevelSelectView_1.KurotatoLevelSelectViewData).LevelId = e, UiManager_1.UiManager.OpenView("KurotatoLevelSelectView", r)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("KurotatoLevelLockedTip")
+        r && o && r.IsStageEntranceUnLock(o.LevelGroup) ? ((r = new KurotatoLevelSelectView_1
+                    .KurotatoLevelSelectViewData)
+                .LevelId = e, UiManager_1.UiManager.OpenView("KurotatoLevelSelectView", r)) : ControllerHolder_1
+            .ControllerHolder.ScrollingTipsController.ShowTipsByTextId("KurotatoLevelLockedTip")
     }
 }
 exports.SkipToKurotatoLevelSelectView = SkipToKurotatoLevelSelectView;

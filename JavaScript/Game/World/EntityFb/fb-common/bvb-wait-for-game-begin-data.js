@@ -11,10 +11,12 @@ class BvbWaitForGameBeginData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBvbWaitForGameBeginData(t, a) {
-        return (a || new BvbWaitForGameBeginData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BvbWaitForGameBeginData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbWaitForGameBeginData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbWaitForGameBeginData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbWaitForGameBeginData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BvbWaitForGameBeginData {
         return t.endObject()
     }
     static createBvbWaitForGameBeginData(t, a) {
-        return BvbWaitForGameBeginData.startBvbWaitForGameBeginData(t), BvbWaitForGameBeginData.addType(t, a), BvbWaitForGameBeginData.endBvbWaitForGameBeginData(t)
+        return BvbWaitForGameBeginData.startBvbWaitForGameBeginData(t), BvbWaitForGameBeginData.addType(t, a),
+            BvbWaitForGameBeginData.endBvbWaitForGameBeginData(t)
     }
 }
 exports.BvbWaitForGameBeginData = BvbWaitForGameBeginData;

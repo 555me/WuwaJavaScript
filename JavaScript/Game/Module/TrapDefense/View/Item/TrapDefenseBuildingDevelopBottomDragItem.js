@@ -17,16 +17,21 @@ class TrapDefenseBuildingDevelopBottomDragItem extends UiPanelBase_1.UiPanelBase
         ]
     }
     Refresh(e) {
-        this.Data = e, this.GetSprite(1)?.SetUIActive(!1), this.GetTexture(2)?.SetUIActive(void 0 !== e), this.GetText(3)?.SetUIActive(!1), e && this.SetTextureByPath(e.GetIconPath(), this.GetTexture(2))
+        this.Data = e, this.GetSprite(1)
+            ?.SetUIActive(!1), this.GetTexture(2)
+            ?.SetUIActive(void 0 !== e), this.GetText(3)
+            ?.SetUIActive(!1), e && this.SetTextureByPath(e.GetIconPath(), this.GetTexture(2))
     }
     GetDraggableComp() {
         return this.GetDraggable(0)
     }
     OnStartDrag() {
-        this.GetSprite(1)?.SetUIActive(!0)
+        this.GetSprite(1)
+            ?.SetUIActive(!0)
     }
     OnEndDrag() {
-        this.GetSprite(1)?.SetUIActive(!1)
+        this.GetSprite(1)
+            ?.SetUIActive(!1)
     }
 }
 exports.TrapDefenseBuildingDevelopBottomDragItem = TrapDefenseBuildingDevelopBottomDragItem;
@@ -39,7 +44,8 @@ class TrapDefenseBuildingDevelopNormalDragItem extends UiPanelBase_1.UiPanelBase
         ]
     }
     UpdateItem(e) {
-        this.SetTextureByPath(e.GetIconPath(), this.GetTexture(0)), this.GetText(2)?.SetUIActive(!1)
+        this.SetTextureByPath(e.GetIconPath(), this.GetTexture(0)), this.GetText(2)
+            ?.SetUIActive(!1)
     }
     GetDraggableComp() {
         return this.GetDraggable(1)

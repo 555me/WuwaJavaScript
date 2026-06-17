@@ -11,10 +11,12 @@ class ClaimLevelPlayReward {
         return this.bb_pos = e, this.bb = a, this
     }
     static getRootAsClaimLevelPlayReward(e, a) {
-        return (a || new ClaimLevelPlayReward).__init(e.readInt32(e.position()) + e.position(), e)
+        return (a || new ClaimLevelPlayReward)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsClaimLevelPlayReward(e, a) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ClaimLevelPlayReward).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ClaimLevelPlayReward)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static startClaimLevelPlayReward(e) {
         e.startObject(0)

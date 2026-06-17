@@ -12,10 +12,12 @@ class OpenLevelQte {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsOpenLevelQte(e, t) {
-        return (t || new OpenLevelQte).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new OpenLevelQte)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsOpenLevelQte(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OpenLevelQte).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OpenLevelQte)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class OpenLevelQte {
         return e.endObject()
     }
     static createOpenLevelQte(e, t, i, s) {
-        return OpenLevelQte.startOpenLevelQte(e), OpenLevelQte.addType(e, t), OpenLevelQte.addLevelQteEntityType(e, i), OpenLevelQte.addLevelQteEntity(e, s), OpenLevelQte.endOpenLevelQte(e)
+        return OpenLevelQte.startOpenLevelQte(e), OpenLevelQte.addType(e, t), OpenLevelQte.addLevelQteEntityType(e,
+            i), OpenLevelQte.addLevelQteEntity(e, s), OpenLevelQte.endOpenLevelQte(e)
     }
 }
 exports.OpenLevelQte = OpenLevelQte;

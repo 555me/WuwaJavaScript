@@ -28,7 +28,8 @@ class PhantomItemConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPhantomItemConfig(t, i) {
-        return (i || new PhantomItemConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PhantomItemConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     itemid() {
         var t = this.J7.__offset(this.z7, 4);

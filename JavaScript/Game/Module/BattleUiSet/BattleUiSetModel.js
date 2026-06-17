@@ -13,7 +13,9 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
     BattleUiSetPanelItemData_1 = require("./BattleUiSetPanelItemData");
 class BattleUiSetModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ugt = new Map, this.cgt = new Map, this.SelectedPanelItemData = void 0, this.mgt = new Map, this.MinTouchMoveDifference = 0, this.MaxTouchMoveDifference = 0, this.MaxTouchMoveValue = 0, this.MinTouchMoveValue = 0, this.ControlScaleRate = 0
+        super(...arguments), this.ugt = new Map, this.cgt = new Map, this.SelectedPanelItemData = void 0, this
+            .mgt = new Map, this.MinTouchMoveDifference = 0, this.MaxTouchMoveDifference = 0, this
+            .MaxTouchMoveValue = 0, this.MinTouchMoveValue = 0, this.ControlScaleRate = 0
     }
     OnInit() {
         var t = ConfigManager_1.ConfigManager.BattleUiSetConfig;
@@ -27,7 +29,12 @@ class BattleUiSetModel extends ModelBase_1.ModelBase {
             var n = new BattleUiSetPanelData_1.BattleUiSetPanelData(e, a);
             this.ugt.set(e, n)
         }
-        return this.MinTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MinTouchMoveDifference"), this.MaxTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTouchMoveDifference"), this.MaxTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MaxTouchMoveValue"), this.MinTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MinTouchMoveValue"), this.ControlScaleRate = CommonParamById_1.configCommonParamById.GetFloatConfig("ControlScaleRate"), !0
+        return this.MinTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "MinTouchMoveDifference"), this.MaxTouchMoveDifference = CommonParamById_1.configCommonParamById
+            .GetIntConfig("MaxTouchMoveDifference"), this.MaxTouchMoveValue = CommonParamById_1
+            .configCommonParamById.GetFloatConfig("MaxTouchMoveValue"), this.MinTouchMoveValue =
+            CommonParamById_1.configCommonParamById.GetFloatConfig("MinTouchMoveValue"), this.ControlScaleRate =
+            CommonParamById_1.configCommonParamById.GetFloatConfig("ControlScaleRate"), !0
     }
     OnClear() {
         return this.ugt.clear(), this.cgt.clear(), !(this.SelectedPanelItemData = void 0)
@@ -42,14 +49,18 @@ class BattleUiSetModel extends ModelBase_1.ModelBase {
         return this.cgt.get(e)
     }
     SetPanelItemSelected(e) {
-        e && e.CanEdit && (this.SelectedPanelItemData = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectedEditPanelItem, this.SelectedPanelItemData))
+        e && e.CanEdit && (this.SelectedPanelItemData = e, EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.OnSelectedEditPanelItem, this.SelectedPanelItemData))
     }
     ResetSettings() {
-        for (const e of this.GetPanelItemDataMap().values()) e.EditSize = e.SourceSize, e.EditAlpha = e.SourceAlpha, e.EditOffsetX = e.SourceOffsetX, e.EditOffsetY = e.SourceOffsetY, e.EditorHierarchyIndex = e.SourceHierarchyIndex
+        for (const e of this.GetPanelItemDataMap()
+                .values()) e.EditSize = e.SourceSize, e.EditAlpha = e.SourceAlpha, e.EditOffsetX = e
+            .SourceOffsetX, e.EditOffsetY = e.SourceOffsetY, e.EditorHierarchyIndex = e.SourceHierarchyIndex
     }
     SaveSettings() {
         var e = [];
-        for (const s of this.GetPanelItemDataMap().values()) {
+        for (const s of this.GetPanelItemDataMap()
+                .values()) {
             var t = s.EditSize,
                 a = s.EditAlpha,
                 o = s.EditOffsetX,
@@ -69,7 +80,8 @@ class BattleUiSetModel extends ModelBase_1.ModelBase {
         BattleUiSetController_1.BattleUiSetController.MobileButtonSettingUpdateRequest(e)
     }
     ReInitSettings() {
-        for (const e of this.GetPanelItemDataMap().values()) e.ReInit()
+        for (const e of this.GetPanelItemDataMap()
+                .values()) e.ReInit()
     }
     AddTouchFingerData(e) {
         var t = e.GetFingerIndex();

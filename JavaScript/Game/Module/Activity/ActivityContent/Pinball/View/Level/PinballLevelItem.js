@@ -10,19 +10,20 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../../../Util/Layout/GenericLayout");
 class PinballLevelItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnTogLevelClick = void 0, this.Pe = void 0, this.$be = void 0, this.vke = () => new PinballLevelStarItem, this.pfm = () => {
-            var e, t;
-            this.Pe && (t = this.rmp(this.Pe.LevelId), e = this.omp(this.Pe.LevelId), t = {
-                LevelId: this.Pe.LevelId,
-                RealLevelId: this.Pe.LevelId,
-                LevelStarConditionIds: this.Pe.LevelStarConditionIds,
-                LevelLock: t,
-                LevelLockTexts: e,
-                ShowStar: !0,
-                ShowReward: !0,
-                RewardReceived: 0 < this.Pe.LevelStarConditionIds.length
-            }, this.OnTogLevelClick?.(this.Pe, t, this.GetExtendToggle(0)))
-        }
+        super(...arguments), this.OnTogLevelClick = void 0, this.Pe = void 0, this.$be = void 0, this.vke =
+        () => new PinballLevelStarItem, this.pfm = () => {
+                var e, t;
+                this.Pe && (t = this.rmp(this.Pe.LevelId), e = this.omp(this.Pe.LevelId), t = {
+                    LevelId: this.Pe.LevelId,
+                    RealLevelId: this.Pe.LevelId,
+                    LevelStarConditionIds: this.Pe.LevelStarConditionIds,
+                    LevelLock: t,
+                    LevelLockTexts: e,
+                    ShowStar: !0,
+                    ShowReward: !0,
+                    RewardReceived: 0 < this.Pe.LevelStarConditionIds.length
+                }, this.OnTogLevelClick?.(this.Pe, t, this.GetExtendToggle(0)))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -58,7 +59,9 @@ class PinballLevelItem extends UiPanelBase_1.UiPanelBase {
         }
         this.$be.RefreshByData(s);
         var e = this.rmp(t.LevelId);
-        this.GetItem(3).SetUIActive(e), this.GetItem(4).SetUIActive(!e)
+        this.GetItem(3)
+            .SetUIActive(e), this.GetItem(4)
+            .SetUIActive(!e)
     }
     SelectLevel() {
         this.pfm()
@@ -72,7 +75,8 @@ class PinballLevelStarItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, i) {
-        this.GetSprite(0).SetUIActive(e.Passed)
+        this.GetSprite(0)
+            .SetUIActive(e.Passed)
     }
 }
 //# sourceMappingURL=PinballLevelItem.js.map

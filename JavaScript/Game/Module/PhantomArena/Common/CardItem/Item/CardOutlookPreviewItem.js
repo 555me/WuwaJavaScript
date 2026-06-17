@@ -29,11 +29,13 @@ class CardOutlookPreviewItem extends CommonBaseCardItem_1.CommonBaseCardItem {
                 OutlookUnlocked: !0,
                 CanToggleExecuteChange: () => !1
             },
-            o = (this.GetComponent(0)?.Refresh(r), {
-                CardSpineData: ModelManager_1.ModelManager.PhantomArenaModel.CreateCardSpineData(e),
-                ShowSpine: !a
-            });
-        this.GetComponent(9)?.Refresh(o)
+            o = (this.GetComponent(0)
+                ?.Refresh(r), {
+                    CardSpineData: ModelManager_1.ModelManager.PhantomArenaModel.CreateCardSpineData(e),
+                    ShowSpine: !a
+                });
+        this.GetComponent(9)
+            ?.Refresh(o)
     }
 }
 exports.CardOutlookPreviewItem = CardOutlookPreviewItem;

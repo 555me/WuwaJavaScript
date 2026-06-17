@@ -21,10 +21,14 @@ class MediumItemGridLvAndStarComponent extends MediumItemGridComponent_1.MediumI
         e ? (this.SetLevel(e.Level), this.SetStar(e.Star), this.SetActive(!0)) : this.SetActive(!1)
     }
     SetLevel(e) {
-        this.GetText(0).SetUIActive(void 0 !== e), void 0 !== e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Text_LevelShow_Text", e)
+        this.GetText(0)
+            .SetUIActive(void 0 !== e), void 0 !== e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0),
+                "Text_LevelShow_Text", e)
     }
     SetStar(e) {
-        this.GetItem(1).SetUIActive(void 0 !== e), void 0 !== e && this.GetText(3).SetText(e.toString())
+        this.GetItem(1)
+            .SetUIActive(void 0 !== e), void 0 !== e && this.GetText(3)
+            .SetText(e.toString())
     }
 }
 exports.MediumItemGridLvAndStarComponent = MediumItemGridLvAndStarComponent;

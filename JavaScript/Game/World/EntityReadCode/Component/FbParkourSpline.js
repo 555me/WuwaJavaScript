@@ -6,7 +6,9 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbParkourSplinePoint_1 = require("./FbParkourSplinePoint");
 class FbParkourSpline {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.y9h = !1, this.S9h = !1, this.M9h = !1, this.E9h = 0, this.I9h = !1, this.T9h = void 0, this.b9h = !1, this.L9h = void 0, this.A9h = !1, this.x9h = void 0, this.R9h = !1, this.w9h = void 0, this.NEh = !1, this.VEh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.y9h = !1, this.S9h = !1, this.M9h = !1, this
+            .E9h = 0, this.I9h = !1, this.T9h = void 0, this.b9h = !1, this.L9h = void 0, this.A9h = !1, this.x9h =
+            void 0, this.R9h = !1, this.w9h = void 0, this.NEh = !1, this.VEh = void 0
     }
     static Create(t) {
         if (t) return new FbParkourSpline(t)

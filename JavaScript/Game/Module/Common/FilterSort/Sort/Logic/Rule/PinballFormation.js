@@ -19,17 +19,23 @@ class PinballFormationSort extends CommonSort_1.CommonSort {
                     return i
                 }
             }
-            o = ModelManager_1.ModelManager.PinballModel.IsRecommendRole(r) ? 1 : 0, a = ModelManager_1.ModelManager.PinballModel.IsRecommendRole(e) ? 1 : 0;
+            o = ModelManager_1.ModelManager.PinballModel.IsRecommendRole(r) ? 1 : 0, a = ModelManager_1
+                .ModelManager.PinballModel.IsRecommendRole(e) ? 1 : 0;
             if (o != a) {
                 const i = o - a;
                 return i * (n ? 1 : -1)
             }
-            M = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(r).RoleId, t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(M).QualityId, o = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(e).RoleId, a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o).QualityId;
+            M = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(r)
+                .RoleId, t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(M)
+                .QualityId, o = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(e)
+                .RoleId, a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o)
+                .QualityId;
             if (t !== a) {
                 const i = t - a;
                 return i * (n ? 1 : -1)
             }
-            M = ModelManager_1.ModelManager.PinballModel.GetRoleLevel(r), o = ModelManager_1.ModelManager.PinballModel.GetRoleLevel(e);
+            M = ModelManager_1.ModelManager.PinballModel.GetRoleLevel(r), o = ModelManager_1.ModelManager
+                .PinballModel.GetRoleLevel(e);
             if (M !== o) {
                 const i = o - M;
                 return i * (n ? 1 : -1)

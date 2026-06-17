@@ -14,7 +14,8 @@ class FbResetFocusConfig {
         return this.mch || (this.mch = !0, this.Cch = this.FbDataInternal.fadeInTime()), this.Cch
     }
     get FadeInCurve() {
-        return this.VIh || (this.VIh = !0, this.jIh = FbBaseCurve_1.FbBaseCurve.Create(this.FbDataInternal.fadeInCurve())), this.jIh
+        return this.VIh || (this.VIh = !0, this.jIh = FbBaseCurve_1.FbBaseCurve.Create(this.FbDataInternal
+            .fadeInCurve())), this.jIh
     }
 }
 exports.FbResetFocusConfig = FbResetFocusConfig;

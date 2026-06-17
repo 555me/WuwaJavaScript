@@ -18,57 +18,66 @@ const UE = require("ue"),
     DeliverMediumItemGrid_1 = require("./DeliverMediumItemGrid");
 class ItemDeliverView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ugi = void 0, this.cgi = void 0, this.mgi = void 0, this.n6t = void 0, this.dgi = !1, this.sOt = () => {
-            if (!this.dgi)
-                if (this.Cgi()) {
-                    var t = this.ugi.Context;
-                    if (t) {
-                        this.dgi = !0;
-                        var i = this.ugi.GetSlotDataList();
-                        if (6 === t.Type) {
-                            var e = [];
-                            for (const o of i)
-                                if (o.HasItem()) {
-                                    var r = {
-                                        F9n: [{
-                                            w5n: 0,
-                                            L8n: o.GetCurrentItemConfigId(),
-                                            D8n: o.GetCurrentCount()
-                                        }],
-                                        m9n: o.GetNeedCount(),
-                                        V9n: Protocol_1.Aki.Protocol.V9n.$fp
-                                    };
-                                    switch (o.HandInType) {
-                                        case "ItemIds":
-                                            r.V9n = Protocol_1.Aki.Protocol.V9n.$fp;
-                                            break;
-                                        case "ItemType":
-                                            r.V9n = Protocol_1.Aki.Protocol.V9n.H9n
-                                    }
-                                    e.push(r)
-                                } ItemDeliverController_1.ItemDeliverController.HandInItemRequest(t, e, this.ggi)
-                        } else 1 === t.Type && (i = i[0]).HasItem() && ItemDeliverController_1.ItemDeliverController.ItemUseRequest(t, i.GetCurrentItemConfigId(), i.GetCurrentCount(), this.ggi)
-                    }
-                } else ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("DeliverNoMaterial")
-        }, this.ggi = t => {
-            this.dgi = !1, t && this.CloseMe()
-        }, this.txt = t => {
-            var i;
-            t.IsEnable() ? this.fgi(t.ItemConfigId, 1) ? (this.pgi(), i = Math.min(t.GetCurrentCount() + 1, t.GetItemCount()), t.SetCurrentCount(i), this.mgi.RefreshItemGrid(t)) : this.mgi.SetItemGridSelected(!1, t) : (ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t.ItemConfigId), this.mgi.SetItemGridSelected(!1, t))
-        }, this.gke = t => !!this.ugi && this.ugi.HasEmptySlot(), this.vgi = t => {
-            var i = Math.max(t.GetCurrentCount() - 1, 0);
-            t.SetCurrentCount(i), this.mgi.RefreshItemGrid(t), this.fgi(t.ItemConfigId, -1), this.pgi(), i <= 0 && this.mgi.SetItemGridSelected(!1, t)
-        }, this.Vgt = () => {
-            ModelManager_1.ModelManager.ItemDeliverModel?.SetItemDeliverData(void 0), this.CloseMe()
-        }, this.Mgi = () => {
-            var t = new DeliverMediumItemGrid_1.DeliverMediumItemGrid;
-            return t.BindReduceButtonCallback(this.Egi), t
-        }, this.Egi = t => {
-            var t = t.Data,
-                i = t.GetCurrentCount() - 1,
-                e = (t.SetCurrentCount(Math.max(i, 0)), this.mgi.GetItemData(t.GetCurrentItemConfigId()));
-            e && (e.SetCurrentCount(e.GetCurrentCount() - 1), this.mgi.RefreshItemGrid(e), i <= 0) && this.mgi.SetItemGridSelected(!1, e), i <= 0 && t.ClearItem(), this.pgi()
-        }
+        super(...arguments), this.ugi = void 0, this.cgi = void 0, this.mgi = void 0, this.n6t = void 0, this
+            .dgi = !1, this.sOt = () => {
+                if (!this.dgi)
+                    if (this.Cgi()) {
+                        var t = this.ugi.Context;
+                        if (t) {
+                            this.dgi = !0;
+                            var i = this.ugi.GetSlotDataList();
+                            if (6 === t.Type) {
+                                var e = [];
+                                for (const o of i)
+                                    if (o.HasItem()) {
+                                        var r = {
+                                            F9n: [{
+                                                w5n: 0,
+                                                L8n: o.GetCurrentItemConfigId(),
+                                                D8n: o.GetCurrentCount()
+                                            }],
+                                            m9n: o.GetNeedCount(),
+                                            V9n: Protocol_1.Aki.Protocol.V9n.$fp
+                                        };
+                                        switch (o.HandInType) {
+                                            case "ItemIds":
+                                                r.V9n = Protocol_1.Aki.Protocol.V9n.$fp;
+                                                break;
+                                            case "ItemType":
+                                                r.V9n = Protocol_1.Aki.Protocol.V9n.H9n
+                                        }
+                                        e.push(r)
+                                    } ItemDeliverController_1.ItemDeliverController.HandInItemRequest(t, e, this
+                                    .ggi)
+                            } else 1 === t.Type && (i = i[0])
+                                .HasItem() && ItemDeliverController_1.ItemDeliverController.ItemUseRequest(t, i
+                                    .GetCurrentItemConfigId(), i.GetCurrentCount(), this.ggi)
+                        }
+                    } else ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("DeliverNoMaterial")
+            }, this.ggi = t => {
+                this.dgi = !1, t && this.CloseMe()
+            }, this.txt = t => {
+                var i;
+                t.IsEnable() ? this.fgi(t.ItemConfigId, 1) ? (this.pgi(), i = Math.min(t.GetCurrentCount() + 1,
+                        t.GetItemCount()), t.SetCurrentCount(i), this.mgi.RefreshItemGrid(t)) : this.mgi
+                    .SetItemGridSelected(!1, t) : (ControllerHolder_1.ControllerHolder.ItemController
+                        .OpenItemTipsByItemId(t.ItemConfigId), this.mgi.SetItemGridSelected(!1, t))
+            }, this.gke = t => !!this.ugi && this.ugi.HasEmptySlot(), this.vgi = t => {
+                var i = Math.max(t.GetCurrentCount() - 1, 0);
+                t.SetCurrentCount(i), this.mgi.RefreshItemGrid(t), this.fgi(t.ItemConfigId, -1), this.pgi(),
+                    i <= 0 && this.mgi.SetItemGridSelected(!1, t)
+            }, this.Vgt = () => {
+                ModelManager_1.ModelManager.ItemDeliverModel?.SetItemDeliverData(void 0), this.CloseMe()
+            }, this.Mgi = () => {
+                var t = new DeliverMediumItemGrid_1.DeliverMediumItemGrid;
+                return t.BindReduceButtonCallback(this.Egi), t
+            }, this.Egi = t => {
+                var t = t.Data,
+                    i = t.GetCurrentCount() - 1,
+                    e = (t.SetCurrentCount(Math.max(i, 0)), this.mgi.GetItemData(t.GetCurrentItemConfigId()));
+                e && (e.SetCurrentCount(e.GetCurrentCount() - 1), this.mgi.RefreshItemGrid(e), i <= 0) && this
+                    .mgi.SetItemGridSelected(!1, e), i <= 0 && t.ClearItem(), this.pgi()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -89,30 +98,42 @@ class ItemDeliverView extends UiViewBase_1.UiViewBase {
         return !0
     }
     async OnBeforeStartAsync() {
-        this.cgi = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.Mgi), this.n6t = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.n6t.SetCloseCallBack(this.Vgt), this.mgi = new ItemInteractionPanel_1.ItemInteractionPanel, this.mgi.BindOnItemExtendToggleStateChanged(this.txt), this.mgi.BindOnCanExecuteChange(this.gke), this.mgi.BindOnReduceButtonTrigger(this.vgi), await this.mgi.CreateByActorAsync(this.GetItem(1).GetOwner())
+        this.cgi = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.Mgi), this.n6t =
+            new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.n6t.SetCloseCallBack(this.Vgt), this
+            .mgi = new ItemInteractionPanel_1.ItemInteractionPanel, this.mgi.BindOnItemExtendToggleStateChanged(
+                this.txt), this.mgi.BindOnCanExecuteChange(this.gke), this.mgi.BindOnReduceButtonTrigger(this
+                .vgi), await this.mgi.CreateByActorAsync(this.GetItem(1)
+                .GetOwner())
     }
     OnStart() {
-        this.ugi = this.OpenParam, this.ugi && (this.n6t.SetCloseBtnActive(!0), this.n6t.SetHelpBtnActive(!1), this.Nft(), this.Sgi(), this.pgi(() => {
-            var t = this.ugi.GetSlotDataList()[0];
-            t && (this.ygi(t, t.GetNeedCount()), t = t.GetItemRangeList().length <= 1, this.n6t.SetTitleIconVisible(t), this.n6t.SetTitleTextActive(t), t) && (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconDeliver"), this.n6t.SetTitleIcon(t))
-        }))
+        this.ugi = this.OpenParam, this.ugi && (this.n6t.SetCloseBtnActive(!0), this.n6t.SetHelpBtnActive(!1),
+            this.Nft(), this.Sgi(), this.pgi(() => {
+                var t = this.ugi.GetSlotDataList()[0];
+                t && (this.ygi(t, t.GetNeedCount()), t = t.GetItemRangeList()
+                    .length <= 1, this.n6t.SetTitleIconVisible(t), this.n6t.SetTitleTextActive(t), t
+                    ) && (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                    "SP_IconDeliver"), this.n6t.SetTitleIcon(t))
+            }))
     }
     OnBeforeDestroy() {
         this.ugi?.Clear(), this.ugi = void 0, this.cgi = void 0, this.mgi = void 0
     }
     Nft() {
         var t = this.ugi.TitleTextId;
-        t && (t = void 0 === t ? "" : PublicUtil_1.PublicUtil.GetConfigTextByKey(t), this.GetText(6)?.SetText(t))
+        t && (t = void 0 === t ? "" : PublicUtil_1.PublicUtil.GetConfigTextByKey(t), this.GetText(6)
+            ?.SetText(t))
     }
     Sgi() {
         var t = this.ugi.DescriptionTextId,
             t = void 0 === t ? "" : PublicUtil_1.PublicUtil.GetConfigTextByKey(t);
-        this.GetText(3)?.SetText(t)
+        this.GetText(3)
+            ?.SetText(t)
     }
     fgi(i, e) {
         var r = this.ugi.GetSlotDataList();
         if (0 < e) {
-            if (this.ugi?.IsSlotEnough(i)) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("RepeatedDeliveryItem"), !1;
+            if (this.ugi?.IsSlotEnough(i)) return ControllerHolder_1.ControllerHolder.GenericPromptController
+                .ShowPromptByCode("RepeatedDeliveryItem"), !1;
             for (const h of r) {
                 var t = h.GetCurrentCount() + e,
                     t = MathUtils_1.MathUtils.Clamp(t, 0, h.GetNeedCount());
@@ -153,18 +174,19 @@ class ItemDeliverView extends UiViewBase_1.UiViewBase {
                 e.push(r)
             }
             this.mgi.Refresh({
-                ItemInfoList: e
-            }).then(() => {
-                var t, i, e = this.mgi.GetItemDataMainTypeMap(),
-                    r = this.ugi.GetSlotDataList()[0].GetNeedCount(),
-                    o = this.mgi.GetMainTypeIdList()[0];
-                for ([t, i] of e)
-                    for (const s of i)
-                        if (s.GetItemCount() >= r && t !== o) {
-                            this.mgi?.SetMainTypeRedDotVisible(t, !0);
-                            break
-                        }
-            }, () => {}), this.mgi.SetActive(!0)
+                    ItemInfoList: e
+                })
+                .then(() => {
+                    var t, i, e = this.mgi.GetItemDataMainTypeMap(),
+                        r = this.ugi.GetSlotDataList()[0].GetNeedCount(),
+                        o = this.mgi.GetMainTypeIdList()[0];
+                    for ([t, i] of e)
+                        for (const s of i)
+                            if (s.GetItemCount() >= r && t !== o) {
+                                this.mgi?.SetMainTypeRedDotVisible(t, !0);
+                                break
+                            }
+                }, () => {}), this.mgi.SetActive(!0)
         }
     }
 }

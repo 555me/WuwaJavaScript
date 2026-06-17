@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configFlagChallengeRoleLevelBy
     CONFIG_STAT_PREFIX = "configFlagChallengeRoleLevelByActivityIdAndLevel.GetConfig(";
 exports.configFlagChallengeRoleLevelByActivityIdAndLevel = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (e, o, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,21 @@ exports.configFlagChallengeRoleLevelByActivityIdAndLevel = {
             if (n) {
                 var t = KEY_PREFIX + `#${e}#${o})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(t);
-                if (g) return l?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if (g) return l?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), g
             }
-            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, e, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["ActivityId", e], ["Level", o])) {
+            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, e, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["ActivityId", e], ["Level", o])) {
                 t = void 0;
-                if ([i, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", e], ["Level", o]), i) {
-                    const g = FlagChallengeRoleLevel_1.FlagChallengeRoleLevel.getRootAsFlagChallengeRoleLevel(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
-                    return n && (i = KEY_PREFIX + `#${e}#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), l?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if ([i, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", e], [
+                        "Level", o
+                    ]), i) {
+                    const g = FlagChallengeRoleLevel_1.FlagChallengeRoleLevel.getRootAsFlagChallengeRoleLevel(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
+                    return n && (i = KEY_PREFIX + `#${e}#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, g)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), l?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

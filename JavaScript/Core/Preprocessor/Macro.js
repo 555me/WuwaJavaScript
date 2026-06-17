@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const puerts_1 = require("puerts");
 
 function methodPrunerDecorator(e, r, t) {
-    "function" != typeof e.constructor || "function" != typeof t.value ? puerts_1.logger.error(`该装饰器只能用在类成员方法上 target: ${e.constructor.name} property: ` + String(r)) : puerts_1.logger.info(`该方法可能会被裁剪 target: ${e.constructor.name} property: ` + String(r))
+    "function" != typeof e.constructor || "function" != typeof t.value ? puerts_1.logger.error(
+        `该装饰器只能用在类成员方法上 target: ${e.constructor.name} property: ` + String(r)) : puerts_1.logger.info(
+        `该方法可能会被裁剪 target: ${e.constructor.name} property: ` + String(r))
 }
 
 function methodPruner(e, r, t) {

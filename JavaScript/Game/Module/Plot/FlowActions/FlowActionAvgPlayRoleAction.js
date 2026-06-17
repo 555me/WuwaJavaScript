@@ -8,9 +8,10 @@ class FlowActionAvgPlayRoleAction extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         var e = [];
         for (const t of this.ActionInfo.Params.RoleActionList) e.push(this.nwC(t));
-        this.ActionInfo.Async ? this.FinishExecute(!0) : Promise.all(e).finally(() => {
-            this.FinishExecute(!0)
-        })
+        this.ActionInfo.Async ? this.FinishExecute(!0) : Promise.all(e)
+            .finally(() => {
+                this.FinishExecute(!0)
+            })
     }
     async nwC(e) {
         switch (e.ActionType) {

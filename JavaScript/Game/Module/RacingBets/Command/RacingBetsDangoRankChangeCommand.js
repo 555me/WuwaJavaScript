@@ -16,7 +16,9 @@ class RacingBetsDangoRankChangeCommand extends RacingBetsCommandBase_1.RacingBet
     }
     async OnExecute() {
         var e;
-        ModelManager_1.ModelManager.RacingBetsModel.RefreshBetsDangoRankInfo(this.dT1) && (e = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDungeonDangoRankChange, e), await e.Promise)
+        ModelManager_1.ModelManager.RacingBetsModel.RefreshBetsDangoRankInfo(this.dT1) && (e =
+            new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnRacingBetsDungeonDangoRankChange, e), await e.Promise)
     }
     LogInfo() {
         return "RacingBetsDangoRankChangeCommand"

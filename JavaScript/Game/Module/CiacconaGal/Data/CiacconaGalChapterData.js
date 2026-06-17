@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.CiacconaGalChapterData = void 0;
 class CiacconaGalChapterData {
     constructor(t) {
-        this.Lo = t, this.Xbc = [], this.jqc = !1, this.kja = !1, this.Xbc = [this.Lo.SubEnding1, this.Lo.SubEnding2, this.Lo.SubEnding3]
+        this.Lo = t, this.Xbc = [], this.jqc = !1, this.kja = !1, this.Xbc = [this.Lo.SubEnding1, this.Lo
+            .SubEnding2, this.Lo.SubEnding3
+        ]
     }
     get Id() {
         return this.Lo.Id

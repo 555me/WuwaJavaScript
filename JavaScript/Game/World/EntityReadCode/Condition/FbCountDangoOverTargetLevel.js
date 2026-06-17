@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCountDangoOverTargetLevel = void 0;
 class FbCountDangoOverTargetLevel {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.o01 = !1, this.n01 = 0, this.s01 = !1, this.a01 = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.o01 = !1, this.n01 = 0, this.s01 = !1, this
+            .a01 = 0
     }
     static Create(t) {
         if (t) return new FbCountDangoOverTargetLevel(t)

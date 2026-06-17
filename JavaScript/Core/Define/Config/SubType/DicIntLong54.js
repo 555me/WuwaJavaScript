@@ -10,7 +10,8 @@ class DicIntLong54 {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsDicIntLong54(t, s) {
-        return (s || new DicIntLong54).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new DicIntLong54)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     key() {
         var t = this.J7.__offset(this.z7, 4);

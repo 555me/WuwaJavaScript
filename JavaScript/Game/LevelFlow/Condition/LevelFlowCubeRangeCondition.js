@@ -15,15 +15,31 @@ const UE = require("ue"),
     LevelFlowConditionBase_1 = require("./LevelFlowConditionBase");
 class LevelFlowCubeRangeCondition extends LevelFlowConditionBase_1.LevelFlowConditionBase {
     constructor() {
-        super(...arguments), this.bG = Vector_1.Vector.ZeroVectorProxy, this.Hme = Vector_1.Vector.ZeroVectorProxy, this.mC = Rotator_1.Rotator.Create(), this.Xoi = void 0, this.Trm = Vector_1.Vector.Create(0, 0, 0), this.cz = Vector_1.Vector.Create(), this.gme = Vector_1.Vector.Create(), this.e7o = Quat_1.Quat.Create()
+        super(...arguments), this.bG = Vector_1.Vector.ZeroVectorProxy, this.Hme = Vector_1.Vector
+            .ZeroVectorProxy, this.mC = Rotator_1.Rotator.Create(), this.Xoi = void 0, this.Trm = Vector_1
+            .Vector.Create(0, 0, 0), this.cz = Vector_1.Vector.Create(), this.gme = Vector_1.Vector.Create(),
+            this.e7o = Quat_1.Quat.Create()
     }
     Init(t, e, i) {
         var o;
-        return Global_1.Global.BaseCharacter ? (o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId))?.Valid ? (this.Xoi = o.Entity.CheckGetComponent(1), this.Xoi && (this.bG = t, this.Hme = e, this.mC = i)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid EntityId", ["targetEntityId", Global_1.Global.BaseCharacter.EntityId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid BaseCharacter"), this
+        return Global_1.Global.BaseCharacter ? (o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(
+                Global_1.Global.BaseCharacter.EntityId))
+            ?.Valid ? (this.Xoi = o.Entity.CheckGetComponent(1), this.Xoi && (this.bG = t, this.Hme = e, this
+                .mC = i)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid EntityId", [
+                "targetEntityId", Global_1.Global.BaseCharacter.EntityId
+            ]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid BaseCharacter"), this
     }
     OnTick(t) {
         var e;
-        this.Xoi?.Valid ? (e = this.Xoi.ActorLocationProxy, this.Trm.Equals(Vector_1.Vector.ZeroVectorProxy) ? (this.brm(e, this.Trm), this.Rrm(this.Trm) && (this.Trm.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.FinishExecute(!0))) : (this.brm(e, this.cz), this.wrm(this.Trm, this.cz) ? (this.Trm.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.FinishExecute(!0)) : this.Trm.DeepCopy(this.cz)), ModelManager_1.ModelManager.LevelFlowModel.IsDebug && UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World, this.bG.ToUeVector(), this.Hme.ToUeVector(), ColorUtils_1.ColorUtils.LinearRed, this.mC.ToUeRotator(), 1, 10)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "TargetActorComponent is invalid"), this.FinishExecute(!1))
+        this.Xoi?.Valid ? (e = this.Xoi.ActorLocationProxy, this.Trm.Equals(Vector_1.Vector.ZeroVectorProxy) ? (
+                this.brm(e, this.Trm), this.Rrm(this.Trm) && (this.Trm.DeepCopy(Vector_1.Vector
+                    .ZeroVectorProxy), this.FinishExecute(!0))) : (this.brm(e, this.cz), this.wrm(this.Trm,
+                    this.cz) ? (this.Trm.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.FinishExecute(!
+                0)) : this.Trm.DeepCopy(this.cz)), ModelManager_1.ModelManager.LevelFlowModel.IsDebug && UE
+            .KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World, this.bG.ToUeVector(), this
+                .Hme.ToUeVector(), ColorUtils_1.ColorUtils.LinearRed, this.mC.ToUeRotator(), 1, 10)) : (
+            Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "TargetActorComponent is invalid"),
+            this.FinishExecute(!1))
     }
     Rrm(t) {
         return Math.abs(t.X) <= this.Hme.X && Math.abs(t.Y) <= this.Hme.Y && Math.abs(t.Z) <= this.Hme.Z
@@ -46,7 +62,8 @@ class LevelFlowCubeRangeCondition extends LevelFlowConditionBase_1.LevelFlowCond
             }
             return !0
         };
-        return !!e(t.X, this.gme.X, -this.Hme.X, this.Hme.X) && !!e(t.Y, this.gme.Y, -this.Hme.Y, this.Hme.Y) && !!e(t.Z, this.gme.Z, -this.Hme.Z, this.Hme.Z)
+        return !!e(t.X, this.gme.X, -this.Hme.X, this.Hme.X) && !!e(t.Y, this.gme.Y, -this.Hme.Y, this.Hme.Y) &&
+            !!e(t.Z, this.gme.Z, -this.Hme.Z, this.Hme.Z)
     }
 }
 exports.LevelFlowCubeRangeCondition = LevelFlowCubeRangeCondition;

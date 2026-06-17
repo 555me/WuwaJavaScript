@@ -1,10 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.MotorcycleArrowCollectionTypeItemData = exports.MotorcycleArrowCollectionItemData = exports.MAX_QUALITY = void 0, exports.MAX_QUALITY = 5;
+        value: !0
+    }), exports.MotorcycleArrowCollectionTypeItemData = exports.MotorcycleArrowCollectionItemData = exports
+    .MAX_QUALITY = void 0, exports.MAX_QUALITY = 5;
 class MotorcycleArrowCollectionItemData {
     constructor(t) {
-        this.Id = 0, this.Config = void 0, this.IsShowStrengthen = !1, this.IsUnlock = !0, this.Pos = 0, this.Num = 0, this.Id = t
+        this.Id = 0, this.Config = void 0, this.IsShowStrengthen = !1, this.IsUnlock = !0, this.Pos = 0, this.Num =
+            0, this.Id = t
     }
     static Create(t, e) {
         var o = new MotorcycleArrowCollectionItemData(t.Id);
@@ -22,7 +24,8 @@ class MotorcycleArrowCollectionTypeItemData {
     AddItemData(t, e) {
         this.TotalCount++;
         var o = t.Config.Quality;
-        this.ItemQualityToNumMap.set(o, (this.ItemQualityToNumMap.get(o) ?? 0) + 1), e ? this.ItemList.push(t) : t.Num++
+        this.ItemQualityToNumMap.set(o, (this.ItemQualityToNumMap.get(o) ?? 0) + 1), e ? this.ItemList.push(t) : t
+            .Num++
     }
     GetItemNumWithQuality(t) {
         return this.ItemQualityToNumMap.get(t) ?? 0

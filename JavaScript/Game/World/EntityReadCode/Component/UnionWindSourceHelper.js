@@ -9,7 +9,8 @@ class UnionWindSourceHelper {
         if (e === fb_component_1.UnionWindSource.WindDirectional) return new fb_component_1.WindDirectional
     }
     static ReadUnionWindSource(e, n) {
-        return void 0 !== n && e === fb_component_1.UnionWindSource.WindDirectional ? FbWindDirectional_1.FbWindDirectional.Create(n) : void 0
+        return void 0 !== n && e === fb_component_1.UnionWindSource.WindDirectional ? FbWindDirectional_1
+            .FbWindDirectional.Create(n) : void 0
     }
 }
 exports.UnionWindSourceHelper = UnionWindSourceHelper;

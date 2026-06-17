@@ -15,7 +15,10 @@ class FilterConfig extends ConfigBase_1.ConfigBase {
         super(...arguments), this.pgC = [], this.vgC = [], this.ygC = []
     }
     OnInit() {
-        return this.pgC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom4CMainProperty") ?? [], this.vgC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom3CMainProperty") ?? [], this.ygC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom1CMainProperty") ?? [], !0
+        return this.pgC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom4CMainProperty") ??
+            [], this.vgC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom3CMainProperty") ??
+            [], this.ygC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom1CMainProperty") ??
+            [], !0
     }
     GetFilterConfig(e) {
         return FilterById_1.configFilterById.GetConfig(e)
@@ -24,11 +27,13 @@ class FilterConfig extends ConfigBase_1.ConfigBase {
         return FilterRuleById_1.configFilterRuleById.GetConfig(e)
     }
     GetFilterId(e) {
-        return FilterSortGroupById_1.configFilterSortGroupById.GetConfig(e).FilterId
+        return FilterSortGroupById_1.configFilterSortGroupById.GetConfig(e)
+            .FilterId
     }
     GetCostByMainMainProp(e) {
         var r = [];
-        return this.pgC.includes(e) && r.push(COST_4C), this.vgC.includes(e) && r.push(COST_3C), this.ygC.includes(e) && r.push(COST_1C), r
+        return this.pgC.includes(e) && r.push(COST_4C), this.vgC.includes(e) && r.push(COST_3C), this.ygC
+            .includes(e) && r.push(COST_1C), r
     }
     GetMainPropIdsByCost(e) {
         switch (e) {

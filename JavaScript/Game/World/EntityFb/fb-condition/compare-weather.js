@@ -11,10 +11,12 @@ class CompareWeather {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCompareWeather(e, t) {
-        return (t || new CompareWeather).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CompareWeather)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCompareWeather(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareWeather).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareWeather)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,8 @@ class CompareWeather {
         return e.endObject()
     }
     static createCompareWeather(e, t, r, a, s) {
-        return CompareWeather.startCompareWeather(e), CompareWeather.addType(e, t), CompareWeather.addCompare(e, r), CompareWeather.addWeather(e, a), CompareWeather.addWeatherId(e, s), CompareWeather.endCompareWeather(e)
+        return CompareWeather.startCompareWeather(e), CompareWeather.addType(e, t), CompareWeather.addCompare(e, r),
+            CompareWeather.addWeather(e, a), CompareWeather.addWeatherId(e, s), CompareWeather.endCompareWeather(e)
     }
 }
 exports.CompareWeather = CompareWeather;

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbKeyRotatorConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Fph = !1, this.Nph = 0, this.zDh = !1, this.JDh = 0, this.dqh = !1, this.mqh = void 0, this.vqh = !1, this.yqh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Fph = !1, this.Nph = 0, this.zDh = !1, this
+            .JDh = 0, this.dqh = !1, this.mqh = void 0, this.vqh = !1, this.yqh = void 0
     }
     static Create(t) {
         if (t) return new FbKeyRotatorConfig(t)
@@ -23,7 +24,8 @@ class FbKeyRotatorConfig {
         return this.dqh || (this.dqh = !0, this.mqh = this.FbDataInternal.curve()), this.mqh
     }
     get KeyRotator() {
-        return this.vqh || (this.vqh = !0, this.yqh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.keyRotator())), this.yqh
+        return this.vqh || (this.vqh = !0, this.yqh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .keyRotator())), this.yqh
     }
 }
 exports.FbKeyRotatorConfig = FbKeyRotatorConfig;

@@ -21,7 +21,9 @@ class VisionRefineAttributePanelLite extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.I1c = new VisionRefineAttributeSelectItem_1.AttributeSelectItem, await this.I1c.CreateThenShowByActorAsync(this.GetButton(1).GetOwner())
+        this.I1c = new VisionRefineAttributeSelectItem_1.AttributeSelectItem, await this.I1c
+            .CreateThenShowByActorAsync(this.GetButton(1)
+                .GetOwner())
     }
     RefreshItemSwitch(e) {
         this.I1c.RefreshUi(e)
@@ -30,7 +32,8 @@ class VisionRefineAttributePanelLite extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)
     }
     RefreshInteractive(e) {
-        this.GetButton(1)?.SetSelfInteractive(e)
+        this.GetButton(1)
+            ?.SetSelfInteractive(e)
     }
     BindClickCallBack(e) {
         this.Nji = e

@@ -23,7 +23,8 @@ class FbAddBuffToPlayer {
             this.Qph = !0, this.Kph = new Array;
             var s = this.FbDataInternal.persistOnDestroyBuffIdsLength();
             if (s)
-                for (let t = 0; t < s; ++t) this.Kph.push(Number(this.FbDataInternal.persistOnDestroyBuffIds(t) ?? 0))
+                for (let t = 0; t < s; ++t) this.Kph.push(Number(this.FbDataInternal.persistOnDestroyBuffIds(t) ??
+                    0))
         }
         return this.Kph
     }

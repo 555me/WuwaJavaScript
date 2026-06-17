@@ -8,7 +8,8 @@ const DropPackageById_1 = require("../../../../../Core/Define/ConfigQuery/DropPa
     TrapDefenseDefine_1 = require("../../TrapDefenseDefine");
 class TrapDefenseRewardItemData {
     constructor() {
-        this.Lo = void 0, this.Id = 0, this.Type = 0, this.Desc = "", this.ItemList = [], this.State = 0, this.StartTime = 0, this.CurProgress = 0, this.Target = 0
+        this.Lo = void 0, this.Id = 0, this.Type = 0, this.Desc = "", this.ItemList = [], this.State = 0, this
+            .StartTime = 0, this.CurProgress = 0, this.Target = 0
     }
     static Create(e) {
         var t = new TrapDefenseRewardItemData;
@@ -16,11 +17,17 @@ class TrapDefenseRewardItemData {
     }
     UpdateByServerData(e) {
         var t, i;
-        e.Wm1?.s5n === this.Id && (this.State = TrapDefenseDefine_1.trapDefenseRewardServerState2ClientState[e.Wm1.H6n], t = MathUtils_1.MathUtils.LongToNumber(e.CPs) * TimeUtil_1.TimeUtil.Millisecond, i = MathUtils_1.MathUtils.LongToNumber(e.gPs) * TimeUtil_1.TimeUtil.Millisecond, TimeUtil_1.TimeUtil.IsInTimeSpan(t, i) || (this.State = 0), this.StartTime = t, this.CurProgress = e.Wm1?.lMs ?? 0, this.Target = e.Wm1?.j6n ?? 0)
+        e.Wm1?.s5n === this.Id && (this.State = TrapDefenseDefine_1.trapDefenseRewardServerState2ClientState[e.Wm1
+                .H6n], t = MathUtils_1.MathUtils.LongToNumber(e.CPs) * TimeUtil_1.TimeUtil.Millisecond, i =
+            MathUtils_1.MathUtils.LongToNumber(e.gPs) * TimeUtil_1.TimeUtil.Millisecond, TimeUtil_1.TimeUtil
+            .IsInTimeSpan(t, i) || (this.State = 0), this.StartTime = t, this.CurProgress = e.Wm1?.lMs ?? 0,
+            this.Target = e.Wm1?.j6n ?? 0)
     }
     GetUnlockRemainTimeStr() {
         var e;
-        return 0 !== this.State || (e = TimeUtil_1.TimeUtil.GetServerTime(), (e = this.StartTime - e) <= 0) ? "" : TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e).CountDownText ?? ""
+        return 0 !== this.State || (e = TimeUtil_1.TimeUtil.GetServerTime(), (e = this.StartTime - e) <= 0) ? "" :
+            TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e)
+            .CountDownText ?? ""
     }
     AU() {
         void 0 !== this.Lo && (this.Type = this.Lo.Type, this.Desc = this.Lo.Desc, this.o9u())

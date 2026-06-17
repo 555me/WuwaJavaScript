@@ -13,10 +13,12 @@ class LevelPrefab {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsLevelPrefab(t, e) {
-        return (e || new LevelPrefab).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new LevelPrefab)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLevelPrefab(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LevelPrefab).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LevelPrefab)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -36,7 +38,8 @@ class LevelPrefab {
     }
     prefabStateList(t, e) {
         var r = this.bb.__offset(this.bb_pos, 12);
-        return r ? (e || new prefab_state_config_js_1.PrefabStateConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new prefab_state_config_js_1.PrefabStateConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     prefabStateListLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -44,7 +47,8 @@ class LevelPrefab {
     }
     effectStateList(t, e) {
         var r = this.bb.__offset(this.bb_pos, 14);
-        return r ? (e || new prefab_effect_config_js_1.PrefabEffectConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new prefab_effect_config_js_1.PrefabEffectConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     effectStateListLength() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -91,7 +95,9 @@ class LevelPrefab {
         return t.endObject()
     }
     static createLevelPrefab(t, e, r, s, i, a, f) {
-        return LevelPrefab.startLevelPrefab(t), LevelPrefab.addType(t, e), LevelPrefab.addBlueprintPath(t, r), LevelPrefab.addPrefabPath(t, s), LevelPrefab.addNameOffsetZ(t, i), LevelPrefab.addPrefabStateList(t, a), LevelPrefab.addEffectStateList(t, f), LevelPrefab.endLevelPrefab(t)
+        return LevelPrefab.startLevelPrefab(t), LevelPrefab.addType(t, e), LevelPrefab.addBlueprintPath(t, r),
+            LevelPrefab.addPrefabPath(t, s), LevelPrefab.addNameOffsetZ(t, i), LevelPrefab.addPrefabStateList(t, a),
+            LevelPrefab.addEffectStateList(t, f), LevelPrefab.endLevelPrefab(t)
     }
 }
 exports.LevelPrefab = LevelPrefab;

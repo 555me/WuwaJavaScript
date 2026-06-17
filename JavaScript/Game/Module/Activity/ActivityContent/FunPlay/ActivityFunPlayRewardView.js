@@ -19,8 +19,11 @@ class ActivityFunPlayRewardView extends UiPanelBase_1.UiPanelBase {
         }, this.JGe = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }, this.s3e = () => {
-            var e = ModelManager_1.ModelManager.ActivityFunPlayModel.GetCurrentChallengeData()?.GetChallengeId();
-            e ? ActivityControllerHolder_1.ActivityControllerHolder.ActivityFunPlayController?.ChallengeAwardRequest(e) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "当前趣味玩法关卡数据为空")
+            var e = ModelManager_1.ModelManager.ActivityFunPlayModel.GetCurrentChallengeData()
+                ?.GetChallengeId();
+            e ? ActivityControllerHolder_1.ActivityControllerHolder.ActivityFunPlayController
+                ?.ChallengeAwardRequest(e) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay",
+                    87, "当前趣味玩法关卡数据为空")
         }
     }
     OnRegisterComponent() {
@@ -49,12 +52,21 @@ class ActivityFunPlayRewardView extends UiPanelBase_1.UiPanelBase {
         this.jqe(), this.n3e()
     }
     jqe() {
-        var e = ModelManager_1.ModelManager.ActivityFunPlayModel.GetCurrentChallengeData()?.GetPreviewReward();
+        var e = ModelManager_1.ModelManager.ActivityFunPlayModel.GetCurrentChallengeData()
+            ?.GetPreviewReward();
         e && this.bOe.RefreshByData(e)
     }
     n3e() {
         var e = ModelManager_1.ModelManager.ActivityFunPlayModel.GetCurrentChallengeData();
-        e ? (this.GetText(2).SetUIActive(e.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayCanNoReward)), this.GetItem(5).SetUIActive(e.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayCanReward)), this.GetButton(4).RootUIComp.SetUIActive(e.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayCanReward)), this.GetSprite(3).SetUIActive(e.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayRewarded))) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "趣味玩法关卡数据空")
+        e ? (this.GetText(2)
+                .SetUIActive(e.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayCanNoReward)), this
+                .GetItem(5)
+                .SetUIActive(e.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayCanReward)), this
+                .GetButton(4)
+                .RootUIComp.SetUIActive(e.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc
+                .Proto_FunPlayCanReward)), this.GetSprite(3)
+                .SetUIActive(e.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayRewarded))) : Log_1
+            .Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "趣味玩法关卡数据空")
     }
     OnBeforeDestroy() {
         this.RemoveEventListener()

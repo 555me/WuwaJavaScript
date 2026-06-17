@@ -23,23 +23,30 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configToughCalcRatioById.Init"
     CONFIG_STAT_PREFIX = "configToughCalcRatioById.GetConfig(";
 exports.configToughCalcRatioById = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, i = !0) => {
-        "bigint" == typeof o && (o = (0, ConfigCommon_1.toNumberTemp)(o)), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
+        "bigint" == typeof o && (o = (0, ConfigCommon_1.toNumberTemp)(o)), ConfigCommon_1.ConfigCommon
+            .AllConfigStatementStat.Start(), getConfigStat?.Start();
         var n = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o})`),
             t = (n?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (t) {
             if (i) {
                 var C = KEY_PREFIX + `#${o})`;
                 const a = ConfigCommon_1.ConfigCommon.GetConfig(C);
-                if (a) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if (a) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), a
             }
-            if (t = ConfigCommon_1.ConfigCommon.BindFloat64(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o])) {
+            if (t = ConfigCommon_1.ConfigCommon.BindFloat64(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o])) {
                 C = void 0;
                 if ([t, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), t) {
-                    const a = ToughCalcRatio_1.ToughCalcRatio.getRootAsToughCalcRatio(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
-                    return i && (t = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                    const a = ToughCalcRatio_1.ToughCalcRatio.getRootAsToughCalcRatio(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(C.buffer)));
+                    return i && (t = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, a)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

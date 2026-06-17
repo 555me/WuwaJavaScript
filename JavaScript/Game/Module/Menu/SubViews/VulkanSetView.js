@@ -17,16 +17,19 @@ const UE = require("ue"),
     mobileRhiNameList = ["OpenGL", "Vulkan"];
 class VulkanSetView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.NOe = -1, this.Q8u = -1, this.K8u = void 0, this.bs_ = void 0, this.X8u = void 0, this.xqe = void 0, this.Y8u = () => {
-            var e = new SetItem;
-            return e.CallbackClickItem = this.z8u, e
-        }, this.z8u = e => {
-            this.Q8u = e.Value, this.xqe.SelectGridProxy(e.Index), this.GetItem(4).SetUIActive(this.y3d())
-        }, this.rki = () => {
-            this.CloseMe()
-        }, this.p5t = () => {
-            this.Q8u < 0 || (GameSettingsManager_1.GameSettingsManager.HandleValueChange(vulkanFunctionId, this.Q8u, 1), this.CloseMe())
-        }
+        super(...arguments), this.NOe = -1, this.Q8u = -1, this.K8u = void 0, this.bs_ = void 0, this.X8u =
+            void 0, this.xqe = void 0, this.Y8u = () => {
+                var e = new SetItem;
+                return e.CallbackClickItem = this.z8u, e
+            }, this.z8u = e => {
+                this.Q8u = e.Value, this.xqe.SelectGridProxy(e.Index), this.GetItem(4)
+                    .SetUIActive(this.y3d())
+            }, this.rki = () => {
+                this.CloseMe()
+            }, this.p5t = () => {
+                this.Q8u < 0 || (GameSettingsManager_1.GameSettingsManager.HandleValueChange(vulkanFunctionId,
+                    this.Q8u, 1), this.CloseMe())
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -39,7 +42,14 @@ class VulkanSetView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [],
-            t = (this.K8u = new ButtonItem_1.ButtonItem, e.push(this.K8u.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.K8u.SetFunction(this.rki), this.bs_ = new ButtonItem_1.ButtonItem, e.push(this.bs_.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.bs_.SetFunction(this.p5t), this.X8u = new TipsItem, e.push(this.X8u.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.Y8u), this.Fq());
+            t = (this.K8u = new ButtonItem_1.ButtonItem, e.push(this.K8u.CreateThenShowByActorAsync(this
+                    .GetItem(1)
+                    .GetOwner())), this.K8u.SetFunction(this.rki), this.bs_ = new ButtonItem_1.ButtonItem, e
+                .push(this.bs_.CreateThenShowByActorAsync(this.GetItem(2)
+                    .GetOwner())), this.bs_.SetFunction(this.p5t), this.X8u = new TipsItem, e.push(this.X8u
+                    .CreateThenShowByActorAsync(this.GetItem(4)
+                        .GetOwner())), this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                    .GetScrollViewWithScrollbar(3), this.Y8u), this.Fq());
         e.push(this.xqe.RefreshByDataAsync(t)), await Promise.all(e)
     }
     Fq() {
@@ -58,12 +68,15 @@ class VulkanSetView extends UiViewBase_1.UiViewBase {
         return t
     }
     OnBeforeShow() {
-        this.GetItem(4).SetUIActive(this.y3d()), this.xqe.SelectGridProxy(this.NOe)
+        this.GetItem(4)
+            .SetUIActive(this.y3d()), this.xqe.SelectGridProxy(this.NOe)
     }
     y3d() {
         var e = mobileRhiNameList[this.Q8u],
             t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName();
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 64, "当前选中的RHI是", ["chosen", e], ["using", t]), e !== t
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 64, "当前选中的RHI是", ["chosen", e], [
+            "using", t
+        ]), e !== t
     }
 }
 exports.VulkanSetView = VulkanSetView;
@@ -84,13 +97,16 @@ class SetItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         this.Pe = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name);
         e = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(e)
+        this.GetExtendToggle(0)
+            .SetToggleState(e)
     }
     OnSelected(e) {
-        this.GetExtendToggle(0).SetToggleState(1)
+        this.GetExtendToggle(0)
+            .SetToggleState(1)
     }
     OnDeselected(e) {
-        this.GetExtendToggle(0).SetToggleState(0)
+        this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
 }
 class TipsItem extends UiPanelBase_1.UiPanelBase {
@@ -102,7 +118,8 @@ class TipsItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeShow() {
-        this.GetSprite(0).SetUIActive(!1), this.SetButtonUiActive(2, !1)
+        this.GetSprite(0)
+            .SetUIActive(!1), this.SetButtonUiActive(2, !1)
     }
 }
 //# sourceMappingURL=VulkanSetView.js.map

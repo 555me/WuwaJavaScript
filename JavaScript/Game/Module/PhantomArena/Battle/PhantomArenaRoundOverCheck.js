@@ -19,9 +19,13 @@ class PhantomArenaRoundOverCheck {
         this.TimerHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this.TimerHandle), this.TimerHandle = void 0)
     }
     kot() {
-        this.HasAnyOperationInternal = !0, this.Proxy.HideRoundOverEffect(), this.Proxy.CheckRepeatCondition() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "PhantomArenaRoundOverCheck检测无操作条件满足"), this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.HasAnyOperationInternal = !1, this.Proxy.PlayRoundOverEffect(), this.TimerHandle = void 0
-        }, this.DelayTime)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "PhantomArenaRoundOverCheck检测无操作条件不满足")
+        this.HasAnyOperationInternal = !0, this.Proxy.HideRoundOverEffect(), this.Proxy.CheckRepeatCondition() ? (
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "PhantomArenaRoundOverCheck检测无操作条件满足"),
+            this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                this.HasAnyOperationInternal = !1, this.Proxy.PlayRoundOverEffect(), this.TimerHandle =
+                    void 0
+            }, this.DelayTime)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10,
+            "PhantomArenaRoundOverCheck检测无操作条件不满足")
     }
     StartCheck() {
         this.kot()

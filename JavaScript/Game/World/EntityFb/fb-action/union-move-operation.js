@@ -30,7 +30,10 @@ function unionListToUnionMoveOperation(e, o, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.DisableMoveOperation = 1] = "DisableMoveOperation", e[e.EnableMoveOperation = 2] = "EnableMoveOperation"
-}(UnionMoveOperation = exports.UnionMoveOperation || (exports.UnionMoveOperation = {})), exports.unionToUnionMoveOperation = unionToUnionMoveOperation, exports.unionListToUnionMoveOperation = unionListToUnionMoveOperation;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.DisableMoveOperation = 1] = "DisableMoveOperation", e[e.EnableMoveOperation = 2] =
+        "EnableMoveOperation"
+}(UnionMoveOperation = exports.UnionMoveOperation || (exports.UnionMoveOperation = {})), exports
+    .unionToUnionMoveOperation = unionToUnionMoveOperation, exports.unionListToUnionMoveOperation =
+    unionListToUnionMoveOperation;
 //# sourceMappingURL=union-move-operation.js.map

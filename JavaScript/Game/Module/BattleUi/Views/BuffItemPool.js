@@ -22,7 +22,8 @@ class BuffItemPool {
         return this._o0(t)
     }
     RecycleBuffItem(t) {
-        t instanceof BuffItem_1.BuffItem ? this.ao0.push(t) : t instanceof QuickHackBuffItem_1.QuickHackBuffItem && this.ho0.push(t)
+        t instanceof BuffItem_1.BuffItem ? this.ao0.push(t) : t instanceof QuickHackBuffItem_1.QuickHackBuffItem &&
+            this.ho0.push(t)
     }
     _o0(t) {
         return 0 < this.ao0.length ? this.ao0.pop() : new BuffItem_1.BuffItem(t)

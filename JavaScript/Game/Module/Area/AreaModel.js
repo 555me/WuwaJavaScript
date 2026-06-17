@@ -17,10 +17,12 @@ const Log_1 = require("../../../Core/Common/Log"),
     DEFAULT_AREA_ID = 1;
 class AreaModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.UWe = void 0, this.AWe = "", this.PWe = new Map, this.xWe = new Map, this.wWe = new Map, this.BWe = 0, this.Dtc = new Set, this.zVg = !0
+        super(...arguments), this.UWe = void 0, this.AWe = "", this.PWe = new Map, this.xWe = new Map, this
+            .wWe = new Map, this.BWe = 0, this.Dtc = new Set, this.zVg = !0
     }
     OnInit() {
-        return this.SetAreaInfo(DEFAULT_AREA_ID), this.BWe = CommonParamById_1.configCommonParamById.GetIntConfig("AreaTipsShowCd"), !0
+        return this.SetAreaInfo(DEFAULT_AREA_ID), this.BWe = CommonParamById_1.configCommonParamById
+            .GetIntConfig("AreaTipsShowCd"), !0
     }
     OnClear() {
         return this.xWe.clear(), this.PWe.clear(), this.wWe.clear(), this.Dtc.clear(), !0
@@ -31,7 +33,9 @@ class AreaModel extends ModelBase_1.ModelBase {
     get AreaHintName() {
         if (this.UWe) {
             if (this.AWe) return ConfigManager_1.ConfigManager.AreaConfig.GetAreaLocalName(this.AWe);
-            Log_1.Log.CheckError() && Log_1.Log.Error("Area", 7, "[区域.xlsx]当前需要显示的区域提示没有配置对应文本", ["区域id", this.UWe.AreaId])
+            Log_1.Log.CheckError() && Log_1.Log.Error("Area", 7, "[区域.xlsx]当前需要显示的区域提示没有配置对应文本", ["区域id", this
+                .UWe.AreaId
+            ])
         }
     }
     SetEnableAreaNamePrompt(e) {
@@ -85,23 +89,39 @@ class AreaModel extends ModelBase_1.ModelBase {
         return a
     }
     SetAreaInfo(e) {
-        0 !== e && (this.UWe && this.UWe.Level === ExploreProgressDefine_1.AREA_LEVEL && (ModelManager_1.ModelManager.MapModel.LastHighLevelArea = this.UWe.AreaId), this.UWe = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(e), ModelManager_1.ModelManager.PlayerInfoModel?.SetNumberPropById(6, e))
+        0 !== e && (this.UWe && this.UWe.Level === ExploreProgressDefine_1.AREA_LEVEL && (ModelManager_1
+                .ModelManager.MapModel.LastHighLevelArea = this.UWe.AreaId), this.UWe = ConfigManager_1
+            .ConfigManager.AreaConfig.GetAreaInfo(e), ModelManager_1.ModelManager.PlayerInfoModel
+            ?.SetNumberPropById(6, e))
     }
     SetAreaName(e, r = !1) {
         var t, a = this.UWe?.AreaId;
-        this.SetAreaInfo(e), this.UWe.Tips && (this.AWe = this.UWe.Title, t = this.wWe.get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 31, "地区弹窗", ["Time", t], ["TimerIgnore", r], ["EnableAreaNamePrompt", this.zVg]), void 0 === t || r || Time_1.Time.PlayerTime - t > this.BWe) && this.zVg && (UiManager_1.UiManager.IsViewOpen("AreaView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateAreaView) : UiManager_1.UiManager.OpenView("AreaView"), this.wWe.set(e, Time_1.Time.PlayerTime)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeArea, a, e)
+        this.SetAreaInfo(e), this.UWe.Tips && (this.AWe = this.UWe.Title, t = this.wWe.get(e), Log_1.Log
+            .CheckDebug() && Log_1.Log.Debug("Temp", 31, "地区弹窗", ["Time", t], ["TimerIgnore", r], [
+                "EnableAreaNamePrompt", this.zVg
+            ]), void 0 === t || r || Time_1.Time.PlayerTime - t > this.BWe) && this.zVg && (UiManager_1
+            .UiManager.IsViewOpen("AreaView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .UpdateAreaView) : UiManager_1.UiManager.OpenView("AreaView"), this.wWe.set(e, Time_1.Time
+                .PlayerTime)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeArea, a, e)
     }
     AddArea(e, r) {
-        this.PWe.has(e) || (this.Dtc.has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Area", 72, "传送时应该完成流送的Volume加载完成并触发BeginPlay", ["CurAreaId", this.UWe?.AreaId], ["BlockedAreaId", e], ["StreamingBlockedAreas", this.Dtc]), this.Dtc.delete(e)), this.PWe.set(e, r))
+        this.PWe.has(e) || (this.Dtc.has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Area", 72,
+            "传送时应该完成流送的Volume加载完成并触发BeginPlay", ["CurAreaId", this.UWe?.AreaId], ["BlockedAreaId",
+                e], ["StreamingBlockedAreas", this.Dtc]), this.Dtc.delete(e)), this.PWe.set(e, r))
     }
     AddWatchArea(e) {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Area", 72, "传送时应该完成流送的Volume实际上没有加载出来", ["CurAreaId", this.UWe?.AreaId], ["BlockedAreaId", e], ["StreamingBlockedAreas", this.Dtc]), this.Dtc.add(e)
+        Log_1.Log.CheckError() && Log_1.Log.Error("Area", 72, "传送时应该完成流送的Volume实际上没有加载出来", ["CurAreaId", this
+            .UWe?.AreaId
+        ], ["BlockedAreaId", e], ["StreamingBlockedAreas", this.Dtc]), this.Dtc.add(e)
     }
     GetArea(e) {
         return this.PWe.get(e)
     }
     RemoveArea(e) {
-        this.PWe.delete(e), this.Dtc.has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Area", 72, "传送时应该完成流送的Volume触发了EndPlay", ["CurAreaId", this.UWe?.AreaId], ["BlockedAreaId", e], ["StreamingBlockedAreas", this.Dtc]), this.Dtc.delete(e))
+        this.PWe.delete(e), this.Dtc.has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Area", 72,
+            "传送时应该完成流送的Volume触发了EndPlay", ["CurAreaId", this.UWe?.AreaId], ["BlockedAreaId", e], [
+                "StreamingBlockedAreas", this.Dtc
+            ]), this.Dtc.delete(e))
     }
     GetAreaState(e) {
         return this.xWe.get(e)
@@ -118,7 +138,8 @@ class AreaModel extends ModelBase_1.ModelBase {
     InitArea(e) {
         var r = ConfigManager_1.ConfigManager.AreaConfig?.GetAllAreaInfo() ?? [],
             r = (this.InitAreaStates(r, e), ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(6));
-        r && ControllerHolder_1.ControllerHolder.AreaController.EnterAreaRequest(DEFAULT_AREA_ID, r, !1, "AreaModel.InitArea")
+        r && ControllerHolder_1.ControllerHolder.AreaController.EnterAreaRequest(DEFAULT_AREA_ID, r, !1,
+            "AreaModel.InitArea")
     }
     GetAreaStates() {
         return this.xWe
@@ -126,14 +147,18 @@ class AreaModel extends ModelBase_1.ModelBase {
     GetAreaCountryId() {
         if (this.UWe) {
             if (0 !== this.UWe.CountryId) return this.UWe.CountryId;
-            Log_1.Log.CheckError() && Log_1.Log.Error("Area", 10, "[区域.xlsx]当前区域没有配置所属国家id", ["区域id", this.UWe.AreaId])
+            Log_1.Log.CheckError() && Log_1.Log.Error("Area", 10, "[区域.xlsx]当前区域没有配置所属国家id", ["区域id", this.UWe
+                .AreaId
+            ])
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Area", 10, "区域数据为空")
     }
     GetAreaDangerLevel() {
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleList();
         let t = 0;
         e.forEach((e, r) => {
-            t < e.GetLevelData().GetLevel() && (t = e.GetLevelData().GetLevel())
+            t < e.GetLevelData()
+                .GetLevel() && (t = e.GetLevelData()
+                    .GetLevel())
         });
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("HighDangerLevelOffset"),
             r = CommonParamById_1.configCommonParamById.GetIntConfig("MidDangerLevelOffset"),
@@ -156,7 +181,8 @@ class AreaModel extends ModelBase_1.ModelBase {
         }
     }
     IsExistRecommendPlayPoint() {
-        return this.GetCurrentExploreAreaData()?.IsShowRecommendPlayPoint() ?? !1
+        return this.GetCurrentExploreAreaData()
+            ?.IsShowRecommendPlayPoint() ?? !1
     }
     GetCurrentExploreAreaData() {
         var e = MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId();

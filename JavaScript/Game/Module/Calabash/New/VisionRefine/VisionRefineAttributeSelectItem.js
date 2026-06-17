@@ -19,16 +19,23 @@ class AttributeSelectItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     c4e(e) {
-        this.GetItem(3).SetUIActive(!1), this.GetItem(4).SetUIActive(!0);
+        this.GetItem(3)
+            .SetUIActive(!1), this.GetItem(4)
+            .SetUIActive(!0);
         var t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(e.PropIndexId),
-            t = (this.GetText(1).ShowTextNew(t.Name), this.SetTextureShowUntilLoaded(t.Icon, this.GetTexture(0)), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(e.PropItemId)),
+            t = (this.GetText(1)
+                .ShowTextNew(t.Name), this.SetTextureShowUntilLoaded(t.Icon, this.GetTexture(0)),
+                ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(e.PropItemId)),
             i = t.AddType === CommonComponentDefine_1.RATIO,
             t = AttributeModel_1.TipsDataTool.GetPropRatioValue(t.StandardProperty, i),
             e = ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(e.PropIndexId, t, i);
-        this.GetText(2).SetText(e)
+        this.GetText(2)
+            .SetText(e)
     }
     RefreshUi(e) {
-        e ? this.c4e(e) : (this.GetItem(3).SetUIActive(!0), this.GetItem(4).SetUIActive(!1))
+        e ? this.c4e(e) : (this.GetItem(3)
+            .SetUIActive(!0), this.GetItem(4)
+            .SetUIActive(!1))
     }
 }
 exports.AttributeSelectItem = AttributeSelectItem;

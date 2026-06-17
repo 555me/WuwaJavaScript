@@ -13,14 +13,17 @@ class ConditionHitConfigWithBullet {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsConditionHitConfigWithBullet(t, i) {
-        return (i || new ConditionHitConfigWithBullet).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ConditionHitConfigWithBullet)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsConditionHitConfigWithBullet(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ConditionHitConfigWithBullet).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ConditionHitConfigWithBullet)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     conditions(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     state(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -53,7 +56,10 @@ class ConditionHitConfigWithBullet {
         return t.endObject()
     }
     static createConditionHitConfigWithBullet(t, i, n, o, e) {
-        return ConditionHitConfigWithBullet.startConditionHitConfigWithBullet(t), ConditionHitConfigWithBullet.addConditions(t, i), ConditionHitConfigWithBullet.addState(t, n), ConditionHitConfigWithBullet.addHitBulletsType(t, o), ConditionHitConfigWithBullet.addHitBullets(t, e), ConditionHitConfigWithBullet.endConditionHitConfigWithBullet(t)
+        return ConditionHitConfigWithBullet.startConditionHitConfigWithBullet(t), ConditionHitConfigWithBullet
+            .addConditions(t, i), ConditionHitConfigWithBullet.addState(t, n), ConditionHitConfigWithBullet
+            .addHitBulletsType(t, o), ConditionHitConfigWithBullet.addHitBullets(t, e), ConditionHitConfigWithBullet
+            .endConditionHitConfigWithBullet(t)
     }
 }
 exports.ConditionHitConfigWithBullet = ConditionHitConfigWithBullet;

@@ -11,7 +11,8 @@ class FbEntityCategoryWeight {
         if (t) return new FbEntityCategoryWeight(t)
     }
     get EntitiyMatch() {
-        return this.m2h || (this.m2h = !0, this.C2h = FbStaticEntitiyMatch_1.FbStaticEntitiyMatch.Create(this.FbDataInternal.entitiyMatch())), this.C2h
+        return this.m2h || (this.m2h = !0, this.C2h = FbStaticEntitiyMatch_1.FbStaticEntitiyMatch.Create(this
+            .FbDataInternal.entitiyMatch())), this.C2h
     }
     get Weight() {
         return this.jDh || (this.jDh = !0, this.HDh = this.FbDataInternal.weight()), this.HDh

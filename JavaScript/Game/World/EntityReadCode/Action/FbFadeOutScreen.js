@@ -11,7 +11,8 @@ class FbFadeOutScreen {
         if (e) return new FbFadeOutScreen(e)
     }
     get Ease() {
-        return this.nCh || (this.nCh = !0, this.sCh = FbEaseData_1.FbEaseData.Create(this.FbDataInternal.ease())), this.sCh
+        return this.nCh || (this.nCh = !0, this.sCh = FbEaseData_1.FbEaseData.Create(this.FbDataInternal.ease())),
+            this.sCh
     }
 }
 exports.FbFadeOutScreen = FbFadeOutScreen;

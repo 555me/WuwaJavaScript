@@ -19,7 +19,9 @@ class LevelEventVehicleSprint extends LevelGeneralBase_1.LevelEventBase {
                 this.CreateWaitEntityTask(this.OPt.TargetVehicle.VehicleId);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "不支持的目标类型", ["Type", this.OPt.TargetVehicle.Type])
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "不支持的目标类型", ["Type", this.OPt
+                    .TargetVehicle.Type
+                ])
         }
     }
     ExecuteWhenEntitiesReady() {
@@ -31,14 +33,17 @@ class LevelEventVehicleSprint extends LevelGeneralBase_1.LevelEventBase {
                 this.Jh = this.guc();
                 break;
             case "Appointed":
-                this.Jh = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.VehicleId)?.Entity;
+                this.Jh = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.VehicleId)
+                    ?.Entity;
                 break;
             default:
                 Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "不支持的目标类型", ["Type", e.Type])
         }
     }
     guc() {
-        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(246)?.VehicleEntity
+        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity
+            .GetComponent(246)
+            ?.VehicleEntity
     }
     vuc() {
         if (this.Jh) {

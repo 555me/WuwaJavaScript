@@ -16,20 +16,27 @@ exports.INPUT_COMMAND_TRANSFORM_DT_PATH = "/Game/Aki/Data/Fight/DT_InputCommandT
 class InputModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.jMe = new Map([
-            [2, 0],
-            [3, 0],
-            [4, 0],
-            [5, 0],
-            [6, 0],
-            [7, 0],
-            [8, 0],
-            [9, 0],
-            [10, 0],
-            [12, 0]
-        ]), this.WMe = new Array, this.KMe = new Map, this.ZPu = new Map, this.QMe = new Map, this.whh = new Map, this.OnlyMoveForward = new Switcher_1.Switcher(!1), this.IsOpenInputAxisLog = !1, this.Ze_ = void 0, this.et_ = !1, this.fYu = new Map, this.gYu = 0, this.eKa = !1
+                [2, 0],
+                [3, 0],
+                [4, 0],
+                [5, 0],
+                [6, 0],
+                [7, 0],
+                [8, 0],
+                [9, 0],
+                [10, 0],
+                [12, 0]
+            ]), this.WMe = new Array, this.KMe = new Map, this.ZPu = new Map, this.QMe = new Map, this.whh =
+            new Map, this.OnlyMoveForward = new Switcher_1.Switcher(!1), this.IsOpenInputAxisLog = !1, this
+            .Ze_ = void 0, this.et_ = !1, this.fYu = new Map, this.gYu = 0, this.eKa = !1
     }
     OnInit() {
-        return this.fYu.set(0, new NormalWorldInputData_1.NormalWorldInputData(0)), this.fYu.set(1, new TrapDefenseInputData_1.TrapDefenseInputData(1)), this.fYu.set(2, new SurvivorsRogueInputData_1.SurvivorsRogueInputData(2)), this.fYu.set(3, new NormalWorldMotorInputData_1.NormalWorldMotorInputData(3, 1)), this.fYu.set(4, new SpringManorInputData_1.SpringManorInputData(4)), this.fYu.set(6, new PinballBattleInputData_1.PinballBattleInputData(6)), !0
+        return this.fYu.set(0, new NormalWorldInputData_1.NormalWorldInputData(0)), this.fYu.set(1,
+            new TrapDefenseInputData_1.TrapDefenseInputData(1)), this.fYu.set(2,
+            new SurvivorsRogueInputData_1.SurvivorsRogueInputData(2)), this.fYu.set(3,
+            new NormalWorldMotorInputData_1.NormalWorldMotorInputData(3, 1)), this.fYu.set(4,
+            new SpringManorInputData_1.SpringManorInputData(4)), this.fYu.set(6,
+            new PinballBattleInputData_1.PinballBattleInputData(6)), !0
     }
     SetCurrentInputDataType(t) {
         this.gYu = t
@@ -81,7 +88,8 @@ class InputModel extends ModelBase_1.ModelBase {
     }
     IsAxisBlock(t) {
         for (const e of this.WMe)
-            if (e.GetInputFilter().BlockAxis(t)) return !0;
+            if (e.GetInputFilter()
+                .BlockAxis(t)) return !0;
         return !1
     }
     RemoveInputHandler(t) {
@@ -101,19 +109,26 @@ class InputModel extends ModelBase_1.ModelBase {
         e && (e.Remove(t), 0 === e.LayerMap.size) && this.whh.delete(t.UnitId)
     }
     GetInputLayer(t, e) {
-        return this.whh.get(t)?.LayerMap.get(e)
+        return this.whh.get(t)
+            ?.LayerMap.get(e)
     }
     GetInputLayers(t) {
-        return this.whh.get(t)?.GetLayerList()
+        return this.whh.get(t)
+            ?.GetLayerList()
     }
     GetInputCommandTransformData(t, e) {
-        if (this.et_ || this.InitInputCommandTransformMap(), this.Ze_) return this.Ze_.get(t)?.get(e)
+        if (this.et_ || this.InitInputCommandTransformMap(), this.Ze_) return this.Ze_.get(t)
+            ?.get(e)
     }
     InitInputCommandTransformMap() {
         if (!this.et_) {
             this.et_ = !0;
             var t, e = new Map;
-            for (const a of DataTableUtil_1.DataTableUtil.GetDataTableAllRow(24)) 0 !== a.Action && 0 !== a.State && "None" !== a.Tag.TagName && (e.has(a.Action) || e.set(a.Action, new Map), (t = e.get(a.Action)).has(a.State) ? t.get(a.State).push(a) : t.set(a.State, [a]));
+            for (const a of DataTableUtil_1.DataTableUtil.GetDataTableAllRow(24)) 0 !== a.Action && 0 !== a
+                .State && "None" !== a.Tag.TagName && (e.has(a.Action) || e.set(a.Action, new Map), (t = e.get(a
+                        .Action))
+                    .has(a.State) ? t.get(a.State)
+                    .push(a) : t.set(a.State, [a]));
             this.Ze_ = e
         }
     }

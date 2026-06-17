@@ -13,10 +13,12 @@ class EffectSpline {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEffectSpline(t, e) {
-        return (e || new EffectSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EffectSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEffectSpline(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EffectSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EffectSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +30,8 @@ class EffectSpline {
     }
     createOptionType() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_effect_spline_create_option_js_1.UnionEffectSplineCreateOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_effect_spline_create_option_js_1
+            .UnionEffectSplineCreateOption.NONE
     }
     createOption(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -36,7 +39,8 @@ class EffectSpline {
     }
     points(t, e) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (e || new common_spline_point_js_1.CommonSplinePoint).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new common_spline_point_js_1.CommonSplinePoint)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     pointsLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -72,7 +76,9 @@ class EffectSpline {
         return t.endObject()
     }
     static createEffectSpline(t, e, i, s, n, r) {
-        return EffectSpline.startEffectSpline(t), EffectSpline.addType(t, e), EffectSpline.addEffect(t, i), EffectSpline.addCreateOptionType(t, s), EffectSpline.addCreateOption(t, n), EffectSpline.addPoints(t, r), EffectSpline.endEffectSpline(t)
+        return EffectSpline.startEffectSpline(t), EffectSpline.addType(t, e), EffectSpline.addEffect(t, i),
+            EffectSpline.addCreateOptionType(t, s), EffectSpline.addCreateOption(t, n), EffectSpline.addPoints(t,
+            r), EffectSpline.endEffectSpline(t)
     }
 }
 exports.EffectSpline = EffectSpline;

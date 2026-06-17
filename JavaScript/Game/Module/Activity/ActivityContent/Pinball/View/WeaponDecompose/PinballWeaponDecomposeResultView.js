@@ -20,7 +20,8 @@ class PinballWeaponDecomposeResultView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.OpenParam = void 0, this.UxC = void 0, this.xxC = void 0, this.pFe = () => {
             this.CloseMe()
         }, this.xQC = e => {
-            ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(PinballDefine_1.PINBALL_CURRENCY_ITEM_ID)
+            ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(PinballDefine_1
+                .PINBALL_CURRENCY_ITEM_ID)
         }, this.BQC = e => !1
     }
     OnRegisterComponent() {
@@ -35,17 +36,24 @@ class PinballWeaponDecomposeResultView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.UxC = new PinballItemView_1.PinballItemView, this.UxC.BindOnExtendToggleClicked(this.xQC), this.UxC.BindOnCanExecuteChangeCallback(this.BQC), e.push(this.UxC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.xxC = new PinballItemView_1.PinballItemView, this.xxC.BindOnExtendToggleClicked(this.BQC), e.push(this.xxC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(e)
+        this.UxC = new PinballItemView_1.PinballItemView, this.UxC.BindOnExtendToggleClicked(this.xQC), this.UxC
+            .BindOnCanExecuteChangeCallback(this.BQC), e.push(this.UxC.CreateThenShowByActorAsync(this.GetItem(
+                    1)
+                .GetOwner())), this.xxC = new PinballItemView_1.PinballItemView, this.xxC
+            .BindOnExtendToggleClicked(this.BQC), e.push(this.xxC.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())), await Promise.all(e)
     }
     OnBeforeShow() {
         this.M3C()
     }
     async M3C() {
-        var e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.OpenParam[0].ItemId).QualityId,
-            e = (this.GetTexture(3).SetColor(UE.Color.FromHex(qualityColorMap.get(e))), {
-                Type: 2,
-                Item: this.OpenParam
-            });
+        var e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.OpenParam[0].ItemId)
+            .QualityId,
+            e = (this.GetTexture(3)
+                .SetColor(UE.Color.FromHex(qualityColorMap.get(e))), {
+                    Type: 2,
+                    Item: this.OpenParam
+                });
         await Promise.all([this.UxC?.Apply(e), this.xxC?.Apply(e)])
     }
 }

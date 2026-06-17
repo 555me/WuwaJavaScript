@@ -12,7 +12,8 @@ class TsAnimNotifyCameraEffect extends TsAnimNotifyBase_1.default {
         super.Constructor()
     }
     K2_Notify(e, t) {
-        return this.EffectData && ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(this.EffectData), !0
+        return this.EffectData && ScreenEffectSystem_1.ScreenEffectSystem.GetInstance()
+            .PlayScreenEffect(this.EffectData), !0
     }
     GetNotifyName() {
         return "镜头特效"

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RogueSelectResult = void 0;
 class RogueSelectResult {
     constructor(t, e, s, i = !1) {
-        this.IsShowCommon = !1, this.CallBack = void 0, this.NewRogueGainEntry = t, this.OldRogueGainEntry = e, this.SelectRogueGainEntry = s, this.IsShowCommon = i
+        this.IsShowCommon = !1, this.CallBack = void 0, this.NewRogueGainEntry = t, this.OldRogueGainEntry = e, this
+            .SelectRogueGainEntry = s, this.IsShowCommon = i
     }
     GetNewUnlockAffixEntry() {
         var e = new Set,

@@ -9,7 +9,8 @@ const UE = require("ue"),
 class InviteNewbieRewardItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.$8i = void 0, this.lRo = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityInviteNewbieController.HandleOnRewardClick(this.$8i)
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityInviteNewbieController
+                .HandleOnRewardClick(this.$8i)
         }
     }
     OnRegisterComponent() {
@@ -25,7 +26,8 @@ class InviteNewbieRewardItem extends UiPanelBase_1.UiPanelBase {
         this.$8i = e
     }
     OnStart() {
-        this.GetItem(2)?.SetUIActive(!1)
+        this.GetItem(2)
+            ?.SetUIActive(!1)
     }
     RefreshByDataExternal(e, t) {
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), e, t)

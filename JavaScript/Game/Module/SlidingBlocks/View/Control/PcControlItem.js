@@ -31,7 +31,9 @@ class PcControlItem extends ControlItem_1.ControlItem {
         var t = this.GetButton(0),
             t = (this.ClimbBtnItem = await this.NewButton(t.GetOwner()), this.GetButton(1)),
             e = this.GetButton(2);
-        "MainLine" === ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode ? (t.RootUIComp.SetUIActive(!1), e.RootUIComp.SetUIActive(!1)) : (this.RotateBtnItem = await this.NewButton(t.GetOwner()), this.FallDownBtnItem = await this.NewButton(e.GetOwner()))
+        "MainLine" === ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode ? (t.RootUIComp
+            .SetUIActive(!1), e.RootUIComp.SetUIActive(!1)) : (this.RotateBtnItem = await this.NewButton(t
+            .GetOwner()), this.FallDownBtnItem = await this.NewButton(e.GetOwner()))
     }
 }
 exports.PcControlItem = PcControlItem;

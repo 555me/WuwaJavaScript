@@ -15,10 +15,12 @@ const UE = require("ue"),
     DockyardItemListItem_1 = require("./DockyardItemListItem");
 class DockyardItemListPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Spt = void 0, this.PanelModel = void 0, this.Eec = Transform_1.Transform.Create(), this.cz = Vector_1.Vector.Create(), this.kYl = void 0, this.Iec = void 0, this.Qd_ = !1, this.iU_ = void 0, this.W2e = () => {
-            var t = new DockyardItemListItem_1.DockyardItemListItem;
-            return t.OpenParam = this.PanelModel, t
-        }
+        super(...arguments), this.Spt = void 0, this.PanelModel = void 0, this.Eec = Transform_1.Transform
+            .Create(), this.cz = Vector_1.Vector.Create(), this.kYl = void 0, this.Iec = void 0, this.Qd_ = !1,
+            this.iU_ = void 0, this.W2e = () => {
+                var t = new DockyardItemListItem_1.DockyardItemListItem;
+                return t.OpenParam = this.PanelModel, t
+            }
     }
     OnRegisterComponent() {
         this.PanelModel = this.OpenParam, this.PanelModel.RegisterPanel(this), this.ComponentRegisterInfos = [
@@ -35,7 +37,8 @@ class DockyardItemListPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OYl() {
-        this.Spt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.W2e, !0), await this.RefreshListItem()
+        this.Spt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3)
+            .GetOwner(), this.W2e, !0), await this.RefreshListItem()
     }
     InitTitle() {
         var t = this.GetText(4),
@@ -56,13 +59,16 @@ class DockyardItemListPanel extends UiPanelBase_1.UiPanelBase {
     InitTimeItem() {
         var t = this.GetItem(8),
             i = !StringUtils_1.StringUtils.IsBlank(this.PanelModel.ComponentData.TimeText);
-        t.SetUIActive(i), i && (t = this.GetText(9), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Fishing_CageTime", this.PanelModel.ComponentData.TimeText))
+        t.SetUIActive(i), i && (t = this.GetText(9), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Fishing_CageTime",
+            this.PanelModel.ComponentData.TimeText))
     }
     async OnBeforeStartAsync() {
-        this.iU_ = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(7)), await this.OYl(), this.InitTitle(), this.SetCountText(), this.InitHelpItem(), this.InitTimeItem()
+        this.iU_ = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(7)), await this.OYl(), this.InitTitle(),
+            this.SetCountText(), this.InitHelpItem(), this.InitTimeItem()
     }
     OnStart() {
-        this.Iec = this.GetItem(7), this.Qd_ = this.Iec.bIsUIActive, this.SetDragTipsActive(!1), this.Eec.FromUeTransform(this.Iec.K2_GetComponentToWorld());
+        this.Iec = this.GetItem(7), this.Qd_ = this.Iec.bIsUIActive, this.SetDragTipsActive(!1), this.Eec
+            .FromUeTransform(this.Iec.K2_GetComponentToWorld());
         var t = this.Iec.GetPivot();
         this.kYl = {
             Left: -t.X * this.Iec.Width,
@@ -79,36 +85,49 @@ class DockyardItemListPanel extends UiPanelBase_1.UiPanelBase {
     }
     async RefreshListItem() {
         var t = this.PanelModel.ShowItemList;
-        this.Spt.SetTargetRootComponentActive(0 < t.length), this.GetItem(0)?.SetUIActive(0 === t.length), 0 < t.length && await this.Spt.RefreshByDataAsync(t), this.SetCountText()
+        this.Spt.SetTargetRootComponentActive(0 < t.length), this.GetItem(0)
+            ?.SetUIActive(0 === t.length), 0 < t.length && await this.Spt.RefreshByDataAsync(t), this
+            .SetCountText()
     }
     CheckInViewport() {
         var t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0, !0);
-        return this.cz.Set(t.worldPoint.X, 0, t.worldPoint.Z), this.Eec.FromUeTransform(this.Iec.K2_GetComponentToWorld()), this.Eec.InverseTransformPosition(this.cz, this.cz), !(this.cz.X < this.kYl.Left || this.cz.X > this.kYl.Right || this.cz.Y < this.kYl.Bottom || this.cz.Y > this.kYl.Top)
+        return this.cz.Set(t.worldPoint.X, 0, t.worldPoint.Z), this.Eec.FromUeTransform(this.Iec
+            .K2_GetComponentToWorld()), this.Eec.InverseTransformPosition(this.cz, this.cz), !(this.cz.X <
+            this.kYl.Left || this.cz.X > this.kYl.Right || this.cz.Y < this.kYl.Bottom || this.cz.Y > this
+            .kYl.Top)
     }
     async rU_() {
-        this.iU_.StopSequenceByKey("Hide", !1, !0), this.GetItem(7)?.SetUIActive(!0);
+        this.iU_.StopSequenceByKey("Hide", !1, !0), this.GetItem(7)
+            ?.SetUIActive(!0);
         var t = new CustomPromise_1.CustomPromise;
         await this.iU_.PlaySequenceAsync("Show", t)
     }
     async oU_() {
         this.iU_.StopSequenceByKey("Show", !1, !0);
         var t = new CustomPromise_1.CustomPromise;
-        await this.iU_.PlaySequenceAsync("Hide", t), this.GetItem(7)?.SetUIActive(!1)
+        await this.iU_.PlaySequenceAsync("Hide", t), this.GetItem(7)
+            ?.SetUIActive(!1)
     }
     SetDragTipsActive(t) {
         var i;
-        this.Qd_ !== t && ((this.Qd_ = t) ? this.rU_() : this.oU_(), i = this.PanelModel.ShowItemList, this.GetItem(0)?.SetUIActive(0 === i.length && !t))
+        this.Qd_ !== t && ((this.Qd_ = t) ? this.rU_() : this.oU_(), i = this.PanelModel.ShowItemList, this
+            .GetItem(0)
+            ?.SetUIActive(0 === i.length && !t))
     }
     RefreshListItemStateByIncId(i) {
         var t = this.PanelModel.ShowItemList.findIndex(t => t.IncId === i);
-        0 <= t && this.Spt.UnsafeGetGridProxy(t)?.RefreshToggleState()
+        0 <= t && this.Spt.UnsafeGetGridProxy(t)
+            ?.RefreshToggleState()
     }
     RefreshListItemRedDot(i) {
-        for (let t = 0; t < this.PanelModel.ShowItemList.length; t++) this.PanelModel.ShowItemList[t].ItemId === i && t >= this.Spt.Iei && t <= this.Spt.NCi && this.Spt.UnsafeGetGridProxy(t)?.RefreshRedDot()
+        for (let t = 0; t < this.PanelModel.ShowItemList.length; t++) this.PanelModel.ShowItemList[t].ItemId ===
+            i && t >= this.Spt.Iei && t <= this.Spt.NCi && this.Spt.UnsafeGetGridProxy(t)
+            ?.RefreshRedDot()
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
         var i;
-        return !(this.PanelModel.ShowItemList.length <= 0) && (i = this.Spt.GetGridByDisplayIndex(0)) ? [i, i] : void 0
+        return !(this.PanelModel.ShowItemList.length <= 0) && (i = this.Spt.GetGridByDisplayIndex(0)) ? [i, i] :
+            void 0
     }
 }
 exports.DockyardItemListPanel = DockyardItemListPanel;

@@ -14,7 +14,8 @@ class StringArrayLang {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsStringArrayLang(t, r) {
-        return (r || new StringArrayLang).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new StringArrayLang)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     GetArraystringAt(t) {
         return this.arraystring(t)
@@ -29,7 +30,9 @@ class StringArrayLang {
     }
     arraystringArray() {
         var t = this.J7.__offset(this.z7, 4);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.StringArrayLang = StringArrayLang;

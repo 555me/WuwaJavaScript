@@ -12,10 +12,12 @@ class SlideRailComponent {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsSlideRailComponent(i, t) {
-        return (t || new SlideRailComponent).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new SlideRailComponent)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsSlideRailComponent(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SlideRailComponent).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SlideRailComponent)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     disabled() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class SlideRailComponent {
     }
     exchangeRailConfigs(i, t) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (t || new exchange_slide_rail_config_js_1.ExchangeSlideRailConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * i), this.bb) : void 0
+        return e ? (t || new exchange_slide_rail_config_js_1.ExchangeSlideRailConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * i), this.bb) : void 0
     }
     exchangeRailConfigsLength() {
         var i = this.bb.__offset(this.bb_pos, 10);
@@ -64,7 +67,9 @@ class SlideRailComponent {
         return i.endObject()
     }
     static createSlideRailComponent(i, t, e, n, s) {
-        return SlideRailComponent.startSlideRailComponent(i), SlideRailComponent.addDisabled(i, t), SlideRailComponent.addSlideSpeed(i, e), SlideRailComponent.addRailSplineEntityId(i, n), SlideRailComponent.addExchangeRailConfigs(i, s), SlideRailComponent.endSlideRailComponent(i)
+        return SlideRailComponent.startSlideRailComponent(i), SlideRailComponent.addDisabled(i, t),
+            SlideRailComponent.addSlideSpeed(i, e), SlideRailComponent.addRailSplineEntityId(i, n),
+            SlideRailComponent.addExchangeRailConfigs(i, s), SlideRailComponent.endSlideRailComponent(i)
     }
 }
 exports.SlideRailComponent = SlideRailComponent;

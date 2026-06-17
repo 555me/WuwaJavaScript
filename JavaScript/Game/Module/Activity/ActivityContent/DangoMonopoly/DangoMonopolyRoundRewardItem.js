@@ -8,12 +8,16 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class DangoMonopolyRoundRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.fGt = void 0, this.RewardItem = void 0, this.ClickCallBack = void 0, this.hoc = () => {
-            this.ClickCallBack?.(this.fGt)
-        }
+        super(...arguments), this.fGt = void 0, this.RewardItem = void 0, this.ClickCallBack = void 0, this
+            .hoc = () => {
+                this.ClickCallBack?.(this.fGt)
+            }
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.RewardItem = new SmallItemGrid_1.SmallItemGrid, this.RewardItem.Initialize(this.GetItem(1).GetOwner()), this.RewardItem.BindOnExtendToggleClicked(this.hoc), this.RewardItem.BindOnCanExecuteChange(() => !1)
+        await super.OnBeforeStartAsync(), this.RewardItem = new SmallItemGrid_1.SmallItemGrid, this.RewardItem
+            .Initialize(this.GetItem(1)
+                .GetOwner()), this.RewardItem.BindOnExtendToggleClicked(this.hoc), this.RewardItem
+            .BindOnCanExecuteChange(() => !1)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,9 +28,13 @@ class DangoMonopolyRoundRewardItem extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     Refresh(t) {
-        this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "DangoRoundRewardItem", ["", this.fGt]);
+        this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "DangoRoundRewardItem", [
+            "", this.fGt
+        ]);
         var t = this.fGt.IsReceived,
-            i = (this.GetSprite(0)?.SetUIActive(!1), this.GetSprite(3)?.SetUIActive(t), this.GetText(2)),
+            i = (this.GetSprite(0)
+                ?.SetUIActive(!1), this.GetSprite(3)
+                ?.SetUIActive(t), this.GetText(2)),
             t = (i.SetText(this.fGt.Position.toString()), i.SetChangeColor(t, i.changeColor), {
                 Data: this.fGt,
                 Type: 4,

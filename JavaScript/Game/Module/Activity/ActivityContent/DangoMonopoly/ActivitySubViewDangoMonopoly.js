@@ -11,14 +11,15 @@ const UE = require("ue"),
     DangoMonopolyDefine_1 = require("./DangoMonopolyDefine");
 class ActivitySubViewDangoMonopoly extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this.OnBtnDice = () => {
-            this.ActivityBaseData.OpenViewDiceTask()
-        }, this.Jk_ = () => {
-            this.ActivityBaseData.RequestEnterDangoMonopoly()
-        }, this.$R1 = () => {
-            var e = this.ActivityBaseData.GetExDataRedPointShowState();
-            this.CommonInfoPanel?.SetFunctionRedDotVisible(e)
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this.OnBtnDice =
+        () => {
+                this.ActivityBaseData.OpenViewDiceTask()
+            }, this.Jk_ = () => {
+                this.ActivityBaseData.RequestEnterDangoMonopoly()
+            }, this.$R1 = () => {
+                var e = this.ActivityBaseData.GetExDataRedPointShowState();
+                this.CommonInfoPanel?.SetFunctionRedDotVisible(e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,9 +36,13 @@ class ActivitySubViewDangoMonopoly extends ActivitySubViewBase_1.ActivitySubView
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), this.CommonInfoPanel.SetClickFunc(this.Jk_);
-        var e = this.GetItem(0).GetOwner();
-        await this.CommonInfoPanel.CreateThenShowByActorAsync(e), this.CommonInfoPanel.SetBtnText(DangoMonopolyDefine_1.dangoMonopolyTextKey.ActivityGoTo)
+        await super.OnBeforeStartAsync(), this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1
+            .ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), this
+            .CommonInfoPanel.SetClickFunc(this.Jk_);
+        var e = this.GetItem(0)
+            .GetOwner();
+        await this.CommonInfoPanel.CreateThenShowByActorAsync(e), this.CommonInfoPanel.SetBtnText(
+            DangoMonopolyDefine_1.dangoMonopolyTextKey.ActivityGoTo)
     }
     OnStart() {}
     OnAddEventListener() {
@@ -50,18 +55,28 @@ class ActivitySubViewDangoMonopoly extends ActivitySubViewBase_1.ActivitySubView
         var e = this.ActivityBaseData.IsUnLock(),
             t = this.GetDiceShowState(),
             i = t ? [this.ActivityBaseData.DiceItemId] : [];
-        this.GetItem(5).SetUIActive(e), this.GetItem(6).SetUIActive(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewCurrency, i), e && (t = this.ActivityBaseData.GetCurrentBoardPosition(), i = this.ActivityBaseData.GetTotalRoundNum(), this.GetText(3).SetText(t.toString()), this.GetText(4).SetText("/" + i)), this.$R1(), this.UpdateRoundRewardInfo(), this.UpdateBoardLockRemainTime()
+        this.GetItem(5)
+            .SetUIActive(e), this.GetItem(6)
+            .SetUIActive(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewCurrency,
+            i), e && (t = this.ActivityBaseData.GetCurrentBoardPosition(), i = this.ActivityBaseData
+                .GetTotalRoundNum(), this.GetText(3)
+                .SetText(t.toString()), this.GetText(4)
+                .SetText("/" + i)), this.$R1(), this.UpdateRoundRewardInfo(), this.UpdateBoardLockRemainTime()
     }
     GetDiceShowState() {
         return !!this.ActivityBaseData.IsUnLock() && !this.ActivityBaseData.IsFinishAllRound()
     }
     UpdateRoundRewardInfo() {
         var e;
-        this.ActivityBaseData.IsAllGetRoundReward() && ((e = this.CommonInfoPanel?.GetFunctional())?.SetActivatePanelConditionVisible(!0), e?.SetActivateTextByTextId(DangoMonopolyDefine_1.dangoMonopolyTextKey.AllGetRoundReward))
+        this.ActivityBaseData.IsAllGetRoundReward() && ((e = this.CommonInfoPanel?.GetFunctional())
+            ?.SetActivatePanelConditionVisible(!0), e?.SetActivateTextByTextId(DangoMonopolyDefine_1
+                .dangoMonopolyTextKey.AllGetRoundReward))
     }
     UpdateBoardLockRemainTime() {
         var e;
-        this.ActivityBaseData.IsRunningBoardLock() && ((e = this.CommonInfoPanel?.GetFunctional())?.SetPanelConditionVisible(!0), e?.SetLockTextByText(this.ActivityBaseData.GetBoardRemainTimeStr()))
+        this.ActivityBaseData.IsRunningBoardLock() && ((e = this.CommonInfoPanel?.GetFunctional())
+            ?.SetPanelConditionVisible(!0), e?.SetLockTextByText(this.ActivityBaseData
+                .GetBoardRemainTimeStr()))
     }
     OnTimer() {
         this.UpdateBoardLockRemainTime()

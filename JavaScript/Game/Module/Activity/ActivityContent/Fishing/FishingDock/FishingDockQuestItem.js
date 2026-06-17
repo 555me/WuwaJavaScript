@@ -52,11 +52,14 @@ class FishingDockQuestItem extends UiPanelBase_1.UiPanelBase {
                     break
                 }
         }
-        if (this.GetItem(4).SetUIActive(e), ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust) {
-            const M = ConfigManager_1.ConfigManager.FishingConfig.GetFishingEntrust(ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust);
+        if (this.GetItem(4)
+            .SetUIActive(e), ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust) {
+            const M = ConfigManager_1.ConfigManager.FishingConfig.GetFishingEntrust(ModelManager_1.ModelManager
+                .FishingQuestModel.CurrentTraceEntrust);
             if (M)
                 if (0 === M.EntrustType || 1 === M.EntrustType) {
-                    this.GetVerticalLayout(2).RootUIComp.SetUIActive(!0);
+                    this.GetVerticalLayout(2)
+                        .RootUIComp.SetUIActive(!0);
                     var s, n, o = M.EntrustTarget,
                         g = [],
                         u = M.TargetDesText;
@@ -70,8 +73,11 @@ class FishingDockQuestItem extends UiPanelBase_1.UiPanelBase {
                         g.push(h)
                     }
                     LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), M.Name), this.SO_?.RefreshByData(g)
-                } else 2 === M.EntrustType && this.GetVerticalLayout(2).RootUIComp.SetUIActive(!1)
-        } else LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Fishing_NotTraceEntrust"), this.GetVerticalLayout(2).RootUIComp.SetUIActive(!1)
+                } else 2 === M.EntrustType && this.GetVerticalLayout(2)
+                    .RootUIComp.SetUIActive(!1)
+        } else LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Fishing_NotTraceEntrust"), this
+            .GetVerticalLayout(2)
+            .RootUIComp.SetUIActive(!1)
     }
 }
 exports.FishingDockQuestItem = FishingDockQuestItem;

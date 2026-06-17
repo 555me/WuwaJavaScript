@@ -8,10 +8,12 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
 class WorldMapPeriodicActivityItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.aPi = !1, this.ShowMode = 0, this.krh = !1, this.sMd = void 0, this.YP = () => {
+        super(...arguments), this.aPi = !1, this.ShowMode = 0, this.krh = !1, this.sMd = void 0, this.YP =
+    () => {
             this.sMd?.()
         }, this._am = () => {
-            ModelManager_1.ModelManager.WorldMapModel.ActivityListData[0].OnClickCb(), ModelManager_1.ModelManager.WorldMapModel.UpdateActivityListItemData(!1), this.RefreshRedPoint()
+            ModelManager_1.ModelManager.WorldMapModel.ActivityListData[0].OnClickCb(), ModelManager_1
+                .ModelManager.WorldMapModel.UpdateActivityListItemData(!1), this.RefreshRedPoint()
         }, this.RefreshWorldMapSelfShow = e => {
             0 === e ? this.RefreshView() : this.SetUiActive(!1)
         }, this.SetWorldMapSelfShow = e => {
@@ -47,10 +49,17 @@ class WorldMapPeriodicActivityItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshView() {
         var e = ModelManager_1.ModelManager.WorldMapModel.ActivityListData;
-        0 === e.length ? this.GetRootItem().SetUIActive(!1) : (this.krh ? this.GetRootItem().SetUIActive(!0) : this.GetRootItem().SetUIActive(!1), e = e[0], this.GetText(1).SetText(e.CurrentNum + "/" + e.TotalNum), e = ConfigManager_1.ConfigManager.MapConfig.GetMapPeriodicActivityConfig(e.Id), this.SetSpriteByPath(e.IconPath, this.GetSprite(7), !1), this.RefreshRedPoint())
+        0 === e.length ? this.GetRootItem()
+            .SetUIActive(!1) : (this.krh ? this.GetRootItem()
+                .SetUIActive(!0) : this.GetRootItem()
+                .SetUIActive(!1), e = e[0], this.GetText(1)
+                .SetText(e.CurrentNum + "/" + e.TotalNum), e = ConfigManager_1.ConfigManager.MapConfig
+                .GetMapPeriodicActivityConfig(e.Id), this.SetSpriteByPath(e.IconPath, this.GetSprite(7), !1),
+                this.RefreshRedPoint())
     }
     RefreshRedPoint() {
-        this.GetItem(9).SetUIActive(ModelManager_1.ModelManager.WorldMapModel.ActivityListData.some(e => e.RedPoint))
+        this.GetItem(9)
+            .SetUIActive(ModelManager_1.ModelManager.WorldMapModel.ActivityListData.some(e => e.RedPoint))
     }
 }
 exports.WorldMapPeriodicActivityItem = WorldMapPeriodicActivityItem;

@@ -40,7 +40,8 @@ class VillageInfrBuildBottomPanel extends UiPanelBase_1.UiPanelBase {
         this.tJl = t.SelectType, this.r_u = t.SelectId, this.P7C = t.IsDelivery
     }
     async i3e() {
-        await this.e0t.CreateThenShowByActorAsync(this.GetButton(8).GetOwner())
+        await this.e0t.CreateThenShowByActorAsync(this.GetButton(8)
+            .GetOwner())
     }
     OnStart() {
         this.Refresh()
@@ -49,30 +50,62 @@ class VillageInfrBuildBottomPanel extends UiPanelBase_1.UiPanelBase {
         t && (this.OpenParam = t, this.tPf()), this.pmt(), this.Nqe(), this.ew1(), this.U7C(), this.ZGe()
     }
     pmt() {
-        2 !== this.tJl ? this.GetItem(0).SetUIActive(!1) : (this.GetItem(0).SetUIActive(!0), this.GetText(1).ShowTextNew(this.A7C().Name))
+        2 !== this.tJl ? this.GetItem(0)
+            .SetUIActive(!1) : (this.GetItem(0)
+                .SetUIActive(!0), this.GetText(1)
+                .ShowTextNew(this.A7C()
+                    .Name))
     }
     Nqe() {
         var t, e, i;
-        2 === this.tJl ? this.r_u >= ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrMaxLevel() ? this.GetItem(3).SetUIActive(!1) : (this.GetItem(3).SetUIActive(!0), [i, t] = [...this.A7C().Requirement.entries()][0], e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(i), i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i), this.SetTextureByPath(e.Icon, this.GetTexture(4)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "VillageInfr_Village_Quantityprops", i, t)) : !(e = ModelManager_1.ModelManager.VillageInfrModel).GetTreeIsUnlock(this.r_u) || e.GetTreeIsComplete(this.r_u) ? this.GetItem(3).SetUIActive(!1) : (this.GetItem(3).SetUIActive(!0), [i, t] = [...this.PLr().Requirement.entries()][0], e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(i), i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i), this.SetTextureByPath(e.Icon, this.GetTexture(4)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "VillageInfr_Village_Quantityprops", i, t))
+        2 === this.tJl ? this.r_u >= ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrMaxLevel() ? this
+            .GetItem(3)
+            .SetUIActive(!1) : (this.GetItem(3)
+                .SetUIActive(!0), [i, t] = [...this.A7C()
+                    .Requirement.entries()
+                ][0], e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(i), i = ModelManager_1.ModelManager
+                .InventoryModel.GetItemCountByConfigId(i), this.SetTextureByPath(e.Icon, this.GetTexture(4)),
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "VillageInfr_Village_Quantityprops", i, t)
+                ) : !(e = ModelManager_1.ModelManager.VillageInfrModel)
+            .GetTreeIsUnlock(this.r_u) || e.GetTreeIsComplete(this.r_u) ? this.GetItem(3)
+            .SetUIActive(!1) : (this.GetItem(3)
+                .SetUIActive(!0), [i, t] = [...this.PLr()
+                    .Requirement.entries()
+                ][0], e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(i), i = ModelManager_1.ModelManager
+                .InventoryModel.GetItemCountByConfigId(i), this.SetTextureByPath(e.Icon, this.GetTexture(4)),
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "VillageInfr_Village_Quantityprops", i, t))
     }
     ew1() {
-        2 === this.tJl ? this.GetItem(6).SetUIActive(this.r_u >= ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrMaxLevel()) : this.GetItem(6).SetUIActive(!1)
+        2 === this.tJl ? this.GetItem(6)
+            .SetUIActive(this.r_u >= ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrMaxLevel()) : this
+            .GetItem(6)
+            .SetUIActive(!1)
     }
     U7C() {
         var t;
-        2 === this.tJl ? this.GetItem(7).SetUIActive(!1) : (t = ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(this.r_u), this.GetItem(7).SetUIActive(t?.Status === Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete))
+        2 === this.tJl ? this.GetItem(7)
+            .SetUIActive(!1) : (t = ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(this.r_u), this
+                .GetItem(7)
+                .SetUIActive(t?.Status === Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete))
     }
     ZGe() {
         2 === this.tJl ? this.D7C() : this.x7C()
     }
     D7C() {
         var t = ModelManager_1.ModelManager.VillageInfrModel.GetCanVillageLevelUp();
-        this.e0t.SetRedDotVisible(t), this.e0t.SetEnableClick(!0), this.P7C ? t ? this.e0t.SetShowText("VillageInfr_Tree_Achieve") : (this.e0t.SetShowText("VillageInfr_Tree_InsufficientItem"), this.e0t.SetEnableClick(!1)) : this.e0t.SetShowText("VillageInfr_Village_Go")
+        this.e0t.SetRedDotVisible(t), this.e0t.SetEnableClick(!0), this.P7C ? t ? this.e0t.SetShowText(
+            "VillageInfr_Tree_Achieve") : (this.e0t.SetShowText("VillageInfr_Tree_InsufficientItem"), this
+            .e0t.SetEnableClick(!1)) : this.e0t.SetShowText("VillageInfr_Village_Go")
     }
     x7C() {
         var t = ModelManager_1.ModelManager.VillageInfrModel,
             e = t.GetTreeData(this.r_u);
-        this.e0t.SetRedDotVisible(t.GetCanTreeLevelUp(this.r_u)), this.e0t.SetEnableClick(!0), t.GetTreeIsUnlock(this.r_u) ? t.GetCanTreeLevelUp(this.r_u) ? this.P7C ? (this.e0t.SetShowText("VillageInfr_Tree_Achieve"), this.e0t.SetEnableClick(e?.Status !== Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete)) : this.e0t.SetShowText("VillageInfr_Tree_Tobuilt") : this.P7C ? (this.e0t.SetShowText("VillageInfr_Tree_InsufficientItem"), this.e0t.SetEnableClick(!1)) : this.e0t.SetShowText("VillageInfr_Tree_Tobuilt") : this.e0t.SetShowText("VillageInfr_Tree_Locking")
+        this.e0t.SetRedDotVisible(t.GetCanTreeLevelUp(this.r_u)), this.e0t.SetEnableClick(!0), t
+            .GetTreeIsUnlock(this.r_u) ? t.GetCanTreeLevelUp(this.r_u) ? this.P7C ? (this.e0t.SetShowText(
+                "VillageInfr_Tree_Achieve"), this.e0t.SetEnableClick(e?.Status !== Protocol_1.Aki.Protocol
+                .d8C.Proto_InfrV2StatusComplete)) : this.e0t.SetShowText("VillageInfr_Tree_Tobuilt") : this
+            .P7C ? (this.e0t.SetShowText("VillageInfr_Tree_InsufficientItem"), this.e0t.SetEnableClick(!1)) :
+            this.e0t.SetShowText("VillageInfr_Tree_Tobuilt") : this.e0t.SetShowText("VillageInfr_Tree_Locking")
     }
     SetBottomBtnClickCb(t) {
         this.e0t.SetFunction(t)

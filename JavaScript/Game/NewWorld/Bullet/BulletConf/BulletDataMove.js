@@ -6,7 +6,11 @@ const Rotator_1 = require("../../../../Core/Utils/Math/Rotator"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector");
 class BulletDataMove {
     constructor(t) {
-        this.B8o = void 0, this.b8o = void 0, this.q8o = void 0, this.G8o = void 0, this.N8o = void 0, this.O8o = void 0, this.k8o = void 0, this.F8o = void 0, this.V8o = void 0, this.H8o = void 0, this.j8o = void 0, this.W8o = !1, this.K8o = void 0, this.Q8o = void 0, this.X8o = void 0, this.$8o = void 0, this.Y8o = void 0, this.J8o = void 0, this.z8o = void 0, this.Z8o = void 0, this.e9o = void 0, this.t9o = void 0, this.i9o = void 0, this.o9o = void 0, this.r9o = void 0, this.Pe = t
+        this.B8o = void 0, this.b8o = void 0, this.q8o = void 0, this.G8o = void 0, this.N8o = void 0, this.O8o =
+            void 0, this.k8o = void 0, this.F8o = void 0, this.V8o = void 0, this.H8o = void 0, this.j8o = void 0,
+            this.W8o = !1, this.K8o = void 0, this.Q8o = void 0, this.X8o = void 0, this.$8o = void 0, this.Y8o =
+            void 0, this.J8o = void 0, this.z8o = void 0, this.Z8o = void 0, this.e9o = void 0, this.t9o = void 0,
+            this.i9o = void 0, this.o9o = void 0, this.r9o = void 0, this.Pe = t
     }
     get InitVelocityDirStandard() {
         return void 0 === this.B8o && (this.B8o = this.Pe.出生初速度方向基准), this.B8o
@@ -105,7 +109,9 @@ class BulletDataMove {
     }
     Preload() {
         this.InitVelocityDirStandard;
-        return this.InitVelocityDirParam, this.InitVelocityRot, this.FollowType, this.Speed, this.SpeedCurve, this.TrackParams, this.TrackCurves, this.TrackTarget, this.Trajectory, this.BoneName, this.SkeletonComponentName, !0
+        return this.InitVelocityDirParam, this.InitVelocityRot, this.FollowType, this.Speed, this.SpeedCurve, this
+            .TrackParams, this.TrackCurves, this.TrackTarget, this.Trajectory, this.BoneName, this
+            .SkeletonComponentName, !0
     }
 }
 exports.BulletDataMove = BulletDataMove;

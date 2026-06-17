@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCompareFishingBoatState = void 0;
 class FbCompareFishingBoatState {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Yzl = !1, this.zzl = !1, this._1_ = !1, this.c1_ = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Yzl = !1, this.zzl = !1, this._1_ = !1, this
+            .c1_ = 0
     }
     static Create(t) {
         if (t) return new FbCompareFishingBoatState(t)

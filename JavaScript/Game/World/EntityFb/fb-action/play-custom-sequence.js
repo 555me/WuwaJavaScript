@@ -11,10 +11,12 @@ class PlayCustomSequence {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPlayCustomSequence(t, e) {
-        return (e || new PlayCustomSequence).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PlayCustomSequence)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPlayCustomSequence(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PlayCustomSequence).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PlayCustomSequence)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     customSeqId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class PlayCustomSequence {
     }
     whoIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     resetCamera() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -60,7 +64,9 @@ class PlayCustomSequence {
         return t.endObject()
     }
     static createPlayCustomSequence(t, e, s, r) {
-        return PlayCustomSequence.startPlayCustomSequence(t), PlayCustomSequence.addCustomSeqId(t, e), PlayCustomSequence.addWhoIds(t, s), PlayCustomSequence.addResetCamera(t, r), PlayCustomSequence.endPlayCustomSequence(t)
+        return PlayCustomSequence.startPlayCustomSequence(t), PlayCustomSequence.addCustomSeqId(t, e),
+            PlayCustomSequence.addWhoIds(t, s), PlayCustomSequence.addResetCamera(t, r), PlayCustomSequence
+            .endPlayCustomSequence(t)
     }
 }
 exports.PlayCustomSequence = PlayCustomSequence;

@@ -11,8 +11,13 @@ const TickSystem_1 = require("../../../../Core/Tick/TickSystem"),
 class ShipTowerAutoLeftTeamComponent extends HotKeyComponent_1.HotKeyComponent {
     constructor() {
         super(...arguments), this.LDe = TickSystem_1.TickSystem.InvalidId, this.J_ = e => {
-            var i, t = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener();
-            t && (i = (t = t.GetNavigationGroup()).NextGroupName, UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle().GetActiveNavigationGroupByNameCheckAll(i)?.ActiveListenerList[0]?.PanelConfig) && (UiNavigationNewController_1.UiNavigationNewController.JumpNavigationGroupByName(t.GroupName, i), this.TKl())
+            var i, t = ControllerHolder_1.ControllerHolder.UiNavigationNewController
+                .GetCurrentNavigationFocusListener();
+            t && (i = (t = t.GetNavigationGroup())
+                .NextGroupName, UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle()
+                .GetActiveNavigationGroupByNameCheckAll(i)
+                ?.ActiveListenerList[0]?.PanelConfig) && (UiNavigationNewController_1
+                .UiNavigationNewController.JumpNavigationGroupByName(t.GroupName, i), this.TKl())
         }
     }
     OnPress(e) {
@@ -22,10 +27,13 @@ class ShipTowerAutoLeftTeamComponent extends HotKeyComponent_1.HotKeyComponent {
         this.TKl()
     }
     IKl() {
-        this.LDe === TickSystem_1.TickSystem.InvalidId && (this.LDe = TickSystem_1.TickSystem.Add(this.J_, "NavigationDraggableComponent", 0, !0, void 0, !0).Id)
+        this.LDe === TickSystem_1.TickSystem.InvalidId && (this.LDe = TickSystem_1.TickSystem.Add(this.J_,
+                "NavigationDraggableComponent", 0, !0, void 0, !0)
+            .Id)
     }
     TKl() {
-        this.LDe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.LDe), this.LDe = TickSystem_1.TickSystem.InvalidId)
+        this.LDe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.LDe), this.LDe =
+            TickSystem_1.TickSystem.InvalidId)
     }
     OnRefreshSelfHotKeyState(i) {
         var t = this.GetBindButtonTag();
@@ -33,7 +41,8 @@ class ShipTowerAutoLeftTeamComponent extends HotKeyComponent_1.HotKeyComponent {
             i = i.GetFocusListener();
             if (i)
                 if (this.IsLinkListener(i.GetOwner())) {
-                    let e = UiNavigationNewController_1.UiNavigationNewController.GetFocusListenerInsideListenerByTag(i, t);
+                    let e = UiNavigationNewController_1.UiNavigationNewController
+                        .GetFocusListenerInsideListenerByTag(i, t);
                     e = e || i.GetChildListenerByTag(t), this.SetVisibleMode(2, e?.IsListenerActive() ?? !1)
                 } else this.SetVisibleMode(2, !1);
             else this.SetVisibleMode(2, !1)

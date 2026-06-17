@@ -10,7 +10,11 @@ class ChangeCardOperation extends NpcAiOperation_1.NpcAiOperation {
         super(), this.Info = e
     }
     async ExecuteAiOperation(e) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "测试代码，执行交互卡牌操作", ["交换索引", [this.Info.dC1, this.Info.mC1]]), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.ExchangeBattleCard(this.Info.dC1, this.Info.mC1), await e.OpponentArea.FunctionalArea.TryChangeCard(this.Info.dC1, this.Info.mC1)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "测试代码，执行交互卡牌操作", ["交换索引", [this.Info.dC1,
+            this.Info.mC1
+        ]]), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.ExchangeBattleCard(this.Info
+            .dC1, this.Info.mC1), await e.OpponentArea.FunctionalArea.TryChangeCard(this.Info.dC1, this.Info
+            .mC1)
     }
 }
 exports.ChangeCardOperation = ChangeCardOperation;

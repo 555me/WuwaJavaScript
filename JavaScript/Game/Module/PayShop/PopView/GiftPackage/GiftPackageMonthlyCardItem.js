@@ -11,7 +11,8 @@ const UE = require("ue"),
     GiftPackageItem_1 = require("./GiftPackageItem");
 class GiftPackageMonthlyCardItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, a) {
-        super(), this.u4i = void 0, this.eFi = void 0, this.c4i = e, this.CreateThenShowByResourceIdAsync("UiItem_GiftPackageMonthlyCard", a)
+        super(), this.u4i = void 0, this.eFi = void 0, this.c4i = e, this.CreateThenShowByResourceIdAsync(
+            "UiItem_GiftPackageMonthlyCard", a)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,7 +23,10 @@ class GiftPackageMonthlyCardItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.u4i = new GiftPackageItem_1.GiftPackageItem, this.u4i.Initialize(this.GetItem(0)), this.u4i.SetBelongViewName("GiftPackageDetailsView"), this.eFi = new GiftPackageItem_1.GiftPackageItem, this.eFi.Initialize(this.GetItem(1)), this.u4i.SetBelongViewName("GiftPackageDetailsView"), this.InitDailyRewardItem(), this.Refresh(), this.BV_()
+        this.u4i = new GiftPackageItem_1.GiftPackageItem, this.u4i.Initialize(this.GetItem(0)), this.u4i
+            .SetBelongViewName("GiftPackageDetailsView"), this.eFi = new GiftPackageItem_1.GiftPackageItem, this
+            .eFi.Initialize(this.GetItem(1)), this.u4i.SetBelongViewName("GiftPackageDetailsView"), this
+            .InitDailyRewardItem(), this.Refresh(), this.BV_()
     }
     InitDailyRewardItem() {
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("MonthCardDailyItemId"),
@@ -34,10 +38,12 @@ class GiftPackageMonthlyCardItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var e;
-        this.InAsyncLoading() || (e = ConfigManager_1.ConfigManager.MonthCardConfig.GetConfig(this.c4i), this.u4i.UpdateItem(e.ItemId, e.Count))
+        this.InAsyncLoading() || (e = ConfigManager_1.ConfigManager.MonthCardConfig.GetConfig(this.c4i), this
+            .u4i.UpdateItem(e.ItemId, e.Count))
     }
     BV_() {
-        var e = ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(PayShopDefine_1.MONTH_CARD_SHOP_ID),
+        var e = ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(PayShopDefine_1
+            .MONTH_CARD_SHOP_ID),
             a = e.HasCloudGameInfo(),
             t = this.GetText(3);
         t.SetUIActive(a), a && t.SetText(e.GetCloudGameDesc())

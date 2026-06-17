@@ -13,7 +13,8 @@ class OperationPreferencesView extends UiViewBase_1.UiViewBase {
             this.CloseMe()
         }, this.wrh = e => {
             e = 1 === e;
-            LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.GamepadOperationPreferences, e)
+            LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey
+                .GamepadOperationPreferences, e)
         }
     }
     OnRegisterComponent() {
@@ -27,7 +28,8 @@ class OperationPreferencesView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = ModelManager_1.ModelManager.MenuModel?.GetGamepadOperationPreferences() ? 1 : 0;
-        this.GetExtendToggle(1)?.SetToggleState(e, !1)
+        this.GetExtendToggle(1)
+            ?.SetToggleState(e, !1)
     }
 }
 exports.OperationPreferencesView = OperationPreferencesView;

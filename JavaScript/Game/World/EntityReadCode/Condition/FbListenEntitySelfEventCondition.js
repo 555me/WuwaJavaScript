@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbListenEntitySelfEventCondition = void 0;
 class FbListenEntitySelfEventCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.lmh = !1, this._mh = void 0, this.TJh = !1, this.bJh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.lmh = !1, this._mh = void 0, this.TJh = !1,
+            this.bJh = !1
     }
     static Create(t) {
         if (t) return new FbListenEntitySelfEventCondition(t)

@@ -12,10 +12,12 @@ class SetAreaTimeState {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSetAreaTimeState(e, t) {
-        return (t || new SetAreaTimeState).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SetAreaTimeState)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSetAreaTimeState(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetAreaTimeState).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetAreaTimeState)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     setAreaTimeConfigType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class SetAreaTimeState {
         return e.endObject()
     }
     static createSetAreaTimeState(e, t, i) {
-        return SetAreaTimeState.startSetAreaTimeState(e), SetAreaTimeState.addSetAreaTimeConfigType(e, t), SetAreaTimeState.addSetAreaTimeConfig(e, i), SetAreaTimeState.endSetAreaTimeState(e)
+        return SetAreaTimeState.startSetAreaTimeState(e), SetAreaTimeState.addSetAreaTimeConfigType(e, t),
+            SetAreaTimeState.addSetAreaTimeConfig(e, i), SetAreaTimeState.endSetAreaTimeState(e)
     }
 }
 exports.SetAreaTimeState = SetAreaTimeState;

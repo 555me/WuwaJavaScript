@@ -10,7 +10,8 @@ class DiscardCardOperation extends NpcAiOperation_1.NpcAiOperation {
     }
     async ExecuteAiOperation(e) {
         var r = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData;
-        r.RefreshHandCardNum(this.Info.Hg1, !1), await e.OpponentArea.HandArea.DiscardCard(this.Info.eG1), r.RefreshCardLibraryNum(this.Info.aE1)
+        r.RefreshHandCardNum(this.Info.Hg1, !1), await e.OpponentArea.HandArea.DiscardCard(this.Info.eG1), r
+            .RefreshCardLibraryNum(this.Info.aE1)
     }
 }
 exports.DiscardCardOperation = DiscardCardOperation;

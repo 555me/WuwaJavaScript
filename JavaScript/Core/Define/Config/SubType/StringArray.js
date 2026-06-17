@@ -14,7 +14,8 @@ class StringArray {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsStringArray(t, r) {
-        return (r || new StringArray).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new StringArray)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     GetArraystringAt(t) {
         return this.arraystring(t)
@@ -22,7 +23,8 @@ class StringArray {
     arraystring(t, r) {
         var s = this.J7.__offset(this.z7, 4),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, r) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     arraystringLength() {
         var t = this.J7.__offset(this.z7, 4);

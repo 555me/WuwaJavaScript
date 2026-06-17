@@ -22,18 +22,27 @@ class WeeklyRogueSelectArtifactView extends UiViewBase_1.UiViewBase {
                     UiManager_1.UiManager.ResetToBattleView()
                 },
                 t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(278);
-            t.FunctionMap.set(1, e), t.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
+            t.FunctionMap.set(1, e), t.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder
+                .ConfirmBoxController.ShowConfirmBoxNew(t)
         }, this.tV_ = () => {
             var e = new WeeklyRogueArtifactItem_1.WeeklyRogueArtifactItem;
             return e.OnSelectedChange = this.ELt, e
         }, this.ELt = e => {
-            void 0 === e ? (this.lV_?.DeselectCurrentGridProxy(), this.GetButton(3).SetSelfInteractive(!1)) : (this.lV_?.SelectGridProxy(e), this.GetButton(3).SetSelfInteractive(!0))
+            void 0 === e ? (this.lV_?.DeselectCurrentGridProxy(), this.GetButton(3)
+                .SetSelfInteractive(!1)) : (this.lV_?.SelectGridProxy(e), this.GetButton(3)
+                .SetSelfInteractive(!0))
         }, this.ilo = () => {
-            UiLayer_1.UiLayer.SetShowMaskLayer("WeeklyRogueSelectArtifactView.SelectArtifactRequest", !0), WeeklyRogueController_1.WeeklyRogueController.Instance?.SelectArtifactRequest().then(e => {
-                e && (e = ModelManager_1.ModelManager.WeeklyRogueModel.SelectRoleIdList, WeeklyRogueController_1.WeeklyRogueController.Instance?.RogueWeeklyStartRequest(e))
-            }).finally(() => {
-                UiLayer_1.UiLayer.SetShowMaskLayer("WeeklyRogueSelectArtifactView.SelectArtifactRequest", !1)
-            })
+            UiLayer_1.UiLayer.SetShowMaskLayer("WeeklyRogueSelectArtifactView.SelectArtifactRequest", !0),
+                WeeklyRogueController_1.WeeklyRogueController.Instance?.SelectArtifactRequest()
+                .then(e => {
+                    e && (e = ModelManager_1.ModelManager.WeeklyRogueModel.SelectRoleIdList,
+                        WeeklyRogueController_1.WeeklyRogueController.Instance
+                        ?.RogueWeeklyStartRequest(e))
+                })
+                .finally(() => {
+                    UiLayer_1.UiLayer.SetShowMaskLayer(
+                        "WeeklyRogueSelectArtifactView.SelectArtifactRequest", !1)
+                })
         }, this.tlo = () => {
             this.CloseMe()
         }
@@ -50,7 +59,11 @@ class WeeklyRogueSelectArtifactView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        this.lV_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.tV_), this.lqe = new WeeklyRogueCaptionItem_1.WeeklyRogueCaptionItem(!1), this.lqe.SetCloseCallBack(this.tlo), await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lV_.RefreshByDataAsync(e)]), this.GetButton(3).SetSelfInteractive(!1)
+        this.lV_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.tV_), this.lqe =
+            new WeeklyRogueCaptionItem_1.WeeklyRogueCaptionItem(!1), this.lqe.SetCloseCallBack(this.tlo),
+            await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.lV_.RefreshByDataAsync(e)]), this.GetButton(3)
+            .SetSelfInteractive(!1)
     }
     OnBeforeShow() {
         this.lV_.PlayGridAnim()

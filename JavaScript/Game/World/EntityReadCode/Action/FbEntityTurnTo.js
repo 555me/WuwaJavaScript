@@ -15,7 +15,10 @@ class FbEntityTurnTo {
     }
     get Target() {
         var t, r;
-        return !this.ldh && (this.ldh = !0, t = this.FbDataInternal.targetType(), r = UnionActorTurnToDataHelper_1.UnionActorTurnToDataHelper.GetUnionActorTurnToDataObject(t)) && (this.NHo = UnionActorTurnToDataHelper_1.UnionActorTurnToDataHelper.ReadUnionActorTurnToData(t, this.FbDataInternal.target(r))), this.NHo
+        return !this.ldh && (this.ldh = !0, t = this.FbDataInternal.targetType(), r = UnionActorTurnToDataHelper_1
+            .UnionActorTurnToDataHelper.GetUnionActorTurnToDataObject(t)) && (this.NHo =
+            UnionActorTurnToDataHelper_1.UnionActorTurnToDataHelper.ReadUnionActorTurnToData(t, this
+                .FbDataInternal.target(r))), this.NHo
     }
 }
 exports.FbEntityTurnTo = FbEntityTurnTo;

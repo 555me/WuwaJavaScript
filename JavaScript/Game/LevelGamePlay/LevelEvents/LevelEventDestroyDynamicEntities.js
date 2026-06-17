@@ -18,9 +18,10 @@ class LevelEventDestroyDynamicEntities extends LevelGeneralBase_1.LevelEventBase
             this.ulp = 0, this.clp = !0;
             for (const i of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) {
                 var s = i.Entity;
-                s && s?.GetComponent(48) && (this.ulp++, EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.VisionSummonEndByAction, () => {
-                    this.ulp--, this.dlp()
-                }))
+                s && s?.GetComponent(48) && (this.ulp++, EventSystem_1.EventSystem.EmitWithTarget(s,
+                    EventDefine_1.EEventName.VisionSummonEndByAction, () => {
+                        this.ulp--, this.dlp()
+                    }))
             }
             this.clp = !1, this.dlp()
         }

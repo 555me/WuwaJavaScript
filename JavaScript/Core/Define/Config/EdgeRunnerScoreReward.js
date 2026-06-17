@@ -25,7 +25,8 @@ class EdgeRunnerScoreReward {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsEdgeRunnerScoreReward(t, r) {
-        return (r || new EdgeRunnerScoreReward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new EdgeRunnerScoreReward)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

@@ -11,8 +11,13 @@ class SettingCardOperation extends NpcAiOperation_1.NpcAiOperation {
     }
     async ExecuteAiOperation(e) {
         var r = this.Info.cC1.Gg1,
-            t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行设置卡牌操作", ["放置索引", r.Qg1], ["CardId", r.$g1]), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData);
-        t.RefreshHandCardNum(this.Info.ZM1, !1), t.SetBattleCardData(this.Info.cC1), await Promise.all([e.OpponentArea.FunctionalArea.TrySettingCard(r.$g1, r.Qg1), e.OpponentArea.HandArea.RefreshHandCardNum(this.Info.ZM1)])
+            t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行设置卡牌操作", ["放置索引", r.Qg1], [
+                "CardId", r.$g1
+            ]), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData);
+        t.RefreshHandCardNum(this.Info.ZM1, !1), t.SetBattleCardData(this.Info.cC1), await Promise.all([e
+            .OpponentArea.FunctionalArea.TrySettingCard(r.$g1, r.Qg1), e.OpponentArea.HandArea
+            .RefreshHandCardNum(this.Info.ZM1)
+        ])
     }
 }
 exports.SettingCardOperation = SettingCardOperation;

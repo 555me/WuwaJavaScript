@@ -15,31 +15,40 @@ class DrinksParam {
         return GameUtils_1.GameUtils.ConvertToArray(this.maincolorpaletteLength(), this.maincolorpalette, this)
     }
     get WaterHighProcessMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.waterhighprocessmapLength(), this.waterhighprocessmapKey, this.waterhighprocessmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.waterhighprocessmapLength(), this.waterhighprocessmapKey,
+            this.waterhighprocessmapValue, this)
     }
     waterhighprocessmapKey(t) {
-        return this.waterhighprocessmap(t)?.key()
+        return this.waterhighprocessmap(t)
+            ?.key()
     }
     waterhighprocessmapValue(t) {
-        return this.waterhighprocessmap(t)?.value()
+        return this.waterhighprocessmap(t)
+            ?.value()
     }
     get WaterMaskCenterOffsetMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.watermaskcenteroffsetmapLength(), this.watermaskcenteroffsetmapKey, this.watermaskcenteroffsetmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.watermaskcenteroffsetmapLength(), this
+            .watermaskcenteroffsetmapKey, this.watermaskcenteroffsetmapValue, this)
     }
     watermaskcenteroffsetmapKey(t) {
-        return this.watermaskcenteroffsetmap(t)?.key()
+        return this.watermaskcenteroffsetmap(t)
+            ?.key()
     }
     watermaskcenteroffsetmapValue(t) {
-        return this.watermaskcenteroffsetmap(t)?.value()
+        return this.watermaskcenteroffsetmap(t)
+            ?.value()
     }
     get WaterMaskWidthMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.watermaskwidthmapLength(), this.watermaskwidthmapKey, this.watermaskwidthmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.watermaskwidthmapLength(), this.watermaskwidthmapKey, this
+            .watermaskwidthmapValue, this)
     }
     watermaskwidthmapKey(t) {
-        return this.watermaskwidthmap(t)?.key()
+        return this.watermaskwidthmap(t)
+            ?.key()
     }
     watermaskwidthmapValue(t) {
-        return this.watermaskwidthmap(t)?.value()
+        return this.watermaskwidthmap(t)
+            ?.value()
     }
     get WaterLineColor() {
         return GameUtils_1.GameUtils.ConvertToArray(this.waterlinecolorLength(), this.waterlinecolor, this)
@@ -99,7 +108,8 @@ class DrinksParam {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsDrinksParam(t, r) {
-        return (r || new DrinksParam).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new DrinksParam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -118,14 +128,17 @@ class DrinksParam {
     }
     maincolorpaletteArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWaterhighprocessmapAt(t, r) {
         return this.waterhighprocessmap(t)
     }
     waterhighprocessmap(t, r) {
         var i = this.J7.__offset(this.z7, 8);
-        return i ? (r || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     waterhighprocessmapLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -136,7 +149,8 @@ class DrinksParam {
     }
     watermaskcenteroffsetmap(t, r) {
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (r || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     watermaskcenteroffsetmapLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -147,7 +161,8 @@ class DrinksParam {
     }
     watermaskwidthmap(t, r) {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (r || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     watermaskwidthmapLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -166,7 +181,9 @@ class DrinksParam {
     }
     waterlinecolorArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWatercolorhighAt(t) {
         return this.watercolorhigh(t)
@@ -181,7 +198,9 @@ class DrinksParam {
     }
     watercolorhighArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWatercolormiddleAt(t) {
         return this.watercolormiddle(t)
@@ -196,7 +215,9 @@ class DrinksParam {
     }
     watercolormiddleArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWatercolordownAt(t) {
         return this.watercolordown(t)
@@ -211,7 +232,9 @@ class DrinksParam {
     }
     watercolordownArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUpcoloraddAt(t) {
         return this.upcoloradd(t)
@@ -226,7 +249,9 @@ class DrinksParam {
     }
     upcoloraddArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUplightcolorAt(t) {
         return this.uplightcolor(t)
@@ -241,7 +266,9 @@ class DrinksParam {
     }
     uplightcolorArray() {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     colormidhighprocess() {
         var t = this.J7.__offset(this.z7, 26);
@@ -284,7 +311,9 @@ class DrinksParam {
     }
     fresnelcoloraddArray() {
         var t = this.J7.__offset(this.z7, 40);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     fresnelrangewater() {
         var t = this.J7.__offset(this.z7, 42);

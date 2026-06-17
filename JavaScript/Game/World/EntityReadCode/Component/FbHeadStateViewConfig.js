@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbHeadStateViewConfig = void 0;
 class FbHeadStateViewConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.uUh = !1, this.dUh = void 0, this.mUh = !1, this.CUh = 0, this.gUh = !1, this.fUh = 0, this.pUh = !1, this.vUh = void 0
+        this.FbDataInternal = t, this.uUh = !1, this.dUh = void 0, this.mUh = !1, this.CUh = 0, this.gUh = !1, this
+            .fUh = 0, this.pUh = !1, this.vUh = void 0
     }
     static Create(t) {
         if (t) return new FbHeadStateViewConfig(t)

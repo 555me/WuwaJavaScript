@@ -11,10 +11,12 @@ class TeleportSceneEffect {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsTeleportSceneEffect(e, t) {
-        return (t || new TeleportSceneEffect).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new TeleportSceneEffect)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsTeleportSceneEffect(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TeleportSceneEffect).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TeleportSceneEffect)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     worldEffectPath(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class TeleportSceneEffect {
         return e.endObject()
     }
     static createTeleportSceneEffect(e, t, r) {
-        return TeleportSceneEffect.startTeleportSceneEffect(e), TeleportSceneEffect.addWorldEffectPath(e, t), TeleportSceneEffect.addScreenEffectPath(e, r), TeleportSceneEffect.endTeleportSceneEffect(e)
+        return TeleportSceneEffect.startTeleportSceneEffect(e), TeleportSceneEffect.addWorldEffectPath(e, t),
+            TeleportSceneEffect.addScreenEffectPath(e, r), TeleportSceneEffect.endTeleportSceneEffect(e)
     }
 }
 exports.TeleportSceneEffect = TeleportSceneEffect;

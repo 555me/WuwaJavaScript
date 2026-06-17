@@ -17,7 +17,8 @@ class ActivityNewPlayerSupportRewardRoleItem extends GridProxyAbstract_1.GridPro
         var e = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(e),
             i = e.ParentId,
             o = this.GetTexture(0),
-            s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i).Card,
+            s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i)
+            .Card,
             s = (this.SetRoleIcon(s, o, i), RoleUtils_1.RoleUtils.GetTrialRoleLabelIconByType(e.Type)),
             o = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s);
         this.SetSpriteByPath(o, this.GetSprite(1), !1)

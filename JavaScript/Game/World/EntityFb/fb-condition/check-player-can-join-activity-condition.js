@@ -12,10 +12,13 @@ class CheckPlayerCanJoinActivityCondition {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCheckPlayerCanJoinActivityCondition(i, t) {
-        return (t || new CheckPlayerCanJoinActivityCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CheckPlayerCanJoinActivityCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCheckPlayerCanJoinActivityCondition(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckPlayerCanJoinActivityCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new CheckPlayerCanJoinActivityCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class CheckPlayerCanJoinActivityCondition {
     }
     configType() {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? this.bb.readUint8(this.bb_pos + i) : union_check_player_can_join_activity_js_1.UnionCheckPlayerCanJoinActivity.NONE
+        return i ? this.bb.readUint8(this.bb_pos + i) : union_check_player_can_join_activity_js_1
+            .UnionCheckPlayerCanJoinActivity.NONE
     }
     config(i) {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +49,10 @@ class CheckPlayerCanJoinActivityCondition {
         return i.endObject()
     }
     static createCheckPlayerCanJoinActivityCondition(i, t, n, e) {
-        return CheckPlayerCanJoinActivityCondition.startCheckPlayerCanJoinActivityCondition(i), CheckPlayerCanJoinActivityCondition.addType(i, t), CheckPlayerCanJoinActivityCondition.addConfigType(i, n), CheckPlayerCanJoinActivityCondition.addConfig(i, e), CheckPlayerCanJoinActivityCondition.endCheckPlayerCanJoinActivityCondition(i)
+        return CheckPlayerCanJoinActivityCondition.startCheckPlayerCanJoinActivityCondition(i),
+            CheckPlayerCanJoinActivityCondition.addType(i, t), CheckPlayerCanJoinActivityCondition.addConfigType(i,
+                n), CheckPlayerCanJoinActivityCondition.addConfig(i, e), CheckPlayerCanJoinActivityCondition
+            .endCheckPlayerCanJoinActivityCondition(i)
     }
 }
 exports.CheckPlayerCanJoinActivityCondition = CheckPlayerCanJoinActivityCondition;

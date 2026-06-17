@@ -11,7 +11,8 @@ class SurvivorsRogueCommandShop extends SurvivorsRogueCommandBase_1.SurvivorsRog
         super(...arguments), this.StepSize = 1
     }
     ToString() {
-        return `[Shop] Count: ${this.Bwd().zTd.length} RefreshCost: ` + this.Bwd().fm1
+        return `[Shop] Count: ${this.Bwd().zTd.length} RefreshCost: ` + this.Bwd()
+            .fm1
     }
     Bwd() {
         return this.Data.WTd.XTd
@@ -29,9 +30,12 @@ class SurvivorsRogueCommandShop extends SurvivorsRogueCommandBase_1.SurvivorsRog
     }
     OnDelete() {}
     RequestLock(e, r, o) {
-        !this.InForeground || this.IsFinished || ControllerHolder_1.ControllerHolder.SurvivorsRogueController.RequestDataLock(this.IncId, e, r, e => {
-            o?.(e), e && (r ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SurvivorsCard_LockTips") : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SurvivorsCard_UnLockTips"))
-        })
+        !this.InForeground || this.IsFinished || ControllerHolder_1.ControllerHolder.SurvivorsRogueController
+            .RequestDataLock(this.IncId, e, r, e => {
+                o?.(e), e && (r ? ControllerHolder_1.ControllerHolder.ScrollingTipsController
+                    .ShowTipsByTextId("SurvivorsCard_LockTips") : ControllerHolder_1.ControllerHolder
+                    .ScrollingTipsController.ShowTipsByTextId("SurvivorsCard_UnLockTips"))
+            })
     }
     GetViewInfo() {
         var e = this.Bwd();
@@ -43,7 +47,8 @@ class SurvivorsRogueCommandShop extends SurvivorsRogueCommandBase_1.SurvivorsRog
     }
     IsShopPurchaseAvailable() {
         var e = ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.GetCurrencyCount();
-        for (const r of this.Bwd().zTd)
+        for (const r of this.Bwd()
+                .zTd)
             if (!r.O2s && r.qN_ <= e) return !0;
         return !1
     }

@@ -15,7 +15,8 @@ class HonamiStoryWeaponTagItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, r, t) {
         e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetPluginTag(e);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), this.GetSprite(0).SetColor(UE.Color.FromHex(e.Color)))
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), this.GetSprite(0)
+            .SetColor(UE.Color.FromHex(e.Color)))
     }
 }
 exports.HonamiStoryWeaponTagItem = HonamiStoryWeaponTagItem;

@@ -41,22 +41,28 @@ class MascotCollectBookMascotToggle extends GridProxyAbstract_1.GridProxyAbstrac
     }
     Refresh(e, t, i) {
         this.B5d = e;
-        var o = (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStoryMascotUnlockSet) ?? new Set).has(e.Id);
+        var o = (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .HonamiStoryMascotUnlockSet) ?? new Set)
+            .has(e.Id);
         1 === e.State && o ? this.yvm?.PlaySequence("PnlHead_Unlock") : this.sbi()
     }
     sbi() {
-        this.GetTexture(2).SetUIActive(1 === this.B5d.State);
+        this.GetTexture(2)
+            .SetUIActive(1 === this.B5d.State);
         let e = this.B5d.Config.TogglePicture;
-        0 === this.B5d.State && (e = HonamiStoryDefine_1.HONAMI_MASCOT_EMPTY_PATH), this.SetTextureByPath(e, this.GetTexture(1))
+        0 === this.B5d.State && (e = HonamiStoryDefine_1.HONAMI_MASCOT_EMPTY_PATH), this.SetTextureByPath(e,
+            this.GetTexture(1))
     }
     BindMascotToggleClick(e) {
         this.w5d = e
     }
     OnSelected() {
-        this.GetExtendToggle(0).SetToggleStateForce(1)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(1)
     }
     OnDeselected() {
-        this.GetExtendToggle(0).SetToggleStateForce(0)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(0)
     }
 }
 exports.MascotCollectBookMascotToggle = MascotCollectBookMascotToggle;

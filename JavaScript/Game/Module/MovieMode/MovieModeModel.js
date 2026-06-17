@@ -13,7 +13,9 @@ class MovieModeModel extends ModelBase_1.ModelBase {
         return this.rRf(), !0
     }
     rRf() {
-        this.MovieModeHideUiTimeThreshold = CommonParamById_1.configCommonParamById.GetIntConfig("MovieModeHideUiTimeThreshold") ?? 1, this.MovieModeHideUiTimeThreshold *= CommonDefine_1.MILLIONSECOND_PER_SECOND
+        this.MovieModeHideUiTimeThreshold = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "MovieModeHideUiTimeThreshold") ?? 1, this.MovieModeHideUiTimeThreshold *= CommonDefine_1
+            .MILLIONSECOND_PER_SECOND
     }
     FreezeUi(e) {
         this.lGf.add(e)

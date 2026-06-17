@@ -46,23 +46,29 @@ class RedDotData {
         var e = this.State;
         return this.StateCount += t ? 1 : -1, e !== this.State && (this.UpdateRedDotUIActive(), !0)
     }
-}(exports.RedDotData = RedDotData).StateByGm = !0;
+}(exports.RedDotData = RedDotData)
+.StateByGm = !0;
 class RedDotBase {
     constructor() {
-        this.Name = void 0, this.dce = !0, this.NQ = new Map, this.Dar = void 0, this.fbo = void 0, this.Rar = () => {
+        this.Name = void 0, this.dce = !0, this.NQ = new Map, this.Dar = void 0, this.fbo = void 0, this.Rar =
+    () => {
             this.Uar(!0)
         }, this.Aar = () => {
             this.Uar(!1)
         }, this.Par = (...t) => {
             let e = 0;
-            t && "number" == typeof t[0] && this.IsAllEventParamAsUId() ? (e = t[0], this.xar(e), this.Arl(e)) : this.IsMultiple() ? this.NQ.forEach((t, e) => {
-                this.Arl(e)
-            }) : (this.xar(e), this.Arl(e))
+            t && "number" == typeof t[0] && this.IsAllEventParamAsUId() ? (e = t[0], this.xar(e), this.Arl(e)) :
+                this.IsMultiple() ? this.NQ.forEach((t, e) => {
+                    this.Arl(e)
+                }) : (this.xar(e), this.Arl(e))
         }, this.war = (t = 0) => {
             this.fbo?.Start();
             var e = this.OnCheck(t),
                 i = this.ANo(t);
-            i ? (i.TryChangeState(e) && (this.Dar && this.Dar(i.State, t), this.bar(e, t)), this.fbo?.Stop()) : Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "Check失败，红点数据未绑定到事件上！", ["Name", this.Name], ["uId", t])
+            i ? (i.TryChangeState(e) && (this.Dar && this.Dar(i.State, t), this.bar(e, t)), this.fbo?.Stop()) :
+                Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "Check失败，红点数据未绑定到事件上！", ["Name", this
+                    .Name
+                ], ["uId", t])
         }
     }
     get Gar() {
@@ -89,7 +95,8 @@ class RedDotBase {
         return !0
     }
     Uar(t) {
-        t !== this.dce && this.kar(t) && (this.Oar(t), t && this.Far(), void 0 !== this.Gar.Parent) && this.Gar.Parent.Element.Har(this, t)
+        t !== this.dce && this.kar(t) && (this.Oar(t), t && this.Far(), void 0 !== this.Gar.Parent) && this.Gar
+            .Parent.Element.Har(this, t)
     }
     Init(t) {
         this.Name = t, this.qar();
@@ -124,7 +131,8 @@ class RedDotBase {
     }
     bar(t, e = 0) {
         var i, s = this.Gar.Parent?.Element;
-        s && (e = this.amC(s, e), s.xar(e), (i = s.ANo(e)).OnChildrenStateChange(t)) && (s.Dar && s.Dar(i.State, e), s.bar(t, e))
+        s && (e = this.amC(s, e), s.xar(e), (i = s.ANo(e))
+            .OnChildrenStateChange(t)) && (s.Dar && s.Dar(i.State, e), s.bar(t, e))
     }
     ANo(t) {
         return this.NQ.get(t)
@@ -137,7 +145,8 @@ class RedDotBase {
         return this.OnGetEvents() ?? []
     }
     BindUi(t = 0, e, i) {
-        this.xar(t), this.ANo(t).SetUiItem(e), this.Dar = i, this.UpdateState(t)
+        this.xar(t), this.ANo(t)
+            .SetUiItem(e), this.Dar = i, this.UpdateState(t)
     }
     UnBindGivenUi(t = 0, e) {
         t = this.ANo(t);
@@ -150,7 +159,8 @@ class RedDotBase {
     }
     UnBindGivenUiAndDeleteData(t = 0, e) {
         var i = this.ANo(t);
-        void 0 === i || (i.DeleteUiItem(e), 0 < i.GetUiItemSet().size) || (RedDotSystem_1.RedDotSystem.PopRedDotEventData(t, this.Name), this.NQ.delete(t))
+        void 0 === i || (i.DeleteUiItem(e), 0 < i.GetUiItemSet()
+            .size) || (RedDotSystem_1.RedDotSystem.PopRedDotEventData(t, this.Name), this.NQ.delete(t))
     }
     UnBindUiAndClearData() {
         this.UnBindUi();
@@ -203,8 +213,12 @@ class RedDotBase {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "=======子红点状态打印开始=======：", ["Name", this.Name]);
         for (var [t, e] of this.NQ) {
             var i = e.GetUiItemSet();
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "红点状态数据：", ["Uid", t], ["State", e.State], ["StateCount", e.StateCount], ["UiItemSize", i.size]);
-            for (const s of i) Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "受控制的UI对象", ["UiItem", s.GetDisplayName()])
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "红点状态数据：", ["Uid", t], ["State", e.State], [
+                "StateCount", e.StateCount
+            ], ["UiItemSize", i.size]);
+            for (const s of i) Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "受控制的UI对象", ["UiItem", s
+                .GetDisplayName()
+            ])
         }
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "=======子红点状态打印结束=======：", ["Name", this.Name])
     }

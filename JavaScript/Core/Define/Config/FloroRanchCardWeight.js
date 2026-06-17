@@ -29,7 +29,8 @@ class FloroRanchCardWeight {
         return this.z7 = t, this.J7 = h, this
     }
     static getRootAsFloroRanchCardWeight(t, h) {
-        return (h || new FloroRanchCardWeight).__init(t.readInt32(t.position()) + t.position(), t)
+        return (h || new FloroRanchCardWeight)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -48,7 +49,9 @@ class FloroRanchCardWeight {
     }
     shoprate1Array() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShoprate2At(t) {
         return this.shoprate2(t)
@@ -63,7 +66,9 @@ class FloroRanchCardWeight {
     }
     shoprate2Array() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShoprate3At(t) {
         return this.shoprate3(t)
@@ -78,7 +83,9 @@ class FloroRanchCardWeight {
     }
     shoprate3Array() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShoprate4At(t) {
         return this.shoprate4(t)
@@ -93,7 +100,9 @@ class FloroRanchCardWeight {
     }
     shoprate4Array() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShoprate5At(t) {
         return this.shoprate5(t)
@@ -108,7 +117,9 @@ class FloroRanchCardWeight {
     }
     shoprate5Array() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.FloroRanchCardWeight = FloroRanchCardWeight;

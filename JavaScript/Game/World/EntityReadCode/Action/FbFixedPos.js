@@ -14,7 +14,8 @@ class FbFixedPos {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get TargetPos() {
-        return this.hfh || (this.hfh = !0, this.lfh = FbPosA_1.FbPosA.Create(this.FbDataInternal.targetPos())), this.lfh
+        return this.hfh || (this.hfh = !0, this.lfh = FbPosA_1.FbPosA.Create(this.FbDataInternal.targetPos())), this
+            .lfh
     }
 }
 exports.FbFixedPos = FbFixedPos;

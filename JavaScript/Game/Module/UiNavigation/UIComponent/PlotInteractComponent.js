@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.PlotNextPageComponent = exports.PlotZoomComponent = exports.PlotMoveRightComponent = exports.PlotMoveForwardComponent = void 0;
+        value: !0
+    }), exports.PlotNextPageComponent = exports.PlotZoomComponent = exports.PlotMoveRightComponent = exports
+    .PlotMoveForwardComponent = void 0;
 const StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -27,7 +28,9 @@ class PlotInteractComponentBase extends HotKeyComponent_1.HotKeyComponent {
     }
     OnRefreshSelfHotKeyState(e) {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), this.Nxo = e, t = this.Nxo?.IsListenerActive() ?? !1, e = ModelManager_1.ModelManager.PlotModel.CanControlView && this.CheckAxisCanInput() && this.t_h(), this.SetVisibleMode(2, t && e))
+        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), this.Nxo = e, t = this.Nxo
+            ?.IsListenerActive() ?? !1, e = ModelManager_1.ModelManager.PlotModel.CanControlView && this
+            .CheckAxisCanInput() && this.t_h(), this.SetVisibleMode(2, t && e))
     }
     t_h() {
         return 0 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode
@@ -81,7 +84,9 @@ class PlotNextPageComponent extends HotKeyComponent_1.HotKeyComponent {
     }
     OnRefreshSelfHotKeyState(e) {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), this.Nxo = e, t = this.Nxo?.IsListenerActive() ?? !1, e = ModelManager_1.ModelManager.PlotModel?.CanClick ?? !1, this.SetVisibleMode(2, t && e))
+        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), this.Nxo = e, t = this.Nxo
+            ?.IsListenerActive() ?? !1, e = ModelManager_1.ModelManager.PlotModel?.CanClick ?? !1, this
+            .SetVisibleMode(2, t && e))
     }
 }
 exports.PlotNextPageComponent = PlotNextPageComponent;

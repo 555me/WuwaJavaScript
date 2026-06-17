@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, i, s) {
+var __decorate = this && this.__decorate || function (t, e, i, s) {
     var r, h = arguments.length,
         o = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, i, s);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (o = (h < 3 ? r(o) : 3 < h ? r(e, i, o) : r(e, i)) || o);
+        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (o = (h < 3 ? r(o) : 3 < h ? r(e, i, o) : r(e, i)) ||
+            o);
     return 3 < h && o && Object.defineProperty(e, i, o), o
 };
 Object.defineProperty(exports, "__esModule", {
@@ -28,15 +29,23 @@ const UE = require("ue"),
     SCALE_SIZE = 1.2;
 let DangoPerformComponent = class DangoPerformComponent extends StackableChessComponent_1.StackableChessComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.rRe = void 0, this.IsBeginJump = !1, this.IsInterruptJump = !1, this.JumpHeight = 0, this.JumpDistance = 0, this.tu = 0, this.Apc = 0, this.BDc = 0, this.Ppc = void 0, this.Asr = Vector_1.Vector.Create(), this.Dpc = Vector_1.Vector.Create(), this.Upc = Rotator_1.Rotator.Create(), this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create()
+        super(...arguments), this.ActorComp = void 0, this.rRe = void 0, this.IsBeginJump = !1, this
+            .IsInterruptJump = !1, this.JumpHeight = 0, this.JumpDistance = 0, this.tu = 0, this.Apc = 0, this
+            .BDc = 0, this.Ppc = void 0, this.Asr = Vector_1.Vector.Create(), this.Dpc = Vector_1.Vector
+            .Create(), this.Upc = Rotator_1.Rotator.Create(), this.cz = Vector_1.Vector.Create(), this.cie =
+            Rotator_1.Rotator.Create()
     }
     OnStart() {
         return !!super.OnStart() && (this.ActorComp = this.Entity.CheckGetComponent(2), !0)
     }
     OnActivate() {
-        var t = this.Entity.GetComponent(191)?.MainAnimInstance,
-            t = (t && UE.KuroStaticLibrary.IsObjectClassByName(t, new UE.FName("ABP_TuanziNPC_C")) && (this.rRe = t), this.ActorComp?.Owner);
-        t?.IsValid() && (this.cz.Set(SCALE_SIZE, SCALE_SIZE, SCALE_SIZE), t.D_SetActorScale3D(this.cz.ToUeVector()), t = t.GetComponentByClass(UE.CharacterMovementComponent.StaticClass())) && t.SetComponentTickEnabled(!1)
+        var t = this.Entity.GetComponent(191)
+            ?.MainAnimInstance,
+            t = (t && UE.KuroStaticLibrary.IsObjectClassByName(t, new UE.FName("ABP_TuanziNPC_C")) && (this
+                .rRe = t), this.ActorComp?.Owner);
+        t?.IsValid() && (this.cz.Set(SCALE_SIZE, SCALE_SIZE, SCALE_SIZE), t.D_SetActorScale3D(this.cz
+                .ToUeVector()), t = t.GetComponentByClass(UE.CharacterMovementComponent.StaticClass())) && t
+            .SetComponentTickEnabled(!1)
     }
     OnTick(e) {
         if (0 !== this.tu) {
@@ -44,15 +53,23 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
             if (i)
                 if (this.Apc >= i.MoveTotalTime) this.Bpc();
                 else if (this.Apc += e, !(this.Apc <= i.MoveStartingTime))
-                if (1 !== this.tu && this.Apc >= i.MoveStartingTime + i.MoveTime) 2 === this.tu && (this.ActorComp.SetActorLocationAndRotation(this.Dpc.ToUeVector(), this.Upc.ToUeRotator(), "ChessMove"), this.tu = 3);
+                if (1 !== this.tu && this.Apc >= i.MoveStartingTime + i.MoveTime) 2 === this.tu && (this
+                    .ActorComp.SetActorLocationAndRotation(this.Dpc.ToUeVector(), this.Upc.ToUeRotator(),
+                        "ChessMove"), this.tu = 3);
                 else {
-                    2 !== this.tu && (this.tu = 2, ControllerHolder_1.ControllerHolder.DangoGlobalController.ApplyDangoMoveCamera(this.Dpc));
+                    2 !== this.tu && (this.tu = 2, ControllerHolder_1.ControllerHolder.DangoGlobalController
+                        .ApplyDangoMoveCamera(this.Dpc));
                     var s = MathCommon_1.MathCommon.Clamp((this.Apc - i.MoveStartingTime) / i.MoveTime, 0, 1),
                         r = (Vector_1.Vector.Lerp(this.Asr, this.Dpc, s, this.cz), this.FDc(s, 2));
                     let t = 0;
-                    t = (0 < this.BDc ? i.MoveRiseCurve : i.MoveFallCurve).GetFloatValue(s);
-                    s = Math.abs(this.BDc), r = (r * (1 - s) + t * s) * i.MoveBaseHeightOffset, s = (this.cz.Z += r, this.ActorComp.ActorRotationProxy);
-                    s.Equals2(this.Upc) || (this.cie.DeepCopy(this.Upc), MathUtils_1.MathUtils.RotatorInterpConstantTo(s, this.cie, e * MathUtils_1.MathUtils.MillisecondToSecond, i.MoveRotateSpeed, this.cie)), this.ActorComp.SetActorLocationAndRotation(this.cz.ToUeVector(), this.cie.ToUeRotator(), "ChessMove")
+                    t = (0 < this.BDc ? i.MoveRiseCurve : i.MoveFallCurve)
+                        .GetFloatValue(s);
+                    s = Math.abs(this.BDc), r = (r * (1 - s) + t * s) * i.MoveBaseHeightOffset, s = (this.cz
+                        .Z += r, this.ActorComp.ActorRotationProxy);
+                    s.Equals2(this.Upc) || (this.cie.DeepCopy(this.Upc), MathUtils_1.MathUtils
+                        .RotatorInterpConstantTo(s, this.cie, e * MathUtils_1.MathUtils.MillisecondToSecond,
+                            i.MoveRotateSpeed, this.cie)), this.ActorComp.SetActorLocationAndRotation(this
+                        .cz.ToUeVector(), this.cie.ToUeRotator(), "ChessMove")
                 }
         }
     }
@@ -61,25 +78,40 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
     }
     GetStackableLocation() {
         var t;
-        if (this.ActorComp?.Valid) return this.cz.DeepCopy(this.ActorComp.ActorLocationProxy), t = (t = ModelManager_1.ModelManager.DangoGlobalModel.Config) ? t.StackInterval : 0, this.cz.Z += t * SCALE_SIZE, this.cz
+        if (this.ActorComp?.Valid) return this.cz.DeepCopy(this.ActorComp.ActorLocationProxy), t = (t =
+                ModelManager_1.ModelManager.DangoGlobalModel.Config) ? t.StackInterval : 0, this.cz.Z += t *
+            SCALE_SIZE, this.cz
     }
     OnPreviousMoveStateChange(t, e, i, s) {
-        e ? (this.JumpHeight = t.JumpHeight, this.JumpDistance = t.JumpDistance, (s ? i : !i) ? this.kS1(this.JumpHeight, this.JumpDistance) : this.rDC(this.JumpHeight, this.JumpDistance)) : (this.JumpHeight = 0, this.JumpDistance = 0, this.OS1())
+        e ? (this.JumpHeight = t.JumpHeight, this.JumpDistance = t.JumpDistance, (s ? i : !i) ? this.kS1(this
+            .JumpHeight, this.JumpDistance) : this.rDC(this.JumpHeight, this.JumpDistance)) : (this
+            .JumpHeight = 0, this.JumpDistance = 0, this.OS1())
     }
     Move(t, e, i, s) {
         var r;
-        this.ActorComp?.Valid ? (r = ModelManager_1.ModelManager.DangoGlobalModel.Config) && (this.Asr.DeepCopy(this.ActorComp.ActorLocationProxy), this.Dpc.DeepCopy(t), this.Dpc.Z += this.ActorComp.HalfHeight * SCALE_SIZE, this.Upc.DeepCopy(e), this.Ppc = s, this.tu = 1, this.Apc = 0, t = this.Dpc.Z - this.Asr.Z, this.BDc = 0 <= t ? MathCommon_1.MathCommon.Clamp(t / r.MaxRiseHeightEdge, 0, 1) : MathCommon_1.MathCommon.Clamp(t / r.MaxFallHeightEdge, -1, 0), this.JumpHeight = t, this.JumpDistance = Vector_1.Vector.Distance(this.Dpc, this.Asr), i ? this.kS1(this.JumpHeight, this.JumpDistance) : this.rDC(this.JumpHeight, this.JumpDistance)) : this.Bpc()
+        this.ActorComp?.Valid ? (r = ModelManager_1.ModelManager.DangoGlobalModel.Config) && (this.Asr.DeepCopy(
+                    this.ActorComp.ActorLocationProxy), this.Dpc.DeepCopy(t), this.Dpc.Z += this.ActorComp
+                .HalfHeight * SCALE_SIZE, this.Upc.DeepCopy(e), this.Ppc = s, this.tu = 1, this.Apc = 0, t =
+                this.Dpc.Z - this.Asr.Z, this.BDc = 0 <= t ? MathCommon_1.MathCommon.Clamp(t / r
+                    .MaxRiseHeightEdge, 0, 1) : MathCommon_1.MathCommon.Clamp(t / r.MaxFallHeightEdge, -1, 0),
+                this.JumpHeight = t, this.JumpDistance = Vector_1.Vector.Distance(this.Dpc, this.Asr), i ? this
+                .kS1(this.JumpHeight, this.JumpDistance) : this.rDC(this.JumpHeight, this.JumpDistance)) : this
+            .Bpc()
     }
     Teleport(t, e) {
-        this.ActorComp && (this.cz.DeepCopy(t), this.cz.Z += this.ActorComp.HalfHeight * SCALE_SIZE, this.ActorComp.SetActorLocationAndRotation(this.cz.ToUeVector(), e.ToUeRotator(), "ChessTeleport", !1))
+        this.ActorComp && (this.cz.DeepCopy(t), this.cz.Z += this.ActorComp.HalfHeight * SCALE_SIZE, this
+            .ActorComp.SetActorLocationAndRotation(this.cz.ToUeVector(), e.ToUeRotator(), "ChessTeleport", !
+                1))
     }
     Bpc() {
-        this.tu = 0, this.Apc = 0, this.OS1(), this.JumpHeight = 0, this.JumpDistance = 0, TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.Ppc?.()
-        }, STAND_DELAY_TIME)
+        this.tu = 0, this.Apc = 0, this.OS1(), this.JumpHeight = 0, this.JumpDistance = 0, TimerSystem_1
+            .GameplayTimerSystem.Delay(() => {
+                this.Ppc?.()
+            }, STAND_DELAY_TIME)
     }
     IsPerformRecursion(t) {
-        return 1 === ModelManager_1.ModelManager.DangoGlobalModel.Config?.GetPerformConfig(t)?.ActionTargetType
+        return 1 === ModelManager_1.ModelManager.DangoGlobalModel.Config?.GetPerformConfig(t)
+            ?.ActionTargetType
     }
     Perform(t, e, i) {
         t = ModelManager_1.ModelManager.DangoGlobalModel.Config?.GetPerformConfig(t);
@@ -87,7 +119,8 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
             var s = this.ActorComp.ActorLocationProxy;
             for (const h of t.EffectConfigList) {
                 const o = Vector_1.Vector.Create();
-                o.DeepCopy(s), 1 === h.PerformLocationType && e && o.DeepCopy(e), o.AdditionEqual(h.LocationOffset);
+                o.DeepCopy(s), 1 === h.PerformLocationType && e && o.DeepCopy(e), o.AdditionEqual(h
+                    .LocationOffset);
                 let t = void 0;
                 0 === h.PerformLocationType && (t = h.AttachSocket);
                 var r = h.DelayTime;
@@ -103,7 +136,8 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
         } else i()
     }
     OnPreviousPerformStateChange(t, e, i) {
-        i ? (i = ModelManager_1.ModelManager.DangoGlobalModel.Config?.GetPerformConfig(e)) && this.qS1(i.RecursionActionType) : this.OS1()
+        i ? (i = ModelManager_1.ModelManager.DangoGlobalModel.Config?.GetPerformConfig(e)) && this.qS1(i
+            .RecursionActionType) : this.OS1()
     }
     kS1(t, e) {
         this.rRe?.IsValid() && this.rRe.StartJumpWithParams(t, e)
@@ -122,8 +156,14 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
     }
     NQt(t, e, i) {
         var s = this.ActorComp?.SkeletalMesh;
-        s?.IsValid() && (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, t.ToUeVector(), Vector_1.Vector.OneVectorDouble), e, "[DangoPerformComponent.SpawnEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), FNameUtil_1.FNameUtil.IsNothing(i) || EffectSystem_1.EffectSystem.GetEffectActor(t)?.K2_AttachToComponent(s, i, 2, 2, 2, !1))
+        s?.IsValid() && (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE
+                .TransformDouble(Rotator_1.Rotator.ZeroRotator, t.ToUeVector(), Vector_1.Vector
+                    .OneVectorDouble), e, "[DangoPerformComponent.SpawnEffect]", new EffectContext_1
+                .EffectContext(this.Entity.Id)), FNameUtil_1.FNameUtil.IsNothing(i) || EffectSystem_1
+            .EffectSystem.GetEffectActor(t)
+            ?.K2_AttachToComponent(s, i, 2, 2, 2, !1))
     }
 };
-DangoPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(320)], DangoPerformComponent), exports.DangoPerformComponent = DangoPerformComponent;
+DangoPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(320)], DangoPerformComponent), exports
+    .DangoPerformComponent = DangoPerformComponent;
 //# sourceMappingURL=DangoPerformComponent.js.map

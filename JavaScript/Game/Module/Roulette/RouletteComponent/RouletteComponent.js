@@ -10,7 +10,9 @@ const UE = require("ue"),
     RouletteGridData_1 = require("../RouletteGrid/RouletteGridData");
 class RouletteComponentBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.v0o = void 0, this.Angle = -1, this.AreaIndex = 0, this.cie = new UE.Rotator(0, 0, 0), this.CurrentGridIndex = -1, this.CurrentEquipGridIndex = -1, this.IsEmptyChoose = !0, this.RouletteGridList = [], this.AreaIndexToGridIndex = new Map, this.ToggleEventList = []
+        super(...arguments), this.v0o = void 0, this.Angle = -1, this.AreaIndex = 0, this.cie = new UE.Rotator(
+                0, 0, 0), this.CurrentGridIndex = -1, this.CurrentEquipGridIndex = -1, this.IsEmptyChoose = !0,
+            this.RouletteGridList = [], this.AreaIndexToGridIndex = new Map, this.ToggleEventList = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,10 +31,13 @@ class RouletteComponentBase extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.v0o = this.GetItem(2)
+        this.GetItem(2)
+            .SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(!1), this.v0o = this.GetItem(2)
     }
     OnBeforeDestroy() {
-        this.v0o = void 0, this.cie = void 0, this.M0o(), this.AreaIndexToGridIndex.clear(), this.AreaIndexToGridIndex = void 0, this.ToggleEventList = []
+        this.v0o = void 0, this.cie = void 0, this.M0o(), this.AreaIndexToGridIndex.clear(), this
+            .AreaIndexToGridIndex = void 0, this.ToggleEventList = []
     }
     Reset() {
         this.AreaIndex = 0, this.Angle = -1, this.RefreshRouletteComponent()
@@ -52,10 +57,13 @@ class RouletteComponentBase extends UiPanelBase_1.UiPanelBase {
                 h = a[2],
                 r = i.get(h),
                 o = new RouletteGridData_1.RouletteData,
-                s = (o.Id = this.GetGridId(r, h), o.GridIndex = e, o.DataIndex = r, o.GridType = h, this.GetItem(s)),
+                s = (o.Id = this.GetGridId(r, h), o.GridIndex = e, o.DataIndex = r, o.GridType = h, this
+                    .GetItem(s)),
                 n = new RouletteGridData_1.rouletteGridGenerator[h],
-                s = (n.SetRootActor(s.GetOwner(), !0), this.GridDataDecorator(o), n.RefreshGrid(o), this.IsCurrentEquippedId(o));
-            s && (this.CurrentEquipGridIndex = o.GridIndex), n.SetGridEquipped(s), this.InitGridEvent(n), this.RouletteGridList.push(n), i.set(h, r + 1), e++
+                s = (n.SetRootActor(s.GetOwner(), !0), this.GridDataDecorator(o), n.RefreshGrid(o), this
+                    .IsCurrentEquippedId(o));
+            s && (this.CurrentEquipGridIndex = o.GridIndex), n.SetGridEquipped(s), this.InitGridEvent(n), this
+                .RouletteGridList.push(n), i.set(h, r + 1), e++
         }
     }
     GetGridId(t, e) {
@@ -85,7 +93,8 @@ class RouletteComponentBase extends UiPanelBase_1.UiPanelBase {
     RefreshCurrentGridIndex(t) {
         this.AreaIndex = t;
         t = this.AreaIndexToGridIndex.get(this.AreaIndex);
-        void 0 !== t ? (this.CurrentGridIndex = t, this.IsEmptyChoose = !1) : Info_1.Info.IsInGamepad() ? this.GamepadReturnEmptyGrid() : (this.CurrentGridIndex = -1, this.IsEmptyChoose = !0)
+        void 0 !== t ? (this.CurrentGridIndex = t, this.IsEmptyChoose = !1) : Info_1.Info.IsInGamepad() ? this
+            .GamepadReturnEmptyGrid() : (this.CurrentGridIndex = -1, this.IsEmptyChoose = !0)
     }
     GetCurrentGrid() {
         if (-1 !== this.CurrentGridIndex) return this.RouletteGridList[this.CurrentGridIndex]
@@ -101,7 +110,12 @@ class RouletteComponentBase extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(t, e) {
         var i, s;
-        void 0 !== t && this.AreaIndex !== t && (i = 0 === this.AreaIndex, s = (this.AreaIndexToGridIndex.get(this.AreaIndex) ?? -1) !== (this.AreaIndexToGridIndex.get(t) ?? -1), !i && s && this.SetCurrentToggleState(!1), this.RefreshCurrentGridIndex(t), !this.IsEmptyChoose && s && this.SetCurrentToggleState(!0), this.RefreshCurrentShowName(), (i || this.IsEmptyChoose) && this.SetRingVisible(!this.IsEmptyChoose), this.RefreshTips()), void 0 !== e && this.Angle !== e && (this.Angle = e, this.IsEmptyChoose || this.S0o(this.Angle))
+        void 0 !== t && this.AreaIndex !== t && (i = 0 === this.AreaIndex, s = (this.AreaIndexToGridIndex.get(
+                this.AreaIndex) ?? -1) !== (this.AreaIndexToGridIndex.get(t) ?? -1), !i && s && this
+            .SetCurrentToggleState(!1), this.RefreshCurrentGridIndex(t), !this.IsEmptyChoose && s && this
+            .SetCurrentToggleState(!0), this.RefreshCurrentShowName(), (i || this.IsEmptyChoose) && this
+            .SetRingVisible(!this.IsEmptyChoose), this.RefreshTips()), void 0 !== e && this.Angle !== e && (
+            this.Angle = e, this.IsEmptyChoose || this.S0o(this.Angle))
     }
     SetCurrentToggleState(t) {}
     S0o(t) {
@@ -111,14 +125,17 @@ class RouletteComponentBase extends UiPanelBase_1.UiPanelBase {
         this.v0o.SetUIActive(t)
     }
     RefreshCurrentShowName() {
-        var t = this.GetCurrentGrid()?.Data?.Name ?? RouletteDefine_1.ROULETTE_TEXT_EMPTY;
+        var t = this.GetCurrentGrid()
+            ?.Data?.Name ?? RouletteDefine_1.ROULETTE_TEXT_EMPTY;
         this.RefreshName(t)
     }
     RefreshName(t) {
-        this.GetText(0).ShowTextNew(t)
+        this.GetText(0)
+            .ShowTextNew(t)
     }
     SetNameVisible(t) {
-        this.GetText(0).SetUIActive(t)
+        this.GetText(0)
+            .SetUIActive(t)
     }
     RefreshTips() {}
     RefreshTipsByText(t, e = 0) {
@@ -126,7 +143,8 @@ class RouletteComponentBase extends UiPanelBase_1.UiPanelBase {
         void 0 !== t && (i = this.GetText(1), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t))
     }
     SetTipsActive(t) {
-        this.GetText(1).SetUIActive(t)
+        this.GetText(1)
+            .SetUIActive(t)
     }
     RefreshRouletteType() {
         this.RefreshRouletteItem(), this.Reset(), this.E0o()

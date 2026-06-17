@@ -8,18 +8,22 @@ const StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
 class DraggableInsideComponent extends DraggableComponent_1.DraggableComponent {
     OnRefreshSelfHotKeyState(e) {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || ((e = e.GetFocusListener()) ? (e = UiNavigationNewController_1.UiNavigationNewController.GetFocusListenerInsideListenerByTag(e, t), this.SetVisibleMode(2, e?.IsListenerActive() ?? !1)) : this.SetVisibleMode(2, !1))
+        StringUtils_1.StringUtils.IsEmpty(t) || ((e = e.GetFocusListener()) ? (e = UiNavigationNewController_1
+            .UiNavigationNewController.GetFocusListenerInsideListenerByTag(e, t), this.SetVisibleMode(2,
+                e?.IsListenerActive() ?? !1)) : this.SetVisibleMode(2, !1))
     }
 }
 class DraggablePrevInsideComponent extends DraggableInsideComponent {
     TriggerEvent() {
-        UiNavigationNewController_1.UiNavigationNewController.DraggableInsideComponentNavigate(this.GetBindButtonTag(), !1)
+        UiNavigationNewController_1.UiNavigationNewController.DraggableInsideComponentNavigate(this
+            .GetBindButtonTag(), !1)
     }
 }
 exports.DraggablePrevInsideComponent = DraggablePrevInsideComponent;
 class DraggableNextInsideComponent extends DraggableInsideComponent {
     TriggerEvent() {
-        UiNavigationNewController_1.UiNavigationNewController.DraggableInsideComponentNavigate(this.GetBindButtonTag(), !0)
+        UiNavigationNewController_1.UiNavigationNewController.DraggableInsideComponentNavigate(this
+            .GetBindButtonTag(), !0)
     }
 }
 exports.DraggableNextInsideComponent = DraggableNextInsideComponent;

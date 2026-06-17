@@ -8,7 +8,8 @@ const ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     RoleDevWeaponDevItemDataBase_1 = require("./RoleDevWeaponDevItemDataBase");
 class NotObtainedRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.RoleDevWeaponDevItemDataBase {
     constructor() {
-        super(...arguments), this.rSd = 0, this.F7d = new NotObtainedRoleDevWeaponDetailItemData_1.NotObtainedRoleDevWeaponDetailItemData
+        super(...arguments), this.rSd = 0, this.F7d = new NotObtainedRoleDevWeaponDetailItemData_1
+            .NotObtainedRoleDevWeaponDetailItemData
     }
     InitByRoleType(e) {
         e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(e);
@@ -24,10 +25,12 @@ class NotObtainedRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.Rol
         return 0
     }
     GetWeaponGoalUpgradeLevel() {
-        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId).WeaponLevel
+        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId)
+            .WeaponLevel
     }
     GetWeaponGoalBreakLevel() {
-        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId).WeaponBreachLevel
+        return RoleDevUtils_1.RoleDevUtils.GetCultivateProject(this.RoleId)
+            .WeaponBreachLevel
     }
     GetMaxLevel() {
         return 0
@@ -36,7 +39,8 @@ class NotObtainedRoleDevWeaponDevData extends RoleDevWeaponDevItemDataBase_1.Rol
         return this.F7d.DetailItems
     }
     GetWeaponName() {
-        return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(this.rSd).WeaponTypeDescribe
+        return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(this.rSd)
+            .WeaponTypeDescribe
     }
     GetIsCanUpgrade() {
         return this.IsCanShowUpgradeItem

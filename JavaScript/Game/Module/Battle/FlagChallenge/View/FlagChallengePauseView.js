@@ -15,24 +15,28 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class FlagChallengePauseView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Layout = void 0, this.WsC = void 0, this.KsC = void 0, this.QsC = void 0, this.I5t = () => {
-            this.CloseMe()
-        }, this.Jj1 = () => {
-            var e = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
-                t = ModelManager_1.ModelManager.FlagChallengeBattleModel.LevelId,
-                i = ModelManager_1.ModelManager.FlagChallengeBattleModel.AreaId,
-                s = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(e),
-                i = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelRecommendStrongholdId(e, t, [i]),
-                s = s.GetStrongholdData(i);
-            ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeAreaDetailView(e, t, s.StrongholdConfig.AreaId, i)
-        }, this.Os_ = () => {
-            ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeBuffView(ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId)
-        }, this.AXu = () => {
-            var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(468);
-            e.FunctionMap.set(2, () => {
-                ControllerHolder_1.ControllerHolder.FlagChallengeBattleController.LeaveFlagChallengeInstance()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
-        }, this.Bqe = () => new FlagChallengePauseInfoItem
+        super(...arguments), this.Layout = void 0, this.WsC = void 0, this.KsC = void 0, this.QsC = void 0, this
+            .I5t = () => {
+                this.CloseMe()
+            }, this.Jj1 = () => {
+                var e = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
+                    t = ModelManager_1.ModelManager.FlagChallengeBattleModel.LevelId,
+                    i = ModelManager_1.ModelManager.FlagChallengeBattleModel.AreaId,
+                    s = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(e),
+                    i = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelRecommendStrongholdId(e, t, [i]),
+                    s = s.GetStrongholdData(i);
+                ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeAreaDetailView(e,
+                    t, s.StrongholdConfig.AreaId, i)
+            }, this.Os_ = () => {
+                ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeBuffView(
+                    ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId)
+            }, this.AXu = () => {
+                var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(468);
+                e.FunctionMap.set(2, () => {
+                    ControllerHolder_1.ControllerHolder.FlagChallengeBattleController
+                        .LeaveFlagChallengeInstance()
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+            }, this.Bqe = () => new FlagChallengePauseInfoItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,10 +56,19 @@ class FlagChallengePauseView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.WsC = new FlagChallengePauseButton, this.WsC.ClickCb = this.Jj1, e.push(this.WsC.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.KsC = new FlagChallengePauseButton, this.KsC.ClickCb = this.Os_, e.push(this.KsC.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.QsC = new FlagChallengePauseButton, this.QsC.ClickCb = this.AXu, e.push(this.QsC.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(e)
+        this.WsC = new FlagChallengePauseButton, this.WsC.ClickCb = this.Jj1, e.push(this.WsC
+            .CreateThenShowByActorAsync(this.GetItem(6)
+                .GetOwner())), this.KsC = new FlagChallengePauseButton, this.KsC.ClickCb = this.Os_, e.push(
+            this.KsC.CreateThenShowByActorAsync(this.GetItem(7)
+                .GetOwner())), this.QsC = new FlagChallengePauseButton, this.QsC.ClickCb = this.AXu, e.push(
+            this.QsC.CreateThenShowByActorAsync(this.GetItem(8)
+                .GetOwner())), await Promise.all(e)
     }
     OnStart() {
-        this.GetButton(1).RootUIComp.SetUIActive(!1), this.Layout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.Bqe, this.GetItem(3).GetOwner());
+        this.GetButton(1)
+            .RootUIComp.SetUIActive(!1), this.Layout = new GenericLayout_1.GenericLayout(this
+                .GetHorizontalLayout(2), this.Bqe, this.GetItem(3)
+                .GetOwner());
         var e = ModelManager_1.ModelManager.FlagChallengeBattleModel,
             t = [],
             i = e.LevelId,
@@ -106,7 +119,10 @@ class FlagChallengePauseInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, i) {
-        this.SetSpriteByPath(e.IconPath, this.GetSprite(0), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TitleKey), this.GetText(2).SetText(e.Content), this.GetSprite(3).SetUIActive(e.ShowLine)
+        this.SetSpriteByPath(e.IconPath, this.GetSprite(0), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(1), e.TitleKey), this.GetText(2)
+            .SetText(e.Content), this.GetSprite(3)
+            .SetUIActive(e.ShowLine)
     }
 }
 //# sourceMappingURL=FlagChallengePauseView.js.map

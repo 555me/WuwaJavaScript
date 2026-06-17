@@ -12,7 +12,12 @@ const UE = require("ue"),
 class CiacconaGalChapterEntryItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.hVc = void 0, this.eTt = () => {
-            this.GetExtendToggle(4).SetToggleState(0), ModelManager_1.ModelManager.CiacconaGalModel.GetChapterDataById(this.Pe.ChapterId).IsUnlocked ? ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenChapterViewById(this.Pe.ChapterId) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("RequirePreChapter")
+            this.GetExtendToggle(4)
+                .SetToggleState(0), ModelManager_1.ModelManager.CiacconaGalModel.GetChapterDataById(this.Pe
+                    .ChapterId)
+                .IsUnlocked ? ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenChapterViewById(
+                    this.Pe.ChapterId) : ControllerHolder_1.ControllerHolder.GenericPromptController
+                .ShowPromptByCode("RequirePreChapter")
         }, this.B4c = () => new CiacconaSubEndingIcon
     }
     OnRegisterComponent() {
@@ -35,9 +40,14 @@ class CiacconaGalChapterEntryItem extends GridProxyAbstract_1.GridProxyAbstract 
     Refresh(e, r, t) {
         this.Pe = e;
         var i = ModelManager_1.ModelManager.CiacconaGalModel.GetChapterDataById(e.ChapterId),
-            n = (this.GetSprite(1).SetUIActive(!i.IsUnlocked), i.IsUnlocked ? e.SlotImagePath : e.SlotLockImagePath),
-            n = (this.SetTextureByPath(n, this.GetTexture(0)), this.SetSpriteByPath(e.RomanNumberIconPath, this.GetSprite(3), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Title), i.SubEndingIds.map(e => ModelManager_1.ModelManager.CiacconaGalModel.GetSubEndingDataById(e)));
-        this.hVc.RefreshByData(n), this.GetItem(7).SetUIActive(ModelManager_1.ModelManager.CiacconaGalModel.HasAnySubEndingRewardByChapterId(e.ChapterId))
+            n = (this.GetSprite(1)
+                .SetUIActive(!i.IsUnlocked), i.IsUnlocked ? e.SlotImagePath : e.SlotLockImagePath),
+            n = (this.SetTextureByPath(n, this.GetTexture(0)), this.SetSpriteByPath(e.RomanNumberIconPath, this
+                    .GetSprite(3), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Title), i
+                .SubEndingIds.map(e => ModelManager_1.ModelManager.CiacconaGalModel.GetSubEndingDataById(e)));
+        this.hVc.RefreshByData(n), this.GetItem(7)
+            .SetUIActive(ModelManager_1.ModelManager.CiacconaGalModel.HasAnySubEndingRewardByChapterId(e
+                .ChapterId))
     }
 }
 exports.CiacconaGalChapterEntryItem = CiacconaGalChapterEntryItem;

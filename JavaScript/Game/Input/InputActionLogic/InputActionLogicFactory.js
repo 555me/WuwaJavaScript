@@ -7,10 +7,13 @@ const InputEnums_1 = require("../InputEnums"),
     JumpInputActionLogic_1 = require("./JumpInputActionLogic");
 class InputActionLogicFactory {
     static Initialize() {
-        InputActionLogicFactory.lPg.set(InputEnums_1.EInputAction.跳跃, new JumpInputActionLogic_1.JumpInputActionLogic), InputActionLogicFactory.lPg.set(InputEnums_1.EInputAction.闪避, new DodgeInputActionLogic_1.DodgeInputActionLogic)
+        InputActionLogicFactory.lPg.set(InputEnums_1.EInputAction.跳跃, new JumpInputActionLogic_1
+            .JumpInputActionLogic), InputActionLogicFactory.lPg.set(InputEnums_1.EInputAction.闪避,
+            new DodgeInputActionLogic_1.DodgeInputActionLogic)
     }
     static GetInputActionLogic(t) {
         return InputActionLogicFactory.lPg.get(t)
     }
-}(exports.InputActionLogicFactory = InputActionLogicFactory).lPg = new Map;
+}(exports.InputActionLogicFactory = InputActionLogicFactory)
+.lPg = new Map;
 //# sourceMappingURL=InputActionLogicFactory.js.map

@@ -18,7 +18,9 @@ class HonamiMarkSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e) {
         this.zvm = e;
         e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiMapMarkById(this.zvm);
-        void 0 !== e && (this.GetText(1).ShowTextNew(e.Name), this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.IconResourceId), this.GetSprite(0), !0))
+        void 0 !== e && (this.GetText(1)
+            .ShowTextNew(e.Name), this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig
+                .GetResourcePath(e.IconResourceId), this.GetSprite(0), !0))
     }
 }
 exports.HonamiMarkSelectItem = HonamiMarkSelectItem;

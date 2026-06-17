@@ -8,7 +8,8 @@ const UE = require("ue"),
     FishingTechSecondaryNodeItem_1 = require("./FishingTechSecondaryNodeItem");
 class FishingTechAreaItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.lh_ = [], this._h_ = [], this.OnClickToggleBack = void 0, this.kqe = (e, i) => {
+        super(...arguments), this.lh_ = [], this._h_ = [], this.OnClickToggleBack = void 0, this.kqe = (e,
+        i) => {
             this.OnClickToggleBack?.(e, i)
         }
     }
@@ -26,12 +27,19 @@ class FishingTechAreaItem extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         var e = [],
             i = new FishingTechNodeItem_1.FishingTechNodeItem,
-            s = (e.push(i.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), new FishingTechNodeItem_1.FishingTechNodeItem),
-            t = (e.push(s.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), new FishingTechNodeItem_1.FishingTechNodeItem),
-            h = (e.push(t.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new FishingTechNodeItem_1.FishingTechNodeItem),
-            o = (e.push(h.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), new FishingTechSecondaryNodeItem_1.FishingTechSecondaryNodeItem),
-            n = (e.push(o.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), new FishingTechSecondaryNodeItem_1.FishingTechSecondaryNodeItem);
-        e.push(n.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(e), this.lh_.push(i), this.lh_.push(s), this.lh_.push(t), this.lh_.push(h), this._h_.push(o), this._h_.push(n)
+            s = (e.push(i.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())), new FishingTechNodeItem_1.FishingTechNodeItem),
+            t = (e.push(s.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())), new FishingTechNodeItem_1.FishingTechNodeItem),
+            h = (e.push(t.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())), new FishingTechNodeItem_1.FishingTechNodeItem),
+            o = (e.push(h.CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner())), new FishingTechSecondaryNodeItem_1.FishingTechSecondaryNodeItem),
+            n = (e.push(o.CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner())), new FishingTechSecondaryNodeItem_1.FishingTechSecondaryNodeItem);
+        e.push(n.CreateThenShowByActorAsync(this.GetItem(5)
+                .GetOwner())), await Promise.all(e), this.lh_.push(i), this.lh_.push(s), this.lh_.push(t), this
+            .lh_.push(h), this._h_.push(o), this._h_.push(n)
     }
     RefreshNodeList(e) {
         let i = 0,

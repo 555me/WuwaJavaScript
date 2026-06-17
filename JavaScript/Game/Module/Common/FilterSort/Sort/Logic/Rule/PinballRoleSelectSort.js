@@ -21,7 +21,8 @@ class PinballRoleSelectSort extends CommonSort_1.CommonSort {
         }
     }
     OnInitSortMap() {
-        this.SortMap.set(1, this.iRt), this.SortMap.set(2, this.oRt), this.SortMap.set(3, this.AYC), this.SortMap.set(4, this.RYp)
+        this.SortMap.set(1, this.iRt), this.SortMap.set(2, this.oRt), this.SortMap.set(3, this.AYC), this
+            .SortMap.set(4, this.RYp)
     }
 }
 exports.PinballRoleSelectSort = PinballRoleSelectSort;

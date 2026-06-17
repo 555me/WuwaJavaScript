@@ -20,15 +20,20 @@ const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTex
     UNLOCKBUFFKEY = 200;
 class BossRushLevelDetailInfo {
     constructor() {
-        this.LOe = 0, this.xe = 0, this.AAe = 0, this.SSn = 0, this.ySn = [], this.ISn = [], this.xAn = [], this.tll = [], this.ill = [], this.TSn = [], this.jFe = !1
+        this.LOe = 0, this.xe = 0, this.AAe = 0, this.SSn = 0, this.ySn = [], this.ISn = [], this.xAn = [], this
+            .tll = [], this.ill = [], this.TSn = [], this.jFe = !1
     }
     Phrase(t, e, s) {
-        this.LOe = t, this.SetId(e.r6n), this.SetScore(e.SMs), this.SetUnLockTime(e.Mps), this.jFe = e.Sps, this.ySn = [], this.ISn = [], this.xAn = [], this.tll = [], this.ill = [];
+        this.LOe = t, this.SetId(e.r6n), this.SetScore(e.SMs), this.SetUnLockTime(e.Mps), this.jFe = e.Sps, this
+            .ySn = [], this.ISn = [], this.xAn = [], this.tll = [], this.ill = [];
         for (const _ of e.yMs) {
             var i = new BossRushModel_1.BossRushBuffInfo;
-            i.BuffId = _.b6n, i.Slot = _.q6n, i.ChangeAble = _.G6n !== Protocol_1.Aki.Protocol.Iks.Proto_BuffLocked && _.G6n !== Protocol_1.Aki.Protocol.Iks.Proto_BuffInactive, i.State = _.G6n, this.ySn.push(i)
+            i.BuffId = _.b6n, i.Slot = _.q6n, i.ChangeAble = _.G6n !== Protocol_1.Aki.Protocol.Iks
+                .Proto_BuffLocked && _.G6n !== Protocol_1.Aki.Protocol.Iks.Proto_BuffInactive, i.State = _.G6n, this
+                .ySn.push(i)
         }
-        for (const c of this.GetConfig().OptionalBuff) {
+        for (const c of this.GetConfig()
+                .OptionalBuff) {
             var r = new BossRushModel_1.BossRushBuffInfo;
             r.BuffId = c, r.Slot = -1, r.ChangeAble = !0, this.xAn.push(r)
         }
@@ -39,13 +44,18 @@ class BossRushLevelDetailInfo {
         let o = 1;
         for (const d of e.Zal) {
             var a = new BossRushModel_1.BossRushBuffInfo;
-            a.BuffId = d, a.Slot = o++, a.ChangeAble = !0, a.State = Protocol_1.Aki.Protocol.Iks.Proto_BuffSelected, this.tll.push(a)
+            a.BuffId = d, a.Slot = o++, a.ChangeAble = !0, a.State = Protocol_1.Aki.Protocol.Iks.Proto_BuffSelected,
+                this.tll.push(a)
         }
         for (let t = o; t <= 2; t++) {
             var h = new BossRushModel_1.BossRushBuffInfo;
-            h.BuffId = 0, h.Slot = o++, h.ChangeAble = this.GetConfig().ScoreBuffCount >= t, h.State = this.GetConfig().ScoreBuffCount >= t ? Protocol_1.Aki.Protocol.Iks.Proto_BuffEmpty : Protocol_1.Aki.Protocol.Iks.Proto_BuffInactive, this.tll.push(h)
+            h.BuffId = 0, h.Slot = o++, h.ChangeAble = this.GetConfig()
+                .ScoreBuffCount >= t, h.State = this.GetConfig()
+                .ScoreBuffCount >= t ? Protocol_1.Aki.Protocol.Iks.Proto_BuffEmpty : Protocol_1.Aki.Protocol.Iks
+                .Proto_BuffInactive, this.tll.push(h)
         }
-        for (const R of this.GetConfig().ScoreBuff) {
+        for (const R of this.GetConfig()
+                .ScoreBuff) {
             var u = new BossRushModel_1.BossRushBuffInfo;
             u.BuffId = R, u.Slot = -1, u.ChangeAble = !0, this.ill.push(u)
         }
@@ -69,21 +79,26 @@ class BossRushLevelDetailInfo {
         return this.xe
     }
     GetMonsterTexturePath() {
-        return this.GetConfig().PreviewTexture
+        return this.GetConfig()
+            .PreviewTexture
     }
     GetBigMonsterTexturePath() {
-        return this.GetConfig().StageTexture
+        return this.GetConfig()
+            .StageTexture
     }
     GetMonsterName() {
-        var t = this.GetConfig().BossInfo,
+        var t = this.GetConfig()
+            .BossInfo,
             t = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(t);
         return t ? t.Name : ""
     }
     GetLevelDesc() {
-        return this.GetConfig().LevelDesc
+        return this.GetConfig()
+            .LevelDesc
     }
     GetRecommendElementIdArray() {
-        return this.GetInstanceDungeonConfig().RecommendElement
+        return this.GetInstanceDungeonConfig()
+            .RecommendElement
     }
     GetUnLockState() {
         return this.jFe
@@ -93,7 +108,11 @@ class BossRushLevelDetailInfo {
     }
     GetUnlockTimeText() {
         var t, e;
-        return TimeUtil_1.TimeUtil.GetServerTime() < this.SSn ? (t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.GetUnLockTime() - TimeUtil_1.TimeUtil.GetServerTime()), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("BossRushUnLockTime"), StringUtils_1.StringUtils.Format(e, t.CountDownText)) : MultiTextLang_1.configMultiTextLang.GetLocalTextNew("BossRushUnlockCondition")
+        return TimeUtil_1.TimeUtil.GetServerTime() < this.SSn ? (t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(
+                this.GetUnLockTime() - TimeUtil_1.TimeUtil.GetServerTime()), e = MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew("BossRushUnLockTime"), StringUtils_1.StringUtils.Format(e, t
+                .CountDownText)) : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+            "BossRushUnlockCondition")
     }
     GetUnLockTime() {
         return this.SSn
@@ -102,19 +121,26 @@ class BossRushLevelDetailInfo {
         return ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushByActivityIdAndInstanceId(this.LOe, this.xe)
     }
     GetMaxBuffCount() {
-        return 0 === ModelManager_1.ModelManager.BossRushModel.CurrentSelectBuffTabName ? this.GetConfig().BuffCount : this.GetConfig().ScoreBuffCount
+        return 0 === ModelManager_1.ModelManager.BossRushModel.CurrentSelectBuffTabName ? this.GetConfig()
+            .BuffCount : this.GetConfig()
+            .ScoreBuffCount
     }
     GetInstanceDungeonId() {
-        return this.GetConfig().InstId
+        return this.GetConfig()
+            .InstId
     }
     GetInstanceDungeonFormationId() {
-        return this.GetInstanceDungeonConfig().FightFormationId
+        return this.GetInstanceDungeonConfig()
+            .FightFormationId
     }
     GetInstanceDungeonFormationNumb() {
-        return ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(this.GetInstanceDungeonFormationId()).LimitCount.length
+        return ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(this
+                .GetInstanceDungeonFormationId())
+            .LimitCount.length
     }
     GetInstanceDungeonConfig() {
-        var t = this.GetConfig().InstId;
+        var t = this.GetConfig()
+            .InstId;
         return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)
     }
     ConvertToTeamInfo() {
@@ -122,9 +148,13 @@ class BossRushLevelDetailInfo {
             e = (t.SetCurrentSelectLevel(this), []);
         for (const r of this.TSn) {
             var s, i = r.RoleId;
-            i >= RoleDefine_1.ROBOT_DATA_MIN_ID ? (s = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(i), s = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(s.GroupId), e.push(s.Id)) : e.push(i)
+            i >= RoleDefine_1.ROBOT_DATA_MIN_ID ? (s = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(
+                    i), s = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(s.GroupId), e
+                .push(s.Id)) : e.push(i)
         }
-        return t.SetCurrentTeamMembers(e), t.LevelInfo = this, t.InitLevelBuff(this.ySn, this.ISn, this.xAn, this.tll, this.ill), t.InitPrepareSelectBuff(), t.InitPrepareSelectScoreBuff(), t.ActivityId = this.LOe, t
+        return t.SetCurrentTeamMembers(e), t.LevelInfo = this, t.InitLevelBuff(this.ySn, this.ISn, this.xAn, this
+                .tll, this.ill), t.InitPrepareSelectBuff(), t.InitPrepareSelectScoreBuff(), t.ActivityId = this.LOe,
+            t
     }
 }
 exports.BossRushLevelDetailInfo = BossRushLevelDetailInfo;
@@ -136,26 +166,35 @@ class BossRushLevelRewardData {
 exports.BossRushLevelRewardData = BossRushLevelRewardData;
 class BossRushData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.LSn = [], this.rll = new Map, this.sOn = new Map, this.TB_ = new Map, this.DSn = [], this.RSn = !1, this.USn = !1, this.s1a = !1, this.ASn = [], this.PSn = [], this.$8i = void 0, this.bB_ = new Map, this.xSn = (t, e) => {
-            var s = this.wSn(t),
-                i = this.wSn(e);
-            return s === i ? t.Id - e.Id : i - s
-        }, this.SNe = (t, e) => {
-            var s = this.wSn(e),
-                i = this.wSn(t);
-            return s === i ? t.Id - e.Id : s - i
-        }
+        super(...arguments), this.LSn = [], this.rll = new Map, this.sOn = new Map, this.TB_ = new Map, this
+            .DSn = [], this.RSn = !1, this.USn = !1, this.s1a = !1, this.ASn = [], this.PSn = [], this.$8i =
+            void 0, this.bB_ = new Map, this.xSn = (t, e) => {
+                var s = this.wSn(t),
+                    i = this.wSn(e);
+                return s === i ? t.Id - e.Id : i - s
+            }, this.SNe = (t, e) => {
+                var s = this.wSn(e),
+                    i = this.wSn(t);
+                return s === i ? t.Id - e.Id : s - i
+            }
     }
     PhraseEx(t) {
-        this.PSn = t.Xps.MMs, this.PhraseLevelInfo(this.PSn, t.Xps.vMs), this.CheckIfNewBossRushOpen(), this.PhraseRewardInfo(t.Xps.pMs), this.RefreshTaskData(t.Xps.E$s), this.$8i = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRushDataUpdate), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, this.GetRewardViewData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BossRefreshBossRushRewardRedDot, this.Id)
+        this.PSn = t.Xps.MMs, this.PhraseLevelInfo(this.PSn, t.Xps.vMs), this.CheckIfNewBossRushOpen(), this
+            .PhraseRewardInfo(t.Xps.pMs), this.RefreshTaskData(t.Xps.E$s), this.$8i = t, EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.BossRushDataUpdate), UiManager_1.UiManager.IsViewOpen(
+                "ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RefreshCommonActivityRewardPopUpView, this.GetRewardViewData()), EventSystem_1.EventSystem
+            .Emit(EventDefine_1.EEventName.BossRefreshBossRushRewardRedDot, this.Id)
     }
     RefreshSingleTaskData(e) {
         let s = this.sOn.get(e.s5n);
         if (!s) {
             s = new ActivityCommonDefine_1.ActivityTaskData;
-            var i = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushTaskConfig(e.s5n).TabId;
+            var i = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushTaskConfig(e.s5n)
+                .TabId;
             let t = this.TB_.get(i);
-            (t = t || []).push(s), this.TB_.set(i, t)
+            (t = t || [])
+            .push(s), this.TB_.set(i, t)
         }
         s.Refresh(e), this.sOn.set(e.s5n, s)
     }
@@ -242,14 +281,19 @@ class BossRushData extends ActivityData_1.ActivityBaseData {
     CheckIfNewBossRushOpen() {
         var t = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, this.Id, 0, 0),
             e = this.GSn(),
-            t = (this.RSn = t < e, ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, this.Id, UNLOCKLOCALKEY, 0));
-        this.USn = t < e, this.a1a(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+            t = (this.RSn = t < e, ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0,
+                this.Id, UNLOCKLOCALKEY, 0));
+        this.USn = t < e, this.a1a(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot, this.Id)
     }
     a1a() {
         this.s1a = !1;
-        var t = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, this.Id, UNLOCKBUFFKEY, 0),
+        var t = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, this.Id,
+                UNLOCKBUFFKEY, 0),
             e = this.h1a();
-        t < e && 0 < e && (t = this.GetBossRushLevelDetailInfo()[e - 1]) && t.GetConfig() && (this.s1a = 0 < t.GetConfig().UnlockBuff.length)
+        t < e && 0 < e && (t = this.GetBossRushLevelDetailInfo()[e - 1]) && t.GetConfig() && (this.s1a = 0 < t
+            .GetConfig()
+            .UnlockBuff.length)
     }
     h1a() {
         let e = 0;
@@ -266,16 +310,19 @@ class BossRushData extends ActivityData_1.ActivityBaseData {
     CacheNewBuffUnlock() {
         this.s1a = !1;
         var t = this.h1a();
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.Id, UNLOCKBUFFKEY, 0, t), this.a1a()
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.Id, UNLOCKBUFFKEY, 0, t), this
+            .a1a()
     }
     CacheNewUnlock() {
         this.USn = !1;
         var t = this.GSn();
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.Id, UNLOCKLOCALKEY, 0, t), this.CheckIfNewBossRushOpen()
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.Id, UNLOCKLOCALKEY, 0, t), this
+            .CheckIfNewBossRushOpen()
     }
     CacheCurrentOpenBossNum() {
         var t = this.GSn();
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.Id, 0, 0, t), this.CheckIfNewBossRushOpen()
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.Id, 0, 0, t), this
+            .CheckIfNewBossRushOpen()
     }
     EntranceRedDot() {
         return this.GetExDataRedPointShowState()
@@ -290,7 +337,9 @@ class BossRushData extends ActivityData_1.ActivityBaseData {
         return this.RebuildData(), this.GetRewardViewData()
     }
     GetRewardViewData() {
-        var t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("BossRushFullPoint"), this.GetFullScore().toString());
+        var t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "BossRushFullPoint"), this.GetFullScore()
+            .toString());
         return {
             DataPageList: [{
                 DataList: this.LSn.sort(this.xSn),
@@ -328,13 +377,15 @@ class BossRushData extends ActivityData_1.ActivityBaseData {
     }
     BSn(t) {
         var e = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushScoreConfigById(t.N6n),
-            s = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("BossRushFullScoreTips"), e.Score.toString());
+            s = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "BossRushFullScoreTips"), e.Score.toString());
         return {
             Id: t.N6n,
             NameText: s,
             RewardState: Number(t.TMs),
             ClickFunction: () => {
-                BossRushController_1.BossRushController.RequestGetBossRushReward(this.Id, t.N6n, Protocol_1.Aki.Protocol.Tks.SMs)
+                BossRushController_1.BossRushController.RequestGetBossRushReward(this.Id, t.N6n, Protocol_1
+                    .Aki.Protocol.Tks.SMs)
             },
             RewardList: this.I2e(e.RewardId),
             RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(Number(t.TMs)))
@@ -363,7 +414,8 @@ class BossRushData extends ActivityData_1.ActivityBaseData {
         return i
     }
     bSn(e, s) {
-        const i = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushByActivityIdAndInstanceId(this.Id, s.r6n);
+        const i = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushByActivityIdAndInstanceId(this.Id, s
+            .r6n);
         var r = [];
         for (let t = 0; t < s.YM_.length; t++) {
             var n = s.YM_[t],
@@ -374,7 +426,8 @@ class BossRushData extends ActivityData_1.ActivityBaseData {
                     NameTextArgs: ["" + o?.Item1, "" + s.SMs],
                     RewardState: Number(n),
                     ClickFunction: () => {
-                        BossRushController_1.BossRushController.RequestGetBossRushLevelReward(this.Id, i.Id, i.InstId, t++)
+                        BossRushController_1.BossRushController.RequestGetBossRushLevelReward(this.Id, i.Id,
+                            i.InstId, t++)
                     },
                     RewardList: this.I2e(o.Item2),
                     RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(Number(n)))
@@ -390,14 +443,16 @@ class BossRushData extends ActivityData_1.ActivityBaseData {
         const r = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushTaskConfig(t.Id);
         return {
             Id: t.Id,
-            NameText: StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Title), i.toString()),
+            NameText: StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r
+                .Title), i.toString()),
             NameTextArgs: ["" + s, "" + i],
             RewardState: ActivityCommonDefine_1.taskStateToRewardStateResolver[e],
             ClickFunction: () => {
                 BossRushController_1.BossRushController.RequestBossRushTaskReward(r.ActivityId)
             },
             RewardList: this.I2e(r.DropId),
-            RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(ActivityCommonDefine_1.taskStateToRewardStateResolver[e]))
+            RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(
+                ActivityCommonDefine_1.taskStateToRewardStateResolver[e]))
         }
     }
     GetTabRewardData(t) {

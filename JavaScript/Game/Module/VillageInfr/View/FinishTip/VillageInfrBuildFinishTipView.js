@@ -23,7 +23,19 @@ class VillageInfrBuildFinishTipView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var i, e = this.OpenParam;
-        1 === e.SelectType ? (i = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuild(e.SelectId), this.GetText(0).ShowTextNew("VillageInfr_TreeTips_Finish1"), this.GetText(1).ShowTextNew(i.Name), this.GetText(2).ShowTextNew("VillageInfr_TreeTips_Finish2")) : (i = e.SelectId, e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrLevel(i), this.GetText(0).ShowTextNew("VillageInfr_VillageTips_Upgrade"), this.GetText(1).ShowTextNew(e.Name), i >= ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrMaxLevel() ? (this.GetText(2).ShowTextNew("VillageInfr_VillageTips_Highest"), this.GetText(2).SetChangeColor(!0, this.GetText(2).changeColor)) : this.GetText(2).ShowTextNew("VillageInfr_VillageTips_Continue"))
+        1 === e.SelectType ? (i = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuild(e.SelectId),
+            this.GetText(0)
+            .ShowTextNew("VillageInfr_TreeTips_Finish1"), this.GetText(1)
+            .ShowTextNew(i.Name), this.GetText(2)
+            .ShowTextNew("VillageInfr_TreeTips_Finish2")) : (i = e.SelectId, e = ConfigManager_1
+            .ConfigManager.VillageInfrConfig.GetInfrLevel(i), this.GetText(0)
+            .ShowTextNew("VillageInfr_VillageTips_Upgrade"), this.GetText(1)
+            .ShowTextNew(e.Name), i >= ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrMaxLevel() ? (
+                this.GetText(2)
+                .ShowTextNew("VillageInfr_VillageTips_Highest"), this.GetText(2)
+                .SetChangeColor(!0, this.GetText(2)
+                    .changeColor)) : this.GetText(2)
+            .ShowTextNew("VillageInfr_VillageTips_Continue"))
     }
 }
 exports.VillageInfrBuildFinishTipView = VillageInfrBuildFinishTipView;

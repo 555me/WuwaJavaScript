@@ -9,7 +9,8 @@ class UnionPointGroupHelper {
         if (o === fb_component_1.UnionPointGroup.PointGroupByLayer) return new fb_component_1.PointGroupByLayer
     }
     static ReadUnionPointGroup(o, e) {
-        return void 0 !== e && o === fb_component_1.UnionPointGroup.PointGroupByLayer ? FbPointGroupByLayer_1.FbPointGroupByLayer.Create(e) : void 0
+        return void 0 !== e && o === fb_component_1.UnionPointGroup.PointGroupByLayer ? FbPointGroupByLayer_1
+            .FbPointGroupByLayer.Create(e) : void 0
     }
 }
 exports.UnionPointGroupHelper = UnionPointGroupHelper;

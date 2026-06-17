@@ -8,9 +8,12 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     InventoryDefine_1 = require("../InventoryDefine");
 class PhantomManageConfigData {
     constructor(t) {
-        this.E9 = Protocol_1.Aki.Protocol.Oxu.Proto_AutoLock, this.Xy = -1, this.Xqu = !1, this.he = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(InventoryDefine_1.EMPTY_CONFIG_TEXT_ID), this.Yqu = new Map, this.qdd = -1, this.Xy = t;
+        this.E9 = Protocol_1.Aki.Protocol.Oxu.Proto_AutoLock, this.Xy = -1, this.Xqu = !1, this.he = ConfigManager_1
+            .ConfigManager.TextConfig.GetMultiText(InventoryDefine_1.EMPTY_CONFIG_TEXT_ID), this.Yqu = new Map, this
+            .qdd = -1, this.Xy = t;
         t = ModelManager_1.ModelManager.InventoryModel.GetFilterIdConst();
-        for (const e of ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(t).RuleList) this.Yqu.set(e, [])
+        for (const e of ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(t)
+                .RuleList) this.Yqu.set(e, [])
     }
     SetDisplayIndex(t) {
         this.qdd = t
@@ -49,7 +52,8 @@ class PhantomManageConfigData {
     SetRuleIdMapValueList(t) {
         this.Yqu.clear();
         var e = ModelManager_1.ModelManager.InventoryModel.GetFilterIdConst();
-        for (const r of ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(e).RuleList) this.Yqu.set(r, t.get(r) ?? [])
+        for (const r of ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(e)
+                .RuleList) this.Yqu.set(r, t.get(r) ?? [])
     }
     SetType(t) {
         this.E9 = t
@@ -86,9 +90,11 @@ class PhantomManageConfigData {
         }
     }
     Reset(t, e) {
-        this.Xy = t ? -1 : this.Xy, this.Xqu = !1, this.he = e ? ConfigManager_1.ConfigManager.TextConfig.GetMultiText(InventoryDefine_1.EMPTY_CONFIG_TEXT_ID) : this.he, this.Yqu.clear();
+        this.Xy = t ? -1 : this.Xy, this.Xqu = !1, this.he = e ? ConfigManager_1.ConfigManager.TextConfig
+            .GetMultiText(InventoryDefine_1.EMPTY_CONFIG_TEXT_ID) : this.he, this.Yqu.clear();
         t = ModelManager_1.ModelManager.InventoryModel.GetFilterIdConst();
-        for (const r of ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(t).RuleList) this.Yqu.set(r, [])
+        for (const r of ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(t)
+                .RuleList) this.Yqu.set(r, [])
     }
     Clone() {
         var t = new PhantomManageConfigData(this.Xy);

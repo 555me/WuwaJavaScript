@@ -49,7 +49,10 @@ class MotorcycleRailMoveView extends UiTickViewBase_1.UiTickViewBase {
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(15, [12, 7, 8, 40, 41], !0)
     }
     async NewAllSkillItems() {
-        var e = [this.GetItem(0).GetOwner(), this.GetItem(1).GetOwner()];
+        var e = [this.GetItem(0)
+            .GetOwner(), this.GetItem(1)
+            .GetOwner()
+        ];
         await Promise.all(e.map(async (e, t) => this.fet(e, t)))
     }
     async fet(e, t) {
@@ -57,13 +60,18 @@ class MotorcycleRailMoveView extends UiTickViewBase_1.UiTickViewBase {
         return await i.NewByRootActorAsync(e, t), this.det.push(i), i
     }
     Cet() {
-        this.det[0].RefreshByMoveType(InputEnums_1.EInputAxis.MoveRight, -1, !1), this.det[1].RefreshByMoveType(InputEnums_1.EInputAxis.MoveRight, 1, !1), this.det[0].RefreshKeyByActionName(actionNameList[0]), this.det[1].RefreshKeyByActionName(actionNameList[1]), this.det[0].SetCustomSkillItemEnable(!1), this.det[1].SetCustomSkillItemEnable(!1)
+        this.det[0].RefreshByMoveType(InputEnums_1.EInputAxis.MoveRight, -1, !1), this.det[1].RefreshByMoveType(
+                InputEnums_1.EInputAxis.MoveRight, 1, !1), this.det[0].RefreshKeyByActionName(actionNameList[
+            0]), this.det[1].RefreshKeyByActionName(actionNameList[1]), this.det[0].SetCustomSkillItemEnable(!
+            1), this.det[1].SetCustomSkillItemEnable(!1)
     }
     OnAddEventListener() {
-        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.BindActions(actionNameList, this.bMe)
+        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.BindActions(
+            actionNameList, this.bMe)
     }
     OnRemoveEventListener() {
-        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.UnBindActions(actionNameList, this.bMe)
+        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.UnBindActions(
+            actionNameList, this.bMe)
     }
     OnBeforeDestroy() {
         for (const e of this.det) e.Destroy();
@@ -75,7 +83,10 @@ class MotorcycleRailMoveView extends UiTickViewBase_1.UiTickViewBase {
     }
     c$e() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && (e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(216)) && (this.mdt(e, switchLeftTag, this.wRm, !0), this.mdt(e, switchRightTag, this.LRm, !0))
+        ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(e) && (e = ControllerHolder_1
+            .ControllerHolder.FormationDataController.GetPlayerEntity(e)
+            ?.GetComponent(216)) && (this.mdt(e, switchLeftTag, this.wRm, !0), this.mdt(e, switchRightTag,
+            this.LRm, !0))
     }
     m$e() {
         for (const e of this.ldt) e.EndTask();

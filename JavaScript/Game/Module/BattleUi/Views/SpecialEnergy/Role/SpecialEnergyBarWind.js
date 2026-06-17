@@ -27,7 +27,10 @@ class SpecialEnergyBarWind extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
         t.push(this.InitBarItem()), await Promise.all(t)
     }
     async InitBarItem() {
-        this.Rdt = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.Rdt.ForceHideBottomLine = !0, this.Rdt.ForceEffectBasePercent = EFFECT_BASE_PERCENT, this.Rdt.InitData(this.RoleData, this.Config, !0), await this.Rdt.InitByActorAsync(this.GetItem(0).GetOwner())
+        this.Rdt = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.Rdt.ForceHideBottomLine = !0, this.Rdt
+            .ForceEffectBasePercent = EFFECT_BASE_PERCENT, this.Rdt.InitData(this.RoleData, this.Config, !0),
+            await this.Rdt.InitByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     OnStart() {
         this.InitTweenAnim(4), this.InitTweenAnim(5), this.Gdl(!0);
@@ -48,10 +51,16 @@ class SpecialEnergyBarWind extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
         this.rEc(e, t)
     }
     rEc(t, e = !1) {
-        this.DB === t && !e || ((this.DB = t) ? (this.GetItem(1)?.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!0)) : (this.GetItem(1)?.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!1)), e) || (t ? (this.PlayTweenAnim(4), this.StopTweenAnim(5)) : (this.StopTweenAnim(4), this.PlayTweenAnim(5)))
+        this.DB === t && !e || ((this.DB = t) ? (this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(2)
+            ?.SetUIActive(!0)) : (this.GetItem(1)
+            ?.SetUIActive(!0), this.GetItem(2)
+            ?.SetUIActive(!1)), e) || (t ? (this.PlayTweenAnim(4), this.StopTweenAnim(5)) : (this
+            .StopTweenAnim(4), this.PlayTweenAnim(5)))
     }
     iEc(t, e = !1) {
-        this.eEc === t && !e || (this.eEc = t, this.GetItem(3)?.SetUIActive(!t))
+        this.eEc === t && !e || (this.eEc = t, this.GetItem(3)
+            ?.SetUIActive(!t))
     }
     Tick(t) {
         super.Tick(t), this.Rdt?.Tick(t)

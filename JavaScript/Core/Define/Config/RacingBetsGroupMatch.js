@@ -56,7 +56,8 @@ class RacingBetsGroupMatch {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRacingBetsGroupMatch(t, s) {
-        return (s || new RacingBetsGroupMatch).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RacingBetsGroupMatch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -85,12 +86,14 @@ class RacingBetsGroupMatch {
     name(t) {
         var s = this.J7.__offset(this.z7, 16),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     shortname(t) {
         var s = this.J7.__offset(this.z7, 18),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetLegmatchesAt(t) {
         return this.legmatches(t)
@@ -105,7 +108,9 @@ class RacingBetsGroupMatch {
     }
     legmatchesArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDangolistAt(t) {
         return this.dangolist(t)
@@ -120,7 +125,9 @@ class RacingBetsGroupMatch {
     }
     dangolistArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     advanceddangocount() {
         var t = this.J7.__offset(this.z7, 24);

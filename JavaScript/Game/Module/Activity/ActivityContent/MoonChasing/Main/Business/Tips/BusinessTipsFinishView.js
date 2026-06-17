@@ -23,15 +23,23 @@ const puerts_1 = require("puerts"),
     TWEEN_TIME = 1;
 class RewardItem extends UiPanelBase_1.UiPanelBase {
     constructor(i) {
-        super(), this.ItemId = i, this.psa = 0, this.rDa = 0, this.qte = 0, this.CurrentValueDelegate = void 0, this.ExpTweener = void 0, this.$pt = void 0, this.Msa = i => {
-            this.GetText(1)?.SetText(i.toString())
-        }, this.oDa = () => {
-            this.KillExpTweener(), AudioSystem_1.AudioSystem.PostEvent("play_ui_figure_up_2"), this.$pt.PlaySequenceAsync("Add", new CustomPromise_1.CustomPromise).finally(() => {
-                this.IsDestroyOrDestroying || (this.ExpTweener = UE.LTweenBPLibrary.IntTo(GlobalData_1.GlobalData.World, this.CurrentValueDelegate, this.rDa, this.qte, TWEEN_TIME), this.ExpTweener.OnCompleteCallBack.Bind(this.Esa))
-            })
-        }, this.Esa = () => {
-            this.KillExpTweener(), this.GetText(3)?.SetUIActive(!0), this.GetText(2)?.SetUIActive(!1), this.$pt?.PlayLevelSequenceByName("Addition02")
-        }
+        super(), this.ItemId = i, this.psa = 0, this.rDa = 0, this.qte = 0, this.CurrentValueDelegate = void 0,
+            this.ExpTweener = void 0, this.$pt = void 0, this.Msa = i => {
+                this.GetText(1)
+                    ?.SetText(i.toString())
+            }, this.oDa = () => {
+                this.KillExpTweener(), AudioSystem_1.AudioSystem.PostEvent("play_ui_figure_up_2"), this.$pt
+                    .PlaySequenceAsync("Add", new CustomPromise_1.CustomPromise)
+                    .finally(() => {
+                        this.IsDestroyOrDestroying || (this.ExpTweener = UE.LTweenBPLibrary.IntTo(
+                            GlobalData_1.GlobalData.World, this.CurrentValueDelegate, this.rDa, this
+                            .qte, TWEEN_TIME), this.ExpTweener.OnCompleteCallBack.Bind(this.Esa))
+                    })
+            }, this.Esa = () => {
+                this.KillExpTweener(), this.GetText(3)
+                    ?.SetUIActive(!0), this.GetText(2)
+                    ?.SetUIActive(!1), this.$pt?.PlayLevelSequenceByName("Addition02")
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -44,28 +52,46 @@ class RewardItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await this.SetItemIconAsync(this.GetTexture(0), this.ItemId)
+        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await this.SetItemIconAsync(
+            this.GetTexture(0), this.ItemId)
     }
     OnStart() {
-        this.GetText(1)?.SetUIActive(!0), this.GetText(2)?.SetUIActive(!1), this.GetText(3)?.SetUIActive(!1), this.Tsa(!1), this.CurrentValueDelegate = (0, puerts_1.toManualReleaseDelegate)(this.Msa)
+        this.GetText(1)
+            ?.SetUIActive(!0), this.GetText(2)
+            ?.SetUIActive(!1), this.GetText(3)
+            ?.SetUIActive(!1), this.Tsa(!1), this.CurrentValueDelegate = (0, puerts_1.toManualReleaseDelegate)(
+                this.Msa)
     }
     OnBeforeDestroy() {
-        this.KillExpTweener(), (0, puerts_1.releaseManualReleaseDelegate)(this.Msa), this.CurrentValueDelegate = void 0, this.$pt?.Clear()
+        this.KillExpTweener(), (0, puerts_1.releaseManualReleaseDelegate)(this.Msa), this.CurrentValueDelegate =
+            void 0, this.$pt?.Clear()
     }
     KillExpTweener() {
         this.ExpTweener && (this.ExpTweener.Kill(), this.ExpTweener = void 0)
     }
     ysa() {
-        this.GetText(1)?.SetText(this.psa.toString()), this.GetText(3)?.SetText(this.qte.toString())
+        this.GetText(1)
+            ?.SetText(this.psa.toString()), this.GetText(3)
+            ?.SetText(this.qte.toString())
     }
     async ShowAddValue() {
-        this.GetText(2)?.SetUIActive(!0), this.GetText(2)?.SetText("+" + this.rDa), await this.kCa()
+        this.GetText(2)
+            ?.SetUIActive(!0), this.GetText(2)
+            ?.SetText("+" + this.rDa), await this.kCa()
     }
     async kCa() {
-        await this.$pt.PlaySequenceAsync("Addition01", new CustomPromise_1.CustomPromise), this.IsDestroyOrDestroying || (this.qte === this.rDa ? (this.ExpTweener = UE.LTweenBPLibrary.IntTo(GlobalData_1.GlobalData.World, this.CurrentValueDelegate, this.psa, this.qte, TWEEN_TIME), this.ExpTweener.OnCompleteCallBack.Bind(this.Esa)) : (this.ExpTweener = UE.LTweenBPLibrary.IntTo(GlobalData_1.GlobalData.World, this.CurrentValueDelegate, this.psa, this.rDa, TWEEN_TIME), this.ExpTweener.OnCompleteCallBack.Bind(this.oDa)))
+        await this.$pt.PlaySequenceAsync("Addition01", new CustomPromise_1.CustomPromise), this
+            .IsDestroyOrDestroying || (this.qte === this.rDa ? (this.ExpTweener = UE.LTweenBPLibrary.IntTo(
+                GlobalData_1.GlobalData.World, this.CurrentValueDelegate, this.psa, this.qte, TWEEN_TIME
+                ), this.ExpTweener.OnCompleteCallBack.Bind(this.Esa)) : (this.ExpTweener = UE
+                .LTweenBPLibrary.IntTo(GlobalData_1.GlobalData.World, this.CurrentValueDelegate, this.psa,
+                    this.rDa, TWEEN_TIME), this.ExpTweener.OnCompleteCallBack.Bind(this.oDa)))
     }
     Tsa(i) {
-        this.GetItem(4)?.SetUIActive(i), i && (i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData(), this.GetText(5)?.SetText(i.Ratio + "%"))
+        this.GetItem(4)
+            ?.SetUIActive(i), i && (i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData(),
+                this.GetText(5)
+                ?.SetText(i.Ratio + "%"))
     }
     UpdateItem(i, e, t) {
         this.qte = i, this.rDa = e, this.ysa(), this.Tsa(t)
@@ -73,16 +99,20 @@ class RewardItem extends UiPanelBase_1.UiPanelBase {
 }
 class BusinessTipsFinishView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CharacterListModule = void 0, this.FirstReward = void 0, this.SecondReward = void 0, this.CaptionItem = void 0, this.TDe = void 0, this.dke = () => new CharacterItemWithLine_1.CharacterItemWithLine, this.Mke = () => {
-            var i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData(),
-                e = ModelManager_1.ModelManager.MoonChasingModel.GetPopularityValue(),
-                t = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetPlayerRoleId(),
-                s = i.LastPopularity < e ? "Moonfiesta_Title1" : "Moonfiesta_Title2",
-                t = new MoonChasingPopularityUpData_1.MoonChasingPopularityUpData(t, i.LastPopularity, e, i.GetRoleDialog(), s);
-            ControllerHolder_1.ControllerHolder.MoonChasingController.OpenTipsPopularityUpView(t)
-        }, this.Bwa = (i, e) => {
-            "New01" === e && ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData().IsBest && AudioSystem_1.AudioSystem.PostEvent("play_ui_zhuiyuejie_positive")
-        }
+        super(...arguments), this.CharacterListModule = void 0, this.FirstReward = void 0, this.SecondReward =
+            void 0, this.CaptionItem = void 0, this.TDe = void 0, this.dke = () => new CharacterItemWithLine_1
+            .CharacterItemWithLine, this.Mke = () => {
+                var i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData(),
+                    e = ModelManager_1.ModelManager.MoonChasingModel.GetPopularityValue(),
+                    t = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetPlayerRoleId(),
+                    s = i.LastPopularity < e ? "Moonfiesta_Title1" : "Moonfiesta_Title2",
+                    t = new MoonChasingPopularityUpData_1.MoonChasingPopularityUpData(t, i.LastPopularity, e, i
+                        .GetRoleDialog(), s);
+                ControllerHolder_1.ControllerHolder.MoonChasingController.OpenTipsPopularityUpView(t)
+            }, this.Bwa = (i, e) => {
+                "New01" === e && ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData()
+                    .IsBest && AudioSystem_1.AudioSystem.PostEvent("play_ui_zhuiyuejie_positive")
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -106,22 +136,40 @@ class BusinessTipsFinishView extends UiViewBase_1.UiViewBase {
     }
     Qpa() {
         var i;
-        ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData().EvaluationLevel < BusinessDefine_1.SPECIAL_LEVEL && ((i = new UiViewData_1.UiViewData).StartSequenceName = "Start01", this.UiViewSequence?.SetSequenceName(i))
+        ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData()
+            .EvaluationLevel < BusinessDefine_1.SPECIAL_LEVEL && ((i = new UiViewData_1.UiViewData)
+                .StartSequenceName = "Start01", this.UiViewSequence?.SetSequenceName(i))
     }
     async OnBeforeStartAsync() {
-        this.RootActor?.OnSequencePlayEvent.Bind(this.Bwa), this.Qpa(), this.GetButton(6)?.RootUIComp.SetUIActive(!1), this.CharacterListModule = new CharacterListModule_1.CharacterListModule(this.dke);
+        this.RootActor?.OnSequencePlayEvent.Bind(this.Bwa), this.Qpa(), this.GetButton(6)
+            ?.RootUIComp.SetUIActive(!1), this.CharacterListModule = new CharacterListModule_1
+            .CharacterListModule(this.dke);
         var i = ConfigManager_1.ConfigManager.BusinessConfig.GetCoinItemId(),
             e = ConfigManager_1.ConfigManager.BusinessConfig.GetWishItemId(),
-            i = (this.FirstReward = new RewardItem(i), this.SecondReward = new RewardItem(e), await Promise.all([this.CharacterListModule.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.FirstReward.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.SecondReward.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.U3e()]), ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData()),
-            e = (await this.CharacterListModule.RefreshByDataAsync(i.GetResultCharacterList()), this.FirstReward.UpdateItem(i.Gold, i.BaseGold, i.IsTriggerEvent && i.IsInvestSuccess), this.SecondReward.UpdateItem(i.Wish, i.BaseWish, !1), this.GetItem(1)?.SetUIActive(!i.IsBest), this.GetItem(2)?.SetUIActive(i.IsBest), ConfigManager_1.ConfigManager.BusinessConfig.GetEvaluateByLevel(i.EvaluationLevel));
+            i = (this.FirstReward = new RewardItem(i), this.SecondReward = new RewardItem(e), await Promise.all(
+                    [this.CharacterListModule.CreateThenShowByActorAsync(this.GetItem(5)
+                        .GetOwner()), this.FirstReward.CreateThenShowByActorAsync(this.GetItem(3)
+                        .GetOwner()), this.SecondReward.CreateThenShowByActorAsync(this.GetItem(4)
+                        .GetOwner()), this.U3e()]), ModelManager_1.ModelManager.MoonChasingBusinessModel
+                .GetResultData()),
+            e = (await this.CharacterListModule.RefreshByDataAsync(i.GetResultCharacterList()), this.FirstReward
+                .UpdateItem(i.Gold, i.BaseGold, i.IsTriggerEvent && i.IsInvestSuccess), this.SecondReward
+                .UpdateItem(i.Wish, i.BaseWish, !1), this.GetItem(1)
+                ?.SetUIActive(!i.IsBest), this.GetItem(2)
+                ?.SetUIActive(i.IsBest), ConfigManager_1.ConfigManager.BusinessConfig.GetEvaluateByLevel(i
+                    .EvaluationLevel));
         await this.SetTextureAsync(e.Icon, this.GetTexture(0))
     }
     OnAfterPlayStartSequence() {
-        AudioSystem_1.AudioSystem.PostEvent("play_ui_figure_up_end"), this.FirstReward?.ShowAddValue(), this.SecondReward?.ShowAddValue().finally(() => {
-            this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.TDe = void 0, this.GetButton(6)?.RootUIComp.SetUIActive(!0), this.UiViewSequence?.PlaySequencePurely("AtnStart")
-            }, 1e3 * TWEEN_TIME)
-        })
+        AudioSystem_1.AudioSystem.PostEvent("play_ui_figure_up_end"), this.FirstReward?.ShowAddValue(), this
+            .SecondReward?.ShowAddValue()
+            .finally(() => {
+                this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                    this.TDe = void 0, this.GetButton(6)
+                        ?.RootUIComp.SetUIActive(!0), this.UiViewSequence?.PlaySequencePurely(
+                            "AtnStart")
+                }, 1e3 * TWEEN_TIME)
+            })
     }
     OnBeforeDestroy() {
         this.RootActor?.OnSequencePlayEvent.Unbind(), this.GAn()

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionExitVehicleType = exports.unionToUnionExitVehicleType = exports.UnionExitVehicleType = void 0;
+        value: !0
+    }), exports.unionListToUnionExitVehicleType = exports.unionToUnionExitVehicleType = exports.UnionExitVehicleType =
+    void 0;
 const exit_vehicle_launch_js_1 = require("../fb-action/exit-vehicle-launch.js"),
     exit_vehicle_stand_up_js_1 = require("../fb-action/exit-vehicle-stand-up.js"),
     exit_vehicle_teleport_js_1 = require("../fb-action/exit-vehicle-teleport.js");
@@ -35,7 +36,10 @@ function unionListToUnionExitVehicleType(e, i, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.ExitVehicleLaunch = 1] = "ExitVehicleLaunch", e[e.ExitVehicleStandUp = 2] = "ExitVehicleStandUp", e[e.ExitVehicleTeleport = 3] = "ExitVehicleTeleport"
-}(UnionExitVehicleType = exports.UnionExitVehicleType || (exports.UnionExitVehicleType = {})), exports.unionToUnionExitVehicleType = unionToUnionExitVehicleType, exports.unionListToUnionExitVehicleType = unionListToUnionExitVehicleType;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.ExitVehicleLaunch = 1] = "ExitVehicleLaunch", e[e.ExitVehicleStandUp = 2] =
+        "ExitVehicleStandUp", e[e.ExitVehicleTeleport = 3] = "ExitVehicleTeleport"
+}(UnionExitVehicleType = exports.UnionExitVehicleType || (exports.UnionExitVehicleType = {})), exports
+    .unionToUnionExitVehicleType = unionToUnionExitVehicleType, exports.unionListToUnionExitVehicleType =
+    unionListToUnionExitVehicleType;
 //# sourceMappingURL=union-exit-vehicle-type.js.map

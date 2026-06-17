@@ -12,10 +12,12 @@ class NpcHitShow {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsNpcHitShow(t, i) {
-        return (i || new NpcHitShow).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NpcHitShow)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcHitShow(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcHitShow).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcHitShow)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     hitMontage(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class NpcHitShow {
     }
     hitBubble(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new bubble_index_js_1.BubbleIndex).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new bubble_index_js_1.BubbleIndex)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     bubbleRate() {
         var t = this.bb.__offset(this.bb_pos, 8);

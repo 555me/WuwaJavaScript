@@ -18,13 +18,16 @@ class MotorSkinShow {
         return this.freeitem()
     }
     get ItemCount() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.itemcountLength(), this.itemcountKey, this.itemcountValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.itemcountLength(), this.itemcountKey, this.itemcountValue,
+            this)
     }
     itemcountKey(t) {
-        return this.itemcount(t)?.key()
+        return this.itemcount(t)
+            ?.key()
     }
     itemcountValue(t) {
-        return this.itemcount(t)?.value()
+        return this.itemcount(t)
+            ?.value()
     }
     get Icon() {
         return this.icon()
@@ -45,7 +48,8 @@ class MotorSkinShow {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsMotorSkinShow(t, i) {
-        return (i || new MotorSkinShow).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MotorSkinShow)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -64,7 +68,8 @@ class MotorSkinShow {
     }
     itemcount(t, i) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicStringInt_1.DicStringInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     itemcountLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -73,22 +78,26 @@ class MotorSkinShow {
     icon(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     name(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     typedescription(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     desc(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     jumpdiyroot() {
         var t = this.J7.__offset(this.z7, 20);

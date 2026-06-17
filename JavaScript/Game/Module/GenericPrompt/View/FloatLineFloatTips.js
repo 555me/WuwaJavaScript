@@ -10,7 +10,13 @@ class FloatLineFloatTips extends GenericPromptFloatTipsBase_1.GenericPromptFloat
     }
     OnStart() {
         var t;
-        super.OnStart(), this.QYt = this.MainText.GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.XYt = this.ExtraText.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.QYt?.SetSelectorOffset(1), this.XYt && (t = .5 * this.TickDuration, t = this.XYt.GetPlayTween().duration > t ? t : this.XYt.GetPlayTween().duration, this.XYt.GetPlayTween().duration = t, this.XYt?.Play())
+        super.OnStart(), this.QYt = this.MainText.GetOwner()
+            .GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.XYt = this.ExtraText.GetOwner()
+            .GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.QYt?.SetSelectorOffset(1), this
+            .XYt && (t = .5 * this.TickDuration, t = this.XYt.GetPlayTween()
+                .duration > t ? t : this.XYt.GetPlayTween()
+                .duration, this.XYt.GetPlayTween()
+                .duration = t, this.XYt?.Play())
     }
 }
 exports.FloatLineFloatTips = FloatLineFloatTips;

@@ -16,10 +16,17 @@ class PilotThrowAimItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(0)?.SetUIActive(!0), this.GetItem(1)?.SetUIActive(!1)
+        this.GetItem(0)
+            ?.SetUIActive(!0), this.GetItem(1)
+            ?.SetUIActive(!1)
     }
     OnFocusTarget(e) {
-        e ? (this.GetItem(0)?.SetUIActive(!1), this.GetItem(1)?.SetUIActive(!0), this.GetText(2)?.SetText(e)) : (this.GetItem(0)?.SetUIActive(!0), this.GetItem(1)?.SetUIActive(!1))
+        e ? (this.GetItem(0)
+            ?.SetUIActive(!1), this.GetItem(1)
+            ?.SetUIActive(!0), this.GetText(2)
+            ?.SetText(e)) : (this.GetItem(0)
+            ?.SetUIActive(!0), this.GetItem(1)
+            ?.SetUIActive(!1))
     }
 }
 exports.PilotThrowAimItem = PilotThrowAimItem;

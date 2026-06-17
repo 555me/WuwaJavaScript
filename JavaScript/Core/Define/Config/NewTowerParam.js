@@ -30,25 +30,31 @@ class NewTowerParam {
         return this.defaultcostenergy()
     }
     get CostEnergy() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.costenergyLength(), this.costenergyKey, this.costenergyValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.costenergyLength(), this.costenergyKey, this.costenergyValue,
+            this)
     }
     costenergyKey(t) {
-        return this.costenergy(t)?.key()
+        return this.costenergy(t)
+            ?.key()
     }
     costenergyValue(t) {
-        return this.costenergy(t)?.value()
+        return this.costenergy(t)
+            ?.value()
     }
     get EnhanceRoleIds() {
         return GameUtils_1.GameUtils.ConvertToArray(this.enhanceroleidsLength(), this.enhanceroleids, this)
     }
     get SpecialUpRoleIds() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.specialuproleidsLength(), this.specialuproleidsKey, this.specialuproleidsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.specialuproleidsLength(), this.specialuproleidsKey, this
+            .specialuproleidsValue, this)
     }
     specialuproleidsKey(t) {
-        return this.specialuproleids(t)?.key()
+        return this.specialuproleids(t)
+            ?.key()
     }
     specialuproleidsValue(t) {
-        return this.specialuproleids(t)?.value()
+        return this.specialuproleids(t)
+            ?.value()
     }
     get CycleName() {
         return this.cyclename()
@@ -57,7 +63,8 @@ class NewTowerParam {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsNewTowerParam(t, i) {
-        return (i || new NewTowerParam).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NewTowerParam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     cycleid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -92,7 +99,8 @@ class NewTowerParam {
     }
     costenergy(t, i) {
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     costenergyLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -111,14 +119,17 @@ class NewTowerParam {
     }
     enhanceroleidsArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSpecialuproleidsAt(t, i) {
         return this.specialuproleids(t)
     }
     specialuproleids(t, i) {
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     specialuproleidsLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -127,7 +138,8 @@ class NewTowerParam {
     cyclename(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.NewTowerParam = NewTowerParam;

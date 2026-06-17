@@ -16,9 +16,10 @@ const UE = require("ue"),
     FloroRanchPopupRewardItem_1 = require("./FloroRanchPopupRewardItem");
 class FloroRanchPopupRewardPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.DQu = void 0, this.Vyu = new Set, this.jyu = [], this.TDe = void 0, this.ST1 = void 0, this.Hyu = void 0, this.ARu = void 0, this.PQu = void 0, this.J_ = e => {
-            for (const i of this.Vyu) i.Tick(e)
-        }
+        super(...arguments), this.DQu = void 0, this.Vyu = new Set, this.jyu = [], this.TDe = void 0, this.ST1 =
+            void 0, this.Hyu = void 0, this.ARu = void 0, this.PQu = void 0, this.J_ = e => {
+                for (const i of this.Vyu) i.Tick(e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -37,15 +38,19 @@ class FloroRanchPopupRewardPanel extends UiPanelBase_1.UiPanelBase {
         this.Hyu = this.GetItem(1), this.Hyu.SetUIActive(!1)
     }
     OnBeforeShow() {
-        this.TDe = ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Forever(this.J_, TimerSystem_1.MIN_TIME)
+        this.TDe = ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Forever(this.J_,
+            TimerSystem_1.MIN_TIME)
     }
     OnBeforeHide() {
-        this.TDe && (ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Remove(this.TDe), this.TDe = void 0)
+        this.TDe && (ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Remove(this.TDe),
+            this.TDe = void 0)
     }
     async $yu() {
         let e = void 0;
         var i;
-        return 0 < this.jyu.length ? e = this.jyu.pop() : (i = this.GetItem(0), e = new FloroRanchPopupRewardItem_1.FloroRanchPopupRewardItem, i = LguiUtil_1.LguiUtil.CopyItem(this.Hyu, i), await e.CreateThenShowByActorAsync(i.GetOwner()), e.InitCurve(this.ST1)), e
+        return 0 < this.jyu.length ? e = this.jyu.pop() : (i = this.GetItem(0), e =
+            new FloroRanchPopupRewardItem_1.FloroRanchPopupRewardItem, i = LguiUtil_1.LguiUtil.CopyItem(this
+                .Hyu, i), await e.CreateThenShowByActorAsync(i.GetOwner()), e.InitCurve(this.ST1)), e
     }
     SSu(e) {
         this.Vyu.delete(e), this.jyu.push(e)
@@ -63,7 +68,9 @@ class FloroRanchPopupRewardPanel extends UiPanelBase_1.UiPanelBase {
         var r = Vector_1.Vector.Create(),
             t = e.GetRewardPopTransform();
         if (t)
-            if (Vector_1.Vector.Create(t.GetLocation()).Addition(FloroRanchDefine_1.floroRanchPopupRewardOffset, r), ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsSkip) 0 === i ? this.ARu(a) : 1 === i && this.PQu(a);
+            if (Vector_1.Vector.Create(t.GetLocation())
+                .Addition(FloroRanchDefine_1.floroRanchPopupRewardOffset, r), ModelManager_1.ModelManager
+                .FloroRanchGamePlayModel.IsSkip) 0 === i ? this.ARu(a) : 1 === i && this.PQu(a);
             else {
                 var o = await this.$yu();
                 switch (this.Vyu.add(o), o.FollowPosition(r), e.ShowCoinNiagara(a), i) {
@@ -85,21 +92,25 @@ class FloroRanchPopupRewardPanel extends UiPanelBase_1.UiPanelBase {
             const t = Vector_1.Vector.Create(),
                 o = (e.Addition(FloroRanchDefine_1.floroRanchPopupRewardOffset, t), this.DQu);
             i.PopupReward(e, t, () => {
-                AudioSystem_1.AudioSystem.PostEvent("play_ui_muchang_itemcost_close"), i.PlayBezierCurve(t, o, () => {
-                    i.PlayCloseRewardAnim().then(() => {
-                        this.SSu(i)
-                    }), this.ARu(a)
-                })
-            }), await ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Wait(FloroRanchDefine_1.FLORO_RANCH_REWARD_COIN_BEZIER_WAIT_TIME)
+                AudioSystem_1.AudioSystem.PostEvent("play_ui_muchang_itemcost_close"), i
+                    .PlayBezierCurve(t, o, () => {
+                        i.PlayCloseRewardAnim()
+                            .then(() => {
+                                this.SSu(i)
+                            }), this.ARu(a)
+                    })
+            }), await ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Wait(
+                FloroRanchDefine_1.FLORO_RANCH_REWARD_COIN_BEZIER_WAIT_TIME)
         }
     }
     async ESu(e, i, a) {
         var r = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(2),
             r = (i.Refresh(a, r.GetSmallIcon()), i.PlayShowRewardAnim(), Vector_1.Vector.Create()),
             e = (e.Addition(FloroRanchDefine_1.floroRanchPopupRewardOffset, r), i.PopupReward(e, r, () => {
-                i.PlayHideRewardAnim().then(() => {
-                    this.SSu(i)
-                }), this.PQu(a)
+                i.PlayHideRewardAnim()
+                    .then(() => {
+                        this.SSu(i)
+                    }), this.PQu(a)
             }), ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetPopupRewardWaitTime());
         await ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Wait(e)
     }
@@ -107,9 +118,10 @@ class FloroRanchPopupRewardPanel extends UiPanelBase_1.UiPanelBase {
         var r = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(3),
             a = (i.Refresh(a, r.GetSmallIcon()), i.PlayShowRewardAnim(), Vector_1.Vector.Create()),
             r = (e.Addition(FloroRanchDefine_1.floroRanchPopupRewardOffset, a), i.PopupReward(e, a, () => {
-                i.PlayHideRewardAnim().then(() => {
-                    this.SSu(i)
-                })
+                i.PlayHideRewardAnim()
+                    .then(() => {
+                        this.SSu(i)
+                    })
             }), ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetPopupRewardWaitTime());
         await ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Wait(r)
     }

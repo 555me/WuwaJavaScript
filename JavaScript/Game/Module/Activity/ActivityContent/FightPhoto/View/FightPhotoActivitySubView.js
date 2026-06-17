@@ -14,7 +14,11 @@ class FightPhotoActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBas
             UiManager_1.UiManager.OpenView("FightPhotoRewardView", this.ActivityBaseData)
         }, this.tWt = () => {
             var i;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("FightPhotoLoadingView", this.ActivityBaseData) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1
+                .ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : this.ActivityBaseData
+                .GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("FightPhotoLoadingView",
+                    this.ActivityBaseData) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(),
+                    UiManager_1.UiManager.OpenView("QuestView", i))
         }
     }
     OnRegisterComponent() {
@@ -30,15 +34,25 @@ class FightPhotoActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBas
         ]
     }
     async OnBeforeStartAsync() {
-        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData);
-        var i = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())];
-        await Promise.all(i), this.CommonInfoPanel?.SetBtnText("LongShanStage_Join01"), this.CommonInfoPanel?.SetClickFunc(this.tWt)
+        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel
+            .SetData(this.ActivityBaseData);
+        var i = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())];
+        await Promise.all(i), this.CommonInfoPanel?.SetBtnText("LongShanStage_Join01"), this.CommonInfoPanel
+            ?.SetClickFunc(this.tWt)
     }
     OnRefreshView() {
-        this.CommonInfoPanel?.OnRefreshView(), this.GetText(1)?.SetText(this.ActivityBaseData.GetFinishedLevelNum().toString()), this.GetText(2)?.SetText("/" + this.ActivityBaseData.GetTotalLevelNum().toString());
+        this.CommonInfoPanel?.OnRefreshView(), this.GetText(1)
+            ?.SetText(this.ActivityBaseData.GetFinishedLevelNum()
+                .toString()), this.GetText(2)
+            ?.SetText("/" + this.ActivityBaseData.GetTotalLevelNum()
+                .toString());
         var i = this.ActivityBaseData.GetFinishedTaskNum(),
             e = this.ActivityBaseData.GetTotalTaskNum();
-        this.GetText(4)?.SetText(i + "/" + e), this.GetItem(5)?.SetUIActive(this.ActivityBaseData.IsTaskHasRedDot()), this.CommonInfoPanel?.SetFunctionRedDotVisible(this.ActivityBaseData.IsLevelHasRedDot())
+        this.GetText(4)
+            ?.SetText(i + "/" + e), this.GetItem(5)
+            ?.SetUIActive(this.ActivityBaseData.IsTaskHasRedDot()), this.CommonInfoPanel
+            ?.SetFunctionRedDotVisible(this.ActivityBaseData.IsLevelHasRedDot())
     }
 }
 exports.FightPhotoActivitySubView = FightPhotoActivitySubView;

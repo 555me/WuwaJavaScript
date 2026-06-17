@@ -11,10 +11,12 @@ class ResetTeleControlEntity {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsResetTeleControlEntity(t, e) {
-        return (e || new ResetTeleControlEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ResetTeleControlEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsResetTeleControlEntity(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ResetTeleControlEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ResetTeleControlEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class ResetTeleControlEntity {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startResetTeleControlEntity(t) {
         t.startObject(2)
@@ -53,7 +57,8 @@ class ResetTeleControlEntity {
         return t.endObject()
     }
     static createResetTeleControlEntity(t, e, s) {
-        return ResetTeleControlEntity.startResetTeleControlEntity(t), ResetTeleControlEntity.addType(t, e), ResetTeleControlEntity.addEntityIds(t, s), ResetTeleControlEntity.endResetTeleControlEntity(t)
+        return ResetTeleControlEntity.startResetTeleControlEntity(t), ResetTeleControlEntity.addType(t, e),
+            ResetTeleControlEntity.addEntityIds(t, s), ResetTeleControlEntity.endResetTeleControlEntity(t)
     }
 }
 exports.ResetTeleControlEntity = ResetTeleControlEntity;

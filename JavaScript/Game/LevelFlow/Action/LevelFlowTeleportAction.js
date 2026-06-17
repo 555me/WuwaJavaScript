@@ -13,9 +13,10 @@ class LevelFlowTeleportAction extends LevelFlowActionBase_1.LevelFlowActionBase 
         return this._se = e, this
     }
     OnExecute() {
-        ModelManager_1.ModelManager.LevelFlowModel.IsEnd ? this.FinishExecute(!0) : ControllerHolder_1.ControllerHolder.LevelFlowController.LevelFlowTeleportRequest(this._se, e => {
-            this.FinishExecute(e)
-        })
+        ModelManager_1.ModelManager.LevelFlowModel.IsEnd ? this.FinishExecute(!0) : ControllerHolder_1
+            .ControllerHolder.LevelFlowController.LevelFlowTeleportRequest(this._se, e => {
+                this.FinishExecute(e)
+            })
     }
 }
 exports.LevelFlowTeleportAction = LevelFlowTeleportAction;

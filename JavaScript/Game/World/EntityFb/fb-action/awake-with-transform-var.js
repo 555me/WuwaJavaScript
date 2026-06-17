@@ -12,10 +12,12 @@ class AwakeWithTransformVar {
         return this.bb_pos = r, this.bb = t, this
     }
     static getRootAsAwakeWithTransformVar(r, t) {
-        return (t || new AwakeWithTransformVar).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new AwakeWithTransformVar)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsAwakeWithTransformVar(r, t) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AwakeWithTransformVar).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AwakeWithTransformVar)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     type(r) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class AwakeWithTransformVar {
         return r.endObject()
     }
     static createAwakeWithTransformVar(r, t, a, s) {
-        return AwakeWithTransformVar.startAwakeWithTransformVar(r), AwakeWithTransformVar.addType(r, t), AwakeWithTransformVar.addTransformVarType(r, a), AwakeWithTransformVar.addTransformVar(r, s), AwakeWithTransformVar.endAwakeWithTransformVar(r)
+        return AwakeWithTransformVar.startAwakeWithTransformVar(r), AwakeWithTransformVar.addType(r, t),
+            AwakeWithTransformVar.addTransformVarType(r, a), AwakeWithTransformVar.addTransformVar(r, s),
+            AwakeWithTransformVar.endAwakeWithTransformVar(r)
     }
 }
 exports.AwakeWithTransformVar = AwakeWithTransformVar;

@@ -19,10 +19,17 @@ class WheelTowerResultRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, r, t) {
-        this.GetItem(2)?.SetUIActive(!1), this.GetText(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!0), this.GetItem(6)?.SetUIActive(!1);
+        this.GetItem(2)
+            ?.SetUIActive(!1), this.GetText(3)
+            ?.SetUIActive(!1), this.GetItem(4)
+            ?.SetUIActive(!1), this.GetItem(5)
+            ?.SetUIActive(!0), this.GetItem(6)
+            ?.SetUIActive(!1);
         let s = e;
-        ModelManager_1.ModelManager.RoleModel.IsMainRole(e) && (s = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId());
-        e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(s).Card;
+        ModelManager_1.ModelManager.RoleModel.IsMainRole(e) && (s = ModelManager_1.ModelManager.RoleModel
+            .GetCurSelectMainRoleId());
+        e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(s)
+            .Card;
         this.SetTextureShowUntilLoaded(e, this.GetTexture(1))
     }
 }

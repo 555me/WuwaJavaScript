@@ -30,8 +30,11 @@ class FlagChallengeBuffAddPanel extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e = this.GetLayoutBase(1),
-            t = this.GetItem(2).GetOwner();
-        this.ItemLayout = new GenericLayout_1.GenericLayout(e, this.Bqe, t), this.GetLayoutBase(6).RootUIComp.SetUIActive(!1), this.GetItem(7).SetUIActive(!1)
+            t = this.GetItem(2)
+            .GetOwner();
+        this.ItemLayout = new GenericLayout_1.GenericLayout(e, this.Bqe, t), this.GetLayoutBase(6)
+            .RootUIComp.SetUIActive(!1), this.GetItem(7)
+            .SetUIActive(!1)
     }
     OnBeforeShow() {
         this.UpdateView()
@@ -43,14 +46,17 @@ class FlagChallengeBuffAddPanel extends UiPanelBase_1.UiPanelBase {
         this.UpdateTitle(), this.UpdateLvAddDesc(), this.UpdateList()
     }
     UpdateTitle() {
-        this.GetText(4).ShowTextNew("Morale_title_22"), this.GetText(8).SetUIActive(!1)
+        this.GetText(4)
+            .ShowTextNew("Morale_title_22"), this.GetText(8)
+            .SetUIActive(!1)
     }
     UpdateList() {
         var e = ModelManager_1.ModelManager.FlagChallengeModel.GetAllRoleAttrAddList(this.ActivityId);
         this.ItemLayout.RefreshByData(e)
     }
     UpdateLvAddDesc() {
-        this.GetText(5).SetText(ModelManager_1.ModelManager.FlagChallengeModel.GetAllRoleAttrAddDesc(this.ActivityId))
+        this.GetText(5)
+            .SetText(ModelManager_1.ModelManager.FlagChallengeModel.GetAllRoleAttrAddDesc(this.ActivityId))
     }
     SetCloseCallback(e) {
         this.PNo = e

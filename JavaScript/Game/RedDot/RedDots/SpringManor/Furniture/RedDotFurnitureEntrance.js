@@ -7,7 +7,11 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../../RedDotBase");
 class RedDotFurnitureEntrance extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.UpdateFurnitureEntranceRedDot, EventDefine_1.EEventName.RefreshGoodsList, EventDefine_1.EEventName.RefreshAllPayShop, EventDefine_1.EEventName.OnPayShopConditionFinish, EventDefine_1.EEventName.UnLockGoods, EventDefine_1.EEventName.FurnitureFunctionOpenNotify, EventDefine_1.EEventName.OnFurnitureAreaUnlockNotify]
+        return [EventDefine_1.EEventName.UpdateFurnitureEntranceRedDot, EventDefine_1.EEventName
+            .RefreshGoodsList, EventDefine_1.EEventName.RefreshAllPayShop, EventDefine_1.EEventName
+            .OnPayShopConditionFinish, EventDefine_1.EEventName.UnLockGoods, EventDefine_1.EEventName
+            .FurnitureFunctionOpenNotify, EventDefine_1.EEventName.OnFurnitureAreaUnlockNotify
+        ]
     }
     OnCheck() {
         return ModelManager_1.ModelManager.FurnitureModel.CheckFurnitureEntranceRedDot()

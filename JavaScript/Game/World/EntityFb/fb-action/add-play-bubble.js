@@ -12,10 +12,12 @@ class AddPlayBubble {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsAddPlayBubble(t, s) {
-        return (s || new AddPlayBubble).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AddPlayBubble)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAddPlayBubble(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AddPlayBubble).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AddPlayBubble)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityIds(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,9 @@ class AddPlayBubble {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     enterRadius() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -39,7 +43,8 @@ class AddPlayBubble {
     }
     flow(t) {
         var s = this.bb.__offset(this.bb_pos, 10);
-        return s ? (t || new bubble_index_js_1.BubbleIndex).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new bubble_index_js_1.BubbleIndex)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     waitTime() {
         var t = this.bb.__offset(this.bb_pos, 12);

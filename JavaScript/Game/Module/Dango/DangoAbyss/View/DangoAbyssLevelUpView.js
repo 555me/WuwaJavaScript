@@ -8,7 +8,8 @@ const UE = require("ue"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../../Ui/Base/UiViewBase"),
-    DangoAbyssActivityController_1 = require("../../../Activity/ActivityContent/DangoAbyss/DangoAbyssActivityController"),
+    DangoAbyssActivityController_1 = require(
+        "../../../Activity/ActivityContent/DangoAbyss/DangoAbyssActivityController"),
     ButtonItem_1 = require("../../../Common/Button/ButtonItem"),
     CommonCurrencyItemListComponent_1 = require("../../../Common/CommonCurrencyItemListComponent"),
     CommonLevelUpAttributeItem_1 = require("../../../Common/CommonLevelUpAttributeItem"),
@@ -20,18 +21,26 @@ const UE = require("ue"),
     DangoAbyssDefine_1 = require("../DangoAbyssDefine");
 class DangoAbyssLevelUpView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.eyc = 0, this.T6c = void 0, this.U1a = void 0, this.$a_ = void 0, this.eGe = void 0, this.wSc = () => {
-            this.Og()
-        }, this.nbc = (e, t) => {
-            this.eyc === e && ((e = this.zyc().GetLevelUpViewData(t)).ClickFunction = this.uy1, RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.OpenSuccessAttributeView(e))
-        }, this.sGe = () => new CommonLevelUpAttributeItem_1.CommonLevelUpAttributeItem, this.tWt = () => {
-            var e = this.zyc();
-            e.GetIfCanLevelUp() && (e.GetIfLevelUpEnough() ? DangoAbyssActivityController_1.DangoAbyssActivityController.RequestAbyssDangoLevelUp(e.GetId(), e.GetLevel() + 1) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("GenericPrompt_LevelUpMaterialShort_TipsText"))
-        }, this.I5t = () => {
-            this.CloseMe()
-        }, this.uy1 = () => {
-            this.zyc().GetIfMaxLevel() && this.CloseMe()
-        }
+        super(...arguments), this.eyc = 0, this.T6c = void 0, this.U1a = void 0, this.$a_ = void 0, this.eGe =
+            void 0, this.wSc = () => {
+                this.Og()
+            }, this.nbc = (e, t) => {
+                this.eyc === e && ((e = this.zyc()
+                        .GetLevelUpViewData(t))
+                    .ClickFunction = this.uy1, RoleLevelUpSuccessController_1.RoleLevelUpSuccessController
+                    .OpenSuccessAttributeView(e))
+            }, this.sGe = () => new CommonLevelUpAttributeItem_1.CommonLevelUpAttributeItem, this.tWt = () => {
+                var e = this.zyc();
+                e.GetIfCanLevelUp() && (e.GetIfLevelUpEnough() ? DangoAbyssActivityController_1
+                    .DangoAbyssActivityController.RequestAbyssDangoLevelUp(e.GetId(), e.GetLevel() + 1) :
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                        "GenericPrompt_LevelUpMaterialShort_TipsText"))
+            }, this.I5t = () => {
+                this.CloseMe()
+            }, this.uy1 = () => {
+                this.zyc()
+                    .GetIfMaxLevel() && this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -56,10 +65,19 @@ class DangoAbyssLevelUpView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.U1a = new CostItem_1.CostItem, e.push(this.U1a.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), this.$a_ = new ButtonItem_1.ButtonItem, e.push(this.$a_.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.$a_.SetFunction(this.tWt), this.GetItem(2).SetUIActive(!1), this.T6c = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(this.GetItem(1)), e.push(this.T6c.SetCurrencyItemList([DangoAbyssDefine_1.CURRENCY_ITEM_EXP_ID, DangoAbyssDefine_1.CURRENCY_ITEM_TOKEN_ID])), await Promise.all(e), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7), this.sGe)
+        this.U1a = new CostItem_1.CostItem, e.push(this.U1a.CreateThenShowByActorAsync(this.GetItem(9)
+                .GetOwner())), this.$a_ = new ButtonItem_1.ButtonItem, e.push(this.$a_
+                .CreateThenShowByActorAsync(this.GetItem(11)
+                    .GetOwner())), this.$a_.SetFunction(this.tWt), this.GetItem(2)
+            .SetUIActive(!1), this.T6c = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(
+                this.GetItem(1)), e.push(this.T6c.SetCurrencyItemList([DangoAbyssDefine_1.CURRENCY_ITEM_EXP_ID,
+                DangoAbyssDefine_1.CURRENCY_ITEM_TOKEN_ID
+            ])), await Promise.all(e), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7),
+                this.sGe)
     }
     OnStart() {
-        this.eyc = this.OpenParam, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssPluginDangoSelect, 0)
+        this.eyc = this.OpenParam, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnAbyssPluginDangoSelect, 0)
     }
     zyc() {
         return ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(this.eyc)
@@ -73,18 +91,30 @@ class DangoAbyssLevelUpView extends UiViewBase_1.UiViewBase {
     }
     sqi(e) {
         var t;
-        e && (t = e.GetIfCanLevelUp(), this.U1a.SetActive(t), t) && this.U1a.RefreshCost(e.GetCurrentLevelUpConsume())
+        e && (t = e.GetIfCanLevelUp(), this.U1a.SetActive(t), t) && this.U1a.RefreshCost(e
+            .GetCurrentLevelUpConsume())
     }
     ew1(e) {
         var t;
-        e ? (t = e.GetIfLock(), e = e.GetIfMaxLevel(), this.GetItem(10).SetActive(!t && e)) : this.GetItem(10).SetActive(!1)
+        e ? (t = e.GetIfLock(), e = e.GetIfMaxLevel(), this.GetItem(10)
+                .SetActive(!t && e)) : this.GetItem(10)
+            .SetActive(!1)
     }
     tSc(e) {
         var t;
-        e ? (t = e.GetIfCanLevelUp(), this.$a_?.SetActive(t), t = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoLevelUpRedDotById(e.GetId(), !1), this.$a_?.SetRedDotVisible(t)) : this.$a_?.SetActive(!1)
+        e ? (t = e.GetIfCanLevelUp(), this.$a_?.SetActive(t), t = ModelManager_1.ModelManager.DangoAbyssModel
+            .GetDangoLevelUpRedDotById(e.GetId(), !1), this.$a_?.SetRedDotVisible(t)) : this.$a_?.SetActive(
+            !1)
     }
     eSc(e) {
-        this.GetText(4).SetText(StringUtils_1.StringUtils.Format("Lv.{0}", e.GetLevel().toString())), e.GetIfMaxLevel() ? (this.GetItem(5).SetUIActive(!1), this.GetText(6).SetText(StringUtils_1.EMPTY_STRING)) : (this.GetItem(5).SetUIActive(!0), this.GetText(6).SetText(StringUtils_1.StringUtils.Format("Lv.{0}", (e.GetLevel() + 1).toString())))
+        this.GetText(4)
+            .SetText(StringUtils_1.StringUtils.Format("Lv.{0}", e.GetLevel()
+                .toString())), e.GetIfMaxLevel() ? (this.GetItem(5)
+                .SetUIActive(!1), this.GetText(6)
+                .SetText(StringUtils_1.EMPTY_STRING)) : (this.GetItem(5)
+                .SetUIActive(!0), this.GetText(6)
+                .SetText(StringUtils_1.StringUtils.Format("Lv.{0}", (e.GetLevel() + 1)
+                    .toString())))
     }
     fvt(e) {
         let t = e.GetLevel() + 1;
@@ -96,10 +126,12 @@ class DangoAbyssLevelUpView extends UiViewBase_1.UiViewBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.GetName())
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.wSc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssDangoLevelUp, this.nbc)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.wSc), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnAbyssDangoLevelUp, this.nbc)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.wSc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssDangoLevelUp, this.nbc)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.wSc),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssDangoLevelUp, this.nbc)
     }
 }
 exports.DangoAbyssLevelUpView = DangoAbyssLevelUpView;

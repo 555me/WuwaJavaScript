@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbConditionHitConfigWithBullet_1 = require("./FbConditionHitConfigWithBullet");
 class FbHitLogicChangeTargetState {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tK_ = !1, this.iK_ = void 0, this.rK_ = !1, this.oK_ = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tK_ = !1, this.iK_ = void 0, this.rK_ = !1,
+            this.oK_ = void 0
     }
     static Create(t) {
         if (t) return new FbHitLogicChangeTargetState(t)
@@ -21,7 +22,8 @@ class FbHitLogicChangeTargetState {
             var i = this.FbDataInternal.targetBulletHitConfigsLength();
             if (i)
                 for (let t = 0; t < i; ++t) {
-                    var e = this.FbDataInternal.targetBulletHitConfigs(t, new fb_component_1.ConditionHitConfigWithBullet);
+                    var e = this.FbDataInternal.targetBulletHitConfigs(t, new fb_component_1
+                        .ConditionHitConfigWithBullet);
                     this.iK_.push(FbConditionHitConfigWithBullet_1.FbConditionHitConfigWithBullet.Create(e))
                 }
         }

@@ -35,7 +35,9 @@ function unionListToUnionEntityMatch(t, n, e) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.EntityMatchAllCharacter = 1] = "EntityMatchAllCharacter", t[t.EntityMatchDynamic = 2] = "EntityMatchDynamic", t[t.EntityMatchPlayer = 3] = "EntityMatchPlayer"
-}(UnionEntityMatch = exports.UnionEntityMatch || (exports.UnionEntityMatch = {})), exports.unionToUnionEntityMatch = unionToUnionEntityMatch, exports.unionListToUnionEntityMatch = unionListToUnionEntityMatch;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.EntityMatchAllCharacter = 1] = "EntityMatchAllCharacter", t[t.EntityMatchDynamic = 2] =
+        "EntityMatchDynamic", t[t.EntityMatchPlayer = 3] = "EntityMatchPlayer"
+}(UnionEntityMatch = exports.UnionEntityMatch || (exports.UnionEntityMatch = {})), exports.unionToUnionEntityMatch =
+    unionToUnionEntityMatch, exports.unionListToUnionEntityMatch = unionListToUnionEntityMatch;
 //# sourceMappingURL=union-entity-match.js.map

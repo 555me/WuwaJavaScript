@@ -38,7 +38,8 @@ class RogueResRoomPool {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRogueResRoomPool(t, s) {
-        return (s || new RogueResRoomPool).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RogueResRoomPool)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -51,7 +52,8 @@ class RogueResRoomPool {
     roomsmusicstate(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetMonsterdescAt(t) {
         return this.monsterdesc(t)
@@ -59,7 +61,8 @@ class RogueResRoomPool {
     monsterdesc(t, s) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     monsterdescLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -71,7 +74,8 @@ class RogueResRoomPool {
     monsterdescparams(t, s) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     monsterdescparamsLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -83,7 +87,8 @@ class RogueResRoomPool {
     monsterfig(t, s) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     monsterfigLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -95,7 +100,8 @@ class RogueResRoomPool {
     envdesc(t, s) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     envdescLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -107,7 +113,8 @@ class RogueResRoomPool {
     envfig(t, s) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     envfigLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -119,7 +126,8 @@ class RogueResRoomPool {
     envdescparams(t, s) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     envdescparamsLength() {
         var t = this.J7.__offset(this.z7, 20);

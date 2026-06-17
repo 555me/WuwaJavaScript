@@ -14,7 +14,8 @@ class FbTeleportTransitionWithCenterText {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get CenterTextFlow() {
-        return this.evh || (this.evh = !0, this.tvh = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.centerTextFlow())), this.tvh
+        return this.evh || (this.evh = !0, this.tvh = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal
+            .centerTextFlow())), this.tvh
     }
 }
 exports.FbTeleportTransitionWithCenterText = FbTeleportTransitionWithCenterText;

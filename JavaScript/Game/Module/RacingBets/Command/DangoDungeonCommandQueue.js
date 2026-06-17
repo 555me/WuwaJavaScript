@@ -7,7 +7,8 @@ const cpp_1 = require("cpp"),
     Macro_1 = require("../../../../Core/Preprocessor/Macro");
 class DangoDungeonCommandQueue {
     constructor() {
-        this.CurCommandActionIndex = 0, this.ckc = !1, this._kc = [], this.HFc = void 0, this.pR1 = new Map, this.kG1 = void 0, this.oUe = 0
+        this.CurCommandActionIndex = 0, this.ckc = !1, this._kc = [], this.HFc = void 0, this.pR1 = new Map, this
+            .kG1 = void 0, this.oUe = 0
     }
     Init() {
         this.av()
@@ -21,10 +22,13 @@ class DangoDungeonCommandQueue {
     async Execute() {
         for (; 0 < this._kc.length && !this.ckc;) try {
             var t = cpp_1.KuroTime.GetMicroseconds64(),
-                i = (this.kG1 = this._kc.shift(), 0 < this.kG1.ActionIndex && (this.CurCommandActionIndex = this.kG1.ActionIndex), await this.kG1.Execute(), cpp_1.KuroTime.GetMicroseconds64());
+                i = (this.kG1 = this._kc.shift(), 0 < this.kG1.ActionIndex && (this.CurCommandActionIndex = this
+                    .kG1.ActionIndex), await this.kG1.Execute(), cpp_1.KuroTime.GetMicroseconds64());
             this.oUe += i - t, this.vR1(this.kG1.CommandType, i - t)
         } catch (t) {
-            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("RacingBetsDungeon", 58, "DangoDungeonCommandQueue Execute异常", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBetsDungeon", 58, "DangoDungeonCommandQueue Execute异常", ["error", t])
+            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("RacingBetsDungeon", 58,
+                    "DangoDungeonCommandQueue Execute异常", t, ["error", t.message]) : Log_1.Log.CheckError() &&
+                Log_1.Log.Error("RacingBetsDungeon", 58, "DangoDungeonCommandQueue Execute异常", ["error", t])
         }
         this.yR1(), this.OnEnd(this.ckc)
     }
@@ -34,7 +38,8 @@ class DangoDungeonCommandQueue {
         this.HFc && this.HFc(t), this.av()
     }
     av() {
-        this.oUe = 0, this.CurCommandActionIndex = 0, this.pR1.clear(), this.ckc = !1, this._kc = [], this.HFc = void 0
+        this.oUe = 0, this.CurCommandActionIndex = 0, this.pR1.clear(), this.ckc = !1, this._kc = [], this.HFc =
+            void 0
     }
     BindCommandQueueEndCallBack(t) {
         this.HFc = t

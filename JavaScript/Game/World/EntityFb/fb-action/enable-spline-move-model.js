@@ -12,10 +12,12 @@ class EnableSplineMoveModel {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsEnableSplineMoveModel(e, i) {
-        return (i || new EnableSplineMoveModel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new EnableSplineMoveModel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsEnableSplineMoveModel(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EnableSplineMoveModel).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EnableSplineMoveModel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     configType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class EnableSplineMoveModel {
         return e.endObject()
     }
     static createEnableSplineMoveModel(e, i, n) {
-        return EnableSplineMoveModel.startEnableSplineMoveModel(e), EnableSplineMoveModel.addConfigType(e, i), EnableSplineMoveModel.addConfig(e, n), EnableSplineMoveModel.endEnableSplineMoveModel(e)
+        return EnableSplineMoveModel.startEnableSplineMoveModel(e), EnableSplineMoveModel.addConfigType(e, i),
+            EnableSplineMoveModel.addConfig(e, n), EnableSplineMoveModel.endEnableSplineMoveModel(e)
     }
 }
 exports.EnableSplineMoveModel = EnableSplineMoveModel;

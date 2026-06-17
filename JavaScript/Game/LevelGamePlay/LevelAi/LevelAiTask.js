@@ -11,7 +11,9 @@ class LevelAiTask extends LevelAiStandaloneNode_1.LevelAiStandaloneNode {
         super.Serialize(e, s, t), this.Params = i
     }
     MakePlanExpansions(e, s) {
-        this.PrintDescription("Task Make Plan Expansions", ["LevelIndex", e.CurrentLevelIndex], ["StepIndex", e.CurrentStepIndex]), this.CreatePlanSteps(e, s.MakeCopy())
+        this.PrintDescription("Task Make Plan Expansions", ["LevelIndex", e.CurrentLevelIndex], ["StepIndex", e
+            .CurrentStepIndex
+        ]), this.CreatePlanSteps(e, s.MakeCopy())
     }
     WrappedExecuteTask() {
         return this.PrintDescription("Execute Task"), this.ExecuteTask()
@@ -23,7 +25,8 @@ class LevelAiTask extends LevelAiStandaloneNode_1.LevelAiStandaloneNode {
         this.NotifyTick && this.TickTask(e)
     }
     WrappedOnTaskFinished(e) {
-        this.NotifyTaskFinished && (this.PrintDescription("Task Finished", ["Result", e]), this.OnTaskFinished(e))
+        this.NotifyTaskFinished && (this.PrintDescription("Task Finished", ["Result", e]), this.OnTaskFinished(
+            e))
     }
     CreatePlanSteps(e, s) {
         e.SubmitCandidatePlanStep(this, s, 0)

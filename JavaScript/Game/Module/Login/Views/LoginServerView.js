@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.LoginServerView = void 0;
 const UE = require("ue"),
-    LauncherNetworkDetectionController_1 = require("../../../../Launcher/NetworkDetection/LauncherNetworkDetectionController"),
+    LauncherNetworkDetectionController_1 = require(
+        "../../../../Launcher/NetworkDetection/LauncherNetworkDetectionController"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
@@ -19,10 +20,16 @@ class LoginServerView extends UiViewBase_1.UiViewBase {
             this.CloseMe()
         }, this.RSi = () => {
             var e = ModelManager_1.ModelManager.LoginServerModel.CurrentUiSelectSeverData;
-            ModelManager_1.ModelManager.LoginServerModel.CurrentSelectServerData = e, ModelManager_1.ModelManager.LoginModel.SetServerName(e.name), ModelManager_1.ModelManager.LoginModel.SetServerIp(e.ip, 3), ModelManager_1.ModelManager.LoginModel.SetServerId(e.id), LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.LoginNetworkDetectionConfig = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnConfirmServerItem), this.CloseMe()
+            ModelManager_1.ModelManager.LoginServerModel.CurrentSelectServerData = e, ModelManager_1
+                .ModelManager.LoginModel.SetServerName(e.name), ModelManager_1.ModelManager.LoginModel
+                .SetServerIp(e.ip, 3), ModelManager_1.ModelManager.LoginModel.SetServerId(e.id),
+                LauncherNetworkDetectionController_1.LauncherNetworkDetectionController
+                .LoginNetworkDetectionConfig = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1
+                    .EEventName.OnConfirmServerItem), this.CloseMe()
         }, this.aSi = () => {
             if (this.xqe)
-                for (let e = 0; e < this.xqe.GetScrollItemCount(); e++)(this.xqe?.GetScrollItemFromIndex(e))?.UpdatePlayerInfo()
+                for (let e = 0; e < this.xqe.GetScrollItemCount(); e++)(this.xqe?.GetScrollItemFromIndex(e))
+                    ?.UpdatePlayerInfo()
         }
     }
     OnRegisterComponent() {
@@ -37,10 +44,13 @@ class LoginServerView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.TSi = new LoginServerDynItem_1.LoginServerDynItem, this.xqe = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(2), this.GetItem(3), this.TSi, this.LSi), await this.xqe.Init()
+        this.TSi = new LoginServerDynItem_1.LoginServerDynItem, this.xqe = new DynScrollView_1
+            .DynamicScrollView(this.GetUIDynScrollViewComponent(2), this.GetItem(3), this.TSi, this.LSi),
+            await this.xqe.Init()
     }
     OnStart() {
-        ModelManager_1.ModelManager.LoginServerModel.CurrentUiSelectSeverData = ModelManager_1.ModelManager.LoginServerModel.CurrentSelectServerData;
+        ModelManager_1.ModelManager.LoginServerModel.CurrentUiSelectSeverData = ModelManager_1.ModelManager
+            .LoginServerModel.CurrentSelectServerData;
         var e = ModelManager_1.ModelManager.LoginServerModel.GetLoginServersByClientRegion();
         this.xqe.RefreshByData(e), this.USi(e)
     }
@@ -52,7 +62,8 @@ class LoginServerView extends UiViewBase_1.UiViewBase {
     }
     USi(e) {
         e = this.ASi(e);
-        this.GetUIDynScrollViewComponent(2).ScrollToItemIndex(e)
+        this.GetUIDynScrollViewComponent(2)
+            .ScrollToItemIndex(e)
     }
     ASi(t) {
         let r = 0;

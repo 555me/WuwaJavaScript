@@ -10,7 +10,8 @@ class InstanceDungeonWorldClickComponent extends HotKeyComponent_1.HotKeyCompone
         return !UiManager_1.UiManager.IsViewShow("InteractionHintView")
     }
     OnPress(e) {
-        UiManager_1.UiManager.IsViewShow("InteractionHintView") || UiNavigationNewController_1.UiNavigationNewController.ClickButton(e.BindButtonTag)
+        UiManager_1.UiManager.IsViewShow("InteractionHintView") || UiNavigationNewController_1
+            .UiNavigationNewController.ClickButton(e.BindButtonTag)
     }
 }
 exports.InstanceDungeonWorldClickComponent = InstanceDungeonWorldClickComponent;

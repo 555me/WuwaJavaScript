@@ -11,10 +11,12 @@ class VehiclePassengerConfig {
         return this.bb_pos = e, this.bb = s, this
     }
     static getRootAsVehiclePassengerConfig(e, s) {
-        return (s || new VehiclePassengerConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (s || new VehiclePassengerConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsVehiclePassengerConfig(e, s) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new VehiclePassengerConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new VehiclePassengerConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     passengerNpc() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class VehiclePassengerConfig {
         return e.endObject()
     }
     static createVehiclePassengerConfig(e, s, t) {
-        return VehiclePassengerConfig.startVehiclePassengerConfig(e), VehiclePassengerConfig.addPassengerNpc(e, s), VehiclePassengerConfig.addSeat(e, t), VehiclePassengerConfig.endVehiclePassengerConfig(e)
+        return VehiclePassengerConfig.startVehiclePassengerConfig(e), VehiclePassengerConfig.addPassengerNpc(e, s),
+            VehiclePassengerConfig.addSeat(e, t), VehiclePassengerConfig.endVehiclePassengerConfig(e)
     }
 }
 exports.VehiclePassengerConfig = VehiclePassengerConfig;

@@ -17,7 +17,8 @@ class DisjointSet {
         this.gc.has(t) || this.Add(t), this.gc.has(s) || this.Add(s);
         var i, t = this.TH(t),
             s = this.TH(s);
-        t !== s && (this.gc.set(s, t), t = this.oTa.get(t), i = this.oTa.get(s), t) && i && (t.push(...i), this.oTa.delete(s))
+        t !== s && (this.gc.set(s, t), t = this.oTa.get(t), i = this.oTa.get(s), t) && i && (t.push(...i), this.oTa
+            .delete(s))
     }
     Delete(i) {
         var t = this.TH(i),

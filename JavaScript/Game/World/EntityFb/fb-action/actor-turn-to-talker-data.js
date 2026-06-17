@@ -11,10 +11,12 @@ class ActorTurnToTalkerData {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsActorTurnToTalkerData(t, r) {
-        return (r || new ActorTurnToTalkerData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ActorTurnToTalkerData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorTurnToTalkerData(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorTurnToTalkerData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorTurnToTalkerData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ActorTurnToTalkerData {
         return t.endObject()
     }
     static createActorTurnToTalkerData(t, r) {
-        return ActorTurnToTalkerData.startActorTurnToTalkerData(t), ActorTurnToTalkerData.addType(t, r), ActorTurnToTalkerData.endActorTurnToTalkerData(t)
+        return ActorTurnToTalkerData.startActorTurnToTalkerData(t), ActorTurnToTalkerData.addType(t, r),
+            ActorTurnToTalkerData.endActorTurnToTalkerData(t)
     }
 }
 exports.ActorTurnToTalkerData = ActorTurnToTalkerData;

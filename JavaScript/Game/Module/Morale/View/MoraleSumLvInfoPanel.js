@@ -31,16 +31,20 @@ class MoraleSumLvInfoPanel extends UiPanelBase_1.UiPanelBase {
         await super.OnBeforeStartAsync();
         var e = this.GetItem(0),
             a = this.GetItem(1);
-        this.ItemMoraleLv = new MoraleLvInfoItem_1.MoraleLvInfoItem, this.ItemUnbreakableLv = new MoraleUnbreakableLvInfoItem_1.MoraleUnbreakableLvInfoItem, await this.ItemMoraleLv.Init(e), await this.ItemUnbreakableLv.Init(a)
+        this.ItemMoraleLv = new MoraleLvInfoItem_1.MoraleLvInfoItem, this.ItemUnbreakableLv =
+            new MoraleUnbreakableLvInfoItem_1.MoraleUnbreakableLvInfoItem, await this.ItemMoraleLv.Init(e),
+            await this.ItemUnbreakableLv.Init(a)
     }
     OnBeforeShow() {}
     UpdateData() {
         var e = ModelManager_1.ModelManager.MoraleModel?.IsMoraleGameOver();
-        this.SetActive(!e), e || (this.ItemMoraleLv.UpdateData(), this.ItemUnbreakableLv.UpdateData(), this.UpdateRedDot())
+        this.SetActive(!e), e || (this.ItemMoraleLv.UpdateData(), this.ItemUnbreakableLv.UpdateData(), this
+            .UpdateRedDot())
     }
     UpdateRedDot() {
         var e = ModelManager_1.ModelManager.MoraleModel.RedDotAreaBuff();
-        this.GetItem(3)?.SetUIActive(e)
+        this.GetItem(3)
+            ?.SetUIActive(e)
     }
 }
 exports.MoraleSumLvInfoPanel = MoraleSumLvInfoPanel;

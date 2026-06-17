@@ -20,7 +20,8 @@ class MoraleKeepLevel {
         return this.z7 = e, this.J7 = t, this
     }
     static getRootAsMoraleKeepLevel(e, t) {
-        return (t || new MoraleKeepLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new MoraleKeepLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     level() {
         var e = this.J7.__offset(this.z7, 4);
@@ -33,7 +34,8 @@ class MoraleKeepLevel {
     lvadddesc(e) {
         var t = this.J7.__offset(this.z7, 8),
             t = t ? this.J7.__string(this.z7 + t, e) : null;
-        return "string" == typeof t && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(t), t
+        return "string" == typeof t && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(t), t
     }
 }
 exports.MoraleKeepLevel = MoraleKeepLevel;

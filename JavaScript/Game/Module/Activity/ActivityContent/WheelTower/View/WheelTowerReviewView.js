@@ -21,7 +21,8 @@ class WheelTowerReviewView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Omi = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), () => new WheelTowerModeResultItem_1.WheelTowerModeResultItem, void 0, !0);
+        this.Omi = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), () =>
+            new WheelTowerModeResultItem_1.WheelTowerModeResultItem, void 0, !0);
         var e = this.OpenParam;
         await this.Omi?.RefreshByDataAsync(e.dmC)
     }

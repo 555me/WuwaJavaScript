@@ -11,10 +11,12 @@ class ActiveAntiGravitySafePoint {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsActiveAntiGravitySafePoint(t, i) {
-        return (i || new ActiveAntiGravitySafePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ActiveAntiGravitySafePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActiveAntiGravitySafePoint(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ActiveAntiGravitySafePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ActiveAntiGravitySafePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startActiveAntiGravitySafePoint(t) {
         t.startObject(0)
@@ -23,7 +25,8 @@ class ActiveAntiGravitySafePoint {
         return t.endObject()
     }
     static createActiveAntiGravitySafePoint(t) {
-        return ActiveAntiGravitySafePoint.startActiveAntiGravitySafePoint(t), ActiveAntiGravitySafePoint.endActiveAntiGravitySafePoint(t)
+        return ActiveAntiGravitySafePoint.startActiveAntiGravitySafePoint(t), ActiveAntiGravitySafePoint
+            .endActiveAntiGravitySafePoint(t)
     }
 }
 exports.ActiveAntiGravitySafePoint = ActiveAntiGravitySafePoint;

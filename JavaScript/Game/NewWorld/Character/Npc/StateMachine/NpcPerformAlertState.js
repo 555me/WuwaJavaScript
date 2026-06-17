@@ -16,14 +16,19 @@ class NpcPerformAlertState extends NpcPerformBaseState_1.NpcPerformBaseState {
     }
     CanChangeFrom(e) {
         var t = this.Owner.Entity.GetComponent(203);
-        return void 0 !== this.Owner.Entity.GetComponent(52)?.AiController?.AiAlert?.AiAlertConfig && 1 === e && !t.IsInPlot
+        return void 0 !== this.Owner.Entity.GetComponent(52)
+            ?.AiController?.AiAlert?.AiAlertConfig && 1 === e && !t.IsInPlot
     }
     OnEnter(e) {
         var t, r;
-        Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent, r = this.Owner.Entity.GetComponent(3), AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(r, t.ActorLocationProxy, TURN_SPEED), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnStalkAlertLifted, this.Oer))
+        Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent, r = this
+            .Owner.Entity.GetComponent(3), AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(r, t
+                .ActorLocationProxy, TURN_SPEED), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity,
+                EventDefine_1.EEventName.OnStalkAlertLifted, this.Oer))
     }
     OnExit(e) {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnStalkAlertLifted, this.Oer)
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner.Entity, EventDefine_1.EEventName
+            .OnStalkAlertLifted, this.Oer)
     }
 }
 exports.NpcPerformAlertState = NpcPerformAlertState;

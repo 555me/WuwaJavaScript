@@ -12,10 +12,12 @@ class BvbAiGetBestDeployData {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBvbAiGetBestDeployData(t, e) {
-        return (e || new BvbAiGetBestDeployData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BvbAiGetBestDeployData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbAiGetBestDeployData(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbAiGetBestDeployData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbAiGetBestDeployData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,10 @@ class BvbAiGetBestDeployData {
         return t.endObject()
     }
     static createBvbAiGetBestDeployData(t, e, a, s, i, r) {
-        return BvbAiGetBestDeployData.startBvbAiGetBestDeployData(t), BvbAiGetBestDeployData.addType(t, e), BvbAiGetBestDeployData.addHandCardStoredType(t, a), BvbAiGetBestDeployData.addHandCardStored(t, s), BvbAiGetBestDeployData.addBoardPosStoredType(t, i), BvbAiGetBestDeployData.addBoardPosStored(t, r), BvbAiGetBestDeployData.endBvbAiGetBestDeployData(t)
+        return BvbAiGetBestDeployData.startBvbAiGetBestDeployData(t), BvbAiGetBestDeployData.addType(t, e),
+            BvbAiGetBestDeployData.addHandCardStoredType(t, a), BvbAiGetBestDeployData.addHandCardStored(t, s),
+            BvbAiGetBestDeployData.addBoardPosStoredType(t, i), BvbAiGetBestDeployData.addBoardPosStored(t, r),
+            BvbAiGetBestDeployData.endBvbAiGetBestDeployData(t)
     }
 }
 exports.BvbAiGetBestDeployData = BvbAiGetBestDeployData;

@@ -28,7 +28,8 @@ class PlotHandBookItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         var r = e.Id,
             r = ConfigManager_1.ConfigManager.HandBookConfig.GetPlotHandBookConfigByType(r),
-            o = (this.Cei = r, this.GetText(0).ShowTextNew(e.TypeDescription), this.gei = [], this.Cei.length);
+            o = (this.Cei = r, this.GetText(0)
+                .ShowTextNew(e.TypeDescription), this.gei = [], this.Cei.length);
         for (let e = 0; e < o; e++) {
             var s = this.Cei[e],
                 n = new HandBookDefine_1.HandBookCommonItemData,
@@ -37,7 +38,8 @@ class PlotHandBookItem extends GridProxyAbstract_1.GridProxyAbstract {
                 a = void 0 !== a && !a.IsRead;
             n.Config = s, n.IsLock = d, n.IsNew = a, this.gei.push(n)
         }
-        this.VZt = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(1), this.WZt), this.VZt.RebuildLayoutByDataNew(this.gei)
+        this.VZt = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(1), this.WZt), this.VZt
+            .RebuildLayoutByDataNew(this.gei)
     }
     GetChildItemList() {
         return this.VZt ? this.VZt.GetLayoutItemList() : []

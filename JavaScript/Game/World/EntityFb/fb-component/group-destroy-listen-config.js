@@ -12,10 +12,12 @@ class GroupDestroyListenConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsGroupDestroyListenConfig(t, i) {
-        return (i || new GroupDestroyListenConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GroupDestroyListenConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGroupDestroyListenConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GroupDestroyListenConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GroupDestroyListenConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     groupType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class GroupDestroyListenConfig {
     }
     onTriggerActions(t, i) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     onTriggerActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,9 @@ class GroupDestroyListenConfig {
         return t.endObject()
     }
     static createGroupDestroyListenConfig(t, i, r) {
-        return GroupDestroyListenConfig.startGroupDestroyListenConfig(t), GroupDestroyListenConfig.addGroupType(t, i), GroupDestroyListenConfig.addOnTriggerActions(t, r), GroupDestroyListenConfig.endGroupDestroyListenConfig(t)
+        return GroupDestroyListenConfig.startGroupDestroyListenConfig(t), GroupDestroyListenConfig.addGroupType(t,
+                i), GroupDestroyListenConfig.addOnTriggerActions(t, r), GroupDestroyListenConfig
+            .endGroupDestroyListenConfig(t)
     }
 }
 exports.GroupDestroyListenConfig = GroupDestroyListenConfig;

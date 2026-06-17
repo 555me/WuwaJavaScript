@@ -12,10 +12,12 @@ class FbGazeNextPointAfterInteract {
         if (t) return new FbGazeNextPointAfterInteract(t)
     }
     get GazeCondition() {
-        return this.LGh || (this.LGh = !0, this.AGh = FbGazeCondition_1.FbGazeCondition.Create(this.FbDataInternal.gazeCondition())), this.AGh
+        return this.LGh || (this.LGh = !0, this.AGh = FbGazeCondition_1.FbGazeCondition.Create(this.FbDataInternal
+            .gazeCondition())), this.AGh
     }
     get GazePerformance() {
-        return this.xGh || (this.xGh = !0, this.RGh = FbGazePerformance_1.FbGazePerformance.Create(this.FbDataInternal.gazePerformance())), this.RGh
+        return this.xGh || (this.xGh = !0, this.RGh = FbGazePerformance_1.FbGazePerformance.Create(this
+            .FbDataInternal.gazePerformance())), this.RGh
     }
 }
 exports.FbGazeNextPointAfterInteract = FbGazeNextPointAfterInteract;

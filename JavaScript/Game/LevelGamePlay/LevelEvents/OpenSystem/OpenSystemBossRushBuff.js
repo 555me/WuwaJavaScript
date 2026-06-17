@@ -13,7 +13,12 @@ class OpenSystemBossRushBuff extends OpenSystemBase_1.OpenSystemBase {
         var e = e.BoardId,
             o = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId,
             s = BossRushController_1.BossRushController.GetBossRushSelectedBuffId(o);
-        return 0 === s ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "找不到当前BOSSRUSH 选择的buff", ["currentInstanceLevelId", o]), !1) : (o = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushBuffDescByClassLevel(s, e)) ? ControllerHolder_1.ControllerHolder.SoundAreaPlayTipsController.OpenSoundAreaPlayTips(o.SoundAreaInfoConfigId) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "找不到当前BOSSRUSH 选择的buff的配置", ["buffId", s], ["classLevel", e]), !1)
+        return 0 === s ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "找不到当前BOSSRUSH 选择的buff", [
+                "currentInstanceLevelId", o
+            ]), !1) : (o = ConfigManager_1.ConfigManager.BossRushConfig.GetBossRushBuffDescByClassLevel(s, e)) ?
+            ControllerHolder_1.ControllerHolder.SoundAreaPlayTipsController.OpenSoundAreaPlayTips(o
+                .SoundAreaInfoConfigId) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27,
+                "找不到当前BOSSRUSH 选择的buff的配置", ["buffId", s], ["classLevel", e]), !1)
     }
     GetViewName(e) {
         return "SoundAreaPlayTips"

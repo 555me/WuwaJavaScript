@@ -15,7 +15,8 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
     Refresh(e) {
         var t = e[0],
             i = e[1],
-            t = (this.ConfigId = t.ItemId, ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.ConfigId));
+            t = (this.ConfigId = t.ItemId, ConfigManager_1.ConfigManager.InventoryConfig
+                .GetItemDataTypeByConfigId(this.ConfigId));
         if (1 === t) {
             var s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.ConfigId);
             const o = {

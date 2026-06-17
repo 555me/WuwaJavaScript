@@ -11,15 +11,21 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ActivityModel_1 = require("../../ActivityModel");
 class ActivityDirectTrainModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.aU_ = 0, this.Yjm = new Map, this.ActivityDataList = [], this.ForceRemindIndex = void 0, this.HasValidDirectTrainProData = !1, this.AlreadyStartView = !1, this.P4l = !1
+        super(...arguments), this.aU_ = 0, this.Yjm = new Map, this.ActivityDataList = [], this
+            .ForceRemindIndex = void 0, this.HasValidDirectTrainProData = !1, this.AlreadyStartView = !1, this
+            .P4l = !1
     }
     HasInitData() {
         return this.P4l
     }
     LoadDataFromInfoProto(t) {
-        if (this.P4l = !0, this.Yjm.clear(), this.ActivityDataList.length = 0, this.HasValidDirectTrainProData = !1, t) {
+        if (this.P4l = !0, this.Yjm.clear(), this.ActivityDataList.length = 0, this
+            .HasValidDirectTrainProData = !1, t) {
             var e = t.kjm;
-            if (!e || e.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]ActivityDirectTrainModel.LoadDataFromProto()->活动数据为空", ["proto.Proto_Activitys", t.kjm]);
+            if (!e || e.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95,
+                "[剧情直通车]ActivityDirectTrainModel.LoadDataFromProto()->活动数据为空", ["proto.Proto_Activitys", t
+                    .kjm
+                ]);
             else {
                 for (const o of e) {
                     var i = ActivityController_1.ActivityController.CreateActivityData(o);
@@ -30,13 +36,18 @@ class ActivityDirectTrainModel extends ModelBase_1.ModelBase {
                 if (this.ActivityDataList.sort(t), !this.ForceRemindIndex)
                     for (let t = 0; t < this.ActivityDataList.length; t++) {
                         var r = this.ActivityDataList[t],
-                            r = ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(r.Id);
+                            r = ConfigManager_1.ConfigManager.ActivityDirectTrainConfig
+                            .GetDirectTrainActivityConfById(r.Id);
                         if (r && r.IsForceRemind) {
                             this.ForceRemindIndex = t;
                             break
                         }
                     }
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]ActivityDirectTrainModel.LoadDataFromProto()->加载直通车数据完成", ["ForceRemindIndex", this.ForceRemindIndex]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, 0)
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95,
+                    "[剧情直通车]ActivityDirectTrainModel.LoadDataFromProto()->加载直通车数据完成", ["ForceRemindIndex",
+                        this.ForceRemindIndex
+                    ]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .ActivityDirectTrainRedDotUpdate, 0)
             }
         }
     }
@@ -47,25 +58,33 @@ class ActivityDirectTrainModel extends ModelBase_1.ModelBase {
         return this.Yjm.get(t)
     }
     GetDirectTrainServerRemindId() {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动] 检查是否有需要提醒的活动Id", ["ServerRemindActivityId", this.aU_]), this.aU_
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动] 检查是否有需要提醒的活动Id", [
+            "ServerRemindActivityId", this.aU_
+        ]), this.aU_
     }
     GetRecommendQuestId(t) {
-        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t).RecommendQuestId
+        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t)
+            .RecommendQuestId
     }
     GetRecommendQuestTipsTextId(t) {
-        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t).RecommendQuestLabel
+        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t)
+            .RecommendQuestLabel
     }
     GetSkipTipTitleTextId(t) {
-        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t).SkipTipTitle
+        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t)
+            .SkipTipTitle
     }
     GetSkipTipContentTextId(t) {
-        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t).SkipTipContent
+        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t)
+            .SkipTipContent
     }
     GetPrefabResource(t) {
-        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t).PrefabResource
+        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t)
+            .PrefabResource
     }
     GetSkipQuestId(t) {
-        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t).SkipQuestId
+        return ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(t)
+            .SkipQuestId
     }
     CheckDirectTrainProRedDotById(t) {
         t = this.Yjm.get(t);

@@ -1,12 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.FloroRanchShopItemToyData = exports.FloroRanchShopItemCardGroupData = exports.FloroRanchShopItemCardData = exports.FloroRanchShopItemDataBase = void 0;
+        value: !0
+    }), exports.FloroRanchShopItemToyData = exports.FloroRanchShopItemCardGroupData = exports
+    .FloroRanchShopItemCardData = exports.FloroRanchShopItemDataBase = void 0;
 const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class FloroRanchShopItemDataBase {
     constructor(t) {
-        this.IncId = 0, this.Id = 0, this.Price = 0, this.Type = Protocol_1.Aki.Protocol.bou.Sdu, this.IsSold = !1, this.IncId = t.w5n, this.Id = t.s5n, this.Price = t.MBs, this.Type = t.h5n, this.IsSold = t.oRu
+        this.IncId = 0, this.Id = 0, this.Price = 0, this.Type = Protocol_1.Aki.Protocol.bou.Sdu, this.IsSold = !1,
+            this.IncId = t.w5n, this.Id = t.s5n, this.Price = t.MBs, this.Type = t.h5n, this.IsSold = t.oRu
     }
     GetIsSpecialPhantom() {
         return !1
@@ -15,7 +17,8 @@ class FloroRanchShopItemDataBase {
 }
 class FloroRanchShopItemCardData extends(exports.FloroRanchShopItemDataBase = FloroRanchShopItemDataBase) {
     constructor(t) {
-        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardData(this.Id)
+        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel
+            .GetFloroRanchCardData(this.Id)
     }
     GetName() {
         return this.ConfigData.GetName()
@@ -42,7 +45,8 @@ class FloroRanchShopItemCardData extends(exports.FloroRanchShopItemDataBase = Fl
 exports.FloroRanchShopItemCardData = FloroRanchShopItemCardData;
 class FloroRanchShopItemCardGroupData extends FloroRanchShopItemDataBase {
     constructor(t) {
-        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardGroup(this.Id)
+        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel
+            .GetFloroRanchCardGroup(this.Id)
     }
     GetName() {
         return this.ConfigData.GetName()
@@ -66,7 +70,8 @@ class FloroRanchShopItemCardGroupData extends FloroRanchShopItemDataBase {
 exports.FloroRanchShopItemCardGroupData = FloroRanchShopItemCardGroupData;
 class FloroRanchShopItemToyData extends FloroRanchShopItemDataBase {
     constructor(t) {
-        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyData(this.Id)
+        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel
+            .GetFloroRanchToyData(this.Id)
     }
     GetName() {
         return this.ConfigData.GetName()

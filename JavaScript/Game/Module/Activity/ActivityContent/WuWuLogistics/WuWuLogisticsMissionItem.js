@@ -12,12 +12,13 @@ const UE = require("ue"),
     ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 class WuWuLogisticsMissionItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.BOe = 0, this.NTt = () => {}, this.bOe = void 0, this.ConfirmQuick = void 0, this.qEp = !1, this.W2e = () => {
-            var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return t.ShowReceivedCallBack = () => this.qEp, t
-        }, this.FVc = () => {
-            this.NTt?.(this.BOe)
-        }
+        super(...arguments), this.BOe = 0, this.NTt = () => {}, this.bOe = void 0, this.ConfirmQuick = void 0,
+            this.qEp = !1, this.W2e = () => {
+                var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+                return t.ShowReceivedCallBack = () => this.qEp, t
+            }, this.FVc = () => {
+                this.NTt?.(this.BOe)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -32,7 +33,9 @@ class WuWuLogisticsMissionItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), () => this.W2e()), this.ConfirmQuick = new ButtonItem_1.ButtonItem(this.GetButton(6).RootUIComp), this.ConfirmQuick.SetFunction(this.FVc)
+        this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), () =>
+            this.W2e()), this.ConfirmQuick = new ButtonItem_1.ButtonItem(this.GetButton(6)
+            .RootUIComp), this.ConfirmQuick.SetFunction(this.FVc)
     }
     SetClickCallback(t) {
         this.NTt = t
@@ -40,13 +43,25 @@ class WuWuLogisticsMissionItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, i) {
         this.BOe = t, this.qEp = !1;
         var r, s, o = ConfigManager_1.ConfigManager.WuWuLogisticsConfig.GetWeekTaskById(t);
-        o && (this.GetText(0)?.ShowTextNew(o.Title), r = ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController.ActivityId, (r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r)?.GetTaskById(t)) ? (this.qEp = r.IsRewarded, this.mnp(o.DropId), t = r.Progress, s = r.TargetProgress, t = this.gnp(o.ProgressType, t, s), this.GetText(1)?.SetUIActive(!0), this.GetText(1)?.SetText(t), this.fnp(r.State)) : (this.GetText(1)?.SetUIActive(!1), this.fnp(0), this.mnp(o.DropId)))
+        o && (this.GetText(0)
+            ?.ShowTextNew(o.Title), r = ActivityControllerHolder_1.ActivityControllerHolder
+            .WuWuLogisticsActivityController.ActivityId, (r = ModelManager_1.ModelManager.ActivityModel
+                .GetActivityById(r)
+                ?.GetTaskById(t)) ? (this.qEp = r.IsRewarded, this.mnp(o.DropId), t = r.Progress, s = r
+                .TargetProgress, t = this.gnp(o.ProgressType, t, s), this.GetText(1)
+                ?.SetUIActive(!0), this.GetText(1)
+                ?.SetText(t), this.fnp(r.State)) : (this.GetText(1)
+                ?.SetUIActive(!1), this.fnp(0), this.mnp(o.DropId)))
     }
     fnp(t) {
         var e = 0 === t,
             i = 1 === t,
             t = 2 === t;
-        this.GetItem(4)?.SetUIActive(e), this.GetItem(5)?.SetUIActive(i || t), this.GetItem(7)?.SetUIActive(t), this.GetButton(6)?.RootUIComp.SetUIActive(i), this.ConfirmQuick?.SetRedDotVisible(i)
+        this.GetItem(4)
+            ?.SetUIActive(e), this.GetItem(5)
+            ?.SetUIActive(i || t), this.GetItem(7)
+            ?.SetUIActive(t), this.GetButton(6)
+            ?.RootUIComp.SetUIActive(i), this.ConfirmQuick?.SetRedDotVisible(i)
     }
     gnp(t, e, i) {
         switch (t) {
@@ -59,7 +74,8 @@ class WuWuLogisticsMissionItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
     }
     mnp(t) {
-        !t || t <= 0 || (t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t), this.bOe?.RefreshByData(t))
+        !t || t <= 0 || (t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t), this
+            .bOe?.RefreshByData(t))
     }
 }
 exports.WuWuLogisticsMissionItem = WuWuLogisticsMissionItem;

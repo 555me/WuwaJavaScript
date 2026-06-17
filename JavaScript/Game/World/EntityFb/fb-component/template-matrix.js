@@ -16,10 +16,12 @@ class TemplateMatrix {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTemplateMatrix(t, e) {
-        return (e || new TemplateMatrix).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TemplateMatrix)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTemplateMatrix(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TemplateMatrix).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TemplateMatrix)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,11 +29,13 @@ class TemplateMatrix {
     }
     matrixSize(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new vector2_js_1.Vector2).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector2_js_1.Vector2)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     templateMatrix(t, e) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (e || new template_matrix_row_js_1.TemplateMatrixRow).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new template_matrix_row_js_1.TemplateMatrixRow)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     templateMatrixLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -39,11 +43,13 @@ class TemplateMatrix {
     }
     entityInterval(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     groupDestroyListenConfigs(t, e) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (e || new group_destroy_listen_config_js_1.GroupDestroyListenConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new group_destroy_listen_config_js_1.GroupDestroyListenConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     groupDestroyListenConfigsLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -51,7 +57,8 @@ class TemplateMatrix {
     }
     onNonGroupEntityDestroy(t, e) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     onNonGroupEntityDestroyLength() {
         var t = this.bb.__offset(this.bb_pos, 14);

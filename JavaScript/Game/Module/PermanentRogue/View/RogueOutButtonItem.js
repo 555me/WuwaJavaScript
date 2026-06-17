@@ -34,16 +34,21 @@ class RogueButtonItemA extends UiPanelBase_1.UiPanelBase {
     }
     SetNameById(t) {
         t = ConfigManager_1.ConfigManager.TextConfig?.GetTextById(t);
-        this.GetText(1)?.SetText(t)
+        this.GetText(1)
+            ?.SetText(t)
     }
     SetName(t) {
-        this.GetText(1)?.SetText(t)
+        this.GetText(1)
+            ?.SetText(t)
     }
     SetNum(t) {
-        this.GetText(2)?.SetText(t)
+        this.GetText(2)
+            ?.SetText(t)
     }
     SetLimitTime(t) {
-        this.GetText(4)?.SetUIActive(!0), this.GetText(4)?.SetText(t)
+        this.GetText(4)
+            ?.SetUIActive(!0), this.GetText(4)
+            ?.SetText(t)
     }
     SetOnClickCall(t) {
         this.y8i = t
@@ -79,19 +84,23 @@ class RogueButtonItemCollection extends UiPanelBase_1.UiPanelBase {
     }
     SetNameById(t) {
         t = ConfigManager_1.ConfigManager.TextConfig?.GetTextById(t);
-        this.GetText(1)?.SetText(t)
+        this.GetText(1)
+            ?.SetText(t)
     }
     SetName(t) {
-        this.GetText(1)?.SetText(t)
+        this.GetText(1)
+            ?.SetText(t)
     }
     SetNum(t) {
-        this.GetText(2)?.SetText(t)
+        this.GetText(2)
+            ?.SetText(t)
     }
     SetOnClickCall(t) {
         this.y8i = t
     }
     SetButtonDone(t) {
-        this.GetItem(5)?.SetUIActive(t)
+        this.GetItem(5)
+            ?.SetUIActive(t)
     }
 }
 exports.RogueButtonItemCollection = RogueButtonItemCollection;

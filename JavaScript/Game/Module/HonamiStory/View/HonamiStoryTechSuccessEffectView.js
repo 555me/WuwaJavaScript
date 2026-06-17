@@ -28,14 +28,20 @@ class HonamiStoryTechSuccessEffectView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.nLc = new SuccessDescriptionItem, await this.nLc.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.nLc = new SuccessDescriptionItem, await this.nLc.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner())
     }
     OnBeforeShow() {
-        this.Pe = this.OpenParam, this.Pe && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.Pe.SuccessTitle), this.nLc.SetDescriptionText(this.Pe.SuccessDesc, this.Pe.SuccessDescParams), this.GetText(3).ShowTextNew("Text_BackToView_Text"))
+        this.Pe = this.OpenParam, this.Pe && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.Pe
+                .SuccessTitle), this.nLc.SetDescriptionText(this.Pe.SuccessDesc, this.Pe.SuccessDescParams),
+            this.GetText(3)
+            .ShowTextNew("Text_BackToView_Text"))
     }
     OnAfterDestroy() {
         var e, i, t = ModelManager_1.ModelManager.HonamiStoryModel;
-        !this.Pe?.Type || 1 !== this.Pe.Type && 2 !== this.Pe.Type || (e = t.CurrentSelectNode.GetConfig.FlowListName, i = t.CurrentSelectNode.GetConfig.FlowId, t = t.CurrentSelectNode.GetConfig.StateId, e && i && t && ControllerHolder_1.ControllerHolder.FlowController.StartFlow(e, i, t))
+        !this.Pe?.Type || 1 !== this.Pe.Type && 2 !== this.Pe.Type || (e = t.CurrentSelectNode.GetConfig
+            .FlowListName, i = t.CurrentSelectNode.GetConfig.FlowId, t = t.CurrentSelectNode.GetConfig
+            .StateId, e && i && t && ControllerHolder_1.ControllerHolder.FlowController.StartFlow(e, i, t))
     }
 }
 exports.HonamiStoryTechSuccessEffectView = HonamiStoryTechSuccessEffectView;

@@ -18,13 +18,15 @@ const UE = require("ue"),
     CLOSE_VIEW_ANIM_TIME = 167;
 class TowerMergeMonsterHeadStateView extends BattleChildView_1.BattleChildView {
     constructor() {
-        super(...arguments), this.Info = void 0, this.SPe = void 0, this.ont = void 0, this.nnt = -0, this.snt = 1, this.cnt = new HpBufferStateMachine_1.HpBufferStateMachine, this.Cnt = void 0, this.gnt = -1, this.fnt = -0, this.pnt = 0, this.Ant = !1, this.Hnt = new Map, this.jnt = i => {
-            i || this.Hide()
-        }, this.Wnt = i => {
-            i ? this.SPe.PlaySequencePurely("ShowView") : this.SPe.PlaySequencePurely("CloseView")
-        }, this.Knt = i => {
-            this.SPe.StopCurrentSequence()
-        }
+        super(...arguments), this.Info = void 0, this.SPe = void 0, this.ont = void 0, this.nnt = -0, this.snt =
+            1, this.cnt = new HpBufferStateMachine_1.HpBufferStateMachine, this.Cnt = void 0, this.gnt = -1,
+            this.fnt = -0, this.pnt = 0, this.Ant = !1, this.Hnt = new Map, this.jnt = i => {
+                i || this.Hide()
+            }, this.Wnt = i => {
+                i ? this.SPe.PlaySequencePurely("ShowView") : this.SPe.PlaySequencePurely("CloseView")
+            }, this.Knt = i => {
+                this.SPe.StopCurrentSequence()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -66,16 +68,26 @@ class TowerMergeMonsterHeadStateView extends BattleChildView_1.BattleChildView {
         ], this.fnt = CommonParamById_1.configCommonParamById.GetIntConfig("HitEffectDuration")
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Qnt(), this.nnt = CommonParamById_1.configCommonParamById.GetIntConfig("HitLargeBufferPercent") / 1e4, this.ont = new VisibleAnimMachine_1.VisibleAnimMachine, this.ont.InitCallback(this.jnt, this.Wnt, this.Knt), this.ont.InitVisible(!1), this.Tst();
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Qnt(), this.nnt =
+            CommonParamById_1.configCommonParamById.GetIntConfig("HitLargeBufferPercent") / 1e4, this.ont =
+            new VisibleAnimMachine_1.VisibleAnimMachine, this.ont.InitCallback(this.jnt, this.Wnt, this.Knt),
+            this.ont.InitVisible(!1), this.Tst();
         var i = UE.Color.FromHex("ED601BFF"),
-            i = (this.GetText(1).SetColor(i), this.GetItem(13));
+            i = (this.GetText(1)
+                .SetColor(i), this.GetItem(13));
         i.SetAnchorOffsetY(-15), i.SetUIActive(!1)
     }
     Tst() {
-        this.GetSprite(10).SetUIActive(!1), this.GetItem(11).SetUIActive(!1), this.GetItem(32)?.SetUIActive(!1), this.GetItem(34).SetUIActive(!1), this.GetItem(35).SetUIActive(!1)
+        this.GetSprite(10)
+            .SetUIActive(!1), this.GetItem(11)
+            .SetUIActive(!1), this.GetItem(32)
+            ?.SetUIActive(!1), this.GetItem(34)
+            .SetUIActive(!1), this.GetItem(35)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
-        this.SPe.Clear(), this.SPe = void 0, this.ont.Reset(), this.ont = void 0, 0 <= this.gnt && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[Tower合并血条]销毁时重置受击shader特效"), this.hst(0))
+        this.SPe.Clear(), this.SPe = void 0, this.ont.Reset(), this.ont = void 0, 0 <= this.gnt && (Log_1.Log
+            .CheckDebug() && Log_1.Log.Debug("Battle", 17, "[Tower合并血条]销毁时重置受击shader特效"), this.hst(0))
     }
     OnBeforeShow() {
         this.Lst(), this.ont.SetVisible(!0, SHOW_VIEW_ANIM_TIME), this.hst(0)
@@ -87,9 +99,12 @@ class TowerMergeMonsterHeadStateView extends BattleChildView_1.BattleChildView {
         this.xnt(), this.Dst(), this.Rst()
     }
     Initialize(i) {
-        super.Initialize(i), this.pnt = this.GetItem(8).GetParentAsUIItem().GetWidth(), ResourceSystem_1.ResourceSystem.LoadAsync("/LGUI/MPC_UIShader.MPC_UIShader", UE.MaterialParameterCollection, i => {
-            this.Cnt = i
-        }, 103)
+        super.Initialize(i), this.pnt = this.GetItem(8)
+            .GetParentAsUIItem()
+            .GetWidth(), ResourceSystem_1.ResourceSystem.LoadAsync("/LGUI/MPC_UIShader.MPC_UIShader", UE
+                .MaterialParameterCollection, i => {
+                    this.Cnt = i
+                }, 103)
     }
     OnHealthChanged() {
         this.Rst(!0)
@@ -99,24 +114,32 @@ class TowerMergeMonsterHeadStateView extends BattleChildView_1.BattleChildView {
     }
     Tick(i) {
         var t;
-        this.IsShowOrShowing && (this.Ant && ((t = this.cnt.UpdatePercent(i)) < 0 ? this.ist() : t <= 1 && this.ast(t)), this.gnt > this.fnt && (this.hst(0), this.gnt = -1), 0 <= this.gnt) && (this.gnt += i)
+        this.IsShowOrShowing && (this.Ant && ((t = this.cnt.UpdatePercent(i)) < 0 ? this.ist() : t <= 1 && this
+            .ast(t)), this.gnt > this.fnt && (this.hst(0), this.gnt = -1), 0 <= this.gnt) && (this.gnt += i)
     }
     Rst(i = !1) {
         var t;
-        this.Info.TotalHpMax <= 0 || (t = this.Info.TotalHp / this.Info.TotalHpMax, this.Cst(t), i ? this.fst(t) : this.ist(), this.snt = t)
+        this.Info.TotalHpMax <= 0 || (t = this.Info.TotalHp / this.Info.TotalHpMax, this.Cst(t), i ? this.fst(
+            t) : this.ist(), this.snt = t)
     }
     fst(i) {
         var t;
-        i < this.snt && (t = this.cnt.IsOriginState(), this.cnt.GetHit(i, this.snt), t && !this.cnt.IsOriginState() && this.ast(this.snt), this.Ant = !0, this.snt - i < this.nnt ? this.bnt(25) : (this.bnt(26), this.gnt = 0, this.hst(1)))
+        i < this.snt && (t = this.cnt.IsOriginState(), this.cnt.GetHit(i, this.snt), t && !this.cnt
+            .IsOriginState() && this.ast(this.snt), this.Ant = !0, this.snt - i < this.nnt ? this.bnt(25) :
+            (this.bnt(26), this.gnt = 0, this.hst(1)))
     }
     hst(i) {
-        this.Cnt && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[Tower合并血条]播放受击shader特效", ["", i]), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.Cnt, rgbSplitProgress, i))
+        this.Cnt && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[Tower合并血条]播放受击shader特效", ["",
+            i]), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance
+                .GetWorld(), this.Cnt, rgbSplitProgress, i))
     }
     ist() {
-        this.GetItem(8).SetUIActive(!1), this.cnt.Reset(), this.Ant = !1
+        this.GetItem(8)
+            .SetUIActive(!1), this.cnt.Reset(), this.Ant = !1
     }
     Cst(i) {
-        this.GetSprite(7).SetFillAmount(i)
+        this.GetSprite(7)
+            .SetFillAmount(i)
     }
     ast(i) {
         var t = this.pnt * this.snt,
@@ -124,7 +147,8 @@ class TowerMergeMonsterHeadStateView extends BattleChildView_1.BattleChildView {
             t = i - t,
             i = i - (this.pnt + t) / 2,
             e = this.GetItem(8);
-        e.SetAnchorOffsetX(i), e.SetWidth(t), e.SetUIActive(!0), this.GetSprite(9).SetAnchorOffsetX(-i)
+        e.SetAnchorOffsetX(i), e.SetWidth(t), e.SetUIActive(!0), this.GetSprite(9)
+            .SetAnchorOffsetX(-i)
     }
     xnt() {
         var i = this.GetText(0);
@@ -132,14 +156,18 @@ class TowerMergeMonsterHeadStateView extends BattleChildView_1.BattleChildView {
     }
     Dst() {
         var i, t = this.GetText(1);
-        this.Info ? (t.SetUIActive(!0), (i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(this.Info.MainMonsterInfoId)?.Name) ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, i) : t.SetText("")) : t.SetUIActive(!1)
+        this.Info ? (t.SetUIActive(!0), (i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(
+                this.Info.MainMonsterInfoId)
+            ?.Name) ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, i) : t.SetText("")) : t.SetUIActive(!1)
     }
     Qnt() {
         this.Est(25), this.Est(26)
     }
     Est(i) {
         var t = [],
-            e = this.GetItem(i).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
+            e = this.GetItem(i)
+            .GetOwner()
+            .K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
             s = e.Num();
         for (let i = 0; i < s; i++) t.push(e.Get(i));
         this.Hnt.set(i, t)

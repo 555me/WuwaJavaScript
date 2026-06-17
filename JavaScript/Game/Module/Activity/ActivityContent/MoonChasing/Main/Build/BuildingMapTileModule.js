@@ -29,7 +29,9 @@ class TileItem extends GridProxyAbstract_1.GridProxyAbstract {
 }
 class BuildingMapTileModule extends UiPanelBase_1.UiPanelBase {
     constructor(i, e) {
-        super(), this.NeedLoadingFixRole = i, this.NeedLoadingShowRoleItem = e, this.lRn = new BuildingMapTileMgr_1.BuildingMapTileMgr, this.MapLayout = void 0, this._Rn = new Map, this.qKs = [], this.WIa = void 0, this.uRn = () => new TileItem(this.lRn)
+        super(), this.NeedLoadingFixRole = i, this.NeedLoadingShowRoleItem = e, this.lRn =
+            new BuildingMapTileMgr_1.BuildingMapTileMgr, this.MapLayout = void 0, this._Rn = new Map, this
+            .qKs = [], this.WIa = void 0, this.uRn = () => new TileItem(this.lRn)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,13 +54,15 @@ class BuildingMapTileModule extends UiPanelBase_1.UiPanelBase {
     GetGuideUiItemAndUiItemForShowEx(e) {
         if (!(e.length < 2)) {
             let i = 0;
-            i = "CanLevelUp" === e[1] ? ModelManager_1.ModelManager.MoonChasingBuildingModel.GetFirstCanLevelUpBuildingId() ?? 0 : parseInt(e[1]);
+            i = "CanLevelUp" === e[1] ? ModelManager_1.ModelManager.MoonChasingBuildingModel
+                .GetFirstCanLevelUpBuildingId() ?? 0 : parseInt(e[1]);
             var t = this._Rn.get(i);
             if (void 0 !== t) return t.GetGuideUiItemAndUiItemForShowEx(e)
         }
     }
     async cRn() {
-        this.MapLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.uRn, this.GetItem(1).GetOwner());
+        this.MapLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.uRn, this.GetItem(1)
+            .GetOwner());
         var i = this.lRn.CreateTilesPathList();
         await this.MapLayout.RefreshByDataAsync(i), await this.WCa()
     }
@@ -69,7 +73,9 @@ class BuildingMapTileModule extends UiPanelBase_1.UiPanelBase {
     }
     Sga() {
         var i = [];
-        return i.push(this.GetItem(3)), i.push(this.GetItem(4)), i.push(this.GetItem(5)), i.push(this.GetItem(6)), i.push(this.GetItem(7)), i.push(this.GetItem(8)), i.push(this.GetItem(9)), i.push(this.GetItem(10)), i.push(this.GetItem(11)), i.push(this.GetItem(12)), i
+        return i.push(this.GetItem(3)), i.push(this.GetItem(4)), i.push(this.GetItem(5)), i.push(this.GetItem(
+            6)), i.push(this.GetItem(7)), i.push(this.GetItem(8)), i.push(this.GetItem(9)), i.push(this
+            .GetItem(10)), i.push(this.GetItem(11)), i.push(this.GetItem(12)), i
     }
     async mRn() {
         var t = this.Sga(),
@@ -132,7 +138,9 @@ class BuildingMapTileModule extends UiPanelBase_1.UiPanelBase {
     }
     async QIa() {
         var i = this.GetItem(13);
-        i.SetUIActive(!1), this.NeedLoadingShowRoleItem && (this.WIa = new BuildingMapShowRoleModule_1.BuildingMapShowRoleModule, await this.WIa.CreateByActorAsync(i.GetOwner()), this.WIa.SetActive(!0))
+        i.SetUIActive(!1), this.NeedLoadingShowRoleItem && (this.WIa = new BuildingMapShowRoleModule_1
+            .BuildingMapShowRoleModule, await this.WIa.CreateByActorAsync(i.GetOwner()), this.WIa.SetActive(
+                !0))
     }
     async OnBeforeStartAsync() {
         await Promise.all([this.cRn(), this.mRn(), this.QIa()])
@@ -147,7 +155,8 @@ class BuildingMapTileModule extends UiPanelBase_1.UiPanelBase {
         for (const e of this._Rn.values()) e.SetBuildingItemActive(i)
     }
     RefreshBuildingItem(i) {
-        this._Rn.get(i).Refresh()
+        this._Rn.get(i)
+            .Refresh()
     }
 }
 exports.BuildingMapTileModule = BuildingMapTileModule;

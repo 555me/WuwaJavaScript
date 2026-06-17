@@ -11,7 +11,8 @@ exports.TETRISGAME_HELP_ID = 581;
 class CaptionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.epp = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(WuWaGoGlobal_1.WuWaGoGlobal.Setting.HelpId)
+            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(WuWaGoGlobal_1.WuWaGoGlobal
+                .Setting.HelpId)
         }, this.dV1 = () => {
             UiManager_1.UiManager.OpenView("WuWaGoPauseView")
         }
@@ -28,10 +29,13 @@ class CaptionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.GetButton(2)?.RootUIComp.SetUIActive(!0), this.GetButton(3)?.RootUIComp.SetUIActive(!0)
+        await super.OnBeforeStartAsync(), this.GetButton(2)
+            ?.RootUIComp.SetUIActive(!0), this.GetButton(3)
+            ?.RootUIComp.SetUIActive(!0)
     }
     SetCloseButtonInteractive(e) {
-        this.GetButton(3)?.SetSelfInteractive(e)
+        this.GetButton(3)
+            ?.SetSelfInteractive(e)
     }
 }
 exports.CaptionItem = CaptionItem;

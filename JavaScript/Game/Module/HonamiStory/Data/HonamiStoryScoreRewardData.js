@@ -17,19 +17,24 @@ class HonamiStoryScoreRewardData {
         return this.Cbo
     }
     get Id() {
-        return this.rTo().Id
+        return this.rTo()
+            .Id
     }
     get Name() {
-        return this.rTo().Name
+        return this.rTo()
+            .Name
     }
     get LockTip() {
-        return this.rTo().LockTip
+        return this.rTo()
+            .LockTip
     }
     get Score() {
-        return this.rTo().Score
+        return this.rTo()
+            .Score
     }
     get DropId() {
-        return this.rTo().DropId
+        return this.rTo()
+            .DropId
     }
 }
 exports.HonamiStoryScoreRewardData = HonamiStoryScoreRewardData;

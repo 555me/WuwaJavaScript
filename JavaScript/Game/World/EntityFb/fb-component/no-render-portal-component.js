@@ -12,10 +12,12 @@ class NoRenderPortalComponent {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsNoRenderPortalComponent(t, o) {
-        return (o || new NoRenderPortalComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new NoRenderPortalComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNoRenderPortalComponent(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new NoRenderPortalComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new NoRenderPortalComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class NoRenderPortalComponent {
     }
     configType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_no_render_portal_config_js_1.UnionNoRenderPortalConfig.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_no_render_portal_config_js_1.UnionNoRenderPortalConfig
+            .NONE
     }
     config(t) {
         var o = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,9 @@ class NoRenderPortalComponent {
         return t.endObject()
     }
     static createNoRenderPortalComponent(t, o, e, n) {
-        return NoRenderPortalComponent.startNoRenderPortalComponent(t), NoRenderPortalComponent.addDisabled(t, o), NoRenderPortalComponent.addConfigType(t, e), NoRenderPortalComponent.addConfig(t, n), NoRenderPortalComponent.endNoRenderPortalComponent(t)
+        return NoRenderPortalComponent.startNoRenderPortalComponent(t), NoRenderPortalComponent.addDisabled(t, o),
+            NoRenderPortalComponent.addConfigType(t, e), NoRenderPortalComponent.addConfig(t, n),
+            NoRenderPortalComponent.endNoRenderPortalComponent(t)
     }
 }
 exports.NoRenderPortalComponent = NoRenderPortalComponent;

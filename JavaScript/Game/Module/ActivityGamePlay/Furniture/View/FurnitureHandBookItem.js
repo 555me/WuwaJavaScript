@@ -11,7 +11,8 @@ class FurnitureHandBookItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
     OnRefresh(e, t, o) {
         e = {
             Type: 4,
-            ItemConfigId: (this.fGt = e).FurnitureConfig.Id,
+            ItemConfigId: (this.fGt = e)
+                .FurnitureConfig.Id,
             IsLockVisible: e.IsLock,
             BottomTextId: e.FurnitureConfig.Name,
             Data: e,
@@ -22,7 +23,9 @@ class FurnitureHandBookItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
         this.Apply(e), this.SetSelected(t)
     }
     OnSelected(e) {
-        this.SetSelected(!0), this.fGt?.RedDotVisible && (this.fGt.RedDotVisible = !1, ControllerHolder_1.ControllerHolder.FurnitureController.SetFurnitureHandBookItemRedDotAsRead(this.fGt?.FurnitureConfig.Id ?? 0), this.SetRedDotVisible(!1))
+        this.SetSelected(!0), this.fGt?.RedDotVisible && (this.fGt.RedDotVisible = !1, ControllerHolder_1
+            .ControllerHolder.FurnitureController.SetFurnitureHandBookItemRedDotAsRead(this.fGt
+                ?.FurnitureConfig.Id ?? 0), this.SetRedDotVisible(!1))
     }
     OnDeselected(e) {
         this.SetSelected(!1, !0)

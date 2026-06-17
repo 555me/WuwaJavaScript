@@ -12,10 +12,12 @@ class RandomInteract {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsRandomInteract(t, n) {
-        return (n || new RandomInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new RandomInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRandomInteract(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new RandomInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new RandomInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     randomCount() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class RandomInteract {
     }
     options(t, n) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (n || new random_interact_option_js_1.RandomInteractOption).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (n || new random_interact_option_js_1.RandomInteractOption)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     optionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class RandomInteract {
         return t.endObject()
     }
     static createRandomInteract(t, n, r) {
-        return RandomInteract.startRandomInteract(t), RandomInteract.addRandomCount(t, n), RandomInteract.addOptions(t, r), RandomInteract.endRandomInteract(t)
+        return RandomInteract.startRandomInteract(t), RandomInteract.addRandomCount(t, n), RandomInteract
+            .addOptions(t, r), RandomInteract.endRandomInteract(t)
     }
 }
 exports.RandomInteract = RandomInteract;

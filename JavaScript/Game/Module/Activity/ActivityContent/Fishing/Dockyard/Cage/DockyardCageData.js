@@ -6,7 +6,8 @@ const DockyardItemBlockOriginalData_1 = require("../Base/DockyardItemBlockOrigin
 class DockyardCageData {
     constructor(t) {
         this.Data = void 0, this.dgt = new Map;
-        for (const r of (this.Data = t).bMs) {
+        for (const r of (this.Data = t)
+                .bMs) {
             var a = new DockyardItemBlockOriginalData_1.DockyardItemBlockOriginalData(r);
             this.dgt.set(a.IncId, a)
         }

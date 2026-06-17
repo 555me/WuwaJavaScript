@@ -9,7 +9,10 @@ const UE = require("ue"),
     TrapDefenseAttrItem_1 = require("./TrapDefenseAttrItem");
 class TrapDefenseMonsterDescPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ItemData = void 0, this.ViewModel = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelMonster, this.LayoutAttr = void 0, this.LayoutTag = void 0, this.CreateItemAttr = () => new TrapDefenseAttrItem_1.TrapDefenseAttrItem, this.CreateItemTag = () => new TrapDefenseAttrItem_1.TrapDefenseTagAttrItem
+        super(...arguments), this.ItemData = void 0, this.ViewModel = ModelManager_1.ModelManager
+            .TrapDefenseModel.ViewModelMonster, this.LayoutAttr = void 0, this.LayoutTag = void 0, this
+            .CreateItemAttr = () => new TrapDefenseAttrItem_1.TrapDefenseAttrItem, this.CreateItemTag = () =>
+            new TrapDefenseAttrItem_1.TrapDefenseTagAttrItem
     }
     async Init(e) {
         await this.CreateThenShowByActorAsync(e.GetOwner())
@@ -31,9 +34,12 @@ class TrapDefenseMonsterDescPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(5),
-            t = this.GetItem(6)?.GetOwner(),
-            e = (this.LayoutAttr = new GenericLayout_1.GenericLayout(e, this.CreateItemAttr, t), this.GetLayoutBase(7)),
-            t = this.GetItem(8)?.GetOwner();
+            t = this.GetItem(6)
+            ?.GetOwner(),
+            e = (this.LayoutAttr = new GenericLayout_1.GenericLayout(e, this.CreateItemAttr, t), this
+                .GetLayoutBase(7)),
+            t = this.GetItem(8)
+            ?.GetOwner();
         this.LayoutTag = new GenericLayout_1.GenericLayout(e, this.CreateItemTag, t)
     }
     OnStart() {}
@@ -43,12 +49,18 @@ class TrapDefenseMonsterDescPanel extends UiPanelBase_1.UiPanelBase {
         this.ItemData = e;
         var t = this.GetTexture(0),
             t = (this.SetTextureByPath(e.IconPath, t), this.GetTexture(1));
-        this.SetTextureByPath(e.GetQualityPathDesc(), t), this.GetText(2)?.ShowTextNew(e.NameKey), this.GetText(3)?.ShowTextNew(e.GetRiskTypeNameKey()), this.GetText(4)?.ShowTextNew(e.GetBodyTypeNameKey()), this.UpdateAttrShow()
+        this.SetTextureByPath(e.GetQualityPathDesc(), t), this.GetText(2)
+            ?.ShowTextNew(e.NameKey), this.GetText(3)
+            ?.ShowTextNew(e.GetRiskTypeNameKey()), this.GetText(4)
+            ?.ShowTextNew(e.GetBodyTypeNameKey()), this.UpdateAttrShow()
     }
     UpdateAttrShow() {
         var e = this.ItemData.GetAttrDataShowList(),
             t = this.ItemData.GetTagDataShowList();
-        this.GetLayoutBase(5)?.RootUIComp.SetUIActive(0 < e.length), 0 < e.length && this.LayoutAttr.RefreshByData(e), this.GetLayoutBase(7)?.RootUIComp.SetUIActive(0 < t.length), 0 < t.length && this.LayoutTag.RefreshByData(t)
+        this.GetLayoutBase(5)
+            ?.RootUIComp.SetUIActive(0 < e.length), 0 < e.length && this.LayoutAttr.RefreshByData(e), this
+            .GetLayoutBase(7)
+            ?.RootUIComp.SetUIActive(0 < t.length), 0 < t.length && this.LayoutTag.RefreshByData(t)
     }
 }
 exports.TrapDefenseMonsterDescPanel = TrapDefenseMonsterDescPanel;

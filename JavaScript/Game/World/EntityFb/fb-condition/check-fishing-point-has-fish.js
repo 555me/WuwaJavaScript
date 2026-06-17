@@ -11,10 +11,12 @@ class CheckFishingPointHasFish {
         return this.bb_pos = i, this.bb = s, this
     }
     static getRootAsCheckFishingPointHasFish(i, s) {
-        return (s || new CheckFishingPointHasFish).__init(i.readInt32(i.position()) + i.position(), i)
+        return (s || new CheckFishingPointHasFish)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCheckFishingPointHasFish(i, s) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CheckFishingPointHasFish).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CheckFishingPointHasFish)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CheckFishingPointHasFish {
         return i.endObject()
     }
     static createCheckFishingPointHasFish(i, s, t) {
-        return CheckFishingPointHasFish.startCheckFishingPointHasFish(i), CheckFishingPointHasFish.addType(i, s), CheckFishingPointHasFish.addHasFish(i, t), CheckFishingPointHasFish.endCheckFishingPointHasFish(i)
+        return CheckFishingPointHasFish.startCheckFishingPointHasFish(i), CheckFishingPointHasFish.addType(i, s),
+            CheckFishingPointHasFish.addHasFish(i, t), CheckFishingPointHasFish.endCheckFishingPointHasFish(i)
     }
 }
 exports.CheckFishingPointHasFish = CheckFishingPointHasFish;

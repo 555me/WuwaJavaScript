@@ -20,10 +20,12 @@ class AdviceExpressionSwitchItem extends CommonTabItemBase_1.CommonTabItemBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetExtendToggle(0).SetToggleState(0)
+        super.OnStart(), this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     OnSetToggleState(e, t) {
-        this.GetExtendToggle(0).SetToggleState(e, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(e, t)
     }
     OnRefresh(e, t, s) {
         this.UpdateTabIcon(e.Data?.GetIcon())
@@ -34,7 +36,8 @@ class AdviceExpressionSwitchItem extends CommonTabItemBase_1.CommonTabItemBase {
     }
     UpdateView(e) {
         this.aHe = e;
-        e = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionGroupConfig(e).GroupTexturePath;
+        e = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionGroupConfig(e)
+            .GroupTexturePath;
         this.SetTextureByPath(e, this.GetTexture(1))
     }
 }

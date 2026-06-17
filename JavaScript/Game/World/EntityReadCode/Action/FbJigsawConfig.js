@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbJigsawPiece_1 = require("./FbJigsawPiece");
 class FbJigsawConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.eRh = !1, this.tRh = 0, this.iRh = !1, this.rRh = 0, this.oRh = !1, this.n6 = 0, this.nRh = !1, this.c6o = void 0, this.sRh = !1, this.aRh = void 0
+        this.FbDataInternal = t, this.eRh = !1, this.tRh = 0, this.iRh = !1, this.rRh = 0, this.oRh = !1, this.n6 =
+            0, this.nRh = !1, this.c6o = void 0, this.sRh = !1, this.aRh = void 0
     }
     static Create(t) {
         if (t) return new FbJigsawConfig(t)

@@ -6,10 +6,12 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     FurnitureSceneSlotData_1 = require("./FurnitureSceneSlotData");
 class FurnitureAreaData {
     constructor() {
-        this.L9e = 0, this._Ui = 0, this.Atmosphere = 0, this.MaxAtmosphere = 0, this.SceneSlotDataMap = new Map, this.FurnitureUseCountMap = new Map, this.UsePreset = !1
+        this.L9e = 0, this._Ui = 0, this.Atmosphere = 0, this.MaxAtmosphere = 0, this.SceneSlotDataMap = new Map,
+            this.FurnitureUseCountMap = new Map, this.UsePreset = !1
     }
     DeepCopy(t) {
-        this.L9e = t.L9e, this._Ui = t._Ui, this.Atmosphere = t.Atmosphere, this.MaxAtmosphere = t.MaxAtmosphere, this.SceneSlotDataMap.clear();
+        this.L9e = t.L9e, this._Ui = t._Ui, this.Atmosphere = t.Atmosphere, this.MaxAtmosphere = t.MaxAtmosphere,
+            this.SceneSlotDataMap.clear();
         for (var [e, r] of t.SceneSlotDataMap) {
             var i = new FurnitureSceneSlotData_1.FurnitureSceneSlotData;
             i.DeepCopy(r), this.SceneSlotDataMap.set(e, i)
@@ -84,16 +86,19 @@ class FurnitureAreaData {
     }
     ReduceFurnitureCount(t) {
         var e;
-        t <= 0 || this.FurnitureUseCountMap.has(t) && ((e = (this.FurnitureUseCountMap.get(t) ?? 0) - 1) <= 0 ? this.FurnitureUseCountMap.delete(t) : this.FurnitureUseCountMap.set(t, e))
+        t <= 0 || this.FurnitureUseCountMap.has(t) && ((e = (this.FurnitureUseCountMap.get(t) ?? 0) - 1) <= 0 ? this
+            .FurnitureUseCountMap.delete(t) : this.FurnitureUseCountMap.set(t, e))
     }
     GetPlacedFurnitureConfigId(t, e) {
-        return this.GetSlotData(t, e)?.GetPlacedFurnitureConfigId() ?? 0
+        return this.GetSlotData(t, e)
+            ?.GetPlacedFurnitureConfigId() ?? 0
     }
     GetSceneSlotData(t) {
         return this.SceneSlotDataMap.get(t)
     }
     GetSlotData(t, e) {
-        return -1 === e ? this.GetSceneSlotData(t) : this.GetSceneSlotData(t)?.GetSubSlotData(e)
+        return -1 === e ? this.GetSceneSlotData(t) : this.GetSceneSlotData(t)
+            ?.GetSubSlotData(e)
     }
     GetSceneSlotDataMap() {
         return this.SceneSlotDataMap

@@ -12,7 +12,9 @@ class FbSetBattleState {
     }
     get StateOption() {
         var t, e;
-        return !this.Mvh && (this.Mvh = !0, t = this.FbDataInternal.stateOptionType(), e = UnionStateOptionHelper_1.UnionStateOptionHelper.GetUnionStateOptionObject(t)) && (this.Evh = UnionStateOptionHelper_1.UnionStateOptionHelper.ReadUnionStateOption(t, this.FbDataInternal.stateOption(e))), this.Evh
+        return !this.Mvh && (this.Mvh = !0, t = this.FbDataInternal.stateOptionType(), e = UnionStateOptionHelper_1
+            .UnionStateOptionHelper.GetUnionStateOptionObject(t)) && (this.Evh = UnionStateOptionHelper_1
+            .UnionStateOptionHelper.ReadUnionStateOption(t, this.FbDataInternal.stateOption(e))), this.Evh
     }
 }
 exports.FbSetBattleState = FbSetBattleState;

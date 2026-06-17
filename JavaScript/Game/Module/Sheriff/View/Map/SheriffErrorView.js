@@ -20,9 +20,10 @@ class SheriffErrorView extends UiViewBase_1.UiViewBase {
         ]
     }
     async Gh_() {
-        await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "SheriffErrorView"), UiManager_1.UiManager.ResetToBattleView(() => {
-            BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "SheriffErrorView")
-        })
+        await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "SheriffErrorView"),
+            UiManager_1.UiManager.ResetToBattleView(() => {
+                BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "SheriffErrorView")
+            })
     }
 }
 exports.SheriffErrorView = SheriffErrorView;

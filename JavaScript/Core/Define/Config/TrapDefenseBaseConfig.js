@@ -22,7 +22,8 @@ class TrapDefenseBaseConfig {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsTrapDefenseBaseConfig(t, e) {
-        return (e || new TrapDefenseBaseConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TrapDefenseBaseConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     activityid() {
         var t = this.J7.__offset(this.z7, 4);

@@ -21,14 +21,24 @@ const UE = require("ue"),
     PayShopTagItem_1 = require("./PayShopTagItem");
 class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.d3i = !1, this.C3i = !1, this.Pe = void 0, this.g3i = void 0, this.f3i = !1, this.p3i = 0, this.v3i = !1, this.M3i = "", this.E3i = 0, this.S3i = !1, this.y3i = !1, this.Tap = !1, this.I3i = !1, this.T3i = !1, this.L3i = !1, this.D3i = !0, this.K71 = !1, this.RMa = void 0, this.ETf = void 0, this.Lap = void 0, this.DUp = void 0, this.Zvp = void 0, this.eyp = !1, this.typ = "", this.jbe = () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 点击商品", ["Id", this.Pe.GetGoodsData().Id]), ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.Pe, this.ETf), this.RMa && this.RMa(this, this.Pe)
-        }, this.R3i = () => {
-            if (this.Pe && this.IsUiActiveInHierarchy()) {
-                let t = !1;
-                this.U3i() && (t = !0), this.B2t() && (t = !0), this.A3i(), this.P3i(), this.x3i(), this.Svt(), this.w3i(), this.B3i(), this.g3i.OnTimerRefresh(this.Pe.ConvertToPayShopBaseSt(), !1, 0), t && this.TryEmitRefreshTips()
+        super(...arguments), this.d3i = !1, this.C3i = !1, this.Pe = void 0, this.g3i = void 0, this.f3i = !1,
+            this.p3i = 0, this.v3i = !1, this.M3i = "", this.E3i = 0, this.S3i = !1, this.y3i = !1, this.Tap = !
+            1, this.I3i = !1, this.T3i = !1, this.L3i = !1, this.D3i = !0, this.K71 = !1, this.RMa = void 0,
+            this.ETf = void 0, this.Lap = void 0, this.DUp = void 0, this.Zvp = void 0, this.eyp = !1, this
+            .typ = "", this.jbe = () => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 点击商品", ["Id", this.Pe
+                    .GetGoodsData()
+                    .Id
+                ]), ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.Pe, this
+                    .ETf), this.RMa && this.RMa(this, this.Pe)
+            }, this.R3i = () => {
+                if (this.Pe && this.IsUiActiveInHierarchy()) {
+                    let t = !1;
+                    this.U3i() && (t = !0), this.B2t() && (t = !0), this.A3i(), this.P3i(), this.x3i(), this
+                        .Svt(), this.w3i(), this.B3i(), this.g3i.OnTimerRefresh(this.Pe
+                        .ConvertToPayShopBaseSt(), !1, 0), t && this.TryEmitRefreshTips()
+                }
             }
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -57,13 +67,19 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     HideExchangePopViewElement() {
-        this.SetRaycastState(!1), this.SetDownPriceShowState(!1), this.SetForceHideReUpTextState(!0), this.SetResellShowState(!0), this.SetDisableSelfInteractiveState(!0), this.SetLeftTimeTextShowState(!1), this.SetRedDotState(!1)
+        this.SetRaycastState(!1), this.SetDownPriceShowState(!1), this.SetForceHideReUpTextState(!0), this
+            .SetResellShowState(!0), this.SetDisableSelfInteractiveState(!0), this.SetLeftTimeTextShowState(!1),
+            this.SetRedDotState(!1)
     }
     HidePackageViewElement() {
-        this.SetRaycastState(!1), this.SetForceHideReUpTextState(!0), this.SetResellShowState(!0), this.SetDisableSelfInteractiveState(!0), this.SetLeftTimeTextShowState(!1), this.g3i.SetDownPriceOnlyShow(!0), this.SetRedDotState(!1)
+        this.SetRaycastState(!1), this.SetForceHideReUpTextState(!0), this.SetResellShowState(!0), this
+            .SetDisableSelfInteractiveState(!0), this.SetLeftTimeTextShowState(!1), this.g3i
+            .SetDownPriceOnlyShow(!0), this.SetRedDotState(!1)
     }
     SetRaycastState(t) {
-        this.RootItem.SetRaycastTarget(t), this.g3i.GetRootItem().SetRaycastTarget(t), this.GetButton(8).SetCanClickWhenDisable(t)
+        this.RootItem.SetRaycastTarget(t), this.g3i.GetRootItem()
+            .SetRaycastTarget(t), this.GetButton(8)
+            .SetCanClickWhenDisable(t)
     }
     SetResellShowState(t) {
         this.I3i = t
@@ -78,7 +94,15 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.g3i.SetDownPriceShowState(t)
     }
     OnStart() {
-        this.GetItem(12).SetUIActive(!1), this.g3i = new PayShopItemBase_1.PayShopItemBase(this.GetItem(0)), this.g3i.Init(), this.d3i = this.GetItem(5).bIsUIActive, this.C3i = this.GetItem(1).bIsUIActive, this.f3i = this.GetItem(4).bIsUIActive, this.v3i = this.GetText(7).bIsUIActive, this.S3i = !1, this.y3i = !1, this.D3i = this.GetItem(12).bIsActive, this.GetButton(8).SetCanClickWhenDisable(!0), this.SetNewFlagState(!1), this.dde()
+        this.GetItem(12)
+            .SetUIActive(!1), this.g3i = new PayShopItemBase_1.PayShopItemBase(this.GetItem(0)), this.g3i
+        .Init(), this.d3i = this.GetItem(5)
+            .bIsUIActive, this.C3i = this.GetItem(1)
+            .bIsUIActive, this.f3i = this.GetItem(4)
+            .bIsUIActive, this.v3i = this.GetText(7)
+            .bIsUIActive, this.S3i = !1, this.y3i = !1, this.D3i = this.GetItem(12)
+            .bIsActive, this.GetButton(8)
+            .SetCanClickWhenDisable(!0), this.SetNewFlagState(!1), this.dde()
     }
     dde() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i)
@@ -87,62 +111,89 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i)
     }
     Refresh(t, i, e) {
-        t instanceof PayShopGoods_1.PayShopGoods && (this.Pe = t, this.g3i.Refresh(t.ConvertToPayShopBaseSt(), i, e), this.Z9e(), this.U3i(), this.B2t(), this.A3i(), this.P3i(), this.x3i(), this.Svt(), this.b3i(), this.w3i(), this.B3i(), this.wap(), this.xUp(), this.iyp())
+        t instanceof PayShopGoods_1.PayShopGoods && (this.Pe = t, this.g3i.Refresh(t.ConvertToPayShopBaseSt(),
+                i, e), this.Z9e(), this.U3i(), this.B2t(), this.A3i(), this.P3i(), this.x3i(), this.Svt(),
+            this.b3i(), this.w3i(), this.B3i(), this.wap(), this.xUp(), this.iyp())
     }
     SetNeedShowOnceBuyLimit(t) {
         this.g3i.SetLeftTimeTextShowOnceBuy(t)
     }
     Z9e() {
-        this.GetItem(15).SetUIActive(!1), this.y3i = !1
+        this.GetItem(15)
+            .SetUIActive(!1), this.y3i = !1
     }
     B3i() {
         let t = !this.Pe.IfCanBuy();
         t && this.T3i && (t = !1);
         var i = void 0,
             e = void 0;
-        this.y3i !== t && (i = this.GetItem(15), e = this.GetText(16), this.y3i = t, i.SetUIActive(t), t) && e.SetText(this.Pe.GetConditionLimitText())
+        this.y3i !== t && (i = this.GetItem(15), e = this.GetText(16), this.y3i = t, i.SetUIActive(t), t) && e
+            .SetText(this.Pe.GetConditionLimitText())
     }
     Svt() {
         var t = this.Pe.IsSoldOut();
         let i = this.Pe.IsLimitGoods() && t;
-        i && this.T3i && (i = !1), this.S3i !== i && (this.S3i = i, this.GetItem(13)?.SetUIActive(i), t) && this.GetText(14)?.SetText(this.Pe.GetDownTipsText())
+        i && this.T3i && (i = !1), this.S3i !== i && (this.S3i = i, this.GetItem(13)
+                ?.SetUIActive(i), t) && this.GetText(14)
+            ?.SetText(this.Pe.GetDownTipsText())
     }
     x3i() {
         var t = this.Pe.GetDiscountLabel();
         let i = !1;
-        i = 0 < t && (!!this.Pe.InLabelShowTime() || (this.Pe.InLabelShowTime(), !1)), this.f3i !== i && (this.GetItem(4).SetUIActive(i), this.f3i = i)
+        i = 0 < t && (!!this.Pe.InLabelShowTime() || (this.Pe.InLabelShowTime(), !1)), this.f3i !== i && (this
+            .GetItem(4)
+            .SetUIActive(i), this.f3i = i)
     }
     w3i() {
         var t = this.Pe.GetIfShowRecommendTag(),
             t = this.f3i || this.C3i || t;
-        this.D3i !== t && (this.D3i = t, this.GetItem(12).SetUIActive(t))
+        this.D3i !== t && (this.D3i = t, this.GetItem(12)
+            .SetUIActive(t))
     }
     wap() {
-        this.Tap = this.Pe.GetIfShowRecommendTag(), this.Tap && !this.Lap ? (this.Lap = new UiPanelBase_1.UiPanelBase, this.Lap.CreateThenShowByResourceIdAsync("UiItem_ItemBaseC1Recommend", this.GetItem(18)).then(() => {
-            this.Lap.SetUiActive(this.Tap)
-        })) : this.Lap?.SetUiActive(this.Tap)
+        this.Tap = this.Pe.GetIfShowRecommendTag(), this.Tap && !this.Lap ? (this.Lap = new UiPanelBase_1
+            .UiPanelBase, this.Lap.CreateThenShowByResourceIdAsync("UiItem_ItemBaseC1Recommend", this
+                .GetItem(18))
+            .then(() => {
+                this.Lap.SetUiActive(this.Tap)
+            })) : this.Lap?.SetUiActive(this.Tap)
     }
     xUp() {
         var t = this.Pe.PayShopId;
         if (PayShopDefine_1.payShopCumulativeTabTypeSet.has(t)) {
-            const i = this.Pe.GetItemData().ItemId;
-            t = this.GetItem(19).GetOwner();
+            const i = this.Pe.GetItemData()
+                .ItemId;
+            t = this.GetItem(19)
+                .GetOwner();
             if (this.DUp) this.DUp.RefreshCheckButtonVisibility(i);
             else {
                 const e = new CumulativePayshopContentPanel_1.CumulativePayShopContentPanel;
-                void(this.DUp = e).CreateByActorAsync(t).then(() => {
-                    e.SetUiActive(!0), e.RefreshCheckButtonVisibility(i)
-                })
+                void(this.DUp = e)
+                    .CreateByActorAsync(t)
+                    .then(() => {
+                        e.SetUiActive(!0), e.RefreshCheckButtonVisibility(i)
+                    })
             }
         }
     }
     iyp() {
-        var t = this.Pe.GetItemData().ItemId,
+        var t = this.Pe.GetItemData()
+            .ItemId,
             i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t),
             e = PayShopDefine_1.payShopNeedOrnamentRoleIconShopSet.has(this.Pe.PayShopId);
-        this.eyp = e && 28 === i, !this.eyp || !(e = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleOrnamentData(t)?.GetRoleSkinIds()?.[0]) || (t = ((i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)?.RoleId) ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i) : void 0)?.RoleHeadIconCircle ?? "", StringUtils_1.StringUtils.IsEmpty(t)) ? (this.typ = "", this.Zvp?.SetUiActive(!1)) : this.eyp && !this.Zvp ? (this.Zvp = new PayShopRoleRoundIconItem_1.PayShopRoleRoundIconItem, this.Zvp.CreateThenShowByResourceIdAsync("UiItem_ItemBaseC1Head", this.GetItem(19)).then(() => {
-            this.iyp()
-        })) : (this.Zvp?.SetUiActive(this.eyp), this.typ !== t && (this.typ = t, this.Zvp?.SetIconByPath(t)))
+        this.eyp = e && 28 === i, !this.eyp || !(e = ModelManager_1.ModelManager.RoleOrnamentModel
+            .GetRoleOrnamentData(t)
+            ?.GetRoleSkinIds()
+            ?.[0]) || (t = ((i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)
+                ?.RoleId) ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i) : void 0)
+            ?.RoleHeadIconCircle ?? "", StringUtils_1.StringUtils.IsEmpty(t)) ? (this.typ = "", this.Zvp
+            ?.SetUiActive(!1)) : this.eyp && !this.Zvp ? (this.Zvp = new PayShopRoleRoundIconItem_1
+            .PayShopRoleRoundIconItem, this.Zvp.CreateThenShowByResourceIdAsync("UiItem_ItemBaseC1Head",
+                this.GetItem(19))
+            .then(() => {
+                this.iyp()
+            })) : (this.Zvp?.SetUiActive(this.eyp), this.typ !== t && (this.typ = t, this.Zvp
+            ?.SetIconByPath(t)))
     }
     A3i() {
         var t = this.Pe.GetDiscountLabel();
@@ -150,35 +201,44 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.p3i = t;
             const i = ConfigManager_1.ConfigManager.PayShopConfig.GetShopDiscountLabel(t);
             if (PayShopDefine_1.payGiftRoutedShopSet.has(this.Pe.PayShopId)) {
-                this.GetItem(4).SetUIActive(!1);
+                this.GetItem(4)
+                    .SetUIActive(!1);
                 const e = new PayShopTagItem_1.PayShopTagItem;
                 t = PayShopDefine_1.payShopTagTypeToResourceId[t];
-                e.CreateThenShowByResourceIdAsync(t, this.GetItem(18)).then(() => {
-                    e.SetTextByTextId(i)
-                })
-            } else this.GetText(11).ShowTextNew(i)
+                e.CreateThenShowByResourceIdAsync(t, this.GetItem(18))
+                    .then(() => {
+                        e.SetTextByTextId(i)
+                    })
+            } else this.GetText(11)
+                .ShowTextNew(i)
         }
     }
     B2t() {
         var i = this.Pe.GetCountDownData();
         let e = !1;
-        if (0 === i[2]) this.d3i && (this.GetItem(5).SetUIActive(!1), this.d3i = !1, e = !0);
+        if (0 === i[2]) this.d3i && (this.GetItem(5)
+            .SetUIActive(!1), this.d3i = !1, e = !0);
         else {
             let t = i[1];
             i = i[0];
             if ((t = this.I3i ? void 0 : t) && 2 !== i) {
-                this.d3i || (this.GetItem(5).SetUIActive(!0), this.d3i = !0, e = !0);
+                this.d3i || (this.GetItem(5)
+                    .SetUIActive(!0), this.d3i = !0, e = !0);
                 i = this.GetText(6);
                 if ("string" == typeof t) return i.SetText(t), e;
                 LguiUtil_1.LguiUtil.SetLocalText(i, t.TextId, t.TimeValue)
-            } else this.d3i && (this.GetItem(5).SetUIActive(!1), this.d3i = !1, e = !0)
+            } else this.d3i && (this.GetItem(5)
+                .SetUIActive(!1), this.d3i = !1, e = !0)
         }
         return e
     }
     P3i() {
         var t = this.Pe.GetResellText();
         let i = !StringUtils_1.StringUtils.IsEmpty(t);
-        this.I3i && (i = !1), this.M3i !== t && (this.M3i = t, i) && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextById(t), this.GetText(7).SetText(t)), this.v3i !== i && (this.v3i = i, this.GetText(7).SetUIActive(i))
+        this.I3i && (i = !1), this.M3i !== t && (this.M3i = t, i) && (t = ConfigManager_1.ConfigManager
+            .TextConfig.GetTextById(t), this.GetText(7)
+            .SetText(t)), this.v3i !== i && (this.v3i = i, this.GetText(7)
+            .SetUIActive(i))
     }
     U3i() {
         var t = this.GetItem(1),
@@ -188,19 +248,28 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
             var e = 0 !== this.Pe.GetDiscountLabel();
             if (!this.K71 && !e) {
                 const h = new PayShopTagItem_1.PayShopTagItem;
-                h.CreateThenShowByResourceIdAsync("ShopItemDiscountLabel", this.GetItem(12)).then(() => {
-                    var t = this.Pe.GetDiscountNew();
-                    h.SetText(StringUtils_1.StringUtils.Format("+{0}%", t.toString()))
-                }), this.K71 = !0
+                h.CreateThenShowByResourceIdAsync("ShopItemDiscountLabel", this.GetItem(12))
+                    .then(() => {
+                        var t = this.Pe.GetDiscountNew();
+                        h.SetText(StringUtils_1.StringUtils.Format("+{0}%", t.toString()))
+                    }), this.K71 = !0
             }
             return !1
         }
         let s = !1;
-        return this.C3i !== i && (t.SetUIActive(i), this.C3i = i, s = !0), this.C3i && (e = this.Pe.GetDiscount()) !== this.E3i && (this.E3i = e, this.GetText(2).SetText(StringUtils_1.StringUtils.Format("-{0}%", e.toString())), s = !0), s
+        return this.C3i !== i && (t.SetUIActive(i), this.C3i = i, s = !0), this.C3i && (e = this.Pe
+        .GetDiscount()) !== this.E3i && (this.E3i = e, this.GetText(2)
+            .SetText(StringUtils_1.StringUtils.Format("-{0}%", e.toString())), s = !0), s
     }
     b3i() {
         var t, i;
-        this.L3i ? this.GetItem(5).SetUIActive(!1) : this.d3i || (2 === (t = this.Pe.GetCountDownData())[0] ? (t = t[1], this.GetItem(5).SetUIActive(!0), this.g3i.SetLeftTimeTextShowState(!1), i = this.GetText(6), "string" == typeof t ? i.SetText(t) : LguiUtil_1.LguiUtil.SetLocalText(i, t.TextId, t.TimeValue)) : (this.GetItem(5).SetUIActive(!1), this.g3i.SetLeftTimeTextShowState(!0)))
+        this.L3i ? this.GetItem(5)
+            .SetUIActive(!1) : this.d3i || (2 === (t = this.Pe.GetCountDownData())[0] ? (t = t[1], this.GetItem(
+                    5)
+                .SetUIActive(!0), this.g3i.SetLeftTimeTextShowState(!1), i = this.GetText(6), "string" ==
+                typeof t ? i.SetText(t) : LguiUtil_1.LguiUtil.SetLocalText(i, t.TextId, t.TimeValue)) : (
+                this.GetItem(5)
+                .SetUIActive(!1), this.g3i.SetLeftTimeTextShowState(!0)))
     }
     SetLeftTimeTextShowState(t) {
         this.g3i.SetLeftTimeTextShowState(t)
@@ -212,7 +281,8 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.g3i.RefreshRedDotState = t, this.g3i.SetRedDotVisible(t)
     }
     SetNewFlagState(t) {
-        this.GetItem(17).SetUIActive(t)
+        this.GetItem(17)
+            .SetUIActive(t)
     }
     SetExchangeExtraData(t) {
         this.ETf = t
@@ -221,7 +291,9 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.RMa = t
     }
     TryEmitRefreshTips() {
-        ControllerHolder_1.ControllerHolder.PayShopController.ClosePayShopGoodDetailPopView(), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShop, this.Pe.PayShopId, !0)
+        ControllerHolder_1.ControllerHolder.PayShopController.ClosePayShopGoodDetailPopView(),
+            ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShop, this.Pe.PayShopId, !0)
     }
     OnBeforeDestroy() {
         this.Cde()

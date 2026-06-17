@@ -12,7 +12,8 @@ class PhantomRoleEquipmentData {
         this.dFe = 0, this.NVi = [0, 0, 0, 0, 0], this.OVi = void 0
     }
     Phrase(t) {
-        t instanceof Protocol_1.Aki.Protocol.z6s ? (this.dFe = t.Q6n, this.NVi = t.eHn) : t instanceof Protocol_1.Aki.Protocol.Z6s && (this.OVi = t)
+        t instanceof Protocol_1.Aki.Protocol.z6s ? (this.dFe = t.Q6n, this.NVi = t.eHn) : t instanceof Protocol_1
+            .Aki.Protocol.Z6s && (this.OVi = t)
     }
     GetRoleId() {
         return this.dFe
@@ -35,7 +36,8 @@ class PhantomRoleEquipmentData {
     CheckMonsterIsEquip(r) {
         var e = this.NVi.length;
         for (let t = 0; t < e; t++) {
-            var o = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.NVi[t]);
+            var o = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this
+                .NVi[t]);
             if (o && o.GetMonsterId() === r) return !0
         }
         return !1
@@ -87,7 +89,8 @@ class PhantomRoleEquipmentData {
                     i.push(e[t]), n = !0;
                     break
                 } var t;
-            n || (t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(r), i.push(new RoleAttrListScrollData_1.RoleAttrListScrollData(r, 0, 0, t.Priority, !1, 1)))
+            n || (t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(r), i.push(
+                new RoleAttrListScrollData_1.RoleAttrListScrollData(r, 0, 0, t.Priority, !1, 1)))
         }), i
     }
     GetPropShowAttributeList() {
@@ -103,7 +106,8 @@ class PhantomRoleEquipmentData {
             n = i.length;
         for (let t = 0; t < n; t++) {
             var a = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(i[t]);
-            r.push(new RoleAttrListScrollData_1.RoleAttrListScrollData(i[t], e.get(i[t]), o.get(i[t]) ?? 0, a.Priority, !1, 1))
+            r.push(new RoleAttrListScrollData_1.RoleAttrListScrollData(i[t], e.get(i[t]), o.get(i[t]) ?? 0, a
+                .Priority, !1, 1))
         }
         return r
     }
@@ -111,7 +115,8 @@ class PhantomRoleEquipmentData {
         return this.NVi && 0 <= this.NVi.findIndex(t => 0 === t)
     }
     GetEquippedNum() {
-        return this.NVi ? this.NVi.filter(t => 0 < t).length : 0
+        return this.NVi ? this.NVi.filter(t => 0 < t)
+            .length : 0
     }
 }
 exports.PhantomRoleEquipmentData = PhantomRoleEquipmentData;

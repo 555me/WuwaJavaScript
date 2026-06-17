@@ -8,7 +8,9 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
 class UiCameraTargetTypeSailDock extends UiCameraTargetTypeBase_1.UiCameraTargetTypeBase {
     GetTargetActor() {}
     GetTargetBodyKey() {
-        var e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortConfig(ModelManager_1.ModelManager.FishingModel.DockId)?.SailingPoint;
+        var e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPortConfig(ModelManager_1.ModelManager
+                .FishingModel.DockId)
+            ?.SailingPoint;
         if (e) switch (e) {
             case 1:
                 return "FishingShipOne";

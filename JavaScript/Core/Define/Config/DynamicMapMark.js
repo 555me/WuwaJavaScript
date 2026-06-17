@@ -93,7 +93,8 @@ class DynamicMapMark {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsDynamicMapMark(t, i) {
-        return (i || new DynamicMapMark).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DynamicMapMark)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     markid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -129,7 +130,8 @@ class DynamicMapMark {
     }
     markvector(t) {
         var i = this.J7.__offset(this.z7, 20);
-        return i ? (t || new IntVector_1.IntVector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new IntVector_1.IntVector)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     entityconfigid() {
         var t = this.J7.__offset(this.z7, 22);
@@ -142,12 +144,14 @@ class DynamicMapMark {
     marktitle(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     markdesc(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     tobediscovered() {
         var t = this.J7.__offset(this.z7, 30);
@@ -174,17 +178,21 @@ class DynamicMapMark {
     }
     showrangeArray() {
         var t = this.J7.__offset(this.z7, 36);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     lockmarkpic(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     unlockmarkpic(t) {
         var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     showcondition() {
         var t = this.J7.__offset(this.z7, 42);

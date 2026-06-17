@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbHitBulletTypeFixedBulletId = void 0;
 class FbHitBulletTypeFixedBulletId {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.p0h = !1, this.nXs = void 0, this.nOh = !1, this.sOh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.p0h = !1, this.nXs = void 0, this.nOh = !1,
+            this.sOh = !1
     }
     static Create(t) {
         if (t) return new FbHitBulletTypeFixedBulletId(t)

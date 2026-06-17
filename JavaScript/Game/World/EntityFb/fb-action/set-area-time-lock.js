@@ -12,10 +12,12 @@ class SetAreaTimeLock {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetAreaTimeLock(t, e) {
-        return (e || new SetAreaTimeLock).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetAreaTimeLock)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetAreaTimeLock(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetAreaTimeLock).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetAreaTimeLock)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,11 +33,14 @@ class SetAreaTimeLock {
     }
     areaIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     lockTime(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (t || new fixed_time_js_1.FixedTime).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new fixed_time_js_1.FixedTime)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startSetAreaTimeLock(t) {
         t.startObject(3)

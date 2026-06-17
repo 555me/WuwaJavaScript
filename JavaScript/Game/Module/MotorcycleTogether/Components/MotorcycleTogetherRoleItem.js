@@ -7,9 +7,10 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class MotorcycleTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.dFe = 0, this.sft = void 0, this.OnClickToggleCallBack = void 0, this.IsToggleSelectOn = void 0, this.kqe = t => {
-            this.OnClickToggleCallBack?.(1 === t, this.dFe, this.GridIndex)
-        }
+        super(...arguments), this.dFe = 0, this.sft = void 0, this.OnClickToggleCallBack = void 0, this
+            .IsToggleSelectOn = void 0, this.kqe = t => {
+                this.OnClickToggleCallBack?.(1 === t, this.dFe, this.GridIndex)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,7 +24,8 @@ class MotorcycleTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.sft = new SmallItemGrid_1.SmallItemGrid, await this.sft.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.sft.BindOnCanExecuteChange(() => !1)
+        this.sft = new SmallItemGrid_1.SmallItemGrid, await this.sft.CreateThenShowByActorAsync(this.GetItem(3)
+            .GetOwner()), this.sft.BindOnCanExecuteChange(() => !1)
     }
     Refresh(t, e, i) {
         this.dFe = t.GetRoleId();
@@ -33,13 +35,17 @@ class MotorcycleTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
                 Type: 2,
                 ItemConfigId: this.dFe
             },
-            s = (this.sft.Apply(s), this.GetText(1).SetText(t.GetRoleRealName()), t.GetFavorData().GetFavorLevel()),
-            t = (this.GetText(4).SetText(s.toString()), this.IsToggleSelectOn?.(this.dFe) ?? !1);
+            s = (this.sft.Apply(s), this.GetText(1)
+                .SetText(t.GetRoleRealName()), t.GetFavorData()
+                .GetFavorLevel()),
+            t = (this.GetText(4)
+                .SetText(s.toString()), this.IsToggleSelectOn?.(this.dFe) ?? !1);
         this.EUt(t)
     }
     EUt(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleState(t)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(t)
     }
     OnSelected(t) {
         this.EUt(!0)
@@ -48,7 +54,8 @@ class MotorcycleTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.EUt(!1)
     }
     GetToggleRootItem() {
-        return this.GetExtendToggle(0)?.RootUIComp
+        return this.GetExtendToggle(0)
+            ?.RootUIComp
     }
     GetKey(t, e) {
         return this.dFe

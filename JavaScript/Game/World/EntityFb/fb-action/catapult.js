@@ -12,10 +12,12 @@ class Catapult {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsCatapult(t, a) {
-        return (a || new Catapult).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new Catapult)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCatapult(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new Catapult).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new Catapult)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class Catapult {
     }
     param(t) {
         var a = this.bb.__offset(this.bb_pos, 6);
-        return a ? (t || new catapult_param_js_1.CatapultParam).__init(this.bb.__indirect(this.bb_pos + a), this.bb) : void 0
+        return a ? (t || new catapult_param_js_1.CatapultParam)
+            .__init(this.bb.__indirect(this.bb_pos + a), this.bb) : void 0
     }
     static startCatapult(t) {
         t.startObject(2)

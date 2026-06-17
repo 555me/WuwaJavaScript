@@ -6,15 +6,17 @@ const CommonDefine_1 = require("../../../../Core/Define/CommonDefine"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class StaticTabComponent extends UiPanelBase_1.UiPanelBase {
     constructor(t, i) {
-        super(), this.ProxyCreate = t, this.ToggleCallBack = i, this.eGe = void 0, this.NOe = CommonDefine_1.INVALID_VALUE, this.MUt = void 0, this.C5e = (t, i) => {
-            t = this.ProxyCreate(t, i);
-            return t.GridIndex = i, t.InitTabItem(), t.SetSelectedCallBack(this.gDt), t.SetCanExecuteChange(this.Lke), {
-                Key: i,
-                Value: t
-            }
-        }, this.gDt = t => {
-            this.bbt(), this.NOe = t, this.ToggleCallBack(t)
-        }, this.Lke = (t, i) => !(this.NOe === t && !i) && (!this.MUt || this.MUt(t))
+        super(), this.ProxyCreate = t, this.ToggleCallBack = i, this.eGe = void 0, this.NOe = CommonDefine_1
+            .INVALID_VALUE, this.MUt = void 0, this.C5e = (t, i) => {
+                t = this.ProxyCreate(t, i);
+                return t.GridIndex = i, t.InitTabItem(), t.SetSelectedCallBack(this.gDt), t.SetCanExecuteChange(
+                    this.Lke), {
+                    Key: i,
+                    Value: t
+                }
+            }, this.gDt = t => {
+                this.bbt(), this.NOe = t, this.ToggleCallBack(t)
+            }, this.Lke = (t, i) => !(this.NOe === t && !i) && (!this.MUt || this.MUt(t))
     }
     Init(t) {
         this.RegistTabItem(t)
@@ -30,7 +32,8 @@ class StaticTabComponent extends UiPanelBase_1.UiPanelBase {
         this.NOe = 0
     }
     OnStart() {
-        var i = this.GetItem(0).GetAttachUIChildren(),
+        var i = this.GetItem(0)
+            .GetAttachUIChildren(),
             e = (this.eGe = new Array, i.Num());
         for (let t = 0; t < e; t++) {
             var s = i.Get(t),

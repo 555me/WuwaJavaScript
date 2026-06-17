@@ -11,7 +11,8 @@ class FbConditionHitConfig {
         if (t) return new FbConditionHitConfig(t)
     }
     get Conditions() {
-        return this.ich || (this.ich = !0, this.rch = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.conditions())), this.rch
+        return this.ich || (this.ich = !0, this.rch = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .conditions())), this.rch
     }
     get State() {
         return this.Bch || (this.Bch = !0, this.Cbo = this.FbDataInternal.state()), this.Cbo

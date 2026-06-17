@@ -23,7 +23,8 @@ class MarkItemEntity extends MapEntity_1.MapEntity {
         this.EnsureComponent(10), this.EnsureComponent(11), this.EnsureComponent(12), this.EnsureComponent(17)
     }
     get IsConfigMark() {
-        return void 0 !== this.GetComponent(15)?.MapMarkConfig
+        return void 0 !== this.GetComponent(15)
+            ?.MapMarkConfig
     }
 }
 exports.MarkItemEntity = MarkItemEntity;

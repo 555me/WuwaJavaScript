@@ -12,10 +12,12 @@ class CheckItems {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckItems(t, e) {
-        return (e || new CheckItems).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckItems)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckItems(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckItems).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckItems)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class CheckItems {
     }
     items(t, e) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (e || new item_config_js_1.ItemConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new item_config_js_1.ItemConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     itemsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,8 @@ class CheckItems {
         return t.endObject()
     }
     static createCheckItems(t, e, s, i) {
-        return CheckItems.startCheckItems(t), CheckItems.addType(t, e), CheckItems.addCompare(t, s), CheckItems.addItems(t, i), CheckItems.endCheckItems(t)
+        return CheckItems.startCheckItems(t), CheckItems.addType(t, e), CheckItems.addCompare(t, s), CheckItems
+            .addItems(t, i), CheckItems.endCheckItems(t)
     }
 }
 exports.CheckItems = CheckItems;

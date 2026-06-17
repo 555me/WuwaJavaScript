@@ -8,19 +8,34 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
 class AiStateMachineConditionHate extends AiStateMachineCondition_1.AiStateMachineCondition {
     constructor() {
         super(...arguments), this.Pwu = (e, t) => {
-            this.xwu(), this.Node?.Activated && this.Node.Owner.TickStateMachine(this.Result, "AiStateMachineConditionHate", this.Node.Name)
+            this.xwu(), this.Node?.Activated && this.Node.Owner.TickStateMachine(this.Result,
+                "AiStateMachineConditionHate", this.Node.Name)
         }
     }
     RegisterEvents() {
         var e, t;
-        return !!super.RegisterEvents() && (e = this.Node.AiController?.CharAiDesignComp?.Entity, t = this.Node.SummonerAiController?.CharAiDesignComp?.Entity, e && !EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu) && EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu), t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu), !0)
+        return !!super.RegisterEvents() && (e = this.Node.AiController?.CharAiDesignComp?.Entity, t = this.Node
+            .SummonerAiController?.CharAiDesignComp?.Entity, e && !EventSystem_1.EventSystem.HasWithTarget(
+                e, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu) && EventSystem_1.EventSystem
+            .AddWithTarget(e, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu), t && !EventSystem_1
+            .EventSystem.HasWithTarget(t, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu) &&
+            EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.AiHateTargetChanged, this
+                .Pwu), !0)
     }
     UnregisterEvents() {
         var e, t;
-        return !!super.UnregisterEvents() && (e = this.Node.AiController?.CharAiDesignComp?.Entity, t = this.Node.SummonerAiController?.CharAiDesignComp?.Entity, e && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu), t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu), !0)
+        return !!super.UnregisterEvents() && (e = this.Node.AiController?.CharAiDesignComp?.Entity, t = this
+            .Node.SummonerAiController?.CharAiDesignComp?.Entity, e && EventSystem_1.EventSystem
+            .HasWithTarget(e, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu) && EventSystem_1
+            .EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.AiHateTargetChanged, this.Pwu), t &&
+            EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.AiHateTargetChanged, this
+                .Pwu) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName
+                .AiHateTargetChanged, this.Pwu), !0)
     }
     xwu() {
-        this.ResultSelf = !!this.Node.AiController.AiHateList.GetCurrentTarget(), this.ResultSelf && this.Node.SummonerAiController && (this.ResultSelf = !!this.Node.SummonerAiController.AiHateList.GetCurrentTarget())
+        this.ResultSelf = !!this.Node.AiController.AiHateList.GetCurrentTarget(), this.ResultSelf && this.Node
+            .SummonerAiController && (this.ResultSelf = !!this.Node.SummonerAiController.AiHateList
+                .GetCurrentTarget())
     }
     OnTick() {
         this.xwu()

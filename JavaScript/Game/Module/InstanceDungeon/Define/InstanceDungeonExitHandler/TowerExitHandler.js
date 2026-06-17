@@ -14,9 +14,14 @@ class TowerExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeonE
     HandleExit(e) {
         var r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(133);
         r.IsEscViewTriggerCallBack = !1, r.FunctionMap.set(1, () => {
-            UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("TowerGuide"), ControllerHolder_1.ControllerHolder.TowerController.OpenTowerView(!0), e?.CancelBack && e?.CancelBack()
+            UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("TowerGuide"),
+                ControllerHolder_1.ControllerHolder.TowerController.OpenTowerView(!0), e?.CancelBack &&
+                e?.CancelBack()
         }), r.FunctionMap.set(2, () => {
-            ModelManager_1.ModelManager.TowerModel.IsWaitTowerSettlement || (UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("TowerGuide"), ControllerHolder_1.ControllerHolder.TowerController.ReChallengeTower(), e?.ConfirmBack && e.ConfirmBack())
+            ModelManager_1.ModelManager.TowerModel.IsWaitTowerSettlement || (UiTimeDilation_1
+                .UiTimeDilation.DeleteWaitSetTimeDilationTag("TowerGuide"), ControllerHolder_1
+                .ControllerHolder.TowerController.ReChallengeTower(), e?.ConfirmBack && e
+                .ConfirmBack())
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
     }
 }

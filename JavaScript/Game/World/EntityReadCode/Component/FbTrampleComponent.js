@@ -10,7 +10,10 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     UnionMatchRoleOptionHelper_1 = require("../Match/UnionMatchRoleOptionHelper");
 class FbTrampleComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.f_h = !1, this.X6o = void 0, this.Ukh = !1, this.Dkh = void 0, this.qDh = !1, this.PAe = void 0, this.QVh = !1, this.KVh = 0, this.gch = !1, this.fch = 0, this.$Vh = !1, this.XVh = !1, this.YVh = !1, this.zVh = void 0, this.JVh = !1, this.ZVh = !1, this.e4h = !1, this.t4h = void 0, this.i4h = !1, this.r4h = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.f_h = !1, this.X6o = void 0, this.Ukh = !1, this
+            .Dkh = void 0, this.qDh = !1, this.PAe = void 0, this.QVh = !1, this.KVh = 0, this.gch = !1, this.fch =
+            0, this.$Vh = !1, this.XVh = !1, this.YVh = !1, this.zVh = void 0, this.JVh = !1, this.ZVh = !1, this
+            .e4h = !1, this.t4h = void 0, this.i4h = !1, this.r4h = void 0
     }
     static Create(t) {
         if (t) return new FbTrampleComponent(t)
@@ -19,10 +22,12 @@ class FbTrampleComponent {
         return this.q_h || (this.q_h = !0, this.k_h = this.FbDataInternal.disabled()), this.k_h
     }
     get Condition() {
-        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition())), this.X6o
+        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .condition())), this.X6o
     }
     get Match() {
-        return this.Ukh || (this.Ukh = !0, this.Dkh = FbEntityMatch_1.FbEntityMatch.Create(this.FbDataInternal.match())), this.Dkh
+        return this.Ukh || (this.Ukh = !0, this.Dkh = FbEntityMatch_1.FbEntityMatch.Create(this.FbDataInternal
+            .match())), this.Dkh
     }
     get MatchRoleOption() {
         if (!this.qDh) {
@@ -31,8 +36,11 @@ class FbTrampleComponent {
             if (i)
                 for (let t = 0; t < i; ++t) {
                     var s = this.FbDataInternal.matchRoleOptionType(t),
-                        h = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper.GetUnionMatchRoleOptionObject(s);
-                    h && void 0 !== (s = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper.ReadUnionMatchRoleOption(s, this.FbDataInternal.matchRoleOption(t, h))) && this.PAe.push(s)
+                        h = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper.GetUnionMatchRoleOptionObject(
+                        s);
+                    h && void 0 !== (s = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper
+                            .ReadUnionMatchRoleOption(s, this.FbDataInternal.matchRoleOption(t, h))) && this.PAe
+                        .push(s)
                 }
         }
         return this.PAe
@@ -47,7 +55,8 @@ class FbTrampleComponent {
         return this.$Vh || (this.$Vh = !0, this.XVh = this.FbDataInternal.isResetGear()), this.XVh
     }
     get ShowLandTipRadius() {
-        return this.YVh || (this.YVh = !0, this.zVh = FbEnterLeaveRadius_1.FbEnterLeaveRadius.Create(this.FbDataInternal.showLandTipRadius())), this.zVh
+        return this.YVh || (this.YVh = !0, this.zVh = FbEnterLeaveRadius_1.FbEnterLeaveRadius.Create(this
+            .FbDataInternal.showLandTipRadius())), this.zVh
     }
     get StopTeleControlMove() {
         return this.JVh || (this.JVh = !0, this.ZVh = this.FbDataInternal.stopTeleControlMove()), this.ZVh

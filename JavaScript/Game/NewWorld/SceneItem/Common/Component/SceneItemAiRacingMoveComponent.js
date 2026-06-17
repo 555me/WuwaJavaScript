@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, i, e, s) {
+var __decorate = this && this.__decorate || function (t, i, e, s) {
     var h, o = arguments.length,
         r = o < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, e, s);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(h = t[n]) && (r = (o < 3 ? h(r) : 3 < o ? h(i, e, r) : h(i, e)) || r);
+        for (var n = t.length - 1; 0 <= n; n--)(h = t[n]) && (r = (o < 3 ? h(r) : 3 < o ? h(i, e, r) : h(i, e)) ||
+            r);
     return 3 < o && r && Object.defineProperty(i, e, r), r
 };
 Object.defineProperty(exports, "__esModule", {
@@ -22,12 +23,17 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     AI_RACING_DEBUG_KEY = "AI_RACING_DEBUG";
 class AiRacingPerceptionData {
     constructor() {
-        this.PlayerLocation = Vector_1.Vector.Create(), this.SelfLocation = Vector_1.Vector.Create(), this.DistanceBetween = 0, this.SelfSplineMoveData = void 0, this.PlayerVelocity = Vector_1.Vector.Create(), this.PlayerAbsSpeed = 0, this.SelfEstimationVelocity = Vector_1.Vector.Create(), this.SelfAbsSpeed = 0, this.DeltaAbsSpeed = 0, this.SelfKeepMovingTime = 0
+        this.PlayerLocation = Vector_1.Vector.Create(), this.SelfLocation = Vector_1.Vector.Create(), this
+            .DistanceBetween = 0, this.SelfSplineMoveData = void 0, this.PlayerVelocity = Vector_1.Vector.Create(),
+            this.PlayerAbsSpeed = 0, this.SelfEstimationVelocity = Vector_1.Vector.Create(), this.SelfAbsSpeed = 0,
+            this.DeltaAbsSpeed = 0, this.SelfKeepMovingTime = 0
     }
 }
 let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.dK_ = void 0, this.zie = void 0, this.Hnr = void 0, this.mK_ = !1, this.Rne = void 0, this.Gce = void 0, this.fK_ = void 0, this.gK_ = void 0, this.CK_ = void 0, this.pK_ = void 0
+        super(...arguments), this.dK_ = void 0, this.zie = void 0, this.Hnr = void 0, this.mK_ = !1, this.Rne =
+            void 0, this.Gce = void 0, this.fK_ = void 0, this.gK_ = void 0, this.CK_ = void 0, this.pK_ =
+            void 0
     }
     OnStart() {
         return this.Gce = this.Entity.GetComponent(142), !0
@@ -36,19 +42,50 @@ let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extend
         this.ToggleTick(this.mK_, "OnActivate时检查EnableAiRace并开关Tick")
     }
     OnTick(t) {
-        this.mK_ ? this.Gce && this.zie && this.dK_ && !this.Entity.GetComponent(0)?.GetRemoveState() ? (this.vK_(t), this.yK_(), this.SK_()) : this.fK_ = void 0 : this.ToggleTick(!1, "OnTick中检查EnableAiRace并保底关闭")
+        this.mK_ ? this.Gce && this.zie && this.dK_ && !this.Entity.GetComponent(0)
+            ?.GetRemoveState() ? (this.vK_(t), this.yK_(), this.SK_()) : this.fK_ = void 0 : this.ToggleTick(!1,
+                "OnTick中检查EnableAiRace并保底关闭")
     }
     vK_(t) {
         this.fK_ || (this.fK_ = new AiRacingPerceptionData);
-        var i = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(3),
+        var i = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()
+            ?.GetComponent(3),
             e = this.Entity.GetComponent(1);
-        !this.fK_.SelfLocation.IsZero() && e?.ActorLocationProxy && (e.ActorLocationProxy.Subtraction(this.fK_.SelfLocation, this.fK_.SelfEstimationVelocity), this.fK_.SelfEstimationVelocity.MultiplyEqual(1 / (t * CommonDefine_1.SECOND_PER_MILLIONSECOND))), this.fK_.PlayerLocation.DeepCopy(i?.ActorLocationProxy ?? Vector_1.Vector.ZeroVectorProxy), this.fK_.SelfLocation.DeepCopy(e?.ActorLocationProxy ?? Vector_1.Vector.ZeroVectorProxy);
+        !this.fK_.SelfLocation.IsZero() && e?.ActorLocationProxy && (e.ActorLocationProxy.Subtraction(this.fK_
+                    .SelfLocation, this.fK_.SelfEstimationVelocity), this.fK_.SelfEstimationVelocity
+                .MultiplyEqual(1 / (t * CommonDefine_1.SECOND_PER_MILLIONSECOND))), this.fK_.PlayerLocation
+            .DeepCopy(i?.ActorLocationProxy ?? Vector_1.Vector.ZeroVectorProxy), this.fK_.SelfLocation.DeepCopy(
+                e?.ActorLocationProxy ?? Vector_1.Vector.ZeroVectorProxy);
         let s = !0;
-        this.fK_.SelfEstimationVelocity.IsZero() || this.fK_.PlayerLocation.IsZero() || this.fK_.SelfLocation.IsZero() || (this.fK_.SelfLocation.Subtraction(this.fK_.PlayerLocation, MathUtils_1.MathUtils.CommonTempVector), s = 0 < MathUtils_1.MathUtils.CommonTempVector.DotProduct(this.fK_.SelfEstimationVelocity)), this.fK_.DistanceBetween = Vector_1.Vector.Dist(this.fK_.PlayerLocation, this.fK_.SelfLocation) * (s ? 1 : -1), this.fK_.PlayerVelocity.DeepCopy(i?.ActorVelocityProxy ?? Vector_1.Vector.ZeroVectorProxy), this.fK_.PlayerAbsSpeed = this.fK_.PlayerVelocity.Size(), this.fK_.SelfSplineMoveData = this.Gce?.GetSplineMoveDynamicSpeedData(), this.fK_.SelfAbsSpeed = this.fK_.SelfSplineMoveData?.CurrentSpeed ?? 0, this.fK_.DeltaAbsSpeed = this.fK_.SelfAbsSpeed - this.fK_.PlayerVelocity.Size(), this.Gce?.IsMoving ? this.fK_.SelfKeepMovingTime += t * CommonDefine_1.SECOND_PER_MILLIONSECOND : this.fK_.SelfKeepMovingTime = 0, ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(AI_RACING_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[AiRacingMove] 样条移动收集信息", ["当前速度", this.fK_.SelfSplineMoveData?.CurrentSpeed.toFixed(2)], ["当前目标速度", this.fK_.SelfSplineMoveData?.TargetSpeed.toFixed(2)], ["当前加速度", this.fK_.SelfSplineMoveData?.Acceleration.toFixed(2)], ["距离", this.fK_?.DistanceBetween.toFixed(2)], ["玩家速度", this.fK_.PlayerVelocity.Size().toFixed(2)], ["速度绝对值差", this.fK_?.DeltaAbsSpeed.toFixed(2)], ["运动时长", this.fK_?.SelfKeepMovingTime.toFixed(2)])
+        this.fK_.SelfEstimationVelocity.IsZero() || this.fK_.PlayerLocation.IsZero() || this.fK_.SelfLocation
+            .IsZero() || (this.fK_.SelfLocation.Subtraction(this.fK_.PlayerLocation, MathUtils_1.MathUtils
+                .CommonTempVector), s = 0 < MathUtils_1.MathUtils.CommonTempVector.DotProduct(this.fK_
+                .SelfEstimationVelocity)), this.fK_.DistanceBetween = Vector_1.Vector.Dist(this.fK_
+                .PlayerLocation, this.fK_.SelfLocation) * (s ? 1 : -1), this.fK_.PlayerVelocity.DeepCopy(i
+                ?.ActorVelocityProxy ?? Vector_1.Vector.ZeroVectorProxy), this.fK_.PlayerAbsSpeed = this.fK_
+            .PlayerVelocity.Size(), this.fK_.SelfSplineMoveData = this.Gce?.GetSplineMoveDynamicSpeedData(),
+            this.fK_.SelfAbsSpeed = this.fK_.SelfSplineMoveData?.CurrentSpeed ?? 0, this.fK_.DeltaAbsSpeed =
+            this.fK_.SelfAbsSpeed - this.fK_.PlayerVelocity.Size(), this.Gce?.IsMoving ? this.fK_
+            .SelfKeepMovingTime += t * CommonDefine_1.SECOND_PER_MILLIONSECOND : this.fK_.SelfKeepMovingTime =
+            0, ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(AI_RACING_DEBUG_KEY) && Log_1.Log
+            .CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[AiRacingMove] 样条移动收集信息", ["当前速度", this.fK_
+                .SelfSplineMoveData?.CurrentSpeed.toFixed(2)
+            ], ["当前目标速度", this.fK_.SelfSplineMoveData?.TargetSpeed.toFixed(2)], ["当前加速度", this.fK_
+                .SelfSplineMoveData?.Acceleration.toFixed(2)
+            ], ["距离", this.fK_?.DistanceBetween.toFixed(2)], ["玩家速度", this.fK_.PlayerVelocity.Size()
+                .toFixed(2)
+            ], ["速度绝对值差", this.fK_?.DeltaAbsSpeed.toFixed(2)], ["运动时长", this.fK_?.SelfKeepMovingTime
+                .toFixed(2)
+            ])
     }
     yK_() {
-        if (this.zie && this.dK_ && (this.gK_ || (this.gK_ = new SceneItemMoveComponent_1.SceneItemSplineMoveAtDynamicSpeedParam(this.zie), this.gK_.InitSpeed = this.dK_.DefaultSpeed, this.gK_.TargetSpeed = this.dK_.DefaultSpeed, this.gK_.IsCycle = !0, this.gK_.Acceleration = 0, this.gK_.MaxMoveTimes = -1, this.gK_.IsKeepLookAt = !0), this.fK_)) {
-            this.pK_ || (this.pK_ = new SceneItemMoveComponent_1.SceneItemSplineMoveAtDynamicSpeedEditableParam), this.CK_ || (this.CK_ = new SceneItemMoveComponent_1.SceneItemSplineMoveAtDynamicSpeedEditableParam);
+        if (this.zie && this.dK_ && (this.gK_ || (this.gK_ = new SceneItemMoveComponent_1
+                .SceneItemSplineMoveAtDynamicSpeedParam(this.zie), this.gK_.InitSpeed = this.dK_
+                .DefaultSpeed, this.gK_.TargetSpeed = this.dK_.DefaultSpeed, this.gK_.IsCycle = !0, this.gK_
+                .Acceleration = 0, this.gK_.MaxMoveTimes = -1, this.gK_.IsKeepLookAt = !0), this.fK_)) {
+            this.pK_ || (this.pK_ = new SceneItemMoveComponent_1
+                .SceneItemSplineMoveAtDynamicSpeedEditableParam), this.CK_ || (this.CK_ =
+                    new SceneItemMoveComponent_1.SceneItemSplineMoveAtDynamicSpeedEditableParam);
             var t = this.CK_,
                 i = (this.CK_ = this.pK_, this.pK_ = t, this.pK_.Clear(), []);
             if (i.push(this.dK_.DefaultSpeed), this.dK_.CorrectionByDistanceConfig.Enable) {
@@ -94,11 +131,20 @@ let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extend
                 }
             }
             t = this.EK_(this.dK_.CalcTargetSpeedConfig, ...i);
-            this.pK_.TargetSpeed = t ?? this.dK_.DefaultSpeed, this.fK_.SelfAbsSpeed < this.pK_.TargetSpeed ? this.pK_.Acceleration = this.dK_.DefaultAcceleration : this.fK_.SelfAbsSpeed > this.pK_.TargetSpeed ? this.pK_.Acceleration = -this.dK_.DefaultDeceleration : this.pK_.Acceleration = 0, this.pK_.CurrentSpeed = void 0
+            this.pK_.TargetSpeed = t ?? this.dK_.DefaultSpeed, this.fK_.SelfAbsSpeed < this.pK_.TargetSpeed ?
+                this.pK_.Acceleration = this.dK_.DefaultAcceleration : this.fK_.SelfAbsSpeed > this.pK_
+                .TargetSpeed ? this.pK_.Acceleration = -this.dK_.DefaultDeceleration : this.pK_.Acceleration =
+                0, this.pK_.CurrentSpeed = void 0
         }
     }
     SK_(t = !1) {
-        this.Gce && this.gK_ && (this.Gce.IsSplineMoving() || (this.Gce.StartSplineMoveAtDynamicSpeedImplement(this.gK_), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(AI_RACING_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[AiRacingMove] 开始样条移动", ["初速度", this.gK_.InitSpeed], ["目标速度", this.gK_.TargetSpeed], ["加速度", this.gK_.Acceleration])), !this.pK_ || !t && this.pK_.Equals(this.CK_) || this.Gce.UpdatePatrolAtDynamicSpeedEditableParam(this.pK_))
+        this.Gce && this.gK_ && (this.Gce.IsSplineMoving() || (this.Gce.StartSplineMoveAtDynamicSpeedImplement(
+                this.gK_), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(
+                AI_RACING_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39,
+                "[AiRacingMove] 开始样条移动", ["初速度", this.gK_.InitSpeed], ["目标速度", this.gK_.TargetSpeed], [
+                    "加速度", this.gK_.Acceleration
+                ])), !this.pK_ || !t && this.pK_.Equals(this.CK_) || this.Gce
+            .UpdatePatrolAtDynamicSpeedEditableParam(this.pK_))
     }
     MK_(i, e) {
         var t = i.ParamRange.LowerBound;
@@ -148,13 +194,17 @@ let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extend
         }
     }
     RegisterAiInfo(t, i) {
-        this.dK_ = t, this.zie = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(i, this.Entity.Id, 1), this.Hnr = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(i), this.zie?.IsValid() && this.Hnr?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("Level", 39, "[AiRacingMove] Spline获取失败", ["SplineEntityId", i])
+        this.dK_ = t, this.zie = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(i, this
+            .Entity.Id, 1), this.Hnr = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(
+            i), this.zie?.IsValid() && this.Hnr?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error(
+            "Level", 39, "[AiRacingMove] Spline获取失败", ["SplineEntityId", i])
     }
     RefreshAiEnable(t) {
         this.dK_ && this.mK_ !== t && (this.mK_ = t, this.ToggleTick(t, "RefreshAiEnable"))
     }
     ToggleTick(t, i) {
-        t && void 0 !== this.Rne ? (this.Enable(this.Rne, i), this.fK_ = void 0) : t || void 0 !== this.Rne || (this.Rne = this.Disable(i), this.fK_ = void 0)
+        t && void 0 !== this.Rne ? (this.Enable(this.Rne, i), this.fK_ = void 0) : t || void 0 !== this.Rne || (
+            this.Rne = this.Disable(i), this.fK_ = void 0)
     }
     GetDebugString() {
         let t = "";
@@ -170,5 +220,6 @@ let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extend
 ` : t
     }
 };
-SceneItemAiRacingMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(317)], SceneItemAiRacingMoveComponent), exports.SceneItemAiRacingMoveComponent = SceneItemAiRacingMoveComponent;
+SceneItemAiRacingMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(317)],
+    SceneItemAiRacingMoveComponent), exports.SceneItemAiRacingMoveComponent = SceneItemAiRacingMoveComponent;
 //# sourceMappingURL=SceneItemAiRacingMoveComponent.js.map

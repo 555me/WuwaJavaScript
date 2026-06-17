@@ -14,7 +14,8 @@ class HonamiNiagaraPanel extends UiPanelBase_1.UiPanelBase {
     }
     async SetNiagaraAndShow(e, a) {
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
-        await this.SetNiagaraSystemByPathAsync(e, this.GetUiNiagara(0)), this.GetUiNiagara(0).ActivateSystem(!0), a && AudioSystem_1.AudioSystem.PostEvent(a)
+        await this.SetNiagaraSystemByPathAsync(e, this.GetUiNiagara(0)), this.GetUiNiagara(0)
+            .ActivateSystem(!0), a && AudioSystem_1.AudioSystem.PostEvent(a)
     }
 }
 exports.HonamiNiagaraPanel = HonamiNiagaraPanel;

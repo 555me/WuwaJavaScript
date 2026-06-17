@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.NewbieMainConfig = void 0;
-const NewbieMainActRewardByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/NewbieMainActRewardByActivityId"),
+const NewbieMainActRewardByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/NewbieMainActRewardByActivityId"),
     NewbieMainActRewardById_1 = require("../../../../../Core/Define/ConfigQuery/NewbieMainActRewardById"),
     NewbieMainActTabByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/NewbieMainActTabByActivityId"),
     NewbieMainActTabById_1 = require("../../../../../Core/Define/ConfigQuery/NewbieMainActTabById"),

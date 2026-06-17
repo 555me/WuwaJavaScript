@@ -12,10 +12,12 @@ class LevelAIComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsLevelAIComponent(t, e) {
-        return (e || new LevelAIComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new LevelAIComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLevelAIComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LevelAIComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LevelAIComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class LevelAIComponent {
     }
     states(t, e) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (e || new level_aistate_js_1.LevelAIState).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new level_aistate_js_1.LevelAIState)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     statesLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -57,7 +60,8 @@ class LevelAIComponent {
         return t.endObject()
     }
     static createLevelAIComponent(t, e, s, i) {
-        return LevelAIComponent.startLevelAIComponent(t), LevelAIComponent.addDisabled(t, e), LevelAIComponent.addStates(t, s), LevelAIComponent.addBtTreeAsset(t, i), LevelAIComponent.endLevelAIComponent(t)
+        return LevelAIComponent.startLevelAIComponent(t), LevelAIComponent.addDisabled(t, e), LevelAIComponent
+            .addStates(t, s), LevelAIComponent.addBtTreeAsset(t, i), LevelAIComponent.endLevelAIComponent(t)
     }
 }
 exports.LevelAIComponent = LevelAIComponent;

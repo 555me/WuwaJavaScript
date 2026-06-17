@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionOnlinePlayerConditionTargetHelper_1 = require("./UnionOnlinePlayerConditionTargetHelper");
 class FbCheckInRangeCondition {
     constructor(i) {
-        this.FbDataInternal = i, this.u_h = !1, this.f8o = void 0, this.jAh = !1, this.HAh = void 0, this.SJh = !1, this.MJh = !1, this.czh = !1, this.uzh = void 0
+        this.FbDataInternal = i, this.u_h = !1, this.f8o = void 0, this.jAh = !1, this.HAh = void 0, this.SJh = !1,
+            this.MJh = !1, this.czh = !1, this.uzh = void 0
     }
     static Create(i) {
         if (i) return new FbCheckInRangeCondition(i)
@@ -27,7 +28,12 @@ class FbCheckInRangeCondition {
     }
     get OnlinePlayerConditionTargetOption() {
         var i, t;
-        return !this.czh && (this.czh = !0, i = this.FbDataInternal.onlinePlayerConditionTargetOptionType(), t = UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper.GetUnionOnlinePlayerConditionTargetObject(i)) && (this.uzh = UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper.ReadUnionOnlinePlayerConditionTarget(i, this.FbDataInternal.onlinePlayerConditionTargetOption(t))), this.uzh
+        return !this.czh && (this.czh = !0, i = this.FbDataInternal.onlinePlayerConditionTargetOptionType(), t =
+                UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper
+                .GetUnionOnlinePlayerConditionTargetObject(i)) && (this.uzh =
+                UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper
+                .ReadUnionOnlinePlayerConditionTarget(i, this.FbDataInternal.onlinePlayerConditionTargetOption(t))),
+            this.uzh
     }
 }
 exports.FbCheckInRangeCondition = FbCheckInRangeCondition;

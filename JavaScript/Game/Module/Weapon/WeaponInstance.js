@@ -41,11 +41,13 @@ class WeaponInstance extends WeaponDataBase_1.WeaponDataBase {
     }
     GetItemId() {
         var e = this.GetIncId();
-        return ModelManager_1.ModelManager.InventoryModel.GetWeaponItemData(e).GetConfigId()
+        return ModelManager_1.ModelManager.InventoryModel.GetWeaponItemData(e)
+            .GetConfigId()
     }
     IsLock() {
         var e = this.GetIncId();
-        return ModelManager_1.ModelManager.InventoryModel.GetWeaponItemData(e).GetIsLock()
+        return ModelManager_1.ModelManager.InventoryModel.GetWeaponItemData(e)
+            .GetIsLock()
     }
     IsTrial() {
         return !1
@@ -60,11 +62,13 @@ class WeaponInstance extends WeaponDataBase_1.WeaponDataBase {
         return this.WeaponItem.Q6n
     }
     GetMaterialExp() {
-        var e = this.GetItemConfig().QualityId,
+        var e = this.GetItemConfig()
+            .QualityId,
             e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponQualityInfo(e),
             t = this.GetExp(),
             a = this.GetLevel();
-        return t <= 0 && 1 === a ? e.BasicExp : (a = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpCoefficient(), Math.floor(e.BasicExp + (this.GetLastLevelMaxExp() + t) * a))
+        return t <= 0 && 1 === a ? e.BasicExp : (a = ConfigManager_1.ConfigManager.WeaponConfig
+            .GetWeaponExpCoefficient(), Math.floor(e.BasicExp + (this.GetLastLevelMaxExp() + t) * a))
     }
     HasWeaponCultivated() {
         var e = 1 < this.GetResonanceLevel(),

@@ -14,7 +14,8 @@ class SurvivorsRogueCommandAdditionRewardGot extends SurvivorsRogueCommandBaseOb
         if (this.ViewProxy) {
             let o = !1;
             var r = new Set;
-            for (const i of this.Uwd().zTd) {
+            for (const i of this.Uwd()
+                    .zTd) {
                 var t = i.VTd;
                 switch (t.R5n) {
                     case "kTd":
@@ -25,8 +26,11 @@ class SurvivorsRogueCommandAdditionRewardGot extends SurvivorsRogueCommandBaseOb
                         r.add(e)
                 }
             }
-            this.ViewProxy.GetRoleStatePanel()?.RoleGrid?.SetSelectOn(o);
-            for (const s of r) this.ViewProxy.GetRoleStatePanel()?.GetWeaponGrid(s)?.SetSelectOn(!0)
+            this.ViewProxy.GetRoleStatePanel()
+                ?.RoleGrid?.SetSelectOn(o);
+            for (const s of r) this.ViewProxy.GetRoleStatePanel()
+                ?.GetWeaponGrid(s)
+                ?.SetSelectOn(!0)
         }
     }
     Uwd() {

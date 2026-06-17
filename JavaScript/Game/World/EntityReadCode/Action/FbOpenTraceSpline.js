@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbOpenTraceSpline = void 0;
 class FbOpenTraceSpline {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.kuh = !1, this.Guh = 0, this.I_h = !1, this.y6o = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.kuh = !1, this.Guh = 0, this.I_h = !1, this
+            .y6o = 0
     }
     static Create(t) {
         if (t) return new FbOpenTraceSpline(t)

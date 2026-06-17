@@ -11,13 +11,16 @@ class RoleDevWeaponDevItemDataFactory {
         let a = void 0;
         switch (RoleDevUtils_1.RoleDevUtils.GetRoleDevDataTypeByRoleId(e)) {
             case 0:
-                (a = new ObtainedRoleDevWeaponDevData_1.ObtainedRoleDevWeaponDevData).InitByRoleId(e, 0);
+                (a = new ObtainedRoleDevWeaponDevData_1.ObtainedRoleDevWeaponDevData)
+                .InitByRoleId(e, 0);
                 break;
             case 2:
-                (a = new ForecastRoleDevWeaponDevData_1.ForecastRoleDevWeaponDevData).InitByRoleId(e, 2);
+                (a = new ForecastRoleDevWeaponDevData_1.ForecastRoleDevWeaponDevData)
+                .InitByRoleId(e, 2);
                 break;
             default:
-                (a = new NotObtainedRoleDevWeaponDevData_1.NotObtainedRoleDevWeaponDevData).InitByRoleId(e, 1)
+                (a = new NotObtainedRoleDevWeaponDevData_1.NotObtainedRoleDevWeaponDevData)
+                .InitByRoleId(e, 1)
         }
         return a
     }

@@ -32,7 +32,8 @@ exports.configHotPatchTextLang = {
     },
     GetLocalText: (t, o = 0) => {},
     GetLocalTextNew: (t, o = void 0) => {
-        if (LanguageSystem_1.LanguageSystem.GmShowLanguageKey) return e = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(o), TABLE + `|${t}|` + e;
+        if (LanguageSystem_1.LanguageSystem.GmShowLanguageKey) return e = LanguageSystem_1.LanguageSystem
+            .GetCultureOrDefault(o), TABLE + `|${t}|` + e;
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getLocalTextStat?.Start();
         var e = Stats_1.Stat.CreateNoFlameGraph("" + LOCAL_TEXT_STAT_PREFIX + t + `, ${o})`);
         e?.Start();
@@ -40,16 +41,30 @@ exports.configHotPatchTextLang = {
         n || (n = new Map, langCache.set(t, n));
         var a = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(o);
         let i = n.get(a);
-        if (i) return e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i;
+        if (i) return e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+            .Stop(), i;
         var g = ConfigCommon_1.ConfigCommon.GetLangStatementId(TABLE, DB, COMMAND, a);
-        if (r = ConfigCommon_1.ConfigCommon.CheckStatement(g) && ConfigCommon_1.ConfigCommon.BindString(g, 1, t, ...logPair, ["Id", t]) && 0 < ConfigCommon_1.ConfigCommon.Step(g, !0, ...logPair, ["传入语言", o], ["查询语言", a], ["文本Id", t])) {
+        if (r = ConfigCommon_1.ConfigCommon.CheckStatement(g) && ConfigCommon_1.ConfigCommon.BindString(g, 1, t,
+                ...logPair, ["Id", t]) && 0 < ConfigCommon_1.ConfigCommon.Step(g, !0, ...logPair, ["传入语言", o], [
+                "查询语言", a
+            ], ["文本Id", t])) {
             var C = void 0;
-            if ([r, C] = ConfigCommon_1.ConfigCommon.GetValue(g, 0, ...logPair, ["传入语言", o], ["查询语言", a], ["文本Id", t]), r) {
-                var r = DeserializeConfig_1.DeserializeConfig.ParseStringRange(C, 0, C.byteLength, ...logPair, ["传入语言", o], ["查询语言", a], ["文本Id", t]);
-                if (r.Success) return i = r.Value, ConfigCommon_1.ConfigCommon.Reset(g), e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), StringUtils_1.StringUtils.IsEmpty(i) && o !== CommonDefine_1.CHS && (C = exports.configHotPatchTextLang.GetLocalTextNew(t, CommonDefine_1.CHS), StringUtils_1.StringUtils.IsEmpty(C) || (r = void 0 === o ? "" : "|" + o, i = TEXTNOTFOUNT + "|" + t + r)), n.set(a, i), i
+            if ([r, C] = ConfigCommon_1.ConfigCommon.GetValue(g, 0, ...logPair, ["传入语言", o], ["查询语言", a], [
+                    "文本Id", t
+                ]), r) {
+                var r = DeserializeConfig_1.DeserializeConfig.ParseStringRange(C, 0, C.byteLength, ...logPair, [
+                    "传入语言", o
+                ], ["查询语言", a], ["文本Id", t]);
+                if (r.Success) return i = r.Value, ConfigCommon_1.ConfigCommon.Reset(g), e?.Stop(),
+                    getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(),
+                    StringUtils_1.StringUtils.IsEmpty(i) && o !== CommonDefine_1.CHS && (C = exports
+                        .configHotPatchTextLang.GetLocalTextNew(t, CommonDefine_1.CHS), StringUtils_1
+                        .StringUtils.IsEmpty(C) || (r = void 0 === o ? "" : "|" + o, i = TEXTNOTFOUNT +
+                            "|" + t + r)), n.set(a, i), i
             }
         }
-        ConfigCommon_1.ConfigCommon.Reset(g), e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
+        ConfigCommon_1.ConfigCommon.Reset(g), e?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon
+            .AllConfigStatementStat.Stop()
     }
 }, exports.ClearHotPatchTextLangStatementIdsAndCache = ClearHotPatchTextLangStatementIdsAndCache;
 //# sourceMappingURL=HotPatchTextLang.js.map

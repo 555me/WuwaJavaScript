@@ -18,13 +18,16 @@ class BabelTowerLevel {
         return this.instid()
     }
     get MonstMaxLifeAddRatio() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.monstmaxlifeaddratioLength(), this.monstmaxlifeaddratioKey, this.monstmaxlifeaddratioValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.monstmaxlifeaddratioLength(), this.monstmaxlifeaddratioKey,
+            this.monstmaxlifeaddratioValue, this)
     }
     monstmaxlifeaddratioKey(t) {
-        return this.monstmaxlifeaddratio(t)?.key()
+        return this.monstmaxlifeaddratio(t)
+            ?.key()
     }
     monstmaxlifeaddratioValue(t) {
-        return this.monstmaxlifeaddratio(t)?.value()
+        return this.monstmaxlifeaddratio(t)
+            ?.value()
     }
     get IsDifficult() {
         return this.isdifficult()
@@ -72,10 +75,12 @@ class BabelTowerLevel {
         return this.revivebuffid()
     }
     get BabelTowerDeTermMutexArray() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.babeltowerdetermmutexarrayLength(), this.babeltowerdetermmutexarray, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.babeltowerdetermmutexarrayLength(), this
+            .babeltowerdetermmutexarray, this)
     }
     get UnRecommendRoleList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.unrecommendrolelistLength(), this.unrecommendrolelist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.unrecommendrolelistLength(), this.unrecommendrolelist,
+            this)
     }
     get RecommendBuff() {
         return GameUtils_1.GameUtils.ConvertToArray(this.recommendbuffLength(), this.recommendbuff, this)
@@ -84,7 +89,8 @@ class BabelTowerLevel {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsBabelTowerLevel(t, i) {
-        return (i || new BabelTowerLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new BabelTowerLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -103,7 +109,8 @@ class BabelTowerLevel {
     }
     monstmaxlifeaddratio(t, i) {
         var e = this.J7.__offset(this.z7, 10);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     monstmaxlifeaddratioLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -116,37 +123,44 @@ class BabelTowerLevel {
     nametext(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     destext(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     leveldestext(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bossnametext(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     texture(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bosstexture(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bosstitletexture(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     openday() {
         var t = this.J7.__offset(this.z7, 28);
@@ -165,7 +179,9 @@ class BabelTowerLevel {
     }
     fixbabeldetermdsArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetOptionalbabelbuffAt(t) {
         return this.optionalbabelbuff(t)
@@ -180,7 +196,9 @@ class BabelTowerLevel {
     }
     optionalbabelbuffArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     optionalbabelbuffnum() {
         var t = this.J7.__offset(this.z7, 34);
@@ -211,7 +229,9 @@ class BabelTowerLevel {
     }
     babeltowerdetermmutexarrayArray() {
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUnrecommendrolelistAt(t) {
         return this.unrecommendrolelist(t)
@@ -226,7 +246,9 @@ class BabelTowerLevel {
     }
     unrecommendrolelistArray() {
         var t = this.J7.__offset(this.z7, 44);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRecommendbuffAt(t) {
         return this.recommendbuff(t)
@@ -241,7 +263,9 @@ class BabelTowerLevel {
     }
     recommendbuffArray() {
         var t = this.J7.__offset(this.z7, 46);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.BabelTowerLevel = BabelTowerLevel;

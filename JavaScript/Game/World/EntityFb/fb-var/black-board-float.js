@@ -11,10 +11,12 @@ class BlackBoardFloat {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBlackBoardFloat(t, a) {
-        return (a || new BlackBoardFloat).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BlackBoardFloat)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBlackBoardFloat(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BlackBoardFloat).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BlackBoardFloat)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class BlackBoardFloat {
         return t.endObject()
     }
     static createBlackBoardFloat(t, a, r, o) {
-        return BlackBoardFloat.startBlackBoardFloat(t), BlackBoardFloat.addType(t, a), BlackBoardFloat.addKey(t, r), BlackBoardFloat.addValue(t, o), BlackBoardFloat.endBlackBoardFloat(t)
+        return BlackBoardFloat.startBlackBoardFloat(t), BlackBoardFloat.addType(t, a), BlackBoardFloat.addKey(t, r),
+            BlackBoardFloat.addValue(t, o), BlackBoardFloat.endBlackBoardFloat(t)
     }
 }
 exports.BlackBoardFloat = BlackBoardFloat;

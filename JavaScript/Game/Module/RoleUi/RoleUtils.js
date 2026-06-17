@@ -17,7 +17,8 @@ class RoleUtils {
         return !!RoleUtils.IsTrialRole(e) && 0 !== (e = RoleUtils.GetTrialRoleType(e)) && 1 !== e
     }
     static GetTrailRoleRealRoleId(e) {
-        return ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(e).ParentId
+        return ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(e)
+            .ParentId
     }
     static GetTrailRoleLabelIconById(e) {
         e = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(e);
@@ -62,8 +63,11 @@ class RoleUtils {
         return ModelManager_1.ModelManager.RoleOrnamentModel.MergeDefaultOrnaments(e, t)
     }
     static GetSkinOrnamentModelId(e, t) {
-        t = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(t), e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e), t = t.ModelId;
-        return !ModelManager_1.ModelManager.RoleModel.IsMainRole(e.RoleId) || 1 === ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(e.RoleId).Gender ? t[0] : t[1]
+        t = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(t), e = ConfigManager_1.ConfigManager
+            .SkinConfig.GetRoleSkinConfig(e), t = t.ModelId;
+        return !ModelManager_1.ModelManager.RoleModel.IsMainRole(e.RoleId) || 1 === ConfigManager_1.ConfigManager
+            .RoleConfig.GetMainRoleById(e.RoleId)
+            .Gender ? t[0] : t[1]
     }
 }
 exports.RoleUtils = RoleUtils;

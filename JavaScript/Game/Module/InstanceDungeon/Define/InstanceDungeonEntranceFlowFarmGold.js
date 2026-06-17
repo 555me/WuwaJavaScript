@@ -13,11 +13,15 @@ class InstanceDungeonEntranceFlowFarmGold extends InstanceDungeonEntranceFlowBas
         this.AddStep(() => {
             FarmGoldController_1.FarmGoldController.OpenDefaultFarmGoldView()
         }), this.AddStep(() => {
-            EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0)
+            EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(
+                ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0)
         }), this.AddStep(() => {
             var e = ModelManager_1.ModelManager.EditBattleTeamModel.GetOwnRoleConfigIdList[0],
                 n = FarmGoldData_1.FarmGoldData.CurrentSelectEntranceId;
-            InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, e, n, 0, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.TransitionOption, ModelManager_1.ModelManager.TowerDefenseModel.GetProtocolPhantomIdList(e))
+            InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(ModelManager_1
+                .ModelManager.InstanceDungeonEntranceModel.InstanceId, e, n, 0, ModelManager_1
+                .ModelManager.InstanceDungeonEntranceModel.TransitionOption, ModelManager_1
+                .ModelManager.TowerDefenseModel.GetProtocolPhantomIdList(e))
         })
     }
 }

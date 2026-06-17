@@ -49,13 +49,16 @@ class RogueWhiteCat {
         return this.whitecatrepeatopencondition()
     }
     get OpenCondition() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.openconditionLength(), this.openconditionKey, this.openconditionValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.openconditionLength(), this.openconditionKey, this
+            .openconditionValue, this)
     }
     openconditionKey(t) {
-        return this.opencondition(t)?.key()
+        return this.opencondition(t)
+            ?.key()
     }
     openconditionValue(t) {
-        return this.opencondition(t)?.value()
+        return this.opencondition(t)
+            ?.value()
     }
     get DreamLinkTeleportMarkId() {
         return this.dreamlinkteleportmarkid()
@@ -64,28 +67,35 @@ class RogueWhiteCat {
         return GameUtils_1.GameUtils.ConvertToMap(this.tabtextLength(), this.tabtextKey, this.tabtextValue, this)
     }
     tabtextKey(t) {
-        return this.tabtext(t)?.key()
+        return this.tabtext(t)
+            ?.key()
     }
     tabtextValue(t) {
-        return this.tabtext(t)?.value()
+        return this.tabtext(t)
+            ?.value()
     }
     get TabIcon() {
         return GameUtils_1.GameUtils.ConvertToMap(this.tabiconLength(), this.tabiconKey, this.tabiconValue, this)
     }
     tabiconKey(t) {
-        return this.tabicon(t)?.key()
+        return this.tabicon(t)
+            ?.key()
     }
     tabiconValue(t) {
-        return this.tabicon(t)?.value()
+        return this.tabicon(t)
+            ?.value()
     }
     get BossTabText() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.bosstabtextLength(), this.bosstabtextKey, this.bosstabtextValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.bosstabtextLength(), this.bosstabtextKey, this
+            .bosstabtextValue, this)
     }
     bosstabtextKey(t) {
-        return this.bosstabtext(t)?.key()
+        return this.bosstabtext(t)
+            ?.key()
     }
     bosstabtextValue(t) {
-        return this.bosstabtext(t)?.value()
+        return this.bosstabtext(t)
+            ?.value()
     }
     get PlotRoleLinkAudio() {
         return this.plotrolelinkaudio()
@@ -103,13 +113,16 @@ class RogueWhiteCat {
         return this.dungeonmaxprogress()
     }
     get PreloadRoleIds() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.preloadroleidsLength(), this.preloadroleidsKey, this.preloadroleidsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.preloadroleidsLength(), this.preloadroleidsKey, this
+            .preloadroleidsValue, this)
     }
     preloadroleidsKey(t) {
-        return this.preloadroleids(t)?.key()
+        return this.preloadroleids(t)
+            ?.key()
     }
     preloadroleidsValue(t) {
-        return this.preloadroleids(t)?.value()
+        return this.preloadroleids(t)
+            ?.value()
     }
     get PlotRoleLinkTeam() {
         return GameUtils_1.GameUtils.ConvertToArray(this.plotrolelinkteamLength(), this.plotrolelinkteam, this)
@@ -118,7 +131,8 @@ class RogueWhiteCat {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRogueWhiteCat(t, i) {
-        return (i || new RogueWhiteCat).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RogueWhiteCat)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -149,7 +163,9 @@ class RogueWhiteCat {
     }
     instsArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetBossrewardsAt(t) {
         return this.bossrewards(t)
@@ -164,7 +180,9 @@ class RogueWhiteCat {
     }
     bossrewardsArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     limitedtimeid() {
         var t = this.J7.__offset(this.z7, 16);
@@ -183,7 +201,9 @@ class RogueWhiteCat {
     }
     rewardsArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     firstwhitecatdungeonid() {
         var t = this.J7.__offset(this.z7, 20);
@@ -210,7 +230,8 @@ class RogueWhiteCat {
     }
     opencondition(t, i) {
         var s = this.J7.__offset(this.z7, 30);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     openconditionLength() {
         var t = this.J7.__offset(this.z7, 30);
@@ -225,7 +246,8 @@ class RogueWhiteCat {
     }
     tabtext(t, i) {
         var s = this.J7.__offset(this.z7, 34);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     tabtextLength() {
         var t = this.J7.__offset(this.z7, 34);
@@ -236,7 +258,8 @@ class RogueWhiteCat {
     }
     tabicon(t, i) {
         var s = this.J7.__offset(this.z7, 36);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     tabiconLength() {
         var t = this.J7.__offset(this.z7, 36);
@@ -247,7 +270,8 @@ class RogueWhiteCat {
     }
     bosstabtext(t, i) {
         var s = this.J7.__offset(this.z7, 38);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     bosstabtextLength() {
         var t = this.J7.__offset(this.z7, 38);
@@ -256,7 +280,8 @@ class RogueWhiteCat {
     plotrolelinkaudio(t) {
         var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetBossinstancelistAt(t) {
         return this.bossinstancelist(t)
@@ -271,7 +296,9 @@ class RogueWhiteCat {
     }
     bossinstancelistArray() {
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     weaponpreviewid() {
         var t = this.J7.__offset(this.z7, 44);
@@ -290,7 +317,8 @@ class RogueWhiteCat {
     }
     preloadroleids(t, i) {
         var s = this.J7.__offset(this.z7, 50);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     preloadroleidsLength() {
         var t = this.J7.__offset(this.z7, 50);
@@ -309,7 +337,9 @@ class RogueWhiteCat {
     }
     plotrolelinkteamArray() {
         var t = this.J7.__offset(this.z7, 52);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RogueWhiteCat = RogueWhiteCat;

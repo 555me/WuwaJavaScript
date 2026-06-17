@@ -25,49 +25,50 @@ class FirstPersonTurretSkillItem extends BattleSkillItem_1.BattleSkillItem {
 }
 class FirstPersonTurretView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.OnExitClicked = void 0, this.jet = void 0, this.det = [], this.Sa0 = new Map, this.Ma0 = () => {
-            this.OnExitClicked?.()
-        }, this.uZe = () => {
-            this.Cet()
-        }, this.gZe = (t, e) => {
-            this.Ea0(t, t => {
-                t.GetSkillButtonData() && t.RefreshEnable()
-            })
-        }, this.pZe = t => {
-            this.Ea0(t, t => {
-                t.GetSkillButtonData() && (t.RefreshVisible(), t.RefreshKey())
-            })
-        }, this.vZe = t => {
-            this.Ea0(t, t => {
-                t.GetSkillButtonData() && t.RefreshDynamicEffect()
-            })
-        }, this.b6g = (t, e = -1, i = 0) => {
-            this.Ea0(t, t => {
-                t.GetSkillButtonData() && t.RefreshCustomHdData(e, i)
-            })
-        }, this.EZe = t => {
-            this.Ia0(t)
-        }, this.yZe = t => {
-            this.Ea0(t, t => {
-                t.RefreshAttribute(!0)
-            })
-        }, this.IZe = t => {
-            this.Ea0(t, t => {
-                t.RefreshSkillIcon(), t.RefreshSkillName()
-            })
-        }, this.TZe = t => {
-            this.Ea0(t, t => {
-                t.RefreshSkillCoolDown()
-            })
-        }, this.lvl = t => {
-            this.Ea0(t, t => {
-                t.RefreshSkillButtonLongPress(), t.RefreshConfigLongPress()
-            })
-        }, this.$Xd = t => {
-            this.Ea0(t, t => {
-                t.RefreshExtraEffect()
-            })
-        }
+        super(...arguments), this.OpenParam = void 0, this.OnExitClicked = void 0, this.jet = void 0, this
+            .det = [], this.Sa0 = new Map, this.Ma0 = () => {
+                this.OnExitClicked?.()
+            }, this.uZe = () => {
+                this.Cet()
+            }, this.gZe = (t, e) => {
+                this.Ea0(t, t => {
+                    t.GetSkillButtonData() && t.RefreshEnable()
+                })
+            }, this.pZe = t => {
+                this.Ea0(t, t => {
+                    t.GetSkillButtonData() && (t.RefreshVisible(), t.RefreshKey())
+                })
+            }, this.vZe = t => {
+                this.Ea0(t, t => {
+                    t.GetSkillButtonData() && t.RefreshDynamicEffect()
+                })
+            }, this.b6g = (t, e = -1, i = 0) => {
+                this.Ea0(t, t => {
+                    t.GetSkillButtonData() && t.RefreshCustomHdData(e, i)
+                })
+            }, this.EZe = t => {
+                this.Ia0(t)
+            }, this.yZe = t => {
+                this.Ea0(t, t => {
+                    t.RefreshAttribute(!0)
+                })
+            }, this.IZe = t => {
+                this.Ea0(t, t => {
+                    t.RefreshSkillIcon(), t.RefreshSkillName()
+                })
+            }, this.TZe = t => {
+                this.Ea0(t, t => {
+                    t.RefreshSkillCoolDown()
+                })
+            }, this.lvl = t => {
+                this.Ea0(t, t => {
+                    t.RefreshSkillButtonLongPress(), t.RefreshConfigLongPress()
+                })
+            }, this.$Xd = t => {
+                this.Ea0(t, t => {
+                    t.RefreshExtraEffect()
+                })
+            }
     }
     OnRegisterComponent() {
         Info_1.Info.IsInTouch() ? this.ComponentRegisterInfos = [
@@ -88,13 +89,36 @@ class FirstPersonTurretView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetItem((Info_1.Info.IsInTouch(), 0))?.SetUIActive(!1), this.jet = this.GetButton(Info_1.Info.IsInTouch() ? 6 : 5), this.jet?.OnClickCallBack.Bind(this.Ma0), await this.Ta0()
+        this.GetItem((Info_1.Info.IsInTouch(), 0))
+            ?.SetUIActive(!1), this.jet = this.GetButton(Info_1.Info.IsInTouch() ? 6 : 5), this.jet
+            ?.OnClickCallBack.Bind(this.Ma0), await this.Ta0()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh, this.pZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh, this.vZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, this.b6g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonIconPathRefresh, this.IZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonLongPressRefresh, this.lvl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonExtraEffectRefresh, this.$Xd)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh, this.pZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh, this.vZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, this.b6g),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonIconPathRefresh, this.IZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonLongPressRefresh, this.lvl),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonExtraEffectRefresh, this.$Xd)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh, this.pZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh, this.vZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, this.b6g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonIconPathRefresh, this.IZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonLongPressRefresh, this.lvl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonExtraEffectRefresh, this.$Xd)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh, this.pZe),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh, this
+                .vZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCustomRefresh,
+                this.b6g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .OnSkillButtonSkillIdRefresh, this.EZe), EventSystem_1.EventSystem.Remove(EventDefine_1
+                .EEventName.OnSkillButtonAttributeRefresh, this.yZe), EventSystem_1.EventSystem.Remove(
+                EventDefine_1.EEventName.OnSkillButtonIconPathRefresh, this.IZe), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.OnSkillButtonLongPressRefresh, this.lvl), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.OnSkillButtonExtraEffectRefresh, this.$Xd)
     }
     OnAfterShow() {
         this.Cet();
@@ -132,7 +156,9 @@ class FirstPersonTurretView extends UiTickViewBase_1.UiTickViewBase {
     }
     async Ra0(t, e) {
         var i, t = t?.GetOwner();
-        t && (i = new FirstPersonTurretSkillItem, this.AddChild(i), await i.NewByRootActorAsync(t, e), this.det.push(i), void 0 !== (t = i.GetTurretButtonType())) && ((e = this.Sa0.get(t)) ? e.push(i) : this.Sa0.set(t, [i]))
+        t && (i = new FirstPersonTurretSkillItem, this.AddChild(i), await i.NewByRootActorAsync(t, e), this.det
+            .push(i), void 0 !== (t = i.GetTurretButtonType())) && ((e = this.Sa0.get(t)) ? e.push(i) : this
+            .Sa0.set(t, [i]))
     }
     Cet() {
         this.Ia0(4), this.Ia0(6), this.Ia0(8)

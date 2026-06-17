@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, o, t, n) {
+var __decorate = this && this.__decorate || function (e, o, t, n) {
     var r, a = arguments.length,
         s = a < 3 ? o : null === n ? n = Object.getOwnPropertyDescriptor(o, t) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, o, t, n);
     else
-        for (var i = e.length - 1; 0 <= i; i--)(r = e[i]) && (s = (a < 3 ? r(s) : 3 < a ? r(o, t, s) : r(o, t)) || s);
+        for (var i = e.length - 1; 0 <= i; i--)(r = e[i]) && (s = (a < 3 ? r(s) : 3 < a ? r(o, t, s) : r(o, t)) ||
+            s);
     return 3 < a && s && Object.defineProperty(o, t, s), s
 };
 Object.defineProperty(exports, "__esModule", {
@@ -25,26 +26,35 @@ let RoleTagComponent = class RoleTagComponent extends BaseTagComponent_1.BaseTag
             var e = this.Entity.GetComponent(0),
                 o = e.GetPlayerId(),
                 t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(o),
-                o = FormationDataController_1.FormationDataController.GetPlayerEntity(o)?.GetComponent(221);
+                o = FormationDataController_1.FormationDataController.GetPlayerEntity(o)
+                ?.GetComponent(221);
             if (o) {
                 var n, r, t = t.some(e => e.EntityHandle?.Entity === this.Entity) && o,
                     a = new Map;
                 if (t) {
                     var s = this.TagContainer,
                         i = o.TagContainer;
-                    for (const l of this.TagContainer.GetAllExactTags()) a.set(l, i.GetExactTagCount(l) - s.GetRawTagCount(5, l));
-                    for (const m of o.TagContainer.GetAllExactTags()) a.has(m) || a.set(m, i.GetExactTagCount(m) - s.GetRawTagCount(5, m))
+                    for (const l of this.TagContainer.GetAllExactTags()) a.set(l, i.GetExactTagCount(l) - s
+                        .GetRawTagCount(5, l));
+                    for (const m of o.TagContainer.GetAllExactTags()) a.has(m) || a.set(m, i
+                        .GetExactTagCount(m) - s.GetRawTagCount(5, m))
                 } else
-                    for (const C of this.TagContainer.GetAllExactTags()) a.set(C, -this.TagContainer.GetRawTagCount(5, C));
+                    for (const C of this.TagContainer.GetAllExactTags()) a.set(C, -this.TagContainer
+                        .GetRawTagCount(5, C));
                 for ([n, r] of a.entries()) this.TagContainer.UpdateExactTag(5, n, r)
-            } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "RoleTagComponent初始化时找不到对应的PlayerTag组件", ["PlayerId", e?.GetPlayerId()], ["Entity", this.Entity.Id])
+            } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19,
+                "RoleTagComponent初始化时找不到对应的PlayerTag组件", ["PlayerId", e?.GetPlayerId()], ["Entity", this
+                    .Entity.Id
+                ])
         }
     }
     OnCreate() {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.OnFormationLoaded), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this
+            .OnFormationLoaded), !0
     }
     OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.OnFormationLoaded), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this
+            .OnFormationLoaded), !0
     }
     OnAnyTagChanged(e, o, t, n) {
         if (void 0 !== e && t !== o) {
@@ -53,13 +63,18 @@ let RoleTagComponent = class RoleTagComponent extends BaseTagComponent_1.BaseTag
                 case -1207177910:
                 case -1388400236:
                     var r;
-                    (0 < o && t <= 0 || o <= 0 && 0 < t) && ((r = Protocol_1.Aki.Protocol.Ke_.create()).m5n = e, r.iSs = o, CombatMessage_1.CombatNet.Send(17516, this.Entity, r, void 0))
+                    (0 < o && t <= 0 || o <= 0 && 0 < t) && ((r = Protocol_1.Aki.Protocol.Ke_.create())
+                        .m5n = e, r.iSs = o, CombatMessage_1.CombatNet.Send(17516, this.Entity, r, void 0))
             }
             super.OnAnyTagChanged(e, o, t, n);
-            n = this.Entity.GetComponent(0)?.GetPlayerId();
-            n && (FormationDataController_1.FormationDataController.GetPlayerEntity(n)?.GetComponent(215))?.OnTagChanged(e)
+            n = this.Entity.GetComponent(0)
+                ?.GetPlayerId();
+            n && (FormationDataController_1.FormationDataController.GetPlayerEntity(n)
+                    ?.GetComponent(215))
+                ?.OnTagChanged(e)
         }
     }
 };
-RoleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(209)], RoleTagComponent), exports.RoleTagComponent = RoleTagComponent;
+RoleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(209)], RoleTagComponent), exports
+    .RoleTagComponent = RoleTagComponent;
 //# sourceMappingURL=RoleTagComponent.js.map

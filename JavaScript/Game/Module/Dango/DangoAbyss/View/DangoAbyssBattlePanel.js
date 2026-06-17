@@ -14,15 +14,16 @@ const UE = require("ue"),
     DangoAbyssBattleTreasureItem_1 = require("./DangoAbyssBattleTreasureItem");
 class DangoAbyssBattlePanel extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.RewardTimeMap = new Map, this.FullTime = 0, this.UFc = void 0, this.GOe = void 0, this.YP = () => {
-            UiManager_1.UiManager.OpenView("DangoAbyssInfoView")
-        }, this.h6c = () => {
-            this.Qbe(), this.kFc(), this.CI1()
-        }, this.DFc = () => {
-            this.BFc()
-        }, this.Vtl = () => {
-            this.sSt(), this.kFc()
-        }
+        super(...arguments), this.RewardTimeMap = new Map, this.FullTime = 0, this.UFc = void 0, this.GOe =
+            void 0, this.YP = () => {
+                UiManager_1.UiManager.OpenView("DangoAbyssInfoView")
+            }, this.h6c = () => {
+                this.Qbe(), this.kFc(), this.CI1()
+            }, this.DFc = () => {
+                this.BFc()
+            }, this.Vtl = () => {
+                this.sSt(), this.kFc()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,11 +41,21 @@ class DangoAbyssBattlePanel extends BattleVisibleChildView_1.BattleVisibleChildV
         ]
     }
     async OnBeforeStartAsync() {
-        this.FullTime = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTotalScore(), this.RewardTimeMap = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTreasureMap(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShareReviveTimesChange, this.DFc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRoomInfoUpdate, this.h6c), this.UFc = new DangoAbyssBattleTreasureItem_1.DangoAbyssBattleTreasureRoot, await this.UFc.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.UFc.InitItem(this.GetItem(3), this.GetItem(4)), await this.UFc.Init(this.RewardTimeMap, this.FullTime), this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this.Vtl, 1e3)
+        this.FullTime = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTotalScore(), this
+            .RewardTimeMap = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTreasureMap(),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShareReviveTimesChange, this.DFc),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRoomInfoUpdate, this.h6c), this.UFc =
+            new DangoAbyssBattleTreasureItem_1.DangoAbyssBattleTreasureRoot, await this.UFc
+            .CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner()), this.UFc.InitItem(this.GetItem(3), this.GetItem(4)), await this.UFc.Init(this
+                .RewardTimeMap, this.FullTime), this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this.Vtl,
+                1e3)
     }
     CI1() {
         var e = ModelManager_1.ModelManager.DangoAbyssModel.GetInstanceProgress();
-        this.GetText(8)?.SetText(StringUtils_1.StringUtils.Format("{0}%", (100 * e).toFixed(0)))
+        this.GetText(8)
+            ?.SetText(StringUtils_1.StringUtils.Format("{0}%", (100 * e)
+                .toFixed(0)))
     }
     kFc() {
         var e = ModelManager_1.ModelManager.DangoAbyssModel.GetInstanceProgress();
@@ -52,7 +63,10 @@ class DangoAbyssBattlePanel extends BattleVisibleChildView_1.BattleVisibleChildV
     }
     qFc(e) {
         var t = new UiAsyncTask_1.UiAsyncTask("DangoAbyss.UpdateRoomData", async () => {
-            this.FullTime = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTotalScore(), this.RewardTimeMap = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTreasureMap(), await this.UFc.Init(this.RewardTimeMap, this.FullTime), this.UFc?.RefreshRewardItem(100 * e)
+            this.FullTime = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTotalScore(),
+                this.RewardTimeMap = ModelManager_1.ModelManager.DangoAbyssModel
+                .GetCurrentAbyssTreasureMap(), await this.UFc.Init(this.RewardTimeMap, this
+                    .FullTime), this.UFc?.RefreshRewardItem(100 * e)
         });
         this.RunAsyncTask(t)
     }
@@ -61,24 +75,31 @@ class DangoAbyssBattlePanel extends BattleVisibleChildView_1.BattleVisibleChildV
     }
     BFc() {
         var e = ModelManager_1.ModelManager.DangoAbyssModel.GetInstanceReviveTipTips();
-        this.GetText(5)?.SetText(e)
+        this.GetText(5)
+            ?.SetText(e)
     }
     Qbe() {
         var e = ModelManager_1.ModelManager.DangoAbyssModel.GetInstanceFloorText();
-        this.GetText(6)?.SetText("" + e)
+        this.GetText(6)
+            ?.SetText("" + e)
     }
     OFc(e) {
-        this.GetSlider(2)?.SetValue(e)
+        this.GetSlider(2)
+            ?.SetValue(e)
     }
     sSt() {
         var e = ModelManager_1.ModelManager.DangoAbyssModel.GetInstanceRemainTimeText();
-        this.GetText(1)?.SetText(e)
+        this.GetText(1)
+            ?.SetText(e)
     }
     OnBeforeDestroy() {
-        this.GOe && (TimerSystem_1.GameplayTimerSystem.Remove(this.GOe), this.GOe = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShareReviveTimesChange, this.DFc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRoomInfoUpdate, this.h6c)
+        this.GOe && (TimerSystem_1.GameplayTimerSystem.Remove(this.GOe), this.GOe = void 0), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnShareReviveTimesChange, this.DFc), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRoomInfoUpdate, this.h6c)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        return 0 !== e.length && "DangoMissionButton" === e[0] && (e = this.GetButton(0)?.GetRootComponent()) ? [e, e] : void 0
+        return 0 !== e.length && "DangoMissionButton" === e[0] && (e = this.GetButton(0)
+            ?.GetRootComponent()) ? [e, e] : void 0
     }
 }
 exports.DangoAbyssBattlePanel = DangoAbyssBattlePanel;

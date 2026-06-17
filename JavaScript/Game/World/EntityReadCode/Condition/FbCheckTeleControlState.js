@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckTeleControlState = void 0;
 class FbCheckTeleControlState {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.OJh = !1, this.FJh = void 0, this.Bch = !1, this.Cbo = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.OJh = !1, this
+            .FJh = void 0, this.Bch = !1, this.Cbo = void 0
     }
     static Create(t) {
         if (t) return new FbCheckTeleControlState(t)

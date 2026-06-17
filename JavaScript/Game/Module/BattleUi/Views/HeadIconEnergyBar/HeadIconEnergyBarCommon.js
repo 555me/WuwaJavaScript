@@ -20,7 +20,8 @@ class HeadIconEnergyBarCommon extends HeadIconEnergyBarBase_1.HeadIconEnergyBarB
         ]
     }
     OnStart() {
-        super.OnStart(), this.InitTweenAnim(3), this.InitTweenAnim(4), this.InitTweenAnim(5), this.rdt = this.PercentMachine.GetCurPercent(), this.Gdl(!0)
+        super.OnStart(), this.InitTweenAnim(3), this.InitTweenAnim(4), this.InitTweenAnim(5), this.rdt = this
+            .PercentMachine.GetCurPercent(), this.Gdl(!0)
     }
     OnTargetPercentChanged() {
         var e = this.PercentMachine.GetTargetPercent();
@@ -31,14 +32,17 @@ class HeadIconEnergyBarCommon extends HeadIconEnergyBarBase_1.HeadIconEnergyBarB
     }
     Gdl(e = !1) {
         var t = this.PercentMachine.GetCurPercent();
-        this.GetSprite(1)?.SetFillAmount(t), this.hB1(1 <= t, e)
+        this.GetSprite(1)
+            ?.SetFillAmount(t), this.hB1(1 <= t, e)
     }
     aB1() {
         var e;
-        !this.PlayIncreaseEffect || (e = Time_1.Time.NowSeconds) <= this.sB1 || (this.sB1 = e + this.Config.EffectCd, this.PlayTweenAnim(5))
+        !this.PlayIncreaseEffect || (e = Time_1.Time.NowSeconds) <= this.sB1 || (this.sB1 = e + this.Config
+            .EffectCd, this.PlayTweenAnim(5))
     }
     hB1(e, t = !1) {
-        this.DP_ === e && !t || (this.DP_ = e, this.DP_ ? (this.StopTweenAnim(4), this.PlayTweenAnim(3)) : (this.StopTweenAnim(3), this.PlayTweenAnim(4)))
+        this.DP_ === e && !t || (this.DP_ = e, this.DP_ ? (this.StopTweenAnim(4), this.PlayTweenAnim(3)) : (this
+            .StopTweenAnim(3), this.PlayTweenAnim(4)))
     }
 }
 exports.HeadIconEnergyBarCommon = HeadIconEnergyBarCommon;

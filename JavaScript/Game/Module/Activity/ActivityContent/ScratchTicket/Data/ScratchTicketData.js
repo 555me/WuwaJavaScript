@@ -23,7 +23,8 @@ class ScratchTicketData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     InitData(t) {
-        this.Lo = ConfigManager_1.ConfigManager.ActivityScratchTicketConfig.GetScratchTicketConfig(this.Id), void 0 !== this.Lo && (this.wol(t.EM_), this.Bol(t.IM_))
+        this.Lo = ConfigManager_1.ConfigManager.ActivityScratchTicketConfig.GetScratchTicketConfig(this.Id),
+            void 0 !== this.Lo && (this.wol(t.EM_), this.Bol(t.IM_))
     }
     wol(t) {
         if (!(0 < this.xol.length)) {
@@ -65,10 +66,13 @@ class ScratchTicketData extends ActivityData_1.ActivityBaseData {
         return !this.ActivityHasClick() || (t = this.GetRemainCount(), this.HasRoundInProgress() && 0 < t)
     }
     ActivityHasClick() {
-        return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, SCRATCH_TICKET_RED_DOT_CACHE_KEY, 0, 0)
+        return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0,
+            SCRATCH_TICKET_RED_DOT_CACHE_KEY, 0, 0)
     }
     ClickRedDot() {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, SCRATCH_TICKET_RED_DOT_CACHE_KEY, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, SCRATCH_TICKET_RED_DOT_CACHE_KEY, 0,
+            0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this
+            .Id)
     }
     GetExDataFinishShowState() {
         return !!this.GetPreGuideQuestFinishState() && this.IsAllRoundFinish()

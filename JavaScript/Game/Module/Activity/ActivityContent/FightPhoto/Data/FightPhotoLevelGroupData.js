@@ -38,7 +38,8 @@ class FightPhotoLevelGroupData {
         return !0
     }
     get FirstUnFinishedLevelData() {
-        return this.yPd.find(t => t.IsUnLock && !t.IsFinished) ?? this.yPd.find(t => !t.IsUnLock) ?? this.yPd[this.yPd.length - 1]
+        return this.yPd.find(t => t.IsUnLock && !t.IsFinished) ?? this.yPd.find(t => !t.IsUnLock) ?? this.yPd[this
+            .yPd.length - 1]
     }
     get HasRedDot() {
         for (const t of this.yPd)
@@ -68,7 +69,10 @@ class FightPhotoLevelGroupData {
     }
     get TargetRoleName() {
         var t, e;
-        return 1 < this.TD0.length ? this.Lo.TargetRoleListName : void 0 === (t = this.TD0[0]) ? "" : (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t)) ? e.Name : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "关卡组拍照目标不存在", ["levelGroupId", this.Lo.Id], ["roleId", t]), "")
+        return 1 < this.TD0.length ? this.Lo.TargetRoleListName : void 0 === (t = this.TD0[0]) ? "" : (e =
+            ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t)) ? e.Name : (Log_1.Log.CheckError() &&
+            Log_1.Log.Error("FightPhotograph", 71, "关卡组拍照目标不存在", ["levelGroupId", this.Lo.Id], ["roleId", t]),
+            "")
     }
     get TargetRoleIds() {
         return this.TD0

@@ -26,7 +26,9 @@ class ShopConfig extends ConfigBase_1.ConfigBase {
     }
     GetShopFixedInfoByItemId(e, o) {
         var r = ShopFixedByShopIdAndId_1.configShopFixedByShopIdAndId.GetConfig(e, o);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 18, "表ShopFixed配置找不到", ["ShopId", e], ["Id", o]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 18, "表ShopFixed配置找不到", ["ShopId", e], [
+            "Id", o
+        ]), r
     }
 }
 exports.ShopConfig = ShopConfig;

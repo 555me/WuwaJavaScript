@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionNearbyTrackingHelper_1 = require("./UnionNearbyTrackingHelper");
 class FbNearbyTrackingComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Dch = !1, this.bSo = !1, this.pjh = !1, this.vjh = !1, this.yjh = !1, this.Sjh = !1, this.Mjh = !1, this.Ejh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Dch = !1, this.bSo = !1, this.pjh = !1, this
+            .vjh = !1, this.yjh = !1, this.Sjh = !1, this.Mjh = !1, this.Ejh = void 0
     }
     static Create(t) {
         if (t) return new FbNearbyTrackingComponent(t)
@@ -24,7 +25,10 @@ class FbNearbyTrackingComponent {
     }
     get TrackingType() {
         var t, i;
-        return !this.Mjh && (this.Mjh = !0, t = this.FbDataInternal.trackingTypeType(), i = UnionNearbyTrackingHelper_1.UnionNearbyTrackingHelper.GetUnionNearbyTrackingObject(t)) && (this.Ejh = UnionNearbyTrackingHelper_1.UnionNearbyTrackingHelper.ReadUnionNearbyTracking(t, this.FbDataInternal.trackingType(i))), this.Ejh
+        return !this.Mjh && (this.Mjh = !0, t = this.FbDataInternal.trackingTypeType(), i =
+            UnionNearbyTrackingHelper_1.UnionNearbyTrackingHelper.GetUnionNearbyTrackingObject(t)) && (this
+            .Ejh = UnionNearbyTrackingHelper_1.UnionNearbyTrackingHelper.ReadUnionNearbyTracking(t, this
+                .FbDataInternal.trackingType(i))), this.Ejh
     }
 }
 exports.FbNearbyTrackingComponent = FbNearbyTrackingComponent;

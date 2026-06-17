@@ -6,7 +6,8 @@ const LevelGeneralBase_1 = require("../LevelGeneralBase"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class LevelConditionCheckCalabashLevel extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, a) {
-        return !!e.LimitParams && !!(e = e.LimitParams.get("Level")) && ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel() >= Number(e)
+        return !!e.LimitParams && !!(e = e.LimitParams.get("Level")) && ModelManager_1.ModelManager
+            .CalabashModel.GetCalabashLevel() >= Number(e)
     }
 }
 exports.LevelConditionCheckCalabashLevel = LevelConditionCheckCalabashLevel;

@@ -20,7 +20,8 @@ class InstanceTrialRoleConfig {
         return GameUtils_1.GameUtils.ConvertToArray(this.maledelayformationLength(), this.maledelayformation, this)
     }
     get FemaleDelayFormation() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.femaledelayformationLength(), this.femaledelayformation, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.femaledelayformationLength(), this.femaledelayformation,
+            this)
     }
     get OnlyTrial() {
         return this.onlytrial()
@@ -35,7 +36,8 @@ class InstanceTrialRoleConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsInstanceTrialRoleConfig(t, i) {
-        return (i || new InstanceTrialRoleConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InstanceTrialRoleConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -54,7 +56,9 @@ class InstanceTrialRoleConfig {
     }
     maleformationArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFemaleformationAt(t) {
         return this.femaleformation(t)
@@ -69,7 +73,9 @@ class InstanceTrialRoleConfig {
     }
     femaleformationArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetMaledelayformationAt(t) {
         return this.maledelayformation(t)
@@ -84,7 +90,9 @@ class InstanceTrialRoleConfig {
     }
     maledelayformationArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFemaledelayformationAt(t) {
         return this.femaledelayformation(t)
@@ -99,7 +107,9 @@ class InstanceTrialRoleConfig {
     }
     femaledelayformationArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     onlytrial() {
         var t = this.J7.__offset(this.z7, 14);

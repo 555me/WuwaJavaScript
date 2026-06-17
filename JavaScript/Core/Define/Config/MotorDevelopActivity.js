@@ -16,7 +16,8 @@ class MotorDevelopActivity {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsMotorDevelopActivity(t, i) {
-        return (i || new MotorDevelopActivity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MotorDevelopActivity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     activityid() {
         var t = this.J7.__offset(this.z7, 4);

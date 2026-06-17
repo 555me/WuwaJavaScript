@@ -8,15 +8,21 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiManager_1 = require("../UiManager");
 class CommonPopViewBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ucr = void 0, this.ccr = !0, this.mcr = void 0, this.ContentItem = void 0, this.ViewInfo = void 0, this.OnClickBtnBtnCall = () => {}, this.dcr = !1, this.OnClickMaskButton = () => {
-            this.ccr && this.TryHideSelf()
-        }, this.OnClickCloseBtn = () => {
-            this.TryHideSelf()
-        }
+        super(...arguments), this.ucr = void 0, this.ccr = !0, this.mcr = void 0, this.ContentItem = void 0,
+            this.ViewInfo = void 0, this.OnClickBtnBtnCall = () => {}, this.dcr = !1, this.OnClickMaskButton =
+            () => {
+                this.ccr && this.TryHideSelf()
+            }, this.OnClickCloseBtn = () => {
+                this.TryHideSelf()
+            }
     }
     AttachItem(t, e) {
         var i, s, o, n, r, a, h = this.GetAttachParent();
-        h && (i = t.GetAnchorHAlign(), s = t.GetAnchorVAlign(), o = t.GetStretchBottom(), n = t.GetStretchLeft(), r = t.GetStretchRight(), a = t.GetStretchTop(), t.SetUIParent(h), t.SetAnchorAlign(i, s), t.SetStretchBottom(o), t.SetStretchLeft(n), t.SetStretchRight(r), t.SetStretchTop(a), e !== t) && (e.SetAnchorAlign(i, s), e.SetStretchBottom(o), e.SetStretchLeft(n), e.SetStretchRight(r), e.SetStretchTop(a))
+        h && (i = t.GetAnchorHAlign(), s = t.GetAnchorVAlign(), o = t.GetStretchBottom(), n = t
+        .GetStretchLeft(), r = t.GetStretchRight(), a = t.GetStretchTop(), t.SetUIParent(h), t
+            .SetAnchorAlign(i, s), t.SetStretchBottom(o), t.SetStretchLeft(n), t.SetStretchRight(r), t
+            .SetStretchTop(a), e !== t) && (e.SetAnchorAlign(i, s), e.SetStretchBottom(o), e.SetStretchLeft(
+            n), e.SetStretchRight(r), e.SetStretchTop(a))
     }
     GetAttachParent() {
         Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 27, "子类没有重写获取父物体方法")
@@ -57,7 +63,9 @@ class CommonPopViewBase extends UiPanelBase_1.UiPanelBase {
     }
     async SetCurrencyItemList(t) {
         var e = this.GetCostParent();
-        e ? (this.ucr || (this.ucr = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(e)), await this.ucr.SetCurrencyItemList(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 27, "找不到CostParent")
+        e ? (this.ucr || (this.ucr = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(e)),
+            await this.ucr.SetCurrencyItemList(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon",
+            27, "找不到CostParent")
     }
     GetCurrencyComponent() {
         return this.ucr

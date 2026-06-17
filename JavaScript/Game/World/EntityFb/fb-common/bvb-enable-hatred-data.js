@@ -11,10 +11,12 @@ class BvbEnableHatredData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBvbEnableHatredData(t, a) {
-        return (a || new BvbEnableHatredData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BvbEnableHatredData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbEnableHatredData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbEnableHatredData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbEnableHatredData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BvbEnableHatredData {
         return t.endObject()
     }
     static createBvbEnableHatredData(t, a) {
-        return BvbEnableHatredData.startBvbEnableHatredData(t), BvbEnableHatredData.addType(t, a), BvbEnableHatredData.endBvbEnableHatredData(t)
+        return BvbEnableHatredData.startBvbEnableHatredData(t), BvbEnableHatredData.addType(t, a),
+            BvbEnableHatredData.endBvbEnableHatredData(t)
     }
 }
 exports.BvbEnableHatredData = BvbEnableHatredData;

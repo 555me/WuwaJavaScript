@@ -40,7 +40,8 @@ class LordChallengeResultView extends UiViewBase_1.UiViewBase {
         this.ButtonMap = new Map, await this.ZFe()
     }
     async ZFe() {
-        this.GetItem(5)?.SetUIActive(!1);
+        this.GetItem(5)
+            ?.SetUIActive(!1);
         const i = [];
         var e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ConfirmBox_41_ButtonText_0"),
             e = this.i3e(this.GetItem(5), CLOSE_BUTTON_KEY, e, this.zFe),
@@ -48,7 +49,8 @@ class LordChallengeResultView extends UiViewBase_1.UiViewBase {
                 t = this.i3e(this.GetItem(5), t, e.Title, e.ClickFunc);
                 i.push(t)
             }), await Promise.all(i), this.ButtonMap.get(CLOSE_BUTTON_KEY)),
-            t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_InstanceDungeonLeftTimeToAutoLeave_Text", this.YFe.AutoCloseTime.toString());
+            t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "Text_InstanceDungeonLeftTimeToAutoLeave_Text", this.YFe.AutoCloseTime.toString());
         e.SetFloatText(t)
     }
     async i3e(e, t, i, s) {
@@ -65,29 +67,42 @@ class LordChallengeResultView extends UiViewBase_1.UiViewBase {
         this.t3e(), this.l3e(), this.u3e(), this.e3e()
     }
     o3e() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.$Fe) && TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.$Fe = void 0
+        TimerSystem_1.GameplayTimerSystem.Has(this.$Fe) && TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe),
+            this.$Fe = void 0
     }
     e3e() {
         let t = this.YFe.AutoCloseTime + 1;
         this.$Fe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
             var e;
-            t <= 0 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.zFe()) : (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_InstanceDungeonLeftTimeToAutoLeave_Text", (t--).toString()), this.ButtonMap.get(CLOSE_BUTTON_KEY).SetFloatText(e))
+            t <= 0 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.zFe()) : (e =
+                MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                    "Text_InstanceDungeonLeftTimeToAutoLeave_Text", (t--)
+                    .toString()), this.ButtonMap.get(CLOSE_BUTTON_KEY)
+                .SetFloatText(e))
         }, CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     u3e() {
         var e = void 0 !== this.YFe.PassTime;
-        this.GetText(13)?.SetUIActive(e), e && (e = TimeUtil_1.TimeUtil.GetTimeString(this.YFe.PassTime), this.GetText(10).SetText(e))
+        this.GetText(13)
+            ?.SetUIActive(e), e && (e = TimeUtil_1.TimeUtil.GetTimeString(this.YFe.PassTime), this.GetText(10)
+                .SetText(e))
     }
     l3e() {
         var e = void 0 !== this.YFe?.Score;
-        this.GetItem(12)?.SetUIActive(e), e && (this.GetText(8).SetText(this.YFe.Score.toString()), this.GetItem(9).SetUIActive(this.YFe?.IsNewRecord ?? !1))
+        this.GetItem(12)
+            ?.SetUIActive(e), e && (this.GetText(8)
+                .SetText(this.YFe.Score.toString()), this.GetItem(9)
+                .SetUIActive(this.YFe?.IsNewRecord ?? !1))
     }
     OnBeforeDestroy() {
         this.o3e()
     }
     t3e() {
         var e = 0 === this.YFe?.Result,
-            t = (this.GetItem(12).SetUIActive(e), this.GetItem(13).SetUIActive(e), this.GetText(14).SetUIActive(!e), this.GetTexture(2)),
+            t = (this.GetItem(12)
+                .SetUIActive(e), this.GetItem(13)
+                .SetUIActive(e), this.GetText(14)
+                .SetUIActive(!e), this.GetTexture(2)),
             i = e ? SUCCESS_TEX : FAIL_TEX,
             s = e ? SUCCESS_OUTLINE_COLOR : FAIL_OUTLINE_COLOR,
             e = e ? "GenericPromptTypes_3_GeneralText" : "GenericPromptTypes_4_GeneralText",
@@ -113,16 +128,21 @@ class Button extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeShow() {
-        this.GetText(0).SetText(""), this.GetText(2).SetText("")
+        this.GetText(0)
+            .SetText(""), this.GetText(2)
+            .SetText("")
     }
     async InitializeAsync(e, t) {
         this.RFe = t, await this.CreateByActorAsync(e)
     }
     SetFloatText(e) {
-        this.GetText(2).SetUIActive(!0), this.GetText(2).SetText(e)
+        this.GetText(2)
+            .SetUIActive(!0), this.GetText(2)
+            .SetText(e)
     }
     SetBtnText(e) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
 }
 //# sourceMappingURL=LordChallengeResultView.js.map

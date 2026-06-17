@@ -18,7 +18,9 @@ class ActivityRegressSignInSubView extends ActivityRegressMainSubViewBase_1.Acti
         ]
     }
     async OnBeforeStartAsync() {
-        this.nCa = new ActivityRegressSignPanel_1.ActivityRegressSignPanel, await this.nCa.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.nCa = new ActivityRegressSignPanel_1.ActivityRegressSignPanel, await this.nCa
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     OnAfterShow() {
         ModelManager_1.ModelManager.ActivityRegressModel.SetSignFirstShowTime()
@@ -26,7 +28,9 @@ class ActivityRegressSignInSubView extends ActivityRegressMainSubViewBase_1.Acti
     OnUpdate() {
         this.nCa.RefreshView();
         var e = ModelManager_1.ModelManager.ActivityRegressModel.Grade;
-        this.GetItem(1).SetUIActive(1 === e), this.GetItem(2).SetUIActive(2 === e)
+        this.GetItem(1)
+            .SetUIActive(1 === e), this.GetItem(2)
+            .SetUIActive(2 === e)
     }
 }
 exports.ActivityRegressSignInSubView = ActivityRegressSignInSubView;

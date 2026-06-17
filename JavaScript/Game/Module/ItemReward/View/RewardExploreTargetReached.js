@@ -20,11 +20,13 @@ class RewardExploreTargetReached extends UiPanelBase_1.UiPanelBase {
         this.Rfi(e.IsReached), this.Ufi(e.DescriptionTextId, e.Target)
     }
     Rfi(e) {
-        this.GetSprite(0).SetUIActive(e)
+        this.GetSprite(0)
+            .SetUIActive(e)
     }
     Ufi(e, t) {
         var i = this.GetText(1);
-        StringUtils_1.StringUtils.IsEmpty(e) ? i.SetUIActive(!1) : (LguiUtil_1.LguiUtil.SetLocalTextNew(i, e, ...t), i.SetUIActive(!0))
+        StringUtils_1.StringUtils.IsEmpty(e) ? i.SetUIActive(!1) : (LguiUtil_1.LguiUtil.SetLocalTextNew(i, e,
+            ...t), i.SetUIActive(!0))
     }
 }
 exports.RewardExploreTargetReached = RewardExploreTargetReached;

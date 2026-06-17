@@ -16,16 +16,22 @@ const UE = require("ue"),
     OpponentHandArea_1 = require("./OpponentHandArea");
 class OpponentArea {
     constructor() {
-        this.ViewProxy = void 0, this.FunctionalArea = void 0, this.HandArea = void 0, this.RolePanel = void 0, this.FiledArea = void 0, this.T01 = void 0, this.DrawCardCurveX = void 0, this.DrawCardCurveY = void 0, this.DiscardCardCurveX = void 0, this.DiscardCardCurveY = void 0, this.MoveLocationCurve = void 0, this.RecycleCurve = void 0
+        this.ViewProxy = void 0, this.FunctionalArea = void 0, this.HandArea = void 0, this.RolePanel = void 0, this
+            .FiledArea = void 0, this.T01 = void 0, this.DrawCardCurveX = void 0, this.DrawCardCurveY = void 0, this
+            .DiscardCardCurveX = void 0, this.DiscardCardCurveY = void 0, this.MoveLocationCurve = void 0, this
+            .RecycleCurve = void 0
     }
     async Pi1(a) {
-        this.FunctionalArea = new OpponentFunctionArea_1.OpponentFunctionArea, this.FunctionalArea.RegisterBattleArea(this), await this.FunctionalArea.CreateThenShowByActorAsync(a.GetOwner())
+        this.FunctionalArea = new OpponentFunctionArea_1.OpponentFunctionArea, this.FunctionalArea
+            .RegisterBattleArea(this), await this.FunctionalArea.CreateThenShowByActorAsync(a.GetOwner())
     }
     async nFe(a) {
-        this.RolePanel = new PhantomArenaOpponentRolePanel_1.PhantomArenaOpponentRolePanel, this.RolePanel.RegisterBattleArea(this), await this.RolePanel.CreateThenShowByActorAsync(a.GetOwner())
+        this.RolePanel = new PhantomArenaOpponentRolePanel_1.PhantomArenaOpponentRolePanel, this.RolePanel
+            .RegisterBattleArea(this), await this.RolePanel.CreateThenShowByActorAsync(a.GetOwner())
     }
     async Ai1(a) {
-        this.HandArea = new OpponentHandArea_1.OpponentHandArea, this.HandArea.RegisterBattleArea(this), await this.HandArea.CreateThenShowByActorAsync(a.GetOwner())
+        this.HandArea = new OpponentHandArea_1.OpponentHandArea, this.HandArea.RegisterBattleArea(this), await this
+            .HandArea.CreateThenShowByActorAsync(a.GetOwner())
     }
     async Miu() {
         var a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("CardBattleCurveX"),
@@ -69,7 +75,10 @@ class OpponentArea {
     async StartAiOperation() {
         var a = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData,
             a = (await a.InitPromise?.Promise, a.GetNpcAiOperationList());
-        this.T01.ClearAllOperation(), this.T01.SetOperationList(a), await this.T01.ExecuteAllOperation(), this.T01.IsClear ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "已经退出副本,不执行后续逻辑") : await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.RequestPhantomBattleNpcShowOverRequest()
+        this.T01.ClearAllOperation(), this.T01.SetOperationList(a), await this.T01.ExecuteAllOperation(), this.T01
+            .IsClear ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "已经退出副本,不执行后续逻辑") :
+            await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController
+            .RequestPhantomBattleNpcShowOverRequest()
     }
     RefreshAll(a) {
         this.RolePanel.RefreshAll(a), this.FunctionalArea.RefreshAllBattleCard(), this.RefreshFiledArea()
@@ -91,10 +100,13 @@ class OpponentArea {
         await Promise.all(e)
     }
     async GNm(a) {
-        ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb || (this.FiledArea = new PhantomArenaFieldArea_1.PhantomArenaFieldArea, this.FiledArea.RegisterViewProxy(this.ViewProxy), await this.FiledArea.CreateThenShowByActorAsync(a.GetOwner()))
+        ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb || (this.FiledArea =
+            new PhantomArenaFieldArea_1.PhantomArenaFieldArea, this.FiledArea.RegisterViewProxy(this.ViewProxy),
+            await this.FiledArea.CreateThenShowByActorAsync(a.GetOwner()))
     }
     async RefreshFiledArea() {
-        await this.FiledArea?.Refresh(ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.FieldData), this.RolePanel.RefreshField()
+        await this.FiledArea?.Refresh(ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.FieldData),
+            this.RolePanel.RefreshField()
     }
     async LockFiledArea() {
         await this.RefreshFiledArea(), this.SwitchFieldState(Info_1.Info.IsInGamepad())

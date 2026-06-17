@@ -23,7 +23,8 @@ class LongPressKeyItemBase extends KeyItemBase_1.KeyItemBase {
         this.IsEnable && 0 === t ? this.Gut() : this.qut()
     }
     Tick(s) {
-        this.wut && (!this.IsEnable || (this.rut += s, this.but(this.rut / this.xut), this.rut >= this.xut)) && this.qut()
+        this.wut && (!this.IsEnable || (this.rut += s, this.but(this.rut / this.xut), this.rut >= this.xut)) &&
+            this.qut()
     }
     Gut() {
         this.rut = 0, this.but(0), this.wut = !0
@@ -32,10 +33,12 @@ class LongPressKeyItemBase extends KeyItemBase_1.KeyItemBase {
         this.rut = 0, this.but(0), this.wut = !1
     }
     But(s) {
-        this.GetLongPressItem()?.SetUIActive(s)
+        this.GetLongPressItem()
+            ?.SetUIActive(s)
     }
     but(s) {
-        this.GetLongPressTexture()?.SetFillAmount(s)
+        this.GetLongPressTexture()
+            ?.SetFillAmount(s)
     }
 }
 exports.LongPressKeyItemBase = LongPressKeyItemBase;

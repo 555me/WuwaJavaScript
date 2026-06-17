@@ -13,7 +13,8 @@ const UE = require("ue"),
     ]);
 class GolemHackingCodeIconItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.fT = UE.Color.FromHex("DFFF5E"), this.Ncp = UE.Color.FromHex("0B4F2E"), this.Vcp = UE.Color.FromHex("9C1414")
+        super(...arguments), this.fT = UE.Color.FromHex("DFFF5E"), this.Ncp = UE.Color.FromHex("0B4F2E"), this
+            .Vcp = UE.Color.FromHex("9C1414")
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,7 +26,10 @@ class GolemHackingCodeIconItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.SetSpriteByPath(t, this.GetSprite(0), !1), this.UpdateState(e)
     }
     UpdateState(e) {
-        0 === e ? this.GetSprite(0)?.SetColor(this.fT) : 1 === e ? this.GetSprite(0)?.SetColor(this.Ncp) : this.GetSprite(0)?.SetColor(this.Vcp)
+        0 === e ? this.GetSprite(0)
+            ?.SetColor(this.fT) : 1 === e ? this.GetSprite(0)
+            ?.SetColor(this.Ncp) : this.GetSprite(0)
+            ?.SetColor(this.Vcp)
     }
 }
 exports.GolemHackingCodeIconItem = GolemHackingCodeIconItem;

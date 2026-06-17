@@ -11,10 +11,12 @@ class RemainStarWarning {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsRemainStarWarning(t, a) {
-        return (a || new RemainStarWarning).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new RemainStarWarning)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRemainStarWarning(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new RemainStarWarning).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new RemainStarWarning)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class RemainStarWarning {
         return t.endObject()
     }
     static createRemainStarWarning(t, a, i) {
-        return RemainStarWarning.startRemainStarWarning(t), RemainStarWarning.addType(t, a), RemainStarWarning.addWarningText(t, i), RemainStarWarning.endRemainStarWarning(t)
+        return RemainStarWarning.startRemainStarWarning(t), RemainStarWarning.addType(t, a), RemainStarWarning
+            .addWarningText(t, i), RemainStarWarning.endRemainStarWarning(t)
     }
 }
 exports.RemainStarWarning = RemainStarWarning;

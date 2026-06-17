@@ -27,13 +27,16 @@ class DangoAbyssPluginItemSort extends CommonSort_1.CommonSort {
             return (t.GetIsDeprecated() ? -1 : 1) - (s.GetIsDeprecated() ? -1 : 1)
         }, this.fB1 = (t, s, r, ...e) => {
             e = e[0] ?? 0;
-            return (ModelManager_1.ModelManager.DangoAbyssModel.IsPluginHasValidTag(e, t) ? -1 : 1) - (ModelManager_1.ModelManager.DangoAbyssModel.IsPluginHasValidTag(e, s) ? -1 : 1)
+            return (ModelManager_1.ModelManager.DangoAbyssModel.IsPluginHasValidTag(e, t) ? -1 : 1) - (
+                ModelManager_1.ModelManager.DangoAbyssModel.IsPluginHasValidTag(e, s) ? -1 : 1)
         }, this.wZ1 = (t, s, r) => {
             return t.GetRoleId() - s.GetRoleId()
         }
     }
     OnInitSortMap() {
-        this.SortMap.set(1, this.cB1), this.SortMap.set(2, this.dB1), this.SortMap.set(3, this.Rr1), this.SortMap.set(4, this.KDt), this.SortMap.set(5, this.tRt), this.SortMap.set(6, this.mB1), this.SortMap.set(7, this.Z$a), this.SortMap.set(8, this.fB1), this.SortMap.set(9, this.wZ1)
+        this.SortMap.set(1, this.cB1), this.SortMap.set(2, this.dB1), this.SortMap.set(3, this.Rr1), this
+            .SortMap.set(4, this.KDt), this.SortMap.set(5, this.tRt), this.SortMap.set(6, this.mB1), this
+            .SortMap.set(7, this.Z$a), this.SortMap.set(8, this.fB1), this.SortMap.set(9, this.wZ1)
     }
 }
 exports.DangoAbyssPluginItemSort = DangoAbyssPluginItemSort;

@@ -11,10 +11,12 @@ class OtherVarRef {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsOtherVarRef(t, e) {
-        return (e || new OtherVarRef).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new OtherVarRef)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOtherVarRef(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new OtherVarRef).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new OtherVarRef)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -58,7 +60,8 @@ class OtherVarRef {
         return t.endObject()
     }
     static createOtherVarRef(t, e, r, s, i, a) {
-        return OtherVarRef.startOtherVarRef(t), OtherVarRef.addType(t, e), OtherVarRef.addSource(t, r), OtherVarRef.addRefType(t, s), OtherVarRef.addRefId(t, i), OtherVarRef.addName(t, a), OtherVarRef.endOtherVarRef(t)
+        return OtherVarRef.startOtherVarRef(t), OtherVarRef.addType(t, e), OtherVarRef.addSource(t, r), OtherVarRef
+            .addRefType(t, s), OtherVarRef.addRefId(t, i), OtherVarRef.addName(t, a), OtherVarRef.endOtherVarRef(t)
     }
 }
 exports.OtherVarRef = OtherVarRef;

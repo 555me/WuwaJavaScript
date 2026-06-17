@@ -10,21 +10,24 @@ const UE = require("ue"),
     KEYCOUNT = 9;
 class CommonItemCountPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.fTt = "", this.pTt = void 0, this.vTt = void 0, this.SPe = void 0, this.Tct = t => {
-            "Close" === t && this.SetActive(!1)
-        }, this.m2e = () => {
-            this.PlayCloseSequence()
-        }, this.Mke = () => {
-            this.vTt?.(parseInt(this.t6)), this.PlayCloseSequence()
-        }, this.MTt = () => {
-            this.t6 = this.t6.substr(0, this.t6.length - 1)
-        }
+        super(...arguments), this.fTt = "", this.pTt = void 0, this.vTt = void 0, this.SPe = void 0, this.Tct =
+            t => {
+                "Close" === t && this.SetActive(!1)
+            }, this.m2e = () => {
+                this.PlayCloseSequence()
+            }, this.Mke = () => {
+                this.vTt?.(parseInt(this.t6)), this.PlayCloseSequence()
+            }, this.MTt = () => {
+                this.t6 = this.t6.substr(0, this.t6.length - 1)
+            }
     }
     get t6() {
         return this.fTt
     }
     set t6(t) {
-        this.fTt = t, this.GetText(0).SetText(this.fTt), this.GetInteractionGroup(4).SetInteractable(0 < this.fTt.length)
+        this.fTt = t, this.GetText(0)
+            .SetText(this.fTt), this.GetInteractionGroup(4)
+            .SetInteractable(0 < this.fTt.length)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -59,7 +62,8 @@ class CommonItemCountPanel extends UiPanelBase_1.UiPanelBase {
         for (let t = 0; t <= KEYCOUNT; t++) this.pTt[t].OnClickCallBack.Bind(() => {
             this.t6.length < MAX_DIGIT ? this.t6 += t : this.t6 = MAX_NUMBER
         });
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(this.Tct)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe
+            .BindSequenceCloseEvent(this.Tct)
     }
     OnBeforeDestroy() {
         this.SPe.Clear(), this.SPe = void 0;
@@ -69,7 +73,8 @@ class CommonItemCountPanel extends UiPanelBase_1.UiPanelBase {
         this.t6 = t.toString(), this.RootItem.SetUIActive(!0), this.RootItem.SetAsLastHierarchy()
     }
     SetTitleText(t) {
-        this.GetText(15).SetText(t)
+        this.GetText(15)
+            .SetText(t)
     }
     PlayStartSequence(t) {
         this.SetActive(!0), this.SPe.PlayLevelSequenceByName("Start"), this.UpdateView(t)

@@ -20,7 +20,8 @@ class StackableChessManager {
     }
     BatchTeleportItemsToPointSorted(e) {
         var a, r, t = new Map;
-        for (const b of e) t.has(b.TargetPointId) || t.set(b.TargetPointId, []), t.get(b.TargetPointId).push(b);
+        for (const b of e) t.has(b.TargetPointId) || t.set(b.TargetPointId, []), t.get(b.TargetPointId)
+            .push(b);
         for ([a, r] of t.entries()) {
             r.sort((e, a) => e.High - a.High);
             var s = ModelManager_1.ModelManager.ChessModel.GetChessboardPoint(a);

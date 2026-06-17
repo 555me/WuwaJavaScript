@@ -75,13 +75,16 @@ class RoleInfo {
         return this.roleportrait()
     }
     get SpilloverItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.spilloveritemLength(), this.spilloveritemKey, this.spilloveritemValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.spilloveritemLength(), this.spilloveritemKey, this
+            .spilloveritemValue, this)
     }
     spilloveritemKey(t) {
-        return this.spilloveritem(t)?.key()
+        return this.spilloveritem(t)
+            ?.key()
     }
     spilloveritemValue(t) {
-        return this.spilloveritem(t)?.value()
+        return this.spilloveritem(t)
+            ?.value()
     }
     get MeshId() {
         return this.meshid()
@@ -138,13 +141,16 @@ class RoleInfo {
         return this.isshow()
     }
     get ExchangeConsume() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.exchangeconsumeLength(), this.exchangeconsumeKey, this.exchangeconsumeValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.exchangeconsumeLength(), this.exchangeconsumeKey, this
+            .exchangeconsumeValue, this)
     }
     exchangeconsumeKey(t) {
-        return this.exchangeconsume(t)?.key()
+        return this.exchangeconsume(t)
+            ?.key()
     }
     exchangeconsumeValue(t) {
-        return this.exchangeconsume(t)?.value()
+        return this.exchangeconsume(t)
+            ?.value()
     }
     get InitWeaponItemId() {
         return this.initweaponitemid()
@@ -231,19 +237,23 @@ class RoleInfo {
         return this.formationspineatlas()
     }
     get SpiloverCompensate() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.spilovercompensateLength(), this.spilovercompensateKey, this.spilovercompensateValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.spilovercompensateLength(), this.spilovercompensateKey, this
+            .spilovercompensateValue, this)
     }
     spilovercompensateKey(t) {
-        return this.spilovercompensate(t)?.key()
+        return this.spilovercompensate(t)
+            ?.key()
     }
     spilovercompensateValue(t) {
-        return this.spilovercompensate(t)?.value()
+        return this.spilovercompensate(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRoleInfo(t, i) {
-        return (i || new RoleInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RoleInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -264,17 +274,20 @@ class RoleInfo {
     name(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     nickname(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     introduction(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetTagAt(t) {
         return this.tag(t)
@@ -289,7 +302,9 @@ class RoleInfo {
     }
     tagArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     parentid() {
         var t = this.J7.__offset(this.z7, 20);
@@ -316,7 +331,9 @@ class RoleInfo {
     }
     showpropertyArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     elementid() {
         var t = this.J7.__offset(this.z7, 28);
@@ -329,49 +346,58 @@ class RoleInfo {
     roleheadiconcircle(t) {
         var i = this.J7.__offset(this.z7, 32),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     roleheadiconlarge(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     roleheadiconbig(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     card(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     roleheadicon(t) {
         var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     formationrolecard(t) {
         var i = this.J7.__offset(this.z7, 42),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     rolestand(t) {
         var i = this.J7.__offset(this.z7, 44),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     roleportrait(t) {
         var i = this.J7.__offset(this.z7, 46),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetSpilloveritemAt(t, i) {
         return this.spilloveritem(t)
     }
     spilloveritem(t, i) {
         var s = this.J7.__offset(this.z7, 48);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     spilloveritemLength() {
         var t = this.J7.__offset(this.z7, 48);
@@ -388,7 +414,8 @@ class RoleInfo {
     rolebody(t) {
         var i = this.J7.__offset(this.z7, 54),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     breachmodel() {
         var t = this.J7.__offset(this.z7, 56);
@@ -401,7 +428,8 @@ class RoleInfo {
     cameraconfig(t) {
         var i = this.J7.__offset(this.z7, 60),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     camerafloatheight() {
         var t = this.J7.__offset(this.z7, 62);
@@ -452,7 +480,9 @@ class RoleInfo {
     }
     skillbranchidsArray() {
         var t = this.J7.__offset(this.z7, 80);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     defaultskillbranchid() {
         var t = this.J7.__offset(this.z7, 82);
@@ -467,7 +497,8 @@ class RoleInfo {
     }
     exchangeconsume(t, i) {
         var s = this.J7.__offset(this.z7, 86);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     exchangeconsumeLength() {
         var t = this.J7.__offset(this.z7, 86);
@@ -484,17 +515,20 @@ class RoleInfo {
     skilldapath(t) {
         var i = this.J7.__offset(this.z7, 92),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     skilllockdapath(t) {
         var i = this.J7.__offset(this.z7, 94),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     uisceneperformanceabp(t) {
         var i = this.J7.__offset(this.z7, 96),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     lockondefaultid() {
         var t = this.J7.__offset(this.z7, 98);
@@ -507,12 +541,14 @@ class RoleInfo {
     skilleffectda(t) {
         var i = this.J7.__offset(this.z7, 102),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     footstepstate(t) {
         var i = this.J7.__offset(this.z7, 104),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     partyid() {
         var t = this.J7.__offset(this.z7, 106);
@@ -521,12 +557,14 @@ class RoleInfo {
     attributesdescription(t) {
         var i = this.J7.__offset(this.z7, 108),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     icon(t) {
         var i = this.J7.__offset(this.z7, 110),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     itemqualityid() {
         var t = this.J7.__offset(this.z7, 112);
@@ -535,7 +573,8 @@ class RoleInfo {
     obtainedshowdescription(t) {
         var i = this.J7.__offset(this.z7, 114),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     numlimit() {
         var t = this.J7.__offset(this.z7, 116);
@@ -558,7 +597,9 @@ class RoleInfo {
     }
     weaponscaleArray() {
         var t = this.J7.__offset(this.z7, 120);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     intervene() {
         var t = this.J7.__offset(this.z7, 122);
@@ -567,7 +608,8 @@ class RoleInfo {
     charactervoice(t) {
         var i = this.J7.__offset(this.z7, 124),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     trialrole() {
         var t = this.J7.__offset(this.z7, 126);
@@ -591,7 +633,8 @@ class RoleInfo {
     skindamage(t, i) {
         var s = this.J7.__offset(this.z7, 134),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     skindamageLength() {
         var t = this.J7.__offset(this.z7, 134);
@@ -608,19 +651,22 @@ class RoleInfo {
     formationspineskeletondata(t) {
         var i = this.J7.__offset(this.z7, 140),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     formationspineatlas(t) {
         var i = this.J7.__offset(this.z7, 142),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetSpilovercompensateAt(t, i) {
         return this.spilovercompensate(t)
     }
     spilovercompensate(t, i) {
         var s = this.J7.__offset(this.z7, 144);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     spilovercompensateLength() {
         var t = this.J7.__offset(this.z7, 144);

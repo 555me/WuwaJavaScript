@@ -15,23 +15,32 @@ const UE = require("ue"),
     LguiUtil_1 = require("../Util/LguiUtil");
 class CommonCurrencyItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ItemId = 0, this.SkipAutoAddEvent = !1, this._Y_ = void 0, this.STt = void 0, this.cX_ = void 0, this.ije = () => {
-            var e;
-            this.STt?.(), this._Y_?.(this.ItemId), this.ItemId !== ItemDefines_1.EItemId.PayGold && this.ItemId !== ItemDefines_1.EItemId.BlackCard && this.ItemId !== ItemDefines_1.GACHAITEM || ((e = new LogReportDefine_1.OnClickAddCurrencyLogEvent).i_id = this.ItemId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
-        }, this.yTt = () => {
-            this.cX_ && !this.cX_(this.ItemId) || ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ItemId)
-        }, this.ITt = () => {
-            this.RefreshCountText()
-        }, this.TTt = e => {
-            for (const t of e)
-                if (this.ItemId === t.s5n) return void this.RefreshCountText()
-        }, this.LTt = e => {
-            e.includes(this.ItemId) && this.RefreshCountText()
-        }, this.DTt = (e, t, i) => {
-            this.ItemId === e.s5n && this.RefreshCountText()
-        }, this.RTt = e => {
-            e === ConfigManager_1.ConfigManager.GachaConfig.PrimaryCurrency() ? ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewToRecharge() : e === ConfigManager_1.ConfigManager.GachaConfig.SecondCurrency() && ControllerHolder_1.ControllerHolder.ItemExchangeController.OpenExchangeViewByItemId(e)
-        }
+        super(...arguments), this.ItemId = 0, this.SkipAutoAddEvent = !1, this._Y_ = void 0, this.STt = void 0,
+            this.cX_ = void 0, this.ije = () => {
+                var e;
+                this.STt?.(), this._Y_?.(this.ItemId), this.ItemId !== ItemDefines_1.EItemId.PayGold && this
+                    .ItemId !== ItemDefines_1.EItemId.BlackCard && this.ItemId !== ItemDefines_1.GACHAITEM || ((
+                            e = new LogReportDefine_1.OnClickAddCurrencyLogEvent)
+                        .i_id = this.ItemId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(
+                            e))
+            }, this.yTt = () => {
+                this.cX_ && !this.cX_(this.ItemId) || ControllerHolder_1.ControllerHolder.ItemController
+                    .OpenItemTipsByItemId(this.ItemId)
+            }, this.ITt = () => {
+                this.RefreshCountText()
+            }, this.TTt = e => {
+                for (const t of e)
+                    if (this.ItemId === t.s5n) return void this.RefreshCountText()
+            }, this.LTt = e => {
+                e.includes(this.ItemId) && this.RefreshCountText()
+            }, this.DTt = (e, t, i) => {
+                this.ItemId === e.s5n && this.RefreshCountText()
+            }, this.RTt = e => {
+                e === ConfigManager_1.ConfigManager.GachaConfig.PrimaryCurrency() ? ControllerHolder_1
+                    .ControllerHolder.PayShopController.OpenPayShopViewToRecharge() : e === ConfigManager_1
+                    .ConfigManager.GachaConfig.SecondCurrency() && ControllerHolder_1.ControllerHolder
+                    .ItemExchangeController.OpenExchangeViewByItemId(e)
+            }
     }
     set ButtonFunction(e) {
         e !== this._Y_ && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 34, "Test"), this._Y_ = e
@@ -59,10 +68,18 @@ class CommonCurrencyItem extends UiPanelBase_1.UiPanelBase {
         this.SkipAutoAddEvent || this.RemoveEventListener()
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PayShopGoodsBuy, this.ITt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange, this.ITt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveCommonItem, this.LTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountRefresh, this.DTt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PayShopGoodsBuy, this.ITt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange, this.ITt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.OnRemoveCommonItem, this.LTt), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnCommonItemCountRefresh, this.DTt)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PayShopGoodsBuy, this.ITt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange, this.ITt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveCommonItem, this.LTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountRefresh, this.DTt)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PayShopGoodsBuy, this.ITt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange, this.ITt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList, this.TTt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnRemoveCommonItem, this.LTt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountRefresh, this.DTt)
     }
     UTt() {
         const e = this.GetTexture(0);
@@ -72,7 +89,8 @@ class CommonCurrencyItem extends UiPanelBase_1.UiPanelBase {
     }
     ATt() {
         var e = this.GetUiTextureTransitionComponent(4);
-        e && e.SetAllStateTexture(this.GetTexture(0).GetTexture())
+        e && e.SetAllStateTexture(this.GetTexture(0)
+            .GetTexture())
     }
     RefreshTemp(e, t) {
         this.ShowWithoutText(e), this.RefreshCountText(t)
@@ -92,7 +110,8 @@ class CommonCurrencyItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, ...t)
     }
     SetCount(e) {
-        this.GetText(1).SetText(e.toString())
+        this.GetText(1)
+            .SetText(e.toString())
     }
     SetButtonFunction(e) {
         this.ButtonFunction = e
@@ -104,10 +123,12 @@ class CommonCurrencyItem extends UiPanelBase_1.UiPanelBase {
         this.cX_ = e
     }
     SetButtonActive(e) {
-        this.GetButton(2).RootUIComp.SetUIActive(e)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(e)
     }
     RefreshMaxItem(e) {
-        this.GetItem(8).SetUIActive(e)
+        this.GetItem(8)
+            .SetUIActive(e)
     }
     SetToPayShopFunction() {
         this.ButtonFunction = this.RTt

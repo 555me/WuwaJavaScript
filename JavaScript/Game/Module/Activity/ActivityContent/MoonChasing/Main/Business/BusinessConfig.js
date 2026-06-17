@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.BusinessConfig = void 0;
 const CommonParamById_1 = require("../../../../../../../Core/Define/ConfigCommon/CommonParamById"),
     CharacterById_1 = require("../../../../../../../Core/Define/ConfigQuery/CharacterById"),
-    EntrustFinishDialogByEntrustIdAndLevel_1 = require("../../../../../../../Core/Define/ConfigQuery/EntrustFinishDialogByEntrustIdAndLevel"),
+    EntrustFinishDialogByEntrustIdAndLevel_1 = require(
+        "../../../../../../../Core/Define/ConfigQuery/EntrustFinishDialogByEntrustIdAndLevel"),
     EntrustRoleAll_1 = require("../../../../../../../Core/Define/ConfigQuery/EntrustRoleAll"),
     EntrustRoleById_1 = require("../../../../../../../Core/Define/ConfigQuery/EntrustRoleById"),
     EntrustTypeById_1 = require("../../../../../../../Core/Define/ConfigQuery/EntrustTypeById"),
@@ -13,7 +14,8 @@ const CommonParamById_1 = require("../../../../../../../Core/Define/ConfigCommon
     RoleDevelopCurveByGroupId_1 = require("../../../../../../../Core/Define/ConfigQuery/RoleDevelopCurveByGroupId"),
     RoleDevelopTypeById_1 = require("../../../../../../../Core/Define/ConfigQuery/RoleDevelopTypeById"),
     TrackMoonEntrustById_1 = require("../../../../../../../Core/Define/ConfigQuery/TrackMoonEntrustById"),
-    TrainRoleDialogByRoleIdAndTrainType_1 = require("../../../../../../../Core/Define/ConfigQuery/TrainRoleDialogByRoleIdAndTrainType"),
+    TrainRoleDialogByRoleIdAndTrainType_1 = require(
+        "../../../../../../../Core/Define/ConfigQuery/TrainRoleDialogByRoleIdAndTrainType"),
     ConfigBase_1 = require("../../../../../../../Core/Framework/ConfigBase");
 class BusinessConfig extends ConfigBase_1.ConfigBase {
     GetDelegationConfig(e) {
@@ -38,7 +40,8 @@ class BusinessConfig extends ConfigBase_1.ConfigBase {
         return RoleDevelopCurveByGroupId_1.configRoleDevelopCurveByGroupId.GetConfigList(e)
     }
     GetEntrustFinishDialogByIdAndLevel(e, r) {
-        return EntrustFinishDialogByEntrustIdAndLevel_1.configEntrustFinishDialogByEntrustIdAndLevel.GetConfig(e, r)
+        return EntrustFinishDialogByEntrustIdAndLevel_1.configEntrustFinishDialogByEntrustIdAndLevel.GetConfig(
+            e, r)
     }
     GetEntrustTypeById(e) {
         return EntrustTypeById_1.configEntrustTypeById.GetConfig(e)

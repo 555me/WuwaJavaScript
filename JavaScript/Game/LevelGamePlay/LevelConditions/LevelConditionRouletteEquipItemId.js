@@ -6,7 +6,8 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionRouletteEquipItemId extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, r) {
-        return !!e.LimitParams && void 0 !== (e = Number(e.LimitParams.get("ItemId"))) && ModelManager_1.ModelManager.RouletteModel.CurrentEquipItemId === e
+        return !!e.LimitParams && void 0 !== (e = Number(e.LimitParams.get("ItemId"))) && ModelManager_1
+            .ModelManager.RouletteModel.CurrentEquipItemId === e
     }
 }
 exports.LevelConditionRouletteEquipItemId = LevelConditionRouletteEquipItemId;

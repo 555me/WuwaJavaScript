@@ -11,10 +11,13 @@ class HideWorldMonsterAndMonsterTreasureGroup {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsHideWorldMonsterAndMonsterTreasureGroup(e, r) {
-        return (r || new HideWorldMonsterAndMonsterTreasureGroup).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new HideWorldMonsterAndMonsterTreasureGroup)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsHideWorldMonsterAndMonsterTreasureGroup(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new HideWorldMonsterAndMonsterTreasureGroup).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r ||
+                new HideWorldMonsterAndMonsterTreasureGroup)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class HideWorldMonsterAndMonsterTreasureGroup {
     }
     hideRangeEntitiesArray() {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + e), this.bb.__vector_len(this.bb_pos + e)) : void 0
+        return e ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + e), this.bb.__vector_len(this.bb_pos + e)) : void 0
     }
     static startHideWorldMonsterAndMonsterTreasureGroup(e) {
         e.startObject(2)
@@ -53,7 +58,10 @@ class HideWorldMonsterAndMonsterTreasureGroup {
         return e.endObject()
     }
     static createHideWorldMonsterAndMonsterTreasureGroup(e, r, t) {
-        return HideWorldMonsterAndMonsterTreasureGroup.startHideWorldMonsterAndMonsterTreasureGroup(e), HideWorldMonsterAndMonsterTreasureGroup.addType(e, r), HideWorldMonsterAndMonsterTreasureGroup.addHideRangeEntities(e, t), HideWorldMonsterAndMonsterTreasureGroup.endHideWorldMonsterAndMonsterTreasureGroup(e)
+        return HideWorldMonsterAndMonsterTreasureGroup.startHideWorldMonsterAndMonsterTreasureGroup(e),
+            HideWorldMonsterAndMonsterTreasureGroup.addType(e, r), HideWorldMonsterAndMonsterTreasureGroup
+            .addHideRangeEntities(e, t), HideWorldMonsterAndMonsterTreasureGroup
+            .endHideWorldMonsterAndMonsterTreasureGroup(e)
     }
 }
 exports.HideWorldMonsterAndMonsterTreasureGroup = HideWorldMonsterAndMonsterTreasureGroup;

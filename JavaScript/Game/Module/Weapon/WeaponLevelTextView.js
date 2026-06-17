@@ -13,7 +13,9 @@ class WeaponLevelTextView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(0).SetUIActive(!0), this.GetText(1).SetUIActive(!0)
+        this.GetText(0)
+            .SetUIActive(!0), this.GetText(1)
+            .SetUIActive(!0)
     }
     SetCurrentLevelText(e) {
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "WeaponLevelUpLevelText", e)

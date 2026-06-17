@@ -25,7 +25,9 @@ class TrapDefenseBuildingGangsInfoView extends UiViewBase_1.UiViewBase {
     OnStart() {
         var e = this.OpenParam,
             e = ModelManager_1.ModelManager.TrapDefenseModel.RougeModeData.BdDataMap.get(e);
-        e && (this.SetTextureByPath(e.Config.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Config.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Config.Desc))
+        e && (this.SetTextureByPath(e.Config.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(2), e.Config.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Config
+            .Desc))
     }
 }
 exports.TrapDefenseBuildingGangsInfoView = TrapDefenseBuildingGangsInfoView;

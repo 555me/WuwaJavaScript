@@ -30,7 +30,8 @@ class ProgressControlHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         var e = this.GetSprite(0),
             s = this.GetText(1),
             a = e.GetStretchLeft(),
-            i = e.GetParentAsUIItem().GetWidth(),
+            i = e.GetParentAsUIItem()
+            .GetWidth(),
             r = (this.Wlt = i - 2 * a, e.SetUIActive(!0), s.SetUIActive(!0), t.GetProgressControlData());
         switch (r.ProgressCtrlType) {
             case "CaptureStrategicPoint":
@@ -40,12 +41,15 @@ class ProgressControlHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         }
     }
     BindCallback() {
-        super.BindCallback(), this.HeadStateData.BindOnProgressControlDataChange(this.OnProgressControlDataChange)
+        super.BindCallback(), this.HeadStateData.BindOnProgressControlDataChange(this
+            .OnProgressControlDataChange)
     }
     x_t(t) {
         var e = MathUtils_1.MathUtils.Clamp(t, 0, 1) * this.Wlt,
-            e = (this.GetSprite(0).SetWidth(e), Math.round(MathUtils_1.MathUtils.RangeClamp(t, 0, 1, 0, 100)));
-        this.GetText(1).SetText(e + "%")
+            e = (this.GetSprite(0)
+                .SetWidth(e), Math.round(MathUtils_1.MathUtils.RangeClamp(t, 0, 1, 0, 100)));
+        this.GetText(1)
+            .SetText(e + "%")
     }
 }
 exports.ProgressControlHeadState = ProgressControlHeadState;

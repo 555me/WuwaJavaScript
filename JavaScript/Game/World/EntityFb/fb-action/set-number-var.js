@@ -12,10 +12,12 @@ class SetNumberVar {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetNumberVar(t, e) {
-        return (e || new SetNumberVar).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetNumberVar)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetNumberVar(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetNumberVar).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetNumberVar)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     name(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class SetNumberVar {
         return t.endObject()
     }
     static createSetNumberVar(t, e, r, a) {
-        return SetNumberVar.startSetNumberVar(t), SetNumberVar.addName(t, e), SetNumberVar.addValueType(t, r), SetNumberVar.addValue(t, a), SetNumberVar.endSetNumberVar(t)
+        return SetNumberVar.startSetNumberVar(t), SetNumberVar.addName(t, e), SetNumberVar.addValueType(t, r),
+            SetNumberVar.addValue(t, a), SetNumberVar.endSetNumberVar(t)
     }
 }
 exports.SetNumberVar = SetNumberVar;

@@ -7,7 +7,8 @@ class WeaponVisibleTagHelper {
     constructor() {
         this.cer = 0, this.mer = (i, s) => {
             var t = this.cer;
-            s ? this.cer++ : this.cer--, 0 === t && 0 < this.cer ? this.der(!0, this.Owner) : 0 < t && 0 === this.cer && this.der(!1, this.Owner)
+            s ? this.cer++ : this.cer--, 0 === t && 0 < this.cer ? this.der(!0, this.Owner) : 0 < t && 0 ===
+                this.cer && this.der(!1, this.Owner)
         }, this.Tags = [], this.TagComp = void 0, this.Cer = new Array, this.der = void 0, this.Owner = void 0
     }
     Init(i, s, t, h) {
@@ -17,7 +18,8 @@ class WeaponVisibleTagHelper {
                 var o;
                 "" !== e && (o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e), this.Tags.push(o))
             }
-            for (const a of this.Tags) s.HasTag(a) && this.cer++, this.Cer.push(s.ListenForTagAddOrRemove(a, this.mer));
+            for (const a of this.Tags) s.HasTag(a) && this.cer++, this.Cer.push(s.ListenForTagAddOrRemove(a, this
+                .mer));
             0 < this.cer && this.der(!0, this.Owner)
         }
     }

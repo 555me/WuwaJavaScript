@@ -12,10 +12,12 @@ class EffectAreaComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEffectAreaComponent(t, e) {
-        return (e || new EffectAreaComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EffectAreaComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEffectAreaComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EffectAreaComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EffectAreaComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class EffectAreaComponent {
         return t.endObject()
     }
     static createEffectAreaComponent(t, e, n, f) {
-        return EffectAreaComponent.startEffectAreaComponent(t), EffectAreaComponent.addDisabled(t, e), EffectAreaComponent.addConfigType(t, n), EffectAreaComponent.addConfig(t, f), EffectAreaComponent.endEffectAreaComponent(t)
+        return EffectAreaComponent.startEffectAreaComponent(t), EffectAreaComponent.addDisabled(t, e),
+            EffectAreaComponent.addConfigType(t, n), EffectAreaComponent.addConfig(t, f), EffectAreaComponent
+            .endEffectAreaComponent(t)
     }
 }
 exports.EffectAreaComponent = EffectAreaComponent;

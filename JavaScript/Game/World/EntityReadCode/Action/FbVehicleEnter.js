@@ -12,7 +12,11 @@ class FbVehicleEnter {
     }
     get EnteringTarget() {
         var e, t;
-        return !this.sMh && (this.sMh = !0, e = this.FbDataInternal.enteringTargetType(), t = UnionVehicleEnteringTargetHelper_1.UnionVehicleEnteringTargetHelper.GetUnionVehicleEnteringTargetObject(e)) && (this.aMh = UnionVehicleEnteringTargetHelper_1.UnionVehicleEnteringTargetHelper.ReadUnionVehicleEnteringTarget(e, this.FbDataInternal.enteringTarget(t))), this.aMh
+        return !this.sMh && (this.sMh = !0, e = this.FbDataInternal.enteringTargetType(), t =
+            UnionVehicleEnteringTargetHelper_1.UnionVehicleEnteringTargetHelper
+            .GetUnionVehicleEnteringTargetObject(e)) && (this.aMh = UnionVehicleEnteringTargetHelper_1
+            .UnionVehicleEnteringTargetHelper.ReadUnionVehicleEnteringTarget(e, this.FbDataInternal
+                .enteringTarget(t))), this.aMh
     }
     get Seat() {
         return this.hMh || (this.hMh = !0, this.lMh = this.FbDataInternal.seat()), this.lMh

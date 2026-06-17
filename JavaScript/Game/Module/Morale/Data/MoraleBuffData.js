@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ModelManager_1 = require("../../../Manager/ModelManager");
 class MoraleBuffData {
     constructor(t) {
-        this.Id = 0, this.Config = void 0, this.IsSelect = !1, this.StartStageLv = 0, this.EndStageLv = 0, this.Index = 0, this.Id = t.Id, this.Config = t
+        this.Id = 0, this.Config = void 0, this.IsSelect = !1, this.StartStageLv = 0, this.EndStageLv = 0, this
+            .Index = 0, this.Id = t.Id, this.Config = t
     }
     static Create(t) {
         t = new MoraleBuffData(t);

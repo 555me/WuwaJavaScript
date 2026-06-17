@@ -11,10 +11,12 @@ class ToggleScanSplineEffect {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsToggleScanSplineEffect(e, t) {
-        return (t || new ToggleScanSplineEffect).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ToggleScanSplineEffect)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsToggleScanSplineEffect(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ToggleScanSplineEffect).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ToggleScanSplineEffect)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ToggleScanSplineEffect {
         return e.endObject()
     }
     static createToggleScanSplineEffect(e, t) {
-        return ToggleScanSplineEffect.startToggleScanSplineEffect(e), ToggleScanSplineEffect.addType(e, t), ToggleScanSplineEffect.endToggleScanSplineEffect(e)
+        return ToggleScanSplineEffect.startToggleScanSplineEffect(e), ToggleScanSplineEffect.addType(e, t),
+            ToggleScanSplineEffect.endToggleScanSplineEffect(e)
     }
 }
 exports.ToggleScanSplineEffect = ToggleScanSplineEffect;

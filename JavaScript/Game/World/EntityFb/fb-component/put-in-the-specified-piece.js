@@ -12,10 +12,12 @@ class PutInTheSpecifiedPiece {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsPutInTheSpecifiedPiece(e, t) {
-        return (t || new PutInTheSpecifiedPiece).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new PutInTheSpecifiedPiece)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPutInTheSpecifiedPiece(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PutInTheSpecifiedPiece).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PutInTheSpecifiedPiece)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class PutInTheSpecifiedPiece {
     }
     matchList(e, t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new jigsaw_piece_match_js_1.JigsawPieceMatch).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
+        return i ? (t || new jigsaw_piece_match_js_1.JigsawPieceMatch)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
     }
     matchListLength() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class PutInTheSpecifiedPiece {
         return e.endObject()
     }
     static createPutInTheSpecifiedPiece(e, t, i) {
-        return PutInTheSpecifiedPiece.startPutInTheSpecifiedPiece(e), PutInTheSpecifiedPiece.addType(e, t), PutInTheSpecifiedPiece.addMatchList(e, i), PutInTheSpecifiedPiece.endPutInTheSpecifiedPiece(e)
+        return PutInTheSpecifiedPiece.startPutInTheSpecifiedPiece(e), PutInTheSpecifiedPiece.addType(e, t),
+            PutInTheSpecifiedPiece.addMatchList(e, i), PutInTheSpecifiedPiece.endPutInTheSpecifiedPiece(e)
     }
 }
 exports.PutInTheSpecifiedPiece = PutInTheSpecifiedPiece;

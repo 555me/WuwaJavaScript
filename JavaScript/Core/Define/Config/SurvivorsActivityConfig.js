@@ -33,10 +33,12 @@ class SurvivorsActivityConfig {
         return GameUtils_1.GameUtils.ConvertToMap(this.tasktypeLength(), this.tasktypeKey, this.tasktypeValue, this)
     }
     tasktypeKey(t) {
-        return this.tasktype(t)?.key()
+        return this.tasktype(t)
+            ?.key()
     }
     tasktypeValue(t) {
-        return this.tasktype(t)?.value()
+        return this.tasktype(t)
+            ?.value()
     }
     get HelpId() {
         return this.helpid()
@@ -48,7 +50,8 @@ class SurvivorsActivityConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSurvivorsActivityConfig(t, i) {
-        return (i || new SurvivorsActivityConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SurvivorsActivityConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -83,7 +86,8 @@ class SurvivorsActivityConfig {
     }
     tasktype(t, i) {
         var e = this.J7.__offset(this.z7, 18);
-        return e ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     tasktypeLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -106,7 +110,9 @@ class SurvivorsActivityConfig {
     }
     areaboundlevelidArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.SurvivorsActivityConfig = SurvivorsActivityConfig;

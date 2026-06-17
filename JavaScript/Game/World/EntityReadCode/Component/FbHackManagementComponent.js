@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbHackManagementComponent = void 0;
 class FbHackManagementComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Hd_ = !1, this.Wd_ = 0, this.O7_ = !1, this.G7_ = 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Hd_ = !1, this.Wd_ = 0, this.O7_ = !1, this
+            .G7_ = 0
     }
     static Create(t) {
         if (t) return new FbHackManagementComponent(t)

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionTargetEntityHelper_1 = require("./UnionTargetEntityHelper");
 class FbListenEntityThroughPortal {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.BJh = !1, this.qJh = void 0, this.kJh = !1, this.GJh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.BJh = !1, this.qJh = void 0, this.kJh = !1,
+            this.GJh = 0
     }
     static Create(t) {
         if (t) return new FbListenEntityThroughPortal(t)
@@ -15,7 +16,9 @@ class FbListenEntityThroughPortal {
     }
     get CheckTarget() {
         var t, i;
-        return !this.BJh && (this.BJh = !0, t = this.FbDataInternal.checkTargetType(), i = UnionTargetEntityHelper_1.UnionTargetEntityHelper.GetUnionTargetEntityObject(t)) && (this.qJh = UnionTargetEntityHelper_1.UnionTargetEntityHelper.ReadUnionTargetEntity(t, this.FbDataInternal.checkTarget(i))), this.qJh
+        return !this.BJh && (this.BJh = !0, t = this.FbDataInternal.checkTargetType(), i = UnionTargetEntityHelper_1
+            .UnionTargetEntityHelper.GetUnionTargetEntityObject(t)) && (this.qJh = UnionTargetEntityHelper_1
+            .UnionTargetEntityHelper.ReadUnionTargetEntity(t, this.FbDataInternal.checkTarget(i))), this.qJh
     }
     get PortalEntityId() {
         return this.kJh || (this.kJh = !0, this.GJh = this.FbDataInternal.portalEntityId()), this.GJh

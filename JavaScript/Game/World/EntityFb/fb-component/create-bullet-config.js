@@ -11,10 +11,12 @@ class CreateBulletConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCreateBulletConfig(t, e) {
-        return (e || new CreateBulletConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CreateBulletConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCreateBulletConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CreateBulletConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CreateBulletConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     bulletId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CreateBulletConfig {
         return t.endObject()
     }
     static createCreateBulletConfig(t, e, i) {
-        return CreateBulletConfig.startCreateBulletConfig(t), CreateBulletConfig.addBulletId(t, e), CreateBulletConfig.addDelay(t, i), CreateBulletConfig.endCreateBulletConfig(t)
+        return CreateBulletConfig.startCreateBulletConfig(t), CreateBulletConfig.addBulletId(t, e),
+            CreateBulletConfig.addDelay(t, i), CreateBulletConfig.endCreateBulletConfig(t)
     }
 }
 exports.CreateBulletConfig = CreateBulletConfig;

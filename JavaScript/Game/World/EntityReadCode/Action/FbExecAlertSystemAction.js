@@ -12,7 +12,10 @@ class FbExecAlertSystemAction {
     }
     get Option() {
         var t, e;
-        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), e = UnionAlertSystemOptionHelper_1.UnionAlertSystemOptionHelper.GetUnionAlertSystemOptionObject(t)) && (this.Hye = UnionAlertSystemOptionHelper_1.UnionAlertSystemOptionHelper.ReadUnionAlertSystemOption(t, this.FbDataInternal.option(e))), this.Hye
+        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), e = UnionAlertSystemOptionHelper_1
+            .UnionAlertSystemOptionHelper.GetUnionAlertSystemOptionObject(t)) && (this.Hye =
+            UnionAlertSystemOptionHelper_1.UnionAlertSystemOptionHelper.ReadUnionAlertSystemOption(t, this
+                .FbDataInternal.option(e))), this.Hye
     }
 }
 exports.FbExecAlertSystemAction = FbExecAlertSystemAction;

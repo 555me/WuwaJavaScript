@@ -13,9 +13,11 @@ const ue_1 = require("ue"),
 class InstanceDungeonCostItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Uth = void 0, this.A6e = () => {
-            this.Uth && this.Uth.Item[0]?.ItemId === ItemDefines_1.EItemId.Power && this.RefreshItem(this.Uth.Item)
+            this.Uth && this.Uth.Item[0]?.ItemId === ItemDefines_1.EItemId.Power && this.RefreshItem(this
+                .Uth.Item)
         }, this.Nli = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(ExchangeRewardModel_1.POWER_DISCOUNT_HELP_ID)
+            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(ExchangeRewardModel_1
+                .POWER_DISCOUNT_HELP_ID)
         }
     }
     OnRegisterComponent() {
@@ -29,7 +31,10 @@ class InstanceDungeonCostItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(3)?.SetUIActive(!1), this.GetButton(2)?.RootUIComp.SetUIActive(!1), this.Uth && this.RefreshItem(this.Uth.Item), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPowerChanged, this.A6e)
+        this.GetItem(3)
+            ?.SetUIActive(!1), this.GetButton(2)
+            ?.RootUIComp.SetUIActive(!1), this.Uth && this.RefreshItem(this.Uth.Item), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.OnPowerChanged, this.A6e)
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPowerChanged, this.A6e)
@@ -38,7 +43,10 @@ class InstanceDungeonCostItem extends UiPanelBase_1.UiPanelBase {
         var t, s;
         this.Uth = {
             Item: e
-        }, this.InAsyncLoading() || (t = e[0]?.ItemId === ItemDefines_1.EItemId.Power && !ModelManager_1.ModelManager.PowerModel.IsPowerEnough(e[1]), (s = this.GetText(1))?.SetText("x" + e[1]), s?.SetChangeColor(t, s.changeColor), this.SetItemIcon(this.GetTexture(0), e[0]?.ItemId))
+        }, this.InAsyncLoading() || (t = e[0]?.ItemId === ItemDefines_1.EItemId.Power && !ModelManager_1
+            .ModelManager.PowerModel.IsPowerEnough(e[1]), (s = this.GetText(1))
+            ?.SetText("x" + e[1]), s?.SetChangeColor(t, s.changeColor), this.SetItemIcon(this.GetTexture(0),
+                e[0]?.ItemId))
     }
 }
 exports.InstanceDungeonCostItem = InstanceDungeonCostItem;

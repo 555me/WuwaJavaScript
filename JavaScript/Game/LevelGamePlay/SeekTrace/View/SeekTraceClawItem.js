@@ -26,7 +26,9 @@ class SeekTraceClawItem extends UiPanelBase_1.UiPanelBase {
             case IAction_1.ETraceTracingImageType.Type2:
                 e = "TraceClawType2Icon", a = "TraceClawType2Bg"
         }
-        this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.GetTexture(2)), this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(a), this.GetTexture(3))
+        this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this
+            .GetTexture(2)), this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig
+            .GetResourcePath(a), this.GetTexture(3))
     }
 }
 exports.SeekTraceClawItem = SeekTraceClawItem;

@@ -23,7 +23,8 @@ class KurotatoSpawn {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsKurotatoSpawn(t, s) {
-        return (s || new KurotatoSpawn).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new KurotatoSpawn)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -42,7 +43,9 @@ class KurotatoSpawn {
     }
     monsteridsArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWaypointidsAt(t) {
         return this.waypointids(t)
@@ -57,7 +60,9 @@ class KurotatoSpawn {
     }
     waypointidsArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWaypointloopAt(t) {
         return this.waypointloop(t)
@@ -72,7 +77,9 @@ class KurotatoSpawn {
     }
     waypointloopArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int8Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int8Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.KurotatoSpawn = KurotatoSpawn;

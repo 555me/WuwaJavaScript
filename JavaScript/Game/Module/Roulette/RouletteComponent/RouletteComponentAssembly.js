@@ -18,10 +18,12 @@ class RouletteComponentAssembly extends RouletteComponent_1.RouletteComponentBas
         this.IsEmptyChoose = !1
     }
     JudgeGridStateByData(t, e) {
-        return void 0 !== t && 0 !== t ? void 0 !== (e = RouletteGridForbiddenSettings_1.RouletteGridForbiddenSettings.CheckGridSpecialState(0, e, t)) ? e : 1 : 2
+        return void 0 !== t && 0 !== t ? void 0 !== (e = RouletteGridForbiddenSettings_1
+            .RouletteGridForbiddenSettings.CheckGridSpecialState(0, e, t)) ? e : 1 : 2
     }
     SetCurrentToggleState(t) {
-        this.GetCurrentGrid()?.SetGridToggleNavigation(t)
+        this.GetCurrentGrid()
+            ?.SetGridToggleNavigation(t)
     }
     InitGridEvent(t) {
         super.InitGridEvent(t), t.SetGridToggleChangeEvent()
@@ -44,7 +46,8 @@ class RouletteComponentAssembly extends RouletteComponent_1.RouletteComponentBas
         this.CurrentGridIndex = t.GridIndex, this.RefreshRouletteComponent()
     }
     RefreshCurrentGridData(t) {
-        this.GridDataDecorator(t), this.GetCurrentGrid()?.RefreshGrid(t), this.RefreshRouletteComponent()
+        this.GridDataDecorator(t), this.GetCurrentGrid()
+            ?.RefreshGrid(t), this.RefreshRouletteComponent()
     }
     DeactivateGridToggleChangeEvent() {
         for (const t of this.RouletteGridList) t.RemoveGridToggleChangeEvent()

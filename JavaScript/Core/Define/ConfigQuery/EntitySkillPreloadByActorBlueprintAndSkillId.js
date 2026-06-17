@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configEntitySkillPreloadByActo
     CONFIG_STAT_PREFIX = "configEntitySkillPreloadByActorBlueprintAndSkillId.GetConfig(";
 exports.configEntitySkillPreloadByActorBlueprintAndSkillId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, i, t = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,20 @@ exports.configEntitySkillPreloadByActorBlueprintAndSkillId = {
             if (t) {
                 var e = KEY_PREFIX + `#${o}#${i})`;
                 const r = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (r) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                if (r) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), r
             }
-            if (l = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, i, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["ActorBlueprint", o], ["SkillId", i])) {
+            if (l = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, i, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["ActorBlueprint", o], ["SkillId", i])) {
                 e = void 0;
-                if ([l, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActorBlueprint", o], ["SkillId", i]), l) {
-                    const r = EntitySkillPreload_1.EntitySkillPreload.getRootAsEntitySkillPreload(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return t && (l = KEY_PREFIX + `#${o}#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(l, r)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                if ([l, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActorBlueprint",
+                        o], ["SkillId", i]), l) {
+                    const r = EntitySkillPreload_1.EntitySkillPreload.getRootAsEntitySkillPreload(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
+                    return t && (l = KEY_PREFIX + `#${o}#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(l, r)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

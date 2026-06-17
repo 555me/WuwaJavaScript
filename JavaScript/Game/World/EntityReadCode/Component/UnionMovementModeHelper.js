@@ -9,7 +9,8 @@ class UnionMovementModeHelper {
         if (e === fb_component_1.UnionMovementMode.SplineMove) return new fb_component_1.SplineMove
     }
     static ReadUnionMovementMode(e, o) {
-        return void 0 !== o && e === fb_component_1.UnionMovementMode.SplineMove ? FbSplineMove_1.FbSplineMove.Create(o) : void 0
+        return void 0 !== o && e === fb_component_1.UnionMovementMode.SplineMove ? FbSplineMove_1.FbSplineMove
+            .Create(o) : void 0
     }
 }
 exports.UnionMovementModeHelper = UnionMovementModeHelper;

@@ -6,14 +6,17 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class TrapDefenseBdBuffData {
     constructor(t) {
-        this.Id = 0, this.Level = 1, this.Config = void 0, this.BdBuffConfig = void 0, this.IsShowStrengthen = !1, this.IsActive = !1, this.IsUnlock = !1, this.MaxLevel = 1, this.Id = t
+        this.Id = 0, this.Level = 1, this.Config = void 0, this.BdBuffConfig = void 0, this.IsShowStrengthen = !1,
+            this.IsActive = !1, this.IsUnlock = !1, this.MaxLevel = 1, this.Id = t
     }
     static Create(t) {
         var e = new TrapDefenseBdBuffData(t.Id);
         return e.AU(t), e
     }
     AU(t) {
-        this.Config = t, this.MaxLevel = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBdBuffListByGroupId(t.Id).length, this.qVu()
+        this.Config = t, this.MaxLevel = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBdBuffListByGroupId(t
+                .Id)
+            .length, this.qVu()
     }
     qVu() {
         var t = this.Level,
@@ -50,7 +53,8 @@ class TrapDefenseBdBuffData {
         this.IsShowStrengthen = t
     }
     GetStrengthenConfig() {
-        return !this.IsStrengthenFinish() && this.IsCanStrengthen() && ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBdBuffByLevelAndGroup(this.Level + 1, this.Config.Id) || this.BdBuffConfig
+        return !this.IsStrengthenFinish() && this.IsCanStrengthen() && ConfigManager_1.ConfigManager
+            .TrapDefenseConfig.GetBdBuffByLevelAndGroup(this.Level + 1, this.Config.Id) || this.BdBuffConfig
     }
     GetStrengthenBeforeConfig() {
         if (this.IsStrengthenFinish()) {
@@ -60,7 +64,8 @@ class TrapDefenseBdBuffData {
         return this.BdBuffConfig
     }
     GetShowBdBuffConfig(t) {
-        return t ? this.BdBuffConfig : this.IsShowStrengthen ? this.GetStrengthenConfig() : this.GetStrengthenBeforeConfig()
+        return t ? this.BdBuffConfig : this.IsShowStrengthen ? this.GetStrengthenConfig() : this
+            .GetStrengthenBeforeConfig()
     }
     IsCanSwitchStrengthen(t) {
         return !t && !!this.IsCanStrengthen() && this.IsUnlock
@@ -71,7 +76,8 @@ class TrapDefenseBdBuffData {
     GetShowActorLabelStr() {
         var t = this.Id,
             e = this.Config.Quality;
-        return `BdBuff_${t}_Bid-${this.BdBuffConfig.Id}_Quality-${e}_Lv-${this.BdBuffConfig.Level}_Active-${this.IsActive}_Unlock-${this.IsUnlock}_MaxLv-` + this.MaxLevel
+        return `BdBuff_${t}_Bid-${this.BdBuffConfig.Id}_Quality-${e}_Lv-${this.BdBuffConfig.Level}_Active-${this.IsActive}_Unlock-${this.IsUnlock}_MaxLv-` +
+            this.MaxLevel
     }
 }
 exports.TrapDefenseBdBuffData = TrapDefenseBdBuffData;

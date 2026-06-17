@@ -16,14 +16,19 @@ const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTex
     QuestController_1 = require("../../../QuestNew/Controller/QuestController");
 class RhythmShipModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ActivityId = 0, this.RhythmShipLevelId = 0, this.RhythmShipSubLevelId = 0, this.RhythmShipLevelRole = 0, this.LocalCalibrationValue = 0, this.LevelSubLevelInfoMap = new Map, this.MainLineSubLevelInfoMap = new Map, this.OpenKeyHelpView = () => {
-            UiManager_1.UiManager.OpenView("RhythmShipSetTipsView")
-        }
+        super(...arguments), this.ActivityId = 0, this.RhythmShipLevelId = 0, this.RhythmShipSubLevelId = 0,
+            this.RhythmShipLevelRole = 0, this.LocalCalibrationValue = 0, this.LevelSubLevelInfoMap = new Map,
+            this.MainLineSubLevelInfoMap = new Map, this.OpenKeyHelpView = () => {
+                UiManager_1.UiManager.OpenView("RhythmShipSetTipsView")
+            }
     }
     OnInit() {
-        for (const r of [...ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetIdListByType(2, 0)])
-            for (const t of ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelIdListByPlanet(r)) {
-                var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelIdByLevelId(t) ?? [];
+        for (const r of [...ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetIdListByType(2,
+                0)])
+            for (const t of ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelIdListByPlanet(
+                r)) {
+                var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelIdByLevelId(t) ??
+            [];
                 this.LevelSubLevelInfoMap.set(t, e)
             }
         return !0
@@ -33,7 +38,8 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
         if (e) return e
     }
     InitLocalCalibrationValue() {
-        this.LocalCalibrationValue = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RhythmShipLocalCalibrationValue, 0) ?? 0
+        this.LocalCalibrationValue = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.RhythmShipLocalCalibrationValue, 0) ?? 0
     }
     InitMainLinePlanetInfo(e) {
         for (const r of e.WZg)
@@ -51,7 +57,8 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
     }
     GetPlanetLevelUnlock(e) {
         var r;
-        return 0 === this.GetPlanetActivityId(e) || !!(r = this.ActivityData) && (!(r = r.PlanetOpenTime.get(e)) || TimeUtil_1.TimeUtil.GetServerTime() >= r)
+        return 0 === this.GetPlanetActivityId(e) || !!(r = this.ActivityData) && (!(r = r.PlanetOpenTime.get(
+            e)) || TimeUtil_1.TimeUtil.GetServerTime() >= r)
     }
     GetSubLevelIsUnlock(e) {
         e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(e);
@@ -59,7 +66,9 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
             var r, t, e = e.PreLevel;
             if (!e || e.size <= 0) return !0;
             for ([r, t] of e) {
-                var o = this.GetSubLevelInfoMapBySubLevelId(r)?.get(r)?.XZg ?? Protocol_1.Aki.Protocol.leC.Proto_Undefined;
+                var o = this.GetSubLevelInfoMapBySubLevelId(r)
+                    ?.get(r)
+                    ?.XZg ?? Protocol_1.Aki.Protocol.leC.Proto_Undefined;
                 if (o && o <= t) return !0
             }
         }
@@ -133,7 +142,8 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
         if (!t) return "";
         let o = 0,
             a = 0;
-        for ([, r] of e === Protocol_1.Aki.Protocol._eC.Proto_Resident ? t.TaskInfoMap : t.LimitTaskInfoMap) r.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken && o++, a++;
+        for ([, r] of e === Protocol_1.Aki.Protocol._eC.Proto_Resident ? t.TaskInfoMap : t.LimitTaskInfoMap) r
+            .H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken && o++, a++;
         return o + "/" + a
     }
     GetCanTaskGetReward(e) {
@@ -143,10 +153,12 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
     GetCanTaskTabGetReward(e, r) {
         var t = this.ActivityData;
         if (t) {
-            var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskTabByTabIdAndActivityId(e, t.Id),
+            var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskTabByTabIdAndActivityId(e, t
+                    .Id),
                 o = r === Protocol_1.Aki.Protocol._eC.Proto_Resident ? t.TaskInfoMap : t.LimitTaskInfoMap;
             for (const a of e)
-                if (o.get(a)?.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish) return !0
+                if (o.get(a)
+                    ?.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish) return !0
         }
         return !1
     }
@@ -162,14 +174,18 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
     }
     GetSubLevelRedDotActive(e) {
         var r;
-        return !(!this.GetSubLevelActivityId(e) || !(r = this.ActivityData) || r.RedDotInfo?.ieC.includes(e) || !(this.GetSubLevelIsUnlock(e) && (r = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(e)) && (e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(r.LevelId)) && this.GetPlanetLevelUnlock(e.Planet)))
+        return !(!this.GetSubLevelActivityId(e) || !(r = this.ActivityData) || r.RedDotInfo?.ieC.includes(e) ||
+            !(this.GetSubLevelIsUnlock(e) && (r = ConfigManager_1.ConfigManager.RhythmShipConfig
+                .GetRhythmShipSubLevelById(e)) && (e = ConfigManager_1.ConfigManager.RhythmShipConfig
+                .GetRhythmShipLevelById(r.LevelId)) && this.GetPlanetLevelUnlock(e.Planet)))
     }
     GetPlanetRedDotActive(e) {
         if (this.GetPlanetActivityId(e)) {
             var r = this.ActivityData;
             if (r)
                 if (this.GetPlanetLevelUnlock(e))
-                    for (const t of ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelIdListByPlanet(e))
+                    for (const t of ConfigManager_1.ConfigManager.RhythmShipConfig
+                            .GetRhythmShipLevelIdListByPlanet(e))
                         if (this.GetLevelRedDotActive(t)) return !0
         }
         return !1
@@ -196,30 +212,37 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
     }
     GetLevelLockTips(e) {
         e = this.LevelSubLevelInfoMap.get(e);
-        if (e && !(e.length <= 0)) return ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(e[0])?.LockTips
+        if (e && !(e.length <= 0)) return ConfigManager_1.ConfigManager.RhythmShipConfig
+            .GetRhythmShipSubLevelById(e[0])
+            ?.LockTips
     }
     GetPlanetOpenLeftTimeString(e) {
         var r = this.ActivityData;
         if (r) {
             r = r.PlanetOpenTime.get(e);
             if (r) {
-                e = r - TimeUtil_1.TimeUtil.GetServerTime(), r = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e).CountDownText, e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RhythmShipPlanet_LockTips");
+                e = r - TimeUtil_1.TimeUtil.GetServerTime(), r = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e)
+                    .CountDownText, e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                        "RhythmShipPlanet_LockTips");
                 if (e && r) return StringUtils_1.StringUtils.Format(e, r)
             }
         }
     }
     GetLevelPreQuestFinish(e) {
         for (const r of this.GetLevelPreQuestIdList(e))
-            if (ModelManager_1.ModelManager.QuestNewModel.GetQuestState(r) < Protocol_1.Aki.Protocol.hTs.a3_) return !1;
+            if (ModelManager_1.ModelManager.QuestNewModel.GetQuestState(r) < Protocol_1.Aki.Protocol.hTs.a3_)
+                return !1;
         return !0
     }
     GetLevelUnFinishPreQuestId(e) {
         for (const r of this.GetLevelPreQuestIdList(e))
-            if (ModelManager_1.ModelManager.QuestNewModel.GetQuestState(r) < Protocol_1.Aki.Protocol.hTs.a3_) return r;
+            if (ModelManager_1.ModelManager.QuestNewModel.GetQuestState(r) < Protocol_1.Aki.Protocol.hTs.a3_)
+                return r;
         return 0
     }
     GetLevelPreQuestIdList(e) {
-        e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(e)?.PreQuestArray;
+        e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(e)
+            ?.PreQuestArray;
         return e || []
     }
     GetIsInRhythmShipLevel() {
@@ -229,7 +252,8 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
     }
     TrackLevelPreQuest(e) {
         e = this.GetLevelUnFinishPreQuestId(e);
-        e && e !== ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id && QuestController_1.QuestNewController.RequestTrackQuest(e, !0, 1)
+        e && e !== ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()
+            ?.Id && QuestController_1.QuestNewController.RequestTrackQuest(e, !0, 1)
     }
     GetSubLevelActivityId(e) {
         e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(e);
@@ -240,34 +264,49 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
         return e ? this.GetPlanetActivityId(e.Planet) : 0
     }
     GetPlanetActivityId(e) {
-        return ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(e)?.ActivityId ?? 0
+        return ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(e)
+            ?.ActivityId ?? 0
     }
     GetSubLevelInfoMapBySubLevelId(e) {
-        return 0 !== ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelActivityId(e) ? ModelManager_1.ModelManager.RhythmShipModel.ActivityData?.SubLevelInfoMap : ModelManager_1.ModelManager.RhythmShipModel.MainLineSubLevelInfoMap
+        return 0 !== ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelActivityId(e) ? ModelManager_1
+            .ModelManager.RhythmShipModel.ActivityData?.SubLevelInfoMap : ModelManager_1.ModelManager
+            .RhythmShipModel.MainLineSubLevelInfoMap
     }
     GetSubLevelInfoMapByLevelId(e) {
-        return 0 !== ModelManager_1.ModelManager.RhythmShipModel.GetLevelActivityId(e) ? ModelManager_1.ModelManager.RhythmShipModel.ActivityData?.SubLevelInfoMap : ModelManager_1.ModelManager.RhythmShipModel.MainLineSubLevelInfoMap
+        return 0 !== ModelManager_1.ModelManager.RhythmShipModel.GetLevelActivityId(e) ? ModelManager_1
+            .ModelManager.RhythmShipModel.ActivityData?.SubLevelInfoMap : ModelManager_1.ModelManager
+            .RhythmShipModel.MainLineSubLevelInfoMap
     }
     SetLocalCalibrationValue(e) {
-        this.LocalCalibrationValue = e, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RhythmShipLocalCalibrationValue, e)
+        this.LocalCalibrationValue = e, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.RhythmShipLocalCalibrationValue, e)
     }
     GetLocalHavePlayAniByLevelId(e) {
-        var r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RhythmShipHavePlayAniLevelId);
+        var r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RhythmShipHavePlayAniLevelId);
         return !!r && r.has(e)
     }
     SetLocalHavePlayAniLevelId(e) {
-        var r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RhythmShipHavePlayAniLevelId) ?? new Set;
-        r.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RhythmShipHavePlayAniLevelId, r)
+        var r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RhythmShipHavePlayAniLevelId) ?? new Set;
+        r.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RhythmShipHavePlayAniLevelId, r)
     }
     GetCurrentLevelIsMainLine() {
         var e;
-        return !!this.RhythmShipLevelId && !!(e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(this.RhythmShipLevelId)) && !!(e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(e.Planet)) && e.ActivityId <= 0
+        return !!this.RhythmShipLevelId && !!(e = ConfigManager_1.ConfigManager.RhythmShipConfig
+            .GetRhythmShipLevelById(this.RhythmShipLevelId)) && !!(e = ConfigManager_1.ConfigManager
+            .RhythmShipConfig.GetRhythmShipPlanetById(e.Planet)) && e.ActivityId <= 0
     }
     SortTaskItem(e, r = !1) {
-        const t = r ? ModelManager_1.ModelManager.RhythmShipModel.ActivityData.LimitTaskInfoMap : ModelManager_1.ModelManager.RhythmShipModel.ActivityData.TaskInfoMap;
+        const t = r ? ModelManager_1.ModelManager.RhythmShipModel.ActivityData.LimitTaskInfoMap : ModelManager_1
+            .ModelManager.RhythmShipModel.ActivityData.TaskInfoMap;
         return e.sort((e, r) => {
-            e = t.get(e).H6n, r = t.get(r).H6n;
-            return (e === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? 0 : e + 1) - (r === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? 0 : r + 1)
+            e = t.get(e)
+                .H6n, r = t.get(r)
+                .H6n;
+            return (e === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? 0 : e + 1) - (r ===
+                Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? 0 : r + 1)
         })
     }
 }

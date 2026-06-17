@@ -10,21 +10,30 @@ class FloroRanchFusionActionData extends FloroRanchActionBase_1.FloroRanchAction
         super(o), this.iku = void 0, this.iku = o.mDu
     }
     async OnExecute() {
-        if (this.IsIgnoreCasterAnim || await this.CasterEntity.GetUiItemComponent().PlayNormalAnim(), await this.WaitIfPause(), !this.IsExit()) {
+        if (this.IsIgnoreCasterAnim || await this.CasterEntity.GetUiItemComponent()
+            .PlayNormalAnim(), await this.WaitIfPause(), !this.IsExit()) {
             var o = this.CasterEntity.GetUiItemComponent(),
                 a = [];
             for (const s of this.iku.dDu) {
                 var t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(s);
-                a.push(t.GetUiItemComponent().MoveToTarget(o.GetUiItem()))
+                a.push(t.GetUiItemComponent()
+                    .MoveToTarget(o.GetUiItem()))
             }
             if (await Promise.all(a), await this.WaitIfPause(), !this.IsExit()) {
-                FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogFusionStartActionInfo(this.CasterEntity, this.iku), a.length = 0;
+                FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogFusionStartActionInfo(this.CasterEntity, this
+                    .iku), a.length = 0;
                 for (const r of this.iku.dDu) {
                     var i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(r);
-                    a.push(i.GetUiItemComponent().PlayFusionHideAnim()), ModelManager_1.ModelManager.FloroRanchGamePlayModel.RemoveOwnEntityData(i)
+                    a.push(i.GetUiItemComponent()
+                            .PlayFusionHideAnim()), ModelManager_1.ModelManager.FloroRanchGamePlayModel
+                        .RemoveOwnEntityData(i)
                 }
                 var e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(this.iku.cDu.Tru);
-                a.push(e.GetUiItemComponent().PlayFusionHideAnim()), await Promise.all(a), await this.WaitIfPause(), this.IsExit() || (e.RefreshEntityData(this.iku.cDu), await e.GetUiItemComponent().PlayFusionShowAnim(), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogFusionEndActionInfo(this.iku))
+                a.push(e.GetUiItemComponent()
+                        .PlayFusionHideAnim()), await Promise.all(a), await this.WaitIfPause(), this.IsExit() ||
+                    (e.RefreshEntityData(this.iku.cDu), await e.GetUiItemComponent()
+                        .PlayFusionShowAnim(), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil
+                        .LogFusionEndActionInfo(this.iku))
             }
         }
     }

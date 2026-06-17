@@ -18,10 +18,11 @@ class QuestItemData {
 }
 class QuestTypeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Cno = void 0, this.QuestType = 0, this.Pno = void 0, this.xno = void 0, this.wno = void 0, this.Bno = void 0, this.bno = () => {
-            var t = this.GetItem(1);
-            t.SetUIActive(!t.bIsUIActive)
-        }
+        super(...arguments), this.Cno = void 0, this.QuestType = 0, this.Pno = void 0, this.xno = void 0, this
+            .wno = void 0, this.Bno = void 0, this.bno = () => {
+                var t = this.GetItem(1);
+                t.SetUIActive(!t.bIsUIActive)
+            }
     }
     Init(t, s, e) {
         this.QuestType = s, this.Cno = e, t.SetUIActive(!0), this.CreateThenShowByActor(t.GetOwner())
@@ -41,12 +42,16 @@ class QuestTypeItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(4).SetUIActive(!0);
+        this.GetItem(4)
+            .SetUIActive(!0);
         var t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(this.QuestType);
-        StringUtils_1.StringUtils.IsEmpty(t?.TypeColor) || this.GetSprite(7).SetColor(UE.Color.FromHex(t?.TypeColor ?? ""));
-        this.GetText(2).SetText(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeName(this.QuestType));
+        StringUtils_1.StringUtils.IsEmpty(t?.TypeColor) || this.GetSprite(7)
+            .SetColor(UE.Color.FromHex(t?.TypeColor ?? ""));
+        this.GetText(2)
+            .SetText(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeName(this.QuestType));
         var s, t = t.QuestTypeTitleIcon;
-        0 !== t?.length && (s = this.GetSprite(3), this.SetSpriteByPath(t, s, !1)), this.Pno = [], this.xno = [], this.UpdateList()
+        0 !== t?.length && (s = this.GetSprite(3), this.SetSpriteByPath(t, s, !1)), this.Pno = [], this
+        .xno = [], this.UpdateList()
     }
     OnTick(t) {
         if (this.xno)
@@ -62,7 +67,10 @@ class QuestTypeItem extends UiPanelBase_1.UiPanelBase {
         for (const h of i) {
             let t = void 0;
             var r;
-            s < this.xno.length ? (t = this.xno[s]).UpdateItem(h.ChapterId, h.QuestType, h.QuestList) : (r = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(6), this.GetItem(1)), (t = new QuestChapterItem_1.QuestChapterItem).Init(r, h.ChapterId, h.QuestType, h.QuestList, this.Cno), this.xno.push(t)), s++
+            s < this.xno.length ? (t = this.xno[s])
+                .UpdateItem(h.ChapterId, h.QuestType, h.QuestList) : (r = LguiUtil_1.LguiUtil.CopyItem(this
+                        .GetItem(6), this.GetItem(1)), (t = new QuestChapterItem_1.QuestChapterItem)
+                    .Init(r, h.ChapterId, h.QuestType, h.QuestList, this.Cno), this.xno.push(t)), s++
         }
         this.xno.forEach((t, s) => {
             t.SetActive(s < i.length)
@@ -70,7 +78,10 @@ class QuestTypeItem extends UiPanelBase_1.UiPanelBase {
         for (const a of e) {
             let t = void 0;
             var o;
-            s < this.Pno.length ? t = this.Pno[s] : (o = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(5), this.GetItem(1)), (t = new QuestItem_1.QuestItem(this.Cno)).SetRootActor(o.GetOwner(), !0), this.Pno.push(t)), t.UpdateItem(a.QuestId, a.QuestType), s++
+            s < this.Pno.length ? t = this.Pno[s] : (o = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(5), this
+                        .GetItem(1)), (t = new QuestItem_1.QuestItem(this.Cno))
+                    .SetRootActor(o.GetOwner(), !0), this.Pno.push(t)), t.UpdateItem(a.QuestId, a.QuestType),
+                s++
         }
         this.Pno.forEach((t, s) => {
             t.SetActiveItem(s < e.length)
@@ -105,7 +116,8 @@ class QuestTypeItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     GetDefaultItem() {
-        if (0 !== this.Pno.length || 0 !== this.xno.length) return (0 !== this.xno.length ? this.xno[0].QuestList : this.Pno)[0]
+        if (0 !== this.Pno.length || 0 !== this.xno.length) return (0 !== this.xno.length ? this.xno[0]
+            .QuestList : this.Pno)[0]
     }
     IsQuestEmpty() {
         return 0 === this.wno?.length && 0 === this.xno?.length
@@ -137,8 +149,12 @@ class QuestTypeItem extends UiPanelBase_1.UiPanelBase {
         for (const e of t) {
             var s = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(e.Id);
             if (s) {
-                s.sort(ModelManager_1.ModelManager.QuestNewModel.SortQuestInView), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "任务界面打开时，任务数量", ["type", e.Id], ["quests", s.length]);
-                for (const i of s) i.CanShowInUiPanel() ? (i.ChapterId ? this.Gno(i.ChapterId, i.Type, i.Id) : this.wno.push(new QuestItemData(i.Id, i.Type)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "任务界面打开时，可显示的任务", ["questId", i.Id])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "任务界面打开时，不可显示的任务", ["questId", i.Id])
+                s.sort(ModelManager_1.ModelManager.QuestNewModel.SortQuestInView), Log_1.Log.CheckDebug() &&
+                    Log_1.Log.Debug("Quest", 18, "任务界面打开时，任务数量", ["type", e.Id], ["quests", s.length]);
+                for (const i of s) i.CanShowInUiPanel() ? (i.ChapterId ? this.Gno(i.ChapterId, i.Type, i.Id) :
+                        this.wno.push(new QuestItemData(i.Id, i.Type)), Log_1.Log.CheckDebug() && Log_1.Log
+                        .Debug("Quest", 18, "任务界面打开时，可显示的任务", ["questId", i.Id])) : Log_1.Log.CheckDebug() &&
+                    Log_1.Log.Debug("Quest", 18, "任务界面打开时，不可显示的任务", ["questId", i.Id])
             }
         }
     }

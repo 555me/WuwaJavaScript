@@ -24,16 +24,24 @@ class DockyardSellTabView extends UiTabViewBase_1.UiTabViewBase {
         this.HLn = this.ExtraParams, this.HLn.RegisterView(this)
     }
     async $Xl() {
-        this.HXl = new DockyardBackpackPanel_1.DockyardBackpackPanel(this.HLn.BackpackPanelModel), await this.HXl.CreateByActorAsync(this.GetItem(0).GetOwner()), this.AddChild(this.HXl)
+        this.HXl = new DockyardBackpackPanel_1.DockyardBackpackPanel(this.HLn.BackpackPanelModel), await this
+            .HXl.CreateByActorAsync(this.GetItem(0)
+                .GetOwner()), this.AddChild(this.HXl)
     }
     async OYl() {
-        ModelManager_1.ModelManager.FishingModel?.IsInDock ? (this.jYl = new DockyardItemListPanel_1.DockyardItemListPanel, await this.jYl.CreateByActorAsync(this.GetItem(1).GetOwner(), this.HLn.ListPanelModel)) : this.GetItem(1).SetUIActive(!1)
+        ModelManager_1.ModelManager.FishingModel?.IsInDock ? (this.jYl = new DockyardItemListPanel_1
+                .DockyardItemListPanel, await this.jYl.CreateByActorAsync(this.GetItem(1)
+                    .GetOwner(), this.HLn.ListPanelModel)) : this.GetItem(1)
+            .SetUIActive(!1)
     }
     async XXl() {
-        this.WXl = new DockyardSellTipsPanel_1.DockyardSellTipsPanel, this.WXl.SetSellClick(this.HLn.SellClick), await this.WXl.CreateByActorAsync(this.GetItem(2).GetOwner())
+        this.WXl = new DockyardSellTipsPanel_1.DockyardSellTipsPanel, this.WXl.SetSellClick(this.HLn.SellClick),
+            await this.WXl.CreateByActorAsync(this.GetItem(2)
+                .GetOwner())
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.$Xl(), this.OYl(), this.XXl()]), this.HLn.BackpackPanelModel.IsInSelectState = !1
+        await Promise.all([this.$Xl(), this.OYl(), this.XXl()]), this.HLn.BackpackPanelModel.IsInSelectState = !
+            1
     }
     async OnBeforeShowAsyncImplement() {
         this.HLn.IsInTrawlState && await this.jYl.RefreshListItem()

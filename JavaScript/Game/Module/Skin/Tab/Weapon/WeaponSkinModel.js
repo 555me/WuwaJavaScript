@@ -15,14 +15,22 @@ class WeaponSkinModel extends ModelBase_1.ModelBase {
         super(...arguments), this.Kil = new Map, this.$il = new Map
     }
     OnClear() {
-        return ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot), !0
+        return ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.WeaponSkinRedDot), !0
     }
     Xil(e) {
-        return !ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot, e) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot, e), !0)
+        return !ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .WeaponSkinRedDot, e) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(
+            LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot, e), !0)
     }
     Yil(e, n) {
         var o;
-        n === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? (o = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(e).GetItemConfig().ModelId, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FightWeaponSkinChange, e, o)) : (o = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(n).ModelId, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FightWeaponSkinChange, e, o))
+        n === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? (o = ModelManager_1.ModelManager.WeaponModel
+                .GetWeaponDataByRoleDataId(e)
+                .GetItemConfig()
+                .ModelId, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FightWeaponSkinChange, e, o)
+                ) : (o = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(n)
+                .ModelId, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FightWeaponSkinChange, e, o))
     }
     tal(e) {
         for (const n of e) this.$il.set(n.mjn, n.Zsl), this.Yil(n.mjn, n.Zsl)
@@ -34,14 +42,19 @@ class WeaponSkinModel extends ModelBase_1.ModelBase {
         e && this.tal(e)
     }
     EquipWeaponSkinData(e) {
-        e && (this.tal(e), e = e[0], EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EquipWeaponSkin, e.mjn, e.Zsl))
+        e && (this.tal(e), e = e[0], EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EquipWeaponSkin, e
+            .mjn, e.Zsl))
     }
     DeleteWeaponSkinData(e) {
-        this.$il.delete(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UninstallWeaponSkin, e), this.Yil(e, WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID), Log_1.Log.CheckInfo() && Log_1.Log.Info("WeaponSkin,", 10, "武器皮肤卸载", ["roleId", e])
+        this.$il.delete(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UninstallWeaponSkin, e),
+            this.Yil(e, WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID), Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                "WeaponSkin,", 10, "武器皮肤卸载", ["roleId", e])
     }
     GetSkinIdByRoleId(e) {
         var n = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
-        return n && n.IsTrialRole() ? n.GetWeaponData()?.GetSkinId() ?? WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID : this.$il.get(e) || WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID
+        return n && n.IsTrialRole() ? n.GetWeaponData()
+            ?.GetSkinId() ?? WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID : this.$il.get(e) || WeaponSkinDefine_1
+            .WEAPON_SKIN_DEFAULT_ID
     }
     GetRoleIdBySkinId(e) {
         for (const n of this.$il)
@@ -64,12 +77,14 @@ class WeaponSkinModel extends ModelBase_1.ModelBase {
     }
     HasWeaponSkinRedDot(e) {
         for (const n of ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfigListByType(e))
-            if (this.Kil.has(n.Id) && !n.HideInSkinView && ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot, n.Id)) return !0;
+            if (this.Kil.has(n.Id) && !n.HideInSkinView && ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(
+                    LocalStorageDefine_1.ELocalStoragePlayerKey.WeaponSkinRedDot, n.Id)) return !0;
         return !1
     }
     RedDotWeaponSkinCondition(e) {
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(e);
-        return void 0 !== e && (e = e.GetWeaponConfig().WeaponType, this.HasWeaponSkinRedDot(e))
+        return void 0 !== e && (e = e.GetWeaponConfig()
+            .WeaponType, this.HasWeaponSkinRedDot(e))
     }
 }
 exports.WeaponSkinModel = WeaponSkinModel;

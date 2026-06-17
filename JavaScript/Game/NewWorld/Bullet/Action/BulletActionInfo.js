@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.BulletActionInfoDelayDestroyBullet = exports.BulletActionInfoAttachActor = exports.BulletActionInfoDestroyBullet = exports.BulletActionInfoSummonBullet = exports.BulletActionInfoSimple = exports.BulletActionInfoBase = void 0;
+        value: !0
+    }), exports.BulletActionInfoDelayDestroyBullet = exports.BulletActionInfoAttachActor = exports
+    .BulletActionInfoDestroyBullet = exports.BulletActionInfoSummonBullet = exports.BulletActionInfoSimple = exports
+    .BulletActionInfoBase = void 0;
 const Log_1 = require("../../../../Core/Common/Log");
 class BulletActionInfoBase {
     constructor(t) {
@@ -17,10 +19,12 @@ class BulletActionInfoSimple extends(exports.BulletActionInfoBase = BulletAction
 exports.BulletActionInfoSimple = BulletActionInfoSimple;
 class BulletActionInfoSummonBullet extends BulletActionInfoBase {
     constructor() {
-        super(...arguments), this.ChildrenType = void 0, this.Victim = void 0, this.IsStayInCharacter = !1, this.ParentImpactPoint = void 0, this.ParentLastPosition = void 0, this.CreateOnAuthority = !0
+        super(...arguments), this.ChildrenType = void 0, this.Victim = void 0, this.IsStayInCharacter = !1, this
+            .ParentImpactPoint = void 0, this.ParentLastPosition = void 0, this.CreateOnAuthority = !0
     }
     Clear() {
-        this.ChildrenType = void 0, this.Victim = void 0, this.IsStayInCharacter = !1, this.ParentImpactPoint = void 0, this.ParentLastPosition = void 0
+        this.ChildrenType = void 0, this.Victim = void 0, this.IsStayInCharacter = !1, this.ParentImpactPoint =
+            void 0, this.ParentLastPosition = void 0
     }
 }
 exports.BulletActionInfoSummonBullet = BulletActionInfoSummonBullet;
@@ -35,10 +39,14 @@ class BulletActionInfoDestroyBullet extends BulletActionInfoBase {
 exports.BulletActionInfoDestroyBullet = BulletActionInfoDestroyBullet;
 class BulletActionInfoAttachActor extends BulletActionInfoBase {
     constructor() {
-        super(...arguments), this.IsParentActor = !1, this.Actor = void 0, this.SocketName = void 0, this.LocationRule = void 0, this.RotationRule = void 0, this.ScaleRule = void 0, this.WeldSimulatedBodies = !1, this.RelativeLocation = void 0, this.RelativeRotation = void 0
+        super(...arguments), this.IsParentActor = !1, this.Actor = void 0, this.SocketName = void 0, this
+            .LocationRule = void 0, this.RotationRule = void 0, this.ScaleRule = void 0, this
+            .WeldSimulatedBodies = !1, this.RelativeLocation = void 0, this.RelativeRotation = void 0
     }
     Clear() {
-        this.IsParentActor = !1, this.Actor = void 0, this.SocketName = void 0, this.LocationRule = void 0, this.RotationRule = void 0, this.ScaleRule = void 0, this.WeldSimulatedBodies = !1, this.RelativeLocation = void 0, this.RelativeRotation = void 0
+        this.IsParentActor = !1, this.Actor = void 0, this.SocketName = void 0, this.LocationRule = void 0, this
+            .RotationRule = void 0, this.ScaleRule = void 0, this.WeldSimulatedBodies = !1, this.RelativeLocation =
+            void 0, this.RelativeRotation = void 0
     }
 }
 exports.BulletActionInfoAttachActor = BulletActionInfoAttachActor;

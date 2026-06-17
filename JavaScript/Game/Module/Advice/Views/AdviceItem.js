@@ -43,21 +43,28 @@ class AdviceItem extends UiPanelBase_1.UiPanelBase {
         this.T2e(), this.wHe(), this.THe(), this.GHe()
     }
     T2e() {
-        this.GetText(1).SetText(this.b9e.GetAdviceShowText())
+        this.GetText(1)
+            .SetText(this.b9e.GetAdviceShowText())
     }
     wHe() {
         var e, t = 0 < this.b9e.GetAdviceExpressionId();
-        t && (e = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(this.b9e.GetAdviceExpressionId()), this.SetTextureByPath(e.ExpressionTexturePath, this.GetTexture(4))), this.GetSprite(5).SetUIActive(!t), this.GetTexture(4).SetUIActive(t)
+        t && (e = ConfigManager_1.ConfigManager.ChatConfig.GetExpressionConfig(this.b9e
+            .GetAdviceExpressionId()), this.SetTextureByPath(e.ExpressionTexturePath, this.GetTexture(4))), this
+            .GetSprite(5)
+            .SetUIActive(!t), this.GetTexture(4)
+            .SetUIActive(t)
     }
     THe() {
         var e = this.b9e.GetVote();
-        this.GetText(2).SetText(e.toString())
+        this.GetText(2)
+            .SetText(e.toString())
     }
     GHe() {
         var e = this.b9e.GetAreaId(),
             e = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(e),
             e = ConfigManager_1.ConfigManager.AreaConfig.GetAreaLocalName(e.Title);
-        this.GetText(3).SetText(e)
+        this.GetText(3)
+            .SetText(e)
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnModifyAdviceSuccess, this.bHe)

@@ -79,10 +79,15 @@ class ActivityFeiXuePreheatData extends ActivityData_1.ActivityBaseData {
     }
     IsFirstDoingTaskIsUnClick() {
         var t, e = this.GetFirstDoingTaskIndex();
-        return -1 !== e && ((t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FeiXuePreheatSubViewRedDot)).Has(e) ? 1 === t.Get(e) : (t.Set(e, 1), !0))
+        return -1 !== e && ((t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_FeiXuePreheatSubViewRedDot))
+            .Has(e) ? 1 === t.Get(e) : (t.Set(e, 1), !0))
     }
     CancelFirstDoingTaskRedDot() {
-        var t, e = this.GetFirstDoingTaskIndex(); - 1 !== e && ((t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FeiXuePreheatSubViewRedDot)).Has(e) && t.Set(e, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
+        var t, e = this.GetFirstDoingTaskIndex(); - 1 !== e && ((t = ModelManager_1.ModelManager
+                .ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FeiXuePreheatSubViewRedDot))
+            .Has(e) && t.Set(e, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RefreshCommonActivityRedDot, this.Id))
     }
     IsAllTaskClaimable() {
         for (const t of this.A$g.values())
@@ -111,7 +116,8 @@ class ActivityFeiXuePreheatData extends ActivityData_1.ActivityBaseData {
         let t = void 0,
             e = void 0,
             i = !1;
-        for (const r of this.A$g.values()) 1 === r.Y4n && (e = new FeiXuePreheatTaskData(r)), i || 0 !== r.Y4n || (t = new FeiXuePreheatTaskData(r), i = !0);
+        for (const r of this.A$g.values()) 1 === r.Y4n && (e = new FeiXuePreheatTaskData(r)), i || 0 !== r
+            .Y4n || (t = new FeiXuePreheatTaskData(r), i = !0);
         return e ?? t
     }
     GetLastTaskData() {
@@ -140,7 +146,10 @@ class ActivityFeiXuePreheatData extends ActivityData_1.ActivityBaseData {
 exports.ActivityFeiXuePreheatData = ActivityFeiXuePreheatData;
 class FeiXuePreheatTaskData {
     constructor(t) {
-        this.Config = void 0, this.Data = void 0, this.Status = 0, this.RewardList = [], this.Current = 0, this.Target = 1, this.Data = t, this.Status = t.Y4n, this.Current = 2 <= t.Y4n ? 1 : 0, this.Config = FeiXuePreheatById_1.configFeiXuePreheatById.GetConfig(t.s5n), this.RewardList = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(this.Config.DropId)
+        this.Config = void 0, this.Data = void 0, this.Status = 0, this.RewardList = [], this.Current = 0, this
+            .Target = 1, this.Data = t, this.Status = t.Y4n, this.Current = 2 <= t.Y4n ? 1 : 0, this.Config =
+            FeiXuePreheatById_1.configFeiXuePreheatById.GetConfig(t.s5n), this.RewardList = ConfigManager_1
+            .ConfigManager.RewardConfig.GetDropPackagePreviewItemList(this.Config.DropId)
     }
     UpdateTaskData(t) {
         this.Data = t, this.Status = t.Y4n, this.Current = 2 <= t.Y4n ? 1 : 0

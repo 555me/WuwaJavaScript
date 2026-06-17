@@ -24,7 +24,8 @@ class CookRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.sft = new SmallItemGrid_1.SmallItemGrid, this.sft.Initialize(this.GetItem(3).GetOwner())
+        this.sft = new SmallItemGrid_1.SmallItemGrid, this.sft.Initialize(this.GetItem(3)
+            .GetOwner())
     }
     Refresh(t, e, i) {
         t = {
@@ -33,22 +34,29 @@ class CookRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
             ItemConfigId: t.RoleId,
             IsCookUp: t.IsBuff
         };
-        this.sft.Apply(t), this.qWe(), this.aNt(), this.N6e(e, !1), this.GetText(2).OnSelfLanguageChange.Bind(() => {
-            this.aNt()
-        })
+        this.sft.Apply(t), this.qWe(), this.aNt(), this.N6e(e, !1), this.GetText(2)
+            .OnSelfLanguageChange.Bind(() => {
+                this.aNt()
+            })
     }
     Clear() {
-        this.GetText(2).OnSelfLanguageChange.Unbind()
+        this.GetText(2)
+            .OnSelfLanguageChange.Unbind()
     }
     OnBeforeDestroy() {
         this.sft.Destroy(), this.sft = void 0
     }
     aNt() {
         var t;
-        CookController_1.CookController.CheckIsBuff(this.fGt.RoleId, this.fGt.ItemId) ? (t = CookController_1.CookController.GetCookInfoText(this.fGt.RoleId), this.GetText(2).SetText(t)) : (t = ConfigManager_1.ConfigManager.TextConfig.GetTextById("DefaultHelperText"), this.GetText(2).SetText(t))
+        CookController_1.CookController.CheckIsBuff(this.fGt.RoleId, this.fGt.ItemId) ? (t = CookController_1
+            .CookController.GetCookInfoText(this.fGt.RoleId), this.GetText(2)
+            .SetText(t)) : (t = ConfigManager_1.ConfigManager.TextConfig.GetTextById("DefaultHelperText"),
+            this.GetText(2)
+            .SetText(t))
     }
     qWe() {
-        this.GetText(1).SetText(this.fGt.RoleName)
+        this.GetText(1)
+            .SetText(this.fGt.RoleName)
     }
     BindOnClickedCallback(t) {
         this.oft = t

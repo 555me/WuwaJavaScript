@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbVehicleCruisingParams = void 0;
 class FbVehicleCruisingParams {
     constructor(t) {
-        this.FbDataInternal = t, this.Rcc = !1, this.Acc = 0, this.Pcc = !1, this.xcc = 0, this.ECc = !1, this.ICc = !1
+        this.FbDataInternal = t, this.Rcc = !1, this.Acc = 0, this.Pcc = !1, this.xcc = 0, this.ECc = !1, this
+            .ICc = !1
     }
     static Create(t) {
         if (t) return new FbVehicleCruisingParams(t)

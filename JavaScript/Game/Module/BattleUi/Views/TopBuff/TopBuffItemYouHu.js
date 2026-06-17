@@ -22,16 +22,21 @@ class TopBuffItemYouHu extends TopBuffItem_1.TopBuffItem {
         ]
     }
     RefreshByTag(e) {
-        this.Qor !== e && (this.Qor = e, e = tag2IconMap.get(e)) && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetIcon(e))
+        this.Qor !== e && (this.Qor = e, e = tag2IconMap.get(e)) && (e = ConfigManager_1.ConfigManager
+            .UiResourceConfig.GetResourcePath(e), this.SetIcon(e))
     }
     SetIcon(e) {
-        this.GetTexture(0).SetUIActive(!1), e && (this.Cdt = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture, e => {
-            var s;
-            this.Cdt = ResourceSystem_1.ResourceSystem.InvalidId, e && (s = this.GetTexture(0)) && (s.SetUIActive(!0), s.SetTexture(e))
-        }, 103))
+        this.GetTexture(0)
+            .SetUIActive(!1), e && (this.Cdt = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture, e => {
+                var s;
+                this.Cdt = ResourceSystem_1.ResourceSystem.InvalidId, e && (s = this.GetTexture(0)) && (
+                    s.SetUIActive(!0), s.SetTexture(e))
+            }, 103))
     }
     OnBeforeDestroyImplement() {
-        super.OnBeforeDestroyImplement(), this.Cdt !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Cdt), this.Cdt = ResourceSystem_1.ResourceSystem.InvalidId)
+        super.OnBeforeDestroyImplement(), this.Cdt !== ResourceSystem_1.ResourceSystem.InvalidId && (
+            ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Cdt), this.Cdt = ResourceSystem_1
+            .ResourceSystem.InvalidId)
     }
 }
 exports.TopBuffItemYouHu = TopBuffItemYouHu;

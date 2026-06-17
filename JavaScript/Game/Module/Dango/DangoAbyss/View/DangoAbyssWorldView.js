@@ -21,11 +21,13 @@ class DangoAbyssWorldViewData {
 exports.DangoAbyssWorldViewData = DangoAbyssWorldViewData;
 class DangoAbyssWorldView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.vp1 = 0, this.$8i = new DangoAbyssWorldViewData, this._Oc = void 0, this.Eyc = void 0, this.Iyc = void 0, this.AMo = () => {
-            ControllerHolder_1.ControllerHolder.DangoAbyssController.OpenCurrentActivityAbyssEntrance() || ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
-        }, this.Kco = () => {
-            this.o3c()
-        }
+        super(...arguments), this.vp1 = 0, this.$8i = new DangoAbyssWorldViewData, this._Oc = void 0, this.Eyc =
+            void 0, this.Iyc = void 0, this.AMo = () => {
+                ControllerHolder_1.ControllerHolder.DangoAbyssController.OpenCurrentActivityAbyssEntrance() ||
+                    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
+            }, this.Kco = () => {
+                this.o3c()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,18 +45,26 @@ class DangoAbyssWorldView extends UiTickViewBase_1.UiTickViewBase {
         return !ModelManager_1.ModelManager.DangoAbyssModel.CheckIfInSmallWorldInstance()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.Kco), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssAddRole, this.Kco)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.Kco), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnAbyssAddRole, this.Kco)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.Kco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssAddRole, this.Kco)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.Kco),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssAddRole, this.Kco)
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Eyc = new AbyssButtonItem_1.AbyssButtonItem, e.push(this.Eyc.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.Eyc.BindClickCallBack(() => {
-            ActivityControllerHolder_1.ActivityControllerHolder.DangoAbyssActivityController.OpenCurrentRoleUpView()
-        }), this.Iyc = new AbyssButtonItem_1.AbyssButtonItem, e.push(this.Iyc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.Iyc.BindClickCallBack(() => {
+        this.Eyc = new AbyssButtonItem_1.AbyssButtonItem, e.push(this.Eyc.CreateThenShowByActorAsync(this
+            .GetItem(5)
+            .GetOwner())), this.Eyc.BindClickCallBack(() => {
+            ActivityControllerHolder_1.ActivityControllerHolder.DangoAbyssActivityController
+                .OpenCurrentRoleUpView()
+        }), this.Iyc = new AbyssButtonItem_1.AbyssButtonItem, e.push(this.Iyc.CreateThenShowByActorAsync(
+            this.GetItem(4)
+            .GetOwner())), this.Iyc.BindClickCallBack(() => {
             UiManager_1.UiManager.OpenView("DangoAbyssShopView")
-        }), this._Oc = new ProgressPanel, e.push(this._Oc.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(e), this.$8i = this.OpenParam
+        }), this._Oc = new ProgressPanel, e.push(this._Oc.CreateThenShowByActorAsync(this.GetItem(3)
+            .GetOwner())), await Promise.all(e), this.$8i = this.OpenParam
     }
     RefreshRedDot() {
         this.Iyc?.BindRedDot("RedDotDangoPayShop", this.$8i?.ActivityData?.Id)
@@ -82,7 +92,9 @@ class DangoAbyssWorldView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnTick(e) {
         var t = this.yp1();
-        t !== this.vp1 && (this.vp1 = t, QuestController_1.QuestNewController.RequestTrackQuest(this.vp1, !0, 2), t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.vp1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, t.Tree.BtType, t.Tree.TreeIncId))
+        t !== this.vp1 && (this.vp1 = t, QuestController_1.QuestNewController.RequestTrackQuest(this.vp1, !0,
+            2), t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.vp1), EventSystem_1.EventSystem
+            .Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, t.Tree.BtType, t.Tree.TreeIncId))
     }
 }
 exports.DangoAbyssWorldView = DangoAbyssWorldView;
@@ -96,8 +108,10 @@ class ProgressPanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var t = e.GetAbyssWorldProgressText(),
-            t = (this.GetText(1).SetText(t), e.GetAbyssWorldProgressPercentage());
-        this.GetSprite(2).SetFillAmount(t)
+            t = (this.GetText(1)
+                .SetText(t), e.GetAbyssWorldProgressPercentage());
+        this.GetSprite(2)
+            .SetFillAmount(t)
     }
 }
 //# sourceMappingURL=DangoAbyssWorldView.js.map

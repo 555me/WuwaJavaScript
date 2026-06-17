@@ -15,11 +15,12 @@ const UE = require("ue"),
     WheelTowerScoreItem_1 = require("../Component/WheelTowerScoreItem");
 class WheelTowerRecordPopupView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.w0f = void 0, this.L0f = void 0, this.P0f = void 0, this.osa = void 0, this.rsa = void 0, this.rki = () => {
-            this.rsa?.(), this.CloseMe()
-        }, this.p5t = () => {
-            this.osa?.(), this.CloseMe()
-        }
+        super(...arguments), this.w0f = void 0, this.L0f = void 0, this.P0f = void 0, this.osa = void 0, this
+            .rsa = void 0, this.rki = () => {
+                this.rsa?.(), this.CloseMe()
+            }, this.p5t = () => {
+                this.osa?.(), this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -39,12 +40,19 @@ class WheelTowerRecordPopupView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.w0f = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), () => new ScoreItem, void 0);
         var e = [];
-        this.L0f = new TeamItem, e.push(this.L0f.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.P0f = new TeamItem, e.push(this.P0f.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(e)
+        this.L0f = new TeamItem, e.push(this.L0f.CreateThenShowByActorAsync(this.GetItem(4)
+            .GetOwner())), this.P0f = new TeamItem, e.push(this.P0f.CreateThenShowByActorAsync(this.GetItem(
+                5)
+            .GetOwner())), await Promise.all(e)
     }
     OnStart() {
         var e = this.OpenParam,
-            t = (this.osa = e.OnClickConfirm, this.rsa = e.OnClickCancel, e.IsEndless ? "WheelBattleMode_Endless" : "WheelBattleMode_Normal");
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "WheelTowerRecordPopup_Title", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), e.Round.toString()), this.A0f(e), this.L0f?.Refresh(e.BeforeData.TeamRoleIdList, e.BeforeData.BuffId), this.P0f?.Refresh(e.AfterData.TeamRoleIdList, e.AfterData.BuffId), ModelManager_1.ModelManager.WheelTowerModel.BlockEndlessUnlockTips = !1
+            t = (this.osa = e.OnClickConfirm, this.rsa = e.OnClickCancel, e.IsEndless ?
+                "WheelBattleMode_Endless" : "WheelBattleMode_Normal");
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "WheelTowerRecordPopup_Title", MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew(t), e.Round.toString()), this.A0f(e), this.L0f?.Refresh(e
+            .BeforeData.TeamRoleIdList, e.BeforeData.BuffId), this.P0f?.Refresh(e.AfterData.TeamRoleIdList,
+            e.AfterData.BuffId), ModelManager_1.ModelManager.WheelTowerModel.BlockEndlessUnlockTips = !1
     }
     A0f(e) {
         e = [{
@@ -79,7 +87,13 @@ class ScoreItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         var r;
-        this.GetText(0)?.ShowTextNew(e.Title), this.GetText(1)?.SetText(e.ScoreOld.toString()), this.GetText(2)?.SetText(e.ScoreNew.toString()), e.NeedScoreIcon && (r = new WheelTowerScoreItem_1.WheelTowerScoreItem(this, this.GetItem(3)), e = ModelManager_1.ModelManager.WheelTowerModel.GetTotalScoreLevel(e.ScoreNew), r.Refresh(e), this.GetItem(4)?.SetUIActive(2 < e))
+        this.GetText(0)
+            ?.ShowTextNew(e.Title), this.GetText(1)
+            ?.SetText(e.ScoreOld.toString()), this.GetText(2)
+            ?.SetText(e.ScoreNew.toString()), e.NeedScoreIcon && (r = new WheelTowerScoreItem_1
+                .WheelTowerScoreItem(this, this.GetItem(3)), e = ModelManager_1.ModelManager.WheelTowerModel
+                .GetTotalScoreLevel(e.ScoreNew), r.Refresh(e), this.GetItem(4)
+                ?.SetUIActive(2 < e))
     }
 }
 class TeamItem extends UiPanelBase_1.UiPanelBase {
@@ -94,7 +108,8 @@ class TeamItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), () => new RoleGridItem, void 0)
+        this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), () => new RoleGridItem,
+            void 0)
     }
     Refresh(e, t) {
         this.tFe?.RefreshByData(e);
@@ -113,9 +128,11 @@ class RoleGridItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
                 Type: 2,
                 Data: r,
                 ItemConfigId: e,
-                SkinId: r.GetRoleConfig().SkinId,
+                SkinId: r.GetRoleConfig()
+                    .SkinId,
                 BottomText: r.GetName(),
-                ElementId: r.GetRoleConfig().ElementId
+                ElementId: r.GetRoleConfig()
+                    .ElementId
             };
         this.SetUseFixedAsync(!0), this.Apply(e)
     }

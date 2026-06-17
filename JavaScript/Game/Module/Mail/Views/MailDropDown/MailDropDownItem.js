@@ -16,7 +16,8 @@ class MailDropDownItem extends DropDownItemBase_1.DropDownItemBase {
         return this.GetExtendToggle(0)
     }
     SetMailCount(e) {
-        this.GetText(2).SetText(e)
+        this.GetText(2)
+            .SetText(e)
     }
 }
 exports.MailDropDownItem = MailDropDownItem;

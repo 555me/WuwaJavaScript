@@ -12,10 +12,12 @@ class EnableAlertArea {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEnableAlertArea(t, e) {
-        return (e || new EnableAlertArea).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EnableAlertArea)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnableAlertArea(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EnableAlertArea).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EnableAlertArea)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class EnableAlertArea {
     }
     autoDisableConditionType() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_disable_alert_condition_js_1.UnionDisableAlertCondition.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_disable_alert_condition_js_1
+            .UnionDisableAlertCondition.NONE
     }
     autoDisableCondition(t) {
         var e = this.bb.__offset(this.bb_pos, 12);
@@ -59,7 +62,9 @@ class EnableAlertArea {
         return t.endObject()
     }
     static createEnableAlertArea(t, e, a, r, i, s) {
-        return EnableAlertArea.startEnableAlertArea(t), EnableAlertArea.addType(t, e), EnableAlertArea.addAreaId(t, a), EnableAlertArea.addIsEnable(t, r), EnableAlertArea.addAutoDisableConditionType(t, i), EnableAlertArea.addAutoDisableCondition(t, s), EnableAlertArea.endEnableAlertArea(t)
+        return EnableAlertArea.startEnableAlertArea(t), EnableAlertArea.addType(t, e), EnableAlertArea.addAreaId(t,
+                a), EnableAlertArea.addIsEnable(t, r), EnableAlertArea.addAutoDisableConditionType(t, i),
+            EnableAlertArea.addAutoDisableCondition(t, s), EnableAlertArea.endEnableAlertArea(t)
     }
 }
 exports.EnableAlertArea = EnableAlertArea;

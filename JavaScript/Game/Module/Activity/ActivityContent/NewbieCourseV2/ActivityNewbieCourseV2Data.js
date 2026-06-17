@@ -18,7 +18,8 @@ class ActivityNewbieCourseV2Data extends ActivityData_1.ActivityBaseData {
     }
     uiv(t) {
         var e = t.EP0;
-        void 0 !== e?.Pps ? this._iv = Number(MathUtils_1.MathUtils.LongToBigInt(e.Pps)) : void 0 !== t.Pps ? this._iv = Number(MathUtils_1.MathUtils.LongToBigInt(t.Pps)) : this._iv = 0
+        void 0 !== e?.Pps ? this._iv = Number(MathUtils_1.MathUtils.LongToBigInt(e.Pps)) : void 0 !== t.Pps ?
+            this._iv = Number(MathUtils_1.MathUtils.LongToBigInt(t.Pps)) : this._iv = 0
     }
     GetProtocolBeginOpenTime() {
         return this._iv
@@ -41,7 +42,8 @@ class ActivityNewbieCourseV2Data extends ActivityData_1.ActivityBaseData {
         this.B2e.add(t)
     }
     GetRewardState(t) {
-        return (ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerLevel() ?? 0) < t ? 1 : this.B2e.has(t) ? 3 : 2
+        return (ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerLevel() ?? 0) < t ? 1 : this.B2e.has(t) ?
+            3 : 2
     }
     b2e() {
         for (const t of ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config.GetConfigList(this.Id))

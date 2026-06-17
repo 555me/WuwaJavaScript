@@ -22,13 +22,16 @@ class BrokenRockRing {
         return this.perfectbox()
     }
     get BonusRate() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.bonusrateLength(), this.bonusrateKey, this.bonusrateValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.bonusrateLength(), this.bonusrateKey, this.bonusrateValue,
+            this)
     }
     bonusrateKey(t) {
-        return this.bonusrate(t)?.key()
+        return this.bonusrate(t)
+            ?.key()
     }
     bonusrateValue(t) {
-        return this.bonusrate(t)?.value()
+        return this.bonusrate(t)
+            ?.value()
     }
     get GoodScore() {
         return this.goodscore()
@@ -43,10 +46,12 @@ class BrokenRockRing {
         return GameUtils_1.GameUtils.ConvertToMap(this.speedLength(), this.speedKey, this.speedValue, this)
     }
     speedKey(t) {
-        return this.speed(t)?.key()
+        return this.speed(t)
+            ?.key()
     }
     speedValue(t) {
-        return this.speed(t)?.value()
+        return this.speed(t)
+            ?.value()
     }
     get ColdTime() {
         return this.coldtime()
@@ -64,7 +69,8 @@ class BrokenRockRing {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsBrokenRockRing(t, s) {
-        return (s || new BrokenRockRing).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new BrokenRockRing)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -75,7 +81,8 @@ class BrokenRockRing {
     }
     invalidbox(t, s) {
         var i = this.J7.__offset(this.z7, 6);
-        return i ? (s || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new IntArray_1.IntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     invalidboxLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -94,7 +101,9 @@ class BrokenRockRing {
     }
     randomboxArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     perfectbox() {
         var t = this.J7.__offset(this.z7, 10);
@@ -105,7 +114,8 @@ class BrokenRockRing {
     }
     bonusrate(t, s) {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     bonusrateLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -128,7 +138,8 @@ class BrokenRockRing {
     }
     speed(t, s) {
         var i = this.J7.__offset(this.z7, 20);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     speedLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -155,7 +166,9 @@ class BrokenRockRing {
     }
     offsetArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     isanticlockwise() {
         var t = this.J7.__offset(this.z7, 28);

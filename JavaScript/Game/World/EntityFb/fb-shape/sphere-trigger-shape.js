@@ -12,10 +12,12 @@ class SphereTriggerShape {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSphereTriggerShape(e, t) {
-        return (t || new SphereTriggerShape).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SphereTriggerShape)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSphereTriggerShape(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SphereTriggerShape).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SphereTriggerShape)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class SphereTriggerShape {
     }
     center(e) {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? (e || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (e || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     radius() {
         var e = this.bb.__offset(this.bb_pos, 8);

@@ -39,22 +39,28 @@ class InfrV2TreeBuild {
         return this.buildconditionquestid()
     }
     get Requirement() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.requirementLength(), this.requirementKey, this.requirementValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.requirementLength(), this.requirementKey, this
+            .requirementValue, this)
     }
     requirementKey(t) {
-        return this.requirement(t)?.key()
+        return this.requirement(t)
+            ?.key()
     }
     requirementValue(t) {
-        return this.requirement(t)?.value()
+        return this.requirement(t)
+            ?.value()
     }
     get FireExpReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.fireexprewardLength(), this.fireexprewardKey, this.fireexprewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.fireexprewardLength(), this.fireexprewardKey, this
+            .fireexprewardValue, this)
     }
     fireexprewardKey(t) {
-        return this.fireexpreward(t)?.key()
+        return this.fireexpreward(t)
+            ?.key()
     }
     fireexprewardValue(t) {
-        return this.fireexpreward(t)?.value()
+        return this.fireexpreward(t)
+            ?.value()
     }
     get FinishCondition() {
         return GameUtils_1.GameUtils.ConvertToArray(this.finishconditionLength(), this.finishcondition, this)
@@ -78,7 +84,8 @@ class InfrV2TreeBuild {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsInfrV2TreeBuild(t, i) {
-        return (i || new InfrV2TreeBuild).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InfrV2TreeBuild)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -125,7 +132,8 @@ class InfrV2TreeBuild {
     }
     requirement(t, i) {
         var s = this.J7.__offset(this.z7, 24);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     requirementLength() {
         var t = this.J7.__offset(this.z7, 24);
@@ -136,7 +144,8 @@ class InfrV2TreeBuild {
     }
     fireexpreward(t, i) {
         var s = this.J7.__offset(this.z7, 26);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     fireexprewardLength() {
         var t = this.J7.__offset(this.z7, 26);
@@ -155,7 +164,9 @@ class InfrV2TreeBuild {
     }
     finishconditionArray() {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetQuestaccesspathAt(t) {
         return this.questaccesspath(t)
@@ -170,7 +181,9 @@ class InfrV2TreeBuild {
     }
     questaccesspathArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetItemnumAt(t) {
         return this.itemnum(t)
@@ -185,22 +198,27 @@ class InfrV2TreeBuild {
     }
     itemnumArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     name(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     description(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     infopicturepath(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.InfrV2TreeBuild = InfrV2TreeBuild;

@@ -14,13 +14,18 @@ const UE = require("ue"),
     BabelTowerController_1 = require("./BabelTowerController");
 class BabelTowerSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.DFe = () => {
-            var t;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("BabelTowerMainView") : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
-        }, this.Ud_ = () => {
-            var t;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("BabelTowerQuestView") : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
-        }
+        super(...arguments), this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this
+            .DFe = () => {
+                var t;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView(
+                    "BabelTowerMainView") : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(),
+                    UiManager_1.UiManager.OpenView("QuestView", t))
+            }, this.Ud_ = () => {
+                var t;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView(
+                    "BabelTowerQuestView") : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(),
+                    UiManager_1.UiManager.OpenView("QuestView", t))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -41,7 +46,12 @@ class BabelTowerSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, this.GetItem(1)),
             e = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, this.GetItem(2)),
             s = (this.UNe = new ActivityRewardList_1.ActivityRewardList, this.GetItem(3));
-        this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await Promise.all([this.LNe.CreateThenShowByActorAsync(t.GetOwner()), this.DNe.CreateThenShowByActorAsync(i.GetOwner()), this.UNe.CreateThenShowByActorAsync(e.GetOwner()), this.ANe.CreateThenShowByActorAsync(s.GetOwner())]), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.ANe.FunctionButton.SetFunction(this.DFe), this.ANe.SetRewardButtonVisible(!1)
+        this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await Promise
+            .all([this.LNe.CreateThenShowByActorAsync(t.GetOwner()), this.DNe.CreateThenShowByActorAsync(i
+                    .GetOwner()), this.UNe.CreateThenShowByActorAsync(e.GetOwner()), this.ANe
+                .CreateThenShowByActorAsync(s.GetOwner())
+            ]), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.ANe.FunctionButton.SetFunction(this
+                .DFe), this.ANe.SetRewardButtonVisible(!1)
     }
     OnStart() {
         RedDotController_1.RedDotController.BindRedDot("BabelTowerQuestRedDot", this.GetItem(5))
@@ -50,11 +60,15 @@ class BabelTowerSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerQuestRedDot", this.GetItem(5))
     }
     OnRefreshView() {
-        this.ActivityBaseData.LocalConfig && (this.Pqe(), this.mGe(), this.jqe(), this._Oe(), this.gbc(), this.r60())
+        this.ActivityBaseData.LocalConfig && (this.Pqe(), this.mGe(), this.jqe(), this._Oe(), this.gbc(), this
+            .r60())
     }
     r60() {
-        var [t, i] = BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetNormalQuestCount();
-        this.GetText(6).SetText("/" + i), this.GetText(7).SetText("" + t)
+        var [t, i] = BabelTowerController_1.BabelTowerController.GetBabelTowerData()
+            .GetNormalQuestCount();
+        this.GetText(6)
+            .SetText("/" + i), this.GetText(7)
+            .SetText("" + t)
     }
     Pqe() {
         var t = this.ActivityBaseData.LocalConfig,
@@ -64,7 +78,8 @@ class BabelTowerSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.LNe.SetSubTitleVisible(e), e && this.LNe.SetSubTitleByTextId(i), this.DNe.SetContentByTextId(t)
     }
     mGe() {
-        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
+        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData
+            .GetTitle());
         var [t, i] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(i)
     }
@@ -74,7 +89,8 @@ class BabelTowerSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     _Oe() {
         var t = this.ActivityBaseData.IsUnLock();
-        this.ANe.SetPanelConditionVisible(!t), t || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id), this.ANe.FunctionButton.SetUiActive(t)
+        this.ANe.SetPanelConditionVisible(!t), t || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData
+            .ConditionGroupId, this.ActivityBaseData.Id), this.ANe.FunctionButton.SetUiActive(t)
     }
     gbc() {
         var t = BabelTowerController_1.BabelTowerController.GetBabelTowerData(),

@@ -22,7 +22,8 @@ class RacingBetsNextRoundRequestCommand extends RacingBetsCommandBase_1.RacingBe
                 this.uat.SetResult(void 0);
                 break
             }
-            if (await RacingBetsController_1.RacingBetsController.RacingBetsMatchRoundActionRequestAsync(this.LOe, this.G11, this.F11)) {
+            if (await RacingBetsController_1.RacingBetsController.RacingBetsMatchRoundActionRequestAsync(this
+                    .LOe, this.G11, this.F11)) {
                 this.uat.SetResult(void 0);
                 break
             }

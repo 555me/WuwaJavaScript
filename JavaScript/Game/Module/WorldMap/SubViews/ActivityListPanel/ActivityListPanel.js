@@ -11,15 +11,20 @@ const UE = require("ue"),
     ActivityListItem_1 = require("./ActivityListItem");
 class ActivityListPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
     constructor() {
-        super(...arguments), this.zJa = new PopupCaptionItem_1.PopupCaptionItem, this.xqe = void 0, this.IRe = void 0, this.JSd = () => {
-            ModelManager_1.ModelManager.WorldMapModel.UpdateActivityListItemData(!1), this.xqe?.RefreshByDataAsync(this.wja())
-        }, this.x0m = () => {
-            ModelManager_1.ModelManager.WorldMapModel.ActivityListData.forEach(e => {
-                e.OnLeftTimeRefreshCb(e)
-            }), ModelManager_1.ModelManager.WorldMapModel.ActivityListData.some(e => e.LeftTime <= 0) ? (ModelManager_1.ModelManager.WorldMapModel.UpdateActivityListItemData(), this.xqe?.RefreshByDataAsync(this.wja())) : this.xqe?.GetScrollItemList().forEach(e => {
-                e.RefreshInfo()
-            })
-        }
+        super(...arguments), this.zJa = new PopupCaptionItem_1.PopupCaptionItem, this.xqe = void 0, this.IRe =
+            void 0, this.JSd = () => {
+                ModelManager_1.ModelManager.WorldMapModel.UpdateActivityListItemData(!1), this.xqe
+                    ?.RefreshByDataAsync(this.wja())
+            }, this.x0m = () => {
+                ModelManager_1.ModelManager.WorldMapModel.ActivityListData.forEach(e => {
+                        e.OnLeftTimeRefreshCb(e)
+                    }), ModelManager_1.ModelManager.WorldMapModel.ActivityListData.some(e => e.LeftTime <= 0) ?
+                    (ModelManager_1.ModelManager.WorldMapModel.UpdateActivityListItemData(), this.xqe
+                        ?.RefreshByDataAsync(this.wja())) : this.xqe?.GetScrollItemList()
+                    .forEach(e => {
+                        e.RefreshInfo()
+                    })
+            }
     }
     GetResourceId() {
         return "UiView_CyclesActivitiesAssistant"
@@ -32,7 +37,10 @@ class ActivityListPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
         ]
     }
     async OnBeforeStartAsync() {
-        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), () => new ActivityListItem_1.ActivityListItem), await Promise.all([this.xqe.RefreshByDataAsync(this.wja(), !0), this.zJa.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())])
+        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), () =>
+            new ActivityListItem_1.ActivityListItem), await Promise.all([this.xqe.RefreshByDataAsync(this
+            .wja(), !0), this.zJa.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())])
     }
     OnStart() {
         this.zJa.SetCloseCallBack(this.Close), this.zJa.SetHelpBtnActive(!1)
@@ -45,9 +53,10 @@ class ActivityListPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
     }
     wja() {
         return ModelManager_1.ModelManager.WorldMapModel.ActivityListData.map(e => ({
-            Data: e,
-            OnclickCb: this.JSd
-        })).filter(e => void 0 !== e)
+                Data: e,
+                OnclickCb: this.JSd
+            }))
+            .filter(e => void 0 !== e)
     }
 }
 exports.ActivityListPanel = ActivityListPanel;

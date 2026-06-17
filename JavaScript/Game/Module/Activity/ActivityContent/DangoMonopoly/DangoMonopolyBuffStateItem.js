@@ -20,7 +20,14 @@ class DangoMonopolyBuffStateItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t) {
-        this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["", this.fGt]), this.GetItem(0)?.SetUIActive(this.fGt.IsActive), this.GetItem(1)?.SetUIActive(!this.fGt.IsActive), this.GetSprite(2)?.SetUIActive(this.fGt.IsActive), this.GetText(3)?.ShowTextNew(this.fGt.PropertyDesc), this.GetText(4)?.ShowTextNew(this.fGt.PropertyDesc), this.SetTextureByPath(this.fGt.DangoIcon, this.GetTexture(5))
+        this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["",
+                this.fGt
+            ]), this.GetItem(0)
+            ?.SetUIActive(this.fGt.IsActive), this.GetItem(1)
+            ?.SetUIActive(!this.fGt.IsActive), this.GetSprite(2)
+            ?.SetUIActive(this.fGt.IsActive), this.GetText(3)
+            ?.ShowTextNew(this.fGt.PropertyDesc), this.GetText(4)
+            ?.ShowTextNew(this.fGt.PropertyDesc), this.SetTextureByPath(this.fGt.DangoIcon, this.GetTexture(5))
     }
 }
 exports.DangoMonopolyBuffStateItem = DangoMonopolyBuffStateItem;

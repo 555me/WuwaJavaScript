@@ -7,13 +7,15 @@ const UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     CardDetailAttributeItem_1 = require("./CardDetailAttributeItem");
 class CardDetailAttributeLayoutItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, t) {
-        super(), this.nvt = void 0, this.mA1 = () => new CardDetailAttributeItem_1.CardDetailAttributeItem, this.nvt = new GenericLayout_1.GenericLayout(e, this.mA1, t?.GetOwner())
+        super(), this.nvt = void 0, this.mA1 = () => new CardDetailAttributeItem_1.CardDetailAttributeItem, this
+            .nvt = new GenericLayout_1.GenericLayout(e, this.mA1, t?.GetOwner())
     }
     Refresh(e) {
         this.nvt.RefreshByData(e)
     }
     SetLayoutActive(e) {
-        this.nvt.GetRootUiItem()?.SetUIActive(e)
+        this.nvt.GetRootUiItem()
+            ?.SetUIActive(e)
     }
 }
 exports.CardDetailAttributeLayoutItem = CardDetailAttributeLayoutItem;

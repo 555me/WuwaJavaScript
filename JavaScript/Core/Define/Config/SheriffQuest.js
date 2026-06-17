@@ -33,13 +33,16 @@ class SheriffQuest {
         return this.globalvar()
     }
     get FinishedDescDic() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.finisheddescdicLength(), this.finisheddescdicKey, this.finisheddescdicValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.finisheddescdicLength(), this.finisheddescdicKey, this
+            .finisheddescdicValue, this)
     }
     finisheddescdicKey(t) {
-        return this.finisheddescdic(t)?.key()
+        return this.finisheddescdic(t)
+            ?.key()
     }
     finisheddescdicValue(t) {
-        return this.finisheddescdic(t)?.value()
+        return this.finisheddescdic(t)
+            ?.value()
     }
     get Picture() {
         return this.picture()
@@ -51,7 +54,8 @@ class SheriffQuest {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSheriffQuest(t, i) {
-        return (i || new SheriffQuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SheriffQuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -80,19 +84,22 @@ class SheriffQuest {
     unfinishdesc(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     globalvar(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetFinisheddescdicAt(t, i) {
         return this.finisheddescdic(t)
     }
     finisheddescdic(t, i) {
         var s = this.J7.__offset(this.z7, 20);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     finisheddescdicLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -101,7 +108,8 @@ class SheriffQuest {
     picture(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     textvisiblescale() {
         var t = this.J7.__offset(this.z7, 24);

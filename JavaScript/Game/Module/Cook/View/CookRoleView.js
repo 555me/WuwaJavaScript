@@ -12,18 +12,21 @@ const UE = require("ue"),
     CookRoleItem_1 = require("./CookRoleItem");
 class CookRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.hNt = void 0, this.lNt = void 0, this.ETt = 0, this._Nt = 0, this.cHe = () => {
+        super(...arguments), this.hNt = void 0, this.lNt = void 0, this.ETt = 0, this._Nt = 0, this.cHe =
+    () => {
             var e = new CookRoleItem_1.CookRoleItem;
             return e.BindOnClickedCallback(this.Tke), e
         }, this.uNt = () => {
-            this.lNt = ModelManager_1.ModelManager.CookModel.GetCookRoleItemDataList(this.ETt), this.hNt.ReloadData(this.lNt), this.cNt()
+            this.lNt = ModelManager_1.ModelManager.CookModel.GetCookRoleItemDataList(this.ETt), this.hNt
+                .ReloadData(this.lNt), this.cNt()
         }, this.Tke = e => {
             this._Nt = e;
             let t = 0;
             for (this.hNt.DeselectCurrentGridProxy(); t < this.lNt.length && e !== this.lNt[t].RoleId; t++);
             this.hNt.SelectGridProxy(t), this.hNt.RefreshGridProxy(t)
         }, this.Mke = () => {
-            ModelManager_1.ModelManager.CookModel.CurrentCookRoleId = this._Nt, this.CloseMe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseCookRole)
+            ModelManager_1.ModelManager.CookModel.CurrentCookRoleId = this._Nt, this.CloseMe(),
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseCookRole)
         }
     }
     OnRegisterComponent() {
@@ -40,7 +43,9 @@ class CookRoleView extends UiViewBase_1.UiViewBase {
         this.hNt && (this.hNt.ClearGridProxies(), this.hNt = void 0)
     }
     OnStart() {
-        this.hNt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.cHe), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "CookSelectRoleButtonText");
+        this.hNt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1)
+            .GetOwner(), this.cHe), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3),
+            "CookSelectRoleButtonText");
         var e = this.OpenParam;
         this.ShowView(e)
     }
@@ -51,7 +56,8 @@ class CookRoleView extends UiViewBase_1.UiViewBase {
         this.SetActive(!e)
     }
     ShowView(e) {
-        this.SetActive(!0), ModelManager_1.ModelManager.CookModel.CurrentCookViewType = 2, this.ETt = e, this._Nt = ModelManager_1.ModelManager.CookModel.CurrentCookRoleId, this.uNt()
+        this.SetActive(!0), ModelManager_1.ModelManager.CookModel.CurrentCookViewType = 2, this.ETt = e, this
+            ._Nt = ModelManager_1.ModelManager.CookModel.CurrentCookRoleId, this.uNt()
     }
     cNt() {
         let e = 0;

@@ -16,7 +16,8 @@ class MediumItemGridStarLevelComponent extends MediumItemGridComponent_1.MediumI
         ]
     }
     OnActivate() {
-        this.xwt = this.GetItem(0), this.GetSprite(1).SetUIActive(!1)
+        this.xwt = this.GetItem(0), this.GetSprite(1)
+            .SetUIActive(!1)
     }
     OnDeactivate() {
         this.wwt.length = 0, this.xwt = void 0
@@ -27,17 +28,21 @@ class MediumItemGridStarLevelComponent extends MediumItemGridComponent_1.MediumI
     OnRefresh(t) {
         if (this.Bwt !== t) {
             this.Bwt = t;
-            var i = this.GetSprite(1).GetOwner();
+            var i = this.GetSprite(1)
+                .GetOwner();
             this.bwt();
             for (let e = 0; e < t; e++) {
                 let t = this.wwt[e];
-                t?.IsValid() || (t = LguiUtil_1.LguiUtil.DuplicateActor(i, this.xwt), this.wwt.push(t)), t?.GetUIItem()?.SetUIActive(!0)
+                t?.IsValid() || (t = LguiUtil_1.LguiUtil.DuplicateActor(i, this.xwt), this.wwt.push(t)), t
+                    ?.GetUIItem()
+                    ?.SetUIActive(!0)
             }
         }
         this.SetActive(!0)
     }
     bwt() {
-        for (const t of this.wwt) t?.GetUIItem()?.SetUIActive(!1)
+        for (const t of this.wwt) t?.GetUIItem()
+            ?.SetUIActive(!1)
     }
 }
 exports.MediumItemGridStarLevelComponent = MediumItemGridStarLevelComponent;

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbRewardRefreshConfig_1 = require("./FbRewardRefreshConfig");
 class FbRewardComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.UBh = !1, this.DBh = 0, this.BBh = !1, this.qBh = void 0, this.kBh = !1, this.GBh = void 0, this.lxc = !1, this._xc = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.UBh = !1, this.DBh = 0, this.BBh = !1, this
+            .qBh = void 0, this.kBh = !1, this.GBh = void 0, this.lxc = !1, this._xc = void 0
     }
     static Create(t) {
         if (t) return new FbRewardComponent(t)
@@ -23,7 +24,8 @@ class FbRewardComponent {
         return this.kBh || (this.kBh = !0, this.GBh = this.FbDataInternal.dropOnEvent()), this.GBh
     }
     get RefreshConfig() {
-        return this.lxc || (this.lxc = !0, this._xc = FbRewardRefreshConfig_1.FbRewardRefreshConfig.Create(this.FbDataInternal.refreshConfig())), this._xc
+        return this.lxc || (this.lxc = !0, this._xc = FbRewardRefreshConfig_1.FbRewardRefreshConfig.Create(this
+            .FbDataInternal.refreshConfig())), this._xc
     }
 }
 exports.FbRewardComponent = FbRewardComponent;

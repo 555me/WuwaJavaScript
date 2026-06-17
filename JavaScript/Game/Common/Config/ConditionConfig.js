@@ -18,7 +18,8 @@ class ConditionConfig extends ConfigBase_1.ConfigBase {
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "获取条件配置错误", ["conditionId", o])
     }
     GetConditionConfigByType(o, n) {
-        for (const e of this.GetConditionGroupConfig(o).GroupId) {
+        for (const e of this.GetConditionGroupConfig(o)
+                .GroupId) {
             var i = this.GetConditionConfig(e);
             if (n === i.Type) return i
         }

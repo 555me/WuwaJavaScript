@@ -8,7 +8,8 @@ class FloroRanchBuffData {
         this.NUe = 0, this.Mne = 0, this.hma = 0, this.Adu = 0, this.Pdu = void 0
     }
     RefreshBuffData(t) {
-        this.NUe = t.Tru, this.Mne = t.s5n, this.hma = t.Fru, this.Adu = t.xru, this.Pdu = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchBuffById(this.Mne)
+        this.NUe = t.Tru, this.Mne = t.s5n, this.hma = t.Fru, this.Adu = t.xru, this.Pdu = ConfigManager_1
+            .ConfigManager.FloroRanchConfig.GetFloroRanchBuffById(this.Mne)
     }
     GetBuffName() {
         return this.Pdu?.Name ?? ""

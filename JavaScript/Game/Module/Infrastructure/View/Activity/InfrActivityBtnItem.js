@@ -23,10 +23,12 @@ class InfrActivityBtnItem extends UiPanelBase_1.UiPanelBase {
         this.Gke = t
     }
     SetText(t) {
-        this.GetText(1).ShowTextNew(t)
+        this.GetText(1)
+            .ShowTextNew(t)
     }
     SetRedPointVisible(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
 }
 exports.InfrActivityBtnItem = InfrActivityBtnItem;

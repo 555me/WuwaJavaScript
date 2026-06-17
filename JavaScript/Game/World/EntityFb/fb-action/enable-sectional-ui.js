@@ -11,10 +11,12 @@ class EnableSectionalUi {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEnableSectionalUi(t, i) {
-        return (i || new EnableSectionalUi).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EnableSectionalUi)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnableSectionalUi(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EnableSectionalUi).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EnableSectionalUi)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -91,7 +93,11 @@ class EnableSectionalUi {
         return t.endObject()
     }
     static createEnableSectionalUi(t, i, e, s, a, n, r, h, o) {
-        return EnableSectionalUi.startEnableSectionalUi(t), EnableSectionalUi.addType(t, i), EnableSectionalUi.addShowMiniMap(t, e), EnableSectionalUi.addShowQuestTrack(t, s), EnableSectionalUi.addShowEsc(t, a), EnableSectionalUi.addShowSystem(t, n), EnableSectionalUi.addShowScreenEffect(t, r), EnableSectionalUi.addShowOther(t, h), EnableSectionalUi.addAlwaysShowUiSections(t, o), EnableSectionalUi.endEnableSectionalUi(t)
+        return EnableSectionalUi.startEnableSectionalUi(t), EnableSectionalUi.addType(t, i), EnableSectionalUi
+            .addShowMiniMap(t, e), EnableSectionalUi.addShowQuestTrack(t, s), EnableSectionalUi.addShowEsc(t, a),
+            EnableSectionalUi.addShowSystem(t, n), EnableSectionalUi.addShowScreenEffect(t, r), EnableSectionalUi
+            .addShowOther(t, h), EnableSectionalUi.addAlwaysShowUiSections(t, o), EnableSectionalUi
+            .endEnableSectionalUi(t)
     }
 }
 exports.EnableSectionalUi = EnableSectionalUi;

@@ -15,7 +15,8 @@ const UE = require("ue"),
 class ActivityRunFailView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.$Fe = void 0, this.YFe = void 0, this.ButtonMap = void 0, this.JFe = () => {
-            ActivityRunController_1.ActivityRunController.RequestTransToParkourChallenge(this.YFe.CurrentChallengeId)
+            ActivityRunController_1.ActivityRunController.RequestTransToParkourChallenge(this.YFe
+                .CurrentChallengeId)
         }, this.zFe = () => {
             this.CloseMe()
         }
@@ -45,31 +46,48 @@ class ActivityRunFailView extends UiViewBase_1.UiViewBase {
         this.YFe = this.OpenParam, this.e3e()
     }
     OnBeforeShow() {
-        this.GetItem(12).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetTexture(16).SetUIActive(!1), this.GetTexture(17).SetUIActive(!1), this.GetText(14).SetUIActive(!0), this.GetUiNiagara(15)?.SetUIActive(!1), this.t3e()
+        this.GetItem(12)
+            .SetUIActive(!1), this.GetItem(13)
+            .SetUIActive(!1), this.GetTexture(16)
+            .SetUIActive(!1), this.GetTexture(17)
+            .SetUIActive(!1), this.GetText(14)
+            .SetUIActive(!0), this.GetUiNiagara(15)
+            ?.SetUIActive(!1), this.t3e()
     }
     t3e() {
         var t = this.GetTexture(2);
-        t.SetColor(UE.Color.FromHex(FAIL_OUTLINE_COLOR)), this.SetTextureByPath(TARGET_ICON_PATH, t), this.GetText(1).ShowTextNew("GenericPromptTypes_4_GeneralText")
+        t.SetColor(UE.Color.FromHex(FAIL_OUTLINE_COLOR)), this.SetTextureByPath(TARGET_ICON_PATH, t), this
+            .GetText(1)
+            .ShowTextNew("GenericPromptTypes_4_GeneralText")
     }
     async ZFe() {
-        this.GetItem(5)?.SetUIActive(!1);
+        this.GetItem(5)
+            ?.SetUIActive(!1);
         var t = this.i3e(this.GetItem(5), 0, this.zFe),
             i = this.i3e(this.GetItem(5), 1, this.JFe),
             t = (await Promise.all([t, i]), this.ButtonMap.get(0)),
             i = this.ButtonMap.get(1);
-        t.SetBtnText("Leave"), t.SetFloatText("InstanceDungeonLeftTimeToAutoLeave", LEAVETIME.toString()), i.SetBtnText("ChallengeAgain")
+        t.SetBtnText("Leave"), t.SetFloatText("InstanceDungeonLeftTimeToAutoLeave", LEAVETIME.toString()), i
+            .SetBtnText("ChallengeAgain")
     }
     o3e() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.$Fe) && TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.$Fe = void 0
+        TimerSystem_1.GameplayTimerSystem.Has(this.$Fe) && TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe),
+            this.$Fe = void 0
     }
     e3e() {
         let t = LEAVETIME + 1;
         this.$Fe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            t <= 0 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.zFe()) : this.ButtonMap.get(0).SetFloatText("InstanceDungeonLeftTimeToAutoLeave", (t--).toString())
+            t <= 0 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.zFe()) : this.ButtonMap
+                .get(0)
+                .SetFloatText("InstanceDungeonLeftTimeToAutoLeave", (t--)
+                    .toString())
         }, CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     OnBeforeDestroy() {
-        this.GetUiNiagara(15)?.SetUIActive(!0), this.GetTexture(16).SetUIActive(!0), this.GetTexture(17).SetUIActive(!0), this.o3e()
+        this.GetUiNiagara(15)
+            ?.SetUIActive(!0), this.GetTexture(16)
+            .SetUIActive(!0), this.GetTexture(17)
+            .SetUIActive(!0), this.o3e()
     }
     async i3e(t, i, e) {
         var s = this.GetItem(5),

@@ -5,12 +5,14 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../../../../Manager/ConfigManager");
 class DockyardItemBlockOriginalData {
     constructor(t) {
-        this.SXl = void 0, this.PosDoublyList = [], this.ValidDoublyList = [], this.PosDataList = [], this.ValidStartPos = {
-            RowIndex: -1,
-            ColIndex: -1
-        }, this.SXl = t;
+        this.SXl = void 0, this.PosDoublyList = [], this.ValidDoublyList = [], this.PosDataList = [], this
+            .ValidStartPos = {
+                RowIndex: -1,
+                ColIndex: -1
+            }, this.SXl = t;
         var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(this.SXl.L8n),
-            i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingShapeConfig(t.Shap).FillState;
+            i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingShapeConfig(t.Shap)
+            .FillState;
         let s = -1,
             n = -1,
             a = -1,
@@ -22,7 +24,8 @@ class DockyardItemBlockOriginalData {
                 this.PosDoublyList[r].push(h), this.PosDataList.push({
                     RowIndex: r,
                     ColIndex: t
-                }), 1 === h && (s = -1 === s ? r : Math.min(s, r), n = -1 === n ? r : Math.max(n, r), a = -1 === a ? t : Math.min(a, t), o = -1 === o ? t : Math.max(o, t))
+                }), 1 === h && (s = -1 === s ? r : Math.min(s, r), n = -1 === n ? r : Math.max(n, r), a = -1 ===
+                    a ? t : Math.min(a, t), o = -1 === o ? t : Math.max(o, t))
             }
         }
         this.ValidStartPos = {

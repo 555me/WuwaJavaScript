@@ -11,10 +11,13 @@ class OnlinePlayerConditionTargetHost {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsOnlinePlayerConditionTargetHost(t, e) {
-        return (e || new OnlinePlayerConditionTargetHost).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new OnlinePlayerConditionTargetHost)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOnlinePlayerConditionTargetHost(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new OnlinePlayerConditionTargetHost).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new OnlinePlayerConditionTargetHost)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class OnlinePlayerConditionTargetHost {
         return t.endObject()
     }
     static createOnlinePlayerConditionTargetHost(t, e) {
-        return OnlinePlayerConditionTargetHost.startOnlinePlayerConditionTargetHost(t), OnlinePlayerConditionTargetHost.addType(t, e), OnlinePlayerConditionTargetHost.endOnlinePlayerConditionTargetHost(t)
+        return OnlinePlayerConditionTargetHost.startOnlinePlayerConditionTargetHost(t),
+            OnlinePlayerConditionTargetHost.addType(t, e), OnlinePlayerConditionTargetHost
+            .endOnlinePlayerConditionTargetHost(t)
     }
 }
 exports.OnlinePlayerConditionTargetHost = OnlinePlayerConditionTargetHost;

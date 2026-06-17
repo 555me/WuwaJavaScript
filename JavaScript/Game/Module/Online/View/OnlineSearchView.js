@@ -26,8 +26,10 @@ class OnlineSearchView extends UiTickViewBase_1.UiTickViewBase {
                 if (Platform_1.Platform.IsCloudGame()) {
                     let e;
                     const i = (0, puerts_1.$ref)("");
-                    UE.KuroCloudGameWrapper.ClipBoardPaste(), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                        UE.LGUIBPLibrary.ClipBoardPaste(i), e = (0, puerts_1.$unref)(i), t.SetText(e)
+                    UE.KuroCloudGameWrapper.ClipBoardPaste(), TimerSystem_1.GameplayTimerSystem.Delay(
+                () => {
+                        UE.LGUIBPLibrary.ClipBoardPaste(i), e = (0, puerts_1.$unref)(i), t.SetText(
+                            e)
                     }, 200)
                 } else {
                     var e = (0, puerts_1.$ref)("");
@@ -36,10 +38,14 @@ class OnlineSearchView extends UiTickViewBase_1.UiTickViewBase {
             else t.SetText("");
             this.h9t()
         }, this.h9t = () => {
-            "" === this.GetInputText(0).GetText() ? this.a9t.RefreshSprite("SP_Paste") : this.a9t.RefreshSprite("SP_Clear")
+            "" === this.GetInputText(0)
+                .GetText() ? this.a9t.RefreshSprite("SP_Paste") : this.a9t.RefreshSprite("SP_Clear")
         }, this.l9t = () => {
-            var e = this.GetInputText(0).GetText();
-            0 < e.length ? OnlineController_1.OnlineController.LobbyQueryPlayersRequest(Number(e)) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("OnlineInvalidUserId")
+            var e = this.GetInputText(0)
+                .GetText();
+            0 < e.length ? OnlineController_1.OnlineController.LobbyQueryPlayersRequest(Number(e)) :
+                ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(
+                    "OnlineInvalidUserId")
         }
     }
     OnRegisterComponent() {
@@ -55,12 +61,16 @@ class OnlineSearchView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        this.a9t = new ButtonAndSpriteItem_1.ButtonAndSpriteItem(this.GetItem(1)), this.a9t.BindCallback(this.aOi);
+        this.a9t = new ButtonAndSpriteItem_1.ButtonAndSpriteItem(this.GetItem(1)), this.a9t.BindCallback(this
+            .aOi);
         var e = this.GetItem(4);
-        this.s9t = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3), e.GetOwner(), this.oOi, !0), this.GetInputText(0).OnTextChange.Bind(this.h9t), this.u8t()
+        this.s9t = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3), e.GetOwner(), this
+                .oOi, !0), this.GetInputText(0)
+            .OnTextChange.Bind(this.h9t), this.u8t()
     }
     OnBeforeDestroy() {
-        ModelManager_1.ModelManager.OnlineModel.CleanSearchResultList(), this.GetInputText(0).OnTextChange.Unbind()
+        ModelManager_1.ModelManager.OnlineModel.CleanSearchResultList(), this.GetInputText(0)
+            .OnTextChange.Unbind()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSearchWorld, this.sOi)
@@ -71,11 +81,14 @@ class OnlineSearchView extends UiTickViewBase_1.UiTickViewBase {
     u8t() {
         this.s9t.RefreshByData(ModelManager_1.ModelManager.OnlineModel.SearchResult, !1, () => {
             var e = this.s9t.UnsafeGetGridProxy(0);
-            e && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 5, "OnlineSearchView_Item_Alpha:" + e.GetRootItem().GetAlpha())
+            e && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 5,
+                "OnlineSearchView_Item_Alpha:" + e.GetRootItem()
+                .GetAlpha())
         }, !0), this.d9t()
     }
     d9t() {
-        this.h9t(), this.GetItem(5).SetUIActive(ModelManager_1.ModelManager.OnlineModel.SearchResult.length <= 0)
+        this.h9t(), this.GetItem(5)
+            .SetUIActive(ModelManager_1.ModelManager.OnlineModel.SearchResult.length <= 0)
     }
 }
 exports.OnlineSearchView = OnlineSearchView;

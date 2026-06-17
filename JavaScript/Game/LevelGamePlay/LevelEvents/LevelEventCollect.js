@@ -23,7 +23,17 @@ class LevelEventCollect extends LevelGeneralBase_1.LevelEventBase {
                 return
         }
         var n;
-        r && ((n = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(r)) ? (o?.IsClientTrigger && LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(n)), (n = n.Entity?.GetComponent(0)) && (n = n.GetPbEntityInitData()) && (n = (0, IComponent_1.getComponent)(n.ComponentsData, "InteractAudioComponent")) && n.InteractEventConfig && (n = n.InteractEventConfig.CollectAkEvent) && ((n = ConfigManager_1.ConfigManager.AudioConfig?.GetAudioPath(n)?.Path) ? AudioController_1.AudioController.PostEvent(n, void 0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 7, "[Audio][LevelEventCollect]collect 未找到资源", ["eventPath", n]))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "LevelEventCollect行为执行时找不到实体", ["EntityId", r]))
+        r && ((n = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(r)) ? (o?.IsClientTrigger &&
+            LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(ModelManager_1.ModelManager
+                .CreatureModel.GetPbDataIdByEntity(n)), (n = n.Entity?.GetComponent(0)) && (n = n
+                .GetPbEntityInitData()) && (n = (0, IComponent_1.getComponent)(n.ComponentsData,
+                "InteractAudioComponent")) && n.InteractEventConfig && (n = n.InteractEventConfig
+                .CollectAkEvent) && ((n = ConfigManager_1.ConfigManager.AudioConfig?.GetAudioPath(n)
+                    ?.Path) ? AudioController_1.AudioController.PostEvent(n, void 0) : Log_1.Log
+                .CheckWarn() && Log_1.Log.Warn("Audio", 7, "[Audio][LevelEventCollect]collect 未找到资源", [
+                    "eventPath", n
+                ]))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7,
+            "LevelEventCollect行为执行时找不到实体", ["EntityId", r]))
     }
 }
 exports.LevelEventCollect = LevelEventCollect;

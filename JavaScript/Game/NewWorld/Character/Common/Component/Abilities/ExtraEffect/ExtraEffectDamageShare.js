@@ -14,20 +14,28 @@ class DamageShare extends ExtraEffectBase_1.BuffEffect {
     InitParameters(t) {
         var e = t.ExtraEffectParameters,
             t = t.ExtraEffectGrowParameters1;
-        this.ShareType = Number(e[0] ?? 0), this.ShareRate = AbilityUtils_1.AbilityUtils.GetLevelValue(t, this.Level, 0) * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND
+        this.ShareType = Number(e[0] ?? 0), this.ShareRate = AbilityUtils_1.AbilityUtils.GetLevelValue(t, this
+            .Level, 0) * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND
     }
     static ApplyBuffShare(t, e, r, i, s) {
         for (var [a, o] of this.GetShareRateMap(t, e)) {
             var a = EntitySystem_1.EntitySystem.Get(a),
-                h = a?.CheckGetComponent(1)?.ActorLocation;
-            (a?.CheckGetComponent(21))?.ExecuteBuffShareDamage({
+                h = a?.CheckGetComponent(1)
+                ?.ActorLocation;
+            (a?.CheckGetComponent(21))
+            ?.ExecuteBuffShareDamage({
                 ...r,
                 HitPosition: h
             }, i, o, s)
         }
     }
     OnExecute(t) {
-        return this.InstigatorEntityId === this.OwnerEntity.Id ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "[DamageShare] Cannot Share damage to oneself.", ["entityId", this.InstigatorEntityId]), [void 0, 0]) : t ? this.IsShareable(t.CalculateType) ? [this.InstigatorEntityId, this.ShareRate] : void 0 : [void 0, 0]
+        return this.InstigatorEntityId === this.OwnerEntity.Id ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn(
+            "Battle", 19, "[DamageShare] Cannot Share damage to oneself.", ["entityId", this
+                .InstigatorEntityId
+            ]), [void 0, 0]) : t ? this.IsShareable(t.CalculateType) ? [this.InstigatorEntityId, this
+            .ShareRate
+        ] : void 0 : [void 0, 0]
     }
     IsShareable(t) {
         switch (this.ShareType) {
@@ -43,11 +51,14 @@ class DamageShare extends ExtraEffectBase_1.BuffEffect {
         var r, i, s = t.GetComponent(226),
             t = s.BuffEffectManager.FilterById(18),
             a = new Map;
-        for (const n of t) n.Check({}, s) && ([r, i] = n.Execute(e), void 0 !== r) && a.set(r, i + (a.get(r) ?? 0));
+        for (const n of t) n.Check({}, s) && ([r, i] = n.Execute(e), void 0 !== r) && a.set(r, i + (a.get(r) ??
+            0));
         if (s?.IsRoleBuffComponent()) {
             var o, h, t = s;
             if (t.HasBuffAuthority() && t.GetFormationBuffComp())
-                for (const u of t.GetFormationBuffComp().BuffEffectManager.FilterById(18)) u.Check({}, s) && ([o, h] = u.Execute(e), void 0 !== o) && a.set(o, h + (a.get(o) ?? 0))
+                for (const u of t.GetFormationBuffComp()
+                        .BuffEffectManager.FilterById(18)) u.Check({}, s) && ([o, h] = u.Execute(e), void 0 !==
+                    o) && a.set(o, h + (a.get(o) ?? 0))
         }
         return a
     }

@@ -38,9 +38,12 @@ class CaptionItem extends UiPanelBase_1.UiPanelBase {
             case "Endless":
                 e = "Tetris3D_title_02", r = "SP_IconCube2"
         }
-        this.GetText(1)?.ShowTextNew(e);
+        this.GetText(1)
+            ?.ShowTextNew(e);
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(r);
-        await this.SetSpriteAsync(t, this.GetSprite(0), !1), this.GetButton(2)?.RootUIComp.SetUIActive(!0), this.GetButton(3)?.RootUIComp.SetUIActive(!0)
+        await this.SetSpriteAsync(t, this.GetSprite(0), !1), this.GetButton(2)
+            ?.RootUIComp.SetUIActive(!0), this.GetButton(3)
+            ?.RootUIComp.SetUIActive(!0)
     }
 }
 exports.CaptionItem = CaptionItem;

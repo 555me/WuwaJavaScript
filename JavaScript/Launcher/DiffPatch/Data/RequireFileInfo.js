@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.DestFileInfo = exports.LocalFileInfo = exports.PakFilePair = exports.RequireFileInfo = exports.PatchParams = exports.MoveParams = exports.isChunk0or1 = void 0;
+        value: !0
+    }), exports.DestFileInfo = exports.LocalFileInfo = exports.PakFilePair = exports.RequireFileInfo = exports
+    .PatchParams = exports.MoveParams = exports.isChunk0or1 = void 0;
 const UE = require("ue"),
     LauncherEnum_1 = require("../../Define/LauncherEnum"),
     LauncherFileLib_1 = require("../../Util/LauncherFileLib"),
@@ -25,7 +26,8 @@ class MoveParams {
 exports.MoveParams = MoveParams;
 class PatchParams {
     constructor(e, t, i, s, r, h, n) {
-        this.DiffFile = e, this.OldDir = t, this.NewDir = i, this.OldModify = s, this.AllDestFiles = r, this.CopySize = h, this.NewRefSize = n, this.PatchSuccess = !1
+        this.DiffFile = e, this.OldDir = t, this.NewDir = i, this.OldModify = s, this.AllDestFiles = r, this
+            .CopySize = h, this.NewRefSize = n, this.PatchSuccess = !1
     }
 }
 exports.PatchParams = PatchParams;
@@ -43,7 +45,8 @@ class PakFilePair {
 exports.PakFilePair = PakFilePair;
 class LocalFileInfo {
     constructor(e, t, i) {
-        this.KeyName = e, this.FilePath = t, this.ExpectSize = i, this.k2C = -1n, this.IsChunk0or1 = !1, this.k2C = UE.KuroLauncherLibrary.GetFileSize(this.FilePath), this.IsChunk0or1 = isChunk0or1(this.FilePath)
+        this.KeyName = e, this.FilePath = t, this.ExpectSize = i, this.k2C = -1n, this.IsChunk0or1 = !1, this.k2C =
+            UE.KuroLauncherLibrary.GetFileSize(this.FilePath), this.IsChunk0or1 = isChunk0or1(this.FilePath)
     }
     GetSelfSize() {
         return 0n <= this.k2C ? this.k2C : 0n
@@ -69,13 +72,20 @@ class LocalFileInfo {
 }
 class DestFileInfo extends(exports.LocalFileInfo = LocalFileInfo) {
     constructor(e, t, i, s, r) {
-        if (super(e, t, i), this.RemoteRoute = s, this.ExpectHash = r, this.ExpectSize <= 0n) throw new Error("the new resource file size is unknown! file:" + this.KeyName)
+        if (super(e, t, i), this.RemoteRoute = s, this.ExpectHash = r, this.ExpectSize <= 0n) throw new Error(
+            "the new resource file size is unknown! file:" + this.KeyName)
     }
     q2C() {
         let e = UE.KuroLauncherLibrary.GetFileSize(this.FilePath),
             t = -1n;
         var i = this.FilePath + LauncherEnum_1.TEMP_DOWNLOAD_SUFFIX;
-        return 0n <= e ? (UE.BlueprintPathsLibrary.FileExists(i) && (LauncherLog_1.LauncherLog.Info("delete local tmp file. both exist it and tmp.", ["file", this.KeyName]), UE.KuroLauncherLibrary.DeleteFile(i)), e > this.ExpectSize && (LauncherLog_1.LauncherLog.Info("delete local file. size > expect", ["file", this.KeyName]), UE.KuroLauncherLibrary.DeleteFile(this.FilePath), e = -1n)) : (t = UE.KuroLauncherLibrary.GetFileSize(i)) > this.ExpectSize && (LauncherLog_1.LauncherLog.Info("delete local tmp file. size > expect", ["path", i]), UE.KuroLauncherLibrary.DeleteFile(i), t = -1n), [e, t]
+        return 0n <= e ? (UE.BlueprintPathsLibrary.FileExists(i) && (LauncherLog_1.LauncherLog.Info(
+                    "delete local tmp file. both exist it and tmp.", ["file", this.KeyName]), UE
+                .KuroLauncherLibrary.DeleteFile(i)), e > this.ExpectSize && (LauncherLog_1.LauncherLog.Info(
+                    "delete local file. size > expect", ["file", this.KeyName]), UE.KuroLauncherLibrary
+                .DeleteFile(this.FilePath), e = -1n)) : (t = UE.KuroLauncherLibrary.GetFileSize(i)) > this
+            .ExpectSize && (LauncherLog_1.LauncherLog.Info("delete local tmp file. size > expect", ["path", i]), UE
+                .KuroLauncherLibrary.DeleteFile(i), t = -1n), [e, t]
     }
     GetSelfSize() {
         var [e] = this.q2C();

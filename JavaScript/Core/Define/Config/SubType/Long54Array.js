@@ -14,7 +14,8 @@ class Long54Array {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsLong54Array(t, r) {
-        return (r || new Long54Array).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new Long54Array)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     GetArraylongAt(t) {
         return this.arraylong(t)
@@ -29,7 +30,9 @@ class Long54Array {
     }
     arraylongArray() {
         var t = this.J7.__offset(this.z7, 4);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.Long54Array = Long54Array;

@@ -12,14 +12,17 @@ class QteCallback {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsQteCallback(t, e) {
-        return (e || new QteCallback).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new QteCallback)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsQteCallback(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new QteCallback).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new QteCallback)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     actions(t, e) {
         var a = this.bb.__offset(this.bb_pos, 4);
-        return a ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + a) + 4 * t), this.bb) : void 0
+        return a ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + a) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -50,7 +53,8 @@ class QteCallback {
         return t.endObject()
     }
     static createQteCallback(t, e, a) {
-        return QteCallback.startQteCallback(t), QteCallback.addActions(t, e), QteCallback.addSendSelfEvent(t, a), QteCallback.endQteCallback(t)
+        return QteCallback.startQteCallback(t), QteCallback.addActions(t, e), QteCallback.addSendSelfEvent(t, a),
+            QteCallback.endQteCallback(t)
     }
 }
 exports.QteCallback = QteCallback;

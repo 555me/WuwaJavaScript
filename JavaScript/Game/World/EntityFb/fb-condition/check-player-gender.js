@@ -11,10 +11,12 @@ class CheckPlayerGender {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsCheckPlayerGender(e, r) {
-        return (r || new CheckPlayerGender).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new CheckPlayerGender)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckPlayerGender(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new CheckPlayerGender).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new CheckPlayerGender)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CheckPlayerGender {
         return e.endObject()
     }
     static createCheckPlayerGender(e, r, t) {
-        return CheckPlayerGender.startCheckPlayerGender(e), CheckPlayerGender.addType(e, r), CheckPlayerGender.addGender(e, t), CheckPlayerGender.endCheckPlayerGender(e)
+        return CheckPlayerGender.startCheckPlayerGender(e), CheckPlayerGender.addType(e, r), CheckPlayerGender
+            .addGender(e, t), CheckPlayerGender.endCheckPlayerGender(e)
     }
 }
 exports.CheckPlayerGender = CheckPlayerGender;

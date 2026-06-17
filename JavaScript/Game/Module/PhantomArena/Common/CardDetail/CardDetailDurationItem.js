@@ -13,7 +13,8 @@ class CardDetailDurationItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        e.Tips && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Tips), this.GetText(1).SetText(e.DurationDesc)
+        e.Tips && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Tips), this.GetText(1)
+            .SetText(e.DurationDesc)
     }
 }
 exports.CardDetailDurationItem = CardDetailDurationItem;

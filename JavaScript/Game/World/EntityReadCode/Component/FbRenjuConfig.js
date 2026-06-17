@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbRenjuConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.bNh = !1, this.LNh = void 0, this.FOh = !1, this.NOh = void 0, this.ANh = !1, this.xNh = 0, this.V1h = !1, this.j1h = void 0, this.L_h = !1, this.A_h = void 0
+        this.FbDataInternal = t, this.bNh = !1, this.LNh = void 0, this.FOh = !1, this.NOh = void 0, this.ANh = !1,
+            this.xNh = 0, this.V1h = !1, this.j1h = void 0, this.L_h = !1, this.A_h = void 0
     }
     static Create(t) {
         if (t) return new FbRenjuConfig(t)

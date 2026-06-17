@@ -21,7 +21,10 @@ class SequenceCamera extends Entity_1.Entity {
         return this.yme
     }
     OnCreate(e) {
-        return e ? !!this.AddComponent(SequenceCameraDisplayComponent_1.SequenceCameraDisplayComponent, 0, e) && !!this.AddComponent(SequenceCameraPlayerComponent_1.SequenceCameraPlayerComponent, 0, e) && (this.RegisterToGameBudgetController(void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "Invalid CameraModelInstance on Create SequenceCamera"), !1)
+        return e ? !!this.AddComponent(SequenceCameraDisplayComponent_1.SequenceCameraDisplayComponent, 0, e) &&
+            !!this.AddComponent(SequenceCameraPlayerComponent_1.SequenceCameraPlayerComponent, 0, e) && (this
+                .RegisterToGameBudgetController(void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error(
+                "Camera", 57, "Invalid CameraModelInstance on Create SequenceCamera"), !1)
     }
     OnStart() {
         return this.ele = this.GetComponent(9), this.yme = this.GetComponent(10), !0

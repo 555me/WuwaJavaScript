@@ -11,10 +11,12 @@ class TowardEntityConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTowardEntityConfig(t, i) {
-        return (i || new TowardEntityConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TowardEntityConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTowardEntityConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TowardEntityConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TowardEntityConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     referenceActorKey(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class TowardEntityConfig {
         return t.endObject()
     }
     static createTowardEntityConfig(t, i, r) {
-        return TowardEntityConfig.startTowardEntityConfig(t), TowardEntityConfig.addReferenceActorKey(t, i), TowardEntityConfig.addTargetEntityId(t, r), TowardEntityConfig.endTowardEntityConfig(t)
+        return TowardEntityConfig.startTowardEntityConfig(t), TowardEntityConfig.addReferenceActorKey(t, i),
+            TowardEntityConfig.addTargetEntityId(t, r), TowardEntityConfig.endTowardEntityConfig(t)
     }
 }
 exports.TowardEntityConfig = TowardEntityConfig;

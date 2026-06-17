@@ -34,8 +34,10 @@ class ConsumeItem extends GridProxyAbstract_1.GridProxyAbstract {
             s = (this.SetItemIcon(s, t.GetConfigId(), this.BelongView), this.GetSprite(5)),
             s = (this.SetItemQualityIcon(s, t.GetConfigId(), this.BelongView), this.GetText(6)),
             t = this.GetItem(7),
-            s = (this.Data.ResonanceLevel ? (t.SetUIActive(!0), s.SetText(this.Data.ResonanceLevel.toString())) : t.SetUIActive(!1), this.GetSprite(3));
-        this.Data.ChipPath ? (s.SetUIActive(!0), this.SetSpriteByPath(this.Data.ChipPath, s, !1)) : s.SetUIActive(!1)
+            s = (this.Data.ResonanceLevel ? (t.SetUIActive(!0), s.SetText(this.Data.ResonanceLevel
+            .toString())) : t.SetUIActive(!1), this.GetSprite(3));
+        this.Data.ChipPath ? (s.SetUIActive(!0), this.SetSpriteByPath(this.Data.ChipPath, s, !1)) : s
+            .SetUIActive(!1)
     }
     Refresh(t, s, i) {
         let e = void 0;
@@ -44,7 +46,8 @@ class ConsumeItem extends GridProxyAbstract_1.GridProxyAbstract {
     UpdateItem(t) {
         var s = this.GetItem(1),
             i = this.GetItem(2);
-        t ? (this.Data = t, this.SetIconState(), s.SetUIActive(!1), i.SetUIActive(!0), this.GetText(8).SetText(this.Data.BottomText)) : (this.Data = t, s.SetUIActive(!0), i.SetUIActive(!1))
+        t ? (this.Data = t, this.SetIconState(), s.SetUIActive(!1), i.SetUIActive(!0), this.GetText(8)
+            .SetText(this.Data.BottomText)) : (this.Data = t, s.SetUIActive(!0), i.SetUIActive(!1))
     }
     SetButtonFunction(t) {
         this.ButtonFunction = t

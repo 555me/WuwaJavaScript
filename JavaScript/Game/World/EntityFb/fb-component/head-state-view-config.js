@@ -11,10 +11,12 @@ class HeadStateViewConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHeadStateViewConfig(t, e) {
-        return (e || new HeadStateViewConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HeadStateViewConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHeadStateViewConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HeadStateViewConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HeadStateViewConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     headStateViewType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class HeadStateViewConfig {
         return t.endObject()
     }
     static createHeadStateViewConfig(t, e, i, a, s) {
-        return HeadStateViewConfig.startHeadStateViewConfig(t), HeadStateViewConfig.addHeadStateViewType(t, e), HeadStateViewConfig.addZOffset(t, i), HeadStateViewConfig.addForwardOffset(t, a), HeadStateViewConfig.addHeadStateSocketName(t, s), HeadStateViewConfig.endHeadStateViewConfig(t)
+        return HeadStateViewConfig.startHeadStateViewConfig(t), HeadStateViewConfig.addHeadStateViewType(t, e),
+            HeadStateViewConfig.addZOffset(t, i), HeadStateViewConfig.addForwardOffset(t, a), HeadStateViewConfig
+            .addHeadStateSocketName(t, s), HeadStateViewConfig.endHeadStateViewConfig(t)
     }
 }
 exports.HeadStateViewConfig = HeadStateViewConfig;

@@ -11,10 +11,13 @@ class ShowHighlightExploreSkillIcon {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsShowHighlightExploreSkillIcon(i, t) {
-        return (t || new ShowHighlightExploreSkillIcon).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new ShowHighlightExploreSkillIcon)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsShowHighlightExploreSkillIcon(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ShowHighlightExploreSkillIcon).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new ShowHighlightExploreSkillIcon)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +54,10 @@ class ShowHighlightExploreSkillIcon {
         return i.endObject()
     }
     static createShowHighlightExploreSkillIcon(i, t, l, h, o) {
-        return ShowHighlightExploreSkillIcon.startShowHighlightExploreSkillIcon(i), ShowHighlightExploreSkillIcon.addType(i, t), ShowHighlightExploreSkillIcon.addSkillType(i, l), ShowHighlightExploreSkillIcon.addDuration(i, h), ShowHighlightExploreSkillIcon.addIsSwitchBack(i, o), ShowHighlightExploreSkillIcon.endShowHighlightExploreSkillIcon(i)
+        return ShowHighlightExploreSkillIcon.startShowHighlightExploreSkillIcon(i), ShowHighlightExploreSkillIcon
+            .addType(i, t), ShowHighlightExploreSkillIcon.addSkillType(i, l), ShowHighlightExploreSkillIcon
+            .addDuration(i, h), ShowHighlightExploreSkillIcon.addIsSwitchBack(i, o), ShowHighlightExploreSkillIcon
+            .endShowHighlightExploreSkillIcon(i)
     }
 }
 exports.ShowHighlightExploreSkillIcon = ShowHighlightExploreSkillIcon;

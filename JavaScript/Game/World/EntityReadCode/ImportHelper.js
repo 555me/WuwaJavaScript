@@ -18,7 +18,8 @@ class ImportHelper {
         if (i) return i.Time = Date.now(), t.Update(i), i.Module;
         r = r(e);
         if (r) {
-            for ((i = new Entry).Path = e, i.Time = Date.now(), i.Module = r, o.set(e, i), t.Push(i); t.Size > DEFAULT_CAPACITY;) {
+            for ((i = new Entry)
+                .Path = e, i.Time = Date.now(), i.Module = r, o.set(e, i), t.Push(i); t.Size > DEFAULT_CAPACITY;) {
                 var p = ImportHelper.mp.Pop();
                 o.delete(p.Path)
             }
@@ -31,8 +32,11 @@ class ImportHelper {
         if (e) {
             r = e[t];
             if (r) return new r;
-            Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "ImportHelper.CreateInstance失败", ["className", t])
+            Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "ImportHelper.CreateInstance失败", ["className",
+                t])
         }
     }
-}(exports.ImportHelper = ImportHelper).E7 = (e, r) => e.Time - r.Time, ImportHelper.mp = new PriorityQueue_1.PriorityQueue(ImportHelper.E7), ImportHelper.v3o = new Map;
+}(exports.ImportHelper = ImportHelper)
+.E7 = (e, r) => e.Time - r.Time, ImportHelper.mp = new PriorityQueue_1.PriorityQueue(ImportHelper.E7), ImportHelper
+    .v3o = new Map;
 //# sourceMappingURL=ImportHelper.js.map

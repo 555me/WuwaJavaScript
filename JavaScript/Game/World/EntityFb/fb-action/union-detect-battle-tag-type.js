@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionDetectBattleTagType = exports.unionToUnionDetectBattleTagType = exports.UnionDetectBattleTagType = void 0;
+        value: !0
+    }), exports.unionListToUnionDetectBattleTagType = exports.unionToUnionDetectBattleTagType = exports
+    .UnionDetectBattleTagType = void 0;
 const detect_battle_monster_on_ground_js_1 = require("../fb-action/detect-battle-monster-on-ground.js");
 var UnionDetectBattleTagType;
 
@@ -25,7 +26,9 @@ function unionListToUnionDetectBattleTagType(t, e, n) {
         default:
             return
     }
-}! function(t) {
+}! function (t) {
     t[t.NONE = 0] = "NONE", t[t.DetectBattleMonsterOnGround = 1] = "DetectBattleMonsterOnGround"
-}(UnionDetectBattleTagType = exports.UnionDetectBattleTagType || (exports.UnionDetectBattleTagType = {})), exports.unionToUnionDetectBattleTagType = unionToUnionDetectBattleTagType, exports.unionListToUnionDetectBattleTagType = unionListToUnionDetectBattleTagType;
+}(UnionDetectBattleTagType = exports.UnionDetectBattleTagType || (exports.UnionDetectBattleTagType = {})), exports
+    .unionToUnionDetectBattleTagType = unionToUnionDetectBattleTagType, exports.unionListToUnionDetectBattleTagType =
+    unionListToUnionDetectBattleTagType;
 //# sourceMappingURL=union-detect-battle-tag-type.js.map

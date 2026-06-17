@@ -12,7 +12,8 @@ class FlowActionSetHeadIconVisible extends FlowActionBase_1.FlowActionBase {
     }
     OnExecute() {
         var e = this.ActionInfo.Params;
-        this.nYa = !0, ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.UpdatePortraitVisible(e, this.$$i)
+        this.nYa = !0, ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.UpdatePortraitVisible(
+            e, this.$$i)
     }
     OnInterruptExecute() {
         this.nYa = !1, this.FinishExecute(!0)

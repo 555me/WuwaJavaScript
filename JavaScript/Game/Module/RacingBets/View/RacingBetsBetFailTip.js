@@ -16,7 +16,8 @@ class RacingBetsBetFailTip extends UiViewBase_1.UiViewBase {
             this.CloseMe()
         }, this.GTc = () => {
             var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
-            e && e.GetLegMatchData(this.G11) && (RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(e.Id, this.G11), this.CloseMe())
+            e && e.GetLegMatchData(this.G11) && (RacingBetsController_1.RacingBetsController
+                .RacingBetMatchActionRequest(e.Id, this.G11), this.CloseMe())
         }
     }
     OnRegisterComponent() {
@@ -37,11 +38,25 @@ class RacingBetsBetFailTip extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.hM1 = new RacingBetsCostItem_1.RacingBetsCostItem, await this.hM1.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
+        this.hM1 = new RacingBetsCostItem_1.RacingBetsCostItem, await this.hM1.CreateThenShowByActorAsync(this
+            .GetItem(4)
+            .GetOwner())
     }
     OnBeforeShow() {
         var e, i, t, s, a = this.OpenParam;
-        void 0 === a ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsFailTip OnBeforeShow matchResult is undefined") : (e = (i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()).GetLegMatchData(a.mJ_), this.G11 = a.mJ_, this.GetArtText(0).SetText(a.L8c.toString()), s = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetConversionRate(a.L8c), i = i.GetCurrencyItemId(), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i), this.SetTextureShowUntilLoaded(t.Icon, this.GetTexture(3)), this.GetText(2).SetText(a.T8c + " x " + s / 100), this.hM1.RefreshUi(i, a.DS_), t = DangoManager_1.DangoManager.GetDangoData(a.I8c), s = DangoManager_1.DangoManager.GetDangoData(a.b8c), this.SetTextureShowUntilLoaded(s.IconAttack, this.GetTexture(7)), this.SetTextureShowUntilLoaded(t.IconDamageLarge, this.GetTexture(1)), this.GetText(9).ShowTextNew(e?.Name ?? ""))
+        void 0 === a ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58,
+            "RacingBetsFailTip OnBeforeShow matchResult is undefined") : (e = (i = ModelManager_1
+                .ModelManager.RacingBetsModel.GetRacingBetsSeasonData())
+            .GetLegMatchData(a.mJ_), this.G11 = a.mJ_, this.GetArtText(0)
+            .SetText(a.L8c.toString()), s = ConfigManager_1.ConfigManager.RacingBetsConfig
+            .GetRacingBetConversionRate(a.L8c), i = i.GetCurrencyItemId(), t = ConfigManager_1.ConfigManager
+            .InventoryConfig.GetItemConfigData(i), this.SetTextureShowUntilLoaded(t.Icon, this.GetTexture(
+                3)), this.GetText(2)
+            .SetText(a.T8c + " x " + s / 100), this.hM1.RefreshUi(i, a.DS_), t = DangoManager_1.DangoManager
+            .GetDangoData(a.I8c), s = DangoManager_1.DangoManager.GetDangoData(a.b8c), this
+            .SetTextureShowUntilLoaded(s.IconAttack, this.GetTexture(7)), this.SetTextureShowUntilLoaded(t
+                .IconDamageLarge, this.GetTexture(1)), this.GetText(9)
+            .ShowTextNew(e?.Name ?? ""))
     }
 }
 exports.RacingBetsBetFailTip = RacingBetsBetFailTip;

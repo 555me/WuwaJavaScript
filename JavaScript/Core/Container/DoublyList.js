@@ -10,13 +10,15 @@ class DoublyLinkedNode {
 exports.DoublyLinkedNode = DoublyLinkedNode;
 class DoublyLinkedList {
     constructor(t) {
-        this.t7 = void 0, this.i7 = void 0, this.s7 = 0, this.t7 = new DoublyLinkedNode(t), this.t7.Next = this.t7, this.t7.Pre = this.t7, this.i7 = this.t7, this.s7 = 1
+        this.t7 = void 0, this.i7 = void 0, this.s7 = 0, this.t7 = new DoublyLinkedNode(t), this.t7.Next = this.t7,
+            this.t7.Pre = this.t7, this.i7 = this.t7, this.s7 = 1
     }
     static From(t) {
         var i = t["length"],
             s = new DoublyLinkedList(t.shift());
         return s.s7 = i, t.reduce((t, i) => {
-            if (t) return t.Next = new DoublyLinkedNode(i), (t.Next.Pre = t).Next
+            if (t) return t.Next = new DoublyLinkedNode(i), (t.Next.Pre = t)
+                .Next
         }, s.t7), s
     }
     get CountWithHead() {
@@ -33,14 +35,17 @@ class DoublyLinkedList {
     Insert(t, i) {
         var s, t = new DoublyLinkedNode(t),
             e = this.Find(t => t === i);
-        return e && (s = e.Next, (e.Next = t).Pre = e, (t.Next = s) && (s.Pre = t), this.s7++), t.Next || (this.i7 = t), t
+        return e && (s = e.Next, (e.Next = t)
+            .Pre = e, (t.Next = s) && (s.Pre = t), this.s7++), t.Next || (this.i7 = t), t
     }
     Remove(i) {
         var t = this.Find(t => t === i);
-        t && (this.t7 === t && (this.t7 = t.Next), t === this.i7 && (this.i7 = t?.Pre), t.Pre && (t.Pre.Next = t.Next), t.Next && (t.Next.Pre = t.Pre), this.s7--)
+        t && (this.t7 === t && (this.t7 = t.Next), t === this.i7 && (this.i7 = t?.Pre), t.Pre && (t.Pre.Next = t
+            .Next), t.Next && (t.Next.Pre = t.Pre), this.s7--)
     }
     RemoveThis(t) {
-        this.t7 !== t && (t === this.i7 && (this.i7 = t.Pre), t.Pre && (t.Pre.Next = t.Next), t.Next && (t.Next.Pre = t.Pre), this.s7--)
+        this.t7 !== t && (t === this.i7 && (this.i7 = t.Pre), t.Pre && (t.Pre.Next = t.Next), t.Next && (t.Next
+            .Pre = t.Pre), this.s7--)
     }
     AddTail(t) {
         var t = new DoublyLinkedNode(t),

@@ -9,9 +9,10 @@ class OpenSystemActivity extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, t) {
         if (!e) return !0;
         const r = new CustomPromise_1.CustomPromise;
-        return !!ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(e.BoardId, 4, void 0, e => {
-            r.SetResult(e)
-        }) && r.Promise
+        return !!ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(e.BoardId, 4, void 0,
+            e => {
+                r.SetResult(e)
+            }) && r.Promise
     }
     GetViewName(e, t) {
         return "CommonActivityView"

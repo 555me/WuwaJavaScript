@@ -25,7 +25,9 @@ class FullScreenNiagaraItem extends BattleChildView_1.BattleChildView {
         this.Tht = e;
         const t = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.NiagaraSystem, e => {
-            e && this.RootItem && (this.Lht = this.GetUiNiagara(0), this.Lht) ? (this.Lht.SetNiagaraSystem(void 0), this.Lht.SetNiagaraSystem(e), t.SetResult(!0)) : t.SetResult(!1)
+            e && this.RootItem && (this.Lht = this.GetUiNiagara(0), this.Lht) ? (this.Lht
+                    .SetNiagaraSystem(void 0), this.Lht.SetNiagaraSystem(e), t.SetResult(!0)) : t
+                .SetResult(!1)
         }), await t.Promise, !0
     }
     SetNiagaraFloatValue(e, t) {
@@ -33,7 +35,8 @@ class FullScreenNiagaraItem extends BattleChildView_1.BattleChildView {
     }
     SetVisible(e) {
         var t = this.GetUiNiagara(0);
-        e ? t.ActivateSystem(!0) : (this.Lht.SetNiagaraSystem(void 0), this.Lht.DeactivateSystem()), this.SetActive(e)
+        e ? t.ActivateSystem(!0) : (this.Lht.SetNiagaraSystem(void 0), this.Lht.DeactivateSystem()), this
+            .SetActive(e)
     }
 }
 exports.FullScreenNiagaraItem = FullScreenNiagaraItem;

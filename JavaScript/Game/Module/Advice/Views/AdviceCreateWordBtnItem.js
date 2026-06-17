@@ -11,7 +11,8 @@ const UE = require("ue"),
 class AdviceCreateWordBtnItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.E9 = 0, this.Xy = 0, this.YP = () => {
-            0 === this.E9 ? (this.$7e(), UiManager_1.UiManager.OpenView("AdviceSortWordView")) : (this.Q7e(), UiManager_1.UiManager.OpenView("AdviceWordView"))
+            0 === this.E9 ? (this.$7e(), UiManager_1.UiManager.OpenView("AdviceSortWordView")) : (this
+            .Q7e(), UiManager_1.UiManager.OpenView("AdviceWordView"))
         }, this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent() {
@@ -31,7 +32,10 @@ class AdviceCreateWordBtnItem extends UiPanelBase_1.UiPanelBase {
     $7e() {
         var e, i = ModelManager_1.ModelManager.AdviceModel,
             r = i.CurrentWordMap.get(this.Xy);
-        void 0 !== r && 0 < r ? (e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceWordType(r), i.CurrentSelectSortTypeId = e, i.CurrentSelectSortWordId = r) : (e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceWordTypeConfigs()[0].Id, i.CurrentSelectSortTypeId = e, i.CurrentSelectSortWordId = -1), i.CurrentSelectWordIndex = this.Xy
+        void 0 !== r && 0 < r ? (e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceWordType(r), i
+            .CurrentSelectSortTypeId = e, i.CurrentSelectSortWordId = r) : (e = ConfigManager_1
+            .ConfigManager.AdviceConfig.GetAdviceWordTypeConfigs()[0].Id, i.CurrentSelectSortTypeId = e, i
+            .CurrentSelectSortWordId = -1), i.CurrentSelectWordIndex = this.Xy
     }
     Q7e() {
         var e = ModelManager_1.ModelManager.AdviceModel;
@@ -42,7 +46,12 @@ class AdviceCreateWordBtnItem extends UiPanelBase_1.UiPanelBase {
     }
     Y7e() {
         var e;
-        0 === this.E9 ? 0 < (e = ModelManager_1.ModelManager.AdviceModel.CurrentWordMap.get(this.Xy)) ? (e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceWordText(e), this.GetText(1).SetText(e)) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "ChangeWord") : 0 < (e = ModelManager_1.ModelManager.AdviceModel.CurrentConjunctionId) ? (e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceConjunctionText(e), this.GetText(1).SetText(e)) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "ChangeWord")
+        0 === this.E9 ? 0 < (e = ModelManager_1.ModelManager.AdviceModel.CurrentWordMap.get(this.Xy)) ? (e =
+            ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceWordText(e), this.GetText(1)
+            .SetText(e)) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "ChangeWord") : 0 < (e =
+            ModelManager_1.ModelManager.AdviceModel.CurrentConjunctionId) ? (e = ConfigManager_1
+            .ConfigManager.AdviceConfig.GetAdviceConjunctionText(e), this.GetText(1)
+            .SetText(e)) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "ChangeWord")
     }
 }
 exports.AdviceCreateWordBtnItem = AdviceCreateWordBtnItem;

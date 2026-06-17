@@ -11,10 +11,16 @@ class CharEnviInteractionEffect extends CharRenderBase_1.CharRenderBase {
     }
     Start() {
         var e;
-        this.EnviInteractionComponent || (e = this.GetRenderingComponent().GetOwner(), this.EnviInteractionComponent = e.AddComponentByClass(UE.KuroEnviInteractionComponent.StaticClass(), !1, new UE.Transform, !1)), this.EnviInteractionComponent && (this.EnviInteractionComponent.bCalEnviInteractionData = !0, this.EnviInteractionComponent.RegisterComponentToSystem(), this.EnviInteractionComponent.bUpdateWaterEID = !1, this.EnviInteractionComponent.RayToOffset.Z = -3e3), this.OnInitSuccess()
+        this.EnviInteractionComponent || (e = this.GetRenderingComponent()
+                .GetOwner(), this.EnviInteractionComponent = e.AddComponentByClass(UE
+                    .KuroEnviInteractionComponent.StaticClass(), !1, new UE.Transform, !1)), this
+            .EnviInteractionComponent && (this.EnviInteractionComponent.bCalEnviInteractionData = !0, this
+                .EnviInteractionComponent.RegisterComponentToSystem(), this.EnviInteractionComponent
+                .bUpdateWaterEID = !1, this.EnviInteractionComponent.RayToOffset.Z = -3e3), this.OnInitSuccess()
     }
     Destroy() {
-        this.EnviInteractionComponent && this.EnviInteractionComponent.GetOwner()?.K2_DestroyComponent(this.EnviInteractionComponent)
+        this.EnviInteractionComponent && this.EnviInteractionComponent.GetOwner()
+            ?.K2_DestroyComponent(this.EnviInteractionComponent)
     }
     GetStatName() {
         return "CharEnviInteractionEffect"

@@ -35,20 +35,24 @@ class RouletteAssemblyGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedi
                 break;
             case 1:
                 s = t;
-                s.IconPath.includes("Atlas") ? o.SpriteIconPath = s.IconPath : o.IconPath = s.IconPath, o.BottomTextId = t.Name;
+                s.IconPath.includes("Atlas") ? o.SpriteIconPath = s.IconPath : o.IconPath = s.IconPath, o
+                    .BottomTextId = t.Name;
                 break;
             case 2:
                 var s = t,
-                    s = (o.ItemConfigId = s.Id, o.BottomText = s.ItemNum.toString(), ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(t.Id));
+                    s = (o.ItemConfigId = s.Id, o.BottomText = s.ItemNum.toString(), ModelManager_1.ModelManager
+                        .InventoryModel.GetCommonItemData(t.Id));
                 s && (s = s.GetConfig(), o.BuffIconType = s.ItemBuffType)
         }
         this.Apply(o), this.Data.Index = r, this.SetSelected(e)
     }
     OnSelected(e) {
-        this.GetItemGridExtendToggle().SetToggleState(1, e)
+        this.GetItemGridExtendToggle()
+            .SetToggleState(1, e)
     }
     OnDeselected(e) {
-        this.GetItemGridExtendToggle().SetToggleState(0, e)
+        this.GetItemGridExtendToggle()
+            .SetToggleState(0, e)
     }
 }
 exports.RouletteAssemblyGridItem = RouletteAssemblyGridItem;

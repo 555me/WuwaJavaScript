@@ -10,7 +10,9 @@ const UE = require("ue"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils");
 class PointInPolygonTest {
     constructor() {
-        this.$Ri = "/Game/Aki/Data/PathLine/Pathline_EdgeWall/BP_BasePathLine_Edgewall.BP_BasePathLine_Edgewall_C", this.IsSplineInit = !1, this.YRi = new BinSet, this.JRi = new Array, this.zRi = Vector2D_1.Vector2D.Create()
+        this.$Ri = "/Game/Aki/Data/PathLine/Pathline_EdgeWall/BP_BasePathLine_Edgewall.BP_BasePathLine_Edgewall_C",
+            this.IsSplineInit = !1, this.YRi = new BinSet, this.JRi = new Array, this.zRi = Vector2D_1.Vector2D
+            .Create()
     }
     InitSpline() {
         var t = this.$Ri;
@@ -21,7 +23,9 @@ class PointInPolygonTest {
     zwe(t) {
         t = ActorSystem_1.ActorSystem.Get(t, MathUtils_1.MathUtils.DefaultTransformDouble);
         let e = void 0;
-        t.IsA(UE.BP_BasePathLine_Edgewall_C.StaticClass()) && (r = (e = t).OriginalLocation, r = UE.KismetMathLibrary.Conv_VectorToVectorDouble(r), t.D_K2_SetActorLocationAndRotation(r, Rotator_1.Rotator.ZeroRotator, !1, void 0, !1));
+        t.IsA(UE.BP_BasePathLine_Edgewall_C.StaticClass()) && (r = (e = t)
+            .OriginalLocation, r = UE.KismetMathLibrary.Conv_VectorToVectorDouble(r), t
+            .D_K2_SetActorLocationAndRotation(r, Rotator_1.Rotator.ZeroRotator, !1, void 0, !1));
         var i = e.Spline,
             r = i.GetNumberOfSplinePoints();
         this.JRi.slice(0, r);
@@ -34,7 +38,8 @@ class PointInPolygonTest {
     eBe(t, e, i, r, s) {
         let o = i,
             a = r;
-        r < i && (o = r, a = i), s.Bins[t].MinX > o && (s.Bins[t].MinX = o), s.Bins[t].MaxX < a && (s.Bins[t].MaxX = a), s.Bins[t].EdgeSet[e].MinX = o, s.Bins[t].EdgeSet[e].MaxX = a
+        r < i && (o = r, a = i), s.Bins[t].MinX > o && (s.Bins[t].MinX = o), s.Bins[t].MaxX < a && (s.Bins[t].MaxX =
+            a), s.Bins[t].EdgeSet[e].MinX = o, s.Bins[t].EdgeSet[e].MaxX = a
     }
     BinTest(t) {
         if (!this.IsSplineInit) return !0;
@@ -53,11 +58,13 @@ class PointInPolygonTest {
         for (let t = 0; t < l; t++, n++) {
             if (e.X < h[n].MinX) {
                 do {
-                    !h[n].FullCross && (s = h[n].Id, e.Y <= i[s].Y == e.Y <= i[(s + 1) % i.length].Y) || (c = !c), n += 1
+                    !h[n].FullCross && (s = h[n].Id, e.Y <= i[s].Y == e.Y <= i[(s + 1) % i.length].Y) || (c = !c),
+                        n += 1
                 } while (++t < l);
                 return c
             }
-            e.X < h[n].MaxX && (o = i[a = h[n].Id], a = i[(a + 1) % i.length], h[n].FullCross || e.Y <= o.Y != e.Y <= a.Y) && o.X - (o.Y - e.Y) * (a.X - o.X) / (a.Y - o.Y) >= e.X && (c = !c)
+            e.X < h[n].MaxX && (o = i[a = h[n].Id], a = i[(a + 1) % i.length], h[n].FullCross || e.Y <= o.Y != e
+                .Y <= a.Y) && o.X - (o.Y - e.Y) * (a.X - o.X) / (a.Y - o.Y) >= e.X && (c = !c)
         }
         return c
     }
@@ -66,9 +73,11 @@ class PointInPolygonTest {
         o.BinNum = t, o.Bins = new Array(t), o.MinX = o.MaxX = e[0].X, o.MinY = o.MaxY = e[0].Y;
         for (let t = 1; t < e.length; t++) {
             var r = e[t];
-            o.MinX > r.X ? o.MinX = r.X : o.MaxX < r.X && (o.MaxX = r.X), o.MinY > r.Y ? o.MinY = r.Y : o.MaxY < r.Y && (o.MaxY = r.Y)
+            o.MinX > r.X ? o.MinX = r.X : o.MaxX < r.X && (o.MaxX = r.X), o.MinY > r.Y ? o.MinY = r.Y : o.MaxY < r
+                .Y && (o.MaxY = r.Y)
         }
-        o.MinY -= MathUtils_1.MathUtils.SmallNumber * (o.MaxY - o.MinY), o.MaxY += MathUtils_1.MathUtils.SmallNumber * (o.MaxY - o.MinY), o.DeltaY = (o.MaxY - o.MinY) / t, o.InvDeltaY = 1 / o.DeltaY;
+        o.MinY -= MathUtils_1.MathUtils.SmallNumber * (o.MaxY - o.MinY), o.MaxY += MathUtils_1.MathUtils
+            .SmallNumber * (o.MaxY - o.MinY), o.DeltaY = (o.MaxY - o.MinY) / t, o.InvDeltaY = 1 / o.DeltaY;
         let a = e[e.length - 1],
             h = void 0,
             l = void 0,
@@ -94,7 +103,8 @@ class PointInPolygonTest {
         let u = e.length - 1;
         for (let t = 0; t < e.length; t++) {
             if (h = e[t], a.Y !== h.Y) {
-                var v = ((n = a.Y < h.Y ? (l = h, a) : (l = a, h)).Y - o.MinY) * o.InvDeltaY,
+                var v = ((n = a.Y < h.Y ? (l = h, a) : (l = a, h))
+                        .Y - o.MinY) * o.InvDeltaY,
                     d = Math.floor(v),
                     f = (l.Y - o.MinY) * o.InvDeltaY;
                 let e = Math.floor(f),
@@ -105,7 +115,8 @@ class PointInPolygonTest {
                 for (let t = d; t < e; t++, i = r) {
                     r = n.X + (t + 1 - v) * M;
                     var U = o.Bins[t].Count;
-                    o.Bins[t].Count++, o.Bins[t].EdgeSet[U].Id = u, o.Bins[t].EdgeSet[U].FullCross = s, this.eBe(t, U, i, r, o), s = !0
+                    o.Bins[t].Count++, o.Bins[t].EdgeSet[U].Id = u, o.Bins[t].EdgeSet[U].FullCross = s, this.eBe(t,
+                        U, i, r, o), s = !0
                 }
                 i = r, r = l.X;
                 f = o.Bins[e].Count++;
@@ -113,7 +124,8 @@ class PointInPolygonTest {
             }
             a = h, u = t
         }
-        for (let t = 0; t < o.BinNum; t++) o.Bins[t].EdgeSet.sort((t, e) => t.MinX === e.MinX ? 0 : t.MinX < e.MinX ? -1 : 1)
+        for (let t = 0; t < o.BinNum; t++) o.Bins[t].EdgeSet.sort((t, e) => t.MinX === e.MinX ? 0 : t.MinX < e
+            .MinX ? -1 : 1)
     }
 }
 exports.PointInPolygonTest = PointInPolygonTest;
@@ -129,7 +141,8 @@ class Bin {
 }
 class BinSet {
     constructor() {
-        this.BinNum = 0, this.MinX = 0, this.MaxX = 0, this.MaxY = 0, this.DeltaY = 0, this.InvDeltaY = 0, this.Bins = void 0, this.MinY = 0
+        this.BinNum = 0, this.MinX = 0, this.MaxX = 0, this.MaxY = 0, this.DeltaY = 0, this.InvDeltaY = 0, this
+            .Bins = void 0, this.MinY = 0
     }
 }
 //# sourceMappingURL=PointInPolygonTest.js.map

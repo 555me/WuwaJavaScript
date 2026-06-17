@@ -7,7 +7,8 @@ const Rotator_1 = require("../../../../Core/Utils/Math/Rotator"),
     WuWaGoRollbackPreStates_1 = require("./WuWaGoRollbackPreStates");
 class ActorWorldRollbackCapture {
     constructor(t) {
-        this.Unit = t, this.QTc = void 0, this.tW0 = void 0, this.iW0 = !1, this.QTc = Vector_1.Vector.Create(), this.tW0 = Rotator_1.Rotator.Create();
+        this.Unit = t, this.QTc = void 0, this.tW0 = void 0, this.iW0 = !1, this.QTc = Vector_1.Vector.Create(),
+            this.tW0 = Rotator_1.Rotator.Create();
         var r = t.GetWorldLocation(),
             t = t.GetWorldRotation();
         r && t && (this.QTc.Set(r.X, r.Y, r.Z), this.tW0.Set(t.Pitch, t.Yaw, t.Roll), this.iW0 = !0)
@@ -38,10 +39,12 @@ class WuWaGoBaseUnit {
     }
     CaptureRollback() {}
     IsActorValid() {
-        return this.GetActorRaw()?.IsValid() ?? !1
+        return this.GetActorRaw()
+            ?.IsValid() ?? !1
     }
     GetActorName() {
-        return this.GetActorRaw()?.GetName() ?? ""
+        return this.GetActorRaw()
+            ?.GetName() ?? ""
     }
     GetWorldLocation() {
         var t = this.GetActorRaw();
@@ -68,7 +71,9 @@ class WuWaGoBaseUnit {
     }
     SetActorWorldTransform(t, r, o = !1) {
         var s = this.GetActorRaw();
-        s?.IsValid() && (this.MarkRollbackDirty(), s.D_K2_SetActorLocationAndRotation(t.ToUeVector(), r.ToUeRotator(), !1, void 0, o))
+        s?.IsValid() && (this.MarkRollbackDirty(), s.D_K2_SetActorLocationAndRotation(t.ToUeVector(), r
+        .ToUeRotator(), !1, void 0, o))
     }
-}(exports.WuWaGoBaseUnit = WuWaGoBaseUnit).is0 = 0;
+}(exports.WuWaGoBaseUnit = WuWaGoBaseUnit)
+.is0 = 0;
 //# sourceMappingURL=WuWaGoBaseUnit.js.map

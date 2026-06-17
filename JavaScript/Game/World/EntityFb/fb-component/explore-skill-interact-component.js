@@ -14,10 +14,13 @@ class ExploreSkillInteractComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsExploreSkillInteractComponent(t, i) {
-        return (i || new ExploreSkillInteractComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ExploreSkillInteractComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsExploreSkillInteractComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ExploreSkillInteractComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new ExploreSkillInteractComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -29,7 +32,8 @@ class ExploreSkillInteractComponent {
     }
     optionType() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_explore_skill_interact_option_js_1.UnionExploreSkillInteractOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_explore_skill_interact_option_js_1
+            .UnionExploreSkillInteractOption.NONE
     }
     option(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
@@ -49,7 +53,9 @@ class ExploreSkillInteractComponent {
     }
     matchRoleOptionTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 14);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     matchRoleOption(t, i) {
         var e = this.bb.__offset(this.bb_pos, 16);
@@ -61,7 +67,8 @@ class ExploreSkillInteractComponent {
     }
     searchTargetCfgType() {
         var t = this.bb.__offset(this.bb_pos, 18);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_explore_skill_search_target_cfg_js_1.UnionExploreSkillSearchTargetCfg.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_explore_skill_search_target_cfg_js_1
+            .UnionExploreSkillSearchTargetCfg.NONE
     }
     searchTargetCfg(t) {
         var i = this.bb.__offset(this.bb_pos, 20);
@@ -69,7 +76,8 @@ class ExploreSkillInteractComponent {
     }
     ignoresCollisionCfg(t) {
         var i = this.bb.__offset(this.bb_pos, 22);
-        return i ? (t || new ignores_collision_cfg_js_1.IgnoresCollisionCfg).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new ignores_collision_cfg_js_1.IgnoresCollisionCfg)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startExploreSkillInteractComponent(t) {
         t.startObject(10)

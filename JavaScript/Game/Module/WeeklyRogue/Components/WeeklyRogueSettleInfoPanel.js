@@ -19,7 +19,8 @@ class WeeklyRogueSettleInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), () => new WeeklyRogueSettleInfoPanelItem)
+        this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), () =>
+            new WeeklyRogueSettleInfoPanelItem)
     }
     UpdateData(e) {
         const t = [];
@@ -37,7 +38,8 @@ class WeeklyRogueSettleInfoPanel extends UiPanelBase_1.UiPanelBase {
             IsScoreUp: !1
         })), t.push({
             Title: "WeRogueNewSettleTotalScore",
-            Content: (e.SMs + e.v9u).toString(),
+            Content: (e.SMs + e.v9u)
+                .toString(),
             IsScoreUp: e.y9u
         });
         e = new UiAsyncTask_1.UiAsyncTask("WeeklyRogueSettleInfoPanel.UpdateData", async () => {
@@ -58,14 +60,16 @@ class WeeklyRogueSettleInfoPanelItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     Refresh(e, t, r) {
-        if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title), this.GetText(2).SetText(e.Content), e.IsScoreUp) {
+        if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title), this.GetText(2)
+            .SetText(e.Content), e.IsScoreUp) {
             var i = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew;
             if (!i) return;
             if (!i.GetCycleConfig()) return;
             i = i.GetScoreRate();
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "WeRougeFormationIntegralMultiplier", i)
         }
-        this.GetItem(3)?.SetUIActive(e.IsScoreUp)
+        this.GetItem(3)
+            ?.SetUIActive(e.IsScoreUp)
     }
 }
 exports.WeeklyRogueSettleInfoPanelItem = WeeklyRogueSettleInfoPanelItem;

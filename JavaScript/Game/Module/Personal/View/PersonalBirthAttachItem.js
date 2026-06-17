@@ -21,12 +21,14 @@ class PersonalBirthAttachItem extends AutoAttachItem_1.AutoAttachItem {
         this.wst = void 0
     }
     OnRefreshItem(t) {
-        this.wst = t, this.GetText(0).SetText(ConfigManager_1.ConfigManager.PersonalConfig.GetBirthLocalText(t, this.fqm))
+        this.wst = t, this.GetText(0)
+            .SetText(ConfigManager_1.ConfigManager.PersonalConfig.GetBirthLocalText(t, this.fqm))
     }
     OnMoveItem() {
         var t = this.GetCurrentMovePercentage(),
             t = MathUtils_1.MathUtils.Lerp(MAX_ALPHA, MIN_ALPHA, t);
-        this.kG.X = 1, this.kG.Y = 1, this.kG.Z = 1, this.RootItem.SetUIItemScale(this.kG), this.GetText(0).SetAlpha(t)
+        this.kG.X = 1, this.kG.Y = 1, this.kG.Z = 1, this.RootItem.SetUIItemScale(this.kG), this.GetText(0)
+            .SetAlpha(t)
     }
     BindOnSelected(t) {
         this.q6e = t

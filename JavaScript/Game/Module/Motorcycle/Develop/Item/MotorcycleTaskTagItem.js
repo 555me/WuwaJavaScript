@@ -18,12 +18,21 @@ class MotorcycleTaskTagItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        this.GetItem(1).SetUIActive(3 === e.Type), this.GetItem(2).SetUIActive(2 === e.Type), 2 === e.Type ? (i = e.EndTime, t = TimeUtil_1.TimeUtil.GetServerTime(), i = Math.max(i - t, 1), t = this.FOe(i), i = TimeUtil_1.TimeUtil.GetCountDownDataFormat2(i, t[0], t[1]).CountDownText ?? "", this.GetText(3).SetText(StringUtils_1.StringUtils.Format("{0}", i))) : 3 === e.Type && (t = e.RewardInfo.WaitRewardCount + e.RewardInfo.RewardedCount, i = e.RewardInfo.MaxRewardCount, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "MotorBike_TechCube_RepeatStatus", t, i));
+        this.GetItem(1)
+            .SetUIActive(3 === e.Type), this.GetItem(2)
+            .SetUIActive(2 === e.Type), 2 === e.Type ? (i = e.EndTime, t = TimeUtil_1.TimeUtil.GetServerTime(),
+                i = Math.max(i - t, 1), t = this.FOe(i), i = TimeUtil_1.TimeUtil.GetCountDownDataFormat2(i, t[
+                    0], t[1])
+                .CountDownText ?? "", this.GetText(3)
+                .SetText(StringUtils_1.StringUtils.Format("{0}", i))) : 3 === e.Type && (t = e.RewardInfo
+                .WaitRewardCount + e.RewardInfo.RewardedCount, i = e.RewardInfo.MaxRewardCount, LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(3), "MotorBike_TechCube_RepeatStatus", t, i));
         var i, t = this.GetSprite(0);
         t.SetChangeColor(3 === e.Type, t.changeColor)
     }
     FOe(e) {
-        return e > CommonDefine_1.SECOND_PER_DAY ? [3, 2] : e > CommonDefine_1.SECOND_PER_HOUR ? [2, 1] : e > CommonDefine_1.SECOND_PER_MINUTE ? [1, 0] : [0, 0]
+        return e > CommonDefine_1.SECOND_PER_DAY ? [3, 2] : e > CommonDefine_1.SECOND_PER_HOUR ? [2, 1] : e >
+            CommonDefine_1.SECOND_PER_MINUTE ? [1, 0] : [0, 0]
     }
 }
 exports.MotorcycleTaskTagItem = MotorcycleTaskTagItem;

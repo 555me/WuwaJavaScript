@@ -26,7 +26,8 @@ class RacingBetsSeason {
         return GameUtils_1.GameUtils.ConvertToArray(this.eliminatematchesLength(), this.eliminatematches, this)
     }
     get EliminateMatchesSecond() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.eliminatematchessecondLength(), this.eliminatematchessecond, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.eliminatematchessecondLength(), this
+            .eliminatematchessecond, this)
     }
     get FinalMatches() {
         return this.finalmatches()
@@ -68,7 +69,8 @@ class RacingBetsSeason {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRacingBetsSeason(t, i) {
-        return (i || new RacingBetsSeason).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RacingBetsSeason)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -99,7 +101,9 @@ class RacingBetsSeason {
     }
     groupmatchesArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEliminatematchesAt(t) {
         return this.eliminatematches(t)
@@ -114,7 +118,9 @@ class RacingBetsSeason {
     }
     eliminatematchesArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEliminatematchessecondAt(t) {
         return this.eliminatematchessecond(t)
@@ -129,7 +135,9 @@ class RacingBetsSeason {
     }
     eliminatematchessecondArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     finalmatches() {
         var t = this.J7.__offset(this.z7, 18);
@@ -156,7 +164,9 @@ class RacingBetsSeason {
     }
     oddsupdateArray() {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     gearnum() {
         var t = this.J7.__offset(this.z7, 26);

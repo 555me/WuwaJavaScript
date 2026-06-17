@@ -12,10 +12,12 @@ class VehicleSprint {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsVehicleSprint(e, t) {
-        return (t || new VehicleSprint).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new VehicleSprint)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsVehicleSprint(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleSprint).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleSprint)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     targetVehicleType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class VehicleSprint {
         return e.endObject()
     }
     static createVehicleSprint(e, t, i) {
-        return VehicleSprint.startVehicleSprint(e), VehicleSprint.addTargetVehicleType(e, t), VehicleSprint.addTargetVehicle(e, i), VehicleSprint.endVehicleSprint(e)
+        return VehicleSprint.startVehicleSprint(e), VehicleSprint.addTargetVehicleType(e, t), VehicleSprint
+            .addTargetVehicle(e, i), VehicleSprint.endVehicleSprint(e)
     }
 }
 exports.VehicleSprint = VehicleSprint;

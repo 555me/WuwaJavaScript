@@ -14,7 +14,8 @@ class MediumItemGridSortIndexComponent extends MediumItemGridComponent_1.MediumI
         return "UiItem_ItemSortNum"
     }
     OnRefresh(e) {
-        void 0 === e || 0 === e ? this.SetActive(!1) : (this.GetText(0).SetText(e.toString()), this.SetActive(!0))
+        void 0 === e || 0 === e ? this.SetActive(!1) : (this.GetText(0)
+            .SetText(e.toString()), this.SetActive(!0))
     }
 }
 exports.MediumItemGridSortIndexComponent = MediumItemGridSortIndexComponent;

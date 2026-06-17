@@ -11,10 +11,12 @@ class CheckTrackMoonPopularity {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsCheckTrackMoonPopularity(t, r) {
-        return (r || new CheckTrackMoonPopularity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new CheckTrackMoonPopularity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckTrackMoonPopularity(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new CheckTrackMoonPopularity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new CheckTrackMoonPopularity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CheckTrackMoonPopularity {
         return t.endObject()
     }
     static createCheckTrackMoonPopularity(t, r, o, a) {
-        return CheckTrackMoonPopularity.startCheckTrackMoonPopularity(t), CheckTrackMoonPopularity.addType(t, r), CheckTrackMoonPopularity.addCompare(t, o), CheckTrackMoonPopularity.addPopularity(t, a), CheckTrackMoonPopularity.endCheckTrackMoonPopularity(t)
+        return CheckTrackMoonPopularity.startCheckTrackMoonPopularity(t), CheckTrackMoonPopularity.addType(t, r),
+            CheckTrackMoonPopularity.addCompare(t, o), CheckTrackMoonPopularity.addPopularity(t, a),
+            CheckTrackMoonPopularity.endCheckTrackMoonPopularity(t)
     }
 }
 exports.CheckTrackMoonPopularity = CheckTrackMoonPopularity;

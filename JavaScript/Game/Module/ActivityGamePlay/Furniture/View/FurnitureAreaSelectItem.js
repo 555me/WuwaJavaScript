@@ -27,20 +27,30 @@ class FurnitureAreaSelectItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(t) {
-        this.Pe = t, this.RefreshToggleState(), this.RefreshProgress(), this.RefreshRedDot(), this.RefreshShowState()
+        this.Pe = t, this.RefreshToggleState(), this.RefreshProgress(), this.RefreshRedDot(), this
+            .RefreshShowState()
     }
     RefreshToggleState() {
-        this.Pe && this.GetExtendToggle(0).SetToggleState(this.Pe.IsSelected ? 1 : 0)
+        this.Pe && this.GetExtendToggle(0)
+            .SetToggleState(this.Pe.IsSelected ? 1 : 0)
     }
     RefreshProgress() {
         var t, i;
-        this.Pe && (t = this.Pe.PlacedSlotCount === this.Pe.MaxSlotCount, (i = this.GetText(7)).SetChangeColor(t, i.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "DIY_RegionAtmosphere_Content_1", this.Pe.PlacedSlotCount, this.Pe.MaxSlotCount))
+        this.Pe && (t = this.Pe.PlacedSlotCount === this.Pe.MaxSlotCount, (i = this.GetText(7))
+            .SetChangeColor(t, i.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7),
+                "DIY_RegionAtmosphere_Content_1", this.Pe.PlacedSlotCount, this.Pe.MaxSlotCount))
     }
     RefreshRedDot() {
-        this.Pe && this.GetItem(8).SetUIActive(this.Pe.RedDotShowState)
+        this.Pe && this.GetItem(8)
+            .SetUIActive(this.Pe.RedDotShowState)
     }
     RefreshShowState() {
-        this.Pe && (this.GetItem(1).SetUIActive(!this.Pe.IsUnlock), this.GetItem(4).SetUIActive(this.Pe.IsUnlock), this.SetSpriteByPath(this.Pe.UnlockAreaIcon, this.GetSprite(5), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), this.Pe.AreaName), this.SetSpriteByPath(this.Pe.LockAreaIcon, this.GetSprite(2), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.Pe.AreaName))
+        this.Pe && (this.GetItem(1)
+            .SetUIActive(!this.Pe.IsUnlock), this.GetItem(4)
+            .SetUIActive(this.Pe.IsUnlock), this.SetSpriteByPath(this.Pe.UnlockAreaIcon, this.GetSprite(5),
+                !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), this.Pe.AreaName), this
+            .SetSpriteByPath(this.Pe.LockAreaIcon, this.GetSprite(2), !1), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(3), this.Pe.AreaName))
     }
 }
 exports.FurnitureAreaSelectItem = FurnitureAreaSelectItem;

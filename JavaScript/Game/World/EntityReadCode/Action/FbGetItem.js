@@ -7,7 +7,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     UnionItemGetUiConfigHelper_1 = require("./UnionItemGetUiConfigHelper");
 class FbGetItem {
     constructor(t) {
-        this.FbDataInternal = t, this.tuh = !1, this.iuh = void 0, this.ruh = !1, this.ouh = void 0, this.nuh = !1, this.suh = void 0
+        this.FbDataInternal = t, this.tuh = !1, this.iuh = void 0, this.ruh = !1, this.ouh = void 0, this.nuh = !1,
+            this.suh = void 0
     }
     static Create(t) {
         if (t) return new FbGetItem(t)
@@ -29,7 +30,10 @@ class FbGetItem {
     }
     get UiConfig() {
         var t, i;
-        return !this.nuh && (this.nuh = !0, t = this.FbDataInternal.uiConfigType(), i = UnionItemGetUiConfigHelper_1.UnionItemGetUiConfigHelper.GetUnionItemGetUiConfigObject(t)) && (this.suh = UnionItemGetUiConfigHelper_1.UnionItemGetUiConfigHelper.ReadUnionItemGetUiConfig(t, this.FbDataInternal.uiConfig(i))), this.suh
+        return !this.nuh && (this.nuh = !0, t = this.FbDataInternal.uiConfigType(), i = UnionItemGetUiConfigHelper_1
+            .UnionItemGetUiConfigHelper.GetUnionItemGetUiConfigObject(t)) && (this.suh =
+            UnionItemGetUiConfigHelper_1.UnionItemGetUiConfigHelper.ReadUnionItemGetUiConfig(t, this
+                .FbDataInternal.uiConfig(i))), this.suh
     }
 }
 exports.FbGetItem = FbGetItem;

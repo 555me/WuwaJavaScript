@@ -11,10 +11,12 @@ class ColorPiece {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsColorPiece(e, t) {
-        return (t || new ColorPiece).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ColorPiece)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsColorPiece(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ColorPiece).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ColorPiece)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     color(e) {
         var t = this.bb.__offset(this.bb_pos, 4);

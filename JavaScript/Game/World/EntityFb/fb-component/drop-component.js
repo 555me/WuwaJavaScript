@@ -11,10 +11,12 @@ class DropComponent {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsDropComponent(t, o) {
-        return (o || new DropComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new DropComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDropComponent(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new DropComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new DropComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class DropComponent {
         return t.endObject()
     }
     static createDropComponent(t, o) {
-        return DropComponent.startDropComponent(t), DropComponent.addDisabled(t, o), DropComponent.endDropComponent(t)
+        return DropComponent.startDropComponent(t), DropComponent.addDisabled(t, o), DropComponent.endDropComponent(
+            t)
     }
 }
 exports.DropComponent = DropComponent;

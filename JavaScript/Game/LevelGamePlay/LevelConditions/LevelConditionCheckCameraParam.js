@@ -10,7 +10,10 @@ class LevelConditionCheckCameraParam extends LevelGeneralBase_1.LevelConditionBa
         const r = ModelManager_1.ModelManager.FightPhotoModel;
         var n = e.CameraParam.map(e => {
             var a;
-            return 0 === e.Type ? (a = r.GetFightPhotoExtraOption(0), e.TemplateId === a) : 1 === e.Type ? (a = r.GetFightPhotoExtraOption(1), e.AspectRatioTypeId === a) : 2 === e.Type && (a = r.GetFightPhotoSetupOption(2) ?? 0) >= e.MinBlurIntensity && a <= e.MaxBlurIntensity
+            return 0 === e.Type ? (a = r.GetFightPhotoExtraOption(0), e.TemplateId === a) : 1 === e
+                .Type ? (a = r.GetFightPhotoExtraOption(1), e.AspectRatioTypeId === a) : 2 === e.Type &&
+                (a = r.GetFightPhotoSetupOption(2) ?? 0) >= e.MinBlurIntensity && a <= e
+                .MaxBlurIntensity
         });
         return 0 === e.CheckType ? n.every(Boolean) : 2 === e.CheckType ? n.every(e => !e) : n.some(Boolean)
     }

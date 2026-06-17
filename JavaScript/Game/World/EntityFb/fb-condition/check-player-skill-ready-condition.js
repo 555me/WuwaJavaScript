@@ -12,10 +12,13 @@ class CheckPlayerSkillReadyCondition {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCheckPlayerSkillReadyCondition(i, t) {
-        return (t || new CheckPlayerSkillReadyCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CheckPlayerSkillReadyCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCheckPlayerSkillReadyCondition(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckPlayerSkillReadyCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new CheckPlayerSkillReadyCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +48,9 @@ class CheckPlayerSkillReadyCondition {
         return i.endObject()
     }
     static createCheckPlayerSkillReadyCondition(i, t, e, l) {
-        return CheckPlayerSkillReadyCondition.startCheckPlayerSkillReadyCondition(i), CheckPlayerSkillReadyCondition.addType(i, t), CheckPlayerSkillReadyCondition.addSkillOptionType(i, e), CheckPlayerSkillReadyCondition.addSkillOption(i, l), CheckPlayerSkillReadyCondition.endCheckPlayerSkillReadyCondition(i)
+        return CheckPlayerSkillReadyCondition.startCheckPlayerSkillReadyCondition(i), CheckPlayerSkillReadyCondition
+            .addType(i, t), CheckPlayerSkillReadyCondition.addSkillOptionType(i, e), CheckPlayerSkillReadyCondition
+            .addSkillOption(i, l), CheckPlayerSkillReadyCondition.endCheckPlayerSkillReadyCondition(i)
     }
 }
 exports.CheckPlayerSkillReadyCondition = CheckPlayerSkillReadyCondition;

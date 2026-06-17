@@ -11,10 +11,12 @@ class AirPassageComponent {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsAirPassageComponent(t, s) {
-        return (s || new AirPassageComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AirPassageComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAirPassageComponent(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AirPassageComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new AirPassageComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class AirPassageComponent {
         return t.endObject()
     }
     static createAirPassageComponent(t, s) {
-        return AirPassageComponent.startAirPassageComponent(t), AirPassageComponent.addDisabled(t, s), AirPassageComponent.endAirPassageComponent(t)
+        return AirPassageComponent.startAirPassageComponent(t), AirPassageComponent.addDisabled(t, s),
+            AirPassageComponent.endAirPassageComponent(t)
     }
 }
 exports.AirPassageComponent = AirPassageComponent;

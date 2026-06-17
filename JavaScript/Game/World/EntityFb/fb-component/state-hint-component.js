@@ -12,10 +12,12 @@ class StateHintComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsStateHintComponent(t, e) {
-        return (e || new StateHintComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new StateHintComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStateHintComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new StateHintComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new StateHintComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class StateHintComponent {
     }
     activeConditions(t, e) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (e || new entity_state_condition_js_1.EntityStateCondition).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new entity_state_condition_js_1.EntityStateCondition)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     activeConditionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class StateHintComponent {
         return t.endObject()
     }
     static createStateHintComponent(t, e, i) {
-        return StateHintComponent.startStateHintComponent(t), StateHintComponent.addDisabled(t, e), StateHintComponent.addActiveConditions(t, i), StateHintComponent.endStateHintComponent(t)
+        return StateHintComponent.startStateHintComponent(t), StateHintComponent.addDisabled(t, e),
+            StateHintComponent.addActiveConditions(t, i), StateHintComponent.endStateHintComponent(t)
     }
 }
 exports.StateHintComponent = StateHintComponent;

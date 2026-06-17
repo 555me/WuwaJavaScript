@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbLevelSequenceSectionInfo_1 = require("./FbLevelSequenceSectionInfo");
 class FbLevelSequenceFrameEventComponent {
     constructor(e) {
-        this.FbDataInternal = e, this.q_h = !1, this.k_h = !1, this.BYh = !1, this.qYh = void 0, this.kYh = !1, this.GYh = void 0
+        this.FbDataInternal = e, this.q_h = !1, this.k_h = !1, this.BYh = !1, this.qYh = void 0, this.kYh = !1, this
+            .GYh = void 0
     }
     static Create(e) {
         if (e) return new FbLevelSequenceFrameEventComponent(e)

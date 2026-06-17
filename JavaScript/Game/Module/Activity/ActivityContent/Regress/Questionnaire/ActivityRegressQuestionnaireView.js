@@ -15,19 +15,36 @@ const UE = require("ue"),
     ActivityRegressQuestionnaireLayoutItem_1 = require("./ActivityRegressQuestionnaireLayoutItem");
 class ActivityRegressQuestionnaireView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.M_1 = void 0, this.E_1 = void 0, this.I_1 = () => new ActivityRegressQuestionnaireLayoutItem_1.ActivityRegressQuestionnaireLayoutItem, this.R_1 = () => {
-            var e = ModelManager_1.ModelManager.ActivityRegressModel.GetRegressQuestionnaireRewardDataList(RegressDefine_1.ERegressQuestionnaireType.Type1),
-                e = (this.M_1.RefreshByData(e), ModelManager_1.ModelManager.ActivityRegressModel.GetRegressQuestionnaireRewardDataList(RegressDefine_1.ERegressQuestionnaireType.Type2));
-            this.E_1.RefreshByData(e), this.GetItem(6).SetUIActive(ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.IsQuestionnaireUnlock(RegressDefine_1.ERegressQuestionnaireType.Type2))
-        }, this.T_1 = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.OpenQuestionnaire(RegressDefine_1.ERegressQuestionnaireType.Type1);
-            var e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressQuestionnaireConfig(RegressDefine_1.ERegressQuestionnaireType.Type1);
-            0 === ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetQuestionnaireRewardState(e.Id) && (ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestQuestionOpen(RegressDefine_1.ERegressQuestionnaireType.Type1), ActivityRegressHelper_1.ActivityRegressHelper.ReportRegressLog1061(e.QuestionnaireId))
-        }, this.b_1 = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.OpenQuestionnaire(RegressDefine_1.ERegressQuestionnaireType.Type2);
-            var e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressQuestionnaireConfig(RegressDefine_1.ERegressQuestionnaireType.Type2);
-            0 === ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetQuestionnaireRewardState(e.Id) && (ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestQuestionOpen(RegressDefine_1.ERegressQuestionnaireType.Type2), ActivityRegressHelper_1.ActivityRegressHelper.ReportRegressLog1061(e.QuestionnaireId))
-        }
+        super(...arguments), this.M_1 = void 0, this.E_1 = void 0, this.I_1 = () =>
+            new ActivityRegressQuestionnaireLayoutItem_1.ActivityRegressQuestionnaireLayoutItem, this.R_1 =
+        () => {
+                var e = ModelManager_1.ModelManager.ActivityRegressModel.GetRegressQuestionnaireRewardDataList(
+                        RegressDefine_1.ERegressQuestionnaireType.Type1),
+                    e = (this.M_1.RefreshByData(e), ModelManager_1.ModelManager.ActivityRegressModel
+                        .GetRegressQuestionnaireRewardDataList(RegressDefine_1.ERegressQuestionnaireType.Type2)
+                        );
+                this.E_1.RefreshByData(e), this.GetItem(6)
+                    .SetUIActive(ModelManager_1.ModelManager.ActivityRegressModel.ActivityData
+                        .IsQuestionnaireUnlock(RegressDefine_1.ERegressQuestionnaireType.Type2))
+            }, this.T_1 = () => {
+                ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.OpenQuestionnaire(
+                    RegressDefine_1.ERegressQuestionnaireType.Type1);
+                var e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressQuestionnaireConfig(
+                    RegressDefine_1.ERegressQuestionnaireType.Type1);
+                0 === ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetQuestionnaireRewardState(
+                    e.Id) && (ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController
+                    .RequestQuestionOpen(RegressDefine_1.ERegressQuestionnaireType.Type1),
+                    ActivityRegressHelper_1.ActivityRegressHelper.ReportRegressLog1061(e.QuestionnaireId))
+            }, this.b_1 = () => {
+                ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.OpenQuestionnaire(
+                    RegressDefine_1.ERegressQuestionnaireType.Type2);
+                var e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressQuestionnaireConfig(
+                    RegressDefine_1.ERegressQuestionnaireType.Type2);
+                0 === ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetQuestionnaireRewardState(
+                    e.Id) && (ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController
+                    .RequestQuestionOpen(RegressDefine_1.ERegressQuestionnaireType.Type2),
+                    ActivityRegressHelper_1.ActivityRegressHelper.ReportRegressLog1061(e.QuestionnaireId))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -45,10 +62,12 @@ class ActivityRegressQuestionnaireView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.M_1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.I_1), this.E_1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.I_1)
+        this.M_1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.I_1), this.E_1 =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.I_1)
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetQuestionnaireRedDotChecked(), this.R_1()
+        ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetQuestionnaireRedDotChecked(), this
+        .R_1()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.R_1)

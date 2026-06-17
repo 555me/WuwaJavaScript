@@ -33,13 +33,23 @@ class FeiXueDayRightPanel extends UiPanelBase_1.UiPanelBase {
     SetPanelItemActive(e) {
         switch (e) {
             case 0:
-                this.GetItem(0)?.SetUIActive(!0), this.GetItem(1)?.SetUIActive(!1), this.GetSprite(2)?.SetUIActive(!0), this.GetItem(3)?.SetUIActive(!1);
+                this.GetItem(0)
+                    ?.SetUIActive(!0), this.GetItem(1)
+                    ?.SetUIActive(!1), this.GetSprite(2)
+                    ?.SetUIActive(!0), this.GetItem(3)
+                    ?.SetUIActive(!1);
                 break;
             case 1:
-                this.GetItem(0)?.SetUIActive(!0), this.GetItem(1)?.SetUIActive(!1), this.GetSprite(2)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!0);
+                this.GetItem(0)
+                    ?.SetUIActive(!0), this.GetItem(1)
+                    ?.SetUIActive(!1), this.GetSprite(2)
+                    ?.SetUIActive(!1), this.GetItem(3)
+                    ?.SetUIActive(!0);
                 break;
             case 2:
-                this.GetItem(0)?.SetUIActive(!1), this.GetItem(1)?.SetUIActive(!0)
+                this.GetItem(0)
+                    ?.SetUIActive(!1), this.GetItem(1)
+                    ?.SetUIActive(!0)
         }
     }
 }

@@ -32,46 +32,72 @@ class GameplayShopBaseItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshByData(t) {
-        this.BaseItemProxy = t, this.RefreshQualitySprite(), this.RefreshBottomBgSprite(), this.RefreshItemTexture(), this.RefreshTipsButton(), this.RefreshBuyLimitCountTextText(), this.RefreshNameText(), this.RefreshPriceItem(), this.RefreshPriceTipsText(), this.RefreshRedDot(), this.RefreshBigItemIconTexture(), this.RefreshNormalItemBg(), this.RefreshRaycastTarget()
+        this.BaseItemProxy = t, this.RefreshQualitySprite(), this.RefreshBottomBgSprite(), this
+            .RefreshItemTexture(), this.RefreshTipsButton(), this.RefreshBuyLimitCountTextText(), this
+            .RefreshNameText(), this.RefreshPriceItem(), this.RefreshPriceTipsText(), this.RefreshRedDot(), this
+            .RefreshBigItemIconTexture(), this.RefreshNormalItemBg(), this.RefreshRaycastTarget()
     }
     RefreshQualitySprite() {
         this.BaseItemProxy && this.SetSpriteByPath(this.BaseItemProxy.QualitySpritePath, this.GetSprite(0), !1)
     }
     RefreshBottomBgSprite() {
-        this.BaseItemProxy && this.GetSprite(1).SetUIActive(this.BaseItemProxy.BottomBgVisible)
+        this.BaseItemProxy && this.GetSprite(1)
+            .SetUIActive(this.BaseItemProxy.BottomBgVisible)
     }
     RefreshItemTexture() {
         var t;
-        this.BaseItemProxy && ((t = this.GetTexture(2)).SetUIActive(this.BaseItemProxy.ItemTextureVisible), this.BaseItemProxy.ItemTextureVisible) && (0 < this.BaseItemProxy.ItemId ? this.SetItemIcon(t, this.BaseItemProxy.ItemId) : this.SetTextureByPath(this.BaseItemProxy.ItemTexturePath, t))
+        this.BaseItemProxy && ((t = this.GetTexture(2))
+            .SetUIActive(this.BaseItemProxy.ItemTextureVisible), this.BaseItemProxy.ItemTextureVisible) && (
+            0 < this.BaseItemProxy.ItemId ? this.SetItemIcon(t, this.BaseItemProxy.ItemId) : this
+            .SetTextureByPath(this.BaseItemProxy.ItemTexturePath, t))
     }
     RefreshTipsButton() {
-        this.BaseItemProxy && this.GetButton(3).RootUIComp.SetUIActive(this.BaseItemProxy.TipsButtonVisible)
+        this.BaseItemProxy && this.GetButton(3)
+            .RootUIComp.SetUIActive(this.BaseItemProxy.TipsButtonVisible)
     }
     RefreshBuyLimitCountTextText() {
         var t;
-        this.BaseItemProxy && ((t = this.GetText(4)).SetUIActive(this.BaseItemProxy.BuyLimitCountTextVisible), this.BaseItemProxy.BuyLimitCountTextVisible) && GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.BaseItemProxy.BuyLimitCountTextData)
+        this.BaseItemProxy && ((t = this.GetText(4))
+            .SetUIActive(this.BaseItemProxy.BuyLimitCountTextVisible), this.BaseItemProxy
+            .BuyLimitCountTextVisible) && GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.BaseItemProxy
+            .BuyLimitCountTextData)
     }
     RefreshNameText() {
         var t;
-        this.BaseItemProxy && (t = this.GetText(5), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.BaseItemProxy.ItemNameTextData))
+        this.BaseItemProxy && (t = this.GetText(5), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this
+            .BaseItemProxy.ItemNameTextData))
     }
     RefreshPriceItem() {
         var t;
-        this.BaseItemProxy && (this.GetItem(6).SetUIActive(this.BaseItemProxy.PriceItemVisible), this.BaseItemProxy.PriceItemVisible) && ((t = this.GetTexture(7)).SetUIActive(this.BaseItemProxy.CurrencyIconVisible), this.BaseItemProxy.CurrencyIconVisible && this.SetItemIcon(t, this.BaseItemProxy.CurrencyId), t = this.GetText(8), GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.BaseItemProxy.NowPriceTextData), t.SetColor(UE.Color.FromHex(this.BaseItemProxy.NowPriceTextColor)), (t = this.GetText(9)).SetUIActive(this.BaseItemProxy.OriginalPriceVisible), this.BaseItemProxy.OriginalPriceVisible) && GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.BaseItemProxy.OriginalPriceTextData)
+        this.BaseItemProxy && (this.GetItem(6)
+                .SetUIActive(this.BaseItemProxy.PriceItemVisible), this.BaseItemProxy.PriceItemVisible) && ((t =
+                    this.GetTexture(7))
+                .SetUIActive(this.BaseItemProxy.CurrencyIconVisible), this.BaseItemProxy.CurrencyIconVisible &&
+                this.SetItemIcon(t, this.BaseItemProxy.CurrencyId), t = this.GetText(8), GameplayShopUtil_1
+                .GameplayShopUtil.SetText(t, this.BaseItemProxy.NowPriceTextData), t.SetColor(UE.Color.FromHex(
+                    this.BaseItemProxy.NowPriceTextColor)), (t = this.GetText(9))
+                .SetUIActive(this.BaseItemProxy.OriginalPriceVisible), this.BaseItemProxy.OriginalPriceVisible
+                ) && GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.BaseItemProxy.OriginalPriceTextData)
     }
     RefreshPriceTipsText() {
         var t;
-        this.BaseItemProxy && ((t = this.GetText(10)).SetUIActive(this.BaseItemProxy.PriceTipsTextVisible), this.BaseItemProxy.PriceTipsTextVisible) && GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.BaseItemProxy.PriceTipsTextData)
+        this.BaseItemProxy && ((t = this.GetText(10))
+                .SetUIActive(this.BaseItemProxy.PriceTipsTextVisible), this.BaseItemProxy.PriceTipsTextVisible
+                ) && GameplayShopUtil_1.GameplayShopUtil.SetText(t, this.BaseItemProxy.PriceTipsTextData)
     }
     RefreshRedDot() {
-        this.BaseItemProxy && this.GetItem(11).SetUIActive(this.BaseItemProxy.RedDotVisible)
+        this.BaseItemProxy && this.GetItem(11)
+            .SetUIActive(this.BaseItemProxy.RedDotVisible)
     }
     RefreshBigItemIconTexture() {
         var t;
-        this.BaseItemProxy && ((t = this.GetTexture(12)).SetUIActive(this.BaseItemProxy.BigItemIconVisible), this.BaseItemProxy.BigItemIconVisible) && this.SetTextureByPath(this.BaseItemProxy.BigItemIconTexturePath, t)
+        this.BaseItemProxy && ((t = this.GetTexture(12))
+                .SetUIActive(this.BaseItemProxy.BigItemIconVisible), this.BaseItemProxy.BigItemIconVisible) &&
+            this.SetTextureByPath(this.BaseItemProxy.BigItemIconTexturePath, t)
     }
     RefreshNormalItemBg() {
-        this.BaseItemProxy && this.GetItem(13).SetUIActive(this.BaseItemProxy.ItemBgItemVisible)
+        this.BaseItemProxy && this.GetItem(13)
+            .SetUIActive(this.BaseItemProxy.ItemBgItemVisible)
     }
     RefreshRaycastTarget() {
         this.BaseItemProxy && this.RootItem.SetRaycastTarget(this.BaseItemProxy.RaycastTarget)

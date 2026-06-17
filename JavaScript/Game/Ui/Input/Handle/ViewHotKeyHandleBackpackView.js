@@ -8,10 +8,13 @@ const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ViewHotKeyHandle_1 = require("../ViewHotKeyHandle");
 class ViewHotKeyHandleBackpackView extends ViewHotKeyHandle_1.ViewHotKeyHandle {
     get ViewName() {
-        return HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() ? "HonamiStoryBackpackView" : this.DefaultViewName
+        return HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() ? "HonamiStoryBackpackView" : this
+            .DefaultViewName
     }
     OnOpenViewImplement() {
-        HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() ? ModelManager_1.ModelManager.FunctionModel.IsOpen(10102) && ControllerHolder_1.ControllerHolder.FunctionController.OpenFunctionRelateView(10102) : super.OnOpenViewImplement()
+        HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() ? ModelManager_1.ModelManager.FunctionModel
+            .IsOpen(10102) && ControllerHolder_1.ControllerHolder.FunctionController.OpenFunctionRelateView(10102) :
+            super.OnOpenViewImplement()
     }
 }
 exports.ViewHotKeyHandleBackpackView = ViewHotKeyHandleBackpackView;

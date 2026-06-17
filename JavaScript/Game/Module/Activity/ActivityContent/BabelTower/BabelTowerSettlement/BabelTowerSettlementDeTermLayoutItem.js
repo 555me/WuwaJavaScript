@@ -8,7 +8,8 @@ const UE = require("ue"),
     BabelTowerSettlementDeTermItem_1 = require("./BabelTowerSettlementDeTermItem");
 class BabelTowerSettlementDeTermLayoutItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.TemplateActor = void 0, this.Roc = void 0, this.ARc = () => new BabelTowerSettlementDeTermItem_1.BabelTowerSettlementDeTermItem
+        super(...arguments), this.TemplateActor = void 0, this.Roc = void 0, this.ARc = () =>
+            new BabelTowerSettlementDeTermItem_1.BabelTowerSettlementDeTermItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,7 +23,8 @@ class BabelTowerSettlementDeTermLayoutItem extends GridProxyAbstract_1.GridProxy
         this.Roc?.RefreshByData(e)
     }
     SetLayoutPadding(e) {
-        this.GetHorizontalLayout(0).SetPadding(e)
+        this.GetHorizontalLayout(0)
+            .SetPadding(e)
     }
 }
 exports.BabelTowerSettlementDeTermLayoutItem = BabelTowerSettlementDeTermLayoutItem;

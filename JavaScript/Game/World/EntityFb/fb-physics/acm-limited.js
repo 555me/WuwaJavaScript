@@ -11,10 +11,12 @@ class AcmLimited {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsAcmLimited(t, i) {
-        return (i || new AcmLimited).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AcmLimited)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAcmLimited(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AcmLimited).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AcmLimited)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class AcmLimited {
         return t.endObject()
     }
     static createAcmLimited(t, i, e) {
-        return AcmLimited.startAcmLimited(t), AcmLimited.addType(t, i), AcmLimited.addLimitValue(t, e), AcmLimited.endAcmLimited(t)
+        return AcmLimited.startAcmLimited(t), AcmLimited.addType(t, i), AcmLimited.addLimitValue(t, e), AcmLimited
+            .endAcmLimited(t)
     }
 }
 exports.AcmLimited = AcmLimited;

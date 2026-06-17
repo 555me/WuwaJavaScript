@@ -32,14 +32,19 @@ class WeeklyRogueCaptionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.NeedCurrency && await this.lqe.SetCurrencyItemList([RoguelikeDefine_1.INSIDE_CURRENCY_ID]), this.Oqe()
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner()), this.NeedCurrency && await this.lqe.SetCurrencyItemList([RoguelikeDefine_1
+            .INSIDE_CURRENCY_ID
+        ]), this.Oqe()
     }
     SetCloseCallBack(e) {
         this.Y9u = e
     }
     Oqe() {
         var e = 0 === ModelManager_1.ModelManager.WeeklyRogueModel.DescMode ? 1 : 0;
-        this.GetExtendToggle(2).SetToggleState(e, !1)
+        this.GetExtendToggle(2)
+            .SetToggleState(e, !1)
     }
 }
 exports.WeeklyRogueCaptionItem = WeeklyRogueCaptionItem;

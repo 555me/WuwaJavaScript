@@ -19,26 +19,30 @@ const puerts_1 = require("puerts"),
     MarkItem_1 = require("../../Map/Marks/MarkItem/MarkItem");
 class WorldMapMoveComponent extends MapComponent_1.MapComponent {
     constructor() {
-        super(...arguments), this.HFo = !1, this.hfu = !1, this.F9l = void 0, this.jFo = void 0, this.WFo = void 0, this.KFo = void 0, this.QFo = new Vector2D_1.Vector2D, this.XFo = new Vector2D_1.Vector2D, this.m5l = void 0, this.$Fo = void 0, this.YFo = t => {
-            t = Vector2D_1.Vector2D.Create(t);
-            this.SetMapPosition(t, !1, 2)
-        }, this.JFo = t => {
-            var e = Vector2D_1.Vector2D.Create(),
-                t = (t.Multiply(this.BFo.TweenTime, e), Vector2D_1.Vector2D.Create(this.MapUiPosition).AdditionEqual(e));
-            this.SetMapPosition(t, !0, 1, 2, CommonParamById_1.configCommonParamById.GetFloatConfig("MapDragInertiaTime"))
-        }, this.Ngo = () => {
-            this.hfu || this.r3o(!0)
-        }, this.zFo = () => {}, this.vKe = t => {
-            this.hfu || this.ZFo(t)
-        }, this.e3o = !1, this.t3o = !1, this.i3o = t => {
-            this.QFo.Y = t, this.e3o = !0
-        }, this.o3o = t => {
-            this.XFo.X = t, this.t3o = !0
-        }, this.Iwl = t => {
-            var t = MapUtil_1.MapUtil.WorldPosition2UiPosition2D(Vector2D_1.Vector2D.Create(t.X, t.Y)),
-                e = ModelManager_1.ModelManager.WorldMapModel.MapScale;
-            t.UnaryNegation(t), t.MultiplyEqual(e), this.SetMapPosition(t, !1, 2)
-        }
+        super(...arguments), this.HFo = !1, this.hfu = !1, this.F9l = void 0, this.jFo = void 0, this.WFo =
+            void 0, this.KFo = void 0, this.QFo = new Vector2D_1.Vector2D, this.XFo = new Vector2D_1.Vector2D,
+            this.m5l = void 0, this.$Fo = void 0, this.YFo = t => {
+                t = Vector2D_1.Vector2D.Create(t);
+                this.SetMapPosition(t, !1, 2)
+            }, this.JFo = t => {
+                var e = Vector2D_1.Vector2D.Create(),
+                    t = (t.Multiply(this.BFo.TweenTime, e), Vector2D_1.Vector2D.Create(this.MapUiPosition)
+                        .AdditionEqual(e));
+                this.SetMapPosition(t, !0, 1, 2, CommonParamById_1.configCommonParamById.GetFloatConfig(
+                    "MapDragInertiaTime"))
+            }, this.Ngo = () => {
+                this.hfu || this.r3o(!0)
+            }, this.zFo = () => {}, this.vKe = t => {
+                this.hfu || this.ZFo(t)
+            }, this.e3o = !1, this.t3o = !1, this.i3o = t => {
+                this.QFo.Y = t, this.e3o = !0
+            }, this.o3o = t => {
+                this.XFo.X = t, this.t3o = !0
+            }, this.Iwl = t => {
+                var t = MapUtil_1.MapUtil.WorldPosition2UiPosition2D(Vector2D_1.Vector2D.Create(t.X, t.Y)),
+                    e = ModelManager_1.ModelManager.WorldMapModel.MapScale;
+                t.UnaryNegation(t), t.MultiplyEqual(e), this.SetMapPosition(t, !1, 2)
+            }
     }
     get ComponentType() {
         return 3
@@ -59,7 +63,8 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent {
     }
     get MapUiPosition() {
         var t;
-        return void 0 === this.m5l && (t = this.NYa.Map.GetRootItem().GetAnchorOffset(), this.m5l = Vector2D_1.Vector2D.Create(t.X, t.Y)), this.m5l
+        return void 0 === this.m5l && (t = this.NYa.Map.GetRootItem()
+            .GetAnchorOffset(), this.m5l = Vector2D_1.Vector2D.Create(t.X, t.Y)), this.m5l
     }
     get SafeAreaSize() {
         var t = this.NYa.Map,
@@ -69,7 +74,10 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent {
             s = t.MapTileMgr?.GetContentCenterOffset(),
             h = s ? s.X * this.MapScale : 0,
             s = s ? s.Y * this.MapScale : 0;
-        return e.MinX = -((this.FYa.X + t.MapOffset.Y + i[1]) * this.MapScale - this.PYe.X) / 2 + h, e.MaxX = ((this.FYa.X - t.MapOffset.X - i[0]) * this.MapScale - this.PYe.X) / 2 + h, e.MinY = -((this.FYa.Y - t.MapOffset.Z + i[3]) * this.MapScale - this.PYe.Y) / 2 + s, e.MaxY = ((this.FYa.Y - t.MapOffset.W - i[2]) * this.MapScale - this.PYe.Y) / 2 + s, e
+        return e.MinX = -((this.FYa.X + t.MapOffset.Y + i[1]) * this.MapScale - this.PYe.X) / 2 + h, e.MaxX = ((
+            this.FYa.X - t.MapOffset.X - i[0]) * this.MapScale - this.PYe.X) / 2 + h, e.MinY = -((this.FYa
+            .Y - t.MapOffset.Z + i[3]) * this.MapScale - this.PYe.Y) / 2 + s, e.MaxY = ((this.FYa.Y - t
+            .MapOffset.W - i[2]) * this.MapScale - this.PYe.Y) / 2 + s, e
     }
     get DangerousAreaSize() {
         var t = this.NYa.Map,
@@ -79,7 +87,11 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent {
             s = t.MapTileMgr?.GetContentCenterOffset(),
             h = s ? s.X * this.MapScale : 0,
             s = s ? s.Y * this.MapScale : 0;
-        return e.MinX = -((this.FYa.X + t.MapOffset.Y + t.FakeOffset + i[1]) * this.MapScale - this.PYe.X) / 2 + h, e.MaxX = ((this.FYa.X - t.MapOffset.X + t.FakeOffset - i[0]) * this.MapScale - this.PYe.X) / 2 + h, e.MinY = -((this.FYa.Y - t.MapOffset.Z + t.FakeOffset + i[3]) * this.MapScale - this.PYe.Y) / 2 + s, e.MaxY = ((this.FYa.Y - t.MapOffset.W + t.FakeOffset - i[2]) * this.MapScale - this.PYe.Y) / 2 + s, e
+        return e.MinX = -((this.FYa.X + t.MapOffset.Y + t.FakeOffset + i[1]) * this.MapScale - this.PYe.X) / 2 +
+            h, e.MaxX = ((this.FYa.X - t.MapOffset.X + t.FakeOffset - i[0]) * this.MapScale - this.PYe.X) / 2 +
+            h, e.MinY = -((this.FYa.Y - t.MapOffset.Z + t.FakeOffset + i[3]) * this.MapScale - this.PYe.Y) / 2 +
+            s, e.MaxY = ((this.FYa.Y - t.MapOffset.W + t.FakeOffset - i[2]) * this.MapScale - this.PYe.Y) / 2 +
+            s, e
     }
     get IsTweeningMove() {
         return this.HFo
@@ -116,34 +128,63 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent {
         this.Cde()
     }
     dde() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapDragInertia, this.JFo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapPointerDrag, this.vKe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapPointerDown, this.Ngo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapWheelAxisInput, this.zFo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapJoystickMoveForward, this.i3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapJoystickMoveRight, this.o3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MoveWorldMapToPosition, this.Iwl)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapDragInertia, this.JFo), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.WorldMapPointerDrag, this.vKe), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.WorldMapPointerDown, this.Ngo), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.WorldMapWheelAxisInput, this.zFo), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.WorldMapJoystickMoveForward, this.i3o), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.WorldMapJoystickMoveRight, this.o3o), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.MoveWorldMapToPosition, this.Iwl)
     }
     Cde() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapDragInertia, this.JFo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapPointerDrag, this.vKe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapPointerDown, this.Ngo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapWheelAxisInput, this.zFo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapJoystickMoveForward, this.i3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapJoystickMoveRight, this.o3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MoveWorldMapToPosition, this.Iwl)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapDragInertia, this.JFo), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.WorldMapPointerDrag, this.vKe), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.WorldMapPointerDown, this.Ngo), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.WorldMapWheelAxisInput, this.zFo), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.WorldMapJoystickMoveForward, this.i3o), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.WorldMapJoystickMoveRight, this.o3o), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.MoveWorldMapToPosition, this.Iwl)
     }
     OnRemove() {
-        this.r3o(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo), this.WFo = void 0, this.KFo = void 0, this.$Fo = void 0
+        this.r3o(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo), this.WFo = void 0, this.KFo = void 0,
+            this.$Fo = void 0
     }
     PushMap(t, e = !0, i = 2) {
-        this.BFo ? this.PushMapByUiPosition(t.UiPosition, e, i) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "请于根节点挂KuroWorldMapUIParams组件")
+        this.BFo ? this.PushMapByUiPosition(t.UiPosition, e, i) : Log_1.Log.CheckError() && Log_1.Log.Error(
+            "Map", 18, "请于根节点挂KuroWorldMapUIParams组件")
     }
     PushMapByUiPosition(t, e = !0, i = 2) {
         var s, h, r, n, a;
-        this.BFo ? (s = t.X, t = t.Y, h = this.NYa.Map.GetRootItem().GetAnchorOffset(), a = s * this.MapScale + h.X, h = t * this.MapScale + h.Y, r = this.BFo.FocusMark_AnchoredPosition.X, n = this.BFo.FocusMark_AnchoredPosition.Y, a === r && h === n ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPositionChanged), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapUpdateMultiMap)) : (a = Vector2D_1.Vector2D.Create(-s * this.MapScale + r, -t * this.MapScale + n), this.SetMapPosition(a, e, i, this.BFo.TweenTypeEase, this.BFo.TweenTime, !0, !0))) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "请于根节点挂KuroWorldMapUIParams组件")
+        this.BFo ? (s = t.X, t = t.Y, h = this.NYa.Map.GetRootItem()
+                .GetAnchorOffset(), a = s * this.MapScale + h.X, h = t * this.MapScale + h.Y, r = this.BFo
+                .FocusMark_AnchoredPosition.X, n = this.BFo.FocusMark_AnchoredPosition.Y, a === r && h === n ? (
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPositionChanged),
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapUpdateMultiMap)) : (a =
+                    Vector2D_1.Vector2D.Create(-s * this.MapScale + r, -t * this.MapScale + n), this
+                    .SetMapPosition(a, e, i, this.BFo.TweenTypeEase, this.BFo.TweenTime, !0, !0))) : Log_1.Log
+            .CheckError() && Log_1.Log.Error("Map", 18, "请于根节点挂KuroWorldMapUIParams组件")
     }
     SetMapPosition(e, i, s = 0, h, r, n = !0, a = !1) {
         if (e)
             if (this.BFo) {
                 let t = Vector2D_1.Vector2D.Create();
-                e instanceof Vector2D_1.Vector2D ? t.DeepCopy(e) : e instanceof MarkItem_1.MarkItem && (t.X = e.UiPosition.X, t.Y = e.UiPosition.Y, t.MultiplyEqual(this.MapScale).UnaryNegation(t));
+                e instanceof Vector2D_1.Vector2D ? t.DeepCopy(e) : e instanceof MarkItem_1.MarkItem && (t.X = e
+                    .UiPosition.X, t.Y = e.UiPosition.Y, t.MultiplyEqual(this.MapScale)
+                    .UnaryNegation(t));
                 var e = Vector2D_1.Vector2D.Create(t.X, t.Y);
                 t = this.n3o(e, s);
                 const o = () => {
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPositionChanged), this.HFo || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapUpdateMultiMap)
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPositionChanged), this
+                        .HFo || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                            .WorldMapUpdateMultiMap)
                 };
-                i ? (e = this.NYa.Map.GetRootItem().GetAnchorOffset(), s = t.ToUeVector2D(!0), this.Elh(e, s) ? (this.l8l(t), o()) : (this.r3o(), this.hfu = a, this.HFo = !0, this.F9l = t, this.jFo = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this.WFo, e, s, r, 0, h), this.jFo.OnCompleteCallBack.Bind(() => {
-                    this.F9l = void 0, this.HFo = !1, this.hfu = !1, o()
-                }))) : (this.l8l(t), n && o())
+                i ? (e = this.NYa.Map.GetRootItem()
+                    .GetAnchorOffset(), s = t.ToUeVector2D(!0), this.Elh(e, s) ? (this.l8l(t), o()) : (this
+                        .r3o(), this.hfu = a, this.HFo = !0, this.F9l = t, this.jFo = UE.LTweenBPLibrary
+                        .Vector2To(GlobalData_1.GlobalData.World, this.WFo, e, s, r, 0, h), this.jFo
+                        .OnCompleteCallBack.Bind(() => {
+                            this.F9l = void 0, this.HFo = !1, this.hfu = !1, o()
+                        }))) : (this.l8l(t), n && o())
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "请于根节点挂KuroWorldMapUIParams组件")
     }
     SetMapPositionCauseByScaling(t, e, i = 0) {
@@ -151,7 +192,8 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent {
         this.KillTweening(), this.SetMapPosition(t, !1, i), e && this.SetMapPosition(e, s, i)
     }
     l8l(t) {
-        this.NYa.Map.GetRootItem().SetAnchorOffset(t.ToUeVector2D(!0)), this.m5l = t, this._8l(t)
+        this.NYa.Map.GetRootItem()
+            .SetAnchorOffset(t.ToUeVector2D(!0)), this.m5l = t, this._8l(t)
     }
     _8l(t) {
         var t = Vector2D_1.Vector2D.Create(t.X, t.Y),
@@ -164,7 +206,8 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent {
     }
     FocusPlayer(t, e = !1, i = 0) {
         var s = Vector2D_1.Vector2D.Create();
-        t.Multiply(this.MapScale, s).UnaryNegation(s), this.SetMapPosition(s, e, i, this.BFo.TweenTypeEase, this.BFo.TweenTime, !0, !0)
+        t.Multiply(this.MapScale, s)
+            .UnaryNegation(s), this.SetMapPosition(s, e, i, this.BFo.TweenTypeEase, this.BFo.TweenTime, !0, !0)
     }
     n3o(t, e, i = !1) {
         let s = t.X,
@@ -173,16 +216,20 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent {
             case 0:
                 break;
             case 1:
-                s = MathCommon_1.MathCommon.Clamp(t.X, this.SafeAreaSize.MinX, this.SafeAreaSize.MaxX), h = MathCommon_1.MathCommon.Clamp(t.Y, this.KFo.MinY, this.KFo.MaxY);
+                s = MathCommon_1.MathCommon.Clamp(t.X, this.SafeAreaSize.MinX, this.SafeAreaSize.MaxX), h =
+                    MathCommon_1.MathCommon.Clamp(t.Y, this.KFo.MinY, this.KFo.MaxY);
                 break;
             case 2:
-                s = MathCommon_1.MathCommon.Clamp(t.X, this.DangerousAreaSize.MinX, this.DangerousAreaSize.MaxX), h = MathCommon_1.MathCommon.Clamp(t.Y, this.DangerousAreaSize.MinY, this.DangerousAreaSize.MaxY)
+                s = MathCommon_1.MathCommon.Clamp(t.X, this.DangerousAreaSize.MinX, this.DangerousAreaSize
+                    .MaxX), h = MathCommon_1.MathCommon.Clamp(t.Y, this.DangerousAreaSize.MinY, this
+                        .DangerousAreaSize.MaxY)
         }
         let r = t;
         return i || 0 === e ? (r.X = s, r.Y = h) : r = Vector2D_1.Vector2D.Create(s, h), r
     }
     r3o(t) {
-        this.jFo?.IsValid() && (this.jFo.Kill(t), this.jFo = void 0), this.F9l = void 0, this.HFo = !1, this.hfu = !1
+        this.jFo?.IsValid() && (this.jFo.Kill(t), this.jFo = void 0), this.F9l = void 0, this.HFo = !1, this
+            .hfu = !1
     }
     ZFo(t) {
         var e = Vector2D_1.Vector2D.Create(this.MapUiPosition);
@@ -196,7 +243,9 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent {
     }
     TickMoveDirty() {
         var t, e;
-        (this.e3o || this.t3o) && (t = Vector2D_1.Vector2D.Create(this.MapUiPosition), e = this.C_d(), this.e3o && (t.AdditionEqual(this.QFo.MultiplyEqual(e)), this.e3o = !1), this.t3o && (t.AdditionEqual(this.XFo.MultiplyEqual(e)), this.t3o = !1), this.SetMapPosition(t, !1, 2))
+        (this.e3o || this.t3o) && (t = Vector2D_1.Vector2D.Create(this.MapUiPosition), e = this.C_d(), this
+            .e3o && (t.AdditionEqual(this.QFo.MultiplyEqual(e)), this.e3o = !1), this.t3o && (t.AdditionEqual(
+                this.XFo.MultiplyEqual(e)), this.t3o = !1), this.SetMapPosition(t, !1, 2))
     }
 }
 exports.WorldMapMoveComponent = WorldMapMoveComponent;

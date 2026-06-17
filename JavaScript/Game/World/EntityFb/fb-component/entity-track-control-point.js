@@ -12,10 +12,12 @@ class EntityTrackControlPoint {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityTrackControlPoint(t, i) {
-        return (i || new EntityTrackControlPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityTrackControlPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityTrackControlPoint(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityTrackControlPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityTrackControlPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     state(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,11 +25,13 @@ class EntityTrackControlPoint {
     }
     leftCondition(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     rightCondition(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startEntityTrackControlPoint(t) {
         t.startObject(3)

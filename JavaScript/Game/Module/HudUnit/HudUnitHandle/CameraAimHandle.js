@@ -26,9 +26,10 @@ class CameraAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetCameraAimVisible, this.Eoi)
     }
     Soi() {
-        this.Moi && 0 !== this.Moi.length && (this.voi = this.NewHudUnitWithReturn(CameraAimUnit_1.CameraAimUnit, this.Moi, !0, () => {
-            this.Moi !== this.voi?.ResourceId && this.yoi()
-        }), this.voi.SetVisible(!0, 0))
+        this.Moi && 0 !== this.Moi.length && (this.voi = this.NewHudUnitWithReturn(CameraAimUnit_1
+            .CameraAimUnit, this.Moi, !0, () => {
+                this.Moi !== this.voi?.ResourceId && this.yoi()
+            }), this.voi.SetVisible(!0, 0))
     }
     yoi() {
         this.voi && (this.DestroyHudUnit(this.voi), this.voi = void 0)

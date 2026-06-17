@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configAdventureTaskChapterV2By
     CONFIG_STAT_PREFIX = "configAdventureTaskChapterV2ById.GetConfig(";
 exports.configAdventureTaskChapterV2ById = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (t, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,18 @@ exports.configAdventureTaskChapterV2ById = {
             if (e) {
                 var i = KEY_PREFIX + `#${t})`;
                 const a = ConfigCommon_1.ConfigCommon.GetConfig(i);
-                if (a) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if (a) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), a
             }
-            if (o = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", t])) {
+            if (o = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && 0 < ConfigCommon_1
+                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", t])) {
                 i = void 0;
                 if ([o, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", t]), o) {
-                    const a = AdventureTaskChapterV2_1.AdventureTaskChapterV2.getRootAsAdventureTaskChapterV2(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
-                    return e && (o = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(o, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                    const a = AdventureTaskChapterV2_1.AdventureTaskChapterV2.getRootAsAdventureTaskChapterV2(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+                    return e && (o = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(o, a)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

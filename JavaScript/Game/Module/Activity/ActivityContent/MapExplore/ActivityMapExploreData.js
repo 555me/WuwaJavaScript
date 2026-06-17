@@ -15,7 +15,9 @@ class ActivityMapExploreData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.ETt = 3, this.TaskList = []
     }
     OnInit(e) {
-        ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1.ELocalStoragePlayerKey.ExploreActivityFirstUnlock, Protocol_1.Aki.Protocol.Wjg.Proto_ExploreActivityFirstUnlock)
+        ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.ExploreActivityFirstUnlock, Protocol_1.Aki.Protocol.Wjg
+            .Proto_ExploreActivityFirstUnlock)
     }
     GetExDataRedPointShowState() {
         return !!this.IsFirstUnlockState(1) || this.IsCanGetReward()
@@ -27,11 +29,15 @@ class ActivityMapExploreData extends ActivityData_1.ActivityBaseData {
         return this.TaskList.some(e => e.IsCanGet)
     }
     soc() {
-        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ExploreActivityFirstUnlock).Get();
+        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_ExploreActivityFirstUnlock)
+            .Get();
         return void 0 === e ? 0 : e
     }
     SetFirstUnlockState(e) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ExploreActivityFirstUnlock).Set(e)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_ExploreActivityFirstUnlock)
+            .Set(e)
     }
     IsFirstUnlockState(e) {
         return this.soc() === e
@@ -55,20 +61,24 @@ class ActivityMapExploreData extends ActivityData_1.ActivityBaseData {
                     IsRunning: !0
                 })
             }
-            this.IsFirstUnlockState(0) && this.CanPreOpen() && this.SetFirstUnlockState(1), this.UpdateTaskState(t.E$s)
+            this.IsFirstUnlockState(0) && this.CanPreOpen() && this.SetFirstUnlockState(1), this
+                .UpdateTaskState(t.E$s)
         }
     }
     UpdateTaskState(e) {
         if (e) {
             for (const r of this.TaskList) {
                 var t = e[r.TaskId.toString()];
-                t && (r.IsComplete = t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken, r.IsCanGet = t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish, r.IsRunning = !r.IsComplete && !r.IsCanGet)
+                t && (r.IsComplete = t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken, r.IsCanGet =
+                    t === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish, r.IsRunning = !r
+                    .IsComplete && !r.IsCanGet)
             }
             this.aoc(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityMapExploreStateUpdate)
         }
     }
     aoc() {
-        this.TaskList.sort((e, t) => e.IsCanGet !== t.IsCanGet ? e.IsCanGet ? -1 : 1 : e.IsRunning !== t.IsRunning ? e.IsRunning ? -1 : 1 : e.TaskId - t.TaskId)
+        this.TaskList.sort((e, t) => e.IsCanGet !== t.IsCanGet ? e.IsCanGet ? -1 : 1 : e.IsRunning !== t
+            .IsRunning ? e.IsRunning ? -1 : 1 : e.TaskId - t.TaskId)
     }
 }
 exports.ActivityMapExploreData = ActivityMapExploreData;

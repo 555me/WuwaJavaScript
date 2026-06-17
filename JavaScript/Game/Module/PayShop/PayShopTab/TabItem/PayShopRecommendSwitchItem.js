@@ -24,19 +24,24 @@ class PayShopRecommendSwitchItem extends CommonTabItemBase_1.CommonTabItemBase {
         ]
     }
     Refresh(e, t, i) {
-        this.CurrentData = e, this.OnRefresh(e, t, i), this.GetTabToggle().RootUIComp.SetUIActive(!1), this.GetTabToggle().RootUIComp.SetUIActive(!0)
+        this.CurrentData = e, this.OnRefresh(e, t, i), this.GetTabToggle()
+            .RootUIComp.SetUIActive(!1), this.GetTabToggle()
+            .RootUIComp.SetUIActive(!0)
     }
     OnStart() {
-        super.OnStart(), this.GetExtendToggle(1).SetToggleState(0)
+        super.OnStart(), this.GetExtendToggle(1)
+            .SetToggleState(0)
     }
     OnBeforeHide() {
         this.UnBindRedDot()
     }
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
     OnSetToggleState(e, t) {
-        this.GetExtendToggle(1).SetToggleStateForce(e, t)
+        this.GetExtendToggle(1)
+            .SetToggleStateForce(e, t)
     }
     OnRefresh(e, t, i) {
         e.Data && this.UpdateTabIcon(e.Data.GetIcon())
@@ -47,10 +52,12 @@ class PayShopRecommendSwitchItem extends CommonTabItemBase_1.CommonTabItemBase {
     }
     UpdateView(e, t) {
         e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(e, t);
-        this.GetText(0).SetText(e ? e.Name : ""), this.RootItem.SetUIActive(!!e && e.Enable)
+        this.GetText(0)
+            .SetText(e ? e.Name : ""), this.RootItem.SetUIActive(!!e && e.Enable)
     }
     UpdateTitle(e) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
     UpdateTabImage(e) {
         this.SetTextureByPath(e, this.GetTexture(3))
@@ -61,7 +68,8 @@ class PayShopRecommendSwitchItem extends CommonTabItemBase_1.CommonTabItemBase {
         this.l4e = e, this.bD = t, RedDotController_1.RedDotController.BindRedDot(e, i, void 0, t)
     }
     UnBindRedDot() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2), this.bD), this.l4e = void 0, this.bD = 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2), this.bD), this
+            .l4e = void 0, this.bD = 0)
     }
 }
 exports.PayShopRecommendSwitchItem = PayShopRecommendSwitchItem;

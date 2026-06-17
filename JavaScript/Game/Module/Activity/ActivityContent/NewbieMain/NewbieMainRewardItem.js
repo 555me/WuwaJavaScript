@@ -20,15 +20,19 @@ class NewbieMainRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.O2o = new SmallItemGrid_1.SmallItemGrid, this.O2o.BindOnExtendToggleClicked(this.ssp), this.O2o.BindOnCanExecuteChange(() => !1), this.O2o.CreateThenShowByActor(this.GetItem(2).GetOwner())
+        this.O2o = new SmallItemGrid_1.SmallItemGrid, this.O2o.BindOnExtendToggleClicked(this.ssp), this.O2o
+            .BindOnCanExecuteChange(() => !1), this.O2o.CreateThenShowByActor(this.GetItem(2)
+                .GetOwner())
     }
     SetClickCallback(t) {
         this.NTt = t
     }
     Refresh(t, i, e) {
-        this.$Tt = t, this.GetText(3).SetText(t.Score.toString()), this.E30(t);
+        this.$Tt = t, this.GetText(3)
+            .SetText(t.Score.toString()), this.E30(t);
         t = 0 === t.State ? 0 : 1;
-        this.GetSprite(1).SetFillAmount(t)
+        this.GetSprite(1)
+            .SetFillAmount(t)
     }
     E30(t) {
         var i, e, s, r;

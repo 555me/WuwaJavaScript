@@ -24,15 +24,23 @@ class LoginQueueTipsView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnBeforeDestroy() {
-        ModelManager_1.ModelManager.LoginModel.HasAutoLoginPromise() && ModelManager_1.ModelManager.LoginModel.FinishAutoLoginPromise(!1)
+        ModelManager_1.ModelManager.LoginModel.HasAutoLoginPromise() && ModelManager_1.ModelManager.LoginModel
+            .FinishAutoLoginPromise(!1)
     }
     OnStart() {
         switch (this.vSi = this.OpenParam, this.vSi?.K9n) {
             case 0:
-                this.GetText(0).ShowTextNew("NormalWaitTipsText"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "ExpectWaitingTimeText", Math.round(this.vSi.Q9n / TimeUtil_1.TimeUtil.Minute).toString().padStart(2, "0")), this.SSi();
+                this.GetText(0)
+                    .ShowTextNew("NormalWaitTipsText"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+                        "ExpectWaitingTimeText", Math.round(this.vSi.Q9n / TimeUtil_1.TimeUtil.Minute)
+                        .toString()
+                        .padStart(2, "0")), this.SSi();
                 break;
             case 1:
-                this.GetText(0).ShowTextNew("specialWaitTipsText"), this.GetText(1).SetUIActive(!1), this.GetText(2).SetUIActive(!1)
+                this.GetText(0)
+                    .ShowTextNew("specialWaitTipsText"), this.GetText(1)
+                    .SetUIActive(!1), this.GetText(2)
+                    .SetUIActive(!1)
         }
     }
     OnTick(i) {
@@ -40,7 +48,13 @@ class LoginQueueTipsView extends UiTickViewBase_1.UiTickViewBase {
     }
     SSi() {
         var i, e;
-        this.GetText(2).IsUIActiveInHierarchy() && (i = Math.round(TimeUtil_1.TimeUtil.SetTimeSecond(this.MSi)), e = Math.floor(i / TimeUtil_1.TimeUtil.Minute), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "AddWaitingTimeText", e.toString().padStart(2, "0"), (i % TimeUtil_1.TimeUtil.Minute).toString().padStart(2, "0")))
+        this.GetText(2)
+            .IsUIActiveInHierarchy() && (i = Math.round(TimeUtil_1.TimeUtil.SetTimeSecond(this.MSi)), e = Math
+                .floor(i / TimeUtil_1.TimeUtil.Minute), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2),
+                    "AddWaitingTimeText", e.toString()
+                    .padStart(2, "0"), (i % TimeUtil_1.TimeUtil.Minute)
+                    .toString()
+                    .padStart(2, "0")))
     }
 }
 exports.LoginQueueTipsView = LoginQueueTipsView;

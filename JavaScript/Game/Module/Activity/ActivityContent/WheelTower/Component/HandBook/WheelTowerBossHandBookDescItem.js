@@ -20,7 +20,11 @@ class WheelTowerBossHandBookDescItem extends GridProxyAbstract_1.GridProxyAbstra
     Refresh(e, i, t) {
         var r = e.BuffId,
             r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBossBuffConfigById(r);
-        r && (this.SetTextureByPath(r.SkillBgQuality, this.GetTexture(0)), this.SetTextureByPath(r.SkillIconBgQuality, this.GetTexture(1)), this.SetTextureByPath(r.SkillIcon, this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.SkillTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.SkillDesc), this.GetItem(5).SetUIActive(e.IsActivate))
+        r && (this.SetTextureByPath(r.SkillBgQuality, this.GetTexture(0)), this.SetTextureByPath(r
+                .SkillIconBgQuality, this.GetTexture(1)), this.SetTextureByPath(r.SkillIcon, this
+                .GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.SkillTitle),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.SkillDesc), this.GetItem(5)
+            .SetUIActive(e.IsActivate))
     }
 }
 exports.WheelTowerBossHandBookDescItem = WheelTowerBossHandBookDescItem;

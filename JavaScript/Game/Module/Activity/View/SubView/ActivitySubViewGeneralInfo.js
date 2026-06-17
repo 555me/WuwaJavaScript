@@ -11,9 +11,10 @@ const UE = require("ue"),
     ActivitySubViewBase_1 = require("./ActivitySubViewBase");
 class ActivitySubViewGeneralInfo extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.k5e = void 0, this.tmu = void 0, this.w$1 = !1, this.DFe = () => {
-            this.k5e?.(this.ActivityBaseData)
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe =
+            void 0, this.ANe = void 0, this.k5e = void 0, this.tmu = void 0, this.w$1 = !1, this.DFe = () => {
+                this.k5e?.(this.ActivityBaseData)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,11 +30,22 @@ class ActivitySubViewGeneralInfo extends ActivitySubViewBase_1.ActivitySubViewBa
             i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, this.GetItem(1)),
             e = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, this.GetItem(2)),
             s = (this.UNe = new ActivityRewardList_1.ActivityRewardList, this.GetItem(3));
-        this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await Promise.all([this.LNe.CreateThenShowByActorAsync(t.GetOwner()), this.DNe.CreateThenShowByActorAsync(i.GetOwner()), this.UNe.CreateThenShowByActorAsync(e.GetOwner()), this.ANe.CreateThenShowByActorAsync(s.GetOwner())])
+        this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await Promise
+            .all([this.LNe.CreateThenShowByActorAsync(t.GetOwner()), this.DNe.CreateThenShowByActorAsync(i
+                    .GetOwner()), this.UNe.CreateThenShowByActorAsync(e.GetOwner()), this.ANe
+                .CreateThenShowByActorAsync(s.GetOwner())
+            ])
     }
     OnStart() {
         var t, i, e = this.ActivityBaseData.LocalConfig;
-        e && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe.SetSubTitleVisible(i), i && (i = e.DescThemeIcon, this.LNe.SetSubTitleByTextId(t), i) && this.LNe?.SetSubTitleIconByPath(i), t = e.Desc, this.DNe.SetContentByTextId(t), i = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId("CollectActivity_reward"), this.UNe.ShowReceivedCallBack = this.tmu, this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(i), this.ANe.FunctionButton.SetFunction(this.DFe), this.ANe.FunctionButton.SetLocalTextNew("CollectActivity_reward"), this.OnRefreshView())
+        e && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetActivityBaseData(this
+                .ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe
+            .SetSubTitleVisible(i), i && (i = e.DescThemeIcon, this.LNe.SetSubTitleByTextId(t), i) && this
+            .LNe?.SetSubTitleIconByPath(i), t = e.Desc, this.DNe.SetContentByTextId(t), i = this
+            .ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId("CollectActivity_reward"), this
+            .UNe.ShowReceivedCallBack = this.tmu, this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this
+            .UNe.RefreshItemLayout(i), this.ANe.FunctionButton.SetFunction(this.DFe), this.ANe
+            .FunctionButton.SetLocalTextNew("CollectActivity_reward"), this.OnRefreshView())
     }
     OnRefreshView() {
         this.RefreshFunction(), this.RefreshTimerText()
@@ -43,11 +55,13 @@ class ActivitySubViewGeneralInfo extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     RefreshFunction() {
         var t = this.ActivityBaseData.IsUnLock();
-        this.ANe?.FunctionButton?.SetUiActive(t), this.ANe?.SetPanelConditionVisible(!t), t || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id)
+        this.ANe?.FunctionButton?.SetUiActive(t), this.ANe?.SetPanelConditionVisible(!t), t || this.ANe
+            .SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id)
     }
     RefreshTimerText() {
         var t, i;
-        this.w$1 ? this.LNe.SetTimeTextVisible(!1) : ([t, i] = this.GetTimeVisibleAndRemainTime(), this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(i))
+        this.w$1 ? this.LNe.SetTimeTextVisible(!1) : ([t, i] = this.GetTimeVisibleAndRemainTime(), this.LNe
+            .SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(i))
     }
     HideRemainTime() {
         this.w$1 = !0, this.LNe.SetTimeTextVisible(!1)
@@ -80,7 +94,8 @@ class ActivitySubViewGeneralInfo extends ActivitySubViewBase_1.ActivitySubViewBa
         return this.ANe?.GetFunctionButtonItem()
     }
     SetRewardComponentVisible(t) {
-        this.GetItem(2)?.SetUIActive(t)
+        this.GetItem(2)
+            ?.SetUIActive(t)
     }
 }
 exports.ActivitySubViewGeneralInfo = ActivitySubViewGeneralInfo;

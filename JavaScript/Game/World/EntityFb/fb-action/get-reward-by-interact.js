@@ -11,10 +11,12 @@ class GetRewardByInteract {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsGetRewardByInteract(t, e) {
-        return (e || new GetRewardByInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new GetRewardByInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGetRewardByInteract(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new GetRewardByInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new GetRewardByInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startGetRewardByInteract(t) {
         t.startObject(0)

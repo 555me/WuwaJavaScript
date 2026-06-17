@@ -18,19 +18,23 @@ class HonamiStoryPluginSlot {
         return this.slotpos()
     }
     get ConsumeItems() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.consumeitemsLength(), this.consumeitemsKey, this.consumeitemsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.consumeitemsLength(), this.consumeitemsKey, this
+            .consumeitemsValue, this)
     }
     consumeitemsKey(t) {
-        return this.consumeitems(t)?.key()
+        return this.consumeitems(t)
+            ?.key()
     }
     consumeitemsValue(t) {
-        return this.consumeitems(t)?.value()
+        return this.consumeitems(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsHonamiStoryPluginSlot(t, i) {
-        return (i || new HonamiStoryPluginSlot).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new HonamiStoryPluginSlot)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -49,7 +53,8 @@ class HonamiStoryPluginSlot {
     }
     consumeitems(t, i) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     consumeitemsLength() {
         var t = this.J7.__offset(this.z7, 10);

@@ -11,7 +11,8 @@ class DropCatchGameplayCountDownView extends UiPanelBase_1.UiPanelBase {
         }
     }
     OnStart() {
-        this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.BindOnEndSequenceEvent(this.A4_)
+        this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.BindOnEndSequenceEvent(this
+            .A4_)
     }
     OnAfterShow() {
         this.$pt?.PlaySequence("Start")

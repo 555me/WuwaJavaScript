@@ -26,7 +26,8 @@ class ElementLevel {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsElementLevel(t, s) {
-        return (s || new ElementLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new ElementLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     level() {
         var t = this.J7.__offset(this.z7, 4);
@@ -49,12 +50,15 @@ class ElementLevel {
     }
     addbuffsArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     textid(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetTextidargsAt(t) {
         return this.textidargs(t)
@@ -62,7 +66,8 @@ class ElementLevel {
     textidargs(t, s) {
         var e = this.J7.__offset(this.z7, 12),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     textidargsLength() {
         var t = this.J7.__offset(this.z7, 12);

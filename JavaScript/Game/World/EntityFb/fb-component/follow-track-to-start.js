@@ -11,10 +11,12 @@ class FollowTrackToStart {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsFollowTrackToStart(t, r) {
-        return (r || new FollowTrackToStart).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new FollowTrackToStart)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFollowTrackToStart(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new FollowTrackToStart).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new FollowTrackToStart)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class FollowTrackToStart {
         return t.endObject()
     }
     static createFollowTrackToStart(t, r) {
-        return FollowTrackToStart.startFollowTrackToStart(t), FollowTrackToStart.addType(t, r), FollowTrackToStart.endFollowTrackToStart(t)
+        return FollowTrackToStart.startFollowTrackToStart(t), FollowTrackToStart.addType(t, r), FollowTrackToStart
+            .endFollowTrackToStart(t)
     }
 }
 exports.FollowTrackToStart = FollowTrackToStart;

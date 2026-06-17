@@ -10,7 +10,8 @@ const UE = require("ue"),
 class MoraleLvInfoItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.JGn = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MoraleDefine_1.MORALE_LV_HELP_ID)
+            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MoraleDefine_1
+                .MORALE_LV_HELP_ID)
         }
     }
     async Init(e) {
@@ -33,10 +34,14 @@ class MoraleLvInfoItem extends UiPanelBase_1.UiPanelBase {
     UpdateData() {
         var e = ModelManager_1.ModelManager.MoraleBattleModel,
             r = e.GetMoraleLevel(),
-            r = (this.GetArtText(0).SetText(r.toString()), e.GetMoraleCurrentLevelExp()),
+            r = (this.GetArtText(0)
+                .SetText(r.toString()), e.GetMoraleCurrentLevelExp()),
             r = r + "/" + e.GetMoraleLevelUpExp(),
-            r = (this.GetText(1)?.SetText(r), e.GetMoraleCurrentExpProgress());
-        this.GetSprite(2)?.SetFillAmount(r), this.GetText(4)?.ShowTextNew("Morale_title_2")
+            r = (this.GetText(1)
+                ?.SetText(r), e.GetMoraleCurrentExpProgress());
+        this.GetSprite(2)
+            ?.SetFillAmount(r), this.GetText(4)
+            ?.ShowTextNew("Morale_title_2")
     }
 }
 exports.MoraleLvInfoItem = MoraleLvInfoItem;

@@ -11,10 +11,12 @@ class LevelAiCycleLooply {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsLevelAiCycleLooply(e, t) {
-        return (t || new LevelAiCycleLooply).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new LevelAiCycleLooply)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsLevelAiCycleLooply(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelAiCycleLooply).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelAiCycleLooply)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class LevelAiCycleLooply {
         return e.endObject()
     }
     static createLevelAiCycleLooply(e, t, l) {
-        return LevelAiCycleLooply.startLevelAiCycleLooply(e), LevelAiCycleLooply.addType(e, t), LevelAiCycleLooply.addIsCircle(e, l), LevelAiCycleLooply.endLevelAiCycleLooply(e)
+        return LevelAiCycleLooply.startLevelAiCycleLooply(e), LevelAiCycleLooply.addType(e, t), LevelAiCycleLooply
+            .addIsCircle(e, l), LevelAiCycleLooply.endLevelAiCycleLooply(e)
     }
 }
 exports.LevelAiCycleLooply = LevelAiCycleLooply;

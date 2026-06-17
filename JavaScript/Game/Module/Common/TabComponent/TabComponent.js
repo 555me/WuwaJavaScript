@@ -9,12 +9,14 @@ const UE = require("ue"),
     CommonTabItemBase_1 = require("./TabItem/CommonTabItemBase");
 class TabComponent extends UiPanelBase_1.UiPanelBase {
     constructor(e, t, i, s) {
-        super(), this.ProxyCreate = t, this.ToggleCallBack = i, this.eGe = void 0, this.NOe = CommonDefine_1.INVALID_VALUE, this.qbt = void 0, this.MUt = void 0, this.C5e = () => {
-            var e = this.ProxyCreate(void 0, void 0);
-            return e.InitTabItem(), e.SetSelectedCallBack(this.gDt), e.SetCanExecuteChange(this.Lke), e
-        }, this.gDt = e => {
-            this.bbt(), this.NOe = e, this.ToggleCallBack(e)
-        }, this.Lke = (e, t) => !(this.NOe === e && !t) && (!this.MUt || this.MUt(e, t)), this.qbt = s, this.CreateThenShowByActor(e.GetOwner())
+        super(), this.ProxyCreate = t, this.ToggleCallBack = i, this.eGe = void 0, this.NOe = CommonDefine_1
+            .INVALID_VALUE, this.qbt = void 0, this.MUt = void 0, this.C5e = () => {
+                var e = this.ProxyCreate(void 0, void 0);
+                return e.InitTabItem(), e.SetSelectedCallBack(this.gDt), e.SetCanExecuteChange(this.Lke), e
+            }, this.gDt = e => {
+                this.bbt(), this.NOe = e, this.ToggleCallBack(e)
+            }, this.Lke = (e, t) => !(this.NOe === e && !t) && (!this.MUt || this.MUt(e, t)), this.qbt = s, this
+            .CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,13 +32,17 @@ class TabComponent extends UiPanelBase_1.UiPanelBase {
     }
     bbt() {
         var e;
-        this.NOe !== CommonDefine_1.INVALID_VALUE && (e = this.eGe.GetLayoutItemByKey(this.NOe)) && e.SetForceSwitch(0)
+        this.NOe !== CommonDefine_1.INVALID_VALUE && (e = this.eGe.GetLayoutItemByKey(this.NOe)) && e
+            .SetForceSwitch(0)
     }
     RefreshTabItem(e, t) {
-        this.NOe !== CommonDefine_1.INVALID_VALUE && this.eGe.GetLayoutItemByIndex(this.NOe)?.SetForceSwitch(0), this.NOe = CommonDefine_1.INVALID_VALUE, this.eGe.RefreshByData(e, t)
+        this.NOe !== CommonDefine_1.INVALID_VALUE && this.eGe.GetLayoutItemByIndex(this.NOe)
+            ?.SetForceSwitch(0), this.NOe = CommonDefine_1.INVALID_VALUE, this.eGe.RefreshByData(e, t)
     }
     async RefreshTabItemAsync(e, t = !0) {
-        t && (this.NOe !== CommonDefine_1.INVALID_VALUE && this.eGe.GetLayoutItemByIndex(this.NOe)?.SetForceSwitch(0), this.NOe = CommonDefine_1.INVALID_VALUE), await this.eGe.RefreshByDataAsync(e)
+        t && (this.NOe !== CommonDefine_1.INVALID_VALUE && this.eGe.GetLayoutItemByIndex(this.NOe)
+                ?.SetForceSwitch(0), this.NOe = CommonDefine_1.INVALID_VALUE), await this.eGe
+            .RefreshByDataAsync(e)
     }
     RefreshTabItemByLength(t, e) {
         var i = new Array;
@@ -59,7 +65,8 @@ class TabComponent extends UiPanelBase_1.UiPanelBase {
         e && e.SetForceSwitch(0)
     }
     SelectToggleByIndex(e, t = !1, i = !0) {
-        t && this.ResetSelectIndex(), e !== this.NOe && (t = this.eGe.GetLayoutItemByKey(e)) && t.SetForceSwitch(1, i)
+        t && this.ResetSelectIndex(), e !== this.NOe && (t = this.eGe.GetLayoutItemByKey(e)) && t
+            .SetForceSwitch(1, i)
     }
     GetSelectedIndex() {
         return this.NOe

@@ -12,7 +12,9 @@ class LevelConditionDistanceLess extends LevelGeneralBase_1.LevelConditionBase {
             e = e.LimitParams.get("Distance");
         if (!s || !n) return !1;
         let a = r;
-        return !!(a = "Trigger" !== s ? LevelGeneralCommons_1.LevelGeneralCommons.FindTargetWithTag(s) : a) && !!(r = LevelGeneralCommons_1.LevelGeneralCommons.FindTargetWithTag(n)) && a.GetDistanceTo(r) < parseFloat(e)
+        return !!(a = "Trigger" !== s ? LevelGeneralCommons_1.LevelGeneralCommons.FindTargetWithTag(s) : a) && !
+            !(r = LevelGeneralCommons_1.LevelGeneralCommons.FindTargetWithTag(n)) && a.GetDistanceTo(r) <
+            parseFloat(e)
     }
 }
 exports.LevelConditionDistanceLess = LevelConditionDistanceLess;

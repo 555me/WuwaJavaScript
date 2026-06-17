@@ -16,11 +16,13 @@ class TrapDefensePhantomPointMarkView extends TrapDefenseMarkView_1.TrapDefenseM
     }
     Kbe() {
         const e = this.GetSprite(0);
-        this.GetMarkData().IsActivated() ? this.SetSpriteByPath(TrapDefenseDefine_1.PHANTOM_POINT_ACTIVATED_ICON_PATH, e, !0, void 0, () => {
-            e.SetUIActive(!0)
-        }) : this.SetSpriteByPath(TrapDefenseDefine_1.PHANTOM_POINT_ICON_PATH, e, !0, void 0, () => {
-            e.SetUIActive(!0)
-        })
+        this.GetMarkData()
+            .IsActivated() ? this.SetSpriteByPath(TrapDefenseDefine_1.PHANTOM_POINT_ACTIVATED_ICON_PATH, e, !0,
+                void 0, () => {
+                    e.SetUIActive(!0)
+                }) : this.SetSpriteByPath(TrapDefenseDefine_1.PHANTOM_POINT_ICON_PATH, e, !0, void 0, () => {
+                e.SetUIActive(!0)
+            })
     }
     OnTowerDefenseStepUpdate(e) {
         1 === e && this.Kbe()

@@ -72,7 +72,9 @@ function createDiff(e, r, t) {
     let o = 0;
     var n, i, f, u, c = {};
     for (const l in e) t?.(l) || void 0 === r[l] && (n = e[l], c[l] = clearIgnoreField(n, t), o++);
-    for (const a in r) t?.(a) || (i = e[a], f = r[a], void 0 !== i ? (u = typeof i) == typeof f && "object" == u ? (u = createDiff(i, f, t), void 0 !== (c[a] = u) && o++) : i !== f && (c[a] = clearIgnoreField(i, t), o++) : (c[a] = null, o++));
+    for (const a in r) t?.(a) || (i = e[a], f = r[a], void 0 !== i ? (u = typeof i) == typeof f && "object" == u ? (u =
+        createDiff(i, f, t), void 0 !== (c[a] = u) && o++) : i !== f && (c[a] = clearIgnoreField(i, t), o++) : (
+        c[a] = null, o++));
     return 0 !== o ? c : void 0
 }
 
@@ -117,7 +119,8 @@ function applyDiff(e, r, t) {
         if (r instanceof Array) return e;
         var o, n, i, f, u = {};
         for (const c in e) t?.(c) || void 0 === r[c] && null !== (o = e[c]) && (u[c] = removeNullField(o));
-        for (const l in r) t?.(l) || (n = e[l], i = r[l], void 0 === n ? u[l] = i : null !== n && (f = typeof n, u[l] = f == typeof i && "object" == f ? applyDiff(n, i, t) : n));
+        for (const l in r) t?.(l) || (n = e[l], i = r[l], void 0 === n ? u[l] = i : null !== n && (f = typeof n, u[l] =
+            f == typeof i && "object" == f ? applyDiff(n, i, t) : n));
         return u
     }
 }
@@ -147,7 +150,8 @@ function matchCategoryType(e, r) {
 
 function isEntitiyMatch(e, r) {
     var t;
-    return !(!e || !r) && (void 0 === e.Category && void 0 === e.CategoryType || (t = void 0 !== (t = e.Category) && matchCategory(t, r), e = void 0 !== (e = e.CategoryType) && matchCategoryType(e, r), t) || e)
+    return !(!e || !r) && (void 0 === e.Category && void 0 === e.CategoryType || (t = void 0 !== (t = e.Category) &&
+        matchCategory(t, r), e = void 0 !== (e = e.CategoryType) && matchCategoryType(e, r), t) || e)
 }
 
 function isMatchCategory(r, e) {
@@ -187,7 +191,8 @@ function diffChars(n, i) {
             var s, d = c[o] ?? {
                 X: e
             };
-            0 < a && (o === -a || o !== a && c[o - 1].X < c[o + 1].X ? (s = c[o + 1], e = s.X, d.Head = mergeOp(1, 1, s.Head)) : (s = c[o - 1], e = s.X + 1, d.Head = mergeOp(2, 1, s.Head)), r = e - o);
+            0 < a && (o === -a || o !== a && c[o - 1].X < c[o + 1].X ? (s = c[o + 1], e = s.X, d.Head = mergeOp(1,
+                1, s.Head)) : (s = c[o - 1], e = s.X + 1, d.Head = mergeOp(2, 1, s.Head)), r = e - o);
             let t = 0;
             for (; e < f && r < u && n[e] === i[r];) e++, r++, t++;
             if (d.X = e, 0 < t && (d.Head = mergeOp(0, t, d.Head)), c[o] = d, e >= f && r >= u) {
@@ -227,6 +232,17 @@ function diffChars(n, i) {
     return t
 }
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.diffChars = exports.isMatchCategory = exports.isEntitiyMatch = exports.matchCategory = exports.diffArrays = exports.applyDiff = exports.removeNullField = exports.containsNullField = exports.createDiff = exports.clearIgnoreField = exports.deepEquals = exports.editorFieldIgnoreFunc = exports.flowDataIgnoreFunc = exports.treeDataIgnoreFunc = exports.entityDataIgnoreFunc = exports.isTemplateOnly = exports.isActionId = exports.isGuid = exports.ignoreUnderScore = void 0, exports.ignoreUnderScore = ignoreUnderScore, exports.isGuid = isGuid, exports.isActionId = isActionId, exports.isTemplateOnly = isTemplateOnly, exports.entityDataIgnoreFunc = entityDataIgnoreFunc, exports.treeDataIgnoreFunc = treeDataIgnoreFunc, exports.flowDataIgnoreFunc = flowDataIgnoreFunc, exports.editorFieldIgnoreFunc = editorFieldIgnoreFunc, exports.deepEquals = deepEquals, exports.clearIgnoreField = clearIgnoreField, exports.createDiff = createDiff, exports.containsNullField = containsNullField, exports.removeNullField = removeNullField, exports.applyDiff = applyDiff, exports.diffArrays = diffArrays, exports.matchCategory = matchCategory, exports.isEntitiyMatch = isEntitiyMatch, exports.isMatchCategory = isMatchCategory, exports.diffChars = diffChars;
+        value: !0
+    }), exports.diffChars = exports.isMatchCategory = exports.isEntitiyMatch = exports.matchCategory = exports
+    .diffArrays = exports.applyDiff = exports.removeNullField = exports.containsNullField = exports.createDiff = exports
+    .clearIgnoreField = exports.deepEquals = exports.editorFieldIgnoreFunc = exports.flowDataIgnoreFunc = exports
+    .treeDataIgnoreFunc = exports.entityDataIgnoreFunc = exports.isTemplateOnly = exports.isActionId = exports.isGuid =
+    exports.ignoreUnderScore = void 0, exports.ignoreUnderScore = ignoreUnderScore, exports.isGuid = isGuid, exports
+    .isActionId = isActionId, exports.isTemplateOnly = isTemplateOnly, exports.entityDataIgnoreFunc =
+    entityDataIgnoreFunc, exports.treeDataIgnoreFunc = treeDataIgnoreFunc, exports.flowDataIgnoreFunc =
+    flowDataIgnoreFunc, exports.editorFieldIgnoreFunc = editorFieldIgnoreFunc, exports.deepEquals = deepEquals, exports
+    .clearIgnoreField = clearIgnoreField, exports.createDiff = createDiff, exports.containsNullField =
+    containsNullField, exports.removeNullField = removeNullField, exports.applyDiff = applyDiff, exports.diffArrays =
+    diffArrays, exports.matchCategory = matchCategory, exports.isEntitiyMatch = isEntitiyMatch, exports
+    .isMatchCategory = isMatchCategory, exports.diffChars = diffChars;
 //# sourceMappingURL=IUtil.js.map

@@ -13,10 +13,13 @@ class LevelFlowRemoveBuffAction extends LevelFlowActionBase_1.LevelFlowActionBas
         return this.E0 = e, this.jQo = o, this
     }
     OnExecute() {
-        ControllerHolder_1.ControllerHolder.LevelFlowController.LevelFlowRemoveBuffRequest(this.jQo), this.FinishExecute(!0)
+        ControllerHolder_1.ControllerHolder.LevelFlowController.LevelFlowRemoveBuffRequest(this.jQo), this
+            .FinishExecute(!0)
     }
     LogExecuteInfo() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], ["ActionName", this.constructor.name], ["EntityId", this.E0], ["BuffIds", this.jQo.toString()])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], [
+            "ActionName", this.constructor.name
+        ], ["EntityId", this.E0], ["BuffIds", this.jQo.toString()])
     }
 }
 exports.LevelFlowRemoveBuffAction = LevelFlowRemoveBuffAction;

@@ -24,14 +24,16 @@ class PopupTypeMiddleItem extends CommonPopViewBehaviourBase_1.CommonPopViewBase
         ]
     }
     OnSetBackBtnShowState(e) {
-        this.GetButton(2).RootUIComp.SetUIActive(e)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(e)
     }
     OnSetCloseBtnInteractive(e) {}
     OnSetHelpButtonActive(e) {}
     OnSetTitleByTextIdAndArg(e) {}
     OnRefreshCost(e) {
         e.forEach(e => {
-            e.GetRootItem().SetUIParent(this.GetItem(3))
+            e.GetRootItem()
+                .SetUIParent(this.GetItem(3))
         })
     }
 }

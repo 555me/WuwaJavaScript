@@ -19,11 +19,13 @@ class RacingBetsTerrainTip extends UiViewBase_1.UiViewBase {
             i = ConfigManager_1.ConfigManager.RacingBetsConfig.GetOrganConfig(e[0]),
             e = DangoManager_1.DangoManager.GetDangoData(e[1]),
             e = (this.SetTextureShowUntilLoaded(e.IconAttack, this.GetTexture(0), () => {
-                this.GetTexture(0)?.SetSizeFromTexture()
+                this.GetTexture(0)
+                    ?.SetSizeFromTexture()
             }), ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i.Name)),
             i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i.ActivateDesc),
             e = ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Dango_InGame_SkillActivated", e, i);
-        this.GetText(1).SetText(e)
+        this.GetText(1)
+            .SetText(e)
     }
     OnAfterPlayStartSequence() {
         TimerSystem_1.TimerSystem.Next(() => {

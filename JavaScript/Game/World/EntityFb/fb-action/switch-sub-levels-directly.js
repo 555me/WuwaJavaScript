@@ -11,10 +11,12 @@ class SwitchSubLevelsDirectly {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSwitchSubLevelsDirectly(t, e) {
-        return (e || new SwitchSubLevelsDirectly).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SwitchSubLevelsDirectly)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSwitchSubLevelsDirectly(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SwitchSubLevelsDirectly).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SwitchSubLevelsDirectly)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -75,7 +77,9 @@ class SwitchSubLevelsDirectly {
         return t.endObject()
     }
     static createSwitchSubLevelsDirectly(t, e, i, s, r) {
-        return SwitchSubLevelsDirectly.startSwitchSubLevelsDirectly(t), SwitchSubLevelsDirectly.addType(t, e), SwitchSubLevelsDirectly.addLoadLevels(t, i), SwitchSubLevelsDirectly.addUnloadLevels(t, s), SwitchSubLevelsDirectly.addTeleportEntityId(t, r), SwitchSubLevelsDirectly.endSwitchSubLevelsDirectly(t)
+        return SwitchSubLevelsDirectly.startSwitchSubLevelsDirectly(t), SwitchSubLevelsDirectly.addType(t, e),
+            SwitchSubLevelsDirectly.addLoadLevels(t, i), SwitchSubLevelsDirectly.addUnloadLevels(t, s),
+            SwitchSubLevelsDirectly.addTeleportEntityId(t, r), SwitchSubLevelsDirectly.endSwitchSubLevelsDirectly(t)
     }
 }
 exports.SwitchSubLevelsDirectly = SwitchSubLevelsDirectly;

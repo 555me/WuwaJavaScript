@@ -17,11 +17,14 @@ class GuessJokerFloatTipsView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.Data = this.OpenParam, this.Data && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.Data.TextId, ...this.Data.TextParam ?? []), this.UiViewSequence?.AddSequenceFinishEvent("Start", () => {
-            TimerSystem_1.TimerSystem.Delay(() => {
-                this.CloseMe()
-            }, GuessJokerUtils_1.GuessJokerUtils.GetJokerParamConfig("GuessJokerFloatTipTime"))
-        }))
+        this.Data = this.OpenParam, this.Data && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.Data
+            .TextId, ...this.Data.TextParam ?? []), this.UiViewSequence?.AddSequenceFinishEvent("Start",
+            () => {
+                TimerSystem_1.TimerSystem.Delay(() => {
+                    this.CloseMe()
+                }, GuessJokerUtils_1.GuessJokerUtils.GetJokerParamConfig(
+                    "GuessJokerFloatTipTime"))
+            }))
     }
 }
 exports.GuessJokerFloatTipsView = GuessJokerFloatTipsView;

@@ -13,7 +13,8 @@ class BattleDungeonGuideButton extends BattleEntranceButton_1.BattleEntranceButt
         }
     }
     Initialize(e) {
-        super.Initialize(e), e && (this.AddEvents(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem))
+        super.Initialize(e), e && (this.AddEvents(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(
+            this.RootItem))
     }
     Reset() {
         this.SPe?.Clear(), this.SPe = void 0, this.RemoveEvents(), super.Reset()

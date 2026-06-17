@@ -5,9 +5,13 @@ Object.defineProperty(exports, "__esModule", {
 const HotFixLguiUtils_1 = require("./HotFixLguiUtils");
 class HotFixLayout {
     constructor(t, i, s) {
-        this.eGe = void 0, this.fGo = void 0, this.mGo = [], this.x5e = [], this.ypt = [], this.trc = void 0, this.pGo = () => {
-            this.eGe = void 0, this.fGo = void 0
-        }, this.eGe = t, this.eGe.GetOwner().OnPreDestroyed.Add(this.pGo), this.fGo = s || t.RootUIComp.GetAttachUIChild(0)?.GetOwner(), this.fGo && (this.trc = i, this.fGo.GetUIItem().SetUIActive(!1))
+        this.eGe = void 0, this.fGo = void 0, this.mGo = [], this.x5e = [], this.ypt = [], this.trc = void 0, this
+            .pGo = () => {
+                this.eGe = void 0, this.fGo = void 0
+            }, this.eGe = t, this.eGe.GetOwner()
+            .OnPreDestroyed.Add(this.pGo), this.fGo = s || t.RootUIComp.GetAttachUIChild(0)
+            ?.GetOwner(), this.fGo && (this.trc = i, this.fGo.GetUIItem()
+                .SetUIActive(!1))
     }
     LoadGrid(i) {
         for (let t = this.mGo.length; t < i; t++) {
@@ -38,7 +42,8 @@ class HotFixLayout {
         for (let i = 0; i < s.length; ++i) {
             var h, e = s[i];
             let t = void 0;
-            (e.Index = i) >= this.x5e.length ? (h = this.mGo[i], (t = this.trc()).SetRootActor(h.GetOwner()), this.x5e.push(t)) : t = this.x5e[i], t.Refresh(e), t.SetActive(!0)
+            (e.Index = i) >= this.x5e.length ? (h = this.mGo[i], (t = this.trc())
+                .SetRootActor(h.GetOwner()), this.x5e.push(t)) : t = this.x5e[i], t.Refresh(e), t.SetActive(!0)
         }
     }
     HideChildren() {

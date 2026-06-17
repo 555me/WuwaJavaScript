@@ -14,13 +14,14 @@ const UE = require("ue"),
     TowerStarsSimpleItem_1 = require("./TowerStarsSimpleItem");
 class TowerFloorItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(), this.IDo = void 0, this.TDo = -1, this.Rjt = !1, this.BDo = -1, this.$be = void 0, this.tFe = void 0, this.kqe = e => {
-            this.IDo && 1 === e && this.IDo(this.TDo, this.Rjt)
-        }, this.vke = () => {
-            return new TowerStarsSimpleItem_1.TowerStarsSimpleItem
-        }, this.nFe = () => {
-            return new TowerRoleSimpleItem_1.TowerRoleSimpleItem
-        }
+        super(), this.IDo = void 0, this.TDo = -1, this.Rjt = !1, this.BDo = -1, this.$be = void 0, this.tFe =
+            void 0, this.kqe = e => {
+                this.IDo && 1 === e && this.IDo(this.TDo, this.Rjt)
+            }, this.vke = () => {
+                return new TowerStarsSimpleItem_1.TowerStarsSimpleItem
+            }, this.nFe = () => {
+                return new TowerRoleSimpleItem_1.TowerRoleSimpleItem
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,12 +37,14 @@ class TowerFloorItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.vke), this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.nFe), this.SetToggleState(0)
+        this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.vke), this.tFe =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.nFe), this.SetToggleState(0)
     }
     Refresh(e, t, i) {
         this.TDo = e, this.Rjt = !ModelManager_1.ModelManager.TowerModel.GetFloorIsUnlock(this.TDo);
         var r = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e),
-            o = (this.GetText(2).SetText("" + r.Floor), ModelManager_1.ModelManager.TowerModel.GetFloorData(this.TDo)),
+            o = (this.GetText(2)
+                .SetText("" + r.Floor), ModelManager_1.ModelManager.TowerModel.GetFloorData(this.TDo)),
             s = (this.BDo = o?.Star ?? 0, []);
         for (let e = 1; e <= TowerModel_1.FLOOR_STAR; e++) s.push(this.BDo >= e);
         this.$be.RefreshByData(s);
@@ -49,7 +52,12 @@ class TowerFloorItem extends GridProxyAbstract_1.GridProxyAbstract {
         if (o)
             for (const a of o.Formation) h.push(new RoleDefine_1.RoleDataWithBranch(a.Q6n, a.ajC));
         for (; h.length < TowerData_1.TOWER_TEAM_MAX_NUMBER;) h.push(new RoleDefine_1.RoleDataWithBranch(0, 0));
-        this.tFe.RefreshByData(h), this.SetTextureByPath(r.ItemBgPath, this.GetTexture(1)), this.Rjt ? this.GetExtendToggle(5).SetToggleState(2) : this.GetExtendToggle(5).SetToggleState(0), ModelManager_1.ModelManager.TowerModel.DefaultFloor === e && this.SetToggleState(1), this.GetItem(6).SetUIActive(o?.IsQuickPass ?? !1)
+        this.tFe.RefreshByData(h), this.SetTextureByPath(r.ItemBgPath, this.GetTexture(1)), this.Rjt ? this
+            .GetExtendToggle(5)
+            .SetToggleState(2) : this.GetExtendToggle(5)
+            .SetToggleState(0), ModelManager_1.ModelManager.TowerModel.DefaultFloor === e && this
+            .SetToggleState(1), this.GetItem(6)
+            .SetUIActive(o?.IsQuickPass ?? !1)
     }
     BindOnClickToggle(e) {
         this.IDo = e
@@ -58,7 +66,8 @@ class TowerFloorItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.IDo = void 0, this.$be = void 0, this.tFe = void 0
     }
     SetToggleState(e) {
-        this.GetExtendToggle(0).SetToggleState(e)
+        this.GetExtendToggle(0)
+            .SetToggleState(e)
     }
 }
 exports.TowerFloorItem = TowerFloorItem;

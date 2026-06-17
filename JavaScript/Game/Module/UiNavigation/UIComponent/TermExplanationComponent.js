@@ -19,10 +19,12 @@ class TermExplanationComponent extends HotKeyComponent_1.HotKeyComponent {
         this.Lri()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationRegisteredTextContentChange, this.ePt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTermExplanationRegisteredTextContentChange,
+            this.ePt)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationRegisteredTextContentChange, this.ePt)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTermExplanationRegisteredTextContentChange,
+            this.ePt)
     }
     Lri() {
         var e = ControllerHolder_1.ControllerHolder.TermExplanationController.HasAnyTermInCurrentTexts();

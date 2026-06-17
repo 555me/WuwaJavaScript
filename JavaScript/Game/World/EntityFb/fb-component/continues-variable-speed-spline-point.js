@@ -14,22 +14,28 @@ class ContinuesVariableSpeedSplinePoint {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsContinuesVariableSpeedSplinePoint(t, i) {
-        return (i || new ContinuesVariableSpeedSplinePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ContinuesVariableSpeedSplinePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsContinuesVariableSpeedSplinePoint(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ContinuesVariableSpeedSplinePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new ContinuesVariableSpeedSplinePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     position(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     arriveTangent(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     leaveTangent(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     lineType(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
@@ -37,15 +43,18 @@ class ContinuesVariableSpeedSplinePoint {
     }
     rotation(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     intervalTimePathConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (t || new time_path_config_js_1.TimePathConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new time_path_config_js_1.TimePathConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     conditionActions(t, i) {
         var e = this.bb.__offset(this.bb_pos, 16);
-        return e ? (i || new condition_action_js_1.ConditionAction).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new condition_action_js_1.ConditionAction)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     conditionActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 16);

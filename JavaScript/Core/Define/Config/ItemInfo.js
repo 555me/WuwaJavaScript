@@ -66,13 +66,16 @@ class ItemInfo {
         return this.maxstackablenum()
     }
     get DecomposeInfo() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.decomposeinfoLength(), this.decomposeinfoKey, this.decomposeinfoValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.decomposeinfoLength(), this.decomposeinfoKey, this
+            .decomposeinfoValue, this)
     }
     decomposeinfoKey(t) {
-        return this.decomposeinfo(t)?.key()
+        return this.decomposeinfo(t)
+            ?.key()
     }
     decomposeinfoValue(t) {
-        return this.decomposeinfo(t)?.value()
+        return this.decomposeinfo(t)
+            ?.value()
     }
     get UseLevel() {
         return this.uselevel()
@@ -87,13 +90,16 @@ class ItemInfo {
         return GameUtils_1.GameUtils.ConvertToArray(this.itemaccessLength(), this.itemaccess, this)
     }
     get Parameters() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.parametersLength(), this.parametersKey, this.parametersValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.parametersLength(), this.parametersKey, this.parametersValue,
+            this)
     }
     parametersKey(t) {
-        return this.parameters(t)?.key()
+        return this.parameters(t)
+            ?.key()
     }
     parametersValue(t) {
-        return this.parameters(t)?.value()
+        return this.parameters(t)
+            ?.value()
     }
     get ShowUseButton() {
         return this.showusebutton()
@@ -111,13 +117,16 @@ class ItemInfo {
         return this.showinbag()
     }
     get ConvertItems() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.convertitemsLength(), this.convertitemsKey, this.convertitemsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.convertitemsLength(), this.convertitemsKey, this
+            .convertitemsValue, this)
     }
     convertitemsKey(t) {
-        return this.convertitems(t)?.key()
+        return this.convertitems(t)
+            ?.key()
     }
     convertitemsValue(t) {
-        return this.convertitems(t)?.value()
+        return this.convertitems(t)
+            ?.value()
     }
     get Destructible() {
         return this.destructible()
@@ -138,7 +147,8 @@ class ItemInfo {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsItemInfo(t, i) {
-        return (i || new ItemInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ItemInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -151,7 +161,8 @@ class ItemInfo {
     name(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetShowtypesAt(t) {
         return this.showtypes(t)
@@ -166,22 +177,27 @@ class ItemInfo {
     }
     showtypesArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     attributesdescription(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bgdescription(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     obtainedshowdescription(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     obtainedshow() {
         var t = this.J7.__offset(this.z7, 18);
@@ -190,22 +206,26 @@ class ItemInfo {
     icon(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     iconmiddle(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     iconsmall(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     mesh(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     qualityid() {
         var t = this.J7.__offset(this.z7, 28);
@@ -240,7 +260,8 @@ class ItemInfo {
     }
     decomposeinfo(t, i) {
         var s = this.J7.__offset(this.z7, 42);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     decomposeinfoLength() {
         var t = this.J7.__offset(this.z7, 42);
@@ -271,14 +292,17 @@ class ItemInfo {
     }
     itemaccessArray() {
         var t = this.J7.__offset(this.z7, 50);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetParametersAt(t, i) {
         return this.parameters(t)
     }
     parameters(t, i) {
         var s = this.J7.__offset(this.z7, 52);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     parametersLength() {
         var t = this.J7.__offset(this.z7, 52);
@@ -301,7 +325,9 @@ class ItemInfo {
     }
     compositeitemArray() {
         var t = this.J7.__offset(this.z7, 56);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     entityconfig() {
         var t = this.J7.__offset(this.z7, 58);
@@ -320,7 +346,8 @@ class ItemInfo {
     }
     convertitems(t, i) {
         var s = this.J7.__offset(this.z7, 64);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     convertitemsLength() {
         var t = this.J7.__offset(this.z7, 64);

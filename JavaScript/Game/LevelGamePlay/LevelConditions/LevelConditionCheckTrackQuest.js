@@ -7,7 +7,9 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCheckTrackQuest extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, r, o) {
-        return "CheckIsTrackingCurrentQuest" === e.Type && 6 === o?.Type && o.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id === o.TreeConfigId
+        return "CheckIsTrackingCurrentQuest" === e.Type && 6 === o?.Type && o.BtType === Protocol_1.Aki.Protocol
+            .hps.Proto_BtTypeQuest && ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()
+            ?.Id === o.TreeConfigId
     }
 }
 exports.LevelConditionCheckTrackQuest = LevelConditionCheckTrackQuest;

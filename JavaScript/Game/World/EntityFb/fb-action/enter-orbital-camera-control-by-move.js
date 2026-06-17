@@ -11,10 +11,13 @@ class EnterOrbitalCameraControlByMove {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsEnterOrbitalCameraControlByMove(t, r) {
-        return (r || new EnterOrbitalCameraControlByMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new EnterOrbitalCameraControlByMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnterOrbitalCameraControlByMove(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new EnterOrbitalCameraControlByMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r ||
+                new EnterOrbitalCameraControlByMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -65,7 +68,11 @@ class EnterOrbitalCameraControlByMove {
         return t.endObject()
     }
     static createEnterOrbitalCameraControlByMove(t, r, e, a, i, n, o) {
-        return EnterOrbitalCameraControlByMove.startEnterOrbitalCameraControlByMove(t), EnterOrbitalCameraControlByMove.addType(t, r), EnterOrbitalCameraControlByMove.addLevelSequence(t, e), EnterOrbitalCameraControlByMove.addBlendInTime(t, a), EnterOrbitalCameraControlByMove.addBlendOutTime(t, i), EnterOrbitalCameraControlByMove.addBegEntity(t, n), EnterOrbitalCameraControlByMove.addEndEntity(t, o), EnterOrbitalCameraControlByMove.endEnterOrbitalCameraControlByMove(t)
+        return EnterOrbitalCameraControlByMove.startEnterOrbitalCameraControlByMove(t),
+            EnterOrbitalCameraControlByMove.addType(t, r), EnterOrbitalCameraControlByMove.addLevelSequence(t, e),
+            EnterOrbitalCameraControlByMove.addBlendInTime(t, a), EnterOrbitalCameraControlByMove.addBlendOutTime(t,
+                i), EnterOrbitalCameraControlByMove.addBegEntity(t, n), EnterOrbitalCameraControlByMove
+            .addEndEntity(t, o), EnterOrbitalCameraControlByMove.endEnterOrbitalCameraControlByMove(t)
     }
 }
 exports.EnterOrbitalCameraControlByMove = EnterOrbitalCameraControlByMove;

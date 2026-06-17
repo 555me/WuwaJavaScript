@@ -10,11 +10,13 @@ const UE = require("ue"),
 class WuWaGoPauseView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.QJu = () => {}, this.sW0 = () => {
-            UiManager_1.UiManager.CloseView("WuWaGoPauseView"), ControllerHolder_1.ControllerHolder.WuWaGoController.RollbackToSavePoint()
+            UiManager_1.UiManager.CloseView("WuWaGoPauseView"), ControllerHolder_1.ControllerHolder
+                .WuWaGoController.RollbackToSavePoint()
         }, this.JN0 = () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "玩家主动退出玩法"), this.CloseMeAsync().then(() => {
-                ControllerHolder_1.ControllerHolder.WuWaGoController.EndGameplay(!1)
-            })
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "玩家主动退出玩法"), this.CloseMeAsync()
+                .then(() => {
+                    ControllerHolder_1.ControllerHolder.WuWaGoController.EndGameplay(!1)
+                })
         }, this.ZN0 = () => {
             UiManager_1.UiManager.CloseView("WuWaGoPauseView")
         }
@@ -33,7 +35,10 @@ class WuWaGoPauseView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), (this.GetButton(1)?.GetOwner()?.GetComponentByClass(UE.UIInteractionGroup.StaticClass()))?.SetInteractable(ControllerHolder_1.ControllerHolder.WuWaGoController.IsRollbackAvailable())
+        await super.OnBeforeStartAsync(), (this.GetButton(1)
+                ?.GetOwner()
+                ?.GetComponentByClass(UE.UIInteractionGroup.StaticClass()))
+            ?.SetInteractable(ControllerHolder_1.ControllerHolder.WuWaGoController.IsRollbackAvailable())
     }
 }
 exports.WuWaGoPauseView = WuWaGoPauseView;

@@ -26,10 +26,15 @@ class InteractionLongPressHud extends UiPanelBase_1.UiPanelBase {
         t && this.uE0?.SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t) ?? "")
     }
     BindEntity(t) {
-        this.cE0 !== t && (this.UnbindEntity(), t?.Valid) && (this.cE0 = t, EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnInteractionLongPressProgressChange, this.vtp), this.CJs?.SetFillAmount(0), this.SetActive(!0))
+        this.cE0 !== t && (this.UnbindEntity(), t?.Valid) && (this.cE0 = t, EventSystem_1.EventSystem
+            .AddWithTarget(t, EventDefine_1.EEventName.OnInteractionLongPressProgressChange, this.vtp), this
+            .CJs?.SetFillAmount(0), this.SetActive(!0))
     }
     UnbindEntity() {
-        this.cE0 && (EventSystem_1.EventSystem.HasWithTarget(this.cE0, EventDefine_1.EEventName.OnInteractionLongPressProgressChange, this.vtp) && EventSystem_1.EventSystem.RemoveWithTarget(this.cE0, EventDefine_1.EEventName.OnInteractionLongPressProgressChange, this.vtp), this.cE0 = void 0), this.SetActive(!1)
+        this.cE0 && (EventSystem_1.EventSystem.HasWithTarget(this.cE0, EventDefine_1.EEventName
+                .OnInteractionLongPressProgressChange, this.vtp) && EventSystem_1.EventSystem
+            .RemoveWithTarget(this.cE0, EventDefine_1.EEventName.OnInteractionLongPressProgressChange, this
+                .vtp), this.cE0 = void 0), this.SetActive(!1)
     }
 }
 exports.InteractionLongPressHud = InteractionLongPressHud;

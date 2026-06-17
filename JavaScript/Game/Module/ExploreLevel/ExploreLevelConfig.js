@@ -14,7 +14,8 @@ class ExploreLevelConfig extends ConfigBase_1.ConfigBase {
         return ExploreScoreAll_1.configExploreScoreAll.GetConfigList()
     }
     GetDropShowInfo(e) {
-        return DropPackageById_1.configDropPackageById.GetConfig(e)?.DropPreview
+        return DropPackageById_1.configDropPackageById.GetConfig(e)
+            ?.DropPreview
     }
 }
 exports.ExploreLevelConfig = ExploreLevelConfig;

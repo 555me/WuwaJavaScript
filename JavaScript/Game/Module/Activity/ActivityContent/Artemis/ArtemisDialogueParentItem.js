@@ -10,7 +10,8 @@ const UE = require("ue"),
     ArtemisChatRightItem_1 = require("./ArtemisChatRightItem");
 class ArtemisDialogueParentItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.yef = 0, this.Sef = 0, this.Mef = [], this.Eef = [], this.ZYf = [], this.WaitCallback = () => {}
+        super(...arguments), this.yef = 0, this.Sef = 0, this.Mef = [], this.Eef = [], this.ZYf = [], this
+            .WaitCallback = () => {}
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -19,7 +20,9 @@ class ArtemisDialogueParentItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeShow() {
-        this.GetItem(0)?.SetUIActive(!1), this.GetItem(1)?.SetUIActive(!1)
+        this.GetItem(0)
+            ?.SetUIActive(!1), this.GetItem(1)
+            ?.SetUIActive(!1)
     }
     RefreshChatUiItem(t, i, e) {
         this.RefreshChatUiItemAsync(t, i, e)
@@ -27,12 +30,14 @@ class ArtemisDialogueParentItem extends UiPanelBase_1.UiPanelBase {
     async RefreshChatUiItemAsync(t, i, e) {
         this.yef = 0, this.Sef = 0, this.ZYf.length = 0, this.Ief();
         var s, h, a, r = [];
-        for (const n of t) 0 < n && (s = ConfigManager_1.ConfigManager.ArtemisActivityConfig.GetArtemisChatConfigById(n)) && (h = i ? s.LockChatContent : s.ChatContent, a = i ? s.LockChatTexture : s.ChatTexture, r.push(this.AddDialogueItem(s.IsLeft, {
-            Content: h,
-            PicturePath: a,
-            IsLock: i,
-            IsShowEffect: e
-        })));
+        for (const n of t) 0 < n && (s = ConfigManager_1.ConfigManager.ArtemisActivityConfig
+            .GetArtemisChatConfigById(n)) && (h = i ? s.LockChatContent : s.ChatContent, a = i ? s
+            .LockChatTexture : s.ChatTexture, r.push(this.AddDialogueItem(s.IsLeft, {
+                Content: h,
+                PicturePath: a,
+                IsLock: i,
+                IsShowEffect: e
+            })));
         await Promise.all(r), this.WaitCallback?.()
     }
     async AddDialogueItem(t, i) {
@@ -52,11 +57,19 @@ class ArtemisDialogueParentItem extends UiPanelBase_1.UiPanelBase {
     }
     async Tef(t) {
         var i, e;
-        t && (this.yef >= this.Mef?.length ? (e = this.GetItem(0)) && (i = new ArtemisChatLeftItem_1.ArtemisChatLeftItem, e = LguiUtil_1.LguiUtil.CopyItem(e, this.RootItem), this.Mef.push(i), this.ZYf.push(e), await i.CreateThenShowByActorAsync(e.GetOwner()), i.SetContent(t)) : ((e = this.Mef[this.yef])?.SetUiActive(!0), e?.SetContent(t), this.ZYf?.push(e?.GetRootItem())))
+        t && (this.yef >= this.Mef?.length ? (e = this.GetItem(0)) && (i = new ArtemisChatLeftItem_1
+            .ArtemisChatLeftItem, e = LguiUtil_1.LguiUtil.CopyItem(e, this.RootItem), this.Mef.push(i),
+            this.ZYf.push(e), await i.CreateThenShowByActorAsync(e.GetOwner()), i.SetContent(t)) : ((e =
+                this.Mef[this.yef])
+            ?.SetUiActive(!0), e?.SetContent(t), this.ZYf?.push(e?.GetRootItem())))
     }
     async bef(t) {
         var i, e;
-        this.Sef >= this.Eef?.length ? (e = this.GetItem(1)) && (i = new ArtemisChatRightItem_1.ArtemisChatRightItem, e = LguiUtil_1.LguiUtil.CopyItem(e, this.RootItem), this.Eef.push(i), this.ZYf.push(e), await i.CreateThenShowByActorAsync(e.GetOwner()), i.SetContent(t)) : ((e = this.Eef[this.Sef])?.SetUiActive(!0), e?.SetContent(t), this.ZYf?.push(e?.GetRootItem()))
+        this.Sef >= this.Eef?.length ? (e = this.GetItem(1)) && (i = new ArtemisChatRightItem_1
+            .ArtemisChatRightItem, e = LguiUtil_1.LguiUtil.CopyItem(e, this.RootItem), this.Eef.push(i),
+            this.ZYf.push(e), await i.CreateThenShowByActorAsync(e.GetOwner()), i.SetContent(t)) : ((e =
+                this.Eef[this.Sef])
+            ?.SetUiActive(!0), e?.SetContent(t), this.ZYf?.push(e?.GetRootItem()))
     }
     LeftPlayFixDoneLevelSequence() {
         if (0 < this.Mef?.length)

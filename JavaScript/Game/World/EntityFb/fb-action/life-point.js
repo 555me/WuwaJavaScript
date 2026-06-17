@@ -13,10 +13,12 @@ class LifePoint {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsLifePoint(t, i) {
-        return (i || new LifePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new LifePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLifePoint(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new LifePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new LifePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class LifePoint {
     }
     colorBoard(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new life_point_color_board_js_1.LifePointColorBoard).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new life_point_color_board_js_1.LifePointColorBoard)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     stepLimit() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -36,7 +39,8 @@ class LifePoint {
     }
     maxStepRewardRule(t, i) {
         var e = this.bb.__offset(this.bb_pos, 12);
-        return e ? (i || new life_point_max_step_reward_rule_item_js_1.LifePointMaxStepRewardRuleItem).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new life_point_max_step_reward_rule_item_js_1.LifePointMaxStepRewardRuleItem)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     maxStepRewardRuleLength() {
         var t = this.bb.__offset(this.bb_pos, 12);

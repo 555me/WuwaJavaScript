@@ -22,22 +22,28 @@ const UE = require("ue"),
     ActivityRegressEntryItemPanel_1 = require("../Panels/ActivityRegressEntryItemPanel");
 class ActivityHomePageRegressSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.LNe = void 0, this.iCa = void 0, this.d_1 = void 0, this.m_1 = void 0, this.Ida = new Map, this.f_1 = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressMainView", 4)
-        }, this.Sjt = () => {
-            SkipTaskManager_1.SkipTaskManager.RunByConfigId(RegressDefine_1.REGRESS_SKIP_SHOPID), ActivityRegressHelper_1.ActivityRegressHelper.ReportRegressLog1060(), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetShopRedDotChecked()
-        }, this.g_1 = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressQuestionnaireView")
-        }, this.C_1 = e => {
-            UiManager_1.UiManager.OpenView("ActivityRegressTaskMainView", 0)
-        }, this.Rda = () => {
-            var e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetRegressTaskProgressFloat01();
-            this.GetText(5).SetText(Math.trunc(100 * e) + "%"), this.GetTexture(7).SetFillAmount(e)
-        }, this.itt = () => {
-            this.OnRefreshView()
-        }, this.TDa = () => {
-            this.Rda()
-        }
+        super(...arguments), this.LNe = void 0, this.iCa = void 0, this.d_1 = void 0, this.m_1 = void 0, this
+            .Ida = new Map, this.f_1 = () => {
+                UiManager_1.UiManager.OpenView("ActivityRegressMainView", 4)
+            }, this.Sjt = () => {
+                SkipTaskManager_1.SkipTaskManager.RunByConfigId(RegressDefine_1.REGRESS_SKIP_SHOPID),
+                    ActivityRegressHelper_1.ActivityRegressHelper.ReportRegressLog1060(), ModelManager_1
+                    .ModelManager.ActivityRegressModel.ActivityData.SetShopRedDotChecked()
+            }, this.g_1 = () => {
+                UiManager_1.UiManager.OpenView("ActivityRegressQuestionnaireView")
+            }, this.C_1 = e => {
+                UiManager_1.UiManager.OpenView("ActivityRegressTaskMainView", 0)
+            }, this.Rda = () => {
+                var e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData
+                    .GetRegressTaskProgressFloat01();
+                this.GetText(5)
+                    .SetText(Math.trunc(100 * e) + "%"), this.GetTexture(7)
+                    .SetFillAmount(e)
+            }, this.itt = () => {
+                this.OnRefreshView()
+            }, this.TDa = () => {
+                this.Rda()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -80,11 +86,27 @@ class ActivityHomePageRegressSubView extends ActivitySubViewBase_1.ActivitySubVi
         var e = this.GetItem(0),
             t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, this.GetItem(8)),
             i = this.GetItem(17),
-            t = (this.d_1 = new RegressGradeButtonItem_1.RegressGradeButtonItem(new ButtonItem_1.ButtonItem(t), new ButtonItem_1.ButtonItem(i)), this.d_1.Bind(this.C_1), this.m_1 = new RegressGradeSignItem_1.RegressGradeSignItem(this.p_1(), this.v_1()), this.Ida.set(1, new ActivityRegressEntryItemPanel_1.ActivityRegressEntryItemPanel), this.Ida.set(2, new ActivityRegressEntryItemPanel_1.ActivityRegressEntryItemPanel), this.Ida.set(3, new ActivityRegressEntryItemPanel_1.ActivityRegressEntryItemPanel), this.GetItem(3).GetOwner()),
-            i = this.GetItem(2).GetOwner(),
-            s = this.GetItem(4).GetOwner(),
-            r = this.GetItem(6).GetOwner();
-        this.iCa = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await Promise.all([this.LNe.CreateThenShowByActorAsync(e.GetOwner()), ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestGachaInfo(), this.iCa.CreateThenShowByActorAsync(r), this.Ida.get(1).CreateByActorAsync(t), this.Ida.get(2).CreateByActorAsync(i), this.Ida.get(3).CreateByActorAsync(s)])
+            t = (this.d_1 = new RegressGradeButtonItem_1.RegressGradeButtonItem(new ButtonItem_1.ButtonItem(t),
+                    new ButtonItem_1.ButtonItem(i)), this.d_1.Bind(this.C_1), this.m_1 =
+                new RegressGradeSignItem_1.RegressGradeSignItem(this.p_1(), this.v_1()), this.Ida.set(1,
+                    new ActivityRegressEntryItemPanel_1.ActivityRegressEntryItemPanel), this.Ida.set(2,
+                    new ActivityRegressEntryItemPanel_1.ActivityRegressEntryItemPanel), this.Ida.set(3,
+                    new ActivityRegressEntryItemPanel_1.ActivityRegressEntryItemPanel), this.GetItem(3)
+                .GetOwner()),
+            i = this.GetItem(2)
+            .GetOwner(),
+            s = this.GetItem(4)
+            .GetOwner(),
+            r = this.GetItem(6)
+            .GetOwner();
+        this.iCa = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await Promise.all([this.LNe
+            .CreateThenShowByActorAsync(e.GetOwner()), ActivityControllerHolder_1
+            .ActivityControllerHolder.ActivityRegressController.RequestGachaInfo(), this.iCa
+            .CreateThenShowByActorAsync(r), this.Ida.get(1)
+            .CreateByActorAsync(t), this.Ida.get(2)
+            .CreateByActorAsync(i), this.Ida.get(3)
+            .CreateByActorAsync(s)
+        ])
     }
     p_1() {
         return {
@@ -105,10 +127,15 @@ class ActivityHomePageRegressSubView extends ActivitySubViewBase_1.ActivitySubVi
         }
     }
     OnStart() {
-        ModelManager_1.ModelManager.ActivityRegressModel.SetFirstShowChecked(), this.iCa.SetContentByTextId("Activity_101800001_Desc"), this.d_1.BindRedDot("ActivityRecallTask"), this.m_1.BindRedDot("ActivityRecallSignEntry"), RedDotController_1.RedDotController.BindRedDot("ActivityRegressQuestionnaire", this.GetItem(14)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressShopDiscount", this.GetItem(12))
+        ModelManager_1.ModelManager.ActivityRegressModel.SetFirstShowChecked(), this.iCa.SetContentByTextId(
+                "Activity_101800001_Desc"), this.d_1.BindRedDot("ActivityRecallTask"), this.m_1.BindRedDot(
+                "ActivityRecallSignEntry"), RedDotController_1.RedDotController.BindRedDot(
+                "ActivityRegressQuestionnaire", this.GetItem(14)), RedDotController_1.RedDotController
+            .BindRedDot("ActivityRegressShopDiscount", this.GetItem(12))
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressQuestionnaire", this.GetItem(14)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressShopDiscount", this.GetItem(12));
+        RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressQuestionnaire", this.GetItem(14)),
+            RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressShopDiscount", this.GetItem(12));
         for (var [, e] of this.Ida) e.DestroyAsync();
         this.Ida.clear(), this.m_1.Clear(), this.d_1.Clear()
     }
@@ -119,40 +146,50 @@ class ActivityHomePageRegressSubView extends ActivitySubViewBase_1.ActivitySubVi
         this.mGe()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.itt),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.itt),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa)
     }
     mGe() {
-        this.LNe.SetActivityBaseData(ModelManager_1.ModelManager.ActivityRegressModel.ActivityData), this.LNe.SetTitleByText(ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTitle());
-        var [e, t] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(ModelManager_1.ModelManager.ActivityRegressModel.ActivityData);
+        this.LNe.SetActivityBaseData(ModelManager_1.ModelManager.ActivityRegressModel.ActivityData), this.LNe
+            .SetTitleByText(ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTitle());
+        var [e, t] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(ModelManager_1
+            .ModelManager.ActivityRegressModel.ActivityData);
         this.LNe.SetTimeTextVisible(e), e && this.LNe.SetTimeTextByText(t)
     }
     y_1() {
         var e = ModelManager_1.ModelManager.ActivityRegressModel.Grade;
-        this.d_1.Grade = e, this.m_1.Grade = e, this.GetItem(18).SetUIActive(1 === e), this.GetItem(19).SetUIActive(2 === e)
+        this.d_1.Grade = e, this.m_1.Grade = e, this.GetItem(18)
+            .SetUIActive(1 === e), this.GetItem(19)
+            .SetUIActive(2 === e)
     }
     Dda() {
         this.Ada(1), this.Ada(2), this.Uda()
     }
     Ada(e) {
         var t = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressEntrySingleConfigByType(e);
-        this.Ida.get(e).RefreshData(e, t)
+        this.Ida.get(e)
+            .RefreshData(e, t)
     }
     Uda() {
         var e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetSortedOpenRegressEntryConfigList()[0];
-        this.Ida.get(3).RefreshData(3, e)
+        this.Ida.get(3)
+            .RefreshData(3, e)
     }
     S_1() {
         var e = ModelManager_1.ModelManager.ActivityRegressModel.TodayFirstShowSign(),
             t = ModelManager_1.ModelManager.ActivityRegressModel.HasSignRewardCanClaimed(),
             i = this.m_1.GetActivateContext(),
             t = t && e;
-        t && (e = ModelManager_1.ModelManager.ActivityRegressModel.GetLatestSignRewardItemInfo(), i.CurrencyText.SetText("x" + e.ItemCount)), this.m_1.SetClaimRewardBubbleActive(t)
+        t && (e = ModelManager_1.ModelManager.ActivityRegressModel.GetLatestSignRewardItemInfo(), i.CurrencyText
+            .SetText("x" + e.ItemCount)), this.m_1.SetClaimRewardBubbleActive(t)
     }
     cp1() {
-        this.GetItem(15).SetUIActive(!1)
+        this.GetItem(15)
+            .SetUIActive(!1)
     }
 }
 exports.ActivityHomePageRegressSubView = ActivityHomePageRegressSubView;

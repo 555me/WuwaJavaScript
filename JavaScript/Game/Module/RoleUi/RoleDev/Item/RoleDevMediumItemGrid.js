@@ -25,10 +25,13 @@ class RoleDevMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
             ItemConfigId: e.GetRoleId(),
             SkinId: e.GetRoleSkinId(),
             BottomTextId: "Text_LevelShow_Text",
-            BottomTextParameter: [e.GetLevelData().GetLevel()],
+            BottomTextParameter: [e.GetLevelData()
+                .GetLevel()
+            ],
             IsInTeam: r,
             IsRoleDevelopTagMark: l,
-            ElementId: e.GetRoleConfig().ElementId,
+            ElementId: e.GetRoleConfig()
+                .ElementId,
             IsTrialRoleVisible: !1
         } : (i = e.GetRoleConfig(), {
             Type: 2,
@@ -37,7 +40,8 @@ class RoleDevMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
             SkinId: e.GetRoleSkinId(),
             BottomText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name),
             IsInTeam: r,
-            ElementId: e.GetRoleConfig().ElementId,
+            ElementId: e.GetRoleConfig()
+                .ElementId,
             IsTrialRoleVisible: !1,
             IsShowLock: !0,
             IsDisable: !0

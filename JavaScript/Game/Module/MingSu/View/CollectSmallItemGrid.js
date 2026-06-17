@@ -12,7 +12,8 @@ class CollectSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItem
             i = r.CurrentPreviewLevel,
             m = r.GetTargetDragonPoolLevelById(a),
             s = r.GetTargetDragonPoolMaxLevelById(a),
-            s = (i === m + 1 || i === m && i === s ? 2 === r.GetTargetDragonPoolActiveById(a) && (t = !0) : i <= m && (this.SetReceivedVisible(!0), t = !0), e.ItemInfo),
+            s = (i === m + 1 || i === m && i === s ? 2 === r.GetTargetDragonPoolActiveById(a) && (t = !0) : i <=
+                m && (this.SetReceivedVisible(!0), t = !0), e.ItemInfo),
             r = {
                 Type: 4,
                 Data: e,

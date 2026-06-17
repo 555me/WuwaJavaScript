@@ -12,7 +12,9 @@ class RedDotFlagChallengeBattleBuffNewlyUnlocked extends RedDotBase_1.RedDotBase
     }
     OnCheck(e) {
         var l;
-        return !!FlagChallengeUtils_1.FlagChallengeUtils.IsInFlagChallengeDungeon() && !!(l = ModelManager_1.ModelManager.FlagChallengeBattleModel?.ActivityId) && !!(l = ModelManager_1.ModelManager.FlagChallengeModel?.GetFlagChallengeData(l)) && l.HasBuffNewlyUnlocked()
+        return !!FlagChallengeUtils_1.FlagChallengeUtils.IsInFlagChallengeDungeon() && !!(l = ModelManager_1
+            .ModelManager.FlagChallengeBattleModel?.ActivityId) && !!(l = ModelManager_1.ModelManager
+            .FlagChallengeModel?.GetFlagChallengeData(l)) && l.HasBuffNewlyUnlocked()
     }
 }
 exports.RedDotFlagChallengeBattleBuffNewlyUnlocked = RedDotFlagChallengeBattleBuffNewlyUnlocked;

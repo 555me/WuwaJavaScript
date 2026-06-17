@@ -12,10 +12,12 @@ class CheckFinishLoading {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCheckFinishLoading(i, t) {
-        return (t || new CheckFinishLoading).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CheckFinishLoading)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCheckFinishLoading(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckFinishLoading).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckFinishLoading)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class CheckFinishLoading {
     }
     checkTargetType() {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? this.bb.readUint8(this.bb_pos + i) : union_check_target_type_config_js_1.UnionCheckTargetTypeConfig.NONE
+        return i ? this.bb.readUint8(this.bb_pos + i) : union_check_target_type_config_js_1
+            .UnionCheckTargetTypeConfig.NONE
     }
     checkTarget(i) {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,9 @@ class CheckFinishLoading {
         return i.endObject()
     }
     static createCheckFinishLoading(i, t, e, s) {
-        return CheckFinishLoading.startCheckFinishLoading(i), CheckFinishLoading.addType(i, t), CheckFinishLoading.addCheckTargetType(i, e), CheckFinishLoading.addCheckTarget(i, s), CheckFinishLoading.endCheckFinishLoading(i)
+        return CheckFinishLoading.startCheckFinishLoading(i), CheckFinishLoading.addType(i, t), CheckFinishLoading
+            .addCheckTargetType(i, e), CheckFinishLoading.addCheckTarget(i, s), CheckFinishLoading
+            .endCheckFinishLoading(i)
     }
 }
 exports.CheckFinishLoading = CheckFinishLoading;

@@ -27,7 +27,8 @@ class GeneralLogicTreeConfigUtil {
         var r = ue_1.KuroStaticLibrary.GetFilesRecursive(e, "*.json", !0, !1);
         for (let e = 0; e < r.Num(); e++) {
             var i, s, a = r.Get(e);
-            ue_1.BlueprintPathsLibrary.FileExists(a) && (s = (i = "", puerts_1.$ref)(""), ue_1.KuroStaticLibrary.LoadFileToString(s, a), i = (0, puerts_1.$unref)(s)) && t(i)
+            ue_1.BlueprintPathsLibrary.FileExists(a) && (s = (i = "", puerts_1.$ref)(""), ue_1.KuroStaticLibrary
+                .LoadFileToString(s, a), i = (0, puerts_1.$unref)(s)) && t(i)
         }
     }
     static InitBehaviorNodeConfig(e, t, r) {
@@ -41,7 +42,8 @@ class GeneralLogicTreeConfigUtil {
     }
     static IsAlwaysFalseChildNode(e, t) {
         var r;
-        return !!t && !!(r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e)) && !!(r = r.GetNodeConfig(t)) && ("AlwaysFalse" === r.Type || this.IsAlwaysFalseChildNode(e, r?.ParentNodeId))
+        return !!t && !!(r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e)) && !!(r = r
+            .GetNodeConfig(t)) && ("AlwaysFalse" === r.Type || this.IsAlwaysFalseChildNode(e, r?.ParentNodeId))
     }
 }
 exports.GeneralLogicTreeConfigUtil = GeneralLogicTreeConfigUtil;

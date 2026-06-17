@@ -15,7 +15,9 @@ class FbJigsawItem {
     }
     get FillCfg() {
         var i, t;
-        return !this.eNh && (this.eNh = !0, i = this.FbDataInternal.fillCfgType(), t = UnionFillConfigHelper_1.UnionFillConfigHelper.GetUnionFillConfigObject(i)) && (this.tNh = UnionFillConfigHelper_1.UnionFillConfigHelper.ReadUnionFillConfig(i, this.FbDataInternal.fillCfg(t))), this.tNh
+        return !this.eNh && (this.eNh = !0, i = this.FbDataInternal.fillCfgType(), t = UnionFillConfigHelper_1
+            .UnionFillConfigHelper.GetUnionFillConfigObject(i)) && (this.tNh = UnionFillConfigHelper_1
+            .UnionFillConfigHelper.ReadUnionFillConfig(i, this.FbDataInternal.fillCfg(t))), this.tNh
     }
 }
 exports.FbJigsawItem = FbJigsawItem;

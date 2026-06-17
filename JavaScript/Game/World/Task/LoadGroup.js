@@ -21,7 +21,8 @@ class LoadGroup {
         var t = await Promise.all(this.bfr);
         for (let r = 0; r < t.length; ++r) {
             var e = this.nK[r][0];
-            if (!t[r]) return Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 3, "执行函数Handle失败", ["name", e], ["index", r]), !1
+            if (!t[r]) return Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 3, "执行函数Handle失败", ["name", e],
+                ["index", r]), !1
         }
         return !0
     }

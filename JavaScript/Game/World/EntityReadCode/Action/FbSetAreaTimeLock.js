@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbFixedTime_1 = require("./FbFixedTime");
 class FbSetAreaTimeLock {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.g5h = !1, this.f5h = void 0, this.ZCc = !1, this.e0c = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.g5h = !1, this.f5h = void 0, this.ZCc = !1,
+            this.e0c = void 0
     }
     static Create(t) {
         if (t) return new FbSetAreaTimeLock(t)
@@ -23,7 +24,8 @@ class FbSetAreaTimeLock {
         return this.f5h
     }
     get LockTime() {
-        return this.ZCc || (this.ZCc = !0, this.e0c = FbFixedTime_1.FbFixedTime.Create(this.FbDataInternal.lockTime())), this.e0c
+        return this.ZCc || (this.ZCc = !0, this.e0c = FbFixedTime_1.FbFixedTime.Create(this.FbDataInternal
+        .lockTime())), this.e0c
     }
 }
 exports.FbSetAreaTimeLock = FbSetAreaTimeLock;

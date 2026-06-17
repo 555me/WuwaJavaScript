@@ -22,30 +22,37 @@ class AbyssButtonItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshRedDotVisible(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     SetNumText(t) {
-        this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetText(t)
     }
     SetNameText(t) {
-        this.GetText(3).SetText(t)
+        this.GetText(3)
+            .SetText(t)
     }
     SetSelfInteractive(t) {
-        this.GetButton(0).SetSelfInteractive(t)
+        this.GetButton(0)
+            .SetSelfInteractive(t)
     }
     BindClickCallBack(t) {
         this.ButtonCallBack = t
     }
     SetRedDotVisible(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     BindRedDot(t, e = 0) {
         var s = this.GetItem(2);
-        s && (this.UnBindRedDot(), this.l4e = t, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t, s, void 0, e)
+        s && (this.UnBindRedDot(), this.l4e = t, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t,
+            s, void 0, e)
     }
     UnBindRedDot() {
         var t;
-        this.l4e && (t = this.GetItem(2), RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, t), this.l4e = void 0)
+        this.l4e && (t = this.GetItem(2), RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, t), this
+            .l4e = void 0)
     }
 }
 exports.AbyssButtonItem = AbyssButtonItem;

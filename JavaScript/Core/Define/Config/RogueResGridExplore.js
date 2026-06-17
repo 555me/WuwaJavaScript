@@ -33,34 +33,41 @@ class RogueResGridExplore {
         return GameUtils_1.GameUtils.ConvertToMap(this.scoremapLength(), this.scoremapKey, this.scoremapValue, this)
     }
     scoremapKey(t) {
-        return this.scoremap(t)?.key()
+        return this.scoremap(t)
+            ?.key()
     }
     scoremapValue(t) {
-        return this.scoremap(t)?.value()
+        return this.scoremap(t)
+            ?.value()
     }
     get RankMap() {
         return GameUtils_1.GameUtils.ConvertToMap(this.rankmapLength(), this.rankmapKey, this.rankmapValue, this)
     }
     rankmapKey(t) {
-        return this.rankmap(t)?.key()
+        return this.rankmap(t)
+            ?.key()
     }
     rankmapValue(t) {
-        return this.rankmap(t)?.value()
+        return this.rankmap(t)
+            ?.value()
     }
     get DropMap() {
         return GameUtils_1.GameUtils.ConvertToMap(this.dropmapLength(), this.dropmapKey, this.dropmapValue, this)
     }
     dropmapKey(t) {
-        return this.dropmap(t)?.key()
+        return this.dropmap(t)
+            ?.key()
     }
     dropmapValue(t) {
-        return this.dropmap(t)?.value()
+        return this.dropmap(t)
+            ?.value()
     }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRogueResGridExplore(t, s) {
-        return (s || new RogueResGridExplore).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RogueResGridExplore)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -76,7 +83,8 @@ class RogueResGridExplore {
     finishcounttype(t, s) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     finishcounttypeLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -88,7 +96,8 @@ class RogueResGridExplore {
     counttypea(t, s) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     counttypeaLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -100,7 +109,8 @@ class RogueResGridExplore {
     desca(t, s) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     descaLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -119,7 +129,9 @@ class RogueResGridExplore {
     }
     counttypebArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDescbAt(t) {
         return this.descb(t)
@@ -127,7 +139,8 @@ class RogueResGridExplore {
     descb(t, s) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     descbLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -138,7 +151,8 @@ class RogueResGridExplore {
     }
     scoremap(t, s) {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     scoremapLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -149,7 +163,8 @@ class RogueResGridExplore {
     }
     rankmap(t, s) {
         var i = this.J7.__offset(this.z7, 20);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     rankmapLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -160,7 +175,8 @@ class RogueResGridExplore {
     }
     dropmap(t, s) {
         var i = this.J7.__offset(this.z7, 22);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     dropmapLength() {
         var t = this.J7.__offset(this.z7, 22);

@@ -10,8 +10,12 @@ class BackSlotCardLibraryOperation extends NpcAiOperation_1.NpcAiOperation {
         super(), this.Info = e
     }
     async ExecuteAiOperation(e) {
-        var r = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleCardIndexByCardId(this.Info.uC1);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行场上卡牌回收操作", ["SlotIndex", r], ["CardId", this.Info.uC1]), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.BackSlotCardToLibrary(r, this.Info.aE1), await e.OpponentArea.FunctionalArea.BackToRecycle(r)
+        var r = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetBattleCardIndexByCardId(this
+            .Info.uC1);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行场上卡牌回收操作", ["SlotIndex", r], ["CardId",
+            this.Info.uC1
+        ]), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.BackSlotCardToLibrary(r, this
+            .Info.aE1), await e.OpponentArea.FunctionalArea.BackToRecycle(r)
     }
 }
 exports.BackSlotCardLibraryOperation = BackSlotCardLibraryOperation;

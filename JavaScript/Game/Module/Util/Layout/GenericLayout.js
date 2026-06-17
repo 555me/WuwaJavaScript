@@ -14,9 +14,15 @@ class OperationParam {
 }
 class GenericLayout {
     constructor(t, i, s = void 0, e = !1, r = !0) {
-        this.eGe = void 0, this.uGo = void 0, this.cGo = void 0, this.AnimControllerComponent = void 0, this.mGo = [], this.dGo = [], this.CGo = [], this.gGo = new Map, this.fGo = void 0, this.gWt = new Queue_1.Queue, this.pjt = !1, this.IsRefreshAsync = !1, this.IsGridShowWhenCreate = !0, this.pGo = () => {
-            this.UnBindLateUpdate()
-        }, this.IsRefreshAsync = e, this.IsGridShowWhenCreate = r, this.eGe = t, this.eGe.GetOwner().OnPreDestroyed.Add(this.pGo), this.fGo = s || t.RootUIComp.GetAttachUIChild(0)?.GetOwner(), this.fGo && (this.fGo.GetUIItem().SetUIActive(!1), this.uGo = new ScrollViewDelegate_1.ScrollViewDelegate(i), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController())
+        this.eGe = void 0, this.uGo = void 0, this.cGo = void 0, this.AnimControllerComponent = void 0, this
+            .mGo = [], this.dGo = [], this.CGo = [], this.gGo = new Map, this.fGo = void 0, this.gWt = new Queue_1
+            .Queue, this.pjt = !1, this.IsRefreshAsync = !1, this.IsGridShowWhenCreate = !0, this.pGo = () => {
+                this.UnBindLateUpdate()
+            }, this.IsRefreshAsync = e, this.IsGridShowWhenCreate = r, this.eGe = t, this.eGe.GetOwner()
+            .OnPreDestroyed.Add(this.pGo), this.fGo = s || t.RootUIComp.GetAttachUIChild(0)
+            ?.GetOwner(), this.fGo && (this.fGo.GetUIItem()
+                .SetUIActive(!1), this.uGo = new ScrollViewDelegate_1.ScrollViewDelegate(i), this.cGo =
+                new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController())
     }
     get IsLock() {
         return this.pjt
@@ -26,7 +32,8 @@ class GenericLayout {
     }
     Jft() {
         var t;
-        this.pjt = !1, this.gWt.Empty || (t = this.gWt.Pop(), this.RefreshByData(t.Data, t.CallBack, t.PlayGridAnim))
+        this.pjt = !1, this.gWt.Empty || (t = this.gWt.Pop(), this.RefreshByData(t.Data, t.CallBack, t
+            .PlayGridAnim))
     }
     GetRootUiItem() {
         return this.eGe?.RootUIComp
@@ -44,7 +51,8 @@ class GenericLayout {
         }
     }
     GetGridIndexByKey(t) {
-        return this.gGo.get(t)?.GridIndex
+        return this.gGo.get(t)
+            ?.GridIndex
     }
     ClearChildren() {
         for (const i of this.mGo) {
@@ -86,9 +94,11 @@ class GenericLayout {
     }
     RefreshByData(t, i, s = !1) {
         var e;
-        this.IsLock ? (e = new OperationParam(t, i, s), this.gWt.Push(e)) : (this.Ujt(), this.RefreshByDataAsync(t, s).finally(() => {
-            i?.(), this.Jft()
-        }))
+        this.IsLock ? (e = new OperationParam(t, i, s), this.gWt.Push(e)) : (this.Ujt(), this.RefreshByDataAsync(t,
+                s)
+            .finally(() => {
+                i?.(), this.Jft()
+            }))
     }
     async RefreshByDataAsync(t, i = !1, s = t.length) {
         await this.MGo(t, s), i && this.cGo && this.cGo.PlayGridAnim(this.GetDisplayGridNum())
@@ -140,7 +150,8 @@ class GenericLayout {
             var n = this.IsRefreshAsync ? [] : void 0;
             for (let t = h; t < this.mGo.length; t++) {
                 var o = this.mGo[t];
-                o.SetUIActive(!0), this.dGo.push(o), this.CGo.push(this.uGo.GetGridProxy(t)), this.IsRefreshAsync ? n.push(this.j6_(t)) : this.V6_(t)
+                o.SetUIActive(!0), this.dGo.push(o), this.CGo.push(this.uGo.GetGridProxy(t)), this.IsRefreshAsync ?
+                    n.push(this.j6_(t)) : this.V6_(t)
             }
             this.IsRefreshAsync && n && 0 < n.length && await Promise.all(n)
         }
@@ -224,7 +235,8 @@ class GenericLayout {
         this.eGe.SetInAnimation(!1)
     }
     GetUiAnimController() {
-        return this.AnimControllerComponent || (this.AnimControllerComponent = this.eGe?.GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass())), this.AnimControllerComponent
+        return this.AnimControllerComponent || (this.AnimControllerComponent = this.eGe?.GetOwner()
+            .GetComponentByClass(UE.UIInturnAnimController.StaticClass())), this.AnimControllerComponent
     }
     PlayGridAnim() {
         this.cGo && this.cGo.PlayGridAnim(this.GetDisplayGridNum())

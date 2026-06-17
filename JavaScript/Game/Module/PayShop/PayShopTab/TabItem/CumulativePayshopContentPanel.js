@@ -11,7 +11,8 @@ const UE = require("ue"),
 class CumulativePayShopContentPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.bap = void 0, this.wUp = !1, this.PUp = 0, this.AUp = () => {
-            PayShopUtil_1.PayShopUtil.OpenItemPreview(ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.PUp), this.PUp)
+            PayShopUtil_1.PayShopUtil.OpenItemPreview(ConfigManager_1.ConfigManager.InventoryConfig
+                .GetItemDataTypeByConfigId(this.PUp), this.PUp)
         }
     }
     OnRegisterComponent() {
@@ -32,9 +33,16 @@ class CumulativePayShopContentPanel extends UiPanelBase_1.UiPanelBase {
     }
     UUp() {
         var e;
-        this.wUp ? (e = this.GetItem(0)?.GetOwner())?.IsValid() && (this.bap ? this.GetItem(0)?.SetUIActive(!0) : (this.bap = new PayShopCheckBtnItem_1.PayShopCheckBtnItem, this.bap.CreateByActorAsync(e).then(() => {
-            this.bap.SetCallback(this.AUp), this.GetItem(0)?.SetUIActive(this.wUp)
-        }))) : this.GetItem(0)?.SetUIActive(!1)
+        this.wUp ? (e = this.GetItem(0)
+                ?.GetOwner())
+            ?.IsValid() && (this.bap ? this.GetItem(0)
+                ?.SetUIActive(!0) : (this.bap = new PayShopCheckBtnItem_1.PayShopCheckBtnItem, this.bap
+                    .CreateByActorAsync(e)
+                    .then(() => {
+                        this.bap.SetCallback(this.AUp), this.GetItem(0)
+                            ?.SetUIActive(this.wUp)
+                    }))) : this.GetItem(0)
+            ?.SetUIActive(!1)
     }
 }
 exports.CumulativePayShopContentPanel = CumulativePayShopContentPanel;

@@ -33,13 +33,16 @@ class MapNote {
         return this.rank()
     }
     get MarkIdMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.markidmapLength(), this.markidmapKey, this.markidmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.markidmapLength(), this.markidmapKey, this.markidmapValue,
+            this)
     }
     markidmapKey(t) {
-        return this.markidmap(t)?.key()
+        return this.markidmap(t)
+            ?.key()
     }
     markidmapValue(t) {
-        return this.markidmap(t)?.value()
+        return this.markidmap(t)
+            ?.value()
     }
     get MarkId() {
         return GameUtils_1.GameUtils.ConvertToArray(this.markidLength(), this.markid, this)
@@ -57,7 +60,8 @@ class MapNote {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsMapNote(t, i) {
-        return (i || new MapNote).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MapNote)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -74,12 +78,14 @@ class MapNote {
     icon(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     desc(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     style() {
         var t = this.J7.__offset(this.z7, 14);
@@ -98,7 +104,8 @@ class MapNote {
     }
     markidmap(t, i) {
         var s = this.J7.__offset(this.z7, 20);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     markidmapLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -117,7 +124,9 @@ class MapNote {
     }
     markidArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     conditionid() {
         var t = this.J7.__offset(this.z7, 24);
@@ -136,7 +145,9 @@ class MapNote {
     }
     questidlistArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     disable() {
         var t = this.J7.__offset(this.z7, 28);

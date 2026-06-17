@@ -31,21 +31,26 @@ class TraceExploreEntityMarkItem extends ServerMarkItem_1.ServerMarkItem {
     }
     OnSetConfigId(e) {
         e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
-        this.gNa = e, this.MarkItemEntity.GetComponent(15).MapMarkConfig = e, this.OnAfterSetConfigId({
-            ShowRange: e.ShowRange,
-            MarkPic: e.UnlockMarkPic,
-            ShowPriority: e.ShowPriority,
-            Scale: e.Scale,
-            CornerScale: e.CornerScale
-        })
+        this.gNa = e, this.MarkItemEntity.GetComponent(15)
+            .MapMarkConfig = e, this.OnAfterSetConfigId({
+                ShowRange: e.ShowRange,
+                MarkPic: e.UnlockMarkPic,
+                ShowPriority: e.ShowPriority,
+                Scale: e.Scale,
+                CornerScale: e.CornerScale
+            })
     }
     CheckCanShowView() {
         var e;
-        return this.CanConditionShowView() ? (e = this.GetCurrentMapShowScale(), e = this.CheckInShowRange(e) || this.IsTracked, 2 !== this.MapType || (this.IsCanShowViewIntermediately !== (e = e || this.IsIgnoreScaleShow) && (this.NeedPlayShowOrHideSeq = e ? "ShowView" : "HideView"), e)) : this.IsTracked
+        return this.CanConditionShowView() ? (e = this.GetCurrentMapShowScale(), e = this.CheckInShowRange(e) ||
+                this.IsTracked, 2 !== this.MapType || (this.IsCanShowViewIntermediately !== (e = e || this
+                    .IsIgnoreScaleShow) && (this.NeedPlayShowOrHideSeq = e ? "ShowView" : "HideView"), e)) :
+            this.IsTracked
     }
     CanConditionShowView() {
         var e = ModelManager_1.ModelManager.MapModel.GetPendingAddTempMapMarkList();
-        return this.MarkItemEntity.IsTempMapMark = e.has(this.MarkId), !(!this.MarkItemEntity.IsTempMapMark || !this.IsTempMapMarkShow())
+        return this.MarkItemEntity.IsTempMapMark = e.has(this.MarkId), !(!this.MarkItemEntity.IsTempMapMark || !
+            this.IsTempMapMarkShow())
     }
     GetTitleText() {
         return ConfigManager_1.ConfigManager.MapConfig.GetLocalText(this.MarkConfig.MarkTitle)

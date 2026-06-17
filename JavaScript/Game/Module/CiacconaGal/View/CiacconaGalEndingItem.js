@@ -15,17 +15,23 @@ class CiacconaGalEndingItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, t) {
         super(), this.wxc = e, this.NR1 = t, this.Sxc = void 0, this.FKa = () => {
             var e;
-            this.wxc.IsFinished ? (e = ModelManager_1.ModelManager.CiacconaGalModel.ActivityData.Id, ControllerHolder_1.ControllerHolder.CiacconaGalController.RequestGetActivityEndingReward(e, this.wxc.Id)) : (e = {
-                RewardLists: ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(this.wxc.RewardId).map(e => ({
-                    Id: e[0].ItemId,
-                    Num: e[1],
-                    Received: !1
-                })),
+            this.wxc.IsFinished ? (e = ModelManager_1.ModelManager.CiacconaGalModel.ActivityData.Id,
+                ControllerHolder_1.ControllerHolder.CiacconaGalController
+                .RequestGetActivityEndingReward(e, this.wxc.Id)) : (e = {
+                RewardLists: ConfigManager_1.ConfigManager.RewardConfig
+                    .GetDropPackagePreviewItemList(this.wxc.RewardId)
+                    .map(e => ({
+                        Id: e[0].ItemId,
+                        Num: e[1],
+                        Received: !1
+                    })),
                 MountItem: this.GetItem(5),
                 PosBias: new UE.Vector(0, 0, 0)
             }, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshRewardPopUp, e))
         }, this.IFc = () => {
-            this.wxc.IsFinished ? ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenEndingDetailView(this.wxc.Id, this.NR1) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("EndingUnfinished")
+            this.wxc.IsFinished ? ControllerHolder_1.ControllerHolder.CiacconaGalController
+                .OpenEndingDetailView(this.wxc.Id, this.NR1) : ControllerHolder_1.ControllerHolder
+                .GenericPromptController.ShowPromptByCode("EndingUnfinished")
         }, this.uVc = () => {
             this.PKt()
         }
@@ -46,7 +52,9 @@ class CiacconaGalEndingItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Sxc = new ButtonSpriteItem_1.ButtonSpriteItem, this.Sxc.SetFunction(this.FKa), await this.Sxc.CreateByActorAsync(this.GetItem(5).GetOwner())
+        this.Sxc = new ButtonSpriteItem_1.ButtonSpriteItem, this.Sxc.SetFunction(this.FKa), await this.Sxc
+            .CreateByActorAsync(this.GetItem(5)
+                .GetOwner())
     }
     OnStart() {
         this.PKt(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCiacconaEndingDataUpdate, this.uVc)
@@ -55,11 +63,17 @@ class CiacconaGalEndingItem extends UiPanelBase_1.UiPanelBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCiacconaEndingDataUpdate, this.uVc)
     }
     PKt() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.NR1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.wxc.Title), this.Sxc.SetActive(!this.wxc.IsRewarded), this.Sxc.SetRedDotVisible(this.wxc.IsFinished && !this.wxc.IsRewarded), this.GetSprite(4).SetUIActive(this.wxc.IsRewarded);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.NR1), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(3), this.wxc.Title), this.Sxc.SetActive(!this.wxc.IsRewarded), this.Sxc
+            .SetRedDotVisible(this.wxc.IsFinished && !this.wxc.IsRewarded), this.GetSprite(4)
+            .SetUIActive(this.wxc.IsRewarded);
         var e = 1 === this.wxc.Type ? "T_PlotReasoningFinalLockGold" : "T_PlotReasoningFinalLock",
             e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e),
             e = this.wxc.IsFinished ? this.wxc.ImagePath : e;
-        this.SetTextureByPath(e, this.GetTexture(1)), this.GetTexture(6).SetUIActive(!this.wxc.IsFinished), this.GetTexture(7).SetUIActive(this.wxc.IsFinished), this.GetUiNiagara(8).SetUIActive(!this.wxc.IsFinished && 1 === this.wxc.Type)
+        this.SetTextureByPath(e, this.GetTexture(1)), this.GetTexture(6)
+            .SetUIActive(!this.wxc.IsFinished), this.GetTexture(7)
+            .SetUIActive(this.wxc.IsFinished), this.GetUiNiagara(8)
+            .SetUIActive(!this.wxc.IsFinished && 1 === this.wxc.Type)
     }
 }
 exports.CiacconaGalEndingItem = CiacconaGalEndingItem;

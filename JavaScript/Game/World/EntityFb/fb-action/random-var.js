@@ -12,10 +12,12 @@ class RandomVar {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsRandomVar(t, r) {
-        return (r || new RandomVar).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new RandomVar)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRandomVar(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new RandomVar).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new RandomVar)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     leftVarType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -66,7 +68,9 @@ class RandomVar {
         return t.endObject()
     }
     static createRandomVar(t, r, a, s, i, e, n) {
-        return RandomVar.startRandomVar(t), RandomVar.addLeftVarType(t, r), RandomVar.addLeftVar(t, a), RandomVar.addRightVarType(t, s), RandomVar.addRightVar(t, i), RandomVar.addResultType(t, e), RandomVar.addResult(t, n), RandomVar.endRandomVar(t)
+        return RandomVar.startRandomVar(t), RandomVar.addLeftVarType(t, r), RandomVar.addLeftVar(t, a), RandomVar
+            .addRightVarType(t, s), RandomVar.addRightVar(t, i), RandomVar.addResultType(t, e), RandomVar.addResult(
+                t, n), RandomVar.endRandomVar(t)
     }
 }
 exports.RandomVar = RandomVar;

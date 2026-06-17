@@ -11,10 +11,12 @@ class ActorLookAtOtherActor {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsActorLookAtOtherActor(t, r) {
-        return (r || new ActorLookAtOtherActor).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ActorLookAtOtherActor)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorLookAtOtherActor(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorLookAtOtherActor).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorLookAtOtherActor)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class ActorLookAtOtherActor {
         return t.endObject()
     }
     static createActorLookAtOtherActor(t, r, o, e) {
-        return ActorLookAtOtherActor.startActorLookAtOtherActor(t), ActorLookAtOtherActor.addType(t, r), ActorLookAtOtherActor.addLock(t, o), ActorLookAtOtherActor.addActorIndex(t, e), ActorLookAtOtherActor.endActorLookAtOtherActor(t)
+        return ActorLookAtOtherActor.startActorLookAtOtherActor(t), ActorLookAtOtherActor.addType(t, r),
+            ActorLookAtOtherActor.addLock(t, o), ActorLookAtOtherActor.addActorIndex(t, e), ActorLookAtOtherActor
+            .endActorLookAtOtherActor(t)
     }
 }
 exports.ActorLookAtOtherActor = ActorLookAtOtherActor;

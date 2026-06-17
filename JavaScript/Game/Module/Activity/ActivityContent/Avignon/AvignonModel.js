@@ -33,17 +33,23 @@ class AvignonModel extends ModelBase_1.ModelBase {
     }
     ReadRedDot() {
         var e = this.GetAvignonActivityId();
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(e, AVIGNON_RED_DOT_CACHE_KEY, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(e, AVIGNON_RED_DOT_CACHE_KEY, 0, 0, 1),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e)
     }
     SaveNewStageFlag(e) {
         var t;
-        this.GetAvignonStageInfo(e)?.HasNewStageFlag() && (t = this.GetAvignonActivityId(), ModelManager_1.ModelManager.ActivityModel.SaveActivityData(t, e, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
+        this.GetAvignonStageInfo(e)
+            ?.HasNewStageFlag() && (t = this.GetAvignonActivityId(), ModelManager_1.ModelManager.ActivityModel
+                .SaveActivityData(t, e, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .RefreshCommonActivityRedDot, t))
     }
     CheckRedDot() {
         var e = this.GetAvignonActivityId();
-        if (0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(e, 0, AVIGNON_RED_DOT_CACHE_KEY, 0, 0)) return !0;
+        if (0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(e, 0,
+                AVIGNON_RED_DOT_CACHE_KEY, 0, 0)) return !0;
         for (const t of this.GetAvignonAllStagesId())
-            if (this.GetAvignonStageInfo(t)?.HasNewStageFlag()) return !0;
+            if (this.GetAvignonStageInfo(t)
+                ?.HasNewStageFlag()) return !0;
         return !1
     }
     GetAvigonoProtocolData() {
@@ -62,7 +68,8 @@ class AvignonModel extends ModelBase_1.ModelBase {
         return this.BSc.Id
     }
     wja() {
-        return ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_Avignon)
+        return ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks
+            .Proto_Avignon)
     }
 }
 exports.AvignonModel = AvignonModel;

@@ -14,7 +14,8 @@ class ChapterBattleDeclarationTips extends GenericPromptFloatTipsBase_1.GenericP
         super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, UE.UITexture])
     }
     _Jt(e) {
-        this.aJt = QuestChapterById_1.configQuestChapterById.GetConfig(e), this.aJt || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 65, "策划的章节Id配错了！！", ["错误的章节Id", e])
+        this.aJt = QuestChapterById_1.configQuestChapterById.GetConfig(e), this.aJt || Log_1.Log.CheckError() &&
+            Log_1.Log.Error("Quest", 65, "策划的章节Id配错了！！", ["错误的章节Id", e])
     }
     SetExtraText(...e) {
         e = e[0];

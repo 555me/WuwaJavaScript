@@ -27,7 +27,8 @@ class MotorcycleLevelActiveTreeItem extends UiPanelBase_1.UiPanelBase {
     Refresh() {
         var e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType(),
             e = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(e);
-        this.SetTextureByPath(e.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name)
+        this.SetTextureByPath(e.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+            e.Name)
     }
 }
 exports.MotorcycleLevelActiveTreeItem = MotorcycleLevelActiveTreeItem;

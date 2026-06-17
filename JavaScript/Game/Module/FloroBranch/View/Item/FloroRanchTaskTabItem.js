@@ -27,12 +27,15 @@ class FloroRanchTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t), this.RefreshRedDot()
     }
     RefreshRedDot() {
-        var t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().IsTaskHasRedDotByTab(this.aIu);
-        this.GetItem(2)?.SetUIActive(t)
+        var t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData()
+            .IsTaskHasRedDotByTab(this.aIu);
+        this.GetItem(2)
+            ?.SetUIActive(t)
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(1).SetToggleState(t)
+        this.GetExtendToggle(1)
+            .SetToggleState(t)
     }
     OnSelected(t) {
         this.SetToggleState(!0)

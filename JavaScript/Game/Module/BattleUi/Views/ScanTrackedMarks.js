@@ -30,12 +30,23 @@ const puerts_1 = require("puerts"),
     OFFSET_Z = 1e3,
     MIN_SHOW_DISTANCE = 3,
     MARK_CASE_NAME = new UE.FName("MarkCase"),
-    spriteColors = ["FF5252FF", "FF5A5FCC", "FFB137FF", "FFC954FF", "BC6AFEFF", "C67FFFFF", "85A3FFFF", "8AA7FFFF", "90B99AFF", "AAD3B3FF", "A5A5A5FF", "D1D1D1FF"];
+    spriteColors = ["FF5252FF", "FF5A5FCC", "FFB137FF", "FFC954FF", "BC6AFEFF", "C67FFFFF", "85A3FFFF", "8AA7FFFF",
+        "90B99AFF", "AAD3B3FF", "A5A5A5FF", "D1D1D1FF"
+    ];
 class ScanTrackedMarks extends UiPanelBase_1.UiPanelBase {
     constructor(e, t, i, s, r, a, h, o, _, n) {
-        super(), this.M$e = void 0, this.E$e = void 0, this.S$e = (0, puerts_1.$ref)(void 0), this.RYe = (0, puerts_1.$ref)(0), this.UYe = (0, puerts_1.$ref)(0), this.PYe = new UE.Vector2D(0, 0), this.A$e = new UE.Vector2D(1, -1), this.Smt = 0, this.ymt = 0, this.yB = void 0, this.B8 = 0, this.Imt = !1, this.nr1 = !1, this.Tmt = 0, this.Lmt = 0, this.Dmt = void 0, this.tat = "", this.Wse = Vector_1.Vector.Create(), this.SPe = void 0, this.y$e = 0, this.I$e = 0, this.Mxe = e => {
-            "Start" === e ? this.SPe.PlaySequencePurely("Loop") : "Close" === e && this.Destroy()
-        }, GlobalData_1.GlobalData.World && (ScanTrackedMarks.uoe || ScanTrackedMarks.Rmt(), this.Dmt = t, this.tat = s, this.yB = h, this.Smt = i, this.B8 = o, this.Imt = _ ?? !1, this.nr1 = n ?? !1, this.CreateThenShowByResourceIdAsync("UiItem_Scanning_Prefab", e), this.M$e = r || new UE.VectorDouble, this.E$e = a, t = UiLayer_1.UiLayer.UiRootItem, this.y$e = Math.min(MAX_A, ((t?.GetWidth() ?? 0) - MARGIN_A) / 2), this.I$e = Math.min(MAX_B, ((t?.GetHeight() ?? 0) - MARGIN_B) / 2))
+        super(), this.M$e = void 0, this.E$e = void 0, this.S$e = (0, puerts_1.$ref)(void 0), this.RYe = (0,
+                puerts_1.$ref)(0), this.UYe = (0, puerts_1.$ref)(0), this.PYe = new UE.Vector2D(0, 0), this
+            .A$e = new UE.Vector2D(1, -1), this.Smt = 0, this.ymt = 0, this.yB = void 0, this.B8 = 0, this
+            .Imt = !1, this.nr1 = !1, this.Tmt = 0, this.Lmt = 0, this.Dmt = void 0, this.tat = "", this.Wse =
+            Vector_1.Vector.Create(), this.SPe = void 0, this.y$e = 0, this.I$e = 0, this.Mxe = e => {
+                "Start" === e ? this.SPe.PlaySequencePurely("Loop") : "Close" === e && this.Destroy()
+            }, GlobalData_1.GlobalData.World && (ScanTrackedMarks.uoe || ScanTrackedMarks.Rmt(), this.Dmt = t,
+                this.tat = s, this.yB = h, this.Smt = i, this.B8 = o, this.Imt = _ ?? !1, this.nr1 = n ?? !1,
+                this.CreateThenShowByResourceIdAsync("UiItem_Scanning_Prefab", e), this.M$e = r || new UE
+                .VectorDouble, this.E$e = a, t = UiLayer_1.UiLayer.UiRootItem, this.y$e = Math.min(MAX_A, ((t
+                    ?.GetWidth() ?? 0) - MARGIN_A) / 2), this.I$e = Math.min(MAX_B, ((t?.GetHeight() ?? 0) -
+                    MARGIN_B) / 2))
     }
     get Umt() {
         if (this.E$e?.IsValid()) {
@@ -46,10 +57,12 @@ class ScanTrackedMarks extends UiPanelBase_1.UiPanelBase {
                 var s = this.E$e.Mesh.GetAllSocketNames(),
                     r = s.Num();
                 for (let e = 0; e < r; e++)
-                    if (s.Get(e).op_Equality(MARK_CASE_NAME)) {
+                    if (s.Get(e)
+                        .op_Equality(MARK_CASE_NAME)) {
                         t = !0;
                         break
-                    } t ? i.FromUeVector(this.E$e.Mesh.D_GetSocketLocation(MARK_CASE_NAME)) : i.FromUeVector(this.E$e.Mesh.D_K2_GetComponentLocation())
+                    } t ? i.FromUeVector(this.E$e.Mesh.D_GetSocketLocation(MARK_CASE_NAME)) : i.FromUeVector(
+                    this.E$e.Mesh.D_K2_GetComponentLocation())
             } else i.FromUeVector(this.E$e.D_K2_GetActorLocation());
             return i.Addition(this.yB, e), e.ToUeVector()
         }
@@ -57,14 +70,16 @@ class ScanTrackedMarks extends UiPanelBase_1.UiPanelBase {
     }
     static Rmt() {
         var e = UE.NewObject(UE.TraceLineElement.StaticClass());
-        e.WorldContextObject = GlobalData_1.GlobalData.World, e.bIsSingle = !0, e.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water)
+        e.WorldContextObject = GlobalData_1.GlobalData.World, e.bIsSingle = !0, e.SetTraceTypeQuery(
+            QueryTypeDefine_1.KuroTraceTypeQuery.Water)
     }
     Amt(e) {
         var t = this.GetSprite(0),
             i = this.GetSprite(1),
             s = this.GetSprite(2),
             r = this.GetSprite(4);
-        t.SetColor(UE.Color.FromHex(spriteColors[2 * this.B8])), i.SetColor(UE.Color.FromHex(spriteColors[2 * this.B8 + 1])), s.SetSprite(e), r.SetUIActive(!1)
+        t.SetColor(UE.Color.FromHex(spriteColors[2 * this.B8])), i.SetColor(UE.Color.FromHex(spriteColors[2 *
+            this.B8 + 1])), s.SetSprite(e), r.SetUIActive(!1)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -76,9 +91,13 @@ class ScanTrackedMarks extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(3)?.SetUIActive(this.Imt), this.Amt(this.Dmt);
+        this.GetText(3)
+            ?.SetUIActive(this.Imt), this.Amt(this.Dmt);
         var e = UiLayer_1.UiLayer.UiRootItem;
-        this.Tmt = e?.GetWidth(), this.Lmt = e?.GetHeight(), this.tat && 0 < this.tat.length && (this.ymt = this.Pmt(this.tat)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(this.Mxe), this.SPe.PlayLevelSequenceByName("Start"), this.RootItem.SetUIActive(!1), this.xmt(!0)
+        this.Tmt = e?.GetWidth(), this.Lmt = e?.GetHeight(), this.tat && 0 < this.tat.length && (this.ymt = this
+                .Pmt(this.tat)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .SPe.BindSequenceCloseEvent(this.Mxe), this.SPe.PlayLevelSequenceByName("Start"), this.RootItem
+            .SetUIActive(!1), this.xmt(!0)
     }
     Update() {
         if (GlobalData_1.GlobalData.World && this.RootItem && this.E$e?.IsValid()) {
@@ -99,7 +118,17 @@ class ScanTrackedMarks extends UiPanelBase_1.UiPanelBase {
                 i.GetViewportSize(this.RYe, this.UYe);
                 var a = (0, puerts_1.$unref)(this.RYe),
                     r = UiLayer_1.UiLayer.UiRootItem;
-                r && (this.PYe.X = r.GetWidth(), this.PYe.Y = r.GetHeight(), e = e.op_Multiply(r.GetWidth() / a).op_Subtraction(this.PYe.op_Multiply(.5)).op_Multiply(this.A$e), i = !1, [e, i] = this.H$e(e, s, this.nr1), i || this.nr1 ? (r = e.op_Addition(center), this.RootItem.SetAnchorOffset(r), this.nr1 && (a = this.GetSprite(4), i ? a.SetUIActive(!1) : (s = Rotator_1.Rotator.Create(0, Math.atan2(e.Y, e.X) * (180 / Math.PI), 0), a.SetUIRelativeRotation(s.ToUeRotator()), a.SetUIActive(!0))), this.Imt && (r = Math.round(t), i = this.GetText(3), (s = !Number.isNaN(r) && Number.isFinite(r) && r >= MIN_SHOW_DISTANCE) && LguiUtil_1.LguiUtil.SetLocalText(i, "Meter", r), i.IsUIActiveSelf() !== s) && i.SetUIActive(s), this.RootItem.SetUIActive(!0), this.xmt(!1)) : (this.RootItem.SetUIActive(!1), this.xmt(!0)))
+                r && (this.PYe.X = r.GetWidth(), this.PYe.Y = r.GetHeight(), e = e.op_Multiply(r.GetWidth() / a)
+                    .op_Subtraction(this.PYe.op_Multiply(.5))
+                    .op_Multiply(this.A$e), i = !1, [e, i] = this.H$e(e, s, this.nr1), i || this.nr1 ? (r =
+                        e.op_Addition(center), this.RootItem.SetAnchorOffset(r), this.nr1 && (a = this
+                            .GetSprite(4), i ? a.SetUIActive(!1) : (s = Rotator_1.Rotator.Create(0, Math
+                                .atan2(e.Y, e.X) * (180 / Math.PI), 0), a.SetUIRelativeRotation(s
+                                .ToUeRotator()), a.SetUIActive(!0))), this.Imt && (r = Math.round(t), i =
+                            this.GetText(3), (s = !Number.isNaN(r) && Number.isFinite(r) && r >=
+                                MIN_SHOW_DISTANCE) && LguiUtil_1.LguiUtil.SetLocalText(i, "Meter", r), i
+                            .IsUIActiveSelf() !== s) && i.SetUIActive(s), this.RootItem.SetUIActive(!0),
+                        this.xmt(!1)) : (this.RootItem.SetUIActive(!1), this.xmt(!0)))
             }
         }
     }
@@ -108,26 +137,38 @@ class ScanTrackedMarks extends UiPanelBase_1.UiPanelBase {
             r = e.Y,
             a = this.y$e,
             h = this.I$e;
-        return i ? t && s * s / (a * a) + r * r / (h * h) <= 1 ? [e, !0] : (i = a * h / Math.sqrt(h * h * s * s + a * a * r * r), [new UE.Vector2D(s * i, r * i), !1]) : (t = this.Tmt + 10, h = this.Lmt + 10, s < -t || t < s || r < -h || h < r ? [e, !1] : [e, !0])
+        return i ? t && s * s / (a * a) + r * r / (h * h) <= 1 ? [e, !0] : (i = a * h / Math.sqrt(h * h * s *
+            s + a * a * r * r), [new UE.Vector2D(s * i, r * i), !1]) : (t = this.Tmt + 10, h = this.Lmt +
+            10, s < -t || t < s || r < -h || h < r ? [e, !1] : [e, !0])
     }
     Pmt(e) {
         var t = ScanTrackedMarks.uoe,
-            i = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, this.M$e), t.SetEndLocation(this.M$e.X, this.M$e.Y, this.M$e.Z + OFFSET_Z), this.Wse.FromUeVector(this.M$e), TraceElementCommon_1.TraceElementCommon.LineTrace(t, PROFILE_KEY)),
+            i = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, this.M$e), t.SetEndLocation(this
+                    .M$e.X, this.M$e.Y, this.M$e.Z + OFFSET_Z), this.Wse.FromUeVector(this.M$e),
+                TraceElementCommon_1.TraceElementCommon.LineTrace(t, PROFILE_KEY)),
             t = t.HitResult,
-            i = (i && t.bBlockingHit && (this.Wse.Z = t.LocationZ_Array.Get(0)), this.Wse.Z -= 5, EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble, e, "[ScanTrackedMarks.CreateTrackEffect]"));
-        return EffectSystem_1.EffectSystem.IsValid(i) && (t = EffectSystem_1.EffectSystem.GetEffectActor(i))?.IsValid() && t.D_K2_SetActorLocationAndRotation(this.Wse.ToUeVector(), Rotator_1.Rotator.ZeroRotator, !1, void 0, !1), i
+            i = (i && t.bBlockingHit && (this.Wse.Z = t.LocationZ_Array.Get(0)), this.Wse.Z -= 5, EffectSystem_1
+                .EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble, e,
+                    "[ScanTrackedMarks.CreateTrackEffect]"));
+        return EffectSystem_1.EffectSystem.IsValid(i) && (t = EffectSystem_1.EffectSystem.GetEffectActor(i))
+            ?.IsValid() && t.D_K2_SetActorLocationAndRotation(this.Wse.ToUeVector(), Rotator_1.Rotator
+                .ZeroRotator, !1, void 0, !1), i
     }
     xmt(e) {
         EffectSystem_1.EffectSystem.SetEffectHidden(this.ymt, e)
     }
     ToClose() {
-        this.RootItem ? this.RootItem.bIsUIActive && (this.SPe.StopCurrentSequence(), this.SPe.PlayLevelSequenceByName("Close")) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 31, "[ScanTrackedMarks.ToClose] RootItem is null"), this.Destroy())
+        this.RootItem ? this.RootItem.bIsUIActive && (this.SPe.StopCurrentSequence(), this.SPe
+            .PlayLevelSequenceByName("Close")) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 31,
+            "[ScanTrackedMarks.ToClose] RootItem is null"), this.Destroy())
     }
     OnBeforeDestroy() {
-        this.ymt && (EffectSystem_1.EffectSystem.StopEffectById(this.ymt, "[ScanTrackedMarks.Destroy]", !0), this.ymt = 0), this.SPe?.Clear()
+        this.ymt && (EffectSystem_1.EffectSystem.StopEffectById(this.ymt, "[ScanTrackedMarks.Destroy]", !0),
+            this.ymt = 0), this.SPe?.Clear()
     }
     OnBeforeShow() {
-        this.E$e && this.E$e.IsValid() || (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 31, "[ScanTrackedMarks.OnBeforeShow] TrackingActor is null"), this.Destroy())
+        this.E$e && this.E$e.IsValid() || (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 31,
+            "[ScanTrackedMarks.OnBeforeShow] TrackingActor is null"), this.Destroy())
     }
 }
 exports.ScanTrackedMarks = ScanTrackedMarks;

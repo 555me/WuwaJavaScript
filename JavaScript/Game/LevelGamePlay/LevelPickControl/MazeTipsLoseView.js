@@ -6,7 +6,8 @@ const UiViewBase_1 = require("../../Ui/Base/UiViewBase");
 class MazeTipsLoseView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.cZt = () => {
-            this.UiViewSequence.RemoveSequenceFinishEvent(this.UiViewSequence.StartSequenceName, this.cZt), this.CloseMe()
+            this.UiViewSequence.RemoveSequenceFinishEvent(this.UiViewSequence.StartSequenceName, this.cZt),
+                this.CloseMe()
         }
     }
     OnStart() {

@@ -35,7 +35,8 @@ class RoleDevItemJumpGroup {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRoleDevItemJumpGroup(t, i) {
-        return (i || new RoleDevItemJumpGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RoleDevItemJumpGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     itemid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -62,7 +63,9 @@ class RoleDevItemJumpGroup {
     }
     detectionidArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetJumpgroupAt(t) {
         return this.jumpgroup(t)
@@ -77,7 +80,9 @@ class RoleDevItemJumpGroup {
     }
     jumpgroupArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     specialjumpgroup() {
         var t = this.J7.__offset(this.z7, 14);

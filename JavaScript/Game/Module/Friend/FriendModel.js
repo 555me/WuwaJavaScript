@@ -20,22 +20,34 @@ class LocalFriendApplication {
 exports.LocalFriendApplication = LocalFriendApplication;
 class FriendModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.J6t = new Map, this.z6t = new Map, this.Z6t = new Map, this.e8t = new Map, this.FreshFriendApplicationIds = new Set, this.RecentlyTeamList = new Map, this.t8t = void 0, this.D7a = void 0, this.i8t = void 0, this.o8t = void 0, this.TestDataLoaded = !1, this.CachePlayerData = void 0, this.r8t = new Set, this.n8t = new Set, this.s8t = new Set, this.ApplyCdTime = CommonParamById_1.configCommonParamById.GetIntConfig("apply_valid_time")
+        super(...arguments), this.J6t = new Map, this.z6t = new Map, this.Z6t = new Map, this.e8t = new Map,
+            this.FreshFriendApplicationIds = new Set, this.RecentlyTeamList = new Map, this.t8t = void 0, this
+            .D7a = void 0, this.i8t = void 0, this.o8t = void 0, this.TestDataLoaded = !1, this
+            .CachePlayerData = void 0, this.r8t = new Set, this.n8t = new Set, this.s8t = new Set, this
+            .ApplyCdTime = CommonParamById_1.configCommonParamById.GetIntConfig("apply_valid_time")
     }
     OnClear() {
-        return this.t8t = void 0, this.i8t = void 0, this.o8t = void 0, this.Z6t.clear(), this.r8t.clear(), this.n8t.clear(), this.s8t.clear(), this.a8t(), !0
+        return this.t8t = void 0, this.i8t = void 0, this.o8t = void 0, this.Z6t.clear(), this.r8t.clear(), this
+            .n8t.clear(), this.s8t.clear(), this.a8t(), !0
     }
     LoadLocalFriendApplication() {
-        var e, t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LocalFriendApplication) ?? new Map;
-        for (const i of this.z6t.values()) t.has(i.ApplyPlayerData.PlayerId) && (e = t.get(i.ApplyPlayerData.PlayerId)).CreatedTime === i.ApplyCreatedTime && (i.Fresh = e.Fresh, i.Fresh || this.FreshFriendApplicationIds.delete(i.ApplyPlayerData.PlayerId))
+        var e, t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .LocalFriendApplication) ?? new Map;
+        for (const i of this.z6t.values()) t.has(i.ApplyPlayerData.PlayerId) && (e = t.get(i.ApplyPlayerData
+                .PlayerId))
+            .CreatedTime === i.ApplyCreatedTime && (i.Fresh = e.Fresh, i.Fresh || this.FreshFriendApplicationIds
+                .delete(i.ApplyPlayerData.PlayerId))
     }
     a8t() {
         var e = new Map;
         for (const i of this.z6t.keys()) {
             var t = new LocalFriendApplication;
-            t.Fresh = this.z6t.get(i).Fresh, t.CreatedTime = this.z6t.get(i).ApplyCreatedTime, e.set(i, t)
+            t.Fresh = this.z6t.get(i)
+                .Fresh, t.CreatedTime = this.z6t.get(i)
+                .ApplyCreatedTime, e.set(i, t)
         }
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LocalFriendApplication, e)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .LocalFriendApplication, e)
     }
     GetFriendListCount() {
         return this.J6t.size
@@ -43,16 +55,19 @@ class FriendModel extends ModelBase_1.ModelBase {
     GetFriendSortedListIds() {
         var e = new Array;
         for (const t of this.J6t.values()) t.CanShowInFriendList() && e.push(t.PlayerId);
-        return FriendController_1.FriendController.GetSortedFriendListByRules(e, FriendController_1.FriendController.FriendListSortHook)
+        return FriendController_1.FriendController.GetSortedFriendListByRules(e, FriendController_1
+            .FriendController.FriendListSortHook)
     }
     GetFriendApplyListIds() {
         var e = new Array;
-        for (const t of this.z6t.values()) t.ApplyPlayerData?.CanShowInFriendList() && e.push(t.ApplyPlayerData.PlayerId);
+        for (const t of this.z6t.values()) t.ApplyPlayerData?.CanShowInFriendList() && e.push(t.ApplyPlayerData
+            .PlayerId);
         return FriendController_1.FriendController.GetSortedBlackOrApplyList(e)
     }
     GetRecentlyTeamIds() {
         var e = new Array;
-        for (const t of this.RecentlyTeamList.values()) t.PlayerData?.CanShowInFriendList() && e.push(t.PlayerData.PlayerId);
+        for (const t of this.RecentlyTeamList.values()) t.PlayerData?.CanShowInFriendList() && e.push(t
+            .PlayerData.PlayerId);
         return e.sort((e, t) => {
             e = this.GetRecentlyTeamData(e), t = this.GetRecentlyTeamData(t);
             return e.TeamTime > t.TeamTime ? 1 : -1
@@ -79,7 +94,8 @@ class FriendModel extends ModelBase_1.ModelBase {
         Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 27, "获取选中玩家时id不存在")
     }
     GetFriendDataInApplicationById(e) {
-        if (this.z6t.has(e)) return this.z6t.get(e).ApplyPlayerData
+        if (this.z6t.has(e)) return this.z6t.get(e)
+            .ApplyPlayerData
     }
     GetBlockedPlayerById(e) {
         return this.e8t.get(e)
@@ -94,22 +110,28 @@ class FriendModel extends ModelBase_1.ModelBase {
         return this.J6t.has(e)
     }
     DeleteFriend(e) {
-        this.J6t.has(e) && (this.J6t.delete(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveFriend, e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFriendViewShow)
+        this.J6t.has(e) && (this.J6t.delete(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnRemoveFriend, e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .UpdateFriendViewShow)
     }
     IsMyFriend(e) {
         return this.J6t.has(e)
     }
     AddFriendApplication(e) {
-        this.z6t.set(e.ApplyPlayerData.PlayerId, e), e.ApplyPlayerData.CanShowInFriendList() && this.FreshFriendApplicationIds.add(e.ApplyPlayerData.PlayerId)
+        this.z6t.set(e.ApplyPlayerData.PlayerId, e), e.ApplyPlayerData.CanShowInFriendList() && this
+            .FreshFriendApplicationIds.add(e.ApplyPlayerData.PlayerId)
     }
     HasFriendApplication(e) {
         return this.z6t.has(e)
     }
     DeleteFriendApplication(e) {
-        this.z6t.has(e) && (this.z6t.delete(e), this.FreshFriendApplicationIds.has(e)) && this.FreshFriendApplicationIds.delete(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFriendViewShow)
+        this.z6t.has(e) && (this.z6t.delete(e), this.FreshFriendApplicationIds.has(e)) && this
+            .FreshFriendApplicationIds.delete(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .UpdateFriendViewShow)
     }
     MarkDirtyNewApplications() {
-        for (const e of this.z6t.values()) e.Fresh = !1, this.FreshFriendApplicationIds.delete(e.ApplyPlayerData.PlayerId)
+        for (const e of this.z6t.values()) e.Fresh = !1, this.FreshFriendApplicationIds.delete(e.ApplyPlayerData
+            .PlayerId)
     }
     AddFriendSearchResults(e) {
         this.Z6t.set(e.PlayerId, e)
@@ -137,18 +159,24 @@ class FriendModel extends ModelBase_1.ModelBase {
                     case 2:
                         return this.GetFriendDataInApplicationById(i);
                     case 3:
-                        return this.GetRecentlyTeamData(i).PlayerData;
+                        return this.GetRecentlyTeamData(i)
+                            .PlayerData;
                     default:
-                        return void(Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 27, "所属页签错误！", ["页签filter", this.FilterState]))
+                        return void(Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 27, "所属页签错误！", [
+                            "页签filter", this.FilterState
+                        ]))
                 }
             case "FriendSearchView":
                 return this.IsMyFriend(i) ? this.GetFriendById(i) : this.GetFriendSearchResultById(i);
             case "FriendBlackListView":
-                return this.GetBlockedPlayerById(i).GetBlockedPlayerData;
+                return this.GetBlockedPlayerById(i)
+                    .GetBlockedPlayerData;
             case "OnlineWorldHallView":
                 return this.GetFriendById(i);
             default:
-                return void(Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 27, "当前展示View错误！", ["view名", r]))
+                return void(Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 27, "当前展示View错误！", ["view名",
+                    r
+                ]))
         }
     }
     ResetShowingView() {
@@ -156,10 +184,15 @@ class FriendModel extends ModelBase_1.ModelBase {
     }
     ClearTestFriendData() {
         if (this.TestDataLoaded) {
-            for (const e of this.J6t.keys()) this.J6t.get(e).Debug && this.J6t.delete(e);
-            for (const t of this.z6t.keys()) this.z6t.get(t).ApplyPlayerData.Debug && (this.z6t.delete(t), this.FreshFriendApplicationIds.has(t)) && this.FreshFriendApplicationIds.delete(t);
-            for (const i of this.e8t.keys()) this.e8t.get(i).GetBlockedPlayerData.Debug && this.e8t.delete(i);
-            for (const r of this.Z6t.keys()) this.Z6t.get(r).Debug && this.Z6t.delete(r);
+            for (const e of this.J6t.keys()) this.J6t.get(e)
+                .Debug && this.J6t.delete(e);
+            for (const t of this.z6t.keys()) this.z6t.get(t)
+                .ApplyPlayerData.Debug && (this.z6t.delete(t), this.FreshFriendApplicationIds.has(t)) && this
+                .FreshFriendApplicationIds.delete(t);
+            for (const i of this.e8t.keys()) this.e8t.get(i)
+                .GetBlockedPlayerData.Debug && this.e8t.delete(i);
+            for (const r of this.Z6t.keys()) this.Z6t.get(r)
+                .Debug && this.Z6t.delete(r);
             this.TestDataLoaded = !1
         }
     }
@@ -190,15 +223,18 @@ class FriendModel extends ModelBase_1.ModelBase {
     static GetOfflineStrAndGap(e) {
         e = TimeUtil_1.TimeUtil.CalculateDayTimeStampGapBetweenNow(e, !1);
         let t = "FriendOfflineToday";
-        return e <= 1 ? t = "FriendOfflineToday" : 1 < e && e <= 30 ? t = "FriendOfflineSomeDay" : 30 < e && (t = "FriendOfflineOverMonth"), [t, e]
+        return e <= 1 ? t = "FriendOfflineToday" : 1 < e && e <= 30 ? t = "FriendOfflineSomeDay" : 30 < e && (
+            t = "FriendOfflineOverMonth"), [t, e]
     }
     async InitRecentlyTeamDataByResponse(e) {
         e && (this.RecentlyTeamList.clear(), e = e.map(async e => {
             const t = new FriendData_1.RecentlyTeamData;
-            return t.InitData(e).then(() => {
-                this.RecentlyTeamList.set(t.PlayerData.PlayerId, t)
-            })
-        }), await Promise.all(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateRecentlyTeamDataEvent))
+            return t.InitData(e)
+                .then(() => {
+                    this.RecentlyTeamList.set(t.PlayerData.PlayerId, t)
+                })
+        }), await Promise.all(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .UpdateRecentlyTeamDataEvent))
     }
     GetRecentlyTeamData(e) {
         return this.RecentlyTeamList.get(e)

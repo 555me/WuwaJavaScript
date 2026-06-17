@@ -13,7 +13,8 @@ class LevelConditionCheckTeamWeaponCouldLevelUp extends LevelGeneralBase_1.Level
             if (o && typeof o == typeof WeaponInstance_1.WeaponInstance) {
                 let e = !1;
                 for (const r of ModelManager_1.ModelManager.WeaponModel.GetWeaponExpItemList(o.GetIncId()))
-                    if (0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r.GetConfigId())) {
+                    if (0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r
+                    .GetConfigId())) {
                         e = !0;
                         break
                     } if (e && o.GetLevel() < o.GetCurrentMaxLevel()) return !0

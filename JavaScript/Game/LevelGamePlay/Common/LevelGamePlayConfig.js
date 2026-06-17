@@ -7,10 +7,23 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class LevelGamePlayConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.eIe = void 0, this.ScanMaxDistance = 0, this.ScanShowInteractionEffectMaxDistance = 0, this.ScanDetectConcealedDistance = 0, this.InteractInputCacheTime = 0, this.GenExtraGuideEffectMaxDist = 0, this.GenExtraGuideEffectMinDist = 0, this.ExtraGuideEffectRaiseDist = 0
+        super(...arguments), this.eIe = void 0, this.ScanMaxDistance = 0, this
+            .ScanShowInteractionEffectMaxDistance = 0, this.ScanDetectConcealedDistance = 0, this
+            .InteractInputCacheTime = 0, this.GenExtraGuideEffectMaxDist = 0, this.GenExtraGuideEffectMinDist =
+            0, this.ExtraGuideEffectRaiseDist = 0
     }
     OnInit() {
-        return this.eIe = new Map, this.ScanMaxDistance = CommonParamById_1.configCommonParamById.GetIntConfig("scan_max_distance") ?? 0, this.ScanShowInteractionEffectMaxDistance = CommonParamById_1.configCommonParamById.GetIntConfig("scan_interaction_effect_max_distance") ?? 0, this.ScanDetectConcealedDistance = CommonParamById_1.configCommonParamById.GetIntConfig("scan_detect_concealed_distance") ?? 0, this.InteractInputCacheTime = CommonParamById_1.configCommonParamById.GetIntConfig("interact_input_cache_time") ?? 0, this.GenExtraGuideEffectMaxDist = CommonParamById_1.configCommonParamById.GetIntConfig("MaxNavigateToGuideEffectDist") ?? 0, this.GenExtraGuideEffectMinDist = CommonParamById_1.configCommonParamById.GetIntConfig("MinNavigateToGuideEffectDist") ?? 0, this.ExtraGuideEffectRaiseDist = CommonParamById_1.configCommonParamById.GetIntConfig("GuideEffectRaiseDist") ?? 0, !0
+        return this.eIe = new Map, this.ScanMaxDistance = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "scan_max_distance") ?? 0, this.ScanShowInteractionEffectMaxDistance = CommonParamById_1
+            .configCommonParamById.GetIntConfig("scan_interaction_effect_max_distance") ?? 0, this
+            .ScanDetectConcealedDistance = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "scan_detect_concealed_distance") ?? 0, this.InteractInputCacheTime = CommonParamById_1
+            .configCommonParamById.GetIntConfig("interact_input_cache_time") ?? 0, this
+            .GenExtraGuideEffectMaxDist = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "MaxNavigateToGuideEffectDist") ?? 0, this.GenExtraGuideEffectMinDist = CommonParamById_1
+            .configCommonParamById.GetIntConfig("MinNavigateToGuideEffectDist") ?? 0, this
+            .ExtraGuideEffectRaiseDist = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "GuideEffectRaiseDist") ?? 0, !0
     }
     OnClear() {
         return !(this.eIe = void 0)

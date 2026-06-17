@@ -8,7 +8,9 @@ class MotorParkourTaskData {
     constructor(e) {
         this.Lo = void 0, this.RewardList = [], this.jGi = 0, this.Status = 1;
         var t = ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourTaskById(e);
-        t ? (this.Lo = t, this.RewardList = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t.DropId)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托跑酷任务不存在", ["id", e])
+        t ? (this.Lo = t, this.RewardList = ConfigManager_1.ConfigManager.RewardConfig
+            .GetDropPackagePreviewItemList(t.DropId)) : Log_1.Log.CheckError() && Log_1.Log.Error(
+            "MotorParkour", 71, "摩托跑酷任务不存在", ["id", e])
     }
     get IsRunning() {
         return 1 === this.Status

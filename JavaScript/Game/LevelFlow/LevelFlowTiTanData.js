@@ -226,80 +226,1004 @@ const IAction_1 = require("../../UniverseEditor/Interface/IAction"),
         }
     },
     VEHICLE_PB_DATA_ID = 961700002,
-    vehicleSprintCueIdList = [7200000012, 7200000013, 7200000014, 7200000015, 7200000018, 7200000021, 7200000022, 7200000023, 7200000024, 7200000025, 7200000026, 7200000027];
+    vehicleSprintCueIdList = [7200000012, 7200000013, 7200000014, 7200000015, 7200000018, 7200000021, 7200000022,
+        7200000023, 7200000024, 7200000025, 7200000026, 7200000027
+    ];
 class LevelFlowTiTanData extends LevelFlowData_1.LevelFlowData {
     constructor() {
-        super(...arguments), this.bTf = () => new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([new LevelFlowWaitLoadingDone_1.LevelFlowWaitLoadingDone, (new LevelFlowFadeInScreen_1.LevelFlowFadeInScreen).Init(fadeInScreenParam), (new LevelFlowTeleportAction_1.LevelFlowTeleportAction).Init(188000055), new LevelFlowWaitTeleportEnd_1.LevelFlowWaitTeleportEnd, (new LevelFlowEnterVehicleNpc_1.LevelFlowEnterVehicleNpc).Init({
-            Target: VEHICLE_PB_DATA_ID,
-            Seat: 0
-        }), (new LevelFlowSwitchDataLayers_1.LevelFlowSwitchDataLayers).Init(this.tWf([700061], []))])])], []), this.RTf = () => {
+        super(...arguments), this.bTf = () => new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1
+            .LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                .Init([new LevelFlowWaitLoadingDone_1.LevelFlowWaitLoadingDone, (
+                        new LevelFlowFadeInScreen_1.LevelFlowFadeInScreen)
+                    .Init(fadeInScreenParam), (new LevelFlowTeleportAction_1
+                        .LevelFlowTeleportAction)
+                    .Init(188000055), new LevelFlowWaitTeleportEnd_1.LevelFlowWaitTeleportEnd, (
+                        new LevelFlowEnterVehicleNpc_1.LevelFlowEnterVehicleNpc)
+                    .Init({
+                        Target: VEHICLE_PB_DATA_ID,
+                        Seat: 0
+                    }), (new LevelFlowSwitchDataLayers_1.LevelFlowSwitchDataLayers)
+                    .Init(this.tWf([700061], []))
+                ])
+            ])
+        ], []), this.RTf = () => {
             var e = this.wpm(),
                 l = this.Lpm();
-            return new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowAddBuffAction_1.LevelFlowAddBuffAction).Init(e, [640025050]), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.$bm(!0, !0)), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用", "角色.Common.载具驾驶.摩托.护盾.免疫受击", "角色.Common.载具驾驶.摩托.炉心跑酷主界面按钮", "角色.Common.载具驾驶.摩托.功能开关.禁用摩托HUD界面", "功能.功能制作.隐藏按钮功能.隐藏瞄准按键", "功能.功能制作.隐藏按钮功能.隐藏锁定目标按键"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !0, ["载具.摩托.炉心跑酷"]), (new LevelFlowAddCueAction_1.LevelFlowAddCueAction).Init(e, [7000000003]), (new LevelFlowAddCueAction_1.LevelFlowAddCueAction).Init(l, vehicleSprintCueIdList), this.p8f(SEQUENCE_PATH_1), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(2), (new LevelFlowFadeOutScreen_1.LevelFlowFadeOutScreen).Init(fadeOutScreenParam), this.Mnm(SEQUENCE_PATH_11), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 800, 20, 5600)), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(1500), (new LevelFlowPlayPlot_1.LevelFlowPlayPlot).Init(FLOW_LIST_NAME, 10, 2), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, .11), this.Mnm(SEQUENCE_PATH_1), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 1.8), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100010101), this.p8f(SEQUENCE_PATH_2), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(100010101, l), (new LevelFlowFollowShooterReloadConfig_1.LevelFlowFollowShooterReloadConfig).Init(FOLLOWER_RELOAD_CONFIG_PATH), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.$bm(!0)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 3), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 600)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 5), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 500)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 6.7), this.Mnm(SEQUENCE_PATH_2), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 400)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 7), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900073, (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 10001001), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 10001001)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 7.2), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.$bm(!1)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 7.5), this.Mnm(SEQUENCE_PATH_3), this.Mnm(SEQUENCE_PATH_4), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 7.7), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.$bm(!0)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 8.3), this.Mnm(SEQUENCE_PATH_4, "C"), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 350)), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.$bm(!1)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 8.6), this.Mnm(SEQUENCE_PATH_22), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 200)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 8.9), this.Mnm(SEQUENCE_PATH_23), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 9.4), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 150)), (new LevelFlowSetClientEntityVisible_1.LevelFlowSetClientEntityVisible).Init({
-                EntityIds: [188000072],
-                Visible: !1
-            })])]), new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, .2), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([1, 2, 3], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 1.5), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([4, 5, 6], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 4.8), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([8, 9, 10], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 7.05), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([7, 20, 21], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 8.1), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([14], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 9.3), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([17, 18], !1, l)])]), new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 10), this.p8f(SEQUENCE_PATH_6), this.p8f(SEQUENCE_PATH_19), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 10.5), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 100)), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.$bm(!0)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 10.7), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam9, !0), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000055, 5)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 11.2), this.iWf(SEQUENCE_PATH_19), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 11.3), this.Mnm(SEQUENCE_PATH_5), this.Mnm(SEQUENCE_PATH_6), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 11.5), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011017), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700012, !0, !1, !1), !1), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700012, 1.95), (new LevelFlowSetClientEntityVisible_1.LevelFlowSetClientEntityVisible).Init({
-                EntityIds: [188000072],
-                Visible: !0
-            }), (new LevelFlowParallelAction_1.LevelFlowParallelAction).Init([(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([new LevelFlowWaitQteStart_1.LevelFlowWaitQteStart, (new LevelFlowSetTimeDilation_1.LevelFlowSetTimeDilation).Init(l, .02)]), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900070, (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowExitMoveWithSpline_1.LevelFlowExitMoveWithSpline).Init(l), (new LevelFlowSetTimeDilation_1.LevelFlowSetTimeDilation).Init(l, 1), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(1500), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000072)), this.Mnm(SEQUENCE_PATH_19, "B", "instant"), this.Mnm(SEQUENCE_PATH_19, "C")]), (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowExitMoveWithSpline_1.LevelFlowExitMoveWithSpline).Init(l), (new LevelFlowSetTimeDilation_1.LevelFlowSetTimeDilation).Init(l, 1), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(1500), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000072)), this.Mnm(SEQUENCE_PATH_19, "B", "instant"), this.Mnm(SEQUENCE_PATH_19, "C")]))]), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l), (new LevelFlowParallelAction_1.LevelFlowParallelAction).Init([(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(1.14), (new LevelFlowPostAudioEvent_1.LevelFlowPostAudioEvent).Init("play_interact_seq_luxin_qte02")]), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188000017, !0, !1, !1), !1)]), this.Mnm(SEQUENCE_PATH_6, "B", "instant"), this.Mnm(SEQUENCE_PATH_6, "C"), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011015), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188000054, !1, !0, !0), !1), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(2500), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000056, 200)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000056, .15), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000056)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000056, 800)), (new LevelFlowPlayPlot_1.LevelFlowPlayPlot).Init(FLOW_LIST_NAME, 10, 6), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000056, .25), (new LevelFlowFloaterUseSkillAction_1.LevelFlowFloaterUseSkillAction).Init(1003), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.加速"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !0, ["载具.摩托.炉心跑酷.二档", "角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowEnableHookMark_1.LevelFlowEnableHookMark).Init(!1), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000056, .9), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000056)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000056, 50, 0)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000056, .95), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900074, (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000056)), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188700013))]), (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000056)), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188700013))])), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.越崖推背镜头"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.加速"]), (new LevelFlowAddCueAction_1.LevelFlowAddCueAction).Init(-1, [7000300009, 7000300010, 7000300011, 7000300012], !0), (new LevelFlowAddCueAction_1.LevelFlowAddCueAction).Init(e, [640025031]), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(1), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.越崖推背镜头"]), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction).Init(-1, [7000300009, 7000300010, 7000300011, 7000300012], !0), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction).Init(e, [640025031]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !1, ["载具.摩托.炉心跑酷.二档"]), this.p8f(SEQUENCE_PATH_18), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(2)])]), new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 7), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_1), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 8.6), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_2), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000055, 9), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_3), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000056, .5), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_4), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_5), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_19), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_22), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_23)])])], [new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowFadeInScreen_1.LevelFlowFadeInScreen).Init(fadeInScreenParam), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.iHf()), (new LevelFlowRemoveBuffAction_1.LevelFlowRemoveBuffAction).Init(e, [640025050]), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000055)), (new LevelFlowExitMoveWithSpline_1.LevelFlowExitMoveWithSpline).Init(l), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction).Init(e, [7000000003]), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction).Init(l, vehicleSprintCueIdList), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_1), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_2), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_3), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_4), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_5), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_6), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_19), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_22), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_23), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([1, 2, 3, 4, 5, 6, 7, 9, 10, 16, 17, 18, 20, 21], !0, l), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.加速"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !1, ["载具.摩托.炉心跑酷.二档", "角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowAddBuffAction_1.LevelFlowAddBuffAction).Init(e, [600020011]), (new LevelFlowEnableHookMark_1.LevelFlowEnableHookMark).Init(!0), (new LevelFlowTeleportAction_1.LevelFlowTeleportAction).Init(188000055), new LevelFlowWaitTeleportEnd_1.LevelFlowWaitTeleportEnd])])])
+            return new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(
+                    new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                .Init([(new LevelFlowAddBuffAction_1.LevelFlowAddBuffAction)
+                    .Init(e, [640025050]), (new LevelFlowOperationRestrictionAction_1
+                        .LevelFlowOperationRestrictionAction)
+                    .Init(this.$bm(!0, !0)), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用", "角色.Common.载具驾驶.摩托.护盾.免疫受击",
+                        "角色.Common.载具驾驶.摩托.炉心跑酷主界面按钮",
+                        "角色.Common.载具驾驶.摩托.功能开关.禁用摩托HUD界面", "功能.功能制作.隐藏按钮功能.隐藏瞄准按键",
+                        "功能.功能制作.隐藏按钮功能.隐藏锁定目标按键"
+                    ]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(l, !0, ["载具.摩托.炉心跑酷"]), (new LevelFlowAddCueAction_1
+                        .LevelFlowAddCueAction)
+                    .Init(e, [7000000003]), (new LevelFlowAddCueAction_1
+                        .LevelFlowAddCueAction)
+                    .Init(l, vehicleSprintCueIdList), this.p8f(SEQUENCE_PATH_1), (
+                        new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction)
+                    .Init(2), (new LevelFlowFadeOutScreen_1.LevelFlowFadeOutScreen)
+                    .Init(fadeOutScreenParam), this.Mnm(SEQUENCE_PATH_11), (
+                        new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000055, 800, 20, 5600)), (
+                        new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed)
+                    .Init(1500), (new LevelFlowPlayPlot_1.LevelFlowPlayPlot)
+                    .Init(FLOW_LIST_NAME, 10, 2), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, .11), this.Mnm(SEQUENCE_PATH_1), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 1.8), (new LevelFlowUseSkillAction_1
+                        .LevelFlowUseSkillAction)
+                    .Init(l, 100010101), this.p8f(SEQUENCE_PATH_2), (
+                        new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd)
+                    .Init(100010101, l), (new LevelFlowFollowShooterReloadConfig_1
+                        .LevelFlowFollowShooterReloadConfig)
+                    .Init(FOLLOWER_RELOAD_CONFIG_PATH), (
+                        new LevelFlowOperationRestrictionAction_1
+                        .LevelFlowOperationRestrictionAction)
+                    .Init(this.$bm(!0)), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 3), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000055, 600)), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 5), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000055, 500)), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 6.7), this.Mnm(SEQUENCE_PATH_2), (
+                        new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000055, 400)), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 7), (new LevelFlowQteAction_1
+                        .LevelFlowQteAction)
+                    .Init(900073, (new LevelFlowUseSkillAction_1
+                            .LevelFlowUseSkillAction)
+                        .Init(l, 10001001), (new LevelFlowUseSkillAction_1
+                            .LevelFlowUseSkillAction)
+                        .Init(l, 10001001)), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 7.2), (new LevelFlowOperationRestrictionAction_1
+                        .LevelFlowOperationRestrictionAction)
+                    .Init(this.$bm(!1)), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 7.5), this.Mnm(SEQUENCE_PATH_3), this.Mnm(
+                        SEQUENCE_PATH_4), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 7.7), (new LevelFlowOperationRestrictionAction_1
+                        .LevelFlowOperationRestrictionAction)
+                    .Init(this.$bm(!0)), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 8.3), this.Mnm(SEQUENCE_PATH_4, "C"), (
+                        new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000055, 350)), (
+                        new LevelFlowOperationRestrictionAction_1
+                        .LevelFlowOperationRestrictionAction)
+                    .Init(this.$bm(!1)), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 8.6), this.Mnm(SEQUENCE_PATH_22), (
+                        new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000055, 200)), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 8.9), this.Mnm(SEQUENCE_PATH_23), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 9.4), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000055, 150)), (
+                        new LevelFlowSetClientEntityVisible_1
+                        .LevelFlowSetClientEntityVisible)
+                    .Init({
+                        EntityIds: [188000072],
+                        Visible: !1
+                    })
+                ])
+            ]), new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1
+                    .LevelFlowSequenceAction)
+                .Init([(new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, .2), (new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([1, 2, 3], !1, l), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 1.5), (new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([4, 5, 6], !1, l), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 4.8), (new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([8, 9, 10], !1, l), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 7.05), (new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([7, 20, 21], !1, l), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 8.1), (new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([14], !1, l), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 9.3), (new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([17, 18], !1, l)
+                ])
+            ]), new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1
+                    .LevelFlowSequenceAction)
+                .Init([(new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 10), this.p8f(SEQUENCE_PATH_6), this.p8f(
+                        SEQUENCE_PATH_19), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 10.5), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000055, 100)), (
+                        new LevelFlowOperationRestrictionAction_1
+                        .LevelFlowOperationRestrictionAction)
+                    .Init(this.$bm(!0)), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 10.7), (new LevelFlowCameraLookAtPosition_1
+                        .LevelFlowCameraLookAtPosition)
+                    .Init(cameraLookAtParam9, !0), (
+                        new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000055)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000055, 5)), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 11.2), this.iWf(SEQUENCE_PATH_19), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 11.3), this.Mnm(SEQUENCE_PATH_5), this.Mnm(
+                        SEQUENCE_PATH_6), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 11.5), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000055)), (new LevelFlowUseSkillAction_1
+                        .LevelFlowUseSkillAction)
+                    .Init(l, 100011017), (new LevelFlowMoveWithSpline_1
+                        .LevelFlowMoveWithSpline)
+                    .Init(this.Inm(188700012, !0, !1, !1), !1), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188700012, 1.95), (new LevelFlowSetClientEntityVisible_1
+                        .LevelFlowSetClientEntityVisible)
+                    .Init({
+                        EntityIds: [188000072],
+                        Visible: !0
+                    }), (new LevelFlowParallelAction_1.LevelFlowParallelAction)
+                    .Init([(new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                        .Init([new LevelFlowWaitQteStart_1.LevelFlowWaitQteStart, (
+                                new LevelFlowSetTimeDilation_1
+                                .LevelFlowSetTimeDilation)
+                            .Init(l, .02)
+                        ]), (new LevelFlowQteAction_1.LevelFlowQteAction)
+                        .Init(900070, (new LevelFlowSequenceAction_1
+                                .LevelFlowSequenceAction)
+                            .Init([(new LevelFlowExitMoveWithSpline_1
+                                    .LevelFlowExitMoveWithSpline)
+                                .Init(l), (new LevelFlowSetTimeDilation_1
+                                    .LevelFlowSetTimeDilation)
+                                .Init(l, 1), (new LevelFlowResetMotorSpeed_1
+                                    .LevelFlowResetMotorSpeed)
+                                .Init(1500), (
+                                    new LevelFlowExecClientBattleAction_1
+                                    .LevelFlowExecClientBattleAction)
+                                .Init(this.ZXm(188000072)), this.Mnm(
+                                    SEQUENCE_PATH_19, "B", "instant"), this.Mnm(
+                                    SEQUENCE_PATH_19, "C")
+                            ]), (new LevelFlowSequenceAction_1
+                                .LevelFlowSequenceAction)
+                            .Init([(new LevelFlowExitMoveWithSpline_1
+                                    .LevelFlowExitMoveWithSpline)
+                                .Init(l), (new LevelFlowSetTimeDilation_1
+                                    .LevelFlowSetTimeDilation)
+                                .Init(l, 1), (new LevelFlowResetMotorSpeed_1
+                                    .LevelFlowResetMotorSpeed)
+                                .Init(1500), (
+                                    new LevelFlowExecClientBattleAction_1
+                                    .LevelFlowExecClientBattleAction)
+                                .Init(this.ZXm(188000072)), this.Mnm(
+                                    SEQUENCE_PATH_19, "B", "instant"), this.Mnm(
+                                    SEQUENCE_PATH_19, "C")
+                            ]))
+                    ]), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd)
+                    .Init(10001027, l), (new LevelFlowParallelAction_1
+                        .LevelFlowParallelAction)
+                    .Init([(new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                        .Init([(new LevelFlowWaitTimeAction_1
+                                .LevelFlowWaitTimeAction)
+                            .Init(1.14), (new LevelFlowPostAudioEvent_1
+                                .LevelFlowPostAudioEvent)
+                            .Init("play_interact_seq_luxin_qte02")
+                        ]), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline)
+                        .Init(this.Inm(188000017, !0, !1, !1), !1)
+                    ]), this.Mnm(SEQUENCE_PATH_6, "B", "instant"), this.Mnm(
+                        SEQUENCE_PATH_6, "C"), (new LevelFlowUseSkillAction_1
+                        .LevelFlowUseSkillAction)
+                    .Init(l, 100011015), (new LevelFlowMoveWithSpline_1
+                        .LevelFlowMoveWithSpline)
+                    .Init(this.Inm(188000054, !1, !0, !0), !1), (
+                        new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed)
+                    .Init(2500), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000056, 200)), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000056, .15), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000056)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000056, 800)), (new LevelFlowPlayPlot_1
+                        .LevelFlowPlayPlot)
+                    .Init(FLOW_LIST_NAME, 10, 6), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000056, .25), (new LevelFlowFloaterUseSkillAction_1
+                        .LevelFlowFloaterUseSkillAction)
+                    .Init(1003), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.加速"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(l, !0, ["载具.摩托.炉心跑酷.二档",
+                    "角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (
+                        new LevelFlowEnableHookMark_1.LevelFlowEnableHookMark)
+                    .Init(!1), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000056, .9), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000056)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000056, 50, 0)), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000056, .95), (new LevelFlowQteAction_1
+                        .LevelFlowQteAction)
+                    .Init(900074, (new LevelFlowSequenceAction_1
+                            .LevelFlowSequenceAction)
+                        .Init([(new LevelFlowVehicleMoveWithPathLine_1
+                                .LevelFlowVehicleMoveWithPathLine)
+                            .Init(this.M1m(188000056)), (
+                                new LevelFlowExecClientBattleAction_1
+                                .LevelFlowExecClientBattleAction)
+                            .Init(this.ZXm(188700013))
+                        ]), (new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                        .Init([(new LevelFlowVehicleMoveWithPathLine_1
+                                .LevelFlowVehicleMoveWithPathLine)
+                            .Init(this.M1m(188000056)), (
+                                new LevelFlowExecClientBattleAction_1
+                                .LevelFlowExecClientBattleAction)
+                            .Init(this.ZXm(188700013))
+                        ])), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.越崖推背镜头"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.加速"]), (
+                        new LevelFlowAddCueAction_1.LevelFlowAddCueAction)
+                    .Init(-1, [7000300009, 7000300010, 7000300011, 7000300012], !0), (
+                        new LevelFlowAddCueAction_1.LevelFlowAddCueAction)
+                    .Init(e, [640025031]), (new LevelFlowWaitTimeAction_1
+                        .LevelFlowWaitTimeAction)
+                    .Init(1), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.越崖推背镜头"]), (
+                        new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd)
+                    .Init(10001027, l), (new LevelFlowRemoveCueAction_1
+                        .LevelFlowRemoveCueAction)
+                    .Init(-1, [7000300009, 7000300010, 7000300011, 7000300012], !0), (
+                        new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction)
+                    .Init(e, [640025031]), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(l, !1, ["载具.摩托.炉心跑酷.二档"]), this.p8f(SEQUENCE_PATH_18), (
+                        new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction)
+                    .Init(2)
+                ])
+            ]), new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1
+                    .LevelFlowSequenceAction)
+                .Init([(new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 7), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_1), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 8.6), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_2), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000055, 9), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_3), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000056, .5), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_4), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_5), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_19), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_22), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_23)
+                ])
+            ])], [new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1
+                    .LevelFlowSequenceAction)
+                .Init([(new LevelFlowFadeInScreen_1.LevelFlowFadeInScreen)
+                    .Init(fadeInScreenParam), (new LevelFlowOperationRestrictionAction_1
+                        .LevelFlowOperationRestrictionAction)
+                    .Init(this.iHf()), (new LevelFlowRemoveBuffAction_1
+                        .LevelFlowRemoveBuffAction)
+                    .Init(e, [640025050]), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000055)), (new LevelFlowExitMoveWithSpline_1
+                        .LevelFlowExitMoveWithSpline)
+                    .Init(l), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction)
+                    .Init(e, [7000000003]), (new LevelFlowRemoveCueAction_1
+                        .LevelFlowRemoveCueAction)
+                    .Init(l, vehicleSprintCueIdList), (
+                        new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_1), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_2), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_3), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_4), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_5), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_6), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_19), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_22), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_23), (new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([1, 2, 3, 4, 5, 6, 7, 9, 10, 16, 17, 18, 20, 21], !0, l), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.加速"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(l, !1, ["载具.摩托.炉心跑酷.二档",
+                    "角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowAddBuffAction_1
+                        .LevelFlowAddBuffAction)
+                    .Init(e, [600020011]), (new LevelFlowEnableHookMark_1
+                        .LevelFlowEnableHookMark)
+                    .Init(!0), (new LevelFlowTeleportAction_1.LevelFlowTeleportAction)
+                    .Init(188000055), new LevelFlowWaitTeleportEnd_1
+                    .LevelFlowWaitTeleportEnd
+                ])
+            ])])
         }, this.wTf = () => {
             var e = this.wpm(),
                 l = this.Lpm();
-            return new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_6), (new LevelFlowFadeOutScreen_1.LevelFlowFadeOutScreen).Init(fadeOutScreenParam), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用", "角色.Common.载具驾驶.摩托.护盾.免疫受击"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !0, ["载具.摩托.炉心跑酷", "角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowEnableHookMark_1.LevelFlowEnableHookMark).Init(!1), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.$bm(!0)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000057, 300)), this.p8f(SEQUENCE_PATH_7), this.p8f(SEQUENCE_PATH_17), this.Mnm(SEQUENCE_PATH_11), (new LevelFlowPreload_1.LevelFlowPreload).Init(this.C6f(10, 8)), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100010101), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(100010101, l), (new LevelFlowFollowShooterReloadConfig_1.LevelFlowFollowShooterReloadConfig).Init(FOLLOWER_RELOAD_CONFIG_PATH), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["角色.Common.载具驾驶.摩托.滑铲镜头"]), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000057, .01), (new LevelFlowPlayPlot_1.LevelFlowPlayPlot).Init(FLOW_LIST_NAME, 10, 5), this.Mnm(SEQUENCE_PATH_18), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000057, .705), this.Mnm(SEQUENCE_PATH_7), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000057)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000057, 200)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000057, .95), this.Mnm(SEQUENCE_PATH_17), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000057)), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000057, 100)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000057, 1.25), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900071, (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011013), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011013)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000057, 1.75), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !0, ["载具.摩托.炉心跑酷.结束滑铲"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !1, ["载具.摩托.炉心跑酷.结束滑铲"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["角色.Common.载具驾驶.摩托.滑铲镜头"]), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000057, 1.9), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000057)), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900072, (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011011), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011011)), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(961700003, !0, !0, !1), !1), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000073, 100)), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_17), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000073, .1), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.子镜头1"]), this.Mnm(SEQUENCE_PATH_15), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000073, 1.5), this.Mnm(SEQUENCE_PATH_8), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000073, 1.6), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam1, !0), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000073, 1.8), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000073)), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(.3), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900075, (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowFloaterUseSkillAction_1.LevelFlowFloaterUseSkillAction).Init(1003), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000018)), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l)]), (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowFloaterUseSkillAction_1.LevelFlowFloaterUseSkillAction).Init(1003), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000018)), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l)])), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (new LevelFlowMotorRailTransitionAction_1.LevelFlowMotorRailTransitionAction).Init(l, 188000074), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(0), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(.01), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(1500), this.p8f(SEQUENCE_PATH_9), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000074, 100)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000074, .1), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.子镜头2"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.子镜头1"]), this.Mnm(SEQUENCE_PATH_16), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000074, 2.1), (new LevelFlowParallelAction_1.LevelFlowParallelAction).Init([(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([this.Mnm(SEQUENCE_PATH_9, "C"), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(.3), this.Mnm(SEQUENCE_PATH_7, "C")]), (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000074, 2.3), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam2, !0), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000074, 2.82), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000074)), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900075, (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowFloaterUseSkillAction_1.LevelFlowFloaterUseSkillAction).Init(1003), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000019)), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l)]), (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowFloaterUseSkillAction_1.LevelFlowFloaterUseSkillAction).Init(1003), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000019)), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l)]))])]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (new LevelFlowMotorRailTransitionAction_1.LevelFlowMotorRailTransitionAction).Init(l, 188000075), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_8), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(0), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(.01), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(1500), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000075, 100)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000075, .01), this.Mnm(SEQUENCE_PATH_10), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([33, 34], !1, l), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000075, .1), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.子镜头3"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.子镜头2"]), (new LevelFlowPlayPlot_1.LevelFlowPlayPlot).Init(FLOW_LIST_NAME, 10, 4), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000075, 2.2), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900073, (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011017), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700001, !1, !1, !1), !0), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700001, 1), (new LevelFlowPostAudioEvent_1.LevelFlowPostAudioEvent).Init(DEAD_EYE_START_AUDIO), (new LevelFlowDeadEyeMode_1.LevelFlowDeadEyeMode).Init(deadEyeModeParams), (new LevelFlowPlayPlot_1.LevelFlowPlayPlot).Init(FLOW_LIST_NAME, 10, 10)]), (new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011017), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700001, !1, !1, !1), !0), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700001, 1), (new LevelFlowDeadEyeMode_1.LevelFlowDeadEyeMode).Init(deadEyeModeParams)])), this.Mnm(SEQUENCE_PATH_18, "C"), this.Mnm(SEQUENCE_PATH_9, "D"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700001, 2.9), (new LevelFlowExitMoveWithSpline_1.LevelFlowExitMoveWithSpline).Init(l), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !1, ["角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowSetClientEntityVisible_1.LevelFlowSetClientEntityVisible).Init({
-                EntityIds: [188000030],
-                Visible: !0
-            }), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam3, !0), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(.3), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000075)), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900076, (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000030)), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000030))), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam6, !0), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700002, !0, !1, !1), !1), (new LevelFlowSetClientEntityVisible_1.LevelFlowSetClientEntityVisible).Init({
-                EntityIds: [188000031],
-                Visible: !0
-            }), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000031)), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700003, !0, !1, !1), !1), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900073, void 0, void 0), (new LevelFlowFloaterUseSkillAction_1.LevelFlowFloaterUseSkillAction).Init(1003), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100010011), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700018, !1, !1, !1), !0), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700018, .25), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([19], !1, l), this.Mnm(SEQUENCE_PATH_11, "D"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700018, .8), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011012), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700018, 1.95), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !0, ["角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowExitMoveWithSpline_1.LevelFlowExitMoveWithSpline).Init(l), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction).Init(l, 100011013), (new LevelFlowMoveWithSpline_1.LevelFlowMoveWithSpline).Init(this.Inm(188700027, !0, !1, !1), !0), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam7, !0), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188700027, 1.9), (new LevelFlowExitMoveWithSpline_1.LevelFlowExitMoveWithSpline).Init(l), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !0, ["载具.摩托.炉心跑酷.结束滑铲"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !1, ["载具.摩托.炉心跑酷.结束滑铲"]), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(0), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000076, 100)), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(.01), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(1500), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000076, 1), (new LevelFlowAddCueAction_1.LevelFlowAddCueAction).Init(e, [640025031]), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000076, 1.5), (new LevelFlowPlayPlot_1.LevelFlowPlayPlot).Init(FLOW_LIST_NAME, 10, 7), (new LevelFlowFollowShooterReloadConfig_1.LevelFlowFollowShooterReloadConfig).Init(FOLLOWER_WICK_CONFIG_PATH), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["角色.Common.载具驾驶.摩托.浮游炮二档"]), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000076, 1.9), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000076, 2.7), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_9), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam4, !0), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(.3), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000076)), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900075, (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000040)), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(188000040))), (new LevelFlowFloaterUseSkillAction_1.LevelFlowFloaterUseSkillAction).Init(1003), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (new LevelFlowMotorRailTransitionAction_1.LevelFlowMotorRailTransitionAction).Init(l, 188000077), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000077, 100)), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.子镜头4"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.子镜头3"]), this.Mnm(SEQUENCE_PATH_11, "E"), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam8, !0), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000077, 2.4), this.Mnm(SEQUENCE_PATH_13), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000077, 3.8), (new LevelFlowCameraLookAtPosition_1.LevelFlowCameraLookAtPosition).Init(cameraLookAtParam5, !0), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(.3), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000077)), (new LevelFlowQteAction_1.LevelFlowQteAction).Init(900075, void 0, void 0), (new LevelFlowFloaterUseSkillAction_1.LevelFlowFloaterUseSkillAction).Init(1003), (new LevelFlowExecClientBattleAction_1.LevelFlowExecClientBattleAction).Init(this.ZXm(9617e5)), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd).Init(10001027, l), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束", "关卡.Common.镜头.炉心跑酷专用.子镜头5"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束", "关卡.Common.镜头.炉心跑酷专用.子镜头4"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !1, ["角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowMotorRailTransitionAction_1.LevelFlowMotorRailTransitionAction).Init(l, 188000078), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(0), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.S1m(188000078, 5)), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(.01), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(1500), this.Mnm(SEQUENCE_PATH_11, "F"), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000078, .8), (new LevelFlowEnterMovieMode_1.LevelFlowEnterMovieMode).Init(this.Gvg()), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000078, 1.7), (new LevelFlowVehicleMoveWithPathLine_1.LevelFlowVehicleMoveWithPathLine).Init(this.M1m(188000078)), (new LevelFlowWaitSplineMoveAction_1.LevelFlowWaitSplineMoveAction).Init(l, 188000078, 1.8), (new LevelFlowPlayPlot_1.LevelFlowPlayPlot).Init(FLOW_LIST_NAME, 10, 8), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(1), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed).Init(0), (new LevelFlowWaitPlotEnd_1.LevelFlowWaitPlotEnd).Init(FLOW_LIST_NAME, 10, 8)])])], [new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowFadeInScreen_1.LevelFlowFadeInScreen).Init(fadeInScreenParam), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.iHf()), (new LevelFlowVehicleForceStopPathLineMove_1.LevelFlowVehicleForceStopPathLineMove).Init("Current"), (new LevelFlowRemoveBuffAction_1.LevelFlowRemoveBuffAction).Init(e, [640025050]), (new LevelFlowTeleportAction_1.LevelFlowTeleportAction).Init(188000057), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.子镜头1", "关卡.Common.镜头.炉心跑酷专用.子镜头2", "关卡.Common.镜头.炉心跑酷专用.子镜头3", "关卡.Common.镜头.炉心跑酷专用.子镜头4", "关卡.Common.镜头.炉心跑酷专用.子镜头5", "角色.Common.载具驾驶.摩托.浮游炮二档"]), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction).Init(e, [7000000003, 640025031]), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction).Init(l, vehicleSprintCueIdList), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([22, 23, 24, 25, 26], !0, l), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_7), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_8), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_9), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_10), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_11), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_13), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_15), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_16), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_17), (new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence).Init(SEQUENCE_PATH_18), (new LevelFlowSpawnDestructibleActor_1.LevelFlowSpawnDestructibleActor).Init([19], !0, l), (new LevelFlowAddBuffAction_1.LevelFlowAddBuffAction).Init(e, [600020011]), new LevelFlowWaitTeleportEnd_1.LevelFlowWaitTeleportEnd])])])
+            return new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(
+                    new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                .Init([(new LevelFlowReleaseLevelSequence_1.LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_6), (new LevelFlowFadeOutScreen_1
+                        .LevelFlowFadeOutScreen)
+                    .Init(fadeOutScreenParam), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用", "角色.Common.载具驾驶.摩托.护盾.免疫受击"]),
+                    (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(l, !0, ["载具.摩托.炉心跑酷", "角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (
+                        new LevelFlowEnableHookMark_1.LevelFlowEnableHookMark)
+                    .Init(!1), (new LevelFlowOperationRestrictionAction_1
+                        .LevelFlowOperationRestrictionAction)
+                    .Init(this.$bm(!0)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000057, 300)), this.p8f(SEQUENCE_PATH_7), this
+                    .p8f(SEQUENCE_PATH_17), this.Mnm(SEQUENCE_PATH_11), (
+                        new LevelFlowPreload_1.LevelFlowPreload)
+                    .Init(this.C6f(10, 8)), (new LevelFlowUseSkillAction_1
+                        .LevelFlowUseSkillAction)
+                    .Init(l, 100010101), (new LevelFlowWaitSkillEnd_1
+                        .LevelFlowWaitSkillEnd)
+                    .Init(100010101, l), (new LevelFlowFollowShooterReloadConfig_1
+                        .LevelFlowFollowShooterReloadConfig)
+                    .Init(FOLLOWER_RELOAD_CONFIG_PATH), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["角色.Common.载具驾驶.摩托.滑铲镜头"]), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000057, .01), (new LevelFlowPlayPlot_1
+                        .LevelFlowPlayPlot)
+                    .Init(FLOW_LIST_NAME, 10, 5), this.Mnm(SEQUENCE_PATH_18), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000057, .705), this.Mnm(SEQUENCE_PATH_7), (
+                        new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000057)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000057, 200)), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000057, .95), this.Mnm(SEQUENCE_PATH_17), (
+                        new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000057)), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000057, 100)), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000057, 1.25), (new LevelFlowQteAction_1
+                        .LevelFlowQteAction)
+                    .Init(900071, (new LevelFlowUseSkillAction_1
+                            .LevelFlowUseSkillAction)
+                        .Init(l, 100011013), (new LevelFlowUseSkillAction_1
+                            .LevelFlowUseSkillAction)
+                        .Init(l, 100011013)), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000057, 1.75), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(l, !0, ["载具.摩托.炉心跑酷.结束滑铲"]), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(l, !1, ["载具.摩托.炉心跑酷.结束滑铲"]), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["角色.Common.载具驾驶.摩托.滑铲镜头"]), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000057, 1.9), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000057)), (new LevelFlowQteAction_1
+                        .LevelFlowQteAction)
+                    .Init(900072, (new LevelFlowUseSkillAction_1
+                            .LevelFlowUseSkillAction)
+                        .Init(l, 100011011), (new LevelFlowUseSkillAction_1
+                            .LevelFlowUseSkillAction)
+                        .Init(l, 100011011)), (new LevelFlowMoveWithSpline_1
+                        .LevelFlowMoveWithSpline)
+                    .Init(this.Inm(961700003, !0, !0, !1), !1), (
+                        new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000073, 100)), (
+                        new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_17), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000073, .1), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.子镜头1"]), this.Mnm(
+                        SEQUENCE_PATH_15), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000073, 1.5), this.Mnm(SEQUENCE_PATH_8), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000073, 1.6), (new LevelFlowCameraLookAtPosition_1
+                        .LevelFlowCameraLookAtPosition)
+                    .Init(cameraLookAtParam1, !0), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000073, 1.8), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000073)), (new LevelFlowWaitTimeAction_1
+                        .LevelFlowWaitTimeAction)
+                    .Init(.3), (new LevelFlowQteAction_1.LevelFlowQteAction)
+                    .Init(900075, (new LevelFlowSequenceAction_1
+                            .LevelFlowSequenceAction)
+                        .Init([(new LevelFlowFloaterUseSkillAction_1
+                                .LevelFlowFloaterUseSkillAction)
+                            .Init(1003), (new LevelFlowExecClientBattleAction_1
+                                .LevelFlowExecClientBattleAction)
+                            .Init(this.ZXm(188000018)), (new LevelFlowWaitSkillEnd_1
+                                .LevelFlowWaitSkillEnd)
+                            .Init(10001027, l)
+                        ]), (new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                        .Init([(new LevelFlowFloaterUseSkillAction_1
+                                .LevelFlowFloaterUseSkillAction)
+                            .Init(1003), (new LevelFlowExecClientBattleAction_1
+                                .LevelFlowExecClientBattleAction)
+                            .Init(this.ZXm(188000018)), (new LevelFlowWaitSkillEnd_1
+                                .LevelFlowWaitSkillEnd)
+                            .Init(10001027, l)
+                        ])), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (
+                        new LevelFlowMotorRailTransitionAction_1
+                        .LevelFlowMotorRailTransitionAction)
+                    .Init(l, 188000074), (new LevelFlowResetMotorSpeed_1
+                        .LevelFlowResetMotorSpeed)
+                    .Init(0), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction)
+                    .Init(.01), (new LevelFlowResetMotorSpeed_1
+                        .LevelFlowResetMotorSpeed)
+                    .Init(1500), this.p8f(SEQUENCE_PATH_9), (
+                        new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000074, 100)), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000074, .1), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.子镜头2"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.子镜头1"]), this.Mnm(
+                        SEQUENCE_PATH_16), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000074, 2.1), (new LevelFlowParallelAction_1
+                        .LevelFlowParallelAction)
+                    .Init([(new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                        .Init([this.Mnm(SEQUENCE_PATH_9, "C"), (
+                                new LevelFlowWaitTimeAction_1
+                                .LevelFlowWaitTimeAction)
+                            .Init(.3), this.Mnm(SEQUENCE_PATH_7, "C")
+                        ]), (new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                        .Init([(new LevelFlowWaitSplineMoveAction_1
+                                .LevelFlowWaitSplineMoveAction)
+                            .Init(l, 188000074, 2.3), (
+                                new LevelFlowCameraLookAtPosition_1
+                                .LevelFlowCameraLookAtPosition)
+                            .Init(cameraLookAtParam2, !0), (
+                                new LevelFlowWaitSplineMoveAction_1
+                                .LevelFlowWaitSplineMoveAction)
+                            .Init(l, 188000074, 2.82), (
+                                new LevelFlowVehicleMoveWithPathLine_1
+                                .LevelFlowVehicleMoveWithPathLine)
+                            .Init(this.M1m(188000074)), (
+                                new LevelFlowQteAction_1.LevelFlowQteAction)
+                            .Init(900075, (new LevelFlowSequenceAction_1
+                                    .LevelFlowSequenceAction)
+                                .Init([(new LevelFlowFloaterUseSkillAction_1
+                                        .LevelFlowFloaterUseSkillAction)
+                                    .Init(1003), (
+                                        new LevelFlowExecClientBattleAction_1
+                                        .LevelFlowExecClientBattleAction)
+                                    .Init(this.ZXm(188000019)), (
+                                        new LevelFlowWaitSkillEnd_1
+                                        .LevelFlowWaitSkillEnd)
+                                    .Init(10001027, l)
+                                ]), (new LevelFlowSequenceAction_1
+                                    .LevelFlowSequenceAction)
+                                .Init([(new LevelFlowFloaterUseSkillAction_1
+                                        .LevelFlowFloaterUseSkillAction)
+                                    .Init(1003), (
+                                        new LevelFlowExecClientBattleAction_1
+                                        .LevelFlowExecClientBattleAction)
+                                    .Init(this.ZXm(188000019)), (
+                                        new LevelFlowWaitSkillEnd_1
+                                        .LevelFlowWaitSkillEnd)
+                                    .Init(10001027, l)
+                                ]))
+                        ])
+                    ]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (
+                        new LevelFlowMotorRailTransitionAction_1
+                        .LevelFlowMotorRailTransitionAction)
+                    .Init(l, 188000075), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_8), (new LevelFlowResetMotorSpeed_1
+                        .LevelFlowResetMotorSpeed)
+                    .Init(0), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction)
+                    .Init(.01), (new LevelFlowResetMotorSpeed_1
+                        .LevelFlowResetMotorSpeed)
+                    .Init(1500), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000075, 100)), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000075, .01), this.Mnm(SEQUENCE_PATH_10), (
+                        new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([33, 34], !1, l), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000075, .1), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.子镜头3"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.子镜头2"]), (new LevelFlowPlayPlot_1
+                        .LevelFlowPlayPlot)
+                    .Init(FLOW_LIST_NAME, 10, 4), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000075, 2.2), (new LevelFlowQteAction_1
+                        .LevelFlowQteAction)
+                    .Init(900073, (new LevelFlowSequenceAction_1
+                            .LevelFlowSequenceAction)
+                        .Init([(new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction)
+                            .Init(l, 100011017), (new LevelFlowMoveWithSpline_1
+                                .LevelFlowMoveWithSpline)
+                            .Init(this.Inm(188700001, !1, !1, !1), !0), (
+                                new LevelFlowWaitSplineMoveAction_1
+                                .LevelFlowWaitSplineMoveAction)
+                            .Init(l, 188700001, 1), (new LevelFlowPostAudioEvent_1
+                                .LevelFlowPostAudioEvent)
+                            .Init(DEAD_EYE_START_AUDIO), (new LevelFlowDeadEyeMode_1
+                                .LevelFlowDeadEyeMode)
+                            .Init(deadEyeModeParams), (new LevelFlowPlayPlot_1
+                                .LevelFlowPlayPlot)
+                            .Init(FLOW_LIST_NAME, 10, 10)
+                        ]), (new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                        .Init([(new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction)
+                            .Init(l, 100011017), (new LevelFlowMoveWithSpline_1
+                                .LevelFlowMoveWithSpline)
+                            .Init(this.Inm(188700001, !1, !1, !1), !0), (
+                                new LevelFlowWaitSplineMoveAction_1
+                                .LevelFlowWaitSplineMoveAction)
+                            .Init(l, 188700001, 1), (new LevelFlowDeadEyeMode_1
+                                .LevelFlowDeadEyeMode)
+                            .Init(deadEyeModeParams)
+                        ])), this.Mnm(SEQUENCE_PATH_18, "C"), this.Mnm(SEQUENCE_PATH_9,
+                        "D"), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188700001, 2.9), (new LevelFlowExitMoveWithSpline_1
+                        .LevelFlowExitMoveWithSpline)
+                    .Init(l), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(l, !1, ["角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (
+                        new LevelFlowSetClientEntityVisible_1
+                        .LevelFlowSetClientEntityVisible)
+                    .Init({
+                        EntityIds: [188000030],
+                        Visible: !0
+                    }), (new LevelFlowCameraLookAtPosition_1
+                        .LevelFlowCameraLookAtPosition)
+                    .Init(cameraLookAtParam3, !0), (new LevelFlowWaitTimeAction_1
+                        .LevelFlowWaitTimeAction)
+                    .Init(.3), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000075)), (new LevelFlowQteAction_1
+                        .LevelFlowQteAction)
+                    .Init(900076, (new LevelFlowExecClientBattleAction_1
+                            .LevelFlowExecClientBattleAction)
+                        .Init(this.ZXm(188000030)), (
+                            new LevelFlowExecClientBattleAction_1
+                            .LevelFlowExecClientBattleAction)
+                        .Init(this.ZXm(188000030))), (new LevelFlowWaitSkillEnd_1
+                        .LevelFlowWaitSkillEnd)
+                    .Init(10001027, l), (new LevelFlowCameraLookAtPosition_1
+                        .LevelFlowCameraLookAtPosition)
+                    .Init(cameraLookAtParam6, !0), (new LevelFlowMoveWithSpline_1
+                        .LevelFlowMoveWithSpline)
+                    .Init(this.Inm(188700002, !0, !1, !1), !1), (
+                        new LevelFlowSetClientEntityVisible_1
+                        .LevelFlowSetClientEntityVisible)
+                    .Init({
+                        EntityIds: [188000031],
+                        Visible: !0
+                    }), (new LevelFlowExecClientBattleAction_1
+                        .LevelFlowExecClientBattleAction)
+                    .Init(this.ZXm(188000031)), (new LevelFlowWaitSkillEnd_1
+                        .LevelFlowWaitSkillEnd)
+                    .Init(10001027, l), (new LevelFlowMoveWithSpline_1
+                        .LevelFlowMoveWithSpline)
+                    .Init(this.Inm(188700003, !0, !1, !1), !1), (
+                        new LevelFlowQteAction_1.LevelFlowQteAction)
+                    .Init(900073, void 0, void 0), (new LevelFlowFloaterUseSkillAction_1
+                        .LevelFlowFloaterUseSkillAction)
+                    .Init(1003), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction)
+                    .Init(l, 100010011), (new LevelFlowMoveWithSpline_1
+                        .LevelFlowMoveWithSpline)
+                    .Init(this.Inm(188700018, !1, !1, !1), !0), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188700018, .25), (new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([19], !1, l), this.Mnm(SEQUENCE_PATH_11, "D"), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188700018, .8), (new LevelFlowUseSkillAction_1
+                        .LevelFlowUseSkillAction)
+                    .Init(l, 100011012), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188700018, 1.95), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(l, !0, ["角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (
+                        new LevelFlowExitMoveWithSpline_1.LevelFlowExitMoveWithSpline)
+                    .Init(l), (new LevelFlowUseSkillAction_1.LevelFlowUseSkillAction)
+                    .Init(l, 100011013), (new LevelFlowMoveWithSpline_1
+                        .LevelFlowMoveWithSpline)
+                    .Init(this.Inm(188700027, !0, !1, !1), !0), (
+                        new LevelFlowCameraLookAtPosition_1
+                        .LevelFlowCameraLookAtPosition)
+                    .Init(cameraLookAtParam7, !0), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188700027, 1.9), (new LevelFlowExitMoveWithSpline_1
+                        .LevelFlowExitMoveWithSpline)
+                    .Init(l), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(l, !0, ["载具.摩托.炉心跑酷.结束滑铲"]), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(l, !1, ["载具.摩托.炉心跑酷.结束滑铲"]), (new LevelFlowResetMotorSpeed_1
+                        .LevelFlowResetMotorSpeed)
+                    .Init(0), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000076, 100)), (new LevelFlowWaitTimeAction_1
+                        .LevelFlowWaitTimeAction)
+                    .Init(.01), (new LevelFlowResetMotorSpeed_1
+                        .LevelFlowResetMotorSpeed)
+                    .Init(1500), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000076, 1), (new LevelFlowAddCueAction_1
+                        .LevelFlowAddCueAction)
+                    .Init(e, [640025031]), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000076, 1.5), (new LevelFlowPlayPlot_1
+                        .LevelFlowPlayPlot)
+                    .Init(FLOW_LIST_NAME, 10, 7), (
+                        new LevelFlowFollowShooterReloadConfig_1
+                        .LevelFlowFollowShooterReloadConfig)
+                    .Init(FOLLOWER_WICK_CONFIG_PATH), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["角色.Common.载具驾驶.摩托.浮游炮二档"]), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000076, 1.9), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000076, 2.7), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_9), (new LevelFlowCameraLookAtPosition_1
+                        .LevelFlowCameraLookAtPosition)
+                    .Init(cameraLookAtParam4, !0), (new LevelFlowWaitTimeAction_1
+                        .LevelFlowWaitTimeAction)
+                    .Init(.3), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000076)), (new LevelFlowQteAction_1
+                        .LevelFlowQteAction)
+                    .Init(900075, (new LevelFlowExecClientBattleAction_1
+                            .LevelFlowExecClientBattleAction)
+                        .Init(this.ZXm(188000040)), (
+                            new LevelFlowExecClientBattleAction_1
+                            .LevelFlowExecClientBattleAction)
+                        .Init(this.ZXm(188000040))), (
+                        new LevelFlowFloaterUseSkillAction_1
+                        .LevelFlowFloaterUseSkillAction)
+                    .Init(1003), (new LevelFlowWaitSkillEnd_1.LevelFlowWaitSkillEnd)
+                    .Init(10001027, l), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束"]), (
+                        new LevelFlowMotorRailTransitionAction_1
+                        .LevelFlowMotorRailTransitionAction)
+                    .Init(l, 188000077), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000077, 100)), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["关卡.Common.镜头.炉心跑酷专用.子镜头4"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.子镜头3"]), this.Mnm(
+                        SEQUENCE_PATH_11, "E"), (new LevelFlowCameraLookAtPosition_1
+                        .LevelFlowCameraLookAtPosition)
+                    .Init(cameraLookAtParam8, !0), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000077, 2.4), this.Mnm(SEQUENCE_PATH_13), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000077, 3.8), (new LevelFlowCameraLookAtPosition_1
+                        .LevelFlowCameraLookAtPosition)
+                    .Init(cameraLookAtParam5, !0), (new LevelFlowWaitTimeAction_1
+                        .LevelFlowWaitTimeAction)
+                    .Init(.3), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000077)), (new LevelFlowQteAction_1
+                        .LevelFlowQteAction)
+                    .Init(900075, void 0, void 0), (new LevelFlowFloaterUseSkillAction_1
+                        .LevelFlowFloaterUseSkillAction)
+                    .Init(1003), (new LevelFlowExecClientBattleAction_1
+                        .LevelFlowExecClientBattleAction)
+                    .Init(this.ZXm(9617e5)), (new LevelFlowWaitSkillEnd_1
+                        .LevelFlowWaitSkillEnd)
+                    .Init(10001027, l), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !0, ["载具.摩托.炉心跑酷.浮游炮技能结束", "关卡.Common.镜头.炉心跑酷专用.子镜头5"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["载具.摩托.炉心跑酷.浮游炮技能结束", "关卡.Common.镜头.炉心跑酷专用.子镜头4"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(l, !1, ["角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (
+                        new LevelFlowMotorRailTransitionAction_1
+                        .LevelFlowMotorRailTransitionAction)
+                    .Init(l, 188000078), (new LevelFlowResetMotorSpeed_1
+                        .LevelFlowResetMotorSpeed)
+                    .Init(0), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.S1m(188000078, 5)), (new LevelFlowWaitTimeAction_1
+                        .LevelFlowWaitTimeAction)
+                    .Init(.01), (new LevelFlowResetMotorSpeed_1
+                        .LevelFlowResetMotorSpeed)
+                    .Init(1500), this.Mnm(SEQUENCE_PATH_11, "F"), (
+                        new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000078, .8), (new LevelFlowEnterMovieMode_1
+                        .LevelFlowEnterMovieMode)
+                    .Init(this.Gvg()), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000078, 1.7), (new LevelFlowVehicleMoveWithPathLine_1
+                        .LevelFlowVehicleMoveWithPathLine)
+                    .Init(this.M1m(188000078)), (new LevelFlowWaitSplineMoveAction_1
+                        .LevelFlowWaitSplineMoveAction)
+                    .Init(l, 188000078, 1.8), (new LevelFlowPlayPlot_1
+                        .LevelFlowPlayPlot)
+                    .Init(FLOW_LIST_NAME, 10, 8), (new LevelFlowWaitTimeAction_1
+                        .LevelFlowWaitTimeAction)
+                    .Init(1), (new LevelFlowResetMotorSpeed_1.LevelFlowResetMotorSpeed)
+                    .Init(0), (new LevelFlowWaitPlotEnd_1.LevelFlowWaitPlotEnd)
+                    .Init(FLOW_LIST_NAME, 10, 8)
+                ])
+            ])], [new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1
+                    .LevelFlowSequenceAction)
+                .Init([(new LevelFlowFadeInScreen_1.LevelFlowFadeInScreen)
+                    .Init(fadeInScreenParam), (new LevelFlowOperationRestrictionAction_1
+                        .LevelFlowOperationRestrictionAction)
+                    .Init(this.iHf()), (new LevelFlowVehicleForceStopPathLineMove_1
+                        .LevelFlowVehicleForceStopPathLineMove)
+                    .Init("Current"), (new LevelFlowRemoveBuffAction_1
+                        .LevelFlowRemoveBuffAction)
+                    .Init(e, [640025050]), (new LevelFlowTeleportAction_1
+                        .LevelFlowTeleportAction)
+                    .Init(188000057), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用.子镜头1",
+                        "关卡.Common.镜头.炉心跑酷专用.子镜头2", "关卡.Common.镜头.炉心跑酷专用.子镜头3",
+                        "关卡.Common.镜头.炉心跑酷专用.子镜头4", "关卡.Common.镜头.炉心跑酷专用.子镜头5",
+                        "角色.Common.载具驾驶.摩托.浮游炮二档"
+                    ]), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction)
+                    .Init(e, [7000000003, 640025031]), (new LevelFlowRemoveCueAction_1
+                        .LevelFlowRemoveCueAction)
+                    .Init(l, vehicleSprintCueIdList), (
+                        new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([22, 23, 24, 25, 26], !0, l), (
+                        new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_7), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_8), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_9), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_10), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_11), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_13), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_15), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_16), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_17), (new LevelFlowReleaseLevelSequence_1
+                        .LevelFlowReleaseLevelSequence)
+                    .Init(SEQUENCE_PATH_18), (new LevelFlowSpawnDestructibleActor_1
+                        .LevelFlowSpawnDestructibleActor)
+                    .Init([19], !0, l), (new LevelFlowAddBuffAction_1
+                        .LevelFlowAddBuffAction)
+                    .Init(e, [600020011]), new LevelFlowWaitTeleportEnd_1
+                    .LevelFlowWaitTeleportEnd
+                ])
+            ])])
         }, this.V2f = () => {
             var e = this.wpm(),
                 l = this.Lpm();
-            return new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(new LevelFlowSequenceAction_1.LevelFlowSequenceAction).Init([(new LevelFlowVehicleForceStopPathLineMove_1.LevelFlowVehicleForceStopPathLineMove).Init("Current"), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(l, !1, ["载具.摩托.炉心跑酷", "角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag).Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用", "关卡.Common.镜头.炉心跑酷专用.加速", "载具.摩托.炉心跑酷.浮游炮技能结束", "角色.Common.载具驾驶.摩托.炉心跑酷主界面按钮", "角色.Common.载具驾驶.摩托.护盾.免疫受击", "角色.Common.载具驾驶.摩托.功能开关.禁用摩托HUD界面", "关卡.Common.镜头.炉心跑酷专用.子镜头1", "关卡.Common.镜头.炉心跑酷专用.子镜头2", "关卡.Common.镜头.炉心跑酷专用.子镜头3", "关卡.Common.镜头.炉心跑酷专用.子镜头4", "关卡.Common.镜头.炉心跑酷专用.子镜头5", "角色.Common.载具驾驶.摩托.浮游炮二档"]), (new LevelFlowOperationRestrictionAction_1.LevelFlowOperationRestrictionAction).Init(this.iHf()), (new LevelFlowRemoveBuffAction_1.LevelFlowRemoveBuffAction).Init(e, [640025050]), (new LevelFlowEnableHookMark_1.LevelFlowEnableHookMark).Init(!0), (new LevelFlowSwitchDataLayers_1.LevelFlowSwitchDataLayers).Init(this.tWf([], [700061])), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction).Init(e, [7000000003, 640025031]), (new LevelFlowRemoveCueAction_1.LevelFlowRemoveCueAction).Init(l, vehicleSprintCueIdList), (new LevelFlowWaitTimeAction_1.LevelFlowWaitTimeAction).Init(2)])])], [])
+            return new LevelFlowSection_1.LevelFlowSection([new LevelFlowNode_1.LevelFlowNode(void 0, [(
+                    new LevelFlowSequenceAction_1.LevelFlowSequenceAction)
+                .Init([(new LevelFlowVehicleForceStopPathLineMove_1
+                        .LevelFlowVehicleForceStopPathLineMove)
+                    .Init("Current"), (new LevelFlowModifyTargetTag_1
+                        .LevelFlowModifyTargetTag)
+                    .Init(l, !1, ["载具.摩托.炉心跑酷", "角色.Common.载具驾驶.摩托.功能开关.喷射摩托隐藏钩锁特效"]), (
+                        new LevelFlowModifyTargetTag_1.LevelFlowModifyTargetTag)
+                    .Init(e, !1, ["关卡.Common.镜头.炉心跑酷专用", "关卡.Common.镜头.炉心跑酷专用.加速",
+                        "载具.摩托.炉心跑酷.浮游炮技能结束", "角色.Common.载具驾驶.摩托.炉心跑酷主界面按钮",
+                        "角色.Common.载具驾驶.摩托.护盾.免疫受击",
+                        "角色.Common.载具驾驶.摩托.功能开关.禁用摩托HUD界面",
+                        "关卡.Common.镜头.炉心跑酷专用.子镜头1", "关卡.Common.镜头.炉心跑酷专用.子镜头2",
+                        "关卡.Common.镜头.炉心跑酷专用.子镜头3", "关卡.Common.镜头.炉心跑酷专用.子镜头4",
+                        "关卡.Common.镜头.炉心跑酷专用.子镜头5", "角色.Common.载具驾驶.摩托.浮游炮二档"
+                    ]), (new LevelFlowOperationRestrictionAction_1
+                        .LevelFlowOperationRestrictionAction)
+                    .Init(this.iHf()), (new LevelFlowRemoveBuffAction_1
+                        .LevelFlowRemoveBuffAction)
+                    .Init(e, [640025050]), (new LevelFlowEnableHookMark_1
+                        .LevelFlowEnableHookMark)
+                    .Init(!0), (new LevelFlowSwitchDataLayers_1
+                        .LevelFlowSwitchDataLayers)
+                    .Init(this.tWf([], [700061])), (new LevelFlowRemoveCueAction_1
+                        .LevelFlowRemoveCueAction)
+                    .Init(e, [7000000003, 640025031]), (new LevelFlowRemoveCueAction_1
+                        .LevelFlowRemoveCueAction)
+                    .Init(l, vehicleSprintCueIdList), (new LevelFlowWaitTimeAction_1
+                        .LevelFlowWaitTimeAction)
+                    .Init(2)
+                ])
+            ])], [])
         }
     }
     Init() {
         this.Register(this.bTf), this.Register(this.RTf), this.Register(this.wTf), this.Register(this.V2f)
     }
     Mnm(e, l = "B", o = "direct") {
-        return (new LevelFlowPLayLevelSequence_1.LevelFlowPlayLevelSequence).Init({
-            LevelSequencePath: e,
-            Mark: l,
-            IsEnableCenterOffset: !0,
-            PlayMode: o,
-            KeepUI: !0
-        })
+        return (new LevelFlowPLayLevelSequence_1.LevelFlowPlayLevelSequence)
+            .Init({
+                LevelSequencePath: e,
+                Mark: l,
+                IsEnableCenterOffset: !0,
+                PlayMode: o,
+                KeepUI: !0
+            })
     }
     iWf(e, l = "B", o = "direct") {
-        return (new LevelFlowPLayLevelSequence_1.LevelFlowPlayLevelSequence).Init({
-            LevelSequencePath: e,
-            Mark: l,
-            IsEnableCenterOffset: !0,
-            PlayMode: o,
-            KeepUI: !0,
-            Intro: {
-                Type: 0,
-                Duration: .3
-            },
-            Outro: {
-                Type: 0,
-                Duration: .5
-            }
-        })
+        return (new LevelFlowPLayLevelSequence_1.LevelFlowPlayLevelSequence)
+            .Init({
+                LevelSequencePath: e,
+                Mark: l,
+                IsEnableCenterOffset: !0,
+                PlayMode: o,
+                KeepUI: !0,
+                Intro: {
+                    Type: 0,
+                    Duration: .3
+                },
+                Outro: {
+                    Type: 0,
+                    Duration: .5
+                }
+            })
     }
     p8f(e) {
-        return (new LevelFlowPLayLevelSequence_1.LevelFlowPlayLevelSequence).Init({
-            LevelSequencePath: e,
-            Mark: "A",
-            PlayMode: "instant"
-        })
+        return (new LevelFlowPLayLevelSequence_1.LevelFlowPlayLevelSequence)
+            .Init({
+                LevelSequencePath: e,
+                Mark: "A",
+                PlayMode: "instant"
+            })
     }
     wpm() {
         return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.Id
     }
     Lpm() {
         var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(246);
-        return e && e.VehicleEntity ? e.VehicleEntity.Id : ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(VEHICLE_PB_DATA_ID)
+        return e && e.VehicleEntity ? e.VehicleEntity.Id : ModelManager_1.ModelManager.CreatureModel
+            .GetEntityIdByPbDataId(VEHICLE_PB_DATA_ID)
     }
     Inm(e, l, o, i) {
         return {
@@ -345,7 +1269,9 @@ class LevelFlowTiTanData extends LevelFlowData_1.LevelFlowData {
                     }
                 },
                 DisableExploreSkill: {
-                    ExploreSkillList: [IAction_1.EExploreSkillType.Hook, IAction_1.EExploreSkillType.MotorcycleCruise, IAction_1.EExploreSkillType.MotorcycleHook]
+                    ExploreSkillList: [IAction_1.EExploreSkillType.Hook, IAction_1.EExploreSkillType
+                        .MotorcycleCruise, IAction_1.EExploreSkillType.MotorcycleHook
+                    ]
                 }
             },
             UiOption: {

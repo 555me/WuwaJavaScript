@@ -9,7 +9,9 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     SkillCdData_1 = require("./SkillCd/SkillCdData");
 class SkillCdModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.dQe = new SkillCdData_1.WorldSkillCdData, this.CQe = new PassiveSkillCdData_1.WorldPassiveSkillCdData, this.gQe = new SkillCdData_1.WorldSkillCdData, this.fQe = new PassiveSkillCdData_1.WorldPassiveSkillCdData, this.SkillDebugMode = !1
+        super(...arguments), this.dQe = new SkillCdData_1.WorldSkillCdData, this.CQe = new PassiveSkillCdData_1
+            .WorldPassiveSkillCdData, this.gQe = new SkillCdData_1.WorldSkillCdData, this.fQe =
+            new PassiveSkillCdData_1.WorldPassiveSkillCdData, this.SkillDebugMode = !1
     }
     OnInit() {
         return !0
@@ -34,14 +36,16 @@ class SkillCdModel extends ModelBase_1.ModelBase {
     }
     pQe() {
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId;
-        if (0 !== e && 0 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).ShareAttri) return !1;
+        if (0 !== e && 0 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)
+            .ShareAttri) return !1;
         return !0
     }
     GetGroupSkillCdInfoBySkillId(e, i) {
         var a = this.GetCurWorldSkillCdData();
         let t = a.AllShareSkillCdData;
         var l = t.SkillId2GroupIdMap.get(i);
-        return l || (t = a.EntitySkillCdMap.get(e)) && (l = t.SkillId2GroupIdMap.get(i)) ? t.GroupSkillCdInfoMap.get(l) : void 0
+        return l || (t = a.EntitySkillCdMap.get(e)) && (l = t.SkillId2GroupIdMap.get(i)) ? t.GroupSkillCdInfoMap
+            .get(l) : void 0
     }
 }
 exports.SkillCdModel = SkillCdModel;

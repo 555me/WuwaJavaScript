@@ -11,10 +11,12 @@ class CheckCollectAnimalParts {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsCheckCollectAnimalParts(t, s) {
-        return (s || new CheckCollectAnimalParts).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new CheckCollectAnimalParts)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckCollectAnimalParts(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CheckCollectAnimalParts).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CheckCollectAnimalParts)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,9 @@ class CheckCollectAnimalParts {
     }
     slotsArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startCheckCollectAnimalParts(t) {
         t.startObject(4)
@@ -67,7 +71,9 @@ class CheckCollectAnimalParts {
         return t.endObject()
     }
     static createCheckCollectAnimalParts(t, s, e, i, r) {
-        return CheckCollectAnimalParts.startCheckCollectAnimalParts(t), CheckCollectAnimalParts.addType(t, s), CheckCollectAnimalParts.addTargetAnimal(t, e), CheckCollectAnimalParts.addCheckType(t, i), CheckCollectAnimalParts.addSlots(t, r), CheckCollectAnimalParts.endCheckCollectAnimalParts(t)
+        return CheckCollectAnimalParts.startCheckCollectAnimalParts(t), CheckCollectAnimalParts.addType(t, s),
+            CheckCollectAnimalParts.addTargetAnimal(t, e), CheckCollectAnimalParts.addCheckType(t, i),
+            CheckCollectAnimalParts.addSlots(t, r), CheckCollectAnimalParts.endCheckCollectAnimalParts(t)
     }
 }
 exports.CheckCollectAnimalParts = CheckCollectAnimalParts;

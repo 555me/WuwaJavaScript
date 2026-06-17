@@ -17,15 +17,24 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class RealmBetweenLevelTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.PAt = 0, this.UQa = 0, this.zVl = 0, this.JVl = 0, this.ZVl = 0, this.e4l = 0, this.t4l = 0, this.i4l = 0, this.r4l = 0, this.GLl = void 0, this.UHm = 0, this.xHm = void 0, this.BHm = 0, this.$An = t => {
-            "TipsChange" === t && this.o4l()
-        }, this.kHm = t => {
-            this.GLl.GetRootUiItem()?.SetAnchorOffsetX(t)
-        }, this.qHm = () => {
-            this.GLl.GetLayoutItemByIndex(this.zVl)?.PlayLevelUpAnim()
-        }, this.oWi = () => new LevelItemGrid, this.TickHandle = void 0, this.BarAnimTime = CommonParamById_1.configCommonParamById.GetIntConfig("TravelExpBarDisplayTime"), this.RunBarAnim = !1, this.RunBarAnimTime = 0, this.StartValue = 0, this.TargetValue = 0, this.EndValue = 0, this.BarAnimPromise = new CustomPromise_1.CustomPromise, this.Refresh = t => {
-            this.RunBarAnim && (this.RunBarAnimTime += t, t = MathUtils_1.MathUtils.Lerp(this.StartValue, this.TargetValue, this.RunBarAnimTime / this.BarAnimTime), this.n4l(t, this.EndValue), this.RunBarAnimTime >= this.BarAnimTime) && this.s4l()
-        }
+        super(...arguments), this.PAt = 0, this.UQa = 0, this.zVl = 0, this.JVl = 0, this.ZVl = 0, this.e4l = 0,
+            this.t4l = 0, this.i4l = 0, this.r4l = 0, this.GLl = void 0, this.UHm = 0, this.xHm = void 0, this
+            .BHm = 0, this.$An = t => {
+                "TipsChange" === t && this.o4l()
+            }, this.kHm = t => {
+                this.GLl.GetRootUiItem()
+                    ?.SetAnchorOffsetX(t)
+            }, this.qHm = () => {
+                this.GLl.GetLayoutItemByIndex(this.zVl)
+                    ?.PlayLevelUpAnim()
+            }, this.oWi = () => new LevelItemGrid, this.TickHandle = void 0, this.BarAnimTime =
+            CommonParamById_1.configCommonParamById.GetIntConfig("TravelExpBarDisplayTime"), this.RunBarAnim = !
+            1, this.RunBarAnimTime = 0, this.StartValue = 0, this.TargetValue = 0, this.EndValue = 0, this
+            .BarAnimPromise = new CustomPromise_1.CustomPromise, this.Refresh = t => {
+                this.RunBarAnim && (this.RunBarAnimTime += t, t = MathUtils_1.MathUtils.Lerp(this.StartValue,
+                    this.TargetValue, this.RunBarAnimTime / this.BarAnimTime), this.n4l(t, this
+                    .EndValue), this.RunBarAnimTime >= this.BarAnimTime) && this.s4l()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,12 +47,18 @@ class RealmBetweenLevelTipsView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.xHm = new LguiFloatTween_1.LguiFloatTween, this.xHm.BindUpdateTween(this.kHm), this.xHm.BindCompleteTween(this.qHm);
+        this.xHm = new LguiFloatTween_1.LguiFloatTween, this.xHm.BindUpdateTween(this.kHm), this.xHm
+            .BindCompleteTween(this.qHm);
         var t = this.OpenParam,
-            i = (this.UQa = t.LastTravelLevel, this.zVl = t.TravelLevel, this.JVl = t.LastExpCount, this.ZVl = t.GetExpItemCount(), this.t4l = t.LastCurrentExpCount, t.TravelLevelData.get(this.UQa)),
-            i = (this.e4l = i.TargetExp, this.i4l = t.GetCurrentExp(), this.r4l = t.GetCurrentTargetExp(), this.zVl > this.UQa),
+            i = (this.UQa = t.LastTravelLevel, this.zVl = t.TravelLevel, this.JVl = t.LastExpCount, this.ZVl = t
+                .GetExpItemCount(), this.t4l = t.LastCurrentExpCount, t.TravelLevelData.get(this.UQa)),
+            i = (this.e4l = i.TargetExp, this.i4l = t.GetCurrentExp(), this.r4l = t.GetCurrentTargetExp(), this
+                .zVl > this.UQa),
             s = this.ZVl > this.JVl;
-        i ? this.PAt = s ? 2 : 1 : s ? this.PAt = 0 : this.CloseMe(), this.GLl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.oWi), this.UHm = this.GetItem(3).Width, this.BHm = this.GetHorizontalLayout(2).Spacing, this.v4e(t.MaxTravelLevel)
+        i ? this.PAt = s ? 2 : 1 : s ? this.PAt = 0 : this.CloseMe(), this.GLl = new GenericLayout_1
+            .GenericLayout(this.GetHorizontalLayout(2), this.oWi), this.UHm = this.GetItem(3)
+            .Width, this.BHm = this.GetHorizontalLayout(2)
+            .Spacing, this.v4e(t.MaxTravelLevel)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
@@ -52,7 +67,8 @@ class RealmBetweenLevelTipsView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
     }
     OnBeforeShow() {
-        switch (this.TickHandle = TimerSystem_1.GameplayTimerSystem.Forever(this.Refresh, TimerSystem_1.MIN_TIME), this.n4l(0, 1), this.PAt) {
+        switch (this.TickHandle = TimerSystem_1.GameplayTimerSystem.Forever(this.Refresh, TimerSystem_1
+                .MIN_TIME), this.n4l(0, 1), this.PAt) {
             case 2:
                 this.a4l(this.ZVl - this.JVl), this.h4l(!0), this.n4l(this.t4l, this.e4l);
                 break;
@@ -82,25 +98,35 @@ class RealmBetweenLevelTipsView extends UiViewBase_1.UiViewBase {
         var s = [];
         for (let t = 0; t <= i; t++) s.push(t);
         this.GLl.RefreshByData(s, () => {
-            this.GLl.SelectGridProxy(this.UQa)
-        }), this.GLl.GetRootUiItem()?.SetAnchorOffsetX(this.OHm(this.UQa))
+                this.GLl.SelectGridProxy(this.UQa)
+            }), this.GLl.GetRootUiItem()
+            ?.SetAnchorOffsetX(this.OHm(this.UQa))
     }
     OHm(t) {
         return -(t * (this.UHm + this.BHm) + .5 * this.UHm)
     }
     async _4l() {
         var t = this.i4l >= this.r4l;
-        await this.c4l(this.t4l, this.i4l, this.r4l), t && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1.CustomPromise), this.CloseMe()
+        await this.c4l(this.t4l, this.i4l, this.r4l), t && await this.UiViewSequence.PlaySequenceAsync("Full",
+            new CustomPromise_1.CustomPromise), this.CloseMe()
     }
     async l4l() {
-        await this.c4l(this.t4l, this.e4l, this.e4l), this.UiViewSequence.PlaySequence("LevelChange"), this.xHm?.PlayTween(this.GLl.GetRootUiItem().GetAnchorOffsetX(), this.OHm(this.zVl), 1), this.GLl.GetLayoutItemByIndex(this.UQa)?.PlaySmallAnim(), this.GLl.GetLayoutItemByIndex(this.zVl)?.PlayBigAnim(), this.n4l(0, this.r4l), await this.c4l(0, this.i4l, this.r4l);
-        this.i4l >= this.r4l && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1.CustomPromise);
+        await this.c4l(this.t4l, this.e4l, this.e4l), this.UiViewSequence.PlaySequence("LevelChange"), this.xHm
+            ?.PlayTween(this.GLl.GetRootUiItem()
+                .GetAnchorOffsetX(), this.OHm(this.zVl), 1), this.GLl.GetLayoutItemByIndex(this.UQa)
+            ?.PlaySmallAnim(), this.GLl.GetLayoutItemByIndex(this.zVl)
+            ?.PlayBigAnim(), this.n4l(0, this.r4l), await this.c4l(0, this.i4l, this.r4l);
+        this.i4l >= this.r4l && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1
+            .CustomPromise);
         await TimerSystem_1.TimerSystem.Wait(500), this.CloseMe()
     }
     async c4l(t, i, s) {
-        this.StartValue = t, this.TargetValue = Math.min(i, s), this.EndValue = s, this.RunBarAnim = !0, this.RunBarAnimTime = 0, this.BarAnimPromise.SetResult(), this.BarAnimPromise = new CustomPromise_1.CustomPromise;
+        this.StartValue = t, this.TargetValue = Math.min(i, s), this.EndValue = s, this.RunBarAnim = !0, this
+            .RunBarAnimTime = 0, this.BarAnimPromise.SetResult(), this.BarAnimPromise = new CustomPromise_1
+            .CustomPromise;
         t = MathUtils_1.MathUtils.Clamp(i / s, 0, 1);
-        this.GetSprite(4).SetFillAmount(t), await this.BarAnimPromise.Promise
+        this.GetSprite(4)
+            .SetFillAmount(t), await this.BarAnimPromise.Promise
     }
     s4l() {
         this.RunBarAnim = !1, this.BarAnimPromise.SetResult()
@@ -110,10 +136,12 @@ class RealmBetweenLevelTipsView extends UiViewBase_1.UiViewBase {
     }
     n4l(t, i) {
         t = MathUtils_1.MathUtils.Clamp(t / i, 0, 1);
-        this.GetSprite(5).SetFillAmount(t)
+        this.GetSprite(5)
+            .SetFillAmount(t)
     }
     h4l(t) {
-        this.GetText(1).SetUIActive(t)
+        this.GetText(1)
+            .SetUIActive(t)
     }
     a4l(t) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RealmBetweenLevelUpTipsExp_Text", t)
@@ -139,10 +167,14 @@ class LevelItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(t, i, s) {
-        this.GetArtText(1)?.SetText(t.toString()), this.GetArtText(3)?.SetText(t.toString()), this.SetIsCurrentLevelItem(i)
+        this.GetArtText(1)
+            ?.SetText(t.toString()), this.GetArtText(3)
+            ?.SetText(t.toString()), this.SetIsCurrentLevelItem(i)
     }
     SetIsCurrentLevelItem(t) {
-        this.GetItem(0)?.SetUIActive(t), this.GetItem(2)?.SetUIActive(!t)
+        this.GetItem(0)
+            ?.SetUIActive(t), this.GetItem(2)
+            ?.SetUIActive(!t)
     }
     OnSelected(t) {
         this.SetIsCurrentLevelItem(!0)
@@ -151,10 +183,14 @@ class LevelItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
         this.SPe?.PlayLevelSequenceByName("LevelUp")
     }
     PlayBigAnim() {
-        this.GetItem(0)?.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("TtoA")
+        this.GetItem(0)
+            ?.SetUIActive(!0), this.GetItem(2)
+            ?.SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("TtoA")
     }
     PlaySmallAnim() {
-        this.GetItem(0)?.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("AtoT")
+        this.GetItem(0)
+            ?.SetUIActive(!0), this.GetItem(2)
+            ?.SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("AtoT")
     }
 }
 //# sourceMappingURL=RealmBetweenLevelTipsView.js.map

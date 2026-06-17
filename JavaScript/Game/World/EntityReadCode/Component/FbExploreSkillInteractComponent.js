@@ -8,7 +8,9 @@ const FbIgnoresCollisionCfg_1 = require("./FbIgnoresCollisionCfg"),
     UnionMatchRoleOptionHelper_1 = require("../Match/UnionMatchRoleOptionHelper");
 class FbExploreSkillInteractComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.J9l = !1, this.Z9l = void 0, this.s_h = !1, this.Hye = void 0, this.fGh = !1, this.pGh = 0, this.qDh = !1, this.PAe = void 0, this.$Nh = !1, this.XNh = void 0, this.qWh = !1, this.kWh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.J9l = !1, this.Z9l = void 0, this.s_h = !1, this
+            .Hye = void 0, this.fGh = !1, this.pGh = 0, this.qDh = !1, this.PAe = void 0, this.$Nh = !1, this.XNh =
+            void 0, this.qWh = !1, this.kWh = void 0
     }
     static Create(t) {
         if (t) return new FbExploreSkillInteractComponent(t)
@@ -21,7 +23,11 @@ class FbExploreSkillInteractComponent {
     }
     get Option() {
         var t, i;
-        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), i = UnionExploreSkillInteractOptionHelper_1.UnionExploreSkillInteractOptionHelper.GetUnionExploreSkillInteractOptionObject(t)) && (this.Hye = UnionExploreSkillInteractOptionHelper_1.UnionExploreSkillInteractOptionHelper.ReadUnionExploreSkillInteractOption(t, this.FbDataInternal.option(i))), this.Hye
+        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), i =
+            UnionExploreSkillInteractOptionHelper_1.UnionExploreSkillInteractOptionHelper
+            .GetUnionExploreSkillInteractOptionObject(t)) && (this.Hye = UnionExploreSkillInteractOptionHelper_1
+            .UnionExploreSkillInteractOptionHelper.ReadUnionExploreSkillInteractOption(t, this.FbDataInternal
+                .option(i))), this.Hye
     }
     get PlayerStateRestritionId() {
         return this.fGh || (this.fGh = !0, this.pGh = this.FbDataInternal.playerStateRestritionId()), this.pGh
@@ -33,18 +39,26 @@ class FbExploreSkillInteractComponent {
             if (i)
                 for (let t = 0; t < i; ++t) {
                     var e = this.FbDataInternal.matchRoleOptionType(t),
-                        r = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper.GetUnionMatchRoleOptionObject(e);
-                    r && void 0 !== (e = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper.ReadUnionMatchRoleOption(e, this.FbDataInternal.matchRoleOption(t, r))) && this.PAe.push(e)
+                        r = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper.GetUnionMatchRoleOptionObject(
+                        e);
+                    r && void 0 !== (e = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper
+                            .ReadUnionMatchRoleOption(e, this.FbDataInternal.matchRoleOption(t, r))) && this.PAe
+                        .push(e)
                 }
         }
         return this.PAe
     }
     get SearchTargetCfg() {
         var t, i;
-        return !this.$Nh && (this.$Nh = !0, t = this.FbDataInternal.searchTargetCfgType(), i = UnionExploreSkillSearchTargetCfgHelper_1.UnionExploreSkillSearchTargetCfgHelper.GetUnionExploreSkillSearchTargetCfgObject(t)) && (this.XNh = UnionExploreSkillSearchTargetCfgHelper_1.UnionExploreSkillSearchTargetCfgHelper.ReadUnionExploreSkillSearchTargetCfg(t, this.FbDataInternal.searchTargetCfg(i))), this.XNh
+        return !this.$Nh && (this.$Nh = !0, t = this.FbDataInternal.searchTargetCfgType(), i =
+            UnionExploreSkillSearchTargetCfgHelper_1.UnionExploreSkillSearchTargetCfgHelper
+            .GetUnionExploreSkillSearchTargetCfgObject(t)) && (this.XNh =
+            UnionExploreSkillSearchTargetCfgHelper_1.UnionExploreSkillSearchTargetCfgHelper
+            .ReadUnionExploreSkillSearchTargetCfg(t, this.FbDataInternal.searchTargetCfg(i))), this.XNh
     }
     get IgnoresCollisionCfg() {
-        return this.qWh || (this.qWh = !0, this.kWh = FbIgnoresCollisionCfg_1.FbIgnoresCollisionCfg.Create(this.FbDataInternal.ignoresCollisionCfg())), this.kWh
+        return this.qWh || (this.qWh = !0, this.kWh = FbIgnoresCollisionCfg_1.FbIgnoresCollisionCfg.Create(this
+            .FbDataInternal.ignoresCollisionCfg())), this.kWh
     }
 }
 exports.FbExploreSkillInteractComponent = FbExploreSkillInteractComponent;

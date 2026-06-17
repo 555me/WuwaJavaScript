@@ -11,7 +11,8 @@ class Switcher {
     }
     SetActive(t, s) {
         var i = this.Active;
-        this.Egr !== s ? this.vYo.add(t) : this.vYo.delete(t), i !== this.Active && this.Sgr && this.Sgr(this.Active)
+        this.Egr !== s ? this.vYo.add(t) : this.vYo.delete(t), i !== this.Active && this.Sgr && this.Sgr(this
+            .Active)
     }
 }
 exports.Switcher = Switcher;

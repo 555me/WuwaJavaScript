@@ -13,17 +13,23 @@ const UE = require("ue"),
     TaskMainLineModule_1 = require("./TaskMainLineModule");
 class MoonChasingTaskView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.eke = void 0, this.lqe = void 0, this.gAn = void 0, this.fAn = void 0, this.Xva = void 0, this.Yva = void 0, this.vAn = i => {
-            this.Yva.TaskType = 2, this.fAn?.SetActive(!1), this.GetExtendToggle(3)?.SetToggleState(0), this.MAn(this.Yva.TargetTaskId).finally(() => {
-                this.Xva?.Play()
-            }), this.Ywa(1)
-        }, this.EAn = i => {
-            this.Yva.TaskType = 1, this.gAn?.SetActive(!1), this.GetExtendToggle(2)?.SetToggleState(0), this.SAn(this.Yva.TargetTaskId, this.Yva.IsLastTask).finally(() => {
-                this.Xva?.Play()
-            }), this.Ywa(0)
-        }, this.yAn = () => 2 === this.Yva.TaskType, this.IAn = () => 2 !== this.Yva.TaskType, this.m2e = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.eke = void 0, this.lqe = void 0, this.gAn = void 0, this.fAn = void 0, this
+            .Xva = void 0, this.Yva = void 0, this.vAn = i => {
+                this.Yva.TaskType = 2, this.fAn?.SetActive(!1), this.GetExtendToggle(3)
+                    ?.SetToggleState(0), this.MAn(this.Yva.TargetTaskId)
+                    .finally(() => {
+                        this.Xva?.Play()
+                    }), this.Ywa(1)
+            }, this.EAn = i => {
+                this.Yva.TaskType = 1, this.gAn?.SetActive(!1), this.GetExtendToggle(2)
+                    ?.SetToggleState(0), this.SAn(this.Yva.TargetTaskId, this.Yva.IsLastTask)
+                    .finally(() => {
+                        this.Xva?.Play()
+                    }), this.Ywa(0)
+            }, this.yAn = () => 2 === this.Yva.TaskType, this.IAn = () => 2 !== this.Yva.TaskType, this.m2e =
+        () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,35 +46,54 @@ class MoonChasingTaskView extends UiViewBase_1.UiViewBase {
         ]
     }
     async ERn() {
-        this.eke = new PopularityModule_1.PopularityModule, await this.eke.CreateByActorAsync(this.GetItem(4).GetOwner()), this.AddChild(this.eke)
+        this.eke = new PopularityModule_1.PopularityModule, await this.eke.CreateByActorAsync(this.GetItem(4)
+            .GetOwner()), this.AddChild(this.eke)
     }
     async U3e() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.m2e), await this.lqe.SetCurrencyItemList([])
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            .m2e), await this.lqe.SetCurrencyItemList([])
     }
     Mqt() {
-        this.GetExtendToggle(3).CanExecuteChange.Bind(this.yAn), this.GetExtendToggle(2).CanExecuteChange.Bind(this.IAn)
+        this.GetExtendToggle(3)
+            .CanExecuteChange.Bind(this.yAn), this.GetExtendToggle(2)
+            .CanExecuteChange.Bind(this.IAn)
     }
     async OnBeforeStartAsync() {
         await Promise.all([this.ERn(), this.U3e()])
     }
     OnStart() {
-        this.Yva = this.OpenParam, void 0 === this.Yva ? Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 58, "MoonChasingTaskView Invalid OpenParam") : (this.Mqt(), this.Xva = this.GetItem(1).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()), (1 === this.Yva.TaskType ? this.GetExtendToggle(3) : this.GetExtendToggle(2)).SetToggleStateForce(1, !0))
+        this.Yva = this.OpenParam, void 0 === this.Yva ? Log_1.Log.CheckError() && Log_1.Log.Error(
+            "MoonChasing", 58, "MoonChasingTaskView Invalid OpenParam") : (this.Mqt(), this.Xva = this
+            .GetItem(1)
+            .GetOwner()
+            .GetComponentByClass(UE.UIInturnAnimController.StaticClass()), (1 === this.Yva.TaskType ? this
+                .GetExtendToggle(3) : this.GetExtendToggle(2))
+            .SetToggleStateForce(1, !0))
     }
     OnBeforeShow() {
-        RedDotController_1.RedDotController.BindRedDot("MoonChasingMainlineTab", this.GetItem(5), void 0), RedDotController_1.RedDotController.BindRedDot("MoonChasingBranchTab", this.GetItem(6), void 0), ActivityMoonChasingController_1.ActivityMoonChasingController.CheckIsActivityClose()
+        RedDotController_1.RedDotController.BindRedDot("MoonChasingMainlineTab", this.GetItem(5), void 0),
+            RedDotController_1.RedDotController.BindRedDot("MoonChasingBranchTab", this.GetItem(6), void 0),
+            ActivityMoonChasingController_1.ActivityMoonChasingController.CheckIsActivityClose()
     }
     OnBeforeHide() {
-        RedDotController_1.RedDotController.UnBindRedDot("MoonChasingMainlineTab"), RedDotController_1.RedDotController.UnBindRedDot("MoonChasingBranchTab")
+        RedDotController_1.RedDotController.UnBindRedDot("MoonChasingMainlineTab"), RedDotController_1
+            .RedDotController.UnBindRedDot("MoonChasingBranchTab")
     }
     async SAn(i, t) {
-        this.fAn || (this.fAn = new TaskMainLineModule_1.TaskMainLineModule, this.fAn.SetSelectTaskId(i, t), await this.fAn.CreateThenShowByResourceIdAsync("UiItem_MissionMainLine", this.GetItem(1))), await this.fAn.ShowAsync()
+        this.fAn || (this.fAn = new TaskMainLineModule_1.TaskMainLineModule, this.fAn.SetSelectTaskId(i, t),
+                await this.fAn.CreateThenShowByResourceIdAsync("UiItem_MissionMainLine", this.GetItem(1))),
+            await this.fAn.ShowAsync()
     }
     async MAn(i) {
-        this.gAn || (this.gAn = new TaskBranchLineModule_1.TaskBranchLineModule, this.gAn.SetSelectTaskId(i), await this.gAn.CreateThenShowByResourceIdAsync("UiItem_MissionBranchLine", this.GetItem(1))), await this.gAn.ShowAsync()
+        this.gAn || (this.gAn = new TaskBranchLineModule_1.TaskBranchLineModule, this.gAn.SetSelectTaskId(i),
+                await this.gAn.CreateThenShowByResourceIdAsync("UiItem_MissionBranchLine", this.GetItem(1))),
+            await this.gAn.ShowAsync()
     }
     Ywa(i) {
-        var t = this.GetExtendToggle(3).RootUIComp,
-            s = this.GetExtendToggle(2).RootUIComp,
+        var t = this.GetExtendToggle(3)
+            .RootUIComp,
+            s = this.GetExtendToggle(2)
+            .RootUIComp,
             e = t.GetHierarchyIndex(),
             o = s.GetHierarchyIndex();
         o < e && 0 === i || e < o && 1 === i || (t.SetHierarchyIndex(o), s.SetHierarchyIndex(e))

@@ -11,7 +11,8 @@ class RoguelikeSelectSpecialStarItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     Refresh(e, t, r) {
-        this.GetItem(0).SetUIActive(e)
+        this.GetItem(0)
+            .SetUIActive(e)
     }
 }
 exports.RoguelikeSelectSpecialStarItem = RoguelikeSelectSpecialStarItem;

@@ -12,10 +12,12 @@ class RecordDungeonEvent {
         return this.bb_pos = e, this.bb = n, this
     }
     static getRootAsRecordDungeonEvent(e, n) {
-        return (n || new RecordDungeonEvent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (n || new RecordDungeonEvent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRecordDungeonEvent(e, n) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new RecordDungeonEvent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new RecordDungeonEvent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     eventConfigType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class RecordDungeonEvent {
         return e.endObject()
     }
     static createRecordDungeonEvent(e, n, t) {
-        return RecordDungeonEvent.startRecordDungeonEvent(e), RecordDungeonEvent.addEventConfigType(e, n), RecordDungeonEvent.addEventConfig(e, t), RecordDungeonEvent.endRecordDungeonEvent(e)
+        return RecordDungeonEvent.startRecordDungeonEvent(e), RecordDungeonEvent.addEventConfigType(e, n),
+            RecordDungeonEvent.addEventConfig(e, t), RecordDungeonEvent.endRecordDungeonEvent(e)
     }
 }
 exports.RecordDungeonEvent = RecordDungeonEvent;

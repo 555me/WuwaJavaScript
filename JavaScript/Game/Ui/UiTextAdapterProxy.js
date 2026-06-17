@@ -12,20 +12,25 @@ const puerts_1 = require("puerts"),
     DELAY_REFRESH_TIME = 100;
 class UiTextAdapterProxy {
     constructor(t) {
-        this.BindText = t, this.$Js = 0, this.DefaultToggleItemHeight = 0, this.Qoa = void 0, this.Rqe = void 0, this.hMa = void 0, this.E1a = !0, this.lMa = void 0, this.nLc = void 0, this.dua = () => {
-            var t = Global_1.Global.CharacterController,
-                i = (0, puerts_1.$ref)(0),
-                s = (0, puerts_1.$ref)(0),
-                t = (t.GetViewportSize(i, s), (0, puerts_1.$unref)(i)),
-                i = (0, puerts_1.$unref)(s);
-            return new UE.IntPoint(t, i)
-        }, this.J_ = () => {
-            var t = this.dua();
-            this.hMa?.X === t.X && this.hMa?.Y === t.Y || (this.hMa = t, this.y1a())
-        }
+        this.BindText = t, this.$Js = 0, this.DefaultToggleItemHeight = 0, this.Qoa = void 0, this.Rqe = void 0,
+            this.hMa = void 0, this.E1a = !0, this.lMa = void 0, this.nLc = void 0, this.dua = () => {
+                var t = Global_1.Global.CharacterController,
+                    i = (0, puerts_1.$ref)(0),
+                    s = (0, puerts_1.$ref)(0),
+                    t = (t.GetViewportSize(i, s), (0, puerts_1.$unref)(i)),
+                    i = (0, puerts_1.$unref)(s);
+                return new UE.IntPoint(t, i)
+            }, this.J_ = () => {
+                var t = this.dua();
+                this.hMa?.X === t.X && this.hMa?.Y === t.Y || (this.hMa = t, this.y1a())
+            }
     }
     Init() {
-        this.nLc = this.BindText.GetOwner().GetUIItem().GetParentAsUIItem(), this.Qoa = this.nLc.GetOwner().GetComponentByClass(UE.UISizeControlByOther.StaticClass()), this.$Js = this.BindText.GetSize(), this.DefaultToggleItemHeight = this.nLc.GetHeight(), this.hMa = this.dua(), this.StartTick()
+        this.nLc = this.BindText.GetOwner()
+            .GetUIItem()
+            .GetParentAsUIItem(), this.Qoa = this.nLc.GetOwner()
+            .GetComponentByClass(UE.UISizeControlByOther.StaticClass()), this.$Js = this.BindText.GetSize(), this
+            .DefaultToggleItemHeight = this.nLc.GetHeight(), this.hMa = this.dua(), this.StartTick()
     }
     SetLocalText(t, ...i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.BindText, t, i), this.Xp1()
@@ -39,17 +44,25 @@ class UiTextAdapterProxy {
         }, DELAY_REFRESH_TIME))
     }
     StartTick() {
-        this.StopTick(), this.Rqe = TickSystem_1.TickSystem.Add(this.J_, "UiTextSizeFitter." + this.BindText.GetName())
+        this.StopTick(), this.Rqe = TickSystem_1.TickSystem.Add(this.J_, "UiTextSizeFitter." + this.BindText
+            .GetName())
     }
     StopTick() {
         this.Rqe && (TickSystem_1.TickSystem.Remove(this.Rqe.Id), this.Rqe = void 0)
     }
     Clear() {
-        this.StopTick(), this.lMa && TimerSystem_1.GameplayTimerSystem.Has(this.lMa) && (TimerSystem_1.GameplayTimerSystem.Remove(this.lMa), this.lMa = void 0)
+        this.StopTick(), this.lMa && TimerSystem_1.GameplayTimerSystem.Has(this.lMa) && (TimerSystem_1
+            .GameplayTimerSystem.Remove(this.lMa), this.lMa = void 0)
     }
     y1a() {
         var t;
-        this.BindText && this.nLc && (this.BindText.GetRealSize(), t = this.BindText.GetRenderLineNum() < 2, this.E1a !== t) && (this.E1a = t, this.E1a ? (this.Qoa?.SetControlHeight(!1), this.BindText.SetFontSize(this.$Js), this.BindText.GetRealSize(), this.BindText.GetRenderLineNum() < 2 || this.BindText.SetFontSize(FONT_SIZE), this.nLc?.SetHeight(this.DefaultToggleItemHeight)) : (this.BindText.SetFontSize(FONT_SIZE), this.Qoa?.SetControlHeight(!0), this.BindText.SetFontSize(FONT_SIZE), this.BindText.GetRealSize(), this.BindText.GetRenderLineNum() < 2 ? (this.Qoa?.SetControlHeight(!1), this.E1a = !0) : this.Qoa?.SetControlHeight(!0)))
+        this.BindText && this.nLc && (this.BindText.GetRealSize(), t = this.BindText.GetRenderLineNum() < 2, this
+            .E1a !== t) && (this.E1a = t, this.E1a ? (this.Qoa?.SetControlHeight(!1), this.BindText.SetFontSize(
+                this.$Js), this.BindText.GetRealSize(), this.BindText.GetRenderLineNum() < 2 || this
+            .BindText.SetFontSize(FONT_SIZE), this.nLc?.SetHeight(this.DefaultToggleItemHeight)) : (this
+            .BindText.SetFontSize(FONT_SIZE), this.Qoa?.SetControlHeight(!0), this.BindText.SetFontSize(
+                FONT_SIZE), this.BindText.GetRealSize(), this.BindText.GetRenderLineNum() < 2 ? (this.Qoa
+                ?.SetControlHeight(!1), this.E1a = !0) : this.Qoa?.SetControlHeight(!0)))
     }
 }
 exports.UiTextAdapterProxy = UiTextAdapterProxy;

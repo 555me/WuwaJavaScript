@@ -12,10 +12,12 @@ class FbConditionBubbleData {
         if (t) return new FbConditionBubbleData(t)
     }
     get Condition() {
-        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition())), this.X6o
+        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .condition())), this.X6o
     }
     get Flow() {
-        return this.F_h || (this.F_h = !0, this.N_h = FbBubbleData_1.FbBubbleData.Create(this.FbDataInternal.flow())), this.N_h
+        return this.F_h || (this.F_h = !0, this.N_h = FbBubbleData_1.FbBubbleData.Create(this.FbDataInternal
+        .flow())), this.N_h
     }
 }
 exports.FbConditionBubbleData = FbConditionBubbleData;

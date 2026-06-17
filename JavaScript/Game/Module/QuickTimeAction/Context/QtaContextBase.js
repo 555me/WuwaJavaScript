@@ -12,9 +12,13 @@ const InputDistributeDefine_1 = require("../../../../Game/Ui/InputDistribute/Inp
     QtaLog_1 = require("../QtaLog");
 class QtaContextBase {
     constructor() {
-        this.Type = void 0, this.HandleId = -1, this.QtaId = 0, this.QtaPriority = 0, this.Config = void 0, this.StateInner = 0, this.ResultTypeInner = 0, this.ExtraParams = void 0, this.ResultCallback = void 0, this.Source = void 0, this.Duration = 0, this.LeastDuration = 0, this.PassTime = 0, this.IsPermanent = !1, this.UOC = !1, this.Resource = void 0, this.UiActor = void 0, this.QtaViewName = "", this.xOC = void 0, this.BOC = (t, i) => {
-            this.IsEnd() || t && 1 === i && this.SetQtaResult(4)
-        }, this.ch0 = [], this.Xz0 = []
+        this.Type = void 0, this.HandleId = -1, this.QtaId = 0, this.QtaPriority = 0, this.Config = void 0, this
+            .StateInner = 0, this.ResultTypeInner = 0, this.ExtraParams = void 0, this.ResultCallback = void 0, this
+            .Source = void 0, this.Duration = 0, this.LeastDuration = 0, this.PassTime = 0, this.IsPermanent = !1,
+            this.UOC = !1, this.Resource = void 0, this.UiActor = void 0, this.QtaViewName = "", this.xOC = void 0,
+            this.BOC = (t, i) => {
+                this.IsEnd() || t && 1 === i && this.SetQtaResult(4)
+            }, this.ch0 = [], this.Xz0 = []
     }
     get State() {
         return this.StateInner
@@ -51,7 +55,13 @@ class QtaContextBase {
         return this.HandleId === t
     }
     SetConfig(t) {
-        this.Config = t, this.QtaPriority = t.Priority, t.BaseConfig.Duration < 0 ? this.IsPermanent = !0 : this.Duration = t.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, this.LeastDuration = t.BaseConfig.LeastDuration * TimeUtil_1.TimeUtil.InverseMillisecond, 0 < t.DeactiveCondition.Contents.Num() && (this.xOC = new LazyConditionQta_1.LazyConditionQta(this.BOC), this.xOC.SetParamWithEntity(this.ExtraParams?.EntityHandle?.Entity), this.xOC.SetQtaCondition(t.DeactiveCondition, t, 1, !1)), this.dh0(!0), this.KU0(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.OnSetConfig(t)
+        this.Config = t, this.QtaPriority = t.Priority, t.BaseConfig.Duration < 0 ? this.IsPermanent = !0 : this
+            .Duration = t.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, this.LeastDuration = t
+            .BaseConfig.LeastDuration * TimeUtil_1.TimeUtil.InverseMillisecond, 0 < t.DeactiveCondition.Contents
+            .Num() && (this.xOC = new LazyConditionQta_1.LazyConditionQta(this.BOC), this.xOC.SetParamWithEntity(
+                    this.ExtraParams?.EntityHandle?.Entity), this.xOC.SetQtaCondition(t.DeactiveCondition, t, 1, !
+                1)), this.dh0(!0), this.KU0(!0), ControllerHolder_1.ControllerHolder.InputDistributeController
+            .RefreshInputTag(), this.OnSetConfig(t)
     }
     dh0(t) {
         var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(221);
@@ -84,7 +94,8 @@ class QtaContextBase {
     }
     IsQtaView() {
         var t = this.Config?.BaseConfig;
-        return !(!t || 0 !== t.QtaType || 2 !== t.CustomizationConfig.ViewType && 3 !== t.CustomizationConfig.ViewType)
+        return !(!t || 0 !== t.QtaType || 2 !== t.CustomizationConfig.ViewType && 3 !== t.CustomizationConfig
+            .ViewType)
     }
     GetActions() {
         return this.OnGetActions()
@@ -109,7 +120,12 @@ class QtaContextBase {
     }
     OnQtaResponse(t) {}
     SetQtaResult(t) {
-        if (!this.IsEnd()) return this.UOC ? 1 === this.StateInner ? void 0 : (this.StateInner = 1, void(this.ResultTypeInner = t)) : void(1 === t && this.PassTime < this.LeastDuration ? (this.StateInner = 2, this.ResultTypeInner = t, this.OnQtaPendingSuccess()) : (this.StateInner = 3, this.ResultTypeInner = t, this.OnQtaResult(t), this.ResultCallback && this.ResultCallback(this, t), this.ResultCallback = void 0, ControllerHolder_1.ControllerHolder.QtaController.StopQta(this.HandleId)))
+        if (!this.IsEnd()) return this.UOC ? 1 === this.StateInner ? void 0 : (this.StateInner = 1, void(this
+            .ResultTypeInner = t)) : void(1 === t && this.PassTime < this.LeastDuration ? (this.StateInner =
+            2, this.ResultTypeInner = t, this.OnQtaPendingSuccess()) : (this.StateInner = 3, this
+            .ResultTypeInner = t, this.OnQtaResult(t), this.ResultCallback && this.ResultCallback(this,
+                t), this.ResultCallback = void 0, ControllerHolder_1.ControllerHolder.QtaController
+            .StopQta(this.HandleId)))
     }
     OnQtaPendingSuccess() {}
     OnQtaResult(t) {}
@@ -117,10 +133,12 @@ class QtaContextBase {
         return !1
     }
     EnableExternalConditionMet(t) {
-        QtaLog_1.QtaLog.Info(this, "启用等待外部条件达成", ["reason", QtaDefine_1.descQtaExternalReason.get(t) ?? t]), this.UOC = !0
+        QtaLog_1.QtaLog.Info(this, "启用等待外部条件达成", ["reason", QtaDefine_1.descQtaExternalReason.get(t) ?? t]), this
+            .UOC = !0
     }
     OnExternalConditionMet(t) {
-        QtaLog_1.QtaLog.Info(this, "外部条件已达成", ["reason", QtaDefine_1.descQtaExternalReason.get(t) ?? t]), this.UOC = !1, 0 !== this.PendingResultType && this.SetQtaResult(this.PendingResultType)
+        QtaLog_1.QtaLog.Info(this, "外部条件已达成", ["reason", QtaDefine_1.descQtaExternalReason.get(t) ?? t]), this
+            .UOC = !1, 0 !== this.PendingResultType && this.SetQtaResult(this.PendingResultType)
     }
     OnPreEndQta() {}
     GetRemainingTime() {
@@ -134,7 +152,17 @@ class QtaContextBase {
     }
     KU0(t) {
         var i;
-        !1 !== this.Config?.BaseConfig.EnableInputDistributeFilter && (0 === this.Xz0.length && ((i = this.Config.BaseConfig.InputDistributeFilterConfig).FightInputRoot && this.Xz0.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRootTag), i.FightActionInput && this.Xz0.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag), i.FightAxisInput && this.Xz0.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInputTag), i.InteractionRoot && this.Xz0.push(InputDistributeDefine_1.inputDistributeTagDefine.InteractionRootTag), i.UiInputRoot) && this.Xz0.push(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag), t ? UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData("QtaView", this) : UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.UnRegisterExtraRefreshData("QtaView"))
+        !1 !== this.Config?.BaseConfig.EnableInputDistributeFilter && (0 === this.Xz0.length && ((i = this.Config
+                    .BaseConfig.InputDistributeFilterConfig)
+                .FightInputRoot && this.Xz0.push(InputDistributeDefine_1.inputDistributeTagDefine
+                    .FightInputRootTag), i.FightActionInput && this.Xz0.push(InputDistributeDefine_1
+                    .inputDistributeTagDefine.FightInputRoot.ActionInputTag), i.FightAxisInput && this.Xz0.push(
+                    InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInputTag), i
+                .InteractionRoot && this.Xz0.push(InputDistributeDefine_1.inputDistributeTagDefine
+                    .InteractionRootTag), i.UiInputRoot) && this.Xz0.push(InputDistributeDefine_1
+                .inputDistributeTagDefine.UiInputRootTag), t ? UiProhibitFightInputCenter_1
+            .UiProhibitFightInputCenter.RegisterExtraRefreshData("QtaView", this) : UiProhibitFightInputCenter_1
+            .UiProhibitFightInputCenter.UnRegisterExtraRefreshData("QtaView"))
     }
     CheckCondition() {
         return !0
@@ -143,7 +171,9 @@ class QtaContextBase {
         return this.Xz0
     }
     Clear() {
-        this.KU0(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.IsPending() && (this.StateInner = 4), this.dh0(!1), this.xOC?.Clear(), this.ResultCallback = void 0, this.Resource = void 0, this.UiActor = void 0, this.Xz0.length = 0, this.OnClear()
+        this.KU0(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this
+            .IsPending() && (this.StateInner = 4), this.dh0(!1), this.xOC?.Clear(), this.ResultCallback = void 0,
+            this.Resource = void 0, this.UiActor = void 0, this.Xz0.length = 0, this.OnClear()
     }
     OnClear() {}
 }

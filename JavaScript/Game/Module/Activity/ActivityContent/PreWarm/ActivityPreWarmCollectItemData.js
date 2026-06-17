@@ -20,9 +20,11 @@ class ActivityPreWarmCollectItemData extends ActivityData_1.ActivityExData {
     GetPreviewReward() {
         var e = ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe);
         if (e) {
-            e = ModelManager_1.ModelManager.QuestNewModel?.GetQuestConfig(e.QuestId)?.RewardId;
+            e = ModelManager_1.ModelManager.QuestNewModel?.GetQuestConfig(e.QuestId)
+                ?.RewardId;
             if (e) {
-                e = ConfigManager_1.ConfigManager.RewardConfig?.GetDropPackage(e)?.DropPreview;
+                e = ConfigManager_1.ConfigManager.RewardConfig?.GetDropPackage(e)
+                    ?.DropPreview;
                 if (e) {
                     var t, r, a = [];
                     for ([t, r] of e) {
@@ -38,38 +40,48 @@ class ActivityPreWarmCollectItemData extends ActivityData_1.ActivityExData {
         }
     }
     GetTitleNumIconPath() {
-        return ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(ActivityPreWarmDefine_1.titleNumIcons[this.xe])
+        return ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(ActivityPreWarmDefine_1
+            .titleNumIcons[this.xe])
     }
     GetTitle() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.Title
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
+            ?.Title
     }
     GetDesc() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.Desc
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
+            ?.Desc
     }
     GetIconPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.IconPath
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
+            ?.IconPath
     }
     GetShadowIconPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.ShadowIconPath
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
+            ?.ShadowIconPath
     }
     GetBgPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.BgPath
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
+            ?.BgPath
     }
     GetQuestId() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.QuestId
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
+            ?.QuestId
     }
     GetQuestState() {
         var e = ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe);
         if (e) return ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(e.QuestId)
     }
     GetItemIconPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.ItemIconPath
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
+            ?.ItemIconPath
     }
     GetShadowItemIconPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.ShadowItemIconPath
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
+            ?.ShadowItemIconPath
     }
     TNe() {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId).BeginOpenTime,
+        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId)
+            .BeginOpenTime,
             e = new Date(e * TimeUtil_1.TimeUtil.InverseMillisecond),
             e = (e.setHours(TimeUtil_1.TimeUtil.CrossDayHour), e.getTime() * TimeUtil_1.TimeUtil.Millisecond);
         return e + this.GetOpenDay() * TimeUtil_1.TimeUtil.OneDaySeconds
@@ -81,14 +93,17 @@ class ActivityPreWarmCollectItemData extends ActivityData_1.ActivityExData {
             IsUnlock: !0
         } : (t = Math.max(t - e, 1), {
             IsUnlock: !1,
-            CdTime: TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(t).CountDownText ?? ""
+            CdTime: TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(t)
+                .CountDownText ?? ""
         })
     }
     GetOpenDay() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.OpenDay ?? 0
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
+            ?.OpenDay ?? 0
     }
     GetParsingMatPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.ParsingMatPath
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
+            ?.ParsingMatPath
     }
 }
 exports.ActivityPreWarmCollectItemData = ActivityPreWarmCollectItemData;

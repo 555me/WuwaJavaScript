@@ -14,13 +14,16 @@ class ViewHotKeyHandleFactory {
     static CreateViewHotKeyHandle(e, t) {
         return new(this.CJa.get(t) ?? ViewHotKeyHandle_1.ViewHotKeyHandle)(e)
     }
-}(exports.ViewHotKeyHandleFactory = ViewHotKeyHandleFactory).CJa = new Map([
+}(exports.ViewHotKeyHandleFactory = ViewHotKeyHandleFactory)
+.CJa = new Map([
     ["ViewHotKeyHandle", ViewHotKeyHandle_1.ViewHotKeyHandle],
     ["ViewHotKeyHandleRoulette", ViewHotKeyHandleRoulette_1.ViewHotKeyHandleRoulette],
     ["ViewHotKeyHandleFunctionMenu", ViewHotKeyHandleFunctionMenu_1.ViewHotKeyHandleFunctionMenu],
     ["ViewHotKeyHandleMapView", ViewHotKeyHandleMapView_1.ViewHotKeyHandleMapView],
     ["ViewHotKeyHandleRoleRootView", ViewHotKeyHandleRoleRootView_1.ViewHotKeyHandleRoleRootView],
-    ["ViewHotKeyHandleTrapDefenseRoulette", ViewHotKeyHandleTrapDefenseRoulette_1.ViewHotKeyHandleTrapDefenseRoulette],
+    ["ViewHotKeyHandleTrapDefenseRoulette", ViewHotKeyHandleTrapDefenseRoulette_1
+        .ViewHotKeyHandleTrapDefenseRoulette
+    ],
     ["ViewHotKeyHandleBackpackView", ViewHotKeyHandleBackpackView_1.ViewHotKeyHandleBackpackView],
     ["ViewHotKeyHandleQuestView", ViewHotKeyHandleQuestView_1.ViewHotKeyHandleQuestView]
 ]);

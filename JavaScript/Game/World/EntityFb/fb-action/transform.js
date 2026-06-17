@@ -12,22 +12,27 @@ class Transform {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsTransform(t, s) {
-        return (s || new Transform).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new Transform)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTransform(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new Transform).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new Transform)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     pos(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
-        return s ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     rot(t) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     scale(t) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     folded() {
         var t = this.bb.__offset(this.bb_pos, 10);

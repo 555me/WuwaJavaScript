@@ -13,7 +13,8 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
 class LevelEventExitMovieMode extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, i) {
         var o = {
-            BlendTime: e.BorderAnimDuration ?? CommonParamById_1.configCommonParamById.GetIntConfig("ExitMovieModeTimeThreshold") ?? 1,
+            BlendTime: e.BorderAnimDuration ?? CommonParamById_1.configCommonParamById.GetIntConfig(
+                "ExitMovieModeTimeThreshold") ?? 1,
             BlackFadeInTime: e.FadeOutMaskConfig?.TransitionTime
         };
         this.$1f(o, e.DurationType)
@@ -22,13 +23,16 @@ class LevelEventExitMovieMode extends LevelGeneralBase_1.LevelEventBase {
         const o = new CustomPromise_1.CustomPromise;
         ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(e, e => {
             o.SetResult()
-        }), i && ("BorderAnimFinished" === i.Type ? await o.Promise : "FixedTime" === i.Type && await TimerSystem_1.GameplayTimerSystem.Wait(i.Duration * TimeUtil_1.TimeUtil.InverseMillisecond)), this.FinishExecute(!0)
+        }), i && ("BorderAnimFinished" === i.Type ? await o.Promise : "FixedTime" === i.Type &&
+            await TimerSystem_1.GameplayTimerSystem.Wait(i.Duration * TimeUtil_1.TimeUtil
+                .InverseMillisecond)), this.FinishExecute(!0)
     }
     ExecuteInGm(e, i) {
         this.FinishExecute(!0)
     }
     OnUpdateGuarantee() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemGuaranteeAction, this.Type, this.BaseContext, {
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemGuaranteeAction, this.Type, this
+        .BaseContext, {
             Name: "ActionExitMovieMode"
         })
     }

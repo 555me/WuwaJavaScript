@@ -13,7 +13,8 @@ class SpringManorBrochureCompletedView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lqe = void 0, this.Mne = 0, this.MNg = 0, this.Yyg = () => {
             var e;
-            this.MNg <= 0 || (e = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBookItemById(this.MNg)) && 0 < e.TeleportEntityId && this.w4g(this.MNg)
+            this.MNg <= 0 || (e = ConfigManager_1.ConfigManager.SpringManorConfig
+                ?.GetSpringManorBookItemById(this.MNg)) && 0 < e.TeleportEntityId && this.w4g(this.MNg)
         }, this.WAg = () => {
             UiManager_1.UiManager.OpenView("Spring26BrochureView"), this.CloseMe()
         }
@@ -42,10 +43,19 @@ class SpringManorBrochureCompletedView extends UiViewBase_1.UiViewBase {
     }
     Qyg() {
         var e, i = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBookItemById(this.Mne);
-        i && (this.GetText(1)?.ShowTextNew(i.DescriptionTitle), this.GetText(3)?.ShowTextNew(i.DescriptionText), this.MNg = 0, (e = ModelManager_1.ModelManager.SpringManorModel?.ActivityData) && (this.MNg = e.GetNextLockBookItemId(this.Mne)), this.GetButton(5)?.RootUIComp?.SetUIActive(0 < this.MNg), this.SetTextureByPath(i.ScreenIconDonePath, this.GetTexture(2)), this.lqe?.SetTitle(i.DescriptionTitle))
+        i && (this.GetText(1)
+            ?.ShowTextNew(i.DescriptionTitle), this.GetText(3)
+            ?.ShowTextNew(i.DescriptionText), this.MNg = 0, (e = ModelManager_1.ModelManager
+                .SpringManorModel?.ActivityData) && (this.MNg = e.GetNextLockBookItemId(this.Mne)), this
+            .GetButton(5)
+            ?.RootUIComp?.SetUIActive(0 < this.MNg), this.SetTextureByPath(i.ScreenIconDonePath, this
+                .GetTexture(2)), this.lqe?.SetTitle(i.DescriptionTitle))
     }
     async w4g(e) {
-        await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("None", "SpringManorBrochureCompletedView"), await ModelManager_1.ModelManager.SpringManorModel?.TeleportPlayerToEntity(e), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "SpringManorBrochureCompletedView"), UiManager_1.UiManager.ResetToBattleView()
+        await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("None",
+                "SpringManorBrochureCompletedView"), await ModelManager_1.ModelManager.SpringManorModel
+            ?.TeleportPlayerToEntity(e), BlackScreenController_1.BlackScreenController.RemoveBlackScreen(
+                "Close", "SpringManorBrochureCompletedView"), UiManager_1.UiManager.ResetToBattleView()
     }
 }
 exports.SpringManorBrochureCompletedView = SpringManorBrochureCompletedView;

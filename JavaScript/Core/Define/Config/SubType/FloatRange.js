@@ -16,7 +16,8 @@ class FloatRange {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsFloatRange(t, s) {
-        return (s || new FloatRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new FloatRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     min() {
         var t = this.J7.__offset(this.z7, 4);

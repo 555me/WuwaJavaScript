@@ -14,7 +14,8 @@ class FbSkillBlackboardVector {
         return this.ubh || (this.ubh = !0, this.dbh = this.FbDataInternal.key()), this.dbh
     }
     get Value() {
-        return this.kmh || (this.kmh = !0, this.Gmh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.value())), this.Gmh
+        return this.kmh || (this.kmh = !0, this.Gmh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .value())), this.Gmh
     }
 }
 exports.FbSkillBlackboardVector = FbSkillBlackboardVector;

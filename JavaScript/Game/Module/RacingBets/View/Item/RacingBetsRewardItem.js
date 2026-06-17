@@ -29,15 +29,27 @@ class RacingBetsRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeShowAsyncImplement() {
-        this.TTc = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, await this.TTc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.TTc = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, await this.TTc
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     Refresh(t, e, i) {
         this.$Tt = t;
-        t = this.$Tt.GetRewardList(), 0 < t.length && this.TTc.Refresh(t[0]), this.GetText(1).ShowTextNew(this.$Tt.GetRewardName()), this.GetText(2).SetText(this.$Tt.GetProgressText()), t = this.$Tt.GetTaskStatus();
-        this._Oe(t), this.GetText(7).ShowTextNew("Dango_CurrencyPage_Status_1"), this.GetText(5).ShowTextNew("Dango_CurrencyPage_Status_2"), this.GetText(8).ShowTextNew("Dango_CurrencyPage_Status_3")
+        t = this.$Tt.GetRewardList(), 0 < t.length && this.TTc.Refresh(t[0]), this.GetText(1)
+            .ShowTextNew(this.$Tt.GetRewardName()), this.GetText(2)
+            .SetText(this.$Tt.GetProgressText()), t = this.$Tt.GetTaskStatus();
+        this._Oe(t), this.GetText(7)
+            .ShowTextNew("Dango_CurrencyPage_Status_1"), this.GetText(5)
+            .ShowTextNew("Dango_CurrencyPage_Status_2"), this.GetText(8)
+            .ShowTextNew("Dango_CurrencyPage_Status_3")
     }
     _Oe(t) {
-        this.GetButton(4).RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish), this.GetButton(3).RootUIComp.SetUIActive(!1), this.GetText(5).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Undone), this.GetSprite(6).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Received), this.GetItem(9).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish)
+        this.GetButton(4)
+            .RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish), this.GetButton(3)
+            .RootUIComp.SetUIActive(!1), this.GetText(5)
+            .SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Undone), this.GetSprite(6)
+            .SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Received), this.GetItem(9)
+            .SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish)
     }
     BindClickGetButtonCallBack(t) {
         this.Itp = t

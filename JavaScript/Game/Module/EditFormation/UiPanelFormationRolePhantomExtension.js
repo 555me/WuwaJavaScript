@@ -9,9 +9,12 @@ const UE = require("ue"),
     TowerDefenceDefine_1 = require("../TowerDefence/TowerDefenceDefine");
 class UiPanelFormationRolePhantomExtension extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.PlayerId = TowerDefenceDefine_1.DEFAULT_ID, this.RoleCfgId = TowerDefenceDefine_1.DEFAULT_ID, this.mzt = void 0, this.nsa = void 0, this.ssa = void 0, this.xua = void 0, this.Pua = !1, this.eTt = () => {
-            TowerDefenceController_1.TowerDefenseController.TryOpenPhantomViewByPlayerIdAndRoleId(this.PlayerId, this.RoleCfgId)
-        }, this.mzt = e
+        super(), this.PlayerId = TowerDefenceDefine_1.DEFAULT_ID, this.RoleCfgId = TowerDefenceDefine_1
+            .DEFAULT_ID, this.mzt = void 0, this.nsa = void 0, this.ssa = void 0, this.xua = void 0, this
+            .Pua = !1, this.eTt = () => {
+                TowerDefenceController_1.TowerDefenseController.TryOpenPhantomViewByPlayerIdAndRoleId(this
+                    .PlayerId, this.RoleCfgId)
+            }, this.mzt = e
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,27 +29,38 @@ class UiPanelFormationRolePhantomExtension extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeDestroy() {
-        this.PlayerId = TowerDefenceDefine_1.DEFAULT_ID, this.RoleCfgId = TowerDefenceDefine_1.DEFAULT_ID, this.nsa?.StopCurrentSequence(), this.nsa = void 0, this.Pua = !1, this.ssa?.StopCurrentSequence(), this.ssa = void 0, this.xua = void 0
+        this.PlayerId = TowerDefenceDefine_1.DEFAULT_ID, this.RoleCfgId = TowerDefenceDefine_1.DEFAULT_ID, this
+            .nsa?.StopCurrentSequence(), this.nsa = void 0, this.Pua = !1, this.ssa?.StopCurrentSequence(), this
+            .ssa = void 0, this.xua = void 0
     }
     OnStart() {
-        this.nsa = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(19)), this.ssa = new LevelSequencePlayer_1.LevelSequencePlayer(this.mzt)
+        this.nsa = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(19)), this.ssa =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.mzt)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        var i = this.GetButton(20)?.GetRootComponent();
+        var i = this.GetButton(20)
+            ?.GetRootComponent();
         if (void 0 !== i) return [i, i]
     }
     SetRedDotActive(e) {
-        this.GetItem(21).SetUIActive(e)
+        this.GetItem(21)
+            .SetUIActive(e)
     }
     SetIcon(e, i = !0) {
         var t = this.GetSprite(22),
             s = this.GetSprite(23),
             o = this.GetTexture(24),
-            n = (this.GetButton(20).IsSelfInteractive = i, e !== this.xua);
-        (this.xua = e) ? (t.SetUIActive(!1), s.SetUIActive(!1), o.SetUIActive(!0), this.SetTextureByPath(e, this.GetTexture(24)), n && (i || (this.nsa.StopCurrentSequence(), this.Pua = !1), this.ssa.PlayLevelSequenceByName("VisionIn"))) : (t.SetUIActive(i), s.SetUIActive(!i), o.SetUIActive(!1), i ? n && this.ssa.PlayLevelSequenceByName("VisionOut") : this.Pua || (this.Pua = !0, this.nsa.PlayLevelSequenceByName("Loop")))
+            n = (this.GetButton(20)
+                .IsSelfInteractive = i, e !== this.xua);
+        (this.xua = e) ? (t.SetUIActive(!1), s.SetUIActive(!1), o.SetUIActive(!0), this.SetTextureByPath(e, this
+            .GetTexture(24)), n && (i || (this.nsa.StopCurrentSequence(), this.Pua = !1), this.ssa
+            .PlayLevelSequenceByName("VisionIn"))) : (t.SetUIActive(i), s.SetUIActive(!i), o.SetUIActive(!1),
+            i ? n && this.ssa.PlayLevelSequenceByName("VisionOut") : this.Pua || (this.Pua = !0, this.nsa
+                .PlayLevelSequenceByName("Loop")))
     }
     SetRelativeUiActive(e) {
-        this.GetItem(19).SetUIActive(e)
+        this.GetItem(19)
+            .SetUIActive(e)
     }
 }
 exports.UiPanelFormationRolePhantomExtension = UiPanelFormationRolePhantomExtension;

@@ -18,7 +18,9 @@ exports.stateResolver = {
 };
 class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.RoleTrialTaskList = [], this.RoleIdList = [], this.RoleTrialIdList = [], this.RoleBeginEndTimeMap = new Map, this.TrialToIdMap = new Map, this.Z2e = new Map, this.Wnp = new Map, this.CurrentRoleId = 0, this.eFe = 0
+        super(...arguments), this.RoleTrialTaskList = [], this.RoleIdList = [], this.RoleTrialIdList = [], this
+            .RoleBeginEndTimeMap = new Map, this.TrialToIdMap = new Map, this.Z2e = new Map, this.Wnp = new Map,
+            this.CurrentRoleId = 0, this.eFe = 0
     }
     SetRoleTrialState(t) {
         this.eFe = t
@@ -30,9 +32,13 @@ class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
         return 3 === this.eFe
     }
     PhraseEx(t) {
-        this.CheckIfInShowTime() && !ActivityRoleTrialController_1.ActivityRoleTrialController.CurrentActivityIdList.includes(t.s5n) && ActivityRoleTrialController_1.ActivityRoleTrialController.CurrentActivityIdList.push(t.s5n), this.RoleIdList.length = 0, this.RoleTrialIdList.length = 0;
+        this.CheckIfInShowTime() && !ActivityRoleTrialController_1.ActivityRoleTrialController
+            .CurrentActivityIdList.includes(t.s5n) && ActivityRoleTrialController_1.ActivityRoleTrialController
+            .CurrentActivityIdList.push(t.s5n), this.RoleIdList.length = 0, this.RoleTrialIdList.length = 0;
         var e = t.Vps;
-        e && (this.RoleTrialTaskList = e.Rps, this.RefreshExData(), this.RefreshIsNewMap(), ActivityManager_1.ActivityManager.GetActivityController(t.h5n)?.TryRefreshIsNewMap(this))
+        e && (this.RoleTrialTaskList = e.Rps, this.RefreshExData(), this.RefreshIsNewMap(), ActivityManager_1
+            .ActivityManager.GetActivityController(t.h5n)
+            ?.TryRefreshIsNewMap(this))
     }
     RefreshExData() {
         this.RoleIdList.length = 0, this.RoleTrialIdList.length = 0;
@@ -40,8 +46,10 @@ class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
         for (const o of this.RoleTrialTaskList) {
             var e, i = exports.stateResolver[o.Lps],
                 r = ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialInfoConfigByRoleId(o.Q6n),
-                i = (this.TrialToIdMap.set(r.TrialRoleId, o.Q6n), this.Z2e.set(o.Q6n, i), MathUtils_1.MathUtils.LongToNumber(o.Pps));
-            (!i || (e = MathUtils_1.MathUtils.LongToNumber(o.Ups), this.RoleBeginEndTimeMap.set(o.Q6n, [i, e]), i <= t && t < e)) && (this.RoleIdList.push(o.Q6n), this.RoleTrialIdList.push(r.TrialRoleId))
+                i = (this.TrialToIdMap.set(r.TrialRoleId, o.Q6n), this.Z2e.set(o.Q6n, i), MathUtils_1.MathUtils
+                    .LongToNumber(o.Pps));
+            (!i || (e = MathUtils_1.MathUtils.LongToNumber(o.Ups), this.RoleBeginEndTimeMap.set(o.Q6n, [i, e]),
+                i <= t && t < e)) && (this.RoleIdList.push(o.Q6n), this.RoleTrialIdList.push(r.TrialRoleId))
         }
     }
     GetRewardStateByRoleId(t) {
@@ -51,7 +59,8 @@ class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
         this.Z2e.set(t, e)
     }
     GetInstanceIdByRoleId(t) {
-        return ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialInfoConfigByRoleId(t)?.InstanceId
+        return ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialInfoConfigByRoleId(t)
+            ?.InstanceId
     }
     GetRewardDataByRoleId(t) {
         var e = ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialInfoConfigByRoleId(t);
@@ -75,11 +84,14 @@ class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
         return this.Wnp.get(t) ?? !1
     }
     RefreshIsNewMap() {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTrialRemindMap, void 0);
+        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RoleTrialRemindMap, void 0);
         for (const o of this.RoleTrialTaskList) {
             var e, i = o.Q6n,
                 r = this.RoleBeginEndTimeMap.get(i);
-            r ? (e = TimeUtil_1.TimeUtil.GetServerTime()) < r[0] || e >= r[1] ? this.Wnp.set(i, !1) : (e = t?.get(this.Id)?.get(i), this.Wnp.set(i, !(e && e >= r[0]))) : this.Wnp.set(i, !1)
+            r ? (e = TimeUtil_1.TimeUtil.GetServerTime()) < r[0] || e >= r[1] ? this.Wnp.set(i, !1) : (e = t
+                ?.get(this.Id)
+                ?.get(i), this.Wnp.set(i, !(e && e >= r[0]))) : this.Wnp.set(i, !1)
         }
     }
     GetConfigByRoleAndInstance(t, e) {
@@ -107,9 +119,13 @@ class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
         return !0
     }
     SaveRemindTime(t) {
-        let e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTrialRemindMap, void 0),
-            i = (e = e || new Map).get(this.Id);
-        i || (i = new Map, e.set(this.Id, i)), i.set(t, TimeUtil_1.TimeUtil.GetServerTime()), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTrialRemindMap, e), this.Wnp.set(t, !1)
+        let e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .RoleTrialRemindMap, void 0),
+            i = (e = e || new Map)
+            .get(this.Id);
+        i || (i = new Map, e.set(this.Id, i)), i.set(t, TimeUtil_1.TimeUtil.GetServerTime()), LocalStorage_1
+            .LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTrialRemindMap, e), this.Wnp
+            .set(t, !1)
     }
 }
 exports.ActivityRoleTrialData = ActivityRoleTrialData;

@@ -7,7 +7,8 @@ class BlackScreenViewData {
         this.ac = 0, this.x0t = new Map
     }
     w0t(e) {
-        this.x0t.get(e)?.()
+        this.x0t.get(e)
+            ?.()
     }
     RegisterStateDelegate(e, t) {
         this.x0t.set(e, t)

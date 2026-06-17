@@ -8,7 +8,9 @@ class HonamiStoryDiscardComponent extends HonamiStoryComponentBase_1.HonamiStory
         this.Logic && this.Logic.Discard()
     }
     OnRefreshSelfHotKeyState(t) {
-        !this.Logic || !this.Logic.IsInGame() || !t.HasGamepadControlMouse() || t.IsNavigationMousePositionDragging() || !(t = this.Logic.GetCurItem()) || 2 === t.GetBackpackType() ? this.SetVisibleMode(2, !1) : this.SetVisibleMode(2, !0)
+        !this.Logic || !this.Logic.IsInGame() || !t.HasGamepadControlMouse() || t
+            .IsNavigationMousePositionDragging() || !(t = this.Logic.GetCurItem()) || 2 === t
+        .GetBackpackType() ? this.SetVisibleMode(2, !1) : this.SetVisibleMode(2, !0)
     }
 }
 exports.HonamiStoryDiscardComponent = HonamiStoryDiscardComponent;

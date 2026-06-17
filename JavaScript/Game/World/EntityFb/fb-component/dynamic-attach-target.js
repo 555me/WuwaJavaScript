@@ -11,10 +11,12 @@ class DynamicAttachTarget {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsDynamicAttachTarget(t, a) {
-        return (a || new DynamicAttachTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new DynamicAttachTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDynamicAttachTarget(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new DynamicAttachTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new DynamicAttachTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class DynamicAttachTarget {
         return t.endObject()
     }
     static createDynamicAttachTarget(t, a) {
-        return DynamicAttachTarget.startDynamicAttachTarget(t), DynamicAttachTarget.addType(t, a), DynamicAttachTarget.endDynamicAttachTarget(t)
+        return DynamicAttachTarget.startDynamicAttachTarget(t), DynamicAttachTarget.addType(t, a),
+            DynamicAttachTarget.endDynamicAttachTarget(t)
     }
 }
 exports.DynamicAttachTarget = DynamicAttachTarget;

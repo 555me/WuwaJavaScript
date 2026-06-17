@@ -70,7 +70,13 @@ function unionListToUnionTriggerShape(e, r, i) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.ActorCollisionTriggerShape = 1] = "ActorCollisionTriggerShape", e[e.ActorRefVolume = 2] = "ActorRefVolume", e[e.BoxTriggerShape = 3] = "BoxTriggerShape", e[e.CombinationTriggerShape = 4] = "CombinationTriggerShape", e[e.ConeTriggerShape = 5] = "ConeTriggerShape", e[e.CylinderTriggerShape = 6] = "CylinderTriggerShape", e[e.HollowCylinderTriggerShape = 7] = "HollowCylinderTriggerShape", e[e.HollowSphereTriggerShape = 8] = "HollowSphereTriggerShape", e[e.SphereTriggerShape = 9] = "SphereTriggerShape", e[e.VolumeTriggerShape = 10] = "VolumeTriggerShape"
-}(UnionTriggerShape = exports.UnionTriggerShape || (exports.UnionTriggerShape = {})), exports.unionToUnionTriggerShape = unionToUnionTriggerShape, exports.unionListToUnionTriggerShape = unionListToUnionTriggerShape;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.ActorCollisionTriggerShape = 1] = "ActorCollisionTriggerShape", e[e.ActorRefVolume =
+        2] = "ActorRefVolume", e[e.BoxTriggerShape = 3] = "BoxTriggerShape", e[e.CombinationTriggerShape = 4] =
+        "CombinationTriggerShape", e[e.ConeTriggerShape = 5] = "ConeTriggerShape", e[e.CylinderTriggerShape = 6] =
+        "CylinderTriggerShape", e[e.HollowCylinderTriggerShape = 7] = "HollowCylinderTriggerShape", e[e
+            .HollowSphereTriggerShape = 8] = "HollowSphereTriggerShape", e[e.SphereTriggerShape = 9] =
+        "SphereTriggerShape", e[e.VolumeTriggerShape = 10] = "VolumeTriggerShape"
+}(UnionTriggerShape = exports.UnionTriggerShape || (exports.UnionTriggerShape = {})), exports.unionToUnionTriggerShape =
+    unionToUnionTriggerShape, exports.unionListToUnionTriggerShape = unionListToUnionTriggerShape;
 //# sourceMappingURL=union-trigger-shape.js.map

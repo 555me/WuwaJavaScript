@@ -14,13 +14,19 @@ class InstanceDungeonEntranceFlowNormal extends InstanceDungeonEntranceFlowBase_
         this.AddStep(() => {
             var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId;
             let n = void 0;
-            n = new(9e3 === e ? SolarSpeedInstanceDungeonViewModel_1.SolarSpeedInstanceDungeonViewModel : BaseInstanceDungeonViewModel_1.BaseInstanceDungeonViewModel), UiManager_1.UiManager.OpenView("InstanceDungeonEntranceView", n)
+            n = new(9e3 === e ? SolarSpeedInstanceDungeonViewModel_1
+                .SolarSpeedInstanceDungeonViewModel : BaseInstanceDungeonViewModel_1
+                .BaseInstanceDungeonViewModel), UiManager_1.UiManager.OpenView(
+                "InstanceDungeonEntranceView", n)
         }), this.AddStep(() => {
-            EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0, !1)
+            EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(
+                ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, !1, !0, !1)
         }), this.AddStep(() => {
-            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeon().then(e => {
-                EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(), e ? this.Reset() : this.RevertStep()
-            }, () => {})
+            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeon()
+                .then(e => {
+                    EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(),
+                        e ? this.Reset() : this.RevertStep()
+                }, () => {})
         })
     }
 }

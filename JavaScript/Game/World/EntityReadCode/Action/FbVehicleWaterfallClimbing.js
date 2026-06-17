@@ -14,7 +14,8 @@ class FbVehicleWaterfallClimbing {
         return this.kuh || (this.kuh = !0, this.Guh = this.FbDataInternal.splineEntityId()), this.Guh
     }
     get ChangeGravity() {
-        return this.fX_ || (this.fX_ = !0, this.gX_ = FbVehicleWaterfallClimbGravityConfig_1.FbVehicleWaterfallClimbGravityConfig.Create(this.FbDataInternal.changeGravity())), this.gX_
+        return this.fX_ || (this.fX_ = !0, this.gX_ = FbVehicleWaterfallClimbGravityConfig_1
+            .FbVehicleWaterfallClimbGravityConfig.Create(this.FbDataInternal.changeGravity())), this.gX_
     }
 }
 exports.FbVehicleWaterfallClimbing = FbVehicleWaterfallClimbing;

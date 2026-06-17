@@ -15,12 +15,21 @@ class SequenceNode extends LogicNodeBase_1.LogicNodeBase {
     OnNodeActive() {
         super.OnNodeActive();
         var e = this.Config;
-        e && e.PerformanceSetting?.EnableOptimize && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangePerformanceLimitMode, !0, !1), "Role" === this.Config.BudgetCameraType && ((e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) ? (e = e.Entity.GetComponent(1)?.Owner)?.IsValid() ? GameBudgetController_1.GameBudgetController.SetCenterRole(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 24, "SetRoleAsCameraToGameBudget: Current entity's actor is not valid!") : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 24, "SetRoleAsCameraToGameBudget: ModelManager.FormationModel!.GetCurrentEntity is undefined!"))
+        e && e.PerformanceSetting?.EnableOptimize && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .ChangePerformanceLimitMode, !0, !1), "Role" === this.Config.BudgetCameraType && ((e =
+                ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) ? (e = e.Entity.GetComponent(1)
+                ?.Owner)
+            ?.IsValid() ? GameBudgetController_1.GameBudgetController.SetCenterRole(e) : Log_1.Log
+            .CheckError() && Log_1.Log.Error("Event", 24,
+                "SetRoleAsCameraToGameBudget: Current entity's actor is not valid!") : Log_1.Log
+            .CheckError() && Log_1.Log.Error("Event", 24,
+                "SetRoleAsCameraToGameBudget: ModelManager.FormationModel!.GetCurrentEntity is undefined!"))
     }
     OnNodeDeActive(e) {
         super.OnNodeDeActive(e);
         e = this.Config;
-        e && e.PerformanceSetting?.EnableOptimize && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangePerformanceLimitMode, !1, !1)
+        e && e.PerformanceSetting?.EnableOptimize && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .ChangePerformanceLimitMode, !1, !1)
     }
 }
 exports.SequenceNode = SequenceNode;

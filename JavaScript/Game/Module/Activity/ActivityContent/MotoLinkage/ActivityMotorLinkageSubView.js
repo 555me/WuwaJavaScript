@@ -21,28 +21,34 @@ const UE = require("ue"),
     RESET_TIME_MS = 2e3;
 class ActivityMotorLinkageSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.t4f = void 0, this.ActivityBaseData = void 0, this.Het = [], this.Q9f = void 0, this.K9f = void 0, this.ERf = e => {
-            e === this.ActivityBaseData?.Id && this.OnRefreshView()
-        }, this.UOe = () => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewState, !1, 0), this.ActivityBaseData?.ReadSkipRedDot()
-        }, this.Fr = e => {
-            UiManager_1.UiManager.OpenView("MotoLinkageRewardView", e), this.HHf(), this.ActivityBaseData?.SetCanSubViewPlayShowView(!0)
-        }, this.D6f = e => {
-            const r = this.e4f(e);
-            this.Q9f || (this.Q9f = [], this.Q9f.fill(!0, 0, roleAnimNameDefine.length)), this.X9f();
-            let n = !0;
-            for (const t of this.Q9f)
-                if (!t) {
-                    n = !1;
-                    break
-                } roleAnimNameDefine.forEach((e, t) => {
-                var i = r === t,
-                    s = (i && (this.GetItem(fxDefineList[t])?.SetUIActive(!0), this.GetItem(fxDefineList[t])?.SetAlpha(1)), this.Q9f[t]);
-                s === i && !n || (this.Q9f[t] = i, this.LevelSequencePlayer?.StopSequenceByKey(e[i ? 0 : 1]), this.LevelSequencePlayer?.PlaySequencePurely(e[i ? 1 : 0]))
-            })
-        }, this.Y9f = () => {
-            this.X9f(), this.z9f()
-        }
+        super(...arguments), this.t4f = void 0, this.ActivityBaseData = void 0, this.Het = [], this.Q9f =
+            void 0, this.K9f = void 0, this.ERf = e => {
+                e === this.ActivityBaseData?.Id && this.OnRefreshView()
+            }, this.UOe = () => {
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewState, !1, 0), this
+                    .ActivityBaseData?.ReadSkipRedDot()
+            }, this.Fr = e => {
+                UiManager_1.UiManager.OpenView("MotoLinkageRewardView", e), this.HHf(), this.ActivityBaseData
+                    ?.SetCanSubViewPlayShowView(!0)
+            }, this.D6f = e => {
+                const r = this.e4f(e);
+                this.Q9f || (this.Q9f = [], this.Q9f.fill(!0, 0, roleAnimNameDefine.length)), this.X9f();
+                let n = !0;
+                for (const t of this.Q9f)
+                    if (!t) {
+                        n = !1;
+                        break
+                    } roleAnimNameDefine.forEach((e, t) => {
+                    var i = r === t,
+                        s = (i && (this.GetItem(fxDefineList[t])
+                            ?.SetUIActive(!0), this.GetItem(fxDefineList[t])
+                            ?.SetAlpha(1)), this.Q9f[t]);
+                    s === i && !n || (this.Q9f[t] = i, this.LevelSequencePlayer?.StopSequenceByKey(e[i ?
+                        0 : 1]), this.LevelSequencePlayer?.PlaySequencePurely(e[i ? 1 : 0]))
+                })
+            }, this.Y9f = () => {
+                this.X9f(), this.z9f()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -58,7 +64,10 @@ class ActivityMotorLinkageSubView extends ActivitySubViewBase_1.ActivitySubViewB
     }
     async OnBeforeStartAsync() {
         var e = [];
-        e.push(this.CDm()), this.t4f = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.t4f?.SetData(this.ActivityBaseData), this.t4f?.SetClickFunc(this.UOe), e.push(this.t4f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e)
+        e.push(this.CDm()), this.t4f = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.t4f
+            ?.SetData(this.ActivityBaseData), this.t4f?.SetClickFunc(this.UOe), e.push(this.t4f
+                .CreateThenShowByActorAsync(this.GetItem(0)
+                    .GetOwner())), await Promise.all(e)
     }
     OnStart() {
         this.t4f?.SetBtnText("MotorLinkage_Go"), this.ActivityBaseData?.ReadRedDot()
@@ -81,12 +90,14 @@ class ActivityMotorLinkageSubView extends ActivitySubViewBase_1.ActivitySubViewB
     }
     PlaySubViewSequence(e, t) {
         let i = e;
-        "ShowView" === e && (i = this.ActivityBaseData?.CanSubViewPlayShowView() ? "ShowView02" : "ShowView01"), super.PlaySubViewSequence(i, t)
+        "ShowView" === e && (i = this.ActivityBaseData?.CanSubViewPlayShowView() ? "ShowView02" : "ShowView01"),
+            super.PlaySubViewSequence(i, t)
     }
     Nqe() {
         var e = this.ActivityBaseData.GetAllIpCurrentProgress(),
             t = this.ActivityBaseData.GetAllIpTotalProgress();
-        this.GetText(1)?.SetText(e + "/" + t)
+        this.GetText(1)
+            ?.SetText(e + "/" + t)
     }
     BNe() {
         var e = this.ActivityBaseData.HasAnyRewardCanReceive(),
@@ -98,11 +109,14 @@ class ActivityMotorLinkageSubView extends ActivitySubViewBase_1.ActivitySubViewB
             r = [];
         buttonDefineList.forEach((e, t) => {
             var i = new MotorLinkageButtonItem_1.MotorLinkageButton;
-            this.Het.push(i), i.SetIpId(s[t]), i.SetClickCallback(this.Fr), i.SetEnterCallback(this.D6f), i.SetExitCallback(this.Y9f), r.push(i.CreateThenShowByActorAsync(this.GetItem(e).GetOwner()))
+            this.Het.push(i), i.SetIpId(s[t]), i.SetClickCallback(this.Fr), i.SetEnterCallback(this
+                .D6f), i.SetExitCallback(this.Y9f), r.push(i.CreateThenShowByActorAsync(this.GetItem(e)
+                    .GetOwner()))
         }), await Promise.all(r)
     }
     OnCommonViewStateChange(e) {
-        this.LevelSequencePlayer?.StopPlayingSequence(), this.LevelSequencePlayer?.PlaySequencePurely(e ? "ShowView01" : "HideView01", !0), e && this.HHf()
+        this.LevelSequencePlayer?.StopPlayingSequence(), this.LevelSequencePlayer?.PlaySequencePurely(e ?
+            "ShowView01" : "HideView01", !0), e && this.HHf()
     }
     HHf() {
         this.X9f(), this.Sbo()
@@ -110,8 +124,10 @@ class ActivityMotorLinkageSubView extends ActivitySubViewBase_1.ActivitySubViewB
     Sbo() {
         this.Q9f && roleAnimNameDefine.forEach((e, t) => {
             var i = fxDefineList[t],
-                i = (this.GetItem(i)?.SetUIActive(!1), this.Q9f[t]);
-            i || (this.Q9f[t] = !0, this.LevelSequencePlayer?.StopSequenceByKey(e[0]), this.LevelSequencePlayer?.PlaySequencePurely(e[1]))
+                i = (this.GetItem(i)
+                    ?.SetUIActive(!1), this.Q9f[t]);
+            i || (this.Q9f[t] = !0, this.LevelSequencePlayer?.StopSequenceByKey(e[0]), this
+                .LevelSequencePlayer?.PlaySequencePurely(e[1]))
         })
     }
     X9f() {
@@ -123,7 +139,9 @@ class ActivityMotorLinkageSubView extends ActivitySubViewBase_1.ActivitySubViewB
         }, RESET_TIME_MS)
     }
     e4f(t) {
-        return ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData.GetSortedIpList().findIndex(e => e === t)
+        return ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData
+            .GetSortedIpList()
+            .findIndex(e => e === t)
     }
 }
 exports.ActivityMotorLinkageSubView = ActivityMotorLinkageSubView;

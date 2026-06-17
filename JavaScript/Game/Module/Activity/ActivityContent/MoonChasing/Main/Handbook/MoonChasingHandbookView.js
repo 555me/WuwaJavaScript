@@ -15,11 +15,12 @@ const UE = require("ue"),
     HandbookRewardPanel_1 = require("./HandbookRewardPanel");
 class MoonChasingHandbookView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.u7s = void 0, this.KTt = void 0, this.S2t = void 0, this.c7s = () => new HandbookDisplayGrid_1.HandbookDisplayGrid, this.m7s = e => {
-            this.S2t.Refresh(e)
-        }, this.OnTrackMoonHandbookUpdate = () => {
-            this.S2t.SetActive(!1), this.KTt.RefreshLayout()
-        }
+        super(...arguments), this.lqe = void 0, this.u7s = void 0, this.KTt = void 0, this.S2t = void 0, this
+            .c7s = () => new HandbookDisplayGrid_1.HandbookDisplayGrid, this.m7s = e => {
+                this.S2t.Refresh(e)
+            }, this.OnTrackMoonHandbookUpdate = () => {
+                this.S2t.SetActive(!1), this.KTt.RefreshLayout()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,22 +34,30 @@ class MoonChasingHandbookView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.u7s = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.c7s);
+        }), this.u7s = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(
+                2)
+            .GetOwner(), this.c7s);
         var e = this.GetItem(4);
-        this.KTt = new HandbookRewardPanel_1.HandbookRewardPanel, await this.KTt.CreateThenShowByActorAsync(e.GetOwner()), this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this.RootItem)
+        this.KTt = new HandbookRewardPanel_1.HandbookRewardPanel, await this.KTt.CreateThenShowByActorAsync(e
+            .GetOwner()), this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this.RootItem)
     }
     OnBeforeShow() {
-        this.v4e(), this.d7s(), this.KTt.RefreshLayout(), ActivityMoonChasingController_1.ActivityMoonChasingController.CheckIsActivityClose()
+        this.v4e(), this.d7s(), this.KTt.RefreshLayout(), ActivityMoonChasingController_1
+            .ActivityMoonChasingController.CheckIsActivityClose()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMoonHandbookUpdate, this.OnTrackMoonHandbookUpdate)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.TrackMoonHandbookUpdate, this.OnTrackMoonHandbookUpdate)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMoonHandbookUpdate, this.OnTrackMoonHandbookUpdate)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.TrackMoonHandbookUpdate, this
+                .OnTrackMoonHandbookUpdate)
     }
     d7s() {
         var e = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookUnlockCount();
-        this.GetText(3).SetText(e.toString())
+        this.GetText(3)
+            .SetText(e.toString())
     }
     v4e() {
         var e = ModelManager_1.ModelManager.MoonChasingModel.GetHandbookGridList();

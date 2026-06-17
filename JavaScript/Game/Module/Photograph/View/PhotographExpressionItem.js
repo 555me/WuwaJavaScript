@@ -11,7 +11,8 @@ const UE = require("ue"),
     UNLOCK_ALPHA = 1;
 class PhotographExpressionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.IKi = 0, this.fPi = void 0, this.TKi = void 0, this.LKi = void 0, this.gke = () => {
+        super(...arguments), this.IKi = 0, this.fPi = void 0, this.TKi = void 0, this.LKi = void 0, this.gke =
+        () => {
             var t = this.DKi();
             return t && this.TKi ? this.TKi(this) : t
         }, this.jYe = t => {
@@ -30,18 +31,30 @@ class PhotographExpressionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.gke)
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.gke)
     }
     OnBeforeDestroy() {
-        this.GetExtendToggle(0).CanExecuteChange.Unbind()
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Unbind()
     }
     Refresh(t) {
         var i, e;
-        0 !== (this.IKi = t) && (this.LKi = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoMontageConfig(t), this.LKi) && (t = this.LKi.Name, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t), t = this.DKi(), i = this.GetExtendToggle(0), t ? (i.RootUIComp.SetAlpha(UNLOCK_ALPHA), e = this.LKi.IconType, e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_PhotoMotionIcon" + e), this.SetSpriteByPath(e, this.GetSprite(1), !1)) : (i.RootUIComp.SetAlpha(LOCK_ALPHA), e = this.LKi.ConditionTipsId, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e)), this.GetText(3).SetUIActive(!t), this.GetSprite(1).SetUIActive(t), this.GetItem(4).SetUIActive(!t))
+        0 !== (this.IKi = t) && (this.LKi = ConfigManager_1.ConfigManager.PhotographConfig
+            .GetPhotoMontageConfig(t), this.LKi) && (t = this.LKi.Name, LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(2), t), t = this.DKi(), i = this.GetExtendToggle(0), t ? (i.RootUIComp
+                .SetAlpha(UNLOCK_ALPHA), e = this.LKi.IconType, e = ConfigManager_1.ConfigManager
+                .UiResourceConfig.GetResourcePath("SP_PhotoMotionIcon" + e), this.SetSpriteByPath(e, this
+                    .GetSprite(1), !1)) : (i.RootUIComp.SetAlpha(LOCK_ALPHA), e = this.LKi.ConditionTipsId,
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e)), this.GetText(3)
+            .SetUIActive(!t), this.GetSprite(1)
+            .SetUIActive(t), this.GetItem(4)
+            .SetUIActive(!t))
     }
     DKi() {
         var t;
-        return 0 === this.IKi || 0 === (t = this.LKi.UnLockConditionGroup) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(t.toString(), void 0, !0)
+        return 0 === this.IKi || 0 === (t = this.LKi.UnLockConditionGroup) || ControllerHolder_1
+            .ControllerHolder.LevelGeneralController.CheckCondition(t.toString(), void 0, !0)
     }
     BindOnSelected(t) {
         this.fPi = t

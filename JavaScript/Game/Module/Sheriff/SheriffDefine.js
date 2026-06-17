@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.sheriffCriminalIdentityTxt = exports.sheriffShopTabMenuName = exports.sheriffQuestMarkIconRecord = exports.SheriffAnomalyInfo = exports.SheriffCriminalInfo = void 0;
+        value: !0
+    }), exports.sheriffCriminalIdentityTxt = exports.sheriffShopTabMenuName = exports.sheriffQuestMarkIconRecord =
+    exports.SheriffAnomalyInfo = exports.SheriffCriminalInfo = void 0;
 const CommonDefine_1 = require("../../../Core/Define/CommonDefine"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
@@ -11,7 +12,8 @@ class SheriffCriminalInfo {
         this.ZoneId = 0, this.CriminalId = 0, this.Identity = 0, this.State = 0, this.AnomalyId = 0
     }
     UpdateByProto(t, s) {
-        s && (this.ZoneId = s), this.CriminalId = t.ki0, this.Identity = t.na0, this.State = t.Y4n, this.Identity = t.na0;
+        s && (this.ZoneId = s), this.CriminalId = t.ki0, this.Identity = t.na0, this.State = t.Y4n, this.Identity =
+            t.na0;
         s = ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(this.CriminalId);
         s && (this.AnomalyId = s.SheriffAnomalyId)
     }
@@ -19,12 +21,18 @@ class SheriffCriminalInfo {
 exports.SheriffCriminalInfo = SheriffCriminalInfo;
 class SheriffAnomalyInfo {
     constructor() {
-        this.ZoneId = 0, this.AnomalyId = 0, this.ClueIds = [], this.ProgressIds = [], this.EndingId = 0, this.EndingTime = 0, this.Progress = 0, this.State = 0, this.IsActivated = !1, this.CriminalId = 0, this.IsUnlocked = !1, this.MarkId = 0
+        this.ZoneId = 0, this.AnomalyId = 0, this.ClueIds = [], this.ProgressIds = [], this.EndingId = 0, this
+            .EndingTime = 0, this.Progress = 0, this.State = 0, this.IsActivated = !1, this.CriminalId = 0, this
+            .IsUnlocked = !1, this.MarkId = 0
     }
     UpdateByProto(t, s) {
-        s && (this.ZoneId = s), this.AnomalyId = t.qi0, this.ClueIds = t.Gi0 ? [...t.Gi0] : this.ClueIds, t.Oi0 && this.DoProgressIdLogic(t.Oi0), this.Progress = this.yI0(), this.EndingId = t.ax1, this.EndingTime = MathUtils_1.MathUtils.LongToNumber(t.i4m) / CommonDefine_1.MILLIONSECOND_PER_SECOND, this.IsActivated = t.wp0;
+        s && (this.ZoneId = s), this.AnomalyId = t.qi0, this.ClueIds = t.Gi0 ? [...t.Gi0] : this.ClueIds, t.Oi0 &&
+            this.DoProgressIdLogic(t.Oi0), this.Progress = this.yI0(), this.EndingId = t.ax1, this.EndingTime =
+            MathUtils_1.MathUtils.LongToNumber(t.i4m) / CommonDefine_1.MILLIONSECOND_PER_SECOND, this.IsActivated =
+            t.wp0;
         s = ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(this.AnomalyId);
-        this.CriminalId = s?.CriminalId ?? 0, this.MarkId = s?.MarkId ?? 0, this.IsUnlocked = t.kZ0, this.State = this.CalAnomalyState()
+        this.CriminalId = s?.CriminalId ?? 0, this.MarkId = s?.MarkId ?? 0, this.IsUnlocked = t.kZ0, this.State =
+            this.CalAnomalyState()
     }
     DoProgressIdLogic(t) {
         this.ProgressIds.length = 0;
@@ -32,7 +40,9 @@ class SheriffAnomalyInfo {
             e = new Set;
         for (const r of t) {
             var o = ConfigManager_1.ConfigManager.SheriffConfig.GetProgressConfigById(r);
-            0 !== o.GroupId ? (!i.has(o.GroupId) || i.get(o.GroupId)[1] < o.GroupPriority) && i.set(o.GroupId, [r, o.GroupPriority]) : e.add(r)
+            0 !== o.GroupId ? (!i.has(o.GroupId) || i.get(o.GroupId)[1] < o.GroupPriority) && i.set(o.GroupId, [r, o
+                .GroupPriority
+            ]) : e.add(r)
         }
         for ([, [s]] of i) e.add(s);
         for (const a of t) e.has(a) && this.ProgressIds.push(a)
@@ -55,7 +65,8 @@ class SheriffAnomalyInfo {
             if (ModelManager_1.ModelManager.MapModel.IsTeleportLocked(i)) {
                 s = !0;
                 break
-            } return !this.IsActivated && s ? 1 : 0 === this.Progress ? 2 : (t = ModelManager_1.ModelManager.SheriffModel.GetCriminalInfo(this.CriminalId)) && 1 <= t.State ? 4 : 3
+            } return !this.IsActivated && s ? 1 : 0 === this.Progress ? 2 : (t = ModelManager_1.ModelManager
+            .SheriffModel.GetCriminalInfo(this.CriminalId)) && 1 <= t.State ? 4 : 3
     }
 }
 exports.SheriffAnomalyInfo = SheriffAnomalyInfo, exports.sheriffQuestMarkIconRecord = {

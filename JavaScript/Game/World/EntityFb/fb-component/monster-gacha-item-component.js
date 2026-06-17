@@ -11,10 +11,12 @@ class MonsterGachaItemComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsMonsterGachaItemComponent(t, e) {
-        return (e || new MonsterGachaItemComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new MonsterGachaItemComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMonsterGachaItemComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new MonsterGachaItemComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new MonsterGachaItemComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,9 @@ class MonsterGachaItemComponent {
     }
     monsterEntityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startMonsterGachaItemComponent(t) {
         t.startObject(4)
@@ -67,7 +71,10 @@ class MonsterGachaItemComponent {
         return t.endObject()
     }
     static createMonsterGachaItemComponent(t, e, s, n, r) {
-        return MonsterGachaItemComponent.startMonsterGachaItemComponent(t), MonsterGachaItemComponent.addDisabled(t, e), MonsterGachaItemComponent.addMaterialDataPath(t, s), MonsterGachaItemComponent.addMonsterType(t, n), MonsterGachaItemComponent.addMonsterEntityIds(t, r), MonsterGachaItemComponent.endMonsterGachaItemComponent(t)
+        return MonsterGachaItemComponent.startMonsterGachaItemComponent(t), MonsterGachaItemComponent.addDisabled(t,
+                e), MonsterGachaItemComponent.addMaterialDataPath(t, s), MonsterGachaItemComponent.addMonsterType(t,
+                n), MonsterGachaItemComponent.addMonsterEntityIds(t, r), MonsterGachaItemComponent
+            .endMonsterGachaItemComponent(t)
     }
 }
 exports.MonsterGachaItemComponent = MonsterGachaItemComponent;

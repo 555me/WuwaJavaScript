@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCustomJsonCondition = void 0;
 class FbCustomJsonCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.x_h = !1, this.FGi = void 0, this.NAh = !1, this.VAh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.x_h = !1, this.FGi = void 0, this.NAh = !1,
+            this.VAh = void 0
     }
     static Create(t) {
         if (t) return new FbCustomJsonCondition(t)

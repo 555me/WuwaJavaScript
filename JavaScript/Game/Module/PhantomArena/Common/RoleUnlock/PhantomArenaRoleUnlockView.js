@@ -14,11 +14,13 @@ const UE = require("ue"),
     PhantomArenaController_1 = require("../../PhantomArenaController");
 class PhantomArenaRoleUnlockView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CardRoleId = 0, this.IsWaitingChange = !1, this.RoleTexture = void 0, this.Vnu = void 0, this.AMo = () => {
-            0 < ModelManager_1.ModelManager.PhantomArenaModel.RoleUnlockQueue.length ? this.ShowNext() : this.CloseMe(this.Vnu)
-        }, this.C0u = e => {
-            this.IsWaitingChange && "Change" === e && this.RefreshViewByCardRoleId(this.CardRoleId)
-        }
+        super(...arguments), this.CardRoleId = 0, this.IsWaitingChange = !1, this.RoleTexture = void 0, this
+            .Vnu = void 0, this.AMo = () => {
+                0 < ModelManager_1.ModelManager.PhantomArenaModel.RoleUnlockQueue.length ? this.ShowNext() :
+                    this.CloseMe(this.Vnu)
+            }, this.C0u = e => {
+                this.IsWaitingChange && "Change" === e && this.RefreshViewByCardRoleId(this.CardRoleId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,7 +37,10 @@ class PhantomArenaRoleUnlockView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Vnu = this.OpenParam, this.GetItem(3).SetUIActive(!1), this.GetItem(1).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "PhantomBattle_1120"), this.CardRoleId = ModelManager_1.ModelManager.PhantomArenaModel.RoleUnlockQueue.shift();
+        this.Vnu = this.OpenParam, this.GetItem(3)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "PhantomBattle_1120"), this
+            .CardRoleId = ModelManager_1.ModelManager.PhantomArenaModel.RoleUnlockQueue.shift();
         var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(this.CardRoleId),
             e = new LoadAsyncPromise_1.LoadAsyncPromise(e.RoleTexture, UE.Texture);
         this.RoleTexture = await e.Promise, this.RefreshViewByCardRoleId(this.CardRoleId)
@@ -50,7 +55,9 @@ class PhantomArenaRoleUnlockView extends UiViewBase_1.UiViewBase {
         var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(e),
             i = e.RoleConfigId,
             i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.BgDesc), this.GetTexture(2).SetTexture(this.RoleTexture)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(7), e.BgDesc), this.GetTexture(2)
+            .SetTexture(this.RoleTexture)
     }
     ShowNext() {
         var e = new UiAsyncTask_1.UiAsyncTask("PhantomArenaRoleUnlockView", async () => {
@@ -60,7 +67,12 @@ class PhantomArenaRoleUnlockView extends UiViewBase_1.UiViewBase {
     }
     async ShowNextAsync() {
         var e;
-        0 !== ModelManager_1.ModelManager.PhantomArenaModel.RoleUnlockQueue.length && (this.CardRoleId = ModelManager_1.ModelManager.PhantomArenaModel.RoleUnlockQueue.shift(), e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(this.CardRoleId), e = new LoadAsyncPromise_1.LoadAsyncPromise(e.RoleTexture, UE.Texture), this.RoleTexture = await e.Promise, this.IsWaitingChange = !0, await this.PlaySequenceAsync("Switch"), this.IsWaitingChange = !1)
+        0 !== ModelManager_1.ModelManager.PhantomArenaModel.RoleUnlockQueue.length && (this.CardRoleId =
+            ModelManager_1.ModelManager.PhantomArenaModel.RoleUnlockQueue.shift(), e = ConfigManager_1
+            .ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(this.CardRoleId), e =
+            new LoadAsyncPromise_1.LoadAsyncPromise(e.RoleTexture, UE.Texture), this.RoleTexture = await e
+            .Promise, this.IsWaitingChange = !0, await this.PlaySequenceAsync("Switch"), this
+            .IsWaitingChange = !1)
     }
     OnAfterDestroy() {
         PhantomArenaController_1.PhantomArenaController.PostUnlockView()

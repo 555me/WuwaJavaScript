@@ -35,7 +35,9 @@ function unionListToUnionRefreshRule(e, r, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.CdRefreshRule = 1] = "CdRefreshRule", e[e.FixedDateTimeRefreshRule = 2] = "FixedDateTimeRefreshRule", e[e.RandomNpcRule = 3] = "RandomNpcRule"
-}(UnionRefreshRule = exports.UnionRefreshRule || (exports.UnionRefreshRule = {})), exports.unionToUnionRefreshRule = unionToUnionRefreshRule, exports.unionListToUnionRefreshRule = unionListToUnionRefreshRule;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.CdRefreshRule = 1] = "CdRefreshRule", e[e.FixedDateTimeRefreshRule = 2] =
+        "FixedDateTimeRefreshRule", e[e.RandomNpcRule = 3] = "RandomNpcRule"
+}(UnionRefreshRule = exports.UnionRefreshRule || (exports.UnionRefreshRule = {})), exports.unionToUnionRefreshRule =
+    unionToUnionRefreshRule, exports.unionListToUnionRefreshRule = unionListToUnionRefreshRule;
 //# sourceMappingURL=union-refresh-rule.js.map

@@ -17,7 +17,12 @@ class FlowActionFadeOutScreen extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1);
         var e = this.ActionInfo.Params;
-        ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, ModelManager_1.ModelManager.PlotModel.LastPlotAspect = PlotModel_1.INVALID_NUM, 1 === ModelManager_1.ModelManager.PlotModel.BlackScreenType && "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.PlotViewBgFadeBlackScreen(!1, this.yDe) : (Global_1.Global.CharacterCameraManager.FadeAmount = 0, LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "FlowActionFadeOutScreen", this.yDe, e?.Ease?.Duration))
+        ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, ModelManager_1.ModelManager.PlotModel
+            .LastPlotAspect = PlotModel_1.INVALID_NUM, 1 === ModelManager_1.ModelManager.PlotModel
+            .BlackScreenType && "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ?
+            ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.PlotViewBgFadeBlackScreen(!1,
+                this.yDe) : (Global_1.Global.CharacterCameraManager.FadeAmount = 0, LevelLoadingController_1
+                .LevelLoadingController.CloseLoading(0, "FlowActionFadeOutScreen", this.yDe, e?.Ease?.Duration))
     }
     OnBackgroundExecute() {
         ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, this.FinishExecute(!0)

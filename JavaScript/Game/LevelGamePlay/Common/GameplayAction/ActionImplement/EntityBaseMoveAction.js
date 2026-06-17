@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const GameplayAction_1 = require("../GameplayAction");
 class EntityMoveAction extends GameplayAction_1.GameplayAction {
     constructor() {
-        super(...arguments), this.NeedTickInner = !0, this.Config = void 0, this.MoveEntityHandle = void 0, this.TargetLocation = void 0, this.TargetRotator = void 0
+        super(...arguments), this.NeedTickInner = !0, this.Config = void 0, this.MoveEntityHandle = void 0, this
+            .TargetLocation = void 0, this.TargetRotator = void 0
     }
     Init(t, i, s, o) {
         this.MoveEntityHandle = t, this.Config = i, this.TargetLocation = s, this.TargetRotator = o

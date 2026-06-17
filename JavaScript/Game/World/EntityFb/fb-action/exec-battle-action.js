@@ -12,10 +12,12 @@ class ExecBattleAction {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsExecBattleAction(t, e) {
-        return (e || new ExecBattleAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ExecBattleAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsExecBattleAction(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExecBattleAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExecBattleAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     battleOptionType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class ExecBattleAction {
         return t.endObject()
     }
     static createExecBattleAction(t, e, i) {
-        return ExecBattleAction.startExecBattleAction(t), ExecBattleAction.addBattleOptionType(t, e), ExecBattleAction.addBattleOption(t, i), ExecBattleAction.endExecBattleAction(t)
+        return ExecBattleAction.startExecBattleAction(t), ExecBattleAction.addBattleOptionType(t, e),
+            ExecBattleAction.addBattleOption(t, i), ExecBattleAction.endExecBattleAction(t)
     }
 }
 exports.ExecBattleAction = ExecBattleAction;

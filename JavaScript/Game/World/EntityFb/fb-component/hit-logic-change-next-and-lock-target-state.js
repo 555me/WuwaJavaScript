@@ -11,10 +11,13 @@ class HitLogicChangeNextAndLockTargetState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHitLogicChangeNextAndLockTargetState(t, e) {
-        return (e || new HitLogicChangeNextAndLockTargetState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HitLogicChangeNextAndLockTargetState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHitLogicChangeNextAndLockTargetState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HitLogicChangeNextAndLockTargetState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new HitLogicChangeNextAndLockTargetState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class HitLogicChangeNextAndLockTargetState {
         return t.endObject()
     }
     static createHitLogicChangeNextAndLockTargetState(t, e, a) {
-        return HitLogicChangeNextAndLockTargetState.startHitLogicChangeNextAndLockTargetState(t), HitLogicChangeNextAndLockTargetState.addType(t, e), HitLogicChangeNextAndLockTargetState.addTargetState(t, a), HitLogicChangeNextAndLockTargetState.endHitLogicChangeNextAndLockTargetState(t)
+        return HitLogicChangeNextAndLockTargetState.startHitLogicChangeNextAndLockTargetState(t),
+            HitLogicChangeNextAndLockTargetState.addType(t, e), HitLogicChangeNextAndLockTargetState.addTargetState(
+                t, a), HitLogicChangeNextAndLockTargetState.endHitLogicChangeNextAndLockTargetState(t)
     }
 }
 exports.HitLogicChangeNextAndLockTargetState = HitLogicChangeNextAndLockTargetState;

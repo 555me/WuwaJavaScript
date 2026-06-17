@@ -20,7 +20,8 @@ class LetterOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, i, e) {
-        this.TZl = t, this.GetExtendToggle(1)?.SetToggleStateForce(0, !1, !0);
+        this.TZl = t, this.GetExtendToggle(1)
+            ?.SetToggleStateForce(0, !1, !0);
         var s = this.GetText(0);
         s && t.TidTalkOption && LguiUtil_1.LguiUtil.SetLocalTextNew(s, t.TidTalkOption)
     }

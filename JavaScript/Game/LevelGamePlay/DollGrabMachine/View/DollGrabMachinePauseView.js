@@ -11,14 +11,17 @@ const UE = require("ue"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 class DollGrabMachinePauseView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.YN0 = void 0, this.OU0 = void 0, this.zN0 = void 0, this.Sui = void 0, this.JN0 = () => {
-            var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(528);
-            e.FunctionMap.set(2, () => {
-                this.CloseMe(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("Exit", !0)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
-        }, this.ZN0 = () => {
-            this.CloseMe(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.ResumeDollGrabMachine()
-        }, this.e30 = () => new DollGrabMachinePauseItem
+        super(...arguments), this.YN0 = void 0, this.OU0 = void 0, this.zN0 = void 0, this.Sui = void 0, this
+            .JN0 = () => {
+                var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(528);
+                e.FunctionMap.set(2, () => {
+                    this.CloseMe(), ControllerHolder_1.ControllerHolder.DollGrabMachineController
+                        .PreExitDollGrabMachine("Exit", !0)
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+            }, this.ZN0 = () => {
+                this.CloseMe(), ControllerHolder_1.ControllerHolder.DollGrabMachineController
+                    .ResumeDollGrabMachine()
+            }, this.e30 = () => new DollGrabMachinePauseItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,7 +43,8 @@ class DollGrabMachinePauseView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.e30), this.OU0 = this.GetItem(3), this.YN0 = this.GetItem(6), this.zN0 = this.GetItem(7), this.zN0.SetUIActive(!1)
+        this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.e30), this.OU0 = this
+            .GetItem(3), this.YN0 = this.GetItem(6), this.zN0 = this.GetItem(7), this.zN0.SetUIActive(!1)
     }
     async OnBeforeShowAsyncImplementImplement() {
         var e = [],
@@ -76,7 +80,8 @@ class DollGrabMachinePauseItem extends UiPanelBase_1.UiPanelBase {
         this.RefreshAsync(e)
     }
     async RefreshAsync(e) {
-        this.GetText(1)?.SetText("x" + e.Count), await this.SetItemIconAsync(this.GetTexture(0), e.ItemId)
+        this.GetText(1)
+            ?.SetText("x" + e.Count), await this.SetItemIconAsync(this.GetTexture(0), e.ItemId)
     }
     Clear() {}
     OnSelected(e) {}

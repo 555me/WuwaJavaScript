@@ -11,10 +11,12 @@ class SignalBreakGameplay {
         return this.bb_pos = a, this.bb = e, this
     }
     static getRootAsSignalBreakGameplay(a, e) {
-        return (e || new SignalBreakGameplay).__init(a.readInt32(a.position()) + a.position(), a)
+        return (e || new SignalBreakGameplay)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsSignalBreakGameplay(a, e) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SignalBreakGameplay).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SignalBreakGameplay)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class SignalBreakGameplay {
         return a.endObject()
     }
     static createSignalBreakGameplay(a, e, t) {
-        return SignalBreakGameplay.startSignalBreakGameplay(a), SignalBreakGameplay.addType(a, e), SignalBreakGameplay.addSignalBreakId(a, t), SignalBreakGameplay.endSignalBreakGameplay(a)
+        return SignalBreakGameplay.startSignalBreakGameplay(a), SignalBreakGameplay.addType(a, e),
+            SignalBreakGameplay.addSignalBreakId(a, t), SignalBreakGameplay.endSignalBreakGameplay(a)
     }
 }
 exports.SignalBreakGameplay = SignalBreakGameplay;

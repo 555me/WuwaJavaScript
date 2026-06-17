@@ -17,7 +17,8 @@ class BattleSkillCombineItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(0);
-        this.Qtt = new CommonKeyItem_1.CommonKeyItem, await this.Qtt.CreateThenShowByActorAsync(e.GetOwner()), this.Qtt.RefreshAction(InputMappingsDefine_1.actionMappings.组合主键)
+        this.Qtt = new CommonKeyItem_1.CommonKeyItem, await this.Qtt.CreateThenShowByActorAsync(e.GetOwner()),
+            this.Qtt.RefreshAction(InputMappingsDefine_1.actionMappings.组合主键)
     }
     OnStart() {}
     SetVisible(e) {

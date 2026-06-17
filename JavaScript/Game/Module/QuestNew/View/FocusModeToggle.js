@@ -9,7 +9,8 @@ const UE = require("ue"),
 class FocusModeToggle extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.RH1 = !1, this.A5e = () => {
-            var e = this.GetExtendToggle(0)?.GetToggleState();
+            var e = this.GetExtendToggle(0)
+                ?.GetToggleState();
             return this.RH1 || 1 === e
         }
     }
@@ -20,7 +21,8 @@ class FocusModeToggle extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).SetToggleState(0)
+        this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     OnBeforeDestroy() {
         var e = this.GetExtendToggle(0);
@@ -32,8 +34,11 @@ class FocusModeToggle extends UiPanelBase_1.UiPanelBase {
     }
     SetToggleState(e) {
         this.RH1 = !0;
-        var t = this.GetExtendToggle(0)?.SetToggleState(e ? 1 : 0, !0);
-        this.RH1 = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 18, "FocusModeToggle", ["ret", t], ["active", e])
+        var t = this.GetExtendToggle(0)
+            ?.SetToggleState(e ? 1 : 0, !0);
+        this.RH1 = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 18, "FocusModeToggle", ["ret", t], [
+            "active", e
+        ])
     }
     SetButtonText(e) {
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), e)

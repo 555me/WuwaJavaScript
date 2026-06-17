@@ -15,7 +15,8 @@ class ProgressBar extends UiPanelBase_1.UiPanelBase {
         this.SetPercent(0)
     }
     SetPercent(s) {
-        this.GetSprite(0)?.SetFillAmount(s)
+        this.GetSprite(0)
+            ?.SetFillAmount(s)
     }
 }
 class PcAndGamepadProgressBar {
@@ -23,13 +24,15 @@ class PcAndGamepadProgressBar {
         this.pwo = void 0, this.vwo = void 0
     }
     async Init(s, e) {
-        this.pwo = new ProgressBar, this.vwo = new ProgressBar, await Promise.all([this.pwo.CreateByActorAsync(s.GetOwner()), this.vwo.CreateByActorAsync(e.GetOwner())]), this.SetProgressPercent(0)
+        this.pwo = new ProgressBar, this.vwo = new ProgressBar, await Promise.all([this.pwo.CreateByActorAsync(s
+            .GetOwner()), this.vwo.CreateByActorAsync(e.GetOwner())]), this.SetProgressPercent(0)
     }
     SetProgressPercent(s) {
         this.SetPercent(s), this.RefreshProgressVisible()
     }
     SetPercent(s) {
-        (Info_1.Info.IsInGamepad() ? this.vwo : this.pwo)?.SetPercent(s)
+        (Info_1.Info.IsInGamepad() ? this.vwo : this.pwo)
+        ?.SetPercent(s)
     }
     SetProgressVisible(s) {
         s ? this.RefreshProgressVisible() : (this.pwo?.SetActive(!1), this.vwo?.SetActive(!1))

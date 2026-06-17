@@ -10,7 +10,8 @@ const UE = require("ue"),
     EventSystem_1 = require("../../../../../../Common/Event/EventSystem"),
     InputEnums_1 = require("../../../../../../Input/InputEnums"),
     InputLayer_1 = require("../../../../../../Input/InputLayer"),
-    NPC_VEHICLE_INPUT_CLASS_PATH = "/Game/Aki/Character/NPC/BP_InputComponent_NpcVehicle.BP_InputComponent_NpcVehicle_C";
+    NPC_VEHICLE_INPUT_CLASS_PATH =
+    "/Game/Aki/Character/NPC/BP_InputComponent_NpcVehicle.BP_InputComponent_NpcVehicle_C";
 class VehicleInputLayer extends InputLayer_1.InputLayer {
     constructor() {
         super(...arguments), this.Aia = void 0, this.xBu = void 0
@@ -19,11 +20,15 @@ class VehicleInputLayer extends InputLayer_1.InputLayer {
         s = s.Entity;
         let t = void 0,
             e = s.CheckGetComponent(251);
-        t = e ? e.Actor.InputComponentClass?.AssetPathName?.toString() : (e = s.CheckGetComponent(3), NPC_VEHICLE_INPUT_CLASS_PATH);
+        t = e ? e.Actor.InputComponentClass?.AssetPathName?.toString() : (e = s.CheckGetComponent(3),
+            NPC_VEHICLE_INPUT_CLASS_PATH);
         const n = e.Actor;
         this.ResetBpInputComp(), this.Aia || (t ? ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Class, s => {
-            this.Aia = n.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.Aia.OwnerActor = n, this.xBu = this.Aia
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[VehicleInputLayer]加载BpInput失败", ["Role", n.GetName()]))
+            this.Aia = n.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1),
+                this.Aia.OwnerActor = n, this.xBu = this.Aia
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[VehicleInputLayer]加载BpInput失败", [
+            "Role", n.GetName()
+        ]))
     }
     Clear() {
         this.Aia = void 0, this.xBu = void 0
@@ -128,7 +133,8 @@ class VehicleInputLayer extends InputLayer_1.InputLayer {
     DispatchPressEvent(s, t) {
         if (this.Aia) switch (s) {
             case InputEnums_1.EInputAction.跳跃:
-                this.Aia.跳跃按下事件(t), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.VehicleInputLayerPress, s);
+                this.Aia.跳跃按下事件(t), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName
+                    .VehicleInputLayerPress, s);
                 break;
             case InputEnums_1.EInputAction.攀爬:
                 this.Aia.攀爬按下事件(t);
@@ -173,7 +179,8 @@ class VehicleInputLayer extends InputLayer_1.InputLayer {
     DispatchReleaseEvent(s, t) {
         if (this.Aia) switch (s) {
             case InputEnums_1.EInputAction.跳跃:
-                this.Aia.跳跃抬起事件(t), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.VehicleInputLayerRelease, s);
+                this.Aia.跳跃抬起事件(t), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName
+                    .VehicleInputLayerRelease, s);
                 break;
             case InputEnums_1.EInputAction.攀爬:
                 this.Aia.攀爬抬起事件(t);

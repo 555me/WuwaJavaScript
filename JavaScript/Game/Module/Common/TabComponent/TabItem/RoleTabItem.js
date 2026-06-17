@@ -15,16 +15,23 @@ class RoleTabItem extends CommonTabItem_1.CommonTabItem {
         super(...arguments), this.wYe = void 0, this.IsConflict = e => !1
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.wYe = new UiPanelBase_1.UiPanelBase, await this.wYe.CreateThenShowByResourceIdAsync("UiItem_ItemAWarning", this.GetRootItem()), this.wYe.GetRootItem().SetUIItemScale(new UE.Vector(WARNING_ITEM_SCALE, WARNING_ITEM_SCALE, WARNING_ITEM_SCALE)), this.wYe.GetRootItem().SetUIRelativeLocation(new UE.Vector(WARNING_ITEM_OFFSET_X, 0, 0))
+        await super.OnBeforeStartAsync(), this.wYe = new UiPanelBase_1.UiPanelBase, await this.wYe
+            .CreateThenShowByResourceIdAsync("UiItem_ItemAWarning", this.GetRootItem()), this.wYe.GetRootItem()
+            .SetUIItemScale(new UE.Vector(WARNING_ITEM_SCALE, WARNING_ITEM_SCALE, WARNING_ITEM_SCALE)), this.wYe
+            .GetRootItem()
+            .SetUIRelativeLocation(new UE.Vector(WARNING_ITEM_OFFSET_X, 0, 0))
     }
     OnRefresh(e, i, t) {
         super.OnRefresh(e, i, t), this.wYe?.SetUiActive(this.IsConflict(t))
     }
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabCamera_1.UiTabCamera).SetTabData(e.GetViewName()), e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabCamera_1.UiTabCamera)
+            .SetTabData(e.GetViewName()), e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
     UnBindRedDot() {
-        this.RedDotName && (RedDotController_1.RedDotController.UnBindRedDotAndClearData(this.RedDotName), this.RedDotName = void 0)
+        this.RedDotName && (RedDotController_1.RedDotController.UnBindRedDotAndClearData(this.RedDotName), this
+            .RedDotName = void 0)
     }
 }
 exports.RoleTabItem = RoleTabItem;

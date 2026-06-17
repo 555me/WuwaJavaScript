@@ -7,7 +7,8 @@ const AbilityUtils_1 = require("../AbilityUtils"),
     ExtraEffectBase_1 = require("./ExtraEffectBase");
 class ModifyCd extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.SkillIdOrGenres = new Set, this.SkillType = 0, this.ModifyType = 0, this.ModifyValue = 0, this.Voa = void 0
+        super(...arguments), this.SkillIdOrGenres = new Set, this.SkillType = 0, this.ModifyType = 0, this
+            .ModifyValue = 0, this.Voa = void 0
     }
     InitParameters(t) {
         var e = t.ExtraEffectParameters;
@@ -16,7 +17,9 @@ class ModifyCd extends ExtraEffectBase_1.BuffEffect {
     }
     OnCreated() {
         var t = this.ExactOwnerEntity?.GetComponent(223);
-        t && (this.ModifyValue = AbilityUtils_1.AbilityUtils.GetLevelValue(this.Voa, this.Level, 0), 1 === this.ModifyType && (this.ModifyValue *= CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND), t.UpdateModifyCdEffect(!0, this))
+        t && (this.ModifyValue = AbilityUtils_1.AbilityUtils.GetLevelValue(this.Voa, this.Level, 0), 1 === this
+            .ModifyType && (this.ModifyValue *= CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND), t
+            .UpdateModifyCdEffect(!0, this))
     }
     OnExecute() {}
     OnRemoved(t) {

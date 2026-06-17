@@ -14,7 +14,8 @@ class RoguelikePopularEntryTypeItem extends GridProxyAbstract_1.GridProxyAbstrac
         ]
     }
     OnStart() {
-        this.GetItem(2).SetUIActive(!1)
+        this.GetItem(2)
+            .SetUIActive(!1)
     }
     Refresh(e, r, t) {
         var e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueHotEntryTypeConfig(e),

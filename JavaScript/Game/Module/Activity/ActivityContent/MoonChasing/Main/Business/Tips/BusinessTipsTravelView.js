@@ -25,28 +25,37 @@ const puerts_1 = require("puerts"),
     SKIP_RESULT_DELAY = 800;
 class BusinessTipsTravelView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CharacterListModule = void 0, this.RoleLayout = void 0, this.RoleIdList = [], this.DelegateId = 0, this.ShowIndex = -1, this.e2e = [], this.ExpTweener = void 0, this.Delegate = void 0, this.ValueDelegate = void 0, this.SkipAnimDelayTimerHandle = void 0, this.RunTimerHandle = void 0, this.IsLastFinishShow = !1, this.IsInResult = !1, this.SkipResultTimeHandle = void 0, this.TimerHandle = void 0, this.i2e = () => new CharacterItemWithAdd_1.CharacterItemWithAdd, this.nFe = () => new BusinessTravelRoleItem_1.BusinessTravelRoleItem, this.OAn = i => {
-            for (const t of this.CharacterListModule.GetItemList()) t.RefreshProgressAdd(i), 1 === i && (t.RefreshProgress(i), t.SetLightProgressWidth())
-        }, this.$pa = i => {
-            for (const t of this.CharacterListModule.GetItemList()) t.RefreshCurrentValue(i)
-        }, this.afa = () => {
-            this.RunTimerHandle = void 0, this.Xpa(), this.Ypa(), this.ExpTweener = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.Delegate, 0, 1, TWEEN_TIME), this.ExpTweener?.OnCompleteCallBack.Bind(this.rBa), AudioSystem_1.AudioSystem.PostEvent("play_ui_figure_up_1s")
-        }, this.rBa = () => {
-            this.q1a(!1)
-        }, this.t2e = () => {
-            if (this.IsLastFinishShow) this.GAn(), this.Dsa();
-            else if (this.IsInResult) {
-                this.oBa();
-                const i = this.GAn();
-                if (i) {
-                    if (this.SNn()) return void this.Zpa();
-                    this.qva(), this.ShowAddCharacter()
-                } else this.ExpTweener && (this.ExpTweener.Kill(), this.ExpTweener = void 0), this.q1a(!0)
-            } else {
-                const i = this.mfa();
-                i && this.afa()
+        super(...arguments), this.CharacterListModule = void 0, this.RoleLayout = void 0, this.RoleIdList = [],
+            this.DelegateId = 0, this.ShowIndex = -1, this.e2e = [], this.ExpTweener = void 0, this.Delegate =
+            void 0, this.ValueDelegate = void 0, this.SkipAnimDelayTimerHandle = void 0, this.RunTimerHandle =
+            void 0, this.IsLastFinishShow = !1, this.IsInResult = !1, this.SkipResultTimeHandle = void 0, this
+            .TimerHandle = void 0, this.i2e = () => new CharacterItemWithAdd_1.CharacterItemWithAdd, this.nFe =
+            () => new BusinessTravelRoleItem_1.BusinessTravelRoleItem, this.OAn = i => {
+                for (const t of this.CharacterListModule.GetItemList()) t.RefreshProgressAdd(i), 1 === i && (t
+                    .RefreshProgress(i), t.SetLightProgressWidth())
+            }, this.$pa = i => {
+                for (const t of this.CharacterListModule.GetItemList()) t.RefreshCurrentValue(i)
+            }, this.afa = () => {
+                this.RunTimerHandle = void 0, this.Xpa(), this.Ypa(), this.ExpTweener = UE.LTweenBPLibrary
+                    .FloatTo(GlobalData_1.GlobalData.World, this.Delegate, 0, 1, TWEEN_TIME), this.ExpTweener
+                    ?.OnCompleteCallBack.Bind(this.rBa), AudioSystem_1.AudioSystem.PostEvent(
+                        "play_ui_figure_up_1s")
+            }, this.rBa = () => {
+                this.q1a(!1)
+            }, this.t2e = () => {
+                if (this.IsLastFinishShow) this.GAn(), this.Dsa();
+                else if (this.IsInResult) {
+                    this.oBa();
+                    const i = this.GAn();
+                    if (i) {
+                        if (this.SNn()) return void this.Zpa();
+                        this.qva(), this.ShowAddCharacter()
+                    } else this.ExpTweener && (this.ExpTweener.Kill(), this.ExpTweener = void 0), this.q1a(!0)
+                } else {
+                    const i = this.mfa();
+                    i && this.afa()
+                }
             }
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -60,12 +69,16 @@ class BusinessTipsTravelView extends UiViewBase_1.UiViewBase {
         ]
     }
     async PAr() {
-        this.CharacterListModule = new CharacterListModule_1.CharacterListModule(this.i2e), await this.CharacterListModule.CreateByActorAsync(this.GetItem(1).GetOwner())
+        this.CharacterListModule = new CharacterListModule_1.CharacterListModule(this.i2e), await this
+            .CharacterListModule.CreateByActorAsync(this.GetItem(1)
+                .GetOwner())
     }
     async V1a() {
         var i = this.OpenParam,
             t = i.RoleList,
-            e = (this.DelegateId = i.DelegateId, this.RoleLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(3), this.nFe, this.GetItem(4).GetOwner()), await this.RoleLayout.RefreshByDataAsync(t), []);
+            e = (this.DelegateId = i.DelegateId, this.RoleLayout = new GenericLayout_1.GenericLayout(this
+                .GetLayoutBase(3), this.nFe, this.GetItem(4)
+                .GetOwner()), await this.RoleLayout.RefreshByDataAsync(t), []);
         for (const s of this.RoleLayout.GetLayoutItemList()) e.push(s.RefreshAsync());
         await Promise.all(e)
     }
@@ -73,7 +86,12 @@ class BusinessTipsTravelView extends UiViewBase_1.UiViewBase {
         await this.V1a()
     }
     async OnBeforeStartAsync() {
-        this.GetButton(2)?.RootUIComp.SetUIActive(!1), this.GetLayoutBase(3)?.RootUIComp.SetUIActive(!1), this.Delegate = (0, puerts_1.toManualReleaseDelegate)(this.OAn), this.ValueDelegate = (0, puerts_1.toManualReleaseDelegate)(this.$pa), await Promise.all([this.PAr(), this.mJs()])
+        this.GetButton(2)
+            ?.RootUIComp.SetUIActive(!1), this.GetLayoutBase(3)
+            ?.RootUIComp.SetUIActive(!1), this.Delegate = (0, puerts_1.toManualReleaseDelegate)(this.OAn), this
+            .ValueDelegate = (0, puerts_1.toManualReleaseDelegate)(this.$pa), await Promise.all([this.PAr(),
+                this.mJs()
+            ])
     }
     async OnBeforeShowAsyncImplementImplement() {
         await this.n2e()
@@ -82,7 +100,9 @@ class BusinessTipsTravelView extends UiViewBase_1.UiViewBase {
         this.ShowAddCharacter()
     }
     OnBeforeDestroy() {
-        this.GAn(), this.Delegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.OAn), this.Delegate = void 0), this.ValueDelegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.$pa), this.ValueDelegate = void 0), this.gzi(), this.Cfa(), this.mfa(), this.nBa()
+        this.GAn(), this.Delegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.OAn), this.Delegate =
+            void 0), this.ValueDelegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.$pa), this
+            .ValueDelegate = void 0), this.gzi(), this.Cfa(), this.mfa(), this.nBa()
     }
     ShowAddCharacter() {
         if (!this.SNn()) {
@@ -101,13 +121,16 @@ class BusinessTipsTravelView extends UiViewBase_1.UiViewBase {
         this.e2e = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetCharacterValueListByRoleIds([], !0);
         var i = ConfigManager_1.ConfigManager.BusinessConfig.GetDelegationConfig(this.DelegateId);
         for (const t of this.e2e) t.SetMaxValue(i.AttributeMaxValue);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Moonfiesta_PartnerTip3"), this.GetLayoutBase(3)?.RootUIComp.SetUIActive(!0), await this.CharacterListModule.RefreshByDataAsync(this.e2e), this.CharacterListModule?.SetActive(!0)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Moonfiesta_PartnerTip3"), this.GetLayoutBase(3)
+            ?.RootUIComp.SetUIActive(!0), await this.CharacterListModule.RefreshByDataAsync(this.e2e), this
+            .CharacterListModule?.SetActive(!0)
     }
     gzi() {
         this.ExpTweener && (this.ExpTweener.Kill(), this.ExpTweener = void 0)
     }
     Gva() {
-        this.RoleLayout.GetLayoutItemByKey(this.ShowIndex)?.PlayStartAction()
+        this.RoleLayout.GetLayoutItemByKey(this.ShowIndex)
+            ?.PlayStartAction()
     }
     Ova() {
         for (const i of this.CharacterListModule.GetItemList()) i.PlayStartAction()
@@ -121,39 +144,49 @@ class BusinessTipsTravelView extends UiViewBase_1.UiViewBase {
         i?.PlayRunFinishAction(t.SuccessResult, e[this.ShowIndex]), this.sBa()
     }
     oBa() {
-        this.RoleLayout.GetLayoutItemByKey(this.ShowIndex)?.StopRunToLastFrame()
+        this.RoleLayout.GetLayoutItemByKey(this.ShowIndex)
+            ?.StopRunToLastFrame()
     }
     Ypa() {
         for (const i of this.CharacterListModule.GetItemList()) i.PlayAddAction(), i.RefreshAddText()
     }
     qva() {
-        this.IsInResult = !1, this.RoleLayout.GetLayoutItemByKey(this.ShowIndex)?.PlayEndAction()
+        this.IsInResult = !1, this.RoleLayout.GetLayoutItemByKey(this.ShowIndex)
+            ?.PlayEndAction()
     }
     Jpa() {
         for (const i of this.CharacterListModule.GetItemList()) i.PlayEndAction()
     }
     SNn() {
-        var i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData().GetRoleIdList();
+        var i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData()
+            .GetRoleIdList();
         return this.ShowIndex >= i.length - 1
     }
     Dsa() {
-        this.GetButton(2)?.RootUIComp.SetUIActive(!1), ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData().SetResultCharacterList(this.e2e), ControllerHolder_1.ControllerHolder.MoonChasingController.TipsTravelSkipToNextStep()
+        this.GetButton(2)
+            ?.RootUIComp.SetUIActive(!1), ModelManager_1.ModelManager.MoonChasingBusinessModel.GetResultData()
+            .SetResultCharacterList(this.e2e), ControllerHolder_1.ControllerHolder.MoonChasingController
+            .TipsTravelSkipToNextStep()
     }
     gfa() {
-        this.GetButton(2)?.RootUIComp.SetUIActive(!1);
+        this.GetButton(2)
+            ?.RootUIComp.SetUIActive(!1);
         var i = ConfigManager_1.ConfigManager.BusinessConfig.GetSkipAnimDelayTime();
         this.SkipAnimDelayTimerHandle = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.GetButton(2)?.RootUIComp.SetUIActive(!0), this.SkipAnimDelayTimerHandle = void 0
+            this.GetButton(2)
+                ?.RootUIComp.SetUIActive(!0), this.SkipAnimDelayTimerHandle = void 0
         }, i)
     }
     Cfa() {
-        this.SkipAnimDelayTimerHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this.SkipAnimDelayTimerHandle), this.SkipAnimDelayTimerHandle = void 0)
+        this.SkipAnimDelayTimerHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this
+            .SkipAnimDelayTimerHandle), this.SkipAnimDelayTimerHandle = void 0)
     }
     ffa() {
         this.RunTimerHandle = TimerSystem_1.GameplayTimerSystem.Delay(this.afa, RUN_TIME)
     }
     mfa() {
-        return !(!this.RunTimerHandle || (TimerSystem_1.GameplayTimerSystem.Remove(this.RunTimerHandle), this.RunTimerHandle = void 0))
+        return !(!this.RunTimerHandle || (TimerSystem_1.GameplayTimerSystem.Remove(this.RunTimerHandle), this
+            .RunTimerHandle = void 0))
     }
     sBa() {
         this.SkipResultTimeHandle = TimerSystem_1.GameplayTimerSystem.Delay(() => {
@@ -161,23 +194,28 @@ class BusinessTipsTravelView extends UiViewBase_1.UiViewBase {
         }, SKIP_RESULT_DELAY)
     }
     nBa() {
-        return !(!this.SkipResultTimeHandle || (TimerSystem_1.GameplayTimerSystem.Remove(this.SkipResultTimeHandle), this.SkipResultTimeHandle = void 0))
+        return !(!this.SkipResultTimeHandle || (TimerSystem_1.GameplayTimerSystem.Remove(this
+            .SkipResultTimeHandle), this.SkipResultTimeHandle = void 0))
     }
     zpa() {
-        this.ExpTweener = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.ValueDelegate, 0, 1, VALUE_TIME)
+        this.ExpTweener = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.ValueDelegate, 0, 1,
+            VALUE_TIME)
     }
     q1a(i) {
-        this.Jpa(), this.zpa(), this.GAn(), i ? this.SNn() ? this.Zpa() : (this.qva(), this.ShowAddCharacter()) : this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.TimerHandle = void 0, this.SNn() ? this.Zpa() : (this.qva(), this.ShowAddCharacter())
-        }, NORMAL_SHOW)
+        this.Jpa(), this.zpa(), this.GAn(), i ? this.SNn() ? this.Zpa() : (this.qva(), this
+        .ShowAddCharacter()) : this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                this.TimerHandle = void 0, this.SNn() ? this.Zpa() : (this.qva(), this.ShowAddCharacter())
+            }, NORMAL_SHOW)
     }
     Zpa() {
-        this.IsLastFinishShow = !0, this.IsInResult = !1, this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.TimerHandle = void 0, this.Dsa()
-        }, LAST_SHOW)
+        this.IsLastFinishShow = !0, this.IsInResult = !1, this.TimerHandle = TimerSystem_1.GameplayTimerSystem
+            .Delay(() => {
+                this.TimerHandle = void 0, this.Dsa()
+            }, LAST_SHOW)
     }
     GAn() {
-        return !(!this.TimerHandle || (TimerSystem_1.GameplayTimerSystem.Remove(this.TimerHandle), this.TimerHandle = void 0))
+        return !(!this.TimerHandle || (TimerSystem_1.GameplayTimerSystem.Remove(this.TimerHandle), this
+            .TimerHandle = void 0))
     }
 }
 exports.BusinessTipsTravelView = BusinessTipsTravelView;

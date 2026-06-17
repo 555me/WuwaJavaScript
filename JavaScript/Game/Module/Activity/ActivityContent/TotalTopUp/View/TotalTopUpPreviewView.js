@@ -21,7 +21,14 @@ class TotalTopUpPreviewView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e, i, t, o, s = this.OpenParam;
-        s && s.RewardConfig && (e = [], this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Vgt), this.lqe.SetHelpBtnActive(!1), (t = (i = s.RewardConfig).PreviewContentId) && "" !== t ? (o = TotalTopUpViewDefine_1.totalTopUpPreviewSubViewConstructorMap.get(i.PreviewFunction)) ? (this.z9a = new o, o = this.z9a.CreateByResourceIdAsync(t, this.GetItem(1)), e.push(o), await Promise.all(e), this.z9a.SetUiActive(!0), this.z9a.ShowPreview(s)) : TotalTopUpDefine_1.TotalTopUpUtil.Error("未找到奖励预览子界面构造函数", ["Function", i.PreviewFunction]) : TotalTopUpDefine_1.TotalTopUpUtil.Error("奖励预览内容路径为空"))
+        s && s.RewardConfig && (e = [], this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)),
+            this.lqe.SetCloseCallBack(this.Vgt), this.lqe.SetHelpBtnActive(!1), (t = (i = s.RewardConfig)
+                .PreviewContentId) && "" !== t ? (o = TotalTopUpViewDefine_1
+                .totalTopUpPreviewSubViewConstructorMap.get(i.PreviewFunction)) ? (this.z9a = new o, o =
+                this.z9a.CreateByResourceIdAsync(t, this.GetItem(1)), e.push(o), await Promise.all(e), this
+                .z9a.SetUiActive(!0), this.z9a.ShowPreview(s)) : TotalTopUpDefine_1.TotalTopUpUtil.Error(
+                "未找到奖励预览子界面构造函数", ["Function", i.PreviewFunction]) : TotalTopUpDefine_1.TotalTopUpUtil
+            .Error("奖励预览内容路径为空"))
     }
 }
 exports.TotalTopUpPreviewView = TotalTopUpPreviewView;

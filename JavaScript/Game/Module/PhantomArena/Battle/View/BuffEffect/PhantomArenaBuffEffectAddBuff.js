@@ -10,7 +10,8 @@ class PhantomArenaBuffEffectAddBuff {
     ShowBuffEffect() {
         for (const t of this.Data.Effect.tD1._C1) {
             var f = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleBuffConfig(t);
-            0 !== f.BuffShowType && this.Manager.Proxy.ShowAddBuffEffect(f.BuffShowType, this.Data.SelectFightIdList)
+            0 !== f.BuffShowType && this.Manager.Proxy.ShowAddBuffEffect(f.BuffShowType, this.Data
+                .SelectFightIdList)
         }
     }
 }

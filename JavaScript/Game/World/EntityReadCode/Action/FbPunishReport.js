@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbPunishReport = void 0;
 class FbPunishReport {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.gyh = !1, this.fyh = void 0, this.pyh = !1, this.vyh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.gyh = !1, this.fyh = void 0, this.pyh = !1,
+            this.vyh = void 0
     }
     static Create(t) {
         if (t) return new FbPunishReport(t)

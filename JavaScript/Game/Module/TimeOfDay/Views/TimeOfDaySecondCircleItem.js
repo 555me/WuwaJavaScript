@@ -28,7 +28,8 @@ const UE = require("ue"),
     STONE2_BORDER_RIGHT = .7;
 class TimeOfDaySecondCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhibitionItemAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.rai = void 0, this.Iot = Rotator_1.Rotator.Create(), this.nai = new UE.Vector(ANIMAL_SCALE, ANIMAL_SCALE, ANIMAL_SCALE), this.MLo = () => {}
+        super(...arguments), this.Pe = void 0, this.rai = void 0, this.Iot = Rotator_1.Rotator.Create(), this
+            .nai = new UE.Vector(ANIMAL_SCALE, ANIMAL_SCALE, ANIMAL_SCALE), this.MLo = () => {}
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -50,7 +51,10 @@ class TimeOfDaySecondCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExh
     }
     l7e() {
         var E;
-        this.rai && (this.GetText(2).SetText(this.rai.ShowName), E = TimeOfDayModel_1.TodDayTime.ConvertToHourMinuteString(this.rai.SetTime), this.GetText(1).SetText(E))
+        this.rai && (this.GetText(2)
+            .SetText(this.rai.ShowName), E = TimeOfDayModel_1.TodDayTime.ConvertToHourMinuteString(this.rai
+                .SetTime), this.GetText(1)
+            .SetText(E))
     }
     gsi() {
         if (this.rai) {
@@ -65,17 +69,35 @@ class TimeOfDaySecondCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExh
         this.Pe = E
     }
     OnMoveItem(E) {
-        var R, _ = this.GetAttachItem().ExhibitionView.ItemActor.GetWidth(),
+        var R, _ = this.GetAttachItem()
+            .ExhibitionView.ItemActor.GetWidth(),
             t = this.GetRootItem(),
             _ = (t.GetAnchorOffsetX() + _ / 2) / _,
             e = t.RelativeScale3D;
         let D = 0,
             i = 0;
-        _ > BORDER_LEFT && _ < BORDER_MIDDLE ? (D = (_ - BORDER_LEFT) / (BORDER_MIDDLE - BORDER_LEFT), i = MathUtils_1.MathUtils.Lerp(BORDER_ALPHA, 1, D)) : _ > BORDER_LEFT_HIDE && _ < BORDER_LEFT ? (D = (_ - BORDER_LEFT_HIDE) / (BORDER_LEFT - BORDER_LEFT_HIDE), i = MathUtils_1.MathUtils.Lerp(0, BORDER_ALPHA, D)) : _ <= BORDER_LEFT_HIDE && (i = 0), _ >= BORDER_MIDDLE && _ < BORDER_RIGHT ? (D = (_ - BORDER_MIDDLE) / (BORDER_RIGHT - BORDER_MIDDLE), i = MathUtils_1.MathUtils.Lerp(1, BORDER_ALPHA, D)) : _ >= BORDER_RIGHT && _ < BORDER_RIGHT_HIDE ? (D = (_ - BORDER_RIGHT) / (BORDER_RIGHT_HIDE - BORDER_RIGHT), i = MathUtils_1.MathUtils.Lerp(BORDER_ALPHA, 0, D)) : _ >= BORDER_RIGHT_HIDE && (i = 0), this.GetItem(5).SetAlpha(i), i = _ > STONE2_BORDER_LEFT && _ < BORDER_MIDDLE ? (D = (_ - STONE2_BORDER_LEFT) / (BORDER_MIDDLE - STONE2_BORDER_LEFT), MathUtils_1.MathUtils.Lerp(0, 1, D)) : _ >= BORDER_MIDDLE && _ < STONE2_BORDER_RIGHT ? (D = (_ - BORDER_MIDDLE) / (STONE2_BORDER_RIGHT - BORDER_MIDDLE), MathUtils_1.MathUtils.Lerp(1, 0, D)) : 0, this.GetTexture(4).SetAlpha(i), _ >= LEFT_RANGE && _ <= RIGHT_RANGE ? _ >= LEFT_RANGE && _ <= MIDDLE_RANGE ? (D = _ - LEFT_RANGE, R = MathUtils_1.MathUtils.Lerp(ANIMAL_SCALE, 1, 10 * D), R = new UE.Vector(R, R, R), t.SetUIItemScale(R)) : (D = _ - MIDDLE_RANGE, R = MathUtils_1.MathUtils.Lerp(1, ANIMAL_SCALE, 10 * D), _ = new UE.Vector(R, R, R), t.SetUIItemScale(_)) : e.X !== this.nai.X && t.SetUIItemScale(this.nai)
+        _ > BORDER_LEFT && _ < BORDER_MIDDLE ? (D = (_ - BORDER_LEFT) / (BORDER_MIDDLE - BORDER_LEFT), i =
+                MathUtils_1.MathUtils.Lerp(BORDER_ALPHA, 1, D)) : _ > BORDER_LEFT_HIDE && _ < BORDER_LEFT ? (D =
+                (_ - BORDER_LEFT_HIDE) / (BORDER_LEFT - BORDER_LEFT_HIDE), i = MathUtils_1.MathUtils.Lerp(0,
+                    BORDER_ALPHA, D)) : _ <= BORDER_LEFT_HIDE && (i = 0), _ >= BORDER_MIDDLE && _ <
+            BORDER_RIGHT ? (D = (_ - BORDER_MIDDLE) / (BORDER_RIGHT - BORDER_MIDDLE), i = MathUtils_1.MathUtils
+                .Lerp(1, BORDER_ALPHA, D)) : _ >= BORDER_RIGHT && _ < BORDER_RIGHT_HIDE ? (D = (_ -
+                BORDER_RIGHT) / (BORDER_RIGHT_HIDE - BORDER_RIGHT), i = MathUtils_1.MathUtils.Lerp(
+                BORDER_ALPHA, 0, D)) : _ >= BORDER_RIGHT_HIDE && (i = 0), this.GetItem(5)
+            .SetAlpha(i), i = _ > STONE2_BORDER_LEFT && _ < BORDER_MIDDLE ? (D = (_ - STONE2_BORDER_LEFT) / (
+                BORDER_MIDDLE - STONE2_BORDER_LEFT), MathUtils_1.MathUtils.Lerp(0, 1, D)) : _ >=
+            BORDER_MIDDLE && _ < STONE2_BORDER_RIGHT ? (D = (_ - BORDER_MIDDLE) / (STONE2_BORDER_RIGHT -
+                BORDER_MIDDLE), MathUtils_1.MathUtils.Lerp(1, 0, D)) : 0, this.GetTexture(4)
+            .SetAlpha(i), _ >= LEFT_RANGE && _ <= RIGHT_RANGE ? _ >= LEFT_RANGE && _ <= MIDDLE_RANGE ? (D = _ -
+                LEFT_RANGE, R = MathUtils_1.MathUtils.Lerp(ANIMAL_SCALE, 1, 10 * D), R = new UE.Vector(R, R, R),
+                t.SetUIItemScale(R)) : (D = _ - MIDDLE_RANGE, R = MathUtils_1.MathUtils.Lerp(1, ANIMAL_SCALE,
+                10 * D), _ = new UE.Vector(R, R, R), t.SetUIItemScale(_)) : e.X !== this.nai.X && t
+            .SetUIItemScale(this.nai)
     }
     OnUnSelect() {}
     OnSelect() {
-        ModelManager_1.ModelManager.TimeOfDayModel.CurrentSelectTimeItemSt = this.rai, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectTimeItem)
+        ModelManager_1.ModelManager.TimeOfDayModel.CurrentSelectTimeItemSt = this.rai, EventSystem_1.EventSystem
+            .Emit(EventDefine_1.EEventName.OnSelectTimeItem)
     }
 }
 exports.TimeOfDaySecondCircleItem = TimeOfDaySecondCircleItem;

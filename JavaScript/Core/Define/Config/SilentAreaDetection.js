@@ -60,22 +60,28 @@ class SilentAreaDetection {
         return this.showreward()
     }
     get ShowRewardMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.showrewardmapLength(), this.showrewardmapKey, this.showrewardmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.showrewardmapLength(), this.showrewardmapKey, this
+            .showrewardmapValue, this)
     }
     showrewardmapKey(t) {
-        return this.showrewardmap(t)?.key()
+        return this.showrewardmap(t)
+            ?.key()
     }
     showrewardmapValue(t) {
-        return this.showrewardmap(t)?.value()
+        return this.showrewardmap(t)
+            ?.value()
     }
     get ShowRewardMapCalabash() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.showrewardmapcalabashLength(), this.showrewardmapcalabashKey, this.showrewardmapcalabashValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.showrewardmapcalabashLength(), this.showrewardmapcalabashKey,
+            this.showrewardmapcalabashValue, this)
     }
     showrewardmapcalabashKey(t) {
-        return this.showrewardmapcalabash(t)?.key()
+        return this.showrewardmapcalabash(t)
+            ?.key()
     }
     showrewardmapcalabashValue(t) {
-        return this.showrewardmapcalabash(t)?.value()
+        return this.showrewardmapcalabash(t)
+            ?.value()
     }
     get BeginTimeStamp() {
         return this.begintimestamp()
@@ -144,7 +150,8 @@ class SilentAreaDetection {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSilentAreaDetection(t, i) {
-        return (i || new SilentAreaDetection).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SilentAreaDetection)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -153,7 +160,8 @@ class SilentAreaDetection {
     name(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     guideid() {
         var t = this.J7.__offset(this.z7, 8);
@@ -172,12 +180,15 @@ class SilentAreaDetection {
     }
     levelplaylistArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     instancesubtypedescription(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     dangertype() {
         var t = this.J7.__offset(this.z7, 14);
@@ -198,37 +209,44 @@ class SilentAreaDetection {
     attributesdescriptionlock(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     attributesdescriptionunlock(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bigicon(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     icon(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     lockbigicon(t) {
         var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     temporaryiconunlock(t) {
         var i = this.J7.__offset(this.z7, 32),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     temporaryiconlock(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     showreward() {
         var t = this.J7.__offset(this.z7, 36);
@@ -239,7 +257,8 @@ class SilentAreaDetection {
     }
     showrewardmap(t, i) {
         var s = this.J7.__offset(this.z7, 38);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     showrewardmapLength() {
         var t = this.J7.__offset(this.z7, 38);
@@ -250,7 +269,8 @@ class SilentAreaDetection {
     }
     showrewardmapcalabash(t, i) {
         var s = this.J7.__offset(this.z7, 40);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     showrewardmapcalabashLength() {
         var t = this.J7.__offset(this.z7, 40);
@@ -289,7 +309,9 @@ class SilentAreaDetection {
     }
     phantomidArray() {
         var t = this.J7.__offset(this.z7, 52);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     firstdropid() {
         var t = this.J7.__offset(this.z7, 54);
@@ -306,7 +328,8 @@ class SilentAreaDetection {
     newcontent(t) {
         var i = this.J7.__offset(this.z7, 60),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     detectiontabtype() {
         var t = this.J7.__offset(this.z7, 62);
@@ -325,7 +348,9 @@ class SilentAreaDetection {
     }
     phantomfettergroupArray() {
         var t = this.J7.__offset(this.z7, 64);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWeaponfettergroupAt(t) {
         return this.weaponfettergroup(t)
@@ -340,7 +365,9 @@ class SilentAreaDetection {
     }
     weaponfettergroupArray() {
         var t = this.J7.__offset(this.z7, 66);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     periodicitychallengetype() {
         var t = this.J7.__offset(this.z7, 68);
@@ -353,17 +380,20 @@ class SilentAreaDetection {
     leftbgsprite(t) {
         var i = this.J7.__offset(this.z7, 72),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     rightbgsprite(t) {
         var i = this.J7.__offset(this.z7, 74),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     leftbgtexture(t) {
         var i = this.J7.__offset(this.z7, 76),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     dungeonid() {
         var t = this.J7.__offset(this.z7, 78);

@@ -6,7 +6,10 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     HonamiStoryDefine_1 = require("../HonamiStoryDefine");
 class HonamiStoryItemDataBase {
     constructor() {
-        this._Xe = 0, this.ETt = 0, this.l4i = 2, this.Position = 0, this.QualityId = -1, this.SubType = -1, this.SellPrice = -1, this.IsCross = !1, this.OldCross = !1, this.IsDragCross = !1, this.FillPositionList = [], this.BackpackWidth = 0, this.FuncValue = 0, this.IsSelected = !1, this.BaseWidth = -1, this.BaseHeight = -1, this.IsNewInBackpack = !1
+        this._Xe = 0, this.ETt = 0, this.l4i = 2, this.Position = 0, this.QualityId = -1, this.SubType = -1, this
+            .SellPrice = -1, this.IsCross = !1, this.OldCross = !1, this.IsDragCross = !1, this
+            .FillPositionList = [], this.BackpackWidth = 0, this.FuncValue = 0, this.IsSelected = !1, this
+            .BaseWidth = -1, this.BaseHeight = -1, this.IsNewInBackpack = !1
     }
     Init(t) {
         this._Xe = t.b9n, this.ETt = t.A$d, this.FuncValue = t.Vws;
@@ -23,7 +26,8 @@ class HonamiStoryItemDataBase {
         return ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryItem(this.ETt)
     }
     UpdatePositionInfo(t) {
-        void 0 === t ? (this.Position = -1, this.IsCross = !1, this.IsDragCross = !1) : (this.Position = t.l9_, this.IsCross = t.Gmd, this.IsDragCross = this.IsCross), this.FillPositionList.length = 0
+        void 0 === t ? (this.Position = -1, this.IsCross = !1, this.IsDragCross = !1) : (this.Position = t.l9_, this
+            .IsCross = t.Gmd, this.IsDragCross = this.IsCross), this.FillPositionList.length = 0
     }
     Ifd() {
         this.FillPositionList = this.GetGridFillPositionByPosition(this.Position, this.IsCross)
@@ -38,25 +42,29 @@ class HonamiStoryItemDataBase {
         return this._Xe
     }
     GetName() {
-        return this.GetBaseConfig(this.ETt).Name
+        return this.GetBaseConfig(this.ETt)
+            .Name
     }
     GetQuality() {
         var t;
-        return -1 === this.QualityId && (t = this.GetBaseConfig(this.ETt), this.QualityId = t.QualityId), this.QualityId
+        return -1 === this.QualityId && (t = this.GetBaseConfig(this.ETt), this.QualityId = t.QualityId), this
+            .QualityId
     }
     GetQualityConfig() {
         var t = this.GetBaseConfig(this.ETt);
         return ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryQuality(t.QualityId)
     }
     GetDesc() {
-        return this.GetBaseConfig(this.ETt).AttributesDescription
+        return this.GetBaseConfig(this.ETt)
+            .AttributesDescription
     }
     GetItemType() {
         return this.l4i
     }
     GetSellPrice() {
         var t;
-        return -1 === this.SellPrice && (t = this.GetBaseConfig(this.ETt), this.SellPrice = t.SellPrice), this.SellPrice
+        return -1 === this.SellPrice && (t = this.GetBaseConfig(this.ETt), this.SellPrice = t.SellPrice), this
+            .SellPrice
     }
     GetItemTypeText() {
         return HonamiStoryDefine_1.honamiItemTypeMap.get(this.l4i) ?? ""
@@ -85,19 +93,27 @@ class HonamiStoryItemDataBase {
     }
     GetGridHeight() {
         var t;
-        return -1 !== this.BaseWidth && -1 !== this.BaseHeight || (t = this.GetBaseConfig(this.ETt), this.BaseWidth = t.GridOccupy[0], this.BaseHeight = t.GridOccupy[1]), this.IsCross ? this.BaseWidth : this.BaseHeight
+        return -1 !== this.BaseWidth && -1 !== this.BaseHeight || (t = this.GetBaseConfig(this.ETt), this
+                .BaseWidth = t.GridOccupy[0], this.BaseHeight = t.GridOccupy[1]), this.IsCross ? this.BaseWidth :
+            this.BaseHeight
     }
     GetGridWidth() {
         var t;
-        return -1 !== this.BaseWidth && -1 !== this.BaseHeight || (t = this.GetBaseConfig(this.ETt), this.BaseWidth = t.GridOccupy[0], this.BaseHeight = t.GridOccupy[1]), this.IsCross ? this.BaseHeight : this.BaseWidth
+        return -1 !== this.BaseWidth && -1 !== this.BaseHeight || (t = this.GetBaseConfig(this.ETt), this
+                .BaseWidth = t.GridOccupy[0], this.BaseHeight = t.GridOccupy[1]), this.IsCross ? this.BaseHeight :
+            this.BaseWidth
     }
     GetBaseGridHeight(t) {
         var i;
-        return -1 !== this.BaseWidth && -1 !== this.BaseHeight || (i = this.GetBaseConfig(this.ETt), this.BaseWidth = i.GridOccupy[0], this.BaseHeight = i.GridOccupy[1]), t ? this.BaseWidth : this.BaseHeight
+        return -1 !== this.BaseWidth && -1 !== this.BaseHeight || (i = this.GetBaseConfig(this.ETt), this
+                .BaseWidth = i.GridOccupy[0], this.BaseHeight = i.GridOccupy[1]), t ? this.BaseWidth : this
+            .BaseHeight
     }
     GetBaseGridWidth(t) {
         var i;
-        return -1 !== this.BaseWidth && -1 !== this.BaseHeight || (i = this.GetBaseConfig(this.ETt), this.BaseWidth = i.GridOccupy[0], this.BaseHeight = i.GridOccupy[1]), t ? this.BaseHeight : this.BaseWidth
+        return -1 !== this.BaseWidth && -1 !== this.BaseHeight || (i = this.GetBaseConfig(this.ETt), this
+                .BaseWidth = i.GridOccupy[0], this.BaseHeight = i.GridOccupy[1]), t ? this.BaseHeight : this
+            .BaseWidth
     }
     GetRow() {
         return Math.floor(this.GetPosition() / this.BackpackWidth)
@@ -115,10 +131,12 @@ class HonamiStoryItemDataBase {
         return e
     }
     GetIconTexture() {
-        return this.GetBaseConfig(this.ETt).Icon
+        return this.GetBaseConfig(this.ETt)
+            .Icon
     }
     GetIconBackpack() {
-        return this.GetBaseConfig(this.ETt).IconBackpack
+        return this.GetBaseConfig(this.ETt)
+            .IconBackpack
     }
     GetIsSelected() {
         return this.IsSelected

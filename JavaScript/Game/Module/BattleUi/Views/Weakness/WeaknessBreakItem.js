@@ -21,7 +21,8 @@ class WeaknessBreakItem extends UiPanelBase_1.UiPanelBase {
         this.sye || (this.sye = !0, this.Show())
     }
     OnAfterShow() {
-        this.SPe?.PlayLevelSequenceByName("Start"), this.JLm(), this.$Lm = TimerSystem_1.TimerSystem.Delay(this.XLm, 2e3)
+        this.SPe?.PlayLevelSequenceByName("Start"), this.JLm(), this.$Lm = TimerSystem_1.TimerSystem.Delay(this
+            .XLm, 2e3)
     }
     JLm() {
         this.$Lm && (TimerSystem_1.TimerSystem.Remove(this.$Lm), this.$Lm = void 0)

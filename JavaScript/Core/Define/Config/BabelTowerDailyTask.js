@@ -38,7 +38,8 @@ class BabelTowerDailyTask {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsBabelTowerDailyTask(t, s) {
-        return (s || new BabelTowerDailyTask).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new BabelTowerDailyTask)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     taskid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -63,7 +64,8 @@ class BabelTowerDailyTask {
     title(t) {
         var s = this.J7.__offset(this.z7, 14),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetShowdetermAt(t) {
         return this.showdeterm(t)
@@ -78,7 +80,9 @@ class BabelTowerDailyTask {
     }
     showdetermArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShowbuffAt(t) {
         return this.showbuff(t)
@@ -93,7 +97,9 @@ class BabelTowerDailyTask {
     }
     showbuffArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     jumptolevelid() {
         var t = this.J7.__offset(this.z7, 20);

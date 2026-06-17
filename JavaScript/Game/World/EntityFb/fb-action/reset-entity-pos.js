@@ -11,10 +11,12 @@ class ResetEntityPos {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsResetEntityPos(t, s) {
-        return (s || new ResetEntityPos).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new ResetEntityPos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsResetEntityPos(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new ResetEntityPos).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new ResetEntityPos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ResetEntityPos {
         return t.endObject()
     }
     static createResetEntityPos(t, s) {
-        return ResetEntityPos.startResetEntityPos(t), ResetEntityPos.addEntityId(t, s), ResetEntityPos.endResetEntityPos(t)
+        return ResetEntityPos.startResetEntityPos(t), ResetEntityPos.addEntityId(t, s), ResetEntityPos
+            .endResetEntityPos(t)
     }
 }
 exports.ResetEntityPos = ResetEntityPos;

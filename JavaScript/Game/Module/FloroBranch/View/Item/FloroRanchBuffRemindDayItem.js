@@ -11,7 +11,10 @@ class FloroRanchBuffRemindDayItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        e ? (this.GetArtText(0).SetText(e.RemindDay.toString()), this.GetRootItem().SetUIActive(!0)) : this.GetRootItem().SetUIActive(!1)
+        e ? (this.GetArtText(0)
+                .SetText(e.RemindDay.toString()), this.GetRootItem()
+                .SetUIActive(!0)) : this.GetRootItem()
+            .SetUIActive(!1)
     }
 }
 exports.FloroRanchBuffRemindDayItem = FloroRanchBuffRemindDayItem;

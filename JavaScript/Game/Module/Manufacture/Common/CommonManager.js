@@ -58,7 +58,8 @@ class CommonManager {
         return CookController_1.CookController.CheckCanFix()
     }
     static SendFixToolRequest() {
-        CookController_1.CookController.SendFixToolRequest(CookController_1.CookController.GetCurrentFixId(), CookController_1.CookController.GetCurrentEntityId())
+        CookController_1.CookController.SendFixToolRequest(CookController_1.CookController.GetCurrentFixId(),
+            CookController_1.CookController.GetCurrentEntityId())
     }
     static GetSelectedLevel() {
         if (1 === CommonManager.PIi) return ComposeController_1.ComposeController.GetSelectedComposeLevel()
@@ -67,13 +68,16 @@ class CommonManager {
         1 === CommonManager.PIi && ComposeController_1.ComposeController.SetSelectedComposeLevel(e)
     }
     static GetCurrentRewardLevel() {
-        if (1 === CommonManager.PIi) return ComposeController_1.ComposeController.GetRewardLevelInfo().ComposeLevel
+        if (1 === CommonManager.PIi) return ComposeController_1.ComposeController.GetRewardLevelInfo()
+            .ComposeLevel
     }
     static GetCurrentRewardTotalProficiency() {
-        if (1 === CommonManager.PIi) return ComposeController_1.ComposeController.GetRewardLevelInfo().TotalProficiency
+        if (1 === CommonManager.PIi) return ComposeController_1.ComposeController.GetRewardLevelInfo()
+            .TotalProficiency
     }
     static GetCurrentRewardAddExp() {
-        if (1 === CommonManager.PIi) return ComposeController_1.ComposeController.GetRewardLevelInfo().AddExp
+        if (1 === CommonManager.PIi) return ComposeController_1.ComposeController.GetRewardLevelInfo()
+            .AddExp
     }
     static GetComposeLevelByLevel(e) {
         if (1 === CommonManager.PIi) return ComposeController_1.ComposeController.GetComposeLevelByLevel(e)
@@ -128,7 +132,9 @@ class CommonManager {
         }
     }
     static GetMaxCreateCount(e) {
-        return (1 !== CommonManager.PIi ? ForgingController_1.ForgingController : ComposeController_1.ComposeController).GetMaxCreateCount(e)
+        return (1 !== CommonManager.PIi ? ForgingController_1.ForgingController : ComposeController_1
+                .ComposeController)
+            .GetMaxCreateCount(e)
     }
     static CheckCanManufacture(e) {
         if (2 === CommonManager.PIi) return ForgingController_1.ForgingController.CheckCanForging(e)

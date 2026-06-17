@@ -14,10 +14,12 @@ class AdjustFirstPersonCamera {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsAdjustFirstPersonCamera(t, i) {
-        return (i || new AdjustFirstPersonCamera).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AdjustFirstPersonCamera)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAdjustFirstPersonCamera(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AdjustFirstPersonCamera).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AdjustFirstPersonCamera)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -33,7 +35,8 @@ class AdjustFirstPersonCamera {
     }
     fadeInCurve(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new base_curve_js_1.BaseCurve).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new base_curve_js_1.BaseCurve)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     fadeOutTime() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -41,7 +44,8 @@ class AdjustFirstPersonCamera {
     }
     fadeOutCurve(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (t || new base_curve_js_1.BaseCurve).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new base_curve_js_1.BaseCurve)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     armLength() {
         var t = this.bb.__offset(this.bb_pos, 16);
@@ -57,11 +61,13 @@ class AdjustFirstPersonCamera {
     }
     offset(t) {
         var i = this.bb.__offset(this.bb_pos, 22);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     armOffset(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     fov() {
         var t = this.bb.__offset(this.bb_pos, 26);

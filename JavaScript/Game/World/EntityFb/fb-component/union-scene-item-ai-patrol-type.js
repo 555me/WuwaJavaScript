@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionSceneItemAiPatrolType = exports.unionToUnionSceneItemAiPatrolType = exports.UnionSceneItemAiPatrolType = void 0;
+        value: !0
+    }), exports.unionListToUnionSceneItemAiPatrolType = exports.unionToUnionSceneItemAiPatrolType = exports
+    .UnionSceneItemAiPatrolType = void 0;
 const scene_item_ai_patrol_by_game_time_js_1 = require("../fb-component/scene-item-ai-patrol-by-game-time.js");
 var UnionSceneItemAiPatrolType;
 
@@ -25,7 +26,9 @@ function unionListToUnionSceneItemAiPatrolType(e, t, n) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.SceneItemAiPatrolByGameTime = 1] = "SceneItemAiPatrolByGameTime"
-}(UnionSceneItemAiPatrolType = exports.UnionSceneItemAiPatrolType || (exports.UnionSceneItemAiPatrolType = {})), exports.unionToUnionSceneItemAiPatrolType = unionToUnionSceneItemAiPatrolType, exports.unionListToUnionSceneItemAiPatrolType = unionListToUnionSceneItemAiPatrolType;
+}(UnionSceneItemAiPatrolType = exports.UnionSceneItemAiPatrolType || (exports.UnionSceneItemAiPatrolType = {})), exports
+    .unionToUnionSceneItemAiPatrolType = unionToUnionSceneItemAiPatrolType, exports
+    .unionListToUnionSceneItemAiPatrolType = unionListToUnionSceneItemAiPatrolType;
 //# sourceMappingURL=union-scene-item-ai-patrol-type.js.map

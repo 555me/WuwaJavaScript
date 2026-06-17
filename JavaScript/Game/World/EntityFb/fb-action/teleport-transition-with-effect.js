@@ -11,10 +11,12 @@ class TeleportTransitionWithEffect {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTeleportTransitionWithEffect(t, e) {
-        return (e || new TeleportTransitionWithEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TeleportTransitionWithEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTeleportTransitionWithEffect(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TeleportTransitionWithEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TeleportTransitionWithEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class TeleportTransitionWithEffect {
         return t.endObject()
     }
     static createTeleportTransitionWithEffect(t, e, i) {
-        return TeleportTransitionWithEffect.startTeleportTransitionWithEffect(t), TeleportTransitionWithEffect.addType(t, e), TeleportTransitionWithEffect.addEffectDaPath(t, i), TeleportTransitionWithEffect.endTeleportTransitionWithEffect(t)
+        return TeleportTransitionWithEffect.startTeleportTransitionWithEffect(t), TeleportTransitionWithEffect
+            .addType(t, e), TeleportTransitionWithEffect.addEffectDaPath(t, i), TeleportTransitionWithEffect
+            .endTeleportTransitionWithEffect(t)
     }
 }
 exports.TeleportTransitionWithEffect = TeleportTransitionWithEffect;

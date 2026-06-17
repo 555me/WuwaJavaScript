@@ -12,14 +12,17 @@ class BubbleData {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBubbleData(t, e) {
-        return (e || new BubbleData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BubbleData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBubbleData(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BubbleData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BubbleData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     flowIndex(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (t || new bubble_index_js_1.BubbleIndex).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new bubble_index_js_1.BubbleIndex)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     waitTime() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,8 @@ class BubbleData {
         return t.endObject()
     }
     static createBubbleData(t, e, a) {
-        return BubbleData.startBubbleData(t), BubbleData.addFlowIndex(t, e), BubbleData.addWaitTime(t, a), BubbleData.endBubbleData(t)
+        return BubbleData.startBubbleData(t), BubbleData.addFlowIndex(t, e), BubbleData.addWaitTime(t, a),
+            BubbleData.endBubbleData(t)
     }
 }
 exports.BubbleData = BubbleData;

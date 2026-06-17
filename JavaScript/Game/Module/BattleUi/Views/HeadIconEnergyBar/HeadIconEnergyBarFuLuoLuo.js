@@ -8,12 +8,14 @@ const UE = require("ue"),
     HeadIconEnergyBarBase_1 = require("./HeadIconEnergyBarBase"),
     SPECIAL_ENERGY_COUNT = 6,
     burstTag = -968551115,
-    NOTE_ITEM_PATH = "/Game/Aki/UI/UIResources/UiFight/Prefabs/EnergyBar/UiItem_BarFuLuoLuoAPoint.UiItem_BarFuLuoLuoAPoint";
+    NOTE_ITEM_PATH =
+    "/Game/Aki/UI/UIResources/UiFight/Prefabs/EnergyBar/UiItem_BarFuLuoLuoAPoint.UiItem_BarFuLuoLuoAPoint";
 class HeadIconEnergyBarFuLuoLuo extends HeadIconEnergyBarBase_1.HeadIconEnergyBarBase {
     constructor() {
-        super(...arguments), this.Wdt = [], this.Aju = [], this.ewu = [], this.Ycd = 0, this.xju = !1, this.zcd = !0, this.qju = (t, e) => {
-            this.Gju(e), this.ktl()
-        }
+        super(...arguments), this.Wdt = [], this.Aju = [], this.ewu = [], this.Ycd = 0, this.xju = !1, this
+            .zcd = !0, this.qju = (t, e) => {
+                this.Gju(e), this.ktl()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -86,7 +88,8 @@ class HeadIconEnergyBarFuLuoLuoNoteItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.x5e.push(this.GetItem(0)), this.x5e.push(this.GetItem(1)), this.x5e.push(this.GetItem(2));
+        super.OnStart(), this.x5e.push(this.GetItem(0)), this.x5e.push(this.GetItem(1)), this.x5e.push(this
+            .GetItem(2));
         for (const t of this.x5e) t.SetUIActive(!1);
         this.InitTweenAnim(3), this.InitTweenAnim(4)
     }
@@ -103,7 +106,8 @@ class HeadIconEnergyBarFuLuoLuoNoteItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     InitTweenAnim(t) {
-        this.TweenAnimPlayer || (this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer), this.TweenAnimPlayer.InitTweenAnim(t, this.GetItem(t))
+        this.TweenAnimPlayer || (this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer),
+            this.TweenAnimPlayer.InitTweenAnim(t, this.GetItem(t))
     }
     PlayTweenAnim(t) {
         this.TweenAnimPlayer?.PlayTweenAnim(t)

@@ -11,7 +11,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiManager_1 = require("../../Ui/UiManager");
 class ShowerModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.$Cu = new Map, this.WCu = new Map, this.TW1 = 0, this.$J1 = [], this.WJ1 = [], this.IsInShower = !1
+        super(...arguments), this.$Cu = new Map, this.WCu = new Map, this.TW1 = 0, this.$J1 = [], this.WJ1 = [],
+            this.IsInShower = !1
     }
     get CurSelectPosIndex() {
         return this.TW1
@@ -27,7 +28,9 @@ class ShowerModel extends ModelBase_1.ModelBase {
     }
     SetShowerSeatConfigIds(e) {
         if (e && !this.IsInShower) {
-            var t = ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(246))?.Seat ?? -1;
+            var t = ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)
+                    ?.GetComponent(246))
+                ?.Seat ?? -1;
             if (-1 === t) Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 78, "共浴 玩家座位id undefined");
             else {
                 this.$J1 = e;
@@ -61,7 +64,8 @@ class ShowerModel extends ModelBase_1.ModelBase {
             if (i.GetRoleId() === e.GetRoleId()) {
                 h = t;
                 break
-            } r === h ? this.$Cu?.delete(r) : (s = this.$Cu.get(r)) ? (this.$Cu.set(r, e), -1 !== h && this.$Cu.set(h, s)) : (this.$Cu.delete(h), this.$Cu.set(r, e))
+            } r === h ? this.$Cu?.delete(r) : (s = this.$Cu.get(r)) ? (this.$Cu.set(r, e), -1 !== h && this.$Cu
+            .set(h, s)) : (this.$Cu.delete(h), this.$Cu.set(r, e))
     }
     GetRolePos(e) {
         for (var [t, i] of this.$Cu.entries())
@@ -69,10 +73,14 @@ class ShowerModel extends ModelBase_1.ModelBase {
         return -1
     }
     CheckRoleInCurPos(e) {
-        return this.$Cu.get(this.TW1)?.GetRoleId() === e.GetRoleId()
+        return this.$Cu.get(this.TW1)
+            ?.GetRoleId() === e.GetRoleId()
     }
     ExitAndClear() {
-        this.$J1.length = 0, this.WJ1.length = 0, this.$Cu.clear(), this.WCu.clear(), this.IsInShower = !1, this.TW1 = 0, UiManager_1.UiManager.IsViewOpen("ShowerMainView") && UiManager_1.UiManager.CloseView("ShowerMainView"), UiManager_1.UiManager.IsViewOpen("ShowerInviteView") && UiManager_1.UiManager.CloseView("ShowerInviteView")
+        this.$J1.length = 0, this.WJ1.length = 0, this.$Cu.clear(), this.WCu.clear(), this.IsInShower = !1, this
+            .TW1 = 0, UiManager_1.UiManager.IsViewOpen("ShowerMainView") && UiManager_1.UiManager.CloseView(
+                "ShowerMainView"), UiManager_1.UiManager.IsViewOpen("ShowerInviteView") && UiManager_1.UiManager
+            .CloseView("ShowerInviteView")
     }
     ClearCurInviteRoles() {
         this.$Cu.clear(), this.TW1 = 0
@@ -83,8 +91,10 @@ class ShowerModel extends ModelBase_1.ModelBase {
     }
     SendAndSave() {
         this.IsInShower = !0;
-        for (var [e, t] of this.WCu.entries()) this.$Cu.has(e) || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassenger, t.GetRoleId(), this.WJ1[e]);
-        for (var [i, s] of this.$Cu.entries()) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassenger, s.GetRoleId(), this.WJ1[i]);
+        for (var [e, t] of this.WCu.entries()) this.$Cu.has(e) || EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.OnRemoveRideSharingPassenger, t.GetRoleId(), this.WJ1[e]);
+        for (var [i, s] of this.$Cu.entries()) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnChangeRideSharingPassenger, s.GetRoleId(), this.WJ1[i]);
         this.WCu.clear();
         for (var [r, h] of this.$Cu.entries()) this.WCu.set(r, h)
     }

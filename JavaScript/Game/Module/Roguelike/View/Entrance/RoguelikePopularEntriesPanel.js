@@ -15,11 +15,12 @@ const UE = require("ue"),
 class RoguelikePopularEntriesPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.g2C = void 0, this.f2C = void 0, this.SPe = void 0, this.C2C = () => {
-            var e = new RoguelikePopularEntriesGroup_1.RoguelikePopularEntriesGroup;
-            return e.IsLastGroup = this.p2C, e
-        }, this.v2C = () => {
-            return new RoguelikePopularEntryTypeItem_1.RoguelikePopularEntryTypeItem
-        }, this.p2C = e => e === ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel().EntriesDataGroupList.length - 1
+                var e = new RoguelikePopularEntriesGroup_1.RoguelikePopularEntriesGroup;
+                return e.IsLastGroup = this.p2C, e
+            }, this.v2C = () => {
+                return new RoguelikePopularEntryTypeItem_1.RoguelikePopularEntryTypeItem
+            }, this.p2C = e => e === ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel()
+            .EntriesDataGroupList.length - 1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,7 +44,12 @@ class RoguelikePopularEntriesPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.g2C = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.C2C, void 0, !0), this.f2C = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.v2C), await Promise.all([this.f2C.RefreshByDataAsync([1, 2, 3]), this.g2C.RefreshByDataAsync(ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel().EntriesDataGroupList)]), this.GetUiNiagara(14).SetUIActive(!0), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(15))
+        this.g2C = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.C2C,
+                void 0, !0), this.f2C = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.v2C),
+            await Promise.all([this.f2C.RefreshByDataAsync([1, 2, 3]), this.g2C.RefreshByDataAsync(
+                ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel()
+                .EntriesDataGroupList)]), this.GetUiNiagara(14)
+            .SetUIActive(!0), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(15))
     }
     Refresh(e) {
         e.CurrentSelectEntryData && this.RefreshSelectEntry(e, e.CurrentSelectEntryData)
@@ -55,18 +61,26 @@ class RoguelikePopularEntriesPanel extends UiPanelBase_1.UiPanelBase {
     RefreshSelectEntry(e, i, t = !1) {
         var r = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueHotEntryTypeConfig(i.Type),
             s = UE.Color.FromHex(r.DescRingColor),
-            s = (this.GetTexture(4)?.SetColor(s), this.SetTextureByPath(r.Icon, this.GetTexture(8)), this.GetText(9)),
+            s = (this.GetTexture(4)
+                ?.SetColor(s), this.SetTextureByPath(r.Icon, this.GetTexture(8)), this.GetText(9)),
             o = (LguiUtil_1.LguiUtil.SetLocalTextNew(s, r.Name), UE.Color.FromHex(r.NameColor)),
             s = (s.SetColor(o), this.GetSprite(16)),
             o = (this.SetSpriteByPath(r.FrameIcon, s, !1), this.GetText(12)),
             r = e.GetEntryDataActiveState(i),
-            s = e.EntriesDataGroupMap.get(i.GroupId).IsUnlock ? r ? "RogueHotEntry_Activate" : "RogueHotEntry_Unactivate" : "RogueHotEntry_Lock",
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(o, s), o.SetChangeColor(!r, o.changeColor), this.GetItem(10).SetUIActive(!r), this.GetItem(11).SetUIActive(r), i.GetConfig()),
-            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), e.Desc, ...e.DescParam), e.Icon),
+            s = e.EntriesDataGroupMap.get(i.GroupId)
+            .IsUnlock ? r ? "RogueHotEntry_Activate" : "RogueHotEntry_Unactivate" : "RogueHotEntry_Lock",
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(o, s), o.SetChangeColor(!r, o.changeColor), this.GetItem(
+                    10)
+                .SetUIActive(!r), this.GetItem(11)
+                .SetUIActive(r), i.GetConfig()),
+            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.Name), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(13), e.Desc, ...e.DescParam), e.Icon),
             o = s.includes("Atlas"),
             r = this.GetTexture(5),
             i = (r.SetUIActive(!o), this.GetSprite(6));
-        i.SetUIActive(o), o ? this.SetSpriteByPath(s, i, !1) : this.SetTextureByPath(s, r), t && (this.GetUiNiagara(14).ActivateSystem(!0), this.SPe.PlayOrReplaySequenceByName("Sle"))
+        i.SetUIActive(o), o ? this.SetSpriteByPath(s, i, !1) : this.SetTextureByPath(s, r), t && (this
+            .GetUiNiagara(14)
+            .ActivateSystem(!0), this.SPe.PlayOrReplaySequenceByName("Sle"))
     }
 }
 exports.RoguelikePopularEntriesPanel = RoguelikePopularEntriesPanel;

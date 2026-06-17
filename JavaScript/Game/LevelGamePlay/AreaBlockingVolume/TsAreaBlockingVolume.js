@@ -15,7 +15,9 @@ class TsAreaBlockingVolume extends UE.TriggerBox {
     }
     Constructor() {}
     NotifyEnterArea() {
-        Time_1.Time.PlayerTime - lastLogTime >= LOG_INTERVAL && (lastLogTime = Time_1.Time.PlayerTime, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Log", 61, "AreaBlockingVolume:进入区域" + this.AreaId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterAreaNotify, this.AreaId)
+        Time_1.Time.PlayerTime - lastLogTime >= LOG_INTERVAL && (lastLogTime = Time_1.Time.PlayerTime, Log_1.Log
+                .CheckInfo()) && Log_1.Log.Info("Log", 61, "AreaBlockingVolume:进入区域" + this.AreaId),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterAreaNotify, this.AreaId)
     }
     ReceiveHit() {
         this.NotifyEnterArea()

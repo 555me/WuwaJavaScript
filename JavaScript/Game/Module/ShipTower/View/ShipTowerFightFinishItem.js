@@ -20,8 +20,16 @@ class ShipTowerFightFinishItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(i) {
-        var t = (this.fGt = i).ScoreA + i.ScoreB;
-        this.GetText(0).SetText(t.toString()), this.GetText(1).SetText(i.ScoreA.toString()), this.GetText(2).SetText(i.ScoreB.toString()), this.GetText(3).ShowTextNew(i.TotalTitle), this.GetText(4).ShowTextNew(i.TitleA), this.GetText(5).ShowTextNew(i.TitleB), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerFightFinishItem", ["Refresh", this.fGt])
+        var t = (this.fGt = i)
+            .ScoreA + i.ScoreB;
+        this.GetText(0)
+            .SetText(t.toString()), this.GetText(1)
+            .SetText(i.ScoreA.toString()), this.GetText(2)
+            .SetText(i.ScoreB.toString()), this.GetText(3)
+            .ShowTextNew(i.TotalTitle), this.GetText(4)
+            .ShowTextNew(i.TitleA), this.GetText(5)
+            .ShowTextNew(i.TitleB), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69,
+                "ShipTowerFightFinishItem", ["Refresh", this.fGt])
     }
 }
 exports.ShipTowerFightFinishItem = ShipTowerFightFinishItem;

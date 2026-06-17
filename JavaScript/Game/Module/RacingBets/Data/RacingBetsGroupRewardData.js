@@ -10,7 +10,9 @@ class RacingBetsGroupRewardData {
         this.avt.find(t => t.Id === e.Id) || this.avt.push(e)
     }
     GetRewardDataList() {
-        return this.avt.sort((t, e) => t.CanReceiveReward() && !e.CanReceiveReward() ? -1 : !t.CanReceiveReward() && e.CanReceiveReward() ? 1 : !t.IsTaskReceived() && e.IsTaskReceived() ? -1 : t.IsTaskReceived() && !e.IsTaskReceived() ? 1 : t.Id - e.Id), this.avt
+        return this.avt.sort((t, e) => t.CanReceiveReward() && !e.CanReceiveReward() ? -1 : !t.CanReceiveReward() &&
+            e.CanReceiveReward() ? 1 : !t.IsTaskReceived() && e.IsTaskReceived() ? -1 : t.IsTaskReceived() && !e
+            .IsTaskReceived() ? 1 : t.Id - e.Id), this.avt
     }
     CanReceiveRewards() {
         for (const t of this.avt)

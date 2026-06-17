@@ -12,7 +12,8 @@ class PinballRoleClassIconItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        this.GetSprite(0).SetColor(UE.Color.FromHex(e.BgColor)), this.SetTextureByPath(e.IconPath, this.GetTexture(1))
+        this.GetSprite(0)
+            .SetColor(UE.Color.FromHex(e.BgColor)), this.SetTextureByPath(e.IconPath, this.GetTexture(1))
     }
 }
 exports.PinballRoleClassIconItem = PinballRoleClassIconItem;

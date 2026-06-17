@@ -2,7 +2,9 @@
 var EMatchRoleType, EBulletPenetrationType;
 Object.defineProperty(exports, "__esModule", {
         value: !0
-    }), exports.sceneInteractionEffectConfig = exports.sceneInteractionStateConfig = exports.EBulletPenetrationType = exports.EMatchRoleType = exports.controlMatchConfig = exports.entityPlotBindingConfig = void 0, exports.entityPlotBindingConfig = {
+    }), exports.sceneInteractionEffectConfig = exports.sceneInteractionStateConfig = exports.EBulletPenetrationType =
+    exports.EMatchRoleType = exports.controlMatchConfig = exports.entityPlotBindingConfig = void 0, exports
+    .entityPlotBindingConfig = {
         Liufangzhe: "流放者",
         Wuguanzhe: "无冠者",
         BOSS: "BOSS",
@@ -55,12 +57,13 @@ Object.defineProperty(exports, "__esModule", {
         "关卡.Common.被控物.钥石": !0,
         "关卡.Common.被控物.彩窗": !0
     },
-    function(e) {
+    function (e) {
         e.Player = "Player", e.Phantom = "Phantom"
     }(EMatchRoleType = exports.EMatchRoleType || (exports.EMatchRoleType = {})),
-    function(e) {
+    function (e) {
         e.Penetrable = "Penetrable", e.Impenetrable = "Impenetrable"
-    }(EBulletPenetrationType = exports.EBulletPenetrationType || (exports.EBulletPenetrationType = {})), exports.sceneInteractionStateConfig = {
+    }(EBulletPenetrationType = exports.EBulletPenetrationType || (exports.EBulletPenetrationType = {})), exports
+    .sceneInteractionStateConfig = {
         [0]: "State1",
         1: "State2",
         2: "State3",

@@ -22,18 +22,22 @@ const UE = require("ue"),
     WeekCardScoreItem_1 = require("./WeekCardScoreItem");
 class WeekCardView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.ELg = new ButtonItem_1.ButtonItem, this.ILg = [new WeekCardItem_1.WeekCardItem, new WeekCardItem_1.WeekCardItem, new WeekCardItem_1.WeekCardItem], this.TLg = void 0, this.bLg = new WeekCardScoreItem_1.WeekCardScoreItem, this.w60 = 0, this.HLn = void 0, this.RLg = () => {
-            this.LLg()
-        }, this.mji = () => {
-            var e = this.HLn?.GetHelpGroupId();
-            void 0 !== e && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
-        }, this.zSl = () => {
-            this.HLn?.IsBuy() || this.HLn?.OnBuy()
-        }, this.R3i = () => {
-            this.B2t() && this.TryEmitRefreshTips()
-        }, this.Wih = () => {
-            PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.ShowPlayStationStoreIcon(0)
-        }
+        super(...arguments), this.ELg = new ButtonItem_1.ButtonItem, this.ILg = [new WeekCardItem_1
+                .WeekCardItem, new WeekCardItem_1.WeekCardItem, new WeekCardItem_1.WeekCardItem
+            ], this.TLg = void 0, this.bLg = new WeekCardScoreItem_1.WeekCardScoreItem, this.w60 = 0, this.HLn =
+            void 0, this.RLg = () => {
+                this.LLg()
+            }, this.mji = () => {
+                var e = this.HLn?.GetHelpGroupId();
+                void 0 !== e && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
+            }, this.zSl = () => {
+                this.HLn?.IsBuy() || this.HLn?.OnBuy()
+            }, this.R3i = () => {
+                this.B2t() && this.TryEmitRefreshTips()
+            }, this.Wih = () => {
+                PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+                    ?.ShowPlayStationStoreIcon(0)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,41 +56,69 @@ class WeekCardView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReceiveWeekCardDataEvent, this.RLg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkPayEnd, this.Wih)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReceiveWeekCardDataEvent, this.RLg),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SdkPayEnd, this.Wih)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ReceiveWeekCardDataEvent, this.RLg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkPayEnd, this.Wih)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ReceiveWeekCardDataEvent, this.RLg),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkPayEnd, this.Wih)
     }
     async OnBeforeStartAsync() {
         var e;
-        this.w60 = "NewPlayerWeekCardView" === this.GetViewName() ? 1 : 0, this.HLn = ModelManager_1.ModelManager.WeekCardModel?.GetViewModel(this.w60), void 0 !== this.HLn && (this.wLg(), await this.HLn.RequestInfo(), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce() && await ControllerHolder_1.ControllerHolder.PayGiftController.QueryPayGiftInfoAsync(), await Promise.all([this.PLg(), this.ALg(), this.DLg()]), void 0 !== (e = this.HLn.GetPayGiftId())) && this.G3a(e)
+        this.w60 = "NewPlayerWeekCardView" === this.GetViewName() ? 1 : 0, this.HLn = ModelManager_1
+            .ModelManager.WeekCardModel?.GetViewModel(this.w60), void 0 !== this.HLn && (this.wLg(), await this
+                .HLn.RequestInfo(), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+                .GetIfNeedQueryProductInfoForce() && await ControllerHolder_1.ControllerHolder.PayGiftController
+                .QueryPayGiftInfoAsync(), await Promise.all([this.PLg(), this.ALg(), this.DLg()]), void 0 !== (
+                    e = this.HLn.GetPayGiftId())) && this.G3a(e)
     }
     OnBeforeHide() {
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.HidePlayStationStoreIcon()
+        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+            ?.HidePlayStationStoreIcon()
     }
     OnAfterShow() {
-        (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer()).PlayLevelSequenceByName("Start"), this.HLn?.OnAfterShow()
+        (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)
+            ?.GetLevelSequencePlayer())
+        .PlayLevelSequenceByName("Start"), this.HLn?.OnAfterShow()
     }
     G3a(e) {
-        return !PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedConfirmSdkProductInfo() || (e = ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(e).GetGetPayGiftData().ProductId, !!ModelManager_1.ModelManager.PayItemModel.GetProductInfoByGoodsId(e)) || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(213)).FunctionMap.set(1, () => {
-            UiManager_1.UiManager.CloseView("PayShopRootView")
-        }), e.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), this.O3a(), !1)
+        return !PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+            ?.NeedConfirmSdkProductInfo() || (e = ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(
+                    e)
+                .GetGetPayGiftData()
+                .ProductId, !!ModelManager_1.ModelManager.PayItemModel.GetProductInfoByGoodsId(e)) || ((e =
+                    new ConfirmBoxDefine_1.ConfirmBoxDataNew(213))
+                .FunctionMap.set(1, () => {
+                    UiManager_1.UiManager.CloseView("PayShopRootView")
+                }), e.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController
+                .ShowConfirmBoxNew(e), this.O3a(), !1)
     }
     async O3a() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Shop", 27, "OpenThirdPartyMessageBox"), await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Shop", 27, "OpenThirdPartyMessageBox"),
+            await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+            .OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 0)
     }
     async PLg() {
-        const i = [this.GetItem(0).GetOwner(), this.GetItem(1).GetOwner(), this.GetItem(2).GetOwner()];
+        const i = [this.GetItem(0)
+            .GetOwner(), this.GetItem(1)
+            .GetOwner(), this.GetItem(2)
+            .GetOwner()
+        ];
         await Promise.all(this.ILg.map(async (e, t) => e.CreateThenShowByActorAsync(i[t])))
     }
     async ALg() {
-        await this.bLg.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
+        await this.bLg.CreateThenShowByActorAsync(this.GetItem(3)
+            .GetOwner())
     }
     wLg() {
-        this.TLg = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), () => new WeekCardCostGrid_1.WeekCardCostGrid)
+        this.TLg = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), () => new WeekCardCostGrid_1
+            .WeekCardCostGrid)
     }
     async DLg() {
-        await this.ELg.CreateThenShowByActorAsync(this.GetButton(7).GetOwner()), this.ELg.SetFunction(this.zSl)
+        await this.ELg.CreateThenShowByActorAsync(this.GetButton(7)
+            .GetOwner()), this.ELg.SetFunction(this.zSl)
     }
     OnStart() {
         this.LLg()
@@ -97,7 +129,8 @@ class WeekCardView extends UiTabViewBase_1.UiTabViewBase {
     B2t() {
         var e = this.HLn?.GetCountDownLeftSec() ?? 0,
             t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(0 < e ? e : 0);
-        return LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.HLn?.GetCountDownTextKey() ?? "", t.CountDownText ?? ""), this.ILg.forEach(e => {
+        return LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.HLn?.GetCountDownTextKey() ?? "", t
+            .CountDownText ?? ""), this.ILg.forEach(e => {
             e.RefreshTime()
         }), e <= 0
     }
@@ -119,10 +152,13 @@ class WeekCardView extends UiTabViewBase_1.UiTabViewBase {
         void 0 === e ? this.bLg.SetUiActive(!1) : (this.bLg.SetUiActive(!0), this.bLg.Refresh(e))
     }
     iFi() {
-        this.GetText(9).SetText(this.HLn?.GetPrice() ?? "")
+        this.GetText(9)
+            .SetText(this.HLn?.GetPrice() ?? "")
     }
     TryEmitRefreshTips() {
-        ControllerHolder_1.ControllerHolder.PayShopController.ClosePayShopGoodDetailPopView(), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShop, 1, !0)
+        ControllerHolder_1.ControllerHolder.PayShopController.ClosePayShopGoodDetailPopView(),
+            ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShop, 1, !0)
     }
 }
 exports.WeekCardView = WeekCardView;

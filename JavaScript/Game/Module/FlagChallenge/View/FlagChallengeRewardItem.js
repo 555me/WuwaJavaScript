@@ -29,13 +29,24 @@ class FlagChallengeRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.n9u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
+        this.n9u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
     }
     OnBeforeDestroy() {
         this.suf = void 0
     }
     Refresh(e, i, t) {
-        this.Pe = e, this.Pe && (this.GetButton(0).GetRootComponent().SetUIActive(!1), this.GetButton(7).GetRootComponent().SetUIActive(e.CanReceiveReward()), this.GetText(1).SetUIActive(!e.CanReceiveReward() && !e.IsTaskReceived()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.GetRewardName()), this.GetItem(6).SetUIActive(!1), this.GetItem(3).SetUIActive(e.IsTaskReceived()), this.GetSprite(2).SetUIActive(e.IsTaskReceived()), this.GetText(8).SetText(e.GetProgressText()), this.n9u.RefreshByData(e.GetRewardList()))
+        this.Pe = e, this.Pe && (this.GetButton(0)
+            .GetRootComponent()
+            .SetUIActive(!1), this.GetButton(7)
+            .GetRootComponent()
+            .SetUIActive(e.CanReceiveReward()), this.GetText(1)
+            .SetUIActive(!e.CanReceiveReward() && !e.IsTaskReceived()), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(4), e.GetRewardName()), this.GetItem(6)
+            .SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(e.IsTaskReceived()), this.GetSprite(2)
+            .SetUIActive(e.IsTaskReceived()), this.GetText(8)
+            .SetText(e.GetProgressText()), this.n9u.RefreshByData(e.GetRewardList()))
     }
     SetReceiveCallback(e) {
         this.suf = e

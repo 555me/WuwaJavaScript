@@ -11,10 +11,12 @@ class GuideLineCreatorScanOption {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsGuideLineCreatorScanOption(e, t) {
-        return (t || new GuideLineCreatorScanOption).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new GuideLineCreatorScanOption)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsGuideLineCreatorScanOption(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new GuideLineCreatorScanOption).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new GuideLineCreatorScanOption)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     responseRange() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class GuideLineCreatorScanOption {
         return e.endObject()
     }
     static createGuideLineCreatorScanOption(e, t) {
-        return GuideLineCreatorScanOption.startGuideLineCreatorScanOption(e), GuideLineCreatorScanOption.addResponseRange(e, t), GuideLineCreatorScanOption.endGuideLineCreatorScanOption(e)
+        return GuideLineCreatorScanOption.startGuideLineCreatorScanOption(e), GuideLineCreatorScanOption
+            .addResponseRange(e, t), GuideLineCreatorScanOption.endGuideLineCreatorScanOption(e)
     }
 }
 exports.GuideLineCreatorScanOption = GuideLineCreatorScanOption;

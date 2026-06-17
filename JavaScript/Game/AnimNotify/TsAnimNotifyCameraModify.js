@@ -12,7 +12,9 @@ const UE = require("ue"),
     TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
 class TsAnimNotifyCameraModify extends TsAnimNotifyBase_1.default {
     constructor() {
-        super(...arguments), this.Tag = void 0, this.持续时间 = -0, this.淡入时间 = -0, this.淡出时间 = -0, this.淡入曲线 = void 0, this.淡出曲线 = void 0, this.打断淡出时间 = -0, this.相机修改配置 = void 0, this.生效客户端类型 = 0, this.CameraAttachSocket = "CameraPosition", this.条件 = void 0
+        super(...arguments), this.Tag = void 0, this.持续时间 = -0, this.淡入时间 = -0, this.淡出时间 = -0, this.淡入曲线 =
+            void 0, this.淡出曲线 = void 0, this.打断淡出时间 = -0, this.相机修改配置 = void 0, this.生效客户端类型 = 0, this
+            .CameraAttachSocket = "CameraPosition", this.条件 = void 0
     }
     Constructor() {
         super.Constructor()
@@ -26,9 +28,14 @@ class TsAnimNotifyCameraModify extends TsAnimNotifyBase_1.default {
         var r = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent;
         if (!r?.Valid) return !1;
         let s = void 0;
-        if (e instanceof UE.AnimMontage && (s = e), CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(t, this.相机修改配置, this.生效客户端类型, this.条件)) {
+        if (e instanceof UE.AnimMontage && (s = e), CameraUtility_1.CameraUtility
+            .CheckApplyCameraModifyCondition(t, this.相机修改配置, this.生效客户端类型, this.条件)) {
             let e = void 0;
-            0 !== this.生效客户端类型 && 1 !== this.生效客户端类型 && 6 !== this.生效客户端类型 && 13 !== this.生效客户端类型 && 9 !== this.生效客户端类型 && 10 !== this.生效客户端类型 && (e = i, 7 !== this.生效客户端类型) && 8 !== this.生效客户端类型 && 11 !== this.生效客户端类型 && 12 !== this.生效客户端类型 && (this.相机修改配置.IsLockInput = !0, this.相机修改配置.OverrideCameraInput = !0), r.ApplyCameraModify(this.Tag, this.持续时间, this.淡入时间, this.淡出时间, this.相机修改配置, s, this.打断淡出时间, this.淡入曲线, this.淡出曲线, e, this.CameraAttachSocket, i)
+            0 !== this.生效客户端类型 && 1 !== this.生效客户端类型 && 6 !== this.生效客户端类型 && 13 !== this.生效客户端类型 && 9 !== this
+                .生效客户端类型 && 10 !== this.生效客户端类型 && (e = i, 7 !== this.生效客户端类型) && 8 !== this.生效客户端类型 && 11 !==
+                this.生效客户端类型 && 12 !== this.生效客户端类型 && (this.相机修改配置.IsLockInput = !0, this.相机修改配置
+                    .OverrideCameraInput = !0), r.ApplyCameraModify(this.Tag, this.持续时间, this.淡入时间, this.淡出时间,
+                    this.相机修改配置, s, this.打断淡出时间, this.淡入曲线, this.淡出曲线, e, this.CameraAttachSocket, i)
         }
         return !0
     }

@@ -6,7 +6,8 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCompareFishingBoatState extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, a) {
-        return (e?.IsStop ?? !0) === ModelManager_1.ModelManager.FishingModel.GetShipData().IsShipInPort()
+        return (e?.IsStop ?? !0) === ModelManager_1.ModelManager.FishingModel.GetShipData()
+            .IsShipInPort()
     }
 }
 exports.LevelConditionCompareFishingBoatState = LevelConditionCompareFishingBoatState;

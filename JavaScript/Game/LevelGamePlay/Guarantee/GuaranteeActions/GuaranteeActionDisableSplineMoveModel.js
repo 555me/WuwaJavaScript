@@ -14,11 +14,15 @@ class GuaranteeActionDisableSplineMoveModel extends GuaranteeActionBase_1.Guaran
                 case "Triggered":
                     break;
                 case "Player":
-                    if (!Global_1.Global.BaseCharacter?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "EnableSplineMoveModel.BaseCharacter InValid", ["Type", a.Target.Type]));
+                    if (!Global_1.Global.BaseCharacter?.IsValid()) return void(Log_1.Log.CheckError() && Log_1
+                        .Log.Error("LevelEvent", 18, "EnableSplineMoveModel.BaseCharacter InValid", [
+                            "Type", a.Target.Type
+                        ]));
                     e = Global_1.Global.BaseCharacter.GetEntityNoBlueprint();
                     break;
                 default:
-                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnableSplineMoveModel不接受此对象类型", ["Type", a.Target.Type]))
+                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6,
+                        "EnableSplineMoveModel不接受此对象类型", ["Type", a.Target.Type]))
             }
             o = e?.GetComponent(120);
             o?.Valid && o.EndSplineMove(a.SplineEntityId)

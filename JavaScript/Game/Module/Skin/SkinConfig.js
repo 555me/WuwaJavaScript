@@ -34,28 +34,43 @@ class SkinConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetStringConfig("OriginalWeaponSkinDescription")
     }
     GetDefaultFlySkinIconPath(n) {
-        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("OriginalParaglidingSkinIcon") : 0 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("OriginalSoarWingIcon") : ""
+        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig(
+            "OriginalParaglidingSkinIcon") : 0 === n ? CommonParamById_1.configCommonParamById.GetStringConfig(
+                "OriginalSoarWingIcon") : ""
     }
     GetDefaultFlySkinName(n) {
-        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("OriginalParaglidingSkinName") : 0 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("OriginalSoarWingSkinName") : ""
+        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig(
+            "OriginalParaglidingSkinName") : 0 === n ? CommonParamById_1.configCommonParamById.GetStringConfig(
+                "OriginalSoarWingSkinName") : ""
     }
     GetDefaultFlySkinDescription(n) {
-        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("OriginalParaglidingSkinDescription") : 0 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("OriginalSoarWingSkinDescription") : ""
+        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig(
+                "OriginalParaglidingSkinDescription") : 0 === n ? CommonParamById_1.configCommonParamById
+            .GetStringConfig("OriginalSoarWingSkinDescription") : ""
     }
     GetDefaultFlySkinTypeDescription(n) {
-        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("OriginalParaglidingSkinTypeDesc") : 0 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("OriginalSoarWingSkinTypeDesc") : ""
+        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig(
+                "OriginalParaglidingSkinTypeDesc") : 0 === n ? CommonParamById_1.configCommonParamById
+            .GetStringConfig("OriginalSoarWingSkinTypeDesc") : ""
     }
     GetDefaultFlySkinStandAnimPath(n) {
-        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("OriginalParaglidingSkinStandAnim") : 0 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("OriginalSoarWingSkinStandAnim") : ""
+        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig(
+                "OriginalParaglidingSkinStandAnim") : 0 === n ? CommonParamById_1.configCommonParamById
+            .GetStringConfig("OriginalSoarWingSkinStandAnim") : ""
     }
     GetDefaultFlySkinModelId(n) {
-        return 1 === n ? CommonParamById_1.configCommonParamById.GetIntConfig("OriginalParaglidingSkinModelId") : 0 === n ? CommonParamById_1.configCommonParamById.GetIntConfig("OriginalSoarWingSkinModelId") : 0
+        return 1 === n ? CommonParamById_1.configCommonParamById.GetIntConfig(
+            "OriginalParaglidingSkinModelId") : 0 === n ? CommonParamById_1.configCommonParamById.GetIntConfig(
+                "OriginalSoarWingSkinModelId") : 0
     }
     GetFlySkinModelOffsetTransform(n) {
-        return 1 === n ? CommonParamById_1.configCommonParamById.GetFloatArrayConfig("ParaglidingSkinOffsetTransform") : 0 === n ? CommonParamById_1.configCommonParamById.GetFloatArrayConfig("SoarWingSkinOffsetTransform") : void 0
+        return 1 === n ? CommonParamById_1.configCommonParamById.GetFloatArrayConfig(
+                "ParaglidingSkinOffsetTransform") : 0 === n ? CommonParamById_1.configCommonParamById
+            .GetFloatArrayConfig("SoarWingSkinOffsetTransform") : void 0
     }
     GetFlySkinModelCameraId(n) {
-        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("ParaglidingSkinCameraId") : 0 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("SoarWingSkinCameraId") : ""
+        return 1 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("ParaglidingSkinCameraId") :
+            0 === n ? CommonParamById_1.configCommonParamById.GetStringConfig("SoarWingSkinCameraId") : ""
     }
     GetFlySkinTabName(n) {
         return 1 === n ? "Text_ParaglidingSkinTab_Text" : 0 === n ? "Text_SoarWingSkinTab_Text" : ""
@@ -64,7 +79,8 @@ class SkinConfig extends ConfigBase_1.ConfigBase {
         return 1 === n ? "T_IconParagliding" : 0 === n ? "T_IconSoarWing" : ""
     }
     GetFlySkinEquipBtnTextId(n, e) {
-        return 1 === n ? e ? "GliderSkin_EquipmentStatus_Equip" : "GliderSkin_EquipmentStatus_IsEquipped" : 0 === n ? e ? "SoarWingSkin_EquipmentStatus_Equip" : "SoarWingSkin_EquipmentStatus_IsEquipped" : ""
+        return 1 === n ? e ? "GliderSkin_EquipmentStatus_Equip" : "GliderSkin_EquipmentStatus_IsEquipped" :
+            0 === n ? e ? "SoarWingSkin_EquipmentStatus_Equip" : "SoarWingSkin_EquipmentStatus_IsEquipped" : ""
     }
     GetFlySkinSpawnEffectId(n) {
         return 1 === n ? "GliderEffect" : 0 === n ? "SoarWingEffect" : ""

@@ -11,13 +11,16 @@ class MarkItemComponentHandle {
         this.OnInit()
     }
     Update() {
-        void 0 === this.Context.MarkItemEntity || this.Context.MarkItem.IsDestroy && !MapDefine_1.hasSingleComponentMarkType.has(this.Context.MarkItem.MarkType) || this.OnUpdate()
+        void 0 === this.Context.MarkItemEntity || this.Context.MarkItem.IsDestroy && !MapDefine_1
+            .hasSingleComponentMarkType.has(this.Context.MarkItem.MarkType) || this.OnUpdate()
     }
     SetVisible(t) {
-        void 0 === this.Context.MarkItemEntity || this.Context.MarkItem.IsDestroy && !MapDefine_1.hasSingleComponentMarkType.has(this.Context.MarkItem.MarkType) || this.OnSetVisible(t)
+        void 0 === this.Context.MarkItemEntity || this.Context.MarkItem.IsDestroy && !MapDefine_1
+            .hasSingleComponentMarkType.has(this.Context.MarkItem.MarkType) || this.OnSetVisible(t)
     }
     ApplyModified() {
-        void 0 === this.Context.MarkItemEntity || this.Context.MarkItem.IsDestroy && !MapDefine_1.hasSingleComponentMarkType.has(this.Context.MarkItem.MarkType) || this.OnApplyModified()
+        void 0 === this.Context.MarkItemEntity || this.Context.MarkItem.IsDestroy && !MapDefine_1
+            .hasSingleComponentMarkType.has(this.Context.MarkItem.MarkType) || this.OnApplyModified()
     }
     Dispose() {
         this.OnDispose()
@@ -41,7 +44,8 @@ class MarkItemComponentHandle {
         return this.ComponentInternal
     }
     DestroyComponent() {
-        void 0 !== this.ComponentInternal && (this.ComponentInternal.RecycleToPool(), this.ComponentInternal = void 0)
+        void 0 !== this.ComponentInternal && (this.ComponentInternal.RecycleToPool(), this.ComponentInternal =
+            void 0)
     }
     IsComponentValid(t) {
         return !!(t.IsStart || t.IsShowOrShowing || t.IsHideOrHiding)

@@ -11,10 +11,13 @@ class QuestViewStep extends StepBaseItem_1.StepBaseItem {
         super(...arguments), this.Qct = []
     }
     OnRegisterComponent() {
-        super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, ue_1.UIItem]), this.ComponentRegisterInfos.push([3, ue_1.UIItem]), this.ComponentRegisterInfos.push([4, ue_1.UIItem])
+        super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, ue_1.UIItem]), this
+            .ComponentRegisterInfos.push([3, ue_1.UIItem]), this.ComponentRegisterInfos.push([4, ue_1.UIItem])
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.GetItem(3)?.SetUIActive(!0), this.GetItem(4)?.SetUIActive(!0);
+        await super.OnBeforeStartAsync(), this.GetItem(3)
+            ?.SetUIActive(!0), this.GetItem(4)
+            ?.SetUIActive(!0);
         var t = this.GetItem(2),
             e = new QuestViewChildStep_1.QuestViewChildStep(0, 0);
         await e.CreateThenShowByActorAsync(t.GetOwner(), 1), await e.HideAsync(), this.Qct.push(e)
@@ -27,7 +30,10 @@ class QuestViewStep extends StepBaseItem_1.StepBaseItem {
                 Count: t,
                 LastActiveStep: e
             } = await this.Xct();
-            !this.DescribeTextVisible && 1 === t && e && (this.CopyStepInfo(e), e.SetActive(!1), t = 0, e = void 0), this.GetItem(3)?.SetUIActive(this.DescribeTextVisible), this.GetItem(4)?.SetUIActive(this.DescribeTextVisible || 0 < t)
+            !this.DescribeTextVisible && 1 === t && e && (this.CopyStepInfo(e), e.SetActive(!1), t = 0, e =
+                    void 0), this.GetItem(3)
+                ?.SetUIActive(this.DescribeTextVisible), this.GetItem(4)
+                ?.SetUIActive(this.DescribeTextVisible || 0 < t)
         } else this.SetActive(!1)
     }
     async Xct() {
@@ -47,7 +53,10 @@ class QuestViewStep extends StepBaseItem_1.StepBaseItem {
         const u = [];
         for (let e = 0; e < r.SubStepInfos.length; e++) {
             let t = void 0;
-            this.Qct.length > e ? t = this.Qct[e] : ((i = LguiUtil_1.LguiUtil.CopyItem(s, s.GetParentAsUIItem())).SetHierarchyIndex(++a), t = new QuestViewChildStep_1.QuestViewChildStep(0, e), u.push(t.CreateThenShowByActorAsync(i.GetOwner(), 1)), this.Qct.push(t))
+            this.Qct.length > e ? t = this.Qct[e] : ((i = LguiUtil_1.LguiUtil.CopyItem(s, s
+                .GetParentAsUIItem()))
+                .SetHierarchyIndex(++a), t = new QuestViewChildStep_1.QuestViewChildStep(0, e), u.push(t
+                    .CreateThenShowByActorAsync(i.GetOwner(), 1)), this.Qct.push(t))
         }
         await Promise.all(u), u.length = 0, r.SubStepInfos.forEach((t, e) => {
             u.push(this.Qct[e].Refresh(r, t))

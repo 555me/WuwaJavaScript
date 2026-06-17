@@ -8,14 +8,18 @@ const UE = require("ue"),
     AiStateMachineState_1 = require("./AiStateMachineState");
 class AiStateMachineStateMeshVisible extends AiStateMachineState_1.AiStateMachineState {
     constructor() {
-        super(...arguments), this.Tag = void 0, this.Visible = !1, this.PropagateToChildren = !1, this.MeshComponentsCache = void 0
+        super(...arguments), this.Tag = void 0, this.Visible = !1, this.PropagateToChildren = !1, this
+            .MeshComponentsCache = void 0
     }
     OnInit(t) {
-        return this.Tag = new UE.FName(t.BindMeshVisible.Tag), this.Visible = t.BindMeshVisible.Visible, this.PropagateToChildren = t.BindMeshVisible.PropagateToChildren, !0
+        return this.Tag = new UE.FName(t.BindMeshVisible.Tag), this.Visible = t.BindMeshVisible.Visible, this
+            .PropagateToChildren = t.BindMeshVisible.PropagateToChildren, !0
     }
     xne() {
         var t;
-        this.MeshComponentsCache || (t = this.Node.ActorComponent.Actor.GetComponentsByTag(UE.SkeletalMeshComponent.StaticClass(), this.Tag), this.MeshComponentsCache = (0, ObjectUtils_1.ueArrayToArray)(t))
+        this.MeshComponentsCache || (t = this.Node.ActorComponent.Actor.GetComponentsByTag(UE
+            .SkeletalMeshComponent.StaticClass(), this.Tag), this.MeshComponentsCache = (0,
+            ObjectUtils_1.ueArrayToArray)(t))
     }
     OnActivate(t, i) {
         if (this.xne(), this.MeshComponentsCache)

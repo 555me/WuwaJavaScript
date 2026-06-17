@@ -9,12 +9,14 @@ class BehaviorButtonMapping {
     Add(t, e) {
         for (const s of t) {
             let t = this.Tet.get(s);
-            t ? t.add(e) : ((t = new Set).add(e), this.Tet.set(s, t))
+            t ? t.add(e) : ((t = new Set)
+                .add(e), this.Tet.set(s, t))
         }
     }
     AddSingle(t, e) {
         let s = this.Tet.get(t);
-        s ? s.add(e) : ((s = new Set).add(e), this.Tet.set(t, s))
+        s ? s.add(e) : ((s = new Set)
+            .add(e), this.Tet.set(t, s))
     }
     Get(t) {
         return this.Tet.get(t)

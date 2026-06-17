@@ -30,12 +30,14 @@ class BattleInputData {
     }
     GetMoveAxisList() {
         var t, i, s = [];
-        for ([t, i] of this.OnGetAxisMap()) i !== InputEnums_1.EInputAxis.MoveForward && i !== InputEnums_1.EInputAxis.MoveRight || s.push(t);
+        for ([t, i] of this.OnGetAxisMap()) i !== InputEnums_1.EInputAxis.MoveForward && i !== InputEnums_1
+            .EInputAxis.MoveRight || s.push(t);
         return s
     }
     GetCameraAxisList() {
         var t, i, s = [];
-        for ([t, i] of this.OnGetAxisMap()) i !== InputEnums_1.EInputAxis.LookUp && i !== InputEnums_1.EInputAxis.Turn && i !== InputEnums_1.EInputAxis.Zoom || s.push(t);
+        for ([t, i] of this.OnGetAxisMap()) i !== InputEnums_1.EInputAxis.LookUp && i !== InputEnums_1.EInputAxis
+            .Turn && i !== InputEnums_1.EInputAxis.Zoom || s.push(t);
         return s
     }
     CheckActionInAllowFightActionNameList(t, i) {

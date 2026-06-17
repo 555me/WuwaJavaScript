@@ -21,7 +21,10 @@ class WidgetCamera extends Entity_1.Entity {
         return this.ele
     }
     OnCreate(e) {
-        return e ? !!this.AddComponent(WidgetCameraBlendComponent_1.WidgetCameraBlendComponent, 0, e) && !!this.AddComponent(WidgetCameraDisplayComponent_1.WidgetCameraDisplayComponent, 0, e) && (this.RegisterToGameBudgetController(void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "Invalid CameraModelInstance on Create FightCamera"), !1)
+        return e ? !!this.AddComponent(WidgetCameraBlendComponent_1.WidgetCameraBlendComponent, 0, e) && !!this
+            .AddComponent(WidgetCameraDisplayComponent_1.WidgetCameraDisplayComponent, 0, e) && (this
+                .RegisterToGameBudgetController(void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error(
+                "Camera", 57, "Invalid CameraModelInstance on Create FightCamera"), !1)
     }
     OnStart() {
         return this.ade = this.GetComponent(11), this.ele = this.GetComponent(12), !0

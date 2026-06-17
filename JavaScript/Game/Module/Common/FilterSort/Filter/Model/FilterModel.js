@@ -22,7 +22,8 @@ class FilterModel extends ModelBase_1.ModelBase {
         if (e !== FilterSortDefine_1.FILTER_SORT_UNVALUE_UNIQUE_ID) return this.nDt.get(e)
     }
     ClearData(e) {
-        e !== FilterSortDefine_1.FILTER_SORT_UNVALUE_UNIQUE_ID && this.nDt.get(e)?.ClearSelectRuleData()
+        e !== FilterSortDefine_1.FILTER_SORT_UNVALUE_UNIQUE_ID && this.nDt.get(e)
+            ?.ClearSelectRuleData()
     }
     GetFilterList(e, t, r) {
         var t = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(t),
@@ -38,17 +39,26 @@ class FilterModel extends ModelBase_1.ModelBase {
         return this.sDt.GetFilterItemDataList(e, t)
     }
     GetFilterConfigData(e, t, r) {
-        if (ConfigManager_1.ConfigManager.SortConfig.IsConfigSortSave(e, t)) return e = ConfigManager_1.ConfigManager.SortConfig.GetConfigSortFormatId(e, t, r), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterConfig)?.get(e)
+        if (ConfigManager_1.ConfigManager.SortConfig.IsConfigSortSave(e, t)) return e = ConfigManager_1
+            .ConfigManager.SortConfig.GetConfigSortFormatId(e, t, r), LocalStorage_1.LocalStorage.GetPlayer(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.FilterConfig)
+            ?.get(e)
     }
     SetFilterConfigData(t, r, a, i) {
         if (ConfigManager_1.ConfigManager.SortConfig.IsConfigSortSave(t, r)) {
             t = ConfigManager_1.ConfigManager.SortConfig.GetConfigSortFormatId(t, r, i);
-            let e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterConfig);
-            (e = e || new Map).set(t, a), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterConfig, e)
+            let e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .FilterConfig);
+            (e = e || new Map)
+            .set(t, a), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .FilterConfig, e)
         }
     }
     ClearFilterConfigData(e, t, r) {
-        ConfigManager_1.ConfigManager.SortConfig.IsConfigSortSave(e, t) && (e = ConfigManager_1.ConfigManager.SortConfig.GetConfigSortFormatId(e, t, r), t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterConfig)) && (t.delete(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterConfig, t))
+        ConfigManager_1.ConfigManager.SortConfig.IsConfigSortSave(e, t) && (e = ConfigManager_1.ConfigManager
+            .SortConfig.GetConfigSortFormatId(e, t, r), t = LocalStorage_1.LocalStorage.GetPlayer(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.FilterConfig)) && (t.delete(e), LocalStorage_1
+            .LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterConfig, t))
     }
 }
 exports.FilterModel = FilterModel;

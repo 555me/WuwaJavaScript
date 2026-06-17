@@ -11,10 +11,12 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class SortItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.pDt = 0, this.he = "", this.vUt = 1, this.j5e = void 0, this.MUt = void 0, this.gDt = t => {
+        super(), this.pDt = 0, this.he = "", this.vUt = 1, this.j5e = void 0, this.MUt = void 0, this.gDt =
+        t => {
             this.j5e?.(t, this.pDt, this.he)
         }, this.Lke = () => {
-            return 1 === this.GetExtendToggle(1).ToggleState || !this.MUt || this.MUt()
+            return 1 === this.GetExtendToggle(1)
+                .ToggleState || !this.MUt || this.MUt()
         }, this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent() {
@@ -28,23 +30,29 @@ class SortItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(1).CanExecuteChange.Bind(this.Lke)
+        this.GetExtendToggle(1)
+            .CanExecuteChange.Bind(this.Lke)
     }
     OnBeforeDestroy() {
-        this.GetExtendToggle(1).CanExecuteChange.Unbind()
+        this.GetExtendToggle(1)
+            .CanExecuteChange.Unbind()
     }
     qWe() {
-        this.he = ConfigManager_1.ConfigManager.SortConfig.GetSortRuleName(this.pDt, this.vUt), this.GetText(0).SetText(this.he)
+        this.he = ConfigManager_1.ConfigManager.SortConfig.GetSortRuleName(this.pDt, this.vUt), this.GetText(0)
+            .SetText(this.he)
     }
     UTt() {
         var t = ConfigManager_1.ConfigManager.SortConfig.GetSortRuleAttributeId(this.pDt, this.vUt),
             i = 0 < t,
-            t = i ? ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexIcon(t) : ConfigManager_1.ConfigManager.SortConfig.GetSortRuleIcon(this.pDt, this.vUt),
+            t = i ? ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexIcon(t) : ConfigManager_1
+            .ConfigManager.SortConfig.GetSortRuleIcon(this.pDt, this.vUt),
             e = this.GetTexture(2);
-        StringUtils_1.StringUtils.IsBlank(t) ? e.SetUIActive(!1) : (e.SetUIActive(!0), this.SetTextureByPath(t, e), e.SetChangeColor(i, e.changeColor))
+        StringUtils_1.StringUtils.IsBlank(t) ? e.SetUIActive(!1) : (e.SetUIActive(!0), this.SetTextureByPath(t,
+            e), e.SetChangeColor(i, e.changeColor))
     }
     EUt(t) {
-        this.GetExtendToggle(1).SetToggleStateForce(t ? 1 : 0)
+        this.GetExtendToggle(1)
+            .SetToggleStateForce(t ? 1 : 0)
     }
     SetToggleFunction(t) {
         this.j5e = t
@@ -62,16 +70,18 @@ class SortItem extends UiPanelBase_1.UiPanelBase {
 }
 class AttributeSortGroup extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.eGe = void 0, this.SUt = new Map, this.Mne = 0, this.wTt = 0, this.vUt = 1, this.yUt = 0, this.IUt = (t, i, e) => {
-            var i = new SortItem(i),
-                s = (i.SetToggleFunction(this.TUt), i.SetCanExecuteChange(this.Lke), this.LUt(t));
-            return i.ShowSortItem(t, this.vUt, s + 1), {
-                Key: t,
-                Value: i
-            }
-        }, this.TUt = (t, i, e) => {
-            1 === t ? this.SUt.set(i, e) : (this.SUt.delete(i), this.DUt(i)), this.RUt(), this.RDt()
-        }, this.Lke = () => 0 === this.yUt || this.SUt.size < this.yUt, this.CreateThenShowByActor(t.GetOwner())
+        super(), this.eGe = void 0, this.SUt = new Map, this.Mne = 0, this.wTt = 0, this.vUt = 1, this.yUt = 0,
+            this.IUt = (t, i, e) => {
+                var i = new SortItem(i),
+                    s = (i.SetToggleFunction(this.TUt), i.SetCanExecuteChange(this.Lke), this.LUt(t));
+                return i.ShowSortItem(t, this.vUt, s + 1), {
+                    Key: t,
+                    Value: i
+                }
+            }, this.TUt = (t, i, e) => {
+                1 === t ? this.SUt.set(i, e) : (this.SUt.delete(i), this.DUt(i)), this.RUt(), this.RDt()
+            }, this.Lke = () => 0 === this.yUt || this.SUt.size < this.yUt, this.CreateThenShowByActor(t
+                .GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -93,18 +103,21 @@ class AttributeSortGroup extends UiPanelBase_1.UiPanelBase {
         return -1
     }
     DUt(t) {
-        this.eGe.GetLayoutItemByKey(t).RefreshIndex(0)
+        this.eGe.GetLayoutItemByKey(t)
+            .RefreshIndex(0)
     }
     RUt() {
         let t = 0;
-        for (const i of this.SUt.keys()) this.eGe.GetLayoutItemByKey(i).RefreshIndex(t + 1), t++
+        for (const i of this.SUt.keys()) this.eGe.GetLayoutItemByKey(i)
+            .RefreshIndex(t + 1), t++
     }
     mDt() {
         var t = ModelManager_1.ModelManager.SortModel.GetSortResultData(this.wTt);
         this.Mne = t.ConfigId
     }
     UUt() {
-        var t = ModelManager_1.ModelManager.SortModel.GetSortResultData(this.wTt).GetSelectAttributeSort();
+        var t = ModelManager_1.ModelManager.SortModel.GetSortResultData(this.wTt)
+            .GetSelectAttributeSort();
         if (t)
             for (var [i, e] of t) this.SUt.set(i, e)
     }
@@ -114,7 +127,8 @@ class AttributeSortGroup extends UiPanelBase_1.UiPanelBase {
     }
     RDt() {
         var t = this.GetText(0);
-        0 === this.yUt ? LguiUtil_1.LguiUtil.SetLocalText(t, "AttributeSortName") : LguiUtil_1.LguiUtil.SetLocalText(t, "AttributeSortLimitName", this.SUt.size, this.yUt)
+        0 === this.yUt ? LguiUtil_1.LguiUtil.SetLocalText(t, "AttributeSortName") : LguiUtil_1.LguiUtil
+            .SetLocalText(t, "AttributeSortLimitName", this.SUt.size, this.yUt)
     }
     Init(t) {
         this.wTt = t, this.mDt(), this.UUt(), this.AUt(), this.RDt()

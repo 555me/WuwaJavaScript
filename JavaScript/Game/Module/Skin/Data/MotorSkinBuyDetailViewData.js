@@ -38,19 +38,24 @@ class MotorSkinBuyDetailViewData {
         return this.fyl[this.NOe]
     }
     GetDiscountText() {
-        return this.GetCurrentGoodsData() ? this.GetCurrentGoodsData().GetDiscountText() : ""
+        return this.GetCurrentGoodsData() ? this.GetCurrentGoodsData()
+            .GetDiscountText() : ""
     }
     GetDiscountTimeData() {
-        if (this.GetCurrentGoodsData()) return this.GetCurrentGoodsData().GetDiscountTimeData()
+        if (this.GetCurrentGoodsData()) return this.GetCurrentGoodsData()
+            .GetDiscountTimeData()
     }
     GetIfDirect() {
-        return !!this.GetCurrentGoodsData() && this.GetCurrentGoodsData().GetIfDirect()
+        return !!this.GetCurrentGoodsData() && this.GetCurrentGoodsData()
+            .GetIfDirect()
     }
     GetPriceData() {
-        if (this.GetCurrentGoodsData()) return this.GetCurrentGoodsData().GetPriceData()
+        if (this.GetCurrentGoodsData()) return this.GetCurrentGoodsData()
+            .GetPriceData()
     }
     GetDirectPriceText() {
-        return this.GetCurrentGoodsData() ? this.GetCurrentGoodsData().GetDirectPriceText() : ""
+        return this.GetCurrentGoodsData() ? this.GetCurrentGoodsData()
+            .GetDirectPriceText() : ""
     }
 }
 exports.MotorSkinBuyDetailViewData = MotorSkinBuyDetailViewData;

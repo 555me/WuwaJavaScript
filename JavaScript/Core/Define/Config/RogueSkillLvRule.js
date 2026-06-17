@@ -12,19 +12,23 @@ class RogueSkillLvRule {
         return this.level()
     }
     get SkillLevel() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.skilllevelLength(), this.skilllevelKey, this.skilllevelValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.skilllevelLength(), this.skilllevelKey, this.skilllevelValue,
+            this)
     }
     skilllevelKey(t) {
-        return this.skilllevel(t)?.key()
+        return this.skilllevel(t)
+            ?.key()
     }
     skilllevelValue(t) {
-        return this.skilllevel(t)?.value()
+        return this.skilllevel(t)
+            ?.value()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRogueSkillLvRule(t, e) {
-        return (e || new RogueSkillLvRule).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RogueSkillLvRule)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     level() {
         var t = this.J7.__offset(this.z7, 4);
@@ -35,7 +39,8 @@ class RogueSkillLvRule {
     }
     skilllevel(t, e) {
         var i = this.J7.__offset(this.z7, 6);
-        return i ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     skilllevelLength() {
         var t = this.J7.__offset(this.z7, 6);

@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbChessmanPickInteraction {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.V$h = !1, this.j$h = void 0, this.H$h = !1, this.W$h = void 0, this.Q$h = !1, this.K$h = 0, this.$$h = !1, this.X$h = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.V$h = !1, this.j$h = void 0, this.H$h = !1,
+            this.W$h = void 0, this.Q$h = !1, this.K$h = 0, this.$$h = !1, this.X$h = void 0
     }
     static Create(t) {
         if (t) return new FbChessmanPickInteraction(t)

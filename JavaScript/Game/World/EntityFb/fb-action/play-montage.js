@@ -12,10 +12,12 @@ class PlayMontage {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsPlayMontage(t, i) {
-        return (i || new PlayMontage).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PlayMontage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPlayMontage(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PlayMontage).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PlayMontage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class PlayMontage {
     }
     actionMontage(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new action_montage_js_1.ActionMontage).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new action_montage_js_1.ActionMontage)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     expressionMontage(t) {
         var i = this.bb.__offset(this.bb_pos, 8);

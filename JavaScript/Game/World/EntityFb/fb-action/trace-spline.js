@@ -11,10 +11,12 @@ class TraceSpline {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTraceSpline(t, e) {
-        return (e || new TraceSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TraceSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTraceSpline(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TraceSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TraceSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     effectPath(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class TraceSpline {
         return t.endObject()
     }
     static createTraceSpline(t, e, i, r) {
-        return TraceSpline.startTraceSpline(t), TraceSpline.addEffectPath(t, e), TraceSpline.addDuration(t, i), TraceSpline.addSplineEntityId(t, r), TraceSpline.endTraceSpline(t)
+        return TraceSpline.startTraceSpline(t), TraceSpline.addEffectPath(t, e), TraceSpline.addDuration(t, i),
+            TraceSpline.addSplineEntityId(t, r), TraceSpline.endTraceSpline(t)
     }
 }
 exports.TraceSpline = TraceSpline;

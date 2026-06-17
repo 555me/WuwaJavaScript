@@ -16,11 +16,12 @@ const UE = require("ue"),
     hitCaseSocket = new UE.FName("HitCase");
 class LockExecutionHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     constructor() {
-        super(...arguments), this.jma = new Vector2D_1.Vector2D, this.koi = void 0, this.sDe = void 0, this.v$e = !1, this.dce = !1, this.Foi = 0, this.VJe = (t, e, i) => {
-            t && 1 === i ? this.Voi(e) : this.Hoi(e)
-        }, this.zpe = () => {
-            this.sDe && this.fat()
-        }
+        super(...arguments), this.jma = new Vector2D_1.Vector2D, this.koi = void 0, this.sDe = void 0, this
+            .v$e = !1, this.dce = !1, this.Foi = 0, this.VJe = (t, e, i) => {
+                t && 1 === i ? this.Voi(e) : this.Hoi(e)
+            }, this.zpe = () => {
+                this.sDe && this.fat()
+            }
     }
     OnInitialize() {
         this.Foi = CommonParamById_1.configCommonParamById.GetIntConfig("LockExecutionShowDistance")
@@ -32,7 +33,8 @@ class LockExecutionHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, this.VJe)
     }
     Voi(t) {
-        this.sDe?.Id !== t && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) ? (this.m$e(), this.sDe = t, this._o()) : this.fat())
+        this.sDe?.Id !== t && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) ? (this.m$e(),
+            this.sDe = t, this._o()) : this.fat())
     }
     Hoi(t) {
         this.sDe?.Id === t && this.fat()
@@ -44,31 +46,42 @@ class LockExecutionHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         this.m$e(), this.dce = !1, this.joi(), this.sDe = void 0
     }
     c$e() {
-        this.sDe && EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe)
+        this.sDe && EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity,
+            this.zpe)
     }
     m$e() {
-        this.sDe && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe)
+        this.sDe && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity,
+            this.zpe)
     }
     OnTick(t) {
-        super.OnTick(t), this.v$e || this.koi && (this.Woi(), this.dce ? this.koi.TryShow() : this.koi.TryHide(!0))
+        super.OnTick(t), this.v$e || this.koi && (this.Woi(), this.dce ? this.koi.TryShow() : this.koi.TryHide(!
+            0))
     }
     Woi() {
         var t, e;
-        this.sDe?.Valid && (t = this.Koi()) && (e = CameraController_1.CameraController.MainModel.CameraLocation, !(Math.pow(e.X - t.X, 2) + Math.pow(e.Y - t.Y, 2) + Math.pow(e.Z - t.Z, 2) < this.Foi)) && HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(t, this.jma) ? (this.dce = !0, this.koi.GetRootItem().SetAnchorOffset(this.jma.ToUeVector2D(!0))) : this.dce = !1
+        this.sDe?.Valid && (t = this.Koi()) && (e = CameraController_1.CameraController.MainModel
+            .CameraLocation, !(Math.pow(e.X - t.X, 2) + Math.pow(e.Y - t.Y, 2) + Math.pow(e.Z - t.Z, 2) <
+                this.Foi)) && HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(t, this.jma) ? (
+            this.dce = !0, this.koi.GetRootItem()
+            .SetAnchorOffset(this.jma.ToUeVector2D(!0))) : this.dce = !1
     }
     uoi() {
         this.koi ? (this.Woi(), this.dce ? this.koi.TryShow() : this.koi.TryHide(!0)) : this.foi()
     }
     foi() {
-        this.v$e || (this.v$e = !0, this.NewHudUnit(LockExecutionUnit_1.LockExecutionUnit, "UiItem_PutDeath", !1).then(t => {
-            t && !this.IsDestroyed && (this.v$e = !1, this.koi = t, this.Woi(), this.dce ? this.koi.TryShow() : this.koi.TryHide(!1))
-        }, () => {}))
+        this.v$e || (this.v$e = !0, this.NewHudUnit(LockExecutionUnit_1.LockExecutionUnit, "UiItem_PutDeath", !
+                1)
+            .then(t => {
+                t && !this.IsDestroyed && (this.v$e = !1, this.koi = t, this.Woi(), this.dce ? this.koi
+                    .TryShow() : this.koi.TryHide(!1))
+            }, () => {}))
     }
     joi() {
         this.koi && this.koi.TryHide(!0)
     }
     Koi() {
-        var t = this.sDe.Entity.GetComponent(1).Owner;
+        var t = this.sDe.Entity.GetComponent(1)
+            .Owner;
         if (t instanceof TsBaseCharacter_1.default) return t.Mesh.D_GetSocketLocation(hitCaseSocket)
     }
 }

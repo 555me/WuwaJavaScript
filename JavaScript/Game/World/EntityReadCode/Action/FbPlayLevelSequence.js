@@ -6,7 +6,9 @@ const FbEaseData_1 = require("./FbEaseData"),
     UnionLevelSequenceTransitionHelper_1 = require("./UnionLevelSequenceTransitionHelper");
 class FbPlayLevelSequence {
     constructor(e) {
-        this.FbDataInternal = e, this.Ybh = !1, this.zbh = void 0, this.Jbh = !1, this.Zbh = !1, this.eLh = !1, this.tLh = void 0, this.iLh = !1, this.rLh = void 0, this.oLh = !1, this.nLh = void 0, this.sLh = !1, this.aLh = void 0, this.F4h = !1, this.DTo = 0, this.DDc = !1, this.UDc = void 0
+        this.FbDataInternal = e, this.Ybh = !1, this.zbh = void 0, this.Jbh = !1, this.Zbh = !1, this.eLh = !1, this
+            .tLh = void 0, this.iLh = !1, this.rLh = void 0, this.oLh = !1, this.nLh = void 0, this.sLh = !1, this
+            .aLh = void 0, this.F4h = !1, this.DTo = 0, this.DDc = !1, this.UDc = void 0
     }
     static Create(e) {
         if (e) return new FbPlayLevelSequence(e)
@@ -25,17 +27,26 @@ class FbPlayLevelSequence {
     }
     get Intro() {
         var e, t;
-        return !this.oLh && (this.oLh = !0, e = this.FbDataInternal.introType(), t = UnionLevelSequenceTransitionHelper_1.UnionLevelSequenceTransitionHelper.GetUnionLevelSequenceTransitionObject(e)) && (this.nLh = UnionLevelSequenceTransitionHelper_1.UnionLevelSequenceTransitionHelper.ReadUnionLevelSequenceTransition(e, this.FbDataInternal.intro(t))), this.nLh
+        return !this.oLh && (this.oLh = !0, e = this.FbDataInternal.introType(), t =
+            UnionLevelSequenceTransitionHelper_1.UnionLevelSequenceTransitionHelper
+            .GetUnionLevelSequenceTransitionObject(e)) && (this.nLh = UnionLevelSequenceTransitionHelper_1
+            .UnionLevelSequenceTransitionHelper.ReadUnionLevelSequenceTransition(e, this.FbDataInternal.intro(
+                t))), this.nLh
     }
     get Outro() {
         var e, t;
-        return !this.sLh && (this.sLh = !0, e = this.FbDataInternal.outroType(), t = UnionLevelSequenceTransitionHelper_1.UnionLevelSequenceTransitionHelper.GetUnionLevelSequenceTransitionObject(e)) && (this.aLh = UnionLevelSequenceTransitionHelper_1.UnionLevelSequenceTransitionHelper.ReadUnionLevelSequenceTransition(e, this.FbDataInternal.outro(t))), this.aLh
+        return !this.sLh && (this.sLh = !0, e = this.FbDataInternal.outroType(), t =
+            UnionLevelSequenceTransitionHelper_1.UnionLevelSequenceTransitionHelper
+            .GetUnionLevelSequenceTransitionObject(e)) && (this.aLh = UnionLevelSequenceTransitionHelper_1
+            .UnionLevelSequenceTransitionHelper.ReadUnionLevelSequenceTransition(e, this.FbDataInternal.outro(
+                t))), this.aLh
     }
     get Rate() {
         return this.F4h || (this.F4h = !0, this.DTo = this.FbDataInternal.rate()), this.DTo
     }
     get RateEase() {
-        return this.DDc || (this.DDc = !0, this.UDc = FbEaseData_1.FbEaseData.Create(this.FbDataInternal.rateEase())), this.UDc
+        return this.DDc || (this.DDc = !0, this.UDc = FbEaseData_1.FbEaseData.Create(this.FbDataInternal
+        .rateEase())), this.UDc
     }
 }
 exports.FbPlayLevelSequence = FbPlayLevelSequence;

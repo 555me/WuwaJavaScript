@@ -12,7 +12,9 @@ class PinballMainChapterProgressItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     Refresh(e, r, t) {
-        this.GetSprite(1).SetUIActive(1 === e.PassStatus), this.GetSprite(0).SetUIActive(0 === e.PassStatus)
+        this.GetSprite(1)
+            .SetUIActive(1 === e.PassStatus), this.GetSprite(0)
+            .SetUIActive(0 === e.PassStatus)
     }
 }
 exports.PinballMainChapterProgressItem = PinballMainChapterProgressItem;

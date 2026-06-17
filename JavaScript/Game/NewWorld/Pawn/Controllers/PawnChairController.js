@@ -9,7 +9,10 @@ const puerts_1 = require("puerts"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class SubEntityInteractLogicController {
     constructor(t) {
-        this.MasterEntity = void 0, this.Entity = void 0, this.CreatureDataComp = void 0, this.InteractComp = void 0, this.CreatureDataComp = t, this.Entity = t.Entity, this.InteractComp = this.Entity.GetComponent(213)?.GetInteractController()
+        this.MasterEntity = void 0, this.Entity = void 0, this.CreatureDataComp = void 0, this.InteractComp =
+            void 0, this.CreatureDataComp = t, this.Entity = t.Entity, this.InteractComp = this.Entity.GetComponent(
+                213)
+            ?.GetInteractController()
     }
     Possess(t, r = 0) {
         return !0
@@ -26,7 +29,8 @@ class SubEntityInteractLogicController {
     Dispose() {
         this.MasterEntity = void 0, this.Entity = void 0, this.CreatureDataComp = void 0, this.InteractComp = void 0
     }
-}(exports.SubEntityInteractLogicController = SubEntityInteractLogicController).TmpVector = Vector_1.Vector.Create(), SubEntityInteractLogicController.TmpVector2 = Vector_1.Vector.Create();
+}(exports.SubEntityInteractLogicController = SubEntityInteractLogicController)
+.TmpVector = Vector_1.Vector.Create(), SubEntityInteractLogicController.TmpVector2 = Vector_1.Vector.Create();
 class PawnChairController extends SubEntityInteractLogicController {
     constructor() {
         super(...arguments), this.x4a = 40, this.mrr = void 0
@@ -44,10 +48,13 @@ class PawnChairController extends SubEntityInteractLogicController {
             i = (r.DeepCopy(s.ActorLocationProxy), this.MasterEntity.GetComponent(2)),
             e = i.ScaledHalfHeight,
             i = i.ActorLocationProxy;
-        return (this.mrr || s).ActorRightProxy.Multiply(this.x4a, t), r.Z = this.mrr ? this.mrr.ActorLocationProxy.Z + e : i.Z, t.AdditionEqual(r), t
+        return (this.mrr || s)
+            .ActorRightProxy.Multiply(this.x4a, t), r.Z = this.mrr ? this.mrr.ActorLocationProxy.Z + e : i.Z, t
+            .AdditionEqual(r), t
     }
     GetForwardDirection() {
-        return this.Entity.GetComponent(1).ActorRightProxy
+        return this.Entity.GetComponent(1)
+            .ActorRightProxy
     }
     drr(r) {
         if (this.mrr && this.MasterEntity && this.mrr.GetIsSceneInteractionLoadCompleted()) {
@@ -56,7 +63,10 @@ class PawnChairController extends SubEntityInteractLogicController {
                 t = (0, puerts_1.$ref)(void 0),
                 e = (this.mrr.Owner.GetAttachedActors(t), (0, puerts_1.$unref)(t)),
                 o = e.Num();
-            0 === o && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "[PawnChairController.IgnoreChairActorsCollision] 场景交互物体未加载完全", ["itemPbDataId", this.CreatureDataComp.GetPbDataId()], ["OwnerPbDataId", this.mrr.CreatureData.GetPbDataId()]);
+            0 === o && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50,
+                "[PawnChairController.IgnoreChairActorsCollision] 场景交互物体未加载完全", ["itemPbDataId", this
+                    .CreatureDataComp.GetPbDataId()
+                ], ["OwnerPbDataId", this.mrr.CreatureData.GetPbDataId()]);
             for (let t = 0; t < o; ++t) {
                 var n = e.Get(t),
                     h = (0, puerts_1.$ref)(void 0),
@@ -64,7 +74,9 @@ class PawnChairController extends SubEntityInteractLogicController {
                     l = a.Num();
                 for (let t = 0; t < l; ++t) {
                     var u = a.Get(t);
-                    u.IsValid() && (i.Actor.IgnoreActorWhenMoving(a.Get(t), r, !0), (u = u)?.IsValid()) && u.GetComponentByClass(UE.StaticMeshComponent.StaticClass())?.SetCollisionResponseToChannel(2, s)
+                    u.IsValid() && (i.Actor.IgnoreActorWhenMoving(a.Get(t), r, !0), (u = u)
+                            ?.IsValid()) && u.GetComponentByClass(UE.StaticMeshComponent.StaticClass())
+                        ?.SetCollisionResponseToChannel(2, s)
                 }
             }
         }
@@ -77,7 +89,11 @@ class PawnChairController extends SubEntityInteractLogicController {
     }
     IsSceneInteractionLoadCompleted() {
         var t, r = this.Entity.GetComponent(218);
-        return !(!r || !r.GetIsSceneInteractionLoadCompleted() || (t = this.CreatureDataComp.GetPbDataId(), (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(t)) ? !(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t))?.Valid || (this.mrr = t.Entity.GetComponent(218), !this.mrr) || !this.mrr.GetIsSceneInteractionLoadCompleted() : (this.mrr = r, 0)))
+        return !(!r || !r.GetIsSceneInteractionLoadCompleted() || (t = this.CreatureDataComp.GetPbDataId(), (t =
+                ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(t)) ? !(t = ModelManager_1
+                .ModelManager.CreatureModel.GetEntityByPbDataId(t))
+            ?.Valid || (this.mrr = t.Entity.GetComponent(218), !this.mrr) || !this.mrr
+            .GetIsSceneInteractionLoadCompleted() : (this.mrr = r, 0)))
     }
 }
 exports.PawnChairController = PawnChairController;

@@ -13,7 +13,8 @@ class RedDotAdventureChallengeTab extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RedDotAdventureChallengeTabUpdate]
     }
     OnCheck(e) {
-        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && ModelManager_1.ModelManager.AdventureGuideModel.CheckRedDotChallengeTab()
+        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && ModelManager_1.ModelManager
+            .AdventureGuideModel.CheckRedDotChallengeTab()
     }
 }
 exports.RedDotAdventureChallengeTab = RedDotAdventureChallengeTab;

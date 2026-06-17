@@ -32,11 +32,13 @@ class FloroRanchCurrencyItem extends UiPanelBase_1.UiPanelBase {
         e = this.GetTexture(0), this.SetTextureByPath(this.qOu.GetIconPath(), e, void 0, () => {
             this.ATt()
         }), e = this.qOu.GetAmount();
-        this.GetText(2).SetText(ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(e))
+        this.GetText(2)
+            .SetText(ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(e))
     }
     ATt() {
         var e = this.GetUiTextureTransitionComponent(1);
-        e && e.SetAllStateTexture(this.GetTexture(0).GetTexture())
+        e && e.SetAllStateTexture(this.GetTexture(0)
+            .GetTexture())
     }
 }
 exports.FloroRanchCurrencyItem = FloroRanchCurrencyItem;

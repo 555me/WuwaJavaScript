@@ -13,14 +13,17 @@ class GetItem {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsGetItem(t, e) {
-        return (e || new GetItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new GetItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGetItem(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new GetItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new GetItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     items(t, e) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (e || new item_data_js_1.ItemData).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new item_data_js_1.ItemData)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     itemsLength() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -65,7 +68,8 @@ class GetItem {
         return t.endObject()
     }
     static createGetItem(t, e, i, s, r) {
-        return GetItem.startGetItem(t), GetItem.addItems(t, e), GetItem.addUiType(t, i), GetItem.addUiConfigType(t, s), GetItem.addUiConfig(t, r), GetItem.endGetItem(t)
+        return GetItem.startGetItem(t), GetItem.addItems(t, e), GetItem.addUiType(t, i), GetItem.addUiConfigType(t,
+            s), GetItem.addUiConfig(t, r), GetItem.endGetItem(t)
     }
 }
 exports.GetItem = GetItem;

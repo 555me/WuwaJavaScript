@@ -11,10 +11,12 @@ class Clock {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsClock(t, s) {
-        return (s || new Clock).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new Clock)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsClock(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new Clock).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new Clock)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,8 @@ class Clock {
         return t.endObject()
     }
     static createClock(t, s, i, r, e) {
-        return Clock.startClock(t), Clock.addType(t, s), Clock.addCompare(t, i), Clock.addStart(t, r), Clock.addEnd(t, e), Clock.endClock(t)
+        return Clock.startClock(t), Clock.addType(t, s), Clock.addCompare(t, i), Clock.addStart(t, r), Clock.addEnd(
+            t, e), Clock.endClock(t)
     }
 }
 exports.Clock = Clock;

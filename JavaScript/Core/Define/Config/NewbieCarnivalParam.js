@@ -32,7 +32,8 @@ class NewbieCarnivalParam {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsNewbieCarnivalParam(t, i) {
-        return (i || new NewbieCarnivalParam).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NewbieCarnivalParam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     activityid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -51,7 +52,9 @@ class NewbieCarnivalParam {
     }
     rolesArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetPaygiftsAt(t) {
         return this.paygifts(t)
@@ -66,7 +69,9 @@ class NewbieCarnivalParam {
     }
     paygiftsArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetGachaidsAt(t) {
         return this.gachaids(t)
@@ -81,7 +86,9 @@ class NewbieCarnivalParam {
     }
     gachaidsArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     roletask() {
         var t = this.J7.__offset(this.z7, 12);

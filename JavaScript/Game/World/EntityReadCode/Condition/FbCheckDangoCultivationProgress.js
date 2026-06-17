@@ -15,7 +15,11 @@ class FbCheckDangoCultivationProgress {
     }
     get CheckType() {
         var t, i;
-        return !this.wJh && (this.wJh = !0, t = this.FbDataInternal.checkTypeType(), i = UnionCheckDangoCultivationProgressConfigHelper_1.UnionCheckDangoCultivationProgressConfigHelper.GetUnionCheckDangoCultivationProgressConfigObject(t)) && (this.PJh = UnionCheckDangoCultivationProgressConfigHelper_1.UnionCheckDangoCultivationProgressConfigHelper.ReadUnionCheckDangoCultivationProgressConfig(t, this.FbDataInternal.checkType(i))), this.PJh
+        return !this.wJh && (this.wJh = !0, t = this.FbDataInternal.checkTypeType(), i =
+            UnionCheckDangoCultivationProgressConfigHelper_1.UnionCheckDangoCultivationProgressConfigHelper
+            .GetUnionCheckDangoCultivationProgressConfigObject(t)) && (this.PJh =
+            UnionCheckDangoCultivationProgressConfigHelper_1.UnionCheckDangoCultivationProgressConfigHelper
+            .ReadUnionCheckDangoCultivationProgressConfig(t, this.FbDataInternal.checkType(i))), this.PJh
     }
 }
 exports.FbCheckDangoCultivationProgress = FbCheckDangoCultivationProgress;

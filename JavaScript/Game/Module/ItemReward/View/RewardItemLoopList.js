@@ -16,7 +16,9 @@ class RewardItemLoopList extends UiPanelBase_1.UiPanelBase {
             var e = e.Data,
                 r = e.ConfigId,
                 e = e.UniqueId;
-            void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, r, this.vSg) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r, this.vSg)
+            void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController
+                .OpenItemTipsByItemUid(e, r, this.vSg) : ControllerHolder_1.ControllerHolder.ItemController
+                .OpenItemTipsByItemId(r, this.vSg)
         }
     }
     OnRegisterComponent() {
@@ -26,7 +28,8 @@ class RewardItemLoopList extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = []
     }
     OnStart() {
-        this.xwf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.sGe)
+        this.xwf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1)
+            .GetOwner(), this.sGe)
     }
     OnBeforeDestroy() {
         this.xwf = void 0, this.OFt = void 0
@@ -35,7 +38,8 @@ class RewardItemLoopList extends UiPanelBase_1.UiPanelBase {
         e.sort((e, r) => {
             var t = e.GetDropItemType(),
                 i = r.GetDropItemType();
-            return t !== i ? i - t : (i = e.GetTypeSortIndex()) !== (t = r.GetTypeSortIndex()) ? t - i : (t = e.GetQualityId()) !== (i = r.GetQualityId()) ? i - t : e.ConfigId - r.ConfigId
+            return t !== i ? i - t : (i = e.GetTypeSortIndex()) !== (t = r.GetTypeSortIndex()) ? t - i :
+                (t = e.GetQualityId()) !== (i = r.GetQualityId()) ? i - t : e.ConfigId - r.ConfigId
         }), this.xwf.RefreshByData(e), this.vSg = r
     }
     Pfi() {

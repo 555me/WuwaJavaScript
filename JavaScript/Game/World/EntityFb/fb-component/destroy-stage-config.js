@@ -12,10 +12,12 @@ class DestroyStageConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsDestroyStageConfig(t, e) {
-        return (e || new DestroyStageConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new DestroyStageConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDestroyStageConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DestroyStageConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DestroyStageConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     performDuration() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class DestroyStageConfig {
     }
     actions(t, e) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class DestroyStageConfig {
         return t.endObject()
     }
     static createDestroyStageConfig(t, e, i, s) {
-        return DestroyStageConfig.startDestroyStageConfig(t), DestroyStageConfig.addPerformDuration(t, e), DestroyStageConfig.addBulletId(t, i), DestroyStageConfig.addActions(t, s), DestroyStageConfig.endDestroyStageConfig(t)
+        return DestroyStageConfig.startDestroyStageConfig(t), DestroyStageConfig.addPerformDuration(t, e),
+            DestroyStageConfig.addBulletId(t, i), DestroyStageConfig.addActions(t, s), DestroyStageConfig
+            .endDestroyStageConfig(t)
     }
 }
 exports.DestroyStageConfig = DestroyStageConfig;

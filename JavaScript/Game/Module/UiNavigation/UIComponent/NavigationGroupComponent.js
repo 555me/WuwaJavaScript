@@ -1,7 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.NavigationGroupInsideComponent = exports.NavigationGroupRightPrevLinkComponent = exports.NavigationGroupRightPrevComponent = exports.NavigationGroupPrevComponent = exports.NavigationGroupLeftNextComponent = exports.NavigationGroupDownNextComponent = exports.NavigationGroupUpNextComponent = exports.NavigationGroupNextComponent = void 0;
+        value: !0
+    }), exports.NavigationGroupInsideComponent = exports.NavigationGroupRightPrevLinkComponent = exports
+    .NavigationGroupRightPrevComponent = exports.NavigationGroupPrevComponent = exports
+    .NavigationGroupLeftNextComponent = exports.NavigationGroupDownNextComponent = exports
+    .NavigationGroupUpNextComponent = exports.NavigationGroupNextComponent = void 0;
 const StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     UiNavigationJoystickInput_1 = require("../Module/UiNavigationJoystickInput"),
@@ -14,7 +17,9 @@ class NavigationGroupNextComponentBase extends HotKeyComponent_1.HotKeyComponent
         }
     }
     JumpToNextGroupListener() {
-        ControllerHolder_1.ControllerHolder.UiNavigationNewController.JumpNavigationGroupByTag(this.GetHotKeyConfig().BindButtonTag)
+        ControllerHolder_1.ControllerHolder.UiNavigationNewController.JumpNavigationGroupByTag(this
+            .GetHotKeyConfig()
+            .BindButtonTag)
     }
     OnRelease(t) {
         ControllerHolder_1.ControllerHolder.UiNavigationNewController.JumpNavigationGroupByTag(t.BindButtonTag)
@@ -34,7 +39,9 @@ class NavigationGroupNextComponentBase extends HotKeyComponent_1.HotKeyComponent
             var e = e.GetNavigationGroup(),
                 i = this.GetBindButtonTag();
             let t = void 0;
-            t = i ? e.GroupNameMap.Get(i) : e.NextGroupName, !StringUtils_1.StringUtils.IsEmpty(t) && (i = o.GetActiveNavigationGroupByNameCheckAll(t)) ? (e = UiNavigationLogic_1.UiNavigationLogic.HasActiveListenerInGroup(i), this.SetVisibleMode(2, e)) : this.SetVisibleMode(2, !1)
+            t = i ? e.GroupNameMap.Get(i) : e.NextGroupName, !StringUtils_1.StringUtils.IsEmpty(t) && (i = o
+                .GetActiveNavigationGroupByNameCheckAll(t)) ? (e = UiNavigationLogic_1.UiNavigationLogic
+                .HasActiveListenerInGroup(i), this.SetVisibleMode(2, e)) : this.SetVisibleMode(2, !1)
         } else this.SetVisibleMode(2, !1)
     }
 }
@@ -65,7 +72,8 @@ exports.NavigationGroupLeftNextComponent = NavigationGroupLeftNextComponent;
 class NavigationGroupPrevComponentBase extends HotKeyComponent_1.HotKeyComponent {
     constructor() {
         super(...arguments), this.Dqo = t => {
-            t === this.GetDirection() && ControllerHolder_1.ControllerHolder.UiNavigationNewController.JumpNavigationGroup(6)
+            t === this.GetDirection() && ControllerHolder_1.ControllerHolder.UiNavigationNewController
+                .JumpNavigationGroup(6)
         }
     }
     OnRelease() {
@@ -82,7 +90,10 @@ class NavigationGroupPrevComponentBase extends HotKeyComponent_1.HotKeyComponent
     }
     OnRefreshSelfHotKeyState(t) {
         var o = t.GetFocusListener();
-        o && (o = o.GetNavigationGroup(), !StringUtils_1.StringUtils.IsEmpty(o.PrevGroupName)) && (t = t.GetActiveNavigationGroupByNameCheckAll(o.PrevGroupName)) ? (o = UiNavigationLogic_1.UiNavigationLogic.HasActiveListenerInGroup(t), this.SetVisibleMode(2, o)) : this.SetVisibleMode(2, !1)
+        o && (o = o.GetNavigationGroup(), !StringUtils_1.StringUtils.IsEmpty(o.PrevGroupName)) && (t = t
+                .GetActiveNavigationGroupByNameCheckAll(o.PrevGroupName)) ? (o = UiNavigationLogic_1
+                .UiNavigationLogic.HasActiveListenerInGroup(t), this.SetVisibleMode(2, o)) : this
+            .SetVisibleMode(2, !1)
     }
 }
 class NavigationGroupPrevComponent extends NavigationGroupPrevComponentBase {
@@ -96,10 +107,14 @@ class NavigationGroupRightPrevComponent extends NavigationGroupPrevComponentBase
         return 3
     }
 }
-class NavigationGroupRightPrevLinkComponent extends(exports.NavigationGroupRightPrevComponent = NavigationGroupRightPrevComponent) {
+class NavigationGroupRightPrevLinkComponent extends(exports.NavigationGroupRightPrevComponent =
+    NavigationGroupRightPrevComponent) {
     OnRefreshSelfHotKeyState(t) {
         var o = t.GetFocusListener();
-        o && this.IsLinkListener(o.GetOwner()) && (o = o.GetNavigationGroup(), !StringUtils_1.StringUtils.IsEmpty(o.PrevGroupName)) && (t = t.GetActiveNavigationGroupByNameCheckAll(o.PrevGroupName)) ? (o = UiNavigationLogic_1.UiNavigationLogic.HasActiveListenerInGroup(t), this.SetVisibleMode(2, o)) : this.SetVisibleMode(2, !1)
+        o && this.IsLinkListener(o.GetOwner()) && (o = o.GetNavigationGroup(), !StringUtils_1.StringUtils.IsEmpty(o
+                .PrevGroupName)) && (t = t.GetActiveNavigationGroupByNameCheckAll(o.PrevGroupName)) ? (o =
+                UiNavigationLogic_1.UiNavigationLogic.HasActiveListenerInGroup(t), this.SetVisibleMode(2, o)) : this
+            .SetVisibleMode(2, !1)
     }
 }
 exports.NavigationGroupRightPrevLinkComponent = NavigationGroupRightPrevLinkComponent;
@@ -109,7 +124,8 @@ class NavigationGroupInsideComponent extends HotKeyComponent_1.HotKeyComponent {
     }
     OnRefreshSelfHotKeyState(t) {
         t = t.GetFocusListener();
-        t && this.IsLinkListener(t.GetOwner()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCanFocusInsideListener(t) ? this.SetVisibleMode(2, !0) : this.SetVisibleMode(2, !1)
+        t && this.IsLinkListener(t.GetOwner()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController
+            .GetCanFocusInsideListener(t) ? this.SetVisibleMode(2, !0) : this.SetVisibleMode(2, !1)
     }
 }
 exports.NavigationGroupInsideComponent = NavigationGroupInsideComponent;

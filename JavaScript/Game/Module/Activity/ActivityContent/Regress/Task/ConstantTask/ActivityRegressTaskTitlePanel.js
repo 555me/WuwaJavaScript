@@ -12,7 +12,8 @@ class ActivityRegressTaskTitlePanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.TDe = void 0, this.Afa = () => {
             var e = this.GetText(1);
-            LguiUtil_1.LguiUtil.SetLocalTextNew(e, "RecallActivity_Task_Daily_Countdown", ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetNextRefreshTime())
+            LguiUtil_1.LguiUtil.SetLocalTextNew(e, "RecallActivity_Task_Daily_Countdown", ModelManager_1
+                .ModelManager.ActivityRegressModel.ActivityData.GetNextRefreshTime())
         }
     }
     OnRegisterComponent() {
@@ -28,11 +29,14 @@ class ActivityRegressTaskTitlePanel extends UiPanelBase_1.UiPanelBase {
     }
     RefreshByData(e) {
         var i = 0 !== e.TaskType,
-            i = (this.GetItem(2).SetUIActive(i), this.GetItem(3).SetUIActive(!i), this.GetText(0)),
+            i = (this.GetItem(2)
+                .SetUIActive(i), this.GetItem(3)
+                .SetUIActive(!i), this.GetText(0)),
             t = 0 === e.TaskType ? "RecallActivity_Task_Resident" : "RecallActivity_Task_Daily",
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, t), this.GetText(1)),
             t = 1 === e.TaskType;
-        i.SetUIActive(t), t && (this.Lfa(), this.TDe = TimerSystem_1.RealTimeTimerSystem.Forever(this.Afa, TimeUtil_1.TimeUtil.InverseMillisecond), this.Afa())
+        i.SetUIActive(t), t && (this.Lfa(), this.TDe = TimerSystem_1.RealTimeTimerSystem.Forever(this.Afa,
+            TimeUtil_1.TimeUtil.InverseMillisecond), this.Afa())
     }
     Lfa() {
         this.TDe && (TimerSystem_1.RealTimeTimerSystem.Remove(this.TDe), this.TDe = void 0)

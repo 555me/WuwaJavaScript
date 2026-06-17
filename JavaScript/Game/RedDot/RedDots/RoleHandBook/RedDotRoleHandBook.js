@@ -23,7 +23,8 @@ class RedDotRoleHandBook extends RedDotBase_1.RedDotBase {
                     e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(r), n = a;
                     break
                 }
-                t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(i), i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e.Id);
+                t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(i), i = ModelManager_1
+                    .ModelManager.InventoryModel.GetItemCountByConfigId(e.Id);
                 if (!(void 0 !== t) && i >= n) return !0
             }
         }

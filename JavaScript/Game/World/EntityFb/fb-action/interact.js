@@ -11,10 +11,12 @@ class Interact {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsInteract(t, r) {
-        return (r || new Interact).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new Interact)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInteract(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new Interact).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new Interact)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     who() {
         var t = this.bb.__offset(this.bb_pos, 4);

@@ -15,7 +15,8 @@ class TagChangeNextTickTask {
         this.CIo.set(t, i), this.fIo.push(s), this.gIo || (this.gIo = TimerSystem_1.TimerSystem.Next(this.pIo))
     }
     Clear() {
-        this.gIo && TimerSystem_1.TimerSystem.Has(this.gIo) && TimerSystem_1.TimerSystem.Remove(this.gIo), this.gIo = void 0, this.fIo.length = 0, this.CIo.clear(), this.fIo = void 0
+        this.gIo && TimerSystem_1.TimerSystem.Has(this.gIo) && TimerSystem_1.TimerSystem.Remove(this.gIo), this
+            .gIo = void 0, this.fIo.length = 0, this.CIo.clear(), this.fIo = void 0
     }
 }
 exports.TagChangeNextTickTask = TagChangeNextTickTask;

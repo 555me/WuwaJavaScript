@@ -17,7 +17,9 @@ class PinballRoleClassItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.i5C = new PinballRoleClassIconItem_1.PinballRoleClassIconItem, await this.i5C.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.i5C = new PinballRoleClassIconItem_1.PinballRoleClassIconItem, await this.i5C
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     Refresh(t) {
         var e = {

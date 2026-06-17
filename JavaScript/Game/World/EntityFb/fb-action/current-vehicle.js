@@ -11,10 +11,12 @@ class CurrentVehicle {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCurrentVehicle(e, t) {
-        return (t || new CurrentVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CurrentVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCurrentVehicle(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CurrentVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CurrentVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class CurrentVehicle {
         return e.endObject()
     }
     static createCurrentVehicle(e, t) {
-        return CurrentVehicle.startCurrentVehicle(e), CurrentVehicle.addType(e, t), CurrentVehicle.endCurrentVehicle(e)
+        return CurrentVehicle.startCurrentVehicle(e), CurrentVehicle.addType(e, t), CurrentVehicle
+            .endCurrentVehicle(e)
     }
 }
 exports.CurrentVehicle = CurrentVehicle;

@@ -19,8 +19,17 @@ class RacingBetsDangoDestinationCommand extends RacingBetsCommandBase_1.RacingBe
     }
     async OnExecute() {
         var e, t = CommonParamById_1.configCommonParamById.GetStringConfig("RacingBetsFinalEffect"),
-            a = (ModelManager_1.ModelManager.ChessModel?.GetChessItem(this.eyc))?.GetCurrentPoint();
-        a && ((e = ModelManager_1.ModelManager.RacingBetsModel?.GetPointEffectByType(a.GetId(), 3)) && EffectSystem_1.EffectSystem.IsValid(e.Handle) && EffectSystem_1.EffectSystem.StopEffectById(e.Handle, "[RacingBetsDangoDestinationCommand] Stop destination loop effect", !0), e = new UE.TransformDouble(a.GetPointRotator(!0).ToUeRotator(), a.GetPointLocation().ToUeVector(), Vector_1.Vector.OneVectorDouble), 0 !== (a = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, t, "[RacingBetsDangoDestinationCommand]", void 0, 3)) && ModelManager_1.ModelManager.RacingBetsModel?.AddDungeonEffectHandle(a), await ChessController_1.ChessController.ChessItemPerformAsync(this.eyc, 3))
+            a = (ModelManager_1.ModelManager.ChessModel?.GetChessItem(this.eyc))
+            ?.GetCurrentPoint();
+        a && ((e = ModelManager_1.ModelManager.RacingBetsModel?.GetPointEffectByType(a.GetId(), 3)) &&
+            EffectSystem_1.EffectSystem.IsValid(e.Handle) && EffectSystem_1.EffectSystem.StopEffectById(e
+                .Handle, "[RacingBetsDangoDestinationCommand] Stop destination loop effect", !0), e = new UE
+            .TransformDouble(a.GetPointRotator(!0)
+                .ToUeRotator(), a.GetPointLocation()
+                .ToUeVector(), Vector_1.Vector.OneVectorDouble), 0 !== (a = EffectSystem_1.EffectSystem
+                .SpawnEffect(GlobalData_1.GlobalData.World, e, t, "[RacingBetsDangoDestinationCommand]",
+                    void 0, 3)) && ModelManager_1.ModelManager.RacingBetsModel?.AddDungeonEffectHandle(a),
+            await ChessController_1.ChessController.ChessItemPerformAsync(this.eyc, 3))
     }
 }
 exports.RacingBetsDangoDestinationCommand = RacingBetsDangoDestinationCommand;

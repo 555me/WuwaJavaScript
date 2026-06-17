@@ -11,10 +11,13 @@ class PhotoTargetCaptureUiEachRequiredPoints {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPhotoTargetCaptureUiEachRequiredPoints(t, e) {
-        return (e || new PhotoTargetCaptureUiEachRequiredPoints).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PhotoTargetCaptureUiEachRequiredPoints)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPhotoTargetCaptureUiEachRequiredPoints(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PhotoTargetCaptureUiEachRequiredPoints).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new PhotoTargetCaptureUiEachRequiredPoints)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class PhotoTargetCaptureUiEachRequiredPoints {
         return t.endObject()
     }
     static createPhotoTargetCaptureUiEachRequiredPoints(t, e) {
-        return PhotoTargetCaptureUiEachRequiredPoints.startPhotoTargetCaptureUiEachRequiredPoints(t), PhotoTargetCaptureUiEachRequiredPoints.addType(t, e), PhotoTargetCaptureUiEachRequiredPoints.endPhotoTargetCaptureUiEachRequiredPoints(t)
+        return PhotoTargetCaptureUiEachRequiredPoints.startPhotoTargetCaptureUiEachRequiredPoints(t),
+            PhotoTargetCaptureUiEachRequiredPoints.addType(t, e), PhotoTargetCaptureUiEachRequiredPoints
+            .endPhotoTargetCaptureUiEachRequiredPoints(t)
     }
 }
 exports.PhotoTargetCaptureUiEachRequiredPoints = PhotoTargetCaptureUiEachRequiredPoints;

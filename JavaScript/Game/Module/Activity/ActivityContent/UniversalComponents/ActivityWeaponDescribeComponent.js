@@ -28,11 +28,16 @@ class ActivityWeaponDescribeComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2)), this.GetTexture(3)?.SetUIActive(!1), this.GetSprite(5)?.SetUIActive(!0), this.SetLookButtonVisible(!1)
+        this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2)), this.GetTexture(
+                3)
+            ?.SetUIActive(!1), this.GetSprite(5)
+            ?.SetUIActive(!0), this.SetLookButtonVisible(!1)
     }
     Refresh(e, i = !1) {
         e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e);
-        e && (this.GetText(0).ShowTextNew(e.WeaponName), this.GetItem(1).SetUIActive(i), this.vWt(e.WeaponType), this.n4e(e.QualityId))
+        e && (this.GetText(0)
+            .ShowTextNew(e.WeaponName), this.GetItem(1)
+            .SetUIActive(i), this.vWt(e.WeaponType), this.n4e(e.QualityId))
     }
     n4e(e) {
         this.$be.RebuildLayout(e);
@@ -50,7 +55,8 @@ class ActivityWeaponDescribeComponent extends UiPanelBase_1.UiPanelBase {
         this.Gke = e
     }
     SetLookButtonVisible(e) {
-        this.GetButton(6)?.RootUIComp.SetUIActive(e)
+        this.GetButton(6)
+            ?.RootUIComp.SetUIActive(e)
     }
     BindWeaponPreviewFunction(n, r = 0) {
         this.BindButtonFunction(() => {

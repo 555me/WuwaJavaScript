@@ -12,10 +12,12 @@ class EntityGravityConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityGravityConfig(t, i) {
-        return (i || new EntityGravityConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityGravityConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityGravityConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityGravityConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityGravityConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     gravityDirectionType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class EntityGravityConfig {
         return t.endObject()
     }
     static createEntityGravityConfig(t, i, r, n, a) {
-        return EntityGravityConfig.startEntityGravityConfig(t), EntityGravityConfig.addGravityDirectionType(t, i), EntityGravityConfig.addGravityDirection(t, r), EntityGravityConfig.addSpecifyGravityLoad(t, n), EntityGravityConfig.addSpecifyGravityLock(t, a), EntityGravityConfig.endEntityGravityConfig(t)
+        return EntityGravityConfig.startEntityGravityConfig(t), EntityGravityConfig.addGravityDirectionType(t, i),
+            EntityGravityConfig.addGravityDirection(t, r), EntityGravityConfig.addSpecifyGravityLoad(t, n),
+            EntityGravityConfig.addSpecifyGravityLock(t, a), EntityGravityConfig.endEntityGravityConfig(t)
     }
 }
 exports.EntityGravityConfig = EntityGravityConfig;

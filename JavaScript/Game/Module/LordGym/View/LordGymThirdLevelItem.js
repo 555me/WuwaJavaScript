@@ -12,7 +12,8 @@ class LordGymThirdLevelItem extends LordGymDifficultyItem_1.LordGymDifficultyIte
     }
     SetLevelText(e) {
         e = e.Difficulty.toString();
-        this.SetSpriteByPath(StringUtils_1.StringUtils.Format(LordGymDefine_1.ROME_ICON_PATH, e, e), this.GetSprite(1), !0)
+        this.SetSpriteByPath(StringUtils_1.StringUtils.Format(LordGymDefine_1.ROME_ICON_PATH, e, e), this
+            .GetSprite(1), !0)
     }
 }
 exports.LordGymThirdLevelItem = LordGymThirdLevelItem;

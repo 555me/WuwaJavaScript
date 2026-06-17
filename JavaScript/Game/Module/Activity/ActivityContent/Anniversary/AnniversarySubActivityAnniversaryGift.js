@@ -18,16 +18,21 @@ class AnniversarySubActivityAnniversaryGift extends AnniversarySubActivityDataBa
     GetCurrentProgress() {
         let i = 0,
             r = 0;
-        var t = ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig?.GetTimePointRewardListByActivityId(this.ActivityId);
+        var t = ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig?.GetTimePointRewardListByActivityId(
+            this.ActivityId);
         if (t)
             for (const n of t)
-                for (const a of n.Rewards) a.Item1 === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (i += a.Item2);
-        t = this.GetActivityData()?.GetRewardDataList();
+                for (const a of n.Rewards) a.Item1 === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (
+                    i += a.Item2);
+        t = this.GetActivityData()
+            ?.GetRewardDataList();
         if (t)
             for (const s of t) {
-                var e = ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(s.Id);
+                var e = ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(s
+                .Id);
                 if (e)
-                    for (const v of e.Rewards) v.Item1 === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && 2 === s.RewardState && (r += v.Item2)
+                    for (const v of e.Rewards) v.Item1 === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID &&
+                        2 === s.RewardState && (r += v.Item2)
             }
         return [r, i]
     }
@@ -50,9 +55,15 @@ class AnniversarySubActivityAnniversaryGiftUiItem extends AnniversaryActivityEnt
                             r = !0;
                             break
                         }
-                        0 === s.RewardState && s.RewardTime > a && (0 === i || s.RewardTime < i) && (i = s.RewardTime)
+                        0 === s.RewardState && s.RewardTime > a && (0 === i || s.RewardTime < i) && (i = s
+                            .RewardTime)
                     }
-                    r ? (t.SetUIActive(!0), t.ShowTextNew("Activity_Anniversary2_03_Reward")) : 0 < i && (0 < (e = i * TimeUtil_1.TimeUtil.Millisecond) - a ? (n = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Activity_Anniversary2_03_Time"), (e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(e, n)) && (t.SetUIActive(!0), t.SetText(e))) : (t.SetUIActive(!0), t.ShowTextNew("Activity_Anniversary2_03_Reward")))
+                    r ? (t.SetUIActive(!0), t.ShowTextNew("Activity_Anniversary2_03_Reward")) : 0 < i && (0 < (
+                        e = i * TimeUtil_1.TimeUtil.Millisecond) - a ? (n = ConfigManager_1
+                        .ConfigManager.TextConfig.GetMultiTextByKey("Activity_Anniversary2_03_Time"), (
+                            e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(e, n)) && (t
+                            .SetUIActive(!0), t.SetText(e))) : (t.SetUIActive(!0), t.ShowTextNew(
+                        "Activity_Anniversary2_03_Reward")))
                 }
             }
         }

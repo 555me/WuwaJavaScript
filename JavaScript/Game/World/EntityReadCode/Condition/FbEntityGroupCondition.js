@@ -6,7 +6,8 @@ const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition"),
     FbEntityEventCondition_1 = require("./FbEntityEventCondition");
 class FbEntityGroupCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.luh = !1, this.v4i = 0, this._ch = !1, this.cch = void 0, this.ich = !1, this.rch = void 0
+        this.FbDataInternal = t, this.luh = !1, this.v4i = 0, this._ch = !1, this.cch = void 0, this.ich = !1, this
+            .rch = void 0
     }
     static Create(t) {
         if (t) return new FbEntityGroupCondition(t)

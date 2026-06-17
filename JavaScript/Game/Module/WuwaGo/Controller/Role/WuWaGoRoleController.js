@@ -13,9 +13,12 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     FORWARD_ALIGN_THRESHOLD_SQUARED = Math.cos(FORWARD_ANGLE_LIMIT_DEG * Math.PI / 180) ** 2;
 class WuWaGoRoleController extends ExecutableUnitBase_1.ExecutableUnitBase {
     constructor(t, e, i) {
-        super(), this.Role = t, this.GameData = e, this.GameMode = i, this.Attack = void 0, this.Hurt = void 0, this.Id0 = Vector_1.Vector.Create(), this.Td0 = Vector_1.Vector.Create(), this.HB0 = void 0, this.ok0 = void 0, this.nk0 = (t, e, i) => {
-            this.sk0(i, e)
-        }, this.Attack = new AttackCapability_1.AttackCapability(t), this.Hurt = new HurtCapability_1.HurtCapability(t)
+        super(), this.Role = t, this.GameData = e, this.GameMode = i, this.Attack = void 0, this.Hurt = void 0,
+            this.Id0 = Vector_1.Vector.Create(), this.Td0 = Vector_1.Vector.Create(), this.HB0 = void 0, this
+            .ok0 = void 0, this.nk0 = (t, e, i) => {
+                this.sk0(i, e)
+            }, this.Attack = new AttackCapability_1.AttackCapability(t), this.Hurt = new HurtCapability_1
+            .HurtCapability(t)
     }
     get Id() {
         return this.Role.Id
@@ -45,12 +48,17 @@ class WuWaGoRoleController extends ExecutableUnitBase_1.ExecutableUnitBase {
     async TryAttackOnGrid(t) {
         if (!t) return !1;
         var e = ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId);
-        if (!e || !e.IsBidirectionalLinkedTo(t)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "TryAttackOnGrid：自身与目标未双向连通，攻击被拒绝", ["attackerId", this.Role.Id], ["attackerCoordinate", this.Role.Coordinate.ToString()], ["targetCoordinate", t.Coordinate.ToString()]), !1;
+        if (!e || !e.IsBidirectionalLinkedTo(t)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18,
+            "TryAttackOnGrid：自身与目标未双向连通，攻击被拒绝", ["attackerId", this.Role.Id], ["attackerCoordinate",
+                this.Role.Coordinate.ToString()
+            ], ["targetCoordinate", t.Coordinate.ToString()]), !1;
         e = this.GetHostileRoleOnGrid(t);
         if (!e) return !1;
         var i = this.GameMode.GetRoleController(e.Id);
-        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "TryAttackOnGrid：目标 Controller 未注册", ["attackerId", this.Role.Id], ["targetId", e.Id]), !1;
-        if (!this.CanAttackTarget(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "TryAttackOnGrid：从正面攻击怪物被拒绝", ["attackerId", this.Role.Id], ["targetId", e.Id]), !1;
+        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18,
+            "TryAttackOnGrid：目标 Controller 未注册", ["attackerId", this.Role.Id], ["targetId", e.Id]), !1;
+        if (!this.CanAttackTarget(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18,
+            "TryAttackOnGrid：从正面攻击怪物被拒绝", ["attackerId", this.Role.Id], ["targetId", e.Id]), !1;
         this.OnBeforeAttack(t);
         e = this.Attack.Attack();
         return await e.HitOrFinished, await Promise.all([i.TakeAttack(!0), e.Finished]), !0
@@ -61,7 +69,8 @@ class WuWaGoRoleController extends ExecutableUnitBase_1.ExecutableUnitBase {
             var e = ModelManager_1.ModelManager.WuWaGoModel;
             if (e) {
                 e = e.GetUnitById(t.OccupiedUnitId);
-                if (e instanceof WuWaGoRole_1.WuWaGoRole && e !== this.Role && !e.IsDead && this.Role.IsMonster !== e.IsMonster) return e
+                if (e instanceof WuWaGoRole_1.WuWaGoRole && e !== this.Role && !e.IsDead && this.Role
+                    .IsMonster !== e.IsMonster) return e
             }
         }
     }
@@ -74,7 +83,8 @@ class WuWaGoRoleController extends ExecutableUnitBase_1.ExecutableUnitBase {
             if (r) {
                 var a = r.GetGridById(t.StandGridId);
                 if (a && 0 !== a.LinkedDirections.length) {
-                    t.Rotator.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy, this.Id0);
+                    t.Rotator.Quaternion()
+                        .RotateVector(Vector_1.Vector.ForwardVectorProxy, this.Id0);
                     let e = a;
                     for (let t = 0; t < i; t++) {
                         var o = this.wd0(e);
@@ -111,11 +121,13 @@ class WuWaGoRoleController extends ExecutableUnitBase_1.ExecutableUnitBase {
         this.Role.SetCoordinate(t.TargetCoordinate)
     }
     async uk0(t) {
-        this.SyncRuntimePresentationAfterCoordinateChanged(), this.ShowAttackRangeEffect("WuWaGo.AttackRange.MovableFloor"), await Promise.resolve()
+        this.SyncRuntimePresentationAfterCoordinateChanged(), this.ShowAttackRangeEffect(
+            "WuWaGo.AttackRange.MovableFloor"), await Promise.resolve()
     }
     sk0(t, e) {
         var i, t = t ?? ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId);
-        this.HB0 !== t && (i = this.ck0(), (e ?? this.HB0)?.UnregisterMoveParticipant(i), this.HB0 = t, this.HB0?.RegisterMoveParticipant(i))
+        this.HB0 !== t && (i = this.ck0(), (e ?? this.HB0)
+            ?.UnregisterMoveParticipant(i), this.HB0 = t, this.HB0?.RegisterMoveParticipant(i))
     }
     ak0() {
         this.HB0?.UnregisterMoveParticipant(this.ck0()), this.HB0 = void 0

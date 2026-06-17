@@ -18,7 +18,8 @@ class ActivityMoraleController extends ActivityControllerBase_1.ActivityControll
         return !1
     }
     OnOpenView(e) {
-        e.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MoraleAreaSumView") : (e = e.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+        e.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MoraleAreaSumView") : (e = e
+            .GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
     }
     OnGetActivityResource(e) {
         return "UiItem_MoraleMain"
@@ -32,13 +33,16 @@ class ActivityMoraleController extends ActivityControllerBase_1.ActivityControll
     OnRegisterNetEvent() {}
     OnUnRegisterNetEvent() {}
     static UU_() {
-        return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_MoraleActivity)
+        return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks
+            .Proto_MoraleActivity)
     }
     static GetData() {
-        return this.UU_()?.Data
+        return this.UU_()
+            ?.Data
     }
     static RefreshActivityRedDot() {
-        var e = this.GetData()?.Id;
+        var e = this.GetData()
+            ?.Id;
         e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e)
     }
 }

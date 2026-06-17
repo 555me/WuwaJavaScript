@@ -21,10 +21,19 @@ class I18nUtils {
             if (void 0 !== o) {
                 let e = void 0;
                 var n = LanguageSystem_1.LanguageSystem.PackageLanguage;
-                if (n === CommonDefine_1.CHS ? e = o.ZhHans : n === CommonDefine_1.CHT ? e = o.ZhHant : n === CommonDefine_1.ENGLISH_ISO639_1 ? e = o.En : n === CommonDefine_1.JAPANESE_ISO639_1 ? e = o.Ja : n === CommonDefine_1.KOREAN_ISO639_1 ? e = o.Ko : n === CommonDefine_1.RUSSIA_ISO639_1 ? e = o.Ru : n === CommonDefine_1.GERMANY_ISO639_1 ? e = o.De : n === CommonDefine_1.SPAIN_ISO639_1 ? e = o.Es : n === CommonDefine_1.PORTUGAL_ISO639_1 ? e = o.Pt : n === CommonDefine_1.INDONESIA_ISO639_1 ? e = o.Idn : n === CommonDefine_1.FRANCE_ISO639_1 ? e = o.Fr : n === CommonDefine_1.VIETNAM_ISO639_1 ? e = o.Vi : n === CommonDefine_1.THAILAND_ISO639_1 && (e = o.Th), e) {
+                if (n === CommonDefine_1.CHS ? e = o.ZhHans : n === CommonDefine_1.CHT ? e = o.ZhHant : n ===
+                    CommonDefine_1.ENGLISH_ISO639_1 ? e = o.En : n === CommonDefine_1.JAPANESE_ISO639_1 ? e = o.Ja :
+                    n === CommonDefine_1.KOREAN_ISO639_1 ? e = o.Ko : n === CommonDefine_1.RUSSIA_ISO639_1 ? e = o
+                    .Ru : n === CommonDefine_1.GERMANY_ISO639_1 ? e = o.De : n === CommonDefine_1.SPAIN_ISO639_1 ?
+                    e = o.Es : n === CommonDefine_1.PORTUGAL_ISO639_1 ? e = o.Pt : n === CommonDefine_1
+                    .INDONESIA_ISO639_1 ? e = o.Idn : n === CommonDefine_1.FRANCE_ISO639_1 ? e = o.Fr : n ===
+                    CommonDefine_1.VIETNAM_ISO639_1 ? e = o.Vi : n === CommonDefine_1.THAILAND_ISO639_1 && (e = o
+                        .Th), e) {
                     if (!StringUtils_1.StringUtils.IsEmpty(o.HandleType)) {
-                        if ("main_player" === o.HandleType) return this.rW1(e, 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender());
-                        if ("main_player_new" === o.HandleType) return this.YGd(e, 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender())
+                        if ("main_player" === o.HandleType) return this.rW1(e, 1 === ModelManager_1.ModelManager
+                            .PlayerInfoModel?.GetPlayerGender());
+                        if ("main_player_new" === o.HandleType) return this.YGd(e, 1 === ModelManager_1.ModelManager
+                            .PlayerInfoModel?.GetPlayerGender())
                     }
                     return e
                 }
@@ -39,10 +48,13 @@ class I18nUtils {
         }
     }
     static rW1(e, i) {
-        return StringUtils_1.StringUtils.IsEmpty(e) ? "" : e.replace(/\{Male:(.*?),Female:(.*?)\}/g, (e, o, n) => i ? o : n)
+        return StringUtils_1.StringUtils.IsEmpty(e) ? "" : e.replace(/\{Male:(.*?),Female:(.*?)\}/g, (e, o, n) =>
+            i ? o : n)
     }
     static YGd(e, o) {
-        return StringUtils_1.StringUtils.IsEmpty(e) ? "" : (e = /\{Male:(?<quote1>['"])(?<maleText>.*?)\1,Female:(?<quote2>['"])(?<femaleText>.*?)\3\}/g.exec(e), (o ? e?.groups?.maleText : e?.groups?.femaleText) ?? "")
+        return StringUtils_1.StringUtils.IsEmpty(e) ? "" : (e =
+            /\{Male:(?<quote1>['"])(?<maleText>.*?)\1,Female:(?<quote2>['"])(?<femaleText>.*?)\3\}/g.exec(e), (
+                o ? e?.groups?.maleText : e?.groups?.femaleText) ?? "")
     }
     static SetRenderComponentTextByTextId(e, o) {
         e && e.IsValid() && e.SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o) ?? "")

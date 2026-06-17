@@ -6,7 +6,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     CalabashDevelopConditionById_1 = require("../../../Core/Define/ConfigQuery/CalabashDevelopConditionById"),
     CalabashDevelopRewardAll_1 = require("../../../Core/Define/ConfigQuery/CalabashDevelopRewardAll"),
-    CalabashDevelopRewardByInteractAreaId_1 = require("../../../Core/Define/ConfigQuery/CalabashDevelopRewardByInteractAreaId"),
+    CalabashDevelopRewardByInteractAreaId_1 = require(
+        "../../../Core/Define/ConfigQuery/CalabashDevelopRewardByInteractAreaId"),
     CalabashDevelopRewardByMonsterId_1 = require("../../../Core/Define/ConfigQuery/CalabashDevelopRewardByMonsterId"),
     CalabashLevelAll_1 = require("../../../Core/Define/ConfigQuery/CalabashLevelAll"),
     CalabashLevelByLevel_1 = require("../../../Core/Define/ConfigQuery/CalabashLevelByLevel"),
@@ -25,29 +26,35 @@ class CalabashConfig extends ConfigBase_1.ConfigBase {
         return CalabashLevelAll_1.configCalabashLevelAll.GetConfigList()
     }
     GetCalabashQuality(e) {
-        return this.GetCalabashConfigByLevel(e).QualityDescription
+        return this.GetCalabashConfigByLevel(e)
+            .QualityDescription
     }
     GetCalabashDevelopList() {
         return CalabashDevelopRewardAll_1.configCalabashDevelopRewardAll.GetConfigList()
     }
     GetCalabashDevelopRewardByMonsterId(e) {
         var a = CalabashDevelopRewardByMonsterId_1.configCalabashDevelopRewardByMonsterId.GetConfig(e);
-        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 10, "获取鸣域终端养成奖励配置失败, 请检查配置表", ["MonsterId", e]), a
+        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 10, "获取鸣域终端养成奖励配置失败, 请检查配置表", [
+            "MonsterId", e
+        ]), a
     }
     GetMonsterNameByMonsterId(e) {
-        e = this.GetCalabashDevelopRewardByMonsterId(e).MonsterInfoId, e = MonsterInfoById_1.configMonsterInfoById.GetConfig(e);
+        e = this.GetCalabashDevelopRewardByMonsterId(e)
+            .MonsterInfoId, e = MonsterInfoById_1.configMonsterInfoById.GetConfig(e);
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name) ?? ""
     }
     GetCalabashConditionById(e) {
         var a = CalabashDevelopConditionById_1.configCalabashDevelopConditionById.GetConfig(e);
-        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 10, "获取鸣域终端养成条件配置失败, 请检查配置表", ["id", e]), a
+        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 10, "获取鸣域终端养成条件配置失败, 请检查配置表", ["id",
+            e]), a
     }
     GetCalabashConditionExp(e) {
         return this.GetCalabashConditionRewardExp(this.GetCalabashConditionById(e))
     }
     GetCalabashConditionRewardExp(e) {
         var a, e = e?.RewardExp;
-        return !e || 0 === (a = CommonParamById_1.configCommonParamById.GetIntConfig("CalabashExpItemId") ?? 0) ? 0 : e.get(a) ?? 0
+        return !e || 0 === (a = CommonParamById_1.configCommonParamById.GetIntConfig("CalabashExpItemId") ??
+            0) ? 0 : e.get(a) ?? 0
     }
     GetCalabashMaxLevel() {
         let e = 0;
@@ -67,7 +74,8 @@ class CalabashConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetIntConfig("PhantomRefiningMaxCount")
     }
     GetCalabashRewardListByAreaId(e) {
-        return CalabashDevelopRewardByInteractAreaId_1.configCalabashDevelopRewardByInteractAreaId.GetConfigList(e)
+        return CalabashDevelopRewardByInteractAreaId_1.configCalabashDevelopRewardByInteractAreaId
+            .GetConfigList(e)
     }
     GetPhantomDirectRefiningAll() {
         return PhantomDirectRefiningAll_1.configPhantomDirectRefiningAll.GetConfigList()

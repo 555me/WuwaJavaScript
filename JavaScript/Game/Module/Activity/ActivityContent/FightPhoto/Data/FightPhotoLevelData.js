@@ -38,11 +38,15 @@ class FightPhotoLevelData {
         return t
     }
     get HasRedDot() {
-        return !(!this.IsUnLock || this.IsFinished || (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FightPhotoLevelRedDot) ?? new Set).has(this.LevelId))
+        return !(!this.IsUnLock || this.IsFinished || (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.FightPhotoLevelRedDot) ?? new Set)
+            .has(this.LevelId))
     }
     ReadRedDot() {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FightPhotoLevelRedDot) ?? new Set;
-        t.add(this.LevelId), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FightPhotoLevelRedDot, t)
+        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .FightPhotoLevelRedDot) ?? new Set;
+        t.add(this.LevelId), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .FightPhotoLevelRedDot, t)
     }
     get LevelId() {
         return this.Lo.Id
@@ -52,7 +56,8 @@ class FightPhotoLevelData {
     }
     get PreLevelName() {
         var t = this.Lo.PreInstId;
-        return PhotoFightActivityById_1.configPhotoFightActivityById.GetConfig(t).LevelName
+        return PhotoFightActivityById_1.configPhotoFightActivityById.GetConfig(t)
+            .LevelName
     }
     get IsDifficulty() {
         return this.Lo.IsDifficulty

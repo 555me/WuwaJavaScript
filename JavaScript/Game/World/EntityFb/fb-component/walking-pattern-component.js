@@ -12,10 +12,12 @@ class WalkingPatternComponent {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsWalkingPatternComponent(t, n) {
-        return (n || new WalkingPatternComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new WalkingPatternComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsWalkingPatternComponent(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new WalkingPatternComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new WalkingPatternComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -73,7 +75,11 @@ class WalkingPatternComponent {
         return t.endObject()
     }
     static createWalkingPatternComponent(t, n, e, i, r, a, s, o) {
-        return WalkingPatternComponent.startWalkingPatternComponent(t), WalkingPatternComponent.addDisabled(t, n), WalkingPatternComponent.addSplineEntityId(t, e), WalkingPatternComponent.addEndEntityId(t, i), WalkingPatternComponent.addScoreVarType(t, r), WalkingPatternComponent.addScoreVar(t, a), WalkingPatternComponent.addSpineEffectExistDuration(t, s), WalkingPatternComponent.addReplaySpineEffect(t, o), WalkingPatternComponent.endWalkingPatternComponent(t)
+        return WalkingPatternComponent.startWalkingPatternComponent(t), WalkingPatternComponent.addDisabled(t, n),
+            WalkingPatternComponent.addSplineEntityId(t, e), WalkingPatternComponent.addEndEntityId(t, i),
+            WalkingPatternComponent.addScoreVarType(t, r), WalkingPatternComponent.addScoreVar(t, a),
+            WalkingPatternComponent.addSpineEffectExistDuration(t, s), WalkingPatternComponent.addReplaySpineEffect(
+                t, o), WalkingPatternComponent.endWalkingPatternComponent(t)
     }
 }
 exports.WalkingPatternComponent = WalkingPatternComponent;

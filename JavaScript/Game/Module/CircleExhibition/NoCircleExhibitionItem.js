@@ -12,15 +12,20 @@ class NoCircleExhibitionItem extends AutoAttachExhibitionItem_1.AutoAttachExhibi
         this.PKe(), this.kyt()
     }
     kyt() {
-        this.Index < this.DataLength ? this.ShowItemIndex = this.Index : this.ShowItemIndex = this.Index - this.ShowItemNum
+        this.Index < this.DataLength ? this.ShowItemIndex = this.Index : this.ShowItemIndex = this.Index - this
+            .ShowItemNum
     }
     PKe() {
         var t, i;
-        this.ExhibitionView && (t = Math.floor(this.ShowItemNum / 2), 0 === this.CurrentDirection ? (i = 0, i = (this.Index - t) * (this.FullSizeX + this.InitGap), this.Actor.SetAnchorOffset(new UE.Vector2D(i, 0))) : (i = 0, i = (t - this.Index) * (this.FullSizeY + this.InitGap), this.Actor.SetAnchorOffset(new UE.Vector2D(0, i))))
+        this.ExhibitionView && (t = Math.floor(this.ShowItemNum / 2), 0 === this.CurrentDirection ? (i = 0, i =
+            (this.Index - t) * (this.FullSizeX + this.InitGap), this.Actor.SetAnchorOffset(new UE
+                .Vector2D(i, 0))) : (i = 0, i = (t - this.Index) * (this.FullSizeY + this.InitGap), this
+            .Actor.SetAnchorOffset(new UE.Vector2D(0, i))))
     }
     OnMoveItem(t) {
         let i = 0;
-        this.MoveCircleState = !1, 0 === this.CurrentDirection ? (i = this.Actor.GetAnchorOffsetX() + t, this.Fyt(i)) : (i = this.Actor.GetAnchorOffsetY() + t, this.Vyt(i));
+        this.MoveCircleState = !1, 0 === this.CurrentDirection ? (i = this.Actor.GetAnchorOffsetX() + t, this
+            .Fyt(i)) : (i = this.Actor.GetAnchorOffsetY() + t, this.Vyt(i));
         t = 0 <= this.ShowItemIndex && this.ShowItemIndex < this.DataLength;
         this.Actor.SetActive(t)
     }
@@ -28,11 +33,13 @@ class NoCircleExhibitionItem extends AutoAttachExhibitionItem_1.AutoAttachExhibi
         let i = t;
         if (this.Hyt(i)) {
             if (!this.jyt(i)) {
-                for (; !this.jyt(i);) i += (this.FullSizeX + this.InitGap) * Math.ceil(this.ShowItemNum + 1), this.ShowItemIndex = this.ShowItemIndex + (this.ShowItemNum + 1);
+                for (; !this.jyt(i);) i += (this.FullSizeX + this.InitGap) * Math.ceil(this.ShowItemNum + 1),
+                    this.ShowItemIndex = this.ShowItemIndex + (this.ShowItemNum + 1);
                 this.RefreshItem(), this.OnMoveFromLeftToRight(), this.MoveCircleState = !0
             }
         } else {
-            for (; !this.Hyt(i);) i -= (this.FullSizeX + this.InitGap) * Math.ceil(this.ShowItemNum + 1), this.ShowItemIndex = this.ShowItemIndex - (this.ShowItemNum + 1);
+            for (; !this.Hyt(i);) i -= (this.FullSizeX + this.InitGap) * Math.ceil(this.ShowItemNum + 1), this
+                .ShowItemIndex = this.ShowItemIndex - (this.ShowItemNum + 1);
             this.RefreshItem(), this.OnMoveFromRightToLeft(), this.MoveCircleState = !0
         }
         this.Actor.SetAnchorOffsetX(i)
@@ -41,11 +48,13 @@ class NoCircleExhibitionItem extends AutoAttachExhibitionItem_1.AutoAttachExhibi
         let i = t;
         if (this.Wyt(i)) {
             if (!this.Kyt(i)) {
-                for (; !this.Kyt(i);) i += (this.FullSizeY + this.InitGap) * Math.ceil(this.ShowItemNum + 1), this.ShowItemIndex = this.ShowItemIndex - (this.ShowItemNum + 1);
+                for (; !this.Kyt(i);) i += (this.FullSizeY + this.InitGap) * Math.ceil(this.ShowItemNum + 1),
+                    this.ShowItemIndex = this.ShowItemIndex - (this.ShowItemNum + 1);
                 this.RefreshItem(), this.OnMoveFromDownToUp(), this.MoveCircleState = !0
             }
         } else {
-            for (; !this.Wyt(i);) i -= (this.FullSizeY + this.InitGap) * Math.ceil(this.ShowItemNum + 1), this.ShowItemIndex = this.ShowItemIndex + (this.ShowItemNum + 1);
+            for (; !this.Wyt(i);) i -= (this.FullSizeY + this.InitGap) * Math.ceil(this.ShowItemNum + 1), this
+                .ShowItemIndex = this.ShowItemIndex + (this.ShowItemNum + 1);
             this.RefreshItem(), this.OnMoveFromUpToDown(), this.MoveCircleState = !0
         }
         this.Actor.SetAnchorOffsetY(i)

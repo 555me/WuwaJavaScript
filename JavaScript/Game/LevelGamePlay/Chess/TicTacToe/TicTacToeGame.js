@@ -8,23 +8,32 @@ const Log_1 = require("../../../../Core/Common/Log"),
     TicTacToeController_1 = require("./TicTacToeController");
 class TicTacToeGame {
     constructor() {
-        this.Controller = new TicTacToeController_1.TicTacToeController, this.AiController = new TicTacToeAIController_1.TicTacToeAiController, this.Board = new TicTacToeBoard_1.TicTacToeBoard, this.WinLineCount = 3, this.CampLoop = [1, 2], this.PlayerCamp = 1, this.AiCamp = 2, this.CurrentCamp = this.CampLoop[0], this.AutoNextRound = !1, this.QOa = 0, this.L5a = !0, this.KOa = 0, this.OnGameOverCallback = t => {
-            this.OnGameOver(t)
-        }, this.OnEndRoundCallback = () => {
-            this.OnEndRound()
-        }
+        this.Controller = new TicTacToeController_1.TicTacToeController, this.AiController =
+            new TicTacToeAIController_1.TicTacToeAiController, this.Board = new TicTacToeBoard_1.TicTacToeBoard,
+            this.WinLineCount = 3, this.CampLoop = [1, 2], this.PlayerCamp = 1, this.AiCamp = 2, this.CurrentCamp =
+            this.CampLoop[0], this.AutoNextRound = !1, this.QOa = 0, this.L5a = !0, this.KOa = 0, this
+            .OnGameOverCallback = t => {
+                this.OnGameOver(t)
+            }, this.OnEndRoundCallback = () => {
+                this.OnEndRound()
+            }
     }
     Init(t, i) {
-        this.Board.Init(this.WinLineCount, this.OnGameOverCallback, this.OnEndRoundCallback), this.Controller.Init(this.Board, this.PlayerCamp), this.AiController.InitAi(this.Board, this.AiCamp, this.PlayerCamp), this.Controller.RegisterEvent(i), this.AiController.RegisterEvent(i), this.SetOffensive(t)
+        this.Board.Init(this.WinLineCount, this.OnGameOverCallback, this.OnEndRoundCallback), this.Controller.Init(
+                this.Board, this.PlayerCamp), this.AiController.InitAi(this.Board, this.AiCamp, this.PlayerCamp),
+            this.Controller.RegisterEvent(i), this.AiController.RegisterEvent(i), this.SetOffensive(t)
     }
     RefreshAiEnable(t) {
         this.L5a !== t && (this.L5a || this.CurrentCamp !== this.AiCamp || this.StartRound(), this.L5a = t)
     }
     StartRound() {
-        this.CurrentCamp === this.PlayerCamp ? this.Controller.OnStartRound() : this.CurrentCamp === this.AiCamp ? this.L5a && this.AiController.OnStartRound() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 36, "[TicTacToe]当前回合阵营错误")
+        this.CurrentCamp === this.PlayerCamp ? this.Controller.OnStartRound() : this.CurrentCamp === this.AiCamp ?
+            this.L5a && this.AiController.OnStartRound() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay",
+                36, "[TicTacToe]当前回合阵营错误")
     }
     OnIndexSelect(t) {
-        return this.Controller.IsSelecting ? !!this.Controller.ResetSelectPiece(t) || this.Controller.MovePiece(t) : this.Controller.SelectPiece(t)
+        return this.Controller.IsSelecting ? !!this.Controller.ResetSelectPiece(t) || this.Controller.MovePiece(t) :
+            this.Controller.SelectPiece(t)
     }
     OnIndexMove(t, i) {
         return this.Controller.SelectPiece(t), !!this.Controller.IsSelecting && this.Controller.MovePiece(i)

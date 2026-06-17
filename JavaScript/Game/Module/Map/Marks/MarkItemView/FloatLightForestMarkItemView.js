@@ -17,7 +17,8 @@ class FloatLightForestMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemVi
     }
     async fRi() {
         var e = MarkEffectByMarkId_1.configMarkEffectByMarkId.GetConfig(this.Holder.MarkId);
-        e && (e = await this.LoadPrefabAsync(e.EffectResourcePath, this.RootItem), this.gRi = e.GetComponentByClass(UE.UIItem.StaticClass()))
+        e && (e = await this.LoadPrefabAsync(e.EffectResourcePath, this.RootItem), this.gRi = e
+            .GetComponentByClass(UE.UIItem.StaticClass()))
     }
     d8_() {
         this.gRi && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.gRi.GetOwner(), !0), this.gRi = void 0)

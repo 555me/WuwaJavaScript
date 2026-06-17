@@ -11,10 +11,12 @@ class SlashTowerPrefabConfig {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsSlashTowerPrefabConfig(e, r) {
-        return (r || new SlashTowerPrefabConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new SlashTowerPrefabConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSlashTowerPrefabConfig(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new SlashTowerPrefabConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new SlashTowerPrefabConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class SlashTowerPrefabConfig {
         return e.endObject()
     }
     static createSlashTowerPrefabConfig(e, r, t) {
-        return SlashTowerPrefabConfig.startSlashTowerPrefabConfig(e), SlashTowerPrefabConfig.addType(e, r), SlashTowerPrefabConfig.addIndex(e, t), SlashTowerPrefabConfig.endSlashTowerPrefabConfig(e)
+        return SlashTowerPrefabConfig.startSlashTowerPrefabConfig(e), SlashTowerPrefabConfig.addType(e, r),
+            SlashTowerPrefabConfig.addIndex(e, t), SlashTowerPrefabConfig.endSlashTowerPrefabConfig(e)
     }
 }
 exports.SlashTowerPrefabConfig = SlashTowerPrefabConfig;

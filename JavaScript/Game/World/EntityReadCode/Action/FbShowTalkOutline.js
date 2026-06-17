@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbShowTalkOutline = void 0;
 class FbShowTalkOutline {
     constructor(t) {
-        this.FbDataInternal = t, this.CCh = !1, this.gCh = 0, this.lph = !1, this._ph = void 0, this.vCh = !1, this.yCh = void 0
+        this.FbDataInternal = t, this.CCh = !1, this.gCh = 0, this.lph = !1, this._ph = void 0, this.vCh = !1, this
+            .yCh = void 0
     }
     static Create(t) {
         if (t) return new FbShowTalkOutline(t)

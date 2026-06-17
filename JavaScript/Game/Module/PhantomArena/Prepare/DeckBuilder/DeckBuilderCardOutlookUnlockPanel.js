@@ -13,9 +13,10 @@ const UE = require("ue"),
     PhantomArenaController_1 = require("../../PhantomArenaController");
 class DeckBuilderCardOutlookUnlockPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.eVi = void 0, this.oY1 = void 0, this.$pt = void 0, this.Uiu = () => {
-            PhantomArenaController_1.PhantomArenaController.CardOutLookUpRequest(this.Pe.CardId)
-        }
+        super(...arguments), this.Pe = void 0, this.eVi = void 0, this.oY1 = void 0, this.$pt = void 0, this
+            .Uiu = () => {
+                PhantomArenaController_1.PhantomArenaController.CardOutLookUpRequest(this.Pe.CardId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,14 +26,30 @@ class DeckBuilderCardOutlookUnlockPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.eVi = new CardOutlookPreviewItem_1.CardOutlookPreviewItem, this.oY1 = new ButtonItem_1.ButtonItem, this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), await Promise.all([this.eVi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.oY1.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())]), this.oY1.SetFunction(this.Uiu)
+        this.eVi = new CardOutlookPreviewItem_1.CardOutlookPreviewItem, this.oY1 = new ButtonItem_1.ButtonItem,
+            this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), await Promise.all([
+                this.eVi.CreateThenShowByActorAsync(this.GetItem(0)
+                    .GetOwner()), this.oY1.CreateThenShowByActorAsync(this.GetItem(2)
+                    .GetOwner())
+            ]), this.oY1.SetFunction(this.Uiu)
     }
     Refresh(e) {
         this.Pe = e, this.eVi.Refresh(e.CardId), this.RefreshOutlookUnlockedState()
     }
     RefreshOutlookUnlockedState() {
         var e, t, i, r, o = ModelManager_1.ModelManager.PhantomArenaModel.IsCardOutlookUnlock(this.Pe.CardId);
-        this.oY1.SetActive(!o), this.GetText(1).SetUIActive(!o), o || (r = (o = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.Pe.CardId)).UpOutLookConsumeItems[0].ItemId, o = o.UpOutLookConsumeItems[0].Count, i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r), e = ModelManager_1.ModelManager.FunctionModel.IsOpen(10092), t = ModelManager_1.ModelManager.PhantomArenaModel.IsCardUnlock(this.Pe.CardId), e = e && t, t = o <= i, i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(r).IconSmall, r = t ? "PhantomBattle_1012" : "PhantomBattle_1011", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r, i, o), this.GetText(1).SetUIActive(e), r = e ? "PhantomBattle_1131" : "GenericPrompt_Unlocked_TipsText", this.oY1.SetEnableClick(e && t), this.oY1.SetLocalTextNew(r))
+        this.oY1.SetActive(!o), this.GetText(1)
+            .SetUIActive(!o), o || (r = (o = ConfigManager_1.ConfigManager.PhantomArenaConfig
+                    .GetPhantomBattleCardConfig(this.Pe.CardId))
+                .UpOutLookConsumeItems[0].ItemId, o = o.UpOutLookConsumeItems[0].Count, i = ModelManager_1
+                .ModelManager.InventoryModel.GetItemCountByConfigId(r), e = ModelManager_1.ModelManager
+                .FunctionModel.IsOpen(10092), t = ModelManager_1.ModelManager.PhantomArenaModel.IsCardUnlock(
+                    this.Pe.CardId), e = e && t, t = o <= i, i = ConfigManager_1.ConfigManager.ItemConfig
+                .GetConfig(r)
+                .IconSmall, r = t ? "PhantomBattle_1012" : "PhantomBattle_1011", LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(1), r, i, o), this.GetText(1)
+                .SetUIActive(e), r = e ? "PhantomBattle_1131" : "GenericPrompt_Unlocked_TipsText", this.oY1
+                .SetEnableClick(e && t), this.oY1.SetLocalTextNew(r))
     }
     PlaySwitchSequence() {
         this.$pt.PlayOrReplaySequenceByName("Switch")

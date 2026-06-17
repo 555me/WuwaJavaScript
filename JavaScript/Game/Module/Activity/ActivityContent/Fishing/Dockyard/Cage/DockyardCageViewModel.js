@@ -9,13 +9,17 @@ const Protocol_1 = require("../../../../../../../Core/Define/Net/Protocol"),
     DockyardCageListPanelModel_1 = require("./DockyardCageListPanelModel");
 class DockyardCageViewModel extends DockyardWareHouseViewModelBase_1.DockyardWareHouseViewModelBase {
     constructor() {
-        super(...arguments), this.BackpackPanelModel = new DockyardCageBackpackPanelModel_1.DockyardCageBackpackPanelModel, this.ListPanelModel = new DockyardCageListPanelModel_1.DockyardCageListPanelModel, this.RequestCabinType = Protocol_1.Aki.Protocol.IXl.sb_, this.ConfigId = 0
+        super(...arguments), this.BackpackPanelModel = new DockyardCageBackpackPanelModel_1
+            .DockyardCageBackpackPanelModel, this.ListPanelModel = new DockyardCageListPanelModel_1
+            .DockyardCageListPanelModel, this.RequestCabinType = Protocol_1.Aki.Protocol.IXl.sb_, this
+            .ConfigId = 0
     }
     get RequestId() {
         return this.ConfigId
     }
     OnInit() {
-        this.ViewTitle = "Fishing_CageText3", this.BackpackPanelModel.Init(this.ConfigId), this.ListPanelModel.Init(this.ConfigId)
+        this.ViewTitle = "Fishing_CageText3", this.BackpackPanelModel.Init(this.ConfigId), this.ListPanelModel
+            .Init(this.ConfigId)
     }
     GetItemBlockData(e) {
         var a = ModelManager_1.ModelManager.DockyardModel.GetItemBlockData(e);

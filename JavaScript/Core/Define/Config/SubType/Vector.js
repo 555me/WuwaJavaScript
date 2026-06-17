@@ -19,7 +19,8 @@ class Vector {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsVector(t, s) {
-        return (s || new Vector).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new Vector)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     x() {
         var t = this.J7.__offset(this.z7, 4);

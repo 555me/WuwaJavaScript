@@ -31,12 +31,17 @@ class HonamiStoryRoleEquipData {
         for (const v of e) {
             o += v.GetBaseEnhance();
             var h, u = v.GetGroupId();
-            HonamiStoryUtil_1.HonamiStoryUtil.CheckRolePowerValid(v.GetRoleId(), this.GetParentRoleId()) && (0 === u ? o += v.GetRoleEnhance() + a : (h = s.get(u) ?? 0, s.set(u, Math.max(h, v.GetRoleEnhance() + a)))), n && n.PluginTags.includes(v.GetWeaponTag()) && (0 === u ? o += v.GetWeaponEnhance() : (h = s.get(u) ?? 0, s.set(u, Math.max(h, v.GetWeaponEnhance()))))
+            HonamiStoryUtil_1.HonamiStoryUtil.CheckRolePowerValid(v.GetRoleId(), this.GetParentRoleId()) && (0 ===
+                u ? o += v.GetRoleEnhance() + a : (h = s.get(u) ?? 0, s.set(u, Math.max(h, v.GetRoleEnhance() +
+                    a)))), n && n.PluginTags.includes(v.GetWeaponTag()) && (0 === u ? o += v
+            .GetWeaponEnhance() : (h = s.get(u) ?? 0, s.set(u, Math.max(h, v.GetWeaponEnhance()))))
         }
         for ([, r] of s) o += r;
         if (n) {
             let t = 0;
-            for (const c of n.SuitId) this.IsSuitActivate(c, e).IsActive && (i = ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponSuitData(c), o += i.Enhance, t++);
+            for (const c of n.SuitId) this.IsSuitActivate(c, e)
+                .IsActive && (i = ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponSuitData(c), o += i.Enhance,
+                    t++);
             for (var [f, l] of n.ExtraSuitAddEnhanceLevel) f <= t && (o += l)
         }
         return o
@@ -52,10 +57,12 @@ class HonamiStoryRoleEquipData {
             r = new Map;
         for (const n of o) {
             const i = n.GetGroupId();
-            0 !== i && (r.has(i) ? (r.get(i).GetQuality(), n.GetQuality()) : r.set(i, n))
+            0 !== i && (r.has(i) ? (r.get(i)
+                .GetQuality(), n.GetQuality()) : r.set(i, n))
         }
         const i = t.GetGroupId();
-        return e = r.has(i) && r.get(i).GetIncId() === t.GetIncId() ? !0 : e
+        return e = r.has(i) && r.get(i)
+            .GetIncId() === t.GetIncId() ? !0 : e
     }
     CheckRoleItemBuffIsActive(t) {
         var e = t.GetGroupId(),
@@ -66,10 +73,13 @@ class HonamiStoryRoleEquipData {
             n = new Map;
         for (const a of e) {
             const s = a.GetGroupId();
-            0 !== s && (i = a.GetRoleId(), HonamiStoryUtil_1.HonamiStoryUtil.CheckRolePowerValid(i, this.GetParentRoleId())) && (n.has(s) ? (n.get(s).GetQuality(), a.GetQuality()) : n.set(s, a))
+            0 !== s && (i = a.GetRoleId(), HonamiStoryUtil_1.HonamiStoryUtil.CheckRolePowerValid(i, this
+                .GetParentRoleId())) && (n.has(s) ? (n.get(s)
+                .GetQuality(), a.GetQuality()) : n.set(s, a))
         }
         const s = t.GetGroupId();
-        return r = n.has(s) && n.get(s).GetIncId() === t.GetIncId() ? !0 : r
+        return r = n.has(s) && n.get(s)
+            .GetIncId() === t.GetIncId() ? !0 : r
     }
     SetItemData(t, e) {
         this.dgt.set(t, e);
@@ -89,7 +99,8 @@ class HonamiStoryRoleEquipData {
             this.dFe = t.Q6n ?? -1, this.L6d = t.I4d ?? -1;
             for (const r of t.q$d.sort((t, e) => t.T4d - e.T4d)) {
                 var e, o = r.T4d - 1;
-                o >= this.VYc.length ? ((e = new HonamiStoryRoleEquipSlotData_1.HonamiStoryRoleEquipSlotData(r.T4d)).SetIsUnlock(r.K6n), this.VYc.push(e)) : this.VYc[o].SetIsUnlock(r.K6n)
+                o >= this.VYc.length ? ((e = new HonamiStoryRoleEquipSlotData_1.HonamiStoryRoleEquipSlotData(r.T4d))
+                    .SetIsUnlock(r.K6n), this.VYc.push(e)) : this.VYc[o].SetIsUnlock(r.K6n)
             }
         }
     }
@@ -167,7 +178,8 @@ class HonamiStoryRoleEquipData {
     }
     GetNextEmptySlot() {
         for (const t of this.VYc)
-            if (t.GetIsUnlock() && void 0 === t.GetItemData()) return this.GetHonamiStoryPluginPosition(t.GetSlotId() - 1);
+            if (t.GetIsUnlock() && void 0 === t.GetItemData()) return this.GetHonamiStoryPluginPosition(t
+            .GetSlotId() - 1);
         return -1
     }
     CheckEquipInstead(o) {

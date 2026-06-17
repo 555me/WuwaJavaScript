@@ -12,14 +12,17 @@ class SetJigsawFoundation {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSetJigsawFoundation(t, i) {
-        return (i || new SetJigsawFoundation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SetJigsawFoundation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetJigsawFoundation(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SetJigsawFoundation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SetJigsawFoundation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     configType() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_set_jigsaw_foundation_js_1.UnionSetJigsawFoundation.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_set_jigsaw_foundation_js_1.UnionSetJigsawFoundation
+            .NONE
     }
     config(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,8 @@ class SetJigsawFoundation {
         return t.endObject()
     }
     static createSetJigsawFoundation(t, i, s) {
-        return SetJigsawFoundation.startSetJigsawFoundation(t), SetJigsawFoundation.addConfigType(t, i), SetJigsawFoundation.addConfig(t, s), SetJigsawFoundation.endSetJigsawFoundation(t)
+        return SetJigsawFoundation.startSetJigsawFoundation(t), SetJigsawFoundation.addConfigType(t, i),
+            SetJigsawFoundation.addConfig(t, s), SetJigsawFoundation.endSetJigsawFoundation(t)
     }
 }
 exports.SetJigsawFoundation = SetJigsawFoundation;

@@ -16,15 +16,17 @@ const UE = require("ue"),
     KurotatoCommonPopupPanel_1 = require("../AttrSelect/KurotatoCommonPopupPanel");
 class KurotatoBoxDropMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OcC = new KurotatoCommonPopupPanel_1.KurotatoCommonPopupPanel, this.eVi = new KurotatoCardInfoItem_1.KurotatoCardInfoItem, this.ldC = new ButtonItem_1.ButtonItem, this._dC = new ButtonItem_1.ButtonItem, this.udC = () => {
-            this.jcC(), this.e_0()
-        }, this.cdC = () => {
-            this.ddC()
-        }, this.mdC = () => {
-            this.fdC()
-        }, this.Rhv = (e, t) => {
-            e ? this.OcC.ShowAttrPreview(t) : this.OcC.ClearAttrPreview()
-        }
+        super(...arguments), this.OcC = new KurotatoCommonPopupPanel_1.KurotatoCommonPopupPanel, this.eVi =
+            new KurotatoCardInfoItem_1.KurotatoCardInfoItem, this.ldC = new ButtonItem_1.ButtonItem, this._dC =
+            new ButtonItem_1.ButtonItem, this.udC = () => {
+                this.jcC(), this.e_0()
+            }, this.cdC = () => {
+                this.ddC()
+            }, this.mdC = () => {
+                this.fdC()
+            }, this.Rhv = (e, t) => {
+                e ? this.OcC.ShowAttrPreview(t) : this.OcC.ClearAttrPreview()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -44,10 +46,13 @@ class KurotatoBoxDropMainView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnChestRewardDataChanged, this.udC)
     }
     async OnBeforeStartAsync() {
-        this.UiViewSequence.CloseSequenceName = "SwitchOut", await Promise.all([this.KcC(), this.Y5i(), this.nQm(), this.gdC()])
+        this.UiViewSequence.CloseSequenceName = "SwitchOut", await Promise.all([this.KcC(), this.Y5i(), this
+            .nQm(), this.gdC()
+        ])
     }
     async KcC() {
-        await this.OcC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.OcC.SetCloseCb(() => {
+        await this.OcC.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner()), this.OcC.SetCloseCb(() => {
             UiManager_1.UiManager.OpenView("KurotatoPauseView")
         }), this.OcC.SetHelpButtonCallBack(() => {
             var e = ConfigManager_1.ConfigManager.KurotatoConfig.GetHelpIdAttrSelect();
@@ -55,13 +60,16 @@ class KurotatoBoxDropMainView extends UiViewBase_1.UiViewBase {
         })
     }
     async Y5i() {
-        await this.eVi.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.eVi.SetAttrPreviewCb(this.Rhv)
+        await this.eVi.CreateThenShowByActorAsync(this.GetItem(4)
+            .GetOwner()), this.eVi.SetAttrPreviewCb(this.Rhv)
     }
     async nQm() {
-        await this.ldC.CreateThenShowByActorAsync(this.GetButton(5).GetOwner()), this.ldC.SetFunction(this.mdC)
+        await this.ldC.CreateThenShowByActorAsync(this.GetButton(5)
+            .GetOwner()), this.ldC.SetFunction(this.mdC)
     }
     async gdC() {
-        await this._dC.CreateThenShowByActorAsync(this.GetButton(6).GetOwner()), this._dC.SetFunction(this.cdC)
+        await this._dC.CreateThenShowByActorAsync(this.GetButton(6)
+            .GetOwner()), this._dC.SetFunction(this.cdC)
     }
     OnStart() {
         this.jcC(), this.e_0(), this.OcC.SetTitleLocalText("Kurotato_Reward_Title")
@@ -74,7 +82,8 @@ class KurotatoBoxDropMainView extends UiViewBase_1.UiViewBase {
             r = t.GetCharacterById(r),
             a = r?.RecommendedTags ?? [],
             r = r?.ExcludedRecommendItemIds ?? [];
-        const n = t.GetItemConfigByItemId(i)?.Tags ?? [];
+        const n = t.GetItemConfigByItemId(i)
+            ?.Tags ?? [];
         t = r.includes(i);
         this.eVi.Refresh({
             Id: i,
@@ -91,15 +100,18 @@ class KurotatoBoxDropMainView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.KurotatoModel,
             t = e.GetChestRewardIndex(),
             e = e.GetChestRewardCount();
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "PrefabTextItem_1132806154_Text", t.toString(), e.toString())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "PrefabTextItem_1132806154_Text", t.toString(), e
+            .toString())
     }
     async ddC() {
         var e = this.aD0();
-        await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(!1) && e && this.CloseMe()
+        await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(!1) &&
+            e && this.CloseMe()
     }
     async fdC() {
         var e = this.aD0();
-        await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(!0) && e && this.CloseMe()
+        await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(!0) &&
+            e && this.CloseMe()
     }
     aD0() {
         var e = ModelManager_1.ModelManager.KurotatoModel,

@@ -7,7 +7,9 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbPrefabStateConfig_1 = require("./FbPrefabStateConfig");
 class FbLevelPrefab {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.$Qh = !1, this.XQh = void 0, this.YQh = !1, this.zQh = void 0, this.zP_ = !1, this.JP_ = 0, this.JQh = !1, this.ZQh = void 0, this.eKh = !1, this.tKh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.$Qh = !1, this.XQh = void 0, this.YQh = !1,
+            this.zQh = void 0, this.zP_ = !1, this.JP_ = 0, this.JQh = !1, this.ZQh = void 0, this.eKh = !1, this
+            .tKh = void 0
     }
     static Create(t) {
         if (t) return new FbLevelPrefab(t)

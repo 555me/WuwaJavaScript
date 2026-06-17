@@ -9,9 +9,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class HonamiStoryItemCollectItemView extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.fGt = void 0, this.eam = void 0, this.OnClickToggleBack = void 0, this.CanToggleChange = void 0, this.kqe = () => {
-            this.OnClickToggleBack?.(this.GridIndex, this.fGt)
-        }
+        super(...arguments), this.fGt = void 0, this.eam = void 0, this.OnClickToggleBack = void 0, this
+            .CanToggleChange = void 0, this.kqe = () => {
+                this.OnClickToggleBack?.(this.GridIndex, this.fGt)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,23 +26,34 @@ class HonamiStoryItemCollectItemView extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(() => !this.CanToggleChange || this.CanToggleChange(this.GridIndex)), this.eam = new SmallItemGrid_1.SmallItemGrid, this.eam.Initialize(this.GetItem(1).GetOwner())
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(() => !this.CanToggleChange || this.CanToggleChange(this.GridIndex)), this
+            .eam = new SmallItemGrid_1.SmallItemGrid, this.eam.Initialize(this.GetItem(1)
+                .GetOwner())
     }
     Refresh(t, i, s) {
-        this.fGt = t, this.GetExtendToggle(0).SetEnable(0 === this.fGt.State), this.GetSprite(4).SetUIActive(1 === this.fGt.State);
+        this.fGt = t, this.GetExtendToggle(0)
+            .SetEnable(0 === this.fGt.State), this.GetSprite(4)
+            .SetUIActive(1 === this.fGt.State);
         var e = {
                 Type: 4,
                 Data: t,
                 ItemConfigId: t.Id
             },
             e = (this.eam.Apply(e), ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryItem(t.Id));
-        this.eam.SetIconByPath(e.IconSmall), this.eam.SetQuality(t.Id), this.eam.SetLockBlackVisible(0 === t.State), 0 !== this.fGt.State ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.fGt.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.fGt.Desc)) : (this.GetText(2).SetText("???"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.fGt.GetConfig.Access))
+        this.eam.SetIconByPath(e.IconSmall), this.eam.SetQuality(t.Id), this.eam.SetLockBlackVisible(0 === t
+            .State), 0 !== this.fGt.State ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.fGt
+            .Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.fGt.Desc)) : (this.GetText(2)
+            .SetText("???"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.fGt.GetConfig.Access)
+            )
     }
     OnSelected(t) {
-        this.GetExtendToggle(0).SetToggleState(1, !1)
+        this.GetExtendToggle(0)
+            .SetToggleState(1, !1)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleState(0, !1)
+        this.GetExtendToggle(0)
+            .SetToggleState(0, !1)
     }
 }
 exports.HonamiStoryItemCollectItemView = HonamiStoryItemCollectItemView;

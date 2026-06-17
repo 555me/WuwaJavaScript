@@ -11,9 +11,10 @@ const UE = require("ue"),
     SmallItemGrid_1 = require("./SmallItemGrid/SmallItemGrid");
 class CommonItemDropGrid extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.wTt = 0, this.Mne = 0, this.Count = 0, this.apt = void 0, this.oft = void 0, this.sft = void 0, this.BTt = () => {
-            this.oft && this.oft(this)
-        }
+        super(...arguments), this.wTt = 0, this.Mne = 0, this.Count = 0, this.apt = void 0, this.oft = void 0,
+            this.sft = void 0, this.BTt = () => {
+                this.oft && this.oft(this)
+            }
     }
     Initialize(t) {
         this.CreateThenShowByActor(t)
@@ -32,15 +33,17 @@ class CommonItemDropGrid extends GridProxyAbstract_1.GridProxyAbstract {
         t && (s = t[0]) && this.RefreshByItemInfo(s.ItemId, t[1], s.IncId)
     }
     RefreshByItemInfo(t, i, e) {
-        this.wTt = e, this.Mne = t, this.Count = i, this.apt = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Mne), this.apt && (t = {
-            Type: 4,
-            Data: [t, e],
-            ItemConfigId: this.Mne,
-            BottomText: 0 < i ? "" + i : ""
-        }, this.sft.Apply(t), this.bTt(this.apt.QualityId))
+        this.wTt = e, this.Mne = t, this.Count = i, this.apt = ConfigManager_1.ConfigManager.InventoryConfig
+            .GetItemConfigData(this.Mne), this.apt && (t = {
+                Type: 4,
+                Data: [t, e],
+                ItemConfigId: this.Mne,
+                BottomText: 0 < i ? "" + i : ""
+            }, this.sft.Apply(t), this.bTt(this.apt.QualityId))
     }
     async AsyncRefreshByItemInfo(t, i, e) {
-        if (this.wTt = e, this.Mne = t, this.Count = i, this.apt = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Mne), this.apt) {
+        if (this.wTt = e, this.Mne = t, this.Count = i, this.apt = ConfigManager_1.ConfigManager.InventoryConfig
+            .GetItemConfigData(this.Mne), this.apt) {
             const s = new CustomPromise_1.CustomPromise;
             t = {
                 Type: 4,
@@ -55,15 +58,18 @@ class CommonItemDropGrid extends GridProxyAbstract_1.GridProxyAbstract {
     }
     bTt(t, i) {
         var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(t);
-        t && (t = t.DropItemQualityNiagaraPath, StringUtils_1.StringUtils.IsEmpty(t) || ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.NiagaraSystem, t => {
-            this.GetUiNiagara(2).SetNiagaraSystem(t), i && i()
-        }, 100, this.MemoryTag))
+        t && (t = t.DropItemQualityNiagaraPath, StringUtils_1.StringUtils.IsEmpty(t) || ResourceSystem_1
+            .ResourceSystem.LoadAsync(t, UE.NiagaraSystem, t => {
+                this.GetUiNiagara(2)
+                    .SetNiagaraSystem(t), i && i()
+            }, 100, this.MemoryTag))
     }
     Clear() {
         this.apt = void 0, this.oft = void 0
     }
     OnStart() {
-        this.sft = new SmallItemGrid_1.SmallItemGrid, this.sft.Initialize(this.GetItem(1).GetOwner())
+        this.sft = new SmallItemGrid_1.SmallItemGrid, this.sft.Initialize(this.GetItem(1)
+            .GetOwner())
     }
     GetUniqueId() {
         return this.wTt

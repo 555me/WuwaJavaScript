@@ -10,9 +10,13 @@ const UE = require("ue"),
 class BattleTowerButton extends BattleEntranceButton_1.BattleEntranceButton {
     constructor() {
         super(...arguments), this.tJe = () => {
-            this.GetUiNiagara(2)?.SetNiagaraUIActive(!1, !0), this.GetUiNiagara(3)?.SetNiagaraUIActive(!1, !0), TimerSystem_1.TimerSystem.Next(() => {
-                this.GetUiNiagara(2)?.SetNiagaraUIActive(!0, !0), this.GetUiNiagara(3)?.SetNiagaraUIActive(!0, !0)
-            })
+            this.GetUiNiagara(2)
+                ?.SetNiagaraUIActive(!1, !0), this.GetUiNiagara(3)
+                ?.SetNiagaraUIActive(!1, !0), TimerSystem_1.TimerSystem.Next(() => {
+                    this.GetUiNiagara(2)
+                        ?.SetNiagaraUIActive(!0, !0), this.GetUiNiagara(3)
+                        ?.SetNiagaraUIActive(!0, !0)
+                })
         }
     }
     OnRegisterComponent() {

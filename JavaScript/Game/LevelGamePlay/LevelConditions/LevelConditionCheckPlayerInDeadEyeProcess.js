@@ -7,7 +7,8 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckPlayerInDeadEyeProcess extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, r) {
         var a;
-        return !!e && (e = e.IsInDeadEyeProcess, a = ModelManager_1.ModelManager.DeadEyeModeModel.CurDeadEyeModeStage, e ? 0 !== a : 0 === a)
+        return !!e && (e = e.IsInDeadEyeProcess, a = ModelManager_1.ModelManager.DeadEyeModeModel
+            .CurDeadEyeModeStage, e ? 0 !== a : 0 === a)
     }
 }
 exports.LevelConditionCheckPlayerInDeadEyeProcess = LevelConditionCheckPlayerInDeadEyeProcess;

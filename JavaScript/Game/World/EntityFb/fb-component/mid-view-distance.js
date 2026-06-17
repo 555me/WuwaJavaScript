@@ -11,10 +11,12 @@ class MidViewDistance {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsMidViewDistance(i, t) {
-        return (t || new MidViewDistance).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new MidViewDistance)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsMidViewDistance(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MidViewDistance).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MidViewDistance)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class MidViewDistance {
         return i.endObject()
     }
     static createMidViewDistance(i, t) {
-        return MidViewDistance.startMidViewDistance(i), MidViewDistance.addType(i, t), MidViewDistance.endMidViewDistance(i)
+        return MidViewDistance.startMidViewDistance(i), MidViewDistance.addType(i, t), MidViewDistance
+            .endMidViewDistance(i)
     }
 }
 exports.MidViewDistance = MidViewDistance;

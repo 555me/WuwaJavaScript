@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckDataLayerCondition = void 0;
 class FbCheckDataLayerCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Nzh = !1, this.Vzh = 0, this.jzh = !1, this.Hzh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Nzh = !1, this.Vzh = 0, this.jzh = !1, this
+            .Hzh = !1
     }
     static Create(t) {
         if (t) return new FbCheckDataLayerCondition(t)

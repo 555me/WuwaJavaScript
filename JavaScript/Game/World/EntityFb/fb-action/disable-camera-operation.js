@@ -11,10 +11,12 @@ class DisableCameraOperation {
         return this.bb_pos = e, this.bb = a, this
     }
     static getRootAsDisableCameraOperation(e, a) {
-        return (a || new DisableCameraOperation).__init(e.readInt32(e.position()) + e.position(), e)
+        return (a || new DisableCameraOperation)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsDisableCameraOperation(e, a) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new DisableCameraOperation).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new DisableCameraOperation)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class DisableCameraOperation {
         return e.endObject()
     }
     static createDisableCameraOperation(e, a) {
-        return DisableCameraOperation.startDisableCameraOperation(e), DisableCameraOperation.addType(e, a), DisableCameraOperation.endDisableCameraOperation(e)
+        return DisableCameraOperation.startDisableCameraOperation(e), DisableCameraOperation.addType(e, a),
+            DisableCameraOperation.endDisableCameraOperation(e)
     }
 }
 exports.DisableCameraOperation = DisableCameraOperation;

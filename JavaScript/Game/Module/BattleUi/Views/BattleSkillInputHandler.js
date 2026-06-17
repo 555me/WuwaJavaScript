@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const InputFilter_1 = require("../../../Input/InputFilter");
 class BattleSkillInputHandler {
     constructor() {
-        this.InputFilter = void 0, this.QMc = void 0, this.KMc = void 0, this.InputFilter = new InputFilter_1.InputFilter([], void 0, void 0, void 0)
+        this.InputFilter = void 0, this.QMc = void 0, this.KMc = void 0, this.InputFilter = new InputFilter_1
+            .InputFilter([], void 0, void 0, void 0)
     }
     InitCallback(t, e) {
         this.QMc = t, this.KMc = e

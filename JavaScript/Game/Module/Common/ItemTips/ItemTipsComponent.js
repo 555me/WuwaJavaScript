@@ -26,7 +26,8 @@ class ItemTipsComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.zz = new ItemTipsComponentContentComponent, await this.zz.CreateByActorAsync(this.GetItem(0).GetOwner())
+        this.zz = new ItemTipsComponentContentComponent, await this.zz.CreateByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
     OnStart() {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
@@ -57,38 +58,44 @@ class ItemTipsComponent extends UiPanelBase_1.UiPanelBase {
 exports.ItemTipsComponent = ItemTipsComponent;
 class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ItemType = void 0, this.axt = void 0, this.hxt = new Map, this.fG0 = -1, this.qTt = 0, this.lxt = new Map([
-            [0, ItemTipsMaterialComponent_1.TipsMaterialComponent],
-            [1, ItemTipsWeaponComponent_1.TipsWeaponComponent],
-            [2, ItemTipsVisionComponent_1.TipsVisionComponent],
-            [3, ItemTipsCharacterComponent_1.ItemTipsCharacterComponent],
-            [6, ItemTipsAbyssDangoComponent_1.ItemTipsAbyssDangoComponent],
-            [9, ItemTipsMaterialComponent_1.TipsMaterialComponent]
-        ]), this.CG0 = () => {
-            SkipTaskManager_1.SkipTaskManager.Run(this.fG0, this.qTt)
-        }
+        super(...arguments), this.ItemType = void 0, this.axt = void 0, this.hxt = new Map, this.fG0 = -1, this
+            .qTt = 0, this.lxt = new Map([
+                [0, ItemTipsMaterialComponent_1.TipsMaterialComponent],
+                [1, ItemTipsWeaponComponent_1.TipsWeaponComponent],
+                [2, ItemTipsVisionComponent_1.TipsVisionComponent],
+                [3, ItemTipsCharacterComponent_1.ItemTipsCharacterComponent],
+                [6, ItemTipsAbyssDangoComponent_1.ItemTipsAbyssDangoComponent],
+                [9, ItemTipsMaterialComponent_1.TipsMaterialComponent]
+            ]), this.CG0 = () => {
+                SkipTaskManager_1.SkipTaskManager.Run(this.fG0, this.qTt)
+            }
     }
     GetComponentByType(e) {
         if (!this.hxt.has(e)) {
             var t = this.lxt.get(e);
-            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Item", 37, "[ItemTips] 常规Tips组件未注册,请检查类型", ["Type", e]));
+            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Item", 37,
+                "[ItemTips] 常规Tips组件未注册,请检查类型", ["Type", e]));
             t = new t(this.GetItem(4));
             this.hxt.set(e, t)
         }
         return this.hxt.get(e)
     }
     RefreshTipsComponentByType(e) {
-        this.GetComponentByType(e.ItemType).Refresh(e), this.GetComponentByType(e.ItemType).SetVisible(!0)
+        this.GetComponentByType(e.ItemType)
+            .Refresh(e), this.GetComponentByType(e.ItemType)
+            .SetVisible(!0)
     }
     SetTipsComponentVisibleByType(e, t) {
         e = this.hxt.get(e);
         e && e.SetVisible(t)
     }
     SetTipsComponentLockButton(e) {
-        void 0 !== this.ItemType && this.GetComponentByType(this.ItemType).SetLockButtonShow(e)
+        void 0 !== this.ItemType && this.GetComponentByType(this.ItemType)
+            .SetLockButtonShow(e)
     }
     SetTipsNumShow(e) {
-        void 0 !== this.ItemType && this.GetComponentByType(this.ItemType).SetPanelNumVisible(e)
+        void 0 !== this.ItemType && this.GetComponentByType(this.ItemType)
+            .SetPanelNumVisible(e)
     }
     GetTipsPreviewType() {
         return this.fG0
@@ -112,7 +119,9 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetTexture(1).SetUIActive(!1), this.GetButton(8).RootUIComp.SetUIActive(!1)
+        this.GetTexture(1)
+            .SetUIActive(!1), this.GetButton(8)
+            .RootUIComp.SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.hxt.forEach((e, t) => {
@@ -120,33 +129,45 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
         }), this.hxt.clear(), this.axt && (this.axt = void 0)
     }
     Refresh(e) {
-        void 0 !== this.ItemType && this.SetTipsComponentVisibleByType(this.ItemType, !1), this.ItemType = e.ItemType, this.qTt = e.ConfigId, this.fG0 = e.PreviewType, this._xt(e), this.RefreshTipsComponentByType(e), this.SetActive(!0)
+        void 0 !== this.ItemType && this.SetTipsComponentVisibleByType(this.ItemType, !1), this.ItemType = e
+            .ItemType, this.qTt = e.ConfigId, this.fG0 = e.PreviewType, this._xt(e), this
+            .RefreshTipsComponentByType(e), this.SetActive(!0)
     }
     _xt(e) {
         this.ZC1(e), this.e01(e), this.t01(e), this.pG0(e), this.uxt(e.ConfigId)
     }
     ZC1(e) {
         var t, i = this.GetText(0);
-        e.IsQualityByType ? i.SetUIActive(!1) : (t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e.QualityId), t = UE.Color.FromHex(t.DropColor), this.GetText(0).SetColor(t), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Title))
+        e.IsQualityByType ? i.SetUIActive(!1) : (t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e
+                .QualityId), t = UE.Color.FromHex(t.DropColor), this.GetText(0)
+            .SetColor(t), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Title))
     }
     e01(e) {
         var t = this.GetItem(7);
-        e.IsQualityByType ? t.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(e.QualityId), e = UE.Color.FromHex(e.ItemTipsEffectColor), t.SetColor(e), t.SetUIActive(!0))
+        e.IsQualityByType ? t.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.InventoryConfig
+            .GetItemQualityConfig(e.QualityId), e = UE.Color.FromHex(e.ItemTipsEffectColor), t.SetColor(e),
+            t.SetUIActive(!0))
     }
     t01(e) {
-        this.GetTexture(2).SetUIActive(!1), this.GetTexture(6).SetUIActive(!1);
+        this.GetTexture(2)
+            .SetUIActive(!1), this.GetTexture(6)
+            .SetUIActive(!1);
         let t = this.GetTexture(2);
-        e.IsShowIconBig() && (t = this.GetTexture(6)), e.IsIconByType ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.SetItemIcon(t, e.ConfigId))
+        e.IsShowIconBig() && (t = this.GetTexture(6)), e.IsIconByType ? t.SetUIActive(!1) : (t.SetUIActive(!0),
+            this.SetItemIcon(t, e.ConfigId))
     }
     pG0(e) {
-        this.GetButton(8).RootUIComp.SetUIActive(-1 !== e.PreviewType && e.ShowPreview)
+        this.GetButton(8)
+            .RootUIComp.SetUIActive(-1 !== e.PreviewType && e.ShowPreview)
     }
     uxt(e) {
         var t = this.GetText(5);
-        GlobalData_1.GlobalData.IsPlayInEditor ? (LguiUtil_1.LguiUtil.SetLocalText(t, "CommonTipsDebugItemId", e), t.SetUIActive(!0)) : t.SetUIActive(!1)
+        GlobalData_1.GlobalData.IsPlayInEditor ? (LguiUtil_1.LguiUtil.SetLocalText(t, "CommonTipsDebugItemId",
+            e), t.SetUIActive(!0)) : t.SetUIActive(!1)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        return 0 !== e.length && "DangoPlugin" === e[0] ? this.hxt?.get(6)?.GetGuideUiItemAndUiItemForShowEx(e) : void 0
+        return 0 !== e.length && "DangoPlugin" === e[0] ? this.hxt?.get(6)
+            ?.GetGuideUiItemAndUiItemForShowEx(e) : void 0
     }
 }
 exports.ItemTipsComponentContentComponent = ItemTipsComponentContentComponent;

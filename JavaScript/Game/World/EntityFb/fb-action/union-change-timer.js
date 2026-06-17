@@ -35,7 +35,9 @@ function unionListToUnionChangeTimer(e, n, i) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.AddTime = 1] = "AddTime", e[e.ReduceTime = 2] = "ReduceTime", e[e.SetTime = 3] = "SetTime"
-}(UnionChangeTimer = exports.UnionChangeTimer || (exports.UnionChangeTimer = {})), exports.unionToUnionChangeTimer = unionToUnionChangeTimer, exports.unionListToUnionChangeTimer = unionListToUnionChangeTimer;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.AddTime = 1] = "AddTime", e[e.ReduceTime = 2] = "ReduceTime", e[e.SetTime = 3] =
+        "SetTime"
+}(UnionChangeTimer = exports.UnionChangeTimer || (exports.UnionChangeTimer = {})), exports.unionToUnionChangeTimer =
+    unionToUnionChangeTimer, exports.unionListToUnionChangeTimer = unionListToUnionChangeTimer;
 //# sourceMappingURL=union-change-timer.js.map

@@ -13,10 +13,13 @@ class RenderSpecifiedRangeComponent {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsRenderSpecifiedRangeComponent(e, i) {
-        return (i || new RenderSpecifiedRangeComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new RenderSpecifiedRangeComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRenderSpecifiedRangeComponent(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RenderSpecifiedRangeComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new RenderSpecifiedRangeComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -24,11 +27,13 @@ class RenderSpecifiedRangeComponent {
     }
     condition(e) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (e || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (e || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     renderConfigType() {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_render_specified_range_config_js_1.UnionRenderSpecifiedRangeConfig.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_render_specified_range_config_js_1
+            .UnionRenderSpecifiedRangeConfig.NONE
     }
     renderConfig(e) {
         var i = this.bb.__offset(this.bb_pos, 10);

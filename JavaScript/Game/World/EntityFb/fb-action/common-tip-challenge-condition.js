@@ -11,10 +11,12 @@ class CommonTipChallengeCondition {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCommonTipChallengeCondition(i, t) {
-        return (t || new CommonTipChallengeCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CommonTipChallengeCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCommonTipChallengeCondition(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CommonTipChallengeCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CommonTipChallengeCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CommonTipChallengeCondition {
         return i.endObject()
     }
     static createCommonTipChallengeCondition(i, t, n, o) {
-        return CommonTipChallengeCondition.startCommonTipChallengeCondition(i), CommonTipChallengeCondition.addType(i, t), CommonTipChallengeCondition.addTidMainText(i, n), CommonTipChallengeCondition.addTidSubText(i, o), CommonTipChallengeCondition.endCommonTipChallengeCondition(i)
+        return CommonTipChallengeCondition.startCommonTipChallengeCondition(i), CommonTipChallengeCondition.addType(
+            i, t), CommonTipChallengeCondition.addTidMainText(i, n), CommonTipChallengeCondition.addTidSubText(
+            i, o), CommonTipChallengeCondition.endCommonTipChallengeCondition(i)
     }
 }
 exports.CommonTipChallengeCondition = CommonTipChallengeCondition;

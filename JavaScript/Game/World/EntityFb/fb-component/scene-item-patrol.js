@@ -13,10 +13,12 @@ class SceneItemPatrol {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSceneItemPatrol(t, e) {
-        return (e || new SceneItemPatrol).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SceneItemPatrol)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSceneItemPatrol(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SceneItemPatrol).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SceneItemPatrol)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -24,11 +26,13 @@ class SceneItemPatrol {
     }
     enableCondition(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     disableCondition(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     hideWhenDisable() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -36,7 +40,8 @@ class SceneItemPatrol {
     }
     patrolTypeType() {
         var t = this.bb.__offset(this.bb_pos, 12);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_scene_item_ai_patrol_type_js_1.UnionSceneItemAiPatrolType.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_scene_item_ai_patrol_type_js_1
+            .UnionSceneItemAiPatrolType.NONE
     }
     patrolType(t) {
         var e = this.bb.__offset(this.bb_pos, 14);

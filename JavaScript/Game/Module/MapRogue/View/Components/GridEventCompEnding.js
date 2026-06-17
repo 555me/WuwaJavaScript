@@ -19,7 +19,9 @@ class GridEventCompEnding extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var e = ConfigManager_1.ConfigManager.MapRogueConfig.GetRogueEventStepById(this.StepId);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TitleKey), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TextKey), this.CanInteractCallback?.(this.StepId, this.StepType))
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TitleKey), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(0), e.TextKey), this.CanInteractCallback?.(this.StepId, this
+                .StepType))
     }
 }
 exports.GridEventCompEnding = GridEventCompEnding;

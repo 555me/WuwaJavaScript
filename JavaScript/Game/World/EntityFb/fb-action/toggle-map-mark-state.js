@@ -11,10 +11,12 @@ class ToggleMapMarkState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsToggleMapMarkState(t, e) {
-        return (e || new ToggleMapMarkState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ToggleMapMarkState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsToggleMapMarkState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ToggleMapMarkState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ToggleMapMarkState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ToggleMapMarkState {
         return t.endObject()
     }
     static createToggleMapMarkState(t, e) {
-        return ToggleMapMarkState.startToggleMapMarkState(t), ToggleMapMarkState.addType(t, e), ToggleMapMarkState.endToggleMapMarkState(t)
+        return ToggleMapMarkState.startToggleMapMarkState(t), ToggleMapMarkState.addType(t, e), ToggleMapMarkState
+            .endToggleMapMarkState(t)
     }
 }
 exports.ToggleMapMarkState = ToggleMapMarkState;

@@ -16,7 +16,8 @@ class PinballItemGridRoleBdComponent extends PinballItemGridComponentBase_1.Pinb
         ]
     }
     async OnBeforeStartAsync() {
-        this.w6C = new BdComponent, await this.w6C.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.w6C = new BdComponent, await this.w6C.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
     OnGetResourceId() {
         return "UiItem_ItemBaseType"
@@ -35,7 +36,8 @@ class BdComponent extends UiPanelBase_1.UiPanelBase {
     }
     RefreshItem(e) {
         e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballBdConfigById(e);
-        e && (this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.GetSprite(0).SetColor(UE.Color.FromHex(e.BgColor)))
+        e && (this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.GetSprite(0)
+            .SetColor(UE.Color.FromHex(e.BgColor)))
     }
 }
 //# sourceMappingURL=PinballItemGridRoleBdComponent.js.map

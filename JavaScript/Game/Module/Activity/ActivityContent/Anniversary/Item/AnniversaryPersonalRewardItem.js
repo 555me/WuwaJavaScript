@@ -25,7 +25,9 @@ class AnniversaryPersonalRewardItem extends GridProxyAbstract_1.GridProxyAbstrac
         ]
     }
     async OnBeforeStartAsync() {
-        this.qsi = new SmallItemGrid_1.SmallItemGrid, this.qsi.BindOnExtendToggleClicked(this.eTt), this.qsi.BindOnCanExecuteChange(() => !1), await this.qsi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.qsi = new SmallItemGrid_1.SmallItemGrid, this.qsi.BindOnExtendToggleClicked(this.eTt), this.qsi
+            .BindOnCanExecuteChange(() => !1), await this.qsi.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     SetClickCallback(e) {
         this.NTt = e
@@ -33,10 +35,18 @@ class AnniversaryPersonalRewardItem extends GridProxyAbstract_1.GridProxyAbstrac
     Refresh(e, t, i) {
         if (e) {
             this.Pe = e;
-            var r = ConfigManager_1.ConfigManager.AnniversaryActivityConfig?.GetPersonProgressCurveById(e.CfgId);
+            var r = ConfigManager_1.ConfigManager.AnniversaryActivityConfig?.GetPersonProgressCurveById(e
+            .CfgId);
             if (r) {
                 var s = e.State ?? 0;
-                if (this.GetText(4)?.SetText(r.Progress.toString()), this.GetText(4)?.SetColor(this.G8C(s)), this.GetSprite(5)?.SetFillAmount(e.CurProgress), this.GetItem(1)?.SetUIActive(0 === s), this.GetItem(2)?.SetUIActive(1 === s), this.GetItem(3)?.SetUIActive(2 === s), this.GetItem(7)?.SetUIActive(r.ShowEffect), this.qsi && 0 < r.DropId) {
+                if (this.GetText(4)
+                    ?.SetText(r.Progress.toString()), this.GetText(4)
+                    ?.SetColor(this.G8C(s)), this.GetSprite(5)
+                    ?.SetFillAmount(e.CurProgress), this.GetItem(1)
+                    ?.SetUIActive(0 === s), this.GetItem(2)
+                    ?.SetUIActive(1 === s), this.GetItem(3)
+                    ?.SetUIActive(2 === s), this.GetItem(7)
+                    ?.SetUIActive(r.ShowEffect), this.qsi && 0 < r.DropId) {
                     e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(r.DropId);
                     if (e && 0 < e.size)
                         for (var [a, o] of e) {

@@ -12,10 +12,12 @@ class LevelQteComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsLevelQteComponent(e, t) {
-        return (t || new LevelQteComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new LevelQteComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsLevelQteComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelQteComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelQteComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class LevelQteComponent {
         return e.endObject()
     }
     static createLevelQteComponent(e, t, n, o) {
-        return LevelQteComponent.startLevelQteComponent(e), LevelQteComponent.addDisabled(e, t), LevelQteComponent.addQteConfigType(e, n), LevelQteComponent.addQteConfig(e, o), LevelQteComponent.endLevelQteComponent(e)
+        return LevelQteComponent.startLevelQteComponent(e), LevelQteComponent.addDisabled(e, t), LevelQteComponent
+            .addQteConfigType(e, n), LevelQteComponent.addQteConfig(e, o), LevelQteComponent.endLevelQteComponent(e)
     }
 }
 exports.LevelQteComponent = LevelQteComponent;

@@ -10,7 +10,9 @@ class RedDotInfrArchive extends RedDotBase_1.RedDotBase {
         return "Infrastructure"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.InfrastructureArchiveTaskUpdate, EventDefine_1.EEventName.InfrastructurePhoneTaskUpdate]
+        return [EventDefine_1.EEventName.InfrastructureArchiveTaskUpdate, EventDefine_1.EEventName
+            .InfrastructurePhoneTaskUpdate
+        ]
     }
     OnCheck() {
         return ModelManager_1.ModelManager.InfrastructureModel.GetArchiveRedDot()

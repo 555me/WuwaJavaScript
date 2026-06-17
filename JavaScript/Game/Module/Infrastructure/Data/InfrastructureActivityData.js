@@ -17,17 +17,20 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
     }
     OnInit(t) {
         t = t.G3m;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityData初始化 无效activityInfo") : this.cig(t.L$s)
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86,
+            "InfrastructureActivityData初始化 无效activityInfo") : this.cig(t.L$s)
     }
     PhraseEx(t) {
         t = t.G3m;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityDataPhrase 无效activityInfo") : this.cig(t.L$s)
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86,
+            "InfrastructureActivityDataPhrase 无效activityInfo") : this.cig(t.L$s)
     }
     GetExDataRedPointShowState() {
         return this.CheckRedDot()
     }
     CheckRedDot() {
-        return !!this.IsUnLock() && (this.GetLimitedTaskReadDot() || this.GetShopHasNewRedDot() || ModelManager_1.ModelManager.InfrastructureModel.GetArchiveRedDot())
+        return !!this.IsUnLock() && (this.GetLimitedTaskReadDot() || this.GetShopHasNewRedDot() ||
+            ModelManager_1.ModelManager.InfrastructureModel.GetArchiveRedDot())
     }
     GetLimitedTaskReadDot() {
         for (const t of this.K4m.values())
@@ -45,7 +48,8 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetActivityCountDownData() {
         let t = 0 < this.EndOpenTime ? this.EndOpenTime - TimeUtil_1.TimeUtil.GetServerTime() : 0;
-        var e = (t = t <= 1 ? 1 : t) >= CommonDefine_1.SECOND_PER_DAY ? 3 : t >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1,
+        var e = (t = t <= 1 ? 1 : t) >= CommonDefine_1.SECOND_PER_DAY ? 3 : t >= CommonDefine_1
+            .SECOND_PER_HOUR ? 2 : 1,
             r = t >= CommonDefine_1.SECOND_PER_DAY ? 2 : t >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
         return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, e, r)
     }
@@ -59,11 +63,13 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateActivityTaskData(t) {
         var e = this.K4m.get(t.s5n);
-        void 0 !== e && (e.UpdateData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate))
+        void 0 !== e && (e.UpdateData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .InfrastructureActivityTaskDataUpdate))
     }
     GetActivityTaskDataList() {
         var e = Array.from(this.K4m.values());
-        e.sort((t, e) => t.Status !== e.Status ? this.Y4m(t.Status) - this.Y4m(e.Status) : t.ConfigId - e.ConfigId);
+        e.sort((t, e) => t.Status !== e.Status ? this.Y4m(t.Status) - this.Y4m(e.Status) : t.ConfigId - e
+            .ConfigId);
         for (let t = 0; t < e.length; t++) e[t].Index = t + 1;
         return e
     }
@@ -83,7 +89,8 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData {
         return this.K4m.get(t)
     }
     GetActivityTaskDataListByStatus(e) {
-        return Array.from(this.K4m.values()).filter(t => t.Status === e)
+        return Array.from(this.K4m.values())
+            .filter(t => t.Status === e)
     }
     GetExDataFinishShowState() {
         for (const e of this.K4m.values())

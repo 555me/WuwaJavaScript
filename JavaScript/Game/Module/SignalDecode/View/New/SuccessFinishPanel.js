@@ -14,7 +14,9 @@ class SuccessFinishPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.LevelSequencePlayer = void 0, this.AMo = () => {
             var e = ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayId;
-            GeneralLogicTreeController_1.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_MorseCode, e.toString()), UiManager_1.UiManager.CloseView("SignalDecodeView")
+            GeneralLogicTreeController_1.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki
+                .Protocol.h3s.Proto_MorseCode, e.toString()), UiManager_1.UiManager.CloseView(
+                "SignalDecodeView")
         }
     }
     OnRegisterComponent() {
@@ -29,8 +31,11 @@ class SuccessFinishPanel extends UiPanelBase_1.UiPanelBase {
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Open() {
-        let e = 2 === ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType ? "SignalSendSuccess" : "SignalReceiveSuccess";
-        3 === ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType && (e = "SignalMusicSucceedTips"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), e), this.SetUiActive(!0), this.LevelSequencePlayer.PlayLevelSequenceByName("Start")
+        let e = 2 === ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType ? "SignalSendSuccess" :
+            "SignalReceiveSuccess";
+        3 === ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType && (e =
+                "SignalMusicSucceedTips"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), e), this
+            .SetUiActive(!0), this.LevelSequencePlayer.PlayLevelSequenceByName("Start")
     }
     Close() {
         this.LevelSequencePlayer.PlayLevelSequenceByName("Close")

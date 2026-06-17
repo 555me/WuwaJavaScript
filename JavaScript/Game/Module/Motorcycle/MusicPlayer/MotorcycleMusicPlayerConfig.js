@@ -27,22 +27,28 @@ class MotorcycleMusicPlayerConfig extends ConfigBase_1.ConfigBase {
         return e && 2 <= e.length ? [e[0], e[1]] : [.001, .01]
     }
     GetStartDelay() {
-        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicStartDelay") ?? 1) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
+        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicStartDelay") ??
+            1) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     GetFadeInTime() {
-        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicStartFadein") ?? 1) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
+        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicStartFadein") ??
+            1) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     GetFadeOutTime() {
-        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicStartFadeout") ?? 1) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
+        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicStartFadeout") ??
+            1) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     GetMusicUnlockTipTime() {
-        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicUnlockTipTime") ?? 3) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
+        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicUnlockTipTime") ??
+            3) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     GetRestartFadeInTime() {
-        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicRestartFadein") ?? 1) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
+        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicRestartFadein") ??
+            1) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     GetInterruptFadeOutTime() {
-        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig("MotorMusicInterruptFadeout") ?? 1) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
+        return Math.round((CommonParamById_1.configCommonParamById.GetFloatConfig(
+            "MotorMusicInterruptFadeout") ?? 1) * CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     GetScaleCurvePath() {
         return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("AlbumScaleCurve")

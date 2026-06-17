@@ -11,10 +11,13 @@ class CompareCalabashLevelCondition {
         return this.bb_pos = a, this.bb = e, this
     }
     static getRootAsCompareCalabashLevelCondition(a, e) {
-        return (e || new CompareCalabashLevelCondition).__init(a.readInt32(a.position()) + a.position(), a)
+        return (e || new CompareCalabashLevelCondition)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsCompareCalabashLevelCondition(a, e) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CompareCalabashLevelCondition).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new CompareCalabashLevelCondition)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +47,9 @@ class CompareCalabashLevelCondition {
         return a.endObject()
     }
     static createCompareCalabashLevelCondition(a, e, t, i) {
-        return CompareCalabashLevelCondition.startCompareCalabashLevelCondition(a), CompareCalabashLevelCondition.addType(a, e), CompareCalabashLevelCondition.addCompare(a, t), CompareCalabashLevelCondition.addCalabashLevel(a, i), CompareCalabashLevelCondition.endCompareCalabashLevelCondition(a)
+        return CompareCalabashLevelCondition.startCompareCalabashLevelCondition(a), CompareCalabashLevelCondition
+            .addType(a, e), CompareCalabashLevelCondition.addCompare(a, t), CompareCalabashLevelCondition
+            .addCalabashLevel(a, i), CompareCalabashLevelCondition.endCompareCalabashLevelCondition(a)
     }
 }
 exports.CompareCalabashLevelCondition = CompareCalabashLevelCondition;

@@ -32,7 +32,8 @@ class SkipTaskFloroRanchRelatedView extends SkipTask_1.SkipTask {
         } else ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ActivityLock")
     }
     lY_(e) {
-        return !!UiManager_1.UiManager.IsViewOpen(e) || void 0 !== UiManager_1.UiManager.GetViewByName(e) && (UiManager_1.UiManager.NormalResetToView(e), !0)
+        return !!UiManager_1.UiManager.IsViewOpen(e) || void 0 !== UiManager_1.UiManager.GetViewByName(e) && (
+            UiManager_1.UiManager.NormalResetToView(e), !0)
     }
 }
 exports.SkipTaskFloroRanchRelatedView = SkipTaskFloroRanchRelatedView;

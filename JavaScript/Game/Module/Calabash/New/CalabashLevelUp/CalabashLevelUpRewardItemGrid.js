@@ -21,7 +21,8 @@ class CalabashLevelUpRewardItemGrid extends LoopScrollSmallItemGrid_1.LoopScroll
         this.Qpt(this.Mne, a, e)
     }
     Qpt(e, t, r) {
-        if (this.Mne = e, 1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.Mne)) {
+        if (this.Mne = e, 1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this
+                .Mne)) {
             e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.Mne);
             const a = {
                 Data: r,

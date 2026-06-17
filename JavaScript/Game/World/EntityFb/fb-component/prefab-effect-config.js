@@ -11,10 +11,12 @@ class PrefabEffectConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPrefabEffectConfig(t, e) {
-        return (e || new PrefabEffectConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PrefabEffectConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPrefabEffectConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PrefabEffectConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PrefabEffectConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     levelTag() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class PrefabEffectConfig {
         return t.endObject()
     }
     static createPrefabEffectConfig(t, e, f) {
-        return PrefabEffectConfig.startPrefabEffectConfig(t), PrefabEffectConfig.addLevelTag(t, e), PrefabEffectConfig.addSceneInteractionEffectState(t, f), PrefabEffectConfig.endPrefabEffectConfig(t)
+        return PrefabEffectConfig.startPrefabEffectConfig(t), PrefabEffectConfig.addLevelTag(t, e),
+            PrefabEffectConfig.addSceneInteractionEffectState(t, f), PrefabEffectConfig.endPrefabEffectConfig(t)
     }
 }
 exports.PrefabEffectConfig = PrefabEffectConfig;

@@ -22,19 +22,23 @@ class AtomicProcessBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase 
         return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.AtomicProcess
     }
     OnStart(e) {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelFlowFinished, this.DOm), ControllerHolder_1.ControllerHolder.LevelFlowController.InitTaskTreeInfo(this.TreeIncId, this.NodeId), ControllerHolder_1.ControllerHolder.LevelFlowController.StartLevelFlow()
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelFlowFinished, this.DOm),
+            ControllerHolder_1.ControllerHolder.LevelFlowController.InitTaskTreeInfo(this.TreeIncId, this
+                .NodeId), ControllerHolder_1.ControllerHolder.LevelFlowController.StartLevelFlow()
     }
     OnEnd(e) {
-        e ? EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelFlowFinished, this.DOm) : this.Vvg()
+        e ? EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelFlowFinished, this.DOm) : this
+        .Vvg()
     }
     Vvg() {
         var e;
-        ModelManager_1.ModelManager.LevelFlowModel.IsEnd || (e = new AsyncTask_1.AsyncTask("LevelFlowPrepareRollback", async () => {
-            const r = new CustomPromise_1.CustomPromise;
-            return ModelManager_1.ModelManager.LevelFlowModel.RollBackLevelFlow(e => {
-                r.SetResult()
-            }), await r.Promise, !0
-        }), TaskSystem_1.TaskSystem.AddTask(e))
+        ModelManager_1.ModelManager.LevelFlowModel.IsEnd || (e = new AsyncTask_1.AsyncTask(
+            "LevelFlowPrepareRollback", async () => {
+                const r = new CustomPromise_1.CustomPromise;
+                return ModelManager_1.ModelManager.LevelFlowModel.RollBackLevelFlow(e => {
+                    r.SetResult()
+                }), await r.Promise, !0
+            }), TaskSystem_1.TaskSystem.AddTask(e))
     }
 }
 exports.AtomicProcessBehaviorNode = AtomicProcessBehaviorNode;

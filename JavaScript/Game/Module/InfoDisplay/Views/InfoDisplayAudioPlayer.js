@@ -13,7 +13,8 @@ class InfoDisplayAudioPlayer extends UiPanelBase_1.UiPanelBase {
         }
     }
     Initialize(i) {
-        this.CreateThenShowByActor(i), this.sai = new InfoDisplayAudioPlayerImpl_1.InfoDisplayAudioPlayerImpl(this.RootActor, this.GetExtendToggle(0))
+        this.CreateThenShowByActor(i), this.sai = new InfoDisplayAudioPlayerImpl_1.InfoDisplayAudioPlayerImpl(
+            this.RootActor, this.GetExtendToggle(0))
     }
     SetShowTextComponent(i) {
         this.jsi = i, this.jsi.SetText("00:00/00:00")
@@ -30,7 +31,10 @@ class InfoDisplayAudioPlayer extends UiPanelBase_1.UiPanelBase {
     }
     OnTick(i) {
         var e;
-        this.sai.OnTick(i), this.sai.IsPlaying() && (i = InfoDisplayModel_1.InfoDisplayModel.ConvertToHourMinuteString(this.sai.GetCurrentRunningTimeInSecond()), e = InfoDisplayModel_1.InfoDisplayModel.ConvertToHourMinuteString(this.sai.GetMaxDurationInSecond()), this.jsi.SetText(i + "/" + e))
+        this.sai.OnTick(i), this.sai.IsPlaying() && (i = InfoDisplayModel_1.InfoDisplayModel
+            .ConvertToHourMinuteString(this.sai.GetCurrentRunningTimeInSecond()), e = InfoDisplayModel_1
+            .InfoDisplayModel.ConvertToHourMinuteString(this.sai.GetMaxDurationInSecond()), this.jsi
+            .SetText(i + "/" + e))
     }
     async Refresh(i) {
         await this.sai.SetAudioClipPathAndLoadAudio(i), this.sai.Start()

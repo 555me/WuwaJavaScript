@@ -25,7 +25,8 @@ class FormationTrialItem extends UiPanelBase_1.UiPanelBase {
         this.InAsyncLoading() ? this.Ddt = t : this.POf(t)
     }
     U$f(t) {
-        this.GetText(0).SetText(t)
+        this.GetText(0)
+            .SetText(t)
     }
     POf(t) {
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);

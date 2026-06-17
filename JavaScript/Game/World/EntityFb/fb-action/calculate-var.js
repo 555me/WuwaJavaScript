@@ -12,10 +12,12 @@ class CalculateVar {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsCalculateVar(t, a) {
-        return (a || new CalculateVar).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new CalculateVar)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCalculateVar(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CalculateVar).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CalculateVar)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     var1Type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -73,7 +75,9 @@ class CalculateVar {
         return t.endObject()
     }
     static createCalculateVar(t, a, r, e, s, i, u, l) {
-        return CalculateVar.startCalculateVar(t), CalculateVar.addVar1Type(t, a), CalculateVar.addVar1(t, r), CalculateVar.addOp(t, e), CalculateVar.addVar2Type(t, s), CalculateVar.addVar2(t, i), CalculateVar.addResultType(t, u), CalculateVar.addResult(t, l), CalculateVar.endCalculateVar(t)
+        return CalculateVar.startCalculateVar(t), CalculateVar.addVar1Type(t, a), CalculateVar.addVar1(t, r),
+            CalculateVar.addOp(t, e), CalculateVar.addVar2Type(t, s), CalculateVar.addVar2(t, i), CalculateVar
+            .addResultType(t, u), CalculateVar.addResult(t, l), CalculateVar.endCalculateVar(t)
     }
 }
 exports.CalculateVar = CalculateVar;

@@ -13,10 +13,12 @@ class InhaledItemComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsInhaledItemComponent(e, t) {
-        return (t || new InhaledItemComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new InhaledItemComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsInhaledItemComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new InhaledItemComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new InhaledItemComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -32,11 +34,13 @@ class InhaledItemComponent {
     }
     inhaledPerformance(e) {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? (e || new inhaled_performance_js_1.InhaledPerformance).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (e || new inhaled_performance_js_1.InhaledPerformance)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     inhaledPerResultType() {
         var e = this.bb.__offset(this.bb_pos, 12);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_inhaled_per_result_type_js_1.UnionInhaledPerResultType.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_inhaled_per_result_type_js_1.UnionInhaledPerResultType
+            .NONE
     }
     inhaledPerResult(e) {
         var t = this.bb.__offset(this.bb_pos, 14);

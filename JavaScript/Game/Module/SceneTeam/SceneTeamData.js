@@ -61,15 +61,22 @@ class SceneTeamPlayer {
         if (!(e.size <= 0)) {
             var s = ModelManager_1.ModelManager.PlotModel.InSeamlessFormation,
                 i = this.j8 === ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
-                n = ModelManager_1.ModelManager.CreatureModel.GetScenePlayerData(this.j8)?.IsRemoteSceneLoading() ?? !0,
+                n = ModelManager_1.ModelManager.CreatureModel.GetScenePlayerData(this.j8)
+                ?.IsRemoteSceneLoading() ?? !0,
                 a = ModelManager_1.ModelManager.SceneTeamModel,
                 h = a.IsSeamlessUpdateTeam,
                 u = a.GetCurrentTeamItem?.GetCreatureDataId() ?? 0,
                 c = this.GetCurrentGroup(),
-                l = c?.GetCurrentRole()?.CreatureDataId ?? 0;
+                l = c?.GetCurrentRole()
+                ?.CreatureDataId ?? 0;
             for (const _ of e) {
                 var f, v, p = ModelManager_1.ModelManager.CreatureModel.GetEntity(_);
-                p?.Valid ? (p = p.Entity, s || (f = p.GetComponent(0), v = p.GetComponent(17), p.IsInit ? v.IsDead() : f.GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead) ? this.wvl(p, !1) : i ? f.IsAutoRole() ? (v = c?.HasRole(_) ?? !1, this.wvl(p, v)) : (f = t.has(_), v = _ === u || _ === l && !h || f, this.wvl(p, v), f && p.GetComponent(103)?.OutOfControl()) : (v = _ === l && !n, this.wvl(p, v))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "更新编队实体时无法获取", ["CreatureDataId", _])
+                p?.Valid ? (p = p.Entity, s || (f = p.GetComponent(0), v = p.GetComponent(17), p.IsInit ? v
+                    .IsDead() : f.GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead) ? this.wvl(p, !
+                        1) : i ? f.IsAutoRole() ? (v = c?.HasRole(_) ?? !1, this.wvl(p, v)) : (f = t.has(_), v =
+                        _ === u || _ === l && !h || f, this.wvl(p, v), f && p.GetComponent(103)
+                        ?.OutOfControl()) : (v = _ === l && !n, this.wvl(p, v))) : Log_1.Log.CheckWarn() && Log_1
+                    .Log.Warn("Formation", 48, "更新编队实体时无法获取", ["CreatureDataId", _])
             }
         }
     }
@@ -81,7 +88,9 @@ class SceneTeamPlayer {
         return !1
     }
     wvl(t, e) {
-        e ? (t.GetComponent(0).SetVisible(!0), t.EnableByKey(1, !0)) : (t.DisableByKey(1, !0), t.GetComponent(103)?.SetTeamTag(2))
+        e ? (t.GetComponent(0)
+            .SetVisible(!0), t.EnableByKey(1, !0)) : (t.DisableByKey(1, !0), t.GetComponent(103)
+            ?.SetTeamTag(2))
     }
 }
 exports.SceneTeamPlayer = SceneTeamPlayer;
@@ -120,7 +129,8 @@ class SceneTeamGroup {
     }
     UpdateLivingState(t) {
         var e, r = this.o$s;
-        r !== (this.o$s = t) && (e = this.j8 === ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTeamLivingStateChange, e, this.Opo, t, r))
+        r !== (this.o$s = t) && (e = this.j8 === ModelManager_1.ModelManager.CreatureModel.GetPlayerId(),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTeamLivingStateChange, e, this.Opo, t, r))
     }
     Update(t, e, r, o) {
         if (this.Vlo.splice(0, this.Vlo.length), this.kpo = void 0, this.UpdateLivingState(r), !(t.length <= 0)) {

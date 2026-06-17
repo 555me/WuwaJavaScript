@@ -12,10 +12,12 @@ class ExitVehicleTeleport {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsExitVehicleTeleport(t, e) {
-        return (e || new ExitVehicleTeleport).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ExitVehicleTeleport)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsExitVehicleTeleport(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExitVehicleTeleport).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExitVehicleTeleport)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,11 +25,13 @@ class ExitVehicleTeleport {
     }
     pos(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     rot(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startExitVehicleTeleport(t) {
         t.startObject(3)

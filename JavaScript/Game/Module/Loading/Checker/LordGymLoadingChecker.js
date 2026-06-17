@@ -8,11 +8,15 @@ const LordGymEntranceSetAll_1 = require("../../../../Core/Define/ConfigQuery/Lor
     LordGymDefine_1 = require("../../LordGym/LordGymDefine");
 class LordGymLoadingChecker {
     CanHandle(e) {
-        return 48 === (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e))?.InstSubType
+        return 48 === (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e))
+            ?.InstSubType
     }
     GetLoadingViewName(r) {
-        var e = LordGymEntranceSetAll_1.configLordGymEntranceSetAll.GetConfigList()?.find(e => e.DungeonId === r);
-        if (e) return e.Id === LordGymDefine_1.THIRD5_VIES_PARAM ? "LordGymThird5LoadingView" : e.Id !== LordGymDefine_1.THIRD_VIES_PARAM && ModelManager_1.ModelManager.LordGymModel?.LastChallengeEntryFromGuide ? void 0 : "LordGymLoadingView"
+        var e = LordGymEntranceSetAll_1.configLordGymEntranceSetAll.GetConfigList()
+            ?.find(e => e.DungeonId === r);
+        if (e) return e.Id === LordGymDefine_1.THIRD5_VIES_PARAM ? "LordGymThird5LoadingView" : e.Id !==
+            LordGymDefine_1.THIRD_VIES_PARAM && ModelManager_1.ModelManager.LordGymModel
+            ?.LastChallengeEntryFromGuide ? void 0 : "LordGymLoadingView"
     }
 }
 exports.LordGymLoadingChecker = LordGymLoadingChecker;

@@ -12,14 +12,17 @@ class TriggerActions {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTriggerActions(t, i) {
-        return (i || new TriggerActions).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TriggerActions)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTriggerActions(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TriggerActions).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TriggerActions)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     actions(t, i) {
         var r = this.bb.__offset(this.bb_pos, 4);
-        return r ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -43,7 +46,8 @@ class TriggerActions {
         return t.endObject()
     }
     static createTriggerActions(t, i) {
-        return TriggerActions.startTriggerActions(t), TriggerActions.addActions(t, i), TriggerActions.endTriggerActions(t)
+        return TriggerActions.startTriggerActions(t), TriggerActions.addActions(t, i), TriggerActions
+            .endTriggerActions(t)
     }
 }
 exports.TriggerActions = TriggerActions;

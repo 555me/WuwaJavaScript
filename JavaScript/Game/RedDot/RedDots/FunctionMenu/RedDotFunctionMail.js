@@ -10,7 +10,9 @@ class RedDotFunctionMail extends RedDotBase_1.RedDotBase {
         return "BattleViewResonanceButton"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.SwitchUnfinishedFlag, EventDefine_1.EEventName.AddingNewMail, EventDefine_1.EEventName.OnFunctionOpenUpdateNotify]
+        return [EventDefine_1.EEventName.SwitchUnfinishedFlag, EventDefine_1.EEventName.AddingNewMail,
+            EventDefine_1.EEventName.OnFunctionOpenUpdateNotify
+        ]
     }
     OnCheck() {
         return ModelManager_1.ModelManager.MailModel.GetRedDotCouldLightOn()

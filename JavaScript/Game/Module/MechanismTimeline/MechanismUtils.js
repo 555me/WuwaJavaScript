@@ -14,14 +14,16 @@ class MechanismUtils {
         return MechanismUtils.qjc(e, !0)
     }
     static GetAllAnimNotifyEventsByPath(e, t) {
-        MechanismUtils.Gjc(e).then(e => {
-            e && (e = MechanismUtils.GetAllAnimNotifyEvents(e), t(e))
-        })
+        MechanismUtils.Gjc(e)
+            .then(e => {
+                e && (e = MechanismUtils.GetAllAnimNotifyEvents(e), t(e))
+            })
     }
     static GetAllAnimNotifyStateEventsByPath(e, t) {
-        MechanismUtils.Gjc(e).then(e => {
-            e && (e = MechanismUtils.GetAllAnimNotifyStateEvents(e), t(e))
-        })
+        MechanismUtils.Gjc(e)
+            .then(e => {
+                e && (e = MechanismUtils.GetAllAnimNotifyStateEvents(e), t(e))
+            })
     }
     static async Gjc(e) {
         const t = new CustomPromise_1.CustomPromise;
@@ -32,7 +34,8 @@ class MechanismUtils {
         if (e.IsValid()) return e
     }
     static qjc(e, t) {
-        var s = UE.KuroSequenceRuntimeFunctionLibrary.FindMasterTracksByType(e, UE.MovieSceneMechanismTrack.StaticClass());
+        var s = UE.KuroSequenceRuntimeFunctionLibrary.FindMasterTracksByType(e, UE.MovieSceneMechanismTrack
+            .StaticClass());
         if (s && s.Num()) {
             var i = [];
             for (let e = 0; e < s.Num(); e++) {
@@ -47,10 +50,15 @@ class MechanismUtils {
                                     EventName: o.EventName.toString(),
                                     EventType: o.EventNotifyStateType.toString(),
                                     IsAnimNotifyState: o.bAnimNotifyState,
-                                    StartFrame: n.GetStartFrame().Value.Value,
-                                    EndFrame: n.GetEndFrame().Value.Value,
+                                    StartFrame: n.GetStartFrame()
+                                        .Value.Value,
+                                    EndFrame: n.GetEndFrame()
+                                        .Value.Value,
                                     RowIndex: n.GetRowIndex()
-                                }, i.push(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 1, "测试输出报错", ["startFrame", n.GetStartFrame().Value.Value]))
+                                }, i.push(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 1,
+                                    "测试输出报错", ["startFrame", n.GetStartFrame()
+                                        .Value.Value
+                                    ]))
                             } else {
                                 var m = a.Get(e);
                                 if (m instanceof UE.MovieSceneMechanismTriggerSection) {
@@ -62,17 +70,23 @@ class MechanismUtils {
                                                     EventName: l.EventName.toString(),
                                                     EventType: l.EventNotifyType.toString(),
                                                     IsAnimNotifyState: l.bAnimNotifyState,
-                                                    StartFrame: c.KeyTimes.Get(e).Value,
-                                                    EndFrame: c.KeyTimes.Get(e).Value,
+                                                    StartFrame: c.KeyTimes.Get(e)
+                                                        .Value,
+                                                    EndFrame: c.KeyTimes.Get(e)
+                                                        .Value,
                                                     RowIndex: m.GetRowIndex()
                                                 };
                                             i.push(l)
-                                        } else Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 1, "测试输出报错", ["startFrame", m.GetStartFrame().Value.Value])
+                                        } else Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 1, "测试输出报错", [
+                                            "startFrame", m.GetStartFrame()
+                                            .Value.Value
+                                        ])
                                 }
                             }
                 }
             }
-            return i.sort((e, t) => e.StartFrame !== t.StartFrame ? e.StartFrame - t.StartFrame : e.RowIndex - t.RowIndex), i
+            return i.sort((e, t) => e.StartFrame !== t.StartFrame ? e.StartFrame - t.StartFrame : e.RowIndex - t
+                .RowIndex), i
         }
     }
 }

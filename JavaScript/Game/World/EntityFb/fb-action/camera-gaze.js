@@ -11,10 +11,12 @@ class CameraGaze {
         return this.bb_pos = a, this.bb = t, this
     }
     static getRootAsCameraGaze(a, t) {
-        return (t || new CameraGaze).__init(a.readInt32(a.position()) + a.position(), a)
+        return (t || new CameraGaze)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsCameraGaze(a, t) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CameraGaze).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CameraGaze)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     fadeInTime() {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -65,7 +67,9 @@ class CameraGaze {
         return a.endObject()
     }
     static createCameraGaze(a, t, e, r, i, s, h) {
-        return CameraGaze.startCameraGaze(a), CameraGaze.addFadeInTime(a, t), CameraGaze.addStayTime(a, e), CameraGaze.addFadeOutTime(a, r), CameraGaze.addLockCamera(a, i), CameraGaze.addLockPriority(a, s), CameraGaze.addGazeInHook(a, h), CameraGaze.endCameraGaze(a)
+        return CameraGaze.startCameraGaze(a), CameraGaze.addFadeInTime(a, t), CameraGaze.addStayTime(a, e),
+            CameraGaze.addFadeOutTime(a, r), CameraGaze.addLockCamera(a, i), CameraGaze.addLockPriority(a, s),
+            CameraGaze.addGazeInHook(a, h), CameraGaze.endCameraGaze(a)
     }
 }
 exports.CameraGaze = CameraGaze;

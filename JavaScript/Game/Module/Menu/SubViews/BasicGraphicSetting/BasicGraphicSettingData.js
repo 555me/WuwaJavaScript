@@ -12,9 +12,15 @@ const UE = require("ue"),
     MenuData_1 = require("../../MenuData");
 class BasicGraphicSettingSliderData {
     constructor(t) {
-        this.MinValueInternal = 0, this.MaxValueInternal = 0, this.CurValueInternal = 0, this.DefaultValueInternal = 0, this.TitleInternal = "", this.FunctionId = void 0, this.MetaData = void 0, this.OnChangeValue = t => {}, this.OnApplyValue = () => {
-            GameSettingsManager_1.GameSettingsManager.HandleValueChange(this.FunctionId, this.CurValueInternal, 1)
-        }, this.FunctionId = t.FunctionId, this.MinValueInternal = t.SliderRange[0], this.MaxValueInternal = t.SliderRange[1], this.CurValueInternal = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(t.FunctionId) ?? t.SliderDefault, this.DefaultValueInternal = t.SliderDefault, this.TitleInternal = t.FunctionName, this.MetaData = t
+        this.MinValueInternal = 0, this.MaxValueInternal = 0, this.CurValueInternal = 0, this.DefaultValueInternal =
+            0, this.TitleInternal = "", this.FunctionId = void 0, this.MetaData = void 0, this.OnChangeValue =
+            t => {}, this.OnApplyValue = () => {
+                GameSettingsManager_1.GameSettingsManager.HandleValueChange(this.FunctionId, this.CurValueInternal,
+                    1)
+            }, this.FunctionId = t.FunctionId, this.MinValueInternal = t.SliderRange[0], this.MaxValueInternal = t
+            .SliderRange[1], this.CurValueInternal = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(t
+                .FunctionId) ?? t.SliderDefault, this.DefaultValueInternal = t.SliderDefault, this.TitleInternal = t
+            .FunctionName, this.MetaData = t
     }
     get MenuData() {
         return this.MetaData
@@ -57,12 +63,20 @@ class BasicGraphicSettingData {
         }
         return t
     }
-}(exports.BasicGraphicSettingData = BasicGraphicSettingData).ncc = [GameSettingsDefine_1.EFunction.BRIGHTNESS, GameSettingsDefine_1.EFunction.Saturation, GameSettingsDefine_1.EFunction.Contrast];
+}(exports.BasicGraphicSettingData = BasicGraphicSettingData)
+.ncc = [GameSettingsDefine_1.EFunction.BRIGHTNESS, GameSettingsDefine_1.EFunction.Saturation, GameSettingsDefine_1
+    .EFunction.Contrast
+];
 class BasicGraphicSettingSliderBrightnessData extends BasicGraphicSettingSliderData {
     constructor(t) {
         super(t), this.eBi = 0, this.OnChangeValue = t => {
             let e = 2.2;
-            t <= 0 && (e = MathUtils_1.MathUtils.Lerp(1.5, 2.2, (t + this.eBi) / this.eBi)), 0 < t && (e = MathUtils_1.MathUtils.Lerp(2.2, 3.5, t / this.eBi)), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get().GetUiShowColorSettingMaterialParameterCollection(), RenderConfig_1.RenderConfig.UIShowBrightness, e), this.CurValueInternal = t
+            t <= 0 && (e = MathUtils_1.MathUtils.Lerp(1.5, 2.2, (t + this.eBi) / this.eBi)), 0 < t && (e =
+                    MathUtils_1.MathUtils.Lerp(2.2, 3.5, t / this.eBi)), UE.KismetMaterialLibrary
+                .SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager
+                    .Get()
+                    .GetUiShowColorSettingMaterialParameterCollection(), RenderConfig_1.RenderConfig
+                    .UIShowBrightness, e), this.CurValueInternal = t
         }, this.OnApplyValue = () => {
             var t = MathUtils_1.MathUtils.Lerp(-1, 1, (this.CurValueInternal + this.eBi) / (2 * this.eBi));
             GameSettingsManager_1.GameSettingsManager.HandleValueChange(this.FunctionId, t, 1)
@@ -75,7 +89,11 @@ class BasicGraphicSettingSliderSaturationData extends BasicGraphicSettingSliderD
     constructor() {
         super(...arguments), this.OnChangeValue = t => {
             let e = 1;
-            t <= 50 && (e = MathUtils_1.MathUtils.Lerp(0, 1, 2 * t / 100)), 50 < t && (e = MathUtils_1.MathUtils.Lerp(1, 2, 2 * (t - 50) / 100)), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get().GetUiShowColorSettingMaterialParameterCollection(), RenderConfig_1.RenderConfig.UIShowSaturation, e), this.CurValueInternal = t
+            t <= 50 && (e = MathUtils_1.MathUtils.Lerp(0, 1, 2 * t / 100)), 50 < t && (e = MathUtils_1.MathUtils
+                .Lerp(1, 2, 2 * (t - 50) / 100)), UE.KismetMaterialLibrary.SetScalarParameterValue(
+                GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get()
+                .GetUiShowColorSettingMaterialParameterCollection(), RenderConfig_1.RenderConfig
+                .UIShowSaturation, e), this.CurValueInternal = t
         }
     }
 }
@@ -83,7 +101,12 @@ class BasicGraphicSettingSliderContrastData extends BasicGraphicSettingSliderDat
     constructor() {
         super(...arguments), this.OnChangeValue = t => {
             let e = 1;
-            t <= 50 && (e = MathUtils_1.MathUtils.Lerp(.5, 1, 2 * t / 100)), 50 < t && (e = MathUtils_1.MathUtils.Lerp(1, 2, 2 * (t - 50) / 100)), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get().GetUiShowColorSettingMaterialParameterCollection(), RenderConfig_1.RenderConfig.UIShowContrast, e), this.CurValueInternal = t
+            t <= 50 && (e = MathUtils_1.MathUtils.Lerp(.5, 1, 2 * t / 100)), 50 < t && (e = MathUtils_1
+                    .MathUtils.Lerp(1, 2, 2 * (t - 50) / 100)), UE.KismetMaterialLibrary
+                .SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager
+                    .Get()
+                    .GetUiShowColorSettingMaterialParameterCollection(), RenderConfig_1.RenderConfig
+                    .UIShowContrast, e), this.CurValueInternal = t
         }
     }
 }

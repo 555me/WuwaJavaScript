@@ -11,8 +11,10 @@ class LevelConditionRoleBreach extends LevelGeneralBase_1.LevelConditionBase {
         var n = e.LimitParams.get("Breach");
         if (!n) return !1;
         let l = 0;
-        e = e.LimitParams.get("RoleId"), e && (l = parseInt(e)), 0 < a.length && (l = a[0]), e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(l);
-        return !!e && e instanceof RoleInstance_1.RoleInstance && !!(a = e.GetLevelData()).GetBreachLevel() && a.GetBreachLevel() >= parseInt(n)
+        e = e.LimitParams.get("RoleId"), e && (l = parseInt(e)), 0 < a.length && (l = a[0]), e = ModelManager_1
+            .ModelManager.RoleModel.GetRoleDataById(l);
+        return !!e && e instanceof RoleInstance_1.RoleInstance && !!(a = e.GetLevelData())
+            .GetBreachLevel() && a.GetBreachLevel() >= parseInt(n)
     }
 }
 exports.LevelConditionRoleBreach = LevelConditionRoleBreach;

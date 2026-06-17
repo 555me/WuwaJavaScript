@@ -26,7 +26,8 @@ const UE = require("ue"),
     LEVEL_ITEM_SHOW_DELAY = 300;
 class DarkCoastDeliveryMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.TQa = void 0, this.LQa = void 0, this.AQa = [], this.DQa = [], this.RQa = [], this.lqe = void 0, this.eho = void 0, this.UQa = 0, this.Jvt = () => {
+        super(...arguments), this.Pe = void 0, this.TQa = void 0, this.LQa = void 0, this.AQa = [], this
+        .DQa = [], this.RQa = [], this.lqe = void 0, this.eho = void 0, this.UQa = 0, this.Jvt = () => {
             this.CloseMe()
         }, this.pcr = () => {
             HelpController_1.HelpController.OpenHelpById(MingSuDefine_1.DARK_COAST_HELP_ID)
@@ -38,13 +39,17 @@ class DarkCoastDeliveryMainView extends UiViewBase_1.UiViewBase {
                 e && this.AddChildViewById(i)
             })
         }, this.PQa = () => {
-            ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.Pe.GetCoreId()) <= 0 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("DarkCoastDelivery_Item_0") : (this.UQa = this.Pe.GetDragonPoolLevel(), MingSuController_1.MingSuController.SendHandInMingSuRequest(this.Pe.DragonPoolId))
+            ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.Pe.GetCoreId()) <= 0 ?
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                    "DarkCoastDelivery_Item_0") : (this.UQa = this.Pe.GetDragonPoolLevel(),
+                    MingSuController_1.MingSuController.SendHandInMingSuRequest(this.Pe.DragonPoolId))
         }, this.wQa = () => {
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Pe.GetCoreId())
         }, this.BQa = () => {
             const i = this.Pe.GetDragonPoolLevel();
             var e;
-            i > this.UQa ? (e = new DarkCoastDeliveryLevelUpViewData_1.DarkCoastDeliveryLevelUpViewData(this.UQa, i), UiManager_1.UiManager.OpenView("DarkCoastDeliveryLevelUpView", e, () => {
+            i > this.UQa ? (e = new DarkCoastDeliveryLevelUpViewData_1.DarkCoastDeliveryLevelUpViewData(this
+                .UQa, i), UiManager_1.UiManager.OpenView("DarkCoastDeliveryLevelUpView", e, () => {
                 var e = this.Cah(i);
                 void 0 !== e && this.dah(e.LevelData, e)
             })) : (this.UiViewSequence.PlaySequence("Sweep"), this.Hqe())
@@ -91,11 +96,19 @@ class DarkCoastDeliveryMainView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Pe = this.OpenParam, void 0 === this.Pe ? Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 58, "DarkCoastDeliveryMainView无效输入！") : (this.UQa = this.Pe.GetDragonPoolLevel(), this.OQa(), await this.GQa(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(23)), this.lqe.SetCloseCallBack(this.Jvt), this.lqe.SetHelpCallBack(this.pcr), this.lqe.SetHelpBtnActive(!0), this.eho = new DarkCoastDeliveryTipPanel_1.DarkCoastDeliveryTipPanel, await this.eho.CreateThenShowByActorAsync(this.GetItem(18).GetOwner()))
+        this.Pe = this.OpenParam, void 0 === this.Pe ? Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 58,
+            "DarkCoastDeliveryMainView无效输入！") : (this.UQa = this.Pe.GetDragonPoolLevel(), this.OQa(),
+            await this.GQa(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(23)), this.lqe
+            .SetCloseCallBack(this.Jvt), this.lqe.SetHelpCallBack(this.pcr), this.lqe.SetHelpBtnActive(!0),
+            this.eho = new DarkCoastDeliveryTipPanel_1.DarkCoastDeliveryTipPanel, await this.eho
+            .CreateThenShowByActorAsync(this.GetItem(18)
+                .GetOwner()))
     }
     OQa() {
         this.AQa = [], this.DQa = [];
-        for (let e = LINE_START_INDEX; e < LINE_START_INDEX + 2 * LINE_COUNT; e++)(e % 2 != 0 ? this.AQa : this.DQa).push(this.GetItem(e))
+        for (let e = LINE_START_INDEX; e < LINE_START_INDEX + 2 * LINE_COUNT; e++)(e % 2 != 0 ? this.AQa : this
+                .DQa)
+            .push(this.GetItem(e))
     }
     async GQa() {
         var i = this.Pe.GetLevelDataList(),
@@ -112,17 +125,34 @@ class DarkCoastDeliveryMainView extends UiViewBase_1.UiViewBase {
         await e.CreateThenShowByActorAsync(i.GetOwner())
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.MingSuModel.CurrentInteractCreatureDataLongId = ModelManager_1.ModelManager.InteractionModel.InteractCreatureDataLongId, this.Hqe(), this.qQa(), this.TQa && this.eho.RefreshUi(this.TQa), this.hth()
+        ModelManager_1.ModelManager.MingSuModel.CurrentInteractCreatureDataLongId = ModelManager_1.ModelManager
+            .InteractionModel.InteractCreatureDataLongId, this.Hqe(), this.qQa(), this.TQa && this.eho
+            .RefreshUi(this.TQa), this.hth()
     }
     Hqe() {
         var e = this.Pe.GetCurLevelTexturePath(),
-            e = (this.SetTextureShowUntilLoaded(e, this.GetTexture(0)), this.SetTextureShowUntilLoaded(e, this.GetTexture(29)), ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolLevelById(this.Pe.DragonPoolId)),
+            e = (this.SetTextureShowUntilLoaded(e, this.GetTexture(0)), this.SetTextureShowUntilLoaded(e, this
+                .GetTexture(29)), ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolLevelById(this
+                .Pe.DragonPoolId)),
             i = ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolMaxLevelById(this.Pe.DragonPoolId),
-            t = (i <= e ? (t = ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolLevelNeedCoreById(this.Pe.DragonPoolId, e - 1), this.GetText(20).SetText(t + "/" + t), this.GetItem(27).SetUIActive(!1), this.GetItem(28).SetUIActive(!0)) : (t = ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolCoreCountById(this.Pe.DragonPoolId), s = ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolLevelNeedCoreById(this.Pe.DragonPoolId, e), this.GetText(20).SetText(t + "/" + s), this.GetItem(27).SetUIActive(!0), this.GetItem(28).SetUIActive(!1)), ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.Pe.GetCoreId())),
+            t = (i <= e ? (t = ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolLevelNeedCoreById(this
+                    .Pe.DragonPoolId, e - 1), this.GetText(20)
+                .SetText(t + "/" + t), this.GetItem(27)
+                .SetUIActive(!1), this.GetItem(28)
+                .SetUIActive(!0)) : (t = ModelManager_1.ModelManager.MingSuModel
+                .GetTargetDragonPoolCoreCountById(this.Pe.DragonPoolId), s = ModelManager_1.ModelManager
+                .MingSuModel.GetTargetDragonPoolLevelNeedCoreById(this.Pe.DragonPoolId, e), this.GetText(20)
+                .SetText(t + "/" + s), this.GetItem(27)
+                .SetUIActive(!0), this.GetItem(28)
+                .SetUIActive(!1)), ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.Pe
+                .GetCoreId())),
             s = this.GetText(21),
-            t = (s.SetText(t.toString()), s.SetChangeColor(t <= 0 && e < i, s.changeColor), ModelManager_1.ModelManager.MingSuModel.CheckUp(this.Pe.DragonPoolId)),
-            e = (this.GetItem(25).SetUIActive(t), this.Pe.GetRewardRedDotState());
-        this.GetItem(26)?.SetUIActive(e)
+            t = (s.SetText(t.toString()), s.SetChangeColor(t <= 0 && e < i, s.changeColor), ModelManager_1
+                .ModelManager.MingSuModel.CheckUp(this.Pe.DragonPoolId)),
+            e = (this.GetItem(25)
+                .SetUIActive(t), this.Pe.GetRewardRedDotState());
+        this.GetItem(26)
+            ?.SetUIActive(e)
     }
     hth() {
         var i = this.Pe.GetDragonPoolLevel();
@@ -146,16 +176,21 @@ class DarkCoastDeliveryMainView extends UiViewBase_1.UiViewBase {
     }
     qQa() {
         var i = this.Pe.GetDragonPoolLevel();
-        for (let e = 0; e < this.DQa.length; e++) this.DQa[e].SetUIActive(i >= e), this.AQa[e].SetUIActive(i < e)
+        for (let e = 0; e < this.DQa.length; e++) this.DQa[e].SetUIActive(i >= e), this.AQa[e].SetUIActive(i <
+            e)
     }
     dah(e, i) {
-        this.TQa !== e && (void 0 !== this.LQa && this.LQa.SetSelect(!1), this.TQa = e, this.LQa = i, this.LQa.SetSelect(!0), this.eho.RefreshUi(e), this.eho.SetUiActive(!0), this.UiViewSequence.StopPrevSequence(!1), this.UiViewSequence.PlaySequence("Switch"))
+        this.TQa !== e && (void 0 !== this.LQa && this.LQa.SetSelect(!1), this.TQa = e, this.LQa = i, this.LQa
+            .SetSelect(!0), this.eho.RefreshUi(e), this.eho.SetUiActive(!0), this.UiViewSequence
+            .StopPrevSequence(!1), this.UiViewSequence.PlaySequence("Switch"))
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateDragonPoolView, this.BQa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, this.pXa)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateDragonPoolView, this.BQa), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, this.pXa)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateDragonPoolView, this.BQa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, this.pXa)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateDragonPoolView, this.BQa), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, this.pXa)
     }
 }
 exports.DarkCoastDeliveryMainView = DarkCoastDeliveryMainView;

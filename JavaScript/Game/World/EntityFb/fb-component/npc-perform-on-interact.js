@@ -11,10 +11,12 @@ class NpcPerformOnInteract {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsNpcPerformOnInteract(t, r) {
-        return (r || new NpcPerformOnInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new NpcPerformOnInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcPerformOnInteract(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new NpcPerformOnInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new NpcPerformOnInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     montage(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class NpcPerformOnInteract {
         return t.endObject()
     }
     static createNpcPerformOnInteract(t, r) {
-        return NpcPerformOnInteract.startNpcPerformOnInteract(t), NpcPerformOnInteract.addMontage(t, r), NpcPerformOnInteract.endNpcPerformOnInteract(t)
+        return NpcPerformOnInteract.startNpcPerformOnInteract(t), NpcPerformOnInteract.addMontage(t, r),
+            NpcPerformOnInteract.endNpcPerformOnInteract(t)
     }
 }
 exports.NpcPerformOnInteract = NpcPerformOnInteract;

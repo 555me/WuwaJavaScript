@@ -11,16 +11,23 @@ class PhantomArenaNormalLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLo
     CheckFunctionalSettingCondition(t) {
         if (t) return [!1, ""];
         if (this.Card.Data.Index === PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX) {
-            var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleCostPoint),
+            var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleStatusValue(Protocol_1
+                    .Aki.Protocol.qC1.Proto_PhantomBattleCostPoint),
                 e = this.Card.Data.HasActiveSkill;
             if (e)
-                if (t - ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleSkillConfig(this.Card.Data.ActiveSkillId).CostConsume < 0) return [!1, "PhantomBattle_1051"]
+                if (t - ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleSkillConfig(this.Card
+                        .Data.ActiveSkillId)
+                    .CostConsume < 0) return [!1, "PhantomBattle_1051"]
         }
-        return this.Card.Data.CanUse ? this.Card.Data.HasActiveSkill ? [!0, ""] : [!1, "PhantomBattle_1064"] : [!1, ""]
+        return this.Card.Data.CanUse ? this.Card.Data.HasActiveSkill ? [!0, ""] : [!1, "PhantomBattle_1064"] : [
+            !1, ""
+        ]
     }
     cD1(t) {
         if (this.Card.Data.Index === PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX) {
-            if (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.CanEvolveNum <= 0) return [!1, "PhantomBattle_1049"];
+            if (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.CanEvolveNum <= 0) return [!1,
+                "PhantomBattle_1049"
+            ];
             t = t.Data.IsOtherCardCanEvolve(this.Card.Data);
             if (!t[0]) return [!1, t[1]]
         }
@@ -28,14 +35,19 @@ class PhantomArenaNormalLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLo
     }
     dD1() {
         if (this.Card.Data.Index === PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX) {
-            if (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.MonsterCardLength >= PhantomArenaDefine_1.LIMIT_BATTLE_CARD_NUM) return [!1, "PhantomBattle_1048"];
+            if (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.MonsterCardLength >=
+                PhantomArenaDefine_1.LIMIT_BATTLE_CARD_NUM) return [!1, "PhantomBattle_1048"];
             if (this.Card.Data.ConfigCost === PhantomArenaDefine_1.COST_THREE) return [!1, "PhantomBattle_1066"]
         }
         return [!0, ""]
     }
     CheckMonsterSettingCondition(t) {
-        if (this.Card.Data.Index === PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX && ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleCostPoint) - this.Card.Data.UseCost < 0) return [!1, "PhantomBattle_1051"];
-        return this.Card.Data.CanUse ? t ? ModelManager_1.ModelManager.PhantomArenaBattleModel.CanSetSlotIndex(t.Data.Index) ? this.cD1(t) : [!1, ""] : ModelManager_1.ModelManager.PhantomArenaBattleModel.CanSetSlotIndex(this.Card.Data.Index) ? this.dD1() : [!1, ""] : [!1, ""]
+        if (this.Card.Data.Index === PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX && ModelManager_1.ModelManager
+            .PhantomArenaBattleModel.OwnData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1
+                .Proto_PhantomBattleCostPoint) - this.Card.Data.UseCost < 0) return [!1, "PhantomBattle_1051"];
+        return this.Card.Data.CanUse ? t ? ModelManager_1.ModelManager.PhantomArenaBattleModel.CanSetSlotIndex(t
+                .Data.Index) ? this.cD1(t) : [!1, ""] : ModelManager_1.ModelManager.PhantomArenaBattleModel
+            .CanSetSlotIndex(this.Card.Data.Index) ? this.dD1() : [!1, ""] : [!1, ""]
     }
     OnCheckRecycleSettingConditionFromHead() {
         return 0 === this.Card.Data.UseCost ? [!1, "PhantomBattle_1047"] : [!0, ""]
@@ -49,7 +61,11 @@ class PhantomArenaNormalLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLo
     }
     GetComponentsDataList() {
         var t = [];
-        return this.Card.Data.HasClickActiveSkill && t.push([12, "UiItem_ActiveSkill", this.Card.GetPhantomArenaCardSpineRootItem()]), this.Card.Data.HasCountSkill && t.push([13, "UiItem_CardCount", this.Card.GetPhantomArenaCardSpineRootItem()]), t
+        return this.Card.Data.HasClickActiveSkill && t.push([12, "UiItem_ActiveSkill", this.Card
+            .GetPhantomArenaCardSpineRootItem()
+        ]), this.Card.Data.HasCountSkill && t.push([13, "UiItem_CardCount", this.Card
+            .GetPhantomArenaCardSpineRootItem()
+        ]), t
     }
     OnRefresh() {
         var t = {
@@ -57,12 +73,14 @@ class PhantomArenaNormalLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLo
                 InSelect: !1,
                 InFight: this.Card.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX
             },
-            t = (this.Card.GetComponent(12)?.Refresh(t), {
-                EffectCount: this.Card.Data.CurEffectCount,
-                EffectCountMax: this.Card.Data.MaxEffectCount,
-                InFight: this.Card.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX
-            });
-        this.Card.GetComponent(13)?.Refresh(t)
+            t = (this.Card.GetComponent(12)
+                ?.Refresh(t), {
+                    EffectCount: this.Card.Data.CurEffectCount,
+                    EffectCountMax: this.Card.Data.MaxEffectCount,
+                    InFight: this.Card.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX
+                });
+        this.Card.GetComponent(13)
+            ?.Refresh(t)
     }
     OnSetSelectedState(t) {
         t = {
@@ -70,7 +88,8 @@ class PhantomArenaNormalLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLo
             InSelect: t && !this.Card.Data.IsNpcCard,
             InFight: this.Card.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX
         };
-        this.Card.GetComponent(12)?.Refresh(t)
+        this.Card.GetComponent(12)
+            ?.Refresh(t)
     }
     async OnRefreshEffect(t) {
         t = {
@@ -78,7 +97,8 @@ class PhantomArenaNormalLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLo
             EffectCountMax: this.Card.Data.MaxEffectCount,
             InFight: !0
         };
-        await this.Card.GetComponent(13)?.RefreshEffect(t)
+        await this.Card.GetComponent(13)
+            ?.RefreshEffect(t)
     }
 }
 exports.PhantomArenaNormalLogic = PhantomArenaNormalLogic;

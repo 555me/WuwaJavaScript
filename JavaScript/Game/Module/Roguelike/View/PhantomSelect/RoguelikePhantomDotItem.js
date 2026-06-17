@@ -11,13 +11,16 @@ class RoguelikePhantomDotItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, r) {
-        this.GetItem(0).SetUIActive(t)
+        this.GetItem(0)
+            .SetUIActive(t)
     }
     OnDeselected(e) {
-        this.GetItem(0).SetUIActive(!1)
+        this.GetItem(0)
+            .SetUIActive(!1)
     }
     OnSelected(e) {
-        this.GetItem(0).SetUIActive(!0)
+        this.GetItem(0)
+            .SetUIActive(!0)
     }
 }
 exports.RoguelikePhantomDotItem = RoguelikePhantomDotItem;

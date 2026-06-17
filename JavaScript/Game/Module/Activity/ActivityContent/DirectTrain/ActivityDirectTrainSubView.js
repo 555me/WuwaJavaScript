@@ -20,30 +20,35 @@ const UE = require("ue"),
     RecommendQuestTipsSubPanel_1 = require("./SubView/RecommendQuestTipsSubPanel");
 class ActivityDirectTrainSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.uxl = void 0, this.cxl = void 0, this.Nda = () => {
-            const t = ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsGetActivityRewards(this.LOe);
-            this.UNe.GetLayoutItemList().forEach(i => {
-                i.SetReceivedVisible(t)
-            })
-        }, this.mxl = () => {
-            var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(237);
-            i.FunctionMap.set(2, () => {
-                var i = ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.GetRecommendQuestLinkId(this.LOe);
-                UiManager_1.UiManager.OpenView("QuestView", i)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
-        }, this.dxl = () => {
-            this.ActivityDirectTrainData.HaveDisplayedGotoRedDot = !0;
-            var i = this.RPl(),
-                t = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetSkipQuestId(this.LOe);
-            i && 0 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t) ? this.uo_() && (i = {
-                SkipCallBack: () => {
-                    ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.RequestThroughTrain(this.LOe, () => {
-                        UiManager_1.UiManager.ResetToBattleView()
+        super(...arguments), this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.uxl = void 0, this
+            .cxl = void 0, this.Nda = () => {
+                const t = ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsGetActivityRewards(this.LOe);
+                this.UNe.GetLayoutItemList()
+                    .forEach(i => {
+                        i.SetReceivedVisible(t)
                     })
-                },
-                ActivityId: this.LOe
-            }, UiManager_1.UiManager.OpenView("SkipMainQuestWindowView", i)) : UiManager_1.UiManager.OpenView("QuestView", t)
-        }
+            }, this.mxl = () => {
+                var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(237);
+                i.FunctionMap.set(2, () => {
+                    var i = ActivityDirectTrainHelper_1.ActivityDirectTrainHelper
+                        .GetRecommendQuestLinkId(this.LOe);
+                    UiManager_1.UiManager.OpenView("QuestView", i)
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
+            }, this.dxl = () => {
+                this.ActivityDirectTrainData.HaveDisplayedGotoRedDot = !0;
+                var i = this.RPl(),
+                    t = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetSkipQuestId(this.LOe);
+                i && 0 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t) ? this.uo_() && (i = {
+                        SkipCallBack: () => {
+                            ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.RequestThroughTrain(
+                                this.LOe, () => {
+                                    UiManager_1.UiManager.ResetToBattleView()
+                                })
+                        },
+                        ActivityId: this.LOe
+                    }, UiManager_1.UiManager.OpenView("SkipMainQuestWindowView", i)) : UiManager_1.UiManager
+                    .OpenView("QuestView", t)
+            }
     }
     get ActivityDirectTrainData() {
         return this.ActivityBaseData
@@ -62,12 +67,21 @@ class ActivityDirectTrainSubView extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     async OnBeforeStartAsync() {
         var i = this.GetItem(0),
-            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(1)),
-            i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
-            i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe.CreateThenShowByActorAsync(i.GetOwner()), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.ActivityDirectTrainData),
+            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(1)),
+            i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
+            i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem),
+                this.ActivityDirectTrainData),
             t = this.GetItem(3),
-            t = (this.uxl = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(i), await this.uxl.CreateThenShowByActorAsync(t.GetOwner()), this.uxl.FunctionButton.SetFunction(this.dxl), ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? this.uxl.FunctionButton.BindRedDot("ActivityDirectTrain", i.Id) : this.uxl.FunctionButton.BindRedDot("ActivityDirectTrainPro", i.Id), this.GetItem(4));
-        this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, await this.cxl.CreateThenShowByActorAsync(t.GetOwner()), this.cxl.BindClickBtnTipsCallBack(this.mxl)
+            t = (this.uxl = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(i), await this.uxl
+                .CreateThenShowByActorAsync(t.GetOwner()), this.uxl.FunctionButton.SetFunction(this.dxl),
+                ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? this.uxl.FunctionButton.BindRedDot(
+                    "ActivityDirectTrain", i.Id) : this.uxl.FunctionButton.BindRedDot("ActivityDirectTrainPro",
+                    i.Id), this.GetItem(4));
+        this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, await this.cxl
+            .CreateThenShowByActorAsync(t.GetOwner()), this.cxl.BindClickBtnTipsCallBack(this.mxl)
     }
     OnStart() {
         this.mGe(), this.ufo(), this.KGt(), this.NDn(), this.Cxl()
@@ -79,7 +93,8 @@ class ActivityDirectTrainSubView extends ActivitySubViewBase_1.ActivitySubViewBa
         this.gxl()
     }
     GetGuideUiItemAndUiItemForShowEx(i) {
-        return 0 === i.length || "ConfirmBtn" !== i[0] || void 0 === (i = this.uxl?.FunctionButton?.GetGuideUiItemAndUiItemForShowEx(i)) ? void 0 : i
+        return 0 === i.length || "ConfirmBtn" !== i[0] || void 0 === (i = this.uxl?.FunctionButton
+            ?.GetGuideUiItemAndUiItemForShowEx(i)) ? void 0 : i
     }
     mGe() {
         var i = this.ActivityDirectTrainData.GetTitle();
@@ -88,7 +103,8 @@ class ActivityDirectTrainSubView extends ActivitySubViewBase_1.ActivitySubViewBa
     gxl() {
         var i = this.ActivityDirectTrainData,
             [t, e] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(i);
-        0 !== i.EndShowTime && i.EndShowTime < TimeUtil_1.TimeUtil.GetServerTime() ? this.LNe.SetTimeTextVisible(!1) : (this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(e))
+        0 !== i.EndShowTime && i.EndShowTime < TimeUtil_1.TimeUtil.GetServerTime() ? this.LNe
+            .SetTimeTextVisible(!1) : (this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(e))
     }
     ufo() {
         var i = this.ActivityDirectTrainData.LocalConfig,
@@ -107,7 +123,8 @@ class ActivityDirectTrainSubView extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     Cxl() {
         var i = this.RPl();
-        this.cxl.SetUiActive(i), i && (i = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetRecommendQuestTipsTextId(this.LOe), this.cxl.SetTipsTxtByTextId(i))
+        this.cxl.SetUiActive(i), i && (i = ModelManager_1.ModelManager.ActivityDirectTrainModel
+            .GetRecommendQuestTipsTextId(this.LOe), this.cxl.SetTipsTxtByTextId(i))
     }
     NDn() {
         var i = this.ActivityDirectTrainData,
@@ -115,12 +132,21 @@ class ActivityDirectTrainSubView extends ActivitySubViewBase_1.ActivitySubViewBa
             e = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetSkipQuestId(this.LOe),
             e = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e),
             r = ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckActivityTeleportHaveSubPackage(i.Id),
-            i = (t ? r ? this.uxl.FunctionButton.SetLocalTextNew(0 === e ? "DirectTrainActivity_Button_Unlock" : "DirectTrainActivity_Button_Goto") : (this.uxl.SetPerformanceSubPackageLock(i.LocalConfig.AreaTips, i.LocalConfig.DownLoadSubPackageList), this.uxl.SetLockTextByTextId("SubPackageDownLoad_ActivityLock_Des")) : this.uxl.SetPerformanceConditionLock(i.ConditionGroupId, i.Id), this.uxl.SetPanelConditionVisible(!t || !r), 3 === e);
-        this.uxl.FunctionButton.SetUiActive(t && !i && r), this.uxl.PanelActivate.SetUiActive(t && i && r), i && this.uxl.PanelActivate.SetTextByTextId("DirectTrainActivity_Finish")
+            i = (t ? r ? this.uxl.FunctionButton.SetLocalTextNew(0 === e ? "DirectTrainActivity_Button_Unlock" :
+                "DirectTrainActivity_Button_Goto") : (this.uxl.SetPerformanceSubPackageLock(i.LocalConfig
+                .AreaTips, i.LocalConfig.DownLoadSubPackageList), this.uxl.SetLockTextByTextId(
+                "SubPackageDownLoad_ActivityLock_Des")) : this.uxl.SetPerformanceConditionLock(i
+                .ConditionGroupId, i.Id), this.uxl.SetPanelConditionVisible(!t || !r), 3 === e);
+        this.uxl.FunctionButton.SetUiActive(t && !i && r), this.uxl.PanelActivate.SetUiActive(t && i && r), i &&
+            this.uxl.PanelActivate.SetTextByTextId("DirectTrainActivity_Finish")
     }
     uo_() {
         var i = ModelManager_1.ModelManager.WorldMapModel.IsPlayerInInstanceDungeon();
-        return i || ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("DirectTrainActivity_Intercept_Content"), !1) : !(!i && ModelManager_1.ModelManager.CreatureModel.GetInstanceId() !== MapDefine_1.BIG_WORLD_MAP_ID) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("DirectTrainActivity_LockAdvance_Text"), !1)
+        return i || ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (
+            ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                "DirectTrainActivity_Intercept_Content"), !1) : !(!i && ModelManager_1.ModelManager
+            .CreatureModel.GetInstanceId() !== MapDefine_1.BIG_WORLD_MAP_ID) || (ScrollingTipsController_1
+            .ScrollingTipsController.ShowTipsByTextId("DirectTrainActivity_LockAdvance_Text"), !1)
     }
 }
 exports.ActivityDirectTrainSubView = ActivityDirectTrainSubView;

@@ -24,7 +24,9 @@ class WeeklyRogueRoleDynamicItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     GetItemSize(e) {
-        return void 0 === this.eqe && (this.eqe = Vector2D_1.Vector2D.Create()), e.IsTitleType ? (e = this.GetItem(2), this.eqe.Set(e.GetWidth(), e.GetHeight())) : (e = this.GetGridLayout(0).RootUIComp, this.eqe.Set(e.GetWidth(), e.GetHeight())), this.eqe.ToUeVector2D(!0)
+        return void 0 === this.eqe && (this.eqe = Vector2D_1.Vector2D.Create()), e.IsTitleType ? (e = this
+            .GetItem(2), this.eqe.Set(e.GetWidth(), e.GetHeight())) : (e = this.GetGridLayout(0)
+            .RootUIComp, this.eqe.Set(e.GetWidth(), e.GetHeight())), this.eqe.ToUeVector2D(!0)
     }
     ClearItem() {}
 }

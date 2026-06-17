@@ -1,12 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.RealmBetweenLockAreaData = exports.FinalTravelTaskData = exports.MotorChallengePlayData = exports.RealmBetweenAreaData = exports.realmBetweenMonsterTexture = void 0, exports.realmBetweenMonsterTexture = {
-    [0]: "T_VisionBgA",
-    1: "T_VisionBgB",
-    2: "T_VisionBgC",
-    3: "T_VisionBgD"
-};
+        value: !0
+    }), exports.RealmBetweenLockAreaData = exports.FinalTravelTaskData = exports.MotorChallengePlayData = exports
+    .RealmBetweenAreaData = exports.realmBetweenMonsterTexture = void 0, exports.realmBetweenMonsterTexture = {
+        [0]: "T_VisionBgA",
+        1: "T_VisionBgB",
+        2: "T_VisionBgC",
+        3: "T_VisionBgD"
+    };
 class RealmBetweenAreaData {
     constructor(t) {
         this.AreaId = t, this.TravelTaskIdSet = new Set, this.PhantomTaskIdSet = new Set, this.IsUnlock = !1
@@ -15,7 +16,9 @@ class RealmBetweenAreaData {
 exports.RealmBetweenAreaData = RealmBetweenAreaData;
 class MotorChallengePlayData {
     constructor() {
-        this.TabIndex = 0, this.PlayId = 0, this.JumpId = 0, this.NameTextId = "", this.RewardIds = [], this.IsUnlock = !1, this.IsNew = !1, this.HighestPoint = 0, this.ClassId = 0, this.CheckRedDot = void 0, this.CheckFinished = void 0
+        this.TabIndex = 0, this.PlayId = 0, this.JumpId = 0, this.NameTextId = "", this.RewardIds = [], this
+            .IsUnlock = !1, this.IsNew = !1, this.HighestPoint = 0, this.ClassId = 0, this.CheckRedDot = void 0,
+            this.CheckFinished = void 0
     }
     get HasRedDot() {
         return this.CheckRedDot(this.RewardIds)

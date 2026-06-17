@@ -8,10 +8,11 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../../Util/Layout/GenericLayout");
 class ActivityRewardList extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.s4e = void 0, this.a4e = void 0, this.ShowReceivedCallBack = void 0, this.InitCommonGridItem = () => {
-            var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return t.ShowReceivedCallBack = this.ShowReceivedCallBack, t
-        }
+        super(...arguments), this.s4e = void 0, this.a4e = void 0, this.ShowReceivedCallBack = void 0, this
+            .InitCommonGridItem = () => {
+                var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+                return t.ShowReceivedCallBack = this.ShowReceivedCallBack, t
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,16 +23,20 @@ class ActivityRewardList extends UiPanelBase_1.UiPanelBase {
         ]
     }
     InitGridLayout(t) {
-        this.a4e = t, void 0 === this.s4e && (this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.a4e))
+        this.a4e = t, void 0 === this.s4e && (this.s4e = new GenericLayout_1.GenericLayout(this
+            .GetHorizontalLayout(2), this.a4e))
     }
     SetCommonTitle() {
-        this.GetText(1).ShowTextNew("CollectActivity_reward")
+        this.GetText(1)
+            .ShowTextNew("CollectActivity_reward")
     }
     SetTitleByTextId(t) {
-        this.GetText(1).ShowTextNew(t)
+        this.GetText(1)
+            .ShowTextNew(t)
     }
     SetTitleByText(t) {
-        this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetText(t)
     }
     GetBgTexture() {
         return this.GetTexture(0)

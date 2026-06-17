@@ -9,7 +9,8 @@ class ActivitySevenDaySignConfig extends ConfigBase_1.ConfigBase {
         return ActivitySignById_1.configActivitySignById.GetConfig(i)
     }
     GetActivityRewardByDay(i, e) {
-        return ActivitySignById_1.configActivitySignById.GetConfig(i)?.SignRewards[e]
+        return ActivitySignById_1.configActivitySignById.GetConfig(i)
+            ?.SignRewards[e]
     }
 }
 exports.ActivitySevenDaySignConfig = ActivitySevenDaySignConfig;

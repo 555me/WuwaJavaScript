@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.TaskGraphVisualizer = void 0;
 class TaskGraphVisualizer {
     constructor(t) {
-        if (this.NK1 = t, this.VK1 = new Map, this.jK1 = [], this.HK1 = new Map, 0 === t.length) throw new Error("依赖列表不能为空")
+        if (this.NK1 = t, this.VK1 = new Map, this.jK1 = [], this.HK1 = new Map, 0 === t.length) throw new Error(
+            "依赖列表不能为空")
     }
     $K1() {
         this.NK1.forEach(([t, r]) => {
@@ -25,9 +26,10 @@ class TaskGraphVisualizer {
             h = t => {
                 if (s.has(t)) return s.get(t);
                 let r = -1;
-                this.VK1.get(t).Parents.forEach(t => {
-                    r = Math.max(r, h(t))
-                });
+                this.VK1.get(t)
+                    .Parents.forEach(t => {
+                        r = Math.max(r, h(t))
+                    });
                 var a = r + 1;
                 return s.set(t, a), a
             };
@@ -36,10 +38,11 @@ class TaskGraphVisualizer {
         });
         var t = Math.max(...Array.from(s.values()));
         this.jK1 = Array.from({
-            length: t + 1
-        }, () => []), s.forEach((t, r) => {
-            this.jK1[t].push(r)
-        }), this.jK1 = this.jK1.filter(t => 0 < t.length).reverse()
+                length: t + 1
+            }, () => []), s.forEach((t, r) => {
+                this.jK1[t].push(r)
+            }), this.jK1 = this.jK1.filter(t => 0 < t.length)
+            .reverse()
     }
     QK1() {
         var t = this.jK1.map(t => t.reduce((t, r) => t + r.length + 4, 0));
@@ -59,18 +62,21 @@ class TaskGraphVisualizer {
     }
     KK1() {
         var t = 3 * this.jK1.length + 2;
-        const r = this.jK1.reduce((t, r) => Math.max(t, ...r.map(t => this.HK1.get(t).X + Math.ceil(t.length / 2) + 2)), 10);
+        const r = this.jK1.reduce((t, r) => Math.max(t, ...r.map(t => this.HK1.get(t)
+            .X + Math.ceil(t.length / 2) + 2)), 10);
         return Array.from({
-            length: t
-        }, () => Array(r).fill(" "))
+                length: t
+            }, () => Array(r)
+            .fill(" "))
     }
     XK1(h) {
         this.HK1.forEach((a, t) => {
             const s = a.X - Math.floor(a.Width / 2);
-            t.split("").forEach((t, r) => {
-                r = s + r;
-                0 <= r && r < h[0].length && (h[a.Y][r] = t)
-            })
+            t.split("")
+                .forEach((t, r) => {
+                    r = s + r;
+                    0 <= r && r < h[0].length && (h[a.Y][r] = t)
+                })
         })
     }
     YK1(l) {
@@ -79,12 +85,14 @@ class TaskGraphVisualizer {
                 h = this.HK1.get(a),
                 r = Math.min(s.Y + 1, l.length - 1),
                 i = Math.min(h.Y - 1, l.length - 1);
-            for (let t = r; t <= i; t++) 0 <= s.X && s.X < l[0].length && (l[t][s.X] = " " === l[t][s.X] ? "│" : "║");
+            for (let t = r; t <= i; t++) 0 <= s.X && s.X < l[0].length && (l[t][s.X] = " " === l[t][s.X] ?
+                "│" : "║");
             var e = s.Y + 1;
             if (e < l.length) {
                 var a = Math.min(s.X, h.X),
                     n = Math.max(s.X, h.X);
-                for (let t = a; t <= n; t++) 0 <= t && t < l[0].length && (l[e][t] = t === s.X ? "┬" : t === h.X ? "┐" : "─")
+                for (let t = a; t <= n; t++) 0 <= t && t < l[0].length && (l[e][t] = t === s.X ? "┬" : t ===
+                    h.X ? "┐" : "─")
             }
             0 <= h.Y - 1 && h.X < l[0].length && (l[h.Y - 1][h.X] = "┘")
         })
@@ -92,7 +100,11 @@ class TaskGraphVisualizer {
     Visualize() {
         this.$K1(), this.WK1(), this.QK1();
         var t = this.KK1();
-        return this.YK1(t), this.XK1(t), "\n" + t.map(t => t.join("").replace(/┬─┐/g, "┬─┬").replace(/┘/g, " ").replace(/\s+$/gm, "")).join("\n")
+        return this.YK1(t), this.XK1(t), "\n" + t.map(t => t.join("")
+                .replace(/┬─┐/g, "┬─┬")
+                .replace(/┘/g, " ")
+                .replace(/\s+$/gm, ""))
+            .join("\n")
     }
 }
 exports.TaskGraphVisualizer = TaskGraphVisualizer;

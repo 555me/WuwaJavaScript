@@ -19,16 +19,23 @@ class HelpGuidePage extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.GetTexture(3).SetUIActive(!1), this.GetText(2).SetUIActive(!1), this.GetItem(0).SetUIActive(!1)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.GetTexture(3)
+            .SetUIActive(!1), this.GetText(2)
+            .SetUIActive(!1), this.GetItem(0)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.SPe.Clear(), this.SPe = void 0
     }
     RefreshPage(e) {
         var i;
-        e && (i = !StringUtils_1.StringUtils.IsEmpty(e.Picture), this.GetTexture(3).SetUIActive(i), i && this.SetTextureByPath(e.Picture, this.GetTexture(3), void 0, () => {
-            this.GetTexture(3).SetUIActive(!0)
-        }), i = !StringUtils_1.StringUtils.IsEmpty(e.Content), this.GetText(2).SetUIActive(i), i) && this.GetText(2).ShowTextNew(e.Content)
+        e && (i = !StringUtils_1.StringUtils.IsEmpty(e.Picture), this.GetTexture(3)
+                .SetUIActive(i), i && this.SetTextureByPath(e.Picture, this.GetTexture(3), void 0, () => {
+                    this.GetTexture(3)
+                        .SetUIActive(!0)
+                }), i = !StringUtils_1.StringUtils.IsEmpty(e.Content), this.GetText(2)
+                .SetUIActive(i), i) && this.GetText(2)
+            .ShowTextNew(e.Content)
     }
     PlayAnime(e) {
         this.SPe.PlayLevelSequenceByName(e ? "Show" : "Hide")

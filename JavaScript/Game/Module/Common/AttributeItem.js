@@ -25,7 +25,8 @@ class AttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     InitCommon() {
         var t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(this.xe),
-            e = (this.GetText(0)?.ShowTextNew(t.Name), this.GetTexture(4));
+            e = (this.GetText(0)
+                ?.ShowTextNew(t.Name), this.GetTexture(4));
         e && this.SetTextureByPath(t.Icon, e)
     }
     UpdateParam(t, e) {
@@ -33,14 +34,17 @@ class AttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     SetCurrentValue(t) {
         t = ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(this.xe, t, this.zIt);
-        this.qte = t, this.GetText(1)?.SetText(this.qte)
+        this.qte = t, this.GetText(1)
+            ?.SetText(this.qte)
     }
     SetNextValue(t) {
         t = ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(this.xe, t, this.zIt);
-        this.qte && this.qte === t ? this.SetNextItemActive(!1) : this.GetText(3)?.SetText(t)
+        this.qte && this.qte === t ? this.SetNextItemActive(!1) : this.GetText(3)
+            ?.SetText(t)
     }
     SetNextItemActive(t) {
-        this.NextItem?.SetUIActive(t), this.GetText(3).SetUIActive(t)
+        this.NextItem?.SetUIActive(t), this.GetText(3)
+            .SetUIActive(t)
     }
     GetAttributeId() {
         return this.xe
@@ -51,10 +55,13 @@ class AttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RefreshNameByAnotherName() {
         var t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(this.xe);
-        this.GetText(0)?.ShowTextNew(t.AnotherName)
+        this.GetText(0)
+            ?.ShowTextNew(t.AnotherName)
     }
     Refresh(t, e, i) {
-        this.UpdateParam(t.Id, t.IsRatio), this.SetCurrentValue(t.CurValue), this.SetNextItemActive(t.ShowNext), t.NextValue && this.SetNextValue(t.NextValue), t.UseAnotherName && this.RefreshNameByAnotherName(), this.SetBgActive(t.BgActive)
+        this.UpdateParam(t.Id, t.IsRatio), this.SetCurrentValue(t.CurValue), this.SetNextItemActive(t.ShowNext),
+            t.NextValue && this.SetNextValue(t.NextValue), t.UseAnotherName && this.RefreshNameByAnotherName(),
+            this.SetBgActive(t.BgActive)
     }
 }
 exports.AttributeItem = AttributeItem;

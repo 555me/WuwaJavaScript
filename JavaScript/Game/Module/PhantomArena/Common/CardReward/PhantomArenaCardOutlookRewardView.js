@@ -14,7 +14,8 @@ const UE = require("ue"),
 class PhantomArenaCardOutlookRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.eVi = void 0, this.CardId = 0, this.IsWaitingChange = !1, this.dV1 = () => {
-            0 < ModelManager_1.ModelManager.PhantomArenaModel.CardOutlookUnlockQueue.length ? this.ShowNext() : this.CloseMe()
+            0 < ModelManager_1.ModelManager.PhantomArenaModel.CardOutlookUnlockQueue.length ? this
+            .ShowNext() : this.CloseMe()
         }, this.C0u = e => {
             "Change" === e && this.IsWaitingChange && this.RefreshByCardId(this.CardId)
         }
@@ -31,10 +32,16 @@ class PhantomArenaCardOutlookRewardView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PhantomBattle_1090"), this.eVi = new UnlockViewCardItem_1.UnlockViewCardItem, await this.eVi.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PhantomBattle_1090"), this.eVi =
+            new UnlockViewCardItem_1.UnlockViewCardItem, await this.eVi.CreateThenShowByActorAsync(this.GetItem(
+                    2)
+                .GetOwner())
     }
     OnStart() {
-        this.GetItem(3).SetUIActive(!0), this.GetItem(4).SetUIActive(!1), this.CardId = ModelManager_1.ModelManager.PhantomArenaModel.CardOutlookUnlockQueue.shift(), this.RefreshByCardId(this.CardId)
+        this.GetItem(3)
+            .SetUIActive(!0), this.GetItem(4)
+            .SetUIActive(!1), this.CardId = ModelManager_1.ModelManager.PhantomArenaModel.CardOutlookUnlockQueue
+            .shift(), this.RefreshByCardId(this.CardId)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.C0u)
@@ -52,7 +59,9 @@ class PhantomArenaCardOutlookRewardView extends UiViewBase_1.UiViewBase {
         this.RunAsyncTask(e)
     }
     async ShowNextAsync() {
-        0 !== ModelManager_1.ModelManager.PhantomArenaModel.CardOutlookUnlockQueue.length && (this.CardId = ModelManager_1.ModelManager.PhantomArenaModel.CardUnlockQueue.shift(), this.IsWaitingChange = !0, await this.PlaySequenceAsync("Switch"), this.IsWaitingChange = !1)
+        0 !== ModelManager_1.ModelManager.PhantomArenaModel.CardOutlookUnlockQueue.length && (this.CardId =
+            ModelManager_1.ModelManager.PhantomArenaModel.CardUnlockQueue.shift(), this.IsWaitingChange = !
+            0, await this.PlaySequenceAsync("Switch"), this.IsWaitingChange = !1)
     }
     OnAfterDestroy() {
         PhantomArenaController_1.PhantomArenaController.PostUnlockView()

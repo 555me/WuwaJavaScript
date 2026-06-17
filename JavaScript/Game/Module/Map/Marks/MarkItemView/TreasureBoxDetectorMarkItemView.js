@@ -13,13 +13,15 @@ class TreasureBoxDetectorMarkItemView extends ServerMarkItemView_1.ServerMarkIte
         this.kh_.SetVisible(!0)
     }
     CreateComponentHandles() {
-        super.CreateComponentHandles(), this.kh_ = this.Oh_(this.MarkComponentContext), this.MarkItemComponentHandleMap.set(2, this.kh_)
+        super.CreateComponentHandles(), this.kh_ = this.Oh_(this.MarkComponentContext), this
+            .MarkItemComponentHandleMap.set(2, this.kh_)
     }
     Oh_(e) {
         return new TreasureBoxDetectorItemRangeHandle_1.TreasureBoxDetectorItemRangeHandle(e)
     }
     SetScale(e) {
-        this.IsHolderValid() && (this.KRi.Set(e, e, e), this.RootItem.D_SetWorldScale3D(this.KRi.ToUeVector()), this.kh_?.UpdateRangeScale())
+        this.IsHolderValid() && (this.KRi.Set(e, e, e), this.RootItem.D_SetWorldScale3D(this.KRi.ToUeVector()),
+            this.kh_?.UpdateRangeScale())
     }
 }
 exports.TreasureBoxDetectorMarkItemView = TreasureBoxDetectorMarkItemView;

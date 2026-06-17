@@ -18,7 +18,8 @@ class PhantomArenaFieldEffectItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.Nno)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence
+            .BindOnEndSequenceEvent(this.Nno)
     }
     OnDestroy() {
         this.Sequence.Clear()

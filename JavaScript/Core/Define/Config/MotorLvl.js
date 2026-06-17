@@ -18,13 +18,16 @@ class MotorLvl {
         return this.rewardid()
     }
     get WorldLv2Attack() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.worldlv2attackLength(), this.worldlv2attackKey, this.worldlv2attackValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.worldlv2attackLength(), this.worldlv2attackKey, this
+            .worldlv2attackValue, this)
     }
     worldlv2attackKey(t) {
-        return this.worldlv2attack(t)?.key()
+        return this.worldlv2attack(t)
+            ?.key()
     }
     worldlv2attackValue(t) {
-        return this.worldlv2attack(t)?.value()
+        return this.worldlv2attack(t)
+            ?.value()
     }
     get Speed() {
         return this.speed()
@@ -48,13 +51,16 @@ class MotorLvl {
         return this.motorinitialshieldrate()
     }
     get WorldLv2MotorShield() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.worldlv2motorshieldLength(), this.worldlv2motorshieldKey, this.worldlv2motorshieldValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.worldlv2motorshieldLength(), this.worldlv2motorshieldKey,
+            this.worldlv2motorshieldValue, this)
     }
     worldlv2motorshieldKey(t) {
-        return this.worldlv2motorshield(t)?.key()
+        return this.worldlv2motorshield(t)
+            ?.key()
     }
     worldlv2motorshieldValue(t) {
-        return this.worldlv2motorshield(t)?.value()
+        return this.worldlv2motorshield(t)
+            ?.value()
     }
     get MotorShieldRecoverRate() {
         return this.motorshieldrecoverrate()
@@ -69,7 +75,8 @@ class MotorLvl {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsMotorLvl(t, r) {
-        return (r || new MotorLvl).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new MotorLvl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     level() {
         var t = this.J7.__offset(this.z7, 4);
@@ -88,7 +95,8 @@ class MotorLvl {
     }
     worldlv2attack(t, r) {
         var e = this.J7.__offset(this.z7, 10);
-        return e ? (r || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (r || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     worldlv2attackLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -127,7 +135,8 @@ class MotorLvl {
     }
     worldlv2motorshield(t, r) {
         var e = this.J7.__offset(this.z7, 26);
-        return e ? (r || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (r || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     worldlv2motorshieldLength() {
         var t = this.J7.__offset(this.z7, 26);

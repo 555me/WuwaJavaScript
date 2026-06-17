@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.TowerInformationData = exports.TowerSwitchData = exports.TowerDetailMonster = exports.TowerDetailMonsterData = exports.TowerDetailBuff = exports.TowerDetailBuffData = void 0;
+        value: !0
+    }), exports.TowerInformationData = exports.TowerSwitchData = exports.TowerDetailMonster = exports
+    .TowerDetailMonsterData = exports.TowerDetailBuff = exports.TowerDetailBuffData = void 0;
 class TowerDetailBuffData {
     constructor() {
         this.Buffs = void 0, this.Title = "", this.Priority = 0
@@ -34,7 +35,8 @@ class TowerSwitchData {
 exports.TowerSwitchData = TowerSwitchData;
 class TowerInformationData {
     constructor() {
-        this.Type = 0, this.Title = "", this.Priority = 0, this.MonsterData = void 0, this.TowerDetailBuffData = void 0
+        this.Type = 0, this.Title = "", this.Priority = 0, this.MonsterData = void 0, this.TowerDetailBuffData =
+            void 0
     }
 }
 exports.TowerInformationData = TowerInformationData;

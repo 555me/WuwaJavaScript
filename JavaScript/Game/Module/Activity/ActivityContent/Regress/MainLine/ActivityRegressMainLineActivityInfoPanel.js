@@ -16,15 +16,20 @@ const UE = require("ue"),
     ActivityRegressHelper_1 = require("../Misc/ActivityRegressHelper");
 class ActivityRegressMainLineActivityInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Lo = void 0, this.Pda = void 0, this.xda = void 0, this.bda = void 0, this.Bda = void 0, this.Nda = () => {
-            const t = ModelManager_1.ModelManager.ActivityRegressModel.IsMainLineTaskFinish(this.Lo);
-            this.bda.GetLayoutItemList().forEach(i => {
-                i.SetReceivedVisible(t)
-            })
-        }, this.Fda = () => {
-            let i = ModelManager_1.ModelManager.ActivityRegressModel.GetFirstUnFinishTask(this.Lo);
-            void 0 !== i ? ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024(1, i) : (i = ModelManager_1.ModelManager.ActivityRegressModel.GetFirstUnFinishMainQuestId(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RecallActivity_Role_Precondition")), UiManager_1.UiManager.OpenView("QuestView", i)
-        }
+        super(...arguments), this.Lo = void 0, this.Pda = void 0, this.xda = void 0, this.bda = void 0, this
+            .Bda = void 0, this.Nda = () => {
+                const t = ModelManager_1.ModelManager.ActivityRegressModel.IsMainLineTaskFinish(this.Lo);
+                this.bda.GetLayoutItemList()
+                    .forEach(i => {
+                        i.SetReceivedVisible(t)
+                    })
+            }, this.Fda = () => {
+                let i = ModelManager_1.ModelManager.ActivityRegressModel.GetFirstUnFinishTask(this.Lo);
+                void 0 !== i ? ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024(1, i) : (i =
+                    ModelManager_1.ModelManager.ActivityRegressModel.GetFirstUnFinishMainQuestId(),
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                        "RecallActivity_Role_Precondition")), UiManager_1.UiManager.OpenView("QuestView", i)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -39,12 +44,17 @@ class ActivityRegressMainLineActivityInfoPanel extends UiPanelBase_1.UiPanelBase
             t = (this.Pda = new ActivityTitleTypeA_1.ActivityTitleTypeA, this.GetItem(1)),
             e = (this.xda = new ActivityDescriptionTypeB_1.ActivityDescriptionTypeB, this.GetItem(2)),
             s = (this.bda = new ActivityRewardList_1.ActivityRewardList, this.GetItem(3));
-        this.Bda = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(void 0), await Promise.all([this.Pda.CreateThenShowByActorAsync(i.GetOwner()), this.xda.CreateThenShowByActorAsync(t.GetOwner()), this.bda.CreateThenShowByActorAsync(e.GetOwner()), this.Bda.CreateThenShowByActorAsync(s.GetOwner())])
+        this.Bda = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(void 0), await Promise.all([this.Pda
+            .CreateThenShowByActorAsync(i.GetOwner()), this.xda.CreateThenShowByActorAsync(t
+        .GetOwner()), this.bda.CreateThenShowByActorAsync(e.GetOwner()), this.Bda
+            .CreateThenShowByActorAsync(s.GetOwner())
+        ])
     }
     OnStart() {
         this.Bda.FunctionButton.SetFunction(this.Fda);
         var i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead");
-        this.Bda.FunctionButton.SetText(i), this.bda.InitGridLayout(this.bda.InitCommonGridItem), this.Pda.SetTimeTextVisible(!1)
+        this.Bda.FunctionButton.SetText(i), this.bda.InitGridLayout(this.bda.InitCommonGridItem), this.Pda
+            .SetTimeTextVisible(!1)
     }
     RefreshByData(i) {
         this.Lo = i, this.mGe(), this.Pqe(), this.jqe(), this.Vda()
@@ -64,7 +74,9 @@ class ActivityRegressMainLineActivityInfoPanel extends UiPanelBase_1.UiPanelBase
     }
     Vda() {
         var i = ModelManager_1.ModelManager.ActivityRegressModel.IsMainLineTaskFinish(this.Lo);
-        this.Bda.FunctionButton.SetUiActive(!i), this.Bda.PanelActivate.SetUiActive(i), i ? this.Bda.PanelActivate.SetTextByTextId("RecallActivity_Finish") : this.Bda.FunctionButton.SetLocalTextNew("RecallActivity_Go")
+        this.Bda.FunctionButton.SetUiActive(!i), this.Bda.PanelActivate.SetUiActive(i), i ? this.Bda
+            .PanelActivate.SetTextByTextId("RecallActivity_Finish") : this.Bda.FunctionButton.SetLocalTextNew(
+                "RecallActivity_Go")
     }
 }
 exports.ActivityRegressMainLineActivityInfoPanel = ActivityRegressMainLineActivityInfoPanel;

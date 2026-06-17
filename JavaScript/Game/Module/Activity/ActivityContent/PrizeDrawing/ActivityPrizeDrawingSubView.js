@@ -19,14 +19,18 @@ const UE = require("ue"),
     PrizeDrawingQuestItem_1 = require("./Components/PrizeDrawingQuestItem");
 class ActivityPrizeDrawingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.j8d = void 0, this.vKt = void 0, this.ZTn = void 0, this.H8d = !1, this.OKd = () => {
-            this.OnRefreshView()
-        }, this.xJa = () => {
-            this.ActivityBaseData && ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(this.ActivityBaseData)
-        }, this.$Ht = () => {
-            var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? (this.H8d = !0, UiManager_1.UiManager.OpenView("PrizeDrawingMainView")) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe =
+            void 0, this.j8d = void 0, this.vKt = void 0, this.ZTn = void 0, this.H8d = !1, this.OKd = () => {
+                this.OnRefreshView()
+            }, this.xJa = () => {
+                this.ActivityBaseData && ModelManager_1.ModelManager.ActivityModel
+                    .SendActivityViewJumpClickLogData(this.ActivityBaseData)
+            }, this.$Ht = () => {
+                var i;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? (this.H8d = !0, UiManager_1.UiManager
+                    .OpenView("PrizeDrawingMainView")) : (i = this.ActivityBaseData
+                    .GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,15 +53,23 @@ class ActivityPrizeDrawingSubView extends ActivitySubViewBase_1.ActivitySubViewB
     async OnBeforeStartAsync() {
         var i = [],
             t = this.GetItem(2),
-            t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, i.push(this.LNe.CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(3)),
-            t = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, i.push(this.DNe.CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(7)),
-            t = (this.j8d = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, i.push(this.j8d.CreateByActorAsync(t.GetOwner())), this.GetItem(9)),
-            t = (this.vKt = new ActivityButtonItem_1.ActivityButtonItem, i.push(this.vKt.CreateByActorAsync(t.GetOwner())), this.GetItem(6));
-        this.UNe = new ActivityRewardList_1.ActivityRewardList, i.push(this.UNe.CreateThenShowByActorAsync(t.GetOwner())), this.ZTn = new PrizeDrawingQuestItem_1.PrizeDrawingQuestItem, i.push(this.ZTn.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), await Promise.all(i)
+            t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, i.push(this.LNe
+                .CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(3)),
+            t = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, i.push(this.DNe
+                .CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(7)),
+            t = (this.j8d = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, i.push(this.j8d
+                .CreateByActorAsync(t.GetOwner())), this.GetItem(9)),
+            t = (this.vKt = new ActivityButtonItem_1.ActivityButtonItem, i.push(this.vKt.CreateByActorAsync(t
+                .GetOwner())), this.GetItem(6));
+        this.UNe = new ActivityRewardList_1.ActivityRewardList, i.push(this.UNe.CreateThenShowByActorAsync(t
+            .GetOwner())), this.ZTn = new PrizeDrawingQuestItem_1.PrizeDrawingQuestItem, i.push(this.ZTn
+            .CreateThenShowByActorAsync(this.GetItem(10)
+                .GetOwner())), await Promise.all(i)
     }
     OnStart() {
         const i = this.ActivityBaseData;
-        i.ReadRedDot(), this.LNe.SetActivityBaseData(i), this.LNe.SetTitleByText(i.GetTitle()), this.DNe.SetContentByTextId(i.LocalConfig.Desc);
+        i.ReadRedDot(), this.LNe.SetActivityBaseData(i), this.LNe.SetTitleByText(i.GetTitle()), this.DNe
+            .SetContentByTextId(i.LocalConfig.Desc);
         var t = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(i.ConditionGroupId);
         t && this.j8d.SetTextByTextId(t), this.j8d.ButtonCallBack = () => {
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(i.Id)
@@ -70,7 +82,8 @@ class ActivityPrizeDrawingSubView extends ActivitySubViewBase_1.ActivitySubViewB
         this.FNe()
     }
     async OnBeforeHideSelfAsync() {
-        this.H8d && (this.H8d = !1, await this.LevelSequencePlayer.PlaySequenceAsync("HideView", new CustomPromise_1.CustomPromise, !0))
+        this.H8d && (this.H8d = !1, await this.LevelSequencePlayer.PlaySequenceAsync("HideView",
+            new CustomPromise_1.CustomPromise, !0))
     }
     OnBeforeDestroy() {
         this.LevelSequencePlayer?.Clear()
@@ -85,11 +98,18 @@ class ActivityPrizeDrawingSubView extends ActivitySubViewBase_1.ActivitySubViewB
         var i = this.ActivityBaseData,
             t = i.GetCurrentProgress(),
             i = i.GetTotalProgress();
-        this.GetText(4)?.SetText(t + "/" + i), this.GetItem(5)?.SetUIActive(i <= t)
+        this.GetText(4)
+            ?.SetText(t + "/" + i), this.GetItem(5)
+            ?.SetUIActive(i <= t)
     }
     hLn() {
         var i, t;
-        this.ActivityBaseData.GetPreGuideQuestFinishState() ? (this.ZTn?.GetRootItem().SetUIActive(!0), (i = this.ActivityBaseData).IsQuestAllCompleted() ? this.ZTn?.RefreshFinishState(!0) : (this.ZTn?.RefreshFinishState(!1), (t = i.GetCurrentQuestId()) && this.ZTn?.RefreshByQuestId(t, i.GetQuestProgress(), i.GetQuestTotalProgress()))) : this.ZTn?.GetRootItem().SetUIActive(!1)
+        this.ActivityBaseData.GetPreGuideQuestFinishState() ? (this.ZTn?.GetRootItem()
+                .SetUIActive(!0), (i = this.ActivityBaseData)
+                .IsQuestAllCompleted() ? this.ZTn?.RefreshFinishState(!0) : (this.ZTn?.RefreshFinishState(!1), (
+                    t = i.GetCurrentQuestId()) && this.ZTn?.RefreshByQuestId(t, i.GetQuestProgress(), i
+                    .GetQuestTotalProgress()))) : this.ZTn?.GetRootItem()
+            .SetUIActive(!1)
     }
     FNe() {
         var [i, t] = this.GetTimeVisibleAndRemainTime();
@@ -100,18 +120,29 @@ class ActivityPrizeDrawingSubView extends ActivitySubViewBase_1.ActivitySubViewB
         this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(i)
     }
     Mem() {
-        this.ActivityBaseData?.IsUnLock() ? this.ActivityBaseData.GetPreGuideQuestFinishState() ? this.ActivityBaseData?.IsAllFinished() ? this.$8d(3) : this.$8d(2) : this.$8d(1) : this.$8d(0)
+        this.ActivityBaseData?.IsUnLock() ? this.ActivityBaseData.GetPreGuideQuestFinishState() ? this
+            .ActivityBaseData?.IsAllFinished() ? this.$8d(3) : this.$8d(2) : this.$8d(1) : this.$8d(0)
     }
     $8d(i) {
-        switch (this.GetItem(0)?.SetUIActive(0 === i), this.GetItem(1)?.SetUIActive(0 !== i), this.GetItem(11)?.SetUIActive(2 === i || 3 === i), this.GetItem(7)?.SetUIActive(0 === i), this.GetButton(8)?.RootUIComp.SetUIActive(3 === i), this.GetItem(9)?.SetUIActive(1 === i || 2 === i), i) {
+        switch (this.GetItem(0)
+            ?.SetUIActive(0 === i), this.GetItem(1)
+            ?.SetUIActive(0 !== i), this.GetItem(11)
+            ?.SetUIActive(2 === i || 3 === i), this.GetItem(7)
+            ?.SetUIActive(0 === i), this.GetButton(8)
+            ?.RootUIComp.SetUIActive(3 === i), this.GetItem(9)
+            ?.SetUIActive(1 === i || 2 === i), i) {
             case 1:
-                this.vKt?.SetShowText("Ichiban_Kuji_GuideQuestTips"), this.vKt?.SetRedDotVisible(this.ActivityBaseData.NeedFinishGuideQuest());
+                this.vKt?.SetShowText("Ichiban_Kuji_GuideQuestTips"), this.vKt?.SetRedDotVisible(this
+                    .ActivityBaseData.NeedFinishGuideQuest());
                 break;
             case 0:
                 break;
             case 2:
             case 3:
-                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewCurrency, [this.ActivityBaseData.GetCostCoinId()]), this.vKt?.SetShowText("Ichiban_Kuji_SkipMainViewTips"), this.vKt?.SetRedDotVisible(this.ActivityBaseData.ShouldShowButtonRedDot())
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewCurrency, [this
+                    .ActivityBaseData.GetCostCoinId()
+                ]), this.vKt?.SetShowText("Ichiban_Kuji_SkipMainViewTips"), this.vKt?.SetRedDotVisible(this
+                    .ActivityBaseData.ShouldShowButtonRedDot())
         }
     }
 }

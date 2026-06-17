@@ -11,10 +11,12 @@ class RestorePhantom {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsRestorePhantom(t, e) {
-        return (e || new RestorePhantom).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RestorePhantom)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRestorePhantom(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RestorePhantom).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RestorePhantom)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startRestorePhantom(t) {
         t.startObject(0)

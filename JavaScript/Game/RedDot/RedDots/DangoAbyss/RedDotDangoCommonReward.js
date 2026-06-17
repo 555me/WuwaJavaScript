@@ -10,7 +10,8 @@ class RedDotDangoCommonReward extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RefreshAbyssRewardRedDot]
     }
     OnCheck(e) {
-        return !!e && !!(e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && e.GetRewardTypeIfHaveCanTakeReward(2)
+        return !!e && !!(e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && e
+            .GetRewardTypeIfHaveCanTakeReward(2)
     }
 }
 exports.RedDotDangoCommonReward = RedDotDangoCommonReward;

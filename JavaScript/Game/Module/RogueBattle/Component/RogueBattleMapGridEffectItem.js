@@ -15,12 +15,14 @@ class RogueBattleMapGridEffectTabItem extends GridProxyAbstract_1.GridProxyAbstr
         ]
     }
     OnStart() {
-        this.GetItem(1)?.SetUIActive(!1)
+        this.GetItem(1)
+            ?.SetUIActive(!1)
     }
     Refresh(t, e, i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.TagKey);
         var r = t.IsRatio ? `+${t.Count}%` : "+" + t.Count;
-        this.GetText(2)?.SetText(r), this.SetTextureByPath(t.Icon, this.GetTexture(0))
+        this.GetText(2)
+            ?.SetText(r), this.SetTextureByPath(t.Icon, this.GetTexture(0))
     }
 }
 exports.RogueBattleMapGridEffectTabItem = RogueBattleMapGridEffectTabItem;

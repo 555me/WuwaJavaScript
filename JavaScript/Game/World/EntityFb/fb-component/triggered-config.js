@@ -13,14 +13,17 @@ class TriggeredConfig {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsTriggeredConfig(i, t) {
-        return (t || new TriggeredConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new TriggeredConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsTriggeredConfig(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TriggeredConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TriggeredConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     condition(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? (i || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (i || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     maxTriggerTimes() {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -28,7 +31,8 @@ class TriggeredConfig {
     }
     actions(i, t) {
         var r = this.bb.__offset(this.bb_pos, 8);
-        return r ? (t || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * i), this.bb) : void 0
+        return r ? (t || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * i), this.bb) : void 0
     }
     actionsLength() {
         var i = this.bb.__offset(this.bb_pos, 8);
@@ -65,7 +69,9 @@ class TriggeredConfig {
         return i.endObject()
     }
     static createTriggeredConfig(i, t, r, e, s) {
-        return TriggeredConfig.startTriggeredConfig(i), TriggeredConfig.addCondition(i, t), TriggeredConfig.addMaxTriggerTimes(i, r), TriggeredConfig.addActions(i, e), TriggeredConfig.addOnlineDisableTip(i, s), TriggeredConfig.endTriggeredConfig(i)
+        return TriggeredConfig.startTriggeredConfig(i), TriggeredConfig.addCondition(i, t), TriggeredConfig
+            .addMaxTriggerTimes(i, r), TriggeredConfig.addActions(i, e), TriggeredConfig.addOnlineDisableTip(i, s),
+            TriggeredConfig.endTriggeredConfig(i)
     }
 }
 exports.TriggeredConfig = TriggeredConfig;

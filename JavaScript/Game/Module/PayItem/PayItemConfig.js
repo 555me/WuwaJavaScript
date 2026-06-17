@@ -18,11 +18,14 @@ class PayItemConfig extends ConfigBase_1.ConfigBase {
         return PayItemAll_1.configPayItemAll.GetConfigList()
     }
     GetProductIdByPayId(e) {
-        return PayById_1.configPayById.GetConfig(e).ProductId
+        return PayById_1.configPayById.GetConfig(e)
+            .ProductId
     }
     GetProductIdByPayItemId(e) {
-        e = PayItemById_1.configPayItemById.GetConfig(e)?.PayId;
-        if (e) return PayById_1.configPayById.GetConfig(e)?.ProductId
+        e = PayItemById_1.configPayItemById.GetConfig(e)
+            ?.PayId;
+        if (e) return PayById_1.configPayById.GetConfig(e)
+            ?.ProductId
     }
     GetPayConf(e) {
         var r = ModelManager_1.ModelManager.LoginServerModel.GetCurrentSelectPayServerName();
@@ -38,14 +41,17 @@ class PayItemConfig extends ConfigBase_1.ConfigBase {
         return PayByRegion_1.configPayByRegion.GetConfigList(e)
     }
     GetPayShowCurrency() {
-        return ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? this.GetGlobalCurrencyChar() : this.GetMainlandCurrencyChar()
+        return ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? this
+            .GetGlobalCurrencyChar() : this.GetMainlandCurrencyChar()
     }
     GetPayShow(e) {
         var r, a = ModelManager_1.ModelManager.KuroSdkModel?.GetQueryProductShowPrice(e.toString());
-        return a || (a = new StringBuilder_1.StringBuilder, r = this.GetPayShowCurrency(), a.Append(r), r = ModelManager_1.ModelManager.RechargeModel.GetPayIdAmount(e), a.Append(r), a.ToString())
+        return a || (a = new StringBuilder_1.StringBuilder, r = this.GetPayShowCurrency(), a.Append(r), r =
+            ModelManager_1.ModelManager.RechargeModel.GetPayIdAmount(e), a.Append(r), a.ToString())
     }
     GetPayIdByPayItemId(e) {
-        return PayItemById_1.configPayItemById.GetConfig(e)?.PayId
+        return PayItemById_1.configPayItemById.GetConfig(e)
+            ?.PayId
     }
     GetPayItem(e) {
         return PayItemById_1.configPayItemById.GetConfig(e)

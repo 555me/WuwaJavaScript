@@ -50,7 +50,8 @@ class GridItem extends GridProxyAbstract_1.GridProxyAbstract {
         var t = -1 === e,
             e = 0 < e,
             i = this.GetSprite(0);
-        i.SetUIActive(!t), this.GetSprite(1).SetUIActive(t), i.SetChangeColor(e, i.changeColor)
+        i.SetUIActive(!t), this.GetSprite(1)
+            .SetUIActive(t), i.SetChangeColor(e, i.changeColor)
     }
 }
 //# sourceMappingURL=FishingCabinItem.js.map

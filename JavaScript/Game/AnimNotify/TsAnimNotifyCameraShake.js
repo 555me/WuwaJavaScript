@@ -18,7 +18,17 @@ class TsAnimNotifyCameraShake extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, r) {
         var a = e.GetOwner();
-        return (a instanceof TsBaseCharacter_1.default || a instanceof TsBaseVehicle_1.default) && !!(a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(a.EntityId))?.Valid && !(!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(a) || !CameraUtility_1.CameraUtility.CheckCameraShakeCondition(a) || 0 !== ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraMode || !ControllerHolder_1.ControllerHolder.CameraController.GetMainPlayerCameraManager()?.IsValid() || (this.bForSelf ? ControllerHolder_1.ControllerHolder.CameraController.PlayCameraShake(this.震动配置, ControllerHolder_1.ControllerHolder.CameraController.MainModel.ShakeModify, 0, void 0, !0) : ControllerHolder_1.ControllerHolder.CameraController.PlayWorldCameraShake(this.震动配置, e?.GetOwner()?.D_K2_GetActorLocation(), this.Radius, this.Radius, 1, !0), 0))
+        return (a instanceof TsBaseCharacter_1.default || a instanceof TsBaseVehicle_1.default) && !!(a =
+                ModelManager_1.ModelManager.CreatureModel.GetEntityById(a.EntityId))
+            ?.Valid && !(!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(a) || !
+                CameraUtility_1.CameraUtility.CheckCameraShakeCondition(a) || 0 !== ControllerHolder_1
+                .ControllerHolder.CameraController.MainModel.CameraMode || !ControllerHolder_1.ControllerHolder
+                .CameraController.GetMainPlayerCameraManager()
+                ?.IsValid() || (this.bForSelf ? ControllerHolder_1.ControllerHolder.CameraController
+                    .PlayCameraShake(this.震动配置, ControllerHolder_1.ControllerHolder.CameraController.MainModel
+                        .ShakeModify, 0, void 0, !0) : ControllerHolder_1.ControllerHolder.CameraController
+                    .PlayWorldCameraShake(this.震动配置, e?.GetOwner()
+                        ?.D_K2_GetActorLocation(), this.Radius, this.Radius, 1, !0), 0))
     }
     GetNotifyName() {
         return "相机震屏"

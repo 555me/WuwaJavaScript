@@ -15,10 +15,15 @@ class RogueBattleRoleStarItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetSprite(0).SetUIActive(!0)
+        this.GetSprite(0)
+            .SetUIActive(!0)
     }
     Refresh(t, e, r) {
-        this.GetSprite(1).SetUIActive(1 === t), this.GetSprite(2).SetUIActive(2 === t), this.GetItem(3).SetUIActive(1 === t), this.GetItem(4).SetUIActive(2 === t)
+        this.GetSprite(1)
+            .SetUIActive(1 === t), this.GetSprite(2)
+            .SetUIActive(2 === t), this.GetItem(3)
+            .SetUIActive(1 === t), this.GetItem(4)
+            .SetUIActive(2 === t)
     }
 }
 exports.RogueBattleRoleStarItem = RogueBattleRoleStarItem;

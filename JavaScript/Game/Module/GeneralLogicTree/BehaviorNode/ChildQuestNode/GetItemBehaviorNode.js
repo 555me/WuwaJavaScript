@@ -10,7 +10,8 @@ class GetItemBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.GetItem && (this.KXt = e.Condition.Items.length, this.TrackTextRuleInner = 1, !0)
+        return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.GetItem && (this.KXt = e
+            .Condition.Items.length, this.TrackTextRuleInner = 1, !0)
     }
     OnUpdateProgress(e) {
         return this.xXt = e.CEs, !0

@@ -9,7 +9,8 @@ class PersonalCardTabView extends UiTabViewBase_1.UiTabViewBase {
         super(...arguments), this.z5i = void 0
     }
     OnStart() {
-        this.z5i || (this.z5i = new PersonalCardComponent_1.PersonalCardComponent(this.RootItem, !0, this.ExtraParams))
+        this.z5i || (this.z5i = new PersonalCardComponent_1.PersonalCardComponent(this.RootItem, !0, this
+            .ExtraParams))
     }
     OnBeforeDestroy() {
         this.z5i && (this.z5i.Destroy(), this.z5i = void 0)

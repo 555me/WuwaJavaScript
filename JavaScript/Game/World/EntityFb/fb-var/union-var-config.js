@@ -65,7 +65,11 @@ function unionListToUnionVarConfig(e, a, u) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.BooleanValue = 1] = "BooleanValue", e[e.IntValue = 2] = "IntValue", e[e.StringValue = 3] = "StringValue", e[e.FloatValue = 4] = "FloatValue", e[e.EntityValue = 5] = "EntityValue", e[e.QuestValue = 6] = "QuestValue", e[e.QuestStateValue = 7] = "QuestStateValue", e[e.TransformValue = 8] = "TransformValue", e[e.PrefabValue = 9] = "PrefabValue"
-}(UnionVarConfig = exports.UnionVarConfig || (exports.UnionVarConfig = {})), exports.unionToUnionVarConfig = unionToUnionVarConfig, exports.unionListToUnionVarConfig = unionListToUnionVarConfig;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.BooleanValue = 1] = "BooleanValue", e[e.IntValue = 2] = "IntValue", e[e.StringValue =
+        3] = "StringValue", e[e.FloatValue = 4] = "FloatValue", e[e.EntityValue = 5] = "EntityValue", e[e.QuestValue =
+            6] = "QuestValue", e[e.QuestStateValue = 7] = "QuestStateValue", e[e.TransformValue = 8] = "TransformValue",
+        e[e.PrefabValue = 9] = "PrefabValue"
+}(UnionVarConfig = exports.UnionVarConfig || (exports.UnionVarConfig = {})), exports.unionToUnionVarConfig =
+    unionToUnionVarConfig, exports.unionListToUnionVarConfig = unionListToUnionVarConfig;
 //# sourceMappingURL=union-var-config.js.map

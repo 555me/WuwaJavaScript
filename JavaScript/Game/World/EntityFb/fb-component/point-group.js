@@ -13,10 +13,12 @@ class PointGroup {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsPointGroup(t, i) {
-        return (i || new PointGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PointGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPointGroup(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PointGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PointGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     groupConfigType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +30,8 @@ class PointGroup {
     }
     points(t, i) {
         var o = this.bb.__offset(this.bb_pos, 8);
-        return o ? (i || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     pointsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -58,7 +61,8 @@ class PointGroup {
         return t.endObject()
     }
     static createPointGroup(t, i, o, r) {
-        return PointGroup.startPointGroup(t), PointGroup.addGroupConfigType(t, i), PointGroup.addGroupConfig(t, o), PointGroup.addPoints(t, r), PointGroup.endPointGroup(t)
+        return PointGroup.startPointGroup(t), PointGroup.addGroupConfigType(t, i), PointGroup.addGroupConfig(t, o),
+            PointGroup.addPoints(t, r), PointGroup.endPointGroup(t)
     }
 }
 exports.PointGroup = PointGroup;

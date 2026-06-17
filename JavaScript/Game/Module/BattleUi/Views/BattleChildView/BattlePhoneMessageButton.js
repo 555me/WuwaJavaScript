@@ -10,12 +10,16 @@ class BattlePhoneMessageButton extends BattleEntranceButton_1.BattleEntranceButt
         super(...arguments), this.Vug = void 0
     }
     OnRegisterComponent() {
-        super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, UE.UISprite], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UITexture], [6, UE.UIItem], [7, UE.UINiagara])
+        super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, UE.UISprite], [3, UE.UITexture], [4,
+            UE.UIItem
+        ], [5, UE.UITexture], [6, UE.UIItem], [7, UE.UINiagara])
     }
     OnStart() {
-        super.OnStart(), this.Vug = new PhoneMessageButtonHelper_1.PhoneMessageButtonHelper(this.RootItem, this.RootActor, this.GetItem(1), this.GetSprite(2), this.GetItem(4), this.GetTexture(5), this.GetItem(6), this.GetUiNiagara(7), (e, t) => {
-            this.SetTextureByPath(e, t)
-        }), this.Vug.Init()
+        super.OnStart(), this.Vug = new PhoneMessageButtonHelper_1.PhoneMessageButtonHelper(this.RootItem, this
+            .RootActor, this.GetItem(1), this.GetSprite(2), this.GetItem(4), this.GetTexture(5), this
+            .GetItem(6), this.GetUiNiagara(7), (e, t) => {
+                this.SetTextureByPath(e, t)
+            }), this.Vug.Init()
     }
     Initialize(e) {
         super.Initialize(e)

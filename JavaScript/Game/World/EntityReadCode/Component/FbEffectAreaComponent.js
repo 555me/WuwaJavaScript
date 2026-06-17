@@ -15,7 +15,10 @@ class FbEffectAreaComponent {
     }
     get Config() {
         var e, t;
-        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), t = UnionEffectAreaConfigHelper_1.UnionEffectAreaConfigHelper.GetUnionEffectAreaConfigObject(e)) && (this.TAe = UnionEffectAreaConfigHelper_1.UnionEffectAreaConfigHelper.ReadUnionEffectAreaConfig(e, this.FbDataInternal.config(t))), this.TAe
+        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), t = UnionEffectAreaConfigHelper_1
+            .UnionEffectAreaConfigHelper.GetUnionEffectAreaConfigObject(e)) && (this.TAe =
+            UnionEffectAreaConfigHelper_1.UnionEffectAreaConfigHelper.ReadUnionEffectAreaConfig(e, this
+                .FbDataInternal.config(t))), this.TAe
     }
 }
 exports.FbEffectAreaComponent = FbEffectAreaComponent;

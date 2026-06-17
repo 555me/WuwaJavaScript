@@ -17,9 +17,10 @@ const UE = require("ue"),
     HonamiStoryUtil_1 = require("../../HonamiStoryUtil");
 class HonamiStoryQuestPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Ofm = void 0, this.Gfm = void 0, this.Ffm = () => new HonamiStoryQuestItem, this.Nfm = () => {
-            UiManager_1.UiManager.OpenView("HonamiStoryQuestView")
-        }
+        super(...arguments), this.Ofm = void 0, this.Gfm = void 0, this.Ffm = () => new HonamiStoryQuestItem,
+            this.Nfm = () => {
+                UiManager_1.UiManager.OpenView("HonamiStoryQuestView")
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,14 +37,21 @@ class HonamiStoryQuestPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.Ofm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.Ffm), this.Gfm = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6), this.Ffm)
+        await super.OnBeforeStartAsync(), this.Ofm = new GenericScrollViewNew_1.GenericScrollViewNew(this
+            .GetScrollViewWithScrollbar(3), this.Ffm), this.Gfm = new GenericLayout_1.GenericLayout(this
+            .GetVerticalLayout(6), this.Ffm)
     }
     Refresh(e = !0) {
         var i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInActivityQuest(),
             t = ModelManager_1.ModelManager.HonamiStoryModel.GetQuestDataListByQuestType(1),
-            i = (i && 0 < t.length && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t[0].GetNameKey()), this.Ofm?.RefreshByData(t)), this.GetItem(0).SetUIActive(i && 0 < t.length), ModelManager_1.ModelManager.FunctionModel?.IsOpen(10113) ?? !1);
+            i = (i && 0 < t.length && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t[0].GetNameKey()),
+                    this.Ofm?.RefreshByData(t)), this.GetItem(0)
+                .SetUIActive(i && 0 < t.length), ModelManager_1.ModelManager.FunctionModel?.IsOpen(10113) ?? !1
+                );
         let r = e && i;
-        r && (0 === (t = ModelManager_1.ModelManager.HonamiStoryModel.GetQuestDataListByQuestType(2)).length ? r = !1 : this.Gfm?.RefreshByData(t)), this.GetItem(5).SetUIActive(r)
+        r && (0 === (t = ModelManager_1.ModelManager.HonamiStoryModel.GetQuestDataListByQuestType(2))
+                .length ? r = !1 : this.Gfm?.RefreshByData(t)), this.GetItem(5)
+            .SetUIActive(r)
     }
 }
 exports.HonamiStoryQuestPanel = HonamiStoryQuestPanel;
@@ -60,14 +68,19 @@ class HonamiStoryQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
             n = this.GetText(0);
         if (1 === r) {
             n?.SetRichText(!0);
-            r = i.GetTreeShowData()?.MainStepInfo;
+            r = i.GetTreeShowData()
+                ?.MainStepInfo;
             let e = "";
-            r && (e = PublicUtil_1.PublicUtil.GetConfigTextByKey(r.TidTitle)), n?.SetText(StringUtils_1.StringUtils.Format(HonamiStoryDefine_1.RICHTXT_QUEST, e))
+            r && (e = PublicUtil_1.PublicUtil.GetConfigTextByKey(r.TidTitle)), n?.SetText(StringUtils_1
+                .StringUtils.Format(HonamiStoryDefine_1.RICHTXT_QUEST, e))
         } else {
             r = i.Config, i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.GetNameKey());
-            1 !== r.TaskType ? (n?.SetRichText(!1), n?.SetText(i)) : (n?.SetRichText(!0), n?.SetText(StringUtils_1.StringUtils.Format(HonamiStoryDefine_1.RICHTXT_QUEST, i)))
+            1 !== r.TaskType ? (n?.SetRichText(!1), n?.SetText(i)) : (n?.SetRichText(!0), n?.SetText(
+                StringUtils_1.StringUtils.Format(HonamiStoryDefine_1.RICHTXT_QUEST, i)))
         }
-        this.GetSprite(2).SetUIActive(!1), this.GetSprite(1).SetUIActive(!0)
+        this.GetSprite(2)
+            .SetUIActive(!1), this.GetSprite(1)
+            .SetUIActive(!0)
     }
 }
 //# sourceMappingURL=HonamiStoryQuestPanel.js.map

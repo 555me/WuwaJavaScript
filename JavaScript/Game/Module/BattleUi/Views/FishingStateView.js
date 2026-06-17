@@ -23,18 +23,22 @@ class FishingStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
         ]
     }
     OnStart() {
-        this.InitChildType(46), this.GetItem(1).SetUIActive(!1);
+        this.InitChildType(46), this.GetItem(1)
+            .SetUIActive(!1);
         var t = ModelManager_1.ModelManager.FishingModel.GetShipData();
-        this.osn = t.GetEntityHandle()?.Entity?.GetComponent(186), this.Ore(), this.bNe()
+        this.osn = t.GetEntityHandle()
+            ?.Entity?.GetComponent(186), this.Ore(), this.bNe()
     }
     Reset() {
         this.kre(), this.osn = void 0, super.Reset()
     }
     Ore() {
-        this.osn && (this.osn.AddListener(EAttributeId.Proto_Life, this.hXe), this.osn.AddListener(EAttributeId.l5n, this.hXe))
+        this.osn && (this.osn.AddListener(EAttributeId.Proto_Life, this.hXe), this.osn.AddListener(EAttributeId
+            .l5n, this.hXe))
     }
     kre() {
-        this.osn && (this.osn.RemoveListener(EAttributeId.Proto_Life, this.hXe), this.osn.RemoveListener(EAttributeId.l5n, this.hXe))
+        this.osn && (this.osn.RemoveListener(EAttributeId.Proto_Life, this.hXe), this.osn.RemoveListener(
+            EAttributeId.l5n, this.hXe))
     }
     bNe() {
         if (this.osn) {
@@ -42,7 +46,8 @@ class FishingStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
                 e = this.osn?.GetCurrentValue(EAttributeId.Proto_Life) ?? 0;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "捕鱼船血量变化", ["curHp", e], ["maxHp", i]);
             for (let t = this.x5e.length; t < i; t++) this.qF_();
-            for (let t = 0; t < this.x5e.length; t++) t < i ? (this.x5e[t].SetUiActive(!0), this.x5e[t].SetHpVisible(t < e)) : this.x5e[t].SetUiActive(!1)
+            for (let t = 0; t < this.x5e.length; t++) t < i ? (this.x5e[t].SetUiActive(!0), this.x5e[t]
+                .SetHpVisible(t < e)) : this.x5e[t].SetUiActive(!1)
         }
     }
     qF_() {

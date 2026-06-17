@@ -11,7 +11,8 @@ class SlidingBlocksNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && (e = e.Condition).Type === IQuest_1.EChildQuest.FinishTetris && (this.Lo = e, !0)
+        return !!super.OnCreate(e) && (e = e.Condition)
+            .Type === IQuest_1.EChildQuest.FinishTetris && (this.Lo = e, !0)
     }
     OnNodeActive() {
         super.OnNodeActive(), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(24, 3)
@@ -26,7 +27,8 @@ class SlidingBlocksNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
         ControllerHolder_1.ControllerHolder.SlidingBlocksController.DestroyGameplay()
     }
     async iRC() {
-        await ControllerHolder_1.ControllerHolder.SlidingBlocksController.StartGame(this.Lo, this.Context) || ControllerHolder_1.ControllerHolder.SlidingBlocksController.SendGameEnd(1)
+        await ControllerHolder_1.ControllerHolder.SlidingBlocksController.StartGame(this.Lo, this.Context) ||
+            ControllerHolder_1.ControllerHolder.SlidingBlocksController.SendGameEnd(1)
     }
 }
 exports.SlidingBlocksNode = SlidingBlocksNode;

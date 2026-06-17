@@ -13,10 +13,12 @@ class LevelPrefabPerformComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsLevelPrefabPerformComponent(t, e) {
-        return (e || new LevelPrefabPerformComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new LevelPrefabPerformComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLevelPrefabPerformComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LevelPrefabPerformComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LevelPrefabPerformComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class LevelPrefabPerformComponent {
     }
     towardEntity(t, e) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (e || new toward_entity_config_js_1.TowardEntityConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new toward_entity_config_js_1.TowardEntityConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     towardEntityLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -32,7 +35,8 @@ class LevelPrefabPerformComponent {
     }
     prefabParams(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (t || new level_prefab_params_config_js_1.LevelPrefabParamsConfig).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new level_prefab_params_config_js_1.LevelPrefabParamsConfig)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startLevelPrefabPerformComponent(t) {
         t.startObject(3)

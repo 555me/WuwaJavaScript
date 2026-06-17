@@ -16,7 +16,8 @@ const UE = require("ue"),
 class ActivityRunSuccessView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.$Fe = void 0, this.YFe = void 0, this.ButtonMap = void 0, this.JFe = () => {
-            ActivityRunController_1.ActivityRunController.RequestTransToParkourChallenge(this.YFe.CurrentChallengeId)
+            ActivityRunController_1.ActivityRunController.RequestTransToParkourChallenge(this.YFe
+                .CurrentChallengeId)
         }, this.zFe = () => {
             this.CloseMe()
         }
@@ -40,12 +41,14 @@ class ActivityRunSuccessView extends UiViewBase_1.UiViewBase {
         this.ButtonMap = new Map, await this.ZFe()
     }
     async ZFe() {
-        this.GetItem(5)?.SetUIActive(!1);
+        this.GetItem(5)
+            ?.SetUIActive(!1);
         var e = this.i3e(this.GetItem(5), 0, this.zFe),
             i = this.i3e(this.GetItem(5), 1, this.JFe),
             e = (await Promise.all([e, i]), this.ButtonMap.get(0)),
             i = this.ButtonMap.get(1);
-        e.SetBtnText("Leave"), e.SetFloatText("InstanceDungeonLeftTimeToAutoLeave", LEAVETIME.toString()), i.SetBtnText("ChallengeAgain")
+        e.SetBtnText("Leave"), e.SetFloatText("InstanceDungeonLeftTimeToAutoLeave", LEAVETIME.toString()), i
+            .SetBtnText("ChallengeAgain")
     }
     async i3e(e, i, t) {
         var s = this.GetItem(5),
@@ -61,32 +64,43 @@ class ActivityRunSuccessView extends UiViewBase_1.UiViewBase {
         this.t3e(), this.l3e(), this._3e(), this.u3e(), this.e3e()
     }
     o3e() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.$Fe) && TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.$Fe = void 0
+        TimerSystem_1.GameplayTimerSystem.Has(this.$Fe) && TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe),
+            this.$Fe = void 0
     }
     e3e() {
         let e = LEAVETIME + 1;
         this.$Fe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            e <= 0 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.zFe()) : this.ButtonMap.get(0).SetFloatText("InstanceDungeonLeftTimeToAutoLeave", (e--).toString())
+            e <= 0 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.zFe()) : this.ButtonMap
+                .get(0)
+                .SetFloatText("InstanceDungeonLeftTimeToAutoLeave", (e--)
+                    .toString())
         }, CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     u3e() {
         var e = TimeUtil_1.TimeUtil.GetTimeString(this.YFe.CurrentTime);
-        this.GetText(10).SetText(e)
+        this.GetText(10)
+            .SetText(e)
     }
     OnBeforeDestroy() {
         this.o3e()
     }
     _3e() {
-        this.GetItem(9).SetUIActive(this.YFe.IfNewRecord)
+        this.GetItem(9)
+            .SetUIActive(this.YFe.IfNewRecord)
     }
     t3e() {
-        this.GetItem(12).SetUIActive(!0), this.GetItem(13).SetUIActive(!0), this.GetText(14).SetUIActive(!1);
+        this.GetItem(12)
+            .SetUIActive(!0), this.GetItem(13)
+            .SetUIActive(!0), this.GetText(14)
+            .SetUIActive(!1);
         var e = this.GetTexture(2),
-            e = (e.SetColor(UE.Color.FromHex(SUCCESS_OUTLINE_COLOR)), this.SetTextureByPath(TARGET_ICON_PATH, e), this.GetText(1));
+            e = (e.SetColor(UE.Color.FromHex(SUCCESS_OUTLINE_COLOR)), this.SetTextureByPath(TARGET_ICON_PATH,
+                e), this.GetText(1));
         e.SetColor(UE.Color.FromHex("FFFFFFFF")), e.ShowTextNew("GenericPromptTypes_3_GeneralText")
     }
     l3e() {
-        this.GetText(8).SetText(this.YFe.CurrentScore.toString())
+        this.GetText(8)
+            .SetText(this.YFe.CurrentScore.toString())
     }
 }
 exports.ActivityRunSuccessView = ActivityRunSuccessView;

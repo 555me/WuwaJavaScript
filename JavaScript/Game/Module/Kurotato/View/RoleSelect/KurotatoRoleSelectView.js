@@ -13,7 +13,8 @@ class KurotatoRoleSelectView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.lqe = void 0, this.Brf = void 0, this.AMo = () => {
             this.CloseMe()
         }, this.dpt = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(KurotatoDefine_1.KUROTATO_ROLE_SELECT_HELPID)
+            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(KurotatoDefine_1
+                .KUROTATO_ROLE_SELECT_HELPID)
         }
     }
     OnRegisterComponent() {
@@ -23,7 +24,11 @@ class KurotatoRoleSelectView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetTitleTextActive(!1), this.lqe.SetTitleIconVisible(!1), this.lqe.SetHelpCallBack(this.dpt), this.lqe.SetCloseCallBack(this.AMo), this.Brf = new KurotatoRoleSelectPanel_1.KurotatoRoleSelectPanel, this.Brf.OpenParam = this.OpenParam, this.Brf.OnCloseView = this.AMo, await this.Brf.CreateThenShowByResourceIdAsync("UiItem_SurvivorSelectRole", this.GetItem(1))
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetTitleTextActive(!1),
+            this.lqe.SetTitleIconVisible(!1), this.lqe.SetHelpCallBack(this.dpt), this.lqe.SetCloseCallBack(this
+                .AMo), this.Brf = new KurotatoRoleSelectPanel_1.KurotatoRoleSelectPanel, this.Brf.OpenParam =
+            this.OpenParam, this.Brf.OnCloseView = this.AMo, await this.Brf.CreateThenShowByResourceIdAsync(
+                "UiItem_SurvivorSelectRole", this.GetItem(1))
     }
 }
 exports.KurotatoRoleSelectView = KurotatoRoleSelectView;

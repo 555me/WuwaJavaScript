@@ -7,13 +7,15 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbClientConditionListener {
     constructor(t) {
-        this.FbDataInternal = t, this.f_h = !1, this.X6o = void 0, this.L_h = !1, this.A_h = void 0, this.XYh = !1, this.YYh = void 0
+        this.FbDataInternal = t, this.f_h = !1, this.X6o = void 0, this.L_h = !1, this.A_h = void 0, this.XYh = !1,
+            this.YYh = void 0
     }
     static Create(t) {
         if (t) return new FbClientConditionListener(t)
     }
     get Condition() {
-        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition())), this.X6o
+        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .condition())), this.X6o
     }
     get Actions() {
         if (!this.L_h) {

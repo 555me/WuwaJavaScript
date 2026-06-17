@@ -24,7 +24,20 @@ class MapVerticalLayoutItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, i, s) {
-        (this.Pe = t).LeftText ? this.GetText(0).SetText(t.LeftText) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.LeftTextId), t.RightText ? (this.GetText(1).SetUIActive(!0), this.GetText(1).SetText(t.RightText)) : t.RightTextId ? (this.GetText(1).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.RightTextId)) : this.GetText(1).SetUIActive(!1), this.GetButton(2).RootUIComp.SetUIActive(t.ShowBtnHelp), this.GetTexture(3).SetUIActive(t.ShowIcon), this.GetSprite(4).SetUIActive(t.ShowSprite), this.GetSprite(5).SetUIActive(t.ShowScaleIcon ?? !1), t.ShowScaleIcon && this.SetSpriteByPath(t.ScaleIconPath, this.GetSprite(5), !0)
+        (this.Pe = t)
+        .LeftText ? this.GetText(0)
+            .SetText(t.LeftText) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.LeftTextId), t
+            .RightText ? (this.GetText(1)
+                .SetUIActive(!0), this.GetText(1)
+                .SetText(t.RightText)) : t.RightTextId ? (this.GetText(1)
+                .SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.RightTextId)) : this
+            .GetText(1)
+            .SetUIActive(!1), this.GetButton(2)
+            .RootUIComp.SetUIActive(t.ShowBtnHelp), this.GetTexture(3)
+            .SetUIActive(t.ShowIcon), this.GetSprite(4)
+            .SetUIActive(t.ShowSprite), this.GetSprite(5)
+            .SetUIActive(t.ShowScaleIcon ?? !1), t.ShowScaleIcon && this.SetSpriteByPath(t.ScaleIconPath, this
+                .GetSprite(5), !0)
     }
 }
 exports.MapVerticalLayoutItem = MapVerticalLayoutItem;

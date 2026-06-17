@@ -30,22 +30,27 @@ class TrackMoonEntrust {
         return this.jumpparam()
     }
     get CapacityMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.capacitymapLength(), this.capacitymapKey, this.capacitymapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.capacitymapLength(), this.capacitymapKey, this
+            .capacitymapValue, this)
     }
     capacitymapKey(t) {
-        return this.capacitymap(t)?.key()
+        return this.capacitymap(t)
+            ?.key()
     }
     capacitymapValue(t) {
-        return this.capacitymap(t)?.value()
+        return this.capacitymap(t)
+            ?.value()
     }
     get Consume() {
         return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(), this.consumeKey, this.consumeValue, this)
     }
     consumeKey(t) {
-        return this.consume(t)?.key()
+        return this.consume(t)
+            ?.key()
     }
     consumeValue(t) {
-        return this.consume(t)?.value()
+        return this.consume(t)
+            ?.value()
     }
     get Star() {
         return this.star()
@@ -54,19 +59,23 @@ class TrackMoonEntrust {
         return this.entrusttype()
     }
     get IdeaSuccRatio() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.ideasuccratioLength(), this.ideasuccratioKey, this.ideasuccratioValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.ideasuccratioLength(), this.ideasuccratioKey, this
+            .ideasuccratioValue, this)
     }
     ideasuccratioKey(t) {
-        return this.ideasuccratio(t)?.key()
+        return this.ideasuccratio(t)
+            ?.key()
     }
     ideasuccratioValue(t) {
-        return this.ideasuccratio(t)?.value()
+        return this.ideasuccratio(t)
+            ?.value()
     }
     get IdeaSuccMul() {
         return GameUtils_1.GameUtils.ConvertToArray(this.ideasuccmulLength(), this.ideasuccmul, this)
     }
     get AttributionSuccRatio() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.attributionsuccratioLength(), this.attributionsuccratio, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.attributionsuccratioLength(), this.attributionsuccratio,
+            this)
     }
     get AttributeMaxValue() {
         return this.attributemaxvalue()
@@ -78,7 +87,8 @@ class TrackMoonEntrust {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsTrackMoonEntrust(t, i) {
-        return (i || new TrackMoonEntrust).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TrackMoonEntrust)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -87,12 +97,14 @@ class TrackMoonEntrust {
     title(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     content(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     unlockcondition() {
         var t = this.J7.__offset(this.z7, 10);
@@ -115,7 +127,8 @@ class TrackMoonEntrust {
     }
     capacitymap(t, i) {
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     capacitymapLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -126,7 +139,8 @@ class TrackMoonEntrust {
     }
     consume(t, i) {
         var s = this.J7.__offset(this.z7, 20);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     consumeLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -145,7 +159,8 @@ class TrackMoonEntrust {
     }
     ideasuccratio(t, i) {
         var s = this.J7.__offset(this.z7, 26);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     ideasuccratioLength() {
         var t = this.J7.__offset(this.z7, 26);
@@ -164,7 +179,9 @@ class TrackMoonEntrust {
     }
     ideasuccmulArray() {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetAttributionsuccratioAt(t) {
         return this.attributionsuccratio(t)
@@ -179,7 +196,9 @@ class TrackMoonEntrust {
     }
     attributionsuccratioArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     attributemaxvalue() {
         var t = this.J7.__offset(this.z7, 32);

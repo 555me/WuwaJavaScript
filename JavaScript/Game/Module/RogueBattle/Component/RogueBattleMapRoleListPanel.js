@@ -23,10 +23,15 @@ class RogueBattleMapRoleLayoutItem extends GridProxyAbstract_1.GridProxyAbstract
             return 1 !== i || this.Uy1 !== e.ConfigId
         }, this.Dy1 = e => {
             var t = this.Uy1;
-            this.Uy1 = this.Vlo.includes(e) ? e : void 0, void 0 !== t && this.tFe.GetSelectedProxy()?.SetSelected(!1), this.Uy1 && (this.tFe.SelectGridProxy(this.Vlo.indexOf(e)), this.tFe.GetSelectedProxy()?.SetSelected(!0), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), RoleController_1.RoleController.OnSelectedRoleChangeByConfig(e, t.SkinId))
+            this.Uy1 = this.Vlo.includes(e) ? e : void 0, void 0 !== t && this.tFe.GetSelectedProxy()
+                ?.SetSelected(!1), this.Uy1 && (this.tFe.SelectGridProxy(this.Vlo.indexOf(e)), this.tFe
+                    .GetSelectedProxy()
+                    ?.SetSelected(!0), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e),
+                    RoleController_1.RoleController.OnSelectedRoleChangeByConfig(e, t.SkinId))
         }, this.GB1 = () => {
             var e;
-            this.Uy1 && (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.Uy1), RoleController_1.RoleController.OnSelectedRoleChangeByConfig(this.Uy1, e.SkinId))
+            this.Uy1 && (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.Uy1),
+                RoleController_1.RoleController.OnSelectedRoleChangeByConfig(this.Uy1, e.SkinId))
         }
     }
     OnRegisterComponent() {
@@ -38,10 +43,13 @@ class RogueBattleMapRoleLayoutItem extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     OnStart() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResMapSummaryTeamUpdate, this.Dy1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResMapSummaryTeamShowAgain, this.GB1), this.tFe = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.uyi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResMapSummaryTeamUpdate, this.Dy1),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResMapSummaryTeamShowAgain, this.GB1),
+            this.tFe = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.uyi)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResMapSummaryTeamUpdate, this.Dy1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResMapSummaryTeamShowAgain, this.GB1)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResMapSummaryTeamUpdate, this.Dy1),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResMapSummaryTeamShowAgain, this.GB1)
     }
     Refresh(e, t, i) {
         this.Vlo = e;
@@ -78,7 +86,9 @@ class RogueBattleMapRoleListPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.I2i), this.GetItem(2)?.SetUIActive(!1)
+        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this
+            .I2i), this.GetItem(2)
+            ?.SetUIActive(!1)
     }
     BindEvent() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RogueResMapSummaryTeamUpdate, this.GIl)
@@ -96,11 +106,18 @@ class RogueBattleMapRoleListPanel extends UiPanelBase_1.UiPanelBase {
             o = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTrailRole(s, 1);
         for (const h of e) {
             var a, l = h.RoleId;
-            ModelManager_1.ModelManager.RogueBattleModel.IsRoleGot(l) ? i.push(l) : ModelManager_1.ModelManager.RogueBattleModel.IsRoleGot(h.TrialRoleId) ? i.push(h.TrialRoleId) : (a = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(h.TrialRoleId), ModelManager_1.ModelManager.RoleModel.IsMainRole(a) || (n.includes(h.TrialRoleId) || o.includes(h.TrialRoleId) ? r.push(h.TrialRoleId) : r.push(l)))
+            ModelManager_1.ModelManager.RogueBattleModel.IsRoleGot(l) ? i.push(l) : ModelManager_1.ModelManager
+                .RogueBattleModel.IsRoleGot(h.TrialRoleId) ? i.push(h.TrialRoleId) : (a = ConfigManager_1
+                    .ConfigManager.RoleConfig.GetBaseRoleId(h.TrialRoleId), ModelManager_1.ModelManager
+                    .RoleModel.IsMainRole(a) || (n.includes(h.TrialRoleId) || o.includes(h.TrialRoleId) ? r
+                        .push(h.TrialRoleId) : r.push(l)))
         }
-        0 < i.length && (this.By1 = 0 !== this.By1 ? this.By1 : i[0], t.push(i)), ModelManager_1.ModelManager.RogueBattleModel.SummaryRoleList = i, 0 < r.length && (this.By1 = 0 !== this.By1 ? this.By1 : r[0], t.push(r)), this.xqe.RefreshByData(t, () => {
-            this.By1 && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResMapSummaryTeamUpdate, this.By1)
-        })
+        0 < i.length && (this.By1 = 0 !== this.By1 ? this.By1 : i[0], t.push(i)), ModelManager_1.ModelManager
+            .RogueBattleModel.SummaryRoleList = i, 0 < r.length && (this.By1 = 0 !== this.By1 ? this.By1 : r[0],
+                t.push(r)), this.xqe.RefreshByData(t, () => {
+                this.By1 && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .RogueResMapSummaryTeamUpdate, this.By1)
+            })
     }
     OnBeforeDestroy() {
         this.xqe = void 0

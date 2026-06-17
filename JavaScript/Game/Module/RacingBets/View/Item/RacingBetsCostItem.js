@@ -15,7 +15,8 @@ class RacingBetsCostItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshUi(e, s) {
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
-        this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(2)), this.GetText(1).SetText(s.toString())
+        this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(2)), this.GetText(1)
+            .SetText(s.toString())
     }
 }
 exports.RacingBetsCostItem = RacingBetsCostItem;

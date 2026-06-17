@@ -12,7 +12,8 @@ class FishingHpItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetHpVisible(e) {
-        this.GetSprite(0)?.SetUIActive(e)
+        this.GetSprite(0)
+            ?.SetUIActive(e)
     }
 }
 exports.FishingHpItem = FishingHpItem;

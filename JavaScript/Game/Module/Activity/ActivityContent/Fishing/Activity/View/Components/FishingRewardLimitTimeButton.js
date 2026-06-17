@@ -13,7 +13,9 @@ class FishingRewardLimitTimeButton extends UiPanelBase_1.UiPanelBase {
     constructor(i) {
         super(), this.Data = i, this.Ntl = !1, this.Ftl = "{0}", this.TTn = void 0, this.Vtl = () => {
             var i = this.Data.GetLimitTimeEndTime();
-            i - TimeUtil_1.TimeUtil.GetServerTime() <= 0 ? this.RefreshActive() : (i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i, this.Ftl), this.GetText(1).SetText(i))
+            i - TimeUtil_1.TimeUtil.GetServerTime() <= 0 ? this.RefreshActive() : (i = ModelManager_1
+                .ModelManager.ActivityModel.GetRemainTimeText(i, this.Ftl), this.GetText(1)
+                .SetText(i))
         }, this.UFe = () => {
             this.Ntl && UiManager_1.UiManager.OpenView("FishingTimeLimitView")
         }
@@ -31,13 +33,16 @@ class FishingRewardLimitTimeButton extends UiPanelBase_1.UiPanelBase {
         this.jm()
     }
     RefreshActive() {
-        this.Ntl = this.Data.IsLimitTimeRewardOn(), this.SetActive(this.Ntl), this.Ntl ? (this.Vtl(), this.BNe(), this.P3e()) : this.jm()
+        this.Ntl = this.Data.IsLimitTimeRewardOn(), this.SetActive(this.Ntl), this.Ntl ? (this.Vtl(), this
+        .BNe(), this.P3e()) : this.jm()
     }
     BNe() {
-        this.GetItem(2).SetUIActive(this.Data.GetTimeLimitRedDotState())
+        this.GetItem(2)
+            .SetUIActive(this.Data.GetTimeLimitRedDotState())
     }
     P3e() {
-        this.jm(), this.TTn = TimerSystem_1.GameplayTimerSystem.Forever(this.Vtl, CHECKGAP, void 0, void 0, void 0, !1)
+        this.jm(), this.TTn = TimerSystem_1.GameplayTimerSystem.Forever(this.Vtl, CHECKGAP, void 0, void 0,
+            void 0, !1)
     }
     jm() {
         void 0 !== this.TTn && (TimerSystem_1.GameplayTimerSystem.Remove(this.TTn), this.TTn = void 0)

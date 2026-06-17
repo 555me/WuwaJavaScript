@@ -23,13 +23,17 @@ class AntiCheatModel extends ModelBase_1.ModelBase {
     }
     OnInit() {
         var e = UE.KuroLauncherLibrary.GetAppVersion();
-        return this.Qre = LocalStorage_1.LocalStorage.GetDeviceSaved(LocalStorageDefine_1.ELocalStorageDeviceKey.PatchVersion, e), this.qje = UE.KismetSystemLibrary.GetGameBundleId(), !0
+        return this.Qre = LocalStorage_1.LocalStorage.GetDeviceSaved(LocalStorageDefine_1.ELocalStorageDeviceKey
+            .PatchVersion, e), this.qje = UE.KismetSystemLibrary.GetGameBundleId(), !0
     }
     static GetBundleData() {
         var e = new AntiCheatData_1.AntiCheatBundleData;
         e.event_id = BUNDLE_DATA_EVENT_ID;
         let t = ModelManager_1.ModelManager.LoginModel.GetAccount();
-        return ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (t = ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig().Uid), e.unique_id = t, e.s_bundle_id = ModelManager_1.ModelManager.AntiCheatModel.GetBundleId(), e.s_version = ModelManager_1.ModelManager.AntiCheatModel.GetVersion(), e
+        return ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (t = ModelManager_1
+                .ModelManager.LoginModel.GetSdkLoginConfig()
+                .Uid), e.unique_id = t, e.s_bundle_id = ModelManager_1.ModelManager.AntiCheatModel
+        .GetBundleId(), e.s_version = ModelManager_1.ModelManager.AntiCheatModel.GetVersion(), e
     }
     ResetHeartbeatException() {
         this.Gje = 0
@@ -47,7 +51,9 @@ class AntiCheatModel extends ModelBase_1.ModelBase {
         var e = new AntiCheatData_1.AntiCheatHeartbeatData;
         e.event_id = HEARTBEAT_DATA_EVENT_ID;
         let t = ModelManager_1.ModelManager.LoginModel.GetAccount();
-        return ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (t = ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig().Uid), e.unique_id = t, e.i_exception_count = this.Gje, e
+        return ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (t = ModelManager_1
+            .ModelManager.LoginModel.GetSdkLoginConfig()
+            .Uid), e.unique_id = t, e.i_exception_count = this.Gje, e
     }
 }
 exports.AntiCheatModel = AntiCheatModel;

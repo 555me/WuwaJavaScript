@@ -9,15 +9,19 @@ const Log_1 = require("../../../Core/Common/Log"),
     ExpressionTreeModel_1 = require("./ExpressionTreeModel");
 class CustomVariable {
     constructor(t) {
-        this.CXc = new Map, this.VariableMap = new Map, this.pXc = [], this.CXc = t, this.pXc.length = 0, this.VariableMap.clear()
+        this.CXc = new Map, this.VariableMap = new Map, this.pXc = [], this.CXc = t, this.pXc.length = 0, this
+            .VariableMap.clear()
     }
     static Create(t, i) {
         var s, e, r = new CustomVariable(t);
         for ([s, e] of t) r.vXc(s, e);
-        return 0 < r.pXc.length && (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 85, "解析表达式自定义变量异常", ["reason", i], ["ErrorInfo", r.pXc], ["CustomVariableStr", r.CXc]), r.pXc.length = 0), r
+        return 0 < r.pXc.length && (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 85, "解析表达式自定义变量异常", [
+            "reason", i
+        ], ["ErrorInfo", r.pXc], ["CustomVariableStr", r.CXc]), r.pXc.length = 0), r
     }
     vXc(t, i) {
-        var s = i.replace(/\s+/g, "").split("#");
+        var s = i.replace(/\s+/g, "")
+            .split("#");
         if (s.length < 2) this.yXc(i + "解析自定义变量格式错误:字符串数量小于2");
         else switch (s[0]) {
             case "Long":
@@ -70,7 +74,8 @@ class CustomVariable {
         return this.VariableMap.has(t)
     }
     GetVariable(t) {
-        return this.VariableMap.get(t)?.Value
+        return this.VariableMap.get(t)
+            ?.Value
     }
     yXc(t) {
         this.pXc.push(t)
@@ -84,10 +89,12 @@ const operatorMap = new Map([
 ]);
 class ExpressionTree {
     constructor() {
-        this.Rgr = "", this.SXc = void 0, this.pXc = [], this.cC = 0, this.MXc = void 0, this.nx = void 0, this.lDt = void 0, this.cp = !1, this.pLe = ""
+        this.Rgr = "", this.SXc = void 0, this.pXc = [], this.cC = 0, this.MXc = void 0, this.nx = void 0, this
+            .lDt = void 0, this.cp = !1, this.pLe = ""
     }
     ResetData() {
-        this.Rgr = "", this.SXc = void 0, this.cC = 0, this.pLe = "", this.pXc.length = 0, this.nx = void 0, this.MXc = void 0, this.cp = !1
+        this.Rgr = "", this.SXc = void 0, this.cC = 0, this.pLe = "", this.pXc.length = 0, this.nx = void 0, this
+            .MXc = void 0, this.cp = !1
     }
     Parse(t, i, s) {
         this.ResetData(), this.Rgr = i, this.pLe = t, s && (this.SXc = CustomVariable.Create(s, t));
@@ -95,7 +102,9 @@ class ExpressionTree {
         try {
             if (this.MXc = this.EXc(), this.IXc(), !this.YMa) throw new Error("有未解析的字符,position" + this.cC)
         } catch (t) {
-            e = !1, t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 85, "解析表达式异常", t, ["formula", this.Rgr], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 85, "解析表达式异常", ["formula", this.Rgr], ["error", t])
+            e = !1, t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 85, "解析表达式异常",
+                t, ["formula", this.Rgr], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error(
+                "Event", 85, "解析表达式异常", ["formula", this.Rgr], ["error", t])
         }
         return e
     }
@@ -124,7 +133,8 @@ class ExpressionTree {
                 t = this.EXc(), e = !0
             }
             if (!t) break;
-            !e && t.NodeType <= 4 ? (s && this.TXc(`解析表达式格式错误:括号内有多个操作符 ${s.Value} 和 ` + t.Value), s = t) : i.push(t)
+            !e && t.NodeType <= 4 ? (s && this.TXc(`解析表达式格式错误:括号内有多个操作符 ${s.Value} 和 ` + t.Value), s = t) : i.push(
+                t)
         }
         if (void 0 !== s) return s.Children = i, s;
         this.TXc("解析表达式格式错误:括号内没有操作符")
@@ -151,7 +161,8 @@ class ExpressionTree {
         } : (this.SXc?.HasVariable(t), {
             NodeType: 6,
             Value: t
-        }), "." === this.Rgr[this.cC] && (this.cC++, t = [i], void 0 !== (i = this.wXc()) && 4 === i.NodeType || this.TXc(`解析表达式格式错误:.号操作符后接符号不合法${i?.Value}节点类型` + i?.NodeType), i.NodeType = 5, i.Children = t), i
+        }), "." === this.Rgr[this.cC] && (this.cC++, t = [i], void 0 !== (i = this.wXc()) && 4 === i.NodeType ||
+            this.TXc(`解析表达式格式错误:.号操作符后接符号不合法${i?.Value}节点类型` + i?.NodeType), i.NodeType = 5, i.Children = t), i
     }
     get YMa() {
         return this.cC >= this.Rgr.length
@@ -191,26 +202,35 @@ class ExpressionTree {
             case 5:
             case 4:
                 i = t.Children.map(t => this.Ygr(t));
-                return ExpressionTreeModel_1.builtinFuncMap.get(t.Value)?.(this.nx, ...i)
+                return ExpressionTreeModel_1.builtinFuncMap.get(t.Value)
+                    ?.(this.nx, ...i)
         }
         return !1
     }
     Evaluate(t, i) {
         let s = void 0;
         if (this.MXc)
-            if (this.cp) Log_1.Log.CheckError() && Log_1.Log.Error("Event", 85, "解析表达式重复进入", ["formula", this.Rgr], ["reason", this.pLe]);
+            if (this.cp) Log_1.Log.CheckError() && Log_1.Log.Error("Event", 85, "解析表达式重复进入", ["formula", this.Rgr],
+                ["reason", this.pLe]);
             else {
                 this.nx = t, this.lDt = i, this.cp = !0;
                 try {
                     s = this.Ygr(this.MXc)
                 } catch (t) {
-                    s = void 0, t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 85, "解析表达式异常", t, ["formula", this.Rgr], ["reason", this.pLe], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 85, "解析表达式异常", ["formula", this.Rgr], ["reason", this.pLe], ["error", t])
+                    s = void 0, t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 85,
+                            "解析表达式异常", t, ["formula", this.Rgr], ["reason", this.pLe], ["error", t.message]) : Log_1
+                        .Log.CheckError() && Log_1.Log.Error("Event", 85, "解析表达式异常", ["formula", this.Rgr], [
+                            "reason", this.pLe
+                        ], ["error", t])
                 } finally {
                     this.nx = void 0, this.lDt = void 0, this.cp = !1
                 }
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 85, "解析表达式节点为空", ["formula", this.Rgr], ["reason", this.pLe]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 85, "解析表达式节点为空", ["formula", this.Rgr], ["reason",
+            this.pLe
+        ]);
         return s
     }
-}(exports.ExpressionTree = ExpressionTree).Ype = !1;
+}(exports.ExpressionTree = ExpressionTree)
+.Ype = !1;
 //# sourceMappingURL=ExpressionTree.js.map

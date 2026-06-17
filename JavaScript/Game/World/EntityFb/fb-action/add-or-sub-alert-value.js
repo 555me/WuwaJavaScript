@@ -11,10 +11,12 @@ class AddOrSubAlertValue {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsAddOrSubAlertValue(t, e) {
-        return (e || new AddOrSubAlertValue).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AddOrSubAlertValue)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAddOrSubAlertValue(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AddOrSubAlertValue).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AddOrSubAlertValue)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class AddOrSubAlertValue {
         return t.endObject()
     }
     static createAddOrSubAlertValue(t, e, r) {
-        return AddOrSubAlertValue.startAddOrSubAlertValue(t), AddOrSubAlertValue.addType(t, e), AddOrSubAlertValue.addDeltaValue(t, r), AddOrSubAlertValue.endAddOrSubAlertValue(t)
+        return AddOrSubAlertValue.startAddOrSubAlertValue(t), AddOrSubAlertValue.addType(t, e), AddOrSubAlertValue
+            .addDeltaValue(t, r), AddOrSubAlertValue.endAddOrSubAlertValue(t)
     }
 }
 exports.AddOrSubAlertValue = AddOrSubAlertValue;

@@ -23,19 +23,26 @@ class FlowActionSwitchSubLevels extends FlowActionServerAction_1.FlowActionServe
             }
     }
     QRe(e) {
-        ControllerHolder_1.ControllerHolder.SubLevelController.PreloadSubLevel(e.PreloadLevels), this.FinishExecute(!0)
+        ControllerHolder_1.ControllerHolder.SubLevelController.PreloadSubLevel(e.PreloadLevels), this
+            .FinishExecute(!0)
     }
     KRe(e) {
         let r = void 0,
             o = void 0;
-        if (this.RequestServerAction(), !0 === e.IsWaitForSwitchComplete && ModelManager_1.ModelManager.SequenceModel?.IsPlaying && (ModelManager_1.ModelManager.SequenceModel.NeedWaitSwitchSubLevelComplete = !0), e.TeleportEntityId) {
+        if (this.RequestServerAction(), !0 === e.IsWaitForSwitchComplete && ModelManager_1.ModelManager
+            .SequenceModel?.IsPlaying && (ModelManager_1.ModelManager.SequenceModel
+                .NeedWaitSwitchSubLevelComplete = !0), e.TeleportEntityId) {
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.TeleportEntityId);
-            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 3, "[CreatureController.SceneSubLevelsChangedNotify] 要传送的TeleportEntityId不存在。", ["TeleportEntityId", e.TeleportEntityId]));
+            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 3,
+                "[CreatureController.SceneSubLevelsChangedNotify] 要传送的TeleportEntityId不存在。", [
+                    "TeleportEntityId", e.TeleportEntityId
+                ]));
             var i = t.Transform.Pos,
                 i = (i && (r = Vector_1.Vector.Create(i.X ?? 0, i.Y ?? 0, i.Z ?? 0)), t.Transform.Rot);
             i && (o = Rotator_1.Rotator.Create(i.Y ?? 0, i.Z ?? 0, i.X ?? 0))
         }
-        ControllerHolder_1.ControllerHolder.SubLevelController.ChangeSubLevel(e.UnloadLevels, e.LoadLevels, 0, r, o), this.FinishExecute(!0)
+        ControllerHolder_1.ControllerHolder.SubLevelController.ChangeSubLevel(e.UnloadLevels, e.LoadLevels, 0,
+            r, o), this.FinishExecute(!0)
     }
     OnBackgroundExecute() {
         this.OnExecute()

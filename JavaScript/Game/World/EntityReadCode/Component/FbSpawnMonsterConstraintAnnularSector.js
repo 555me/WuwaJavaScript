@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSpawnMonsterConstraintAnnularSector = void 0;
 class FbSpawnMonsterConstraintAnnularSector {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.rkh = !1, this.okh = 0, this.nkh = !1, this.skh = 0, this.fqh = !1, this.pqh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.rkh = !1, this.okh = 0, this.nkh = !1, this
+            .skh = 0, this.fqh = !1, this.pqh = 0
     }
     static Create(t) {
         if (t) return new FbSpawnMonsterConstraintAnnularSector(t)

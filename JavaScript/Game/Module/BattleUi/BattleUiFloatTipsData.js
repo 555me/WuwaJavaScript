@@ -34,10 +34,13 @@ class BattleUiFloatTipsData {
     }
     PlayCountdownFloatTip(t, e, i) {
         var a = new BattleUiFloatTip;
-        a.Type = 1, a.TextKey = t, a.EndTime = Time_1.Time.WorldTimeSeconds + e, a.CountdownEndTime = Time_1.Time.WorldTimeSeconds + i, this.AddNewFloatTip(a)
+        a.Type = 1, a.TextKey = t, a.EndTime = Time_1.Time.WorldTimeSeconds + e, a.CountdownEndTime = Time_1.Time
+            .WorldTimeSeconds + i, this.AddNewFloatTip(a)
     }
     AddNewFloatTip(t) {
-        this.CurTip && this.nXe.push(this.CurTip), this.CurTip = t, UiManager_1.UiManager.IsViewOpen("BattleFloatTipsView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiFloatTipUpdate) : UiManager_1.UiManager.OpenView("BattleFloatTipsView")
+        this.CurTip && this.nXe.push(this.CurTip), this.CurTip = t, UiManager_1.UiManager.IsViewOpen(
+            "BattleFloatTipsView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .BattleUiFloatTipUpdate) : UiManager_1.UiManager.OpenView("BattleFloatTipsView")
     }
     CheckIsExpired(t) {
         return t.EndTime - Time_1.Time.WorldTimeSeconds < MIN_VALID_TIME

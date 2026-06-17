@@ -10,7 +10,9 @@ class BattleUiOnlyAllowFightInputHandle {
         this.vq = !1
     }
     SetEnable(e) {
-        this.vq !== e && (this.vq = e, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(13, hideBattleUiChildren, !e), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag())
+        this.vq !== e && (this.vq = e, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(
+                13, hideBattleUiChildren, !e), ControllerHolder_1.ControllerHolder.InputDistributeController
+            .RefreshInputTag())
     }
     GetEnable() {
         return this.vq

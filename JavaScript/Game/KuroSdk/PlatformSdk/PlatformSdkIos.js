@@ -25,37 +25,59 @@ class PlatformSdkIos extends PlatformSdkBase_1.PlatformSdkBase {
     constructor() {
         super(...arguments), this.wSe = new Map, this.CustomerServiceResultCallBack = e => {
             var r = Json_1.Json.Parse(e);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", e]), r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", r.isredot]), this.CurrentCustomerShowState = 0 < r.isredot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", e]), r && (Log_1
+                .Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", r.isredot]),
+                this.CurrentCustomerShowState = 0 < r.isredot), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
         }, this.AnnounceRedPointCallBack = e => {
-            e.includes("showRed") && (e.includes("1") || e.includes("YES")) ? ControllerHolder_1.ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(!0) : ControllerHolder_1.ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh)
+            e.includes("showRed") && (e.includes("1") || e.includes("YES")) ? ControllerHolder_1
+                .ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(!0) : ControllerHolder_1
+                .ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(!1), EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh)
         }
     }
     OnInit() {
-        this.CurrentDid = ue_1.KuroSDKManager.GetBasicInfo().DeviceId, ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && UE.KuroLauncherLibrary.IsFirstIntoLauncher() && ue_1.KuroSDKManager.PostSplashScreenEndSuccess(), cpp_1.FCrashSightProxy.SetCustomData("SdkDeviceId", this.CurrentDid), cpp_1.FCrashSightProxy.SetCustomData("Sdkidfv", this.YSe()), cpp_1.FCrashSightProxy.SetCustomData("SdkJyId", this.GetJyDid()), cpp_1.FCrashSightProxy.SetCustomData("SdkChannelId", this.GetChannelId())
+        this.CurrentDid = ue_1.KuroSDKManager.GetBasicInfo()
+            .DeviceId, ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && UE
+            .KuroLauncherLibrary.IsFirstIntoLauncher() && ue_1.KuroSDKManager.PostSplashScreenEndSuccess(),
+            cpp_1.FCrashSightProxy.SetCustomData("SdkDeviceId", this.CurrentDid), cpp_1.FCrashSightProxy
+            .SetCustomData("Sdkidfv", this.YSe()), cpp_1.FCrashSightProxy.SetCustomData("SdkJyId", this
+                .GetJyDid()), cpp_1.FCrashSightProxy.SetCustomData("SdkChannelId", this.GetChannelId())
     }
     BindSpecialEvent() {
-        ue_1.KuroSDKManager.Get().AnnounceRedPointDelegate.Clear(), ue_1.KuroSDKManager.Get().AnnounceRedPointDelegate.Add(this.AnnounceRedPointCallBack), ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Clear(), ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Add(this.CustomerServiceResultCallBack)
+        ue_1.KuroSDKManager.Get()
+            .AnnounceRedPointDelegate.Clear(), ue_1.KuroSDKManager.Get()
+            .AnnounceRedPointDelegate.Add(this.AnnounceRedPointCallBack), ue_1.KuroSDKManager.Get()
+            .CustomerServiceResultDelegate.Clear(), ue_1.KuroSDKManager.Get()
+            .CustomerServiceResultDelegate.Add(this.CustomerServiceResultCallBack)
     }
     OpenCustomerService(e) {
         var r = ModelManager_1.ModelManager.LoginModel,
             t = ModelManager_1.ModelManager.PlayerInfoModel,
             o = new KuroSdkData_1.OpenCustomerServiceParamIos,
-            e = (o.islogin = r.IsSdkLoggedIn() ? 1 : 0, o.from = e, o.RoleId = this.GetCustomServerRoleId(), o.RoleName = t.GetAccountName(), o.ServerId = r.GetServerId(), o.ServerName = r.GetServerName(), o.RoleLevel = t.GetPlayerLevel(), o.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(o));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "IosCustomerService", ["json", e]), ue_1.KuroSDKManager.OpenCustomerService(e)
+            e = (o.islogin = r.IsSdkLoggedIn() ? 1 : 0, o.from = e, o.RoleId = this.GetCustomServerRoleId(), o
+                .RoleName = t.GetAccountName(), o.ServerId = r.GetServerId(), o.ServerName = r.GetServerName(),
+                o.RoleLevel = t.GetPlayerLevel(), o.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json
+                .Stringify(o));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "IosCustomerService", ["json", e]), ue_1
+            .KuroSDKManager.OpenCustomerService(e)
     }
     GetChannelId() {
         return this.BSe("channelId")
     }
     Share(e, r) {
         e = Json_1.Json.Stringify(e);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e], ["imagePath", r]), UE.KuroSDKStaticLibrary.Share(r, e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e], ["imagePath", r]), UE
+            .KuroSDKStaticLibrary.Share(r, e)
     }
     ShareTexture(e, r) {
         e = Json_1.Json.Stringify(e);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e], ["imagePath", r]), UE.KuroSDKStaticLibrary.Share(r, e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e], ["imagePath", r]), UE
+            .KuroSDKStaticLibrary.Share(r, e)
     }
     OnGetSharePlatform(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "OnGetSharePlatform", ["OnGetSharePlatform", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "OnGetSharePlatform", ["OnGetSharePlatform",
+            e]);
         var r = Json_1.Json.Parse(e);
         if (0 === r.KRMAINLAND_SDK_EVENT_KEY_RESULT) {
             r = Json_1.Json.Parse(r.KRMAINLAND_SDK_EVENT_KEY_DATA);
@@ -71,12 +93,17 @@ class PlatformSdkIos extends PlatformSdkBase_1.PlatformSdkBase {
     }
     SetFont() {
         var e = ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SetFont", ["fontPath", e]), ue_1.KuroSDKManager.SetFont(e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SetFont", ["fontPath", e]), ue_1.KuroSDKManager
+            .SetFont(e)
     }
     OnShareResult(e, r, t) {
         var o = r.replace(/[\n\s]/g, ""),
             n = Json_1.Json.Parse(o);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OnShareResult", ["code", e], ["platform", r], ["finalMsg", o], ["shareResult", n]), n?.KRMAINLAND_SDK_EVENT_KEY_RESULT ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShareResult, !0) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShareResult, !1)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OnShareResult", ["code", e], ["platform", r], [
+            "finalMsg", o
+        ], ["shareResult", n]), n?.KRMAINLAND_SDK_EVENT_KEY_RESULT ? EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.OnShareResult, !0) : EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.OnShareResult, !1)
     }
     YSe() {
         return this.BSe("idfv")
@@ -86,7 +113,8 @@ class PlatformSdkIos extends PlatformSdkBase_1.PlatformSdkBase {
     }
     BSe(e) {
         if (0 === this.wSe.size) {
-            var r = ue_1.KuroSDKManager.GetSdkParams("").split(","),
+            var r = ue_1.KuroSDKManager.GetSdkParams("")
+                .split(","),
                 t = r.length;
             for (let e = 0; e < t; e++) {
                 var o = r[e].split("=");
@@ -103,19 +131,30 @@ class PlatformSdkIos extends PlatformSdkBase_1.PlatformSdkBase {
         return MAXREVIEWTIME
     }
     KuroBindExternalLoginResult() {
-        UE.KuroSDKManager.Get().ExternalLoginCallBack.Clear(), UE.KuroSDKManager.Get().ExternalLoginCallBack.Add(e => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "ShowExternalLoginUI", ["result", e]), e && (this.ExternalLoginState = !0, this.QueryExternalAchievement()), this.ExternalLoginState = e
-        })
+        UE.KuroSDKManager.Get()
+            .ExternalLoginCallBack.Clear(), UE.KuroSDKManager.Get()
+            .ExternalLoginCallBack.Add(e => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "ShowExternalLoginUI", ["result",
+                    e]), e && (this.ExternalLoginState = !0, this.QueryExternalAchievement()), this
+                    .ExternalLoginState = e
+            })
     }
     BindExternalEvent() {
-        this.KuroBindExternalLoginResult(), this.KuroBindExternalAchievementWriteResult(), this.KuroBindExternalAchievementQueryResult()
+        this.KuroBindExternalLoginResult(), this.KuroBindExternalAchievementWriteResult(), this
+            .KuroBindExternalAchievementQueryResult()
     }
     UnlockSdkTrophy(e) {
         this.UpdateExternalAchievementProgress(e.toString(), 100)
     }
     UpdateExternalAchievementProgress(e, r) {
         var t;
-        !this.ExternalLoginState || 100 <= (this.AchievementMap.get(e) ? this.AchievementMap.get(e).Progress : 0) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "UpdateExternalAchievementProgress", ["achievementName", e]), (t = new KuroSdkData_1.AchievementContentData).AchievementId = e, t.Progress = r, (e = new KuroSdkData_1.AchievementData).Achievements = new Array, e.Achievements.push(t), r = Json_1.Json.Stringify(e), ue_1.KuroSDKManager.WriteExternalAchievements(r))
+        !this.ExternalLoginState || 100 <= (this.AchievementMap.get(e) ? this.AchievementMap.get(e)
+            .Progress : 0) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27,
+                "UpdateExternalAchievementProgress", ["achievementName", e]), (t = new KuroSdkData_1
+                .AchievementContentData)
+            .AchievementId = e, t.Progress = r, (e = new KuroSdkData_1.AchievementData)
+            .Achievements = new Array, e.Achievements.push(t), r = Json_1.Json.Stringify(e), ue_1
+            .KuroSDKManager.WriteExternalAchievements(r))
     }
 }
 exports.PlatformSdkIos = PlatformSdkIos;

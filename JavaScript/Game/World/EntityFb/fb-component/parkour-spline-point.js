@@ -13,22 +13,27 @@ class ParkourSplinePoint {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsParkourSplinePoint(t, i) {
-        return (i || new ParkourSplinePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ParkourSplinePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsParkourSplinePoint(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ParkourSplinePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ParkourSplinePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     position(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     arriveTangent(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     leaveTangent(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     lineType(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
@@ -36,7 +41,8 @@ class ParkourSplinePoint {
     }
     rotation(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     radius() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -52,7 +58,8 @@ class ParkourSplinePoint {
     }
     pointGroup(t) {
         var i = this.bb.__offset(this.bb_pos, 20);
-        return i ? (t || new point_group_js_1.PointGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new point_group_js_1.PointGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     playerTag(t) {
         var i = this.bb.__offset(this.bb_pos, 22);

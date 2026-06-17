@@ -7,9 +7,10 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 class ScratchTicketTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.rnl = void 0, this.yQa = void 0, this.UiLevelSequence = void 0, this.onl = () => {
-            this.yQa && this.yQa(this.rnl, this)
-        }
+        super(...arguments), this.rnl = void 0, this.yQa = void 0, this.UiLevelSequence = void 0, this.onl =
+        () => {
+                this.yQa && this.yQa(this.rnl, this)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,16 +23,22 @@ class ScratchTicketTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnBeforeCreateImplement() {
-        this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiLevelSequence), this.GetExtendToggle(0).CanExecuteChange.Bind(() => 0 === this.GetExtendToggle(0).GetToggleState())
+        this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this
+                .UiLevelSequence), this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(() => 0 === this.GetExtendToggle(0)
+                .GetToggleState())
     }
     Refresh(t, e, i) {
         this.rnl = t, this.SetSpriteByPath(t.Config.TogRoundIcon, this.GetSprite(1), !1, void 0);
         t = t.GetRoundState();
-        this.GetItem(2).SetUIActive(0 === t), this.GetItem(3).SetUIActive(2 === t)
+        this.GetItem(2)
+            .SetUIActive(0 === t), this.GetItem(3)
+            .SetUIActive(2 === t)
     }
     SetSelect(t, e) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleStateForce(t, e)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(t, e)
     }
     SetClickToggleCallback(t) {
         this.yQa = t

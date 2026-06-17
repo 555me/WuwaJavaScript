@@ -30,7 +30,8 @@ class RoleDevProsList {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRoleDevProsList(t, i) {
-        return (i || new RoleDevProsList).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RoleDevProsList)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -53,7 +54,8 @@ class RoleDevProsList {
     }
     specialgachaid(t, i) {
         var s = this.J7.__offset(this.z7, 12);
-        return s ? (i || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntPair_1.IntPair)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     specialgachaidLength() {
         var t = this.J7.__offset(this.z7, 12);

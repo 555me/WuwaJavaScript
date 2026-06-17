@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionMatchRoleOptionHelper_1 = require("../Match/UnionMatchRoleOptionHelper");
 class FbEntityMatchPlayer {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.qDh = !1, this.PAe = void 0, this.Okh = !1, this.Fkh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.qDh = !1, this.PAe = void 0, this.Okh = !1,
+            this.Fkh = !1
     }
     static Create(t) {
         if (t) return new FbEntityMatchPlayer(t)
@@ -20,8 +21,11 @@ class FbEntityMatchPlayer {
             if (i)
                 for (let t = 0; t < i; ++t) {
                     var e = this.FbDataInternal.matchRoleOptionType(t),
-                        s = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper.GetUnionMatchRoleOptionObject(e);
-                    s && void 0 !== (e = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper.ReadUnionMatchRoleOption(e, this.FbDataInternal.matchRoleOption(t, s))) && this.PAe.push(e)
+                        s = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper.GetUnionMatchRoleOptionObject(
+                        e);
+                    s && void 0 !== (e = UnionMatchRoleOptionHelper_1.UnionMatchRoleOptionHelper
+                            .ReadUnionMatchRoleOption(e, this.FbDataInternal.matchRoleOption(t, s))) && this.PAe
+                        .push(e)
                 }
         }
         return this.PAe

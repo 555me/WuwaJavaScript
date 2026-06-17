@@ -12,10 +12,12 @@ class ActorLookAt {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsActorLookAt(t, o) {
-        return (o || new ActorLookAt).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new ActorLookAt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorLookAt(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ActorLookAt).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ActorLookAt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     actorIndex() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,8 @@ class ActorLookAt {
         return t.endObject()
     }
     static createActorLookAt(t, o, r, s, a) {
-        return ActorLookAt.startActorLookAt(t), ActorLookAt.addActorIndex(t, o), ActorLookAt.addTargetType(t, r), ActorLookAt.addTarget(t, s), ActorLookAt.addDelayTime(t, a), ActorLookAt.endActorLookAt(t)
+        return ActorLookAt.startActorLookAt(t), ActorLookAt.addActorIndex(t, o), ActorLookAt.addTargetType(t, r),
+            ActorLookAt.addTarget(t, s), ActorLookAt.addDelayTime(t, a), ActorLookAt.endActorLookAt(t)
     }
 }
 exports.ActorLookAt = ActorLookAt;

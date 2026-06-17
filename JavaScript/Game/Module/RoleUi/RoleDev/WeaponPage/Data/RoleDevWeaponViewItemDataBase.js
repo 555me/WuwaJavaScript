@@ -7,7 +7,8 @@ class RoleDevWeaponViewItemDataBase {
         this.RoleIdInternal = 0, this.RoleTypeInternal = 0, this.RoleDevViewModelInternal = void 0
     }
     InitByRoleId(e, t, s) {
-        this.RoleIdInternal = e, this.RoleTypeInternal = t, this.RoleDevViewModelInternal = s, this.InitByRoleType(e, s)
+        this.RoleIdInternal = e, this.RoleTypeInternal = t, this.RoleDevViewModelInternal = s, this.InitByRoleType(
+            e, s)
     }
     CheckTabType() {}
     get RoleId() {

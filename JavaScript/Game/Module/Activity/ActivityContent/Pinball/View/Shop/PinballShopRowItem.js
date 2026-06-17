@@ -18,7 +18,8 @@ class PinballShopRowItem extends GridProxyAbstract_1.GridProxyAbstract {
         ], this.BtnBindInfo = []
     }
     OnStart() {
-        this.FHp = this.GetItem(0), this.SAu = this.GetItem(1), this.FHp?.IsValid() && this.SAu?.IsValid() && (this.SAu.SetUIParent(this.FHp, !1), this.SAu.SetUIActive(!1))
+        this.FHp = this.GetItem(0), this.SAu = this.GetItem(1), this.FHp?.IsValid() && this.SAu?.IsValid() && (
+            this.SAu.SetUIParent(this.FHp, !1), this.SAu.SetUIActive(!1))
     }
     Refresh(i, t, s) {
         this.GridIndex = s;
@@ -56,7 +57,8 @@ class PinballShopRowItem extends GridProxyAbstract_1.GridProxyAbstract {
     YCp(i) {
         for (let t = 0; t < i; t++) {
             var s, e;
-            this.QCp[t] || (s = this.KCp[t]?.GetOwner()) && ((e = new PinballShopGridItem_1.PinballShopGridItem).CreateThenShowByActor(s), this.QCp[t] = e)
+            this.QCp[t] || (s = this.KCp[t]?.GetOwner()) && ((e = new PinballShopGridItem_1.PinballShopGridItem)
+                .CreateThenShowByActor(s), this.QCp[t] = e)
         }
     }
 }

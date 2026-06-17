@@ -19,7 +19,11 @@ class SmallItemTopRightTagComponent extends SmallItemGridComponent_1.SmallItemGr
             r = StringUtils_1.StringUtils.IsEmpty(e),
             o = StringUtils_1.StringUtils.IsEmpty(i),
             l = !r || !o;
-        this.SetActive(l), l && (l = this.GetText(1), e && !r ? (r = t.TopRightTextParameter, LguiUtil_1.LguiUtil.SetLocalTextNew(l, e, r)) : i && !o && l.SetText(i), (e = t.TopRightTextBgColor) && this.GetSprite(0).SetColor(UE.Color.FromHex(e)), r = t.TopRightTextColor) && this.GetText(1).SetColor(UE.Color.FromHex(r))
+        this.SetActive(l), l && (l = this.GetText(1), e && !r ? (r = t.TopRightTextParameter, LguiUtil_1
+                    .LguiUtil.SetLocalTextNew(l, e, r)) : i && !o && l.SetText(i), (e = t
+                .TopRightTextBgColor) && this.GetSprite(0)
+                .SetColor(UE.Color.FromHex(e)), r = t.TopRightTextColor) && this.GetText(1)
+            .SetColor(UE.Color.FromHex(r))
     }
     GetResourceId() {
         return "UiItem_ItemTopRightText"

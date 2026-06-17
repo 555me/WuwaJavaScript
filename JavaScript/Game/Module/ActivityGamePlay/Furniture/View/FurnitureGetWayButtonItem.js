@@ -21,7 +21,9 @@ class FurnitureGetWayButtonItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(t) {
-        this.Pe = t, this.Pe.NameTextId && (this.Pe.NameTextParams ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Pe.NameTextId, ...this.Pe.NameTextParams) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Pe.NameTextId))
+        this.Pe = t, this.Pe.NameTextId && (this.Pe.NameTextParams ? LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(1), this.Pe.NameTextId, ...this.Pe.NameTextParams) : LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), this.Pe.NameTextId))
     }
 }
 exports.FurnitureGetWayButtonItem = FurnitureGetWayButtonItem;

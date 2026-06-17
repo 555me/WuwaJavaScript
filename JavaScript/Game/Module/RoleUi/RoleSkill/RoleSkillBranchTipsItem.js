@@ -11,11 +11,14 @@ const UE = require("ue"),
     RoleSkillBranchTipsContentItem_1 = require("./RoleSkillBranchTipsContentItem");
 class RoleSkillBranchTipsItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.AZs = void 0, this.SPe = void 0, this.v_g = !1, this.Bqe = () => new RoleSkillBranchTipsContentItem_1.RoleSkillBranchTipsContentItem, this.owt = e => {
-            "Start" === e && this.GetRootItem()?.SetUIActive(!0)
-        }, this.yct = e => {
-            "Close" === e && this.GetRootItem()?.SetUIActive(!1)
-        }
+        super(...arguments), this.AZs = void 0, this.SPe = void 0, this.v_g = !1, this.Bqe = () =>
+            new RoleSkillBranchTipsContentItem_1.RoleSkillBranchTipsContentItem, this.owt = e => {
+                "Start" === e && this.GetRootItem()
+                    ?.SetUIActive(!0)
+            }, this.yct = e => {
+                "Close" === e && this.GetRootItem()
+                    ?.SetUIActive(!1)
+            }
     }
     get IsTipsVisible() {
         return this.v_g
@@ -28,7 +31,9 @@ class RoleSkillBranchTipsItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceStartEvent(this.owt), this.SPe.BindSequenceCloseEvent(this.yct), this.AZs = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Bqe)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe
+            .BindSequenceStartEvent(this.owt), this.SPe.BindSequenceCloseEvent(this.yct), this.AZs =
+            new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Bqe)
     }
     RefreshView(e, i = !0) {
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchId(e),
@@ -45,7 +50,9 @@ class RoleSkillBranchTipsItem extends UiPanelBase_1.UiPanelBase {
         this.AZs.RefreshByData(s)
     }
     SetTipsVisible(e, i = !0) {
-        this.v_g = e, i ? (this.SPe.StopCurrentSequence(!1, !0), e ? this.SPe.PlayLevelSequenceByName("Start") : this.SPe.PlayLevelSequenceByName("Close")) : this.GetRootItem().SetUIActive(e)
+        this.v_g = e, i ? (this.SPe.StopCurrentSequence(!1, !0), e ? this.SPe.PlayLevelSequenceByName("Start") :
+                this.SPe.PlayLevelSequenceByName("Close")) : this.GetRootItem()
+            .SetUIActive(e)
     }
 }
 exports.RoleSkillBranchTipsItem = RoleSkillBranchTipsItem;

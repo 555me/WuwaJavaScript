@@ -9,7 +9,9 @@ const Log_1 = require("../../../Core/Common/Log"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class BlackboardParam {
     constructor(t) {
-        this.jEe = "", this.zpr = 0, this.svr = void 0, this.Zpr = void 0, this.avr = void 0, this.evr = !1, this.tvr = 0, this.hvr = void 0, this.ivr = "", this.lvr = void 0, this.IGe = void 0, this.ovr = void 0, this.rvr = void 0, this.nvr = void 0, this.E9 = t
+        this.jEe = "", this.zpr = 0, this.svr = void 0, this.Zpr = void 0, this.avr = void 0, this.evr = !1, this
+            .tvr = 0, this.hvr = void 0, this.ivr = "", this.lvr = void 0, this.IGe = void 0, this.ovr = void 0,
+            this.rvr = void 0, this.nvr = void 0, this.E9 = t
     }
     static CreateByProtocol(t) {
         if (void 0 !== t) {
@@ -78,8 +80,10 @@ class BlackboardParam {
                 return e.SetKey(t.Key), e.SetVectorValue(t.Vector.X ?? 0, t.Vector.Y ?? 0, t.Vector.Z ?? 0), e;
             case IVar_1.EBlackBoardType.EntityPos:
                 var e = new BlackboardParam(r.Proto_BlackboardParamType_Vector),
-                    a = (e.SetKey(t.Key), ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(t.EntityId));
-                return a ? (e.SetVectorValue(a.Transform?.Pos.X ?? 0, a.Transform?.Pos.Y ?? 0, a.Transform?.Pos.Z ?? 0), e) : void 0;
+                    a = (e.SetKey(t.Key), ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(t
+                        .EntityId));
+                return a ? (e.SetVectorValue(a.Transform?.Pos.X ?? 0, a.Transform?.Pos.Y ?? 0, a.Transform?.Pos.Z ??
+                    0), e) : void 0;
             case IVar_1.EBlackBoardType.EntityId:
                 a = new BlackboardParam(r.Proto_BlackboardParamType_Int);
                 return a.SetKey(t.Key), a.SetIntValue(t.EntityId), a;
@@ -154,7 +158,8 @@ class BlackboardParam {
         return this.IGe
     }
     SetVectorValue(t, r, e) {
-        this.IGe || (this.IGe = Protocol_1.Aki.Protocol.Gks.create()), this.IGe.X = t, this.IGe.Y = r, this.IGe.Z = e
+        this.IGe || (this.IGe = Protocol_1.Aki.Protocol.Gks.create()), this.IGe.X = t, this.IGe.Y = r, this.IGe.Z =
+            e
     }
     GetVectorValues() {
         return this.ovr
@@ -166,7 +171,8 @@ class BlackboardParam {
         return this.rvr
     }
     SetRotatorValue(t, r, e) {
-        this.rvr || (this.rvr = Protocol_1.Aki.Protocol.D2s.create()), this.rvr.Pitch = t, this.rvr.Roll = r, this.rvr.Yaw = e
+        this.rvr || (this.rvr = Protocol_1.Aki.Protocol.D2s.create()), this.rvr.Pitch = t, this.rvr.Roll = r, this
+            .rvr.Yaw = e
     }
     GetRotatorValues() {
         return this.nvr
@@ -236,7 +242,8 @@ class BlackboardParam {
             }
             case t.Proto_BlackboardParamType_Rotator: {
                 let t = "";
-                return void 0 !== this.rvr && (t += `Pitch:${this.rvr.Pitch} Roll:${this.rvr.Roll} Yaw:` + this.rvr.Yaw), t
+                return void 0 !== this.rvr && (t += `Pitch:${this.rvr.Pitch} Roll:${this.rvr.Roll} Yaw:` + this.rvr
+                    .Yaw), t
             }
             case t.Proto_BlackboardParamType_RotatorArray: {
                 let r = "[";
@@ -295,7 +302,10 @@ class BlackboardMap {
         return t
     }
     static CheckValueType(t, r, e) {
-        return r.GetType() === e || (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[BlackboardMap.CheckValue] 设置黑板值失败,因为相同的Key使用了不同的数据类型。", ["Key", t], ["Old字段类型", BlackboardMap._vr(r.GetType())], ["New字段类型", BlackboardMap._vr(e)]), !1)
+        return r.GetType() === e || (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3,
+            "[BlackboardMap.CheckValue] 设置黑板值失败,因为相同的Key使用了不同的数据类型。", ["Key", t], ["Old字段类型", BlackboardMap
+                ._vr(r.GetType())
+            ], ["New字段类型", BlackboardMap._vr(e)]), !1)
     }
     static _vr(t) {
         switch (t) {

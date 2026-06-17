@@ -9,7 +9,9 @@ class PhantomBattleFettersTabView extends UiTabViewBase_1.UiTabViewBase {
         super(...arguments), this.kvt = void 0
     }
     async OnBeforeStartAsync() {
-        this.kvt = new PhantomBattleFettersViewItem_1.PhantomBattleFettersViewItem, await this.kvt.CreateThenShowByActorAsync(this.GetRootItem().GetOwner())
+        this.kvt = new PhantomBattleFettersViewItem_1.PhantomBattleFettersViewItem, await this.kvt
+            .CreateThenShowByActorAsync(this.GetRootItem()
+                .GetOwner())
     }
     OnBeforeShow() {
         var e = this.ExtraParams;

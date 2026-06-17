@@ -14,7 +14,9 @@ const CommonParamById_1 = require("../../../../../../../../Core/Define/ConfigCom
     SPECIAL_TYPE = 5;
 class MoonChasingRewardModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.lOn = new Map, this.NQ = new Map, this.TargetTotalCount = 0, this.TargetGetCount = 0, this.SortTaskData = (e, t) => e.Status === t.Status ? e.TaskId - t.TaskId : e.Status - t.Status
+        super(...arguments), this.lOn = new Map, this.NQ = new Map, this.TargetTotalCount = 0, this
+            .TargetGetCount = 0, this.SortTaskData = (e, t) => e.Status === t.Status ? e.TaskId - t.TaskId : e
+            .Status - t.Status
     }
     _On(e) {
         var t = ConfigManager_1.ConfigManager.MoonChasingRewardConfig.GetRewardTargetById(e.Id);
@@ -27,7 +29,8 @@ class MoonChasingRewardModel extends ModelBase_1.ModelBase {
     }
     SetRewardTargetData(e) {
         let t = this.NQ.get(e.s5n);
-        t || (t = new RewardTargetData_1.RewardTargetData(e.s5n), this._On(t), this.XAa(t), this.NQ.set(e.s5n, t)), t.Current = e.lMs, t.Target = e.j6n, t.Status = e.H6n
+        t || (t = new RewardTargetData_1.RewardTargetData(e.s5n), this._On(t), this.XAa(t), this.NQ.set(e.s5n,
+            t)), t.Current = e.lMs, t.Target = e.j6n, t.Status = e.H6n
     }
     XAa(e) {
         var e = e.GetRewardList(),
@@ -36,7 +39,8 @@ class MoonChasingRewardModel extends ModelBase_1.ModelBase {
     }
     TakenRewardTargetData(e) {
         var t = this.NQ.get(e);
-        t && (t.Current = t.Target, t.Status = Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetTaken, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TakenRewardTargetData, e))
+        t && (t.Current = t.Target, t.Status = Protocol_1.Aki.Protocol.H8s.Proto_TrackMoonTargetTaken,
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TakenRewardTargetData, e))
     }
     GetTaskDataById(e) {
         e = this.NQ.get(e);
@@ -57,14 +61,16 @@ class MoonChasingRewardModel extends ModelBase_1.ModelBase {
     GetAllTaskDataRedDotState(e) {
         for (const t of this.GetRewardTargetTabList())
             if (this.GetTaskDataRedDotStateByTabId(t.Id)) return !0;
-        return !!e && (this.GetSpecialTaskData()?.IsFinished ?? !1)
+        return !!e && (this.GetSpecialTaskData()
+            ?.IsFinished ?? !1)
     }
     GetSpecialTaskData() {
         return this.GetTaskDataByTabId(SPECIAL_TYPE)[0]
     }
     GetRewardTargetTabList() {
         var e = [];
-        for (const t of ConfigManager_1.ConfigManager.MoonChasingRewardConfig.GetAllRewardTargetTypeList()) t.Id !== SPECIAL_TYPE && e.push(t);
+        for (const t of ConfigManager_1.ConfigManager.MoonChasingRewardConfig.GetAllRewardTargetTypeList()) t
+            .Id !== SPECIAL_TYPE && e.push(t);
         return e
     }
     GetShopDataList() {
@@ -82,20 +88,31 @@ class MoonChasingRewardModel extends ModelBase_1.ModelBase {
         return !!(t && !e && this.GetTokenItemCount() >= t)
     }
     CheckShopItemRedDotState(e) {
-        return !(e.IsSoldOut() || e.IsLocked() || !e.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemUnlock, e.GetGoodsId()))
+        return !(e.IsSoldOut() || e.IsLocked() || !e.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel
+            .HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemUnlock, e
+            .GetGoodsId()))
     }
     ReadShopItemUnlockFlag(e) {
-        return !!this.CheckShopItemRedDotState(e) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemUnlock, e.GetGoodsId()), this.SaveShopRedDot(), !0)
+        return !!this.CheckShopItemRedDotState(e) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemUnlock, e.GetGoodsId()), this
+            .SaveShopRedDot(), !0)
     }
     SaveShopRedDot() {
-        ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemUnlock), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoonChasingRefreshRewardRedDot)
+        ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .MoonChasingShopItemUnlock), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .MoonChasingRefreshRewardRedDot)
     }
     CheckShopItemCheckFlag(e) {
-        return !(e.IsSoldOut() || e.IsLocked() || !e.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemChecked, e.GetGoodsId()))
+        return !(e.IsSoldOut() || e.IsLocked() || !e.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel
+            .HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemChecked, e
+                .GetGoodsId()))
     }
     ReadShopItemCheckFlag(e) {
-        for (const t of e) this.CheckShopItemCheckFlag(t) && ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemChecked, t.GetGoodsId());
-        return ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemChecked), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoonChasingRefreshRewardRedDot), !0
+        for (const t of e) this.CheckShopItemCheckFlag(t) && ModelManager_1.ModelManager.NewFlagModel
+            .AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.MoonChasingShopItemChecked, t.GetGoodsId());
+        return ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.MoonChasingShopItemChecked), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.MoonChasingRefreshRewardRedDot), !0
     }
 }
 exports.MoonChasingRewardModel = MoonChasingRewardModel;

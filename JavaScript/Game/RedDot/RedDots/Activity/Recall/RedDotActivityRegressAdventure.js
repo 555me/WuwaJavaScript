@@ -12,7 +12,8 @@ class RedDotActivityRegressAdventure extends RedDotBase_1.RedDotBase {
     }
     OnCheck(e) {
         var t = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData?.CheckAdventureRedDot(),
-            r = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.ActivityData;
+            r = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController
+            ?.ActivityData;
         return r ? t || r.IsAdventureEntranceRedDot() : t
     }
 }

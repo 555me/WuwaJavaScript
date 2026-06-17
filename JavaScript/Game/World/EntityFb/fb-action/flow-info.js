@@ -13,10 +13,12 @@ class FlowInfo {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFlowInfo(t, e) {
-        return (e || new FlowInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FlowInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFlowInfo(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FlowInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FlowInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     objType(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -72,7 +74,8 @@ class FlowInfo {
     }
     states(t, e) {
         var s = this.bb.__offset(this.bb_pos, 24);
-        return s ? (e || new state_info_js_1.StateInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new state_info_js_1.StateInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     statesLength() {
         var t = this.bb.__offset(this.bb_pos, 24);
@@ -150,7 +153,10 @@ class FlowInfo {
         return t.endObject()
     }
     static createFlowInfo(t, e, s, i, r, n, o, a, h, c, f, d) {
-        return FlowInfo.startFlowInfo(t), FlowInfo.addObjType(t, e), FlowInfo.addChildren(t, s), FlowInfo.addReference(t, i), FlowInfo.addWeakReference(t, r), FlowInfo.addId(t, n), FlowInfo.addName(t, o), FlowInfo.addDungeonId(t, a), FlowInfo.addFolded(t, h), FlowInfo.addVarContextType(t, c), FlowInfo.addVarContext(t, f), FlowInfo.addStates(t, d), FlowInfo.endFlowInfo(t)
+        return FlowInfo.startFlowInfo(t), FlowInfo.addObjType(t, e), FlowInfo.addChildren(t, s), FlowInfo
+            .addReference(t, i), FlowInfo.addWeakReference(t, r), FlowInfo.addId(t, n), FlowInfo.addName(t, o),
+            FlowInfo.addDungeonId(t, a), FlowInfo.addFolded(t, h), FlowInfo.addVarContextType(t, c), FlowInfo
+            .addVarContext(t, f), FlowInfo.addStates(t, d), FlowInfo.endFlowInfo(t)
     }
 }
 exports.FlowInfo = FlowInfo;

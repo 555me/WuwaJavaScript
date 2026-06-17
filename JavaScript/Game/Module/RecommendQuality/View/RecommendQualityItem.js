@@ -22,13 +22,20 @@ class RecommendQualityItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 69, "RecommendQualityItem Refresh", ["quality", e.Quality], ["name", e.Name], ["isRecommend", e.IsRecommend]), this.SetTextureShowUntilLoaded(e.Bg, this.GetTexture(1)), this.GetText(2)?.ShowTextNew(e.Name), this.GetSprite(3)?.SetUIActive(e.IsRecommend)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 69, "RecommendQualityItem Refresh", ["quality", e
+                .Quality
+            ], ["name", e.Name], ["isRecommend", e.IsRecommend]), this.SetTextureShowUntilLoaded(e.Bg, this
+                .GetTexture(1)), this.GetText(2)
+            ?.ShowTextNew(e.Name), this.GetSprite(3)
+            ?.SetUIActive(e.IsRecommend)
     }
     OnSelected() {
-        this.GetExtendToggle(0)?.SetToggleState(1)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(1)
     }
     OnDeselected(e) {
-        this.GetExtendToggle(0)?.SetToggleState(0)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(0)
     }
 }
 exports.RecommendQualityItem = RecommendQualityItem;

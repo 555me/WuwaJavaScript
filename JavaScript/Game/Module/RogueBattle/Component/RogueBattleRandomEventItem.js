@@ -8,7 +8,9 @@ const UE = require("ue"),
 class RogueBattleRandomEventItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Data = void 0, this.fqc = () => {
-            1 === this.GetExtendToggle(0).GetToggleState() && this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !0)
+            1 === this.GetExtendToggle(0)
+                .GetToggleState() && this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this
+                    .DisplayIndex, !0)
         }
     }
     OnRegisterComponent() {
@@ -24,10 +26,12 @@ class RogueBattleRandomEventItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Data = e
     }
     OnSelected(e) {
-        this.GetExtendToggle(0).SetToggleState(1), ModelManager_1.ModelManager.RogueBattleModel.SelectGainData = this.Data
+        this.GetExtendToggle(0)
+            .SetToggleState(1), ModelManager_1.ModelManager.RogueBattleModel.SelectGainData = this.Data
     }
     OnDeselected(e) {
-        this.GetExtendToggle(0).SetToggleState(0), ModelManager_1.ModelManager.RogueBattleModel.SelectGainData = void 0
+        this.GetExtendToggle(0)
+            .SetToggleState(0), ModelManager_1.ModelManager.RogueBattleModel.SelectGainData = void 0
     }
 }
 exports.RogueBattleRandomEventItem = RogueBattleRandomEventItem;

@@ -11,7 +11,8 @@ class WheelTowerEnhanceRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrol
         super(...arguments), this.dFe = 0, this.Erf = void 0
     }
     OnStart() {
-        this.GetItemGridExtendToggle().bLockStateOnSelect = !0
+        this.GetItemGridExtendToggle()
+            .bLockStateOnSelect = !0
     }
     OnRefresh(e, t, o) {
         if (0 === e) {

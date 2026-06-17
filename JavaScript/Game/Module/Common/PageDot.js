@@ -15,7 +15,8 @@ class PageDot extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(t) {}
     UpdateShow(t) {
-        this.GetItem(0).SetUIActive(t)
+        this.GetItem(0)
+            .SetUIActive(t)
     }
 }
 exports.PageDot = PageDot;

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../Manager/ConfigManager");
 class DarkCoastDeliveryLevelData {
     constructor(t, e, s) {
-        this.Id = 0, this.Config = void 0, this.THs = 0, this.Goal = 0, this.gQa = !1, this.fQa = !1, this.DKi = !1, this.pQa = !1, this.vQa = void 0, this.Config = t, this.Id = t.Id, this.Goal = e, this.THs = s
+        this.Id = 0, this.Config = void 0, this.THs = 0, this.Goal = 0, this.gQa = !1, this.fQa = !1, this.DKi = !1,
+            this.pQa = !1, this.vQa = void 0, this.Config = t, this.Id = t.Id, this.Goal = e, this.THs = s
     }
     MQa() {
         var t, e;

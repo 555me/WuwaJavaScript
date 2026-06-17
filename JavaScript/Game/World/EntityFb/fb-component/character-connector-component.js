@@ -12,10 +12,12 @@ class CharacterConnectorComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCharacterConnectorComponent(t, e) {
-        return (e || new CharacterConnectorComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CharacterConnectorComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCharacterConnectorComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CharacterConnectorComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CharacterConnectorComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class CharacterConnectorComponent {
     }
     logicTypeType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_character_connector_logic_js_1.UnionCharacterConnectorLogic.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_character_connector_logic_js_1
+            .UnionCharacterConnectorLogic.NONE
     }
     logicType(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,9 @@ class CharacterConnectorComponent {
         return t.endObject()
     }
     static createCharacterConnectorComponent(t, e, o, r) {
-        return CharacterConnectorComponent.startCharacterConnectorComponent(t), CharacterConnectorComponent.addDisabled(t, e), CharacterConnectorComponent.addLogicTypeType(t, o), CharacterConnectorComponent.addLogicType(t, r), CharacterConnectorComponent.endCharacterConnectorComponent(t)
+        return CharacterConnectorComponent.startCharacterConnectorComponent(t), CharacterConnectorComponent
+            .addDisabled(t, e), CharacterConnectorComponent.addLogicTypeType(t, o), CharacterConnectorComponent
+            .addLogicType(t, r), CharacterConnectorComponent.endCharacterConnectorComponent(t)
     }
 }
 exports.CharacterConnectorComponent = CharacterConnectorComponent;

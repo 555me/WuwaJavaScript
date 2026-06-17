@@ -9,9 +9,11 @@ const UE = require("ue"),
     ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 class MultiMotorParkourTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.bOe = void 0, this.JGe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.qOe = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController.MotorOnlineRewardRequest(this.Pe.LevelId)
-        }
+        super(...arguments), this.Pe = void 0, this.bOe = void 0, this.JGe = () => new CommonItemSmallItemGrid_1
+            .CommonItemSmallItemGrid, this.qOe = () => {
+                ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController
+                    .MotorOnlineRewardRequest(this.Pe.LevelId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,7 +31,12 @@ class MultiMotorParkourTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.JGe)
     }
     Refresh(t, e, r) {
-        this.Pe = t, this.bOe.RefreshByData(t.RewardList), this.GetText(0).SetText(t.DescString), this.GetText(1)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(t.IsReceived), this.GetButton(3)?.RootUIComp.SetUIActive(t.IsFinished), this.GetText(4)?.SetUIActive(t.IsRunning)
+        this.Pe = t, this.bOe.RefreshByData(t.RewardList), this.GetText(0)
+            .SetText(t.DescString), this.GetText(1)
+            ?.SetUIActive(!1), this.GetItem(5)
+            ?.SetUIActive(t.IsReceived), this.GetButton(3)
+            ?.RootUIComp.SetUIActive(t.IsFinished), this.GetText(4)
+            ?.SetUIActive(t.IsRunning)
     }
 }
 exports.MultiMotorParkourTaskItem = MultiMotorParkourTaskItem;

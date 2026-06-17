@@ -11,10 +11,13 @@ class DangoAbyssCreateRewardTreasureBox {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsDangoAbyssCreateRewardTreasureBox(e, r) {
-        return (r || new DangoAbyssCreateRewardTreasureBox).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new DangoAbyssCreateRewardTreasureBox)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsDangoAbyssCreateRewardTreasureBox(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new DangoAbyssCreateRewardTreasureBox).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r ||
+                new DangoAbyssCreateRewardTreasureBox)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static startDangoAbyssCreateRewardTreasureBox(e) {
         e.startObject(0)
@@ -23,7 +26,8 @@ class DangoAbyssCreateRewardTreasureBox {
         return e.endObject()
     }
     static createDangoAbyssCreateRewardTreasureBox(e) {
-        return DangoAbyssCreateRewardTreasureBox.startDangoAbyssCreateRewardTreasureBox(e), DangoAbyssCreateRewardTreasureBox.endDangoAbyssCreateRewardTreasureBox(e)
+        return DangoAbyssCreateRewardTreasureBox.startDangoAbyssCreateRewardTreasureBox(e),
+            DangoAbyssCreateRewardTreasureBox.endDangoAbyssCreateRewardTreasureBox(e)
     }
 }
 exports.DangoAbyssCreateRewardTreasureBox = DangoAbyssCreateRewardTreasureBox;

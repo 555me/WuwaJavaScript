@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.RoguelikeBlackFlowerInstanceItem = exports.RoguelikeBlackFlowerItem = exports.RoguelikeBlackFlowerOpenParam = void 0;
+        value: !0
+    }), exports.RoguelikeBlackFlowerInstanceItem = exports.RoguelikeBlackFlowerItem = exports
+    .RoguelikeBlackFlowerOpenParam = void 0;
 const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
@@ -19,10 +20,14 @@ class RoguelikeBlackFlowerItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.fFo = () => {
             var e, i = ModelManager_1.ModelManager.RoguelikeModel?.GetParamConfigBySeasonId();
-            i && ((e = new RoguelikeBlackFlowerOpenParam).DropId = i.BlackFlowerDropId, UiManager_1.UiManager.OpenView("RoguelikeBlackFlowerPreviewView", e))
+            i && ((e = new RoguelikeBlackFlowerOpenParam)
+                .DropId = i.BlackFlowerDropId, UiManager_1.UiManager.OpenView(
+                    "RoguelikeBlackFlowerPreviewView", e))
         }, this.Lth = () => {
             var e, i = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData();
-            i && (e = i.SeasonData.US_ - i.SeasonData.xS_, this.GetText(0).SetText(e + "/"), e = i.SeasonData?.US_ ?? 0, this.GetText(1).SetText("" + e))
+            i && (e = i.SeasonData.US_ - i.SeasonData.xS_, this.GetText(0)
+                .SetText(e + "/"), e = i.SeasonData?.US_ ?? 0, this.GetText(1)
+                .SetText("" + e))
         }
     }
     OnRegisterComponent() {
@@ -43,10 +48,15 @@ class RoguelikeBlackFlowerInstanceItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.fFo = () => {
             var e, i = ModelManager_1.ModelManager.RoguelikeModel?.GetParamConfigBySeasonId();
-            i && ((e = new RoguelikeBlackFlowerOpenParam).DropId = i.BlackFlowerDropId, UiManager_1.UiManager.OpenView("RoguelikeBlackFlowerPreviewView", e))
+            i && ((e = new RoguelikeBlackFlowerOpenParam)
+                .DropId = i.BlackFlowerDropId, UiManager_1.UiManager.OpenView(
+                    "RoguelikeBlackFlowerPreviewView", e))
         }, this.Lth = () => {
             var e, i = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData();
-            i && (e = i.SeasonData.US_ - i.SeasonData.xS_, i = i.SeasonData?.US_ ?? 0, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "InstanceDungeon_BlackFlowerTitle"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Rogue_MemoryPlace_Progress", e.toString(), i.toString()))
+            i && (e = i.SeasonData.US_ - i.SeasonData.xS_, i = i.SeasonData?.US_ ?? 0, LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(0), "InstanceDungeon_BlackFlowerTitle"), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(1), "Rogue_MemoryPlace_Progress", e.toString(), i
+                    .toString()))
         }
     }
     OnRegisterComponent() {

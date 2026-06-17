@@ -13,10 +13,12 @@ class ClientTriggerComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsClientTriggerComponent(t, i) {
-        return (i || new ClientTriggerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ClientTriggerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsClientTriggerComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ClientTriggerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ClientTriggerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -24,15 +26,18 @@ class ClientTriggerComponent {
     }
     triggerMatch(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new trigger_match_config_js_1.TriggerMatchConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new trigger_match_config_js_1.TriggerMatchConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     onTriggerEnter(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new triggered_config_js_1.TriggeredConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new triggered_config_js_1.TriggeredConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     onTriggerExit(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new triggered_config_js_1.TriggeredConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new triggered_config_js_1.TriggeredConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startClientTriggerComponent(t) {
         t.startObject(4)

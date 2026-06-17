@@ -12,10 +12,12 @@ class CheckPlayerPosition {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckPlayerPosition(t, e) {
-        return (e || new CheckPlayerPosition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckPlayerPosition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckPlayerPosition(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckPlayerPosition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckPlayerPosition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class CheckPlayerPosition {
         return t.endObject()
     }
     static createCheckPlayerPosition(t, e, i, s, r) {
-        return CheckPlayerPosition.startCheckPlayerPosition(t), CheckPlayerPosition.addType(t, e), CheckPlayerPosition.addRangeType(t, i), CheckPlayerPosition.addRange(t, s), CheckPlayerPosition.addIsOnRange(t, r), CheckPlayerPosition.endCheckPlayerPosition(t)
+        return CheckPlayerPosition.startCheckPlayerPosition(t), CheckPlayerPosition.addType(t, e),
+            CheckPlayerPosition.addRangeType(t, i), CheckPlayerPosition.addRange(t, s), CheckPlayerPosition
+            .addIsOnRange(t, r), CheckPlayerPosition.endCheckPlayerPosition(t)
     }
 }
 exports.CheckPlayerPosition = CheckPlayerPosition;

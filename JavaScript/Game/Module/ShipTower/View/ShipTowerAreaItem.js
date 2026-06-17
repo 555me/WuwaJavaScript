@@ -27,16 +27,25 @@ class ShipTowerAreaItem extends GridProxyAbstract_1.GridProxyAbstract {
         await super.OnBeforeStartAsync()
     }
     OnStart() {
-        this.EA_().bLockStateOnSelect = !0
+        this.EA_()
+            .bLockStateOnSelect = !0
     }
     Refresh(t, e, s) {
-        this.fGt = t, this.GetText(1)?.ShowTextNew(t.Name), this.GetText(2)?.SetText(t.Desc), this.GetText(3)?.SetText(t.TimeContent ?? ""), this.GetSprite(4)?.SetUIActive(!!t.IsFinish), this.GetItem(5)?.SetUIActive(!!t.IsRedPoint), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerAreaItem", ["Refresh", this.fGt])
+        this.fGt = t, this.GetText(1)
+            ?.ShowTextNew(t.Name), this.GetText(2)
+            ?.SetText(t.Desc), this.GetText(3)
+            ?.SetText(t.TimeContent ?? ""), this.GetSprite(4)
+            ?.SetUIActive(!!t.IsFinish), this.GetItem(5)
+            ?.SetUIActive(!!t.IsRedPoint), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69,
+                "ShipTowerAreaItem", ["Refresh", this.fGt])
     }
     OnSelected() {
-        this.EA_().SetToggleState(1), this.ClickCallBack?.(this.fGt)
+        this.EA_()
+            .SetToggleState(1), this.ClickCallBack?.(this.fGt)
     }
     OnDeselected(t) {
-        this.EA_().SetToggleState(0)
+        this.EA_()
+            .SetToggleState(0)
     }
     EA_() {
         return this.GetExtendToggle(0)

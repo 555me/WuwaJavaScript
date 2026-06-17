@@ -14,10 +14,14 @@ const UE = require("ue"),
     ActivityUniversalController_1 = require("./ActivityUniversalController");
 class ActivitySubViewUniversal extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.DFe = () => {
-            var i;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? ActivityUniversalController_1.ActivityUniversalController.ActivityFunctionExecute(this.ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe =
+            void 0, this.ANe = void 0, this.DFe = () => {
+                var i;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? ActivityUniversalController_1
+                    .ActivityUniversalController.ActivityFunctionExecute(this.ActivityBaseData.Id) : (i = this
+                        .ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView(
+                            "QuestView", i))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,15 +34,26 @@ class ActivitySubViewUniversal extends ActivitySubViewBase_1.ActivitySubViewBase
     OnSetData() {}
     async OnBeforeStartAsync() {
         var i = this.GetItem(0),
-            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(1)),
-            i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
-            i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(3));
-        this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.ANe.CreateThenShowByActorAsync(i.GetOwner())
+            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(1)),
+            i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
+            i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(3));
+        this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.ANe
+            .CreateThenShowByActorAsync(i.GetOwner())
     }
     OnStart() {
         var i, t = this.ActivityBaseData.LocalConfig,
             e = this.ActivityBaseData.GetExtraConfig();
-        t && e && (e = t.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(e), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe.SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(e), i = t.Desc, this.DNe.SetContentByTextId(i), e = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId("CollectActivity_reward"), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(e), this.ANe.FunctionButton.SetFunction(this.DFe), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead"), this.ANe.FunctionButton.SetText(t), this.OnRefreshView())
+        t && e && (e = t.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(e), this.LNe.SetActivityBaseData(this
+                .ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe
+            .SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(e), i = t.Desc, this.DNe
+            .SetContentByTextId(i), e = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId(
+                "CollectActivity_reward"), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe
+            .RefreshItemLayout(e), this.ANe.FunctionButton.SetFunction(this.DFe), t = MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead"), this.ANe.FunctionButton
+            .SetText(t), this.OnRefreshView())
     }
     OnRefreshView() {
         this._Fe(), this.FNe()
@@ -49,7 +64,10 @@ class ActivitySubViewUniversal extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     _Fe() {
         var i, t, e = this.ActivityBaseData.GetExtraConfig();
-        e && (i = this.ActivityBaseData.IsUnLock(), e = 0 === e.FunctionType, t = this.ActivityBaseData.GetPreGuideQuestFinishState(), this.ANe.SetPanelConditionVisible(!i), i ? this.ANe.FunctionButton?.SetUiActive(!e || !t) : this.ANe.FunctionButton?.SetUiActive(!1), i || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id))
+        e && (i = this.ActivityBaseData.IsUnLock(), e = 0 === e.FunctionType, t = this.ActivityBaseData
+            .GetPreGuideQuestFinishState(), this.ANe.SetPanelConditionVisible(!i), i ? this.ANe
+            .FunctionButton?.SetUiActive(!e || !t) : this.ANe.FunctionButton?.SetUiActive(!1), i || this.ANe
+            .SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id))
     }
 }
 exports.ActivitySubViewUniversal = ActivitySubViewUniversal;

@@ -12,7 +12,9 @@ class RacingBetsChangeDangoCameraBlendCommand extends RacingBetsCommandBase_1.Ra
     }
     async OnExecute() {
         var e = ModelManager_1.ModelManager.RacingBetsModel.GetDungeonDangoEntityId(this.eyc),
-            e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(e)?.Entity?.GetComponent(1)?.ActorLocationProxy;
+            e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(e)
+            ?.Entity?.GetComponent(1)
+            ?.ActorLocationProxy;
         if (e) {
             const a = new CustomPromise_1.CustomPromise;
             ControllerHolder_1.ControllerHolder.DangoGlobalController.ApplyDangoBeforeMoveCamera(e, () => {

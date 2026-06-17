@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbHitTimeScaleRatio = void 0;
 class FbHitTimeScaleRatio {
     constructor(t) {
-        this.FbDataInternal = t, this.aOh = !1, this.hOh = 0, this.lOh = !1, this._Oh = 0, this.cOh = !1, this.uOh = 0
+        this.FbDataInternal = t, this.aOh = !1, this.hOh = 0, this.lOh = !1, this._Oh = 0, this.cOh = !1, this.uOh =
+            0
     }
     static Create(t) {
         if (t) return new FbHitTimeScaleRatio(t)

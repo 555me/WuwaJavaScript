@@ -14,10 +14,12 @@ class PatrolSpline {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsPatrolSpline(t, i) {
-        return (i || new PatrolSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PatrolSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPatrolSpline(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PatrolSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PatrolSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class PatrolSpline {
     }
     points(t, i) {
         var s = this.bb.__offset(this.bb_pos, 16);
-        return s ? (i || new patrol_spline_point_js_1.PatrolSplinePoint).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new patrol_spline_point_js_1.PatrolSplinePoint)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     pointsLength() {
         var t = this.bb.__offset(this.bb_pos, 16);
@@ -53,7 +56,8 @@ class PatrolSpline {
     }
     patrolRange(t) {
         var i = this.bb.__offset(this.bb_pos, 18);
-        return i ? (t || new patrol_range_js_1.PatrolRange).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new patrol_range_js_1.PatrolRange)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startPatrolSpline(t) {
         t.startObject(8)

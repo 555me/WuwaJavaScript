@@ -11,10 +11,13 @@ class UnlockPhotoMemoryCollectSystemItem {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsUnlockPhotoMemoryCollectSystemItem(t, e) {
-        return (e || new UnlockPhotoMemoryCollectSystemItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new UnlockPhotoMemoryCollectSystemItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUnlockPhotoMemoryCollectSystemItem(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new UnlockPhotoMemoryCollectSystemItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new UnlockPhotoMemoryCollectSystemItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class UnlockPhotoMemoryCollectSystemItem {
         return t.endObject()
     }
     static createUnlockPhotoMemoryCollectSystemItem(t, e, o) {
-        return UnlockPhotoMemoryCollectSystemItem.startUnlockPhotoMemoryCollectSystemItem(t), UnlockPhotoMemoryCollectSystemItem.addType(t, e), UnlockPhotoMemoryCollectSystemItem.addId(t, o), UnlockPhotoMemoryCollectSystemItem.endUnlockPhotoMemoryCollectSystemItem(t)
+        return UnlockPhotoMemoryCollectSystemItem.startUnlockPhotoMemoryCollectSystemItem(t),
+            UnlockPhotoMemoryCollectSystemItem.addType(t, e), UnlockPhotoMemoryCollectSystemItem.addId(t, o),
+            UnlockPhotoMemoryCollectSystemItem.endUnlockPhotoMemoryCollectSystemItem(t)
     }
 }
 exports.UnlockPhotoMemoryCollectSystemItem = UnlockPhotoMemoryCollectSystemItem;

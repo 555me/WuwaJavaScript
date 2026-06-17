@@ -1,7 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.LevelConditionForMoonChasingCheckMainlineTaskDone = exports.LevelConditionForMoonChasingOpenInteractive = exports.LevelConditionForMoonChasingCheckTaskState = exports.LevelConditionForMoonChasingCheckHasNotFinishedTask = exports.LevelConditionForMoonChasingCheckNeedBranch = exports.LevelConditionForMoonChasingCheckHasCanLevelUpBuilding = exports.LevelConditionForMoonChasingCheckTargetBuiltCount = void 0;
+        value: !0
+    }), exports.LevelConditionForMoonChasingCheckMainlineTaskDone = exports
+    .LevelConditionForMoonChasingOpenInteractive = exports.LevelConditionForMoonChasingCheckTaskState = exports
+    .LevelConditionForMoonChasingCheckHasNotFinishedTask = exports.LevelConditionForMoonChasingCheckNeedBranch = exports
+    .LevelConditionForMoonChasingCheckHasCanLevelUpBuilding = exports
+    .LevelConditionForMoonChasingCheckTargetBuiltCount = void 0;
 const ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
@@ -10,7 +14,8 @@ class LevelConditionForMoonChasingCheckTargetBuiltCount extends LevelGeneralBase
         var e = e.LimitParams,
             o = e.get("TargetBuiltCount"),
             e = e.get("Op");
-        return void 0 !== o && void 0 !== e && (o = parseInt(o), this.CheckCompareValue(e, ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuiltBuildingCount(), o))
+        return void 0 !== o && void 0 !== e && (o = parseInt(o), this.CheckCompareValue(e, ModelManager_1
+            .ModelManager.MoonChasingBuildingModel.GetBuiltBuildingCount(), o))
     }
 }
 exports.LevelConditionForMoonChasingCheckTargetBuiltCount = LevelConditionForMoonChasingCheckTargetBuiltCount;
@@ -53,7 +58,8 @@ class LevelConditionForMoonChasingCheckTaskState extends LevelGeneralBase_1.Leve
         var r = parseInt(o),
             o = parseInt(a);
         let t = 0;
-        for (const i of ModelManager_1.ModelManager.MoonChasingBusinessModel.GetHelpEditTeamDataList()) i.GetTeamDataUnLockState() === r && ++t;
+        for (const i of ModelManager_1.ModelManager.MoonChasingBusinessModel.GetHelpEditTeamDataList()) i
+            .GetTeamDataUnLockState() === r && ++t;
         return this.CheckCompareValue(e, t, o)
     }
 }
@@ -67,7 +73,8 @@ exports.LevelConditionForMoonChasingOpenInteractive = LevelConditionForMoonChasi
 class LevelConditionForMoonChasingCheckMainlineTaskDone extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
         e = e.LimitParams.get("MainLineId");
-        return void 0 !== e && 3 === ModelManager_1.ModelManager.MoonChasingTaskModel.GetMainLineState(parseInt(e))
+        return void 0 !== e && 3 === ModelManager_1.ModelManager.MoonChasingTaskModel.GetMainLineState(parseInt(
+            e))
     }
 }
 exports.LevelConditionForMoonChasingCheckMainlineTaskDone = LevelConditionForMoonChasingCheckMainlineTaskDone;

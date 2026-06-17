@@ -16,13 +16,17 @@ class BehaviorTreeDefines {
         this.hIe || (this.hIe = !0, this.lIe = this._Ie()), this.lIe !== e && (this.lIe = e)
     }
     static CanUseLevelAiBehaviorTree(e) {
-        e = e.GetComponent(0)?.GetPbEntityInitData();
-        return !!e?.ComponentsData && !!(0, IComponent_1.getComponent)(e.ComponentsData, "LevelAiComponent")?.BtTreeAsset
+        e = e.GetComponent(0)
+            ?.GetPbEntityInitData();
+        return !!e?.ComponentsData && !!(0, IComponent_1.getComponent)(e.ComponentsData, "LevelAiComponent")
+            ?.BtTreeAsset
     }
     static GetLevelAiBehaviorTreeAssetPath(t) {
-        t = t.GetComponent(0)?.GetPbEntityInitData();
+        t = t.GetComponent(0)
+            ?.GetPbEntityInitData();
         if (t) {
-            t = (0, IComponent_1.getComponent)(t.ComponentsData, "LevelAiComponent")?.BtTreeAsset;
+            t = (0, IComponent_1.getComponent)(t.ComponentsData, "LevelAiComponent")
+                ?.BtTreeAsset;
             if (t && "" !== t) {
                 let e = t.lastIndexOf("."); - 1 === e && (e = t.length);
                 var r = t.lastIndexOf("/", e - 1),
@@ -52,5 +56,9 @@ class BehaviorTreeDefines {
     static GetDoOnceBlackBoardKey(e) {
         return this.DoOnceCheckName + "_" + e
     }
-}(exports.BehaviorTreeDefines = BehaviorTreeDefines).cIe = "/Game/Aki/AI/AINPC/LevelAiBT", BehaviorTreeDefines.uIe = "IsUseLevelAiBehaviorTree", BehaviorTreeDefines.BehaviorTreePatrolStateName = "PATROL_STATE", BehaviorTreeDefines.LevelAiSwitchName = "LEVEL_AI_STOP", BehaviorTreeDefines.PatrolFinishName = "PATROL_COMPLETE", BehaviorTreeDefines.DoOnceCheckName = "DO_ONCE_CHECK", BehaviorTreeDefines.lIe = !1, BehaviorTreeDefines.hIe = !1;
+}(exports.BehaviorTreeDefines = BehaviorTreeDefines)
+.cIe = "/Game/Aki/AI/AINPC/LevelAiBT", BehaviorTreeDefines.uIe = "IsUseLevelAiBehaviorTree", BehaviorTreeDefines
+    .BehaviorTreePatrolStateName = "PATROL_STATE", BehaviorTreeDefines.LevelAiSwitchName = "LEVEL_AI_STOP",
+    BehaviorTreeDefines.PatrolFinishName = "PATROL_COMPLETE", BehaviorTreeDefines.DoOnceCheckName = "DO_ONCE_CHECK",
+    BehaviorTreeDefines.lIe = !1, BehaviorTreeDefines.hIe = !1;
 //# sourceMappingURL=BehaviorTreeDefines.js.map

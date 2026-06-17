@@ -11,10 +11,12 @@ class DestroyQuest {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsDestroyQuest(t, s) {
-        return (s || new DestroyQuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new DestroyQuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDestroyQuest(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DestroyQuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DestroyQuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     questId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class DestroyQuest {
         return t.endObject()
     }
     static createDestroyQuest(t, s, e) {
-        return DestroyQuest.startDestroyQuest(t), DestroyQuest.addQuestId(t, s), DestroyQuest.addIsDestroy(t, e), DestroyQuest.endDestroyQuest(t)
+        return DestroyQuest.startDestroyQuest(t), DestroyQuest.addQuestId(t, s), DestroyQuest.addIsDestroy(t, e),
+            DestroyQuest.endDestroyQuest(t)
     }
 }
 exports.DestroyQuest = DestroyQuest;

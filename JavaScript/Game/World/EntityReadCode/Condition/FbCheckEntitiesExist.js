@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckEntitiesExist = void 0;
 class FbCheckEntitiesExist {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.V1h = !1, this.j1h = void 0, this.Bzh = !1, this.qzh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.V1h = !1, this.j1h = void 0, this.Bzh = !1,
+            this.qzh = !1
     }
     static Create(t) {
         if (t) return new FbCheckEntitiesExist(t)

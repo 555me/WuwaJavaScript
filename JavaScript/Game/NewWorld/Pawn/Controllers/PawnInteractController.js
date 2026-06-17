@@ -38,11 +38,18 @@ const Log_1 = require("../../../../Core/Common/Log"),
     EXECUTION_MAX_HEIGHT_DIFF = 50;
 class InteractEntity {
     constructor(t) {
-        this.IsAdvice = !1, this.Jh = void 0, this.Hte = void 0, this.EntityId = void 0, this.InteractRange = -0, this.cui = 0, this.Crr = -100, this.grr = -9999, this.DirectOptionInstanceIds = [], this.DirectOptionNames = [], this.DirectOptionConditionIcon = [], this.DirectOptionGray = [], this.Jh = t, this.EntityId = t?.Id, this.IsAdvice = void 0 !== t.GetComponent(0).GetAdviceInfo(), this.Hte = t.GetComponent(1), this.DirectOptionInstanceIds = new Array, this.DirectOptionNames = new Array
+        this.IsAdvice = !1, this.Jh = void 0, this.Hte = void 0, this.EntityId = void 0, this.InteractRange = -0,
+            this.cui = 0, this.Crr = -100, this.grr = -9999, this.DirectOptionInstanceIds = [], this
+            .DirectOptionNames = [], this.DirectOptionConditionIcon = [], this.DirectOptionGray = [], this.Jh = t,
+            this.EntityId = t?.Id, this.IsAdvice = void 0 !== t.GetComponent(0)
+            .GetAdviceInfo(), this.Hte = t.GetComponent(1), this.DirectOptionInstanceIds = new Array, this
+            .DirectOptionNames = new Array
     }
     get Priority() {
         var t, i;
-        return this.Jh ? (this.IsAdvice && (i = this.Hte.ActorLocationProxy, t = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy, i = Vector_1.Vector.Distance(i, t), this.cui = MathCommon_1.MathCommon.Clamp(i / this.InteractRange, 0, 1) * this.Crr), this.cui) : this.grr
+        return this.Jh ? (this.IsAdvice && (i = this.Hte.ActorLocationProxy, t = Global_1.Global.BaseCharacter
+            .CharacterActorComponent.ActorLocationProxy, i = Vector_1.Vector.Distance(i, t), this.cui =
+            MathCommon_1.MathCommon.Clamp(i / this.InteractRange, 0, 1) * this.Crr), this.cui) : this.grr
     }
     GetEntity() {
         return this.Jh
@@ -51,18 +58,38 @@ class InteractEntity {
 exports.InteractEntity = InteractEntity;
 class PawnInteractController {
     constructor(t) {
-        this.Hte = void 0, this.frr = void 0, this.prr = void 0, this.vrr = void 0, this.Mrr = void 0, this.Err = void 0, this.Srr = void 0, this.yrr = "", this.Irr = DEFAULT_INTERACT_RANGE, this.Trr = -1, this.$3f = new Map, this.SectorRange = void 0, this.LocationOffset = void 0, this.InteractCameraOffsetConifg = void 0, this.Lrr = -0, this.Drr = "Option", this._i_ = void 0, this.IsTurnAround = !1, this.IsTurnRecoveryImmediately = !1, this.IsWaitTurnComplete = !1, this.IsWaitMontageFinish = void 0, this.A_d = "Dialog", this.D_d = void 0, this.x_d = void 0, this.PreTalkConfigs = void 0, this.PlayerInteractiveRange = void 0, this.IsPlayerTurnAround = !1, this.NUe = 0, this.Rrr = 0, this.Urr = 0, this.InteractEntity = void 0, this.Arr = void 0, this.Prr = Vector_1.Vector.Create(), this.a$t = void 0, this.TempDirectOptionInstances = new Array, this.PreDirectOptionInstances = new Array, this.OnInteractionUpdate = void 0, this.OnInteractActionEnd = void 0, this.rOu = new Set, this.W3f = new Set, this.Q3f = new Map, this.SecondConfirmHandle = 0, this.NeedActiveUi = !0, this.K3f = (t, i) => {
-            !i && this.W3f.has(t) ? (this.W3f.delete(t), this.frr?.ForceUpdate()) : i && !this.W3f.has(t) && (this.W3f.add(t), this.frr?.ForceUpdate())
-        }, this.InteractEntity = new InteractEntity(t.Entity), this.frr = t, this.Hte = t.Entity.GetComponent(1), this.wrr(), this.InteractEntity.InteractRange = Math.max(this.InteractRange, this.InteractExitRange)
+        this.Hte = void 0, this.frr = void 0, this.prr = void 0, this.vrr = void 0, this.Mrr = void 0, this.Err =
+            void 0, this.Srr = void 0, this.yrr = "", this.Irr = DEFAULT_INTERACT_RANGE, this.Trr = -1, this.$3f =
+            new Map, this.SectorRange = void 0, this.LocationOffset = void 0, this.InteractCameraOffsetConifg =
+            void 0, this.Lrr = -0, this.Drr = "Option", this._i_ = void 0, this.IsTurnAround = !1, this
+            .IsTurnRecoveryImmediately = !1, this.IsWaitTurnComplete = !1, this.IsWaitMontageFinish = void 0, this
+            .A_d = "Dialog", this.D_d = void 0, this.x_d = void 0, this.PreTalkConfigs = void 0, this
+            .PlayerInteractiveRange = void 0, this.IsPlayerTurnAround = !1, this.NUe = 0, this.Rrr = 0, this.Urr =
+            0, this.InteractEntity = void 0, this.Arr = void 0, this.Prr = Vector_1.Vector.Create(), this.a$t =
+            void 0, this.TempDirectOptionInstances = new Array, this.PreDirectOptionInstances = new Array, this
+            .OnInteractionUpdate = void 0, this.OnInteractActionEnd = void 0, this.rOu = new Set, this.W3f =
+            new Set, this.Q3f = new Map, this.SecondConfirmHandle = 0, this.NeedActiveUi = !0, this.K3f = (t,
+            i) => {
+                !i && this.W3f.has(t) ? (this.W3f.delete(t), this.frr?.ForceUpdate()) : i && !this.W3f.has(t) && (
+                    this.W3f.add(t), this.frr?.ForceUpdate())
+            }, this.InteractEntity = new InteractEntity(t.Entity), this.frr = t, this.Hte = t.Entity.GetComponent(
+            1), this.wrr(), this.InteractEntity.InteractRange = Math.max(this.InteractRange, this.InteractExitRange)
     }
     Dispose() {
-        this.Hte = void 0, this.frr = void 0, this.prr = void 0, this.Mrr = void 0, this.Err = void 0, this.vrr = void 0, this.Arr = void 0, this.Srr = void 0, this.PlayerInteractiveRange = void 0, this.PreTalkConfigs = void 0, this.SectorRange = void 0, this.OnInteractionUpdate = void 0, this.OnInteractActionEnd = void 0, InteractConfirmController_1.InteractConfirmController.CheckHandleValid(this.SecondConfirmHandle) && InteractConfirmController_1.InteractConfirmController.CancelAction(this.SecondConfirmHandle), this.SecondConfirmHandle = 0, this.W3f.clear();
+        this.Hte = void 0, this.frr = void 0, this.prr = void 0, this.Mrr = void 0, this.Err = void 0, this.vrr =
+            void 0, this.Arr = void 0, this.Srr = void 0, this.PlayerInteractiveRange = void 0, this
+            .PreTalkConfigs = void 0, this.SectorRange = void 0, this.OnInteractionUpdate = void 0, this
+            .OnInteractActionEnd = void 0, InteractConfirmController_1.InteractConfirmController.CheckHandleValid(
+                this.SecondConfirmHandle) && InteractConfirmController_1.InteractConfirmController.CancelAction(this
+                .SecondConfirmHandle), this.SecondConfirmHandle = 0, this.W3f.clear();
         for (const t of this.Q3f.values()) t.EndTask();
         this.Q3f.clear(), this.$3f.clear()
     }
     get DefaultShowOption() {
         var t = this.GetInteractiveOption();
-        return this.HasDynamicOption && "Direct" === t?.DoIntactType && t.TidContent ? PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidContent) : StringUtils_1.StringUtils.IsEmpty(this.yrr) ? void 0 : PublicUtil_1.PublicUtil.GetConfigTextByKey(this.yrr)
+        return this.HasDynamicOption && "Direct" === t?.DoIntactType && t.TidContent ? PublicUtil_1.PublicUtil
+            .GetConfigTextByKey(t.TidContent) : StringUtils_1.StringUtils.IsEmpty(this.yrr) ? void 0 : PublicUtil_1
+            .PublicUtil.GetConfigTextByKey(this.yrr)
     }
     GetInteractType() {
         return this.Drr
@@ -77,30 +104,44 @@ class PawnInteractController {
             this.prr = new Array, this.Mrr = new Array, this.Err = new Array, this.vrr = new Array;
             var e = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent");
             if (e) {
-                if (e.InteractStyleType && (this.NeedActiveUi = !1), this.PreTalkConfigs = e.PreFlow, e.Range && (this.Irr = e.Range), e.RangesByTags)
+                if (e.InteractStyleType && (this.NeedActiveUi = !1), this.PreTalkConfigs = e.PreFlow, e.Range && (
+                        this.Irr = e.Range), e.RangesByTags)
                     for (const r of e.RangesByTags) this.$3f.set(r.Tag, r);
-                if (e.ExitRange && (this.Trr = e.ExitRange), e.SectorRange && (this.SectorRange = e.SectorRange), e.SectorRangeFromPlayerToEntity) switch (e.SectorRangeFromPlayerToEntity.Type) {
+                if (e.ExitRange && (this.Trr = e.ExitRange), e.SectorRange && (this.SectorRange = e.SectorRange), e
+                    .SectorRangeFromPlayerToEntity) switch (e.SectorRangeFromPlayerToEntity.Type) {
                     case IComponent_1.EInteractPlayerDiractionType.LeisureInteraction:
                         this.PlayerInteractiveRange = e.SectorRangeFromPlayerToEntity;
                         break;
                     case IComponent_1.EInteractPlayerDiractionType.Npc:
                 }
-                if (e.InteractPointOffset && (this.LocationOffset = Vector_1.Vector.Create(e.InteractPointOffset.X || 0, e.InteractPointOffset.Y, e.InteractPointOffset.Z)), e.InteractCameraOffsetConfig && (this.InteractCameraOffsetConifg = e.InteractCameraOffsetConfig), e.TidContent && (this.yrr = e.TidContent), e.InterruptMontageType && (this.IsWaitMontageFinish = e.InterruptMontageType), this.Drr = e.DoIntactType, e.TurnAroundType) {
+                if (e.InteractPointOffset && (this.LocationOffset = Vector_1.Vector.Create(e.InteractPointOffset
+                        .X || 0, e.InteractPointOffset.Y, e.InteractPointOffset.Z)), e.InteractCameraOffsetConfig &&
+                    (this.InteractCameraOffsetConifg = e.InteractCameraOffsetConfig), e.TidContent && (this.yrr = e
+                        .TidContent), e.InterruptMontageType && (this.IsWaitMontageFinish = e.InterruptMontageType),
+                    this.Drr = e.DoIntactType, e.TurnAroundType) {
                     switch (e.TurnAroundType) {
                         case IComponent_1.EInteractTurnAround.FaceEachOther:
                         case IComponent_1.EInteractTurnAround.FaceEachOtherWithRecoveryImmediately:
-                            this.IsTurnAround = !0, this.IsPlayerTurnAround = !0, e.IsWaitForTurnAroundComplete && (this.IsWaitTurnComplete = !0);
+                            this.IsTurnAround = !0, this.IsPlayerTurnAround = !0, e.IsWaitForTurnAroundComplete && (
+                                this.IsWaitTurnComplete = !0);
                             break;
                         case IComponent_1.EInteractTurnAround.PlayerTurnToInteractor:
                             this.IsPlayerTurnAround = !0
                     }
-                    e.TurnAroundType === IComponent_1.EInteractTurnAround.FaceEachOtherWithRecoveryImmediately && (this.IsTurnRecoveryImmediately = !0)
+                    e.TurnAroundType === IComponent_1.EInteractTurnAround.FaceEachOtherWithRecoveryImmediately && (
+                        this.IsTurnRecoveryImmediately = !0)
                 }
-                e.InteractAdditionalInfo && (this._i_ = e.InteractAdditionalInfo.Type), this.a$t = e.MatchRoleOption, this.Brr(e)
+                e.InteractAdditionalInfo && (this._i_ = e.InteractAdditionalInfo.Type), this.a$t = e
+                    .MatchRoleOption, this.Brr(e)
             } else this.Lrr = this.Irr;
-            i = t.ComponentDataMap.get("Tys")?.Tys;
-            this.brr(i, e?.RandomInteract, t.GetPbDataId()), this.qrr(i), i && this.frr.SetServerLockInteract(i.UIs, "Init Interact Controller"), this.Grr()
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 7, "[PawnInteractComponent.OnStart] 交互组件初始化失败", ["CreatureGenID:", t.GetOwnerId()], ["PbDataId:", t.GetPbDataId()])
+            i = t.ComponentDataMap.get("Tys")
+                ?.Tys;
+            this.brr(i, e?.RandomInteract, t.GetPbDataId()), this.qrr(i), i && this.frr.SetServerLockInteract(i.UIs,
+                "Init Interact Controller"), this.Grr()
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 7,
+            "[PawnInteractComponent.OnStart] 交互组件初始化失败", ["CreatureGenID:", t.GetOwnerId()], ["PbDataId:", t
+                .GetPbDataId()
+            ])
     }
     qrr(t) {
         if (t?.AIs)
@@ -111,7 +152,9 @@ class PawnInteractController {
             }
     }
     ClearDirectOptions() {
-        this.InteractEntity && (this.InteractEntity.DirectOptionInstanceIds.length = 0, this.InteractEntity.DirectOptionNames.length = 0, this.InteractEntity.DirectOptionConditionIcon.length = 0, this.InteractEntity.DirectOptionGray.length = 0)
+        this.InteractEntity && (this.InteractEntity.DirectOptionInstanceIds.length = 0, this.InteractEntity
+            .DirectOptionNames.length = 0, this.InteractEntity.DirectOptionConditionIcon.length = 0, this
+            .InteractEntity.DirectOptionGray.length = 0)
     }
     UpdateDirectOptions(t, i = !0, e = !0, r = !1) {
         if (!this.prr) return !1;
@@ -120,9 +163,23 @@ class PawnInteractController {
         if (!this.Hte.Owner) return !1;
         if (!this.InteractEntity) return !1;
         if (!this.NeedActiveUi) return !1;
-        if (this.TempDirectOptionInstances.length = 0, this.InteractEntity.DirectOptionInstanceIds.length = 0, this.InteractEntity.DirectOptionNames.length = 0, this.InteractEntity.DirectOptionConditionIcon.length = 0, this.InteractEntity.DirectOptionGray.length = 0, this.HasDynamicOption) return !0;
+        if (this.TempDirectOptionInstances.length = 0, this.InteractEntity.DirectOptionInstanceIds.length = 0, this
+            .InteractEntity.DirectOptionNames.length = 0, this.InteractEntity.DirectOptionConditionIcon.length = 0,
+            this.InteractEntity.DirectOptionGray.length = 0, this.HasDynamicOption) return !0;
         let o = !1;
-        for (const a of this.prr) a.Disabled || ("Direct" !== a.DoIntactType ? o = !0 : r && "Flow" !== a.Type.Type || 1 !== a.CustomOptionType && 3 !== a.CustomOptionType && this.Nrr(a) && this.oOu(a, e) && !!this.InteractEntity.EntityId && ModelManager_1.ModelManager.InteractionModel.CheckOptionUniqueness(this.InteractEntity.EntityId, a, t) && (this.TempDirectOptionInstances.push(a), this.InteractEntity.DirectOptionInstanceIds.push(a.InstanceId), (n = a.TidContent ? PublicUtil_1.PublicUtil.GetConfigTextByKey(a.TidContent) : void 0) && !a.ConditionCheck && a.LockTips?.TidAppendText ? (s = PublicUtil_1.PublicUtil.GetConfigTextByKey(a.LockTips.TidAppendText), s = new StringBuilder_1.StringBuilder(n, InteractionModel_1.COLOR_PREFIX, s, InteractionModel_1.COLOR_SUFFIX), this.InteractEntity.DirectOptionNames.push(s.ToString())) : this.InteractEntity.DirectOptionNames.push(n), a.LockTips ? this.InteractEntity.DirectOptionConditionIcon.push(a.ConditionCheck ? InteractionModel_1.UNLOCK_TEXTURE : InteractionModel_1.LOCK_TEXTURE) : this.InteractEntity.DirectOptionConditionIcon.push(void 0), this.InteractEntity.DirectOptionGray.push(!a.ConditionCheck)));
+        for (const a of this.prr) a.Disabled || ("Direct" !== a.DoIntactType ? o = !0 : r && "Flow" !== a.Type
+            .Type || 1 !== a.CustomOptionType && 3 !== a.CustomOptionType && this.Nrr(a) && this.oOu(a, e) && !!
+            this.InteractEntity.EntityId && ModelManager_1.ModelManager.InteractionModel.CheckOptionUniqueness(
+                this.InteractEntity.EntityId, a, t) && (this.TempDirectOptionInstances.push(a), this
+                .InteractEntity.DirectOptionInstanceIds.push(a.InstanceId), (n = a.TidContent ? PublicUtil_1
+                    .PublicUtil.GetConfigTextByKey(a.TidContent) : void 0) && !a.ConditionCheck && a.LockTips
+                ?.TidAppendText ? (s = PublicUtil_1.PublicUtil.GetConfigTextByKey(a.LockTips.TidAppendText), s =
+                    new StringBuilder_1.StringBuilder(n, InteractionModel_1.COLOR_PREFIX, s, InteractionModel_1
+                        .COLOR_SUFFIX), this.InteractEntity.DirectOptionNames.push(s.ToString())) : this
+                .InteractEntity.DirectOptionNames.push(n), a.LockTips ? this.InteractEntity
+                .DirectOptionConditionIcon.push(a.ConditionCheck ? InteractionModel_1.UNLOCK_TEXTURE :
+                    InteractionModel_1.LOCK_TEXTURE) : this.InteractEntity.DirectOptionConditionIcon.push(
+                    void 0), this.InteractEntity.DirectOptionGray.push(!a.ConditionCheck)));
         let h = !1;
         if (i) {
             if (this.PreDirectOptionInstances.length === this.TempDirectOptionInstances.length) {
@@ -133,7 +190,8 @@ class PawnInteractController {
                     }
             } else h = !0;
             if (h) {
-                TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView(), this.PreDirectOptionInstances.length = 0;
+                TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView(), this.PreDirectOptionInstances
+                    .length = 0;
                 for (const l of this.TempDirectOptionInstances) this.PreDirectOptionInstances.push(l)
             }
         }
@@ -149,7 +207,8 @@ class PawnInteractController {
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 18, "找不到随机交互组件的配置", ["实体配置Id", e])
     }
     Brr(e) {
-        if (e.InteractIcon ? this.A_d = e.InteractIcon : e.InteractDefaultIcon ? this.A_d = e.InteractDefaultIcon : this.A_d = "Dialog", 0 < e.Options?.length)
+        if (e.InteractIcon ? this.A_d = e.InteractIcon : e.InteractDefaultIcon ? this.A_d = e.InteractDefaultIcon :
+            this.A_d = "Dialog", 0 < e.Options?.length)
             for (let t = 0, i = e.Options.length; t < i; t++) {
                 var r = this.Orr(e.Options[t], 0);
                 this.prr.push(r)
@@ -172,7 +231,8 @@ class PawnInteractController {
                 }
     }
     Grr() {
-        this.krr(), this.Frr(), this.vrr.length = 0, this.OnInteractionUpdate && this.OnInteractionUpdate(), this.frr && this.frr.UpdateInteractRange()
+        this.krr(), this.Frr(), this.vrr.length = 0, this.OnInteractionUpdate && this.OnInteractionUpdate(), this
+            .frr && this.frr.UpdateInteractRange()
     }
     IsInSectorRange() {
         if (!this.SectorRange) return !0;
@@ -183,9 +243,11 @@ class PawnInteractController {
                 n = MathCommon_1.MathCommon.WrapAngle(this.SectorRange.End);
             let t = void 0;
             var s = this.Hte.CreatureData.GetEntityType(),
-                s = (t = s === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? this.Hte.ActorRightProxy : this.Hte.ActorForwardProxy, PawnInteractController.cz),
+                s = (t = s === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? this.Hte.ActorRightProxy : this.Hte
+                    .ActorForwardProxy, PawnInteractController.cz),
                 o = PawnInteractController.fz,
-                e = (e.ActorLocationProxy.Subtraction(this.GetInteractPoint(), s), s.Z = 0, s.Normalize(), s.DotProduct(t));
+                e = (e.ActorLocationProxy.Subtraction(this.GetInteractPoint(), s), s.Z = 0, s.Normalize(), s
+                    .DotProduct(t));
             let i = Math.acos(e) * MathUtils_1.MathUtils.RadToDeg;
             if (s.CrossProduct(t, o), 0 < o.Z && (i *= -1), i = MathCommon_1.MathCommon.WrapAngle(i), n < r) {
                 if (i > r || i < n) return !0
@@ -197,14 +259,17 @@ class PawnInteractController {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (!t) return !1;
         if (!this.PlayerInteractiveRange) return !0;
-        if (this.PlayerInteractiveRange.Begin === -MathUtils_1.PI_DEG && this.PlayerInteractiveRange.End === MathUtils_1.PI_DEG) return !0;
+        if (this.PlayerInteractiveRange.Begin === -MathUtils_1.PI_DEG && this.PlayerInteractiveRange.End ===
+            MathUtils_1.PI_DEG) return !0;
         if (t.MoveComp && !t.MoveComp.IsStandardGravity) return this.edc();
         var i = PawnInteractController.cz,
             e = PawnInteractController.fz,
-            t = (i.FromUeVector(this.Hte.ActorLocationProxy), i.SubtractionEqual(t.ActorLocationProxy), i.Z = 0, i.Normalize(), t.ActorForwardProxy),
+            t = (i.FromUeVector(this.Hte.ActorLocationProxy), i.SubtractionEqual(t.ActorLocationProxy), i.Z = 0, i
+                .Normalize(), t.ActorForwardProxy),
             r = i.DotProduct(t);
         let n = Math.acos(r) * MathUtils_1.MathUtils.RadToDeg;
-        return i.CrossProduct(t, e), 0 < e.Z && (n *= -1), n > this.PlayerInteractiveRange.Begin && n < this.PlayerInteractiveRange.End
+        return i.CrossProduct(t, e), 0 < e.Z && (n *= -1), n > this.PlayerInteractiveRange.Begin && n < this
+            .PlayerInteractiveRange.End
     }
     Zuc() {
         if (!this.SectorRange) return !0;
@@ -214,15 +279,18 @@ class PawnInteractController {
         if (n) {
             let t = void 0;
             var s = this.Hte.CreatureData.GetEntityType(),
-                s = (t = s === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? this.Hte.ActorRightProxy : this.Hte.ActorForwardProxy, PawnInteractController.pz),
-                o = (this.Hte.ActorInitGravityRotationProxy.Quaternion().RotateVector(Vector_1.Vector.UpVectorProxy, s), PawnInteractController.tdc),
+                s = (t = s === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? this.Hte.ActorRightProxy : this.Hte
+                    .ActorForwardProxy, PawnInteractController.pz),
+                o = (this.Hte.ActorInitGravityRotationProxy.Quaternion()
+                    .RotateVector(Vector_1.Vector.UpVectorProxy, s), PawnInteractController.tdc),
                 h = (t.CrossProduct(s, o), PawnInteractController.cz),
                 a = PawnInteractController.fz,
                 n = (n.ActorLocationProxy.Subtraction(this.GetInteractPoint(), h), h.Normalize(), h.DotProduct(t)),
                 l = h.DotProduct(o),
                 n = (t.Multiply(n, a), o.Multiply(l, h), h.AdditionEqual(a), h.Normalize(), h.DotProduct(t));
             let i = Math.acos(n) * MathUtils_1.MathUtils.RadToDeg;
-            if (0 !== i && (h.CrossProduct(t, a), 0 < a.DotProduct(s)) && (i *= -1), i = MathCommon_1.MathCommon.WrapAngle(i), r < e) {
+            if (0 !== i && (h.CrossProduct(t, a), 0 < a.DotProduct(s)) && (i *= -1), i = MathCommon_1.MathCommon
+                .WrapAngle(i), r < e) {
                 if (i > e || i < r) return !0
             } else if (i > e && i < r) return !0
         }
@@ -232,25 +300,32 @@ class PawnInteractController {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (!t) return !1;
         if (!this.PlayerInteractiveRange) return !0;
-        if (this.PlayerInteractiveRange.Begin === -MathUtils_1.PI_DEG && this.PlayerInteractiveRange.End === MathUtils_1.PI_DEG) return !0;
+        if (this.PlayerInteractiveRange.Begin === -MathUtils_1.PI_DEG && this.PlayerInteractiveRange.End ===
+            MathUtils_1.PI_DEG) return !0;
         var i = PawnInteractController.cz,
             e = PawnInteractController.fz,
-            r = (i.FromUeVector(this.Hte.ActorLocationProxy), i.SubtractionEqual(t.ActorLocationProxy), i.Normalize(), t.ActorForwardProxy),
+            r = (i.FromUeVector(this.Hte.ActorLocationProxy), i.SubtractionEqual(t.ActorLocationProxy), i
+            .Normalize(), t.ActorForwardProxy),
             n = t.ActorRightProxy,
             s = i.DotProduct(r),
             o = i.DotProduct(n),
             s = (r.Multiply(s, e), n.Multiply(o, i), i.AdditionEqual(e), i.Normalize(), i.DotProduct(r));
         let h = Math.acos(s) * MathUtils_1.MathUtils.RadToDeg;
-        return 0 !== h && (i.CrossProduct(r, e), 0 < e.DotProduct(t.ActorUpProxy)) && (h *= -1), h > this.PlayerInteractiveRange.Begin && h < this.PlayerInteractiveRange.End
+        return 0 !== h && (i.CrossProduct(r, e), 0 < e.DotProduct(t.ActorUpProxy)) && (h *= -1), h > this
+            .PlayerInteractiveRange.Begin && h < this.PlayerInteractiveRange.End
     }
     IsMatchRoleOption() {
-        return !this.a$t || this.a$t?.length <= 0 ? !ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam : SceneTeamController_1.SceneTeamController.IsMatchRoleOption(this.a$t)
+        return !this.a$t || this.a$t?.length <= 0 ? !ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam :
+            SceneTeamController_1.SceneTeamController.IsMatchRoleOption(this.a$t)
     }
     GetInteractPoint() {
         this.Prr.DeepCopy(this.Hte.ActorLocationProxy);
         var t = PawnInteractController.cz,
             i = this.LocationOffset;
-        return !i || 0 === i.X && 0 === i.Y && 0 === i.Z || (0 !== i.X && (this.Hte.ActorForwardProxy.Multiply(i.X, t), this.Prr.AdditionEqual(t)), 0 !== i.Y && (this.Hte.ActorRightProxy.Multiply(i.Y, t), this.Prr.AdditionEqual(t)), 0 !== i.Z && (this.Hte.ActorUpProxy.Multiply(i.Z, t), this.Prr.AdditionEqual(t))), this.Prr
+        return !i || 0 === i.X && 0 === i.Y && 0 === i.Z || (0 !== i.X && (this.Hte.ActorForwardProxy.Multiply(i.X,
+            t), this.Prr.AdditionEqual(t)), 0 !== i.Y && (this.Hte.ActorRightProxy.Multiply(i.Y, t), this
+            .Prr.AdditionEqual(t)), 0 !== i.Z && (this.Hte.ActorUpProxy.Multiply(i.Z, t), this.Prr
+            .AdditionEqual(t))), this.Prr
     }
     GetCameraOffsetConfig() {
         return this.InteractCameraOffsetConifg
@@ -291,17 +366,29 @@ class PawnInteractController {
         return a.Init(++this.NUe, t, e, o, h, i, r, n, s, t.OptionLockTip), a
     }
     AddDynamicInteractOption(t, i, e, r = !1, n = !0) {
-        if (!this.prr) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 36, "AddDynamicInteractOption failed. Controller is not init", ["PbDataId", this.GetPbDataId()]), -1;
+        if (!this.prr) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 36,
+            "AddDynamicInteractOption failed. Controller is not init", ["PbDataId", this.GetPbDataId()]), -1;
         let s = 0,
             o = 0;
-        i && (i instanceof LevelGeneralContextDefine_1.QuestContext ? (o = 1, s = i.QuestId) : i instanceof LevelGeneralContextDefine_1.GeneralLogicTreeContext && i.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (o = 1, s = i.TreeConfigId));
+        i && (i instanceof LevelGeneralContextDefine_1.QuestContext ? (o = 1, s = i.QuestId) :
+            i instanceof LevelGeneralContextDefine_1.GeneralLogicTreeContext && i.BtType === Protocol_1.Aki
+            .Protocol.hps.Proto_BtTypeQuest && (o = 1, s = i.TreeConfigId));
         r = this.Orr(t, 1, i, 0, o, r);
-        return r.OptionContentId = s, void 0 !== e && (r.TidContent = e), "Direct" === t.DoIntactType && (this.D_d = t.Guid, this.x_d = t.Icon), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "AddDynamicInteractOption success", ["PbDataId", this.GetPbDataId()]), this.prr.push(r), this.Mrr.push(r), 1 === o && (this.Err.push(r), this.Vrr()), i && (e = this.Hrr(r.Context), this.ChangeOptionDisabled(r.InstanceId, !e)), this.NeedActiveUi && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]设置为无法交互"), this.ChangeOptionDisabled(r.InstanceId, !1)), n && this.Grr(), this.frr?.Entity.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.frr.Entity, EventDefine_1.EEventName.OnAddDynamicOption), r.InstanceId
+        return r.OptionContentId = s, void 0 !== e && (r.TidContent = e), "Direct" === t.DoIntactType && (this.D_d =
+                t.Guid, this.x_d = t.Icon), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36,
+                "AddDynamicInteractOption success", ["PbDataId", this.GetPbDataId()]), this.prr.push(r), this.Mrr
+            .push(r), 1 === o && (this.Err.push(r), this.Vrr()), i && (e = this.Hrr(r.Context), this
+                .ChangeOptionDisabled(r.InstanceId, !e)), this.NeedActiveUi && (Log_1.Log.CheckDebug() && Log_1.Log
+                .Debug("Panoramic", 45, "[环视]设置为无法交互"), this.ChangeOptionDisabled(r.InstanceId, !1)), n && this
+            .Grr(), this.frr?.Entity.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.frr.Entity,
+                EventDefine_1.EEventName.OnAddDynamicOption), r.InstanceId
     }
     Vrr() {
         this.Err.sort((t, i) => {
-            t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t.OptionContentId), i = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i.OptionContentId);
-            return t && i ? t.Type !== i.Type ? t.Type - i.Type : t.ChapterId !== i.ChapterId ? t.ChapterId - i.ChapterId : t.Id - i.Id : -1
+            t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t.OptionContentId), i = ModelManager_1
+                .ModelManager.QuestNewModel.GetQuest(i.OptionContentId);
+            return t && i ? t.Type !== i.Type ? t.Type - i.Type : t.ChapterId !== i.ChapterId ? t
+                .ChapterId - i.ChapterId : t.Id - i.Id : -1
         })
     }
     RemoveDynamicInteractOption(i) {
@@ -324,14 +411,19 @@ class PawnInteractController {
             if (this.prr[t].Guid === i) {
                 n = !0, this.prr.splice(t, 1)[0].Dispose();
                 break
-            } return n && this.Grr(), this.frr?.Entity.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.frr.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption), this.D_d === i && (this.D_d = void 0, this.x_d = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "RemoveDynamicInteractOption success", ["PbDataId", this.GetPbDataId()], ["IsMatch", n]), n
+            } return n && this.Grr(), this.frr?.Entity.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.frr
+            .Entity, EventDefine_1.EEventName.OnRemoveDynamicOption), this.D_d === i && (this.D_d = void 0, this
+            .x_d = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36,
+            "RemoveDynamicInteractOption success", ["PbDataId", this.GetPbDataId()], ["IsMatch", n]), n
     }
     AddClientInteractOption(t, i, e = "Option", r, n, s = 0, o, h) {
         var a = new LevelGameplayActionsDefine_1.CommonActionInfo,
             t = (a.Params = t, new Array),
             a = (t.push(a), new LevelGameplayActionsDefine_1.CommonInteractActions),
             t = (a.Actions = t, new LevelGameplayActionsDefine_1.CommonInteractOption);
-        return t.Type = a, t.Condition = i, t.DoIntactType = e, r && (t.Range = r), n && (t.TidContent = n), o && (this.LocationOffset = o), this.prr ? (a = this.Orr(t, 3, void 0, s), this.prr.push(a), this.Grr(), void 0 !== h && (this.IsPlayerTurnAround = h), a.InstanceId) : -1
+        return t.Type = a, t.Condition = i, t.DoIntactType = e, r && (t.Range = r), n && (t.TidContent = n), o && (
+            this.LocationOffset = o), this.prr ? (a = this.Orr(t, 3, void 0, s), this.prr.push(a), this.Grr(),
+            void 0 !== h && (this.IsPlayerTurnAround = h), a.InstanceId) : -1
     }
     RemoveClientInteractOption(i) {
         if (!this.prr) return !1;
@@ -346,7 +438,8 @@ class PawnInteractController {
         if (this.prr)
             for (const i of this.prr) {
                 var t;
-                i.Context && 1 === i.OptionType && (t = this.Hrr(i.Context), this.ChangeOptionDisabled(i.InstanceId, !t))
+                i.Context && 1 === i.OptionType && (t = this.Hrr(i.Context), this.ChangeOptionDisabled(i.InstanceId,
+                    !t))
             }
     }
     ChangeOptionText(i, t) {
@@ -380,10 +473,12 @@ class PawnInteractController {
     }
     get ShowOptions() {
         var e = new Array;
-        for (const t of this.Err) StringUtils_1.StringUtils.IsEmpty(t.TidContent) || t.Disabled || "Option" !== t.DoIntactType || this.Nrr(t) && e.push(t);
+        for (const t of this.Err) StringUtils_1.StringUtils.IsEmpty(t.TidContent) || t.Disabled || "Option" !== t
+            .DoIntactType || this.Nrr(t) && e.push(t);
         for (let t = 0, i = this.prr.length; t < i; t++) {
             var r = this.prr[t];
-            StringUtils_1.StringUtils.IsEmpty(r.TidContent) || r.Disabled || "Option" !== r.DoIntactType || 1 === r.ContentType || this.Nrr(r) && e.push(r)
+            StringUtils_1.StringUtils.IsEmpty(r.TidContent) || r.Disabled || "Option" !== r.DoIntactType || 1 === r
+                .ContentType || this.Nrr(r) && e.push(r)
         }
         return e.push(void 0), e
     }
@@ -417,7 +512,9 @@ class PawnInteractController {
             }
     }
     InteractOption(t = 0) {
-        t >= this.prr.length || !(t = this.prr[t]).Disabled && this.Nrr(t) && (PlotController_1.PlotController.EndInteraction("Flow" === t.Type.Type), TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(t, this))
+        t >= this.prr.length || !(t = this.prr[t])
+            .Disabled && this.Nrr(t) && (PlotController_1.PlotController.EndInteraction("Flow" === t.Type.Type),
+                TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(t, this))
     }
     Nrr(i) {
         let t = !1;
@@ -426,7 +523,9 @@ class PawnInteractController {
                 if ("CompareVar" === n.Type) {
                     t = !0;
                     break
-                } if (i.ConditionCheck = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition, this.Hte.Owner, t ? i.Context : LevelGeneralContextDefine_1.EntityContext.Create(this.Hte.Entity.Id)), !i.ConditionCheck && !i.LockTips) return !1;
+                } if (i.ConditionCheck = ControllerHolder_1.ControllerHolder.LevelGeneralController
+            .CheckConditionNew(i.Condition, this.Hte.Owner, t ? i.Context : LevelGeneralContextDefine_1
+                .EntityContext.Create(this.Hte.Entity.Id)), !i.ConditionCheck && !i.LockTips) return !1;
         if (3 === i.OptionType && 1 === i.CustomOptionType) {
             var e = this.Hte;
             if (e) {
@@ -439,7 +538,9 @@ class PawnInteractController {
         }
         if (i.Context) {
             let t = 0;
-            if (6 === i.Context.Type && i.Context.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? t = i.Context.TreeConfigId : 2 === i.Context.Type && (t = i.Context.QuestId), t) return !ModelManager_1.ModelManager.QuestNewModel.CheckNeedBanQuestPushByFocusMode(t)
+            if (6 === i.Context.Type && i.Context.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? t = i
+                .Context.TreeConfigId : 2 === i.Context.Type && (t = i.Context.QuestId), t) return !ModelManager_1
+                .ModelManager.QuestNewModel.CheckNeedBanQuestPushByFocusMode(t)
         }
         return !0
     }
@@ -452,8 +553,21 @@ class PawnInteractController {
     jrr() {
         var t, i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity,
             e = i.Entity.GetComponent(3),
-            i = i.Entity.GetComponent(31)?.ExecutionTrace;
-        return i ? (TraceElementCommon_1.TraceElementCommon.SetStartLocation(i, e.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetEndLocation(i, this.Hte.ActorLocationProxy), !!TraceElementCommon_1.TraceElementCommon.LineTrace(i, PROFILE_DETECT_VISIBLE_BLOCK) && (t = PawnInteractController.cz, e.ActorUpProxy.Multiply(e.HalfHeight - DETECT_VISIBLE_BLOCK_HEIGHT_OFFSET, t), e.ActorLocationProxy.Addition(t, t), TraceElementCommon_1.TraceElementCommon.SetStartLocation(i, t), (0, RegisterComponent_1.isComponentInstance)(this.Hte, 3) ? (e = PawnInteractController.fz, this.Hte.ActorUpProxy.Multiply(this.Hte.HalfHeight - DETECT_VISIBLE_BLOCK_HEIGHT_OFFSET, e), this.Hte.ActorLocationProxy.Addition(e, e), TraceElementCommon_1.TraceElementCommon.SetEndLocation(i, e)) : TraceElementCommon_1.TraceElementCommon.SetEndLocation(i, this.Hte.ActorLocationProxy), !!TraceElementCommon_1.TraceElementCommon.LineTrace(i, PROFILE_DETECT_VISIBLE_BLOCK))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "ExecutionTrace is undefined"), !1)
+            i = i.Entity.GetComponent(31)
+            ?.ExecutionTrace;
+        return i ? (TraceElementCommon_1.TraceElementCommon.SetStartLocation(i, e.ActorLocationProxy),
+            TraceElementCommon_1.TraceElementCommon.SetEndLocation(i, this.Hte.ActorLocationProxy), !!
+            TraceElementCommon_1.TraceElementCommon.LineTrace(i, PROFILE_DETECT_VISIBLE_BLOCK) && (t =
+                PawnInteractController.cz, e.ActorUpProxy.Multiply(e.HalfHeight -
+                    DETECT_VISIBLE_BLOCK_HEIGHT_OFFSET, t), e.ActorLocationProxy.Addition(t, t),
+                TraceElementCommon_1.TraceElementCommon.SetStartLocation(i, t), (0, RegisterComponent_1
+                    .isComponentInstance)(this.Hte, 3) ? (e = PawnInteractController.fz, this.Hte.ActorUpProxy
+                    .Multiply(this.Hte.HalfHeight - DETECT_VISIBLE_BLOCK_HEIGHT_OFFSET, e), this.Hte
+                    .ActorLocationProxy.Addition(e, e), TraceElementCommon_1.TraceElementCommon.SetEndLocation(
+                        i, e)) : TraceElementCommon_1.TraceElementCommon.SetEndLocation(i, this.Hte
+                    .ActorLocationProxy), !!TraceElementCommon_1.TraceElementCommon.LineTrace(i,
+                    PROFILE_DETECT_VISIBLE_BLOCK))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction",
+            36, "ExecutionTrace is undefined"), !1)
     }
     HandlePreInterativeLogic() {
         this.PreTalkConfigs
@@ -465,7 +579,8 @@ class PawnInteractController {
         for (const r of this.Mrr)
             if (6 === r.Context.Type) {
                 var i = r.Context.TreeConfigId,
-                    e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i)?.GetNode(r.Context.NodeId);
+                    e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i)
+                    ?.GetNode(r.Context.NodeId);
                 if (e && e instanceof ChildQuestNodeBase_1.ChildQuestNodeBase)
                     for (const n of t)
                         if (e.ChildQuestType === n) return !0
@@ -514,16 +629,36 @@ class PawnInteractController {
                 if (i.Guid === t) return i
     }
     HandleInteractRequest() {
-        this.frr?.Valid && (WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.frr.Entity.Id) === Protocol_1.Aki.Protocol.kks.Proto_Npc && (this.frr.Entity.GetComponent(50)?.MoveController)?.PushMoveInfo(), this.frr.SetInteractionState(!1, "发送交互请求"), InputDistributeController_1.InputDistributeController.RefreshInputTag()), this.OnInteractActionEnd && this.OnInteractActionEnd()
+        this.frr?.Valid && (WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.frr.Entity.Id) === Protocol_1
+            .Aki.Protocol.kks.Proto_Npc && (this.frr.Entity.GetComponent(50)
+                ?.MoveController)
+            ?.PushMoveInfo(), this.frr.SetInteractionState(!1, "发送交互请求"), InputDistributeController_1
+            .InputDistributeController.RefreshInputTag()), this.OnInteractActionEnd && this
+        .OnInteractActionEnd()
     }
     HandleInteractResponse(t, i) {
-        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"), this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "交互失败", ["errorCode", t]), this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 21923), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(155)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
+        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"), this.frr.SetInteractionState(
+            !0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                "Interaction", 36, "交互失败", ["errorCode", t]), this.frr.SetServerLockInteract(!1, "交互失败"), t !==
+            Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n
+            .Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1
+            .Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n
+            .Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n
+            .Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n
+            .Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity &&
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 21923), !
+            ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") &&
+            PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(
+            155)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnInteractDropItemSuccess))
     }
     HandleInteractClientAction() {
-        this.frr?.Valid && (this.frr.SetInteractionState(!1, "执行纯客户端行为"), InputDistributeController_1.InputDistributeController.RefreshInputTag())
+        this.frr?.Valid && (this.frr.SetInteractionState(!1, "执行纯客户端行为"), InputDistributeController_1
+            .InputDistributeController.RefreshInputTag())
     }
     FinishInteractClientAction() {
-        this.frr?.Valid && (this.frr.SetInteractionState(!0, "完成纯客户端行为"), InputDistributeController_1.InputDistributeController.RefreshInputTag())
+        this.frr?.Valid && (this.frr.SetInteractionState(!0, "完成纯客户端行为"), InputDistributeController_1
+            .InputDistributeController.RefreshInputTag())
     }
     Hrr(t) {
         if (!t) return !0;
@@ -550,7 +685,9 @@ class PawnInteractController {
         if (this.prr && 0 < this.prr?.length) {
             let t = "";
             for (const e of this.prr) {
-                t = (t = (t = (t = t + ("选项: " + (e.TidContent || "空名字")) + "\t\t") + ("交互选项类型: " + LevelGameplayActionsDefine_1.optionTypeLogString[e.OptionType]) + "\t\t") + ("交互类型: " + e.DoIntactType) + "\t\t") + ("Enable: " + !e.Disabled) + "\t\t";
+                t = (t = (t = (t = t + ("选项: " + (e.TidContent || "空名字")) + "\t\t") + ("交互选项类型: " +
+                    LevelGameplayActionsDefine_1.optionTypeLogString[e.OptionType]) + "\t\t") + ("交互类型: " +
+                    e.DoIntactType) + "\t\t") + ("Enable: " + !e.Disabled) + "\t\t";
                 var i = this.Nrr(e);
                 if (t += "满足开启条件: " + i, !i)
                     for (const r of e.Condition.Conditions) t = (t += "\n") + "Condition: " + JSON.stringify(r);
@@ -567,11 +704,14 @@ class PawnInteractController {
                 var e = r.ExitRange || this.Trr;
                 t(r.Tag, r.Range, e, this.LocationOffset, () => {
                     var t;
-                    this.W3f.add(r.Tag), this.Q3f.has(r.Tag) || (t = this.frr.PlayerTagComponent.ListenForTagAddOrRemove(r.Tag, this.K3f), this.Q3f.set(r.Tag, t)), this.frr?.PlayerTagComponent?.HasExactTag(r.Tag) && this.frr?.ForceUpdate()
+                    this.W3f.add(r.Tag), this.Q3f.has(r.Tag) || (t = this.frr.PlayerTagComponent
+                            .ListenForTagAddOrRemove(r.Tag, this.K3f), this.Q3f.set(r.Tag, t)), this.frr
+                        ?.PlayerTagComponent?.HasExactTag(r.Tag) && this.frr?.ForceUpdate()
                 }, () => {
                     this.W3f.delete(r.Tag);
                     var t = this.Q3f.get(r.Tag);
-                    t && (t.EndTask(), this.Q3f.delete(r.Tag)), this.frr?.PlayerTagComponent?.HasExactTag(r.Tag) && this.frr?.ForceUpdate()
+                    t && (t.EndTask(), this.Q3f.delete(r.Tag)), this.frr?.PlayerTagComponent?.HasExactTag(r
+                        .Tag) && this.frr?.ForceUpdate()
                 })
             }
     }
@@ -583,5 +723,7 @@ class PawnInteractController {
             if (this.frr?.PlayerTagComponent?.HasExactTag(t)) return !0;
         return !1
     }
-}(exports.PawnInteractController = PawnInteractController).cz = Vector_1.Vector.Create(), PawnInteractController.fz = Vector_1.Vector.Create(), PawnInteractController.pz = Vector_1.Vector.Create(), PawnInteractController.tdc = Vector_1.Vector.Create();
+}(exports.PawnInteractController = PawnInteractController)
+.cz = Vector_1.Vector.Create(), PawnInteractController.fz = Vector_1.Vector.Create(), PawnInteractController.pz =
+    Vector_1.Vector.Create(), PawnInteractController.tdc = Vector_1.Vector.Create();
 //# sourceMappingURL=PawnInteractController.js.map

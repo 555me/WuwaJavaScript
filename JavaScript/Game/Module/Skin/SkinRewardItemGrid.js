@@ -36,7 +36,8 @@ class SkinRewardItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGr
         return !1
     }
     OnExtendToggleClicked() {
-        ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Mne, !1), this.OnClickRecommendSkinButtonCallback(this.Mne)
+        ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Mne, !1), this
+            .OnClickRecommendSkinButtonCallback(this.Mne)
     }
 }
 exports.SkinRewardItemGrid = SkinRewardItemGrid;

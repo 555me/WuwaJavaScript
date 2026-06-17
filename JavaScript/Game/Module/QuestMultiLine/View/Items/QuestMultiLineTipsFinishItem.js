@@ -19,7 +19,8 @@ class QuestMultiLineTipsFinishItem extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = []
     }
     RefreshHead(e) {
-        this.Si_ = e, this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils.GetComponentIconTexture(this.Si_), this.GetTexture(0))
+        this.Si_ = e, this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils.GetComponentIconTexture(
+            this.Si_), this.GetTexture(0))
     }
 }
 exports.QuestMultiLineTipsFinishItem = QuestMultiLineTipsFinishItem;

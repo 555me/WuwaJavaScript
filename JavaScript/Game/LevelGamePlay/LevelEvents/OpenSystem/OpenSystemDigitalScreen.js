@@ -10,7 +10,8 @@ class OpenSystemDigitalScreen extends OpenSystemBase_1.OpenSystemBase {
         var t;
         return !(!e || !e.BoardId) && (t = {
             FadeBeforeHide: e.FadeInScreenWhenClose ?? !1
-        }, await DigitalScreenController_1.DigitalScreenController.OpenDigitalScreenById(e.BoardId, t, 9 === r?.Type))
+        }, await DigitalScreenController_1.DigitalScreenController.OpenDigitalScreenById(e.BoardId, t,
+            9 === r?.Type))
     }
     GetViewName(e) {
         e = ModelManager_1.ModelManager.DigitalScreenModel.GetDataConfig(e.BoardId);

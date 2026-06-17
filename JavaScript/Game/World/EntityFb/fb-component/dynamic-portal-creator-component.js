@@ -12,10 +12,13 @@ class DynamicPortalCreatorComponent {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsDynamicPortalCreatorComponent(t, r) {
-        return (r || new DynamicPortalCreatorComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new DynamicPortalCreatorComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDynamicPortalCreatorComponent(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new DynamicPortalCreatorComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r ||
+                new DynamicPortalCreatorComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class DynamicPortalCreatorComponent {
     }
     modelType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_dynamic_portal_create_js_1.UnionDynamicPortalCreate.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_dynamic_portal_create_js_1.UnionDynamicPortalCreate
+            .NONE
     }
     model(t) {
         var r = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +49,9 @@ class DynamicPortalCreatorComponent {
         return t.endObject()
     }
     static createDynamicPortalCreatorComponent(t, r, o, e) {
-        return DynamicPortalCreatorComponent.startDynamicPortalCreatorComponent(t), DynamicPortalCreatorComponent.addDisabled(t, r), DynamicPortalCreatorComponent.addModelType(t, o), DynamicPortalCreatorComponent.addModel(t, e), DynamicPortalCreatorComponent.endDynamicPortalCreatorComponent(t)
+        return DynamicPortalCreatorComponent.startDynamicPortalCreatorComponent(t), DynamicPortalCreatorComponent
+            .addDisabled(t, r), DynamicPortalCreatorComponent.addModelType(t, o), DynamicPortalCreatorComponent
+            .addModel(t, e), DynamicPortalCreatorComponent.endDynamicPortalCreatorComponent(t)
     }
 }
 exports.DynamicPortalCreatorComponent = DynamicPortalCreatorComponent;

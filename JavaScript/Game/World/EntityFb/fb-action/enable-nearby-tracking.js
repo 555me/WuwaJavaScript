@@ -12,10 +12,12 @@ class EnableNearbyTracking {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsEnableNearbyTracking(t, r) {
-        return (r || new EnableNearbyTracking).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new EnableNearbyTracking)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnableNearbyTracking(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new EnableNearbyTracking).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new EnableNearbyTracking)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isEnable() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class EnableNearbyTracking {
     }
     controlTypeType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_control_tracking_type_js_1.UnionControlTrackingType.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_control_tracking_type_js_1.UnionControlTrackingType
+            .NONE
     }
     controlType(t) {
         var r = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,9 @@ class EnableNearbyTracking {
         return t.endObject()
     }
     static createEnableNearbyTracking(t, r, e, a) {
-        return EnableNearbyTracking.startEnableNearbyTracking(t), EnableNearbyTracking.addIsEnable(t, r), EnableNearbyTracking.addControlTypeType(t, e), EnableNearbyTracking.addControlType(t, a), EnableNearbyTracking.endEnableNearbyTracking(t)
+        return EnableNearbyTracking.startEnableNearbyTracking(t), EnableNearbyTracking.addIsEnable(t, r),
+            EnableNearbyTracking.addControlTypeType(t, e), EnableNearbyTracking.addControlType(t, a),
+            EnableNearbyTracking.endEnableNearbyTracking(t)
     }
 }
 exports.EnableNearbyTracking = EnableNearbyTracking;

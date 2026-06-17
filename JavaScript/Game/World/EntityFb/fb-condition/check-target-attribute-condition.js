@@ -13,10 +13,13 @@ class CheckTargetAttributeCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCheckTargetAttributeCondition(t, i) {
-        return (i || new CheckTargetAttributeCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CheckTargetAttributeCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckTargetAttributeCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckTargetAttributeCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new CheckTargetAttributeCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -32,7 +35,8 @@ class CheckTargetAttributeCondition {
     }
     onlinePlayerConditionTargetOptionType() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1.UnionOnlinePlayerConditionTarget.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1
+            .UnionOnlinePlayerConditionTarget.NONE
     }
     onlinePlayerConditionTargetOption(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
@@ -60,7 +64,11 @@ class CheckTargetAttributeCondition {
         return t.endObject()
     }
     static createCheckTargetAttributeCondition(t, i, e, n, r, o) {
-        return CheckTargetAttributeCondition.startCheckTargetAttributeCondition(t), CheckTargetAttributeCondition.addType(t, i), CheckTargetAttributeCondition.addOptionType(t, e), CheckTargetAttributeCondition.addOption(t, n), CheckTargetAttributeCondition.addOnlinePlayerConditionTargetOptionType(t, r), CheckTargetAttributeCondition.addOnlinePlayerConditionTargetOption(t, o), CheckTargetAttributeCondition.endCheckTargetAttributeCondition(t)
+        return CheckTargetAttributeCondition.startCheckTargetAttributeCondition(t), CheckTargetAttributeCondition
+            .addType(t, i), CheckTargetAttributeCondition.addOptionType(t, e), CheckTargetAttributeCondition
+            .addOption(t, n), CheckTargetAttributeCondition.addOnlinePlayerConditionTargetOptionType(t, r),
+            CheckTargetAttributeCondition.addOnlinePlayerConditionTargetOption(t, o), CheckTargetAttributeCondition
+            .endCheckTargetAttributeCondition(t)
     }
 }
 exports.CheckTargetAttributeCondition = CheckTargetAttributeCondition;

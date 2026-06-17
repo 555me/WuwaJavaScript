@@ -12,14 +12,17 @@ class PreloadAction {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPreloadAction(t, e) {
-        return (e || new PreloadAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PreloadAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPreloadAction(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PreloadAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PreloadAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     preloadObjectTypeType() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_preload_object_type_config_js_1.UnionPreloadObjectTypeConfig.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_preload_object_type_config_js_1
+            .UnionPreloadObjectTypeConfig.NONE
     }
     preloadObjectType(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,8 @@ class PreloadAction {
         return t.endObject()
     }
     static createPreloadAction(t, e, o) {
-        return PreloadAction.startPreloadAction(t), PreloadAction.addPreloadObjectTypeType(t, e), PreloadAction.addPreloadObjectType(t, o), PreloadAction.endPreloadAction(t)
+        return PreloadAction.startPreloadAction(t), PreloadAction.addPreloadObjectTypeType(t, e), PreloadAction
+            .addPreloadObjectType(t, o), PreloadAction.endPreloadAction(t)
     }
 }
 exports.PreloadAction = PreloadAction;

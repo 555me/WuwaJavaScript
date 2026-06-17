@@ -9,7 +9,8 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
     DEFAULT_PARAM = "0";
 class SkipTaskQuestTreeNode extends SkipTask_1.SkipTask {
     OnRun(e, r) {
-        e = "string" == typeof e ? Number(e) : e, e = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromNodeId(e);
+        e = "string" == typeof e ? Number(e) : e, e = ModelManager_1.ModelManager.QuestTreeModel
+            .GetNodeDataFromNodeId(e);
         let i = !1,
             a = 0;
         if (e) {
@@ -23,7 +24,8 @@ class SkipTaskQuestTreeNode extends SkipTask_1.SkipTask {
                 }
             }
         }
-        UiManager_1.UiManager.OpenView("QuestView", a), i || r === DEFAULT_PARAM || ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(r), this.Finish()
+        UiManager_1.UiManager.OpenView("QuestView", a), i || r === DEFAULT_PARAM || ScrollingTipsController_1
+            .ScrollingTipsController.ShowTipsByTextId(r), this.Finish()
     }
 }
 exports.SkipTaskQuestTreeNode = SkipTaskQuestTreeNode;

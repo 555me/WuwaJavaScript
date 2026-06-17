@@ -16,7 +16,9 @@ class PersonalRoleMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMe
             ItemConfigId: e,
             SkinId: o.GetRoleSkinId(),
             BottomTextId: "Text_LevelShow_Text",
-            BottomTextParameter: [o.GetLevelData().GetLevel()]
+            BottomTextParameter: [o.GetLevelData()
+                .GetLevel()
+            ]
         };
         this.Apply(e)
     }

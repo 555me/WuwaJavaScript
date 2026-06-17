@@ -67,7 +67,9 @@ class ReferenceTriggerVolumeLogic {
         }
     }
     kre(e, t) {
-        t?.IsValid() && (this.yu1.has(e) && this.OnCollisionExitFunc(e, RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()), t.OnActorBeginOverlap.Clear(), t.OnActorEndOverlap.Clear())
+        t?.IsValid() && (this.yu1.has(e) && this.OnCollisionExitFunc(e, RoleTriggerController_1
+                .RoleTriggerController.GetMyRoleTrigger()), t.OnActorBeginOverlap.Clear(), t.OnActorEndOverlap
+            .Clear())
     }
     Ysr(t) {
         if (this.$sr?.length)

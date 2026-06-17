@@ -26,22 +26,34 @@ class SpecialEnergyBarKeLaiTa extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         t.push(this.InitBarItem()), t.push(this.LoadEffects()), await Promise.all(t)
     }
     async InitBarItem() {
-        this.Rdt = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.Rdt.ForceHideBottomLine = !0, this.Rdt.InitData(this.RoleData, this.Config, !0), await this.Rdt.InitByActorAsync(this.GetItem(0).GetOwner())
+        this.Rdt = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.Rdt.ForceHideBottomLine = !0, this.Rdt
+            .InitData(this.RoleData, this.Config, !0), await this.Rdt.InitByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     OnStart() {
-        super.OnStart(), this.InitTweenAnim(5), this.Rdt.SetCustomEffectBasePercent(EFFECT_BASE_PERCENT), this.RefreshBuff(), this.y4l(void 0 === this.bst, !0)
+        super.OnStart(), this.InitTweenAnim(5), this.Rdt.SetCustomEffectBasePercent(EFFECT_BASE_PERCENT), this
+            .RefreshBuff(), this.y4l(void 0 === this.bst, !0)
     }
     RefreshBuff() {
-        this.Config?.BuffId ? (this.bst = this.BuffComponent?.GetBuffById(this.Config.BuffId), this.p2a = this.bst?.Handle ?? 0) : (this.bst = void 0, this.p2a = 0)
+        this.Config?.BuffId ? (this.bst = this.BuffComponent?.GetBuffById(this.Config.BuffId), this.p2a = this
+            .bst?.Handle ?? 0) : (this.bst = void 0, this.p2a = 0)
     }
     Tick(t) {
-        super.Tick(t), this.Rdt?.Tick(t), this.bst && this.BuffComponent?.GetBuffByHandle(this.p2a) || this.RefreshBuff(), this.bst && 0 < this.bst.Duration ? (this.y4l(!1), t = 1 - this.bst.GetRemainDuration() / this.bst.Duration, this.Xjl(t)) : this.y4l(!0)
+        super.Tick(t), this.Rdt?.Tick(t), this.bst && this.BuffComponent?.GetBuffByHandle(this.p2a) || this
+            .RefreshBuff(), this.bst && 0 < this.bst.Duration ? (this.y4l(!1), t = 1 - this.bst
+                .GetRemainDuration() / this.bst.Duration, this.Xjl(t)) : this.y4l(!0)
     }
     Xjl(t) {
-        this.$jl !== t && (this.$jl = t, this.GetUiNiagara(3).SetNiagaraVarFloat("Dissolve", t), this.GetUiNiagara(4).SetNiagaraVarFloat("Dissolve", t))
+        this.$jl !== t && (this.$jl = t, this.GetUiNiagara(3)
+            .SetNiagaraVarFloat("Dissolve", t), this.GetUiNiagara(4)
+            .SetNiagaraVarFloat("Dissolve", t))
     }
     y4l(t, i = !1) {
-        this.Rdl === t && !i || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】柯莱塔终结重击状态更新", ["isRed", t]), this.Rdl = t, this.GetItem(1)?.SetUIActive(!t), this.GetItem(2)?.SetUIActive(t), t) || i || this.PlayTweenAnim(5)
+        this.Rdl === t && !i || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】柯莱塔终结重击状态更新", [
+                "isRed", t
+            ]), this.Rdl = t, this.GetItem(1)
+            ?.SetUIActive(!t), this.GetItem(2)
+            ?.SetUIActive(t), t) || i || this.PlayTweenAnim(5)
     }
 }
 exports.SpecialEnergyBarKeLaiTa = SpecialEnergyBarKeLaiTa;

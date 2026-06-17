@@ -11,10 +11,12 @@ class LockConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsLockConfig(t, i) {
-        return (i || new LockConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new LockConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLockConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new LockConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new LockConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isInitLock() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class LockConfig {
         return t.endObject()
     }
     static createLockConfig(t, i, o) {
-        return LockConfig.startLockConfig(t), LockConfig.addIsInitLock(t, i), LockConfig.addLockType(t, o), LockConfig.endLockConfig(t)
+        return LockConfig.startLockConfig(t), LockConfig.addIsInitLock(t, i), LockConfig.addLockType(t, o),
+            LockConfig.endLockConfig(t)
     }
 }
 exports.LockConfig = LockConfig;

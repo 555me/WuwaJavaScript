@@ -14,7 +14,8 @@ class TextConfig extends ConfigBase_1.ConfigBase {
         if (e) return this.GetMultiTextByKey(e)
     }
     GetTextContentIdById(e) {
-        var t = TextById_1.configTextById.GetConfig(e)?.TextContent ?? void 0;
+        var t = TextById_1.configTextById.GetConfig(e)
+            ?.TextContent ?? void 0;
         return t || Log_1.Log.CheckError() && Log_1.Log.Error("TextUtil", 16, "Text表查找不到Id = ", ["id", e]), t
     }
     GetGenderTextById(e, t) {

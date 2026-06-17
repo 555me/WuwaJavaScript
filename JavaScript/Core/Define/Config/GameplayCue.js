@@ -108,7 +108,8 @@ class GameplayCue {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsGameplayCue(t, s) {
-        return (s || new GameplayCue).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new GameplayCue)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -117,7 +118,8 @@ class GameplayCue {
     path(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     cuetype() {
         var t = this.J7.__offset(this.z7, 8);
@@ -130,24 +132,29 @@ class GameplayCue {
     compname(t) {
         var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     socket(t) {
         var s = this.J7.__offset(this.z7, 14),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     location(t) {
         var s = this.J7.__offset(this.z7, 16);
-        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + s), this.J7) : null
     }
     rotation(t) {
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + s), this.J7) : null
     }
     scale(t) {
         var s = this.J7.__offset(this.z7, 20);
-        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + s), this.J7) : null
     }
     locrule() {
         var t = this.J7.__offset(this.z7, 22);
@@ -176,7 +183,8 @@ class GameplayCue {
     tag(t) {
         var s = this.J7.__offset(this.z7, 34),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     max() {
         var t = this.J7.__offset(this.z7, 36);
@@ -200,7 +208,8 @@ class GameplayCue {
     }
     lockrotation(t) {
         var s = this.J7.__offset(this.z7, 46);
-        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + s), this.J7) : null
     }
     lockcamera() {
         var t = this.J7.__offset(this.z7, 48);
@@ -216,7 +225,8 @@ class GameplayCue {
     }
     faulttolerance(t) {
         var s = this.J7.__offset(this.z7, 54);
-        return s ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + s), this.J7) : null
+        return s ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + s), this.J7) : null
     }
     GetTargetscaleupAt(t) {
         return this.targetscaleup(t)
@@ -231,7 +241,9 @@ class GameplayCue {
     }
     targetscaleupArray() {
         var t = this.J7.__offset(this.z7, 56);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetResourcesAt(t) {
         return this.resources(t)
@@ -239,7 +251,8 @@ class GameplayCue {
     resources(t, s) {
         var i = this.J7.__offset(this.z7, 58),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     resourcesLength() {
         var t = this.J7.__offset(this.z7, 58);
@@ -251,7 +264,8 @@ class GameplayCue {
     parameters(t, s) {
         var i = this.J7.__offset(this.z7, 60),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     parametersLength() {
         var t = this.J7.__offset(this.z7, 60);

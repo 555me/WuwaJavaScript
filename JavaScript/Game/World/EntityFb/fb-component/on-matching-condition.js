@@ -11,10 +11,12 @@ class OnMatchingCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsOnMatchingCondition(t, i) {
-        return (i || new OnMatchingCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new OnMatchingCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOnMatchingCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OnMatchingCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OnMatchingCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class OnMatchingCondition {
         return t.endObject()
     }
     static createOnMatchingCondition(t, i, n) {
-        return OnMatchingCondition.startOnMatchingCondition(t), OnMatchingCondition.addType(t, i), OnMatchingCondition.addBulletId(t, n), OnMatchingCondition.endOnMatchingCondition(t)
+        return OnMatchingCondition.startOnMatchingCondition(t), OnMatchingCondition.addType(t, i),
+            OnMatchingCondition.addBulletId(t, n), OnMatchingCondition.endOnMatchingCondition(t)
     }
 }
 exports.OnMatchingCondition = OnMatchingCondition;

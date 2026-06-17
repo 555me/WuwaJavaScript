@@ -21,11 +21,15 @@ class SurvivorsRogueCardComponentEvolveBond extends SurvivorsRogueCardComponent_
     }
     async OnBeforeStartAsync() {
         var e = [],
-            e = (this.eEd = new SurvivorsRogueCardAttributeItem_1.SurvivorsRogueCardAttributeItem, e.push(this.eEd.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.tEd = new SurvivorsRogueCardAttributeItem_1.SurvivorsRogueCardAttributeItem, e.push(this.tEd.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), await Promise.all(e), this.eEd.SetIsUp(!1), this.tEd.SetIsUp(!0), {
-                UiText: this.GetText(2),
-                ViewType: 0,
-                ReportType: 10
-            });
+            e = (this.eEd = new SurvivorsRogueCardAttributeItem_1.SurvivorsRogueCardAttributeItem, e.push(this
+                    .eEd.CreateThenShowByActorAsync(this.GetItem(0)
+                        .GetOwner())), this.tEd = new SurvivorsRogueCardAttributeItem_1
+                .SurvivorsRogueCardAttributeItem, e.push(this.tEd.CreateThenShowByActorAsync(this.GetItem(1)
+                    .GetOwner())), await Promise.all(e), this.eEd.SetIsUp(!1), this.tEd.SetIsUp(!0), {
+                    UiText: this.GetText(2),
+                    ViewType: 0,
+                    ReportType: 10
+                });
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(e)
     }
     OnGetResourceId() {
@@ -36,7 +40,12 @@ class SurvivorsRogueCardComponentEvolveBond extends SurvivorsRogueCardComponent_
     }
     OnRefresh(e) {
         var r;
-        e && (r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(e)) && (this.eEd.SetIsUp(!1), this.eEd.SetTextureIcon(r.Icon), r = ModelManager_1.ModelManager.SurvivorsRogueModel.GainData.GetWeaponBondOwnedWeaponId(e)) ? (e = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(r), this.tEd.SetIsUp(!0), this.tEd.SetTextureIcon(e.Icon), this.tEd.SetTextureIcon(e.Icon), this.SetActive(!0)) : this.SetActive(!1)
+        e && (r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(e)) && (this.eEd
+            .SetIsUp(!1), this.eEd.SetTextureIcon(r.Icon), r = ModelManager_1.ModelManager
+            .SurvivorsRogueModel.GainData.GetWeaponBondOwnedWeaponId(e)) ? (e = ConfigManager_1
+            .ConfigManager.SurvivorsRogueConfig.GetSurvivorsWeapon(r), this.tEd.SetIsUp(!0), this.tEd
+            .SetTextureIcon(e.Icon), this.tEd.SetTextureIcon(e.Icon), this.SetActive(!0)) : this.SetActive(!
+            1)
     }
 }
 exports.SurvivorsRogueCardComponentEvolveBond = SurvivorsRogueCardComponentEvolveBond;

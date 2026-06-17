@@ -30,22 +30,28 @@ class FishingPoint {
         return this.sceneconfigid()
     }
     get RewardItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue,
+            this)
     }
     rewarditemKey(t) {
-        return this.rewarditem(t)?.key()
+        return this.rewarditem(t)
+            ?.key()
     }
     rewarditemValue(t) {
-        return this.rewarditem(t)?.value()
+        return this.rewarditem(t)
+            ?.value()
     }
     get OutGrowth() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.outgrowthLength(), this.outgrowthKey, this.outgrowthValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.outgrowthLength(), this.outgrowthKey, this.outgrowthValue,
+            this)
     }
     outgrowthKey(t) {
-        return this.outgrowth(t)?.key()
+        return this.outgrowth(t)
+            ?.key()
     }
     outgrowthValue(t) {
-        return this.outgrowth(t)?.value()
+        return this.outgrowth(t)
+            ?.value()
     }
     get DoubleRate() {
         return this.doublerate()
@@ -60,7 +66,8 @@ class FishingPoint {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsFishingPoint(t, i) {
-        return (i || new FishingPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FishingPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -95,7 +102,8 @@ class FishingPoint {
     }
     rewarditem(t, i) {
         var r = this.J7.__offset(this.z7, 18);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     rewarditemLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -106,7 +114,8 @@ class FishingPoint {
     }
     outgrowth(t, i) {
         var r = this.J7.__offset(this.z7, 20);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     outgrowthLength() {
         var t = this.J7.__offset(this.z7, 20);

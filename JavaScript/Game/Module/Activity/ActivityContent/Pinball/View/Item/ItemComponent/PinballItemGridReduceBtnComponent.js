@@ -21,7 +21,8 @@ class PinballItemGridReduceBtnComponent extends PinballItemGridComponentBase_1.P
         ]
     }
     OnStart() {
-        this.Dwt = new LongPressButtonItem_1.LongPressButtonItem, this.Dwt.Initialize(this.GetButton(0), this.Awt)
+        this.Dwt = new LongPressButtonItem_1.LongPressButtonItem, this.Dwt.Initialize(this.GetButton(0), this
+            .Awt)
     }
     OnGetResourceId() {
         return "UiItem_ItemBaseChoose"

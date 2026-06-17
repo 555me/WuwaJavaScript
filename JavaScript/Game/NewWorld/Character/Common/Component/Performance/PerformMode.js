@@ -37,7 +37,9 @@ class EcologyMode extends PerformModeBase {
         return !this.CachePerformAction.Empty
     }
     CheckExit() {
-        return this.Machine.Modes.get(1).CheckEnter() || this.Machine.Modes.get(2).CheckEnter() || this.CachePerformAction.Empty
+        return this.Machine.Modes.get(1)
+            .CheckEnter() || this.Machine.Modes.get(2)
+            .CheckEnter() || this.CachePerformAction.Empty
     }
 }
 exports.EcologyMode = EcologyMode;
@@ -46,7 +48,8 @@ class ActionMode extends PerformModeBase {
         return !this.CachePerformAction.Empty
     }
     CheckExit() {
-        return this.Machine.Modes.get(1).CheckEnter() || !this.Machine.CurrentAction
+        return this.Machine.Modes.get(1)
+            .CheckEnter() || !this.Machine.CurrentAction
     }
 }
 exports.ActionMode = ActionMode;

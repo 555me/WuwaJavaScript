@@ -12,10 +12,12 @@ class SetTime {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetTime(t, e) {
-        return (e || new SetTime).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetTime)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetTime(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetTime).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetTime)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,8 @@ class SetTime {
         return t.endObject()
     }
     static createSetTime(t, e, i, r, s) {
-        return SetTime.startSetTime(t), SetTime.addType(t, e), SetTime.addTime(t, i), SetTime.addVarForTimeType(t, r), SetTime.addVarForTime(t, s), SetTime.endSetTime(t)
+        return SetTime.startSetTime(t), SetTime.addType(t, e), SetTime.addTime(t, i), SetTime.addVarForTimeType(t,
+            r), SetTime.addVarForTime(t, s), SetTime.endSetTime(t)
     }
 }
 exports.SetTime = SetTime;

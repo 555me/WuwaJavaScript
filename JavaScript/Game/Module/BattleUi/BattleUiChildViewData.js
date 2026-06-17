@@ -60,13 +60,16 @@ class BattleUiChildViewData {
             for (const t of this.SQe.values())
                 for (const i of t) i()
         } catch (t) {
-            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Battle", 17, "childViewError", t, ["", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "childViewError", ["error", t])
+            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Battle", 17, "childViewError",
+                t, ["", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "childViewError",
+                ["error", t])
         }
     }
     DebugLogAllChildState() {
         for (let i = 0; i < 47; i++)
             if (0 !== this.EQe[i])
-                for (let t = 0; t < 20; t++) VisibleStateUtil_1.VisibleStateUtil.GetVisibleByType(this.EQe[i], t) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "界面被隐藏", ["编号", i], ["原因", t])
+                for (let t = 0; t < 20; t++) VisibleStateUtil_1.VisibleStateUtil.GetVisibleByType(this.EQe[i], t) ||
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "界面被隐藏", ["编号", i], ["原因", t])
     }
 }
 exports.BattleUiChildViewData = BattleUiChildViewData;

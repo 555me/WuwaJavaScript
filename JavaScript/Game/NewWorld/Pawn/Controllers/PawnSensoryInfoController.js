@@ -18,13 +18,15 @@ class SensoryInfoController {
                 r = n.Entity?.GetComponent(1);
             if (n && n.Entity?.Active && r && i !== o) {
                 var e = Vector_1.Vector.Distance(r.ActorLocationProxy, s);
-                for (const f of this.Wrr) e > f[1].SensoryRange || !f[1].CheckEntity(n.Entity) || f[1].EnterRange(n.Entity)
+                for (const f of this.Wrr) e > f[1].SensoryRange || !f[1].CheckEntity(n.Entity) || f[1].EnterRange(n
+                    .Entity)
             }
         }
         for (const c of this.Wrr) c[1].ExitRange()
     }
     AddSensoryInfo(t) {
-        this.SensoryInfoType |= t.SensoryInfoType, this.MaxSensoryRange = Math.max(this.MaxSensoryRange, t.SensoryRange);
+        this.SensoryInfoType |= t.SensoryInfoType, this.MaxSensoryRange = Math.max(this.MaxSensoryRange, t
+            .SensoryRange);
         var s = ++this._A;
         return this.Wrr.set(s, t), s
     }

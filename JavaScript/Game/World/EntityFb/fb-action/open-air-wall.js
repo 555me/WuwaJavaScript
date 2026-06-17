@@ -11,10 +11,12 @@ class OpenAirWall {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsOpenAirWall(t, i) {
-        return (i || new OpenAirWall).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new OpenAirWall)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOpenAirWall(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OpenAirWall).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OpenAirWall)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -72,7 +74,10 @@ class OpenAirWall {
         return t.endObject()
     }
     static createOpenAirWall(t, i, e, r, s, a, l, n) {
-        return OpenAirWall.startOpenAirWall(t), OpenAirWall.addType(t, i), OpenAirWall.addHitEffectData(t, e), OpenAirWall.addHitCd(t, r), OpenAirWall.addAirWallEffectData(t, s), OpenAirWall.addAirWallEffectHeight(t, a), OpenAirWall.addAirWallEffectThickness(t, l), OpenAirWall.addCollisionPreset(t, n), OpenAirWall.endOpenAirWall(t)
+        return OpenAirWall.startOpenAirWall(t), OpenAirWall.addType(t, i), OpenAirWall.addHitEffectData(t, e),
+            OpenAirWall.addHitCd(t, r), OpenAirWall.addAirWallEffectData(t, s), OpenAirWall.addAirWallEffectHeight(
+                t, a), OpenAirWall.addAirWallEffectThickness(t, l), OpenAirWall.addCollisionPreset(t, n),
+            OpenAirWall.endOpenAirWall(t)
     }
 }
 exports.OpenAirWall = OpenAirWall;

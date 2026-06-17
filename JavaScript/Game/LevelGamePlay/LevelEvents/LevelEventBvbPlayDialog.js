@@ -7,7 +7,10 @@ const UiManager_1 = require("../../Ui/UiManager"),
 class LevelEventBvbPlayDialog extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, a) {
         var t;
-        e && ((t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleDetailsView")) ? t.OpenParam.DialogManager.NotifyDialogType(e.DialogType) : (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView")) && t.OpenParam.DialogManager.NotifyDialogType(e.DialogType)), this.FinishExecute(!0)
+        e && ((t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleDetailsView")) ? t.OpenParam
+                .DialogManager.NotifyDialogType(e.DialogType) : (t = UiManager_1.UiManager.GetViewByName(
+                    "PhantomArenaBattleView")) && t.OpenParam.DialogManager.NotifyDialogType(e.DialogType)),
+            this.FinishExecute(!0)
     }
 }
 exports.LevelEventBvbPlayDialog = LevelEventBvbPlayDialog;

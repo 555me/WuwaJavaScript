@@ -12,10 +12,12 @@ class EntityMatchDynamic {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityMatchDynamic(t, i) {
-        return (i || new EntityMatchDynamic).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityMatchDynamic)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityMatchDynamic(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityMatchDynamic).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityMatchDynamic)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class EntityMatchDynamic {
     }
     matchEntity(t, i) {
         var a = this.bb.__offset(this.bb_pos, 6);
-        return a ? (i || new dynamic_entity_match_js_1.DynamicEntityMatch).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + a) + 4 * t), this.bb) : void 0
+        return a ? (i || new dynamic_entity_match_js_1.DynamicEntityMatch)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + a) + 4 * t), this.bb) : void 0
     }
     matchEntityLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class EntityMatchDynamic {
         return t.endObject()
     }
     static createEntityMatchDynamic(t, i, a) {
-        return EntityMatchDynamic.startEntityMatchDynamic(t), EntityMatchDynamic.addType(t, i), EntityMatchDynamic.addMatchEntity(t, a), EntityMatchDynamic.endEntityMatchDynamic(t)
+        return EntityMatchDynamic.startEntityMatchDynamic(t), EntityMatchDynamic.addType(t, i), EntityMatchDynamic
+            .addMatchEntity(t, a), EntityMatchDynamic.endEntityMatchDynamic(t)
     }
 }
 exports.EntityMatchDynamic = EntityMatchDynamic;

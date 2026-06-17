@@ -9,7 +9,9 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     TowerDefenseRankItemData_1 = require("./TowerDefenseRankItemData");
 class TowerDefenseRankGlobalData {
     constructor() {
-        this.Gnc = !1, this.Fnc = new Map, this.Nnc = [], this.Vnc = new Map, this.jnc = [], this.Hnc = new Map, this.$nc = new Map, this.Wnc = void 0, this.Qnc = void 0, this.alc = (e, t) => t.PassScore - e.PassScore, this.hlc = (e, t) => e.PassScore - t.PassScore
+        this.Gnc = !1, this.Fnc = new Map, this.Nnc = [], this.Vnc = new Map, this.jnc = [], this.Hnc = new Map,
+            this.$nc = new Map, this.Wnc = void 0, this.Qnc = void 0, this.alc = (e, t) => t.PassScore - e
+            .PassScore, this.hlc = (e, t) => e.PassScore - t.PassScore
     }
     get IsOpenAnonymousName() {
         return this.Gnc
@@ -26,17 +28,20 @@ class TowerDefenseRankGlobalData {
             n = 0;
         for (let e = 0; e < t.length && !(e >= a); e++) {
             var h = t[e];
-            h.IsEmpty || (0 !== e && !(s.IsDifficult ? h.PassScore > n : h.PassScore < n) || (r++, n = h.PassScore), h.Rank = r, i.push(h))
+            h.IsEmpty || (0 !== e && !(s.IsDifficult ? h.PassScore > n : h.PassScore < n) || (r++, n = h.PassScore),
+                h.Rank = r, i.push(h))
         }
     }
     llc(e) {
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(e),
-            t = new TowerDefenseRankItemData_1.TowerDefenseRankItemData(!1, t.IsDifficult, Protocol_1.Aki.Protocol.Mnc.create());
+            t = new TowerDefenseRankItemData_1.TowerDefenseRankItemData(!1, t.IsDifficult, Protocol_1.Aki.Protocol
+                .Mnc.create());
         return this.znc(t, e), t
     }
     _lc(e) {
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(e),
-            t = new TowerDefenseRankItemData_1.TowerDefenseRankItemData(!0, t.IsDifficult, Protocol_1.Aki.Protocol.Mnc.create());
+            t = new TowerDefenseRankItemData_1.TowerDefenseRankItemData(!0, t.IsDifficult, Protocol_1.Aki.Protocol
+                .Mnc.create());
         return this.Jnc(t, e), t
     }
     Ync(e) {
@@ -53,14 +58,16 @@ class TowerDefenseRankGlobalData {
         return t || (t = [], this.Vnc.set(e, t)), t
     }
     RefreshAllPassDataRank(e) {
-        this.Xnc(e, this.Znc(e), this.Nnc), this.Xnc(e, this.esc(e), this.jnc), this.Ync(e), this.RefreshSelfRankItemDataName(e)
+        this.Xnc(e, this.Znc(e), this.Nnc), this.Xnc(e, this.esc(e), this.jnc), this.Ync(e), this
+            .RefreshSelfRankItemDataName(e)
     }
     SetFriendServerData(e) {
         if (this.Fnc.clear(), this.Vnc.clear(), 0 < e.length)
             for (const s of e) {
                 var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(s.e8n),
                     i = new TowerDefenseRankItemData_1.TowerDefenseRankItemData(!s.Cnc, t.IsDifficult, s.pnc);
-                i.IsSelfInData || (i.IsOnline ? this.esc(t.InstanceId) : this.Znc(t.InstanceId)).push(i)
+                i.IsSelfInData || (i.IsOnline ? this.esc(t.InstanceId) : this.Znc(t.InstanceId))
+                    .push(i)
             }
     }
     clc(e) {
@@ -85,7 +92,9 @@ class TowerDefenseRankGlobalData {
             for (const s of e) {
                 var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(s.e8n),
                     i = new TowerDefenseRankItemData_1.TowerDefenseRankItemData(!s.Cnc, t.IsDifficult, s.pnc);
-                (i.IsOnline ? (this.Jnc(i, t.InstanceId), this.esc(t.InstanceId)) : (this.znc(i, t.InstanceId), this.Znc(t.InstanceId)))?.push(i)
+                (i.IsOnline ? (this.Jnc(i, t.InstanceId), this.esc(t.InstanceId)) : (this.znc(i, t.InstanceId), this
+                    .Znc(t.InstanceId)))
+                ?.push(i)
             }
     }
     RefreshSelfRankItemDataName(e) {
@@ -105,12 +114,18 @@ class TowerDefenseRankGlobalData {
     GetBestScoreText(e) {
         this.Ync(e);
         var t, i, e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(e);
-        return this.Wnc.IsEmpty !== this.Qnc.IsEmpty ? (t = (this.Qnc.IsEmpty ? this.Wnc : this.Qnc).PassScore, e.IsDifficult ? TimeUtil_1.TimeUtil.GetTimeDataFormat(t) : t.toString()) : (t = this.Wnc.PassScore, i = this.Qnc.PassScore, e.IsDifficult ? TimeUtil_1.TimeUtil.GetTimeDataFormat(Math.min(t, i)) : Math.max(t, i).toString())
+        return this.Wnc.IsEmpty !== this.Qnc.IsEmpty ? (t = (this.Qnc.IsEmpty ? this.Wnc : this.Qnc)
+            .PassScore, e.IsDifficult ? TimeUtil_1.TimeUtil.GetTimeDataFormat(t) : t.toString()) : (t = this.Wnc
+            .PassScore, i = this.Qnc.PassScore, e.IsDifficult ? TimeUtil_1.TimeUtil.GetTimeDataFormat(Math.min(
+                t, i)) : Math.max(t, i)
+            .toString())
     }
     IsOwnSingleBestScore(e) {
         var t = this.Wnc.IsEmpty,
             i = this.Qnc.IsEmpty;
-        return !(t !== i || !t) || (t !== i ? i : (t = this.Wnc.PassScore, i = this.Qnc.PassScore, ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(e).IsDifficult ? t <= i : i <= t))
+        return !(t !== i || !t) || (t !== i ? i : (t = this.Wnc.PassScore, i = this.Qnc.PassScore, ConfigManager_1
+            .ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(e)
+            .IsDifficult ? t <= i : i <= t))
     }
 }
 exports.TowerDefenseRankGlobalData = TowerDefenseRankGlobalData;

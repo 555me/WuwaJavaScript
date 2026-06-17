@@ -12,12 +12,14 @@ const UE = require("ue"),
     CommonTabItemBase_1 = require("./TabItem/CommonTabItemBase");
 class TabComponentWithCaptionItem extends UiPanelBase_1.UiPanelBase {
     constructor(t, e, i, s = !1) {
-        super(), this.lqe = void 0, this.Nbt = void 0, this.Gbt = void 0, this.xqe = void 0, this.$pt = void 0, this.Obt = void 0, this.NeedCaptionSwitchWithToggle = !0, this.R6e = (t, e) => {
-            return this.Nbt.ProxyCreate(t, e)
-        }, this.pqe = t => {
-            var e = this.Nbt.GetCommonData(t);
-            e && this.NeedCaptionSwitchWithToggle && (this.lqe.SetTitleByTitleData(e.GetTitleData()), this.lqe.SetTitleIcon(e.GetSmallIcon())), this.Nbt.ToggleCallBack(t)
-        }, this.Nbt = e, this.Obt = i, s || this.CreateThenShowByActor(t.GetOwner())
+        super(), this.lqe = void 0, this.Nbt = void 0, this.Gbt = void 0, this.xqe = void 0, this.$pt = void 0,
+            this.Obt = void 0, this.NeedCaptionSwitchWithToggle = !0, this.R6e = (t, e) => {
+                return this.Nbt.ProxyCreate(t, e)
+            }, this.pqe = t => {
+                var e = this.Nbt.GetCommonData(t);
+                e && this.NeedCaptionSwitchWithToggle && (this.lqe.SetTitleByTitleData(e.GetTitleData()), this
+                    .lqe.SetTitleIcon(e.GetSmallIcon())), this.Nbt.ToggleCallBack(t)
+            }, this.Nbt = e, this.Obt = i, s || this.CreateThenShowByActor(t.GetOwner())
     }
     get TabComponent() {
         return this.Gbt
@@ -30,7 +32,10 @@ class TabComponentWithCaptionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Obt), this.xqe = this.GetScrollViewWithScrollbar(1), this.Gbt = new TabComponent_1.TabComponent(this.xqe.Content.GetUIItem(), this.R6e, this.pqe, void 0), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            .Obt), this.xqe = this.GetScrollViewWithScrollbar(1), this.Gbt = new TabComponent_1.TabComponent(
+                this.xqe.Content.GetUIItem(), this.R6e, this.pqe, void 0), this.$pt = new LevelSequencePlayer_1
+            .LevelSequencePlayer(this.GetRootItem())
     }
     SetCloseCallBack(t) {
         this.Obt = t
@@ -110,10 +115,12 @@ class TabComponentWithCaptionItem extends UiPanelBase_1.UiPanelBase {
         this.TabComponent.SetCanChange(t)
     }
     SetTabRootActive(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     SetRootActive(t) {
-        this.GetItem(2).SetUIActive(t), this.lqe?.SetUiActive(t)
+        this.GetItem(2)
+            .SetUIActive(t), this.lqe?.SetUiActive(t)
     }
     async SetCurrencyItemList(t) {
         await this.lqe.SetCurrencyItemList(t)
@@ -158,7 +165,8 @@ class TabComponentWithCaptionItem extends UiPanelBase_1.UiPanelBase {
         return this.xqe
     }
     SetScrollViewVisible(t) {
-        this.GetScrollViewWithScrollbar(1).RootUIComp.SetUIActive(t)
+        this.GetScrollViewWithScrollbar(1)
+            .RootUIComp.SetUIActive(t)
     }
     DestroyOverride() {
         return !0

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.LevelConditionMoveStateCheck = void 0;
 const StringUtils_1 = require("../../../Core/Utils/StringUtils"),
     Global_1 = require("../../Global"),
-    CharacterUnifiedStateTypes_1 = require("../../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes"),
+    CharacterUnifiedStateTypes_1 = require(
+        "../../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionMoveStateCheck extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, r) {

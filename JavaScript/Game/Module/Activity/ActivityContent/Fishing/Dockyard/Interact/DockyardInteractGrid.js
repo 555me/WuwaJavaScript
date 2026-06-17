@@ -9,22 +9,28 @@ const UE = require("ue"),
 class DockyardInteractGrid extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(i) {
         super(), this.DXl = void 0, this.i0o = void 0, this.R$l = void 0, this.P$l = 0, this.U$l = () => {
-            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1.EMPTY_SPRITE);
+            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1
+                .EMPTY_SPRITE);
             this.SetSpriteByPath(i, this.i0o, !1), this.i0o.SetUIActive(!0)
         }, this.BXl = () => {
-            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1.OUTLINE_SPRITE);
+            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1
+                .OUTLINE_SPRITE);
             this.SetSpriteByPath(i, this.i0o, !1), this.i0o.SetUIActive(!0)
         }, this.qXl = () => {
-            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1.PREVIEW_ERROR_SPRITE);
+            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1
+                .PREVIEW_ERROR_SPRITE);
             this.SetSpriteByPath(i, this.i0o, !1), this.i0o.SetUIActive(!0)
         }, this.kXl = () => {
-            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1.PREVIEW_OCCUPANCY_SPRITE);
+            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1
+                .PREVIEW_OCCUPANCY_SPRITE);
             this.SetSpriteByPath(i, this.i0o, !1), this.i0o.SetUIActive(!0)
         }, this.OXl = () => {
-            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1.PREVIEW_MATCH_SPRITE);
+            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1
+                .PREVIEW_MATCH_SPRITE);
             this.SetSpriteByPath(i, this.i0o, !1), this.i0o.SetUIActive(!0)
         }, this.GXl = () => {
-            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1.MATCH_SPRITE);
+            var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1
+                .MATCH_SPRITE);
             this.SetSpriteByPath(i, this.i0o, !1), this.i0o.SetUIActive(!0)
         }, this.N$l = {
             [0]: void 0,
@@ -49,7 +55,8 @@ class DockyardInteractGrid extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.i0o = this.GetSprite(0), this.GetItem(1)?.SetUIActive(!1)
+        this.i0o = this.GetSprite(0), this.GetItem(1)
+            ?.SetUIActive(!1)
     }
     Refresh(i) {
         this.DXl = this.R$l.GetInteractGridData(i), this.ShowType = this.DXl.IsFinish ? 6 : 1

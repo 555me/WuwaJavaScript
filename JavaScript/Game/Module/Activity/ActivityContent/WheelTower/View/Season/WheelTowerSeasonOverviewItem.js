@@ -12,9 +12,11 @@ const UE = require("ue"),
     WheelTowerStageMedalItem_1 = require("./WheelTowerStageMedalItem");
 class WheelTowerSeasonOverviewItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Y5c = 0, this.tsv = void 0, this.w0f = void 0, this.NTt = void 0, this.Wnv = () => new WheelTowerSeasonMedalItem_1.WheelTowerSeasonMedalItem, this.uD_ = () => new WheelTowerStageMedalItem_1.WheelTowerStageMedalItem, this.usv = () => {
-            this.NTt?.(this.Y5c)
-        }
+        super(...arguments), this.Y5c = 0, this.tsv = void 0, this.w0f = void 0, this.NTt = void 0, this.Wnv =
+            () => new WheelTowerSeasonMedalItem_1.WheelTowerSeasonMedalItem, this.uD_ = () =>
+            new WheelTowerStageMedalItem_1.WheelTowerStageMedalItem, this.usv = () => {
+                this.NTt?.(this.Y5c)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,12 +35,22 @@ class WheelTowerSeasonOverviewItem extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     OnStart() {
-        this.tsv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.Wnv), this.w0f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.uD_)
+        this.tsv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.Wnv), this.w0f =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.uD_)
     }
     Refresh(e, t, i) {
         this.Y5c = e;
         var r, s = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetSeasonConfig(e);
-        s && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s.Name), this.GetText(2)?.SetText(s.StartVersionId + "-" + s.EndVersionId), this.SetTextureByPath(s.BossPortrait, this.GetTexture(0)), r = (s = ModelManager_1.ModelManager.WheelTowerModel).GetSeasonMedalGroupList(e, 0), s = s.GetSeasonMedalGroupList(e, 1), e = 0 < r.length || 0 < s.length, this.GetItem(4)?.SetUIActive(0 < r.length), this.GetItem(6)?.SetUIActive(0 < s.length), e = e && r.every(e => e.IsMaxLevel) && s.every(e => e.IsMaxLevel), this.GetItem(8)?.SetUIActive(e), this.tsv?.RefreshByData(this.csv(r)), this.w0f?.RefreshByData(this.csv(s)))
+        s && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(3), s.Name), this.GetText(2)
+            ?.SetText(s.StartVersionId + "-" + s.EndVersionId), this.SetTextureByPath(s.BossPortrait, this
+                .GetTexture(0)), r = (s = ModelManager_1.ModelManager.WheelTowerModel)
+            .GetSeasonMedalGroupList(e, 0), s = s.GetSeasonMedalGroupList(e, 1), e = 0 < r.length || 0 < s
+            .length, this.GetItem(4)
+            ?.SetUIActive(0 < r.length), this.GetItem(6)
+            ?.SetUIActive(0 < s.length), e = e && r.every(e => e.IsMaxLevel) && s.every(e => e.IsMaxLevel),
+            this.GetItem(8)
+            ?.SetUIActive(e), this.tsv?.RefreshByData(this.csv(r)), this.w0f?.RefreshByData(this.csv(s)))
     }
     SetClickCallback(e) {
         this.NTt = e

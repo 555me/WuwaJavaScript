@@ -14,7 +14,10 @@ class PhantomArenaBattleDamageView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.GetArtText(0)?.SetText(e.toString()), this.GetArtText(1)?.SetText(e.toString()), this.GetArtText(2)?.SetText(e.toString())
+        this.GetArtText(0)
+            ?.SetText(e.toString()), this.GetArtText(1)
+            ?.SetText(e.toString()), this.GetArtText(2)
+            ?.SetText(e.toString())
     }
 }
 exports.PhantomArenaBattleDamageView = PhantomArenaBattleDamageView;

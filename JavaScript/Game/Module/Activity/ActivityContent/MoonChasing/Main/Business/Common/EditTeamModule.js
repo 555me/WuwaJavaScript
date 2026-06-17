@@ -11,12 +11,14 @@ const UE = require("ue"),
     CharacterItem_1 = require("./Character/CharacterItem");
 class EditTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.CharacterList = [], this.OnClickEvent = void 0, this.CanExecuteChange = void 0, this.IsItemSelected = void 0, this.Data = void 0, this.RedDotState = !1, this.Cke = t => {
-            this.rfa(), this.OnClickEvent(this.Data.Id, 1 === t, this.GridIndex)
-        }, this.gke = () => {
-            var t = this.GetExtendToggle(0).GetToggleState();
-            return !this.CanExecuteChange || this.CanExecuteChange(this.Data.Id, t)
-        }
+        super(...arguments), this.CharacterList = [], this.OnClickEvent = void 0, this.CanExecuteChange =
+            void 0, this.IsItemSelected = void 0, this.Data = void 0, this.RedDotState = !1, this.Cke = t => {
+                this.rfa(), this.OnClickEvent(this.Data.Id, 1 === t, this.GridIndex)
+            }, this.gke = () => {
+                var t = this.GetExtendToggle(0)
+                    .GetToggleState();
+                return !this.CanExecuteChange || this.CanExecuteChange(this.Data.Id, t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,25 +44,38 @@ class EditTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.CharacterList.push(i), await i.CreateThenShowByActorAsync(t.GetOwner())
     }
     async OnBeforeStartAsync() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.gke), await Promise.all([this.dke(this.GetItem(5)), this.dke(this.GetItem(6)), this.dke(this.GetItem(7))]), this.GetItem(11).SetUIActive(!1)
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.gke), await Promise.all([this.dke(this.GetItem(5)), this.dke(this
+                .GetItem(6)), this.dke(this.GetItem(7))]), this.GetItem(11)
+            .SetUIActive(!1)
     }
     Refresh(t, i, e) {
-        this.Data = t, this.GetItem(8).SetUIActive(!t.IsOwn), this.GetItem(10).SetUIActive(t.IsOwn), this.GetTexture(2).SetUIActive(!t.IsOwn), this.GetTexture(1).SetUIActive(t.IsOwn);
+        this.Data = t, this.GetItem(8)
+            .SetUIActive(!t.IsOwn), this.GetItem(10)
+            .SetUIActive(t.IsOwn), this.GetTexture(2)
+            .SetUIActive(!t.IsOwn), this.GetTexture(1)
+            .SetUIActive(t.IsOwn);
         var s = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(this.Data.Id),
             h = t.GetTeamDataUnLockState();
-        if (this.GetItem(12).SetUIActive(1 === h), t.IsOwn) {
+        if (this.GetItem(12)
+            .SetUIActive(1 === h), t.IsOwn) {
             var h = this.IsItemSelected?.(this.Data.Id) ?? i,
                 r = (this.SetToggleState(h), t.GetCharacterDataList());
             for (let t = 0, i = r.length; t < i; t++) this.CharacterList[t].Refresh(r[t]);
-            this.SetTextureByPath(s.Icon, this.GetTexture(1)), this.GetText(3).SetText(this.Data.Level.toString()), this.GetText(4).SetText(this.Data.Name), this.RefreshRedDot(this.Data.Id)
-        } else this.SetToggleState(!1), i = t.GetUnLockConditionDesc(), this.GetText(9).SetText(i), this.SetTextureByPath(s.Icon, this.GetTexture(2))
+            this.SetTextureByPath(s.Icon, this.GetTexture(1)), this.GetText(3)
+                .SetText(this.Data.Level.toString()), this.GetText(4)
+                .SetText(this.Data.Name), this.RefreshRedDot(this.Data.Id)
+        } else this.SetToggleState(!1), i = t.GetUnLockConditionDesc(), this.GetText(9)
+            .SetText(i), this.SetTextureByPath(s.Icon, this.GetTexture(2))
     }
     RefreshRedDot(t) {
         t = ModelManager_1.ModelManager.MoonChasingModel.CheckRoleIdRedDotState(t);
-        this.RedDotState !== t && (this.RedDotState = t, this.GetItem(11).SetUIActive(this.RedDotState))
+        this.RedDotState !== t && (this.RedDotState = t, this.GetItem(11)
+            .SetUIActive(this.RedDotState))
     }
     rfa() {
-        this.RedDotState && this.Data.IsOwn && (ModelManager_1.ModelManager.MoonChasingModel.ReadRoleIdUnlockFlag(this.Data.Id), this.RefreshRedDot(this.Data.Id))
+        this.RedDotState && this.Data.IsOwn && (ModelManager_1.ModelManager.MoonChasingModel
+            .ReadRoleIdUnlockFlag(this.Data.Id), this.RefreshRedDot(this.Data.Id))
     }
     SetClickEvent(t) {
         this.OnClickEvent = t
@@ -72,7 +87,8 @@ class EditTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.IsItemSelected = t
     }
     SetToggleState(t, i = !1) {
-        this.GetExtendToggle(0).SetToggleState(t ? 1 : 0, i)
+        this.GetExtendToggle(0)
+            .SetToggleState(t ? 1 : 0, i)
     }
     OnSelected(t) {
         this.SetToggleState(!0, t)
@@ -83,10 +99,12 @@ class EditTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
 }
 class EditTeamModule extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.LoopScroll = void 0, this.OnClickEvent = void 0, this.CanExecuteChange = void 0, this.IsItemSelected = void 0, this.DataList = [], this.fke = () => {
-            var t = new EditTeamItem;
-            return t.SetClickEvent(this.OnClickEvent), t.SetCanExecuteChange(this.CanExecuteChange), t.SetIsItemSelected(this.IsItemSelected), t
-        }
+        super(...arguments), this.LoopScroll = void 0, this.OnClickEvent = void 0, this.CanExecuteChange =
+            void 0, this.IsItemSelected = void 0, this.DataList = [], this.fke = () => {
+                var t = new EditTeamItem;
+                return t.SetClickEvent(this.OnClickEvent), t.SetCanExecuteChange(this.CanExecuteChange), t
+                    .SetIsItemSelected(this.IsItemSelected), t
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -96,7 +114,9 @@ class EditTeamModule extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.LoopScroll = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.fke, !0), await this.LoopScroll?.RefreshByDataAsync(this.DataList, !1, !0)
+        this.LoopScroll = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(
+                1)
+            .GetOwner(), this.fke, !0), await this.LoopScroll?.RefreshByDataAsync(this.DataList, !1, !0)
     }
     async RefreshEditTeamModule() {
         await this.LoopScroll?.RefreshByDataAsync(this.DataList, !1, !0)
@@ -126,19 +146,22 @@ class EditTeamModule extends UiPanelBase_1.UiPanelBase {
     GetGuideUiItemAndUiItemForShowEx(i) {
         if (!(i.length < 1)) {
             var i = i[0];
-            if ("Helper" !== i) return "Delegation" !== i && "HelperFirst" !== i || void 0 === (i = this.LoopScroll?.GetGrid(0)) ? void 0 : [i, i];
+            if ("Helper" !== i) return "Delegation" !== i && "HelperFirst" !== i || void 0 === (i = this
+                .LoopScroll?.GetGrid(0)) ? void 0 : [i, i];
             {
                 let t = -1;
                 for (var [e, s] of this.DataList.entries())
                     if (1 === s.GetTeamDataUnLockState()) {
                         t = e;
                         break
-                    } return t < 0 ? void 0 : void 0 === (i = this.LoopScroll?.GetGrid(t)) ? void 0 : (this.LoopScroll?.ScrollToGridIndex(t), [i, i])
+                    } return t < 0 ? void 0 : void 0 === (i = this.LoopScroll?.GetGrid(t)) ? void 0 : (this
+                    .LoopScroll?.ScrollToGridIndex(t), [i, i])
             }
         }
     }
     SetTitleItemActive(t) {
-        this.GetItem(2)?.SetUIActive(t)
+        this.GetItem(2)
+            ?.SetUIActive(t)
     }
 }
 exports.EditTeamModule = EditTeamModule;

@@ -13,26 +13,32 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView");
 class HonamiStoryShopScrollItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, t, i, r) {
-        super(), this.i6c = r, this.LoopScrollView = void 0, this.ZHe = void 0, this.HOi = void 0, this.r6c = 0, this.t3i = (e, t, i) => {
-            t = this.yff(t);
-            this.LoopScrollView.RefreshByDataAsync(t, !1, !0)
-        }, this.Z1l = () => {
-            var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131);
-            e.FunctionMap.set(1, () => {
-                UiManager_1.UiManager.CloseViewById(this.r6c)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗")
-        }, this.sGe = () => {
-            return new this.i6c
-        }, this.ZHe = e, this.HOi = t, this.r6c = i
+        super(), this.i6c = r, this.LoopScrollView = void 0, this.ZHe = void 0, this.HOi = void 0, this.r6c = 0,
+            this.t3i = (e, t, i) => {
+                t = this.yff(t);
+                this.LoopScrollView.RefreshByDataAsync(t, !1, !0)
+            }, this.Z1l = () => {
+                var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131);
+                e.FunctionMap.set(1, () => {
+                        UiManager_1.UiManager.CloseViewById(this.r6c)
+                    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), Log_1.Log
+                    .CheckInfo() && Log_1.Log.Info("Activity", 27,
+                        "PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗")
+            }, this.sGe = () => {
+                return new this.i6c
+            }, this.ZHe = e, this.HOi = t, this.r6c = i
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.t3i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShopVersionCodeChange, this.Z1l)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.t3i), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.ShopVersionCodeChange, this.Z1l)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.t3i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShopVersionCodeChange, this.Z1l)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.t3i), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.ShopVersionCodeChange, this.Z1l)
     }
     OnStart() {
-        this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.ZHe, this.HOi.GetOwner(), this.sGe), this.AddEventListener()
+        this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.ZHe, this.HOi.GetOwner(), this.sGe), this
+            .AddEventListener()
     }
     yff(e) {
         var t = [];

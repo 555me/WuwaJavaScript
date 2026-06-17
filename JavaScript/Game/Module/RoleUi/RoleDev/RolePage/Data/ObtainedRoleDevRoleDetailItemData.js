@@ -13,7 +13,10 @@ class ObtainedRoleDevRoleDetailItemData {
     InitByRoleId(e) {
         this.E1d = [];
         var t, a, r, i = this.h9d(e);
-        i && (t = (i = i.GetLevelData()).GetLevel(), a = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e).RoleLevel, i = i.GetBreachLevel(), r = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e).RoleBreachLevel, this.kyd(e, t, a), this.Oyd(e, i, r))
+        i && (t = (i = i.GetLevelData())
+            .GetLevel(), a = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e)
+            .RoleLevel, i = i.GetBreachLevel(), r = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e)
+            .RoleBreachLevel, this.kyd(e, t, a), this.Oyd(e, i, r))
     }
     h9d(e) {
         return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)
@@ -32,15 +35,21 @@ class ObtainedRoleDevRoleDetailItemData {
     }
     t9d(t, a, r) {
         let i = 0;
-        var e = this.h9d(t).GetLevelData().GetExp();
+        var e = this.h9d(t)
+            .GetLevelData()
+            .GetExp();
         for (let e = a + 1; e <= r; e++) i += ModelManager_1.ModelManager.RoleModel.GetRoleLevelUpExp(t, e);
         a = this.mhm(t);
         return i = i + a - e
     }
     mhm(e) {
-        var t = this.h9d(e).GetLevelData().GetBreachLevel(),
-            e = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e).RoleBreachLevel - t;
-        return e <= 0 ? 0 : e * (ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevStaticConfig()?.OverflowExperience ?? 1)
+        var t = this.h9d(e)
+            .GetLevelData()
+            .GetBreachLevel(),
+            e = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e)
+            .RoleBreachLevel - t;
+        return e <= 0 ? 0 : e * (ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevStaticConfig()
+            ?.OverflowExperience ?? 1)
     }
     W7d() {
         var e = ModelManager_1.ModelManager.RoleModel.GetExpItemInInventory();
@@ -48,7 +57,8 @@ class ObtainedRoleDevRoleDetailItemData {
     }
     J7d(e) {
         return e.sort((e, t) => {
-            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
+            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t =
+                ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
             return (e?.QualityId ?? 0) - (t?.QualityId ?? 0)
         })
     }
@@ -77,10 +87,11 @@ class ObtainedRoleDevRoleDetailItemData {
     }
     r9d(e, t, a, r) {
         var i;
-        t <= r || (e = e[e.length - 1], i = ModelManager_1.ModelManager.RoleModel.GetRoleExpItemExp(e.ItemId), t = Math.ceil((t - r) / i), a.push({
-            ItemId: e.ItemId,
-            RequiredCount: t
-        }))
+        t <= r || (e = e[e.length - 1], i = ModelManager_1.ModelManager.RoleModel.GetRoleExpItemExp(e.ItemId), t =
+            Math.ceil((t - r) / i), a.push({
+                ItemId: e.ItemId,
+                RequiredCount: t
+            }))
     }
     R1d(e, t, a) {
         if (!(a <= t)) {
@@ -107,7 +118,8 @@ class ObtainedRoleDevRoleDetailItemData {
         })
     }
     X7d(e, t) {
-        t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t), e = RoleDevUtils_1.RoleDevUtils.BuildDetailItemData(e, t, 1);
+        t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t), e = RoleDevUtils_1.RoleDevUtils
+            .BuildDetailItemData(e, t, 1);
         return 0 < e.length ? e : []
     }
     get DetailItems() {

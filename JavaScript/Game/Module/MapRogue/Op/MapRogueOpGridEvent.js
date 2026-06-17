@@ -8,19 +8,30 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     MapRogueOp_1 = require("./MapRogueOp");
 class MapRogueOpGridEvent extends MapRogueOp_1.MapRogueOp {
     constructor() {
-        super(...arguments), this.InEventView = !1, this.StepSize = 2, this.dY1 = new Set, this.EventStepUpdateFunc = void 0
+        super(...arguments), this.InEventView = !1, this.StepSize = 2, this.dY1 = new Set, this
+            .EventStepUpdateFunc = void 0
     }
     ToString() {
-        return `[GridEvent] IncId:${this.IncId} InStart:${this.IsInStart} InPlot:${this.IsInPlot} PlotStepId:` + this.CurrentStepId
+        return `[GridEvent] IncId:${this.IncId} InStart:${this.IsInStart} InPlot:${this.IsInPlot} PlotStepId:` +
+            this.CurrentStepId
     }
     OnUpdate(t) {
         this.IsStartExecute && this.ksi(t)
     }
     ksi(t) {
         var e, i;
-        this.IsInStart ? (e = this.Data.qEc?.Jr1?.J2s ?? 0, (e = ConfigManager_1.ConfigManager.MapRogueConfig.GetGridEventConfigById(e)) && ((i = ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig()).EventStartSpineType.includes(e.EventType) && t.RoleAnimProxy("Fight", !1), i.EventStartSeqType.includes(e.EventType)) ? UiManager_1.UiManager.OpenView("MapRogueEventStartView", this.IncId) : this.Execute(t)) : this.IsInPlot && !t.InBattle && (this.InEventView ? this.EventStepUpdateFunc?.(this.CurrentStepId) : 3 === ConfigManager_1.ConfigManager.MapRogueConfig.GetRogueEventStepById(this.CurrentStepId)?.Type ? this.ExecuteStep(this.CurrentStepId, 0) : UiManager_1.UiManager.OpenView("MapRogueGridEventView", this.IncId, t => {
-            this.InEventView = t
-        }))
+        this.IsInStart ? (e = this.Data.qEc?.Jr1?.J2s ?? 0, (e = ConfigManager_1.ConfigManager.MapRogueConfig
+            .GetGridEventConfigById(e)) && ((i = ConfigManager_1.ConfigManager.MapRogueConfig
+                .GetGlobalParamConfig())
+            .EventStartSpineType.includes(e.EventType) && t.RoleAnimProxy("Fight", !1), i
+            .EventStartSeqType.includes(e.EventType)) ? UiManager_1.UiManager.OpenView(
+            "MapRogueEventStartView", this.IncId) : this.Execute(t)) : this.IsInPlot && !t.InBattle && (this
+            .InEventView ? this.EventStepUpdateFunc?.(this.CurrentStepId) : 3 === ConfigManager_1
+            .ConfigManager.MapRogueConfig.GetRogueEventStepById(this.CurrentStepId)
+            ?.Type ? this.ExecuteStep(this.CurrentStepId, 0) : UiManager_1.UiManager.OpenView(
+                "MapRogueGridEventView", this.IncId, t => {
+                    this.InEventView = t
+                }))
     }
     OnBattleStateUpdate(t, e) {
         t && this.InEventView && UiManager_1.UiManager.CloseView("MapRogueGridEventView", () => {
@@ -40,9 +51,10 @@ class MapRogueOpGridEvent extends MapRogueOp_1.MapRogueOp {
         })
     }
     ExecuteStep(t, e) {
-        this.CurrentStepId !== t || this.dY1.has(t) || this.Data.qEc.wl1.eo1 === Protocol_1.Aki.Protocol.eo1.Proto_WaitConfirm && (this.dY1.add(t), this.OpExecuteClientId = e, this.ExecuteOp(() => {
-            this.dY1.delete(t)
-        }))
+        this.CurrentStepId !== t || this.dY1.has(t) || this.Data.qEc.wl1.eo1 === Protocol_1.Aki.Protocol.eo1
+            .Proto_WaitConfirm && (this.dY1.add(t), this.OpExecuteClientId = e, this.ExecuteOp(() => {
+                this.dY1.delete(t)
+            }))
     }
     get IsInStart() {
         return this.Data.qEc?.bl1 === Protocol_1.Aki.Protocol.bl1.Proto_SpecialEffect

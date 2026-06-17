@@ -13,7 +13,9 @@ class TsGameSplineActor extends UE.Actor {
         this.SplineData = void 0
     }
     GetPatrolSpeedByIndex(e) {
-        return this.SplineData.Type !== IComponent_1.ESplineType.Patrol ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 31, "[TsGameSplineActor.GetPatrolSpeedByIndex]当前样条非巡逻样条"), -1) : this.SplineData.Points[e].MoveSpeed
+        return this.SplineData.Type !== IComponent_1.ESplineType.Patrol ? (Log_1.Log.CheckError() && Log_1.Log
+                .Error("LevelPlay", 31, "[TsGameSplineActor.GetPatrolSpeedByIndex]当前样条非巡逻样条"), -1) : this
+            .SplineData.Points[e].MoveSpeed
     }
     GetPointRotatorByIndex(e) {
         var e = this.SplineData.Points[e].Rotation,

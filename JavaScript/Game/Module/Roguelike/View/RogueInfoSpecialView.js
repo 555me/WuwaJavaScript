@@ -12,11 +12,16 @@ const UE = require("ue"),
 class RogueInfoSpecialView extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Aho = void 0, this.UiViewSequence = void 0, this.wg0 = (e, i) => {
-            e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(e.ConfigId), i = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(i.ConfigId), e = e ? ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeMiraclecreationColorConfig(e.ColorType) : void 0, i = i ? ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeMiraclecreationColorConfig(i.ColorType) : void 0, e = e?.Sort ?? 0;
-            return (i?.Sort ?? 0) - e
-        }, this.Pho = () => new RoguelikeSelectSpecialItem_1.RoguelikeSelectSpecialItem(this.xho), this.xho = (e, i) => {
-            e.SetSelect(!1), UiManager_1.UiManager.OpenView("RoguelikeSpecialDetailView", [i, void 0])
-        }
+                e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(e.ConfigId), i =
+                    ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(i.ConfigId), e =
+                    e ? ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeMiraclecreationColorConfig(e
+                        .ColorType) : void 0, i = i ? ConfigManager_1.ConfigManager.RoguelikeConfig
+                    .GetRoguelikeMiraclecreationColorConfig(i.ColorType) : void 0, e = e?.Sort ?? 0;
+                return (i?.Sort ?? 0) - e
+            }, this.Pho = () => new RoguelikeSelectSpecialItem_1.RoguelikeSelectSpecialItem(this.xho), this
+            .xho = (e, i) => {
+                e.SetSelect(!1), UiManager_1.UiManager.OpenView("RoguelikeSpecialDetailView", [i, void 0])
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,7 +29,8 @@ class RogueInfoSpecialView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeCreateImplement() {
-        this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiViewSequence)
+        this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this
+            .UiViewSequence)
     }
     OnStart() {
         this.Aho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.Pho)

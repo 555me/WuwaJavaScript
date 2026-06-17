@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.GameBudgetStreamingSourceMode = exports.GameBudgetPlotMode = exports.GameBudgetNormalMode = exports.GameBudgetModeBase = void 0;
+        value: !0
+    }), exports.GameBudgetStreamingSourceMode = exports.GameBudgetPlotMode = exports.GameBudgetNormalMode = exports
+    .GameBudgetModeBase = void 0;
 const cpp_1 = require("cpp"),
     GameBudgetInterfaceController_1 = require("../../../Core/GameBudgetAllocator/GameBudgetInterfaceController"),
     Global_1 = require("../../Global"),
@@ -44,11 +45,13 @@ class GameBudgetPlotMode extends GameBudgetModeBase {
     OnEnterMode() {
         GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetCenterRole(Global_1.Global.BaseCharacter);
         var e = ModelManager_1.ModelManager.CameraModel?.MainModel.SequenceCamera?.DisplayComponent?.CineCamera;
-        e && (GameBudgetInterfaceController_1.GameBudgetInterfaceController.SequenceCamera = e, cpp_1.FKuroGameBudgetAllocatorInterface.AddAssistantActor(e))
+        e && (GameBudgetInterfaceController_1.GameBudgetInterfaceController.SequenceCamera = e, cpp_1
+            .FKuroGameBudgetAllocatorInterface.AddAssistantActor(e))
     }
     OnExitMode() {
         var e = GameBudgetInterfaceController_1.GameBudgetInterfaceController.SequenceCamera;
-        e && (cpp_1.FKuroGameBudgetAllocatorInterface.RemoveAssistantActor(e), GameBudgetInterfaceController_1.GameBudgetInterfaceController.SequenceCamera = void 0)
+        e && (cpp_1.FKuroGameBudgetAllocatorInterface.RemoveAssistantActor(e), GameBudgetInterfaceController_1
+            .GameBudgetInterfaceController.SequenceCamera = void 0)
     }
 }
 exports.GameBudgetPlotMode = GameBudgetPlotMode;
@@ -60,7 +63,8 @@ class GameBudgetStreamingSourceMode extends GameBudgetModeBase {
         return 3
     }
     OnEnterMode() {
-        cpp_1.FKuroGameBudgetAllocatorInterface.SetDisableAssistantCenterActor(!0), GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetCenterRole(ModelManager_1.ModelManager.GameModeModel?.StreamingSource)
+        cpp_1.FKuroGameBudgetAllocatorInterface.SetDisableAssistantCenterActor(!0), GameBudgetInterfaceController_1
+            .GameBudgetInterfaceController.SetCenterRole(ModelManager_1.ModelManager.GameModeModel?.StreamingSource)
     }
     OnExitMode() {
         cpp_1.FKuroGameBudgetAllocatorInterface.SetDisableAssistantCenterActor(!1)

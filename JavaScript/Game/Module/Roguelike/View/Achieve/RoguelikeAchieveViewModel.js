@@ -49,7 +49,8 @@ class RoguelikeAchieveViewModel {
         return this.ArchiveSlotList.find(e => e.SlotIndex === t)
     }
     GetArchiveInfo(e) {
-        return this.GetArchiveSlot(e)?.ArchiveInfoData
+        return this.GetArchiveSlot(e)
+            ?.ArchiveInfoData
     }
     get SelectedRecordGridIndex() {
         return this.uf0

@@ -54,28 +54,35 @@ class RogueWeeklyParam {
         return GameUtils_1.GameUtils.ConvertToArray(this.dungeonlistLength(), this.dungeonlist, this)
     }
     get ValidRoleOpenTimeMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.validroleopentimemapLength(), this.validroleopentimemapKey, this.validroleopentimemapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.validroleopentimemapLength(), this.validroleopentimemapKey,
+            this.validroleopentimemapValue, this)
     }
     validroleopentimemapKey(t) {
-        return this.validroleopentimemap(t)?.key()
+        return this.validroleopentimemap(t)
+            ?.key()
     }
     validroleopentimemapValue(t) {
-        return this.validroleopentimemap(t)?.value()
+        return this.validroleopentimemap(t)
+            ?.value()
     }
     get DungeonRoleOpenTimeMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.dungeonroleopentimemapLength(), this.dungeonroleopentimemapKey, this.dungeonroleopentimemapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.dungeonroleopentimemapLength(), this
+            .dungeonroleopentimemapKey, this.dungeonroleopentimemapValue, this)
     }
     dungeonroleopentimemapKey(t) {
-        return this.dungeonroleopentimemap(t)?.key()
+        return this.dungeonroleopentimemap(t)
+            ?.key()
     }
     dungeonroleopentimemapValue(t) {
-        return this.dungeonroleopentimemap(t)?.value()
+        return this.dungeonroleopentimemap(t)
+            ?.value()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRogueWeeklyParam(t, e) {
-        return (e || new RogueWeeklyParam).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RogueWeeklyParam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -84,22 +91,26 @@ class RogueWeeklyParam {
     roguelikesettlebgs(t) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     roguelikesettlebgnormal(t) {
         var e = this.J7.__offset(this.z7, 8),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     roguelikeroomfloattipsnoheadicon(t) {
         var e = this.J7.__offset(this.z7, 10),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     roguelikeroomfloattipsspecialicon(t) {
         var e = this.J7.__offset(this.z7, 12),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     roguelikesettles() {
         var t = this.J7.__offset(this.z7, 14);
@@ -150,14 +161,17 @@ class RogueWeeklyParam {
     }
     dungeonlistArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetValidroleopentimemapAt(t, e) {
         return this.validroleopentimemap(t)
     }
     validroleopentimemap(t, e) {
         var i = this.J7.__offset(this.z7, 34);
-        return i ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     validroleopentimemapLength() {
         var t = this.J7.__offset(this.z7, 34);
@@ -168,7 +182,8 @@ class RogueWeeklyParam {
     }
     dungeonroleopentimemap(t, e) {
         var i = this.J7.__offset(this.z7, 36);
-        return i ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     dungeonroleopentimemapLength() {
         var t = this.J7.__offset(this.z7, 36);

@@ -11,10 +11,12 @@ class ChargeSlashControl {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsChargeSlashControl(t, r) {
-        return (r || new ChargeSlashControl).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ChargeSlashControl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChargeSlashControl(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ChargeSlashControl).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ChargeSlashControl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class ChargeSlashControl {
         return t.endObject()
     }
     static createChargeSlashControl(t, r, s, e) {
-        return ChargeSlashControl.startChargeSlashControl(t), ChargeSlashControl.addType(t, r), ChargeSlashControl.addUpHeight(t, s), ChargeSlashControl.addUpCurvePath(t, e), ChargeSlashControl.endChargeSlashControl(t)
+        return ChargeSlashControl.startChargeSlashControl(t), ChargeSlashControl.addType(t, r), ChargeSlashControl
+            .addUpHeight(t, s), ChargeSlashControl.addUpCurvePath(t, e), ChargeSlashControl.endChargeSlashControl(t)
     }
 }
 exports.ChargeSlashControl = ChargeSlashControl;

@@ -17,7 +17,8 @@ class MediumItemGridTrialRoleRightBottomTag extends MediumItemGridComponent_1.Me
     }
     OnRefresh(e) {
         if (e.IsTrialRole && e.TrialRoleId) {
-            e = RoleUtils_1.RoleUtils.GetTrailRoleLabelIconById(e.TrialRoleId), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
+            e = RoleUtils_1.RoleUtils.GetTrailRoleLabelIconById(e.TrialRoleId), e = ConfigManager_1
+                .ConfigManager.UiResourceConfig.GetResourcePath(e);
             const i = this.GetSprite(0);
             i.SetUIActive(!1), this.SetSpriteByPath(e, i, !1, void 0, () => {
                 i?.SetUIActive(!0)

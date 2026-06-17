@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckCertainFishingItemCount = void 0;
 class FbCheckCertainFishingItemCount {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tgh = !1, this.FFe = 0, this._ch = !1, this.cch = void 0, this.luh = !1, this.v4i = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.tgh = !1, this.FFe = 0, this._ch = !1, this
+            .cch = void 0, this.luh = !1, this.v4i = 0
     }
     static Create(t) {
         if (t) return new FbCheckCertainFishingItemCount(t)

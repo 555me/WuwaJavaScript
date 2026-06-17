@@ -26,7 +26,8 @@ function setPrefabText(e, r) {
             t.Append(r.substring(s + 1, r.length));
             break
         }
-        s = r.substring(s + 1, l).split(",");
+        s = r.substring(s + 1, l)
+            .split(",");
         if (!(0 < s.length)) return;
         o.push({
             PrefabKey: s[0],
@@ -50,19 +51,26 @@ exports.NEW_TAG = "New:", exports.predefPrefabSetting = new Map([
     ["FightConcertoStateGuide", {
         GetPrefabPathFunc: () => {
             const t = [];
-            return ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0).forEach((e, r) => {
-                t.push("/Game/Aki/UI/UIResources/UiFight/Prefabs/FightConcertoState.FightConcertoState")
-            }), t
+            return ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)
+                .forEach((e, r) => {
+                    t.push(
+                        "/Game/Aki/UI/UIResources/UiFight/Prefabs/FightConcertoState.FightConcertoState")
+                }), t
         },
         Callback: (o, e) => {
-            ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0).forEach((e, r) => {
-                if (r < o.length) {
-                    const t = new ConcertoResponseItem_1.ConcertoResponseItem;
-                    t.CreateByActorAsync(o[r]).then(() => {
-                        t.Refresh(ModelManager_1.ModelManager.BattleUiModel.GetRoleData(e.Id)), o[r].GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(!0)
-                    })
-                }
-            })
+            ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)
+                .forEach((e, r) => {
+                    if (r < o.length) {
+                        const t = new ConcertoResponseItem_1.ConcertoResponseItem;
+                        t.CreateByActorAsync(o[r])
+                            .then(() => {
+                                t.Refresh(ModelManager_1.ModelManager.BattleUiModel.GetRoleData(
+                                        e.Id)), o[r].GetComponentByClass(UE.UIItem
+                                    .StaticClass())
+                                    .SetUIActive(!0)
+                            })
+                    }
+                })
         }
     }]
 ]), exports.setPrefabText = setPrefabText;

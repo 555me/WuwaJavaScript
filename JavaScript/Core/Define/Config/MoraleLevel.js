@@ -17,7 +17,8 @@ class MoraleLevel {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsMoraleLevel(t, e) {
-        return (e || new MoraleLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new MoraleLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     level() {
         var t = this.J7.__offset(this.z7, 4);

@@ -12,14 +12,17 @@ class ActiveRange {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsActiveRange(t, e) {
-        return (e || new ActiveRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ActiveRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActiveRange(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ActiveRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ActiveRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     checkPoint(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     checkEnterRange() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -45,7 +48,8 @@ class ActiveRange {
         return t.endObject()
     }
     static createActiveRange(t, e, i, s) {
-        return ActiveRange.startActiveRange(t), ActiveRange.addCheckPoint(t, e), ActiveRange.addCheckEnterRange(t, i), ActiveRange.addCheckLeaveRange(t, s), ActiveRange.endActiveRange(t)
+        return ActiveRange.startActiveRange(t), ActiveRange.addCheckPoint(t, e), ActiveRange.addCheckEnterRange(t,
+            i), ActiveRange.addCheckLeaveRange(t, s), ActiveRange.endActiveRange(t)
     }
 }
 exports.ActiveRange = ActiveRange;

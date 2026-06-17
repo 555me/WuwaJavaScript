@@ -12,7 +12,8 @@ class PinballBubbleView extends UiViewBase_1.UiViewBase {
         }
     }
     OnStart() {
-        this.RootActor.OnSequencePlayEvent.Bind(this.Wpu), this.UiViewSequence?.AddSequenceFinishEvent("Bubble_In", this.A4_)
+        this.RootActor.OnSequencePlayEvent.Bind(this.Wpu), this.UiViewSequence?.AddSequenceFinishEvent(
+            "Bubble_In", this.A4_)
     }
     OnAfterShow() {
         this.UiViewSequence?.PlaySequence("Bubble_In")

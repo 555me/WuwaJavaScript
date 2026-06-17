@@ -41,15 +41,18 @@ class FightPhotoSettingPanel extends UiPanelBase_1.UiPanelBase {
         switch (e) {
             case 1:
                 var h = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), i);
-                await (s = new FightPhotoDropDownItem_1.FightPhotoDropDownItem).CreateThenShowByActorAsync(h);
+                await (s = new FightPhotoDropDownItem_1.FightPhotoDropDownItem)
+                .CreateThenShowByActorAsync(h);
                 break;
             case 0:
                 h = LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), i);
-                await (s = new FightPhotoSliderItem_1.FightPhotoSliderItem).CreateThenShowByActorAsync(h);
+                await (s = new FightPhotoSliderItem_1.FightPhotoSliderItem)
+                .CreateThenShowByActorAsync(h);
                 break;
             case 2:
                 h = LguiUtil_1.LguiUtil.DuplicateActor(a.GetOwner(), i);
-                await (s = new FightPhotoScrollItem_1.FightPhotoScrollItem).CreateThenShowByActorAsync(h)
+                await (s = new FightPhotoScrollItem_1.FightPhotoScrollItem)
+                .CreateThenShowByActorAsync(h)
         }
         s && (s.Initialize(t), this.kKi.set(t, s))
     }

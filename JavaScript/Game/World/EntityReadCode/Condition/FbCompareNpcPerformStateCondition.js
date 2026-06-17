@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCompareNpcPerformStateCondition = void 0;
 class FbCompareNpcPerformStateCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this._ch = !1, this.cch = void 0, this.Bch = !1, this.Cbo = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this._ch = !1, this
+            .cch = void 0, this.Bch = !1, this.Cbo = void 0
     }
     static Create(t) {
         if (t) return new FbCompareNpcPerformStateCondition(t)

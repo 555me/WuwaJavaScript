@@ -17,7 +17,8 @@ class TutorialPageItem extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = []
     }
     UpdateShow(e) {
-        this.GetItem(0).SetUIActive(e)
+        this.GetItem(0)
+            .SetUIActive(e)
     }
 }
 exports.TutorialPageItem = TutorialPageItem;

@@ -26,24 +26,30 @@ class LoadingView extends LoadingViewBase_1.LoadingViewBase {
         ]
     }
     OnStart() {
-        this.QUC = this.GetItem(9).Width, super.OnStart(), this.GetButton(4).RootUIComp.SetUIActive(1 < this.ShowData.GetTipCount()), this.RootItem?.SetAlpha(1)
+        this.QUC = this.GetItem(9)
+            .Width, super.OnStart(), this.GetButton(4)
+            .RootUIComp.SetUIActive(1 < this.ShowData.GetTipCount()), this.RootItem?.SetAlpha(1)
     }
     OnAfterShow() {
         super.OnAfterShow(), this.Ovi()
     }
     Ovi() {
         const i = this.GetLayoutBase(7);
-        i?.GetRootComponent()?.SetAlpha(0), i?.OnLateUpdate.Bind(() => {
-            i?.OnLateUpdate.Unbind(), i?.GetRootComponent()?.SetAlpha(1)
-        })
+        i?.GetRootComponent()
+            ?.SetAlpha(0), i?.OnLateUpdate.Bind(() => {
+                i?.OnLateUpdate.Unbind(), i?.GetRootComponent()
+                    ?.SetAlpha(1)
+            })
     }
     UpdateShowTipsUi(i, t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(2), i)
     }
     UpdateProgressRate(i) {
         this.SetTextureProgressRate(0, i);
         i = this.QUC * i;
-        this.GetItem(8)?.SetAnchorOffsetX(i)
+        this.GetItem(8)
+            ?.SetAnchorOffsetX(i)
     }
     UpdateProgressValue(i) {
         this.SetTextProgressValue(5, i)

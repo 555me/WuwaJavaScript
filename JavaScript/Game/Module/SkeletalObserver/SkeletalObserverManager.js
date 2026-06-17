@@ -20,5 +20,6 @@ class SkeletalObserverManager {
         var e = this.cSo.length - 1;
         if (!(e < 0)) return this.cSo[e]
     }
-}(exports.SkeletalObserverManager = SkeletalObserverManager).cSo = [];
+}(exports.SkeletalObserverManager = SkeletalObserverManager)
+.cSo = [];
 //# sourceMappingURL=SkeletalObserverManager.js.map

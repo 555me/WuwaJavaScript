@@ -11,10 +11,12 @@ class OpenGlobalTimeScale {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsOpenGlobalTimeScale(e, t) {
-        return (t || new OpenGlobalTimeScale).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new OpenGlobalTimeScale)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsOpenGlobalTimeScale(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OpenGlobalTimeScale).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OpenGlobalTimeScale)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class OpenGlobalTimeScale {
         return e.endObject()
     }
     static createOpenGlobalTimeScale(e, t, a, i, l) {
-        return OpenGlobalTimeScale.startOpenGlobalTimeScale(e), OpenGlobalTimeScale.addType(e, t), OpenGlobalTimeScale.addTimeScale(e, a), OpenGlobalTimeScale.addDuration(e, i), OpenGlobalTimeScale.addExceptPlayer(e, l), OpenGlobalTimeScale.endOpenGlobalTimeScale(e)
+        return OpenGlobalTimeScale.startOpenGlobalTimeScale(e), OpenGlobalTimeScale.addType(e, t),
+            OpenGlobalTimeScale.addTimeScale(e, a), OpenGlobalTimeScale.addDuration(e, i), OpenGlobalTimeScale
+            .addExceptPlayer(e, l), OpenGlobalTimeScale.endOpenGlobalTimeScale(e)
     }
 }
 exports.OpenGlobalTimeScale = OpenGlobalTimeScale;

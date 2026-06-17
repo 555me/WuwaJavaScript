@@ -9,7 +9,11 @@ const UE = require("ue"),
 class TowerDefensePhantomSkillItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, i) {
         var r = this.GetText(0);
-        StringUtils_1.StringUtils.IsEmpty(t.SkillTextId) ? r?.SetUIActive(!1) : (r?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.SkillTextId)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_InstanceDungeonRecommendLevel_Text", t.Level), t.DescriptionArgs ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.DescriptionTextId, ...t.DescriptionArgs) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.DescriptionTextId)
+        StringUtils_1.StringUtils.IsEmpty(t.SkillTextId) ? r?.SetUIActive(!1) : (r?.SetUIActive(!0), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(0), t.SkillTextId)), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(1), "Text_InstanceDungeonRecommendLevel_Text", t.Level), t.DescriptionArgs ?
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.DescriptionTextId, ...t.DescriptionArgs) :
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.DescriptionTextId)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

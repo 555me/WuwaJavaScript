@@ -13,10 +13,12 @@ class MoveToRelativePosition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsMoveToRelativePosition(t, i) {
-        return (i || new MoveToRelativePosition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MoveToRelativePosition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMoveToRelativePosition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new MoveToRelativePosition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new MoveToRelativePosition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class MoveToRelativePosition {
     }
     point(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     moveMotionType() {
         var t = this.bb.__offset(this.bb_pos, 8);

@@ -12,13 +12,16 @@ const UE = require("ue"),
     ActivityNewPlayerSupportRewardRoleItem_1 = require("./ActivityNewPlayerSupportRewardRoleItem");
 class ActivityNewPlayerSupportRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.tFe = void 0, this.sOe = void 0, this.I_1 = () => new ActivityNewPlayerSupportRewardRoleItem_1.ActivityNewPlayerSupportRewardRoleItem, this.tWt = () => {
-            this.CloseMe()
-        }, this.dxl = () => {
-            var e = this.OpenParam.TrialRoleList,
-                e = ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleGroupId(e[e.length - 1]);
-            this.CloseMe(), ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.OpenTrialRoleView(e)
-        }
+        super(...arguments), this.tFe = void 0, this.sOe = void 0, this.I_1 = () =>
+            new ActivityNewPlayerSupportRewardRoleItem_1.ActivityNewPlayerSupportRewardRoleItem, this.tWt =
+        () => {
+                this.CloseMe()
+            }, this.dxl = () => {
+                var e = this.OpenParam.TrialRoleList,
+                    e = ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleGroupId(e[e.length - 1]);
+                this.CloseMe(), ActivityControllerHolder_1.ActivityControllerHolder
+                    .ActivityNewPlayerSupportController?.OpenTrialRoleView(e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,7 +37,8 @@ class ActivityNewPlayerSupportRewardView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(0);
-        this.sOe = new RewardItemList_1.RewardItemList, await this.sOe.CreateThenShowByActorAsync(e.GetOwner(), e)
+        this.sOe = new RewardItemList_1.RewardItemList, await this.sOe.CreateThenShowByActorAsync(e.GetOwner(),
+            e)
     }
     OnStart() {
         this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.I_1), this.j6a()
@@ -47,7 +51,8 @@ class ActivityNewPlayerSupportRewardView extends UiViewBase_1.UiViewBase {
     }
     j6a() {
         var e = this.OpenParam;
-        this.sOe.Refresh(e.RewardData.GetItemList()), this.tFe.RefreshByData(e.TrialRoleList), this.UiViewSequence.StartSequenceName = "Start01"
+        this.sOe.Refresh(e.RewardData.GetItemList()), this.tFe.RefreshByData(e.TrialRoleList), this
+            .UiViewSequence.StartSequenceName = "Start01"
     }
 }
 exports.ActivityNewPlayerSupportRewardView = ActivityNewPlayerSupportRewardView;

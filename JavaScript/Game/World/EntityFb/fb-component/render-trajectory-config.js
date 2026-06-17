@@ -11,10 +11,12 @@ class RenderTrajectoryConfig {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRenderTrajectoryConfig(e, t) {
-        return (t || new RenderTrajectoryConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RenderTrajectoryConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRenderTrajectoryConfig(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RenderTrajectoryConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RenderTrajectoryConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     time() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class RenderTrajectoryConfig {
         return e.endObject()
     }
     static createRenderTrajectoryConfig(e, t, r) {
-        return RenderTrajectoryConfig.startRenderTrajectoryConfig(e), RenderTrajectoryConfig.addTime(e, t), RenderTrajectoryConfig.addEffect(e, r), RenderTrajectoryConfig.endRenderTrajectoryConfig(e)
+        return RenderTrajectoryConfig.startRenderTrajectoryConfig(e), RenderTrajectoryConfig.addTime(e, t),
+            RenderTrajectoryConfig.addEffect(e, r), RenderTrajectoryConfig.endRenderTrajectoryConfig(e)
     }
 }
 exports.RenderTrajectoryConfig = RenderTrajectoryConfig;

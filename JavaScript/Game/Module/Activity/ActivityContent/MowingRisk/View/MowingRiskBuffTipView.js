@@ -14,7 +14,8 @@ class MowingRiskBuffTipView extends GenericPromptFloatTipsBase_1.GenericPromptFl
     }
     OnStart() {
         var e = this.OpenParam;
-        this.SetTextureByPath(e.IconPath, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TitleTextId)
+        this.SetTextureByPath(e.IconPath, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+            1), e.TitleTextId)
     }
 }
 exports.MowingRiskBuffTipView = MowingRiskBuffTipView;

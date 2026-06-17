@@ -16,7 +16,8 @@ const UE = require("ue"),
     PlotHandBookItem_1 = require("./PlotHandBookItem");
 class QuestHandBookView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.GenericLayout = void 0, this.hti = [], this.lqe = void 0, this.Refresh = () => {
+        super(...arguments), this.GenericLayout = void 0, this.hti = [], this.lqe = void 0, this.Refresh =
+    () => {
             this.InitVerticalLayout(), this.RefreshCollectText()
         }, this.lti = (e, t, i) => {
             t = new PlotHandBookItem_1.PlotHandBookItem(t);
@@ -30,7 +31,9 @@ class QuestHandBookView extends UiViewBase_1.UiViewBase {
             for (const i of this.GenericLayout?.GetLayoutItemList())
                 for (const o of i.GetChildItemList()) {
                     var t = o.GetTog();
-                    o.GetData()?.Config.Id === e ? t.SetToggleStateForce(1, !1, !0) : t.SetToggleStateForce(0, !1, !0)
+                    o.GetData()
+                        ?.Config.Id === e ? t.SetToggleStateForce(1, !1, !0) : t.SetToggleStateForce(0, !1,
+                            !0)
                 }
         }
     }
@@ -45,19 +48,27 @@ class QuestHandBookView extends UiViewBase_1.UiViewBase {
         this.Refresh(), this.InitCommonTabTitle()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataInit, this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataUpdate, this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotoSelect, this.OnPhotoSelect)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataInit, this.Refresh), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataUpdate, this.Refresh), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnPhotoSelect, this.OnPhotoSelect)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataInit, this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataUpdate, this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotoSelect, this.OnPhotoSelect)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataInit, this.Refresh),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataUpdate, this.Refresh),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotoSelect, this.OnPhotoSelect)
     }
     OnAfterShow() {}
     InitCommonTabTitle() {
         var e = ConfigManager_1.ConfigManager.HandBookConfig.GetHandBookEntranceConfig(7);
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.lyt), this.lqe.SetTitleLocalText(e.Name), this.lqe.SetTitleIcon(e.TitleIcon)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            .lyt), this.lqe.SetTitleLocalText(e.Name), this.lqe.SetTitleIcon(e.TitleIcon)
     }
     InitVerticalLayout() {
-        var e = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig.GetPlotTypeConfigList());
-        e.sort(this.aei), this.hti = e, this.GenericLayout || (this.GenericLayout = new GenericLayoutNew_1.GenericLayoutNew(this.GetVerticalLayout(1), this.lti)), this.GenericLayout.ClearChildren(), this.GenericLayout.RebuildLayoutByDataNew(this.hti)
+        var e = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig
+            .GetPlotTypeConfigList());
+        e.sort(this.aei), this.hti = e, this.GenericLayout || (this.GenericLayout = new GenericLayoutNew_1
+                .GenericLayoutNew(this.GetVerticalLayout(1), this.lti)), this.GenericLayout.ClearChildren(),
+            this.GenericLayout.RebuildLayoutByDataNew(this.hti)
     }
     RefreshCollectText() {
         var e = HandBookController_1.HandBookController.GetCollectProgress(7);
@@ -68,7 +79,8 @@ class QuestHandBookView extends UiViewBase_1.UiViewBase {
         for (const i of this.GenericLayout?.GetLayoutItemList())
             for (const o of i.GetChildItemList()) {
                 var t = o.GetTog();
-                e && o.GetIsUnlock() ? (t.SetToggleStateForce(1, !1, !0), e = !1) : t.SetToggleStateForce(0, !1, !0)
+                e && o.GetIsUnlock() ? (t.SetToggleStateForce(1, !1, !0), e = !1) : t.SetToggleStateForce(0, !1,
+                    !0)
             }
     }
     OnBeforeDestroy() {

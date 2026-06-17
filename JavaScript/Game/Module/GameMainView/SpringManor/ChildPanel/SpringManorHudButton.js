@@ -8,7 +8,8 @@ const UE = require("ue"),
     InputMultiKeyItem_1 = require("../../../Common/InputKey/InputMultiKeyItem");
 class SpringManorHudButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Qtt = void 0, this.ZMe = void 0, this.ClickCallBack = void 0, this.UFe = () => {
+        super(...arguments), this.Qtt = void 0, this.ZMe = void 0, this.ClickCallBack = void 0, this.UFe =
+    () => {
             this.ClickCallBack?.()
         }
     }
@@ -21,9 +22,11 @@ class SpringManorHudButton extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        Info_1.Info.IsInTouch() || (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem(!0), await this.Qtt.CreateThenShowByResourceIdAsync("UiItem_HotKeyCombine", this.GetItem(2)), this.Qtt?.RefreshByActionOrAxis({
-            ActionOrAxisName: this.ZMe
-        }), this.Qtt.SetUiActive(!0))
+        Info_1.Info.IsInTouch() || (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem(!0), await this.Qtt
+            .CreateThenShowByResourceIdAsync("UiItem_HotKeyCombine", this.GetItem(2)), this.Qtt
+            ?.RefreshByActionOrAxis({
+                ActionOrAxisName: this.ZMe
+            }), this.Qtt.SetUiActive(!0))
     }
     SetAction(t) {
         this.ZMe = t

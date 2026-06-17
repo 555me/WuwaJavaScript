@@ -8,17 +8,22 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
 class MotorFightGridMediumItemGrid extends MediumItemGrid_1.MediumItemGrid {
     constructor() {
         super(...arguments), this.Data = void 0, this.OnClickCallBack = t => {}, this.kqe = () => {
-            this.Data.ReadItemRedDot(), this.SetNewVisible(!1), this.OnClickCallBack(this.Data), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorFightActivity", 71, "摩托战斗藏品界面点击了物品", ["itemId", this.Data.Id])
+            this.Data.ReadItemRedDot(), this.SetNewVisible(!1), this.OnClickCallBack(this.Data), Log_1.Log
+                .CheckDebug() && Log_1.Log.Debug("MotorFightActivity", 71, "摩托战斗藏品界面点击了物品", ["itemId", this
+                    .Data.Id
+                ])
         }
     }
     OnStart() {
-        this.GetItemGridExtendToggle().bLockStateOnSelect = !0, this.BindOnExtendToggleStateChanged(this.kqe), this.SetUseFixedAsync(!0)
+        this.GetItemGridExtendToggle()
+            .bLockStateOnSelect = !0, this.BindOnExtendToggleStateChanged(this.kqe), this.SetUseFixedAsync(!0)
     }
     Refresh(t) {
         t = {
             Type: 4,
             Data: this.Data = t,
-            QualityIcon: ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightQuality(t.Quality).SmallGridBg,
+            QualityIcon: ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightQuality(t.Quality)
+                .SmallGridBg,
             IconPath: t.Icon,
             BottomTextId: t.Name,
             IsLockVisible: !t.IsUnLock,
@@ -29,7 +34,8 @@ class MotorFightGridMediumItemGrid extends MediumItemGrid_1.MediumItemGrid {
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetItemGridExtendToggle().SetToggleState(t)
+        this.GetItemGridExtendToggle()
+            .SetToggleState(t)
     }
 }
 exports.MotorFightGridMediumItemGrid = MotorFightGridMediumItemGrid;

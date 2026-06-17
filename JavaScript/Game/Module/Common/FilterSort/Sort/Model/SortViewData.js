@@ -13,7 +13,8 @@ class SortViewData {
 exports.SortViewData = SortViewData;
 class SortResultData {
     constructor() {
-        this.B0h = 0, this.gUt = void 0, this.fUt = void 0, this.pUt = !1, this.UniqueId = FilterSortDefine_1.FILTER_SORT_UNVALUE_UNIQUE_ID, this.UniqueId = ++SortResultData.Npd
+        this.B0h = 0, this.gUt = void 0, this.fUt = void 0, this.pUt = !1, this.UniqueId = FilterSortDefine_1
+            .FILTER_SORT_UNVALUE_UNIQUE_ID, this.UniqueId = ++SortResultData.Npd
     }
     get ConfigId() {
         return this.B0h
@@ -63,5 +64,6 @@ class SortResultData {
             e = (e && (t.SelectBaseSort = e[0]), this.GetSelectAttributeSort());
         return e && (e = Array.from(e.keys()), t.SelectAttributeSort = e), t
     }
-}(exports.SortResultData = SortResultData).Npd = 0;
+}(exports.SortResultData = SortResultData)
+.Npd = 0;
 //# sourceMappingURL=SortViewData.js.map

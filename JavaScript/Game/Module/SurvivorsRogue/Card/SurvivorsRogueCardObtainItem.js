@@ -10,7 +10,8 @@ class SurvivorsRogueCardObtainItem extends SurvivorsRogueCardScrollItemBase_1.Su
         super(...arguments), this.GoodData = void 0
     }
     async RefreshAsync(e, a, r) {
-        var s = (this.GoodData = e).VTd;
+        var s = (this.GoodData = e)
+            .VTd;
         switch (s.R5n) {
             case "kTd":
                 await this.Swd(s, r);

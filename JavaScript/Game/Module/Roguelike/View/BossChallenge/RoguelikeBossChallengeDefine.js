@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.RoguelikeBossChallengeBuffData = exports.RoguelikeBossChallengeBossData = exports.sortBossDataListStable = exports.convertProtoToBossState = exports.ROGUELIKE_BOSS_CHALLENGE_INSTANCE_SUCCESS = void 0;
+        value: !0
+    }), exports.RoguelikeBossChallengeBuffData = exports.RoguelikeBossChallengeBossData = exports
+    .sortBossDataListStable = exports.convertProtoToBossState = exports.ROGUELIKE_BOSS_CHALLENGE_INSTANCE_SUCCESS =
+    void 0;
 const Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 
 function convertProtoToBossState(t) {
@@ -39,7 +41,8 @@ function sortBossDataListStable(t) {
         return 0 != s ? s : t.OriginalIndex - o.OriginalIndex
     }), t.map(t => t.BossData)
 }
-exports.ROGUELIKE_BOSS_CHALLENGE_INSTANCE_SUCCESS = 3032, exports.convertProtoToBossState = convertProtoToBossState, exports.sortBossDataListStable = sortBossDataListStable;
+exports.ROGUELIKE_BOSS_CHALLENGE_INSTANCE_SUCCESS = 3032, exports.convertProtoToBossState = convertProtoToBossState,
+    exports.sortBossDataListStable = sortBossDataListStable;
 class RoguelikeBossChallengeBossData {
     constructor() {
         this.Id = 0, this.State = 2, this.IsSpecial = !1

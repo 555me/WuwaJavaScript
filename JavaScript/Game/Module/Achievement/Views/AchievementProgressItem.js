@@ -17,10 +17,24 @@ class AchievementProgressItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshGroupState(e) {
-        this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetText(2).SetUIActive(!1), 2 === e.GetFinishState() ? (this.GetItem(0).SetUIActive(!0), this.GetText(2).SetUIActive(!0), this.GetText(2).SetText(TimeUtil_1.TimeUtil.DateFormat4(new Date(e.GetFinishTime() * TimeUtil_1.TimeUtil.InverseMillisecond)))) : 0 === e.GetFinishState() && this.GetItem(1).SetUIActive(!0)
+        this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1), this.GetText(2)
+            .SetUIActive(!1), 2 === e.GetFinishState() ? (this.GetItem(0)
+                .SetUIActive(!0), this.GetText(2)
+                .SetUIActive(!0), this.GetText(2)
+                .SetText(TimeUtil_1.TimeUtil.DateFormat4(new Date(e.GetFinishTime() * TimeUtil_1.TimeUtil
+                    .InverseMillisecond)))) : 0 === e.GetFinishState() && this.GetItem(1)
+            .SetUIActive(!0)
     }
     RefreshState(e) {
-        this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetText(2).SetUIActive(!1), 2 === e.GetFinishState() ? (this.GetItem(0).SetUIActive(!0), this.GetText(2).SetUIActive(!0)) : 0 === e.GetFinishState() && this.GetItem(1).SetUIActive(!0)
+        this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1), this.GetText(2)
+            .SetUIActive(!1), 2 === e.GetFinishState() ? (this.GetItem(0)
+                .SetUIActive(!0), this.GetText(2)
+                .SetUIActive(!0)) : 0 === e.GetFinishState() && this.GetItem(1)
+            .SetUIActive(!0)
     }
 }
 exports.AchievementProgressItem = AchievementProgressItem;

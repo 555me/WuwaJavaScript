@@ -19,7 +19,8 @@ class ItemTipsComponentUtilTool {
     static GetTipsDataById(e, t, i) {
         var n, o = this.GetItemItemType(e),
             o = ItemTipsComponentUtilTool.pxt[o];
-        if (o) return (n = new ItemDefine_1.ItemTipsParam).ItemId = e, n.ItemUid = t || 0, n.ExtraParam = i, new o(n)
+        if (o) return (n = new ItemDefine_1.ItemTipsParam)
+            .ItemId = e, n.ItemUid = t || 0, n.ExtraParam = i, new o(n)
     }
     static GetTipsDataByPram(e) {
         var t = this.GetItemItemType(e.ItemId),
@@ -29,7 +30,8 @@ class ItemTipsComponentUtilTool {
     static GetTipsUiType(e) {
         return ItemTipsComponentUtilTool.UDl[e]
     }
-}(exports.ItemTipsComponentUtilTool = ItemTipsComponentUtilTool).pxt = {
+}(exports.ItemTipsComponentUtilTool = ItemTipsComponentUtilTool)
+.pxt = {
     [0]: ItemTipsDefine_1.TipsMaterialData,
     1: ItemTipsDefine_1.TipsWeaponData,
     2: ItemTipsDefine_1.TipsVisionData,

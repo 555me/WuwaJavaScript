@@ -7,7 +7,8 @@ const UE = require("ue"),
     FlagChallengeDefine_1 = require("../../../FlagChallenge/FlagChallengeDefine");
 class FlagChallengeTempExpItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ZH1 = void 0, this.e$1 = void 0, this.qgu = void 0, this.$W1 = void 0, this.Xy = 0, this.cvl = 0, this.t$1 = !1, this.i$1 = !1, this.Ggu = !1
+        super(...arguments), this.ZH1 = void 0, this.e$1 = void 0, this.qgu = void 0, this.$W1 = void 0, this
+            .Xy = 0, this.cvl = 0, this.t$1 = !1, this.i$1 = !1, this.Ggu = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,19 +21,25 @@ class FlagChallengeTempExpItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         super.OnStart(), this.SetUiActive(!1);
-        var i = this.GetItem(1)?.GetOwner()?.K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
+        var i = this.GetItem(1)
+            ?.GetOwner()
+            ?.K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
         if (i)
             for (let t = 0; t < i?.Num(); t++) {
                 var s = i.Get(t);
                 this.ZH1 || (this.ZH1 = []), this.ZH1.push(s)
             }
-        var e = this.GetItem(2)?.GetOwner()?.K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
+        var e = this.GetItem(2)
+            ?.GetOwner()
+            ?.K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
         if (e)
             for (let t = 0; t < e?.Num(); t++) {
                 var h = e.Get(t);
                 this.e$1 || (this.e$1 = []), this.e$1.push(h)
             }
-        var a = this.GetItem(4)?.GetOwner()?.K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
+        var a = this.GetItem(4)
+            ?.GetOwner()
+            ?.K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
         if (a)
             for (let t = 0; t < a?.Num(); t++) {
                 var r = a.Get(t);
@@ -56,7 +63,8 @@ class FlagChallengeTempExpItem extends UiPanelBase_1.UiPanelBase {
         return t <= this.cvl
     }
     Reset() {
-        this.i$1 && (this.StopTweenOut(), this.$W1?.SetAlpha(1)), this.Ggu, this.t$1 = !1, this.i$1 = !1, this.Ggu = !1
+        this.i$1 && (this.StopTweenOut(), this.$W1?.SetAlpha(1)), this.Ggu, this.t$1 = !1, this.i$1 = !1, this
+            .Ggu = !1
     }
     ShowItem() {
         this.SetUiActive(!0)

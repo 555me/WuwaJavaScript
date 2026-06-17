@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.TrapDefenseDevelopPreviewLevelBranchItem = exports.TrapDefenseDevelopPreviewLevelInfoItem = exports.TrapDefenseDevelopPreviewLevelPointItem = void 0;
+        value: !0
+    }), exports.TrapDefenseDevelopPreviewLevelBranchItem = exports.TrapDefenseDevelopPreviewLevelInfoItem = exports
+    .TrapDefenseDevelopPreviewLevelPointItem = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
@@ -15,13 +16,15 @@ class TrapDefenseDevelopPreviewLevelPointItem extends GridProxyAbstract_1.GridPr
         ]
     }
     Refresh(e, t, r) {
-        this.GetItem(0)?.SetUIActive(e)
+        this.GetItem(0)
+            ?.SetUIActive(e)
     }
 }
 exports.TrapDefenseDevelopPreviewLevelPointItem = TrapDefenseDevelopPreviewLevelPointItem;
 class TrapDefenseDevelopPreviewLevelInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Data = void 0, this.Layout = void 0, this.Bqe = () => new TrapDefenseDevelopPreviewLevelBranchItem
+        super(...arguments), this.Data = void 0, this.Layout = void 0, this.Bqe = () =>
+            new TrapDefenseDevelopPreviewLevelBranchItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -41,15 +44,27 @@ class TrapDefenseDevelopPreviewLevelInfoItem extends GridProxyAbstract_1.GridPro
         this.Layout = void 0
     }
     Refresh(e, t, r) {
-        var i = (this.Data = e).Id,
+        var i = (this.Data = e)
+            .Id,
             i = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(i);
-        this.GetItem(6)?.SetAlpha(e.IsCurLevel ? 1 : .75), this.GetSprite(5)?.SetUIActive(!e.IsCurLevel), this.GetItem(4)?.SetUIActive(e.IsCurLevel), this.GetArtText(0)?.SetText(10 <= i.Level ? String(i.Level) : "0" + i.Level), this.GetItem(3)?.SetUIActive(e.IsCurLevel), this.RefreshData()
+        this.GetItem(6)
+            ?.SetAlpha(e.IsCurLevel ? 1 : .75), this.GetSprite(5)
+            ?.SetUIActive(!e.IsCurLevel), this.GetItem(4)
+            ?.SetUIActive(e.IsCurLevel), this.GetArtText(0)
+            ?.SetText(10 <= i.Level ? String(i.Level) : "0" + i.Level), this.GetItem(3)
+            ?.SetUIActive(e.IsCurLevel), this.RefreshData()
     }
     RefreshData() {
         var e, t, r = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(this.Data.Id);
         let i = !1,
             s = 0;
-        if (1 === r.MachineType ? (e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBuildingById(this.Data.Id), t = (e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBuildingTypeById(e.BuildingType)).MaxLevel, i = r.Level === t, s = e.BranchCount) : (t = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetAuxiliaryById(this.Data.Id), t = (e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetAuxiliaryTypeById(t.AuxiliaryType)).MaxLevel, s = e.BranchCount, i = r.Level === t), i && 1 < s) {
+        if (1 === r.MachineType ? (e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBuildingById(this.Data
+                    .Id), t = (e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBuildingTypeById(e
+                    .BuildingType))
+                .MaxLevel, i = r.Level === t, s = e.BranchCount) : (t = ConfigManager_1.ConfigManager
+                .TrapDefenseConfig.GetAuxiliaryById(this.Data.Id), t = (e = ConfigManager_1.ConfigManager
+                    .TrapDefenseConfig.GetAuxiliaryTypeById(t.AuxiliaryType))
+                .MaxLevel, s = e.BranchCount, i = r.Level === t), i && 1 < s) {
             var a = [];
             for (let e = 0; e <= s; e++) {
                 var n = {
@@ -85,12 +100,25 @@ class TrapDefenseDevelopPreviewLevelBranchItem extends GridProxyAbstract_1.GridP
         ]
     }
     Refresh(e, t, r) {
-        var i = (this.Data = e).Id,
+        var i = (this.Data = e)
+            .Id,
             i = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(i);
         let s = !1,
             a = 0;
         var n, o, h = 1 === i.MachineType;
-        a = (h ? (h = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBuildingById(this.Data.Id), n = (o = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBuildingTypeById(h.BuildingType)).MaxLevel, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), h.DescDetail, ...h.DescDetailArgs), s = i.Level === n, o) : (h = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetAuxiliaryById(this.Data.Id), o = (n = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetAuxiliaryTypeById(h.AuxiliaryType)).MaxLevel, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), h.DescDetail, ...h.DescDetailArgs), s = i.Level === o, n)).BranchCount, this.GetItem(0)?.SetUIActive(s && 1 < a), s && 1 < a && (h = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.GetBranchName(i.Branch), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), h), this.GetItem(3)?.SetUIActive(e.IsCurLevel)), this.RootItem?.SetAlpha(e.NeedAlpha ? .5 : 1)
+        a = (h ? (h = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBuildingById(this.Data.Id), n = (o =
+                    ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBuildingTypeById(h.BuildingType))
+                .MaxLevel, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), h.DescDetail, ...h
+                    .DescDetailArgs), s = i.Level === n, o) : (h = ConfigManager_1.ConfigManager
+                .TrapDefenseConfig.GetAuxiliaryById(this.Data.Id), o = (n = ConfigManager_1.ConfigManager
+                    .TrapDefenseConfig.GetAuxiliaryTypeById(h.AuxiliaryType))
+                .MaxLevel, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), h.DescDetail, ...h
+                    .DescDetailArgs), s = i.Level === o, n))
+            .BranchCount, this.GetItem(0)
+            ?.SetUIActive(s && 1 < a), s && 1 < a && (h = ModelManager_1.ModelManager.TrapDefenseModel
+                .ViewModelBuildingDevelop.GetBranchName(i.Branch), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                    .GetText(1), h), this.GetItem(3)
+                ?.SetUIActive(e.IsCurLevel)), this.RootItem?.SetAlpha(e.NeedAlpha ? .5 : 1)
     }
 }
 exports.TrapDefenseDevelopPreviewLevelBranchItem = TrapDefenseDevelopPreviewLevelBranchItem;

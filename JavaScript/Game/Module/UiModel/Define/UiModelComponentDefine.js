@@ -1,7 +1,7 @@
 "use strict";
 
 function RegisterUiModelComponent(t) {
-    return function(e) {
+    return function (e) {
         return e.Id = t, e
     }
 }

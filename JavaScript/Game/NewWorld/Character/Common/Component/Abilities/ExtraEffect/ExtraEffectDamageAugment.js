@@ -9,14 +9,16 @@ const Protocol_1 = require("../../../../../../../Core/Define/Net/Protocol"),
 var EAttributeId = Protocol_1.Aki.Protocol.Vks;
 class DamageAugment extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.gXo = EAttributeId.Proto_EAttributeType_None, this.fXo = -0, this.pXo = 0, this.vXo = 0
+        super(...arguments), this.gXo = EAttributeId.Proto_EAttributeType_None, this.fXo = -0, this.pXo = 0,
+            this.vXo = 0
     }
     InitParameters(t) {
         var e = t.ExtraEffectParameters,
             r = t.ExtraEffectGrowParameters1,
             t = t.ExtraEffectGrowParameters2,
             s = this.Level;
-        this.gXo = Number(e[0]), this.vXo = Number(e[1]), this.fXo = AbilityUtils_1.AbilityUtils.GetLevelValue(r, s, 0), this.pXo = AbilityUtils_1.AbilityUtils.GetLevelValue(t, s, 0)
+        this.gXo = Number(e[0]), this.vXo = Number(e[1]), this.fXo = AbilityUtils_1.AbilityUtils.GetLevelValue(
+            r, s, 0), this.pXo = AbilityUtils_1.AbilityUtils.GetLevelValue(t, s, 0)
     }
     OnExecute() {
         var t = this.gXo,

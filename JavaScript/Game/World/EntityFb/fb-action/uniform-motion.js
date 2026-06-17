@@ -11,10 +11,12 @@ class UniformMotion {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsUniformMotion(t, i) {
-        return (i || new UniformMotion).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new UniformMotion)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUniformMotion(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new UniformMotion).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new UniformMotion)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class UniformMotion {
         return t.endObject()
     }
     static createUniformMotion(t, i, o) {
-        return UniformMotion.startUniformMotion(t), UniformMotion.addType(t, i), UniformMotion.addTime(t, o), UniformMotion.endUniformMotion(t)
+        return UniformMotion.startUniformMotion(t), UniformMotion.addType(t, i), UniformMotion.addTime(t, o),
+            UniformMotion.endUniformMotion(t)
     }
 }
 exports.UniformMotion = UniformMotion;

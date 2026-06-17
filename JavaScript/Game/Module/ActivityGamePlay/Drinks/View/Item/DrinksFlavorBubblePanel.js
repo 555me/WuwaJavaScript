@@ -11,7 +11,8 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer");
 class DrinksFlavorBubblePanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Bubble1 = void 0, this.Bubble2 = void 0, this.BubbleList = [], this.OriginPos = Vector_1.Vector.Create()
+        super(...arguments), this.Bubble1 = void 0, this.Bubble2 = void 0, this.BubbleList = [], this
+            .OriginPos = Vector_1.Vector.Create()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,7 +22,11 @@ class DrinksFlavorBubblePanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Bubble1 = new DrinksFlavorBubble, this.BubbleList.push(this.Bubble1), e.push(this.Bubble1.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Bubble2 = new DrinksFlavorBubble, this.BubbleList.push(this.Bubble2), e.push(this.Bubble2.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), await Promise.all(e)
+        this.Bubble1 = new DrinksFlavorBubble, this.BubbleList.push(this.Bubble1), e.push(this.Bubble1
+                .CreateThenShowByActorAsync(this.GetItem(0)
+                    .GetOwner())), this.Bubble2 = new DrinksFlavorBubble, this.BubbleList.push(this.Bubble2), e
+            .push(this.Bubble2.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())), await Promise.all(e)
     }
     OnAfterShow() {
         this.OriginPos.FromUeVector(this.RootItem.GetUIWorldPosition())
@@ -36,10 +41,12 @@ class DrinksFlavorBubblePanel extends UiPanelBase_1.UiPanelBase {
         if (2 === s) {
             if (!i.Batching) return;
             for (const o of i.Batching)
-                for ([e, t] of ConfigManager_1.ConfigManager.DrinksConfig.GetBatching(o).Flavor) r[e] += t
+                for ([e, t] of ConfigManager_1.ConfigManager.DrinksConfig.GetBatching(o)
+                    .Flavor) r[e] += t
         } else {
             var a, h, s = 0 === s ? 0 : 1;
-            for ([a, h] of ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(i.DrinkBase[s]).Flavor) r[a] = h
+            for ([a, h] of ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(i.DrinkBase[s])
+                .Flavor) r[a] = h
         }
         let n = 0;
         for (let e = 0; e < 3; e++) 0 < r[e] && (n < this.BubbleList.length && this.yXf(n, e, r[e]), n++);
@@ -67,11 +74,14 @@ class DrinksFlavorBubble extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetText(1)?.SetText("+0")
+        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetText(1)
+            ?.SetText("+0")
     }
     Refresh(e, t, s, i) {
         e = ConfigManager_1.ConfigManager.DrinksConfig.GetFlavorType(e);
-        this.SetTextureByPath(e.Icon, this.GetTexture(0)), this.GetText(1)?.SetText("+" + t), this.Location.X = s, this.Location.Z = i, this.RootItem.SetUIWorldLocation(this.Location.ToUeVectorOld()), this.SequencePlayer?.PlayLevelSequenceByName("Start")
+        this.SetTextureByPath(e.Icon, this.GetTexture(0)), this.GetText(1)
+            ?.SetText("+" + t), this.Location.X = s, this.Location.Z = i, this.RootItem.SetUIWorldLocation(this
+                .Location.ToUeVectorOld()), this.SequencePlayer?.PlayLevelSequenceByName("Start")
     }
 }
 //# sourceMappingURL=DrinksFlavorBubblePanel.js.map

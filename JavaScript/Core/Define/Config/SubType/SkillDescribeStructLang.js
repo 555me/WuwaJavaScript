@@ -16,7 +16,8 @@ class SkillDescribeStructLang {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsSkillDescribeStructLang(t, e) {
-        return (e || new SkillDescribeStructLang).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SkillDescribeStructLang)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     title() {
         var t = this.J7.__offset(this.z7, 4);

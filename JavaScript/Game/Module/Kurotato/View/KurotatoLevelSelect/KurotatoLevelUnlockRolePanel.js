@@ -26,10 +26,14 @@ class KurotatoLevelUnlockRolePanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         this.dFe = e;
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoRoleData(e),
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()
+            .GetKurotatoRoleData(e),
             i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.RealRoleId),
             t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e.RealRoleSkinId);
-        this.SetTextureByPath(t.RoleHeadIconLarge, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), this.GetSprite(3)?.SetUIActive(e.IsUnLock), this.GetTexture(4)?.SetUIActive(!e.IsUnLock)
+        this.SetTextureByPath(t.RoleHeadIconLarge, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(2), i.Name), this.GetSprite(3)
+            ?.SetUIActive(e.IsUnLock), this.GetTexture(4)
+            ?.SetUIActive(!e.IsUnLock)
     }
 }
 exports.KurotatoLevelUnlockRolePanel = KurotatoLevelUnlockRolePanel;

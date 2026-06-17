@@ -7,7 +7,10 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     PhantomArenaBattleGuideDefine_1 = require("./PhantomArenaBattleGuideDefine");
 class PhantomArenaBattleGuideSelectCard extends PhantomArenaBattleGuideDataBase_1.PhantomArenaBattleGuideDataBase {
     CheckCanExecute(e) {
-        return e === PhantomArenaBattleGuideDefine_1.GUIDE_INVALID_VALUE && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "PhantomArenaBattleGuideRecycleCardFromMonster invalid value", ["cardId", e]), !(this.Data.CardIdList && !this.Data.CardIdList.includes(e))
+        return e === PhantomArenaBattleGuideDefine_1.GUIDE_INVALID_VALUE && Log_1.Log.CheckError() && Log_1.Log
+            .Error("PhantomArena", 10, "PhantomArenaBattleGuideRecycleCardFromMonster invalid value", ["cardId",
+                e
+            ]), !(this.Data.CardIdList && !this.Data.CardIdList.includes(e))
     }
 }
 exports.PhantomArenaBattleGuideSelectCard = PhantomArenaBattleGuideSelectCard;

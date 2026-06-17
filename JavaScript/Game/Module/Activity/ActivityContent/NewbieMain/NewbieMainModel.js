@@ -24,7 +24,8 @@ class NewbieMainModel extends ModelBase_1.ModelBase {
         return e && 0 !== e.length ? e.length : 0
     }
     IsFirstQuestInActive(e) {
-        e = (ConfigManager_1.ConfigManager.NewbieMainConfig?.GetTabTaskListByTabId(e))?.[0]?.Quest?.[0] ?? 0;
+        e = (ConfigManager_1.ConfigManager.NewbieMainConfig?.GetTabTaskListByTabId(e))
+            ?.[0]?.Quest?.[0] ?? 0;
         return !(e <= 0) && 0 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e)
     }
     GetAcceptedTaskCount(e, r) {

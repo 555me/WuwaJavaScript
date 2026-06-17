@@ -50,9 +50,14 @@ class AutoPilotMobileView extends AutoPilotView_1.AutoPilotView {
     }
     HandleClickSkipBtn() {
         var e;
-        ModelManager_1.ModelManager.AutoPilotModel?.IsSkipConfirmBoxShow ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(180)).HasToggle = !0, e.ToggleText = ConfigManager_1.ConfigManager.TextConfig.GetTextById("PlotSkipConfirmToggle"), e.SetToggleFunction(this.Cke), e.FunctionMap.set(2, () => {
-            ModelManager_1.ModelManager.AutoPilotModel.IsSkipConfirmBoxShow = this.nRf, ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
-        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
+        ModelManager_1.ModelManager.AutoPilotModel?.IsSkipConfirmBoxShow ? ((e = new ConfirmBoxDefine_1
+                    .ConfirmBoxDataNew(180))
+                .HasToggle = !0, e.ToggleText = ConfigManager_1.ConfigManager.TextConfig.GetTextById(
+                    "PlotSkipConfirmToggle"), e.SetToggleFunction(this.Cke), e.FunctionMap.set(2, () => {
+                    ModelManager_1.ModelManager.AutoPilotModel.IsSkipConfirmBoxShow = this.nRf,
+                        ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) :
+            ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()
     }
     Wkf() {
         this.Yxf = this.GetTexture(8)

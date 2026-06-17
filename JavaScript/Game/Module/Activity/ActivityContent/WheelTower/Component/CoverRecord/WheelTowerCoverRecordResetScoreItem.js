@@ -23,7 +23,10 @@ class WheelTowerCoverRecordResetScoreItem extends UiPanelBase_1.UiPanelBase {
             s = ModelManager_1.ModelManager.WheelTowerModel.GetTotalScoreLevel(r),
             a = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(a),
             s = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(s);
-        this.GetText(1).SetText(e.toString()), this.GetText(3).SetText(r.toString()), this.SetTextureByPath(a.IconSettlement, this.GetTexture(2)), this.SetTextureByPath(s.IconSettlement, this.GetTexture(4))
+        this.GetText(1)
+            .SetText(e.toString()), this.GetText(3)
+            .SetText(r.toString()), this.SetTextureByPath(a.IconSettlement, this.GetTexture(2)), this
+            .SetTextureByPath(s.IconSettlement, this.GetTexture(4))
     }
 }
 exports.WheelTowerCoverRecordResetScoreItem = WheelTowerCoverRecordResetScoreItem;

@@ -10,10 +10,16 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     CharMaterialContainerV2_1 = require("./CharMaterialContainerV2");
 class CharDitherEffect extends CharRenderBase_1.CharRenderBase {
     constructor() {
-        super(...arguments), this.MaterialContainer = void 0, this.mhr = -0, this.dhr = -0, this.Chr = -0, this.fhr = 0, this.phr = -0, this.vhr = !1, this.Mhr = void 0, this.jO_ = !1, this.Jxl = []
+        super(...arguments), this.MaterialContainer = void 0, this.mhr = -0, this.dhr = -0, this.Chr = -0, this
+            .fhr = 0, this.phr = -0, this.vhr = !1, this.Mhr = void 0, this.jO_ = !1, this.Jxl = []
     }
     Start() {
-        this.RenderComponent.UseMaterialContainerV2 ? this.MaterialContainer = this.RenderComponent.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainerV2) : this.MaterialContainer = this.RenderComponent.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainer), this.MaterialContainer || Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 11, "非NPC类型没有添加组件 material container"), this.phr = 1, this.mhr = 0, this.dhr = -.2, this.Chr = 1, this.fhr = 0, this.vhr = !1, this.Mhr = new Map, this.OnInitSuccess()
+        this.RenderComponent.UseMaterialContainerV2 ? this.MaterialContainer = this.RenderComponent
+            .GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainerV2) : this.MaterialContainer = this
+            .RenderComponent.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainer), this
+            .MaterialContainer || Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 11,
+                "非NPC类型没有添加组件 material container"), this.phr = 1, this.mhr = 0, this.dhr = -.2, this.Chr = 1,
+            this.fhr = 0, this.vhr = !1, this.Mhr = new Map, this.OnInitSuccess()
     }
     OnResetRenderState() {
         this.Shr(1), this.fhr = 0, this.vhr = !1, this.Mhr.clear()
@@ -29,7 +35,8 @@ class CharDitherEffect extends CharRenderBase_1.CharRenderBase {
                 this.Mhr.forEach((t, i) => {
                     e = e || t, t && h < i && (h = i)
                 }), this.fhr = h, !e && this.vhr && this.RemoveDitherEffect()
-            } else this.Mhr.set(s, !0), (this.fhr === s || this.fhr < s) && (this.fhr = s, this.vhr || this.yhr(), this.Shr(i))
+            } else this.Mhr.set(s, !0), (this.fhr === s || this.fhr < s) && (this.fhr = s, this.vhr || this
+            .yhr(), this.Shr(i))
         }
     }
     SetDitherMask(t, i) {
@@ -61,20 +68,60 @@ class CharDitherEffect extends CharRenderBase_1.CharRenderBase {
         return this.phr
     }
     Shr(t) {
-        this.mhr = MathUtils_1.MathUtils.RangeClamp(t, 0, 1, this.dhr, this.Chr), Math.abs(this.phr - t) < 1e-6 || (this.Lhr(this.mhr), this.phr = t)
+        this.mhr = MathUtils_1.MathUtils.RangeClamp(t, 0, 1, this.dhr, this.Chr), Math.abs(this.phr - t) <
+            1e-6 || (this.Lhr(this.mhr), this.phr = t)
     }
     Thr() {
-        if (3 === this.GetRenderingComponent().RenderType ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "NpcEnableDither", ["CharName", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.GetRenderingComponent()?.GetCachedOwnerEntity()?.Id], ["Type", this.fhr]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 25, "CharacterEnableDither", ["CharName", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.GetRenderingComponent()?.GetCachedOwnerEntity()?.Id], ["Type", this.fhr]), this.MaterialContainer instanceof CharMaterialContainerV2_1.CharMaterialContainerV2)
+        if (3 === this.GetRenderingComponent()
+            .RenderType ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "NpcEnableDither", [
+                "CharName", this.GetRenderingComponent()
+                ?.GetCachedOwnerName()
+            ], ["Entity", this.GetRenderingComponent()
+                ?.GetCachedOwnerEntity()
+                ?.Id
+            ], ["Type", this.fhr]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 25,
+                "CharacterEnableDither", ["CharName", this.GetRenderingComponent()
+                    ?.GetCachedOwnerName()
+                ], ["Entity", this.GetRenderingComponent()
+                    ?.GetCachedOwnerEntity()
+                    ?.Id
+                ], ["Type", this.fhr]), this.MaterialContainer instanceof CharMaterialContainerV2_1
+            .CharMaterialContainerV2)
             if (this.MaterialContainer.AddAlphaTestCount(0), 0 < this.Jxl.length)
-                for (const t of this.Jxl) this.MaterialContainer.SetFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.UseDitherEffect, 1, 0, 0, t);
-            else this.MaterialContainer.SetFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.UseDitherEffect, 1, 0, 0);
-        else this.MaterialContainer instanceof CharMaterialContainer_1.CharMaterialContainer && (this.MaterialContainer.UseAlphaTestCommon(), this.MaterialContainer.SetFloat(RenderConfig_1.RenderConfig.UseDitherEffect, 1, 0, 0))
+                for (const t of this.Jxl) this.MaterialContainer.SetFloatUpdateParamPermanent(RenderConfig_1
+                    .RenderConfig.UseDitherEffect, 1, 0, 0, t);
+            else this.MaterialContainer.SetFloatUpdateParamPermanent(RenderConfig_1.RenderConfig
+                .UseDitherEffect, 1, 0, 0);
+        else this.MaterialContainer instanceof CharMaterialContainer_1.CharMaterialContainer && (this
+            .MaterialContainer.UseAlphaTestCommon(), this.MaterialContainer.SetFloat(RenderConfig_1
+                .RenderConfig.UseDitherEffect, 1, 0, 0))
     }
     Lhr(t) {
-        this.MaterialContainer instanceof CharMaterialContainerV2_1.CharMaterialContainerV2 ? (this.MaterialContainer.SetFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.DitherValue, this.jO_ ? 1.2 : t, 0, 0), this.MaterialContainer.SetFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.DitherValueMainPass, this.jO_ ? t : 1.2, 0, 0)) : this.MaterialContainer instanceof CharMaterialContainer_1.CharMaterialContainer && (this.MaterialContainer.SetFloat(RenderConfig_1.RenderConfig.DitherValue, this.jO_ ? 1.2 : t, 0, 0), this.MaterialContainer.SetFloat(RenderConfig_1.RenderConfig.DitherValueMainPass, this.jO_ ? t : 1.2, 0, 0))
+        this.MaterialContainer instanceof CharMaterialContainerV2_1.CharMaterialContainerV2 ? (this
+                .MaterialContainer.SetFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.DitherValue, this
+                    .jO_ ? 1.2 : t, 0, 0), this.MaterialContainer.SetFloatUpdateParamPermanent(RenderConfig_1
+                    .RenderConfig.DitherValueMainPass, this.jO_ ? t : 1.2, 0, 0)) : this
+            .MaterialContainer instanceof CharMaterialContainer_1.CharMaterialContainer && (this
+                .MaterialContainer.SetFloat(RenderConfig_1.RenderConfig.DitherValue, this.jO_ ? 1.2 : t, 0, 0),
+                this.MaterialContainer.SetFloat(RenderConfig_1.RenderConfig.DitherValueMainPass, this.jO_ ? t :
+                    1.2, 0, 0))
     }
     Ihr() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 25, "CharacterDisableDither", ["CharName", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.GetRenderingComponent()?.GetCachedOwnerEntity()?.Id], ["Type", this.fhr]), this.MaterialContainer instanceof CharMaterialContainerV2_1.CharMaterialContainerV2 ? (this.MaterialContainer.RemoveFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.UseDitherEffect, 0, 0), this.MaterialContainer.RemoveFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.DitherValue, 0, 0), this.MaterialContainer.RemoveFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.DitherValueMainPass, 0, 0), this.MaterialContainer.RemoveAlphaTestCount(0)) : this.MaterialContainer instanceof CharMaterialContainer_1.CharMaterialContainer && (this.MaterialContainer.RevertAlphaTestCommon(), this.MaterialContainer.SetFloat(RenderConfig_1.RenderConfig.UseDitherEffect, 0, 0, 0))
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 25, "CharacterDisableDither", ["CharName",
+                this.GetRenderingComponent()
+                ?.GetCachedOwnerName()
+            ], ["Entity", this.GetRenderingComponent()
+                ?.GetCachedOwnerEntity()
+                ?.Id
+            ], ["Type", this.fhr]), this.MaterialContainer instanceof CharMaterialContainerV2_1
+            .CharMaterialContainerV2 ? (this.MaterialContainer.RemoveFloatUpdateParamPermanent(RenderConfig_1
+                    .RenderConfig.UseDitherEffect, 0, 0), this.MaterialContainer
+                .RemoveFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.DitherValue, 0, 0), this
+                .MaterialContainer.RemoveFloatUpdateParamPermanent(RenderConfig_1.RenderConfig
+                    .DitherValueMainPass, 0, 0), this.MaterialContainer.RemoveAlphaTestCount(0)) : this
+            .MaterialContainer instanceof CharMaterialContainer_1.CharMaterialContainer && (this
+                .MaterialContainer.RevertAlphaTestCommon(), this.MaterialContainer.SetFloat(RenderConfig_1
+                    .RenderConfig.UseDitherEffect, 0, 0, 0))
     }
     GetStatName() {
         return "CharDitherEffect"

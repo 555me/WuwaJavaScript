@@ -15,7 +15,9 @@ class LineCrossModel extends ModelBase_1.ModelBase {
     }
     GetProgressByActivityId(e, r) {
         var t, e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e);
-        return e ? (t = e.GetFinishChallengeNumber(), e = e.GetChallengeNumber(), StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r) ?? "", t.toString(), e.toString())) : ""
+        return e ? (t = e.GetFinishChallengeNumber(), e = e.GetChallengeNumber(), StringUtils_1.StringUtils
+            .Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r) ?? "", t.toString(), e
+            .toString())) : ""
     }
     GetGroupUnlockState(e, r) {
         e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e);
@@ -23,11 +25,15 @@ class LineCrossModel extends ModelBase_1.ModelBase {
     }
     GetGroupRewardProgress(e, r) {
         var t, e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e);
-        return e ? (t = e.GetGroupRewardProgress(r), e = e.GetGroupChallengeNumber(r), StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LineCrossProgress") ?? "", t.toString(), e.toString())) : ""
+        return e ? (t = e.GetGroupRewardProgress(r), e = e.GetGroupChallengeNumber(r), StringUtils_1.StringUtils
+            .Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LineCrossProgress") ?? "", t
+                .toString(), e.toString())) : ""
     }
     GetLockDescription(e, r) {
-        e = this.GetGroupUnlockTime(e, r), r = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e - TimeUtil_1.TimeUtil.GetServerTime());
-        return StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LineCrossLock") ?? "", r.CountDownText)
+        e = this.GetGroupUnlockTime(e, r), r = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e - TimeUtil_1
+            .TimeUtil.GetServerTime());
+        return StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+            "LineCrossLock") ?? "", r.CountDownText)
     }
     GetGroupUnlockTime(e, r) {
         e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e);
@@ -80,9 +86,14 @@ class LineCrossModel extends ModelBase_1.ModelBase {
             } t && ModelManager_1.ModelManager.ActivityModel.SaveActivityData(e, r, 0, 0, 1)
     }
     GetChallengeRedDotState(e) {
-        var r, t, o, a = ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_LineCross);
+        var r, t, o, a = ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki
+            .Protocol.uks.Proto_LineCross);
         let n = void 0;
-        return !!(n = 0 < a.length ? a[0] : n) && (a = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(n.Id, 0, e, 0, 0), r = ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossChallengeById(e).GroupId, e = this.GetChallengeRequireFinishState(n.Id, e), t = this.GetIfHiddenGroup(n.Id, r), o = this.GetGroupIfShow(n.Id, r), !(t && !o)) && 0 === a && n.GetGroupIfOverUnlockTime(r) && e
+        return !!(n = 0 < a.length ? a[0] : n) && (a = ModelManager_1.ModelManager.ActivityModel
+            .GetActivityCacheData(n.Id, 0, e, 0, 0), r = ConfigManager_1.ConfigManager.LineCrossConfig
+            .GetLineCrossChallengeById(e)
+            .GroupId, e = this.GetChallengeRequireFinishState(n.Id, e), t = this.GetIfHiddenGroup(n.Id, r),
+            o = this.GetGroupIfShow(n.Id, r), !(t && !o)) && 0 === a && n.GetGroupIfOverUnlockTime(r) && e
     }
 }
 exports.LineCrossModel = LineCrossModel;

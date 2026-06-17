@@ -16,10 +16,12 @@ class DisableModulePlayerOperation {
         return this.bb_pos = i, this.bb = e, this
     }
     static getRootAsDisableModulePlayerOperation(i, e) {
-        return (e || new DisableModulePlayerOperation).__init(i.readInt32(i.position()) + i.position(), i)
+        return (e || new DisableModulePlayerOperation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsDisableModulePlayerOperation(i, e) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DisableModulePlayerOperation).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DisableModulePlayerOperation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,8 @@ class DisableModulePlayerOperation {
     }
     sceneInteractionOptionType() {
         var i = this.bb.__offset(this.bb_pos, 22);
-        return i ? this.bb.readUint8(this.bb_pos + i) : union_scene_interaction_operation_js_1.UnionSceneInteractionOperation.NONE
+        return i ? this.bb.readUint8(this.bb_pos + i) : union_scene_interaction_operation_js_1
+            .UnionSceneInteractionOperation.NONE
     }
     sceneInteractionOption(i) {
         var e = this.bb.__offset(this.bb_pos, 24);
@@ -105,7 +108,14 @@ class DisableModulePlayerOperation {
         return i.endObject()
     }
     static createDisableModulePlayerOperation(i, e, t, o, a, n, r, s, l, u, p, _) {
-        return DisableModulePlayerOperation.startDisableModulePlayerOperation(i), DisableModulePlayerOperation.addType(i, e), DisableModulePlayerOperation.addMoveOptionType(i, t), DisableModulePlayerOperation.addMoveOption(i, o), DisableModulePlayerOperation.addSkillOptionType(i, a), DisableModulePlayerOperation.addSkillOption(i, n), DisableModulePlayerOperation.addCameraOptionType(i, r), DisableModulePlayerOperation.addCameraOption(i, s), DisableModulePlayerOperation.addUiOptionType(i, l), DisableModulePlayerOperation.addUiOption(i, u), DisableModulePlayerOperation.addSceneInteractionOptionType(i, p), DisableModulePlayerOperation.addSceneInteractionOption(i, _), DisableModulePlayerOperation.endDisableModulePlayerOperation(i)
+        return DisableModulePlayerOperation.startDisableModulePlayerOperation(i), DisableModulePlayerOperation
+            .addType(i, e), DisableModulePlayerOperation.addMoveOptionType(i, t), DisableModulePlayerOperation
+            .addMoveOption(i, o), DisableModulePlayerOperation.addSkillOptionType(i, a),
+            DisableModulePlayerOperation.addSkillOption(i, n), DisableModulePlayerOperation.addCameraOptionType(i,
+                r), DisableModulePlayerOperation.addCameraOption(i, s), DisableModulePlayerOperation
+            .addUiOptionType(i, l), DisableModulePlayerOperation.addUiOption(i, u), DisableModulePlayerOperation
+            .addSceneInteractionOptionType(i, p), DisableModulePlayerOperation.addSceneInteractionOption(i, _),
+            DisableModulePlayerOperation.endDisableModulePlayerOperation(i)
     }
 }
 exports.DisableModulePlayerOperation = DisableModulePlayerOperation;

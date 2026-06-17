@@ -10,7 +10,8 @@ const UE = require("ue"),
     UiNavigationUtil_1 = require("./UiNavigationUtil");
 class TsUiHotKeyActorComponent extends UE.LGUIBehaviour {
     constructor() {
-        super(...arguments), this.Mode = "", this.Index = 0, this.IsUsePool = !1, this.HotKeyItem = void 0, this.PanelConfig = void 0, this.UiHotKeyState = 0
+        super(...arguments), this.Mode = "", this.Index = 0, this.IsUsePool = !1, this.HotKeyItem = void 0, this
+            .PanelConfig = void 0, this.UiHotKeyState = 0
     }
     Constructor() {
         this.HotKeyItem = void 0, this.PanelConfig = void 0, this.UiHotKeyState = 0
@@ -19,7 +20,10 @@ class TsUiHotKeyActorComponent extends UE.LGUIBehaviour {
         this.UiHotKeyState = 1
     }
     StartBP() {
-        GlobalData_1.GlobalData?.GameInstance && (this.Index <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiNavigation", 10, "当前配置的热键id是无效的,无法执行TsUiHotKeyActorComponent逻辑", ["Path", UiNavigationUtil_1.UiNavigationUtil.GetFullPathOfActor(this.RootUIComp.GetOwner())], ["Index", this.Index]) : this.Start())
+        GlobalData_1.GlobalData?.GameInstance && (this.Index <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn(
+            "UiNavigation", 10, "当前配置的热键id是无效的,无法执行TsUiHotKeyActorComponent逻辑", ["Path",
+                UiNavigationUtil_1.UiNavigationUtil.GetFullPathOfActor(this.RootUIComp.GetOwner())
+            ], ["Index", this.Index]) : this.Start())
     }
     async Start() {
         await this.RegisterHotKeyItem()
@@ -34,13 +38,23 @@ class TsUiHotKeyActorComponent extends UE.LGUIBehaviour {
         this.UnRegisterHotKeyItem(), this.UiHotKeyState = 6
     }
     async RegisterHotKeyItem() {
-        this.UiHotKeyState = 2, this.HotKeyItem = await HotKeyItemFactory_1.HotKeyItemFactory.CreateHotKeyItem(this.GetOwner(), this.Mode, this.Index), this.UiHotKeyState = 3, this.HotKeyItem && (this.RegisterAllHotKeyComponent(), this.PanelConfig = UiNavigationLogic_1.UiNavigationLogic.FindUiNavigationPanelConfig(this.GetOwner()), this.PanelConfig) && this.PanelConfig.AddHotKeyItem(this.HotKeyItem)
+        this.UiHotKeyState = 2, this.HotKeyItem = await HotKeyItemFactory_1.HotKeyItemFactory.CreateHotKeyItem(
+                this.GetOwner(), this.Mode, this.Index), this.UiHotKeyState = 3, this.HotKeyItem && (this
+                .RegisterAllHotKeyComponent(), this.PanelConfig = UiNavigationLogic_1.UiNavigationLogic
+                .FindUiNavigationPanelConfig(this.GetOwner()), this.PanelConfig) && this.PanelConfig
+            .AddHotKeyItem(this.HotKeyItem)
     }
     TryResetPanelConfig() {
-        !this.IsUsePool || this.UiHotKeyState < 3 || !this.HotKeyItem || this.PanelConfig?.IsValid() && this.PanelConfig?.RootUIComp?.IsValid() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "可能存在从对象池获取的情况[UiHotKeyActorComponent]", ["GroupName", this.Index], ["Name", this.RootUIComp.displayName]), this.PanelConfig = UiNavigationLogic_1.UiNavigationLogic.FindUiNavigationPanelConfig(this.GetOwner()), this.PanelConfig && this.PanelConfig.AddHotKeyItem(this.HotKeyItem))
+        !this.IsUsePool || this.UiHotKeyState < 3 || !this.HotKeyItem || this.PanelConfig?.IsValid() && this
+            .PanelConfig?.RootUIComp?.IsValid() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10,
+                "可能存在从对象池获取的情况[UiHotKeyActorComponent]", ["GroupName", this.Index], ["Name", this.RootUIComp
+                    .displayName
+                ]), this.PanelConfig = UiNavigationLogic_1.UiNavigationLogic.FindUiNavigationPanelConfig(
+                this.GetOwner()), this.PanelConfig && this.PanelConfig.AddHotKeyItem(this.HotKeyItem))
     }
     UnRegisterHotKeyItem() {
-        this.HotKeyItem && (this.UnRegisterAllHotKeyComponent(), this.HotKeyItem.Clear(), this.PanelConfig) && this.PanelConfig.DeleteKeyItem(this.HotKeyItem)
+        this.HotKeyItem && (this.UnRegisterAllHotKeyComponent(), this.HotKeyItem.Clear(), this.PanelConfig) &&
+            this.PanelConfig.DeleteKeyItem(this.HotKeyItem)
     }
     RegisterAllHotKeyComponent() {
         if (!(this.UiHotKeyState < 3) && 4 !== this.UiHotKeyState) {
@@ -55,10 +69,12 @@ class TsUiHotKeyActorComponent extends UE.LGUIBehaviour {
         }
     }
     RegisterHotKeyComponent(t) {
-        t.RegisterMe(), UiNavigationLogic_1.UiNavigationLogic.BindHotKeyComponentAction(t, !0), UiNavigationLogic_1.UiNavigationLogic.BindHotKeyComponentAxis(t, !0)
+        t.RegisterMe(), UiNavigationLogic_1.UiNavigationLogic.BindHotKeyComponentAction(t, !0),
+            UiNavigationLogic_1.UiNavigationLogic.BindHotKeyComponentAxis(t, !0)
     }
     UnRegisterHotKeyComponent(t) {
-        t.UnRegisterMe(), UiNavigationLogic_1.UiNavigationLogic.BindHotKeyComponentAction(t, !1), UiNavigationLogic_1.UiNavigationLogic.BindHotKeyComponentAxis(t, !1)
+        t.UnRegisterMe(), UiNavigationLogic_1.UiNavigationLogic.BindHotKeyComponentAction(t, !1),
+            UiNavigationLogic_1.UiNavigationLogic.BindHotKeyComponentAxis(t, !1)
     }
 }
 exports.TsUiHotKeyActorComponent = TsUiHotKeyActorComponent, exports.default = TsUiHotKeyActorComponent;

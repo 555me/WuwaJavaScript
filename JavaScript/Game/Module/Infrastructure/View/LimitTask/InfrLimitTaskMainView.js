@@ -16,7 +16,8 @@ const UE = require("ue"),
     InfrLimitTaskItem_1 = require("./InfrLimitTaskItem");
 class InfrLimitTaskMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.OOe = void 0, this.VOe = () => {
+        super(...arguments), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.OOe = void 0, this.VOe =
+        () => {
             var e = new InfrLimitTaskItem_1.InfrLimitTaskItem;
             return e.SetOnClickRewardCb(this.qim), e
         }, this.x5m = () => {
@@ -24,7 +25,10 @@ class InfrLimitTaskMainView extends UiViewBase_1.UiViewBase {
             e && this.OOe.RefreshByData(e.GetActivityTaskDataList())
         }, this.qim = () => {
             var e, r = ModelManager_1.ModelManager.InfrastructureModel.GetActivityData();
-            r && 0 !== (e = r.GetActivityTaskDataListByStatus(Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish)).length && InfrastructureController_1.InfrastructureController.RequestInfrLimitTaskRewardRequest(r.Id, e.map(e => e.ConfigId))
+            r && 0 !== (e = r.GetActivityTaskDataListByStatus(Protocol_1.Aki.Protocol.I$s
+                    .Proto_ActivityTaskFinish))
+                .length && InfrastructureController_1.InfrastructureController
+                .RequestInfrLimitTaskRewardRequest(r.Id, e.map(e => e.ConfigId))
         }, this.pcr = () => {
             var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetHelpIdActivity();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
@@ -47,14 +51,18 @@ class InfrLimitTaskMainView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate, this.x5m)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate, this.x5m)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InfrastructureActivityTaskDataUpdate, this
+            .x5m)
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.pHm()])
+        await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner()), this.pHm()])
     }
     async pHm() {
-        this.OOe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3), this.GetItem(4).GetOwner(), this.VOe);
-        var e = ModelManager_1.ModelManager.InfrastructureModel.GetActivityData()?.GetActivityTaskDataList() ?? [];
+        this.OOe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3), this.GetItem(4)
+            .GetOwner(), this.VOe);
+        var e = ModelManager_1.ModelManager.InfrastructureModel.GetActivityData()
+            ?.GetActivityTaskDataList() ?? [];
         await this.OOe.RefreshByDataAsync(e, !1, !0)
     }
     OnStart() {
@@ -62,7 +70,9 @@ class InfrLimitTaskMainView extends UiViewBase_1.UiViewBase {
     }
     u3e() {
         var e, r = ModelManager_1.ModelManager.InfrastructureModel.GetActivityData();
-        r && (e = r.GetActivityCountDownData(), this.GetText(5).SetText(e.CountDownText ?? ""), r.EndOpenTime <= 0) && this.GetItem(6).SetUIActive(!1)
+        r && (e = r.GetActivityCountDownData(), this.GetText(5)
+                .SetText(e.CountDownText ?? ""), r.EndOpenTime <= 0) && this.GetItem(6)
+            .SetUIActive(!1)
     }
 }
 exports.InfrLimitTaskMainView = InfrLimitTaskMainView;

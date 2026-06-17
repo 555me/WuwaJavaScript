@@ -6,9 +6,10 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class DangoMonopolyBuffActiveGetPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.GridData = void 0, this.OnClickCallback = void 0, this.OnClickBtnConfirm = () => {
-            this.OnClickCallback?.()
-        }
+        super(...arguments), this.GridData = void 0, this.OnClickCallback = void 0, this.OnClickBtnConfirm =
+        () => {
+                this.OnClickCallback?.()
+            }
     }
     async Init(t, e) {
         this.GridData = e, await this.CreateByActorAsync(t.GetOwner())
@@ -33,14 +34,20 @@ class DangoMonopolyBuffActiveGetPanel extends UiPanelBase_1.UiPanelBase {
             e = this.GridData.GetAddPropertyConfig(),
             s = t?.NameKey ?? "DangoName",
             t = t?.DangoSay ?? "";
-        this.GetText(1)?.ShowTextNew(s), this.GetText(5)?.ShowTextNew(e?.Desc ?? ""), this.GetItem(4)?.SetUIActive(!1), this.GetButton(0)?.RootUIComp.SetUIActive(!1), this.UpdateDangoSay(t)
+        this.GetText(1)
+            ?.ShowTextNew(s), this.GetText(5)
+            ?.ShowTextNew(e?.Desc ?? ""), this.GetItem(4)
+            ?.SetUIActive(!1), this.GetButton(0)
+            ?.RootUIComp.SetUIActive(!1), this.UpdateDangoSay(t)
     }
     SetDialogVisible(t) {
-        this.GetItem(2)?.SetUIActive(t)
+        this.GetItem(2)
+            ?.SetUIActive(t)
     }
     UpdateDangoSay(t) {
         var e = !!t;
-        this.SetDialogVisible(e), e && this.GetText(3)?.ShowTextNew(t)
+        this.SetDialogVisible(e), e && this.GetText(3)
+            ?.ShowTextNew(t)
     }
 }
 exports.DangoMonopolyBuffActiveGetPanel = DangoMonopolyBuffActiveGetPanel;

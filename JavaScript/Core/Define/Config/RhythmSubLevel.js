@@ -21,10 +21,12 @@ class RhythmSubLevel {
         return GameUtils_1.GameUtils.ConvertToMap(this.prelevelLength(), this.prelevelKey, this.prelevelValue, this)
     }
     prelevelKey(t) {
-        return this.prelevel(t)?.key()
+        return this.prelevel(t)
+            ?.key()
     }
     prelevelValue(t) {
-        return this.prelevel(t)?.value()
+        return this.prelevel(t)
+            ?.value()
     }
     get Difficulty() {
         return this.difficulty()
@@ -51,7 +53,8 @@ class RhythmSubLevel {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRhythmSubLevel(t, i) {
-        return (i || new RhythmSubLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RhythmSubLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -70,7 +73,8 @@ class RhythmSubLevel {
     }
     prelevel(t, i) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     prelevelLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -91,17 +95,20 @@ class RhythmSubLevel {
     ratingjud1(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     ratingjud2(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     locktips(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetGuideAt(t) {
         return this.guide(t)
@@ -116,7 +123,9 @@ class RhythmSubLevel {
     }
     guideArray() {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RhythmSubLevel = RhythmSubLevel;

@@ -22,8 +22,16 @@ class WeaponResonanceItem extends UiPanelBase_1.UiPanelBase {
     }
     UpdateItem(e) {
         var i = e.GetWeaponConfig(),
-            a = (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "WeaponResonanceItemLevelText", e.GetResonanceLevel()), ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(i.ResonId, e.GetResonanceLevel())),
-            a = (this.GetText(1).SetUIActive(void 0 !== a), this.GetText(3).SetUIActive(void 0 !== a), a && this.GetText(3).SetText(ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceDesc(a.Name)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.GetItemConfig().BgDescription), ModelManager_1.ModelManager.WeaponModel.GetWeaponConfigDescParams(i, e.GetResonanceLevel())),
+            a = (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "WeaponResonanceItemLevelText", e
+                .GetResonanceLevel()), ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceConfig(i
+                .ResonId, e.GetResonanceLevel())),
+            a = (this.GetText(1)
+                .SetUIActive(void 0 !== a), this.GetText(3)
+                .SetUIActive(void 0 !== a), a && this.GetText(3)
+                .SetText(ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponResonanceDesc(a.Name)), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(0), e.GetItemConfig()
+                    .BgDescription), ModelManager_1.ModelManager.WeaponModel.GetWeaponConfigDescParams(i, e
+                    .GetResonanceLevel())),
             t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.Desc, ...a), i.WeaponType);
         for (const n of ConfigManager_1.ConfigManager.MappingConfig.GetWeaponConfList())
             if (t === n.Value) {

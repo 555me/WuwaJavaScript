@@ -21,7 +21,10 @@ class FishingTechCostItem extends UiPanelBase_1.UiPanelBase {
             this.SetTextureByPath(r.IconSmall, this.GetTexture(2));
             r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i);
             let e = "";
-            e = n ? r < s ? StringUtils_1.StringUtils.Format(FishingDefine_1.FISHING_TECH_MATERIAL_NOT_ENOUGHT, s.toString()) : StringUtils_1.StringUtils.Format(FishingDefine_1.FISHING_TECH_MATERIAL_ENOUGHT, s.toString()) : "" + s, this.GetText(1).SetText("" + e)
+            e = n ? r < s ? StringUtils_1.StringUtils.Format(FishingDefine_1.FISHING_TECH_MATERIAL_NOT_ENOUGHT,
+                    s.toString()) : StringUtils_1.StringUtils.Format(FishingDefine_1
+                    .FISHING_TECH_MATERIAL_ENOUGHT, s.toString()) : "" + s, this.GetText(1)
+                .SetText("" + e)
         }
     }
 }

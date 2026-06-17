@@ -14,7 +14,8 @@ class FbGroupFinishDestroy {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get SwitchSpecifiedStatus() {
-        return this.$Oh || (this.$Oh = !0, this.XOh = FbEntityState_1.FbEntityState.Create(this.FbDataInternal.switchSpecifiedStatus())), this.XOh
+        return this.$Oh || (this.$Oh = !0, this.XOh = FbEntityState_1.FbEntityState.Create(this.FbDataInternal
+            .switchSpecifiedStatus())), this.XOh
     }
 }
 exports.FbGroupFinishDestroy = FbGroupFinishDestroy;

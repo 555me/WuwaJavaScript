@@ -11,10 +11,12 @@ class GravityDirectionSelfRotation {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsGravityDirectionSelfRotation(t, i) {
-        return (i || new GravityDirectionSelfRotation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GravityDirectionSelfRotation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGravityDirectionSelfRotation(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GravityDirectionSelfRotation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GravityDirectionSelfRotation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class GravityDirectionSelfRotation {
         return t.endObject()
     }
     static createGravityDirectionSelfRotation(t, i) {
-        return GravityDirectionSelfRotation.startGravityDirectionSelfRotation(t), GravityDirectionSelfRotation.addType(t, i), GravityDirectionSelfRotation.endGravityDirectionSelfRotation(t)
+        return GravityDirectionSelfRotation.startGravityDirectionSelfRotation(t), GravityDirectionSelfRotation
+            .addType(t, i), GravityDirectionSelfRotation.endGravityDirectionSelfRotation(t)
     }
 }
 exports.GravityDirectionSelfRotation = GravityDirectionSelfRotation;

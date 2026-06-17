@@ -15,7 +15,9 @@ class FbBvbAiChangeData {
     }
     get HandCard() {
         var t, e;
-        return !this.$w1 && (this.$w1 = !0, t = this.FbDataInternal.handCardType(), e = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(t)) && (this.Ww1 = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(t, this.FbDataInternal.handCard(e))), this.Ww1
+        return !this.$w1 && (this.$w1 = !0, t = this.FbDataInternal.handCardType(), e = UnionVarRefHelper_1
+            .UnionVarRefHelper.GetUnionVarRefObject(t)) && (this.Ww1 = UnionVarRefHelper_1.UnionVarRefHelper
+            .ReadUnionVarRef(t, this.FbDataInternal.handCard(e))), this.Ww1
     }
 }
 exports.FbBvbAiChangeData = FbBvbAiChangeData;

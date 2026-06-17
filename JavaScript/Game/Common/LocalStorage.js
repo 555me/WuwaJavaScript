@@ -42,7 +42,8 @@ function getJournalMode(e) {
 }
 class LocalStorage {
     static Initialize() {
-        this.IC || (this.IC = !0, ISUSEDB && (LocalStorage.cde(), LocalStorage.mde()), LocalStorage.dde(), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.NotifyCsLocalStorageInit))
+        this.IC || (this.IC = !0, ISUSEDB && (LocalStorage.cde(), LocalStorage.mde()), LocalStorage.dde(),
+            EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.NotifyCsLocalStorageInit))
     }
     static Destroy() {
         LocalStorage.j8 = void 0, LocalStorage.ve.Clear(), LocalStorage.Cde()
@@ -61,13 +62,17 @@ class LocalStorage {
                 var o, r = LocalStorage.fde(t, !1);
                 if (r[0]) return (r = r[1]) ? (o = LocalStorage.pde(r), USE_CACHE && LocalStorage.GLc(t, r), o) : a
             }
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 16, "GetGlobal LocalStorage未初始化", ["key", e])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 16, "GetGlobal LocalStorage未初始化", ["key",
+            e])
     }
     static SetGlobal(e, a) {
-        if (!this.IC) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 16, "GetGlobal LocalStorage未初始化", ["key", e]), !1;
+        if (!this.IC) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 16,
+            "GetGlobal LocalStorage未初始化", ["key", e]), !1;
         var t = LocalStorage.gde(e);
         if (!t) return !1;
-        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "value值非法", ["keyName", t], ["value", a]), !1;
+        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "value值非法", ["keyName",
+            t
+        ], ["value", a]), !1;
         a = LocalStorage.O8(a);
         if (!a) return !1;
         if (USE_CACHE) {
@@ -90,7 +95,9 @@ class LocalStorage {
     static SetDeviceSaved(e, a) {
         var t = LocalStorage.O4l(e);
         if (!t) return !1;
-        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "value值非法", ["keyName", t], ["value", a]), !1;
+        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "value值非法", ["keyName",
+            t
+        ], ["value", a]), !1;
         a = LocalStorage.O8(a);
         if (!a) return !1;
         if (USE_CACHE) {
@@ -113,7 +120,9 @@ class LocalStorage {
     static SetPlayer(e, a) {
         var t = LocalStorage.Ede(e);
         if (!t) return !1;
-        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "value值非法", ["keyName", t], ["value", a]), !1;
+        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "value值非法", ["keyName",
+            t
+        ], ["value", a]), !1;
         a = LocalStorage.O8(a);
         if (!a) return !1;
         if (USE_CACHE) {
@@ -124,7 +133,8 @@ class LocalStorage {
     }
     static cde() {
         var e;
-        LocalStorage.Sde || (e = UE.KuroLauncherLibrary.GameSavedDir(), LocalStorage.Sde = e + DBPATH + DBSUFFIX, LocalStorage.F4l = e + DEVICEDBPATH + DBSUFFIX)
+        LocalStorage.Sde || (e = UE.KuroLauncherLibrary.GameSavedDir(), LocalStorage.Sde = e + DBPATH + DBSUFFIX,
+            LocalStorage.F4l = e + DEVICEDBPATH + DBSUFFIX)
     }
     static mde() {
         this.yde.Start();
@@ -139,7 +149,9 @@ class LocalStorage {
                     break
                 }
             }
-            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "创建10次DB都失败！", ["dbFilePath", a]), this.yde.Stop(), !1
+            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "创建10次DB都失败！", [
+                "dbFilePath", a
+            ]), this.yde.Stop(), !1
         }
         UE.KuroSqliteLibrary.Execute(a, getJournalMode(USE_JOURNAL_MODE));
         let o = LocalStorage.F4l;
@@ -152,16 +164,21 @@ class LocalStorage {
                     break
                 }
             }
-            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 2, "创建10次DB都失败！", ["deviceDbPath", o]), this.yde.Stop(), !1
+            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 2, "创建10次DB都失败！", [
+                "deviceDbPath", o
+            ]), this.yde.Stop(), !1
         }
-        return UE.KuroSqliteLibrary.Execute(o, getJournalMode(USE_JOURNAL_MODE)), t = LocalStorage.Ide(), this.yde.Stop(), t
+        return UE.KuroSqliteLibrary.Execute(o, getJournalMode(USE_JOURNAL_MODE)), t = LocalStorage.Ide(), this.yde
+            .Stop(), t
     }
     static Ide() {
         this.Tde.Start();
         var e = LocalStorage.Sde,
             a = `create table if not exists ${TABLENAME}(key text primary key not null , value text not null)`,
-            e = (UE.KuroSqliteLibrary.Execute(e, a) || Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "创建DbTable失败！", ["command", a]), LocalStorage.F4l);
-        return (e = UE.KuroSqliteLibrary.Execute(e, a)) || Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 2, "创建DeviceDbTable失败！", ["command", a]), this.Tde.Stop(), e
+            e = (UE.KuroSqliteLibrary.Execute(e, a) || Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30,
+                "创建DbTable失败！", ["command", a]), LocalStorage.F4l);
+        return (e = UE.KuroSqliteLibrary.Execute(e, a)) || Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage",
+            2, "创建DeviceDbTable失败！", ["command", a]), this.Tde.Stop(), e
     }
     static fde(e, a) {
         if (!ISUSEDB) {
@@ -179,7 +196,11 @@ class LocalStorage {
     }
     static vde(e, a, t) {
         var r;
-        return ISUSEDB ? (t = t ? LocalStorage.F4l : LocalStorage.Sde, r = `insert into ${TABLENAME} (key,value) values('${e}' , '${a}') on CONFLICT(key) do update set value = '${a}'`, USE_THREAD ? (UE.KuroSqliteLibrary.ExecuteAsync(t, r), !0) : UE.KuroSqliteLibrary.Execute(t, r)) : (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetString(GlobalData_1.GlobalData.World, e, a), UE.KuroRenderingRuntimeBPPluginBPLibrary.Save(GlobalData_1.GlobalData.World), !0)
+        return ISUSEDB ? (t = t ? LocalStorage.F4l : LocalStorage.Sde, r =
+            `insert into ${TABLENAME} (key,value) values('${e}' , '${a}') on CONFLICT(key) do update set value = '${a}'`,
+            USE_THREAD ? (UE.KuroSqliteLibrary.ExecuteAsync(t, r), !0) : UE.KuroSqliteLibrary.Execute(t, r)) : (
+            UE.KuroRenderingRuntimeBPPluginBPLibrary.SetString(GlobalData_1.GlobalData.World, e, a), UE
+            .KuroRenderingRuntimeBPPluginBPLibrary.Save(GlobalData_1.GlobalData.World), !0)
     }
     static qLc(e) {
         return LocalStorage.ve.Get(e)
@@ -215,81 +236,98 @@ class LocalStorage {
             var a = LocalStorageDefine_1.ELocalStoragePlayerKey[e];
             if (a) {
                 if (LocalStorage.j8) return a + "_" + LocalStorage.j8;
-                Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "尚未获取到playerId，无法操作Player相关的存储值！", ["keyName", a])
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "keyName值非法！", ["key", e], ["keyName", a])
+                Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "尚未获取到playerId，无法操作Player相关的存储值！", [
+                    "keyName", a
+                ])
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "keyName值非法！", ["key", e], [
+                "keyName", a
+            ])
         }
     }
     static ugl(e, a, t) {
-        LocalStorage.cgl.has(e) || Info_1.Info.IsBuildShipping || (t?.length ?? 0) >= CHECK_COMPLEX_THRESHOLD && Log_1.Log.CheckWarn() && Log_1.Log.Warn("LocalStorage", 63, "[存储对象复杂度检查]->存储对象疑似属性过多,请考虑拆分对象", ["storageKey", e], ["keyName", a], ["encodedValue", t])
+        LocalStorage.cgl.has(e) || Info_1.Info.IsBuildShipping || (t?.length ?? 0) >= CHECK_COMPLEX_THRESHOLD &&
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LocalStorage", 63, "[存储对象复杂度检查]->存储对象疑似属性过多,请考虑拆分对象", [
+                "storageKey", e
+            ], ["keyName", a], ["encodedValue", t])
     }
     static O8(a) {
         try {
             return JSON.stringify(a, LocalStorage.Dde)
         } catch (e) {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("LocalStorage", 30, "序列化异常", e, ["value", a], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "序列化异常", ["value", a], ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("LocalStorage", 30, "序列化异常", e,
+                ["value", a], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage",
+                30, "序列化异常", ["value", a], ["error", e])
         }
     }
     static pde(a) {
         try {
             return JSON.parse(a, LocalStorage.Rde)
         } catch (e) {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("LocalStorage", 30, "反序列化异常", e, ["text", a], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "反序列化异常", ["text", a], ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("LocalStorage", 30, "反序列化异常", e,
+                ["text", a], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage",
+                30, "反序列化异常", ["text", a], ["error", e])
         }
     }
-}(exports.LocalStorage = LocalStorage).Sde = void 0, LocalStorage.F4l = void 0, LocalStorage.j8 = void 0, LocalStorage.ve = new LocalStorageCache_1.LocalStorageCache, LocalStorage.IC = !1, LocalStorage.yde = Stats_1.Stat.Create("LocalStorage_OpenOrCreateDb"), LocalStorage.Tde = Stats_1.Stat.Create("LocalStorage_CreateTable"), LocalStorage.Lde = e => {
-    LocalStorage.j8 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LocalStorageInitPlayerId)
-}, LocalStorage.cgl = new Set([LocalStorageDefine_1.ELocalStorageGlobalKey.PlayMenuInfo, LocalStorageDefine_1.ELocalStorageGlobalKey.MenuData, LocalStorageDefine_1.ELocalStorageGlobalKey.CombineAction, LocalStorageDefine_1.ELocalStoragePlayerKey.GetItemConfigListSaveKey]), LocalStorage.Dde = (e, a) => {
-    if (void 0 === a) return "___undefined___";
-    if (Number.isNaN(a)) return "___NaN___";
-    if (a === 1 / 0) return "___Infinity___";
-    if (a === -1 / 0) return "___-Infinity___";
-    if (null === a) return null;
-    switch (typeof a) {
-        case "boolean":
-            return a ? "___1B___" : "___0B___";
-        case "bigint":
-            return a + "___BI___";
-        case "object":
-            return a instanceof Map ? {
-                ___MetaType___: "___Map___",
-                Content: Array.from(a.entries())
-            } : a instanceof Set ? {
-                ___MetaType___: "___Set___",
-                Content: Array.from(a.values())
-            } : a;
-        default:
-            return a
-    }
-}, LocalStorage.Rde = (e, a) => {
-    if (null == a) return a;
-    switch (typeof a) {
-        case "string":
-            switch (a) {
-                case "___undefined___":
-                    return;
-                case "___NaN___":
-                    return NaN;
-                case "___Infinity___":
-                    return 1 / 0;
-                case "___-Infinity___":
-                    return -1 / 0;
-                default: {
-                    let e = a;
-                    if ("___1B___" === e) return !0;
-                    if ("___0B___" === e) return !1;
-                    if (e.endsWith("___BI___")) return e = e.replace("___BI___", ""), BigInt(e)
-                }
+}(exports.LocalStorage = LocalStorage)
+.Sde = void 0, LocalStorage.F4l = void 0, LocalStorage.j8 = void 0, LocalStorage.ve = new LocalStorageCache_1
+    .LocalStorageCache, LocalStorage.IC = !1, LocalStorage.yde = Stats_1.Stat.Create("LocalStorage_OpenOrCreateDb"),
+    LocalStorage.Tde = Stats_1.Stat.Create("LocalStorage_CreateTable"), LocalStorage.Lde = e => {
+        LocalStorage.j8 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LocalStorageInitPlayerId)
+    }, LocalStorage.cgl = new Set([LocalStorageDefine_1.ELocalStorageGlobalKey.PlayMenuInfo, LocalStorageDefine_1
+        .ELocalStorageGlobalKey.MenuData, LocalStorageDefine_1.ELocalStorageGlobalKey.CombineAction,
+        LocalStorageDefine_1.ELocalStoragePlayerKey.GetItemConfigListSaveKey
+    ]), LocalStorage.Dde = (e, a) => {
+        if (void 0 === a) return "___undefined___";
+        if (Number.isNaN(a)) return "___NaN___";
+        if (a === 1 / 0) return "___Infinity___";
+        if (a === -1 / 0) return "___-Infinity___";
+        if (null === a) return null;
+        switch (typeof a) {
+            case "boolean":
+                return a ? "___1B___" : "___0B___";
+            case "bigint":
+                return a + "___BI___";
+            case "object":
+                return a instanceof Map ? {
+                    ___MetaType___: "___Map___",
+                    Content: Array.from(a.entries())
+                } : a instanceof Set ? {
+                    ___MetaType___: "___Set___",
+                    Content: Array.from(a.values())
+                } : a;
+            default:
                 return a
-            }
-        case "object":
-            var t = a;
-            if (t?.___MetaType___) {
-                if ("___Map___" === t.___MetaType___) return new Map(t.Content);
-                if ("___Set___" === t.___MetaType___) return new Set(t.Content)
-            }
-            return a;
-        default:
-            return a
-    }
-};
+        }
+    }, LocalStorage.Rde = (e, a) => {
+        if (null == a) return a;
+        switch (typeof a) {
+            case "string":
+                switch (a) {
+                    case "___undefined___":
+                        return;
+                    case "___NaN___":
+                        return NaN;
+                    case "___Infinity___":
+                        return 1 / 0;
+                    case "___-Infinity___":
+                        return -1 / 0;
+                    default: {
+                        let e = a;
+                        if ("___1B___" === e) return !0;
+                        if ("___0B___" === e) return !1;
+                        if (e.endsWith("___BI___")) return e = e.replace("___BI___", ""), BigInt(e)
+                    }
+                    return a
+                }
+            case "object":
+                var t = a;
+                if (t?.___MetaType___) {
+                    if ("___Map___" === t.___MetaType___) return new Map(t.Content);
+                    if ("___Set___" === t.___MetaType___) return new Set(t.Content)
+                }
+                return a;
+            default:
+                return a
+        }
+    };
 //# sourceMappingURL=LocalStorage.js.map

@@ -10,7 +10,9 @@ class RedDotCalabashTab extends RedDotBase_1.RedDotBase {
         return "FunctionCalabash"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.GetCalabashReward, EventDefine_1.EEventName.RedDotRefreshCalabash, EventDefine_1.EEventName.CurWorldLevelChange]
+        return [EventDefine_1.EEventName.GetCalabashReward, EventDefine_1.EEventName.RedDotRefreshCalabash,
+            EventDefine_1.EEventName.CurWorldLevelChange
+        ]
     }
     OnCheck() {
         return ModelManager_1.ModelManager.CalabashModel.CheckCanReceiveReward()

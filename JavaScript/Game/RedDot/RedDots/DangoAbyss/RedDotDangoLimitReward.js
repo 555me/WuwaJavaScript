@@ -10,7 +10,8 @@ class RedDotDangoLimitReward extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RefreshAbyssRewardRedDot]
     }
     OnCheck(e) {
-        return !!e && !!(e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && e.GetRewardTypeIfHaveCanTakeReward(1)
+        return !!e && !!(e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && e
+            .GetRewardTypeIfHaveCanTakeReward(1)
     }
 }
 exports.RedDotDangoLimitReward = RedDotDangoLimitReward;

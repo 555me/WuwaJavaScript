@@ -9,7 +9,17 @@ const UE = require("ue"),
     CombatLog_1 = require("../../../Utils/CombatLog");
 class BulletDataLogic {
     constructor(t) {
-        this.Data = void 0, this._8o = void 0, this.u8o = !1, this.c8o = void 0, this.m8o = void 0, this.d8o = void 0, this.C8o = void 0, this.g8o = !1, this.f8o = void 0, this.p8o = void 0, this.xKs = void 0, this.v8o = void 0, this.M8o = void 0, this.vka = void 0, this.Mka = void 0, this.Zeh = void 0, this.E8o = void 0, this.S8o = void 0, this.y8o = void 0, this.I8o = void 0, this.T8o = !1, this.L8o = void 0, this.D8o = void 0, !Info_1.Info.IsBuildDevelopmentOrDebug || t && UE.KismetSystemLibrary.IsValidSoftObjectReference(t) ? (this.Data = ResourceSystem_1.ResourceSystem.Load(t.ToAssetPathName(), UE.BulletLogicType_C), Info_1.Info.IsBuildDevelopmentOrDebug && !this.ProfileName.toString().toLowerCase().startsWith("bullet_") && CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置出错，逻辑设置.预设.子弹碰撞预设 填写的值不对", ["配置路径:", t.ToAssetPathName()])) : CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹配置出错，没有配置逻辑设置.预设", ["配置路径:", t.ToAssetPathName()])
+        this.Data = void 0, this._8o = void 0, this.u8o = !1, this.c8o = void 0, this.m8o = void 0, this.d8o =
+            void 0, this.C8o = void 0, this.g8o = !1, this.f8o = void 0, this.p8o = void 0, this.xKs = void 0, this
+            .v8o = void 0, this.M8o = void 0, this.vka = void 0, this.Mka = void 0, this.Zeh = void 0, this.E8o =
+            void 0, this.S8o = void 0, this.y8o = void 0, this.I8o = void 0, this.T8o = !1, this.L8o = void 0, this
+            .D8o = void 0, !Info_1.Info.IsBuildDevelopmentOrDebug || t && UE.KismetSystemLibrary
+            .IsValidSoftObjectReference(t) ? (this.Data = ResourceSystem_1.ResourceSystem.Load(t.ToAssetPathName(),
+                    UE.BulletLogicType_C), Info_1.Info.IsBuildDevelopmentOrDebug && !this.ProfileName.toString()
+                .toLowerCase()
+                .startsWith("bullet_") && CombatLog_1.CombatLog.Error("Bullet", void 0,
+                    "子弹配置出错，逻辑设置.预设.子弹碰撞预设 填写的值不对", ["配置路径:", t.ToAssetPathName()])) : CombatLog_1.CombatLog.Error(
+                "Bullet", void 0, "子弹配置出错，没有配置逻辑设置.预设", ["配置路径:", t.ToAssetPathName()])
     }
     get ComponentName() {
         return this.u8o || (this.u8o = !0, this._8o = this.Data.只碰撞胶囊体), this._8o
@@ -67,7 +77,8 @@ class BulletDataLogic {
             this.T8o = !0, this.I8o = [];
             var i, s = this.Data.预设标签.GameplayTags,
                 e = s.Num();
-            for (let t = 0; t < e; t++) s.IsValidIndex(t) && (i = s.Get(t)).TagName !== StringUtils_1.NONE_STRING && this.I8o.push(i.TagId)
+            for (let t = 0; t < e; t++) s.IsValidIndex(t) && (i = s.Get(t))
+                .TagName !== StringUtils_1.NONE_STRING && this.I8o.push(i.TagId)
         }
     }
     get IgnoreWater() {

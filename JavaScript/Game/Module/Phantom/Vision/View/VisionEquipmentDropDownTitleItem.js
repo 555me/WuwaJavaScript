@@ -18,10 +18,15 @@ class VisionEquipmentDropDownTitleItem extends TitleItemBase_1.TitleItemBase {
         ]
     }
     ShowTemp(e, t) {
-        this.bxt || (this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(1)), this.bxt.Init().finally(() => {}));
+        this.bxt || (this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(1)), this.bxt
+            .Init()
+            .finally(() => {}));
         var i = e;
         let r = "";
-        r = 0 < e ? (e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.FetterGroupName) ?? "") : MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_FilterTextAllVisionFetter_Text") ?? "", this.GetText(0).SetText(r);
+        r = 0 < e ? (e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e),
+                MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.FetterGroupName) ?? "") : MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew("Text_FilterTextAllVisionFetter_Text") ?? "", this.GetText(0)
+            .SetText(r);
         e = i ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i) : void 0;
         this.bxt.Update(e), this.bxt.SetActive(!0)
     }

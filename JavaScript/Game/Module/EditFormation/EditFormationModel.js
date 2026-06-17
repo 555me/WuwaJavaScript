@@ -47,7 +47,12 @@ class EditFormationModel extends ModelBase_1.ModelBase {
                 var f = g[0],
                     d = g[1],
                     u = g[2];
-                l.AddRoleData(f.Q6n, f.eI_, f.F6n, d, u, f.ajC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 编队角色更新Notify", ["formationId", s], ["roleId", f.Q6n], ["playerId", d], ["localPlayerId", ModelManager_1.ModelManager.PlayerInfoModel.GetId()], ["multiSkillBranchIndex", f.ajC])
+                l.AddRoleData(f.Q6n, f.eI_, f.F6n, d, u, f.ajC), Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+                    "Role", 95, "[玩法技能分支] 编队角色更新Notify", ["formationId", s], ["roleId", f.Q6n], ["playerId",
+                        d
+                    ], ["localPlayerId", ModelManager_1.ModelManager.PlayerInfoModel.GetId()], [
+                        "multiSkillBranchIndex", f.ajC
+                    ])
             }
             s === r && (this.a5t = l)
         }
@@ -64,7 +69,8 @@ class EditFormationModel extends ModelBase_1.ModelBase {
         this.h5t.clear();
         for (const r of this.s5t.values()) {
             var t = r.FormationId;
-            for (const o of r.GetRoleDataMap().values()) this.SetEditingRoleId(t, o.Position, o.ConfigId)
+            for (const o of r.GetRoleDataMap()
+                    .values()) this.SetEditingRoleId(t, o.Position, o.ConfigId)
         }
     }
     IsRoleDead(t) {
@@ -72,7 +78,9 @@ class EditFormationModel extends ModelBase_1.ModelBase {
             ParamType: 0,
             OnlyMyRole: !0
         });
-        return r ? r.IsDead() : !(r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t)) || r.GetAttributeData().GetAttrValueById(HEALTH_ID) <= 0
+        return r ? r.IsDead() : !(r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t)) || r
+            .GetAttributeData()
+            .GetAttrValueById(HEALTH_ID) <= 0
     }
     SetEditingRoleId(t, r, o = 0, e = !0) {
         if (r > EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM || r <= 0) return !1;
@@ -80,7 +88,8 @@ class EditFormationModel extends ModelBase_1.ModelBase {
         let i = this.h5t.get(t);
         if (!i) {
             i = new Array, this.h5t.set(t, i);
-            for (let t = 1; t <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; t++) i.push(new EditingRoleData(t))
+            for (let t = 1; t <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; t++) i.push(new EditingRoleData(
+                t))
         }
         var a = [];
         for (const s of i) {
@@ -158,11 +167,15 @@ class EditFormationModel extends ModelBase_1.ModelBase {
     }
     ApplyCurrentFormationData(t) {
         t = this.s5t.get(t);
-        t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "设置当前编队数据 [ApplyCurrentFormationData]", ["data", t]), this.a5t = t)
+        t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "设置当前编队数据 [ApplyCurrentFormationData]", [
+            "data", t
+        ]), this.a5t = t)
     }
     IsMyPosition(t) {
         var r;
-        return !ModelManager_1.ModelManager.GameModeModel.IsMulti || (r = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(), (t = this.GetCurrentFormationData?.GetRoleDataByPosition(t))?.ConfigId ? ModelManager_1.ModelManager.PlayerInfoModel.GetId() === t.PlayerId : r)
+        return !ModelManager_1.ModelManager.GameModeModel.IsMulti || (r = ModelManager_1.ModelManager
+            .OnlineModel.GetIsMyTeam(), (t = this.GetCurrentFormationData?.GetRoleDataByPosition(t))
+            ?.ConfigId ? ModelManager_1.ModelManager.PlayerInfoModel.GetId() === t.PlayerId : r)
     }
     GetFormationAverageLevel() {
         let t = 0,
@@ -176,7 +189,8 @@ class EditFormationModel extends ModelBase_1.ModelBase {
     GetFormationAllSpecialTrialRole() {
         var t = new Set;
         for (const r of this.s5t.values())
-            for (const o of r.GetRoleIdListWithTrial(!0)) RoleUtils_1.RoleUtils.IsSpecialTrialRole(o) && t.add(o);
+            for (const o of r.GetRoleIdListWithTrial(!0)) RoleUtils_1.RoleUtils.IsSpecialTrialRole(o) && t.add(
+                o);
         return Array.from(t)
     }
     IsFormationHasSpecialTrialRole() {
@@ -186,13 +200,15 @@ class EditFormationModel extends ModelBase_1.ModelBase {
         return !1
     }
     IsEditingFormationHasSpecialTrialRole() {
-        for (const t of this.GetAllEditingFormation().values())
+        for (const t of this.GetAllEditingFormation()
+                .values())
             for (const r of t)
                 if (RoleUtils_1.RoleUtils.IsSpecialTrialRole(r)) return !0;
         return !1
     }
     IsCurFormationHasSpecialTrialRole() {
-        return void 0 !== this.a5t && this.a5t.GetRoleIdList.some(t => RoleUtils_1.RoleUtils.IsSpecialTrialRole(t))
+        return void 0 !== this.a5t && this.a5t.GetRoleIdList.some(t => RoleUtils_1.RoleUtils.IsSpecialTrialRole(
+            t))
     }
     GetCurrentFormationSkillBranchId(t) {
         t = this.a5t?.GetRoleDataByPosition(t);

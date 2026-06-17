@@ -8,7 +8,8 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     RecallInventoryData_1 = require("./RecallInventoryData");
 class RecallQuestModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.OO0 = new Set, this.hnv = new RecallInventoryData_1.RecallInventoryData, this.HasQueriedItemBag = !1, this.lnv = 0
+        super(...arguments), this.OO0 = new Set, this.hnv = new RecallInventoryData_1.RecallInventoryData, this
+            .HasQueriedItemBag = !1, this.lnv = 0
     }
     OnInit() {
         return this.OO0 = new Set, this.hnv.Clear(), this.HasQueriedItemBag = !1, !(this.lnv = 0)
@@ -17,7 +18,8 @@ class RecallQuestModel extends ModelBase_1.ModelBase {
         return this.OO0.clear(), this.hnv.Clear(), this.HasQueriedItemBag = !1, !(this.lnv = 0)
     }
     OnLeaveLevel() {
-        return this.HasQueriedItemBag && (this.HasQueriedItemBag = !1, this.hnv.Clear(), ModelManager_1.ModelManager.InventoryModel.ResetInventoryDataProxy()), !(this.lnv = 0)
+        return this.HasQueriedItemBag && (this.HasQueriedItemBag = !1, this.hnv.Clear(), ModelManager_1
+            .ModelManager.InventoryModel.ResetInventoryDataProxy()), !(this.lnv = 0)
     }
     SetPastRecallIds(e) {
         this.OO0 = new Set(e)
@@ -41,7 +43,8 @@ class RecallQuestModel extends ModelBase_1.ModelBase {
         return this.lnv
     }
     IsInRecallInstance() {
-        return ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstType === Protocol_1.Aki.Protocol.i4s.Proto_QuestRecall
+        return ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstType === Protocol_1.Aki.Protocol
+            .i4s.Proto_QuestRecall
     }
 }
 exports.RecallQuestModel = RecallQuestModel;

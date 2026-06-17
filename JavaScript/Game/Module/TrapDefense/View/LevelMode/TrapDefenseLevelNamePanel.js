@@ -31,8 +31,12 @@ class TrapDefenseLevelNamePanel extends UiPanelBase_1.UiPanelBase {
     OnBeforeShow() {}
     OnBeforeDestroy() {}
     UpdateData(e) {
-        var a = (this.LevelData = e).GetPositionFormat();
-        this.GetArtText(3)?.SetText(a), this.GetArtText(5)?.SetText(a), this.GetText(4)?.ShowTextNew(e.Config.Name), this.QCa()
+        var a = (this.LevelData = e)
+            .GetPositionFormat();
+        this.GetArtText(3)
+            ?.SetText(a), this.GetArtText(5)
+            ?.SetText(a), this.GetText(4)
+            ?.ShowTextNew(e.Config.Name), this.QCa()
     }
     QCa() {
         var e = this.LevelData.GetDifficultyUiInfo(),
@@ -44,7 +48,8 @@ class TrapDefenseLevelNamePanel extends UiPanelBase_1.UiPanelBase {
             n = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.BgKey),
             o = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.BgLightKey),
             h = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.BgTitleKey);
-        i.SetColor(UE.Color.FromHex(e.ArtTextShadowColor)), r.SetColor(UE.Color.FromHex(e.BgFlowerColor)), this.SetTextureByPath(n, a), this.SetTextureByPath(o, t), this.SetSpriteByPath(h, s, !1)
+        i.SetColor(UE.Color.FromHex(e.ArtTextShadowColor)), r.SetColor(UE.Color.FromHex(e.BgFlowerColor)), this
+            .SetTextureByPath(n, a), this.SetTextureByPath(o, t), this.SetSpriteByPath(h, s, !1)
     }
 }
 exports.TrapDefenseLevelNamePanel = TrapDefenseLevelNamePanel;

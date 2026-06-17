@@ -14,7 +14,8 @@ class FbFanStateEffect {
         return this._vh || (this._vh = !0, this.cvh = this.FbDataInternal.entityState()), this.cvh
     }
     get EffectConfig() {
-        return this.hQh || (this.hQh = !0, this.lQh = FbFanEffectConfig_1.FbFanEffectConfig.Create(this.FbDataInternal.effectConfig())), this.lQh
+        return this.hQh || (this.hQh = !0, this.lQh = FbFanEffectConfig_1.FbFanEffectConfig.Create(this
+            .FbDataInternal.effectConfig())), this.lQh
     }
 }
 exports.FbFanStateEffect = FbFanStateEffect;

@@ -11,18 +11,19 @@ const UE = require("ue"),
     SHOW_GAP = 4;
 class LordGymBossCard extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Iye = void 0, this.tPe = void 0, this.ohd = void 0, this.nhd = void 0, this.shd = () => {
-            this.nhd?.SetUIActive(!1), this.ohd?.SetUIActive(!1)
-        }, this.HOe = () => new LordGymPageDot, this.uvt = (t, s, i) => {
-            t = new LordGymBossCardItem_1.LordGymBossCardItem(t);
-            return t.BindOnSelected(this.ahd), t
-        }, this.ahd = t => {
-            this.tPe?.SelectGridProxy(t, !0), this.nhd?.SetUIActive(!0), this.ohd?.SetUIActive(!0)
-        }, this.rHt = () => {
-            this.Iye?.MoveToNextItem(-1)
-        }, this.nHt = () => {
-            this.Iye?.MoveToNextItem(1)
-        }
+        super(...arguments), this.Iye = void 0, this.tPe = void 0, this.ohd = void 0, this.nhd = void 0, this
+            .shd = () => {
+                this.nhd?.SetUIActive(!1), this.ohd?.SetUIActive(!1)
+            }, this.HOe = () => new LordGymPageDot, this.uvt = (t, s, i) => {
+                t = new LordGymBossCardItem_1.LordGymBossCardItem(t);
+                return t.BindOnSelected(this.ahd), t
+            }, this.ahd = t => {
+                this.tPe?.SelectGridProxy(t, !0), this.nhd?.SetUIActive(!0), this.ohd?.SetUIActive(!0)
+            }, this.rHt = () => {
+                this.Iye?.MoveToNextItem(-1)
+            }, this.nHt = () => {
+                this.Iye?.MoveToNextItem(1)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,18 +41,26 @@ class LordGymBossCard extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.ohd = this.GetButton(4).RootUIComp, this.nhd = this.GetButton(5).RootUIComp, this.Iye = new CircleAttachView_1.CircleAttachView(this.GetItem(0).GetOwner()), this.Iye.CreateItems(this.GetItem(1).GetOwner(), SHOW_GAP, this.uvt), this.Iye.SetDragBeginCallback(this.shd), this.Iye.SetPageLimitState(!0), this.Iye.SetMoveMultiFactor(50), this.tPe = new GenericLayout_1.GenericLayout(this.GetGridLayout(8), this.HOe)
+        this.ohd = this.GetButton(4)
+            .RootUIComp, this.nhd = this.GetButton(5)
+            .RootUIComp, this.Iye = new CircleAttachView_1.CircleAttachView(this.GetItem(0)
+                .GetOwner()), this.Iye.CreateItems(this.GetItem(1)
+                .GetOwner(), SHOW_GAP, this.uvt), this.Iye.SetDragBeginCallback(this.shd), this.Iye
+            .SetPageLimitState(!0), this.Iye.SetMoveMultiFactor(50), this.tPe = new GenericLayout_1
+            .GenericLayout(this.GetGridLayout(8), this.HOe)
     }
     Refresh(t) {
         if (this.Iye && this.tPe) {
-            if (this.GetItem(2).SetUIActive(1 < t.length), this.Iye.ReloadView(t.length, t), 1 < t.length) {
+            if (this.GetItem(2)
+                .SetUIActive(1 < t.length), this.Iye.ReloadView(t.length, t), 1 < t.length) {
                 this.Iye.EnableDragEvent();
                 const s = this.tPe.GetSelectedGridIndex();
                 this.tPe.RefreshByData(t, () => {
                     this.tPe?.SelectGridProxy(s < 0 ? 0 : s, !0)
                 })
             } else this.Iye.DisableDragEvent();
-            this.GetItem(1)?.SetUIActive(!1)
+            this.GetItem(1)
+                ?.SetUIActive(!1)
         }
     }
 }
@@ -63,13 +72,16 @@ class LordGymPageDot extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, s, i) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(s ? 1 : 0)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(s ? 1 : 0)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(1)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(1)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(0)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(0)
     }
 }
 //# sourceMappingURL=LordGymBossCard.js.map

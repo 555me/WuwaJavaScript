@@ -15,15 +15,19 @@ class RoleFavorDescComponent extends RoleFavorViewComponentBase_1.RoleFavorViewC
     }
     OnRefreshView() {
         var e, o, r, t;
-        this.ContentData && (e = this.GetText(1), o = this.GetText(2), r = this.ContentData.Title, t = this.ContentData.Content, e.SetText(r), o.SetText(t), this.GetScrollViewWithScrollbar(0).SetScrollProgress(0))
+        this.ContentData && (e = this.GetText(1), o = this.GetText(2), r = this.ContentData.Title, t = this
+            .ContentData.Content, e.SetText(r), o.SetText(t), this.GetScrollViewWithScrollbar(0)
+            .SetScrollProgress(0))
     }
     OnStart() {
         var e = this.GetText(2);
-        ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(e) || ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(e, 1, 5, 1)
+        ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(e) ||
+            ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(e, 1, 5, 1)
     }
     OnBeforeDestroy() {
         var e = this.GetText(2);
-        ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(e) && ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(e)
+        ControllerHolder_1.ControllerHolder.TermExplanationController.IsUiTextRegistered(e) &&
+            ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(e)
     }
 }
 exports.RoleFavorDescComponent = RoleFavorDescComponent;

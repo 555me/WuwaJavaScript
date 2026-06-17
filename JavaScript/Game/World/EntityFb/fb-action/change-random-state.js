@@ -11,10 +11,12 @@ class ChangeRandomState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeRandomState(t, e) {
-        return (e || new ChangeRandomState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeRandomState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeRandomState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeRandomState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeRandomState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     stateIds(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class ChangeRandomState {
     }
     stateIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startChangeRandomState(t) {
         t.startObject(1)
@@ -46,7 +50,8 @@ class ChangeRandomState {
         return t.endObject()
     }
     static createChangeRandomState(t, e) {
-        return ChangeRandomState.startChangeRandomState(t), ChangeRandomState.addStateIds(t, e), ChangeRandomState.endChangeRandomState(t)
+        return ChangeRandomState.startChangeRandomState(t), ChangeRandomState.addStateIds(t, e), ChangeRandomState
+            .endChangeRandomState(t)
     }
 }
 exports.ChangeRandomState = ChangeRandomState;

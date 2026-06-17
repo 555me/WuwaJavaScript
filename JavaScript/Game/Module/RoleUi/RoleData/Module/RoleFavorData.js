@@ -36,7 +36,8 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase {
             var n = o[e];
             n.Id === r && (n.Status = 2)
         }
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateRoleFavorData, this.RoleId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UnLockRoleFavorItem, t, r)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateRoleFavorData, this.RoleId), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.UnLockRoleFavorItem, t, r)
     }
     UpdateCanUnlockId(e, r) {
         var t, e = this.GetClientFavorTabType(e),
@@ -51,8 +52,10 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase {
                     break
                 }
             }
-            t || o.push(new FavorItemInfo_1.FavorItemInfo(r, 1)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateRoleFavorData, this.RoleId)
-        } else(t = []).push(new FavorItemInfo_1.FavorItemInfo(r, 1)), this.K1o.set(e, t)
+            t || o.push(new FavorItemInfo_1.FavorItemInfo(r, 1)), EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.UpdateRoleFavorData, this.RoleId)
+        } else(t = [])
+            .push(new FavorItemInfo_1.FavorItemInfo(r, 1)), this.K1o.set(e, t)
     }
     Q1o(t) {
         var r = [],
@@ -80,10 +83,12 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase {
     }
     GetClientFavorItemStatus(e) {
         let t = void 0;
-        return e === Protocol_1.Aki.Protocol.h6s.Proto_ItemLocked ? t = 0 : e === Protocol_1.Aki.Protocol.h6s.Proto_ItemCanUnLock ? t = 1 : e === Protocol_1.Aki.Protocol.h6s.Proto_ItemUnLocked && (t = 2), t
+        return e === Protocol_1.Aki.Protocol.h6s.Proto_ItemLocked ? t = 0 : e === Protocol_1.Aki.Protocol.h6s
+            .Proto_ItemCanUnLock ? t = 1 : e === Protocol_1.Aki.Protocol.h6s.Proto_ItemUnLocked && (t = 2), t
     }
     GetClientFavorTabType(e) {
-        return e === Protocol_1.Aki.Protocol.l6s.m8n ? 0 : e === Protocol_1.Aki.Protocol.l6s.Proto_Story ? 2 : e === Protocol_1.Aki.Protocol.l6s.Proto_Goods ? 4 : void 0
+        return e === Protocol_1.Aki.Protocol.l6s.m8n ? 0 : e === Protocol_1.Aki.Protocol.l6s.Proto_Story ? 2 :
+            e === Protocol_1.Aki.Protocol.l6s.Proto_Goods ? 4 : void 0
     }
     IsExistCanUnlockFavorItem() {
         for (var [e] of this.K1o)
@@ -107,7 +112,8 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase {
             var o = r.length;
             for (let e = 0; e < o; e++) {
                 var a = r[e];
-                2 === a.Status && (a = ConfigManager_1.ConfigManager.MotionConfig.GetMotionConfig(a.Id), t.push(a.Sort))
+                2 === a.Status && (a = ConfigManager_1.ConfigManager.MotionConfig.GetMotionConfig(a.Id), t.push(
+                    a.Sort))
             }
         }
         return t

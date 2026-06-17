@@ -8,7 +8,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     LevelGeneralCommons_1 = require("../LevelGeneralCommons");
 class LevelEventDestroySelf extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, r) {
-        r ? (r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r.TriggerEntityId)) && LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 65, "此LevelEvent只能配置在Trigger中")
+        r ? (r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r.TriggerEntityId)) &&
+            LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(ModelManager_1.ModelManager
+                .CreatureModel.GetPbDataIdByEntity(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent",
+                65, "此LevelEvent只能配置在Trigger中")
     }
 }
 exports.LevelEventDestroySelf = LevelEventDestroySelf;

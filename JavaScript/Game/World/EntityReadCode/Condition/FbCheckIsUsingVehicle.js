@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckIsUsingVehicle = void 0;
 class FbCheckIsUsingVehicle {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._Mh = !1, this.cMh = 0, this.hMh = !1, this.lMh = void 0, this.WJh = !1, this.QJh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._Mh = !1, this.cMh = 0, this.hMh = !1, this
+            .lMh = void 0, this.WJh = !1, this.QJh = !1
     }
     static Create(t) {
         if (t) return new FbCheckIsUsingVehicle(t)

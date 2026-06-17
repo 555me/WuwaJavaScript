@@ -12,7 +12,8 @@ class DangoMonopolyViewBase extends UiViewBase_1.UiViewBase {
         this.UpdateActivityData()
     }
     UpdateActivityData() {
-        return this.ActivityData = ActivityDangoMonopolyController_1.ActivityDangoMonopolyController.GetData(), !!this.ActivityData
+        return this.ActivityData = ActivityDangoMonopolyController_1.ActivityDangoMonopolyController.GetData(),
+            !!this.ActivityData
     }
 }
 exports.DangoMonopolyViewBase = DangoMonopolyViewBase;

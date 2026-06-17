@@ -19,7 +19,8 @@ class GreatSwordMarkTargetListPanel {
     }
     AddItemByKey(e) {
         var t = this.J7a.GetLayoutItemByKey(e);
-        return t || (this.J7a.AddItemToLayout([e]), (t = this.J7a.GetLayoutItemByKey(e)).SetState(!1)), t
+        return t || (this.J7a.AddItemToLayout([e]), (t = this.J7a.GetLayoutItemByKey(e))
+            .SetState(!1)), t
     }
     Clear() {
         this.J7a.ClearChildren()

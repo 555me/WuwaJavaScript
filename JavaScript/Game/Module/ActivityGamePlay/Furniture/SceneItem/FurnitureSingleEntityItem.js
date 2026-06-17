@@ -10,8 +10,10 @@ class FurnitureSingleEntityItem extends FurnitureSceneItemBase_1.FurnitureSceneI
         super(e), this.Ooa = void 0, this.SceneItemType = 1
     }
     async LoadAsyncImplement(e) {
-        var t = ModelManager_1.ModelManager.FurnitureModel.GetFurnitureSingleEntityPrefabPath(this.FurnitureConfigId);
-        return !(!t || StringUtils_1.StringUtils.IsBlank(t)) && (this.Ooa = new FurnitureSceneItemBase_1.FurnitureLevelContext(e, t), this.LoadLevelInstanceAsync(this.Ooa))
+        var t = ModelManager_1.ModelManager.FurnitureModel.GetFurnitureSingleEntityPrefabPath(this
+            .FurnitureConfigId);
+        return !(!t || StringUtils_1.StringUtils.IsBlank(t)) && (this.Ooa = new FurnitureSceneItemBase_1
+            .FurnitureLevelContext(e, t), this.LoadLevelInstanceAsync(this.Ooa))
     }
     ShowImplement() {
         this.Ooa && this.ShowLevelInstance(this.Ooa)

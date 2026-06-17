@@ -26,7 +26,10 @@ class BattleInputModel extends ModelBase_1.ModelBase {
     }
     SetInputEnable(t, e, n) {
         var i = this.Waa[t],
-            e = (!e && 0 === i && InputController_1.InputController.IsKeyDown(t) && (InputController_1.InputController.InputAction(t, 2), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "禁用输入时，该输入已按下，立即执行放开操作", ["action", t]), VisibleStateUtil_1.VisibleStateUtil.SetVisible(i, e, n));
+            e = (!e && 0 === i && InputController_1.InputController.IsKeyDown(t) && (InputController_1
+                .InputController.InputAction(t, 2), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17,
+                "禁用输入时，该输入已按下，立即执行放开操作", ["action", t]), VisibleStateUtil_1.VisibleStateUtil.SetVisible(i,
+                e, n));
         i !== (this.Waa[t] = e) && this.Qaa(t, 0 === e)
     }
     SetInputVisible(t, e, n) {

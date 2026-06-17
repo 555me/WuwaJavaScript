@@ -9,7 +9,11 @@ const Log_1 = require("../../../Core/Common/Log"),
 class LevelEventPlayerLookTowards extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, r, o) {
         var a;
-        2 === e.Target.Type ? ((a = Vector_1.Vector.Create()).FromConfigVector(e.Target.Pos), ModelManager_1.ModelManager.PerformModel.PlayerSightTarget = a) : 4 === e.Target.Type ? ModelManager_1.ModelManager.PerformModel.PlayerSightTarget = void 0 : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 26, "PlayerLookTowards配置类型不支持"), this.FinishExecute(!0)
+        2 === e.Target.Type ? ((a = Vector_1.Vector.Create())
+                .FromConfigVector(e.Target.Pos), ModelManager_1.ModelManager.PerformModel.PlayerSightTarget = a
+                ) : 4 === e.Target.Type ? ModelManager_1.ModelManager.PerformModel.PlayerSightTarget = void 0 :
+            Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 26, "PlayerLookTowards配置类型不支持"), this
+            .FinishExecute(!0)
     }
 }
 exports.LevelEventPlayerLookTowards = LevelEventPlayerLookTowards;

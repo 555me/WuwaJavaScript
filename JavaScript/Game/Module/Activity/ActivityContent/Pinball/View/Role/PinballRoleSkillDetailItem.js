@@ -13,7 +13,8 @@ class PinballRoleSkillDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(i) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.Desc, ...i.ValueList)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(1), i.Desc, ...i.ValueList)
     }
 }
 exports.PinballRoleSkillDetailItem = PinballRoleSkillDetailItem;

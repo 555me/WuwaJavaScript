@@ -20,7 +20,8 @@ class TsAnimNotifyStateBulletPattern extends UE.KuroAnimNotifyState {
         const s = e.GetEntityNoBlueprint();
         if (!s?.Valid) return !1;
         if (!this.弹幕数据) return !1;
-        const i = s.GetComponent(226)?.CreateAnimNotifyContent(t.GetName(), this.exportIndex);
+        const i = s.GetComponent(226)
+            ?.CreateAnimNotifyContent(t.GetName(), this.exportIndex);
         e = s.GetComponent(44);
         if (!e?.Valid) return !1;
         t = e.GetCurrentMontageCorrespondingSkillId();
@@ -31,7 +32,8 @@ class TsAnimNotifyStateBulletPattern extends UE.KuroAnimNotifyState {
         }), !0
     }
     K2_NotifyEnd(e, t) {
-        return 0 < this.PatternId && (BulletUtil_1.BulletUtil.DestroyPatternById(this.PatternId), this.PatternId = 0), !0
+        return 0 < this.PatternId && (BulletUtil_1.BulletUtil.DestroyPatternById(this.PatternId), this
+            .PatternId = 0), !0
     }
     GetNotifyName() {
         return "子弹弹幕"

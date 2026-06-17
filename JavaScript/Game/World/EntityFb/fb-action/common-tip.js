@@ -12,10 +12,12 @@ class CommonTip {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCommonTip(t, i) {
-        return (i || new CommonTip).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CommonTip)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCommonTip(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CommonTip).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CommonTip)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     tipOptionType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class CommonTip {
         return t.endObject()
     }
     static createCommonTip(t, i, o, n) {
-        return CommonTip.startCommonTip(t), CommonTip.addTipOptionType(t, i), CommonTip.addTipOption(t, o), CommonTip.addDuration(t, n), CommonTip.endCommonTip(t)
+        return CommonTip.startCommonTip(t), CommonTip.addTipOptionType(t, i), CommonTip.addTipOption(t, o),
+            CommonTip.addDuration(t, n), CommonTip.endCommonTip(t)
     }
 }
 exports.CommonTip = CommonTip;

@@ -16,7 +16,8 @@ class GuessJokerSkillItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(0);
-        this.$_i = new ToggleActionItem_1.ToggleActionItem, await this.$_i.CreateThenShowByActorAsync(e.GetOwner())
+        this.$_i = new ToggleActionItem_1.ToggleActionItem, await this.$_i.CreateThenShowByActorAsync(e
+            .GetOwner())
     }
     OnStart() {
         this.$_i.SetFunction(this.NTt)

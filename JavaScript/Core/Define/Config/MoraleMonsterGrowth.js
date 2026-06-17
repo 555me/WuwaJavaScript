@@ -25,7 +25,8 @@ class MoraleMonsterGrowth {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsMoraleMonsterGrowth(t, r) {
-        return (r || new MoraleMonsterGrowth).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new MoraleMonsterGrowth)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     level() {
         var t = this.J7.__offset(this.z7, 4);

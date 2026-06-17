@@ -14,13 +14,16 @@ class GameplayEntityRollbackCapture extends WuWaGoBaseUnit_1.ActorWorldRollbackC
         return this.Unit
     }
     Restore() {
-        this.Entity.SetStateSilently(this.ac), this.Entity.SetStandGridId(this.J$0), this.RestoreActorWorldTransform()
+        this.Entity.SetStateSilently(this.ac), this.Entity.SetStandGridId(this.J$0), this
+            .RestoreActorWorldTransform()
     }
 }
 exports.GameplayEntityRollbackCapture = GameplayEntityRollbackCapture;
 class WuWaGoGameplayEntityBase extends WuWaGoBaseUnit_1.WuWaGoBaseUnit {
     constructor(t, e, i, a) {
-        super(i, a), this.EntityType = t, this.Actionable = !1, this.MoveAbility = !1, this.tv0 = "Locked", this.ts0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.NN0 = void 0, this.EntityPbDataId = 0, this.iv0 = "关卡.Common.状态.常态", this.EntityPbDataId = e
+        super(i, a), this.EntityType = t, this.Actionable = !1, this.MoveAbility = !1, this.tv0 = "Locked", this
+            .ts0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.NN0 = void 0, this.EntityPbDataId = 0, this.iv0 =
+            "关卡.Common.状态.常态", this.EntityPbDataId = e
     }
     get State() {
         return this.tv0
@@ -39,7 +42,9 @@ class WuWaGoGameplayEntityBase extends WuWaGoBaseUnit_1.WuWaGoBaseUnit {
     }
     SetStandGridId(t) {
         var e, i;
-        this.ts0 !== t && (this.MarkRollbackDirty(), e = this.NN0, i = t === WuWaGoDefine_1.INVALID_UNIT_ID ? void 0 : e?.Id === t ? e : ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(t), this.OnBeforeStandGridChanged(e, i), this.ts0 = t, this.NN0 = i, this.OnAfterStandGridChanged(e, i))
+        this.ts0 !== t && (this.MarkRollbackDirty(), e = this.NN0, i = t === WuWaGoDefine_1.INVALID_UNIT_ID ?
+            void 0 : e?.Id === t ? e : ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(t), this
+            .OnBeforeStandGridChanged(e, i), this.ts0 = t, this.NN0 = i, this.OnAfterStandGridChanged(e, i))
     }
     SetInitialState(t) {
         this.iv0 = t
@@ -69,10 +74,13 @@ class WuWaGoGameplayEntityBase extends WuWaGoBaseUnit_1.WuWaGoBaseUnit {
         var a = this.EntityHandle?.Entity,
             s = a?.GetComponent(218),
             a = a?.GetComponent(0);
-        s && a && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t), void 0 !== (a = (t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) ? a.GetModelConfig().场景交互物状态列表.Get(t) : void 0)) && s.SwitchToState(a, e, i)
+        s && a && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t), void 0 !== (a = (t =
+                GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) ? a.GetModelConfig()
+            .场景交互物状态列表.Get(t) : void 0)) && s.SwitchToState(a, e, i)
     }
     Destroy() {
-        this.SetStandGridId(WuWaGoDefine_1.INVALID_UNIT_ID), this.tv0 = "Locked", this.ts0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.NN0 = void 0
+        this.SetStandGridId(WuWaGoDefine_1.INVALID_UNIT_ID), this.tv0 = "Locked", this.ts0 = WuWaGoDefine_1
+            .INVALID_UNIT_ID, this.NN0 = void 0
     }
 }
 exports.WuWaGoGameplayEntityBase = WuWaGoGameplayEntityBase;

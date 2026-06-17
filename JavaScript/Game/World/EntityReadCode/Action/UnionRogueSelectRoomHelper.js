@@ -9,7 +9,8 @@ class UnionRogueSelectRoomHelper {
         if (e === fb_action_1.UnionRogueSelectRoom.RogueRoleSelectRoom) return new fb_action_1.RogueRoleSelectRoom
     }
     static ReadUnionRogueSelectRoom(e, o) {
-        return void 0 !== o && e === fb_action_1.UnionRogueSelectRoom.RogueRoleSelectRoom ? FbRogueRoleSelectRoom_1.FbRogueRoleSelectRoom.Create(o) : void 0
+        return void 0 !== o && e === fb_action_1.UnionRogueSelectRoom.RogueRoleSelectRoom ? FbRogueRoleSelectRoom_1
+            .FbRogueRoleSelectRoom.Create(o) : void 0
     }
 }
 exports.UnionRogueSelectRoomHelper = UnionRogueSelectRoomHelper;

@@ -11,10 +11,12 @@ class ActorTurnToEmptyData {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsActorTurnToEmptyData(t, r) {
-        return (r || new ActorTurnToEmptyData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ActorTurnToEmptyData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorTurnToEmptyData(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorTurnToEmptyData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorTurnToEmptyData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ActorTurnToEmptyData {
         return t.endObject()
     }
     static createActorTurnToEmptyData(t, r) {
-        return ActorTurnToEmptyData.startActorTurnToEmptyData(t), ActorTurnToEmptyData.addType(t, r), ActorTurnToEmptyData.endActorTurnToEmptyData(t)
+        return ActorTurnToEmptyData.startActorTurnToEmptyData(t), ActorTurnToEmptyData.addType(t, r),
+            ActorTurnToEmptyData.endActorTurnToEmptyData(t)
     }
 }
 exports.ActorTurnToEmptyData = ActorTurnToEmptyData;

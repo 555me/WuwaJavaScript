@@ -13,14 +13,17 @@ class MovementPerformConfig {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsMovementPerformConfig(e, t) {
-        return (t || new MovementPerformConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new MovementPerformConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsMovementPerformConfig(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MovementPerformConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MovementPerformConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     vehicleMontagePlayConfigs(e, t) {
         var o = this.bb.__offset(this.bb_pos, 4);
-        return o ? (t || new vehicle_montage_play_config_js_1.VehicleMontagePlayConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * e), this.bb) : void 0
+        return o ? (t || new vehicle_montage_play_config_js_1.VehicleMontagePlayConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * e), this.bb) : void 0
     }
     vehicleMontagePlayConfigsLength() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +31,8 @@ class MovementPerformConfig {
     }
     playerSpeedEffectConfigs(e, t) {
         var o = this.bb.__offset(this.bb_pos, 6);
-        return o ? (t || new speed_effect_config_js_1.SpeedEffectConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * e), this.bb) : void 0
+        return o ? (t || new speed_effect_config_js_1.SpeedEffectConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * e), this.bb) : void 0
     }
     playerSpeedEffectConfigsLength() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -63,7 +67,9 @@ class MovementPerformConfig {
         return e.endObject()
     }
     static createMovementPerformConfig(e, t, o) {
-        return MovementPerformConfig.startMovementPerformConfig(e), MovementPerformConfig.addVehicleMontagePlayConfigs(e, t), MovementPerformConfig.addPlayerSpeedEffectConfigs(e, o), MovementPerformConfig.endMovementPerformConfig(e)
+        return MovementPerformConfig.startMovementPerformConfig(e), MovementPerformConfig
+            .addVehicleMontagePlayConfigs(e, t), MovementPerformConfig.addPlayerSpeedEffectConfigs(e, o),
+            MovementPerformConfig.endMovementPerformConfig(e)
     }
 }
 exports.MovementPerformConfig = MovementPerformConfig;

@@ -15,7 +15,9 @@ class FightPhotoFilterPanel extends UiPanelBase_1.UiPanelBase {
             var e = new FightPhotoOptionItem_1.FightPhotoOptionItem;
             return e.OnToggleClick = this.N8e, e
         }, this.N8e = e => {
-            this.TV1.GetGenericLayout().SelectGridProxyByKey(e.Id), PhotographController_1.PhotographController.SetFightPhotographExtraOption(0, e.Id)
+            this.TV1.GetGenericLayout()
+                .SelectGridProxyByKey(e.Id), PhotographController_1.PhotographController
+                .SetFightPhotographExtraOption(0, e.Id)
         }
     }
     OnRegisterComponent() {
@@ -27,12 +29,20 @@ class FightPhotoFilterPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.TV1 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.RV1);
+        this.TV1 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this
+        .RV1);
         var e = ConfigManager_1.ConfigManager.PhotographConfig.GetAllFightPhotoOptionConfig() ?? [],
-            t = (await this.TV1.RefreshByDataAsync(e), ModelManager_1.ModelManager.FightPhotoModel.GetFightPhotoExtraOption(0));
-        void 0 !== t && 0 !== t ? (this.TV1.GetGenericLayout().SelectGridProxyByKey(t), this.moc(t)) : 0 < e.length && this.TV1.SelectGridProxy(0), this.GetSprite(2).SetUIActive(!1), this.GetSprite(3).SetUIActive(!0), this.TV1.BindScrollValueChange(e => {
-            e && (this.GetSprite(2).SetUIActive(0 < e.Y), this.GetSprite(3).SetUIActive(e.Y < 1))
-        })
+            t = (await this.TV1.RefreshByDataAsync(e), ModelManager_1.ModelManager.FightPhotoModel
+                .GetFightPhotoExtraOption(0));
+        void 0 !== t && 0 !== t ? (this.TV1.GetGenericLayout()
+                .SelectGridProxyByKey(t), this.moc(t)) : 0 < e.length && this.TV1.SelectGridProxy(0), this
+            .GetSprite(2)
+            .SetUIActive(!1), this.GetSprite(3)
+            .SetUIActive(!0), this.TV1.BindScrollValueChange(e => {
+                e && (this.GetSprite(2)
+                    .SetUIActive(0 < e.Y), this.GetSprite(3)
+                    .SetUIActive(e.Y < 1))
+            })
     }
     moc(e) {
         e = this.TV1?.GetItemByKey(e);

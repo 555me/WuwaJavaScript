@@ -11,7 +11,9 @@ class ServerStorageList extends ServerStorageContainerEntry_1.ServerStorageConta
     }
     Serialize(e) {
         var r;
-        e.Pjg ? ((r = this.GetContainer()).length = 0, r.push(...e.Pjg.R5n)) : Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageList Serialize error, Proto_ListData is null", ["key", this.Key], ["info", e])
+        e.Pjg ? ((r = this.GetContainer())
+            .length = 0, r.push(...e.Pjg.R5n)) : Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage",
+            58, "ServerStorageList Serialize error, Proto_ListData is null", ["key", this.Key], ["info", e])
     }
     Deserialize() {
         var e = this.GetContainer(),
@@ -21,17 +23,20 @@ class ServerStorageList extends ServerStorageContainerEntry_1.ServerStorageConta
         }, r
     }
     Add(e) {
-        this.Has(e) || (this.GetContainer().push(e), this.MarkDirty())
+        this.Has(e) || (this.GetContainer()
+            .push(e), this.MarkDirty())
     }
     Remove(e) {
         var r = this.GetContainer(),
             e = r.indexOf(e); - 1 !== e && (r.splice(e, 1), this.MarkDirty())
     }
     Has(e) {
-        return this.GetContainer().includes(e)
+        return this.GetContainer()
+            .includes(e)
     }
     Size() {
-        return this.GetContainer().length
+        return this.GetContainer()
+            .length
     }
 }
 exports.ServerStorageList = ServerStorageList;

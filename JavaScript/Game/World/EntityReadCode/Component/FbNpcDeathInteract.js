@@ -11,7 +11,8 @@ class FbNpcDeathInteract {
         if (t) return new FbNpcDeathInteract(t)
     }
     get Montage() {
-        return this.mgh || (this.mgh = !0, this.Cgh = FbMontageId_1.FbMontageId.Create(this.FbDataInternal.montage())), this.Cgh
+        return this.mgh || (this.mgh = !0, this.Cgh = FbMontageId_1.FbMontageId.Create(this.FbDataInternal
+        .montage())), this.Cgh
     }
     get MaterialDa() {
         return this.L6h || (this.L6h = !0, this.A6h = this.FbDataInternal.materialDa()), this.A6h

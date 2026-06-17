@@ -16,10 +16,12 @@ class StaticNoRenderPortal {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsStaticNoRenderPortal(t, i) {
-        return (i || new StaticNoRenderPortal).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new StaticNoRenderPortal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStaticNoRenderPortal(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new StaticNoRenderPortal).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new StaticNoRenderPortal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -35,11 +37,13 @@ class StaticNoRenderPortal {
     }
     teleportSceneEffect(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new teleport_scene_effect_js_1.TeleportSceneEffect).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new teleport_scene_effect_js_1.TeleportSceneEffect)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     teleportLoadingEffectType() {
         var t = this.bb.__offset(this.bb_pos, 12);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_teleport_transition_option_js_1.UnionTeleportTransitionOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_teleport_transition_option_js_1
+            .UnionTeleportTransitionOption.NONE
     }
     teleportLoadingEffect(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
@@ -47,15 +51,18 @@ class StaticNoRenderPortal {
     }
     condition(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     teleportToSelfPos(t) {
         var i = this.bb.__offset(this.bb_pos, 18);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     gravityConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 20);
-        return i ? (t || new gravity_flip_teleport_config_js_1.GravityFlipTeleportConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new gravity_flip_teleport_config_js_1.GravityFlipTeleportConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startStaticNoRenderPortal(t) {
         t.startObject(9)

@@ -10,10 +10,12 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     DockyardQuicklySellData_1 = require("./DockyardQuicklySellData");
 class DockyardBackpackData {
     constructor(a) {
-        this.v$l = new Map, this.y$l = [], this.S$l = new Map, this.M$l = void 0, this.E$l = [], this.I$l(a), this.T$l(), this.b$l()
+        this.v$l = new Map, this.y$l = [], this.S$l = new Map, this.M$l = void 0, this.E$l = [], this.I$l(a), this
+            .T$l(), this.b$l()
     }
     I$l(a) {
-        a && 0 < (a = ModelManager_1.ModelManager.DockyardModel.GetQuicklySellId()) && (this.M$l = new DockyardQuicklySellData_1.DockyardQuicklySellData(a))
+        a && 0 < (a = ModelManager_1.ModelManager.DockyardModel.GetQuicklySellId()) && (this.M$l =
+            new DockyardQuicklySellData_1.DockyardQuicklySellData(a))
     }
     T$l() {
         var a = ModelManager_1.ModelManager.DockyardModel.FishingCabinShape,
@@ -27,13 +29,15 @@ class DockyardBackpackData {
                     },
                     r = new DockyardBackpackGridData_1.DockyardBackpackGridData(i),
                     s = 1 === this.M$l?.PosDataDoublyList[e][a];
-                r?.SetIsQuicklySell(s), 1 === t.FillState[e].ArrayInt[a] ? r?.SetGridType(1) : r?.SetGridType(0), this.E$l.push(i), this.y$l[e].push(i), this.v$l.set(i, r)
+                r?.SetIsQuicklySell(s), 1 === t.FillState[e].ArrayInt[a] ? r?.SetGridType(1) : r?.SetGridType(0),
+                    this.E$l.push(i), this.y$l[e].push(i), this.v$l.set(i, r)
             }
         }
     }
     _X_() {
         for (let e = 0; e < FishingDefine_1.BACKPACK_ROW_COUNT; e++)
-            for (let a = 0; a < FishingDefine_1.BACKPACK_COL_COUNT; a++) this.v$l.get(this.y$l[e][a])?.SetItemBlockId(FishingDefine_1.UNVALID_ITEM_BLOCK_ID)
+            for (let a = 0; a < FishingDefine_1.BACKPACK_COL_COUNT; a++) this.v$l.get(this.y$l[e][a])
+                ?.SetItemBlockId(FishingDefine_1.UNVALID_ITEM_BLOCK_ID)
     }
     b$l() {
         this.S$l.clear();
@@ -48,7 +52,11 @@ class DockyardBackpackData {
     L$l(t) {
         var i = t.PanelRange;
         for (let e = i.RowStartIndex; e <= i.RowEndIndex; e++)
-            for (let a = i.ColStartIndex; a <= i.ColEndIndex; a++) e < 0 || e >= FishingDefine_1.BACKPACK_ROW_COUNT || a < 0 || a >= FishingDefine_1.BACKPACK_COL_COUNT || this.v$l.get(this.y$l[e][a])?.SetItemBlockId(t.Data.IncId)
+            for (let a = i.ColStartIndex; a <= i.ColEndIndex; a++) e < 0 || e >= FishingDefine_1
+                .BACKPACK_ROW_COUNT || a < 0 || a >= FishingDefine_1.BACKPACK_COL_COUNT || this.v$l.get(this.y$l[e][
+                    a
+                ])
+                ?.SetItemBlockId(t.Data.IncId)
     }
     TO_() {
         var a = this.M$l.PosDataDoublyList.length;
@@ -57,7 +65,8 @@ class DockyardBackpackData {
             for (let a = 0; a < t; a++) {
                 var i = 1 === this.M$l?.PosDataDoublyList[e][a],
                     r = this.y$l[e][a];
-                this.v$l.get(r)?.SetIsQuicklySell(i)
+                this.v$l.get(r)
+                    ?.SetIsQuicklySell(i)
             }
         }
     }
@@ -65,7 +74,8 @@ class DockyardBackpackData {
         for (const a of this.v$l.values()) a.SetIsQuicklySell(!1)
     }
     RefreshQuicklySellOpen(a) {
-        a ? (a = ModelManager_1.ModelManager.DockyardModel.GetQuicklySellId(), this.M$l = new DockyardQuicklySellData_1.DockyardQuicklySellData(a), this.TO_()) : this.bO_()
+        a ? (a = ModelManager_1.ModelManager.DockyardModel.GetQuicklySellId(), this.M$l =
+            new DockyardQuicklySellData_1.DockyardQuicklySellData(a), this.TO_()) : this.bO_()
     }
     GetBackpackDataList() {
         return this.E$l

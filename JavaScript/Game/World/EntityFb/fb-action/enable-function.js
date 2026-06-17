@@ -11,10 +11,12 @@ class EnableFunction {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsEnableFunction(t, n) {
-        return (n || new EnableFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new EnableFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnableFunction(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new EnableFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new EnableFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var n = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class EnableFunction {
         return t.endObject()
     }
     static createEnableFunction(t, n) {
-        return EnableFunction.startEnableFunction(t), EnableFunction.addType(t, n), EnableFunction.endEnableFunction(t)
+        return EnableFunction.startEnableFunction(t), EnableFunction.addType(t, n), EnableFunction
+            .endEnableFunction(t)
     }
 }
 exports.EnableFunction = EnableFunction;

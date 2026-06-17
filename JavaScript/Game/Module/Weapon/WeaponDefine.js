@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.WeaponSkeletalObserverHandles = exports.ResonanceConditionData = exports.LevelUpConditionData = exports.BreachConditionData = exports.ConsumeData = exports.MaterialData = exports.WEAPON_EQUIPTYPE = exports.WEAPON_CURVE_RATION = void 0;
+        value: !0
+    }), exports.WeaponSkeletalObserverHandles = exports.ResonanceConditionData = exports.LevelUpConditionData = exports
+    .BreachConditionData = exports.ConsumeData = exports.MaterialData = exports.WEAPON_EQUIPTYPE = exports
+    .WEAPON_CURVE_RATION = void 0;
 const ConfigManager_1 = require("../../Manager/ConfigManager");
 exports.WEAPON_CURVE_RATION = 1e4, exports.WEAPON_EQUIPTYPE = 0;
 class MaterialData {
@@ -40,7 +42,10 @@ class LevelUpConditionData {
     }
     GetConditionTextList() {
         var t, e = [];
-        return this.HasHighQuality && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextById("WeaponHighQuality"), e.push(t)), this.HasBeStrength && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextById("WeaponHasLevelUp"), e.push(t)), this.HasResonance && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextById("WeaponHasResonance"), e.push(t)), e
+        return this.HasHighQuality && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextById(
+            "WeaponHighQuality"), e.push(t)), this.HasBeStrength && (t = ConfigManager_1.ConfigManager
+            .TextConfig.GetTextById("WeaponHasLevelUp"), e.push(t)), this.HasResonance && (t = ConfigManager_1
+            .ConfigManager.TextConfig.GetTextById("WeaponHasResonance"), e.push(t)), e
     }
 }
 exports.LevelUpConditionData = LevelUpConditionData;

@@ -40,15 +40,23 @@ class QuestReviewDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.PRr = this.OpenParam, this.z$1 = new QuestReviewDetailImageItem(this.PRr), await this.z$1.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await this.Z$1(this.PRr)
+        this.PRr = this.OpenParam, this.z$1 = new QuestReviewDetailImageItem(this.PRr), await this.z$1
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), await this.Z$1(this.PRr)
     }
     async Z$1(e) {
-        this.PRr = e, this.PRr.HasRedDot = !1, await this.z$1.RefreshAsync(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Desc);
+        this.PRr = e, this.PRr.HasRedDot = !1, await this.z$1.RefreshAsync(e), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(6), e.Desc);
         var i = ModelManager_1.ModelManager.QuestReviewModel.GetSuccessorNodeByNodeId(e.Id),
             t = ModelManager_1.ModelManager.QuestReviewModel.IsNodeVisible(i?.Id ?? 0),
             s = ModelManager_1.ModelManager.QuestReviewModel.GetPredecessorNodeByNodeId(e.Id),
             a = ModelManager_1.ModelManager.QuestReviewModel.IsNodeVisible(s?.Id ?? 0);
-        this.GetButton(2).RootUIComp.SetUIActive(void 0 !== s && a), this.GetButton(3).RootUIComp.SetUIActive(void 0 !== i && t), this.GetItem(9).SetUIActive(!!e.Brief), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.Brief), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.TitleId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOpenQuestReviewDetail, e.Id)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(void 0 !== s && a), this.GetButton(3)
+            .RootUIComp.SetUIActive(void 0 !== i && t), this.GetItem(9)
+            .SetUIActive(!!e.Brief), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.Brief), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(8), e.TitleId), EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.OnOpenQuestReviewDetail, e.Id)
     }
 }
 exports.QuestReviewDetailView = QuestReviewDetailView;

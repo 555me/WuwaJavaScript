@@ -18,7 +18,8 @@ class FbMovementPerformConfig {
             var t = this.FbDataInternal.vehicleMontagePlayConfigsLength();
             if (t)
                 for (let e = 0; e < t; ++e) {
-                    var i = this.FbDataInternal.vehicleMontagePlayConfigs(e, new fb_component_1.VehicleMontagePlayConfig);
+                    var i = this.FbDataInternal.vehicleMontagePlayConfigs(e, new fb_component_1
+                        .VehicleMontagePlayConfig);
                     this.h7l.push(FbVehicleMontagePlayConfig_1.FbVehicleMontagePlayConfig.Create(i))
                 }
         }

@@ -18,7 +18,8 @@ class PhoneMsgTipViewC extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.wlf = this.OpenParam, void 0 === this.wlf && Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[PhoneMsgTipViewC] MsgData is undefined")
+        this.wlf = this.OpenParam, void 0 === this.wlf && Log_1.Log.CheckError() && Log_1.Log.Error(
+            "PhoneSystem", 43, "[PhoneMsgTipViewC] MsgData is undefined")
     }
     OnAfterShow() {
         this.j3 = TimerSystem_1.GameplayTimerSystem.Delay(() => {
@@ -32,7 +33,8 @@ class PhoneMsgTipViewC extends UiViewBase_1.UiViewBase {
         this.j3 && (TimerSystem_1.GameplayTimerSystem.Remove(this.j3), this.j3 = void 0)
     }
     OnBeforeDestroy() {
-        this.j3 && (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[PhoneMsgTipViewC] Timer is not released"), this.BTf())
+        this.j3 && (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43,
+            "[PhoneMsgTipViewC] Timer is not released"), this.BTf())
     }
 }
 exports.PhoneMsgTipViewC = PhoneMsgTipViewC;

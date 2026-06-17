@@ -34,10 +34,12 @@ class InstanceDungeonRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
             }, i.get(s)];
             n.push(o)
         }
-        this.eGe.RefreshByData(n), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "InstanceRewardDes", e[0]), this.W1i = e[0]
+        this.eGe.RefreshByData(n), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "InstanceRewardDes", e[
+            0]), this.W1i = e[0]
     }
     SetCurrentItem(e) {
-        this.GetItem(1)?.SetUIActive(this.W1i === e)
+        this.GetItem(1)
+            ?.SetUIActive(this.W1i === e)
     }
 }
 exports.InstanceDungeonRewardItem = InstanceDungeonRewardItem;

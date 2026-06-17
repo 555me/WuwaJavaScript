@@ -8,9 +8,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class ExploreCountryItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.q6e = void 0, this.LPt = void 0, this.OnExtendToggleStateChanged = e => {
-            this.q6e && this.q6e(this, this.Pe, e)
-        }, this.gke = () => !this.LPt || this.LPt()
+        super(...arguments), this.Pe = void 0, this.q6e = void 0, this.LPt = void 0, this
+            .OnExtendToggleStateChanged = e => {
+                this.q6e && this.q6e(this, this.Pe, e)
+            }, this.gke = () => !this.LPt || this.LPt()
     }
     Initialize(e) {
         this.CreateByActorAsync(e.GetOwner())
@@ -27,22 +28,30 @@ class ExploreCountryItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(3).CanExecuteChange.Bind(this.gke)
+        this.GetExtendToggle(3)
+            .CanExecuteChange.Bind(this.gke)
     }
     OnBeforeDestroy() {
-        this.q6e = void 0, this.LPt = void 0, this.GetExtendToggle(3).CanExecuteChange.Unbind()
+        this.q6e = void 0, this.LPt = void 0, this.GetExtendToggle(3)
+            .CanExecuteChange.Unbind()
     }
     Refresh(e) {
         this.Pe = e;
         var i = ModelManager_1.ModelManager.AreaModel.GetAreaCountryId() === e.CountryId,
             t = ModelManager_1.ModelManager.ExploreProgressModel.SelectedCountryId;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.NameId), this.GetSprite(1).SetUIActive(e.IsLock), this.GetItem(2).SetUIActive(!1), this.GetSprite(4).SetUIActive(i), this.SetSelected(t === e.CountryId)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.NameId), this.GetSprite(1)
+            .SetUIActive(e.IsLock), this.GetItem(2)
+            .SetUIActive(!1), this.GetSprite(4)
+            .SetUIActive(i), this.SetSelected(t === e.CountryId)
     }
     SetSelected(e) {
-        e ? this.GetExtendToggle(3).SetToggleState(1, !1) : this.GetExtendToggle(3).SetToggleState(0, !1)
+        e ? this.GetExtendToggle(3)
+            .SetToggleState(1, !1) : this.GetExtendToggle(3)
+            .SetToggleState(0, !1)
     }
     BindCanExecuteChange(e) {
-        this.GetExtendToggle(3).CanExecuteChange.Bind(e)
+        this.GetExtendToggle(3)
+            .CanExecuteChange.Bind(e)
     }
     BindOnSelected(e) {
         this.q6e = e

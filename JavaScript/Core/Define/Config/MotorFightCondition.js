@@ -22,7 +22,8 @@ class MotorFightCondition {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsMotorFightCondition(t, i) {
-        return (i || new MotorFightCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MotorFightCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     conditionid() {
         var t = this.J7.__offset(this.z7, 4);

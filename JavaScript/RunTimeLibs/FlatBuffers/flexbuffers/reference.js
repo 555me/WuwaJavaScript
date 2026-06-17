@@ -28,7 +28,8 @@ function valueForIndexWithKey(index, key, dataView, offset, parentWidth, byteWid
     const _indirect = (0, reference_util_js_1.indirect)(dataView, offset, parentWidth);
     const elementOffset = _indirect + index * byteWidth;
     const packedType = dataView.getUint8(_indirect + length * byteWidth + index);
-    return new Reference(dataView, elementOffset, (0, bit_width_util_js_1.fromByteWidth)(byteWidth), packedType, `${path}/${key}`);
+    return new Reference(dataView, elementOffset, (0, bit_width_util_js_1.fromByteWidth)(byteWidth), packedType,
+        `${path}/${key}`);
 }
 class Reference {
     constructor(dataView, offset, parentWidth, packedType, path) {
@@ -45,16 +46,19 @@ class Reference {
         return this.valueType === value_type_js_1.ValueType.NULL;
     }
     isNumber() {
-        return (0, value_type_util_js_1.isNumber)(this.valueType) || (0, value_type_util_js_1.isIndirectNumber)(this.valueType);
+        return (0, value_type_util_js_1.isNumber)(this.valueType) || (0, value_type_util_js_1.isIndirectNumber)(this
+            .valueType);
     }
     isFloat() {
-        return value_type_js_1.ValueType.FLOAT === this.valueType || value_type_js_1.ValueType.INDIRECT_FLOAT === this.valueType;
+        return value_type_js_1.ValueType.FLOAT === this.valueType || value_type_js_1.ValueType.INDIRECT_FLOAT ===
+            this.valueType;
     }
     isInt() {
         return this.isNumber() && !this.isFloat();
     }
     isString() {
-        return value_type_js_1.ValueType.STRING === this.valueType || value_type_js_1.ValueType.KEY === this.valueType;
+        return value_type_js_1.ValueType.STRING === this.valueType || value_type_js_1.ValueType.KEY === this
+            .valueType;
     }
     isBool() {
         return value_type_js_1.ValueType.BOOL === this.valueType;
@@ -82,10 +86,12 @@ class Reference {
             return (0, reference_util_js_1.readUInt)(this.dataView, this.offset, this.parentWidth);
         }
         if (this.valueType === value_type_js_1.ValueType.INDIRECT_INT) {
-            return (0, reference_util_js_1.readInt)(this.dataView, (0, reference_util_js_1.indirect)(this.dataView, this.offset, this.parentWidth), (0, bit_width_util_js_1.fromByteWidth)(this.byteWidth));
+            return (0, reference_util_js_1.readInt)(this.dataView, (0, reference_util_js_1.indirect)(this.dataView,
+                this.offset, this.parentWidth), (0, bit_width_util_js_1.fromByteWidth)(this.byteWidth));
         }
         if (this.valueType === value_type_js_1.ValueType.INDIRECT_UINT) {
-            return (0, reference_util_js_1.readUInt)(this.dataView, (0, reference_util_js_1.indirect)(this.dataView, this.offset, this.parentWidth), (0, bit_width_util_js_1.fromByteWidth)(this.byteWidth));
+            return (0, reference_util_js_1.readUInt)(this.dataView, (0, reference_util_js_1.indirect)(this.dataView,
+                this.offset, this.parentWidth), (0, bit_width_util_js_1.fromByteWidth)(this.byteWidth));
         }
         return null;
     }
@@ -94,7 +100,9 @@ class Reference {
             return (0, reference_util_js_1.readFloat)(this.dataView, this.offset, this.parentWidth);
         }
         if (this.valueType === value_type_js_1.ValueType.INDIRECT_FLOAT) {
-            return (0, reference_util_js_1.readFloat)(this.dataView, (0, reference_util_js_1.indirect)(this.dataView, this.offset, this.parentWidth), (0, bit_width_util_js_1.fromByteWidth)(this.byteWidth));
+            return (0, reference_util_js_1.readFloat)(this.dataView, (0, reference_util_js_1.indirect)(this
+                .dataView, this.offset, this.parentWidth), (0, bit_width_util_js_1.fromByteWidth)(this
+                .byteWidth));
         }
         return null;
     }
@@ -102,9 +110,11 @@ class Reference {
         return this.floatValue() || this.intValue();
     }
     stringValue() {
-        if (this.valueType === value_type_js_1.ValueType.STRING || this.valueType === value_type_js_1.ValueType.KEY) {
+        if (this.valueType === value_type_js_1.ValueType.STRING || this.valueType === value_type_js_1.ValueType
+            .KEY) {
             const begin = (0, reference_util_js_1.indirect)(this.dataView, this.offset, this.parentWidth);
-            return (0, flexbuffers_util_js_1.fromUTF8Array)(new Uint8Array(this.dataView.buffer, begin, this.length()));
+            return (0, flexbuffers_util_js_1.fromUTF8Array)(new Uint8Array(this.dataView.buffer, begin, this
+            .length()));
         }
         return null;
     }
@@ -131,12 +141,15 @@ class Reference {
                 const _valueType = (0, value_type_util_js_1.fixedTypedVectorElementType)(this.valueType);
                 _packedType = (0, value_type_util_js_1.packedType)(_valueType, bit_width_js_1.BitWidth.WIDTH8);
             }
-            return new Reference(this.dataView, elementOffset, (0, bit_width_util_js_1.fromByteWidth)(this.byteWidth), _packedType, `${this.path}[${key}]`);
+            return new Reference(this.dataView, elementOffset, (0, bit_width_util_js_1.fromByteWidth)(this
+                .byteWidth), _packedType, `${this.path}[${key}]`);
         }
         if (typeof key === 'string') {
-            const index = (0, reference_util_js_1.keyIndex)(key, this.dataView, this.offset, this.parentWidth, this.byteWidth, length);
+            const index = (0, reference_util_js_1.keyIndex)(key, this.dataView, this.offset, this.parentWidth, this
+                .byteWidth, length);
             if (index !== null) {
-                return valueForIndexWithKey(index, key, this.dataView, this.offset, this.parentWidth, this.byteWidth, length, this.path);
+                return valueForIndexWithKey(index, key, this.dataView, this.offset, this.parentWidth, this
+                    .byteWidth, length, this.path);
             }
         }
         throw `Key [${key}] is not applicable on ${this.path} of ${this.valueType}`;
@@ -151,16 +164,20 @@ class Reference {
         } else if (this.valueType === value_type_js_1.ValueType.BLOB ||
             this.valueType === value_type_js_1.ValueType.MAP ||
             (0, value_type_util_js_1.isAVector)(this.valueType)) {
-            this._length = (0, reference_util_js_1.readUInt)(this.dataView, (0, reference_util_js_1.indirect)(this.dataView, this.offset, this.parentWidth) - this.byteWidth, (0, bit_width_util_js_1.fromByteWidth)(this.byteWidth));
+            this._length = (0, reference_util_js_1.readUInt)(this.dataView, (0, reference_util_js_1.indirect)(this
+                .dataView, this.offset, this.parentWidth) - this.byteWidth, (0, bit_width_util_js_1
+                .fromByteWidth)(this.byteWidth));
         } else if (this.valueType === value_type_js_1.ValueType.NULL) {
             this._length = 0;
         } else if (this.valueType === value_type_js_1.ValueType.STRING) {
             const _indirect = (0, reference_util_js_1.indirect)(this.dataView, this.offset, this.parentWidth);
             let sizeByteWidth = this.byteWidth;
-            size = (0, reference_util_js_1.readUInt)(this.dataView, _indirect - sizeByteWidth, (0, bit_width_util_js_1.fromByteWidth)(this.byteWidth));
+            size = (0, reference_util_js_1.readUInt)(this.dataView, _indirect - sizeByteWidth, (0,
+                bit_width_util_js_1.fromByteWidth)(this.byteWidth));
             while (this.dataView.getInt8(_indirect + size) !== 0) {
                 sizeByteWidth <<= 1;
-                size = (0, reference_util_js_1.readUInt)(this.dataView, _indirect - sizeByteWidth, (0, bit_width_util_js_1.fromByteWidth)(this.byteWidth));
+                size = (0, reference_util_js_1.readUInt)(this.dataView, _indirect - sizeByteWidth, (0,
+                    bit_width_util_js_1.fromByteWidth)(this.byteWidth));
             }
             this._length = size;
         } else if (this.valueType === value_type_js_1.ValueType.KEY) {
@@ -180,15 +197,19 @@ class Reference {
         if (this.isVector()) {
             const result = [];
             for (let i = 0; i < length; i++) {
-                result.push(this.get(i).toObject());
+                result.push(this.get(i)
+                    .toObject());
             }
             return result;
         }
         if (this.isMap()) {
             const result = {};
             for (let i = 0; i < length; i++) {
-                const key = (0, reference_util_js_1.keyForIndex)(i, this.dataView, this.offset, this.parentWidth, this.byteWidth);
-                result[key] = valueForIndexWithKey(i, key, this.dataView, this.offset, this.parentWidth, this.byteWidth, length, this.path).toObject();
+                const key = (0, reference_util_js_1.keyForIndex)(i, this.dataView, this.offset, this.parentWidth,
+                    this.byteWidth);
+                result[key] = valueForIndexWithKey(i, key, this.dataView, this.offset, this.parentWidth, this
+                        .byteWidth, length, this.path)
+                    .toObject();
             }
             return result;
         }

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.KurotatoConfig = void 0;
 const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     KSCBasePropertyById_1 = require("../../../Core/Define/ConfigQuery/KSCBasePropertyById"),
-    KurotatoActivityConfigByActivityId_1 = require("../../../Core/Define/ConfigQuery/KurotatoActivityConfigByActivityId"),
+    KurotatoActivityConfigByActivityId_1 = require(
+        "../../../Core/Define/ConfigQuery/KurotatoActivityConfigByActivityId"),
     KurotatoCharacterAll_1 = require("../../../Core/Define/ConfigQuery/KurotatoCharacterAll"),
     KurotatoCharacterByActivityId_1 = require("../../../Core/Define/ConfigQuery/KurotatoCharacterByActivityId"),
     KurotatoCharacterById_1 = require("../../../Core/Define/ConfigQuery/KurotatoCharacterById"),
@@ -12,14 +13,16 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
     KurotatoExpAll_1 = require("../../../Core/Define/ConfigQuery/KurotatoExpAll"),
     KurotatoExpByLevelAndActivityId_1 = require("../../../Core/Define/ConfigQuery/KurotatoExpByLevelAndActivityId"),
     KurotatoFormulaById_1 = require("../../../Core/Define/ConfigQuery/KurotatoFormulaById"),
-    KurotatoHandbookByActivityIdAndType_1 = require("../../../Core/Define/ConfigQuery/KurotatoHandbookByActivityIdAndType"),
+    KurotatoHandbookByActivityIdAndType_1 = require(
+        "../../../Core/Define/ConfigQuery/KurotatoHandbookByActivityIdAndType"),
     KurotatoItemAll_1 = require("../../../Core/Define/ConfigQuery/KurotatoItemAll"),
     KurotatoItemById_1 = require("../../../Core/Define/ConfigQuery/KurotatoItemById"),
     KurotatoLevelAll_1 = require("../../../Core/Define/ConfigQuery/KurotatoLevelAll"),
     KurotatoLevelByDifficulty_1 = require("../../../Core/Define/ConfigQuery/KurotatoLevelByDifficulty"),
     KurotatoLevelById_1 = require("../../../Core/Define/ConfigQuery/KurotatoLevelById"),
     KurotatoLevelBySecondGroup_1 = require("../../../Core/Define/ConfigQuery/KurotatoLevelBySecondGroup"),
-    KurotatoLevelCharacterByCharacterIdAndLevelId_1 = require("../../../Core/Define/ConfigQuery/KurotatoLevelCharacterByCharacterIdAndLevelId"),
+    KurotatoLevelCharacterByCharacterIdAndLevelId_1 = require(
+        "../../../Core/Define/ConfigQuery/KurotatoLevelCharacterByCharacterIdAndLevelId"),
     KurotatoLevelGroupAll_1 = require("../../../Core/Define/ConfigQuery/KurotatoLevelGroupAll"),
     KurotatoLevelGroupByGroupId_1 = require("../../../Core/Define/ConfigQuery/KurotatoLevelGroupByGroupId"),
     KurotatoLevelSecondGroupById_1 = require("../../../Core/Define/ConfigQuery/KurotatoLevelSecondGroupById"),
@@ -75,7 +78,8 @@ class KurotatoConfig extends ConfigBase_1.ConfigBase {
         return KurotatoQualityAll_1.configKurotatoQualityAll.GetConfigList()
     }
     GetMaxQualityByGroupId(e) {
-        return (KurotatoWeaponByGroupId_1.configKurotatoWeaponByGroupId.GetConfigList(e) ?? []).reduce((e, r) => Math.max(e, r.Quality), 0)
+        return (KurotatoWeaponByGroupId_1.configKurotatoWeaponByGroupId.GetConfigList(e) ?? [])
+            .reduce((e, r) => Math.max(e, r.Quality), 0)
     }
     GetHelpIdRoleInfo() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("KurotatoRoleInfoHelpId") ?? 0
@@ -93,13 +97,18 @@ class KurotatoConfig extends ConfigBase_1.ConfigBase {
         return KurotatoFormulaById_1.configKurotatoFormulaById.GetConfig(e)
     }
     GetExpList() {
-        return KurotatoExpAll_1.configKurotatoExpAll.GetConfigList().map(e => e).sort((e, r) => e.LevelExp - r.LevelExp)
+        return KurotatoExpAll_1.configKurotatoExpAll.GetConfigList()
+            .map(e => e)
+            .sort((e, r) => e.LevelExp - r.LevelExp)
     }
     GetExpByLevel(e, r) {
-        return KurotatoExpByLevelAndActivityId_1.configKurotatoExpByLevelAndActivityId.GetConfig(e, r)?.LevelExp ?? 0
+        return KurotatoExpByLevelAndActivityId_1.configKurotatoExpByLevelAndActivityId.GetConfig(e, r)
+            ?.LevelExp ?? 0
     }
     GetMaxLevel(r) {
-        return KurotatoExpAll_1.configKurotatoExpAll.GetConfigList().filter(e => e.ActivityId === r).reduce((e, r) => Math.max(e, r.RoleLevel), 1)
+        return KurotatoExpAll_1.configKurotatoExpAll.GetConfigList()
+            .filter(e => e.ActivityId === r)
+            .reduce((e, r) => Math.max(e, r.RoleLevel), 1)
     }
     GetLevelConfig(e) {
         return KurotatoLevelById_1.configKurotatoLevelById.GetConfig(e)
@@ -154,7 +163,9 @@ class KurotatoConfig extends ConfigBase_1.ConfigBase {
         return KurotatoCharacterByActivityId_1.configKurotatoCharacterByActivityId.GetConfigList(e)
     }
     GetLevelCharacterByRoleIdAndLevelId(e, r) {
-        return KurotatoLevelCharacterByCharacterIdAndLevelId_1.configKurotatoLevelCharacterByCharacterIdAndLevelId.GetConfigList(e, r)?.[0]
+        return KurotatoLevelCharacterByCharacterIdAndLevelId_1
+            .configKurotatoLevelCharacterByCharacterIdAndLevelId.GetConfigList(e, r)
+            ?.[0]
     }
     GetWaveLevelConfigList() {
         return KurotatoWaveLevelAll_1.configKurotatoWaveLevelAll.GetConfigList()
@@ -184,10 +195,12 @@ class KurotatoConfig extends ConfigBase_1.ConfigBase {
         return KurotatoWaveAll_1.configKurotatoWaveAll.GetConfigList() ?? []
     }
     GetWaveByLevelId(r) {
-        return KurotatoWaveAll_1.configKurotatoWaveAll.GetConfigList()?.filter(e => e.Level === r) ?? []
+        return KurotatoWaveAll_1.configKurotatoWaveAll.GetConfigList()
+            ?.filter(e => e.Level === r) ?? []
     }
     GetMonsterByLevelIdAndWaveId(r, t) {
-        return KurotatoWaveAll_1.configKurotatoWaveAll.GetConfigList()?.find(e => e.Level === r && e.Wave === t)
+        return KurotatoWaveAll_1.configKurotatoWaveAll.GetConfigList()
+            ?.find(e => e.Level === r && e.Wave === t)
     }
     GetSpawnById(e) {
         return KurotatoSpawnById_1.configKurotatoSpawnById.GetConfig(e)
@@ -247,11 +260,13 @@ class KurotatoConfig extends ConfigBase_1.ConfigBase {
         return KurotatoScoreAwardById_1.configKurotatoScoreAwardById.GetConfig(e)
     }
     GetKurotatoHandBookListByActivityIdAndType(e, r) {
-        return KurotatoHandbookByActivityIdAndType_1.configKurotatoHandbookByActivityIdAndType.GetConfigList(e, r)
+        return KurotatoHandbookByActivityIdAndType_1.configKurotatoHandbookByActivityIdAndType.GetConfigList(e,
+            r)
     }
     GetMonsterRiskType(e) {
         var e = KurotatoMonsterById_1.configKurotatoMonsterById.GetConfig(e);
-        return (e = e && KurotatoMonsterTypeById_1.configKurotatoMonsterTypeById.GetConfig(e.MonsterType)) ? e.RiskType : 0
+        return (e = e && KurotatoMonsterTypeById_1.configKurotatoMonsterTypeById.GetConfig(e.MonsterType)) ? e
+            .RiskType : 0
     }
 }
 exports.KurotatoConfig = KurotatoConfig;

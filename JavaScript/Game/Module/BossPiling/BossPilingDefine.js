@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.bossPilingTaskStateToRewardText = exports.bossPilingTaskStateToRewardStateResolver = exports.BossPilingScoreTexMap = void 0;
+        value: !0
+    }), exports.bossPilingTaskStateToRewardText = exports.bossPilingTaskStateToRewardStateResolver = exports
+    .BossPilingScoreTexMap = void 0;
 const Protocol_1 = require("../../../Core/Define/Net/Protocol");
 exports.BossPilingScoreTexMap = new Map([
     [1, "SP_BossPilingBossSelectScoreB"],

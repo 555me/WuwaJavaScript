@@ -11,10 +11,13 @@ class ChangeEntityStateBatchDirectly {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeEntityStateBatchDirectly(t, e) {
-        return (e || new ChangeEntityStateBatchDirectly).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeEntityStateBatchDirectly)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeEntityStateBatchDirectly(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeEntityStateBatchDirectly).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new ChangeEntityStateBatchDirectly)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -34,7 +37,9 @@ class ChangeEntityStateBatchDirectly {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     state(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -74,7 +79,10 @@ class ChangeEntityStateBatchDirectly {
         return t.endObject()
     }
     static createChangeEntityStateBatchDirectly(t, e, i, a, s, h) {
-        return ChangeEntityStateBatchDirectly.startChangeEntityStateBatchDirectly(t), ChangeEntityStateBatchDirectly.addType(t, e), ChangeEntityStateBatchDirectly.addEntityId(t, i), ChangeEntityStateBatchDirectly.addEntityIds(t, a), ChangeEntityStateBatchDirectly.addState(t, s), ChangeEntityStateBatchDirectly.addDelayChange(t, h), ChangeEntityStateBatchDirectly.endChangeEntityStateBatchDirectly(t)
+        return ChangeEntityStateBatchDirectly.startChangeEntityStateBatchDirectly(t), ChangeEntityStateBatchDirectly
+            .addType(t, e), ChangeEntityStateBatchDirectly.addEntityId(t, i), ChangeEntityStateBatchDirectly
+            .addEntityIds(t, a), ChangeEntityStateBatchDirectly.addState(t, s), ChangeEntityStateBatchDirectly
+            .addDelayChange(t, h), ChangeEntityStateBatchDirectly.endChangeEntityStateBatchDirectly(t)
     }
 }
 exports.ChangeEntityStateBatchDirectly = ChangeEntityStateBatchDirectly;

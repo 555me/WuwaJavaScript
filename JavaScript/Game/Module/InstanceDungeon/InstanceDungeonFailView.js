@@ -17,9 +17,11 @@ class InstanceDungeonFailView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.NUe = 0, this.$Fe = void 0, this.e3t = void 0, this.zFe = () => {
             this.r1i()
         }, this.n1i = () => {
-            this.o3e(), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestartInstanceDungeon().finally(() => {
-                UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe()
-            })
+            this.o3e(), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController
+                .RestartInstanceDungeon()
+                .finally(() => {
+                    UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe()
+                })
         }
     }
     get Kli() {
@@ -38,27 +40,34 @@ class InstanceDungeonFailView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.NUe = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, UiManager_1.UiManager.IsViewShow("ReviveView") && UiManager_1.UiManager.CloseView("ReviveView"), this.SHe(), this.e3e(), this.e3t = new TrainingView_1.TrainingView, this.e3t.Show(this.GetVerticalLayout(4)), this.SetButtonUiActive(2, !1)
+        this.NUe = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, UiManager_1.UiManager
+            .IsViewShow("ReviveView") && UiManager_1.UiManager.CloseView("ReviveView"), this.SHe(), this.e3e(),
+            this.e3t = new TrainingView_1.TrainingView, this.e3t.Show(this.GetVerticalLayout(4)), this
+            .SetButtonUiActive(2, !1)
     }
     OnBeforeDestroy() {
         this.e3t && this.e3t.Clear(), this.e3t = void 0, this.o3e()
     }
     SHe() {
-        this.GetText(0).ShowTextNew(this.Kli.FailTips)
+        this.GetText(0)
+            .ShowTextNew(this.Kli.FailTips)
     }
     e3e() {
         let e = this.Kli.AutoLeaveTime;
         this.$Fe = TimerSystem_1.GameplayTimerSystem.Loop(() => {
-            e <= 0 ? this.r1i() : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "InstanceDungeonLeftTimeToAutoLeave", e--)
+            e <= 0 ? this.r1i() : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3),
+                "InstanceDungeonLeftTimeToAutoLeave", e--)
         }, CommonDefine_1.MILLIONSECOND_PER_SECOND, e + 1)
     }
     o3e() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.$Fe) && TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.$Fe = void 0
+        TimerSystem_1.GameplayTimerSystem.Has(this.$Fe) && TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe),
+            this.$Fe = void 0
     }
     r1i() {
-        this.o3e(), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon().finally(() => {
-            UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe()
-        })
+        this.o3e(), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon()
+            .finally(() => {
+                UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe()
+            })
     }
 }
 exports.InstanceDungeonFailView = InstanceDungeonFailView;

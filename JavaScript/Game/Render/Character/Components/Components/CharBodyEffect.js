@@ -14,20 +14,39 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     CharRenderBase_1 = require("../../Manager/CharRenderBase");
 class CharBodyEffect extends CharRenderBase_1.CharRenderBase {
     constructor() {
-        super(...arguments), this.Entity = void 0, this.vJ = void 0, this.CastShadow = !0, this.Visible = !0, this.Opacity = 1, this.PendingCastShadow = !0, this.PendingVisible = !0, this.PendingOpacityList = new Array(3), this.EffectHandles = [], this.NeedUpdate = !1, this.gfn = t => {
-            var e = this.EffectHandles.indexOf(t);
-            e < 0 || (this.EffectHandles.splice(e, 1), EffectSystem_1.EffectSystem.RemoveFinishCallback(t, this.gfn))
-        }, this.OnSetActorVisible = (t, e) => {
-            this.Entity && t !== this.Entity.Id || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnSetActorVisible", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", e]), this.ehr(e))
-        }, this.yvi = () => {
-            for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems())
-                if (t.IsControl() && t.EntityHandle?.Entity === this.Entity) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnChangeTeam", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", !0]), void this.ehr(!0);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnChangeTeam", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", !1]), this.ehr(!1)
-        }, this.xie = (t, e) => {
-            t.Entity === this.Entity && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnChangeRole", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", !0])
-        }, this.M9s = () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnGoDownFinish", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", !1]), this.ehr(!1)
-        }
+        super(...arguments), this.Entity = void 0, this.vJ = void 0, this.CastShadow = !0, this.Visible = !0,
+            this.Opacity = 1, this.PendingCastShadow = !0, this.PendingVisible = !0, this.PendingOpacityList =
+            new Array(3), this.EffectHandles = [], this.NeedUpdate = !1, this.gfn = t => {
+                var e = this.EffectHandles.indexOf(t);
+                e < 0 || (this.EffectHandles.splice(e, 1), EffectSystem_1.EffectSystem.RemoveFinishCallback(t,
+                    this.gfn))
+            }, this.OnSetActorVisible = (t, e) => {
+                this.Entity && t !== this.Entity.Id || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25,
+                    "BodyEffect OnSetActorVisible", ["Actor", this.GetRenderingComponent()
+                        ?.GetCachedOwnerName()
+                    ], ["Entity", this.Entity], ["visible", e]), this.ehr(e))
+            }, this.yvi = () => {
+                for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems())
+                    if (t.IsControl() && t.EntityHandle?.Entity === this.Entity) return Log_1.Log
+                    .CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnChangeTeam", ["Actor", this
+                            .GetRenderingComponent()
+                            ?.GetCachedOwnerName()
+                        ], ["Entity", this.Entity], ["visible", !0]), void this.ehr(!0);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnChangeTeam", ["Actor",
+                    this.GetRenderingComponent()
+                    ?.GetCachedOwnerName()
+                ], ["Entity", this.Entity], ["visible", !1]), this.ehr(!1)
+            }, this.xie = (t, e) => {
+                t.Entity === this.Entity && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25,
+                    "BodyEffect OnChangeRole", ["Actor", this.GetRenderingComponent()
+                        ?.GetCachedOwnerName()
+                    ], ["Entity", this.Entity], ["visible", !0])
+            }, this.M9s = () => {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnGoDownFinish", ["Actor",
+                    this.GetRenderingComponent()
+                    ?.GetCachedOwnerName()
+                ], ["Entity", this.Entity], ["visible", !1]), this.ehr(!1)
+            }
     }
     GetStatName() {
         return "CharBodyEffect"
@@ -39,48 +58,82 @@ class CharBodyEffect extends CharRenderBase_1.CharRenderBase {
         super.Awake(t)
     }
     RegisterEffect(t) {
-        0 <= this.EffectHandles.indexOf(t) ? EffectSystem_1.EffectSystem.UpdateBodyEffect(t, this.Opacity, this.Visible, this.CastShadow) : (this.EffectHandles.push(t), 1 === this.Opacity && this.Visible && this.CastShadow || EffectSystem_1.EffectSystem.UpdateBodyEffect(t, this.Opacity, this.Visible, this.CastShadow), EffectSystem_1.EffectSystem.AddFinishCallback(t, this.gfn))
+        0 <= this.EffectHandles.indexOf(t) ? EffectSystem_1.EffectSystem.UpdateBodyEffect(t, this.Opacity, this
+            .Visible, this.CastShadow) : (this.EffectHandles.push(t), 1 === this.Opacity && this.Visible &&
+            this.CastShadow || EffectSystem_1.EffectSystem.UpdateBodyEffect(t, this.Opacity, this.Visible,
+                this.CastShadow), EffectSystem_1.EffectSystem.AddFinishCallback(t, this.gfn))
     }
     UnregisterEffect(t) {
         var e = this.EffectHandles.indexOf(t);
-        e < 0 || (EffectSystem_1.EffectSystem.UpdateBodyEffect(t, 1, !0, !0), this.EffectHandles.splice(e, 1), EffectSystem_1.EffectSystem.RemoveFinishCallback(t, this.gfn))
+        e < 0 || (EffectSystem_1.EffectSystem.UpdateBodyEffect(t, 1, !0, !0), this.EffectHandles.splice(e, 1),
+            EffectSystem_1.EffectSystem.RemoveFinishCallback(t, this.gfn))
     }
     Start() {
         this.Opacity = 1;
         for (let t = 0; t < 3; ++t) this.PendingOpacityList[t] = 1;
-        var t = this.GetRenderingComponent().GetOwner();
-        t instanceof TsBaseCharacter_1.default && t.CharacterActorComponent?.Entity && (this.Entity = t.CharacterActorComponent.Entity, this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), this.vJ ? EventSystem_1.EventSystem.AddWithTarget(this.vJ, EventDefine_1.EEventName.OnSetActorHidden, this.OnSetActorVisible) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect Start 未能找到 EntityHandle", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["EntityId", this.Entity.Id]), 0 !== this.GetRenderingComponent()?.RenderType && 1 !== this.GetRenderingComponent()?.RenderType || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.M9s))), this.OnInitSuccess()
+        var t = this.GetRenderingComponent()
+            .GetOwner();
+        t instanceof TsBaseCharacter_1.default && t.CharacterActorComponent?.Entity && (this.Entity = t
+            .CharacterActorComponent.Entity, this.vJ = ModelManager_1.ModelManager.CreatureModel
+            ?.GetEntityById(this.Entity.Id), this.vJ ? EventSystem_1.EventSystem.AddWithTarget(this.vJ,
+                EventDefine_1.EEventName.OnSetActorHidden, this.OnSetActorVisible) : Log_1.Log
+        .CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect Start 未能找到 EntityHandle", ["Actor", this
+                .GetRenderingComponent()
+                ?.GetCachedOwnerName()
+            ], ["EntityId", this.Entity.Id]), 0 !== this.GetRenderingComponent()
+            ?.RenderType && 1 !== this.GetRenderingComponent()
+            ?.RenderType || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this
+                    .yvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie),
+                EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName
+                    .OnRoleGoDownFinish, this.M9s))), this.OnInitSuccess()
     }
     Update() {
         if (this.NeedUpdate) {
             this.Visible = this.PendingVisible, this.Opacity = 1;
             for (let t = 0; t < 3; ++t) this.Opacity = Math.min(this.Opacity, this.PendingOpacityList[t]);
             this.CastShadow = this.PendingCastShadow;
-            for (const t of this.EffectHandles) EffectSystem_1.EffectSystem.UpdateBodyEffect(t, this.Opacity, this.Visible, this.CastShadow);
-            this.NeedUpdate = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffectUpdate", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Opacity", this.Opacity], ["Visible", this.Visible], ["CastShadow", this.CastShadow])
+            for (const t of this.EffectHandles) EffectSystem_1.EffectSystem.UpdateBodyEffect(t, this.Opacity,
+                this.Visible, this.CastShadow);
+            this.NeedUpdate = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffectUpdate", [
+                "Actor", this.GetRenderingComponent()
+                ?.GetCachedOwnerName()
+            ], ["Opacity", this.Opacity], ["Visible", this.Visible], ["CastShadow", this.CastShadow])
         }
     }
     LateUpdate() {}
     Destroy() {
-        this.vJ && EventSystem_1.EventSystem.RemoveWithTarget(this.vJ, EventDefine_1.EEventName.OnSetActorHidden, this.OnSetActorVisible), !this.Entity || 0 !== this.GetRenderingComponent()?.RenderType && 1 !== this.GetRenderingComponent()?.RenderType || (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.M9s))
+        this.vJ && EventSystem_1.EventSystem.RemoveWithTarget(this.vJ, EventDefine_1.EEventName
+                .OnSetActorHidden, this.OnSetActorVisible), !this.Entity || 0 !== this.GetRenderingComponent()
+            ?.RenderType && 1 !== this.GetRenderingComponent()
+            ?.RenderType || (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this
+                    .yvi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie),
+                EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName
+                    .OnRoleGoDownFinish, this.M9s))
     }
     SetOpacity(t, e = 0) {
-        !this.NeedUpdate && MathUtils_1.MathUtils.IsNearlyEqual(this.PendingOpacityList[e], t) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect SetOpacity", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["opacity", t], ["type", e]), this.PendingOpacityList[e] = t, this.NeedUpdate = !0, TimerSystem_1.TimerSystem.Next(() => {
-            this.Update()
-        }))
+        !this.NeedUpdate && MathUtils_1.MathUtils.IsNearlyEqual(this.PendingOpacityList[e], t) || (Log_1.Log
+            .CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect SetOpacity", ["Actor", this
+                .GetRenderingComponent()
+                ?.GetCachedOwnerName()
+            ], ["Entity", this.Entity], ["opacity", t], ["type", e]), this.PendingOpacityList[e] = t, this
+            .NeedUpdate = !0, TimerSystem_1.TimerSystem.Next(() => {
+                this.Update()
+            }))
     }
     GetOpacityConsiderVisibility() {
         return this.Visible ? this.Opacity : 0
     }
     ehr(t) {
-        !this.NeedUpdate && this.Visible === t || (this.PendingVisible = t, this.NeedUpdate = !0, TimerSystem_1.TimerSystem.Next(() => {
-            this.Update()
-        }))
+        !this.NeedUpdate && this.Visible === t || (this.PendingVisible = t, this.NeedUpdate = !0, TimerSystem_1
+            .TimerSystem.Next(() => {
+                this.Update()
+            }))
     }
     SetCastShadow(t) {
-        !this.NeedUpdate && this.CastShadow === t || (this.PendingCastShadow = t, this.NeedUpdate = !0, TimerSystem_1.TimerSystem.Next(() => {
-            this.Update()
-        }))
+        !this.NeedUpdate && this.CastShadow === t || (this.PendingCastShadow = t, this.NeedUpdate = !0,
+            TimerSystem_1.TimerSystem.Next(() => {
+                this.Update()
+            }))
     }
 }
 exports.CharBodyEffect = CharBodyEffect;

@@ -13,17 +13,20 @@ class PinballSettleResultStrategyBase {
     }
     RestartImmediate() {
         var e = [],
-            t = this.Context.GetOpenParam().LevelId,
+            t = this.Context.GetOpenParam()
+            .LevelId,
             i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballLevelConfigById(t);
         if (i) {
             if (0 === i.TrailRole.length)
-                for (const r of this.Context.GetOpenParam().Roles.keys()) e.push(r);
+                for (const r of this.Context.GetOpenParam()
+                        .Roles.keys()) e.push(r);
             PinballBattleSubController_1.PinballBattleSubController.RequestEnterInst(t, e)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游关卡配置不存在", ["LevelId", t])
     }
     OpenFormationView() {
         var e = {
-            LevelId: this.Context.GetOpenParam().LevelId,
+            LevelId: this.Context.GetOpenParam()
+                .LevelId,
             IfReturnToPinballMainView: !0
         };
         UiManager_1.UiManager.OpenView("PinballFormationView", e)

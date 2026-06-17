@@ -35,9 +35,14 @@ class VillageInfrTaskBottomPanel extends UiPanelBase_1.UiPanelBase {
     }
     RefreshReward() {
         var e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetScoreReward(),
-            e = (this.H3e.RefreshByData(e.map(e => e).sort((e, r) => e.Score - r.Score).map(e => e.Id)), e.reduce((e, r) => e.Score > r.Score ? e : r).Score),
+            e = (this.H3e.RefreshByData(e.map(e => e)
+                    .sort((e, r) => e.Score - r.Score)
+                    .map(e => e.Id)), e.reduce((e, r) => e.Score > r.Score ? e : r)
+                .Score),
             r = ModelManager_1.ModelManager.VillageInfrModel.GetRewardScore();
-        this.GetText(0).SetText(r.toString()), this.GetSprite(4).SetFillAmount(Math.min(r / e, 1))
+        this.GetText(0)
+            .SetText(r.toString()), this.GetSprite(4)
+            .SetFillAmount(Math.min(r / e, 1))
     }
 }
 exports.VillageInfrTaskBottomPanel = VillageInfrTaskBottomPanel;
@@ -53,10 +58,15 @@ class RewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.qsi.Initialize(this.GetItem(2).GetOwner()), this.qsi.BindOnCanExecuteChange(() => !1), this.qsi.BindOnExtendToggleClicked(e => {
+        this.qsi.Initialize(this.GetItem(2)
+            .GetOwner()), this.qsi.BindOnCanExecuteChange(() => !1), this.qsi.BindOnExtendToggleClicked(
+        e => {
             var r = ConfigManager_1.ConfigManager.VillageInfrConfig.GetScoreRewardById(this.xe),
                 r = ModelManager_1.ModelManager.VillageInfrModel.GetRewardScore() >= r.Score;
-            !ModelManager_1.ModelManager.VillageInfrModel.IsScoreRewardReceived(this.xe) && r ? VillageInfrController_1.VillageInfrController.RequestInfrV2ScoreReward() : (r = e.Data, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r[0].ItemId))
+            !ModelManager_1.ModelManager.VillageInfrModel.IsScoreRewardReceived(this.xe) && r ?
+                VillageInfrController_1.VillageInfrController.RequestInfrV2ScoreReward() : (r = e.Data,
+                    ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r[0].ItemId)
+                    )
         })
     }
     Refresh(e, r, t) {
@@ -66,14 +76,15 @@ class RewardItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = ModelManager_1.ModelManager.VillageInfrModel.GetRewardScore() >= e.Score,
             o = ModelManager_1.ModelManager.VillageInfrModel.IsScoreRewardReceived(this.xe);
         this.qsi.Apply({
-            Type: 4,
-            Data: a,
-            ItemConfigId: a[0].ItemId,
-            IsReceivedVisible: o,
-            IsRedDotVisible: i && !o,
-            IsReceivableVisible: i && !o,
-            BottomText: a[1].toString()
-        }), this.GetText(1).SetText(e.Score.toString())
+                Type: 4,
+                Data: a,
+                ItemConfigId: a[0].ItemId,
+                IsReceivedVisible: o,
+                IsRedDotVisible: i && !o,
+                IsReceivableVisible: i && !o,
+                BottomText: a[1].toString()
+            }), this.GetText(1)
+            .SetText(e.Score.toString())
     }
 }
 //# sourceMappingURL=VillageInfrTaskBottomPanel.js.map

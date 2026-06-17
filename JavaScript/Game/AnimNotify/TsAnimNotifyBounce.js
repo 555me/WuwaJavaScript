@@ -13,7 +13,9 @@ class TsAnimNotifyBounce extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(s, e) {
         var t, r, s = s.GetOwner();
-        return s instanceof TsBaseCharacter_1.default && (t = (s = s.CharacterActorComponent?.Entity)?.GetComponent(31), s = s?.GetComponent(37), t) && s && (r = this.MotionCurve?.ToAssetPathName() ?? "", t.StartBounceFromAns(this.Time, this.Height, r), s.StartCatapult()), !0
+        return s instanceof TsBaseCharacter_1.default && (t = (s = s.CharacterActorComponent?.Entity)
+            ?.GetComponent(31), s = s?.GetComponent(37), t) && s && (r = this.MotionCurve
+        ?.ToAssetPathName() ?? "", t.StartBounceFromAns(this.Time, this.Height, r), s.StartCatapult()), !0
     }
     GetNotifyName() {
         return "弹射运动"

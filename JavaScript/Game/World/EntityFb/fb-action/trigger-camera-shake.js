@@ -12,10 +12,12 @@ class TriggerCameraShake {
         return this.bb_pos = e, this.bb = a, this
     }
     static getRootAsTriggerCameraShake(e, a) {
-        return (a || new TriggerCameraShake).__init(e.readInt32(e.position()) + e.position(), e)
+        return (a || new TriggerCameraShake)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsTriggerCameraShake(e, a) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new TriggerCameraShake).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new TriggerCameraShake)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     cameraShakeConfigType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class TriggerCameraShake {
         return e.endObject()
     }
     static createTriggerCameraShake(e, a, r, i) {
-        return TriggerCameraShake.startTriggerCameraShake(e), TriggerCameraShake.addCameraShakeConfigType(e, a), TriggerCameraShake.addCameraShakeConfig(e, r), TriggerCameraShake.addCameraShakeBp(e, i), TriggerCameraShake.endTriggerCameraShake(e)
+        return TriggerCameraShake.startTriggerCameraShake(e), TriggerCameraShake.addCameraShakeConfigType(e, a),
+            TriggerCameraShake.addCameraShakeConfig(e, r), TriggerCameraShake.addCameraShakeBp(e, i),
+            TriggerCameraShake.endTriggerCameraShake(e)
     }
 }
 exports.TriggerCameraShake = TriggerCameraShake;

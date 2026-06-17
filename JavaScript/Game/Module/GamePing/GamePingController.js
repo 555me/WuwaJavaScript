@@ -29,24 +29,30 @@ class GamePingController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe)
     }
     static OnAddOpenViewCheckFunction() {
-        UiManager_1.UiManager.AddOpenViewCheckFunction("PingView", GamePingController.iVe, "GamePingController.CanOpenView")
+        UiManager_1.UiManager.AddOpenViewCheckFunction("PingView", GamePingController.iVe,
+            "GamePingController.CanOpenView")
     }
     static gTo() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-        return 0 === e || !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) || 1 !== e.WorldDungeonSubType && 54 !== e.InstSubType
+        return 0 === e || !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) || 1 !== e
+            .WorldDungeonSubType && 54 !== e.InstSubType
     }
     static P3e() {
-        GamePingController.qKt = TimerSystem_1.GameplayTimerSystem.Forever(GamePingController.GKt, REFRESH_PING_INTERVAL_MS)
+        GamePingController.qKt = TimerSystem_1.GameplayTimerSystem.Forever(GamePingController.GKt,
+            REFRESH_PING_INTERVAL_MS)
     }
     static R6t() {
-        void 0 !== GamePingController.qKt && (TimerSystem_1.GameplayTimerSystem.Remove(GamePingController.qKt), GamePingController.qKt = void 0)
+        void 0 !== GamePingController.qKt && (TimerSystem_1.GameplayTimerSystem.Remove(GamePingController.qKt),
+            GamePingController.qKt = void 0)
     }
 }
-exports.GamePingController = GamePingController, (_a = GamePingController).qKt = void 0, GamePingController.iVe = e => !!_a.gTo(), GamePingController.FWe = () => {
-    CloudGameManager_1.CloudGameManager.IsCloudGame || UiManager_1.UiManager.OpenView("PingView")
-}, GamePingController.GKt = () => {
-    var e = Math.ceil(NetInfo_1.NetInfo.RttMs),
-        e = Math.min(e, MAX_PING_MS);
-    e = Math.max(e, MIN_PING_MS), ModelManager_1.ModelManager.GamePingModel.CurrentPing = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCheckGamePing, e)
-};
+exports.GamePingController = GamePingController, (_a = GamePingController)
+    .qKt = void 0, GamePingController.iVe = e => !!_a.gTo(), GamePingController.FWe = () => {
+        CloudGameManager_1.CloudGameManager.IsCloudGame || UiManager_1.UiManager.OpenView("PingView")
+    }, GamePingController.GKt = () => {
+        var e = Math.ceil(NetInfo_1.NetInfo.RttMs),
+            e = Math.min(e, MAX_PING_MS);
+        e = Math.max(e, MIN_PING_MS), ModelManager_1.ModelManager.GamePingModel.CurrentPing = e, EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.OnCheckGamePing, e)
+    };
 //# sourceMappingURL=GamePingController.js.map

@@ -18,10 +18,14 @@ class InputSystemComponent {
         }, this.SetNormalAction()
     }
     ReceiveBeginPlay() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnBlockCharacterAction, this.YMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetSystemAction, this.JMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetNormalAction, this.zMe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnBlockCharacterAction, this.YMe), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.ResetSystemAction, this.JMe), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.ResetNormalAction, this.zMe)
     }
     ReceiveEndPlay() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnBlockCharacterAction, this.YMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ResetSystemAction, this.JMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ResetNormalAction, this.zMe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnBlockCharacterAction, this.YMe), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.ResetSystemAction, this.JMe), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.ResetNormalAction, this.zMe)
     }
     SetInputActionList(e, t) {
         var n = new Set,
@@ -31,10 +35,12 @@ class InputSystemComponent {
     SetCurrentSystemAction() {
         var e = new Set;
         for (const t of this.$Me.values()) SetUtility_1.SetUtility.AddToSet(e, t);
-        this.XMe = new InputFilter_1.InputFilter(e, InputFilterManager_1.InputFilterManager.CharacterActions, void 0, InputFilterManager_1.InputFilterManager.CharacterAxes)
+        this.XMe = new InputFilter_1.InputFilter(e, InputFilterManager_1.InputFilterManager.CharacterActions,
+            void 0, InputFilterManager_1.InputFilterManager.CharacterAxes)
     }
     SetNormalAction() {
-        this.XMe = new InputFilter_1.InputFilter(InputFilterManager_1.InputFilterManager.CharacterSystemActions.keys(), void 0, void 0, void 0)
+        this.XMe = new InputFilter_1.InputFilter(InputFilterManager_1.InputFilterManager.CharacterSystemActions
+            .keys(), void 0, void 0, void 0)
     }
     GetPriority() {
         return 1
@@ -44,10 +50,12 @@ class InputSystemComponent {
     }
     HandlePressEvent(e, t) {
         var n = InputFilterManager_1.InputFilterManager.CharacterSystemActions.get(e);
-        n ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HotKeyInput, n) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ViewHotKeyInputPress, e)
+        n ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HotKeyInput, n) : EventSystem_1.EventSystem
+            .Emit(EventDefine_1.EEventName.ViewHotKeyInputPress, e)
     }
     HandleReleaseEvent(e, t) {
-        InputFilterManager_1.InputFilterManager.CharacterSystemActions.get(e) || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ViewHotKeyInputRelease, e)
+        InputFilterManager_1.InputFilterManager.CharacterSystemActions.get(e) || EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.ViewHotKeyInputRelease, e)
     }
     HandleHoldEvent(e, t) {}
     HandleInputAxis(e, t) {}

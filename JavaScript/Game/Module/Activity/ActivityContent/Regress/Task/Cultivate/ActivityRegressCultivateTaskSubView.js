@@ -11,7 +11,8 @@ const UE = require("ue"),
 class ActivityRegressRoleCultivateSubView extends ActivityRegressTaskSubViewBase_1.ActivityRegressTaskSubViewBase {
     constructor() {
         super(...arguments), this.vVt = void 0, this.I2i = () => {
-            return new ActivityRegressCultivateTaskSubViewLoopItem_1.ActivityRegressCultivateTaskSubViewLoopItem
+            return new ActivityRegressCultivateTaskSubViewLoopItem_1
+                .ActivityRegressCultivateTaskSubViewLoopItem
         }
     }
     OnRegisterComponent() {
@@ -22,7 +23,8 @@ class ActivityRegressRoleCultivateSubView extends ActivityRegressTaskSubViewBase
         ]
     }
     OnStart() {
-        this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.I2i)
+        this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2)
+            .GetOwner(), this.I2i)
     }
     OnBeforeShow() {
         this.Og()
@@ -32,8 +34,10 @@ class ActivityRegressRoleCultivateSubView extends ActivityRegressTaskSubViewBase
     }
     Og() {
         var e = ModelManager_1.ModelManager.ActivityRegressModel.GetRegressCultivateLoopSvDataList(),
-            t = (this.vVt.RefreshByData(e, !1, void 0, !0), ModelManager_1.ModelManager.ActivityRegressModel.CalculateRegressCultivateReachTaskCount(e));
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PrefabTextItem_4217661232_Text", t + "/" + e.length)
+            t = (this.vVt.RefreshByData(e, !1, void 0, !0), ModelManager_1.ModelManager.ActivityRegressModel
+                .CalculateRegressCultivateReachTaskCount(e));
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PrefabTextItem_4217661232_Text", t + "/" + e
+            .length)
     }
     OnBeforeDestroy() {
         this.vVt?.ClearGridProxies()

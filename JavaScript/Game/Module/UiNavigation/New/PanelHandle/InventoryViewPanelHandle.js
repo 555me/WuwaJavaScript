@@ -13,7 +13,8 @@ class InventoryViewPanelHandle extends SpecialPanelHandleBase_1.SpecialPanelHand
     rBo() {
         let e = "";
         for (const t of this.DefaultNavigationListener)
-            if ("InventoryItemGridToggle" === t.GetNavigationComponent().GetType()) {
+            if ("InventoryItemGridToggle" === t.GetNavigationComponent()
+                .GetType()) {
                 e = t.GroupName;
                 break
             } return this.GetNavigationGroup(e)
@@ -22,7 +23,8 @@ class InventoryViewPanelHandle extends SpecialPanelHandleBase_1.SpecialPanelHand
         this.oBo = r;
         var n = this.rBo();
         if (n)
-            for (let e = 0, t = n.ListenerList.length; e < t; ++e) n.ListenerList[e].GetBehaviorComponent().bToggleOnSelect = !r
+            for (let e = 0, t = n.ListenerList.length; e < t; ++e) n.ListenerList[e].GetBehaviorComponent()
+                .bToggleOnSelect = !r
     }
 }
 exports.InventoryViewPanelHandle = InventoryViewPanelHandle;

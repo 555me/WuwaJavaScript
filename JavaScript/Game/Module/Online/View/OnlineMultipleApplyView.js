@@ -12,10 +12,12 @@ const UE = require("ue"),
     OnlineMultipleApplyItem_1 = require("./OnlineMultipleApplyItem");
 class OnlineMultipleApplyView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.bNi = void 0, this.oOi = () => new OnlineMultipleApplyItem_1.OnlineMultipleApplyItem, this.rOi = () => {
-            var e = ModelManager_1.ModelManager.OnlineModel.GetCurrentApplyList();
-            e.length <= 0 && UiManager_1.UiManager.CloseView("OnlineMultipleApplyView"), this.bNi.ReloadData(e)
-        }
+        super(...arguments), this.bNi = void 0, this.oOi = () => new OnlineMultipleApplyItem_1
+            .OnlineMultipleApplyItem, this.rOi = () => {
+                var e = ModelManager_1.ModelManager.OnlineModel.GetCurrentApplyList();
+                e.length <= 0 && UiManager_1.UiManager.CloseView("OnlineMultipleApplyView"), this.bNi
+                    .ReloadData(e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,18 +37,22 @@ class OnlineMultipleApplyView extends UiTickViewBase_1.UiTickViewBase {
     OnTick(e) {
         if (!(this.bNi.Iei < 0)) {
             var i = this.bNi.GetDisplayGridNum();
-            for (let e = this.bNi.Iei; e < i; e++) this.bNi.UnsafeGetGridProxy(e)?.UpdateCountDownProgressBar()
+            for (let e = this.bNi.Iei; e < i; e++) this.bNi.UnsafeGetGridProxy(e)
+                ?.UpdateCountDownProgressBar()
         }
     }
     OnBeforeDestroy() {
-        this.bNi && this.bNi.ClearGridProxies(), 0 < ModelManager_1.ModelManager.OnlineModel.GetCurrentApplyList().length && UiManager_1.UiManager.OpenView("OnlineApplyView"), this.bNi = void 0
+        this.bNi && this.bNi.ClearGridProxies(), 0 < ModelManager_1.ModelManager.OnlineModel
+            .GetCurrentApplyList()
+            .length && UiManager_1.UiManager.OpenView("OnlineApplyView"), this.bNi = void 0
     }
     RefreshLoopScrollView() {
         this.bNi.ReloadData(ModelManager_1.ModelManager.OnlineModel.GetCurrentApplyList())
     }
     nOi() {
         var e = this.GetLoopScrollViewComponent(0),
-            i = this.GetItem(1).GetOwner();
+            i = this.GetItem(1)
+            .GetOwner();
         this.bNi = new LoopScrollView_1.LoopScrollView(e, i, this.oOi), this.RefreshLoopScrollView()
     }
 }

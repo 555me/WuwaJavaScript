@@ -11,10 +11,12 @@ class CommonTipGeneralFloatingTip {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCommonTipGeneralFloatingTip(i, t) {
-        return (t || new CommonTipGeneralFloatingTip).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CommonTipGeneralFloatingTip)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCommonTipGeneralFloatingTip(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CommonTipGeneralFloatingTip).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CommonTipGeneralFloatingTip)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class CommonTipGeneralFloatingTip {
         return i.endObject()
     }
     static createCommonTipGeneralFloatingTip(i, t, e) {
-        return CommonTipGeneralFloatingTip.startCommonTipGeneralFloatingTip(i), CommonTipGeneralFloatingTip.addType(i, t), CommonTipGeneralFloatingTip.addTidMainText(i, e), CommonTipGeneralFloatingTip.endCommonTipGeneralFloatingTip(i)
+        return CommonTipGeneralFloatingTip.startCommonTipGeneralFloatingTip(i), CommonTipGeneralFloatingTip.addType(
+                i, t), CommonTipGeneralFloatingTip.addTidMainText(i, e), CommonTipGeneralFloatingTip
+            .endCommonTipGeneralFloatingTip(i)
     }
 }
 exports.CommonTipGeneralFloatingTip = CommonTipGeneralFloatingTip;

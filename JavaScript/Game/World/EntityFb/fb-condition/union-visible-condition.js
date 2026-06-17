@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionVisibleCondition = exports.unionToUnionVisibleCondition = exports.UnionVisibleCondition = void 0;
+        value: !0
+    }), exports.unionListToUnionVisibleCondition = exports.unionToUnionVisibleCondition = exports
+    .UnionVisibleCondition = void 0;
 const clock_js_1 = require("../fb-condition/clock.js"),
     compare_var_js_1 = require("../fb-condition/compare-var.js"),
     pre_child_quest_js_1 = require("../fb-condition/pre-child-quest.js"),
@@ -50,7 +51,11 @@ function unionListToUnionVisibleCondition(e, r, i) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.Clock = 1] = "Clock", e[e.CompareVar = 2] = "CompareVar", e[e.PreChildQuest = 3] = "PreChildQuest", e[e.PreQuest = 4] = "PreQuest", e[e.TimePeriod = 5] = "TimePeriod", e[e.Weather = 6] = "Weather"
-}(UnionVisibleCondition = exports.UnionVisibleCondition || (exports.UnionVisibleCondition = {})), exports.unionToUnionVisibleCondition = unionToUnionVisibleCondition, exports.unionListToUnionVisibleCondition = unionListToUnionVisibleCondition;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.Clock = 1] = "Clock", e[e.CompareVar = 2] = "CompareVar", e[e.PreChildQuest = 3] =
+        "PreChildQuest", e[e.PreQuest = 4] = "PreQuest", e[e.TimePeriod = 5] = "TimePeriod", e[e.Weather = 6] =
+        "Weather"
+}(UnionVisibleCondition = exports.UnionVisibleCondition || (exports.UnionVisibleCondition = {})), exports
+    .unionToUnionVisibleCondition = unionToUnionVisibleCondition, exports.unionListToUnionVisibleCondition =
+    unionListToUnionVisibleCondition;
 //# sourceMappingURL=union-visible-condition.js.map

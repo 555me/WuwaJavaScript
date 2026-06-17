@@ -21,12 +21,15 @@ class ActivityNewPlayerSupportStartupView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnBeforeShow() {
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController.ActivityData;
-        SplashScreenController_1.SplashScreenController.FinishCurTask(6), e.RecordActivityFirstShow(), e.AlreadyStartView = !0
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController
+            .ActivityData;
+        SplashScreenController_1.SplashScreenController.FinishCurTask(6), e.RecordActivityFirstShow(), e
+            .AlreadyStartView = !0
     }
     iJf() {
         this.CloseMe();
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController.ActivityData.Id;
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController
+            .ActivityData.Id;
         0 !== e && ActivityController_1.ActivityController.OpenActivityById(e)
     }
 }

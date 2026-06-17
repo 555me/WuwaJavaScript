@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCollectAnimalPartsConfig = void 0;
 class FbCollectAnimalPartsConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.A8h = !1, this.x8h = void 0, this.R8h = !1, this.w8h = void 0, this.P8h = !1, this.U8h = 0
+        this.FbDataInternal = t, this.A8h = !1, this.x8h = void 0, this.R8h = !1, this.w8h = void 0, this.P8h = !1,
+            this.U8h = 0
     }
     static Create(t) {
         if (t) return new FbCollectAnimalPartsConfig(t)

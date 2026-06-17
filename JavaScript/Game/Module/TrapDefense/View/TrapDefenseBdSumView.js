@@ -17,32 +17,43 @@ const UE = require("ue"),
     TrapDefenseBdSumBuffListItem_1 = require("./TrapDefenseBdSumBuffListItem");
 class TrapDefenseBdSumView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.PopupCaption = void 0, this.TabComponent = void 0, this.ScrollBd = void 0, this.ScrollBdBuff = void 0, this.PanelBdDesc = void 0, this.PanelBdBuffDesc = void 0, this.ViewModel = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBdSum, this.TabDataList = void 0, this.OnBtnHelp = () => {
-            var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdBdSum();
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
-        }, this.OnBtnClose = () => {
-            this.CloseMe()
-        }, this.CreateTabItem = () => new ShipTowerTeamTabItem_1.ShipTowerTeamTabItem, this.OnClickTabItem = e => {
-            switch (this.TabDataList[e].TabType) {
-                case 0:
-                    this.ShowBdProgress();
-                    break;
-                case 1:
-                    this.ShowBdBuffSum()
-            }
-        }, this.CreateItemBdScrollItem = () => {
-            var e = new TrapDefenseBdSumBdItem_1.TrapDefenseBdSumBdItem;
-            return e.ClickCallBack = this.OnClickScrollBdItem, e
-        }, this.OnClickScrollBdItem = e => {
-            this.ViewModel.SetSelectBdData(e), this.PanelBdDesc.UpdateData(e)
-        }, this.CreateItemBdBuffScrollItem = () => {
-            var e = new TrapDefenseBdSumBuffListItem_1.TrapDefenseBdSumBuffListItem;
-            return e.OnSelectBdBuffItemCallBack = this.OnSelectScrollBdBuffItem, e.OnIsShowBdBuffLockStateCallback = this.OnIsShowBdBuffLockState, e.OnIsNewTagStateCallback = this.IsBdBuffNewTagState, e.OnGetBdBuffConfig = this.OnGetBdBuffConfig, e
-        }, this.OnSelectScrollBdBuffItem = (e, t) => {
-            this.ViewModel.SetSelectBdBuffData(e), this.PanelBdBuffDesc.UpdateDataShowMode(e), this.ViewModel.IsShowBuffLockState(e) && this.PanelBdBuffDesc.UpdateBuffLockShowState(), this.ViewModel.Model.RougeModeData.CheckBdBuffUnlockRedDotState(e) && t.UpdateBuffInfo()
-        }, this.o8u = (e, t) => {
-            t.SetIsShowStrengthen(e), this.PanelBdBuffDesc.UpdateDataShowMode(t), this.ViewModel.IsShowBuffLockState(t) && this.PanelBdBuffDesc.UpdateBuffLockShowState()
-        }, this.OnIsShowBdBuffLockState = e => !this.ViewModel.IsInstance && !e.IsUnlock, this.IsBdBuffNewTagState = e => this.ViewModel.Model.RougeModeData.GetBdBuffNewTagState(e), this.OnGetBdBuffConfig = e => this.ViewModel.IsInstance ? e.BdBuffConfig : e.GetStrengthenBeforeConfig()
+        super(...arguments), this.PopupCaption = void 0, this.TabComponent = void 0, this.ScrollBd = void 0,
+            this.ScrollBdBuff = void 0, this.PanelBdDesc = void 0, this.PanelBdBuffDesc = void 0, this
+            .ViewModel = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBdSum, this.TabDataList = void 0,
+            this.OnBtnHelp = () => {
+                var e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetHelpIdBdSum();
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
+            }, this.OnBtnClose = () => {
+                this.CloseMe()
+            }, this.CreateTabItem = () => new ShipTowerTeamTabItem_1.ShipTowerTeamTabItem, this.OnClickTabItem =
+            e => {
+                switch (this.TabDataList[e].TabType) {
+                    case 0:
+                        this.ShowBdProgress();
+                        break;
+                    case 1:
+                        this.ShowBdBuffSum()
+                }
+            }, this.CreateItemBdScrollItem = () => {
+                var e = new TrapDefenseBdSumBdItem_1.TrapDefenseBdSumBdItem;
+                return e.ClickCallBack = this.OnClickScrollBdItem, e
+            }, this.OnClickScrollBdItem = e => {
+                this.ViewModel.SetSelectBdData(e), this.PanelBdDesc.UpdateData(e)
+            }, this.CreateItemBdBuffScrollItem = () => {
+                var e = new TrapDefenseBdSumBuffListItem_1.TrapDefenseBdSumBuffListItem;
+                return e.OnSelectBdBuffItemCallBack = this.OnSelectScrollBdBuffItem, e
+                    .OnIsShowBdBuffLockStateCallback = this.OnIsShowBdBuffLockState, e.OnIsNewTagStateCallback =
+                    this.IsBdBuffNewTagState, e.OnGetBdBuffConfig = this.OnGetBdBuffConfig, e
+            }, this.OnSelectScrollBdBuffItem = (e, t) => {
+                this.ViewModel.SetSelectBdBuffData(e), this.PanelBdBuffDesc.UpdateDataShowMode(e), this
+                    .ViewModel.IsShowBuffLockState(e) && this.PanelBdBuffDesc.UpdateBuffLockShowState(), this
+                    .ViewModel.Model.RougeModeData.CheckBdBuffUnlockRedDotState(e) && t.UpdateBuffInfo()
+            }, this.o8u = (e, t) => {
+                t.SetIsShowStrengthen(e), this.PanelBdBuffDesc.UpdateDataShowMode(t), this.ViewModel
+                    .IsShowBuffLockState(t) && this.PanelBdBuffDesc.UpdateBuffLockShowState()
+            }, this.OnIsShowBdBuffLockState = e => !this.ViewModel.IsInstance && !e.IsUnlock, this
+            .IsBdBuffNewTagState = e => this.ViewModel.Model.RougeModeData.GetBdBuffNewTagState(e), this
+            .OnGetBdBuffConfig = e => this.ViewModel.IsInstance ? e.BdBuffConfig : e.GetStrengthenBeforeConfig()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -62,14 +73,25 @@ class TrapDefenseBdSumView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(2)), this.PopupCaption.SetCloseCallBack(this.OnBtnClose), this.PopupCaption.SetHelpBtnActive(!0), this.PopupCaption.SetHelpCallBack(this.OnBtnHelp), this.TabComponent = new TabComponent_1.TabComponent(this.GetItem(3), this.CreateTabItem, this.OnClickTabItem, void 0), this.TabDataList = this.ViewModel.GetTabList(), await this.TabComponent.RefreshTabItemByLengthAsync(this.TabDataList.length);
+        await super.OnBeforeStartAsync(), this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this
+                .GetItem(2)), this.PopupCaption.SetCloseCallBack(this.OnBtnClose), this.PopupCaption
+            .SetHelpBtnActive(!0), this.PopupCaption.SetHelpCallBack(this.OnBtnHelp), this.TabComponent =
+            new TabComponent_1.TabComponent(this.GetItem(3), this.CreateTabItem, this.OnClickTabItem, void 0),
+            this.TabDataList = this.ViewModel.GetTabList(), await this.TabComponent.RefreshTabItemByLengthAsync(
+                this.TabDataList.length);
         var e = this.GetScrollViewWithScrollbar(5),
-            t = this.GetItem(6).GetOwner(),
-            e = (this.ScrollBd = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.CreateItemBdScrollItem, t, !0), this.GetScrollViewWithScrollbar(8)),
-            t = this.GetItem(9).GetOwner(),
-            e = (this.ScrollBdBuff = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.CreateItemBdBuffScrollItem, t, !0), this.GetItem(11)),
-            t = (this.PanelBdDesc = new TrapDefenseBdSumBdDescPanel_1.TrapDefenseBdSumBdDescPanel, await this.PanelBdDesc.Init(e), this.GetItem(10));
-        this.PanelBdBuffDesc = new TrapDefenseBdSumBuffDescPanel_1.TrapDefenseBdSumBuffDescPanel, await this.PanelBdBuffDesc.Init(t), this.PanelBdBuffDesc.SwitchStrengthenCallback = this.o8u
+            t = this.GetItem(6)
+            .GetOwner(),
+            e = (this.ScrollBd = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.CreateItemBdScrollItem,
+                t, !0), this.GetScrollViewWithScrollbar(8)),
+            t = this.GetItem(9)
+            .GetOwner(),
+            e = (this.ScrollBdBuff = new GenericScrollViewNew_1.GenericScrollViewNew(e, this
+                .CreateItemBdBuffScrollItem, t, !0), this.GetItem(11)),
+            t = (this.PanelBdDesc = new TrapDefenseBdSumBdDescPanel_1.TrapDefenseBdSumBdDescPanel, await this
+                .PanelBdDesc.Init(e), this.GetItem(10));
+        this.PanelBdBuffDesc = new TrapDefenseBdSumBuffDescPanel_1.TrapDefenseBdSumBuffDescPanel, await this
+            .PanelBdBuffDesc.Init(t), this.PanelBdBuffDesc.SwitchStrengthenCallback = this.o8u
     }
     OnStart() {
         this.InitTab()
@@ -104,18 +126,23 @@ class TrapDefenseBdSumView extends UiViewBase_1.UiViewBase {
         const e = this.ScrollBdBuff.GetSelectedIndex();
         var t = this.ViewModel.GetBdListForBuffSum();
         this.ScrollBdBuff.RefreshByData(t, () => {
-            this.ScrollBdBuff.SelectGridProxy(Math.max(e, 0))
-        }, !0), this.PanelBdDesc.SetActive(!1), this.PanelBdBuffDesc.SetActive(0 < t.length), this.SetEmptyInfoVisible(t.length <= 0)
+                this.ScrollBdBuff.SelectGridProxy(Math.max(e, 0))
+            }, !0), this.PanelBdDesc.SetActive(!1), this.PanelBdBuffDesc.SetActive(0 < t.length), this
+            .SetEmptyInfoVisible(t.length <= 0)
     }
     SetEmptyInfoVisible(e) {
-        this.GetItem(12)?.SetUIActive(e)
+        this.GetItem(12)
+            ?.SetUIActive(e)
     }
     SetTabItemContentShow(e) {
-        for (const t of [4, 7]) this.GetItem(t)?.SetUIActive(e === t)
+        for (const t of [4, 7]) this.GetItem(t)
+            ?.SetUIActive(e === t)
     }
     InitTab() {
         var e, t;
-        for ([e, t] of this.TabComponent.GetTabItemMap()) t.UpdateName(this.TabDataList[e].TabNameKey), 1 !== this.TabDataList[e].TabType || this.ViewModel.IsInstance ? t.UpdateRedDotVisible(!1) : t.BindRedDot("TrapDefenseBdBuffNewUnlock");
+        for ([e, t] of this.TabComponent.GetTabItemMap()) t.UpdateName(this.TabDataList[e].TabNameKey), 1 !==
+            this.TabDataList[e].TabType || this.ViewModel.IsInstance ? t.UpdateRedDotVisible(!1) : t.BindRedDot(
+                "TrapDefenseBdBuffNewUnlock");
         this.TabComponent.SelectToggleByIndex(this.GetJumpTabIndex(), !0)
     }
     GetJumpTabIndex() {

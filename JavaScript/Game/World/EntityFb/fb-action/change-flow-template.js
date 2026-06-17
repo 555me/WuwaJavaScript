@@ -13,18 +13,22 @@ class ChangeFlowTemplate {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeFlowTemplate(t, e) {
-        return (e || new ChangeFlowTemplate).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeFlowTemplate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeFlowTemplate(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeFlowTemplate).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeFlowTemplate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     templateMode(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (t || new flow_template_mode_js_1.FlowTemplateMode).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new flow_template_mode_js_1.FlowTemplateMode)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     targetPos(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new pos_a_js_1.PosA).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new pos_a_js_1.PosA)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     actorIdArray(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -36,7 +40,9 @@ class ChangeFlowTemplate {
     }
     actorIdArrayArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     talkerIds(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -48,7 +54,9 @@ class ChangeFlowTemplate {
     }
     talkerIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startChangeFlowTemplate(t) {
         t.startObject(4)

@@ -4,12 +4,18 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MotorFightRoleItem = void 0;
 const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract"),
-    numberList = ["/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity31/MotorcycleBattle/SelectRole/SP_SelectRoleNum01.SP_SelectRoleNum01", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity31/MotorcycleBattle/SelectRole/SP_SelectRoleNum02.SP_SelectRoleNum02", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity31/MotorcycleBattle/SelectRole/SP_SelectRoleNum03.SP_SelectRoleNum03", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity31/MotorcycleBattle/SelectRole/SP_SelectRoleNum04.SP_SelectRoleNum04"];
+    numberList = [
+        "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity31/MotorcycleBattle/SelectRole/SP_SelectRoleNum01.SP_SelectRoleNum01",
+        "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity31/MotorcycleBattle/SelectRole/SP_SelectRoleNum02.SP_SelectRoleNum02",
+        "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity31/MotorcycleBattle/SelectRole/SP_SelectRoleNum03.SP_SelectRoleNum03",
+        "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity31/MotorcycleBattle/SelectRole/SP_SelectRoleNum04.SP_SelectRoleNum04"
+    ];
 class MotorFightRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.RecommendRoleIds = [], this.OnToggleClickCallback = t => {}, this.IsSelected = t => !1, this.N8e = () => {
-            this.OnToggleClickCallback(this.Pe)
-        }
+        super(...arguments), this.Pe = void 0, this.RecommendRoleIds = [], this.OnToggleClickCallback = t => {},
+            this.IsSelected = t => !1, this.N8e = () => {
+                this.OnToggleClickCallback(this.Pe)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,28 +35,42 @@ class MotorFightRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, i) {
-        this.Pe = t, this.GetItem(1)?.SetUIActive(!t.IsUnLock), this.GetItem(2)?.SetUIActive(!t.IsUnLock), this.GetTexture(7)?.SetUIActive(!t.IsUnLock), this.GetItem(3)?.SetUIActive(t.IsUnLock), this.GetItem(4)?.SetUIActive(t.IsUnLock);
+        this.Pe = t, this.GetItem(1)
+            ?.SetUIActive(!t.IsUnLock), this.GetItem(2)
+            ?.SetUIActive(!t.IsUnLock), this.GetTexture(7)
+            ?.SetUIActive(!t.IsUnLock), this.GetItem(3)
+            ?.SetUIActive(t.IsUnLock), this.GetItem(4)
+            ?.SetUIActive(t.IsUnLock);
         var s = t.IsUnLock ? "ffffffff" : "2e403c7f";
-        this.GetTexture(5)?.SetColor(UE.Color.FromHex(s)), this.SetTextureByPath(t.RoleTexture, this.GetTexture(5)), this.GetSprite(6)?.SetUIActive(this.IsSelected(t.Id));
+        this.GetTexture(5)
+            ?.SetColor(UE.Color.FromHex(s)), this.SetTextureByPath(t.RoleTexture, this.GetTexture(5)), this
+            .GetSprite(6)
+            ?.SetUIActive(this.IsSelected(t.Id));
         let o = !1;
         for (const c of this.RecommendRoleIds)
             if (c === t.Id) {
                 o = !0;
                 break
-            } this.GetSprite(8)?.SetUIActive(o), this.SetSpriteByPath(numberList[i], this.GetSprite(9), !1), this.GetItem(10)?.SetUIActive(t.HasRedDot)
+            } this.GetSprite(8)
+            ?.SetUIActive(o), this.SetSpriteByPath(numberList[i], this.GetSprite(9), !1), this.GetItem(10)
+            ?.SetUIActive(t.HasRedDot)
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(t)
+        this.GetExtendToggle(0)
+            .SetToggleState(t)
     }
     OnSelected(t) {
-        this.Pe.ReadRedDot(), this.GetItem(10)?.SetUIActive(!1);
+        this.Pe.ReadRedDot(), this.GetItem(10)
+            ?.SetUIActive(!1);
         var e = this.Pe.IsUnLock ? "ffffffff" : "2e403cff";
-        this.GetTexture(5)?.SetColor(UE.Color.FromHex(e)), this.SetToggleState(!0)
+        this.GetTexture(5)
+            ?.SetColor(UE.Color.FromHex(e)), this.SetToggleState(!0)
     }
     OnDeselected(t) {
         var e = this.Pe.IsUnLock ? "ffffffff" : "2e403c7f";
-        this.GetTexture(5)?.SetColor(UE.Color.FromHex(e)), this.SetToggleState(!1)
+        this.GetTexture(5)
+            ?.SetColor(UE.Color.FromHex(e)), this.SetToggleState(!1)
     }
     GetKey(t, e) {
         return t.Id

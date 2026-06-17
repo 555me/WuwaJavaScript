@@ -5,11 +5,14 @@ Object.defineProperty(exports, "__esModule", {
 const ModelManager_1 = require("../../Manager/ModelManager");
 class SceneTeamItem {
     constructor() {
-        this.jpo = !1, this.zZa = !1, this.Opo = 0, this.j8 = 0, this.Mne = 0, this.Wpo = 0, this.Kpo = void 0, this.Qpo = !1
+        this.jpo = !1, this.zZa = !1, this.Opo = 0, this.j8 = 0, this.Mne = 0, this.Wpo = 0, this.Kpo = void 0, this
+            .Qpo = !1
     }
     static Create(t, e, r, s) {
         var i = new SceneTeamItem;
-        return i.Opo = t, i.jpo = e === ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), i.j8 = e, i.Mne = r, i.Wpo = s, i.UpdateEntityHandle(), (i.Kpo?.Entity?.GetComponent(0))?.IsAutoRole() && (i.zZa = !0), i
+        return i.Opo = t, i.jpo = e === ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), i.j8 = e, i.Mne =
+            r, i.Wpo = s, i.UpdateEntityHandle(), (i.Kpo?.Entity?.GetComponent(0))
+            ?.IsAutoRole() && (i.zZa = !0), i
     }
     Reset() {
         this.Wpo = 0, this.Kpo = void 0
@@ -28,7 +31,8 @@ class SceneTeamItem {
     }
     IsControl() {
         var t;
-        return this.jpo ? !(!(t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || !this.EntityHandle) && t.Id === this.EntityHandle.Id : this.Qpo
+        return this.jpo ? !(!(t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || !this
+            .EntityHandle) && t.Id === this.EntityHandle.Id : this.Qpo
     }
     get GetConfigId() {
         return this.Mne
@@ -53,7 +57,9 @@ class SceneTeamItem {
     }
     CanGoBattle() {
         var t, e = this.EntityHandle?.Entity;
-        return e ? e.GetComponent(0)?.GetRemoveState() ? 5 : !(t = e.GetComponent(17)) || t.IsDead() ? 4 : (t = e.CheckGetComponent(221)).HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
+        return e ? e.GetComponent(0)
+            ?.GetRemoveState() ? 5 : !(t = e.GetComponent(17)) || t.IsDead() ? 4 : (t = e.CheckGetComponent(221))
+            .HasTag(-2100129479) && !t.HasTag(781722537) ? 2 : 0 : 1
     }
     CanControl(t = !1) {
         var e = this.EntityHandle?.Entity;

@@ -12,10 +12,12 @@ class BuffProducerComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBuffProducerComponent(t, e) {
-        return (e || new BuffProducerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BuffProducerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBuffProducerComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BuffProducerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BuffProducerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class BuffProducerComponent {
         return t.endObject()
     }
     static createBuffProducerComponent(t, e, o, r, u) {
-        return BuffProducerComponent.startBuffProducerComponent(t), BuffProducerComponent.addDisabled(t, e), BuffProducerComponent.addAddBuffModeType(t, o), BuffProducerComponent.addAddBuffMode(t, r), BuffProducerComponent.addBuffId(t, u), BuffProducerComponent.endBuffProducerComponent(t)
+        return BuffProducerComponent.startBuffProducerComponent(t), BuffProducerComponent.addDisabled(t, e),
+            BuffProducerComponent.addAddBuffModeType(t, o), BuffProducerComponent.addAddBuffMode(t, r),
+            BuffProducerComponent.addBuffId(t, u), BuffProducerComponent.endBuffProducerComponent(t)
     }
 }
 exports.BuffProducerComponent = BuffProducerComponent;

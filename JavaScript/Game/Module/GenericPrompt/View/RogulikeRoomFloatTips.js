@@ -13,10 +13,18 @@ class RoguelikeRoomFloatTips extends GenericPromptFloatTipsBase_1.GenericPromptF
     }
     SetMainText() {
         var e;
-        ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.MainText, "RoguelikeRoomFloatTips_Normal", ModelManager_1.ModelManager.WeeklyRogueModel.CurrentLayer, ModelManager_1.ModelManager.WeeklyRogueModel.MaxLayer), LguiUtil_1.LguiUtil.SetLocalTextNew(this.ExtraText, "RoguelikeRoomFloatTips_NormalDesc")) : (e = ModelManager_1.ModelManager.RoguelikeModel.CurRoomType === Protocol_1.Aki.Protocol.d8s.Proto_Normal, this.MainText.SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.MainText, "RoguelikeRoomFloatTips_Normal", ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, ModelManager_1.ModelManager.RoguelikeModel.TotalRoomCount))
+        ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() ? (LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.MainText, "RoguelikeRoomFloatTips_Normal", ModelManager_1.ModelManager
+                .WeeklyRogueModel.CurrentLayer, ModelManager_1.ModelManager.WeeklyRogueModel.MaxLayer),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.ExtraText, "RoguelikeRoomFloatTips_NormalDesc")) : (e =
+            ModelManager_1.ModelManager.RoguelikeModel.CurRoomType === Protocol_1.Aki.Protocol.d8s
+            .Proto_Normal, this.MainText.SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .MainText, "RoguelikeRoomFloatTips_Normal", ModelManager_1.ModelManager.RoguelikeModel
+                .CurRoomCount, ModelManager_1.ModelManager.RoguelikeModel.TotalRoomCount))
     }
     SetExtraText() {
-        switch (this.GetSprite(2).SetUIActive(!1), ModelManager_1.ModelManager.RoguelikeModel.CurRoomType) {
+        switch (this.GetSprite(2)
+            .SetUIActive(!1), ModelManager_1.ModelManager.RoguelikeModel.CurRoomType) {
             case Protocol_1.Aki.Protocol.d8s.Proto_Normal:
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.ExtraText, "RoguelikeRoomFloatTips_NormalDesc");
                 break;

@@ -36,7 +36,8 @@ class InputCallback {
         this.Xmr(), this.qzd(), this.Kmr = !1
     }
     Add(t) {
-        (this.Kmr ? this.Wmr : this.fIo).push(t)
+        (this.Kmr ? this.Wmr : this.fIo)
+        .push(t)
     }
     Xmr() {
         if (!(this.Wmr.length <= 0)) {
@@ -65,7 +66,8 @@ class InputCallback {
 }
 class InputDistributeHandle {
     constructor(t, i) {
-        this.$mr = "", this.B7 = void 0, this.jkl = void 0, this.$mr = t, this.B7 = new InputCallback(i), this.jkl = new InputCallback(i)
+        this.$mr = "", this.B7 = void 0, this.jkl = void 0, this.$mr = t, this.B7 = new InputCallback(i), this.jkl =
+            new InputCallback(i)
     }
     Reset() {
         this.B7.Clear(), this.B7 = void 0, this.jkl.Clear(), this.jkl = void 0

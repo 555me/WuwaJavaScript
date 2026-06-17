@@ -29,63 +29,81 @@ const UE = require("ue"),
     FlySkinTabViewModel_1 = require("./FlySkinTabViewModel");
 class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.L9m = void 0, this.Nkc = void 0, this.GridLayout = void 0, this.ObtainLayout = void 0, this.ucc = void 0, this.c3c = void 0, this.u3c = void 0, this.d3c = void 0, this.A11 = 0, this.P11 = !1, this.x01 = void 0, this.U01 = !1, this.GliderObserver = void 0, this.D01 = () => {
-            this.Tt1()
-        }, this.CanTabToggleChange = () => {
-            var i;
-            return !!Info_1.Info.IsInGamepad() || (i = CommonParamById_1.configCommonParamById.GetIntConfig("panel_interval_time"), 0 === this.A11) || Time_1.Time.Now - this.A11 >= i
-        }, this.Hkc = i => {
-            1 === i && (this.ChangeSelectedTab(0), this.A11 = Time_1.Time.Now)
-        }, this.$kc = i => {
-            1 === i && (this.ChangeSelectedTab(1), this.A11 = Time_1.Time.Now)
-        }, this.Wkc = i => {
-            this.UpdateUiShowState(1 === i, !0)
-        }, this.Qkc = i => {
-            this.UpdateIsApplyToAll(1 === i), this.RefreshConfirmBtnState()
-        }, this.W2e = () => {
-            var i = new FlySkinGridItem_1.FlySkinGridItem;
-            return i.BindOnExtendToggleStateChanged(this.gGc), i.BindOnCanExecuteChange(this.CGc), i
-        }, this.gGc = i => {
-            i = i.Data.SkinId, i = this.Nkc.GetGridIndexBySkinId(i);
-            void 0 !== i && this.SelectGridByIndex(i)
-        }, this.CGc = i => {
-            i = i.SkinId;
-            return this.Nkc.SelectedFlySkinId !== i
-        }, this.qil = () => new FlySkinObtainItem_1.FlySkinObtainItem, this.pGc = () => {
-            var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(294);
-            ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
-        }, this.tWt = () => {
-            var i = this.Nkc;
-            const t = i.SelectedFlySkinId,
-                e = i.SelectedFlySkinType;
-            var s = i.RoleDataId;
-            i.IsApplyToAll ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(293)).FunctionMap.set(2, () => {
-                0 === t ? ControllerHolder_1.ControllerHolder.FlySkinController.FlySkinAllUnLoadRequest(e) : ControllerHolder_1.ControllerHolder.FlySkinController.FlySkinWearAllRoleRequest(t), this.UpdateIsApplyToAll(!1), this.RefreshConfirmBtnState()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : 0 === t ? (i = ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipFlySkinId(s, e), ControllerHolder_1.ControllerHolder.FlySkinController.FlySkinUnLoadRequest(s, i)) : ControllerHolder_1.ControllerHolder.FlySkinController.FlySkinWearRequest(s, t)
-        }, this.Ykc = (i, t, e, s) => {
-            var n = this.Nkc;
-            t === n.SelectedFlySkinType && i === n.RoleDataId && (void 0 !== (t = n.GetGridIndexBySkinId(e)) && this.GridLayout.GetLayoutItemByIndex(t)?.RefreshEquipState(), void 0 !== (i = n.GetGridIndexBySkinId(s))) && this.GridLayout.GetLayoutItemByIndex(i)?.RefreshEquipState()
-        }, this.vGc = (i, t) => {
-            this.k01()
-        }, this.yGc = (i, t) => {
-            this.k01()
-        }, this.SGc = i => {
-            this.k01()
-        }, this.f3c = i => {
-            this.k01()
-        }, this.mmo = i => {
-            i.HandleName === this.x01 && (this.x01 = void 0, this.U01 || (this.U01 = !0, this.TryLoadModel()))
-        }, this.fTu = i => {
-            if (2 === i) {
-                const t = this.Nkc;
-                this.x11(), this.GridLayout.RefreshByData(t.GetGridDataList(), () => {
-                    this.GridLayout.SelectGridProxy(t.GetSelectedGridIndex(), !1)
-                }), this.OnGridSelected()
-            } else 1 === i && (i = this.GetTabItem(this.Nkc.GetSelectedTab()), this.d3c?.SetItemToggleState(0, !1), (this.d3c = i).SetItemToggleState(1, !1))
-        }
+        super(...arguments), this.L9m = void 0, this.Nkc = void 0, this.GridLayout = void 0, this.ObtainLayout =
+            void 0, this.ucc = void 0, this.c3c = void 0, this.u3c = void 0, this.d3c = void 0, this.A11 = 0,
+            this.P11 = !1, this.x01 = void 0, this.U01 = !1, this.GliderObserver = void 0, this.D01 = () => {
+                this.Tt1()
+            }, this.CanTabToggleChange = () => {
+                var i;
+                return !!Info_1.Info.IsInGamepad() || (i = CommonParamById_1.configCommonParamById.GetIntConfig(
+                    "panel_interval_time"), 0 === this.A11) || Time_1.Time.Now - this.A11 >= i
+            }, this.Hkc = i => {
+                1 === i && (this.ChangeSelectedTab(0), this.A11 = Time_1.Time.Now)
+            }, this.$kc = i => {
+                1 === i && (this.ChangeSelectedTab(1), this.A11 = Time_1.Time.Now)
+            }, this.Wkc = i => {
+                this.UpdateUiShowState(1 === i, !0)
+            }, this.Qkc = i => {
+                this.UpdateIsApplyToAll(1 === i), this.RefreshConfirmBtnState()
+            }, this.W2e = () => {
+                var i = new FlySkinGridItem_1.FlySkinGridItem;
+                return i.BindOnExtendToggleStateChanged(this.gGc), i.BindOnCanExecuteChange(this.CGc), i
+            }, this.gGc = i => {
+                i = i.Data.SkinId, i = this.Nkc.GetGridIndexBySkinId(i);
+                void 0 !== i && this.SelectGridByIndex(i)
+            }, this.CGc = i => {
+                i = i.SkinId;
+                return this.Nkc.SelectedFlySkinId !== i
+            }, this.qil = () => new FlySkinObtainItem_1.FlySkinObtainItem, this.pGc = () => {
+                var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(294);
+                ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
+            }, this.tWt = () => {
+                var i = this.Nkc;
+                const t = i.SelectedFlySkinId,
+                    e = i.SelectedFlySkinType;
+                var s = i.RoleDataId;
+                i.IsApplyToAll ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(293))
+                        .FunctionMap.set(2, () => {
+                            0 === t ? ControllerHolder_1.ControllerHolder.FlySkinController
+                                .FlySkinAllUnLoadRequest(e) : ControllerHolder_1.ControllerHolder
+                                .FlySkinController.FlySkinWearAllRoleRequest(t), this.UpdateIsApplyToAll(!
+                                1), this.RefreshConfirmBtnState()
+                        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) :
+                    0 === t ? (i = ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipFlySkinId(s, e),
+                        ControllerHolder_1.ControllerHolder.FlySkinController.FlySkinUnLoadRequest(s, i)) :
+                    ControllerHolder_1.ControllerHolder.FlySkinController.FlySkinWearRequest(s, t)
+            }, this.Ykc = (i, t, e, s) => {
+                var n = this.Nkc;
+                t === n.SelectedFlySkinType && i === n.RoleDataId && (void 0 !== (t = n.GetGridIndexBySkinId(
+                        e)) && this.GridLayout.GetLayoutItemByIndex(t)
+                        ?.RefreshEquipState(), void 0 !== (i = n.GetGridIndexBySkinId(s))) && this.GridLayout
+                    .GetLayoutItemByIndex(i)
+                    ?.RefreshEquipState()
+            }, this.vGc = (i, t) => {
+                this.k01()
+            }, this.yGc = (i, t) => {
+                this.k01()
+            }, this.SGc = i => {
+                this.k01()
+            }, this.f3c = i => {
+                this.k01()
+            }, this.mmo = i => {
+                i.HandleName === this.x01 && (this.x01 = void 0, this.U01 || (this.U01 = !0, this
+                .TryLoadModel()))
+            }, this.fTu = i => {
+                if (2 === i) {
+                    const t = this.Nkc;
+                    this.x11(), this.GridLayout.RefreshByData(t.GetGridDataList(), () => {
+                        this.GridLayout.SelectGridProxy(t.GetSelectedGridIndex(), !1)
+                    }), this.OnGridSelected()
+                } else 1 === i && (i = this.GetTabItem(this.Nkc.GetSelectedTab()), this.d3c?.SetItemToggleState(
+                        0, !1), (this.d3c = i)
+                    .SetItemToggleState(1, !1))
+            }
     }
     OnRegisterComponent() {
-        this.L9m = this.ExtraParams, this.Nkc = new FlySkinTabViewModel_1.FlySkinTabViewModel, this.Nkc.Init(this.L9m.ViewData), this.ComponentRegisterInfos = [
+        this.L9m = this.ExtraParams, this.Nkc = new FlySkinTabViewModel_1.FlySkinTabViewModel, this.Nkc.Init(
+            this.L9m.ViewData), this.ComponentRegisterInfos = [
             [0, UE.UIItem],
             [1, UE.UILayoutBase],
             [2, UE.UIItem],
@@ -106,10 +124,25 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ucc = new ButtonItem_1.ButtonItem, this.c3c = new FlySkinChildTabItem_1.FlySkinChildTabItem, this.u3c = new FlySkinChildTabItem_1.FlySkinChildTabItem, await Promise.all([this.ucc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.c3c.CreateThenShowByActorAsync(this.GetItem(12).GetOwner()), this.u3c.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())]), this.ucc.SetFunction(this.tWt), this.c3c.Update(1), this.u3c.Update(0)
+        this.ucc = new ButtonItem_1.ButtonItem, this.c3c = new FlySkinChildTabItem_1.FlySkinChildTabItem, this
+            .u3c = new FlySkinChildTabItem_1.FlySkinChildTabItem, await Promise.all([this.ucc
+                .CreateThenShowByActorAsync(this.GetItem(4)
+                    .GetOwner()), this.c3c.CreateThenShowByActorAsync(this.GetItem(12)
+                    .GetOwner()), this.u3c.CreateThenShowByActorAsync(this.GetItem(13)
+                    .GetOwner())
+            ]), this.ucc.SetFunction(this.tWt), this.c3c.Update(1), this.u3c.Update(0)
     }
     OnStart() {
-        this.c3c.SetItemToggleState(0, !1), this.u3c.SetItemToggleState(0, !1), this.d3c = void 0, this.Nkc.ResetSelectedTab(), this.c3c.AddItemToggleStateChange(this.Hkc), this.u3c.AddItemToggleStateChange(this.$kc), this.c3c.SetCanItemToggleStateChange(this.CanTabToggleChange), this.u3c.SetCanItemToggleStateChange(this.CanTabToggleChange), this.GetExtendToggle(3).OnStateChange.Add(this.Wkc), this.GetExtendToggle(10).OnStateChange.Add(this.Qkc), this.GridLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.W2e, this.GetItem(2).GetOwner()), this.ObtainLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(5), this.qil, this.GetItem(6).GetOwner()), this.Nkc.Bind(this.fTu)
+        this.c3c.SetItemToggleState(0, !1), this.u3c.SetItemToggleState(0, !1), this.d3c = void 0, this.Nkc
+            .ResetSelectedTab(), this.c3c.AddItemToggleStateChange(this.Hkc), this.u3c.AddItemToggleStateChange(
+                this.$kc), this.c3c.SetCanItemToggleStateChange(this.CanTabToggleChange), this.u3c
+            .SetCanItemToggleStateChange(this.CanTabToggleChange), this.GetExtendToggle(3)
+            .OnStateChange.Add(this.Wkc), this.GetExtendToggle(10)
+            .OnStateChange.Add(this.Qkc), this.GridLayout = new GenericLayout_1.GenericLayout(this
+                .GetLayoutBase(1), this.W2e, this.GetItem(2)
+                .GetOwner()), this.ObtainLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(5), this
+                .qil, this.GetItem(6)
+                .GetOwner()), this.Nkc.Bind(this.fTu)
     }
     OnBeforeDestroy() {
         this.Nkc.UnBind(this.fTu), this.Xkc()
@@ -117,7 +150,8 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     OnBeforeShow() {
         this.Kkc(), this.A11 = 0, this.U01 = !1, this.L9m.SetModelState(2);
         var i = this.Nkc.SelectedFlySkinId,
-            i = -1 === i ? ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipParaglidingSkinId(this.Nkc.RoleDataId) : i,
+            i = -1 === i ? ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipParaglidingSkinId(this.Nkc
+                .RoleDataId) : i,
             t = this.Nkc.GetSelectedTab() ?? 0;
         this.UpdateView({
             Tab: t,
@@ -131,7 +165,9 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     }
     B01() {
         var i, t = this.GliderObserver?.Model;
-        t && (UiModelUtil_1.UiModelUtil.SetVisible(t, !1), 2 === (t?.CheckGetComponent(0))?.GetModelLoadState()) && (i = this.Nkc.SelectedFlySkinType, i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinSpawnEffectId(i), UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(t, i))
+        t && (UiModelUtil_1.UiModelUtil.SetVisible(t, !1), 2 === (t?.CheckGetComponent(0))
+            ?.GetModelLoadState()) && (i = this.Nkc.SelectedFlySkinType, i = ConfigManager_1.ConfigManager
+            .SkinConfig.GetFlySkinSpawnEffectId(i), UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(t, i))
     }
     OnBeforeHide() {
         this.Tt1()
@@ -140,21 +176,36 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
         this.x01 = void 0, this.U01 = !1, this.P11 = !1, this.B01(), this.L9m.EndCameraInput()
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleFlySkinChange, this.Ykc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlySkinEquipResponse, this.vGc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlySkinUnLoadResponse, this.yGc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlySkinEquipToAllRoleResponse, this.SGc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlySkinAllUnLoadResponse, this.f3c), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this.mmo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkinRootViewDestroy, this.D01)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleFlySkinChange, this.Ykc), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnFlySkinEquipResponse, this.vGc), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnFlySkinUnLoadResponse, this.yGc), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnFlySkinEquipToAllRoleResponse, this.SGc), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnFlySkinAllUnLoadResponse, this.f3c), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this.mmo),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkinRootViewDestroy, this.D01)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleFlySkinChange, this.Ykc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlySkinEquipResponse, this.vGc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlySkinUnLoadResponse, this.yGc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlySkinEquipToAllRoleResponse, this.SGc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlySkinAllUnLoadResponse, this.f3c), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this.mmo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkinRootViewDestroy, this.D01)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleFlySkinChange, this.Ykc), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnFlySkinEquipResponse, this.vGc), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnFlySkinUnLoadResponse, this.yGc), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnFlySkinEquipToAllRoleResponse, this.SGc),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlySkinAllUnLoadResponse, this.f3c),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this
+                .mmo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkinRootViewDestroy, this
+                .D01)
     }
     Kkc() {
         UiSceneManager_1.UiSceneManager.InitGliderSkeletalHandle();
         var i = UiSceneManager_1.UiSceneManager.GetGliderSkeletalHandle();
-        i.Model.CheckGetComponent(1).SetTransformByTag(FlySkinDefine_1.DEFAULT_FLY_SKIN_CASE), this.GliderObserver = i
+        i.Model.CheckGetComponent(1)
+            .SetTransformByTag(FlySkinDefine_1.DEFAULT_FLY_SKIN_CASE), this.GliderObserver = i
     }
     Xkc() {
         UiSceneManager_1.UiSceneManager.DestroyGliderSkeletalHandle(), this.GliderObserver = void 0
     }
     UpdateView(i) {
-        this.UpdateIsApplyToAll(i.IsApplyToAll), this.UpdateUiShowState(i.UiShowState, !1), this.SelectTab(i.Tab, i.SelectedSkinId)
+        this.UpdateIsApplyToAll(i.IsApplyToAll), this.UpdateUiShowState(i.UiShowState, !1), this.SelectTab(i
+            .Tab, i.SelectedSkinId)
     }
     SelectTab(i, t) {
         var e = this.Nkc,
@@ -168,7 +219,10 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
         var i = this.Nkc,
             t = i.SelectedGridData,
             e = t?.GetIsLock() ?? !0;
-        this.ObtainLayout.SetActive(e), e && this.ObtainLayout.RefreshByData(i.GetWayDataList), this.RefreshConfirmBtnState(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.GetName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t.GetTypeDescription()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.GetDescription()), this.TryLoadModel()
+        this.ObtainLayout.SetActive(e), e && this.ObtainLayout.RefreshByData(i.GetWayDataList), this
+            .RefreshConfirmBtnState(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.GetName()),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t.GetTypeDescription()), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(9), t.GetDescription()), this.TryLoadModel()
     }
     TryLoadModel() {
         var i = this.Nkc,
@@ -189,7 +243,12 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
                 l.SetTransformByTag(i.ModelCase);
                 a.LoadModelByModelId(n.GetModelId(), !0, () => {
                     var i, t, e = this.GliderObserver?.Model;
-                    e && (UiModelUtil_1.UiModelUtil.SetVisible(e, !0), (i = a?.GetLoadedResource(r)) || Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "[FlySkin] 飞行皮肤待机动画预加载失败"), e.CheckGetComponent(10).PlayAnimation(i, !0), i = e.CheckGetComponent(5), (t = a.GetLoadedResource(o)) && i?.AddRenderingMaterialByData(t), UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(e, "GliderEffect"))
+                    e && (UiModelUtil_1.UiModelUtil.SetVisible(e, !0), (i = a?.GetLoadedResource(r)) ||
+                        Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43,
+                            "[FlySkin] 飞行皮肤待机动画预加载失败"), e.CheckGetComponent(10)
+                        .PlayAnimation(i, !0), i = e.CheckGetComponent(5), (t = a.GetLoadedResource(
+                            o)) && i?.AddRenderingMaterialByData(t), UiModelUtil_1.UiModelUtil
+                        .PlayEffectOnRoot(e, "GliderEffect"))
                 }, h)
             } else {
                 UiModelUtil_1.UiModelUtil.SetVisible(t, !1);
@@ -200,28 +259,40 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     UpdateUiShowState(i, t) {
         this.Nkc.SetUiShowState(i);
         var e = i ? 1 : 0;
-        this.GetExtendToggle(3).SetToggleState(e, !1), this.GetItem(0)?.SetUIActive(i), this.L9m.SetCaptionItemActive(i), this.L9m.NotifyGamePadKeyTipRefresh(), this.L9m.SetCameraInputCanInput(!i), i && t && this.x11()
+        this.GetExtendToggle(3)
+            .SetToggleState(e, !1), this.GetItem(0)
+            ?.SetUIActive(i), this.L9m.SetCaptionItemActive(i), this.L9m.NotifyGamePadKeyTipRefresh(), this.L9m
+            .SetCameraInputCanInput(!i), i && t && this.x11()
     }
     UpdateIsApplyToAll(i) {
         this.Nkc.SetIsApplyToAll(i);
         i = i ? 1 : 0;
-        this.GetExtendToggle(10)?.SetToggleState(i, !1)
+        this.GetExtendToggle(10)
+            ?.SetToggleState(i, !1)
     }
     RefreshConfirmBtnState() {
         var i, t, e = this.Nkc,
             s = e.SelectedGridData?.GetIsLock() ?? !0;
-        this.GetItem(14)?.SetUIActive(!s), s || (s = e.SelectedFlySkinId, i = e.SelectedFlySkinType, t = e.RoleDataId, e = !!e.IsApplyToAll || !ModelManager_1.ModelManager.FlySkinModel.CheckRoleEquipFlySkin(t, s, i), this.ucc.SetEnableClick(e), t = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinEquipBtnTextId(i, e), this.ucc.SetLocalTextNew(t))
+        this.GetItem(14)
+            ?.SetUIActive(!s), s || (s = e.SelectedFlySkinId, i = e.SelectedFlySkinType, t = e.RoleDataId, e = !
+                !e.IsApplyToAll || !ModelManager_1.ModelManager.FlySkinModel.CheckRoleEquipFlySkin(t, s, i),
+                this.ucc.SetEnableClick(e), t = ConfigManager_1.ConfigManager.SkinConfig
+                .GetFlySkinEquipBtnTextId(i, e), this.ucc.SetLocalTextNew(t))
     }
     x11() {
         var i;
-        this.P11 && (i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinModelCameraId(this.Nkc.SelectedFlySkinType), this.x01 = i, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "10010"))
+        this.P11 && (i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinModelCameraId(this.Nkc
+                .SelectedFlySkinType), this.x01 = i, UiCameraAnimationManager_1.UiCameraAnimationManager
+            .PushCameraHandleByHandleName(i, !0, !0, "10010"))
     }
     U11() {
         var i;
-        this.GliderObserver?.Model && (i = this.Nkc.GetFlySkinTabCameraInputData(this.L9m.GetDragItem()), this.L9m.StartCameraInput(i))
+        this.GliderObserver?.Model && (i = this.Nkc.GetFlySkinTabCameraInputData(this.L9m.GetDragItem()), this
+            .L9m.StartCameraInput(i))
     }
     ChangeSelectedTab(i) {
-        var t = ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipFlySkinId(this.Nkc.RoleDataId, FlySkinDefine_1.flySkinTabToType[i]);
+        var t = ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipFlySkinId(this.Nkc.RoleDataId,
+            FlySkinDefine_1.flySkinTabToType[i]);
         this.SelectTab(i, t ?? 0)
     }
     GetTabItem(i) {
@@ -233,7 +304,8 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
         }
     }
     k01() {
-        ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("FlySkinReplaceTip"), this.UpdateIsApplyToAll(!1), this.RefreshConfirmBtnState()
+        ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("FlySkinReplaceTip"), this
+            .UpdateIsApplyToAll(!1), this.RefreshConfirmBtnState()
     }
 }
 exports.FlySkinTabView = FlySkinTabView;

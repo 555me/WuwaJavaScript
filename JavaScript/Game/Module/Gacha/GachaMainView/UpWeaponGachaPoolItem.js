@@ -10,7 +10,8 @@ const UE = require("ue"),
     WeaponDescribeComponent_1 = require("./WeaponDescribeComponent");
 class UpWeaponGachaPoolItem extends GachaPoolItem_1.GachaPoolItem {
     constructor() {
-        super(...arguments), this.mWt = void 0, this.dWt = new Map, this.aGc = new Map, this.CWt = void 0, this.gWt = new Queue_1.Queue, this.pjt = !1
+        super(...arguments), this.mWt = void 0, this.dWt = new Map, this.aGc = new Map, this.CWt = void 0, this
+            .gWt = new Queue_1.Queue, this.pjt = !1
     }
     get Rjt() {
         return this.pjt
@@ -30,7 +31,9 @@ class UpWeaponGachaPoolItem extends GachaPoolItem_1.GachaPoolItem {
         ]
     }
     async OnBeforeStartAsync() {
-        this.mWt = new WeaponDescribeComponent_1.WeaponDescribeComponent, await this.mWt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.mWt = new WeaponDescribeComponent_1.WeaponDescribeComponent, await this.mWt
+            .CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())
     }
     OnPlayStartSeq() {
         this.CWt && this.UFd(this.CWt)
@@ -43,9 +46,10 @@ class UpWeaponGachaPoolItem extends GachaPoolItem_1.GachaPoolItem {
         this.GachaViewInfo && (e = this.GachaViewInfo.ShowIdList[0], this.fWt(e))
     }
     fWt(e) {
-        this.Rjt ? this.gWt.Push(e) : (this.Ujt(), this.pWt(e).finally(() => {
-            this.Jft()
-        }))
+        this.Rjt ? this.gWt.Push(e) : (this.Ujt(), this.pWt(e)
+            .finally(() => {
+                this.Jft()
+            }))
     }
     async pWt(t) {
         if (!this.IsDestroyOrDestroying) {
@@ -61,9 +65,11 @@ class UpWeaponGachaPoolItem extends GachaPoolItem_1.GachaPoolItem {
                     e = h.GetComponentByClass(UE.UIItem.StaticClass());
                     let i = this.aGc.get(e);
                     i || (i = new LevelSequencePlayer_1.LevelSequencePlayer(e), this.aGc.set(e, i));
-                    e.GetOwner().OnSequencePlayEvent.Bind((e, t) => {
-                        i && i.IsValid() && "Start" === e && "PlayLoop" === t && i.PlayLevelSequenceByName("Loop")
-                    }), this.dWt.set(s, e)
+                    e.GetOwner()
+                        .OnSequencePlayEvent.Bind((e, t) => {
+                            i && i.IsValid() && "Start" === e && "PlayLoop" === t && i
+                                .PlayLevelSequenceByName("Loop")
+                        }), this.dWt.set(s, e)
                 }
                 e.SetUIActive(!0), this.UFd(e), this.CWt = e
             }

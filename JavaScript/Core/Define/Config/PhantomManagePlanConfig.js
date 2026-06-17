@@ -27,16 +27,19 @@ class PhantomManagePlanConfig {
         return GameUtils_1.GameUtils.ConvertToMap(this.rulemapLength(), this.rulemapKey, this.rulemapValue, this)
     }
     rulemapKey(t) {
-        return this.rulemap(t)?.key()
+        return this.rulemap(t)
+            ?.key()
     }
     rulemapValue(t) {
-        return this.rulemap(t)?.value()
+        return this.rulemap(t)
+            ?.value()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsPhantomManagePlanConfig(t, e) {
-        return (e || new PhantomManagePlanConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PhantomManagePlanConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -57,14 +60,16 @@ class PhantomManagePlanConfig {
     name(t) {
         var e = this.J7.__offset(this.z7, 12),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     GetRulemapAt(t, e) {
         return this.rulemap(t)
     }
     rulemap(t, e) {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (e || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicIntIntArray_1.DicIntIntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     rulemapLength() {
         var t = this.J7.__offset(this.z7, 14);

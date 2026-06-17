@@ -6,7 +6,8 @@ const FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionChangeState extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         var t;
-        this.Context.IsBreakdown = !0, this.Context.CurShowTalk ? (t = this.Runner, this.FinishExecute(!0, !1), t.FinishTalk()) : this.FinishExecute(!0)
+        this.Context.IsBreakdown = !0, this.Context.CurShowTalk ? (t = this.Runner, this.FinishExecute(!0, !1),
+            t.FinishTalk()) : this.FinishExecute(!0)
     }
     OnBackgroundExecute() {
         this.OnExecute()

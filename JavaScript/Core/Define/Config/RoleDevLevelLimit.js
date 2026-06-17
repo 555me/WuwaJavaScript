@@ -18,7 +18,8 @@ class RoleDevLevelLimit {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRoleDevLevelLimit(t, e) {
-        return (e || new RoleDevLevelLimit).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RoleDevLevelLimit)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     projectnum() {
         var t = this.J7.__offset(this.z7, 4);
@@ -29,7 +30,8 @@ class RoleDevLevelLimit {
     }
     playerlevel(t, e) {
         var i = this.J7.__offset(this.z7, 6);
-        return i ? (e || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new IntPair_1.IntPair)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     playerlevelLength() {
         var t = this.J7.__offset(this.z7, 6);

@@ -27,17 +27,21 @@ class FailRangeTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
         super(e, s, !0, i), this.UYt = [], this.QZe = void 0, this.OnTick = e => {
             if (0 !== this.UYt.length && !this.QZe) switch (this.QZe = this.UYt[0], this.QZe.ProcessType) {
                 case 0:
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FailRangeTimerStartShow), UiManager_1.UiManager.OpenView("QuestFailRangeTipsView", this.QZe.EndTime, this.HDe);
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FailRangeTimerStartShow),
+                        UiManager_1.UiManager.OpenView("QuestFailRangeTipsView", this.QZe.EndTime, this
+                            .HDe);
                     break;
                 case 1:
-                    UiManager_1.UiManager.CloseView("QuestFailRangeTipsView", this.HDe), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FailRangeTimerEndShow)
+                    UiManager_1.UiManager.CloseView("QuestFailRangeTipsView", this.HDe), EventSystem_1
+                        .EventSystem.Emit(EventDefine_1.EEventName.FailRangeTimerEndShow)
             }
         }, this.HDe = e => {
             this.QZe.Finished = !0, this.UYt.shift(), this.QZe = void 0
         }, this.QZe = void 0
     }
     Destroy() {
-        this.UYt.length = 0, UiManager_1.UiManager.CloseView("QuestFailRangeTipsView", this.HDe), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FailRangeTimerEndShow), super.Destroy()
+        this.UYt.length = 0, UiManager_1.UiManager.CloseView("QuestFailRangeTipsView", this.HDe), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.FailRangeTimerEndShow), super.Destroy()
     }
     StartShowTimer(e, s) {
         this.UYt.push(new StartShowProcess(e))

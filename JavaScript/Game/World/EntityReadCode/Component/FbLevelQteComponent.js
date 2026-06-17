@@ -15,7 +15,9 @@ class FbLevelQteComponent {
     }
     get QteConfig() {
         var e, t;
-        return !this.NYh && (this.NYh = !0, e = this.FbDataInternal.qteConfigType(), t = UnionQteTypeHelper_1.UnionQteTypeHelper.GetUnionQteTypeObject(e)) && (this.VYh = UnionQteTypeHelper_1.UnionQteTypeHelper.ReadUnionQteType(e, this.FbDataInternal.qteConfig(t))), this.VYh
+        return !this.NYh && (this.NYh = !0, e = this.FbDataInternal.qteConfigType(), t = UnionQteTypeHelper_1
+            .UnionQteTypeHelper.GetUnionQteTypeObject(e)) && (this.VYh = UnionQteTypeHelper_1.UnionQteTypeHelper
+            .ReadUnionQteType(e, this.FbDataInternal.qteConfig(t))), this.VYh
     }
 }
 exports.FbLevelQteComponent = FbLevelQteComponent;

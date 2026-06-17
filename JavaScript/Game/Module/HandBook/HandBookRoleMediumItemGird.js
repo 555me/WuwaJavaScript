@@ -15,9 +15,11 @@ class HandBookRoleMediumItemGird extends LoopScrollMediumItemGrid_1.LoopScrollMe
             Type: 2,
             Data: e,
             ItemConfigId: e.GetRoleId(),
-            SkinId: e.GetRoleConfig().SkinId,
+            SkinId: e.GetRoleConfig()
+                .SkinId,
             BottomText: e.GetName(),
-            ElementId: e.GetRoleConfig().ElementId,
+            ElementId: e.GetRoleConfig()
+                .ElementId,
             IsNewVisible: s,
             IsDisable: t,
             IsShowLock: t
@@ -25,7 +27,8 @@ class HandBookRoleMediumItemGird extends LoopScrollMediumItemGrid_1.LoopScrollMe
         this.SetUseFixedAsync(!0), this.Apply(e), this.SetSelected(o)
     }
     OnSelected(e) {
-        this.SetSelected(!0), this.SetNewVisible(!1), this.Data instanceof RoleDataBase_1.RoleDataBase && this.Data.GetRoleId() < RoleDefine_1.ROBOT_DATA_MIN_ID && this.Data.TryRemoveNewFlag()
+        this.SetSelected(!0), this.SetNewVisible(!1), this.Data instanceof RoleDataBase_1.RoleDataBase && this
+            .Data.GetRoleId() < RoleDefine_1.ROBOT_DATA_MIN_ID && this.Data.TryRemoveNewFlag()
     }
     OnDeselected(e) {
         this.SetSelected(!1, !0)

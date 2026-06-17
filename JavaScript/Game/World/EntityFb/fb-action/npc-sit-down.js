@@ -12,10 +12,12 @@ class NpcSitDown {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsNpcSitDown(t, i) {
-        return (i || new NpcSitDown).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NpcSitDown)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcSitDown(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcSitDown).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcSitDown)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class NpcSitDown {
     }
     montageId(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new montage_id_js_1.MontageId).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new montage_id_js_1.MontageId)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     posEntityId() {
         var t = this.bb.__offset(this.bb_pos, 8);

@@ -11,20 +11,28 @@ class MotionModel extends ModelBase_1.ModelBase {
         super(...arguments), this.cqi = new Map, this.mqi = new Map, this.dqi = new Map, this.Cqi = new Map
     }
     OnMotionUnlock(t, o) {
-        this.gqi(t, o), this.fqi(t, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateRoleFavorData, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UnLockRoleFavorItem, t, o)
+        this.gqi(t, o), this.fqi(t, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .UpdateRoleFavorData, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .UnLockRoleFavorItem, t, o)
     }
     OnNewMotionCanUnlock(t, o) {
         this.gqi(t, o), this.pqi(t, o)
     }
     OnRoleMotionActive(o) {
         o.lUs.hUs.forEach(t => {
-            this.gqi(o.lUs.Q6n, t.s5n), t.H6n === Protocol_1.Aki.Protocol.h6s.Proto_ItemLocked ? this.vqi(o.lUs.Q6n, t.s5n) : t.H6n === Protocol_1.Aki.Protocol.h6s.Proto_ItemUnLocked ? this.fqi(o.lUs.Q6n, t.s5n) : t.H6n === Protocol_1.Aki.Protocol.h6s.Proto_ItemCanUnLock && this.pqi(o.lUs.Q6n, t.s5n)
+            this.gqi(o.lUs.Q6n, t.s5n), t.H6n === Protocol_1.Aki.Protocol.h6s.Proto_ItemLocked ? this
+                .vqi(o.lUs.Q6n, t.s5n) : t.H6n === Protocol_1.Aki.Protocol.h6s.Proto_ItemUnLocked ? this
+                .fqi(o.lUs.Q6n, t.s5n) : t.H6n === Protocol_1.Aki.Protocol.h6s.Proto_ItemCanUnLock &&
+                this.pqi(o.lUs.Q6n, t.s5n)
         })
     }
     OnGetAllRoleMotionInfo(t) {
         this.cqi.clear(), this.dqi.clear(), this.mqi.clear(), t._Us.forEach(o => {
             o.hUs.forEach(t => {
-                this.gqi(o.Q6n, t.s5n), t.H6n === Protocol_1.Aki.Protocol.h6s.Proto_ItemLocked ? this.vqi(o.Q6n, t.s5n) : t.H6n === Protocol_1.Aki.Protocol.h6s.Proto_ItemUnLocked ? this.fqi(o.Q6n, t.s5n) : t.H6n === Protocol_1.Aki.Protocol.h6s.Proto_ItemCanUnLock && this.pqi(o.Q6n, t.s5n)
+                this.gqi(o.Q6n, t.s5n), t.H6n === Protocol_1.Aki.Protocol.h6s.Proto_ItemLocked ?
+                    this.vqi(o.Q6n, t.s5n) : t.H6n === Protocol_1.Aki.Protocol.h6s
+                    .Proto_ItemUnLocked ? this.fqi(o.Q6n, t.s5n) : t.H6n === Protocol_1.Aki
+                    .Protocol.h6s.Proto_ItemCanUnLock && this.pqi(o.Q6n, t.s5n)
             })
         });
         var o = t.zPs;
@@ -42,7 +50,8 @@ class MotionModel extends ModelBase_1.ModelBase {
     }
     GetRoleMotionState(t, o) {
         let e = this.cqi.get(t);
-        return e && e.has(o) ? 2 : (!(e = this.dqi.get(t)) || !e.has(o)) && (e = this.mqi.get(t)) && e.has(o) ? 1 : 0
+        return e && e.has(o) ? 2 : (!(e = this.dqi.get(t)) || !e.has(o)) && (e = this.mqi.get(t)) && e.has(o) ?
+            1 : 0
     }
     IsCondtionFinish(t, o, e) {
         t = this.Cqi.get(t);
@@ -89,15 +98,18 @@ class MotionModel extends ModelBase_1.ModelBase {
     }
     fqi(t, o) {
         var e = this.cqi.get(t);
-        e ? e.add(o) : ((e = new Set).add(o), this.cqi.set(t, e))
+        e ? e.add(o) : ((e = new Set)
+            .add(o), this.cqi.set(t, e))
     }
     pqi(t, o) {
         var e = this.mqi.get(t);
-        e ? e.add(o) : ((e = new Set).add(o), this.mqi.set(t, e))
+        e ? e.add(o) : ((e = new Set)
+            .add(o), this.mqi.set(t, e))
     }
     vqi(t, o) {
         var e = this.dqi.get(t);
-        e ? e.add(o) : ((e = new Set).add(o), this.dqi.set(t, e))
+        e ? e.add(o) : ((e = new Set)
+            .add(o), this.dqi.set(t, e))
     }
     IfRoleMotionCanUnlock(t) {
         t = this.mqi.get(t);

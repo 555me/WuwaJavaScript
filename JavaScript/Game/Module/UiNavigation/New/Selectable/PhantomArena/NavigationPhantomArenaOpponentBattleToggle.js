@@ -10,14 +10,16 @@ class NavigationPhantomArenaOpponentBattleToggle extends NavigationButton_1.Navi
     }
     get Proxy() {
         var t;
-        return this.ProxyInternal || (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView"), this.ProxyInternal = t?.OpenParam), this.ProxyInternal
+        return this.ProxyInternal || (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView"), this
+            .ProxyInternal = t?.OpenParam), this.ProxyInternal
     }
     OnButtonClick() {}
     OnNotifyFocusListener(t) {
         this.Proxy && !t && this.Proxy.GamepadLogic.HideCardTips()
     }
     OnCheckFindOpposite() {
-        return !this.Proxy || !this.Proxy.GamepadLogic.IsInCardSelectState && (!this.Proxy.SkillTriggerMask.IsInSkillInteract || this.IsInSkillInteract)
+        return !this.Proxy || !this.Proxy.GamepadLogic.IsInCardSelectState && (!this.Proxy.SkillTriggerMask
+            .IsInSkillInteract || this.IsInSkillInteract)
     }
     SwitchBattleCardTips() {
         var t;
@@ -25,7 +27,8 @@ class NavigationPhantomArenaOpponentBattleToggle extends NavigationButton_1.Navi
     }
     get IsInSkillInteract() {
         var t;
-        return !!this.Proxy && (t = Number(this.ParamList[0]), this.Proxy.GamepadLogic.IsInSkillInteractByOpponentIndex(t))
+        return !!this.Proxy && (t = Number(this.ParamList[0]), this.Proxy.GamepadLogic
+            .IsInSkillInteractByOpponentIndex(t))
     }
 }
 exports.NavigationPhantomArenaOpponentBattleToggle = NavigationPhantomArenaOpponentBattleToggle;

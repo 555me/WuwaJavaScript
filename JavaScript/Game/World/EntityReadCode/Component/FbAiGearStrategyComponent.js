@@ -15,7 +15,10 @@ class FbAiGearStrategyComponent {
     }
     get StrategyType() {
         var t, e;
-        return !this.G$h && (this.G$h = !0, t = this.FbDataInternal.strategyTypeType(), e = UnionAiGearStrategyHelper_1.UnionAiGearStrategyHelper.GetUnionAiGearStrategyObject(t)) && (this.O$h = UnionAiGearStrategyHelper_1.UnionAiGearStrategyHelper.ReadUnionAiGearStrategy(t, this.FbDataInternal.strategyType(e))), this.O$h
+        return !this.G$h && (this.G$h = !0, t = this.FbDataInternal.strategyTypeType(), e =
+            UnionAiGearStrategyHelper_1.UnionAiGearStrategyHelper.GetUnionAiGearStrategyObject(t)) && (this
+            .O$h = UnionAiGearStrategyHelper_1.UnionAiGearStrategyHelper.ReadUnionAiGearStrategy(t, this
+                .FbDataInternal.strategyType(e))), this.O$h
     }
 }
 exports.FbAiGearStrategyComponent = FbAiGearStrategyComponent;

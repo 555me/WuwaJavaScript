@@ -13,7 +13,8 @@ class BabelTalent {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsBabelTalent(t, e) {
-        return (e || new BabelTalent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BabelTalent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

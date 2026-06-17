@@ -47,5 +47,6 @@ class WuWaGoRollbackPreStates {
         var s;
         !this.nYa || this.fz0 || this.oW0.has(t.Id) || void 0 !== (s = t.CaptureRollback()) && this.oW0.set(t.Id, s)
     }
-}(exports.WuWaGoRollbackPreStates = WuWaGoRollbackPreStates).pz0 = void 0;
+}(exports.WuWaGoRollbackPreStates = WuWaGoRollbackPreStates)
+.pz0 = void 0;
 //# sourceMappingURL=WuWaGoRollbackPreStates.js.map

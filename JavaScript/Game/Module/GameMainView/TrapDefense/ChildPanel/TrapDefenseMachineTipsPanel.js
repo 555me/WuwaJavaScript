@@ -38,7 +38,10 @@ class TrapDefenseMachineTipsPanel extends BattleChildViewPanel_1.BattleChildView
     }
     SetMachineItem(e) {
         var i, t;
-        e !== this.Data && (e?.IsBuilding && ([i, t] = e.GetDesc(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.GetName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, ...t), this.Data?.IsBuilding) && this.Sequence.PlaySequencePurely("Switch"), this.Data = e, this.zEd())
+        e !== this.Data && (e?.IsBuilding && ([i, t] = e.GetDesc(), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                    .GetText(0), e.GetName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, ...
+                t), this.Data?.IsBuilding) && this.Sequence.PlaySequencePurely("Switch"), this.Data = e,
+            this.zEd())
     }
     RefreshMachineStateByRoulette(e) {
         this.IsMobileRouletteVisible = e, this.zEd()

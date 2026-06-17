@@ -13,7 +13,8 @@ class TsAnimNotifyResetSkillTarget extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, s) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity.GetComponent(45)) && (e.LockOnTargetAndSetShow(this.技能目标配置), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity.GetComponent(
+            45)) && (e.LockOnTargetAndSetShow(this.技能目标配置), !0)
     }
     GetNotifyName() {
         return "重置技能目标"

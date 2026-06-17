@@ -12,12 +12,18 @@ const CommonDefine_1 = require("../../../../../Core/Define/CommonDefine"),
 class RoleDevelopProjectMaterialListItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
     OnRefresh(e, o, r) {
         var l, t;
-        RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(e.ItemId) ? (this.SetIconByPath(ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig().UnknownItemIcon), this.SetToggleInteractive(!1), this.SetBottomTextVisible(!1), this.SetQuality(void 0)) : (l = (t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e.ItemId) ?? 0) >= e.Count ? CommonDefine_1.MATERIAL_ENOUGHT_TEXT_PATTERN : CommonDefine_1.MATERIAL_NOT_ENOUGHT_TEXT_PATTERN, l = StringUtils_1.StringUtils.Format(l, t.toString(), e.Count.toString()), t = {
-            Type: 4,
-            ItemConfigId: e.ItemId,
-            BottomText: l,
-            Data: e
-        }, this.Apply(t), this.SetToggleInteractive(!0))
+        RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(e.ItemId) ? (this.SetIconByPath(ConfigManager_1
+                .ConfigManager.RoleDevConfig.GetRoleDevStaticConfig()
+                .UnknownItemIcon), this.SetToggleInteractive(!1), this.SetBottomTextVisible(!1), this
+            .SetQuality(void 0)) : (l = (t = ModelManager_1.ModelManager.InventoryModel
+                .GetItemCountByConfigId(e.ItemId) ?? 0) >= e.Count ? CommonDefine_1
+            .MATERIAL_ENOUGHT_TEXT_PATTERN : CommonDefine_1.MATERIAL_NOT_ENOUGHT_TEXT_PATTERN, l =
+            StringUtils_1.StringUtils.Format(l, t.toString(), e.Count.toString()), t = {
+                Type: 4,
+                ItemConfigId: e.ItemId,
+                BottomText: l,
+                Data: e
+            }, this.Apply(t), this.SetToggleInteractive(!0))
     }
     OnExtendToggleClicked() {
         var e = this.Data;

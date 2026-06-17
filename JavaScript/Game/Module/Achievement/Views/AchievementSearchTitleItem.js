@@ -22,14 +22,16 @@ class AchievementSearchTitleItem extends UiPanelBase_1.UiPanelBase {
         this.Pe = e, this.mGe()
     }
     mGe() {
-        this.Pe && this.GetText(0).SetText(this.Pe.AchievementCategoryData.GetTitle())
+        this.Pe && this.GetText(0)
+            .SetText(this.Pe.AchievementCategoryData.GetTitle())
     }
     GetItemSize(e) {
         var t = this.GetRootItem();
         return e.Set(t.GetWidth(), t.GetHeight()), e.ToUeVector2D(!0)
     }
     GetUsingItem() {
-        return this.GetRootItem().GetOwner()
+        return this.GetRootItem()
+            .GetOwner()
     }
     ClearItem() {
         this.Destroy()

@@ -9,7 +9,8 @@ class UnionConnectorLogicHelper {
         if (o === fb_component_1.UnionConnectorLogic.ConnectorRange) return new fb_component_1.ConnectorRange
     }
     static ReadUnionConnectorLogic(o, n) {
-        return void 0 !== n && o === fb_component_1.UnionConnectorLogic.ConnectorRange ? FbConnectorRange_1.FbConnectorRange.Create(n) : void 0
+        return void 0 !== n && o === fb_component_1.UnionConnectorLogic.ConnectorRange ? FbConnectorRange_1
+            .FbConnectorRange.Create(n) : void 0
     }
 }
 exports.UnionConnectorLogicHelper = UnionConnectorLogicHelper;

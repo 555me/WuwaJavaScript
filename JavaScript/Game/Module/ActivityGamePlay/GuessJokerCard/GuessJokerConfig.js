@@ -51,7 +51,8 @@ class GuessJokerConfig extends ConfigBase_1.ConfigBase {
         if (void 0 !== r)
             for (const i of r) {
                 var o = i.AiRole;
-                if (this.GetJokerAiConfigByRoleId(o)?.NpcId === e) return i
+                if (this.GetJokerAiConfigByRoleId(o)
+                    ?.NpcId === e) return i
             }
     }
     GetJokerSkill(e) {
@@ -62,12 +63,16 @@ class GuessJokerConfig extends ConfigBase_1.ConfigBase {
     GetJokerAiConfigByRoleId(e) {
         var r = GuessJokerAiConfigById_1.configGuessJokerAiConfigById.GetConfig(e);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerAiConfig表无效roleId", ["roleId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerAiConfig表无效roleId", [
+            "roleId", e
+        ])
     }
     GetJokerAiConfigByEntityId(e) {
         var r = GuessJokerAiConfigByNpcId_1.configGuessJokerAiConfigByNpcId.GetConfig(e);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerAiConfig表无效entityId", ["entityId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerAiConfig表无效entityId", [
+            "entityId", e
+        ])
     }
     GetJokerAiPlotConfig(e, r, o = 0) {
         var i = 1 === e ? ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetRoleId() : 0,

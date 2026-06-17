@@ -10,14 +10,21 @@ class AiStateMachineConditionCheckGroupPatrol extends AiStateMachineCondition_1.
     constructor() {
         super(...arguments), this.Rwu = e => {
             var t;
-            this.Node && this.Node.Activated && !!(t = ModelManager_1.ModelManager.MonsterGroupPatrolModel.GetMonsterInfoByEntityId(this.Node.Entity.Id)) !== this.ResultSelf && (this.ResultSelf = !!t, this.Node.Owner.TickStateMachine(this.Result, "AiStateMachineConditionCheckGroupPatrol", this.Node.Name))
+            this.Node && this.Node.Activated && !!(t = ModelManager_1.ModelManager.MonsterGroupPatrolModel
+                .GetMonsterInfoByEntityId(this.Node.Entity.Id)) !== this.ResultSelf && (this
+                .ResultSelf = !!t, this.Node.Owner.TickStateMachine(this.Result,
+                    "AiStateMachineConditionCheckGroupPatrol", this.Node.Name))
         }
     }
     RegisterEvents() {
-        return !(!super.RegisterEvents() || !this.Node.Entity || EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnGeneratedMonsterPatrolGroup, this.Rwu) || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGeneratedMonsterPatrolGroup, this.Rwu), 0))
+        return !(!super.RegisterEvents() || !this.Node.Entity || EventSystem_1.EventSystem.Has(EventDefine_1
+            .EEventName.OnGeneratedMonsterPatrolGroup, this.Rwu) || (EventSystem_1.EventSystem.Add(
+            EventDefine_1.EEventName.OnGeneratedMonsterPatrolGroup, this.Rwu), 0))
     }
     UnregisterEvents() {
-        return !!(super.UnregisterEvents() && this.Node.Entity && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnGeneratedMonsterPatrolGroup, this.Rwu)) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGeneratedMonsterPatrolGroup, this.Rwu), !0)
+        return !!(super.UnregisterEvents() && this.Node.Entity && EventSystem_1.EventSystem.Has(EventDefine_1
+            .EEventName.OnGeneratedMonsterPatrolGroup, this.Rwu)) && (EventSystem_1.EventSystem.Remove(
+            EventDefine_1.EEventName.OnGeneratedMonsterPatrolGroup, this.Rwu), !0)
     }
     OnInit(e) {
         return this.RegisterEvents(), !0
@@ -26,7 +33,8 @@ class AiStateMachineConditionCheckGroupPatrol extends AiStateMachineCondition_1.
         this.UnregisterEvents()
     }
     OnTick() {
-        var e = ModelManager_1.ModelManager.MonsterGroupPatrolModel.GetMonsterInfoByEntityId(this.Node.Entity.Id);
+        var e = ModelManager_1.ModelManager.MonsterGroupPatrolModel.GetMonsterInfoByEntityId(this.Node.Entity
+            .Id);
         this.ResultSelf = !!e
     }
     ToString(e, t = 0) {

@@ -28,7 +28,8 @@ class TowerDefenseInBattleView extends BattleVisibleChildView_1.BattleVisibleChi
         }, this.Cqc = () => {
             this.GetVisible() && this.IZs()
         }, this.IZs = () => {
-            0 !== ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.Id && (this.TZs(), this.EZs?.Refresh(), this.jea())
+            0 !== ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.Id && (this.TZs(), this
+                .EZs?.Refresh(), this.jea())
         }
     }
     OnRegisterComponent() {
@@ -50,29 +51,41 @@ class TowerDefenseInBattleView extends BattleVisibleChildView_1.BattleVisibleChi
     async OnBeforeStartAsync() {
         var e = new TowerDefenseInBattlePanel,
             t = this.GetItem(3);
-        await e.GetOrCreateAsync(t, "UiItem_HoverTipsD"), this.EZs = e, this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        await e.GetOrCreateAsync(t, "UiItem_HoverTipsD"), this.EZs = e, this.Hea = new LevelSequencePlayer_1
+            .LevelSequencePlayer(this.RootItem)
     }
     OnStart() {
-        this.GetSprite(2).SetUIActive(!0), this.Hea.PlayLevelSequenceByName("Start"), this.Hea.StopCurrentSequence(!1, !0)
+        this.GetSprite(2)
+            .SetUIActive(!0), this.Hea.PlayLevelSequenceByName("Start"), this.Hea.StopCurrentSequence(!1, !0)
     }
     OnAfterDestroy() {
         ModelManager_1.ModelManager.BattleUiModel?.EnvironmentKeyData?.SetEnvironmentKeyVisible(5, !1)
     }
     StartShow() {
-        this.SetVisible(1, !0), this.IZs(), ModelManager_1.ModelManager.BattleUiModel?.EnvironmentKeyData?.SetEnvironmentKeyVisible(5, !0)
+        this.SetVisible(1, !0), this.IZs(), ModelManager_1.ModelManager.BattleUiModel?.EnvironmentKeyData
+            ?.SetEnvironmentKeyVisible(5, !0)
     }
     EndShow() {
-        this.SetVisible(1, !1), ModelManager_1.ModelManager.BattleUiModel?.EnvironmentKeyData?.SetEnvironmentKeyVisible(5, !1)
+        this.SetVisible(1, !1), ModelManager_1.ModelManager.BattleUiModel?.EnvironmentKeyData
+            ?.SetEnvironmentKeyVisible(5, !1)
     }
     LZs() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiToggleTowerDefenseInfoView, this.Cke), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseOnPhantomInfoUpdateNotify, this.IZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.yZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseDataInit, this.Cqc)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiToggleTowerDefenseInfoView, this.Cke),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseOnPhantomInfoUpdateNotify, this
+                .IZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.yZs),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseDataInit, this.Cqc)
     }
     DZs() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiToggleTowerDefenseInfoView, this.Cke), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseOnPhantomInfoUpdateNotify, this.IZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.yZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseDataInit, this.Cqc)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiToggleTowerDefenseInfoView, this.Cke),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseOnPhantomInfoUpdateNotify,
+                this.IZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.yZs),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseDataInit, this.Cqc)
     }
     TZs() {
         var e = TowerDefenceController_1.TowerDefenseController.GetLevelContentInBattle();
-        this.GetText(1).SetText(e), this.GetSprite(2).SetFillAmount(TowerDefenceController_1.TowerDefenseController.GetProgressInBattle())
+        this.GetText(1)
+            .SetText(e), this.GetSprite(2)
+            .SetFillAmount(TowerDefenceController_1.TowerDefenseController.GetProgressInBattle())
     }
     jea() {
         var e = TowerDefenceController_1.TowerDefenseController.GetLevelInBattle();
@@ -117,15 +130,22 @@ class TowerDefenseInBattleInfoItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = new SmallItemGrid_1.SmallItemGrid;
-        await e.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.DOt = e, this.AZs = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), TowerDefenceController_1.TowerDefenseController.BuildPhantomSkillInBattleItem)
+        await e.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner()), this.DOt = e, this.AZs = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(
+            2), TowerDefenceController_1.TowerDefenseController.BuildPhantomSkillInBattleItem)
     }
     Refresh() {
         var e = TowerDefenceController_1.TowerDefenseController.BuildPhantomIconInBattleData(),
-            e = (this.DOt?.Apply(e), this.DOt?.SetToggleInteractive(!1), TowerDefenceController_1.TowerDefenseController.BuildPhantomSkillInBattleLayoutData()),
-            e = (this.AZs.RefreshByData(e), TowerDefenceController_1.TowerDefenseController.GetExpDataInBattle()),
+            e = (this.DOt?.Apply(e), this.DOt?.SetToggleInteractive(!1), TowerDefenceController_1
+                .TowerDefenseController.BuildPhantomSkillInBattleLayoutData()),
+            e = (this.AZs.RefreshByData(e), TowerDefenceController_1.TowerDefenseController
+            .GetExpDataInBattle()),
             t = this.GetText(0),
-            t = (t.SetUIActive(void 0 !== e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(t, "TowerDefence_LV", e?.Exp, 0 === e?.Threshold ? e?.Exp : e?.Threshold), ModelManager_1.ModelManager.TowerDefenseModel?.GetCurrentActivityConfig());
-        t && 1 === t.ActivityType && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), TowerDefenceController_1.TowerDefenseController.BuildCurrentPhantomNameTextIdInBattle())
+            t = (t.SetUIActive(void 0 !== e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(t, "TowerDefence_LV", e
+                    ?.Exp, 0 === e?.Threshold ? e?.Exp : e?.Threshold), ModelManager_1.ModelManager
+                .TowerDefenseModel?.GetCurrentActivityConfig());
+        t && 1 === t.ActivityType && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4),
+            TowerDefenceController_1.TowerDefenseController.BuildCurrentPhantomNameTextIdInBattle())
     }
 }
 class TowerDefensePhantomSkillInBattleItem extends GridProxyAbstract_1.GridProxyAbstract {
@@ -139,13 +159,22 @@ class TowerDefensePhantomSkillInBattleItem extends GridProxyAbstract_1.GridProxy
         ]
     }
     OnStart() {
-        this.GetItem(4)?.SetUIActive(!1)
+        this.GetItem(4)
+            ?.SetUIActive(!1)
     }
     Refresh(e, t, i) {
         var s = UE.Color.FromHex(e.IsUnlock ? "adfb5aff" : "adadadff"),
-            s = (this.GetText(1)?.SetColor(s), this.GetSprite(0).SetUIActive(e.IsUnlock), this.GetSprite(3).SetUIActive(!e.IsUnlock), ModelManager_1.ModelManager.TowerDefenseModel.GetCurrentActivityConfig()),
+            s = (this.GetText(1)
+                ?.SetColor(s), this.GetSprite(0)
+                .SetUIActive(e.IsUnlock), this.GetSprite(3)
+                .SetUIActive(!e.IsUnlock), ModelManager_1.ModelManager.TowerDefenseModel
+                .GetCurrentActivityConfig()),
             r = this.GetText(2);
-        1 === s.ActivityType ? e.DescriptionArgs ? LguiUtil_1.LguiUtil.SetLocalTextNew(r, e.Description, ...e.DescriptionArgs) : LguiUtil_1.LguiUtil.SetLocalTextNew(r, e.Description) : 2 === s.ActivityType && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Skill), LguiUtil_1.LguiUtil.SetLocalTextNew(r, e.Description)), r.SetChangeColor(ModelManager_1.ModelManager.TowerDefenseModel.CheckCurrentActivityShowDifferent(), r.changeColor)
+        1 === s.ActivityType ? e.DescriptionArgs ? LguiUtil_1.LguiUtil.SetLocalTextNew(r, e.Description, ...e
+                .DescriptionArgs) : LguiUtil_1.LguiUtil.SetLocalTextNew(r, e.Description) : 2 === s
+            .ActivityType && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Skill), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(r, e.Description)), r.SetChangeColor(ModelManager_1.ModelManager
+                .TowerDefenseModel.CheckCurrentActivityShowDifferent(), r.changeColor)
     }
 }
 exports.TowerDefensePhantomSkillInBattleItem = TowerDefensePhantomSkillInBattleItem;

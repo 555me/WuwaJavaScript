@@ -12,10 +12,15 @@ class QuestTreeNodeItemFactory {
         this.qRd = void 0
     }
     static get Instance() {
-        return QuestTreeNodeItemFactory.GRd || (QuestTreeNodeItemFactory.GRd = new QuestTreeNodeItemFactory, QuestTreeNodeItemFactory.GRd.InitializeLoader()), QuestTreeNodeItemFactory.GRd
+        return QuestTreeNodeItemFactory.GRd || (QuestTreeNodeItemFactory.GRd = new QuestTreeNodeItemFactory,
+            QuestTreeNodeItemFactory.GRd.InitializeLoader()), QuestTreeNodeItemFactory.GRd
     }
     InitializeLoader() {
-        this.qRd = new QuestTreeNodeItemLoader_1.QuestTreeNodeItemLoader, this.qRd.RegisterNodeType(1, QuestTreePictureNodeItem_1.QuestTreePictureNodeItem), this.qRd.RegisterNodeType(2, QuestTreeTextNodeItem_1.QuestTreeTextNodeItem), this.qRd.RegisterNodeType(3, QuestTreeSeriesNodeItem_1.QuestTreeSeriesNodeItem), this.qRd.RegisterNodeType(4, QuestTreeNodeContainer_1.QuestTreeNodeContainer)
+        this.qRd = new QuestTreeNodeItemLoader_1.QuestTreeNodeItemLoader, this.qRd.RegisterNodeType(1,
+            QuestTreePictureNodeItem_1.QuestTreePictureNodeItem), this.qRd.RegisterNodeType(2,
+            QuestTreeTextNodeItem_1.QuestTreeTextNodeItem), this.qRd.RegisterNodeType(3,
+            QuestTreeSeriesNodeItem_1.QuestTreeSeriesNodeItem), this.qRd.RegisterNodeType(4,
+            QuestTreeNodeContainer_1.QuestTreeNodeContainer)
     }
     async CreateAndLoadNode(e, t) {
         return await this.qRd.LoadNodeItem(e, t)
@@ -23,5 +28,6 @@ class QuestTreeNodeItemFactory {
     CreateLogicalNodeItem(e) {
         return this.qRd.CreateLogicalNodeItem(e)
     }
-}(exports.QuestTreeNodeItemFactory = QuestTreeNodeItemFactory).GRd = void 0;
+}(exports.QuestTreeNodeItemFactory = QuestTreeNodeItemFactory)
+.GRd = void 0;
 //# sourceMappingURL=QuestTreeNodeItemFactory.js.map

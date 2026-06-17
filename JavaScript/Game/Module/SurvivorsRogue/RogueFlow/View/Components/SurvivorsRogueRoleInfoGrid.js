@@ -29,17 +29,25 @@ class SurvivorsRogueRoleInfoGrid extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SetSelectOn(!1)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .SetSelectOn(!1)
     }
     Refresh(e, i) {
         var r = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsRole(e);
-        r && (r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r.TrialRoleId)?.GetRoleConfig()) && (this.SetRoleIcon(r.RoleHeadIconCircle, this.GetTexture(1), e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), SurvivorsRogueUiDefine_1.SURVIVORS_LV_KEY, i), this.GetText(3).SetUIActive(!0))
+        r && (r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r.TrialRoleId)
+            ?.GetRoleConfig()) && (this.SetRoleIcon(r.RoleHeadIconCircle, this.GetTexture(1), e), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(3), SurvivorsRogueUiDefine_1.SURVIVORS_LV_KEY, i), this
+            .GetText(3)
+            .SetUIActive(!0))
     }
     SetSelectOn(e) {
-        this.GetItem(2).SetUIActive(e), e ? this.LevelSequencePlayer.PlayOrReplaySequenceByName("PreArm") : this.LevelSequencePlayer.StopSequenceByKey("PreArm", !1, !0)
+        this.GetItem(2)
+            .SetUIActive(e), e ? this.LevelSequencePlayer.PlayOrReplaySequenceByName("PreArm") : this
+            .LevelSequencePlayer.StopSequenceByKey("PreArm", !1, !0)
     }
     SetLevelUp() {
-        this.LevelSequencePlayer.StopSequenceByKey("PreArm", !1, !0), this.LevelSequencePlayer.PlayOrReplaySequenceByName("LevelUp")
+        this.LevelSequencePlayer.StopSequenceByKey("PreArm", !1, !0), this.LevelSequencePlayer
+            .PlayOrReplaySequenceByName("LevelUp")
     }
 }
 exports.SurvivorsRogueRoleInfoGrid = SurvivorsRogueRoleInfoGrid;

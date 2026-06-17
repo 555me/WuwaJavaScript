@@ -15,7 +15,8 @@ class WheelTowerTeamFeatureItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, r, t) {
         e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetTeamFeatureConfig(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), this.SetTextureByPath(e.Icon, this.GetTexture(0))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), this.SetTextureByPath(e.Icon, this
+            .GetTexture(0))
     }
 }
 exports.WheelTowerTeamFeatureItem = WheelTowerTeamFeatureItem;

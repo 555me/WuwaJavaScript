@@ -11,7 +11,9 @@ class BagTagNavigationNextComponent extends NavigationGroupComponent_1.Navigatio
             var i = i.GetNavigationGroup(),
                 o = this.GetBindButtonTag();
             let t = void 0;
-            t = o ? i.GroupNameMap.Get(o) : i.NextGroupName, !StringUtils_1.StringUtils.IsEmpty(t) && (o = e.GetNavigationGroupByName(i.NextGroupName)) ? (e = o.DefaultListener, this.SetVisibleMode(2, e?.IsScrollOrLayoutActive() ?? !1)) : this.SetVisibleMode(2, !1)
+            t = o ? i.GroupNameMap.Get(o) : i.NextGroupName, !StringUtils_1.StringUtils.IsEmpty(t) && (o = e
+                .GetNavigationGroupByName(i.NextGroupName)) ? (e = o.DefaultListener, this.SetVisibleMode(2,
+                e?.IsScrollOrLayoutActive() ?? !1)) : this.SetVisibleMode(2, !1)
         } else this.SetVisibleMode(2, !1)
     }
 }

@@ -19,10 +19,11 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ActivityManager_1 = require("../../ActivityManager");
 class ActivityMowingData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.f2e = void 0, this.p2e = void 0, this.v2e = void 0, this.M2e = void 0, this.MowingLevelInfoDict = void 0, this.SNe = (t, e) => {
-            var [, i] = this.E2e(t.RewardState), [, r] = this.E2e(e.RewardState);
-            return i === r ? t.Id - e.Id : i - r
-        }
+        super(...arguments), this.f2e = void 0, this.p2e = void 0, this.v2e = void 0, this.M2e = void 0, this
+            .MowingLevelInfoDict = void 0, this.SNe = (t, e) => {
+                var [, i] = this.E2e(t.RewardState), [, r] = this.E2e(e.RewardState);
+                return i === r ? t.Id - e.Id : i - r
+            }
     }
     E2e(t) {
         let [e, i] = ["", 0];
@@ -41,7 +42,8 @@ class ActivityMowingData extends ActivityData_1.ActivityBaseData {
     }
     PhraseEx(t) {
         if (t.Fps) {
-            this.f2e = [], this.p2e = [], this.M2e = new Map, this.v2e = new Map, this.MowingLevelInfoDict = new Map;
+            this.f2e = [], this.p2e = [], this.M2e = new Map, this.v2e = new Map, this.MowingLevelInfoDict =
+                new Map;
             for (const r of t.Fps.Ips) {
                 var e = KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(r.s5n);
                 if (e) {
@@ -104,12 +106,14 @@ class ActivityMowingData extends ActivityData_1.ActivityBaseData {
         if (this.IsUnLock() && this.GetPreGuideQuestFinishState())
             for (var [, t] of this.MowingLevelInfoDict.entries()) {
                 var e = t.Mps <= TimeUtil_1.TimeUtil.GetServerTime();
-                if (!ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t.s5n, 0, 0) && e) return !0
+                if (!ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t.s5n, 0, 0) &&
+                    e) return !0
             }
         return !1
     }
     ReadNewInstance() {
-        for (var [, t] of this.MowingLevelInfoDict.entries()) t.Mps <= TimeUtil_1.TimeUtil.GetServerTime() && ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, t.s5n, 0, 0, 1);
+        for (var [, t] of this.MowingLevelInfoDict.entries()) t.Mps <= TimeUtil_1.TimeUtil.GetServerTime() &&
+            ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, t.s5n, 0, 0, 1);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     I2e(t) {
@@ -138,7 +142,9 @@ class ActivityMowingData extends ActivityData_1.ActivityBaseData {
         return this.p2e.sort(this.SNe)
     }
     GetRewardViewData() {
-        var t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MowingTotalPoint"), this.GetTotalPoint().toString());
+        var t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "MowingTotalPoint"), this.GetTotalPoint()
+            .toString());
         return {
             DataPageList: [{
                 DataList: this.GetLevelRewards(),
@@ -154,14 +160,16 @@ class ActivityMowingData extends ActivityData_1.ActivityBaseData {
     }
     SetLevelRewardStateToGot(t) {
         var e, t = this.M2e.get(t);
-        t && (t.RewardState = 2, [e] = this.E2e(Protocol_1.Aki.Protocol.zps.ovs), t.RewardState = 2, t.RewardButtonText = e)
+        t && (t.RewardState = 2, [e] = this.E2e(Protocol_1.Aki.Protocol.zps.ovs), t.RewardState = 2, t
+            .RewardButtonText = e)
     }
     SetPointRewardState(t) {
         var e, t = this.v2e.get(t);
         t && ([e] = this.E2e(Protocol_1.Aki.Protocol.zps.ovs), t.RewardState = 2, t.RewardButtonText = e)
     }
     GetInstanceCurrentPoint(t) {
-        return this.MowingLevelInfoDict.get(t)?.Eps ?? 0
+        return this.MowingLevelInfoDict.get(t)
+            ?.Eps ?? 0
     }
     SetInstanceCurrentSelectedDiff(t, e) {
         t = this.MowingLevelInfoDict.get(t);
@@ -178,16 +186,23 @@ class ActivityMowingData extends ActivityData_1.ActivityBaseData {
     UpdateLevelRewards(t) {
         for (const r of t.Ips) {
             var e, i;
-            this.MowingLevelInfoDict.get(r.s5n) ? (this.MowingLevelInfoDict?.set(r.s5n, r), e = r, i = KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(e.s5n), e = this.S2e(e, i), (i = this.M2e.get(r.s5n)).RewardState = e.RewardState, i.RewardButtonText = e.RewardButtonText) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 49, "后端推了一个不存在的割草副本数据", ["id", r.s5n.toString()])
+            this.MowingLevelInfoDict.get(r.s5n) ? (this.MowingLevelInfoDict?.set(r.s5n, r), e = r, i =
+                    KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(e.s5n), e =
+                    this.S2e(e, i), (i = this.M2e.get(r.s5n))
+                    .RewardState = e.RewardState, i.RewardButtonText = e.RewardButtonText) : Log_1.Log
+                .CheckDebug() && Log_1.Log.Debug("Activity", 49, "后端推了一个不存在的割草副本数据", ["id", r.s5n.toString()])
         }
     }
     GetLevelDiffIndex(t) {
         var e = this.MowingLevelInfoDict.get(t);
-        return e ? KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(t).DifficultyOptions.indexOf(e.z6n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 49, "当前[击杀积分|KillMonstersScores]没有割草活动副本数据"), 0)
+        return e ? KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(t)
+            .DifficultyOptions.indexOf(e.z6n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 49,
+                "当前[击杀积分|KillMonstersScores]没有割草活动副本数据"), 0)
     }
     GetLevelDiffRecommendLevel(t) {
         t = this.MowingLevelInfoDict.get(t);
-        return t ? TakeWeedsDifficultyById_1.configTakeWeedsDifficultyById.GetConfig(t.z6n)?.RecommendedLevel ?? 0 : 0
+        return t ? TakeWeedsDifficultyById_1.configTakeWeedsDifficultyById.GetConfig(t.z6n)
+            ?.RecommendedLevel ?? 0 : 0
     }
     GetTotalPoint() {
         let t = 0;
@@ -203,14 +218,17 @@ class ActivityMowingData extends ActivityData_1.ActivityBaseData {
         return !!t && t.Mps <= TimeUtil_1.TimeUtil.GetServerTime()
     }
     GetActivityLevelCountdownText(t) {
-        t = (this.MowingLevelInfoDict?.get(t)).Mps - TimeUtil_1.TimeUtil.GetServerTime();
+        t = (this.MowingLevelInfoDict?.get(t))
+            .Mps - TimeUtil_1.TimeUtil.GetServerTime();
         return t <= 0 ? "" : this.L2e(t)
     }
     L2e(t) {
         var t = Math.max(t, TimeUtil_1.TimeUtil.Minute),
             e = this.jNe(t),
-            t = TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, e[0], e[1]).CountDownText ?? "";
-        return StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityMowing_UnlockCondition"), t)
+            t = TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, e[0], e[1])
+            .CountDownText ?? "";
+        return StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+            "ActivityMowing_UnlockCondition"), t)
     }
     jNe(t) {
         return t > CommonDefine_1.SECOND_PER_DAY ? [3, 3] : t > CommonDefine_1.SECOND_PER_HOUR ? [2, 2] : [1, 1]

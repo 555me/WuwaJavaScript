@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbElementDamage = void 0;
 class FbElementDamage {
     constructor(t) {
-        this.FbDataInternal = t, this.I3h = !1, this.T3h = 0, this.F3h = !1, this.N3h = 0, this.V3h = !1, this.j3h = 0, this.H3h = !1, this.W3h = 0, this.Q3h = !1, this.K3h = 0, this.$3h = !1, this.X3h = 0, this.Y3h = !1, this.z3h = 0, this.J3h = !1, this.Z3h = 0
+        this.FbDataInternal = t, this.I3h = !1, this.T3h = 0, this.F3h = !1, this.N3h = 0, this.V3h = !1, this.j3h =
+            0, this.H3h = !1, this.W3h = 0, this.Q3h = !1, this.K3h = 0, this.$3h = !1, this.X3h = 0, this.Y3h = !1,
+            this.z3h = 0, this.J3h = !1, this.Z3h = 0
     }
     static Create(t) {
         if (t) return new FbElementDamage(t)

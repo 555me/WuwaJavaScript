@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSetEntityTag = void 0;
 class FbSetEntityTag {
     constructor(t) {
-        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.Rvh = !1, this.wvh = void 0, this.Pvh = !1, this.Uvh = void 0, this.Gfh = !1, this.Ofh = 0, this.Dvh = !1, this.Bvh = !1
+        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.Rvh = !1, this.wvh = void 0, this.Pvh = !1, this
+            .Uvh = void 0, this.Gfh = !1, this.Ofh = 0, this.Dvh = !1, this.Bvh = !1
     }
     static Create(t) {
         if (t) return new FbSetEntityTag(t)

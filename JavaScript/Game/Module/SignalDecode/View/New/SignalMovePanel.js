@@ -10,7 +10,8 @@ const UE = require("ue"),
     SignalLineItem_1 = require("./SignalLineItem");
 class SignalMovePanel extends UiComponentsAction_1.UiComponentsAction {
     constructor() {
-        super(...arguments), this.UEo = void 0, this.AEo = void 0, this.PEo = void 0, this.xEo = void 0, this.aBn = void 0, this.$Rr = void 0, this.Ist = 0
+        super(...arguments), this.UEo = void 0, this.AEo = void 0, this.PEo = void 0, this.xEo = void 0, this
+            .aBn = void 0, this.$Rr = void 0, this.Ist = 0
     }
     async Init(t, i) {
         t.SetAnchorOffsetY(0), await this.CreateThenShowByActorAsync(t.GetOwner()), this.InitByGameplayType(i)
@@ -25,7 +26,10 @@ class SignalMovePanel extends UiComponentsAction_1.UiComponentsAction {
         ]
     }
     OnStart() {
-        this.AEo = this.GetItem(0), this.PEo = this.GetItem(1), this.xEo = this.GetItem(2), this.aBn = this.GetItem(3), this.$Rr = this.GetHorizontalLayout(4), this.$Rr.SetEnable(!1), this.$Rr.SetAlign(3), this.wEo(), this.AEo.SetUIActive(!1), this.xEo.SetUIActive(!1), this.PEo.SetUIActive(!1), this.aBn.SetUIActive(!1)
+        this.AEo = this.GetItem(0), this.PEo = this.GetItem(1), this.xEo = this.GetItem(2), this.aBn = this
+            .GetItem(3), this.$Rr = this.GetHorizontalLayout(4), this.$Rr.SetEnable(!1), this.$Rr.SetAlign(3),
+            this.wEo(), this.AEo.SetUIActive(!1), this.xEo.SetUIActive(!1), this.PEo.SetUIActive(!1), this.aBn
+            .SetUIActive(!1)
     }
     wEo() {
         var t = ModelManager_1.ModelManager.SignalDecodeModel,
@@ -38,20 +42,25 @@ class SignalMovePanel extends UiComponentsAction_1.UiComponentsAction {
         for (let i = 0; i < e.length; ++i) {
             var r, l = e[i],
                 g = Number(l) ?? 0;
-            i !== e.length - 1 && 0 !== g && (l = LguiUtil_1.LguiUtil.CopyItem(this.xEo, this.$Rr.RootUIComp), (r = new SignalLineItem_1.SignalLineItem(0, h, s, n)).Init(l, a), this.UEo.push(r), a -= r.Width);
+            i !== e.length - 1 && 0 !== g && (l = LguiUtil_1.LguiUtil.CopyItem(this.xEo, this.$Rr.RootUIComp), (
+                    r = new SignalLineItem_1.SignalLineItem(0, h, s, n))
+                .Init(l, a), this.UEo.push(r), a -= r.Width);
             let t = void 0;
             switch (g) {
                 case 1:
                     var _ = LguiUtil_1.LguiUtil.CopyItem(this.PEo, this.$Rr.RootUIComp);
-                    (t = new SignalItem_1.SignalItem(g, h, s, n)).Init(_, a);
+                    (t = new SignalItem_1.SignalItem(g, h, s, n))
+                    .Init(_, a);
                     break;
                 case 2:
                     _ = LguiUtil_1.LguiUtil.CopyItem(this.AEo, this.$Rr.RootUIComp);
-                    (t = new SignalItem_1.SignalItem(g, h, s, n)).Init(_, a);
+                    (t = new SignalItem_1.SignalItem(g, h, s, n))
+                    .Init(_, a);
                     break;
                 default:
                     var c = LguiUtil_1.LguiUtil.CopyItem(this.xEo, this.$Rr.RootUIComp);
-                    (t = new SignalLineItem_1.SignalLineItem(0, h, s, n)).Init(c, a)
+                    (t = new SignalLineItem_1.SignalLineItem(0, h, s, n))
+                    .Init(c, a)
             }
             0 === g && o && t.AddWidth(this.aBn.Width), a -= t.Width, this.UEo.push(t)
         }
@@ -89,7 +98,8 @@ class SignalMovePanel extends UiComponentsAction_1.UiComponentsAction {
     bEo() {
         var t = this.$Rr.RootUIComp.GetAnchorOffsetX();
         for (const e of this.UEo) {
-            var i = t + e.GetRootItem().GetAnchorOffsetX();
+            var i = t + e.GetRootItem()
+                .GetAnchorOffsetX();
             e.Update(i)
         }
     }

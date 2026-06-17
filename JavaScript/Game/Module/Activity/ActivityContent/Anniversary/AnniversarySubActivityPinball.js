@@ -19,7 +19,8 @@ class AnniversarySubActivityPinball extends AnniversarySubActivityDataBase_1.Ann
         return this.gV_ || (this.gV_ = this.GetActivityData()), this.gV_
     }
     ClickOpenView() {
-        this.ActivityData?.IsUnLock() && ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenMainRootView()
+        this.ActivityData?.IsUnLock() && ActivityControllerHolder_1.ActivityControllerHolder.PinballController
+            .OpenMainRootView()
     }
     GetNewChapter() {
         if (this.ActivityData) {
@@ -54,7 +55,8 @@ class AnniversarySubActivityPinball extends AnniversarySubActivityDataBase_1.Ann
                     if (0 < v.DropId) {
                         var t = DropPackageById_1.configDropPackageById.GetConfig(v.DropId);
                         if (t)
-                            for (var [e, a] of t.DropPreview) e === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (this.JXt += a)
+                            for (var [e, a] of t.DropPreview) e === AnniversaryActivityData_1
+                                .PERSONAL_ITEM_CONFIG_ID && (this.JXt += a)
                     }
         }
         if (this.ActivityData) {
@@ -63,7 +65,8 @@ class AnniversarySubActivityPinball extends AnniversarySubActivityDataBase_1.Ann
                 for (const l of r) {
                     var n = l.RewardList;
                     if (n)
-                        for (var [s, o] of n) s.ItemId === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && l.IsFinished && (i += o)
+                        for (var [s, o] of n) s.ItemId === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID &&
+                            l.IsFinished && (i += o)
                 }
         }
         return [i, this.JXt]
@@ -73,7 +76,11 @@ exports.AnniversarySubActivityPinball = AnniversarySubActivityPinball;
 class AnniversarySubActivityPinballUiItem extends AnniversaryActivityEnterItem_1.AnniversaryActivityEnterItem {
     ChildUpdateTips() {
         var i, r, t = this.GetText(1);
-        t && this.Data && (t.SetUIActive(!1), r = this.Data) && r.ActivityData?.IsUnLock() && (r.GetNewChapter() ? (t.SetUIActive(!0), t.ShowTextNew("Activity_Anniversary2_01_New")) : 0 < (r = r.GetNextLockedChapterTime()) && (i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Activity_Anniversary2_01_Time"), r = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(r, i)) && (t.SetUIActive(!0), t.SetText(r)))
+        t && this.Data && (t.SetUIActive(!1), r = this.Data) && r.ActivityData?.IsUnLock() && (r
+        .GetNewChapter() ? (t.SetUIActive(!0), t.ShowTextNew("Activity_Anniversary2_01_New")) : 0 < (r = r
+                .GetNextLockedChapterTime()) && (i = ConfigManager_1.ConfigManager.TextConfig
+                .GetMultiTextByKey("Activity_Anniversary2_01_Time"), r = ModelManager_1.ModelManager
+                .ActivityModel.GetRemainTimeText(r, i)) && (t.SetUIActive(!0), t.SetText(r)))
     }
 }
 exports.AnniversarySubActivityPinballUiItem = AnniversarySubActivityPinballUiItem;

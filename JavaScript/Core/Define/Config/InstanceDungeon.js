@@ -69,10 +69,12 @@ class InstanceDungeon {
         return GameUtils_1.GameUtils.ConvertToArray(this.bornrotationLength(), this.bornrotation, this)
     }
     get RecoverWorldLocation() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recoverworldlocationLength(), this.recoverworldlocation, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.recoverworldlocationLength(), this.recoverworldlocation,
+            this)
     }
     get ExitDungeonConfirmId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.exitdungeonconfirmidLength(), this.exitdungeonconfirmid, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.exitdungeonconfirmidLength(), this.exitdungeonconfirmid,
+            this)
     }
     get EntranceEntities() {
         return GameUtils_1.GameUtils.ConvertToArray(this.entranceentitiesLength(), this.entranceentities, this)
@@ -111,7 +113,8 @@ class InstanceDungeon {
         return this.dropvisionlimit()
     }
     get SharedTreasureGroup() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.sharedtreasuregroupLength(), this.sharedtreasuregroup, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.sharedtreasuregroupLength(), this.sharedtreasuregroup,
+            this)
     }
     get EnterControlId() {
         return this.entercontrolid()
@@ -129,19 +132,23 @@ class InstanceDungeon {
         return this.entitylevel()
     }
     get RecommendLevel() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.recommendlevelLength(), this.recommendlevelKey, this.recommendlevelValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.recommendlevelLength(), this.recommendlevelKey, this
+            .recommendlevelValue, this)
     }
     recommendlevelKey(t) {
-        return this.recommendlevel(t)?.key()
+        return this.recommendlevel(t)
+            ?.key()
     }
     recommendlevelValue(t) {
-        return this.recommendlevel(t)?.value()
+        return this.recommendlevel(t)
+            ?.value()
     }
     get RecommendRole() {
         return GameUtils_1.GameUtils.ConvertToArray(this.recommendroleLength(), this.recommendrole, this)
     }
     get RecommendRoleBottom() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recommendrolebottomLength(), this.recommendrolebottom, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendrolebottomLength(), this.recommendrolebottom,
+            this)
     }
     get RecommendElement() {
         return GameUtils_1.GameUtils.ConvertToArray(this.recommendelementLength(), this.recommendelement, this)
@@ -180,22 +187,27 @@ class InstanceDungeon {
         return GameUtils_1.GameUtils.ConvertToMap(this.subtitleLength(), this.subtitleKey, this.subtitleValue, this)
     }
     subtitleKey(t) {
-        return this.subtitle(t)?.key()
+        return this.subtitle(t)
+            ?.key()
     }
     subtitleValue(t) {
-        return this.subtitle(t)?.value()
+        return this.subtitle(t)
+            ?.value()
     }
     get ViewMapId() {
         return this.viewmapid()
     }
     get RenderSettings() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rendersettingsLength(), this.rendersettingsKey, this.rendersettingsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.rendersettingsLength(), this.rendersettingsKey, this
+            .rendersettingsValue, this)
     }
     rendersettingsKey(t) {
-        return this.rendersettings(t)?.key()
+        return this.rendersettings(t)
+            ?.key()
     }
     rendersettingsValue(t) {
-        return this.rendersettings(t)?.value()
+        return this.rendersettings(t)
+            ?.value()
     }
     get IsFogFullUnlock() {
         return this.isfogfullunlock()
@@ -261,7 +273,8 @@ class InstanceDungeon {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsInstanceDungeon(t, i) {
-        return (i || new InstanceDungeon).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InstanceDungeon)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -274,7 +287,8 @@ class InstanceDungeon {
     mapname(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     insttype() {
         var t = this.J7.__offset(this.z7, 10);
@@ -309,7 +323,9 @@ class InstanceDungeon {
     }
     customtypesArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEntitylevelidsAt(t) {
         return this.entitylevelids(t)
@@ -324,7 +340,9 @@ class InstanceDungeon {
     }
     entitylevelidsArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     minimapid() {
         var t = this.J7.__offset(this.z7, 24);
@@ -336,7 +354,8 @@ class InstanceDungeon {
     sublevels(t, i) {
         var s = this.J7.__offset(this.z7, 26),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     sublevelsLength() {
         var t = this.J7.__offset(this.z7, 26);
@@ -359,7 +378,9 @@ class InstanceDungeon {
     }
     roletypelistArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetTrialroleinfoAt(t) {
         return this.trialroleinfo(t)
@@ -374,7 +395,9 @@ class InstanceDungeon {
     }
     trialroleinfoArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     trialroleformation() {
         var t = this.J7.__offset(this.z7, 34);
@@ -397,7 +420,9 @@ class InstanceDungeon {
     }
     bornpositionArray() {
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetBornrotationAt(t) {
         return this.bornrotation(t)
@@ -412,7 +437,9 @@ class InstanceDungeon {
     }
     bornrotationArray() {
         var t = this.J7.__offset(this.z7, 40);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRecoverworldlocationAt(t) {
         return this.recoverworldlocation(t)
@@ -427,7 +454,9 @@ class InstanceDungeon {
     }
     recoverworldlocationArray() {
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetExitdungeonconfirmidAt(t) {
         return this.exitdungeonconfirmid(t)
@@ -442,14 +471,17 @@ class InstanceDungeon {
     }
     exitdungeonconfirmidArray() {
         var t = this.J7.__offset(this.z7, 44);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEntranceentitiesAt(t, i) {
         return this.entranceentities(t)
     }
     entranceentities(t, i) {
         var s = this.J7.__offset(this.z7, 46);
-        return s ? (i || new DungeonEntrance_1.DungeonEntrance).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DungeonEntrance_1.DungeonEntrance)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     entranceentitiesLength() {
         var t = this.J7.__offset(this.z7, 46);
@@ -468,12 +500,15 @@ class InstanceDungeon {
     }
     exitentitiesArray() {
         var t = this.J7.__offset(this.z7, 48);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     dungeondesc(t) {
         var i = this.J7.__offset(this.z7, 50),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     title() {
         var t = this.J7.__offset(this.z7, 52);
@@ -482,7 +517,8 @@ class InstanceDungeon {
     bannerpath(t) {
         var i = this.J7.__offset(this.z7, 54),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetMonsterpreviewAt(t) {
         return this.monsterpreview(t)
@@ -497,12 +533,15 @@ class InstanceDungeon {
     }
     monsterpreviewArray() {
         var t = this.J7.__offset(this.z7, 56);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     monstertips(t) {
         var i = this.J7.__offset(this.z7, 58),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     firstrewardid() {
         var t = this.J7.__offset(this.z7, 60);
@@ -537,7 +576,9 @@ class InstanceDungeon {
     }
     sharedtreasuregroupArray() {
         var t = this.J7.__offset(this.z7, 70);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     entercontrolid() {
         var t = this.J7.__offset(this.z7, 72);
@@ -556,17 +597,21 @@ class InstanceDungeon {
     }
     enterconditionArray() {
         var t = this.J7.__offset(this.z7, 74);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     enterconditiontext(t) {
         var i = this.J7.__offset(this.z7, 76),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     difficultyicon(t) {
         var i = this.J7.__offset(this.z7, 78),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     entitylevel() {
         var t = this.J7.__offset(this.z7, 80);
@@ -577,7 +622,8 @@ class InstanceDungeon {
     }
     recommendlevel(t, i) {
         var s = this.J7.__offset(this.z7, 82);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     recommendlevelLength() {
         var t = this.J7.__offset(this.z7, 82);
@@ -596,7 +642,9 @@ class InstanceDungeon {
     }
     recommendroleArray() {
         var t = this.J7.__offset(this.z7, 84);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRecommendrolebottomAt(t) {
         return this.recommendrolebottom(t)
@@ -611,7 +659,9 @@ class InstanceDungeon {
     }
     recommendrolebottomArray() {
         var t = this.J7.__offset(this.z7, 86);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRecommendelementAt(t) {
         return this.recommendelement(t)
@@ -626,7 +676,9 @@ class InstanceDungeon {
     }
     recommendelementArray() {
         var t = this.J7.__offset(this.z7, 88);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     shareattri() {
         var t = this.J7.__offset(this.z7, 90);
@@ -645,7 +697,9 @@ class InstanceDungeon {
     }
     fightinfodttypeArray() {
         var t = this.J7.__offset(this.z7, 92);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     savedays() {
         var t = this.J7.__offset(this.z7, 94);
@@ -657,7 +711,8 @@ class InstanceDungeon {
     limitviewname(t, i) {
         var s = this.J7.__offset(this.z7, 96),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     limitviewnameLength() {
         var t = this.J7.__offset(this.z7, 96);
@@ -676,7 +731,9 @@ class InstanceDungeon {
     }
     funclimitArray() {
         var t = this.J7.__offset(this.z7, 98);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     canuseitem() {
         var t = this.J7.__offset(this.z7, 100);
@@ -703,7 +760,8 @@ class InstanceDungeon {
     }
     subtitle(t, i) {
         var s = this.J7.__offset(this.z7, 110);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     subtitleLength() {
         var t = this.J7.__offset(this.z7, 110);
@@ -718,7 +776,8 @@ class InstanceDungeon {
     }
     rendersettings(t, i) {
         var s = this.J7.__offset(this.z7, 114);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     rendersettingsLength() {
         var t = this.J7.__offset(this.z7, 114);
@@ -761,7 +820,9 @@ class InstanceDungeon {
     }
     subpackageidlistArray() {
         var t = this.J7.__offset(this.z7, 128);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     isexitonlineteam() {
         var t = this.J7.__offset(this.z7, 130);
@@ -770,7 +831,8 @@ class InstanceDungeon {
     subinstancetitle(t) {
         var i = this.J7.__offset(this.z7, 132),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     autoleavetime() {
         var t = this.J7.__offset(this.z7, 134);
@@ -787,7 +849,8 @@ class InstanceDungeon {
     failtips(t) {
         var i = this.J7.__offset(this.z7, 140),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     verifycreaturegen() {
         var t = this.J7.__offset(this.z7, 142);
@@ -806,7 +869,9 @@ class InstanceDungeon {
     }
     difficultylevelArray() {
         var t = this.J7.__offset(this.z7, 144);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDifficultydescAt(t) {
         return this.difficultydesc(t)
@@ -814,7 +879,8 @@ class InstanceDungeon {
     difficultydesc(t, i) {
         var s = this.J7.__offset(this.z7, 146),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     difficultydescLength() {
         var t = this.J7.__offset(this.z7, 146);
@@ -833,7 +899,9 @@ class InstanceDungeon {
     }
     dropArray() {
         var t = this.J7.__offset(this.z7, 148);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     entercount() {
         var t = this.J7.__offset(this.z7, 150);
@@ -846,7 +914,8 @@ class InstanceDungeon {
     icontagpath(t) {
         var i = this.J7.__offset(this.z7, 154),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.InstanceDungeon = InstanceDungeon;

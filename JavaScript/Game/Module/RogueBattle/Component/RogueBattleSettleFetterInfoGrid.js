@@ -16,7 +16,8 @@ class RogueBattleSettleFetterInfoGrid extends GridProxyAbstract_1.GridProxyAbstr
     }
     Refresh(e, t, r) {
         var i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(e.v9n);
-        void 0 !== i && (this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RogueRes_FightFormation_RoleLevel", e.F6n.toString()))
+        void 0 !== i && (this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(2), "RogueRes_FightFormation_RoleLevel", e.F6n.toString()))
     }
 }
 exports.RogueBattleSettleFetterInfoGrid = RogueBattleSettleFetterInfoGrid;

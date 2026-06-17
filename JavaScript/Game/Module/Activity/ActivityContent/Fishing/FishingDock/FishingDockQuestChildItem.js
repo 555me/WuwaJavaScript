@@ -14,10 +14,15 @@ class FishingDockQuestChildItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetText(1).SetUIActive(!0)
+        this.GetText(1)
+            .SetUIActive(!0)
     }
     Refresh(t, i, e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.DesText, t.MaxCount), this.GetText(1).SetText("(" + Math.min(t.CurrentCount, t.MaxCount) + "/" + t.MaxCount + ")"), this.GetItem(2).SetUIActive(t.CurrentCount >= t.MaxCount), this.GetText(1).useChangeColor = t.CurrentCount >= t.MaxCount, this.GetText(0).useChangeColor = t.CurrentCount >= t.MaxCount
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.DesText, t.MaxCount), this.GetText(1)
+            .SetText("(" + Math.min(t.CurrentCount, t.MaxCount) + "/" + t.MaxCount + ")"), this.GetItem(2)
+            .SetUIActive(t.CurrentCount >= t.MaxCount), this.GetText(1)
+            .useChangeColor = t.CurrentCount >= t.MaxCount, this.GetText(0)
+            .useChangeColor = t.CurrentCount >= t.MaxCount
     }
 }
 exports.FishingDockQuestChildItem = FishingDockQuestChildItem;

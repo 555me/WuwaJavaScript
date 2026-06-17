@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RedDotDirectTrainProEntry = exports.RedDotDirectTrainPro = exports.RedDotDirectTrain = void 0;
 const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
-    ActivityDirectTrainHelper_1 = require("../../../../Module/Activity/ActivityContent/DirectTrain/ActivityDirectTrainHelper"),
+    ActivityDirectTrainHelper_1 = require(
+        "../../../../Module/Activity/ActivityContent/DirectTrain/ActivityDirectTrainHelper"),
     RedDotBase_1 = require("../../../RedDotBase");
 class RedDotDirectTrain extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
@@ -24,7 +25,8 @@ class RedDotDirectTrainPro extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate]
     }
     OnCheck(e) {
-        return !(!e || 0 === e || !ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen) && ModelManager_1.ModelManager.ActivityDirectTrainModel.CheckDirectTrainProRedDotById(e)
+        return !(!e || 0 === e || !ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen) &&
+            ModelManager_1.ModelManager.ActivityDirectTrainModel.CheckDirectTrainProRedDotById(e)
     }
 }
 exports.RedDotDirectTrainPro = RedDotDirectTrainPro;
@@ -36,7 +38,8 @@ class RedDotDirectTrainProEntry extends RedDotBase_1.RedDotBase {
         return !1
     }
     OnCheck(e) {
-        return !!ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen && (ModelManager_1.ModelManager.DirectTrainModel?.HasUnReadSubActivity() ?? !1)
+        return !!ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen && (ModelManager_1.ModelManager
+            .DirectTrainModel?.HasUnReadSubActivity() ?? !1)
     }
 }
 exports.RedDotDirectTrainProEntry = RedDotDirectTrainProEntry;

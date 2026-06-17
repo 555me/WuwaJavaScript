@@ -19,7 +19,10 @@ class AdvanceNoticeNewJourneyTabView extends AdvanceNoticeTabViewBase_1.AdvanceN
     RefreshView() {
         var e = this.ViewModel.CurrentSubTabId,
             e = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabStoryById(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Description), this.SetTextureWithPath(this.GetTexture(0), e.MainPic), this.GetScrollViewWithScrollbar(4).SetScrollProgress(0)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(2), e.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Description),
+            this.SetTextureWithPath(this.GetTexture(0), e.MainPic), this.GetScrollViewWithScrollbar(4)
+            .SetScrollProgress(0)
     }
 }
 exports.AdvanceNoticeNewJourneyTabView = AdvanceNoticeNewJourneyTabView;

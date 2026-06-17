@@ -14,7 +14,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     ActivityData_1 = require("../Activity/ActivityData");
 class WeeklyRogueData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.Score = 0, this.LastInstInfo = void 0, this.AwardsInfoList = void 0, this.CycleId = 0, this.WorldLevel = 0, this.FreeCount = 0, this.FreeCountMax = 0
+        super(...arguments), this.Score = 0, this.LastInstInfo = void 0, this.AwardsInfoList = void 0, this
+            .CycleId = 0, this.WorldLevel = 0, this.FreeCount = 0, this.FreeCountMax = 0
     }
     GetExDataRedPointShowState() {
         return !1
@@ -23,10 +24,15 @@ class WeeklyRogueData extends ActivityData_1.ActivityBaseData {
         return !!this.CheckIfInShowTime() && (this.HasScoreRewardEnable() || this.HasNewCycle())
     }
     SaveFirstCheckRedDotState() {
-        return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, this.CycleId, 0, 0) || (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.CycleId, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRedDotInfoRefresh), !1)
+        return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, this.CycleId, 0,
+            0) || (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.CycleId, 0, 0,
+            1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot,
+            this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .WeeklyRogueRedDotInfoRefresh), !1)
     }
     HasNewCycle() {
-        return !!this.GetPreGuideQuestFinishState() && !this.IsScoreRewardAllReceive() && !ModelManager_1.ModelManager.ActivityModel?.GetActivityCacheData(this.Id, 0, this.CycleId, 0, 0)
+        return !!this.GetPreGuideQuestFinishState() && !this.IsScoreRewardAllReceive() && !ModelManager_1
+            .ModelManager.ActivityModel?.GetActivityCacheData(this.Id, 0, this.CycleId, 0, 0)
     }
     HasScoreRewardEnable() {
         return this.AwardsInfoList?.some(e => e.zps === Protocol_1.Aki.Protocol.zps.CMs) ?? !1
@@ -43,7 +49,8 @@ class WeeklyRogueData extends ActivityData_1.ActivityBaseData {
     }
     GetScoreRewardStateById(t) {
         var e = this.AwardsInfoList?.find(e => e.v9n === t);
-        return e?.zps === Protocol_1.Aki.Protocol.zps.ovs ? 2 : e?.zps === Protocol_1.Aki.Protocol.zps.Z6n ? 0 : 1
+        return e?.zps === Protocol_1.Aki.Protocol.zps.ovs ? 2 : e?.zps === Protocol_1.Aki.Protocol.zps.Z6n ? 0 :
+            1
     }
     GetCycleConfig() {
         return ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyCycleConfig(this.CycleId)
@@ -59,7 +66,9 @@ class WeeklyRogueData extends ActivityData_1.ActivityBaseData {
             t = (e.BlackFlowerCost.forEach((e, t) => {
                 t < r && (r = t), t > i && (i = t)
             }), 0);
-        return t = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel < r ? e.BlackFlowerCost.get(r) ?? 0 : ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel > i ? e.BlackFlowerCost.get(i) ?? 0 : e.BlackFlowerCost.get(ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel) ?? 0
+        return t = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel < r ? e.BlackFlowerCost.get(r) ??
+            0 : ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel > i ? e.BlackFlowerCost.get(i) ?? 0 :
+            e.BlackFlowerCost.get(ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel) ?? 0
     }
     GetLvInfo() {
         var e = this.GetCycleConfig();
@@ -68,7 +77,9 @@ class WeeklyRogueData extends ActivityData_1.ActivityBaseData {
             t = (e.Diff.forEach((e, t) => {
                 t < r && (r = t), t > i && (i = t)
             }), 0);
-        return t = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel < r ? e.Diff.get(r) ?? 0 : ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel > i ? e.Diff.get(i) ?? 0 : e.Diff.get(ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel) ?? 0
+        return t = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel < r ? e.Diff.get(r) ?? 0 :
+            ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel > i ? e.Diff.get(i) ?? 0 : e.Diff.get(
+                ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel) ?? 0
     }
     GetScoreRate() {
         var e = this.GetCycleConfig();
@@ -76,19 +87,29 @@ class WeeklyRogueData extends ActivityData_1.ActivityBaseData {
     }
     GetCycleCountDownData() {
         let e = this.GetCycleRemainTime();
-        var t = (e = e <= 1 ? 1 : e) >= CommonDefine_1.SECOND_PER_DAY ? 3 : e >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1,
+        var t = (e = e <= 1 ? 1 : e) >= CommonDefine_1.SECOND_PER_DAY ? 3 : e >= CommonDefine_1
+            .SECOND_PER_HOUR ? 2 : 1,
             r = e >= CommonDefine_1.SECOND_PER_DAY ? 2 : e >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
         return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(e, t, r)
     }
     OnQuestStateChange(e, t) {
-        !this.LocalConfig.PreShowGuideQuest.includes(e) || t < Protocol_1.Aki.Protocol.hTs.a3_ || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRedDotInfoRefresh))
+        !this.LocalConfig.PreShowGuideQuest.includes(e) || t < Protocol_1.Aki.Protocol.hTs.a3_ || (EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRedDotInfoRefresh))
     }
     PhraseEx(e) {
         var t = e.TN_;
-        t ? (this.CheckIfInShowTime() && (ModelManager_1.ModelManager.WeeklyRogueModel.CurrentActivityId = e.s5n), e = this.CycleId, this.CycleId = t.bN_, e !== t.bN_ && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueCycleRefresh), this.LastInstInfo = t.LN_, this.Score = t.SMs, this.AwardsInfoList = t.wN_, this.WorldLevel = t.cSs, this.FreeCount = Math.max(0, t.rAf - t.iAf), this.FreeCountMax = t.rAf, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRedDotInfoRefresh)) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "WeeklyRogueData无周常数据")
+        t ? (this.CheckIfInShowTime() && (ModelManager_1.ModelManager.WeeklyRogueModel.CurrentActivityId = e
+                .s5n), e = this.CycleId, this.CycleId = t.bN_, e !== t.bN_ && EventSystem_1.EventSystem
+            .Emit(EventDefine_1.EEventName.WeeklyRogueCycleRefresh), this.LastInstInfo = t.LN_, this.Score =
+            t.SMs, this.AwardsInfoList = t.wN_, this.WorldLevel = t.cSs, this.FreeCount = Math.max(0, t
+                .rAf - t.iAf), this.FreeCountMax = t.rAf, EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.WeeklyRogueRedDotInfoRefresh)) : Log_1.Log.CheckError() && Log_1.Log.Error(
+            "WeeklyRogue", 34, "WeeklyRogueData无周常数据")
     }
     GetExDataFinishShowState() {
-        return !(!this.IsUnLock() || !this.GetPreGuideQuestFinishState() || !this.AwardsInfoList || this.AwardsInfoList.some(e => e.zps !== Protocol_1.Aki.Protocol.zps.ovs))
+        return !(!this.IsUnLock() || !this.GetPreGuideQuestFinishState() || !this.AwardsInfoList || this
+            .AwardsInfoList.some(e => e.zps !== Protocol_1.Aki.Protocol.zps.ovs))
     }
 }
 exports.WeeklyRogueData = WeeklyRogueData;

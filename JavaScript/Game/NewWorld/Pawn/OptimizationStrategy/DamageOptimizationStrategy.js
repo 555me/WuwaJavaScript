@@ -10,10 +10,12 @@ class DamageOptimizationStrategy extends BaseOptimizationStrategy_1.BaseOptimiza
         super(...arguments), this.c5u = 0
     }
     OnEnable() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 57, "DamageUIOptimizationStrategy Enable"), this.c5u = ControllerHolder_1.ControllerHolder.DamageUiController.EnableDamageViewOptimization()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 57, "DamageUIOptimizationStrategy Enable"), this
+            .c5u = ControllerHolder_1.ControllerHolder.DamageUiController.EnableDamageViewOptimization()
     }
     OnDisable() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 57, "DamageUIOptimizationStrategy Disable"), ControllerHolder_1.ControllerHolder.DamageUiController.DisableDamageViewOptimization(this.c5u)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 57, "DamageUIOptimizationStrategy Disable"),
+            ControllerHolder_1.ControllerHolder.DamageUiController.DisableDamageViewOptimization(this.c5u)
     }
 }
 exports.DamageOptimizationStrategy = DamageOptimizationStrategy;

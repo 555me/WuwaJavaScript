@@ -12,10 +12,12 @@ class PlayEffect {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsPlayEffect(t, s) {
-        return (s || new PlayEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PlayEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPlayEffect(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PlayEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PlayEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     path(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class PlayEffect {
         return t.endObject()
     }
     static createPlayEffect(t, s, e, i) {
-        return PlayEffect.startPlayEffect(t), PlayEffect.addPath(t, s), PlayEffect.addPos2Type(t, e), PlayEffect.addPos2(t, i), PlayEffect.endPlayEffect(t)
+        return PlayEffect.startPlayEffect(t), PlayEffect.addPath(t, s), PlayEffect.addPos2Type(t, e), PlayEffect
+            .addPos2(t, i), PlayEffect.endPlayEffect(t)
     }
 }
 exports.PlayEffect = PlayEffect;

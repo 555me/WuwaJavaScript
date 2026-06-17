@@ -11,7 +11,8 @@ class TextInputComponent extends HotKeyComponent_1.HotKeyComponent {
     }
     OnRefreshSelfHotKeyState(e) {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), this.SetVisibleMode(2, e?.IsListenerActive() ?? !1))
+        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), this.SetVisibleMode(2, e
+            ?.IsListenerActive() ?? !1))
     }
 }
 exports.TextInputComponent = TextInputComponent;

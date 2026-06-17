@@ -26,13 +26,17 @@ class MapTipsActivateTipPanel extends UiPanelBase_1.UiPanelBase {
         this.SetDistanceTips()
     }
     SetHideTip(e) {
-        void 0 !== e ? this.GetText(1).SetText(e) : this.SetActivatedTip("PlayPointClearDesc_Text"), this.GetButton(2).RootUIComp.SetUIActive(!1)
+        void 0 !== e ? this.GetText(1)
+            .SetText(e) : this.SetActivatedTip("PlayPointClearDesc_Text"), this.GetButton(2)
+            .RootUIComp.SetUIActive(!1)
     }
     SetDistanceTips() {
-        this.SetActivatedTip("QuickTravelOverDistance_Text"), this.GetButton(2).RootUIComp.SetUIActive(!0)
+        this.SetActivatedTip("QuickTravelOverDistance_Text"), this.GetButton(2)
+            .RootUIComp.SetUIActive(!0)
     }
     SetActivatedTip(e, i) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), void 0 !== i && this.GetButton(2).RootUIComp.SetUIActive(i)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), void 0 !== i && this.GetButton(2)
+            .RootUIComp.SetUIActive(i)
     }
 }
 exports.MapTipsActivateTipPanel = MapTipsActivateTipPanel;

@@ -19,7 +19,8 @@ class ShipTowerMonsterWordInfoItem extends GridProxyAbstract_1.GridProxyAbstract
         var e = !!r?.IconPath,
             t = this.GetSprite(1),
             s = this.GetItem(0);
-        e && this.SetSpriteByPath(r.IconPath, t, !1), s.SetUIActive(e), this.GetText(2).SetText(r.Desc)
+        e && this.SetSpriteByPath(r.IconPath, t, !1), s.SetUIActive(e), this.GetText(2)
+            .SetText(r.Desc)
     }
 }
 exports.ShipTowerMonsterWordInfoItem = ShipTowerMonsterWordInfoItem;

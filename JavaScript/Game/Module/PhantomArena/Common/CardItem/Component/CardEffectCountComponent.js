@@ -10,7 +10,8 @@ const UE = require("ue"),
     CardComponentBase_1 = require("../CardComponentBase");
 class CardEffectCountComponent extends CardComponentBase_1.CardComponentBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.Layout = void 0, this.Sequence = void 0, this.Iqm = () => new EffectCountItem
+        super(...arguments), this.Data = void 0, this.Layout = void 0, this.Sequence = void 0, this.Iqm = () =>
+            new EffectCountItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,13 +21,16 @@ class CardEffectCountComponent extends CardComponentBase_1.CardComponentBase {
         ]
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Layout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.Iqm, this.GetItem(2).GetOwner())
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Layout =
+            new GenericLayout_1.GenericLayout(this.GetLayoutBase(1), this.Iqm, this.GetItem(2)
+                .GetOwner())
     }
     OnBeforeDestroy() {
         this.Sequence.Clear()
     }
     XNm() {
-        this.GetText(0).SetText(this.Data.EffectCount + "/" + this.Data.EffectCountMax)
+        this.GetText(0)
+            .SetText(this.Data.EffectCount + "/" + this.Data.EffectCountMax)
     }
     async E$m() {
         this.XNm();
@@ -60,19 +64,25 @@ class CardEffectCountComponent extends CardComponentBase_1.CardComponentBase {
     }
     Refresh(t) {
         var e;
-        t.InFight ? (this.SetActive(!0), e = this.Data?.InFight ?? !1, t.InFight !== e && (this.Data = t, this.XNm(), this.YNm())) : this.SetActive(!1)
+        t.InFight ? (this.SetActive(!0), e = this.Data?.InFight ?? !1, t.InFight !== e && (this.Data = t, this
+            .XNm(), this.YNm())) : this.SetActive(!1)
     }
     async RefreshEffect(t) {
         var e = this.Data.EffectCountMax,
             s = this.Data.EffectCount;
-        (this.Data = t).EffectCount === e ? await this.E$m() : t.EffectCount > s ? await this.I$m(s, t.EffectCount) : 0 === t.EffectCount && await this.T$m()
+        (this.Data = t)
+        .EffectCount === e ? await this.E$m() : t.EffectCount > s ? await this.I$m(s, t.EffectCount) : 0 === t
+            .EffectCount && await this.T$m()
     }
 }
 exports.CardEffectCountComponent = CardEffectCountComponent;
 class EffectCountItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Sequence = void 0, this.$xt = t => {
-            "Use" === t ? (this.GetItem(2).SetUIActive(!1), this.GetItem(0).SetUIActive(!1)) : "Full" === t && this.GetItem(0).SetUIActive(!1)
+            "Use" === t ? (this.GetItem(2)
+                    .SetUIActive(!1), this.GetItem(0)
+                    .SetUIActive(!1)) : "Full" === t && this.GetItem(0)
+                .SetUIActive(!1)
         }
     }
     OnRegisterComponent() {
@@ -83,16 +93,20 @@ class EffectCountItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.$xt), this.GetItem(2).SetUIActive(!1)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence
+            .BindOnEndSequenceEvent(this.$xt), this.GetItem(2)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.Sequence.Clear()
     }
     Refresh(t) {
-        this.GetItem(0).SetUIActive(t.IsActive)
+        this.GetItem(0)
+            .SetUIActive(t.IsActive)
     }
     async ActiveSequence() {
-        this.GetItem(0).SetUIActive(!0);
+        this.GetItem(0)
+            .SetUIActive(!0);
         var t = new CustomPromise_1.CustomPromise;
         await this.Sequence.PlaySequenceAsync("Add", t)
     }
@@ -101,7 +115,8 @@ class EffectCountItem extends GridProxyAbstract_1.GridProxyAbstract {
         await this.Sequence.PlaySequenceAsync("Use", t)
     }
     async FullSequence() {
-        this.GetItem(2).SetUIActive(!0);
+        this.GetItem(2)
+            .SetUIActive(!0);
         var t = new CustomPromise_1.CustomPromise;
         await this.Sequence.PlaySequenceAsync("Full", t)
     }

@@ -25,21 +25,29 @@ class FloroRanchDifficultyItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, i) {
-        var r = (this.Pe = t).Difficulty;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FloroRanchDefine_1.floroRanchDifficultyTextId[r]), this.GetSprite(3)?.SetUIActive(!t.IsUnLock), this.GetSprite(2)?.SetUIActive(t.IsFinished), this.GetItem(4)?.SetUIActive(t.HasRedDot)
+        var r = (this.Pe = t)
+            .Difficulty;
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FloroRanchDefine_1.floroRanchDifficultyTextId[r]),
+            this.GetSprite(3)
+            ?.SetUIActive(!t.IsUnLock), this.GetSprite(2)
+            ?.SetUIActive(t.IsFinished), this.GetItem(4)
+            ?.SetUIActive(t.HasRedDot)
     }
     SetToggleCallBack(t) {
         this.OnToggleCallBack = t
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(t)
+        this.GetExtendToggle(0)
+            .SetToggleState(t)
     }
     GetKey(t, e) {
         return t.Id
     }
     OnSelected(t) {
-        this.SetToggleState(!0), this.GetItem(4)?.SetUIActive(!1), this.Pe.HasRedDot && FloroRanchController_1.FloroRanchController.RequestSubDungeonRead(this.Pe.Id)
+        this.SetToggleState(!0), this.GetItem(4)
+            ?.SetUIActive(!1), this.Pe.HasRedDot && FloroRanchController_1.FloroRanchController
+            .RequestSubDungeonRead(this.Pe.Id)
     }
     OnDeselected(t) {
         this.SetToggleState(!1)

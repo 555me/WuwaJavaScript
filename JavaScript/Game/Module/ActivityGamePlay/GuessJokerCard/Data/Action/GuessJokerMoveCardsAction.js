@@ -19,11 +19,15 @@ class GuessJokerMoveCardsAction extends GuessJokerActionBase_1.GuessJokerActionB
                     var t = [];
                     for (const o of this.kRu) {
                         var i, r = s.GetCardItemById(o);
-                        r && (i = r.GetPositionType()) !== this.l$t && ((i = s.GetPositionPanel(i)) && i.RemoveCardByCardId(o), t.push(r))
+                        r && (i = r.GetPositionType()) !== this.l$t && ((i = s.GetPositionPanel(i)) && i
+                            .RemoveCardByCardId(o), t.push(r))
                     }
-                    t.sort((s, e) => s.GetGlobalIndex() - e.GetGlobalIndex()), e.AddCardByItemList(t), s.UpdateCardItemsHierarchyIndex(), 7 === e.Position && AudioSystem_1.AudioSystem.PostEvent("play_ui_springfestival_ghostcard_card_discard"), this.AnimateCardsToTarget(this.l$t, e, () => {
-                        this.Done = !0
-                    })
+                    t.sort((s, e) => s.GetGlobalIndex() - e.GetGlobalIndex()), e.AddCardByItemList(t), s
+                        .UpdateCardItemsHierarchyIndex(), 7 === e.Position && AudioSystem_1.AudioSystem
+                        .PostEvent("play_ui_springfestival_ghostcard_card_discard"), this.AnimateCardsToTarget(
+                            this.l$t, e, () => {
+                                this.Done = !0
+                            })
                 } else this.Done = !0
             }
         else this.Done = !0

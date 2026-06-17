@@ -13,10 +13,13 @@ class NewPlayerSupportRoleSpineItem extends NewPlayerSupportRoleBaseItem_1.NewPl
         ]
     }
     OnStart() {
-        this.GetItem(0).SetUIActive(!1), this.GetTexture(1).SetUIActive(!1)
+        this.GetItem(0)
+            .SetUIActive(!1), this.GetTexture(1)
+            .SetUIActive(!1)
     }
     Refresh() {
-        this.GetSpine(2).SetAnimation(0, "idle", !0)
+        this.GetSpine(2)
+            .SetAnimation(0, "idle", !0)
     }
 }
 exports.NewPlayerSupportRoleSpineItem = NewPlayerSupportRoleSpineItem;

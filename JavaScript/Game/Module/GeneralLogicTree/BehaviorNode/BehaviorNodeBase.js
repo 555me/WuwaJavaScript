@@ -9,7 +9,13 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     BehaviorTreeTagComponent_1 = require("../BaseBehaviorTree/BehaviorTreeTagComponent");
 class BehaviorNodeBase extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer {
     constructor(e) {
-        super(), this.BtType = void 0, this.Context = void 0, this.InnerTreeIncId = void 0, this.InnerTreeConfigId = 0, this.InnerNodeId = 0, this.InnerStatus = void 0, this.NodeType = void 0, this.Blackboard = void 0, this.TrackTarget = void 0, this.ShowTipBeforeEnterActions = !1, this.TrackTextConfig = void 0, this.MultiTrackText = void 0, this.NavigationStyle = 0, this.TrackTextRuleInner = 0, this.CreateContext = (e, t) => LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(this.BtType, this.TreeIncId, this.TreeConfigId, t, e), this.InnerNodeId = e
+        super(), this.BtType = void 0, this.Context = void 0, this.InnerTreeIncId = void 0, this
+            .InnerTreeConfigId = 0, this.InnerNodeId = 0, this.InnerStatus = void 0, this.NodeType = void 0,
+            this.Blackboard = void 0, this.TrackTarget = void 0, this.ShowTipBeforeEnterActions = !1, this
+            .TrackTextConfig = void 0, this.MultiTrackText = void 0, this.NavigationStyle = 0, this
+            .TrackTextRuleInner = 0, this.CreateContext = (e, t) => LevelGeneralContextDefine_1
+            .GeneralLogicTreeContext.Create(this.BtType, this.TreeIncId, this.TreeConfigId, t, e), this
+            .InnerNodeId = e
     }
     get TrackTextRule() {
         return this.TrackTextRuleInner
@@ -27,19 +33,24 @@ class BehaviorNodeBase extends BehaviorTreeTagComponent_1.BehaviorTreeTagContain
         return this.InnerStatus
     }
     get IsProcessing() {
-        return this.Status === Protocol_1.Aki.Protocol.BNs._5n || this.Status === Protocol_1.Aki.Protocol.BNs.Proto_Completing
+        return this.Status === Protocol_1.Aki.Protocol.BNs._5n || this.Status === Protocol_1.Aki.Protocol.BNs
+            .Proto_Completing
     }
     get IsSuccess() {
         return this.Status === Protocol_1.Aki.Protocol.BNs.Proto_CompletedSuccess
     }
     get IsFailure() {
-        return this.Status === Protocol_1.Aki.Protocol.BNs.Proto_CompletedFailed || this.Status === Protocol_1.Aki.Protocol.BNs.Proto_Destroy
+        return this.Status === Protocol_1.Aki.Protocol.BNs.Proto_CompletedFailed || this.Status === Protocol_1
+            .Aki.Protocol.BNs.Proto_Destroy
     }
     Init(e, t, s, i, o) {
-        this.Blackboard = e, this.InnerTreeIncId = e.TreeIncId, this.InnerTreeConfigId = e.TreeConfigId, this.InnerStatus = Protocol_1.Aki.Protocol.BNs.Proto_NotActive, this.BtType = o, this.Context = this.CreateContext(void 0, this.InnerNodeId), this.OnCreate(i) && this.UpdateStatus(t, s.H6n)
+        this.Blackboard = e, this.InnerTreeIncId = e.TreeIncId, this.InnerTreeConfigId = e.TreeConfigId, this
+            .InnerStatus = Protocol_1.Aki.Protocol.BNs.Proto_NotActive, this.BtType = o, this.Context = this
+            .CreateContext(void 0, this.InnerNodeId), this.OnCreate(i) && this.UpdateStatus(t, s.H6n)
     }
     Destroy() {
-        this.OnDestroy(), this.Context?.Release(), this.Context = void 0, this.Blackboard = void 0, this.TrackTextConfig = void 0, this.MultiTrackText = void 0
+        this.OnDestroy(), this.Context?.Release(), this.Context = void 0, this.Blackboard = void 0, this
+            .TrackTextConfig = void 0, this.MultiTrackText = void 0
     }
     UpdateStatus(e, t) {
         var s = this.InnerStatus;
@@ -58,12 +69,17 @@ class BehaviorNodeBase extends BehaviorTreeTagComponent_1.BehaviorTreeTagContain
             switch (e) {
                 case 0:
                 case 1:
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.Context, s, this.InnerStatus, e), EventSystem_1.EventSystem.EmitWithTarget(this.Blackboard, EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.Context, s, this.InnerStatus, e)
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this
+                        .Context, s, this.InnerStatus, e), EventSystem_1.EventSystem.EmitWithTarget(this
+                        .Blackboard, EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.Context, s,
+                        this.InnerStatus, e)
             }
         }
     }
     UpdateProgress(e) {
-        e && this.OnUpdateProgress(e = e) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeNodeProgressChange, this.Context, e), EventSystem_1.EventSystem.EmitWithTarget(this.Blackboard, EventDefine_1.EEventName.OnLogicTreeNodeProgressChange, this.Context, e))
+        e && this.OnUpdateProgress(e = e) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnLogicTreeNodeProgressChange, this.Context, e), EventSystem_1.EventSystem.EmitWithTarget(
+            this.Blackboard, EventDefine_1.EEventName.OnLogicTreeNodeProgressChange, this.Context, e))
     }
     OnUpdateProgress(e) {
         return !1

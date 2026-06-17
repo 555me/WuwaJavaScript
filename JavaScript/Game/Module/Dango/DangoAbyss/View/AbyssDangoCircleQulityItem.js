@@ -29,7 +29,9 @@ class AbyssDangoCircleQualityItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.nUc.push(this.GetSprite(0)), this.oUc.set(0, this.GetSprite(0)), this.nUc.push(this.GetSprite(2)), this.oUc.set(1, this.GetSprite(2)), this.nUc.push(this.GetSprite(1)), this.oUc.set(2, this.GetSprite(1));
+        this.nUc.push(this.GetSprite(0)), this.oUc.set(0, this.GetSprite(0)), this.nUc.push(this.GetSprite(2)),
+            this.oUc.set(1, this.GetSprite(2)), this.nUc.push(this.GetSprite(1)), this.oUc.set(2, this
+                .GetSprite(1));
         for (let t = 0; t < 6; t++) {
             var e = this.GetSprite(8 - t);
             this.nUc.push(e), this.oUc.set(t + 3, e)
@@ -45,11 +47,19 @@ class AbyssDangoCircleQualityItem extends UiPanelBase_1.UiPanelBase {
         for (var [e, i] of t.PluginIdMap) 0 === e ? this.sUc(i) : this.aUc(e, i)
     }
     sUc(t) {
-        0 === t ? this.oUc.get(0).SetUIActive(!1) : (this.oUc.get(0).SetUIActive(!0), t = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoItemById(t).QualityId, t = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(t), this.SetSpriteByPath(t?.AbyssCoreItemFormationBg ?? "", this.oUc.get(0), !1))
+        0 === t ? this.oUc.get(0)
+            .SetUIActive(!1) : (this.oUc.get(0)
+                .SetUIActive(!0), t = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoItemById(t)
+                .QualityId, t = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(t), this
+                .SetSpriteByPath(t?.AbyssCoreItemFormationBg ?? "", this.oUc.get(0), !1))
     }
     aUc(t, e) {
         t = this.oUc.get(t);
-        t && (0 === e ? t.SetUIActive(!1) : (t.SetUIActive(!0), e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoItemById(e).QualityId, e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(e), this.SetSpriteByPath(e?.AbyssItemFormationBg ?? "", t, !1), e = e?.AbyssItemFormationBgColor ?? "", e = UE.Color.FromHex(e), t.SetColor(e)))
+        t && (0 === e ? t.SetUIActive(!1) : (t.SetUIActive(!0), e = ConfigManager_1.ConfigManager
+            .DangoAbyssConfig.GetDangoItemById(e)
+            .QualityId, e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(e), this
+            .SetSpriteByPath(e?.AbyssItemFormationBg ?? "", t, !1), e = e?.AbyssItemFormationBgColor ??
+            "", e = UE.Color.FromHex(e), t.SetColor(e)))
     }
 }
 exports.AbyssDangoCircleQualityItem = AbyssDangoCircleQualityItem;

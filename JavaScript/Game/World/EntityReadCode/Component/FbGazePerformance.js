@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbGazePerformance = void 0;
 class FbGazePerformance {
     constructor(t) {
-        this.FbDataInternal = t, this.mch = !1, this.Cch = 0, this.gch = !1, this.fch = 0, this.pch = !1, this.vch = 0, this.ych = !1, this.Sch = !1
+        this.FbDataInternal = t, this.mch = !1, this.Cch = 0, this.gch = !1, this.fch = 0, this.pch = !1, this.vch =
+            0, this.ych = !1, this.Sch = !1
     }
     static Create(t) {
         if (t) return new FbGazePerformance(t)

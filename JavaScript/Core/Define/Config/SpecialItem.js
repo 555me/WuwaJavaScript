@@ -11,7 +11,8 @@ class SpecialItem {
         return this.id()
     }
     get UseButtonAdditionParam() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.usebuttonadditionparamLength(), this.usebuttonadditionparam, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.usebuttonadditionparamLength(), this
+            .usebuttonadditionparam, this)
     }
     get SpecialItemType() {
         return this.specialitemtype()
@@ -41,7 +42,8 @@ class SpecialItem {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsSpecialItem(t, s) {
-        return (s || new SpecialItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new SpecialItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -60,7 +62,9 @@ class SpecialItem {
     }
     usebuttonadditionparamArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     specialitemtype() {
         var t = this.J7.__offset(this.z7, 8);
@@ -72,7 +76,8 @@ class SpecialItem {
     parameters(t, s) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     parametersLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -92,7 +97,8 @@ class SpecialItem {
     bantags(t, s) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bantagsLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -104,7 +110,8 @@ class SpecialItem {
     allowtags(t, s) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     allowtagsLength() {
         var t = this.J7.__offset(this.z7, 18);

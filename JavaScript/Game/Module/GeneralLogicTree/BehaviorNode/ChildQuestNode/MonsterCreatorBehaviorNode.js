@@ -24,7 +24,8 @@ class MonsterCreatorBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     OnUpdateProgress(e) {
         if (!e.gEs) return !1;
         this.YXt = 0, this.JXt = e.gEs.IEs;
-        for (const t of e.gEs.DEs) this.YXt += t.PEs.length, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeEntityKilled, this.NodeId, t.PEs);
+        for (const t of e.gEs.DEs) this.YXt += t.PEs.length, EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.GeneralLogicTreeEntityKilled, this.NodeId, t.PEs);
         return !0
     }
     GetProgress() {

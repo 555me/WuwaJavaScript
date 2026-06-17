@@ -11,10 +11,13 @@ const UE = require("ue"),
 class AdviceWordItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.sje = 0, this.aje = () => {
-            this.Og(), this.nHe()
-        }, this.Lke = () => ModelManager_1.ModelManager.AdviceModel.PreSelectSortWordId !== this.sje, this.ije = () => {
-            ModelManager_1.ModelManager.AdviceModel.PreSelectSortWordId !== this.sje && (ModelManager_1.ModelManager.AdviceModel.PreSelectSortWordId = this.sje, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickAdviceSortWord))
-        }, this.CreateThenShowByActor(e.GetOwner())
+                this.Og(), this.nHe()
+            }, this.Lke = () => ModelManager_1.ModelManager.AdviceModel.PreSelectSortWordId !== this.sje, this
+            .ije = () => {
+                ModelManager_1.ModelManager.AdviceModel.PreSelectSortWordId !== this.sje && (ModelManager_1
+                    .ModelManager.AdviceModel.PreSelectSortWordId = this.sje, EventSystem_1.EventSystem
+                    .Emit(EventDefine_1.EEventName.OnClickAdviceSortWord))
+            }, this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,16 +38,20 @@ class AdviceWordItem extends UiPanelBase_1.UiPanelBase {
     }
     Og() {
         var e = ModelManager_1.ModelManager.AdviceModel.CurrentSelectSortWordId === this.sje;
-        this.GetItem(2).SetUIActive(e)
+        this.GetItem(2)
+            .SetUIActive(e)
     }
     nje() {
         var e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceWordText(this.sje);
-        this.GetText(1).SetText(e)
+        this.GetText(1)
+            .SetText(e)
     }
     nHe() {
-        var e = this.GetExtendToggle(0).ToggleState,
+        var e = this.GetExtendToggle(0)
+            .ToggleState,
             t = this.sje === ModelManager_1.ModelManager.AdviceModel.PreSelectSortWordId ? 1 : 0;
-        e !== t && this.GetExtendToggle(0).SetToggleStateForce(t, !1)
+        e !== t && this.GetExtendToggle(0)
+            .SetToggleStateForce(t, !1)
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClickAdviceSortWord, this.aje)

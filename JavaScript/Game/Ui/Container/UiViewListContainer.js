@@ -14,13 +14,16 @@ class UiViewListContainer extends UiViewContainer_1.UiViewContainer {
     }
     async CloseViewAsync(e) {
         var i = this.Gcr.indexOf(e);
-        i < 0 ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "ListContainer: 界面关闭重复执行,直接返回", ["界面名称", e.Info?.Name], ["ViewId", e.GetViewId()]) : (this.Gcr.splice(i, 1), await this.CloseViewImplementAsync(e))
+        i < 0 ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "ListContainer: 界面关闭重复执行,直接返回", ["界面名称", e
+            .Info?.Name
+        ], ["ViewId", e.GetViewId()]) : (this.Gcr.splice(i, 1), await this.CloseViewImplementAsync(e))
     }
     ClearContainer() {
         var i = [];
         for (let e = this.Gcr.length - 1; 0 <= e; --e) {
             var s = this.Gcr[e];
-            s.IsExistInLeaveLevel = !0, s.Info.IsPermanent || (s.IsDestroyOrDestroying || this.TryCatchViewDestroyCompatible(s), i.push(s))
+            s.IsExistInLeaveLevel = !0, s.Info.IsPermanent || (s.IsDestroyOrDestroying || this
+                .TryCatchViewDestroyCompatible(s), i.push(s))
         }
         for (const o of i) {
             var e = this.Gcr.indexOf(o);
@@ -31,15 +34,21 @@ class UiViewListContainer extends UiViewContainer_1.UiViewContainer {
         for (let e = this.Gcr.length - 1; 0 <= e; --e) this.Gcr[e].Destroy(), this.Gcr.splice(e, 1)
     }
     async PreOpenViewAsync(e) {
-        return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "此类型容器不支持预打开界面", ["name", e.Info.Name], ["type", e.Info.Type]), Promise.resolve()
+        return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "此类型容器不支持预打开界面", ["name", e.Info.Name], [
+            "type", e.Info.Type
+        ]), Promise.resolve()
     }
     async OpenViewAfterPreOpenedAsync(e) {
-        return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "此类型容器不支持预打开界面", ["name", e.Info.Name], ["type", e.Info.Type]), Promise.reject(TypeError("此类型容器不支持预打开界面"))
+        return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "此类型容器不支持预打开界面", ["name", e.Info.Name], [
+            "type", e.Info.Type
+        ]), Promise.reject(TypeError("此类型容器不支持预打开界面"))
     }
     async HideView() {
         var e = [];
         this.gF_.length = 0;
-        for (const i of this.Gcr)(i.IsCreateOrCreating || i.IsStartOrStarting || i.IsShowOrShowing) && (i.HidePromise = new CustomPromise_1.CustomPromise, e.push(i.HidePromise.Promise), i.SetActive(!1), this.gF_.push(i));
+        for (const i of this.Gcr)(i.IsCreateOrCreating || i.IsStartOrStarting || i.IsShowOrShowing) && (i
+            .HidePromise = new CustomPromise_1.CustomPromise, e.push(i.HidePromise.Promise), i.SetActive(!
+            1), this.gF_.push(i));
         await Promise.all(e)
     }
     ShowView() {

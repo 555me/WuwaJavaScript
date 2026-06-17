@@ -11,10 +11,12 @@ class VisionCaptureComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsVisionCaptureComponent(t, i) {
-        return (i || new VisionCaptureComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new VisionCaptureComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVisionCaptureComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new VisionCaptureComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new VisionCaptureComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class VisionCaptureComponent {
         return t.endObject()
     }
     static createVisionCaptureComponent(t, i, e, s) {
-        return VisionCaptureComponent.startVisionCaptureComponent(t), VisionCaptureComponent.addDisabled(t, i), VisionCaptureComponent.addVisionCaptureId(t, e), VisionCaptureComponent.addVisionCaptureProb(t, s), VisionCaptureComponent.endVisionCaptureComponent(t)
+        return VisionCaptureComponent.startVisionCaptureComponent(t), VisionCaptureComponent.addDisabled(t, i),
+            VisionCaptureComponent.addVisionCaptureId(t, e), VisionCaptureComponent.addVisionCaptureProb(t, s),
+            VisionCaptureComponent.endVisionCaptureComponent(t)
     }
 }
 exports.VisionCaptureComponent = VisionCaptureComponent;

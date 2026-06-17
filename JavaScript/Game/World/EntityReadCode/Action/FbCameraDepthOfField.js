@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCameraDepthOfField = void 0;
 class FbCameraDepthOfField {
     constructor(t) {
-        this.FbDataInternal = t, this.PTh = !1, this.UTh = 0, this.rdh = !1, this.odh = 0, this.DTh = !1, this.BTh = 0, this.qTh = !1, this.kTh = 0
+        this.FbDataInternal = t, this.PTh = !1, this.UTh = 0, this.rdh = !1, this.odh = 0, this.DTh = !1, this.BTh =
+            0, this.qTh = !1, this.kTh = 0
     }
     static Create(t) {
         if (t) return new FbCameraDepthOfField(t)

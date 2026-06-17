@@ -24,7 +24,8 @@ class MoraleUnbreakableLvInfoItem extends UiPanelBase_1.UiPanelBase {
     UpdateData() {
         var e = this.GetArtText(0),
             a = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleIndomitableLevel();
-        e.SetText(a.toString()), this.GetText(1)?.ShowTextNew("Morale_title_3")
+        e.SetText(a.toString()), this.GetText(1)
+            ?.ShowTextNew("Morale_title_3")
     }
 }
 exports.MoraleUnbreakableLvInfoItem = MoraleUnbreakableLvInfoItem;

@@ -20,7 +20,13 @@ class DrinksCurrentStatePanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Item0 = new DrinksFlavorValueItem, e.push(this.Item0.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Item1 = new DrinksFlavorValueItem, e.push(this.Item1.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.Item2 = new DrinksFlavorValueItem, e.push(this.Item2.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(e), this.ItemList.push(this.Item0), this.ItemList.push(this.Item1), this.ItemList.push(this.Item2)
+        this.Item0 = new DrinksFlavorValueItem, e.push(this.Item0.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())), this.Item1 = new DrinksFlavorValueItem, e.push(this.Item1
+            .CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())), this.Item2 = new DrinksFlavorValueItem, e.push(this.Item2
+            .CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())), await Promise.all(e), this.ItemList.push(this.Item0), this.ItemList.push(this
+            .Item1), this.ItemList.push(this.Item2)
     }
     OnStart() {
         for (const e of this.ItemList) e.RefreshState(!1, ["0"], !1)
@@ -54,15 +60,19 @@ class DrinksCurrentStatePanel extends UiPanelBase_1.UiPanelBase {
         else {
             var s, i = ConfigManager_1.ConfigManager.DrinksConfig.GetDrinkBase(e),
                 r = ModelManager_1.ModelManager.DrinksModel.GetDrinksFlavorRange(i.DrinkId);
-            for (let e = 0; e < 3; e++) i.Flavor.has(e) ? (s = r.get(e), s = t[e] + s[0] + "~" + (t[e] + s[1]), this.RefreshItem(e, i.Flavor.has(e), "" + t[e], s, !0)) : this.RefreshItem(e, i.Flavor.has(e), "" + t[e], "", !0)
+            for (let e = 0; e < 3; e++) i.Flavor.has(e) ? (s = r.get(e), s = t[e] + s[0] + "~" + (t[e] + s[1]),
+                this.RefreshItem(e, i.Flavor.has(e), "" + t[e], s, !0)) : this.RefreshItem(e, i.Flavor.has(
+                e), "" + t[e], "", !0)
         }
     }
     OnBatchingSelected(t) {
         var e, s, i = ModelManager_1.ModelManager.DrinksModel.GetCurrentFlavorValue(),
             r = [0, 0, 0];
         for (const a of t)
-            for ([e, s] of ConfigManager_1.ConfigManager.DrinksConfig.GetBatching(a).Flavor) r[e] += s;
-        for (let e = 0; e < 3; e++) this.RefreshItem(e, 0 !== r[e], String(i[e]), 0 === r[e] ? "" : String(i[e] + r[e]), 0 < t.size)
+            for ([e, s] of ConfigManager_1.ConfigManager.DrinksConfig.GetBatching(a)
+                .Flavor) r[e] += s;
+        for (let e = 0; e < 3; e++) this.RefreshItem(e, 0 !== r[e], String(i[e]), 0 === r[e] ? "" : String(i[
+            e] + r[e]), 0 < t.size)
     }
 }
 exports.DrinksCurrentStatePanel = DrinksCurrentStatePanel;
@@ -87,10 +97,20 @@ class DrinksFlavorValueItem extends UiPanelBase_1.UiPanelBase {
         this.Smu(e), this.TE1(t, s)
     }
     TE1(e, t) {
-        this.GetText(2)?.SetUIActive(1 === e.length), this.GetText(4)?.SetUIActive(1 < e.length), this.GetText(5)?.SetUIActive(1 < e.length), 1 === e.length ? (this.GetText(2)?.SetText(e[0]), this.RootItem?.SetAlpha(t ? .5 : 1)) : (this.GetText(4)?.SetText(e[0]), this.GetText(5)?.SetText(e[1]), this.RootItem?.SetAlpha(1))
+        this.GetText(2)
+            ?.SetUIActive(1 === e.length), this.GetText(4)
+            ?.SetUIActive(1 < e.length), this.GetText(5)
+            ?.SetUIActive(1 < e.length), 1 === e.length ? (this.GetText(2)
+                ?.SetText(e[0]), this.RootItem?.SetAlpha(t ? .5 : 1)) : (this.GetText(4)
+                ?.SetText(e[0]), this.GetText(5)
+                ?.SetText(e[1]), this.RootItem?.SetAlpha(1))
     }
     Smu(e) {
-        e === this.OldActive && !e || ((this.OldActive = e) ? (this.LevelSequence?.IsPlayingSequence("Close") && this.LevelSequence?.StopCurrentSequence(!1, !0), this.LevelSequence?.PlayLevelSequenceByName("Start")) : (this.LevelSequence?.IsPlayingSequence("Start") && this.LevelSequence?.StopCurrentSequence(!1, !0), this.LevelSequence?.PlayLevelSequenceByName("Close")))
+        e === this.OldActive && !e || ((this.OldActive = e) ? (this.LevelSequence?.IsPlayingSequence("Close") &&
+            this.LevelSequence?.StopCurrentSequence(!1, !0), this.LevelSequence
+            ?.PlayLevelSequenceByName("Start")) : (this.LevelSequence?.IsPlayingSequence("Start") &&
+            this.LevelSequence?.StopCurrentSequence(!1, !0), this.LevelSequence
+            ?.PlayLevelSequenceByName("Close")))
     }
 }
 //# sourceMappingURL=DrinksCurrentStatePanel.js.map

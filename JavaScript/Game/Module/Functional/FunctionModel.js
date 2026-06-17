@@ -20,33 +20,57 @@ const Info_1 = require("../../../Core/Common/Info"),
     UiBlueprintFunctionLibrary_1 = require("../BpBridge/UiBlueprintFunctionLibrary");
 class FunctionModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.I7t = new Map, this.T7t = [], this.L7t = new Map, this.D7t = () => ModelManager_1.ModelManager.ActivityModel.GetIfShowActivity(), this.R7t = () => ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowCustomerService(), this.U7t = () => ChannelController_1.ChannelController.CheckKuroStreetOpen(), this.Wtl = () => ModelManager_1.ModelManager.MailBindModel.CheckGlobalMailBindOpen(), this.Nvu = () => ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen, this.mqm = () => !FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check()
+        super(...arguments), this.I7t = new Map, this.T7t = [], this.L7t = new Map, this.D7t = () =>
+            ModelManager_1.ModelManager.ActivityModel.GetIfShowActivity(), this.R7t = () => ControllerHolder_1
+            .ControllerHolder.KuroSdkController.NeedShowCustomerService(), this.U7t = () => ChannelController_1
+            .ChannelController.CheckKuroStreetOpen(), this.Wtl = () => ModelManager_1.ModelManager.MailBindModel
+            .CheckGlobalMailBindOpen(), this.Nvu = () => ActivityDirectTrainHelper_1.ActivityDirectTrainHelper
+            .IsProOpen, this.mqm = () => !FeatureRestrictionTemplate_1.FeatureRestrictionTemplate
+            .TemplateForPioneerClient.Check()
     }
     OnInit() {
-        return this.L7t.set(10053, this.D7t), this.L7t.set(10028, this.R7t), this.L7t.set(10058, this.U7t), this.L7t.set(10072, this.Wtl), this.L7t.set(10095, this.Nvu), this.L7t.set(10086, this.mqm), !0
+        return this.L7t.set(10053, this.D7t), this.L7t.set(10028, this.R7t), this.L7t.set(10058, this.U7t), this
+            .L7t.set(10072, this.Wtl), this.L7t.set(10095, this.Nvu), this.L7t.set(10086, this.mqm), !0
     }
     SetFunctionOpenInfo(e) {
         for (const t of e.VUs) {
             var n = new FunctionInstance_1.FunctionInstance(t.o5n, t.s5n),
                 n = (this.I7t.set(t.s5n, new FunctionInstance_1.FunctionInstance(t.o5n, t.s5n)), n.GetIsOpen());
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFunctionOpenSet, t.s5n, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Functional", 10, "功能数据添加", ["Id", t.s5n], ["IsOpen", n])
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFunctionOpenSet, t.s5n, n), Log_1.Log
+                .CheckDebug() && Log_1.Log.Debug("Functional", 10, "功能数据添加", ["Id", t.s5n], ["IsOpen", n])
         }
     }
     UpdateFunctionOpenInfo(e) {
         for (const r of e.VUs) {
             var n, t = this.I7t.get(r.s5n);
-            t ? (t.SetFlag(r.o5n), n = ((t = t.GetIsOpen()) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10, "功能数据更新", ["Id", r.s5n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFunctionOpenUpdate, r.s5n, t), FunctionConditionByFunctionId_1.configFunctionConditionByFunctionId.GetConfig(r.s5n)), !t || 1 !== n.ShowUIType || ModelManager_1.ModelManager.SundryModel.IsBlockTips || e.YU1 || this.T7t.push(n), ModelManager_1.ModelManager.SundryModel.IsBlockTips && Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10, "[UpdateFunctionOpenInfo]用了GM屏蔽功能开启界面显示")) : Log_1.Log.CheckError() && Log_1.Log.Error("Functional", 10, "当前刷新的功能id不在功能列表中", ["功能Id", r.s5n])
+            t ? (t.SetFlag(r.o5n), n = ((t = t.GetIsOpen()) && Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                            "Functional", 10, "功能数据更新", ["Id", r.s5n]), EventSystem_1.EventSystem.Emit(
+                            EventDefine_1.EEventName.OnFunctionOpenUpdate, r.s5n, t),
+                        FunctionConditionByFunctionId_1.configFunctionConditionByFunctionId.GetConfig(r.s5n)), !
+                    t || 1 !== n.ShowUIType || ModelManager_1.ModelManager.SundryModel.IsBlockTips || e.YU1 ||
+                    this.T7t.push(n), ModelManager_1.ModelManager.SundryModel.IsBlockTips && Log_1.Log
+                    .CheckInfo() && Log_1.Log.Info("Functional", 10, "[UpdateFunctionOpenInfo]用了GM屏蔽功能开启界面显示")
+                    ) : Log_1.Log.CheckError() && Log_1.Log.Error("Functional", 10, "当前刷新的功能id不在功能列表中", ["功能Id",
+                    r.s5n
+                ])
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFunctionOpenUpdateNotify)
     }
     UpdateFunctionOpenLockByBehaviorTree(e, n) {
         var t = this.I7t.get(e);
-        t ? (t.SetIsLockByBehaviorTree(n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10, "[UpdateFunctionOpenLockByBehaviorTree]行为树执行了系统功能的启用/禁用", ["功能ID", e], ["是否禁用", n])) : Log_1.Log.CheckError() && Log_1.Log.Error("Functional", 10, "[BehaviorTree]当前的功能id不在功能列表中", ["功能Id", e])
+        t ? (t.SetIsLockByBehaviorTree(n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10,
+                "[UpdateFunctionOpenLockByBehaviorTree]行为树执行了系统功能的启用/禁用", ["功能ID", e], ["是否禁用", n])) : Log_1.Log
+            .CheckError() && Log_1.Log.Error("Functional", 10, "[BehaviorTree]当前的功能id不在功能列表中", ["功能Id", e])
     }
     RefreshInfoManualState(e) {
         for (const r of e) {
             var n, t = this.I7t.get(r);
-            t ? (n = FunctionConditionByFunctionId_1.configFunctionConditionByFunctionId.GetConfig(r), t.GetIsOpen() && !ModelManager_1.ModelManager.SundryModel.IsBlockTips && this.T7t.push(n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10, "手动开启功能开启界面成功", ["FunctionId", r]), ModelManager_1.ModelManager.SundryModel.IsBlockTips && Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10, "[RefreshInfoManualState]用了GM屏蔽功能开启界面显示")) : Log_1.Log.CheckError() && Log_1.Log.Error("Functional", 10, "当前刷新的功能id不在功能列表中", ["功能Id", r])
+            t ? (n = FunctionConditionByFunctionId_1.configFunctionConditionByFunctionId.GetConfig(r), t
+                    .GetIsOpen() && !ModelManager_1.ModelManager.SundryModel.IsBlockTips && this.T7t.push(n),
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10, "手动开启功能开启界面成功", ["FunctionId",
+                    r]), ModelManager_1.ModelManager.SundryModel.IsBlockTips && Log_1.Log.CheckInfo() && Log_1
+                    .Log.Info("Functional", 10, "[RefreshInfoManualState]用了GM屏蔽功能开启界面显示")) : Log_1.Log
+                .CheckError() && Log_1.Log.Error("Functional", 10, "当前刷新的功能id不在功能列表中", ["功能Id", r])
         }
     }
     PopNewOpenFunctionList() {
@@ -100,7 +124,8 @@ class FunctionModel extends ModelBase_1.ModelBase {
     IsLimit(e) {
         var n = this.I7t.get(e),
             t = ModelManager_1.ModelManager.CreatureModel?.GetInstanceId();
-        if (t && n && (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(t))?.FuncLimit?.includes(e)) return !0;
+        if (t && n && (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(t))
+            ?.FuncLimit?.includes(e)) return !0;
         return !1
     }
     IsShow(e) {
@@ -115,7 +140,8 @@ class FunctionModel extends ModelBase_1.ModelBase {
     }
     GetShowFunctionIdList() {
         var e = new Array,
-            n = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.FunctionConfig.GetAllFunctionList());
+            n = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.FunctionConfig
+                .GetAllFunctionList());
         n.sort((e, n) => e.SortIndex - n.SortIndex);
         for (const o of n) {
             var t, r = this.I7t.get(o.FunctionId);

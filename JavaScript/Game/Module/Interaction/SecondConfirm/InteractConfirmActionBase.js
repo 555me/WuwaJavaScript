@@ -22,15 +22,18 @@ class InteractConfirmActionBase {
     OnCancel() {}
     OnClear() {}
     ExecuteFinish(t) {
-        this.Context && (this.Context.ConfirmCallback && this.Context.ConfirmCallback(this.Context.Handle, t, this.Context.Option), this.Clear())
+        this.Context && (this.Context.ConfirmCallback && this.Context.ConfirmCallback(this.Context.Handle, t, this
+            .Context.Option), this.Clear())
     }
 }
 class InteractConfirmBoxActionBase extends(exports.InteractConfirmActionBase = InteractConfirmActionBase) {
     OnExecute(t) {
-        return !!t.Option?.ConfirmBox && !!(t = this.ConfigConfirmBoxData()) && (ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t), !0)
+        return !!t.Option?.ConfirmBox && !!(t = this.ConfigConfirmBoxData()) && (ControllerHolder_1.ControllerHolder
+            .ConfirmBoxController.ShowConfirmBoxNew(t), !0)
     }
     OnCancel() {
-        ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() && ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), this.ExecuteFinish(!1)
+        ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() && ControllerHolder_1
+            .ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), this.ExecuteFinish(!1)
     }
 }
 exports.InteractConfirmBoxActionBase = InteractConfirmBoxActionBase;

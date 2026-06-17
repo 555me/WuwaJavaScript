@@ -11,10 +11,13 @@ class CompareFishingPrestigeLevelCondition {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsCompareFishingPrestigeLevelCondition(e, i) {
-        return (i || new CompareFishingPrestigeLevelCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new CompareFishingPrestigeLevelCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCompareFishingPrestigeLevelCondition(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareFishingPrestigeLevelCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new CompareFishingPrestigeLevelCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +47,10 @@ class CompareFishingPrestigeLevelCondition {
         return e.endObject()
     }
     static createCompareFishingPrestigeLevelCondition(e, i, t, s) {
-        return CompareFishingPrestigeLevelCondition.startCompareFishingPrestigeLevelCondition(e), CompareFishingPrestigeLevelCondition.addType(e, i), CompareFishingPrestigeLevelCondition.addCompare(e, t), CompareFishingPrestigeLevelCondition.addPrestigeLevel(e, s), CompareFishingPrestigeLevelCondition.endCompareFishingPrestigeLevelCondition(e)
+        return CompareFishingPrestigeLevelCondition.startCompareFishingPrestigeLevelCondition(e),
+            CompareFishingPrestigeLevelCondition.addType(e, i), CompareFishingPrestigeLevelCondition.addCompare(e,
+                t), CompareFishingPrestigeLevelCondition.addPrestigeLevel(e, s),
+            CompareFishingPrestigeLevelCondition.endCompareFishingPrestigeLevelCondition(e)
     }
 }
 exports.CompareFishingPrestigeLevelCondition = CompareFishingPrestigeLevelCondition;

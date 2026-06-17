@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckCalabashDevelopRewardCondition = void 0;
 class FbCheckCalabashDevelopRewardCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Xzh = !1, this.Yzh = 0, this.zzh = !1, this.Jzh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Xzh = !1, this.Yzh = 0, this.zzh = !1, this
+            .Jzh = void 0
     }
     static Create(t) {
         if (t) return new FbCheckCalabashDevelopRewardCondition(t)

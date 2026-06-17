@@ -12,10 +12,12 @@ class FollowTrackComponent {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsFollowTrackComponent(t, o) {
-        return (o || new FollowTrackComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new FollowTrackComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFollowTrackComponent(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new FollowTrackComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new FollowTrackComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class FollowTrackComponent {
     }
     endTypeType() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_follow_track_end_option_js_1.UnionFollowTrackEndOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_follow_track_end_option_js_1.UnionFollowTrackEndOption
+            .NONE
     }
     endType(t) {
         var o = this.bb.__offset(this.bb_pos, 12);
@@ -59,7 +62,10 @@ class FollowTrackComponent {
         return t.endObject()
     }
     static createFollowTrackComponent(t, o, n, e, r, i) {
-        return FollowTrackComponent.startFollowTrackComponent(t), FollowTrackComponent.addDisabled(t, o), FollowTrackComponent.addRange(t, n), FollowTrackComponent.addSplineEntityId(t, e), FollowTrackComponent.addEndTypeType(t, r), FollowTrackComponent.addEndType(t, i), FollowTrackComponent.endFollowTrackComponent(t)
+        return FollowTrackComponent.startFollowTrackComponent(t), FollowTrackComponent.addDisabled(t, o),
+            FollowTrackComponent.addRange(t, n), FollowTrackComponent.addSplineEntityId(t, e), FollowTrackComponent
+            .addEndTypeType(t, r), FollowTrackComponent.addEndType(t, i), FollowTrackComponent
+            .endFollowTrackComponent(t)
     }
 }
 exports.FollowTrackComponent = FollowTrackComponent;

@@ -26,16 +26,22 @@ class MechanismEventBase {
         this.OnDispose()
     }
     Trigger() {
-        this.OnTrigger(this.EventInfo.Info.Action.Params), this.IsServerAction && ControllerHolder_1.ControllerHolder.MechanismTimelineController.RequestSceneItemSequenceFrameStart(this.PlayerId, this.CreatureDataId, this.SeqGuid, this.EventName)
+        this.OnTrigger(this.EventInfo.Info.Action.Params), this.IsServerAction && ControllerHolder_1
+            .ControllerHolder.MechanismTimelineController.RequestSceneItemSequenceFrameStart(this.PlayerId, this
+                .CreatureDataId, this.SeqGuid, this.EventName)
     }
     Start() {
-        this.OnStart(this.EventInfo.Info.Action.Params), this.IsServerAction && ControllerHolder_1.ControllerHolder.MechanismTimelineController.RequestSceneItemSequenceFrameStart(this.PlayerId, this.CreatureDataId, this.SeqGuid, this.EventName)
+        this.OnStart(this.EventInfo.Info.Action.Params), this.IsServerAction && ControllerHolder_1.ControllerHolder
+            .MechanismTimelineController.RequestSceneItemSequenceFrameStart(this.PlayerId, this.CreatureDataId, this
+                .SeqGuid, this.EventName)
     }
     Tick() {
         this.OnTick()
     }
     End() {
-        this.OnEnd(this.EventInfo.Info.Action.Params), this.IsServerAction && ControllerHolder_1.ControllerHolder.MechanismTimelineController.RequestSceneItemSequenceFrameEnd(this.PlayerId, this.CreatureDataId, this.SeqGuid, this.EventName)
+        this.OnEnd(this.EventInfo.Info.Action.Params), this.IsServerAction && ControllerHolder_1.ControllerHolder
+            .MechanismTimelineController.RequestSceneItemSequenceFrameEnd(this.PlayerId, this.CreatureDataId, this
+                .SeqGuid, this.EventName)
     }
     OnTrigger(t) {}
     OnStart(t) {}

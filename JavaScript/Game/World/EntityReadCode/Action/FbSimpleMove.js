@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbSimpleMove {
     constructor(t) {
-        this.FbDataInternal = t, this.i_h = !1, this.r_h = 0, this.Mph = !1, this.Eph = 0, this.uch = !1, this.dch = void 0
+        this.FbDataInternal = t, this.i_h = !1, this.r_h = 0, this.Mph = !1, this.Eph = 0, this.uch = !1, this.dch =
+            void 0
     }
     static Create(t) {
         if (t) return new FbSimpleMove(t)
@@ -17,7 +18,8 @@ class FbSimpleMove {
         return this.Mph || (this.Mph = !0, this.Eph = this.FbDataInternal.useTime()), this.Eph
     }
     get Pos() {
-        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.pos())), this.dch
+        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .pos())), this.dch
     }
 }
 exports.FbSimpleMove = FbSimpleMove;

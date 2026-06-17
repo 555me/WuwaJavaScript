@@ -8,12 +8,16 @@ const CommonDefine_1 = require("../../../../Core/Define/CommonDefine"),
     GenericPromptFloatTipsBase_1 = require("./GenericPromptFloatTipsBase");
 class TeamTeleportFloatTips extends GenericPromptFloatTipsBase_1.GenericPromptFloatTipsBase {
     OnStart() {
-        this.TickDuration = (this.OpenParam.Duration ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND, LguiUtil_1.LguiUtil.SetLocalTextNew(this.MainText, "TeamTeleport_Tips", TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.TickDuration))
+        this.TickDuration = (this.OpenParam.Duration ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND, LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.MainText, "TeamTeleport_Tips", TimeUtil_1.TimeUtil
+                .GetRemainTimeDataFormat3(this.TickDuration))
     }
     SetMainText() {}
     SetExtraText() {}
     OnTick(e) {
-        this.TickTime >= this.TickDuration ? this.CloseMe() : (this.TickTime += e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.MainText, "TeamTeleport_Tips", TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.TickDuration - this.TickTime)))
+        this.TickTime >= this.TickDuration ? this.CloseMe() : (this.TickTime += e, LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.MainText, "TeamTeleport_Tips", TimeUtil_1.TimeUtil
+                .GetRemainTimeDataFormat3(this.TickDuration - this.TickTime)))
     }
 }
 exports.TeamTeleportFloatTips = TeamTeleportFloatTips;

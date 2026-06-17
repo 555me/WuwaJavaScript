@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, o, s) {
+var __decorate = this && this.__decorate || function (e, t, o, s) {
     var r, a = arguments.length,
         i = a < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, o) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, t, o, s);
     else
-        for (var n = e.length - 1; 0 <= n; n--)(r = e[n]) && (i = (a < 3 ? r(i) : 3 < a ? r(t, o, i) : r(t, o)) || i);
+        for (var n = e.length - 1; 0 <= n; n--)(r = e[n]) && (i = (a < 3 ? r(i) : 3 < a ? r(t, o, i) : r(t, o)) ||
+            i);
     return 3 < a && i && Object.defineProperty(t, o, i), i
 };
 Object.defineProperty(exports, "__esModule", {
@@ -32,19 +33,26 @@ let CharacterCombatMessageComponent = class CharacterCombatMessageComponent exte
         }
     }
     AddToQueue(e, t, o, s) {
-        this.B4r.Push([t, e, o, s]), this.B4r.Size >= MESSAGE_BUFFER_MAX_SIZE && (CombatLog_1.CombatLog.Warn("Message", this.Entity, "战斗消息缓冲满了", ["IsInit", this.Entity.IsInit], ["Active", this.Entity.Active]), t = this.B4r.Pop(), this.q4r(t))
+        this.B4r.Push([t, e, o, s]), this.B4r.Size >= MESSAGE_BUFFER_MAX_SIZE && (CombatLog_1.CombatLog.Warn(
+            "Message", this.Entity, "战斗消息缓冲满了", ["IsInit", this.Entity.IsInit], ["Active", this.Entity
+                .Active
+            ]), t = this.B4r.Pop(), this.q4r(t))
     }
     OnActivate() {
         for (; 0 < this.B4r.Size;) {
             var e = this.B4r.Pop();
-            CombatLog_1.CombatLog.Info("Notify", this.Entity, "协议OnActivate执行", ["Message", e[1].toString()], ["CombatCommon", e[0]]), this.q4r(e)
+            CombatLog_1.CombatLog.Info("Notify", this.Entity, "协议OnActivate执行", ["Message", e[1].toString()], [
+                "CombatCommon", e[0]
+            ]), this.q4r(e)
         }
         CombatMessageController_1.CombatMessageController.RegisterPreTick(this, this.b4r)
     }
     OnEnd() {
         for (; 0 < this.B4r.Size;) {
             var e = this.B4r.Pop();
-            CombatLog_1.CombatLog.Info("Notify", this.Entity, "OnEnd未执行的协议，已抛弃", ["Message", e[1]], ["CombatCommon", e[0]])
+            CombatLog_1.CombatLog.Info("Notify", this.Entity, "OnEnd未执行的协议，已抛弃", ["Message", e[1]], [
+                "CombatCommon", e[0]
+            ])
         }
         return CombatMessageController_1.CombatMessageController.UnregisterPreTick(this), !0
     }
@@ -52,9 +60,12 @@ let CharacterCombatMessageComponent = class CharacterCombatMessageComponent exte
         try {
             CombatMessageController_1.CombatMessageController.Process(t[1], this.Entity, t[2], t[0])
         } catch (e) {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("CombatInfo", 14, "战斗协议执行回调方法异常", e, ["messageId", t[1]], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("CombatInfo", 14, "战斗协议执行回调方法异常", ["messageId", t[1]], ["stack", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("CombatInfo", 14,
+                    "战斗协议执行回调方法异常", e, ["messageId", t[1]], ["error", e.message]) : Log_1.Log.CheckError() &&
+                Log_1.Log.Error("CombatInfo", 14, "战斗协议执行回调方法异常", ["messageId", t[1]], ["stack", e])
         }
     }
 };
-CharacterCombatMessageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(58)], CharacterCombatMessageComponent), exports.CharacterCombatMessageComponent = CharacterCombatMessageComponent;
+CharacterCombatMessageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(58)],
+    CharacterCombatMessageComponent), exports.CharacterCombatMessageComponent = CharacterCombatMessageComponent;
 //# sourceMappingURL=CharacterCombatMessageComponent.js.map

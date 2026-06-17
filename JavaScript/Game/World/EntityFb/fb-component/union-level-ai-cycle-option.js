@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionLevelAiCycleOption = exports.unionToUnionLevelAiCycleOption = exports.UnionLevelAiCycleOption = void 0;
+        value: !0
+    }), exports.unionListToUnionLevelAiCycleOption = exports.unionToUnionLevelAiCycleOption = exports
+    .UnionLevelAiCycleOption = void 0;
 const level_ai_cycle_looply_js_1 = require("../fb-component/level-ai-cycle-looply.js");
 var UnionLevelAiCycleOption;
 
@@ -25,7 +26,9 @@ function unionListToUnionLevelAiCycleOption(e, o, l) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.LevelAiCycleLooply = 1] = "LevelAiCycleLooply"
-}(UnionLevelAiCycleOption = exports.UnionLevelAiCycleOption || (exports.UnionLevelAiCycleOption = {})), exports.unionToUnionLevelAiCycleOption = unionToUnionLevelAiCycleOption, exports.unionListToUnionLevelAiCycleOption = unionListToUnionLevelAiCycleOption;
+}(UnionLevelAiCycleOption = exports.UnionLevelAiCycleOption || (exports.UnionLevelAiCycleOption = {})), exports
+    .unionToUnionLevelAiCycleOption = unionToUnionLevelAiCycleOption, exports.unionListToUnionLevelAiCycleOption =
+    unionListToUnionLevelAiCycleOption;
 //# sourceMappingURL=union-level-ai-cycle-option.js.map

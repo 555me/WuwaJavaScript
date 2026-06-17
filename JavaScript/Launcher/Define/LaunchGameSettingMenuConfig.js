@@ -23,7 +23,8 @@ class LaunchGameSettingMenuConfig {
             var n = (0, puerts_1.$ref)(void 0);
             if (e.GetInt("OptionsDefault", n)) {
                 var u = (0, puerts_1.$ref)(void 0);
-                if (e.GetFloat("SliderDefault", u)) return new LaunchGameSettingMenuConfig((0, puerts_1.$unref)(t), (0, puerts_1.$unref)(n), (0, puerts_1.$unref)(u));
+                if (e.GetFloat("SliderDefault", u)) return new LaunchGameSettingMenuConfig((0, puerts_1.$unref)(t),
+                    (0, puerts_1.$unref)(n), (0, puerts_1.$unref)(u));
                 LauncherLog_1.LauncherLog.Warn("[GameSettings]解析MenuConfig失败-找不到SliderDefault")
             } else LauncherLog_1.LauncherLog.Warn("[GameSettings]解析MenuConfig失败-找不到OptionsDefault")
         } else LauncherLog_1.LauncherLog.Warn("[GameSettings]解析MenuConfig失败-找不到FunctionId")
@@ -31,5 +32,7 @@ class LaunchGameSettingMenuConfig {
     GetDefaultValue() {
         return 0 !== this.SliderDefault ? this.SliderDefault : this.OptionsDefault
     }
-}(exports.LaunchGameSettingMenuConfig = LaunchGameSettingMenuConfig)._Sr = "MenuConfig", LaunchGameSettingMenuConfig.uSr = "LanguageDefine", LaunchGameSettingMenuConfig.cSr = "s.设置系统.xlsx";
+}(exports.LaunchGameSettingMenuConfig = LaunchGameSettingMenuConfig)
+._Sr = "MenuConfig", LaunchGameSettingMenuConfig.uSr = "LanguageDefine", LaunchGameSettingMenuConfig.cSr =
+"s.设置系统.xlsx";
 //# sourceMappingURL=LaunchGameSettingMenuConfig.js.map

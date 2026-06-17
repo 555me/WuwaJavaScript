@@ -21,36 +21,44 @@ const UE = require("ue"),
     HIDEVIEWDELAY = 600;
 class MemoryDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.ELo = void 0, this.Twn = void 0, this.Lwn = [], this.Dwn = [], this.p9t = void 0, this.SPe = void 0, this.Qho = () => {
-            const t = ModelManager_1.ModelManager.FragmentMemoryModel.GetTopicDataById(this.Twn.Id); - 1 !== this.Twn.Id && t && (this.SPe?.PlaySequencePurely("HideView"), UiLayer_1.UiLayer.SetShowMaskLayer(FRAGMENTMEMORYMASK, !0), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                ModelManager_1.ModelManager.FragmentMemoryModel.MemoryFragmentMainViewTryPlayAnimation = "Start02";
-                var e = new FragmentMemoryData_1.FragmentMemoryMainViewOpenData;
-                e.FragmentMemoryTopicData = t, UiManager_1.UiManager.OpenView("MemoryFragmentMainView", e), UiLayer_1.UiLayer.SetShowMaskLayer(FRAGMENTMEMORYMASK, !1)
-            }, HIDEVIEWDELAY))
-        }, this.Uwn = e => {
-            let t = !1;
-            this.Ovt();
-            for (const i of this.Lwn)
-                if (i.Id === e) {
-                    this.Twn = i, t = !0;
-                    break
-                } t || (this.Twn = void 0), ModelManager_1.ModelManager.FragmentMemoryModel.SaveTopicOpened(e), this.SPe?.PlayLevelSequenceByName("SwitchOut")
-        }, this.Awn = t => {
-            let i = 0;
-            for (let e = 0; e < this.Dwn.length; e++)
-                if (this.Dwn[e] === t) {
-                    i = e;
-                    break
-                } this.ELo?.AttachToIndex(i, !1)
-        }, this.Rwn = () => {
-            this.Qho()
-        }, this.yTn = e => {
-            "SwitchOut" === e && (this.Og(), this.SPe?.PlayLevelSequenceByName("SwitchIn"))
-        }, this.ILo = (e, t, i) => {
-            return new MemoryDetailAttachItem_1.MemoryDetailAttachItem(e)
-        }, this.pFe = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.lqe = void 0, this.ELo = void 0, this.Twn = void 0, this.Lwn = [], this
+            .Dwn = [], this.p9t = void 0, this.SPe = void 0, this.Qho = () => {
+                const t = ModelManager_1.ModelManager.FragmentMemoryModel.GetTopicDataById(this.Twn.Id); - 1 !==
+                    this.Twn.Id && t && (this.SPe?.PlaySequencePurely("HideView"), UiLayer_1.UiLayer
+                        .SetShowMaskLayer(FRAGMENTMEMORYMASK, !0), TimerSystem_1.GameplayTimerSystem.Delay(
+                    () => {
+                            ModelManager_1.ModelManager.FragmentMemoryModel
+                                .MemoryFragmentMainViewTryPlayAnimation = "Start02";
+                            var e = new FragmentMemoryData_1.FragmentMemoryMainViewOpenData;
+                            e.FragmentMemoryTopicData = t, UiManager_1.UiManager.OpenView(
+                                "MemoryFragmentMainView", e), UiLayer_1.UiLayer.SetShowMaskLayer(
+                                FRAGMENTMEMORYMASK, !1)
+                        }, HIDEVIEWDELAY))
+            }, this.Uwn = e => {
+                let t = !1;
+                this.Ovt();
+                for (const i of this.Lwn)
+                    if (i.Id === e) {
+                        this.Twn = i, t = !0;
+                        break
+                    } t || (this.Twn = void 0), ModelManager_1.ModelManager.FragmentMemoryModel.SaveTopicOpened(
+                    e), this.SPe?.PlayLevelSequenceByName("SwitchOut")
+            }, this.Awn = t => {
+                let i = 0;
+                for (let e = 0; e < this.Dwn.length; e++)
+                    if (this.Dwn[e] === t) {
+                        i = e;
+                        break
+                    } this.ELo?.AttachToIndex(i, !1)
+            }, this.Rwn = () => {
+                this.Qho()
+            }, this.yTn = e => {
+                "SwitchOut" === e && (this.Og(), this.SPe?.PlayLevelSequenceByName("SwitchIn"))
+            }, this.ILo = (e, t, i) => {
+                return new MemoryDetailAttachItem_1.MemoryDetailAttachItem(e)
+            }, this.pFe = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -67,19 +75,28 @@ class MemoryDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFragmentTopicSelect, this.Uwn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFragmentTopicClick, this.Awn)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFragmentTopicSelect, this.Uwn), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnFragmentTopicClick, this.Awn)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFragmentTopicSelect, this.Uwn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFragmentTopicClick, this.Awn)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFragmentTopicSelect, this.Uwn),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFragmentTopicClick, this.Awn)
     }
     OnStart() {
-        this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(3)), this.p9t.SetFunction(this.Rwn), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.pFe), this.lqe.SetHelpBtnActive(!0);
+        this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(3)), this.p9t.SetFunction(this.Rwn), this.lqe =
+            new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.pFe), this
+            .lqe.SetHelpBtnActive(!0);
         var e = this.GetItem(1),
             t = this.GetItem(6);
-        this.ELo = new NoCircleAttachView_1.NoCircleAttachView(e.GetOwner()), this.ELo?.SetControllerItem(t), this.ELo.CreateItems(this.GetItem(2).GetOwner(), 0, this.ILo, 1), this.GetItem(2).SetUIActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(this.yTn)
+        this.ELo = new NoCircleAttachView_1.NoCircleAttachView(e.GetOwner()), this.ELo?.SetControllerItem(t),
+            this.ELo.CreateItems(this.GetItem(2)
+                .GetOwner(), 0, this.ILo, 1), this.GetItem(2)
+            .SetUIActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe
+            .BindSequenceCloseEvent(this.yTn)
     }
     OnBeforeShow() {
-        if (this.Lwn = ModelManager_1.ModelManager.FragmentMemoryModel.GetAllFragmentTopic(), this.OpenParam && !this.Twn) {
+        if (this.Lwn = ModelManager_1.ModelManager.FragmentMemoryModel.GetAllFragmentTopic(), this.OpenParam &&
+            !this.Twn) {
             var e = this.OpenParam;
             for (const t of this.Lwn)
                 if (t.Id === e) {
@@ -112,15 +129,19 @@ class MemoryDetailView extends UiViewBase_1.UiViewBase {
         void 0 !== this.Twn && this.p9t?.SetActive(this.wwn())
     }
     L8i() {
-        this.Twn && this.GetItem(4)?.SetUIActive(!this.wwn())
+        this.Twn && this.GetItem(4)
+            ?.SetUIActive(!this.wwn())
     }
     Pwn() {
         var e;
-        void 0 === this.Twn || this.wwn() || (e = ModelManager_1.ModelManager.FragmentMemoryModel.GetUnlockConditionText(this.Twn.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e))
+        void 0 === this.Twn || this.wwn() || (e = ModelManager_1.ModelManager.FragmentMemoryModel
+            .GetUnlockConditionText(this.Twn.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e))
     }
     PKt() {
         var e = void 0 !== this.Twn;
-        this.GetItem(7)?.SetUIActive(e), this.GetItem(8)?.SetUIActive(!e)
+        this.GetItem(7)
+            ?.SetUIActive(e), this.GetItem(8)
+            ?.SetUIActive(!e)
     }
     LNn() {
         var e;

@@ -10,7 +10,8 @@ const UE = require("ue"),
     InputMultiKeyItem_1 = require("./InputMultiKeyItem");
 class InputMultiKeyItemGroup extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.vAt = void 0, this.MAt = void 0, this.vq = !1, this.EAt = void 0, this.XBo = () => {
+        super(...arguments), this.vAt = void 0, this.MAt = void 0, this.vq = !1, this.EAt = void 0, this.XBo =
+        () => {
             this.EAt && this.SAt(this.EAt)
         }
     }
@@ -22,14 +23,18 @@ class InputMultiKeyItemGroup extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.vAt = new InputMultiKeyItem_1.InputMultiKeyItem(!1), this.MAt = new InputMultiKeyItem_1.InputMultiKeyItem(!1), await Promise.all([this.vAt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner(), !0), this.MAt.CreateThenShowByActorAsync(this.GetItem(2).GetOwner(), !0)])
+        this.vAt = new InputMultiKeyItem_1.InputMultiKeyItem(!1), this.MAt = new InputMultiKeyItem_1
+            .InputMultiKeyItem(!1), await Promise.all([this.vAt.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner(), !0), this.MAt.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner(), !0)])
     }
     OnStart() {}
     OnBeforeDestroy() {
         this.vAt = void 0, this.vAt = void 0
     }
     OnBeforeShow() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo), this.EAt && this.SAt(this.EAt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo), this.EAt &&
+            this.SAt(this.EAt)
     }
     OnAfterHide() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo)
@@ -42,10 +47,13 @@ class InputMultiKeyItemGroup extends UiPanelBase_1.UiPanelBase {
             i = e.DoubleActionOrAxisKeyItem,
             e = e.LinkString,
             s = this.GetText(0);
-        this.vAt?.RefreshByActionOrAxis(t), this.vAt?.SetActive(!0), i ? (this.MAt?.RefreshByActionOrAxis(i), this.MAt?.SetActive(!0), s.SetText(e ?? "/"), s.SetUIActive(!0)) : (this.MAt?.SetActive(!1), s.SetUIActive(!1))
+        this.vAt?.RefreshByActionOrAxis(t), this.vAt?.SetActive(!0), i ? (this.MAt?.RefreshByActionOrAxis(i),
+            this.MAt?.SetActive(!0), s.SetText(e ?? "/"), s.SetUIActive(!0)) : (this.MAt?.SetActive(!1), s
+            .SetUIActive(!1))
     }
     SetEnable(e, t = !1) {
-        this.vq === e && !t || (e ? this.RootItem.SetAlpha(1) : this.RootItem.SetAlpha(InputKeyDefine_1.DISABLE_ALPHA), this.vq = e)
+        this.vq === e && !t || (e ? this.RootItem.SetAlpha(1) : this.RootItem.SetAlpha(InputKeyDefine_1
+            .DISABLE_ALPHA), this.vq = e)
     }
 }
 exports.InputMultiKeyItemGroup = InputMultiKeyItemGroup;

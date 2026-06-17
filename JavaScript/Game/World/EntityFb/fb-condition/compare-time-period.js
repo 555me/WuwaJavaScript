@@ -11,10 +11,12 @@ class CompareTimePeriod {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsCompareTimePeriod(e, i) {
-        return (i || new CompareTimePeriod).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new CompareTimePeriod)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCompareTimePeriod(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareTimePeriod).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareTimePeriod)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class CompareTimePeriod {
         return e.endObject()
     }
     static createCompareTimePeriod(e, i, r, t) {
-        return CompareTimePeriod.startCompareTimePeriod(e), CompareTimePeriod.addType(e, i), CompareTimePeriod.addCompare(e, r), CompareTimePeriod.addTimePeriod(e, t), CompareTimePeriod.endCompareTimePeriod(e)
+        return CompareTimePeriod.startCompareTimePeriod(e), CompareTimePeriod.addType(e, i), CompareTimePeriod
+            .addCompare(e, r), CompareTimePeriod.addTimePeriod(e, t), CompareTimePeriod.endCompareTimePeriod(e)
     }
 }
 exports.CompareTimePeriod = CompareTimePeriod;

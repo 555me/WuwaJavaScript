@@ -12,17 +12,24 @@ class DropCatchGameplayTimeMgr extends DropCatchGameplayBaseMgr_1.DropCatchGamep
         super(...arguments), this.XKg = 0, this.oUe = 0, this.b2o = 0
     }
     Init() {
-        var e = this.Context.GetProxy().GetGameplayConfig();
-        this.oUe = (e?.GameplayTime ?? 0) * TimeUtil_1.TimeUtil.InverseMillisecond, this.XKg = 0, this.UpdateTime(0)
+        var e = this.Context.GetProxy()
+            .GetGameplayConfig();
+        this.oUe = (e?.GameplayTime ?? 0) * TimeUtil_1.TimeUtil.InverseMillisecond, this.XKg = 0, this
+            .UpdateTime(0)
     }
     OnTick(e) {
         this.UpdateTime(e), this.YKg()
     }
     YKg() {
-        this.b2o <= 0 && (this.Context.GetProxy().SettleGameplay(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnArcadeGameplayFinish, IQuest_1.EArcadeGameplayType.DropCatch, this.Context.GetProxy().GetCurGameplayId()))
+        this.b2o <= 0 && (this.Context.GetProxy()
+            .SettleGameplay(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnArcadeGameplayFinish, IQuest_1.EArcadeGameplayType.DropCatch, this.Context.GetProxy()
+                .GetCurGameplayId()))
     }
     UpdateTime(e) {
-        this.XKg += e, this.b2o = Math.max(0, this.oUe - this.XKg), this.Context.GetProxy().GetGameplayView()?.UpdateRemainTime()
+        this.XKg += e, this.b2o = Math.max(0, this.oUe - this.XKg), this.Context.GetProxy()
+            .GetGameplayView()
+            ?.UpdateRemainTime()
     }
     GetTime() {
         return this.XKg
@@ -31,7 +38,9 @@ class DropCatchGameplayTimeMgr extends DropCatchGameplayBaseMgr_1.DropCatchGamep
         return this.b2o
     }
     AddTime(e) {
-        this.oUe += e * TimeUtil_1.TimeUtil.InverseMillisecond, this.Context.GetProxy().GetGameplayViewModel()?.AddAddTime(e)
+        this.oUe += e * TimeUtil_1.TimeUtil.InverseMillisecond, this.Context.GetProxy()
+            .GetGameplayViewModel()
+            ?.AddAddTime(e)
     }
 }
 exports.DropCatchGameplayTimeMgr = DropCatchGameplayTimeMgr;

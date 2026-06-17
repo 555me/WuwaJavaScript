@@ -40,48 +40,62 @@ class CompositeRewardView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRewardViewItemList, this.BYt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRewardProgressBar, this.j0i)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRewardViewItemList, this.BYt),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRewardProgressBar, this.j0i)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardViewItemList, this.BYt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardProgressBar, this.j0i)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardViewItemList, this.BYt),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardProgressBar, this.j0i)
     }
     async OnBeforeStartAsync() {
         this.sOe = new RewardItemList_1.RewardItemList;
         var e = this.GetItem(5);
-        await this.sOe.CreateThenShowByActorAsync(e.GetOwner(), e), this.H0i = new RewardProgressBar_1.RewardProgressBar(this.GetItem(6).GetOwner())
+        await this.sOe.CreateThenShowByActorAsync(e.GetOwner(), e), this.H0i = new RewardProgressBar_1
+            .RewardProgressBar(this.GetItem(6)
+                .GetOwner())
     }
     OnStart() {
-        this.$Tt = this.OpenParam, this.GYt() && this.mGe(), this.Q0i() && this.X0i(), this.NYt() && this.OYt(), this.bYt() && this.qYt(), this.W0i() && this.K0i();
-        var e = this.$Tt.GetRewardInfo().AudioId;
+        this.$Tt = this.OpenParam, this.GYt() && this.mGe(), this.Q0i() && this.X0i(), this.NYt() && this.OYt(),
+            this.bYt() && this.qYt(), this.W0i() && this.K0i();
+        var e = this.$Tt.GetRewardInfo()
+            .AudioId;
         ItemRewardController_1.ItemRewardController.PlayAudio(e)
     }
     OnAfterShow() {
-        this.$Tt.GetRewardInfo().IsSuccess ? this.UiViewSequence.PlaySequence("Success", !0) : this.UiViewSequence.PlaySequence("Fail", !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShowRewardView)
+        this.$Tt.GetRewardInfo()
+            .IsSuccess ? this.UiViewSequence.PlaySequence("Success", !0) : this.UiViewSequence.PlaySequence(
+                "Fail", !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShowRewardView)
     }
     OnBeforeDestroy() {
-        this.H0i = void 0, this.$Tt = void 0, ModelManager_1.ModelManager.ItemRewardModel.ClearCurrentRewardData()
+        this.H0i = void 0, this.$Tt = void 0, ModelManager_1.ModelManager.ItemRewardModel
+            .ClearCurrentRewardData()
     }
     OnTick(e) {
         this.H0i.Tick(e)
     }
     GYt() {
-        var e = this.$Tt.GetRewardInfo().Title,
+        var e = this.$Tt.GetRewardInfo()
+            .Title,
             e = !StringUtils_1.StringUtils.IsEmpty(e);
-        return this.GetItem(4).SetUIActive(e), e
+        return this.GetItem(4)
+            .SetUIActive(e), e
     }
     mGe() {
-        var e, t = this.$Tt.GetRewardInfo().Title;
+        var e, t = this.$Tt.GetRewardInfo()
+            .Title;
         StringUtils_1.StringUtils.IsEmpty(t) || (e = this.GetText(1), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t))
     }
     Q0i() {
-        var e = this.$Tt.GetRewardInfo().TitleIconPath,
+        var e = this.$Tt.GetRewardInfo()
+            .TitleIconPath,
             e = !StringUtils_1.StringUtils.IsEmpty(e),
             t = this.GetTexture(2),
             i = this.GetTexture(3);
         return t.SetUIActive(e), i.SetUIActive(e), e
     }
     X0i() {
-        var e = this.$Tt.GetRewardInfo().TitleIconPath;
+        var e = this.$Tt.GetRewardInfo()
+            .TitleIconPath;
         if (!StringUtils_1.StringUtils.IsEmpty(e)) {
             const t = this.GetTexture(2);
             t.SetUIActive(!1), this.SetTextureByPath(e, t, void 0, () => {
@@ -90,16 +104,20 @@ class CompositeRewardView extends UiTickViewBase_1.UiTickViewBase {
         }
     }
     NYt() {
-        var e = this.$Tt.GetRewardInfo().ContinueText,
+        var e = this.$Tt.GetRewardInfo()
+            .ContinueText,
             e = !StringUtils_1.StringUtils.IsEmpty(e);
-        return this.GetItem(7).SetUIActive(e), e
+        return this.GetItem(7)
+            .SetUIActive(e), e
     }
     OYt() {
-        var e, t = this.$Tt.GetRewardInfo().ContinueText;
+        var e, t = this.$Tt.GetRewardInfo()
+            .ContinueText;
         StringUtils_1.StringUtils.IsEmpty(t) || (e = this.GetText(7), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t))
     }
     bYt() {
-        var e = this.$Tt.GetRewardInfo().IsItemVisible,
+        var e = this.$Tt.GetRewardInfo()
+            .IsItemVisible,
             t = this.$Tt.GetItemList(),
             e = e && void 0 !== t && 0 < t?.length;
         return this.sOe.GetActive() !== e && this.sOe.SetActive(e), e
@@ -117,7 +135,8 @@ class CompositeRewardView extends UiTickViewBase_1.UiTickViewBase {
     }
     K0i() {
         var e = this.$Tt.GetRewardInfo(),
-            t = this.$Tt.GetExtendRewardInfo().ProgressQueue;
+            t = this.$Tt.GetExtendRewardInfo()
+            .ProgressQueue;
         t && 0 !== t.length && this.H0i.Refresh(e.ProgressBarTitle, t, e.ProgressBarAnimationTime)
     }
 }

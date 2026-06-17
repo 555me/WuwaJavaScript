@@ -14,7 +14,8 @@ class FbChangeOtherState {
         return this.a_h || (this.a_h = !0, this.I9o = this.FbDataInternal.entityId()), this.I9o
     }
     get State() {
-        return this.Bch || (this.Bch = !0, this.Cbo = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.state())), this.Cbo
+        return this.Bch || (this.Bch = !0, this.Cbo = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.state())),
+            this.Cbo
     }
 }
 exports.FbChangeOtherState = FbChangeOtherState;

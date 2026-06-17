@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const UnionVarConfigHelper_1 = require("./UnionVarConfigHelper");
 class FbVarDefine {
     constructor(t) {
-        this.FbDataInternal = t, this.x_h = !1, this.FGi = void 0, this.u_h = !1, this.f8o = void 0, this.kmh = !1, this.Gmh = void 0, this.qZh = !1, this.kZh = void 0, this.GZh = !1, this.OZh = !1, this.FZh = !1, this.NZh = !1
+        this.FbDataInternal = t, this.x_h = !1, this.FGi = void 0, this.u_h = !1, this.f8o = void 0, this.kmh = !1,
+            this.Gmh = void 0, this.qZh = !1, this.kZh = void 0, this.GZh = !1, this.OZh = !1, this.FZh = !1, this
+            .NZh = !1
     }
     static Create(t) {
         if (t) return new FbVarDefine(t)
@@ -18,7 +20,9 @@ class FbVarDefine {
     }
     get Value() {
         var t, i;
-        return !this.kmh && (this.kmh = !0, t = this.FbDataInternal.valueType(), i = UnionVarConfigHelper_1.UnionVarConfigHelper.GetUnionVarConfigObject(t)) && (this.Gmh = UnionVarConfigHelper_1.UnionVarConfigHelper.ReadUnionVarConfig(t, this.FbDataInternal.value(i))), this.Gmh
+        return !this.kmh && (this.kmh = !0, t = this.FbDataInternal.valueType(), i = UnionVarConfigHelper_1
+            .UnionVarConfigHelper.GetUnionVarConfigObject(t)) && (this.Gmh = UnionVarConfigHelper_1
+            .UnionVarConfigHelper.ReadUnionVarConfig(t, this.FbDataInternal.value(i))), this.Gmh
     }
     get Access() {
         return this.qZh || (this.qZh = !0, this.kZh = this.FbDataInternal.access()), this.kZh

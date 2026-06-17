@@ -11,7 +11,10 @@ class SurvivorsRogueResidentWaveTipsPanel extends SurvivorsRogueTipsPanelBase_1.
     constructor() {
         super(...arguments), this.pKd = void 0, this.Xbd = void 0, this.Ldm = () => {
             var e = ModelManager_1.ModelManager.SurvivorsRogueModel.IsEndlessWave;
-            LguiUtil_1.LguiUtil.SetLocalTextNew(this.pKd, e ? "SurvivorsCombat_EndlessMode" : "SurvivorsCombat_WavePeriod"), e ? this.Xbd.SetUIActive(!1) : (this.Xbd.SetUIActive(!0), this.Xbd.SetText(ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.GetBatch() + "/" + ModelManager_1.ModelManager.SurvivorsRogueModel.MaxWaveNum))
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.pKd, e ? "SurvivorsCombat_EndlessMode" :
+                "SurvivorsCombat_WavePeriod"), e ? this.Xbd.SetUIActive(!1) : (this.Xbd.SetUIActive(!0),
+                this.Xbd.SetText(ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.GetBatch() +
+                    "/" + ModelManager_1.ModelManager.SurvivorsRogueModel.MaxWaveNum))
         }
     }
     OnRegisterComponent() {
@@ -24,10 +27,16 @@ class SurvivorsRogueResidentWaveTipsPanel extends SurvivorsRogueTipsPanelBase_1.
         super.OnStart(), this.pKd = this.GetText(0), this.Xbd = this.GetText(1)
     }
     OnAddEventListener() {
-        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.Batch, this.Ldm), ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.EndlessBatchLimit, this.Ldm)
+        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(
+                IQuest_1.ESurvivorsRougeSystemVarType.Batch, this.Ldm), ModelManager_1.ModelManager
+            .SurvivorsRogueModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(IQuest_1
+                .ESurvivorsRougeSystemVarType.EndlessBatchLimit, this.Ldm)
     }
     OnRemoveEventListener() {
-        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.Batch, this.Ldm), ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.EndlessBatchLimit, this.Ldm)
+        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(
+                IQuest_1.ESurvivorsRougeSystemVarType.Batch, this.Ldm), ModelManager_1.ModelManager
+            .SurvivorsRogueModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(IQuest_1
+                .ESurvivorsRougeSystemVarType.EndlessBatchLimit, this.Ldm)
     }
     OnBeforeShow() {
         super.OnBeforeShow(), this.Ldm()

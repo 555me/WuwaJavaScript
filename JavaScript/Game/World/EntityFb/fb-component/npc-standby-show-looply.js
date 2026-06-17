@@ -13,10 +13,12 @@ class NpcStandbyShowLooply {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsNpcStandbyShowLooply(t, i) {
-        return (i || new NpcStandbyShowLooply).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NpcStandbyShowLooply)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcStandbyShowLooply(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcStandbyShowLooply).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcStandbyShowLooply)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +30,8 @@ class NpcStandbyShowLooply {
     }
     registeredMontageId(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new montage_id_js_1.MontageId).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new montage_id_js_1.MontageId)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     faceExpressionId() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -36,7 +39,8 @@ class NpcStandbyShowLooply {
     }
     ignoreEntityCollision(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new ignore_entity_ids_collision_js_1.IgnoreEntityIdsCollision).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new ignore_entity_ids_collision_js_1.IgnoreEntityIdsCollision)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startNpcStandbyShowLooply(t) {
         t.startObject(5)

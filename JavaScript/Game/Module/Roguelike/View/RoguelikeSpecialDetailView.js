@@ -14,11 +14,12 @@ const UE = require("ue"),
     RoguelikeSelectSpecialStarItem_1 = require("./RoguelikeSelectSpecialStarItem");
 class RoguelikeSpecialDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.nPn = void 0, this.Usa = void 0, this.$be = void 0, this.zbe = () => new RoguelikeSelectSpecialStarItem_1.RoguelikeSelectSpecialStarItem, this.sPn = () => {
-            this.Hqe(this.nPn)
-        }, this.Jvt = () => {
-            this.CloseMe(this.Usa)
-        }
+        super(...arguments), this.nPn = void 0, this.Usa = void 0, this.$be = void 0, this.zbe = () =>
+            new RoguelikeSelectSpecialStarItem_1.RoguelikeSelectSpecialStarItem, this.sPn = () => {
+                this.Hqe(this.nPn)
+            }, this.Jvt = () => {
+                this.CloseMe(this.Usa)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,7 +39,9 @@ class RoguelikeSpecialDetailView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58, "RoguelikeSpecialDetailView无效输入") : (this.nPn = e[0], this.Usa = e[1], this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.zbe), this.Hqe(this.nPn))
+        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58,
+            "RoguelikeSpecialDetailView无效输入") : (this.nPn = e[0], this.Usa = e[1], this.$be =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.zbe), this.Hqe(this.nPn))
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeDataUpdate, this.sPn)
@@ -56,9 +59,17 @@ class RoguelikeSpecialDetailView extends UiViewBase_1.UiViewBase {
             var t = ModelManager_1.ModelManager.RoguelikeModel?.GetDescModel(),
                 r = 0 === t ? i.BriefDescribe : i.Describe,
                 t = 0 === t ? i.BriefDescParam : i.DescParam,
-                r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), r, ...t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.StoryDescribe), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "RogueSpecialRemainTime", e.RestCount), this.GetText(4).SetUIActive(0 !== e.RestCount), i.ColorType),
+                r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), r, ...t), LguiUtil_1.LguiUtil
+                    .SetLocalTextNew(this.GetText(6), i.StoryDescribe), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                        .GetText(4), "RogueSpecialRemainTime", e.RestCount), this.GetText(4)
+                    .SetUIActive(0 !== e.RestCount), i.ColorType),
                 t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeMiraclecreationColorConfig(r);
-            this.GetUiNiagara(8).ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(t.NiaColor)), this.GetUiNiagara(9).ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(t.NiaNorColor)), this.Zbe(i.Level, i.MaxLevel)
+            this.GetUiNiagara(8)
+                .ColorParameter.Get("Color")
+                .Constant = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(t.NiaColor)), this.GetUiNiagara(9)
+                .ColorParameter.Get("Color")
+                .Constant = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(t.NiaNorColor)), this.Zbe(i.Level, i
+                    .MaxLevel)
         }
     }
     Zbe(i, t) {

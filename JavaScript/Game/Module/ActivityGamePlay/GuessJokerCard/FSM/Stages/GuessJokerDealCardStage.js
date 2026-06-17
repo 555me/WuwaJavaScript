@@ -8,7 +8,8 @@ class GuessJokerDealCardStage extends GuessJokerStageBase_1.GuessJokerStageBase 
     OnEnter() {
         var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
         e && e.DealCards(() => {
-            ModelManager_1.ModelManager.GuessJokerGamePlayModel?.IsExit || ModelManager_1.ModelManager.GuessJokerGamePlayModel.ChangeState(3)
+            ModelManager_1.ModelManager.GuessJokerGamePlayModel?.IsExit || ModelManager_1.ModelManager
+                .GuessJokerGamePlayModel.ChangeState(3)
         })
     }
 }

@@ -34,7 +34,8 @@ class CyberPunkTaskTopItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t, ...e)
     }
     SetTitleByText(t) {
-        this.GetText(1)?.SetText(t)
+        this.GetText(1)
+            ?.SetText(t)
     }
     SetTitleIconByPath(t) {
         this.SetSpriteByPath(t, this.GetSprite(0), !1)

@@ -26,9 +26,14 @@ class LevelFlowSwitchDataLayers extends LevelFlowActionBase_1.LevelFlowActionBas
                 t.push(o.DataLayer)
             }
             ControllerHolder_1.ControllerHolder.GameModeController.SwitchDataLayer(r, t, e => {
-                e || Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 18, "切换DataLayer失败", ["unloads", r.join()], ["newLoads", t.join()])
-            }, this.OPt.TransitionOption?.SequencePath, this.OPt.TransitionOption?.SeqMarkBeforeModifyMat, this.OPt.MaterialDataForLoadedLayers, this.OPt.MaterialDataForUnloadLayers), this.FinishExecute(!0)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 18, "执行行为LevelFlowSwitchDataLayers失败，参数错误")
+                    e || Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 18, "切换DataLayer失败", [
+                        "unloads", r.join()
+                    ], ["newLoads", t.join()])
+                }, this.OPt.TransitionOption?.SequencePath, this.OPt.TransitionOption
+                ?.SeqMarkBeforeModifyMat, this.OPt.MaterialDataForLoadedLayers, this.OPt
+                .MaterialDataForUnloadLayers), this.FinishExecute(!0)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 18,
+            "执行行为LevelFlowSwitchDataLayers失败，参数错误")
     }
 }
 exports.LevelFlowSwitchDataLayers = LevelFlowSwitchDataLayers;

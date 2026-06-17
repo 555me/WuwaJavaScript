@@ -17,7 +17,9 @@ const Vector_1 = require("../../../../../../Core/Utils/Math/Vector"),
     MapMarkPreemptiveFrameQueue_1 = require("./MapFrameTaskQueue/MapMarkPreemptiveFrameQueue");
 class MapMarkContainer {
     constructor() {
-        this.vlh = new MapMarkPreemptiveFrameQueue_1.MapMarkPreemptiveFrameQueue(50), this.rUi = new Map, this.Mlh = new Map, this.nUi = new Map, this.hUi = new Map, this.sUi = new Set, this.aUi = new Set, this.qDl = new Set
+        this.vlh = new MapMarkPreemptiveFrameQueue_1.MapMarkPreemptiveFrameQueue(50), this.rUi = new Map, this.Mlh =
+            new Map, this.nUi = new Map, this.hUi = new Map, this.sUi = new Set, this.aUi = new Set, this.qDl =
+            new Set
     }
     Tick() {
         this.vlh.Process()
@@ -35,19 +37,31 @@ class MapMarkContainer {
                 r.clear()
             }
             this.vlh.CancelMapTaskByType(e)
-        } else this.nIl(this.rUi, t), this.nIl(this.Mlh, t), this.sUi.clear(), this.rUi.clear(), this.Mlh.clear(), this.nUi.clear(), this.vlh.Dispose()
+        } else this.nIl(this.rUi, t), this.nIl(this.Mlh, t), this.sUi.clear(), this.rUi.clear(), this.Mlh.clear(),
+            this.nUi.clear(), this.vlh.Dispose()
     }
     AddMarkItem(t, r) {
         var e;
         if (r)
             if (r.IsTracked && 12 !== r.MarkType && (e = {
-                    MarkType: r.MarkType,
-                    MarkId: r.MarkId,
-                    Track: !0
-                }, ModelManager_1.ModelManager.MapModel.IsEqualToCurTrack(e) || ModelManager_1.ModelManager.MapModel.SetCurTrackMark(e), this.sUi.add(r)), r.IsInConsistentDistrict()) MapLogger_1.MapLogger.Debug(63, "标记系统->MapMarkContainer.AddMarkItem, 被添加到跨地图列表，将不会显示在地图上", ["markType", t], ["markId", r.MarkId], ["MapType", r.MapType], ["InstanceDungeonId", r.InstanceDungeonId], ["MapId", r.MapId]), this.Slh(t, r);
+                        MarkType: r.MarkType,
+                        MarkId: r.MarkId,
+                        Track: !0
+                    }, ModelManager_1.ModelManager.MapModel.IsEqualToCurTrack(e) || ModelManager_1.ModelManager
+                    .MapModel.SetCurTrackMark(e), this.sUi.add(r)), r.IsInConsistentDistrict()) MapLogger_1
+                .MapLogger.Debug(63, "标记系统->MapMarkContainer.AddMarkItem, 被添加到跨地图列表，将不会显示在地图上", ["markType", t], [
+                    "markId", r.MarkId
+                ], ["MapType", r.MapType], ["InstanceDungeonId", r.InstanceDungeonId], ["MapId", r.MapId]), this
+                .Slh(t, r);
             else {
                 let e = this.GetMarkItemsByType(t, !1);
-                e || (e = new Map, this.rUi.set(t, e)), e.has(r.MarkId) ? ModelManager_1.ModelManager.WorldMapModel.EnableDebug && MapLogger_1.MapLogger.ErrorOnce(r.MarkId, 63, "重复添加标记_MarkMgr", ["MarkId", r.MarkId]) : (e.set(r.MarkId, r), this.TUi(r), MapLogger_1.MapLogger.Debug(63, "标记系统->MapMarkContainer.AddMarkItem", ["markType", t], ["markId", r.MarkId], ["MapType", r.MapType]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddMapMark, r))
+                e || (e = new Map, this.rUi.set(t, e)), e.has(r.MarkId) ? ModelManager_1.ModelManager.WorldMapModel
+                    .EnableDebug && MapLogger_1.MapLogger.ErrorOnce(r.MarkId, 63, "重复添加标记_MarkMgr", ["MarkId", r
+                        .MarkId
+                    ]) : (e.set(r.MarkId, r), this.TUi(r), MapLogger_1.MapLogger.Debug(63,
+                        "标记系统->MapMarkContainer.AddMarkItem", ["markType", t], ["markId", r.MarkId], ["MapType",
+                            r.MapType
+                        ]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddMapMark, r))
             }
     }
     Slh(t, r) {
@@ -61,7 +75,8 @@ class MapMarkContainer {
         var r = this.GetMarkItemsByType(e);
         if (r && 0 !== r.size) {
             var a = r.get(t);
-            if (r.delete(t), this.hUi.delete(t), a) return this.LUi(a), MapLogger_1.MapLogger.Debug(63, "标记系统->MapMarkContainer.RemoveMarkItem", ["markType", e], ["markId", t]), a
+            if (r.delete(t), this.hUi.delete(t), a) return this.LUi(a), MapLogger_1.MapLogger.Debug(63,
+                "标记系统->MapMarkContainer.RemoveMarkItem", ["markType", e], ["markId", t]), a
         }
     }
     nIl(e, t) {
@@ -70,10 +85,14 @@ class MapMarkContainer {
     }
     TUi(e) {
         var t, r = e.WorldPosition;
-        r && (r = MapUtil_1.MapUtil.ConvertWorldPositionToIndex(r), (t = this.nUi.get(r)) ? this.DO_(t, e) : (t = (new Set).add(e), this.nUi.set(r, t)), e.GridId = r)
+        r && (r = MapUtil_1.MapUtil.ConvertWorldPositionToIndex(r), (t = this.nUi.get(r)) ? this.DO_(t, e) : (t = (
+                new Set)
+            .add(e), this.nUi.set(r, t)), e.GridId = r)
     }
     DO_(e, t) {
-        e.has(t) ? MapLogger_1.MapLogger.ErrorOnce(t.MarkId, 63, "重复添加标记到格子集合中_MarkMarkContainer", ["MarkId", t.MarkId]) : e.add(t)
+        e.has(t) ? MapLogger_1.MapLogger.ErrorOnce(t.MarkId, 63, "重复添加标记到格子集合中_MarkMarkContainer", ["MarkId", t
+            .MarkId
+        ]) : e.add(t)
     }
     LUi(e) {
         var t = e.GridId,
@@ -176,10 +195,15 @@ class MapMarkContainer {
         var t = MapUtil_1.MapUtil.GetQueryNearestIndexSet(r.WorldPosition, e);
         const i = [],
             s = e * e;
-        for (const n of t) this.nUi.get(n)?.forEach(e => {
-            var t;
-            (a?.(e) ?? !0) && (t = 9 !== r.MarkType && 22 !== r.MarkType || !MathUtils_1.MathUtils.IsNearlyZero(r.WorldPosition.Z) ? Vector_1.Vector.DistSquared(e.WorldPosition, r.WorldPosition) : Vector2D_1.Vector2D.DistSquared(Vector2D_1.Vector2D.Create(e.WorldPosition.X, e.WorldPosition.Y), Vector2D_1.Vector2D.Create(r.WorldPosition.X, r.WorldPosition.Y))) <= s && i.push([e, t])
-        });
+        for (const n of t) this.nUi.get(n)
+            ?.forEach(e => {
+                var t;
+                (a?.(e) ?? !0) && (t = 9 !== r.MarkType && 22 !== r.MarkType || !MathUtils_1.MathUtils
+                    .IsNearlyZero(r.WorldPosition.Z) ? Vector_1.Vector.DistSquared(e.WorldPosition, r
+                        .WorldPosition) : Vector2D_1.Vector2D.DistSquared(Vector2D_1.Vector2D.Create(e
+                        .WorldPosition.X, e.WorldPosition.Y), Vector2D_1.Vector2D.Create(r.WorldPosition.X,
+                        r.WorldPosition.Y))) <= s && i.push([e, t])
+            });
         return 0 < i.length && i.sort((e, t) => e[1] - t[1]), i
     }
     FindNearbyMarkItemsByPosition(r, e, a) {
@@ -187,15 +211,17 @@ class MapMarkContainer {
         var t = MapUtil_1.MapUtil.GetQueryNearestIndexSet(r, e);
         const i = [],
             s = e * e;
-        for (const n of t) this.nUi.get(n)?.forEach(e => {
-            var t;
-            (a?.(e) ?? !0) && (t = Vector_1.Vector.DistSquared(e.WorldPosition, r)) <= s && i.push([e, t])
-        });
+        for (const n of t) this.nUi.get(n)
+            ?.forEach(e => {
+                var t;
+                (a?.(e) ?? !0) && (t = Vector_1.Vector.DistSquared(e.WorldPosition, r)) <= s && i.push([e, t])
+            });
         return 0 < i.length && i.sort((e, t) => e[1] - t[1]), i
     }
     RemoveDynamicMark(e, t) {
         var r = this.GetMarkItem(e, t);
-        r && (this.TrackMapMark(e, r.MarkId, !1), this.hUi.has(t) && this.hUi.delete(t), void 0 !== (r = this.RemoveMarkItem(e, t))) && r.Destroy()
+        r && (this.TrackMapMark(e, r.MarkId, !1), this.hUi.has(t) && this.hUi.delete(t), void 0 !== (r = this
+            .RemoveMarkItem(e, t))) && r.Destroy()
     }
     TrackMapMark(t, r, a, i = !1) {
         var s = ModelManager_1.ModelManager.TrackModel.GetTrackData(1, r),
@@ -207,8 +233,10 @@ class MapMarkContainer {
             if (i || s !== a)
                 if (a) {
                     if (n) {
-                        let e = n.MarkItemEntity.GetComponent(15)?.Config;
-                        40 === n.MarkType && (i = n, e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(i.ConfigId)), TrackController_1.TrackController.StartTrack({
+                        let e = n.MarkItemEntity.GetComponent(15)
+                            ?.Config;
+                        40 === n.MarkType && (i = n, e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(i
+                            .ConfigId)), TrackController_1.TrackController.StartTrack({
                             TrackSource: n.TrackSource,
                             Id: r,
                             MarkType: t,
@@ -217,15 +245,18 @@ class MapMarkContainer {
                             TrackInstanceId: n.RelativeInstanceDungeonId,
                             TrackHudEnable: 1 === e?.TrackHudEnable,
                             TrackAutoCancelDistance: e?.TrackAutoCancelDistance
-                        }), this.sUi.add(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, n)
+                        }), this.sUi.add(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                            .OnMarkItemTrackStateChange, n)
                     }
-                } else TrackController_1.TrackController.EndTrack(e, r), n && (this.aUi.add(n), this.sUi.delete(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, n));
+                } else TrackController_1.TrackController.EndTrack(e, r), n && (this.aUi.add(n), this.sUi.delete(n),
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, n));
             else n && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMarkItemTrackStateChange, n)
         }
     }
     TrackMark(e) {
         e = this.GetMarkItem(e.MarkType ?? 0, e.Id);
-        e && !e.IsTracked && e.LogicUpdate(GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation()), ((e && e.View) ?? e?.IsTracked) && this.sUi.add(e)
+        e && !e.IsTracked && e.LogicUpdate(GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation()), ((e &&
+            e.View) ?? e?.IsTracked) && this.sUi.add(e)
     }
     UnTrackMark(e) {
         e = this.GetMarkItem(e.MarkType ?? 0, e.Id);
@@ -237,26 +268,33 @@ class MapMarkContainer {
     }
     GetTrackMenuMarkList() {
         const t = [];
-        return this.GetMarkItemsByType(11, !1)?.forEach(e => {
-            t.push(e)
-        }), this.GetMarkItemsByType(12, !1)?.forEach(e => {
-            e.IsTracked && t.push(e)
-        }), this.sUi.forEach(e => {
-            e.IsTracked && !e.IsInConsistentDistrict() && t.push(e)
-        }), t
+        return this.GetMarkItemsByType(11, !1)
+            ?.forEach(e => {
+                t.push(e)
+            }), this.GetMarkItemsByType(12, !1)
+            ?.forEach(e => {
+                e.IsTracked && t.push(e)
+            }), this.sUi.forEach(e => {
+                e.IsTracked && !e.IsInConsistentDistrict() && t.push(e)
+            }), t
     }
     GetNavigateMarkList() {
         const r = [],
             a = ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId;
-        this.GetMarkItemsByType(11, !1)?.forEach(e => {
-            var t = ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(e.InstanceDungeonOrMapConfigId);
-            a === t && r.push(e)
-        }), this.GetDifferMapMarkItemsByType(11)?.forEach(e => {
-            var t = ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(e.InstanceDungeonOrMapConfigId);
-            ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(t ?? e.MapId) && r.push(e)
-        });
+        this.GetMarkItemsByType(11, !1)
+            ?.forEach(e => {
+                var t = ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(e
+                    .InstanceDungeonOrMapConfigId);
+                a === t && r.push(e)
+            }), this.GetDifferMapMarkItemsByType(11)
+            ?.forEach(e => {
+                var t = ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(e
+                    .InstanceDungeonOrMapConfigId);
+                ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(t ?? e.MapId) && r.push(e)
+            });
         var e = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest(),
-            t = e?.GetCurrentActiveChildQuestNode()?.NodeId ?? 0,
+            t = e?.GetCurrentActiveChildQuestNode()
+            ?.NodeId ?? 0,
             e = e?.GetDefaultMark(t) ?? 0,
             t = this.GetMarkItem(12, e);
         return t && t.IsBtTypeQuest() && r.push(t), r

@@ -26,10 +26,12 @@ class PopupCaptionToggleItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e)
     }
     GetToggleState() {
-        return this.GetExtendToggle(0).ToggleState
+        return this.GetExtendToggle(0)
+            .ToggleState
     }
     InitToggleState(e) {
-        this.GetExtendToggle(0).SetToggleState(e, !1, !1, !0)
+        this.GetExtendToggle(0)
+            .SetToggleState(e, !1, !1, !0)
     }
 }
 exports.PopupCaptionToggleItem = PopupCaptionToggleItem;

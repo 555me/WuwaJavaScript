@@ -8,7 +8,8 @@ const UE = require("ue"),
     CombatLog_1 = require("../Utils/CombatLog");
 class TsAnimNotifyStateConcomitantInherit extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.技能打断 = !0, this.受击打断 = !0, this.其他打断 = !1, this.技能Id = void 0, this.开始特效 = 0n, this.结束特效 = 0n, this.持续时间类型 = 0, this.持续时间 = 0, this.伴生物编号 = 0, this.BuffId = 0n
+        super(...arguments), this.技能打断 = !0, this.受击打断 = !0, this.其他打断 = !1, this.技能Id = void 0, this.开始特效 = 0n,
+            this.结束特效 = 0n, this.持续时间类型 = 0, this.持续时间 = 0, this.伴生物编号 = 0, this.BuffId = 0n
     }
     Constructor() {}
     K2_NotifyBegin(t, e, i) {
@@ -16,9 +17,12 @@ class TsAnimNotifyStateConcomitantInherit extends UE.KuroAnimNotifyState {
         if (t instanceof TsBaseCharacter_1.default) {
             t = t?.CharacterActorComponent?.Entity;
             if (!t) return !1;
-            if (CombatLog_1.CombatLog.Info("Skill", t, "TsAnimNotifyStateConcomitantInherit K2_NotifyBegin"), t.GetComponent(0)?.GetSummonerId()) return !1;
+            if (CombatLog_1.CombatLog.Info("Skill", t, "TsAnimNotifyStateConcomitantInherit K2_NotifyBegin"), t
+                .GetComponent(0)
+                ?.GetSummonerId()) return !1;
             var r = t.GetComponent(63),
-                t = t.GetComponent(188)?.CreateAnimNotifyContent(e.GetName(), this.exportIndex),
+                t = t.GetComponent(188)
+                ?.CreateAnimNotifyContent(e.GetName(), this.exportIndex),
                 s = [];
             if (s)
                 for (let t = 0; t < this.技能Id.Num(); t++) s.push(Number(this.技能Id.Get(t)));
@@ -41,9 +45,15 @@ class TsAnimNotifyStateConcomitantInherit extends UE.KuroAnimNotifyState {
     K2_NotifyEnd(t, e) {
         t = t.GetOwner();
         let i = void 0;
-        t instanceof TsBaseCharacter_1.default && (i = t?.CharacterActorComponent?.Entity), CombatLog_1.CombatLog.Info("Skill", i, "TsAnimNotifyStateConcomitantInherit K2_NotifyEnd");
-        t = i?.GetComponent(0)?.GetSummonerId();
-        return t ? 3 === this.持续时间类型 && ((ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity)?.GetComponent(63))?.EndConcomitantInherit(this.伴生物编号) : (i?.GetComponent(63))?.RemoveListenConcomitantInherit(), !0
+        t instanceof TsBaseCharacter_1.default && (i = t?.CharacterActorComponent?.Entity), CombatLog_1
+            .CombatLog.Info("Skill", i, "TsAnimNotifyStateConcomitantInherit K2_NotifyEnd");
+        t = i?.GetComponent(0)
+            ?.GetSummonerId();
+        return t ? 3 === this.持续时间类型 && ((ModelManager_1.ModelManager.CreatureModel.GetEntity(t)
+                    ?.Entity)
+                ?.GetComponent(63))
+            ?.EndConcomitantInherit(this.伴生物编号) : (i?.GetComponent(63))
+            ?.RemoveListenConcomitantInherit(), !0
     }
     GetNotifyName() {
         return "技能打断时召唤伴生物继承技能"

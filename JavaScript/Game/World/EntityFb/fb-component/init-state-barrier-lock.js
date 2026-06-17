@@ -11,10 +11,12 @@ class InitStateBarrierLock {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsInitStateBarrierLock(t, r) {
-        return (r || new InitStateBarrierLock).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new InitStateBarrierLock)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInitStateBarrierLock(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new InitStateBarrierLock).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new InitStateBarrierLock)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class InitStateBarrierLock {
         return t.endObject()
     }
     static createInitStateBarrierLock(t, r) {
-        return InitStateBarrierLock.startInitStateBarrierLock(t), InitStateBarrierLock.addType(t, r), InitStateBarrierLock.endInitStateBarrierLock(t)
+        return InitStateBarrierLock.startInitStateBarrierLock(t), InitStateBarrierLock.addType(t, r),
+            InitStateBarrierLock.endInitStateBarrierLock(t)
     }
 }
 exports.InitStateBarrierLock = InitStateBarrierLock;

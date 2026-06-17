@@ -32,14 +32,19 @@ class PowerRewardButtonItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var e;
-        this.Pe && (this.GetText(4)?.SetText(this.Pe.PowerNum.toString()), e = this.Pe.RewardTextArgs ?? [], LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Pe.RewardTextId, ...e), this.RefreshPowerState())
+        this.Pe && (this.GetText(4)
+            ?.SetText(this.Pe.PowerNum.toString()), e = this.Pe.RewardTextArgs ?? [], LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), this.Pe.RewardTextId, ...e), this.RefreshPowerState())
     }
     RefreshPowerState() {
         var e, t;
-        this.Pe && (e = this.Pe.PowerNum, e = ModelManager_1.ModelManager.PowerModel.IsPowerEnough(e), (t = this.GetText(4)).SetChangeColor(!e, t.changeColor))
+        this.Pe && (e = this.Pe.PowerNum, e = ModelManager_1.ModelManager.PowerModel.IsPowerEnough(e), (t = this
+                .GetText(4))
+            .SetChangeColor(!e, t.changeColor))
     }
     SetIsEnable(e) {
-        this.GetButton(0)?.SetSelfInteractive(e)
+        this.GetButton(0)
+            ?.SetSelfInteractive(e)
     }
 }
 exports.PowerRewardButtonItem = PowerRewardButtonItem;

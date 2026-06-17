@@ -12,8 +12,11 @@ class LevelEventSetClientEntityVisible extends LevelGeneralBase_1.LevelEventBase
         if (l)
             if (l.EntityIds && 0 !== l.EntityIds.length)
                 for (const o of l.EntityIds) {
-                    var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o)?.Entity;
-                    r?.Valid ? ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, l.Visible, "LevelEventSetClientEntityVisible", !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 31, "目标Entity不存在", ["PbDataId", o])
+                    var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o)
+                        ?.Entity;
+                    r?.Valid ? ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, l
+                            .Visible, "LevelEventSetClientEntityVisible", !0) : Log_1.Log.CheckWarn() && Log_1
+                        .Log.Warn("LevelEvent", 31, "目标Entity不存在", ["PbDataId", o])
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "目标Entity未配置");
             else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "参数类型错误")
     }

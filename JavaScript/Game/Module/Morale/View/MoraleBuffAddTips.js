@@ -26,12 +26,15 @@ class MoraleBuffAddTips extends UiViewBase_1.UiViewBase {
         ]
     }
     Es_() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, this.constructor.name, ["TitleKey", this.OpenParam?.TitleKey], ["DataList", this.OpenParam?.DataList])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, this.constructor.name, ["TitleKey", this
+            .OpenParam?.TitleKey
+        ], ["DataList", this.OpenParam?.DataList])
     }
     async OnBeforeStartAsync() {
         this.Es_(), await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(1),
-            t = this.GetItem(2).GetOwner();
+            t = this.GetItem(2)
+            .GetOwner();
         this.ItemLayout = new GenericLayout_1.GenericLayout(e, this.Bqe, t)
     }
     OnBeforeShow() {
@@ -42,11 +45,13 @@ class MoraleBuffAddTips extends UiViewBase_1.UiViewBase {
     }
     UpdatePos() {
         var e = this.OpenParam?.ItemForLocation;
-        e && this.GetItem(3).SetUIRelativeLocation(e.RelativeLocation)
+        e && this.GetItem(3)
+            .SetUIRelativeLocation(e.RelativeLocation)
     }
     UpdateTitle() {
         var e = this.OpenParam?.TitleKey ?? "Morale_title_22";
-        this.GetText(4)?.ShowTextNew(e)
+        this.GetText(4)
+            ?.ShowTextNew(e)
     }
     UpdateList() {
         var e = this.OpenParam?.DataList ?? ModelManager_1.ModelManager.MoraleModel.GetAllRoleAttrAddList();

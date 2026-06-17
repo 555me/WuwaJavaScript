@@ -43,7 +43,8 @@ class UpdateUiEvent {
         return this.Ogc.ShowDialog(t, e, o, r, a, i, ...s)
     }
     TryShowNoticeWindowOnce(t, e) {
-        Number(t) / LauncherTextLib_1.NUMBER_MB < LauncherNoticeDefine_1.NOTICE_AUTO_OPEN_DOWNLOAD_SIZE_THRESHOLD || this.Ogc.ShowNoticeWindow(e)
+        Number(t) / LauncherTextLib_1.NUMBER_MB < LauncherNoticeDefine_1.NOTICE_AUTO_OPEN_DOWNLOAD_SIZE_THRESHOLD ||
+            this.Ogc.ShowNoticeWindow(e)
     }
     IsCompatible() {
         return !1

@@ -11,9 +11,10 @@ const UE = require("ue"),
     QuestMultiLineUtils_1 = require("../../QuestMultiLineUtils");
 class QuestMultiLineTipsPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Si_ = void 0, this.$Yt = void 0, this.Sov = void 0, this.$pt = void 0, this.Twp = () => {
-            this.Sov?.() || this.PlayCloseAndHideAsync()
-        }
+        super(...arguments), this.Si_ = void 0, this.$Yt = void 0, this.Sov = void 0, this.$pt = void 0, this
+            .Twp = () => {
+                this.Sov?.() || this.PlayCloseAndHideAsync()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,9 +37,16 @@ class QuestMultiLineTipsPanel extends UiPanelBase_1.UiPanelBase {
         this.$pt?.Clear(), this.$pt = void 0
     }
     RefreshTips(i) {
-        this.Si_ = i, this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils.GetComponentIconTexture(this.Si_), this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Si_.TipsTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.Si_.TipsArea), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.Si_.TipsStatusDesc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), this.Si_.TipsDesc);
-        i = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentStatusConfigById(this.Si_.StatusType).StatusIcon;
-        i ? (this.GetSprite(3).SetUIActive(!0), this.SetSpriteByPath(i, this.GetSprite(3), !1)) : this.GetSprite(3).SetUIActive(!1)
+        this.Si_ = i, this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils.GetComponentIconTexture(
+                this.Si_), this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Si_
+                .TipsTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.Si_.TipsArea), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(4), this.Si_.TipsStatusDesc), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(5), this.Si_.TipsDesc);
+        i = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentStatusConfigById(this.Si_.StatusType)
+            .StatusIcon;
+        i ? (this.GetSprite(3)
+                .SetUIActive(!0), this.SetSpriteByPath(i, this.GetSprite(3), !1)) : this.GetSprite(3)
+            .SetUIActive(!1)
     }
     SetHideCallback(i) {
         this.$Yt = i
@@ -48,11 +56,13 @@ class QuestMultiLineTipsPanel extends UiPanelBase_1.UiPanelBase {
     }
     async ShowAndPlayStartAsync() {
         var i;
-        this.SetUiActive(!0), this.$pt && (i = new CustomPromise_1.CustomPromise, await this.$pt.PlaySequenceAsync("Start", i))
+        this.SetUiActive(!0), this.$pt && (i = new CustomPromise_1.CustomPromise, await this.$pt
+            .PlaySequenceAsync("Start", i))
     }
     async PlayCloseAndHideAsync() {
         var i;
-        this.$pt && (i = new CustomPromise_1.CustomPromise, await this.$pt.PlaySequenceAsync("Close", i)), this.SetUiActive(!1), this.$Yt?.()
+        this.$pt && (i = new CustomPromise_1.CustomPromise, await this.$pt.PlaySequenceAsync("Close", i)), this
+            .SetUiActive(!1), this.$Yt?.()
     }
 }
 exports.QuestMultiLineTipsPanel = QuestMultiLineTipsPanel;

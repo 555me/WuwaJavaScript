@@ -17,7 +17,8 @@ const UE = require("ue"),
 class InfluenceSearchView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.CurrentCountryId = 0, this.yAt = "", this.xqe = void 0, this.xsi = () => {
-            this.GetInputText(0).SetText("", !0)
+            this.GetInputText(0)
+                .SetText("", !0)
         }, this.Rvt = () => {
             this.CloseMe()
         }, this.sGe = (e, t, i) => {
@@ -56,17 +57,22 @@ class InfluenceSearchView extends UiViewBase_1.UiViewBase {
         this.CurrentCountryId = this.OpenParam
     }
     OnStart() {
-        this.xqe = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(2), this.sGe), this.GetInputText(0).OnTextChange.Bind(this.wsi)
+        this.xqe = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(2), this.sGe), this
+            .GetInputText(0)
+            .OnTextChange.Bind(this.wsi)
     }
     OnAfterShow() {
         this.RefreshSearchResult()
     }
     RefreshSearchResult() {
         let e = [];
-        this.yAt ? (e = ModelManager_1.ModelManager.InfluenceReputationModel.GetUnLockCountry()).sort((e, t) => e === this.CurrentCountryId ? -1 : t === this.CurrentCountryId ? 1 : e - t) : e.push(this.CurrentCountryId);
+        this.yAt ? (e = ModelManager_1.ModelManager.InfluenceReputationModel.GetUnLockCountry())
+            .sort((e, t) => e === this.CurrentCountryId ? -1 : t === this.CurrentCountryId ? 1 : e - t) : e
+            .push(this.CurrentCountryId);
         var t = ModelManager_1.ModelManager.InfluenceReputationModel.FilterUnLockInfluenceList(e, this.yAt),
             i = t.HasResult;
-        this.GetItem(3).SetUIActive(!i), this.xqe.SetActive(i), i && this.xqe.RefreshByData(t.InfluenceList)
+        this.GetItem(3)
+            .SetUIActive(!i), this.xqe.SetActive(i), i && this.xqe.RefreshByData(t.InfluenceList)
     }
     OnBeforeDestroy() {
         this.xqe.ClearChildren(), this.xqe = void 0
@@ -108,7 +114,8 @@ class InfluenceSearchGrid extends UiPanelBase_1.UiPanelBase {
 class InfluenceSearchItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.z5t = 0, this.Lsi = 0, this.ije = () => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SearchInfluence, this.Lsi, this.z5t), UiManager_1.UiManager.CloseView("InfluenceSearchView")
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SearchInfluence, this.Lsi, this.z5t),
+                UiManager_1.UiManager.CloseView("InfluenceSearchView")
         }, this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent() {
@@ -132,11 +139,16 @@ class InfluenceSearchItem extends UiPanelBase_1.UiPanelBase {
         this.Lsi = e, this.z5t = t;
         var t = ModelManager_1.ModelManager.InfluenceReputationModel.GetInfluenceInstance(e),
             e = ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(t.Id),
-            i = (this.SetTextureByPath(e.Logo, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title), this.GetText(2));
-        e.ExtraDesc ? (i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.ExtraDesc)) : i.SetUIActive(!1), this.Usi(t.Relation), this.K8e(t.Id)
+            i = (this.SetTextureByPath(e.Logo, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(1), e.Title), this.GetText(2));
+        e.ExtraDesc ? (i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.ExtraDesc)) : i.SetUIActive(!
+            1), this.Usi(t.Relation), this.K8e(t.Id)
     }
     Usi(e) {
-        this.GetItem(3).SetUIActive(2 === e), this.GetItem(4).SetUIActive(3 === e), this.GetItem(5).SetUIActive(1 === e)
+        this.GetItem(3)
+            .SetUIActive(2 === e), this.GetItem(4)
+            .SetUIActive(3 === e), this.GetItem(5)
+            .SetUIActive(1 === e)
     }
     K8e(e) {
         RedDotController_1.RedDotController.BindRedDot("InfluenceReward", this.GetItem(6), void 0, e)

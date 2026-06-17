@@ -13,7 +13,8 @@ class QuestTreeMainViewModel {
         return new QuestTreeMainViewModel
     }
     InitLocatingHelper(e) {
-        this.LocatingHelper || (this.LocatingHelper = new QuestTreeNodeLocatingHelper_1.QuestTreeNodeLocatingHelper(e))
+        this.LocatingHelper || (this.LocatingHelper = new QuestTreeNodeLocatingHelper_1.QuestTreeNodeLocatingHelper(
+            e))
     }
     OnViewClose() {
         this.Clear()

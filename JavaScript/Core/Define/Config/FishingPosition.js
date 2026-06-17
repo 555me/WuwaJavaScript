@@ -20,7 +20,8 @@ class FishingPosition {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsFishingPosition(t, i) {
-        return (i || new FishingPosition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FishingPosition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -39,7 +40,9 @@ class FishingPosition {
     }
     positionArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRotationAt(t) {
         return this.rotation(t)
@@ -54,7 +57,9 @@ class FishingPosition {
     }
     rotationArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.FishingPosition = FishingPosition;

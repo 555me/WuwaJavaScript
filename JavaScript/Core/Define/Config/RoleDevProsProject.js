@@ -32,7 +32,8 @@ class RoleDevProsProject {
         return GameUtils_1.GameUtils.ConvertToArray(this.roleitemgroupLength(), this.roleitemgroup, this)
     }
     get WeaponBreachItemGroup() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.weaponbreachitemgroupLength(), this.weaponbreachitemgroup, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.weaponbreachitemgroupLength(), this.weaponbreachitemgroup,
+            this)
     }
     get WeaponType() {
         return this.weapontype()
@@ -53,7 +54,8 @@ class RoleDevProsProject {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRoleDevProsProject(t, e) {
-        return (e || new RoleDevProsProject).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RoleDevProsProject)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -66,7 +68,8 @@ class RoleDevProsProject {
     rolename(t) {
         var e = this.J7.__offset(this.z7, 8),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     roleexperience() {
         var t = this.J7.__offset(this.z7, 10);
@@ -97,7 +100,9 @@ class RoleDevProsProject {
     }
     roleitemgroupArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWeaponbreachitemgroupAt(t) {
         return this.weaponbreachitemgroup(t)
@@ -112,7 +117,9 @@ class RoleDevProsProject {
     }
     weaponbreachitemgroupArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     weapontype() {
         var t = this.J7.__offset(this.z7, 22);
@@ -131,7 +138,9 @@ class RoleDevProsProject {
     }
     skillitemgroupArray() {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetPrefectskilllevelAt(t) {
         return this.prefectskilllevel(t)
@@ -146,17 +155,21 @@ class RoleDevProsProject {
     }
     prefectskilllevelArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     roleheadicon(t) {
         var e = this.J7.__offset(this.z7, 28),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     roleheadiconsmall(t) {
         var e = this.J7.__offset(this.z7, 30),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
 }
 exports.RoleDevProsProject = RoleDevProsProject;

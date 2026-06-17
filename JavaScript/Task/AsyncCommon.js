@@ -14,7 +14,9 @@ class AsyncCommon {
         const entities = new Array();
         for (let i = 0; i < 9; i++) {
             if (entityType & (1 << i)) {
-                cpp_1.FKuroGameBudgetAllocatorInterface.GetEntitiesInRangeWithLocationInMultiThread(location, distance, FNameUtil_1.FNameUtil.GetDynamicFName(EntityHelper_1.globalEntityTypeQueryName[i]), entities);
+                cpp_1.FKuroGameBudgetAllocatorInterface.GetEntitiesInRangeWithLocationInMultiThread(location,
+                    distance, FNameUtil_1.FNameUtil.GetDynamicFName(EntityHelper_1.globalEntityTypeQueryName[
+                    i]), entities);
                 for (const entityInfo of entities) {
                     result.push(entityInfo);
                 }

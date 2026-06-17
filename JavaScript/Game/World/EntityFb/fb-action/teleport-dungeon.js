@@ -12,10 +12,12 @@ class TeleportDungeon {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTeleportDungeon(t, e) {
-        return (e || new TeleportDungeon).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TeleportDungeon)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTeleportDungeon(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TeleportDungeon).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TeleportDungeon)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     dungeonId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class TeleportDungeon {
     }
     transitionOptionType() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_teleport_transition_option_js_1.UnionTeleportTransitionOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_teleport_transition_option_js_1
+            .UnionTeleportTransitionOption.NONE
     }
     transitionOption(t) {
         var e = this.bb.__offset(this.bb_pos, 12);
@@ -99,7 +102,11 @@ class TeleportDungeon {
         return t.endObject()
     }
     static createTeleportDungeon(t, e, n, i, o, r, s, a, u, h) {
-        return TeleportDungeon.startTeleportDungeon(t), TeleportDungeon.addDungeonId(t, e), TeleportDungeon.addIsRegroup(t, n), TeleportDungeon.addLocationEntityId(t, i), TeleportDungeon.addTransitionOptionType(t, o), TeleportDungeon.addTransitionOption(t, r), TeleportDungeon.addIsNeedSecondaryConfirmation(t, s), TeleportDungeon.addUseLocationEntityGravity(t, a), TeleportDungeon.addContinueSave(t, u), TeleportDungeon.addKeepMovementStates(t, h), TeleportDungeon.endTeleportDungeon(t)
+        return TeleportDungeon.startTeleportDungeon(t), TeleportDungeon.addDungeonId(t, e), TeleportDungeon
+            .addIsRegroup(t, n), TeleportDungeon.addLocationEntityId(t, i), TeleportDungeon.addTransitionOptionType(
+                t, o), TeleportDungeon.addTransitionOption(t, r), TeleportDungeon.addIsNeedSecondaryConfirmation(t,
+                s), TeleportDungeon.addUseLocationEntityGravity(t, a), TeleportDungeon.addContinueSave(t, u),
+            TeleportDungeon.addKeepMovementStates(t, h), TeleportDungeon.endTeleportDungeon(t)
     }
 }
 exports.TeleportDungeon = TeleportDungeon;

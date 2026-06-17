@@ -17,7 +17,8 @@ const UE = require("ue"),
     REWARD_BUSINESS_CARD_ID = 80065017;
 class RhythmShipLimitTaskView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.ubf = void 0, this.CF1 = "", this.u3e = 0, this.mEC = () => {
+        super(...arguments), this.lqe = void 0, this.ubf = void 0, this.CF1 = "", this.u3e = 0, this.mEC =
+    () => {
             this.iam()
         }, this.ISC = () => {
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(REWARD_BUSINESS_CARD_ID)
@@ -43,24 +44,30 @@ class RhythmShipLimitTaskView extends UiTickViewBase_1.UiTickViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(0);
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(e.GetOwner()), this.lqe.SetCloseCallBack(() => {
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(e
+            .GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.ubf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), () => new RhythmShipTaskItem_1.RhythmShipTaskItem)
+        }), this.ubf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4),
+        () => new RhythmShipTaskItem_1.RhythmShipTaskItem)
     }
     OnTick(e) {
         this.u3e > REFRESH_TIME && (this.sSt(), this.u3e = 0), this.u3e += e
     }
     OnStart() {
-        this.CF1 = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("ActivityRemainingTime") ?? "", this.iam(), this.sSt()
+        this.CF1 = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("ActivityRemainingTime") ?? "",
+            this.iam(), this.sSt()
     }
     iam() {
-        var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskIdByTypeAndActivityId(Protocol_1.Aki.Protocol._eC.zx0, ModelManager_1.ModelManager.RhythmShipModel.ActivityId),
+        var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskIdByTypeAndActivityId(Protocol_1
+                .Aki.Protocol._eC.zx0, ModelManager_1.ModelManager.RhythmShipModel.ActivityId),
             e = ModelManager_1.ModelManager.RhythmShipModel.SortTaskItem(e, !0);
         this.ubf?.RefreshByData(e, void 0, !0)
     }
     sSt() {
         var e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData;
-        e ? (e.CheckIfInLimitTime() || this.CloseMe(), e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(e.EndRewardTime, this.CF1), this.GetText(3).SetText(e ?? "")) : this.CloseMe()
+        e ? (e.CheckIfInLimitTime() || this.CloseMe(), e = ModelManager_1.ModelManager.ActivityModel
+            .GetRemainTimeText(e.EndRewardTime, this.CF1), this.GetText(3)
+            .SetText(e ?? "")) : this.CloseMe()
     }
 }
 exports.RhythmShipLimitTaskView = RhythmShipLimitTaskView;

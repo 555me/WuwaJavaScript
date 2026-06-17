@@ -31,16 +31,21 @@ function pickShapeParam(o) {
 }
 Object.defineProperty(exports, "__esModule", {
         value: !0
-    }), exports.pickShapeParam = exports.shapeStructTemplates = exports.ETipsActorTransformType = exports.ETipsActorColorType = exports.ETipsActorType = exports.checkInSphere = exports.checkInBox = void 0, exports.checkInBox = checkInBox, exports.checkInSphere = checkInSphere,
-    function(o) {
-        o[o.Sphere = 0] = "Sphere", o[o.Box = 1] = "Box", o[o.Cylinder = 2] = "Cylinder", o[o.HollowCylinder = 3] = "HollowCylinder", o[o.HollowSphere = 4] = "HollowSphere", o[o.Cone = 5] = "Cone", o[o.Sector = 6] = "Sector", o[o.TargetPoint = 7] = "TargetPoint", o[o.Laser = 8] = "Laser"
+    }), exports.pickShapeParam = exports.shapeStructTemplates = exports.ETipsActorTransformType = exports
+    .ETipsActorColorType = exports.ETipsActorType = exports.checkInSphere = exports.checkInBox = void 0, exports
+    .checkInBox = checkInBox, exports.checkInSphere = checkInSphere,
+    function (o) {
+        o[o.Sphere = 0] = "Sphere", o[o.Box = 1] = "Box", o[o.Cylinder = 2] = "Cylinder", o[o.HollowCylinder = 3] =
+            "HollowCylinder", o[o.HollowSphere = 4] = "HollowSphere", o[o.Cone = 5] = "Cone", o[o.Sector = 6] =
+            "Sector", o[o.TargetPoint = 7] = "TargetPoint", o[o.Laser = 8] = "Laser"
     }(ETipsActorType = exports.ETipsActorType || (exports.ETipsActorType = {})),
-    function(o) {
+    function (o) {
         o[o.Inner = 0] = "Inner", o[o.Outer = 1] = "Outer"
     }(ETipsActorColorType = exports.ETipsActorColorType || (exports.ETipsActorColorType = {})),
-    function(o) {
+    function (o) {
         o[o.Absolute = 0] = "Absolute", o[o.Relative = 1] = "Relative"
-    }(ETipsActorTransformType = exports.ETipsActorTransformType || (exports.ETipsActorTransformType = {})), exports.shapeStructTemplates = {
+    }(ETipsActorTransformType = exports.ETipsActorTransformType || (exports.ETipsActorTransformType = {})), exports
+    .shapeStructTemplates = {
         [ETipsActorType.Box]: {
             X: 0,
             Y: 0,

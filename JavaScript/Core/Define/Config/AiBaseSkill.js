@@ -18,7 +18,8 @@ class AiBaseSkill {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAiBaseSkill(t, s) {
-        return (s || new AiBaseSkill).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AiBaseSkill)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -29,7 +30,8 @@ class AiBaseSkill {
     }
     randomskills(t, s) {
         var i = this.J7.__offset(this.z7, 6);
-        return i ? (s || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new IntArray_1.IntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     randomskillsLength() {
         var t = this.J7.__offset(this.z7, 6);

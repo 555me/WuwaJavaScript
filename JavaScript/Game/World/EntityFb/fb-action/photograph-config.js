@@ -11,10 +11,12 @@ class PhotographConfig {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsPhotographConfig(t, o) {
-        return (o || new PhotographConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new PhotographConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPhotographConfig(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new PhotographConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new PhotographConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     photoTargets(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class PhotographConfig {
     }
     photoTargetsArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startPhotographConfig(t) {
         t.startObject(1)
@@ -46,7 +50,8 @@ class PhotographConfig {
         return t.endObject()
     }
     static createPhotographConfig(t, o) {
-        return PhotographConfig.startPhotographConfig(t), PhotographConfig.addPhotoTargets(t, o), PhotographConfig.endPhotographConfig(t)
+        return PhotographConfig.startPhotographConfig(t), PhotographConfig.addPhotoTargets(t, o), PhotographConfig
+            .endPhotographConfig(t)
     }
 }
 exports.PhotographConfig = PhotographConfig;

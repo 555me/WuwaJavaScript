@@ -27,17 +27,19 @@ class CommonElementItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RefreshPanel() {
         var t, e = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(this.ZIt);
-        e && (t = UE.Color.FromHex(e.ElementColor), this.GetSprite(0).SetColor(t), this.SetTextureByPath(e.Icon5, this.GetTexture(1)))
+        e && (t = UE.Color.FromHex(e.ElementColor), this.GetSprite(0)
+            .SetColor(t), this.SetTextureByPath(e.Icon5, this.GetTexture(1)))
     }
 }
 exports.CommonElementItem = CommonElementItem;
 class CommonSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.RogueGainEntry = void 0, this.kao = void 0, this.Sui = void 0, this.ClickCallBack = void 0, this.Fao = () => {
-            return new CommonElementItem
-        }, this.Vao = t => {
-            this.ClickCallBack?.(1 === t ? this : void 0)
-        }
+        super(...arguments), this.RogueGainEntry = void 0, this.kao = void 0, this.Sui = void 0, this
+            .ClickCallBack = void 0, this.Fao = () => {
+                return new CommonElementItem
+            }, this.Vao = t => {
+                this.ClickCallBack?.(1 === t ? this : void 0)
+            }
     }
     SetClickCallBack(t) {
         this.ClickCallBack = t
@@ -49,16 +51,20 @@ class CommonSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Update(t)
     }
     Update(t) {
-        t.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.Proto_CommonBuff && (this.RogueGainEntry = t, this.Fq())
+        t.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.Proto_CommonBuff && (this.RogueGainEntry = t,
+            this.Fq())
     }
     Fq() {
         var t = this.RogueGainEntry.GetSortElementInfoArrayByCount();
-        t.length <= 0 || (this.kao = t[0], t = new Array(this.kao.Count).fill(this.kao.ElementId), this.Sui?.RefreshByDataAsync(t).then(() => {
-            this.RefreshPanel()
-        }))
+        t.length <= 0 || (this.kao = t[0], t = new Array(this.kao.Count)
+            .fill(this.kao.ElementId), this.Sui?.RefreshByDataAsync(t)
+            .then(() => {
+                this.RefreshPanel()
+            }))
     }
     SetToggleUnDetermined() {
-        this.GetExtendToggle(5).SetToggleState(2)
+        this.GetExtendToggle(5)
+            .SetToggleState(2)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -77,18 +83,31 @@ class CommonSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     IsSelect() {
-        return 1 === this.GetExtendToggle(5).GetToggleState()
+        return 1 === this.GetExtendToggle(5)
+            .GetToggleState()
     }
     RefreshPanel() {
         this.RogueGainEntry && (this.tkt(), this.Hao())
     }
     tkt() {
-        this.GetItem(6).SetUIActive(this.RogueGainEntry.IsNew);
-        var t, e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueBuffConfig(this.RogueGainEntry.ConfigId);
-        e && (this.GetText(2).ShowTextNew(e.BuffName), 0 === ModelManager_1.ModelManager.RoguelikeModel?.GetDescModel() ? this.GetText(4).ShowTextNew(e.BuffDescSimple) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.BuffDesc, ...e.BuffDescParam), this.SetTextureByPath(e.BuffIcon, this.GetTexture(1)), (t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueQualityConfigByQualityId(e.Quality)) && this.SetTextureByPath(t.TokenBg, this.GetTexture(0)), this.GetSprite(7).SetColor(UE.Color.FromHex(t.TokenColor)), this.GetItem(9).SetUIActive(5 === e.Quality), this.GetItem(8).SetUIActive(6 === e.Quality))
+        this.GetItem(6)
+            .SetUIActive(this.RogueGainEntry.IsNew);
+        var t, e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueBuffConfig(this.RogueGainEntry
+            .ConfigId);
+        e && (this.GetText(2)
+            .ShowTextNew(e.BuffName), 0 === ModelManager_1.ModelManager.RoguelikeModel?.GetDescModel() ?
+            this.GetText(4)
+            .ShowTextNew(e.BuffDescSimple) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e
+                .BuffDesc, ...e.BuffDescParam), this.SetTextureByPath(e.BuffIcon, this.GetTexture(1)), (t =
+                ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueQualityConfigByQualityId(e.Quality)
+                ) && this.SetTextureByPath(t.TokenBg, this.GetTexture(0)), this.GetSprite(7)
+            .SetColor(UE.Color.FromHex(t.TokenColor)), this.GetItem(9)
+            .SetUIActive(5 === e.Quality), this.GetItem(8)
+            .SetUIActive(6 === e.Quality))
     }
     Hao() {
-        var t = new Array(this.kao.Count).fill(this.kao.ElementId);
+        var t = new Array(this.kao.Count)
+            .fill(this.kao.ElementId);
         this.Sui?.RefreshByDataAsync(t)
     }
 }

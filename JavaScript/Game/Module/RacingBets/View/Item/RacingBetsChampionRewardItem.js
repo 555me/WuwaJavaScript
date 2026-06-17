@@ -8,7 +8,8 @@ const UE = require("ue"),
 class RacingBetsChampionRewardItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.ETt = 0, this.H11 = () => {
-            0 < this.ETt && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ETt)
+            0 < this.ETt && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this
+                .ETt)
         }
     }
     OnRegisterComponent() {
@@ -21,7 +22,8 @@ class RacingBetsChampionRewardItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        this.ETt = e, this.SetItemIcon(this.GetTexture(1), this.ETt), this.GetText(2).SetText("x1")
+        this.ETt = e, this.SetItemIcon(this.GetTexture(1), this.ETt), this.GetText(2)
+            .SetText("x1")
     }
 }
 exports.RacingBetsChampionRewardItem = RacingBetsChampionRewardItem;

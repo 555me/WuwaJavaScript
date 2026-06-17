@@ -11,7 +11,8 @@ class NotObtainedRoleDevWeaponDetailItemData {
         this.E1d = []
     }
     InitByWeaponType(e, t) {
-        var a = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e).WeaponBreachLevel - 1,
+        var a = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e)
+            .WeaponBreachLevel - 1,
             r = this.IYd(t),
             t = (this.E1d = [], this.M9d(t));
         t && (this.SYd(e, r), this.Nyd(e, t, 0, a))
@@ -44,7 +45,8 @@ class NotObtainedRoleDevWeaponDetailItemData {
     }
     J7d(e) {
         return e.sort((e, t) => {
-            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.GetConfigId()), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.GetConfigId());
+            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.GetConfigId()), t =
+                ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.GetConfigId());
             return (e?.QualityId ?? 0) - (t?.QualityId ?? 0)
         })
     }
@@ -61,7 +63,8 @@ class NotObtainedRoleDevWeaponDetailItemData {
         let i = r;
         for (const n of e) {
             if (i >= t) break;
-            var o = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(n.GetConfigId()).BasicExp,
+            var o = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(n.GetConfigId())
+                .BasicExp,
                 s = Math.ceil((t - i) / o),
                 s = Math.min(s, n.GetCount());
             0 < s && (a.push({
@@ -73,10 +76,12 @@ class NotObtainedRoleDevWeaponDetailItemData {
     }
     r9d(e, t, a, r) {
         var i;
-        t <= r || 0 === e.length || (e = e[e.length - 1], i = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(e.GetConfigId()).BasicExp, t = Math.ceil((t - r) / i), a.push({
-            ItemId: e.GetConfigId(),
-            RequiredCount: t
-        }))
+        t <= r || 0 === e.length || (e = e[e.length - 1], i = ConfigManager_1.ConfigManager.WeaponConfig
+            .GetWeaponExpItemConfig(e.GetConfigId())
+            .BasicExp, t = Math.ceil((t - r) / i), a.push({
+                ItemId: e.GetConfigId(),
+                RequiredCount: t
+            }))
     }
     Nyd(e, t, a, r) {
         t = t.WeaponItemGroup;
@@ -111,7 +116,8 @@ class NotObtainedRoleDevWeaponDetailItemData {
         })
     }
     X7d(e, t) {
-        t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t), e = RoleDevUtils_1.RoleDevUtils.BuildDetailItemData(e, t, 2);
+        t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t), e = RoleDevUtils_1.RoleDevUtils
+            .BuildDetailItemData(e, t, 2);
         return 0 < e.length ? e : []
     }
     get DetailItems() {

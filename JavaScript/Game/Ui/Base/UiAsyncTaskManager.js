@@ -13,7 +13,9 @@ class UiAsyncTaskManager {
         this.Rk_ || (this.Rk_ = new Map);
         var e = s.Name;
         let i = this.Rk_.get(e);
-        return i || ((i = new UiAsyncTaskQueue_1.UiAsyncTaskQueue).RunAfterCallback = this.gjd.bind(this), this.Rk_.set(e, i)), i.EnQueue(s), i.ProcessQueue(), await s.Promise
+        return i || ((i = new UiAsyncTaskQueue_1.UiAsyncTaskQueue)
+                .RunAfterCallback = this.gjd.bind(this), this.Rk_.set(e, i)), i.EnQueue(s), i.ProcessQueue(),
+            await s.Promise
     }
     CancelAllTask() {
         if (this.Rk_ && 0 !== this.Rk_.size) {
@@ -22,7 +24,8 @@ class UiAsyncTaskManager {
         }
     }
     CancelPendingByName(s) {
-        this.Rk_?.get(s)?.CancelPending()
+        this.Rk_?.get(s)
+            ?.CancelPending()
     }
     gjd() {}
 }

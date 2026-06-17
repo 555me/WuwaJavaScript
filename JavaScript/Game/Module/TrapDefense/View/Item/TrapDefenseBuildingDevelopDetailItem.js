@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.TrapDefenseBuildingUpgradeItem = exports.TrapDefenseBuildingDevelopDetailInfoItem = exports.TrapDefenseBuildingDevelopDetailItem = void 0;
+        value: !0
+    }), exports.TrapDefenseBuildingUpgradeItem = exports.TrapDefenseBuildingDevelopDetailInfoItem = exports
+    .TrapDefenseBuildingDevelopDetailItem = void 0;
 const UE = require("ue"),
     CustomPromise_1 = require("../../../../../Core/Common/CustomPromise"),
     Info_1 = require("../../../../../Core/Common/Info"),
@@ -21,23 +22,26 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class TrapDefenseBuildingDevelopDetailItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, t) {
-        super(), this.IsInDungeon = e, this.ParentView = t, this.InfoItem = void 0, this.BtnUpgrade = void 0, this.BtnSelect = void 0, this.CurData = void 0, this.CanLevelUp = !0, this.gXu = () => {
-            var e = {
-                IsInDungeon: this.IsInDungeon,
-                Data: this.CurData
-            };
-            UiManager_1.UiManager.OpenView("TrapDefenseBuildingDevelopBranchSelectView", e)
-        }, this.CXu = () => {
-            var e = {
-                IsInDungeon: this.IsInDungeon,
-                Data: this.CurData
-            };
-            UiManager_1.UiManager.OpenView("TrapDefenseBuildingDevelopPreviewView", e, (e, t) => {
-                this.ParentView.AddChildViewById(t)
-            })
-        }, this.pXu = () => {
-            this.CurData && (this.CanLevelUp ? ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestTrapDefenseDevelopLevelUp(this.CurData.Id) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TrapDefense_Develop_NoEnoughGold"))
-        }
+        super(), this.IsInDungeon = e, this.ParentView = t, this.InfoItem = void 0, this.BtnUpgrade = void 0,
+            this.BtnSelect = void 0, this.CurData = void 0, this.CanLevelUp = !0, this.gXu = () => {
+                var e = {
+                    IsInDungeon: this.IsInDungeon,
+                    Data: this.CurData
+                };
+                UiManager_1.UiManager.OpenView("TrapDefenseBuildingDevelopBranchSelectView", e)
+            }, this.CXu = () => {
+                var e = {
+                    IsInDungeon: this.IsInDungeon,
+                    Data: this.CurData
+                };
+                UiManager_1.UiManager.OpenView("TrapDefenseBuildingDevelopPreviewView", e, (e, t) => {
+                    this.ParentView.AddChildViewById(t)
+                })
+            }, this.pXu = () => {
+                this.CurData && (this.CanLevelUp ? ControllerHolder_1.ControllerHolder.TrapDefenseController
+                    .RequestTrapDefenseDevelopLevelUp(this.CurData.Id) : ControllerHolder_1.ControllerHolder
+                    .ScrollingTipsController.ShowTipsByTextId("TrapDefense_Develop_NoEnoughGold"))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,10 +56,18 @@ class TrapDefenseBuildingDevelopDetailItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.InfoItem = new TrapDefenseBuildingDevelopDetailInfoItem(!this.IsInDungeon), await this.InfoItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.BtnUpgrade = new TrapDefenseBuildingUpgradeItem, await this.BtnUpgrade.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.BtnUpgrade.OnClickCb = this.pXu, this.BtnSelect = new TrapDefenseBuildingBranchSelectBtnItem, this.BtnSelect.OnClickCb = this.gXu, await this.BtnSelect.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.BtnSelect.SetUiActive(!0)
+        this.InfoItem = new TrapDefenseBuildingDevelopDetailInfoItem(!this.IsInDungeon), await this.InfoItem
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.BtnUpgrade = new TrapDefenseBuildingUpgradeItem, await this.BtnUpgrade
+            .CreateThenShowByActorAsync(this.GetItem(5)
+                .GetOwner()), this.BtnUpgrade.OnClickCb = this.pXu, this.BtnSelect =
+            new TrapDefenseBuildingBranchSelectBtnItem, this.BtnSelect.OnClickCb = this.gXu, await this
+            .BtnSelect.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner()), this.BtnSelect.SetUiActive(!0)
     }
     OnStart() {
-        this.GetItem(3)?.SetUIActive(!this.IsInDungeon)
+        this.GetItem(3)
+            ?.SetUIActive(!this.IsInDungeon)
     }
     OnBeforeDestroy() {
         this.InfoItem = void 0, this.BtnUpgrade = void 0, this.BtnSelect = void 0
@@ -63,20 +75,28 @@ class TrapDefenseBuildingDevelopDetailItem extends UiPanelBase_1.UiPanelBase {
     UpdateDetail(e) {
         this.CurData = e, this.InfoItem.UpdateDetail(e);
         var t, i = e.GetHasBranch() && e.GetIsUnlock();
-        this.IsInDungeon ? (this.CanLevelUp = !1, t = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(e.Id), this.GetItem(1)?.SetUIActive(i && 0 < t.Branch), i && 0 < t.Branch && this.BtnSelect?.RefreshButton(e)) : (this.CanLevelUp = this.BtnUpgrade.RefreshButton(e), this.GetItem(1)?.SetUIActive(i), i && this.BtnSelect?.RefreshButton(e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseBuildingDevelopDetailUpdate, e)
+        this.IsInDungeon ? (this.CanLevelUp = !1, t = ModelManager_1.ModelManager.TrapDefenseModel
+            .DecomposeMachineId(e.Id), this.GetItem(1)
+            ?.SetUIActive(i && 0 < t.Branch), i && 0 < t.Branch && this.BtnSelect?.RefreshButton(e)) : (this
+            .CanLevelUp = this.BtnUpgrade.RefreshButton(e), this.GetItem(1)
+            ?.SetUIActive(i), i && this.BtnSelect?.RefreshButton(e)), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.TrapDefenseBuildingDevelopDetailUpdate, e)
     }
 }
 exports.TrapDefenseBuildingDevelopDetailItem = TrapDefenseBuildingDevelopDetailItem;
 class TrapDefenseBuildingDevelopDetailInfoItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.IsNeedResetBtn = e, this.Layout = void 0, this.Data = void 0, this.wNo = void 0, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId, this.vXu = () => {
-            var e;
-            this.IsNeedResetBtn && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(368)).FunctionMap.set(2, () => {
-                ControllerHolder_1.ControllerHolder.TrapDefenseController.RequestTrapDefenseDevelopResetOne(this.Data.Id)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
-        }, this.W2e = () => {
-            return new TrapDefenseBuildingDevelopAttrItem
-        }
+        super(), this.IsNeedResetBtn = e, this.Layout = void 0, this.Data = void 0, this.wNo = void 0, this.hJ =
+            ResourceSystem_1.ResourceSystem.InvalidId, this.vXu = () => {
+                var e;
+                this.IsNeedResetBtn && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(368))
+                    .FunctionMap.set(2, () => {
+                        ControllerHolder_1.ControllerHolder.TrapDefenseController
+                            .RequestTrapDefenseDevelopResetOne(this.Data.Id)
+                    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
+            }, this.W2e = () => {
+                return new TrapDefenseBuildingDevelopAttrItem
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -93,10 +113,13 @@ class TrapDefenseBuildingDevelopDetailInfoItem extends UiPanelBase_1.UiPanelBase
         ]
     }
     async OnBeforeStartAsync() {
-        2 === Info_1.Info.PlatformType && await this.pah(), this.wNo = new MediaPlayer_1.MediaPlayer(this.GetTexture(7))
+        2 === Info_1.Info.PlatformType && await this.pah(), this.wNo = new MediaPlayer_1.MediaPlayer(this
+            .GetTexture(7))
     }
     OnStart() {
-        this.GetButton(2)?.RootUIComp.SetUIActive(this.IsNeedResetBtn), this.Layout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5), this.W2e)
+        this.GetButton(2)
+            ?.RootUIComp.SetUIActive(this.IsNeedResetBtn), this.Layout = new GenericLayout_1.GenericLayout(this
+                .GetVerticalLayout(5), this.W2e)
     }
     OnBeforeDestroy() {
         this.Layout = void 0, this.wNo?.Clear(), this.wNo = void 0, this.X3i()
@@ -105,19 +128,34 @@ class TrapDefenseBuildingDevelopDetailInfoItem extends UiPanelBase_1.UiPanelBase
         const t = new CustomPromise_1.CustomPromise;
         this.X3i();
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("M_VideoTextureMat_RectClip");
-        UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName().includes("Vulkan") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("TextLanguageSearch", 47, "[not] switch material to M_VideoTextureMat_RectClip_InvY", ["GetRHIName()", UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName()], ["SupportVulkan()", UE.KuroRenderingRuntimeBPPluginBPLibrary.SupportVulkan()]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("TextLanguageSearch", 47, "switch material to M_VideoTextureMat_RectClip", ["GetRHIName()", UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName()], ["SupportVulkan()", UE.KuroRenderingRuntimeBPPluginBPLibrary.SupportVulkan()]), this.hJ = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialInterface, e => {
-            this.GetTexture(7).SetCustomUIMaterial(e), t.SetResult()
-        }, 102, "Ui.TrapDefenseUi"), await t.Promise)
+        UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName()
+            .includes("Vulkan") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("TextLanguageSearch", 47,
+                "[not] switch material to M_VideoTextureMat_RectClip_InvY", ["GetRHIName()", UE
+                    .KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName()
+                ], ["SupportVulkan()", UE.KuroRenderingRuntimeBPPluginBPLibrary.SupportVulkan()]) : (Log_1.Log
+                .CheckInfo() && Log_1.Log.Info("TextLanguageSearch", 47,
+                    "switch material to M_VideoTextureMat_RectClip", ["GetRHIName()", UE
+                        .KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName()
+                    ], ["SupportVulkan()", UE.KuroRenderingRuntimeBPPluginBPLibrary.SupportVulkan()]), this.hJ =
+                ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialInterface, e => {
+                    this.GetTexture(7)
+                        .SetCustomUIMaterial(e), t.SetResult()
+                }, 102, "Ui.TrapDefenseUi"), await t.Promise)
     }
     X3i() {
-        this.hJ !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.hJ), this.hJ = ResourceSystem_1.ResourceSystem.InvalidId)
+        this.hJ !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem
+            .CancelAsyncLoad(this.hJ), this.hJ = ResourceSystem_1.ResourceSystem.InvalidId)
     }
     UpdateDetail(e) {
         var t = e !== this.Data,
             i = (this.Data = e, this.IsNeedResetBtn && 1 < e.GetLevel()),
-            [i, s] = (this.GetButton(2)?.RootUIComp.SetUIActive(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.GetName()), e.GetDesc()),
-            [i, s] = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i, ...s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "TowerDefense_BuildingLv_Text", e.GetLevel()), e.GetVideo());
-        t && this.wNo.PlayVideo(i, s, !0), this.RefreshAttrList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseBuildingDevelopDetailInfoItemUpdate, this.IsNeedResetBtn)
+            [i, s] = (this.GetButton(2)
+                ?.RootUIComp.SetUIActive(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.GetName()),
+                e.GetDesc()),
+            [i, s] = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i, ...s), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(1), "TowerDefense_BuildingLv_Text", e.GetLevel()), e.GetVideo());
+        t && this.wNo.PlayVideo(i, s, !0), this.RefreshAttrList(), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.TrapDefenseBuildingDevelopDetailInfoItemUpdate, this.IsNeedResetBtn)
     }
     RefreshAttrList() {
         var e = this.Data.GetAttrItem();
@@ -137,7 +175,10 @@ class TrapDefenseBuildingDevelopAttrItem extends GridProxyAbstract_1.GridProxyAb
         ]
     }
     Refresh(e, t, i) {
-        this.Data = e, this.SetTextureByPath(e.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), !0 === e.MultiTxt ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Value) : this.GetText(2)?.SetText(String(e.Value))
+        this.Data = e, this.SetTextureByPath(e.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(1), e.Name), !0 === e.MultiTxt ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                2), e.Value) : this.GetText(2)
+            ?.SetText(String(e.Value))
     }
 }
 class TrapDefenseBuildingUpgradeItem extends UiPanelBase_1.UiPanelBase {
@@ -146,11 +187,16 @@ class TrapDefenseBuildingUpgradeItem extends UiPanelBase_1.UiPanelBase {
             this.OnClickCb && this.OnClickCb()
         }, this.IOe = () => {
             if (!this.Pe.GetIsUnlock()) {
-                var e = (this.Pe.IsBuilding ? ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.LevelUnlockBuilding : ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.LevelUnlockAuxiliary).get(this.Pe.GetDataType());
+                var e = (this.Pe.IsBuilding ? ModelManager_1.ModelManager.TrapDefenseModel
+                        .ViewModelBuildingDevelop.LevelUnlockBuilding : ModelManager_1.ModelManager
+                        .TrapDefenseModel.ViewModelBuildingDevelop.LevelUnlockAuxiliary)
+                    .get(this.Pe.GetDataType());
                 if (!e) return;
                 var t = ModelManager_1.ModelManager.TrapDefenseModel.LevelDataFromIdMap.get(e);
                 if (!t) return;
-                1 === t.Config.ModeType ? ModelManager_1.ModelManager.TrapDefenseModel.OpenViewMainLevelMode(e, t.Config.Difficulty) : ModelManager_1.ModelManager.TrapDefenseModel.OpenViewRougeLevelMode(e)
+                1 === t.Config.ModeType ? ModelManager_1.ModelManager.TrapDefenseModel
+                    .OpenViewMainLevelMode(e, t.Config.Difficulty) : ModelManager_1.ModelManager
+                    .TrapDefenseModel.OpenViewRougeLevelMode(e)
             }(this.Pe.GetIsMaxLevel(!0) || this.Pe.GetIsMaxLevel(!1)) && (t = {
                 TalentFuncType: this.Pe.IsBuilding ? 6 : 7
             }, ModelManager_1.ModelManager.TrapDefenseModel.OpenViewTalentTree(t))
@@ -173,12 +219,24 @@ class TrapDefenseBuildingUpgradeItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshButton(e) {
         this.Pe = e;
-        var t = void 0 !== ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.CurRecommendLevel,
+        var t = void 0 !== ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop
+            .CurRecommendLevel,
             i = this.Pe.GetIsUnlock(),
-            i = (this.GetButton(6).RootUIComp.SetUIActive(i || !t), e.GetIsMaxLevel(!1)),
+            i = (this.GetButton(6)
+                .RootUIComp.SetUIActive(i || !t), e.GetIsMaxLevel(!1)),
             t = e.GetIsMaxLevel(!0) && !i,
-            i = (this.GetButton(0)?.RootUIComp.SetUIActive(e.GetIsUnlock() && !e.GetIsMaxLevel(!0)), this.GetItem(3)?.SetUIActive(!e.GetIsUnlock() || t), this.GetItem(4)?.SetUIActive(e.GetIsUnlock() && i), e.GetUpgradeCost());
-        return this.GetText(1)?.SetText(String(i)), !e.GetIsUnlock() || e.GetIsMaxLevel(!0) ? (e.GetIsUnlock() ? t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "TowerDefense_Building_CurMax_Text") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "TowerDefense_Building_BdLock_Text"), !1) : (e = i <= ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.RemainPoints, (t = this.GetText(1)).SetChangeColor(!e, t.changeColor), (i = this.GetText(2)).SetChangeColor(!e, i.changeColor), e)
+            i = (this.GetButton(0)
+                ?.RootUIComp.SetUIActive(e.GetIsUnlock() && !e.GetIsMaxLevel(!0)), this.GetItem(3)
+                ?.SetUIActive(!e.GetIsUnlock() || t), this.GetItem(4)
+                ?.SetUIActive(e.GetIsUnlock() && i), e.GetUpgradeCost());
+        return this.GetText(1)
+            ?.SetText(String(i)), !e.GetIsUnlock() || e.GetIsMaxLevel(!0) ? (e.GetIsUnlock() ? t && LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(7), "TowerDefense_Building_CurMax_Text") : LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(7), "TowerDefense_Building_BdLock_Text"), !1) : (e = i <=
+                ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.RemainPoints, (t = this
+                    .GetText(1))
+                .SetChangeColor(!e, t.changeColor), (i = this.GetText(2))
+                .SetChangeColor(!e, i.changeColor), e)
     }
 }
 exports.TrapDefenseBuildingUpgradeItem = TrapDefenseBuildingUpgradeItem;
@@ -200,7 +258,10 @@ class TrapDefenseBuildingBranchSelectBtnItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshButton(e) {
         var t = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(e.Id),
-            t = (this.GetItem(3)?.SetUIActive(0 === t.Branch), this.GetItem(1)?.SetUIActive(0 < t.Branch), 0 < t.Branch ? e.GetBranchDesc() : "TowerDefense_Building_BranchSelection_Text"),
+            t = (this.GetItem(3)
+                ?.SetUIActive(0 === t.Branch), this.GetItem(1)
+                ?.SetUIActive(0 < t.Branch), 0 < t.Branch ? e.GetBranchDesc() :
+                "TowerDefense_Building_BranchSelection_Text"),
             e = e.GetBranchDescArgs();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t, ...e)
     }

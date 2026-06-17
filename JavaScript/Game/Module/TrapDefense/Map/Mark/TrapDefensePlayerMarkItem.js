@@ -11,7 +11,8 @@ class TrapDefensePlayerMarkItem extends TrapDefenseMarkItem_1.TrapDefenseMarkIte
         return 1
     }
     get WorldPosition() {
-        return GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation() ?? Vector_1.Vector.ZeroVectorProxy
+        return GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation() ?? Vector_1.Vector
+            .ZeroVectorProxy
     }
 }
 exports.TrapDefensePlayerMarkItem = TrapDefensePlayerMarkItem;

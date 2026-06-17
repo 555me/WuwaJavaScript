@@ -9,13 +9,18 @@ const ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     InstanceDungeonExitHandlerBase_1 = require("./InstanceDungeonExitHandlerBase");
 class MultiMotorExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeonExitHandlerBase {
     Checker() {
-        return !!ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController?.CheckInMultiMotorParkourDungeon()
+        return !!ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController
+            ?.CheckInMultiMotorParkourDungeon()
     }
     HandleExit(e) {
         var r;
-        ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MultiMotorHostCannotExit") : ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(4)).IsEscViewTriggerCallBack = !1, r.FunctionMap.set(2, () => {
-            ControllerHolder_1.ControllerHolder.OnlineController.LeaveWorldTeamRequest(ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0)
-        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r))
+        ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? ControllerHolder_1.ControllerHolder
+            .ScrollingTipsController.ShowTipsByTextId("MultiMotorHostCannotExit") : ((r = new ConfirmBoxDefine_1
+                    .ConfirmBoxDataNew(4))
+                .IsEscViewTriggerCallBack = !1, r.FunctionMap.set(2, () => {
+                    ControllerHolder_1.ControllerHolder.OnlineController.LeaveWorldTeamRequest(
+                        ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0)
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r))
     }
 }
 exports.MultiMotorExitHandler = MultiMotorExitHandler;

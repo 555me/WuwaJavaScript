@@ -16,7 +16,9 @@ class WheelTowerBuffGridItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Q$l = new MediumItemGrid_1.MediumItemGrid, await this.Q$l.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())
+        this.Q$l = new MediumItemGrid_1.MediumItemGrid, await this.Q$l.CreateThenShowByActorAsync(this.GetItem(
+                6)
+            .GetOwner())
     }
     OnStart() {
         this.Q$l?.BindOnCanExecuteChange(() => !1), this.Q$l?.SetToggleInteractive(!1)

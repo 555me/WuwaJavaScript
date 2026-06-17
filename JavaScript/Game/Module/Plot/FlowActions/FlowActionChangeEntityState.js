@@ -24,10 +24,13 @@ class FlowActionChangeEntityState extends FlowActionBase_1.FlowActionBase {
             case IAction_1.EChangeEntityState.Loop:
                 ControllerHolder_1.ControllerHolder.FlowController.LogError("不支持的切换实体状态")
         }
-        void 0 !== a ? WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("FlowActionChangeEntityState.OnExecute", o, e => {
-            for (const t of o) ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.IsInit && LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(t, a, "ShowInPlotSequence");
-            this.FinishExecute(!0)
-        }) : this.FinishExecute(!0)
+        void 0 !== a ? WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId(
+            "FlowActionChangeEntityState.OnExecute", o, e => {
+                for (const t of o) ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)
+                    ?.IsInit && LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(t, a,
+                        "ShowInPlotSequence");
+                this.FinishExecute(!0)
+            }) : this.FinishExecute(!0)
     }
 }
 exports.FlowActionChangeEntityState = FlowActionChangeEntityState;

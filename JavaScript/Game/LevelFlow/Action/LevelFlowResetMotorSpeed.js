@@ -14,7 +14,9 @@ class LevelFlowResetMotorSpeed extends LevelFlowActionBase_1.LevelFlowActionBase
     }
     OnExecute() {
         var e, t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        (t = t && t.Entity.CheckGetComponent(246)) && t.VehicleEntity?.Valid && (t = t.VehicleEntity.CheckGetComponent(251)) ? ((e = Vector_1.Vector.Create(t.ActorForwardProxy)).Multiply(this.Ist, e), t.SetActorVelocity(e), this.FinishExecute(!0)) : this.FinishExecute(!1)
+        (t = t && t.Entity.CheckGetComponent(246)) && t.VehicleEntity?.Valid && (t = t.VehicleEntity
+            .CheckGetComponent(251)) ? ((e = Vector_1.Vector.Create(t.ActorForwardProxy))
+            .Multiply(this.Ist, e), t.SetActorVelocity(e), this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
 }
 exports.LevelFlowResetMotorSpeed = LevelFlowResetMotorSpeed;

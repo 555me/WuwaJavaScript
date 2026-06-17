@@ -9,7 +9,10 @@ class TrapDefenseInterfaceLogic {
     }
     SelectMachine(e) {
         var s = e?.IsBuilding ?? !1;
-        this.ViewProxy.MobileSkillPanel?.SetIsInBuild(s), this.ViewProxy.DesktopSkillPanel?.RefreshButtonByIsInBuild(s), this.ViewProxy.BuildTipsPanel.SetIsInSelectBuild(s), this.ViewProxy.BuildTipsPanel.ResetCannotMode(), this.ViewProxy.MachineTipsPanel.SetMachineItem(e), TrapDefensePsFeedbackManager_1.TrapDefensePsFeedbackManager.TryRefreshFeedback()
+        this.ViewProxy.MobileSkillPanel?.SetIsInBuild(s), this.ViewProxy.DesktopSkillPanel
+            ?.RefreshButtonByIsInBuild(s), this.ViewProxy.BuildTipsPanel.SetIsInSelectBuild(s), this.ViewProxy
+            .BuildTipsPanel.ResetCannotMode(), this.ViewProxy.MachineTipsPanel.SetMachineItem(e),
+            TrapDefensePsFeedbackManager_1.TrapDefensePsFeedbackManager.TryRefreshFeedback()
     }
     SliderPointerDown() {
         this.ViewProxy.MobileSkillPanel?.HideBattleChildViewPanel()

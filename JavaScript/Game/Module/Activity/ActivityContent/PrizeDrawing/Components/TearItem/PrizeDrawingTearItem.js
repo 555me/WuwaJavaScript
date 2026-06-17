@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.PrizeDrawingTearItemDouble = exports.PrizeDrawingTearItemSingle = exports.PrizeDrawingTearItemBase = void 0;
+        value: !0
+    }), exports.PrizeDrawingTearItemDouble = exports.PrizeDrawingTearItemSingle = exports.PrizeDrawingTearItemBase =
+    void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../../../../Core/Common/Log"),
     ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
@@ -21,7 +22,8 @@ class PrizeDrawingTearItemBase extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.RewardList = void 0, this.SPe = void 0
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.PlaySequencePurely("Reveal"), this.SPe.StopCurrentSequence()
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.PlaySequencePurely(
+            "Reveal"), this.SPe.StopCurrentSequence()
     }
     OnBeforeDestroy() {
         this.SPe?.Clear()
@@ -50,7 +52,13 @@ class PrizeDrawingTearItemSingle extends(exports.PrizeDrawingTearItemBase = Priz
     }
     async OnBeforeStartAsync() {
         var e, i;
-        !this.RewardList || this.RewardList.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 90, "一番赏刮奖卡传入奖励数据为空！") : (i = 1 === (e = this.RewardList[0]).Times && 0 !== e.Rare, this.GetText(4)?.SetText("x" + e.Count), this.GetText(2)?.SetText("x" + e.Times), await Promise.all([this.SetItemIconAsync(this.GetTexture(0), e.ItemId), this.SetTextureAsync(this.RareIdToTexPath(e.Rare, i), this.GetTexture(5))]))
+        !this.RewardList || this.RewardList.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 90,
+            "一番赏刮奖卡传入奖励数据为空！") : (i = 1 === (e = this.RewardList[0])
+            .Times && 0 !== e.Rare, this.GetText(4)
+            ?.SetText("x" + e.Count), this.GetText(2)
+            ?.SetText("x" + e.Times), await Promise.all([this.SetItemIconAsync(this.GetTexture(0), e.ItemId),
+                this.SetTextureAsync(this.RareIdToTexPath(e.Rare, i), this.GetTexture(5))
+            ]))
     }
 }
 exports.PrizeDrawingTearItemSingle = PrizeDrawingTearItemSingle;
@@ -72,7 +80,16 @@ class PrizeDrawingTearItemDouble extends PrizeDrawingTearItemBase {
     }
     async OnBeforeStartAsync() {
         var e, i;
-        !this.RewardList || this.RewardList.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 90, "一番赏刮奖卡传入奖励数据为空！") : (e = this.RewardList[0], i = this.RewardList[1], this.GetText(7)?.SetText("x" + e.Count), this.GetText(2)?.SetText("x" + e.Times), this.GetText(8)?.SetText("x" + i.Count), this.GetText(5)?.SetText("x" + i.Times), await Promise.all([this.SetItemIconAsync(this.GetTexture(0), e.ItemId), this.SetTextureAsync(this.RareIdToTexPath(e.Rare), this.GetTexture(9)), this.SetItemIconAsync(this.GetTexture(3), i.ItemId), this.SetTextureAsync(this.RareIdToTexPath(i.Rare), this.GetTexture(10))]))
+        !this.RewardList || this.RewardList.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 90,
+            "一番赏刮奖卡传入奖励数据为空！") : (e = this.RewardList[0], i = this.RewardList[1], this.GetText(7)
+            ?.SetText("x" + e.Count), this.GetText(2)
+            ?.SetText("x" + e.Times), this.GetText(8)
+            ?.SetText("x" + i.Count), this.GetText(5)
+            ?.SetText("x" + i.Times), await Promise.all([this.SetItemIconAsync(this.GetTexture(0), e.ItemId),
+                this.SetTextureAsync(this.RareIdToTexPath(e.Rare), this.GetTexture(9)), this
+                .SetItemIconAsync(this.GetTexture(3), i.ItemId), this.SetTextureAsync(this.RareIdToTexPath(i
+                    .Rare), this.GetTexture(10))
+            ]))
     }
 }
 exports.PrizeDrawingTearItemDouble = PrizeDrawingTearItemDouble;

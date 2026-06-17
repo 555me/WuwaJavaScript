@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.BeginnerCarnivalTaskTabRedDot = void 0;
 const EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    BeginnerCarnivalController_1 = require("../../../Module/Activity/ActivityContent/BeginnerCarnival/BeginnerCarnivalController"),
+    BeginnerCarnivalController_1 = require(
+        "../../../Module/Activity/ActivityContent/BeginnerCarnival/BeginnerCarnivalController"),
     RedDotBase_1 = require("../../RedDotBase");
 class BeginnerCarnivalTaskTabRedDot extends RedDotBase_1.RedDotBase {
     OnGetEvents() {

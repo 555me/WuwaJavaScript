@@ -1,7 +1,15 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.ReplaceAbnormalCueEffect = exports.SyncMaxStackFromAnotherBuffEffect = exports.ReplaceBuffOnAddEffect = exports.AddSkillLevelEffect = exports.BindBuffToVehicleEffect = exports.DynamicModifyBuffStackEffect = exports.SpecialEnergyModifier = exports.SyncTimeScaleEffect = exports.ForeverTimeScaleEffect = exports.ModifyBuffTimeScale = exports.BuffOverStackCompensation = exports.AdditionBulletInterval = exports.AdditionBulletDuration = exports.AdditionBulletSize = exports.ExtraEffectModifyBuffMaxStack = exports.ModifyBuffDurationOrPeriodByInstigator = exports.ModifyBuffDurationOrPeriod = exports.PreventReduceStack = exports.ModifyToughReduce = exports.AddBuffToVision = exports.FrozenEffect = exports.AddPassiveSkill = exports.TimeScaleEffect = exports.LockLowerBound = exports.LockUpperBound = exports.LockValue = exports.ShieldEffect = void 0;
+        value: !0
+    }), exports.ReplaceAbnormalCueEffect = exports.SyncMaxStackFromAnotherBuffEffect = exports.ReplaceBuffOnAddEffect =
+    exports.AddSkillLevelEffect = exports.BindBuffToVehicleEffect = exports.DynamicModifyBuffStackEffect = exports
+    .SpecialEnergyModifier = exports.SyncTimeScaleEffect = exports.ForeverTimeScaleEffect = exports
+    .ModifyBuffTimeScale = exports.BuffOverStackCompensation = exports.AdditionBulletInterval = exports
+    .AdditionBulletDuration = exports.AdditionBulletSize = exports.ExtraEffectModifyBuffMaxStack = exports
+    .ModifyBuffDurationOrPeriodByInstigator = exports.ModifyBuffDurationOrPeriod = exports.PreventReduceStack = exports
+    .ModifyToughReduce = exports.AddBuffToVision = exports.FrozenEffect = exports.AddPassiveSkill = exports
+    .TimeScaleEffect = exports.LockLowerBound = exports.LockUpperBound = exports.LockValue = exports.ShieldEffect =
+    void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../../../../../Core/Define/ConfigCommon/CommonParamById"),
@@ -36,17 +44,22 @@ class ShieldEffect extends ExtraEffectBase_1.BuffEffect {
 exports.ShieldEffect = ShieldEffect;
 class LockValue extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.AttributeId = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.Offset = 0, this.Percent = -0
+        super(...arguments), this.AttributeId = CharacterAttributeTypes_1.EAttributeId
+            .Proto_EAttributeType_None, this.Offset = 0, this.Percent = -0
     }
     InitParameters(t) {
-        this.AttributeId = Number(t.ExtraEffectParameters[0]), this.Offset = Number(t.ExtraEffectParameters[1]), this.Percent = 0, 2 < t.ExtraEffectParameters.length && (this.Percent = Number(t.ExtraEffectParameters[2]))
+        this.AttributeId = Number(t.ExtraEffectParameters[0]), this.Offset = Number(t.ExtraEffectParameters[1]),
+            this.Percent = 0, 2 < t.ExtraEffectParameters.length && (this.Percent = Number(t
+                .ExtraEffectParameters[2]))
     }
     OnCreated() {
-        this.OwnerEntity?.CheckGetComponent(186)?.AddStateAttributeLock(this.ActiveHandleId, this.AttributeId, this.Percent, this.Offset)
+        this.OwnerEntity?.CheckGetComponent(186)
+            ?.AddStateAttributeLock(this.ActiveHandleId, this.AttributeId, this.Percent, this.Offset)
     }
     OnExecute() {}
     OnRemoved() {
-        this.OwnerEntity?.CheckGetComponent(186)?.RemoveStateAttributeLock(this.ActiveHandleId, this.AttributeId)
+        this.OwnerEntity?.CheckGetComponent(186)
+            ?.RemoveStateAttributeLock(this.ActiveHandleId, this.AttributeId)
     }
     GetDebugEffectString() {
         return `锁定属性${this.AttributeId}为${this.Percent}% + ` + this.Offset
@@ -55,17 +68,23 @@ class LockValue extends ExtraEffectBase_1.BuffEffect {
 exports.LockValue = LockValue;
 class LockUpperBound extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.AttributeId = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.Offset = 0, this.Percent = -0
+        super(...arguments), this.AttributeId = CharacterAttributeTypes_1.EAttributeId
+            .Proto_EAttributeType_None, this.Offset = 0, this.Percent = -0
     }
     InitParameters(t) {
-        this.AttributeId = Number(t.ExtraEffectParameters[0]), this.Percent = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1, this.Level, 0), this.Offset = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters2, this.Level, 0), 2 < t.ExtraEffectParameters.length && (this.Percent = Number(t.ExtraEffectParameters[2]))
+        this.AttributeId = Number(t.ExtraEffectParameters[0]), this.Percent = AbilityUtils_1.AbilityUtils
+            .GetLevelValue(t.ExtraEffectGrowParameters1, this.Level, 0), this.Offset = AbilityUtils_1
+            .AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters2, this.Level, 0), 2 < t
+            .ExtraEffectParameters.length && (this.Percent = Number(t.ExtraEffectParameters[2]))
     }
     OnCreated() {
-        this.OwnerEntity?.CheckGetComponent(186)?.AddIntervalLock(0, this.ActiveHandleId, this.AttributeId, this.Percent, this.Offset)
+        this.OwnerEntity?.CheckGetComponent(186)
+            ?.AddIntervalLock(0, this.ActiveHandleId, this.AttributeId, this.Percent, this.Offset)
     }
     OnExecute() {}
     OnRemoved() {
-        this.OwnerEntity?.CheckGetComponent(186)?.RemoveIntervalLock(0, this.ActiveHandleId, this.AttributeId)
+        this.OwnerEntity?.CheckGetComponent(186)
+            ?.RemoveIntervalLock(0, this.ActiveHandleId, this.AttributeId)
     }
     GetDebugEffectString() {
         return `锁定属性${this.AttributeId}的上限为${(this.Percent/100).toFixed(1)}% + ` + this.Offset
@@ -74,17 +93,23 @@ class LockUpperBound extends ExtraEffectBase_1.BuffEffect {
 exports.LockUpperBound = LockUpperBound;
 class LockLowerBound extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.AttributeId = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.Offset = 0, this.Percent = -0
+        super(...arguments), this.AttributeId = CharacterAttributeTypes_1.EAttributeId
+            .Proto_EAttributeType_None, this.Offset = 0, this.Percent = -0
     }
     InitParameters(t) {
-        this.AttributeId = Number(t.ExtraEffectParameters[0]), this.Percent = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1, this.Level, 0), this.Offset = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters2, this.Level, 0), 2 < t.ExtraEffectParameters.length && (this.Percent = Number(t.ExtraEffectParameters[2]))
+        this.AttributeId = Number(t.ExtraEffectParameters[0]), this.Percent = AbilityUtils_1.AbilityUtils
+            .GetLevelValue(t.ExtraEffectGrowParameters1, this.Level, 0), this.Offset = AbilityUtils_1
+            .AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters2, this.Level, 0), 2 < t
+            .ExtraEffectParameters.length && (this.Percent = Number(t.ExtraEffectParameters[2]))
     }
     OnCreated() {
-        this.OwnerEntity?.CheckGetComponent(186)?.AddIntervalLock(1, this.ActiveHandleId, this.AttributeId, this.Percent, this.Offset)
+        this.OwnerEntity?.CheckGetComponent(186)
+            ?.AddIntervalLock(1, this.ActiveHandleId, this.AttributeId, this.Percent, this.Offset)
     }
     OnExecute() {}
     OnRemoved() {
-        this.OwnerEntity?.CheckGetComponent(186)?.RemoveIntervalLock(1, this.ActiveHandleId, this.AttributeId)
+        this.OwnerEntity?.CheckGetComponent(186)
+            ?.RemoveIntervalLock(1, this.ActiveHandleId, this.AttributeId)
     }
     GetDebugEffectString() {
         return `锁定属性${this.AttributeId}的下限为${(this.Percent/100).toFixed(1)}% + ` + this.Offset
@@ -93,18 +118,28 @@ class LockLowerBound extends ExtraEffectBase_1.BuffEffect {
 exports.LockLowerBound = LockLowerBound;
 class TimeScaleEffect extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.Priority = 0, this.Dilation = 0, this.CurveId = -1, this.CurveDt = void 0, this.Active = !0, this.WQo = [], this.yvi = () => {
-            var t = BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !0);
-            let e = void 0;
-            0 < t.length && (e = this.CurveDt ? DataTableUtil_1.DataTableUtil.GetDataTableRow(this.CurveDt, this.CurveId.toString()) : void 0);
-            for (const s of t)(ModelManager_1.ModelManager.CharacterModel?.GetHandle(s)?.Entity?.CheckGetComponent(18))?.AddTimeScaleByBuff(this.ActiveHandleId, this.Priority, this.Dilation, e?.时间膨胀时长, e?.时间膨胀变化曲线), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 35, "AddTimeScaleByBuff", ["curve?.时间膨胀时长", e?.时间膨胀时长], ["curve?.时间膨胀变化曲线", e?.时间膨胀变化曲线]);
-            for (const i of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !1))(ModelManager_1.ModelManager.CharacterModel?.GetHandle(i)?.Entity?.CheckGetComponent(18))?.RemoveTimeScaleByBuff(this.ActiveHandleId);
-            this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds()
-        }
+        super(...arguments), this.Priority = 0, this.Dilation = 0, this.CurveId = -1, this.CurveDt = void 0,
+            this.Active = !0, this.WQo = [], this.yvi = () => {
+                var t = BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !0);
+                let e = void 0;
+                0 < t.length && (e = this.CurveDt ? DataTableUtil_1.DataTableUtil.GetDataTableRow(this.CurveDt,
+                    this.CurveId.toString()) : void 0);
+                for (const s of t)(ModelManager_1.ModelManager.CharacterModel?.GetHandle(s)
+                        ?.Entity?.CheckGetComponent(18))
+                    ?.AddTimeScaleByBuff(this.ActiveHandleId, this.Priority, this.Dilation, e?.时间膨胀时长, e
+                        ?.时间膨胀变化曲线), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 35,
+                        "AddTimeScaleByBuff", ["curve?.时间膨胀时长", e?.时间膨胀时长], ["curve?.时间膨胀变化曲线", e?.时间膨胀变化曲线]);
+                for (const i of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !1))
+                    (ModelManager_1.ModelManager.CharacterModel?.GetHandle(i)
+                        ?.Entity?.CheckGetComponent(18))
+                    ?.RemoveTimeScaleByBuff(this.ActiveHandleId);
+                this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds()
+            }
     }
     InitParameters(t) {
         t = t.ExtraEffectParameters;
-        this.Priority = Number(t[0]), this.Dilation = Number(t[1]), this.CurveId = Number(t[3] ?? -1), this.CurveId = this.CurveId % 1 == 0 ? this.CurveId : -1
+        this.Priority = Number(t[0]), this.Dilation = Number(t[1]), this.CurveId = Number(t[3] ?? -1), this
+            .CurveId = this.CurveId % 1 == 0 ? this.CurveId : -1
     }
     OnCreated() {
         this.yXo()
@@ -120,25 +155,43 @@ class TimeScaleEffect extends ExtraEffectBase_1.BuffEffect {
         this.IXo()
     }
     yXo() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 35, "AddTimeScaleByBuff", ["this.CurveDt", void 0 === this.CurveDt], ["this.CurveId", this.CurveId]), -1 === this.CurveId || this.CurveDt ? this.TXo() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 35, "AddTimeScaleLoad", ["this.CurveId", this.CurveId]), ResourceSystem_1.ResourceSystem.LoadAsync("/Game/Aki/Data/Fight/DT_BuffTimeScaleCurve.DT_BuffTimeScaleCurve", UE.DataTable, t => {
-            this.Active ? (this.CurveDt = t, this.TXo()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 35, "TimeScaleHasRemoved")
-        }))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 35, "AddTimeScaleByBuff", ["this.CurveDt",
+            void 0 === this.CurveDt
+        ], ["this.CurveId", this.CurveId]), -1 === this.CurveId || this.CurveDt ? this.TXo() : (Log_1.Log
+            .CheckDebug() && Log_1.Log.Debug("BuffItem", 35, "AddTimeScaleLoad", ["this.CurveId", this
+                .CurveId
+            ]), ResourceSystem_1.ResourceSystem.LoadAsync(
+                "/Game/Aki/Data/Fight/DT_BuffTimeScaleCurve.DT_BuffTimeScaleCurve", UE.DataTable, t => {
+                    this.Active ? (this.CurveDt = t, this.TXo()) : Log_1.Log.CheckDebug() && Log_1.Log
+                        .Debug("BuffItem", 35, "TimeScaleHasRemoved")
+                }))
     }
     TXo() {
-        var t = this.CurveDt ? DataTableUtil_1.DataTableUtil.GetDataTableRow(this.CurveDt, this.CurveId.toString()) : void 0,
+        var t = this.CurveDt ? DataTableUtil_1.DataTableUtil.GetDataTableRow(this.CurveDt, this.CurveId
+                .toString()) : void 0,
             e = this.ExactOwnerEntity?.CheckGetComponent(226);
-        for (const s of e?.GetTargetComponents(18) ?? []) s.AddTimeScaleByBuff(this.ActiveHandleId, this.Priority, this.Dilation, t?.时间膨胀时长, t?.时间膨胀变化曲线), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 35, "AddTimeScaleByBuff", ["curve?.时间膨胀时长", t?.时间膨胀时长], ["curve?.时间膨胀变化曲线", t?.时间膨胀变化曲线]);
-        e?.IsTeamBuffComponent() && (this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi))
+        for (const s of e?.GetTargetComponents(18) ?? []) s.AddTimeScaleByBuff(this.ActiveHandleId, this
+            .Priority, this.Dilation, t?.时间膨胀时长, t?.时间膨胀变化曲线), Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+            "BuffItem", 35, "AddTimeScaleByBuff", ["curve?.时间膨胀时长", t?.时间膨胀时长], ["curve?.时间膨胀变化曲线", t
+                ?.时间膨胀变化曲线
+            ]);
+        e?.IsTeamBuffComponent() && (this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds(),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi))
     }
     IXo() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 35, "RemoveTimeScaleByBuff", ["this.ActiveHandleId", this.ActiveHandleId]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 35, "RemoveTimeScaleByBuff", [
+            "this.ActiveHandleId", this.ActiveHandleId
+        ]);
         var t = this.ExactOwnerEntity?.CheckGetComponent(226);
         for (const e of t?.GetTargetComponents(18) ?? []) e.RemoveTimeScaleByBuff(this.ActiveHandleId);
-        t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
+        t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam,
+            this.yvi)
     }
     GetDebugEffectString() {
         var t = this.ExactOwnerEntity?.CheckGetComponent(226);
-        return -1 === this.CurveId ? `${t?.IsTeamBuffComponent()?"编队buff":"非编队buff"},设置时间膨胀(倍率${this.Dilation})` : `${t?.IsTeamBuffComponent()?"编队buff":"非编队buff"},设置时间膨胀(倍率${this.Dilation} 曲线${this.CurveId})`
+        return -1 === this.CurveId ?
+            `${t?.IsTeamBuffComponent()?"编队buff":"非编队buff"},设置时间膨胀(倍率${this.Dilation})` :
+            `${t?.IsTeamBuffComponent()?"编队buff":"非编队buff"},设置时间膨胀(倍率${this.Dilation} 曲线${this.CurveId})`
     }
 }
 exports.TimeScaleEffect = TimeScaleEffect;
@@ -147,7 +200,8 @@ class AddPassiveSkill extends ExtraEffectBase_1.BuffEffect {
         super(...arguments), this.SkillIds = void 0
     }
     InitParameters(t) {
-        this.SkillIds = t.ExtraEffectParameters[0].split("#").map(t => Number(t)) ?? []
+        this.SkillIds = t.ExtraEffectParameters[0].split("#")
+            .map(t => Number(t)) ?? []
     }
     OnCreated() {
         var t = this.OwnerBuffComponent.GetPassiveSkillComponent();
@@ -174,14 +228,22 @@ class FrozenEffect extends ExtraEffectBase_1.BuffEffect {
         super(...arguments), this.LockName = "", this.PanelQteId = 0, this.PanelQteHandleId = 0
     }
     InitParameters(t) {
-        this.LockName = "" + this.ActiveHandleId, 0 < t.ExtraEffectParameters.length && (this.PanelQteId = Number(t.ExtraEffectParameters[0]))
+        this.LockName = "" + this.ActiveHandleId, 0 < t.ExtraEffectParameters.length && (this.PanelQteId =
+            Number(t.ExtraEffectParameters[0]))
     }
     OnCreated() {
-        (this.OwnerBuffComponent?.GetEntity()?.CheckGetComponent(18))?.LockFrozen(this.LockName), this.PanelQteId && (this.PanelQteHandleId = PanelQteController_1.PanelQteController.StartBuffQte(this.PanelQteId, this.BuffId, this.ActiveHandleId, this.OwnerBuffComponent?.GetEntity(), this.Buff.MessageId))
+        (this.OwnerBuffComponent?.GetEntity()
+            ?.CheckGetComponent(18))
+        ?.LockFrozen(this.LockName), this.PanelQteId && (this.PanelQteHandleId = PanelQteController_1
+            .PanelQteController.StartBuffQte(this.PanelQteId, this.BuffId, this.ActiveHandleId, this
+                .OwnerBuffComponent?.GetEntity(), this.Buff.MessageId))
     }
     OnExecute() {}
     OnRemoved() {
-        (this.OwnerBuffComponent?.GetEntity()?.CheckGetComponent(18))?.UnlockFrozen(this.LockName), this.PanelQteId && 0 < this.PanelQteHandleId && PanelQteController_1.PanelQteController.StopQte(this.PanelQteHandleId)
+        (this.OwnerBuffComponent?.GetEntity()
+            ?.CheckGetComponent(18))
+        ?.UnlockFrozen(this.LockName), this.PanelQteId && 0 < this.PanelQteHandleId && PanelQteController_1
+            .PanelQteController.StopQte(this.PanelQteHandleId)
     }
     GetDebugEffectString() {
         return "冻结" + (0 < this.PanelQteId ? "并播放QTE" + this.PanelQteId : "")
@@ -193,22 +255,30 @@ class AddBuffToVision extends ExtraEffectBase_1.BuffEffect {
         super(...arguments), this.SummonType = 0, this.SummonIndex = 0, this.BuffIds = []
     }
     InitParameters(t) {
-        t.ExtraEffectParameters && (this.SummonType = Number(t.ExtraEffectParameters[0] ?? 0), this.SummonIndex = Number(t.ExtraEffectParameters[1] ?? 0), this.BuffIds = t.ExtraEffectParameters[2]?.split("#")?.map(t => Number(t ?? 0)) ?? [])
+        t.ExtraEffectParameters && (this.SummonType = Number(t.ExtraEffectParameters[0] ?? 0), this
+            .SummonIndex = Number(t.ExtraEffectParameters[1] ?? 0), this.BuffIds = t.ExtraEffectParameters[
+                2]?.split("#")
+            ?.map(t => Number(t ?? 0)) ?? [])
     }
     OnCreated() {
-        var t = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.OwnerEntity, this.SummonType, this.SummonIndex)?.Entity,
+        var t = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.OwnerEntity, this.SummonType, this.SummonIndex)
+            ?.Entity,
             e = this.Buff?.MessageId,
-            s = (e || Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 35, "没有父Buff的上下文信息"), t?.GetComponent(188));
+            s = (e || Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 35, "没有父Buff的上下文信息"), t?.GetComponent(
+                188));
         if (s)
             for (const i of this.BuffIds) s.AddBuff(i, {
-                InstigatorId: this.InstigatorBuffComponent?.CreatureDataId ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID,
+                InstigatorId: this.InstigatorBuffComponent?.CreatureDataId ?? ActiveBuffConfigs_1
+                    .NULL_INSTIGATOR_ID,
                 PreMessageId: e,
                 Reason: `buff${this.BuffId}向召唤物共享buff`
             })
     }
     OnExecute() {}
     OnRemoved() {
-        var t = (PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.OwnerEntity, this.SummonType)?.Entity)?.GetComponent(188);
+        var t = (PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.OwnerEntity, this.SummonType)
+                ?.Entity)
+            ?.GetComponent(188);
         if (t)
             for (const e of this.BuffIds) t.RemoveBuff(e, -1, `召唤者的buff${this.BuffId}移除`)
     }
@@ -219,15 +289,19 @@ class ModifyToughReduce extends ExtraEffectBase_1.BuffEffect {
         super(...arguments), this.ModifyRate = 0, this.EntityModifierMap = new Map, this.yvi = () => {
             var t = Array.from(this.EntityModifierMap.keys());
             for (const i of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(t, !0)) {
-                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(i)?.Entity?.CheckGetComponent(186);
+                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(i)
+                    ?.Entity?.CheckGetComponent(186);
                 e && (e = e.AddModifier(CharacterAttributeTypes_1.EAttributeId.Proto_ToughReduce, {
                     Type: -1,
                     Value1: this.ModifyRate
                 }), this.EntityModifierMap.set(i, e))
             }
             for (const r of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(t, !1)) {
-                var s = ModelManager_1.ModelManager.CharacterModel?.GetHandle(r)?.Entity?.CheckGetComponent(186);
-                s && this.EntityModifierMap.get(r) && s.RemoveModifier(CharacterAttributeTypes_1.EAttributeId.Proto_ToughReduce, this.EntityModifierMap.get(r)), this.EntityModifierMap.delete(r)
+                var s = ModelManager_1.ModelManager.CharacterModel?.GetHandle(r)
+                    ?.Entity?.CheckGetComponent(186);
+                s && this.EntityModifierMap.get(r) && s.RemoveModifier(CharacterAttributeTypes_1
+                        .EAttributeId.Proto_ToughReduce, this.EntityModifierMap.get(r)), this
+                    .EntityModifierMap.delete(r)
             }
         }
     }
@@ -236,18 +310,23 @@ class ModifyToughReduce extends ExtraEffectBase_1.BuffEffect {
     }
     OnCreated() {
         var t, e, s = this.ExactOwnerEntity?.CheckGetComponent(226);
-        for (const i of s?.GetTargetComponents(186) ?? []) i && (t = i.Entity, e = i.AddModifier(CharacterAttributeTypes_1.EAttributeId.Proto_ToughReduce, {
-            Type: -1,
-            Value1: this.ModifyRate
-        }), this.EntityModifierMap.set(t.EntityData.EntityId, e));
-        s?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
+        for (const i of s?.GetTargetComponents(186) ?? []) i && (t = i.Entity, e = i.AddModifier(
+            CharacterAttributeTypes_1.EAttributeId.Proto_ToughReduce, {
+                Type: -1,
+                Value1: this.ModifyRate
+            }), this.EntityModifierMap.set(t.EntityData.EntityId, e));
+        s?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam,
+            this.yvi)
     }
     OnExecute() {}
     OnRemoved() {
         for (var [t, e] of this.EntityModifierMap) {
-            t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(t)?.Entity?.CheckGetComponent(186);
+            t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(t)
+                ?.Entity?.CheckGetComponent(186);
             t && t.RemoveModifier(CharacterAttributeTypes_1.EAttributeId.Proto_ToughReduce, e)
-        }(this.ExactOwnerEntity?.CheckGetComponent(226))?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi), this.EntityModifierMap.clear()
+        }(this.ExactOwnerEntity?.CheckGetComponent(226))
+        ?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam,
+            this.yvi), this.EntityModifierMap.clear()
     }
     GetDebugEffectString() {
         return `${(this.ExactOwnerEntity?.CheckGetComponent(226))?.IsTeamBuffComponent()?"编队buff":"非编队buff"},修改韧性扣减率${(100*this.ModifyRate).toFixed(1)}%`
@@ -260,7 +339,8 @@ class PreventReduceStack extends ExtraEffectBase_1.BuffEffect {
     }
     InitParameters(t) {
         t = t.ExtraEffectParameters;
-        t && (this.InvolvedBuffIds = t[0].split("#").map(t => Number(t)))
+        t && (this.InvolvedBuffIds = t[0].split("#")
+            .map(t => Number(t)))
     }
     OnCreated() {
         var t = this.OwnerBuffComponent;
@@ -280,30 +360,42 @@ class PreventReduceStack extends ExtraEffectBase_1.BuffEffect {
 exports.PreventReduceStack = PreventReduceStack;
 class ModifyBuffDurationOrPeriod extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.InvolvedBuffIds = [], this.DurationRate = 0, this.PeriodRate = 0, this.WQo = [], this.yvi = () => {
-            for (const s of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !0)) {
-                var t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(s)?.Entity?.CheckGetComponent(226);
+        super(...arguments), this.InvolvedBuffIds = [], this.DurationRate = 0, this.PeriodRate = 0, this
+        .WQo = [], this.yvi = () => {
+            for (const s of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !
+                0)) {
+                var t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(s)
+                    ?.Entity?.CheckGetComponent(226);
                 if (t && (0 !== this.DurationRate || 0 !== this.PeriodRate))
-                    for (const i of this.InvolvedBuffIds) t.AddBuffTimeModifier(i, this.ActiveHandleId, this.PeriodRate, this.DurationRate, !1)
+                    for (const i of this.InvolvedBuffIds) t.AddBuffTimeModifier(i, this.ActiveHandleId, this
+                        .PeriodRate, this.DurationRate, !1)
             }
-            for (const r of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !1)) {
-                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(r)?.Entity?.CheckGetComponent(226);
+            for (const r of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !
+                1)) {
+                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(r)
+                    ?.Entity?.CheckGetComponent(226);
                 if (e)
-                    for (const f of this.InvolvedBuffIds) e.RemoveBuffTimeModifier(f, this.ActiveHandleId, !1)
+                    for (const f of this.InvolvedBuffIds) e.RemoveBuffTimeModifier(f, this.ActiveHandleId, !
+                        1)
             }
             this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds()
         }
     }
     InitParameters(t) {
         var e = t.ExtraEffectParameters;
-        this.DurationRate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1, this.Level, 0), this.PeriodRate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters2, this.Level, 0), e && (this.InvolvedBuffIds = e[0].split("#").map(t => Number(t.trim())))
+        this.DurationRate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1, this.Level,
+            0), this.PeriodRate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters2,
+            this.Level, 0), e && (this.InvolvedBuffIds = e[0].split("#")
+            .map(t => Number(t.trim())))
     }
     OnCreated() {
         var t = this.ExactOwnerEntity.CheckGetComponent(226);
         for (const e of t?.GetTargetComponents(226) ?? [])
             if (e && (0 !== this.DurationRate || 0 !== this.PeriodRate))
-                for (const s of this.InvolvedBuffIds) e.AddBuffTimeModifier(s, this.ActiveHandleId, this.PeriodRate, this.DurationRate, !1);
-        t?.IsTeamBuffComponent() && (this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi))
+                for (const s of this.InvolvedBuffIds) e.AddBuffTimeModifier(s, this.ActiveHandleId, this
+                    .PeriodRate, this.DurationRate, !1);
+        t?.IsTeamBuffComponent() && (this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds(),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi))
     }
     OnExecute() {}
     OnRemoved() {
@@ -311,11 +403,15 @@ class ModifyBuffDurationOrPeriod extends ExtraEffectBase_1.BuffEffect {
         for (const e of t?.GetTargetComponents(226) ?? [])
             if (e)
                 for (const s of this.InvolvedBuffIds) e.RemoveBuffTimeModifier(s, this.ActiveHandleId, !1);
-        t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
+        t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam,
+            this.yvi)
     }
     GetDebugEffectString() {
-        var t = `${this.ExactOwnerEntity.CheckGetComponent(226)?.IsTeamBuffComponent()?"编队buff":"非编队buff"}修改buff` + this.InvolvedBuffIds.join(",");
-        return (t += ` 持续时间${0<=this.DurationRate?"+":""}${(.01*this.DurationRate).toFixed(1)}%`) + ` 周期${0<=this.DurationRate?"+":""}${(.01*this.PeriodRate).toFixed(1)}%`
+        var t =
+            `${this.ExactOwnerEntity.CheckGetComponent(226)?.IsTeamBuffComponent()?"编队buff":"非编队buff"}修改buff` +
+            this.InvolvedBuffIds.join(",");
+        return (t += ` 持续时间${0<=this.DurationRate?"+":""}${(.01*this.DurationRate).toFixed(1)}%`) +
+            ` 周期${0<=this.DurationRate?"+":""}${(.01*this.PeriodRate).toFixed(1)}%`
     }
 }
 exports.ModifyBuffDurationOrPeriod = ModifyBuffDurationOrPeriod;
@@ -325,12 +421,16 @@ class ModifyBuffDurationOrPeriodByInstigator extends ExtraEffectBase_1.BuffEffec
     }
     InitParameters(t) {
         var e = t.ExtraEffectParameters;
-        this.DurationRate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1, this.Level, 0), this.PeriodRate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters2, this.Level, 0), e && (this.InvolvedBuffIds = e[0].split("#").map(t => Number(t.trim())))
+        this.DurationRate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1, this.Level,
+            0), this.PeriodRate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters2,
+            this.Level, 0), e && (this.InvolvedBuffIds = e[0].split("#")
+            .map(t => Number(t.trim())))
     }
     OnCreated() {
         var t = this.OwnerBuffComponent;
         if (t && (0 !== this.DurationRate || 0 !== this.PeriodRate))
-            for (const e of this.InvolvedBuffIds) t.AddBuffTimeModifier(e, this.ActiveHandleId, this.PeriodRate, this.DurationRate, !0)
+            for (const e of this.InvolvedBuffIds) t.AddBuffTimeModifier(e, this.ActiveHandleId, this.PeriodRate,
+                this.DurationRate, !0)
     }
     OnExecute() {}
     OnRemoved() {
@@ -340,7 +440,8 @@ class ModifyBuffDurationOrPeriodByInstigator extends ExtraEffectBase_1.BuffEffec
     }
     GetDebugEffectString() {
         var t = "修改由该持有者施加的buff" + this.InvolvedBuffIds.join(",");
-        return (t += ` 持续时间${0<=this.DurationRate?"+":""}${(.01*this.DurationRate).toFixed(1)}%`) + ` 周期${0<=this.DurationRate?"+":""}${(.01*this.PeriodRate).toFixed(1)}%`
+        return (t += ` 持续时间${0<=this.DurationRate?"+":""}${(.01*this.DurationRate).toFixed(1)}%`) +
+            ` 周期${0<=this.DurationRate?"+":""}${(.01*this.PeriodRate).toFixed(1)}%`
     }
 }
 exports.ModifyBuffDurationOrPeriodByInstigator = ModifyBuffDurationOrPeriodByInstigator;
@@ -357,7 +458,8 @@ class ExtraEffectModifyBuffMaxStack extends ExtraEffectBase_1.BuffEffect {
     OnCreated() {
         var e = this.OwnerBuffComponent;
         if (e)
-            for (let t = 0; t < this.InvolvedBuffIds.length; t++) e.AddBuffStackModifier(this.InvolvedBuffIds[t], this.ActiveHandleId, this.StackValues[t], 1)
+            for (let t = 0; t < this.InvolvedBuffIds.length; t++) e.AddBuffStackModifier(this.InvolvedBuffIds[
+                t], this.ActiveHandleId, this.StackValues[t], 1)
     }
     OnExecute() {}
     OnRemoved() {
@@ -387,14 +489,24 @@ class AdditionBulletSize extends ExtraEffectBase_1.BuffEffect {
         for (let t = 0; t < s; t++) {
             var i, r, f = e[t],
                 h = f.split("#");
-            h.length < SIZE_SCALE_PARAMS_LEN ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "参数数量不足, 需要4个", ["Buff", this.BuffId], ["参数", f], ["参数索引", t], ["参数数量", s]) : (f = h[SIZE_SCALE_INDEX_BULLETROWNAME], i = Number(h[SIZE_SCALE_INDEX_X]), r = Number(h[SIZE_SCALE_INDEX_Y]), h = Number(h[SIZE_SCALE_INDEX_Z]), this.oMc.set(f, t * SIZE_SCALE_INDEX_Z), this.nMc.push(i), this.nMc.push(r), this.nMc.push(h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 20, "AdditionBulletSizeByInstigator.Init", ["子弹ID", f], ["子弹缩放X", i], ["子弹缩放Y", r], ["子弹缩放Z", h]))
+            h.length < SIZE_SCALE_PARAMS_LEN ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20,
+                "参数数量不足, 需要4个", ["Buff", this.BuffId], ["参数", f], ["参数索引", t], ["参数数量", s]) : (f = h[
+                    SIZE_SCALE_INDEX_BULLETROWNAME], i = Number(h[SIZE_SCALE_INDEX_X]), r = Number(h[
+                    SIZE_SCALE_INDEX_Y]), h = Number(h[SIZE_SCALE_INDEX_Z]), this.oMc.set(f, t *
+                    SIZE_SCALE_INDEX_Z), this.nMc.push(i), this.nMc.push(r), this.nMc.push(h), Log_1.Log
+                .CheckDebug() && Log_1.Log.Debug("BuffItem", 20, "AdditionBulletSizeByInstigator.Init", [
+                    "子弹ID", f
+                ], ["子弹缩放X", i], ["子弹缩放Y", r], ["子弹缩放Z", h]))
         }
     }
     GetBulletSizeScale(t) {
         var e, s = this.oMc.get(t);
         if (!(void 0 === s || s < 0)) {
-            if (!(s >= this.nMc.length)) return e = this.Buff.StackCount, [this.nMc[s] * e, this.nMc[s + SIZE_SCALE_INDEX_X] * e, this.nMc[s + SIZE_SCALE_INDEX_Y] * e];
-            Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "获取到的索引超过了参数数量", ["Buff", this.BuffId], ["参数索引", s], ["参数数量", this.nMc.length], ["子弹ID", t])
+            if (!(s >= this.nMc.length)) return e = this.Buff.StackCount, [this.nMc[s] * e, this.nMc[s +
+                SIZE_SCALE_INDEX_X] * e, this.nMc[s + SIZE_SCALE_INDEX_Y] * e];
+            Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "获取到的索引超过了参数数量", ["Buff", this.BuffId], [
+                "参数索引", s
+            ], ["参数数量", this.nMc.length], ["子弹ID", t])
         }
     }
 }
@@ -413,7 +525,12 @@ class AdditionBulletDuration extends ExtraEffectBase_1.BuffEffect {
         for (let t = 0; t < s; t++) {
             var i = e[t],
                 r = i.split("#");
-            r.length < DURATION_SCALE_PARAMS_LEN ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "参数数量不足, 需要2个", ["Buff", this.BuffId], ["参数", i], ["参数索引", t], ["参数数量", s]) : (i = r[DURATION_SCALE_INDEX_BULLETROWNAME], r = Number(r[DURATION_SCALE_INDEX_DURATION]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 20, "AdditionBulletDurationByInstigator.Init", ["子弹ID", i], ["子弹持续时间", r]), this.sMc.set(i, Number(r)))
+            r.length < DURATION_SCALE_PARAMS_LEN ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20,
+                "参数数量不足, 需要2个", ["Buff", this.BuffId], ["参数", i], ["参数索引", t], ["参数数量", s]) : (i = r[
+                    DURATION_SCALE_INDEX_BULLETROWNAME], r = Number(r[DURATION_SCALE_INDEX_DURATION]), Log_1
+                .Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 20,
+                    "AdditionBulletDurationByInstigator.Init", ["子弹ID", i], ["子弹持续时间", r]), this.sMc.set(i,
+                    Number(r)))
         }
     }
     GetBulletDuration(t) {
@@ -423,10 +540,12 @@ class AdditionBulletDuration extends ExtraEffectBase_1.BuffEffect {
         let s = 0,
             i = !1;
         t = t.GetComponent(226);
-        for (const r of (t?.BuffEffectManager).FilterById(73)) s += r.GetBulletDuration(e), i = !0;
+        for (const r of (t?.BuffEffectManager)
+                .FilterById(73)) s += r.GetBulletDuration(e), i = !0;
         if (!i && t?.IsRoleBuffComponent())
             if (t.HasBuffAuthority() && t.GetFormationBuffComp())
-                for (const f of t.GetFormationBuffComp().BuffEffectManager.FilterById(73)) s += f.GetBulletDuration(e);
+                for (const f of t.GetFormationBuffComp()
+                        .BuffEffectManager.FilterById(73)) s += f.GetBulletDuration(e);
         return s
     }
 }
@@ -445,7 +564,12 @@ class AdditionBulletInterval extends ExtraEffectBase_1.BuffEffect {
         for (let t = 0; t < s; t++) {
             var i = e[t],
                 r = i.split("#");
-            r.length < INTERVAL_SCALE_PARAMS_LEN ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "参数数量不足, 需要2个", ["Buff", this.BuffId], ["参数", i], ["参数索引", t], ["参数数量", s]) : (i = r[INTERVAL_SCALE_INDEX_BULLETROWNAME], r = Number(r[INTERVAL_SCALE_INDEX_INTERVAL]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 20, "AdditionBulletIntervalByInstigator.Init", ["子弹ID", i], ["子弹作用间隔", r]), this.aMc.set(i, r))
+            r.length < INTERVAL_SCALE_PARAMS_LEN ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20,
+                "参数数量不足, 需要2个", ["Buff", this.BuffId], ["参数", i], ["参数索引", t], ["参数数量", s]) : (i = r[
+                    INTERVAL_SCALE_INDEX_BULLETROWNAME], r = Number(r[INTERVAL_SCALE_INDEX_INTERVAL]), Log_1
+                .Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 20,
+                    "AdditionBulletIntervalByInstigator.Init", ["子弹ID", i], ["子弹作用间隔", r]), this.aMc.set(i,
+                    r))
         }
     }
     GetBulletInterval(t) {
@@ -459,14 +583,18 @@ class BuffOverStackCompensation extends ExtraEffectBase_1.BuffEffect {
 exports.BuffOverStackCompensation = BuffOverStackCompensation;
 class ModifyBuffTimeScale extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.qbu = !1, this.Gbu = !1, this.jQo = [], this.bge = 1, this.OnBuffAdd = (t, e) => {
-            (this.OwnerBuffComponent?.GetBuffByHandle(e))?.SetBuffTimeScale(this.ActiveHandleId, this.bge)
-        }
+        super(...arguments), this.qbu = !1, this.Gbu = !1, this.jQo = [], this.bge = 1, this.OnBuffAdd = (t,
+            e) => {
+                (this.OwnerBuffComponent?.GetBuffByHandle(e))
+                ?.SetBuffTimeScale(this.ActiveHandleId, this.bge)
+            }
     }
     InitParameters(t) {
         var t = t.ExtraEffectParameters,
-            e = t[0].split("#").map(t => Number(t));
-        this.qbu = 1 === e[0], this.Gbu = 1 === e[1], this.jQo = t[1].split("#").map(t => Number(t)), this.bge = 1e-4 * Number(t[2])
+            e = t[0].split("#")
+            .map(t => Number(t));
+        this.qbu = 1 === e[0], this.Gbu = 1 === e[1], this.jQo = t[1].split("#")
+            .map(t => Number(t)), this.bge = 1e-4 * Number(t[2])
     }
     OnCreated() {
         var t = this.OwnerBuffComponent;
@@ -494,20 +622,29 @@ class ModifyBuffTimeScale extends ExtraEffectBase_1.BuffEffect {
 exports.ModifyBuffTimeScale = ModifyBuffTimeScale;
 class ForeverTimeScaleEffect extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.Priority = 0, this.InitTimeScale = 0, this.BuffStackTimeScale = 0, this.WQo = [], this.yvi = () => {
-            var t = BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !0),
-                e = 0 < t.length ? this.InitTimeScale + this.BuffStackTimeScale * (this.Buff?.StackCount ?? 1) : 0;
-            for (const s of t)(ModelManager_1.ModelManager.CharacterModel?.GetHandle(s)?.Entity?.CheckGetComponent(18))?.SetForeverTimeScale(this.ActiveHandleId, this.Priority, e);
-            for (const i of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !1))(ModelManager_1.ModelManager.CharacterModel?.GetHandle(i)?.Entity?.CheckGetComponent(18))?.RemoveForeverTimeScale(this.ActiveHandleId);
-            this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds()
-        }
+        super(...arguments), this.Priority = 0, this.InitTimeScale = 0, this.BuffStackTimeScale = 0, this
+            .WQo = [], this.yvi = () => {
+                var t = BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !0),
+                    e = 0 < t.length ? this.InitTimeScale + this.BuffStackTimeScale * (this.Buff?.StackCount ??
+                        1) : 0;
+                for (const s of t)(ModelManager_1.ModelManager.CharacterModel?.GetHandle(s)
+                        ?.Entity?.CheckGetComponent(18))
+                    ?.SetForeverTimeScale(this.ActiveHandleId, this.Priority, e);
+                for (const i of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(this.WQo, !1))
+                    (ModelManager_1.ModelManager.CharacterModel?.GetHandle(i)
+                        ?.Entity?.CheckGetComponent(18))
+                    ?.RemoveForeverTimeScale(this.ActiveHandleId);
+                this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds()
+            }
     }
     InitParameters(t) {
         t = t.ExtraEffectParameters;
         this.Priority = Number(t[1]), this.InitTimeScale = Number(t[2]), this.BuffStackTimeScale = Number(t[3])
     }
     OnCreated() {
-        this.fdu(), this.ExactOwnerEntity.CheckGetComponent(226)?.IsTeamBuffComponent() && (this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi))
+        this.fdu(), this.ExactOwnerEntity.CheckGetComponent(226)
+            ?.IsTeamBuffComponent() && (this.WQo = BaseBuffComponent_1.BaseBuffComponent.GetCurrentEntityIds(),
+                EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi))
     }
     OnStackDecreased(t, e, s) {
         this.fdu()
@@ -519,60 +656,81 @@ class ForeverTimeScaleEffect extends ExtraEffectBase_1.BuffEffect {
     OnRemoved() {
         var t = this.ExactOwnerEntity.CheckGetComponent(226);
         for (const e of t?.GetTargetComponents(18) ?? []) e.RemoveForeverTimeScale(this.ActiveHandleId);
-        t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
+        t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam,
+            this.yvi)
     }
     fdu() {
         var t = this.InitTimeScale + this.BuffStackTimeScale * (this.Buff?.StackCount ?? 1);
-        for (const e of this.ExactOwnerEntity.CheckGetComponent(226)?.GetTargetComponents(18) ?? []) e.SetForeverTimeScale(this.ActiveHandleId, this.Priority, t)
+        for (const e of this.ExactOwnerEntity.CheckGetComponent(226)
+                ?.GetTargetComponents(18) ?? []) e.SetForeverTimeScale(this.ActiveHandleId, this.Priority, t)
     }
     GetDebugEffectString() {
-        return `设置时间膨胀 初始倍率${this.InitTimeScale} + buff层数${this.Buff?.StackCount} * 层数变更系数` + this.BuffStackTimeScale
+        return `设置时间膨胀 初始倍率${this.InitTimeScale} + buff层数${this.Buff?.StackCount} * 层数变更系数` + this
+            .BuffStackTimeScale
     }
 }
 exports.ForeverTimeScaleEffect = ForeverTimeScaleEffect;
 class SyncTimeScaleEffect extends ExtraEffectBase_1.BuffEffect {
-    constructor() {
-        super(...arguments), this.Group = void 0, this.fye = 0, this.T4u = !1, this.kPm = new Set
-    }
-    OnExecute() {}
-    OnCreated() {
-        if (this.InstigatorEntityId !== this.OwnerEntity.Id && this.InstigatorEntity?.Valid) {
-            this.fye = this.OwnerEntity.Id;
-            let t = SyncTimeScaleEffect.F7u.get(this.InstigatorEntityId);
-            t || (t = new SyncTimescaleGroup(this.InstigatorEntity, this.BuffId), SyncTimeScaleEffect.F7u.set(this.InstigatorEntityId, t)), (this.Group = t).AddOwner(this.OwnerEntity)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "顿帧同步效果 OnCreated", ["Buff", this.BuffId], ["Instigator", this.OwnerEntity.Id], ["Owner", this.OwnerEntity.Id], ["Instigator.Valid", !!this.InstigatorEntity?.Valid]), this.T4u = !0
-    }
-    OnRemoved() {
-        if (this.Group && !this.T4u) {
-            for (const t of this.kPm) this.RemoveTimeScale(t, !1);
-            this.kPm.clear(), this.Group.RemoveOwner(this.fye), this.Group.CanRelease() && (this.Group.Release(), SyncTimeScaleEffect.F7u.delete(this.InstigatorEntityId)), this.Group = void 0
+        constructor() {
+            super(...arguments), this.Group = void 0, this.fye = 0, this.T4u = !1, this.kPm = new Set
         }
-    }
-    SetTimeScale(t, e, s, i, r, f = !1, h = !1) {
-        return this.Group?.InstigatorTimeScaleComp?.Valid ? (t = this.Group.InstigatorTimeScaleComp.SetTimeScale(t, e, s, i, r, f, h), this.kPm.add(t), t) : 0
-    }
-    RemoveTimeScale(t, e = !0) {
-        e && this.kPm.delete(t), this.Group?.InstigatorTimeScaleComp?.RemoveTimeScale(t)
-    }
-}(exports.SyncTimeScaleEffect = SyncTimeScaleEffect).F7u = new Map;
+        OnExecute() {}
+        OnCreated() {
+            if (this.InstigatorEntityId !== this.OwnerEntity.Id && this.InstigatorEntity?.Valid) {
+                this.fye = this.OwnerEntity.Id;
+                let t = SyncTimeScaleEffect.F7u.get(this.InstigatorEntityId);
+                t || (t = new SyncTimescaleGroup(this.InstigatorEntity, this.BuffId), SyncTimeScaleEffect.F7u.set(
+                        this.InstigatorEntityId, t)), (this.Group = t)
+                    .AddOwner(this.OwnerEntity)
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "顿帧同步效果 OnCreated", ["Buff", this
+                .BuffId
+            ], ["Instigator", this.OwnerEntity.Id], ["Owner", this.OwnerEntity.Id], ["Instigator.Valid", !!
+                this.InstigatorEntity?.Valid
+            ]), this.T4u = !0
+        }
+        OnRemoved() {
+            if (this.Group && !this.T4u) {
+                for (const t of this.kPm) this.RemoveTimeScale(t, !1);
+                this.kPm.clear(), this.Group.RemoveOwner(this.fye), this.Group.CanRelease() && (this.Group
+                .Release(), SyncTimeScaleEffect.F7u.delete(this.InstigatorEntityId)), this.Group = void 0
+            }
+        }
+        SetTimeScale(t, e, s, i, r, f = !1, h = !1) {
+            return this.Group?.InstigatorTimeScaleComp?.Valid ? (t = this.Group.InstigatorTimeScaleComp
+                .SetTimeScale(t, e, s, i, r, f, h), this.kPm.add(t), t) : 0
+        }
+        RemoveTimeScale(t, e = !0) {
+            e && this.kPm.delete(t), this.Group?.InstigatorTimeScaleComp?.RemoveTimeScale(t)
+        }
+    }(exports.SyncTimeScaleEffect = SyncTimeScaleEffect)
+    .F7u = new Map;
 class SyncTimescaleGroup {
     constructor(t, e) {
-        this.InstigatorHandle = t, this.eHr = e, this.N7u = new Map, this.InstigatorTimeScaleComp = void 0, this.OnInstigatorTimeScaleChanged = (t, e) => {
-            for (var [, s] of this.N7u) s?.Valid && s.AddForceTimeScale(t, SyncTimescaleGroup.WKp, !0, e)
-        }, this.InstigatorTimeScaleComp = this.InstigatorHandle.Entity.GetComponent(193), EventSystem_1.EventSystem.AddWithTarget(this.InstigatorHandle.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, this.OnInstigatorTimeScaleChanged)
+        this.InstigatorHandle = t, this.eHr = e, this.N7u = new Map, this.InstigatorTimeScaleComp = void 0, this
+            .OnInstigatorTimeScaleChanged = (t, e) => {
+                for (var [, s] of this.N7u) s?.Valid && s.AddForceTimeScale(t, SyncTimescaleGroup.WKp, !0, e)
+            }, this.InstigatorTimeScaleComp = this.InstigatorHandle.Entity.GetComponent(193), EventSystem_1
+            .EventSystem.AddWithTarget(this.InstigatorHandle.Entity, EventDefine_1.EEventName.CharBeHitTimeScale,
+                this.OnInstigatorTimeScaleChanged)
     }
     Release() {
-        this.InstigatorHandle.Valid && EventSystem_1.EventSystem.RemoveWithTarget(this.InstigatorHandle.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, this.OnInstigatorTimeScaleChanged)
+        this.InstigatorHandle.Valid && EventSystem_1.EventSystem.RemoveWithTarget(this.InstigatorHandle.Entity,
+            EventDefine_1.EEventName.CharBeHitTimeScale, this.OnInstigatorTimeScaleChanged)
     }
     HasOwner(t) {
         return this.N7u.has(t)
     }
     AddOwner(t = void 0) {
         var e;
-        this.N7u.get(t.Id) ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "添加了多个Buff都有85号效果", ["BuffId", this.eHr], ["Instigator", this.InstigatorHandle.Id], ["Owner", t?.Id]) : (e = t.GetComponent(193), this.N7u.set(t.Id, e), e?.Valid && this.InstigatorTimeScaleComp?.Valid && e.AddForceTimeScale(this.InstigatorTimeScaleComp.CurrentTimeScale, SyncTimescaleGroup.WKp, !0))
+        this.N7u.get(t.Id) ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "添加了多个Buff都有85号效果", [
+            "BuffId", this.eHr
+        ], ["Instigator", this.InstigatorHandle.Id], ["Owner", t?.Id]) : (e = t.GetComponent(193), this.N7u.set(
+            t.Id, e), e?.Valid && this.InstigatorTimeScaleComp?.Valid && e.AddForceTimeScale(this
+            .InstigatorTimeScaleComp.CurrentTimeScale, SyncTimescaleGroup.WKp, !0))
     }
     GetOwnerInfo() {
-        return Array.from(this.N7u.keys()).toString()
+        return Array.from(this.N7u.keys())
+            .toString()
     }
     RemoveOwner(t) {
         var e = this.N7u.get(t);
@@ -589,7 +747,9 @@ class SpecialEnergyModifier extends ExtraEffectBase_1.BuffEffect {
     }
     InitParameters(t) {
         var e = t.ExtraEffectParameters;
-        this.ModifyEnergy = new Set(e[0].split("#").map(t => Number(t))), this.Percent = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1, this.Level, 0)
+        this.ModifyEnergy = new Set(e[0].split("#")
+            .map(t => Number(t))), this.Percent = AbilityUtils_1.AbilityUtils.GetLevelValue(t
+            .ExtraEffectGrowParameters1, this.Level, 0)
     }
     OnExecute(t) {
         return this.ModifyEnergy && this.ModifyEnergy.has(t) ? this.Percent * (this.Buff?.StackCount ?? 1) : 0
@@ -603,7 +763,8 @@ class SpecialEnergyModifier extends ExtraEffectBase_1.BuffEffect {
         if (t?.IsRoleBuffComponent()) {
             r = t;
             if (r.HasBuffAuthority() && r.GetFormationBuffComp())
-                for (const o of r.GetFormationBuffComp().BuffEffectManager.FilterById(87)) o.Check(i, e) && (f += o.Execute(s))
+                for (const o of r.GetFormationBuffComp()
+                        .BuffEffectManager.FilterById(87)) o.Check(i, e) && (f += o.Execute(s))
         }
         return f
     }
@@ -639,24 +800,35 @@ class BindBuffToVehicleEffect extends ExtraEffectBase_1.BuffEffect {
     }
     InitParameters(t) {
         t = t.ExtraEffectParameters;
-        this.BuffIds = t[0].split("#").map(t => Number(t))
+        this.BuffIds = t[0].split("#")
+            .map(t => Number(t))
     }
     OnExecute() {}
     OnCreated() {
         var t;
-        this.CheckAuthority() && (EventSystem_1.EventSystem.AddWithTarget(this.ExactOwnerEntity, EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.ExactOwnerEntity, EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicle), t = this.ExactOwnerEntity.GetComponent(246)) && t.IsDriver && this.tfg(t.VehicleEntity, "OnCreated")
+        this.CheckAuthority() && (EventSystem_1.EventSystem.AddWithTarget(this.ExactOwnerEntity, EventDefine_1
+                .EEventName.OnEnterVehicle, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(
+                this.ExactOwnerEntity, EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicle), t =
+            this.ExactOwnerEntity.GetComponent(246)) && t.IsDriver && this.tfg(t.VehicleEntity, "OnCreated")
     }
     OnRemoved() {
         var t;
-        this.CheckAuthority() && (EventSystem_1.EventSystem.RemoveWithTarget(this.ExactOwnerEntity, EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicle), EventSystem_1.EventSystem.RemoveWithTarget(this.ExactOwnerEntity, EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicle), t = this.ExactOwnerEntity.GetComponent(246)) && t.IsDriver && this.ifg(t.VehicleEntity, "OnRemoved")
+        this.CheckAuthority() && (EventSystem_1.EventSystem.RemoveWithTarget(this.ExactOwnerEntity,
+                EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicle), EventSystem_1.EventSystem
+            .RemoveWithTarget(this.ExactOwnerEntity, EventDefine_1.EEventName.OnLeaveVehicle, this
+                .OnLeaveVehicle), t = this.ExactOwnerEntity.GetComponent(246)) && t.IsDriver && this.ifg(t
+            .VehicleEntity, "OnRemoved")
     }
     tfg(t, e, s) {
         var i = this.PendingBuff;
         if (t && i) {
             var r = t.GetComponent(261);
             if (r && this.BuffIds)
-                for (const f of this.BuffIds) r.AddIterativeBuff(f, i, s ?? i.StackCount, !1, "BindBuffToVehicle:" + e)
-        } else CombatLog_1.CombatLog.Warn("Buff", this.OwnerEntity, "AddBuffToVehicleInvalid", ["buffId", this.BuffId], ["vehicleEntityValid", !!t], ["buffValid", !!i])
+                for (const f of this.BuffIds) r.AddIterativeBuff(f, i, s ?? i.StackCount, !1,
+                    "BindBuffToVehicle:" + e)
+        } else CombatLog_1.CombatLog.Warn("Buff", this.OwnerEntity, "AddBuffToVehicleInvalid", ["buffId", this
+            .BuffId
+        ], ["vehicleEntityValid", !!t], ["buffValid", !!i])
     }
     ifg(t, e, s) {
         var i = this.PendingBuff;
@@ -664,7 +836,9 @@ class BindBuffToVehicleEffect extends ExtraEffectBase_1.BuffEffect {
             var r = t.GetComponent(261);
             if (r && this.BuffIds)
                 for (const f of this.BuffIds) r.RemoveBuff(f, s ?? -1, "BindBuffToVehicle:" + e, i.MessageId)
-        } else CombatLog_1.CombatLog.Warn("Buff", this.OwnerEntity, "RemoveBindBuffVehicleInvalid", ["buffId", this.BuffId], ["vehicleEntityValid", !!t], ["buffValid", !!i])
+        } else CombatLog_1.CombatLog.Warn("Buff", this.OwnerEntity, "RemoveBindBuffVehicleInvalid", ["buffId",
+            this.BuffId
+        ], ["vehicleEntityValid", !!t], ["buffValid", !!i])
     }
     OnStackDecreased(t, e, s) {
         this.rfg(t, e)
@@ -674,7 +848,9 @@ class BindBuffToVehicleEffect extends ExtraEffectBase_1.BuffEffect {
     }
     rfg(t, e) {
         var s;
-        this.CheckAuthority() && t !== e && (s = this.OwnerEntity?.GetComponent(246)) && s.IsDriver && (s = s.VehicleEntity) && (e < t ? this.tfg(s, "OnStackIncreased", t - e) : this.ifg(s, "OnStackDecreased", e - t))
+        this.CheckAuthority() && t !== e && (s = this.OwnerEntity?.GetComponent(246)) && s.IsDriver && (s = s
+            .VehicleEntity) && (e < t ? this.tfg(s, "OnStackIncreased", t - e) : this.ifg(s,
+            "OnStackDecreased", e - t))
     }
     GetDebugEffectString() {
         return "绑定buff到骑乘的载具上" + this.BuffIds
@@ -704,7 +880,8 @@ class AddSkillLevelEffect extends ExtraEffectBase_1.BuffEffect {
         if (i?.IsRoleBuffComponent()) {
             t = i;
             if (t.HasBuffAuthority())
-                for (const h of t.GetFormationBuffComp().BuffEffectManager.FilterById(93)) r += h.Execute(e.SkillType)
+                for (const h of t.GetFormationBuffComp()
+                        .BuffEffectManager.FilterById(93)) r += h.Execute(e.SkillType)
         }
         s = CommonParamById_1.configCommonParamById.GetIntConfig("MaxSkillCalcLvl");
         return Math.min(r, s)
@@ -722,8 +899,10 @@ class ReplaceBuffOnAddEffect extends ExtraEffectBase_1.BuffEffect {
         super(...arguments), this.ReplaceBuffMap = new Map
     }
     InitParameters(t) {
-        var e, s, i = t.ExtraEffectParameters[0].split("#").map(t => Number(t)),
-            r = t.ExtraEffectParameters[1].split("#").map(t => Number(t));
+        var e, s, i = t.ExtraEffectParameters[0].split("#")
+            .map(t => Number(t)),
+            r = t.ExtraEffectParameters[1].split("#")
+            .map(t => Number(t));
         for ([e, s] of i.entries()) this.ReplaceBuffMap.set(s, r[e])
     }
     OnCreated() {
@@ -757,11 +936,13 @@ class SyncMaxStackFromAnotherBuffEffect extends ExtraEffectBase_1.BuffEffect {
         AbilityEvent_1.AbilityEvent.Add(this.OwnerEntity, 7, this.wXC, this.OnBuffMaxStackModifier), this.PXC()
     }
     OnRemoved() {
-        AbilityEvent_1.AbilityEvent.Remove(this.OwnerEntity, 7, this.wXC, this.OnBuffMaxStackModifier), this.OwnerBuffComponent?.RemoveBuffStackModifier(this.BuffId, this.ActiveHandleId)
+        AbilityEvent_1.AbilityEvent.Remove(this.OwnerEntity, 7, this.wXC, this.OnBuffMaxStackModifier), this
+            .OwnerBuffComponent?.RemoveBuffStackModifier(this.BuffId, this.ActiveHandleId)
     }
     PXC() {
         var t;
-        this.OwnerBuffComponent && void 0 !== (t = this.OwnerBuffComponent.CalculateBuffStackMax(this.wXC)) && t !== 1 / 0 && this.OwnerBuffComponent.AddBuffStackModifier(this.BuffId, this.ActiveHandleId, t, 2)
+        this.OwnerBuffComponent && void 0 !== (t = this.OwnerBuffComponent.CalculateBuffStackMax(this.wXC)) &&
+            t !== 1 / 0 && this.OwnerBuffComponent.AddBuffStackModifier(this.BuffId, this.ActiveHandleId, t, 2)
     }
     OnExecute() {}
     GetDebugEffectString() {
@@ -776,7 +957,8 @@ class ReplaceAbnormalCueEffect extends ExtraEffectBase_1.BuffEffect {
         }
     }
     InitParameters(t) {
-        this.Vsp = t.ExtraEffectParameters[0] ?? "", this.Hsp = Number(t.ExtraEffectParameters[1]), this.jsp = Number(t.ExtraEffectParameters[2])
+        this.Vsp = t.ExtraEffectParameters[0] ?? "", this.Hsp = Number(t.ExtraEffectParameters[1]), this.jsp =
+            Number(t.ExtraEffectParameters[2])
     }
     OnCreated() {
         this.Ksp(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Wsp)
@@ -803,13 +985,16 @@ class ReplaceAbnormalCueEffect extends ExtraEffectBase_1.BuffEffect {
     }
     Ksp() {
         var t;
-        this.Vsp ? (t = (ModelManager_1.ModelManager.SceneTeamModel?.GetTeamEntities() ?? []).some(t => {
-            var e, t = t.Entity?.GetComponent(221);
-            return !!t && (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.Vsp), t.HasTag(e))
-        }), this.$sp = t) : this.$sp = !1
+        this.Vsp ? (t = (ModelManager_1.ModelManager.SceneTeamModel?.GetTeamEntities() ?? [])
+            .some(t => {
+                var e, t = t.Entity?.GetComponent(221);
+                return !!t && (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.Vsp), t
+                    .HasTag(e))
+            }), this.$sp = t) : this.$sp = !1
     }
     GetDebugEffectString() {
-        return `当队伍中有Tag[${this.Vsp}]的角色时，CueId[${this.Hsp}]替换为CueId[${this.jsp}]，当前状态:` + (this.$sp ? "生效" : "未生效")
+        return `当队伍中有Tag[${this.Vsp}]的角色时，CueId[${this.Hsp}]替换为CueId[${this.jsp}]，当前状态:` + (this.$sp ? "生效" :
+            "未生效")
     }
 }
 exports.ReplaceAbnormalCueEffect = ReplaceAbnormalCueEffect;

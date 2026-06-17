@@ -20,7 +20,8 @@ class DragonPool {
         return GameUtils_1.GameUtils.ConvertToArray(this.dropidsLength(), this.dropids, this)
     }
     get DarkCoastDeliveryList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.darkcoastdeliverylistLength(), this.darkcoastdeliverylist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.darkcoastdeliverylistLength(), this.darkcoastdeliverylist,
+            this)
     }
     get AutoTake() {
         return this.autotake()
@@ -38,7 +39,8 @@ class DragonPool {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsDragonPool(t, s) {
-        return (s || new DragonPool).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new DragonPool)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -61,7 +63,9 @@ class DragonPool {
     }
     goalArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDropidsAt(t) {
         return this.dropids(t)
@@ -76,7 +80,9 @@ class DragonPool {
     }
     dropidsArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDarkcoastdeliverylistAt(t) {
         return this.darkcoastdeliverylist(t)
@@ -91,7 +97,9 @@ class DragonPool {
     }
     darkcoastdeliverylistArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     autotake() {
         var t = this.J7.__offset(this.z7, 14);
@@ -103,7 +111,8 @@ class DragonPool {
     canleveluptips(t, s) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     canleveluptipsLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -126,7 +135,9 @@ class DragonPool {
     }
     plotstatelistArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.DragonPool = DragonPool;

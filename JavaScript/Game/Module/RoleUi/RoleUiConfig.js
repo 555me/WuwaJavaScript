@@ -14,19 +14,22 @@ const Log_1 = require("../../../Core/Common/Log"),
     RoleAnimAudioByRoleId_1 = require("../../../Core/Define/ConfigQuery/RoleAnimAudioByRoleId"),
     RoleBodyById_1 = require("../../../Core/Define/ConfigQuery/RoleBodyById"),
     RoleBreachByBreachGroupId_1 = require("../../../Core/Define/ConfigQuery/RoleBreachByBreachGroupId"),
-    RoleBreachByBreachGroupIdAndBreachLevel_1 = require("../../../Core/Define/ConfigQuery/RoleBreachByBreachGroupIdAndBreachLevel"),
+    RoleBreachByBreachGroupIdAndBreachLevel_1 = require(
+        "../../../Core/Define/ConfigQuery/RoleBreachByBreachGroupIdAndBreachLevel"),
     RoleExpItemAll_1 = require("../../../Core/Define/ConfigQuery/RoleExpItemAll"),
     RoleExpItemById_1 = require("../../../Core/Define/ConfigQuery/RoleExpItemById"),
     RoleInfoAll_1 = require("../../../Core/Define/ConfigQuery/RoleInfoAll"),
     RoleInfoById_1 = require("../../../Core/Define/ConfigQuery/RoleInfoById"),
     RoleInfoByRoleType_1 = require("../../../Core/Define/ConfigQuery/RoleInfoByRoleType"),
     RoleInfoLangByRoleId_1 = require("../../../Core/Define/ConfigQuery/RoleInfoLangByRoleId"),
-    RoleLevelConsumeByConsumeGroupIdAndLevel_1 = require("../../../Core/Define/ConfigQuery/RoleLevelConsumeByConsumeGroupIdAndLevel"),
+    RoleLevelConsumeByConsumeGroupIdAndLevel_1 = require(
+        "../../../Core/Define/ConfigQuery/RoleLevelConsumeByConsumeGroupIdAndLevel"),
     RoleMorphByRoleId_1 = require("../../../Core/Define/ConfigQuery/RoleMorphByRoleId"),
     RoleQualityInfoById_1 = require("../../../Core/Define/ConfigQuery/RoleQualityInfoById"),
     RoleTagAll_1 = require("../../../Core/Define/ConfigQuery/RoleTagAll"),
     RoleTagById_1 = require("../../../Core/Define/ConfigQuery/RoleTagById"),
-    RoleTrainingDegreeByDifficultyLevel_1 = require("../../../Core/Define/ConfigQuery/RoleTrainingDegreeByDifficultyLevel"),
+    RoleTrainingDegreeByDifficultyLevel_1 = require(
+        "../../../Core/Define/ConfigQuery/RoleTrainingDegreeByDifficultyLevel"),
     SkillBranchById_1 = require("../../../Core/Define/ConfigQuery/SkillBranchById"),
     TrialRoleInfoByGroupId_1 = require("../../../Core/Define/ConfigQuery/TrialRoleInfoByGroupId"),
     TrialRoleInfoById_1 = require("../../../Core/Define/ConfigQuery/TrialRoleInfoById"),
@@ -115,13 +118,15 @@ class RoleConfig extends ConfigBase_1.ConfigBase {
         return RoleBreachByBreachGroupId_1.configRoleBreachByBreachGroupId.GetConfigList(e)
     }
     GetRoleBreachConfig(e, r) {
-        return RoleBreachByBreachGroupIdAndBreachLevel_1.configRoleBreachByBreachGroupIdAndBreachLevel.GetConfig(e, r)
+        return RoleBreachByBreachGroupIdAndBreachLevel_1.configRoleBreachByBreachGroupIdAndBreachLevel
+            .GetConfig(e, r)
     }
     GetRoleExpItemList() {
         return RoleExpItemAll_1.configRoleExpItemAll.GetConfigList()
     }
     GetRoleExpItemExp(e) {
-        return RoleExpItemById_1.configRoleExpItemById.GetConfig(e)?.BasicExp
+        return RoleExpItemById_1.configRoleExpItemById.GetConfig(e)
+            ?.BasicExp
     }
     GetRolePerformanceDelayTime() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("action_stand_show_time")
@@ -163,7 +168,8 @@ class RoleConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetIntConfig("RoleGenderSwitchDelayTime")
     }
     GetRoleLevelConsume(e, r) {
-        return RoleLevelConsumeByConsumeGroupIdAndLevel_1.configRoleLevelConsumeByConsumeGroupIdAndLevel.GetConfig(e, r)
+        return RoleLevelConsumeByConsumeGroupIdAndLevel_1.configRoleLevelConsumeByConsumeGroupIdAndLevel
+            .GetConfig(e, r)
     }
     GetRoleQualityInfo(e) {
         return RoleQualityInfoById_1.configRoleQualityInfoById.GetConfig(e)
@@ -214,7 +220,8 @@ class RoleConfig extends ConfigBase_1.ConfigBase {
     }
     GetRoleBranchIds(e) {
         e = RoleUtils_1.RoleUtils.IsTrialRole(e) ? RoleUtils_1.RoleUtils.GetTrailRoleRealRoleId(e) : e;
-        return this.GetRoleConfig(e).SkillBranchIds
+        return this.GetRoleConfig(e)
+            .SkillBranchIds
     }
     GetRoleBranchList(e) {
         var r = [];
@@ -229,13 +236,15 @@ class RoleConfig extends ConfigBase_1.ConfigBase {
             var r = this.GetTrialRoleConfig(e);
             if (r.DefaultSkillBranchId) return r.DefaultSkillBranchId
         }
-        return this.GetRoleConfig(e).DefaultSkillBranchId
+        return this.GetRoleConfig(e)
+            .DefaultSkillBranchId
     }
     GetSkillBranchSwitchSuccessKey() {
         return CommonParamById_1.configCommonParamById.GetStringConfig("SkillBranchSwitchSuccessTipsKey")
     }
     GetSkillNodeBranchIds(e) {
-        return ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(e).SkillBranchIds
+        return ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(e)
+            .SkillBranchIds
     }
     GetSkillNodeBranchList(e) {
         var r = [];

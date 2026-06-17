@@ -1,7 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.gameSettingsInitSourceTypePriority = exports.MAIN_TYPE_OF_KEY_SETTING = exports.HEAVY_SCENEVULUME_INDEX_END = exports.HEAVY_SCENEVULUME_INDEX_START = exports.NPC_DENSITY_PC_THRESHOLD = exports.NPC_DENSITY_THRESHOLD = exports.WINDOWS_RESOLUTION_INDEX = exports.function2GameSettings = exports.EFunction = void 0;
+        value: !0
+    }), exports.gameSettingsInitSourceTypePriority = exports.MAIN_TYPE_OF_KEY_SETTING = exports
+    .HEAVY_SCENEVULUME_INDEX_END = exports.HEAVY_SCENEVULUME_INDEX_START = exports.NPC_DENSITY_PC_THRESHOLD = exports
+    .NPC_DENSITY_THRESHOLD = exports.WINDOWS_RESOLUTION_INDEX = exports.function2GameSettings = exports.EFunction =
+    void 0;
 const AudioDefine_1 = require("../../Core/Audio/AudioDefine"),
     Info_1 = require("../../Core/Common/Info"),
     EffectEnvironment_1 = require("../../Core/Effect/EffectEnvironment"),
@@ -17,8 +20,77 @@ const AudioDefine_1 = require("../../Core/Audio/AudioDefine"),
     GameSettingsManager_1 = require("./GameSettingsManager"),
     GameSettingsUtils_1 = require("./GameSettingsUtils");
 var EFunction;
-! function(e) {
-    e[e.MASTERVOLUMEFUNCTION = 1] = "MASTERVOLUMEFUNCTION", e[e.VOICEVOLUMEFUNCTION = 2] = "VOICEVOLUMEFUNCTION", e[e.MUSICVOLUMEFUNCTION = 3] = "MUSICVOLUMEFUNCTION", e[e.SFXVOLUMEFUNCTION = 4] = "SFXVOLUMEFUNCTION", e[e.AMBVOLUMEFUNCTION = 69] = "AMBVOLUMEFUNCTION", e[e.UIVOLUMEFUNCTION = 70] = "UIVOLUMEFUNCTION", e[e.DOLBYATOMS = 76] = "DOLBYATOMS", e[e.IMAGEQUALITY = 10] = "IMAGEQUALITY", e[e.DISPLAYMODE = 5] = "DISPLAYMODE", e[e.RESOLUTION = 6] = "RESOLUTION", e[e.BRIGHTNESS = 7] = "BRIGHTNESS", e[e.HIGHESTFPS = 11] = "HIGHESTFPS", e[e.SHADOWQUALITY = 54] = "SHADOWQUALITY", e[e.NIAGARAQUALITY = 55] = "NIAGARAQUALITY", e[e.IMAGEDETAIL = 56] = "IMAGEDETAIL", e[e.ANTIALISING = 57] = "ANTIALISING", e[e.SCENEAO = 58] = "SCENEAO", e[e.NPCDENSITY = 79] = "NPCDENSITY", e[e.NVIDIADLSS = 81] = "NVIDIADLSS", e[e.NVIDIADLSSFG = 82] = "NVIDIADLSSFG", e[e.NVIDIADLSSQUALITY = 831] = "NVIDIADLSSQUALITY", e[e.NVIDIADLSSSHARPNESS = 84] = "NVIDIADLSSSHARPNESS", e[e.NVIDIAREFLEX = 85] = "NVIDIAREFLEX", e[e.HDR = 20305] = "HDR", e[e.FSR = 87] = "FSR", e[e.XESS = 125] = "XESS", e[e.XESS_QUALITY = 126] = "XESS_QUALITY", e[e.XESS2 = 20310] = "XESS2", e[e.XESS2_FG = 20341] = "XESS2_FG", e[e.XESS2_QUALITY = 20340] = "XESS2_QUALITY", e[e.FSR3 = 20350] = "FSR3", e[e.FSR3_FG = 20352] = "FSR3_FG", e[e.FSR3_QUALITY = 20351] = "FSR3_QUALITY", e[e.METALFX = 127] = "METALFX", e[e.IRX = 128] = "IRX", e[e.BLOOM = 132] = "BLOOM", e[e.VOLUMEFOG = 63] = "VOLUMEFOG", e[e.VOLUMELIGHT = 64] = "VOLUMELIGHT", e[e.MOTIONBLUR = 65] = "MOTIONBLUR", e[e.PCVSYNC = 66] = "PCVSYNC", e[e.MOBILERESOLUTION = 67] = "MOBILERESOLUTION", e[e.SUPERRESOLUTION = 68] = "SUPERRESOLUTION", e[e.LOADINGRANGESCALELEVEL = 20611] = "LOADINGRANGESCALELEVEL", e[e.TEXTLANGUAGE = 51] = "TEXTLANGUAGE", e[e.VOICELANGUAGE = 52] = "VOICELANGUAGE", e[e.VOICEPACKMANAGER = 53] = "VOICEPACKMANAGER", e[e.VOICEROLECUSTOM = 40101] = "VOICEROLECUSTOM", e[e.ADVICESETTING = 59] = "ADVICESETTING", e[e.GENDERSETTING = 88] = "GENDERSETTING", e[e.HorizontalViewSensitivity = 89] = "HorizontalViewSensitivity", e[e.VerticalViewSensitivity = 90] = "VerticalViewSensitivity", e[e.AimHorizontalViewSensitivity = 91] = "AimHorizontalViewSensitivity", e[e.AimVerticalViewSensitivity = 92] = "AimVerticalViewSensitivity", e[e.CameraShakeStrength = 93] = "CameraShakeStrength", e[e.MobileHorizontalViewSensitivity = 94] = "MobileHorizontalViewSensitivity", e[e.MobileVerticalViewSensitivity = 95] = "MobileVerticalViewSensitivity", e[e.MobileAimHorizontalViewSensitivity = 96] = "MobileAimHorizontalViewSensitivity", e[e.MobileAimVerticalViewSensitivity = 97] = "MobileAimVerticalViewSensitivity", e[e.CommonSpringArmLength = 99] = "CommonSpringArmLength", e[e.FightSpringArmLength = 100] = "FightSpringArmLength", e[e.ResetFocusEnable = 101] = "ResetFocusEnable", e[e.IsSidestepCameraEnable = 102] = "IsSidestepCameraEnable", e[e.IsSoftLockCameraEnable = 103] = "IsSoftLockCameraEnable", e[e.JoystickShakeStrength = 104] = "JoystickShakeStrength", e[e.JoystickShakeType = 105] = "JoystickShakeType", e[e.WalkOrRunRate = 106] = "WalkOrRunRate", e[e.LogUpload = 107] = "LogUpload", e[e.JoystickMode = 108] = "JoystickMode", e[e.MobileButtonCustom = 86] = "MobileButtonCustom", e[e.SkillButtonMode = 109] = "SkillButtonMode", e[e.CdKey = 112] = "CdKey", e[e.UserCenterDomestic = 113] = "UserCenterDomestic", e[e.TermsOfUseDomestic = 114] = "TermsOfUseDomestic", e[e.PrivacyPolicyDomestic = 115] = "PrivacyPolicyDomestic", e[e.ChildrenPrivacy = 116] = "ChildrenPrivacy", e[e.ThirdPartyInfo = 117] = "ThirdPartyInfo", e[e.TermsOfUseOverSeas = 118] = "TermsOfUseOverSeas", e[e.PrivacyPolicyOverSeas = 119] = "PrivacyPolicyOverSeas", e[e.PrivacyPolicySetting = 120] = "PrivacyPolicySetting", e[e.License = 146] = "License", e[e.UserCenterOverseas = 123] = "UserCenterOverseas", e[e.PushMode = 121] = "PushMode", e[e.AimAssist = 122] = "AimAssist", e[e.KeyboardLockEnemyMode = 129] = "KeyboardLockEnemyMode", e[e.HorizontalViewRevert = 130] = "HorizontalViewRevert", e[e.VerticalViewRevert = 131] = "VerticalViewRevert", e[e.SkillLockEnemyMode = 133] = "SkillLockEnemyMode", e[e.GamepadLockEnemyMode = 134] = "GamepadLockEnemyMode", e[e.EnemyHitDisplayMode = 135] = "EnemyHitDisplayMode", e[e.PlayStationOnly = 136] = "PlayStationOnly", e[e.MobileGamepadMode = 137] = "MobileGamepadMode", e[e.BackendVolume = 10107] = "BackendVolume", e[e.SkinDamageMode = 20031] = "SkinDamageMode", e[e.AutoAdjustImageQuality = 145] = "AutoAdjustImageQuality", e[e.ShowDamage = 20023] = "ShowDamage", e[e.DynamicBones = 20024] = "DynamicBones", e[e.FlowAdaptation = 20025] = "FlowAdaptation", e[e.UIPureMode = 51101] = "UIPureMode", e[e.FlyControlMode = 60207] = "FlyControlMode", e[e.RayTracing = 20026] = "RayTracing", e[e.RayTracedReflection = 20027] = "RayTracedReflection", e[e.RayTracedGI = 20028] = "RayTracedGI", e[e.RayTracedShadow = 20029] = "RayTracedShadow", e[e.TeammateFx = 20030] = "TeammateFx", e[e.Saturation = 20204] = "Saturation", e[e.Contrast = 20205] = "Contrast", e[e.Filter = 20206] = "Filter", e[e.AdrenoFME = 20032] = "AdrenoFME", e[e.BasicGraphicSetting = 20203] = "BasicGraphicSetting", e[e.Vulkan = 20360] = "Vulkan", e[e.ResDownLoad = 55113] = "ResDownLoad", e[e.ResClear = 55114] = "ResClear", e[e.VersionCheck = 51506] = "VersionCheck", e[e.AutoRun = 60208] = "AutoRun", e[e.AutoSprint = 60209] = "AutoSprint", e[e.ShowOtherName = 51102] = "ShowOtherName", e[e.SubTitleOption = 51104] = "SubTitleOption", e[e.WaterInteract = 20033] = "WaterInteract", e[e.VegetationDither = 20034] = "VegetationDither", e[e.VegetationDensity = 20035] = "VegetationDensity", e[e.ImageDisplayMode = 20216] = "ImageDisplayMode", e[e.EyeProtection = 20210] = "EyeProtection", e[e.EyeProtectionMode = 20211] = "EyeProtectionMode", e[e.EyeProtectionTemp = 20212] = "EyeProtectionTemp", e[e.EyeProtectionStrength = 20213] = "EyeProtectionStrength", e[e.EyeProtectionBrightness = 20214] = "EyeProtectionBrightness", e[e.EyeProtectionTexture = 20215] = "EyeProtectionTexture", e[e.AutoExposure = 20610] = "AutoExposure", e[e.AdjustiveGamePadTrigger = 60210] = "AdjustiveGamePadTrigger", e[e.MotorMobileButtonCustom = 30201] = "MotorMobileButtonCustom", e[e.MotorIsDynamicJoystick = 30202] = "MotorIsDynamicJoystick", e[e.MotorMobileButtonLayout = 30200] = "MotorMobileButtonLayout", e[e.MotorAutoAcceleratorSettingEnable = 60301] = "MotorAutoAcceleratorSettingEnable", e[e.MotorAutoLongPressSpeedUp = 60302] = "MotorAutoLongPressSpeedUp", e[e.MotorDriftAcceleratorSettingEnable = 60303] = "MotorDriftAcceleratorSettingEnable", e[e.MotorHudVisible = 51103] = "MotorHudVisible", e[e.DeviceInfo = 201006] = "DeviceInfo", e[e.UiBrightness = 20306] = "UiBrightness", e[e.PeakBrightness = 20307] = "PeakBrightness", e[e.XboxOnly = 511360] = "XboxOnly", e[e.MotorFlyControlMode = 60304] = "MotorFlyControlMode", e[e.AnisoLevel = 20004] = "AnisoLevel", e[e.GamepadLeftStickDeadZone = 60235] = "GamepadLeftStickDeadZone", e[e.GamepadRightStickDeadZone = 60240] = "GamepadRightStickDeadZone", e[e.GamepadLeftTriggerDeadZone = 60245] = "GamepadLeftTriggerDeadZone", e[e.GamepadRightTriggerDeadZone = 60250] = "GamepadRightTriggerDeadZone"
+! function (e) {
+    e[e.MASTERVOLUMEFUNCTION = 1] = "MASTERVOLUMEFUNCTION", e[e.VOICEVOLUMEFUNCTION = 2] = "VOICEVOLUMEFUNCTION", e[e
+            .MUSICVOLUMEFUNCTION = 3] = "MUSICVOLUMEFUNCTION", e[e.SFXVOLUMEFUNCTION = 4] = "SFXVOLUMEFUNCTION", e[e
+            .AMBVOLUMEFUNCTION = 69] = "AMBVOLUMEFUNCTION", e[e.UIVOLUMEFUNCTION = 70] = "UIVOLUMEFUNCTION", e[e
+            .DOLBYATOMS = 76] = "DOLBYATOMS", e[e.IMAGEQUALITY = 10] = "IMAGEQUALITY", e[e.DISPLAYMODE = 5] =
+        "DISPLAYMODE", e[e.RESOLUTION = 6] = "RESOLUTION", e[e.BRIGHTNESS = 7] = "BRIGHTNESS", e[e.HIGHESTFPS = 11] =
+        "HIGHESTFPS", e[e.SHADOWQUALITY = 54] = "SHADOWQUALITY", e[e.NIAGARAQUALITY = 55] = "NIAGARAQUALITY", e[e
+            .IMAGEDETAIL = 56] = "IMAGEDETAIL", e[e.ANTIALISING = 57] = "ANTIALISING", e[e.SCENEAO = 58] = "SCENEAO", e[
+            e.NPCDENSITY = 79] = "NPCDENSITY", e[e.NVIDIADLSS = 81] = "NVIDIADLSS", e[e.NVIDIADLSSFG = 82] =
+        "NVIDIADLSSFG", e[e.NVIDIADLSSQUALITY = 831] = "NVIDIADLSSQUALITY", e[e.NVIDIADLSSSHARPNESS = 84] =
+        "NVIDIADLSSSHARPNESS", e[e.NVIDIAREFLEX = 85] = "NVIDIAREFLEX", e[e.HDR = 20305] = "HDR", e[e.FSR = 87] = "FSR",
+        e[e.XESS = 125] = "XESS", e[e.XESS_QUALITY = 126] = "XESS_QUALITY", e[e.XESS2 = 20310] = "XESS2", e[e.XESS2_FG =
+            20341] = "XESS2_FG", e[e.XESS2_QUALITY = 20340] = "XESS2_QUALITY", e[e.FSR3 = 20350] = "FSR3", e[e.FSR3_FG =
+            20352] = "FSR3_FG", e[e.FSR3_QUALITY = 20351] = "FSR3_QUALITY", e[e.METALFX = 127] = "METALFX", e[e.IRX =
+            128] = "IRX", e[e.BLOOM = 132] = "BLOOM", e[e.VOLUMEFOG = 63] = "VOLUMEFOG", e[e.VOLUMELIGHT = 64] =
+        "VOLUMELIGHT", e[e.MOTIONBLUR = 65] = "MOTIONBLUR", e[e.PCVSYNC = 66] = "PCVSYNC", e[e.MOBILERESOLUTION = 67] =
+        "MOBILERESOLUTION", e[e.SUPERRESOLUTION = 68] = "SUPERRESOLUTION", e[e.LOADINGRANGESCALELEVEL = 20611] =
+        "LOADINGRANGESCALELEVEL", e[e.TEXTLANGUAGE = 51] = "TEXTLANGUAGE", e[e.VOICELANGUAGE = 52] = "VOICELANGUAGE", e[
+            e.VOICEPACKMANAGER = 53] = "VOICEPACKMANAGER", e[e.VOICEROLECUSTOM = 40101] = "VOICEROLECUSTOM", e[e
+            .ADVICESETTING = 59] = "ADVICESETTING", e[e.GENDERSETTING = 88] = "GENDERSETTING", e[e
+            .HorizontalViewSensitivity = 89] = "HorizontalViewSensitivity", e[e.VerticalViewSensitivity = 90] =
+        "VerticalViewSensitivity", e[e.AimHorizontalViewSensitivity = 91] = "AimHorizontalViewSensitivity", e[e
+            .AimVerticalViewSensitivity = 92] = "AimVerticalViewSensitivity", e[e.CameraShakeStrength = 93] =
+        "CameraShakeStrength", e[e.MobileHorizontalViewSensitivity = 94] = "MobileHorizontalViewSensitivity", e[e
+            .MobileVerticalViewSensitivity = 95] = "MobileVerticalViewSensitivity", e[e
+            .MobileAimHorizontalViewSensitivity = 96] = "MobileAimHorizontalViewSensitivity", e[e
+            .MobileAimVerticalViewSensitivity = 97] = "MobileAimVerticalViewSensitivity", e[e.CommonSpringArmLength =
+            99] = "CommonSpringArmLength", e[e.FightSpringArmLength = 100] = "FightSpringArmLength", e[e
+            .ResetFocusEnable = 101] = "ResetFocusEnable", e[e.IsSidestepCameraEnable = 102] = "IsSidestepCameraEnable",
+        e[e.IsSoftLockCameraEnable = 103] = "IsSoftLockCameraEnable", e[e.JoystickShakeStrength = 104] =
+        "JoystickShakeStrength", e[e.JoystickShakeType = 105] = "JoystickShakeType", e[e.WalkOrRunRate = 106] =
+        "WalkOrRunRate", e[e.LogUpload = 107] = "LogUpload", e[e.JoystickMode = 108] = "JoystickMode", e[e
+            .MobileButtonCustom = 86] = "MobileButtonCustom", e[e.SkillButtonMode = 109] = "SkillButtonMode", e[e
+            .CdKey = 112] = "CdKey", e[e.UserCenterDomestic = 113] = "UserCenterDomestic", e[e.TermsOfUseDomestic =
+        114] = "TermsOfUseDomestic", e[e.PrivacyPolicyDomestic = 115] = "PrivacyPolicyDomestic", e[e.ChildrenPrivacy =
+            116] = "ChildrenPrivacy", e[e.ThirdPartyInfo = 117] = "ThirdPartyInfo", e[e.TermsOfUseOverSeas = 118] =
+        "TermsOfUseOverSeas", e[e.PrivacyPolicyOverSeas = 119] = "PrivacyPolicyOverSeas", e[e.PrivacyPolicySetting =
+            120] = "PrivacyPolicySetting", e[e.License = 146] = "License", e[e.UserCenterOverseas = 123] =
+        "UserCenterOverseas", e[e.PushMode = 121] = "PushMode", e[e.AimAssist = 122] = "AimAssist", e[e
+            .KeyboardLockEnemyMode = 129] = "KeyboardLockEnemyMode", e[e.HorizontalViewRevert = 130] =
+        "HorizontalViewRevert", e[e.VerticalViewRevert = 131] = "VerticalViewRevert", e[e.SkillLockEnemyMode = 133] =
+        "SkillLockEnemyMode", e[e.GamepadLockEnemyMode = 134] = "GamepadLockEnemyMode", e[e.EnemyHitDisplayMode = 135] =
+        "EnemyHitDisplayMode", e[e.PlayStationOnly = 136] = "PlayStationOnly", e[e.MobileGamepadMode = 137] =
+        "MobileGamepadMode", e[e.BackendVolume = 10107] = "BackendVolume", e[e.SkinDamageMode = 20031] =
+        "SkinDamageMode", e[e.AutoAdjustImageQuality = 145] = "AutoAdjustImageQuality", e[e.ShowDamage = 20023] =
+        "ShowDamage", e[e.DynamicBones = 20024] = "DynamicBones", e[e.FlowAdaptation = 20025] = "FlowAdaptation", e[e
+            .UIPureMode = 51101] = "UIPureMode", e[e.FlyControlMode = 60207] = "FlyControlMode", e[e.RayTracing =
+        20026] = "RayTracing", e[e.RayTracedReflection = 20027] = "RayTracedReflection", e[e.RayTracedGI = 20028] =
+        "RayTracedGI", e[e.RayTracedShadow = 20029] = "RayTracedShadow", e[e.TeammateFx = 20030] = "TeammateFx", e[e
+            .Saturation = 20204] = "Saturation", e[e.Contrast = 20205] = "Contrast", e[e.Filter = 20206] = "Filter", e[e
+            .AdrenoFME = 20032] = "AdrenoFME", e[e.BasicGraphicSetting = 20203] = "BasicGraphicSetting", e[e.Vulkan =
+            20360] = "Vulkan", e[e.ResDownLoad = 55113] = "ResDownLoad", e[e.ResClear = 55114] = "ResClear", e[e
+            .VersionCheck = 51506] = "VersionCheck", e[e.AutoRun = 60208] = "AutoRun", e[e.AutoSprint = 60209] =
+        "AutoSprint", e[e.ShowOtherName = 51102] = "ShowOtherName", e[e.SubTitleOption = 51104] = "SubTitleOption", e[e
+            .WaterInteract = 20033] = "WaterInteract", e[e.VegetationDither = 20034] = "VegetationDither", e[e
+            .VegetationDensity = 20035] = "VegetationDensity", e[e.ImageDisplayMode = 20216] = "ImageDisplayMode", e[e
+            .EyeProtection = 20210] = "EyeProtection", e[e.EyeProtectionMode = 20211] = "EyeProtectionMode", e[e
+            .EyeProtectionTemp = 20212] = "EyeProtectionTemp", e[e.EyeProtectionStrength = 20213] =
+        "EyeProtectionStrength", e[e.EyeProtectionBrightness = 20214] = "EyeProtectionBrightness", e[e
+            .EyeProtectionTexture = 20215] = "EyeProtectionTexture", e[e.AutoExposure = 20610] = "AutoExposure", e[e
+            .AdjustiveGamePadTrigger = 60210] = "AdjustiveGamePadTrigger", e[e.MotorMobileButtonCustom = 30201] =
+        "MotorMobileButtonCustom", e[e.MotorIsDynamicJoystick = 30202] = "MotorIsDynamicJoystick", e[e
+            .MotorMobileButtonLayout = 30200] = "MotorMobileButtonLayout", e[e.MotorAutoAcceleratorSettingEnable =
+            60301] = "MotorAutoAcceleratorSettingEnable", e[e.MotorAutoLongPressSpeedUp = 60302] =
+        "MotorAutoLongPressSpeedUp", e[e.MotorDriftAcceleratorSettingEnable = 60303] =
+        "MotorDriftAcceleratorSettingEnable", e[e.MotorHudVisible = 51103] = "MotorHudVisible", e[e.DeviceInfo =
+        201006] = "DeviceInfo", e[e.UiBrightness = 20306] = "UiBrightness", e[e.PeakBrightness = 20307] =
+        "PeakBrightness", e[e.XboxOnly = 511360] = "XboxOnly", e[e.MotorFlyControlMode = 60304] = "MotorFlyControlMode",
+        e[e.AnisoLevel = 20004] = "AnisoLevel", e[e.GamepadLeftStickDeadZone = 60235] = "GamepadLeftStickDeadZone", e[e
+            .GamepadRightStickDeadZone = 60240] = "GamepadRightStickDeadZone", e[e.GamepadLeftTriggerDeadZone = 60245] =
+        "GamepadLeftTriggerDeadZone", e[e.GamepadRightTriggerDeadZone = 60250] = "GamepadRightTriggerDeadZone"
 }(EFunction = exports.EFunction || (exports.EFunction = {}));
 const masterVolume = {
         GameSettingId: EFunction.MASTERVOLUMEFUNCTION,
@@ -69,7 +141,8 @@ const masterVolume = {
             return GameSettingsUtils_1.GameSettingsUtils.ApplySceneLightQuality(e), a
         },
         HandleDoneCallback: (e, t) => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetImageQualityWithValue, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetImageQuality)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetImageQualityWithValue, e), EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.SetImageQuality)
         },
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpImageQuality()
     },
@@ -226,7 +299,8 @@ const masterVolume = {
     fsr3Fg = {
         GameSettingId: EFunction.FSR3_FG,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.Fsr3Fg,
-        ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(e, GameSettingsUtils_1.EFFXFIApplyMode.Default),
+        ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(e, GameSettingsUtils_1
+            .EFFXFIApplyMode.Default),
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpFsr3Fg()
     },
     fsr3Quality = {
@@ -292,7 +366,8 @@ const masterVolume = {
     textLanguage = {
         GameSettingId: EFunction.TEXTLANGUAGE,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.TextLanguage,
-        ApplyCallback: (e, t) => 2 === t ? GameSettingsUtils_1.GameSettingsUtils.ApplyTextLanguageOnGameStart(e) : GameSettingsUtils_1.GameSettingsUtils.ApplyTextLanguage(e),
+        ApplyCallback: (e, t) => 2 === t ? GameSettingsUtils_1.GameSettingsUtils.ApplyTextLanguageOnGameStart(e) :
+            GameSettingsUtils_1.GameSettingsUtils.ApplyTextLanguage(e),
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpTextLanguage()
     },
     voiceLanguage = {
@@ -314,39 +389,49 @@ const masterVolume = {
     adviceSetting = {
         GameSettingId: EFunction.ADVICESETTING,
         GetCallbackOrGlobalKey: () => ModelManager_1.ModelManager.AdviceModel.GetAdviceShowSetting() ? 1 : 0,
-        ApplyCallback: (e, t) => (1 === t && ControllerHolder_1.ControllerHolder.AdviceController.RequestSetAdviceShowState(1 === e), !1),
+        ApplyCallback: (e, t) => (1 === t && ControllerHolder_1.ControllerHolder.AdviceController
+            .RequestSetAdviceShowState(1 === e), !1),
         DumpCallback: () => "[DumpAdviceSetting]same to getter"
     },
     genderSetting = {
         GameSettingId: EFunction.GENDERSETTING,
         GetCallbackOrGlobalKey: () => {
             var e = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId();
-            return ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(e).Gender
+            return ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(e)
+                .Gender
         },
         DumpCallback: () => "[DumpGenderSetting]same to getter"
     },
     horizontalViewSensitivity = {
         GameSettingId: EFunction.HorizontalViewSensitivity,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.HorizontalViewSensitivity,
-        ApplyCallback: (e, t) => (Platform_1.Platform.IsCloudGame() ? GameSettingsUtils_1.GameSettingsUtils.ApplyMobileHorizontalViewSensitivity(e) : GameSettingsUtils_1.GameSettingsUtils.ApplyHorizontalViewSensitivity(e), !0),
+        ApplyCallback: (e, t) => (Platform_1.Platform.IsCloudGame() ? GameSettingsUtils_1.GameSettingsUtils
+            .ApplyMobileHorizontalViewSensitivity(e) : GameSettingsUtils_1.GameSettingsUtils
+            .ApplyHorizontalViewSensitivity(e), !0),
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpHorizontalViewSensitivity()
     },
     verticalViewSensitivity = {
         GameSettingId: EFunction.VerticalViewSensitivity,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.VerticalViewSensitivity,
-        ApplyCallback: (e, t) => (Platform_1.Platform.IsCloudGame() ? GameSettingsUtils_1.GameSettingsUtils.ApplyMobileVerticalViewSensitivity(e) : GameSettingsUtils_1.GameSettingsUtils.ApplyVerticalViewSensitivity(e), !0),
+        ApplyCallback: (e, t) => (Platform_1.Platform.IsCloudGame() ? GameSettingsUtils_1.GameSettingsUtils
+            .ApplyMobileVerticalViewSensitivity(e) : GameSettingsUtils_1.GameSettingsUtils
+            .ApplyVerticalViewSensitivity(e), !0),
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpVerticalViewSensitivity()
     },
     aimHorizontalViewSensitivity = {
         GameSettingId: EFunction.AimHorizontalViewSensitivity,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.AimHorizontalViewSensitivity,
-        ApplyCallback: (e, t) => (Platform_1.Platform.IsCloudGame() ? GameSettingsUtils_1.GameSettingsUtils.ApplyMobileAimHorizontalViewSensitivity(e) : GameSettingsUtils_1.GameSettingsUtils.ApplyAimHorizontalViewSensitivity(e), !0),
+        ApplyCallback: (e, t) => (Platform_1.Platform.IsCloudGame() ? GameSettingsUtils_1.GameSettingsUtils
+            .ApplyMobileAimHorizontalViewSensitivity(e) : GameSettingsUtils_1.GameSettingsUtils
+            .ApplyAimHorizontalViewSensitivity(e), !0),
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpAimHorizontalViewSensitivity()
     },
     aimVerticalViewSensitivity = {
         GameSettingId: EFunction.AimVerticalViewSensitivity,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.AimVerticalViewSensitivity,
-        ApplyCallback: (e, t) => (Platform_1.Platform.IsCloudGame() ? GameSettingsUtils_1.GameSettingsUtils.ApplyMobileAimVerticalViewSensitivity(e) : GameSettingsUtils_1.GameSettingsUtils.ApplyAimVerticalViewSensitivity(e), !0),
+        ApplyCallback: (e, t) => (Platform_1.Platform.IsCloudGame() ? GameSettingsUtils_1.GameSettingsUtils
+            .ApplyMobileAimVerticalViewSensitivity(e) : GameSettingsUtils_1.GameSettingsUtils
+            .ApplyAimVerticalViewSensitivity(e), !0),
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpAimVerticalViewSensitivity()
     },
     cameraShakeStrength = {
@@ -480,13 +565,15 @@ const masterVolume = {
     horizontalViewRevert = {
         GameSettingId: EFunction.HorizontalViewRevert,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.HorizontalViewRevert,
-        ApplyCallback: (e, t) => (Info_1.Info.IsInGamepad() && GameSettingsUtils_1.GameSettingsUtils.ApplyHorizontalViewRevert(e), !0),
+        ApplyCallback: (e, t) => (Info_1.Info.IsInGamepad() && GameSettingsUtils_1.GameSettingsUtils
+            .ApplyHorizontalViewRevert(e), !0),
         DumpCallback: () => "[DumpHorizontalViewRevert]no way to dump"
     },
     verticalViewRevert = {
         GameSettingId: EFunction.VerticalViewRevert,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.VerticalViewRevert,
-        ApplyCallback: (e, t) => (Info_1.Info.IsInGamepad() && GameSettingsUtils_1.GameSettingsUtils.ApplyVerticalViewRevert(e), !0),
+        ApplyCallback: (e, t) => (Info_1.Info.IsInGamepad() && GameSettingsUtils_1.GameSettingsUtils
+            .ApplyVerticalViewRevert(e), !0),
         DumpCallback: () => "[DumpVerticalViewRevert]no way to dump"
     },
     skillLockEnemyMode = {
@@ -611,13 +698,15 @@ const masterVolume = {
     playStationOnly = {
         GameSettingId: EFunction.PlayStationOnly,
         GetCallbackOrGlobalKey: () => ModelManager_1.ModelManager.KuroSdkModel.PlayStationPlayOnlyState ? 1 : 0,
-        ApplyCallback: (e, t) => (1 === t && ControllerHolder_1.ControllerHolder.KuroSdkController.RequestChangeServerPlayStationPlayOnlyState(1 === e), !1),
+        ApplyCallback: (e, t) => (1 === t && ControllerHolder_1.ControllerHolder.KuroSdkController
+            .RequestChangeServerPlayStationPlayOnlyState(1 === e), !1),
         DumpCallback: () => "[DumpPlayStationOnly]same to getter"
     },
     xboxOnly = {
         GameSettingId: EFunction.XboxOnly,
         GetCallbackOrGlobalKey: () => ModelManager_1.ModelManager.KuroSdkModel.XboxPlayOnlyState ? 1 : 0,
-        ApplyCallback: (e, t) => (1 === t && ControllerHolder_1.ControllerHolder.KuroSdkController.RequestChangeServerXboxPlayOnlyState(1 === e), !1),
+        ApplyCallback: (e, t) => (1 === t && ControllerHolder_1.ControllerHolder.KuroSdkController
+            .RequestChangeServerXboxPlayOnlyState(1 === e), !1),
         DumpCallback: () => "[DumpXboxOnly]same to getter"
     },
     adrenoFME = {
@@ -703,7 +792,8 @@ const masterVolume = {
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.Vulkan,
         ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyVulkan(e),
         HandleDoneCallback: (e, t) => {
-            1 !== t && 2 !== t || LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VulkanChangeFlag, !0)
+            1 !== t && 2 !== t || LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey
+                .VulkanChangeFlag, !0)
         },
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpVulkan()
     },
@@ -764,25 +854,29 @@ const masterVolume = {
     eyeProtectionTemp = {
         GameSettingId: EFunction.EyeProtectionTemp,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.EyeProtectionTemp,
-        ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyEyeProtectionTemp(e, GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(EFunction.EyeProtectionMode)),
+        ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyEyeProtectionTemp(e, GameSettingsManager_1
+            .GameSettingsManager.GetCurrentValueSafely(EFunction.EyeProtectionMode)),
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpEyeProtectionTemp()
     },
     eyeProtectionStrength = {
         GameSettingId: EFunction.EyeProtectionStrength,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.EyeProtectionStrength,
-        ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyEyeProtectionStrength(e, GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(EFunction.EyeProtectionMode)),
+        ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyEyeProtectionStrength(e,
+            GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(EFunction.EyeProtectionMode)),
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpEyeProtectionStrength()
     },
     eyeProtectionBrightness = {
         GameSettingId: EFunction.EyeProtectionBrightness,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.EyeProtectionBrightness,
-        ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyEyeProtectionBrightness(e, GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(EFunction.EyeProtectionMode)),
+        ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyEyeProtectionBrightness(e,
+            GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(EFunction.EyeProtectionMode)),
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpEyeProtectionBrightness()
     },
     eyeProtectionTexture = {
         GameSettingId: EFunction.EyeProtectionTexture,
         GetCallbackOrGlobalKey: LocalStorageDefine_1.ELocalStorageGlobalKey.EyeProtectionTexture,
-        ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyEyeProtectionTexture(e, GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(EFunction.EyeProtectionMode)),
+        ApplyCallback: (e, t) => GameSettingsUtils_1.GameSettingsUtils.ApplyEyeProtectionTexture(e,
+            GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(EFunction.EyeProtectionMode)),
         DumpCallback: () => GameSettingsDumpUtils_1.GameSettingsDumpUtils.DumpEyeProtectionTexture()
     },
     autoExposure = {
@@ -895,151 +989,155 @@ const masterVolume = {
         DumpCallback: () => "[MotorFlyControlMode]same to getter"
     };
 exports.function2GameSettings = {
-    [EFunction.MASTERVOLUMEFUNCTION]: masterVolume,
-    [EFunction.VOICEVOLUMEFUNCTION]: voiceVolume,
-    [EFunction.MUSICVOLUMEFUNCTION]: musicVolume,
-    [EFunction.SFXVOLUMEFUNCTION]: sfxVolume,
-    [EFunction.UIVOLUMEFUNCTION]: uiVolume,
-    [EFunction.AMBVOLUMEFUNCTION]: ambVolume,
-    [EFunction.BackendVolume]: backendVolume,
-    [EFunction.IMAGEQUALITY]: imageQuality,
-    [EFunction.DISPLAYMODE]: displayMode,
-    [EFunction.RESOLUTION]: resolution,
-    [EFunction.BRIGHTNESS]: brightness,
-    [EFunction.HIGHESTFPS]: highestFps,
-    [EFunction.SHADOWQUALITY]: shadowQuality,
-    [EFunction.NIAGARAQUALITY]: niagaraQuality,
-    [EFunction.IMAGEDETAIL]: imageDetail,
-    [EFunction.ANTIALISING]: antiAliasing,
-    [EFunction.SCENEAO]: sceneAo,
-    [EFunction.NPCDENSITY]: npcDensity,
-    [EFunction.NVIDIADLSS]: nvidiaDlss,
-    [EFunction.NVIDIADLSSFG]: nvidiaDlssFg,
-    [EFunction.NVIDIADLSSQUALITY]: nvidiaDlssQuality,
-    [EFunction.NVIDIADLSSSHARPNESS]: nvidiaDlssSharpness,
-    [EFunction.NVIDIAREFLEX]: nvidiaReflex,
-    [EFunction.HDR]: hdr,
-    [EFunction.FSR]: fsr,
-    [EFunction.XESS]: xess,
-    [EFunction.XESS_QUALITY]: xessQuality,
-    [EFunction.XESS2]: xess2,
-    [EFunction.XESS2_FG]: xess2Fg,
-    [EFunction.XESS2_QUALITY]: xess2Quality,
-    [EFunction.FSR3]: fsr3,
-    [EFunction.FSR3_FG]: fsr3Fg,
-    [EFunction.FSR3_QUALITY]: fsr3Quality,
-    [EFunction.METALFX]: metalFxEnable,
-    [EFunction.IRX]: irx,
-    [EFunction.BLOOM]: bloom,
-    [EFunction.VOLUMEFOG]: volumeFog,
-    [EFunction.VOLUMELIGHT]: volumeLight,
-    [EFunction.MOTIONBLUR]: motionBlur,
-    [EFunction.PCVSYNC]: pcvSync,
-    [EFunction.MOBILERESOLUTION]: mobileResolution,
-    [EFunction.SUPERRESOLUTION]: superResolution,
-    [EFunction.TEXTLANGUAGE]: textLanguage,
-    [EFunction.VOICELANGUAGE]: voiceLanguage,
-    [EFunction.VOICEPACKMANAGER]: voicePackManager,
-    [EFunction.VOICEROLECUSTOM]: voiceRoleCustomManager,
-    [EFunction.ADVICESETTING]: adviceSetting,
-    [EFunction.GENDERSETTING]: genderSetting,
-    [EFunction.HorizontalViewSensitivity]: horizontalViewSensitivity,
-    [EFunction.VerticalViewSensitivity]: verticalViewSensitivity,
-    [EFunction.AimHorizontalViewSensitivity]: aimHorizontalViewSensitivity,
-    [EFunction.AimVerticalViewSensitivity]: aimVerticalViewSensitivity,
-    [EFunction.CameraShakeStrength]: cameraShakeStrength,
-    [EFunction.MobileHorizontalViewSensitivity]: mobileHorizontalViewSensitivity,
-    [EFunction.MobileVerticalViewSensitivity]: mobileVerticalViewSensitivity,
-    [EFunction.MobileAimHorizontalViewSensitivity]: mobileAimHorizontalViewSensitivity,
-    [EFunction.MobileAimVerticalViewSensitivity]: mobileAimVerticalViewSensitivity,
-    [EFunction.CommonSpringArmLength]: commonSpringArmLength,
-    [EFunction.FightSpringArmLength]: fightSpringArmLength,
-    [EFunction.ResetFocusEnable]: resetFocusEnable,
-    [EFunction.IsSidestepCameraEnable]: isSidestepCameraEnable,
-    [EFunction.IsSoftLockCameraEnable]: isSoftLockCameraEnable,
-    [EFunction.JoystickShakeStrength]: joystickShakeStrength,
-    [EFunction.JoystickShakeType]: joystickShakeType,
-    [EFunction.WalkOrRunRate]: walkOrRunRate,
-    [EFunction.JoystickMode]: joystickMode,
-    [EFunction.MobileButtonCustom]: mobileButtonCustom,
-    [EFunction.SkillButtonMode]: skillButtonMode,
-    [EFunction.CdKey]: cdKey,
-    [EFunction.PushMode]: pushMode,
-    [EFunction.AimAssist]: aimAssist,
-    [EFunction.KeyboardLockEnemyMode]: keyboardLockEnemyMode,
-    [EFunction.HorizontalViewRevert]: horizontalViewRevert,
-    [EFunction.VerticalViewRevert]: verticalViewRevert,
-    [EFunction.SkillLockEnemyMode]: skillLockEnemyMode,
-    [EFunction.GamepadLockEnemyMode]: gamepadLockEnemyMode,
-    [EFunction.EnemyHitDisplayMode]: enemyHitDisplayMode,
-    [EFunction.MobileGamepadMode]: mobileGamepadMode,
-    [EFunction.AutoAdjustImageQuality]: autoAdjustImageQuality,
-    [EFunction.ShowDamage]: showDamage,
-    [EFunction.DynamicBones]: dynamicBones,
-    [EFunction.UIPureMode]: uiPureMode,
-    [EFunction.FlyControlMode]: flyControlMode,
-    [EFunction.DOLBYATOMS]: dolbyAtmos,
-    [EFunction.FlowAdaptation]: flowAdaptation,
-    [EFunction.RayTracing]: rayTracing,
-    [EFunction.RayTracedReflection]: rayTracedReflection,
-    [EFunction.RayTracedGI]: rayTracedGI,
-    [EFunction.RayTracedShadow]: rayTracedShadow,
-    [EFunction.TeammateFx]: teammateFx,
-    [EFunction.Saturation]: saturation,
-    [EFunction.Contrast]: contrast,
-    [EFunction.Filter]: filter,
-    [EFunction.SkinDamageMode]: skinDamageMode,
-    [EFunction.PlayStationOnly]: playStationOnly,
-    [EFunction.XboxOnly]: xboxOnly,
-    [EFunction.AdrenoFME]: adrenoFME,
-    [EFunction.UserCenterDomestic]: userCenterDomestic,
-    [EFunction.UserCenterOverseas]: userCenterOverseas,
-    [EFunction.PrivacyPolicyDomestic]: privacyPolicyDomestic,
-    [EFunction.PrivacyPolicyOverSeas]: privacyPolicyOverSeas,
-    [EFunction.TermsOfUseDomestic]: termsOfUseDomestic,
-    [EFunction.TermsOfUseOverSeas]: termsOfUseOverSeas,
-    [EFunction.ChildrenPrivacy]: childrenPrivacy,
-    [EFunction.ThirdPartyInfo]: thirdPartyInfo,
-    [EFunction.PrivacyPolicySetting]: privacyPolicySetting,
-    [EFunction.License]: license,
-    [EFunction.LogUpload]: logUpload,
-    [EFunction.BasicGraphicSetting]: basicGraphicSetting,
-    [EFunction.AutoRun]: autoRun,
-    [EFunction.Vulkan]: vulkan,
-    [EFunction.ResDownLoad]: resDownLoad,
-    [EFunction.ResClear]: resClear,
-    [EFunction.AutoSprint]: autoSprint,
-    [EFunction.ShowOtherName]: showOtherName,
-    [EFunction.SubTitleOption]: subTitleOption,
-    [EFunction.WaterInteract]: waterInteract,
-    [EFunction.VegetationDither]: vegetationDither,
-    [EFunction.VegetationDensity]: vegetationDensity,
-    [EFunction.ImageDisplayMode]: imageDisplayMode,
-    [EFunction.EyeProtection]: eyeProtection,
-    [EFunction.EyeProtectionMode]: eyeProtectionMode,
-    [EFunction.EyeProtectionTemp]: eyeProtectionTemp,
-    [EFunction.EyeProtectionStrength]: eyeProtectionStrength,
-    [EFunction.EyeProtectionBrightness]: eyeProtectionBrightness,
-    [EFunction.EyeProtectionTexture]: eyeProtectionTexture,
-    [EFunction.VersionCheck]: versionCheck,
-    [EFunction.AutoExposure]: autoExposure,
-    [EFunction.AdjustiveGamePadTrigger]: adjustiveGamePadTrigger,
-    [EFunction.GamepadLeftStickDeadZone]: gamepadLeftStickDeadZone,
-    [EFunction.GamepadRightStickDeadZone]: gamepadRightStickDeadZone,
-    [EFunction.GamepadLeftTriggerDeadZone]: gamepadLeftTriggerDeadZone,
-    [EFunction.GamepadRightTriggerDeadZone]: gamepadRightTriggerDeadZone,
-    [EFunction.MotorAutoLongPressSpeedUp]: motorAccleratePressType,
-    [EFunction.MotorAutoAcceleratorSettingEnable]: motorAutoAcceleratorSettingEnable,
-    [EFunction.MotorDriftAcceleratorSettingEnable]: motorDriftAcceleratorSettingEnable,
-    [EFunction.MotorHudVisible]: motorHudVisible,
-    [EFunction.MotorIsDynamicJoystick]: motorTouchFixedPosition,
-    [EFunction.MotorMobileButtonCustom]: motorMobileButtonCustom,
-    [EFunction.MotorMobileButtonLayout]: motorMobileButtonLayout,
-    [EFunction.DeviceInfo]: deviceInfo,
-    [EFunction.UiBrightness]: uiBrightness,
-    [EFunction.PeakBrightness]: peakBrightness,
-    [EFunction.LOADINGRANGESCALELEVEL]: loadingRangeScaleLevel,
-    [EFunction.MotorFlyControlMode]: motorFlyControlMode,
-    [EFunction.AnisoLevel]: anisoLevel
-}, exports.WINDOWS_RESOLUTION_INDEX = 2, exports.NPC_DENSITY_THRESHOLD = 1, exports.NPC_DENSITY_PC_THRESHOLD = 1, exports.HEAVY_SCENEVULUME_INDEX_START = 30, exports.HEAVY_SCENEVULUME_INDEX_END = 39, exports.MAIN_TYPE_OF_KEY_SETTING = 3, exports.gameSettingsInitSourceTypePriority = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12];
+        [EFunction.MASTERVOLUMEFUNCTION]: masterVolume,
+        [EFunction.VOICEVOLUMEFUNCTION]: voiceVolume,
+        [EFunction.MUSICVOLUMEFUNCTION]: musicVolume,
+        [EFunction.SFXVOLUMEFUNCTION]: sfxVolume,
+        [EFunction.UIVOLUMEFUNCTION]: uiVolume,
+        [EFunction.AMBVOLUMEFUNCTION]: ambVolume,
+        [EFunction.BackendVolume]: backendVolume,
+        [EFunction.IMAGEQUALITY]: imageQuality,
+        [EFunction.DISPLAYMODE]: displayMode,
+        [EFunction.RESOLUTION]: resolution,
+        [EFunction.BRIGHTNESS]: brightness,
+        [EFunction.HIGHESTFPS]: highestFps,
+        [EFunction.SHADOWQUALITY]: shadowQuality,
+        [EFunction.NIAGARAQUALITY]: niagaraQuality,
+        [EFunction.IMAGEDETAIL]: imageDetail,
+        [EFunction.ANTIALISING]: antiAliasing,
+        [EFunction.SCENEAO]: sceneAo,
+        [EFunction.NPCDENSITY]: npcDensity,
+        [EFunction.NVIDIADLSS]: nvidiaDlss,
+        [EFunction.NVIDIADLSSFG]: nvidiaDlssFg,
+        [EFunction.NVIDIADLSSQUALITY]: nvidiaDlssQuality,
+        [EFunction.NVIDIADLSSSHARPNESS]: nvidiaDlssSharpness,
+        [EFunction.NVIDIAREFLEX]: nvidiaReflex,
+        [EFunction.HDR]: hdr,
+        [EFunction.FSR]: fsr,
+        [EFunction.XESS]: xess,
+        [EFunction.XESS_QUALITY]: xessQuality,
+        [EFunction.XESS2]: xess2,
+        [EFunction.XESS2_FG]: xess2Fg,
+        [EFunction.XESS2_QUALITY]: xess2Quality,
+        [EFunction.FSR3]: fsr3,
+        [EFunction.FSR3_FG]: fsr3Fg,
+        [EFunction.FSR3_QUALITY]: fsr3Quality,
+        [EFunction.METALFX]: metalFxEnable,
+        [EFunction.IRX]: irx,
+        [EFunction.BLOOM]: bloom,
+        [EFunction.VOLUMEFOG]: volumeFog,
+        [EFunction.VOLUMELIGHT]: volumeLight,
+        [EFunction.MOTIONBLUR]: motionBlur,
+        [EFunction.PCVSYNC]: pcvSync,
+        [EFunction.MOBILERESOLUTION]: mobileResolution,
+        [EFunction.SUPERRESOLUTION]: superResolution,
+        [EFunction.TEXTLANGUAGE]: textLanguage,
+        [EFunction.VOICELANGUAGE]: voiceLanguage,
+        [EFunction.VOICEPACKMANAGER]: voicePackManager,
+        [EFunction.VOICEROLECUSTOM]: voiceRoleCustomManager,
+        [EFunction.ADVICESETTING]: adviceSetting,
+        [EFunction.GENDERSETTING]: genderSetting,
+        [EFunction.HorizontalViewSensitivity]: horizontalViewSensitivity,
+        [EFunction.VerticalViewSensitivity]: verticalViewSensitivity,
+        [EFunction.AimHorizontalViewSensitivity]: aimHorizontalViewSensitivity,
+        [EFunction.AimVerticalViewSensitivity]: aimVerticalViewSensitivity,
+        [EFunction.CameraShakeStrength]: cameraShakeStrength,
+        [EFunction.MobileHorizontalViewSensitivity]: mobileHorizontalViewSensitivity,
+        [EFunction.MobileVerticalViewSensitivity]: mobileVerticalViewSensitivity,
+        [EFunction.MobileAimHorizontalViewSensitivity]: mobileAimHorizontalViewSensitivity,
+        [EFunction.MobileAimVerticalViewSensitivity]: mobileAimVerticalViewSensitivity,
+        [EFunction.CommonSpringArmLength]: commonSpringArmLength,
+        [EFunction.FightSpringArmLength]: fightSpringArmLength,
+        [EFunction.ResetFocusEnable]: resetFocusEnable,
+        [EFunction.IsSidestepCameraEnable]: isSidestepCameraEnable,
+        [EFunction.IsSoftLockCameraEnable]: isSoftLockCameraEnable,
+        [EFunction.JoystickShakeStrength]: joystickShakeStrength,
+        [EFunction.JoystickShakeType]: joystickShakeType,
+        [EFunction.WalkOrRunRate]: walkOrRunRate,
+        [EFunction.JoystickMode]: joystickMode,
+        [EFunction.MobileButtonCustom]: mobileButtonCustom,
+        [EFunction.SkillButtonMode]: skillButtonMode,
+        [EFunction.CdKey]: cdKey,
+        [EFunction.PushMode]: pushMode,
+        [EFunction.AimAssist]: aimAssist,
+        [EFunction.KeyboardLockEnemyMode]: keyboardLockEnemyMode,
+        [EFunction.HorizontalViewRevert]: horizontalViewRevert,
+        [EFunction.VerticalViewRevert]: verticalViewRevert,
+        [EFunction.SkillLockEnemyMode]: skillLockEnemyMode,
+        [EFunction.GamepadLockEnemyMode]: gamepadLockEnemyMode,
+        [EFunction.EnemyHitDisplayMode]: enemyHitDisplayMode,
+        [EFunction.MobileGamepadMode]: mobileGamepadMode,
+        [EFunction.AutoAdjustImageQuality]: autoAdjustImageQuality,
+        [EFunction.ShowDamage]: showDamage,
+        [EFunction.DynamicBones]: dynamicBones,
+        [EFunction.UIPureMode]: uiPureMode,
+        [EFunction.FlyControlMode]: flyControlMode,
+        [EFunction.DOLBYATOMS]: dolbyAtmos,
+        [EFunction.FlowAdaptation]: flowAdaptation,
+        [EFunction.RayTracing]: rayTracing,
+        [EFunction.RayTracedReflection]: rayTracedReflection,
+        [EFunction.RayTracedGI]: rayTracedGI,
+        [EFunction.RayTracedShadow]: rayTracedShadow,
+        [EFunction.TeammateFx]: teammateFx,
+        [EFunction.Saturation]: saturation,
+        [EFunction.Contrast]: contrast,
+        [EFunction.Filter]: filter,
+        [EFunction.SkinDamageMode]: skinDamageMode,
+        [EFunction.PlayStationOnly]: playStationOnly,
+        [EFunction.XboxOnly]: xboxOnly,
+        [EFunction.AdrenoFME]: adrenoFME,
+        [EFunction.UserCenterDomestic]: userCenterDomestic,
+        [EFunction.UserCenterOverseas]: userCenterOverseas,
+        [EFunction.PrivacyPolicyDomestic]: privacyPolicyDomestic,
+        [EFunction.PrivacyPolicyOverSeas]: privacyPolicyOverSeas,
+        [EFunction.TermsOfUseDomestic]: termsOfUseDomestic,
+        [EFunction.TermsOfUseOverSeas]: termsOfUseOverSeas,
+        [EFunction.ChildrenPrivacy]: childrenPrivacy,
+        [EFunction.ThirdPartyInfo]: thirdPartyInfo,
+        [EFunction.PrivacyPolicySetting]: privacyPolicySetting,
+        [EFunction.License]: license,
+        [EFunction.LogUpload]: logUpload,
+        [EFunction.BasicGraphicSetting]: basicGraphicSetting,
+        [EFunction.AutoRun]: autoRun,
+        [EFunction.Vulkan]: vulkan,
+        [EFunction.ResDownLoad]: resDownLoad,
+        [EFunction.ResClear]: resClear,
+        [EFunction.AutoSprint]: autoSprint,
+        [EFunction.ShowOtherName]: showOtherName,
+        [EFunction.SubTitleOption]: subTitleOption,
+        [EFunction.WaterInteract]: waterInteract,
+        [EFunction.VegetationDither]: vegetationDither,
+        [EFunction.VegetationDensity]: vegetationDensity,
+        [EFunction.ImageDisplayMode]: imageDisplayMode,
+        [EFunction.EyeProtection]: eyeProtection,
+        [EFunction.EyeProtectionMode]: eyeProtectionMode,
+        [EFunction.EyeProtectionTemp]: eyeProtectionTemp,
+        [EFunction.EyeProtectionStrength]: eyeProtectionStrength,
+        [EFunction.EyeProtectionBrightness]: eyeProtectionBrightness,
+        [EFunction.EyeProtectionTexture]: eyeProtectionTexture,
+        [EFunction.VersionCheck]: versionCheck,
+        [EFunction.AutoExposure]: autoExposure,
+        [EFunction.AdjustiveGamePadTrigger]: adjustiveGamePadTrigger,
+        [EFunction.GamepadLeftStickDeadZone]: gamepadLeftStickDeadZone,
+        [EFunction.GamepadRightStickDeadZone]: gamepadRightStickDeadZone,
+        [EFunction.GamepadLeftTriggerDeadZone]: gamepadLeftTriggerDeadZone,
+        [EFunction.GamepadRightTriggerDeadZone]: gamepadRightTriggerDeadZone,
+        [EFunction.MotorAutoLongPressSpeedUp]: motorAccleratePressType,
+        [EFunction.MotorAutoAcceleratorSettingEnable]: motorAutoAcceleratorSettingEnable,
+        [EFunction.MotorDriftAcceleratorSettingEnable]: motorDriftAcceleratorSettingEnable,
+        [EFunction.MotorHudVisible]: motorHudVisible,
+        [EFunction.MotorIsDynamicJoystick]: motorTouchFixedPosition,
+        [EFunction.MotorMobileButtonCustom]: motorMobileButtonCustom,
+        [EFunction.MotorMobileButtonLayout]: motorMobileButtonLayout,
+        [EFunction.DeviceInfo]: deviceInfo,
+        [EFunction.UiBrightness]: uiBrightness,
+        [EFunction.PeakBrightness]: peakBrightness,
+        [EFunction.LOADINGRANGESCALELEVEL]: loadingRangeScaleLevel,
+        [EFunction.MotorFlyControlMode]: motorFlyControlMode,
+        [EFunction.AnisoLevel]: anisoLevel
+    }, exports.WINDOWS_RESOLUTION_INDEX = 2, exports.NPC_DENSITY_THRESHOLD = 1, exports.NPC_DENSITY_PC_THRESHOLD = 1,
+    exports.HEAVY_SCENEVULUME_INDEX_START = 30, exports.HEAVY_SCENEVULUME_INDEX_END = 39, exports
+    .MAIN_TYPE_OF_KEY_SETTING = 3, exports.gameSettingsInitSourceTypePriority = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+        13, 12
+    ];
 //# sourceMappingURL=GameSettingsDefine.js.map

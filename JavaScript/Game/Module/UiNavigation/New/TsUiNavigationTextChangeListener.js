@@ -12,7 +12,8 @@ class TsUiNavigationTextChangeListener extends UE.UINavigationTextChangeListener
         this.Listener = void 0, this.Text = void 0
     }
     AwakeBP() {
-        GlobalData_1.GlobalData.GameInstance && (this.Listener = this.GetOwner().GetComponentByClass(UE.TsUiNavigationBehaviorListener_C.StaticClass()))
+        GlobalData_1.GlobalData.GameInstance && (this.Listener = this.GetOwner()
+            .GetComponentByClass(UE.TsUiNavigationBehaviorListener_C.StaticClass()))
     }
     StartBP() {
         GlobalData_1.GlobalData.GameInstance && this.NotifyDefaultText()
@@ -21,8 +22,10 @@ class TsUiNavigationTextChangeListener extends UE.UINavigationTextChangeListener
         GlobalData_1.GlobalData.GameInstance && this.Listener && this.Listener.NotifyTextChangeByComponent(t)
     }
     NotifyDefaultText() {
-        this.Listener && this.TextActor && (this.Text = this.TextActor.GetComponentByClass(UE.UIText.StaticClass()), this.Text) && this.Listener.NotifyTextChangeByComponent(this.Text.GetText())
+        this.Listener && this.TextActor && (this.Text = this.TextActor.GetComponentByClass(UE.UIText
+            .StaticClass()), this.Text) && this.Listener.NotifyTextChangeByComponent(this.Text.GetText())
     }
 }
-exports.TsUiNavigationTextChangeListener = TsUiNavigationTextChangeListener, exports.default = TsUiNavigationTextChangeListener;
+exports.TsUiNavigationTextChangeListener = TsUiNavigationTextChangeListener, exports.default =
+    TsUiNavigationTextChangeListener;
 //# sourceMappingURL=TsUiNavigationTextChangeListener.js.map

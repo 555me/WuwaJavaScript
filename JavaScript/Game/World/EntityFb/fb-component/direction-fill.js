@@ -11,10 +11,12 @@ class DirectionFill {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsDirectionFill(i, t) {
-        return (t || new DirectionFill).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new DirectionFill)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsDirectionFill(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DirectionFill).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DirectionFill)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -58,7 +60,9 @@ class DirectionFill {
         return i.endObject()
     }
     static createDirectionFill(i, t, r, s, e, l) {
-        return DirectionFill.startDirectionFill(i), DirectionFill.addType(i, t), DirectionFill.addW(i, r), DirectionFill.addS(i, s), DirectionFill.addA(i, e), DirectionFill.addD(i, l), DirectionFill.endDirectionFill(i)
+        return DirectionFill.startDirectionFill(i), DirectionFill.addType(i, t), DirectionFill.addW(i, r),
+            DirectionFill.addS(i, s), DirectionFill.addA(i, e), DirectionFill.addD(i, l), DirectionFill
+            .endDirectionFill(i)
     }
 }
 exports.DirectionFill = DirectionFill;

@@ -11,7 +11,8 @@ class EditFormationTabItem extends CommonTabItemBase_1.CommonTabItemBase {
             1 === t && this.SelectedCallBack(this.GridIndex)
         }, this.RefreshTransition = () => {
             var t = this.GetUiExtendToggleSpriteTransition(3);
-            t && t.SetAllStateSprite(this.GetSprite(0).GetSprite())
+            t && t.SetAllStateSprite(this.GetSprite(0)
+                .GetSprite())
         }
     }
     OnRegisterComponent() {
@@ -26,13 +27,16 @@ class EditFormationTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetExtendToggle(1).SetToggleState(0), this.GetItem(2).SetUIActive(!1)
+        super.OnStart(), this.GetExtendToggle(1)
+            .SetToggleState(0), this.GetItem(2)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.UnBindRedDot()
     }
     ShowTeamBattleTips() {
-        this.GetItem(4).SetUIActive(!0)
+        this.GetItem(4)
+            .SetUIActive(!0)
     }
     OnRefresh(t, e, s) {
         this.UpdateTabIcon(t.Data?.GetIcon())
@@ -41,7 +45,8 @@ class EditFormationTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         this.SetSpriteByPath(t, this.GetSprite(0), !1, void 0, this.RefreshTransition)
     }
     OnSetToggleState(t, e) {
-        this.GetExtendToggle(1).SetToggleState(t, e)
+        this.GetExtendToggle(1)
+            .SetToggleState(t, e)
     }
     GetTabToggle() {
         return this.GetExtendToggle(1)

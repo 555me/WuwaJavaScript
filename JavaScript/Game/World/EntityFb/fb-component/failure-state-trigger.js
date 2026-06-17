@@ -12,10 +12,12 @@ class FailureStateTrigger {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFailureStateTrigger(t, i) {
-        return (i || new FailureStateTrigger).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FailureStateTrigger)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFailureStateTrigger(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FailureStateTrigger).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FailureStateTrigger)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     failureConditionsType(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,9 @@ class FailureStateTrigger {
     }
     failureConditionsTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     failureConditions(t, i) {
         var r = this.bb.__offset(this.bb_pos, 6);
@@ -39,7 +43,8 @@ class FailureStateTrigger {
     }
     failureOperations(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new operations_after_entity_group_failure_js_1.OperationsAfterEntityGroupFailure).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new operations_after_entity_group_failure_js_1.OperationsAfterEntityGroupFailure)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startFailureStateTrigger(t) {
         t.startObject(3)

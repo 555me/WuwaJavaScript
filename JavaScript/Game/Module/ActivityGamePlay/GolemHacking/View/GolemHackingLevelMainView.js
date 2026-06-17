@@ -18,17 +18,19 @@ const UE = require("ue"),
     GolemHackingLevelGroupTab_1 = require("./Item/GolemHackingLevelGroupTab");
 class GolemHackingLevelMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.CaptionItem = void 0, this.LevelLayout = void 0, this.ActivityData = void 0, this.CurSelected = -1, this.HasFirstInit = !1, this.J2i = () => {
-            this.CloseMe()
-        }, this.oft = (e, i) => {
-            var [t] = this.ActivityData.GetGroupState(e.Group);
-            0 === t ? this.ActivityData.GetGroupLockTips(e.Group) : (this.CurSelected = i, UiManager_1.UiManager.OpenView("GolemHackingLevelDetailView", e))
-        }, this.QPp = () => {
-            var e = new GolemHackingLevelGroupTab_1.GolemHackingLevelGroupTab;
-            return e.OnClickedCallback = this.oft, e
-        }, this.g3e = e => {
-            ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CloseActivityView(e)
-        }
+        super(...arguments), this.CaptionItem = void 0, this.LevelLayout = void 0, this.ActivityData = void 0,
+            this.CurSelected = -1, this.HasFirstInit = !1, this.J2i = () => {
+                this.CloseMe()
+            }, this.oft = (e, i) => {
+                var [t] = this.ActivityData.GetGroupState(e.Group);
+                0 === t ? this.ActivityData.GetGroupLockTips(e.Group) : (this.CurSelected = i, UiManager_1
+                    .UiManager.OpenView("GolemHackingLevelDetailView", e))
+            }, this.QPp = () => {
+                var e = new GolemHackingLevelGroupTab_1.GolemHackingLevelGroupTab;
+                return e.OnClickedCallback = this.oft, e
+            }, this.g3e = e => {
+                ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CloseActivityView(e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -46,9 +48,13 @@ class GolemHackingLevelMainView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e)
     }
     OnStart() {
-        this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(this.J2i), this.CaptionItem.SetHelpCallBack(() => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(GolemHackingGameDefine_1.GOLEM_HACKING_HELP_ID)
-        }), this.LevelLayout = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.QPp), this.ActivityData = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData(), this.RefreshCurSelected()
+        this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem
+            .SetCloseCallBack(this.J2i), this.CaptionItem.SetHelpCallBack(() => {
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(GolemHackingGameDefine_1
+                    .GOLEM_HACKING_HELP_ID)
+            }), this.LevelLayout = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(3), this.QPp), this.ActivityData = ActivityControllerHolder_1
+            .ActivityControllerHolder.GolemHackingController.GetActivityData(), this.RefreshCurSelected()
     }
     RefreshCurSelected() {
         var i = this.ActivityData.GetLevelGroupList();
@@ -62,26 +68,38 @@ class GolemHackingLevelMainView extends UiTickViewBase_1.UiTickViewBase {
         } - 1 === this.CurSelected && (this.CurSelected = i.length - 1)
     }
     OnBeforeShow() {
-        var [e, i] = this.ActivityData.GetGroupProgressState(), e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "IntrusionProtocolActivity_Progress", e, i), this.LevelLayout.GetScrollItemList().length), i = this.ActivityData.GetLevelGroupList();
-        e !== i.length && 0 < e && (this.CurSelected = i.length - 1, this.HasFirstInit = !1), this.LevelLayout.RefreshByData(i, () => {
-            var e = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CacheRewardFocus;
-            this.HasFirstInit && !e || (e && (this.RefreshCurSelected(), ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CacheRewardFocus = !1), TimerSystem_1.TimerSystem.Next(() => {
-                this.OnLateUpdate()
-            }))
-        }, !0)
+        var [e, i] = this.ActivityData.GetGroupProgressState(), e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(2), "IntrusionProtocolActivity_Progress", e, i), this.LevelLayout
+            .GetScrollItemList()
+            .length), i = this.ActivityData.GetLevelGroupList();
+        e !== i.length && 0 < e && (this.CurSelected = i.length - 1, this.HasFirstInit = !1), this.LevelLayout
+            .RefreshByData(i, () => {
+                var e = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController
+                    .CacheRewardFocus;
+                this.HasFirstInit && !e || (e && (this.RefreshCurSelected(), ActivityControllerHolder_1
+                        .ActivityControllerHolder.GolemHackingController.CacheRewardFocus = !1),
+                    TimerSystem_1.TimerSystem.Next(() => {
+                        this.OnLateUpdate()
+                    }))
+            }, !0)
     }
     OnTick(e) {
         for (const i of this.LevelLayout.GetScrollItemList()) i.OnTick()
     }
     OnLateUpdate() {
-        this.GetScrollViewWithScrollbar(3).OnLateUpdate.Bind(() => {
-            this.HasFirstInit = !0, TimerSystem_1.TimerSystem.Next(() => {
-                var e = this.ActivityData.GetLevelGroupList(),
-                    e = this.CurSelected + 2 < e.length ? this.CurSelected + 2 : e.length - 1,
-                    e = this.LevelLayout.GetItemByIndex(e);
-                e && (this.LevelLayout.ScrollTo(e, !0), Info_1.Info.IsInGamepad()) && (e = this.LevelLayout.GetItemByIndex(this.CurSelected), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForViewByRootItem(e, "Group1", !0))
-            }), this.GetScrollViewWithScrollbar(3).OnLateUpdate.Unbind()
-        })
+        this.GetScrollViewWithScrollbar(3)
+            .OnLateUpdate.Bind(() => {
+                this.HasFirstInit = !0, TimerSystem_1.TimerSystem.Next(() => {
+                        var e = this.ActivityData.GetLevelGroupList(),
+                            e = this.CurSelected + 2 < e.length ? this.CurSelected + 2 : e.length - 1,
+                            e = this.LevelLayout.GetItemByIndex(e);
+                        e && (this.LevelLayout.ScrollTo(e, !0), Info_1.Info.IsInGamepad()) && (e = this
+                            .LevelLayout.GetItemByIndex(this.CurSelected), ControllerHolder_1
+                            .ControllerHolder.UiNavigationNewController
+                            .SetNavigationFocusForViewByRootItem(e, "Group1", !0))
+                    }), this.GetScrollViewWithScrollbar(3)
+                    .OnLateUpdate.Unbind()
+            })
     }
 }
 exports.GolemHackingLevelMainView = GolemHackingLevelMainView;

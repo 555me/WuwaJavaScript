@@ -2,9 +2,11 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ActivityTimePointRewardConfig = void 0;
-const TimePointRewardActivityByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/TimePointRewardActivityByActivityId"),
+const TimePointRewardActivityByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/TimePointRewardActivityByActivityId"),
     TimePointRewardActivityById_1 = require("../../../../../Core/Define/ConfigQuery/TimePointRewardActivityById"),
-    TimePointRewardConfigByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/TimePointRewardConfigByActivityId"),
+    TimePointRewardConfigByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/TimePointRewardConfigByActivityId"),
     ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class ActivityTimePointRewardConfig extends ConfigBase_1.ConfigBase {
     GetTimePointRewardById(i) {

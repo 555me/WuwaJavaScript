@@ -11,10 +11,12 @@ class ChangeActorMPC {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeActorMPC(t, e) {
-        return (e || new ChangeActorMPC).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeActorMPC)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeActorMPC(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeActorMPC).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeActorMPC)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ChangeActorMPC {
         return t.endObject()
     }
     static createChangeActorMPC(t, e, r) {
-        return ChangeActorMPC.startChangeActorMPC(t), ChangeActorMPC.addType(t, e), ChangeActorMPC.addMpcData(t, r), ChangeActorMPC.endChangeActorMPC(t)
+        return ChangeActorMPC.startChangeActorMPC(t), ChangeActorMPC.addType(t, e), ChangeActorMPC.addMpcData(t, r),
+            ChangeActorMPC.endChangeActorMPC(t)
     }
 }
 exports.ChangeActorMPC = ChangeActorMPC;

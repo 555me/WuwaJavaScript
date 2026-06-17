@@ -12,7 +12,8 @@ class ActivityLinkageTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.pua = void 0, this.OnToggleCallBack = void 0, this.RefreshRedDot = () => {
             var e = !this.pua?.IsReceive;
-            this.GetItem(3)?.SetUIActive(e)
+            this.GetItem(3)
+                ?.SetUIActive(e)
         }, this.kqe = () => {
             this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.pua)
         }
@@ -33,17 +34,20 @@ class ActivityLinkageTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         this.pua = e;
         e = ActivityLinkageById_1.configActivityLinkageById.GetConfig(e.TabId);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TabName), this.SetTextureByPath(e.SmallImage, this.GetTexture(1)), this.RefreshRedDot())
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TabName), this.SetTextureByPath(e
+            .SmallImage, this.GetTexture(1)), this.RefreshRedDot())
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.RefreshRedDot)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this
+            .RefreshRedDot)
     }
     SetToggleCallBack(e) {
         this.OnToggleCallBack = e
     }
     SetToggleState(e) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(e)
+        this.GetExtendToggle(0)
+            .SetToggleState(e)
     }
     OnSelected(e) {
         this.SetToggleState(!0)

@@ -11,10 +11,12 @@ class RemoveTrialCharacter {
         return this.bb_pos = r, this.bb = t, this
     }
     static getRootAsRemoveTrialCharacter(r, t) {
-        return (t || new RemoveTrialCharacter).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new RemoveTrialCharacter)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsRemoveTrialCharacter(r, t) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RemoveTrialCharacter).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RemoveTrialCharacter)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     characterId() {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class RemoveTrialCharacter {
     }
     characterGroupArray() {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + r), this.bb.__vector_len(this.bb_pos + r)) : void 0
+        return r ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + r), this.bb.__vector_len(this.bb_pos + r)) : void 0
     }
     static startRemoveTrialCharacter(r) {
         r.startObject(2)
@@ -53,7 +57,8 @@ class RemoveTrialCharacter {
         return r.endObject()
     }
     static createRemoveTrialCharacter(r, t, e) {
-        return RemoveTrialCharacter.startRemoveTrialCharacter(r), RemoveTrialCharacter.addCharacterId(r, t), RemoveTrialCharacter.addCharacterGroup(r, e), RemoveTrialCharacter.endRemoveTrialCharacter(r)
+        return RemoveTrialCharacter.startRemoveTrialCharacter(r), RemoveTrialCharacter.addCharacterId(r, t),
+            RemoveTrialCharacter.addCharacterGroup(r, e), RemoveTrialCharacter.endRemoveTrialCharacter(r)
     }
 }
 exports.RemoveTrialCharacter = RemoveTrialCharacter;

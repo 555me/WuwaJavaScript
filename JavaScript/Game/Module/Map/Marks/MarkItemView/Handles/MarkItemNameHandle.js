@@ -9,12 +9,15 @@ class MarkItemNameHandle extends MarkItemComponentHandle_1.MarkItemComponentHand
         super(...arguments), this.pDe = void 0
     }
     async LoadComponentAsync() {
-        return void 0 === this.ComponentInternal && (this.ComponentInternal = new MarkNameComponent_1.MarkNameComponent, await this.ComponentInternal.CreateByPoolResourceIdAsync("UiItem_MarkMapName_Prefab", this.Context.MarkComponentContainer)), this.ComponentInternal
+        return void 0 === this.ComponentInternal && (this.ComponentInternal = new MarkNameComponent_1
+            .MarkNameComponent, await this.ComponentInternal.CreateByPoolResourceIdAsync(
+                "UiItem_MarkMapName_Prefab", this.Context.MarkComponentContainer)), this.ComponentInternal
     }
     GetOrCreateComponent() {
-        return void 0 === this.ComponentInternal && this.LoadComponentAsync().then(() => {
-            this.ApplyModified()
-        }), this.ComponentInternal
+        return void 0 === this.ComponentInternal && this.LoadComponentAsync()
+            .then(() => {
+                this.ApplyModified()
+            }), this.ComponentInternal
     }
     SetName(e) {
         this.pDe = e
@@ -24,7 +27,9 @@ class MarkItemNameHandle extends MarkItemComponentHandle_1.MarkItemComponentHand
     }
     OnApplyModified() {
         var e, t, n = this.Context.MarkItemEntity.ViewLifeCircle;
-        n.IsChildViewStateDirty(3) && (e = this.GetOrCreateComponent(), this.IsComponentValid(e)) && (t = n.IsChildViewVisible(3), n.SetChildViewVisibleClean(3), void 0 !== this.pDe && e.SetNameParam(this.pDe), e.SetActive(t))
+        n.IsChildViewStateDirty(3) && (e = this.GetOrCreateComponent(), this.IsComponentValid(e)) && (t = n
+            .IsChildViewVisible(3), n.SetChildViewVisibleClean(3), void 0 !== this.pDe && e.SetNameParam(
+                this.pDe), e.SetActive(t))
     }
 }
 exports.MarkItemNameHandle = MarkItemNameHandle;

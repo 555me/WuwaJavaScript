@@ -11,10 +11,12 @@ class CustomAlertValue {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCustomAlertValue(t, e) {
-        return (e || new CustomAlertValue).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CustomAlertValue)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCustomAlertValue(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CustomAlertValue).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CustomAlertValue)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CustomAlertValue {
         return t.endObject()
     }
     static createCustomAlertValue(t, e, s) {
-        return CustomAlertValue.startCustomAlertValue(t), CustomAlertValue.addType(t, e), CustomAlertValue.addCustomValue(t, s), CustomAlertValue.endCustomAlertValue(t)
+        return CustomAlertValue.startCustomAlertValue(t), CustomAlertValue.addType(t, e), CustomAlertValue
+            .addCustomValue(t, s), CustomAlertValue.endCustomAlertValue(t)
     }
 }
 exports.CustomAlertValue = CustomAlertValue;

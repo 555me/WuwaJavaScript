@@ -15,10 +15,14 @@ class PinballItemGridComponentBase extends UiPanelBase_1.UiPanelBase {
         return this.OnGetResourceId() ?? ""
     }
     OnRefresh() {
-        Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "没有实现 OnRefresh", ["ComponentName", this.constructor.name])
+        Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "没有实现 OnRefresh", ["ComponentName", this
+            .constructor.name
+        ])
     }
     OnGetResourceId() {
-        Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "没有实现 GetResourceId", ["ComponentName", this.constructor.name])
+        Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "没有实现 GetResourceId", ["ComponentName",
+            this.constructor.name
+        ])
     }
     SetActive(e) {
         this.SetUiActive(e), this.OnComponentVisibleChanged?.(this, e)

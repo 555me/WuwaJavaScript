@@ -15,7 +15,9 @@ const UE = require("ue"),
 class AdviceExpressionView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lHe = void 0, this._He = void 0, this.L3e = () => {
-            ModelManager_1.ModelManager.AdviceModel.CurrentExpressionId = ModelManager_1.ModelManager.AdviceModel.PreSelectExpressionId, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectAdviceExpression), this.CloseMe()
+            ModelManager_1.ModelManager.AdviceModel.CurrentExpressionId = ModelManager_1.ModelManager
+                .AdviceModel.PreSelectExpressionId, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .OnSelectAdviceExpression), this.CloseMe()
         }, this.uHe = () => {
             this.CloseMe()
         }, this.cHe = () => {
@@ -40,8 +42,13 @@ class AdviceExpressionView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        var e = this.GetItem(1).GetOwner(),
-            i = (this.lHe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), e, this.cHe), this._He = new TabComponent_1.TabComponent(this.GetHorizontalLayout(2).GetRootComponent(), this.fqe, this.pqe, this.GetItem(3)), ModelManager_1.ModelManager.AdviceModel.PreSelectExpressionId = ModelManager_1.ModelManager.AdviceModel.CurrentExpressionId, ConfigManager_1.ConfigManager.ChatConfig.GetAllExpressionGroupConfig()),
+        var e = this.GetItem(1)
+            .GetOwner(),
+            i = (this.lHe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), e, this
+                .cHe), this._He = new TabComponent_1.TabComponent(this.GetHorizontalLayout(2)
+                    .GetRootComponent(), this.fqe, this.pqe, this.GetItem(3)), ModelManager_1.ModelManager
+                .AdviceModel.PreSelectExpressionId = ModelManager_1.ModelManager.AdviceModel
+                .CurrentExpressionId, ConfigManager_1.ConfigManager.ChatConfig.GetAllExpressionGroupConfig()),
             e = i.length,
             t = (await this._He.RefreshTabItemByLengthAsync(e), this.dHe());
         let r = 0;

@@ -12,9 +12,11 @@ const puerts_1 = require("puerts"),
     TWEENTIME = 1.2;
 class DropCatchGameplayFloatEffView extends DropCatchGameplayPoolPanelBase_1.DropCatchGameplayPoolPanelBase {
     constructor() {
-        super(...arguments), this.TCa = void 0, this.JKg = void 0, this.zKg = Vector2D_1.Vector2D.Create(), this.ZKg = Vector2D_1.Vector2D.Create(), this.eQg = t => {
-            this.GetRootItem().SetAnchorOffset(t)
-        }
+        super(...arguments), this.TCa = void 0, this.JKg = void 0, this.zKg = Vector2D_1.Vector2D.Create(), this
+            .ZKg = Vector2D_1.Vector2D.Create(), this.eQg = t => {
+                this.GetRootItem()
+                    .SetAnchorOffset(t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,21 +33,35 @@ class DropCatchGameplayFloatEffView extends DropCatchGameplayPoolPanelBase_1.Dro
     }
     OnBeforeShow() {
         var t = this.OpenParam;
-        this.InitPos(t.Pos), StringUtils_1.StringUtils.IsEmpty(t.Icon) ? this.GetItem(2)?.SetUIActive(!1) : (this.GetItem(2)?.SetUIActive(!0), this.TrySetSpriteByPath(t.Icon, this.GetSprite(0), !0)), void 0 !== t.Score ? ((t.IsOrangeScore ? (this.GetItem(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!0), this.GetArtText(5)) : (this.GetItem(3)?.SetUIActive(!0), this.GetItem(4)?.SetUIActive(!1), this.GetArtText(1)))?.SetText(t.Score.toString()), AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_buff_time")) : (this.GetItem(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1))
+        this.InitPos(t.Pos), StringUtils_1.StringUtils.IsEmpty(t.Icon) ? this.GetItem(2)
+            ?.SetUIActive(!1) : (this.GetItem(2)
+                ?.SetUIActive(!0), this.TrySetSpriteByPath(t.Icon, this.GetSprite(0), !0)), void 0 !== t.Score ?
+            ((t.IsOrangeScore ? (this.GetItem(3)
+                    ?.SetUIActive(!1), this.GetItem(4)
+                    ?.SetUIActive(!0), this.GetArtText(5)) : (this.GetItem(3)
+                    ?.SetUIActive(!0), this.GetItem(4)
+                    ?.SetUIActive(!1), this.GetArtText(1)))
+                ?.SetText(t.Score.toString()), AudioSystem_1.AudioSystem.PostEvent(
+                    "play_ui_goldcatch_efx_buff_time")) : (this.GetItem(3)
+                ?.SetUIActive(!1), this.GetItem(4)
+                ?.SetUIActive(!1))
     }
     InitPos(t) {
-        this.zKg.Set(t.X, t.Y), this.ZKg.Set(t.X, t.Y + 100), this.GetRootItem().SetAnchorOffset(t.ToUeVector2D(!0))
+        this.zKg.Set(t.X, t.Y), this.ZKg.Set(t.X, t.Y + 100), this.GetRootItem()
+            .SetAnchorOffset(t.ToUeVector2D(!0))
     }
     OnAfterShow() {
         this.tQg(this.zKg, this.ZKg, TWEENTIME, 5), this.iQg()
     }
     tQg(t, i, e, s) {
-        this.xCa(), this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this.JKg, t.ToUeVector2D(), i.ToUeVector2D(), e, 0, s), this.TCa.OnCompleteCallBack.Bind(() => {
+        this.xCa(), this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this.JKg, t
+            .ToUeVector2D(), i.ToUeVector2D(), e, 0, s), this.TCa.OnCompleteCallBack.Bind(() => {
             this.OnRecycle?.(this)
         })
     }
     iQg() {
-        this.GetRootItem().PlayUIItemAlphaTween(1, 0, TWEENTIME)
+        this.GetRootItem()
+            .PlayUIItemAlphaTween(1, 0, TWEENTIME)
     }
     xCa() {
         this.TCa && (this.TCa.Kill(), this.TCa = void 0)

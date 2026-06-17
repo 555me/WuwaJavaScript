@@ -7,7 +7,8 @@ const UE = require("ue"),
     UiCameraTargetTypeBase_1 = require("./UiCameraTargetTypeBase");
 class UiCameraTargetTypeUiSceneActor extends UiCameraTargetTypeBase_1.UiCameraTargetTypeBase {
     GetTargetActor(e) {
-        return UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(e.TargetActorTag), 1)
+        return UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(e
+            .TargetActorTag), 1)
     }
     GetTargetBodyKey() {}
     GetTargetSkeletalMesh() {}

@@ -11,10 +11,12 @@ class TalkOptionQteFailedDelayExec {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsTalkOptionQteFailedDelayExec(e, t) {
-        return (t || new TalkOptionQteFailedDelayExec).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new TalkOptionQteFailedDelayExec)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsTalkOptionQteFailedDelayExec(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TalkOptionQteFailedDelayExec).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TalkOptionQteFailedDelayExec)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class TalkOptionQteFailedDelayExec {
         return e.endObject()
     }
     static createTalkOptionQteFailedDelayExec(e, t) {
-        return TalkOptionQteFailedDelayExec.startTalkOptionQteFailedDelayExec(e), TalkOptionQteFailedDelayExec.addType(e, t), TalkOptionQteFailedDelayExec.endTalkOptionQteFailedDelayExec(e)
+        return TalkOptionQteFailedDelayExec.startTalkOptionQteFailedDelayExec(e), TalkOptionQteFailedDelayExec
+            .addType(e, t), TalkOptionQteFailedDelayExec.endTalkOptionQteFailedDelayExec(e)
     }
 }
 exports.TalkOptionQteFailedDelayExec = TalkOptionQteFailedDelayExec;

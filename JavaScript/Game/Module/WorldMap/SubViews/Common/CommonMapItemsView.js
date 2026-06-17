@@ -11,15 +11,18 @@ const UE = require("ue"),
     WorldMapDefine_1 = require("../../WorldMapDefine");
 class CommonMapItemsView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.b3o = void 0, this.q3o = void 0, this.NI0 = void 0, this.VI0 = void 0, this.P4o = () => {
-            AudioSystem_1.AudioSystem.PostEvent("play_ui_com_slider_tick"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapZoomBtnInput, -WorldMapDefine_1.SCALE_STEP, 1)
-        }, this.w4o = () => {
-            AudioSystem_1.AudioSystem.PostEvent("play_ui_com_slider_tick"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapZoomBtnInput, WorldMapDefine_1.SCALE_STEP, 1)
-        }, this.HI0 = () => {
-            this.NI0?.()
-        }, this.jI0 = () => {
-            this.VI0?.()
-        }
+        super(...arguments), this.b3o = void 0, this.q3o = void 0, this.NI0 = void 0, this.VI0 = void 0, this
+            .P4o = () => {
+                AudioSystem_1.AudioSystem.PostEvent("play_ui_com_slider_tick"), EventSystem_1.EventSystem.Emit(
+                    EventDefine_1.EEventName.WorldMapZoomBtnInput, -WorldMapDefine_1.SCALE_STEP, 1)
+            }, this.w4o = () => {
+                AudioSystem_1.AudioSystem.PostEvent("play_ui_com_slider_tick"), EventSystem_1.EventSystem.Emit(
+                    EventDefine_1.EEventName.WorldMapZoomBtnInput, WorldMapDefine_1.SCALE_STEP, 1)
+            }, this.HI0 = () => {
+                this.NI0?.()
+            }, this.jI0 = () => {
+                this.VI0?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,7 +37,8 @@ class CommonMapItemsView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.zsf(), this.SetMapChangeButtonActive(!1), this.SetSwitchButtonActive(!1), this.SetScaleSliderActive(!1)
+        this.zsf(), this.SetMapChangeButtonActive(!1), this.SetSwitchButtonActive(!1), this
+            .SetScaleSliderActive(!1)
     }
     zsf() {
         var t = this.GetButton(0),
@@ -45,13 +49,18 @@ class CommonMapItemsView extends UiPanelBase_1.UiPanelBase {
         return this.GetSlider(2)
     }
     SetMapChangeButtonActive(t) {
-        this.GetButton(3)?.RootUIComp.SetUIActive(t)
+        this.GetButton(3)
+            ?.RootUIComp.SetUIActive(t)
     }
     SetSwitchButtonActive(t) {
-        this.GetButton(4)?.RootUIComp.SetUIActive(t)
+        this.GetButton(4)
+            ?.RootUIComp.SetUIActive(t)
     }
     SetScaleSliderActive(t) {
-        this.GetSlider(2)?.RootUIComp.SetUIActive(t), this.GetButton(0)?.RootUIComp.SetUIActive(t), this.GetButton(1)?.RootUIComp.SetUIActive(t)
+        this.GetSlider(2)
+            ?.RootUIComp.SetUIActive(t), this.GetButton(0)
+            ?.RootUIComp.SetUIActive(t), this.GetButton(1)
+            ?.RootUIComp.SetUIActive(t)
     }
     SetBtnMapChangeFunction(t) {
         this.NI0 = t

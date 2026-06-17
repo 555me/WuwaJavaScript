@@ -12,10 +12,12 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 class WeaponBreachSuccessView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.StarLayout = void 0, this.SuccessStarItem = void 0, this.DOo = 0, this.vke = () => {
+        super(...arguments), this.StarLayout = void 0, this.SuccessStarItem = void 0, this.DOo = 0, this.vke =
+        () => {
             return new StarItem_1.StarItem
         }, this.qAt = () => {
-            UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(9), UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe()
+            UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(9), UiManager_1.UiManager
+                .IsViewShow(this.Info.Name) && this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -31,13 +33,17 @@ class WeaponBreachSuccessView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.DOo = this.OpenParam;
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo),
-            t = (this.StarLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.vke), e.GetWeaponConfig()),
+            t = (this.StarLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.vke), e
+                .GetWeaponConfig()),
             t = t.BreachId,
             i = e.GetBreachLevel(),
             r = i - 1,
             i = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponBreach(t, i),
             r = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponBreach(t, r),
-            r = (this.GetText(2).SetText(r.LevelLimit.toString()), this.GetText(3).SetText(i.LevelLimit.toString()), ModelManager_1.ModelManager.WeaponModel.GetWeaponBreachMaxLevel(t));
+            r = (this.GetText(2)
+                .SetText(r.LevelLimit.toString()), this.GetText(3)
+                .SetText(i.LevelLimit.toString()), ModelManager_1.ModelManager.WeaponModel
+                .GetWeaponBreachMaxLevel(t));
         await this.UpdateStar(e.GetBreachLevel(), r)
     }
     OnAfterPlayStartSequence() {
@@ -58,7 +64,8 @@ class WeaponBreachSuccessView extends UiViewBase_1.UiViewBase {
                 };
                 r[e] = a
             }
-            await this.StarLayout.RefreshByDataAsync(r), this.SuccessStarItem = this.StarLayout.GetLayoutItemByIndex(i)
+            await this.StarLayout.RefreshByDataAsync(r), this.SuccessStarItem = this.StarLayout
+                .GetLayoutItemByIndex(i)
         }
     }
 }

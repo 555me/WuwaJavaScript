@@ -48,7 +48,8 @@ class VisionLevelUpSettingPopView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var i = ModelManager_1.ModelManager.PhantomBattleModel;
-        this.c1l = i.GetVisionLevelUpMaterialPutInMode(), this.tBt = i.GetVisionLevelUpMaterialUseType(), this.JDu = i.GetVisionLevelUpIdentify(), this.Refresh()
+        this.c1l = i.GetVisionLevelUpMaterialPutInMode(), this.tBt = i.GetVisionLevelUpMaterialUseType(), this
+            .JDu = i.GetVisionLevelUpIdentify(), this.Refresh()
     }
     Refresh() {
         this.RefreshPutInModeToggle(), this.RefreshUseTypeToggle(), this.RefreshIdentifyToggle()
@@ -56,17 +57,23 @@ class VisionLevelUpSettingPopView extends UiViewBase_1.UiViewBase {
     RefreshUseTypeToggle() {
         let i = void 0,
             t = void 0;
-        t = 0 === this.tBt ? (i = 1, 0) : (i = 0, 1), this.GetExtendToggle(2)?.SetToggleState(i), this.GetExtendToggle(3)?.SetToggleState(t)
+        t = 0 === this.tBt ? (i = 1, 0) : (i = 0, 1), this.GetExtendToggle(2)
+            ?.SetToggleState(i), this.GetExtendToggle(3)
+            ?.SetToggleState(t)
     }
     RefreshPutInModeToggle() {
         let i = void 0,
             t = void 0;
-        t = 0 === this.c1l ? (i = 1, 0) : (i = 0, 1), this.GetExtendToggle(0)?.SetToggleState(i), this.GetExtendToggle(1)?.SetToggleState(t)
+        t = 0 === this.c1l ? (i = 1, 0) : (i = 0, 1), this.GetExtendToggle(0)
+            ?.SetToggleState(i), this.GetExtendToggle(1)
+            ?.SetToggleState(t)
     }
     RefreshIdentifyToggle() {
         let i = void 0,
             t = void 0;
-        t = 0 === this.JDu ? (i = 1, 0) : (i = 0, 1), this.GetExtendToggle(6)?.SetToggleState(i), this.GetExtendToggle(7)?.SetToggleState(t)
+        t = 0 === this.JDu ? (i = 1, 0) : (i = 0, 1), this.GetExtendToggle(6)
+            ?.SetToggleState(i), this.GetExtendToggle(7)
+            ?.SetToggleState(t)
     }
     SetPutInMode(i) {
         this.c1l = i, this.RefreshPutInModeToggle()
@@ -79,7 +86,8 @@ class VisionLevelUpSettingPopView extends UiViewBase_1.UiViewBase {
     }
     SaveSetting() {
         var i = ModelManager_1.ModelManager.PhantomBattleModel;
-        i.SetVisionLevelUpMaterialPutInMode(this.c1l), i.SetVisionLevelUpMaterialUseType(this.tBt), i.SetVisionLevelUpIdentify(this.JDu)
+        i.SetVisionLevelUpMaterialPutInMode(this.c1l), i.SetVisionLevelUpMaterialUseType(this.tBt), i
+            .SetVisionLevelUpIdentify(this.JDu)
     }
 }
 exports.VisionLevelUpSettingPopView = VisionLevelUpSettingPopView;

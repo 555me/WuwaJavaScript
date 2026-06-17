@@ -14,7 +14,8 @@ class GridPopupViewModelBlank extends GridPopupViewModelBase_1.GridPopupViewMode
     }
     RefreshFunctional() {
         var s = 0 === this.GameInfo.MoveState;
-        this.Button.SetUiActive(s), s && (this.Button.SetButtonTextByTextId("RogueRes_Block_Move"), this.Button.SetButtonFunction(this.Gke))
+        this.Button.SetUiActive(s), s && (this.Button.SetButtonTextByTextId("RogueRes_Block_Move"), this.Button
+            .SetButtonFunction(this.Gke))
     }
 }
 exports.GridPopupViewModelBlank = GridPopupViewModelBlank;

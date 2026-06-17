@@ -32,17 +32,20 @@ class UiFloatConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsUiFloatConfig(t, i) {
-        return (i || new UiFloatConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new UiFloatConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     viewname(t) {
         var i = this.J7.__offset(this.z7, 4),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     area(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     priority() {
         var t = this.J7.__offset(this.z7, 8);

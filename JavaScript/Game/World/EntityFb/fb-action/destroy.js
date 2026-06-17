@@ -11,10 +11,12 @@ class Destroy {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsDestroy(t, e) {
-        return (e || new Destroy).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new Destroy)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDestroy(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Destroy).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Destroy)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     delayDestroy() {
         var t = this.bb.__offset(this.bb_pos, 4);

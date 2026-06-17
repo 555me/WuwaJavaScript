@@ -13,28 +13,36 @@ class FlySkinGridData {
         return 0 === this.SkinId
     }
     GetIsLock() {
-        return !this.IsEmptyData && ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.SkinId) <= 0
+        return !this.IsEmptyData && ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this
+            .SkinId) <= 0
     }
     IsCurrentEquipSkinId() {
-        return ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipFlySkinId(this.RoleDataId, this.SkinType) === this.SkinId
+        return ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipFlySkinId(this.RoleDataId, this.SkinType) ===
+            this.SkinId
     }
     GetName() {
-        return this.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinName(this.SkinType) : this.SkinConfig.Name
+        return this.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinName(this.SkinType) :
+            this.SkinConfig.Name
     }
     GetTypeDescription() {
-        return this.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinTypeDescription(this.SkinType) : this.SkinConfig.TypeDescription
+        return this.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinTypeDescription(this
+            .SkinType) : this.SkinConfig.TypeDescription
     }
     GetDescription() {
-        return this.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinDescription(this.SkinType) : this.SkinConfig.BgDescription
+        return this.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinDescription(this
+            .SkinType) : this.SkinConfig.BgDescription
     }
     GetModelId() {
-        return this.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinModelId(this.SkinType) : this.SkinConfig.ModelId
+        return this.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinModelId(this.SkinType) :
+            this.SkinConfig.ModelId
     }
     GetStandAnimPath() {
-        return this.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinStandAnimPath(this.SkinType) : this.SkinConfig.StandAnim
+        return this.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinStandAnimPath(this
+            .SkinType) : this.SkinConfig.StandAnim
     }
     GetIsNew() {
-        return !this.IsEmptyData && ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot, this.SkinId)
+        return !this.IsEmptyData && ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.FlySkinRedDot, this.SkinId)
     }
 }
 exports.FlySkinGridData = FlySkinGridData;

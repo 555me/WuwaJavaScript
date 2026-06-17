@@ -20,19 +20,25 @@ const UE = require("ue"),
     MoonSignInController_1 = require("./MoonSignInController");
 class MoonSignInDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.zid = 0, this.Jid = void 0, this.Zid = void 0, this.erd = void 0, this.ird = 0, this.SPe = void 0, this.rrd = () => {
-            this.ird && this.srd()
-        }, this.ard = () => {
-            this.ird ? this.srd() : (this.zid--, this.zid <= 0 && (this.zid = 10)), this.SPe?.StopCurrentSequence(), this.SPe?.PlayLevelSequenceByName("Switch")
-        }, this.hrd = () => {
-            this.ird ? this.srd() : (this.zid++, 10 < this.zid && (this.zid = 1)), this.SPe?.StopCurrentSequence(), this.SPe?.PlayLevelSequenceByName("Switch")
-        }, this.Awe = () => {
-            this.CloseMe()
-        }, this.$An = t => {
-            "Enter" === t && this.nrd()
-        }, this.ZZd = t => {
-            this.GetItem(10).SetUIActive(t), this.GetItem(11).SetUIActive(t), this.GetButton(6).RootUIComp.SetUIActive(t)
-        }
+        super(...arguments), this.zid = 0, this.Jid = void 0, this.Zid = void 0, this.erd = void 0, this.ird =
+            0, this.SPe = void 0, this.rrd = () => {
+                this.ird && this.srd()
+            }, this.ard = () => {
+                this.ird ? this.srd() : (this.zid--, this.zid <= 0 && (this.zid = 10)), this.SPe
+                    ?.StopCurrentSequence(), this.SPe?.PlayLevelSequenceByName("Switch")
+            }, this.hrd = () => {
+                this.ird ? this.srd() : (this.zid++, 10 < this.zid && (this.zid = 1)), this.SPe
+                    ?.StopCurrentSequence(), this.SPe?.PlayLevelSequenceByName("Switch")
+            }, this.Awe = () => {
+                this.CloseMe()
+            }, this.$An = t => {
+                "Enter" === t && this.nrd()
+            }, this.ZZd = t => {
+                this.GetItem(10)
+                    .SetUIActive(t), this.GetItem(11)
+                    .SetUIActive(t), this.GetButton(6)
+                    .RootUIComp.SetUIActive(t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -60,16 +66,29 @@ class MoonSignInDetailView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.Jid = new IllustratedUnLockItem, t.push(this.Jid.CreateByActorAsync(this.GetItem(3).GetOwner())), this.Zid = new IllustratedLockItem, t.push(this.Zid.CreateByActorAsync(this.GetItem(4).GetOwner())), this.erd = new WishingItem, t.push(this.erd.CreateByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(t), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(t => {
-            "Start01" === t && this.GetButton(0).RootUIComp.SetUIActive(!0)
+        this.Jid = new IllustratedUnLockItem, t.push(this.Jid.CreateByActorAsync(this.GetItem(3)
+            .GetOwner())), this.Zid = new IllustratedLockItem, t.push(this.Zid.CreateByActorAsync(this
+            .GetItem(4)
+            .GetOwner())), this.erd = new WishingItem, t.push(this.erd.CreateByActorAsync(this.GetItem(5)
+            .GetOwner())), await Promise.all(t), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(
+            this.RootItem), this.SPe.BindSequenceCloseEvent(t => {
+            "Start01" === t && this.GetButton(0)
+                .RootUIComp.SetUIActive(!0)
         }), this.Jid.SetNextAndBackBtnUiActive = this.ZZd
     }
     OnStart() {
         var t = this.OpenParam;
-        this.zid = t.MoonId, this.GetButton(0).RootUIComp.SetUIActive(!1), t.Wishing ? this.lrd() : (this.nrd(), this.SPe?.PlayLevelSequenceByName("Start02"))
+        this.zid = t.MoonId, this.GetButton(0)
+            .RootUIComp.SetUIActive(!1), t.Wishing ? this.lrd() : (this.nrd(), this.SPe
+                ?.PlayLevelSequenceByName("Start02"))
     }
     lrd() {
-        this.Jid?.SetUiActive(!0), this.Zid?.SetUiActive(!1), this.Jid?.RefreshItem(this.zid), this.ird = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonById(this.zid)?.Reward ?? 0, this.erd?.RefreshItem(this.zid), this.erd?.SetUiActive(!0), this.GetItem(10).SetUIActive(!1), this.GetItem(11).SetUIActive(!1), this.GetButton(6).RootUIComp.SetUIActive(!1), this.SPe?.PlayLevelSequenceByName("Start01")
+        this.Jid?.SetUiActive(!0), this.Zid?.SetUiActive(!1), this.Jid?.RefreshItem(this.zid), this.ird =
+            ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonById(this.zid)
+            ?.Reward ?? 0, this.erd?.RefreshItem(this.zid), this.erd?.SetUiActive(!0), this.GetItem(10)
+            .SetUIActive(!1), this.GetItem(11)
+            .SetUIActive(!1), this.GetButton(6)
+            .RootUIComp.SetUIActive(!1), this.SPe?.PlayLevelSequenceByName("Start01")
     }
     urd() {
         this.erd?.SetUiActive(!1)
@@ -77,7 +96,11 @@ class MoonSignInDetailView extends UiViewBase_1.UiViewBase {
     nrd() {
         this.urd();
         var t = MoonSignInController_1.MoonSignInController.GetData();
-        t && (t = t.CheckPhaseLock(this.zid), this.Jid?.SetUiActive(!t), this.Zid?.SetUiActive(t), (t ? this.Zid : this.Jid)?.RefreshItem(this.zid), this.GetItem(10).SetUIActive(!0), this.GetItem(11).SetUIActive(!0))
+        t && (t = t.CheckPhaseLock(this.zid), this.Jid?.SetUiActive(!t), this.Zid?.SetUiActive(t), (t ? this
+                .Zid : this.Jid)
+            ?.RefreshItem(this.zid), this.GetItem(10)
+            .SetUIActive(!0), this.GetItem(11)
+            .SetUIActive(!0))
     }
     srd() {
         this.urd();
@@ -86,7 +109,12 @@ class MoonSignInDetailView extends UiViewBase_1.UiViewBase {
             var s = new RewardItemData_1.RewardItemData(t.ItemId, e);
             i.push(s)
         }
-        ControllerHolder_1.ControllerHolder.ItemRewardController.OpenCommonRewardView(1009, i), this.ird = 0, this.GetButton(0).RootUIComp.SetUIActive(!1), this.GetItem(10).SetUIActive(!0), this.GetItem(11).SetUIActive(!0), this.GetButton(6).RootUIComp.SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("Next"), this.Jid?.RefreshShareBtn()
+        ControllerHolder_1.ControllerHolder.ItemRewardController.OpenCommonRewardView(1009, i), this.ird = 0,
+            this.GetButton(0)
+            .RootUIComp.SetUIActive(!1), this.GetItem(10)
+            .SetUIActive(!0), this.GetItem(11)
+            .SetUIActive(!0), this.GetButton(6)
+            .RootUIComp.SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("Next"), this.Jid?.RefreshShareBtn()
     }
     OnBeforeDestroy() {
         this.SPe?.Clear(), this.SPe = void 0
@@ -98,9 +126,13 @@ class IllustratedUnLockItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.SetNextAndBackBtnUiActive = void 0, this.JWi = () => {
             this.b_c()
         }, this.BSd = () => {
-            this.GetItem(13).SetUIActive(!0), this.GetButton(15)?.RootUIComp.SetUIActive(!0)
+            this.GetItem(13)
+                .SetUIActive(!0), this.GetButton(15)
+                ?.RootUIComp.SetUIActive(!0)
         }, this.kSd = () => {
-            this.GetItem(13).SetUIActive(!1), this.GetButton(15)?.RootUIComp.SetUIActive(!1)
+            this.GetItem(13)
+                .SetUIActive(!1), this.GetButton(15)
+                ?.RootUIComp.SetUIActive(!1)
         }
     }
     OnRegisterComponent() {
@@ -127,16 +159,31 @@ class IllustratedUnLockItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetButton(2).RootUIComp.SetUIActive(!1), this.GetItem(13)?.SetUIActive(!1), this.GetButton(15)?.RootUIComp.SetUIActive(!1)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(!1), this.GetItem(13)
+            ?.SetUIActive(!1), this.GetButton(15)
+            ?.RootUIComp.SetUIActive(!1)
     }
     RefreshItem(t) {
         var e, i = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonById(t);
-        i && (t = MoonSignInController_1.MoonSignInController.GetData()?.GetMoonPhaseSelect(t)) && (this.SetTextureByPath(i.Texture, this.GetTexture(0)), this.SetTextureByPath(i.BuffTexture, this.GetTexture(9)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.MoonName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.BuffName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), i.MoonDes), e = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonLabelById(t.sid), t = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonLabelById(t.aid), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e?.MoonLabelName ?? ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t?.MoonLabelName ?? ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e?.MoonText1 ?? ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t?.MoonText2 ?? ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), i.BuffDes))
+        i && (t = MoonSignInController_1.MoonSignInController.GetData()
+            ?.GetMoonPhaseSelect(t)) && (this.SetTextureByPath(i.Texture, this.GetTexture(0)), this
+            .SetTextureByPath(i.BuffTexture, this.GetTexture(9)), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(1), i.MoonName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.BuffName),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), i.MoonDes), e = ConfigManager_1
+            .ConfigManager.MoonSignInConfig.GetMoonLabelById(t.sid), t = ConfigManager_1.ConfigManager
+            .MoonSignInConfig.GetMoonLabelById(t.aid), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4),
+                e?.MoonLabelName ?? ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t
+                ?.MoonLabelName ?? ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e?.MoonText1 ??
+                ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t?.MoonText2 ?? ""), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(14), i.BuffDes))
     }
     b_c() {
-        this.GetButton(2).RootUIComp.SetUIActive(!1), this.SetNextAndBackBtnUiActive?.(!1);
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(!1), this.SetNextAndBackBtnUiActive?.(!1);
         var t = new UiAsyncTask_1.UiAsyncTask("OpenShareView", async () => {
-            await this.L_c(), this.GetButton(2).RootUIComp.SetUIActive(!0), this.SetNextAndBackBtnUiActive?.(!0)
+            await this.L_c(), this.GetButton(2)
+                .RootUIComp.SetUIActive(!0), this.SetNextAndBackBtnUiActive?.(!0)
         });
         this.RunAsyncTask(t)
     }
@@ -153,11 +200,15 @@ class IllustratedUnLockItem extends UiPanelBase_1.UiPanelBase {
                 GachaData: void 0,
                 FragmentMemory: void 0,
                 RoleSkinData: void 0,
-                ExternalTexture: await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync()
+                ExternalTexture: await ScreenShotManager_1.ScreenShotManager
+                    .TakeFullScreenShotToTextureAsync()
             };
             await UiManager_1.UiManager.OpenViewAsync("PhotoSaveView", t)
         } catch (t) {
-            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 5, "打开分享界面异常", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 5, "打开分享界面异常", ["error", t])
+            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 5, "打开分享界面异常", t,
+                ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 5, "打开分享界面异常", [
+                "error", t
+            ])
         } finally {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0)
         }
@@ -171,7 +222,8 @@ class IllustratedUnLockItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshShareBtn() {
         var t = ControllerHolder_1.ControllerHolder.ChannelController.CouldShare();
-        this.GetButton(2).RootUIComp.SetUIActive(t)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(t)
     }
 }
 class IllustratedLockItem extends UiPanelBase_1.UiPanelBase {
@@ -183,7 +235,8 @@ class IllustratedLockItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshItem(t) {
         t = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonById(t);
-        t && (this.SetTextureByPath(t.Texture, this.GetTexture(0)), this.SetTextureByPath(t.Texture, this.GetTexture(1)))
+        t && (this.SetTextureByPath(t.Texture, this.GetTexture(0)), this.SetTextureByPath(t.Texture, this
+            .GetTexture(1)))
     }
 }
 class WishingItem extends UiPanelBase_1.UiPanelBase {
@@ -197,7 +250,9 @@ class WishingItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshItem(t) {
         t = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonById(t);
-        t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Talk[0]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Talk[1]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Talk[2]), this.SetTextureByPath(t.Texture, this.GetTexture(0)))
+        t && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Talk[0]), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), t.Talk[1]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                2), t.Talk[2]), this.SetTextureByPath(t.Texture, this.GetTexture(0)))
     }
 }
 //# sourceMappingURL=MoonSignInDetailView.js.map

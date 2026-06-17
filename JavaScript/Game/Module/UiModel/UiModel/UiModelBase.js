@@ -17,19 +17,28 @@ class UiModelBase {
     }
     CheckGetComponent(e) {
         var t = this.GetComponent(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "获取组件失败", ["Id", this.Id], ["uiModelName", this.constructor.name], ["component", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "获取组件失败", ["Id", this.Id], [
+            "uiModelName", this.constructor.name
+        ], ["component", e]), t
     }
     AddComponent(e) {
         var t = e.Id;
-        if (t < 0) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "组件未注册, 请检查是否使用装饰器RegisterUiModelComponent注册", ["uiModelName", this.constructor.name], ["componentName", e.name]);
+        if (t < 0) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43,
+            "组件未注册, 请检查是否使用装饰器RegisterUiModelComponent注册", ["uiModelName", this.constructor.name], [
+                "componentName", e.name
+            ]);
         else {
             if (t >= this.xxo.length)
                 for (let e = this.xxo.length; e <= t; e++) this.xxo.push(void 0);
-            if (this.xxo[t]) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "添加组件失败：组件已存在，请勿重复添加！", ["uiModelName", this.constructor.name], ["componentName", e.name]);
+            if (this.xxo[t]) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "添加组件失败：组件已存在，请勿重复添加！", [
+                "uiModelName", this.constructor.name
+            ], ["componentName", e.name]);
             else {
                 var o = new e,
-                    e = (o.Create(this), this.xxo[t] = o, (0, UiModelComponentInterface_1.getImplementedInterfaces)(o));
-                for (const i of e) this.ajm.has(i) || this.ajm.set(i, []), this.ajm.get(i).push(o)
+                    e = (o.Create(this), this.xxo[t] = o, (0, UiModelComponentInterface_1.getImplementedInterfaces)(
+                        o));
+                for (const i of e) this.ajm.has(i) || this.ajm.set(i, []), this.ajm.get(i)
+                    .push(o)
             }
         }
     }

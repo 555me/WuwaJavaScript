@@ -18,7 +18,12 @@ class LevelAiNode {
         return this.SIe
     }
     PrintDescription(e, ...i) {
-        LevelAiDefines_1.LEVEL_AI_DEBUG_MODE && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, e, ["Uid", this._A], ["Node", this.constructor.name], ["Owner", this.EIe?.GetPbDataId()], ["Description", this.Description], ...i)
+        LevelAiDefines_1.LEVEL_AI_DEBUG_MODE && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, e, ["Uid",
+            this._A
+        ], ["Node", this.constructor.name], ["Owner", this.EIe?.GetPbDataId()], ["Description", this
+            .Description
+        ], ...i)
     }
-}(exports.LevelAiNode = LevelAiNode).MIe = 0;
+}(exports.LevelAiNode = LevelAiNode)
+.MIe = 0;
 //# sourceMappingURL=LevelAiNode.js.map

@@ -8,19 +8,22 @@ class EffectParametersBase {
         this.HasCurveParameters = !1, this.EffectParameter = new CPP.KuroEffectParameters
     }
     CollectFloatCurve(t, e) {
-        this.HasCurveParameters = !0, e.bUseCurve ? this.EffectParameter.FloatCurveMap.Set(t, e) : this.CollectFloatConst(t, e.Constant)
+        this.HasCurveParameters = !0, e.bUseCurve ? this.EffectParameter.FloatCurveMap.Set(t, e) : this
+            .CollectFloatConst(t, e.Constant)
     }
     CollectFloatConst(t, e) {
         this.EffectParameter.FloatConstMap.Set(t, e)
     }
     CollectLinearColorCurve(t, e) {
-        this.HasCurveParameters = !0, e.bUseCurve ? this.EffectParameter.LinearColorCurveMap.Set(t, e) : this.CollectLinearColorConst(t, e.Constant)
+        this.HasCurveParameters = !0, e.bUseCurve ? this.EffectParameter.LinearColorCurveMap.Set(t, e) : this
+            .CollectLinearColorConst(t, e.Constant)
     }
     CollectLinearColorConst(t, e) {
         this.EffectParameter.LinearColorConstMap.Set(t, e)
     }
     CollectVectorCurve(t, e) {
-        this.HasCurveParameters = !0, e.bUseCurve ? this.EffectParameter.VectorCurveMap.Set(t, e) : this.CollectVectorConst(t, e.Constant)
+        this.HasCurveParameters = !0, e.bUseCurve ? this.EffectParameter.VectorCurveMap.Set(t, e) : this
+            .CollectVectorConst(t, e.Constant)
     }
     CollectVectorConst(t, e) {
         this.EffectParameter.VectorConstMap.Set(t, e)

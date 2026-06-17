@@ -14,7 +14,8 @@ class FbFlowActorIndexData {
         return this.Afh || (this.Afh = !0, this.V_i = this.FbDataInternal.index()), this.V_i
     }
     get Offset() {
-        return this.Kdh || (this.Kdh = !0, this.$dh = FbPosAndRot_1.FbPosAndRot.Create(this.FbDataInternal.offset())), this.$dh
+        return this.Kdh || (this.Kdh = !0, this.$dh = FbPosAndRot_1.FbPosAndRot.Create(this.FbDataInternal
+        .offset())), this.$dh
     }
 }
 exports.FbFlowActorIndexData = FbFlowActorIndexData;

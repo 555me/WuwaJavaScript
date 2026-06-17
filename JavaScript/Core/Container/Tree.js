@@ -12,17 +12,27 @@ class Tree {
     }
     AddChild(t) {
         var e = t.Element;
-        this.ChildMap.has(e) ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "重复添加子节点！", ["element", e]) : (t.Parent = this).ChildMap.set(e, t)
+        this.ChildMap.has(e) ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "重复添加子节点！", ["element", e]) :
+            (t.Parent = this)
+            .ChildMap.set(e, t)
     }
     AddChildElement(t) {
         var e;
-        this.ChildMap.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "重复添加子节点！", ["element", t]) : ((e = new Tree(t, this)).Parent = this).ChildMap.set(t, e)
+        this.ChildMap.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "重复添加子节点！", ["element", t]) :
+            ((e = new Tree(t, this))
+                .Parent = this)
+            .ChildMap.set(t, e)
     }
     AddParent(t) {
-        void 0 !== this.Parent ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "该节点已存在父节点！", ["element", this.Element]) : (this.Parent = t).ChildMap.set(this.Element, this)
+        void 0 !== this.Parent ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "该节点已存在父节点！", ["element",
+                this.Element
+            ]) : (this.Parent = t)
+            .ChildMap.set(this.Element, this)
     }
     AddParentElement(t) {
-        void 0 !== this.Parent ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "该节点已存在父节点！", ["element", this.Element]) : (this.Parent = new Tree(t), this.Parent.ChildMap.set(this.Element, this))
+        void 0 !== this.Parent ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 16, "该节点已存在父节点！", ["element",
+            this.Element
+        ]) : (this.Parent = new Tree(t), this.Parent.ChildMap.set(this.Element, this))
     }
     GetRoot() {
         return this.Parent ? this.Parent.GetRoot() : this

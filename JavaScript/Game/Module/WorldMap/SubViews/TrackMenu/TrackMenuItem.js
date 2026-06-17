@@ -11,23 +11,28 @@ const UE = require("ue"),
 class TrackMenuItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.FNl = void 0, this.LevelSequencePlayer = void 0, this.OnClick = e => {
-            1 === e && this.PlayReleaseSequence().then(() => {
-                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrackMenuClickItem, this.FNl)
-            }, () => {})
+            1 === e && this.PlayReleaseSequence()
+                .then(() => {
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrackMenuClickItem, this
+                        .FNl)
+                }, () => {})
         }
     }
     async Init(e, t) {
         e.SetUIActive(!0), await this.CreateThenShowByActorAsync(e.GetOwner()), this.FNl = t, this.MAi()
     }
     OnStart() {
-        var e = this.GetExtendToggle(0).GetOwner().GetUIItem();
+        var e = this.GetExtendToggle(0)
+            .GetOwner()
+            .GetUIItem();
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(e)
     }
     OnBeforeShow() {
         this.PlayAppearSequence()
     }
     OnAfterShow() {
-        this.GetExtendToggle(0)?.OnStateChange.Add(this.OnClick)
+        this.GetExtendToggle(0)
+            ?.OnStateChange.Add(this.OnClick)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -37,13 +42,17 @@ class TrackMenuItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     MAi() {
-        this.SetSpriteByPath(this.FNl.Icon, this.GetSprite(1), !1), this.FNl.MarkItem ? this.FNl.MarkItem.SetTitleText(this.GetText(2)) : this.FNl.Title && this.GetText(2)?.SetText(this.FNl.Title)
+        this.SetSpriteByPath(this.FNl.Icon, this.GetSprite(1), !1), this.FNl.MarkItem ? this.FNl.MarkItem
+            .SetTitleText(this.GetText(2)) : this.FNl.Title && this.GetText(2)
+            ?.SetText(this.FNl.Title)
     }
     async OnBeforeHideAsync() {
         return this.PlayDisappearSequence()
     }
     OnBeforeDestroy() {
-        this.GetExtendToggle(0).OnStateChange.Clear(), this.LevelSequencePlayer && this.LevelSequencePlayer.Clear(), this.LevelSequencePlayer = void 0
+        this.GetExtendToggle(0)
+            .OnStateChange.Clear(), this.LevelSequencePlayer && this.LevelSequencePlayer.Clear(), this
+            .LevelSequencePlayer = void 0
     }
     async PlayReleaseSequence() {
         await this.LevelSequencePlayer.PlaySequenceAsync("Select", new CustomPromise_1.CustomPromise, !0)

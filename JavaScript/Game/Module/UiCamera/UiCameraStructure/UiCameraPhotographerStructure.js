@@ -14,7 +14,9 @@ class UiCameraPhotographerStructure extends UiCameraStructure_1.UiCameraStructur
     }
     OnSpawnStructureActor() {
         var t = new UE.TransformDouble(new UE.Quat(0), new UE.VectorDouble(0), new UE.VectorDouble(1, 1, 1));
-        return this.$Uo = ActorSystem_1.ActorSystem.Get(UE.TsPhotographer_C.StaticClass(), t, void 0), this.$Uo.SetTickableWhenPaused(!0), this.$Uo.SetActorTickEnabled(!0), this.$Uo.Initialize(), this.$Uo.CameraArm.SetTickableWhenPaused(!0), this.$Uo
+        return this.$Uo = ActorSystem_1.ActorSystem.Get(UE.TsPhotographer_C.StaticClass(), t, void 0), this.$Uo
+            .SetTickableWhenPaused(!0), this.$Uo.SetActorTickEnabled(!0), this.$Uo.Initialize(), this.$Uo
+            .CameraArm.SetTickableWhenPaused(!0), this.$Uo
     }
     OnSetSpringArmComponent() {
         return this.$Uo.CameraArm
@@ -26,15 +28,18 @@ class UiCameraPhotographerStructure extends UiCameraStructure_1.UiCameraStructur
         var t = this.JUo(),
             r = this.DWi(),
             e = Global_1.Global.BaseCharacter,
-            r = (r.SetIsDitherEffectEnable(!1), e.SetDitherEffect(1, 1), e.Mesh.D_GetSocketLocation(PhotographDefine_1.SPAWN_SOCKET_NAME)),
+            r = (r.SetIsDitherEffectEnable(!1), e.SetDitherEffect(1, 1), e.Mesh.D_GetSocketLocation(
+                PhotographDefine_1.SPAWN_SOCKET_NAME)),
             e = t.D_GetTransform();
-        this.$Uo.SetPlayerSourceLocation(r), this.$Uo.SetCameraInitializeTransform(e), this.$Uo.ActivateCamera(this.CameraActor)
+        this.$Uo.SetPlayerSourceLocation(r), this.$Uo.SetCameraInitializeTransform(e), this.$Uo.ActivateCamera(
+            this.CameraActor)
     }
     OnDeactivate() {
         this.$Uo.DeactivateCamera()
     }
     YUo() {
-        this.$Uo?.IsValid() && (this.$Uo.DeactivateCamera(), ActorSystem_1.ActorSystem.Put("UiCameraPhotographerStructure.DestroyPhotographer", this.$Uo)), this.$Uo = void 0
+        this.$Uo?.IsValid() && (this.$Uo.DeactivateCamera(), ActorSystem_1.ActorSystem.Put(
+            "UiCameraPhotographerStructure.DestroyPhotographer", this.$Uo)), this.$Uo = void 0
     }
     DWi() {
         var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera;

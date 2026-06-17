@@ -44,7 +44,9 @@ class HandBookEntranceItem extends GridProxyAbstract_1.GridProxyAbstract {
                     UiManager_1.UiManager.OpenView("NounHandBookView");
                     break;
                 default:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "没有找到图鉴入口类型，请检查", ["this.HandBookEntrance.Id", this.Bei.Id])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "没有找到图鉴入口类型，请检查", [
+                        "this.HandBookEntrance.Id", this.Bei.Id
+                    ])
             }
         }
     }
@@ -62,15 +64,20 @@ class HandBookEntranceItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     OnStart() {}
     Refresh(e, a, r) {
-        this.Bei = e, this.GetText(0).ShowTextNew(this.Bei.Name), this.SetTextureByPath(e.Texture, this.GetTexture(1)), this.RefreshRedDot(), this.RefreshCollectProgress()
+        this.Bei = e, this.GetText(0)
+            .ShowTextNew(this.Bei.Name), this.SetTextureByPath(e.Texture, this.GetTexture(1)), this
+            .RefreshRedDot(), this.RefreshCollectProgress()
     }
     RefreshRedDot() {
         var e, a;
-        this.Bei && (e = ModelManager_1.ModelManager.HandBookModel.IsShowRedDot(this.Bei.Id), a = this.GetItem(4)) && a.SetUIActive(e)
+        this.Bei && (e = ModelManager_1.ModelManager.HandBookModel.IsShowRedDot(this.Bei.Id), a = this.GetItem(
+            4)) && a.SetUIActive(e)
     }
     RefreshCollectProgress() {
         var e = HandBookController_1.HandBookController.GetCollectProgress(this.Bei.Id);
-        3 === this.Bei.Id ? this.GetText(5)?.SetText(e[0].toString()) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "CollectProgress", e[0], e[1])
+        3 === this.Bei.Id ? this.GetText(5)
+            ?.SetText(e[0].toString()) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "CollectProgress", e[
+                0], e[1])
     }
 }
 exports.HandBookEntranceItem = HandBookEntranceItem;

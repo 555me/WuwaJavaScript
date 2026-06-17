@@ -11,10 +11,12 @@ class CheckDataLayerCondition {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsCheckDataLayerCondition(t, a) {
-        return (a || new CheckDataLayerCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new CheckDataLayerCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckDataLayerCondition(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CheckDataLayerCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CheckDataLayerCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CheckDataLayerCondition {
         return t.endObject()
     }
     static createCheckDataLayerCondition(t, a, e, i) {
-        return CheckDataLayerCondition.startCheckDataLayerCondition(t), CheckDataLayerCondition.addType(t, a), CheckDataLayerCondition.addDataLayerId(t, e), CheckDataLayerCondition.addIsLoad(t, i), CheckDataLayerCondition.endCheckDataLayerCondition(t)
+        return CheckDataLayerCondition.startCheckDataLayerCondition(t), CheckDataLayerCondition.addType(t, a),
+            CheckDataLayerCondition.addDataLayerId(t, e), CheckDataLayerCondition.addIsLoad(t, i),
+            CheckDataLayerCondition.endCheckDataLayerCondition(t)
     }
 }
 exports.CheckDataLayerCondition = CheckDataLayerCondition;

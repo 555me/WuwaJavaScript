@@ -11,11 +11,13 @@ class TsAnimNotifyStateAicAnimEvent extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(t, e, s) {
         var t = t.GetOwner();
-        return this.bCallBegin && t instanceof TsBaseCharacter_1.default && (t = t.GetController()).AicTriggerEvent && t.AicTriggerEvent(this.Name), !0
+        return this.bCallBegin && t instanceof TsBaseCharacter_1.default && (t = t.GetController())
+            .AicTriggerEvent && t.AicTriggerEvent(this.Name), !0
     }
     K2_NotifyEnd(t, e) {
         var t = t.GetOwner();
-        return this.bCallEnd && t instanceof TsBaseCharacter_1.default && (t = t.GetController()).AicTriggerEvent && t.AicTriggerEvent(this.Name), !0
+        return this.bCallEnd && t instanceof TsBaseCharacter_1.default && (t = t.GetController())
+            .AicTriggerEvent && t.AicTriggerEvent(this.Name), !0
     }
     GetNotifyName() {
         return "AIC动画通知事件"

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbEntityState_1 = require("./FbEntityState");
 class FbAdsorbComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.M_h = !1, this.E_h = 0, this.DVh = !1, this.BVh = 0, this.KEh = !1, this.$Eh = 0, this.qVh = !1, this.kVh = void 0, this.GVh = !1, this.OVh = 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.M_h = !1, this.E_h = 0, this.DVh = !1, this
+            .BVh = 0, this.KEh = !1, this.$Eh = 0, this.qVh = !1, this.kVh = void 0, this.GVh = !1, this.OVh = 0
     }
     static Create(t) {
         if (t) return new FbAdsorbComponent(t)
@@ -23,7 +24,8 @@ class FbAdsorbComponent {
         return this.KEh || (this.KEh = !0, this.$Eh = this.FbDataInternal.acceleration()), this.$Eh
     }
     get ActiveStateCondition() {
-        return this.qVh || (this.qVh = !0, this.kVh = FbEntityState_1.FbEntityState.Create(this.FbDataInternal.activeStateCondition())), this.kVh
+        return this.qVh || (this.qVh = !0, this.kVh = FbEntityState_1.FbEntityState.Create(this.FbDataInternal
+            .activeStateCondition())), this.kVh
     }
     get AdsorbLimitedTime() {
         return this.GVh || (this.GVh = !0, this.OVh = this.FbDataInternal.adsorbLimitedTime()), this.OVh

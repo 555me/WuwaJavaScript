@@ -22,17 +22,27 @@ class SpecialEnergyBarFeiXueStampItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.InitTweenAnim(2), this.InitTweenAnim(3), this.InitTweenAnim(4), this.InitTweenAnim(5), this.InitTweenAnim(6), this.InitTweenAnim(7), this.GetItem(0).SetUIActive(1 === this._ii), this.GetItem(1).SetUIActive(2 === this._ii)
+        this.InitTweenAnim(2), this.InitTweenAnim(3), this.InitTweenAnim(4), this.InitTweenAnim(5), this
+            .InitTweenAnim(6), this.InitTweenAnim(7), this.GetItem(0)
+            .SetUIActive(1 === this._ii), this.GetItem(1)
+            .SetUIActive(2 === this._ii)
     }
     SetState(t, i) {
         var e, s, h;
-        this._ii !== t && (e = 1 === this._ii, s = 2 === this._ii, this._ii = t, t = 1 === this._ii, h = 2 === this._ii, t ? (this.GetItem(0).SetUIActive(!0), this.StopTweenAnim(5), this.PlayTweenAnim(4), s && (this.StopTweenAnim(2), this.StopTweenAnim(6), this.PlayTweenAnim(7))) : h ? (this.GetItem(1).SetUIActive(!0), this.StopTweenAnim(3), this.StopTweenAnim(7), i ? this.PlayTweenAnim(6) : this.PlayTweenAnim(2), e && this.PlayTweenAnim(5)) : s ? (this.StopTweenAnim(2), this.StopTweenAnim(6), this.PlayTweenAnim(3)) : (this.StopTweenAnim(4), this.PlayTweenAnim(5)))
+        this._ii !== t && (e = 1 === this._ii, s = 2 === this._ii, this._ii = t, t = 1 === this._ii, h = 2 ===
+            this._ii, t ? (this.GetItem(0)
+                .SetUIActive(!0), this.StopTweenAnim(5), this.PlayTweenAnim(4), s && (this.StopTweenAnim(2),
+                    this.StopTweenAnim(6), this.PlayTweenAnim(7))) : h ? (this.GetItem(1)
+                .SetUIActive(!0), this.StopTweenAnim(3), this.StopTweenAnim(7), i ? this.PlayTweenAnim(6) :
+                this.PlayTweenAnim(2), e && this.PlayTweenAnim(5)) : s ? (this.StopTweenAnim(2), this
+                .StopTweenAnim(6), this.PlayTweenAnim(3)) : (this.StopTweenAnim(4), this.PlayTweenAnim(5)))
     }
     OnBeforeDestroy() {
         this.ClearAllTweenAnim(), super.OnBeforeDestroy()
     }
     InitTweenAnim(t) {
-        this.TweenAnimPlayer || (this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer), this.TweenAnimPlayer.InitTweenAnim(t, this.GetItem(t))
+        this.TweenAnimPlayer || (this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer),
+            this.TweenAnimPlayer.InitTweenAnim(t, this.GetItem(t))
     }
     PlayTweenAnim(t) {
         this.TweenAnimPlayer?.PlayTweenAnim(t)

@@ -16,13 +16,14 @@ const UE = require("ue"),
     ActivityRoleTrialController_1 = require("./ActivityRoleTrialController");
 class RoleIntroductionView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.dFe = 0, this.Nmo = void 0, this.$be = void 0, this.PDd = void 0, this.ADd = void 0, this.DDd = 0, this.pFe = () => {
-            this.CloseMe()
-        }, this.wrh = () => {
-            0 === this.DDd ? this.DDd = 1 : this.DDd = 0, this.zao()
-        }, this.UDd = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.dFe = 0, this.Nmo = void 0, this.$be = void 0, this.PDd = void 0, this.ADd =
+            void 0, this.DDd = 0, this.pFe = () => {
+                this.CloseMe()
+            }, this.wrh = () => {
+                0 === this.DDd ? this.DDd = 1 : this.DDd = 0, this.zao()
+            }, this.UDd = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,9 +43,15 @@ class RoleIntroductionView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.dFe = this.OpenParam, this.DDd = 0, this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2)), this.Nmo = new RoleSkillInputPanel_1.RoleSkillInputPanel;
-        var i = this.GetItem(8).GetOwner();
-        await this.Nmo.CreateThenShowByActorAsync(i), this.PDd = new ButtonItem_1.ButtonItem, this.ADd = new ButtonItem_1.ButtonItem, await Promise.all([this.PDd.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.ADd.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())]), this.PDd.SetFunction(this.wrh), this.ADd.SetFunction(this.UDd), this.ADd.SetLocalTextNew("RoleTrialButton3"), await this.RefreshAsync()
+        this.dFe = this.OpenParam, this.DDd = 0, this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this
+            .GetHorizontalLayout(2)), this.Nmo = new RoleSkillInputPanel_1.RoleSkillInputPanel;
+        var i = this.GetItem(8)
+            .GetOwner();
+        await this.Nmo.CreateThenShowByActorAsync(i), this.PDd = new ButtonItem_1.ButtonItem, this.ADd =
+            new ButtonItem_1.ButtonItem, await Promise.all([this.PDd.CreateThenShowByActorAsync(this.GetItem(9)
+                .GetOwner()), this.ADd.CreateThenShowByActorAsync(this.GetItem(10)
+                .GetOwner())]), this.PDd.SetFunction(this.wrh), this.ADd.SetFunction(this.UDd), this.ADd
+            .SetLocalTextNew("RoleTrialButton3"), await this.RefreshAsync()
     }
     async RefreshAsync() {
         var i = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillInputConfigById(this.dFe),
@@ -54,22 +61,28 @@ class RoleIntroductionView extends UiViewBase_1.UiViewBase {
             i || (this.DDd = 1);
             const r = this.GetTexture(1);
             r.SetUIActive(!1), this.SetRoleIcon(t.FormationRoleCard, r, this.dFe, void 0, () => {
-                r.SetUIActive(!0)
-            }), this.GetText(3).ShowTextNew(t.Name);
+                    r.SetUIActive(!0)
+                }), this.GetText(3)
+                .ShowTextNew(t.Name);
             var e = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(t.ElementId),
                 s = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfoLocalName(e.Name);
-            this.GetText(5).SetText(s), this.SetElementIcon(e.Icon, this.GetTexture(4), t.ElementId), this.$be.RebuildLayout(t.QualityId), await this.Nmo.RefreshUiAsync(this.dFe, !0, !1), this.PDd.SetActive(i), this.zao(), this.C4e()
+            this.GetText(5)
+                .SetText(s), this.SetElementIcon(e.Icon, this.GetTexture(4), t.ElementId), this.$be
+                .RebuildLayout(t.QualityId), await this.Nmo.RefreshUiAsync(this.dFe, !0, !1), this.PDd
+                .SetActive(i), this.zao(), this.C4e()
         }
     }
     zao() {
         var i = 0 === this.DDd ? "RoleTrialButton2" : "RoleTrialButton1";
-        this.ADd.SetActive(1 === this.DDd), this.PDd.SetLocalTextNew(i), this.Nmo.SetFeatureActive(0 === this.DDd), this.Nmo.SetEmptyActive(0 === this.DDd), this.Nmo.SetTrickActive(1 === this.DDd)
+        this.ADd.SetActive(1 === this.DDd), this.PDd.SetLocalTextNew(i), this.Nmo.SetFeatureActive(0 === this
+            .DDd), this.Nmo.SetEmptyActive(0 === this.DDd), this.Nmo.SetTrickActive(1 === this.DDd)
     }
     C4e() {
         let i = "";
         if (!RoleSkinTrialController_1.RoleSkinTrialController.CheckIfInRoleSkinTrialInstance()) {
             var t = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-            for (const s of ActivityRoleTrialController_1.ActivityRoleTrialController.GetCurrentActivityDataList()) {
+            for (const s of ActivityRoleTrialController_1.ActivityRoleTrialController
+                    .GetCurrentActivityDataList()) {
                 var e = s.GetConfigByRoleAndInstance(this.dFe, t);
                 if (e) {
                     i = e.InstanceText;
@@ -77,7 +90,10 @@ class RoleIntroductionView extends UiViewBase_1.UiViewBase {
                 }
             }
         }
-        StringUtils_1.StringUtils.IsEmpty(i) ? this.GetItem(7).SetUIActive(!1) : (this.GetText(6).ShowTextNew(i), this.GetItem(7).SetUIActive(!0))
+        StringUtils_1.StringUtils.IsEmpty(i) ? this.GetItem(7)
+            .SetUIActive(!1) : (this.GetText(6)
+                .ShowTextNew(i), this.GetItem(7)
+                .SetUIActive(!0))
     }
     OnBeforeHide() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleIntroductionViewHide)
@@ -86,7 +102,9 @@ class RoleIntroductionView extends UiViewBase_1.UiViewBase {
         this.A7l()
     }
     A7l() {
-        RoleSkinTrialController_1.RoleSkinTrialController.CheckIfInRoleSkinTrialInstance() ? RoleSkinTrialController_1.RoleSkinTrialController.RequestRoleSkinTrialUiEndPush() : ActivityRoleTrialController_1.ActivityRoleTrialController.PushRoleIntroductionViewDone()
+        RoleSkinTrialController_1.RoleSkinTrialController.CheckIfInRoleSkinTrialInstance() ?
+            RoleSkinTrialController_1.RoleSkinTrialController.RequestRoleSkinTrialUiEndPush() :
+            ActivityRoleTrialController_1.ActivityRoleTrialController.PushRoleIntroductionViewDone()
     }
 }
 exports.RoleIntroductionView = RoleIntroductionView;

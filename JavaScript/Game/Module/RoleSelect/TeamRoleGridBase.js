@@ -20,7 +20,8 @@ class TeamRoleGridBase extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGr
         let n = !1,
             M = !1;
         if (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId) {
-            var m = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId);
+            var m = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager
+                .InstanceDungeonEntranceModel.SelectInstanceId);
             let e = m.RecommendRole;
             n = e.includes(t.GetRoleId()), e = m.RecommendRoleBottom, M = e.includes(t.GetRoleId())
         }
@@ -35,14 +36,19 @@ class TeamRoleGridBase extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGr
                 BottomTextParameter: [r.GetLevel()],
                 Index: 0 < s ? s : void 0,
                 HighlightIndex: a,
-                ElementId: t.GetRoleConfig().ElementId,
+                ElementId: t.GetRoleConfig()
+                    .ElementId,
                 Data: t,
                 IsDisable: d,
                 IsRecommendVisible: n,
                 IsRecommendBottomVisible: M,
                 SkillBranchIndex: h < 0 ? void 0 : h
             };
-        this.Apply(this.GetRoleParameters(l, t)), this.ExtraRefreshFunc(t), t.IsTrialRole() ? this.SetLevelAndLock() : (r = !t || !ModelManager_1.ModelManager.EditBattleTeamModel.CanAddRoleToEditTeam(o), this.SetLevelAndLock(void 0, r)), m ? this.SetIsDisable(!0) : (this.SetIsDisable(!1), s = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(o), this.SetSelected(s, !0))
+        this.Apply(this.GetRoleParameters(l, t)), this.ExtraRefreshFunc(t), t.IsTrialRole() ? this
+            .SetLevelAndLock() : (r = !t || !ModelManager_1.ModelManager.EditBattleTeamModel
+                .CanAddRoleToEditTeam(o), this.SetLevelAndLock(void 0, r)), m ? this.SetIsDisable(!0) : (this
+                .SetIsDisable(!1), s = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(o), this
+                .SetSelected(s, !0))
     }
     GetRoleParameters(e, t) {
         return e

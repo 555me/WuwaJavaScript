@@ -12,16 +12,18 @@ const UE = require("ue"),
     PROGRESS_ANIMATE_TIME = .5;
 class DailyActivityRewardPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.H3e = void 0, this.qte = 0, this.BY = 0, this.i2t = 0, this.o2t = 0, this.r2t = !1, this.n2t = -0, this.s2t = [], this.avt = [], this.c2t = 0, this.DataAdapter = void 0, this.e2t = () => {
-            var t = this.DataAdapter;
-            const i = t.GetCanRewardIdList();
-            t.RequestReward(i, () => {
-                this.yGp(i)
-            })
-        }, this.d2t = () => {
-            var t = new DailyActivityRewardItem_1.DailyActivityRewardItem;
-            return t.RewardRequestDelegate = this.e2t, t.DataAdapter = this.DataAdapter, t
-        }
+        super(...arguments), this.H3e = void 0, this.qte = 0, this.BY = 0, this.i2t = 0, this.o2t = 0, this
+            .r2t = !1, this.n2t = -0, this.s2t = [], this.avt = [], this.c2t = 0, this.DataAdapter = void 0,
+            this.e2t = () => {
+                var t = this.DataAdapter;
+                const i = t.GetCanRewardIdList();
+                t.RequestReward(i, () => {
+                    this.yGp(i)
+                })
+            }, this.d2t = () => {
+                var t = new DailyActivityRewardItem_1.DailyActivityRewardItem;
+                return t.RewardRequestDelegate = this.e2t, t.DataAdapter = this.DataAdapter, t
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -69,7 +71,8 @@ class DailyActivityRewardPanel extends UiPanelBase_1.UiPanelBase {
                 s = t;
                 break
             } var t;
-        s < 0 || (t = this.H3e.GetLayoutItemList()[s]) && t.GetRootItem()?.IsValid() && (await t.PlayRewardAnimAsync(), t.RefreshSelf())
+        s < 0 || (t = this.H3e.GetLayoutItemList()[s]) && t.GetRootItem()
+            ?.IsValid() && (await t.PlayRewardAnimAsync(), t.RefreshSelf())
     }
     async MGp(t) {
         t = t.map(async t => this.SGp(t));
@@ -82,7 +85,10 @@ class DailyActivityRewardPanel extends UiPanelBase_1.UiPanelBase {
         this.RunAsyncTask(i)
     }
     OnTickRefresh(t) {
-        this.r2t && (this.n2t += t * TimeUtil_1.TimeUtil.Millisecond, t = 1 < this.n2t / PROGRESS_ANIMATE_TIME ? 1 : this.n2t / PROGRESS_ANIMATE_TIME, this.qte = MathUtils_1.MathUtils.Lerp(this.o2t, this.i2t, t), t = 0 < this.BY ? this.qte / this.BY : 0, this.f2t(this.qte), this.C2t(t), this.qte === this.i2t) && this.p2t()
+        this.r2t && (this.n2t += t * TimeUtil_1.TimeUtil.Millisecond, t = 1 < this.n2t / PROGRESS_ANIMATE_TIME ?
+            1 : this.n2t / PROGRESS_ANIMATE_TIME, this.qte = MathUtils_1.MathUtils.Lerp(this.o2t, this.i2t,
+                t), t = 0 < this.BY ? this.qte / this.BY : 0, this.f2t(this.qte), this.C2t(t), this.qte ===
+            this.i2t) && this.p2t()
     }
     C2t(t) {
         for (const i of this.H3e.GetLayoutItemList()) i.RefreshProgress(t)
@@ -97,9 +103,10 @@ class DailyActivityRewardPanel extends UiPanelBase_1.UiPanelBase {
     }
     RefreshProgressBarDynamic(s) {
         var t;
-        s <= this.qte || (this.r2t && this.p2t(), t = this.DataAdapter.GoalMap, this.s2t = [], t.forEach((t, i) => {
-            this.qte < t.Goal && t.Goal <= s && this.s2t.push([t.Goal, i])
-        }), this.v2t(s))
+        s <= this.qte || (this.r2t && this.p2t(), t = this.DataAdapter.GoalMap, this.s2t = [], t.forEach((t,
+            i) => {
+                this.qte < t.Goal && t.Goal <= s && this.s2t.push([t.Goal, i])
+            }), this.v2t(s))
     }
 }
 exports.DailyActivityRewardPanel = DailyActivityRewardPanel;

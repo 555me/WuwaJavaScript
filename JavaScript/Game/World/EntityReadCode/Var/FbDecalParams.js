@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbDecalParams = void 0;
 class FbDecalParams {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.VZh = !1, this.jZh = 0, this.HZh = !1, this.WZh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.VZh = !1, this.jZh = 0, this.HZh = !1, this
+            .WZh = 0
     }
     static Create(t) {
         if (t) return new FbDecalParams(t)

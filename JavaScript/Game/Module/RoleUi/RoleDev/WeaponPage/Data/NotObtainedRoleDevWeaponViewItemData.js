@@ -11,13 +11,15 @@ class NotObtainedRoleDevWeaponViewItemData extends RoleDevWeaponViewItemDataBase
         super(...arguments), this.tSd = void 0, this.iSd = void 0, this.jPd = !1
     }
     InitByRoleType(e) {
-        this.pie(e), this.lSd(e), this.RoleDevViewModelInternal?.CheckRoleIdIsCreated(e) || this.RoleDevViewModelInternal?.SetRoleWeaponTabType(e, 1)
+        this.pie(e), this.lSd(e), this.RoleDevViewModelInternal?.CheckRoleIdIsCreated(e) || this
+            .RoleDevViewModelInternal?.SetRoleWeaponTabType(e, 1)
     }
     pie(e) {
         ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(e) && (this.jPd = !0)
     }
     lSd(e) {
-        this.tSd = RoleDevWeaponDevItemDataFactory_1.RoleDevWeaponDevItemDataFactory.Create(e), this.iSd = RoleDevWeaponRecommendItemDataFactory_1.RoleDevWeaponRecommendItemDataFactory.Create(e)
+        this.tSd = RoleDevWeaponDevItemDataFactory_1.RoleDevWeaponDevItemDataFactory.Create(e), this.iSd =
+            RoleDevWeaponRecommendItemDataFactory_1.RoleDevWeaponRecommendItemDataFactory.Create(e)
     }
     GetIsRoleObtained() {
         return !1

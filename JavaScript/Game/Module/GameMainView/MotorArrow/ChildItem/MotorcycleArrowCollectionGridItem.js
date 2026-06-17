@@ -8,9 +8,10 @@ const UE = require("ue"),
     SyncGridProxyAbstract_1 = require("../../../Util/Grid/SyncGridProxyAbstract");
 class CollectionGridItemPanel extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
     constructor() {
-        super(...arguments), this.Data = void 0, this.NeedSelectedState = !0, this.OnClickCallBack = t => {}, this.kqe = () => {
-            this.OnClickCallBack(this.Data), this.NeedSelectedState || this.SetToggleState(!1)
-        }
+        super(...arguments), this.Data = void 0, this.NeedSelectedState = !0, this.OnClickCallBack = t => {},
+            this.kqe = () => {
+                this.OnClickCallBack(this.Data), this.NeedSelectedState || this.SetToggleState(!1)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,14 +30,19 @@ class CollectionGridItemPanel extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
         this.Refresh(t)
     }
     Refresh(t) {
-        var e = (this.Data = t).Config,
+        var e = (this.Data = t)
+            .Config,
             i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightQuality(e.Quality),
-            i = (this.SetSpriteByPath(i.SmallGridBg, this.GetSprite(0), !1), this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.GetText(3).SetText("x" + t.Num.toString()), ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemType(e.Type));
+            i = (this.SetSpriteByPath(i.SmallGridBg, this.GetSprite(0), !1), this.SetTextureByPath(e.Icon, this
+                    .GetTexture(1)), this.GetText(3)
+                .SetText("x" + t.Num.toString()), ConfigManager_1.ConfigManager.MotorFightConfig
+                .GetMotorFightItemType(e.Type));
         this.SetLeftTopIconVisible(i.Icon)
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(7).SetToggleState(t)
+        this.GetExtendToggle(7)
+            .SetToggleState(t)
     }
 }
 exports.CollectionGridItemPanel = CollectionGridItemPanel;
@@ -50,7 +56,8 @@ class CollectionGridItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         ]
     }
     OnStart() {
-        this.Q$l = new CollectionGridItemPanel, this.Q$l.CreateThenShowByActor(this.GetItem(0).GetOwner()), this.Q$l.OnClickCallBack = this.OnClickCb
+        this.Q$l = new CollectionGridItemPanel, this.Q$l.CreateThenShowByActor(this.GetItem(0)
+            .GetOwner()), this.Q$l.OnClickCallBack = this.OnClickCb
     }
     Refresh(t) {
         this.Q$l?.Refresh(t)

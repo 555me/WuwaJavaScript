@@ -8,7 +8,8 @@ const UE = require("ue"),
     MoraleTickPromise_1 = require("./MoraleTickPromise");
 class MoraleAreaPlotItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.PlotData = void 0, this.EnterConfig = void 0, this.LoopConfig = void 0, this.EnterTickPromise = void 0, this.NewUnlockTickPromise = void 0, this.LoopTickPromise = void 0
+        super(...arguments), this.PlotData = void 0, this.EnterConfig = void 0, this.LoopConfig = void 0, this
+            .EnterTickPromise = void 0, this.NewUnlockTickPromise = void 0, this.LoopTickPromise = void 0
     }
     async Init(t, i) {
         this.PlotData = i, await this.CreateThenShowByActorAsync(t.GetOwner())
@@ -25,7 +26,8 @@ class MoraleAreaPlotItem extends UiPanelBase_1.UiPanelBase {
         await super.OnBeforeStartAsync(), this.SetPlotActive(!1)
     }
     SetPlotActive(t) {
-        this.GetItem(0)?.SetUIActive(t)
+        this.GetItem(0)
+            ?.SetUIActive(t)
     }
     UpdatePlotState() {
         this.SetPlotActive(this.GetPlotIsActive())
@@ -33,16 +35,21 @@ class MoraleAreaPlotItem extends UiPanelBase_1.UiPanelBase {
     GetPlotIsActive() {
         var t = this.PlotData.FlagId,
             i = this.PlotData.AreaId;
-        return !!ModelManager_1.ModelManager.MoraleModel?.GetAreaData(i)?.GetFlag(t)?.IsActive
+        return !!ModelManager_1.ModelManager.MoraleModel?.GetAreaData(i)
+            ?.GetFlag(t)
+            ?.IsActive
     }
     SetPlotLight(t) {
-        this.GetItem(2)?.SetUIActive(t)
+        this.GetItem(2)
+            ?.SetUIActive(t)
     }
     SetPlotLightAlpha(t) {
-        this.GetItem(2)?.SetAlpha(t)
+        this.GetItem(2)
+            ?.SetAlpha(t)
     }
     SetPlotNewUnlock(t) {
-        this.GetUiNiagara(3)?.SetUIActive(t)
+        this.GetUiNiagara(3)
+            ?.SetUIActive(t)
     }
     Wyu() {
         this.SetPlotActive(!0), this.SetPlotLight(!0), this.Qyu(0), this.SetPlotNewUnlock(!1)
@@ -63,7 +70,8 @@ class MoraleAreaPlotItem extends UiPanelBase_1.UiPanelBase {
     }
     Jyu(t) {
         var i = t?.FloatCurve.Keys.Num() ?? 0;
-        return 1e3 * (t?.FloatCurve.Keys.Get(i - 1).Time ?? 1)
+        return 1e3 * (t?.FloatCurve.Keys.Get(i - 1)
+            .Time ?? 1)
     }
     Kyu(t, i) {
         return i?.GetFloatValue(t / 1e3) ?? 0
@@ -74,7 +82,8 @@ class MoraleAreaPlotItem extends UiPanelBase_1.UiPanelBase {
     async PlayEnterEffect() {
         if (!this.IsDestroyOrDestroying) {
             if (!this.EnterTickPromise) {
-                if (this.EnterConfig = ModelManager_1.ModelManager.MoraleModel.UiEnterConfig, !this.EnterConfig) return;
+                if (this.EnterConfig = ModelManager_1.ModelManager.MoraleModel.UiEnterConfig, !this.EnterConfig)
+                    return;
                 this.EnterTickPromise = MoraleTickPromise_1.MoraleTickPromise.Create({
                     StartCallback: this.Wyu.bind(this),
                     TickCallback: this.Qyu.bind(this)
@@ -86,7 +95,8 @@ class MoraleAreaPlotItem extends UiPanelBase_1.UiPanelBase {
     async PlayNewUnlockEffect() {
         if (!this.IsDestroyOrDestroying) {
             if (!this.NewUnlockTickPromise) {
-                if (this.EnterConfig = ModelManager_1.ModelManager.MoraleModel.UiEnterConfig, !this.EnterConfig) return;
+                if (this.EnterConfig = ModelManager_1.ModelManager.MoraleModel.UiEnterConfig, !this.EnterConfig)
+                    return;
                 this.NewUnlockTickPromise = MoraleTickPromise_1.MoraleTickPromise.Create({
                     StartCallback: this.zyu.bind(this),
                     EndCallback: this.SetPlotNewUnlock.bind(this, !1)
@@ -98,7 +108,8 @@ class MoraleAreaPlotItem extends UiPanelBase_1.UiPanelBase {
     async PlayLoopEffect() {
         if (!this.IsDestroyOrDestroying) {
             if (!this.LoopTickPromise) {
-                if (this.LoopConfig = ModelManager_1.ModelManager.MoraleModel.UiLoopConfig, !this.LoopConfig) return;
+                if (this.LoopConfig = ModelManager_1.ModelManager.MoraleModel.UiLoopConfig, !this.LoopConfig)
+                    return;
                 this.LoopTickPromise = MoraleTickPromise_1.MoraleTickPromise.Create({
                     StartCallback: this.Xyu.bind(this),
                     TickCallback: this.Yyu.bind(this),

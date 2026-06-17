@@ -41,7 +41,8 @@ class RoleSkinTrialInfo {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRoleSkinTrialInfo(t, i) {
-        return (i || new RoleSkinTrialInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RoleSkinTrialInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -74,12 +75,14 @@ class RoleSkinTrialInfo {
     roleicon(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     introduction(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     uiconfigid() {
         var t = this.J7.__offset(this.z7, 22);

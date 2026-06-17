@@ -14,13 +14,16 @@ class UiBehaviourHomeBtn {
         this.Lto && ControllerHolder_1.ControllerHolder.HomeBtnController.CreateHomeBtnFromView(this.Lto)
     }
     OnBeforeDestroy() {
-        this.Lto && this.Lto.Info && ControllerHolder_1.ControllerHolder.HomeBtnController.RemoveExtraCallback(this.Lto.Info.Name)
+        this.Lto && this.Lto.Info && ControllerHolder_1.ControllerHolder.HomeBtnController.RemoveExtraCallback(this
+            .Lto.Info.Name)
     }
     AddExtraAsyncCallback(t) {
-        this.Lto && this.Lto.Info && ControllerHolder_1.ControllerHolder.HomeBtnController.AddExtraAsyncCallback(this.Lto.Info.Name, t)
+        this.Lto && this.Lto.Info && ControllerHolder_1.ControllerHolder.HomeBtnController.AddExtraAsyncCallback(
+            this.Lto.Info.Name, t)
     }
     AddExtraCallback(t) {
-        this.Lto && this.Lto.Info && ControllerHolder_1.ControllerHolder.HomeBtnController.AddExtraCallback(this.Lto.Info.Name, t)
+        this.Lto && this.Lto.Info && ControllerHolder_1.ControllerHolder.HomeBtnController.AddExtraCallback(this.Lto
+            .Info.Name, t)
     }
 }
 exports.UiBehaviourHomeBtn = UiBehaviourHomeBtn;

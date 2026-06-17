@@ -11,10 +11,12 @@ class CheckTeleControlState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckTeleControlState(t, e) {
-        return (e || new CheckTeleControlState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckTeleControlState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckTeleControlState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckTeleControlState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckTeleControlState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class CheckTeleControlState {
         return t.endObject()
     }
     static createCheckTeleControlState(t, e, r, s, o) {
-        return CheckTeleControlState.startCheckTeleControlState(t), CheckTeleControlState.addType(t, e), CheckTeleControlState.addEntityId(t, r), CheckTeleControlState.addCompareType(t, s), CheckTeleControlState.addState(t, o), CheckTeleControlState.endCheckTeleControlState(t)
+        return CheckTeleControlState.startCheckTeleControlState(t), CheckTeleControlState.addType(t, e),
+            CheckTeleControlState.addEntityId(t, r), CheckTeleControlState.addCompareType(t, s),
+            CheckTeleControlState.addState(t, o), CheckTeleControlState.endCheckTeleControlState(t)
     }
 }
 exports.CheckTeleControlState = CheckTeleControlState;

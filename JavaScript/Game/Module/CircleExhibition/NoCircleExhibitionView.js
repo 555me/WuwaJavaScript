@@ -14,7 +14,9 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
     ReloadView(t, i) {
         var e, s = (this.DataLength = t) > this.ShowItemNum ? this.ShowItemNum + 1 : t;
         for (let t = 0; t < this.Items.length; t++) this.Items[t].SetActive(!1);
-        for (let t = 0; t < s; t++) t >= this.Items.length && (e = LguiUtil_1.LguiUtil.DuplicateActor(this.CreateSourceActor, this.ItemActor), (e = this.CreateItemFunction(e, t, this.ShowItemNum)).InitGap = this.Gap, this.Items.push(e)), this.Items[t].SetActive(!0);
+        for (let t = 0; t < s; t++) t >= this.Items.length && (e = LguiUtil_1.LguiUtil.DuplicateActor(this
+                .CreateSourceActor, this.ItemActor), (e = this.CreateItemFunction(e, t, this.ShowItemNum))
+            .InitGap = this.Gap, this.Items.push(e)), this.Items[t].SetActive(!0);
         this.SetData(i), this.InitItems(), this.ForceUnSelectItems(), this.AttachToIndex(0, 0)
     }
     MoveItems(t) {
@@ -26,7 +28,8 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
                 for (let t = 0; t < this.Items.length; t++) {
                     var e = this.Items[t],
                         s = (e.MoveItem(i), 0 <= e.ShowItemIndex && e.ShowItemIndex < this.DataLength);
-                    e.SetActive(s), e.ShowItemIndex === this.CurrentShowItemIndex && !e.GetSelectState() && s && (e.Select(), this.CurrentSelectState = !0)
+                    e.SetActive(s), e.ShowItemIndex === this.CurrentShowItemIndex && !e.GetSelectState() && s &&
+                        (e.Select(), this.CurrentSelectState = !0)
                 }
         }
     }
@@ -35,7 +38,8 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
             for (let t = 0; t < this.Items.length; t++) {
                 var i = this.Items[t],
                     e = 0 <= i.ShowItemIndex && i.ShowItemIndex < this.DataLength;
-                i.ShowItemIndex === this.CurrentShowItemIndex && !i.GetSelectState() && e && (i.Select(), this.CurrentSelectState = !0)
+                i.ShowItemIndex === this.CurrentShowItemIndex && !i.GetSelectState() && e && (i.Select(), this
+                    .CurrentSelectState = !0)
             }
     }
     ReCalculateOffset(t) {
@@ -47,7 +51,8 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
         var e = this.GetShowIndexItem(i);
         if (!e) return t;
         let s = e.GetItemPositionX(),
-            h = (0 !== this.CurrentDirection && (s = e.GetItemPositionY()), (s = -FLOATDURABLENUM < s && s < FLOATDURABLENUM ? 0 : s) + t);
+            h = (0 !== this.CurrentDirection && (s = e.GetItemPositionY()), (s = -FLOATDURABLENUM < s && s <
+                FLOATDURABLENUM ? 0 : s) + t);
         if (0 !== this.CurrentDirection && (h = s - t), 0 < t) {
             if (h < 0) return t
         } else if (0 < h) return t;
@@ -61,12 +66,15 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
             r = this.QKe(t, i),
             h = e + h * r,
             r = i + h;
-        return e = 0 < t ? r >= this.BoundDistance ? 0 < s ? s + this.BoundDistance : this.BoundDistance - i : h : r <= -1 * this.BoundDistance ? s < 0 ? s + -1 * this.BoundDistance : -1 * (this.BoundDistance + i) : h
+        return e = 0 < t ? r >= this.BoundDistance ? 0 < s ? s + this.BoundDistance : this.BoundDistance - i :
+            h : r <= -1 * this.BoundDistance ? s < 0 ? s + -1 * this.BoundDistance : -1 * (this.BoundDistance +
+                i) : h
     }
     QKe(t, i) {
         if (this.BoundDistance <= 0) return 0;
         let e = 1;
-        return e = 1 < (e = 0 < t && 0 <= i || t < 0 && i <= 0 ? Math.abs(i) / this.BoundDistance : e) ? 1 : e, MathUtils_1.MathUtils.Lerp(1, 0, e)
+        return e = 1 < (e = 0 < t && 0 <= i || t < 0 && i <= 0 ? Math.abs(i) / this.BoundDistance : e) ? 1 : e,
+            MathUtils_1.MathUtils.Lerp(1, 0, e)
     }
     FindAutoAttachItem() {
         return this.kKe()
@@ -76,16 +84,20 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
             s = 1e7;
         for (let i = 0; i < this.Items.length; i++) {
             let t = 0;
-            t = 0 === this.CurrentDirection ? Math.abs(this.Items[i].GetItemPositionX()) : Math.abs(this.Items[i].GetItemPositionY());
+            t = 0 === this.CurrentDirection ? Math.abs(this.Items[i].GetItemPositionX()) : Math.abs(this.Items[
+                i].GetItemPositionY());
             var h = 0 <= this.Items[i].ShowItemIndex && this.Items[i].ShowItemIndex < this.DataLength;
             t < s && h && (e = this.Items[i], s = t)
         }
-        return void 0 === e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "找不到可附着物体，拿第一个做保底"), e = this.Items[0]), e
+        return void 0 === e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "找不到可附着物体，拿第一个做保底"),
+            e = this.Items[0]), e
     }
     AttachItem(t) {
         let i = 0;
-        var e = this.FindNearestMiddleItem().ShowItemIndex;
-        return i = 0 < t ? e + t < this.DataLength ? e + t : this.DataLength - 1 : 0 < e + t ? e + t : 0, this.GetShowIndexItem(i)
+        var e = this.FindNearestMiddleItem()
+            .ShowItemIndex;
+        return i = 0 < t ? e + t < this.DataLength ? e + t : this.DataLength - 1 : 0 < e + t ? e + t : 0, this
+            .GetShowIndexItem(i)
     }
     Xyt(t) {
         return 0 === this.CurrentDirection ? this.$yt(t) : this.Yyt(t)
@@ -102,7 +114,8 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
         } else if (i < 0)
             for (let t = 0; t < this.Items.length; t++)
                 if (this.Items[t].ShowItemIndex === this.DataLength - 1)
-                    if (this.Items[t].GetItemPositionX() + i < -(this.ItemSizeX + this.Gap) * Math.ceil(this.ShowItemNum / 2)) return !1;
+                    if (this.Items[t].GetItemPositionX() + i < -(this.ItemSizeX + this.Gap) * Math.ceil(this
+                            .ShowItemNum / 2)) return !1;
         return !0
     }
     Yyt(t) {

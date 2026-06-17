@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckLevelPlayState = void 0;
 class FbCheckLevelPlayState {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Ezh = !1, this.Izh = 0, this._ch = !1, this.cch = void 0, this.Bch = !1, this.Cbo = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Ezh = !1, this.Izh = 0, this._ch = !1, this
+            .cch = void 0, this.Bch = !1, this.Cbo = void 0
     }
     static Create(t) {
         if (t) return new FbCheckLevelPlayState(t)

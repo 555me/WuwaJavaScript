@@ -10,7 +10,8 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
 class VisionAssemblePanelHandle extends SpecialPanelHandleBase_1.SpecialPanelHandleBase {
     constructor() {
         super(...arguments), this.u6_ = void 0, this.IsInCompare = !1, this.wbo = e => {
-            UiNavigationNewController_1.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty(), e && ModelManager_1.ModelManager.UiNavigationModel.MarkMoveInstantly()
+            UiNavigationNewController_1.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty(),
+                e && ModelManager_1.ModelManager.UiNavigationModel.MarkMoveInstantly()
         }
     }
     OnInit() {

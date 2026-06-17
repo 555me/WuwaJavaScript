@@ -47,13 +47,19 @@ class WorldMapScaleComponent extends MapComponent_1.MapComponent {
         this.HYa = e
     }
     Initialize() {
-        this.ScaleSlider.OnValueChangeCb.Unbind(), this.ScaleSlider.OnValueChangeCb.Bind(this.OnScaleSliderValueChanged), this.SetMapScale(ModelManager_1.ModelManager.WorldMapModel.MapScale, 0), this.ScaleSlider.SetMinValue(ModelManager_1.ModelManager.WorldMapModel.MapScaleMin, !1, !1), this.ScaleSlider.SetMaxValue(ModelManager_1.ModelManager.WorldMapModel.MapScaleMax, !1, !1), this.ScaleSlider.SetValue(this.MapScale, !1)
+        this.ScaleSlider.OnValueChangeCb.Unbind(), this.ScaleSlider.OnValueChangeCb.Bind(this
+            .OnScaleSliderValueChanged), this.SetMapScale(ModelManager_1.ModelManager.WorldMapModel
+            .MapScale, 0), this.ScaleSlider.SetMinValue(ModelManager_1.ModelManager.WorldMapModel
+            .MapScaleMin, !1, !1), this.ScaleSlider.SetMaxValue(ModelManager_1.ModelManager.WorldMapModel
+            .MapScaleMax, !1, !1), this.ScaleSlider.SetValue(this.MapScale, !1)
     }
     SetMapScale(e, t, a = !0, i = !0) {
         var s = this.MapScale,
-            e = MathCommon_1.MathCommon.Clamp(e, ModelManager_1.ModelManager.WorldMapModel.MapScaleMin, ModelManager_1.ModelManager.WorldMapModel.MapScaleMax),
+            e = MathCommon_1.MathCommon.Clamp(e, ModelManager_1.ModelManager.WorldMapModel.MapScaleMin,
+                ModelManager_1.ModelManager.WorldMapModel.MapScaleMax),
             r = (this.MapScale = e, ModelManager_1.ModelManager.WorldMapModel.MapScale = e, this.NYa.Map);
-        r.SetMapScale(e), r.SelfPlayerNode.D_SetRelativeScale3D(new UE.VectorDouble(1 / e, 1 / e, 1 / e)), i && this.ScaleSlider.SetValue(e, !1), a && this.ScaleChangeEvent?.(s, e, t)
+        r.SetMapScale(e), r.SelfPlayerNode.D_SetRelativeScale3D(new UE.VectorDouble(1 / e, 1 / e, 1 / e)), i &&
+            this.ScaleSlider.SetValue(e, !1), a && this.ScaleChangeEvent?.(s, e, t)
     }
 }
 exports.WorldMapScaleComponent = WorldMapScaleComponent;

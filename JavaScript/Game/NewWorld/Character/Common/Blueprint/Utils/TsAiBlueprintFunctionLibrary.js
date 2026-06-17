@@ -19,7 +19,9 @@ class TsAiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetDistanceByPlayer(t) {
         var e = Global_1.Global.BaseCharacter;
-        return e && (t = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid ? (t = t.ActorLocationProxy, e = e.CharacterActorComponent.ActorLocationProxy, Vector_1.Vector.Dist(t, e)) : Number.MAX_VALUE
+        return e && (t = EntitySystem_1.EntitySystem.GetComponent(t, 3))
+            ?.Valid ? (t = t.ActorLocationProxy, e = e.CharacterActorComponent.ActorLocationProxy, Vector_1
+                .Vector.Dist(t, e)) : Number.MAX_VALUE
     }
     static CheckPlayerGameplayTag(t, e) {
         var a = Global_1.Global.BaseCharacter;
@@ -74,7 +76,8 @@ class TsAiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static UpdateNpcPerformData(t, e, a, r, i) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
-        t && ((0, puerts_1.$set)(e, t.IsBeingAttacked), (0, puerts_1.$set)(a, t.IsBeingImpacted), (0, puerts_1.$set)(r, t.CollisionDirection), (0, puerts_1.$set)(i, t.CollisionStrength))
+        t && ((0, puerts_1.$set)(e, t.IsBeingAttacked), (0, puerts_1.$set)(a, t.IsBeingImpacted), (0, puerts_1
+            .$set)(r, t.CollisionDirection), (0, puerts_1.$set)(i, t.CollisionStrength))
     }
     static UpdateNpcStateData(t, e) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
@@ -89,17 +92,21 @@ class TsAiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return !!t && t.IsAiDriver
     }
     static GetRoleActor(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 63)?.GetRoleActor()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 63)
+            ?.GetRoleActor()
     }
     static SetFollowData(t, e, a) {}
     static GetFollowActor(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 63)?.GetAttributeSharerActors()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 63)
+            ?.GetAttributeSharerActors()
     }
     static Reset(t, e) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 63)?.Reset(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 63)
+            ?.Reset(e)
     }
     static GetToRoleDistance(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 63)?.GetToRoleDistance()
+        return EntitySystem_1.EntitySystem.GetComponent(t, 63)
+            ?.GetToRoleDistance()
     }
     static GetSummonType(t) {
         return 0

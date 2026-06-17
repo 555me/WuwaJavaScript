@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configSubtitleTextByRowNameAnd
     CONFIG_STAT_PREFIX = "configSubtitleTextByRowNameAndDatatableName.GetConfig(";
 exports.configSubtitleTextByRowNameAndDatatableName = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (t, e, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,21 @@ exports.configSubtitleTextByRowNameAndDatatableName = {
             if (o) {
                 var i = KEY_PREFIX + `#${t}#${e})`;
                 const m = ConfigCommon_1.ConfigCommon.GetConfig(i);
-                if (m) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
+                if (m) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), m
             }
-            if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && ConfigCommon_1.ConfigCommon.BindString(handleId, 2, e, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["RowName", t], ["DatatableName", e])) {
+            if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindString(handleId, 2, e, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["RowName", t], ["DatatableName", e])) {
                 i = void 0;
-                if ([a, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["RowName", t], ["DatatableName", e]), a) {
-                    const m = SubtitleText_1.SubtitleText.getRootAsSubtitleText(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
-                    return o && (a = KEY_PREFIX + `#${t}#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, m)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
+                if ([a, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["RowName", t], [
+                        "DatatableName", e
+                    ]), a) {
+                    const m = SubtitleText_1.SubtitleText.getRootAsSubtitleText(new byte_buffer_1.ByteBuffer(
+                        new Uint8Array(i.buffer)));
+                    return o && (a = KEY_PREFIX + `#${t}#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, m)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

@@ -11,7 +11,8 @@ class ItemInspectEffectPlayPerform extends ItemInspectEffectBase_1.ItemInspectEf
         var t = ModelManager_1.ModelManager.ItemInspectModel.CurItemId;
         for (const r of e.Tags) {
             var a = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r);
-            a && SceneInteractionManager_1.SceneInteractionManager.Get().PlayExtraEffectByTag(t, a, !1)
+            a && SceneInteractionManager_1.SceneInteractionManager.Get()
+                .PlayExtraEffectByTag(t, a, !1)
         }
         this.FinishExecute(!0)
     }

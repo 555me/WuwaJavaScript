@@ -9,9 +9,10 @@ const UE = require("ue"),
     DockyardTipsPanel_1 = require("./DockyardTipsPanel");
 class DockyardSellTipsPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.TipsPanel = void 0, this.SequencePlayer = void 0, this.Data = void 0, this.SellClick = void 0, this.$Yl = () => {
-            this.SellClick?.(this.Data.IncId, this.Data.ItemId)
-        }
+        super(...arguments), this.TipsPanel = void 0, this.SequencePlayer = void 0, this.Data = void 0, this
+            .SellClick = void 0, this.$Yl = () => {
+                this.SellClick?.(this.Data.IncId, this.Data.ItemId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,13 +23,16 @@ class DockyardSellTipsPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async XXl() {
-        this.TipsPanel = new DockyardTipsPanel_1.DockyardTipsPanel, await this.TipsPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.TipsPanel = new DockyardTipsPanel_1.DockyardTipsPanel, await this.TipsPanel
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     async OnBeforeStartAsync() {
         this.SequencePlayer = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), await this.XXl()
     }
     XYl() {
-        this.GetButton(1).RootUIComp.SetUIActive(0 < this.Data.Price)
+        this.GetButton(1)
+            .RootUIComp.SetUIActive(0 < this.Data.Price)
     }
     async OnShowAsyncImplementImplement() {
         var e = new CustomPromise_1.CustomPromise;

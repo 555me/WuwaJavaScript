@@ -18,7 +18,8 @@ class ConfigOverrideConditionListener {
                 if (this.upp(t)) return t
     }
     GetCurrentConfigId(e) {
-        return this.npp.get(e)?.CurrentOverrideConfigId
+        return this.npp.get(e)
+            ?.CurrentOverrideConfigId
     }
     AddListener(e, t, i, r) {
         if (e?.length) {
@@ -57,13 +58,15 @@ class ConfigOverrideConditionListener {
         return !0
     }
     upp(e) {
-        return 1 === e.ConditionType && !((e = e.ConditionString.split("#")).length < 2) && 1 === Number(e[0]) && (e = e[1], this.gpp(e))
+        return 1 === e.ConditionType && !((e = e.ConditionString.split("#"))
+            .length < 2) && 1 === Number(e[0]) && (e = e[1], this.gpp(e))
     }
     gpp(i) {
-        return (ModelManager_1.ModelManager.SceneTeamModel?.GetTeamEntities() ?? []).some(e => {
-            var t, e = e.Entity?.GetComponent(221);
-            return !!e && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i), e.HasTag(t))
-        })
+        return (ModelManager_1.ModelManager.SceneTeamModel?.GetTeamEntities() ?? [])
+            .some(e => {
+                var t, e = e.Entity?.GetComponent(221);
+                return !!e && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i), e.HasTag(t))
+            })
     }
     cpp(e) {
         var t = this.hpp.get(e) ?? 0;
@@ -85,7 +88,9 @@ class ConfigOverrideConditionListener {
     Cpp(e) {
         for (const r of e) {
             var t, i = this.npp.get(r);
-            i && (t = this.ResolveOverrideConfigRule(i.ConfigOverrides)?.OverrideConfigId) !== i.CurrentOverrideConfigId && (i.CurrentOverrideConfigId = t, i.Callback())
+            i && (t = this.ResolveOverrideConfigRule(i.ConfigOverrides)
+                ?.OverrideConfigId) !== i.CurrentOverrideConfigId && (i.CurrentOverrideConfigId = t, i
+            .Callback())
         }
     }
 }

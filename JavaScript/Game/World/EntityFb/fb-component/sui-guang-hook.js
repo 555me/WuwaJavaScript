@@ -12,10 +12,12 @@ class SuiGuangHook {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSuiGuangHook(t, i) {
-        return (i || new SuiGuangHook).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SuiGuangHook)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSuiGuangHook(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SuiGuangHook).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SuiGuangHook)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class SuiGuangHook {
     }
     hookActions(t, i) {
         var o = this.bb.__offset(this.bb_pos, 6);
-        return o ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     hookActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -31,7 +34,8 @@ class SuiGuangHook {
     }
     exitHookActions(t, i) {
         var o = this.bb.__offset(this.bb_pos, 8);
-        return o ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     exitHookActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -39,7 +43,8 @@ class SuiGuangHook {
     }
     finishActions(t, i) {
         var o = this.bb.__offset(this.bb_pos, 10);
-        return o ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     finishActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -88,7 +93,9 @@ class SuiGuangHook {
         return t.endObject()
     }
     static createSuiGuangHook(t, i, o, s, n) {
-        return SuiGuangHook.startSuiGuangHook(t), SuiGuangHook.addType(t, i), SuiGuangHook.addHookActions(t, o), SuiGuangHook.addExitHookActions(t, s), SuiGuangHook.addFinishActions(t, n), SuiGuangHook.endSuiGuangHook(t)
+        return SuiGuangHook.startSuiGuangHook(t), SuiGuangHook.addType(t, i), SuiGuangHook.addHookActions(t, o),
+            SuiGuangHook.addExitHookActions(t, s), SuiGuangHook.addFinishActions(t, n), SuiGuangHook
+            .endSuiGuangHook(t)
     }
 }
 exports.SuiGuangHook = SuiGuangHook;

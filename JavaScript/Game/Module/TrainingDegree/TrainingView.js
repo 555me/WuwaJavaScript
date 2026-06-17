@@ -17,7 +17,9 @@ class TrainingView {
     }
     Show(e, i) {
         var r;
-        e && (r = e.RootUIComp, (i = i ?? ModelManager_1.ModelManager.TrainingDegreeModel.GetTrainingDataList()) || r.SetUIActive(!1), this.Sui = new GenericLayoutNew_1.GenericLayoutNew(e, this.DRo), this.Sui.RebuildLayoutByDataNew(i), r.SetUIActive(!0))
+        e && (r = e.RootUIComp, (i = i ?? ModelManager_1.ModelManager.TrainingDegreeModel.GetTrainingDataList()) ||
+            r.SetUIActive(!1), this.Sui = new GenericLayoutNew_1.GenericLayoutNew(e, this.DRo), this.Sui
+            .RebuildLayoutByDataNew(i), r.SetUIActive(!0))
     }
     Clear() {
         this.Sui && this.Sui.ClearChildren(), this.Sui = void 0

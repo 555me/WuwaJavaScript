@@ -12,12 +12,14 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
         super(t, e), this.h7o = t
     }
     BulletLogicActionOnHitObstacles(t = void 0) {
-        if (t && t instanceof BulletHitActorData_1.BulletHitActorData && t.Entity && t.Entity.GetComponent(0).IsSceneItem()) {
+        if (t && t instanceof BulletHitActorData_1.BulletHitActorData && t.Entity && t.Entity.GetComponent(0)
+            .IsSceneItem()) {
             var e = t.Entity;
             if (e?.GetComponent(170) && this.CheckCondition(e)) {
                 var l = this.Bullet.GetBulletInfo(),
                     r = l.Attacker,
-                    i = e.GetComponent(1)?.ActorTransform ?? MathUtils_1.MathUtils.DefaultTransformDouble,
+                    i = e.GetComponent(1)
+                    ?.ActorTransform ?? MathUtils_1.MathUtils.DefaultTransformDouble,
                     o = this.h7o.CreateBulletRowName.Num(),
                     a = l.ContextId;
                 for (let t = 0; t < o; t++) {
@@ -43,13 +45,15 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
         var r = e.ExistTagsCondition.GameplayTags,
             i = r.Num();
         for (let t = 0; t < i; t++) {
-            var o = r.Get(t).TagId;
+            var o = r.Get(t)
+                .TagId;
             if (!l.HasTag(o)) return !1
         }
         var a = e.UnExistTagsCondition.GameplayTags,
             u = a.Num();
         for (let t = 0; t < u; t++) {
-            var n = a.Get(t).TagId;
+            var n = a.Get(t)
+                .TagId;
             if (l.HasTag(n)) return !1
         }
         return !0

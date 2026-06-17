@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, i, n) {
+var __decorate = this && this.__decorate || function (t, e, i, n) {
     var r, o = arguments.length,
         s = o < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, i, n);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (s = (o < 3 ? r(s) : 3 < o ? r(e, i, s) : r(e, i)) || s);
+        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (s = (o < 3 ? r(s) : 3 < o ? r(e, i, s) : r(e, i)) ||
+            s);
     return 3 < o && s && Object.defineProperty(e, i, s), s
 };
 Object.defineProperty(exports, "__esModule", {
@@ -21,7 +22,8 @@ const LanguageSystem_1 = require("../../../../Core/Common/LanguageSystem"),
     SOCKET_NAME = "MarkCase";
 let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.he = "", this.Om1 = void 0, this.qm1 = void 0, this.Ovr = void 0, this.han = void 0, this.lan = void 0, this._an = -1, this.$of = void 0, this.xrr = void 0, this.KQs = void 0
+        super(...arguments), this.he = "", this.Om1 = void 0, this.qm1 = void 0, this.Ovr = void 0, this.han =
+            void 0, this.lan = void 0, this._an = -1, this.$of = void 0, this.xrr = void 0, this.KQs = void 0
     }
     OnInit() {
         return this.Ovr = this.Entity.GetComponent(0), this.han = this.Entity.GetComponent(163), !0
@@ -55,12 +57,17 @@ let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityCompon
     }
     oCo() {
         var t;
-        this.xrr = LanguageSystem_1.LanguageSystem.PackageLanguage, this.KQs ? this.he = ConfigManager_1.ConfigManager.TextConfig.GetTextById(this.KQs) : this.han?.DropItemConfig ? (t = this.han.DropItemConfig.Config, this.he = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name)) : (t = this.Ovr?.GetEntityTidName()) && (this.he = PublicUtil_1.PublicUtil.GetConfigTextByKey(t))
+        this.xrr = LanguageSystem_1.LanguageSystem.PackageLanguage, this.KQs ? this.he = ConfigManager_1
+            .ConfigManager.TextConfig.GetTextById(this.KQs) : this.han?.DropItemConfig ? (t = this.han
+                .DropItemConfig.Config, this.he = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name)) :
+            (t = this.Ovr?.GetEntityTidName()) && (this.he = PublicUtil_1.PublicUtil.GetConfigTextByKey(t))
     }
     Gm1() {
-        var t = this.Ovr?.GetBaseInfo()?.HeadInfo,
+        var t = this.Ovr?.GetBaseInfo()
+            ?.HeadInfo,
             t = t ? ConfigManager_1.ConfigManager.NpcIconConfig?.GetNpcHeadInfo(t) : void 0;
-        this.Om1 = this.Ovr?.GetEntitySecondName(), this.Om1 || (this.Om1 = t?.SecondName), this.qm1 = this.Ovr?.GetEntityFunctionIcon(), this.qm1 || (this.qm1 = t?.FunctionPath)
+        this.Om1 = this.Ovr?.GetEntitySecondName(), this.Om1 || (this.Om1 = t?.SecondName), this.qm1 = this.Ovr
+            ?.GetEntityFunctionIcon(), this.qm1 || (this.qm1 = t?.FunctionPath)
     }
     get DropItemId() {
         return this.han?.DropItemConfig?.ConfigId
@@ -77,7 +84,15 @@ let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityCompon
     }
     uan() {
         var t;
-        return this.lan = this.Ovr.GetPbEntityInitData(), this.lan ? (t = this.Ovr.GetBaseInfo(), this.he = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidName), (t = (0, IComponent_1.getComponent)(this.lan.ComponentsData, "FightInteractComponent")) ? (this._an = t.LockRange, this.$of = t.LockControl ?? void 0) : (this._an = -1, this.$of = void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息", ["CreatureDataId", this.Ovr.GetCreatureDataId()], ["TidName", this.Ovr.GetBaseInfo()?.TidName], ["PbDataId", this.Ovr.GetPbDataId()]), !1)
+        return this.lan = this.Ovr.GetPbEntityInitData(), this.lan ? (t = this.Ovr.GetBaseInfo(), this.he =
+            PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidName), (t = (0, IComponent_1.getComponent)(this
+                .lan.ComponentsData, "FightInteractComponent")) ? (this._an = t.LockRange, this.$of = t
+                .LockControl ?? void 0) : (this._an = -1, this.$of = void 0), !0) : (Log_1.Log
+        .CheckError() && Log_1.Log.Error("Character", 28, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息", [
+                "CreatureDataId", this.Ovr.GetCreatureDataId()
+            ], ["TidName", this.Ovr.GetBaseInfo()
+                ?.TidName
+            ], ["PbDataId", this.Ovr.GetPbDataId()]), !1)
     }
     OnStart() {
         return this.uan() && this.oCo(), !0
@@ -86,13 +101,18 @@ let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityCompon
         return void 0 !== this.han
     }
     GetHeadStateSocketName() {
-        var t = this.Entity.GetComponent(0)?.GetBaseInfo()?.HeadStateViewConfig?.HeadStateSocketName;
+        var t = this.Entity.GetComponent(0)
+            ?.GetBaseInfo()
+            ?.HeadStateViewConfig?.HeadStateSocketName;
         return t || SOCKET_NAME
     }
     GetHeadStateOffset() {
-        var t = this.Ovr.GetBaseInfo()?.HeadStateViewConfig?.ZOffset;
-        return t || ((t = this.Entity.GetComponent(0)?.GetModelConfig()) ? t.名字Z偏移 : 0)
+        var t = this.Ovr.GetBaseInfo()
+            ?.HeadStateViewConfig?.ZOffset;
+        return t || ((t = this.Entity.GetComponent(0)
+            ?.GetModelConfig()) ? t.名字Z偏移 : 0)
     }
 };
-PawnInfoManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(131)], PawnInfoManageComponent), exports.PawnInfoManageComponent = PawnInfoManageComponent;
+PawnInfoManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(131)], PawnInfoManageComponent),
+    exports.PawnInfoManageComponent = PawnInfoManageComponent;
 //# sourceMappingURL=PawnInfoManageComponent.js.map

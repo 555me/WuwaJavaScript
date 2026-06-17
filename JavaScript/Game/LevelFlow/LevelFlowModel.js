@@ -11,19 +11,25 @@ const Log_1 = require("../../Core/Common/Log"),
     LevelFlowTiTanData_1 = require("./LevelFlowTiTanData");
 class LevelFlowModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.IsDebug = !1, this.IsIgnoreForceMove = !1, this._rf = void 0, this.urf = 0, this.TTf = void 0, this.BXd = 0, this.xXd = void 0, this.UUf = !1, this.dTm = new Set, this.Ovg = void 0, this.kXd = (e, t) => {
-            if (t)
-                if (e.SectionId !== this.xXd.SectionId) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "section回调异常");
-                else if (this.xXd.Exit(), this.BXd++, this.BXd < this.TTf.GetCapacity()) {
-                const e = this.TTf.GetSection(this.BXd);
-                e && (this.xXd = e, this.OXd(e))
-            } else this.wXt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelFlowFinished);
-            else this.ResetLevelFlow()
-        }, this.Lrm = (e, t) => {
-            this.UUf ? (this.wXt(), this.Ovg?.(t), this.Ovg = void 0) : t ? e.SectionId !== this.xXd.SectionId ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "section回调异常") : this.xXd.Enter() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "回退都失败了，怎么能成功呢")
-        }, this.mTm = (e, t) => {
-            t && this.dTm.delete(e)
-        }
+        super(...arguments), this.IsDebug = !1, this.IsIgnoreForceMove = !1, this._rf = void 0, this.urf = 0,
+            this.TTf = void 0, this.BXd = 0, this.xXd = void 0, this.UUf = !1, this.dTm = new Set, this.Ovg =
+            void 0, this.kXd = (e, t) => {
+                if (t)
+                    if (e.SectionId !== this.xXd.SectionId) Log_1.Log.CheckError() && Log_1.Log.Error(
+                        "LevelFlow", 58, "section回调异常");
+                    else if (this.xXd.Exit(), this.BXd++, this.BXd < this.TTf.GetCapacity()) {
+                    const e = this.TTf.GetSection(this.BXd);
+                    e && (this.xXd = e, this.OXd(e))
+                } else this.wXt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelFlowFinished);
+                else this.ResetLevelFlow()
+            }, this.Lrm = (e, t) => {
+                this.UUf ? (this.wXt(), this.Ovg?.(t), this.Ovg = void 0) : t ? e.SectionId !== this.xXd
+                    .SectionId ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "section回调异常") :
+                    this.xXd.Enter() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58,
+                        "回退都失败了，怎么能成功呢")
+            }, this.mTm = (e, t) => {
+                t && this.dTm.delete(e)
+            }
     }
     InitTaskTreeInfo(e, t) {
         this._rf = e, this.urf = t
@@ -32,7 +38,8 @@ class LevelFlowModel extends ModelBase_1.ModelBase {
         this.TTf = new LevelFlowTiTanData_1.LevelFlowTiTanData, this.TTf.Init()
     }
     StartLevelFlow(e) {
-        this.TTf.GetCapacity() <= 0 || (this.UUf = !1, this.BXd = e, (e = this.TTf.GetSection(this.BXd)) && (this.xXd = e, this.OXd(e)))
+        this.TTf.GetCapacity() <= 0 || (this.UUf = !1, this.BXd = e, (e = this.TTf.GetSection(this.BXd)) && (
+            this.xXd = e, this.OXd(e)))
     }
     OnTick(e) {
         if (this.xXd) {

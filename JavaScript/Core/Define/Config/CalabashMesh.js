@@ -26,7 +26,8 @@ class CalabashMesh {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsCalabashMesh(t, s) {
-        return (s || new CalabashMesh).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new CalabashMesh)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -42,7 +43,8 @@ class CalabashMesh {
     oldeffects(t, s) {
         var e = this.J7.__offset(this.z7, 8),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     oldeffectsLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -54,7 +56,8 @@ class CalabashMesh {
     neweffects(t, s) {
         var e = this.J7.__offset(this.z7, 10),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     neweffectsLength() {
         var t = this.J7.__offset(this.z7, 10);

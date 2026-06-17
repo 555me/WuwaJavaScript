@@ -22,7 +22,9 @@ class TotalTopUpPickRoleItemPanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var t, i;
-        0 < e.CurrentRoleId || (this.ETt = e.CurrentItemId, i = e.CurrentSelectItemConfigData, t = this.GetText(0), i = new LguiUtil_1.TableTextArgNew(i?.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "Text_ItemNameShowCount_Text", i, e.CurrentItemCount))
+        0 < e.CurrentRoleId || (this.ETt = e.CurrentItemId, i = e.CurrentSelectItemConfigData, t = this.GetText(
+            0), i = new LguiUtil_1.TableTextArgNew(i?.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(t,
+            "Text_ItemNameShowCount_Text", i, e.CurrentItemCount))
     }
 }
 exports.TotalTopUpPickRoleItemPanel = TotalTopUpPickRoleItemPanel;

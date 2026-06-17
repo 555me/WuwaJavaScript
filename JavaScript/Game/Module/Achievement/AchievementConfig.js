@@ -43,76 +43,100 @@ class AchievementConfig extends ConfigBase_1.ConfigBase {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Desc)
     }
     GetAchievementHiddenState(e) {
-        return this.GetAchievementConfig(e).Hidden
+        return this.GetAchievementConfig(e)
+            .Hidden
     }
     GetAchievementNextLink(e) {
-        return this.GetAchievementConfig(e).NextLink
+        return this.GetAchievementConfig(e)
+            .NextLink
     }
     GetThirdPartyTrophyId(e) {
-        return this.GetAchievementConfig(e).ThirdPartyTrophyId
+        return this.GetAchievementConfig(e)
+            .ThirdPartyTrophyId
     }
     GetExternalTrophyId(e) {
-        return this.GetAchievementConfig(e).ExternalTrophyId
+        return this.GetAchievementConfig(e)
+            .ExternalTrophyId
     }
     GetGPExternalTrophyId(e) {
-        return this.GetAchievementConfig(e).GPExternalTrophyId
+        return this.GetAchievementConfig(e)
+            .GPExternalTrophyId
     }
     GetXSXExternalTrophyId(e) {
-        return this.GetAchievementConfig(e).XSXExternalTrophyId
+        return this.GetAchievementConfig(e)
+            .XSXExternalTrophyId
     }
     GetAchievementLevel(e) {
-        return this.GetAchievementConfig(e).Level
+        return this.GetAchievementConfig(e)
+            .Level
     }
     GetAchievementGroup(e) {
-        return this.GetAchievementConfig(e).GroupId
+        return this.GetAchievementConfig(e)
+            .GroupId
     }
     GetAchievementIcon(e) {
-        return this.GetAchievementConfig(e).IconPath
+        return this.GetAchievementConfig(e)
+            .IconPath
     }
     GetAchievementReward(e) {
         var t;
-        return 0 < (t = this.GetAchievementConfig(e).OverrideDropId) ? ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t)?.DropPreview : (t = this.GetAchievementStarLevelConfig(this.GetAchievementLevel(e)).DropId, ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t).DropPreview)
+        return 0 < (t = this.GetAchievementConfig(e)
+                .OverrideDropId) ? ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t)
+            ?.DropPreview : (t = this.GetAchievementStarLevelConfig(this.GetAchievementLevel(e))
+                .DropId, ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t)
+                .DropPreview)
     }
     GetAchievementGroupTitle(e) {
         e = this.GetAchievementGroupConfig(e);
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name)
     }
     GetAchievementGroupSort(e) {
-        return this.GetAchievementGroupConfig(e).Sort
+        return this.GetAchievementGroupConfig(e)
+            .Sort
     }
     GetAchievementGroupIcon(e) {
-        return this.GetAchievementGroupConfig(e).Icon
+        return this.GetAchievementGroupConfig(e)
+            .Icon
     }
     GetAchievementGroupSmallIcon(e) {
-        return this.GetAchievementGroupConfig(e).SmallIcon
+        return this.GetAchievementGroupConfig(e)
+            .SmallIcon
     }
     GetAchievementGroupBackgroundIcon(e) {
-        return this.GetAchievementGroupConfig(e).BackgroundIcon
+        return this.GetAchievementGroupConfig(e)
+            .BackgroundIcon
     }
     GetAchievementGroupEnable(e) {
-        return this.GetAchievementGroupConfig(e).Enable
+        return this.GetAchievementGroupConfig(e)
+            .Enable
     }
     GetAchievementGroupReward(e) {
         e = this.GetAchievementGroupConfig(e);
-        if (e.DropId) return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e.DropId)?.DropPreview
+        if (e.DropId) return ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e.DropId)
+            ?.DropPreview
     }
     GetAchievementGroupCategory(e) {
-        return this.GetAchievementGroupConfig(e).Category
+        return this.GetAchievementGroupConfig(e)
+            .Category
     }
     GetCategoryOriginalTitle(e) {
-        return this.GetAchievementCategory(e)?.Name ?? ""
+        return this.GetAchievementCategory(e)
+            ?.Name ?? ""
     }
     GetCategoryTitle(e) {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.GetCategoryOriginalTitle(e))
     }
     GetCategoryTexture(e) {
-        return this.GetAchievementCategory(e)?.TexturePath ?? ""
+        return this.GetAchievementCategory(e)
+            ?.TexturePath ?? ""
     }
     GetCategorySprite(e) {
-        return this.GetAchievementCategory(e)?.SpritePath ?? ""
+        return this.GetAchievementCategory(e)
+            ?.SpritePath ?? ""
     }
     GetCategoryFunctionType(e) {
-        return this.GetAchievementCategory(e).FunctionType
+        return this.GetAchievementCategory(e)
+            .FunctionType
     }
 }
 exports.AchievementConfig = AchievementConfig;

@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ActivityLongShanData = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
-    LongShanScoreRewardByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/LongShanScoreRewardByActivityId"),
+    LongShanScoreRewardByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/LongShanScoreRewardByActivityId"),
     LongShanStageAll_1 = require("../../../../../Core/Define/ConfigQuery/LongShanStageAll"),
     LongShanTaskById_1 = require("../../../../../Core/Define/ConfigQuery/LongShanTaskById"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
@@ -18,12 +19,16 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     TASK_FINISH_PERCENT = 100;
 class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.StageIds = void 0, this.ROe = void 0, this.ScoreRewardIds = [], this.cz1 = new Map, this.ScoreItemId = 0, this.ScoreItemTotal = 0, this.TaskSort = (e, t) => {
-            var r, i;
-            return e.mMs !== t.mMs ? e.mMs ? 1 : -1 : e.dMs !== t.dMs ? e.dMs ? -1 : 1 : (r = LongShanTaskById_1.configLongShanTaskById.GetConfig(e.s5n).SortId) !== (i = LongShanTaskById_1.configLongShanTaskById.GetConfig(t.s5n).SortId) ? r - i : e.s5n - t.s5n
-        }, this.GetScoreItemCount = () => {
-            return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ScoreItemId)
-        }
+        super(...arguments), this.StageIds = void 0, this.ROe = void 0, this.ScoreRewardIds = [], this.cz1 =
+            new Map, this.ScoreItemId = 0, this.ScoreItemTotal = 0, this.TaskSort = (e, t) => {
+                var r, i;
+                return e.mMs !== t.mMs ? e.mMs ? 1 : -1 : e.dMs !== t.dMs ? e.dMs ? -1 : 1 : (r =
+                    LongShanTaskById_1.configLongShanTaskById.GetConfig(e.s5n)
+                    .SortId) !== (i = LongShanTaskById_1.configLongShanTaskById.GetConfig(t.s5n)
+                    .SortId) ? r - i : e.s5n - t.s5n
+            }, this.GetScoreItemCount = () => {
+                return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ScoreItemId)
+            }
     }
     OnInit(e) {
         this.InitScoreReward()
@@ -39,23 +44,29 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
         if (r)
             for (const a of r) {
                 var i = this.GetScoreRewardDataById(a);
-                i ? i.Achieved = !0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 71, "[LongShanActivity] 奖励Id不存在", ["ActivityId", this.Id], ["RewardId", a])
+                i ? i.Achieved = !0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 71,
+                    "[LongShanActivity] 奖励Id不存在", ["ActivityId", this.Id], ["RewardId", a])
             }
     }
     InitScoreReward() {
         this.cz1.clear(), this.ScoreRewardIds = [];
-        for (const t of LongShanScoreRewardByActivityId_1.configLongShanScoreRewardByActivityId.GetConfigList(this.Id) ?? []) {
+        for (const t of LongShanScoreRewardByActivityId_1.configLongShanScoreRewardByActivityId.GetConfigList(
+                this.Id) ?? []) {
             this.ScoreRewardIds.push(t.Id);
             var e = new LongShanScoreRewardData_1.LongShanScoreRewardData;
-            e.Id = t.Id, e.Goal = t.Score, e.DropId = t.DropId, e.GetCurrentScore = this.GetScoreItemCount, this.ScoreItemId = t.ItemId, this.ScoreItemTotal = Math.max(this.ScoreItemTotal, e.Goal), this.cz1.set(t.Id, e)
+            e.Id = t.Id, e.Goal = t.Score, e.DropId = t.DropId, e.GetCurrentScore = this.GetScoreItemCount, this
+                .ScoreItemId = t.ItemId, this.ScoreItemTotal = Math.max(this.ScoreItemTotal, e.Goal), this.cz1
+                .set(t.Id, e)
         }
     }
     UpdateStage(e) {
         for (const i of e) {
             var t, r = this.ROe.get(i.s5n);
-            r && (t = new LongShanStageInfo_1.LongShanStageInfo(i), this.ROe.set(i.s5n, t), this.OnStageInfoChange(r, t))
+            r && (t = new LongShanStageInfo_1.LongShanStageInfo(i), this.ROe.set(i.s5n, t), this
+                .OnStageInfoChange(r, t))
         }
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LongShanUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LongShanUpdate), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     OnStageInfoChange(e, t) {
         for (var [r, i] of e.TaskInfoMap) {
@@ -64,7 +75,10 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
         }
     }
     OnStageTaskInfoChange(e, t, r) {
-        !t.dMs && r.dMs && 0 < (t = LongShanTaskById_1.configLongShanTaskById.GetConfig(e).JumpId) && 8 === (r = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(t)).SkipName && (e = Number(r.Val1), ModelManager_1.ModelManager.MapModel?.RemoveMapMarksByConfigId(7, e))
+        !t.dMs && r.dMs && 0 < (t = LongShanTaskById_1.configLongShanTaskById.GetConfig(e)
+                .JumpId) && 8 === (r = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(t))
+            .SkipName && (e = Number(r.Val1), ModelManager_1.ModelManager.MapModel?.RemoveMapMarksByConfigId(7,
+                e))
     }
     UpdateScoreRewardStatus(e) {
         for (const r of e) {
@@ -77,13 +91,15 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     GetStageInfoById(e) {
-        var t = this.ROe?.get(e)?.ProtoStageInfo;
+        var t = this.ROe?.get(e)
+            ?.ProtoStageInfo;
         if (t) {
             if (t.CMs) return t
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71, "龙山活动阶段数据为空", ["stageId", e])
     }
     GetStageInfoByIdIncludeLock(e) {
-        var t = this.ROe?.get(e)?.ProtoStageInfo;
+        var t = this.ROe?.get(e)
+            ?.ProtoStageInfo;
         if (t) return t;
         Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71, "龙山活动阶段数据为空", ["stageId", e])
     }
@@ -96,15 +112,19 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
     }
     GetProgress(e) {
         var t, e = this.GetStageInfoById(e);
-        return e ? (t = e.cMs.filter(e => e.mMs).length, Math.ceil(t / e.cMs.length * 100)) : 0
+        return e ? (t = e.cMs.filter(e => e.mMs)
+            .length, Math.ceil(t / e.cMs.length * 100)) : 0
     }
     IsStageUnlock(e) {
         var t = this.IsStageReachOpenTime(e);
-        return this.GetStageInfoByIdIncludeLock(e).CMs && t
+        return this.GetStageInfoByIdIncludeLock(e)
+            .CMs && t
     }
     IsStageReachOpenTime(e) {
         var t, r = this.GetStageInfoByIdIncludeLock(e);
-        return r ? (t = TimeUtil_1.TimeUtil.GetServerTimeStamp(), 0 === (r = Number(MathUtils_1.MathUtils.LongToBigInt(r.Pps))) || r < t) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71, "龙山活动阶段数据为空", ["stageId", e]), !1)
+        return r ? (t = TimeUtil_1.TimeUtil.GetServerTimeStamp(), 0 === (r = Number(MathUtils_1.MathUtils
+            .LongToBigInt(r.Pps))) || r < t) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71,
+            "龙山活动阶段数据为空", ["stageId", e]), !1)
     }
     GetScoreRewardRelativeProgress(t) {
         var e = this.GetAllScoreRewardData(),
@@ -116,10 +136,12 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
     }
     CheckStageRed(e) {
         var t = this.GetStageInfoById(e);
-        return !!t && (!ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, e, 0, 0) || 0 <= t.cMs.findIndex(e => e.dMs && !e.mMs))
+        return !!t && (!ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, e, 0, 0) ||
+            0 <= t.cMs.findIndex(e => e.dMs && !e.mMs))
     }
     SaveNewStageFlag(e) {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, e, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, e, 0, 0, 1), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     CheckAnyStageRed() {
         if (this.StageIds)
@@ -144,7 +166,8 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData {
         return !0
     }
     GetAllScoreRewardData() {
-        return Array.from(this.cz1.values()).sort((e, t) => e.Goal - t.Goal)
+        return Array.from(this.cz1.values())
+            .sort((e, t) => e.Goal - t.Goal)
     }
     GetScoreRewardDataById(e) {
         return this.cz1.get(e)

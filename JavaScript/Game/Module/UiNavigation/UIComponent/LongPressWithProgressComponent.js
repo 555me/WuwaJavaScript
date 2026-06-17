@@ -10,7 +10,8 @@ class LongPressWithProgressComponent extends HotKeyComponent_1.HotKeyComponent {
         super(...arguments), this.gct = void 0, this.rkf = () => {
             var e = this.OnGetProgress();
             if (this.IsPress) {
-                if (1 <= e) return this.CurComponent?.SetLongPressState(0), this.ReleaseWithoutCheck(), void this.okf()
+                if (1 <= e) return this.CurComponent?.SetLongPressState(0), this.ReleaseWithoutCheck(),
+                    void this.okf()
             } else if (e <= 0) return this.CurComponent?.SetLongPressState(0), void this.okf();
             this.CurComponent?.SetLongPressState(e)
         }
@@ -19,7 +20,8 @@ class LongPressWithProgressComponent extends HotKeyComponent_1.HotKeyComponent {
         this.gct || (this.gct = TimerSystem_1.GameplayTimerSystem.Forever(this.rkf, TimerSystem_1.MIN_TIME))
     }
     OnPress(e) {
-        UiNavigationNewController_1.UiNavigationNewController.SimulationPointDown(e.BindButtonTag, e.Id), this.nkf()
+        UiNavigationNewController_1.UiNavigationNewController.SimulationPointDown(e.BindButtonTag, e.Id), this
+            .nkf()
     }
     OnRelease(e) {
         UiNavigationNewController_1.UiNavigationNewController.SimulationPointUp(e.BindButtonTag, e.Id)

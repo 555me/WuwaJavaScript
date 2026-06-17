@@ -8,17 +8,20 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RacingBetsLegMatchData_1 = require("./RacingBetsLegMatchData");
 class RacingBetsGroupMatchData {
     constructor() {
-        this.Id = 0, this.HIc = void 0, this.$Ic = [], this.kxh = 1, this.ADC = [], this.Dxc = [], this.Zxp = [], this.z3p = [], this.J3p = []
+        this.Id = 0, this.HIc = void 0, this.$Ic = [], this.kxh = 1, this.ADC = [], this.Dxc = [], this.Zxp = [],
+            this.z3p = [], this.J3p = []
     }
     Init(t) {
-        this.Id = t.ZZ_, this.HIc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsGroupMatch(this.Id), this.kxh = this.HIc.Type, this.QIc(t.tJ_), this.Dxc = t.iJ_, this.pap(t.dTC)
+        this.Id = t.ZZ_, this.HIc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsGroupMatch(this.Id),
+            this.kxh = this.HIc.Type, this.QIc(t.tJ_), this.Dxc = t.iJ_, this.pap(t.dTC)
     }
     Refresh(t) {
         this.Dxc = t.iJ_, this.pap(t.dTC)
     }
     pap(t) {
         this.ADC = [];
-        for (const e of t) 1 !== (ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(e))?.Type && this.ADC.push(e);
+        for (const e of t) 1 !== (ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(e))
+            ?.Type && this.ADC.push(e);
         if (0 < this.Dxc.length) {
             const s = new Set(this.Dxc);
             this.Zxp = this.ADC.filter(t => !s.has(t))
@@ -82,11 +85,17 @@ class RacingBetsGroupMatchData {
         return t
     }
     GetMatchDangoListByLastScheduleAdvanced() {
-        var t = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigById(this.HIc.DangoSourceMatchScheduleId),
+        var t = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigById(this.HIc
+                .DangoSourceMatchScheduleId),
             e = t.AdvancedDangoIdTargetGroupMatchList.find(t => t !== this.Id);
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 71, "上一赛程晋级的团子去向配置错误", ["groupMatchId", this.Id], ["scheduleId", t.Id]), [];
-        const s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(e).GetInGameDangoList();
-        return 0 === s.length ? [] : ModelManager_1.ModelManager.RacingBetsModel.GetAdvanceMatchDangoList(this.HIc.DangoSourceMatchScheduleId).filter(t => !s.includes(t))
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 71, "上一赛程晋级的团子去向配置错误", [
+            "groupMatchId", this.Id
+        ], ["scheduleId", t.Id]), [];
+        const s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(e)
+            .GetInGameDangoList();
+        return 0 === s.length ? [] : ModelManager_1.ModelManager.RacingBetsModel.GetAdvanceMatchDangoList(this.HIc
+                .DangoSourceMatchScheduleId)
+            .filter(t => !s.includes(t))
     }
     GetTimeRange() {
         let t = 0,

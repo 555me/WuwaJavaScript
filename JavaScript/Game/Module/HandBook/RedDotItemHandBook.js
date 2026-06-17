@@ -19,7 +19,8 @@ class RedDotItemHandBook extends RedDotBase_1.RedDotBase {
             var t = n.length;
             for (let e = 0; e < t; e++) {
                 var a = n[e];
-                if (ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookConfigById(a.Id).Type === r && !a.IsRead) return !0
+                if (ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookConfigById(a.Id)
+                    .Type === r && !a.IsRead) return !0
             }
         }
         return !1

@@ -19,7 +19,9 @@ class GuardianHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         super.ActiveBattleHeadState(e), this.RefreshHp(), this.Hlt()
     }
     OnStart() {
-        this.pnt = this.GetSprite(2).GetParentAsUIItem().GetWidth()
+        this.pnt = this.GetSprite(2)
+            .GetParentAsUIItem()
+            .GetWidth()
     }
     GetResourceId() {
         return "UiItem_GuardianState_Prefab"
@@ -32,13 +34,15 @@ class GuardianHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         this.Cst(t), e ? this.PlayBarAnimation(t) : this.StopBarLerpAnimation()
     }
     Cst(e) {
-        this.GetSprite(0).SetFillAmount(e)
+        this.GetSprite(0)
+            .SetFillAmount(e)
     }
     OnBeginBarAnimation(e) {
         this.ast(e)
     }
     StopBarLerpAnimation() {
-        super.StopBarLerpAnimation(), this.GetSprite(1).SetUIActive(!1)
+        super.StopBarLerpAnimation(), this.GetSprite(1)
+            .SetUIActive(!1)
     }
     OnLerpBarBufferPercent(e) {
         this.ast(e)
@@ -50,7 +54,8 @@ class GuardianHeadState extends HeadStateViewBase_1.HeadStateViewBase {
     }
     Hlt() {
         var e = this.GetHpColor();
-        e && (e = UE.Color.FromHex(e), this.GetSprite(0)?.SetColor(e))
+        e && (e = UE.Color.FromHex(e), this.GetSprite(0)
+            ?.SetColor(e))
     }
     RefreshOnCampChanged() {
         this.Hlt()

@@ -22,13 +22,16 @@ class LevelEventFocusOnMapMark extends LevelGeneralBase_1.LevelEventBase {
                 this.yu_(a.MapMarkType);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 63, "[LevelEventFocusOnMapMark]未定义类型", ["MapMarkType", a.MapMarkType.Type]), this.Finish()
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 63,
+                        "[LevelEventFocusOnMapMark]未定义类型", ["MapMarkType", a.MapMarkType.Type]), this
+                    .Finish()
         } else this.Finish()
     }
     vu_(e) {
         var e = e.MarkId,
             r = ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(e);
-        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 63, "[LevelEventFocusOnMapMark]HandleCustomMapFocus->找不到对应的标记配置", ["markId", e]) : (e = {
+        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 63,
+            "[LevelEventFocusOnMapMark]HandleCustomMapFocus->找不到对应的标记配置", ["markId", e]) : (e = {
             MarkId: e,
             MarkType: r.ObjectType
         }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, e)), this.Finish()
@@ -36,12 +39,14 @@ class LevelEventFocusOnMapMark extends LevelGeneralBase_1.LevelEventBase {
     yu_(e) {
         const r = e.QuestId;
         var e = ModelManager_1.ModelManager.MapModel.GetMarkByQuestId(r);
-        void 0 === e ? WorldMapController_1.WorldMapController.StartListenChildQuestNodeStatusChangedAndOpenWorldMap(r) : (e = {
-            MarkId: e.MarkId,
-            MarkType: e.MarkType
-        }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, e, () => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapOpenedForQuestMapFocus, r)
-        })), this.Finish()
+        void 0 === e ? WorldMapController_1.WorldMapController
+            .StartListenChildQuestNodeStatusChangedAndOpenWorldMap(r) : (e = {
+                MarkId: e.MarkId,
+                MarkType: e.MarkType
+            }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, e, () => {
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapOpenedForQuestMapFocus,
+                    r)
+            })), this.Finish()
     }
 }
 exports.LevelEventFocusOnMapMark = LevelEventFocusOnMapMark;

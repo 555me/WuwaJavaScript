@@ -31,18 +31,29 @@ class PhantomArenaFunctionalArea extends UiPanelBase_1.UiPanelBase {
         await this.Ri1()
     }
     async Ri1() {
-        var e = [this.GetItem(0), this.GetItem(1), this.GetItem(2), this.GetItem(3), this.GetItem(4), this.GetItem(5), this.GetItem(6)],
+        var e = [this.GetItem(0), this.GetItem(1), this.GetItem(2), this.GetItem(3), this.GetItem(4), this
+                .GetItem(5), this.GetItem(6)
+            ],
             a = e.length,
             r = [];
         for (let t = 0; t < PhantomArenaDefine_1.functionAreaTypeList.length && !(t >= a); t++) {
             var i, n, s = e[t],
                 o = PhantomArenaDefine_1.functionAreaTypeList[t];
-            1 === o ? (i = new PhantomArenaAreaFunctionalItem_1.PhantomArenaAreaFunctionalItem, r.push(i.CreateThenShowByActorAsync(s.GetOwner())), (n = new PhantomArenaAreaFunctionalProxy_1.PhantomArenaAreaFunctionalProxy(t, this)).SetAreaItem(i), this.CardProxyMap.set(t, n), this.ParentArea.ViewProxy.CanvasManager.AddAreaCanvas(n)) : 0 === o && (i = new PhantomArenaAreaMonsterItem_1.PhantomArenaAreaMonsterItem, r.push(i.CreateThenShowByActorAsync(s.GetOwner())), (n = new PhantomArenaAreaMonsterProxy_1.PhantomArenaAreaMonsterProxy(t, this)).SetAreaItem(i), this.CardProxyMap.set(t, n), this.ParentArea.ViewProxy.CanvasManager.AddAreaCanvas(n))
+            1 === o ? (i = new PhantomArenaAreaFunctionalItem_1.PhantomArenaAreaFunctionalItem, r.push(i
+                    .CreateThenShowByActorAsync(s.GetOwner())), (n = new PhantomArenaAreaFunctionalProxy_1
+                    .PhantomArenaAreaFunctionalProxy(t, this))
+                .SetAreaItem(i), this.CardProxyMap.set(t, n), this.ParentArea.ViewProxy.CanvasManager
+                .AddAreaCanvas(n)) : 0 === o && (i = new PhantomArenaAreaMonsterItem_1
+                .PhantomArenaAreaMonsterItem, r.push(i.CreateThenShowByActorAsync(s.GetOwner())), (n =
+                    new PhantomArenaAreaMonsterProxy_1.PhantomArenaAreaMonsterProxy(t, this))
+                .SetAreaItem(i), this.CardProxyMap.set(t, n), this.ParentArea.ViewProxy.CanvasManager
+                .AddAreaCanvas(n))
         }
         await Promise.all(r)
     }
     SetAllCardProxyUseActiveState(t, e) {
-        for (const a of this.CardProxyMap.values()) t && a.CheckSettingCardCondition(e) ? a.SetCanUseStateActive(t) : a.SetCanUseStateActive(!1)
+        for (const a of this.CardProxyMap.values()) t && a.CheckSettingCardCondition(e) ? a
+            .SetCanUseStateActive(t) : a.SetCanUseStateActive(!1)
     }
     CheckSettingCardPosition(t) {
         for (const e of this.CardProxyMap.values())
@@ -55,19 +66,28 @@ class PhantomArenaFunctionalArea extends UiPanelBase_1.UiPanelBase {
     RefreshStateByDragCard(t) {
         let e = -1,
             a = PhantomArenaDefine_1.DISTANCE_MAX;
-        for (var [r, i] of this.CardProxyMap) i.IsCanSettingCard(t) && i.Distance < a && (a = i.Distance, e = r);
+        for (var [r, i] of this.CardProxyMap) i.IsCanSettingCard(t) && i.Distance < a && (a = i.Distance, e =
+        r);
         var n;
-        this.Zo1 !== e && (-1 === this.Zo1 && -1 !== e ? this.SetAllCardProxyUseActiveState(!0, t) : -1 !== this.Zo1 && -1 === e && this.SetAllCardProxyUseActiveState(!1, t), -1 !== this.Zo1 && (n = this.CardProxyMap.get(this.Zo1)) && n.SetHoverStateActive(!1), -1 !== e && (n = this.CardProxyMap.get(e)) && n.SetHoverStateActive(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "找到放置区的位置", ["LastProxyIndex", this.Zo1], ["CurrentProxyIndex", e]), this.Zo1 = e)
+        this.Zo1 !== e && (-1 === this.Zo1 && -1 !== e ? this.SetAllCardProxyUseActiveState(!0, t) : -1 !== this
+            .Zo1 && -1 === e && this.SetAllCardProxyUseActiveState(!1, t), -1 !== this.Zo1 && (n = this
+                .CardProxyMap.get(this.Zo1)) && n.SetHoverStateActive(!1), -1 !== e && (n = this
+                .CardProxyMap.get(e)) && n.SetHoverStateActive(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                "PhantomArena", 10, "找到放置区的位置", ["LastProxyIndex", this.Zo1], ["CurrentProxyIndex", e]),
+            this.Zo1 = e)
     }
     RefreshStateByGamepad(t, e) {
         let a = -1;
         const r = this.CardProxyMap.get(e);
         if (r && r.CheckSettingCardCondition(t) && (a = e), this.Zo1 !== a) {
-            if (-1 === this.Zo1 && -1 !== a ? this.SetAllCardProxyUseActiveState(!0, t) : -1 !== this.Zo1 && -1 === a && this.SetAllCardProxyUseActiveState(!1, t), -1 !== this.Zo1 && (e = this.CardProxyMap.get(this.Zo1)) && e.SetHoverStateActive(!1), -1 !== a) {
+            if (-1 === this.Zo1 && -1 !== a ? this.SetAllCardProxyUseActiveState(!0, t) : -1 !== this.Zo1 && -
+                1 === a && this.SetAllCardProxyUseActiveState(!1, t), -1 !== this.Zo1 && (e = this.CardProxyMap
+                    .get(this.Zo1)) && e.SetHoverStateActive(!1), -1 !== a) {
                 const r = this.CardProxyMap.get(a);
                 r && r.SetHoverStateActive(!0)
             }
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "找到放置区的位置", ["LastProxyIndex", this.Zo1], ["CurrentProxyIndex", a]), this.Zo1 = a
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "找到放置区的位置", ["LastProxyIndex", this
+                .Zo1], ["CurrentProxyIndex", a]), this.Zo1 = a
         }
     }
     ResetLastProxyIndexByGamepad() {
@@ -75,7 +95,8 @@ class PhantomArenaFunctionalArea extends UiPanelBase_1.UiPanelBase {
     }
     CheckGuideCondition(t) {
         var e;
-        return !this.ParentArea.ViewProxy.GuideManager.InGuiding || !(e = this.GetNearlyAreaItemProxyByCard(t)) || e.CheckGuideCondition(t)
+        return !this.ParentArea.ViewProxy.GuideManager.InGuiding || !(e = this.GetNearlyAreaItemProxyByCard(
+            t)) || e.CheckGuideCondition(t)
     }
     async TrySettingCard(t, e, a) {
         if (this.SetAllCardProxyUseActiveState(!1, t), -1 === this.Zo1) return !1;
@@ -83,19 +104,22 @@ class PhantomArenaFunctionalArea extends UiPanelBase_1.UiPanelBase {
         if (a) {
             if (!await r.HandleCardSetting(t)) return r.SetHoverStateActive(!1), !1
         } else await r.SetCard(t);
-        return r.SetHoverStateActive(!1), t.PlaySequenceWithoutStop("PutDownHandtoTable"), e !== this.Zo1 && t.PlaySpineAnimAndEffect("start", !1), this.Zo1 = -1, !0
+        return r.SetHoverStateActive(!1), t.PlaySequenceWithoutStop("PutDownHandtoTable"), e !== this.Zo1 && t
+            .PlaySpineAnimAndEffect("start", !1), this.Zo1 = -1, !0
     }
     GetNearlyAreaItemProxyByCard(t) {
         let e = PhantomArenaDefine_1.DISTANCE_MAX,
             a = void 0;
-        for (const r of this.CardProxyMap.values()) r.IsCardNearlyAreaItem(t) && r.Distance < e && (e = r.Distance, a = r);
+        for (const r of this.CardProxyMap.values()) r.IsCardNearlyAreaItem(t) && r.Distance < e && (e = r
+            .Distance, a = r);
         return a
     }
     async TryChangeCard(t, e) {
         if (-1 === this.Zo1 || -1 === e) return !1;
         if (this.Zo1 === e) return await this.TrySettingCard(t, e, !1), !0;
         var a = this.CardProxyMap.get(this.Zo1);
-        if (this.ParentArea.ViewProxy.GuideManager.InGuiding) return this.ParentArea.ViewProxy.GuideManager.ShowGuideTips(), a?.SetHoverStateActive(!1), this.SetAllCardProxyUseActiveState(!1, t), !1;
+        if (this.ParentArea.ViewProxy.GuideManager.InGuiding) return this.ParentArea.ViewProxy.GuideManager
+            .ShowGuideTips(), a?.SetHoverStateActive(!1), this.SetAllCardProxyUseActiveState(!1, t), !1;
         if (1 === PhantomArenaDefine_1.functionAreaTypeList[this.Zo1]) {
             const r = await this.TrySettingCard(t, e, !0);
             if (r) {
@@ -105,11 +129,13 @@ class PhantomArenaFunctionalArea extends UiPanelBase_1.UiPanelBase {
             return r
         }
         if (!ModelManager_1.ModelManager.PhantomArenaBattleModel.CanSetSlotIndex(this.Zo1)) return !1;
-        const r = await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.RequestPhantomBattleSlotInstead(e, this.Zo1);
+        const r = await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController
+            .RequestPhantomBattleSlotInstead(e, this.Zo1);
         if (!r) return this.SetAllCardProxyUseActiveState(!1, t), a?.SetHoverStateActive(!1), !1;
         const i = this.CardProxyMap.get(e);
         var n, a = a?.Card;
-        return a ? ((n = await this.TrySettingCard(t, e, !1)) && await i.ChangeCard(a), n) : (await i.SetCard(void 0), this.TrySettingCard(t, e, !1))
+        return a ? ((n = await this.TrySettingCard(t, e, !1)) && await i.ChangeCard(a), n) : (await i.SetCard(
+            void 0), this.TrySettingCard(t, e, !1))
     }
     RemoveCard(t) {
         t = this.CardProxyMap.get(t);
@@ -126,7 +152,8 @@ class PhantomArenaFunctionalArea extends UiPanelBase_1.UiPanelBase {
     ShowAddBuffEffect(t, e) {
         for (const r of this.CardProxyMap.values()) {
             var a;
-            r.Card && e.includes(r.Card.Data.FightId) && (a = r, 1 === t ? a.AreaItem.SetBuffUpActive(!0) : 2 === t && a.AreaItem.SetBuffDownActive(!0))
+            r.Card && e.includes(r.Card.Data.FightId) && (a = r, 1 === t ? a.AreaItem.SetBuffUpActive(!0) :
+                2 === t && a.AreaItem.SetBuffDownActive(!0))
         }
     }
     RefreshBattleCard(t) {
@@ -137,7 +164,9 @@ class PhantomArenaFunctionalArea extends UiPanelBase_1.UiPanelBase {
             }
     }
     RefreshAllBattleCard() {
-        for (const t of this.CardProxyMap.values()) t.Card && (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "RefreshAllBattleCard", ["CardId", t.Card.Data.CardId]), t.Card.RefreshSelfAsync())
+        for (const t of this.CardProxyMap.values()) t.Card && (Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                "PhantomArena", 10, "RefreshAllBattleCard", ["CardId", t.Card.Data.CardId]), t.Card
+            .RefreshSelfAsync())
     }
     GetCardProxyByCardId(t) {
         for (const e of this.CardProxyMap.values())
@@ -161,7 +190,8 @@ class PhantomArenaFunctionalArea extends UiPanelBase_1.UiPanelBase {
     }
     async FunctionalCardToFunctionalTop(t, e, a) {
         t = this.CardProxyMap.get(t.Data.Index);
-        t && (e = this.CardProxyMap.get(e).AreaItem.GetRootItem(), await t.PlayFunctionalCardToFunctionalTopTween(e, a))
+        t && (e = this.CardProxyMap.get(e)
+            .AreaItem.GetRootItem(), await t.PlayFunctionalCardToFunctionalTopTween(e, a))
     }
     async CopyCardListToFight(t) {
         var e = [];
@@ -198,7 +228,8 @@ class PhantomArenaFunctionalArea extends UiPanelBase_1.UiPanelBase {
     GetGuideUiItemAndUiItemForShowEx(t) {
         if (t && !(t.length < 3)) {
             var e = t[0];
-            if ("BattleCard" === e) return a = parseInt(t[2]), this.CardProxyMap.get(a)?.Card?.GetGuideUiItemAndUiItemForShowEx(t);
+            if ("BattleCard" === e) return a = parseInt(t[2]), this.CardProxyMap.get(a)
+                ?.Card?.GetGuideUiItemAndUiItemForShowEx(t);
             if ("BattleCardById" === e || "BattleCardSkillById" === e) {
                 var a = Array.from(this.CardProxyMap.values()),
                     r = parseInt(t[2]);

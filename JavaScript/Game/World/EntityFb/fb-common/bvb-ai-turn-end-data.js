@@ -11,10 +11,12 @@ class BvbAiTurnEndData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBvbAiTurnEndData(t, a) {
-        return (a || new BvbAiTurnEndData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BvbAiTurnEndData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbAiTurnEndData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbAiTurnEndData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbAiTurnEndData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BvbAiTurnEndData {
         return t.endObject()
     }
     static createBvbAiTurnEndData(t, a) {
-        return BvbAiTurnEndData.startBvbAiTurnEndData(t), BvbAiTurnEndData.addType(t, a), BvbAiTurnEndData.endBvbAiTurnEndData(t)
+        return BvbAiTurnEndData.startBvbAiTurnEndData(t), BvbAiTurnEndData.addType(t, a), BvbAiTurnEndData
+            .endBvbAiTurnEndData(t)
     }
 }
 exports.BvbAiTurnEndData = BvbAiTurnEndData;

@@ -10,10 +10,13 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class SurvivorsScoreProgressItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.qsi = void 0, this.OnClickToGet = void 0, this.hJs = () => {
-            var e = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData?.GetMilestoneItemCount() ?? 0;
-            this.Pe.IsReceivable(e) ? this.OnClickToGet?.() : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId)
-        }
+        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.qsi = void 0, this.OnClickToGet = void 0,
+            this.hJs = () => {
+                var e = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData?.GetMilestoneItemCount() ??
+                    0;
+                this.Pe.IsReceivable(e) ? this.OnClickToGet?.() : ControllerHolder_1.ControllerHolder
+                    .ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,12 +26,17 @@ class SurvivorsScoreProgressItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.gOe = new SmallItemGrid_1.SmallItemGrid, this.gOe.Initialize(this.GetItem(2).GetOwner()), this.gOe.BindOnCanExecuteChange(() => !1), this.gOe.BindOnExtendToggleClicked(this.hJs)
+        this.gOe = new SmallItemGrid_1.SmallItemGrid, this.gOe.Initialize(this.GetItem(2)
+            .GetOwner()), this.gOe.BindOnCanExecuteChange(() => !1), this.gOe.BindOnExtendToggleClicked(this
+            .hJs)
     }
     Refresh(e, r, i) {
         this.Pe = e;
         var t = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData?.GetMilestoneItemCount() ?? 0,
-            e = (this.GetText(1).SetText(e.Goal.toString()), this.GetSprite(0).SetUIActive(e.IsAchieved(t)), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.DropId));
+            e = (this.GetText(1)
+                .SetText(e.Goal.toString()), this.GetSprite(0)
+                .SetUIActive(e.IsAchieved(t)), ConfigManager_1.ConfigManager.RewardConfig
+                .GetDropPackagePreviewItemList(e.DropId));
         this.qsi = e[0], this.cNe(t)
     }
     cNe(e) {

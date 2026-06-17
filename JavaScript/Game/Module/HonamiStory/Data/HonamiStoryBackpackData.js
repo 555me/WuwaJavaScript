@@ -9,17 +9,21 @@ const Log_1 = require("../../../../Core/Common/Log"),
     HonamiStoryUtil_1 = require("../HonamiStoryUtil");
 class HonamiStoryBackpackData {
     constructor() {
-        this.Width = 0, this.Capacity = 0, this.h0m = 0, this.SelfBackpackType = void 0, this.SelfBackpackId = -1, this.ItemList = [], this.AQ = new Map, this.ItemPosMap = new Map, this.EmptyGridSet = new Set
+        this.Width = 0, this.Capacity = 0, this.h0m = 0, this.SelfBackpackType = void 0, this.SelfBackpackId = -1,
+            this.ItemList = [], this.AQ = new Map, this.ItemPosMap = new Map, this.EmptyGridSet = new Set
     }
     Init(t) {
-        this.Width = t.jmd, this.Capacity = t.rrm, this.ClearBackpack(), this.SelfBackpackId = t.Vmd, this.SelfBackpackType = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryBackPack(t.Vmd).Type, this.Fq(t.k$d)
+        this.Width = t.jmd, this.Capacity = t.rrm, this.ClearBackpack(), this.SelfBackpackId = t.Vmd, this
+            .SelfBackpackType = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryBackPack(t.Vmd)
+            .Type, this.Fq(t.k$d)
     }
     Fq(t) {
         for (const e of t) this.Sfd(e);
         this.RefreshOverflowCapacity()
     }
     Update(t) {
-        for (const e of t) this.Sfd(e)?.SetNewInBackpack(!0);
+        for (const e of t) this.Sfd(e)
+            ?.SetNewInBackpack(!0);
         this.RefreshOverflowCapacity()
     }
     Sfd(t) {
@@ -44,7 +48,8 @@ class HonamiStoryBackpackData {
     }
     Mfd(t) {
         var e = this.GetItemDataByInstanceId(t.Xmd);
-        for (const i of e.GetGridFillPositionByPosition(t.F$d.l9_, t.F$d.Gmd)) this.ItemPosMap.delete(i), this.EmptyGridSet.add(i);
+        for (const i of e.GetGridFillPositionByPosition(t.F$d.l9_, t.F$d.Gmd)) this.ItemPosMap.delete(i), this
+            .EmptyGridSet.add(i);
         this.ItemList.splice(this.ItemList.indexOf(e), 1), this.AQ.delete(e.GetIncId())
     }
     PushItemData(t) {
@@ -81,16 +86,20 @@ class HonamiStoryBackpackData {
         return Math.floor(t / this.GetWidthCount())
     }
     GetCellWidth() {
-        return HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() ? HonamiStoryDefine_1.HONAMI_GRID_ITEM_WIDTH_MOBILE : HonamiStoryDefine_1.HONAMI_GRID_ITEM_WIDTH
+        return HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() ? HonamiStoryDefine_1
+            .HONAMI_GRID_ITEM_WIDTH_MOBILE : HonamiStoryDefine_1.HONAMI_GRID_ITEM_WIDTH
     }
     GetCellHeight() {
-        return HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() ? HonamiStoryDefine_1.HONAMI_GRID_ITEM_HEIGHT_MOBILE : HonamiStoryDefine_1.HONAMI_GRID_ITEM_HEIGHT
+        return HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() ? HonamiStoryDefine_1
+            .HONAMI_GRID_ITEM_HEIGHT_MOBILE : HonamiStoryDefine_1.HONAMI_GRID_ITEM_HEIGHT
     }
     GetCellHorizontalInterval() {
-        return HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() ? HonamiStoryDefine_1.HONAMI_GRID_ITEM_HORIZONTAL_INTERVAL_MOBILE : HonamiStoryDefine_1.HONAMI_GRID_ITEM_HORIZONTAL_INTERVAL
+        return HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() ? HonamiStoryDefine_1
+            .HONAMI_GRID_ITEM_HORIZONTAL_INTERVAL_MOBILE : HonamiStoryDefine_1.HONAMI_GRID_ITEM_HORIZONTAL_INTERVAL
     }
     GetCellVerticalInterval() {
-        return HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() ? HonamiStoryDefine_1.HONAMI_GRID_ITEM_VERTICAL_INTERVAL_MOBILE : HonamiStoryDefine_1.HONAMI_GRID_ITEM_VERTICAL_INTERVAL
+        return HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() ? HonamiStoryDefine_1
+            .HONAMI_GRID_ITEM_VERTICAL_INTERVAL_MOBILE : HonamiStoryDefine_1.HONAMI_GRID_ITEM_VERTICAL_INTERVAL
     }
     SetCapacity(t) {
         this.Capacity = t

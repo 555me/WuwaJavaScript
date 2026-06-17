@@ -16,7 +16,8 @@ class SurvivorsRogueSkillPanel extends BattleChildViewPanel_1.BattleChildViewPan
         }, this.LZe = e => {
             this.ActiveSkillItem.PauseGame(e), this.DodgeSkillItem.PauseGame(e)
         }, this.TZe = e => {
-            6 === e ? this.ActiveSkillItem.RefreshSkillCoolDown() : 5 === e && this.DodgeSkillItem.RefreshSkillCoolDown()
+            6 === e ? this.ActiveSkillItem.RefreshSkillCoolDown() : 5 === e && this.DodgeSkillItem
+                .RefreshSkillCoolDown()
         }
     }
     OnRegisterComponent() {
@@ -26,7 +27,11 @@ class SurvivorsRogueSkillPanel extends BattleChildViewPanel_1.BattleChildViewPan
         ]
     }
     async InitializeAsync() {
-        await Promise.all([this.ActiveSkillItem = await this.NewStaticChildViewAsync(this.GetItem(0).GetOwner(), BattleSkillItem_1.BattleSkillItem), this.DodgeSkillItem = await this.NewStaticChildViewAsync(this.GetItem(1).GetOwner(), BattleSkillItem_1.BattleSkillItem)])
+        await Promise.all([this.ActiveSkillItem = await this.NewStaticChildViewAsync(this.GetItem(0)
+                .GetOwner(), BattleSkillItem_1.BattleSkillItem), this.DodgeSkillItem = await this
+            .NewStaticChildViewAsync(this.GetItem(1)
+                .GetOwner(), BattleSkillItem_1.BattleSkillItem)
+        ])
     }
     OnStart() {
         ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.InitBattleSkillData(), this.cZe()
@@ -35,10 +40,12 @@ class SurvivorsRogueSkillPanel extends BattleChildViewPanel_1.BattleChildViewPan
         this.qUd(), this.GUd()
     }
     qUd() {
-        this.ActiveSkillItem.Refresh(ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.GetBattleSkillData(InputMappingsDefine_1.actionMappings.技能1))
+        this.ActiveSkillItem.Refresh(ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData
+            .GetBattleSkillData(InputMappingsDefine_1.actionMappings.技能1))
     }
     GUd() {
-        this.DodgeSkillItem.Refresh(ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.GetBattleSkillData(InputMappingsDefine_1.actionMappings.闪避))
+        this.DodgeSkillItem.Refresh(ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData
+            .GetBattleSkillData(InputMappingsDefine_1.actionMappings.闪避))
     }
     OnShowBattleChildViewPanel() {
         this.ActiveSkillItem.RefreshSkillCoolDownOnShow()
@@ -50,10 +57,14 @@ class SurvivorsRogueSkillPanel extends BattleChildViewPanel_1.BattleChildViewPan
         this.Visible && (this.ActiveSkillItem.Tick(e), this.DodgeSkillItem.Tick(e))
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe)
     }
 }
 exports.SurvivorsRogueSkillPanel = SurvivorsRogueSkillPanel;

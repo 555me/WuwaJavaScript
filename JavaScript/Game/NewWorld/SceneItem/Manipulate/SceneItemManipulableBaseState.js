@@ -7,7 +7,9 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class SceneItemManipulableBaseState {
     constructor(e) {
-        this.SceneItem = void 0, this.PropComp = void 0, this.Unr = void 0, this.EnterCallback = void 0, this.ExitCallback = void 0, this.Timer = 0, this.UeActorComp = void 0, this.SceneItem = e, this.PropComp = e.PropComp, this.UeActorComp = e.ActorComp?.Owner?.GetComponentByClass(UE.ActorComponent.StaticClass())
+        this.SceneItem = void 0, this.PropComp = void 0, this.Unr = void 0, this.EnterCallback = void 0, this
+            .ExitCallback = void 0, this.Timer = 0, this.UeActorComp = void 0, this.SceneItem = e, this.PropComp = e
+            .PropComp, this.UeActorComp = e.ActorComp?.Owner?.GetComponentByClass(UE.ActorComponent.StaticClass())
     }
     ChangeMoveController(e) {
         this.OnChangeMoveController(e)
@@ -24,17 +26,20 @@ class SceneItemManipulableBaseState {
         } else this.OnExit()
     }
     Enter(e) {
-        e ? this.OnEnter !== SceneItemManipulableBaseState.prototype.OnEnter && this.OnEnter() : this.OnSimulateEnter !== SceneItemManipulableBaseState.prototype.OnSimulateEnter && this.OnSimulateEnter()
+        e ? this.OnEnter !== SceneItemManipulableBaseState.prototype.OnEnter && this.OnEnter() : this
+            .OnSimulateEnter !== SceneItemManipulableBaseState.prototype.OnSimulateEnter && this.OnSimulateEnter()
     }
     OnEnter() {}
     OnSimulateEnter() {}
     Tick(e, t) {
-        t ? this.OnTick !== SceneItemManipulableBaseState.prototype.OnTick && this.OnTick(e) : this.OnSimulateTick !== SceneItemManipulableBaseState.prototype.OnSimulateTick && this.OnSimulateTick(e)
+        t ? this.OnTick !== SceneItemManipulableBaseState.prototype.OnTick && this.OnTick(e) : this
+            .OnSimulateTick !== SceneItemManipulableBaseState.prototype.OnSimulateTick && this.OnSimulateTick(e)
     }
     OnTick(e) {}
     OnSimulateTick(e) {}
     Exit(e) {
-        e ? this.OnExit !== SceneItemManipulableBaseState.prototype.OnExit && this.OnExit() : this.OnSimulateExit !== SceneItemManipulableBaseState.prototype.OnSimulateExit && this.OnSimulateExit()
+        e ? this.OnExit !== SceneItemManipulableBaseState.prototype.OnExit && this.OnExit() : this
+            .OnSimulateExit !== SceneItemManipulableBaseState.prototype.OnSimulateExit && this.OnSimulateExit()
     }
     OnExit() {}
     OnSimulateExit() {}
@@ -56,7 +61,8 @@ class SceneItemManipulableBaseState {
         this.UeActorComp?.IsValid() && (this.UeActorComp.bEnableAutoPhysicsSplit = !0)
     }
     ClosePhysicsSplit() {
-        this.UeActorComp?.IsValid() && (this.UeActorComp.bEnableAutoPhysicsSplit = !1, this.UeActorComp.KuroCreatePhysicsState())
+        this.UeActorComp?.IsValid() && (this.UeActorComp.bEnableAutoPhysicsSplit = !1, this.UeActorComp
+            .KuroCreatePhysicsState())
     }
     IsNoLockCasting() {
         return !1

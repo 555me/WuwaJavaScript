@@ -33,18 +33,24 @@ class RacingBetsMatchTableTabItem extends GridProxyAbstract_1.GridProxyAbstract 
             a = 0;
         for (const g of e) {
             var o = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(g),
-                [o, n] = (r.push(...o.GetLegMatchList().map(e => e.Id)), o.GetTimeRange());
+                [o, n] = (r.push(...o.GetLegMatchList()
+                    .map(e => e.Id)), o.GetTimeRange());
             (0 === s || o < s) && (s = o), (0 === a || n > a) && (a = n)
         }
         var e = TimeUtil_1.TimeUtil.DateFormat6String(s),
             l = TimeUtil_1.TimeUtil.DateFormat6String(a);
-        e === l ? this.GetText(2)?.SetText(e) : this.GetText(2)?.SetText(e + "-" + l);
-        e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().GetCurLegMatchData();
-        e && (l = r.includes(e.Id), this.GetItem(3)?.SetUIActive(l))
+        e === l ? this.GetText(2)
+            ?.SetText(e) : this.GetText(2)
+            ?.SetText(e + "-" + l);
+        e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()
+            .GetCurLegMatchData();
+        e && (l = r.includes(e.Id), this.GetItem(3)
+            ?.SetUIActive(l))
     }
     SetToggleState(e) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(e)
+        this.GetExtendToggle(0)
+            .SetToggleState(e)
     }
     OnSelected(e) {
         this.SetToggleState(!0)

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbPasserbyNpcMoveState = void 0;
 class FbPasserbyNpcMoveState {
     constructor(t) {
-        this.FbDataInternal = t, this.Nuh = !1, this.Vuh = void 0, this.p9h = !1, this.v9h = void 0, this.YHh = !1, this.zHh = 0
+        this.FbDataInternal = t, this.Nuh = !1, this.Vuh = void 0, this.p9h = !1, this.v9h = void 0, this.YHh = !1,
+            this.zHh = 0
     }
     static Create(t) {
         if (t) return new FbPasserbyNpcMoveState(t)

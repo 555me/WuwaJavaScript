@@ -19,12 +19,14 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class KurotatoPopupSaveView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.wOp = new KurotatoSaveArchivePanel, this.bOp = new KurotatoSaveArchivePanel, this.POp = !1, this.wbu = void 0, this.Lo = void 0, this.hLt = -1, this.Het = [], this.cn0 = [], this.m2e = () => {
-            this.hLt = -1, this.CloseMe(this.wbu.GetCloseFunction())
-        }, this.QCu = () => {
-            var i = CommonParamById_1.configCommonParamById.GetIntConfig("KurotatoSavePopupHelpId") ?? 0;
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(i)
-        }, this.GetExtraPopFrameType = i => 3
+        super(...arguments), this.wOp = new KurotatoSaveArchivePanel, this.bOp = new KurotatoSaveArchivePanel,
+            this.POp = !1, this.wbu = void 0, this.Lo = void 0, this.hLt = -1, this.Het = [], this.cn0 = [],
+            this.m2e = () => {
+                this.hLt = -1, this.CloseMe(this.wbu.GetCloseFunction())
+            }, this.QCu = () => {
+                var i = CommonParamById_1.configCommonParamById.GetIntConfig("KurotatoSavePopupHelpId") ?? 0;
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(i)
+            }, this.GetExtraPopFrameType = i => 3
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,17 +45,26 @@ class KurotatoPopupSaveView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var i = this.OpenParam,
-            i = (this.wbu = i, this.Lo = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(i.ConfigId), i.TextArgs || []);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.Lo.Content, ...i), this.cn0.push(this.GetButton(7)), this.cn0.push(this.GetButton(8)), await Promise.all([this.wOp.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.bOp.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.GPd()])
+            i = (this.wbu = i, this.Lo = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(i
+                .ConfigId), i.TextArgs || []);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.Lo.Content, ...i), this.cn0.push(this
+            .GetButton(7)), this.cn0.push(this.GetButton(8)), await Promise.all([this.wOp
+            .CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner()), this.bOp.CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner()), this.GPd()
+        ])
     }
     OnStart() {
         this.DOp(), this.xOp()
     }
     OnBeforeShow() {
-        this.ChildPopView?.SetBackBtnShowState(this.Lo.NeedClose), this.ChildPopView?.PopItem.SetMaskResponsibleState(this.Lo.NeedMaskClose), this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.m2e)
+        this.ChildPopView?.SetBackBtnShowState(this.Lo.NeedClose), this.ChildPopView?.PopItem
+            .SetMaskResponsibleState(this.Lo.NeedMaskClose), this.ChildPopView?.PopItem.OverrideBackBtnCallBack(
+                this.m2e)
     }
     OnAfterShow() {
-        this.wbu.GetAfterShowFunction()?.()
+        this.wbu.GetAfterShowFunction()
+            ?.()
     }
     OnBeforeHide() {
         this.LastHide && this.wbu?.BeforePlayCloseFunction?.()
@@ -78,10 +89,13 @@ class KurotatoPopupSaveView extends UiViewBase_1.UiViewBase {
         } : void 0, 1)
     }
     xOp() {
-        this.GetItem(5).SetUIActive(this.POp), this.GetButton(7).RootUIComp.SetUIActive(this.POp)
+        this.GetItem(5)
+            .SetUIActive(this.POp), this.GetButton(7)
+            .RootUIComp.SetUIActive(this.POp)
     }
     Phv() {
-        return 1 === this.GetExtendToggle(6).ToggleState
+        return 1 === this.GetExtendToggle(6)
+            .ToggleState
     }
     vqt() {
         -1 === this.hLt && (this.hLt = 0)
@@ -102,24 +116,36 @@ class KurotatoPopupSaveView extends UiViewBase_1.UiViewBase {
     }
     async i3e(i, t, e) {
         var s = new ConfirmBoxButton_1.ConfirmBoxButton;
-        return await s.CreateByActorAsync(i.GetOwner()), this.Lo.ButtonText.length > t && (s.SetClickFunction(e), t + 1 === this.Lo.DelayButtonIndex && 0 < this.Lo.DelayTime ? s.SetTimer(this.Lo.ButtonText[t], this.Lo.DelayTime, this.wbu.CanClickDuringTimer) : (i = this.wbu.GetBtnText(t), StringUtils_1.StringUtils.IsBlank(i) ? s.SetTextById(this.Lo.ButtonText[t]) : s.SetText(i))), this.wbu.InteractionMap.has(t) && (e = this.wbu.InteractionMap.get(t), s.SetBtnCanClick(e)), this.Lo.ButtonText.length >= t + 1 && await s.ShowAsync(), s
+        return await s.CreateByActorAsync(i.GetOwner()), this.Lo.ButtonText.length > t && (s.SetClickFunction(
+                e), t + 1 === this.Lo.DelayButtonIndex && 0 < this.Lo.DelayTime ? s.SetTimer(this.Lo.ButtonText[
+                    t], this.Lo.DelayTime, this.wbu.CanClickDuringTimer) : (i = this.wbu.GetBtnText(t),
+                    StringUtils_1.StringUtils.IsBlank(i) ? s.SetTextById(this.Lo.ButtonText[t]) : s.SetText(i))
+                ), this.wbu.InteractionMap.has(t) && (e = this.wbu.InteractionMap.get(t), s.SetBtnCanClick(e)),
+            this.Lo.ButtonText.length >= t + 1 && await s.ShowAsync(), s
     }
     dbt() {
         for (let i = 0, t = this.Het.length; i < t; ++i) this.Het[i].Destroy();
         this.Het.length = 0
     }
     mn0(i) {
-        1 === i ? this.gn0() : (i = this.wbu?.CanExecuteCloseFunc) && !i(this.hLt) ? (i = this.wbu?.FunctionMap.get(this.hLt)) && i() : this.CloseMe(this.wbu.GetCloseFunction())
+        1 === i ? this.gn0() : (i = this.wbu?.CanExecuteCloseFunc) && !i(this.hLt) ? (i = this.wbu?.FunctionMap
+            .get(this.hLt)) && i() : this.CloseMe(this.wbu.GetCloseFunction())
     }
     gn0() {
         var i;
-        this.POp ? this.Phv() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(496)).FunctionMap.set(2, () => {
-            ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoRoleRecord().then(i => {
+        this.POp ? this.Phv() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(496))
+                .FunctionMap.set(2, () => {
+                    ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoRoleRecord()
+                        .then(i => {
+                            i && this.CloseMe(this.wbu.GetCloseFunction())
+                        })
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) :
+            ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(
+                "Kurotato_Character_Save_File_Tips") : ControllerHolder_1.ControllerHolder.KurotatoController
+            .RequestKurotatoRoleRecord()
+            .then(i => {
                 i && this.CloseMe(this.wbu.GetCloseFunction())
             })
-        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Character_Save_File_Tips") : ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoRoleRecord().then(i => {
-            i && this.CloseMe(this.wbu.GetCloseFunction())
-        })
     }
 }
 exports.KurotatoPopupSaveView = KurotatoPopupSaveView;
@@ -145,12 +171,18 @@ class KurotatoSaveArchivePanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetGoDetailActive(i) {
-        this.GetButton(4).RootUIComp.SetUIActive(i)
+        this.GetButton(4)
+            .RootUIComp.SetUIActive(i)
     }
     RefreshSaveInfo(i, t) {
         this.hZp = t;
         t = void 0 !== i;
-        this.GetItem(0).SetUIActive(!t), this.GetItem(1).SetUIActive(t), t && (this.GetText(2).SetText(TimeUtil_1.TimeUtil.DateFormatString(i.SaveTimestamp)), this.GetText(3).SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Kurotato_Lv") + i.RoleLevel.toString()))
+        this.GetItem(0)
+            .SetUIActive(!t), this.GetItem(1)
+            .SetUIActive(t), t && (this.GetText(2)
+                .SetText(TimeUtil_1.TimeUtil.DateFormatString(i.SaveTimestamp)), this.GetText(3)
+                .SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Kurotato_Lv") + i.RoleLevel
+                    .toString()))
     }
 }
 //# sourceMappingURL=KurotatoPopupSaveView.js.map

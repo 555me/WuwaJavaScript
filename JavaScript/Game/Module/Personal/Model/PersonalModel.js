@@ -23,11 +23,14 @@ const Log_1 = require("../../../../Core/Common/Log"),
     PersonalDefine_1 = require("./PersonalDefine");
 class PersonalModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.UiCachePersonalData = void 0, this.p5i = void 0, this.C3l = new Map, this.jMC = new Map, this.Qac = new Map, this.CurrentNewUnLockTitleArray = new Array, this.e6l = (e, t) => {
-            var r = e.Lock ? 1 : 0,
-                a = t.Lock ? 1 : 0;
-            return r != a ? r - a : t.Config.SortIndex !== e.Config.SortIndex ? t.Config.SortIndex - e.Config.SortIndex : t.Config.Id - e.Config.Id
-        }
+        super(...arguments), this.UiCachePersonalData = void 0, this.p5i = void 0, this.C3l = new Map, this
+            .jMC = new Map, this.Qac = new Map, this.CurrentNewUnLockTitleArray = new Array, this.e6l = (e,
+            t) => {
+                var r = e.Lock ? 1 : 0,
+                    a = t.Lock ? 1 : 0;
+                return r != a ? r - a : t.Config.SortIndex !== e.Config.SortIndex ? t.Config.SortIndex - e
+                    .Config.SortIndex : t.Config.Id - e.Config.Id
+            }
     }
     OnInit() {
         return this.p5i || (this.p5i = new PersonalDefine_1.PersonalInfoData), !0
@@ -47,7 +50,8 @@ class PersonalModel extends ModelBase_1.ModelBase {
         this.jMC.clear();
         for (var [, e] of this.C3l) {
             var t = e.Config.RoleSkinId;
-            t <= 0 || (t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t)) && ModelManager_1.ModelManager.RoleModel.IsMainRole(t.GetRoleId()) && this.jMC.set(e.Id, t.GetRoleId())
+            t <= 0 || (t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t)) && ModelManager_1
+                .ModelManager.RoleModel.IsMainRole(t.GetRoleId()) && this.jMC.set(e.Id, t.GetRoleId())
         }
     }
     UpdatePlayerHeadData(e) {
@@ -58,7 +62,8 @@ class PersonalModel extends ModelBase_1.ModelBase {
         void 0 !== e && (e.Lock = !1)
     }
     OnClear() {
-        return this.p5i = void 0, ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.PersonalDataItem), !0
+        return this.p5i = void 0, ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(
+            LocalStorageDefine_1.ELocalStoragePlayerKey.PersonalDataItem), !0
     }
     GetPersonalInfoData() {
         return this.p5i
@@ -76,7 +81,8 @@ class PersonalModel extends ModelBase_1.ModelBase {
         var r = t.length;
         for (let e = 0; e < r; e++) {
             var a = t[e],
-                i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(a).GetLevelData();
+                i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(a)
+                .GetLevelData();
             this.p5i.RoleShowList.push(new PersonalDefine_1.RoleShowEntry(a, i.GetLevel()))
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleShowListChange)
@@ -94,13 +100,15 @@ class PersonalModel extends ModelBase_1.ModelBase {
         this.p5i.CurCardId = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCardChange)
     }
     GetCurCardId() {
-        return this.p5i.CurCardId && 0 < this.p5i.CurCardId ? this.p5i.CurCardId : ConfigManager_1.ConfigManager.FriendConfig.GetDefaultBackgroundCardId()
+        return this.p5i.CurCardId && 0 < this.p5i.CurCardId ? this.p5i.CurCardId : ConfigManager_1.ConfigManager
+            .FriendConfig.GetDefaultBackgroundCardId()
     }
     SetBirthday(e) {
         this.p5i.Birthday = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBirthChange)
     }
     SetBirthdayDisplay(e) {
-        this.p5i.IsBirthdayDisplay = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBirthDisplayChange)
+        this.p5i.IsBirthdayDisplay = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnBirthDisplayChange)
     }
     SetName(e) {
         this.p5i.Name = e
@@ -109,7 +117,8 @@ class PersonalModel extends ModelBase_1.ModelBase {
         this.p5i.PlayerId = e
     }
     SetModifyNameInfo(e, t) {
-        this.p5i.LastModifyNameTime = Number(MathUtils_1.MathUtils.LongToBigInt(e)), this.p5i.ModifyName = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnModifyNameStateChange)
+        this.p5i.LastModifyNameTime = Number(MathUtils_1.MathUtils.LongToBigInt(e)), this.p5i.ModifyName = t,
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnModifyNameStateChange)
     }
     GetBirthday() {
         return this.p5i.Birthday
@@ -118,17 +127,20 @@ class PersonalModel extends ModelBase_1.ModelBase {
         return this.p5i.IsBirthdayDisplay
     }
     SetSignature(e) {
-        this.p5i.Signature = e, ModelManager_1.ModelManager.PlayerInfoModel.ChangeStringProp(8, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignChange)
+        this.p5i.Signature = e, ModelManager_1.ModelManager.PlayerInfoModel.ChangeStringProp(8, e),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignChange)
     }
     GetSignature() {
         return this.p5i.Signature
     }
     SetHeadPhotoId(e) {
-        this.p5i.HeadPhotoId = e, ModelManager_1.ModelManager.PlayerInfoModel.ChangeNumberProp(4, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHeadIconChange, e)
+        this.p5i.HeadPhotoId = e, ModelManager_1.ModelManager.PlayerInfoModel.ChangeNumberProp(4, e),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHeadIconChange, e)
     }
     GetHeadPhotoId() {
         var e;
-        return this.p5i.HeadPhotoId || (e = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(4), this.p5i.HeadPhotoId = e), this.p5i.HeadPhotoId
+        return this.p5i.HeadPhotoId || (e = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(4),
+            this.p5i.HeadPhotoId = e), this.p5i.HeadPhotoId
     }
     GetThirdUserId() {
         return this.p5i.ThirdUserId
@@ -139,13 +151,16 @@ class PersonalModel extends ModelBase_1.ModelBase {
         for (let e = 0; e < r; e++) {
             var a = t[e],
                 i = this.Bha(a.J7n);
-            void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 58, "初始化卡牌,无效CardId", ["cardId", a.J7n]) : i.RefreshData(a.qSs ?? !1, !0)
+            void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 58, "初始化卡牌,无效CardId", [
+                "cardId", a.J7n
+            ]) : i.RefreshData(a.qSs ?? !1, !0)
         }
     }
     wha() {
-        this.p5i.CardDataList = [], BackgroundCardAll_1.configBackgroundCardAll.GetConfigList().forEach(e => {
-            this.p5i.CardDataList.push(new PersonalDefine_1.PersonalCardData(e.Id, !1, !1))
-        })
+        this.p5i.CardDataList = [], BackgroundCardAll_1.configBackgroundCardAll.GetConfigList()
+            .forEach(e => {
+                this.p5i.CardDataList.push(new PersonalDefine_1.PersonalCardData(e.Id, !1, !1))
+            })
     }
     Bha(e) {
         for (const t of this.p5i.CardDataList)
@@ -156,14 +171,17 @@ class PersonalModel extends ModelBase_1.ModelBase {
         for (let e = 0; e < a; e++) {
             var i = this.p5i.CardDataList[e];
             if (i.CardId === t) {
-                i.IsRead = r, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPersonalCardRead, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPersonalCardRefreshRedDot);
+                i.IsRead = r, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPersonalCardRead, t),
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPersonalCardRefreshRedDot);
                 break
             }
         }
     }
     AddCardUnlockList(e, t) {
         var r = this.Bha(e);
-        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 58, "新解锁卡牌,无效CardId", ["cardId", e]) : (r.RefreshData(t, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPersonalCardRefreshRedDot))
+        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 58, "新解锁卡牌,无效CardId", ["cardId",
+            e]) : (r.RefreshData(t, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnPersonalCardRefreshRedDot))
     }
     GetCardDataList() {
         return this.p5i.CardDataList
@@ -175,8 +193,10 @@ class PersonalModel extends ModelBase_1.ModelBase {
     }
     GetPersonalTitleRedDotState() {
         if (ModelManager_1.ModelManager.FunctionModel.IsOpen(10082)) {
-            if (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleUnlockRedDot, !0)) return !0;
-            var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord);
+            if (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                    .PlayerTitleUnlockRedDot, !0)) return !0;
+            var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .PlayerTitleRecord);
             if (e)
                 for (var [, t] of e)
                     if (t) return !0
@@ -185,7 +205,9 @@ class PersonalModel extends ModelBase_1.ModelBase {
     }
     GetPersonalModifyNameState() {
         var e, t;
-        return this.p5i.ModifyName !== StringUtils_1.EMPTY_STRING ? 1 : (e = TimeUtil_1.TimeUtil.GetServerTime(), t = CommonParamById_1.configCommonParamById.GetIntConfig("NameModifyCd"), this.p5i.LastModifyNameTime + t < e ? 0 : 2)
+        return this.p5i.ModifyName !== StringUtils_1.EMPTY_STRING ? 1 : (e = TimeUtil_1.TimeUtil
+        .GetServerTime(), t = CommonParamById_1.configCommonParamById.GetIntConfig("NameModifyCd"), this.p5i
+            .LastModifyNameTime + t < e ? 0 : 2)
     }
     SetLevel(e) {
         this.p5i.Level = e
@@ -195,14 +217,20 @@ class PersonalModel extends ModelBase_1.ModelBase {
     }
     CheckCanShowPersonalTip() {
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("IndividualizationReddotConditionGroup");
-        return !!LevelGeneralController_1.LevelGeneralController.CheckCondition(e.toString(), void 0) && (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShowPersonalTip) ?? !0)
+        return !!LevelGeneralController_1.LevelGeneralController.CheckCondition(e.toString(), void 0) && (
+            LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .ShowPersonalTip) ?? !0)
     }
     SetPersonalTipState(e) {
-        this.CheckCanShowPersonalTip() !== e && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShowPersonalTip, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPersonalTipStateSet))
+        this.CheckCanShowPersonalTip() !== e && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.ShowPersonalTip, e), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.OnPersonalTipStateSet))
     }
     GetPlayerHeadData(e, t = !0) {
         var r = this.C3l.get(e);
-        return void 0 === r && t && Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 58, "获取玩家头像数据失败", ["playerHeadId", e]), r
+        return void 0 === r && t && Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 58, "获取玩家头像数据失败", [
+            "playerHeadId", e
+        ]), r
     }
     GetPlayerShowHeadDataList() {
         var e, t = [],
@@ -225,65 +253,93 @@ class PersonalModel extends ModelBase_1.ModelBase {
         this.Qac.clear();
         for (const s of e) {
             var r, a = new PersonalDefine_1.PersonalPlayerTitleData(s.tnc, s.K6n);
-            s.Dwu && (s.Dwu.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? a.SetUnLockProgress(s.Dwu.j6n, s.Dwu.j6n) : a.SetUnLockProgress(s.Dwu.lMs, s.Dwu.j6n)), 0 !== s.GNs && a.SetStarLevel(s.GNs), 0 !== s.yzs && (r = MathUtils_1.MathUtils.LongToNumber(s.yzs), a.SetUnlockTime(r)), this.Qac.set(s.tnc, a)
+            s.Dwu && (s.Dwu.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? a.SetUnLockProgress(
+                    s.Dwu.j6n, s.Dwu.j6n) : a.SetUnLockProgress(s.Dwu.lMs, s.Dwu.j6n)), 0 !== s.GNs && a
+                .SetStarLevel(s.GNs), 0 !== s.yzs && (r = MathUtils_1.MathUtils.LongToNumber(s.yzs), a
+                    .SetUnlockTime(r)), this.Qac.set(s.tnc, a)
         }
         if (t)
             for (const l of t) {
                 var i, n, o = this.Qac.get(l.tnc);
-                o && 0 !== l.cps && 0 !== l.dps && (i = MathUtils_1.MathUtils.LongToNumber(l.cps), n = MathUtils_1.MathUtils.LongToNumber(l.dps), o.SetTimeLimit(i, n))
+                o && 0 !== l.cps && 0 !== l.dps && (i = MathUtils_1.MathUtils.LongToNumber(l.cps), n =
+                    MathUtils_1.MathUtils.LongToNumber(l.dps), o.SetTimeLimit(i, n))
             }
-        this.p5i.PlayerTitleDataList = Array.from(this.Qac.values()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerTitleRefreshRedDot)
+        this.p5i.PlayerTitleDataList = Array.from(this.Qac.values()), EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.OnPlayerTitleRefreshRedDot)
     }
     SetDressedPlayerTitle(e, t = void 0) {
         this.p5i.CurPlayerTitleId = e, this.p5i.CurPlayerTitleLevel = t;
         var r = this.Qac.get(e);
-        r && t && (r.StarLevel = t), 0 < e && r && r.IsExpired() ? (this.p5i.CurPlayerTitleId = 0, this.p5i.CurPlayerTitleLevel = 0, ModelManager_1.ModelManager.PlayerInfoModel.ChangeNumberProp(15, 0)) : ModelManager_1.ModelManager.PlayerInfoModel.ChangeNumberProp(15, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerTitleChange)
+        r && t && (r.StarLevel = t), 0 < e && r && r.IsExpired() ? (this.p5i.CurPlayerTitleId = 0, this.p5i
+                .CurPlayerTitleLevel = 0, ModelManager_1.ModelManager.PlayerInfoModel.ChangeNumberProp(15, 0)) :
+            ModelManager_1.ModelManager.PlayerInfoModel.ChangeNumberProp(15, e), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.OnPlayerTitleChange)
     }
     UpdateUnDressedPlayerTitleList(e) {
         for (const a of e) {
             var t, r = this.Qac.get(a.tnc);
             if (!r) return;
-            a.GNs && r.SetStarLevel(a.GNs), a.Dwu && (a.Dwu.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? r.SetUnLockProgress(a.Dwu.j6n, a.Dwu.j6n) : r.SetUnLockProgress(a.Dwu.lMs, a.Dwu.j6n)), a.K6n !== r.IsUnLock && (this.CurrentNewUnLockTitleArray.push(r), t = MathUtils_1.MathUtils.LongToNumber(a.yzs), r.UnLock(t), (r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord) ?? new Map).set(a.tnc, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerTitleRefreshRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerTitleUnlock))
+            a.GNs && r.SetStarLevel(a.GNs), a.Dwu && (a.Dwu.H6n === Protocol_1.Aki.Protocol.Bwu
+                .Proto_ConditionTaskFinish ? r.SetUnLockProgress(a.Dwu.j6n, a.Dwu.j6n) : r
+                .SetUnLockProgress(a.Dwu.lMs, a.Dwu.j6n)), a.K6n !== r.IsUnLock && (this
+                .CurrentNewUnLockTitleArray.push(r), t = MathUtils_1.MathUtils.LongToNumber(a.yzs), r
+                .UnLock(t), (r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+                    .ELocalStoragePlayerKey.PlayerTitleRecord) ?? new Map)
+                .set(a.tnc, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+                    .ELocalStoragePlayerKey.PlayerTitleRecord, r), EventSystem_1.EventSystem.Emit(
+                    EventDefine_1.EEventName.OnPlayerTitleRefreshRedDot), EventSystem_1.EventSystem.Emit(
+                    EventDefine_1.EEventName.OnPlayerTitleUnlock))
         }
     }
     GetDressedPlayerTitleData() {
         let e = 0;
-        return this.p5i.CurPlayerTitleId && 0 < this.p5i.CurPlayerTitleId && (e = this.p5i.CurPlayerTitleId), this.Qac.get(e)
+        return this.p5i.CurPlayerTitleId && 0 < this.p5i.CurPlayerTitleId && (e = this.p5i.CurPlayerTitleId),
+            this.Qac.get(e)
     }
     GetDressedPlayerTitleId() {
         var e;
-        return !(this.p5i.CurPlayerTitleId && 0 < this.p5i.CurPlayerTitleId) || (e = this.Qac.get(this.p5i.CurPlayerTitleId)) && e.IsExpired() ? 0 : this.p5i.CurPlayerTitleId
+        return !(this.p5i.CurPlayerTitleId && 0 < this.p5i.CurPlayerTitleId) || (e = this.Qac.get(this.p5i
+            .CurPlayerTitleId)) && e.IsExpired() ? 0 : this.p5i.CurPlayerTitleId
     }
     GetDressedPlayerTitleLevel() {
-        return this.p5i.CurPlayerTitleLevel && 0 < this.p5i.CurPlayerTitleLevel ? this.p5i.CurPlayerTitleLevel : 0
+        return this.p5i.CurPlayerTitleLevel && 0 < this.p5i.CurPlayerTitleLevel ? this.p5i.CurPlayerTitleLevel :
+            0
     }
     GetPlayerTitleData(e) {
         return this.Qac.get(e)
     }
     GetPlayerTitleStarLevel(e) {
         var t = this.Qac.get(e);
-        return t ? t.StarLevel ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 71, "称号id无效", ["playerTitleId", e]), 0)
+        return t ? t.StarLevel ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 71, "称号id无效", [
+            "playerTitleId", e
+        ]), 0)
     }
     GetPlayerTitleList() {
         var e = Array.from(this.Qac.values());
         return e.sort((e, t) => {
             var r = e.IsEffective(),
                 a = t.IsEffective();
-            return r !== a ? Number(a) - Number(r) : (a = PlayerTitleById_1.configPlayerTitleById.GetConfig(e.PlayerTitleId), r = PlayerTitleById_1.configPlayerTitleById.GetConfig(t.PlayerTitleId), a && r && a.SortIndex !== r.SortIndex ? r.SortIndex - a.SortIndex : t.PlayerTitleId - e.PlayerTitleId)
+            return r !== a ? Number(a) - Number(r) : (a = PlayerTitleById_1.configPlayerTitleById
+                .GetConfig(e.PlayerTitleId), r = PlayerTitleById_1.configPlayerTitleById.GetConfig(t
+                    .PlayerTitleId), a && r && a.SortIndex !== r.SortIndex ? r.SortIndex - a
+                .SortIndex : t.PlayerTitleId - e.PlayerTitleId)
         }), e
     }
     GetUnlockTitleDataCount() {
         let t = 0;
-        return this.GetPlayerTitleList().forEach(e => {
-            e.IsEffective() && t++
-        }), t
+        return this.GetPlayerTitleList()
+            .forEach(e => {
+                e.IsEffective() && t++
+            }), t
     }
     GetPlayerTitleInfoString(e, t, r = !1) {
         e = PlayerTitleById_1.configPlayerTitleById.GetConfig(e);
         let a = void 0,
-            i = (e.ActvityName && (a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.ActvityName)), void 0);
+            i = (e.ActvityName && (a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.ActvityName)),
+                void 0);
         e.SeasonName && (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.SeasonName));
-        e = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.HonorDescription), t.toString());
+        e = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e
+            .HonorDescription), t.toString());
         if (!a && !i) return e;
         t = r ? "\n" : "";
         let n = "";

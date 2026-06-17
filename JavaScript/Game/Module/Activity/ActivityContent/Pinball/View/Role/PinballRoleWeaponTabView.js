@@ -13,11 +13,12 @@ const UE = require("ue"),
     PinballWeaponAttrView_1 = require("../Weapon/PinballWeaponAttrView");
 class PinballRoleWeaponTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.ViewProxy = void 0, this.AttrView = void 0, this.ConfirmButtonItem = void 0, this.k9C = () => {
-            this.OpenWeaponEquipView()
-        }, this.sOt = () => {
-            this.OpenWeaponEquipView()
-        }
+        super(...arguments), this.ViewProxy = void 0, this.AttrView = void 0, this.ConfirmButtonItem = void 0,
+            this.k9C = () => {
+                this.OpenWeaponEquipView()
+            }, this.sOt = () => {
+                this.OpenWeaponEquipView()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,26 +39,42 @@ class PinballRoleWeaponTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.AttrView = new PinballWeaponAttrView_1.PinballWeaponAttrView, this.ConfirmButtonItem = new ButtonItem_1.ButtonItem, await Promise.all([this.AttrView.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.ConfirmButtonItem.CreateThenShowByActorAsync(this.GetButton(7).GetOwner())]), this.ConfirmButtonItem.SetLocalTextNew("Pinball_Weapon_SelectInfo05"), this.ConfirmButtonItem.SetFunction(this.sOt)
+        this.AttrView = new PinballWeaponAttrView_1.PinballWeaponAttrView, this.ConfirmButtonItem =
+            new ButtonItem_1.ButtonItem, await Promise.all([this.AttrView.CreateThenShowByActorAsync(this
+                .GetItem(6)
+                .GetOwner()), this.ConfirmButtonItem.CreateThenShowByActorAsync(this.GetButton(7)
+                .GetOwner())]), this.ConfirmButtonItem.SetLocalTextNew("Pinball_Weapon_SelectInfo05"), this
+            .ConfirmButtonItem.SetFunction(this.sOt)
     }
     OnBeforeShow() {
-        this.ViewProxy = this.ExtraParams, this.RefreshView(), this.UiViewSequence?.PlayOrReplaySequenceByName("Start")
+        this.ViewProxy = this.ExtraParams, this.RefreshView(), this.UiViewSequence?.PlayOrReplaySequenceByName(
+            "Start")
     }
     RefreshView() {
         var i = this.ViewProxy?.GetRoleData();
         if (i) {
             var e = i.GetWeaponData(),
                 t = void 0 !== e;
-            if (this.GetItem(0).SetUIActive(t), this.GetItem(8).SetUIActive(!t), this.GetItem(9).SetUIActive(!t), this.GetButton(7).RootUIComp.SetUIActive(t), t) {
+            if (this.GetItem(0)
+                .SetUIActive(t), this.GetItem(8)
+                .SetUIActive(!t), this.GetItem(9)
+                .SetUIActive(!t), this.GetButton(7)
+                .RootUIComp.SetUIActive(t), t) {
                 var t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(e.Id),
                     a = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponTypeConfigById(t.Type);
-                this.SetTextureByPath(a.Icon2, this.GetTexture(1)), this.SetTextureByPath(t.Icon, this.GetTexture(5)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), a.Name), this.AttrView?.Refresh(e)
+                this.SetTextureByPath(a.Icon2, this.GetTexture(1)), this.SetTextureByPath(t.Icon, this
+                        .GetTexture(5)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name),
+                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), a.Name), this.AttrView?.Refresh(e)
             } else {
                 t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigByRoleId(i.GetId());
                 if (!t) return;
-                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "Pinball_Character_lockedinfo", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name))
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "Pinball_Character_lockedinfo",
+                    MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name))
             }
-            this.ConfirmButtonItem?.SetRedDotVisible(ModelManager_1.ModelManager.PinballModel.GetWeaponRedDot(this.ViewProxy.GetActivityData().Id, this.ViewProxy.GetRoleData().GetId()))
+            this.ConfirmButtonItem?.SetRedDotVisible(ModelManager_1.ModelManager.PinballModel.GetWeaponRedDot(
+                this.ViewProxy.GetActivityData()
+                .Id, this.ViewProxy.GetRoleData()
+                .GetId()))
         }
     }
     RefreshByRoleChange() {

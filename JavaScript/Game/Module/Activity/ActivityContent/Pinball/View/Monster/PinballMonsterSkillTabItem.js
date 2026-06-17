@@ -24,7 +24,8 @@ class PinballMonsterSkillTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RefreshToggle(t) {
         var i;
-        this.Data && (i = this.Data.IsSelected ? 1 : 0, this.GetExtendToggle(0)?.SetToggleState(i, !1, !1, t))
+        this.Data && (i = this.Data.IsSelected ? 1 : 0, this.GetExtendToggle(0)
+            ?.SetToggleState(i, !1, !1, t))
     }
 }
 exports.PinballMonsterSkillTabItem = PinballMonsterSkillTabItem;

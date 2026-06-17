@@ -26,23 +26,29 @@ class PersonalRoleSmallItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
         var i = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(4);
         const r = this.GetTexture(0);
         r.SetUIActive(!1), this.SetTextureShowUntilLoaded(e.GetRoleCardHeadIcon(), r, () => {
-            r.SetUIActive(!0)
-        }), this.GetTexture(0).SetIsGray(e.Lock), this.GetItem(3).SetUIActive(e.Id === i);
+                r.SetUIActive(!0)
+            }), this.GetTexture(0)
+            .SetIsGray(e.Lock), this.GetItem(3)
+            .SetUIActive(e.Id === i);
         e = t ? 1 : 0;
-        this.GetExtendToggle(1).SetToggleState(e)
+        this.GetExtendToggle(1)
+            .SetToggleState(e)
     }
     RefreshEquipHeadIconItem() {
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(4);
-        this.GetItem(3).SetUIActive(this.v3l.Id === e)
+        this.GetItem(3)
+            .SetUIActive(this.v3l.Id === e)
     }
     BindToggleClickCallBack(e) {
         this.AVi = e
     }
     OnSelected(e) {
-        this.GetExtendToggle(1).SetToggleState(1)
+        this.GetExtendToggle(1)
+            .SetToggleState(1)
     }
     OnDeselected(e) {
-        this.GetExtendToggle(1).SetToggleState(0)
+        this.GetExtendToggle(1)
+            .SetToggleState(0)
     }
 }
 exports.PersonalRoleSmallItemGrid = PersonalRoleSmallItemGrid;

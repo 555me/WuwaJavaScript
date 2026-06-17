@@ -19,27 +19,39 @@ const Log_1 = require("../../../Core/Common/Log"),
 exports.COMBO_LEVEL_CONFIG_LENGTH = 4, exports.PERMYRIAD_RATIO = 1e4;
 class SurvivorsRogueModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.yxd = 0, this.CurComboConfig = void 0, this.MaxWaveNum = 0, this.WaveTypeArray = [], this.ComboTimerFreezeTimeCfg = [0, 0, 0, 0], this.ComboDurationAdditionCfg = [0, 0, 0, 0], this.grm = 0, this.HasNewSettle = !1, this.XSd = 0, this.SelectLevelInfo = void 0, this.NotTipsShopPurchaseAvailable = !1, this.BattleData = SurvivorsRogueBattleData_1.SurvivorsRogueBattleData.Create(), this.GainData = SurvivorsRogueGainData_1.SurvivorsRogueGainData.Create(), this.CommandQueue = void 0, this.mmu = !1, this.hGd = void 0
+        super(...arguments), this.yxd = 0, this.CurComboConfig = void 0, this.MaxWaveNum = 0, this
+            .WaveTypeArray = [], this.ComboTimerFreezeTimeCfg = [0, 0, 0, 0], this.ComboDurationAdditionCfg = [
+                0, 0, 0, 0
+            ], this.grm = 0, this.HasNewSettle = !1, this.XSd = 0, this.SelectLevelInfo = void 0, this
+            .NotTipsShopPurchaseAvailable = !1, this.BattleData = SurvivorsRogueBattleData_1
+            .SurvivorsRogueBattleData.Create(), this.GainData = SurvivorsRogueGainData_1.SurvivorsRogueGainData
+            .Create(), this.CommandQueue = void 0, this.mmu = !1, this.hGd = void 0
     }
     get CurLevelId() {
         return this.yxd
     }
     set CurLevelId(t) {
-        this.yxd = t, this.MaxWaveNum = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetMaxWaveNumByLevelId(t), this.WaveTypeArray = new Array(this.MaxWaveNum);
-        for (let e = 0; e < this.MaxWaveNum; e++) this.WaveTypeArray[e] = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetWaveType(t, e + 1);
+        this.yxd = t, this.MaxWaveNum = ConfigManager_1.ConfigManager.SurvivorsRogueConfig
+            .GetMaxWaveNumByLevelId(t), this.WaveTypeArray = new Array(this.MaxWaveNum);
+        for (let e = 0; e < this.MaxWaveNum; e++) this.WaveTypeArray[e] = ConfigManager_1.ConfigManager
+            .SurvivorsRogueConfig.GetWaveType(t, e + 1);
         this.CurComboConfig = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetComboConfig(t)
     }
     get CurRoleId() {
-        return this.GainData.GetRoleGainData()?.ConfigId ?? 0
+        return this.GainData.GetRoleGainData()
+            ?.ConfigId ?? 0
     }
     get CurRoleLevel() {
-        return this.GainData.GetRoleGainData()?.Data.F6n ?? 0
+        return this.GainData.GetRoleGainData()
+            ?.Data.F6n ?? 0
     }
     get CurWaveRemainTime() {
-        return ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetWaveDuration(this.CurLevelId, this.CurWaveNum)
+        return ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetWaveDuration(this.CurLevelId, this
+            .CurWaveNum)
     }
     get IsEndlessWave() {
-        return 2 === ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetWaveType(this.CurLevelId, this.CurWaveNum) && this.BattleData.EndlessWaveEnabled
+        return 2 === ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetWaveType(this.CurLevelId, this
+            .CurWaveNum) && this.BattleData.EndlessWaveEnabled
     }
     get IsBonusWave() {
         return ConfigManager_1.ConfigManager.SurvivorsRogueConfig.IsBonusWave(this.CurLevelId, this.CurWaveNum)
@@ -48,14 +60,22 @@ class SurvivorsRogueModel extends ModelBase_1.ModelBase {
         return this.BattleData.GetBatch()
     }
     InitComboEnhanceCfg(t) {
-        if (t.length !== exports.COMBO_LEVEL_CONFIG_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 79, "幸存者连杀等级配置数量不匹配", ["合法数量", exports.COMBO_LEVEL_CONFIG_LENGTH], ["实际数量", t.length]);
+        if (t.length !== exports.COMBO_LEVEL_CONFIG_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error(
+            "SurvivorsRogue", 79, "幸存者连杀等级配置数量不匹配", ["合法数量", exports.COMBO_LEVEL_CONFIG_LENGTH], ["实际数量", t
+                .length
+            ]);
         else {
-            for (let e = 0; e < exports.COMBO_LEVEL_CONFIG_LENGTH; e++) this.ComboTimerFreezeTimeCfg[e] = t[e].Zps, this.ComboDurationAdditionCfg[e] = t[e].Xtm;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "InitComboEnhanceCfg", ["ComboTimerFreezeTimeCfg", this.ComboTimerFreezeTimeCfg], ["ComboDurationAdditionCfg", this.ComboDurationAdditionCfg])
+            for (let e = 0; e < exports.COMBO_LEVEL_CONFIG_LENGTH; e++) this.ComboTimerFreezeTimeCfg[e] = t[e]
+                .Zps, this.ComboDurationAdditionCfg[e] = t[e].Xtm;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "InitComboEnhanceCfg", [
+                "ComboTimerFreezeTimeCfg", this.ComboTimerFreezeTimeCfg
+            ], ["ComboDurationAdditionCfg", this.ComboDurationAdditionCfg])
         }
     }
     set WaveTipsState(e) {
-        this.grm === e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "重复设置WaveTipsState, 直接跳过", ["State", e]) : (this.grm = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueSwitchWaveTipsState, e))
+        this.grm === e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79,
+            "重复设置WaveTipsState, 直接跳过", ["State", e]) : (this.grm = e, EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.SurvivorsRogueSwitchWaveTipsState, e))
     }
     get WaveTipsState() {
         return this.grm
@@ -74,29 +94,40 @@ class SurvivorsRogueModel extends ModelBase_1.ModelBase {
         if (0 !== this.XSd) return ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.XSd)
     }
     InitCommandQueue() {
-        this.ClearCommandQueue(), this.CommandQueue = new SurvivorsRogueCommandQueue_1.SurvivorsRogueCommandQueue
+        this.ClearCommandQueue(), this.CommandQueue = new SurvivorsRogueCommandQueue_1
+            .SurvivorsRogueCommandQueue
     }
     ClearCommandQueue() {
         this.CommandQueue && (this.CommandQueue.Clear(), this.CommandQueue = void 0)
     }
     ClearGlobal() {
-        this.ClearCommandQueue(), this.BattleData.Clear(), this.GainData.Clear(), this.SelectLevelInfo = void 0, this.yxd = 0, this.MaxWaveNum = 0, this.WaveTypeArray = [], this.grm = 0, this.NotTipsShopPurchaseAvailable = !1;
-        for (let e = 0; e < exports.COMBO_LEVEL_CONFIG_LENGTH; e++) this.ComboTimerFreezeTimeCfg[e] = 0, this.ComboDurationAdditionCfg[e] = 0
+        this.ClearCommandQueue(), this.BattleData.Clear(), this.GainData.Clear(), this.SelectLevelInfo = void 0,
+            this.yxd = 0, this.MaxWaveNum = 0, this.WaveTypeArray = [], this.grm = 0, this
+            .NotTipsShopPurchaseAvailable = !1;
+        for (let e = 0; e < exports.COMBO_LEVEL_CONFIG_LENGTH; e++) this.ComboTimerFreezeTimeCfg[e] = 0, this
+            .ComboDurationAdditionCfg[e] = 0
     }
     GetRogueCurrencyItemId() {
-        return this.GetRogueActivityConfig()?.CurrencyItemId ?? 0
+        return this.GetRogueActivityConfig()
+            ?.CurrencyItemId ?? 0
     }
     GetRogueActivityConfig() {
-        if (this.IsActivityOn()) return ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSurvivorsActivityConfigByActivityId(this.XSd)
+        if (this.IsActivityOn()) return ConfigManager_1.ConfigManager.SurvivorsRogueConfig
+            .GetSurvivorsActivityConfigByActivityId(this.XSd)
     }
     SetDebugMode(e) {
         this.mmu = e
     }
     SaveCacheHandbookClickedMap() {
-        void 0 !== this.hGd && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SurvivorsHandbookClicked, this.hGd)
+        void 0 !== this.hGd && LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .SurvivorsHandbookClicked, this.hGd)
     }
     GetItemIsNew(e, t) {
-        return void 0 === this.hGd && (this.hGd = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SurvivorsHandbookClicked)), !this.GetItemIsLock(e, t) && !(this.hGd?.get(this.XSd)?.get(e))?.has(t)
+        return void 0 === this.hGd && (this.hGd = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.SurvivorsHandbookClicked)), !this.GetItemIsLock(e, t) && !(this.hGd
+                ?.get(this.XSd)
+                ?.get(e))
+            ?.has(t)
     }
     SetItemClicked(i, r) {
         if (void 0 === this.hGd && (this.hGd = new Map), !this.GetItemIsLock(i, r)) {

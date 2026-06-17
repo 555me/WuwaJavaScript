@@ -11,10 +11,12 @@ class PosAndRot {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsPosAndRot(t, s) {
-        return (s || new PosAndRot).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PosAndRot)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPosAndRot(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PosAndRot).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PosAndRot)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     x() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -65,7 +67,8 @@ class PosAndRot {
         return t.endObject()
     }
     static createPosAndRot(t, s, i, o, r, e, n) {
-        return PosAndRot.startPosAndRot(t), PosAndRot.addX(t, s), PosAndRot.addY(t, i), PosAndRot.addZ(t, o), PosAndRot.addA(t, r), PosAndRot.addRoll(t, e), PosAndRot.addPitch(t, n), PosAndRot.endPosAndRot(t)
+        return PosAndRot.startPosAndRot(t), PosAndRot.addX(t, s), PosAndRot.addY(t, i), PosAndRot.addZ(t, o),
+            PosAndRot.addA(t, r), PosAndRot.addRoll(t, e), PosAndRot.addPitch(t, n), PosAndRot.endPosAndRot(t)
     }
 }
 exports.PosAndRot = PosAndRot;

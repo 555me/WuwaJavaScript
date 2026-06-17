@@ -10,8 +10,10 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
 class HonamiStoryPickupBoxData extends HonamiStoryBackpackData_1.HonamiStoryBackpackData {
     ShaveCapacity() {
         let t = 0;
-        for (const e of this.ItemList) t = Math.max(t, Math.floor(e.GetPosition() / this.Width) + e.GetGridHeight());
-        var o = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(2).GetCapacity(),
+        for (const e of this.ItemList) t = Math.max(t, Math.floor(e.GetPosition() / this.Width) + e
+            .GetGridHeight());
+        var o = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(2)
+            .GetCapacity(),
             a = (t + PICKUP_EXTRA_ROW) * this.Width + o,
             i = this.GetCapacity();
         if (a < i)
@@ -31,7 +33,8 @@ class HonamiStoryPickupBoxData extends HonamiStoryBackpackData_1.HonamiStoryBack
             o = HonamiStoryUtil_1.HonamiStoryUtil.FindFirstAvailablePosition(this.EmptyGridSet, t, this.Width)
         }
         a = new Protocol_1.Aki.Protocol.B$d;
-        return a.l9_ = o.Position, a.Gmd = o.IsCross, t.UpdatePositionInfo(a), this.RefreshItemMapByAddItem(t), !0
+        return a.l9_ = o.Position, a.Gmd = o.IsCross, t.UpdatePositionInfo(a), this.RefreshItemMapByAddItem(t),
+            !0
     }
 }
 exports.HonamiStoryPickupBoxData = HonamiStoryPickupBoxData;

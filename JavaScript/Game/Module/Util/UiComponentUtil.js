@@ -11,7 +11,9 @@ class UiComponentUtil {
         let l = void 0;
         for (let t = 0; t < r; ++t) {
             var u = o[t];
-            u.SetActive(t + 1 <= n), t + 1 > n || (u.SetImgStarOnActive(t < e), i ? (u.SetImgStarNextActive(t === e), t === e && (l = u), u.SetImgStarOffActive(t > e)) : (u.SetImgStarNextActive(!1), u.SetImgStarOffActive(t >= e), t === e - 1 && (l = u)))
+            u.SetActive(t + 1 <= n), t + 1 > n || (u.SetImgStarOnActive(t < e), i ? (u.SetImgStarNextActive(t ===
+                e), t === e && (l = u), u.SetImgStarOffActive(t > e)) : (u.SetImgStarNextActive(!1), u
+                .SetImgStarOffActive(t >= e), t === e - 1 && (l = u)))
         }
         return l
     }

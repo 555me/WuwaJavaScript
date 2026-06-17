@@ -11,10 +11,12 @@ class AudioState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsAudioState(t, e) {
-        return (e || new AudioState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AudioState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAudioState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AudioState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AudioState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     group(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class AudioState {
         return t.endObject()
     }
     static createAudioState(t, e, i) {
-        return AudioState.startAudioState(t), AudioState.addGroup(t, e), AudioState.addState(t, i), AudioState.endAudioState(t)
+        return AudioState.startAudioState(t), AudioState.addGroup(t, e), AudioState.addState(t, i), AudioState
+            .endAudioState(t)
     }
 }
 exports.AudioState = AudioState;

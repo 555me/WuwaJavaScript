@@ -15,12 +15,15 @@ class MarkGravityReverseIconComponent extends MarkPanelBase_1.MarkPanelBase {
         ]
     }
     OnStart() {
-        this.GetSprite(0).SetUIActive(!1), this.ehi()
+        this.GetSprite(0)
+            .SetUIActive(!1), this.ehi()
     }
     ehi() {
-        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(1 === this.Gravity ? "SP_OverviewDown" : "SP_OverviewUp");
+        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(1 === this.Gravity ?
+            "SP_OverviewDown" : "SP_OverviewUp");
         this.SetSpriteByPath(e, this.GetSprite(0), !1, void 0, () => {
-            this.GetSprite(0).SetUIActive(!0)
+            this.GetSprite(0)
+                .SetUIActive(!0)
         })
     }
     set Gravity(e) {

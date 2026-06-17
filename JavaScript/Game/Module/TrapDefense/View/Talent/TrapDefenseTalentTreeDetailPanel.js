@@ -20,7 +20,10 @@ class TrapDefenseTalentTreeDetailPanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var e = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelTalentTree.SelectedNode;
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), TrapDefenseDefine_1.trapDefenseTalentTreeTypeNames[e.Type]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.Desc), this.SetSpriteByPath(e.IconBig, this.GetSprite(2), !1))
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(1), TrapDefenseDefine_1.trapDefenseTalentTreeTypeNames[e.Type]), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(5), e.Desc), this.SetSpriteByPath(e.IconBig, this
+                .GetSprite(2), !1))
     }
 }
 exports.TrapDefenseTalentTreeDetailPanel = TrapDefenseTalentTreeDetailPanel;

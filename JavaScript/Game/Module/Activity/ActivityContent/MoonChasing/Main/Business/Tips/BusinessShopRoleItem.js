@@ -19,20 +19,26 @@ class BusinessShopRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetItem(1)?.SetUIActive(!1)
+        this.GetItem(1)
+            ?.SetUIActive(!1)
     }
     SwitchRoleSpineAnim(i, e) {
-        this.GetSpine(0).SetAnimation(0, i, !0)?.SetMixDuration(e)
+        this.GetSpine(0)
+            .SetAnimation(0, i, !0)
+            ?.SetMixDuration(e)
     }
     Refresh(i) {
         this.RoleId = i
     }
     async RefreshAsync() {
         var i = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(this.RoleId);
-        await this.SetSpineAssetByPath(i.SmallSpineAtlas, i.SmallSpineSkeletonData, this.GetSpine(0)), this.GetSpine(0).SetAnimation(0, "idle", !0)
+        await this.SetSpineAssetByPath(i.SmallSpineAtlas, i.SmallSpineSkeletonData, this.GetSpine(0)), this
+            .GetSpine(0)
+            .SetAnimation(0, "idle", !0)
     }
     ShowDialog(i) {
-        this.GetItem(1)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i)
+        this.GetItem(1)
+            ?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i)
     }
 }
 exports.BusinessShopRoleItem = BusinessShopRoleItem;

@@ -12,10 +12,12 @@ class ForwardFrontRebound {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsForwardFrontRebound(t, r) {
-        return (r || new ForwardFrontRebound).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ForwardFrontRebound)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsForwardFrontRebound(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ForwardFrontRebound).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ForwardFrontRebound)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ForwardFrontRebound {
     }
     reboundPoint(t) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
+        return r ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
     }
     static startForwardFrontRebound(t) {
         t.startObject(2)

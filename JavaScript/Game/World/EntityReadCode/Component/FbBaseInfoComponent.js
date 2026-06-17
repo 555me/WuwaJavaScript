@@ -12,7 +12,16 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbFixProcessor_1 = require("../FixProcessor/FbFixProcessor");
 class FbBaseInfoComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.bwh = !1, this.Lwh = void 0, this.Awh = !1, this.xwh = !1, this.Rwh = !1, this.wwh = void 0, this.Pwh = !1, this.Uwh = void 0, this.Dwh = !1, this.Bwh = 0, this.qwh = !1, this.kwh = void 0, this.Gwh = !1, this.Owh = void 0, this.Fwh = !1, this.Nwh = void 0, this.Mb1 = !1, this.Eb1 = !1, this.Vwh = !1, this.jwh = void 0, this.Hwh = !1, this.Wwh = 0, this.Qwh = !1, this.Kwh = 0, this.$wh = !1, this.Xwh = void 0, this.Ywh = !1, this.zwh = void 0, this.Jwh = !1, this.Zwh = 0, this.ePh = !1, this.tPh = 0, this.iPh = !1, this.rPh = void 0, this.oPh = !1, this.nPh = !1, this.sPh = !1, this.aPh = void 0, this.hPh = !1, this.lPh = void 0, this._Ph = !1, this.cPh = void 0, this.uPh = !1, this.dPh = !1, this.Kq_ = !1, this.Xq_ = void 0, this.mPh = !1, this.CPh = void 0, this.gPh = !1, this.fPh = void 0, this.pPh = !1, this.vPh = void 0, this.yPh = !1, this.SPh = void 0, this.NZ_ = !1, this.VZ_ = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.bwh = !1, this.Lwh = void 0, this.Awh = !1, this
+            .xwh = !1, this.Rwh = !1, this.wwh = void 0, this.Pwh = !1, this.Uwh = void 0, this.Dwh = !1, this.Bwh =
+            0, this.qwh = !1, this.kwh = void 0, this.Gwh = !1, this.Owh = void 0, this.Fwh = !1, this.Nwh = void 0,
+            this.Mb1 = !1, this.Eb1 = !1, this.Vwh = !1, this.jwh = void 0, this.Hwh = !1, this.Wwh = 0, this
+            .Qwh = !1, this.Kwh = 0, this.$wh = !1, this.Xwh = void 0, this.Ywh = !1, this.zwh = void 0, this
+            .Jwh = !1, this.Zwh = 0, this.ePh = !1, this.tPh = 0, this.iPh = !1, this.rPh = void 0, this.oPh = !1,
+            this.nPh = !1, this.sPh = !1, this.aPh = void 0, this.hPh = !1, this.lPh = void 0, this._Ph = !1, this
+            .cPh = void 0, this.uPh = !1, this.dPh = !1, this.Kq_ = !1, this.Xq_ = void 0, this.mPh = !1, this.CPh =
+            void 0, this.gPh = !1, this.fPh = void 0, this.pPh = !1, this.vPh = void 0, this.yPh = !1, this.SPh =
+            void 0, this.NZ_ = !1, this.VZ_ = void 0
     }
     static Create(t) {
         if (t) return new FbBaseInfoComponent(t)
@@ -27,10 +36,12 @@ class FbBaseInfoComponent {
         return this.Awh || (this.Awh = !0, this.xwh = this.FbDataInternal.isShowNameOnHead()), this.xwh
     }
     get Category() {
-        return this.Rwh || (this.Rwh = !0, this.wwh = FbEntityCategory_1.FbEntityCategory.Create(this.FbDataInternal.category())), this.wwh
+        return this.Rwh || (this.Rwh = !0, this.wwh = FbEntityCategory_1.FbEntityCategory.Create(this.FbDataInternal
+            .category())), this.wwh
     }
     get ScanFunction() {
-        return this.Pwh || (this.Pwh = !0, this.Uwh = FbEntityScanFunction_1.FbEntityScanFunction.Create(this.FbDataInternal.scanFunction())), this.Uwh
+        return this.Pwh || (this.Pwh = !0, this.Uwh = FbEntityScanFunction_1.FbEntityScanFunction.Create(this
+            .FbDataInternal.scanFunction())), this.Uwh
     }
     get HeadInfo() {
         return this.Dwh || (this.Dwh = !0, this.Bwh = this.FbDataInternal.headInfo()), this.Bwh
@@ -48,7 +59,8 @@ class FbBaseInfoComponent {
         return this.Mb1 || (this.Mb1 = !0, this.Eb1 = this.FbDataInternal.isAoiFitterPlatform()), this.Eb1
     }
     get CustomAoiZRadius() {
-        return this.Vwh || (this.Vwh = !0, this.jwh = FbCustomAoizRadius_1.FbCustomAoizRadius.Create(this.FbDataInternal.customAoiZRadius())), this.jwh
+        return this.Vwh || (this.Vwh = !0, this.jwh = FbCustomAoizRadius_1.FbCustomAoizRadius.Create(this
+            .FbDataInternal.customAoiZRadius())), this.jwh
     }
     get MapIcon() {
         return this.Hwh || (this.Hwh = !0, this.Wwh = this.FbDataInternal.mapIcon()), this.Wwh
@@ -60,7 +72,8 @@ class FbBaseInfoComponent {
         return this.$wh || (this.$wh = !0, this.Xwh = this.FbDataInternal.occupation()), this.Xwh
     }
     get HeadStateViewConfig() {
-        return this.Ywh || (this.Ywh = !0, this.zwh = FbHeadStateViewConfig_1.FbHeadStateViewConfig.Create(this.FbDataInternal.headStateViewConfig())), this.zwh
+        return this.Ywh || (this.Ywh = !0, this.zwh = FbHeadStateViewConfig_1.FbHeadStateViewConfig.Create(this
+            .FbDataInternal.headStateViewConfig())), this.zwh
     }
     get EntityPropertyId() {
         return this.Jwh || (this.Jwh = !0, this.Zwh = this.FbDataInternal.entityPropertyId()), this.Zwh
@@ -103,12 +116,14 @@ class FbBaseInfoComponent {
             this.Kq_ = !0, this.Xq_ = new Array;
             var i = this.FbDataInternal.specifiedOnlineStandaloneParentUidsLength();
             if (i)
-                for (let t = 0; t < i; ++t) this.Xq_.push(this.FbDataInternal.specifiedOnlineStandaloneParentUids(t))
+                for (let t = 0; t < i; ++t) this.Xq_.push(this.FbDataInternal.specifiedOnlineStandaloneParentUids(
+                    t))
         }
         return this.Xq_
     }
     get FixProcessor() {
-        return this.mPh || (this.mPh = !0, this.CPh = FbFixProcessor_1.FbFixProcessor.Create(this.FbDataInternal.fixProcessor())), this.CPh
+        return this.mPh || (this.mPh = !0, this.CPh = FbFixProcessor_1.FbFixProcessor.Create(this.FbDataInternal
+            .fixProcessor())), this.CPh
     }
     get EntityUpdateStrategy() {
         return this.gPh || (this.gPh = !0, this.fPh = this.FbDataInternal.entityUpdateStrategy()), this.fPh
@@ -117,7 +132,8 @@ class FbBaseInfoComponent {
         return this.pPh || (this.pPh = !0, this.vPh = this.FbDataInternal.timeScaleModifyStrategy()), this.vPh
     }
     get GravityConfig() {
-        return this.yPh || (this.yPh = !0, this.SPh = FbEntityGravityConfig_1.FbEntityGravityConfig.Create(this.FbDataInternal.gravityConfig())), this.SPh
+        return this.yPh || (this.yPh = !0, this.SPh = FbEntityGravityConfig_1.FbEntityGravityConfig.Create(this
+            .FbDataInternal.gravityConfig())), this.SPh
     }
     get HeadInfoChangeConfig() {
         if (!this.NZ_) {

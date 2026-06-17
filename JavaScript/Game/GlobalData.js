@@ -10,10 +10,12 @@ const UE = require("ue"),
 class GlobalData {
     constructor() {}
     static Init(t) {
-        this.f8 = t, this.IMe = UE.KuroStaticLibrary.IsEditor(t.GetWorld()), this.TMe = UE.NewObject(UE.BP_EventManager_C.StaticClass()), this.LMe = UE.NewObject(UE.BP_FightManager_C.StaticClass())
+        this.f8 = t, this.IMe = UE.KuroStaticLibrary.IsEditor(t.GetWorld()), this.TMe = UE.NewObject(UE
+            .BP_EventManager_C.StaticClass()), this.LMe = UE.NewObject(UE.BP_FightManager_C.StaticClass())
     }
     static SetUiState(t) {
-        this.DMe !== t && (this.DMe = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGlobalUiSceneStateChanged, t))
+        this.DMe !== t && (this.DMe = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnGlobalUiSceneStateChanged, t))
     }
     static get IsUiSceneLoading() {
         return 1 === this.DMe
@@ -47,10 +49,17 @@ class GlobalData {
     }
     static IsRunWithEditorStartConfig() {
         var t;
-        return void 0 === this.UMe && (this.IsPlayInEditor || Info_1.Info.IsBuildShipping || !Platform_1.Platform.IsWindowsPlatform() ? this.UMe = !1 : (t = UE.BlueprintPathsLibrary.ProjectDir() + "../Config/Raw/Tables/k.可视化编辑/__Temp__/EditorStartConfig.json", this.UMe = (0 <= UE.KismetSystemLibrary.GetCommandLine().search("-StartWithEditorConfig") || 0 <= UE.KismetSystemLibrary.GetCommandLine().search('-SessionName="Play in Standalone Game"')) && UE.BlueprintPathsLibrary.FileExists(t))), this.UMe
+        return void 0 === this.UMe && (this.IsPlayInEditor || Info_1.Info.IsBuildShipping || !Platform_1.Platform
+            .IsWindowsPlatform() ? this.UMe = !1 : (t = UE.BlueprintPathsLibrary.ProjectDir() +
+                "../Config/Raw/Tables/k.可视化编辑/__Temp__/EditorStartConfig.json", this.UMe = (0 <= UE
+                    .KismetSystemLibrary.GetCommandLine()
+                    .search("-StartWithEditorConfig") || 0 <= UE.KismetSystemLibrary.GetCommandLine()
+                    .search('-SessionName="Play in Standalone Game"')) && UE.BlueprintPathsLibrary.FileExists(t)
+                )), this.UMe
     }
     static get IsSceneClearing() {
         return void 0 !== GlobalData.ClearSceneDone
     }
-}(exports.GlobalData = GlobalData).RMe = void 0, GlobalData.UMe = void 0, GlobalData.ClearSceneDone = void 0;
+}(exports.GlobalData = GlobalData)
+.RMe = void 0, GlobalData.UMe = void 0, GlobalData.ClearSceneDone = void 0;
 //# sourceMappingURL=GlobalData.js.map

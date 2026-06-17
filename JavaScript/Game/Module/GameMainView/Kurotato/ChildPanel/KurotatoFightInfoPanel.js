@@ -17,13 +17,18 @@ const UE = require("ue"),
     DEFAULT_COMBO_DURATION_TIME = 5e3;
 class KurotatoFightInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.UUd = new SurvivorsRogueCollectionItem_1.SurvivorsRogueCollectionItem, this.xUd = void 0, this.Ubd = new SurvivorsRogueCollectionItem_1.SurvivorsRogueCollectionItem, this.Bbd = void 0, this.BUd = void 0, this.Obd = void 0, this.kUd = void 0, this.Gbd = void 0, this.Fbd = void 0, this.Nbd = void 0, this.CKd = void 0, this.jbd = void 0, this.NNd = 0, this.OUd = void 0, this.mNe = 0, this.ztm = 0, this.LastComboLevelIndex = 0, this._fe = !1, this.tHd = !1, this.ROm = 0, this.wOm = !1, this.Qbd = () => {
-            ControllerHolder_1.ControllerHolder.KurotatoController.LeaveInstanceDungeon()
-        }, this.xNi = () => {
-            UiManager_1.UiManager.OpenView("MenuView")
-        }, this.ucC = () => {
-            UiManager_1.UiManager.OpenView("KurotatoTabMainView")
-        }, this.ccC = () => {}
+        super(...arguments), this.UUd = new SurvivorsRogueCollectionItem_1.SurvivorsRogueCollectionItem, this
+            .xUd = void 0, this.Ubd = new SurvivorsRogueCollectionItem_1.SurvivorsRogueCollectionItem, this
+            .Bbd = void 0, this.BUd = void 0, this.Obd = void 0, this.kUd = void 0, this.Gbd = void 0, this
+            .Fbd = void 0, this.Nbd = void 0, this.CKd = void 0, this.jbd = void 0, this.NNd = 0, this.OUd =
+            void 0, this.mNe = 0, this.ztm = 0, this.LastComboLevelIndex = 0, this._fe = !1, this.tHd = !1, this
+            .ROm = 0, this.wOm = !1, this.Qbd = () => {
+                ControllerHolder_1.ControllerHolder.KurotatoController.LeaveInstanceDungeon()
+            }, this.xNi = () => {
+                UiManager_1.UiManager.OpenView("MenuView")
+            }, this.ucC = () => {
+                UiManager_1.UiManager.OpenView("KurotatoTabMainView")
+            }, this.ccC = () => {}
     }
     get Wbd() {
         return 0 === this.NNd ? DEFAULT_COMBO_DURATION_TIME : this.NNd
@@ -52,40 +57,62 @@ class KurotatoFightInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.UUd.CreateByActorAsync(this.GetItem(1).GetOwner()), this.Ubd.CreateByActorAsync(this.GetItem(2).GetOwner())])
+        await Promise.all([this.UUd.CreateByActorAsync(this.GetItem(1)
+            .GetOwner()), this.Ubd.CreateByActorAsync(this.GetItem(2)
+            .GetOwner())])
     }
     OnStart() {
-        this.GetButton(12).RootUIComp.SetUIActive(!0), this.GetButton(13).RootUIComp.SetUIActive(!0), this.Bbd = this.GetItem(9), this.Obd = this.GetItem(10), this.Gbd = this.GetArtText(4), this.Fbd = this.GetSprite(3), this.Nbd = this.GetTexture(5), this.CKd = this.GetText(6), this.jbd = this.GetSprite(7), this.xUd = new LevelSequencePlayer_1.LevelSequencePlayer(this.UUd.GetRootItem()), this.xUd.BindSequenceCloseEvent(() => {
-            this.xUd.PlayOrReplaySequenceByName("Close")
-        }), this.BUd = new LevelSequencePlayer_1.LevelSequencePlayer(this.Bbd), this.BUd.BindSequenceCloseEvent(t => {
-            "Close" === t && this.Bbd.SetUIActive(!1)
-        }), this.kUd = new LevelSequencePlayer_1.LevelSequencePlayer(this.Obd), this.kUd.BindSequenceCloseEvent(t => {
-            "Close" === t && this.Obd.SetUIActive(!1)
-        }), this.OUd = [() => {
-            this.BUd.StopPlayingSequence(), this.BUd.PlayOrReplaySequenceByName("KillNor")
-        }, () => {
-            this.BUd.StopPlayingSequence(), this.BUd.PlayOrReplaySequenceByName("KillMore")
-        }, () => {
-            this.BUd.StopPlayingSequence(), this.BUd.PlayOrReplaySequenceByName("KillMost")
-        }, () => {
-            this.BUd.StopPlayingSequence(), this.BUd.PlayOrReplaySequenceByName("KillMost")
-        }], this.OUd.length !== KurotatoDefine_1.KUTOTATO_COMBO_LEVEL_CONFIG_LENGTH && Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 86, "连杀等级配置数量不匹配", ["合法数量", KurotatoDefine_1.KUTOTATO_COMBO_LEVEL_CONFIG_LENGTH], ["实际数量", this.OUd.length]), this.Bbd.SetUIActive(!1), this.Obd.SetUIActive(!1), this.UUd.SetUiActive(!0), this.Ubd.SetUiActive(!0)
+        this.GetButton(12)
+            .RootUIComp.SetUIActive(!0), this.GetButton(13)
+            .RootUIComp.SetUIActive(!0), this.Bbd = this.GetItem(9), this.Obd = this.GetItem(10), this.Gbd =
+            this.GetArtText(4), this.Fbd = this.GetSprite(3), this.Nbd = this.GetTexture(5), this.CKd = this
+            .GetText(6), this.jbd = this.GetSprite(7), this.xUd = new LevelSequencePlayer_1.LevelSequencePlayer(
+                this.UUd.GetRootItem()), this.xUd.BindSequenceCloseEvent(() => {
+                this.xUd.PlayOrReplaySequenceByName("Close")
+            }), this.BUd = new LevelSequencePlayer_1.LevelSequencePlayer(this.Bbd), this.BUd
+            .BindSequenceCloseEvent(t => {
+                "Close" === t && this.Bbd.SetUIActive(!1)
+            }), this.kUd = new LevelSequencePlayer_1.LevelSequencePlayer(this.Obd), this.kUd
+            .BindSequenceCloseEvent(t => {
+                "Close" === t && this.Obd.SetUIActive(!1)
+            }), this.OUd = [() => {
+                this.BUd.StopPlayingSequence(), this.BUd.PlayOrReplaySequenceByName("KillNor")
+            }, () => {
+                this.BUd.StopPlayingSequence(), this.BUd.PlayOrReplaySequenceByName("KillMore")
+            }, () => {
+                this.BUd.StopPlayingSequence(), this.BUd.PlayOrReplaySequenceByName("KillMost")
+            }, () => {
+                this.BUd.StopPlayingSequence(), this.BUd.PlayOrReplaySequenceByName("KillMost")
+            }], this.OUd.length !== KurotatoDefine_1.KUTOTATO_COMBO_LEVEL_CONFIG_LENGTH && Log_1.Log
+            .CheckError() && Log_1.Log.Error("Kurotato", 86, "连杀等级配置数量不匹配", ["合法数量", KurotatoDefine_1
+                .KUTOTATO_COMBO_LEVEL_CONFIG_LENGTH
+            ], ["实际数量", this.OUd.length]), this.Bbd.SetUIActive(!1), this.Obd.SetUIActive(!1), this.UUd
+            .SetUiActive(!0), this.Ubd.SetUiActive(!0)
     }
     OnBeforeShow() {
         var t = ModelManager_1.ModelManager.KurotatoModel.BattleData;
-        this.RefreshCurrencyNum(t.GetCurrencyCount(), !1), this.RefreshSpareGold(t.GetSpareGold(), !1), this.tHd = !0
+        this.RefreshCurrencyNum(t.GetCurrencyCount(), !1), this.RefreshSpareGold(t.GetSpareGold(), !1), this
+            .tHd = !0
     }
     OnBeforeHide() {
         this.tHd = !1
     }
     OnTick(t) {
-        this.tHd && this._fe && (0 < this.ztm ? (this.ztm -= t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Kurotato", 86, "连杀时间冻结中", ["剩余冻结时间", this.ztm])) : (this.mNe -= t, this.mNe <= 0 ? (this._fe = !1, this.Kbd(0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Kurotato", 86, "连杀时间进度更新", ["RemainTime", this.mNe], ["ComboDurationTime", this.Wbd], ["Percent", this.mNe / this.Wbd]), this.Kbd(this.mNe / this.Wbd))))
+        this.tHd && this._fe && (0 < this.ztm ? (this.ztm -= t, Log_1.Log.CheckInfo() && Log_1.Log.Info(
+            "Kurotato", 86, "连杀时间冻结中", ["剩余冻结时间", this.ztm])) : (this.mNe -= t, this.mNe <= 0 ? (this
+            ._fe = !1, this.Kbd(0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Kurotato", 86,
+            "连杀时间进度更新", ["RemainTime", this.mNe], ["ComboDurationTime", this.Wbd], ["Percent",
+                this.mNe / this.Wbd
+            ]), this.Kbd(this.mNe / this.Wbd))))
     }
     ResetFightInfo() {
         this.RefreshComboNum(0), this.RefreshPositiveArea(0)
     }
     RefreshComboNum(t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Kurotato", 86, "RefreshComboNum", ["ComboNum", t]), 0 === t ? (this.ztm = 0, this.mNe = 0, this.Kbd(0), this.SetComboAreaActive(!1, 0 < this.ROm), this._fe = !1, this.ROm = 0) : (this.Gbd.SetText(t.toString()), this.Kbd(1), this.SetComboAreaActive(!0, 0 === this.ROm), this._fe = !0, this.ROm = t)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Kurotato", 86, "RefreshComboNum", ["ComboNum", t]), 0 === t ? (
+            this.ztm = 0, this.mNe = 0, this.Kbd(0), this.SetComboAreaActive(!1, 0 < this.ROm), this._fe = !
+            1, this.ROm = 0) : (this.Gbd.SetText(t.toString()), this.Kbd(1), this.SetComboAreaActive(!0,
+            0 === this.ROm), this._fe = !0, this.ROm = t)
     }
     RefreshCurrencyNum(t, i = !0) {
         var e = 0 < ModelManager_1.ModelManager.KurotatoModel.BattleData.GetGoldGainEfficiency();
@@ -99,15 +126,25 @@ class KurotatoFightInfoPanel extends UiPanelBase_1.UiPanelBase {
         this.Ubd.SetUiActive(t), this.BUd.StopPlayingSequence(), this.BUd.PlayOrReplaySequenceByName("Start")
     }
     SetComboAreaActive(t, i = !0) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Kurotato", 86, "SetComboAreaActive", ["Active", t], ["PlaySequence", i]), this.BUd.StopPlayingSequence(), t ? (this.Bbd.SetUIActive(!0), i && this.BUd.PlayOrReplaySequenceByName("Start")) : i ? (this.BUd.StopPlayingSequence(), this.BUd.PlayOrReplaySequenceByName("Close")) : this.Bbd.SetUIActive(!1)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Kurotato", 86, "SetComboAreaActive", ["Active", t], [
+            "PlaySequence", i
+        ]), this.BUd.StopPlayingSequence(), t ? (this.Bbd.SetUIActive(!0), i && this.BUd
+            .PlayOrReplaySequenceByName("Start")) : i ? (this.BUd.StopPlayingSequence(), this.BUd
+            .PlayOrReplaySequenceByName("Close")) : this.Bbd.SetUIActive(!1)
     }
     SetPositiveAreaActive(t, i = !0) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Kurotato", 86, "SetPositiveAreaActive", ["Active", t], ["PlaySequence", i]), this.kUd.StopPlayingSequence(), t ? (this.Obd.SetUIActive(!0), this.Nbd.SetUIActive(!0), this.jbd.SetUIActive(!0), this.kUd.PlayOrReplaySequenceByName("Start")) : i ? this.kUd.PlayOrReplaySequenceByName("Close") : this.Obd.SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueComboBuffShow, t)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Kurotato", 86, "SetPositiveAreaActive", ["Active", t], [
+                "PlaySequence", i
+            ]), this.kUd.StopPlayingSequence(), t ? (this.Obd.SetUIActive(!0), this.Nbd.SetUIActive(!0), this
+                .jbd.SetUIActive(!0), this.kUd.PlayOrReplaySequenceByName("Start")) : i ? this.kUd
+            .PlayOrReplaySequenceByName("Close") : this.Obd.SetUIActive(!1), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.SurvivorsRogueComboBuffShow, t)
     }
     RefreshPositiveArea(t) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Kurotato", 86, "RefreshPositiveArea", ["Value", t]);
         var i = 0 < t;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.CKd, "SurvivorsCombat_IncomeBuff", Math.ceil(t / 100)), this.SetPositiveAreaActive(i, this.wOm !== i), this.wOm = i
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.CKd, "SurvivorsCombat_IncomeBuff", Math.ceil(t / 100)), this
+            .SetPositiveAreaActive(i, this.wOm !== i), this.wOm = i
     }
     Kbd(t) {
         this.Fbd.bIsUIActive && this.Fbd.SetFillAmount(t)

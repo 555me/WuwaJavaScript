@@ -19,9 +19,10 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ]);
 class RoleUniqueBuffView extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.mkn = new BuffItemContainer_1.BuffItemContainer, this.S4u = void 0, this.E0 = void 0, this.Edt = void 0, this.Sdt = new Map, this.FXa = new Set, this.kpe = () => {
-            this.jgd(), this.Hgd()
-        }
+        super(...arguments), this.mkn = new BuffItemContainer_1.BuffItemContainer, this.S4u = void 0, this.E0 =
+            void 0, this.Edt = void 0, this.Sdt = new Map, this.FXa = new Set, this.kpe = () => {
+                this.jgd(), this.Hgd()
+            }
     }
     OnStart() {
         super.OnStart(), this.InitChildType(46), this.E4u();
@@ -42,7 +43,9 @@ class RoleUniqueBuffView extends BattleVisibleChildView_1.BattleVisibleChildView
         this.S4u && (this.S4u.DestroyCompatible(), this.S4u = void 0)
     }
     Refresh(e) {
-        this.E0 = e?.EntityHandle?.Id ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "开始切换角色特殊buff条", ["entityId", this.E0]), e ? (this.mkn.RefreshBuff(e?.EntityHandle), this.$gd(e)) : this.mkn.ClearAll(), this.Hgd()
+        this.E0 = e?.EntityHandle?.Id ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17,
+            "开始切换角色特殊buff条", ["entityId", this.E0]), e ? (this.mkn.RefreshBuff(e?.EntityHandle), this.$gd(
+            e)) : this.mkn.ClearAll(), this.Hgd()
     }
     Tick(e) {
         this.mkn.Tick(e);
@@ -72,7 +75,9 @@ class RoleUniqueBuffView extends BattleVisibleChildView_1.BattleVisibleChildView
     }
     async $gd(e) {
         var t, i = e.EntityHandle?.Id;
-        !i || this.Sdt.has(i) || this.FXa.has(i) || ((t = e.CreatureRoleId) && (t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(t), t = roleClassMap.get(t)) ? (t = new t, this.Sdt.set(i, t), await t.InitAsync(this.RootItem, e)) : this.FXa.add(i))
+        !i || this.Sdt.has(i) || this.FXa.has(i) || ((t = e.CreatureRoleId) && (t = ConfigManager_1
+            .ConfigManager.RoleConfig.GetBaseRoleId(t), t = roleClassMap.get(t)) ? (t = new t, this.Sdt
+            .set(i, t), await t.InitAsync(this.RootItem, e)) : this.FXa.add(i))
     }
     Hgd() {
         for (var [e, t] of this.Sdt) e === this.E0 ? (t.SetVisible(!0), this.Edt = t) : t.SetVisible(!1)

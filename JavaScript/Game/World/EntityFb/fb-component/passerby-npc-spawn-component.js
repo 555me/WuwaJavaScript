@@ -14,10 +14,12 @@ class PasserbyNpcSpawnComponent {
         return this.bb_pos = s, this.bb = n, this
     }
     static getRootAsPasserbyNpcSpawnComponent(s, n) {
-        return (n || new PasserbyNpcSpawnComponent).__init(s.readInt32(s.position()) + s.position(), s)
+        return (n || new PasserbyNpcSpawnComponent)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     static getSizePrefixedRootAsPasserbyNpcSpawnComponent(s, n) {
-        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new PasserbyNpcSpawnComponent).__init(s.readInt32(s.position()) + s.position(), s)
+        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new PasserbyNpcSpawnComponent)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     disabled() {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -75,7 +77,11 @@ class PasserbyNpcSpawnComponent {
         return s.endObject()
     }
     static createPasserbyNpcSpawnComponent(s, n, e, t, o, p, a, r) {
-        return PasserbyNpcSpawnComponent.startPasserbyNpcSpawnComponent(s), PasserbyNpcSpawnComponent.addDisabled(s, n), PasserbyNpcSpawnComponent.addMoveConfigType(s, e), PasserbyNpcSpawnComponent.addMoveConfig(s, t), PasserbyNpcSpawnComponent.addSpawnConfigType(s, o), PasserbyNpcSpawnComponent.addSpawnConfig(s, p), PasserbyNpcSpawnComponent.addSourceConfigType(s, a), PasserbyNpcSpawnComponent.addSourceConfig(s, r), PasserbyNpcSpawnComponent.endPasserbyNpcSpawnComponent(s)
+        return PasserbyNpcSpawnComponent.startPasserbyNpcSpawnComponent(s), PasserbyNpcSpawnComponent.addDisabled(s,
+                n), PasserbyNpcSpawnComponent.addMoveConfigType(s, e), PasserbyNpcSpawnComponent.addMoveConfig(s,
+            t), PasserbyNpcSpawnComponent.addSpawnConfigType(s, o), PasserbyNpcSpawnComponent.addSpawnConfig(s, p),
+            PasserbyNpcSpawnComponent.addSourceConfigType(s, a), PasserbyNpcSpawnComponent.addSourceConfig(s, r),
+            PasserbyNpcSpawnComponent.endPasserbyNpcSpawnComponent(s)
     }
 }
 exports.PasserbyNpcSpawnComponent = PasserbyNpcSpawnComponent;

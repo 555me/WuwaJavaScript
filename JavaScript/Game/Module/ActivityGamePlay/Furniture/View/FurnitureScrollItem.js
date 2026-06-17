@@ -7,13 +7,17 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class FurnitureScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.OnItemSelectedDelegate = void 0, this.OnItemUnSelectedDelegate = void 0, this.CanToggleChangedDelegate = void 0, this.OnPointUpCallBackDelegate = void 0, this.OnPointerEnterDelegate = void 0, this.Yai = t => {
-            1 === t ? this.OnItemSelectedDelegate?.(this.GridIndex) : this.OnItemUnSelectedDelegate?.(this.GridIndex)
-        }, this.MUt = () => !this.CanToggleChangedDelegate || this.CanToggleChangedDelegate(this.GridIndex), this.fKc = () => {
-            this.OnPointUpCallBackDelegate?.(this.GridIndex)
-        }, this.Rqg = () => {
-            this.OnPointerEnterDelegate?.(this.GridIndex)
-        }
+        super(...arguments), this.Pe = void 0, this.OnItemSelectedDelegate = void 0, this
+            .OnItemUnSelectedDelegate = void 0, this.CanToggleChangedDelegate = void 0, this
+            .OnPointUpCallBackDelegate = void 0, this.OnPointerEnterDelegate = void 0, this.Yai = t => {
+                1 === t ? this.OnItemSelectedDelegate?.(this.GridIndex) : this.OnItemUnSelectedDelegate?.(this
+                    .GridIndex)
+            }, this.MUt = () => !this.CanToggleChangedDelegate || this.CanToggleChangedDelegate(this.GridIndex),
+            this.fKc = () => {
+                this.OnPointUpCallBackDelegate?.(this.GridIndex)
+            }, this.Rqg = () => {
+                this.OnPointerEnterDelegate?.(this.GridIndex)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,18 +40,23 @@ class FurnitureScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     OnStart() {
         var t = this.GetExtendToggle(0);
-        t.CanExecuteChange.Bind(this.MUt), t.OnPointUpCallBack.Bind(this.fKc), t.OnPointEnterCallBack.Bind(this.Rqg)
+        t.CanExecuteChange.Bind(this.MUt), t.OnPointUpCallBack.Bind(this.fKc), t.OnPointEnterCallBack.Bind(this
+            .Rqg)
     }
     Refresh(t, s, i) {
-        this.Pe = t, this.RefreshItemToggle(!0), this.RefreshCheckItem(), this.RefreshFurnitureIcon(), this.RefreshCount(), this.RefreshAtmosphere(), this.RefreshLock(), this.RefreshBan(), this.RefreshRoleIcon(), this.RefreshRedDot(), this.RefreshQuality()
+        this.Pe = t, this.RefreshItemToggle(!0), this.RefreshCheckItem(), this.RefreshFurnitureIcon(), this
+            .RefreshCount(), this.RefreshAtmosphere(), this.RefreshLock(), this.RefreshBan(), this
+            .RefreshRoleIcon(), this.RefreshRedDot(), this.RefreshQuality()
     }
     RefreshItemToggle(t = !1) {
         var s = this.Pe?.IsSelected ?? !1 ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleStateForce(s, !1, !1, t)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(s, !1, !1, t)
     }
     RefreshCheckItem() {
         var t = this.Pe?.IsCheck ?? !1;
-        this.GetItem(4).SetUIActive(t)
+        this.GetItem(4)
+            .SetUIActive(t)
     }
     RefreshFurnitureIcon() {
         var t = this.Pe?.FurnitureConfig;
@@ -57,35 +66,43 @@ class FurnitureScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
         var t = this.Pe?.IsLock ?? !1,
             s = this.Pe?.LeftCount ?? 0,
             i = this.Pe?.FurnitureConfig?.LimitCount ?? 0;
-        this.GetItem(6).SetUIActive(!t && 0 < i), t || this.GetText(7).SetText(s + "/" + i)
+        this.GetItem(6)
+            .SetUIActive(!t && 0 < i), t || this.GetText(7)
+            .SetText(s + "/" + i)
     }
     RefreshBan() {
         var t = this.Pe?.FurnitureConfig?.LimitCount ?? 0,
             s = this.Pe?.LeftCount ?? 0,
             i = this.Pe?.IsLock ?? !1,
             h = this.Pe?.IsSelected ?? !1;
-        this.GetItem(3).SetUIActive(!i && !h && 0 < t && s <= 0)
+        this.GetItem(3)
+            .SetUIActive(!i && !h && 0 < t && s <= 0)
     }
     RefreshRoleIcon() {
         var t = this.Pe?.FurnitureConfig,
             s = 2 === t?.SourceType;
-        this.GetItem(12).SetUIActive(s), s && this.SetTextureShowUntilLoaded(t?.RoleIconPath ?? "", this.GetTexture(5))
+        this.GetItem(12)
+            .SetUIActive(s), s && this.SetTextureShowUntilLoaded(t?.RoleIconPath ?? "", this.GetTexture(5))
     }
     RefreshAtmosphere() {
         var t = this.Pe?.FurnitureConfig;
-        this.GetText(9).SetText(t?.Atmosphere.toString() ?? "")
+        this.GetText(9)
+            .SetText(t?.Atmosphere.toString() ?? "")
     }
     RefreshLock() {
-        this.GetItem(10).SetUIActive(this.Pe?.IsLock ?? !1)
+        this.GetItem(10)
+            .SetUIActive(this.Pe?.IsLock ?? !1)
     }
     RefreshRedDot() {
-        this.GetItem(11).SetUIActive(this.Pe?.RedDotShowState ?? !1)
+        this.GetItem(11)
+            .SetUIActive(this.Pe?.RedDotShowState ?? !1)
     }
     RefreshQuality() {
         var t = this.Pe?.FurnitureConfig?.QualityId ?? 0,
             t = ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureQualityConfig(t),
             t = UE.Color.FromHex(t?.ScrollItemColor ?? "");
-        this.GetSprite(1).SetColor(t)
+        this.GetSprite(1)
+            .SetColor(t)
     }
 }
 exports.FurnitureScrollItem = FurnitureScrollItem;

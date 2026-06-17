@@ -24,9 +24,11 @@ class PhantomArenaAiOperationFactory {
     static GetAiOperation(r, ...e) {
         var a = this.E01[r];
         if (a) return new a(...e);
-        throw Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "Ai操作类型不存在!代码未进行注册", ["type", r]), new Error("未注册的Buff类型: " + r)
+        throw Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "Ai操作类型不存在!代码未进行注册", ["type", r]),
+            new Error("未注册的Buff类型: " + r)
     }
-}(exports.PhantomArenaAiOperationFactory = PhantomArenaAiOperationFactory).E01 = {
+}(exports.PhantomArenaAiOperationFactory = PhantomArenaAiOperationFactory)
+.E01 = {
     [0]: SettingCardOperation_1.SettingCardOperation,
     1: EvolveCardOperation_1.EvolveCardOperation,
     2: ChangeCardOperation_1.ChangeCardOperation,

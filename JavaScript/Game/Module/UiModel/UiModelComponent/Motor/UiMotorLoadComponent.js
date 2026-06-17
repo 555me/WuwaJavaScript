@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(o, e, t, n) {
+var __decorate = this && this.__decorate || function (o, e, t, n) {
     var i, s = arguments.length,
         d = s < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, t) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) d = Reflect.decorate(o, e, t, n);
     else
-        for (var r = o.length - 1; 0 <= r; r--)(i = o[r]) && (d = (s < 3 ? i(d) : 3 < s ? i(e, t, d) : i(e, t)) || d);
+        for (var r = o.length - 1; 0 <= r; r--)(i = o[r]) && (d = (s < 3 ? i(d) : 3 < s ? i(e, t, d) : i(e, t)) ||
+            d);
     return 3 < s && d && Object.defineProperty(e, t, d), d
 };
 Object.defineProperty(exports, "__esModule", {
@@ -23,8 +24,10 @@ let UiMotorLoadComponent = class UiMotorLoadComponent extends UiModelLoadCompone
         super.OnEnd(), this.fSf = void 0
     }
     LoadModelBySkinId(o, e, t, n, i) {
-        this.fSf.SetSkinId(o), this.UiModelDataComponent.ModelConfigId = o, this.LoadFinishCallBack = t, n && i && this.fSf.SetRoleData(n, i), this.LoadModel(e, void 0, 1)
+        this.fSf.SetSkinId(o), this.UiModelDataComponent.ModelConfigId = o, this.LoadFinishCallBack = t, n &&
+            i && this.fSf.SetRoleData(n, i), this.LoadModel(e, void 0, 1)
     }
 };
-UiMotorLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(37)], UiMotorLoadComponent), exports.UiMotorLoadComponent = UiMotorLoadComponent;
+UiMotorLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(37)], UiMotorLoadComponent),
+    exports.UiMotorLoadComponent = UiMotorLoadComponent;
 //# sourceMappingURL=UiMotorLoadComponent.js.map

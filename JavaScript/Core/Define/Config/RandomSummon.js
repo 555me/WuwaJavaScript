@@ -21,7 +21,8 @@ class RandomSummon {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRandomSummon(t, s) {
-        return (s || new RandomSummon).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RandomSummon)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -32,7 +33,8 @@ class RandomSummon {
     }
     random(t, s) {
         var r = this.J7.__offset(this.z7, 6);
-        return r ? (s || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (s || new IntArray_1.IntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     randomLength() {
         var t = this.J7.__offset(this.z7, 6);

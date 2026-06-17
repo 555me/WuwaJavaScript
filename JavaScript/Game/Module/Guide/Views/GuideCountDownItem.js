@@ -8,7 +8,10 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class GuideCountDownItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.Lzt = 0, this.hwe = Rotator_1.Rotator.Create(0, 0, 0), this.Dzt = void 0, this.Rzt = void 0, this.Lzt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "[引导计时器初始化:关闭界面倒计时]", ["总时间", this.Lzt])
+        super(), this.Lzt = 0, this.hwe = Rotator_1.Rotator.Create(0, 0, 0), this.Dzt = void 0, this.Rzt =
+            void 0, this.Lzt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "[引导计时器初始化:关闭界面倒计时]", [
+                "总时间", this.Lzt
+            ])
     }
     Init(t) {
         this.CreateThenShowByActorAsync(t.GetOwner())
@@ -20,10 +23,12 @@ class GuideCountDownItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Dzt = this.GetSprite(0), this.Rzt = this.GetSprite(1), this.Dzt.SetFillAmount(1), this.hwe.Set(0, 0, 0), this.Rzt.SetUIRelativeRotation(this.hwe.ToUeRotator()), this.RootItem.SetUIActive(!0)
+        this.Dzt = this.GetSprite(0), this.Rzt = this.GetSprite(1), this.Dzt.SetFillAmount(1), this.hwe.Set(0,
+            0, 0), this.Rzt.SetUIRelativeRotation(this.hwe.ToUeRotator()), this.RootItem.SetUIActive(!0)
     }
     OnDurationChange(t) {
-        this.IsShowOrShowing && (t = t / this.Lzt, this.Dzt.SetFillAmount(t), this.hwe.Set(0, 360 * (t - 1), 0), this.Rzt.SetUIRelativeRotation(this.hwe.ToUeRotator()))
+        this.IsShowOrShowing && (t = t / this.Lzt, this.Dzt.SetFillAmount(t), this.hwe.Set(0, 360 * (t - 1), 0),
+            this.Rzt.SetUIRelativeRotation(this.hwe.ToUeRotator()))
     }
 }
 exports.GuideCountDownItem = GuideCountDownItem;

@@ -12,14 +12,17 @@ class ActorInitialMontage {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsActorInitialMontage(t, i) {
-        return (i || new ActorInitialMontage).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ActorInitialMontage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorInitialMontage(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ActorInitialMontage).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ActorInitialMontage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     montageId(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new montage_id_js_1.MontageId).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new montage_id_js_1.MontageId)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startActorInitialMontage(t) {
         t.startObject(1)
@@ -31,7 +34,8 @@ class ActorInitialMontage {
         return t.endObject()
     }
     static createActorInitialMontage(t, i) {
-        return ActorInitialMontage.startActorInitialMontage(t), ActorInitialMontage.addMontageId(t, i), ActorInitialMontage.endActorInitialMontage(t)
+        return ActorInitialMontage.startActorInitialMontage(t), ActorInitialMontage.addMontageId(t, i),
+            ActorInitialMontage.endActorInitialMontage(t)
     }
 }
 exports.ActorInitialMontage = ActorInitialMontage;

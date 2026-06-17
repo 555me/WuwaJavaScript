@@ -23,9 +23,10 @@ class FishingFullTipItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e, i)
     }
     PlayTipSequence(e, i = "Start", t = !0) {
-        this.SetActive(!0), this.LevelSequencePlayer.PlaySequenceAsync(i, new CustomPromise_1.CustomPromise, t).finally(() => {
-            this.SetActive(!1), e?.()
-        })
+        this.SetActive(!0), this.LevelSequencePlayer.PlaySequenceAsync(i, new CustomPromise_1.CustomPromise, t)
+            .finally(() => {
+                this.SetActive(!1), e?.()
+            })
     }
 }
 exports.FishingFullTipItem = FishingFullTipItem;

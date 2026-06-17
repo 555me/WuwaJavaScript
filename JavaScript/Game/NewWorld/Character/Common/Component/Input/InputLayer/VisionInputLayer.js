@@ -21,14 +21,19 @@ class VisionInputLayer extends InputLayer_1.InputLayer {
     HandlePress(t, e) {
         switch (t) {
             case InputEnums_1.EInputAction.攻击:
-                if (this.pZo.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(933547498)), this.won.HandlePress(t, e) ?? !1) return VisionInputLayer.GetSwallowCommand();
+                if (this.pZo.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(
+                        933547498)), this.won.HandlePress(t, e) ?? !1) return VisionInputLayer
+                    .GetSwallowCommand();
                 break;
             case InputEnums_1.EInputAction.幻象2:
-                if (this.pZo.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(945753440)), this.won.HandlePress(t, e) ?? !1) return VisionInputLayer.GetSwallowCommand()
+                if (this.pZo.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(
+                        945753440)), this.won.HandlePress(t, e) ?? !1) return VisionInputLayer
+                    .GetSwallowCommand()
         }
     }
     HandleRelease(t, e) {
-        t === InputEnums_1.EInputAction.幻象2 && this.pZo.SendGameplayEventToActor(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(1688962249))
+        t === InputEnums_1.EInputAction.幻象2 && this.pZo.SendGameplayEventToActor(GameplayTagUtils_1
+            .GameplayTagUtils.GetGameplayTagById(1688962249))
     }
 }
 exports.VisionInputLayer = VisionInputLayer;

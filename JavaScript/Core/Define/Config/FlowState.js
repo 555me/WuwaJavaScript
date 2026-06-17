@@ -32,12 +32,14 @@ class FlowState {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsFlowState(t, s) {
-        return (s || new FlowState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new FlowState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     statekey(t) {
         var s = this.J7.__offset(this.z7, 4),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     id() {
         var t = this.J7.__offset(this.z7, 6);
@@ -58,12 +60,14 @@ class FlowState {
     pos(t) {
         var s = this.J7.__offset(this.z7, 14),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     actions(t) {
         var s = this.J7.__offset(this.z7, 16),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.FlowState = FlowState;

@@ -11,10 +11,12 @@ class SetBehaviorIsPaused {
         return this.bb_pos = e, this.bb = s, this
     }
     static getRootAsSetBehaviorIsPaused(e, s) {
-        return (s || new SetBehaviorIsPaused).__init(e.readInt32(e.position()) + e.position(), e)
+        return (s || new SetBehaviorIsPaused)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSetBehaviorIsPaused(e, s) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new SetBehaviorIsPaused).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new SetBehaviorIsPaused)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     isPaused() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class SetBehaviorIsPaused {
         return e.endObject()
     }
     static createSetBehaviorIsPaused(e, s) {
-        return SetBehaviorIsPaused.startSetBehaviorIsPaused(e), SetBehaviorIsPaused.addIsPaused(e, s), SetBehaviorIsPaused.endSetBehaviorIsPaused(e)
+        return SetBehaviorIsPaused.startSetBehaviorIsPaused(e), SetBehaviorIsPaused.addIsPaused(e, s),
+            SetBehaviorIsPaused.endSetBehaviorIsPaused(e)
     }
 }
 exports.SetBehaviorIsPaused = SetBehaviorIsPaused;

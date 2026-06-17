@@ -12,14 +12,17 @@ class CategoryMatchingCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCategoryMatchingCondition(t, i) {
-        return (i || new CategoryMatchingCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CategoryMatchingCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCategoryMatchingCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CategoryMatchingCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CategoryMatchingCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityMatch(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new dynamic_entity_match_js_1.DynamicEntityMatch).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new dynamic_entity_match_js_1.DynamicEntityMatch)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     selfState(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,9 @@ class CategoryMatchingCondition {
         return t.endObject()
     }
     static createCategoryMatchingCondition(t, i, n) {
-        return CategoryMatchingCondition.startCategoryMatchingCondition(t), CategoryMatchingCondition.addEntityMatch(t, i), CategoryMatchingCondition.addSelfState(t, n), CategoryMatchingCondition.endCategoryMatchingCondition(t)
+        return CategoryMatchingCondition.startCategoryMatchingCondition(t), CategoryMatchingCondition
+            .addEntityMatch(t, i), CategoryMatchingCondition.addSelfState(t, n), CategoryMatchingCondition
+            .endCategoryMatchingCondition(t)
     }
 }
 exports.CategoryMatchingCondition = CategoryMatchingCondition;

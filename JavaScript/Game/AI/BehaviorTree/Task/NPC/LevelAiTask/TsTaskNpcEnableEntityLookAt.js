@@ -7,13 +7,15 @@ const Vector_1 = require("../../../../../../Core/Utils/Math/Vector"),
     TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
 class TsTaskNpcEnableEntityLookAt extends TsTaskAbortImmediatelyBase_1.default {
     constructor() {
-        super(...arguments), this.Key = "", this.SourcePbDataId = void 0, this.TargetPbDataId = void 0, this.TargetPosition = void 0, this.MaxDistance = void 0, this.MaxAngle = void 0
+        super(...arguments), this.Key = "", this.SourcePbDataId = void 0, this.TargetPbDataId = void 0, this
+            .TargetPosition = void 0, this.MaxDistance = void 0, this.MaxAngle = void 0
     }
     Constructor() {
         super.Constructor()
     }
     ReceiveExecuteAI(t, e) {
-        if ("" !== this.Key && !ControllerHolder_1.ControllerHolder.NpcPerformController.EntityLookAtCacheForKey.has(this.Key)) {
+        if ("" !== this.Key && !ControllerHolder_1.ControllerHolder.NpcPerformController.EntityLookAtCacheForKey
+            .has(this.Key)) {
             var s = this.TargetPbDataId?.Num() ?? 0,
                 r = this.SourcePbDataId?.Num() ?? 0;
             if (s && r) {
@@ -26,7 +28,9 @@ class TsTaskNpcEnableEntityLookAt extends TsTaskAbortImmediatelyBase_1.default {
                             MaxDistance: 0
                         },
                         l = this.TargetPbDataId.Get(t);
-                    0 === l ? (i = this.TargetPosition.Get(t), a.TargetPosition.FromUeVector(i)) : a.TargetPbDataId = l, a.MaxAngle = this.MaxAngle.Get(t), a.MaxDistance = this.MaxDistance.Get(t), o.push(a)
+                    0 === l ? (i = this.TargetPosition.Get(t), a.TargetPosition.FromUeVector(i)) : a
+                        .TargetPbDataId = l, a.MaxAngle = this.MaxAngle.Get(t), a.MaxDistance = this.MaxDistance
+                        .Get(t), o.push(a)
                 }
                 var h = [];
                 for (let t = 0; t < r; ++t) {

@@ -12,11 +12,14 @@ class NewbieCourseV2RewardBannerPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.LOe = 0, this.pq0 = () => {
             var e;
-            this.LOe <= 0 || 0 !== (e = ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config.GetWeaponPreviewIdsForActivity(this.LOe)).length && 0 !== (e = this.vq0(e)).length && (e = {
-                WeaponDataList: e,
-                SelectedIndex: 0,
-                WeaponObservers: this.OpenParam
-            }, UiManager_1.UiManager.OpenView("WeaponPreviewView", e))
+            this.LOe <= 0 || 0 !== (e = ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config
+                    .GetWeaponPreviewIdsForActivity(this.LOe))
+                .length && 0 !== (e = this.vq0(e))
+                .length && (e = {
+                    WeaponDataList: e,
+                    SelectedIndex: 0,
+                    WeaponObservers: this.OpenParam
+                }, UiManager_1.UiManager.OpenView("WeaponPreviewView", e))
         }
     }
     OnRegisterComponent() {
@@ -35,7 +38,9 @@ class NewbieCourseV2RewardBannerPanel extends UiPanelBase_1.UiPanelBase {
         this.LOe = e
     }
     RefreshWeaponPreviewEntrance() {
-        var e = 0 < (0 < this.LOe ? ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config.GetWeaponPreviewIdsForActivity(this.LOe) : []).length,
+        var e = 0 < (0 < this.LOe ? ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config
+                .GetWeaponPreviewIdsForActivity(this.LOe) : [])
+            .length,
             i = this.GetButton(5);
         i?.RootUIComp.SetUIActive(e), i?.RootUIComp.SetRaycastTarget(e)
     }

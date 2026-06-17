@@ -13,7 +13,9 @@ class SheriffAnalysisResultPop extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.GetItem(0).SetUIActive(e), this.GetItem(1).SetUIActive(!e)
+        this.GetItem(0)
+            .SetUIActive(e), this.GetItem(1)
+            .SetUIActive(!e)
     }
     OnFinishShow() {
         this.CloseMe()

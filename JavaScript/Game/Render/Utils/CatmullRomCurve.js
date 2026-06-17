@@ -21,7 +21,8 @@ class CatmullRomCurve {
     }
     GetPoint(t) {
         if (t < 0 || 1 < t) throw new Error("参数 t 必须在 [0, 1] 范围内");
-        if (2 === this.uwe.length) return a = this.uwe[0], r = this.uwe[1], Vector_1.Vector.Create(a.X + (r.X - a.X) * t, a.Y + (r.Y - a.Y) * t, 0);
+        if (2 === this.uwe.length) return a = this.uwe[0], r = this.uwe[1], Vector_1.Vector.Create(a.X + (r.X - a
+            .X) * t, a.Y + (r.Y - a.Y) * t, 0);
         var r = this.lV0;
         let e = Math.floor(t * r);
         var a = t * r - (e = e >= r ? r - 1 : e);
@@ -59,7 +60,8 @@ class CatmullRomCurve {
     }
     uV0(t, r, e, a, _) {
         var i = a - e;
-        return Math.abs(i) < PARAM_DENOMINATOR_EPSILON ? Vector_1.Vector.Create(t.X, t.Y, 0) : (a = (a - _) / i, _ = (_ - e) / i, Vector_1.Vector.Create(a * t.X + _ * r.X, a * t.Y + _ * r.Y, 0))
+        return Math.abs(i) < PARAM_DENOMINATOR_EPSILON ? Vector_1.Vector.Create(t.X, t.Y, 0) : (a = (a - _) / i, _ =
+            (_ - e) / i, Vector_1.Vector.Create(a * t.X + _ * r.X, a * t.Y + _ * r.Y, 0))
     }
     nJo(t, r) {
         return Math.hypot(r.X - t.X, r.Y - t.Y)
@@ -98,7 +100,9 @@ class CatmullRomCurve {
             t.CumulativeArcLengths[i] <= e ? a = i : _ = i - 1
         }
         var E, h, r = a;
-        return r >= t.ParamSamples.length - 1 ? 1 : (h = t.CumulativeArcLengths[r], h = (E = t.CumulativeArcLengths[r + 1] - h) > ARC_LENGTH_SEGMENT_LENGTH_EPSILON ? (e - h) / E : 0, t.ParamSamples[r] + h * (t.ParamSamples[r + 1] - t.ParamSamples[r]))
+        return r >= t.ParamSamples.length - 1 ? 1 : (h = t.CumulativeArcLengths[r], h = (E = t.CumulativeArcLengths[
+            r + 1] - h) > ARC_LENGTH_SEGMENT_LENGTH_EPSILON ? (e - h) / E : 0, t.ParamSamples[r] + h * (t
+            .ParamSamples[r + 1] - t.ParamSamples[r]))
     }
 }
 exports.CatmullRomCurve = CatmullRomCurve;

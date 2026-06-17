@@ -31,7 +31,12 @@ class PersonalPlayerTitlePreviewComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.SVd = new PlayerTitleItem_1.PlayerTitleItem, this.MVd = new PlayerTitleItem_1.PlayerTitleItem, this.EVd = new PlayerTitleItem_1.PlayerTitleItem, await this.SVd.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), await this.MVd.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), await this.EVd.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())
+        this.SVd = new PlayerTitleItem_1.PlayerTitleItem, this.MVd = new PlayerTitleItem_1.PlayerTitleItem, this
+            .EVd = new PlayerTitleItem_1.PlayerTitleItem, await this.SVd.CreateThenShowByActorAsync(this
+                .GetItem(8)
+                .GetOwner()), await this.MVd.CreateThenShowByActorAsync(this.GetItem(10)
+                .GetOwner()), await this.EVd.CreateThenShowByActorAsync(this.GetItem(11)
+                .GetOwner())
     }
     OnStart() {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
@@ -52,10 +57,27 @@ class PersonalPlayerTitlePreviewComponent extends UiPanelBase_1.UiPanelBase {
             a = ConfigManager_1.ConfigManager.InventoryConfig.GetCardItemConfig(a),
             r = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(4),
             r = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(r);
-        this.GetText(0).ShowTextNew(e.Description), e.IsShowProgress ? (i = ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleData(e.Id)?.CurProgress, t = ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleData(e.Id)?.TargetProgress, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.ItemAccess, i, t)) : this.GetText(1).ShowTextNew(e.ItemAccess), this.GetText(2).ShowTextNew(e.TitleName), this.GetText(7).SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName()), this.GetText(9).SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName()), this.SetTextureShowUntilLoaded(a.FunctionViewCardPath, this.GetTexture(3)), this.SetTextureShowUntilLoaded(r.GetRoleHeadIconCircle(), this.GetTexture(4)), this.SetTextureShowUntilLoaded(r.GetRoleHeadIconCircle(), this.GetTexture(5)), this.SetTextureShowUntilLoaded(a.LongCardPath, this.GetTexture(6)), this.Gac(e)
+        this.GetText(0)
+            .ShowTextNew(e.Description), e.IsShowProgress ? (i = ModelManager_1.ModelManager.PersonalModel
+                .GetPlayerTitleData(e.Id)
+                ?.CurProgress, t = ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleData(e.Id)
+                ?.TargetProgress, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.ItemAccess, i, t)) :
+            this.GetText(1)
+            .ShowTextNew(e.ItemAccess), this.GetText(2)
+            .ShowTextNew(e.TitleName), this.GetText(7)
+            .SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName()), this.GetText(9)
+            .SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName()), this.SetTextureShowUntilLoaded(
+                a.FunctionViewCardPath, this.GetTexture(3)), this.SetTextureShowUntilLoaded(r
+                .GetRoleHeadIconCircle(), this.GetTexture(4)), this.SetTextureShowUntilLoaded(r
+                .GetRoleHeadIconCircle(), this.GetTexture(5)), this.SetTextureShowUntilLoaded(a.LongCardPath,
+                this.GetTexture(6)), this.Gac(e)
     }
     Gac(e) {
-        this.SVd?.Refresh(e.Id, ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleStarLevel(e.Id), ModelManager_1.ModelManager.PersonalModel.GetSex()), this.MVd?.Refresh(e.Id, ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleStarLevel(e.Id), ModelManager_1.ModelManager.PersonalModel.GetSex()), this.EVd?.Refresh(e.Id, ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleStarLevel(e.Id), ModelManager_1.ModelManager.PersonalModel.GetSex())
+        this.SVd?.Refresh(e.Id, ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleStarLevel(e.Id),
+            ModelManager_1.ModelManager.PersonalModel.GetSex()), this.MVd?.Refresh(e.Id, ModelManager_1
+            .ModelManager.PersonalModel.GetPlayerTitleStarLevel(e.Id), ModelManager_1.ModelManager
+            .PersonalModel.GetSex()), this.EVd?.Refresh(e.Id, ModelManager_1.ModelManager.PersonalModel
+            .GetPlayerTitleStarLevel(e.Id), ModelManager_1.ModelManager.PersonalModel.GetSex())
     }
 }
 exports.PersonalPlayerTitlePreviewComponent = PersonalPlayerTitlePreviewComponent;

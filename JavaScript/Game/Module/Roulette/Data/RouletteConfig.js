@@ -41,7 +41,8 @@ class RouletteConfig extends ConfigBase_1.ConfigBase {
         return FuncMenuWheelAll_1.configFuncMenuWheelAll.GetConfigList()
     }
     GetFuncMenuIconPathByConfig(e) {
-        return 10001 !== e.UnlockCondition ? e.FuncMenuIconPath : ConfigManager_1.ConfigManager.FunctionConfig.GetRoleFunctionIconPath()
+        return 10001 !== e.UnlockCondition ? e.FuncMenuIconPath : ConfigManager_1.ConfigManager.FunctionConfig
+            .GetRoleFunctionIconPath()
     }
     GetFuncReplaceConfig(e) {
         return FuncMenuReplaceInstSubType_1.configFuncMenuReplaceInstSubType.GetConfig(e)

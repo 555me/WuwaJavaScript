@@ -12,18 +12,23 @@ class CategoryMatchingAnimationBase {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCategoryMatchingAnimationBase(t, i) {
-        return (i || new CategoryMatchingAnimationBase).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CategoryMatchingAnimationBase)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCategoryMatchingAnimationBase(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CategoryMatchingAnimationBase).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new CategoryMatchingAnimationBase)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     matchPos(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     matchRot(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     matchReferenceKey(t) {
         var i = this.bb.__offset(this.bb_pos, 8);

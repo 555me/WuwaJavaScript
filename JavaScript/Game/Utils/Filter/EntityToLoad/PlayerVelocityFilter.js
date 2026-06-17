@@ -11,7 +11,9 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
 class PlayerVelocityFilter extends EntityToLoadFilter_1.EntityToLoadFilter {
     constructor() {
         super(...arguments), this.TargetCriteriaInternal = Criteria_1.alwaysTrueCriteria, this.rya = e => {
-            this.MaxLoadingCount = e ? HIGH_SPEED_MAX_LOADING_ENTITY_COUNT : EntityToLoadFilter_1.MAX_LOADING_ENTITY_COUNT, this.LoadingInterval = e ? HIGH_SPEED_LOADING_INTERVAL : EntityToLoadFilter_1.LOADING_INTERVAL
+            this.MaxLoadingCount = e ? HIGH_SPEED_MAX_LOADING_ENTITY_COUNT : EntityToLoadFilter_1
+                .MAX_LOADING_ENTITY_COUNT, this.LoadingInterval = e ? HIGH_SPEED_LOADING_INTERVAL :
+                EntityToLoadFilter_1.LOADING_INTERVAL
         }
     }
     get DebugName() {
@@ -21,7 +23,8 @@ class PlayerVelocityFilter extends EntityToLoadFilter_1.EntityToLoadFilter {
         super.Init(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHighSpeedModeChanged, this.rya)
     }
     Cleanup() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHighSpeedModeChanged, this.rya), super.Cleanup()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHighSpeedModeChanged, this.rya), super
+            .Cleanup()
     }
 }
 exports.PlayerVelocityFilter = PlayerVelocityFilter;

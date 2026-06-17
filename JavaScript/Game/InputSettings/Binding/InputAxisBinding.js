@@ -9,10 +9,13 @@ const Info_1 = require("../../../Core/Common/Info"),
     InputBindingDefine_1 = require("./InputBindingDefine");
 class InputAxisBinding {
     constructor() {
-        this.sEe = void 0, this.Lo = void 0, this.aEe = 0, this.tEe = [], this.iEe = [], this.rEe = [], this.S_f = new Map, this.M_f = new Map, this.E_f = new Map, this.I_f = new Map, this.T_f = new Map, this.xWf = 0, this.w_f = 0
+        this.sEe = void 0, this.Lo = void 0, this.aEe = 0, this.tEe = [], this.iEe = [], this.rEe = [], this.S_f =
+            new Map, this.M_f = new Map, this.E_f = new Map, this.I_f = new Map, this.T_f = new Map, this.xWf = 0,
+            this.w_f = 0
     }
     Initialize(t) {
-        this.sEe = t.AxisName, this.Lo = t, this.aEe = this.Lo.AxisType, this.w_f = t.ExclusiveType, this.xWf = t.ExclusiveType;
+        this.sEe = t.AxisName, this.Lo = t, this.aEe = this.Lo.AxisType, this.w_f = t.ExclusiveType, this.xWf = t
+            .ExclusiveType;
         for (var [e, i] of t.KeyboardVersionMap) this.S_f.set(e, i);
         for (var [s, n] of t.GamepadVersionMap) this.M_f.set(s, n)
     }
@@ -41,22 +44,27 @@ class InputAxisBinding {
         return InputSettings_1.InputSettings.GetInputAxisKeyMap(this.sEe, t)
     }
     GetCurrentPlatformKey() {
-        return Info_1.Info.IsInKeyBoard() ? this.GetPcKey() : Info_1.Info.IsInGamepad() ? this.GetGamepadKey() : void 0
+        return Info_1.Info.IsInKeyBoard() ? this.GetPcKey() : Info_1.Info.IsInGamepad() ? this.GetGamepadKey() :
+            void 0
     }
     GetCurrentPlatformKeyNameList(t) {
-        Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameList(t) : Info_1.Info.IsInGamepad() && this.GetGamepadKeyNameList(t)
+        Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameList(t) : Info_1.Info.IsInGamepad() && this
+            .GetGamepadKeyNameList(t)
     }
     GetCurrentPlatformKeyByIndex(t) {
-        return Info_1.Info.IsInKeyBoard() ? this.GetPcKeyByIndex(t) : Info_1.Info.IsInGamepad() ? this.GetGamepadKeyByIndex(t) : void 0
+        return Info_1.Info.IsInKeyBoard() ? this.GetPcKeyByIndex(t) : Info_1.Info.IsInGamepad() ? this
+            .GetGamepadKeyByIndex(t) : void 0
     }
     GetPcKeyByIndex(t) {
-        if (!(t >= this.tEe.length)) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, this.tEe[t], this.w_f)
+        if (!(t >= this.tEe.length)) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, this.tEe[t],
+            this.w_f)
     }
     GetPcKey() {
         for (const t of this.tEe) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, t, this.w_f)
     }
     GetGamepadKeyByIndex(t) {
-        if (!(t >= this.iEe.length)) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, this.iEe[t], this.w_f)
+        if (!(t >= this.iEe.length)) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, this.iEe[t],
+            this.w_f)
     }
     GetGamepadKey() {
         for (const t of this.iEe) return InputSettings_1.InputSettings.GetInputAxisKey(this.sEe, t, this.w_f)
@@ -99,14 +107,16 @@ class InputAxisBinding {
         for ([i] of this.E_f.get(e) ?? new Map) t.push(i)
     }
     HasKey(t) {
-        return InputSettings_1.InputSettings.GetInputAxisKeyMap(this.sEe, this.w_f).has(t)
+        return InputSettings_1.InputSettings.GetInputAxisKeyMap(this.sEe, this.w_f)
+            .has(t)
     }
     HasAnyKey() {
         return 0 < this.rEe.length
     }
     GetKey(t, e) {
         var i = [];
-        for (const s of InputSettings_1.InputSettings.GetInputAxisKeyMap(this.sEe, e).values()) s.Scale === t && i.push(s);
+        for (const s of InputSettings_1.InputSettings.GetInputAxisKeyMap(this.sEe, e)
+                .values()) s.Scale === t && i.push(s);
         return i
     }
     SwitchKeysByBindingType(t) {
@@ -120,7 +130,9 @@ class InputAxisBinding {
         s && (this.w_f = t, this.SetKeys(s, t), this.xWf = this.w_f)
     }
     SetKeys(t, e) {
-        this.E_f.set(e, t), this.w_f === e ? (InputSettings_1.InputSettings.SetAxisMapping(this.sEe, t, this.xWf, e), this.rEe = Array.from(t.keys()), this.nEe()) : (InputSettings_1.InputSettings.SetAxisMappingWithoutInputSettings(this.sEe, t, e), this.b_f(e))
+        this.E_f.set(e, t), this.w_f === e ? (InputSettings_1.InputSettings.SetAxisMapping(this.sEe, t, this.xWf,
+            e), this.rEe = Array.from(t.keys()), this.nEe()) : (InputSettings_1.InputSettings
+            .SetAxisMappingWithoutInputSettings(this.sEe, t, e), this.b_f(e))
     }
     SetAllKeys(t) {
         for (const e of this.E_f.keys()) this.SetKeys(t, e)
@@ -149,10 +161,12 @@ class InputAxisBinding {
                 n = s.Key.KeyName.toString();
             i.set(n, s.Scale)
         }
-        this.w_f === t ? (this.rEe = Array.from(i.keys()), this.nEe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAxisKeyChanged, this.sEe)) : this.b_f(t)
+        this.w_f === t ? (this.rEe = Array.from(i.keys()), this.nEe(), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.OnAxisKeyChanged, this.sEe)) : this.b_f(t)
     }
     ClearAllKeys() {
-        this.tEe && (this.tEe.length = 0), this.iEe && (this.iEe.length = 0), this.rEe && (this.rEe.length = 0), InputSettings_1.InputSettings.ClearAxisMapping(this.sEe)
+        this.tEe && (this.tEe.length = 0), this.iEe && (this.iEe.length = 0), this.rEe && (this.rEe.length = 0),
+            InputSettings_1.InputSettings.ClearAxisMapping(this.sEe)
     }
     GetAxisMappingConfig() {
         return this.Lo
@@ -173,7 +187,8 @@ class InputAxisBinding {
         if (s) {
             for (var [n, r] of s) {
                 var h = InputSettings_1.InputSettings.GetKey(n);
-                h && (h.IsKeyboardKey || h.IsMouseButton ? e.set(n, r) : (h.IsGamepadKey || h.IsPcPsTouchPadKey) && i.set(n, r))
+                h && (h.IsKeyboardKey || h.IsMouseButton ? e.set(n, r) : (h.IsGamepadKey || h.IsPcPsTouchPadKey) &&
+                    i.set(n, r))
             }
             this.I_f.has(t) || 0 !== e.size || (e = this.I_f.get(0) ?? new Map);
             s = this.T_f.has(t);

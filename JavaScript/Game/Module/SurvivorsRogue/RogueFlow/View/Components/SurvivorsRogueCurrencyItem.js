@@ -14,13 +14,16 @@ class SurvivorsRogueCurrencyItem extends CommonCurrencyItem_1.CommonCurrencyItem
         }
     }
     async Init(e) {
-        await this.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem", e), this.SetButtonActive(!1), this.SetCount(ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.GetCurrencyCount())
+        await this.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem", e), this.SetButtonActive(!1),
+            this.SetCount(ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.GetCurrencyCount())
     }
     AddEventListener() {
-        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.Gold, this.OnSurvivorsCurrencyUpdate)
+        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.AddTreeVarUpdateDelegate(
+            IQuest_1.ESurvivorsRougeSystemVarType.Gold, this.OnSurvivorsCurrencyUpdate)
     }
     RemoveEventListener() {
-        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(IQuest_1.ESurvivorsRougeSystemVarType.Gold, this.OnSurvivorsCurrencyUpdate)
+        ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(
+            IQuest_1.ESurvivorsRougeSystemVarType.Gold, this.OnSurvivorsCurrencyUpdate)
     }
 }
 exports.SurvivorsRogueCurrencyItem = SurvivorsRogueCurrencyItem;

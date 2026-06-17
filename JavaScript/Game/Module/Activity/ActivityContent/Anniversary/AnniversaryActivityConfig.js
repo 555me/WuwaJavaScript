@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.AnniversaryActivityConfig = void 0;
 const AnniversaryEntranceAll_1 = require("../../../../../Core/Define/ConfigQuery/AnniversaryEntranceAll"),
-    AnniversaryEntranceByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/AnniversaryEntranceByActivityId"),
+    AnniversaryEntranceByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/AnniversaryEntranceByActivityId"),
     AnniversaryEntranceById_1 = require("../../../../../Core/Define/ConfigQuery/AnniversaryEntranceById"),
     PersonProgressCurveAll_1 = require("../../../../../Core/Define/ConfigQuery/PersonProgressCurveAll"),
     PersonProgressCurveById_1 = require("../../../../../Core/Define/ConfigQuery/PersonProgressCurveById"),

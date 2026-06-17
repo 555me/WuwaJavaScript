@@ -21,7 +21,9 @@ class BattleHonamiStoryPlayerLevelView extends UiPanelBase_1.UiPanelBase {
         this.$pt?.Clear(), this.$pt = void 0
     }
     RefreshLevel(e, t, i = !1) {
-        this.GetText(0).SetText(t.toString()), !i && e !== t && this.$pt && (this.$pt.StopPrevSequence(!1, !0), this.$pt.PlaySequencePurely(t < e ? "Down" : "Upd"))
+        this.GetText(0)
+            .SetText(t.toString()), !i && e !== t && this.$pt && (this.$pt.StopPrevSequence(!1, !0), this.$pt
+                .PlaySequencePurely(t < e ? "Down" : "Upd"))
     }
 }
 exports.BattleHonamiStoryPlayerLevelView = BattleHonamiStoryPlayerLevelView;

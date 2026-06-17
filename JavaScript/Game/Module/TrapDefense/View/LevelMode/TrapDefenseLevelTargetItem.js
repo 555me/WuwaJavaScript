@@ -19,11 +19,13 @@ class TrapDefenseLevelTargetItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e) {
-        this.ItemData = e, this.GetText(0)?.SetText(e.TargetStar.toString());
+        this.ItemData = e, this.GetText(0)
+            ?.SetText(e.TargetStar.toString());
         var r = this.GetTexture(1),
             t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.Info.IconKey),
             t = (this.SetTextureByPath(t, r), this.GetText(2));
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.Info.NameKey, e.TargetValue), this.GetItem(3)?.SetUIActive(e.IsFinish)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.Info.NameKey, e.TargetValue), this.GetItem(3)
+            ?.SetUIActive(e.IsFinish)
     }
 }
 exports.TrapDefenseLevelTargetItem = TrapDefenseLevelTargetItem;

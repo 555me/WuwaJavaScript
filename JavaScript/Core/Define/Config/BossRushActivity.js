@@ -75,7 +75,8 @@ class BossRushActivity {
         return GameUtils_1.GameUtils.ConvertToArray(this.scorebuffLength(), this.scorebuff, this)
     }
     get LevelScoreRewardList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.levelscorerewardlistLength(), this.levelscorerewardlist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.levelscorerewardlistLength(), this.levelscorerewardlist,
+            this)
     }
     get RewardName() {
         return this.rewardname()
@@ -87,7 +88,8 @@ class BossRushActivity {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsBossRushActivity(t, s) {
-        return (s || new BossRushActivity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new BossRushActivity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -126,7 +128,9 @@ class BossRushActivity {
     }
     defaultbuffArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetOptionalbuffAt(t) {
         return this.optionalbuff(t)
@@ -141,7 +145,9 @@ class BossRushActivity {
     }
     optionalbuffArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUnlockbuffAt(t) {
         return this.unlockbuff(t)
@@ -156,7 +162,9 @@ class BossRushActivity {
     }
     unlockbuffArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     openday() {
         var t = this.J7.__offset(this.z7, 22);
@@ -177,12 +185,14 @@ class BossRushActivity {
     levelrewarddesc(t) {
         var s = this.J7.__offset(this.z7, 30),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     leveldesc(t) {
         var s = this.J7.__offset(this.z7, 32),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     rewardid() {
         var t = this.J7.__offset(this.z7, 34);
@@ -195,12 +205,14 @@ class BossRushActivity {
     previewtexture(t) {
         var s = this.J7.__offset(this.z7, 38),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     stagetexture(t) {
         var s = this.J7.__offset(this.z7, 40),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     bosscount() {
         var t = this.J7.__offset(this.z7, 42);
@@ -223,14 +235,17 @@ class BossRushActivity {
     }
     scorebuffArray() {
         var t = this.J7.__offset(this.z7, 46);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetLevelscorerewardlistAt(t, s) {
         return this.levelscorerewardlist(t)
     }
     levelscorerewardlist(t, s) {
         var i = this.J7.__offset(this.z7, 48);
-        return i ? (s || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new IntPair_1.IntPair)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     levelscorerewardlistLength() {
         var t = this.J7.__offset(this.z7, 48);
@@ -239,12 +254,14 @@ class BossRushActivity {
     rewardname(t) {
         var s = this.J7.__offset(this.z7, 50),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     rewardtexture(t) {
         var s = this.J7.__offset(this.z7, 52),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.BossRushActivity = BossRushActivity;

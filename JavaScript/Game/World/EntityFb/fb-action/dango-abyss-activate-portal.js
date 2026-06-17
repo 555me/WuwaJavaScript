@@ -11,10 +11,12 @@ class DangoAbyssActivatePortal {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsDangoAbyssActivatePortal(t, s) {
-        return (s || new DangoAbyssActivatePortal).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new DangoAbyssActivatePortal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDangoAbyssActivatePortal(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DangoAbyssActivatePortal).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DangoAbyssActivatePortal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startDangoAbyssActivatePortal(t) {
         t.startObject(0)
@@ -23,7 +25,8 @@ class DangoAbyssActivatePortal {
         return t.endObject()
     }
     static createDangoAbyssActivatePortal(t) {
-        return DangoAbyssActivatePortal.startDangoAbyssActivatePortal(t), DangoAbyssActivatePortal.endDangoAbyssActivatePortal(t)
+        return DangoAbyssActivatePortal.startDangoAbyssActivatePortal(t), DangoAbyssActivatePortal
+            .endDangoAbyssActivatePortal(t)
     }
 }
 exports.DangoAbyssActivatePortal = DangoAbyssActivatePortal;

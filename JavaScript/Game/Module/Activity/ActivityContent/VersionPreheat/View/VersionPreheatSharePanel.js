@@ -16,7 +16,10 @@ class VersionPreheatSharePanel extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.GetText(2)?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.NameTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.ThemeTextId), this.SetTextureByPath(e.PhotoPath, this.GetTexture(0))
+        this.GetText(2)
+            ?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.NameTextId), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(3), e.ThemeTextId), this.SetTextureByPath(e.PhotoPath, this
+                .GetTexture(0))
     }
 }
 exports.VersionPreheatSharePanel = VersionPreheatSharePanel;

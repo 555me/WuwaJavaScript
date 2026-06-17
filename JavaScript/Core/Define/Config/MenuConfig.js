@@ -100,43 +100,55 @@ class MenuConfig {
         return GameUtils_1.GameUtils.ConvertToArray(this.disablefunctionLength(), this.disablefunction, this)
     }
     get DisableOverrideText() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.disableoverridetextLength(), this.disableoverridetextKey, this.disableoverridetextValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.disableoverridetextLength(), this.disableoverridetextKey,
+            this.disableoverridetextValue, this)
     }
     disableoverridetextKey(t) {
-        return this.disableoverridetext(t)?.key()
+        return this.disableoverridetext(t)
+            ?.key()
     }
     disableoverridetextValue(t) {
-        return this.disableoverridetext(t)?.value()
+        return this.disableoverridetext(t)
+            ?.value()
     }
     get AffectedValue() {
         return GameUtils_1.GameUtils.ConvertToArray(this.affectedvalueLength(), this.affectedvalue, this)
     }
     get AffectedFunction() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.affectedfunctionLength(), this.affectedfunctionKey, this.affectedfunctionValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.affectedfunctionLength(), this.affectedfunctionKey, this
+            .affectedfunctionValue, this)
     }
     affectedfunctionKey(t) {
-        return this.affectedfunction(t)?.key()
+        return this.affectedfunction(t)
+            ?.key()
     }
     affectedfunctionValue(t) {
-        return this.affectedfunction(t)?.value()
+        return this.affectedfunction(t)
+            ?.value()
     }
     get ValueTipsMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.valuetipsmapLength(), this.valuetipsmapKey, this.valuetipsmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.valuetipsmapLength(), this.valuetipsmapKey, this
+            .valuetipsmapValue, this)
     }
     valuetipsmapKey(t) {
-        return this.valuetipsmap(t)?.key()
+        return this.valuetipsmap(t)
+            ?.key()
     }
     valuetipsmapValue(t) {
-        return this.valuetipsmap(t)?.value()
+        return this.valuetipsmap(t)
+            ?.value()
     }
     get ClickedTipsMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.clickedtipsmapLength(), this.clickedtipsmapKey, this.clickedtipsmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.clickedtipsmapLength(), this.clickedtipsmapKey, this
+            .clickedtipsmapValue, this)
     }
     clickedtipsmapKey(t) {
-        return this.clickedtipsmap(t)?.key()
+        return this.clickedtipsmap(t)
+            ?.key()
     }
     clickedtipsmapValue(t) {
-        return this.clickedtipsmap(t)?.value()
+        return this.clickedtipsmap(t)
+            ?.value()
     }
     get ClickedTips() {
         return this.clickedtips()
@@ -169,7 +181,8 @@ class MenuConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsMenuConfig(t, i) {
-        return (i || new MenuConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MenuConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -194,7 +207,8 @@ class MenuConfig {
     subname(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     subtype() {
         var t = this.J7.__offset(this.z7, 16);
@@ -211,12 +225,14 @@ class MenuConfig {
     subimage(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     name(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     platform() {
         var t = this.J7.__offset(this.z7, 26);
@@ -225,7 +241,8 @@ class MenuConfig {
     device(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     functionsort() {
         var t = this.J7.__offset(this.z7, 30);
@@ -234,7 +251,8 @@ class MenuConfig {
     functionimage(t) {
         var i = this.J7.__offset(this.z7, 32),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     settype() {
         var t = this.J7.__offset(this.z7, 34);
@@ -257,7 +275,9 @@ class MenuConfig {
     }
     sliderrangeArray() {
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSliderrangedisplayAt(t) {
         return this.sliderrangedisplay(t)
@@ -272,7 +292,9 @@ class MenuConfig {
     }
     sliderrangedisplayArray() {
         var t = this.J7.__offset(this.z7, 40);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     digits() {
         var t = this.J7.__offset(this.z7, 42);
@@ -284,7 +306,8 @@ class MenuConfig {
     optionsname(t, i) {
         var s = this.J7.__offset(this.z7, 44),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     optionsnameLength() {
         var t = this.J7.__offset(this.z7, 44);
@@ -303,22 +326,27 @@ class MenuConfig {
     }
     optionsvalueArray() {
         var t = this.J7.__offset(this.z7, 46);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     keymap(t) {
         var i = this.J7.__offset(this.z7, 48),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     buttontext(t) {
         var i = this.J7.__offset(this.z7, 50),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     btndisabletips(t) {
         var i = this.J7.__offset(this.z7, 52),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     btndisabletipsenable() {
         var t = this.J7.__offset(this.z7, 54);
@@ -327,7 +355,8 @@ class MenuConfig {
     openview(t) {
         var i = this.J7.__offset(this.z7, 56),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetRelationfunctionAt(t) {
         return this.relationfunction(t)
@@ -342,7 +371,9 @@ class MenuConfig {
     }
     relationfunctionArray() {
         var t = this.J7.__offset(this.z7, 58);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDisablevalueAt(t) {
         return this.disablevalue(t)
@@ -357,7 +388,9 @@ class MenuConfig {
     }
     disablevalueArray() {
         var t = this.J7.__offset(this.z7, 60);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDisablefunctionAt(t) {
         return this.disablefunction(t)
@@ -372,14 +405,17 @@ class MenuConfig {
     }
     disablefunctionArray() {
         var t = this.J7.__offset(this.z7, 62);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDisableoverridetextAt(t, i) {
         return this.disableoverridetext(t)
     }
     disableoverridetext(t, i) {
         var s = this.J7.__offset(this.z7, 64);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     disableoverridetextLength() {
         var t = this.J7.__offset(this.z7, 64);
@@ -398,14 +434,17 @@ class MenuConfig {
     }
     affectedvalueArray() {
         var t = this.J7.__offset(this.z7, 66);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetAffectedfunctionAt(t, i) {
         return this.affectedfunction(t)
     }
     affectedfunction(t, i) {
         var s = this.J7.__offset(this.z7, 68);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     affectedfunctionLength() {
         var t = this.J7.__offset(this.z7, 68);
@@ -416,7 +455,8 @@ class MenuConfig {
     }
     valuetipsmap(t, i) {
         var s = this.J7.__offset(this.z7, 70);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     valuetipsmapLength() {
         var t = this.J7.__offset(this.z7, 70);
@@ -427,7 +467,8 @@ class MenuConfig {
     }
     clickedtipsmap(t, i) {
         var s = this.J7.__offset(this.z7, 72);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     clickedtipsmapLength() {
         var t = this.J7.__offset(this.z7, 72);
@@ -436,7 +477,8 @@ class MenuConfig {
     clickedtips(t) {
         var i = this.J7.__offset(this.z7, 74),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     blockonioscheckserver() {
         var t = this.J7.__offset(this.z7, 76);
@@ -445,7 +487,8 @@ class MenuConfig {
     detailtext(t) {
         var i = this.J7.__offset(this.z7, 78),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     detailpop() {
         var t = this.J7.__offset(this.z7, 80);

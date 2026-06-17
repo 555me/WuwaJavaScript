@@ -30,7 +30,8 @@ class SdkEnterTipsView extends UiTickViewBase_1.UiTickViewBase {
         this.bWe && this.IsShow && (this.bWe = !1, this.CloseMe())
     }
     T2e(i) {
-        this.GetText(0)?.SetText(i.Text)
+        this.GetText(0)
+            ?.SetText(i.Text)
     }
 }
 exports.SdkEnterTipsView = SdkEnterTipsView;

@@ -10,9 +10,10 @@ const UE = require("ue"),
     MotorcycleTechTreeLevelItem_1 = require("./MotorcycleTechTreeLevelItem");
 class MotorcycleTechTreeComNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Node = void 0, this.GLl = void 0, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.vmf = () => {
-            this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
-        }
+        super(...arguments), this.Node = void 0, this.GLl = void 0, this.OnClickToggleBack = void 0, this.j1a =
+            () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.vmf = () => {
+                this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -50,8 +51,13 @@ class MotorcycleTechTreeComNodeItem extends GridProxyAbstract_1.GridProxyAbstrac
                 h = this.GetSprite(9),
                 c = this.GetTexture(2),
                 n = this.GetItem(6),
-                i = (a.SetUIActive(!1), h.SetUIActive(!1), c.SetChangeColor(!1, c.changeColor), n.SetUIActive(!1), this.GetItem(10).SetUIActive(i), this.GetItem(5).SetUIActive(i), ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e)),
-                l = (r ? (a.SetUIActive(!0), h.SetUIActive(!1), n.SetUIActive(o && i)) : s && (r = e.NodeLevel >= t.TechLv.length, a.SetUIActive(!0), h.SetUIActive(!0), c.SetChangeColor(!0, c.changeColor), n.SetUIActive(!r && i)), e.NodeLevel),
+                i = (a.SetUIActive(!1), h.SetUIActive(!1), c.SetChangeColor(!1, c.changeColor), n.SetUIActive(!
+                        1), this.GetItem(10)
+                    .SetUIActive(i), this.GetItem(5)
+                    .SetUIActive(i), ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e)),
+                l = (r ? (a.SetUIActive(!0), h.SetUIActive(!1), n.SetUIActive(o && i)) : s && (r = e
+                    .NodeLevel >= t.TechLv.length, a.SetUIActive(!0), h.SetUIActive(!0), c.SetChangeColor(!
+                        0, c.changeColor), n.SetUIActive(!r && i)), e.NodeLevel),
                 M = [];
             for (let e = 0; e < t.TechLv.length; e++) {
                 var d = {
@@ -60,7 +66,8 @@ class MotorcycleTechTreeComNodeItem extends GridProxyAbstract_1.GridProxyAbstrac
                 };
                 M.push(d)
             }
-            o = [this.SetTextureAsync(t.Icon, this.GetTexture(2)), this.SetTextureAsync(t.Icon, this.GetTexture(4)), this.GLl.RefreshByDataAsync(M)];
+            o = [this.SetTextureAsync(t.Icon, this.GetTexture(2)), this.SetTextureAsync(t.Icon, this.GetTexture(
+                4)), this.GLl.RefreshByDataAsync(M)];
             await Promise.all(o)
         }
     }

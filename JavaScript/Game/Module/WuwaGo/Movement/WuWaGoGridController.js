@@ -23,7 +23,8 @@ class WuWaGoGridController {
         }
     }
     BuildWorldMoveTargets(e) {
-        var r = e.Participants.map(r => r.CreateWorldMoveTarget?.(e)).filter(r => !!r);
+        var r = e.Participants.map(r => r.CreateWorldMoveTarget?.(e))
+            .filter(r => !!r);
         return WuWaGoActorMoveHelper_1.WuWaGoActorMoveHelper.BuildGridMoveTargets(e.Grid, void 0, void 0, r)
     }
 }

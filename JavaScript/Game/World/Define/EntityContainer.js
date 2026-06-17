@@ -13,7 +13,8 @@ class EntityContainer {
     }
     RemoveEntity(t) {
         var e = this.EntityMap.Get(t);
-        return !!e && (this.EntityMap.Remove(t), this.EntityIdMap.delete(e.Id), e.ConfigType === Protocol_1.Aki.Protocol.rLs.F6n && this.PbDataIdMap.delete(e.PbDataId), !0)
+        return !!e && (this.EntityMap.Remove(t), this.EntityIdMap.delete(e.Id), e.ConfigType === Protocol_1.Aki
+            .Protocol.rLs.F6n && this.PbDataIdMap.delete(e.PbDataId), !0)
     }
     GetEntity(t) {
         return this.EntityMap.Get(t)
@@ -31,7 +32,8 @@ class EntityContainer {
     }
     CheckSetPrefabEntity(t) {
         t = t.Entity.GetComponent(0);
-        t.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n && this.PbDataIdMap.set(t.GetPbDataId(), t.GetCreatureDataId())
+        t.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n && this.PbDataIdMap.set(t.GetPbDataId(), t
+            .GetCreatureDataId())
     }
     GetCreatureDataIdByPbDataId(t) {
         return this.PbDataIdMap.get(t)

@@ -17,13 +17,18 @@ class ActivityNewPlayerSupportTaskItem extends GridProxyAbstract_1.GridProxyAbst
     constructor() {
         super(...arguments), this.Pe = void 0, this.H3e = void 0, this.T2o = () => {
             var t;
-            ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) ? FunctionController_1.FunctionController.OpenFunctionRelateView(10023) : (t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController.ActivityData?.GetFirstUnFinishMainQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
+            ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) ? FunctionController_1
+                .FunctionController.OpenFunctionRelateView(10023) : (t = ActivityControllerHolder_1
+                    .ActivityControllerHolder.ActivityNewPlayerSupportController.ActivityData
+                    ?.GetFirstUnFinishMainQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
         }, this.eOf = () => {
             var t = this.Pe.TaskData;
-            t.CanReceiveReward() && ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.RequestRewardTask(t.Id, !0)
+            t.CanReceiveReward() && ActivityControllerHolder_1.ActivityControllerHolder
+                .ActivityNewPlayerSupportController?.RequestRewardTask(t.Id, !0)
         }, this.sa_ = () => {
             var t = this.Pe.TaskData.TaskConfig.TrialRoleGroupId;
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController.OpenTrialRoleView(t)
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController
+                .OpenTrialRoleView(t)
         }, this.I_1 = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }
@@ -64,7 +69,12 @@ class ActivityNewPlayerSupportTaskItem extends GridProxyAbstract_1.GridProxyAbst
         var t = this.Pe.TaskData;
         const e = t.IsTaskReceived();
         var i = t.CanReceiveReward(),
-            i = (this.GetButton(9).RootUIComp.SetUIActive(t.IsTaskRunning()), this.GetButton(8).RootUIComp.SetUIActive(t.CanReceiveReward()), this.GetItem(10).SetUIActive(e), this.GetItem(2).SetUIActive(i), this.GetItem(1).SetUIActive(!i), t.GetRewardList());
+            i = (this.GetButton(9)
+                .RootUIComp.SetUIActive(t.IsTaskRunning()), this.GetButton(8)
+                .RootUIComp.SetUIActive(t.CanReceiveReward()), this.GetItem(10)
+                .SetUIActive(e), this.GetItem(2)
+                .SetUIActive(i), this.GetItem(1)
+                .SetUIActive(!i), t.GetRewardList());
         this.H3e?.RefreshByData(i, () => {
             for (const t of this.H3e.GetLayoutItemList()) t.SetReceivedVisible(e)
         })
@@ -75,15 +85,26 @@ class ActivityNewPlayerSupportTaskItem extends GridProxyAbstract_1.GridProxyAbst
             i = t.CanReceiveReward(),
             r = t.GetTaskTarget(),
             o = this.GetText(3),
-            r = (o.SetText(r.toString()), i ? ActivityNewPlayerSupportDefine_1.finishTaskTextColor : ActivityNewPlayerSupportDefine_1.normalTaskTextColor),
+            r = (o.SetText(r.toString()), i ? ActivityNewPlayerSupportDefine_1.finishTaskTextColor :
+                ActivityNewPlayerSupportDefine_1.normalTaskTextColor),
             o = (o.SetColor(r), this.Pe.ShowDecoration),
-            r = (this.GetItem(12).SetUIActive(!e), this.GetItem(13).SetUIActive(e), this.GetItem(14).SetUIActive(!e && o), this.GetItem(15).SetUIActive(e && o), this.GetItem(16).SetUIActive(!i), this.GetItem(17).SetUIActive(i), t.TaskConfig),
+            r = (this.GetItem(12)
+                .SetUIActive(!e), this.GetItem(13)
+                .SetUIActive(e), this.GetItem(14)
+                .SetUIActive(!e && o), this.GetItem(15)
+                .SetUIActive(e && o), this.GetItem(16)
+                .SetUIActive(!i), this.GetItem(17)
+                .SetUIActive(i), t.TaskConfig),
             e = r.TrialRoleGroupId,
             o = ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfigsByGroupId(e);
-        o && (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o[0].ParentId)) && (this.SetRoleIcon(i.RoleHeadIconCircle, this.GetTexture(4), i.Id), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RoleUtils_1.RoleUtils.GetTrialRoleLabelIconByType(2)), this.SetSpriteByPath(t, this.GetSprite(5), !1))
+        o && (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o[0].ParentId)) && (this.SetRoleIcon(i
+                .RoleHeadIconCircle, this.GetTexture(4), i.Id), t = ConfigManager_1.ConfigManager
+            .UiResourceConfig.GetResourcePath(RoleUtils_1.RoleUtils.GetTrialRoleLabelIconByType(2)), this
+            .SetSpriteByPath(t, this.GetSprite(5), !1))
     }
     GetReceiveBtn() {
-        return this.GetButton(8)?.RootUIComp
+        return this.GetButton(8)
+            ?.RootUIComp
     }
 }
 exports.ActivityNewPlayerSupportTaskItem = ActivityNewPlayerSupportTaskItem;

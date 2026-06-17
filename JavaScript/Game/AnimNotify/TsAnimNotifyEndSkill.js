@@ -22,7 +22,11 @@ class TsAnimNotifyEndSkill extends TsAnimNotifyBase_1.default {
             if (!t?.Valid || !i?.Valid || !s?.Valid || i.IsSkillMontageInvalid(r.GetName())) return !1;
             r = UE.KismetSystemLibrary.GetPathName(r);
             if (t.HasTag(-1221493771) && (r.includes("Move_F") || r.includes("Move_B"))) return !1;
-            CombatLog_1.CombatLog.Info("Skill", e, "结束技能帧事件", ["技能ID", i.CurrentSkill?.SkillId], ["技能名称", i.CurrentSkill?.SkillName]), i.IsMainSkillReadyEnd = !0, s.HasBuffAuthority() && s.RemoveBuff(CharacterBuffIds_1.buffId.GoDown, -1, "从TsAnimNotifyEndSkill蓝图移除Buff"), i.SetCurrentPriority(0), i.CallAnimBreakPoint()
+            CombatLog_1.CombatLog.Info("Skill", e, "结束技能帧事件", ["技能ID", i.CurrentSkill?.SkillId], ["技能名称", i
+                    .CurrentSkill?.SkillName
+                ]), i.IsMainSkillReadyEnd = !0, s.HasBuffAuthority() && s.RemoveBuff(CharacterBuffIds_1.buffId
+                    .GoDown, -1, "从TsAnimNotifyEndSkill蓝图移除Buff"), i.SetCurrentPriority(0), i
+                .CallAnimBreakPoint()
         }
         return !0
     }

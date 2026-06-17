@@ -12,7 +12,9 @@ const UE = require("ue"),
     CalabashCollectStarItem_1 = require("./CalabashCollectStarItem");
 class CalabashCollectGridItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.ppt = void 0, this.$be = void 0, this.VIc = !1, this.CanToggleChange = void 0, this.OnToggleClick = void 0, this.zbe = () => new CalabashCollectStarItem_1.CalabashCollectStarItem
+        super(...arguments), this.Pe = void 0, this.ppt = void 0, this.$be = void 0, this.VIc = !1, this
+            .CanToggleChange = void 0, this.OnToggleClick = void 0, this.zbe = () =>
+            new CalabashCollectStarItem_1.CalabashCollectStarItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,29 +31,46 @@ class CalabashCollectGridItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => !this.CanToggleChange || this.CanToggleChange(this.GridIndex)), this.ppt = new PhantomBattleFettersViewItem_1.VisionDetailMonsterItem, await this.ppt?.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ppt.SetToggleInteractive(!1), this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.zbe)
+        this.GetExtendToggle(0)
+            ?.CanExecuteChange.Bind(() => !this.CanToggleChange || this.CanToggleChange(this.GridIndex)), this
+            .ppt = new PhantomBattleFettersViewItem_1.VisionDetailMonsterItem, await this.ppt
+            ?.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner()), this.ppt.SetToggleInteractive(!1), this.$be = new GenericLayout_1.GenericLayout(
+                this.GetHorizontalLayout(4), this.zbe)
     }
     Refresh(t, e, i) {
-        var s = (this.Pe = t).DevelopRewardData.MonsterId,
+        var s = (this.Pe = t)
+            .DevelopRewardData.MonsterId,
             a = [];
         let r = 0;
         for (const n of ModelManager_1.ModelManager.CalabashModel.GetCalabashDevelopRewardInfoData(s)) {
             var h = n.IsUnlock;
             a.push(h), h && r++
         }
-        t.UnlockData ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.SkillName) : (o = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(s).MonsterNumber, this.GetText(2)?.SetText(o + "???")), this.ppt.Refresh(new PhantomBattleFettersViewItem_1.VisionDetailMonsterItemData(t.DevelopRewardData.MonsterId, r)), this.$be?.RefreshByData(a);
+        t.UnlockData ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.SkillName) : (o = ConfigManager_1
+            .ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(s)
+            .MonsterNumber, this.GetText(2)
+            ?.SetText(o + "???")), this.ppt.Refresh(new PhantomBattleFettersViewItem_1
+            .VisionDetailMonsterItemData(t.DevelopRewardData.MonsterId, r)), this.$be?.RefreshByData(a);
         var o = e ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleStateForce(o), e && ModelManager_1.ModelManager.CalabashModel?.RecordMonsterId(s), this.RefreshNewItem()
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(o), e && ModelManager_1.ModelManager.CalabashModel?.RecordMonsterId(s), this
+            .RefreshNewItem()
     }
     OnSelected(t) {
         var e = this.Pe.DevelopRewardData.MonsterId;
-        this.VIc && (ModelManager_1.ModelManager.CalabashModel?.RecordMonsterId(e), this.RefreshNewItem()), this.GetExtendToggle(0).SetToggleState(1)
+        this.VIc && (ModelManager_1.ModelManager.CalabashModel?.RecordMonsterId(e), this.RefreshNewItem()), this
+            .GetExtendToggle(0)
+            .SetToggleState(1)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0)?.SetToggleState(0)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(0)
     }
     RefreshNewItem() {
-        this.VIc = this.Pe.UnlockData && !ModelManager_1.ModelManager.CalabashModel.CheckMonsterIdInRecord(this.Pe.DevelopRewardData.MonsterId), this.GetItem(3).SetUIActive(this.VIc)
+        this.VIc = this.Pe.UnlockData && !ModelManager_1.ModelManager.CalabashModel.CheckMonsterIdInRecord(this
+                .Pe.DevelopRewardData.MonsterId), this.GetItem(3)
+            .SetUIActive(this.VIc)
     }
 }
 exports.CalabashCollectGridItem = CalabashCollectGridItem;

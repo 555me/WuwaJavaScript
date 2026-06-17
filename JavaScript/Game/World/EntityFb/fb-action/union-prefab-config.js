@@ -45,7 +45,10 @@ function unionListToUnionPrefabConfig(e, n, o) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.PrefabConfig = 1] = "PrefabConfig", e[e.RandomPrefabConfig = 2] = "RandomPrefabConfig", e[e.RoguePrefabConfig = 3] = "RoguePrefabConfig", e[e.SlashTowerPrefabConfig = 4] = "SlashTowerPrefabConfig", e[e.TowerDungeonPrefabConfig = 5] = "TowerDungeonPrefabConfig"
-}(UnionPrefabConfig = exports.UnionPrefabConfig || (exports.UnionPrefabConfig = {})), exports.unionToUnionPrefabConfig = unionToUnionPrefabConfig, exports.unionListToUnionPrefabConfig = unionListToUnionPrefabConfig;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.PrefabConfig = 1] = "PrefabConfig", e[e.RandomPrefabConfig = 2] = "RandomPrefabConfig",
+        e[e.RoguePrefabConfig = 3] = "RoguePrefabConfig", e[e.SlashTowerPrefabConfig = 4] = "SlashTowerPrefabConfig", e[
+            e.TowerDungeonPrefabConfig = 5] = "TowerDungeonPrefabConfig"
+}(UnionPrefabConfig = exports.UnionPrefabConfig || (exports.UnionPrefabConfig = {})), exports.unionToUnionPrefabConfig =
+    unionToUnionPrefabConfig, exports.unionListToUnionPrefabConfig = unionListToUnionPrefabConfig;
 //# sourceMappingURL=union-prefab-config.js.map

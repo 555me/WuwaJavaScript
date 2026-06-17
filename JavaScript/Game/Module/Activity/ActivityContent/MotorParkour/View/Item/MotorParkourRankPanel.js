@@ -22,7 +22,8 @@ class MotorParkourRankPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.sbf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Nn1), this.Zed = CommonParamById_1.configCommonParamById.GetIntConfig("MotorRacingRoundTime") ?? 3e3
+        this.sbf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Nn1), this.Zed =
+            CommonParamById_1.configCommonParamById.GetIntConfig("MotorRacingRoundTime") ?? 3e3
     }
     RefreshRankList(e) {
         this.sbf.RefreshByData(e, () => {

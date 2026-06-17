@@ -7,55 +7,64 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class KurotatoWeaponMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
-        super(...arguments), this.Data = void 0, this.GridIndex = 0, this.IsShowItemCount = !0, this.IsShowLock = !1, this.IsShowNew = !1, this.q6e = void 0, this.OnExtendToggleStateChanged = t => {
-            this.q6e && this.q6e(t)
-        }
+        super(...arguments), this.Data = void 0, this.GridIndex = 0, this.IsShowItemCount = !0, this
+            .IsShowLock = !1, this.IsShowNew = !1, this.q6e = void 0, this.OnExtendToggleStateChanged = t => {
+                this.q6e && this.q6e(t)
+            }
     }
     OnStart() {
-        this.GetItemGridExtendToggle().bLockStateOnSelect = !0
+        this.GetItemGridExtendToggle()
+            .bLockStateOnSelect = !0
     }
     OnRefresh(t, e, i) {
         this.Data = t, this.Refresh(t)
     }
     Refresh(t) {
-        0 === (this.Data = t).Type ? this.NdC(t) : this.sbi(t)
+        0 === (this.Data = t)
+            .Type ? this.NdC(t) : this.sbi(t)
     }
     NdC(t) {
         var e, i = t.Id,
             r = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(i);
-        r && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(r.Quality) && (e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoWeaponData(i), i = {
-            Type: 7,
-            Id: i,
-            Data: t,
-            QualityId: r.Quality,
-            BottomTextId: r.Name,
-            CardType: 0,
-            IsNewVisible: this.IsShowNew && e.HasRedDot,
-            IsDisable: this.IsShowLock && !e.IsUnLock
-        }, this.Apply(i))
+        r && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(r.Quality) && (e =
+            ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()
+            .GetKurotatoWeaponData(i), i = {
+                Type: 7,
+                Id: i,
+                Data: t,
+                QualityId: r.Quality,
+                BottomTextId: r.Name,
+                CardType: 0,
+                IsNewVisible: this.IsShowNew && e.HasRedDot,
+                IsDisable: this.IsShowLock && !e.IsUnLock
+            }, this.Apply(i))
     }
     sbi(t) {
         var e, i = t.Id,
             r = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(i);
-        r && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(r.Quality) && (e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoItemData(i), i = {
-            Type: 7,
-            Id: i,
-            Data: t,
-            QualityId: r.Quality,
-            BottomTextId: r.Name,
-            RightTopValue: this.IsShowItemCount ? "x" + t.Count.toString() : void 0,
-            CardType: 1,
-            IsNewVisible: this.IsShowNew && e.HasRedDot,
-            IsDisable: this.IsShowLock && !e.IsUnLock
-        }, this.Apply(i))
+        r && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(r.Quality) && (e =
+            ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()
+            .GetKurotatoItemData(i), i = {
+                Type: 7,
+                Id: i,
+                Data: t,
+                QualityId: r.Quality,
+                BottomTextId: r.Name,
+                RightTopValue: this.IsShowItemCount ? "x" + t.Count.toString() : void 0,
+                CardType: 1,
+                IsNewVisible: this.IsShowNew && e.HasRedDot,
+                IsDisable: this.IsShowLock && !e.IsUnLock
+            }, this.Apply(i))
     }
     BindCallback(t) {
         this.q6e = t
     }
     OnSelected(t) {
         this.SetSelected(!0, !0);
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData();
-        (0 === this.Data.Type ? e.GetKurotatoWeaponData(this.Data.Id) : e.GetKurotatoItemData(this.Data.Id)).ReadRedDot(), this.SetNewVisible(!1)
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+    .GetActivityData();
+        (0 === this.Data.Type ? e.GetKurotatoWeaponData(this.Data.Id) : e.GetKurotatoItemData(this.Data.Id))
+        .ReadRedDot(), this.SetNewVisible(!1)
     }
     OnDeselected(t) {
         this.SetSelected(!1, !0)

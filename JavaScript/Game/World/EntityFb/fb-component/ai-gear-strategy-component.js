@@ -12,10 +12,12 @@ class AiGearStrategyComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsAiGearStrategyComponent(t, e) {
-        return (e || new AiGearStrategyComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AiGearStrategyComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAiGearStrategyComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AiGearStrategyComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AiGearStrategyComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class AiGearStrategyComponent {
         return t.endObject()
     }
     static createAiGearStrategyComponent(t, e, r, a) {
-        return AiGearStrategyComponent.startAiGearStrategyComponent(t), AiGearStrategyComponent.addDisabled(t, e), AiGearStrategyComponent.addStrategyTypeType(t, r), AiGearStrategyComponent.addStrategyType(t, a), AiGearStrategyComponent.endAiGearStrategyComponent(t)
+        return AiGearStrategyComponent.startAiGearStrategyComponent(t), AiGearStrategyComponent.addDisabled(t, e),
+            AiGearStrategyComponent.addStrategyTypeType(t, r), AiGearStrategyComponent.addStrategyType(t, a),
+            AiGearStrategyComponent.endAiGearStrategyComponent(t)
     }
 }
 exports.AiGearStrategyComponent = AiGearStrategyComponent;

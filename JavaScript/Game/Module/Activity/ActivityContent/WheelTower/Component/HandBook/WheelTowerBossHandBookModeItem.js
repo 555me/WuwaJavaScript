@@ -22,7 +22,8 @@ class WheelTowerBossHandBookModeItem extends GridProxyAbstract_1.GridProxyAbstra
     }
     Refresh(e, t, s) {
         e = (this.ouf = e) ? "WheelTowerModeTitle_Endless" : "WheelTowerModeTitle_Normal";
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.GetItem(2).SetUIActive(!1)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.GetItem(2)
+            .SetUIActive(!1)
     }
     OnSelected(e) {
         this.N8e(e)

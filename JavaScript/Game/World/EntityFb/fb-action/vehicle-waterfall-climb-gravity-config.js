@@ -11,10 +11,13 @@ class VehicleWaterfallClimbGravityConfig {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsVehicleWaterfallClimbGravityConfig(i, t) {
-        return (t || new VehicleWaterfallClimbGravityConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new VehicleWaterfallClimbGravityConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsVehicleWaterfallClimbGravityConfig(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleWaterfallClimbGravityConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new VehicleWaterfallClimbGravityConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     safePositionEntityId() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class VehicleWaterfallClimbGravityConfig {
         return i.endObject()
     }
     static createVehicleWaterfallClimbGravityConfig(i, t, e) {
-        return VehicleWaterfallClimbGravityConfig.startVehicleWaterfallClimbGravityConfig(i), VehicleWaterfallClimbGravityConfig.addSafePositionEntityId(i, t), VehicleWaterfallClimbGravityConfig.addGravityDirection(i, e), VehicleWaterfallClimbGravityConfig.endVehicleWaterfallClimbGravityConfig(i)
+        return VehicleWaterfallClimbGravityConfig.startVehicleWaterfallClimbGravityConfig(i),
+            VehicleWaterfallClimbGravityConfig.addSafePositionEntityId(i, t), VehicleWaterfallClimbGravityConfig
+            .addGravityDirection(i, e), VehicleWaterfallClimbGravityConfig.endVehicleWaterfallClimbGravityConfig(i)
     }
 }
 exports.VehicleWaterfallClimbGravityConfig = VehicleWaterfallClimbGravityConfig;

@@ -16,8 +16,11 @@ class KurotatoNormalRewardView extends UiViewBase_1.UiViewBase {
             var e = new KurotatoRewardItem_1.KurotatoRewardItem;
             return e.SetReceiveClickCallback(this.hpg), e
         }, this.hpg = () => {
-            var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetNormalRewardCanClaimableIdList();
-            e.length <= 0 || ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.RequestNormalReward(e)
+            var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+                .GetActivityData()
+                .GetNormalRewardCanClaimableIdList();
+            e.length <= 0 || ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+                .RequestNormalReward(e)
         }, this.Og = () => {
             this.apg()
         }, this.lPe = () => {
@@ -40,7 +43,8 @@ class KurotatoNormalRewardView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
         var e = [];
-        e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e), this.lqe.SetCloseCallBack(this.lPe), this.lpg()
+        e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())), await Promise.all(e), this.lqe.SetCloseCallBack(this.lPe), this.lpg()
     }
     OnBeforeShow() {
         this.Og()
@@ -49,7 +53,8 @@ class KurotatoNormalRewardView extends UiViewBase_1.UiViewBase {
         this.npg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Ffm, void 0)
     }
     apg() {
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetNormalRewardDataList();
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()
+            .GetNormalRewardDataList();
         e.sort((e, t) => {
             e = e.Status, t = t.Status;
             return this._qp.indexOf(e) - this._qp.indexOf(t)

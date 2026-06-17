@@ -8,11 +8,12 @@ const UE = require("ue"),
     RoguelikePopularEntryDesc_1 = require("./RoguelikePopularEntryDesc");
 class RoguelikePopularEntriesDescPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Gxt = void 0, this.OnMultiplierChange = void 0, this._su = () => new RoguelikePopularEntryDesc_1.RoguelikePopularEntryDesc, this.Jmi = () => {
-            this.OnMultiplierChange?.(!1)
-        }, this.und = () => {
-            this.OnMultiplierChange?.(!0)
-        }
+        super(...arguments), this.Gxt = void 0, this.OnMultiplierChange = void 0, this._su = () =>
+            new RoguelikePopularEntryDesc_1.RoguelikePopularEntryDesc, this.Jmi = () => {
+                this.OnMultiplierChange?.(!1)
+            }, this.und = () => {
+                this.OnMultiplierChange?.(!0)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,7 +53,12 @@ class RoguelikePopularEntriesDescPanel extends UiPanelBase_1.UiPanelBase {
             n.Reset(), n.RefreshState(r[e], a)
         }
         var e = i.CurrentEntriesGroupData.GetConfig();
-        this.GetText(2).SetText((e.Rate / 100).toString() + "%"), this.GetText(2).SetColor(UE.Color.FromHex(e.RateColor)), this.GetButton(3).SetSelfInteractive(i.IsReduceMultiplierAvailable), this.GetButton(4).SetSelfInteractive(i.IsAddMultiplierAvailable)
+        this.GetText(2)
+            .SetText((e.Rate / 100)
+                .toString() + "%"), this.GetText(2)
+            .SetColor(UE.Color.FromHex(e.RateColor)), this.GetButton(3)
+            .SetSelfInteractive(i.IsReduceMultiplierAvailable), this.GetButton(4)
+            .SetSelfInteractive(i.IsAddMultiplierAvailable)
     }
 }
 exports.RoguelikePopularEntriesDescPanel = RoguelikePopularEntriesDescPanel;

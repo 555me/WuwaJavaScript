@@ -11,10 +11,13 @@ class CheckCalabashDevelopRewardCondition {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCheckCalabashDevelopRewardCondition(e, t) {
-        return (t || new CheckCalabashDevelopRewardCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CheckCalabashDevelopRewardCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckCalabashDevelopRewardCondition(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckCalabashDevelopRewardCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new CheckCalabashDevelopRewardCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +47,10 @@ class CheckCalabashDevelopRewardCondition {
         return e.endObject()
     }
     static createCheckCalabashDevelopRewardCondition(e, t, a, i) {
-        return CheckCalabashDevelopRewardCondition.startCheckCalabashDevelopRewardCondition(e), CheckCalabashDevelopRewardCondition.addType(e, t), CheckCalabashDevelopRewardCondition.addMonsterId(e, a), CheckCalabashDevelopRewardCondition.addDevelop(e, i), CheckCalabashDevelopRewardCondition.endCheckCalabashDevelopRewardCondition(e)
+        return CheckCalabashDevelopRewardCondition.startCheckCalabashDevelopRewardCondition(e),
+            CheckCalabashDevelopRewardCondition.addType(e, t), CheckCalabashDevelopRewardCondition.addMonsterId(e,
+                a), CheckCalabashDevelopRewardCondition.addDevelop(e, i), CheckCalabashDevelopRewardCondition
+            .endCheckCalabashDevelopRewardCondition(e)
     }
 }
 exports.CheckCalabashDevelopRewardCondition = CheckCalabashDevelopRewardCondition;

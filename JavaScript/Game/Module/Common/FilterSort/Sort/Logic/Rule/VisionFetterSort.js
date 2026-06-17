@@ -11,12 +11,16 @@ class VisionFetterSort extends CommonSort_1.CommonSort {
                 n = r,
                 e = o;
             if (e && 0 < e)
-                for (const M of ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e).GetIncrIdList()) {
+                for (const M of ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e)
+                        .GetIncrIdList()) {
                     var a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(M),
                         a = a ? a.GetMonsterId() : 0;
-                    let e = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(s.Id);
+                    let e = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(s
+                        .Id);
                     var i = e.includes(a) ? 1 : -1,
-                        a = (e = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(n.Id)).includes(a) ? 1 : -1;
+                        a = (e = ModelManager_1.ModelManager.PhantomBattleModel
+                            .GetFetterGroupMonsterIdArray(n.Id))
+                        .includes(a) ? 1 : -1;
                     if (i != a) return a < i ? t ? 1 : -1 : t ? -1 : 1
                 }
             return 0

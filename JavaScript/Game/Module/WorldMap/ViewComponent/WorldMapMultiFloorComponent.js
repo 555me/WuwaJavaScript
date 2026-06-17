@@ -11,12 +11,16 @@ const ConfigCommon_1 = require("../../../../Core/Config/ConfigCommon"),
     MapComponent_1 = require("../../Map/Base/MapComponent");
 class WorldMapMultiFloorComponent extends MapComponent_1.MapComponent {
     constructor() {
-        super(...arguments), this.MultiMapFloorLayout = void 0, this.Sal = void 0, this.yal = void 0, this.MultiMapFloorContainer = void 0, this.WorldMapViewPlaySequenceFunction = void 0, this.Eal = !1, this.OnChangeMultiMapFloor = (e, t) => {
-            this.Ial(e, !0, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, e)
-        }, this.E70 = () => {
-            var e = this.yal;
-            void 0 !== this.SelectedMultiMapGroupId && void 0 !== e && 0 !== e && this.NYa.Map.ShowSubMapTile(this.SelectedMultiMapGroupId, e, !0)
-        }
+        super(...arguments), this.MultiMapFloorLayout = void 0, this.Sal = void 0, this.yal = void 0, this
+            .MultiMapFloorContainer = void 0, this.WorldMapViewPlaySequenceFunction = void 0, this.Eal = !1,
+            this.OnChangeMultiMapFloor = (e, t) => {
+                this.Ial(e, !0, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .WorldMapSubMapChangedFromUpdate, e)
+            }, this.E70 = () => {
+                var e = this.yal;
+                void 0 !== this.SelectedMultiMapGroupId && void 0 !== e && 0 !== e && this.NYa.Map
+                    .ShowSubMapTile(this.SelectedMultiMapGroupId, e, !0)
+            }
     }
     get ComponentType() {
         return 6
@@ -33,10 +37,14 @@ class WorldMapMultiFloorComponent extends MapComponent_1.MapComponent {
         return this.yal
     }
     OnEnable() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChanged, this.OnChangeMultiMapFloor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMapUnlockChanged, this.E70)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChanged, this
+            .OnChangeMultiMapFloor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .MultiMapUnlockChanged, this.E70)
     }
     OnDisable() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChanged, this.OnChangeMultiMapFloor), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMapUnlockChanged, this.E70)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChanged, this
+            .OnChangeMultiMapFloor), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .MultiMapUnlockChanged, this.E70)
     }
     Reset() {
         this.Sal = void 0, this.yal = void 0, this.SetMultiMapMenuActive(!1)
@@ -50,9 +58,13 @@ class WorldMapMultiFloorComponent extends MapComponent_1.MapComponent {
     UpdateMultiMap() {
         var e = this.NYa.Map.GetWorldMapCenterPosition();
         let t = 0;
-        this.NYa.ClickedItem?.IsMultiMap() ? (i = this.NYa.ClickedItem.GetMultiMapId(), (i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigById(i)) && (t = 0 < i.Area.length ? i.Area[0] : 0)) : void 0 !== e && (t = this.NYa.Map.GetMultiMapAreaIdByPosition(e));
+        this.NYa.ClickedItem?.IsMultiMap() ? (i = this.NYa.ClickedItem.GetMultiMapId(), (i = ConfigManager_1
+                .ConfigManager.MapConfig.GetSubMapConfigById(i)) && (t = 0 < i.Area.length ? i.Area[0] : 0)) :
+            void 0 !== e && (t = this.NYa.Map.GetMultiMapAreaIdByPosition(e));
         var i = void 0 !== e ? this.NYa.Map.GetSubMapGroupByPosition(e) : 0;
-        this.SelectedMultiMapGroupId === i || void 0 !== this.SelectedMultiMapFloorId && 0 !== this.SelectedMultiMapFloorId || (0 === i ? this.SelectMultiMapFloor(t, void 0, void 0) : this.SelectMultiMapFloor(t, i, 0)), void 0 !== e && this.NYa.Map.UpdateCurrentAreaMapGroupId(e)
+        this.SelectedMultiMapGroupId === i || void 0 !== this.SelectedMultiMapFloorId && 0 !== this
+            .SelectedMultiMapFloorId || (0 === i ? this.SelectMultiMapFloor(t, void 0, void 0) : this
+                .SelectMultiMapFloor(t, i, 0)), void 0 !== e && this.NYa.Map.UpdateCurrentAreaMapGroupId(e)
     }
     Tal() {
         if (this.NYa.ClickedItem?.IsMultiMap()) {
@@ -64,28 +76,47 @@ class WorldMapMultiFloorComponent extends MapComponent_1.MapComponent {
         return e ? this.NYa.Map.GetMultiMapAreaIdByPosition(e) : 0
     }
     SelectMultiMapFloor(e, t, o, n = !0) {
-        e = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(e), e = e ? ModelManager_1.ModelManager.AreaModel.GetAreaId(e, ExploreProgressDefine_1.AREA_LEVEL) : 0, e = ModelManager_1.ModelManager.MapModel.CheckAreasUnlocked(e);
+        e = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(e), e = e ? ModelManager_1.ModelManager
+            .AreaModel.GetAreaId(e, ExploreProgressDefine_1.AREA_LEVEL) : 0, e = ModelManager_1.ModelManager
+            .MapModel.CheckAreasUnlocked(e);
         let r = e;
         if (e && void 0 !== t && void 0 !== o) {
-            let e = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByGroupId(t)) ?? [];
-            if ((e = e.filter(e => ModelManager_1.ModelManager.MapModel.CheckUnlockMultiMapIds(e.Id) || 0 === e.Floor)).sort((e, t) => t.Floor - e.Floor), 1 !== e.length) {
+            let e = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.MapConfig
+                .GetSubMapConfigByGroupId(t)) ?? [];
+            if ((e = e.filter(e => ModelManager_1.ModelManager.MapModel.CheckUnlockMultiMapIds(e.Id) || 0 === e
+                    .Floor))
+                .sort((e, t) => t.Floor - e.Floor), 1 !== e.length) {
                 let i = void 0,
                     s = 0;
                 void 0 !== o && e.forEach((e, t) => {
-                    e.Floor === o && (i = t, s = e.Id)
-                }), this.Sal = t, void 0 !== (this.yal = i) && (ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId = s, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSelectMultiMap, s), this.Ial(i, !1, n)), this.SetMultiMapMenuActive(r), this.MultiMapFloorLayout.RefreshByDataAsync(e, !1), this.MultiMapFloorLayout.SelectGridProxy(i ?? 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, i ?? 0)
+                        e.Floor === o && (i = t, s = e.Id)
+                    }), this.Sal = t, void 0 !== (this.yal = i) && (ModelManager_1.ModelManager.WorldMapModel
+                        .WorldMapCurrentMultiMapId = s, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                            .WorldMapSelectMultiMap, s), this.Ial(i, !1, n)), this.SetMultiMapMenuActive(r),
+                    this.MultiMapFloorLayout.RefreshByDataAsync(e, !1), this.MultiMapFloorLayout
+                    .SelectGridProxy(i ?? 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                        .WorldMapSubMapChangedFromUpdate, i ?? 0)
             }
-        } else this.Sal = void 0, this.yal = void 0, ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId = void 0, r = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSelectMultiMap, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, 0), this.Ial(0, !1, n), this.SetMultiMapMenuActive(r)
+        } else this.Sal = void 0, this.yal = void 0, ModelManager_1.ModelManager.WorldMapModel
+            .WorldMapCurrentMultiMapId = void 0, r = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .WorldMapSelectMultiMap, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .WorldMapSubMapChangedFromUpdate, 0), this.Ial(0, !1, n), this.SetMultiMapMenuActive(r)
     }
     DeSelectMultiMapFloor(e = !0) {
         var t = this.Tal();
         this.SelectMultiMapFloor(t, void 0, void 0, e)
     }
     async SetMultiMapMenuActive(e) {
-        return this.Eal !== e && (this.Eal = e, this.Eal ? (this.MultiMapFloorContainer.SetUIActive(!0), await this.WorldMapViewPlaySequenceFunction?.("LevelShow", !1)) : await this.WorldMapViewPlaySequenceFunction?.("LevelHide", !1), this.MultiMapFloorContainer.SetUIActive(this.Eal)), !0
+        return this.Eal !== e && (this.Eal = e, this.Eal ? (this.MultiMapFloorContainer.SetUIActive(!0),
+                await this.WorldMapViewPlaySequenceFunction?.("LevelShow", !1)) : await this
+            .WorldMapViewPlaySequenceFunction?.("LevelHide", !1), this.MultiMapFloorContainer.SetUIActive(
+                this.Eal)), !0
     }
     Ial(e, t, i) {
-        this.Eal && (this.MultiMapFloorLayout.DeselectCurrentGridProxy(), this.MultiMapFloorLayout.SelectGridProxy(e)), this.yal = e, void 0 === this.SelectedMultiMapGroupId || 0 === e ? (this.NYa.Map.HideSubMapTile(), t && this.UpdateMultiMap()) : this.NYa.Map.ShowSubMapTile(this.SelectedMultiMapGroupId, e, !i)
+        this.Eal && (this.MultiMapFloorLayout.DeselectCurrentGridProxy(), this.MultiMapFloorLayout
+            .SelectGridProxy(e)), this.yal = e, void 0 === this.SelectedMultiMapGroupId || 0 === e ? (this
+            .NYa.Map.HideSubMapTile(), t && this.UpdateMultiMap()) : this.NYa.Map.ShowSubMapTile(this
+            .SelectedMultiMapGroupId, e, !i)
     }
 }
 exports.WorldMapMultiFloorComponent = WorldMapMultiFloorComponent;

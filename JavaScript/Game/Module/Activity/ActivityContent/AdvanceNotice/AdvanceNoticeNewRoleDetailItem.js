@@ -24,24 +24,33 @@ class AdvanceNoticeNewRoleDetailItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2)), this.GetItem(1).SetUIActive(!1)
+        this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2)), this.GetItem(1)
+            .SetUIActive(!1)
     }
     Refresh(e) {
         e = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabCharacterById(e);
         1 === e.Type ? this.g0o(e) : this.a8l(e)
     }
     g0o(e) {
-        this.GetTexture(3)?.SetUIActive(!0), this.GetSprite(5)?.SetUIActive(!1), this.GetText(0).ShowTextNew(e.NameText);
+        this.GetTexture(3)
+            ?.SetUIActive(!0), this.GetSprite(5)
+            ?.SetUIActive(!1), this.GetText(0)
+            .ShowTextNew(e.NameText);
         var i = this.GetTexture(3),
             t = this.GetSprite(4);
-        this.SetTextureByPath(e.ElementIconPath, i), this.SetSpriteByPath(e.ElementBgIconPath, t, !1), this.n4e(e.QualityId)
+        this.SetTextureByPath(e.ElementIconPath, i), this.SetSpriteByPath(e.ElementBgIconPath, t, !1), this.n4e(
+            e.QualityId)
     }
     a8l(e) {
-        this.GetTexture(3)?.SetUIActive(!1), this.GetSprite(5)?.SetUIActive(!0), this.GetText(0).ShowTextNew(e.NameText);
+        this.GetTexture(3)
+            ?.SetUIActive(!1), this.GetSprite(5)
+            ?.SetUIActive(!0), this.GetText(0)
+            .ShowTextNew(e.NameText);
         var i = e.QualityId,
             t = AdvanceNoticeDefine_1.starToWeaponGachaBgResourceId[i],
             t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
-        this.SetSpriteByPath(t, this.GetSprite(4), !1), this.SetSpriteByPath(e.WeaponTypeIconPath, this.GetSprite(5), !1), this.n4e(i)
+        this.SetSpriteByPath(t, this.GetSprite(4), !1), this.SetSpriteByPath(e.WeaponTypeIconPath, this
+            .GetSprite(5), !1), this.n4e(i)
     }
     n4e(e) {
         this.$be.RebuildLayout(e)

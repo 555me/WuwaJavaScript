@@ -56,7 +56,8 @@ class PinballActivity {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPinballActivity(t, i) {
-        return (i || new PinballActivity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PinballActivity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -115,7 +116,9 @@ class PinballActivity {
     }
     mainattrshowlistArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetAttrshowlistAt(t) {
         return this.attrshowlist(t)
@@ -130,7 +133,9 @@ class PinballActivity {
     }
     attrshowlistArray() {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetBattleattrshowlistAt(t) {
         return this.battleattrshowlist(t)
@@ -145,7 +150,9 @@ class PinballActivity {
     }
     battleattrshowlistArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     forcekickballtime() {
         var t = this.J7.__offset(this.z7, 32);

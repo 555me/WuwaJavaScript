@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckDungeonHasSaveConfig = void 0;
 class FbCheckDungeonHasSaveConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.MMh = !1, this.EMh = 0, this.Tc1 = !1, this.bc1 = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.MMh = !1, this.EMh = 0, this.Tc1 = !1, this
+            .bc1 = !1
     }
     static Create(t) {
         if (t) return new FbCheckDungeonHasSaveConfig(t)

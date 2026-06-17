@@ -14,7 +14,8 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RoleDevDefine_1 = require("./RoleDevDefine");
 class RoleDevUtils {
     static GetRoleDevDataTypeByRoleId(e) {
-        return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e) ? 0 : 0 === this.GetRoleTypeTagByRoleId(e) ? 2 : 1
+        return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e) ? 0 : 0 === this.GetRoleTypeTagByRoleId(e) ?
+            2 : 1
     }
     static GetCultivateProject(e) {
         e = this.GetCultivateProjectId(e);
@@ -34,8 +35,10 @@ class RoleDevUtils {
             e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevProsListConfig(e);
             if (e) {
                 var t = e.GachaId,
-                    t = (t && ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(t) && r.push(t), e.SpecialGachaId);
-                for (const a of t) ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(a.GachaId) && r.push(a.GachaId)
+                    t = (t && ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(t) && r.push(t), e
+                        .SpecialGachaId);
+                for (const a of t) ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(a.GachaId) && r
+                    .push(a.GachaId)
             }
         }
         return r
@@ -53,7 +56,8 @@ class RoleDevUtils {
         return !!e && e.some(e => e.Id === r)
     }
     static GetRoleTypeTagByRoleId(r) {
-        if ((ConfigManager_1.ConfigManager.RoleDevConfig?.GetAllRoleDevProsListConfig()).some(e => e.Id === r)) {
+        if ((ConfigManager_1.ConfigManager.RoleDevConfig?.GetAllRoleDevProsListConfig())
+            .some(e => e.Id === r)) {
             var e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevProsListConfig(r);
             if (e) {
                 var t = RoleDevUtils.IsProspectTimeValid(e.Id),
@@ -63,7 +67,8 @@ class RoleDevUtils {
                 if (3 === e.TypeId) return t ? 1 : 3;
                 if (4 === e.TypeId) return this.GetRoleRerunType(r);
                 if (5 === e.TypeId) return a ? 2 : 3;
-                6 === e.TypeId && Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "武器类型调用GetRoleTypeTagByRoleId方法", ["roleId", r]), e.TypeId
+                6 === e.TypeId && Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88,
+                    "武器类型调用GetRoleTypeTagByRoleId方法", ["roleId", r]), e.TypeId
             }
         }
         return 3
@@ -85,13 +90,15 @@ class RoleDevUtils {
     }
     static GroupMaterialsByType(e) {
         var r = new Map;
-        for (const o of e) r.has(o.ItemId) ? r.get(o.ItemId).RequiredCount += o.RequiredCount : r.set(o.ItemId, {
-            ...o
-        });
+        for (const o of e) r.has(o.ItemId) ? r.get(o.ItemId)
+            .RequiredCount += o.RequiredCount : r.set(o.ItemId, {
+                ...o
+            });
         var t = [];
         for (const i of Array.from(r.values())) {
             var a = i.ItemId;
-            const n = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(a)?.ItemType;
+            const n = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(a)
+                ?.ItemType;
             n && ((a = t.find(e => e.Type === n)) ? a.Materials.push(i) : t.push({
                 Type: n,
                 Materials: [i]
@@ -100,7 +107,8 @@ class RoleDevUtils {
         return t.sort((e, r) => e.Type - r.Type)
     }
     static GetFirstOpenDungeonIdByItemGroupId(e) {
-        return 0 !== e && (e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(e)) ? this.GetFirstOpenDungeonId(e.JumpGroup) : void 0
+        return 0 !== e && (e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetItemJumpGroupConfig(e)) ? this
+            .GetFirstOpenDungeonId(e.JumpGroup) : void 0
     }
     static GetFirstOpenDungeonId(e) {
         var r = ModelManager_1.ModelManager.AdventureGuideModel?.GetAllDetectSilentAreas();
@@ -117,23 +125,32 @@ class RoleDevUtils {
     }
     static CheckAccessPathUnlocked(e) {
         var r = ConfigManager_1.ConfigManager.SkipInterfaceConfig?.GetAccessPathConfig(e);
-        return r && 2 === r.SkipName ? RoleDevUtils.CheckDungeonAccessUnlocked(r) : ModelManager_1.ModelManager.MapModel?.CheckTeleportUnlocked(e) ?? !1
+        return r && 2 === r.SkipName ? RoleDevUtils.CheckDungeonAccessUnlocked(r) : ModelManager_1.ModelManager
+            .MapModel?.CheckTeleportUnlocked(e) ?? !1
     }
     static CheckDungeonAccessUnlocked(e) {
         var r = parseInt(e.Val1);
         let t = !1;
-        for (const a of ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(r).InstanceDungeonList)
+        for (const a of ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(r)
+                .InstanceDungeonList)
             if (ModelManager_1.ModelManager.InstanceDungeonEntranceModel?.CheckInstanceUnlock(a)) {
                 t = !0;
                 break
-            } r = parseInt(e.Val3), e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r), r = ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(e.MapId, e.EntityConfigId).AreaId, e = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(r), r = e ? ModelManager_1.ModelManager.AreaModel.GetAreaId(e, ExploreProgressDefine_1.AREA_LEVEL) : 0, e = ModelManager_1.ModelManager.MapModel.CheckAreasUnlocked(r);
+            } r = parseInt(e.Val3), e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r), r =
+            ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(e.MapId, e.EntityConfigId)
+            .AreaId, e = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(r), r = e ? ModelManager_1
+            .ModelManager.AreaModel.GetAreaId(e, ExploreProgressDefine_1.AREA_LEVEL) : 0, e = ModelManager_1
+            .ModelManager.MapModel.CheckAreasUnlocked(r);
         return t && e
     }
     static BuildDetailItemData(e, r, t) {
         var a = [];
-        for (const l of r.map(e => e.Type).sort((e, r) => e - r)) {
-            var o = (ConfigManager_1.ConfigManager.RoleDevConfig?.GetTypeManageConfig(l))?.TypeDescribe ?? "",
-                i = r.find(e => e.Type === l)?.Materials ?? [],
+        for (const l of r.map(e => e.Type)
+                .sort((e, r) => e - r)) {
+            var o = (ConfigManager_1.ConfigManager.RoleDevConfig?.GetTypeManageConfig(l))
+                ?.TypeDescribe ?? "",
+                i = r.find(e => e.Type === l)
+                ?.Materials ?? [],
                 i = this.Zzd(i),
                 n = this.qBm(t, l);
             a.push({
@@ -166,7 +183,8 @@ class RoleDevUtils {
     }
     static Zzd(e) {
         return e.sort((e, r) => {
-            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(r.ItemId);
+            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), r =
+                ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(r.ItemId);
             return (e?.QualityId ?? 0) - (r?.QualityId ?? 0)
         })
     }
@@ -181,7 +199,9 @@ class RoleDevUtils {
     }
     static IsProspectTimeValid(e) {
         var r, t = ModelManager_1.ModelManager.RoleDevModel;
-        return !(!t || !t.IsConfigDataInitialized || !(t = t.GetRoleDevPropsConfig(e)) || (e = TimeUtil_1.TimeUtil.GetServerTime(), r = t.ProspectBeginTime, t = t.ProspectEndTime, 0 === r) || 0 === t || e < r || 0 !== t && t < e)
+        return !(!t || !t.IsConfigDataInitialized || !(t = t.GetRoleDevPropsConfig(e)) || (e = TimeUtil_1.TimeUtil
+                .GetServerTime(), r = t.ProspectBeginTime, t = t.ProspectEndTime, 0 === r) || 0 === t || e <
+            r || 0 !== t && t < e)
     }
     static GetWeaponDefaultTabType(e, r) {
         return void 0 === ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e) || r ? 1 : 2
@@ -216,8 +236,13 @@ class RoleDevUtils {
         return 0 === this.GetRoleTypeTagByRoleId(e)
     }
     static OpenWeaponReplaceView(e, r) {
-        e = new RoleViewViewModel_1.RoleViewViewModel(e, !1), e.WeaponIncId = r, e.NeedShowOnViewPlayingStartSequence = !0, e.NeedHideOnViewPlayingCloseSequence = !0, e.FadeInCurveId = "RoleFadeInCurve", e.FadeOutCurveId = "RoleFadeOutCurve", r = new RoleStatePlayContext_1.RoleStatePlayContext, r.RoleState = 6, r.ReLoop = !0, e.RoleStatePlayContextOnShow = r, r = new RoleStatePlayContext_1.RoleStatePlayContext;
-        r.RoleState = 1, e.RoleStatePlayContextOnHide = r, ControllerHolder_1.ControllerHolder.RoleController.OpenRoleViewByViewModel("WeaponReplaceView", e)
+        e = new RoleViewViewModel_1.RoleViewViewModel(e, !1), e.WeaponIncId = r, e
+            .NeedShowOnViewPlayingStartSequence = !0, e.NeedHideOnViewPlayingCloseSequence = !0, e.FadeInCurveId =
+            "RoleFadeInCurve", e.FadeOutCurveId = "RoleFadeOutCurve", r = new RoleStatePlayContext_1
+            .RoleStatePlayContext, r.RoleState = 6, r.ReLoop = !0, e.RoleStatePlayContextOnShow = r, r =
+            new RoleStatePlayContext_1.RoleStatePlayContext;
+        r.RoleState = 1, e.RoleStatePlayContextOnHide = r, ControllerHolder_1.ControllerHolder.RoleController
+            .OpenRoleViewByViewModel("WeaponReplaceView", e)
     }
 }
 exports.RoleDevUtils = RoleDevUtils;

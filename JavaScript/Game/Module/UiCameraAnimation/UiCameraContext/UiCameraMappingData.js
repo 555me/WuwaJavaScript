@@ -13,7 +13,9 @@ class UiCameraMappingData {
     }
     GetSourceHandleName() {
         var i, t, e;
-        if (this.Lo) return t = this.Lo.BodyTargetType, i = this.Lo.DefaultUiCameraSettingsName, 0 === t || !(t = UiCameraAnimationManager_1.UiCameraAnimationManager.GetTargetBodyKey(t)) || !(e = this.Lo.BodyCameraSettingsNameMap) || (e = e.get(t), StringUtils_1.StringUtils.IsEmpty(e)) ? i : e
+        if (this.Lo) return t = this.Lo.BodyTargetType, i = this.Lo.DefaultUiCameraSettingsName, 0 === t || !(t =
+            UiCameraAnimationManager_1.UiCameraAnimationManager.GetTargetBodyKey(t)) || !(e = this.Lo
+            .BodyCameraSettingsNameMap) || (e = e.get(t), StringUtils_1.StringUtils.IsEmpty(e)) ? i : e
     }
     GetTargetBodyKey() {
         if (this.Lo) {
@@ -24,7 +26,8 @@ class UiCameraMappingData {
     }
     CanPushCameraHandle() {
         var i;
-        return !!this.Lo && "None" !== (i = this.Lo.DefaultUiCameraSettingsName) && !StringUtils_1.StringUtils.IsEmpty(i)
+        return !!this.Lo && "None" !== (i = this.Lo.DefaultUiCameraSettingsName) && !StringUtils_1.StringUtils
+            .IsEmpty(i)
     }
     GetToBlendName(i) {
         var t = this.Lo.UiCameraBlendNameMap;

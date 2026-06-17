@@ -28,7 +28,8 @@ class AiModelController extends ControllerBase_1.ControllerBase {
             for (var [, t] of e)
                 for (const i of t)
                     if (i.AiHateList.IsCurrentTargetInMaxArea) {
-                        var a = i.AiHateList.GetCurrentTarget().Id;
+                        var a = i.AiHateList.GetCurrentTarget()
+                            .Id;
                         for (const l of t) i !== l && l.AiHateList.SharedHatredTarget(a)
                     }
     }

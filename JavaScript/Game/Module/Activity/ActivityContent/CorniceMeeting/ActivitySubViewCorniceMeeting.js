@@ -14,10 +14,17 @@ class ActivitySubViewCorniceMeeting extends ActivitySubViewBase_1.ActivitySubVie
     constructor() {
         super(...arguments), this.Q6a = void 0, this.K6a = () => {
             var e;
-            this.ActivityBaseData?.IsUnLock() ? (e = ConfigManager_1.ConfigManager.ActivityCorniceMeetingConfig?.GetCorniceMeetingQuest(this.ActivityBaseData.Id)) && (3 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(e.QuestId) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ActivityCorniceMeetingQuestFinish") : UiManager_1.UiManager.OpenView("QuestView", e.QuestId)) : 0 < (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && (this.ActivityBaseData.SavePreQuestRedDot(e), UiManager_1.UiManager.OpenView("QuestView", e))
+            this.ActivityBaseData?.IsUnLock() ? (e = ConfigManager_1.ConfigManager
+                .ActivityCorniceMeetingConfig?.GetCorniceMeetingQuest(this.ActivityBaseData.Id)) && (
+                3 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(e.QuestId) ?
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                    "ActivityCorniceMeetingQuestFinish") : UiManager_1.UiManager.OpenView("QuestView", e
+                    .QuestId)) : 0 < (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && (this
+                .ActivityBaseData.SavePreQuestRedDot(e), UiManager_1.UiManager.OpenView("QuestView", e))
         }, this.eje = e => {
             var i = this.ActivityBaseData.GetUnFinishPreGuideQuestId();
-            0 < i ? (this.ActivityBaseData.SavePreQuestRedDot(i), UiManager_1.UiManager.OpenView("QuestView", i)) : UiManager_1.UiManager.OpenView("CorniceMeetingMainView")
+            0 < i ? (this.ActivityBaseData.SavePreQuestRedDot(i), UiManager_1.UiManager.OpenView(
+                "QuestView", i)) : UiManager_1.UiManager.OpenView("CorniceMeetingMainView")
         }
     }
     OnRegisterComponent() {
@@ -30,12 +37,18 @@ class ActivitySubViewCorniceMeeting extends ActivitySubViewBase_1.ActivitySubVie
         ]
     }
     async OnBeforeStartAsync() {
-        this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.Q6a.SetData(this.ActivityBaseData), this.Q6a.SetClickFunc(this.eje), await this.Q6a.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.Q6a.SetData(this
+            .ActivityBaseData), this.Q6a.SetClickFunc(this.eje), await this.Q6a.CreateThenShowByActorAsync(
+            this.GetItem(0)
+            .GetOwner())
     }
     OnBeforeShow() {
-        0 < this.ActivityBaseData.GetUnFinishPreGuideQuestId() ? this.Q6a.SetBtnText("ActivityCorniceMeetingGoToQuest") : this.Q6a.SetBtnText("PrefabTextItem_2701983798_Text");
+        0 < this.ActivityBaseData.GetUnFinishPreGuideQuestId() ? this.Q6a.SetBtnText(
+            "ActivityCorniceMeetingGoToQuest") : this.Q6a.SetBtnText("PrefabTextItem_2701983798_Text");
         var e = this.ActivityBaseData;
-        e.NeedTailQuest && (e = ConfigManager_1.ConfigManager.ActivityCorniceMeetingConfig?.GetCorniceMeetingQuest(this.ActivityBaseData.Id), RedDotController_1.RedDotController.BindRedDot("QuestViewItem", this.GetItem(2), void 0, e.QuestId))
+        e.NeedTailQuest && (e = ConfigManager_1.ConfigManager.ActivityCorniceMeetingConfig
+            ?.GetCorniceMeetingQuest(this.ActivityBaseData.Id), RedDotController_1.RedDotController
+            .BindRedDot("QuestViewItem", this.GetItem(2), void 0, e.QuestId))
     }
     OnBeforeHide() {
         RedDotController_1.RedDotController.UnBindGivenUi("QuestViewItem", this.GetItem(2))
@@ -43,7 +56,8 @@ class ActivitySubViewCorniceMeeting extends ActivitySubViewBase_1.ActivitySubVie
     OnRefreshView() {
         var e = this.ActivityBaseData,
             i = e.GetUnFinishPreGuideQuestId();
-        this.Q6a?.SetFunctionRedDotVisible(e.RedPointShowState), this.GetButton(1)?.RootUIComp.SetUIActive(e.IsUnlockTailQuest() && e.IsUnLock() && i <= 0)
+        this.Q6a?.SetFunctionRedDotVisible(e.RedPointShowState), this.GetButton(1)
+            ?.RootUIComp.SetUIActive(e.IsUnlockTailQuest() && e.IsUnLock() && i <= 0)
     }
 }
 exports.ActivitySubViewCorniceMeeting = ActivitySubViewCorniceMeeting;

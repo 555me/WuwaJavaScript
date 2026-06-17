@@ -15,13 +15,16 @@ class ShipTowerSwitchRightTeamComponent extends HotKeyComponent_1.HotKeyComponen
     oZ_() {
         var e = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle(),
             r = this.GetBindButtonTag();
-        return e.GetActiveListenerListByTag(r)?.find(e => {
-            return 1 !== e.GetSelectableComponent().GetToggleState()
-        })
+        return e.GetActiveListenerListByTag(r)
+            ?.find(e => {
+                return 1 !== e.GetSelectableComponent()
+                    .GetToggleState()
+            })
     }
     OnRefreshSelfHotKeyState(e) {
         var r = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(r) || (r = ModelManager_1.ModelManager.ShipTowerModel.IsShowLeftTeamPanel, this.SetVisibleMode(2, r))
+        StringUtils_1.StringUtils.IsEmpty(r) || (r = ModelManager_1.ModelManager.ShipTowerModel
+            .IsShowLeftTeamPanel, this.SetVisibleMode(2, r))
     }
 }
 exports.ShipTowerSwitchRightTeamComponent = ShipTowerSwitchRightTeamComponent;

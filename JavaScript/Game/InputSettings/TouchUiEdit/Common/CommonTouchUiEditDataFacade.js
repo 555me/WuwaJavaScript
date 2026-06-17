@@ -11,36 +11,45 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class CommonTouchUiEditDataFacade {
     constructor() {
-        this.hs = 0, this.NQ = new Map, this.K_C = new Map, this.wZt = void 0, this.Dcf = void 0, this.MinTouchMoveDifference = 0, this.MaxTouchMoveDifference = 0, this.MaxTouchMoveValue = 0, this.MinTouchMoveValue = 0, this.ControlScaleRate = 0, this.oJc = e => {
-            if (e.THc) {
-                this.NQ.clear(), this.K_C.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "收到改键数据更新");
-                for (const r of e.THc) {
-                    var o = r.s5n,
-                        t = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetConfigById(o),
-                        t = {
-                            StorageId: o,
-                            OffsetX: r.E8n,
-                            OffsetY: r.y8n,
-                            Scale: r.M8n,
-                            Alpha: r.S8n,
-                            HierarchyIndex: r.I8n,
-                            Editable: t.Editable,
-                            DefaultSelect: t.IsDefaultSelected,
-                            ShouldCheckOverlap: t.IsCheckOverlap
-                        };
-                    this.NQ.set(o, t), this.K_C.set(o, t)
+        this.hs = 0, this.NQ = new Map, this.K_C = new Map, this.wZt = void 0, this.Dcf = void 0, this
+            .MinTouchMoveDifference = 0, this.MaxTouchMoveDifference = 0, this.MaxTouchMoveValue = 0, this
+            .MinTouchMoveValue = 0, this.ControlScaleRate = 0, this.oJc = e => {
+                if (e.THc) {
+                    this.NQ.clear(), this.K_C.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95,
+                        "收到改键数据更新");
+                    for (const r of e.THc) {
+                        var o = r.s5n,
+                            t = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetConfigById(o),
+                            t = {
+                                StorageId: o,
+                                OffsetX: r.E8n,
+                                OffsetY: r.y8n,
+                                Scale: r.M8n,
+                                Alpha: r.S8n,
+                                HierarchyIndex: r.I8n,
+                                Editable: t.Editable,
+                                DefaultSelect: t.IsDefaultSelected,
+                                ShouldCheckOverlap: t.IsCheckOverlap
+                            };
+                        this.NQ.set(o, t), this.K_C.set(o, t)
+                    }
                 }
             }
-        }
     }
     Init() {
-        this.MinTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MinTouchMoveDifference"), this.MaxTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTouchMoveDifference"), this.MaxTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MaxTouchMoveValue"), this.MinTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MinTouchMoveValue"), this.ControlScaleRate = CommonParamById_1.configCommonParamById.GetFloatConfig("ControlScaleRate"), Net_1.Net.Register(24830, this.oJc)
+        this.MinTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig(
+            "MinTouchMoveDifference"), this.MaxTouchMoveDifference = CommonParamById_1.configCommonParamById
+            .GetIntConfig("MaxTouchMoveDifference"), this.MaxTouchMoveValue = CommonParamById_1
+            .configCommonParamById.GetFloatConfig("MaxTouchMoveValue"), this.MinTouchMoveValue = CommonParamById_1
+            .configCommonParamById.GetFloatConfig("MinTouchMoveValue"), this.ControlScaleRate = CommonParamById_1
+            .configCommonParamById.GetFloatConfig("ControlScaleRate"), Net_1.Net.Register(24830, this.oJc)
     }
     Clear() {
         this.NQ.clear(), this.K_C.clear(), this.wZt = void 0, Net_1.Net.UnRegister(24830)
     }
     SetGroup(e) {
-        this.hs = e, this.wZt = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetConfigListByEditGroup(this.hs), this.Dcf = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetGroupConfigById(this.hs)
+        this.hs = e, this.wZt = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetConfigListByEditGroup(this
+            .hs), this.Dcf = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetGroupConfigById(this.hs)
     }
     GetGroupConfig() {
         return this.Dcf
@@ -97,7 +106,10 @@ class CommonTouchUiEditDataFacade {
                 for (const o of t) this.K_C.set(o.StorageId, {
                     ...o
                 });
-                ModelManager_1.ModelManager.BattleUiModel?.PureModeData?.IsOpen ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveButtonPureMode") : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveButton")
+                ModelManager_1.ModelManager.BattleUiModel?.PureModeData?.IsOpen ? ControllerHolder_1
+                    .ControllerHolder.GenericPromptController.ShowPromptByCode("SaveButtonPureMode") :
+                    ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(
+                        "SaveButton")
             }
         })
     }

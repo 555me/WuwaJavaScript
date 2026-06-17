@@ -19,25 +19,31 @@ const UE = require("ue"),
     MAX_STAR_NUM = 3;
 class BabelTowerSvBuffItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.e_c = void 0, this.yq = 0, this.Dnv = !1, this.eav = void 0, this.OnBuffClick = void 0, this.OnDeTermToggle = void 0, this.OnDesRightRefresh = void 0, this.OnQuickSelectClick = void 0, this.OnClearClick = void 0, this.OnConfirmClick = void 0, this.OnRefreshStarNum = void 0, this.O50 = () => {
-            var e = new MutexGroupItem;
-            return e.SetParentItem(this), e.OnBuffClick = this.o_c, e
-        }, this.o_c = (e, t) => {
-            var i;
-            e <= 0 || (i = this.GetSelectInfoByDeTerm(e)) && 1 !== i.State && (i = this.FindMutexGroupItemByDeTermId(e)) && i.HandleToggle(e, t)
-        }, this.F50 = () => {
-            var e = this.yq;
-            e <= 0 || (e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e)) && (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = e.InstId, e = {
-                InstanceId: e.InstId,
-                InfoType: void 0
-            }, UiManager_1.UiManager.OpenView("InstanceDungeonMonsterPreView", e))
-        }, this.I50 = () => {
-            this.OnQuickSelectClick?.()
-        }, this.Frv = () => {
-            this.OnClearClick?.()
-        }, this.L3e = e => {
-            this.OnConfirmClick?.()
-        }
+        super(...arguments), this.e_c = void 0, this.yq = 0, this.Dnv = !1, this.eav = void 0, this
+            .OnBuffClick = void 0, this.OnDeTermToggle = void 0, this.OnDesRightRefresh = void 0, this
+            .OnQuickSelectClick = void 0, this.OnClearClick = void 0, this.OnConfirmClick = void 0, this
+            .OnRefreshStarNum = void 0, this.O50 = () => {
+                var e = new MutexGroupItem;
+                return e.SetParentItem(this), e.OnBuffClick = this.o_c, e
+            }, this.o_c = (e, t) => {
+                var i;
+                e <= 0 || (i = this.GetSelectInfoByDeTerm(e)) && 1 !== i.State && (i = this
+                    .FindMutexGroupItemByDeTermId(e)) && i.HandleToggle(e, t)
+            }, this.F50 = () => {
+                var e = this.yq;
+                e <= 0 || (e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e)) && (
+                    ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = e.InstId,
+                    e = {
+                        InstanceId: e.InstId,
+                        InfoType: void 0
+                    }, UiManager_1.UiManager.OpenView("InstanceDungeonMonsterPreView", e))
+            }, this.I50 = () => {
+                this.OnQuickSelectClick?.()
+            }, this.Frv = () => {
+                this.OnClearClick?.()
+            }, this.L3e = e => {
+                this.OnConfirmClick?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -61,26 +67,38 @@ class BabelTowerSvBuffItem extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync();
         var e, t = this.GetScrollViewWithScrollbar(3);
-        t && (e = this.GetItem(4)) && (e = e.GetOwner()) && (this.e_c = new GenericScrollViewNew_1.GenericScrollViewNew(t, this.O50, e), this.eav = new ButtonItem_1.ButtonItem, await this.eav.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.eav.SetLocalTextNew("BabelQuickSelect_Confirm"), this.eav.SetFunction(this.L3e))
+        t && (e = this.GetItem(4)) && (e = e.GetOwner()) && (this.e_c = new GenericScrollViewNew_1
+            .GenericScrollViewNew(t, this.O50, e), this.eav = new ButtonItem_1.ButtonItem, await this.eav
+            .CreateThenShowByActorAsync(this.GetItem(8)
+                .GetOwner()), this.eav.SetLocalTextNew("BabelQuickSelect_Confirm"), this.eav.SetFunction(
+                this.L3e))
     }
     SetLevelId(e) {
         this.yq = e;
         e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e);
-        this.GetButton(6)?.RootUIComp.SetUIActive(e.IsDifficult), this.GetItem(2)?.SetUIActive(!e.IsDifficult), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e?.NameText ?? ""), this.RefreshBuffList(), this.RefreshStarNum()
+        this.GetButton(6)
+            ?.RootUIComp.SetUIActive(e.IsDifficult), this.GetItem(2)
+            ?.SetUIActive(!e.IsDifficult), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e?.NameText ??
+                ""), this.RefreshBuffList(), this.RefreshStarNum()
     }
     RefreshBuffList(e) {
         e = e ?? this.V50();
         this.e_c?.RefreshByData(e)
     }
     SetActionButtonsVisible(e, t) {
-        this.GetButton(5)?.RootUIComp.SetUIActive(e), void 0 !== t && this.GetButton(6)?.RootUIComp.SetUIActive(t)
+        this.GetButton(5)
+            ?.RootUIComp.SetUIActive(e), void 0 !== t && this.GetButton(6)
+            ?.RootUIComp.SetUIActive(t)
     }
     SetQuickSelectPanelVisible(e) {
-        this.Dnv = e, this.GetText(7)?.SetUIActive(e), this.eav?.SetUiActive(e)
+        this.Dnv = e, this.GetText(7)
+            ?.SetUIActive(e), this.eav?.SetUiActive(e)
     }
     SetQuickSelectComponentsOpacity(e) {
         e = this.IsQuickSelectMode() && !(0 <= e) ? .5 : 1;
-        this.GetScrollViewWithScrollbar(3)?.RootUIComp.SetUIItemAlpha(e), this.GetItem(10)?.SetUIItemAlpha(e)
+        this.GetScrollViewWithScrollbar(3)
+            ?.RootUIComp.SetUIItemAlpha(e), this.GetItem(10)
+            ?.SetUIItemAlpha(e)
     }
     IsQuickSelectMode() {
         return this.Dnv
@@ -102,7 +120,8 @@ class BabelTowerSvBuffItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshStarNum() {
         var e = ModelManager_1.ModelManager.BabelTowerModel.GetCurrentDeTermStar(),
-            t = ModelManager_1.ModelManager.BabelTowerModel.GetSelectedDeTermList().length;
+            t = ModelManager_1.ModelManager.BabelTowerModel.GetSelectedDeTermList()
+            .length;
         this.H50(t), this.y50(e), this.OnRefreshStarNum?.(e)
     }
     H50(e) {
@@ -111,7 +130,9 @@ class BabelTowerSvBuffItem extends UiPanelBase_1.UiPanelBase {
     }
     y50(e) {
         var t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq);
-        t && (t = ModelManager_1.ModelManager.BabelTowerModel.CalculateDifficultyConfigByStarNum(t.ActivityId, e)) && (e = UE.Color.FromHex(t.TextBgColor), this.GetSprite(0)?.SetColor(e))
+        t && (t = ModelManager_1.ModelManager.BabelTowerModel.CalculateDifficultyConfigByStarNum(t.ActivityId,
+            e)) && (e = UE.Color.FromHex(t.TextBgColor), this.GetSprite(0)
+            ?.SetColor(e))
     }
     V50() {
         var e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq);
@@ -138,7 +159,8 @@ class BabelTowerSvBuffItem extends UiPanelBase_1.UiPanelBase {
             let e = 0;
             for (const h of o)
                 if (0 !== h)
-                    if (2 === ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(h)?.State) {
+                    if (2 === ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(h)
+                        ?.State) {
                         e = h;
                         break
                     } t.push({
@@ -153,7 +175,8 @@ class BabelTowerSvBuffItem extends UiPanelBase_1.UiPanelBase {
     nev(e) {
         var i = [];
         for (const t of e) {
-            var r = [...ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermByGroupId(t)].sort((e, t) => e.Star - t.Star);
+            var r = [...ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermByGroupId(t)].sort((e,
+                t) => e.Star - t.Star);
             for (let t = 1; t <= MAX_STAR_NUM; t++) {
                 var s = r.find(e => e.Star === t);
                 i.push(s ? s.Id : 0)
@@ -166,7 +189,8 @@ class BabelTowerSvBuffItem extends UiPanelBase_1.UiPanelBase {
     }
     ClearAllSelect() {
         var e, t;
-        for ([e, t] of ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo) 0 !== e && 2 === t.State && (t.State = 0);
+        for ([e, t] of ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo) 0 !== e && 2 === t.State &&
+            (t.State = 0);
         this.RefreshBuffList(), this.RefreshStarNum()
     }
     ApplyQuickSelectDeTerms(e) {
@@ -174,10 +198,11 @@ class BabelTowerSvBuffItem extends UiPanelBase_1.UiPanelBase {
         for ([t, i] of r) 0 !== t && 2 === i.State && (i.State = 0);
         for (const o of e) {
             var s = r.get(o);
-            s ? 3 !== s.State && (s.State = 2) : ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(o) && (s = {
-                State: 2,
-                SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
-            }, r.set(o, s))
+            s ? 3 !== s.State && (s.State = 2) : ConfigManager_1.ConfigManager.BabelTowerConfig
+                .GetBabelTowerDeTerm(o) && (s = {
+                    State: 2,
+                    SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
+                }, r.set(o, s))
         }
         this.RefreshBuffList(), this.RefreshStarNum()
     }
@@ -185,12 +210,13 @@ class BabelTowerSvBuffItem extends UiPanelBase_1.UiPanelBase {
 exports.BabelTowerSvBuffItem = BabelTowerSvBuffItem;
 class MutexGroupItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnBuffClick = void 0, this.OVc = void 0, this.Aoc = !1, this.Poc = 0, this.R70 = !1, this.sit = void 0, this.gDo = () => {
-            var e = new BuffItem;
-            return e.SetParentItem(this), e.OnClickCallBack = this.o_c, e
-        }, this.o_c = (e, t) => {
-            this.HandleToggle(e, t)
-        }
+        super(...arguments), this.OnBuffClick = void 0, this.OVc = void 0, this.Aoc = !1, this.Poc = 0, this
+            .R70 = !1, this.sit = void 0, this.gDo = () => {
+                var e = new BuffItem;
+                return e.SetParentItem(this), e.OnClickCallBack = this.o_c, e
+            }, this.o_c = (e, t) => {
+                this.HandleToggle(e, t)
+            }
     }
     SetParentItem(e) {
         this.sit = e
@@ -219,7 +245,11 @@ class MutexGroupItem extends GridProxyAbstract_1.GridProxyAbstract {
             for (const i of e) i.SuppressToggleCallback(!0);
             for (const r of e) {
                 var t = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(r.BuffId);
-                1 === t?.State ? (r.SetToggleState(2), r.SetCanClickCallBack(() => !0)) : (2 === t?.State || 3 === t?.State ? r.SetToggleState(1) : r.SetToggleState(0), r.SetCanClickCallBack(() => !this.Aoc || (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BabelTowerNecessaryDeTerm"), !1)))
+                1 === t?.State ? (r.SetToggleState(2), r.SetCanClickCallBack(() => !0)) : (2 === t
+                    ?.State || 3 === t?.State ? r.SetToggleState(1) : r.SetToggleState(0), r
+                    .SetCanClickCallBack(() => !this.Aoc || (ControllerHolder_1.ControllerHolder
+                        .ScrollingTipsController.ShowTipsByTextId("BabelTowerNecessaryDeTerm"),
+                        !1)))
             }
             for (const s of e) s.SuppressToggleCallback(!1);
             this.Poc = o.CurrentDeTermId ?? 0, this.xMc()
@@ -228,21 +258,23 @@ class MutexGroupItem extends GridProxyAbstract_1.GridProxyAbstract {
     HandleToggle(e, t) {
         var i, r;
         this.Aoc || this.R70 || (this.R70 = !0, i = this.Poc, 0 !== e ? (r = {
-            State: 0,
-            SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
-        }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(i, r), r = {
-            State: 2,
-            SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
-        }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(e, r)) : (r = {
-            State: 0,
-            SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
-        }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(i, r)), this.Poc = e, this.R70 = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BabelTowerRefreshLevelInfo))
+                State: 0,
+                SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
+            }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(i, r), r = {
+                State: 2,
+                SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
+            }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(e, r)) : (r = {
+                State: 0,
+                SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
+            }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(i, r)), this.Poc = e, this
+            .R70 = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BabelTowerRefreshLevelInfo))
     }
     xMc() {
         var e = this.OVc?.GetLayoutItemList();
         if (e)
             for (const i of e) {
-                var t = 0 === ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(i.BuffId)?.State;
+                var t = 0 === ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(i.BuffId)
+                    ?.State;
                 i.UseChangeColor(t && 0 !== this.Poc)
             }
     }
@@ -255,16 +287,18 @@ class MutexGroupItem extends GridProxyAbstract_1.GridProxyAbstract {
 }
 class BuffItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.BuffId = 0, this.OnClickCallBack = void 0, this.xoc = void 0, this.sit = void 0, this.j50 = void 0, this.Yai = e => {
-            this.IsSuppressToggleCallback || (1 === e ? this.OnClickCallBack?.(this.BuffId, this.j50?.GetBuffToggle()) : this.OnClickCallBack?.(0, void 0))
-        }, this.yMa = () => {
-            var e = {
-                IsDeTerm: !0,
-                ConfigId: this.BuffId,
-                ShowWays: !0
-            };
-            UiManager_1.UiManager.OpenView("BabelTowerItemInfoView", e)
-        }, this.IsSuppressToggleCallback = !1
+        super(...arguments), this.BuffId = 0, this.OnClickCallBack = void 0, this.xoc = void 0, this.sit =
+            void 0, this.j50 = void 0, this.Yai = e => {
+                this.IsSuppressToggleCallback || (1 === e ? this.OnClickCallBack?.(this.BuffId, this.j50
+                    ?.GetBuffToggle()) : this.OnClickCallBack?.(0, void 0))
+            }, this.yMa = () => {
+                var e = {
+                    IsDeTerm: !0,
+                    ConfigId: this.BuffId,
+                    ShowWays: !0
+                };
+                UiManager_1.UiManager.OpenView("BabelTowerItemInfoView", e)
+            }, this.IsSuppressToggleCallback = !1
     }
     SetParentItem(e) {
         this.sit = e
@@ -286,21 +320,27 @@ class BuffItem extends GridProxyAbstract_1.GridProxyAbstract {
         e && (e.CanExecuteChange.Bind(() => {
             var e;
             return this.sit?.IsQuickSelectMode() ? (e = {
-                IsDeTerm: !0,
-                ConfigId: this.BuffId,
-                ShowWays: !1
-            }, UiManager_1.UiManager.OpenView("BabelTowerItemInfoView", e), !1) : !this.xoc || this.xoc()
+                    IsDeTerm: !0,
+                    ConfigId: this.BuffId,
+                    ShowWays: !1
+                }, UiManager_1.UiManager.OpenView("BabelTowerItemInfoView", e), !1) : !this.xoc ||
+                this.xoc()
         }), e.OnUndeterminedClicked.Add(this.yMa), e.OnStateChange.Add(this.Yai))
     }
     Refresh(e, t, i) {
-        this.BuffId = e, this.RootItem?.SetUIActive(!0), i % 3 == 2 && this.GetTexture(1)?.SetUIActive(!1), e <= 0 ? (this.j50?.SetLockActive(!0), this.j50?.SetToggleVisible(!1)) : (i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(e), this.j50?.SetTextureByPath(i.Texture), i = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(e), this.j50?.SetLockActive(1 === i?.State))
+        this.BuffId = e, this.RootItem?.SetUIActive(!0), i % 3 == 2 && this.GetTexture(1)
+            ?.SetUIActive(!1), e <= 0 ? (this.j50?.SetLockActive(!0), this.j50?.SetToggleVisible(!1)) : (i =
+                ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(e), this.j50
+                ?.SetTextureByPath(i.Texture), i = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo
+                .get(e), this.j50?.SetLockActive(1 === i?.State))
     }
     SetCanClickCallBack(e) {
         this.xoc = e
     }
     SetToggleState(e) {
         var t, i = this.j50?.GetBuffToggle();
-        i && (t = this.IsSuppressToggleCallback, this.IsSuppressToggleCallback = !0, i.SetToggleStateForce(e), this.IsSuppressToggleCallback = t)
+        i && (t = this.IsSuppressToggleCallback, this.IsSuppressToggleCallback = !0, i.SetToggleStateForce(e),
+            this.IsSuppressToggleCallback = t)
     }
     SuppressToggleCallback(e) {
         this.IsSuppressToggleCallback = e
@@ -326,7 +366,9 @@ class ComBuffSubComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.K50 = new UiImageSettingModule_1.UiImageSettingModule, this.GetItem(4)?.SetUIActive(!1)
+        await super.OnBeforeStartAsync(), this.K50 = new UiImageSettingModule_1.UiImageSettingModule, this
+            .GetItem(4)
+            ?.SetUIActive(!1)
     }
     OnStart() {
         this.SetUiActive(!0)
@@ -335,20 +377,27 @@ class ComBuffSubComponent extends UiPanelBase_1.UiPanelBase {
         return this.GetExtendToggle(2)
     }
     SetActive(e) {
-        this.SetUiActive(e), this.GetExtendToggle(2)?.RootUIComp.SetUIActive(e)
+        this.SetUiActive(e), this.GetExtendToggle(2)
+            ?.RootUIComp.SetUIActive(e)
     }
     SetToggleVisible(e) {
-        this.GetExtendToggle(2)?.RootUIComp.SetUIActive(e)
+        this.GetExtendToggle(2)
+            ?.RootUIComp.SetUIActive(e)
     }
     SetTextureByPath(e) {
         var t = this.GetTexture(0);
         t && this.K50?.SetTextureByPathAsync(e, t, void 0, this.MemoryTag)
     }
     UseChangeColor(e) {
-        this.GetSprite(1)?.SetChangeColor(e, this.GetSprite(1).changeColor), this.GetTexture(0)?.SetChangeColor(e, this.GetTexture(0).changeColor)
+        this.GetSprite(1)
+            ?.SetChangeColor(e, this.GetSprite(1)
+                .changeColor), this.GetTexture(0)
+            ?.SetChangeColor(e, this.GetTexture(0)
+                .changeColor)
     }
     SetLockActive(e) {
-        this.GetItem(5)?.SetUIActive(e)
+        this.GetItem(5)
+            ?.SetUIActive(e)
     }
 }
 //# sourceMappingURL=BabelTowerSvBuffItem.js.map

@@ -12,14 +12,16 @@ class CostMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItem
             var m = {
                 Type: 4
             };
-            if (t.OnlyTextFlag) m.Type = 4, m.Data = t, m.ItemConfigId = r, m.StarLevel = i.QualityId, m.BottomText = t.Count.toString();
+            if (t.OnlyTextFlag) m.Type = 4, m.Data = t, m.ItemConfigId = r, m.StarLevel = i.QualityId, m
+                .BottomText = t.Count.toString();
             else {
                 var d = t.SelectedCount,
                     s = t.Count;
                 let e = "Text_ItemEnoughText_Text";
                 d < s && (e = "Text_ItemNotEnoughText_Text");
                 d = [d, s];
-                m.Data = t, m.ItemConfigId = r, m.StarLevel = i.QualityId, m.BottomTextId = e, m.BottomTextParameter = d
+                m.Data = t, m.ItemConfigId = r, m.StarLevel = i.QualityId, m.BottomTextId = e, m
+                    .BottomTextParameter = d
             }
             m.IsOmitBottomText = !1, this.Apply(m)
         }

@@ -17,11 +17,17 @@ class CardElementItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RefreshElement(e) {
         var t, r;
-        0 === e ? this.SetActive(!1) : (this.SetActive(!0), (t = this.GetTexture(1)) && (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleElementConfig(e)) && (r = UE.Color.FromHex(e.TabElementColor), this.GetSprite(0).SetColor(r), this.SetTextureByPath(e.CardElementIcon, t)))
+        0 === e ? this.SetActive(!1) : (this.SetActive(!0), (t = this.GetTexture(1)) && (e = ConfigManager_1
+            .ConfigManager.PhantomArenaConfig.GetPhantomBattleElementConfig(e)) && (r = UE.Color
+            .FromHex(e.TabElementColor), this.GetSprite(0)
+            .SetColor(r), this.SetTextureByPath(e.CardElementIcon, t)))
     }
     RefreshElementTabIcon(e) {
         var t, r;
-        0 === e ? this.SetActive(!1) : (this.SetActive(!0), (t = this.GetTexture(1)) && (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleElementConfig(e)) && (r = UE.Color.FromHex(e.TabElementColor), this.GetSprite(0).SetColor(r), this.SetTextureByPath(e.TabIcon, t)))
+        0 === e ? this.SetActive(!1) : (this.SetActive(!0), (t = this.GetTexture(1)) && (e = ConfigManager_1
+            .ConfigManager.PhantomArenaConfig.GetPhantomBattleElementConfig(e)) && (r = UE.Color
+            .FromHex(e.TabElementColor), this.GetSprite(0)
+            .SetColor(r), this.SetTextureByPath(e.TabIcon, t)))
     }
 }
 exports.CardElementItem = CardElementItem;

@@ -10,7 +10,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class HonamiStoryItemTipsAttrChange extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.R0m = void 0, this.w0m = new Map, this.OWe = () => new HonamiStoryAttrItem_1.HonamiStoryAttrItem
+        super(...arguments), this.R0m = void 0, this.w0m = new Map, this.OWe = () => new HonamiStoryAttrItem_1
+            .HonamiStoryAttrItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,7 +23,8 @@ class HonamiStoryItemTipsAttrChange extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.OWe, this.GetItem(1).GetOwner())
+        this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.OWe, this.GetItem(1)
+            .GetOwner())
     }
     CombineDataList(e, t) {
         var i, a, r, e = e.GetMainPropList(),
@@ -37,13 +39,15 @@ class HonamiStoryItemTipsAttrChange extends UiPanelBase_1.UiPanelBase {
             NewValue: 0,
             IsPercent: o.ShowPercent
         }, this.w0m.set(o.PropId, i));
-        for (const u of t)(o = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryProp(u)) && (a = o.StandardProperty, void 0 !== (r = this.w0m.get(o.PropId)) ? r.NewValue = a : (r = {
-            Name: ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexName(o.PropId),
-            IconPath: ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexIcon(o.PropId),
-            OldValue: 0,
-            NewValue: a,
-            IsPercent: o.ShowPercent
-        }, this.w0m.set(u, r)));
+        for (const u of t)(o = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryProp(u)) && (a = o
+            .StandardProperty, void 0 !== (r = this.w0m.get(o.PropId)) ? r.NewValue = a : (r = {
+                Name: ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexName(o.PropId),
+                IconPath: ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexIcon(o
+                    .PropId),
+                OldValue: 0,
+                NewValue: a,
+                IsPercent: o.ShowPercent
+            }, this.w0m.set(u, r)));
         return this.w0m.forEach((e, t) => {
             n.push(e)
         }), n
@@ -59,7 +63,8 @@ class HonamiStoryItemTipsAttrChange extends UiPanelBase_1.UiPanelBase {
     }
     SetAutoLocation(e) {
         var t = LguiUtil_1.LguiUtil.GetAdaptiveTipsPosition(e, this.RootItem),
-            i = this.GetItem(4).Width;
+            i = this.GetItem(4)
+            .Width;
         t.X = t.X + i, t.Z = t.Z + e.Height / 2, this.RootItem.SetUIWorldLocation(t.ToUeVectorOld())
     }
 }

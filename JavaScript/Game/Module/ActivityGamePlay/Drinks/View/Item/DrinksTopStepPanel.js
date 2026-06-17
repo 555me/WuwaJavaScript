@@ -10,7 +10,8 @@ const UE = require("ue"),
     DrinksTopStepItem_1 = require("./DrinksTopStepItem");
 class DrinksTopStepPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.CurStep = 0, this.StepItemList = [], this.StepItem1 = void 0, this.StepItem2 = void 0, this.StepItem3 = void 0, this.StepItem4 = void 0, this.StepItem5 = void 0
+        super(...arguments), this.CurStep = 0, this.StepItemList = [], this.StepItem1 = void 0, this.StepItem2 =
+            void 0, this.StepItem3 = void 0, this.StepItem4 = void 0, this.StepItem5 = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,7 +25,17 @@ class DrinksTopStepPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.StepItem1 = new DrinksTopStepItem_1.DrinksTopStepItem(0), this.StepItemList.push(this.StepItem1), t.push(this.StepItem1.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.StepItem2 = new DrinksTopStepItem_1.DrinksTopStepItem(1), this.StepItemList.push(this.StepItem2), t.push(this.StepItem2.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.StepItem3 = new DrinksTopStepItem_1.DrinksTopStepItem(2), this.StepItemList.push(this.StepItem3), t.push(this.StepItem3.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), this.StepItem4 = new DrinksTopStepItem_1.DrinksTopStepItem(3), this.StepItemList.push(this.StepItem4), t.push(this.StepItem4.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.StepItem5 = new DrinksTopStepItem_1.DrinksTopStepItem(4), this.StepItemList.push(this.StepItem5), t.push(this.StepItem5.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(t)
+        this.StepItem1 = new DrinksTopStepItem_1.DrinksTopStepItem(0), this.StepItemList.push(this.StepItem1), t
+            .push(this.StepItem1.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())), this.StepItem2 = new DrinksTopStepItem_1.DrinksTopStepItem(1), this.StepItemList
+            .push(this.StepItem2), t.push(this.StepItem2.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())), this.StepItem3 = new DrinksTopStepItem_1.DrinksTopStepItem(2), this.StepItemList
+            .push(this.StepItem3), t.push(this.StepItem3.CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner())), this.StepItem4 = new DrinksTopStepItem_1.DrinksTopStepItem(3), this.StepItemList
+            .push(this.StepItem4), t.push(this.StepItem4.CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner())), this.StepItem5 = new DrinksTopStepItem_1.DrinksTopStepItem(4), this.StepItemList
+            .push(this.StepItem5), t.push(this.StepItem5.CreateThenShowByActorAsync(this.GetItem(5)
+                .GetOwner())), await Promise.all(t)
     }
     UpdateStep() {
         var t = ModelManager_1.ModelManager.DrinksModel.GetCurStep();

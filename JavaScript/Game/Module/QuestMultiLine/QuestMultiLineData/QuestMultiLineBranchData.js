@@ -6,7 +6,8 @@ const QuestMultiLineConfig_1 = require("../QuestMultiLineConfig"),
     QuestMultiLineComponentData_1 = require("./QuestMultiLineComponentData");
 class QuestMultiLineBranchData {
     constructor(t) {
-        this.Cbp = 0, this.Lo = void 0, this.pbp = [], this.Lo = QuestMultiLineConfig_1.QuestMultiLineConfig.GetQuestBranchConfig(t);
+        this.Cbp = 0, this.Lo = void 0, this.pbp = [], this.Lo = QuestMultiLineConfig_1.QuestMultiLineConfig
+            .GetQuestBranchConfig(t);
         for (const i of this.Lo.Component) {
             var e = new QuestMultiLineComponentData_1.QuestMultiLineComponentData(i);
             this.pbp.push(e)

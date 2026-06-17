@@ -15,10 +15,12 @@ class AdjustFixedCamera {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsAdjustFixedCamera(t, i) {
-        return (i || new AdjustFixedCamera).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AdjustFixedCamera)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAdjustFixedCamera(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AdjustFixedCamera).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AdjustFixedCamera)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -34,7 +36,8 @@ class AdjustFixedCamera {
     }
     fadeInCurve(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new base_curve_js_1.BaseCurve).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new base_curve_js_1.BaseCurve)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     fadeOutTime() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -42,7 +45,8 @@ class AdjustFixedCamera {
     }
     fadeOutCurve(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (t || new base_curve_js_1.BaseCurve).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new base_curve_js_1.BaseCurve)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     armLength() {
         var t = this.bb.__offset(this.bb_pos, 16);
@@ -58,11 +62,13 @@ class AdjustFixedCamera {
     }
     offset(t) {
         var i = this.bb.__offset(this.bb_pos, 22);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     armOffset(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     fov() {
         var t = this.bb.__offset(this.bb_pos, 26);
@@ -82,19 +88,23 @@ class AdjustFixedCamera {
     }
     centerPos(t) {
         var i = this.bb.__offset(this.bb_pos, 34);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     centerRot(t) {
         var i = this.bb.__offset(this.bb_pos, 36);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     blendIn(t) {
         var i = this.bb.__offset(this.bb_pos, 38);
-        return i ? (t || new blend_function_js_1.BlendFunction).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new blend_function_js_1.BlendFunction)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     blendOut(t) {
         var i = this.bb.__offset(this.bb_pos, 40);
-        return i ? (t || new blend_function_js_1.BlendFunction).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new blend_function_js_1.BlendFunction)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startAdjustFixedCamera(t) {
         t.startObject(19)

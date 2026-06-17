@@ -8,10 +8,12 @@ class SpecialEnergyBarChiXia extends SpecialEnergyBarPointGraduate_1.SpecialEner
     constructor() {
         super(...arguments), this.lne = (t, e) => {
             if (e) {
-                var e = this.AttributeComponent.GetCurrentValue(this.Config.AttributeId) - GRADUATE_ENERGY_NUM,
+                var e = this.AttributeComponent.GetCurrentValue(this.Config.AttributeId) -
+                    GRADUATE_ENERGY_NUM,
                     s = this.AttributeComponent.GetCurrentValue(this.Config.MaxAttributeId);
                 let t = 0 < s ? e / s : 0;
-                0 <= t ? (this.SetGraduateItemOffset(0, t), this.GraduateItemList[0].SetUIActive(!0)) : this.GraduateItemList[0].SetUIActive(!1)
+                0 <= t ? (this.SetGraduateItemOffset(0, t), this.GraduateItemList[0].SetUIActive(!0)) : this
+                    .GraduateItemList[0].SetUIActive(!1)
             } else this.GraduateItemList[0].SetUIActive(!1)
         }
     }
@@ -29,7 +31,8 @@ class SpecialEnergyBarChiXia extends SpecialEnergyBarPointGraduate_1.SpecialEner
     }
     RefreshBarPercent(t = !1) {
         var e = this.PercentMachine.GetCurPercent(),
-            e = (this.PointItem.UpdatePercent(e), this.KeyItem?.RefreshKeyEnable(e >= this.Config.DisableKeyOnPercent, t), this.AttributeComponent.GetCurrentValue(this.Config.AttributeId));
+            e = (this.PointItem.UpdatePercent(e), this.KeyItem?.RefreshKeyEnable(e >= this.Config
+                .DisableKeyOnPercent, t), this.AttributeComponent.GetCurrentValue(this.Config.AttributeId));
         this.NumItem?.SetNum(e)
     }
 }

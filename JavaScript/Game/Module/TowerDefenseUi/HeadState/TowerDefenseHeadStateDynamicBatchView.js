@@ -9,7 +9,8 @@ const UE = require("ue"),
     TowerDefenseHeadStateView_1 = require("./TowerDefenseHeadStateView");
 class TowerDefenseHeadStateDynamicBatchView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.vq = !1, this.eYu = void 0, this.t7c = void 0, this.tYu = void 0, this.iYu = void 0, this.Dgn = Rotator_1.Rotator.Create(), this.rYu = Vector_1.Vector.Create()
+        super(...arguments), this.vq = !1, this.eYu = void 0, this.t7c = void 0, this.tYu = void 0, this.iYu =
+            void 0, this.Dgn = Rotator_1.Rotator.Create(), this.rYu = Vector_1.Vector.Create()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -18,10 +19,12 @@ class TowerDefenseHeadStateDynamicBatchView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.eYu = new TowerDefenseHeadStateView_1.TowerDefenseHeadStateView, await this.eYu.CreateByResourceIdAsync("UiItem_TowerDefenseHP", this.GetItem(1))
+        this.eYu = new TowerDefenseHeadStateView_1.TowerDefenseHeadStateView, await this.eYu
+            .CreateByResourceIdAsync("UiItem_TowerDefenseHP", this.GetItem(1))
     }
     OnStart() {
-        this.vq = !0, this.t7c = this.GetDynamicBatchMesh(0), this.tYu = this.GetItem(1), this.iYu = this.eYu.GetRootItem(), this.rYu.FromUeVector(this.iYu.GetUIWorldPosition()), this.tYu.SetUIActive(!0)
+        this.vq = !0, this.t7c = this.GetDynamicBatchMesh(0), this.tYu = this.GetItem(1), this.iYu = this.eYu
+            .GetRootItem(), this.rYu.FromUeVector(this.iYu.GetUIWorldPosition()), this.tYu.SetUIActive(!0)
     }
     OnBeforeDestroy() {
         this.vq = !1, this.eYu && (this.eYu.Destroy(), this.eYu = void 0)
@@ -30,7 +33,8 @@ class TowerDefenseHeadStateDynamicBatchView extends UiPanelBase_1.UiPanelBase {
         return this.vq
     }
     RefreshRotation(e) {
-        this.Dgn.Yaw = e.Yaw + 90, this.Dgn.Roll = e.Pitch - 90, this.Dgn.Pitch = 0, this.tYu.K2_SetWorldRotation(this.Dgn.ToUeRotator(), !1, void 0, !0)
+        this.Dgn.Yaw = e.Yaw + 90, this.Dgn.Roll = e.Pitch - 90, this.Dgn.Pitch = 0, this.tYu
+            .K2_SetWorldRotation(this.Dgn.ToUeRotator(), !1, void 0, !0)
     }
     AddToDynamicBatchMesh(e) {
         this.eYu.Refresh(e, this.rYu), this.t7c.AddContainerNode(this.iYu, !0)

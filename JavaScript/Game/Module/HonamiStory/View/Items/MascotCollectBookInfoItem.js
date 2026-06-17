@@ -8,10 +8,11 @@ const UE = require("ue"),
     MascotCollectBookMascotToggle_1 = require("./MascotCollectBookMascotToggle");
 class MascotCollectBookInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.b5d = void 0, this.R5d = void 0, this.cJd = [], this.w5d = void 0, this.L5d = () => {
-            var t = new MascotCollectBookMascotToggle_1.MascotCollectBookMascotToggle;
-            return t.BindMascotToggleClick(this.w5d), this.cJd.push(t), t
-        }
+        super(...arguments), this.b5d = void 0, this.R5d = void 0, this.cJd = [], this.w5d = void 0, this.L5d =
+            () => {
+                var t = new MascotCollectBookMascotToggle_1.MascotCollectBookMascotToggle;
+                return t.BindMascotToggleClick(this.w5d), this.cJd.push(t), t
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,7 +31,12 @@ class MascotCollectBookInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     sbi() {
         var t = this.b5d.AreaData,
             e = t.IsAreaUnlock;
-        this.GetItem(3).SetUIActive(!e), this.R5d.GetRootUiItem().SetUIActive(e), e ? (this.GetText(0).ShowTextNew(t.Name), e = this.b5d.MascotDataList, this.GetItem(3).SetActive(0 === e.length), this.R5d.RefreshByData(e)) : this.GetText(0).SetText("???")
+        this.GetItem(3)
+            .SetUIActive(!e), this.R5d.GetRootUiItem()
+            .SetUIActive(e), e ? (this.GetText(0)
+                .ShowTextNew(t.Name), e = this.b5d.MascotDataList, this.GetItem(3)
+                .SetActive(0 === e.length), this.R5d.RefreshByData(e)) : this.GetText(0)
+            .SetText("???")
     }
     GetMascotToggleList() {
         return this.cJd

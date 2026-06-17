@@ -10,7 +10,9 @@ class LevelEventWaitSceneRefEntityPlaySequence extends LevelGeneralBase_1.LevelE
         super(...arguments), this.wDe = 0, this.$Pe = "", this.fEm = !1
     }
     ExecuteNew(e, t, n) {
-        e ? (this.wDe = e.EntityId, this.$Pe = e.Mark, this.fEm = !1, this.CreateWaitEntityTask(e.EntityId), this.KJc(e.EntityId, e.Mark) && this.FinishExecute(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventWaitSceneRefEntityPlaySequence失败，参数错误")
+        e ? (this.wDe = e.EntityId, this.$Pe = e.Mark, this.fEm = !1, this.CreateWaitEntityTask(e.EntityId),
+                this.KJc(e.EntityId, e.Mark) && this.FinishExecute(!0)) : Log_1.Log.CheckError() && Log_1.Log
+            .Error("LevelEvent", 18, "执行行为LevelEventWaitSceneRefEntityPlaySequence失败，参数错误")
     }
     ExecuteWhenEntitiesReady() {
         this.fEm = !0
@@ -20,7 +22,11 @@ class LevelEventWaitSceneRefEntityPlaySequence extends LevelGeneralBase_1.LevelE
     }
     KJc(e, t) {
         var n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        return !n?.Entity?.Valid || !this.fEm || ((n = n.Entity.GetComponent(177)) ? n.IsPlayToMarkFinished(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "LevelEventWaitSceneRefEntityPlaySequence:找不到实体身上的SceneItemReferenceComponent组件", ["pbDataId", e]), !0))
+        return !n?.Entity?.Valid || !this.fEm || ((n = n.Entity.GetComponent(177)) ? n.IsPlayToMarkFinished(t) :
+            (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18,
+                "LevelEventWaitSceneRefEntityPlaySequence:找不到实体身上的SceneItemReferenceComponent组件", [
+                    "pbDataId", e
+                ]), !0))
     }
 }
 exports.LevelEventWaitSceneRefEntityPlaySequence = LevelEventWaitSceneRefEntityPlaySequence;

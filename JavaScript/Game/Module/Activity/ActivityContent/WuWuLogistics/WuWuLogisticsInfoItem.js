@@ -19,8 +19,11 @@ class WuWuLogisticsInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
             if (0 < e.CfgId) {
                 var s = ConfigManager_1.ConfigManager.WuWuLogisticsConfig.GetDescById(e.CfgId);
                 if (!s) return;
-                i?.ShowTextNew(s.Desc), this.GetSprite(0)?.SetUIActive(!e.IsToday), this.GetSprite(1)?.SetUIActive(e.IsToday)
-            } else e.Content && this.GetText(2)?.ShowTextNew(e.Content);
+                i?.ShowTextNew(s.Desc), this.GetSprite(0)
+                    ?.SetUIActive(!e.IsToday), this.GetSprite(1)
+                    ?.SetUIActive(e.IsToday)
+            } else e.Content && this.GetText(2)
+                ?.ShowTextNew(e.Content);
             i?.SetChangeColor(!e.IsToday, i.changeColor)
         }
     }

@@ -18,12 +18,14 @@ class KscActionAttrUpdate extends KscActionBase_1.KscActionBase {
                     if (e && e.Valid) {
                         var i = this.Data.tcC;
                         if (i) {
-                            var r = (e.KscEntity?.GetSkillComp())?.AttrSet_;
+                            var r = (e.KscEntity?.GetSkillComp())
+                                ?.AttrSet_;
                             if (r) {
                                 e.ApplyAttrDelta(i.vGd);
                                 var c = i.NIC ?? {},
                                     o = r.LockedAttrValues_,
-                                    a = Object.keys(c).length,
+                                    a = Object.keys(c)
+                                    .length,
                                     n = o?.Num() ?? 0;
                                 if (0 !== a || 0 !== n)
                                     if (0 === a) r.ClearAllLockedAttrValues();

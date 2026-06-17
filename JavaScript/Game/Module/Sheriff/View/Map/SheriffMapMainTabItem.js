@@ -9,9 +9,11 @@ const UE = require("ue"),
 class SheriffMapMainTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.SelectCallBack = void 0, this.jbe = t => {
-            0 !== t && (this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1), this.Pe) && this.SelectCallBack?.(this.Pe)
+            0 !== t && (this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1),
+                this.Pe) && this.SelectCallBack?.(this.Pe)
         }, this.yMa = () => {
-            this.Pe?.HintTxt && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(this.Pe.HintTxt)
+            this.Pe?.HintTxt && ControllerHolder_1.ControllerHolder.ScrollingTipsController
+                .ShowTipsByTextId(this.Pe.HintTxt)
         }
     }
     OnRegisterComponent() {
@@ -24,16 +26,23 @@ class SheriffMapMainTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).SetToggleStateForce(0, !1), this.GetExtendToggle(0).bLockStateOnSelect = !0, this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.yMa)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(0, !1), this.GetExtendToggle(0)
+            .bLockStateOnSelect = !0, this.GetExtendToggle(0)
+            .OnUndeterminedClicked.Add(this.yMa)
     }
     Refresh(t, i, e) {
-        this.Pe = t, LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), t.TabTxt), this.TrySetSpriteByPath(t.TabIcon, this.GetSprite(2), !1), t.IsLock && this.GetExtendToggle(0).SetToggleStateForce(2, !1)
+        this.Pe = t, LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), t.TabTxt), this.TrySetSpriteByPath(
+                t.TabIcon, this.GetSprite(2), !1), t.IsLock && this.GetExtendToggle(0)
+            .SetToggleStateForce(2, !1)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0).SetToggleStateForce(1, t)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(1, t)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleStateForce(0, t)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(0, t)
     }
     GetKey(t, i) {
         return t.TabType

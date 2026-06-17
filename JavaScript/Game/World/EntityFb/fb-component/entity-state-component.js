@@ -15,10 +15,12 @@ class EntityStateComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEntityStateComponent(t, e) {
-        return (e || new EntityStateComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EntityStateComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityStateComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityStateComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityStateComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -34,11 +36,13 @@ class EntityStateComponent {
     }
     stateChangeCondition(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     stateChangeBehaviors(t, e) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (e || new state_change_behavior_js_1.StateChangeBehavior).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new state_change_behavior_js_1.StateChangeBehavior)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     stateChangeBehaviorsLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -50,11 +54,13 @@ class EntityStateComponent {
     }
     lockConfig(t) {
         var e = this.bb.__offset(this.bb_pos, 16);
-        return e ? (t || new lock_config_js_1.LockConfig).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new lock_config_js_1.LockConfig)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     stateConfigs(t, e) {
         var i = this.bb.__offset(this.bb_pos, 18);
-        return i ? (e || new state_config_js_1.StateConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new state_config_js_1.StateConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     stateConfigsLength() {
         var t = this.bb.__offset(this.bb_pos, 18);

@@ -10,7 +10,8 @@ class NavigationPhantomArenaOwnHandToggle extends NavigationButton_1.NavigationB
     }
     get Proxy() {
         var t;
-        return this.ProxyInternal || (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView"), this.ProxyInternal = t?.OpenParam), this.ProxyInternal
+        return this.ProxyInternal || (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView"), this
+            .ProxyInternal = t?.OpenParam), this.ProxyInternal
     }
     OnButtonClick() {}
     OnCheckFindOpposite() {
@@ -20,7 +21,8 @@ class NavigationPhantomArenaOwnHandToggle extends NavigationButton_1.NavigationB
         this.Proxy && !t && this.Proxy.GamepadLogic.HideCardTips()
     }
     w7c() {
-        return this.PanelHandle.GetNavigationListenerListByType("PhantomArenaOwnHandToggle").indexOf(this.Listener)
+        return this.PanelHandle.GetNavigationListenerListByType("PhantomArenaOwnHandToggle")
+            .indexOf(this.Listener)
     }
     async TriggerSelectCard() {
         var t;

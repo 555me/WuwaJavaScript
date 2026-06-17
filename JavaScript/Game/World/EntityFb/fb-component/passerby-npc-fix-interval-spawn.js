@@ -11,10 +11,12 @@ class PasserbyNpcFixIntervalSpawn {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsPasserbyNpcFixIntervalSpawn(t, s) {
-        return (s || new PasserbyNpcFixIntervalSpawn).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PasserbyNpcFixIntervalSpawn)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPasserbyNpcFixIntervalSpawn(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PasserbyNpcFixIntervalSpawn).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PasserbyNpcFixIntervalSpawn)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,10 @@ class PasserbyNpcFixIntervalSpawn {
         return t.endObject()
     }
     static createPasserbyNpcFixIntervalSpawn(t, s, a, e, r) {
-        return PasserbyNpcFixIntervalSpawn.startPasserbyNpcFixIntervalSpawn(t), PasserbyNpcFixIntervalSpawn.addType(t, s), PasserbyNpcFixIntervalSpawn.addMaxSpawnCount(t, a), PasserbyNpcFixIntervalSpawn.addMinDistance(t, e), PasserbyNpcFixIntervalSpawn.addInterval(t, r), PasserbyNpcFixIntervalSpawn.endPasserbyNpcFixIntervalSpawn(t)
+        return PasserbyNpcFixIntervalSpawn.startPasserbyNpcFixIntervalSpawn(t), PasserbyNpcFixIntervalSpawn.addType(
+                t, s), PasserbyNpcFixIntervalSpawn.addMaxSpawnCount(t, a), PasserbyNpcFixIntervalSpawn
+            .addMinDistance(t, e), PasserbyNpcFixIntervalSpawn.addInterval(t, r), PasserbyNpcFixIntervalSpawn
+            .endPasserbyNpcFixIntervalSpawn(t)
     }
 }
 exports.PasserbyNpcFixIntervalSpawn = PasserbyNpcFixIntervalSpawn;

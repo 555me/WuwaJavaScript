@@ -16,7 +16,8 @@ class MediumItemGridTagsComponent extends MediumItemGridComponent_1.MediumItemGr
         ]
     }
     OnStart() {
-        this.GetSprite(1)?.SetUIActive(!1)
+        this.GetSprite(1)
+            ?.SetUIActive(!1)
     }
     GetResourceId() {
         return "UiItem_EnemyItemState"
@@ -29,14 +30,16 @@ class MediumItemGridTagsComponent extends MediumItemGridComponent_1.MediumItemGr
         for (let t = this.mQt.length; t < this.nUc.length; t++) this.nUc[t].SetUIActive(!1);
         this.mQt.forEach((t, e) => {
             const i = this.Ojc(e);
-            i.SetUIActive(!0), i.SetAlpha(0), this.SetSpriteAsync(t, i, !1).then(() => {
-                i.SetAlpha(1)
-            })
+            i.SetUIActive(!0), i.SetAlpha(0), this.SetSpriteAsync(t, i, !1)
+                .then(() => {
+                    i.SetAlpha(1)
+                })
         })
     }
     Ojc(t) {
         var e;
-        return this.nUc[t] || (t = this.GetSprite(1), e = this.GetLayoutBase(0).RootUIComp, t = LguiUtil_1.LguiUtil.CopyItem(t, e), this.nUc.push(t), t)
+        return this.nUc[t] || (t = this.GetSprite(1), e = this.GetLayoutBase(0)
+            .RootUIComp, t = LguiUtil_1.LguiUtil.CopyItem(t, e), this.nUc.push(t), t)
     }
 }
 exports.MediumItemGridTagsComponent = MediumItemGridTagsComponent;

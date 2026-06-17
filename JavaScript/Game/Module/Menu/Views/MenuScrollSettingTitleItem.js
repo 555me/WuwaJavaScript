@@ -25,7 +25,8 @@ class MenuScrollSettingTitleItem extends MenuScrollSettingBaseItem_1.MenuScrollS
         this.Data = e, this.mGe()
     }
     mGe() {
-        this.SetSpriteByPath(this.Data.SubImage, this.GetSprite(0), !1), this.GetText(1).ShowTextNew(this.Data.SubName ?? "")
+        this.SetSpriteByPath(this.Data.SubImage, this.GetSprite(0), !1), this.GetText(1)
+            .ShowTextNew(this.Data.SubName ?? "")
     }
     PlaySequenceFromName(e) {
         this.$pt?.PlayLevelSequenceByName(e)

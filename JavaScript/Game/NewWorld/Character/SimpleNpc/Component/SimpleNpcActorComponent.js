@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, r, o) {
+var __decorate = this && this.__decorate || function (t, e, r, o) {
     var i, a = arguments.length,
         n = a < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, r) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, r, o);
     else
-        for (var s = t.length - 1; 0 <= s; s--)(i = t[s]) && (n = (a < 3 ? i(n) : 3 < a ? i(e, r, n) : i(e, r)) || n);
+        for (var s = t.length - 1; 0 <= s; s--)(i = t[s]) && (n = (a < 3 ? i(n) : 3 < a ? i(e, r, n) : i(e, r)) ||
+            n);
     return 3 < a && n && Object.defineProperty(e, r, n), n
 };
 Object.defineProperty(exports, "__esModule", {
@@ -32,7 +33,12 @@ const cpp_1 = require("cpp"),
 let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacterComponent_1.BaseCharacterComponent {
     constructor() {
         super(...arguments), this.v9e = () => {
-            this.CreatureDataInternal.GetRemoveState() || Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "Entity还没销毁，Actor已经被销毁了，需检查造物点是否会使生成的实体掉出边界外", ["CreatureData", this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType", this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId", this.CreatureDataInternal.GetPbDataId()])
+            this.CreatureDataInternal.GetRemoveState() || Log_1.Log.CheckError() && Log_1.Log.Error(
+                "Entity", 3, "Entity还没销毁，Actor已经被销毁了，需检查造物点是否会使生成的实体掉出边界外", ["CreatureData", this
+                    .CreatureDataInternal.GetCreatureDataId()
+                ], ["ConfigType", this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId", this
+                    .CreatureDataInternal.GetPbDataId()
+                ])
         }
     }
     HasMesh() {
@@ -42,25 +48,84 @@ let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacte
         return super.OnInitData(), !!this.InitCreatureData()
     }
     OnInit() {
-        super.OnInit(), this.EntityType = this.CreatureData.GetEntityType(), this.SubEntityType = this.CreatureData.GetSubEntityType();
+        super.OnInit(), this.EntityType = this.CreatureData.GetEntityType(), this.SubEntityType = this
+            .CreatureData.GetSubEntityType();
         var t, e, r = void 0,
             o = this.CreatureData.GetPbModelConfig();
-        return o ? (o = o.ModelId, (r = this.InitActorNew(o)) && UE.KismetSystemLibrary.IsValid(r) ? r.IsA(UE.TsBaseCharacter_C.StaticClass()) ? ((t = r).SetPrimitiveBlueprintTypeName(new UE.FName(this.CreatureDataInternal.EntityPbModelConfigId)), this.SetCamp(t), t.SimpleNpcActorComponent = this, t.SetEntityId(this.Entity.Id), t.CharacterMovement.SetDefaultMovementMode(), t.CharacterMovement.SetKuroOnlyTickOutside(!0), this.ActorInternal = t, this.ActorInternal.OnDestroyed.Add(this.v9e), t.RenderType = 3, this.SetActorVisible(!1, "[CharacterActorComponent.OnInit] 默认隐藏"), this.SetCollisionEnable(!1, "[CharacterActorComponent.OnInit] 默认关闭碰撞"), this.SetTickEnable(!1, "[CharacterActorComponent.OnInit] 默认关闭Tick"), t.FightManager = GlobalData_1.GlobalData.BpFightManager, t.CharRenderingComponent.Init(t.RenderType), t.CharRenderingComponent.UpdateNpcDitherComponent(), t.SetIsIgnoreUpdateOverlap(!0), t.AutoPossessAI = 3, (e = this.CreatureDataInternal.GetInitLocation()) ? this._Fr(e) : this._Fr(this.ActorLocation), this.InitSizeInternal(), GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, t) : this.Entity.RegisterToGameBudgetController(t)), JsModelManager_1.JsModelManager.UpdateEntityActor(this.Entity.Id, this.ActorInternal), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "[CharacterActorComponent.OnInit] Actor不是TsBaseCharacter", ["Name", r.GetName()], ["Class", r.GetClass().GetName()], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["ModelId", o], ["PbDataId", this.CreatureData.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["ModelId", o], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败，无法找到pbModelConfig", ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["ModelId", 0], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
+        return o ? (o = o.ModelId, (r = this.InitActorNew(o)) && UE.KismetSystemLibrary.IsValid(r) ? r.IsA(UE
+            .TsBaseCharacter_C.StaticClass()) ? ((t = r)
+            .SetPrimitiveBlueprintTypeName(new UE.FName(this.CreatureDataInternal
+                .EntityPbModelConfigId)), this.SetCamp(t), t.SimpleNpcActorComponent = this, t
+            .SetEntityId(this.Entity.Id), t.CharacterMovement.SetDefaultMovementMode(), t
+            .CharacterMovement.SetKuroOnlyTickOutside(!0), this.ActorInternal = t, this.ActorInternal
+            .OnDestroyed.Add(this.v9e), t.RenderType = 3, this.SetActorVisible(!1,
+                "[CharacterActorComponent.OnInit] 默认隐藏"), this.SetCollisionEnable(!1,
+                "[CharacterActorComponent.OnInit] 默认关闭碰撞"), this.SetTickEnable(!1,
+                "[CharacterActorComponent.OnInit] 默认关闭Tick"), t.FightManager = GlobalData_1.GlobalData
+            .BpFightManager, t.CharRenderingComponent.Init(t.RenderType), t.CharRenderingComponent
+            .UpdateNpcDitherComponent(), t.SetIsIgnoreUpdateOverlap(!0), t.AutoPossessAI = 3, (e = this
+                .CreatureDataInternal.GetInitLocation()) ? this._Fr(e) : this._Fr(this.ActorLocation),
+            this.InitSizeInternal(), GameBudgetInterfaceController_1.GameBudgetInterfaceController
+            .IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? cpp_1
+                .FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName,
+                    this.Entity.GameBudgetManagedToken, t) : this.Entity.RegisterToGameBudgetController(
+                    t)), JsModelManager_1.JsModelManager.UpdateEntityActor(this.Entity.Id, this
+                .ActorInternal), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6,
+            "[CharacterActorComponent.OnInit] Actor不是TsBaseCharacter", ["Name", r.GetName()], [
+                "Class", r.GetClass()
+                .GetName()
+            ], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["ModelId", o], [
+                "PbDataId", this.CreatureData.GetPbDataId()
+            ]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3,
+            "[CharacterActorComponent.OnInit] 加载actor失败。", ["CreatureDataId", this
+                .CreatureDataInternal.GetCreatureDataId()
+            ], ["ModelId", o], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)) : (Log_1.Log
+        .CheckError() && Log_1.Log.Error("Character", 3,
+            "[CharacterActorComponent.OnInit] 加载actor失败，无法找到pbModelConfig", ["CreatureDataId", this
+                .CreatureDataInternal.GetCreatureDataId()
+            ], ["ModelId", 0], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
     }
     OnStart() {
         super.OnStart();
         var t, e = this.Actor;
-        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? (Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).添加Debug的对象(this.Actor), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor))), e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(!1, Protocol_1.Aki.Protocol.kks.Proto_Npc)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(), t.DebugEntityId = this.Entity.Id), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
+        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? (Info_1.Info.IsBuildShipping || ((t =
+                    GlobalData_1.GlobalData.BpFightManager)
+                .添加Debug的对象(this.Actor), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary
+                    .GetObjectName(this.Actor))), e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig
+                .GetEntityRenderPriority(!1, Protocol_1.Aki.Protocol.kks.Proto_Npc)), GlobalData_1
+            .GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this
+                .CreatureDataInternal.GetOwnerId(), t.DebugEntityId = this.Entity.Id), CameraController_1
+            .CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), !0) : (Log_1.Log.CheckError() &&
+            Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId", this
+                .Entity.Id
+            ], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this
+                .CreatureDataInternal.GetPlayerId()
+            ], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
     }
     OnActivate() {
-        super.OnActivate(), this.SetActorVisible(!0, "[CharacterActorComponent.OnActivate] Visible"), this.SetCollisionEnable(!0, "[CharacterActorComponent.OnActivate] Visible"), this.SetTickEnable(!0, "[CharacterActorComponent.OnActivate] Visible"), ControllerHolder_1.ControllerHolder.WorldController.SetActorDataByCreature(this.CreatureDataInternal, this.ActorInternal), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged, this.Entity.Id, this.Actor.CharacterMovement.DefaultLandMovementMode, this.Actor.CharacterMovement.MovementMode, 0, 0), this.CFr()
+        super.OnActivate(), this.SetActorVisible(!0, "[CharacterActorComponent.OnActivate] Visible"), this
+            .SetCollisionEnable(!0, "[CharacterActorComponent.OnActivate] Visible"), this.SetTickEnable(!0,
+                "[CharacterActorComponent.OnActivate] Visible"), ControllerHolder_1.ControllerHolder
+            .WorldController.SetActorDataByCreature(this.CreatureDataInternal, this.ActorInternal),
+            EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName
+                .CharMovementModeChanged, this.Entity.Id, this.Actor.CharacterMovement.DefaultLandMovementMode,
+                this.Actor.CharacterMovement.MovementMode, 0, 0), this.CFr()
     }
     OnTick(t) {
         super.OnTick(t), this.Actor.DitherEffectController?.Update(t)
     }
     OnEnd() {
         var t;
-        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnEndPlay, this.Entity), Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).删除Debug的对象(this.Actor), t.RemoveDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor))), this.ActorInternal?.IsValid() && (this.ActorInternal.OnDestroyed.Remove(this.v9e), this.ActorInternal instanceof TsBaseCharacter_1.default) && (this.ActorInternal.DitherEffectController?.Clear(), this.ActorInternal.DitherEffectController = void 0, this.ActorInternal.CharacterActorComponent = void 0, this.ActorInternal.SimpleNpcActorComponent = void 0), this.IsInSequenceBinding = !1, CameraController_1.CameraController.UnloadCharacterCameraConfig(this.Actor.DtCameraConfig), this.Actor.CharRenderingComponent?.Destroy(), super.OnEnd()
+        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnEndPlay, this.Entity), Info_1.Info
+            .IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager)
+                .删除Debug的对象(this.Actor), t.RemoveDebugEntity(this.Entity.Id, UE.KismetSystemLibrary
+                    .GetObjectName(this.Actor))), this.ActorInternal?.IsValid() && (this.ActorInternal
+                .OnDestroyed.Remove(this.v9e), this.ActorInternal instanceof TsBaseCharacter_1.default) && (this
+                .ActorInternal.DitherEffectController?.Clear(), this.ActorInternal.DitherEffectController =
+                void 0, this.ActorInternal.CharacterActorComponent = void 0, this.ActorInternal
+                .SimpleNpcActorComponent = void 0), this.IsInSequenceBinding = !1, CameraController_1
+            .CameraController.UnloadCharacterCameraConfig(this.Actor.DtCameraConfig), this.Actor
+            .CharRenderingComponent?.Destroy(), super.OnEnd()
     }
     OnEnable() {
         this.OnSetActorActive(!0), this.ResetAllCachedTime()
@@ -69,7 +134,8 @@ let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacte
         this.OnSetActorActive(!1, t)
     }
     OnChangeTimeDilation(t) {
-        var e = this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(136)
+            ?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     OnSetActorActive(e, t) {
@@ -77,7 +143,8 @@ let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacte
             var t = this.Actor.GetComponentByClass(UE.NavigationInvokerComponent.StaticClass()),
                 t = (t && t.SetActive(e), (0, puerts_1.$ref)(void 0)),
                 r = (this.Actor.GetAttachedActors(t, !0), (0, puerts_1.$unref)(t));
-            for (let t = 0; t < r.Num(); ++t) r.Get(t).SetActorHiddenInGame(!e);
+            for (let t = 0; t < r.Num(); ++t) r.Get(t)
+                .SetActorHiddenInGame(!e);
             t = this.Actor.DitherEffectController;
             t && (e ? t.SetIsDisable(!1, 1) : t.SetIsDisable(!0))
         }
@@ -87,8 +154,10 @@ let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacte
         t && t?.IsHiddenWithCamera && this.Actor.CharRenderingComponent.SetCapsuleDither(1)
     }
     _Fr(t) {
-        BlackboardController_1.BlackboardController.SetVectorValueByEntity(this.Entity.Id, INIT_LOCATION_KEY, t.X, t.Y, t.Z)
+        BlackboardController_1.BlackboardController.SetVectorValueByEntity(this.Entity.Id, INIT_LOCATION_KEY, t
+            .X, t.Y, t.Z)
     }
 };
-SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(210)], SimpleNpcActorComponent), exports.SimpleNpcActorComponent = SimpleNpcActorComponent;
+SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(210)], SimpleNpcActorComponent),
+    exports.SimpleNpcActorComponent = SimpleNpcActorComponent;
 //# sourceMappingURL=SimpleNpcActorComponent.js.map

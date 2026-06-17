@@ -12,10 +12,12 @@ class MontageData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsMontageData(t, a) {
-        return (a || new MontageData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new MontageData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMontageData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new MontageData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new MontageData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     actorIndex() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -55,7 +57,8 @@ class MontageData {
     }
     overlayMontage(t) {
         var a = this.bb.__offset(this.bb_pos, 22);
-        return a ? (t || new montage_param_js_1.MontageParam).__init(this.bb.__indirect(this.bb_pos + a), this.bb) : void 0
+        return a ? (t || new montage_param_js_1.MontageParam)
+            .__init(this.bb.__indirect(this.bb_pos + a), this.bb) : void 0
     }
     faceExpressionId() {
         var t = this.bb.__offset(this.bb_pos, 24);

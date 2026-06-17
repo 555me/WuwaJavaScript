@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionSummonEntityType = exports.unionToUnionSummonEntityType = exports.UnionSummonEntityType = void 0;
+        value: !0
+    }), exports.unionListToUnionSummonEntityType = exports.unionToUnionSummonEntityType = exports
+    .UnionSummonEntityType = void 0;
 const summon_vehicle_js_1 = require("../fb-action/summon-vehicle.js");
 var UnionSummonEntityType;
 
@@ -25,7 +26,9 @@ function unionListToUnionSummonEntityType(n, e, o) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.SummonVehicle = 1] = "SummonVehicle"
-}(UnionSummonEntityType = exports.UnionSummonEntityType || (exports.UnionSummonEntityType = {})), exports.unionToUnionSummonEntityType = unionToUnionSummonEntityType, exports.unionListToUnionSummonEntityType = unionListToUnionSummonEntityType;
+}(UnionSummonEntityType = exports.UnionSummonEntityType || (exports.UnionSummonEntityType = {})), exports
+    .unionToUnionSummonEntityType = unionToUnionSummonEntityType, exports.unionListToUnionSummonEntityType =
+    unionListToUnionSummonEntityType;
 //# sourceMappingURL=union-summon-entity-type.js.map

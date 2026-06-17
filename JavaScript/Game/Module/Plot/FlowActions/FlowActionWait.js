@@ -16,7 +16,8 @@ class FlowActionWait extends FlowActionBase_1.FlowActionBase {
         }, e.Time * TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     OnInterruptExecute() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.IRe) && TimerSystem_1.GameplayTimerSystem.Remove(this.IRe), this.FinishExecute(!0)
+        TimerSystem_1.GameplayTimerSystem.Has(this.IRe) && TimerSystem_1.GameplayTimerSystem.Remove(this.IRe),
+            this.FinishExecute(!0)
     }
 }
 exports.FlowActionWait = FlowActionWait;

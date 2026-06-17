@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configMappingBySheetNameAndFie
     CONFIG_LIST_STAT_PREFIX = "configMappingBySheetNameAndFieldName.GetConfigList(";
 exports.configMappingBySheetNameAndFieldName = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (n, i, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,28 @@ exports.configMappingBySheetNameAndFieldName = {
             if (o) {
                 var a = KEY_PREFIX + `#${n}#${i})`;
                 const m = ConfigCommon_1.ConfigCommon.GetConfig(a);
-                if (m) return e?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
+                if (m) return e?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), m
             }
-            if (t = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, n, ...logPair) && ConfigCommon_1.ConfigCommon.BindString(handleId, 2, i, ...logPair)) {
+            if (t = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, n, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindString(handleId, 2, i, ...logPair)) {
                 const m = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["SheetName", n], ["FieldName", i])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["SheetName", n], [
+                            "FieldName", i
+                        ])) break;
                     var g = void 0;
-                    if ([t, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["SheetName", n], ["FieldName", i]), !t) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    g = Mapping_1.Mapping.getRootAsMapping(new byte_buffer_1.ByteBuffer(new Uint8Array(g.buffer)));
+                    if ([t, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["SheetName", n],
+                            ["FieldName", i]), !t) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...
+                            logPair), e?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon
+                        .AllConfigStatementStat.Stop();
+                    g = Mapping_1.Mapping.getRootAsMapping(new byte_buffer_1.ByteBuffer(new Uint8Array(g
+                        .buffer)));
                     m.push(g)
                 }
-                return o && (a = KEY_PREFIX + `#${n}#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, m, m.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
+                return o && (a = KEY_PREFIX + `#${n}#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, m, m
+                        .length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(),
+                    getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), m
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

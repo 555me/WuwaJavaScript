@@ -4,11 +4,14 @@ function calculateCellSize(t, s) {
     return t <= s ? s - t + 1 : exports.BIGSTUFFEDDOLL_RINGCELLCOUNT - t + 1 + s
 }
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.ContinuousArea = exports.Area = exports.BigStuffedRingInfo = exports.BigStuffedGameInfo = exports.calculateCellSize = exports.SINGLECELL_ANGLE = exports.BIGSTUFFEDDOLL_RINGCELLCOUNT = void 0, exports.BIGSTUFFEDDOLL_RINGCELLCOUNT = 36, exports.SINGLECELL_ANGLE = 10, exports.calculateCellSize = calculateCellSize;
+        value: !0
+    }), exports.ContinuousArea = exports.Area = exports.BigStuffedRingInfo = exports.BigStuffedGameInfo = exports
+    .calculateCellSize = exports.SINGLECELL_ANGLE = exports.BIGSTUFFEDDOLL_RINGCELLCOUNT = void 0, exports
+    .BIGSTUFFEDDOLL_RINGCELLCOUNT = 36, exports.SINGLECELL_ANGLE = 10, exports.calculateCellSize = calculateCellSize;
 class BigStuffedGameInfo {
     constructor() {
-        this.rfl = new Map, this.ofl = [], this.CurrentArrowStayTotalIndex = -1, this.CurrentArrowStayRingId = -1, this.CurrentArrowStayRelativeValidAreaIndex = -1, this.CurrentArrowStayCellIndex = 0
+        this.rfl = new Map, this.ofl = [], this.CurrentArrowStayTotalIndex = -1, this.CurrentArrowStayRingId = -1,
+            this.CurrentArrowStayRelativeValidAreaIndex = -1, this.CurrentArrowStayCellIndex = 0
     }
     AddRingInfo(t, s) {
         s = new BigStuffedRingInfo(t, s);
@@ -16,7 +19,8 @@ class BigStuffedGameInfo {
     }
     Clear() {
         for (var [, t] of this.rfl) t.Clear();
-        this.rfl.clear(), this.ofl.length = 0, this.CurrentArrowStayTotalIndex = -1, this.CurrentArrowStayRingId = -1, this.CurrentArrowStayRelativeValidAreaIndex = -1, this.CurrentArrowStayCellIndex = 0
+        this.rfl.clear(), this.ofl.length = 0, this.CurrentArrowStayTotalIndex = -1, this.CurrentArrowStayRingId = -
+            1, this.CurrentArrowStayRelativeValidAreaIndex = -1, this.CurrentArrowStayCellIndex = 0
     }
     GetRingInfo(t) {
         return this.rfl.get(t)
@@ -27,7 +31,8 @@ class BigStuffedGameInfo {
                 s = 0;
             for (const e of this.ofl) {
                 if (t += e.ValidAreas.length, this.CurrentArrowStayTotalIndex < t) {
-                    this.CurrentArrowStayRingId = e.RingId, this.CurrentArrowStayRelativeValidAreaIndex = this.CurrentArrowStayTotalIndex - s;
+                    this.CurrentArrowStayRingId = e.RingId, this.CurrentArrowStayRelativeValidAreaIndex = this
+                        .CurrentArrowStayTotalIndex - s;
                     break
                 }
                 s = t
@@ -46,7 +51,8 @@ class BigStuffedGameInfo {
 exports.BigStuffedGameInfo = BigStuffedGameInfo;
 class BigStuffedRingInfo {
     constructor(t, s) {
-        this.RingId = t, this.ArrowDirection = s, this.ValidAreas = [], this.Sbl = new Map, this.Mbl = new Map, this.ybl = new Map
+        this.RingId = t, this.ArrowDirection = s, this.ValidAreas = [], this.Sbl = new Map, this.Mbl = new Map, this
+            .ybl = new Map
     }
     Clear() {
         this.ValidAreas.length = 0, this.Sbl.clear(), this.Mbl.clear(), this.ybl.clear()
@@ -118,7 +124,8 @@ class Area {
 }
 class ContinuousArea extends(exports.Area = Area) {
     constructor(t, s, e, r) {
-        super(s, e, r), this.ContinuousIndex = t, this.StartCellIndex = s, this.EndCellIndex = e, this.ArrowDirection = r
+        super(s, e, r), this.ContinuousIndex = t, this.StartCellIndex = s, this.EndCellIndex = e, this
+            .ArrowDirection = r
     }
 }
 exports.ContinuousArea = ContinuousArea;

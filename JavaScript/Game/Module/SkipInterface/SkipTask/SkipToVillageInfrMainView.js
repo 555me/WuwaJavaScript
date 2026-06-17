@@ -8,7 +8,9 @@ const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     SkipTask_1 = require("./SkipTask");
 class SkipToVillageInfrMainView extends SkipTask_1.SkipTask {
     OnRun(e) {
-        ModelManager_1.ModelManager.FunctionModel.IsOpen(10150) ? VillageInfrController_1.VillageInfrController.OpenVillageInfrMainView() : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e), this.Finish()
+        ModelManager_1.ModelManager.FunctionModel.IsOpen(10150) ? VillageInfrController_1.VillageInfrController
+            .OpenVillageInfrMainView() : ControllerHolder_1.ControllerHolder.ScrollingTipsController
+            .ShowTipsByTextId(e), this.Finish()
     }
 }
 exports.SkipToVillageInfrMainView = SkipToVillageInfrMainView;

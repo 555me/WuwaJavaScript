@@ -37,7 +37,8 @@ class SkillTree {
         return GameUtils_1.GameUtils.ConvertToArray(this.skillbranchidsLength(), this.skillbranchids, this)
     }
     get SkillBranchDescList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skillbranchdesclistLength(), this.skillbranchdesclist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.skillbranchdesclistLength(), this.skillbranchdesclist,
+            this)
     }
     get PropertyNodeTitle() {
         return this.propertynodetitle()
@@ -58,10 +59,12 @@ class SkillTree {
         return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(), this.consumeKey, this.consumeValue, this)
     }
     consumeKey(t) {
-        return this.consume(t)?.key()
+        return this.consume(t)
+            ?.key()
     }
     consumeValue(t) {
-        return this.consume(t)?.value()
+        return this.consume(t)
+            ?.value()
     }
     get UnLockCondition() {
         return this.unlockcondition()
@@ -70,7 +73,8 @@ class SkillTree {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSkillTree(t, i) {
-        return (i || new SkillTree).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SkillTree)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -97,7 +101,9 @@ class SkillTree {
     }
     parentnodesArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     nodetype() {
         var t = this.J7.__offset(this.z7, 12);
@@ -120,7 +126,9 @@ class SkillTree {
     }
     conditionArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     skillid() {
         var t = this.J7.__offset(this.z7, 18);
@@ -139,7 +147,9 @@ class SkillTree {
     }
     skillbranchidsArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSkillbranchdesclistAt(t) {
         return this.skillbranchdesclist(t)
@@ -147,7 +157,8 @@ class SkillTree {
     skillbranchdesclist(t, i) {
         var s = this.J7.__offset(this.z7, 22),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     skillbranchdesclistLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -156,12 +167,14 @@ class SkillTree {
     propertynodetitle(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     propertynodedescribe(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetPropertynodeparamAt(t) {
         return this.propertynodeparam(t)
@@ -169,7 +182,8 @@ class SkillTree {
     propertynodeparam(t, i) {
         var s = this.J7.__offset(this.z7, 28),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     propertynodeparamLength() {
         var t = this.J7.__offset(this.z7, 28);
@@ -178,14 +192,16 @@ class SkillTree {
     propertynodeicon(t) {
         var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetPropertyAt(t, i) {
         return this.property(t)
     }
     property(t, i) {
         var s = this.J7.__offset(this.z7, 32);
-        return s ? (i || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     propertyLength() {
         var t = this.J7.__offset(this.z7, 32);
@@ -196,7 +212,8 @@ class SkillTree {
     }
     consume(t, i) {
         var s = this.J7.__offset(this.z7, 34);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     consumeLength() {
         var t = this.J7.__offset(this.z7, 34);

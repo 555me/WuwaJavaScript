@@ -23,7 +23,8 @@ class QuickNavigateItemPanelB extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshByData(e) {
-        var t = (this.RYa = e).StateId,
+        var t = (this.RYa = e)
+            .StateId,
             t = StateByStateId_1.configStateByStateId.GetConfig(t),
             i = this.GetText(1),
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.StateName), this.GetExtendToggle(0));

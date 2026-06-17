@@ -23,46 +23,66 @@ const puerts_1 = require("puerts"),
     DRAG_TWEEN_TIME = .8;
 class BuildingMapMoveComponent {
     constructor(t, i = !0, s = !0, h = !1) {
-        this.xFo = 0, this.IsDragging = !1, this.IsTweening = !1, this.TCa = void 0, this.uGo = void 0, this.hEf = void 0, this.lEf = void 0, this._Ef = Vector2D_1.Vector2D.Create(), this.uEf = Vector_1.Vector.Create(), this.cEf = Vector_1.Vector.Create(), this.LCa = Vector2D_1.Vector2D.Create(), this.DCa = Vector2D_1.Vector2D.Create(), this.ScaleStep = .05, this.MapScaleSafeArea = {
-            Min: 0,
-            Max: 0
-        }, this.HCa = 1, this.PYe = Vector2D_1.Vector2D.Create(), this.ACa = Vector2D_1.Vector2D.Create(), this.RCa = {
-            MinX: 0,
-            MaxX: 0,
-            MinY: 0,
-            MaxY: 0
-        }, this.UCa = {
-            MinX: 0,
-            MaxX: 0,
-            MinY: 0,
-            MaxY: 0
-        }, this.Yjs = Vector2D_1.Vector2D.Create(), this.Jjs = void 0, this.Q_t = Vector2D_1.Vector2D.Create(), this.cz = Vector_1.Vector.Create(), this.jCa = 1, this.zjs = void 0, this.PointerBeginDragExtraCallBack = void 0, this.PointerUpExtraCallBack = void 0, this.w8i = t => {
-            var i;
-            this.IsInMultiTouch || (this.xCa(), i = t.pointerPosition, i = this.PCa(i.X, i.Y), this.LCa.DeepCopy(i), this.PointerBeginDragExtraCallBack?.(t))
-        }, this.B8i = t => {
-            var i, s, h;
-            this.IsInMultiTouch ? (this.IsDragging = !1, this.DCa.Reset()) : (this.IsDragging = !0, t = t.pointerPosition, t = this.PCa(t.X, t.Y), 0 === (i = Vector2D_1.Vector2D.Create(t.X, t.Y).SubtractionEqual(this.LCa)).X && 0 === i.Y || (s = t.X - this.LCa.X, h = t.Y - this.LCa.Y, this.DCa.DeepCopy(i), this.LCa.DeepCopy(t), this.Q_t.FromUeVector2D(this.Jjs.GetAnchorOffset()), this.Q_t.X = this.Q_t.X + s, this.Q_t.Y = this.Q_t.Y + h, this.wCa(this.Q_t, 1)))
-        }, this.Ngo = t => {
-            t && !this.IsInMultiTouch && this.bFo(t.pointerPosition) && (this.IsDragging = !0, this.xFo = Time_1.Time.NowSeconds)
-        }, this.GFo = t => {
-            this.IsInMultiTouch || (this.IsDragging = !1, 0 === this.DCa.X && 0 === this.DCa.Y) || this.bFo(t.pointerPosition) && (this.BCa(), this.PointerUpExtraCallBack?.(t))
-        }, this.jDn = t => {
-            var t = t.scrollAxisValue;
-            0 !== t && (this.Yjs.Reset(), this.Yjs.AdditionEqual(this.Zjs()), t = t * this.ScaleStep, this.SetScale(this.HCa + t, 0))
-        }, this.YFo = t => {
-            this.Jjs.SetAnchorOffset(t)
-        }, this.dEf = t => {
-            this._Ef.Set(t.Y, t.Z), this.SetScale(t.X, 4, this._Ef)
-        }, this.dUa = (t, i) => {
-            this.Q_t.FromUeVector2D(this.Jjs.GetAnchorOffset()), this.Q_t.X = this.Q_t.X - t, this.Q_t.Y = this.Q_t.Y - i, this.wCa(this.Q_t, 1)
-        }, this.eWs = Vector2D_1.Vector2D.Create(), this.wFo = new Map, this.Eqt = (t, i) => {
-            var s = i.TouchType;
-            2 === s ? this.tWs() : 0 === s ? this.Mgt(!0, i) : this.Mgt(!1, i)
-        }, this.MoveSpeed = 1, this.QFo = new Vector2D_1.Vector2D, this.XFo = new Vector2D_1.Vector2D, this.QR1 = Vector2D_1.Vector2D.Create(), this.e3o = !1, this.t3o = !1, this.GE1 = !1, this.i3o = t => {
-            this.GE1 && (this.QFo.Y = t * this.MapScale * -this.MoveSpeed, this.e3o = !0)
-        }, this.o3o = t => {
-            this.GE1 && (this.XFo.X = t * this.MapScale * -this.MoveSpeed, this.t3o = !0)
-        }, this.Jjs = t.GetRootComponent(), i && (t.OnPointerBeginDragCallBack.Bind(this.w8i), (h ? t.OnPointerEndDragCallBack : t.OnPointerUpCallBack).Bind(this.GFo), t.OnPointerDragCallBack.Bind(this.B8i), t.OnPointerDownCallBack.Bind(this.Ngo), t.OnPointerCancelCallBack.Bind(this.GFo)), s && t.OnPointerScrollCallBack.Bind(this.jDn), this.Fq()
+        this.xFo = 0, this.IsDragging = !1, this.IsTweening = !1, this.TCa = void 0, this.uGo = void 0, this.hEf =
+            void 0, this.lEf = void 0, this._Ef = Vector2D_1.Vector2D.Create(), this.uEf = Vector_1.Vector.Create(),
+            this.cEf = Vector_1.Vector.Create(), this.LCa = Vector2D_1.Vector2D.Create(), this.DCa = Vector2D_1
+            .Vector2D.Create(), this.ScaleStep = .05, this.MapScaleSafeArea = {
+                Min: 0,
+                Max: 0
+            }, this.HCa = 1, this.PYe = Vector2D_1.Vector2D.Create(), this.ACa = Vector2D_1.Vector2D.Create(), this
+            .RCa = {
+                MinX: 0,
+                MaxX: 0,
+                MinY: 0,
+                MaxY: 0
+            }, this.UCa = {
+                MinX: 0,
+                MaxX: 0,
+                MinY: 0,
+                MaxY: 0
+            }, this.Yjs = Vector2D_1.Vector2D.Create(), this.Jjs = void 0, this.Q_t = Vector2D_1.Vector2D.Create(),
+            this.cz = Vector_1.Vector.Create(), this.jCa = 1, this.zjs = void 0, this
+            .PointerBeginDragExtraCallBack = void 0, this.PointerUpExtraCallBack = void 0, this.w8i = t => {
+                var i;
+                this.IsInMultiTouch || (this.xCa(), i = t.pointerPosition, i = this.PCa(i.X, i.Y), this.LCa
+                    .DeepCopy(i), this.PointerBeginDragExtraCallBack?.(t))
+            }, this.B8i = t => {
+                var i, s, h;
+                this.IsInMultiTouch ? (this.IsDragging = !1, this.DCa.Reset()) : (this.IsDragging = !0, t = t
+                    .pointerPosition, t = this.PCa(t.X, t.Y), 0 === (i = Vector2D_1.Vector2D.Create(t.X, t.Y)
+                        .SubtractionEqual(this.LCa))
+                    .X && 0 === i.Y || (s = t.X - this.LCa.X, h = t.Y - this.LCa.Y, this.DCa.DeepCopy(i), this
+                        .LCa.DeepCopy(t), this.Q_t.FromUeVector2D(this.Jjs.GetAnchorOffset()), this.Q_t.X = this
+                        .Q_t.X + s, this.Q_t.Y = this.Q_t.Y + h, this.wCa(this.Q_t, 1)))
+            }, this.Ngo = t => {
+                t && !this.IsInMultiTouch && this.bFo(t.pointerPosition) && (this.IsDragging = !0, this.xFo = Time_1
+                    .Time.NowSeconds)
+            }, this.GFo = t => {
+                this.IsInMultiTouch || (this.IsDragging = !1, 0 === this.DCa.X && 0 === this.DCa.Y) || this.bFo(t
+                    .pointerPosition) && (this.BCa(), this.PointerUpExtraCallBack?.(t))
+            }, this.jDn = t => {
+                var t = t.scrollAxisValue;
+                0 !== t && (this.Yjs.Reset(), this.Yjs.AdditionEqual(this.Zjs()), t = t * this.ScaleStep, this
+                    .SetScale(this.HCa + t, 0))
+            }, this.YFo = t => {
+                this.Jjs.SetAnchorOffset(t)
+            }, this.dEf = t => {
+                this._Ef.Set(t.Y, t.Z), this.SetScale(t.X, 4, this._Ef)
+            }, this.dUa = (t, i) => {
+                this.Q_t.FromUeVector2D(this.Jjs.GetAnchorOffset()), this.Q_t.X = this.Q_t.X - t, this.Q_t.Y = this
+                    .Q_t.Y - i, this.wCa(this.Q_t, 1)
+            }, this.eWs = Vector2D_1.Vector2D.Create(), this.wFo = new Map, this.Eqt = (t, i) => {
+                var s = i.TouchType;
+                2 === s ? this.tWs() : 0 === s ? this.Mgt(!0, i) : this.Mgt(!1, i)
+            }, this.MoveSpeed = 1, this.QFo = new Vector2D_1.Vector2D, this.XFo = new Vector2D_1.Vector2D, this
+            .QR1 = Vector2D_1.Vector2D.Create(), this.e3o = !1, this.t3o = !1, this.GE1 = !1, this.i3o = t => {
+                this.GE1 && (this.QFo.Y = t * this.MapScale * -this.MoveSpeed, this.e3o = !0)
+            }, this.o3o = t => {
+                this.GE1 && (this.XFo.X = t * this.MapScale * -this.MoveSpeed, this.t3o = !0)
+            }, this.Jjs = t.GetRootComponent(), i && (t.OnPointerBeginDragCallBack.Bind(this.w8i), (h ? t
+                    .OnPointerEndDragCallBack : t.OnPointerUpCallBack)
+                .Bind(this.GFo), t.OnPointerDragCallBack.Bind(this.B8i), t.OnPointerDownCallBack.Bind(this.Ngo), t
+                .OnPointerCancelCallBack.Bind(this.GFo)), s && t.OnPointerScrollCallBack.Bind(this.jDn), this.Fq()
     }
     get MapScale() {
         return this.HCa
@@ -88,7 +108,10 @@ class BuildingMapMoveComponent {
             i = t.ReferenceResolution.X / t.ReferenceResolution.Y,
             s = this.PYe.X / this.PYe.Y,
             h = s / i;
-        this.jCa = 1 < h ? h : i / s, Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 10, "[MapMoveComponent]初始化Viewport", ["Viewport大小", this.PYe.Tuple], ["ReferenceResolution大小", t.ReferenceResolution], ["Viewport与ReferenceResolution比值", h], ["实际应用的比值", this.jCa])
+        this.jCa = 1 < h ? h : i / s, Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 10,
+            "[MapMoveComponent]初始化Viewport", ["Viewport大小", this.PYe.Tuple], ["ReferenceResolution大小", t
+                .ReferenceResolution
+            ], ["Viewport与ReferenceResolution比值", h], ["实际应用的比值", this.jCa])
     }
     qCa() {
         var t = this.Jjs.GetWidth() * this.HCa,
@@ -112,14 +135,18 @@ class BuildingMapMoveComponent {
         this.SetScaleSafeArea(.5, 2), this.ACa.X = 400, this.ACa.Y = 300
     }
     sRn(t) {
-        t.X = MathUtils_1.MathUtils.Clamp(t.X, this.RCa.MinX, this.RCa.MaxX), t.Y = MathUtils_1.MathUtils.Clamp(t.Y, this.RCa.MinY, this.RCa.MaxY)
+        t.X = MathUtils_1.MathUtils.Clamp(t.X, this.RCa.MinX, this.RCa.MaxX), t.Y = MathUtils_1.MathUtils.Clamp(t.Y,
+            this.RCa.MinY, this.RCa.MaxY)
     }
     GCa(t) {
-        t.X = MathUtils_1.MathUtils.Clamp(t.X, this.UCa.MinX, this.UCa.MaxX), t.Y = MathUtils_1.MathUtils.Clamp(t.Y, this.UCa.MinY, this.UCa.MaxY)
+        t.X = MathUtils_1.MathUtils.Clamp(t.X, this.UCa.MinX, this.UCa.MaxX), t.Y = MathUtils_1.MathUtils.Clamp(t.Y,
+            this.UCa.MinY, this.UCa.MaxY)
     }
     SetScale(t, i, s) {
         var h, t = MathUtils_1.MathUtils.Clamp(t, this.MapScaleSafeArea.Min, this.MapScaleSafeArea.Max);
-        t === this.HCa && 4 !== i || (this.xCa(), h = this.HCa, this.HCa = t, this.qCa(), this.rRn(), this.cz.Set(t, t, t), this.Jjs.SetUIRelativeScale3D(this.cz.ToUeVectorOld()), t = this.iWs(t, h, i, s), this.Q_t.Reset(), this.Q_t.AdditionEqual(t), this.wCa(this.Q_t), this.zjs?.(i))
+        t === this.HCa && 4 !== i || (this.xCa(), h = this.HCa, this.HCa = t, this.qCa(), this.rRn(), this.cz.Set(t,
+                t, t), this.Jjs.SetUIRelativeScale3D(this.cz.ToUeVectorOld()), t = this.iWs(t, h, i, s), this
+            .Q_t.Reset(), this.Q_t.AdditionEqual(t), this.wCa(this.Q_t), this.zjs?.(i))
     }
     iWs(t, i, s, h) {
         var e = Vector2D_1.Vector2D.Create(this.Jjs.GetAnchorOffset());
@@ -127,16 +154,21 @@ class BuildingMapMoveComponent {
             case 0:
             case 1:
                 var r = this.PCa(this.Yjs.X, this.Yjs.Y);
-                return r.Set(r.X - this.PYe.X / 2, r.Y - this.PYe.Y / 2), e.SubtractionEqual(r).MultiplyEqual(t / i).AdditionEqual(r);
+                return r.Set(r.X - this.PYe.X / 2, r.Y - this.PYe.Y / 2), e.SubtractionEqual(r)
+                    .MultiplyEqual(t / i)
+                    .AdditionEqual(r);
             case 4:
-                return h ? h.MultiplyEqual(-1).MultiplyEqual(this.MapScale) : e.MultiplyEqual(t / i);
+                return h ? h.MultiplyEqual(-1)
+                    .MultiplyEqual(this.MapScale) : e.MultiplyEqual(t / i);
             default:
                 return e.MultiplyEqual(t / i)
         }
     }
     PCa(t, i) {
         var s = UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler();
-        return s ? (t = Vector2D_1.Vector2D.Create(t, i), i = s.ConvertPositionFromViewportToLGUICanvas(t.ToUeVector2D()), t.FromUeVector2D(i), t.X = MathCommon_1.MathCommon.Clamp(t.X, 0, this.PYe.X), t.Y = MathCommon_1.MathCommon.Clamp(t.Y, 0, this.PYe.Y), t) : Vector2D_1.Vector2D.Create()
+        return s ? (t = Vector2D_1.Vector2D.Create(t, i), i = s.ConvertPositionFromViewportToLGUICanvas(t
+                .ToUeVector2D()), t.FromUeVector2D(i), t.X = MathCommon_1.MathCommon.Clamp(t.X, 0, this.PYe.X),
+            t.Y = MathCommon_1.MathCommon.Clamp(t.Y, 0, this.PYe.Y), t) : Vector2D_1.Vector2D.Create()
     }
     EmitPointerDown() {
         this.xFo = Time_1.Time.NowSeconds
@@ -148,7 +180,10 @@ class BuildingMapMoveComponent {
     BCa() {
         var t, i = Time_1.Time.NowSeconds - this.xFo;
         let s = this.DCa.Size() / i;
-        this.PYe.IsNearlyZero() || (s = MathCommon_1.MathCommon.Clamp(s, 0, this.PYe.Size())), this.DCa.Normalize(0) ? (i = Vector2D_1.Vector2D.Create(), this.DCa.Multiply(s, i), t = Vector2D_1.Vector2D.Create(), i.Multiply(TWEEN_TIME, t), i = Vector2D_1.Vector2D.Create(this.Jjs.GetAnchorOffset()).AdditionEqual(t), this.OCa(i, 2, DRAG_TWEEN_TIME)) : this.DCa.Reset()
+        this.PYe.IsNearlyZero() || (s = MathCommon_1.MathCommon.Clamp(s, 0, this.PYe.Size())), this.DCa.Normalize(
+            0) ? (i = Vector2D_1.Vector2D.Create(), this.DCa.Multiply(s, i), t = Vector2D_1.Vector2D.Create(), i
+                .Multiply(TWEEN_TIME, t), i = Vector2D_1.Vector2D.Create(this.Jjs.GetAnchorOffset())
+                .AdditionEqual(t), this.OCa(i, 2, DRAG_TWEEN_TIME)) : this.DCa.Reset()
     }
     xCa() {
         this.TCa && (this.TCa.Kill(), this.TCa = void 0)
@@ -157,26 +192,32 @@ class BuildingMapMoveComponent {
         this.hEf && (this.hEf.Kill(), this.hEf = void 0)
     }
     OCa(t, i = 0, s = TWEEN_TIME) {
-        this.sRn(t), this.IsTweening = !0, this.xCa(), this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this.uGo, this.Jjs.GetAnchorOffset(), t.ToUeVector2D(!0), s, 0, i), this.TCa.OnCompleteCallBack.Bind(() => {
-            this.IsTweening = !1
-        })
+        this.sRn(t), this.IsTweening = !0, this.xCa(), this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1
+                .GlobalData.World, this.uGo, this.Jjs.GetAnchorOffset(), t.ToUeVector2D(!0), s, 0, i), this.TCa
+            .OnCompleteCallBack.Bind(() => {
+                this.IsTweening = !1
+            })
     }
     wCa(t, i = 0) {
         0 === i ? this.sRn(t) : 1 === i && this.GCa(t), this.Jjs.SetAnchorOffset(t.ToUeVector2D())
     }
     MoveToTarget([t, i], s = 0, h = TWEEN_TIME, e) {
-        this.Q_t.Reset(), this.Q_t.X = -t * this.MapScale, this.Q_t.Y = -i * this.MapScale, 0 !== h ? this.OCa(this.Q_t, s, h) : this.wCa(this.Q_t), e?.()
+        this.Q_t.Reset(), this.Q_t.X = -t * this.MapScale, this.Q_t.Y = -i * this.MapScale, 0 !== h ? this.OCa(this
+            .Q_t, s, h) : this.wCa(this.Q_t), e?.()
     }
     ScaleToTarget(t, i, s = 0, h = TWEEN_TIME, e = 0, r) {
         let o = t;
-        1 === e ? o = this.MapScale > t ? this.MapScale : t : 2 === e && (o = this.MapScale < t ? this.MapScale : t), 0 !== h ? this.fEf(o, i, s, h) : (this._Ef.Set(i[0], i[1]), this.SetScale(t, 4, this._Ef)), r?.()
+        1 === e ? o = this.MapScale > t ? this.MapScale : t : 2 === e && (o = this.MapScale < t ? this.MapScale :
+            t), 0 !== h ? this.fEf(o, i, s, h) : (this._Ef.Set(i[0], i[1]), this.SetScale(t, 4, this._Ef)), r?.()
     }
     fEf(t, i, s = 0, h = TWEEN_TIME) {
         this.IsTweening = !0, this.VCa();
         var e = this.Jjs.GetAnchorOffset();
-        this.uEf.Set(this.HCa, -e.X / this.HCa, -e.Y / this.HCa), this.cEf.Set(t, i[0], i[1]), this.hEf = UE.LTweenBPLibrary.Vector3To(GlobalData_1.GlobalData.World, this.lEf, this.uEf.ToUeVectorOld(), this.cEf.ToUeVectorOld(), h, 0, s), this.hEf.OnCompleteCallBack.Bind(() => {
-            this.IsTweening = !1
-        })
+        this.uEf.Set(this.HCa, -e.X / this.HCa, -e.Y / this.HCa), this.cEf.Set(t, i[0], i[1]), this.hEf = UE
+            .LTweenBPLibrary.Vector3To(GlobalData_1.GlobalData.World, this.lEf, this.uEf.ToUeVectorOld(), this.cEf
+                .ToUeVectorOld(), h, 0, s), this.hEf.OnCompleteCallBack.Bind(() => {
+                this.IsTweening = !1
+            })
     }
     Zjs() {
         var t = Global_1.Global.CharacterController;
@@ -192,13 +233,21 @@ class BuildingMapMoveComponent {
         this.zjs = t
     }
     SetScaleSafeArea(t, i) {
-        i < t ? (this.MapScaleSafeArea.Min = i * this.jCa, this.MapScaleSafeArea.Max = t * this.jCa, Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 10, "[MapMoveComponent]按照分辨率比例设置真实大小", ["设置最小", i], ["设置最大", t], ["真实最小", this.MapScaleSafeArea.Min], ["真实最大", this.MapScaleSafeArea.Max])) : (this.MapScaleSafeArea.Min = t * this.jCa, this.MapScaleSafeArea.Max = i * this.jCa, Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 10, "[MapMoveComponent]按照分辨率比例设置真实大小", ["设置最小", t], ["设置最大", i], ["真实最小", this.MapScaleSafeArea.Min], ["真实最大", this.MapScaleSafeArea.Max]))
+        i < t ? (this.MapScaleSafeArea.Min = i * this.jCa, this.MapScaleSafeArea.Max = t * this.jCa, Log_1.Log
+            .CheckInfo() && Log_1.Log.Info("MoonChasing", 10, "[MapMoveComponent]按照分辨率比例设置真实大小", ["设置最小", i], [
+                "设置最大", t
+            ], ["真实最小", this.MapScaleSafeArea.Min], ["真实最大", this.MapScaleSafeArea.Max])) : (this
+            .MapScaleSafeArea.Min = t * this.jCa, this.MapScaleSafeArea.Max = i * this.jCa, Log_1.Log
+            .CheckInfo() && Log_1.Log.Info("MoonChasing", 10, "[MapMoveComponent]按照分辨率比例设置真实大小", ["设置最小", t], [
+                "设置最大", i
+            ], ["真实最小", this.MapScaleSafeArea.Min], ["真实最大", this.MapScaleSafeArea.Max]))
     }
     SetMapMoveRebound(t, i) {
         this.ACa.X = t, this.ACa.Y = i
     }
     Destroy() {
-        this.xCa(), this.VCa(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo), (0, puerts_1.releaseManualReleaseDelegate)(this.dEf)
+        this.xCa(), this.VCa(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo), (0, puerts_1
+            .releaseManualReleaseDelegate)(this.dEf)
     }
     AddGamepadEvent() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GamepadMoveOverScreen, this.dUa)
@@ -214,22 +263,29 @@ class BuildingMapMoveComponent {
     }
     Mgt(t, i) {
         var s = i.TouchId;
-        t ? LguiEventSystemManager_1.LguiEventSystemManager.IsPressComponentIsValid(s) && this.wFo.set(s, i) : this.wFo.delete(s), this.Yjs.Reset(), this.wFo.forEach(t => {
-            this.eWs.Set(t.TouchPosition.X, t.TouchPosition.Y), this.Yjs.AdditionEqual(this.eWs)
-        }), 0 < this.wFo.size && this.Yjs.DivisionEqual(this.wFo.size)
+        t ? LguiEventSystemManager_1.LguiEventSystemManager.IsPressComponentIsValid(s) && this.wFo.set(s, i) : this
+            .wFo.delete(s), this.Yjs.Reset(), this.wFo.forEach(t => {
+                this.eWs.Set(t.TouchPosition.X, t.TouchPosition.Y), this.Yjs.AdditionEqual(this.eWs)
+            }), 0 < this.wFo.size && this.Yjs.DivisionEqual(this.wFo.size)
     }
     tWs() {
         var t, i;
         this.IsInMultiTouch && ({
-            State: t,
-            ChangeRate: i
-        } = TouchFingerManager_1.TouchFingerManager.GetFingerExpandCloseType(TouchFingerDefine_1.EFingerIndex.One, TouchFingerDefine_1.EFingerIndex.Two), t !== TouchFingerDefine_1.EFingerExpandCloseType.None) && this.SetScale(this.HCa + i, 1)
+                State: t,
+                ChangeRate: i
+            } = TouchFingerManager_1.TouchFingerManager.GetFingerExpandCloseType(TouchFingerDefine_1
+                .EFingerIndex.One, TouchFingerDefine_1.EFingerIndex.Two), t !== TouchFingerDefine_1
+            .EFingerExpandCloseType.None) && this.SetScale(this.HCa + i, 1)
     }
     BindTouch() {
-        InputDistributeController_1.InputDistributeController.BindTouches([TouchFingerDefine_1.EFingerIndex.One, TouchFingerDefine_1.EFingerIndex.Two], this.Eqt)
+        InputDistributeController_1.InputDistributeController.BindTouches([TouchFingerDefine_1.EFingerIndex.One,
+            TouchFingerDefine_1.EFingerIndex.Two
+        ], this.Eqt)
     }
     UnbindTouch() {
-        InputDistributeController_1.InputDistributeController.UnBindTouches([TouchFingerDefine_1.EFingerIndex.One, TouchFingerDefine_1.EFingerIndex.Two], this.Eqt)
+        InputDistributeController_1.InputDistributeController.UnBindTouches([TouchFingerDefine_1.EFingerIndex.One,
+            TouchFingerDefine_1.EFingerIndex.Two
+        ], this.Eqt)
     }
     GetMapItem() {
         return this.Jjs
@@ -238,13 +294,17 @@ class BuildingMapMoveComponent {
         this.GE1 = t
     }
     AddMoveListener(t = !0) {
-        this.SwitchOnMove(t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapDragMoveForward, this.i3o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapDragMoveRight, this.o3o)
+        this.SwitchOnMove(t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapDragMoveForward, this.i3o),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapDragMoveRight, this.o3o)
     }
     RemoveMoveListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapDragMoveForward, this.i3o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapDragMoveRight, this.o3o)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapDragMoveForward, this.i3o), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.MapDragMoveRight, this.o3o)
     }
     TickMove() {
-        (this.e3o || this.t3o) && (this.QR1.FromUeVector2D(this.Jjs.GetAnchorOffset()), this.e3o && (this.QR1.AdditionEqual(this.QFo), this.e3o = !1), this.t3o && (this.QR1.AdditionEqual(this.XFo), this.t3o = !1), this.wCa(this.QR1, 0))
+        (this.e3o || this.t3o) && (this.QR1.FromUeVector2D(this.Jjs.GetAnchorOffset()), this.e3o && (this.QR1
+            .AdditionEqual(this.QFo), this.e3o = !1), this.t3o && (this.QR1.AdditionEqual(this.XFo), this
+            .t3o = !1), this.wCa(this.QR1, 0))
     }
     GetOffsetDisRelativeToViewportCenterRatio(t, i) {
         return [Math.abs(t) * this.MapScale / (this.PYe.X / 2), Math.abs(i) * this.MapScale / (this.PYe.Y / 2)]

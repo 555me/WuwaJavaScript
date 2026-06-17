@@ -12,6 +12,7 @@ function parseMp4FinishQuestFlagToSet(e) {
     return r
 }
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.parseMp4FinishQuestFlagToSet = void 0, exports.parseMp4FinishQuestFlagToSet = parseMp4FinishQuestFlagToSet;
+        value: !0
+    }), exports.parseMp4FinishQuestFlagToSet = void 0, exports.parseMp4FinishQuestFlagToSet =
+    parseMp4FinishQuestFlagToSet;
 //# sourceMappingURL=ResourceUpdateUtils.js.map

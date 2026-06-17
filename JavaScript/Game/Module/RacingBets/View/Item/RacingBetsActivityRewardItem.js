@@ -37,11 +37,21 @@ class RacingBetsActivityRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     async RefreshAsync(t, i, e) {
         this.$Tt = t;
-        t = this.$Tt.GetRewardList(), await this.H3e.RefreshByDataAsync(t), this.GetText(0).ShowTextNew(this.$Tt.GetRewardName()), this.GetText(1).SetText(this.$Tt.GetProgressText()), t = this.$Tt.GetTaskStatus();
-        this.RefreshState(t), this.GetText(8).ShowTextNew("Dango_CurrencyPage_Status_1"), this.GetText(4).ShowTextNew("Dango_CurrencyPage_Status_2"), this.GetText(9).ShowTextNew("Dango_CurrencyPage_Status_3")
+        t = this.$Tt.GetRewardList(), await this.H3e.RefreshByDataAsync(t), this.GetText(0)
+            .ShowTextNew(this.$Tt.GetRewardName()), this.GetText(1)
+            .SetText(this.$Tt.GetProgressText()), t = this.$Tt.GetTaskStatus();
+        this.RefreshState(t), this.GetText(8)
+            .ShowTextNew("Dango_CurrencyPage_Status_1"), this.GetText(4)
+            .ShowTextNew("Dango_CurrencyPage_Status_2"), this.GetText(9)
+            .ShowTextNew("Dango_CurrencyPage_Status_3")
     }
     RefreshState(t) {
-        this.GetButton(3).RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish), this.GetButton(2).RootUIComp.SetUIActive(!1), this.GetText(4).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Undone), this.GetSprite(5).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Received), this.GetItem(10).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish)
+        this.GetButton(3)
+            .RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish), this.GetButton(2)
+            .RootUIComp.SetUIActive(!1), this.GetText(4)
+            .SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Undone), this.GetSprite(5)
+            .SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Received), this.GetItem(10)
+            .SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish)
     }
     BindClickGetButtonCallBack(t) {
         this.Itp = t

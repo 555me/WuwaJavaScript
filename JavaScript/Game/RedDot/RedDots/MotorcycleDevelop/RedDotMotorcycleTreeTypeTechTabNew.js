@@ -10,7 +10,9 @@ class RedDotMotorcycleTreeTypeTechTabNew extends RedDotBase_1.RedDotBase {
         return !0
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.MotorDevelopInfoUpdate, EventDefine_1.EEventName.MotorDevelopTechTreeUpdate, EventDefine_1.EEventName.MotorDevelopTreeTypeRedDotUpdate]
+        return [EventDefine_1.EEventName.MotorDevelopInfoUpdate, EventDefine_1.EEventName
+            .MotorDevelopTechTreeUpdate, EventDefine_1.EEventName.MotorDevelopTreeTypeRedDotUpdate
+        ]
     }
     OnCheck(e) {
         return ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasNewTechTree(e)

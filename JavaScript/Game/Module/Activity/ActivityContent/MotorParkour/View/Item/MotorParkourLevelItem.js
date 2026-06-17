@@ -10,9 +10,10 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
 class MotorParkourLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.TDe = void 0, this.OnToggleCallback = t => {}, this.N8e = () => {
-            this.Pe.IsUnLock || this.OnDeselected(!1), this.OnToggleCallback?.(this.Pe)
-        }
+        super(...arguments), this.Pe = void 0, this.TDe = void 0, this.OnToggleCallback = t => {}, this.N8e =
+        () => {
+                this.Pe.IsUnLock || this.OnDeselected(!1), this.OnToggleCallback?.(this.Pe)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,12 +29,19 @@ class MotorParkourLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).bLockStateOnSelect = !0
+        this.GetExtendToggle(0)
+            .bLockStateOnSelect = !0
     }
     async RefreshAsync(t, e, i) {
         this.Pe = t;
         var s = this.GetUiExtendToggleTextureTransition(5);
-        await this.SetExtendToggleTextureTransitionGroupByPath(t.SelectedSmallBgTexture, s, [3, 4, 5]), await this.SetExtendToggleTextureTransitionGroupByPath(t.SmallBgTexture, s, [0, 1, 2]), this.GetArtText(2)?.SetText(t.Id.toString()), this.GetItem(3)?.SetUIActive(t.IsFinished), this.GetItem(4)?.SetUIActive(!t.IsUnLock), this.GetItem(6)?.SetUIActive(t.HasLevelRedDot), this.Pe && !this.Pe.IsUnLock ? this.kot() : this.xHe()
+        await this.SetExtendToggleTextureTransitionGroupByPath(t.SelectedSmallBgTexture, s, [3, 4, 5]),
+            await this.SetExtendToggleTextureTransitionGroupByPath(t.SmallBgTexture, s, [0, 1, 2]), this
+            .GetArtText(2)
+            ?.SetText(t.Id.toString()), this.GetItem(3)
+            ?.SetUIActive(t.IsFinished), this.GetItem(4)
+            ?.SetUIActive(!t.IsUnLock), this.GetItem(6)
+            ?.SetUIActive(t.HasLevelRedDot), this.Pe && !this.Pe.IsUnLock ? this.kot() : this.xHe()
     }
     hmd() {
         this.Pe && this.Pe.IsUnLock && this.RefreshAsync(this.Pe, !1, 0)
@@ -47,10 +55,15 @@ class MotorParkourLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
         void 0 !== this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0)?.SetToggleState(1), this.Pe.HasLevelRedDot && (this.Pe.ReadLevelRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Pe.ActivityId)), this.GetItem(6)?.SetUIActive(this.Pe.HasLevelRedDot)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(1), this.Pe.HasLevelRedDot && (this.Pe.ReadLevelRedDot(), EventSystem_1.EventSystem
+                .Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Pe.ActivityId)), this.GetItem(
+                6)
+            ?.SetUIActive(this.Pe.HasLevelRedDot)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0)?.SetToggleState(0)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(0)
     }
     GetKey(t, e) {
         return t.Id

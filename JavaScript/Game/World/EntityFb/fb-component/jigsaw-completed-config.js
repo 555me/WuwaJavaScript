@@ -11,10 +11,12 @@ class JigsawCompletedConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsJigsawCompletedConfig(t, e) {
-        return (e || new JigsawCompletedConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new JigsawCompletedConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsJigsawCompletedConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new JigsawCompletedConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new JigsawCompletedConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isSilentPiece() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class JigsawCompletedConfig {
         return t.endObject()
     }
     static createJigsawCompletedConfig(t, e, i) {
-        return JigsawCompletedConfig.startJigsawCompletedConfig(t), JigsawCompletedConfig.addIsSilentPiece(t, e), JigsawCompletedConfig.addIsSilentFoundation(t, i), JigsawCompletedConfig.endJigsawCompletedConfig(t)
+        return JigsawCompletedConfig.startJigsawCompletedConfig(t), JigsawCompletedConfig.addIsSilentPiece(t, e),
+            JigsawCompletedConfig.addIsSilentFoundation(t, i), JigsawCompletedConfig.endJigsawCompletedConfig(t)
     }
 }
 exports.JigsawCompletedConfig = JigsawCompletedConfig;

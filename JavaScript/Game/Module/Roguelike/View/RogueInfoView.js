@@ -15,17 +15,20 @@ const UE = require("ue"),
     TopPanel_1 = require("./TopPanel");
 class RogueInfoView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.TopPanel = void 0, this.ElementPanel = void 0, this.TokenDetailPage = void 0, this.OverviewPage = void 0, this.who = void 0, this.HLn = void 0, this.SDn = void 0, this.Bho = () => {
-            this.OverviewPage?.SetViewModel(this.HLn), this.TokenDetailPage?.SetViewModel(this.HLn), this.TokenDetailPage?.RefreshSelectedDetail(), this.who?.Refresh(this.HLn.SpecialEntryList)
-        }, this.bho = (e, i) => {
-            this.TokenDetailPage.OnSelected(e, i)
-        }, this.qho = e => {
-            1 === e && this.ChangePage(0)
-        }, this.Gho = e => {
-            1 === e && this.ChangePage(1)
-        }, this.Nho = e => {
-            1 === e && this.ChangePage(2)
-        }
+        super(...arguments), this.TopPanel = void 0, this.ElementPanel = void 0, this.TokenDetailPage = void 0,
+            this.OverviewPage = void 0, this.who = void 0, this.HLn = void 0, this.SDn = void 0, this.Bho =
+        () => {
+                this.OverviewPage?.SetViewModel(this.HLn), this.TokenDetailPage?.SetViewModel(this.HLn), this
+                    .TokenDetailPage?.RefreshSelectedDetail(), this.who?.Refresh(this.HLn.SpecialEntryList)
+            }, this.bho = (e, i) => {
+                this.TokenDetailPage.OnSelected(e, i)
+            }, this.qho = e => {
+                1 === e && this.ChangePage(0)
+            }, this.Gho = e => {
+                1 === e && this.ChangePage(1)
+            }, this.Nho = e => {
+                1 === e && this.ChangePage(2)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -48,21 +51,35 @@ class RogueInfoView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeInfoSelectedToken, this.bho), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeDataUpdate, this.Bho)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeInfoSelectedToken, this.bho),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeDataUpdate, this.Bho)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeInfoSelectedToken, this.bho), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeDataUpdate, this.Bho)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeInfoSelectedToken, this.bho),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeDataUpdate, this.Bho)
     }
     async OnBeforeStartAsync() {
-        this.lf0(), this.ElementPanel = new ElementPanel_1.ElementPanel, this.TokenDetailPage = new RogueInfoViewTokenDetail_1.RogueInfoViewTokenDetail, this.OverviewPage = new RogueInfoOverview_1.RogueInfoOverview, this.who = new RogueInfoSpecialView_1.RogueInfoSpecialView, this.TopPanel = new TopPanel_1.TopPanel, await this.ElementPanel.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), await this.OverviewPage.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), await this.who.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), await this.TokenDetailPage.CreateByActorAsync(this.GetItem(6).GetOwner()), await this.TopPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.HLn.ShowCurrency && await this.TopPanel.RefreshCurrency([RoguelikeDefine_1.INSIDE_CURRENCY_ID])
+        this.lf0(), this.ElementPanel = new ElementPanel_1.ElementPanel, this.TokenDetailPage =
+            new RogueInfoViewTokenDetail_1.RogueInfoViewTokenDetail, this.OverviewPage = new RogueInfoOverview_1
+            .RogueInfoOverview, this.who = new RogueInfoSpecialView_1.RogueInfoSpecialView, this.TopPanel =
+            new TopPanel_1.TopPanel, await this.ElementPanel.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner()), await this.OverviewPage.CreateThenShowByActorAsync(this.GetItem(7)
+                .GetOwner()), await this.who.CreateThenShowByActorAsync(this.GetItem(10)
+                .GetOwner()), await this.TokenDetailPage.CreateByActorAsync(this.GetItem(6)
+                .GetOwner()), await this.TopPanel.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.HLn.ShowCurrency && await this.TopPanel.RefreshCurrency([RoguelikeDefine_1
+                .INSIDE_CURRENCY_ID
+            ])
     }
     OnStart() {
         this.TopPanel.CloseCallback = () => {
             this.CloseMe()
-        }, this.ElementPanel.Refresh(this.HLn.GetElementInfoList()), this.OverviewPage.SetViewModel(this.HLn), this.TokenDetailPage.SetViewModel(this.HLn), this.who.Refresh(this.HLn.SpecialEntryList);
+        }, this.ElementPanel.Refresh(this.HLn.GetElementInfoList()), this.OverviewPage.SetViewModel(this
+            .HLn), this.TokenDetailPage.SetViewModel(this.HLn), this.who.Refresh(this.HLn.SpecialEntryList);
         var e = this.HLn.DefaultPage,
             i = this.CT0(e);
-        this.GetExtendToggle(i).SetToggleState(1, !1), this.ChangePage(e)
+        this.GetExtendToggle(i)
+            .SetToggleState(1, !1), this.ChangePage(e)
     }
     CT0(e) {
         switch (e) {
@@ -75,7 +92,19 @@ class RogueInfoView extends UiViewBase_1.UiViewBase {
         }
     }
     ChangePage(e) {
-        void 0 !== this.SDn && (0 === this.SDn ? this.OverviewPage : 1 === this.SDn ? this.TokenDetailPage : this.who).UiViewSequence.PlaySequence("Close"), this.TokenDetailPage.SetActive(1 === e), this.OverviewPage.SetActive(0 === e), this.who.SetActive(2 === e), this.TokenDetailPage.Update(this.HLn.BuffEntryList), 0 === e ? (this.GetItem(8).SetUIActive(!1), this.OverviewPage.UiViewSequence.PlaySequence("Start")) : 1 === e ? (this.TokenDetailPage.UiViewSequence.PlaySequence("Start"), e = this.HLn.IsBuffEntryEmpty(), this.GetItem(8).SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "RogueNoTokenTips"), e || this.TokenDetailPage.SelectFirstGrid()) : (this.who.UiViewSequence.PlaySequence("Start"), this.GetItem(8).SetUIActive(this.HLn.IsSpecialEntryEmpty()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "RogueNoSpecialTips"))
+        void 0 !== this.SDn && (0 === this.SDn ? this.OverviewPage : 1 === this.SDn ? this.TokenDetailPage :
+                this.who)
+            .UiViewSequence.PlaySequence("Close"), this.TokenDetailPage.SetActive(1 === e), this.OverviewPage
+            .SetActive(0 === e), this.who.SetActive(2 === e), this.TokenDetailPage.Update(this.HLn
+                .BuffEntryList), 0 === e ? (this.GetItem(8)
+                .SetUIActive(!1), this.OverviewPage.UiViewSequence.PlaySequence("Start")) : 1 === e ? (this
+                .TokenDetailPage.UiViewSequence.PlaySequence("Start"), e = this.HLn.IsBuffEntryEmpty(), this
+                .GetItem(8)
+                .SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "RogueNoTokenTips"), e ||
+                this.TokenDetailPage.SelectFirstGrid()) : (this.who.UiViewSequence.PlaySequence("Start"), this
+                .GetItem(8)
+                .SetUIActive(this.HLn.IsSpecialEntryEmpty()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                    11), "RogueNoSpecialTips"))
     }
     lf0() {
         var e = this.OpenParam;

@@ -13,9 +13,11 @@ const UE = require("ue"),
     RogueBattlePhantomAffix_1 = require("./RogueBattlePhantomAffix");
 class RogueBattlePhantomItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.SelectCallBack = void 0, this.Data = void 0, this.AffixLayout = void 0, this.eTt = () => {
-            this.SelectCallBack && (1 === this.GetExtendToggle(5).GetToggleState() ? this.SelectCallBack(this.GridIndex) : this.SelectCallBack(void 0))
-        }, this.d5c = () => new RogueBattlePhantomAffix_1.RogueBattlePhantomAffix
+        super(...arguments), this.SelectCallBack = void 0, this.Data = void 0, this.AffixLayout = void 0, this
+            .eTt = () => {
+                this.SelectCallBack && (1 === this.GetExtendToggle(5)
+                    .GetToggleState() ? this.SelectCallBack(this.GridIndex) : this.SelectCallBack(void 0))
+            }, this.d5c = () => new RogueBattlePhantomAffix_1.RogueBattlePhantomAffix
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,13 +36,23 @@ class RogueBattlePhantomItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.AffixLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.d5c), await Promise.resolve()
+        this.AffixLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.d5c), await Promise
+            .resolve()
     }
     Refresh(e, t, i) {
         var s;
-        e.uIc ? (this.Data = e, (s = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResPokemon(e.uIc.v9n)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.PokemonName), this.SetTextureByPath(s.PokemonIcon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s.PokemonSkillDesc), this.GetText(2).SetUIActive(1 === ModelManager_1.ModelManager.RogueBattleModel.DescMode), (s = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResQualityConfig(s.Quality)) && (this.SetTextureByPath(s.PhantomBgA, this.GetTexture(6)), this.SetTextureByPath(s.PhantomBgB, this.GetTexture(7))), s = new UiAsyncTask_1.UiAsyncTask("RogueBattlePhantomItem.Refresh", async () => {
-            await this.AffixLayout.RefreshByDataAsync(e.uIc.e5c)
-        }), this.RunAsyncTask(s))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "不是声骸类型的数据", ["Type", e.hIc])
+        e.uIc ? (this.Data = e, (s = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResPokemon(e.uIc
+            .v9n)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.PokemonName), this
+            .SetTextureByPath(s.PokemonIcon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(2), s.PokemonSkillDesc), this.GetText(2)
+            .SetUIActive(1 === ModelManager_1.ModelManager.RogueBattleModel.DescMode), (s =
+                ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResQualityConfig(s.Quality)) &&
+            (this.SetTextureByPath(s.PhantomBgA, this.GetTexture(6)), this.SetTextureByPath(s
+                .PhantomBgB, this.GetTexture(7))), s = new UiAsyncTask_1.UiAsyncTask(
+                "RogueBattlePhantomItem.Refresh", async () => {
+                    await this.AffixLayout.RefreshByDataAsync(e.uIc.e5c)
+                }), this.RunAsyncTask(s))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34,
+            "不是声骸类型的数据", ["Type", e.hIc])
     }
     OnSelected(e) {
         ModelManager_1.ModelManager.RogueBattleModel.SelectGainData = this.Data

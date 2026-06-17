@@ -8,7 +8,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class SilentAreaDetectDynamicItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.O8e = void 0, this.k8e = void 0, this.F8e = void 0, this.V8e = void 0
+        super(...arguments), this.Data = void 0, this.O8e = void 0, this.k8e = void 0, this.F8e = void 0, this
+            .V8e = void 0
     }
     async Init(t) {
         await super.CreateByActorAsync(t.GetOwner(), void 0, !0)
@@ -20,7 +21,8 @@ class SilentAreaDetectDynamicItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.O8e || (this.O8e = new SilentCategoryItem(this.GetItem(0))), this.k8e || (this.k8e = new SilentResultItem(this.GetItem(1)))
+        this.O8e || (this.O8e = new SilentCategoryItem(this.GetItem(0))), this.k8e || (this.k8e =
+            new SilentResultItem(this.GetItem(1)))
     }
     GetUsingItem(t) {
         if (t.SilentAreaDetectionData) {
@@ -31,7 +33,10 @@ class SilentAreaDetectDynamicItem extends UiPanelBase_1.UiPanelBase {
         return i.GetOwner()
     }
     Update(t, i) {
-        this.Data = t, this.k8e.SetActive(!1), this.O8e.SetActive(!1), t.SilentAreaDetectionData ? (this.k8e.SetActive(!0), this.k8e.Update(t.SilentAreaDetectionData), this.k8e.BindResultCallback(this.V8e)) : (this.O8e.SetActive(!0), this.O8e.Update([t.SilentAreaTitleData, t.IsShow]), this.O8e.BindCategoryCallback(this.F8e))
+        this.Data = t, this.k8e.SetActive(!1), this.O8e.SetActive(!1), t.SilentAreaDetectionData ? (this.k8e
+            .SetActive(!0), this.k8e.Update(t.SilentAreaDetectionData), this.k8e.BindResultCallback(this
+                .V8e)) : (this.O8e.SetActive(!0), this.O8e.Update([t.SilentAreaTitleData, t.IsShow]), this
+            .O8e.BindCategoryCallback(this.F8e))
     }
     BindClickCategoryCallback(t) {
         this.F8e = t
@@ -49,9 +54,10 @@ class SilentAreaDetectDynamicItem extends UiPanelBase_1.UiPanelBase {
 exports.SilentAreaDetectDynamicItem = SilentAreaDetectDynamicItem;
 class SilentCategoryItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.$Ve = void 0, this.H8e = void 0, this.Pe = void 0, this.j8e = !1, this.OnClickExtendToggle = t => {
-            this.j8e = !this.j8e, this.H8e && this.H8e(this.Pe.TypeDescription, this.$Ve, this.j8e)
-        }, this.CreateThenShowByActor(t.GetOwner())
+        super(), this.$Ve = void 0, this.H8e = void 0, this.Pe = void 0, this.j8e = !1, this
+            .OnClickExtendToggle = t => {
+                this.j8e = !this.j8e, this.H8e && this.H8e(this.Pe.TypeDescription, this.$Ve, this.j8e)
+            }, this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -71,19 +77,25 @@ class SilentCategoryItem extends UiPanelBase_1.UiPanelBase {
         })
     }
     OnBeforeDestroy() {
-        this.W8e(), this.Pe = void 0, this.$Ve.OnPostAudioEvent.Unbind(), this.$Ve.OnPostAudioStateEvent.Unbind()
+        this.W8e(), this.Pe = void 0, this.$Ve.OnPostAudioEvent.Unbind(), this.$Ve.OnPostAudioStateEvent
+        .Unbind()
     }
     Update(t) {
-        this.Pe = t[0], this.j8e = t[1], LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Pe.TitleName), this.GetExtendToggle(0).SetToggleState(this.j8e ? 1 : 0, !1), this.K8e()
+        this.Pe = t[0], this.j8e = t[1], LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Pe
+            .TitleName), this.GetExtendToggle(0)
+            .SetToggleState(this.j8e ? 1 : 0, !1), this.K8e()
     }
     K8e() {
-        RedDotController_1.RedDotController.BindRedDot("AdventureFirstAwardCategory", this.GetItem(3), void 0, this.Pe.TypeDescription)
+        RedDotController_1.RedDotController.BindRedDot("AdventureFirstAwardCategory", this.GetItem(3), void 0,
+            this.Pe.TypeDescription)
     }
     W8e() {
-        this.Pe && RedDotController_1.RedDotController.UnBindGivenUi("AdventureFirstAwardCategory", this.GetItem(3), this.Pe.TypeDescription)
+        this.Pe && RedDotController_1.RedDotController.UnBindGivenUi("AdventureFirstAwardCategory", this
+            .GetItem(3), this.Pe.TypeDescription)
     }
     RefreshRedDot(t) {
-        this.GetItem(3).SetUIActive(t)
+        this.GetItem(3)
+            .SetUIActive(t)
     }
     BindCategoryCallback(t) {
         this.H8e = t
@@ -117,20 +129,27 @@ class SilentResultItem extends UiPanelBase_1.UiPanelBase {
         })
     }
     OnBeforeDestroy() {
-        this.W8e(), this.Pe = void 0, this.$Ve.OnPostAudioEvent.Unbind(), this.$Ve.OnPostAudioStateEvent.Unbind()
+        this.W8e(), this.Pe = void 0, this.$Ve.OnPostAudioEvent.Unbind(), this.$Ve.OnPostAudioStateEvent
+        .Unbind()
     }
     Update(t) {
         this.Pe = t;
         var i = this.GetText(4),
             s = t.Conf.Name,
-            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, s), this.GetText(3).SetUIActive(!1), this.GetTexture(1).SetUIActive(!1), this.GetItem(2));
-        t.IsLock ? (s.SetUIActive(!0), i.SetUIActive(!1)) : (s.SetUIActive(!1), i.SetUIActive(!0)), this.GetSprite(5).SetUIActive(t.IsTargeting), this.K8e()
+            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, s), this.GetText(3)
+                .SetUIActive(!1), this.GetTexture(1)
+                .SetUIActive(!1), this.GetItem(2));
+        t.IsLock ? (s.SetUIActive(!0), i.SetUIActive(!1)) : (s.SetUIActive(!1), i.SetUIActive(!0)), this
+            .GetSprite(5)
+            .SetUIActive(t.IsTargeting), this.K8e()
     }
     K8e() {
-        RedDotController_1.RedDotController.BindRedDot("AdventureFirstAwardResult", this.GetItem(6), void 0, this.Pe.Conf.Id)
+        RedDotController_1.RedDotController.BindRedDot("AdventureFirstAwardResult", this.GetItem(6), void 0,
+            this.Pe.Conf.Id)
     }
     W8e() {
-        this.Pe && RedDotController_1.RedDotController.UnBindGivenUi("AdventureFirstAwardResult", this.GetItem(6), this.Pe.Conf.Id)
+        this.Pe && RedDotController_1.RedDotController.UnBindGivenUi("AdventureFirstAwardResult", this.GetItem(
+            6), this.Pe.Conf.Id)
     }
     BindResultCallback(t) {
         this.Q8e = t

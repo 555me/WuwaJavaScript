@@ -29,7 +29,8 @@ class DailyAdventureTaskController extends UiControllerBase_1.UiControllerBase {
     }
     static dOe(e) {
         let r = 0;
-        1 < e.length && (a = ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(e[0]), r = a ? e[0] : e[1]);
+        1 < e.length && (a = ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(e[0]), r = a ? e[0] : e[
+            1]);
         var a = {
             MarkId: r,
             MarkType: 0,

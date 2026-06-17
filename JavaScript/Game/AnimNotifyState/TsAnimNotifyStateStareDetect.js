@@ -15,18 +15,22 @@ class StareDetectParams {
 }
 class TsAnimNotifyStateStareDetect extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.发送GameplayEvent = void 0, this.持续时间 = 0, this.距离区间 = void 0, this.水平区间 = void 0, this.垂直区间 = void 0, this.ParamsMap = new Map
+        super(...arguments), this.发送GameplayEvent = void 0, this.持续时间 = 0, this.距离区间 = void 0, this.水平区间 =
+            void 0, this.垂直区间 = void 0, this.ParamsMap = new Map
     }
     Constructor() {
         this.ParamsMap = new Map
     }
     K2_NotifyBegin(t, e, s) {
         var r;
-        return t.GetOwner() instanceof TsBaseCharacter_1.default && (r = new StareDetectParams, this.ParamsMap.set(t, r), !0)
+        return t.GetOwner() instanceof TsBaseCharacter_1.default && (r = new StareDetectParams, this.ParamsMap
+            .set(t, r), !0)
     }
     K2_NotifyTick(t, e, s) {
         var r, i, a = t.GetOwner();
-        return a instanceof TsBaseCharacter_1.default && !!(r = this.ParamsMap.get(t)) && (i = a.CharacterActorComponent, this.StareDetect(i) && (r.NowTime += s), r.NowTime > this.持续时间 && (this.ParamsMap.delete(t), this.SendGameplayEvent(a.EntityId)), !0)
+        return a instanceof TsBaseCharacter_1.default && !!(r = this.ParamsMap.get(t)) && (i = a
+            .CharacterActorComponent, this.StareDetect(i) && (r.NowTime += s), r.NowTime > this.持续时间 && (
+                this.ParamsMap.delete(t), this.SendGameplayEvent(a.EntityId)), !0)
     }
     K2_NotifyEnd(t, e) {
         return t.GetOwner() instanceof TsBaseCharacter_1.default && (this.ParamsMap.delete(t), !0)
@@ -37,7 +41,8 @@ class TsAnimNotifyStateStareDetect extends UE.KuroAnimNotifyState {
     StareDetect(t) {
         var e = t.ActorForward,
             t = t.ActorLocation,
-            t = Global_1.Global.CharacterCameraManager.D_GetCameraLocation().op_Subtraction(t),
+            t = Global_1.Global.CharacterCameraManager.D_GetCameraLocation()
+            .op_Subtraction(t),
             s = UE.VectorDouble.CrossProduct(e, Vector_1.Vector.UpVectorDouble),
             r = MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(e, t, Vector_1.Vector.UpVectorDouble),
             e = MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(e, t, s),
@@ -48,7 +53,8 @@ class TsAnimNotifyStateStareDetect extends UE.KuroAnimNotifyState {
         return !!(t && r && e)
     }
     SendGameplayEvent(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 19)?.SendGameplayEventToActor(this.发送GameplayEvent)
+        EntitySystem_1.EntitySystem.GetComponent(t, 19)
+            ?.SendGameplayEventToActor(this.发送GameplayEvent)
     }
     AngleInRangeDeg(t, e) {
         var t = MathUtils_1.MathUtils.NormalizeDeg180(t),

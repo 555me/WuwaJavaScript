@@ -27,7 +27,8 @@ class LogicTreeContainer {
         (this.BehaviorTree = e) && (this.vYt = !0)
     }
     d$1() {
-        this.BehaviorTree && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TearDownGeneralLogicTree, this.TreeId, this.TreeConfigId), this.BehaviorTree = void 0)
+        this.BehaviorTree && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TearDownGeneralLogicTree, this
+            .TreeId, this.TreeConfigId), this.BehaviorTree = void 0)
     }
     GetNode(e) {
         return this.Tree?.GetNode(e)

@@ -20,7 +20,8 @@ class DetailViewCardItem extends CommonBaseCardItem_1.CommonBaseCardItem {
     }
     Refresh(e) {
         var t = {
-                CardId: (this.Data = e).CardId,
+                CardId: (this.Data = e)
+                    .CardId,
                 Cost: e.Cost,
                 Attack: e.Attack,
                 Life: e.Life,
@@ -30,14 +31,18 @@ class DetailViewCardItem extends CommonBaseCardItem_1.CommonBaseCardItem {
                 CanToggleExecuteChange: this.Bpt,
                 OutlookUnlocked: e.OutlookUnlocked
             },
-            t = (this.GetComponent(0)?.Refresh(t), this.GetComponent(1)?.Refresh(t), {
-                CardSpineData: e.CardSpineData,
-                ShowSpine: 1 === e.CardFaceType
-            });
-        this.GetComponent(9)?.Refresh(t), this.RefreshIsLocked()
+            t = (this.GetComponent(0)
+                ?.Refresh(t), this.GetComponent(1)
+                ?.Refresh(t), {
+                    CardSpineData: e.CardSpineData,
+                    ShowSpine: 1 === e.CardFaceType
+                });
+        this.GetComponent(9)
+            ?.Refresh(t), this.RefreshIsLocked()
     }
     RefreshIsLocked() {
-        this.GetComponent(2)?.Refresh(this.Data.IsLock)
+        this.GetComponent(2)
+            ?.Refresh(this.Data.IsLock)
     }
 }
 exports.DetailViewCardItem = DetailViewCardItem;

@@ -1,10 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionOpenSystemBoardWithReturn = exports.unionToUnionOpenSystemBoardWithReturn = exports.UnionOpenSystemBoardWithReturn = void 0;
+        value: !0
+    }), exports.unionListToUnionOpenSystemBoardWithReturn = exports.unionToUnionOpenSystemBoardWithReturn = exports
+    .UnionOpenSystemBoardWithReturn = void 0;
 const open_confirm_box_with_return_js_1 = require("../fb-action/open-confirm-box-with-return.js"),
     open_fishing_item_delivery_with_return_js_1 = require("../fb-action/open-fishing-item-delivery-with-return.js"),
-    open_soaring_challenge_result_with_return_js_1 = require("../fb-action/open-soaring-challenge-result-with-return.js");
+    open_soaring_challenge_result_with_return_js_1 = require(
+        "../fb-action/open-soaring-challenge-result-with-return.js");
 var UnionOpenSystemBoardWithReturn;
 
 function unionToUnionOpenSystemBoardWithReturn(e, n) {
@@ -35,7 +37,12 @@ function unionListToUnionOpenSystemBoardWithReturn(e, n, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.OpenConfirmBoxWithReturn = 1] = "OpenConfirmBoxWithReturn", e[e.OpenFishingItemDeliveryWithReturn = 2] = "OpenFishingItemDeliveryWithReturn", e[e.OpenSoaringChallengeResultWithReturn = 3] = "OpenSoaringChallengeResultWithReturn"
-}(UnionOpenSystemBoardWithReturn = exports.UnionOpenSystemBoardWithReturn || (exports.UnionOpenSystemBoardWithReturn = {})), exports.unionToUnionOpenSystemBoardWithReturn = unionToUnionOpenSystemBoardWithReturn, exports.unionListToUnionOpenSystemBoardWithReturn = unionListToUnionOpenSystemBoardWithReturn;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.OpenConfirmBoxWithReturn = 1] = "OpenConfirmBoxWithReturn", e[e
+        .OpenFishingItemDeliveryWithReturn = 2] = "OpenFishingItemDeliveryWithReturn", e[e
+        .OpenSoaringChallengeResultWithReturn = 3] = "OpenSoaringChallengeResultWithReturn"
+}(UnionOpenSystemBoardWithReturn = exports.UnionOpenSystemBoardWithReturn || (exports
+    .UnionOpenSystemBoardWithReturn = {})), exports.unionToUnionOpenSystemBoardWithReturn =
+    unionToUnionOpenSystemBoardWithReturn, exports.unionListToUnionOpenSystemBoardWithReturn =
+    unionListToUnionOpenSystemBoardWithReturn;
 //# sourceMappingURL=union-open-system-board-with-return.js.map

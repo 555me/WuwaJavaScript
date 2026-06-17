@@ -31,45 +31,55 @@ class KurotatoLevelSelectViewData {
 exports.KurotatoLevelSelectViewData = KurotatoLevelSelectViewData;
 class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.ITp = void 0, this.CNe = void 0, this.Scg = [], this.hLt = 1, this.ATp = void 0, this.lqe = void 0, this.UTp = void 0, this.cNo = void 0, this.T8e = void 0, this.DTp = void 0, this.sR0 = void 0, this.I8a = void 0, this.Bco = (t, e) => {
-            this.ITp.LevelId = t, this.ATp = this.CNe.GetKurotatoLevelData(t), this.UTp.RefreshProxyDirectly(this.hLt), this.hLt = e, this.UTp.RefreshProxyDirectly(e), this.Og(), this.ws0(), this.PlayOrReplaySequence("Switch")
-        }, this.aui = t => this.ITp.LevelId === t, this.kTp = e => {
-            var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ITp.LevelId).UnLockedItems,
-                i = t.map(t => ({
-                    CardType: 1,
-                    SelectId: t,
-                    IsConfigId: !0
-                }));
-            UiManager_1.UiManager.OpenView("KurotatoPopupWeaponDetailView", {
-                Index: t.findIndex(t => t === e),
-                CardData: i,
-                IsOutSide: !0
-            })
-        }, this.aVt = () => this.ATp.IsFinished, this.rOe = () => {
-            var t = new KurotatoPropSmallItemGrid_1.KurotatoPropSmallItemGrid;
-            return t.SetToggleClickCallback(this.kTp), t.IsReceived = this.aVt, t
-        }, this.qTp = () => new KurotatoLevelTargetItem_1.KurotatoLevelTargetItem, this.GTp = t => {
-            UiManager_1.UiManager.OpenView("KurotatoPopupUnlockRoleView", t)
-        }, this.OTp = () => {
-            var t = {
-                TargetLevel: this.ATp.Id,
-                TargetWave: 0
-            };
-            UiManager_1.UiManager.OpenView("KurotatoEnemyDetailBookMainView", t)
-        }, this.bs0 = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(KurotatoDefine_1.KUROTATO_ARCHIVE_HELPID)
-        }, this.AMo = () => {
-            this.CloseMe()
-        }, this.dpt = () => {
-            var t = 3 === this.ITp.LevelMode ? KurotatoDefine_1.KUROTATO_ENDLESS_LEVEL_SELECT_HELPID : KurotatoDefine_1.KUROTATO_LEVEL_SELECT_HELPID;
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(t)
-        }, this.dxl = () => {
-            var t; - 1 !== this.ATp.ArchiveWave ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(493)).IsEscViewTriggerCallBack = !1, t.FunctionMap.set(1, () => {
-                UiManager_1.UiManager.OpenView("KurotatoRoleSelectView", this.ITp)
-            }), t.FunctionMap.set(2, () => {
-                ControllerHolder_1.ControllerHolder.KurotatoController.RequestEnterInst(this.ITp.LevelId, 0, !0)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : UiManager_1.UiManager.OpenView("KurotatoRoleSelectView", this.ITp)
-        }
+        super(...arguments), this.ITp = void 0, this.CNe = void 0, this.Scg = [], this.hLt = 1, this.ATp =
+            void 0, this.lqe = void 0, this.UTp = void 0, this.cNo = void 0, this.T8e = void 0, this.DTp =
+            void 0, this.sR0 = void 0, this.I8a = void 0, this.Bco = (t, e) => {
+                this.ITp.LevelId = t, this.ATp = this.CNe.GetKurotatoLevelData(t), this.UTp
+                    .RefreshProxyDirectly(this.hLt), this.hLt = e, this.UTp.RefreshProxyDirectly(e), this.Og(),
+                    this.ws0(), this.PlayOrReplaySequence("Switch")
+            }, this.aui = t => this.ITp.LevelId === t, this.kTp = e => {
+                var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ITp.LevelId)
+                    .UnLockedItems,
+                    i = t.map(t => ({
+                        CardType: 1,
+                        SelectId: t,
+                        IsConfigId: !0
+                    }));
+                UiManager_1.UiManager.OpenView("KurotatoPopupWeaponDetailView", {
+                    Index: t.findIndex(t => t === e),
+                    CardData: i,
+                    IsOutSide: !0
+                })
+            }, this.aVt = () => this.ATp.IsFinished, this.rOe = () => {
+                var t = new KurotatoPropSmallItemGrid_1.KurotatoPropSmallItemGrid;
+                return t.SetToggleClickCallback(this.kTp), t.IsReceived = this.aVt, t
+            }, this.qTp = () => new KurotatoLevelTargetItem_1.KurotatoLevelTargetItem, this.GTp = t => {
+                UiManager_1.UiManager.OpenView("KurotatoPopupUnlockRoleView", t)
+            }, this.OTp = () => {
+                var t = {
+                    TargetLevel: this.ATp.Id,
+                    TargetWave: 0
+                };
+                UiManager_1.UiManager.OpenView("KurotatoEnemyDetailBookMainView", t)
+            }, this.bs0 = () => {
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(KurotatoDefine_1
+                    .KUROTATO_ARCHIVE_HELPID)
+            }, this.AMo = () => {
+                this.CloseMe()
+            }, this.dpt = () => {
+                var t = 3 === this.ITp.LevelMode ? KurotatoDefine_1.KUROTATO_ENDLESS_LEVEL_SELECT_HELPID :
+                    KurotatoDefine_1.KUROTATO_LEVEL_SELECT_HELPID;
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(t)
+            }, this.dxl = () => {
+                var t; - 1 !== this.ATp.ArchiveWave ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(493))
+                        .IsEscViewTriggerCallBack = !1, t.FunctionMap.set(1, () => {
+                            UiManager_1.UiManager.OpenView("KurotatoRoleSelectView", this.ITp)
+                        }), t.FunctionMap.set(2, () => {
+                            ControllerHolder_1.ControllerHolder.KurotatoController.RequestEnterInst(this.ITp
+                                .LevelId, 0, !0)
+                        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) :
+                    UiManager_1.UiManager.OpenView("KurotatoRoleSelectView", this.ITp)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -102,15 +112,30 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ITp = this.OpenParam, 0 !== this.ITp.LevelId && (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ITp.LevelId), this.ITp.LevelMode = t.LevelGroup), this.CNe = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.lqe.SetHelpBtnActive(!0), this.lqe.SetHelpCallBack(this.dpt), await this.lqe.CreateCaptionStateItem(this.bs0), this.UTp = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(1)), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(13), this.rOe), this.cNo = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11), this.qTp);
+        this.ITp = this.OpenParam, 0 !== this.ITp.LevelId && (t = ConfigManager_1.ConfigManager.KurotatoConfig
+                .GetLevelConfig(this.ITp.LevelId), this.ITp.LevelMode = t.LevelGroup), this.CNe =
+            ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData(),
+            this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+                .AMo), this.lqe.SetHelpBtnActive(!0), this.lqe.SetHelpCallBack(this.dpt), await this.lqe
+            .CreateCaptionStateItem(this.bs0), this.UTp = new MultiTemplateScrollView_1.MultiTemplateScrollView(
+                this.GetMultiTemplateScrollViewComponent(1)), this.T8e = new GenericScrollViewNew_1
+            .GenericScrollViewNew(this.GetScrollViewWithScrollbar(13), this.rOe), this.cNo =
+            new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11), this.qTp);
         var t = [];
-        this.DTp = new KurotatoLevelUnlockRolePanel_1.KurotatoLevelUnlockRolePanel, this.DTp.OnRoleBtnClick = this.GTp, t.push(this.DTp.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.I8a = new ButtonItem_1.ButtonItem(this.GetItem(15)), this.I8a.SetFunction(this.dxl), this.sR0 = new KurotatoEndlessHistoryPanel_1.KurotatoEndlessHistoryPanel, t.push(this.sR0.CreateThenShowByActorAsync(this.GetItem(23).GetOwner())), await Promise.all(t)
+        this.DTp = new KurotatoLevelUnlockRolePanel_1.KurotatoLevelUnlockRolePanel, this.DTp.OnRoleBtnClick =
+            this.GTp, t.push(this.DTp.CreateThenShowByActorAsync(this.GetItem(12)
+                .GetOwner())), this.I8a = new ButtonItem_1.ButtonItem(this.GetItem(15)), this.I8a.SetFunction(
+                this.dxl), this.sR0 = new KurotatoEndlessHistoryPanel_1.KurotatoEndlessHistoryPanel, t.push(this
+                .sR0.CreateThenShowByActorAsync(this.GetItem(23)
+                    .GetOwner())), await Promise.all(t)
     }
     OnBeforeShow() {
         this.bTp(), this.Ecg(), this.hLt = this.FTp();
         var t = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg),
-            t = (t.ScrollToGridIndex = this.hLt, t.GridAnimName = "Start", t.PlayGridAnim = !0, this.UTp.RefreshByData(t), this.UTp.GetProxyByGridIndex(this.hLt)),
-            t = (t && this.Bco(t.Id, this.hLt), this.ws0(), ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelGroupConfig(this.ITp.LevelMode));
+            t = (t.ScrollToGridIndex = this.hLt, t.GridAnimName = "Start", t.PlayGridAnim = !0, this.UTp
+                .RefreshByData(t), this.UTp.GetProxyByGridIndex(this.hLt)),
+            t = (t && this.Bco(t.Id, this.hLt), this.ws0(), ConfigManager_1.ConfigManager.KurotatoConfig
+                .GetLevelGroupConfig(this.ITp.LevelMode));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(22), t.Name)
     }
     OnTick(t) {
@@ -118,18 +143,22 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
     }
     bTp() {
         var t = 3 === this.ITp.LevelMode;
-        this.GetItem(23)?.SetUIActive(t), this.GetItem(12)?.SetUIActive(!t)
+        this.GetItem(23)
+            ?.SetUIActive(t), this.GetItem(12)
+            ?.SetUIActive(!t)
     }
     Ecg() {
         this.Scg = [];
-        for (const r of ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelGroupConfig(this.ITp.LevelMode).SecondGroup) {
+        for (const r of ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelGroupConfig(this.ITp.LevelMode)
+                .SecondGroup) {
             var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelSecondGroupConfig(r),
                 t = {
                     TextId: t.Name,
                     BgPath: t.TitleBg
                 },
                 e = new KurotatoLevelTitleItem_1.KurotatoLevelTitleItemTemplateData,
-                t = (e.Data = t, this.Scg.push(e), ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelListBySecondGroup(r));
+                t = (e.Data = t, this.Scg.push(e), ConfigManager_1.ConfigManager.KurotatoConfig
+                    .GetLevelListBySecondGroup(r));
             for (const o of t) {
                 var i = new KurotatoLevelItem_1.KurotatoLevelItemTemplateData;
                 i.Data = o.Id, i.OnClickCb = this.Bco, i.IsSelected = this.aui, this.Scg.push(i)
@@ -139,7 +168,8 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
     FTp() {
         for (let t = 0; t < this.Scg.length; t++) {
             var e = this.Scg[t];
-            if (e instanceof KurotatoLevelItem_1.KurotatoLevelItemTemplateData && e.Data === this.ITp.LevelId) return t
+            if (e instanceof KurotatoLevelItem_1.KurotatoLevelItemTemplateData && e.Data === this.ITp.LevelId)
+                return t
         }
         return 1
     }
@@ -148,11 +178,16 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
     }
     v10() {
         var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id);
-        this.GetText(4)?.SetText(this.ATp.Number), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), this.ATp.Name), this.SetTextureByPath(t.Picture, this.GetTexture(6)), this.GetItem(8)?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), t.DetailDesc, t.DetailDescParams)
+        this.GetText(4)
+            ?.SetText(this.ATp.Number), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), this.ATp.Name),
+            this.SetTextureByPath(t.Picture, this.GetTexture(6)), this.GetItem(8)
+            ?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), t.DetailDesc, t
+                .DetailDescParams)
     }
     y10() {
         var t = [];
-        for (const i of ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id).TargetDesc) {
+        for (const i of ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id)
+                .TargetDesc) {
             var e = {
                 Text: i,
                 IsFinish: this.ATp.IsFinished && !this.ATp.IsEndless,
@@ -166,12 +201,15 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
     }
     d0g() {
         var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id);
-        this.GetItem(21)?.SetUIActive(!1), 0 < t.UnLockedItems.length && (this.GetItem(21)?.SetUIActive(!0), this.T8e?.RefreshByData(t.UnLockedItems, () => {
-            this.T8e?.ScrollToLeft(0)
-        }, !0))
+        this.GetItem(21)
+            ?.SetUIActive(!1), 0 < t.UnLockedItems.length && (this.GetItem(21)
+                ?.SetUIActive(!0), this.T8e?.RefreshByData(t.UnLockedItems, () => {
+                    this.T8e?.ScrollToLeft(0)
+                }, !0))
     }
     S10() {
-        var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id).UnlockCharacters[0];
+        var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id)
+            .UnlockCharacters[0];
         this.DTp?.SetUiActive(void 0 !== t && !this.ATp.IsEndless), t && this.DTp?.Refresh(t)
     }
     M10() {
@@ -179,16 +217,29 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
     }
     NTp() {
         var t = this.ATp.HasArchivedData,
-            t = (this.GetItem(14)?.SetUIActive(this.ATp.IsUnLock), this.GetItem(19)?.SetUIActive(!this.ATp.IsUnLock), this.GetItem(16)?.SetUIActive(t), this.GetItem(18)?.SetUIActive(!t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "Kurotato_Level_Select_Progress", this.ATp.ArchiveWave, this.ATp.TotalWave), t ? "Kurotato_Level_Select_Continue" : "Kurotato_Level_Select_Start");
+            t = (this.GetItem(14)
+                ?.SetUIActive(this.ATp.IsUnLock), this.GetItem(19)
+                ?.SetUIActive(!this.ATp.IsUnLock), this.GetItem(16)
+                ?.SetUIActive(t), this.GetItem(18)
+                ?.SetUIActive(!t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17),
+                    "Kurotato_Level_Select_Progress", this.ATp.ArchiveWave, this.ATp.TotalWave), t ?
+                "Kurotato_Level_Select_Continue" : "Kurotato_Level_Select_Start");
         this.I8a?.SetLocalTextNew(t)
     }
     beu() {
         var t;
-        this.ATp && !this.ATp.IsUnLock && (this.ATp.IsReachUnlockTime() ? (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.PreId), t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "Kurotato_Level_Select_UnlockTip", t)) : (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Kurotato_Level_Select_UnlockTip2"), t = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.ATp.UnlockTime, t), this.GetText(20)?.SetText(t)))
+        this.ATp && !this.ATp.IsUnLock && (this.ATp.IsReachUnlockTime() ? (t = ConfigManager_1.ConfigManager
+            .KurotatoConfig.GetLevelConfig(this.ATp.PreId), t = ConfigManager_1.ConfigManager.TextConfig
+            .GetMultiTextByKey(t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20),
+                "Kurotato_Level_Select_UnlockTip", t)) : (t = MultiTextLang_1.configMultiTextLang
+            .GetLocalTextNew("Kurotato_Level_Select_UnlockTip2"), t = ModelManager_1.ModelManager
+            .ActivityModel.GetRemainTimeText(this.ATp.UnlockTime, t), this.GetText(20)
+            ?.SetText(t)))
     }
     ws0() {
         var t = this.ATp?.HasArchivedData ?? !1;
-        this.lqe?.SetCaptionStateActive(!0), this.lqe?.SetCaptionStateTip(t ? "Kurotato_Has_Archive" : "Kurotato_Can_Archive"), this.lqe?.SetCaptionChangeColor(t)
+        this.lqe?.SetCaptionStateActive(!0), this.lqe?.SetCaptionStateTip(t ? "Kurotato_Has_Archive" :
+            "Kurotato_Can_Archive"), this.lqe?.SetCaptionChangeColor(t)
     }
 }
 exports.KurotatoLevelSelectView = KurotatoLevelSelectView;

@@ -37,13 +37,17 @@ class ActivityPrizeDrawingController extends ActivityControllerBase_1.ActivityCo
         return !1
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.A8d), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddNewQuest, this.Xoo)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.A8d), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnAddNewQuest, this.Xoo)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.A8d), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddNewQuest, this.Xoo)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.A8d), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnAddNewQuest, this.Xoo)
     }
     async OnOpenSubView(e) {
-        return this.ActivityData && "PrizeDrawingMainView" === e && this.ActivityData.GetPreGuideQuestFinishState() ? void 0 !== await UiManager_1.UiManager.OpenViewAsync("PrizeDrawingMainView") : Promise.resolve(!1)
+        return this.ActivityData && "PrizeDrawingMainView" === e && this.ActivityData
+            .GetPreGuideQuestFinishState() ? void 0 !== await UiManager_1.UiManager.OpenViewAsync(
+                "PrizeDrawingMainView") : Promise.resolve(!1)
     }
     async GachaRequest() {
         var e = Protocol_1.Aki.Protocol.ROd.create(),

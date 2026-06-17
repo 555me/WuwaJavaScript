@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionConnectorLogic = exports.unionToUnionConnectorLogic = exports.UnionConnectorLogic = void 0;
+        value: !0
+    }), exports.unionListToUnionConnectorLogic = exports.unionToUnionConnectorLogic = exports.UnionConnectorLogic =
+    void 0;
 const connector_range_js_1 = require("../fb-component/connector-range.js");
 var UnionConnectorLogic;
 
@@ -25,7 +26,9 @@ function unionListToUnionConnectorLogic(n, o, e) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.ConnectorRange = 1] = "ConnectorRange"
-}(UnionConnectorLogic = exports.UnionConnectorLogic || (exports.UnionConnectorLogic = {})), exports.unionToUnionConnectorLogic = unionToUnionConnectorLogic, exports.unionListToUnionConnectorLogic = unionListToUnionConnectorLogic;
+}(UnionConnectorLogic = exports.UnionConnectorLogic || (exports.UnionConnectorLogic = {})), exports
+    .unionToUnionConnectorLogic = unionToUnionConnectorLogic, exports.unionListToUnionConnectorLogic =
+    unionListToUnionConnectorLogic;
 //# sourceMappingURL=union-connector-logic.js.map

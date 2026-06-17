@@ -9,7 +9,8 @@ class ReserveCardOperation extends NpcAiOperation_1.NpcAiOperation {
         super(), this.Info = e
     }
     async ExecuteAiOperation(e) {
-        await e.OpponentArea.HandArea.BackToRecycle(this.Info.Yau), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.ReverseCard(this.Info)
+        await e.OpponentArea.HandArea.BackToRecycle(this.Info.Yau), ModelManager_1.ModelManager
+            .PhantomArenaBattleModel.OpponentData.ReverseCard(this.Info)
     }
 }
 exports.ReserveCardOperation = ReserveCardOperation;

@@ -15,22 +15,26 @@ class BulletLogicDestroyBulletController extends BulletLogicController_1.BulletL
         if (this.h7o.DestroyBulletRowName !== NONE_STRING) {
             let t = void 0;
             e && e instanceof BulletHitActorData_1.BulletHitActorData && (t = e.Entity);
-            e = ModelManager_1.ModelManager.BulletModel.GetBulletSetByAttacker(this.C7o(this.h7o.BulletOwner, t).Id);
+            e = ModelManager_1.ModelManager.BulletModel.GetBulletSetByAttacker(this.C7o(this.h7o.BulletOwner, t)
+                .Id);
             if (e)
                 for (const r of e) {
                     var l = r.GetBulletInfo();
-                    l.BulletRowName === this.h7o.DestroyBulletRowName && BulletController_1.BulletController.DestroyBullet(l.BulletEntityId, this.h7o.SummonChildBullet)
+                    l.BulletRowName === this.h7o.DestroyBulletRowName && BulletController_1.BulletController
+                        .DestroyBullet(l.BulletEntityId, this.h7o.SummonChildBullet)
                 }
         }
     }
     C7o(t, e) {
         switch (t) {
             case 1:
-                return this.Bullet.GetBulletInfo().Attacker;
+                return this.Bullet.GetBulletInfo()
+                    .Attacker;
             case 2:
                 return e;
             default:
-                return this.Bullet.GetBulletInfo().Attacker
+                return this.Bullet.GetBulletInfo()
+                    .Attacker
         }
     }
 }

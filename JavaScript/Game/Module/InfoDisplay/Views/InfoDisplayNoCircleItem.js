@@ -14,7 +14,8 @@ const UE = require("ue"),
     RIGHT_RANGE = .6;
 class InfoDisplayNoCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhibitionItemAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.rai = "", this.nai = new UE.Vector(ANIMAL_SCALE, ANIMAL_SCALE, ANIMAL_SCALE)
+        super(...arguments), this.Pe = void 0, this.rai = "", this.nai = new UE.Vector(ANIMAL_SCALE,
+            ANIMAL_SCALE, ANIMAL_SCALE)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,7 +29,8 @@ class InfoDisplayNoCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhib
         ]
     }
     RefreshItem() {
-        this.rai = this.Pe[this.GetShowItemIndex()], this.rai && (this.Aqe(), this.GetRootItem().SetHierarchyIndex(0))
+        this.rai = this.Pe[this.GetShowItemIndex()], this.rai && (this.Aqe(), this.GetRootItem()
+            .SetHierarchyIndex(0))
     }
     SetData(t) {
         this.Pe = t
@@ -38,16 +40,25 @@ class InfoDisplayNoCircleItem extends AutoAttachExhibitionItem_1.AutoAttachExhib
     }
     OnMoveItem(t) {
         var i, e = this.GetRootItem(),
-            s = this.GetAttachItem().ExhibitionView.GetWidth(),
+            s = this.GetAttachItem()
+            .ExhibitionView.GetWidth(),
             s = (e.GetAnchorOffsetX() + s / 2) / s,
             r = e.RelativeScale3D;
         let h = 0;
-        s >= LEFT_RANGE && s <= RIGHT_RANGE ? (s >= LEFT_RANGE && s <= MIDDLE_RANGE ? (h = s - LEFT_RANGE, i = MathUtils_1.MathUtils.Lerp(ANIMAL_SCALE, 1, 10 * h), i = new UE.Vector(i, i, i), e.SetUIItemScale(i)) : (h = s - MIDDLE_RANGE, i = MathUtils_1.MathUtils.Lerp(1, ANIMAL_SCALE, 10 * h), s = new UE.Vector(i, i, i), e.SetUIItemScale(s)), this.GetRootItem().SetHierarchyIndex(FRONT_HIERACHY)) : r.X !== this.nai.X && e.SetUIItemScale(this.nai)
+        s >= LEFT_RANGE && s <= RIGHT_RANGE ? (s >= LEFT_RANGE && s <= MIDDLE_RANGE ? (h = s - LEFT_RANGE, i =
+                MathUtils_1.MathUtils.Lerp(ANIMAL_SCALE, 1, 10 * h), i = new UE.Vector(i, i, i), e
+                .SetUIItemScale(i)) : (h = s - MIDDLE_RANGE, i = MathUtils_1.MathUtils.Lerp(1, ANIMAL_SCALE,
+                10 * h), s = new UE.Vector(i, i, i), e.SetUIItemScale(s)), this.GetRootItem()
+            .SetHierarchyIndex(FRONT_HIERACHY)) : r.X !== this.nai.X && e.SetUIItemScale(this.nai)
     }
     jbe() {
-        var t = this.GetAttachItem().ExhibitionView.ItemActor.GetWidth(),
-            t = (this.GetRootItem().GetAnchorOffsetX() + t / 2) / t;
-        t >= LEFT_RANGE && t <= RIGHT_RANGE && (ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationTexture(this.rai), InfoDisplayController_1.InfoDisplayController.OpenInfoDisplayImgView())
+        var t = this.GetAttachItem()
+            .ExhibitionView.ItemActor.GetWidth(),
+            t = (this.GetRootItem()
+                .GetAnchorOffsetX() + t / 2) / t;
+        t >= LEFT_RANGE && t <= RIGHT_RANGE && (ModelManager_1.ModelManager.InfoDisplayModel
+            .SetCurrentOpenInformationTexture(this.rai), InfoDisplayController_1.InfoDisplayController
+            .OpenInfoDisplayImgView())
     }
 }
 exports.InfoDisplayNoCircleItem = InfoDisplayNoCircleItem;

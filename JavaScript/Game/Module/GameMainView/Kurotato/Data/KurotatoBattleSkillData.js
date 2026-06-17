@@ -7,11 +7,14 @@ const InputEnums_1 = require("../../../../Input/InputEnums"),
     BattleSkillDataBase_1 = require("../../Data/BattleSkillDataBase");
 class KurotatoBattleSkillData extends BattleSkillDataBase_1.BattleSkillDataBase {
     constructor(t) {
-        super(), this.bSo = !0, this.wmo = void 0, this.ESo = void 0, this.SSo = void 0, this.sDe = void 0, this.TSo = void 0, this.LSo = void 0, this.wmo = t
+        super(), this.bSo = !0, this.wmo = void 0, this.ESo = void 0, this.SSo = void 0, this.sDe = void 0, this
+            .TSo = void 0, this.LSo = void 0, this.wmo = t
     }
     OnInitData() {
         var t;
-        this.wmo && (this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.sDe && (t = this.sDe.Entity, this.LSo = t.GetComponent(224), this.TSo = t.GetComponent(45)), this.ESo = this.TSo.GetSkillInfo(this.wmo), this.SSo = this.LSo?.GetGroupSkillCdInfo(this.wmo))
+        this.wmo && (this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.sDe && (t =
+                this.sDe.Entity, this.LSo = t.GetComponent(224), this.TSo = t.GetComponent(45)), this.ESo =
+            this.TSo.GetSkillInfo(this.wmo), this.SSo = this.LSo?.GetGroupSkillCdInfo(this.wmo))
     }
     RefreshSkillCd() {
         if (this.LSo) {

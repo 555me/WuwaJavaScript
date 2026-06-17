@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCompareDungeonId = void 0;
 class FbCompareDungeonId {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.MMh = !1, this.EMh = 0, this._ch = !1, this.cch = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.MMh = !1, this.EMh = 0, this._ch = !1, this
+            .cch = void 0
     }
     static Create(t) {
         if (t) return new FbCompareDungeonId(t)

@@ -10,14 +10,16 @@ class MarkEntityComponent extends MapComponent_1.MapComponent {
     constructor() {
         super(...arguments), this.EntityId = void 0, this.nf1 = e => {
             var t = this.ParentEntity.GetComponent(10);
-            t.MarkId === e && void 0 !== this.EntityId && (e = ModelManager_1.ModelManager.MapModel.IsMarkHideByServer(t.MapId, this.EntityId), t.GamePlayState = e ? 3 : t.GamePlayState)
+            t.MarkId === e && void 0 !== this.EntityId && (e = ModelManager_1.ModelManager.MapModel
+                .IsMarkHideByServer(t.MapId, this.EntityId), t.GamePlayState = e ? 3 : t.GamePlayState)
         }
     }
     get ComponentType() {
         return 18
     }
     OnInit() {
-        var e = this.ParentEntity.GetComponent(10).MarkId;
+        var e = this.ParentEntity.GetComponent(10)
+            .MarkId;
         this.nf1(e)
     }
     OnAdd() {

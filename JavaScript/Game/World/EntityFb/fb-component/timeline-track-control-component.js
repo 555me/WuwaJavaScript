@@ -12,10 +12,13 @@ class TimelineTrackControlComponent {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsTimelineTrackControlComponent(t, o) {
-        return (o || new TimelineTrackControlComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new TimelineTrackControlComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTimelineTrackControlComponent(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new TimelineTrackControlComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o ||
+                new TimelineTrackControlComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class TimelineTrackControlComponent {
     }
     controlGroups(t, o) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (o || new timeline_control_group_js_1.TimelineControlGroup).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (o || new timeline_control_group_js_1.TimelineControlGroup)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     controlGroupsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +54,9 @@ class TimelineTrackControlComponent {
         return t.endObject()
     }
     static createTimelineTrackControlComponent(t, o, e) {
-        return TimelineTrackControlComponent.startTimelineTrackControlComponent(t), TimelineTrackControlComponent.addDisabled(t, o), TimelineTrackControlComponent.addControlGroups(t, e), TimelineTrackControlComponent.endTimelineTrackControlComponent(t)
+        return TimelineTrackControlComponent.startTimelineTrackControlComponent(t), TimelineTrackControlComponent
+            .addDisabled(t, o), TimelineTrackControlComponent.addControlGroups(t, e), TimelineTrackControlComponent
+            .endTimelineTrackControlComponent(t)
     }
 }
 exports.TimelineTrackControlComponent = TimelineTrackControlComponent;

@@ -28,7 +28,9 @@ class RoleFavorConfig extends ConfigBase_1.ConfigBase {
     GetFavorStoryConfig(o) {
         var e = FavorStoryByRoleId_1.configFavorStoryByRoleId.GetConfigList(o);
         if (e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "好感度故事配置表获取配置失败,RoleId =  Order By Sort", ["roleId", o])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "好感度故事配置表获取配置失败,RoleId =  Order By Sort", [
+            "roleId", o
+        ])
     }
     GetFavorWordConfig(o, e) {
         var r = FavorWordByRoleIdAndType_1.configFavorWordByRoleIdAndType.GetConfigList(o, e);

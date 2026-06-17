@@ -11,9 +11,11 @@ class GameplayCueRtpc extends GameplayCueMagnitude_1.GameplayCueMagnitude {
         super(...arguments), this.prm = !1, this.Hte = void 0, this.A3f = void 0, this.D3f = !1
     }
     OnInit() {
-        super.OnInit(), this.A3f = this.CueConfig.Parameters[0], this.D3f = "1" === this.CueConfig.Parameters[1];
+        super.OnInit(), this.A3f = this.CueConfig.Parameters[0], this.D3f = "1" === this.CueConfig.Parameters[
+        1];
         var e = this.EntityHandle.Entity.GetComponent(0);
-        this.prm = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() !== e.GetPlayerId(), this.prm || (this.Hte = this.EntityHandle.Entity.GetComponent(1))
+        this.prm = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() !== e.GetPlayerId(), this.prm || (
+            this.Hte = this.EntityHandle.Entity.GetComponent(1))
     }
     UseMagnitude() {
         return !this.prm && super.UseMagnitude()
@@ -28,9 +30,12 @@ class GameplayCueRtpc extends GameplayCueMagnitude_1.GameplayCueMagnitude {
         return this.Value
     }
     U3f(e) {
-        this.Hte && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[Rtpc] 角色变量同步给音频", ["RtpcKey", this.A3f], ["value", e], ["cueId", this.CueConfig.Id]), AudioSystem_1.AudioSystem.SetRtpcValue(this.A3f, e, {
-            Actor: this.Hte.Owner
-        }))
+        this.Hte && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[Rtpc] 角色变量同步给音频", ["RtpcKey",
+            this.A3f
+        ], ["value", e], ["cueId", this.CueConfig.Id]), AudioSystem_1.AudioSystem.SetRtpcValue(this.A3f,
+            e, {
+                Actor: this.Hte.Owner
+            }))
     }
 }
 exports.GameplayCueRtpc = GameplayCueRtpc;

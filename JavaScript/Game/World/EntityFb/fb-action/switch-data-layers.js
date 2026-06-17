@@ -11,10 +11,12 @@ class SwitchDataLayers {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsSwitchDataLayers(t, a) {
-        return (a || new SwitchDataLayers).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new SwitchDataLayers)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSwitchDataLayers(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new SwitchDataLayers).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new SwitchDataLayers)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     loadDataLayers(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class SwitchDataLayers {
     }
     loadDataLayersArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     unloadDataLayers(t) {
         var a = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +42,9 @@ class SwitchDataLayers {
     }
     unloadDataLayersArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startSwitchDataLayers(t) {
         t.startObject(2)
@@ -69,7 +75,8 @@ class SwitchDataLayers {
         return t.endObject()
     }
     static createSwitchDataLayers(t, a, s) {
-        return SwitchDataLayers.startSwitchDataLayers(t), SwitchDataLayers.addLoadDataLayers(t, a), SwitchDataLayers.addUnloadDataLayers(t, s), SwitchDataLayers.endSwitchDataLayers(t)
+        return SwitchDataLayers.startSwitchDataLayers(t), SwitchDataLayers.addLoadDataLayers(t, a), SwitchDataLayers
+            .addUnloadDataLayers(t, s), SwitchDataLayers.endSwitchDataLayers(t)
     }
 }
 exports.SwitchDataLayers = SwitchDataLayers;

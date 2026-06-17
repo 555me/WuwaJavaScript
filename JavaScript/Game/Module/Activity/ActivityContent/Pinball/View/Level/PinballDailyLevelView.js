@@ -13,9 +13,10 @@ class PinballDailyLevelView extends PinballMainChildViewBase_1.PinballMainChildV
     constructor() {
         super(...arguments), this.yNC = void 0, this.plo = () => {
             var e;
-            1 < this.RootView.GetChildViewStackNum() ? this.BackToLastView() : (e = new UiAsyncTask_1.UiAsyncTask("PinballDailyLevelViewToMainView", async () => {
-                await this.CloseMeAsync(), this.OpenChildView("PinballMainView")
-            }), this.RunAsyncTask(e))
+            1 < this.RootView.GetChildViewStackNum() ? this.BackToLastView() : (e = new UiAsyncTask_1
+                .UiAsyncTask("PinballDailyLevelViewToMainView", async () => {
+                    await this.CloseMeAsync(), this.OpenChildView("PinballMainView")
+                }), this.RunAsyncTask(e))
         }
     }
     OnRegisterComponent() {
@@ -24,7 +25,9 @@ class PinballDailyLevelView extends PinballMainChildViewBase_1.PinballMainChildV
         ]
     }
     async OnBeforeStartAsync() {
-        this.yNC = new PinballLevelInfoPanel_1.PinballLevelInfoPanel, await this.yNC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.iHd()
+        this.yNC = new PinballLevelInfoPanel_1.PinballLevelInfoPanel, await this.yNC.CreateThenShowByActorAsync(
+            this.GetItem(0)
+            .GetOwner()), this.iHd()
     }
     async OnPlayingStartSequenceAsync() {
         await this.PlayRootSequenceAsync("PlanetMaskShow")
@@ -37,7 +40,10 @@ class PinballDailyLevelView extends PinballMainChildViewBase_1.PinballMainChildV
     }
     P6C() {
         var e;
-        this.ViewModel && (e = ModelManager_1.ModelManager.PinballModel.ActivityData.GetDailyChapterData(), e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(e.ChapterId), this.ViewModel.SetViewTitle?.(e.Name), this.ViewModel.SetViewHelpId?.(PinballDefine_1.PINBALL_DAILY_LEVEL_HELP), this.ViewModel.SetOverrideCloseFunc(this.plo))
+        this.ViewModel && (e = ModelManager_1.ModelManager.PinballModel.ActivityData.GetDailyChapterData(), e =
+            ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(e.ChapterId), this
+            .ViewModel.SetViewTitle?.(e.Name), this.ViewModel.SetViewHelpId?.(PinballDefine_1
+                .PINBALL_DAILY_LEVEL_HELP), this.ViewModel.SetOverrideCloseFunc(this.plo))
     }
     iHd() {
         var e = ModelManager_1.ModelManager.PinballModel.ActivityData,

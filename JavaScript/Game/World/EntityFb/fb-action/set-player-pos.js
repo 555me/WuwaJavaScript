@@ -14,10 +14,12 @@ class SetPlayerPos {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetPlayerPos(t, e) {
-        return (e || new SetPlayerPos).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetPlayerPos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetPlayerPos(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetPlayerPos).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetPlayerPos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     telePortConfigType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -29,7 +31,8 @@ class SetPlayerPos {
     }
     teammateTeleportConfigType() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_teammate_teleport_config_js_1.UnionTeammateTeleportConfig.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_teammate_teleport_config_js_1
+            .UnionTeammateTeleportConfig.NONE
     }
     teammateTeleportConfig(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -37,7 +40,8 @@ class SetPlayerPos {
     }
     transitionOptionType() {
         var t = this.bb.__offset(this.bb_pos, 12);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_teleport_transition_option_js_1.UnionTeleportTransitionOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_teleport_transition_option_js_1
+            .UnionTeleportTransitionOption.NONE
     }
     transitionOption(t) {
         var e = this.bb.__offset(this.bb_pos, 14);
@@ -75,7 +79,11 @@ class SetPlayerPos {
         return t.endObject()
     }
     static createSetPlayerPos(t, e, i, o, s, r, n, a) {
-        return SetPlayerPos.startSetPlayerPos(t), SetPlayerPos.addTelePortConfigType(t, e), SetPlayerPos.addTelePortConfig(t, i), SetPlayerPos.addTeammateTeleportConfigType(t, o), SetPlayerPos.addTeammateTeleportConfig(t, s), SetPlayerPos.addTransitionOptionType(t, r), SetPlayerPos.addTransitionOption(t, n), SetPlayerPos.addDisableAutoFadeInScreen(t, a), SetPlayerPos.endSetPlayerPos(t)
+        return SetPlayerPos.startSetPlayerPos(t), SetPlayerPos.addTelePortConfigType(t, e), SetPlayerPos
+            .addTelePortConfig(t, i), SetPlayerPos.addTeammateTeleportConfigType(t, o), SetPlayerPos
+            .addTeammateTeleportConfig(t, s), SetPlayerPos.addTransitionOptionType(t, r), SetPlayerPos
+            .addTransitionOption(t, n), SetPlayerPos.addDisableAutoFadeInScreen(t, a), SetPlayerPos.endSetPlayerPos(
+                t)
     }
 }
 exports.SetPlayerPos = SetPlayerPos;

@@ -12,10 +12,12 @@ class ListenEntityThroughPortal {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsListenEntityThroughPortal(t, i) {
-        return (i || new ListenEntityThroughPortal).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ListenEntityThroughPortal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsListenEntityThroughPortal(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ListenEntityThroughPortal).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ListenEntityThroughPortal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,10 @@ class ListenEntityThroughPortal {
         return t.endObject()
     }
     static createListenEntityThroughPortal(t, i, r, e, s) {
-        return ListenEntityThroughPortal.startListenEntityThroughPortal(t), ListenEntityThroughPortal.addType(t, i), ListenEntityThroughPortal.addCheckTargetType(t, r), ListenEntityThroughPortal.addCheckTarget(t, e), ListenEntityThroughPortal.addPortalEntityId(t, s), ListenEntityThroughPortal.endListenEntityThroughPortal(t)
+        return ListenEntityThroughPortal.startListenEntityThroughPortal(t), ListenEntityThroughPortal.addType(t, i),
+            ListenEntityThroughPortal.addCheckTargetType(t, r), ListenEntityThroughPortal.addCheckTarget(t, e),
+            ListenEntityThroughPortal.addPortalEntityId(t, s), ListenEntityThroughPortal
+            .endListenEntityThroughPortal(t)
     }
 }
 exports.ListenEntityThroughPortal = ListenEntityThroughPortal;

@@ -11,10 +11,12 @@ class SkillDamage {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsSkillDamage(t, a) {
-        return (a || new SkillDamage).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new SkillDamage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSkillDamage(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new SkillDamage).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new SkillDamage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     defaultValue() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -79,7 +81,10 @@ class SkillDamage {
         return t.endObject()
     }
     static createSkillDamage(t, a, i, s, e, l, r, h, u) {
-        return SkillDamage.startSkillDamage(t), SkillDamage.addDefaultValue(t, a), SkillDamage.addNormalAttack(t, i), SkillDamage.addAccumulatorAttack(t, s), SkillDamage.addSuperSkill(t, e), SkillDamage.addQteAttack(t, l), SkillDamage.addNormalSkill(t, r), SkillDamage.addFightVersion(t, h), SkillDamage.addExploreVersion(t, u), SkillDamage.endSkillDamage(t)
+        return SkillDamage.startSkillDamage(t), SkillDamage.addDefaultValue(t, a), SkillDamage.addNormalAttack(t,
+            i), SkillDamage.addAccumulatorAttack(t, s), SkillDamage.addSuperSkill(t, e), SkillDamage.addQteAttack(t,
+                l), SkillDamage.addNormalSkill(t, r), SkillDamage.addFightVersion(t, h), SkillDamage
+            .addExploreVersion(t, u), SkillDamage.endSkillDamage(t)
     }
 }
 exports.SkillDamage = SkillDamage;

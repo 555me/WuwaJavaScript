@@ -9,7 +9,8 @@ const UE = require("ue"),
 class WeeklyRogueArtifactGrid extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.OnSelectedChange = void 0, this.TokenId = 0, this.N8e = () => {
-            var t = 1 === this.GetExtendToggle(0).GetToggleState();
+            var t = 1 === this.GetExtendToggle(0)
+                .GetToggleState();
             this.OnSelectedChange?.(this.TokenId, t)
         }
     }
@@ -23,13 +24,17 @@ class WeeklyRogueArtifactGrid extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, i) {
-        0 !== (this.TokenId = t) && (t = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(t)) && (this.SetTextureShowUntilLoaded(t.BuffIcon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.BuffName))
+        0 !== (this.TokenId = t) && (t = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(
+            t)) && (this.SetTextureShowUntilLoaded(t.BuffIcon, this.GetTexture(1)), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(2), t.BuffName))
     }
     OnSelected(t) {
-        this.GetExtendToggle(0).SetToggleState(1, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(1, t)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleState(0, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(0, t)
     }
     GetKey(t, e) {
         return this.TokenId

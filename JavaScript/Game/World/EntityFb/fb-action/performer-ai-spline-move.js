@@ -11,10 +11,12 @@ class PerformerAiSplineMove {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsPerformerAiSplineMove(e, r) {
-        return (r || new PerformerAiSplineMove).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new PerformerAiSplineMove)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPerformerAiSplineMove(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new PerformerAiSplineMove).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new PerformerAiSplineMove)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     splineEntityId() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class PerformerAiSplineMove {
         return e.endObject()
     }
     static createPerformerAiSplineMove(e, r) {
-        return PerformerAiSplineMove.startPerformerAiSplineMove(e), PerformerAiSplineMove.addSplineEntityId(e, r), PerformerAiSplineMove.endPerformerAiSplineMove(e)
+        return PerformerAiSplineMove.startPerformerAiSplineMove(e), PerformerAiSplineMove.addSplineEntityId(e, r),
+            PerformerAiSplineMove.endPerformerAiSplineMove(e)
     }
 }
 exports.PerformerAiSplineMove = PerformerAiSplineMove;

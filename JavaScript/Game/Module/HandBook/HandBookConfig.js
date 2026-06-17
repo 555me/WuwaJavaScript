@@ -121,7 +121,8 @@ class HandBookConfig extends ConfigBase_1.ConfigBase {
     GetAnimalHandBookConfigByMeshId(e) {
         if (!this.Rei) {
             this.Rei = new Map;
-            for (const o of AnimalHandBookAll_1.configAnimalHandBookAll.GetConfigList()) this.Rei.set(o.MeshId, o.Id)
+            for (const o of AnimalHandBookAll_1.configAnimalHandBookAll.GetConfigList()) this.Rei.set(o.MeshId,
+                o.Id)
         }
         if (this.Rei.get(e)) return AnimalHandBookByMeshId_1.configAnimalHandBookByMeshId.GetConfig(e)
     }

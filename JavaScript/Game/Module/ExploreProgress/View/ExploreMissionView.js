@@ -32,8 +32,12 @@ class ExploreMissionView extends UiViewBase_1.UiViewBase {
             }
             this.ejs.sort((i, e) => {
                 var s = i.IsQuestVisible();
-                return s !== e.IsQuestVisible() ? s ? -1 : 1 : (s = i.QuestStatus) !== e.QuestStatus ? 3 === s ? 1 : -1 : (s = i.IsBranchQuest()) !== e.IsBranchQuest() ? s ? 1 : -1 : i.QuestId - e.QuestId
-            }), this.tjs = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1)?.GetOwner(), this.cHe), this.tjs.RefreshByData(this.ejs);
+                return s !== e.IsQuestVisible() ? s ? -1 : 1 : (s = i.QuestStatus) !== e.QuestStatus ?
+                    3 === s ? 1 : -1 : (s = i.IsBranchQuest()) !== e.IsBranchQuest() ? s ? 1 : -1 : i
+                    .QuestId - e.QuestId
+            }), this.tjs = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this
+                .GetItem(1)
+                ?.GetOwner(), this.cHe), this.tjs.RefreshByData(this.ejs);
             let i = 0;
             for (const t of this.ejs) 3 === t.QuestStatus && i++;
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "ExploreMissionProgress", i, this.ejs.length)

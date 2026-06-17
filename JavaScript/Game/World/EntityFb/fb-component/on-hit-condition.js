@@ -11,10 +11,12 @@ class OnHitCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsOnHitCondition(t, i) {
-        return (i || new OnHitCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new OnHitCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOnHitCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OnHitCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OnHitCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class OnHitCondition {
         return t.endObject()
     }
     static createOnHitCondition(t, i, n) {
-        return OnHitCondition.startOnHitCondition(t), OnHitCondition.addType(t, i), OnHitCondition.addBulletId(t, n), OnHitCondition.endOnHitCondition(t)
+        return OnHitCondition.startOnHitCondition(t), OnHitCondition.addType(t, i), OnHitCondition.addBulletId(t,
+            n), OnHitCondition.endOnHitCondition(t)
     }
 }
 exports.OnHitCondition = OnHitCondition;

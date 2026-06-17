@@ -9,8 +9,10 @@ class MediumItemGridProhibitComponent extends MediumItemGridVisibleComponent_1.M
         return "UiItem_ItemLock"
     }
     async PlayUnlockAnim() {
-        var e = (await this.GetAsync()).GetRootItem();
-        e?.IsValid() && await new UiSequencePlayer_1.UiSequencePlayer(e).LitePlayAsync("Unlock")
+        var e = (await this.GetAsync())
+            .GetRootItem();
+        e?.IsValid() && await new UiSequencePlayer_1.UiSequencePlayer(e)
+            .LitePlayAsync("Unlock")
     }
 }
 exports.MediumItemGridProhibitComponent = MediumItemGridProhibitComponent;

@@ -22,7 +22,9 @@ class QuestMultiLineSelectItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshItem(i) {
-        i ? (this.dwp = i, this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils.GetIconForGender(i.Icons), this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Desc)) : (this.dwp = void 0, this.SetUiActive(!1))
+        i ? (this.dwp = i, this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils.GetIconForGender(i
+            .Icons), this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Desc)) : (
+            this.dwp = void 0, this.SetUiActive(!1))
     }
     SetClickFunction(i) {
         this.Tbt = i

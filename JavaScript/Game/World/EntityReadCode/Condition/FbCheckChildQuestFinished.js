@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckChildQuestFinished = void 0;
 class FbCheckChildQuestFinished {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Qch = !1, this.Kch = 0, this.Pzh = !1, this.Uzh = 0, this._ch = !1, this.cch = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Qch = !1, this.Kch = 0, this.Pzh = !1, this
+            .Uzh = 0, this._ch = !1, this.cch = void 0
     }
     static Create(t) {
         if (t) return new FbCheckChildQuestFinished(t)

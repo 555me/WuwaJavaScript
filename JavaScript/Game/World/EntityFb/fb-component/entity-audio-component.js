@@ -12,10 +12,12 @@ class EntityAudioComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityAudioComponent(t, i) {
-        return (i || new EntityAudioComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityAudioComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityAudioComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityAudioComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityAudioComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class EntityAudioComponent {
         return t.endObject()
     }
     static createEntityAudioComponent(t, i, n, e, o) {
-        return EntityAudioComponent.startEntityAudioComponent(t), EntityAudioComponent.addDisabled(t, i), EntityAudioComponent.addAkEventTypeType(t, n), EntityAudioComponent.addAkEventType(t, e), EntityAudioComponent.addAudioRangeType(t, o), EntityAudioComponent.endEntityAudioComponent(t)
+        return EntityAudioComponent.startEntityAudioComponent(t), EntityAudioComponent.addDisabled(t, i),
+            EntityAudioComponent.addAkEventTypeType(t, n), EntityAudioComponent.addAkEventType(t, e),
+            EntityAudioComponent.addAudioRangeType(t, o), EntityAudioComponent.endEntityAudioComponent(t)
     }
 }
 exports.EntityAudioComponent = EntityAudioComponent;

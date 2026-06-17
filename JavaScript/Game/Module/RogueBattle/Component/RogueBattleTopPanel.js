@@ -9,13 +9,14 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class RogueBattleTopPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.n6t = void 0, this.CloseCallback = void 0, this.ClickDetailCallback = void 0, this.jso = () => {
-            this.CloseCallback?.()
-        }, this.Blo = e => {
-            ModelManager_1.ModelManager.RogueBattleModel?.ChangeDescMode()
-        }, this.blo = () => {
-            this.ClickDetailCallback?.()
-        }
+        super(...arguments), this.n6t = void 0, this.CloseCallback = void 0, this.ClickDetailCallback = void 0,
+            this.jso = () => {
+                this.CloseCallback?.()
+            }, this.Blo = e => {
+                ModelManager_1.ModelManager.RogueBattleModel?.ChangeDescMode()
+            }, this.blo = () => {
+                this.ClickDetailCallback?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,30 +34,35 @@ class RogueBattleTopPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.n6t = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.n6t.SetCloseBtnActive(!1), this.n6t.SetHelpBtnActive(!1)
+        this.n6t = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.n6t.SetCloseBtnActive(!1),
+            this.n6t.SetHelpBtnActive(!1)
     }
     OnBeforeShow() {
         this.RefreshTabBtn()
     }
     RefreshTabBtn() {
         var e = 0 === ModelManager_1.ModelManager.RogueBattleModel.DescMode ? 1 : 0;
-        this.GetExtendToggle(2)?.SetToggleState(e, !1)
+        this.GetExtendToggle(2)
+            ?.SetToggleState(e, !1)
     }
     OnBeforeDestroy() {
         this.CloseCallback = void 0
     }
     RefreshSelectTipsText(e, t = !1, ...i) {
-        t ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e, ...i) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e, ...i)
+        t ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e, ...i) : LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(5), e, ...i)
     }
     EmptySelectTipsText() {
-        this.GetText(5).SetText("")
+        this.GetText(5)
+            .SetText("")
     }
     GetCostItemByIndex(e) {
         var t = this.n6t?.GetCurrencyItemList();
         if (t && t.length > e) return t[e].GetRootItem()
     }
     SetCloseBtnActive(e) {
-        this.n6t?.SetCloseBtnActive(e), this.GetButton(1).RootUIComp.SetUIActive(e)
+        this.n6t?.SetCloseBtnActive(e), this.GetButton(1)
+            .RootUIComp.SetUIActive(e)
     }
 }
 exports.RogueBattleTopPanel = RogueBattleTopPanel;

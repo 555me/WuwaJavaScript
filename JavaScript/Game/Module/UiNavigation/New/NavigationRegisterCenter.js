@@ -16,14 +16,17 @@ const BasePanelHandle_1 = require("./PanelHandle/BasePanelHandle"),
     VisionAssemblePanelHandle_1 = require("./PanelHandle/VisionAssemblePanelHandle"),
     VisionChooseMainPanelHandle_1 = require("./PanelHandle/VisionChooseMainPanelHandle"),
     NavigationCalabashDetailExitButton_1 = require("./Selectable/Calabash/NavigationCalabashDetailExitButton"),
-    NavigationCantFocusInScrollOrLayoutByJumpGroupButton_1 = require("./Selectable/Common/NavigationCantFocusInScrollOrLayoutByJumpGroupButton"),
+    NavigationCantFocusInScrollOrLayoutByJumpGroupButton_1 = require(
+        "./Selectable/Common/NavigationCantFocusInScrollOrLayoutByJumpGroupButton"),
     NavigationCommonRefreshNavigationButton_1 = require("./Selectable/Common/NavigationCommonRefreshNavigationButton"),
-    NavigationReFindMultipleScrollGridToggle_1 = require("./Selectable/Common/NavigationReFindMultipleScrollGridToggle"),
+    NavigationReFindMultipleScrollGridToggle_1 = require(
+    "./Selectable/Common/NavigationReFindMultipleScrollGridToggle"),
     NavigationFunctionPageButton_1 = require("./Selectable/FunctionView/NavigationFunctionPageButton"),
     NavigationFunctionPageLeftButton_1 = require("./Selectable/FunctionView/NavigationFunctionPageLeftButton"),
     NavigationFunctionPageRightButton_1 = require("./Selectable/FunctionView/NavigationFunctionPageRightButton"),
     NavigationHonamiStoryGridItem_1 = require("./Selectable/HonamiStory/NavigationHonamiStoryGridItem"),
-    NavigationInventoryDestroyEnterButton_1 = require("./Selectable/InventoryView/NavigationInventoryDestroyEnterButton"),
+    NavigationInventoryDestroyEnterButton_1 = require(
+        "./Selectable/InventoryView/NavigationInventoryDestroyEnterButton"),
     NavigationInventoryDestroyExitButton_1 = require("./Selectable/InventoryView/NavigationInventoryDestroyExitButton"),
     NavigationInventoryItemGridToggle_1 = require("./Selectable/InventoryView/NavigationInventoryItemGridToggle"),
     NavigationButton_1 = require("./Selectable/NavigationButton"),
@@ -36,10 +39,14 @@ const BasePanelHandle_1 = require("./PanelHandle/BasePanelHandle"),
     FormationSelectPositionButton_1 = require("./Selectable/PhantomArena/FormationSelectPositionButton"),
     NavigationPhantomArenaCardToggle_1 = require("./Selectable/PhantomArena/NavigationPhantomArenaCardToggle"),
     NavigationPhantomArenaEmptyButton_1 = require("./Selectable/PhantomArena/NavigationPhantomArenaEmptyButton"),
-    NavigationPhantomArenaOpponentBattleToggle_1 = require("./Selectable/PhantomArena/NavigationPhantomArenaOpponentBattleToggle"),
-    NavigationPhantomArenaOpponentFunctionalToggle_1 = require("./Selectable/PhantomArena/NavigationPhantomArenaOpponentFunctionalToggle"),
-    NavigationPhantomArenaOwnBattleToggle_1 = require("./Selectable/PhantomArena/NavigationPhantomArenaOwnBattleToggle"),
-    NavigationPhantomArenaOwnFunctionalToggle_1 = require("./Selectable/PhantomArena/NavigationPhantomArenaOwnFunctionalToggle"),
+    NavigationPhantomArenaOpponentBattleToggle_1 = require(
+        "./Selectable/PhantomArena/NavigationPhantomArenaOpponentBattleToggle"),
+    NavigationPhantomArenaOpponentFunctionalToggle_1 = require(
+        "./Selectable/PhantomArena/NavigationPhantomArenaOpponentFunctionalToggle"),
+    NavigationPhantomArenaOwnBattleToggle_1 = require(
+    "./Selectable/PhantomArena/NavigationPhantomArenaOwnBattleToggle"),
+    NavigationPhantomArenaOwnFunctionalToggle_1 = require(
+        "./Selectable/PhantomArena/NavigationPhantomArenaOwnFunctionalToggle"),
     NavigationPhantomArenaOwnHandToggle_1 = require("./Selectable/PhantomArena/NavigationPhantomArenaOwnHandToggle"),
     NavigationPhantomArenaVisionButton_1 = require("./Selectable/PhantomArena/NavigationPhantomArenaVisionButton"),
     NavigationPhantomManageConfigGridBig_1 = require("./Selectable/PhantomManage/NavigationPhantomManageConfigGridBig"),
@@ -48,10 +55,13 @@ const BasePanelHandle_1 = require("./PanelHandle/BasePanelHandle"),
     NavigationChatTalkToggle_1 = require("./Selectable/PhoneSystem/NavigationChatTalkToggle"),
     NavigationQuestTitleToggle_1 = require("./Selectable/Quest/NavigationQuestTitleToggle"),
     NavigationRoguelikeGridToggle_1 = require("./Selectable/Roguelike/NavigationRoguelikeGridToggle"),
-    NavigationRoleResonanceExitButton_1 = require("./Selectable/RoleRootView/Resonance/NavigationRoleResonanceExitButton"),
-    NavigationRoleResonanceLockToggle_1 = require("./Selectable/RoleRootView/Resonance/NavigationRoleResonanceLockToggle"),
+    NavigationRoleResonanceExitButton_1 = require(
+        "./Selectable/RoleRootView/Resonance/NavigationRoleResonanceExitButton"),
+    NavigationRoleResonanceLockToggle_1 = require(
+        "./Selectable/RoleRootView/Resonance/NavigationRoleResonanceLockToggle"),
     NavigationRoleResonanceToggle_1 = require("./Selectable/RoleRootView/Resonance/NavigationRoleResonanceToggle"),
-    NavigationRoleSkillPreviewExitButton_1 = require("./Selectable/RoleRootView/Skill/NavigationRoleSkillPreviewExitButton"),
+    NavigationRoleSkillPreviewExitButton_1 = require(
+        "./Selectable/RoleRootView/Skill/NavigationRoleSkillPreviewExitButton"),
     NavigationRoleSkillPreviewToggle_1 = require("./Selectable/RoleRootView/Skill/NavigationRoleSkillPreviewToggle"),
     NavigationRoleSkillTreeExitButton_1 = require("./Selectable/RoleRootView/Skill/NavigationRoleSkillTreeExitButton"),
     NavigationRoleSkillTreeToggle_1 = require("./Selectable/RoleRootView/Skill/NavigationRoleSkillTreeToggle"),
@@ -92,20 +102,26 @@ const BasePanelHandle_1 = require("./PanelHandle/BasePanelHandle"),
         CalabashDetailExitBtn: NavigationCalabashDetailExitButton_1.NavigationCalabashDetailExitButton,
         VisionAssembleToggle: NavigationVisionAssembleToggle_1.NavigationVisionAssembleToggle,
         VisionAssembleCompareToggle: NavigationVisionAssembleCompareToggle_1.NavigationVisionAssembleCompareToggle,
-        CommonRefreshNavigationButton: NavigationCommonRefreshNavigationButton_1.NavigationCommonRefreshNavigationButton,
+        CommonRefreshNavigationButton: NavigationCommonRefreshNavigationButton_1
+            .NavigationCommonRefreshNavigationButton,
         PhantomArenaOwnHandToggle: NavigationPhantomArenaOwnHandToggle_1.NavigationPhantomArenaOwnHandToggle,
         PhantomArenaOwnBattleToggle: NavigationPhantomArenaOwnBattleToggle_1.NavigationPhantomArenaOwnBattleToggle,
-        PhantomArenaOwnFunctionalToggle: NavigationPhantomArenaOwnFunctionalToggle_1.NavigationPhantomArenaOwnFunctionalToggle,
-        PhantomArenaOpponentBattleToggle: NavigationPhantomArenaOpponentBattleToggle_1.NavigationPhantomArenaOpponentBattleToggle,
-        PhantomArenaOpponentFunctionalToggle: NavigationPhantomArenaOpponentFunctionalToggle_1.NavigationPhantomArenaOpponentFunctionalToggle,
+        PhantomArenaOwnFunctionalToggle: NavigationPhantomArenaOwnFunctionalToggle_1
+            .NavigationPhantomArenaOwnFunctionalToggle,
+        PhantomArenaOpponentBattleToggle: NavigationPhantomArenaOpponentBattleToggle_1
+            .NavigationPhantomArenaOpponentBattleToggle,
+        PhantomArenaOpponentFunctionalToggle: NavigationPhantomArenaOpponentFunctionalToggle_1
+            .NavigationPhantomArenaOpponentFunctionalToggle,
         PhantomArenaVisionButton: NavigationPhantomArenaVisionButton_1.NavigationPhantomArenaVisionButton,
         PhantomArenaEmptyButton: NavigationPhantomArenaEmptyButton_1.NavigationPhantomArenaEmptyButton,
         PhantomArenaCardToggle: NavigationPhantomArenaCardToggle_1.NavigationPhantomArenaCardToggle,
         PhantomManageConfigGridBig: NavigationPhantomManageConfigGridBig_1.NavigationPhantomManageConfigGridBig,
         HonamiStoryGridItem: NavigationHonamiStoryGridItem_1.NavigationHonamiStoryGridItem,
-        CantFocusInScrollOrLayoutByJumpGroup: NavigationCantFocusInScrollOrLayoutByJumpGroupButton_1.NavigationCantFocusInScrollOrLayoutByJumpGroupButton,
+        CantFocusInScrollOrLayoutByJumpGroup: NavigationCantFocusInScrollOrLayoutByJumpGroupButton_1
+            .NavigationCantFocusInScrollOrLayoutByJumpGroupButton,
         FormationSelectPosition: FormationSelectPositionButton_1.FormationSelectPositionButton,
-        ReFindMultipleScrollGridToggle: NavigationReFindMultipleScrollGridToggle_1.NavigationReFindMultipleScrollGridToggle,
+        ReFindMultipleScrollGridToggle: NavigationReFindMultipleScrollGridToggle_1
+            .NavigationReFindMultipleScrollGridToggle,
         NavigationChatTalkToggle: NavigationChatTalkToggle_1.NavigationChatTalkToggle,
         NavigationChatPhraseToggle: NavigationChatPhraseToggle_1.NavigationChatPhraseToggle,
         NavigationChatTalkPartnerToggle: NavigationChatTalkPartnerToggle_1.NavigationChatTalkPartnerToggle
@@ -131,13 +147,15 @@ class NavigationRegisterCenter {
     static Hwo() {
         for (const a in selectableCtorMap) {
             var e = a;
-            NavigationSelectableCreator_1.NavigationSelectableCreator.RegisterNavigationBehavior(e, selectableCtorMap[e])
+            NavigationSelectableCreator_1.NavigationSelectableCreator.RegisterNavigationBehavior(e,
+                selectableCtorMap[e])
         }
     }
     static jwo() {
         for (const a in panelHandleCtorMap) {
             var e = a;
-            NavigationPanelHandleCreator_1.NavigationPanelHandleCreator.RegisterSpecialPanelHandle(e, panelHandleCtorMap[e])
+            NavigationPanelHandleCreator_1.NavigationPanelHandleCreator.RegisterSpecialPanelHandle(e,
+                panelHandleCtorMap[e])
         }
     }
 }

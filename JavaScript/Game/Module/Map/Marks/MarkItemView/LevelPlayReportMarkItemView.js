@@ -10,14 +10,20 @@ class LevelPlayReportMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemVie
         super(e), this.it_ = () => {
             this.MarkItemTopRightIconHandle.Update()
         }, this.a7C = e => {
-            e === this.Holder.MarkId && (this.MarkItemTopRightIconHandle.Update(), this.MarkItemTopRightIconHandle.ApplyModified())
+            e === this.Holder.MarkId && (this.MarkItemTopRightIconHandle.Update(), this
+                .MarkItemTopRightIconHandle.ApplyModified())
         }
     }
     RegisterEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.it_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, this.a7C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, this.a7C)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.it_),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, this.a7C),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, this.a7C)
     }
     UnRegisterEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.it_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, this.a7C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, this.a7C)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.it_),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate, this
+                .a7C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .CommonPlayMarkGamePlayStateUpdate, this.a7C)
     }
     OnViewRefresh() {
         this.UpdateIcon()

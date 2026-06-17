@@ -1,11 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.QuickHackSkillCheckAnyTargetNotBeenUsedSkill = exports.QuickHackSkillCheckAnySceneItemCanHack = exports.QuickHackSkillCheckAnyMonsterTypeMatch = exports.QuickHackSkillCheckUsageCountEnough = exports.QuickHackSkillCheckRamEnough = exports.QuickHackSkillCheckTargetMatch = void 0;
+        value: !0
+    }), exports.QuickHackSkillCheckAnyTargetNotBeenUsedSkill = exports.QuickHackSkillCheckAnySceneItemCanHack = exports
+    .QuickHackSkillCheckAnyMonsterTypeMatch = exports.QuickHackSkillCheckUsageCountEnough = exports
+    .QuickHackSkillCheckRamEnough = exports.QuickHackSkillCheckTargetMatch = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
 class QuickHackSkillCheckTargetMatch {
     Check(e, c, r, k) {
-        e = e.GetConfig().TargetType;
+        e = e.GetConfig()
+            .TargetType;
         return 2 === e || e === c
     }
 }
@@ -13,7 +16,8 @@ exports.QuickHackSkillCheckTargetMatch = QuickHackSkillCheckTargetMatch;
 class QuickHackSkillCheckRamEnough {
     Check(e, c, r, k) {
         var a = ModelManager_1.ModelManager.QuickHackModel.RamManager;
-        return !!a && a.GetCurrentRam() >= e.GetConfig().RamCost
+        return !!a && a.GetCurrentRam() >= e.GetConfig()
+            .RamCost
     }
 }
 exports.QuickHackSkillCheckRamEnough = QuickHackSkillCheckRamEnough;
@@ -29,7 +33,8 @@ class QuickHackSkillCheckAnyMonsterTypeMatch {
             var a = Number(k[0]);
             for (const t of r)
                 if (t.Valid)
-                    if (t.Entity.GetComponent(0).GetMonsterMatchType() === a) return !0
+                    if (t.Entity.GetComponent(0)
+                        .GetMonsterMatchType() === a) return !0
         }
         return !1
     }
@@ -38,7 +43,8 @@ exports.QuickHackSkillCheckAnyMonsterTypeMatch = QuickHackSkillCheckAnyMonsterTy
 class QuickHackSkillCheckAnySceneItemCanHack {
     Check(e, c, r, k) {
         if (r) {
-            var a = e.GetConfig().Id;
+            var a = e.GetConfig()
+                .Id;
             for (const i of r)
                 if (i.Valid) {
                     var t = i.Entity.GetComponent(370);
@@ -54,7 +60,8 @@ class QuickHackSkillCheckAnyTargetNotBeenUsedSkill {
         if (r) {
             var a = ModelManager_1.ModelManager.QuickHackModel.TargetBeenUsedSkillRecordMap;
             if (!a) return !0;
-            var t = e.GetConfig().Id;
+            var t = e.GetConfig()
+                .Id;
             for (const l of r)
                 if (l.Valid) {
                     var i = a.get(l.Id);

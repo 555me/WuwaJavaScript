@@ -11,10 +11,12 @@ class PatrolCycleLooply {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsPatrolCycleLooply(t, o) {
-        return (o || new PatrolCycleLooply).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new PatrolCycleLooply)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPatrolCycleLooply(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new PatrolCycleLooply).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new PatrolCycleLooply)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class PatrolCycleLooply {
         return t.endObject()
     }
     static createPatrolCycleLooply(t, o, e) {
-        return PatrolCycleLooply.startPatrolCycleLooply(t), PatrolCycleLooply.addType(t, o), PatrolCycleLooply.addIsCircle(t, e), PatrolCycleLooply.endPatrolCycleLooply(t)
+        return PatrolCycleLooply.startPatrolCycleLooply(t), PatrolCycleLooply.addType(t, o), PatrolCycleLooply
+            .addIsCircle(t, e), PatrolCycleLooply.endPatrolCycleLooply(t)
     }
 }
 exports.PatrolCycleLooply = PatrolCycleLooply;

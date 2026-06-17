@@ -11,10 +11,12 @@ class PlayRegisteredMontage {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPlayRegisteredMontage(t, e) {
-        return (e || new PlayRegisteredMontage).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PlayRegisteredMontage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPlayRegisteredMontage(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PlayRegisteredMontage).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PlayRegisteredMontage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -79,7 +81,11 @@ class PlayRegisteredMontage {
         return t.endObject()
     }
     static createPlayRegisteredMontage(t, e, s, a, i, r, n, o, d) {
-        return PlayRegisteredMontage.startPlayRegisteredMontage(t), PlayRegisteredMontage.addEntityId(t, e), PlayRegisteredMontage.addMontageId(t, s), PlayRegisteredMontage.addIsAbpMontage(t, a), PlayRegisteredMontage.addFaceExpressionId(t, i), PlayRegisteredMontage.addLoopDuration(t, r), PlayRegisteredMontage.addRepeatTimes(t, n), PlayRegisteredMontage.addKeepMontageWhenEnd(t, o), PlayRegisteredMontage.addKeepMontageAfterFlow(t, d), PlayRegisteredMontage.endPlayRegisteredMontage(t)
+        return PlayRegisteredMontage.startPlayRegisteredMontage(t), PlayRegisteredMontage.addEntityId(t, e),
+            PlayRegisteredMontage.addMontageId(t, s), PlayRegisteredMontage.addIsAbpMontage(t, a),
+            PlayRegisteredMontage.addFaceExpressionId(t, i), PlayRegisteredMontage.addLoopDuration(t, r),
+            PlayRegisteredMontage.addRepeatTimes(t, n), PlayRegisteredMontage.addKeepMontageWhenEnd(t, o),
+            PlayRegisteredMontage.addKeepMontageAfterFlow(t, d), PlayRegisteredMontage.endPlayRegisteredMontage(t)
     }
 }
 exports.PlayRegisteredMontage = PlayRegisteredMontage;

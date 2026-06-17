@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbEntityCategory_1 = require("./FbEntityCategory");
 class FbFollowShooterComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.bSh = !1, this.TAe = void 0, this.bK_ = !1, this.LK_ = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.bSh = !1, this.TAe = void 0, this.bK_ = !1, this
+            .LK_ = void 0
     }
     static Create(t) {
         if (t) return new FbFollowShooterComponent(t)

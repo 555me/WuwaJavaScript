@@ -83,7 +83,8 @@ class DropCatchRole {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsDropCatchRole(t, e) {
-        return (e || new DropCatchRole).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new DropCatchRole)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -118,7 +119,9 @@ class DropCatchRole {
     }
     rolesizeArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRolesizebiasnewAt(t) {
         return this.rolesizebiasnew(t)
@@ -133,7 +136,9 @@ class DropCatchRole {
     }
     rolesizebiasnewArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     rolesizebias() {
         var t = this.J7.__offset(this.z7, 18);
@@ -152,7 +157,9 @@ class DropCatchRole {
     }
     bowlsizeArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetBowlsizebiasnewAt(t) {
         return this.bowlsizebiasnew(t)
@@ -167,7 +174,9 @@ class DropCatchRole {
     }
     bowlsizebiasnewArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     bowlsizebias() {
         var t = this.J7.__offset(this.z7, 24);
@@ -180,12 +189,14 @@ class DropCatchRole {
     name(t) {
         var e = this.J7.__offset(this.z7, 28),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     desc(t) {
         var e = this.J7.__offset(this.z7, 30),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     skillreduceenergy() {
         var t = this.J7.__offset(this.z7, 32);
@@ -214,22 +225,26 @@ class DropCatchRole {
     silhouettepath(t) {
         var e = this.J7.__offset(this.z7, 44),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     roletexturepath(t) {
         var e = this.J7.__offset(this.z7, 46),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     spineatlaspath(t) {
         var e = this.J7.__offset(this.z7, 48),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     spineskeletondatapath(t) {
         var e = this.J7.__offset(this.z7, 50),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
 }
 exports.DropCatchRole = DropCatchRole;

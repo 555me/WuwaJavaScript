@@ -30,25 +30,30 @@ class SurvivorsWave {
         return GameUtils_1.GameUtils.ConvertToArray(this.conditionspawnidsLength(), this.conditionspawnids, this)
     }
     get EndlessModeConditionSpawnIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.endlessmodeconditionspawnidsLength(), this.endlessmodeconditionspawnids, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.endlessmodeconditionspawnidsLength(), this
+            .endlessmodeconditionspawnids, this)
     }
     get WaveType() {
         return this.wavetype()
     }
     get TreasurePool() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.treasurepoolLength(), this.treasurepoolKey, this.treasurepoolValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.treasurepoolLength(), this.treasurepoolKey, this
+            .treasurepoolValue, this)
     }
     treasurepoolKey(t) {
-        return this.treasurepool(t)?.key()
+        return this.treasurepool(t)
+            ?.key()
     }
     treasurepoolValue(t) {
-        return this.treasurepool(t)?.value()
+        return this.treasurepool(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSurvivorsWave(t, i) {
-        return (i || new SurvivorsWave).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SurvivorsWave)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -75,7 +80,9 @@ class SurvivorsWave {
     }
     waveconditionsArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     wavetime() {
         var t = this.J7.__offset(this.z7, 12);
@@ -98,7 +105,9 @@ class SurvivorsWave {
     }
     conditionspawnidsArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEndlessmodeconditionspawnidsAt(t) {
         return this.endlessmodeconditionspawnids(t)
@@ -113,7 +122,9 @@ class SurvivorsWave {
     }
     endlessmodeconditionspawnidsArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     wavetype() {
         var t = this.J7.__offset(this.z7, 20);
@@ -124,7 +135,8 @@ class SurvivorsWave {
     }
     treasurepool(t, i) {
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicStringInt_1.DicStringInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     treasurepoolLength() {
         var t = this.J7.__offset(this.z7, 22);

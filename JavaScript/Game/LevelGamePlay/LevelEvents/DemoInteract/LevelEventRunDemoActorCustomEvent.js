@@ -8,7 +8,11 @@ const Info_1 = require("../../../../Core/Common/Info"),
 class LevelEventRunDemoActorCustomEvent extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, o) {
         var r;
-        Info_1.Info.IsPlayInEditor && (r = (r = (e = e).ActorRef.PathName.split("."))[1] + "." + r[2], TestModuleBridge_1.TestModuleBridge.TryGetLoadedTestModuleExports()?.KuroDemoInteractController.CallDemoInteractiveActorMemberFunctionOrDelegate(r, !0, e.EventName))
+        Info_1.Info.IsPlayInEditor && (r = (r = (e = e)
+                .ActorRef.PathName.split("."))[1] + "." + r[2], TestModuleBridge_1.TestModuleBridge
+            .TryGetLoadedTestModuleExports()
+            ?.KuroDemoInteractController.CallDemoInteractiveActorMemberFunctionOrDelegate(r, !0, e
+                .EventName))
     }
 }
 exports.LevelEventRunDemoActorCustomEvent = LevelEventRunDemoActorCustomEvent;

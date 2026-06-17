@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const cpp_1 = require("cpp");
 class EffectParameterNiagara {
     constructor() {
-        this.UserParameterFloat = void 0, this.UserParameterColor = void 0, this.UserParameterVector = void 0, this.UserParameterArrayVector = void 0, this.MaterialParameterFloat = void 0, this.MaterialParameterColor = void 0
+        this.UserParameterFloat = void 0, this.UserParameterColor = void 0, this.UserParameterVector = void 0, this
+            .UserParameterArrayVector = void 0, this.MaterialParameterFloat = void 0, this.MaterialParameterColor =
+            void 0
     }
     ToKuroEffectParameterNiagara(t) {
         if (this.UserParameterFloat)

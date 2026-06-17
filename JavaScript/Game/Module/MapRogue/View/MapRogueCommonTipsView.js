@@ -8,7 +8,8 @@ const UE = require("ue"),
 class MapRogueCommonTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Go1 = 0, this.QJu = () => {
-            this.UiViewSequence.HasSequenceNameInPlaying(this.UiViewSequence.StartSequenceName) && this.UiViewSequence.StopSequenceByKey(this.UiViewSequence.StartSequenceName, !0, !0)
+            this.UiViewSequence.HasSequenceNameInPlaying(this.UiViewSequence.StartSequenceName) && this
+                .UiViewSequence.StopSequenceByKey(this.UiViewSequence.StartSequenceName, !0, !0)
         }
     }
     OnRegisterComponent() {

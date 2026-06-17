@@ -29,11 +29,19 @@ class InstanceDungeonMonsterGrid extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, r, t) {
         this.V1i = e;
         var i, n = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterName(this.V1i);
-        this.GetText(0).SetText(n);
-        let a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.CurrentInstanceId).EntityLevel;
-        a || (n = this.CurrentInstanceId, i = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel, [s, o] = ModelManager_1.ModelManager.ActivityModel.CheckActivityLevelBelongToType(n), a = s ? ModelManager_1.ModelManager.ActivityModel.GetActivityLevelRecommendLevel(n, i, o) : ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(n, i)), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "LevelText", a);
+        this.GetText(0)
+            .SetText(n);
+        let a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.CurrentInstanceId)
+            .EntityLevel;
+        a || (n = this.CurrentInstanceId, i = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel, [s,
+                o] = ModelManager_1.ModelManager.ActivityModel.CheckActivityLevelBelongToType(n), a = s ?
+                ModelManager_1.ModelManager.ActivityModel.GetActivityLevelRecommendLevel(n, i, o) :
+                ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(n, i)), LguiUtil_1
+            .LguiUtil.SetLocalText(this.GetText(1), "LevelText", a);
         var s = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(this.V1i),
-            o = (this.SetTextureByPath(s, this.GetTexture(2)), ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(e).ElementIdArray);
+            o = (this.SetTextureByPath(s, this.GetTexture(2)), ConfigManager_1.ConfigManager.MonsterInfoConfig
+                .GetMonsterInfoConfig(e)
+                .ElementIdArray);
         this.Mli?.RefreshByData(o)
     }
 }

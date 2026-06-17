@@ -16,7 +16,8 @@ class BattleCardLoopEffectItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async RefreshNiagara(e, t) {
-        StringUtils_1.StringUtils.IsBlank(e) ? t.SetUIActive(!1) : (await this.SetNiagaraSystemByPathAsync(e, t), t.SetUIActive(!0))
+        StringUtils_1.StringUtils.IsBlank(e) ? t.SetUIActive(!1) : (await this.SetNiagaraSystemByPathAsync(e,
+            t), t.SetUIActive(!0))
     }
     async OnBeforeStartAsync() {
         await this.pB1(this.CardConfigId)

@@ -7,7 +7,10 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbDynamicEntityMatch_1 = require("./FbDynamicEntityMatch");
 class FbConnectorRange {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.hQh = !1, this.lQh = void 0, this.PKh = !1, this.UKh = void 0, this.ljh = !1, this._jh = 0, this.cjh = !1, this.ujh = 0, this._$h = !1, this.c$h = void 0, this.u$h = !1, this.d$h = void 0, this.m$h = !1, this.C$h = void 0, this.g$h = !1, this.f$h = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.hQh = !1, this.lQh = void 0, this.PKh = !1,
+            this.UKh = void 0, this.ljh = !1, this._jh = 0, this.cjh = !1, this.ujh = 0, this._$h = !1, this.c$h =
+            void 0, this.u$h = !1, this.d$h = void 0, this.m$h = !1, this.C$h = void 0, this.g$h = !1, this.f$h =
+            void 0
     }
     static Create(t) {
         if (t) return new FbConnectorRange(t)
@@ -16,7 +19,8 @@ class FbConnectorRange {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get EffectConfig() {
-        return this.hQh || (this.hQh = !0, this.lQh = FbConnectorEffectConfig_1.FbConnectorEffectConfig.Create(this.FbDataInternal.effectConfig())), this.lQh
+        return this.hQh || (this.hQh = !0, this.lQh = FbConnectorEffectConfig_1.FbConnectorEffectConfig.Create(this
+            .FbDataInternal.effectConfig())), this.lQh
     }
     get ActiveState() {
         return this.PKh || (this.PKh = !0, this.UKh = this.FbDataInternal.activeState()), this.UKh

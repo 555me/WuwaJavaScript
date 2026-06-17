@@ -11,10 +11,12 @@ class PlayVoicePassengersConfig {
         return this.bb_pos = s, this.bb = e, this
     }
     static getRootAsPlayVoicePassengersConfig(s, e) {
-        return (e || new PlayVoicePassengersConfig).__init(s.readInt32(s.position()) + s.position(), s)
+        return (e || new PlayVoicePassengersConfig)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     static getSizePrefixedRootAsPlayVoicePassengersConfig(s, e) {
-        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PlayVoicePassengersConfig).__init(s.readInt32(s.position()) + s.position(), s)
+        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PlayVoicePassengersConfig)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     passengers(s) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class PlayVoicePassengersConfig {
     }
     passengersArray() {
         var s = this.bb.__offset(this.bb_pos, 4);
-        return s ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + s), this.bb.__vector_len(this.bb_pos + s)) : void 0
+        return s ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + s), this.bb.__vector_len(this.bb_pos + s)) : void 0
     }
     matchNone() {
         var s = this.bb.__offset(this.bb_pos, 6);
@@ -53,7 +57,9 @@ class PlayVoicePassengersConfig {
         return s.endObject()
     }
     static createPlayVoicePassengersConfig(s, e, t) {
-        return PlayVoicePassengersConfig.startPlayVoicePassengersConfig(s), PlayVoicePassengersConfig.addPassengers(s, e), PlayVoicePassengersConfig.addMatchNone(s, t), PlayVoicePassengersConfig.endPlayVoicePassengersConfig(s)
+        return PlayVoicePassengersConfig.startPlayVoicePassengersConfig(s), PlayVoicePassengersConfig.addPassengers(
+                s, e), PlayVoicePassengersConfig.addMatchNone(s, t), PlayVoicePassengersConfig
+            .endPlayVoicePassengersConfig(s)
     }
 }
 exports.PlayVoicePassengersConfig = PlayVoicePassengersConfig;

@@ -22,35 +22,42 @@ const UE = require("ue"),
     BossPilingTeamPanel_1 = require("./Item/BossPilingTeamPanel");
 class BossPilingLevelView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CurLevel = 0, this.LevelDataList = [], this.CaptionItem = void 0, this.BuffLayout = void 0, this.ScoreLayout = void 0, this.LevelInfo1 = void 0, this.LevelInfo2 = void 0, this.PanelTeam = void 0, this.gDo = () => {
-            return new BossPilingBuffSimpleItem_1.BossPilingBuffSimpleItem
-        }, this.uD_ = () => {
-            return new BossPilingScoreTabItem_1.BossPilingScoreTabItem
-        }, this.J2i = () => {
-            this.CloseMe()
-        }, this.o4C = e => {
-            e = {
-                IsFirst: e,
-                LevelList: this.GetLevelDataList()
-            };
-            UiManager_1.UiManager.OpenView("BossPilingLevelDescView", e)
-        }, this.iGu = () => {
-            const [e, i] = this.PanelTeam.GetTeamListResult();
-            let t = 0;
-            for (const r of e) 0 !== r && t++;
-            var s;
-            0 === t ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Text_NoRole_Text") : t < 3 ? ((s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(188)).FunctionMap.set(2, () => {
-                ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.RequestChallenge(this.CurLevel, e, i)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(s)) : ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.RequestChallenge(this.CurLevel, e, i)
-        }, this.g3e = e => {
-            ModelManager_1.ModelManager.BossPilingModel.CloseActivityView(e)
-        }, this.n4C = () => {
-            var e = {
-                LevelId: this.CurLevel,
-                InGame: !1
-            };
-            UiManager_1.UiManager.OpenView("BossPilingBuffView", e)
-        }
+        super(...arguments), this.CurLevel = 0, this.LevelDataList = [], this.CaptionItem = void 0, this
+            .BuffLayout = void 0, this.ScoreLayout = void 0, this.LevelInfo1 = void 0, this.LevelInfo2 = void 0,
+            this.PanelTeam = void 0, this.gDo = () => {
+                return new BossPilingBuffSimpleItem_1.BossPilingBuffSimpleItem
+            }, this.uD_ = () => {
+                return new BossPilingScoreTabItem_1.BossPilingScoreTabItem
+            }, this.J2i = () => {
+                this.CloseMe()
+            }, this.o4C = e => {
+                e = {
+                    IsFirst: e,
+                    LevelList: this.GetLevelDataList()
+                };
+                UiManager_1.UiManager.OpenView("BossPilingLevelDescView", e)
+            }, this.iGu = () => {
+                const [e, i] = this.PanelTeam.GetTeamListResult();
+                let t = 0;
+                for (const r of e) 0 !== r && t++;
+                var s;
+                0 === t ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(
+                        "Text_NoRole_Text") : t < 3 ? ((s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(188))
+                        .FunctionMap.set(2, () => {
+                            ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController
+                                .RequestChallenge(this.CurLevel, e, i)
+                        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(s)) :
+                    ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.RequestChallenge(
+                        this.CurLevel, e, i)
+            }, this.g3e = e => {
+                ModelManager_1.ModelManager.BossPilingModel.CloseActivityView(e)
+            }, this.n4C = () => {
+                var e = {
+                    LevelId: this.CurLevel,
+                    InGame: !1
+                };
+                UiManager_1.UiManager.OpenView("BossPilingBuffView", e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -82,21 +89,34 @@ class BossPilingLevelView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e)
     }
     async OnBeforeStartAsync() {
-        this.CurLevel = this.OpenParam, this.PanelTeam = new BossPilingTeamPanel_1.BossPilingTeamPanel(this.CurLevel);
+        this.CurLevel = this.OpenParam, this.PanelTeam = new BossPilingTeamPanel_1.BossPilingTeamPanel(this
+            .CurLevel);
         var e = [];
-        e.push(this.PanelTeam.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.LevelInfo1 = new BossPilingLevelDescItem_1.BossPilingLevelDescItem, this.LevelInfo1.OnClickedCb = this.o4C, e.push(this.LevelInfo1.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.LevelInfo2 = new BossPilingLevelDescItem_1.BossPilingLevelDescItem, this.LevelInfo2.OnClickedCb = this.o4C, e.push(this.LevelInfo2.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())), await Promise.all(e)
+        e.push(this.PanelTeam.CreateThenShowByActorAsync(this.GetItem(12)
+                .GetOwner())), this.LevelInfo1 = new BossPilingLevelDescItem_1.BossPilingLevelDescItem, this
+            .LevelInfo1.OnClickedCb = this.o4C, e.push(this.LevelInfo1.CreateThenShowByActorAsync(this.GetItem(
+                    11)
+                .GetOwner())), this.LevelInfo2 = new BossPilingLevelDescItem_1.BossPilingLevelDescItem, this
+            .LevelInfo2.OnClickedCb = this.o4C, e.push(this.LevelInfo2.CreateThenShowByActorAsync(this.GetItem(
+                    15)
+                .GetOwner())), await Promise.all(e)
     }
     OnStart() {
-        this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(this.J2i), this.CaptionItem.SetHelpBtnActive(!1);
+        this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem
+            .SetCloseCallBack(this.J2i), this.CaptionItem.SetHelpBtnActive(!1);
         var e = ModelManager_1.ModelManager.BossPilingModel.CheckIsBossPiling();
-        this.CaptionItem.SetHomeBtnShowState(!e), this.BuffLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.gDo), this.ScoreLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7), this.uD_), this.RefreshPanel()
+        this.CaptionItem.SetHomeBtnShowState(!e), this.BuffLayout = new GenericLayout_1.GenericLayout(this
+            .GetHorizontalLayout(4), this.gDo), this.ScoreLayout = new GenericLayout_1.GenericLayout(this
+            .GetVerticalLayout(7), this.uD_), this.RefreshPanel()
     }
     RefreshPanel() {
         var i = ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(this.CurLevel),
             e = PublicUtil_1.PublicUtil.GetConfigTextByKey(i.LevelName),
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BossPilingActivity_DungeonDetail01", e), [...i.BuffShow]);
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BossPilingActivity_DungeonDetail01", e),
+                [...i.BuffShow]);
         this.BuffLayout.RefreshByData(e);
-        var t = ModelManager_1.ModelManager.BossPilingModel.GetActivityData().GetLevelInfo(this.CurLevel),
+        var t = ModelManager_1.ModelManager.BossPilingModel.GetActivityData()
+            .GetLevelInfo(this.CurLevel),
             s = [];
         for (let e = 0; e < i.Achievement.length; e++) {
             var r = i.Achievement[e],
@@ -115,7 +135,8 @@ class BossPilingLevelView extends UiViewBase_1.UiViewBase {
         var e, i;
         return 0 < this.LevelDataList.length || (i = {
             IsFirstLevel: !0,
-            LevelId: (e = ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(this.CurLevel)).InstIds[0],
+            LevelId: (e = ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(this.CurLevel))
+                .InstIds[0],
             LevelMechanism: e.LevelMechanism1,
             MonsterDesc: e.LevelMonsterDesc1,
             LevelDesc: e.LevelDesc1

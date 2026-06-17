@@ -11,10 +11,12 @@ class StopCameraLookAt {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsStopCameraLookAt(t, o) {
-        return (o || new StopCameraLookAt).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new StopCameraLookAt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStopCameraLookAt(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new StopCameraLookAt).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new StopCameraLookAt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startStopCameraLookAt(t) {
         t.startObject(0)

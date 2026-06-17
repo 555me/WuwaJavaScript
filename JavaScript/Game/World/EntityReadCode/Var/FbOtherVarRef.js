@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbOtherVarRef = void 0;
 class FbOtherVarRef {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.bZh = !1, this.LZh = void 0, this.RZh = !1, this.wZh = void 0, this.PZh = !1, this.UZh = 0, this.x_h = !1, this.FGi = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.bZh = !1, this.LZh = void 0, this.RZh = !1,
+            this.wZh = void 0, this.PZh = !1, this.UZh = 0, this.x_h = !1, this.FGi = void 0
     }
     static Create(t) {
         if (t) return new FbOtherVarRef(t)

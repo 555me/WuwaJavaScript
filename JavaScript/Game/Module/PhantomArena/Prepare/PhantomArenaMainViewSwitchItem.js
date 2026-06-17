@@ -19,18 +19,21 @@ class PhantomArenaMainViewSwitchItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).SetToggleGroup(void 0)
+        this.GetExtendToggle(0)
+            .SetToggleGroup(void 0)
     }
     SetToggleState(e) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleStateForce(e, !1)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(e, !1)
     }
     SetOnStateChangedCallback(e) {
         this.P61 = e
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if (e && !(e.length <= 0) && "SwitchItem" === e[0]) {
-            var e = this.GetExtendToggle(0).GetRootComponent(),
+            var e = this.GetExtendToggle(0)
+                .GetRootComponent(),
                 t = this.GetRootItem();
             if (e && t) return [e, t]
         }

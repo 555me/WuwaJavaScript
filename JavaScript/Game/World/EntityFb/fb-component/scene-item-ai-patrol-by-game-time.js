@@ -11,10 +11,12 @@ class SceneItemAiPatrolByGameTime {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSceneItemAiPatrolByGameTime(e, t) {
-        return (t || new SceneItemAiPatrolByGameTime).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SceneItemAiPatrolByGameTime)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSceneItemAiPatrolByGameTime(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SceneItemAiPatrolByGameTime).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SceneItemAiPatrolByGameTime)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class SceneItemAiPatrolByGameTime {
         return e.endObject()
     }
     static createSceneItemAiPatrolByGameTime(e, t, i) {
-        return SceneItemAiPatrolByGameTime.startSceneItemAiPatrolByGameTime(e), SceneItemAiPatrolByGameTime.addType(e, t), SceneItemAiPatrolByGameTime.addSpline(e, i), SceneItemAiPatrolByGameTime.endSceneItemAiPatrolByGameTime(e)
+        return SceneItemAiPatrolByGameTime.startSceneItemAiPatrolByGameTime(e), SceneItemAiPatrolByGameTime.addType(
+                e, t), SceneItemAiPatrolByGameTime.addSpline(e, i), SceneItemAiPatrolByGameTime
+            .endSceneItemAiPatrolByGameTime(e)
     }
 }
 exports.SceneItemAiPatrolByGameTime = SceneItemAiPatrolByGameTime;

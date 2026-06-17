@@ -15,9 +15,10 @@ class MapRogueOpTeleport extends MapRogueOp_1.MapRogueOp {
     }
     OnExecute(e) {
         var t = this.Data.r41;
-        t && e.TeleportFlow(t.UEc, t.jEc).then(() => {
-            this.Execute(e)
-        })
+        t && e.TeleportFlow(t.UEc, t.jEc)
+            .then(() => {
+                this.Execute(e)
+            })
     }
     OnFinish(e) {}
 }

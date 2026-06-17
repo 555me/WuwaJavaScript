@@ -7,9 +7,10 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
 class CoopRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(t) {
-        super(), this.Data = void 0, this.OnTogClickCallBack = void 0, this.CanExecuteChangeFunc = void 0, this.Hea = void 0, this.CNe = void 0, this.pfm = () => {
-            this.OnTogClickCallBack?.(this.GridIndex, this.Data)
-        }, this.CNe = t
+        super(), this.Data = void 0, this.OnTogClickCallBack = void 0, this.CanExecuteChangeFunc = void 0, this
+            .Hea = void 0, this.CNe = void 0, this.pfm = () => {
+                this.OnTogClickCallBack?.(this.GridIndex, this.Data)
+            }, this.CNe = t
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,14 +25,21 @@ class CoopRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetExtendToggle(0).CanExecuteChange.Bind(() => !this.CanExecuteChangeFunc || this.CanExecuteChangeFunc(this.GridIndex))
+        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(() => !this.CanExecuteChangeFunc || this.CanExecuteChangeFunc(this
+                .GridIndex))
     }
     OnBeforeDestroy() {
         this.Hea?.Clear(), this.Hea = void 0
     }
     Refresh(t, e, s) {
-        var i = (this.Data = t).IsUnLock;
-        i && this.SetTextureByPath(t.IconPath, this.GetTexture(1)), this.GetItem(5).SetUIActive(this.CNe.IsRoleHasRedDot(t.RoleId)), this.GetItem(2).SetUIActive(i), this.GetItem(3).SetUIActive(!i), this.GetItem(4).SetUIActive(t.IsMaxLevel)
+        var i = (this.Data = t)
+            .IsUnLock;
+        i && this.SetTextureByPath(t.IconPath, this.GetTexture(1)), this.GetItem(5)
+            .SetUIActive(this.CNe.IsRoleHasRedDot(t.RoleId)), this.GetItem(2)
+            .SetUIActive(i), this.GetItem(3)
+            .SetUIActive(!i), this.GetItem(4)
+            .SetUIActive(t.IsMaxLevel)
     }
     OnSelected(t) {
         this.Hea?.PlayLevelSequenceByName("Select"), this.EUt(!0)
@@ -41,7 +49,8 @@ class CoopRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     EUt(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(t)
+        this.GetExtendToggle(0)
+            .SetToggleState(t)
     }
 }
 exports.CoopRoleItem = CoopRoleItem;

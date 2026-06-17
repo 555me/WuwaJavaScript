@@ -11,10 +11,12 @@ class BlendFunction {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsBlendFunction(t, n) {
-        return (n || new BlendFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new BlendFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBlendFunction(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new BlendFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new BlendFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class BlendFunction {
         return t.endObject()
     }
     static createBlendFunction(t, n, e) {
-        return BlendFunction.startBlendFunction(t), BlendFunction.addType(t, n), BlendFunction.addBlendExp(t, e), BlendFunction.endBlendFunction(t)
+        return BlendFunction.startBlendFunction(t), BlendFunction.addType(t, n), BlendFunction.addBlendExp(t, e),
+            BlendFunction.endBlendFunction(t)
     }
 }
 exports.BlendFunction = BlendFunction;

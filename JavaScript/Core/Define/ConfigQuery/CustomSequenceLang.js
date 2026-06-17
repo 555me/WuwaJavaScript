@@ -28,21 +28,37 @@ exports.configCustomSequenceLang = {
     GetLocalText: (e, o = void 0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getLocalTextStat?.Start();
         var t = Stats_1.Stat.CreateNoFlameGraph("" + LOCAL_TEXT_STAT_PREFIX + e + `, ${o})`);
-        if (t?.Start(), LanguageSystem_1.LanguageSystem.GmShowLanguageKey) return i = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(o), t?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), TABLE + `|${e}|` + i;
+        if (t?.Start(), LanguageSystem_1.LanguageSystem.GmShowLanguageKey) return i = LanguageSystem_1
+            .LanguageSystem.GetCultureOrDefault(o), t?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1
+            .ConfigCommon.AllConfigStatementStat.Stop(), TABLE + `|${e}|` + i;
         let n = langCache.get(e);
         n || (n = new Map, langCache.set(e, n));
         var i = LanguageSystem_1.LanguageSystem.GetCultureOrDefault(o);
         let a = n.get(i);
-        if (a) return t?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a;
+        if (a) return t?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+            .Stop(), a;
         var g = ConfigCommon_1.ConfigCommon.GetLangStatementId(TABLE, DB, COMMAND, i);
-        if (m = ConfigCommon_1.ConfigCommon.CheckStatement(g) && ConfigCommon_1.ConfigCommon.BindInt(g, 1, e, ...logPair, ["Id", e]) && 0 < ConfigCommon_1.ConfigCommon.Step(g, !0, ...logPair, ["传入语言", o], ["查询语言", i], ["文本Id", e])) {
+        if (m = ConfigCommon_1.ConfigCommon.CheckStatement(g) && ConfigCommon_1.ConfigCommon.BindInt(g, 1, e,
+                ...logPair, ["Id", e]) && 0 < ConfigCommon_1.ConfigCommon.Step(g, !0, ...logPair, ["传入语言", o], [
+                "查询语言", i
+            ], ["文本Id", e])) {
             var C = void 0;
-            if ([m, C] = ConfigCommon_1.ConfigCommon.GetValue(g, 0, ...logPair, ["传入语言", o], ["查询语言", i], ["文本Id", e]), m) {
-                var m = DeserializeConfig_1.DeserializeConfig.ParseStringRange(C, 0, C.byteLength, ...logPair, ["传入语言", o], ["查询语言", i], ["文本Id", e]);
-                if (m.Success) return a = m.Value, ConfigCommon_1.ConfigCommon.Reset(g), t?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), StringUtils_1.StringUtils.IsEmpty(a) && o !== CommonDefine_1.CHS && (C = exports.configCustomSequenceLang.GetLocalText(e, CommonDefine_1.CHS), StringUtils_1.StringUtils.IsEmpty(C) || (m = void 0 === o ? "" : "|" + o, a = TEXTNOTFOUNT + "|" + e + m)), n.set(i, a), a
+            if ([m, C] = ConfigCommon_1.ConfigCommon.GetValue(g, 0, ...logPair, ["传入语言", o], ["查询语言", i], [
+                    "文本Id", e
+                ]), m) {
+                var m = DeserializeConfig_1.DeserializeConfig.ParseStringRange(C, 0, C.byteLength, ...logPair, [
+                    "传入语言", o
+                ], ["查询语言", i], ["文本Id", e]);
+                if (m.Success) return a = m.Value, ConfigCommon_1.ConfigCommon.Reset(g), t?.Stop(),
+                    getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(),
+                    StringUtils_1.StringUtils.IsEmpty(a) && o !== CommonDefine_1.CHS && (C = exports
+                        .configCustomSequenceLang.GetLocalText(e, CommonDefine_1.CHS), StringUtils_1
+                        .StringUtils.IsEmpty(C) || (m = void 0 === o ? "" : "|" + o, a = TEXTNOTFOUNT +
+                            "|" + e + m)), n.set(i, a), a
             }
         }
-        ConfigCommon_1.ConfigCommon.Reset(g), t?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
+        ConfigCommon_1.ConfigCommon.Reset(g), t?.Stop(), getLocalTextStat?.Stop(), ConfigCommon_1.ConfigCommon
+            .AllConfigStatementStat.Stop()
     }
 };
 //# sourceMappingURL=CustomSequenceLang.js.map

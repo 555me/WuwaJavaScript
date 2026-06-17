@@ -12,7 +12,8 @@ const UE = require("ue"),
     RewardPreviewListItem_1 = require("./RewardPreviewListItem");
 class SilentAreaRewardPreviewPopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.J2o = 0, this.T8e = void 0, this.z2o = () => new RewardPreviewListItem_1.RewardPreviewListItem
+        super(...arguments), this.J2o = 0, this.T8e = void 0, this.z2o = () => new RewardPreviewListItem_1
+            .RewardPreviewListItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,25 +23,29 @@ class SilentAreaRewardPreviewPopView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {}
     OnStart() {
-        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.z2o), this.J2o = this.OpenParam, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "SilentArea_rewardinfo")
+        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this
+            .z2o), this.J2o = this.OpenParam, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+                "SilentArea_rewardinfo")
     }
     OnBeforeShow() {
         this.Wni()
     }
     Wni() {
         var e = [];
-        for (const w of ExchangeRewardById_1.configExchangeRewardById.GetConfig(this.J2o).RewardId) e.push(w);
+        for (const w of ExchangeRewardById_1.configExchangeRewardById.GetConfig(this.J2o)
+                .RewardId) e.push(w);
         e.sort((e, i) => e[0] - i[0]);
         var i, r, t = [],
             s = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
         let a = 0,
             o = 0;
         for ([i, r] of e) t.push([i, r]), a < i && s >= i && (a = i, o = t.length - 1);
-        this.T8e?.RefreshByDataAsync(e).finally(() => {
-            TimerSystem_1.GameplayTimerSystem.Next(() => {
-                this.T8e.ScrollToTop(o)
+        this.T8e?.RefreshByDataAsync(e)
+            .finally(() => {
+                TimerSystem_1.GameplayTimerSystem.Next(() => {
+                    this.T8e.ScrollToTop(o)
+                })
             })
-        })
     }
 }
 exports.SilentAreaRewardPreviewPopView = SilentAreaRewardPreviewPopView;

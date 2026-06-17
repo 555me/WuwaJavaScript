@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.LevelConditionExParams = exports.LevelConditionBase = exports.CodeCondition = exports.LevelConditionGroup = exports.LevelEventBase = void 0;
+        value: !0
+    }), exports.LevelConditionExParams = exports.LevelConditionBase = exports.CodeCondition = exports
+    .LevelConditionGroup = exports.LevelEventBase = void 0;
 const Log_1 = require("../../Core/Common/Log"),
     EventDefine_1 = require("../Common/Event/EventDefine"),
     EventSystem_1 = require("../Common/Event/EventSystem"),
@@ -14,13 +15,21 @@ const Log_1 = require("../../Core/Common/Log"),
     EACH_WAIT_ENTITY_OVER_TIME = 3e4;
 class LevelEventBase {
     constructor(e) {
-        this.Id = e, this.GroupId = 0, this.Type = "", this.IsWaitEnd = !1, this.IsAsync = !1, this.SessionId = -1, this.ActionIndex = 0, this.ActionGuid = "", this.yUe = !1, this.BaseContext = void 0
+        this.Id = e, this.GroupId = 0, this.Type = "", this.IsWaitEnd = !1, this.IsAsync = !1, this.SessionId = -1,
+            this.ActionIndex = 0, this.ActionGuid = "", this.yUe = !1, this.BaseContext = void 0
     }
     ExecuteAction(e, t, i) {
-        if (this.BaseContext = t, ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:开始执行行为", ["行为类型", this.Type]), ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode()) this.ExecuteInGm(e, t, i);
-        else if (!LevelGeneralBaseFrameScheduler_1.LevelGeneralBaseFrameScheduler.PushActionToFrameScheduler(this, e, t, i)) {
+        if (this.BaseContext = t, ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen &&
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:开始执行行为", ["行为类型", this.Type]),
+            ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode()) this.ExecuteInGm(e, t, i);
+        else if (!LevelGeneralBaseFrameScheduler_1.LevelGeneralBaseFrameScheduler.PushActionToFrameScheduler(this,
+                e, t, i)) {
             var n;
-            if (t instanceof LevelGeneralContextDefine_1.CombinationContext) return (n = t.GetContextByType(1)) ? void this.ExecuteNew(e, n, i) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "CombinationContext内不包含EntityContext, 直接传递CombinationContext", ["行为类型", this.Type], ["ActionId", i]), void this.ExecuteNew(e, t, i));
+            if (t instanceof LevelGeneralContextDefine_1.CombinationContext) return (n = t.GetContextByType(1)) ?
+                void this.ExecuteNew(e, n, i) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79,
+                    "CombinationContext内不包含EntityContext, 直接传递CombinationContext", ["行为类型", this.Type], [
+                        "ActionId", i
+                    ]), void this.ExecuteNew(e, t, i));
             this.ExecuteNew(e, t, i)
         }
     }
@@ -29,22 +38,30 @@ class LevelEventBase {
         this.ExecuteNew(e, t, i)
     }
     CreateWaitEntityTask(t) {
-        ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "等待实体创建", ["行为类型", this.Type], ["EntityIds", t.toString()]);
+        ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() &&
+            Log_1.Log.Info("LevelEvent", 7, "等待实体创建", ["行为类型", this.Type], ["EntityIds", t.toString()]);
         let i = 1;
-        Array.isArray(t) && (i = t.length), WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelEventBase.CreateWaitEntityTask", t, e => {
-            e ? this.ExecuteWhenEntitiesReady() : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 7, "Entity加载超时或已被移除", ["EntityCount", i], ["EntityIds", t?.toString()]), this.FinishExecute(!1))
-        }, EACH_WAIT_ENTITY_OVER_TIME * i)
+        Array.isArray(t) && (i = t.length), WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId(
+            "LevelEventBase.CreateWaitEntityTask", t, e => {
+                e ? this.ExecuteWhenEntitiesReady() : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 7,
+                        "Entity加载超时或已被移除", ["EntityCount", i], ["EntityIds", t?.toString()]), this
+                    .FinishExecute(!1))
+            }, EACH_WAIT_ENTITY_OVER_TIME * i)
     }
     CreateWaitEntityTaskBigInt(e) {
-        ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "等待实体创建", ["行为类型", this.Type], ["EntityIds", e.toString()]);
+        ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() &&
+            Log_1.Log.Info("LevelEvent", 7, "等待实体创建", ["行为类型", this.Type], ["EntityIds", e.toString()]);
         let t = 1;
-        Array.isArray(e) && (t = e.length), WaitEntityTask_1.WaitEntityTask.Create("LevelEventBase.CreateWaitEntityTaskBigInt", e, e => {
-            e ? this.ExecuteWhenEntitiesReady() : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 7, "Entity加载超时或已被移除", ["EntityCount", t]), this.FinishExecute(!1))
-        }, t * EACH_WAIT_ENTITY_OVER_TIME)
+        Array.isArray(e) && (t = e.length), WaitEntityTask_1.WaitEntityTask.Create(
+            "LevelEventBase.CreateWaitEntityTaskBigInt", e, e => {
+                e ? this.ExecuteWhenEntitiesReady() : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 7,
+                    "Entity加载超时或已被移除", ["EntityCount", t]), this.FinishExecute(!1))
+            }, t * EACH_WAIT_ENTITY_OVER_TIME)
     }
     ExecuteWhenEntitiesReady() {}
     OpenTick() {
-        this.IsWaitEnd = !0, this.yUe = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddToTickList, !0, this)
+        this.IsWaitEnd = !0, this.yUe = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddToTickList, !
+            0, this)
     }
     Tick(e) {
         return this.OnTick(e), this.yUe
@@ -54,7 +71,10 @@ class LevelEventBase {
         this.yUe = e, this.yUe || this.Failure(t, i)
     }
     Finish() {
-        this.OnFinish(), this.UpdateGuarantee(), this.Release(), ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:行为执行完毕_NodeFinished", ["行为类型", this.Type]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HandleNextAction, this.GroupId)
+        this.OnFinish(), this.UpdateGuarantee(), this.Release(), ControllerHolder_1.ControllerHolder
+            .LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18,
+                "LevelEvent:行为执行完毕_NodeFinished", ["行为类型", this.Type]), EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.HandleNextAction, this.GroupId)
     }
     OnFinish() {}
     UpdateGuarantee() {
@@ -62,14 +82,19 @@ class LevelEventBase {
     }
     OnUpdateGuarantee() {}
     Failure(e = !1, t = !0) {
-        GlobalData_1.GlobalData.IsPlayInEditor && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GmHandleActionFailed, this.BaseContext, this.ActionIndex), this.OnFailure(), this.Release(), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:行为执行失败", ["行为类型", this.Type]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HandleActionFailure, this.GroupId, this.Type, e, t)
+        GlobalData_1.GlobalData.IsPlayInEditor && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .GmHandleActionFailed, this.BaseContext, this.ActionIndex), this.OnFailure(), this.Release(), Log_1
+            .Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:行为执行失败", ["行为类型", this.Type]),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HandleActionFailure, this.GroupId, this.Type, e,
+                t)
     }
     OnFailure() {}
     Release() {
         this.IsWaitEnd && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddToTickList, !1, this)
     }
     Reset() {
-        this.OnReset(), this.GroupId = 0, this.IsWaitEnd = !1, this.yUe = !0, this.IsAsync = !1, this.SessionId = -1, this.ActionIndex = -1
+        this.OnReset(), this.GroupId = 0, this.IsWaitEnd = !1, this.yUe = !0, this.IsAsync = !1, this.SessionId = -
+            1, this.ActionIndex = -1
     }
     OnReset() {}
 }

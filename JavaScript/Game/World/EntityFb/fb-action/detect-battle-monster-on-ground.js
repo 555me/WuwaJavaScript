@@ -11,10 +11,12 @@ class DetectBattleMonsterOnGround {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsDetectBattleMonsterOnGround(t, e) {
-        return (e || new DetectBattleMonsterOnGround).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new DetectBattleMonsterOnGround)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDetectBattleMonsterOnGround(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DetectBattleMonsterOnGround).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DetectBattleMonsterOnGround)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class DetectBattleMonsterOnGround {
         return t.endObject()
     }
     static createDetectBattleMonsterOnGround(t, e) {
-        return DetectBattleMonsterOnGround.startDetectBattleMonsterOnGround(t), DetectBattleMonsterOnGround.addType(t, e), DetectBattleMonsterOnGround.endDetectBattleMonsterOnGround(t)
+        return DetectBattleMonsterOnGround.startDetectBattleMonsterOnGround(t), DetectBattleMonsterOnGround.addType(
+            t, e), DetectBattleMonsterOnGround.endDetectBattleMonsterOnGround(t)
     }
 }
 exports.DetectBattleMonsterOnGround = DetectBattleMonsterOnGround;

@@ -10,9 +10,10 @@ const UE = require("ue"),
     LEFT_NODE_MAX_COUNT = 4;
 class MotorcycleTechTreeComStyleItem2 extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.V8C = void 0, this.H8C = void 0, this.j8C = [], this.$8C = [], this.W8C = () => {
-            return new MotorcycleTechTreeComNodeItem_1.MotorcycleTechTreeComNodeItem
-        }
+        super(...arguments), this.V8C = void 0, this.H8C = void 0, this.j8C = [], this.$8C = [], this.W8C =
+        () => {
+                return new MotorcycleTechTreeComNodeItem_1.MotorcycleTechTreeComNodeItem
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,7 +24,8 @@ class MotorcycleTechTreeComStyleItem2 extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.V8C = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.W8C), this.H8C = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.W8C)
+        this.V8C = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.W8C), this.H8C =
+            new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.W8C)
     }
     SetNodeClick(e) {
         var t = this.V8C?.GetLayoutItemList(),
@@ -35,13 +37,15 @@ class MotorcycleTechTreeComStyleItem2 extends UiPanelBase_1.UiPanelBase {
     }
     GetGuideNodeItem(e) {
         var t = this.V8C?.GetLayoutItemList();
-        return t && e < t.length || (e = e - (t?.length ?? 0), (t = this.H8C?.GetLayoutItemList()) && 0 <= e && e < t.length) ? t[e] : void 0
+        return t && e < t.length || (e = e - (t?.length ?? 0), (t = this.H8C?.GetLayoutItemList()) && 0 <= e &&
+            e < t.length) ? t[e] : void 0
     }
     async RefreshCommonNodeItemAsync(e) {
         this.j8C = [], this.$8C = [];
         for (const o of e) {
             var t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(o);
-            t && (this.j8C.length < LEFT_NODE_MAX_COUNT ? this.j8C : this.$8C).push(t)
+            t && (this.j8C.length < LEFT_NODE_MAX_COUNT ? this.j8C : this.$8C)
+                .push(t)
         }
         e = [this.V8C.RefreshByDataAsync(this.j8C), this.H8C.RefreshByDataAsync(this.$8C)];
         await Promise.all(e)

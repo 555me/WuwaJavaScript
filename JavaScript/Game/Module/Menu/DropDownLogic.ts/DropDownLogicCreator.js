@@ -9,7 +9,8 @@ class DropDownLogicCreator {
     static GetDropDownLogic(e) {
         return this.lPi.get(e)
     }
-}(exports.DropDownLogicCreator = DropDownLogicCreator).lPi = new Map([
+}(exports.DropDownLogicCreator = DropDownLogicCreator)
+.lPi = new Map([
     [GameSettingsDefine_1.EFunction.TEXTLANGUAGE, new LanguageLogic_1.LanguageLogic],
     [GameSettingsDefine_1.EFunction.SkillLockEnemyMode, new SkillLockEnemyLogic_1.SkillLockEnemyLogic]
 ]);

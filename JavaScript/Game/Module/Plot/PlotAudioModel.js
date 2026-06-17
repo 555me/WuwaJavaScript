@@ -30,7 +30,8 @@ class PlotAudioModel extends ModelBase_1.ModelBase {
                 r = e.CheckGenderKo
         }
         let i = LanguageSystem_1.LanguageSystem.PackageAudio;
-        return e.GlobalLanguage && (i = GLOBAL), r && (n = 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? "_F" : "_M"), a.Append(i, "_", t, n, ".wem"), a.ToString()
+        return e.GlobalLanguage && (i = GLOBAL), r && (n = 0 === ModelManager_1.ModelManager.PlayerInfoModel
+            ?.GetPlayerGender() ? "_F" : "_M"), a.Append(i, "_", t, n, ".wem"), a.ToString()
     }
     static GetAudioMouthAnimName(e) {
         var a = new StringBuilder_1.StringBuilder;
@@ -51,9 +52,11 @@ class PlotAudioModel extends ModelBase_1.ModelBase {
                 r = e.CheckGenderKo
         }
         let i = LanguageSystem_1.LanguageSystem.PackageAudio;
-        e.GlobalLanguage && (i = GLOBAL), r && (n = 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? "_F" : "_M"), a.Append(i, "_", t, n);
+        e.GlobalLanguage && (i = GLOBAL), r && (n = 0 === ModelManager_1.ModelManager.PlayerInfoModel
+            ?.GetPlayerGender() ? "_F" : "_M"), a.Append(i, "_", t, n);
         t = a.ToString();
-        return a.Clear(), a.Append("/Game/Aki/Sequence/SequenceAnim/VoiceMouth/", LanguageSystem_1.LanguageSystem.PackageAudio, "/", t, ".", t), a.ToString()
+        return a.Clear(), a.Append("/Game/Aki/Sequence/SequenceAnim/VoiceMouth/", LanguageSystem_1
+            .LanguageSystem.PackageAudio, "/", t, ".", t), a.ToString()
     }
     static GetExternalSourcesMediaNameForEditor(e, a) {
         let r = !1,
@@ -74,7 +77,8 @@ class PlotAudioModel extends ModelBase_1.ModelBase {
         }
         r && (n = a ? "_F" : "_M");
         a = LanguageSystem_1.LanguageSystem.PackageAudio;
-        return new StringBuilder_1.StringBuilder(a, "_", t, n, ".wem").ToString()
+        return new StringBuilder_1.StringBuilder(a, "_", t, n, ".wem")
+            .ToString()
     }
     static Vih(e) {
         e = e.split(" ");
@@ -86,7 +90,9 @@ class PlotAudioModel extends ModelBase_1.ModelBase {
     }
     static HL1(e, a) {
         let r = "";
-        return StringUtils_1.StringUtils.IsBlank(e) || ("Global" === (e = PlotAudioModel.Vih(e)).VarType && (r = ModelManager_1.ModelManager.WorldModel?.GetWorldStateGeneric(e.Key) ?? ""), StringUtils_1.StringUtils.IsBlank(r)) ? a : a.replace(/\{VarParams\}/g, r)
+        return StringUtils_1.StringUtils.IsBlank(e) || ("Global" === (e = PlotAudioModel.Vih(e))
+            .VarType && (r = ModelManager_1.ModelManager.WorldModel?.GetWorldStateGeneric(e.Key) ?? ""),
+            StringUtils_1.StringUtils.IsBlank(r)) ? a : a.replace(/\{VarParams\}/g, r)
     }
 }
 exports.PlotAudioModel = PlotAudioModel;

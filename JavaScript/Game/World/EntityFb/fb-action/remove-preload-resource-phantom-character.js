@@ -12,10 +12,13 @@ class RemovePreloadResourcePhantomCharacter {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsRemovePreloadResourcePhantomCharacter(e, r) {
-        return (r || new RemovePreloadResourcePhantomCharacter).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new RemovePreloadResourcePhantomCharacter)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRemovePreloadResourcePhantomCharacter(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new RemovePreloadResourcePhantomCharacter).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r ||
+                new RemovePreloadResourcePhantomCharacter)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +55,10 @@ class RemovePreloadResourcePhantomCharacter {
         return e.endObject()
     }
     static createRemovePreloadResourcePhantomCharacter(e, r, t, a, o) {
-        return RemovePreloadResourcePhantomCharacter.startRemovePreloadResourcePhantomCharacter(e), RemovePreloadResourcePhantomCharacter.addType(e, r), RemovePreloadResourcePhantomCharacter.addId(e, t), RemovePreloadResourcePhantomCharacter.addDelayReMoveType(e, a), RemovePreloadResourcePhantomCharacter.addDelayReMove(e, o), RemovePreloadResourcePhantomCharacter.endRemovePreloadResourcePhantomCharacter(e)
+        return RemovePreloadResourcePhantomCharacter.startRemovePreloadResourcePhantomCharacter(e),
+            RemovePreloadResourcePhantomCharacter.addType(e, r), RemovePreloadResourcePhantomCharacter.addId(e, t),
+            RemovePreloadResourcePhantomCharacter.addDelayReMoveType(e, a), RemovePreloadResourcePhantomCharacter
+            .addDelayReMove(e, o), RemovePreloadResourcePhantomCharacter.endRemovePreloadResourcePhantomCharacter(e)
     }
 }
 exports.RemovePreloadResourcePhantomCharacter = RemovePreloadResourcePhantomCharacter;

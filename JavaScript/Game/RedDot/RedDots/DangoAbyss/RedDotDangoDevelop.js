@@ -10,7 +10,10 @@ class RedDotDangoDevelop extends RedDotBase_1.RedDotBase {
         return !1
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnAbyssAddRole, EventDefine_1.EEventName.OnAbyssDangoLevelUp, EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, EventDefine_1.EEventName.OnCommonItemCountAnyChange, EventDefine_1.EEventName.RefreshAbyssDevelopRedDot]
+        return [EventDefine_1.EEventName.OnAbyssAddRole, EventDefine_1.EEventName.OnAbyssDangoLevelUp,
+            EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, EventDefine_1.EEventName
+            .OnCommonItemCountAnyChange, EventDefine_1.EEventName.RefreshAbyssDevelopRedDot
+        ]
     }
     OnCheck() {
         return ModelManager_1.ModelManager.DangoAbyssModel.GetDangoDevelopRedDot()

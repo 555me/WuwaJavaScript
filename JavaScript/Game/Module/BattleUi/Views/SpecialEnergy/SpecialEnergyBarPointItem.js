@@ -15,7 +15,9 @@ class SpecialEnergyBarPointEffectInfo {
 exports.SpecialEnergyBarPointEffectInfo = SpecialEnergyBarPointEffectInfo;
 class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.wdt = 1, this.Bdt = 0, this.bdt = !0, this.qdt = 0, this.Gdt = 0, this.Ndt = 0, this.Odt = [], this.kdt = 0, this.Fdt = !1, this.Hav = 1, this.jav = 1, this.$av = 0, this.Wav = 0, this.PNn = void 0
+        super(...arguments), this.wdt = 1, this.Bdt = 0, this.bdt = !0, this.qdt = 0, this.Gdt = 0, this.Ndt =
+            0, this.Odt = [], this.kdt = 0, this.Fdt = !1, this.Hav = 1, this.jav = 1, this.$av = 0, this.Wav =
+            0, this.PNn = void 0
     }
     InitPrefabInfo(t, i, s = !0) {
         this.wdt = t, this.Bdt = i, this.bdt = s
@@ -35,15 +37,21 @@ class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     SetFullEffectColor(t, i = !1) {
-        this.GetUiNiagara(1).SetNiagaraVarLinearColor("Color", t), this.GetUiNiagara(2).SetNiagaraVarLinearColor("Color", t);
+        this.GetUiNiagara(1)
+            .SetNiagaraVarLinearColor("Color", t), this.GetUiNiagara(2)
+            .SetNiagaraVarLinearColor("Color", t);
         for (const s of this.Odt) s.Effect.SetNiagaraVarLinearColor("Color", t);
-        this.GetUiNiagara(1).SetNiagaraVarFloat("Default", i ? 0 : 1), this.GetUiNiagara(1).SetNiagaraVarFloat("Shift", i ? 1 : 0)
+        this.GetUiNiagara(1)
+            .SetNiagaraVarFloat("Default", i ? 0 : 1), this.GetUiNiagara(1)
+            .SetNiagaraVarFloat("Shift", i ? 1 : 0)
     }
     SetEffectBasePercent(t) {
         this.SetEffectBasePercents(t, t)
     }
     SetEffectBasePercents(t, i = t, s = 0, e = s) {
-        this.Hav = t, this.jav = i, this.$av = s, this.Wav = e, this.GetUiNiagara(1).SetNiagaraVarFloat("Dissolve", this.Hav), this.GetUiNiagara(2).SetNiagaraVarFloat("Dissolve", this.jav)
+        this.Hav = t, this.jav = i, this.$av = s, this.Wav = e, this.GetUiNiagara(1)
+            .SetNiagaraVarFloat("Dissolve", this.Hav), this.GetUiNiagara(2)
+            .SetNiagaraVarFloat("Dissolve", this.jav)
     }
     UpdatePercent(t, i = !0, s = 0) {
         var e = this.wdt - s,
@@ -54,7 +62,11 @@ class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase {
             t = Math.ceil(t * r),
             o = this.Hav * o / e,
             e = this.jav * t / r;
-        if (this.GetUiNiagara(1).SetNiagaraVarFloat("Dissolve", o), this.GetUiNiagara(2).SetNiagaraVarFloat("Dissolve", e), this.GetUiNiagara(1).SetUIActive(0 < o), this.GetUiNiagara(2).SetUIActive(0 < e), i && this.qdt > h) {
+        if (this.GetUiNiagara(1)
+            .SetNiagaraVarFloat("Dissolve", o), this.GetUiNiagara(2)
+            .SetNiagaraVarFloat("Dissolve", e), this.GetUiNiagara(1)
+            .SetUIActive(0 < o), this.GetUiNiagara(2)
+            .SetUIActive(0 < e), i && this.qdt > h) {
             var a = EFFECT_DURATION + Time_1.Time.Now;
             for (let i = Math.min(h + POINT_EFFECT_NUM, this.qdt) - 1; i >= h; i--) {
                 let t = i + s;
@@ -62,7 +74,8 @@ class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase {
                 var n = this.Bdt * (t - (this.wdt - 1) / 2),
                     f = this.Hdt(),
                     l = f.Effect;
-                l.SetAnchorOffsetX(n), f.IsPlaying || l.SetUIActive(!0), l.ActivateSystem(!0), f.IsPlaying = !0, f.FinishTime = a
+                l.SetAnchorOffsetX(n), f.IsPlaying || l.SetUIActive(!0), l.ActivateSystem(!0), f.IsPlaying = !0,
+                    f.FinishTime = a
             }
             this.Fdt = !0
         }
@@ -74,7 +87,10 @@ class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase {
     UpdateLeftRightPercent(t, i) {
         var s, t = Math.ceil(t * this.wdt),
             i = Math.ceil(i * this.wdt);
-        this.Gdt === t && this.Ndt === i || (this.Gdt = t, this.Ndt = t, s = this.Bdt * t, this.GetItem(0).SetAnchorOffsetX(s), s = (i - t) / this.wdt, this.GetUiNiagara(1).SetNiagaraVarFloat("Dissolve", s), this.GetUiNiagara(2).SetNiagaraVarFloat("Dissolve", s))
+        this.Gdt === t && this.Ndt === i || (this.Gdt = t, this.Ndt = t, s = this.Bdt * t, this.GetItem(0)
+            .SetAnchorOffsetX(s), s = (i - t) / this.wdt, this.GetUiNiagara(1)
+            .SetNiagaraVarFloat("Dissolve", s), this.GetUiNiagara(2)
+            .SetNiagaraVarFloat("Dissolve", s))
     }
     Hdt() {
         var t = this.Odt[this.kdt];
@@ -83,7 +99,8 @@ class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase {
     Tick(t) {
         if (this.Fdt) {
             this.Fdt = !1;
-            for (const i of this.Odt) i.IsPlaying && (i.FinishTime <= Time_1.Time.Now ? (i.Effect.SetUIActive(!1), i.IsPlaying = !1) : this.Fdt = !0)
+            for (const i of this.Odt) i.IsPlaying && (i.FinishTime <= Time_1.Time.Now ? (i.Effect.SetUIActive(!
+                1), i.IsPlaying = !1) : this.Fdt = !0)
         }
     }
     ReplaceFullEffect(t) {
@@ -91,7 +108,8 @@ class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase {
         this.PNn || (this.PNn = i.NiagaraSystemReference), i.SetNiagaraSystem(t)
     }
     ResetFullEffect() {
-        this.PNn && (this.GetUiNiagara(1).SetNiagaraSystem(this.PNn), this.PNn = void 0)
+        this.PNn && (this.GetUiNiagara(1)
+            .SetNiagaraSystem(this.PNn), this.PNn = void 0)
     }
     OnBeforeDestroy() {
         this.ResetFullEffect()

@@ -12,10 +12,12 @@ class BehaviorFlowComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsBehaviorFlowComponent(t, i) {
-        return (i || new BehaviorFlowComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new BehaviorFlowComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBehaviorFlowComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new BehaviorFlowComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new BehaviorFlowComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class BehaviorFlowComponent {
     }
     flowInfo(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new flow_info_js_1.FlowInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new flow_info_js_1.FlowInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startBehaviorFlowComponent(t) {
         t.startObject(4)

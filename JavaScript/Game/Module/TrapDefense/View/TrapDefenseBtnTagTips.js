@@ -51,7 +51,8 @@ class TrapDefenseBtnTagTips extends UiPanelBase_1.UiPanelBase {
     }
     O9u(t) {
         [1, 0].forEach(e => {
-            this.GetItem(e)?.SetUIActive(e === t)
+            this.GetItem(e)
+                ?.SetUIActive(e === t)
         })
     }
     SetDesc(e, ...t) {

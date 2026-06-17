@@ -11,7 +11,8 @@ const UE = require("ue"),
 class QuickNavigateItemPanelA extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.RYa = void 0, this.kqe = () => {
-            this.Ilh(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapFirstNavigateSelect, this.RYa)
+            this.Ilh(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapFirstNavigateSelect,
+                this.RYa)
         }
     }
     OnRegisterComponent() {
@@ -25,16 +26,19 @@ class QuickNavigateItemPanelA extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshByData(e) {
-        var e = (this.RYa = e).CountryId,
+        var e = (this.RYa = e)
+            .CountryId,
             e = CountryById_1.configCountryById.GetConfig(e),
             t = this.GetText(1),
             t = (LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.Title), this.GetTexture(2)),
             e = (this.SetTextureByPath(e.Logo, t), this.RYa.HasState);
-        this.Ilh(), this.GetItem(3).SetUIActive(e)
+        this.Ilh(), this.GetItem(3)
+            .SetUIActive(e)
     }
     Ilh() {
         var e = this.GetExtendToggle(0);
-        this.RYa.HasState ? e.SetToggleState(this.RYa.IsExpand ? 1 : 0) : e.SetToggleState(this.RYa.IsSelected ? 1 : 0)
+        this.RYa.HasState ? e.SetToggleState(this.RYa.IsExpand ? 1 : 0) : e.SetToggleState(this.RYa.IsSelected ?
+            1 : 0)
     }
 }
 exports.QuickNavigateItemPanelA = QuickNavigateItemPanelA;

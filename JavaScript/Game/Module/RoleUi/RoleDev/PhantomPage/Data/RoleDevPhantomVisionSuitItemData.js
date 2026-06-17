@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RoleDevPhantomVisionSuitItemData = void 0;
 class RoleDevPhantomVisionSuitItemData {
     constructor() {
-        this.FFe = 0, this.FGi = "", this.Ivd = 0, this.Tvd = "", this.B7d = [], this.k7d = [], this.EMh = 0, this.O7d = 0, this.JGi = 0, this.q7d = 0, this.uTm = ""
+        this.FFe = 0, this.FGi = "", this.Ivd = 0, this.Tvd = "", this.B7d = [], this.k7d = [], this.EMh = 0, this
+            .O7d = 0, this.JGi = 0, this.q7d = 0, this.uTm = ""
     }
     get Id() {
         return this.FFe

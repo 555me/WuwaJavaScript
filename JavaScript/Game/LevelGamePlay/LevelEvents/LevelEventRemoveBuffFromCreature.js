@@ -11,7 +11,8 @@ class LevelEventRemoveBuffFromCreature extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, t) {
         if (e) {
-            if (this.gLe = e, this.fLe = [], void 0 !== e.EntityId && this.fLe.push(e.EntityId), e.EntityIds?.length)
+            if (this.gLe = e, this.fLe = [], void 0 !== e.EntityId && this.fLe.push(e.EntityId), e.EntityIds
+                ?.length)
                 for (const o of e.EntityIds) this.fLe.push(o);
             this.CreateWaitEntityTask(this.fLe)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "参数类型错误"), this.FinishExecute(!1)
@@ -28,10 +29,12 @@ class LevelEventRemoveBuffFromCreature extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteInGm(e, t) {
         if (e) {
-            if (this.gLe = e, this.fLe = [], void 0 !== e.EntityId && this.fLe.push(e.EntityId), e.EntityIds?.length)
+            if (this.gLe = e, this.fLe = [], void 0 !== e.EntityId && this.fLe.push(e.EntityId), e.EntityIds
+                ?.length)
                 for (const o of e.EntityIds) this.fLe.push(o);
             this.ExecuteWhenEntitiesReady()
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "执行行为时:参数类型错误", ["EventType", this.Type]), this.FinishExecute(!1)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "执行行为时:参数类型错误", ["EventType", this.Type]),
+            this.FinishExecute(!1)
     }
 }
 exports.LevelEventRemoveBuffFromCreature = LevelEventRemoveBuffFromCreature;

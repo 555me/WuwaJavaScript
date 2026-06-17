@@ -13,14 +13,17 @@ class ActivityRunModel extends ModelBase_1.ModelBase {
     }
     OnReceiveMessageData(e) {
         e.mps && e.mps.forEach(e => {
-            this.GetActivityRunData(e.e8n).Phrase(e)
+            this.GetActivityRunData(e.e8n)
+                .Phrase(e)
         }), e.oBs && e.oBs.forEach(e => {
-            this.GetActivityRunData(e).SetIsOpen(!0)
+            this.GetActivityRunData(e)
+                .SetIsOpen(!0)
         })
     }
     OnReceiveChallengeOpenNotify(e) {
         var t = this.GetActivityRunData(e.e8n);
-        t.SetIsOpen(e.Sps), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.GetActivityId())
+        t.SetIsOpen(e.Sps), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot,
+            t.GetActivityId())
     }
     OnGetChallengeReward(e, t) {
         e = this.GetActivityRunData(e), e.OnGetScoreReward(t), e = e.GetScoreIndexScore(t);
@@ -48,7 +51,8 @@ class ActivityRunModel extends ModelBase_1.ModelBase {
     }
     GetDefaultOpenUiChallengeIndex(e) {
         var t;
-        return e instanceof ActivityRunData_1.ActivityRun ? (t = e.GetChallengeDataArray(), e.IfAllFinish() ? (this.a3e = t.length - 1, t.length - 1) : e.GetActivityContentIndex()) : 0
+        return e instanceof ActivityRunData_1.ActivityRun ? (t = e.GetChallengeDataArray(), e.IfAllFinish() ? (
+            this.a3e = t.length - 1, t.length - 1) : e.GetActivityContentIndex()) : 0
     }
     SetStartViewSelectIndex(e) {
         this.a3e = e
@@ -61,7 +65,8 @@ class ActivityRunModel extends ModelBase_1.ModelBase {
             s = n.length;
         if (0 !== s) {
             let t = -1;
-            for (let e = 0; e < s; e++) this.GetActivityRunData(n[e])?.GetMarkId() === i && (t = e);
+            for (let e = 0; e < s; e++) this.GetActivityRunData(n[e])
+                ?.GetMarkId() === i && (t = e);
             return -1 === t && (t = 0), this.GetActivityRunData(n[t])
         }
     }
@@ -69,7 +74,8 @@ class ActivityRunModel extends ModelBase_1.ModelBase {
 exports.ActivityRunModel = ActivityRunModel;
 class RunEndData extends UiViewData_1.UiViewData {
     constructor() {
-        super(...arguments), this.CurrentChallengeId = 0, this.CurrentScore = 0, this.CurrentTime = -0, this.IfNewRecord = !1
+        super(...arguments), this.CurrentChallengeId = 0, this.CurrentScore = 0, this.CurrentTime = -0, this
+            .IfNewRecord = !1
     }
     Phrase(e) {
         this.CurrentChallengeId = e.e8n, this.CurrentScore = e.SMs, this.CurrentTime = e.n5n

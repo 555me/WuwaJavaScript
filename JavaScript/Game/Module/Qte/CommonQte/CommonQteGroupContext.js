@@ -18,7 +18,8 @@ class CommonQteGroupContext extends CommonQteContextBase_1.CommonQteContextBase 
         this.MainQteContext = void 0
     }
     GetConfig() {
-        return (this.MainQteContext || this).Config
+        return (this.MainQteContext || this)
+            .Config
     }
     OnQteSuccess() {
         if (this.ContextMap)
@@ -42,7 +43,8 @@ class CommonQteGroupContext extends CommonQteContextBase_1.CommonQteContextBase 
         return !!this.CheckQteConditionMatch() && (this.QteSuccess(), !0)
     }
     AddContext(t, i, o) {
-        this.ContextMap || (this.ContextMap = new Map), this.ContextMap.set(t, i), o && (this.MainQteContext = i)
+        this.ContextMap || (this.ContextMap = new Map), this.ContextMap.set(t, i), o && (this.MainQteContext =
+            i)
     }
 }
 exports.CommonQteGroupContext = CommonQteGroupContext;

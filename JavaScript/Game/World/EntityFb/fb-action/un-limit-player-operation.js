@@ -11,10 +11,12 @@ class UnLimitPlayerOperation {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsUnLimitPlayerOperation(t, i) {
-        return (i || new UnLimitPlayerOperation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new UnLimitPlayerOperation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUnLimitPlayerOperation(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new UnLimitPlayerOperation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new UnLimitPlayerOperation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startUnLimitPlayerOperation(t) {
         t.startObject(0)
@@ -23,7 +25,8 @@ class UnLimitPlayerOperation {
         return t.endObject()
     }
     static createUnLimitPlayerOperation(t) {
-        return UnLimitPlayerOperation.startUnLimitPlayerOperation(t), UnLimitPlayerOperation.endUnLimitPlayerOperation(t)
+        return UnLimitPlayerOperation.startUnLimitPlayerOperation(t), UnLimitPlayerOperation
+            .endUnLimitPlayerOperation(t)
     }
 }
 exports.UnLimitPlayerOperation = UnLimitPlayerOperation;

@@ -21,7 +21,14 @@ class VisionIdentifyAttributeItem extends GridProxyAbstract_1.GridProxyAbstract 
     }
     Update(e) {
         var t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(e.Id);
-        this.SetTextureByPath(t.Icon, this.GetTexture(4)), this.GetText(0).ShowTextNew(t.Name), this.GetText(1).SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(e.Id, e.BaseValue, e.IsRatio)), this.GetText(3).SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(e.Id, e.AddValue, e.IsRatio)), this.GetItem(2).SetUIActive(0 < e.AddValue - e.BaseValue), this.GetText(3).SetUIActive(0 < e.AddValue - e.BaseValue)
+        this.SetTextureByPath(t.Icon, this.GetTexture(4)), this.GetText(0)
+            .ShowTextNew(t.Name), this.GetText(1)
+            .SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(e.Id, e.BaseValue,
+                e.IsRatio)), this.GetText(3)
+            .SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(e.Id, e.AddValue,
+                e.IsRatio)), this.GetItem(2)
+            .SetUIActive(0 < e.AddValue - e.BaseValue), this.GetText(3)
+            .SetUIActive(0 < e.AddValue - e.BaseValue)
     }
 }
 exports.VisionIdentifyAttributeItem = VisionIdentifyAttributeItem;

@@ -10,7 +10,8 @@ var EAttributeId = Protocol_1.Aki.Protocol.Vks;
 const TEN_THOUSANDTH_RATIO = 1e4;
 class UseBuffItemRoleData {
     constructor(t, e, r, i, s, o, u, a) {
-        this.X0t = 0, this.RoleName = t, this.Position = e, this.RoleConfigId = r, this.RoleLevel = i, this.CurrentAttribute = s, this.MaxAttribute = o, this.UseItemConfigId = u, this.Entity = a
+        this.X0t = 0, this.RoleName = t, this.Position = e, this.RoleConfigId = r, this.RoleLevel = i, this
+            .CurrentAttribute = s, this.MaxAttribute = o, this.UseItemConfigId = u, this.Entity = a
     }
     SetCurrentAttribute(t) {
         this.CurrentAttribute = t
@@ -19,7 +20,8 @@ class UseBuffItemRoleData {
         this.X0t = t
     }
     AddUseItemCount() {
-        ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.UseItemConfigId) <= this.X0t || this.X0t++
+        ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.UseItemConfigId) <= this.X0t || this
+            .X0t++
     }
     ReduceUseItemCount() {
         this.X0t <= 1 || this.X0t--
@@ -74,7 +76,11 @@ class UseBuffItemRoleData {
                 for (const I of s) {
                     var a, n, h = BigInt(I),
                         f = i.GetDamageConfig(e.Id, Number(h));
-                    f ? (a = this.J0t(e, f.RelatedProperty), void 0 === (n = f.CureBaseValue[0]) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 37, "计算Buff道具治疗生命数值时，结算表对应行的CureBaseValue为空", ["Buff配置", t]) : (f = f.RateLv[0]) ? (f = f / TEN_THOUSANDTH_RATIO, r += n + a * f) : r += n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 37, "计算Buff道具治疗生命数值时，找不到结算表对应配置", ["结算表Id", h], ["Buff配置", t])
+                    f ? (a = this.J0t(e, f.RelatedProperty), void 0 === (n = f.CureBaseValue[0]) ? Log_1.Log
+                        .CheckWarn() && Log_1.Log.Warn("BuffItem", 37, "计算Buff道具治疗生命数值时，结算表对应行的CureBaseValue为空",
+                            ["Buff配置", t]) : (f = f.RateLv[0]) ? (f = f / TEN_THOUSANDTH_RATIO, r += n + a *
+                        f) : r += n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 37,
+                        "计算Buff道具治疗生命数值时，找不到结算表对应配置", ["结算表Id", h], ["Buff配置", t])
                 } else if (101 === o) {
                     if (s.length < 2) return r;
                     var o = e.GetComponent(186),
@@ -84,7 +90,8 @@ class UseBuffItemRoleData {
                 } return r
     }
     J0t(t, e) {
-        return t.GetComponent(186).GetCurrentValue(e)
+        return t.GetComponent(186)
+            .GetCurrentValue(e)
     }
 }
 exports.UseBuffItemRoleData = UseBuffItemRoleData;

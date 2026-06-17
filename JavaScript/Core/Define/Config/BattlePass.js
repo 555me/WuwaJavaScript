@@ -33,22 +33,28 @@ class BattlePass {
         return this.isrecurringlevel()
     }
     get FreeRecurringReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.freerecurringrewardLength(), this.freerecurringrewardKey, this.freerecurringrewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.freerecurringrewardLength(), this.freerecurringrewardKey,
+            this.freerecurringrewardValue, this)
     }
     freerecurringrewardKey(t) {
-        return this.freerecurringreward(t)?.key()
+        return this.freerecurringreward(t)
+            ?.key()
     }
     freerecurringrewardValue(t) {
-        return this.freerecurringreward(t)?.value()
+        return this.freerecurringreward(t)
+            ?.value()
     }
     get PayRecurringReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.payrecurringrewardLength(), this.payrecurringrewardKey, this.payrecurringrewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.payrecurringrewardLength(), this.payrecurringrewardKey, this
+            .payrecurringrewardValue, this)
     }
     payrecurringrewardKey(t) {
-        return this.payrecurringreward(t)?.key()
+        return this.payrecurringreward(t)
+            ?.key()
     }
     payrecurringrewardValue(t) {
-        return this.payrecurringreward(t)?.value()
+        return this.payrecurringreward(t)
+            ?.value()
     }
     get RecurringLevelExp() {
         return this.recurringlevelexp()
@@ -63,7 +69,8 @@ class BattlePass {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsBattlePass(t, r) {
-        return (r || new BattlePass).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new BattlePass)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -102,7 +109,8 @@ class BattlePass {
     }
     freerecurringreward(t, r) {
         var e = this.J7.__offset(this.z7, 20);
-        return e ? (r || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (r || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     freerecurringrewardLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -113,7 +121,8 @@ class BattlePass {
     }
     payrecurringreward(t, r) {
         var e = this.J7.__offset(this.z7, 22);
-        return e ? (r || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (r || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     payrecurringrewardLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -130,7 +139,8 @@ class BattlePass {
     exclusiverewardpath(t) {
         var r = this.J7.__offset(this.z7, 28),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
 }
 exports.BattlePass = BattlePass;

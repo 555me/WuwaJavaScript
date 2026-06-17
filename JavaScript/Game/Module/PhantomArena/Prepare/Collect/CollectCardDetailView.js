@@ -16,26 +16,29 @@ const UE = require("ue"),
     CollectCardDetailPanel_1 = require("./CollectCardDetailPanel");
 class CollectCardDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.nY1 = -1, this.LOe = 0, this.ctu = -1, this.vua = -1, this.ypt = [], this.cs1 = void 0, this.dgu = void 0, this.lqe = void 0, this.B7t = void 0, this.Vnu = void 0, this.Hwn = () => {
-            var t = new CollectCardDetailTabItem;
-            return t.CallbackOnClick = this.l6c, t
-        }, this.l6c = t => {
-            0 <= this.vua && this.dtu(this.vua, !1), this.vua = t, this.B7t.SelectGridProxy(t), this.dtu(this.vua, !0)
-        }, this.qLn = () => {
-            var t = (this.ctu - 1 + this.ypt.length) % this.ypt.length;
-            this.ctu = t, this.nY1 = this.ypt[this.ctu].CardId, this.mtu(), this.SPu()
-        }, this.GLn = () => {
-            var t = (this.ctu + 1) % this.ypt.length;
-            this.ctu = t, this.nY1 = this.ypt[this.ctu].CardId, this.mtu(), this.SPu()
-        }, this.I5t = () => {
-            this.CloseMe(this.Vgu)
-        }, this.Vgu = t => {
-            this.Vnu && this.Vnu(this.nY1)
-        }, this.ftu = t => {
-            t === this.nY1 && (this.mtu(), this.SPu())
-        }, this.mgu = t => {
-            t === this.nY1 && (this.mtu(), this.SPu())
-        }
+        super(...arguments), this.nY1 = -1, this.LOe = 0, this.ctu = -1, this.vua = -1, this.ypt = [], this
+            .cs1 = void 0, this.dgu = void 0, this.lqe = void 0, this.B7t = void 0, this.Vnu = void 0, this
+            .Hwn = () => {
+                var t = new CollectCardDetailTabItem;
+                return t.CallbackOnClick = this.l6c, t
+            }, this.l6c = t => {
+                0 <= this.vua && this.dtu(this.vua, !1), this.vua = t, this.B7t.SelectGridProxy(t), this.dtu(
+                    this.vua, !0)
+            }, this.qLn = () => {
+                var t = (this.ctu - 1 + this.ypt.length) % this.ypt.length;
+                this.ctu = t, this.nY1 = this.ypt[this.ctu].CardId, this.mtu(), this.SPu()
+            }, this.GLn = () => {
+                var t = (this.ctu + 1) % this.ypt.length;
+                this.ctu = t, this.nY1 = this.ypt[this.ctu].CardId, this.mtu(), this.SPu()
+            }, this.I5t = () => {
+                this.CloseMe(this.Vgu)
+            }, this.Vgu = t => {
+                this.Vnu && this.Vnu(this.nY1)
+            }, this.ftu = t => {
+                t === this.nY1 && (this.mtu(), this.SPu())
+            }, this.mgu = t => {
+                t === this.nY1 && (this.mtu(), this.SPu())
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,20 +55,37 @@ class CollectCardDetailView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var t = this.OpenParam,
-            t = (this.nY1 = t.CardId ?? -1, this.LOe = t.ActivityId, this.Vnu = t.CallbackOnClose, this.ypt = ModelManager_1.ModelManager.PhantomArenaModel.GetCollectCardDataList(this.LOe), this.ctu = this.ypt.findIndex(t => t.CardId === this.nY1), this.B7t = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.Hwn), ModelManager_1.ModelManager.PhantomArenaModel.GetDetailViewTabDataList()),
-            i = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(this.I5t), this.cs1 = new CollectCardDetailPanel_1.CollectCardDetailPanel, ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.LOe)),
+            t = (this.nY1 = t.CardId ?? -1, this.LOe = t.ActivityId, this.Vnu = t.CallbackOnClose, this.ypt =
+                ModelManager_1.ModelManager.PhantomArenaModel.GetCollectCardDataList(this.LOe), this.ctu = this
+                .ypt.findIndex(t => t.CardId === this.nY1), this.B7t = new GenericLayout_1.GenericLayout(this
+                    .GetLayoutBase(0), this.Hwn), ModelManager_1.ModelManager.PhantomArenaModel
+                .GetDetailViewTabDataList()),
+            i = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(this.I5t), this
+                .cs1 = new CollectCardDetailPanel_1.CollectCardDetailPanel, ModelManager_1.ModelManager
+                .PhantomArenaModel.IsNewPhantomArenaActivity(this.LOe)),
             e = (this.cs1.IsNewPhantomArenaActivity = i) ? "UiItem_CardDetailNew" : "UiItem_CardDetail",
-            i = (this.dgu = new DeckBuilderCardOutlookUnlockPanel_1.DeckBuilderCardOutlookUnlockPanel, this.GetItem(5)?.SetUIActive(!i), await Promise.all([this.B7t.RefreshByDataAsync(t), this.cs1.CreateByResourceIdAsync(e, this.GetItem(4)), this.dgu.CreateByResourceIdAsync("UiItem_CardLevelUp", this.GetItem(4)), this.lqe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())]), ModelManager_1.ModelManager.PhantomArenaModel.GetDustItemId(this.LOe));
+            i = (this.dgu = new DeckBuilderCardOutlookUnlockPanel_1.DeckBuilderCardOutlookUnlockPanel, this
+                .GetItem(5)
+                ?.SetUIActive(!i), await Promise.all([this.B7t.RefreshByDataAsync(t), this.cs1
+                    .CreateByResourceIdAsync(e, this.GetItem(4)), this.dgu.CreateByResourceIdAsync(
+                        "UiItem_CardLevelUp", this.GetItem(4)), this.lqe.CreateThenShowByActorAsync(this
+                        .GetItem(1)
+                        .GetOwner())
+                ]), ModelManager_1.ModelManager.PhantomArenaModel.GetDustItemId(this.LOe));
         await this.lqe.SetCurrencyItemList([i])
     }
     OnStart() {
-        this.ypt.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取卡牌图鉴数据错误"), (this.nY1 < 0 || this.ctu < 0) && (this.ctu = 0, this.nY1 = this.ypt[0].CardId), this.mtu(), this.vua = 0, this.B7t.SelectGridProxyByKey(this.vua, !0)
+        this.ypt.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取卡牌图鉴数据错误"), (
+                this.nY1 < 0 || this.ctu < 0) && (this.ctu = 0, this.nY1 = this.ypt[0].CardId), this.mtu(), this
+            .vua = 0, this.B7t.SelectGridProxyByKey(this.vua, !0)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomArenaCardUnlock, this.ftu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomArenaCardOutlookUnlock, this.mgu)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomArenaCardUnlock, this.ftu),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomArenaCardOutlookUnlock, this.mgu)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaCardUnlock, this.ftu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaCardOutlookUnlock, this.mgu)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaCardUnlock, this.ftu),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaCardOutlookUnlock, this.mgu)
     }
     mtu() {
         this.cs1?.Refresh(this.nY1);
@@ -75,10 +95,12 @@ class CollectCardDetailView extends UiViewBase_1.UiViewBase {
         this.dgu?.Refresh(t)
     }
     SPu() {
-        (0 === this.vua ? this.cs1 : this.dgu)?.PlaySwitchSequence()
+        (0 === this.vua ? this.cs1 : this.dgu)
+        ?.PlaySwitchSequence()
     }
     dtu(t, i) {
-        0 === t ? (this.cs1?.SetActive(i), i && this.cs1?.PlayShowSequence()) : (this.dgu?.SetActive(i), i && this.dgu?.PlayShowSequence())
+        0 === t ? (this.cs1?.SetActive(i), i && this.cs1?.PlayShowSequence()) : (this.dgu?.SetActive(i), i &&
+            this.dgu?.PlayShowSequence())
     }
 }
 exports.CollectCardDetailView = CollectCardDetailView;
@@ -100,10 +122,12 @@ class CollectCardDetailTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Pe = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.NameId)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0).SetToggleState(1, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(1, t)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleState(0, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(0, t)
     }
     GetKey(t, i) {
         return t.Index

@@ -24,24 +24,33 @@ class SheriffShowClueViewPop extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        (this.RootActor?.GetComponentByClass(UE.TsUiBlur_C.StaticClass())).SetEnableUiBlur(!1), this.GetItem(3)?.SetUIActive(!1), this.GetButton(2)?.RootUIComp.SetUIActive(!1), this.GetItem(0)?.SetUIActive(!1);
+        (this.RootActor?.GetComponentByClass(UE.TsUiBlur_C.StaticClass()))
+        .SetEnableUiBlur(!1), this.GetItem(3)
+            ?.SetUIActive(!1), this.GetButton(2)
+            ?.RootUIComp.SetUIActive(!1), this.GetItem(0)
+            ?.SetUIActive(!1);
         var e = this.OpenParam,
             i = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(e),
             t = [];
-        for (const s of ModelManager_1.ModelManager.SheriffModel.GetClueListByAnomalyId(e)) i.ClueIds.includes(s) ? t.push(s) : t.push(0);
-        this.DetailPanel = new SheriffShowClueViewPanel(t), this.DetailPanel.CloseCallBack = this.J2i, await this.DetailPanel.CreateThenShowByResourceIdAsync("UiItem_ClueItemDetail", this.GetItem(1))
+        for (const s of ModelManager_1.ModelManager.SheriffModel.GetClueListByAnomalyId(e)) i.ClueIds.includes(
+            s) ? t.push(s) : t.push(0);
+        this.DetailPanel = new SheriffShowClueViewPanel(t), this.DetailPanel.CloseCallBack = this.J2i,
+            await this.DetailPanel.CreateThenShowByResourceIdAsync("UiItem_ClueItemDetail", this.GetItem(1))
     }
 }
 exports.SheriffShowClueViewPop = SheriffShowClueViewPop;
 class SheriffShowClueViewPanel extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.DataList = e, this.CloseCallBack = void 0, this.CurIndex = 0, this.Uf0 = void 0, this.xf0 = () => new SheriffMainClueDetailPanel_1.SheriffMainCluePagePoint, this.IT0 = () => {
-            this.CurIndex++, this.CurIndex >= this.DataList.length && (this.CurIndex = 0), this.Uf0.RefreshByData(this.DataList.map((e, i) => i === this.CurIndex)), this.RefreshClueDetail()
-        }, this.TT0 = () => {
-            this.CurIndex--, this.CurIndex < 0 && (this.CurIndex = this.DataList.length - 1), this.Uf0.RefreshByData(this.DataList.map((e, i) => i === this.CurIndex)), this.RefreshClueDetail()
-        }, this.RT0 = () => {
-            this.CloseCallBack?.()
-        }
+        super(), this.DataList = e, this.CloseCallBack = void 0, this.CurIndex = 0, this.Uf0 = void 0, this
+            .xf0 = () => new SheriffMainClueDetailPanel_1.SheriffMainCluePagePoint, this.IT0 = () => {
+                this.CurIndex++, this.CurIndex >= this.DataList.length && (this.CurIndex = 0), this.Uf0
+                    .RefreshByData(this.DataList.map((e, i) => i === this.CurIndex)), this.RefreshClueDetail()
+            }, this.TT0 = () => {
+                this.CurIndex--, this.CurIndex < 0 && (this.CurIndex = this.DataList.length - 1), this.Uf0
+                    .RefreshByData(this.DataList.map((e, i) => i === this.CurIndex)), this.RefreshClueDetail()
+            }, this.RT0 = () => {
+                this.CloseCallBack?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -73,7 +82,17 @@ class SheriffShowClueViewPanel extends UiPanelBase_1.UiPanelBase {
     }
     RefreshClueDetail() {
         var e, i;
-        0 !== this.DataList.length && (e = this.DataList[this.CurIndex], this.GetTexture(2).SetUIActive(0 !== e), this.GetText(3).SetUIActive(0 === e), i = this.GetText(6).changeColor, this.GetText(6).SetChangeColor(0 !== e, i), 0 === e ? (this.GetText(6).ShowTextNew("Inference_Desc_6"), this.GetText(7).ShowTextNew("Inference_Desc_7")) : (i = ConfigManager_1.ConfigManager.SheriffConfig.GetClueConfigById(this.DataList[this.CurIndex]), this.SetTextureByPath(i.Icon, this.GetTexture(2)), this.GetText(6).ShowTextNew(i.Name), this.GetText(7).ShowTextNew(i.Desc)))
+        0 !== this.DataList.length && (e = this.DataList[this.CurIndex], this.GetTexture(2)
+            .SetUIActive(0 !== e), this.GetText(3)
+            .SetUIActive(0 === e), i = this.GetText(6)
+            .changeColor, this.GetText(6)
+            .SetChangeColor(0 !== e, i), 0 === e ? (this.GetText(6)
+                .ShowTextNew("Inference_Desc_6"), this.GetText(7)
+                .ShowTextNew("Inference_Desc_7")) : (i = ConfigManager_1.ConfigManager.SheriffConfig
+                .GetClueConfigById(this.DataList[this.CurIndex]), this.SetTextureByPath(i.Icon, this
+                    .GetTexture(2)), this.GetText(6)
+                .ShowTextNew(i.Name), this.GetText(7)
+                .ShowTextNew(i.Desc)))
     }
 }
 exports.SheriffShowClueViewPanel = SheriffShowClueViewPanel;

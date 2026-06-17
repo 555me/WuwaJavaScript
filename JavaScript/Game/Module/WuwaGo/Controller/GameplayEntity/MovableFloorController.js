@@ -28,7 +28,9 @@ class MovableFloorController extends GameplayEntityControllerBase_1.GameplayEnti
                     RelocationRequest: e.CreateRelocationRequest(t)
                 };
                 Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "移动板目标坐标不存在", ["entityId", this.Entity.Id])
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "移动板关联GridController不存在", ["entityId", this.Entity.Id]);
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "移动板关联GridController不存在", ["entityId",
+                this.Entity.Id
+            ]);
             this._00.CancelPendingMove()
         }
     }
@@ -48,7 +50,8 @@ class MovableFloorController extends GameplayEntityControllerBase_1.GameplayEnti
                 if (!r.Coordinate.Equals(e)) {
                     var i = o.CreateRelocationRequest(e),
                         o = t.OriginTransform;
-                    o && WuWaGoActorMoveHelper_1.WuWaGoActorMoveHelper.SnapMoveTargetsByGridCoordinateDelta(o, i.StartCoordinate, e, i.GridController.BuildWorldMoveTargets(i)), t.RelocateGridKey(r, e);
+                    o && WuWaGoActorMoveHelper_1.WuWaGoActorMoveHelper.SnapMoveTargetsByGridCoordinateDelta(o, i
+                        .StartCoordinate, e, i.GridController.BuildWorldMoveTargets(i)), t.RelocateGridKey(r, e);
                     for (const s of i.Participants) s.CommitGridMove?.(i);
                     t.RebuildAllGridLinks()
                 }

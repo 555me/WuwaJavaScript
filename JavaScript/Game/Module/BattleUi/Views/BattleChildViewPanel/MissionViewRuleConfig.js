@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.specialDungeonRules = exports.SpringManorTrackingRule = exports.DefaultTrackingRule = exports.TrackingDisplayRuleBase = void 0;
+        value: !0
+    }), exports.specialDungeonRules = exports.SpringManorTrackingRule = exports.DefaultTrackingRule = exports
+    .TrackingDisplayRuleBase = void 0;
 const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
@@ -24,7 +25,8 @@ class DefaultTrackingRule extends(exports.TrackingDisplayRuleBase = TrackingDisp
                 var a = r.Id,
                     a = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(a);
                 if (!a || a.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid) return;
-                o = a.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && !a.GetBlackBoard().IsTrackBoundToParent || 1 === e ? 1 : 0;
+                o = a.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && !a.GetBlackBoard()
+                    .IsTrackBoundToParent || 1 === e ? 1 : 0;
                 break;
             case 1:
                 o = 1
@@ -32,7 +34,8 @@ class DefaultTrackingRule extends(exports.TrackingDisplayRuleBase = TrackingDisp
         return o
     }
     SortShowData(r) {
-        r.sort((r, e) => r.DataSource !== e.DataSource ? r.DataSource - e.DataSource : r.ShowPriority - e.ShowPriority)
+        r.sort((r, e) => r.DataSource !== e.DataSource ? r.DataSource - e.DataSource : r.ShowPriority - e
+            .ShowPriority)
     }
 }
 exports.DefaultTrackingRule = DefaultTrackingRule;
@@ -51,12 +54,18 @@ class HonamiStoryTrackingRule extends TrackingDisplayRuleBase {
             var o = r.Id,
                 o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(o),
                 r = r.TreeConfigId;
-            if (o && o.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid && o.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest) return o = ModelManager_1.ModelManager.HonamiStoryModel.CurAreaId, (ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryAreaConfig(o)?.MainBTId ?? 0) === r ? 1 : 2
+            if (o && o.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid && o.BtType !== Protocol_1.Aki
+                .Protocol.hps.Proto_BtTypeQuest) return o = ModelManager_1.ModelManager.HonamiStoryModel.CurAreaId,
+                (ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryAreaConfig(o)
+                    ?.MainBTId ?? 0) === r ? 1 : 2
         }
     }
     SortShowData(r) {
-        const o = (ModelManager_1.ModelManager.HonamiStoryModel.CurTrackTaskData?.GetLevelPlayInfo())?.TreeConfigId;
-        r.sort((r, e) => r.DataSource !== e.DataSource ? r.DataSource - e.DataSource : 0 === r.DataSource && r.TreeConfigId === o || 0 === e.DataSource && e.TreeConfigId === o ? 1 : r.ShowPriority - e.ShowPriority)
+        const o = (ModelManager_1.ModelManager.HonamiStoryModel.CurTrackTaskData?.GetLevelPlayInfo())
+            ?.TreeConfigId;
+        r.sort((r, e) => r.DataSource !== e.DataSource ? r.DataSource - e.DataSource : 0 === r.DataSource && r
+            .TreeConfigId === o || 0 === e.DataSource && e.TreeConfigId === o ? 1 : r.ShowPriority - e
+            .ShowPriority)
     }
 }
 class SpringManorTrackingRule extends TrackingDisplayRuleBase {
@@ -73,12 +82,18 @@ class SpringManorTrackingRule extends TrackingDisplayRuleBase {
         if (0 === r.DataSource) {
             var o = r.Id,
                 o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(o);
-            if (o && o.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid) return o.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || o.GetBlackBoard().IsTrackBoundToParent ? ModelManager_1.ModelManager.SpringManorModel.IsSubQuest(r.TreeConfigId) ? 1 : 1 === e ? 2 : 0 : 2
+            if (o && o.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid) return o.BtType === Protocol_1
+                .Aki.Protocol.hps.Proto_BtTypeQuest || o.GetBlackBoard()
+                .IsTrackBoundToParent ? ModelManager_1.ModelManager.SpringManorModel.IsSubQuest(r
+                .TreeConfigId) ? 1 : 1 === e ? 2 : 0 : 2
         }
     }
     SortShowData(r) {
-        r.sort((r, e) => r.DataSource !== e.DataSource ? r.DataSource - e.DataSource : r.ShowPriority - e.ShowPriority)
+        r.sort((r, e) => r.DataSource !== e.DataSource ? r.DataSource - e.DataSource : r.ShowPriority - e
+            .ShowPriority)
     }
 }
-exports.SpringManorTrackingRule = SpringManorTrackingRule, exports.specialDungeonRules = [new HonamiStoryTrackingRule, new SpringManorTrackingRule];
+exports.SpringManorTrackingRule = SpringManorTrackingRule, exports.specialDungeonRules = [new HonamiStoryTrackingRule,
+    new SpringManorTrackingRule
+];
 //# sourceMappingURL=MissionViewRuleConfig.js.map

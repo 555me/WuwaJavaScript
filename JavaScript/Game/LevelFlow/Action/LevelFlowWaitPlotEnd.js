@@ -8,8 +8,10 @@ const StringUtils_1 = require("../../../Core/Utils/StringUtils"),
     LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowWaitPlotEnd extends LevelFlowActionBase_1.LevelFlowActionBase {
     constructor() {
-        super(...arguments), this.yXd = StringUtils_1.EMPTY_STRING, this.B2o = 0, this.tRl = 0, this.hWe = e => {
-            e.FlowListName === this.yXd && e.FlowId === this.B2o && e.StateId === this.tRl && this.FinishExecute(!0)
+        super(...arguments), this.yXd = StringUtils_1.EMPTY_STRING, this.B2o = 0, this.tRl = 0, this.hWe =
+        e => {
+            e.FlowListName === this.yXd && e.FlowId === this.B2o && e.StateId === this.tRl && this
+                .FinishExecute(!0)
         }
     }
     Init(e, t, i) {

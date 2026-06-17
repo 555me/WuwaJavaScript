@@ -15,7 +15,9 @@ class FbRoleLevel {
     }
     get Option() {
         var e, t;
-        return !this.s_h && (this.s_h = !0, e = this.FbDataInternal.optionType(), t = UnionRoleLevelHelper_1.UnionRoleLevelHelper.GetUnionRoleLevelObject(e)) && (this.Hye = UnionRoleLevelHelper_1.UnionRoleLevelHelper.ReadUnionRoleLevel(e, this.FbDataInternal.option(t))), this.Hye
+        return !this.s_h && (this.s_h = !0, e = this.FbDataInternal.optionType(), t = UnionRoleLevelHelper_1
+            .UnionRoleLevelHelper.GetUnionRoleLevelObject(e)) && (this.Hye = UnionRoleLevelHelper_1
+            .UnionRoleLevelHelper.ReadUnionRoleLevel(e, this.FbDataInternal.option(t))), this.Hye
     }
 }
 exports.FbRoleLevel = FbRoleLevel;

@@ -23,9 +23,12 @@ class TeamRoleSelectSkillBranchItem extends CommonRoleSkillBranchSwitchItem_1.Co
     CollectBranchItems() {
         var e = [];
         return e.push(new CommonRoleSkillBranchSwitchItem_1.SkillBranchSwitchItemGroup(this.GetSprite(2), e => {
-            this.GetItem(3).SetUIActive(e)
-        })), e.push(new CommonRoleSkillBranchSwitchItem_1.SkillBranchSwitchItemGroup(this.GetSprite(4), e => {
-            this.GetItem(5).SetUIActive(e), this.rBC(e)
+            this.GetItem(3)
+                .SetUIActive(e)
+        })), e.push(new CommonRoleSkillBranchSwitchItem_1.SkillBranchSwitchItemGroup(this.GetSprite(4),
+        e => {
+            this.GetItem(5)
+                .SetUIActive(e), this.rBC(e)
         })), e
     }
     rBC(e) {

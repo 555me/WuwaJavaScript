@@ -13,7 +13,10 @@ class ScratchTicketConditionItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, r) {
-        this.GetItem(0).SetUIActive(t.IsFinish()), this.GetText(1).SetText(t.GetConditionDesc()), this.GetText(2).SetText(t.GetConditionTypeName())
+        this.GetItem(0)
+            .SetUIActive(t.IsFinish()), this.GetText(1)
+            .SetText(t.GetConditionDesc()), this.GetText(2)
+            .SetText(t.GetConditionTypeName())
     }
 }
 exports.ScratchTicketConditionItem = ScratchTicketConditionItem;

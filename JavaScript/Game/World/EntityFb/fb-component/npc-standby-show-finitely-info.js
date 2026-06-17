@@ -13,10 +13,12 @@ class NpcStandbyShowFinitelyInfo {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsNpcStandbyShowFinitelyInfo(t, i) {
-        return (i || new NpcStandbyShowFinitelyInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NpcStandbyShowFinitelyInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcStandbyShowFinitelyInfo(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcStandbyShowFinitelyInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcStandbyShowFinitelyInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     montage(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class NpcStandbyShowFinitelyInfo {
     }
     registeredMontageId(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new montage_id_js_1.MontageId).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new montage_id_js_1.MontageId)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     faceExpressionId() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -36,7 +39,8 @@ class NpcStandbyShowFinitelyInfo {
     }
     ignoreEntityCollision(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new ignore_entity_ids_collision_js_1.IgnoreEntityIdsCollision).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new ignore_entity_ids_collision_js_1.IgnoreEntityIdsCollision)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startNpcStandbyShowFinitelyInfo(t) {
         t.startObject(5)

@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbTimePathConfig_1 = require("./FbTimePathConfig");
 class FbContinuesVariableSpeedMovementSpline {
     constructor(i) {
-        this.FbDataInternal = i, this.u_h = !1, this.f8o = void 0, this.e9h = !1, this.t9h = 0, this.i9h = !1, this.r9h = void 0, this.Ec1 = !1, this.Ic1 = void 0, this.NEh = !1, this.VEh = void 0
+        this.FbDataInternal = i, this.u_h = !1, this.f8o = void 0, this.e9h = !1, this.t9h = 0, this.i9h = !1, this
+            .r9h = void 0, this.Ec1 = !1, this.Ic1 = void 0, this.NEh = !1, this.VEh = void 0
     }
     static Create(i) {
         if (i) return new FbContinuesVariableSpeedMovementSpline(i)
@@ -19,7 +20,8 @@ class FbContinuesVariableSpeedMovementSpline {
         return this.e9h || (this.e9h = !0, this.t9h = this.FbDataInternal.transitionSpeed()), this.t9h
     }
     get EntireTimePathConfig() {
-        return this.i9h || (this.i9h = !0, this.r9h = FbTimePathConfig_1.FbTimePathConfig.Create(this.FbDataInternal.entireTimePathConfig())), this.r9h
+        return this.i9h || (this.i9h = !0, this.r9h = FbTimePathConfig_1.FbTimePathConfig.Create(this.FbDataInternal
+            .entireTimePathConfig())), this.r9h
     }
     get CircleMode() {
         return this.Ec1 || (this.Ec1 = !0, this.Ic1 = this.FbDataInternal.circleMode()), this.Ic1
@@ -31,7 +33,8 @@ class FbContinuesVariableSpeedMovementSpline {
             if (t)
                 for (let i = 0; i < t; ++i) {
                     var e = this.FbDataInternal.points(i, new fb_component_1.ContinuesVariableSpeedSplinePoint);
-                    this.VEh.push(FbContinuesVariableSpeedSplinePoint_1.FbContinuesVariableSpeedSplinePoint.Create(e))
+                    this.VEh.push(FbContinuesVariableSpeedSplinePoint_1.FbContinuesVariableSpeedSplinePoint.Create(
+                        e))
                 }
         }
         return this.VEh

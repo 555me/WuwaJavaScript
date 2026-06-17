@@ -16,13 +16,15 @@ const UE = require("ue"),
     MAX_LENGTH = 3;
 class AchievementRewardItemView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.eGe = void 0, this.tGe = void 0, this.iGe = void 0, this.oGe = -1, this.rGe = void 0, this.nGe = [], this.sGe = (e, i, t) => {
-            var r = new CommonItemDropGrid_1.CommonItemDropGrid;
-            return r.Initialize(i.GetOwner()), this.nGe.push(r.AsyncRefreshByItemInfo(e.ItemId, e.ItemCount)), {
-                Key: t,
-                Value: r
-            }
-        }, this.TickDelta = 0
+        super(...arguments), this.eGe = void 0, this.tGe = void 0, this.iGe = void 0, this.oGe = -1, this.rGe =
+            void 0, this.nGe = [], this.sGe = (e, i, t) => {
+                var r = new CommonItemDropGrid_1.CommonItemDropGrid;
+                return r.Initialize(i.GetOwner()), this.nGe.push(r.AsyncRefreshByItemInfo(e.ItemId, e
+                    .ItemCount)), {
+                    Key: t,
+                    Value: r
+                }
+            }, this.TickDelta = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,13 +38,23 @@ class AchievementRewardItemView extends UiTickViewBase_1.UiTickViewBase {
     }
     aGe() {
         var e;
-        this.oGe = 0, this.eGe = new GenericLayoutNew_1.GenericLayoutNew(this.GetLayoutBase(0), this.sGe, this.GetItem(1)), ModelManager_1.ModelManager.ItemHintModel.IsAchievementItemRewardListEmpty || (this.tGe = ModelManager_1.ModelManager.ItemHintModel.ShiftAchievementItemRewardListFirst(), this.rGe = ItemHintController_1.ItemHintController.CombineAllShowItems(this.tGe.ItemReward, !0), this.iGe = ItemHintController_1.ItemHintController.GetFirstShowBgDropGroup(this.tGe.ItemReward), e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(this.tGe.ItemReward.P6n).Title, LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), StringUtils_1.StringUtils.IsEmpty(e) ? "MiddleRequirementDefault" : e))
+        this.oGe = 0, this.eGe = new GenericLayoutNew_1.GenericLayoutNew(this.GetLayoutBase(0), this.sGe, this
+            .GetItem(1)), ModelManager_1.ModelManager.ItemHintModel.IsAchievementItemRewardListEmpty || (
+            this.tGe = ModelManager_1.ModelManager.ItemHintModel.ShiftAchievementItemRewardListFirst(), this
+            .rGe = ItemHintController_1.ItemHintController.CombineAllShowItems(this.tGe.ItemReward, !0),
+            this.iGe = ItemHintController_1.ItemHintController.GetFirstShowBgDropGroup(this.tGe.ItemReward),
+            e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(this.tGe.ItemReward.P6n)
+            .Title, LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), StringUtils_1.StringUtils.IsEmpty(e) ?
+                "MiddleRequirementDefault" : e))
     }
     sqe() {
         var e;
-        this.nGe = [], this.rGe.length <= 0 ? (this.oGe = 0, this.CloseMe()) : (this.SetUiActive(!1), e = Math.min(this.rGe.length, MAX_LENGTH), e = this.rGe.splice(0, e), this.eGe.RebuildLayoutByDataNew(e), Promise.all(this.nGe).then(() => {
-            this.SetUiActive(!0)
-        }))
+        this.nGe = [], this.rGe.length <= 0 ? (this.oGe = 0, this.CloseMe()) : (this.SetUiActive(!1), e = Math
+            .min(this.rGe.length, MAX_LENGTH), e = this.rGe.splice(0, e), this.eGe.RebuildLayoutByDataNew(
+            e), Promise.all(this.nGe)
+            .then(() => {
+                this.SetUiActive(!0)
+            }))
     }
     OnBeforeDestroy() {
         this.eGe.ClearChildren(), this.tGe = void 0
@@ -52,10 +64,13 @@ class AchievementRewardItemView extends UiTickViewBase_1.UiTickViewBase {
     }
     SetResetTime() {
         var e = this.iGe.ShowTime;
-        e < TimerSystem_1.MIN_TIME ? Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 5, "AchievementRewardItemView ShowTime 小于100", ["DropGroupId", this.iGe.Id], ["ShowTime", e]) : this.oGe = e
+        e < TimerSystem_1.MIN_TIME ? Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 5,
+                "AchievementRewardItemView ShowTime 小于100", ["DropGroupId", this.iGe.Id], ["ShowTime", e]) :
+            this.oGe = e
     }
     OnTick(e) {
-        this.oGe <= 0 || (this.TickDelta += e, this.TickDelta >= this.oGe && (this.TickDelta = 0, this.oGe = 0, this.SetResetTime(), this.sqe()))
+        this.oGe <= 0 || (this.TickDelta += e, this.TickDelta >= this.oGe && (this.TickDelta = 0, this.oGe = 0,
+            this.SetResetTime(), this.sqe()))
     }
 }
 exports.AchievementRewardItemView = AchievementRewardItemView;

@@ -42,47 +42,63 @@ class RacingBetsInitDungeonCommand extends RacingBetsCommandBase_1.RacingBetsCom
             0 !== i && (e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(i));
             i = {
                 Id: s.Id,
-                Location: Vector_1.Vector.Create(n?.Transform?.Pos.X ?? 0, n?.Transform?.Pos.Y ?? 0, n?.Transform?.Pos.Z ?? 0),
-                Rotation: Rotator_1.Rotator.Create(n?.Transform?.Rot?.Y ?? 0, n?.Transform?.Rot?.Z ?? 0, n?.Transform?.Rot?.X ?? 0),
-                BackwardRotation: Rotator_1.Rotator.Create(e?.Transform?.Rot?.Y ?? 0, e?.Transform?.Rot?.Z ?? 0, e?.Transform?.Rot?.X ?? 0),
+                Location: Vector_1.Vector.Create(n?.Transform?.Pos.X ?? 0, n?.Transform?.Pos.Y ?? 0, n
+                    ?.Transform?.Pos.Z ?? 0),
+                Rotation: Rotator_1.Rotator.Create(n?.Transform?.Rot?.Y ?? 0, n?.Transform?.Rot?.Z ?? 0, n
+                    ?.Transform?.Rot?.X ?? 0),
+                BackwardRotation: Rotator_1.Rotator.Create(e?.Transform?.Rot?.Y ?? 0, e?.Transform?.Rot
+                    ?.Z ?? 0, e?.Transform?.Rot?.X ?? 0),
                 SortIndex: s.SortId
             };
             this.fkc.push(i)
         }
     }
     async OnExecute() {
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera?.LogicComponent?.ResetToInit();
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera?.LogicComponent
+    ?.ResetToInit();
         const e = new CustomPromise_1.CustomPromise;
-        ControllerHolder_1.ControllerHolder.DangoGlobalController.InitGlobalConfig(RacingBetsDefine_1.DANGO_GLOBAL_CONFIG_PATH, () => {
-            e.SetResult()
-        }), await e.Promise, await ChessController_1.ChessController.InitChessGameAsync(this.fkc, this.mkc, this.fkc[this.fkc.length - 1].Id), this.s3c(this.mkc), this.GqC(), this.VWp()
+        ControllerHolder_1.ControllerHolder.DangoGlobalController.InitGlobalConfig(RacingBetsDefine_1
+            .DANGO_GLOBAL_CONFIG_PATH, () => {
+                e.SetResult()
+            }), await e.Promise, await ChessController_1.ChessController.InitChessGameAsync(this.fkc, this
+            .mkc, this.fkc[this.fkc.length - 1].Id), this.s3c(this.mkc), this.GqC(), this.VWp()
     }
     s3c(e) {
         for (const o of e) {
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(o.CreatureDataId);
-            t && CreatureController_1.CreatureController.SetEntityEnable(t.Entity, !0, "RacingBetsInitDungeonCommand active dango")
+            t && CreatureController_1.CreatureController.SetEntityEnable(t.Entity, !0,
+                "RacingBetsInitDungeonCommand active dango")
         }
     }
     GqC() {
-        var e = ConfigManager_1.ConfigManager.RacingBetsConfig.GetLegMatchOrganMap(this.Y5c, ModelManager_1.ModelManager.RacingBetsModel.DungeonMatchId);
+        var e = ConfigManager_1.ConfigManager.RacingBetsConfig.GetLegMatchOrganMap(this.Y5c, ModelManager_1
+            .ModelManager.RacingBetsModel.DungeonMatchId);
         if (e) {
             for (var [t, o] of e.entries()) {
                 var r, o = ConfigManager_1.ConfigManager.RacingBetsConfig.GetOrganConfig(o);
-                o && (r = this.FqC(t)) && (r = new UE.TransformDouble(r.Rotation.ToUeRotator(), r.Location.ToUeVector(), Vector_1.Vector.OneVectorDouble), o.DefaultSceneEffectPath && this.dgp(r, t, o.DefaultSceneEffectPath, 0, 3), o.DynamicSceneEffectPath) && this.dgp(r, t, o.DynamicSceneEffectPath, 1, 3)
+                o && (r = this.FqC(t)) && (r = new UE.TransformDouble(r.Rotation.ToUeRotator(), r.Location
+                        .ToUeVector(), Vector_1.Vector.OneVectorDouble), o.DefaultSceneEffectPath && this
+                    .dgp(r, t, o.DefaultSceneEffectPath, 0, 3), o.DynamicSceneEffectPath) && this.dgp(r, t,
+                    o.DynamicSceneEffectPath, 1, 3)
             }
             e = Array.from(e.keys());
             ModelManager_1.ModelManager.RacingBetsModel.RefreshPointsDynamicEffects(e)
         }
     }
     dgp(e, t, o, r, a) {
-        ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetMapPointConfig(t) && 0 !== (e = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, o, "[RacingBetsInitDungeonCommand]", new EffectContext_1.EffectContext(void 0, GlobalData_1.GlobalData.World), a)) && (ModelManager_1.ModelManager.RacingBetsModel.AddDungeonEffectHandle(e), ModelManager_1.ModelManager.RacingBetsModel.AddPointEffect(t, {
-            Handle: e,
-            Type: r
-        }))
+        ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetMapPointConfig(t) && 0 !== (e =
+            EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, o,
+                "[RacingBetsInitDungeonCommand]", new EffectContext_1.EffectContext(void 0, GlobalData_1
+                    .GlobalData.World), a)) && (ModelManager_1.ModelManager.RacingBetsModel
+            .AddDungeonEffectHandle(e), ModelManager_1.ModelManager.RacingBetsModel.AddPointEffect(t, {
+                Handle: e,
+                Type: r
+            }))
     }
     VWp() {
         var e, t, o = CommonParamById_1.configCommonParamById.GetStringConfig("RacingBetsFinalLoopEffect");
-        o && (e = this.fkc[this.fkc.length - 1]) && (t = new UE.TransformDouble(e.Rotation.ToUeRotator(), e.Location.ToUeVector(), Vector_1.Vector.OneVectorDouble), this.dgp(t, e.Id, o, 3, 3))
+        o && (e = this.fkc[this.fkc.length - 1]) && (t = new UE.TransformDouble(e.Rotation.ToUeRotator(), e
+            .Location.ToUeVector(), Vector_1.Vector.OneVectorDouble), this.dgp(t, e.Id, o, 3, 3))
     }
     FqC(t) {
         return this.fkc.find(e => e.Id === t)

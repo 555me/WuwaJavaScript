@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.RoleFavorPreciousItemClassifyData = exports.RoleFavorActionClassifyData = exports.RoleFavorVoiceClassifyData = exports.RoleFavorExperienceClassifyData = exports.RoleFavorClassifyDataBase = void 0;
+        value: !0
+    }), exports.RoleFavorPreciousItemClassifyData = exports.RoleFavorActionClassifyData = exports
+    .RoleFavorVoiceClassifyData = exports.RoleFavorExperienceClassifyData = exports.RoleFavorClassifyDataBase = void 0;
 const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     RoleFavorContentDataBase_1 = require("./RoleFavorContentDataBase");
@@ -24,7 +25,9 @@ class RoleFavorClassifyDataBase {
     }
     GetItemStatus(t) {
         var a, e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.RoleId);
-        return e ? (a = e.GetFavorData(), 3 === t.FavorContentType ? (e = ModelManager_1.ModelManager.MotionModel.GetRoleMotionState(e.GetRoleId(), t.ConfigId), Number(e)) : a.GetFavorItemState(t.ConfigId, t.FavorContentType)) : 0
+        return e ? (a = e.GetFavorData(), 3 === t.FavorContentType ? (e = ModelManager_1.ModelManager.MotionModel
+            .GetRoleMotionState(e.GetRoleId(), t.ConfigId), Number(e)) : a.GetFavorItemState(t.ConfigId, t
+            .FavorContentType)) : 0
     }
 }
 class RoleFavorExperienceClassifyData extends(exports.RoleFavorClassifyDataBase = RoleFavorClassifyDataBase) {
@@ -38,7 +41,8 @@ class RoleFavorExperienceClassifyData extends(exports.RoleFavorClassifyDataBase 
         1 === this.ocd ? this.ncd() : this.scd()
     }
     ncd() {
-        this.ContentDataList.length = 0, this.ContentDataList.push(this.hcd(1)), this.ContentDataList.push(this.hcd(2))
+        this.ContentDataList.length = 0, this.ContentDataList.push(this.hcd(1)), this.ContentDataList.push(this.hcd(
+            2))
     }
     scd() {
         this.ContentDataList.length = 0;
@@ -93,7 +97,8 @@ class RoleFavorActionClassifyData extends RoleFavorClassifyDataBase {
         if (t) {
             t = t.GetRoleSkinId(), t = ConfigManager_1.ConfigManager.MotionConfig.GetRoleMotionByRoleSkinId(t);
             if (t?.length)
-                for (const a of [...t].sort((t, a) => t.Sort !== a.Sort ? t.Sort - a.Sort : t.Id - a.Id)) this.ContentDataList.push(this.ucd(a))
+                for (const a of [...t].sort((t, a) => t.Sort !== a.Sort ? t.Sort - a.Sort : t.Id - a.Id)) this
+                    .ContentDataList.push(this.ucd(a))
         }
     }
     ucd(t) {

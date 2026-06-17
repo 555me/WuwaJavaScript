@@ -10,11 +10,16 @@ const EventDefine_1 = require("../../Common/Event/EventDefine"),
 class AreaTags {
     constructor() {
         this.nye = () => {
-            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ChangeArea, this.Hje) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea, this.Hje), ModelManager_1.ModelManager.AreaModel?.AreaInfo && this.Hje(void 0, ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId)
+            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ChangeArea, this.Hje) || EventSystem_1
+                .EventSystem.Add(EventDefine_1.EEventName.ChangeArea, this.Hje), ModelManager_1.ModelManager
+                .AreaModel?.AreaInfo && this.Hje(void 0, ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId)
         }, this.uMe = () => {
-            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ChangeArea, this.Hje) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea, this.Hje), ModelManager_1.ModelManager.AreaModel?.AreaInfo && this.Hje(ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId, void 0)
+            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ChangeArea, this.Hje) && EventSystem_1
+                .EventSystem.Remove(EventDefine_1.EEventName.ChangeArea, this.Hje), ModelManager_1.ModelManager
+                .AreaModel?.AreaInfo && this.Hje(ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId, void 0)
         }, this.zYe = () => {
-            ModelManager_1.ModelManager.AreaModel?.AreaInfo && this.Hje(void 0, ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId)
+            ModelManager_1.ModelManager.AreaModel?.AreaInfo && this.Hje(void 0, ModelManager_1.ModelManager
+                .AreaModel.AreaInfo.AreaId)
         }, this.Hje = (e, t) => {
             var n = new Map;
             let r = t ?? 0;
@@ -41,15 +46,22 @@ class AreaTags {
         this.Cde()
     }
     dde() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeModeFinish, this.zYe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(
+            EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Add(EventDefine_1
+            .EEventName.ChangeModeFinish, this.zYe)
     }
     Cde() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeModeFinish, this.zYe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1
+                .EEventName.ChangeModeFinish, this.zYe)
     }
     E3l(e) {
         var t, n, r = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(),
             a = FormationDataController_1.FormationDataController.IsPlayerExist(r);
-        for ([t, n] of e) 0 === n ? a && FormationDataController_1.FormationDataController.HasPlayerTag(r, t, !0) && FormationDataController_1.FormationDataController.RemovePlayerTag(r, t) : 1 === n && a && !FormationDataController_1.FormationDataController.HasPlayerTag(r, t, !0) && FormationDataController_1.FormationDataController.AddPlayerTag(r, t)
+        for ([t, n] of e) 0 === n ? a && FormationDataController_1.FormationDataController.HasPlayerTag(r, t, !0) &&
+            FormationDataController_1.FormationDataController.RemovePlayerTag(r, t) : 1 === n && a && !
+            FormationDataController_1.FormationDataController.HasPlayerTag(r, t, !0) && FormationDataController_1
+            .FormationDataController.AddPlayerTag(r, t)
     }
 }
 exports.AreaTags = AreaTags;

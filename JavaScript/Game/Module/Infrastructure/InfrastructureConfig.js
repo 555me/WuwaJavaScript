@@ -41,19 +41,23 @@ class InfrastructureConfig extends ConfigBase_1.ConfigBase {
         return InfrLevelByLevel_1.configInfrLevelByLevel.GetConfig(e)
     }
     GetMaxLevel() {
-        return this.GetAllLevelConfigs().reduce((e, r) => e.Level > r.Level ? e : r).Level
+        return this.GetAllLevelConfigs()
+            .reduce((e, r) => e.Level > r.Level ? e : r)
+            .Level
     }
     GetAllLevelConfigs() {
         return InfrLevelAll_1.configInfrLevelAll.GetConfigList() ?? []
     }
     GetItemQualityColor(e) {
-        return InfrItemQualityById_1.configInfrItemQualityById.GetConfig(e)?.Color ?? "#FFE65A"
+        return InfrItemQualityById_1.configInfrItemQualityById.GetConfig(e)
+            ?.Color ?? "#FFE65A"
     }
     GetInfrActivityTaskConfig(e) {
         return InfrActivityTaskByTaskId_1.configInfrActivityTaskByTaskId.GetConfig(e)
     }
     GetArchiveItemQualityPath(e) {
-        return InfrArchiveItemQualityById_1.configInfrArchiveItemQualityById.GetConfig(e)?.Path ?? ""
+        return InfrArchiveItemQualityById_1.configInfrArchiveItemQualityById.GetConfig(e)
+            ?.Path ?? ""
     }
     GetArchiveItemConfig(e) {
         return InfrArchiveItemById_1.configInfrArchiveItemById.GetConfig(e)

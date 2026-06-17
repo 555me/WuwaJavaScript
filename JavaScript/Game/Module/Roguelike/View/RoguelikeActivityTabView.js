@@ -14,7 +14,8 @@ const UE = require("ue"),
     GenericScrollView_1 = require("../../Util/ScrollView/GenericScrollView");
 class RoguelikeActivityTabInstanceItem extends UiComponentsAction_1.UiComponentsAction {
     constructor(e) {
-        super(), this.InstanceId = 0, this.ItemGridList = [], this.IsShowReward = !1, this.RewardItemList = [], this.InstanceId = e
+        super(), this.InstanceId = 0, this.ItemGridList = [], this.IsShowReward = !1, this.RewardItemList = [],
+            this.InstanceId = e
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,24 +31,32 @@ class RoguelikeActivityTabInstanceItem extends UiComponentsAction_1.UiComponents
     }
     Update(e) {
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e),
-            t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.MapName), ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetInstanceRewardId(e)),
+            t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.MapName), ConfigManager_1.ConfigManager
+                .InstanceDungeonConfig.GetInstanceRewardId(e)),
             t = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(t),
-            i = (this.RewardItemList = t, this.IsShowReward = this.RewardItemList && 0 < this.RewardItemList.length, this.GetItem(3).GetOwner()),
+            i = (this.RewardItemList = t, this.IsShowReward = this.RewardItemList && 0 < this.RewardItemList
+                .length, this.GetItem(3)
+                .GetOwner()),
             s = this.GetItem(2),
             n = !ModelManager_1.ModelManager.ExchangeRewardModel.GetInstanceDungeonIfCanExchange(e);
         for (let t = 0; t < this.RewardItemList.length; t++) {
             var r = this.RewardItemList[t];
             let e = this.ItemGridList[t];
-            e || ((e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid).Initialize(LguiUtil_1.LguiUtil.DuplicateActor(i, s)), this.ItemGridList.push(e)), e.Refresh(r), e.SetReceivedVisible(n), e.SetActive(!0)
+            e || ((e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
+                    .Initialize(LguiUtil_1.LguiUtil.DuplicateActor(i, s)), this.ItemGridList.push(e)), e
+                .Refresh(r), e.SetReceivedVisible(n), e.SetActive(!0)
         }
-        for (let e = this.RewardItemList.length; e < this.ItemGridList.length; e++) this.ItemGridList[e].SetActive(!1);
-        this.GetItem(3).SetUIActive(!1)
+        for (let e = this.RewardItemList.length; e < this.ItemGridList.length; e++) this.ItemGridList[e]
+            .SetActive(!1);
+        this.GetItem(3)
+            .SetUIActive(!1)
     }
 }
 class RoguelikeActivityTabItem extends UiComponentsAction_1.UiComponentsAction {
     constructor(e, t) {
         super(), this.SeasonId = 0, this.Index = 0, this.OnClickToggle = () => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeSelectSeason, this.SeasonId, this.Index)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeSelectSeason, this.SeasonId,
+                this.Index)
         }, this.SeasonId = e, this.Index = t
     }
     OnRegisterComponent() {
@@ -63,17 +72,20 @@ class RoguelikeActivityTabItem extends UiComponentsAction_1.UiComponentsAction {
         this.Update(this.SeasonId)
     }
     SetToggleState(e) {
-        this.GetExtendToggle(0).SetToggleState(e)
+        this.GetExtendToggle(0)
+            .SetToggleState(e)
     }
     Update(e) {
         this.SeasonId = e;
         e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SeasonName), this.SetSpriteByPath(e.TabIcon, this.GetSprite(2), !1)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SeasonName), this.SetSpriteByPath(e.TabIcon, this
+            .GetSprite(2), !1)
     }
 }
 class RoguelikeActivityTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.TabList = [], this.SelectIndex = 0, this.ScrollView = void 0, this.Bqe = (e, t, i) => {
+        super(...arguments), this.TabList = [], this.SelectIndex = 0, this.ScrollView = void 0, this.Bqe = (e,
+            t, i) => {
             e = new RoguelikeActivityTabInstanceItem(e);
             return e.SetRootActor(t.GetOwner(), !0), {
                 Key: i,
@@ -81,10 +93,13 @@ class RoguelikeActivityTabView extends UiTabViewBase_1.UiTabViewBase {
             }
         }, this.OnSelectSeason = (e, t) => {
             var i = this.TabList[this.SelectIndex],
-                i = (i && i.SetToggleState(0), this.SelectIndex = t, ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e)),
+                i = (i && i.SetToggleState(0), this.SelectIndex = t, ConfigManager_1.ConfigManager
+                    .RoguelikeConfig.GetRogueSeasonConfigById(e)),
                 t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i.PointItem),
                 e = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId(e),
-                t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Roguelike_ActivityTab_Currency", t, e.PointItemMaxCount), ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(i.InstanceDungeonEntrance));
+                t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Roguelike_ActivityTab_Currency",
+                        t, e.PointItemMaxCount), ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig
+                    .GetConfig(i.InstanceDungeonEntrance));
             this.ScrollView.RefreshByData(t.InstanceDungeonList, t.InstanceDungeonList.length)
         }
     }
@@ -99,15 +114,18 @@ class RoguelikeActivityTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        this.ScrollView = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0), this.Bqe);
+        this.ScrollView = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0), this
+            .Bqe);
         var t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigList();
         for (let e = 0; e < t.length; e++) {
             var i = t[e],
                 i = new RoguelikeActivityTabItem(i.Id, e),
                 s = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(5), this.GetItem(4));
-            i.SetRootActor(s.GetOwner(), !0), this.TabList.push(i), 0 === e && (i.SetToggleState(1), this.OnSelectSeason(t[e].Id, e))
+            i.SetRootActor(s.GetOwner(), !0), this.TabList.push(i), 0 === e && (i.SetToggleState(1), this
+                .OnSelectSeason(t[e].Id, e))
         }
-        this.GetItem(5).SetUIActive(!1)
+        this.GetItem(5)
+            .SetUIActive(!1)
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeSelectSeason, this.OnSelectSeason)

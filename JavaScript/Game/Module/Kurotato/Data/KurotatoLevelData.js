@@ -6,7 +6,8 @@ const TimeUtil_1 = require("../../../Common/TimeUtil"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class KurotatoLevelData {
     constructor(t, e) {
-        this.Lo = void 0, this.LOe = 0, this.P4e = !1, this.jqc = !1, this.cTp = 0, this.dTp = 0, this.mTp = 0, this.gTp = 0, this.Ls0 = void 0, this.Lo = t, this.LOe = e
+        this.Lo = void 0, this.LOe = 0, this.P4e = !1, this.jqc = !1, this.cTp = 0, this.dTp = 0, this.mTp = 0, this
+            .gTp = 0, this.Ls0 = void 0, this.Lo = t, this.LOe = e
     }
     set UnlockTime(t) {
         this.cTp = t
@@ -64,10 +65,12 @@ class KurotatoLevelData {
         return 0 !== this.gTp
     }
     get HasRedDot() {
-        return !!this.IsUnLock && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0, 4, this.Id, 0)
+        return !!this.IsUnLock && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0,
+            4, this.Id, 0)
     }
     ReadRedDot() {
-        this.IsUnLock && this.HasRedDot && ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, 4, this.Id, 0, 1)
+        this.IsUnLock && this.HasRedDot && ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, 4,
+            this.Id, 0, 1)
     }
     get Id() {
         return this.Lo.Id

@@ -20,7 +20,8 @@ class TetrisCellData {
     }
     Clone() {
         var t = new TetrisCellData;
-        return t.Type = this.Type, t.SealState = this.SealState, t.GemType = this.GemType, t.ColorId = this.ColorId, t
+        return t.Type = this.Type, t.SealState = this.SealState, t.GemType = this.GemType, t.ColorId = this.ColorId,
+            t
     }
 }
 exports.TetrisCellData = TetrisCellData;
@@ -74,11 +75,16 @@ class TetrisScoreData {
     }
     Calculate(t, e, s) {
         if (t <= 0) return 2 <= s - this.keC && (this.qeC = 0), 0;
-        var r = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("BasicScore").BasicScore;
+        var r = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("BasicScore")
+            .BasicScore;
         if (t > r.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "消除行数没有对应的分数", ["行数", t]), 0;
         let i = r[t - 1];
-        e && (i += ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("AllClear").AllClear), s - this.keC < 2 ? this.qeC++ : this.qeC = 1, this.qeC = Math.min(ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation.length, this.qeC), this.qeC > this.CkC && (this.CkC = this.qeC);
-        r = 100 + ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation").ComboAddation[this.qeC - 1], i = Math.floor(i * r / 100), this.keC = s, t = this.HFe;
+        e && (i += ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("AllClear")
+            .AllClear), s - this.keC < 2 ? this.qeC++ : this.qeC = 1, this.qeC = Math.min(ConfigManager_1
+            .ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation")
+            .ComboAddation.length, this.qeC), this.qeC > this.CkC && (this.CkC = this.qeC);
+        r = 100 + ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetSetting("ComboAddation")
+            .ComboAddation[this.qeC - 1], i = Math.floor(i * r / 100), this.keC = s, t = this.HFe;
         return this.HFe = Math.min(this.HFe + i, TetrisScoreData.xte), this.HFe - t
     }
     GetScore() {
@@ -105,9 +111,11 @@ class TetrisScoreData {
         }
     }
     RestoreFromSnapshot(t) {
-        this.HFe = Math.min(t.CurrentScore, TetrisScoreData.xte), this.keC = t.LastClearTurn, this.qeC = t.ComboCount, this.CkC = t.MaxComboCount
+        this.HFe = Math.min(t.CurrentScore, TetrisScoreData.xte), this.keC = t.LastClearTurn, this.qeC = t
+            .ComboCount, this.CkC = t.MaxComboCount
     }
-}(exports.TetrisScoreData = TetrisScoreData).xte = 999999;
+}(exports.TetrisScoreData = TetrisScoreData)
+.xte = 999999;
 class TetrisGemData {
     constructor() {
         this.OeC = new Map, this.GeC = [], this.FeC = new Map

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionPreloadObjectTypeConfig = exports.unionToUnionPreloadObjectTypeConfig = exports.UnionPreloadObjectTypeConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionPreloadObjectTypeConfig = exports.unionToUnionPreloadObjectTypeConfig = exports
+    .UnionPreloadObjectTypeConfig = void 0;
 const preload_flows_js_1 = require("../fb-action/preload-flows.js"),
     preload_phantom_character_for_skill_js_1 = require("../fb-action/preload-phantom-character-for-skill.js"),
     preload_trial_character_for_skill_js_1 = require("../fb-action/preload-trial-character-for-skill.js");
@@ -35,7 +36,10 @@ function unionListToUnionPreloadObjectTypeConfig(r, e, o) {
         default:
             return
     }
-}! function(r) {
-    r[r.NONE = 0] = "NONE", r[r.PreloadFlows = 1] = "PreloadFlows", r[r.PreloadPhantomCharacterForSkill = 2] = "PreloadPhantomCharacterForSkill", r[r.PreloadTrialCharacterForSkill = 3] = "PreloadTrialCharacterForSkill"
-}(UnionPreloadObjectTypeConfig = exports.UnionPreloadObjectTypeConfig || (exports.UnionPreloadObjectTypeConfig = {})), exports.unionToUnionPreloadObjectTypeConfig = unionToUnionPreloadObjectTypeConfig, exports.unionListToUnionPreloadObjectTypeConfig = unionListToUnionPreloadObjectTypeConfig;
+}! function (r) {
+    r[r.NONE = 0] = "NONE", r[r.PreloadFlows = 1] = "PreloadFlows", r[r.PreloadPhantomCharacterForSkill = 2] =
+        "PreloadPhantomCharacterForSkill", r[r.PreloadTrialCharacterForSkill = 3] = "PreloadTrialCharacterForSkill"
+}(UnionPreloadObjectTypeConfig = exports.UnionPreloadObjectTypeConfig || (exports.UnionPreloadObjectTypeConfig = {})),
+exports.unionToUnionPreloadObjectTypeConfig = unionToUnionPreloadObjectTypeConfig, exports
+    .unionListToUnionPreloadObjectTypeConfig = unionListToUnionPreloadObjectTypeConfig;
 //# sourceMappingURL=union-preload-object-type-config.js.map

@@ -9,7 +9,8 @@ class UnionQteTypeHelper {
         if (e === fb_component_1.UnionQteType.SingleBtnQte) return new fb_component_1.SingleBtnQte
     }
     static ReadUnionQteType(e, t) {
-        return void 0 !== t && e === fb_component_1.UnionQteType.SingleBtnQte ? FbSingleBtnQte_1.FbSingleBtnQte.Create(t) : void 0
+        return void 0 !== t && e === fb_component_1.UnionQteType.SingleBtnQte ? FbSingleBtnQte_1.FbSingleBtnQte
+            .Create(t) : void 0
     }
 }
 exports.UnionQteTypeHelper = UnionQteTypeHelper;

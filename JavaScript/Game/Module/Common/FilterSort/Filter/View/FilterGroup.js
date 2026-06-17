@@ -27,19 +27,26 @@ class FilterItem extends UiPanelBase_1.UiPanelBase {
     }
     fDt() {
         var t = this.Pe.Content;
-        this.GetText(4).SetText(t)
+        this.GetText(4)
+            .SetText(t)
     }
     Ost() {
         var t, i, e = this.Pe.GetIconPath(),
             s = this.GetItem(1);
-        StringUtils_1.StringUtils.IsBlank(e) ? s.SetUIActive(!1) : (s.SetUIActive(!0), s = e.includes("Atlas"), (t = this.GetTexture(2)).SetUIActive(!s), (i = this.GetSprite(3)).SetUIActive(s), s ? (this.SetSpriteByPath(e, i, !1), i.SetChangeColor(this.Pe.NeedChangeColor, i.changeColor)) : (this.SetTextureByPath(e, t), t.SetChangeColor(this.Pe.NeedChangeColor, t.changeColor)))
+        StringUtils_1.StringUtils.IsBlank(e) ? s.SetUIActive(!1) : (s.SetUIActive(!0), s = e.includes("Atlas"),
+            (t = this.GetTexture(2))
+            .SetUIActive(!s), (i = this.GetSprite(3))
+            .SetUIActive(s), s ? (this.SetSpriteByPath(e, i, !1), i.SetChangeColor(this.Pe.NeedChangeColor,
+                i.changeColor)) : (this.SetTextureByPath(e, t), t.SetChangeColor(this.Pe.NeedChangeColor, t
+                .changeColor)))
     }
     SetToggleFunction(t) {
         this.j5e = t
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(t, !1)
+        this.GetExtendToggle(0)
+            .SetToggleState(t, !1)
     }
     ShowTemp(t, i) {
         this.Pe = t, this.fDt(), this.Ost(), this.SetToggleState(i)
@@ -48,25 +55,29 @@ class FilterItem extends UiPanelBase_1.UiPanelBase {
 exports.FilterItem = FilterItem;
 class FilterGroup extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.pDt = 0, this.vDt = 2, this.MDt = void 0, this.j5e = void 0, this.EDt = void 0, this.Mne = 0, this.wTt = 0, this.Layout = void 0, this.CurrentSelectedDataMap = void 0, this.SDt = void 0, this.yDt = e => {
-            if (1 === e)
-                for (const i of this.Layout.GetLayoutItemMap().keys()) {
-                    var t = i;
-                    this.MDt.set(t.FilterId, t.Content), this.EDt?.(e, t.FilterId, t.Content)
-                } else 0 === e && (this.MDt.forEach((t, i) => {
-                    this.EDt?.(e, i, t)
-                }), this.ResetTempFilterDataMap());
-            this.RefreshGroupItem()
-        }, this.IDt = (t, i, e) => {
-            var i = new FilterItem(i),
-                s = (i.SetToggleFunction(this.TDt), this.MDt.has(t.FilterId));
-            return i.ShowTemp(t, s), {
-                Key: t,
-                Value: i
-            }
-        }, this.TDt = (t, i, e) => {
-            1 === t ? this.MDt.set(i, e) : this.MDt.delete(i), this.RefreshSelectAllToggleState(), this.j5e?.(t, i, e)
-        }, this.CreateThenShowByActor(t.GetOwner())
+        super(), this.pDt = 0, this.vDt = 2, this.MDt = void 0, this.j5e = void 0, this.EDt = void 0, this.Mne =
+            0, this.wTt = 0, this.Layout = void 0, this.CurrentSelectedDataMap = void 0, this.SDt = void 0, this
+            .yDt = e => {
+                if (1 === e)
+                    for (const i of this.Layout.GetLayoutItemMap()
+                            .keys()) {
+                        var t = i;
+                        this.MDt.set(t.FilterId, t.Content), this.EDt?.(e, t.FilterId, t.Content)
+                    } else 0 === e && (this.MDt.forEach((t, i) => {
+                        this.EDt?.(e, i, t)
+                    }), this.ResetTempFilterDataMap());
+                this.RefreshGroupItem()
+            }, this.IDt = (t, i, e) => {
+                var i = new FilterItem(i),
+                    s = (i.SetToggleFunction(this.TDt), this.MDt.has(t.FilterId));
+                return i.ShowTemp(t, s), {
+                    Key: t,
+                    Value: i
+                }
+            }, this.TDt = (t, i, e) => {
+                1 === t ? this.MDt.set(i, e) : this.MDt.delete(i), this.RefreshSelectAllToggleState(), this.j5e
+                    ?.(t, i, e)
+            }, this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -102,7 +113,8 @@ class FilterGroup extends UiPanelBase_1.UiPanelBase {
     }
     DDt() {
         this.MDt = new Map;
-        var t = ModelManager_1.ModelManager.FilterModel.GetFilterResultData(this.wTt).GetSelectRuleDataById(this.vDt);
+        var t = ModelManager_1.ModelManager.FilterModel.GetFilterResultData(this.wTt)
+            .GetSelectRuleDataById(this.vDt);
         if (t)
             for (var [i, e] of t) this.MDt.set(i, e)
     }
@@ -115,18 +127,23 @@ class FilterGroup extends UiPanelBase_1.UiPanelBase {
     }
     RDt() {
         var t = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(this.pDt);
-        this.GetText(0).ShowTextNew(t.Title)
+        this.GetText(0)
+            .ShowTextNew(t.Title)
     }
     UDt() {
         this.Layout.RebuildLayoutByDataNew(this.SDt)
     }
     ADt() {
         var t = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(this.Mne);
-        this.GetItem(1).SetUIActive(t.IsSupportSelectAll)
+        this.GetItem(1)
+            .SetUIActive(t.IsSupportSelectAll)
     }
     RefreshSelectAllToggleState() {
         var t;
-        ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(this.Mne).IsSupportSelectAll && (t = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(this.pDt), t = this.MDt.size === t.IdList.length ? 1 : 0, this.GetExtendToggle(2).SetToggleState(t, !1))
+        ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(this.Mne)
+            .IsSupportSelectAll && (t = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(this
+                .pDt), t = this.MDt.size === t.IdList.length ? 1 : 0, this.GetExtendToggle(2)
+                .SetToggleState(t, !1))
     }
     SetSelectedDataMap(t) {
         this.CurrentSelectedDataMap = t
@@ -135,7 +152,8 @@ class FilterGroup extends UiPanelBase_1.UiPanelBase {
         this.DDt(), this.AddCurrentSelectedFilterData()
     }
     ShowTemp(t, i) {
-        this.pDt = t, this.wTt = i, this.mDt(), this.qCm(), this.LDt(), this.InitFilterSetData(), this.RDt(), this.ADt(), this.RefreshSelectAllToggleState(), this.UDt()
+        this.pDt = t, this.wTt = i, this.mDt(), this.qCm(), this.LDt(), this.InitFilterSetData(), this.RDt(),
+            this.ADt(), this.RefreshSelectAllToggleState(), this.UDt()
     }
     RefreshGroupItem() {
         var t, i;

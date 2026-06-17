@@ -11,24 +11,43 @@ const UE = require("ue"),
     ActivityManager_1 = require("../../ActivityManager");
 class NoviceJourneyItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.kh = new Map, this.G2e = 0, this.sOe = [], this.Lo = void 0, this.CNe = void 0, this.hOe = () => {
-            if (1 === this.G2e) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("NewbieCourse_LevelTips");
-            else if (2 === this.G2e) {
-                ActivityManager_1.ActivityManager.GetActivityController(this.CNe.Type).RequestReward(this.Lo.Id);
-                for (const t of this.sOe) t.SetReceivableVisible(!1)
+        super(...arguments), this.kh = new Map, this.G2e = 0, this.sOe = [], this.Lo = void 0, this.CNe =
+            void 0, this.hOe = () => {
+                if (1 === this.G2e) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                    "NewbieCourse_LevelTips");
+                else if (2 === this.G2e) {
+                    ActivityManager_1.ActivityManager.GetActivityController(this.CNe.Type)
+                        .RequestReward(this.Lo.Id);
+                    for (const t of this.sOe) t.SetReceivableVisible(!1)
+                }
+            }, this.aOe = t => {
+                2 !== this.G2e ? (t = t.Data, ControllerHolder_1.ControllerHolder.ItemController
+                        .OpenItemTipsByItemId(t.ItemId)) : ActivityManager_1.ActivityManager
+                    .GetActivityController(this.CNe.Type)
+                    .RequestReward(this.Lo.Id)
+            }, this.N2e = () => {
+                this.GetItem(5)
+                    .SetUIActive(!1), this.GetItem(7)
+                    .SetUIActive(!1), this.GetItem(4)
+                    .SetUIActive(!1), this.GetItem(8)
+                    .SetUIActive(!1);
+                for (const t of this.sOe) t.SetLockVisible(!0)
+            }, this.O2e = () => {
+                this.GetItem(5)
+                    .SetUIActive(!0), this.GetItem(7)
+                    .SetUIActive(!0), this.GetItem(4)
+                    .SetUIActive(!1), this.GetItem(8)
+                    .SetUIActive(!1), this.GetText(6)
+                    .SetText(this.Lo.Id.toString());
+                for (const t of this.sOe) t.SetReceivableVisible(!0)
+            }, this.k2e = () => {
+                this.GetItem(5)
+                    .SetUIActive(!1), this.GetItem(7)
+                    .SetUIActive(!1), this.GetItem(4)
+                    .SetUIActive(!0), this.GetItem(8)
+                    .SetUIActive(!0);
+                for (const t of this.sOe) t.SetReceivedVisible(!0)
             }
-        }, this.aOe = t => {
-            2 !== this.G2e ? (t = t.Data, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t.ItemId)) : ActivityManager_1.ActivityManager.GetActivityController(this.CNe.Type).RequestReward(this.Lo.Id)
-        }, this.N2e = () => {
-            this.GetItem(5).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.GetItem(8).SetUIActive(!1);
-            for (const t of this.sOe) t.SetLockVisible(!0)
-        }, this.O2e = () => {
-            this.GetItem(5).SetUIActive(!0), this.GetItem(7).SetUIActive(!0), this.GetItem(4).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetText(6).SetText(this.Lo.Id.toString());
-            for (const t of this.sOe) t.SetReceivableVisible(!0)
-        }, this.k2e = () => {
-            this.GetItem(5).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetItem(4).SetUIActive(!0), this.GetItem(8).SetUIActive(!0);
-            for (const t of this.sOe) t.SetReceivedVisible(!0)
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -65,7 +84,8 @@ class NoviceJourneyItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.CNe = t
     }
     Refresh(t, i, e) {
-        this.Lo = t, this.GetText(0).SetText(t.Id.toString());
+        this.Lo = t, this.GetText(0)
+            .SetText(t.Id.toString());
         var s = ConfigManager_1.ConfigManager.ActivityNoviceJourneyConfig.GetRewardList(this.Lo.Reward);
         for (let t = 0, i = this.sOe.length; t < i; ++t) {
             var r = this.sOe[t];

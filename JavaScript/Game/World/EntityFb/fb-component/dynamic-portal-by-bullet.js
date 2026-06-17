@@ -14,10 +14,12 @@ class DynamicPortalByBullet {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsDynamicPortalByBullet(t, i) {
-        return (i || new DynamicPortalByBullet).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DynamicPortalByBullet)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDynamicPortalByBullet(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DynamicPortalByBullet).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DynamicPortalByBullet)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -25,11 +27,13 @@ class DynamicPortalByBullet {
     }
     portalA(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new dynamic_portal_config_js_1.DynamicPortalConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new dynamic_portal_config_js_1.DynamicPortalConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     portalB(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new dynamic_portal_config_js_1.DynamicPortalConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new dynamic_portal_config_js_1.DynamicPortalConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     initOpenPortal(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
@@ -37,15 +41,18 @@ class DynamicPortalByBullet {
     }
     renderConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new portal_render_config_js_1.PortalRenderConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new portal_render_config_js_1.PortalRenderConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     typeA(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (t || new dynamic_bullet_config_js_1.DynamicBulletConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new dynamic_bullet_config_js_1.DynamicBulletConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     typeB(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (t || new dynamic_bullet_config_js_1.DynamicBulletConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new dynamic_bullet_config_js_1.DynamicBulletConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startDynamicPortalByBullet(t) {
         t.startObject(7)

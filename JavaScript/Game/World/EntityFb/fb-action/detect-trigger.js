@@ -11,10 +11,12 @@ class DetectTrigger {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsDetectTrigger(e, t) {
-        return (t || new DetectTrigger).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new DetectTrigger)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsDetectTrigger(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DetectTrigger).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DetectTrigger)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static startDetectTrigger(e) {
         e.startObject(0)

@@ -11,7 +11,8 @@ class SingleHotKeyItem extends HotKeyItem_1.HotKeyItem {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        this.Gqo = await HotKeyTypeCreator_1.HotKeyTypeCreator.CreateHotKeyType(this.GetRootActor(), e, !1), this.Ynl()
+        this.Gqo = await HotKeyTypeCreator_1.HotKeyTypeCreator.CreateHotKeyType(this.GetRootActor(), e, !1),
+            this.Ynl()
     }
     Ynl() {
         var e = this.RootActor.GetComponentByClass(UE.TsUiHotKeyLinkListener_C.StaticClass());

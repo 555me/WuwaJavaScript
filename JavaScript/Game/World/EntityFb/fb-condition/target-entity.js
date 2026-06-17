@@ -11,10 +11,12 @@ class TargetEntity {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTargetEntity(t, e) {
-        return (e || new TargetEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TargetEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTargetEntity(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TargetEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TargetEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class TargetEntity {
         return t.endObject()
     }
     static createTargetEntity(t, e, i) {
-        return TargetEntity.startTargetEntity(t), TargetEntity.addType(t, e), TargetEntity.addEntityId(t, i), TargetEntity.endTargetEntity(t)
+        return TargetEntity.startTargetEntity(t), TargetEntity.addType(t, e), TargetEntity.addEntityId(t, i),
+            TargetEntity.endTargetEntity(t)
     }
 }
 exports.TargetEntity = TargetEntity;

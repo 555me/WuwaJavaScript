@@ -23,13 +23,16 @@ class PhantomItemData extends AttributeItemData_1.AttributeItemData {
         return 9
     }
     GetQuality() {
-        return this.GetConfig()?.QualityId
+        return this.GetConfig()
+            ?.QualityId
     }
     GetSortIndex() {
-        return this.GetConfig()?.SortIndex
+        return this.GetConfig()
+            ?.SortIndex
     }
     GetItemAccess() {
-        return this.GetConfig()?.ItemAccess
+        return this.GetConfig()
+            ?.ItemAccess
     }
     GetMaxStackCount() {
         return 1
@@ -43,11 +46,14 @@ class PhantomItemData extends AttributeItemData_1.AttributeItemData {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""
     }
     GetRedDotDisableRule() {
-        return this.GetConfig().RedDotDisableRule
+        return this.GetConfig()
+            .RedDotDisableRule
     }
     GetFetterGroupConfig() {
         var e;
-        return 0 !== this.HHa ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.HHa) : void 0 !== (e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.UniqueId)) ? e.GetFetterGroupConfig() : void 0
+        return 0 !== this.HHa ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.HHa) :
+            void 0 !== (e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this
+            .UniqueId)) ? e.GetFetterGroupConfig() : void 0
     }
     GetItemViewDataInfo(e) {
         var t, r, a = this.GetConfig();

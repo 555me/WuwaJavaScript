@@ -6,7 +6,8 @@ const fb_actor_1 = require("../../../../Game/World/EntityFb/fb-actor"),
     FbActorRef_1 = require("../Actor/FbActorRef");
 class FbChangeActorMaterialData {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.DLh = !1, this.BLh = void 0, this.PLh = !1, this.ULh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.DLh = !1, this.BLh = void 0, this.PLh = !1,
+            this.ULh = void 0
     }
     static Create(t) {
         if (t) return new FbChangeActorMaterialData(t)

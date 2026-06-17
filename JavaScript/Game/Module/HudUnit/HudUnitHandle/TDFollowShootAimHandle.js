@@ -25,7 +25,8 @@ class TDFollowShootAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetTDFollowShootAimVisible, this.PFa)
     }
     Soi() {
-        this.noi = this.NewHudUnitWithReturn(TDFollowShootAimUnit_1.TDFollowShootAimUnit, "TrapDefenseFollowAim", !0), this.noi.SetVisible(!0)
+        this.noi = this.NewHudUnitWithReturn(TDFollowShootAimUnit_1.TDFollowShootAimUnit,
+            "TrapDefenseFollowAim", !0), this.noi.SetVisible(!0)
     }
     yoi() {
         this.noi && (this.DestroyHudUnit(this.noi), this.noi = void 0)

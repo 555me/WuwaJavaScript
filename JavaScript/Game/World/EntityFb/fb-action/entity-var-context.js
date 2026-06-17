@@ -11,10 +11,12 @@ class EntityVarContext {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEntityVarContext(t, e) {
-        return (e || new EntityVarContext).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EntityVarContext)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityVarContext(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityVarContext).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityVarContext)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class EntityVarContext {
         return t.endObject()
     }
     static createEntityVarContext(t, e, i, r) {
-        return EntityVarContext.startEntityVarContext(t), EntityVarContext.addType(t, e), EntityVarContext.addId(t, i), EntityVarContext.addMatchType(t, r), EntityVarContext.endEntityVarContext(t)
+        return EntityVarContext.startEntityVarContext(t), EntityVarContext.addType(t, e), EntityVarContext.addId(t,
+            i), EntityVarContext.addMatchType(t, r), EntityVarContext.endEntityVarContext(t)
     }
 }
 exports.EntityVarContext = EntityVarContext;

@@ -11,13 +11,15 @@ class AstrologyLineView extends UiPanelBase_1.UiPanelBase {
         }
     }
     OnStart() {
-        this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.BindOnEndSequenceEvent(this.Nno)
+        this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.BindOnEndSequenceEvent(this
+            .Nno)
     }
     OnBeforeDestroy() {
         this.$pt?.Clear(), this.$pt = void 0
     }
     SetLineActive(e) {
-        e !== this.dce && (this.dce = e, this.$pt.StopPrevSequence(!1, !0), e ? (this.SetActive(!0), this.$pt.PlaySequencePurely("Start")) : this.$pt.PlaySequencePurely("Close"))
+        e !== this.dce && (this.dce = e, this.$pt.StopPrevSequence(!1, !0), e ? (this.SetActive(!0), this.$pt
+            .PlaySequencePurely("Start")) : this.$pt.PlaySequencePurely("Close"))
     }
 }
 exports.AstrologyLineView = AstrologyLineView;

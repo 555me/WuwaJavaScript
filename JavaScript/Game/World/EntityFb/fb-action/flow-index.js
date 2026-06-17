@@ -11,10 +11,12 @@ class FlowIndex {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFlowIndex(t, e) {
-        return (e || new FlowIndex).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FlowIndex)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFlowIndex(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FlowIndex).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FlowIndex)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     flowListName(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class FlowIndex {
         return t.endObject()
     }
     static createFlowIndex(t, e, s) {
-        return FlowIndex.startFlowIndex(t), FlowIndex.addFlowListName(t, e), FlowIndex.addFlowId(t, s), FlowIndex.endFlowIndex(t)
+        return FlowIndex.startFlowIndex(t), FlowIndex.addFlowListName(t, e), FlowIndex.addFlowId(t, s), FlowIndex
+            .endFlowIndex(t)
     }
 }
 exports.FlowIndex = FlowIndex;

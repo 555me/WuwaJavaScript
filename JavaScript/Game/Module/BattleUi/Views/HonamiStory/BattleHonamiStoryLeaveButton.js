@@ -27,7 +27,8 @@ class BattleHonamiStoryLeaveButton extends BattleEntranceButton_1.BattleEntrance
     Initialize(e) {
         super.Initialize(e), this.InitChildType(3);
         e = this.ucm();
-        this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.PlaySequencePurely(e ? "Sucs" : "Start"), this.Ore()
+        this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.PlaySequencePurely(e ?
+            "Sucs" : "Start"), this.Ore()
     }
     Reset() {
         this.$pt?.Clear(), this.$pt = void 0, this.kre(), super.Reset()

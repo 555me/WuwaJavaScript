@@ -12,12 +12,21 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueAdjacent extends GameplayCueBase_1.GameplayCueBase {
     constructor() {
-        super(...arguments), this.AEC = new Map, this.Vre = [], this.nJo = 0, this.DEC = 0, this.psp = 0, this.UEC = void 0, this.H6 = 0, this.Bed = []
+        super(...arguments), this.AEC = new Map, this.Vre = [], this.nJo = 0, this.DEC = 0, this.psp = 0, this
+            .UEC = void 0, this.H6 = 0, this.Bed = []
     }
     OnInit() {
         var e = this.CueConfig.Parameters,
             t = e[0] ?? "";
-        0 < t.length && (this.Vre = t.split("#").map(e => Number(e)).filter(e => !isNaN(e) && 0 < e)), 0 === this.Vre.length && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "GameplayCueAdjacent配置错误: CueId列表为空", ["CueId", this.CueConfig.Id], ["Parameters[0]", e[0]]), this.nJo = Number(e[1] ?? 2e4), this.psp = Number(e[2] ?? 0), this.DEC = Number(e[3] ?? 0), this.UEC = (e[4] ?? "0#2").split("#").map(e => Number(e))
+        0 < t.length && (this.Vre = t.split("#")
+                .map(e => Number(e))
+                .filter(e => !isNaN(e) && 0 < e)), 0 === this.Vre.length && Log_1.Log.CheckError() && Log_1.Log
+            .Error("Battle", 28, "GameplayCueAdjacent配置错误: CueId列表为空", ["CueId", this.CueConfig.Id], [
+                "Parameters[0]", e[0]
+            ]), this.nJo = Number(e[1] ?? 2e4), this.psp = Number(e[2] ?? 0), this.DEC = Number(e[3] ?? 0), this
+            .UEC = (e[4] ?? "0#2")
+            .split("#")
+            .map(e => Number(e))
     }
     OnCreate() {
         if (0 !== this.Vre.length) {
@@ -77,8 +86,12 @@ class GameplayCueAdjacent extends GameplayCueBase_1.GameplayCueBase {
     xEC() {
         var e, t = [],
             i = [],
-            s = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(this.nJo, 496, t), this.ActorInternal instanceof TsBaseCharacter_1.default ? this.ActorInternal.Camp : 0);
-        for (const r of t) LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(r) && r.Entity.GetComponent(242) && (e = r.Entity.GetComponent(2)) && (e = CampUtils_1.CampUtils.GetCampRelationship(e.Actor.Camp, s), 0 !== this.DEC && e !== this.DEC || (e = r.Entity.GetComponent(0)?.GetEntityType(), this.UEC?.includes(e ?? -1) && i.push(r)));
+            s = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(this.nJo, 496, t), this
+                .ActorInternal instanceof TsBaseCharacter_1.default ? this.ActorInternal.Camp : 0);
+        for (const r of t) LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(r) && r.Entity.GetComponent(242) && (
+            e = r.Entity.GetComponent(2)) && (e = CampUtils_1.CampUtils.GetCampRelationship(e.Actor.Camp,
+            s), 0 !== this.DEC && e !== this.DEC || (e = r.Entity.GetComponent(0)
+                ?.GetEntityType(), this.UEC?.includes(e ?? -1) && i.push(r)));
         return i
     }
 }

@@ -7,9 +7,10 @@ const UE = require("ue"),
     UiViewSequence_1 = require("../../../Ui/Base/UiViewSequence");
 class DarkCoastDeliveryLevelItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.LevelData = void 0, this.UiLevelSequence = void 0, this.yQa = void 0, this.UOt = !0, this.OnClickToggleCallback = () => {
-            this.yQa && this.yQa(this.LevelData, this)
-        }, this.LevelData = e
+        super(), this.LevelData = void 0, this.UiLevelSequence = void 0, this.yQa = void 0, this.UOt = !0, this
+            .OnClickToggleCallback = () => {
+                this.yQa && this.yQa(this.LevelData, this)
+            }, this.LevelData = e
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,7 +25,11 @@ class DarkCoastDeliveryLevelItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeCreateImplement() {
-        this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiLevelSequence), this.GetExtendToggle(4).CanExecuteChange.Bind(() => 0 === this.GetExtendToggle(4).GetToggleState()), this.GetItem(5).SetUIActive(!1)
+        this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this
+                .UiLevelSequence), this.GetExtendToggle(4)
+            .CanExecuteChange.Bind(() => 0 === this.GetExtendToggle(4)
+                .GetToggleState()), this.GetItem(5)
+            .SetUIActive(!1)
     }
     OnStart() {
         this.RefreshUi()
@@ -35,7 +40,10 @@ class DarkCoastDeliveryLevelItem extends UiPanelBase_1.UiPanelBase {
     RefreshUi() {
         var e = this.LevelData.Config,
             i = this.LevelData.GetDarkCoastDeliveryGuardState();
-        this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(0)), this.SetSpriteByPath(e.LevelIcon, this.GetSprite(1), !1), this.SetSpriteByPath(e.LevelSelectIcon, this.GetSprite(2), !1), this.GetItem(3).SetUIActive(3 === i)
+        this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(0)), this.SetSpriteByPath(e.LevelIcon, this
+                .GetSprite(1), !1), this.SetSpriteByPath(e.LevelSelectIcon, this.GetSprite(2), !1), this
+            .GetItem(3)
+            .SetUIActive(3 === i)
     }
     PlaySequence(e) {
         switch (this.LevelData.GetDarkCoastDeliveryGuardState()) {
@@ -55,12 +63,14 @@ class DarkCoastDeliveryLevelItem extends UiPanelBase_1.UiPanelBase {
     }
     SetSelect(e) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(4).SetToggleStateForce(e)
+        this.GetExtendToggle(4)
+            .SetToggleStateForce(e)
     }
     JumpUnCheckedToCheckedAnim() {
         var e = this.GetExtendToggle(4),
             i = e.StateSwitchAnimations.Get(2);
-        void 0 !== i && (i = i.Animation.LevelSequence, e.GetOwner().SequenceJumpToEnd(i))
+        void 0 !== i && (i = i.Animation.LevelSequence, e.GetOwner()
+            .SequenceJumpToEnd(i))
     }
     SetClickToggleCallback(e) {
         this.yQa = e

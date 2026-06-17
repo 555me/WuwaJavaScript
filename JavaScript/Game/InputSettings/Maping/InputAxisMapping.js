@@ -29,7 +29,8 @@ class InputAxisMapping {
     }
     RemoveAxisBinding(i) {
         var e, n = this.XEe.get(i);
-        n && (e = n.GetAxisMappingType(), this.$Ee.get(e)?.delete(n), this.XEe.delete(i), n.Clear())
+        n && (e = n.GetAxisMappingType(), this.$Ee.get(e)
+            ?.delete(n), this.XEe.delete(i), n.Clear())
     }
     ClearAllAxisKeys() {
         for (const i of this.XEe.values()) i.ClearAllKeys()
@@ -45,11 +46,14 @@ class InputAxisMapping {
     }
     SetKeys(i, e, n) {
         var t = this.XEe.get(i);
-        t ? (t.SetKeys(e, n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedAxisKeys, i, t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Axis按键时，找不到对应Axis", ["AxisName", i])
+        t ? (t.SetKeys(e, n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedAxisKeys, i, t)) :
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Axis按键时，找不到对应Axis", ["AxisName", i])
     }
     RefreshKeys(i, e, n) {
         var t = this.XEe.get(i);
-        t ? (t.RefreshKeys(e, n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedAxisKeys, i, t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Axis按键时，找不到对应Axis", ["AxisName", i])
+        t ? (t.RefreshKeys(e, n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedAxisKeys, i,
+            t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Axis按键时，找不到对应Axis", ["AxisName",
+                i])
     }
     SwitchKeysByBindingType(i) {
         for (const e of this.XEe.values()) e.SwitchKeysByBindingType(i)

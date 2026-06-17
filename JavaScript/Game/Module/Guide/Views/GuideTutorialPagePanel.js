@@ -21,7 +21,9 @@ class GuideTutorialPagePanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.pZt = new GuideDescribeNew_1.GuideDescribeNew(this.GetText(2)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.GetTexture(3).SetUIActive(!1)
+        this.pZt = new GuideDescribeNew_1.GuideDescribeNew(this.GetText(2)), this.SPe =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.GetTexture(3)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.SPe.Clear(), this.SPe = void 0
@@ -30,9 +32,15 @@ class GuideTutorialPagePanel extends UiPanelBase_1.UiPanelBase {
         this.SetRootActor(e.GetOwner(), !0), this.pZt = new GuideDescribeNew_1.GuideDescribeNew(this.GetText(2))
     }
     RefreshPage(e) {
-        e && (StringUtils_1.StringUtils.IsEmpty(e.SubTitle) ? this.GetItem(0).SetUIActive(!1) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SubTitle), this.GetItem(0).SetUIActive(!0)), StringUtils_1.StringUtils.IsEmpty(e.Pic) || this.SetTextureByPath(e.Pic, this.GetTexture(3), void 0, () => {
-            this.GetTexture(3).SetUIActive(!0)
-        }), this.GetText(2).SetUIActive(!0), this.pZt.SetUpText(e.Content, ...e.Button))
+        e && (StringUtils_1.StringUtils.IsEmpty(e.SubTitle) ? this.GetItem(0)
+            .SetUIActive(!1) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SubTitle), this
+                .GetItem(0)
+                .SetUIActive(!0)), StringUtils_1.StringUtils.IsEmpty(e.Pic) || this.SetTextureByPath(e.Pic,
+                this.GetTexture(3), void 0, () => {
+                    this.GetTexture(3)
+                        .SetUIActive(!0)
+                }), this.GetText(2)
+            .SetUIActive(!0), this.pZt.SetUpText(e.Content, ...e.Button))
     }
     PlayAnime(e) {
         this.SPe.PlayLevelSequenceByName(e ? "Show" : "Hide")

@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MowingRiskUiContext = void 0;
 class MowingRiskUiContext {
     constructor(t) {
-        this.AttachedModel = void 0, this.CurrentBuffViewUsage = 0, this.CurrentBuffViewType = 0, this.CurrentChosenOverviewBuffId = void 0, this.CurrentChosenProgressIndex = void 0, this.NewBuffToShowCache = [], this.AttachedModel = t
+        this.AttachedModel = void 0, this.CurrentBuffViewUsage = 0, this.CurrentBuffViewType = 0, this
+            .CurrentChosenOverviewBuffId = void 0, this.CurrentChosenProgressIndex = void 0, this
+            .NewBuffToShowCache = [], this.AttachedModel = t
     }
     Dispose() {}
     SyncNewBuff(t) {

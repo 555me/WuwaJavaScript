@@ -33,16 +33,19 @@ class AdventureTask {
         return GameUtils_1.GameUtils.ConvertToMap(this.jumptoLength(), this.jumptoKey, this.jumptoValue, this)
     }
     jumptoKey(t) {
-        return this.jumpto(t)?.key()
+        return this.jumpto(t)
+            ?.key()
     }
     jumptoValue(t) {
-        return this.jumpto(t)?.value()
+        return this.jumpto(t)
+            ?.value()
     }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAdventureTask(t, s) {
-        return (s || new AdventureTask).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AdventureTask)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -55,7 +58,8 @@ class AdventureTask {
     tasktext(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetRecordidAt(t) {
         return this.recordid(t)
@@ -70,7 +74,9 @@ class AdventureTask {
     }
     recordidArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     needprogress() {
         var t = this.J7.__offset(this.z7, 12);
@@ -89,7 +95,8 @@ class AdventureTask {
     }
     jumpto(t, s) {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (s || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     jumptoLength() {
         var t = this.J7.__offset(this.z7, 18);

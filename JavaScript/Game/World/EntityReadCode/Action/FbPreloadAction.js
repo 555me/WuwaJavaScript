@@ -12,7 +12,11 @@ class FbPreloadAction {
     }
     get PreloadObjectType() {
         var e, t;
-        return !this.xSh && (this.xSh = !0, e = this.FbDataInternal.preloadObjectTypeType(), t = UnionPreloadObjectTypeConfigHelper_1.UnionPreloadObjectTypeConfigHelper.GetUnionPreloadObjectTypeConfigObject(e)) && (this.RSh = UnionPreloadObjectTypeConfigHelper_1.UnionPreloadObjectTypeConfigHelper.ReadUnionPreloadObjectTypeConfig(e, this.FbDataInternal.preloadObjectType(t))), this.RSh
+        return !this.xSh && (this.xSh = !0, e = this.FbDataInternal.preloadObjectTypeType(), t =
+            UnionPreloadObjectTypeConfigHelper_1.UnionPreloadObjectTypeConfigHelper
+            .GetUnionPreloadObjectTypeConfigObject(e)) && (this.RSh = UnionPreloadObjectTypeConfigHelper_1
+            .UnionPreloadObjectTypeConfigHelper.ReadUnionPreloadObjectTypeConfig(e, this.FbDataInternal
+                .preloadObjectType(t))), this.RSh
     }
 }
 exports.FbPreloadAction = FbPreloadAction;

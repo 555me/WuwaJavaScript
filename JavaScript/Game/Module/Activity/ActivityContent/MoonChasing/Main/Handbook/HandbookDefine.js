@@ -11,7 +11,8 @@ class HandbookRewardData {
         if (0 === this.cbe.length) {
             var t = [];
             if (0 === this.DropId) return t;
-            var r, e, a = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(this.DropId)?.DropPreview;
+            var r, e, a = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(this.DropId)
+                ?.DropPreview;
             if (!a) return t;
             for ([r, e] of a) {
                 var i = [{

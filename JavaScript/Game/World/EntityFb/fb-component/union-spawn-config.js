@@ -25,7 +25,8 @@ function unionListToUnionSpawnConfig(n, t, e) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.TemplateMatrix = 1] = "TemplateMatrix"
-}(UnionSpawnConfig = exports.UnionSpawnConfig || (exports.UnionSpawnConfig = {})), exports.unionToUnionSpawnConfig = unionToUnionSpawnConfig, exports.unionListToUnionSpawnConfig = unionListToUnionSpawnConfig;
+}(UnionSpawnConfig = exports.UnionSpawnConfig || (exports.UnionSpawnConfig = {})), exports.unionToUnionSpawnConfig =
+    unionToUnionSpawnConfig, exports.unionListToUnionSpawnConfig = unionListToUnionSpawnConfig;
 //# sourceMappingURL=union-spawn-config.js.map

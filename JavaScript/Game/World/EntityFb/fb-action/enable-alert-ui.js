@@ -11,10 +11,12 @@ class EnableAlertUi {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEnableAlertUi(t, e) {
-        return (e || new EnableAlertUi).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EnableAlertUi)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnableAlertUi(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EnableAlertUi).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EnableAlertUi)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class EnableAlertUi {
         return t.endObject()
     }
     static createEnableAlertUi(t, e, i, r) {
-        return EnableAlertUi.startEnableAlertUi(t), EnableAlertUi.addType(t, e), EnableAlertUi.addAreaId(t, i), EnableAlertUi.addIsEnable(t, r), EnableAlertUi.endEnableAlertUi(t)
+        return EnableAlertUi.startEnableAlertUi(t), EnableAlertUi.addType(t, e), EnableAlertUi.addAreaId(t, i),
+            EnableAlertUi.addIsEnable(t, r), EnableAlertUi.endEnableAlertUi(t)
     }
 }
 exports.EnableAlertUi = EnableAlertUi;

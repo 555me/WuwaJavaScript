@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionClientTeleportConfig = exports.unionToUnionClientTeleportConfig = exports.UnionClientTeleportConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionClientTeleportConfig = exports.unionToUnionClientTeleportConfig = exports
+    .UnionClientTeleportConfig = void 0;
 const client_tp_relative_entity_pos_js_1 = require("../fb-action/client-tp-relative-entity-pos.js");
 var UnionClientTeleportConfig;
 
@@ -25,7 +26,9 @@ function unionListToUnionClientTeleportConfig(e, t, n) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.ClientTpRelativeEntityPos = 1] = "ClientTpRelativeEntityPos"
-}(UnionClientTeleportConfig = exports.UnionClientTeleportConfig || (exports.UnionClientTeleportConfig = {})), exports.unionToUnionClientTeleportConfig = unionToUnionClientTeleportConfig, exports.unionListToUnionClientTeleportConfig = unionListToUnionClientTeleportConfig;
+}(UnionClientTeleportConfig = exports.UnionClientTeleportConfig || (exports.UnionClientTeleportConfig = {})), exports
+    .unionToUnionClientTeleportConfig = unionToUnionClientTeleportConfig, exports.unionListToUnionClientTeleportConfig =
+    unionListToUnionClientTeleportConfig;
 //# sourceMappingURL=union-client-teleport-config.js.map

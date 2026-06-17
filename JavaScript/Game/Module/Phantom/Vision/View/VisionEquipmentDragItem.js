@@ -22,7 +22,8 @@ class VisionEquipmentDragItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(3)), await this.bxt.Init(), this.bxt.SetActive(!1)
+        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(3)), await this.bxt.Init(), this
+            .bxt.SetActive(!1)
     }
     OnStart() {}
     GetDragComponent() {
@@ -32,7 +33,8 @@ class VisionEquipmentDragItem extends UiPanelBase_1.UiPanelBase {
         var t = e.GetQuality(),
             t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomQualityBgSprite(t),
             i = e.GetFetterGroupConfig(),
-            i = (this.bxt.Update(i), this.SetSpriteByPath(t, this.GetSprite(0), !1), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.GetConfigId(!0)));
+            i = (this.bxt.Update(i), this.SetSpriteByPath(t, this.GetSprite(0), !1), ConfigManager_1
+                .ConfigManager.InventoryConfig.GetItemConfigData(e.GetConfigId(!0)));
         this.SetTextureByPath(i.IconMiddle, this.GetTexture(1))
     }
 }

@@ -8,7 +8,8 @@ const UE = require("ue"),
     TrapDefenseLevelRewardItem_1 = require("./TrapDefenseLevelRewardItem");
 class TrapDefenseLevelRewardPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.LevelData = void 0, this.LayoutReward = void 0, this.CreateItemReward = () => new TrapDefenseLevelRewardItem_1.TrapDefenseLevelRewardItem
+        super(...arguments), this.LevelData = void 0, this.LayoutReward = void 0, this.CreateItemReward = () =>
+            new TrapDefenseLevelRewardItem_1.TrapDefenseLevelRewardItem
     }
     async Init(e) {
         await this.CreateThenShowByActorAsync(e.GetOwner())
@@ -24,14 +25,16 @@ class TrapDefenseLevelRewardPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(1),
-            t = this.GetItem(2)?.GetOwner();
+            t = this.GetItem(2)
+            ?.GetOwner();
         this.LayoutReward = new GenericLayout_1.GenericLayout(e, this.CreateItemReward, t)
     }
     OnStart() {}
     OnBeforeShow() {}
     OnBeforeDestroy() {}
     UpdateData(e) {
-        e = (this.LevelData = e).GetRewardShowList();
+        e = (this.LevelData = e)
+            .GetRewardShowList();
         this.LayoutReward.RefreshByData(e), this.SetActive(0 < e.length)
     }
 }

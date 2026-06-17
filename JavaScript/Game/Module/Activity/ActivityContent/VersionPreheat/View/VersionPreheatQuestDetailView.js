@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.VersionPreheatButton = exports.VersionPreheatQuestDetailRoleItem = exports.VersionPreheatQuestDetailView = void 0;
+        value: !0
+    }), exports.VersionPreheatButton = exports.VersionPreheatQuestDetailRoleItem = exports
+    .VersionPreheatQuestDetailView = void 0;
 const UE = require("ue"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase"),
@@ -12,12 +13,14 @@ const UE = require("ue"),
     ActivityVersionPreheatController_1 = require("../Controller/ActivityVersionPreheatController");
 class VersionPreheatQuestDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.wno = [31, 32, 33, 34, 35, 36, 37], this.V_l = void 0, this.H_l = void 0, this.j_l = void 0, this.W_l = void 0, this.KUa = !0, this.$_l = () => {
-            var t = this.OpenParam.PersistentData;
-            ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.OpenShareView(t.QuestSharePhotoPath, t.QuestTitleTextId, t.QuestContentTextId)
-        }, this.X_l = () => {}, this.Y_l = () => {
-            this.CloseMe()
-        }, this.a4e = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
+        super(...arguments), this.wno = [31, 32, 33, 34, 35, 36, 37], this.V_l = void 0, this.H_l = void 0, this
+            .j_l = void 0, this.W_l = void 0, this.KUa = !0, this.$_l = () => {
+                var t = this.OpenParam.PersistentData;
+                ActivityVersionPreheatController_1.ActivityVersionPreheatController.Instance.OpenShareView(t
+                    .QuestSharePhotoPath, t.QuestTitleTextId, t.QuestContentTextId)
+            }, this.X_l = () => {}, this.Y_l = () => {
+                this.CloseMe()
+            }, this.a4e = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -69,41 +72,85 @@ class VersionPreheatQuestDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.V_l = new VersionPreheatQuestDetailRoleItem, await this.V_l.CreateThenShowByActorAsync(this.GetItem(22).GetOwner()), this.H_l = new VersionPreheatQuestDetailRoleItem, await this.H_l.CreateThenShowByActorAsync(this.GetItem(25).GetOwner()), this.j_l = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(19), this.a4e), this.W_l = new VersionPreheatButton, await this.W_l.CreateThenShowByActorAsync(this.GetItem(40).GetOwner());
+        this.V_l = new VersionPreheatQuestDetailRoleItem, await this.V_l.CreateThenShowByActorAsync(this
+                .GetItem(22)
+                .GetOwner()), this.H_l = new VersionPreheatQuestDetailRoleItem, await this.H_l
+            .CreateThenShowByActorAsync(this.GetItem(25)
+                .GetOwner()), this.j_l = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(19), this
+                .a4e), this.W_l = new VersionPreheatButton, await this.W_l.CreateThenShowByActorAsync(this
+                .GetItem(40)
+                .GetOwner());
         var t = this.OpenParam;
         this.QCl(t)
     }
     OnBeforeShow() {
         var t;
-        this.KUa ? this.KUa = !1 : void 0 !== (t = ModelManager_1.ModelManager.VersionPreheatModel).CurrentUsingVersionPreheatId && (t = t.BuildQuestDetailDataById(t.CurrentUsingVersionPreheatId), this.QCl(t))
+        this.KUa ? this.KUa = !1 : void 0 !== (t = ModelManager_1.ModelManager.VersionPreheatModel)
+            .CurrentUsingVersionPreheatId && (t = t.BuildQuestDetailDataById(t.CurrentUsingVersionPreheatId),
+                this.QCl(t))
     }
     OnBeforeDestroy() {
         ModelManager_1.ModelManager.VersionPreheatModel.CurrentUsingVersionPreheatId = void 0
     }
     J_l(t) {
-        this.SetTextureByPath(t.QuestPhotoPath, this.GetTexture(15)), this.Z_l(t.Index), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.QuestContentTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.QuestTitleTextId), this.GetTexture(1)?.SetUIActive(0 === t.QuestCrestIndex), this.GetTexture(2)?.SetUIActive(1 === t.QuestCrestIndex), this.GetButton(16)?.RootUIComp.SetUIActive(t.CanShare), this.GetTexture(39)?.SetUIActive(t.CanShare)
+        this.SetTextureByPath(t.QuestPhotoPath, this.GetTexture(15)), this.Z_l(t.Index), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(0), t.QuestContentTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(3), t.QuestTitleTextId), this.GetTexture(1)
+            ?.SetUIActive(0 === t.QuestCrestIndex), this.GetTexture(2)
+            ?.SetUIActive(1 === t.QuestCrestIndex), this.GetButton(16)
+            ?.RootUIComp.SetUIActive(t.CanShare), this.GetTexture(39)
+            ?.SetUIActive(t.CanShare)
     }
     Z_l(i) {
-        for (let t = 0; t < this.wno.length; t++) this.GetItem(this.wno[t])?.SetUIActive(t === i)
+        for (let t = 0; t < this.wno.length; t++) this.GetItem(this.wno[t])
+            ?.SetUIActive(t === i)
     }
     eul(t) {
-        void 0 === t ? this.GetItem(4)?.SetUIActive(!1) : (this.GetItem(4)?.SetUIActive(!0), this.GetText(9)?.SetText(t.LeftPercentageText), this.GetText(11)?.SetText(t.RightPercentageText), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), t.LeftThemeTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), t.RightThemeTextId), this.GetSprite(10)?.SetUIActive(t.IsLeftChosen), this.GetSprite(12)?.SetUIActive(!t.IsLeftChosen), this.GetSprite(6)?.SetFillAmount(t.LeftNormalized), this.GetSprite(5)?.SetFillAmount(t.RightNormalized), this.GetSlider(7)?.SetValue(t.LeftNormalized))
+        void 0 === t ? this.GetItem(4)
+            ?.SetUIActive(!1) : (this.GetItem(4)
+                ?.SetUIActive(!0), this.GetText(9)
+                ?.SetText(t.LeftPercentageText), this.GetText(11)
+                ?.SetText(t.RightPercentageText), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), t
+                    .LeftThemeTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), t
+                .RightThemeTextId), this.GetSprite(10)
+                ?.SetUIActive(t.IsLeftChosen), this.GetSprite(12)
+                ?.SetUIActive(!t.IsLeftChosen), this.GetSprite(6)
+                ?.SetFillAmount(t.LeftNormalized), this.GetSprite(5)
+                ?.SetFillAmount(t.RightNormalized), this.GetSlider(7)
+                ?.SetValue(t.LeftNormalized))
     }
     tul(t) {
-        void 0 === t ? this.GetItem(21)?.SetUIActive(!1) : (this.GetItem(21)?.SetUIActive(!0), this.V_l.RefreshExternal(t.NpcIconPath), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(23), t.NpcContentTextId), void 0 === (t = t.SelfChatData) ? this.GetItem(24)?.SetUIActive(!1) : (this.GetItem(24)?.SetUIActive(!0), this.H_l.RefreshExternal(t.NpcIconPath), void 0 === t.NpcContentTextId ? this.GetItem(26)?.SetUIActive(!1) : (this.GetItem(26)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(28), t.NpcContentTextId)), this.GetButton(27)?.RootUIComp.SetUIActive(!1)))
+        void 0 === t ? this.GetItem(21)
+            ?.SetUIActive(!1) : (this.GetItem(21)
+                ?.SetUIActive(!0), this.V_l.RefreshExternal(t.NpcIconPath), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                    this.GetText(23), t.NpcContentTextId), void 0 === (t = t.SelfChatData) ? this.GetItem(24)
+                ?.SetUIActive(!1) : (this.GetItem(24)
+                    ?.SetUIActive(!0), this.H_l.RefreshExternal(t.NpcIconPath), void 0 === t.NpcContentTextId ?
+                    this.GetItem(26)
+                    ?.SetUIActive(!1) : (this.GetItem(26)
+                        ?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(28), t
+                            .NpcContentTextId)), this.GetButton(27)
+                    ?.RootUIComp.SetUIActive(!1)))
     }
     iul(t) {
-        void 0 === t ? this.GetItem(17)?.SetUIActive(!1) : (this.GetItem(17)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), t.QuestContentTextId), this.KCl(t), this.W_l.ClickRewardFunc = t.ClickFunc, this.W_l.ClickRewardPassData = t.ClickPassData)
+        void 0 === t ? this.GetItem(17)
+            ?.SetUIActive(!1) : (this.GetItem(17)
+                ?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), t.QuestContentTextId),
+                this.KCl(t), this.W_l.ClickRewardFunc = t.ClickFunc, this.W_l.ClickRewardPassData = t
+                .ClickPassData)
     }
     async KCl(t) {
         await this.j_l.RefreshByDataAsync(t.ItemListData);
         for (const i of this.j_l.GetLayoutItemList()) i.SetReceivedVisible(t.IsReceived)
     }
     e4i(t) {
-        void 0 === t ? this.GetText(30)?.SetUIActive(!1) : (this.GetText(30)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(30), t))
+        void 0 === t ? this.GetText(30)
+            ?.SetUIActive(!1) : (this.GetText(30)
+                ?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(30), t))
     }
     QCl(t) {
-        this.J_l(t.PersistentData), this.eul(t.VoteData), this.tul(t.ChatData), this.iul(t.RewardData), this.e4i(t.BonusTextId)
+        this.J_l(t.PersistentData), this.eul(t.VoteData), this.tul(t.ChatData), this.iul(t.RewardData), this
+            .e4i(t.BonusTextId)
     }
 }
 exports.VersionPreheatQuestDetailView = VersionPreheatQuestDetailView;
@@ -120,8 +167,10 @@ class VersionPreheatQuestDetailRoleItem extends UiPanelBase_1.UiPanelBase {
 exports.VersionPreheatQuestDetailRoleItem = VersionPreheatQuestDetailRoleItem;
 class VersionPreheatButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ClickRewardFunc = void 0, this.ClickRewardPassData = void 0, this.p9a = () => {
-            void 0 !== this.ClickRewardFunc && void 0 !== this.ClickRewardPassData && this.ClickRewardFunc(this.ClickRewardPassData)
+        super(...arguments), this.ClickRewardFunc = void 0, this.ClickRewardPassData = void 0, this.p9a =
+    () => {
+            void 0 !== this.ClickRewardFunc && void 0 !== this.ClickRewardPassData && this.ClickRewardFunc(
+                this.ClickRewardPassData)
         }
     }
     OnRegisterComponent() {
@@ -134,7 +183,8 @@ class VersionPreheatButton extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(2)?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_RoleQuestGoto_Text")
+        this.GetItem(2)
+            ?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_RoleQuestGoto_Text")
     }
 }
 exports.VersionPreheatButton = VersionPreheatButton;

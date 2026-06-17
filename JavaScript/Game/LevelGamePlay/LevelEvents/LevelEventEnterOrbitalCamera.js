@@ -15,10 +15,19 @@ class LevelEventEnterOrbitalCamera extends LevelGeneralBase_1.LevelEventBase {
     }
     ExecuteNew(e, r) {
         var t;
-        e ? (e = e.Option, (t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.BegEntity)?.Transform?.Pos) ? (this.gDe.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.EndEntity)?.Transform?.Pos) ? (this.fDe.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), ControllerHolder_1.ControllerHolder.CameraController.MainModel.OrbitalCamera.PlayerComponent.PlayCameraOrbitalPath(e.LevelSequence, this.gDe, this.fDe, e.BlendInTime, e.BlendOutTime)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnterOrbitalCamera 缺少终点")) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnterOrbitalCamera 缺少起点")) : this.FinishExecute(!1)
+        e ? (e = e.Option, (t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.BegEntity)
+            ?.Transform?.Pos) ? (this.gDe.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), (t = ModelManager_1
+            .ModelManager.CreatureModel.GetEntityData(e.EndEntity)
+            ?.Transform?.Pos) ? (this.fDe.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), ControllerHolder_1
+            .ControllerHolder.CameraController.MainModel.OrbitalCamera.PlayerComponent
+            .PlayCameraOrbitalPath(e.LevelSequence, this.gDe, this.fDe, e.BlendInTime, e
+                .BlendOutTime)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6,
+            "EnterOrbitalCamera 缺少终点")) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6,
+            "EnterOrbitalCamera 缺少起点")) : this.FinishExecute(!1)
     }
     OnUpdateGuarantee() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction, this.Type, this.BaseContext, {
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction, this.Type, this
+        .BaseContext, {
             Name: "ExitOrbitalCamera"
         })
     }

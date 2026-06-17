@@ -15,19 +15,28 @@ class LevelFlowAddCueAction extends LevelFlowActionBase_1.LevelFlowActionBase {
     }
     OnExecute() {
         let e = void 0;
-        if (e = this.IsFloater ? FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()) : ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.EntityId)) {
+        if (e = this.IsFloater ? FollowUtils_1.FollowUtils.GetPlayerFollowShooter(ModelManager_1.ModelManager
+                .CreatureModel.GetPlayerId()) : ModelManager_1.ModelManager.CreatureModel.GetEntityById(this
+                .EntityId)) {
             var o = e.Entity;
             if (o) {
                 var t = o.GetComponent(242);
                 if (t) {
                     for (const i of this.CueIdList) t.AddCue(i);
                     this.FinishExecute(!0)
-                } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "实体没有BaseGameplayCueComponent", ["EntityId", this.EntityId]), this.FinishExecute(!1)
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "未找到实体", ["EntityId", this.EntityId]), this.FinishExecute(!1)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity加载超时或已被移除", ["EntityId", this.EntityId]), this.FinishExecute(!1)
+                } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58,
+                    "实体没有BaseGameplayCueComponent", ["EntityId", this.EntityId]), this.FinishExecute(!1)
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "未找到实体", ["EntityId", this
+                .EntityId
+            ]), this.FinishExecute(!1)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity加载超时或已被移除", ["EntityId", this
+            .EntityId
+        ]), this.FinishExecute(!1)
     }
     LogExecuteInfo() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], ["ActionName", this.constructor.name], ["EntityId", this.EntityId], ["CueIdList", this.CueIdList.toString()])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], [
+            "ActionName", this.constructor.name
+        ], ["EntityId", this.EntityId], ["CueIdList", this.CueIdList.toString()])
     }
 }
 exports.LevelFlowAddCueAction = LevelFlowAddCueAction;

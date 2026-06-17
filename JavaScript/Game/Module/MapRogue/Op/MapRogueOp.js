@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 class MapRogueOp {
     constructor() {
-        this.IncId = -1, this.Data = void 0, this.ExecuteInMapView = !0, this.ExecuteAfterMapViewShow = !1, this.CurrentStep = -1, this.OpExecuteClientId = 0, this.Priority = 1
+        this.IncId = -1, this.Data = void 0, this.ExecuteInMapView = !0, this.ExecuteAfterMapViewShow = !1, this
+            .CurrentStep = -1, this.OpExecuteClientId = 0, this.Priority = 1
     }
     get Type() {
         return this.Data.OEc
@@ -29,10 +30,14 @@ class MapRogueOp {
         this.OnBeforeStartExecuteCheck(t) && -1 === this.CurrentStep && this.i91(t)
     }
     async i91(t) {
-        this.ExecuteInMapView && t.ViewOpenPromise.IsPending() && await t.ViewOpenPromise.Promise, this.ExecuteAfterMapViewShow && (t.ViewShowPromise.IsPending() && await t.ViewShowPromise.Promise, t.ViewLoadPromise.IsPending()) && await t.ViewLoadPromise.Promise, this.CurrentStep = 0, this.OnStartExecute(t)
+        this.ExecuteInMapView && t.ViewOpenPromise.IsPending() && await t.ViewOpenPromise.Promise, this
+            .ExecuteAfterMapViewShow && (t.ViewShowPromise.IsPending() && await t.ViewShowPromise.Promise, t
+                .ViewLoadPromise.IsPending()) && await t.ViewLoadPromise.Promise, this.CurrentStep = 0, this
+            .OnStartExecute(t)
     }
     Execute(t, e) {
-        this.IsFinished || (this.CurrentStep++, this.CurrentStep > this.StepSize ? this.$ne(t, e) : (this.OnExecute(t), e?.(!0)))
+        this.IsFinished || (this.CurrentStep++, this.CurrentStep > this.StepSize ? this.$ne(t, e) : (this.OnExecute(
+            t), e?.(!0)))
     }
     Delete(t) {
         this.OnDelete(t)
@@ -41,7 +46,8 @@ class MapRogueOp {
         this.OnFinish(t), this.ExecuteOp(e)
     }
     ExecuteOp(t) {
-        ControllerHolder_1.ControllerHolder.MapRogueController.RequestExecuteOp(this.IncId, this.OpExecuteClientId, t)
+        ControllerHolder_1.ControllerHolder.MapRogueController.RequestExecuteOp(this.IncId, this.OpExecuteClientId,
+            t)
     }
     ExecuteOpMultiSelect(t, e) {
         ControllerHolder_1.ControllerHolder.MapRogueController.RequestExecuteOpMultiSelect(this.IncId, t, e)

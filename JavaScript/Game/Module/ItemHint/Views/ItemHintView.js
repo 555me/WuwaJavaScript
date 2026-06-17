@@ -12,9 +12,15 @@ const UE = require("ue"),
     ListSliderControl_1 = require("./ListSliderControl");
 class ItemHintView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.e0i = void 0, this.t0i = void 0, this.Qld = () => new ItemHintItem_1.ItemHintItem, this.Kld = () => new ItemPriorHintItem_1.ItemPriorHintItem, this.i0i = () => ConfigManager_1.ConfigManager.ItemConfig.GetItemListMaxSize(), this.o0i = () => ConfigManager_1.ConfigManager.ItemConfig.GetPriorItemListMaxSize(), this.r0i = () => !ModelManager_1.ModelManager.ItemHintModel.IsMainInterfaceDataEmpty, this.n0i = () => !ModelManager_1.ModelManager.ItemHintModel.IsPriorInterfaceDataEmpty, this.s0i = () => ConfigManager_1.ConfigManager.RewardConfig.GetNextItemTime(), this.HDe = () => {
-            this.t0i.IsFinish && this.e0i.IsFinish && this.CloseMe()
-        }
+        super(...arguments), this.e0i = void 0, this.t0i = void 0, this.Qld = () => new ItemHintItem_1
+            .ItemHintItem, this.Kld = () => new ItemPriorHintItem_1.ItemPriorHintItem, this.i0i = () =>
+            ConfigManager_1.ConfigManager.ItemConfig.GetItemListMaxSize(), this.o0i = () => ConfigManager_1
+            .ConfigManager.ItemConfig.GetPriorItemListMaxSize(), this.r0i = () => !ModelManager_1.ModelManager
+            .ItemHintModel.IsMainInterfaceDataEmpty, this.n0i = () => !ModelManager_1.ModelManager.ItemHintModel
+            .IsPriorInterfaceDataEmpty, this.s0i = () => ConfigManager_1.ConfigManager.RewardConfig
+            .GetNextItemTime(), this.HDe = () => {
+                this.t0i.IsFinish && this.e0i.IsFinish && this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,11 +29,13 @@ class ItemHintView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnBeforeDestroy() {
-        this.e0i && (this.e0i.DestroyMe(), this.e0i = void 0), this.t0i && (this.t0i.DestroyMe(), this.t0i = void 0)
+        this.e0i && (this.e0i.DestroyMe(), this.e0i = void 0), this.t0i && (this.t0i.DestroyMe(), this.t0i =
+            void 0)
     }
     OnStart() {
         var i, e;
-        this.r0i() || this.n0i() ? (i = this.GetItem(1), e = this.GetItem(0), i.SetUIActive(!1), e.SetUIActive(!1), this.e0i = new ListSliderControl_1.ListSliderControl({
+        this.r0i() || this.n0i() ? (i = this.GetItem(1), e = this.GetItem(0), i.SetUIActive(!1), e.SetUIActive(!
+            1), this.e0i = new ListSliderControl_1.ListSliderControl({
             CreateProxyFunction: this.Qld,
             ParentUi: i.GetParentAsUIItem(),
             CheckNext: this.r0i,
@@ -49,7 +57,8 @@ class ItemHintView extends UiTickViewBase_1.UiTickViewBase {
             FinishCallback: this.HDe,
             SliderMode: 0,
             ChildResourceId: "UiItem_ItemListA"
-        }), this.t0i.DisEnableParentLayout()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ItemHint", 8, "进包列表为空, 但打开了界面!"), this.CloseMe())
+        }), this.t0i.DisEnableParentLayout()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ItemHint", 8,
+            "进包列表为空, 但打开了界面!"), this.CloseMe())
     }
     OnTick(i) {
         this.t0i && this.t0i.Tick(i), this.e0i && this.e0i.Tick(i)

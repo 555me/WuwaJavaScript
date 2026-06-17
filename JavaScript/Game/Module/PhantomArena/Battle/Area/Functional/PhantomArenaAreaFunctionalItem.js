@@ -10,7 +10,8 @@ const UE = require("ue"),
 class PhantomArenaAreaFunctionalItem extends PhantomArenaAreaItemBase_1.PhantomArenaAreaItemBase {
     constructor() {
         super(...arguments), this.HRr = void 0, this.Sequence = void 0, this.vK1 = e => {
-            "Close" === e && this.GetSprite(0).SetUIActive(!1)
+            "Close" === e && this.GetSprite(0)
+                .SetUIActive(!1)
         }
     }
     OnRegisterComponent() {
@@ -21,7 +22,8 @@ class PhantomArenaAreaFunctionalItem extends PhantomArenaAreaItemBase_1.PhantomA
         ]
     }
     OnStartImplement() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.vK1)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence
+            .BindOnEndSequenceEvent(this.vK1)
     }
     OnBeforeDestroy() {
         this.Sequence.Clear()
@@ -29,11 +31,16 @@ class PhantomArenaAreaFunctionalItem extends PhantomArenaAreaItemBase_1.PhantomA
     Refresh(e) {}
     SetHoverStateActive(e) {}
     SetCanUseStateActive(e) {
-        this.Sequence.StopPrevSequence(!1, !0), e ? (this.GetSprite(0).SetUIActive(!0), this.Sequence.PlaySequence("Start")) : this.Sequence.PlaySequence("Close")
+        this.Sequence.StopPrevSequence(!1, !0), e ? (this.GetSprite(0)
+            .SetUIActive(!0), this.Sequence.PlaySequence("Start")) : this.Sequence.PlaySequence("Close")
     }
     async SetIncreaseActive(e) {
         var t;
-        this.HRr || (this.HRr = new PhantomArenaCardComponentLogic_1.PhantomArenaCardComponentLogic, this.HRr.IsNeedAutoHide = !1, await (t = new PhantomArenaCardShowComponent_1.PhantomArenaCardShowComponent).CreateByResourceIdAsync("PnlStateIncrease", this.GetItem(2)), this.HRr.SetCardShowComponent(t)), this.HRr.SetActive(e)
+        this.HRr || (this.HRr = new PhantomArenaCardComponentLogic_1.PhantomArenaCardComponentLogic, this.HRr
+                .IsNeedAutoHide = !1, await (t = new PhantomArenaCardShowComponent_1
+                    .PhantomArenaCardShowComponent)
+                .CreateByResourceIdAsync("PnlStateIncrease", this.GetItem(2)), this.HRr.SetCardShowComponent(t)
+                ), this.HRr.SetActive(e)
     }
     GetCardRootItem() {
         return this.GetItem(1)

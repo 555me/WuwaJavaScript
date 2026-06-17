@@ -8,7 +8,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbBatchBulletItem_1 = require("./FbBatchBulletItem");
 class FbBatchBulletCasterComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.hXh = !1, this.lXh = void 0, this.QY_ = !1, this.KY_ = void 0, this._Xh = !1, this.cXh = void 0, this.uXh = !1, this.dXh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.hXh = !1, this.lXh = void 0, this.QY_ = !1, this
+            .KY_ = void 0, this._Xh = !1, this.cXh = void 0, this.uXh = !1, this.dXh = void 0
     }
     static Create(t) {
         if (t) return new FbBatchBulletCasterComponent(t)

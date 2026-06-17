@@ -12,10 +12,12 @@ class SetSpineAnimation {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsSetSpineAnimation(i, t) {
-        return (t || new SetSpineAnimation).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new SetSpineAnimation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsSetSpineAnimation(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetSpineAnimation).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetSpineAnimation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     configType() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class SetSpineAnimation {
         return i.endObject()
     }
     static createSetSpineAnimation(i, t, n) {
-        return SetSpineAnimation.startSetSpineAnimation(i), SetSpineAnimation.addConfigType(i, t), SetSpineAnimation.addConfig(i, n), SetSpineAnimation.endSetSpineAnimation(i)
+        return SetSpineAnimation.startSetSpineAnimation(i), SetSpineAnimation.addConfigType(i, t), SetSpineAnimation
+            .addConfig(i, n), SetSpineAnimation.endSetSpineAnimation(i)
     }
 }
 exports.SetSpineAnimation = SetSpineAnimation;

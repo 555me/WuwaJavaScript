@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionSetSpineAnimation = exports.unionToUnionSetSpineAnimation = exports.UnionSetSpineAnimation = void 0;
+        value: !0
+    }), exports.unionListToUnionSetSpineAnimation = exports.unionToUnionSetSpineAnimation = exports
+    .UnionSetSpineAnimation = void 0;
 const play_spine_animation_js_1 = require("../fb-action/play-spine-animation.js");
 var UnionSetSpineAnimation;
 
@@ -25,7 +26,9 @@ function unionListToUnionSetSpineAnimation(n, i, e) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.PlaySpineAnimation = 1] = "PlaySpineAnimation"
-}(UnionSetSpineAnimation = exports.UnionSetSpineAnimation || (exports.UnionSetSpineAnimation = {})), exports.unionToUnionSetSpineAnimation = unionToUnionSetSpineAnimation, exports.unionListToUnionSetSpineAnimation = unionListToUnionSetSpineAnimation;
+}(UnionSetSpineAnimation = exports.UnionSetSpineAnimation || (exports.UnionSetSpineAnimation = {})), exports
+    .unionToUnionSetSpineAnimation = unionToUnionSetSpineAnimation, exports.unionListToUnionSetSpineAnimation =
+    unionListToUnionSetSpineAnimation;
 //# sourceMappingURL=union-set-spine-animation.js.map

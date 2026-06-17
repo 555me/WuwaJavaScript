@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbPlayCustomSequence = void 0;
 class FbPlayCustomSequence {
     constructor(t) {
-        this.FbDataInternal = t, this.Adh = !1, this.xdh = 0, this.Rdh = !1, this.wdh = void 0, this.Pdh = !1, this.Udh = !1
+        this.FbDataInternal = t, this.Adh = !1, this.xdh = 0, this.Rdh = !1, this.wdh = void 0, this.Pdh = !1, this
+            .Udh = !1
     }
     static Create(t) {
         if (t) return new FbPlayCustomSequence(t)

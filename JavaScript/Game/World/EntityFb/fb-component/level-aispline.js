@@ -13,10 +13,12 @@ class LevelAISpline {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsLevelAISpline(e, t) {
-        return (t || new LevelAISpline).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new LevelAISpline)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsLevelAISpline(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelAISpline).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelAISpline)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +30,8 @@ class LevelAISpline {
     }
     cycleOptionType() {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_level_ai_cycle_option_js_1.UnionLevelAiCycleOption.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_level_ai_cycle_option_js_1.UnionLevelAiCycleOption
+            .NONE
     }
     cycleOption(e) {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -44,7 +47,8 @@ class LevelAISpline {
     }
     points(e, t) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (t || new level_aispline_point_js_1.LevelAISplinePoint).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
+        return i ? (t || new level_aispline_point_js_1.LevelAISplinePoint)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
     }
     pointsLength() {
         var e = this.bb.__offset(this.bb_pos, 16);
@@ -86,7 +90,10 @@ class LevelAISpline {
         return e.endObject()
     }
     static createLevelAISpline(e, t, i, s, n, l, r, a) {
-        return LevelAISpline.startLevelAISpline(e), LevelAISpline.addType(e, t), LevelAISpline.addEntityId(e, i), LevelAISpline.addCycleOptionType(e, s), LevelAISpline.addCycleOption(e, n), LevelAISpline.addUsePathFinding(e, l), LevelAISpline.addIsPassEveryKeyPoint(e, r), LevelAISpline.addPoints(e, a), LevelAISpline.endLevelAISpline(e)
+        return LevelAISpline.startLevelAISpline(e), LevelAISpline.addType(e, t), LevelAISpline.addEntityId(e, i),
+            LevelAISpline.addCycleOptionType(e, s), LevelAISpline.addCycleOption(e, n), LevelAISpline
+            .addUsePathFinding(e, l), LevelAISpline.addIsPassEveryKeyPoint(e, r), LevelAISpline.addPoints(e, a),
+            LevelAISpline.endLevelAISpline(e)
     }
 }
 exports.LevelAISpline = LevelAISpline;

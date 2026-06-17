@@ -7,9 +7,10 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class MotorcycleDiySkinTogItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.BIl = 0, this.CanExecuteChange = void 0, this.OnClickToggleBack = void 0, this.kqe = () => {
-            this.OnClickToggleBack?.(this.BIl)
-        }
+        super(...arguments), this.BIl = 0, this.CanExecuteChange = void 0, this.OnClickToggleBack = void 0, this
+            .kqe = () => {
+                this.OnClickToggleBack?.(this.BIl)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,7 +24,8 @@ class MotorcycleDiySkinTogItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(() => !this.CanExecuteChange || this.CanExecuteChange(this.BIl))
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(() => !this.CanExecuteChange || this.CanExecuteChange(this.BIl))
     }
     Refresh(t) {
         this.BIl = t;
@@ -31,22 +33,27 @@ class MotorcycleDiySkinTogItem extends UiPanelBase_1.UiPanelBase {
         t && this.SetTextureByPath(t.Icon, this.GetTexture(1))
     }
     SetRedDotVisible(t) {
-        this.GetItem(4).SetUIActive(t)
+        this.GetItem(4)
+            .SetUIActive(t)
     }
     SetEquippedStatus(t) {
-        this.GetTexture(2).SetUIActive(t)
+        this.GetTexture(2)
+            .SetUIActive(t)
     }
     SetLockedStatus(t) {
-        this.GetItem(3).SetUIActive(t)
+        this.GetItem(3)
+            .SetUIActive(t)
     }
     SetToggleStateForce(t, e = !0) {
-        this.GetExtendToggle(0).SetToggleStateForce(t, e)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(t, e)
     }
     GetSkinId() {
         return this.BIl
     }
     GetToggleState() {
-        return this.GetExtendToggle(0).ToggleState
+        return this.GetExtendToggle(0)
+            .ToggleState
     }
 }
 exports.MotorcycleDiySkinTogItem = MotorcycleDiySkinTogItem;

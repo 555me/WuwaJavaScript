@@ -10,9 +10,12 @@ class SurvivorsRogueExitView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Vho = () => {
             var i = this.OpenParam;
-            ControllerHolder_1.ControllerHolder.SurvivorsRogueController.RequestInstSettle(i.IsExternal), this.CloseMe()
+            ControllerHolder_1.ControllerHolder.SurvivorsRogueController.RequestInstSettle(i.IsExternal),
+                this.CloseMe()
         }, this.Hho = () => {
-            this.OpenParam.IsExternal ? ControllerHolder_1.ControllerHolder.SurvivorsRogueController.RequestEnterInstByLevelInfo() : ControllerHolder_1.ControllerHolder.SurvivorsRogueController.LeaveRogueInstance(), this.CloseMe()
+            this.OpenParam.IsExternal ? ControllerHolder_1.ControllerHolder.SurvivorsRogueController
+                .RequestEnterInstByLevelInfo() : ControllerHolder_1.ControllerHolder
+                .SurvivorsRogueController.LeaveRogueInstance(), this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -34,10 +37,16 @@ class SurvivorsRogueExitView extends UiViewBase_1.UiViewBase {
     }
     nOe(i) {
         var t = i.IsExternal,
-            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "SurvivorsExitPopup_confirmText", i.Batch, i.MaxBatch), this.GetText(3)),
+            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "SurvivorsExitPopup_confirmText", i.Batch,
+                i.MaxBatch), this.GetText(3)),
             r = this.GetText(4),
             e = this.GetText(5);
-        t ? (LguiUtil_1.LguiUtil.SetLocalTextNew(i, "SurvivorsExit_ExternalTitle"), LguiUtil_1.LguiUtil.SetLocalTextNew(r, "SurvivorsExit_ExternalTips"), LguiUtil_1.LguiUtil.SetLocalTextNew(e, "SurvivorsExit_ExternalBut2")) : (LguiUtil_1.LguiUtil.SetLocalTextNew(i, "SurvivorsExit_InternalTitle"), LguiUtil_1.LguiUtil.SetLocalTextNew(r, "SurvivorsExit_InternalTips"), LguiUtil_1.LguiUtil.SetLocalTextNew(e, "SurvivorsExit_InternalBut2"))
+        t ? (LguiUtil_1.LguiUtil.SetLocalTextNew(i, "SurvivorsExit_ExternalTitle"), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(r, "SurvivorsExit_ExternalTips"), LguiUtil_1.LguiUtil.SetLocalTextNew(e,
+                "SurvivorsExit_ExternalBut2")) : (LguiUtil_1.LguiUtil.SetLocalTextNew(i,
+            "SurvivorsExit_InternalTitle"), LguiUtil_1.LguiUtil.SetLocalTextNew(r,
+            "SurvivorsExit_InternalTips"), LguiUtil_1.LguiUtil.SetLocalTextNew(e,
+            "SurvivorsExit_InternalBut2"))
     }
 }
 exports.SurvivorsRogueExitView = SurvivorsRogueExitView;

@@ -15,7 +15,8 @@ class RacingBetsDangoChangeHighCommand extends RacingBetsCommandBase_1.RacingBet
         let e = this.ukc.R5n[0].Kz_,
             s = this.ukc.R5n[0].vJ_;
         for (const t of this.ukc.R5n) s < t.vJ_ && (e = t.Kz_, s = t.vJ_);
-        ChessController_1.ChessController.ChangeItemToMaxPriorityInPoint(e), await ChessController_1.ChessController.ChessItemPerformAsync(e, 1)
+        ChessController_1.ChessController.ChangeItemToMaxPriorityInPoint(e), await ChessController_1
+            .ChessController.ChessItemPerformAsync(e, 1)
     }
     LogInfo() {
         return "RacingBetsDangoChangeHighCommand"

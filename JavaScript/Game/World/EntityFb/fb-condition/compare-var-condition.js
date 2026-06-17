@@ -12,10 +12,12 @@ class CompareVarCondition {
         return this.bb_pos = r, this.bb = t, this
     }
     static getRootAsCompareVarCondition(r, t) {
-        return (t || new CompareVarCondition).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new CompareVarCondition)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsCompareVarCondition(r, t) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareVarCondition).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareVarCondition)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     type(r) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -66,7 +68,10 @@ class CompareVarCondition {
         return r.endObject()
     }
     static createCompareVarCondition(r, t, i, a, o, e, n) {
-        return CompareVarCondition.startCompareVarCondition(r), CompareVarCondition.addType(r, t), CompareVarCondition.addVar1Type(r, i), CompareVarCondition.addVar1(r, a), CompareVarCondition.addCompare(r, o), CompareVarCondition.addVar2Type(r, e), CompareVarCondition.addVar2(r, n), CompareVarCondition.endCompareVarCondition(r)
+        return CompareVarCondition.startCompareVarCondition(r), CompareVarCondition.addType(r, t),
+            CompareVarCondition.addVar1Type(r, i), CompareVarCondition.addVar1(r, a), CompareVarCondition
+            .addCompare(r, o), CompareVarCondition.addVar2Type(r, e), CompareVarCondition.addVar2(r, n),
+            CompareVarCondition.endCompareVarCondition(r)
     }
 }
 exports.CompareVarCondition = CompareVarCondition;

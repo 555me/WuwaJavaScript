@@ -15,10 +15,12 @@ class ActivityDescriptionTypeB extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e, t)
     }
     SetContentByText(e) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
     SetContentVisible(e) {
-        this.GetText(0).SetUIActive(e)
+        this.GetText(0)
+            .SetUIActive(e)
     }
 }
 exports.ActivityDescriptionTypeB = ActivityDescriptionTypeB;

@@ -18,13 +18,16 @@ class BabelTowerDeTerm {
         return GameUtils_1.GameUtils.ConvertToArray(this.difficultprelevelLength(), this.difficultprelevel, this)
     }
     get DifficultPreLevelStar() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.difficultprelevelstarLength(), this.difficultprelevelstarKey, this.difficultprelevelstarValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.difficultprelevelstarLength(), this.difficultprelevelstarKey,
+            this.difficultprelevelstarValue, this)
     }
     difficultprelevelstarKey(t) {
-        return this.difficultprelevelstar(t)?.key()
+        return this.difficultprelevelstar(t)
+            ?.key()
     }
     difficultprelevelstarValue(t) {
-        return this.difficultprelevelstar(t)?.value()
+        return this.difficultprelevelstar(t)
+            ?.value()
     }
     get Star() {
         return this.star()
@@ -45,7 +48,8 @@ class BabelTowerDeTerm {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsBabelTowerDeTerm(t, e) {
-        return (e || new BabelTowerDeTerm).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BabelTowerDeTerm)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -68,14 +72,17 @@ class BabelTowerDeTerm {
     }
     difficultprelevelArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDifficultprelevelstarAt(t, e) {
         return this.difficultprelevelstar(t)
     }
     difficultprelevelstar(t, e) {
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     difficultprelevelstarLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -92,17 +99,20 @@ class BabelTowerDeTerm {
     texture(t) {
         var e = this.J7.__offset(this.z7, 16),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     nametext(t) {
         var e = this.J7.__offset(this.z7, 18),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     destext(t) {
         var e = this.J7.__offset(this.z7, 20),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
 }
 exports.BabelTowerDeTerm = BabelTowerDeTerm;

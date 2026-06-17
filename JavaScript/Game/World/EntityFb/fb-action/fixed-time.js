@@ -11,10 +11,12 @@ class FixedTime {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsFixedTime(e, i) {
-        return (i || new FixedTime).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new FixedTime)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsFixedTime(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FixedTime).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FixedTime)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     hour() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class FixedTime {
         return e.endObject()
     }
     static createFixedTime(e, i, t) {
-        return FixedTime.startFixedTime(e), FixedTime.addHour(e, i), FixedTime.addMinutes(e, t), FixedTime.endFixedTime(e)
+        return FixedTime.startFixedTime(e), FixedTime.addHour(e, i), FixedTime.addMinutes(e, t), FixedTime
+            .endFixedTime(e)
     }
 }
 exports.FixedTime = FixedTime;

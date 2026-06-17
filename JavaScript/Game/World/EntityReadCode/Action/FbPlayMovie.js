@@ -14,7 +14,8 @@ class FbPlayMovie {
         return this.qdh || (this.qdh = !0, this.kdh = this.FbDataInternal.videoName()), this.kdh
     }
     get BackgroundFade() {
-        return this.Gdh || (this.Gdh = !0, this.Odh = FbMovieBackgroundFadeData_1.FbMovieBackgroundFadeData.Create(this.FbDataInternal.backgroundFade())), this.Odh
+        return this.Gdh || (this.Gdh = !0, this.Odh = FbMovieBackgroundFadeData_1.FbMovieBackgroundFadeData.Create(
+            this.FbDataInternal.backgroundFade())), this.Odh
     }
 }
 exports.FbPlayMovie = FbPlayMovie;

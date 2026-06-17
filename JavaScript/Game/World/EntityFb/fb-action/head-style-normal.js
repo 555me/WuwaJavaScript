@@ -11,10 +11,12 @@ class HeadStyleNormal {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHeadStyleNormal(t, e) {
-        return (e || new HeadStyleNormal).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HeadStyleNormal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHeadStyleNormal(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HeadStyleNormal).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HeadStyleNormal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class HeadStyleNormal {
         return t.endObject()
     }
     static createHeadStyleNormal(t, e, a) {
-        return HeadStyleNormal.startHeadStyleNormal(t), HeadStyleNormal.addType(t, e), HeadStyleNormal.addWhoId(t, a), HeadStyleNormal.endHeadStyleNormal(t)
+        return HeadStyleNormal.startHeadStyleNormal(t), HeadStyleNormal.addType(t, e), HeadStyleNormal.addWhoId(t,
+            a), HeadStyleNormal.endHeadStyleNormal(t)
     }
 }
 exports.HeadStyleNormal = HeadStyleNormal;

@@ -9,7 +9,8 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     DB = "db_roleidle.db",
     FILE = "d.待机动作播放条件.xlsx",
     TABLE = "PerformanceCondition",
-    COMMAND = "select BinData from `PerformanceCondition` where id=0 AND (SELECT count(0) from `PerformanceCondition` WHERE id = ?) <= 0 OR id = ? AND (SELECT count(0) from `PerformanceCondition` WHERE id = ?) >0;",
+    COMMAND =
+    "select BinData from `PerformanceCondition` where id=0 AND (SELECT count(0) from `PerformanceCondition` WHERE id = ?) <= 0 OR id = ? AND (SELECT count(0) from `PerformanceCondition` WHERE id = ?) >0;",
     KEY_PREFIX = "PerformanceConditionByIdWithZero",
     logPair = [
         ["数据库", DB],
@@ -23,7 +24,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configPerformanceConditionById
     CONFIG_STAT_PREFIX = "configPerformanceConditionByIdWithZero.GetConfig(";
 exports.configPerformanceConditionByIdWithZero = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, n, i, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +35,21 @@ exports.configPerformanceConditionByIdWithZero = {
             if (e) {
                 var C = KEY_PREFIX + `#${o}#${n}#${i})`;
                 const f = ConfigCommon_1.ConfigCommon.GetConfig(C);
-                if (f) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), f
+                if (f) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), f
             }
-            if (r = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, n, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 3, i, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o], ["Id", n], ["Id", i])) {
+            if (r = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, n, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(
+                    handleId, 3, i, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...
+                    logPair, ["Id", o], ["Id", n], ["Id", i])) {
                 C = void 0;
-                if ([r, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o], ["Id", n], ["Id", i]), r) {
-                    const f = PerformanceCondition_1.PerformanceCondition.getRootAsPerformanceCondition(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
-                    return e && (r = KEY_PREFIX + `#${o}#${n}#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(r, f)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), f
+                if ([r, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o], ["Id", n],
+                        ["Id", i]), r) {
+                    const f = PerformanceCondition_1.PerformanceCondition.getRootAsPerformanceCondition(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
+                    return e && (r = KEY_PREFIX + `#${o}#${n}#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(r,
+                            f)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(),
+                        getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), f
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

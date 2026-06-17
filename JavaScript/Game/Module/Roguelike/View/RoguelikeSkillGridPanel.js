@@ -7,7 +7,8 @@ const UE = require("ue"),
     RoguelikeSkillNode_1 = require("./RoguelikeSkillNode");
 class RoguelikeSkillGridPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.NodeMap = [], this.NodeDataList = []
+        super(), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.NodeMap = [],
+            this.NodeDataList = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,9 +25,11 @@ class RoguelikeSkillGridPanel extends UiPanelBase_1.UiPanelBase {
         for (const i of this.NodeDataList) {
             var e = this.GetItem(0 + i.Row);
             const s = new RoguelikeSkillNode_1.RoguelikeSkillNode(e, i, this.RootItem);
-            (this.NodeMap[i.Row] = s).CreateThenShowByResourceIdAsync("RoguelikeSkillNodeB", e).then(() => {
-                s.Refresh()
-            })
+            (this.NodeMap[i.Row] = s)
+            .CreateThenShowByResourceIdAsync("RoguelikeSkillNodeB", e)
+                .then(() => {
+                    s.Refresh()
+                })
         }
     }
     Refresh(e, i, s) {

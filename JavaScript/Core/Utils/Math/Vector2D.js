@@ -27,16 +27,19 @@ class Vector2D {
     }
     static Create(...t) {
         var r, e = new Vector2D;
-        return 0 !== t.length && (1 === t.length && t[0] ? e.FromUeVector2D(t[0]) : void 0 !== t[0] && "number" != typeof t[0] || (r = t[0], t = t[1], e.Set(r, t))), e
+        return 0 !== t.length && (1 === t.length && t[0] ? e.FromUeVector2D(t[0]) : void 0 !== t[0] && "number" !=
+            typeof t[0] || (r = t[0], t = t[1], e.Set(r, t))), e
     }
     ToUeVector2D(t = !1) {
         var r = this.Tuple;
-        return this._z = Vector2D.uz.pop(), void 0 === this._z && (this._z = new UE.Vector2D), this._z.X = r[0], this._z.Y = r[1], t ? (r = this._z, Vector2D.uz.push(this._z), this._z = void 0, r) : this._z
+        return this._z = Vector2D.uz.pop(), void 0 === this._z && (this._z = new UE.Vector2D), this._z.X = r[0],
+            this._z.Y = r[1], t ? (r = this._z, Vector2D.uz.push(this._z), this._z = void 0, r) : this._z
     }
     Addition(t, r) {
         var e = this.Tuple,
             i = r.Tuple;
-        return "number" == typeof t ? (i[0] = e[0] + t, i[1] = e[1] + t) : (t = t.Tuple, i[0] = e[0] + t[0], i[1] = e[1] + t[1]), r
+        return "number" == typeof t ? (i[0] = e[0] + t, i[1] = e[1] + t) : (t = t.Tuple, i[0] = e[0] + t[0], i[1] =
+            e[1] + t[1]), r
     }
     AdditionEqual(t) {
         var r = this.Tuple;
@@ -45,7 +48,8 @@ class Vector2D {
     Subtraction(t, r) {
         var e = this.Tuple,
             i = r.Tuple;
-        return "number" == typeof t ? (i[0] = e[0] - t, i[1] = e[1] - t) : (t = t.Tuple, i[0] = e[0] - t[0], i[1] = e[1] - t[1]), r
+        return "number" == typeof t ? (i[0] = e[0] - t, i[1] = e[1] - t) : (t = t.Tuple, i[0] = e[0] - t[0], i[1] =
+            e[1] - t[1]), r
     }
     SubtractionEqual(t) {
         var r = this.Tuple;
@@ -54,7 +58,8 @@ class Vector2D {
     Multiply(t, r) {
         var e = this.Tuple,
             i = r.Tuple;
-        return "number" == typeof t ? (i[0] = e[0] * t, i[1] = e[1] * t) : (t = t.Tuple, i[0] = e[0] * t[0], i[1] = e[1] * t[1]), r
+        return "number" == typeof t ? (i[0] = e[0] * t, i[1] = e[1] * t) : (t = t.Tuple, i[0] = e[0] * t[0], i[1] =
+            e[1] * t[1]), r
     }
     MultiplyEqual(t) {
         var r = this.Tuple;
@@ -63,11 +68,13 @@ class Vector2D {
     Division(t, r) {
         var e, i = this.Tuple,
             h = r.Tuple;
-        return "number" == typeof t ? (h[0] = i[0] * (e = 1 / t), h[1] = i[1] * e) : (e = t.Tuple, h[0] = i[0] / e[0], h[1] = i[1] / e[1]), r
+        return "number" == typeof t ? (h[0] = i[0] * (e = 1 / t), h[1] = i[1] * e) : (e = t.Tuple, h[0] = i[0] / e[
+            0], h[1] = i[1] / e[1]), r
     }
     DivisionEqual(t) {
         var r, e = this.Tuple;
-        return "number" == typeof t ? (e[0] *= r = 1 / t, e[1] *= r) : (r = t.Tuple, e[0] /= r[0], e[1] /= r[1]), this
+        return "number" == typeof t ? (e[0] *= r = 1 / t, e[1] *= r) : (r = t.Tuple, e[0] /= r[0], e[1] /= r[1]),
+            this
     }
     UnaryNegation(t) {
         var r = this.Tuple,
@@ -165,5 +172,7 @@ class Vector2D {
         var t = this.Tuple;
         return !isFinite(t[0]) || !isFinite(t[1])
     }
-}(exports.Vector2D = Vector2D).uz = new Array(VECTOR2D_POOL_MAX_CAPACITY), Vector2D.ZeroVector = new UE.Vector2D(0, 0), Vector2D.UnitVector = new UE.Vector2D(1, 1), Vector2D.Unit45Deg = new UE.Vector2D(Math.SQRT1_2, Math.SQRT1_2);
+}(exports.Vector2D = Vector2D)
+.uz = new Array(VECTOR2D_POOL_MAX_CAPACITY), Vector2D.ZeroVector = new UE.Vector2D(0, 0), Vector2D.UnitVector = new UE
+    .Vector2D(1, 1), Vector2D.Unit45Deg = new UE.Vector2D(Math.SQRT1_2, Math.SQRT1_2);
 //# sourceMappingURL=Vector2D.js.map

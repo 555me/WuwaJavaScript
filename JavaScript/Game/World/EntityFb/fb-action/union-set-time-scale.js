@@ -25,7 +25,8 @@ function unionListToUnionSetTimeScale(e, t, n) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.SetGlobalTimeScale = 1] = "SetGlobalTimeScale"
-}(UnionSetTimeScale = exports.UnionSetTimeScale || (exports.UnionSetTimeScale = {})), exports.unionToUnionSetTimeScale = unionToUnionSetTimeScale, exports.unionListToUnionSetTimeScale = unionListToUnionSetTimeScale;
+}(UnionSetTimeScale = exports.UnionSetTimeScale || (exports.UnionSetTimeScale = {})), exports.unionToUnionSetTimeScale =
+    unionToUnionSetTimeScale, exports.unionListToUnionSetTimeScale = unionListToUnionSetTimeScale;
 //# sourceMappingURL=union-set-time-scale.js.map

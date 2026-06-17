@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbActorLookAtEntityData = void 0;
 class FbActorLookAtEntityData {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Yfh = !1, this.d3l = !1, this.a_h = !1, this.I9o = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Yfh = !1, this.d3l = !1, this.a_h = !1, this
+            .I9o = 0
     }
     static Create(t) {
         if (t) return new FbActorLookAtEntityData(t)

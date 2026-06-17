@@ -10,16 +10,19 @@ const UE = require("ue"),
     RoleLevelUpCostMediumItemGrid_1 = require("./RoleLevelUpCostMediumItemGrid");
 class RoleExpItemGridComponent extends UiPanelBase_1.UiPanelBase {
     constructor(t, e, i, s, h, o, r = void 0) {
-        super(), this.A1o = t, this.Tuo = e, this.Luo = i, this.Duo = s, this.Ruo = h, this.Uuo = o, this.BelongView = r, this.ScrollView = void 0, this.ypt = void 0, this.x1o = 0, this.w1o = 0, this.p4e = void 0, this.Auo = 0, this.B1o = !1, this.sGe = () => {
-            var t = new RoleLevelUpCostMediumItemGrid_1.RoleLevelUpCostMediumItemGrid;
-            return t.BindLongPress(1, this.Jgt), t.BindOnCanExecuteChange(() => !1), t.BindReduceLongPress(this.Puo), t
-        }, this.Jgt = (t, e, i) => {
-            i = i.ItemId;
-            (t || this.Ruo(i)) && this.Luo(i)
-        }, this.Puo = (t, e, i) => {
-            i = i.ItemId;
-            this.Uuo(i) && this.Duo(i)
-        }
+        super(), this.A1o = t, this.Tuo = e, this.Luo = i, this.Duo = s, this.Ruo = h, this.Uuo = o, this
+            .BelongView = r, this.ScrollView = void 0, this.ypt = void 0, this.x1o = 0, this.w1o = 0, this.p4e =
+            void 0, this.Auo = 0, this.B1o = !1, this.sGe = () => {
+                var t = new RoleLevelUpCostMediumItemGrid_1.RoleLevelUpCostMediumItemGrid;
+                return t.BindLongPress(1, this.Jgt), t.BindOnCanExecuteChange(() => !1), t.BindReduceLongPress(
+                    this.Puo), t
+            }, this.Jgt = (t, e, i) => {
+                i = i.ItemId;
+                (t || this.Ruo(i)) && this.Luo(i)
+            }, this.Puo = (t, e, i) => {
+                i = i.ItemId;
+                this.Uuo(i) && this.Duo(i)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,7 +52,8 @@ class RoleExpItemGridComponent extends UiPanelBase_1.UiPanelBase {
     }
     UpdateMoney(t, e) {
         this.x1o = t, this.w1o = e, this.SetItemIcon(this.GetTexture(7), this.x1o);
-        t = this.GetText(8), t.SetText(this.w1o.toString()), e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.x1o);
+        t = this.GetText(8), t.SetText(this.w1o.toString()), e = ModelManager_1.ModelManager.InventoryModel
+            .GetItemCountByConfigId(this.x1o);
         this.B1o = e >= this.w1o, t.SetChangeColor(!this.B1o, t.changeColor)
     }
     GetIsMoneyEnough() {
@@ -67,10 +71,12 @@ class RoleExpItemGridComponent extends UiPanelBase_1.UiPanelBase {
         return this.ypt
     }
     SetMaxItemActive(t) {
-        this.GetItem(12).SetUIActive(t)
+        this.GetItem(12)
+            .SetUIActive(t)
     }
     SetLockItemActive(t) {
-        this.GetItem(13).SetUIActive(t)
+        this.GetItem(13)
+            .SetUIActive(t)
     }
     SetButtonItemActive(t) {
         this.p4e.SetActive(t)
@@ -81,7 +87,8 @@ class RoleExpItemGridComponent extends UiPanelBase_1.UiPanelBase {
         this.p4e.SetLocalText(t)
     }
     SetAutoButtonText(t) {
-        this.GetText(15).ShowTextNew(t)
+        this.GetText(15)
+            .ShowTextNew(t)
     }
     GetGenericScrollView() {
         return this.ScrollView

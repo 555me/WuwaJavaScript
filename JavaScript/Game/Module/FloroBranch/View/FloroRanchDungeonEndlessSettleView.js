@@ -28,7 +28,11 @@ class FloroRanchDungeonEndlessSettleView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
             o = e?.H4u;
-        void 0 === e || void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "弗洛洛牧场副本成功结算界面参数错误") : (await (e = new FloroRanchDungeonSettleItem_1.FloroRanchDungeonSettleItem).CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await e.RefreshAsync(o))
+        void 0 === e || void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58,
+            "弗洛洛牧场副本成功结算界面参数错误") : (await (e = new FloroRanchDungeonSettleItem_1
+                .FloroRanchDungeonSettleItem)
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), await e.RefreshAsync(o))
     }
 }
 exports.FloroRanchDungeonEndlessSettleView = FloroRanchDungeonEndlessSettleView;

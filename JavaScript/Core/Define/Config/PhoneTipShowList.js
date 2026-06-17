@@ -11,13 +11,15 @@ class PhoneTipShowList {
         return this.dungeonsubtype()
     }
     get WorldDungeonSubTypeList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.worlddungeonsubtypelistLength(), this.worlddungeonsubtypelist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.worlddungeonsubtypelistLength(), this
+            .worlddungeonsubtypelist, this)
     }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsPhoneTipShowList(t, s) {
-        return (s || new PhoneTipShowList).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PhoneTipShowList)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     dungeonsubtype() {
         var t = this.J7.__offset(this.z7, 4);
@@ -36,7 +38,9 @@ class PhoneTipShowList {
     }
     worlddungeonsubtypelistArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.PhoneTipShowList = PhoneTipShowList;

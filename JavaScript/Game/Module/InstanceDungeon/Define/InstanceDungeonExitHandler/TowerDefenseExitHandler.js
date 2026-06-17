@@ -10,7 +10,8 @@ class TowerDefenseExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceD
         return TowerDefenceController_1.TowerDefenseController.CheckInInstanceDungeon()
     }
     HandleExit(e) {
-        ControllerHolder_1.ControllerHolder.InstanceDungeonController.OpenNormalInstanceDungeonExitConfirmBox(207, e.ConfirmBack, e.CancelBack, e.IsButton)
+        ControllerHolder_1.ControllerHolder.InstanceDungeonController.OpenNormalInstanceDungeonExitConfirmBox(
+            207, e.ConfirmBack, e.CancelBack, e.IsButton)
     }
 }
 exports.TowerDefenseExitHandler = TowerDefenseExitHandler;

@@ -23,7 +23,8 @@ class SevenHillsRewardBoxItem extends GridProxyAbstract_1.GridProxyAbstract {
             }
         }, this.e2t = () => {
             var t = this.ActivityData.GetAllAvailableScoreRewardIds();
-            0 < t.length && ActivityLongShanController_1.ActivityLongShanController.RequestScoreReward(this.ActivityData.Id, t)
+            0 < t.length && ActivityLongShanController_1.ActivityLongShanController.RequestScoreReward(this
+                .ActivityData.Id, t)
         }
     }
     OnRegisterComponent() {
@@ -42,16 +43,28 @@ class SevenHillsRewardBoxItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetUiNiagara(7).SetAlpha(0), this.GetUiNiagara(7).SetUIActive(!0), this.GetUiNiagara(8).SetUIActive(!1)
+        this.GetUiNiagara(7)
+            .SetAlpha(0), this.GetUiNiagara(7)
+            .SetUIActive(!0), this.GetUiNiagara(8)
+            .SetUIActive(!1)
     }
     Refresh(t, e, s) {
-        var i = (this.Pe = t).GetState();
-        this.GetText(6).SetText(t.Goal.toString()), this.RefreshRewardState(i)
+        var i = (this.Pe = t)
+            .GetState();
+        this.GetText(6)
+            .SetText(t.Goal.toString()), this.RefreshRewardState(i)
     }
     RefreshRewardState(t) {
         var e = this.GetUiNiagara(8),
-            s = (e.SetUIActive(!1), e.Deactivate(), this.GetSprite(2).SetUIActive(1 === t), this.GetSprite(3).SetUIActive(0 === t), this.GetSprite(4).SetUIActive(2 === t), this.GetItem(5).SetUIActive(0 === t), this.ActivityData.GetScoreRewardRelativeProgress(this.Pe.Id));
-        this.GetSprite(0).SetFillAmount(s), this.GetUiNiagara(7).SetAlpha(0 === t ? 1 : 0), 0 === this._7s && 2 === t && (e.SetUIActive(!0), e.ActivateSystem(!0)), this._7s = t
+            s = (e.SetUIActive(!1), e.Deactivate(), this.GetSprite(2)
+                .SetUIActive(1 === t), this.GetSprite(3)
+                .SetUIActive(0 === t), this.GetSprite(4)
+                .SetUIActive(2 === t), this.GetItem(5)
+                .SetUIActive(0 === t), this.ActivityData.GetScoreRewardRelativeProgress(this.Pe.Id));
+        this.GetSprite(0)
+            .SetFillAmount(s), this.GetUiNiagara(7)
+            .SetAlpha(0 === t ? 1 : 0), 0 === this._7s && 2 === t && (e.SetUIActive(!0), e.ActivateSystem(!0)),
+            this._7s = t
     }
     Zkt(t) {
         var e = [];
@@ -65,7 +78,8 @@ class SevenHillsRewardBoxItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
         var i = {
             RewardLists: e,
-            MountItem: this.GetButton(1).RootUIComp,
+            MountItem: this.GetButton(1)
+                .RootUIComp,
             PosBias: new UE.Vector(0, Y_BIAS, 0)
         };
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshRewardPopUp, i)

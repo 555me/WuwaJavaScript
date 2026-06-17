@@ -36,7 +36,9 @@ class ConcomitantWeaponHelper {
     }
     static Gpg(e, o) {
         var r, t = ModelManager_1.ModelManager.CreatureModel?.GetEntity(e);
-        t?.Valid && t.Entity && (r = t.Entity.GetComponent(3)) && (t = this.GetConcomitantWeaponSubMeshNames(t.Entity)) && (this.Opg(r, o, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 28, "同步武器到伴生物完成", ["concomitantServerId", e])
+        t?.Valid && t.Entity && (r = t.Entity.GetComponent(3)) && (t = this.GetConcomitantWeaponSubMeshNames(t
+            .Entity)) && (this.Opg(r, o, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 28,
+            "同步武器到伴生物完成", ["concomitantServerId", e])
     }
     static Opg(e, o, r) {
         var t = e.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass()),
@@ -71,7 +73,8 @@ class ConcomitantWeaponHelper {
                 var r = e.Materials,
                     t = r.Num();
                 a.SetAnimClass(void 0), a.SetSkeletalMesh(e, !1);
-                for (let e = 0; e < t; ++e) a.SetMaterial(e, r.Get(e).MaterialInterface);
+                for (let e = 0; e < t; ++e) a.SetMaterial(e, r.Get(e)
+                    .MaterialInterface);
                 e = i.动画蓝图.ToAssetPathName();
                 e && "" !== e && ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Class, e => {
                     e && a && a.SetAnimClass(e)
@@ -81,7 +84,8 @@ class ConcomitantWeaponHelper {
     }
     static Fpg(e) {
         var o = e.ActorComp?.CreatureData.GetWeaponSkinId() ?? 0;
-        return 0 < o ? ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(o).Models : e.WeaponEquipInfo?.WeaponConfig?.Models ?? []
+        return 0 < o ? ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(o)
+            .Models : e.WeaponEquipInfo?.WeaponConfig?.Models ?? []
     }
 }
 exports.ConcomitantWeaponHelper = ConcomitantWeaponHelper;

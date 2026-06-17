@@ -16,7 +16,11 @@ class WeekCardModel extends ModelBase_1.ModelBase {
     }
     SetWeekCardInfos(e) {
         for (const t of e) this.R60.set(t.ukf, new WeekCardData_1.WeekCardData(t));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周卡] WeekCardModel 数据更新完成", ["当前持有卡片数", this.R60.size], ["WeekCardIds", Array.from(this.R60.keys()).join(",")]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveWeekCardDataEvent)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周卡] WeekCardModel 数据更新完成", ["当前持有卡片数", this
+            .R60.size
+        ], ["WeekCardIds", Array.from(this.R60.keys())
+            .join(",")
+        ]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveWeekCardDataEvent)
     }
     GetById(e) {
         return this.R60.get(e)
@@ -30,7 +34,10 @@ class WeekCardModel extends ModelBase_1.ModelBase {
         return !1
     }
     Classify(e) {
-        return (ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_NewPlayerSupportActivityV2)?.ActivityData?.GetConfiguredWeekCardIds() ?? []).includes(e) ? 1 : 0
+        return (ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks
+                    .Proto_NewPlayerSupportActivityV2)
+                ?.ActivityData?.GetConfiguredWeekCardIds() ?? [])
+            .includes(e) ? 1 : 0
     }
     GetDefaultByKind(e) {
         for (const t of this.R60.values())

@@ -15,31 +15,36 @@ const UE = require("ue"),
     RacingBetsController_1 = require("../RacingBetsController");
 class RacingBetsRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.HTc = void 0, this.$Tc = void 0, this.B7t = void 0, this.H3e = void 0, this.Og = () => {
-            if (this.HTc) {
-                for (const e of this.B7t.GetLayoutItemList()) e.RefreshItem();
-                var i = this.HTc.GetRewardDataList();
-                this.H3e.RefreshByData(i)
+        super(...arguments), this.HTc = void 0, this.$Tc = void 0, this.B7t = void 0, this.H3e = void 0, this
+            .Og = () => {
+                if (this.HTc) {
+                    for (const e of this.B7t.GetLayoutItemList()) e.RefreshItem();
+                    var i = this.HTc.GetRewardDataList();
+                    this.H3e.RefreshByData(i)
+                }
+            }, this.sSt = () => {
+                var i, e = this.GetText(4);
+                this.HTc ? (i = TimeUtil_1.TimeUtil.SetTimeSecond(TimeUtil_1.TimeUtil.GetNextDayTimeStamp()) -
+                    TimeUtil_1.TimeUtil.GetServerTime(), LguiUtil_1.LguiUtil.SetLocalTextNew(e,
+                        "Dango_DailyTask_Countdown", TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(i)
+                        ?.CountDownText ?? ""), e.SetUIActive(!0)) : e.SetUIActive(!1)
+            }, this.WTc = () => {
+                var i = new RacingBetsRewardItem_1.RacingBetsRewardItem;
+                return i.BindClickGetButtonCallBack(this.qOe), i
+            }, this.fqe = () => {
+                var i = new RacingBetsRewardTabItem_1.RacingBetsRewardTabItem;
+                return i.BindClickToggleCallBack(this.onl), i
+            }, this.onl = e => {
+                var i;
+                this.HTc !== e && (this.HTc = e, i = this.$Tc.findIndex(i => i === e), this.B7t.SelectGridProxy(
+                    i), i = e.GetRewardDataList(), this.H3e.RefreshByData(i), this.sSt())
+            }, this.qOe = () => {
+                var i = [];
+                for (const e of this.HTc?.GetRewardDataList() ?? []) e.CanReceiveReward() && i.push(e.Id);
+                RacingBetsController_1.RacingBetsController.RacingBetsRepeatedTaskRewardRequest(i)
+            }, this.Jvt = () => {
+                this.CloseMe()
             }
-        }, this.sSt = () => {
-            var i, e = this.GetText(4);
-            this.HTc ? (i = TimeUtil_1.TimeUtil.SetTimeSecond(TimeUtil_1.TimeUtil.GetNextDayTimeStamp()) - TimeUtil_1.TimeUtil.GetServerTime(), LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Dango_DailyTask_Countdown", TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(i)?.CountDownText ?? ""), e.SetUIActive(!0)) : e.SetUIActive(!1)
-        }, this.WTc = () => {
-            var i = new RacingBetsRewardItem_1.RacingBetsRewardItem;
-            return i.BindClickGetButtonCallBack(this.qOe), i
-        }, this.fqe = () => {
-            var i = new RacingBetsRewardTabItem_1.RacingBetsRewardTabItem;
-            return i.BindClickToggleCallBack(this.onl), i
-        }, this.onl = e => {
-            var i;
-            this.HTc !== e && (this.HTc = e, i = this.$Tc.findIndex(i => i === e), this.B7t.SelectGridProxy(i), i = e.GetRewardDataList(), this.H3e.RefreshByData(i), this.sSt())
-        }, this.qOe = () => {
-            var i = [];
-            for (const e of this.HTc?.GetRewardDataList() ?? []) e.CanReceiveReward() && i.push(e.Id);
-            RacingBetsController_1.RacingBetsController.RacingBetsRepeatedTaskRewardRequest(i)
-        }, this.Jvt = () => {
-            this.CloseMe()
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -56,21 +61,31 @@ class RacingBetsRewardView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsRewardRefresh, this.Og), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this.Og)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsRewardRefresh, this.Og),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this.Og)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsRewardRefresh, this.Og), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this.Og)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsRewardRefresh, this.Og),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this.Og)
     }
     OnTick() {
         this.sSt()
     }
     async OnBeforeStartAsync() {
         var i;
-        this.$Tc = this.OpenParam, void 0 === this.$Tc || this.$Tc.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsRewardView invalid OpenParam") : (this.H3e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.WTc), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.fqe), await this.B7t.RefreshByDataAsync(this.$Tc), this.B7t.SelectGridProxy(0), this.HTc = this.$Tc[0], i = this.HTc.GetRewardDataList(), await this.H3e.RefreshByDataAsync(i))
+        this.$Tc = this.OpenParam, void 0 === this.$Tc || this.$Tc.length <= 0 ? Log_1.Log.CheckError() && Log_1
+            .Log.Error("RacingBets", 58, "RacingBetsRewardView invalid OpenParam") : (this.H3e =
+                new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.WTc), this.B7t =
+                new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.fqe), await this.B7t
+                .RefreshByDataAsync(this.$Tc), this.B7t.SelectGridProxy(0), this.HTc = this.$Tc[0], i = this.HTc
+                .GetRewardDataList(), await this.H3e.RefreshByDataAsync(i))
     }
     OnStart() {
-        var i = TimeUtil_1.TimeUtil.SetTimeSecond(TimeUtil_1.TimeUtil.GetNextDayTimeStamp()) - TimeUtil_1.TimeUtil.GetServerTime();
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Dango_DailyTask_Countdown", TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(i)?.CountDownText ?? "")
+        var i = TimeUtil_1.TimeUtil.SetTimeSecond(TimeUtil_1.TimeUtil.GetNextDayTimeStamp()) - TimeUtil_1
+            .TimeUtil.GetServerTime();
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Dango_DailyTask_Countdown", TimeUtil_1.TimeUtil
+            .GetRemainTimeDataFormat3(i)
+            ?.CountDownText ?? "")
     }
 }
 exports.RacingBetsRewardView = RacingBetsRewardView;

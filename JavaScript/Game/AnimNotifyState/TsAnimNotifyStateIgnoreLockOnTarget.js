@@ -25,7 +25,8 @@ class TsAnimNotifyStateIgnoreLockOnTarget extends UE.KuroAnimNotifyState {
     }
     ForceIgnore(e, r) {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return !!t && (e = ActorUtils_1.ActorUtils.GetEntityByActor(e), !!(t = t?.Entity?.GetComponent(36))) && (t.ForceIgnore(new BaseLockOnComponent_1.LockOnInfo(e, this.IgnoreSocket), r), !0)
+        return !!t && (e = ActorUtils_1.ActorUtils.GetEntityByActor(e), !!(t = t?.Entity?.GetComponent(36))) &&
+            (t.ForceIgnore(new BaseLockOnComponent_1.LockOnInfo(e, this.IgnoreSocket), r), !0)
     }
 }
 exports.default = TsAnimNotifyStateIgnoreLockOnTarget;

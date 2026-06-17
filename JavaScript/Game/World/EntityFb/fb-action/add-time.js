@@ -12,10 +12,12 @@ class AddTime {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsAddTime(t, i) {
-        return (i || new AddTime).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AddTime)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAddTime(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AddTime).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AddTime)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,8 @@ class AddTime {
         return t.endObject()
     }
     static createAddTime(t, i, e, r, s) {
-        return AddTime.startAddTime(t), AddTime.addType(t, i), AddTime.addTime(t, e), AddTime.addVarForTimeType(t, r), AddTime.addVarForTime(t, s), AddTime.endAddTime(t)
+        return AddTime.startAddTime(t), AddTime.addType(t, i), AddTime.addTime(t, e), AddTime.addVarForTimeType(t,
+            r), AddTime.addVarForTime(t, s), AddTime.endAddTime(t)
     }
 }
 exports.AddTime = AddTime;

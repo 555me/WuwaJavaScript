@@ -13,7 +13,8 @@ class PinballBattleLevelStartTips extends PinballBattleTipsBase_1.PinballBattleT
     OnStart() {
         super.OnStart();
         var e = this.OpenParam;
-        this.GetText(0)?.SetText(e.CurWave + "/" + e.MaxWave)
+        this.GetText(0)
+            ?.SetText(e.CurWave + "/" + e.MaxWave)
     }
 }
 exports.PinballBattleLevelStartTips = PinballBattleLevelStartTips;

@@ -14,7 +14,8 @@ class FbPreloadFlows {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get FlowData() {
-        return this.tc1 || (this.tc1 = !0, this.ic1 = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.flowData())), this.ic1
+        return this.tc1 || (this.tc1 = !0, this.ic1 = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal
+        .flowData())), this.ic1
     }
 }
 exports.FbPreloadFlows = FbPreloadFlows;

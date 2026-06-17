@@ -21,7 +21,9 @@ class MotorcycleTabItem extends CommonTabItem_1.CommonTabItem {
         e && this.SetSpriteByPath(e, this.GetSprite(4), !0)
     }
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabCamera_1.UiTabCamera).SetTabData(e.GetViewName()), e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e), this.OnRegisterViewCallback?.(e)
+        e.AddUiTabViewBehavior(UiTabCamera_1.UiTabCamera)
+            .SetTabData(e.GetViewName()), e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e), this.OnRegisterViewCallback?.(e)
     }
     BindPreviewRedDot(e) {
         this.UnBindPreviewRedDot();
@@ -29,10 +31,12 @@ class MotorcycleTabItem extends CommonTabItem_1.CommonTabItem {
         this.AEg = e, RedDotController_1.RedDotController.BindRedDot(e, o)
     }
     UnBindPreviewRedDot() {
-        this.AEg && (RedDotController_1.RedDotController.UnBindGivenUi(this.AEg, this.GetSprite(4)), this.AEg = void 0)
+        this.AEg && (RedDotController_1.RedDotController.UnBindGivenUi(this.AEg, this.GetSprite(4)), this.AEg =
+            void 0)
     }
     SetSubRedDotVisible(e) {
-        this.GetSprite(4).SetUIActive(e)
+        this.GetSprite(4)
+            .SetUIActive(e)
     }
 }
 class MotorcycleEditTabItem extends(exports.MotorcycleTabItem = MotorcycleTabItem) {

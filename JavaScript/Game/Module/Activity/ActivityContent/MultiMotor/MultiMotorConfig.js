@@ -4,8 +4,10 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MultiMotorConfig = void 0;
 const CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
     MotorOnlineBuffById_1 = require("../../../../../Core/Define/ConfigQuery/MotorOnlineBuffById"),
-    MotorOnlineRoleSkinByRoleSkinId_1 = require("../../../../../Core/Define/ConfigQuery/MotorOnlineRoleSkinByRoleSkinId"),
-    OnlineMotorBroadcastByBroadcastGroup_1 = require("../../../../../Core/Define/ConfigQuery/OnlineMotorBroadcastByBroadcastGroup"),
+    MotorOnlineRoleSkinByRoleSkinId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/MotorOnlineRoleSkinByRoleSkinId"),
+    OnlineMotorBroadcastByBroadcastGroup_1 = require(
+        "../../../../../Core/Define/ConfigQuery/OnlineMotorBroadcastByBroadcastGroup"),
     OnlineMotorBroadcastById_1 = require("../../../../../Core/Define/ConfigQuery/OnlineMotorBroadcastById"),
     OnlineMotorGlobalTaskById_1 = require("../../../../../Core/Define/ConfigQuery/OnlineMotorGlobalTaskById"),
     OnlineMotorLevelAll_1 = require("../../../../../Core/Define/ConfigQuery/OnlineMotorLevelAll"),
@@ -34,7 +36,8 @@ class MultiMotorConfig extends ConfigBase_1.ConfigBase {
         return OnlineMotorBroadcastById_1.configOnlineMotorBroadcastById.GetConfig(e)
     }
     GetMotorBroadcastByGroup(e) {
-        return OnlineMotorBroadcastByBroadcastGroup_1.configOnlineMotorBroadcastByBroadcastGroup.GetConfigList(e)
+        return OnlineMotorBroadcastByBroadcastGroup_1.configOnlineMotorBroadcastByBroadcastGroup.GetConfigList(
+            e)
     }
     GetMotorBuffById(e) {
         return MotorOnlineBuffById_1.configMotorOnlineBuffById.GetConfig(e)
@@ -43,7 +46,8 @@ class MultiMotorConfig extends ConfigBase_1.ConfigBase {
         return MotorOnlineRoleSkinByRoleSkinId_1.configMotorOnlineRoleSkinByRoleSkinId.GetConfig(e)
     }
     GetHostExitProtectTime() {
-        return CommonParamById_1.configCommonParamById.GetIntConfig("MultiMotorHostExitProtectTime") ?? DEFAULT_EXIT_HANDLE_TIME
+        return CommonParamById_1.configCommonParamById.GetIntConfig("MultiMotorHostExitProtectTime") ??
+            DEFAULT_EXIT_HANDLE_TIME
     }
 }
 exports.MultiMotorConfig = MultiMotorConfig;

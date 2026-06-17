@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbBubbleIndex = void 0;
 class FbBubbleIndex {
     constructor(t) {
-        this.FbDataInternal = t, this.V_h = !1, this.j_h = void 0, this.H_h = !1, this.W_h = 0, this.Q_h = !1, this.K_h = 0
+        this.FbDataInternal = t, this.V_h = !1, this.j_h = void 0, this.H_h = !1, this.W_h = 0, this.Q_h = !1, this
+            .K_h = 0
     }
     static Create(t) {
         if (t) return new FbBubbleIndex(t)

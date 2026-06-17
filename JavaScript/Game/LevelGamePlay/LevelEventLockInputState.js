@@ -17,7 +17,10 @@ class LevelEventLockInputState {
         return !this.GmViewOpening && this.CLe
     }
     static get IsInputTagHasUiInputRoot() {
-        return !!LevelEventLockInputState.InputTagNames && LevelEventLockInputState.InputTagNames.includes(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag)
+        return !!LevelEventLockInputState.InputTagNames && LevelEventLockInputState.InputTagNames.includes(
+            InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag)
     }
-}(exports.LevelEventLockInputState = LevelEventLockInputState).CLe = !1, LevelEventLockInputState.GmViewOpening = !1, LevelEventLockInputState.InputTagNames = [], LevelEventLockInputState.InputLimitView = [], LevelEventLockInputState.InputLimitEsc = !1;
+}(exports.LevelEventLockInputState = LevelEventLockInputState)
+.CLe = !1, LevelEventLockInputState.GmViewOpening = !1, LevelEventLockInputState.InputTagNames = [],
+    LevelEventLockInputState.InputLimitView = [], LevelEventLockInputState.InputLimitEsc = !1;
 //# sourceMappingURL=LevelEventLockInputState.js.map

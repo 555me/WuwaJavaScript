@@ -14,7 +14,8 @@ class FrequencyMonitor {
     }
     Execute() {
         if (Info_1.Info.IsBuildDevelopmentOrDebug) {
-            for (this.Mgr.Push(Time_1.Time.NowSeconds); !this.Mgr.Empty && Time_1.Time.NowSeconds - this.Mgr.Front > this.Ql;) this.Mgr.Pop();
+            for (this.Mgr.Push(Time_1.Time.NowSeconds); !this.Mgr.Empty && Time_1.Time.NowSeconds - this.Mgr.Front >
+                this.Ql;) this.Mgr.Pop();
             if (this.Mgr.Size > this.t6) {
                 let e = [
                     ["msg", this.vgr],
@@ -23,7 +24,8 @@ class FrequencyMonitor {
                     ["当前次数", this.Mgr.Size],
                     ["联机", ModelManager_1.ModelManager.GameModeModel.IsMulti]
                 ];
-                this.OPt && (e = e.concat(this.OPt)), Log_1.Log.CheckWarn() && Log_1.Log.Warn("FrequencyMonitor", 14, "业务逻辑执行频率过高", ...e);
+                this.OPt && (e = e.concat(this.OPt)), Log_1.Log.CheckWarn() && Log_1.Log.Warn("FrequencyMonitor",
+                    14, "业务逻辑执行频率过高", ...e);
                 var o, r, t = {};
                 for ([o, r] of e) t[o] = r;
                 var i = JSON.stringify(t);

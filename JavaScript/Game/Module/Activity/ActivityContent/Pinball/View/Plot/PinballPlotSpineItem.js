@@ -18,22 +18,27 @@ class PinballPlotSpineItem extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         this.pTC = this.OpenParam;
         var t, s = PlotAvgUtils_1.PlotAvgUtils.GetAvgTalkerConfigByTalkerId(this.pTC);
-        s && (t = s.SpineAtlas, s = s.SpineSkeletonData, await this.SetSpineAssetByPath(t, s, this.GetSpine(0)), this.RefreshArrowStatus())
+        s && (t = s.SpineAtlas, s = s.SpineSkeletonData, await this.SetSpineAssetByPath(t, s, this.GetSpine(0)),
+            this.RefreshArrowStatus())
     }
     PlayAnimation(t, s) {
-        this.GetSpine(0).SetAnimation(0, t, s)
+        this.GetSpine(0)
+            .SetAnimation(0, t, s)
     }
     SetAnchorOffsetX(t) {
-        this.GetOriginalItem().SetAnchorOffsetX(t)
+        this.GetOriginalItem()
+            .SetAnchorOffsetX(t)
     }
     SetAnchorOffsetY(t) {
-        this.GetOriginalItem().SetAnchorOffsetY(t)
+        this.GetOriginalItem()
+            .SetAnchorOffsetY(t)
     }
     UpdateSpeakStatus(t) {
         this.Kmc !== t && (this.Kmc = t, this.RefreshArrowStatus())
     }
     RefreshArrowStatus() {
-        this.GetItem(1).SetUIActive(this.Kmc)
+        this.GetItem(1)
+            .SetUIActive(this.Kmc)
     }
     async OnEnterAsync() {
         return Promise.resolve()
@@ -42,7 +47,8 @@ class PinballPlotSpineItem extends UiPanelBase_1.UiPanelBase {
         this.SetAnchorOffsetX(t)
     }
     GetPosition() {
-        return this.GetOriginalItem().GetAnchorOffsetX()
+        return this.GetOriginalItem()
+            .GetAnchorOffsetX()
     }
     async OnExitAsync() {
         return Promise.resolve()

@@ -21,7 +21,9 @@ class Queue {
     }
     Pop() {
         var t, i, s;
-        if (this.n6) return t = this.r7[this.t7], this.r7[this.t7] = void 0, this.t7 = (this.t7 + 1) % this.r7.length, this.n6--, (i = this.r7.length) > MINIMUM_GROW && i > this.o7 && (s = Math.floor(i / 2), this.n6 === s) && (s = Math.floor(i * THREE_QUARTER)) > this.o7 && this.n7(s), t;
+        if (this.n6) return t = this.r7[this.t7], this.r7[this.t7] = void 0, this.t7 = (this.t7 + 1) % this.r7
+            .length, this.n6--, (i = this.r7.length) > MINIMUM_GROW && i > this.o7 && (s = Math.floor(i / 2),
+                this.n6 === s) && (s = Math.floor(i * THREE_QUARTER)) > this.o7 && this.n7(s), t;
         Log_1.Log.CheckError() && Log_1.Log.Error("Container", 3, "队列为空")
     }
     get Front() {
@@ -52,7 +54,8 @@ class Queue {
                     } else if (this.t7 >= this.i7) {
                         var e = i - this.t7,
                             r = t - e;
-                        for (let t = 0; t < e; ++t) this.r7[r + t] = this.r7[this.t7 + t], this.r7[this.t7 + t] = void 0;
+                        for (let t = 0; t < e; ++t) this.r7[r + t] = this.r7[this.t7 + t], this.r7[this.t7 + t] =
+                            void 0;
                         this.r7.length = t, this.t7 = r
                     }
                 }

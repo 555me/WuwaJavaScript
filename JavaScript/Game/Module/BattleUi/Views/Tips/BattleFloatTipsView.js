@@ -16,7 +16,10 @@ class BattleFloatTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.cCt = void 0, this.mCt = 0, this.j3 = void 0, this.OnTimerUpdate = () => {
             var e;
-            !this.cCt || this.cCt.EndTime <= Time_1.Time.WorldTimeSeconds ? this.dCt() : 1 === this.cCt.Type && (e = Math.max(Math.ceil(this.cCt.CountdownEndTime - Time_1.Time.WorldTimeSeconds), 0)) !== this.mCt && (this.mCt = e, LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), COUNTDOWN_TEXT_KEY, this.mCt))
+            !this.cCt || this.cCt.EndTime <= Time_1.Time.WorldTimeSeconds ? this.dCt() : 1 === this.cCt
+                .Type && (e = Math.max(Math.ceil(this.cCt.CountdownEndTime - Time_1.Time.WorldTimeSeconds),
+                    0)) !== this.mCt && (this.mCt = e, LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1),
+                    COUNTDOWN_TEXT_KEY, this.mCt))
         }, this.CCt = () => {
             var e = ModelManager_1.ModelManager.BattleUiModel.FloatTipsData;
             this.cCt = e.CurTip, this.gCt()
@@ -30,7 +33,8 @@ class BattleFloatTipsView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        void 0 === this.j3 && (this.j3 = TimerSystem_1.GameplayTimerSystem.Forever(this.OnTimerUpdate, TIMER_INTERVAL));
+        void 0 === this.j3 && (this.j3 = TimerSystem_1.GameplayTimerSystem.Forever(this.OnTimerUpdate,
+            TIMER_INTERVAL));
         var e = ModelManager_1.ModelManager.BattleUiModel.FloatTipsData;
         let t = e.CurTip;
         (t = e.CheckIsExpired(t) ? e.GetNextFloatTip() : t) && (this.cCt = t, this.gCt())
@@ -51,10 +55,15 @@ class BattleFloatTipsView extends UiViewBase_1.UiViewBase {
     gCt() {
         switch (this.cCt.Type) {
             case 0:
-                LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), this.cCt.TextKey), this.GetText(1).SetText(""), this.GetItem(2).SetUIActive(!1);
+                LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), this.cCt.TextKey), this.GetText(1)
+                    .SetText(""), this.GetItem(2)
+                    .SetUIActive(!1);
                 break;
             case 1:
-                this.mCt = Math.max(Math.ceil(this.cCt.CountdownEndTime - Time_1.Time.WorldTimeSeconds), 0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), this.cCt.TextKey), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), COUNTDOWN_TEXT_KEY, this.mCt), this.GetItem(2).SetUIActive(!0)
+                this.mCt = Math.max(Math.ceil(this.cCt.CountdownEndTime - Time_1.Time.WorldTimeSeconds), 0),
+                    LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), this.cCt.TextKey), LguiUtil_1.LguiUtil
+                    .SetLocalText(this.GetText(1), COUNTDOWN_TEXT_KEY, this.mCt), this.GetItem(2)
+                    .SetUIActive(!0)
         }
     }
 }

@@ -20,9 +20,12 @@ const UE = require("ue"),
     BattleCardSpineItem_1 = require("./BattleCardSpineItem");
 class NewBattleCardComponent extends CardComponentBase_1.CardComponentBase {
     constructor() {
-        super(...arguments), this.CardClickCallback = void 0, this.aho = void 0, this.Sequence = void 0, this.RootUiSequencePlayer = void 0, this.Data = void 0, this.LoopEffectItem = void 0, this.EffectItem = void 0, this.SpineItem = void 0, this.TweenLogic = void 0, this.HitLocationCurveX = void 0, this.HitLocationCurveY = void 0, this.Ui1 = t => {
-            this.CardClickCallback(t)
-        }
+        super(...arguments), this.CardClickCallback = void 0, this.aho = void 0, this.Sequence = void 0, this
+            .RootUiSequencePlayer = void 0, this.Data = void 0, this.LoopEffectItem = void 0, this.EffectItem =
+            void 0, this.SpineItem = void 0, this.TweenLogic = void 0, this.HitLocationCurveX = void 0, this
+            .HitLocationCurveY = void 0, this.Ui1 = t => {
+                this.CardClickCallback(t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -55,13 +58,19 @@ class NewBattleCardComponent extends CardComponentBase_1.CardComponentBase {
         ]
     }
     async InitElement() {
-        this.aho = new CardElementItem_1.CardElementItem, await this.aho.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())
+        this.aho = new CardElementItem_1.CardElementItem, await this.aho.CreateThenShowByActorAsync(this
+            .GetItem(9)
+            .GetOwner())
     }
     async Vxu() {
-        this.LoopEffectItem = new BattleCardLoopEffectItem_1.BattleCardLoopEffectItem, this.LoopEffectItem.SetCardConfigId(this.Data.ConfigId), await this.LoopEffectItem.CreateThenShowByResourceIdAsync("UiItem_SoundRemnantItemLoopEffect", this.GetItem(17))
+        this.LoopEffectItem = new BattleCardLoopEffectItem_1.BattleCardLoopEffectItem, this.LoopEffectItem
+            .SetCardConfigId(this.Data.ConfigId), await this.LoopEffectItem.CreateThenShowByResourceIdAsync(
+                "UiItem_SoundRemnantItemLoopEffect", this.GetItem(17))
     }
     async jxu() {
-        this.EffectItem = new BattleCardEffectItem_1.BattleCardEffectItem, this.EffectItem.SetCardConfigId(this.Data.ConfigId), await this.EffectItem.CreateByResourceIdAsync("UiItem_SoundRemnantItemEffect", this.GetItem(13))
+        this.EffectItem = new BattleCardEffectItem_1.BattleCardEffectItem, this.EffectItem.SetCardConfigId(this
+            .Data.ConfigId), await this.EffectItem.CreateByResourceIdAsync("UiItem_SoundRemnantItemEffect",
+            this.GetItem(13))
     }
     async OJm() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("Curve_CardHitX"),
@@ -77,7 +86,9 @@ class NewBattleCardComponent extends CardComponentBase_1.CardComponentBase {
         this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(2)), await this.InitElement()
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(2)), this.GetItem(22)?.SetUIActive(!1), this.TweenLogic = new PhantomArenaCardTweenLogic_1.PhantomArenaCardTweenLogic, this.TweenLogic.Init(this.GetItem(23))
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(2)), this.GetItem(22)
+            ?.SetUIActive(!1), this.TweenLogic = new PhantomArenaCardTweenLogic_1.PhantomArenaCardTweenLogic,
+            this.TweenLogic.Init(this.GetItem(23))
     }
     OnBeforeDestroy() {
         this.Sequence.Clear(), this.TweenLogic.Destroy()
@@ -85,7 +96,9 @@ class NewBattleCardComponent extends CardComponentBase_1.CardComponentBase {
     Phu(t, e, i) {
         var s = this.Data.GetFightValueByAttr(t),
             t = this.Data.ValueChangeTypeByBuff(t);
-        0 === t ? e.SetText(s.toString()) : (i && this.RootUiSequencePlayer.PlaySequence(i), 1 === t ? LguiUtil_1.LguiUtil.SetLocalTextNew(e, "PhantomBattle_1101", s) : LguiUtil_1.LguiUtil.SetLocalTextNew(e, "PhantomBattle_1102", s))
+        0 === t ? e.SetText(s.toString()) : (i && this.RootUiSequencePlayer.PlaySequence(i), 1 === t ?
+            LguiUtil_1.LguiUtil.SetLocalTextNew(e, "PhantomBattle_1101", s) : LguiUtil_1.LguiUtil
+            .SetLocalTextNew(e, "PhantomBattle_1102", s))
     }
     mU1() {
         var t = this.GetText(1);
@@ -101,51 +114,75 @@ class NewBattleCardComponent extends CardComponentBase_1.CardComponentBase {
     }
     Hxt() {
         var t;
-        this.Data.IsInFight && this.Data.HasClickActiveSkill || 0 === (t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.Data.ConfigId).Element) ? this.GetItem(8)?.SetUIActive(!1) : (this.GetItem(8)?.SetUIActive(!0), this.aho.Refresh(t))
+        this.Data.IsInFight && this.Data.HasClickActiveSkill || 0 === (t = ConfigManager_1.ConfigManager
+                .PhantomArenaConfig.GetPhantomBattleCardConfig(this.Data.ConfigId)
+                .Element) ? this.GetItem(8)
+            ?.SetUIActive(!1) : (this.GetItem(8)
+                ?.SetUIActive(!0), this.aho.Refresh(t))
     }
     sbi() {
-        this.GetItem(15)?.SetUIActive(!this.Data.IsFourCost), this.GetItem(16)?.SetUIActive(this.Data.IsFourCost)
+        this.GetItem(15)
+            ?.SetUIActive(!this.Data.IsFourCost), this.GetItem(16)
+            ?.SetUIActive(this.Data.IsFourCost)
     }
     sqi() {
         var t = this.Data.IsField;
-        this.GetItem(10)?.SetUIActive(!t), t || this.adu()
+        this.GetItem(10)
+            ?.SetUIActive(!t), t || this.adu()
     }
     adu() {
-        this.GetItem(5)?.SetUIActive(this.Data.UseCost >= PhantomArenaDefine_1.COST_ONE), this.GetItem(6)?.SetUIActive(this.Data.UseCost >= PhantomArenaDefine_1.COST_THREE), this.GetItem(7)?.SetUIActive(this.Data.UseCost >= PhantomArenaDefine_1.COST_THREE)
+        this.GetItem(5)
+            ?.SetUIActive(this.Data.UseCost >= PhantomArenaDefine_1.COST_ONE), this.GetItem(6)
+            ?.SetUIActive(this.Data.UseCost >= PhantomArenaDefine_1.COST_THREE), this.GetItem(7)
+            ?.SetUIActive(this.Data.UseCost >= PhantomArenaDefine_1.COST_THREE)
     }
     hPu() {
         var t = this.Data.IsNormal;
-        this.GetItem(18)?.SetUIActive(t), t && (this.mU1(), this.fU1(), this.RGt())
+        this.GetItem(18)
+            ?.SetUIActive(t), t && (this.mU1(), this.fU1(), this.RGt())
     }
     Mqm() {
         var t = this.Data.IsField;
-        this.GetItem(19)?.SetUIActive(t)
+        this.GetItem(19)
+            ?.SetUIActive(t)
     }
     Eqm() {
         var t = this.Data.IsTool;
-        this.GetItem(20)?.SetUIActive(t), t && this.GetText(21)?.SetText(this.Data.Durable.toString())
+        this.GetItem(20)
+            ?.SetUIActive(t), t && this.GetText(21)
+            ?.SetText(this.Data.Durable.toString())
     }
     async u_u() {
         var t, e = this.GetTexture(11);
-        this.SpineItem ? (e.SetUIActive(!1), await this.SpineItem.RefreshSpineById(this.Data.ConfigId)) : (e.SetUIActive(!0), t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.Data.ConfigId), await this.SetTextureAsync(t.CardFaceTexture, e))
+        this.SpineItem ? (e.SetUIActive(!1), await this.SpineItem.RefreshSpineById(this.Data.ConfigId)) : (e
+            .SetUIActive(!0), t = ConfigManager_1.ConfigManager.PhantomArenaConfig
+            .GetPhantomBattleCardConfig(this.Data.ConfigId), await this.SetTextureAsync(t.CardFaceTexture,
+                e))
     }
     hdu() {
         var t = this.Data.EvolveNum;
-        this.GetItem(22)?.SetUIActive(0 !== t)
+        this.GetItem(22)
+            ?.SetUIActive(0 !== t)
     }
     SetCardData(t) {
         this.Data = t
     }
     async InitEffect() {
-        this.Data.IsFourCost && await Promise.all([this.Vxu(), this.jxu()]), await Promise.all([this.OJm(), this.GJm()])
+        this.Data.IsFourCost && await Promise.all([this.Vxu(), this.jxu()]), await Promise.all([this.OJm(), this
+            .GJm()
+        ])
     }
     async InitSpine() {
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.Data.ConfigId);
-        StringUtils_1.StringUtils.IsBlank(t.SpineAtlas) || StringUtils_1.StringUtils.IsBlank(t.SpineSkeleton) || (this.SpineItem = new BattleCardSpineItem_1.BattleCardSpineItem, this.SpineItem.SetCardConfigId(this.Data.ConfigId), await this.SpineItem.CreateThenShowByResourceIdAsync("UiItem_SoundRemnantItemSpine", this.GetItem(17)))
+        StringUtils_1.StringUtils.IsBlank(t.SpineAtlas) || StringUtils_1.StringUtils.IsBlank(t.SpineSkeleton) ||
+            (this.SpineItem = new BattleCardSpineItem_1.BattleCardSpineItem, this.SpineItem.SetCardConfigId(this
+                .Data.ConfigId), await this.SpineItem.CreateThenShowByResourceIdAsync(
+                "UiItem_SoundRemnantItemSpine", this.GetItem(17)))
     }
     SetDebugText() {
         var t, e = this.GetText(12);
-        GlobalData_1.GlobalData.IsPlayInEditor ? (t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardConfig(this.Data.ConfigId), e.SetUIActive(!0), e.SetText(`卡牌ID:  ${this.Data.CardId}
+        GlobalData_1.GlobalData.IsPlayInEditor ? (t = ConfigManager_1.ConfigManager.PhantomArenaConfig
+            .GetPhantomBattleCardConfig(this.Data.ConfigId), e.SetUIActive(!0), e.SetText(`卡牌ID:  ${this.Data.CardId}
 配置ID:  ${this.Data.ConfigId}
 进化次数:  ${this.Data.EvolveNum}
 被动技能Id:  ${t.PassiveSkillId}
@@ -161,7 +198,9 @@ class NewBattleCardComponent extends CardComponentBase_1.CardComponentBase {
         this.RefreshAsync(t)
     }
     async RefreshAsync(t) {
-        this.Data = t, this.Hxt(), this.sbi(), this.SetDebugText(), this.sqi(), this.hPu(), this.Mqm(), this.Eqm(), this.hdu(), await Promise.all([this.u_u(), this.LoopEffectItem?.RefreshEffectById(t.ConfigId), this.EffectItem?.RefreshEffectById(t.ConfigId)])
+        this.Data = t, this.Hxt(), this.sbi(), this.SetDebugText(), this.sqi(), this.hPu(), this.Mqm(), this
+            .Eqm(), this.hdu(), await Promise.all([this.u_u(), this.LoopEffectItem?.RefreshEffectById(t
+                .ConfigId), this.EffectItem?.RefreshEffectById(t.ConfigId)])
     }
     GetCardToggle() {
         return this.GetExtendToggle(0)
@@ -170,7 +209,8 @@ class NewBattleCardComponent extends CardComponentBase_1.CardComponentBase {
         return this.GetItem(14)
     }
     PlaySequence(t) {
-        this.Sequence.IsSequenceInPlaying(t) || (this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequencePurely(t))
+        this.Sequence.IsSequenceInPlaying(t) || (this.Sequence.StopPrevSequence(!1, !0), this.Sequence
+            .PlaySequencePurely(t))
     }
     PlayEffect() {
         this.EffectItem?.PlayStartEffect()
@@ -179,10 +219,12 @@ class NewBattleCardComponent extends CardComponentBase_1.CardComponentBase {
         const e = new CustomPromise_1.CustomPromise;
         var i = {
             StartCallback: () => {
-                this.GetItem(23)?.SetUIActive(!0)
+                this.GetItem(23)
+                    ?.SetUIActive(!0)
             },
             CompleteCallback: () => {
-                this.GetItem(23)?.SetUIActive(!1), e.SetResult()
+                this.GetItem(23)
+                    ?.SetUIActive(!1), e.SetResult()
             },
             LocationCurveX: this.HitLocationCurveX,
             LocationCurveY: this.HitLocationCurveY

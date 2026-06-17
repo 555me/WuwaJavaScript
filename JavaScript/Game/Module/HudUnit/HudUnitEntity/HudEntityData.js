@@ -24,10 +24,12 @@ class HudEntityData {
     }
     GetComponent(t) {
         t = this.mPt.get(t);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("HudUnit", 17, "获取Hud实体数据时，找不到实体对应组件，请在初始化时调用SetComponent记录对应组件"), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("HudUnit", 17,
+            "获取Hud实体数据时，找不到实体对应组件，请在初始化时调用SetComponent记录对应组件"), t
     }
     IsValid() {
-        return !!ObjectSystem_1.ObjectSystem.IsValid(this.Jh) && !!ControllerHolder_1.ControllerHolder.CharacterController.GetCharacter(this.Jh)
+        return !!ObjectSystem_1.ObjectSystem.IsValid(this.Jh) && !!ControllerHolder_1.ControllerHolder
+            .CharacterController.GetCharacter(this.Jh)
     }
     GetId() {
         return this.Jh.Id
@@ -43,16 +45,20 @@ class HudEntityData {
         }
     }
     ContainsTagById(t) {
-        return this.GetComponent(221).HasTag(t)
+        return this.GetComponent(221)
+            .HasTag(t)
     }
     GetLocationProxy() {
-        return this.GetComponent(1).ActorLocationProxy
+        return this.GetComponent(1)
+            .ActorLocationProxy
     }
     GetLocation() {
-        return this.GetComponent(1).ActorLocation
+        return this.GetComponent(1)
+            .ActorLocation
     }
     GetMonsterMatchType() {
-        return this.GetComponent(0).GetMonsterMatchType()
+        return this.GetComponent(0)
+            .GetMonsterMatchType()
     }
     GetMonsterMatchTypeNumber() {
         var t = this.GetMonsterMatchType();

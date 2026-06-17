@@ -21,7 +21,8 @@ class ReputationTips extends UiViewBase_1.UiViewBase {
         this.x5e = this.OpenParam
     }
     OnStart() {
-        this.bsi = new ReputationTipsItem(this.GetItem(0)), this.GetItem(1).SetUIActive(!1)
+        this.bsi = new ReputationTipsItem(this.GetItem(0)), this.GetItem(1)
+            .SetUIActive(!1)
     }
     OnAfterShow() {
         this.bsi.UpdateItem(this.x5e[0].Item1, this.x5e[0].Item2)
@@ -44,7 +45,8 @@ class ReputationTipsItem extends UiPanelBase_1.UiPanelBase {
     UpdateItem(e, t) {
         var e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e),
             i = e / t;
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "ReputationValue", e, t), this.GetSprite(1).SetFillAmount(i)
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "ReputationValue", e, t), this.GetSprite(1)
+            .SetFillAmount(i)
     }
 }
 //# sourceMappingURL=ReputationTips.js.map

@@ -5,9 +5,10 @@ Object.defineProperty(exports, "__esModule", {
 const UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class ChatContentBase extends UiPanelBase_1.UiPanelBase {
     constructor(e, s, t, a) {
-        super(), this.ChatContentData = t, this.aSt = a, this.CreateThenShowByResourceIdAsync(e, s, !0).then(() => {
-            this.aSt && this.aSt(this)
-        }, () => {})
+        super(), this.ChatContentData = t, this.aSt = a, this.CreateThenShowByResourceIdAsync(e, s, !0)
+            .then(() => {
+                this.aSt && this.aSt(this)
+            }, () => {})
     }
 }
 exports.ChatContentBase = ChatContentBase;

@@ -15,8 +15,10 @@ class GolemHackingResultPop extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var s = this.OpenParam,
-            s = (this.CloseCallback = s.CloseCallback, this.IsSuccess = s.IsSuccess, this.IsSuccess ? "Success" : "Fail");
-        this.UiViewSequence.StartSequenceName = s, this.GetText(0)?.ShowTextNew(this.IsSuccess ? "IntrusionProtocol_SucceedTips" : "IntrusionProtocol_FailTips")
+            s = (this.CloseCallback = s.CloseCallback, this.IsSuccess = s.IsSuccess, this.IsSuccess ?
+                "Success" : "Fail");
+        this.UiViewSequence.StartSequenceName = s, this.GetText(0)
+            ?.ShowTextNew(this.IsSuccess ? "IntrusionProtocol_SucceedTips" : "IntrusionProtocol_FailTips")
     }
     OnFinishShow() {
         this.CloseMe(() => {

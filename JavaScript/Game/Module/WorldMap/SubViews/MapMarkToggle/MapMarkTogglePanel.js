@@ -13,12 +13,14 @@ const UE = require("ue"),
 class MapMarkTogglePanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
     constructor() {
         super(...arguments), this.zJa = void 0, this.bNl = void 0, this.m_d = void 0, this.qNl = () => {
-            return ModelManager_1.ModelManager.WorldMapModel.CustomMarksIsShow ? 1 : 0
-        }, this.GNl = e => ModelManager_1.ModelManager.WorldMapModel.SetCustomMarksShow(1 === e), this.kNl = () => {
-            return ModelManager_1.ModelManager.WorldMapModel.CompletedPlayPointMarkIsShow ? 1 : 0
-        }, this.ONl = e => ModelManager_1.ModelManager.WorldMapModel.SetCompletedPlayPointMarkShow(1 === e), this.f_d = e => {
-            ModelManager_1.ModelManager.WorldMapModel?.SetJoystickClickMultiplier(e)
-        }
+                return ModelManager_1.ModelManager.WorldMapModel.CustomMarksIsShow ? 1 : 0
+            }, this.GNl = e => ModelManager_1.ModelManager.WorldMapModel.SetCustomMarksShow(1 === e), this.kNl =
+            () => {
+                return ModelManager_1.ModelManager.WorldMapModel.CompletedPlayPointMarkIsShow ? 1 : 0
+            }, this.ONl = e => ModelManager_1.ModelManager.WorldMapModel.SetCompletedPlayPointMarkShow(1 === e),
+            this.f_d = e => {
+                ModelManager_1.ModelManager.WorldMapModel?.SetJoystickClickMultiplier(e)
+            }
     }
     GetResourceId() {
         return "UiView_MapPopupAssistant"
@@ -33,7 +35,10 @@ class MapMarkTogglePanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
         ]
     }
     OnStart() {
-        this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.Close), this.bNl = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => new MapMarkToggleItem_1.MapMarkToggleItem), this.m_d = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), () => new MapMarkProgressItem_1.MapMarkProgressItem)
+        this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this
+            .Close), this.bNl = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () =>
+            new MapMarkToggleItem_1.MapMarkToggleItem), this.m_d = new GenericLayout_1.GenericLayout(this
+            .GetVerticalLayout(3), () => new MapMarkProgressItem_1.MapMarkProgressItem)
     }
     async OnBeforeShowWorldMapSecondaryUiAsync(e, a) {
         e = e ?? this.NNl(), a = a ?? this.g_d();
@@ -63,7 +68,8 @@ class MapMarkTogglePanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
         return [{
             NameId: "GamePadMark_Text",
             Progress: ModelManager_1.ModelManager.WorldMapModel.JoystickClickMultiplier,
-            ProgressMax: CommonParamById_1.configCommonParamById.GetFloatConfig("MapJoystickClickMaxMultiplier"),
+            ProgressMax: CommonParamById_1.configCommonParamById.GetFloatConfig(
+                "MapJoystickClickMaxMultiplier"),
             ProgressMin: 0,
             SetProgressCallback: this.f_d
         }]

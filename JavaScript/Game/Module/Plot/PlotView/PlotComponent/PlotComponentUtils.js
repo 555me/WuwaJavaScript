@@ -9,14 +9,19 @@ const CommonDefine_1 = require("../../../../../Core/Define/CommonDefine"),
 class PlotComponentUtils {
     static GetTalkWaitTime(e) {
         let t = e.WaitTime;
-        return (t = void 0 === t ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.JumpWaitTime : t) < ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime && (t = ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime), t = TimeUtil_1.TimeUtil.SetTimeMillisecond(t)
+        return (t = void 0 === t ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.JumpWaitTime : t) <
+            ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime && (t = ModelManager_1.ModelManager
+                .PlotModel.PlotTemplate.MinWaitingTime), t = TimeUtil_1.TimeUtil.SetTimeMillisecond(t)
     }
     static GetContentTextNeedRefresh(e) {
         return "LevelD" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel
     }
     static GetTextWriterAnimSpeed(e) {
         let t = 1;
-        return t = e ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedInteraction : "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedLevelC : ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedLevelD
+        return t = e ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedInteraction :
+            "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ModelManager_1.ModelManager
+            .PlotModel.PlotGlobalConfig.TextAnimSpeedLevelC : ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig
+            .TextAnimSpeedLevelD
     }
     static GetTextScrollDelayCharNum() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("PlotAutoScrollDelayCharNum")
@@ -27,7 +32,11 @@ class PlotComponentUtils {
     }
     static GetAutoPlayEndWaitTime(e) {
         let t = 1;
-        return e ? t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeInteraction : "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && (t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeLevelC), t < ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime && (t = ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime), t *= CommonDefine_1.MILLIONSECOND_PER_SECOND
+        return e ? t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeInteraction : "LevelC" ===
+            ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && (t = ModelManager_1.ModelManager.PlotModel
+                .PlotGlobalConfig.EndWaitTimeLevelC), t < ModelManager_1.ModelManager.PlotModel.PlotTemplate
+            .MinWaitingTime && (t = ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime), t *=
+            CommonDefine_1.MILLIONSECOND_PER_SECOND
     }
 }
 exports.PlotComponentUtils = PlotComponentUtils;

@@ -11,9 +11,11 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager");
 class MotorcycleTreeTypeTabItem extends CommonTabItemBase_1.CommonTabItemBase {
     constructor() {
-        super(...arguments), this.l4e = void 0, this._8g = void 0, this.fmf = 0, this.u8g = 0, this.Hea = void 0, this.kqe = e => {
-            1 === e && (this.SelectedCallBack?.(this.GridIndex), this.GetItem(6).SetUIActive(!1))
-        }
+        super(...arguments), this.l4e = void 0, this._8g = void 0, this.fmf = 0, this.u8g = 0, this.Hea =
+            void 0, this.kqe = e => {
+                1 === e && (this.SelectedCallBack?.(this.GridIndex), this.GetItem(6)
+                    .SetUIActive(!1))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,11 +38,16 @@ class MotorcycleTreeTypeTabItem extends CommonTabItemBase_1.CommonTabItemBase {
             e = e.IsFinish,
             s = ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasNewTechTree(i),
             i = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(i);
-        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), this.SetTextureByPath(i.Icon, this.GetTexture(1)), this.GetItem(3).SetUIActive(e), this.GetItem(6).SetUIActive(s), s) && (this.Hea.StopSequenceByKey("Loop"), this.Hea.PlayLevelSequenceByName("Loop"))
+        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), this.SetTextureByPath(i.Icon, this
+                .GetTexture(1)), this.GetItem(3)
+            .SetUIActive(e), this.GetItem(6)
+            .SetUIActive(s), s) && (this.Hea.StopSequenceByKey("Loop"), this.Hea.PlayLevelSequenceByName(
+            "Loop"))
     }
     OnUpdateTabIcon(e) {}
     OnSetToggleState(e, t) {
-        this.GetExtendToggle(0).SetToggleStateForce(e, t, !1, !0)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(e, t, !1, !0)
     }
     GetTabToggle() {
         return this.GetExtendToggle(0)
@@ -51,7 +58,8 @@ class MotorcycleTreeTypeTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         this.l4e = e, this.fmf = t, RedDotController_1.RedDotController.BindRedDot(e, o, void 0, t)
     }
     UnBindRedDot() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(4), this.fmf), this.l4e = void 0, this.fmf = 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(4), this.fmf),
+            this.l4e = void 0, this.fmf = 0)
     }
     BindNewRedDot(e, t) {
         this.UnBindNewRedDot();
@@ -59,7 +67,8 @@ class MotorcycleTreeTypeTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         this._8g = e, this.u8g = t, RedDotController_1.RedDotController.BindRedDot(e, o, void 0, t)
     }
     UnBindNewRedDot() {
-        this._8g && (RedDotController_1.RedDotController.UnBindGivenUi(this._8g, this.GetItem(5), this.u8g), this._8g = void 0, this.u8g = 0)
+        this._8g && (RedDotController_1.RedDotController.UnBindGivenUi(this._8g, this.GetItem(5), this.u8g),
+            this._8g = void 0, this.u8g = 0)
     }
 }
 exports.MotorcycleTreeTypeTabItem = MotorcycleTreeTypeTabItem;

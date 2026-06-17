@@ -7,11 +7,15 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../../RedDotBase");
 class RedDotActivityRecallTaskEntryButton extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.RecallActivityInfoUpdate, EventDefine_1.EEventName.RedDotRefreshItemData]
+        return [EventDefine_1.EEventName.RecallActivityInfoUpdate, EventDefine_1.EEventName
+            .RedDotRefreshItemData
+        ]
     }
     OnCheck(e) {
         var t = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData;
-        return !!t && (t.CheckHaveTaskRewardCanGet() || t.CheckRegressScoreRewardReached() || ModelManager_1.ModelManager.ActivityRegressModel.ShouldShowDoubleDropRedDot() || t.HasReachableCultivateTask())
+        return !!t && (t.CheckHaveTaskRewardCanGet() || t.CheckRegressScoreRewardReached() || ModelManager_1
+            .ModelManager.ActivityRegressModel.ShouldShowDoubleDropRedDot() || t.HasReachableCultivateTask()
+            )
     }
 }
 exports.RedDotActivityRecallTaskEntryButton = RedDotActivityRecallTaskEntryButton;

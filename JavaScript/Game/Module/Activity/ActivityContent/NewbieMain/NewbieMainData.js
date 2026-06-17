@@ -32,7 +32,8 @@ class NewbieMainData extends ActivityData_1.ActivityBaseData {
         if (e)
             for (const t of e) {
                 let e = this.p30.get(t.mBs);
-                e || (e = new NewbieMainTabData_1.NewbieMainTabData(t.mBs), this.p30.set(t.mBs, e)), e.SetCompletedTaskIds(t.DP0 ?? [])
+                e || (e = new NewbieMainTabData_1.NewbieMainTabData(t.mBs), this.p30.set(t.mBs, e)), e
+                    .SetCompletedTaskIds(t.DP0 ?? [])
             }
     }
     UpdateProgressScore(e) {

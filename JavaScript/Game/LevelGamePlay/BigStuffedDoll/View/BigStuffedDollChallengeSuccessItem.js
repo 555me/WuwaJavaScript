@@ -18,7 +18,8 @@ class BigStuffedDollChallengeSuccessItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     OnStart() {
-        super.OnStart(), this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.LevelSequencePlayer.BindSequenceCloseEvent(this.yct)
+        super.OnStart(), this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this
+            .RootItem), this.LevelSequencePlayer.BindSequenceCloseEvent(this.yct)
     }
     OnBeforeDestroy() {
         this.LevelSequencePlayer?.Clear(), this.LevelSequencePlayer = void 0

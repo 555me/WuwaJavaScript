@@ -21,16 +21,19 @@ class PhantomCollectTaskDesc {
         return GameUtils_1.GameUtils.ConvertToMap(this.jumptoLength(), this.jumptoKey, this.jumptoValue, this)
     }
     jumptoKey(t) {
-        return this.jumpto(t)?.key()
+        return this.jumpto(t)
+            ?.key()
     }
     jumptoValue(t) {
-        return this.jumpto(t)?.value()
+        return this.jumpto(t)
+            ?.value()
     }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsPhantomCollectTaskDesc(t, s) {
-        return (s || new PhantomCollectTaskDesc).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PhantomCollectTaskDesc)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -39,19 +42,22 @@ class PhantomCollectTaskDesc {
     title(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     desc(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetJumptoAt(t, s) {
         return this.jumpto(t)
     }
     jumpto(t, s) {
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (s || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     jumptoLength() {
         var t = this.J7.__offset(this.z7, 10);

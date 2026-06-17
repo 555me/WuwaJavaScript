@@ -12,10 +12,12 @@ class ChangeTimer {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsChangeTimer(e, t) {
-        return (t || new ChangeTimer).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ChangeTimer)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsChangeTimer(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ChangeTimer).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ChangeTimer)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     timerType(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class ChangeTimer {
         return e.endObject()
     }
     static createChangeTimer(e, t, i, r) {
-        return ChangeTimer.startChangeTimer(e), ChangeTimer.addTimerType(e, t), ChangeTimer.addChangeTypeType(e, i), ChangeTimer.addChangeType(e, r), ChangeTimer.endChangeTimer(e)
+        return ChangeTimer.startChangeTimer(e), ChangeTimer.addTimerType(e, t), ChangeTimer.addChangeTypeType(e, i),
+            ChangeTimer.addChangeType(e, r), ChangeTimer.endChangeTimer(e)
     }
 }
 exports.ChangeTimer = ChangeTimer;

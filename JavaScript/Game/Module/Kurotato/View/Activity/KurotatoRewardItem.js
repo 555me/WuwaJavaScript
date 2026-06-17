@@ -30,18 +30,25 @@ class KurotatoRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
+        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
     }
     SetReceiveClickCallback(e) {
         this.X0g = e
     }
     Refresh(e, i, t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.GetTitle()), this.GetText(1).SetText(e.Current + "/" + e.Target);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.GetTitle()), this.GetText(1)
+            .SetText(e.Current + "/" + e.Target);
         var r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.GetDropId()),
             r = (this.T8e?.RefreshByData(r), this.T8e?.LateScrollToLeft(0), 0 === e.Status),
             s = 2 === e.Status,
             e = 1 === e.Status;
-        this.GetText(4)?.SetUIActive(r), this.GetButton(5)?.RootUIComp.SetUIActive(e), this.GetSprite(6)?.SetUIActive(e), this.GetItem(7)?.SetUIActive(e), this.GetItem(8)?.SetUIActive(s)
+        this.GetText(4)
+            ?.SetUIActive(r), this.GetButton(5)
+            ?.RootUIComp.SetUIActive(e), this.GetSprite(6)
+            ?.SetUIActive(e), this.GetItem(7)
+            ?.SetUIActive(e), this.GetItem(8)
+            ?.SetUIActive(s)
     }
 }
 exports.KurotatoRewardItem = KurotatoRewardItem;

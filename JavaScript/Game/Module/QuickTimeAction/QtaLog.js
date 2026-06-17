@@ -25,7 +25,8 @@ class QtaLog {
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 96, g, ...r);
                 break;
             case 3:
-                a ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Battle", 96, g, a, ...r) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, g, ...r)
+                a ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Battle", 96, g, a, ...r) : Log_1.Log
+                    .CheckError() && Log_1.Log.Error("Battle", 96, g, ...r)
         }
     }
     static Info(e, o, ...t) {

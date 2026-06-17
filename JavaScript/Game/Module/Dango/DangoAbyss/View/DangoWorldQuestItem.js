@@ -32,13 +32,25 @@ class DangoWorldQuestItem {
                 t = new Array;
             if (e && 10 === e.MainTypeId && 1 === e.SubType) {
                 var i, n, s = new DangoAbyssGoalItem_1.GoalPanelData,
-                    r = (s.Title = ModelManager_1.ModelManager.QuestNewModel.GetQuestName(e.Id), e.Tree.GetBlackBoard().GetCurrentActiveChildQuestNode()),
-                    o = e.Tree.GetBlackBoard().CreateShowData();
-                if (o.MainStepInfo && (n = ModelManager_1.ModelManager.QuestNewModel.CheckBehaviorStepFinishState(o.MainStepInfo, e.Tree.TreeIncId), i = PublicUtil_1.PublicUtil.GetConfigTextByKey(o.MainStepInfo.TidTitle), 1 === n ? (n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DangoMainQuestColor") ?? "", n = StringUtils_1.StringUtils.Format(n, i) + "\n", s.Desc += n) : (n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DangoMainQuest") ?? "", n = StringUtils_1.StringUtils.Format(n, i) + "\n", s.Desc += n)), o.SubStepInfos)
+                    r = (s.Title = ModelManager_1.ModelManager.QuestNewModel.GetQuestName(e.Id), e.Tree
+                        .GetBlackBoard()
+                        .GetCurrentActiveChildQuestNode()),
+                    o = e.Tree.GetBlackBoard()
+                    .CreateShowData();
+                if (o.MainStepInfo && (n = ModelManager_1.ModelManager.QuestNewModel
+                        .CheckBehaviorStepFinishState(o.MainStepInfo, e.Tree.TreeIncId), i = PublicUtil_1
+                        .PublicUtil.GetConfigTextByKey(o.MainStepInfo.TidTitle), 1 === n ? (n = MultiTextLang_1
+                            .configMultiTextLang.GetLocalTextNew("DangoMainQuestColor") ?? "", n = StringUtils_1
+                            .StringUtils.Format(n, i) + "\n", s.Desc += n) : (n = MultiTextLang_1
+                            .configMultiTextLang.GetLocalTextNew("DangoMainQuest") ?? "", n = StringUtils_1
+                            .StringUtils.Format(n, i) + "\n", s.Desc += n)), o.SubStepInfos)
                     for (const a of o.SubStepInfos) {
-                        var _ = ModelManager_1.ModelManager.QuestNewModel.CheckBehaviorStepFinishState(a, e.Tree.TreeIncId),
+                        var _ = ModelManager_1.ModelManager.QuestNewModel.CheckBehaviorStepFinishState(a, e.Tree
+                                .TreeIncId),
                             l = PublicUtil_1.PublicUtil.GetConfigTextByKey(a.TidTitle);
-                        1 === _ ? (_ = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("AbyssQuestColor"), _ = StringUtils_1.StringUtils.Format(_, l) + "\n", s.Desc += _) : s.Desc += l + "\n"
+                        1 === _ ? (_ = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("AbyssQuestColor"),
+                                _ = StringUtils_1.StringUtils.Format(_, l) + "\n", s.Desc += _) : s.Desc += l +
+                            "\n"
                     }
                 r && r.TrackTextConfig && (s.Desc += r.MultiTrackText), t.push(s)
             }
@@ -49,10 +61,21 @@ class DangoWorldQuestItem {
         this.i3c = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.r3c), this.AddEvents()
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, this.XZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText, this.JZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeUpdateShowTrackText, this.zZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MissionPanelStepConditionIndexChange, this.Kfc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.Gre)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, this.XZe), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText, this.JZe), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeUpdateShowTrackText, this.zZe), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.MissionPanelStepConditionIndexChange, this.Kfc), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.Gre)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, this.XZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText, this.JZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeUpdateShowTrackText, this.zZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MissionPanelStepConditionIndexChange, this.Kfc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.Gre)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, this.XZe),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText, this.JZe),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeUpdateShowTrackText, this
+            .zZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MissionPanelStepConditionIndexChange,
+                this.Kfc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this
+                .Gre)
     }
     Clear() {
         this.RemoveEvents()
@@ -71,7 +94,11 @@ class DangoWorldQuestItem {
     }
     Tick() {
         var e, t = this.yp1();
-        0 === t || (e = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest(), t === this.vp1 && this.vp1 === e?.Id) || (this.vp1 = t, (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.vp1))?.IsSuspend()) || (QuestController_1.QuestNewController.RequestTrackQuest(this.vp1, !0, 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, e.Tree.BtType, e.Tree.TreeIncId))
+        0 === t || (e = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest(), t === this.vp1 && this
+            .vp1 === e?.Id) || (this.vp1 = t, (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.vp1))
+            ?.IsSuspend()) || (QuestController_1.QuestNewController.RequestTrackQuest(this.vp1, !0, 2),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, e.Tree.BtType, e
+                .Tree.TreeIncId))
     }
 }
 exports.DangoWorldQuestItem = DangoWorldQuestItem;

@@ -12,7 +12,8 @@ class HudUnitManager {
         this.Get(t) || this.New(t)
     }
     static Destroy(t) {
-        this.Get(t)?.Destroy();
+        this.Get(t)
+            ?.Destroy();
         t = t.name;
         this.Hni.delete(t)
     }
@@ -44,5 +45,7 @@ class HudUnitManager {
     static AfterTick(t) {
         for (const s of this.Hni.values()) s.AfterTick(t)
     }
-}(exports.HudUnitManager = HudUnitManager).HudUnitHandleClassArray = new Array, HudUnitManager.HudUnitHandleClassMap = new Map, HudUnitManager.Hni = new Map, HudUnitManager.QGa = !1, HudUnitManager.TickCount = 0;
+}(exports.HudUnitManager = HudUnitManager)
+.HudUnitHandleClassArray = new Array, HudUnitManager.HudUnitHandleClassMap = new Map, HudUnitManager.Hni = new Map,
+    HudUnitManager.QGa = !1, HudUnitManager.TickCount = 0;
 //# sourceMappingURL=HudUnitManager.js.map

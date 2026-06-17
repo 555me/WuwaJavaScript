@@ -22,15 +22,19 @@ const UE = require("ue"),
     MoraleSumLvInfoPanel_1 = require("./MoraleSumLvInfoPanel");
 class MoraleAreaSumView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.PopupCaption = void 0, this.SumLvInfoPanel = void 0, this.ScoreProgressPanel = void 0, this.Model = void 0, this.AreaMapPanelList = [], this.EnterConfig = void 0, this.LoopConfig = void 0, this.IsPlayingEnterEffect = !1, this.IsPlayedEnterEffect = !1, this.LoopFlagNum = 0, this.HighMonsterProgressPanel = void 0, this.$$1 = () => {
-            this.ScoreProgressPanel.UpdateData()
-        }, this.V2i = () => {
-            this.CloseMe()
-        }, this.n9_ = e => {
-            "Enter" === e && this.CheckPlayEnterEffect()
-        }, this.JGn = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MoraleDefine_1.MORALE_AREA_SUM_HELP_ID)
-        }
+        super(...arguments), this.PopupCaption = void 0, this.SumLvInfoPanel = void 0, this.ScoreProgressPanel =
+            void 0, this.Model = void 0, this.AreaMapPanelList = [], this.EnterConfig = void 0, this
+            .LoopConfig = void 0, this.IsPlayingEnterEffect = !1, this.IsPlayedEnterEffect = !1, this
+            .LoopFlagNum = 0, this.HighMonsterProgressPanel = void 0, this.$$1 = () => {
+                this.ScoreProgressPanel.UpdateData()
+            }, this.V2i = () => {
+                this.CloseMe()
+            }, this.n9_ = e => {
+                "Enter" === e && this.CheckPlayEnterEffect()
+            }, this.JGn = () => {
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MoraleDefine_1
+                    .MORALE_AREA_SUM_HELP_ID)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,9 +56,17 @@ class MoraleAreaSumView extends UiTickViewBase_1.UiTickViewBase {
         this.Model = ModelManager_1.ModelManager.MoraleModel
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.PopupCaption.SetCloseCallBack(this.V2i), this.PopupCaption.SetHelpBtnActive(!0), this.PopupCaption.SetHelpCallBack(this.JGn);
+        await super.OnBeforeStartAsync(), this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this
+            .GetItem(0)), this.PopupCaption.SetCloseCallBack(this.V2i), this.PopupCaption.SetHelpBtnActive(!
+            0), this.PopupCaption.SetHelpCallBack(this.JGn);
         var e = this.GetItem(6);
-        this.SumLvInfoPanel = new MoraleSumLvInfoPanel_1.MoraleSumLvInfoPanel, await this.SumLvInfoPanel.Init(e), this.ScoreProgressPanel = new MoraleScoreProgressPanel_1.MoraleScoreProgressPanel, await this.ScoreProgressPanel.Init(this.GetItem(7)), this.HighMonsterProgressPanel = new MoraleHighMonsterProgressPanel_1.MoraleHighMonsterProgressPanel, await this.HighMonsterProgressPanel.Init(this.GetItem(11)), await this.InitAreaSumMap(), await this.InitEnterConfig(), await this.CheckOccupyAllAreaState(), await ControllerHolder_1.ControllerHolder.MoraleController.RequestGetPlayerMoraleAreaId()
+        this.SumLvInfoPanel = new MoraleSumLvInfoPanel_1.MoraleSumLvInfoPanel, await this.SumLvInfoPanel.Init(
+            e), this.ScoreProgressPanel = new MoraleScoreProgressPanel_1.MoraleScoreProgressPanel, await this
+            .ScoreProgressPanel.Init(this.GetItem(7)), this.HighMonsterProgressPanel =
+            new MoraleHighMonsterProgressPanel_1.MoraleHighMonsterProgressPanel, await this
+            .HighMonsterProgressPanel.Init(this.GetItem(11)), await this.InitAreaSumMap(), await this
+            .InitEnterConfig(), await this.CheckOccupyAllAreaState(), await ControllerHolder_1.ControllerHolder
+            .MoraleController.RequestGetPlayerMoraleAreaId()
     }
     OnStart() {
         this.InitAreaSumMapData()
@@ -63,24 +75,30 @@ class MoraleAreaSumView extends UiTickViewBase_1.UiTickViewBase {
         const s = [];
         this.Model.AreaDataList.forEach((e, t) => {
             var i, t = 1 + t;
-            this.GetItem(t) && (i = new MoraleSumAreaMapPanel_1.MoraleSumAreaMapPanel, t = this.GetItem(t), s.push(i.Init(t, e)), this.AreaMapPanelList.push(i))
+            this.GetItem(t) && (i = new MoraleSumAreaMapPanel_1.MoraleSumAreaMapPanel, t = this.GetItem(
+                t), s.push(i.Init(t, e)), this.AreaMapPanelList.push(i))
         }), await Promise.all(s)
     }
     async InitEnterConfig() {
         const e = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_MoraleEffectConfig_C", () => {
-            e.SetResult()
-        }, this.MemoryTag), await e.Promise, this.EnterConfig = await this.Dvr("MoraleEffectConfig"), this.LoopConfig = await this.Dvr("MoraleLoopEffectConfig"), this.Model.UiEnterConfig = this.EnterConfig, this.Model.UiLoopConfig = this.LoopConfig
+                e.SetResult()
+            }, this.MemoryTag), await e.Promise, this.EnterConfig = await this.Dvr("MoraleEffectConfig"), this
+            .LoopConfig = await this.Dvr("MoraleLoopEffectConfig"), this.Model.UiEnterConfig = this.EnterConfig,
+            this.Model.UiLoopConfig = this.LoopConfig
     }
     async Dvr(e) {
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
-        return new LoadAsyncPromise_1.LoadAsyncPromise(e, UE.BP_MoraleEffectConfig_C).Promise
+        return new LoadAsyncPromise_1.LoadAsyncPromise(e, UE.BP_MoraleEffectConfig_C)
+            .Promise
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MoraleProgressRewardUpdate, this.$$1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.n9_)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MoraleProgressRewardUpdate, this.$$1),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.n9_)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MoraleProgressRewardUpdate, this.$$1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.n9_)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MoraleProgressRewardUpdate, this.$$1),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.n9_)
     }
     OnBeforeShow() {
         this.Zyu(), this.UpdateData()
@@ -106,7 +124,13 @@ class MoraleAreaSumView extends UiTickViewBase_1.UiTickViewBase {
     }
     async CheckOccupyAllAreaState(e) {
         var e = this.IsMoraleGameOver(e);
-        this.GetItem(8).SetUIActive(e), this.HighMonsterProgressPanel.SetActive(!e), e ? (ModelManager_1.ModelManager.MoraleModel?.CheckAreaBuffRedDotState(), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_MoraleMapBgFinished"), await this.SetTextureAsync(e, this.GetTexture(9)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_MoraleLightOccAll"), await this.SetTextureAsync(e, this.GetTexture(10))) : this.HighMonsterProgressPanel.UpdateProgress()
+        this.GetItem(8)
+            .SetUIActive(e), this.HighMonsterProgressPanel.SetActive(!e), e ? (ModelManager_1.ModelManager
+                .MoraleModel?.CheckAreaBuffRedDotState(), e = ConfigManager_1.ConfigManager.UiResourceConfig
+                .GetResourcePath("T_MoraleMapBgFinished"), await this.SetTextureAsync(e, this.GetTexture(9)),
+                e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_MoraleLightOccAll"),
+                await this.SetTextureAsync(e, this.GetTexture(10))) : this.HighMonsterProgressPanel
+            .UpdateProgress()
     }
     InitAreaSumMapData() {
         this.AreaMapPanelList.forEach(e => {
@@ -114,16 +138,22 @@ class MoraleAreaSumView extends UiTickViewBase_1.UiTickViewBase {
         })
     }
     async CheckPlayEnterEffect() {
-        this.IsPlayedEnterEffect || (this.IsPlayedEnterEffect = !0, await this.PlayEnterEffect(), await this.CheckExistAreaActiveLight(), await this.CheckNextHighMonsterArea())
+        this.IsPlayedEnterEffect || (this.IsPlayedEnterEffect = !0, await this.PlayEnterEffect(), await this
+            .CheckExistAreaActiveLight(), await this.CheckNextHighMonsterArea())
     }
     async PlayEnterEffect(e, t) {
         var i;
-        this.IsPlayingEnterEffect || (this.IsPlayingEnterEffect = !0, i = this.EnterConfig.格子入场批次, e = e ?? this.Model.GetAllUnlockPlotList(), t = t ?? this.Model.GetAllNewUnlockPlotList(), await this.PlayAreaPanelEnterEffectTimes(Math.min(e.length, i), e), await this.PlayAreaPanelNewUnlockEffect(t), this.eSu([...e, ...t]), this.IsPlayingEnterEffect = !1)
+        this.IsPlayingEnterEffect || (this.IsPlayingEnterEffect = !0, i = this.EnterConfig.格子入场批次, e = e ?? this
+            .Model.GetAllUnlockPlotList(), t = t ?? this.Model.GetAllNewUnlockPlotList(), await this
+            .PlayAreaPanelEnterEffectTimes(Math.min(e.length, i), e), await this
+            .PlayAreaPanelNewUnlockEffect(t), this.eSu([...e, ...t]), this.IsPlayingEnterEffect = !1)
     }
     TestPlayEnterEffectByFlag(e, t) {
         var i;
         this.IsPlayingEnterEffect || (e = (i = e => {
-            e = e?.filter(e => this.Model.FlagMap.has(e)).flatMap(e => this.Model.FlagMap.get(e).AreaPlotDataList);
+            e = e?.filter(e => this.Model.FlagMap.has(e))
+                .flatMap(e => this.Model.FlagMap.get(e)
+                    .AreaPlotDataList);
             return e?.length && MathUtils_1.MathUtils.Shuffle(e), e
         })(e), i = i(t), this.InitAreaSumMapData(), this.PlayEnterEffect(e, i))
     }
@@ -176,7 +206,9 @@ class MoraleAreaSumView extends UiTickViewBase_1.UiTickViewBase {
         }
     }
     async h_u(e) {
-        this.IsDestroyOrDestroying || e < TimerSystem_1.MIN_TIME || (e > TimerSystem_1.MAX_TIME ? (await TimerSystem_1.TimerSystem.Wait(TimerSystem_1.MAX_TIME), await this.h_u(e - TimerSystem_1.MAX_TIME)) : await TimerSystem_1.TimerSystem.Wait(e))
+        this.IsDestroyOrDestroying || e < TimerSystem_1.MIN_TIME || (e > TimerSystem_1.MAX_TIME ? (
+            await TimerSystem_1.TimerSystem.Wait(TimerSystem_1.MAX_TIME), await this.h_u(e -
+                TimerSystem_1.MAX_TIME)) : await TimerSystem_1.TimerSystem.Wait(e))
     }
     OnTick(e) {
         this.TickAreaMapPanel(e)
@@ -188,15 +220,19 @@ class MoraleAreaSumView extends UiTickViewBase_1.UiTickViewBase {
     }
     async CheckExistAreaActiveLight() {
         var e;
-        this.Model.AreaDataList.some(e => e.IsAllUiFlagActive() && e.HighDifficultyFlagSomeNewActive()) || this.Model.AreaDataList.some(e => e.IsAllUiFlagActive()) && (e = new CustomPromise_1.CustomPromise, await this.UiViewSequence?.PlaySequenceAsyncNoStopRunning("Light", e))
+        this.Model.AreaDataList.some(e => e.IsAllUiFlagActive() && e.HighDifficultyFlagSomeNewActive()) || this
+            .Model.AreaDataList.some(e => e.IsAllUiFlagActive()) && (e = new CustomPromise_1.CustomPromise,
+                await this.UiViewSequence?.PlaySequenceAsyncNoStopRunning("Light", e))
     }
     async CheckNextHighMonsterArea() {
-        if (!ModelManager_1.ModelManager.MoraleModel?.IsMoraleGameOver() && this.Model.AreaDataList.some(e => e.HighDifficultyFlagSomeNewActive())) {
+        if (!ModelManager_1.ModelManager.MoraleModel?.IsMoraleGameOver() && this.Model.AreaDataList.some(e => e
+                .HighDifficultyFlagSomeNewActive())) {
             const t = this.Model.GetRecommendHighFlagUnActiveArea();
             var e;
             t && (this.AreaMapPanelList.forEach(e => {
-                e.SetRecommendLightActive(e.AreaData.Id === t.Id)
-            }), e = new CustomPromise_1.CustomPromise, await this.UiViewSequence?.PlaySequenceAsyncNoStopRunning("PreRight", e))
+                    e.SetRecommendLightActive(e.AreaData.Id === t.Id)
+                }), e = new CustomPromise_1.CustomPromise, await this.UiViewSequence
+                ?.PlaySequenceAsyncNoStopRunning("PreRight", e))
         }
     }
     StopLoopEffect() {
@@ -208,7 +244,8 @@ class MoraleAreaSumView extends UiTickViewBase_1.UiTickViewBase {
     }
     eSu(e) {
         var t;
-        e.length <= 0 || (this.StopLoopEffect(), t = Math.min(e.length, this.LoopConfig.格子入场批次), this.LoopFlagNum++, this.tSu(t, e, this.LoopFlagNum))
+        e.length <= 0 || (this.StopLoopEffect(), t = Math.min(e.length, this.LoopConfig.格子入场批次), this
+            .LoopFlagNum++, this.tSu(t, e, this.LoopFlagNum))
     }
     async tSu(t, i, e) {
         if (!(this.IsDestroyOrDestroying || t <= 0 || this.LoopFlagNum !== e)) {
@@ -236,7 +273,8 @@ class MoraleAreaSumView extends UiTickViewBase_1.UiTickViewBase {
                         if (i) return [i, i]
                     } if ("FirstFinishedAreaBox" === t)
                 for (const r of this.AreaMapPanelList)
-                    if (r.AreaTitle?.IsShowBoxProgress()) return r.AreaTitle?.GetGuideUiItemAndUiItemForShowEx(e);
+                    if (r.AreaTitle?.IsShowBoxProgress()) return r.AreaTitle?.GetGuideUiItemAndUiItemForShowEx(
+                        e);
             if ("FirstMoraleArea" === t) {
                 var t = this.GetGuideUiItem("1"),
                     s = this.AreaMapPanelList[0].GetRootItem();

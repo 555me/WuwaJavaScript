@@ -18,7 +18,10 @@ class MotorcycleTechTreeListScrollItem extends GridProxyAbstract_1.GridProxyAbst
     }
     Refresh(e, r, t) {
         var i, o = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechConfig(e.TechId),
-            e = (o && (this.SetTextureByPath(o.Icon, this.GetTexture(1)), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "MotorBike_CurrentTechTree_TechLevelInfo", e.Level, i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), o.DescSimple)), this.GetItem(0));
+            e = (o && (this.SetTextureByPath(o.Icon, this.GetTexture(1)), i = MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew(o.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                    .GetText(2), "MotorBike_CurrentTechTree_TechLevelInfo", e.Level, i), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(3), o.DescSimple)), this.GetItem(0));
         e.SetChangeColor(t % 2 != 0, e.changeColor)
     }
 }

@@ -7,10 +7,12 @@ const ConfigManager_1 = require("../../Manager/ConfigManager"),
     RoleDefine_1 = require("../RoleUi/RoleDefine");
 class EditBattleRoleData {
     constructor() {
-        this.ConfigId = 0, this.SkinId = 0, this.OnlineIndex = void 0, this.PlayerName = void 0, this.Level = 0, this.IsSelf = !1, this.IsReady = !1, this.PlayerId = 0, this.ThirdPartyOnlineId = void 0
+        this.ConfigId = 0, this.SkinId = 0, this.OnlineIndex = void 0, this.PlayerName = void 0, this.Level = 0,
+            this.IsSelf = !1, this.IsReady = !1, this.PlayerId = 0, this.ThirdPartyOnlineId = void 0
     }
     Init(t, e, i, r, o, s, a, h) {
-        this.PlayerId = t, this.ConfigId = e, this.SkinId = i, this.OnlineIndex = r, this.PlayerName = o, this.Level = s, this.IsSelf = a, this.IsReady = h
+        this.PlayerId = t, this.ConfigId = e, this.SkinId = i, this.OnlineIndex = r, this.PlayerName = o, this
+            .Level = s, this.IsSelf = a, this.IsReady = h
     }
     GetName() {
         if (ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId()) {

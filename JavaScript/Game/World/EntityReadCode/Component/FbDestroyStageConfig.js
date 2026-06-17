@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbDestroyStageConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.ijh = !1, this.rjh = 0, this.p0h = !1, this.nXs = 0, this.L_h = !1, this.A_h = void 0
+        this.FbDataInternal = t, this.ijh = !1, this.rjh = 0, this.p0h = !1, this.nXs = 0, this.L_h = !1, this.A_h =
+            void 0
     }
     static Create(t) {
         if (t) return new FbDestroyStageConfig(t)

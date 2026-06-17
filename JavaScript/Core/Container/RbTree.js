@@ -10,7 +10,8 @@ class RbNode {
         this.Parent = void 0, this.Left = void 0, this.Right = void 0, this.Item = void 0, this.IsRed = !1
     }
     BreakChildLink(i) {
-        this.Left === i ? this.Left = void 0 : this.Right === i ? this.Right = void 0 : Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "待移除的节点并非其子节点")
+        this.Left === i ? this.Left = void 0 : this.Right === i ? this.Right = void 0 : Log_1.Log.CheckError() &&
+            Log_1.Log.Error("Core", 6, "待移除的节点并非其子节点")
     }
     Clear() {
         this.Parent = void 0, this.Left = void 0, this.Right = void 0, this.Item = void 0, this.IsRed = !1
@@ -40,12 +41,14 @@ class RbTree {
         if (this.G7.has(t)) Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "Item已经在RbTree里面了", ["Item", t]);
         else {
             let i = this.q7.pop();
-            (i = i || new RbNode).Item = t, i.IsRed = !0, this.k7(i)
+            (i = i || new RbNode)
+            .Item = t, i.IsRed = !0, this.k7(i)
         }
     }
     Remove(i) {
         var t = this.G7.get(i);
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "Item不在RbTree里面", ["Item", i]) : this.O7(t)
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "Item不在RbTree里面", ["Item", i]) : this
+            .O7(t)
     }
     k7(t) {
         if (++this.t6, this.G7.set(t.Item, t), this.gc) {
@@ -53,13 +56,15 @@ class RbTree {
             for (;;)
                 if (this.E7(t.Item, i.Item) < 0) {
                     if (!i.Left) {
-                        (i.Left = t).Parent = i;
+                        (i.Left = t)
+                        .Parent = i;
                         break
                     }
                     i = i.Left
                 } else {
                     if (!i.Right) {
-                        (i.Right = t).Parent = i;
+                        (i.Right = t)
+                        .Parent = i;
                         break
                     }
                     i = i.Right
@@ -81,7 +86,9 @@ class RbTree {
             r = i >= e ? (r.Item = t.Item, this.G7.set(r.Item, r), t) : (r.Item = s.Item, this.G7.set(r.Item, r), s)
         }
         var t, i = r.Parent;
-        i ? (this.N7 === r && (this.N7 = i), r.IsRed ? (i.BreakChildLink(r), r.Clear(), this.q7.push(r)) : (t = i.Left === r, i.BreakChildLink(r), r.Clear(), this.q7.push(r), this.H7(i, t), this.V7())) : (this.gc = void 0, this.N7 = void 0, r.Clear(), this.q7.push(r))
+        i ? (this.N7 === r && (this.N7 = i), r.IsRed ? (i.BreakChildLink(r), r.Clear(), this.q7.push(r)) : (t = i
+            .Left === r, i.BreakChildLink(r), r.Clear(), this.q7.push(r), this.H7(i, t), this.V7())) : (this
+            .gc = void 0, this.N7 = void 0, r.Clear(), this.q7.push(r))
     }
     F7(i) {
         this.gc.IsRed = !1;
@@ -96,7 +103,9 @@ class RbTree {
                 break
             }
             var s = e.Parent;
-            s.Left?.IsRed && s.Right?.IsRed ? (s.Left.IsRed = !1, s.Right.IsRed = !1, s.IsRed = !0, t = s) : t === e.Left ? s.Left === e ? (t.IsRed = !1, this.j7(s), t = e) : (e.IsRed = !1, this.j7(e), this.W7(s)) : s.Left === e ? (e.IsRed = !1, this.W7(e), this.j7(s)) : (t.IsRed = !1, this.W7(s), t = e)
+            s.Left?.IsRed && s.Right?.IsRed ? (s.Left.IsRed = !1, s.Right.IsRed = !1, s.IsRed = !0, t = s) : t === e
+                .Left ? s.Left === e ? (t.IsRed = !1, this.j7(s), t = e) : (e.IsRed = !1, this.j7(e), this.W7(s)) :
+                s.Left === e ? (e.IsRed = !1, this.W7(e), this.j7(s)) : (t.IsRed = !1, this.W7(s), t = e)
         }
     }
     H7(i, t) {
@@ -104,7 +113,9 @@ class RbTree {
             s = i;
         for (; s;) {
             if (s.IsRed) {
-                e ? (s.IsRed = !1, s.Right.IsRed = !0, s.Right.Left?.IsRed ? this.F7(s.Right.Left) : s.Right.Right?.IsRed && this.F7(s.Right.Right)) : (s.IsRed = !1, s.Left.IsRed = !0, s.Left.Left?.IsRed ? this.F7(s.Left.Left) : s.Left.Right?.IsRed && this.F7(s.Left.Right));
+                e ? (s.IsRed = !1, s.Right.IsRed = !0, s.Right.Left?.IsRed ? this.F7(s.Right.Left) : s.Right.Right
+                    ?.IsRed && this.F7(s.Right.Right)) : (s.IsRed = !1, s.Left.IsRed = !0, s.Left.Left?.IsRed ?
+                    this.F7(s.Left.Left) : s.Left.Right?.IsRed && this.F7(s.Left.Right));
                 break
             }
             if (e) {
@@ -153,13 +164,15 @@ class RbTree {
         var t = i.Parent,
             e = i.Left,
             s = e.Right;
-        e.Parent = t, (e.Right = i).Parent = e, (i.Left = s) && (s.Parent = i), t && (t.Left === i ? t.Left = e : t.Right = e)
+        e.Parent = t, (e.Right = i)
+            .Parent = e, (i.Left = s) && (s.Parent = i), t && (t.Left === i ? t.Left = e : t.Right = e)
     }
     W7(i) {
         var t = i.Parent,
             e = i.Right,
             s = e.Left;
-        e.Parent = t, (e.Left = i).Parent = e, (i.Right = s) && (s.Parent = i), t && (t.Left === i ? t.Left = e : t.Right = e)
+        e.Parent = t, (e.Left = i)
+            .Parent = e, (i.Right = s) && (s.Parent = i), t && (t.Left === i ? t.Left = e : t.Right = e)
     }
     ForEach(t) {
         if (this.gc) {
@@ -186,7 +199,8 @@ class RbTree {
             if (this.gc.Parent || this.gc.IsRed) return !1;
             let i = this.gc;
             for (; i.Left;) i = i.Left;
-            if (i !== this.N7) return Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "Extremely Left Error."), !1;
+            if (i !== this.N7) return Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "Extremely Left Error."),
+                !1;
             var e = new Queue_1.Queue,
                 s = (e.Push(this.gc), new Queue_1.Queue);
             s.Push(1);
@@ -219,7 +233,9 @@ class RbTree {
                 let i = "";
                 for (; !t.Empty;) {
                     var r = t.Pop();
-                    r ? (r.IsRed ? i += `		(${Json_1.Json.Encode(r.Item)})` : i += `		` + Json_1.Json.Encode(r.Item), s.Push(r.Left), s.Push(r.Right), r.Left && e++, r.Right && e++) : (i += "\t\tNA", s.Push(void 0), s.Push(void 0))
+                    r ? (r.IsRed ? i += `		(${Json_1.Json.Encode(r.Item)})` : i += `		` + Json_1.Json.Encode(r
+                        .Item), s.Push(r.Left), s.Push(r.Right), r.Left && e++, r.Right && e++) : (i +=
+                        "\t\tNA", s.Push(void 0), s.Push(void 0))
                 }
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Core", 6, i);
                 var h = t;

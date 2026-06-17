@@ -12,10 +12,12 @@ class ExecAlertSystemAction {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsExecAlertSystemAction(t, e) {
-        return (e || new ExecAlertSystemAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ExecAlertSystemAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsExecAlertSystemAction(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExecAlertSystemAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExecAlertSystemAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     optionType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class ExecAlertSystemAction {
         return t.endObject()
     }
     static createExecAlertSystemAction(t, e, s) {
-        return ExecAlertSystemAction.startExecAlertSystemAction(t), ExecAlertSystemAction.addOptionType(t, e), ExecAlertSystemAction.addOption(t, s), ExecAlertSystemAction.endExecAlertSystemAction(t)
+        return ExecAlertSystemAction.startExecAlertSystemAction(t), ExecAlertSystemAction.addOptionType(t, e),
+            ExecAlertSystemAction.addOption(t, s), ExecAlertSystemAction.endExecAlertSystemAction(t)
     }
 }
 exports.ExecAlertSystemAction = ExecAlertSystemAction;

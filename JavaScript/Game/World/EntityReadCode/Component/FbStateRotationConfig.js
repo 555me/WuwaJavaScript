@@ -7,7 +7,9 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbRotationConfig_1 = require("./FbRotationConfig");
 class FbStateRotationConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.Bch = !1, this.Cbo = void 0, this.Dfh = !1, this.Bfh = !1, this.aqh = !1, this.hqh = void 0, this.lqh = !1, this._qh = void 0, this.cqh = !1, this.uqh = void 0, this.cQl = !1, this.uQl = !1
+        this.FbDataInternal = t, this.Bch = !1, this.Cbo = void 0, this.Dfh = !1, this.Bfh = !1, this.aqh = !1, this
+            .hqh = void 0, this.lqh = !1, this._qh = void 0, this.cqh = !1, this.uqh = void 0, this.cQl = !1, this
+            .uQl = !1
     }
     static Create(t) {
         if (t) return new FbStateRotationConfig(t)

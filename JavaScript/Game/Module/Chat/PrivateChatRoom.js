@@ -18,19 +18,24 @@ class PrivateChatRoom extends ChatRoom_1.ChatRoom {
         return this.iSt
     }
     GetPlayerName() {
-        return this.GetFriendData()?.PlayerName
+        return this.GetFriendData()
+            ?.PlayerName
     }
     GetPlayerRemarks() {
-        return this.GetFriendData()?.FriendRemark
+        return this.GetFriendData()
+            ?.FriendRemark
     }
     IsOnline() {
-        return this.GetFriendData()?.PlayerIsOnline
+        return this.GetFriendData()
+            ?.PlayerIsOnline
     }
     GetThirdPartyUserId() {
-        return this.GetFriendData()?.GetSdkUserId()
+        return this.GetFriendData()
+            ?.GetSdkUserId()
     }
     GetThirdPartyOnlineId() {
-        return this.GetFriendData()?.GetSdkOnlineId()
+        return this.GetFriendData()
+            ?.GetSdkOnlineId()
     }
     CanChat() {
         var e = ModelManager_1.ModelManager.FriendModel;

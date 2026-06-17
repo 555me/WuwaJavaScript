@@ -11,10 +11,12 @@ class ChildQuestCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsChildQuestCondition(t, i) {
-        return (i || new ChildQuestCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ChildQuestCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChildQuestCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ChildQuestCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ChildQuestCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     questId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ChildQuestCondition {
         return t.endObject()
     }
     static createChildQuestCondition(t, i, s) {
-        return ChildQuestCondition.startChildQuestCondition(t), ChildQuestCondition.addQuestId(t, i), ChildQuestCondition.addChildQuestId(t, s), ChildQuestCondition.endChildQuestCondition(t)
+        return ChildQuestCondition.startChildQuestCondition(t), ChildQuestCondition.addQuestId(t, i),
+            ChildQuestCondition.addChildQuestId(t, s), ChildQuestCondition.endChildQuestCondition(t)
     }
 }
 exports.ChildQuestCondition = ChildQuestCondition;

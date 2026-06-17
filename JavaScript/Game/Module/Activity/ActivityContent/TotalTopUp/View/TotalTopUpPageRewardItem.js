@@ -25,14 +25,19 @@ class TotalTopUpPageRewardItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(7)?.SetUIActive(!1)
+        this.GetItem(7)
+            ?.SetUIActive(!1)
     }
     Refresh(e) {
-        this.yil = e, this.GetText(5)?.SetText("x" + e.RewardCount);
-        this.GetText(4)?.SetText("" + e.Score);
+        this.yil = e, this.GetText(5)
+            ?.SetText("x" + e.RewardCount);
+        this.GetText(4)
+            ?.SetText("" + e.Score);
         var s = 1 === e.State,
             t = 2 === e.State,
-            t = (this.GetItem(2)?.SetUIActive(t), this.GetItem(7)?.SetUIActive(s), this.GetItem(6)),
+            t = (this.GetItem(2)
+                ?.SetUIActive(t), this.GetItem(7)
+                ?.SetUIActive(s), this.GetItem(6)),
             e = e.ShowCheckItem && !s;
         t?.SetUIActive(e)
     }

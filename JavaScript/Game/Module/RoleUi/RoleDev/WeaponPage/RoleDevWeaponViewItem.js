@@ -10,9 +10,11 @@ const UE = require("ue"),
     RoleDevWeaponRecommendItem_1 = require("./RoleDevWeaponRecommendItem");
 class RoleDevWeaponViewItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.UiViewSequence = void 0, this.gSd = void 0, this.CSd = void 0, this.Pe = void 0, this.SetType = e => {
-            2 === (this.Pe.TabType = e) && ControllerHolder_1.ControllerHolder.RoleDevController.LogRoleDevSubPageClick(this.Pe.RoleId, 2, 10), this.Refresh()
-        }
+        super(...arguments), this.UiViewSequence = void 0, this.gSd = void 0, this.CSd = void 0, this.Pe =
+            void 0, this.SetType = e => {
+                2 === (this.Pe.TabType = e) && ControllerHolder_1.ControllerHolder.RoleDevController
+                    .LogRoleDevSubPageClick(this.Pe.RoleId, 2, 10), this.Refresh()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,21 +23,29 @@ class RoleDevWeaponViewItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.gSd = new RoleDevWeaponDevItem_1.RoleDevWeaponDevItem, this.CSd = new RoleDevWeaponRecommendItem_1.RoleDevWeaponRecommendItem, await Promise.all([this.gSd.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.CSd.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())]), this.gSd.OnClickBtnSwitch = () => {
-            this.SetType(2)
-        }, this.CSd.OnClickBtnSwitch = () => {
-            this.SetType(1)
-        }
+        this.gSd = new RoleDevWeaponDevItem_1.RoleDevWeaponDevItem, this.CSd = new RoleDevWeaponRecommendItem_1
+            .RoleDevWeaponRecommendItem, await Promise.all([this.gSd.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.CSd.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())]), this.gSd.OnClickBtnSwitch = () => {
+                this.SetType(2)
+            }, this.CSd.OnClickBtnSwitch = () => {
+                this.SetType(1)
+            }
     }
     OnBeforeCreateImplement() {
-        this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiViewSequence)
+        this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this
+            .UiViewSequence)
     }
     RefreshByData(e) {
         this.Pe = e, this.Refresh()
     }
     Refresh() {
         var e = this.Pe.TabType;
-        1 === e && (this.gSd.Refresh(this.Pe.DevItemData), this.GetItem(0).SetUIActive(!0), this.GetItem(1).SetUIActive(!1)), 2 === e && (this.CSd.Refresh(this.Pe.RecommendItemData), this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!0))
+        1 === e && (this.gSd.Refresh(this.Pe.DevItemData), this.GetItem(0)
+            .SetUIActive(!0), this.GetItem(1)
+            .SetUIActive(!1)), 2 === e && (this.CSd.Refresh(this.Pe.RecommendItemData), this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!0))
     }
 }
 exports.RoleDevWeaponViewItem = RoleDevWeaponViewItem;

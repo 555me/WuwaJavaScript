@@ -29,9 +29,11 @@ class ItemHintItemBase extends ListSliderControl_1.SliderItem {
 }
 class ItemHintItem extends(exports.ItemHintItemBase = ItemHintItemBase) {
     constructor() {
-        super(...arguments), this.CurSequencePlayer = void 0, this.LevelSequencePlayer = void 0, this.zgi = void 0, this.K3t = e => {
-            "Start" === e ? this.FinishPlayStart() : "Move" === e ? this.FinishPlayHalfway() : "Close" === e && this.FinishPlayEnd()
-        }
+        super(...arguments), this.CurSequencePlayer = void 0, this.LevelSequencePlayer = void 0, this.zgi = void 0,
+            this.K3t = e => {
+                "Start" === e ? this.FinishPlayStart() : "Move" === e ? this.FinishPlayHalfway() : "Close" === e &&
+                    this.FinishPlayEnd()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,7 +44,8 @@ class ItemHintItem extends(exports.ItemHintItemBase = ItemHintItemBase) {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.LevelSequencePlayer.BindSequenceCloseEvent(this.K3t)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .LevelSequencePlayer.BindSequenceCloseEvent(this.K3t)
     }
     OnBeforeDestroy() {
         this.LevelSequencePlayer && (this.LevelSequencePlayer.Clear(), this.LevelSequencePlayer = void 0)
@@ -56,13 +59,32 @@ class ItemHintItem extends(exports.ItemHintItemBase = ItemHintItemBase) {
     }
     InitData() {
         var e, t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Data.ItemId);
-        t && (e = t.Name, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), e = this.Data.ItemCount, this.GetText(2).SetText(e.toString()), e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByItemIdAndQuality(this.Data.ItemId, t.QualityId)) && (e = UE.Color.FromHex(e.TextColor), this.GetText(1).SetColor(e), this.GetText(3).SetColor(e), this.GetText(2).SetColor(e), this.zgi = t.QualityId), this.CurSequencePlayer = void 0
+        t && (e = t.Name, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), e = this.Data.ItemCount, this
+            .GetText(2)
+            .SetText(e.toString()), e = ConfigManager_1.ConfigManager.InventoryConfig
+            .GetItemQualityByItemIdAndQuality(this.Data.ItemId, t.QualityId)) && (e = UE.Color.FromHex(e
+                .TextColor), this.GetText(1)
+            .SetColor(e), this.GetText(3)
+            .SetColor(e), this.GetText(2)
+            .SetColor(e), this.zgi = t.QualityId), this.CurSequencePlayer = void 0
     }
     PlayStart() {
         this.LevelSequencePlayer.PlayLevelSequenceByName("Start"), this.CurSequencePlayer = "Start", this.Zgi()
     }
     Zgi() {
-        this.zgi && this.zgi >= AUDIO_EFFECT_RARE_LEVEL ? !ItemController_1.ItemController.LastItemHintAudioPlayedTime || Time_1.Time.Now - ItemController_1.ItemController.LastItemHintAudioPlayedTime > AUDIO_HINT_CD_MS || ItemController_1.ItemController.LastItemHintAudioLevel < 2 ? (AudioSystem_1.AudioSystem.PostEvent("play_ui_item_hint_in_list_rare"), ItemController_1.ItemController.LastItemHintAudioLevel = 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 55, "[Item] 播放高品质物品提示音效"), ItemController_1.ItemController.LastItemHintAudioPlayedTime = Time_1.Time.Now) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 55, "[Item] 物品音效冷却中，不播放音效") : !ItemController_1.ItemController.LastItemHintAudioPlayedTime || Time_1.Time.Now - ItemController_1.ItemController.LastItemHintAudioPlayedTime > AUDIO_HINT_CD_MS ? (AudioSystem_1.AudioSystem.PostEvent("play_ui_item_hint_in_list_normal"), ItemController_1.ItemController.LastItemHintAudioLevel = 1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 55, "[Item] 播放普通品质物品提示音效"), ItemController_1.ItemController.LastItemHintAudioPlayedTime = Time_1.Time.Now) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 55, "[Item] 物品提示音效冷却中，跳过播放")
+        this.zgi && this.zgi >= AUDIO_EFFECT_RARE_LEVEL ? !ItemController_1.ItemController
+            .LastItemHintAudioPlayedTime || Time_1.Time.Now - ItemController_1.ItemController
+            .LastItemHintAudioPlayedTime > AUDIO_HINT_CD_MS || ItemController_1.ItemController
+            .LastItemHintAudioLevel < 2 ? (AudioSystem_1.AudioSystem.PostEvent("play_ui_item_hint_in_list_rare"),
+                ItemController_1.ItemController.LastItemHintAudioLevel = 2, Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                    "Audio", 55, "[Item] 播放高品质物品提示音效"), ItemController_1.ItemController
+                .LastItemHintAudioPlayedTime = Time_1.Time.Now) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio",
+                55, "[Item] 物品音效冷却中，不播放音效") : !ItemController_1.ItemController.LastItemHintAudioPlayedTime || Time_1
+            .Time.Now - ItemController_1.ItemController.LastItemHintAudioPlayedTime > AUDIO_HINT_CD_MS ? (
+                AudioSystem_1.AudioSystem.PostEvent("play_ui_item_hint_in_list_normal"), ItemController_1
+                .ItemController.LastItemHintAudioLevel = 1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 55,
+                    "[Item] 播放普通品质物品提示音效"), ItemController_1.ItemController.LastItemHintAudioPlayedTime = Time_1
+                .Time.Now) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 55, "[Item] 物品提示音效冷却中，跳过播放")
     }
     PlayHalfway() {
         this.LevelSequencePlayer.PlayLevelSequenceByName("Move"), this.CurSequencePlayer = "Move"
@@ -71,7 +93,8 @@ class ItemHintItem extends(exports.ItemHintItemBase = ItemHintItemBase) {
         this.LevelSequencePlayer.PlayLevelSequenceByName("Close"), this.CurSequencePlayer = "Close"
     }
     OnActiveStatusChange(e) {
-        this.CurSequencePlayer && (e ? this.LevelSequencePlayer.PauseSequence() : this.LevelSequencePlayer.ResumeSequence())
+        this.CurSequencePlayer && (e ? this.LevelSequencePlayer.PauseSequence() : this.LevelSequencePlayer
+            .ResumeSequence())
     }
 }
 exports.ItemHintItem = ItemHintItem;

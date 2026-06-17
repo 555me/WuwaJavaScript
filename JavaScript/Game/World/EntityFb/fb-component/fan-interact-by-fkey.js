@@ -11,10 +11,12 @@ class FanInteractByFKey {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFanInteractByFKey(t, e) {
-        return (e || new FanInteractByFKey).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FanInteractByFKey)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFanInteractByFKey(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FanInteractByFKey).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FanInteractByFKey)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class FanInteractByFKey {
         return t.endObject()
     }
     static createFanInteractByFKey(t, e, a) {
-        return FanInteractByFKey.startFanInteractByFKey(t), FanInteractByFKey.addType(t, e), FanInteractByFKey.addTidInteractOptionText(t, a), FanInteractByFKey.endFanInteractByFKey(t)
+        return FanInteractByFKey.startFanInteractByFKey(t), FanInteractByFKey.addType(t, e), FanInteractByFKey
+            .addTidInteractOptionText(t, a), FanInteractByFKey.endFanInteractByFKey(t)
     }
 }
 exports.FanInteractByFKey = FanInteractByFKey;

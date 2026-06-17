@@ -6,7 +6,8 @@ const ModelManager_1 = require("../../../../../../Manager/ModelManager"),
     DockyardBackpackPanelModelBase_1 = require("../Base/DockyardBackpackPanelModelBase");
 class DockyardTrawlBackpackPanelModel extends DockyardBackpackPanelModelBase_1.DockyardBackpackPanelModelBase {
     GetIsTrawlOpen() {
-        return ModelManager_1.ModelManager.FishingModel.IsInDock && ModelManager_1.ModelManager.DockyardModel.IsTrawlOpen
+        return ModelManager_1.ModelManager.FishingModel.IsInDock && ModelManager_1.ModelManager.DockyardModel
+            .IsTrawlOpen
     }
     GetIsBackToWareHouseOpen() {
         return this.ViewModel?.IsTrawlInteractive?.() ?? !1

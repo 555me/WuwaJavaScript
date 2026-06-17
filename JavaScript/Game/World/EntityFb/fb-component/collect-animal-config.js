@@ -12,10 +12,12 @@ class CollectAnimalConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCollectAnimalConfig(t, i) {
-        return (i || new CollectAnimalConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CollectAnimalConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCollectAnimalConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CollectAnimalConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CollectAnimalConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class CollectAnimalConfig {
     }
     partsMap(t, i) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (i || new collect_animal_parts_config_js_1.CollectAnimalPartsConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new collect_animal_parts_config_js_1.CollectAnimalPartsConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     partsMapLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class CollectAnimalConfig {
         return t.endObject()
     }
     static createCollectAnimalConfig(t, i, e) {
-        return CollectAnimalConfig.startCollectAnimalConfig(t), CollectAnimalConfig.addType(t, i), CollectAnimalConfig.addPartsMap(t, e), CollectAnimalConfig.endCollectAnimalConfig(t)
+        return CollectAnimalConfig.startCollectAnimalConfig(t), CollectAnimalConfig.addType(t, i),
+            CollectAnimalConfig.addPartsMap(t, e), CollectAnimalConfig.endCollectAnimalConfig(t)
     }
 }
 exports.CollectAnimalConfig = CollectAnimalConfig;

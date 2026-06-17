@@ -16,7 +16,13 @@ class RegressBpLevelUpTipsView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        void 0 === e || void 0 === e.PrevLevel ? (this.GetItem(2)?.SetUIActive(!1), this.GetText(3)?.SetUIActive(!0)) : (this.GetItem(2)?.SetUIActive(!0), this.GetText(3)?.SetUIActive(!1), this.GetText(0)?.SetText(e.PrevLevel?.toString() ?? ""), this.GetText(1)?.SetText(e.CurLevel?.toString() ?? "")), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+        void 0 === e || void 0 === e.PrevLevel ? (this.GetItem(2)
+            ?.SetUIActive(!1), this.GetText(3)
+            ?.SetUIActive(!0)) : (this.GetItem(2)
+            ?.SetUIActive(!0), this.GetText(3)
+            ?.SetUIActive(!1), this.GetText(0)
+            ?.SetText(e.PrevLevel?.toString() ?? ""), this.GetText(1)
+            ?.SetText(e.CurLevel?.toString() ?? "")), TimerSystem_1.GameplayTimerSystem.Delay(() => {
             this.CloseMe()
         }, 2e3)
     }

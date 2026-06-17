@@ -12,7 +12,8 @@ class PhantomManageConfigPanelHandle extends SpecialPanelHandleBase_1.SpecialPan
         }, this.Jo1 = (e, a) => {
             let t = 0,
                 n = 0;
-            return e.IsValid() && (t = e.RootUIComp.hierarchyIndex), a.IsValid() && (n = a.RootUIComp.hierarchyIndex), t !== n ? t - n : -1
+            return e.IsValid() && (t = e.RootUIComp.hierarchyIndex), a.IsValid() && (n = a.RootUIComp
+                .hierarchyIndex), t !== n ? t - n : -1
         }
     }
     AddNavigationListener(e, a, t) {
@@ -21,7 +22,9 @@ class PhantomManageConfigPanelHandle extends SpecialPanelHandleBase_1.SpecialPan
     }
     FindNextFocusListener(e, a) {
         var e = this.Ord.get(e) ?? [];
-        a.IsCanFocus() || (a = e.indexOf(a), 0 === e.length) || a <= 0 || (e = this.qrd(e, a - 1, -1, -1)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e.RootUIComp, !0)
+        a.IsCanFocus() || (a = e.indexOf(a), 0 === e.length) || a <= 0 || (e = this.qrd(e, a - 1, -1, -1)) &&
+            ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e
+                .RootUIComp, !0)
     }
 }
 exports.PhantomManageConfigPanelHandle = PhantomManageConfigPanelHandle;

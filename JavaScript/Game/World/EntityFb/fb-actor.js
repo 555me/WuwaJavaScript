@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 var actor_ref_js_1 = require("./fb-actor/actor-ref.js");
 Object.defineProperty(exports, "ActorRef", {
     enumerable: !0,
-    get: function() {
+    get: function () {
         return actor_ref_js_1.ActorRef
     }
 });

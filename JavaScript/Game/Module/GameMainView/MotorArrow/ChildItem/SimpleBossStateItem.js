@@ -7,7 +7,8 @@ const UE = require("ue"),
     HpBufferStateMachine_1 = require("../../../BattleUi/Views/HeadState/HpBufferStateMachine");
 class SimpleBossStateItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.DGg = void 0, this.nKu = void 0, this.aKu = void 0, this.yKd = void 0, this.UGg = 0, this.cnt = new HpBufferStateMachine_1.HpBufferStateMachine
+        super(...arguments), this.DGg = void 0, this.nKu = void 0, this.aKu = void 0, this.yKd = void 0, this
+            .UGg = 0, this.cnt = new HpBufferStateMachine_1.HpBufferStateMachine
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,10 +23,14 @@ class SimpleBossStateItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.DGg = this.GetText(1), this.nKu = this.GetSprite(7), this.aKu = this.GetSprite(10), this.yKd = this.GetSprite(9), this.GetSprite(14).SetUIActive(!1)
+        this.DGg = this.GetText(1), this.nKu = this.GetSprite(7), this.aKu = this.GetSprite(10), this.yKd = this
+            .GetSprite(9), this.GetSprite(14)
+            .SetUIActive(!1)
     }
     OnBeforeShow() {
-        this.GetItem(11).SetUIActive(!1), this.GetText(0).SetUIActive(!1)
+        this.GetItem(11)
+            .SetUIActive(!1), this.GetText(0)
+            .SetUIActive(!1)
     }
     OnBeforeHide() {
         this.ist()
@@ -49,10 +54,14 @@ class SimpleBossStateItem extends UiPanelBase_1.UiPanelBase {
     }
     fst(t) {
         var i;
-        t < this.cnt.TargetPercent && (i = this.cnt.IsOriginState(), this.cnt.GetHit(t, this.cnt.CurrentPercent), i && !this.cnt.IsOriginState() && this.ast(this.cnt.CurrentPercent), this.GetItem(8).SetUIActive(!0))
+        t < this.cnt.TargetPercent && (i = this.cnt.IsOriginState(), this.cnt.GetHit(t, this.cnt
+            .CurrentPercent), i && !this.cnt.IsOriginState() && this.ast(this.cnt.CurrentPercent), this
+            .GetItem(8)
+            .SetUIActive(!0))
     }
     ist() {
-        this.GetItem(8).SetUIActive(!1), this.cnt.Reset()
+        this.GetItem(8)
+            .SetUIActive(!1), this.cnt.Reset()
     }
     ast(t) {
         this.yKd?.SetFillAmount(t)

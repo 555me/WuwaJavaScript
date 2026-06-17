@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbLevelAIState_1 = require("./FbLevelAIState");
 class FbLevelAIComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Dxh = !1, this.Bxh = void 0, this.JRh = !1, this.ZRh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Dxh = !1, this.Bxh = void 0, this.JRh = !1, this
+            .ZRh = void 0
     }
     static Create(t) {
         if (t) return new FbLevelAIComponent(t)

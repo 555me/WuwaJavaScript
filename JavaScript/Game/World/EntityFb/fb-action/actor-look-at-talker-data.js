@@ -11,10 +11,12 @@ class ActorLookAtTalkerData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsActorLookAtTalkerData(t, a) {
-        return (a || new ActorLookAtTalkerData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new ActorLookAtTalkerData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorLookAtTalkerData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ActorLookAtTalkerData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ActorLookAtTalkerData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ActorLookAtTalkerData {
         return t.endObject()
     }
     static createActorLookAtTalkerData(t, a, r) {
-        return ActorLookAtTalkerData.startActorLookAtTalkerData(t), ActorLookAtTalkerData.addType(t, a), ActorLookAtTalkerData.addLock(t, r), ActorLookAtTalkerData.endActorLookAtTalkerData(t)
+        return ActorLookAtTalkerData.startActorLookAtTalkerData(t), ActorLookAtTalkerData.addType(t, a),
+            ActorLookAtTalkerData.addLock(t, r), ActorLookAtTalkerData.endActorLookAtTalkerData(t)
     }
 }
 exports.ActorLookAtTalkerData = ActorLookAtTalkerData;

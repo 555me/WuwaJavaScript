@@ -14,7 +14,8 @@ class SpecialEnergyBarNumItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetNum(e) {
-        this.wst !== e && (this.wst = e, this.GetText(0)?.SetText(e.toString()))
+        this.wst !== e && (this.wst = e, this.GetText(0)
+            ?.SetText(e.toString()))
     }
 }
 exports.SpecialEnergyBarNumItem = SpecialEnergyBarNumItem;

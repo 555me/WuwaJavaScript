@@ -14,8 +14,11 @@ class RacingBetsDangoSkillItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, r) {
-        e = DangoManager_1.DangoManager.GetDangoData(e.DangoId), this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(0)), e = e.GetSkillConfig();
-        this.GetText(1).ShowTextNew(e.Name), this.GetText(2).ShowTextNew(e.Desc)
+        e = DangoManager_1.DangoManager.GetDangoData(e.DangoId), this.SetTextureShowUntilLoaded(e.Icon, this
+            .GetTexture(0)), e = e.GetSkillConfig();
+        this.GetText(1)
+            .ShowTextNew(e.Name), this.GetText(2)
+            .ShowTextNew(e.Desc)
     }
 }
 exports.RacingBetsDangoSkillItem = RacingBetsDangoSkillItem;

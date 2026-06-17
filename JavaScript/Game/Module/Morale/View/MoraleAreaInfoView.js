@@ -16,18 +16,22 @@ const UE = require("ue"),
     MoraleSumLvInfoPanel_1 = require("./MoraleSumLvInfoPanel");
 class MoraleAreaInfoView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.PopupCaption = void 0, this.SumLvInfoPanel = void 0, this.FlagMonsterInfoPanel = void 0, this.MapPanel = void 0, this.SmallFlagDescPanel = void 0, this.AreaData = void 0, this.FlagData = void 0, this.Model = void 0, this.LastLightBgPath = "", this.V2i = () => {
-            this.CloseMe()
-        }, this.N$1 = t => {
-            this.SelectFlagId(t)
-        }, this.G$1 = t => {
-            this.SelectFlag(t), this.FlagMonsterInfoPanel.PlayEnter(), this.Cau()
-        }, this.V$1 = () => {
-            var t = ModelManager_1.ModelManager.MoraleModel?.IsMoraleGameOver() ? "Morale_title_39" : "Morale_title_21";
-            this.SmallFlagDescPanel.SetActive(!0), this.SmallFlagDescPanel.UpdateDesc(t)
-        }, this.sDu = () => {
-            ModelManager_1.ModelManager.MoraleModel?.TrackAreaExploreBox(this.AreaData.Id)
-        }
+        super(...arguments), this.OpenParam = void 0, this.PopupCaption = void 0, this.SumLvInfoPanel = void 0,
+            this.FlagMonsterInfoPanel = void 0, this.MapPanel = void 0, this.SmallFlagDescPanel = void 0, this
+            .AreaData = void 0, this.FlagData = void 0, this.Model = void 0, this.LastLightBgPath = "", this
+            .V2i = () => {
+                this.CloseMe()
+            }, this.N$1 = t => {
+                this.SelectFlagId(t)
+            }, this.G$1 = t => {
+                this.SelectFlag(t), this.FlagMonsterInfoPanel.PlayEnter(), this.Cau()
+            }, this.V$1 = () => {
+                var t = ModelManager_1.ModelManager.MoraleModel?.IsMoraleGameOver() ? "Morale_title_39" :
+                    "Morale_title_21";
+                this.SmallFlagDescPanel.SetActive(!0), this.SmallFlagDescPanel.UpdateDesc(t)
+            }, this.sDu = () => {
+                ModelManager_1.ModelManager.MoraleModel?.TrackAreaExploreBox(this.AreaData.Id)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -57,17 +61,25 @@ class MoraleAreaInfoView extends UiViewBase_1.UiViewBase {
         ]
     }
     Es_() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, this.constructor.name, ["DataParam", this.OpenParam]), this.Model = ModelManager_1.ModelManager.MoraleModel;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, this.constructor.name, ["DataParam", this
+            .OpenParam
+        ]), this.Model = ModelManager_1.ModelManager.MoraleModel;
         var t = this.OpenParam?.AreaId ?? this.Model.AreaDataList[0].Id,
-            t = (this.AreaData = this.Model.GetAreaData(t), this.OpenParam?.FlagId ?? this.AreaData.GetDefaultSelectFlagId());
+            t = (this.AreaData = this.Model.GetAreaData(t), this.OpenParam?.FlagId ?? this.AreaData
+                .GetDefaultSelectFlagId());
         this.FlagData = this.AreaData.GetFlag(t)
     }
     async OnBeforeStartAsync() {
-        this.Es_(), await super.OnBeforeStartAsync(), this.PopupCaption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.PopupCaption.SetCloseCallBack(this.V2i), this.PopupCaption.SetHelpBtnActive(!1);
+        this.Es_(), await super.OnBeforeStartAsync(), this.PopupCaption = new PopupCaptionItem_1
+            .PopupCaptionItem(this.GetItem(0)), this.PopupCaption.SetCloseCallBack(this.V2i), this.PopupCaption
+            .SetHelpBtnActive(!1);
         var t = this.GetItem(1),
-            t = (this.SumLvInfoPanel = new MoraleSumLvInfoPanel_1.MoraleSumLvInfoPanel, await this.SumLvInfoPanel.Init(t), this.GetItem(4)),
-            t = (this.FlagMonsterInfoPanel = new MoraleFlagMonsterInfoPanel_1.MoraleFlagMonsterInfoPanel, await this.FlagMonsterInfoPanel.Init(t), this.GetItem(13));
-        this.SmallFlagDescPanel = new MoraleAreaInfoFlagDescPanel_1.MoraleAreaInfoFlagDescPanel, await this.SmallFlagDescPanel.Init(t), await this.UpdateMapData(), await this.pau()
+            t = (this.SumLvInfoPanel = new MoraleSumLvInfoPanel_1.MoraleSumLvInfoPanel, await this
+                .SumLvInfoPanel.Init(t), this.GetItem(4)),
+            t = (this.FlagMonsterInfoPanel = new MoraleFlagMonsterInfoPanel_1.MoraleFlagMonsterInfoPanel,
+                await this.FlagMonsterInfoPanel.Init(t), this.GetItem(13));
+        this.SmallFlagDescPanel = new MoraleAreaInfoFlagDescPanel_1.MoraleAreaInfoFlagDescPanel, await this
+            .SmallFlagDescPanel.Init(t), await this.UpdateMapData(), await this.pau()
     }
     async OnPlayingStartSequenceAsync() {
         await super.OnPlayingStartSequenceAsync(), this.MapPanel.PlayStartSequence()
@@ -83,24 +95,38 @@ class MoraleAreaInfoView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeDestroy() {}
     UpdateData() {
-        this.SumLvInfoPanel.UpdateData(), this.MapPanel.UpdateData(), this.SelectFlag(this.FlagData), this.PopupCaption.SetTitleLocalText(this.AreaData.Config.Name), this.UpdateSmallFlagNumPercent(), this.UpdateFlagBoxNumPercent(), this.UpdateExploreBoxNumPercent()
+        this.SumLvInfoPanel.UpdateData(), this.MapPanel.UpdateData(), this.SelectFlag(this.FlagData), this
+            .PopupCaption.SetTitleLocalText(this.AreaData.Config.Name), this.UpdateSmallFlagNumPercent(), this
+            .UpdateFlagBoxNumPercent(), this.UpdateExploreBoxNumPercent()
     }
     UpdateSmallFlagNumPercent() {
         var t;
-        ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleIsShowSmallFlagProgress() ? (t = this.Model.IsMoraleGameOver(), this.GetItem(3)?.SetUIActive(!t), t || (t = this.AreaData.GetAreaFlagTotalNum(0), t = this.AreaData.GetAreaFlagActiveNum(0) + "/" + t, this.GetText(17)?.SetText(t))) : this.GetItem(3)?.SetUIActive(!1)
+        ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleIsShowSmallFlagProgress() ? (t = this.Model
+                .IsMoraleGameOver(), this.GetItem(3)
+                ?.SetUIActive(!t), t || (t = this.AreaData.GetAreaFlagTotalNum(0), t = this.AreaData
+                    .GetAreaFlagActiveNum(0) + "/" + t, this.GetText(17)
+                    ?.SetText(t))) : this.GetItem(3)
+            ?.SetUIActive(!1)
     }
     UpdateFlagBoxNumPercent() {
         var t = this.AreaData.GetAllFlagBoxTotalCount(),
             t = this.AreaData.GetAllFlagBoxReceivedCount() + "/" + t;
-        this.GetText(15)?.SetText(t)
+        this.GetText(15)
+            ?.SetText(t)
     }
     UpdateExploreBoxNumPercent() {
-        var t, i, e, s = this.GetButton(19)?.RootUIComp,
+        var t, i, e, s = this.GetButton(19)
+            ?.RootUIComp,
             a = this.GetItem(18);
-        ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleHighFlagUnFinishIsShowExploreBoxProgress() || this.AreaData.HighDifficultyFlagSomeActive() ? (t = this.AreaData.ExploreBoxTotalCount, e = (i = this.AreaData.ExploreBoxReceivedCount) + "/" + t, this.GetText(16)?.SetText(e), a?.SetUIActive(!0), s?.SetUIActive(i < t)) : (a?.SetUIActive(!1), s?.SetUIActive(!1))
+        ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleHighFlagUnFinishIsShowExploreBoxProgress() || this
+            .AreaData.HighDifficultyFlagSomeActive() ? (t = this.AreaData.ExploreBoxTotalCount, e = (i = this
+                    .AreaData.ExploreBoxReceivedCount) + "/" + t, this.GetText(16)
+                ?.SetText(e), a?.SetUIActive(!0), s?.SetUIActive(i < t)) : (a?.SetUIActive(!1), s?.SetUIActive(!
+                1))
     }
     SelectFlag(t) {
-        this.FlagData = t, this.UpdateSelectFlagState(), this.FlagMonsterInfoPanel.UpdateData(this.FlagData), this.MapPanel.UpdateFlagState()
+        this.FlagData = t, this.UpdateSelectFlagState(), this.FlagMonsterInfoPanel.UpdateData(this.FlagData),
+            this.MapPanel.UpdateFlagState()
     }
     SelectFlagId(t) {
         this.FlagData = this.AreaData.GetFlag(t), this.SelectFlag(this.FlagData)
@@ -108,7 +134,9 @@ class MoraleAreaInfoView extends UiViewBase_1.UiViewBase {
     async UpdateMapData() {
         this.MapPanel && (this.MapPanel.Destroy(), this.MapPanel = void 0);
         var t = 5 + this.AreaData.Id - 1;
-        this.GetItem(t)?.SetUIActive(!0), this.MapPanel = new MoraleAreaInfoMapPanel_1.MoraleAreaInfoMapPanel, this.MapPanel.ClickCallback = this.G$1, await this.MapPanel.Init(this.AreaData, this.GetItem(t))
+        this.GetItem(t)
+            ?.SetUIActive(!0), this.MapPanel = new MoraleAreaInfoMapPanel_1.MoraleAreaInfoMapPanel, this
+            .MapPanel.ClickCallback = this.G$1, await this.MapPanel.Init(this.AreaData, this.GetItem(t))
     }
     async pau() {
         var t = this.GetTexture(10),
@@ -120,16 +148,19 @@ class MoraleAreaInfoView extends UiViewBase_1.UiViewBase {
     }
     async Cau() {
         var t, i = this.FlagData.TypeConfig.DescLightPath;
-        this.LastLightBgPath !== i && (this.LastLightBgPath = i, t = this.GetTexture(11), await this.SetTextureAsync(i, t))
+        this.LastLightBgPath !== i && (this.LastLightBgPath = i, t = this.GetTexture(11), await this
+            .SetTextureAsync(i, t))
     }
     UpdateSelectFlagState() {
         const i = this.FlagData;
-        this.AreaData.GetUiFlagList().forEach(t => {
-            t.SetSelectState(t.Id === i.Id)
-        })
+        this.AreaData.GetUiFlagList()
+            .forEach(t => {
+                t.SetSelectState(t.Id === i.Id)
+            })
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        return t && !(t.length <= 0) && "BossFlag" === t[0] ? this.MapPanel?.GetGuideUiItemAndUiItemForShowEx(t) : void 0
+        return t && !(t.length <= 0) && "BossFlag" === t[0] ? this.MapPanel?.GetGuideUiItemAndUiItemForShowEx(
+            t) : void 0
     }
 }
 exports.MoraleAreaInfoView = MoraleAreaInfoView;

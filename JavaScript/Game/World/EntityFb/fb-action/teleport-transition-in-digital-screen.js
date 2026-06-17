@@ -11,10 +11,13 @@ class TeleportTransitionInDigitalScreen {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTeleportTransitionInDigitalScreen(t, e) {
-        return (e || new TeleportTransitionInDigitalScreen).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TeleportTransitionInDigitalScreen)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTeleportTransitionInDigitalScreen(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TeleportTransitionInDigitalScreen).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new TeleportTransitionInDigitalScreen)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class TeleportTransitionInDigitalScreen {
         return t.endObject()
     }
     static createTeleportTransitionInDigitalScreen(t, e, i) {
-        return TeleportTransitionInDigitalScreen.startTeleportTransitionInDigitalScreen(t), TeleportTransitionInDigitalScreen.addType(t, e), TeleportTransitionInDigitalScreen.addConfigId(t, i), TeleportTransitionInDigitalScreen.endTeleportTransitionInDigitalScreen(t)
+        return TeleportTransitionInDigitalScreen.startTeleportTransitionInDigitalScreen(t),
+            TeleportTransitionInDigitalScreen.addType(t, e), TeleportTransitionInDigitalScreen.addConfigId(t, i),
+            TeleportTransitionInDigitalScreen.endTeleportTransitionInDigitalScreen(t)
     }
 }
 exports.TeleportTransitionInDigitalScreen = TeleportTransitionInDigitalScreen;

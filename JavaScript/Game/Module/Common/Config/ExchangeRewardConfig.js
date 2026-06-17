@@ -22,11 +22,13 @@ class ExchangeRewardConfig extends ConfigBase_1.ConfigBase {
             var t, i, o = e.PreviewReward,
                 n = n || ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
             let a = void 0;
-            if (o.has(n)) a = o.get(n).MapIntInt;
+            if (o.has(n)) a = o.get(n)
+                .MapIntInt;
             else
                 for (let e = n - 1; 0 <= e; e--)
                     if (o.has(e)) {
-                        a = o.get(e).MapIntInt;
+                        a = o.get(e)
+                            .MapIntInt;
                         break
                     } if (!a) {
                 var d = e.RewardId;
@@ -37,7 +39,8 @@ class ExchangeRewardConfig extends ConfigBase_1.ConfigBase {
                         if (d.has(e)) {
                             r = d.get(e);
                             break
-                        } 0 < r && (e = DropPackageById_1.configDropPackageById.GetConfig(r)) && (a = e.DropPreview)
+                        } 0 < r && (e = DropPackageById_1.configDropPackageById.GetConfig(r)) && (a = e
+                    .DropPreview)
             }
             for ([t, i] of a) {
                 var g = [{
@@ -50,19 +53,24 @@ class ExchangeRewardConfig extends ConfigBase_1.ConfigBase {
         return r
     }
     GetExchangeRewardMaxCount(e) {
-        return this.GetExchangeRewardConfig(e).MaxCount
+        return this.GetExchangeRewardConfig(e)
+            .MaxCount
     }
     GetShareMaxCount(e) {
-        return this.GetExchangeShareConfig(e).MaxCount
+        return this.GetExchangeShareConfig(e)
+            .MaxCount
     }
     GetShareCost(e) {
-        return this.GetExchangeShareConfig(e).Cost
+        return this.GetExchangeShareConfig(e)
+            .Cost
     }
     GetExchangeCost(e) {
-        return this.GetExchangeRewardConfig(e)?.Cost
+        return this.GetExchangeRewardConfig(e)
+            ?.Cost
     }
     GetExchangeShareId(e) {
-        return this.GetExchangeRewardConfig(e)?.SharedId
+        return this.GetExchangeRewardConfig(e)
+            ?.SharedId
     }
 }
 exports.ExchangeRewardConfig = ExchangeRewardConfig;

@@ -15,7 +15,10 @@ class FbPickInteractComponent {
     }
     get PickInteractType() {
         var t, e;
-        return !this.F$h && (this.F$h = !0, t = this.FbDataInternal.pickInteractTypeType(), e = UnionPickInteractionHelper_1.UnionPickInteractionHelper.GetUnionPickInteractionObject(t)) && (this.N$h = UnionPickInteractionHelper_1.UnionPickInteractionHelper.ReadUnionPickInteraction(t, this.FbDataInternal.pickInteractType(e))), this.N$h
+        return !this.F$h && (this.F$h = !0, t = this.FbDataInternal.pickInteractTypeType(), e =
+            UnionPickInteractionHelper_1.UnionPickInteractionHelper.GetUnionPickInteractionObject(t)) && (this
+            .N$h = UnionPickInteractionHelper_1.UnionPickInteractionHelper.ReadUnionPickInteraction(t, this
+                .FbDataInternal.pickInteractType(e))), this.N$h
     }
 }
 exports.FbPickInteractComponent = FbPickInteractComponent;

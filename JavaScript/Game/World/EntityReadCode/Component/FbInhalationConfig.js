@@ -12,11 +12,16 @@ class FbInhalationConfig {
         if (n) return new FbInhalationConfig(n)
     }
     get InhalationMatching() {
-        return this.eYh || (this.eYh = !0, this.tYh = FbInhalationMatching_1.FbInhalationMatching.Create(this.FbDataInternal.inhalationMatching())), this.tYh
+        return this.eYh || (this.eYh = !0, this.tYh = FbInhalationMatching_1.FbInhalationMatching.Create(this
+            .FbDataInternal.inhalationMatching())), this.tYh
     }
     get InhalationPerformance() {
         var n, t;
-        return !this.iYh && (this.iYh = !0, n = this.FbDataInternal.inhalationPerformanceType(), t = UnionInhalationPerformanceHelper_1.UnionInhalationPerformanceHelper.GetUnionInhalationPerformanceObject(n)) && (this.rYh = UnionInhalationPerformanceHelper_1.UnionInhalationPerformanceHelper.ReadUnionInhalationPerformance(n, this.FbDataInternal.inhalationPerformance(t))), this.rYh
+        return !this.iYh && (this.iYh = !0, n = this.FbDataInternal.inhalationPerformanceType(), t =
+            UnionInhalationPerformanceHelper_1.UnionInhalationPerformanceHelper
+            .GetUnionInhalationPerformanceObject(n)) && (this.rYh = UnionInhalationPerformanceHelper_1
+            .UnionInhalationPerformanceHelper.ReadUnionInhalationPerformance(n, this.FbDataInternal
+                .inhalationPerformance(t))), this.rYh
     }
 }
 exports.FbInhalationConfig = FbInhalationConfig;

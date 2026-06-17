@@ -16,7 +16,8 @@ class FishingItemFilter extends CommonFilter_1.CommonFilter {
         }
     }
     OnInitFilterMap() {
-        this.FilterMap.set(31, this.GetFishingItemTech), this.FilterMap.set(32, this.GetFishingItemTime), this.FilterMap.set(33, this.GetFishingItemArea), this.FilterMap.set(34, this.GetFishingItemType)
+        this.FilterMap.set(31, this.GetFishingItemTech), this.FilterMap.set(32, this.GetFishingItemTime), this
+            .FilterMap.set(33, this.GetFishingItemArea), this.FilterMap.set(34, this.GetFishingItemType)
     }
 }
 exports.FishingItemFilter = FishingItemFilter;

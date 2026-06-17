@@ -11,10 +11,12 @@ class TimePeriod {
         return this.bb_pos = i, this.bb = e, this
     }
     static getRootAsTimePeriod(i, e) {
-        return (e || new TimePeriod).__init(i.readInt32(i.position()) + i.position(), i)
+        return (e || new TimePeriod)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsTimePeriod(i, e) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TimePeriod).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TimePeriod)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class TimePeriod {
         return i.endObject()
     }
     static createTimePeriod(i, e, t, r) {
-        return TimePeriod.startTimePeriod(i), TimePeriod.addType(i, e), TimePeriod.addCompare(i, t), TimePeriod.addTimePeriod(i, r), TimePeriod.endTimePeriod(i)
+        return TimePeriod.startTimePeriod(i), TimePeriod.addType(i, e), TimePeriod.addCompare(i, t), TimePeriod
+            .addTimePeriod(i, r), TimePeriod.endTimePeriod(i)
     }
 }
 exports.TimePeriod = TimePeriod;

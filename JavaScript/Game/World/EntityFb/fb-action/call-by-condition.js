@@ -13,18 +13,22 @@ class CallByCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCallByCondition(t, i) {
-        return (i || new CallByCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CallByCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCallByCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CallByCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CallByCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     conditions(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new conditions_js_1.Conditions).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new conditions_js_1.Conditions)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     trueActions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     trueActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -32,7 +36,8 @@ class CallByCondition {
     }
     falseActions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     falseActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -70,7 +75,8 @@ class CallByCondition {
         return t.endObject()
     }
     static createCallByCondition(t, i, s, n) {
-        return CallByCondition.startCallByCondition(t), CallByCondition.addConditions(t, i), CallByCondition.addTrueActions(t, s), CallByCondition.addFalseActions(t, n), CallByCondition.endCallByCondition(t)
+        return CallByCondition.startCallByCondition(t), CallByCondition.addConditions(t, i), CallByCondition
+            .addTrueActions(t, s), CallByCondition.addFalseActions(t, n), CallByCondition.endCallByCondition(t)
     }
 }
 exports.CallByCondition = CallByCondition;

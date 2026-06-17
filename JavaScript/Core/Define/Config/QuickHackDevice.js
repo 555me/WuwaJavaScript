@@ -26,10 +26,12 @@ class QuickHackDevice {
         return this.targetscreenradius()
     }
     get OnScreenTargetGameplayCueIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.onscreentargetgameplaycueidsLength(), this.onscreentargetgameplaycueids, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.onscreentargetgameplaycueidsLength(), this
+            .onscreentargetgameplaycueids, this)
     }
     get TargetGameplayCueIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.targetgameplaycueidsLength(), this.targetgameplaycueids, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.targetgameplaycueidsLength(), this.targetgameplaycueids,
+            this)
     }
     get OnScreenTargetTag() {
         return this.onscreentargettag()
@@ -74,7 +76,8 @@ class QuickHackDevice {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsQuickHackDevice(t, i) {
-        return (i || new QuickHackDevice).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new QuickHackDevice)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -93,7 +96,9 @@ class QuickHackDevice {
     }
     skillidsArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     refreshskilllistbytarget() {
         var t = this.J7.__offset(this.z7, 8);
@@ -124,7 +129,9 @@ class QuickHackDevice {
     }
     onscreentargetgameplaycueidsArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetTargetgameplaycueidsAt(t) {
         return this.targetgameplaycueids(t)
@@ -139,17 +146,21 @@ class QuickHackDevice {
     }
     targetgameplaycueidsArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     onscreentargettag(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     selecttargettag(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     ramresourcetype() {
         var t = this.J7.__offset(this.z7, 24);

@@ -36,14 +36,17 @@ class MotorcycleDiyDecoratePanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.aSf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.hSf, this.GetItem(4).GetOwner()), this.SetEditable(!0)
+        this.aSf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.hSf, this.GetItem(4)
+            .GetOwner()), this.SetEditable(!0)
     }
     Refresh(e) {
         e = e.map((e, t) => new MotorcycleDiyDefine_1.MotorcycleDiyOutlookBoxItemData(3, e, t));
-        this.aSf.RefreshByData(e), this.GetItem(5).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewDecorationByAnyPart())
+        this.aSf.RefreshByData(e), this.GetItem(5)
+            .SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewDecorationByAnyPart())
     }
     SetEditable(e) {
-        this.GetItem(6).SetUIActive(!e)
+        this.GetItem(6)
+            .SetUIActive(!e)
     }
 }
 exports.MotorcycleDiyDecoratePanel = MotorcycleDiyDecoratePanel;

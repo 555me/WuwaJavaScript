@@ -13,7 +13,12 @@ class TsAnimNotifyFootstepAudio extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, s) {
         var t, e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !((e.GetEntityNoBlueprint()?.GetComponent(221))?.HasTag(1654452863) || (t = e.GetEntityNoBlueprint()?.GetComponent(205), e = e.GetEntityNoBlueprint()?.GetComponent(64), !t) || !e || (t.ChangeFootstepVariant(this.Variant), e.PostFootstepVoice(), 0))
+        return e instanceof TsBaseCharacter_1.default && !((e.GetEntityNoBlueprint()
+                ?.GetComponent(221))
+            ?.HasTag(1654452863) || (t = e.GetEntityNoBlueprint()
+                ?.GetComponent(205), e = e.GetEntityNoBlueprint()
+                ?.GetComponent(64), !t) || !e || (t.ChangeFootstepVariant(this.Variant), e
+                .PostFootstepVoice(), 0))
     }
     GetNotifyName() {
         return "脚步音效"

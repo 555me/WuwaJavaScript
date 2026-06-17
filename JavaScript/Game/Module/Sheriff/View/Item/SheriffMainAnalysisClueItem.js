@@ -16,10 +16,15 @@ class SheriffMainAnalysisClueItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).SetActive(!1), this.GetButton(4).RootUIComp.SetUIActive(!1), this.GetItem(3).SetUIActive(!1)
+        this.GetExtendToggle(0)
+            .SetActive(!1), this.GetButton(4)
+            .RootUIComp.SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(!1)
     }
     Refresh(e) {
-        this.SetUiActive(void 0 !== e), void 0 !== e && (e = ConfigManager_1.ConfigManager.SheriffConfig.GetClueConfigById(e), this.GetText(1).ShowTextNew(e.Name), this.SetTextureByPath(e.Icon, this.GetTexture(2)))
+        this.SetUiActive(void 0 !== e), void 0 !== e && (e = ConfigManager_1.ConfigManager.SheriffConfig
+            .GetClueConfigById(e), this.GetText(1)
+            .ShowTextNew(e.Name), this.SetTextureByPath(e.Icon, this.GetTexture(2)))
     }
 }
 exports.SheriffMainAnalysisClueItem = SheriffMainAnalysisClueItem;

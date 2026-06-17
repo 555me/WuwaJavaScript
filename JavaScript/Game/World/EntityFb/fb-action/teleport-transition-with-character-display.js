@@ -11,10 +11,13 @@ class TeleportTransitionWithCharacterDisplay {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTeleportTransitionWithCharacterDisplay(t, i) {
-        return (i || new TeleportTransitionWithCharacterDisplay).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TeleportTransitionWithCharacterDisplay)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTeleportTransitionWithCharacterDisplay(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TeleportTransitionWithCharacterDisplay).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new TeleportTransitionWithCharacterDisplay)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class TeleportTransitionWithCharacterDisplay {
         return t.endObject()
     }
     static createTeleportTransitionWithCharacterDisplay(t, i, r) {
-        return TeleportTransitionWithCharacterDisplay.startTeleportTransitionWithCharacterDisplay(t), TeleportTransitionWithCharacterDisplay.addType(t, i), TeleportTransitionWithCharacterDisplay.addStyleId(t, r), TeleportTransitionWithCharacterDisplay.endTeleportTransitionWithCharacterDisplay(t)
+        return TeleportTransitionWithCharacterDisplay.startTeleportTransitionWithCharacterDisplay(t),
+            TeleportTransitionWithCharacterDisplay.addType(t, i), TeleportTransitionWithCharacterDisplay.addStyleId(
+                t, r), TeleportTransitionWithCharacterDisplay.endTeleportTransitionWithCharacterDisplay(t)
     }
 }
 exports.TeleportTransitionWithCharacterDisplay = TeleportTransitionWithCharacterDisplay;

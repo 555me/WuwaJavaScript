@@ -21,7 +21,8 @@ class SCreatureGenAreaExportDefine {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsSCreatureGenAreaExportDefine(t, e) {
-        return (e || new SCreatureGenAreaExportDefine).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SCreatureGenAreaExportDefine)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     shapetype() {
         var t = this.J7.__offset(this.z7, 4);
@@ -32,7 +33,8 @@ class SCreatureGenAreaExportDefine {
     }
     transforms(t, e) {
         var r = this.J7.__offset(this.z7, 6);
-        return r ? (e || new IntVector_1.IntVector).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new IntVector_1.IntVector)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     transformsLength() {
         var t = this.J7.__offset(this.z7, 6);

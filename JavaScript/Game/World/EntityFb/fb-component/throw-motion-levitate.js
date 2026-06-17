@@ -12,10 +12,12 @@ class ThrowMotionLevitate {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsThrowMotionLevitate(t, i) {
-        return (i || new ThrowMotionLevitate).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ThrowMotionLevitate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsThrowMotionLevitate(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ThrowMotionLevitate).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ThrowMotionLevitate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -39,7 +41,8 @@ class ThrowMotionLevitate {
     }
     renderTrajectoryConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (t || new render_trajectory_config_js_1.RenderTrajectoryConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new render_trajectory_config_js_1.RenderTrajectoryConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startThrowMotionLevitate(t) {
         t.startObject(6)

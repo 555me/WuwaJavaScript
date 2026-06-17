@@ -10,9 +10,15 @@ class InstanceDungeonEntranceFlowRoguelike extends InstanceDungeonEntranceFlowBa
         this.AddStep(() => {
             RoguelikeController_1.RoguelikeController.OpenRoguelikeInstanceView()
         }), this.AddStep(() => {
-            RoguelikeController_1.RoguelikeController.OpenRoguelikeSelectRoleView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId)
+            RoguelikeController_1.RoguelikeController.OpenRoguelikeSelectRoleView(ModelManager_1
+                .ModelManager.InstanceDungeonEntranceModel.InstanceId)
         }), this.AddStep(() => {
-            RoguelikeController_1.RoguelikeController.RoguelikeStartRequest(!1, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId, ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel().FormationIdList.filter(e => 0 !== e), ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel().CurrentEntriesGroupData.Id)
+            RoguelikeController_1.RoguelikeController.RoguelikeStartRequest(!1, ModelManager_1
+                .ModelManager.InstanceDungeonEntranceModel.InstanceId, ModelManager_1.ModelManager
+                .RoguelikeModel.GetEntranceViewModel()
+                .FormationIdList.filter(e => 0 !== e), ModelManager_1.ModelManager.RoguelikeModel
+                .GetEntranceViewModel()
+                .CurrentEntriesGroupData.Id)
         })
     }
 }

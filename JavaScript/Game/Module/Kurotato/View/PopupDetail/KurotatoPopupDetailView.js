@@ -20,7 +20,8 @@ class KurotatoPopupDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await this.G1c.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        await this.G1c.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
 }
 exports.KurotatoPopupDetailView = KurotatoPopupDetailView;

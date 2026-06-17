@@ -12,7 +12,8 @@ class RacingBetsPreviewViewOrganItem extends GridProxyAbstract_1.GridProxyAbstra
         }
     }
     OnStart() {
-        this.GetExtendToggle(0).bLockStateOnSelect = !0
+        this.GetExtendToggle(0)
+            .bLockStateOnSelect = !0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,7 +30,8 @@ class RacingBetsPreviewViewOrganItem extends GridProxyAbstract_1.GridProxyAbstra
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(t)
+        this.GetExtendToggle(0)
+            .SetToggleState(t)
     }
     OnSelected(t) {
         this.SetToggleState(!0)

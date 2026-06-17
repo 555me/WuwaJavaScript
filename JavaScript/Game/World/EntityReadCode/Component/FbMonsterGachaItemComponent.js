@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbMonsterGachaItemComponent = void 0;
 class FbMonsterGachaItemComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.X7h = !1, this.Y7h = void 0, this.z7h = !1, this.J7h = void 0, this.Qvh = !1, this.Kvh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.X7h = !1, this.Y7h = void 0, this.z7h = !1, this
+            .J7h = void 0, this.Qvh = !1, this.Kvh = void 0
     }
     static Create(t) {
         if (t) return new FbMonsterGachaItemComponent(t)

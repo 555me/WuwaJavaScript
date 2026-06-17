@@ -12,9 +12,11 @@ class ObtainedRoleDevWeaponDetailItemData {
     InitByWeaponInstance(e, t) {
         this.E1d = [];
         var a = t.GetLevel(),
-            r = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e).WeaponLevel,
+            r = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e)
+            .WeaponLevel,
             i = t.GetBreachLevel(),
-            l = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e).WeaponBreachLevel - 1;
+            l = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e)
+            .WeaponBreachLevel - 1;
         this.kyd(e, t, a, r), this.Oyd(e, t, i, l)
     }
     kyd(e, t, a, r) {
@@ -40,11 +42,14 @@ class ObtainedRoleDevWeaponDetailItemData {
     }
     mhm(e) {
         var t = e.GetBreachLevel(),
-            e = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e.GetRoleId()).WeaponBreachLevel - t;
-        return e <= 0 ? 0 : e * (ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevStaticConfig()?.OverflowExperience ?? 1)
+            e = RoleDevUtils_1.RoleDevUtils.GetCultivateProject(e.GetRoleId())
+            .WeaponBreachLevel - t;
+        return e <= 0 ? 0 : e * (ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevStaticConfig()
+            ?.OverflowExperience ?? 1)
     }
     W7d() {
-        return ModelManager_1.ModelManager.WeaponModel.GetWeaponExpItemConfigList().sort((e, t) => e.QualityId - t.QualityId)
+        return ModelManager_1.ModelManager.WeaponModel.GetWeaponExpItemConfigList()
+            .sort((e, t) => e.QualityId - t.QualityId)
     }
     Q7d(e, t) {
         t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t);
@@ -61,7 +66,8 @@ class ObtainedRoleDevWeaponDetailItemData {
             if (i >= t) break;
             var l = n.Id,
                 s = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(l),
-                o = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(l).BasicExp,
+                o = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(l)
+                .BasicExp,
                 _ = Math.ceil((t - i) / o),
                 _ = Math.min(_, s);
             0 < _ && (a.push({
@@ -73,10 +79,12 @@ class ObtainedRoleDevWeaponDetailItemData {
     }
     r9d(e, t, a, r) {
         var i;
-        t <= r || 0 === e.length || (e = e[e.length - 1], i = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(e.Id).BasicExp, t = Math.ceil((t - r) / i), a.push({
-            ItemId: e.Id,
-            RequiredCount: t
-        }))
+        t <= r || 0 === e.length || (e = e[e.length - 1], i = ConfigManager_1.ConfigManager.WeaponConfig
+            .GetWeaponExpItemConfig(e.Id)
+            .BasicExp, t = Math.ceil((t - r) / i), a.push({
+                ItemId: e.Id,
+                RequiredCount: t
+            }))
     }
     Sud(e, t, a, r) {
         if (!(r < a)) {
@@ -108,7 +116,8 @@ class ObtainedRoleDevWeaponDetailItemData {
         })
     }
     X7d(e, t) {
-        t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t), e = RoleDevUtils_1.RoleDevUtils.BuildDetailItemData(e, t, 2);
+        t = RoleDevUtils_1.RoleDevUtils.GroupMaterialsByType(t), e = RoleDevUtils_1.RoleDevUtils
+            .BuildDetailItemData(e, t, 2);
         return 0 < e.length ? e : []
     }
     get DetailItems() {

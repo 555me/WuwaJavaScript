@@ -13,13 +13,14 @@ const UE = require("ue"),
     DangoAbyssBattleTreasureItem_1 = require("./DangoAbyssBattleTreasureItem");
 class DangoAbyssInfoView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.z2c = void 0, this.J2c = void 0, this.iYe = void 0, this.Z2c = void 0, this.qsi = void 0, this.SGe = void 0, this.GOe = void 0, this.Td1 = () => {
-            this.kFc()
-        }, this.Vtl = () => {
-            this.sSt()
-        }, this.AMo = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.lqe = void 0, this.z2c = void 0, this.J2c = void 0, this.iYe = void 0, this
+            .Z2c = void 0, this.qsi = void 0, this.SGe = void 0, this.GOe = void 0, this.Td1 = () => {
+                this.kFc()
+            }, this.Vtl = () => {
+                this.sSt()
+            }, this.AMo = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -39,9 +40,22 @@ class DangoAbyssInfoView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRoomInfoUpdate, this.Td1)
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+        .AMo);
         var e = [];
-        this.z2c = new SpriteTextItem, e.push(this.z2c.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.J2c = new SpriteTextItem, e.push(this.J2c.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.iYe = new SpriteTextItem, e.push(this.iYe.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.Z2c = new SpriteTextItem, e.push(this.Z2c.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.qsi = new RewardInfoItem, e.push(this.qsi.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), this.SGe = new DescItem, e.push(this.SGe.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(e), this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this.Vtl, 1e3)
+        this.z2c = new SpriteTextItem, e.push(this.z2c.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner())), this.J2c = new SpriteTextItem, e.push(this.J2c.CreateThenShowByActorAsync(this
+            .GetItem(2)
+            .GetOwner())), this.iYe = new SpriteTextItem, e.push(this.iYe.CreateThenShowByActorAsync(this
+            .GetItem(4)
+            .GetOwner())), this.Z2c = new SpriteTextItem, e.push(this.Z2c.CreateThenShowByActorAsync(this
+            .GetItem(5)
+            .GetOwner())), this.qsi = new RewardInfoItem, e.push(this.qsi.CreateThenShowByActorAsync(this
+            .GetItem(3)
+            .GetOwner())), this.SGe = new DescItem, e.push(this.SGe.CreateThenShowByActorAsync(this.GetItem(
+                6)
+            .GetOwner())), await Promise.all(e), this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(this
+            .Vtl, 1e3)
     }
     kFc() {
         var e = ModelManager_1.ModelManager.DangoAbyssModel.GetInstanceProgress();
@@ -87,10 +101,12 @@ class SpriteTextItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetTitle(e) {
-        this.GetText(1)?.SetText(e)
+        this.GetText(1)
+            ?.SetText(e)
     }
     SetDesc(e) {
-        this.GetText(2)?.SetText(e)
+        this.GetText(2)
+            ?.SetText(e)
     }
 }
 class RewardInfoItem extends UiPanelBase_1.UiPanelBase {
@@ -107,13 +123,20 @@ class RewardInfoItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.FullTime = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTotalScore(), this.RewardTimeMap = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTreasureMap(), this.UFc = new DangoAbyssBattleTreasureItem_1.DangoAbyssBattleTreasureRoot, await this.UFc.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.UFc.InitItem(this.GetItem(3), this.GetItem(4)), await this.UFc.Init(this.RewardTimeMap, this.FullTime)
+        this.FullTime = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTotalScore(), this
+            .RewardTimeMap = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentAbyssTreasureMap(), this
+            .UFc = new DangoAbyssBattleTreasureItem_1.DangoAbyssBattleTreasureRoot, await this.UFc
+            .CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner()), this.UFc.InitItem(this.GetItem(3), this.GetItem(4)), await this.UFc.Init(this
+                .RewardTimeMap, this.FullTime)
     }
     SetTitle(e) {
-        this.GetText(1)?.SetText(e)
+        this.GetText(1)
+            ?.SetText(e)
     }
     SetProgress(e) {
-        this.GetSlider(2)?.SetValue(e)
+        this.GetSlider(2)
+            ?.SetValue(e)
     }
     RefreshByProgress(e) {
         this.SetProgress(e), this.sqe(e)
@@ -133,10 +156,12 @@ class DescItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {}
     SetTitle(e) {
-        this.GetText(1)?.SetText(e)
+        this.GetText(1)
+            ?.SetText(e)
     }
     SetDesc(e) {
-        this.GetText(3)?.SetText(e)
+        this.GetText(3)
+            ?.SetText(e)
     }
 }
 //# sourceMappingURL=DangoAbyssInfoView.js.map

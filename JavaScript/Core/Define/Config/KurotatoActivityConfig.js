@@ -46,19 +46,23 @@ class KurotatoActivityConfig {
         return this.consecutivekillstartshownum()
     }
     get ConsecutiveKillStartShowNumArray() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.consecutivekillstartshownumarrayLength(), this.consecutivekillstartshownumarray, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.consecutivekillstartshownumarrayLength(), this
+            .consecutivekillstartshownumarray, this)
     }
     get PersonalCardId() {
         return this.personalcardid()
     }
     get BulletCountMax() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.bulletcountmaxLength(), this.bulletcountmaxKey, this.bulletcountmaxValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.bulletcountmaxLength(), this.bulletcountmaxKey, this
+            .bulletcountmaxValue, this)
     }
     bulletcountmaxKey(t) {
-        return this.bulletcountmax(t)?.key()
+        return this.bulletcountmax(t)
+            ?.key()
     }
     bulletcountmaxValue(t) {
-        return this.bulletcountmax(t)?.value()
+        return this.bulletcountmax(t)
+            ?.value()
     }
     get ShareId() {
         return this.shareid()
@@ -67,19 +71,23 @@ class KurotatoActivityConfig {
         return this.camerashakecd()
     }
     get CameraShake() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.camerashakeLength(), this.camerashakeKey, this.camerashakeValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.camerashakeLength(), this.camerashakeKey, this
+            .camerashakeValue, this)
     }
     camerashakeKey(t) {
-        return this.camerashake(t)?.key()
+        return this.camerashake(t)
+            ?.key()
     }
     camerashakeValue(t) {
-        return this.camerashake(t)?.value()
+        return this.camerashake(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsKurotatoActivityConfig(t, i) {
-        return (i || new KurotatoActivityConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new KurotatoActivityConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -126,7 +134,9 @@ class KurotatoActivityConfig {
     }
     harvestingparamsArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     consecutivekillmaxtimeinterval() {
         var t = this.J7.__offset(this.z7, 22);
@@ -153,7 +163,9 @@ class KurotatoActivityConfig {
     }
     consecutivekillstartshownumarrayArray() {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     personalcardid() {
         var t = this.J7.__offset(this.z7, 30);
@@ -164,7 +176,8 @@ class KurotatoActivityConfig {
     }
     bulletcountmax(t, i) {
         var s = this.J7.__offset(this.z7, 32);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     bulletcountmaxLength() {
         var t = this.J7.__offset(this.z7, 32);
@@ -183,7 +196,8 @@ class KurotatoActivityConfig {
     }
     camerashake(t, i) {
         var s = this.J7.__offset(this.z7, 38);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     camerashakeLength() {
         var t = this.J7.__offset(this.z7, 38);

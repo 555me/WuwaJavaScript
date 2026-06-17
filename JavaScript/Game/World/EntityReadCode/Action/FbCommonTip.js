@@ -12,7 +12,10 @@ class FbCommonTip {
     }
     get TipOption() {
         var i, t;
-        return !this.syh && (this.syh = !0, i = this.FbDataInternal.tipOptionType(), t = UnionCommonTipOptionHelper_1.UnionCommonTipOptionHelper.GetUnionCommonTipOptionObject(i)) && (this.ayh = UnionCommonTipOptionHelper_1.UnionCommonTipOptionHelper.ReadUnionCommonTipOption(i, this.FbDataInternal.tipOption(t))), this.ayh
+        return !this.syh && (this.syh = !0, i = this.FbDataInternal.tipOptionType(), t =
+            UnionCommonTipOptionHelper_1.UnionCommonTipOptionHelper.GetUnionCommonTipOptionObject(i)) && (this
+            .ayh = UnionCommonTipOptionHelper_1.UnionCommonTipOptionHelper.ReadUnionCommonTipOption(i, this
+                .FbDataInternal.tipOption(t))), this.ayh
     }
     get Duration() {
         return this.I_h || (this.I_h = !0, this.y6o = this.FbDataInternal.duration()), this.y6o

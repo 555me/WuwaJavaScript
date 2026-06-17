@@ -12,14 +12,17 @@ class ConditionHitConfig {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsConditionHitConfig(i, t) {
-        return (t || new ConditionHitConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new ConditionHitConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsConditionHitConfig(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ConditionHitConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ConditionHitConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     conditions(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? (i || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (i || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     state(i) {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,8 @@ class ConditionHitConfig {
         return i.endObject()
     }
     static createConditionHitConfig(i, t, o) {
-        return ConditionHitConfig.startConditionHitConfig(i), ConditionHitConfig.addConditions(i, t), ConditionHitConfig.addState(i, o), ConditionHitConfig.endConditionHitConfig(i)
+        return ConditionHitConfig.startConditionHitConfig(i), ConditionHitConfig.addConditions(i, t),
+            ConditionHitConfig.addState(i, o), ConditionHitConfig.endConditionHitConfig(i)
     }
 }
 exports.ConditionHitConfig = ConditionHitConfig;

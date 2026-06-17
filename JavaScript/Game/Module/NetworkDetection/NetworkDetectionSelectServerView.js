@@ -20,7 +20,8 @@ class NetworkDetectionSelectServerView extends UiViewBase_1.UiViewBase {
             this.CloseMe()
         }, this.RSi = () => {
             var e = ModelManager_1.ModelManager.NetworkDetectionModel.CurrentUiSelectSeverData;
-            ModelManager_1.ModelManager.NetworkDetectionModel.CurrentSelectServerData = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnConfirmNetworkDetectionItem), this.CloseMe()
+            ModelManager_1.ModelManager.NetworkDetectionModel.CurrentSelectServerData = e, EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.OnConfirmNetworkDetectionItem), this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -36,7 +37,11 @@ class NetworkDetectionSelectServerView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = new NetworkDetectionSelectServerDynItem_1.NetworkDetectionSelectServerDynItem,
-            e = (this.xqe = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(2), this.GetItem(3), e, this.LSi), await this.xqe.Init(), ModelManager_1.ModelManager.NetworkDetectionModel.CurrentUiSelectSeverData = ModelManager_1.ModelManager.NetworkDetectionModel.CurrentSelectServerData, ModelManager_1.ModelManager.LoginServerModel.GetLoginServersByClientRegion());
+            e = (this.xqe = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(2), this
+                    .GetItem(3), e, this.LSi), await this.xqe.Init(), ModelManager_1.ModelManager
+                .NetworkDetectionModel.CurrentUiSelectSeverData = ModelManager_1.ModelManager
+                .NetworkDetectionModel.CurrentSelectServerData, ModelManager_1.ModelManager.LoginServerModel
+                .GetLoginServersByClientRegion());
         this.xqe.RefreshByData(e), await this.USi(e)
     }
     OnAddEventListener() {}
@@ -45,7 +50,8 @@ class NetworkDetectionSelectServerView extends UiViewBase_1.UiViewBase {
         const t = this.ASi(e);
         await this.xqe?.ScrollToItemIndex(t), TimerSystem_1.GameplayTimerSystem.Next(() => {
             var e = this.xqe?.GetGrid(t);
-            ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e, !0)
+            ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e, !
+                0)
         })
     }
     ASi(t) {

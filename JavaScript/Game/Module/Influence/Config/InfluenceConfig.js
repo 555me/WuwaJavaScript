@@ -22,7 +22,9 @@ class InfluenceConfig extends ConfigBase_1.ConfigBase {
         return []
     }
     GetCountryList() {
-        return CountryAll_1.configCountryAll.GetConfigList().filter(e => e.Id !== InfluenceReputationDefine_1.RAMDOM_COUNTRY_ID && e.Id !== InfluenceReputationDefine_1.NO_COUNTRY_ID)
+        return CountryAll_1.configCountryAll.GetConfigList()
+            .filter(e => e.Id !== InfluenceReputationDefine_1.RAMDOM_COUNTRY_ID && e.Id !==
+                InfluenceReputationDefine_1.NO_COUNTRY_ID)
     }
     GetCountryConfig(e) {
         e = CountryById_1.configCountryById.GetConfig(e);

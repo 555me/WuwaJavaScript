@@ -19,11 +19,14 @@ class ActivityRegressDoubleDropSubView extends ActivityRegressTaskSubViewBase_1.
     async OnBeforeStartAsync() {
         this.B_1 = new ActivityRegressDoubleDropChallengeItem_1.ActivityRegressDoubleDropChallengeItem(1);
         var e = this.GetItem(0),
-            e = (await this.B_1.CreateThenShowByActorAsync(e.GetOwner()), this.k_1 = new ActivityRegressDoubleDropChallengeItem_1.ActivityRegressDoubleDropChallengeItem(2), this.GetItem(1));
+            e = (await this.B_1.CreateThenShowByActorAsync(e.GetOwner()), this.k_1 =
+                new ActivityRegressDoubleDropChallengeItem_1.ActivityRegressDoubleDropChallengeItem(2), this
+                .GetItem(1));
         await this.k_1.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.ActivityRegressModel.MarkDoubleDropReminderShown(), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.MarkDoubleDropFirstRedDotShown()
+        ModelManager_1.ModelManager.ActivityRegressModel.MarkDoubleDropReminderShown(), ModelManager_1
+            .ModelManager.ActivityRegressModel.ActivityData.MarkDoubleDropFirstRedDotShown()
     }
 }
 exports.ActivityRegressDoubleDropSubView = ActivityRegressDoubleDropSubView;

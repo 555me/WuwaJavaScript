@@ -26,7 +26,8 @@ class RogueResTalentTreeDesc {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRogueResTalentTreeDesc(t, e) {
-        return (e || new RogueResTalentTreeDesc).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RogueResTalentTreeDesc)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -35,12 +36,14 @@ class RogueResTalentTreeDesc {
     talentname(t) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     talentdesc(t) {
         var e = this.J7.__offset(this.z7, 8),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     GetArgsAt(t) {
         return this.args(t)
@@ -48,7 +51,8 @@ class RogueResTalentTreeDesc {
     args(t, e) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, e) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     argsLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -57,7 +61,8 @@ class RogueResTalentTreeDesc {
     talenticon(t) {
         var e = this.J7.__offset(this.z7, 12),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
 }
 exports.RogueResTalentTreeDesc = RogueResTalentTreeDesc;

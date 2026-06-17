@@ -8,7 +8,8 @@ const UE = require("ue"),
     FlagChallengeUtils_1 = require("../FlagChallengeUtils");
 class FlagChallengeStrongholdData {
     constructor(e) {
-        this.Id = void 0, this.StrongholdConfig = void 0, this.OaC = !1, this.Id = e, this.StrongholdConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(e)
+        this.Id = void 0, this.StrongholdConfig = void 0, this.OaC = !1, this.Id = e, this.StrongholdConfig =
+            ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(e)
     }
     get IsPass() {
         return this.OaC
@@ -53,14 +54,19 @@ class FlagChallengeStrongholdData {
     }
     IsLowLevel() {
         var e, a;
-        return !this.OaC && (e = ModelManager_1.ModelManager.FlagChallengeModel, a = FlagChallengeUtils_1.FlagChallengeUtils.GetStrongholdActivityId(this.Id), !e.IsReachTargetLevel(a, this.StrongholdConfig.RecommendLevel)) && e.GetTotalLevel(a) < e.GetMaxLevel(a)
+        return !this.OaC && (e = ModelManager_1.ModelManager.FlagChallengeModel, a = FlagChallengeUtils_1
+            .FlagChallengeUtils.GetStrongholdActivityId(this.Id), !e.IsReachTargetLevel(a, this.StrongholdConfig
+                .RecommendLevel)) && e.GetTotalLevel(a) < e.GetMaxLevel(a)
     }
     GetMarkId() {
         return this.StrongholdConfig.MarkId
     }
     CanTeleport() {
         var e = this.GetMarkId();
-        return !!e && (e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e), !!(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityConfigId))) && 2 === e.Entity?.GetComponent(147)?.State
+        return !!e && (e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e), !!(e = ModelManager_1
+                .ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityConfigId))) && 2 === e.Entity?.GetComponent(
+                147)
+            ?.State
     }
     IsUnlocked() {
         return ModelManager_1.ModelManager.FlagChallengeModel.IsTeleportUnlock(this.GetMarkId())

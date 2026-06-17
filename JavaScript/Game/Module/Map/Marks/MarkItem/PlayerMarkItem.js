@@ -12,11 +12,13 @@ const Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     MarkItem_1 = require("./MarkItem");
 class PlayerMarkItem extends MarkItem_1.MarkItem {
     constructor(e, t, i, r, s = 1) {
-        super(e, i, r, s), this.PlayerId = 0, this.PlayerIndex = 0, this.PlayerStartPosition = void 0, this.IsHide = !0, this.J3_ = void 0, this.WRi = (e, t) => {
-            this.PlayerId === e && (this.IsHide = !0)
-        }, this.ZDi = (e, t) => {
-            this.PlayerId === e && (this.SetTrackData(t), this.PDc(), this.IsHide) && (this.IsHide = !1)
-        }, this.PlayerId = t.PlayerId, this.PlayerIndex = t.PlayerIndex, this.PlayerStartPosition = Vector_1.Vector.Create(t.Position), this.J3_ = t
+        super(e, i, r, s), this.PlayerId = 0, this.PlayerIndex = 0, this.PlayerStartPosition = void 0, this
+            .IsHide = !0, this.J3_ = void 0, this.WRi = (e, t) => {
+                this.PlayerId === e && (this.IsHide = !0)
+            }, this.ZDi = (e, t) => {
+                this.PlayerId === e && (this.SetTrackData(t), this.PDc(), this.IsHide) && (this.IsHide = !1)
+            }, this.PlayerId = t.PlayerId, this.PlayerIndex = t.PlayerIndex, this.PlayerStartPosition = Vector_1
+            .Vector.Create(t.Position), this.J3_ = t
     }
     get MarkId() {
         return this.PlayerId
@@ -31,7 +33,8 @@ class PlayerMarkItem extends MarkItem_1.MarkItem {
         1 === this.MapType && this.SetConfigScale(.8);
         var e = WorldMapDefine_1.onlinePlayerIconPathList[this.PlayerIndex - 1],
             e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
-        this.IconPath = e, this.eRi(), this.SetTrackData(this.PlayerStartPosition), this.PDc(), this.UpdateVisibleRelativeState(), this.IsHide = !1
+        this.IconPath = e, this.eRi(), this.SetTrackData(this.PlayerStartPosition), this.PDc(), this
+            .UpdateVisibleRelativeState(), this.IsHide = !1
     }
     Destroy() {
         this.tRi(), super.Destroy()
@@ -45,17 +48,30 @@ class PlayerMarkItem extends MarkItem_1.MarkItem {
     UpdateVisibleRelativeState() {
         var e = !this.IsInConsistentDistrict(),
             t = this.CheckCanShowInGravityLayer();
-        this.IsCanShowView = e && t && this.CheckCanShowView() && !this.IsHide, this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(9, this.MarkItemEntity.GamePlay.CanShowGravityChildIcon), this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(0, this.IsCanShowView)
+        this.IsCanShowView = e && t && this.CheckCanShowView() && !this.IsHide, this.MarkItemEntity
+            .ViewLifeCircle.SetChildViewVisibility(9, this.MarkItemEntity.GamePlay.CanShowGravityChildIcon),
+            this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(0, this.IsCanShowView)
     }
     eRi() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ScenePlayerLocationChanged, this.ZDi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ScenePlayerMarkItemStateChange, this.WRi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ScenePlayerLocationChanged, this.ZDi),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ScenePlayerMarkItemStateChange, this.WRi)
     }
     tRi() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ScenePlayerLocationChanged, this.ZDi) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ScenePlayerLocationChanged, this.ZDi), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ScenePlayerMarkItemStateChange, this.WRi) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ScenePlayerMarkItemStateChange, this.WRi)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ScenePlayerLocationChanged, this.ZDi) &&
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ScenePlayerLocationChanged, this.ZDi),
+            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ScenePlayerMarkItemStateChange, this.WRi) &&
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ScenePlayerMarkItemStateChange, this.WRi)
     }
     PDc() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(this.PlayerId)?.GetCurrentGroup()?.GetCurrentRole()?.CreatureDataId;
-        e ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(50)?.IsStandardGravity, this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 2) : (e = ModelManager_1.ModelManager.WorldMapModel.IsGravityMap(this.MapId), this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 0)
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(this.PlayerId)
+            ?.GetCurrentGroup()
+            ?.GetCurrentRole()
+            ?.CreatureDataId;
+        e ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)
+            ?.Entity?.GetComponent(50)
+            ?.IsStandardGravity, this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 2) : (e = ModelManager_1
+            .ModelManager.WorldMapModel.IsGravityMap(this.MapId), this.MarkItemEntity.GamePlay.Gravity = e ?
+            1 : 0)
     }
     CheckCanShowView() {
         return !0
@@ -64,7 +80,8 @@ class PlayerMarkItem extends MarkItem_1.MarkItem {
         return !1
     }
     SetTitleText(e) {
-        var t = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(this.PlayerId)?.Name ?? this.PlayerId.toString();
+        var t = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(this.PlayerId)
+            ?.Name ?? this.PlayerId.toString();
         e.SetText(t)
     }
     IsMultiMap() {
@@ -72,7 +89,10 @@ class PlayerMarkItem extends MarkItem_1.MarkItem {
     }
     GetMultiMapId() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetScenePlayerData(this.PlayerId);
-        return e ? ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(e.GetAreaId())?.Id ?? 0 : (e = ModelManager_1.ModelManager.OnlineModel.GetOtherScenePlayerDataByPlayerId(this.PlayerId)) ? ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(e.Area)?.Id ?? 0 : 0
+        return e ? ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(e.GetAreaId())
+            ?.Id ?? 0 : (e = ModelManager_1.ModelManager.OnlineModel.GetOtherScenePlayerDataByPlayerId(this
+                .PlayerId)) ? ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(e.Area)
+            ?.Id ?? 0 : 0
     }
     LocateInGround() {
         return 0 === this.GetMultiMapId()

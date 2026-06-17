@@ -22,16 +22,19 @@ class HpItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.Nno)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence
+            .BindOnEndSequenceEvent(this.Nno)
     }
     OnDestroy() {
         this.Sequence.Clear()
     }
     RefreshHpNum(e) {
-        this.GetText(0).SetText(e.toString())
+        this.GetText(0)
+            .SetText(e.toString())
     }
     async PlayStart() {
-        this.SetActive(!0), this.Sequence.StopPrevSequence(!1, !0), await this.Sequence.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise)
+        this.SetActive(!0), this.Sequence.StopPrevSequence(!1, !0), await this.Sequence.PlaySequenceAsync(
+            "Start", new CustomPromise_1.CustomPromise)
     }
     PlayClose() {
         this.Sequence.StopPrevSequence(!1, !0), this.Sequence.PlaySequencePurely("Close")
@@ -39,9 +42,11 @@ class HpItem extends UiPanelBase_1.UiPanelBase {
 }
 class PhantomArenaHeadItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.DialogItem = void 0, this.IsOwn = !1, this.NeedAddHpEffect = !1, this.SequencePlayer = void 0, this.AddHpItem = void 0, this.ReduceHpItem = void 0, this.Gcu = e => {
-            "DamageAccumulate" === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaBattleDamageAccumulateEnd)
-        }
+        super(...arguments), this.DialogItem = void 0, this.IsOwn = !1, this.NeedAddHpEffect = !1, this
+            .SequencePlayer = void 0, this.AddHpItem = void 0, this.ReduceHpItem = void 0, this.Gcu = e => {
+                "DamageAccumulate" === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .OnPhantomArenaBattleDamageAccumulateEnd)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -53,25 +58,36 @@ class PhantomArenaHeadItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async InitAddHpItem() {
-        this.NeedAddHpEffect && (this.AddHpItem = new HpItem, this.ReduceHpItem = new HpItem, await Promise.all([this.AddHpItem.CreateByResourceIdAsync("PnlRoleAddHp", this.GetItem(3)), this.ReduceHpItem.CreateByResourceIdAsync("PnlRoleHitHp", this.GetItem(3))]))
+        this.NeedAddHpEffect && (this.AddHpItem = new HpItem, this.ReduceHpItem = new HpItem, await Promise.all(
+            [this.AddHpItem.CreateByResourceIdAsync("PnlRoleAddHp", this.GetItem(3)), this.ReduceHpItem
+                .CreateByResourceIdAsync("PnlRoleHitHp", this.GetItem(3))
+            ]))
     }
     OnStart() {
-        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SequencePlayer.BindSequenceCloseEvent(this.Gcu), this.RefreshDamageBar(0)
+        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SequencePlayer
+            .BindSequenceCloseEvent(this.Gcu), this.RefreshDamageBar(0)
     }
     async LZ1() {
-        this.DialogItem = new PhantomArenaDialogItem_1.PhantomArenaDialogItem, this.IsOwn ? await this.DialogItem.CreateByResourceIdAsync("PnlRoleDialogUp", this.GetItem(3)) : await this.DialogItem.CreateByResourceIdAsync("PnlRoleDialogDown", this.GetItem(3))
+        this.DialogItem = new PhantomArenaDialogItem_1.PhantomArenaDialogItem, this.IsOwn ? await this
+            .DialogItem.CreateByResourceIdAsync("PnlRoleDialogUp", this.GetItem(3)) : await this.DialogItem
+            .CreateByResourceIdAsync("PnlRoleDialogDown", this.GetItem(3))
     }
     async OnBeforeStartAsync() {
         await Promise.all([this.InitAddHpItem(), this.LZ1()])
     }
     SetBarActive(e) {
-        this.GetSprite(1).SetUIActive(e), this.GetSprite(2).SetUIActive(!e)
+        this.GetSprite(1)
+            .SetUIActive(e), this.GetSprite(2)
+            .SetUIActive(!e)
     }
     RefreshLifeBar(e) {
-        this.GetSprite(2).SetFillAmount(e), this.GetSprite(1).SetFillAmount(e)
+        this.GetSprite(2)
+            .SetFillAmount(e), this.GetSprite(1)
+            .SetFillAmount(e)
     }
     RefreshDamageBar(e) {
-        this.GetSprite(4)?.SetFillAmount(e)
+        this.GetSprite(4)
+            ?.SetFillAmount(e)
     }
     RefreshRoleIcon(e) {
         this.SetTextureByPath(e, this.GetTexture(0))

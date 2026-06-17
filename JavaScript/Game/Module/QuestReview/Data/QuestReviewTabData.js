@@ -27,11 +27,16 @@ class QuestReviewTabData {
         this.Y$1 = e
     }
     get IsFirstTimeShow() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewTabUnlockAnim)?.get(this.Id) ?? !0
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .QuestReviewTabUnlockAnim)
+            ?.get(this.Id) ?? !0
     }
     set IsFirstTimeShow(e) {
-        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewTabUnlockAnim);
-        (t = t || new Map).set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewTabUnlockAnim, t)
+        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewTabUnlockAnim);
+        (t = t || new Map)
+        .set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewTabUnlockAnim, t)
     }
     UpdateByServerData(e) {
         e.sJ1 && (this.tVc = !0)

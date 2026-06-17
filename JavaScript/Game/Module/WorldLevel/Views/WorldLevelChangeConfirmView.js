@@ -18,7 +18,14 @@ class WorldLevelChangeConfirmView extends UiViewBase_1.UiViewBase {
         }, this.Yko = () => {
             UiManager_1.UiManager.CloseView("WorldLevelChangeConfirmView")
         }, this.tWt = () => {
-            ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel > ModelManager_1.ModelManager.WorldLevelModel.WorldLevelChangeTarget ? Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(221)?.HasTag(1996802261) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("WorldLevelDownReject") ?? "") : WorldLevelController_1.WorldLevelController.SendWorldLevelDownRequest() : WorldLevelController_1.WorldLevelController.SendWorldLevelRegainRequest(), UiManager_1.UiManager.CloseView("WorldLevelChangeConfirmView")
+            ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel > ModelManager_1.ModelManager
+                .WorldLevelModel.WorldLevelChangeTarget ? Global_1.Global.BaseCharacter
+                ?.CharacterActorComponent.Entity.GetComponent(221)
+                ?.HasTag(1996802261) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(
+                    ConfigManager_1.ConfigManager.TextConfig.GetTextById("WorldLevelDownReject") ?? "") :
+                WorldLevelController_1.WorldLevelController.SendWorldLevelDownRequest() :
+                WorldLevelController_1.WorldLevelController.SendWorldLevelRegainRequest(), UiManager_1
+                .UiManager.CloseView("WorldLevelChangeConfirmView")
         }
     }
     OnRegisterComponent() {
@@ -40,14 +47,18 @@ class WorldLevelChangeConfirmView extends UiViewBase_1.UiViewBase {
         this.Ubt(), this.Jko(), this.zko()
     }
     Ubt() {
-        this.GetText(6).SetText(ModelManager_1.ModelManager.WorldLevelModel.WorldLevelMultilingualText)
+        this.GetText(6)
+            .SetText(ModelManager_1.ModelManager.WorldLevelModel.WorldLevelMultilingualText)
     }
     Jko() {
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "LvString", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "LvString", ModelManager_1.ModelManager.WorldLevelModel.WorldLevelChangeTarget)
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "LvString", ModelManager_1.ModelManager
+            .WorldLevelModel.CurWorldLevel), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "LvString",
+            ModelManager_1.ModelManager.WorldLevelModel.WorldLevelChangeTarget)
     }
     zko() {
         var e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("WorldLevelINotice");
-        this.GetText(2).SetText(e ?? "")
+        this.GetText(2)
+            .SetText(e ?? "")
     }
 }
 exports.WorldLevelChangeConfirmView = WorldLevelChangeConfirmView;

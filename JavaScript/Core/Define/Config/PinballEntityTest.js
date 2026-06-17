@@ -26,7 +26,8 @@ class PinballEntityTest {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPinballEntityTest(t, i) {
-        return (i || new PinballEntityTest).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PinballEntityTest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -42,11 +43,13 @@ class PinballEntityTest {
     }
     location(t) {
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     rotation(t) {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (t || new Vector_1.Vector).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new Vector_1.Vector)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
 }
 exports.PinballEntityTest = PinballEntityTest;

@@ -12,10 +12,12 @@ class CheckJigsawInfoCondition {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCheckJigsawInfoCondition(i, t) {
-        return (t || new CheckJigsawInfoCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CheckJigsawInfoCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCheckJigsawInfoCondition(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckJigsawInfoCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckJigsawInfoCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class CheckJigsawInfoCondition {
         return i.endObject()
     }
     static createCheckJigsawInfoCondition(i, t, n, o) {
-        return CheckJigsawInfoCondition.startCheckJigsawInfoCondition(i), CheckJigsawInfoCondition.addType(i, t), CheckJigsawInfoCondition.addJigsawConditionType(i, n), CheckJigsawInfoCondition.addJigsawCondition(i, o), CheckJigsawInfoCondition.endCheckJigsawInfoCondition(i)
+        return CheckJigsawInfoCondition.startCheckJigsawInfoCondition(i), CheckJigsawInfoCondition.addType(i, t),
+            CheckJigsawInfoCondition.addJigsawConditionType(i, n), CheckJigsawInfoCondition.addJigsawCondition(i,
+            o), CheckJigsawInfoCondition.endCheckJigsawInfoCondition(i)
     }
 }
 exports.CheckJigsawInfoCondition = CheckJigsawInfoCondition;

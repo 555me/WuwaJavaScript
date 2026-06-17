@@ -41,7 +41,8 @@ class QuestReviewModel extends ModelBase_1.ModelBase {
     Hbc(e, t) {
         if (e) {
             var i, r = this.Vbc[t.name].GetConfig(e, !0);
-            if (r) return this.NQ.has(t.name) || this.NQ.set(t.name, new Map), (i = this.NQ.get(t.name)).has(e) || i.set(e, new t(r)), i.get(e)
+            if (r) return this.NQ.has(t.name) || this.NQ.set(t.name, new Map), (i = this.NQ.get(t.name))
+                .has(e) || i.set(e, new t(r)), i.get(e)
         }
     }
     GetQuestReviewNodeDataById(e) {
@@ -117,20 +118,25 @@ class QuestReviewModel extends ModelBase_1.ModelBase {
     }
     GetTempLineData() {
         var e = QuestReviewLineById_1.configQuestReviewLineById.GetConfig(1100);
-        if (e) return (e = new QuestReviewLineData_1.QuestReviewLineData(e)).IsTempLine = !0, e
+        if (e) return (e = new QuestReviewLineData_1.QuestReviewLineData(e))
+            .IsTempLine = !0, e
     }
     IsNodeVisible(e) {
         var t = this.GetQuestReviewNodeDataById(e);
-        return !(!t || 0 === t.State || !t.ShowOnceUnlock && (t = this.GetPredecessorNodeByNodeId(e)) && 3 !== t.State)
+        return !(!t || 0 === t.State || !t.ShowOnceUnlock && (t = this.GetPredecessorNodeByNodeId(e)) && 3 !== t
+            .State)
     }
     HasQuestLineFused() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewHasFused) ?? !1
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewHasFused) ?? !1
     }
     SetQuestLineFused() {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewHasFused, !0)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewHasFused, !
+            0)
     }
     IsFirstEntry() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewMainViewEntryAnim) ?? !0
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewMainViewEntryAnim) ?? !0
     }
     UpdateAllQuestReviewEntryData(e) {
         for (const i of e) {

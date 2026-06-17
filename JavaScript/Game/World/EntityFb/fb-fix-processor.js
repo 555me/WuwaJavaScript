@@ -5,13 +5,13 @@ Object.defineProperty(exports, "__esModule", {
 var fix_action_js_1 = require("./fb-fix-processor/fix-action.js"),
     fix_processor_js_1 = (Object.defineProperty(exports, "FixAction", {
         enumerable: !0,
-        get: function() {
+        get: function () {
             return fix_action_js_1.FixAction
         }
     }), require("./fb-fix-processor/fix-processor.js"));
 Object.defineProperty(exports, "FixProcessor", {
     enumerable: !0,
-    get: function() {
+    get: function () {
         return fix_processor_js_1.FixProcessor
     }
 });

@@ -20,12 +20,14 @@ class TransitionPopupView extends UiViewBase_1.UiViewBase {
             e = TransitionPopupById_1.configTransitionPopupById.GetConfig(e.BoardId),
             i = this.GetText(0),
             r = this.GetText(1);
-        e ? (e.Title ? i?.ShowTextNew(e.Title) : i?.SetUIActive(!1), e.ContentText ? r?.ShowTextNew(e.ContentText) : r?.SetUIActive(!1)) : (i?.SetUIActive(!1), r?.SetUIActive(!1))
+        e ? (e.Title ? i?.ShowTextNew(e.Title) : i?.SetUIActive(!1), e.ContentText ? r?.ShowTextNew(e
+            .ContentText) : r?.SetUIActive(!1)) : (i?.SetUIActive(!1), r?.SetUIActive(!1))
     }
     OnAfterShow() {
         TimerSystem_1.TimerSystem.Delay(() => {
-            this.CloseMe()
-        }, ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TransitionPopupTime * CommonDefine_1.MILLIONSECOND_PER_SECOND)
+                this.CloseMe()
+            }, ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TransitionPopupTime * CommonDefine_1
+            .MILLIONSECOND_PER_SECOND)
     }
 }
 exports.TransitionPopupView = TransitionPopupView;

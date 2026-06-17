@@ -11,7 +11,8 @@ const UE = require("ue"),
 class WeatherCentralBottomItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.bdf = 0, this.Rdf = void 0, this.Tdf = e => {
-            e <= 0 ? this.Svt() : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "WeatherControl_Cooldown", e)
+            e <= 0 ? this.Svt() : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8),
+                "WeatherControl_Cooldown", e)
         }, this.p5t = () => {
             this.Rdf?.()
         }, this.Y8d = () => {
@@ -43,27 +44,39 @@ class WeatherCentralBottomItem extends UiPanelBase_1.UiPanelBase {
     }
     beu() {
         var e = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfig(this.bdf);
-        e && 0 !== e.UnlockCondition && (e = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(e.UnlockCondition)?.HintText ?? "", this.GetText(5)?.ShowTextNew(e))
+        e && 0 !== e.UnlockCondition && (e = ConfigManager_1.ConfigManager.ConditionConfig
+            .GetConditionGroupConfig(e.UnlockCondition)
+            ?.HintText ?? "", this.GetText(5)
+            ?.ShowTextNew(e))
     }
     Svt() {
         var e, t = ModelManager_1.ModelManager.WeatherModel.IsWeatherSwitchConfigUnlocked(this.bdf),
-            i = (this.GetItem(4)?.SetUIActive(!t), this.GetButton(3));
-        i?.RootUIComp.SetUIActive(t), t && (t = ModelManager_1.ModelManager.WeatherModel.GetCurrentWeatherSwitchConfigId() === this.bdf, e = ModelManager_1.ModelManager.WeatherModel.GetRemainCoolDownTime(), i?.SetSelfInteractive(!t && e <= 0), 0 < e ? this.Tdf(e) : this.GetText(8)?.ShowTextNew("WeatherControl_Confirm"))
+            i = (this.GetItem(4)
+                ?.SetUIActive(!t), this.GetButton(3));
+        i?.RootUIComp.SetUIActive(t), t && (t = ModelManager_1.ModelManager.WeatherModel
+            .GetCurrentWeatherSwitchConfigId() === this.bdf, e = ModelManager_1.ModelManager.WeatherModel
+            .GetRemainCoolDownTime(), i?.SetSelfInteractive(!t && e <= 0), 0 < e ? this.Tdf(e) : this
+            .GetText(8)
+            ?.ShowTextNew("WeatherControl_Confirm"))
     }
     u3e() {
         var e = ModelManager_1.ModelManager.WeatherModel.IsCurrentTimeInValidTime(this.bdf),
             t = this.GetArtText(1),
             i = this.GetArtText(2);
-        e ? i?.SetText(this.wdf()) : (t?.SetText(this.wdf()), i?.SetText(this.Ldf())), t?.SetUIActive(!e), this.GetItem(7)?.SetUIActive(!e)
+        e ? i?.SetText(this.wdf()) : (t?.SetText(this.wdf()), i?.SetText(this.Ldf())), t?.SetUIActive(!e), this
+            .GetItem(7)
+            ?.SetUIActive(!e)
     }
     wdf() {
         return ModelManager_1.ModelManager.TimeOfDayModel.GameTime.HourMinuteString
     }
     Ldf() {
-        return ("0" + this.Pdf(this.bdf)).slice(-2) + ":00"
+        return ("0" + this.Pdf(this.bdf))
+            .slice(-2) + ":00"
     }
     Pdf(e) {
-        return ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfig(e).ValidTime[0]
+        return ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfig(e)
+            .ValidTime[0]
     }
 }
 exports.WeatherCentralBottomItem = WeatherCentralBottomItem;

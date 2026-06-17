@@ -20,12 +20,15 @@ class MediumItemGridVisionFetterComponent extends MediumItemGridComponent_1.Medi
         ]
     }
     async OnBeforeStartAsync() {
-        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(0)), await this.bxt.Init().finally(() => {
-            this.GetItem(0).SetUIActive(!0)
-        })
+        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(0)), await this.bxt.Init()
+            .finally(() => {
+                this.GetItem(0)
+                    .SetUIActive(!0)
+            })
     }
     OnActivate() {
-        this.GetText(1).SetUIActive(!1)
+        this.GetText(1)
+            .SetUIActive(!1)
     }
     OnRefresh(e) {
         e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e);

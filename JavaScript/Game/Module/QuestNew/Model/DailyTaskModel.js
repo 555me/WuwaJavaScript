@@ -20,9 +20,10 @@ class DailyTaskModel extends ModelBase_1.ModelBase {
     }
     GetDailyTaskCorrelativeEntities() {
         const t = new Array;
-        for (var [, e] of this.Wro) e.GetCurrentCorrelativeEntities()?.forEach(e => {
-            t.push(e)
-        });
+        for (var [, e] of this.Wro) e.GetCurrentCorrelativeEntities()
+            ?.forEach(e => {
+                t.push(e)
+            });
         return t
     }
     AddDailyQuest(e) {

@@ -35,7 +35,9 @@ function unionListToUnionSkiConfig(n, i, e) {
         default:
             return
     }
-}! function(n) {
-    n[n.NONE = 0] = "NONE", n[n.AccelerateSkiConfig = 1] = "AccelerateSkiConfig", n[n.CloseSkiConfig = 2] = "CloseSkiConfig", n[n.OpenSkiConfig = 3] = "OpenSkiConfig"
-}(UnionSkiConfig = exports.UnionSkiConfig || (exports.UnionSkiConfig = {})), exports.unionToUnionSkiConfig = unionToUnionSkiConfig, exports.unionListToUnionSkiConfig = unionListToUnionSkiConfig;
+}! function (n) {
+    n[n.NONE = 0] = "NONE", n[n.AccelerateSkiConfig = 1] = "AccelerateSkiConfig", n[n.CloseSkiConfig = 2] =
+        "CloseSkiConfig", n[n.OpenSkiConfig = 3] = "OpenSkiConfig"
+}(UnionSkiConfig = exports.UnionSkiConfig || (exports.UnionSkiConfig = {})), exports.unionToUnionSkiConfig =
+    unionToUnionSkiConfig, exports.unionListToUnionSkiConfig = unionListToUnionSkiConfig;
 //# sourceMappingURL=union-ski-config.js.map

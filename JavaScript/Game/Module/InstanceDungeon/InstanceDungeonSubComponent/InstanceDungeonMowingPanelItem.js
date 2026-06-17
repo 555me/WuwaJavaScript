@@ -28,16 +28,22 @@ class InstanceDungeonMowingPanelItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        RedDotController_1.RedDotController.BindRedDot("RedDotMowingRiskBuffAll", this.GetItem(1)), RedDotController_1.RedDotController.BindRedDot("RedDotMowingRiskReward", this.GetItem(3)), this.Pe && this.RefreshItem()
+        RedDotController_1.RedDotController.BindRedDot("RedDotMowingRiskBuffAll", this.GetItem(1)),
+            RedDotController_1.RedDotController.BindRedDot("RedDotMowingRiskReward", this.GetItem(3)), this
+            .Pe && this.RefreshItem()
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindRedDot("RedDotMowingRiskBuffAll"), RedDotController_1.RedDotController.UnBindRedDot("RedDotMowingRiskReward")
+        RedDotController_1.RedDotController.UnBindRedDot("RedDotMowingRiskBuffAll"), RedDotController_1
+            .RedDotController.UnBindRedDot("RedDotMowingRiskReward")
     }
     RefreshItemByData(e) {
         this.Pe = e, this.InAsyncLoading() || this.RefreshItem()
     }
     RefreshItem() {
-        this.Pe && (this.GetItem(6)?.SetUIActive(this.Pe.ScoreItemActive), this.Pe.ScoreItemActive) && this.Pe.ScoreText && this.GetText(4).SetText(this.Pe.ScoreText)
+        this.Pe && (this.GetItem(6)
+                ?.SetUIActive(this.Pe.ScoreItemActive), this.Pe.ScoreItemActive) && this.Pe.ScoreText && this
+            .GetText(4)
+            .SetText(this.Pe.ScoreText)
     }
 }
 exports.InstanceDungeonMowingPanelItem = InstanceDungeonMowingPanelItem;

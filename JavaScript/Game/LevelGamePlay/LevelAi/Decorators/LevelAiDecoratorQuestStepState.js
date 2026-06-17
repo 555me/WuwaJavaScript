@@ -10,7 +10,8 @@ class LevelAiDecoratorQuestStepState extends LevelAiDecorator_1.LevelAiDecorator
     constructor() {
         super(...arguments), this.fIe = e => {
             var t = this.Params;
-            t && e && t.QuestId === e.TreeConfigId && t.ChildQuestId === e.NodeId && (t = this.CheckCondition(1), this.NotifyEventBasedCondition(t))
+            t && e && t.QuestId === e.TreeConfigId && t.ChildQuestId === e.NodeId && (t = this
+                .CheckCondition(1), this.NotifyEventBasedCondition(t))
         }
     }
     OnExecutionStart() {
@@ -32,7 +33,8 @@ class LevelAiDecoratorQuestStepState extends LevelAiDecorator_1.LevelAiDecorator
                 r = !0;
                 break;
             case 2:
-                var n = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t.QuestId)?.GetNode(t.ChildQuestId);
+                var n = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t.QuestId)
+                    ?.GetNode(t.ChildQuestId);
                 r = n?.IsSuccess ?? !1
         }
         return "Eq" === (t.Compare ?? "Eq") ? r : !r

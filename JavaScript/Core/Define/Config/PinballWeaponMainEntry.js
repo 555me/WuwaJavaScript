@@ -29,7 +29,8 @@ class PinballWeaponMainEntry {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsPinballWeaponMainEntry(t, s) {
-        return (s || new PinballWeaponMainEntry).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PinballWeaponMainEntry)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -38,7 +39,8 @@ class PinballWeaponMainEntry {
     properdesc(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetPropervalAt(t) {
         return this.properval(t)
@@ -46,7 +48,8 @@ class PinballWeaponMainEntry {
     properval(t, s) {
         var r = this.J7.__offset(this.z7, 8),
             r = r ? this.J7.__string(this.J7.__vector(this.z7 + r) + 4 * t, s) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     propervalLength() {
         var t = this.J7.__offset(this.z7, 8);

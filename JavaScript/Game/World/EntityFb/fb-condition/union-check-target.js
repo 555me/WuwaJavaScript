@@ -30,7 +30,9 @@ function unionListToUnionCheckTarget(e, n, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.CheckOnlinePlayer = 1] = "CheckOnlinePlayer", e[e.CheckTargetEntity = 2] = "CheckTargetEntity"
-}(UnionCheckTarget = exports.UnionCheckTarget || (exports.UnionCheckTarget = {})), exports.unionToUnionCheckTarget = unionToUnionCheckTarget, exports.unionListToUnionCheckTarget = unionListToUnionCheckTarget;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.CheckOnlinePlayer = 1] = "CheckOnlinePlayer", e[e.CheckTargetEntity = 2] =
+        "CheckTargetEntity"
+}(UnionCheckTarget = exports.UnionCheckTarget || (exports.UnionCheckTarget = {})), exports.unionToUnionCheckTarget =
+    unionToUnionCheckTarget, exports.unionListToUnionCheckTarget = unionListToUnionCheckTarget;
 //# sourceMappingURL=union-check-target.js.map

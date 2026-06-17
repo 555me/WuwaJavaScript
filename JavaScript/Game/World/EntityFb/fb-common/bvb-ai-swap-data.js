@@ -12,10 +12,12 @@ class BvbAiSwapData {
         return this.bb_pos = a, this.bb = t, this
     }
     static getRootAsBvbAiSwapData(a, t) {
-        return (t || new BvbAiSwapData).__init(a.readInt32(a.position()) + a.position(), a)
+        return (t || new BvbAiSwapData)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsBvbAiSwapData(a, t) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BvbAiSwapData).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BvbAiSwapData)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,9 @@ class BvbAiSwapData {
         return a.endObject()
     }
     static createBvbAiSwapData(a, t, i, r, s, e) {
-        return BvbAiSwapData.startBvbAiSwapData(a), BvbAiSwapData.addType(a, t), BvbAiSwapData.addBoardCard1Type(a, i), BvbAiSwapData.addBoardCard1(a, r), BvbAiSwapData.addBoardCard2Type(a, s), BvbAiSwapData.addBoardCard2(a, e), BvbAiSwapData.endBvbAiSwapData(a)
+        return BvbAiSwapData.startBvbAiSwapData(a), BvbAiSwapData.addType(a, t), BvbAiSwapData.addBoardCard1Type(a,
+                i), BvbAiSwapData.addBoardCard1(a, r), BvbAiSwapData.addBoardCard2Type(a, s), BvbAiSwapData
+            .addBoardCard2(a, e), BvbAiSwapData.endBvbAiSwapData(a)
     }
 }
 exports.BvbAiSwapData = BvbAiSwapData;

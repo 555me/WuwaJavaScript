@@ -42,11 +42,13 @@ const Info_1 = require("../../../Core/Common/Info"),
     TrapDefenseMonsterTagById_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseMonsterTagById"),
     TrapDefenseMonsterTypeById_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseMonsterTypeById"),
     TrapDefenseRewardByActivityId_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseRewardByActivityId"),
-    TrapDefenseSpecialRewardByActivityId_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseSpecialRewardByActivityId"),
+    TrapDefenseSpecialRewardByActivityId_1 = require(
+        "../../../Core/Define/ConfigQuery/TrapDefenseSpecialRewardByActivityId"),
     TrapDefenseTechByActivityId_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseTechByActivityId"),
     TrapDefenseTechById_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseTechById"),
     TrapDefenseWaveByLevelAndWave_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseWaveByLevelAndWave"),
-    TrapDefenseWaveByTrapDefenseLevelId_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseWaveByTrapDefenseLevelId"),
+    TrapDefenseWaveByTrapDefenseLevelId_1 = require(
+        "../../../Core/Define/ConfigQuery/TrapDefenseWaveByTrapDefenseLevelId"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class TrapDefenseConfig extends ConfigBase_1.ConfigBase {
@@ -93,10 +95,12 @@ class TrapDefenseConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetIntConfig("TrapDefenseDragClickTime") ?? 300
     }
     GetScrollerOffsetX() {
-        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig("VisionScrollerOffsetX") : 0
+        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig(
+            "VisionScrollerOffsetX") : 0
     }
     GetScrollerOffsetY() {
-        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig("VisionScrollerOffsetY") : 0
+        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig(
+            "VisionScrollerOffsetY") : 0
     }
     GetScrollerOffsetXDir() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("VisionScrollerOffsetXDir")
@@ -162,7 +166,8 @@ class TrapDefenseConfig extends ConfigBase_1.ConfigBase {
         return TrapDefenseRewardByActivityId_1.configTrapDefenseRewardByActivityId.GetConfigList(e)
     }
     GetSpecialRewardByActivityId(e) {
-        return TrapDefenseSpecialRewardByActivityId_1.configTrapDefenseSpecialRewardByActivityId.GetConfigList(e)
+        return TrapDefenseSpecialRewardByActivityId_1.configTrapDefenseSpecialRewardByActivityId.GetConfigList(
+            e)
     }
     GetHelpIdBdBuffSelect() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("TrapDefenseBdBuffSelectHelpId") ?? 0
@@ -210,20 +215,23 @@ class TrapDefenseConfig extends ConfigBase_1.ConfigBase {
         return TrapDefenseMapAll_1.configTrapDefenseMapAll.GetConfigList() ?? []
     }
     GetWaveListByLevelId(e) {
-        return TrapDefenseWaveByTrapDefenseLevelId_1.configTrapDefenseWaveByTrapDefenseLevelId.GetConfigList(e) ?? []
+        return TrapDefenseWaveByTrapDefenseLevelId_1.configTrapDefenseWaveByTrapDefenseLevelId.GetConfigList(
+            e) ?? []
     }
     GetWaveConfigByLevelIdAndWaveId(e, r) {
         return TrapDefenseWaveByLevelAndWave_1.configTrapDefenseWaveByLevelAndWave.GetConfig(e, r)
     }
     GetCsvMainConfigByMonsterWaveMainId(e) {
-        e = TrapDefenseCsvConfigById_1.configTrapDefenseCsvConfigById.GetConfig(e)?.Batches;
+        e = TrapDefenseCsvConfigById_1.configTrapDefenseCsvConfigById.GetConfig(e)
+            ?.Batches;
         return e ? Json_1.Json.Parse(e) ?? [] : []
     }
     GetCsvWaveConfigByWaveId(e) {
         return TrapDefenseBatchConfigById_1.configTrapDefenseBatchConfigById.GetConfig(e)
     }
     GetCsvMonsterGroupConfigByMonsterId(e) {
-        e = TrapDefenseMonsterGroupConfigById_1.configTrapDefenseMonsterGroupConfigById.GetConfig(e)?.Monsters;
+        e = TrapDefenseMonsterGroupConfigById_1.configTrapDefenseMonsterGroupConfigById.GetConfig(e)
+            ?.Monsters;
         return e ? Json_1.Json.Parse(e) ?? [] : []
     }
     GetMonsterConfigById(e) {
@@ -273,7 +281,8 @@ class TrapDefenseConfig extends ConfigBase_1.ConfigBase {
         return TrapDefenseBaseConfigByActivityId_1.configTrapDefenseBaseConfigByActivityId.GetConfig(e)
     }
     GetTrapDefenseComboAdvancedPerformanceThreshold() {
-        return CommonParamById_1.configCommonParamById.GetIntConfig("TrapDefenseComboAdvancedPerformanceThreshold") ?? 0
+        return CommonParamById_1.configCommonParamById.GetIntConfig(
+            "TrapDefenseComboAdvancedPerformanceThreshold") ?? 0
     }
 }
 exports.TrapDefenseConfig = TrapDefenseConfig;

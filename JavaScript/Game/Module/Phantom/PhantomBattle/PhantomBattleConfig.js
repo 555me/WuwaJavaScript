@@ -21,7 +21,8 @@ const Info_1 = require("../../../../Core/Common/Info"),
     PhantomLevelByGroupId_1 = require("../../../../Core/Define/ConfigQuery/PhantomLevelByGroupId"),
     PhantomLevelByGroupIdAndLevel_1 = require("../../../../Core/Define/ConfigQuery/PhantomLevelByGroupIdAndLevel"),
     PhantomMainPropertyById_1 = require("../../../../Core/Define/ConfigQuery/PhantomMainPropertyById"),
-    PhantomMainPropertyByRandGroupId_1 = require("../../../../Core/Define/ConfigQuery/PhantomMainPropertyByRandGroupId"),
+    PhantomMainPropertyByRandGroupId_1 = require(
+    "../../../../Core/Define/ConfigQuery/PhantomMainPropertyByRandGroupId"),
     PhantomMainPropItemById_1 = require("../../../../Core/Define/ConfigQuery/PhantomMainPropItemById"),
     PhantomManagePlanV2All_1 = require("../../../../Core/Define/ConfigQuery/PhantomManagePlanV2All"),
     PhantomManagePlanV2ByFetterId_1 = require("../../../../Core/Define/ConfigQuery/PhantomManagePlanV2ByFetterId"),
@@ -33,7 +34,8 @@ const Info_1 = require("../../../../Core/Common/Info"),
     PhantomSubPropertyById_1 = require("../../../../Core/Define/ConfigQuery/PhantomSubPropertyById"),
     PhantomSubPropertyByPropId_1 = require("../../../../Core/Define/ConfigQuery/PhantomSubPropertyByPropId"),
     PhantomVicePolishConfigAll_1 = require("../../../../Core/Define/ConfigQuery/PhantomVicePolishConfigAll"),
-    PhantomVicePolishConfigByPropCount_1 = require("../../../../Core/Define/ConfigQuery/PhantomVicePolishConfigByPropCount"),
+    PhantomVicePolishConfigByPropCount_1 = require(
+        "../../../../Core/Define/ConfigQuery/PhantomVicePolishConfigByPropCount"),
     PhantomWildItemAll_1 = require("../../../../Core/Define/ConfigQuery/PhantomWildItemAll"),
     TrailPhantomPropById_1 = require("../../../../Core/Define/ConfigQuery/TrailPhantomPropById"),
     TrialPhantomPropItemById_1 = require("../../../../Core/Define/ConfigQuery/TrialPhantomPropItemById"),
@@ -62,25 +64,32 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     }
     GetPhantomSkillList(e) {
         var t = PhantomSkillByPhantomSkillId_1.configPhantomSkillByPhantomSkillId.GetConfigList(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象技能配置列表失败, 请检查配置表", ["SkillId", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象技能配置列表失败, 请检查配置表", ["SkillId",
+            e
+        ]), t
     }
     GetPhantomSkillDescExByPhantomSkillIdAndQuality(e, t = 2) {
         var e = PhantomSkillByPhantomSkillId_1.configPhantomSkillByPhantomSkillId.GetConfigList(e)[0],
             r = e.LevelDescStrArray.length;
-        return (r < t ? e.LevelDescStrArray[r - 1] : e.LevelDescStrArray[t - 1]).ArrayString
+        return (r < t ? e.LevelDescStrArray[r - 1] : e.LevelDescStrArray[t - 1])
+            .ArrayString
     }
     GetPhantomSkillDescExBySkillIdAndQuality(e, t = 2) {
         var e = PhantomSkillById_1.configPhantomSkillById.GetConfig(e),
             r = e.LevelDescStrArray.length;
-        return (r < t ? e.LevelDescStrArray[r - 1] : e.LevelDescStrArray[t - 1]).ArrayString
+        return (r < t ? e.LevelDescStrArray[r - 1] : e.LevelDescStrArray[t - 1])
+            .ArrayString
     }
     GetPhantomSkillDescStringBySkillIdAndQuality(e, t = 2) {
-        t = this.GetPhantomSkillDescExBySkillIdAndQuality(e, t), e = PhantomSkillById_1.configPhantomSkillById.GetConfig(e).DescriptionEx, e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e);
+        t = this.GetPhantomSkillDescExBySkillIdAndQuality(e, t), e = PhantomSkillById_1.configPhantomSkillById
+            .GetConfig(e)
+            .DescriptionEx, e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e);
         return StringUtils_1.StringUtils.Format(e, ...t)
     }
     GetPhantomSkillBySkillId(e) {
         var t = PhantomSkillByPhantomSkillId_1.configPhantomSkillByPhantomSkillId.GetConfigList(e);
-        return 0 === t?.length && Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 27, "获取幻象技能配置失败, 请检查配置表, 也可能是探索技能", ["SkillId", e]), t[0]
+        return 0 === t?.length && Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 27,
+            "获取幻象技能配置失败, 请检查配置表, 也可能是探索技能", ["SkillId", e]), t[0]
     }
     GetPhantomRareConfig(e) {
         return PhantomRarityByRare_1.configPhantomRarityByRare.GetConfig(e)
@@ -91,7 +100,8 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     }
     GetPhantomVicePolishConfigAll() {
         var e = PhantomVicePolishConfigAll_1.configPhantomVicePolishConfigAll.GetConfigList();
-        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象辅音洗炼材料配置失败, 请检查配置表"), e
+        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75,
+            "获取幻象辅音洗炼材料配置失败, 请检查配置表"), e
     }
     GetPhantomQualityByItemQuality(e) {
         var t = PhantomQualityByQuality_1.configPhantomQualityByQuality.GetConfig(e);
@@ -99,7 +109,8 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     }
     GetPhantomMainPropertyById(e) {
         var t = PhantomMainPropertyById_1.configPhantomMainPropertyById.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象主属性配置失败, 请检查配置表", ["id", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象主属性配置失败, 请检查配置表", ["id", e]),
+            t
     }
     GetPhantomMainPropertyByRandGroupId(e) {
         var t = PhantomMainPropertyByRandGroupId_1.configPhantomMainPropertyByRandGroupId.GetConfigList(e);
@@ -108,7 +119,8 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     }
     GetPhantomMainPropertyItemId(e) {
         var t = PhantomMainPropItemById_1.configPhantomMainPropItemById.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象主属性配置失败, 请检查配置表", ["id", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象主属性配置失败, 请检查配置表", ["id", e]),
+            t
     }
     GetPhantomSubPropertyById(e) {
         var t = PhantomSubPropertyById_1.configPhantomSubPropertyById.GetConfig(e);
@@ -128,19 +140,26 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     }
     GetPhantomLevelExpByGroupIdAndLevel(e, t) {
         var r = PhantomLevelByGroupIdAndLevel_1.configPhantomLevelByGroupIdAndLevel.GetConfig(e, t);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象升级消耗配置失败, 请检查配置表", ["groupId", e], ["level", t]), r.Exp
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象升级消耗配置失败, 请检查配置表", ["groupId",
+            e
+        ], ["level", t]), r.Exp
     }
     GetPhantomLevelListByGroupId(e) {
         var t = PhantomLevelByGroupId_1.configPhantomLevelByGroupId.GetConfigList(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象升级消耗配置列表失败, 请检查配置表", ["groupId", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象升级消耗配置列表失败, 请检查配置表", [
+            "groupId", e
+        ]), t
     }
     GetItemInfoById(e) {
         var t = ItemInfoById_1.configItemInfoById.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取道具配置失败, 请检查配置表", ["itemId", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取道具配置失败, 请检查配置表", ["itemId", e]),
+            t
     }
     GetPhantomExpItemById(e) {
         var t = PhantomExpItemByItemId_1.configPhantomExpItemByItemId.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象经验道具配置失败, 请检查配置表", ["itemId", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象经验道具配置失败, 请检查配置表", ["itemId",
+            e
+        ]), t
     }
     GetPhantomExpItemList() {
         return PhantomExpItemAll_1.configPhantomExpItemAll.GetConfigList()
@@ -150,7 +169,9 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     }
     GetPhantomGrowthValueByGrowthIdAndLevel(e, t) {
         var r = PhantomGrowthByGrowthIdAndLevel_1.configPhantomGrowthByGrowthIdAndLevel.GetConfig(e, t);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象成长曲线值配置失败, 请检查配置表", ["growthId", e], ["level", t]), r.Value
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象成长曲线值配置失败, 请检查配置表", [
+            "growthId", e
+        ], ["level", t]), r.Value
     }
     GetPhantomSubPropertyByPropId(e) {
         return PhantomSubPropertyByPropId_1.configPhantomSubPropertyByPropId.GetConfigList(e)
@@ -160,20 +181,24 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     }
     GetTrailPhantomPropItemById(e) {
         var t = TrialPhantomPropItemById_1.configTrialPhantomPropItemById.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取configTrialPhantomPropItemById, 请检查配置表", ["id", e]), t.Prop
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27,
+            "获取configTrialPhantomPropItemById, 请检查配置表", ["id", e]), t.Prop
     }
     GetQualityIdentifyCost(e) {
-        return this.GetPhantomQualityByItemQuality(e).IdentifyCoin
+        return this.GetPhantomQualityByItemQuality(e)
+            .IdentifyCoin
     }
     GetFetterGroupById(e) {
         return PhantomFetterGroupById_1.configPhantomFetterGroupById.GetConfig(e)
     }
     GetFetterGroupMaxCountById(e) {
-        e = this.GetFetterGroupById(e).FetterMap;
+        e = this.GetFetterGroupById(e)
+            .FetterMap;
         return Math.max(...e.keys())
     }
     GetFetterGroupFetterDataById(e) {
-        return PhantomFetterGroupById_1.configPhantomFetterGroupById.GetConfig(e).FetterMap
+        return PhantomFetterGroupById_1.configPhantomFetterGroupById.GetConfig(e)
+            .FetterMap
     }
     GetFetterGroupArray() {
         return PhantomFetterGroupAll_1.configPhantomFetterGroupAll.GetConfigList()
@@ -182,13 +207,15 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
         var e = this.GetPhantomItemList();
         const r = new Array;
         return e.forEach(e => {
-            1 === e.PhantomType && !e.ParentMonsterId && e.FetterGroup.includes(t) && r.push(e.MonsterId)
+            1 === e.PhantomType && !e.ParentMonsterId && e.FetterGroup.includes(t) && r.push(e
+                .MonsterId)
         }), r
     }
     GetFetterMapResultBySuitMap(e) {
         const a = new Map;
         return e.forEach((r, e) => {
-            var t = PhantomFetterGroupById_1.configPhantomFetterGroupById.GetConfig(e).FetterMap;
+            var t = PhantomFetterGroupById_1.configPhantomFetterGroupById.GetConfig(e)
+                .FetterMap;
             let o = 0,
                 n = 0;
             const i = new Map;
@@ -200,7 +227,8 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
     GetFetterResultBySuitMap(e) {
         const t = new Array;
         return e.forEach((r, e) => {
-            e = PhantomFetterGroupById_1.configPhantomFetterGroupById.GetConfig(e).FetterMap;
+            e = PhantomFetterGroupById_1.configPhantomFetterGroupById.GetConfig(e)
+                .FetterMap;
             let o = 0;
             e.forEach((e, t) => {
                 t <= r && (o = e)
@@ -208,13 +236,17 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
         }), t
     }
     GetPhantomQualityBgSprite(e) {
-        return void 0 === e || 0 === e ? CommonParamById_1.configCommonParamById.GetStringConfig("VisionQualityDefaultSprite") : this.GetPhantomQualityByItemQuality(e).QualitySprite
+        return void 0 === e || 0 === e ? CommonParamById_1.configCommonParamById.GetStringConfig(
+                "VisionQualityDefaultSprite") : this.GetPhantomQualityByItemQuality(e)
+            .QualitySprite
     }
     GetPhantomSlotUnlockLevel(e) {
-        return this.GetPhantomQualityByItemQuality(e).SlotUnlockLevel
+        return this.GetPhantomQualityByItemQuality(e)
+            .SlotUnlockLevel
     }
     GetPhantomIdentifyCost(e) {
-        return this.GetPhantomQualityByItemQuality(e).IdentifyCost
+        return this.GetPhantomQualityByItemQuality(e)
+            .IdentifyCost
     }
     GetMonsterIdName(e) {
         e = this.GetPhantomItemByMonsterId(e);
@@ -257,10 +289,12 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetIntConfig("VisionBeforeScrollerLongPressTime")
     }
     GetVisionScrollerOffsetX() {
-        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig("VisionScrollerOffsetX") : 0
+        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig(
+            "VisionScrollerOffsetX") : 0
     }
     GetVisionScrollerOffsetY() {
-        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig("VisionScrollerOffsetY") : 0
+        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig(
+            "VisionScrollerOffsetY") : 0
     }
     GetVisionScrollerOffsetXDir() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("VisionScrollerOffsetXDir")
@@ -332,16 +366,19 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionMainAttributeSortArray")
     }
     GetVisionMainPercentageAttributeSortArray() {
-        return CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionMainPercentageAttributeSortArray")
+        return CommonParamById_1.configCommonParamById.GetIntArrayConfig(
+            "VisionMainPercentageAttributeSortArray")
     }
     GetVisionSubAttributeSortArray() {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionSubAttributeSortArray")
     }
     GetVisionSubPercentageAttributeSortArray() {
-        return CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionSubPercentageAttributeSortArray")
+        return CommonParamById_1.configCommonParamById.GetIntArrayConfig(
+            "VisionSubPercentageAttributeSortArray")
     }
     GetVisionDestroyCostSpriteByCost(e) {
-        return e === COST1 ? this.GetVisionDestroyCost1() : e === COST3 ? this.GetVisionDestroyCost3() : this.GetVisionDestroyCost4()
+        return e === COST1 ? this.GetVisionDestroyCost1() : e === COST3 ? this.GetVisionDestroyCost3() : this
+            .GetVisionDestroyCost4()
     }
     GetVisionDestroyCost1() {
         return CommonParamById_1.configCommonParamById.GetStringConfig("VisionFilterSpriteCost1")
@@ -371,7 +408,8 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetIntConfig("VisionRecommendHelpId")
     }
     GetVisionAttrSortArray() {
-        return CommonParamById_1.configCommonParamById.GetIntArrayConfig("VisionMainViewExtraAttributeForPreset")
+        return CommonParamById_1.configCommonParamById.GetIntArrayConfig(
+            "VisionMainViewExtraAttributeForPreset")
     }
     GetPhantomVicePolishCostByLockCount(e) {
         return PhantomVicePolishConfigByPropCount_1.configPhantomVicePolishConfigByPropCount.GetConfig(e)

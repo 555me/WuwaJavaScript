@@ -15,7 +15,9 @@ class FbChangeTimer {
     }
     get ChangeType() {
         var e, i;
-        return !this.UEh && (this.UEh = !0, e = this.FbDataInternal.changeTypeType(), i = UnionChangeTimerHelper_1.UnionChangeTimerHelper.GetUnionChangeTimerObject(e)) && (this.DEh = UnionChangeTimerHelper_1.UnionChangeTimerHelper.ReadUnionChangeTimer(e, this.FbDataInternal.changeType(i))), this.DEh
+        return !this.UEh && (this.UEh = !0, e = this.FbDataInternal.changeTypeType(), i = UnionChangeTimerHelper_1
+            .UnionChangeTimerHelper.GetUnionChangeTimerObject(e)) && (this.DEh = UnionChangeTimerHelper_1
+            .UnionChangeTimerHelper.ReadUnionChangeTimer(e, this.FbDataInternal.changeType(i))), this.DEh
     }
 }
 exports.FbChangeTimer = FbChangeTimer;

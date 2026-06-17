@@ -9,7 +9,8 @@ const UE = require("ue"),
     ItemGridAbstract_1 = require("./ItemGridAbstract");
 class ItemGridVariantOne extends ItemGridAbstract_1.ItemGridAbstract {
     constructor() {
-        super(...arguments), this.ItemGrid = void 0, this.StarLayoutItem = void 0, this.IsItemGridVariantOne = !0, this.IsItemGrid = !0
+        super(...arguments), this.ItemGrid = void 0, this.StarLayoutItem = void 0, this.IsItemGridVariantOne = !
+            0, this.IsItemGrid = !0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,7 +24,10 @@ class ItemGridVariantOne extends ItemGridAbstract_1.ItemGridAbstract {
         ]
     }
     OnStart() {
-        this.StarLayoutItem = new StarLayoutItem(this.GetItem(1)), this.ItemGrid = new ItemGrid_1.ItemGrid(this.GetItem(0).GetOwner(), this), this.RefreshStar(void 0), this.RefreshRecoverSprite(!1), this.RefreshRightDownLockSprite(!1), this.RefreshUpgradePanel(!1, void 0)
+        this.StarLayoutItem = new StarLayoutItem(this.GetItem(1)), this.ItemGrid = new ItemGrid_1.ItemGrid(this
+                .GetItem(0)
+                .GetOwner(), this), this.RefreshStar(void 0), this.RefreshRecoverSprite(!1), this
+            .RefreshRightDownLockSprite(!1), this.RefreshUpgradePanel(!1, void 0)
     }
     RefreshQualitySprite() {
         this.ItemGrid.RefreshQualitySprite()
@@ -71,13 +75,17 @@ class ItemGridVariantOne extends ItemGridAbstract_1.ItemGridAbstract {
         this.StarLayoutItem.RefreshStar(e)
     }
     RefreshRecoverSprite(e) {
-        this.GetSprite(3).SetUIActive(e)
+        this.GetSprite(3)
+            .SetUIActive(e)
     }
     RefreshRightDownLockSprite(e) {
-        this.GetSprite(4).SetUIActive(e)
+        this.GetSprite(4)
+            .SetUIActive(e)
     }
     RefreshUpgradePanel(e, t) {
-        this.GetItem(5).SetUIActive(e), e && this.GetText(6).SetText(t)
+        this.GetItem(5)
+            .SetUIActive(e), e && this.GetText(6)
+            .SetText(t)
     }
     Refresh(e, t, s) {}
     OnBeforeDestroy() {
@@ -106,11 +114,13 @@ class StarLayoutItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.StarLayout = new GenericLayoutNew_1.GenericLayoutNew(this.GetVerticalLayout(0), this.vke, this.GetItem(1))
+        this.StarLayout = new GenericLayoutNew_1.GenericLayoutNew(this.GetVerticalLayout(0), this.vke, this
+            .GetItem(1))
     }
     RefreshStar(e) {
         var t = e?.length ?? 0;
-        this.GetVerticalLayout(0).RootUIComp.SetUIActive(0 < t), 0 < t && this.StarLayout.RebuildLayoutByDataNew(e)
+        this.GetVerticalLayout(0)
+            .RootUIComp.SetUIActive(0 < t), 0 < t && this.StarLayout.RebuildLayoutByDataNew(e)
     }
     OnBeforeDestroy() {
         this.StarLayout.ClearChildren()

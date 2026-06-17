@@ -19,7 +19,8 @@ class PlotMontageConfig extends ConfigBase_1.ConfigBase {
     }
     GetOverlayAbpMontageConfig(e) {
         var o = OverlayAbpMontageDataById_1.configOverlayAbpMontageDataById.GetConfig(e, !1);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 42, "找不到剧情叠加ABP蒙太奇配置", ["Montage ID", e]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 42, "找不到剧情叠加ABP蒙太奇配置", ["Montage ID", e]),
+            o
     }
     GetAbpStateConfig(e) {
         var o = AbpStateByAbp_1.configAbpStateByAbp.GetConfig(e);

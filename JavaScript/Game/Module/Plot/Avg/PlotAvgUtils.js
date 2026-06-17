@@ -24,9 +24,11 @@ class PlotAvgUtils {
     static GetAvgTalkerConfigByTalkerId(e) {
         if (e === PlotDefine_1.PLOT_SELF_SPEAKER_ID) switch (ModelManager_1.ModelManager.WorldLevelModel.Sex) {
             case LoginDefine_1.ELoginSex.Girl:
-                return AvgTalkerConfigById_1.configAvgTalkerConfigById.GetConfig(PlotAvgDefine_1.AVG_PLOT_SELF_TALKER_FEMALE_ID);
+                return AvgTalkerConfigById_1.configAvgTalkerConfigById.GetConfig(PlotAvgDefine_1
+                    .AVG_PLOT_SELF_TALKER_FEMALE_ID);
             case LoginDefine_1.ELoginSex.Boy:
-                return AvgTalkerConfigById_1.configAvgTalkerConfigById.GetConfig(PlotAvgDefine_1.AVG_PLOT_SELF_TALKER_MALE_ID)
+                return AvgTalkerConfigById_1.configAvgTalkerConfigById.GetConfig(PlotAvgDefine_1
+                    .AVG_PLOT_SELF_TALKER_MALE_ID)
         }
         e = SpeakerById_1.configSpeakerById.GetConfig(e);
         if (e) {

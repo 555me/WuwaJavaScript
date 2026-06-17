@@ -9,7 +9,8 @@ class UnionSetTimeScaleHelper {
         if (e === fb_action_1.UnionSetTimeScale.SetGlobalTimeScale) return new fb_action_1.SetGlobalTimeScale
     }
     static ReadUnionSetTimeScale(e, t) {
-        return void 0 !== t && e === fb_action_1.UnionSetTimeScale.SetGlobalTimeScale ? FbSetGlobalTimeScale_1.FbSetGlobalTimeScale.Create(t) : void 0
+        return void 0 !== t && e === fb_action_1.UnionSetTimeScale.SetGlobalTimeScale ? FbSetGlobalTimeScale_1
+            .FbSetGlobalTimeScale.Create(t) : void 0
     }
 }
 exports.UnionSetTimeScaleHelper = UnionSetTimeScaleHelper;

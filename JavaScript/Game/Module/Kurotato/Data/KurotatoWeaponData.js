@@ -17,10 +17,14 @@ class KurotatoWeaponData {
         return this.P4e
     }
     get HasRedDot() {
-        return !(!this.IsUnLock || 0 === this.ConditionId) && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0, 2, this.Id, 0)
+        return !(!this.IsUnLock || 0 === this.ConditionId) && 0 === ModelManager_1.ModelManager.ActivityModel
+            .GetActivityCacheData(this.LOe, 0, 2, this.Id, 0)
     }
     ReadRedDot(e = !0) {
-        this.IsUnLock && this.HasRedDot && (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, 2, this.Id, 0, 1), e) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.LOe), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshKurotatoWeaponAndPropRedDot))
+        this.IsUnLock && this.HasRedDot && (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, 2,
+            this.Id, 0, 1), e) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot, this.LOe), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnRefreshKurotatoWeaponAndPropRedDot))
     }
     get Id() {
         return this.Lo.Id
@@ -35,7 +39,8 @@ class KurotatoWeaponData {
         return this.Lo.DescParams
     }
     get ConditionId() {
-        return ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponGroupById(this.Lo.GroupId).UnlockConditionId
+        return ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponGroupById(this.Lo.GroupId)
+            .UnlockConditionId
     }
     get Quality() {
         return this.Lo.Quality

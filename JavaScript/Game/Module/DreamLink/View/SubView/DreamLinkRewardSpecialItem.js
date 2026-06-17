@@ -27,7 +27,8 @@ class DreamLinkRewardSpecialItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.RewardScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.W2e)
+        this.RewardScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(
+            4), this.W2e)
     }
     OnBeforeShow() {
         this.Refresh()
@@ -38,13 +39,16 @@ class DreamLinkRewardSpecialItem extends UiPanelBase_1.UiPanelBase {
     Nqe() {
         var e = this.RewardData.Current,
             r = this.RewardData.Target;
-        this.GetText(2).SetText(e + "/" + r), this.GetSprite(3).SetFillAmount(e / r)
+        this.GetText(2)
+            .SetText(e + "/" + r), this.GetSprite(3)
+            .SetFillAmount(e / r)
     }
     jqe() {
         var e = ConfigManager_1.ConfigManager.DreamLinkConfig.GetLimitTimeRewardConfig(this.RewardData.Id);
         if (e) {
             var r = [];
-            for (const t of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.TargetReward)) {
+            for (const t of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e
+                    .TargetReward)) {
                 var i = {
                     RewardId: this.RewardData.Id,
                     Item: t,

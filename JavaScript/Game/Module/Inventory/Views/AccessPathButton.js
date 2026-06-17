@@ -26,7 +26,10 @@ class AccessPathButton extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var t, s, e, i, a, n, r = ConfigManager_1.ConfigManager.InventoryConfig.GetAccessPathConfig(this.Ami);
-        r && (t = this.GetText(0), s = this.GetText(1), e = this.GetText(2), i = this.GetText(3), a = this.GetText(4), n = this.GetText(5), t) && s && e && i && a && n && (r = r.Description, t.ShowTextNew(r), s.ShowTextNew(r), e.ShowTextNew(r), i.ShowTextNew(r), a.ShowTextNew(r), n.ShowTextNew(r))
+        r && (t = this.GetText(0), s = this.GetText(1), e = this.GetText(2), i = this.GetText(3), a = this
+            .GetText(4), n = this.GetText(5), t) && s && e && i && a && n && (r = r.Description, t
+            .ShowTextNew(r), s.ShowTextNew(r), e.ShowTextNew(r), i.ShowTextNew(r), a.ShowTextNew(r), n
+            .ShowTextNew(r))
     }
     OnBeforeDestroy() {
         this.Umi = void 0

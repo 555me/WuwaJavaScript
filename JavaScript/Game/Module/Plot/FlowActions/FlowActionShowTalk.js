@@ -7,7 +7,10 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
     FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionShowTalk extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
-        switch (this.Context.CurShowTalk = this.ActionInfo.Params, this.Context.CurShowTalkActionId = this.ActionInfo.ActionId, this.Context.OptionsHistory.set(this.Context.CurShowTalkActionId, new Map), this.Context.OptionsCollection.push([this.Context.CurShowTalkActionId.toString(), []]), ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel) {
+        switch (this.Context.CurShowTalk = this.ActionInfo.Params, this.Context.CurShowTalkActionId = this
+            .ActionInfo.ActionId, this.Context.OptionsHistory.set(this.Context.CurShowTalkActionId, new Map),
+            this.Context.OptionsCollection.push([this.Context.CurShowTalkActionId.toString(), []]),
+            ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel) {
             case "LevelA":
             case "LevelB":
             case "ControlEntity":
@@ -18,7 +21,8 @@ class FlowActionShowTalk extends FlowActionBase_1.FlowActionBase {
                 break;
             case "LevelD":
             case "Prompt":
-                FormationDataController_1.FormationDataController.GlobalIsInFight && ModelManager_1.ModelManager.PlotModel.PlotConfig.SkipTalkWhenFighting ? this.FinishExecute(!0) : this.hYi()
+                FormationDataController_1.FormationDataController.GlobalIsInFight && ModelManager_1.ModelManager
+                    .PlotModel.PlotConfig.SkipTalkWhenFighting ? this.FinishExecute(!0) : this.hYi()
         }
     }
     hYi() {
@@ -29,7 +33,9 @@ class FlowActionShowTalk extends FlowActionBase_1.FlowActionBase {
     }
     aYi() {
         var e, t, s, a = this.ActionInfo.Params;
-        a?.SequenceDataAsset ? (e = this.Runner, t = this.Context, s = this.Context.SeamlessPlot, this.FinishExecute(!0, !1), e.FlowSequence.Init(a, t), e.FlowSequence.Start(s)) : this.FinishExecute(!0)
+        a?.SequenceDataAsset ? (e = this.Runner, t = this.Context, s = this.Context.SeamlessPlot, this
+                .FinishExecute(!0, !1), e.FlowSequence.Init(a, t), e.FlowSequence.Start(s)) : this
+            .FinishExecute(!0)
     }
     OnBackgroundExecute() {
         this.OnExecute()

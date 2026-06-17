@@ -15,12 +15,15 @@ class MarkChildIconComponent extends MarkPanelBase_1.MarkPanelBase {
         ]
     }
     OnStart() {
-        this.GetSprite(0).SetUIActive(!1), this.ehi()
+        this.GetSprite(0)
+            .SetUIActive(!1), this.ehi()
     }
     ehi() {
-        StringUtils_1.StringUtils.IsEmpty(this.n8) ? this.GetSprite(0).SetUIActive(!1) : this.SetSpriteByPath(this.n8, this.GetSprite(0), !1, void 0, () => {
-            this.GetSprite(0).SetUIActive(!0)
-        })
+        StringUtils_1.StringUtils.IsEmpty(this.n8) ? this.GetSprite(0)
+            .SetUIActive(!1) : this.SetSpriteByPath(this.n8, this.GetSprite(0), !1, void 0, () => {
+                this.GetSprite(0)
+                    .SetUIActive(!0)
+            })
     }
     set Icon(t) {
         this.n8 = t, this.GetSprite(0) && this.ehi()

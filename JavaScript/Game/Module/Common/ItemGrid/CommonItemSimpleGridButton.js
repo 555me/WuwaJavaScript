@@ -46,16 +46,20 @@ class CommonItemSimpleGridButton extends GridProxyAbstract_1.GridProxyAbstract {
         this.RefreshItem(s.ItemId, t)
     }
     SetQualityActive(t) {
-        this.GetSprite(0).SetUIActive(t)
+        this.GetSprite(0)
+            .SetUIActive(t)
     }
     SetCanReceiveActive(t) {
-        this.GetSprite(5).SetUIActive(t)
+        this.GetSprite(5)
+            .SetUIActive(t)
     }
     SetLockReceiveActive(t) {
-        this.GetSprite(6).SetUIActive(t)
+        this.GetSprite(6)
+            .SetUIActive(t)
     }
     SetReceivedActive(t) {
-        this.GetItem(7).SetUIActive(t)
+        this.GetItem(7)
+            .SetUIActive(t)
     }
     SetBelongViewName(t) {
         this.GTt = t
@@ -67,7 +71,9 @@ class CommonItemSimpleGridButton extends GridProxyAbstract_1.GridProxyAbstract {
         this.NTt = t
     }
     SetCount(t = 0) {
-        t ? (LguiUtil_1.LguiUtil.SetLocalText(this.GetCountText(), this.tPt, t), this.GetCountItem().SetUIActive(!0)) : this.GetCountItem().SetUIActive(!1)
+        t ? (LguiUtil_1.LguiUtil.SetLocalText(this.GetCountText(), this.tPt, t), this.GetCountItem()
+                .SetUIActive(!0)) : this.GetCountItem()
+            .SetUIActive(!1)
     }
     GetCountText() {
         return this.GetText(2)

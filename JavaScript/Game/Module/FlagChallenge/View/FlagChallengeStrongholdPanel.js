@@ -19,10 +19,15 @@ class FlagChallengeStrongholdPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetStrongholdData(this.ThC),
+        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe)
+            .GetStrongholdData(this.ThC),
             a = e.StrongholdConfig,
             s = a.MonsterLevel,
-            a = (this.GetArtText(1).SetText(s.toString()), this.SetTextureByPath(a.MonsterIconPath, this.GetTexture(2)), this.GetSprite(3).SetUIActive(e.IsPass), ModelManager_1.ModelManager.FlagChallengeModel.GetLevelDiffType(this.LOe, s));
+            a = (this.GetArtText(1)
+                .SetText(s.toString()), this.SetTextureByPath(a.MonsterIconPath, this.GetTexture(2)), this
+                .GetSprite(3)
+                .SetUIActive(e.IsPass), ModelManager_1.ModelManager.FlagChallengeModel.GetLevelDiffType(this
+                    .LOe, s));
         switch (a) {
             case 0:
                 this.AhC("T_EnemyFlagChallengeLevelGreenBg");

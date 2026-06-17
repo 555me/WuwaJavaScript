@@ -12,10 +12,12 @@ class TriggerMatchConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTriggerMatchConfig(t, i) {
-        return (i || new TriggerMatchConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TriggerMatchConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTriggerMatchConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TriggerMatchConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TriggerMatchConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityMatchType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class TriggerMatchConfig {
         return t.endObject()
     }
     static createTriggerMatchConfig(t, i, r, e) {
-        return TriggerMatchConfig.startTriggerMatchConfig(t), TriggerMatchConfig.addEntityMatchType(t, i), TriggerMatchConfig.addEntityMatch(t, r), TriggerMatchConfig.addEntityMatchCount(t, e), TriggerMatchConfig.endTriggerMatchConfig(t)
+        return TriggerMatchConfig.startTriggerMatchConfig(t), TriggerMatchConfig.addEntityMatchType(t, i),
+            TriggerMatchConfig.addEntityMatch(t, r), TriggerMatchConfig.addEntityMatchCount(t, e),
+            TriggerMatchConfig.endTriggerMatchConfig(t)
     }
 }
 exports.TriggerMatchConfig = TriggerMatchConfig;

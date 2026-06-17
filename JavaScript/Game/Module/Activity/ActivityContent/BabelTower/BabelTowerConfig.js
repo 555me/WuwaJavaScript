@@ -46,7 +46,8 @@ class BabelTowerConfig extends ConfigBase_1.ConfigBase {
         return BabelTowerQuickByInstId_1.configBabelTowerQuickByInstId.GetConfigList(e)
     }
     GetAllBabelTowerDifficultLevel(r) {
-        return BabelTowerLevelAll_1.configBabelTowerLevelAll.GetConfigList().filter(e => e.IsDifficult && e.ActivityId === r)
+        return BabelTowerLevelAll_1.configBabelTowerLevelAll.GetConfigList()
+            .filter(e => e.IsDifficult && e.ActivityId === r)
     }
 }
 exports.BabelTowerConfig = BabelTowerConfig;

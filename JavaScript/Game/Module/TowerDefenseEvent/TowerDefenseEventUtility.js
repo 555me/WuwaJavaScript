@@ -6,7 +6,9 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     Vector_1 = require("../../../Core/Utils/Math/Vector");
 class TowerDefenseEventUtility {
     static ConvertDegree2Direction(e) {
-        return 45 < e && e < 135 ? Protocol_1.Aki.Protocol.$fu.Proto_GridRight : 135 < e || e < -135 ? Protocol_1.Aki.Protocol.$fu.Proto_GridBackward : -135 < e && e < -45 ? Protocol_1.Aki.Protocol.$fu.Proto_GridLeft : Protocol_1.Aki.Protocol.$fu.Proto_GridForward
+        return 45 < e && e < 135 ? Protocol_1.Aki.Protocol.$fu.Proto_GridRight : 135 < e || e < -135 ? Protocol_1
+            .Aki.Protocol.$fu.Proto_GridBackward : -135 < e && e < -45 ? Protocol_1.Aki.Protocol.$fu
+            .Proto_GridLeft : Protocol_1.Aki.Protocol.$fu.Proto_GridForward
     }
     static ConvertDirection2Degree(e) {
         switch (e) {

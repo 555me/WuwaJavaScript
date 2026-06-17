@@ -22,7 +22,8 @@ class SmallItemGridRoleHeadComponent extends SmallItemGridComponent_1.SmallItemG
     OnRefresh(e) {
         if (e) {
             const i = this.GetTexture(0);
-            var t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)?.Card;
+            var t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)
+                ?.Card;
             t ? (i.SetUIActive(!1), this.SetRoleSkinIcon(t, i, e, void 0, () => {
                 i.SetUIActive(!0)
             }), this.SetActive(!0)) : this.SetActive(!1)

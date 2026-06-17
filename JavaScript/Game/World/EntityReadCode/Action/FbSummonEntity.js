@@ -12,7 +12,10 @@ class FbSummonEntity {
     }
     get SummonEntityConfig() {
         var t, n;
-        return !this.lc1 && (this.lc1 = !0, t = this.FbDataInternal.summonEntityConfigType(), n = UnionSummonEntityTypeHelper_1.UnionSummonEntityTypeHelper.GetUnionSummonEntityTypeObject(t)) && (this._c1 = UnionSummonEntityTypeHelper_1.UnionSummonEntityTypeHelper.ReadUnionSummonEntityType(t, this.FbDataInternal.summonEntityConfig(n))), this._c1
+        return !this.lc1 && (this.lc1 = !0, t = this.FbDataInternal.summonEntityConfigType(), n =
+            UnionSummonEntityTypeHelper_1.UnionSummonEntityTypeHelper.GetUnionSummonEntityTypeObject(t)) && (
+            this._c1 = UnionSummonEntityTypeHelper_1.UnionSummonEntityTypeHelper.ReadUnionSummonEntityType(t,
+                this.FbDataInternal.summonEntityConfig(n))), this._c1
     }
 }
 exports.FbSummonEntity = FbSummonEntity;

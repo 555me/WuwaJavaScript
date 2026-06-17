@@ -26,16 +26,23 @@ class MoraleAreaBuffActiveTips extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     Es_() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, this.constructor.name, ["DataParam", this.OpenParam])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, this.constructor.name, ["DataParam", this
+            .OpenParam
+        ])
     }
     OnStart() {
-        this.Es_(), this.GetItem(3)?.SetUIActive(!0), this.GetItem(5)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1)
+        this.Es_(), this.GetItem(3)
+            ?.SetUIActive(!0), this.GetItem(5)
+            ?.SetUIActive(!1), this.GetItem(4)
+            ?.SetUIActive(!1)
     }
     OnBeforeShow() {
         this.UpdateData()
     }
     UpdateData() {
-        this.TipCountDown = ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleBuffShowTime(), this.GetText(1).ShowTextNew(this.OpenParam?.TitleKey ?? "not title key"), this.GetText(2).ShowTextNew(this.OpenParam?.DescKey ?? "not desc key")
+        this.TipCountDown = ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleBuffShowTime(), this.GetText(1)
+            .ShowTextNew(this.OpenParam?.TitleKey ?? "not title key"), this.GetText(2)
+            .ShowTextNew(this.OpenParam?.DescKey ?? "not desc key")
     }
     OnTick(e) {
         this.TipCountDown <= 0 || (this.TipCountDown -= e, this.TipCountDown <= 0 && this.CloseMe())

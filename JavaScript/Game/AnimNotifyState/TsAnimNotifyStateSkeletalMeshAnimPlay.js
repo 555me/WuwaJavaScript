@@ -9,12 +9,16 @@ class TsAnimNotifyStateSkeletalMeshAnimPlay extends UE.KuroAnimNotifyState {
     }
     Constructor() {}
     K2_NotifyBegin(t, e, s) {
-        var t = t.GetOwner().GetComponentsByTag(UE.SkeletalMeshComponent.StaticClass(), this.Tag);
-        return 0 !== t.Num() && !!(t = t.Get(0))?.IsValid() && (t.SetHiddenInGame(!1, !1), t.PlayAnimation(this.动画资产, !1), !0)
+        var t = t.GetOwner()
+            .GetComponentsByTag(UE.SkeletalMeshComponent.StaticClass(), this.Tag);
+        return 0 !== t.Num() && !!(t = t.Get(0))
+            ?.IsValid() && (t.SetHiddenInGame(!1, !1), t.PlayAnimation(this.动画资产, !1), !0)
     }
     K2_NotifyEnd(t, e) {
-        var t = t.GetOwner().GetComponentsByTag(UE.SkeletalMeshComponent.StaticClass(), this.Tag);
-        return 0 !== t.Num() && !!(t = t.Get(0))?.IsValid() && (t.SetHiddenInGame(!0, !1), t.Stop(), !0)
+        var t = t.GetOwner()
+            .GetComponentsByTag(UE.SkeletalMeshComponent.StaticClass(), this.Tag);
+        return 0 !== t.Num() && !!(t = t.Get(0))
+            ?.IsValid() && (t.SetHiddenInGame(!0, !1), t.Stop(), !0)
     }
     GetNotifyName() {
         return "临时播放特定Mesh的动画"

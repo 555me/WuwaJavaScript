@@ -32,15 +32,19 @@ class DropCatchRoleInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = void 0;
         switch (t) {
             case 0:
-                o = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_GoldCatchIconSpeed"), i = "CoinCatch_Character_Speed";
+                o = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_GoldCatchIconSpeed"),
+                    i = "CoinCatch_Character_Speed";
                 break;
             case 1:
-                o = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_GoldCatchIconRange"), i = "CoinCatch_Character_Range";
+                o = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_GoldCatchIconRange"),
+                    i = "CoinCatch_Character_Range";
                 break;
             case 2:
-                o = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_GoldCatchIconCharge"), i = "CoinCatch_Character_Energy"
+                o = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_GoldCatchIconCharge"),
+                    i = "CoinCatch_Character_Energy"
         }
-        o && this.SetSpriteByPath(o, this.GetSprite(0), !1), i && this.GetText(1)?.ShowTextNew(i), this.XiC?.RefreshByData(a)
+        o && this.SetSpriteByPath(o, this.GetSprite(0), !1), i && this.GetText(1)
+            ?.ShowTextNew(i), this.XiC?.RefreshByData(a)
     }
 }
 exports.DropCatchRoleInfoItem = DropCatchRoleInfoItem;

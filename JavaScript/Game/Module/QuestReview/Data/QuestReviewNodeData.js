@@ -56,25 +56,36 @@ class QuestReviewNodeData {
         this.X$1 = e
     }
     get IsFirstTimeShow() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewNodeUnlockAnim)?.get(this.Id) ?? !0
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .QuestReviewNodeUnlockAnim)
+            ?.get(this.Id) ?? !0
     }
     set IsFirstTimeShow(e) {
-        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewNodeUnlockAnim);
-        (t = t || new Map).set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewNodeUnlockAnim, t)
+        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewNodeUnlockAnim);
+        (t = t || new Map)
+        .set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewNodeUnlockAnim, t)
     }
     get HasRedDot() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewNodeRedDot)?.get(this.Id) ?? !0
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .QuestReviewNodeRedDot)
+            ?.get(this.Id) ?? !0
     }
     set HasRedDot(e) {
-        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewNodeRedDot);
-        (t = t || new Map).set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewNodeRedDot, t)
+        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewNodeRedDot);
+        (t = t || new Map)
+        .set(this.Id, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewNodeRedDot, t)
     }
     UpdateByServerData(e) {
         e.hJ1 ? this.Cbo = 3 : e.aJ1 ? this.Cbo = 2 : e.sJ1 ? this.Cbo = 1 : this.Cbo = 0
     }
     Y51(e, t) {
         var r;
-        return e ? !t || 1 === (r = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()) ? e : 0 === r ? t : "" : t
+        return e ? !t || 1 === (r = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()) ? e : 0 === r ?
+            t : "" : t
     }
 }
 exports.QuestReviewNodeData = QuestReviewNodeData;

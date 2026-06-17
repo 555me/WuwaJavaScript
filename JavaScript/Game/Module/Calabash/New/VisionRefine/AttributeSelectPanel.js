@@ -13,7 +13,8 @@ class AttributeSelectPanel extends UiPanelBase_1.UiPanelBase {
             var t = new AttributeSelectGrid_1.AttributeSelectGrid;
             return t.OnClickToggleCallBack = this.y1c, t
         }, this.y1c = (t, e) => {
-            this.CallBackClick && this.CallBackClick(t), this.eGe.DeselectCurrentGridProxy(), this.eGe.SelectGridProxy(e)
+            this.CallBackClick && this.CallBackClick(t), this.eGe.DeselectCurrentGridProxy(), this.eGe
+                .SelectGridProxy(e)
         }
     }
     OnRegisterComponent() {
@@ -24,7 +25,9 @@ class AttributeSelectPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "VisionRefineAttributeSelect"), this.eGe = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), this.G1o, this.GetItem(1).GetOwner())
+        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "VisionRefineAttributeSelect"), this.eGe =
+            new GenericLayout_1.GenericLayout(this.GetGridLayout(0), this.G1o, this.GetItem(1)
+                .GetOwner())
     }
     RefreshByData(t, e = void 0) {
         this.nRg(t, e)

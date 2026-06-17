@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.infiniteMowingTowerColor = exports.lockMowingTowerColor = exports.normalMowingTowerColor = exports.bgInfiniteMowingTowerColor = exports.bgLockMowingTowerColor = exports.bgNormalMowingTowerColor = exports.MowingTowerData = exports.MowingTowerLevelRewardData = exports.MowingTowerLevelDetailInfo = void 0;
+        value: !0
+    }), exports.infiniteMowingTowerColor = exports.lockMowingTowerColor = exports.normalMowingTowerColor = exports
+    .bgInfiniteMowingTowerColor = exports.bgLockMowingTowerColor = exports.bgNormalMowingTowerColor = exports
+    .MowingTowerData = exports.MowingTowerLevelRewardData = exports.MowingTowerLevelDetailInfo = void 0;
 const UE = require("ue"),
     MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
     StringUtils_1 = require("../../../../../Core/Utils/StringUtils"),
@@ -16,10 +18,12 @@ const UE = require("ue"),
     UNLOCKLOCALKEY = 100;
 class MowingTowerLevelDetailInfo {
     constructor() {
-        this.LOe = 0, this.xe = 0, this.ULl = 0, this.DLl = 0, this.SSn = 0, this.ySn = [], this.xAn = [], this.ALl = [], this.xLl = [], this.jFe = !1
+        this.LOe = 0, this.xe = 0, this.ULl = 0, this.DLl = 0, this.SSn = 0, this.ySn = [], this.xAn = [], this
+            .ALl = [], this.xLl = [], this.jFe = !1
     }
     Phrase(e, t) {
-        if (this.LOe = e, this.SetId(t.ELl), this.SetFirstScore(t.DM_), this.SetLowerScore(t.BM_), this.SetUnLockTime(Number(t.yzs)), this.jFe = t.K6n, this.ySn = [], this.xAn = [], 0 === t.Dks.length) {
+        if (this.LOe = e, this.SetId(t.ELl), this.SetFirstScore(t.DM_), this.SetLowerScore(t.BM_), this
+            .SetUnLockTime(Number(t.yzs)), this.jFe = t.K6n, this.ySn = [], this.xAn = [], 0 === t.Dks.length) {
             e = new MowingTowerModel_1.MowingTowerBuffInfo;
             e.BuffId = 0, e.Slot = 1, e.ChangeAble = !0, this.ySn.push(e)
         } else
@@ -27,7 +31,8 @@ class MowingTowerLevelDetailInfo {
                 var r = new MowingTowerModel_1.MowingTowerBuffInfo;
                 r.BuffId = a, r.Slot = 1, r.ChangeAble = !0, this.ySn.push(r)
             }
-        for (const h of this.GetConfig().OptionalBuff) {
+        for (const h of this.GetConfig()
+                .OptionalBuff) {
             var i = new MowingTowerModel_1.MowingTowerBuffInfo;
             i.BuffId = h, i.Slot = 1, i.ChangeAble = !0, this.xAn.push(i)
         }
@@ -59,13 +64,16 @@ class MowingTowerLevelDetailInfo {
         return this.xe
     }
     GetNormalTexturePath() {
-        return this.GetConfig().NormalTexture
+        return this.GetConfig()
+            .NormalTexture
     }
     GetLockTexturePath() {
-        return this.GetConfig().LockTexture
+        return this.GetConfig()
+            .LockTexture
     }
     GetRecommendElementIdArray(e) {
-        return this.GetInstanceDungeonConfig(e).RecommendElement
+        return this.GetInstanceDungeonConfig(e)
+            .RecommendElement
     }
     GetUnLockState() {
         return this.jFe
@@ -80,11 +88,16 @@ class MowingTowerLevelDetailInfo {
         return this.DLl
     }
     GetLevelTips() {
-        return this.GetConfig().LevelTips
+        return this.GetConfig()
+            .LevelTips
     }
     GetUnlockTimeText() {
         var e, t;
-        return TimeUtil_1.TimeUtil.GetServerTime() < this.SSn ? (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(this.GetUnLockTime() - TimeUtil_1.TimeUtil.GetServerTime()), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MowingTowerUnLockTime"), StringUtils_1.StringUtils.Format(t, e.CountDownText)) : MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MowingTowerUnlockCondition")
+        return TimeUtil_1.TimeUtil.GetServerTime() < this.SSn ? (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(
+                this.GetUnLockTime() - TimeUtil_1.TimeUtil.GetServerTime()), t = MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew("MowingTowerUnLockTime"), StringUtils_1.StringUtils.Format(t, e
+                .CountDownText)) : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+            "MowingTowerUnlockCondition")
     }
     GetUnLockTime() {
         return this.SSn
@@ -93,19 +106,24 @@ class MowingTowerLevelDetailInfo {
         return ConfigManager_1.ConfigManager.MowingTowerConfig.GetBossMowingTowerConfigById(this.xe)
     }
     GetMaxBuffCount() {
-        return this.GetConfig().BuffCount
+        return this.GetConfig()
+            .BuffCount
     }
     GetInstanceDungeonId() {
-        return this.GetConfig().InstIds[0]
+        return this.GetConfig()
+            .InstIds[0]
     }
     GetIsInfinite() {
-        return this.GetConfig().IsInfinite
+        return this.GetConfig()
+            .IsInfinite
     }
     GetLevelDesc() {
-        return this.GetConfig().LevelDesc
+        return this.GetConfig()
+            .LevelDesc
     }
     GetInstanceDungeonConfig(e) {
-        e = this.GetConfig().InstIds[e];
+        e = this.GetConfig()
+            .InstIds[e];
         return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)
     }
     ConvertToTeamInfo() {
@@ -114,7 +132,8 @@ class MowingTowerLevelDetailInfo {
         for (const i of this.ALl) t.push(i.RoleId);
         var r = [];
         for (const o of this.xLl) r.push(o.RoleId);
-        return e.SetCurrentTeamMembers(t, r), e.LevelInfo = this, e.InitLevelBuff(this.ySn, this.xAn), e.InitPrepareSelectBuff(), e.ActivityId = this.LOe, e
+        return e.SetCurrentTeamMembers(t, r), e.LevelInfo = this, e.InitLevelBuff(this.ySn, this.xAn), e
+            .InitPrepareSelectBuff(), e.ActivityId = this.LOe, e
     }
 }
 exports.MowingTowerLevelDetailInfo = MowingTowerLevelDetailInfo;
@@ -126,10 +145,15 @@ class MowingTowerLevelRewardData {
 exports.MowingTowerLevelRewardData = MowingTowerLevelRewardData;
 class MowingTowerData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.rll = new Map, this.PLl = !1, this.USn = !1, this.MUl = new Map, this.$8i = void 0
+        super(...arguments), this.rll = new Map, this.PLl = !1, this.USn = !1, this.MUl = new Map, this.$8i =
+            void 0
     }
     PhraseEx(e) {
-        this.MUl.clear(), this.rll.clear(), this.PhraseLevelInfo(e.WS_.wLl), this.CheckIfNewMowingTowerOpen(), this.PhraseRewardInfo(e.WS_.wLl), this.$8i = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMowingTowerData), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMowingTowerRewardRedDot, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        this.MUl.clear(), this.rll.clear(), this.PhraseLevelInfo(e.WS_.wLl), this.CheckIfNewMowingTowerOpen(),
+            this.PhraseRewardInfo(e.WS_.wLl), this.$8i = e, EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.RefreshMowingTowerData), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RefreshMowingTowerRewardRedDot, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     RebuildData() {
         this.$8i && this.PhraseEx(this.$8i)
@@ -143,7 +167,8 @@ class MowingTowerData extends ActivityData_1.ActivityBaseData {
     PhraseLevelInfo(t) {
         for (const r of t) {
             let e = this.MUl.get(r.ELl);
-            (e = e || new MowingTowerLevelDetailInfo).Phrase(this.Id, r), this.MUl.set(r.ELl, e);
+            (e = e || new MowingTowerLevelDetailInfo)
+            .Phrase(this.Id, r), this.MUl.set(r.ELl, e);
             const t = this.bSn(e.GetId(), r);
             this.rll.set(e.GetId(), t)
         }
@@ -178,8 +203,10 @@ class MowingTowerData extends ActivityData_1.ActivityBaseData {
     CheckIfNewMowingTowerOpen() {
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, this.Id, 0, 0),
             t = this.GSn(),
-            e = (this.PLl = e < t, ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, this.Id, UNLOCKLOCALKEY, 0));
-        this.USn = e < t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+            e = (this.PLl = e < t, ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0,
+                this.Id, UNLOCKLOCALKEY, 0));
+        this.USn = e < t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot,
+            this.Id)
     }
     GetCurrentCheckBuffIndex() {
         let t = 0;
@@ -196,11 +223,13 @@ class MowingTowerData extends ActivityData_1.ActivityBaseData {
     CacheNewUnlock() {
         this.USn = !1;
         var e = this.GSn();
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.Id, UNLOCKLOCALKEY, 0, e), this.CheckIfNewMowingTowerOpen()
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.Id, UNLOCKLOCALKEY, 0, e), this
+            .CheckIfNewMowingTowerOpen()
     }
     CacheCurrentOpenBossNum() {
         var e = this.GSn();
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.Id, 0, 0, e), this.CheckIfNewMowingTowerOpen()
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, this.Id, 0, 0, e), this
+            .CheckIfNewMowingTowerOpen()
     }
     EntranceRedDot() {
         return this.GetExDataRedPointShowState()
@@ -252,7 +281,8 @@ class MowingTowerData extends ActivityData_1.ActivityBaseData {
                     NameTextArgs: ["" + n, "" + (r.DM_ + r.BM_)],
                     RewardState: Number(s),
                     ClickFunction: () => {
-                        MowingTowerController_1.MowingTowerController.RequestGetMowingTowerLevelReward(this.Id, a.Id, a.MowTowerLevelsId, e++)
+                        MowingTowerController_1.MowingTowerController.RequestGetMowingTowerLevelReward(this
+                            .Id, a.Id, a.MowTowerLevelsId, e++)
                     },
                     RewardList: this.I2e(a.RewardId),
                     RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(Number(s)))
@@ -269,5 +299,8 @@ class MowingTowerData extends ActivityData_1.ActivityBaseData {
         e && (e = e[t]) && (e.RewardState = 2)
     }
 }
-exports.MowingTowerData = MowingTowerData, exports.bgNormalMowingTowerColor = UE.Color.FromHex("ab9559"), exports.bgLockMowingTowerColor = UE.Color.FromHex("757575"), exports.bgInfiniteMowingTowerColor = UE.Color.FromHex("e8713f"), exports.normalMowingTowerColor = UE.Color.FromHex("cfc48a"), exports.lockMowingTowerColor = UE.Color.FromHex("757575"), exports.infiniteMowingTowerColor = UE.Color.FromHex("f1ac61");
+exports.MowingTowerData = MowingTowerData, exports.bgNormalMowingTowerColor = UE.Color.FromHex("ab9559"), exports
+    .bgLockMowingTowerColor = UE.Color.FromHex("757575"), exports.bgInfiniteMowingTowerColor = UE.Color.FromHex(
+        "e8713f"), exports.normalMowingTowerColor = UE.Color.FromHex("cfc48a"), exports.lockMowingTowerColor = UE.Color
+    .FromHex("757575"), exports.infiniteMowingTowerColor = UE.Color.FromHex("f1ac61");
 //# sourceMappingURL=MowingTowerData.js.map

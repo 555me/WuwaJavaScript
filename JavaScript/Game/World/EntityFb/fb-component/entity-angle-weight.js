@@ -11,10 +11,12 @@ class EntityAngleWeight {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEntityAngleWeight(t, e) {
-        return (e || new EntityAngleWeight).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EntityAngleWeight)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityAngleWeight(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityAngleWeight).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityAngleWeight)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     angle() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EntityAngleWeight {
         return t.endObject()
     }
     static createEntityAngleWeight(t, e, i) {
-        return EntityAngleWeight.startEntityAngleWeight(t), EntityAngleWeight.addAngle(t, e), EntityAngleWeight.addWeight(t, i), EntityAngleWeight.endEntityAngleWeight(t)
+        return EntityAngleWeight.startEntityAngleWeight(t), EntityAngleWeight.addAngle(t, e), EntityAngleWeight
+            .addWeight(t, i), EntityAngleWeight.endEntityAngleWeight(t)
     }
 }
 exports.EntityAngleWeight = EntityAngleWeight;

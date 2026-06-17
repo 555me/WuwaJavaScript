@@ -29,7 +29,8 @@ class WuWaGoGridMutationService {
                     for (const W of c.RelocationRequest.Participants) W.CommitGridMove?.(c.RelocationRequest);
                     c.Controller.FinishMoveRequest()
                 }
-                e.RebuildAllGridLinks(), await this.Rk0(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "移动板批量提交完成", ["batchSource", t], ["count", r.length])
+                e.RebuildAllGridLinks(), await this.Rk0(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18,
+                    "移动板批量提交完成", ["batchSource", t], ["count", r.length])
             } else this.Lk0(r, t)
     }
     Mk0(o, t) {
@@ -38,10 +39,16 @@ class WuWaGoGridMutationService {
             e = this.XV0;
         for (const u of o) {
             var i = u.RelocationRequest;
-            if (a.has(i.TargetKey)) return Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "移动板批量提交失败：目标坐标重复", ["batchSource", t], ["entityId", u.Controller.Entity.Id], ["pbDataId", u.Controller.Entity.EntityPbDataId], ["targetKey", i.TargetKey]), !1;
+            if (a.has(i.TargetKey)) return Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18,
+                "移动板批量提交失败：目标坐标重复", ["batchSource", t], ["entityId", u.Controller.Entity.Id], ["pbDataId", u
+                    .Controller.Entity.EntityPbDataId
+                ], ["targetKey", i.TargetKey]), !1;
             a.add(i.TargetKey);
             var s = e.GetGridByKey(i.TargetKey);
-            if (s && !r.has(i.TargetKey)) return Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "移动板批量提交失败：目标坐标被非本批次Grid占用", ["batchSource", t], ["entityId", u.Controller.Entity.Id], ["pbDataId", u.Controller.Entity.EntityPbDataId], ["targetKey", i.TargetKey], ["occupiedGridId", s.Id]), !1
+            if (s && !r.has(i.TargetKey)) return Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18,
+                "移动板批量提交失败：目标坐标被非本批次Grid占用", ["batchSource", t], ["entityId", u.Controller.Entity.Id], [
+                    "pbDataId", u.Controller.Entity.EntityPbDataId
+                ], ["targetKey", i.TargetKey], ["occupiedGridId", s.Id]), !1
         }
         return !0
     }
@@ -69,17 +76,24 @@ class WuWaGoGridMutationService {
     async Tk0(o) {
         var t, r = o.RelocationRequest,
             a = this.XV0.OriginTransform;
-        a && (t = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(a, r.StartCoordinate), a = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(a, r.TargetCoordinate), Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "移动板移动", ["entityId", o.Controller.Entity.Id], ["from", r.StartCoordinate], ["to", r.TargetCoordinate]), await new WuWaGoWorldMoveDriver_1.WuWaGoWorldMoveDriver({
-            Targets: r.GridController.BuildWorldMoveTargets(r),
-            FromWorldPosition: t,
-            ToWorldPosition: a,
-            Speed: this.CJ0(),
-            DurationMs: WuWaGoGridMutationService.pJ0
-        }).Run())
+        a && (t = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(a, r.StartCoordinate), a = WuWaGoUtil_1
+            .WuWaGoUtil.GetWorldPositionByCoordinate(a, r.TargetCoordinate), Log_1.Log.CheckInfo() && Log_1.Log
+            .Info("WuWaGo", 18, "移动板移动", ["entityId", o.Controller.Entity.Id], ["from", r.StartCoordinate], [
+                "to", r.TargetCoordinate
+            ]), await new WuWaGoWorldMoveDriver_1.WuWaGoWorldMoveDriver({
+                Targets: r.GridController.BuildWorldMoveTargets(r),
+                FromWorldPosition: t,
+                ToWorldPosition: a,
+                Speed: this.CJ0(),
+                DurationMs: WuWaGoGridMutationService.pJ0
+            })
+            .Run())
     }
     CJ0() {
         var o = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.MovableFloorMoveSpeed;
-        return void 0 !== o && 0 < o ? o : !(o = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.SingleGridSize) || o <= 0 ? void 0 : o / (WuWaGoGridMutationService.pJ0 / 1e3)
+        return void 0 !== o && 0 < o ? o : !(o = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.SingleGridSize) || o <= 0 ?
+            void 0 : o / (WuWaGoGridMutationService.pJ0 / 1e3)
     }
-}(exports.WuWaGoGridMutationService = WuWaGoGridMutationService).pJ0 = 150;
+}(exports.WuWaGoGridMutationService = WuWaGoGridMutationService)
+.pJ0 = 150;
 //# sourceMappingURL=WuWaGoGridMutationService.js.map

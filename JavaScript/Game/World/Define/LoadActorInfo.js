@@ -13,5 +13,6 @@ class LoadActorInfo {
     static Create(o, t = void 0, s = void 0) {
         return new LoadActorInfo(o, t, s)
     }
-}(exports.LoadActorInfo = LoadActorInfo).Undefined = new LoadActorInfo(zero, void 0, void 0);
+}(exports.LoadActorInfo = LoadActorInfo)
+.Undefined = new LoadActorInfo(zero, void 0, void 0);
 //# sourceMappingURL=LoadActorInfo.js.map

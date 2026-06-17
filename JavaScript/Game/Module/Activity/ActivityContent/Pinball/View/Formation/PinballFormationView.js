@@ -15,20 +15,31 @@ const UE = require("ue"),
     PinballFormationItem_1 = require("./PinballFormationItem");
 class PinballFormationView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.Gze = [], this.yq = 0, this.y6C = [], this.S6C = !1, this.QHC = 0, this.tNm = () => {
-            this.OpenParam.IsRestart ? ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.Restart(this.y6C) : PinballBattleSubController_1.PinballBattleSubController.RequestEnterInst(this.yq, this.S6C ? [] : this.y6C)
-        }, this.M6C = () => {
-            this.GetItem(8).SetUIActive(!0)
-        }, this.E6C = () => {
-            this.GetItem(8).SetUIActive(!1)
-        }, this.I6C = () => {
-            let i = this.yq;
-            4 === ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.yq).Type && (i = ModelManager_1.ModelManager.PinballModel.ActivityData.GetDailyRandomLevelId()), ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenMonsterDetailView(i)
-        }, this.T6C = i => {
-            this.S6C ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PinballFilterTrailClickTips") : (ModelManager_1.ModelManager.PinballModel.SelectRoleHandleList.push(...this.y6C), i = this.R6C(i), UiManager_1.UiManager.OpenView("PinballFormationSelectRoleView", i))
-        }, this.b6C = i => {
-            this.c6C(i)
-        }
+        super(...arguments), this.lqe = void 0, this.Gze = [], this.yq = 0, this.y6C = [], this.S6C = !1, this
+            .QHC = 0, this.tNm = () => {
+                this.OpenParam.IsRestart ? ControllerHolder_1.ControllerHolder.KuroSimpleCombatController
+                    .CurSubController.Restart(this.y6C) : PinballBattleSubController_1
+                    .PinballBattleSubController.RequestEnterInst(this.yq, this.S6C ? [] : this.y6C)
+            }, this.M6C = () => {
+                this.GetItem(8)
+                    .SetUIActive(!0)
+            }, this.E6C = () => {
+                this.GetItem(8)
+                    .SetUIActive(!1)
+            }, this.I6C = () => {
+                let i = this.yq;
+                4 === ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.yq)
+                    .Type && (i = ModelManager_1.ModelManager.PinballModel.ActivityData
+                .GetDailyRandomLevelId()), ActivityControllerHolder_1.ActivityControllerHolder.PinballController
+                    .OpenMonsterDetailView(i)
+            }, this.T6C = i => {
+                this.S6C ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(
+                    "PinballFilterTrailClickTips") : (ModelManager_1.ModelManager.PinballModel
+                    .SelectRoleHandleList.push(...this.y6C), i = this.R6C(i), UiManager_1.UiManager
+                    .OpenView("PinballFormationSelectRoleView", i))
+            }, this.b6C = i => {
+                this.c6C(i)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -59,27 +70,38 @@ class PinballFormationView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         var i = [],
             t = this.GetItem(14),
-            t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(t.GetOwner())), this.lqe.SetCloseCallBack(() => {
+            t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(
+                t.GetOwner())), this.lqe.SetCloseCallBack(() => {
                 this.CloseMe()
             }), new PinballFormationItem_1.PinballFormationItem),
-            e = (i.push(t.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), new PinballFormationItem_1.PinballFormationItem),
-            r = (i.push(e.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), new PinballFormationItem_1.PinballFormationItem);
-        i.push(r.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(i), t.OnClickRoleBtnCallBack = this.T6C, e.OnClickRoleBtnCallBack = this.T6C, r.OnClickRoleBtnCallBack = this.T6C, this.Gze.push(t), this.Gze.push(e), this.Gze.push(r)
+            e = (i.push(t.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())), new PinballFormationItem_1.PinballFormationItem),
+            r = (i.push(e.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())), new PinballFormationItem_1.PinballFormationItem);
+        i.push(r.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())), await Promise.all(i), t.OnClickRoleBtnCallBack = this.T6C, e
+            .OnClickRoleBtnCallBack = this.T6C, r.OnClickRoleBtnCallBack = this.T6C, this.Gze.push(t), this.Gze
+            .push(e), this.Gze.push(r)
     }
     OnStart() {
         var i = this.OpenParam;
-        this.yq = i.LevelId, this.L6C(), this.FFf(), this.GetItem(8).SetUIActive(!1), this.GetSprite(13).SetUIActive(!1)
+        this.yq = i.LevelId, this.L6C(), this.FFf(), this.GetItem(8)
+            .SetUIActive(!1), this.GetSprite(13)
+            .SetUIActive(!1)
     }
     OnBeforeShow() {
         this.c6C(this.y6C)
     }
     L6C() {
         var i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.yq);
-        !i || i.TrailRole?.length <= 0 ? this.y6C = ModelManager_1.ModelManager.PinballModel.GetPinballLevelLastSelectedRoleList(i?.FormationGroup ?? 0) : (this.S6C = !0, this.y6C = i.TrailRole)
+        !i || i.TrailRole?.length <= 0 ? this.y6C = ModelManager_1.ModelManager.PinballModel
+            .GetPinballLevelLastSelectedRoleList(i?.FormationGroup ?? 0) : (this.S6C = !0, this.y6C = i
+                .TrailRole)
     }
     FFf() {
         var i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.yq);
-        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Pinball_Character_Team_reclevel", i.RecommendLevel), this.lqe?.SetTitleLocalText(i.Name))
+        i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Pinball_Character_Team_reclevel", i
+            .RecommendLevel), this.lqe?.SetTitleLocalText(i.Name))
     }
     R6C(i) {
         var t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.yq);
@@ -96,27 +118,42 @@ class PinballFormationView extends UiViewBase_1.UiViewBase {
             var e = this.Gze[i];
             i >= t.length ? e.RefreshItem(0) : e.RefreshItem(t[i])
         }
-        this.GetButton(3).SetSelfInteractive(0 < this.y6C.length), this.$Sn(), this.icp(), this.XHC()
+        this.GetButton(3)
+            .SetSelfInteractive(0 < this.y6C.length), this.$Sn(), this.icp(), this.XHC()
     }
     $Sn() {
         var i, t = ModelManager_1.ModelManager.PinballModel.GetPinballSelectRoleLevelAverage(this.y6C),
             e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.yq);
-        e && t ? (i = 0 < this.y6C.length ? ModelManager_1.ModelManager.PinballModel.GetRoleLevel(this.y6C[0]) : 0, this.GetItem(4).SetUIActive(t < e.RecommendLevel), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i && i >= e.RecommendLevel ? "Pinball_Character_Team_AvgLevelLow" : "Pinball_Character_Team_LeaderLevelLow")) : this.GetItem(4).SetUIActive(!1)
+        e && t ? (i = 0 < this.y6C.length ? ModelManager_1.ModelManager.PinballModel.GetRoleLevel(this.y6C[0]) :
+                0, this.GetItem(4)
+                .SetUIActive(t < e.RecommendLevel), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i &&
+                    i >= e.RecommendLevel ? "Pinball_Character_Team_AvgLevelLow" :
+                    "Pinball_Character_Team_LeaderLevelLow")) : this.GetItem(4)
+            .SetUIActive(!1)
     }
     icp() {
         let i = !1;
         for (const t of this.y6C)
-            if (ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(t).PinballClass.includes(3)) {
+            if (ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(t)
+                .PinballClass.includes(3)) {
                 i = !0;
                 break
-            } this.GetItem(16).SetUIActive(!i)
+            } this.GetItem(16)
+            .SetUIActive(!i)
     }
     XHC() {
         var i, t;
-        this.QHC ? (i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(this.QHC)) && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballSkillDisplayConfigById(i.SkillDisplayList[0])) && (this.GetButton(6).RootUIComp.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc, ...t.ValueList), this.SetTextureByPath(i.BigIcon, this.GetTexture(7))) : this.GetButton(6).RootUIComp.SetUIActive(!1)
+        this.QHC ? (i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(this.QHC)) && (t =
+                ConfigManager_1.ConfigManager.PinballConfig.GetPinballSkillDisplayConfigById(i.SkillDisplayList[
+                    0])) && (this.GetButton(6)
+                .RootUIComp.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), t.Name),
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc, ...t.ValueList), this
+                .SetTextureByPath(i.BigIcon, this.GetTexture(7))) : this.GetButton(6)
+            .RootUIComp.SetUIActive(!1)
     }
     async CloseMeAsync() {
-        return this.OpenParam.IfReturnToPinballMainView && await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenLevelViewByType(this.yq, !0), super.CloseMeAsync()
+        return this.OpenParam.IfReturnToPinballMainView && await ActivityControllerHolder_1
+            .ActivityControllerHolder.PinballController.OpenLevelViewByType(this.yq, !0), super.CloseMeAsync()
     }
 }
 exports.PinballFormationView = PinballFormationView;

@@ -8,20 +8,22 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class FishingQteTipsItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.LevelSequencePlayer = void 0, this.InProgressType = 0, this.SequenceCallback = void 0, this.yct = e => {
-            let i = 0;
-            switch (e) {
-                case "Fail":
-                    i = 1;
-                    break;
-                case "QteSuccess":
-                    i = 2;
-                    break;
-                case "Success":
-                    i = 3
+        super(...arguments), this.LevelSequencePlayer = void 0, this.InProgressType = 0, this.SequenceCallback =
+            void 0, this.yct = e => {
+                let i = 0;
+                switch (e) {
+                    case "Fail":
+                        i = 1;
+                        break;
+                    case "QteSuccess":
+                        i = 2;
+                        break;
+                    case "Success":
+                        i = 3
+                }
+                i === this.InProgressType && (this.SequenceCallback?.(), this.SequenceCallback = void 0, this
+                    .SetActive(!1))
             }
-            i === this.InProgressType && (this.SequenceCallback?.(), this.SequenceCallback = void 0, this.SetActive(!1))
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,7 +31,8 @@ class FishingQteTipsItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.LevelSequencePlayer.BindSequenceCloseEvent(this.yct)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .LevelSequencePlayer.BindSequenceCloseEvent(this.yct)
     }
     OnBeforeShow() {}
     OnBeforeHide() {
@@ -39,7 +42,9 @@ class FishingQteTipsItem extends UiPanelBase_1.UiPanelBase {
         this.LevelSequencePlayer?.Clear(), this.LevelSequencePlayer = void 0
     }
     jt_(e) {
-        this.LevelSequencePlayer.GetCurrentSequence() === e ? this.LevelSequencePlayer.ReplaySequenceByKey(e) : (this.LevelSequencePlayer.StopPlayingSequence(!1, !0), this.LevelSequencePlayer.PlayLevelSequenceByName(e, !1)), this.SetActive(!0)
+        this.LevelSequencePlayer.GetCurrentSequence() === e ? this.LevelSequencePlayer.ReplaySequenceByKey(e) :
+            (this.LevelSequencePlayer.StopPlayingSequence(!1, !0), this.LevelSequencePlayer
+                .PlayLevelSequenceByName(e, !1)), this.SetActive(!0)
     }
     ShowTip(e, i, s) {
         let t = "Success";
@@ -53,7 +58,8 @@ class FishingQteTipsItem extends UiPanelBase_1.UiPanelBase {
             case 3:
                 this.Kt_(i), t = "Success"
         }
-        this.SequenceCallback && this.SequenceCallback?.(), this.SequenceCallback = s, this.InProgressType = e, this.jt_(t)
+        this.SequenceCallback && this.SequenceCallback?.(), this.SequenceCallback = s, this.InProgressType = e,
+            this.jt_(t)
     }
     Wt_() {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Fishing_QTE_Miss")

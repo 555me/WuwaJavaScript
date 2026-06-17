@@ -20,7 +20,8 @@ class ChatExpressionView extends UiViewBase_1.UiViewBase {
         }, this.cSt = e => {
             this.mSt(e)
         }, this.uSt = e => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectExpression, e), UiManager_1.UiManager.CloseView("ChatExpressionView")
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectExpression, e), UiManager_1
+                .UiManager.CloseView("ChatExpressionView")
         }, this.dSt = () => {
             UiManager_1.UiManager.CloseView("ChatExpressionView")
         }
@@ -41,7 +42,8 @@ class ChatExpressionView extends UiViewBase_1.UiViewBase {
         var e = this.GetItem(1),
             i = this.GetItem(0),
             t = i.GetOwner();
-        this.lHe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3), t, this.cHe), i.SetUIActive(!1), e.SetUIActive(!1), this.bl()
+        this.lHe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3), t, this.cHe), i
+            .SetUIActive(!1), e.SetUIActive(!1), this.bl()
     }
     OnBeforeDestroy() {
         this.CSt(), this.lSt.clear(), this._St = void 0, this.lHe = void 0
@@ -58,11 +60,13 @@ class ChatExpressionView extends UiViewBase_1.UiViewBase {
     mSt(e) {
         this._St && this._St.SetState(0);
         var i = this.fSt(e),
-            i = (i.SetState(1), this._St = i, ConfigManager_1.ConfigManager.ChatConfig.GetAllExpressionConfigByGroupId(e));
+            i = (i.SetState(1), this._St = i, ConfigManager_1.ConfigManager.ChatConfig
+                .GetAllExpressionConfigByGroupId(e));
         this.lHe.ReloadData(i)
     }
     gSt(e) {
-        var i = this.GetItem(1).GetOwner(),
+        var i = this.GetItem(1)
+            .GetOwner(),
             i = LguiUtil_1.LguiUtil.DuplicateActor(i, this.GetItem(4)),
             i = new ChatExpressionGroupItem_1.ChatExpressionGroupItem(i);
         i.Refresh(e), i.SetState(0), i.BindOnClicked(this.cSt), i.SetActive(!0), this.lSt.set(e.Id, i)

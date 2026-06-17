@@ -10,7 +10,9 @@ const UE = require("ue"),
     GenericLayout_1 = require("../Util/Layout/GenericLayout");
 class MultiTeamRoleGridContentData {
     constructor() {
-        this.ShowGridAnimation = !1, this.Data = void 0, this.CurrentSelectedRoleList = [], this.CurrentSelectTagMap = new Map, this.OnToggleCallBack = () => {}, this.CanExecuteChangeCallBack = () => !0
+        this.ShowGridAnimation = !1, this.Data = void 0, this.CurrentSelectedRoleList = [], this
+            .CurrentSelectTagMap = new Map, this.OnToggleCallBack = () => {}, this.CanExecuteChangeCallBack = () =>
+            !0
     }
 }
 exports.MultiTeamRoleGridContentData = MultiTeamRoleGridContentData;
@@ -28,14 +30,20 @@ class MultiTeamRoleGrid extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.eGe = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.Bqe), this.eGe.GetUiAnimController().PlayFromIndex = 1
+        this.eGe = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.Bqe), this.eGe
+            .GetUiAnimController()
+            .PlayFromIndex = 1
     }
     Refresh(t, e, i) {
-        this.GetText(0).ShowTextNew(t.Data.GetTitle());
+        this.GetText(0)
+            .ShowTextNew(t.Data.GetTitle());
         var r = [];
         for (const o of t.Data.GetShowMultiTeamRoleGridDataList()) {
             var s = new RoleGridContentData;
-            s.Data = o, s.CurrentSelectedRoleList = t.CurrentSelectedRoleList, s.CurrentTagBranchId = t.CurrentSelectTagMap.get(o.GetRole().GetDataId()) ?? -1, s.OnToggleCallBack = t.OnToggleCallBack, s.CanExecuteChangeCallBack = t.CanExecuteChangeCallBack, r.push(s)
+            s.Data = o, s.CurrentSelectedRoleList = t.CurrentSelectedRoleList, s.CurrentTagBranchId = t
+                .CurrentSelectTagMap.get(o.GetRole()
+                    .GetDataId()) ?? -1, s.OnToggleCallBack = t.OnToggleCallBack, s.CanExecuteChangeCallBack = t
+                .CanExecuteChangeCallBack, r.push(s)
         }
         this.eGe.RefreshByData(r, void 0, t.ShowGridAnimation)
     }
@@ -43,7 +51,8 @@ class MultiTeamRoleGrid extends GridProxyAbstract_1.GridProxyAbstract {
 exports.MultiTeamRoleGrid = MultiTeamRoleGrid;
 class RoleGridContentData {
     constructor() {
-        this.Data = void 0, this.CurrentSelectedRoleList = [], this.CurrentTagBranchId = -1, this.OnToggleCallBack = () => {}, this.CanExecuteChangeCallBack = () => !0
+        this.Data = void 0, this.CurrentSelectedRoleList = [], this.CurrentTagBranchId = -1, this.OnToggleCallBack =
+            () => {}, this.CanExecuteChangeCallBack = () => !0
     }
 }
 class RoleGrid extends GridProxyAbstract_1.GridProxyAbstract {
@@ -55,7 +64,9 @@ class RoleGrid extends GridProxyAbstract_1.GridProxyAbstract {
         this.DB_(t)
     }
     async DB_(t) {
-        this.TBt ? await this.TBt.Promise : (this.TBt = new CustomPromise_1.CustomPromise, this.UB_ = new MediumItemGrid_1.MediumItemGrid, await this.UB_.CreateByActorAsync(this.GetRootItem().GetOwner()), this.TBt.SetResult()), this.UB_.SetActive(!0);
+        this.TBt ? await this.TBt.Promise : (this.TBt = new CustomPromise_1.CustomPromise, this.UB_ =
+            new MediumItemGrid_1.MediumItemGrid, await this.UB_.CreateByActorAsync(this.GetRootItem()
+                .GetOwner()), this.TBt.SetResult()), this.UB_.SetActive(!0);
         var e = t.Data.GetRole(),
             i = e.GetLevelData(),
             r = e.GetDataId(),
@@ -65,7 +76,10 @@ class RoleGrid extends GridProxyAbstract_1.GridProxyAbstract {
             n = t.CurrentSelectedRoleList.indexOf(r),
             d = t.Data.GetIsLock();
         let h = -1;
-        h = -1 !== t.CurrentTagBranchId ? ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(r, t.CurrentTagBranchId) : (l = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(r), ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(r, l));
+        h = -1 !== t.CurrentTagBranchId ? ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(r, t
+            .CurrentTagBranchId) : (l = ModelManager_1.ModelManager.RoleModel
+            .GetRoleSkillBranchIdInCurrentGamePlay(r), ModelManager_1.ModelManager.RoleModel
+            .GetRoleBranchIndexById(r, l));
         var l = {
             Type: 2,
             ItemConfigId: r,
@@ -74,7 +88,8 @@ class RoleGrid extends GridProxyAbstract_1.GridProxyAbstract {
             BottomTextId: "Text_LevelShow_Text",
             BottomTextParameter: [i.GetLevel()],
             HighlightIndex: o,
-            ElementId: e.GetRoleConfig().ElementId,
+            ElementId: e.GetRoleConfig()
+                .ElementId,
             Data: t.Data,
             IsRecommendVisible: a,
             Index: 0 <= n ? n + 1 : void 0,
@@ -82,7 +97,9 @@ class RoleGrid extends GridProxyAbstract_1.GridProxyAbstract {
             IsUnRecommendVisible: t.Data?.GetIsUnRecommend(),
             SkillBranchIndex: -1 === h ? void 0 : h
         };
-        this.UB_.Apply(l), this.UB_.BindOnExtendToggleStateChanged(t.OnToggleCallBack), this.UB_.UnBindOnCanExecuteChange(), this.UB_.SetSelected(0 <= n), this.UB_.BindOnCanExecuteChange(t.CanExecuteChangeCallBack)
+        this.UB_.Apply(l), this.UB_.BindOnExtendToggleStateChanged(t.OnToggleCallBack), this.UB_
+            .UnBindOnCanExecuteChange(), this.UB_.SetSelected(0 <= n), this.UB_.BindOnCanExecuteChange(t
+                .CanExecuteChangeCallBack)
     }
 }
 //# sourceMappingURL=MultiTeamRoleGrid.js.map

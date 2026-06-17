@@ -12,7 +12,9 @@ class SheriffReportDetailItemProgress extends GridProxyAbstract_1.GridProxyAbstr
         ]
     }
     Refresh(e, r, t) {
-        this.GetText(0)?.ShowTextNew(e.Title), this.GetText(1)?.ShowTextNew(e.Context)
+        this.GetText(0)
+            ?.ShowTextNew(e.Title), this.GetText(1)
+            ?.ShowTextNew(e.Context)
     }
 }
 exports.SheriffReportDetailItemProgress = SheriffReportDetailItemProgress;

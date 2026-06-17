@@ -11,7 +11,9 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class EnvironmentItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Oya = [], this.Hnt = void 0, this.zst = void 0, this.Bst = 0, this.Zst = -1, this.dce = !1, this.eat = void 0, this.tat = void 0, this.iat = 0, this.oat = -1, this.rat = .8, this.qte = 0, this.BY = 0
+        super(...arguments), this.Oya = [], this.Hnt = void 0, this.zst = void 0, this.Bst = 0, this.Zst = -1,
+            this.dce = !1, this.eat = void 0, this.tat = void 0, this.iat = 0, this.oat = -1, this.rat = .8,
+            this.qte = 0, this.BY = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,11 +32,15 @@ class EnvironmentItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     InitPropertyId(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "初始化环境叙事球", ["propertyId", t]), this.zst = ModelManager_1.ModelManager.BattleUiModel.FormationData.GetUiEnvironmentProperty(t), this.rat = this.zst.WarningPercent
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "初始化环境叙事球", ["propertyId", t]), this.zst =
+            ModelManager_1.ModelManager.BattleUiModel.FormationData.GetUiEnvironmentProperty(t), this.rat = this
+            .zst.WarningPercent
     }
     async OnCreateAsync() {
         var t, s, i, e;
-        this.zst && (t = this.zst.IconFrame.AssetPathName.toString(), s = this.zst.Icon.AssetPathName.toString(), i = this.zst.IconFull.AssetPathName.toString(), (e = []).push(this.kya(t, 0)), e.push(this.kya(s, 1)), e.push(this.kya(i, 2)), await Promise.all(e))
+        this.zst && (t = this.zst.IconFrame.AssetPathName.toString(), s = this.zst.Icon.AssetPathName
+        .toString(), i = this.zst.IconFull.AssetPathName.toString(), (e = [])
+            .push(this.kya(t, 0)), e.push(this.kya(s, 1)), e.push(this.kya(i, 2)), await Promise.all(e))
     }
     async kya(t, s) {
         const i = new CustomPromise_1.CustomPromise;
@@ -47,7 +53,9 @@ class EnvironmentItem extends UiPanelBase_1.UiPanelBase {
         var t, s = this.zst?.SceneEffect.ToAssetPathName(),
             s = (this.tat !== s && (this.nat(), this.tat = s, this.sat()), this.GetSprite(2)),
             i = this.GetSprite(11);
-        this.zst && 2 <= (t = this.zst.Colors).Num() && (s.SetColor(t.Get(0)), i.SetColor(t.Get(1))), s.SetUIActive(!1), this.Est(6), this.Est(7), this.Est(8), this.Est(9), this.Est(10)
+        this.zst && 2 <= (t = this.zst.Colors)
+            .Num() && (s.SetColor(t.Get(0)), i.SetColor(t.Get(1))), s.SetUIActive(!1), this.Est(6), this.Est(7),
+            this.Est(8), this.Est(9), this.Est(10)
     }
     Nya(t, s) {
         t = this.GetSprite(t), s = this.Oya[s];
@@ -69,33 +77,55 @@ class EnvironmentItem extends UiPanelBase_1.UiPanelBase {
                     s = -1;
                 i < this.rat ? t = 0 : s = i < 1 ? (t = 1, 7) : (t = 2, 8);
                 var e = this.GetSprite(3);
-                e.SetFillAmount(i), this.Zst !== t && (this.Zst = t, (i = this.zst.BgColors).Num() > t && this.GetSprite(0).SetColor(i.Get(t)), (i = this.zst.BarColors).Num() > t && e.SetColor(i.Get(t)), e = this.GetSprite(4), i = this.GetSprite(5), 2 === t ? (e.SetUIActive(!1), i.SetUIActive(!0)) : (e.SetUIActive(!0), i.SetUIActive(!1))), this.oat !== s && (0 <= this.oat && this.Gnt(this.oat), 0 <= (this.oat = s) ? (this.bnt(this.oat), this.GetSprite(2)?.SetAlpha(0), this.GetSprite(2)?.SetUIActive(!0)) : this.GetSprite(2)?.SetUIActive(!1), 2 === t) && this.bnt(9), this.hat()
+                e.SetFillAmount(i), this.Zst !== t && (this.Zst = t, (i = this.zst.BgColors)
+                        .Num() > t && this.GetSprite(0)
+                        .SetColor(i.Get(t)), (i = this.zst.BarColors)
+                        .Num() > t && e.SetColor(i.Get(t)), e = this.GetSprite(4), i = this.GetSprite(5), 2 ===
+                        t ? (e.SetUIActive(!1), i.SetUIActive(!0)) : (e.SetUIActive(!0), i.SetUIActive(!1))),
+                    this.oat !== s && (0 <= this.oat && this.Gnt(this.oat), 0 <= (this.oat = s) ? (this.bnt(this
+                                .oat), this.GetSprite(2)
+                            ?.SetAlpha(0), this.GetSprite(2)
+                            ?.SetUIActive(!0)) : this.GetSprite(2)
+                        ?.SetUIActive(!1), 2 === t) && this.bnt(9), this.hat()
             }
         }
     }
     aat(t) {
-        t !== this.dce && (this.dce = t, this.eat) && (this.dce ? (ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(this.eat), this.Gnt(10), this.bnt(6)) : (ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(this.eat), this.Gnt(6), 0 <= this.oat && (this.Gnt(this.oat), this.GetSprite(2)?.SetUIActive(!1), this.oat = -1), this.bnt(10)))
+        t !== this.dce && (this.dce = t, this.eat) && (this.dce ? (ScreenEffectSystem_1.ScreenEffectSystem
+            .GetInstance()
+            .PlayScreenEffect(this.eat), this.Gnt(10), this.bnt(6)) : (ScreenEffectSystem_1
+            .ScreenEffectSystem.GetInstance()
+            .EndScreenEffect(this.eat), this.Gnt(6), 0 <= this.oat && (this.Gnt(this.oat), this
+                .GetSprite(2)
+                ?.SetUIActive(!1), this.oat = -1), this.bnt(10)))
     }
     sat() {
         if (this.tat && !(this.tat.length <= 0)) {
             let s = !0;
             this.iat = ResourceSystem_1.ResourceSystem.LoadAsync(this.tat, UE.EffectScreenPlayData_C, t => {
-                this.iat = 0, s = !1, this.eat = t, this.dce && (ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(this.eat), this.hat())
+                this.iat = 0, s = !1, this.eat = t, this.dce && (ScreenEffectSystem_1.ScreenEffectSystem
+                    .GetInstance()
+                    .PlayScreenEffect(this.eat), this.hat())
             }, 102), s || (this.iat = 0)
         }
     }
     hat() {
-        this.eat && ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().UpdateSEEnvironmentFactor(this.eat, this.Bst)
+        this.eat && ScreenEffectSystem_1.ScreenEffectSystem.GetInstance()
+            .UpdateSEEnvironmentFactor(this.eat, this.Bst)
     }
     nat() {
-        0 < this.iat && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.iat), this.iat = 0), this.eat && (ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(this.eat), this.eat = void 0), this.tat = void 0
+        0 < this.iat && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.iat), this.iat = 0), this.eat && (
+            ScreenEffectSystem_1.ScreenEffectSystem.GetInstance()
+            .EndScreenEffect(this.eat), this.eat = void 0), this.tat = void 0
     }
     OnBeforeDestroy() {
         super.OnBeforeDestroy(), this.nat()
     }
     Est(t) {
         var s = [],
-            i = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
+            i = this.GetItem(t)
+            .GetOwner()
+            .K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
             e = i.Num();
         for (let t = 0; t < e; t++) s.push(i.Get(t));
         this.Hnt || (this.Hnt = new Map), this.Hnt.set(t, s)

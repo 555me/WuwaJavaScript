@@ -14,7 +14,9 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase {
         return !!e?.Pxd?.vT0
     }
     static async OpenSpecialTransitionLoadingByFadeScreen(a, o, t) {
-        if (ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams()) Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87, "OpenSpecialTransitionLoadingByFadeScreen打开失败，params已存在");
+        if (ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams()) Log_1.Log
+            .CheckError() && Log_1.Log.Error("Loading", 87,
+                "OpenSpecialTransitionLoadingByFadeScreen打开失败，params已存在");
         else {
             let e = void 0;
             var n = a.FadeInEffect?.FadeInEffect;
@@ -26,28 +28,33 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase {
                 ScreenEffect: n.ScreenEffect
             });
             let i = void 0;
-            n = a.FadeOutEffect?.FadeOutEffect, n = (n?.Type === IAction_1.EFadeBackgroundFadeOutEffectType.Black ? i = {
-                FadeColor: n.FadeColor,
-                FadeInTime: n.FadeInTime,
-                FadeOutTime: n.FadeOutTime
-            } : n?.Type === IAction_1.EFadeBackgroundFadeOutEffectType.ScreenEffect && (i = {
-                ScreenEffect: n.ScreenEffect
-            }), {
-                ViewParams: {
-                    SpineId: a.Type === IAction_1.EFadeBackgroundType.Spine ? a.SpineId : void 0,
-                    BgPath: a.Type === IAction_1.EFadeBackgroundType.BackgroundImage ? a.BackgroundImage : void 0
-                },
-                FlowParams: {
-                    FadeInEffect: e,
-                    FadeOutEffect: i,
-                    KeepTime: o
-                }
-            });
+            n = a.FadeOutEffect?.FadeOutEffect, n = (n?.Type === IAction_1.EFadeBackgroundFadeOutEffectType
+                .Black ? i = {
+                    FadeColor: n.FadeColor,
+                    FadeInTime: n.FadeInTime,
+                    FadeOutTime: n.FadeOutTime
+                } : n?.Type === IAction_1.EFadeBackgroundFadeOutEffectType.ScreenEffect && (i = {
+                    ScreenEffect: n.ScreenEffect
+                }), {
+                    ViewParams: {
+                        SpineId: a.Type === IAction_1.EFadeBackgroundType.Spine ? a.SpineId : void 0,
+                        BgPath: a.Type === IAction_1.EFadeBackgroundType.BackgroundImage ? a
+                            .BackgroundImage : void 0
+                    },
+                    FlowParams: {
+                        FadeInEffect: e,
+                        FadeOutEffect: i,
+                        KeepTime: o
+                    }
+                });
             await this.OpenSpecialTransitionLoading(n, !0), t && t()
         }
     }
     static async OpenSpecialTransitionLoadingByTeleportPb(e, i) {
-        ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams() ? Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87, "OpenSpecialTransitionLoadingByTeleportPb打开失败，params已存在") : (e = this.Grv(e), await this.OpenSpecialTransitionLoading(e, !1), i && i())
+        ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams() ? Log_1.Log
+        .CheckError() && Log_1.Log.Error("Loading", 87,
+                "OpenSpecialTransitionLoadingByTeleportPb打开失败，params已存在") : (e = this.Grv(e), await this
+                .OpenSpecialTransitionLoading(e, !1), i && i())
     }
     static async OpenSpecialTransitionLoading(e, i) {
         if (ModelManager_1.ModelManager.SpecialTransitionModel.SetSpecialTransitionParams(e))
@@ -57,64 +64,94 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase {
                     o = (this.zD0(a), a?.FadeOutTime);
                 const t = new CustomPromise_1.CustomPromise;
                 ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(20, 6, void 0, () => {
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransition:打开SpecialTransitionView(完成)"), t.SetResult()
-                }, e), this.JD0(a, o), this.rOd(e), i && this.CloseSpecialTransitionLoading(), await t.Promise
+                        Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87,
+                            "SpecialTransition:打开SpecialTransitionView(完成)"), t.SetResult()
+                    }, e), this.JD0(a, o), this.rOd(e), i && this.CloseSpecialTransitionLoading(), await t
+                    .Promise
             }
     }
     static async YD0(e, i) {
         ModelManager_1.ModelManager.LoadingModel.SetCustomLoadingViewType(e.LoadingType);
         e = e.FlowParams.FadeInEffect;
-        this.zD0(e), i && this.CloseSpecialTransitionLoading(), await ModelManager_1.ModelManager.GameModeModel.OpenLoadingEnd?.Promise, this.JD0(e, e?.FadeOutTime)
+        this.zD0(e), i && this.CloseSpecialTransitionLoading(), await ModelManager_1.ModelManager.GameModeModel
+            .OpenLoadingEnd?.Promise, this.JD0(e, e?.FadeOutTime)
     }
     static zD0(e) {
         var i;
-        e && ((i = e.ScreenEffect) ? (ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(i, "Teleport"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 74, "SpecialTransition:进入效果：屏幕特效淡入(开始)")) : (i = e.FadeInTime, e = e.FadeColor, void 0 !== i && void 0 !== e && ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "SpecialTransition", () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransition:进入效果：黑幕淡入(完成)")
-        }, i, e)))
+        e && ((i = e.ScreenEffect) ? (ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(i,
+            "Teleport"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 74,
+            "SpecialTransition:进入效果：屏幕特效淡入(开始)")) : (i = e.FadeInTime, e = e.FadeColor, void 0 !== i &&
+            void 0 !== e && ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3,
+                "SpecialTransition", () => {
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87,
+                        "SpecialTransition:进入效果：黑幕淡入(完成)")
+                }, i, e)))
     }
     static JD0(e, i) {
-        e && !e.ScreenEffect && void 0 !== i && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "SpecialTransition", () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransition:进入效果：黑幕淡出(完成)")
-        }, i)
+        e && !e.ScreenEffect && void 0 !== i && ControllerHolder_1.ControllerHolder.LevelLoadingController
+            .CloseLoading(0, "SpecialTransition", () => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransition:进入效果：黑幕淡出(完成)")
+            }, i)
     }
     static rOd(e) {
-        void 0 !== e.FlowParams.KeepTime && (ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(21, 6, void 0, () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransitionView 等待显示完成")
-        }, e), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(21))
+        void 0 !== e.FlowParams.KeepTime && (ControllerHolder_1.ControllerHolder.LevelLoadingController
+            .OpenLoading(21, 6, void 0, () => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransitionView 等待显示完成")
+            }, e), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(21))
     }
     static async CloseSpecialTransitionLoading() {
         var e = ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams();
-        e ? void 0 !== e.LoadingType ? await this.ZD0(e) : (e = e.FlowParams.FadeOutEffect, this.ex0(e), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(20, void 0, () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransition:关闭SpecialTransitionView(完成)")
-        }), await this.tx0(e), ModelManager_1.ModelManager.SpecialTransitionModel.ClearSpecialTransitionParams()) : Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87, "SpecialTransition:关闭失败，params为空")
+        e ? void 0 !== e.LoadingType ? await this.ZD0(e) : (e = e.FlowParams.FadeOutEffect, this.ex0(e),
+            ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(20, void 0, () => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87,
+                    "SpecialTransition:关闭SpecialTransitionView(完成)")
+            }), await this.tx0(e), ModelManager_1.ModelManager.SpecialTransitionModel
+            .ClearSpecialTransitionParams()) : Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87,
+            "SpecialTransition:关闭失败，params为空")
     }
     static async ZD0(e) {
         e = e.FlowParams.FadeOutEffect;
-        this.ex0(e), await this.tx0(e), ModelManager_1.ModelManager.LoadingModel.SetCustomLoadingViewType(void 0), ModelManager_1.ModelManager.SpecialTransitionModel.ClearSpecialTransitionParams()
+        this.ex0(e), await this.tx0(e), ModelManager_1.ModelManager.LoadingModel.SetCustomLoadingViewType(
+            void 0), ModelManager_1.ModelManager.SpecialTransitionModel.ClearSpecialTransitionParams()
     }
     static ex0(e) {
         var i;
-        e && ((i = e.ScreenEffect) ? (ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(i, "Teleport"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 74, "SpecialTransition:退出效果：屏幕特效淡入(开始)")) : (i = e.FadeInTime, e = e.FadeColor, void 0 !== i && void 0 !== e && ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "SpecialTransition", () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransition:退出效果：黑幕淡入(完成)")
-        }, i, e)))
+        e && ((i = e.ScreenEffect) ? (ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(i,
+            "Teleport"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 74,
+            "SpecialTransition:退出效果：屏幕特效淡入(开始)")) : (i = e.FadeInTime, e = e.FadeColor, void 0 !== i &&
+            void 0 !== e && ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3,
+                "SpecialTransition", () => {
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87,
+                        "SpecialTransition:退出效果：黑幕淡入(完成)")
+                }, i, e)))
     }
     static async tx0(e) {
-        e && !e.ScreenEffect && void 0 !== (e = e.FadeOutTime) && (await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(0, "SpecialTransition", e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 87, "SpecialTransition:退出效果：黑幕淡出(完成)")
+        e && !e.ScreenEffect && void 0 !== (e = e.FadeOutTime) && (await ControllerHolder_1.ControllerHolder
+                .LevelLoadingController.WaitCloseLoading(0, "SpecialTransition", e), Log_1.Log.CheckInfo()) &&
+            Log_1.Log.Info("Loading", 87, "SpecialTransition:退出效果：黑幕淡出(完成)")
     }
     static async PlayFadeInEffectBeforeLeavingLevel(e) {
-        var i, e = this.Grv(e).FlowParams.FadeInEffect;
-        e?.ScreenEffect && (e = e.ScreenEffect, i = new CustomPromise_1.CustomPromise, ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(e, "Teleport", i), await i.Promise, (i = ModelManager_1.ModelManager.ScreenEffectModel.PathToHandleMap.get(e)?.EffectData) ? await TimerSystem_1.TimerSystem.Wait(1e3 * i.Start) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Loading", 74, "SpecialTransition:无法等待特效Start"))
+        var i, e = this.Grv(e)
+            .FlowParams.FadeInEffect;
+        e?.ScreenEffect && (e = e.ScreenEffect, i = new CustomPromise_1.CustomPromise, ModelManager_1
+            .ModelManager.ScreenEffectModel.PlayScreenEffect(e, "Teleport", i), await i.Promise, (i =
+                ModelManager_1.ModelManager.ScreenEffectModel.PathToHandleMap.get(e)
+                ?.EffectData) ? await TimerSystem_1.TimerSystem.Wait(1e3 * i.Start) : Log_1.Log
+        .CheckWarn() && Log_1.Log.Warn("Loading", 74, "SpecialTransition:无法等待特效Start"))
     }
     static CloseFadeInEffectAfterOpeningLoading(e) {
-        var e = this.Grv(e).FlowParams.FadeInEffect;
-        e?.ScreenEffect && (e = e.ScreenEffect, ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffectByPath(e))
+        var e = this.Grv(e)
+            .FlowParams.FadeInEffect;
+        e?.ScreenEffect && (e = e.ScreenEffect, ModelManager_1.ModelManager.ScreenEffectModel
+            .EndScreenEffectByPath(e))
     }
     static Grv(e) {
         let i = void 0;
         var a = e.Axd?.jxd,
             o = e.Axd?.uT0;
         a ? i = {
-            FadeColor: 0 === a.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black,
+            FadeColor: 0 === a.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType
+                .Black,
             FadeInTime: a.$xd,
             FadeOutTime: a.Wxd
         } : o && (i = {
@@ -123,7 +160,8 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase {
         let t = void 0;
         a = e.Dxd?.Qxd, o = e.Dxd?.dT0;
         a ? t = {
-            FadeColor: 0 === a.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black,
+            FadeColor: 0 === a.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType
+                .Black,
             FadeInTime: a.$xd,
             FadeOutTime: a.Wxd
         } : o && (t = {

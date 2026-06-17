@@ -14,12 +14,14 @@ const UE = require("ue"),
     ActivityRegressSignInRewardItem_1 = require("./ActivityRegressSignInRewardItem");
 class ActivityRegressSignPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.LNe = void 0, this.oma = [], this.sma = void 0, this.$pt = void 0, this.kOe = e => {
-            this.mGe()
-        }, this.u6e = e => {
-            e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetSignRewardEntityId(e + 1);
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestClaimSignReward(e)
-        }
+        super(...arguments), this.LNe = void 0, this.oma = [], this.sma = void 0, this.$pt = void 0, this.kOe =
+            e => {
+                this.mGe()
+            }, this.u6e = e => {
+                e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetSignRewardEntityId(e + 1);
+                ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController
+                    .RequestClaimSignReward(e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,11 +38,15 @@ class ActivityRegressSignPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA;
         var e = this.GetItem(0),
-            i = [this.GetItem(1), this.GetItem(2), this.GetItem(3), this.GetItem(4), this.GetItem(5), this.GetItem(6), this.GetItem(7)];
+            i = [this.GetItem(1), this.GetItem(2), this.GetItem(3), this.GetItem(4), this.GetItem(5), this
+                .GetItem(6), this.GetItem(7)
+            ];
         await Promise.all([this.LNe.CreateThenShowByActorAsync(e.GetOwner()), i.map(async e => {
             var i = new ActivityRegressSignInRewardItem_1.ActivityRegressSignInRewardItem;
-            i.RegisterItemClickCallBack(this.u6e), await i.CreateThenShowByActorAsync(e.GetOwner()), this.oma.push(i)
-        })]), this.sma = TimerSystem_1.RealTimeTimerSystem.Forever(this.kOe, TimeUtil_1.TimeUtil.InverseMillisecond), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem())
+            i.RegisterItemClickCallBack(this.u6e), await i.CreateThenShowByActorAsync(e
+                .GetOwner()), this.oma.push(i)
+        })]), this.sma = TimerSystem_1.RealTimeTimerSystem.Forever(this.kOe, TimeUtil_1.TimeUtil
+            .InverseMillisecond), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem())
     }
     OnBeforeShow() {
         this.$pt.PlaySequence("Start")
@@ -61,13 +67,15 @@ class ActivityRegressSignPanel extends UiPanelBase_1.UiPanelBase {
         this.LNe.SetTitleByTextId("RecallActivity_Sign_Title");
         var e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData,
             [e, i] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(e);
-        this.LNe.SetTimeTextVisible(e), this.LNe.SetTogActPlayTypeVisible(!1), e && this.LNe.SetTimeTextByText(i)
+        this.LNe.SetTimeTextVisible(e), this.LNe.SetTogActPlayTypeVisible(!1), e && this.LNe.SetTimeTextByText(
+            i)
     }
     ama() {
         for (var [e, i] of this.oma.entries()) i.RefreshByData(e)
     }
     jm() {
-        TimerSystem_1.RealTimeTimerSystem.Has(this.sma) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.sma), this.sma = void 0)
+        TimerSystem_1.RealTimeTimerSystem.Has(this.sma) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.sma),
+            this.sma = void 0)
     }
 }
 exports.ActivityRegressSignPanel = ActivityRegressSignPanel;

@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ActivityEncircleConfig = void 0;
 const EncircleChallengeById_1 = require("../../../../../Core/Define/ConfigQuery/EncircleChallengeById"),
-    EncircleChallengeGroupByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/EncircleChallengeGroupByActivityId"),
+    EncircleChallengeGroupByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/EncircleChallengeGroupByActivityId"),
     EncircleChallengeGroupById_1 = require("../../../../../Core/Define/ConfigQuery/EncircleChallengeGroupById"),
     EncircleMapByMapId_1 = require("../../../../../Core/Define/ConfigQuery/EncircleMapByMapId"),
     EncircleMapItemById_1 = require("../../../../../Core/Define/ConfigQuery/EncircleMapItemById"),
@@ -26,13 +27,16 @@ class ActivityEncircleConfig extends ConfigBase_1.ConfigBase {
         return EncircleChallengeById_1.configEncircleChallengeById.GetConfig(e)
     }
     GetMapItemType(e) {
-        return EncircleMapItemById_1.configEncircleMapItemById.GetConfig(e)?.Type
+        return EncircleMapItemById_1.configEncircleMapItemById.GetConfig(e)
+            ?.Type
     }
     GetMapItemMemo(e) {
-        return EncircleMapItemById_1.configEncircleMapItemById.GetConfig(e)?.Memo
+        return EncircleMapItemById_1.configEncircleMapItemById.GetConfig(e)
+            ?.Memo
     }
     GetMapItemResource(e) {
-        return EncircleMapItemById_1.configEncircleMapItemById.GetConfig(e)?.ResourcePath
+        return EncircleMapItemById_1.configEncircleMapItemById.GetConfig(e)
+            ?.ResourcePath
     }
 }
 exports.ActivityEncircleConfig = ActivityEncircleConfig;

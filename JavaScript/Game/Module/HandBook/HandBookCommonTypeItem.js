@@ -8,16 +8,18 @@ const UE = require("ue"),
     HandBookCommonItem_1 = require("./HandBookCommonItem");
 class HandBookCommonTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.HandBookCommonItemDataList = [], this.HandBookCommonItemList = [], this.Tei = void 0, this.GZt = void 0, this.Lei = 0, this.Dei = (t, i, e) => {
-            var s = new HandBookCommonItem_1.HandBookCommonItem;
-            return s.Initialize(i.GetOwner()), s.Refresh(t, !1, 0), s.BindOnExtendToggleStateChanged(this.OnToggleClick), this.HandBookCommonItemList.push(s), {
-                Key: e,
-                Value: s
+        super(...arguments), this.HandBookCommonItemDataList = [], this.HandBookCommonItemList = [], this.Tei =
+            void 0, this.GZt = void 0, this.Lei = 0, this.Dei = (t, i, e) => {
+                var s = new HandBookCommonItem_1.HandBookCommonItem;
+                return s.Initialize(i.GetOwner()), s.Refresh(t, !1, 0), s.BindOnExtendToggleStateChanged(this
+                    .OnToggleClick), this.HandBookCommonItemList.push(s), {
+                    Key: e,
+                    Value: s
+                }
+            }, this.OnToggleClick = t => {
+                var i = t.Data;
+                this.GZt && (t = t.MediumItemGrid, this.GZt(i, t))
             }
-        }, this.OnToggleClick = t => {
-            var i = t.Data;
-            this.GZt && (t = t.MediumItemGrid, this.GZt(i, t))
-        }
     }
     Initialize(t = void 0) {
         t && this.CreateThenShowByActor(t.GetOwner())
@@ -29,14 +31,18 @@ class HandBookCommonTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     InitGridLayout() {
-        this.Tei && (this.Tei.ClearChildren(), this.Tei = void 0), this.HandBookCommonItemList = [], this.Tei = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(1), this.Dei), this.Tei.RebuildLayoutByDataNew(this.HandBookCommonItemDataList)
+        this.Tei && (this.Tei.ClearChildren(), this.Tei = void 0), this.HandBookCommonItemList = [], this.Tei =
+            new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(1), this.Dei), this.Tei
+            .RebuildLayoutByDataNew(this.HandBookCommonItemDataList)
     }
     InitTitle() {
-        0 !== this.HandBookCommonItemDataList.length && this.GetText(0).SetText(this.HandBookCommonItemDataList[0].Title)
+        0 !== this.HandBookCommonItemDataList.length && this.GetText(0)
+            .SetText(this.HandBookCommonItemDataList[0].Title)
     }
     SetToggleChecked() {
         var t;
-        if (0 < this.HandBookCommonItemList.length) return (t = this.HandBookCommonItemList[0]).SetSelected(!0), t.OnSelected(!0), t
+        if (0 < this.HandBookCommonItemList.length) return (t = this.HandBookCommonItemList[0])
+            .SetSelected(!0), t.OnSelected(!0), t
     }
     ResetAllToggleState() {
         var i = this.HandBookCommonItemList.length;

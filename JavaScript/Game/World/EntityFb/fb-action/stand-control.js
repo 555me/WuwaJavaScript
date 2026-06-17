@@ -11,10 +11,12 @@ class StandControl {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsStandControl(t, r) {
-        return (r || new StandControl).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new StandControl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStandControl(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new StandControl).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new StandControl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);

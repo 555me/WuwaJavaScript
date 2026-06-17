@@ -15,7 +15,9 @@ class WorldMapSecondaryTipListItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e, t, s) {
-        this.GetText(0).SetText(e.Name), this.GetText(1).SetText(e.Desc)
+        this.GetText(0)
+            .SetText(e.Name), this.GetText(1)
+            .SetText(e.Desc)
     }
     Clear() {}
     OnSelected(e) {}

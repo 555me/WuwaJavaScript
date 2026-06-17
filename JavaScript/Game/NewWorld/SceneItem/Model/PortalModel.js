@@ -25,13 +25,16 @@ class PortalModel extends ModelBase_1.ModelBase {
         return this.Osr
     }
     OnClear() {
-        return (this.Osr = void 0) !== this.r8a && (ActorSystem_1.ActorSystem.Put("PortalModel.OnClear", this.r8a), this.r8a = void 0), !0
+        return (this.Osr = void 0) !== this.r8a && (ActorSystem_1.ActorSystem.Put("PortalModel.OnClear", this
+            .r8a), this.r8a = void 0), !0
     }
     OnLeaveLevel() {
-        return void 0 !== this.r8a && (ActorSystem_1.ActorSystem.Put("PortalModel.OnLeaveLevel", this.r8a), this.r8a = void 0), !0
+        return void 0 !== this.r8a && (ActorSystem_1.ActorSystem.Put("PortalModel.OnLeaveLevel", this.r8a), this
+            .r8a = void 0), !0
     }
     GetBpPortalActor() {
-        return void 0 === this.r8a && (this.r8a = ActorSystem_1.ActorSystem.Spawn(UE.BP_Portal_C.StaticClass(), void 0, void 0)), this.r8a
+        return void 0 === this.r8a && (this.r8a = ActorSystem_1.ActorSystem.Spawn(UE.BP_Portal_C.StaticClass(),
+            void 0, void 0)), this.r8a
     }
 }
 exports.PortalModel = PortalModel;

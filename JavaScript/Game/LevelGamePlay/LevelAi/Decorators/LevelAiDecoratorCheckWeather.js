@@ -21,7 +21,8 @@ class LevelAiDecoratorCheckWeather extends LevelAiDecorator_1.LevelAiDecorator {
     }
     CheckCondition(e) {
         var t, r = this.Params;
-        return !!r && !!(t = ModelManager_1.ModelManager.WeatherModel) && (t = t.CurrentWeatherId, t = r.WeatherId === t, "Eq" === r.Compare ? t : !t)
+        return !!r && !!(t = ModelManager_1.ModelManager.WeatherModel) && (t = t.CurrentWeatherId, t = r
+            .WeatherId === t, "Eq" === r.Compare ? t : !t)
     }
 }
 exports.LevelAiDecoratorCheckWeather = LevelAiDecoratorCheckWeather;

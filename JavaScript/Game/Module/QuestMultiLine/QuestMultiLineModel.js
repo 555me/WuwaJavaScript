@@ -11,7 +11,8 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     QuestMultiLineTimePointData_1 = require("./QuestMultiLineData/QuestMultiLineTimePointData");
 class QuestMultiLineModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Lbp = [], this.wbp = new Map, this.Ubp = new Map, this.xbp = new Map, this.Bbp = 0
+        super(...arguments), this.Lbp = [], this.wbp = new Map, this.Ubp = new Map, this.xbp = new Map, this
+            .Bbp = 0
     }
     IsBranchTimePoint() {
         return 0 !== this.Bbp
@@ -51,7 +52,8 @@ class QuestMultiLineModel extends ModelBase_1.ModelBase {
     RefreshOneBranchPage(t) {
         this.wbp.set(t.s5n, t);
         t = this.qbp(t.s5n);
-        t && t.RefreshBranchInfo(this.wbp), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestMultiLineTimePointChange, this.Lbp)
+        t && t.RefreshBranchInfo(this.wbp), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .QuestMultiLineTimePointChange, this.Lbp)
     }
     qbp(t) {
         for (const e of this.Lbp)
@@ -72,17 +74,22 @@ class QuestMultiLineModel extends ModelBase_1.ModelBase {
         return this.Fq(), !0
     }
     GetTimePointRedDot(t) {
-        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_QuestBranchSystem);
+        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+            .Proto_QuestBranchSystem);
         return e.Has(t) ? 1 === e.Get(t) : (e.Set(t, 1), !0)
     }
     ClearTimePointRedDot(t) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_QuestBranchSystem).Set(t, 0)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_QuestBranchSystem)
+            .Set(t, 0)
     }
     GetComponentRedDot(t, e) {
-        return 1 === e && ((e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_QuestBranchSystem)).Has(t) ? 1 === e.Get(t) : (e.Set(t, 1), !0))
+        return 1 === e && ((e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_QuestBranchSystem))
+            .Has(t) ? 1 === e.Get(t) : (e.Set(t, 1), !0))
     }
     ClearComponentRedDot(t) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_QuestBranchSystem).Set(t, 0)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_QuestBranchSystem)
+            .Set(t, 0)
     }
 }
 exports.QuestMultiLineModel = QuestMultiLineModel;

@@ -23,53 +23,66 @@ const puerts_1 = require("puerts"),
     CommonInputViewDefine_1 = require("../Model/CommonInputViewDefine");
 class CommonInputViewBase extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.InputData = void 0, this.PAt = void 0, this.j3 = CommonDefine_1.INVALID_VALUE, this.xAt = void 0, this.ConfirmButton = void 0, this.InputText = void 0, this.wAt = void 0, this.BAt = t => {
-            t && 1 === this.PAt && this.RefreshTips(0)
-        }, this.bAt = () => {
-            this.CloseMe()
-        }, this.qAt = () => {
-            var t = this.InputText.GetText(),
-                i = StringUtils_1.StringUtils.GetStringRealCount(t);
-            void 0 !== this.InputData.NeedCheckBlank && this.InputData.NeedCheckBlank && 0 < t.length && StringUtils_1.StringUtils.CheckIsOnlyBlank(t) ? this.RefreshTips(5) : i > this.GetMaxLimit() ? (this.RefreshTips(2), this.j3 = 0) : 0 === i && this.InputData.IsCheckNone ? (this.RefreshTips(1), this.j3 = 0) : i < this.GetMinLimit() ? (this.RefreshTips(3), this.j3 = 0) : this.ExtraConfirmCheck(i, t) && this.ExecuteInputConfirm(t)
-        }, this.GAt = () => {
-            this.SetTipsVisible(!1), this.ConfirmButton.SetSelfInteractive(!0), this.j3 = CommonDefine_1.INVALID_VALUE
-        }, this.NAt = () => {
-            this.OAt("PrefabTextItem_Entertext_Text", 0)
-        }, this.kAt = () => {
-            this.OAt("PrefabTextItem_Textoverlength_Text", CommonDefine_1.INVALID_VALUE), this.ConfirmButton.SetSelfInteractive(!1)
-        }, this.FAt = () => {
-            this.OAt("CDKey_TooShort", 0), this.ConfirmButton.SetSelfInteractive(!1)
-        }, this.VAt = () => {
-            this.OAt("PrefabTextItem_Textillegality_Text", 0)
-        }, this.vY_ = () => {
-            this.OAt("PrefabTextItem_TextNull_Text", 0)
-        }, this.CdKeyErrorText = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CDKey_Error"), this.HAt = () => {
-            this.jAt(this.CdKeyErrorText, 0), this.ConfirmButton.SetSelfInteractive(!1)
-        }, this.WAt = () => {
-            var t = CdKeyInputController_1.CdKeyInputController.GetCdKeyUseCd().toString();
-            this.OAt("CDKey_CDtime", 0, t), this.ConfirmButton.SetSelfInteractive(!1)
-        }, this.KAt = () => {
-            this.InputText.SetText("", !0)
-        }, this.QAt = () => {
-            if (Platform_1.Platform.IsCloudGame()) {
-                let t;
-                const i = (0, puerts_1.$ref)("");
-                UE.KuroCloudGameWrapper.ClipBoardPaste(), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                    UE.LGUIBPLibrary.ClipBoardPaste(i), t = (0, puerts_1.$unref)(i), StringUtils_1.StringUtils.IsEmpty(t) || this.InputText.SetText(t, !0)
-                }, 200)
-            } else {
-                var t = (0, puerts_1.$ref)("");
-                UE.LGUIBPLibrary.ClipBoardPaste(t), t = (0, puerts_1.$unref)(t), StringUtils_1.StringUtils.IsEmpty(t) || this.InputText.SetText(t, !0)
+        super(...arguments), this.InputData = void 0, this.PAt = void 0, this.j3 = CommonDefine_1.INVALID_VALUE,
+            this.xAt = void 0, this.ConfirmButton = void 0, this.InputText = void 0, this.wAt = void 0, this
+            .BAt = t => {
+                t && 1 === this.PAt && this.RefreshTips(0)
+            }, this.bAt = () => {
+                this.CloseMe()
+            }, this.qAt = () => {
+                var t = this.InputText.GetText(),
+                    i = StringUtils_1.StringUtils.GetStringRealCount(t);
+                void 0 !== this.InputData.NeedCheckBlank && this.InputData.NeedCheckBlank && 0 < t.length &&
+                    StringUtils_1.StringUtils.CheckIsOnlyBlank(t) ? this.RefreshTips(5) : i > this
+                .GetMaxLimit() ? (this.RefreshTips(2), this.j3 = 0) : 0 === i && this.InputData.IsCheckNone ? (
+                        this.RefreshTips(1), this.j3 = 0) : i < this.GetMinLimit() ? (this.RefreshTips(3), this
+                        .j3 = 0) : this.ExtraConfirmCheck(i, t) && this.ExecuteInputConfirm(t)
+            }, this.GAt = () => {
+                this.SetTipsVisible(!1), this.ConfirmButton.SetSelfInteractive(!0), this.j3 = CommonDefine_1
+                    .INVALID_VALUE
+            }, this.NAt = () => {
+                this.OAt("PrefabTextItem_Entertext_Text", 0)
+            }, this.kAt = () => {
+                this.OAt("PrefabTextItem_Textoverlength_Text", CommonDefine_1.INVALID_VALUE), this.ConfirmButton
+                    .SetSelfInteractive(!1)
+            }, this.FAt = () => {
+                this.OAt("CDKey_TooShort", 0), this.ConfirmButton.SetSelfInteractive(!1)
+            }, this.VAt = () => {
+                this.OAt("PrefabTextItem_Textillegality_Text", 0)
+            }, this.vY_ = () => {
+                this.OAt("PrefabTextItem_TextNull_Text", 0)
+            }, this.CdKeyErrorText = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CDKey_Error"), this
+            .HAt = () => {
+                this.jAt(this.CdKeyErrorText, 0), this.ConfirmButton.SetSelfInteractive(!1)
+            }, this.WAt = () => {
+                var t = CdKeyInputController_1.CdKeyInputController.GetCdKeyUseCd()
+                    .toString();
+                this.OAt("CDKey_CDtime", 0, t), this.ConfirmButton.SetSelfInteractive(!1)
+            }, this.KAt = () => {
+                this.InputText.SetText("", !0)
+            }, this.QAt = () => {
+                if (Platform_1.Platform.IsCloudGame()) {
+                    let t;
+                    const i = (0, puerts_1.$ref)("");
+                    UE.KuroCloudGameWrapper.ClipBoardPaste(), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                        UE.LGUIBPLibrary.ClipBoardPaste(i), t = (0, puerts_1.$unref)(i), StringUtils_1
+                            .StringUtils.IsEmpty(t) || this.InputText.SetText(t, !0)
+                    }, 200)
+                } else {
+                    var t = (0, puerts_1.$ref)("");
+                    UE.LGUIBPLibrary.ClipBoardPaste(t), t = (0, puerts_1.$unref)(t), StringUtils_1.StringUtils
+                        .IsEmpty(t) || this.InputText.SetText(t, !0)
+                }
+            }, this.XAt = () => {
+                var t = ConfigManager_1.ConfigManager.TextConfig.GetTextById("SetNameSuccess");
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)
+            }, this.$At = () => {
+                var t = ConfigManager_1.ConfigManager.TextConfig.GetTextById("SetSignSuccess");
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)
+            }, this.OnTextChange = t => {
+                this.SetClearOrPaste(), StringUtils_1.StringUtils.GetStringRealCount(t) <= this.GetMaxLimit() ?
+                    this.RefreshTips(0) : this.RefreshTips(2), this.RefreshDuplicateName(t)
             }
-        }, this.XAt = () => {
-            var t = ConfigManager_1.ConfigManager.TextConfig.GetTextById("SetNameSuccess");
-            ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)
-        }, this.$At = () => {
-            var t = ConfigManager_1.ConfigManager.TextConfig.GetTextById("SetSignSuccess");
-            ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)
-        }, this.OnTextChange = t => {
-            this.SetClearOrPaste(), StringUtils_1.StringUtils.GetStringRealCount(t) <= this.GetMaxLimit() ? this.RefreshTips(0) : this.RefreshTips(2), this.RefreshDuplicateName(t)
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -92,11 +105,13 @@ class CommonInputViewBase extends UiTickViewBase_1.UiTickViewBase {
         return !0
     }
     ExecuteInputConfirm(t) {
-        this.InputData.ConfirmFunc?.(t).then(t => {
-            t === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord ? this.RefreshTips(4) : this.CloseMe()
-        }, () => {
-            Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 10, "通用输入框执行出现未知错误")
-        })
+        this.InputData.ConfirmFunc?.(t)
+            .then(t => {
+                t === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord ? this.RefreshTips(4) : this
+                    .CloseMe()
+            }, () => {
+                Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 10, "通用输入框执行出现未知错误")
+            })
     }
     OnBeforeCreate() {
         this.InputData = this.OpenParam, this.xAt = {
@@ -116,48 +131,66 @@ class CommonInputViewBase extends UiTickViewBase_1.UiTickViewBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(s, t, e), this.j3 = i
     }
     jAt(t, i) {
-        this.SetTipsVisible(!0), this.GetText(2).SetText(t), this.j3 = i
+        this.SetTipsVisible(!0), this.GetText(2)
+            .SetText(t), this.j3 = i
     }
     SetBottomTipsTextAndColor(t, i) {
         var e = this.GetText(8);
         LguiUtil_1.LguiUtil.SetLocalTextNew(e, t), e.SetColor(i)
     }
     SetBottomTipsShowState(t) {
-        this.GetText(8).SetUIActive(t)
+        this.GetText(8)
+            .SetUIActive(t)
     }
     OnBeforeShow() {
         this.YAt(), this.mGe(), this.RefreshTips(0), this.InitExtraParam()
     }
     SetClearOrPaste() {
-        this.wAt && ("" === this.InputText.GetText() ? (this.wAt.RefreshSprite("SP_Paste"), this.wAt.BindCallback(this.QAt)) : (this.wAt.RefreshSprite("SP_Clear"), this.wAt.BindCallback(this.KAt)))
+        this.wAt && ("" === this.InputText.GetText() ? (this.wAt.RefreshSprite("SP_Paste"), this.wAt
+            .BindCallback(this.QAt)) : (this.wAt.RefreshSprite("SP_Clear"), this.wAt.BindCallback(this
+            .KAt)))
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSignChange, this.$At)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnSignChange, this.$At)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSignChange, this.$At)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnSignChange, this.$At)
     }
     OnTick(t) {
-        this.j3 !== CommonDefine_1.INVALID_VALUE && (this.j3 += t, this.j3 >= CommonInputViewDefine_1.TIPS_DELAT_TIME) && this.RefreshTips(0)
+        this.j3 !== CommonDefine_1.INVALID_VALUE && (this.j3 += t, this.j3 >= CommonInputViewDefine_1
+            .TIPS_DELAT_TIME) && this.RefreshTips(0)
     }
     OnBeforeDestroy() {
         this.JAt(), this.wAt = void 0, this.InputText = void 0, this.ConfirmButton = void 0
     }
     YAt() {
         var t = !Info_1.Info.IsHomeConsolePlatform(),
-            t = (t && (this.wAt = new ButtonAndSpriteItem_1.ButtonAndSpriteItem(this.GetItem(7))), this.GetItem(7).SetUIActive(t && this.InputData.NeedFunctionButton), this.ConfirmButton = this.GetButton(4), this.InputText = this.GetInputText(5), this.InputText.bAllowMultiLine = this.IsAllowMultiLine(), this.InputText.OnTextChange.Bind(this.OnTextChange), this.InputText.SetText(this.InputData.InputText, !0), this.GetText(6).SetText(this.InputData.DefaultText), this.SetClearOrPaste(), this.SetTipsVisible(!1), this.InputData.BottomTipsText),
-            t = (void 0 !== t && "" !== t ? (this.SetBottomTipsShowState(!0), this.GetText(8).SetText(t)) : this.SetBottomTipsShowState(!1), this.InputData.BottomTipsColor);
-        void 0 !== t && "" !== t && this.GetText(8).SetColor(UE.Color.FromHex(t))
+            t = (t && (this.wAt = new ButtonAndSpriteItem_1.ButtonAndSpriteItem(this.GetItem(7))), this.GetItem(
+                    7)
+                .SetUIActive(t && this.InputData.NeedFunctionButton), this.ConfirmButton = this.GetButton(4),
+                this.InputText = this.GetInputText(5), this.InputText.bAllowMultiLine = this.IsAllowMultiLine(),
+                this.InputText.OnTextChange.Bind(this.OnTextChange), this.InputText.SetText(this.InputData
+                    .InputText, !0), this.GetText(6)
+                .SetText(this.InputData.DefaultText), this.SetClearOrPaste(), this.SetTipsVisible(!1), this
+                .InputData.BottomTipsText),
+            t = (void 0 !== t && "" !== t ? (this.SetBottomTipsShowState(!0), this.GetText(8)
+                .SetText(t)) : this.SetBottomTipsShowState(!1), this.InputData.BottomTipsColor);
+        void 0 !== t && "" !== t && this.GetText(8)
+            .SetColor(UE.Color.FromHex(t))
     }
     SetTipsVisible(t) {
-        this.GetItem(1).SetUIActive(t)
+        this.GetItem(1)
+            .SetUIActive(t)
     }
     InitExtraParam() {}
     JAt() {
         this.InputText.OnTextChange.Unbind()
     }
     mGe() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.InputData.TitleTextArgs.TextKey, ...this.InputData.TitleTextArgs.Params)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.InputData.TitleTextArgs.TextKey, ...this
+            .InputData.TitleTextArgs.Params)
     }
     RefreshTips(t) {
         t !== this.PAt && (this.PAt = t, this.xAt[t]())

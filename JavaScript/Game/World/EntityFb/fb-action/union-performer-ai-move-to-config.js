@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionPerformerAiMoveToConfig = exports.unionToUnionPerformerAiMoveToConfig = exports.UnionPerformerAiMoveToConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionPerformerAiMoveToConfig = exports.unionToUnionPerformerAiMoveToConfig = exports
+    .UnionPerformerAiMoveToConfig = void 0;
 const performer_ai_move_to_entity_js_1 = require("../fb-action/performer-ai-move-to-entity.js"),
     performer_ai_move_to_player_js_1 = require("../fb-action/performer-ai-move-to-player.js"),
     performer_ai_move_to_position_js_1 = require("../fb-action/performer-ai-move-to-position.js");
@@ -35,7 +36,10 @@ function unionListToUnionPerformerAiMoveToConfig(e, o, r) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.PerformerAiMoveToEntity = 1] = "PerformerAiMoveToEntity", e[e.PerformerAiMoveToPlayer = 2] = "PerformerAiMoveToPlayer", e[e.PerformerAiMoveToPosition = 3] = "PerformerAiMoveToPosition"
-}(UnionPerformerAiMoveToConfig = exports.UnionPerformerAiMoveToConfig || (exports.UnionPerformerAiMoveToConfig = {})), exports.unionToUnionPerformerAiMoveToConfig = unionToUnionPerformerAiMoveToConfig, exports.unionListToUnionPerformerAiMoveToConfig = unionListToUnionPerformerAiMoveToConfig;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.PerformerAiMoveToEntity = 1] = "PerformerAiMoveToEntity", e[e.PerformerAiMoveToPlayer =
+        2] = "PerformerAiMoveToPlayer", e[e.PerformerAiMoveToPosition = 3] = "PerformerAiMoveToPosition"
+}(UnionPerformerAiMoveToConfig = exports.UnionPerformerAiMoveToConfig || (exports.UnionPerformerAiMoveToConfig = {})),
+exports.unionToUnionPerformerAiMoveToConfig = unionToUnionPerformerAiMoveToConfig, exports
+    .unionListToUnionPerformerAiMoveToConfig = unionListToUnionPerformerAiMoveToConfig;
 //# sourceMappingURL=union-performer-ai-move-to-config.js.map

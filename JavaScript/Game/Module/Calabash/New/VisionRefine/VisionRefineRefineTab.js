@@ -7,14 +7,17 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class VisionRefineRefineTab extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.eZs = void 0, this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.eTt = () => {
-            this.eZs?.OnClick?.()
-        }, this.uWg = () => !this.eZs?.CanChangeExecute || this.eZs.CanChangeExecute(this.eZs.RefineType)
+        super(...arguments), this.eZs = void 0, this.ScrollViewDelegate = void 0, this.GridIndex = 0, this
+            .DisplayIndex = 0, this.eTt = () => {
+                this.eZs?.OnClick?.()
+            }, this.uWg = () => !this.eZs?.CanChangeExecute || this.eZs.CanChangeExecute(this.eZs.RefineType)
     }
     Refresh(i, e, s) {
-        void 0 !== (this.eZs = i).TabTextId && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.TabTextId);
+        void 0 !== (this.eZs = i)
+            .TabTextId && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.TabTextId);
         var t = this.GetExtendToggle(0);
-        void 0 !== t && (t.CanExecuteChange.IsBound() || t.CanExecuteChange.Bind(this.uWg), t.SetToggleStateForce(i.IsChosen ? 1 : 0, !1))
+        void 0 !== t && (t.CanExecuteChange.IsBound() || t.CanExecuteChange.Bind(this.uWg), t
+            .SetToggleStateForce(i.IsChosen ? 1 : 0, !1))
     }
     Clear() {
         this.eZs = void 0, this.DisplayIndex = 0, this.GridIndex = 0
@@ -47,7 +50,8 @@ class VisionRefineRefineTab extends UiPanelBase_1.UiPanelBase {
 exports.VisionRefineRefineTab = VisionRefineRefineTab;
 class VisionRefineRefineTabData {
     constructor() {
-        this.IsChosen = !1, this.RefineType = 0, this.TabTextId = void 0, this.OnClick = void 0, this.CanChangeExecute = void 0
+        this.IsChosen = !1, this.RefineType = 0, this.TabTextId = void 0, this.OnClick = void 0, this
+            .CanChangeExecute = void 0
     }
 }
 exports.VisionRefineRefineTabData = VisionRefineRefineTabData;

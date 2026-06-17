@@ -6,10 +6,14 @@ const IComponent_1 = require("../../../../../../UniverseEditor/Interface/ICompon
     ManipulateInteractHandlerBase_1 = require("./ManipulateInteractHandlerBase");
 class CustomInteractHandler extends ManipulateInteractHandlerBase_1.ManipulateInteractHandlerBase {
     Start() {
-        return !!this.Context.CheckBeforeInteract(IComponent_1.EExploreSkillInteractType.Custom) && (this.Context.SelectedTargetInternal = this.Context.ChooseTargetOnStartSkill ?? this.Context.BestTargetInternal, this.Context.Interacting = !0, this.Context.SelectedTargetInternal?.TryChangeManipulateInteractPointState(3), !0)
+        return !!this.Context.CheckBeforeInteract(IComponent_1.EExploreSkillInteractType.Custom) && (this
+            .Context.SelectedTargetInternal = this.Context.ChooseTargetOnStartSkill ?? this.Context
+            .BestTargetInternal, this.Context.Interacting = !0, this.Context.SelectedTargetInternal
+            ?.TryChangeManipulateInteractPointState(3), !0)
     }
     End() {
-        this.Context.Interacting = !1, this.Context.SelectedTargetInternal?.TryChangeManipulateInteractPointState(0), this.Context.RequestInteractAction()
+        this.Context.Interacting = !1, this.Context.SelectedTargetInternal
+            ?.TryChangeManipulateInteractPointState(0), this.Context.RequestInteractAction()
     }
 }
 exports.CustomInteractHandler = CustomInteractHandler;

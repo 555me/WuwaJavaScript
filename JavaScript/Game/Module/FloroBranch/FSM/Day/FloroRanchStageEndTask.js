@@ -14,7 +14,9 @@ class FloroRanchStageEndTask extends FloroRanchDailyTaskBase_1.FloroRanchDailyTa
             StageEndData: this.Xmu,
             CloseCallback: a => {
                 this.Complete(() => {
-                    a && (this.Xmu.ulu || this.Xmu.AVu ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.ChangeState(4) : ModelManager_1.ModelManager.FloroRanchGamePlayModel.ChangeState(3))
+                    a && (this.Xmu.ulu || this.Xmu.AVu ? ModelManager_1.ModelManager
+                        .FloroRanchGamePlayModel.ChangeState(4) : ModelManager_1
+                        .ModelManager.FloroRanchGamePlayModel.ChangeState(3))
                 })
             }
         })

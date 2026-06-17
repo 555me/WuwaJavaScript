@@ -44,7 +44,8 @@ class PerformModel extends ModelBase_1.ModelBase {
             case 4:
                 this.iX_.delete(e.F4n)
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("BasePerform", 26, "NPC行为设置看向", ["pbDataId", e.F4n], ["type", r])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("BasePerform", 26, "NPC行为设置看向", ["pbDataId", e.F4n], ["type",
+            r])
     }
     HasSightTarget(e) {
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
@@ -60,7 +61,8 @@ class PerformModel extends ModelBase_1.ModelBase {
                 break;
             case 1:
                 var a = r,
-                    a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId)?.Entity?.GetComponent(1);
+                    a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId)
+                    ?.Entity?.GetComponent(1);
                 a?.Valid && (t = a.GetWatchedPoint());
                 break;
             case 3:

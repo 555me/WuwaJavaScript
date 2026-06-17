@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, o, n) {
+var __decorate = this && this.__decorate || function (e, t, o, n) {
     var r, i = arguments.length,
         a = i < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, t, o, n);
     else
-        for (var s = e.length - 1; 0 <= s; s--)(r = e[s]) && (a = (i < 3 ? r(a) : 3 < i ? r(t, o, a) : r(t, o)) || a);
+        for (var s = e.length - 1; 0 <= s; s--)(r = e[s]) && (a = (i < 3 ? r(a) : 3 < i ? r(t, o, a) : r(t, o)) ||
+            a);
     return 3 < i && a && Object.defineProperty(t, o, a), a
 };
 Object.defineProperty(exports, "__esModule", {
@@ -26,5 +27,6 @@ let RolePartyComponent = class RolePartyComponent extends EntityComponent_1.Enti
         return !0
     }
 };
-RolePartyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(305)], RolePartyComponent), exports.RolePartyComponent = RolePartyComponent;
+RolePartyComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(305)], RolePartyComponent), exports
+    .RolePartyComponent = RolePartyComponent;
 //# sourceMappingURL=RolePartyComponent.js.map

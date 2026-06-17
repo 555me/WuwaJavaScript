@@ -28,9 +28,12 @@ class GameUtils {
     }
     static InternalizedString(e) {}
     static CreateFixedLengthTuple(e, t) {
-        return Array(e).fill(t)
+        return Array(e)
+            .fill(t)
     }
-}(exports.GameUtils = GameUtils).u_i = new ImmutableArray_1.ImmutableArray, GameUtils.eza = new ImmutableMap_1.ImmutableMap, GameUtils.IsOptimizeDbString = !0, GameUtils.Ppl = () => 0, GameUtils.xpl = {
-    length: 0
-};
+}(exports.GameUtils = GameUtils)
+.u_i = new ImmutableArray_1.ImmutableArray, GameUtils.eza = new ImmutableMap_1.ImmutableMap, GameUtils
+    .IsOptimizeDbString = !0, GameUtils.Ppl = () => 0, GameUtils.xpl = {
+        length: 0
+    };
 //# sourceMappingURL=GameUtils.js.map

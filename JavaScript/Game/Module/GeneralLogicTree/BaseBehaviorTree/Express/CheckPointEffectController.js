@@ -25,11 +25,14 @@ class CheckPointEffectController {
             for (var [t, i] of this.qQt) e ? this.NQt(t, i) : this.StopEffect(t)
     }
     UpdateOnChildQuestNodeStatusChange(e, t, i) {
-        e.TrackTarget && e instanceof ReachAreaBehaviorNode_1.ReachAreaBehaviorNode && (t && (t = this.Yre.IsOccupied, e.EffectPathKey) && this.mY1(e.NodeId, e.EffectPathKey, e.GetTargetPosition(), t), i) && this.fY1(e.NodeId)
+        e.TrackTarget && e instanceof ReachAreaBehaviorNode_1.ReachAreaBehaviorNode && (t && (t = this.Yre
+                .IsOccupied, e.EffectPathKey) && this.mY1(e.NodeId, e.EffectPathKey, e.GetTargetPosition(), t),
+            i) && this.fY1(e.NodeId)
     }
     mY1(e, t, i, o) {
         var r = this.qQt.get(e);
-        r || ((r = new CheckPointEffectInfo).EffectPathKey = t, r.EffectSpawnPosition = i, this.qQt.set(e, r), o) || this.NQt(e, r)
+        r || ((r = new CheckPointEffectInfo)
+            .EffectPathKey = t, r.EffectSpawnPosition = i, this.qQt.set(e, r), o) || this.NQt(e, r)
     }
     fY1(e) {
         this.qQt.delete(e), this.StopEffect(e)
@@ -42,13 +45,20 @@ class CheckPointEffectController {
     }
     NQt(i, e) {
         var t = EffectUtil_1.EffectUtil.GetEffectPath(e.EffectPathKey ?? "DA_Fx_Group_Sl3_Cishi_10idle");
-        StringUtils_1.StringUtils.IsBlank(t) || EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, e.EffectSpawnPosition.ToUeVector(), Vector_1.Vector.OneVectorDouble), t, "[CheckPointEffectController.CreateTrackEffect]", void 0, 3, void 0, (e, t) => {
-            5 !== e ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "GeneralLogicTree:CheckPointEffectController.SpawnEffect 错误", ["result", e]) : t && (this.GQt.has(i) && this.StopEffect(i), this.GQt.set(i, t), EffectSystem_1.EffectSystem.RegisterCustomCheckOwnerFunc(t, () => void 0 !== this.GQt.get(i)))
-        })
+        StringUtils_1.StringUtils.IsBlank(t) || EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData
+            .World, new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, e.EffectSpawnPosition.ToUeVector(),
+                Vector_1.Vector.OneVectorDouble), t, "[CheckPointEffectController.CreateTrackEffect]", void 0,
+            3, void 0, (e, t) => {
+                5 !== e ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18,
+                    "GeneralLogicTree:CheckPointEffectController.SpawnEffect 错误", ["result", e]) : t && (
+                    this.GQt.has(i) && this.StopEffect(i), this.GQt.set(i, t), EffectSystem_1.EffectSystem
+                    .RegisterCustomCheckOwnerFunc(t, () => void 0 !== this.GQt.get(i)))
+            })
     }
     StopEffect(e) {
         var t = this.GQt.get(e) ?? 0;
-        EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.StopEffectById(t, "[CheckPointEffectController.End]", !0), this.GQt.delete(e)
+        EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.StopEffectById(t,
+            "[CheckPointEffectController.End]", !0), this.GQt.delete(e)
     }
 }
 exports.CheckPointEffectController = CheckPointEffectController;

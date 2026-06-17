@@ -7,7 +7,9 @@ const EventDefine_1 = require("../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../RedDot/RedDotBase");
 class RedDotPhantomHandBook extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnPhantomReadRedDotUpdate, EventDefine_1.EEventName.OnHandBookRedDotUpdate]
+        return [EventDefine_1.EEventName.OnPhantomReadRedDotUpdate, EventDefine_1.EEventName
+            .OnHandBookRedDotUpdate
+        ]
     }
     OnCheck() {
         var t = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfoList(1);

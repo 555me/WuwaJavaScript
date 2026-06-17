@@ -19,16 +19,23 @@ const UE = require("ue"),
 class MotorcycleTaskTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
         super(...arguments), this.Ivt = void 0, this.Xmf = void 0, this.fmf = 0, this.Ymf = () => {
-            new UiAsyncTask_1.UiAsyncTask("TabUpdate", async () => {
-                await this.zmf()
-            }).Run()
-        }, this.pqe = e => {
-            var t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetActivatedTreeTypeList(),
-                t = (this.fmf = t[e], ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateSelectedTreeType(this.fmf), this._Xa(), this.OZs(), ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasNewTechTree(this.fmf));
-            t && (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateTechTreeNewUnlocked(this.fmf, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopTreeTypeRedDotUpdate))
-        }, this.Jmf = (e, t) => new MotorcycleTreeTypeTabItem_1.MotorcycleTreeTypeTabItem, this.ou_ = () => new MotorcycleTaskItem_1.MotorcycleTaskItem, this.kWm = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MotorcycleDevelopDefine_1.MOTORCYCLE_DEVELOP_HELP_TASK)
-        }
+                new UiAsyncTask_1.UiAsyncTask("TabUpdate", async () => {
+                        await this.zmf()
+                    })
+                    .Run()
+            }, this.pqe = e => {
+                var t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetActivatedTreeTypeList(),
+                    t = (this.fmf = t[e], ModelManager_1.ModelManager.MotorcycleDevelopModel
+                        .UpdateSelectedTreeType(this.fmf), this._Xa(), this.OZs(), ModelManager_1.ModelManager
+                        .MotorcycleDevelopModel.RedDotHasNewTechTree(this.fmf));
+                t && (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateTechTreeNewUnlocked(this.fmf, !
+                    1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                        .MotorDevelopTreeTypeRedDotUpdate))
+            }, this.Jmf = (e, t) => new MotorcycleTreeTypeTabItem_1.MotorcycleTreeTypeTabItem, this.ou_ = () =>
+            new MotorcycleTaskItem_1.MotorcycleTaskItem, this.kWm = () => {
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(MotorcycleDevelopDefine_1
+                    .MOTORCYCLE_DEVELOP_HELP_TASK)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -46,13 +53,19 @@ class MotorcycleTaskTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        this.Ivt = new TabComponent_1.TabComponent(this.GetHorizontalLayout(6).RootUIComp, this.Jmf, this.pqe, this.GetItem(7));
+        this.Ivt = new TabComponent_1.TabComponent(this.GetHorizontalLayout(6)
+            .RootUIComp, this.Jmf, this.pqe, this.GetItem(7));
         var e = this.GetLoopScrollViewComponent(0),
-            t = this.GetItem(1).GetOwner();
+            t = this.GetItem(1)
+            .GetOwner();
         this.Xmf = new LoopScrollView_1.LoopScrollView(e, t, this.ou_, !0)
     }
     OnBeforeShow() {
-        this.GetLoopScrollViewComponent(0).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play(), this.fmf = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetSelectedTreeType(), 0 === this.fmf && (this.fmf = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType()), this.zmf()
+        this.GetLoopScrollViewComponent(0)
+            .Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+            ?.Play(), this.fmf = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetSelectedTreeType(), 0 ===
+            this.fmf && (this.fmf = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCurTreeType()), this
+            .zmf()
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDevelopTaskUpdate, this.Ymf)
@@ -78,16 +91,28 @@ class MotorcycleTaskTabView extends UiTabViewBase_1.UiTabViewBase {
     _Xa() {
         const e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTaskListByTree(this.fmf);
         new UiAsyncTask_1.UiAsyncTask("TaskListUpdate", async () => {
-            await this.Xmf.RefreshByDataAsync(e, !1)
-        }).Run()
+                await this.Xmf.RefreshByDataAsync(e, !1)
+            })
+            .Run()
     }
     OZs() {
         var e, t, i, r, o = ConfigManager_1.ConfigManager.MotorConfig.GetMotorTechTreeConfig(this.fmf);
-        o && (r = (i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCostPointByTree(this.fmf) + (e = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetFreePointByTree(this.fmf))) / (t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTotalPointByTree(this.fmf)), o = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(o.TpItemId).Icon, this.GetSprite(5).SetFillAmount(r), this.GetText(2).SetText(i + "/" + t), this.SetTextureByPath(o, this.GetTexture(8)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "MotorBike_TechCube_CurrentAvailable", e))
+        o && (r = (i = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetCostPointByTree(this.fmf) + (e =
+                ModelManager_1.ModelManager.MotorcycleDevelopModel.GetFreePointByTree(this.fmf))) / (t =
+                ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTotalPointByTree(this.fmf)), o =
+            ConfigManager_1.ConfigManager.ItemConfig.GetConfig(o.TpItemId)
+            .Icon, this.GetSprite(5)
+            .SetFillAmount(r), this.GetText(2)
+            .SetText(i + "/" + t), this.SetTextureByPath(o, this.GetTexture(8)), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(3), "MotorBike_TechCube_CurrentAvailable", e))
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         var t, i;
-        if (0 !== e.length) return "Tab" === (t = e[0]) ? (i = Number(e[1]), (i = (this.Ivt?.GetTabItemByIndex(i))?.GetRootItem()) ? [i, i] : void 0) : t.includes("Reward") && (i = Number(e[1]), e = (t = this.Xmf?.UnsafeGetGridProxy(i))?.GetBtnGet(), i = t?.GetNavigationItem(), t) ? [e, i] : void 0
+        if (0 !== e.length) return "Tab" === (t = e[0]) ? (i = Number(e[1]), (i = (this.Ivt?.GetTabItemByIndex(
+                i))
+            ?.GetRootItem()) ? [i, i] : void 0) : t.includes("Reward") && (i = Number(e[1]), e = (t =
+                this.Xmf?.UnsafeGetGridProxy(i))
+            ?.GetBtnGet(), i = t?.GetNavigationItem(), t) ? [e, i] : void 0
     }
 }
 exports.MotorcycleTaskTabView = MotorcycleTaskTabView;

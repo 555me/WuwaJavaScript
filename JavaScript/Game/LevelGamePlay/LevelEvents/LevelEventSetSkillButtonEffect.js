@@ -9,7 +9,10 @@ class LevelEventSetSkillButtonEffect extends LevelGeneralBase_1.LevelEventBase {
         if (l) {
             var t = l.SkillBtnEffectData;
             let e = 0;
-            0 !== (e = "MusicBattleBtnEffect" === t.Type ? 1 : e) && (1001 === l.SkillBtnType ? ControllerHolder_1.ControllerHolder.BattleUiControl.PlayConcertoExtraEffect(e, l.Time) : ControllerHolder_1.ControllerHolder.SkillButtonUiController.PlayExtraEffect(l.SkillBtnType, e, l.Time))
+            0 !== (e = "MusicBattleBtnEffect" === t.Type ? 1 : e) && (1001 === l.SkillBtnType ?
+                ControllerHolder_1.ControllerHolder.BattleUiControl.PlayConcertoExtraEffect(e, l.Time) :
+                ControllerHolder_1.ControllerHolder.SkillButtonUiController.PlayExtraEffect(l.SkillBtnType,
+                    e, l.Time))
         }
     }
 }

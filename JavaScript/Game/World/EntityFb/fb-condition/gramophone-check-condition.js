@@ -11,10 +11,12 @@ class GramophoneCheckCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsGramophoneCheckCondition(t, i) {
-        return (i || new GramophoneCheckCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GramophoneCheckCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGramophoneCheckCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GramophoneCheckCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GramophoneCheckCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     checkType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class GramophoneCheckCondition {
     }
     playListArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startGramophoneCheckCondition(t) {
         t.startObject(2)
@@ -53,7 +57,9 @@ class GramophoneCheckCondition {
         return t.endObject()
     }
     static createGramophoneCheckCondition(t, i, e) {
-        return GramophoneCheckCondition.startGramophoneCheckCondition(t), GramophoneCheckCondition.addCheckType(t, i), GramophoneCheckCondition.addPlayList(t, e), GramophoneCheckCondition.endGramophoneCheckCondition(t)
+        return GramophoneCheckCondition.startGramophoneCheckCondition(t), GramophoneCheckCondition.addCheckType(t,
+                i), GramophoneCheckCondition.addPlayList(t, e), GramophoneCheckCondition
+            .endGramophoneCheckCondition(t)
     }
 }
 exports.GramophoneCheckCondition = GramophoneCheckCondition;

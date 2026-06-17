@@ -13,7 +13,9 @@ class RacingBetsLegMatchTabItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshUi(e) {
-        void 0 === e ? this.SetUiActive(!1) : (this.GetText(0).ShowTextNew(e.Name), e = new Date(e.MatchStartTime), this.GetText(1).SetText(TimeUtil_1.TimeUtil.DateFormat3(e)), this.SetUiActive(!0))
+        void 0 === e ? this.SetUiActive(!1) : (this.GetText(0)
+            .ShowTextNew(e.Name), e = new Date(e.MatchStartTime), this.GetText(1)
+            .SetText(TimeUtil_1.TimeUtil.DateFormat3(e)), this.SetUiActive(!0))
     }
 }
 exports.RacingBetsLegMatchTabItem = RacingBetsLegMatchTabItem;

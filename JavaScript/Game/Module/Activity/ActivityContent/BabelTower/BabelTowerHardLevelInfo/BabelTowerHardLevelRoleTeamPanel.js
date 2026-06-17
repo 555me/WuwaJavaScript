@@ -15,34 +15,41 @@ const UE = require("ue"),
     BabelTowerTeamSelectPanel_1 = require("./BabelTowerTeamSelectPanel");
 class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnRefreshCallBack = void 0, this.OnSelectModeChange = void 0, this.OnTeamSelectComplete = void 0, this.OnPanelClose = void 0, this.Ivt = void 0, this.Brf = void 0, this.krf = void 0, this.I6e = 0, this.PGd = void 0, this.kPt = !1, this.Lrt = !1, this.Htv = !1, this.jtv = !1, this.XTt = () => {
-            this.Hide(), this.OnPanelClose?.()
-        }, this.f9f = e => {
-            var t = this.Ivt?.GetSelectedGridIndex();
-            if (!(void 0 === t || t < 0)) switch (t) {
-                case 0:
-                    this.Brf?.RefreshRole(e);
-                    break;
-                case 1:
-                    this.krf?.RefreshTeamList()
-            }
-        }, this.n81 = e => {
-            this.I6e = e, this.I9a()
-        }, this._a_ = (e, t) => {
-            this.$tv(), this.krf?.RefreshTeamList(), this.Brf?.OnlyRefreshScroll(), this.OnRefreshCallBack?.()
-        }, this.Frf = e => {
-            if (this.PGd) {
-                const i = [];
-                e.GetRoleDataMapWithTrial(!1).forEach(e => {
-                    i.push(e.ConfigId)
-                }), this.PGd.RoleList = i, ModelManager_1.ModelManager.RoleSelectModel.ClearData();
-                for (let e = 0; e < i.length; e++) {
-                    var t = i[e];
-                    0 < t && (ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(t), t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.set(e + 1, t))
+        super(...arguments), this.OnRefreshCallBack = void 0, this.OnSelectModeChange = void 0, this
+            .OnTeamSelectComplete = void 0, this.OnPanelClose = void 0, this.Ivt = void 0, this.Brf = void 0,
+            this.krf = void 0, this.I6e = 0, this.PGd = void 0, this.kPt = !1, this.Lrt = !1, this.Htv = !1,
+            this.jtv = !1, this.XTt = () => {
+                this.Hide(), this.OnPanelClose?.()
+            }, this.f9f = e => {
+                var t = this.Ivt?.GetSelectedGridIndex();
+                if (!(void 0 === t || t < 0)) switch (t) {
+                    case 0:
+                        this.Brf?.RefreshRole(e);
+                        break;
+                    case 1:
+                        this.krf?.RefreshTeamList()
                 }
-                this.OnRefreshCallBack?.()
+            }, this.n81 = e => {
+                this.I6e = e, this.I9a()
+            }, this._a_ = (e, t) => {
+                this.$tv(), this.krf?.RefreshTeamList(), this.Brf?.OnlyRefreshScroll(), this.OnRefreshCallBack?.
+                    ()
+            }, this.Frf = e => {
+                if (this.PGd) {
+                    const i = [];
+                    e.GetRoleDataMapWithTrial(!1)
+                        .forEach(e => {
+                            i.push(e.ConfigId)
+                        }), this.PGd.RoleList = i, ModelManager_1.ModelManager.RoleSelectModel.ClearData();
+                    for (let e = 0; e < i.length; e++) {
+                        var t = i[e];
+                        0 < t && (ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(t), t =
+                            ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t), ModelManager_1
+                            .ModelManager.RoleSelectModel.RoleIndexMap.set(e + 1, t))
+                    }
+                    this.OnRefreshCallBack?.()
+                }
             }
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -58,24 +65,35 @@ class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Brf = new BabelTowerRoleSelectPanel_1.BabelTowerRoleSelectPanel, e.push(this.Brf.CreateByActorAsync(this.GetItem(2).GetOwner())), this.krf = new BabelTowerTeamSelectPanel_1.BabelTowerTeamSelectPanel, e.push(this.krf.CreateByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(e), this.Brf.OnRoleSelect = this._a_, this.krf.OnTeamSelect = this.Frf, this.kPt = !0, this.PGd && (this.Htv = !0)
+        this.Brf = new BabelTowerRoleSelectPanel_1.BabelTowerRoleSelectPanel, e.push(this.Brf
+                .CreateByActorAsync(this.GetItem(2)
+                    .GetOwner())), this.krf = new BabelTowerTeamSelectPanel_1.BabelTowerTeamSelectPanel, e.push(
+                this.krf.CreateByActorAsync(this.GetItem(3)
+                    .GetOwner())), await Promise.all(e), this.Brf.OnRoleSelect = this._a_, this.krf
+            .OnTeamSelect = this.Frf, this.kPt = !0, this.PGd && (this.Htv = !0)
     }
     OnStart() {
         this.Ivt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), () => {
             var e = new TeamTabItem;
             return e.SetToggleClickCallback(this.n81), e
-        }), this.Ivt.RefreshByData([BabelTowerDefine_1.babelTowerTextKey.RoleList, BabelTowerDefine_1.babelTowerTextKey.UseTeam], () => {
+        }), this.Ivt.RefreshByData([BabelTowerDefine_1.babelTowerTextKey.RoleList, BabelTowerDefine_1
+            .babelTowerTextKey.UseTeam
+        ], () => {
             this.n81(0)
         })
     }
     OnBeforeShow() {
-        this.Lrt = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.f9f), this.kPt ? this.I9a() : this.Htv = !0
+        this.Lrt = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this
+            .f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .OnRoleSkillBranchInGamePlayChanged, this.f9f), this.kPt ? this.I9a() : this.Htv = !0
     }
     OnAfterShow() {
         this.Htv && this.kPt && (this.Htv = !1, this.I9a())
     }
     OnAfterHide() {
-        this.Lrt = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.f9f)
+        this.Lrt = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this
+            .f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .OnRoleSkillBranchInGamePlayChanged, this.f9f)
     }
     OnBeforeDestroy() {
         this.Ivt = void 0, this.Brf = void 0, this.krf = void 0
@@ -85,7 +103,8 @@ class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase {
             this.jtv = !0;
             try {
                 var e = this.I6e;
-                switch (this.Ivt?.SelectGridProxy(e, !1), this.Brf?.SetUiActive(0 === e), this.krf?.SetUiActive(1 === e), e) {
+                switch (this.Ivt?.SelectGridProxy(e, !1), this.Brf?.SetUiActive(0 === e), this.krf?.SetUiActive(
+                        1 === e), e) {
                     case 0:
                         this.Ktv(), this.Brf?.RefreshWithSelectedState(this.Qtv());
                         break;
@@ -102,7 +121,8 @@ class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase {
         var e = [...ModelManager_1.ModelManager.RoleModel.GetRoleList()];
         if (this.PGd) {
             var t = this.PGd.InstanceId,
-                t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)?.FightFormationId,
+                t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)
+                ?.FightFormationId,
                 t = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(t);
             if (t)
                 for (const s of t.TrialRole ?? []) {
@@ -120,25 +140,29 @@ class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase {
             ModelManager_1.ModelManager.RoleSelectModel.ClearData();
             for (let e = 0; e < this.PGd.RoleList.length; e++) {
                 var t = this.PGd.RoleList[e];
-                0 < t && (ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(t), t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.set(e + 1, t))
+                0 < t && (ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(t), t = ModelManager_1
+                    .ModelManager.RoleModel.GetRoleDataById(t), ModelManager_1.ModelManager.RoleSelectModel
+                    .RoleIndexMap.set(e + 1, t))
             }
         }
     }
     $tv() {
         if (this.PGd) {
             var t = ModelManager_1.ModelManager.BabelTowerModel,
-                i = (t.ClearAllTeamRoleData(), [...ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet]),
+                i = (t.ClearAllTeamRoleData(), [...ModelManager_1.ModelManager.RoleSelectModel
+                .SelectedRoleSet]),
                 s = [];
             for (let e = 0; e < i.length; e++) {
                 var a, r = i[e] ?? 0;
-                s.push(r), 0 < r && (a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r)?.GetRoleId() ?? r, t.AddAllTeamRoleData({
-                    BelongTo: 0,
-                    RoleId: a,
-                    RoleIdEdit: r,
-                    TeamIndex: 0,
-                    TeamId: 0,
-                    PositionIndex: e
-                }))
+                s.push(r), 0 < r && (a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r)
+                    ?.GetRoleId() ?? r, t.AddAllTeamRoleData({
+                        BelongTo: 0,
+                        RoleId: a,
+                        RoleIdEdit: r,
+                        TeamIndex: 0,
+                        TeamId: 0,
+                        PositionIndex: e
+                    }))
             }
             this.PGd.RoleList = s
         }
@@ -171,10 +195,12 @@ class TeamTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetItem(2)?.SetUIActive(!1)
+        this.GetItem(2)
+            ?.SetUIActive(!1)
     }
     Refresh(e, t, i) {
-        this.GetText(1)?.ShowTextNew(e), this.Oei(t)
+        this.GetText(1)
+            ?.ShowTextNew(e), this.Oei(t)
     }
     SetToggleClickCallback(e) {
         this.Erf = e
@@ -186,7 +212,8 @@ class TeamTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Oei(!1)
     }
     Oei(e) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(e ? 1 : 0, !1)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(e ? 1 : 0, !1)
     }
 }
 //# sourceMappingURL=BabelTowerHardLevelRoleTeamPanel.js.map

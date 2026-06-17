@@ -11,10 +11,13 @@ class SpawnMonsterConstraintAnnularSector {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsSpawnMonsterConstraintAnnularSector(t, n) {
-        return (n || new SpawnMonsterConstraintAnnularSector).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new SpawnMonsterConstraintAnnularSector)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSpawnMonsterConstraintAnnularSector(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new SpawnMonsterConstraintAnnularSector).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n ||
+                new SpawnMonsterConstraintAnnularSector)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var n = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +54,10 @@ class SpawnMonsterConstraintAnnularSector {
         return t.endObject()
     }
     static createSpawnMonsterConstraintAnnularSector(t, n, r, s, a) {
-        return SpawnMonsterConstraintAnnularSector.startSpawnMonsterConstraintAnnularSector(t), SpawnMonsterConstraintAnnularSector.addType(t, n), SpawnMonsterConstraintAnnularSector.addInnerRadius(t, r), SpawnMonsterConstraintAnnularSector.addOuterRadius(t, s), SpawnMonsterConstraintAnnularSector.addAngle(t, a), SpawnMonsterConstraintAnnularSector.endSpawnMonsterConstraintAnnularSector(t)
+        return SpawnMonsterConstraintAnnularSector.startSpawnMonsterConstraintAnnularSector(t),
+            SpawnMonsterConstraintAnnularSector.addType(t, n), SpawnMonsterConstraintAnnularSector.addInnerRadius(t,
+                r), SpawnMonsterConstraintAnnularSector.addOuterRadius(t, s), SpawnMonsterConstraintAnnularSector
+            .addAngle(t, a), SpawnMonsterConstraintAnnularSector.endSpawnMonsterConstraintAnnularSector(t)
     }
 }
 exports.SpawnMonsterConstraintAnnularSector = SpawnMonsterConstraintAnnularSector;

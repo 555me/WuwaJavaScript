@@ -25,8 +25,10 @@ const PinballActivityByActivityId_1 = require("../../../../../Core/Define/Config
     PinballRoleConfigAll_1 = require("../../../../../Core/Define/ConfigQuery/PinballRoleConfigAll"),
     PinballRoleConfigByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/PinballRoleConfigByActivityId"),
     PinballRoleConfigById_1 = require("../../../../../Core/Define/ConfigQuery/PinballRoleConfigById"),
-    PinballRoleLevelConfigByGroupId_1 = require("../../../../../Core/Define/ConfigQuery/PinballRoleLevelConfigByGroupId"),
-    PinballRoleLevelConfigByGroupIdAndLevel_1 = require("../../../../../Core/Define/ConfigQuery/PinballRoleLevelConfigByGroupIdAndLevel"),
+    PinballRoleLevelConfigByGroupId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/PinballRoleLevelConfigByGroupId"),
+    PinballRoleLevelConfigByGroupIdAndLevel_1 = require(
+        "../../../../../Core/Define/ConfigQuery/PinballRoleLevelConfigByGroupIdAndLevel"),
     PinballSkillDisplayConfigById_1 = require("../../../../../Core/Define/ConfigQuery/PinballSkillDisplayConfigById"),
     PinballSpawnConfigById_1 = require("../../../../../Core/Define/ConfigQuery/PinballSpawnConfigById"),
     PinballTaskById_1 = require("../../../../../Core/Define/ConfigQuery/PinballTaskById"),
@@ -121,7 +123,8 @@ class PinballConfig extends ConfigBase_1.ConfigBase {
         return PinballRoleConfigByActivityId_1.configPinballRoleConfigByActivityId.GetConfigList(e)
     }
     GetPinballRoleLevelConfigByGroupIdAndLevel(e, n) {
-        return PinballRoleLevelConfigByGroupIdAndLevel_1.configPinballRoleLevelConfigByGroupIdAndLevel.GetConfig(e, n)
+        return PinballRoleLevelConfigByGroupIdAndLevel_1.configPinballRoleLevelConfigByGroupIdAndLevel
+            .GetConfig(e, n)
     }
     GetPinballRoleLevelConfigListByGroupId(e) {
         return PinballRoleLevelConfigByGroupId_1.configPinballRoleLevelConfigByGroupId.GetConfigList(e)

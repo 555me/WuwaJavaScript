@@ -11,7 +11,8 @@ const UE = require("ue"),
     CiacconaGalDefine_1 = require("../../CiacconaGalDefine");
 class CiacconaGalStepChoiceItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.eLc = void 0, this.Gtr = 0, this.H5e = void 0, this.Hea = void 0, this.OZt = () => {
+        super(...arguments), this.eLc = void 0, this.Gtr = 0, this.H5e = void 0, this.Hea = void 0, this.OZt =
+        () => {
             ControllerHolder_1.ControllerHolder.CiacconaGalController.GalPlayer.OnClick(this.eLc.Id)
         }
     }
@@ -25,7 +26,8 @@ class CiacconaGalStepChoiceItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.H5e = this.GetExtendToggle(0), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.H5e = this.GetExtendToggle(0), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this
+            .RootItem)
     }
     OnAfterShow() {
         this.Hea?.PlayLevelSequenceByName("Start")
@@ -40,23 +42,31 @@ class CiacconaGalStepChoiceItem extends GridProxyAbstract_1.GridProxyAbstract {
         if (this.eLc) {
             switch (this.H5e?.OnPointUpCallBack.Unbind(), this.eLc.State) {
                 case 0:
-                    1 === this.Gtr && this.Hea?.PlayLevelSequenceByName("Use"), this.ehi("T_PlotReasoningIcon04"), this.H5e?.SetToggleState(0);
+                    1 === this.Gtr && this.Hea?.PlayLevelSequenceByName("Use"), this.ehi(
+                        "T_PlotReasoningIcon04"), this.H5e?.SetToggleState(0);
                     break;
                 case 1:
-                    this.ehi("T_PlotReasoningIcon02"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), CiacconaGalDefine_1.TEXT_CIACCONA_LOCKING_BY_INSPIRATION, [this.eLc.RequiredInspiration]), this.H5e?.SetToggleState(0);
+                    this.ehi("T_PlotReasoningIcon02"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+                        CiacconaGalDefine_1.TEXT_CIACCONA_LOCKING_BY_INSPIRATION, [this.eLc
+                            .RequiredInspiration
+                        ]), this.H5e?.SetToggleState(0);
                     break;
                 case 2:
-                    this.ehi("T_PlotReasoningIcon01"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.eLc.Content), this.H5e?.SetToggleState(0);
+                    this.ehi("T_PlotReasoningIcon01"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this
+                        .eLc.Content), this.H5e?.SetToggleState(0);
                     break;
                 case 3:
-                    this.ehi("T_PlotReasoningIcon03"), this.H5e?.SetToggleState(2), this.H5e?.OnPointUpCallBack.Bind(this.OZt)
+                    this.ehi("T_PlotReasoningIcon03"), this.H5e?.SetToggleState(2), this.H5e?.OnPointUpCallBack
+                        .Bind(this.OZt)
             }
             this.Gtr = this.eLc.State
         }
     }
     async ehi(e) {
         var i = this.GetUiExtendToggleTextureTransition(2);
-        await this.SetExtendToggleTextureTransitionByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), i), i.GetRootComponent().SetUIActive(!0)
+        await this.SetExtendToggleTextureTransitionByPath(ConfigManager_1.ConfigManager.UiResourceConfig
+                .GetResourcePath(e), i), i.GetRootComponent()
+            .SetUIActive(!0)
     }
 }
 exports.CiacconaGalStepChoiceItem = CiacconaGalStepChoiceItem;

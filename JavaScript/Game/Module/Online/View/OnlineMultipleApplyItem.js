@@ -13,7 +13,10 @@ class OnlineMultipleApplyItem extends GridProxyAbstract_1.GridProxyAbstract {
         super(), this.iOi = void 0, this.pNi = void 0, this.T8t = () => {
             OnlineController_1.OnlineController.AgreeJoinResultRequest(this.iOi.PlayerId, !0)
         }, this.I8t = () => {
-            OnlineController_1.OnlineController.AgreeJoinResultRequest(this.iOi.PlayerId, !1), ModelManager_1.ModelManager.OnlineModel.GetCurrentApplyListById(this.iOi.PlayerId) && (ModelManager_1.ModelManager.OnlineModel.DeleteCurrentApplyListById(this.iOi.PlayerId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshApply))
+            OnlineController_1.OnlineController.AgreeJoinResultRequest(this.iOi.PlayerId, !1),
+                ModelManager_1.ModelManager.OnlineModel.GetCurrentApplyListById(this.iOi.PlayerId) && (
+                    ModelManager_1.ModelManager.OnlineModel.DeleteCurrentApplyListById(this.iOi.PlayerId),
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshApply))
         }
     }
     OnRegisterComponent() {
@@ -35,10 +38,16 @@ class OnlineMultipleApplyItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         this.iOi = e;
         var r = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(e.HeadId, !1);
-        r && this.SetTextureByPath(r.GetRoleHeadIconCircle(), this.GetTexture(1)), this.GetText(0).SetText(e.Name), this.GetText(2).SetText(e.Level.toString())
+        r && this.SetTextureByPath(r.GetRoleHeadIconCircle(), this.GetTexture(1)), this.GetText(0)
+            .SetText(e.Name), this.GetText(2)
+            .SetText(e.Level.toString())
     }
     UpdateCountDownProgressBar() {
-        this.iOi && (this.pNi.SetFillAmount(this.iOi.ApplyTimeLeftTime / ModelManager_1.ModelManager.OnlineModel.ApplyCd), this.iOi.ApplyTimeLeftTime <= 0) && ModelManager_1.ModelManager.OnlineModel.GetCurrentApplyListById(this.iOi.PlayerId) && (ModelManager_1.ModelManager.OnlineModel.DeleteCurrentApplyListById(this.iOi.PlayerId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshApply))
+        this.iOi && (this.pNi.SetFillAmount(this.iOi.ApplyTimeLeftTime / ModelManager_1.ModelManager.OnlineModel
+                .ApplyCd), this.iOi.ApplyTimeLeftTime <= 0) && ModelManager_1.ModelManager.OnlineModel
+            .GetCurrentApplyListById(this.iOi.PlayerId) && (ModelManager_1.ModelManager.OnlineModel
+                .DeleteCurrentApplyListById(this.iOi.PlayerId), EventSystem_1.EventSystem.Emit(EventDefine_1
+                    .EEventName.OnRefreshApply))
     }
 }
 exports.OnlineMultipleApplyItem = OnlineMultipleApplyItem;

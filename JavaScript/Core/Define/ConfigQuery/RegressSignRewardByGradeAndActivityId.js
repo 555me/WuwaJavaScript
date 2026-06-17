@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configRegressSignRewardByGrade
     CONFIG_LIST_STAT_PREFIX = "configRegressSignRewardByGradeAndActivityId.GetConfigList(";
 exports.configRegressSignRewardByGradeAndActivityId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (i, n, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,29 @@ exports.configRegressSignRewardByGradeAndActivityId = {
             if (e) {
                 var r = KEY_PREFIX + `#${i}#${n})`;
                 const a = ConfigCommon_1.ConfigCommon.GetConfig(r);
-                if (a) return o?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if (a) return o?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), a
             }
-            if (t = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, n, ...logPair)) {
+            if (t = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, n, ...logPair)) {
                 const a = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["Grade", i], ["ActivityId", n])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["Grade", i], [
+                            "ActivityId", n
+                        ])) break;
                     var g = void 0;
-                    if ([t, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Grade", i], ["ActivityId", n]), !t) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    g = RegressSignReward_1.RegressSignReward.getRootAsRegressSignReward(new byte_buffer_1.ByteBuffer(new Uint8Array(g.buffer)));
+                    if ([t, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Grade", i], [
+                            "ActivityId", n
+                        ]), !t) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    g = RegressSignReward_1.RegressSignReward.getRootAsRegressSignReward(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(g.buffer)));
                     a.push(g)
                 }
-                return e && (r = KEY_PREFIX + `#${i}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(r, a, a.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                return e && (r = KEY_PREFIX + `#${i}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(r, a, a
+                        .length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(),
+                    getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

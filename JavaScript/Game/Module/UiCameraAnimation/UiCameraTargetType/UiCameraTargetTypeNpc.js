@@ -13,7 +13,9 @@ class UiCameraTargetTypeNpc extends UiCameraTargetTypeBase_1.UiCameraTargetTypeB
     GetTargetBodyKey() {
         var e = ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId,
             e = EntitySystem_1.EntitySystem.Get(e);
-        if (e?.Valid) switch (e.GetComponent(0).GetModelConfig().体型类型) {
+        if (e?.Valid) switch (e.GetComponent(0)
+            .GetModelConfig()
+            .体型类型) {
             case 0:
                 return;
             case 6:

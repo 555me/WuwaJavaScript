@@ -18,10 +18,12 @@ class CharacterAudioConfig {
         return GameUtils_1.GameUtils.ConvertToMap(this.hplostLength(), this.hplostKey, this.hplostValue, this)
     }
     hplostKey(t) {
-        return this.hplost(t)?.key()
+        return this.hplost(t)
+            ?.key()
     }
     hplostValue(t) {
-        return this.hplost(t)?.value()
+        return this.hplost(t)
+            ?.value()
     }
     get Chest() {
         return this.chest()
@@ -39,10 +41,12 @@ class CharacterAudioConfig {
         return GameUtils_1.GameUtils.ConvertToMap(this.rankupLength(), this.rankupKey, this.rankupValue, this)
     }
     rankupKey(t) {
-        return this.rankup(t)?.key()
+        return this.rankup(t)
+            ?.key()
     }
     rankupValue(t) {
-        return this.rankup(t)?.value()
+        return this.rankup(t)
+            ?.value()
     }
     get JoinTeam() {
         return this.jointeam()
@@ -60,7 +64,8 @@ class CharacterAudioConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsCharacterAudioConfig(t, i) {
-        return (i || new CharacterAudioConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CharacterAudioConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -69,14 +74,16 @@ class CharacterAudioConfig {
     name(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetHplostAt(t, i) {
         return this.hplost(t)
     }
     hplost(t, i) {
         var s = this.J7.__offset(this.z7, 8);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     hplostLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -85,17 +92,20 @@ class CharacterAudioConfig {
     chest(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     effort(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     effortlow(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     effortcd() {
         var t = this.J7.__offset(this.z7, 16);
@@ -106,7 +116,8 @@ class CharacterAudioConfig {
     }
     rankup(t, i) {
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     rankupLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -115,22 +126,26 @@ class CharacterAudioConfig {
     jointeam(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     firstget(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     mutanttransform(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     mutantsummon(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.CharacterAudioConfig = CharacterAudioConfig;

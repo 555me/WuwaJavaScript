@@ -11,10 +11,12 @@ class MeshAnimalModel {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsMeshAnimalModel(e, t) {
-        return (t || new MeshAnimalModel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new MeshAnimalModel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsMeshAnimalModel(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MeshAnimalModel).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MeshAnimalModel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class MeshAnimalModel {
         return e.endObject()
     }
     static createMeshAnimalModel(e, t, s) {
-        return MeshAnimalModel.startMeshAnimalModel(e), MeshAnimalModel.addType(e, t), MeshAnimalModel.addMesh(e, s), MeshAnimalModel.endMeshAnimalModel(e)
+        return MeshAnimalModel.startMeshAnimalModel(e), MeshAnimalModel.addType(e, t), MeshAnimalModel.addMesh(e,
+            s), MeshAnimalModel.endMeshAnimalModel(e)
     }
 }
 exports.MeshAnimalModel = MeshAnimalModel;

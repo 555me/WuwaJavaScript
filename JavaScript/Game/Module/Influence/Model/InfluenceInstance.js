@@ -30,7 +30,8 @@ class InfluenceInstance {
         }
     }
     GetReward() {
-        return ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(this.Id).ReputationReward
+        return ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(this.Id)
+            .ReputationReward
     }
 }
 exports.InfluenceInstance = InfluenceInstance;

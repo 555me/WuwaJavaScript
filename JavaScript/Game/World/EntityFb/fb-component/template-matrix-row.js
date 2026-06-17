@@ -12,14 +12,17 @@ class TemplateMatrixRow {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTemplateMatrixRow(t, e) {
-        return (e || new TemplateMatrixRow).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TemplateMatrixRow)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTemplateMatrixRow(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TemplateMatrixRow).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TemplateMatrixRow)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     items(t, e) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (e || new spawn_template_entity_config_js_1.SpawnTemplateEntityConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new spawn_template_entity_config_js_1.SpawnTemplateEntityConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     itemsLength() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -43,7 +46,8 @@ class TemplateMatrixRow {
         return t.endObject()
     }
     static createTemplateMatrixRow(t, e) {
-        return TemplateMatrixRow.startTemplateMatrixRow(t), TemplateMatrixRow.addItems(t, e), TemplateMatrixRow.endTemplateMatrixRow(t)
+        return TemplateMatrixRow.startTemplateMatrixRow(t), TemplateMatrixRow.addItems(t, e), TemplateMatrixRow
+            .endTemplateMatrixRow(t)
     }
 }
 exports.TemplateMatrixRow = TemplateMatrixRow;

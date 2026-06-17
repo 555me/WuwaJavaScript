@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionDelayRemoveConfig = exports.unionToUnionDelayRemoveConfig = exports.UnionDelayRemoveConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionDelayRemoveConfig = exports.unionToUnionDelayRemoveConfig = exports
+    .UnionDelayRemoveConfig = void 0;
 const delay_remove_after_skill_finish_js_1 = require("../fb-action/delay-remove-after-skill-finish.js");
 var UnionDelayRemoveConfig;
 
@@ -25,7 +26,9 @@ function unionListToUnionDelayRemoveConfig(e, n, o) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.DelayRemoveAfterSkillFinish = 1] = "DelayRemoveAfterSkillFinish"
-}(UnionDelayRemoveConfig = exports.UnionDelayRemoveConfig || (exports.UnionDelayRemoveConfig = {})), exports.unionToUnionDelayRemoveConfig = unionToUnionDelayRemoveConfig, exports.unionListToUnionDelayRemoveConfig = unionListToUnionDelayRemoveConfig;
+}(UnionDelayRemoveConfig = exports.UnionDelayRemoveConfig || (exports.UnionDelayRemoveConfig = {})), exports
+    .unionToUnionDelayRemoveConfig = unionToUnionDelayRemoveConfig, exports.unionListToUnionDelayRemoveConfig =
+    unionListToUnionDelayRemoveConfig;
 //# sourceMappingURL=union-delay-remove-config.js.map

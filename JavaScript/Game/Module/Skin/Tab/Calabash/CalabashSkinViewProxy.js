@@ -11,11 +11,14 @@ const UE = require("ue"),
     CalabashSkinDefine_1 = require("./CalabashSkinDefine");
 class CalabashSkinViewProxy extends SkinViewModelBase_1.ViewModelBase {
     constructor() {
-        super(), this.W9m = !1, this.Q9m = 0, this.K9m = CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID, this.X9m = CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID, this.G9m = void 0, this.NeedLoadModel = !1, this.CalabashGridItemCanExecuteChange = e => {
-            e = e.SkinId;
-            return this.GetSelectedSkinId() !== e
-        };
-        this.DataMap.set(0, []), this.DataMap.set(1, CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID), this.DataMap.set(2, CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID)
+        super(), this.W9m = !1, this.Q9m = 0, this.K9m = CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID, this
+            .X9m = CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID, this.G9m = void 0, this.NeedLoadModel = !1,
+            this.CalabashGridItemCanExecuteChange = e => {
+                e = e.SkinId;
+                return this.GetSelectedSkinId() !== e
+            };
+        this.DataMap.set(0, []), this.DataMap.set(1, CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID), this
+            .DataMap.set(2, CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID)
     }
     get NeedStopRotate() {
         return this.W9m
@@ -24,7 +27,9 @@ class CalabashSkinViewProxy extends SkinViewModelBase_1.ViewModelBase {
         return this.Q9m
     }
     Init(e) {
-        this.X9m = e.CalabashSkinId ?? CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID, this.Q9m = ConfigManager_1.ConfigManager.SkinConfig.GetCalabashSkinFailRequestCd(), this.W9m = ConfigManager_1.ConfigManager.SkinConfig.GetCalabashSkinNeedStopRotate(), this.InitSkinDataList(), this.InitGridSelected()
+        this.X9m = e.CalabashSkinId ?? CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID, this.Q9m = ConfigManager_1
+            .ConfigManager.SkinConfig.GetCalabashSkinFailRequestCd(), this.W9m = ConfigManager_1.ConfigManager
+            .SkinConfig.GetCalabashSkinNeedStopRotate(), this.InitSkinDataList(), this.InitGridSelected()
     }
     GetSkinDataList() {
         return this.GetData(0)
@@ -61,12 +66,16 @@ class CalabashSkinViewProxy extends SkinViewModelBase_1.ViewModelBase {
         return new CalabashSkinData_1.CalabashSkinData(e)
     }
     GetDataIndexBySkinId(a) {
-        var e = this.GetSkinDataList().findIndex(e => e.SkinId === a);
+        var e = this.GetSkinDataList()
+            .findIndex(e => e.SkinId === a);
         return e < 0 ? 0 : e
     }
     GetCalabashSkinTabCameraInputData() {
-        var e = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(CalabashSkinDefine_1.CALABASH_CONFIG_TAG),
-            a = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(CalabashSkinDefine_1.DEFAULT_CALABASH_SKIN_CASE), 1).D_K2_GetActorLocation();
+        var e = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(CalabashSkinDefine_1
+                .CALABASH_CONFIG_TAG),
+            a = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(
+                CalabashSkinDefine_1.DEFAULT_CALABASH_SKIN_CASE), 1)
+            .D_K2_GetActorLocation();
         return {
             DragComponent: this.GetDragItem(),
             CameraSettingConfig: e,
@@ -74,7 +83,8 @@ class CalabashSkinViewProxy extends SkinViewModelBase_1.ViewModelBase {
         }
     }
     InitGridSelected() {
-        this.X9m !== CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID ? this.SetSelectedSkinId(this.X9m) : this.SetSelectedSkinId(ModelManager_1.ModelManager.CalabashSkinModel.GetCurrentEquipSkinId());
+        this.X9m !== CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID ? this.SetSelectedSkinId(this.X9m) : this
+            .SetSelectedSkinId(ModelManager_1.ModelManager.CalabashSkinModel.GetCurrentEquipSkinId());
         var e = ModelManager_1.ModelManager.CalabashSkinModel.GetCurrentEquipSkinId();
         this.K9m = e, this.SetEquipSkinId(e)
     }
@@ -95,7 +105,8 @@ class CalabashSkinViewProxy extends SkinViewModelBase_1.ViewModelBase {
         }
         i.sort((e, a) => {
             var i;
-            return e.IsEmptyData !== a.IsEmptyData ? e.IsEmptyData ? -1 : 1 : (i = e.GetIsLock()) !== a.GetIsLock() ? i ? 1 : -1 : a.SortIndex - e.SortIndex
+            return e.IsEmptyData !== a.IsEmptyData ? e.IsEmptyData ? -1 : 1 : (i = e.GetIsLock()) !== a
+                .GetIsLock() ? i ? 1 : -1 : a.SortIndex - e.SortIndex
         })
     }
 }

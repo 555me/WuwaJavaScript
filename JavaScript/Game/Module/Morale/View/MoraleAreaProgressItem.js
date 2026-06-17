@@ -17,10 +17,12 @@ class MoraleAreaProgressItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.ItemData = r, this.SetUiProgressByScore(r.StartScore)
     }
     pje(r) {
-        return r >= this.ItemData.TargetScore ? 1 : (r - this.ItemData.LastTargetScore) / (this.ItemData.TargetScore - this.ItemData.LastTargetScore)
+        return r >= this.ItemData.TargetScore ? 1 : (r - this.ItemData.LastTargetScore) / (this.ItemData
+            .TargetScore - this.ItemData.LastTargetScore)
     }
     aiu(r) {
-        this.GetSprite(0)?.SetFillAmount(r)
+        this.GetSprite(0)
+            ?.SetFillAmount(r)
     }
     SetUiProgressByScore(r) {
         this.aiu(this.pje(r))

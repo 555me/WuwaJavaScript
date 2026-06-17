@@ -11,10 +11,13 @@ class TeleportTransitionWithFadeInScreen {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsTeleportTransitionWithFadeInScreen(e, t) {
-        return (t || new TeleportTransitionWithFadeInScreen).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new TeleportTransitionWithFadeInScreen)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsTeleportTransitionWithFadeInScreen(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TeleportTransitionWithFadeInScreen).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new TeleportTransitionWithFadeInScreen)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class TeleportTransitionWithFadeInScreen {
         return e.endObject()
     }
     static createTeleportTransitionWithFadeInScreen(e, t, r) {
-        return TeleportTransitionWithFadeInScreen.startTeleportTransitionWithFadeInScreen(e), TeleportTransitionWithFadeInScreen.addType(e, t), TeleportTransitionWithFadeInScreen.addScreenType(e, r), TeleportTransitionWithFadeInScreen.endTeleportTransitionWithFadeInScreen(e)
+        return TeleportTransitionWithFadeInScreen.startTeleportTransitionWithFadeInScreen(e),
+            TeleportTransitionWithFadeInScreen.addType(e, t), TeleportTransitionWithFadeInScreen.addScreenType(e,
+            r), TeleportTransitionWithFadeInScreen.endTeleportTransitionWithFadeInScreen(e)
     }
 }
 exports.TeleportTransitionWithFadeInScreen = TeleportTransitionWithFadeInScreen;

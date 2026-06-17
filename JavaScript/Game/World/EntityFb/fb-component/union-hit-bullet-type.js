@@ -45,7 +45,12 @@ function unionListToUnionHitBulletType(t, e, l) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.HitBulletTypeAllCharacterAttack = 1] = "HitBulletTypeAllCharacterAttack", t[t.HitBulletTypeCrystalAttack = 2] = "HitBulletTypeCrystalAttack", t[t.HitBulletTypeFixedBulletId = 3] = "HitBulletTypeFixedBulletId", t[t.HitBulletTypeOnlyDropAttack = 4] = "HitBulletTypeOnlyDropAttack", t[t.HitBulletTypePlayerAttack = 5] = "HitBulletTypePlayerAttack"
-}(UnionHitBulletType = exports.UnionHitBulletType || (exports.UnionHitBulletType = {})), exports.unionToUnionHitBulletType = unionToUnionHitBulletType, exports.unionListToUnionHitBulletType = unionListToUnionHitBulletType;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.HitBulletTypeAllCharacterAttack = 1] = "HitBulletTypeAllCharacterAttack", t[t
+            .HitBulletTypeCrystalAttack = 2] = "HitBulletTypeCrystalAttack", t[t.HitBulletTypeFixedBulletId = 3] =
+        "HitBulletTypeFixedBulletId", t[t.HitBulletTypeOnlyDropAttack = 4] = "HitBulletTypeOnlyDropAttack", t[t
+            .HitBulletTypePlayerAttack = 5] = "HitBulletTypePlayerAttack"
+}(UnionHitBulletType = exports.UnionHitBulletType || (exports.UnionHitBulletType = {})), exports
+    .unionToUnionHitBulletType = unionToUnionHitBulletType, exports.unionListToUnionHitBulletType =
+    unionListToUnionHitBulletType;
 //# sourceMappingURL=union-hit-bullet-type.js.map

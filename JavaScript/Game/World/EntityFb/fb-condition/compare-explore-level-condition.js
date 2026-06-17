@@ -11,10 +11,12 @@ class CompareExploreLevelCondition {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCompareExploreLevelCondition(e, t) {
-        return (t || new CompareExploreLevelCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CompareExploreLevelCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCompareExploreLevelCondition(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareExploreLevelCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareExploreLevelCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CompareExploreLevelCondition {
         return e.endObject()
     }
     static createCompareExploreLevelCondition(e, t, o, i) {
-        return CompareExploreLevelCondition.startCompareExploreLevelCondition(e), CompareExploreLevelCondition.addType(e, t), CompareExploreLevelCondition.addCompare(e, o), CompareExploreLevelCondition.addLevel(e, i), CompareExploreLevelCondition.endCompareExploreLevelCondition(e)
+        return CompareExploreLevelCondition.startCompareExploreLevelCondition(e), CompareExploreLevelCondition
+            .addType(e, t), CompareExploreLevelCondition.addCompare(e, o), CompareExploreLevelCondition.addLevel(e,
+                i), CompareExploreLevelCondition.endCompareExploreLevelCondition(e)
     }
 }
 exports.CompareExploreLevelCondition = CompareExploreLevelCondition;

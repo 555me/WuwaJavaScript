@@ -21,9 +21,11 @@ class SkillButtonCustomHandleFactory {
     }
     static GetSkillButtonCustomHandleByType(t) {
         var o = SkillButtonCustomHandleFactory.Map.get(t);
-        if (o) return (o = new o).HandleType = t, o
+        if (o) return (o = new o)
+            .HandleType = t, o
     }
-}(exports.SkillButtonCustomHandleFactory = SkillButtonCustomHandleFactory).Map = new Map([
+}(exports.SkillButtonCustomHandleFactory = SkillButtonCustomHandleFactory)
+.Map = new Map([
     [1, SkillButtonCustomHandle_1.SkillButtonCustomHandleKeLaiTaUltimate],
     [2, SkillButtonCustomHandle_1.SkillButtonCustomHandleHackFollowAttach],
     [3, SkillButtonCustomHandle_1.SkillButtonCustomHandleZanNiUltimate],

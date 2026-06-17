@@ -15,7 +15,8 @@ class InventoryGiftData extends UiPopViewData_1.UiPopViewData {
 exports.InventoryGiftData = InventoryGiftData;
 class GiftItemData {
     constructor(t, i, s) {
-        this.ItemId = void 0, this.ItemCount = void 0, this.IncId = void 0, this.PhantomItemData = void 0, this.ItemId = t, this.ItemCount = i, this.IncId = s
+        this.ItemId = void 0, this.ItemCount = void 0, this.IncId = void 0, this.PhantomItemData = void 0, this
+            .ItemId = t, this.ItemCount = i, this.IncId = s
     }
     SetPhantomItemData(t) {
         this.PhantomItemData = t

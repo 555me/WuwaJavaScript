@@ -23,7 +23,9 @@ class FurnitureGetWayView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        e && (this.GetWayItem = new FurnitureGetWayItem_1.FurnitureGetWayItem, await this.GetWayItem.CreateThenShowByResourceIdAsync("UiItem_PopupFurnitureInfo", this.GetItem(2)), this.GetWayItem.Refresh(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "DIY_OccupiedWindow_Title"))
+        e && (this.GetWayItem = new FurnitureGetWayItem_1.FurnitureGetWayItem, await this.GetWayItem
+            .CreateThenShowByResourceIdAsync("UiItem_PopupFurnitureInfo", this.GetItem(2)), this.GetWayItem
+            .Refresh(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "DIY_OccupiedWindow_Title"))
     }
 }
 exports.FurnitureGetWayView = FurnitureGetWayView;

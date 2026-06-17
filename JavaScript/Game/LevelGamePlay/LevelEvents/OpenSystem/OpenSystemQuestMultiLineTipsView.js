@@ -10,7 +10,9 @@ class OpenSystemQuestMultiLineTipsView extends OpenSystemBase_1.OpenSystemBase {
     }
     async ExecuteOpenView(e, t) {
         var s;
-        return !!e.BoardId && (s = e.QuestBranchConfig?.EnableAnimation ?? !1, t = 9 === t?.Type, ControllerHolder_1.ControllerHolder.QuestMultiLineController.OpenQuestMultiLineTipsViewAsync(e.BoardId, t, s))
+        return !!e.BoardId && (s = e.QuestBranchConfig?.EnableAnimation ?? !1, t = 9 === t?.Type,
+            ControllerHolder_1.ControllerHolder.QuestMultiLineController.OpenQuestMultiLineTipsViewAsync(e
+                .BoardId, t, s))
     }
 }
 exports.OpenSystemQuestMultiLineTipsView = OpenSystemQuestMultiLineTipsView;

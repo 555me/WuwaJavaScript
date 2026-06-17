@@ -42,14 +42,19 @@ class TopBuffBuLing extends TopBuffContainer_1.TopBuffContainer {
             }
             let i = 0;
             for (const n of f) 0 < n && i++;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "卜灵能量条图标变化", ["", f]), 4 === this.PTm && 4 === i && (t = this.x5e.shift(), this.x5e.push(t), t.GetRootItem().SetHierarchyIndex(this.x5e[2].GetRootItem().GetHierarchyIndex()));
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "卜灵能量条图标变化", ["", f]), 4 === this.PTm &&
+                4 === i && (t = this.x5e.shift(), this.x5e.push(t), t.GetRootItem()
+                    .SetHierarchyIndex(this.x5e[2].GetRootItem()
+                        .GetHierarchyIndex()));
             let s = -1;
             this.PTm - i == 2 && (s = i), this.PTm = i;
             for (let s = 0; s < i; s++) {
                 let t = 0;
                 0 === i ? t = 0 : 1 === i ? t = 2 : i - s <= 2 && (t = 1), this.x5e[s].Refresh(f[s], t, 0, !e)
             }
-            for (let t = i; t < r; t++) - 1 !== s ? t === s ? this.x5e[t].Refresh(0, 0, 1, !e) : t === s + 1 ? this.x5e[t].Refresh(0, 0, 2, !e) : this.x5e[t].Refresh(0, 0, 0, !e) : this.x5e[t].Refresh(0, 0, 0, !e)
+            for (let t = i; t < r; t++) - 1 !== s ? t === s ? this.x5e[t].Refresh(0, 0, 1, !e) : t === s + 1 ?
+                this.x5e[t].Refresh(0, 0, 2, !e) : this.x5e[t].Refresh(0, 0, 0, !e) : this.x5e[t].Refresh(0, 0,
+                    0, !e)
         } else
             for (const s of this.x5e) s.Refresh(0, 0, 0, !e)
     }

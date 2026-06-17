@@ -22,7 +22,8 @@ class TrapDefenseSpecialCell {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsTrapDefenseSpecialCell(t, e) {
-        return (e || new TrapDefenseSpecialCell).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TrapDefenseSpecialCell)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

@@ -12,10 +12,12 @@ class PullingFoundation {
         return this.bb_pos = i, this.bb = n, this
     }
     static getRootAsPullingFoundation(i, n) {
-        return (n || new PullingFoundation).__init(i.readInt32(i.position()) + i.position(), i)
+        return (n || new PullingFoundation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsPullingFoundation(i, n) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new PullingFoundation).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new PullingFoundation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     disabled() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class PullingFoundation {
         return i.endObject()
     }
     static createPullingFoundation(i, n, t, o) {
-        return PullingFoundation.startPullingFoundation(i), PullingFoundation.addDisabled(i, n), PullingFoundation.addConfigType(i, t), PullingFoundation.addConfig(i, o), PullingFoundation.endPullingFoundation(i)
+        return PullingFoundation.startPullingFoundation(i), PullingFoundation.addDisabled(i, n), PullingFoundation
+            .addConfigType(i, t), PullingFoundation.addConfig(i, o), PullingFoundation.endPullingFoundation(i)
     }
 }
 exports.PullingFoundation = PullingFoundation;

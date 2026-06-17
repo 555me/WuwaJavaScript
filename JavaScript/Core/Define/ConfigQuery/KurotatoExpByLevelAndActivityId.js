@@ -25,7 +25,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configKurotatoExpByLevelAndAct
     CONFIG_LIST_STAT_PREFIX = "configKurotatoExpByLevelAndActivityId.GetConfigList(";
 exports.configKurotatoExpByLevelAndActivityId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, t, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -35,13 +36,21 @@ exports.configKurotatoExpByLevelAndActivityId = {
             if (n) {
                 var C = KEY_PREFIX + `#${o}#${t})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(C);
-                if (g) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if (g) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), g
             }
-            if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, t, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["RoleLevel", o], ["ActivityId", t])) {
+            if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, t, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["RoleLevel", o], ["ActivityId", t])) {
                 C = void 0;
-                if ([e, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["RoleLevel", o], ["ActivityId", t]), e) {
-                    const g = KurotatoExp_1.KurotatoExp.getRootAsKurotatoExp(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
-                    return n && (e = KEY_PREFIX + `#${o}#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if ([e, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["RoleLevel", o], [
+                        "ActivityId", t
+                    ]), e) {
+                    const g = KurotatoExp_1.KurotatoExp.getRootAsKurotatoExp(new byte_buffer_1.ByteBuffer(
+                        new Uint8Array(C.buffer)));
+                    return n && (e = KEY_PREFIX + `#${o}#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, g)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
@@ -56,18 +65,28 @@ exports.configKurotatoExpByLevelAndActivityId = {
             if (n) {
                 var C = KEY_PREFIX + `#${o}#${t})`;
                 const a = ConfigCommon_1.ConfigCommon.GetConfig(C);
-                if (a) return i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if (a) return i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), a
             }
-            if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, t, ...logPair)) {
+            if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, t, ...logPair)) {
                 const a = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["RoleLevel", o], ["ActivityId", t])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["RoleLevel", o], [
+                            "ActivityId", t
+                        ])) break;
                     var g = void 0;
-                    if ([e, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["RoleLevel", o], ["ActivityId", t]), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    g = KurotatoExp_1.KurotatoExp.getRootAsKurotatoExp(new byte_buffer_1.ByteBuffer(new Uint8Array(g.buffer)));
+                    if ([e, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["RoleLevel", o],
+                            ["ActivityId", t]), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...
+                            logPair), i?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon
+                        .AllConfigStatementStat.Stop();
+                    g = KurotatoExp_1.KurotatoExp.getRootAsKurotatoExp(new byte_buffer_1.ByteBuffer(
+                        new Uint8Array(g.buffer)));
                     a.push(g)
                 }
-                return n && (C = KEY_PREFIX + `#${o}#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(C, a, a.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                return n && (C = KEY_PREFIX + `#${o}#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(C, a, a
+                        .length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(),
+                    getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

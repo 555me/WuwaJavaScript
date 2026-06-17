@@ -9,14 +9,23 @@ const ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder")
     DockyardInteractItemBlockData_1 = require("./DockyardInteractItemBlockData");
 class DockyardInteractPanelModel {
     constructor() {
-        this.ConfigId = 0, this.Panel = void 0, this.IsOutOfRange = !0, this.IsAllMatch = !1, this.IsOverlapAnother = !1, this.y$l = [], this.PosDataList = [], this.v$l = new Map, this.LastCanTickState = !1, this.ViewModel = void 0, this.BackpackPanelModel = void 0, this.ShowItemMap = new Map, this.MatchPos = {
-            RowIndex: -1,
-            ColIndex: -1
-        }, this.DragClick = (t, i) => {
-            this.mRo(t.IncId) && (this.LastCanTickState = !0, this.Panel.InitAppropriatePos(t), this.ShowItemMap.delete(t.IncId), this.Panel.DisableInteractItemBlock(t, i), i = ModelManager_1.ModelManager.FishingModel.GetDataByInteract(this.ConfigId, t.IncId), this.BackpackPanelModel.WareHouseItemDragBegin(i))
-        }, this.DragBegin = (t, i) => {
-            this.mRo(t.IncId) && (this.LastCanTickState = !0, this.Panel.InitAppropriatePos(t), this.ShowItemMap.delete(t.IncId), this.ViewModel?.HandleDragBegin(), this.Panel.DisableInteractItemBlock(t, i), i = ModelManager_1.ModelManager.FishingModel.GetDataByInteract(this.ConfigId, t.IncId), this.BackpackPanelModel.WareHouseItemDragBegin(i))
-        }
+        this.ConfigId = 0, this.Panel = void 0, this.IsOutOfRange = !0, this.IsAllMatch = !1, this
+            .IsOverlapAnother = !1, this.y$l = [], this.PosDataList = [], this.v$l = new Map, this
+            .LastCanTickState = !1, this.ViewModel = void 0, this.BackpackPanelModel = void 0, this.ShowItemMap =
+            new Map, this.MatchPos = {
+                RowIndex: -1,
+                ColIndex: -1
+            }, this.DragClick = (t, i) => {
+                this.mRo(t.IncId) && (this.LastCanTickState = !0, this.Panel.InitAppropriatePos(t), this.ShowItemMap
+                    .delete(t.IncId), this.Panel.DisableInteractItemBlock(t, i), i = ModelManager_1.ModelManager
+                    .FishingModel.GetDataByInteract(this.ConfigId, t.IncId), this.BackpackPanelModel
+                    .WareHouseItemDragBegin(i))
+            }, this.DragBegin = (t, i) => {
+                this.mRo(t.IncId) && (this.LastCanTickState = !0, this.Panel.InitAppropriatePos(t), this.ShowItemMap
+                    .delete(t.IncId), this.ViewModel?.HandleDragBegin(), this.Panel.DisableInteractItemBlock(t,
+                        i), i = ModelManager_1.ModelManager.FishingModel.GetDataByInteract(this.ConfigId, t
+                        .IncId), this.BackpackPanelModel.WareHouseItemDragBegin(i))
+            }
     }
     get InSelectItemBlock() {
         return this.BackpackPanelModel.Panel.InSelectItemBlock
@@ -62,7 +71,12 @@ class DockyardInteractPanelModel {
         return this.y$l[t][i]
     }
     Tick(t) {
-        this.BackpackPanelModel.IsOutOfRange ? this.InSelectItemBlock?.IsItemBlockInPanel(this.Panel.AttachItem) ? (this.Panel.RefreshAllBackpackGridState(this.LastCanTickState === this.BackpackPanelModel.IsOutOfRange), this.LastCanTickState = this.BackpackPanelModel.IsOutOfRange) : (this.LastCanTickState && this.Panel.ResetLastBackpackGridShowType(), this.IsOutOfRange = !0, this.LastCanTickState = !1) : (this.LastCanTickState && this.Panel.ResetLastBackpackGridShowType(), this.LastCanTickState = !1)
+        this.BackpackPanelModel.IsOutOfRange ? this.InSelectItemBlock?.IsItemBlockInPanel(this.Panel.AttachItem) ? (
+            this.Panel.RefreshAllBackpackGridState(this.LastCanTickState === this.BackpackPanelModel
+                .IsOutOfRange), this.LastCanTickState = this.BackpackPanelModel.IsOutOfRange) : (this
+            .LastCanTickState && this.Panel.ResetLastBackpackGridShowType(), this.IsOutOfRange = !0, this
+            .LastCanTickState = !1) : (this.LastCanTickState && this.Panel.ResetLastBackpackGridShowType(), this
+            .LastCanTickState = !1)
     }
     CanConfirm() {
         return this.IsAllMatch
@@ -75,14 +89,16 @@ class DockyardInteractPanelModel {
             i = t.Data,
             e = this.Br_(i.ItemId, t.Rotate),
             t = this.iXl(i, this.MatchPos.RowIndex, this.MatchPos.ColIndex, t.Rotate);
-        this.ShowItemMap.set(i.IncId, t), this.Panel.EnableInteractItemBlock(i), e && (this.BackpackPanelModel.Panel.ReplaceSelectItemBlock(e.Data), this.ShowItemMap.delete(e.Data.IncId))
+        this.ShowItemMap.set(i.IncId, t), this.Panel.EnableInteractItemBlock(i), e && (this.BackpackPanelModel.Panel
+            .ReplaceSelectItemBlock(e.Data), this.ShowItemMap.delete(e.Data.IncId))
     }
     ShowScrollingTips() {
         ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Fishing_MatchFail")
     }
     Br_(t, i) {
         for (const e of this.ShowItemMap.values())
-            if (e.Data.ItemId === t && e.Pos.ColIndex === this.MatchPos.ColIndex && e.Pos.RowIndex === this.MatchPos.RowIndex && i === e.Rotate) return e
+            if (e.Data.ItemId === t && e.Pos.ColIndex === this.MatchPos.ColIndex && e.Pos.RowIndex === this.MatchPos
+                .RowIndex && i === e.Rotate) return e
     }
     mRo(t) {
         return this.BackpackPanelModel.IsWareHouseItemCanClick(t) ?? !0

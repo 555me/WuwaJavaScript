@@ -15,7 +15,9 @@ class RacingBetsDangoTerrainItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, r, t) {
         e = ConfigManager_1.ConfigManager.RacingBetsConfig.GetOrganConfig(e);
-        e && (this.GetText(1).ShowTextNew(e.Name), this.GetText(2).ShowTextNew(e.Description), this.SetTextureShowUntilLoaded(e.IconPath, this.GetTexture(0)))
+        e && (this.GetText(1)
+            .ShowTextNew(e.Name), this.GetText(2)
+            .ShowTextNew(e.Description), this.SetTextureShowUntilLoaded(e.IconPath, this.GetTexture(0)))
     }
 }
 exports.RacingBetsDangoTerrainItem = RacingBetsDangoTerrainItem;

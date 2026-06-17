@@ -12,10 +12,12 @@ class OpenSimpleGameplay {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsOpenSimpleGameplay(e, i) {
-        return (i || new OpenSimpleGameplay).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new OpenSimpleGameplay)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsOpenSimpleGameplay(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OpenSimpleGameplay).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OpenSimpleGameplay)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     gameplayConfigType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class OpenSimpleGameplay {
         return e.endObject()
     }
     static createOpenSimpleGameplay(e, i, t, a) {
-        return OpenSimpleGameplay.startOpenSimpleGameplay(e), OpenSimpleGameplay.addGameplayConfigType(e, i), OpenSimpleGameplay.addGameplayConfig(e, t), OpenSimpleGameplay.addFinishSendSelfEvent(e, a), OpenSimpleGameplay.endOpenSimpleGameplay(e)
+        return OpenSimpleGameplay.startOpenSimpleGameplay(e), OpenSimpleGameplay.addGameplayConfigType(e, i),
+            OpenSimpleGameplay.addGameplayConfig(e, t), OpenSimpleGameplay.addFinishSendSelfEvent(e, a),
+            OpenSimpleGameplay.endOpenSimpleGameplay(e)
     }
 }
 exports.OpenSimpleGameplay = OpenSimpleGameplay;

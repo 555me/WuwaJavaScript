@@ -12,10 +12,12 @@ class BvbSendSystemEvent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBvbSendSystemEvent(t, e) {
-        return (e || new BvbSendSystemEvent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BvbSendSystemEvent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbSendSystemEvent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbSendSystemEvent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbSendSystemEvent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     eventDataType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class BvbSendSystemEvent {
         return t.endObject()
     }
     static createBvbSendSystemEvent(t, e, n) {
-        return BvbSendSystemEvent.startBvbSendSystemEvent(t), BvbSendSystemEvent.addEventDataType(t, e), BvbSendSystemEvent.addEventData(t, n), BvbSendSystemEvent.endBvbSendSystemEvent(t)
+        return BvbSendSystemEvent.startBvbSendSystemEvent(t), BvbSendSystemEvent.addEventDataType(t, e),
+            BvbSendSystemEvent.addEventData(t, n), BvbSendSystemEvent.endBvbSendSystemEvent(t)
     }
 }
 exports.BvbSendSystemEvent = BvbSendSystemEvent;

@@ -19,11 +19,13 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     ];
 let handleId = 0;
 const initStat = Stats_1.Stat.CreateNoFlameGraph("configBossRushActivityByActivityIdAndInstanceId.Init"),
-    getConfigListStat = Stats_1.Stat.CreateNoFlameGraph("configBossRushActivityByActivityIdAndInstanceId.GetConfigList"),
+    getConfigListStat = Stats_1.Stat.CreateNoFlameGraph(
+    "configBossRushActivityByActivityIdAndInstanceId.GetConfigList"),
     CONFIG_LIST_STAT_PREFIX = "configBossRushActivityByActivityIdAndInstanceId.GetConfigList(";
 exports.configBossRushActivityByActivityIdAndInstanceId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (t, i, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +35,28 @@ exports.configBossRushActivityByActivityIdAndInstanceId = {
             if (o) {
                 var e = KEY_PREFIX + `#${t}#${i})`;
                 const a = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (a) return n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                if (a) return n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), a
             }
-            if (s = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, i, ...logPair)) {
+            if (s = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, i, ...logPair)) {
                 const a = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["ActivityId", t], ["InstId", i])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["ActivityId", t], [
+                            "InstId", i
+                        ])) break;
                     var C = void 0;
-                    if ([s, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", t], ["InstId", i]), !s) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    C = BossRushActivity_1.BossRushActivity.getRootAsBossRushActivity(new byte_buffer_1.ByteBuffer(new Uint8Array(C.buffer)));
+                    if ([s, C] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId",
+                            t], ["InstId", i]), !s) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...
+                            logPair), n?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon
+                        .AllConfigStatementStat.Stop();
+                    C = BossRushActivity_1.BossRushActivity.getRootAsBossRushActivity(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(C.buffer)));
                     a.push(C)
                 }
-                return o && (e = KEY_PREFIX + `#${t}#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, a, a.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                return o && (e = KEY_PREFIX + `#${t}#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, a, a
+                        .length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(),
+                    getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

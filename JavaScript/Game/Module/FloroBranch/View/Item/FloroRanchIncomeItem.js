@@ -31,14 +31,19 @@ class FloroRanchIncomeItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.yR = t.EntityData, this.Og(t.Rank)
     }
     Og(t) {
-        this.GetText(0).SetText(t.toString());
+        this.GetText(0)
+            .SetText(t.toString());
         var t = this.yR.CheckGetComponent(0),
             s = t.EntityType,
             i = ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(t.Income),
             e = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(1),
-            e = (this.SetTextureByPath(e.GetSmallIcon(), this.GetTexture(6)), this.GetText(7).SetText(i), this.GetItem(3).SetUIActive(!t.IsValid), t.Point),
+            e = (this.SetTextureByPath(e.GetSmallIcon(), this.GetTexture(6)), this.GetText(7)
+                .SetText(i), this.GetItem(3)
+                .SetUIActive(!t.IsValid), t.Point),
             i = -1 !== e;
-        switch (this.GetItem(5).SetUIActive(i), this.GetItem(8).SetUIActive(!i), s) {
+        switch (this.GetItem(5)
+            .SetUIActive(i), this.GetItem(8)
+            .SetUIActive(!i), s) {
             case 1:
                 this.cHt();
                 break;
@@ -50,28 +55,38 @@ class FloroRanchIncomeItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
     }
     cHt() {
-        var t = this.yR.CheckGetComponent(1).CardData,
+        var t = this.yR.CheckGetComponent(1)
+            .CardData,
             s = t.GetCardQualityData(),
-            s = (this.SetSpriteByPath(s.GetRaritySmallBg(), this.GetSprite(1), !0), this.GetSprite(1).SetUIActive(!0), t.GetIcon()),
+            s = (this.SetSpriteByPath(s.GetRaritySmallBg(), this.GetSprite(1), !0), this.GetSprite(1)
+                .SetUIActive(!0), t.GetIcon()),
             s = (this.SetTextureByPath(s, this.GetTexture(2)), t.GetName());
-        this.GetText(4).ShowTextNew(s)
+        this.GetText(4)
+            .ShowTextNew(s)
     }
     vbu() {
-        var t = this.yR.CheckGetComponent(2).TerrainData;
-        this.GetSprite(1).SetUIActive(!1), this.SetTextureByPath(t.Icon, this.GetTexture(2)), this.GetText(4).SetText(t.Name)
+        var t = this.yR.CheckGetComponent(2)
+            .TerrainData;
+        this.GetSprite(1)
+            .SetUIActive(!1), this.SetTextureByPath(t.Icon, this.GetTexture(2)), this.GetText(4)
+            .SetText(t.Name)
     }
     ybu() {
-        var t = this.yR.CheckGetComponent(3).ToyData,
+        var t = this.yR.CheckGetComponent(3)
+            .ToyData,
             s = t.GetToyQualityData(),
-            s = (this.SetSpriteByPath(s.GetRaritySmallBg(), this.GetSprite(1), !0), this.GetSprite(1).SetUIActive(!0), t.GetIcon()),
+            s = (this.SetSpriteByPath(s.GetRaritySmallBg(), this.GetSprite(1), !0), this.GetSprite(1)
+                .SetUIActive(!0), t.GetIcon()),
             s = (this.SetTextureByPath(s, this.GetTexture(2)), t.GetName());
-        this.GetText(4).ShowTextNew(s)
+        this.GetText(4)
+            .ShowTextNew(s)
     }
     BindClickCallBack(t) {
         this.Gvr = t
     }
     SetSelectState(t) {
-        this.GetExtendToggle(9)?.SetToggleState(t ? 1 : 0)
+        this.GetExtendToggle(9)
+            ?.SetToggleState(t ? 1 : 0)
     }
 }
 exports.FloroRanchIncomeItem = FloroRanchIncomeItem;

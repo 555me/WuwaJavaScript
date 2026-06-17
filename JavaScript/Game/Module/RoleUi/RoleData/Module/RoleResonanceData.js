@@ -8,7 +8,8 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     RoleModuleDataBase_1 = require("./RoleModuleDataBase");
 class RoleResonanceData extends RoleModuleDataBase_1.RoleModuleDataBase {
     constructor() {
-        super(...arguments), this.ResonantChainGroupIndex = 0, this.ResonanceInfoMap = new Map, this.ResonanceLockSet = new Set
+        super(...arguments), this.ResonantChainGroupIndex = 0, this.ResonanceInfoMap = new Map, this
+            .ResonanceLockSet = new Set
     }
     SetResonance(e) {
         this.ResonanceInfoMap.set(e.ResonId, e)
@@ -55,14 +56,17 @@ class RoleResonanceData extends RoleModuleDataBase_1.RoleModuleDataBase {
         return e
     }
     IsResonanceFullyUnLock() {
-        var e = this.GetRoleConfig().ResonanceId;
+        var e = this.GetRoleConfig()
+            .ResonanceId;
         for (const n of ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceList(e))
-            if (!this.GetResonance(n.Id)?.IsOpen) return !1;
+            if (!this.GetResonance(n.Id)
+                ?.IsOpen) return !1;
         return !0
     }
     CopyFrom(e) {
         this.ResonantChainGroupIndex = e.ResonantChainGroupIndex, this.ResonanceInfoMap.clear();
-        for (var [n, t] of e.ResonanceInfoMap) this.ResonanceInfoMap.set(n, new ResonanceDataInfo_1.ResonanceDataInfo(t.ResonId, t.IsOpen, t.Increase));
+        for (var [n, t] of e.ResonanceInfoMap) this.ResonanceInfoMap.set(n, new ResonanceDataInfo_1
+            .ResonanceDataInfo(t.ResonId, t.IsOpen, t.Increase));
         this.ResonanceLockSet.clear();
         for (const o of e.ResonanceLockSet) this.ResonanceLockSet.add(o)
     }

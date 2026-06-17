@@ -18,11 +18,15 @@ class RandomSystem {
     }
     static GetNextRandomSeed(e, t) {
         var a = RandomSystem.uea(e);
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "GetNextRandomSeed", ["seed", e], ["newSeed", a], ["reason", t]), a
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "GetNextRandomSeed", ["seed", e], ["newSeed",
+            a
+        ], ["reason", t]), a
     }
     static IterateRandomSeed(e, t) {
         var a = RandomSystem.uea(e);
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "IterateRandomSeed", ["seed", e], ["newSeed", a], ["reason", t]), a
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "IterateRandomSeed", ["seed", e], ["newSeed",
+            a
+        ], ["reason", t]), a
     }
 }
 RandomSystem.RAND_MAX = 2147483647, RandomSystem.RAND_PERCENT = 1e4, exports.default = RandomSystem;

@@ -12,10 +12,12 @@ class GroupAiComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsGroupAiComponent(t, i) {
-        return (i || new GroupAiComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GroupAiComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGroupAiComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GroupAiComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GroupAiComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,9 @@ class GroupAiComponent {
     }
     entitiesArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     optionType() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -68,7 +72,9 @@ class GroupAiComponent {
         return t.endObject()
     }
     static createGroupAiComponent(t, i, o, n, s) {
-        return GroupAiComponent.startGroupAiComponent(t), GroupAiComponent.addDisabled(t, i), GroupAiComponent.addEntities(t, o), GroupAiComponent.addOptionType(t, n), GroupAiComponent.addOption(t, s), GroupAiComponent.endGroupAiComponent(t)
+        return GroupAiComponent.startGroupAiComponent(t), GroupAiComponent.addDisabled(t, i), GroupAiComponent
+            .addEntities(t, o), GroupAiComponent.addOptionType(t, n), GroupAiComponent.addOption(t, s),
+            GroupAiComponent.endGroupAiComponent(t)
     }
 }
 exports.GroupAiComponent = GroupAiComponent;

@@ -11,12 +11,13 @@ const UE = require("ue"),
     ShipTowerMediumItem_1 = require("./ShipTowerMediumItem");
 class ShipTowerTeamRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.fGt = void 0, this.PD_ = void 0, this.xD_ = void 0, this.ClickCallBack = void 0, this.i7_ = void 0, this.UD_ = () => {
-            this.ClickCallBack?.(this.fGt)
-        }, this.DD_ = () => {
-            var e = new ShipTowerMediumItem_1.ShipTowerMediumItem;
-            return e.RefreshCallBack = e.RefreshRecommend.bind(e), e.GetStageIdCallback = this.BW_, e
-        }, this.BW_ = () => this.fGt.StageData?.Id
+        super(...arguments), this.fGt = void 0, this.PD_ = void 0, this.xD_ = void 0, this.ClickCallBack =
+            void 0, this.i7_ = void 0, this.UD_ = () => {
+                this.ClickCallBack?.(this.fGt)
+            }, this.DD_ = () => {
+                var e = new ShipTowerMediumItem_1.ShipTowerMediumItem;
+                return e.RefreshCallBack = e.RefreshRecommend.bind(e), e.GetStageIdCallback = this.BW_, e
+            }, this.BW_ = () => this.fGt.StageData?.Id
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,24 +29,33 @@ class ShipTowerTeamRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.PD_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.DD_), this.xD_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.DD_), this.i7_ = new ButtonItem_1.ButtonItem(this.GetButton(4)?.RootUIComp), this.i7_.SetFunction(this.UD_), this.i7_.SetShowText(ShipTowerDefine_1.shipTowerTextKey.Use)
+        await super.OnBeforeStartAsync(), this.PD_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(
+            2), this.DD_), this.xD_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this
+            .DD_), this.i7_ = new ButtonItem_1.ButtonItem(this.GetButton(4)
+            ?.RootUIComp), this.i7_.SetFunction(this.UD_), this.i7_.SetShowText(ShipTowerDefine_1
+            .shipTowerTextKey.Use)
     }
     OnStart() {}
     Refresh(e, t, i) {
-        var r = [...(this.fGt = e).RoleIdList1, {
-                Id: e.Buff1,
-                Count: 1,
-                IsBuff: !0,
-                SkillBranchId: 0
-            }],
+        var r = [...(this.fGt = e)
+                .RoleIdList1, {
+                    Id: e.Buff1,
+                    Count: 1,
+                    IsBuff: !0,
+                    SkillBranchId: 0
+                }
+            ],
             s = [...e.RoleIdList2, {
                 Id: e.Buff2,
                 Count: 1,
                 IsBuff: !0,
                 SkillBranchId: 0
             }],
-            r = (this.PD_?.RefreshByData(r), this.xD_?.RefreshByData(s), this.GetText(0)?.SetText(e.Name), this.GetText(1)?.SetText(e.UseRate + "%"), !!this.fGt.StageData?.IsCanApplyTeamRecommend(this.fGt));
-        this.i7_.SetEnableClick(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerTeamRecommendItem", ["Refresh", this.fGt.Name])
+            r = (this.PD_?.RefreshByData(r), this.xD_?.RefreshByData(s), this.GetText(0)
+                ?.SetText(e.Name), this.GetText(1)
+                ?.SetText(e.UseRate + "%"), !!this.fGt.StageData?.IsCanApplyTeamRecommend(this.fGt));
+        this.i7_.SetEnableClick(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69,
+            "ShipTowerTeamRecommendItem", ["Refresh", this.fGt.Name])
     }
 }
 exports.ShipTowerTeamRecommendItem = ShipTowerTeamRecommendItem;

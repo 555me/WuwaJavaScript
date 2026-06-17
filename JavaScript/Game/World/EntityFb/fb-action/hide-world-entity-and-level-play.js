@@ -11,10 +11,12 @@ class HideWorldEntityAndLevelPlay {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHideWorldEntityAndLevelPlay(t, e) {
-        return (e || new HideWorldEntityAndLevelPlay).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HideWorldEntityAndLevelPlay)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHideWorldEntityAndLevelPlay(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HideWorldEntityAndLevelPlay).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HideWorldEntityAndLevelPlay)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class HideWorldEntityAndLevelPlay {
     }
     excludeEntitiesArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startHideWorldEntityAndLevelPlay(t) {
         t.startObject(2)
@@ -53,7 +57,9 @@ class HideWorldEntityAndLevelPlay {
         return t.endObject()
     }
     static createHideWorldEntityAndLevelPlay(t, e, i) {
-        return HideWorldEntityAndLevelPlay.startHideWorldEntityAndLevelPlay(t), HideWorldEntityAndLevelPlay.addType(t, e), HideWorldEntityAndLevelPlay.addExcludeEntities(t, i), HideWorldEntityAndLevelPlay.endHideWorldEntityAndLevelPlay(t)
+        return HideWorldEntityAndLevelPlay.startHideWorldEntityAndLevelPlay(t), HideWorldEntityAndLevelPlay.addType(
+                t, e), HideWorldEntityAndLevelPlay.addExcludeEntities(t, i), HideWorldEntityAndLevelPlay
+            .endHideWorldEntityAndLevelPlay(t)
     }
 }
 exports.HideWorldEntityAndLevelPlay = HideWorldEntityAndLevelPlay;

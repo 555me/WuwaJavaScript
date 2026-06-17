@@ -46,7 +46,8 @@ class UnionSplineOptionHelper {
             case fb_component_1.UnionSplineOption.CommonSpline:
                 return FbCommonSpline_1.FbCommonSpline.Create(n);
             case fb_component_1.UnionSplineOption.ContinuesVariableSpeedMovementSpline:
-                return FbContinuesVariableSpeedMovementSpline_1.FbContinuesVariableSpeedMovementSpline.Create(n);
+                return FbContinuesVariableSpeedMovementSpline_1.FbContinuesVariableSpeedMovementSpline.Create(
+                n);
             case fb_component_1.UnionSplineOption.EffectSpline:
                 return FbEffectSpline_1.FbEffectSpline.Create(n);
             case fb_component_1.UnionSplineOption.LevelAISpline:

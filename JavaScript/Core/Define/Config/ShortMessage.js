@@ -35,7 +35,8 @@ class ShortMessage {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsShortMessage(t, s) {
-        return (s || new ShortMessage).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new ShortMessage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -51,7 +52,8 @@ class ShortMessage {
     flowparam(t, s) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     flowparamLength() {
         var t = this.J7.__offset(this.z7, 8);

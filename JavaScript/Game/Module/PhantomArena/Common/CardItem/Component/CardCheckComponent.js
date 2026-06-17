@@ -22,10 +22,12 @@ class CardCheckComponent extends CardComponentBase_1.CardComponentBase {
         this.Data = e, this.RefreshLeftCount(), this._V1 = e.OnCheckBtnClick
     }
     RefreshLeftCount() {
-        this.GetText(0).SetText(this.Data.LeftCount + "/" + this.Data.MaxCount)
+        this.GetText(0)
+            .SetText(this.Data.LeftCount + "/" + this.Data.MaxCount)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        var t = this.GetButton(1)?.RootUIComp;
+        var t = this.GetButton(1)
+            ?.RootUIComp;
         return t ? [t, t] : void 0
     }
 }

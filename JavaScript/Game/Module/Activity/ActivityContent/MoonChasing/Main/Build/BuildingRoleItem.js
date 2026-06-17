@@ -14,11 +14,14 @@ class BuildingRoleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(1)?.SetUIActive(!1)
+        this.GetItem(1)
+            ?.SetUIActive(!1)
     }
     async RefreshSpine(e) {
         e = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(e);
-        await this.SetSpineAssetByPath(e.SmallSpineAtlas, e.SmallSpineSkeletonData, this.GetSpine(0)), this.GetSpine(0).SetAnimation(0, "idle", !0)
+        await this.SetSpineAssetByPath(e.SmallSpineAtlas, e.SmallSpineSkeletonData, this.GetSpine(0)), this
+            .GetSpine(0)
+            .SetAnimation(0, "idle", !0)
     }
 }
 exports.BuildingRoleItem = BuildingRoleItem;

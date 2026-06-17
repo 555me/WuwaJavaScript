@@ -10,7 +10,8 @@ const UE = require("ue"),
     WheelTowerBossHandBookDescItem_1 = require("./WheelTowerBossHandBookDescItem");
 class WheelTowerBossHandBookBuffItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Gxt = void 0, this._su = () => new WheelTowerBossHandBookDescItem_1.WheelTowerBossHandBookDescItem
+        super(...arguments), this.Gxt = void 0, this._su = () => new WheelTowerBossHandBookDescItem_1
+            .WheelTowerBossHandBookDescItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,7 +27,8 @@ class WheelTowerBossHandBookBuffItem extends GridProxyAbstract_1.GridProxyAbstra
         var r = t.Round,
             s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("WheelTower_BossHandBook_BossRound") ?? "",
             s = StringUtils_1.StringUtils.Format(s, r.toString());
-        this.GetText(0).SetText(s);
+        this.GetText(0)
+            .SetText(s);
         const i = [];
         t.BuffIdList.forEach(e => {
             e = {

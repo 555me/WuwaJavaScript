@@ -9,7 +9,8 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     DB = "db_weapon_visible.db",
     FILE = "w.武器显示配置.xlsx",
     TABLE = "WeaponVisibleConfig",
-    COMMAND = "select BinData from `WeaponVisibleConfig` where id=0 AND (SELECT count(0) from `WeaponVisibleConfig` WHERE id = ?) <= 0 OR id = ? AND (SELECT count(0) from `WeaponVisibleConfig` WHERE id = ?) >0;",
+    COMMAND =
+    "select BinData from `WeaponVisibleConfig` where id=0 AND (SELECT count(0) from `WeaponVisibleConfig` WHERE id = ?) <= 0 OR id = ? AND (SELECT count(0) from `WeaponVisibleConfig` WHERE id = ?) >0;",
     KEY_PREFIX = "WeaponVisibleConfigByIdWithZero",
     logPair = [
         ["数据库", DB],
@@ -23,7 +24,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configWeaponVisibleConfigByIdW
     CONFIG_STAT_PREFIX = "configWeaponVisibleConfigByIdWithZero.GetConfig(";
 exports.configWeaponVisibleConfigByIdWithZero = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, i, n, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +35,21 @@ exports.configWeaponVisibleConfigByIdWithZero = {
             if (e) {
                 var f = KEY_PREFIX + `#${o}#${i}#${n})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(f);
-                if (g) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if (g) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), g
             }
-            if (C = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, i, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 3, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o], ["Id", i], ["Id", n])) {
+            if (C = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, i, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(
+                    handleId, 3, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...
+                    logPair, ["Id", o], ["Id", i], ["Id", n])) {
                 f = void 0;
-                if ([C, f] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o], ["Id", i], ["Id", n]), C) {
-                    const g = WeaponVisibleConfig_1.WeaponVisibleConfig.getRootAsWeaponVisibleConfig(new byte_buffer_1.ByteBuffer(new Uint8Array(f.buffer)));
-                    return e && (C = KEY_PREFIX + `#${o}#${i}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(C, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if ([C, f] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o], ["Id", i],
+                        ["Id", n]), C) {
+                    const g = WeaponVisibleConfig_1.WeaponVisibleConfig.getRootAsWeaponVisibleConfig(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(f.buffer)));
+                    return e && (C = KEY_PREFIX + `#${o}#${i}#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(C,
+                            g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(),
+                        getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

@@ -12,10 +12,12 @@ class BubbleComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBubbleComponent(t, e) {
-        return (e || new BubbleComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BubbleComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBubbleComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BubbleComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BubbleComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,9 @@ class BubbleComponent {
     }
     npcIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     enterRange() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -43,7 +47,8 @@ class BubbleComponent {
     }
     flows(t, e) {
         var s = this.bb.__offset(this.bb_pos, 12);
-        return s ? (e || new condition_bubble_data_js_1.ConditionBubbleData).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new condition_bubble_data_js_1.ConditionBubbleData)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     flowsLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -94,7 +99,9 @@ class BubbleComponent {
         return t.endObject()
     }
     static createBubbleComponent(t, e, s, i, n, r, o) {
-        return BubbleComponent.startBubbleComponent(t), BubbleComponent.addDisabled(t, e), BubbleComponent.addNpcIds(t, s), BubbleComponent.addEnterRange(t, i), BubbleComponent.addLeaveRange(t, n), BubbleComponent.addFlows(t, r), BubbleComponent.addTimberId(t, o), BubbleComponent.endBubbleComponent(t)
+        return BubbleComponent.startBubbleComponent(t), BubbleComponent.addDisabled(t, e), BubbleComponent
+            .addNpcIds(t, s), BubbleComponent.addEnterRange(t, i), BubbleComponent.addLeaveRange(t, n),
+            BubbleComponent.addFlows(t, r), BubbleComponent.addTimberId(t, o), BubbleComponent.endBubbleComponent(t)
     }
 }
 exports.BubbleComponent = BubbleComponent;

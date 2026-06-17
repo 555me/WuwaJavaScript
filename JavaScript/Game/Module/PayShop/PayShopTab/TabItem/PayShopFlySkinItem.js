@@ -24,8 +24,21 @@ class PayShopFlySkinItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(i, t, s) {
         var i = ShopFlySkinData_1.ShopFlySkinData.Create(i),
             e = (this.SetTextureByPath(i.GetPreviewTextureInPop(), this.GetTexture(0)), i.GetIfDirect()),
-            e = (this.GetTexture(1).SetUIActive(!e), e ? (e = i.GetDirectPriceText(), this.GetText(2).SetText(e), this.GetText(3).SetText("")) : (e = i.GetPriceData(), this.SetItemIcon(this.GetTexture(1), e.CurrencyId), r = e.NowPrice, this.GetText(2).SetText(r.toString()), (r = e.OriginalPrice) ? (this.GetText(3).SetUIActive(!0), this.GetText(3).SetText(`<s>${r.toString()}</s>`)) : this.GetText(3).SetUIActive(!1)), this.GetSprite(8)?.SetUIActive(!1), this.GetItem(9)?.SetUIActive(!1), 1 === i.GetFlySkinData().GetSkinGrade()),
-            r = (this.GetItem(6).SetUIActive(e), this.GetItem(7).SetUIActive(e), e ? "T_ShopSkinBg1" : "T_ShopSkinBg"),
+            e = (this.GetTexture(1)
+                .SetUIActive(!e), e ? (e = i.GetDirectPriceText(), this.GetText(2)
+                    .SetText(e), this.GetText(3)
+                    .SetText("")) : (e = i.GetPriceData(), this.SetItemIcon(this.GetTexture(1), e.CurrencyId),
+                    r = e.NowPrice, this.GetText(2)
+                    .SetText(r.toString()), (r = e.OriginalPrice) ? (this.GetText(3)
+                        .SetUIActive(!0), this.GetText(3)
+                        .SetText(`<s>${r.toString()}</s>`)) : this.GetText(3)
+                    .SetUIActive(!1)), this.GetSprite(8)
+                ?.SetUIActive(!1), this.GetItem(9)
+                ?.SetUIActive(!1), 1 === i.GetFlySkinData()
+                .GetSkinGrade()),
+            r = (this.GetItem(6)
+                .SetUIActive(e), this.GetItem(7)
+                .SetUIActive(e), e ? "T_ShopSkinBg1" : "T_ShopSkinBg"),
             i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(r);
         this.SetTextureByPath(i, this.GetTexture(5))
     }

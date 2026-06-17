@@ -11,10 +11,12 @@ class CommonTipTriggerDelegation {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCommonTipTriggerDelegation(i, t) {
-        return (t || new CommonTipTriggerDelegation).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CommonTipTriggerDelegation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCommonTipTriggerDelegation(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CommonTipTriggerDelegation).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CommonTipTriggerDelegation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CommonTipTriggerDelegation {
         return i.endObject()
     }
     static createCommonTipTriggerDelegation(i, t, e, r) {
-        return CommonTipTriggerDelegation.startCommonTipTriggerDelegation(i), CommonTipTriggerDelegation.addType(i, t), CommonTipTriggerDelegation.addTidMainText(i, e), CommonTipTriggerDelegation.addTidSubText(i, r), CommonTipTriggerDelegation.endCommonTipTriggerDelegation(i)
+        return CommonTipTriggerDelegation.startCommonTipTriggerDelegation(i), CommonTipTriggerDelegation.addType(i,
+                t), CommonTipTriggerDelegation.addTidMainText(i, e), CommonTipTriggerDelegation.addTidSubText(i, r),
+            CommonTipTriggerDelegation.endCommonTipTriggerDelegation(i)
     }
 }
 exports.CommonTipTriggerDelegation = CommonTipTriggerDelegation;

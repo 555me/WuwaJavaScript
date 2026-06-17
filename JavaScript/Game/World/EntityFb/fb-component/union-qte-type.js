@@ -25,7 +25,8 @@ function unionListToUnionQteType(e, n, t) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.SingleBtnQte = 1] = "SingleBtnQte"
-}(UnionQteType = exports.UnionQteType || (exports.UnionQteType = {})), exports.unionToUnionQteType = unionToUnionQteType, exports.unionListToUnionQteType = unionListToUnionQteType;
+}(UnionQteType = exports.UnionQteType || (exports.UnionQteType = {})), exports.unionToUnionQteType =
+    unionToUnionQteType, exports.unionListToUnionQteType = unionListToUnionQteType;
 //# sourceMappingURL=union-qte-type.js.map

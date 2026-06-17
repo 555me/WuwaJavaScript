@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbBounce = void 0;
 class FbBounce {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.mSh = !1, this.CSh = 0, this.Fph = !1, this.Nph = 0, this.gSh = !1, this.fSh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.mSh = !1, this.CSh = 0, this.Fph = !1, this
+            .Nph = 0, this.gSh = !1, this.fSh = void 0
     }
     static Create(t) {
         if (t) return new FbBounce(t)

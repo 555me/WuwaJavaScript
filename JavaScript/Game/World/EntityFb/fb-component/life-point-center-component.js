@@ -11,10 +11,12 @@ class LifePointCenterComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsLifePointCenterComponent(t, e) {
-        return (e || new LifePointCenterComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new LifePointCenterComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLifePointCenterComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LifePointCenterComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LifePointCenterComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class LifePointCenterComponent {
         return t.endObject()
     }
     static createLifePointCenterComponent(t, e) {
-        return LifePointCenterComponent.startLifePointCenterComponent(t), LifePointCenterComponent.addDisabled(t, e), LifePointCenterComponent.endLifePointCenterComponent(t)
+        return LifePointCenterComponent.startLifePointCenterComponent(t), LifePointCenterComponent.addDisabled(t,
+            e), LifePointCenterComponent.endLifePointCenterComponent(t)
     }
 }
 exports.LifePointCenterComponent = LifePointCenterComponent;

@@ -14,7 +14,9 @@ class MobileSwitchInputView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.GetItem(0)?.SetUIActive(!e), this.GetItem(1)?.SetUIActive(e)
+        this.GetItem(0)
+            ?.SetUIActive(!e), this.GetItem(1)
+            ?.SetUIActive(e)
     }
     OnAfterPlayStartSequence() {
         this.CloseMe(MobileSwitchInputController_1.MobileSwitchInputController.ReOpenBattleView)

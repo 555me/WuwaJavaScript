@@ -15,7 +15,8 @@ class EditMobileBattleView extends UiPanelBase_1.UiPanelBase {
     }
     OnAfterShow() {
         var e = ModelManager_1.ModelManager.BattleUiSetModel;
-        for (const t of e.GetPanelItemDataMap().values())
+        for (const t of e.GetPanelItemDataMap()
+                .values())
             if (t.IsDefaultSelected) {
                 e.SetPanelItemSelected(t);
                 break
@@ -23,14 +24,17 @@ class EditMobileBattleView extends UiPanelBase_1.UiPanelBase {
     }
     async jgt() {
         var t = ModelManager_1.ModelManager.BattleUiSetModel.GetPanelDataMap(),
-            a = this.RootActor.GetComponentByClass(UE.LGUIComponentsRegistry.StaticClass()).Components,
+            a = this.RootActor.GetComponentByClass(UE.LGUIComponentsRegistry.StaticClass())
+            .Components,
             i = [];
         for (let e = 0; e < a.Num(); e++) {
             var r, s, n = a.Get(e);
-            n && n.GetUIItem().IsUIActiveSelf() && (r = t.get(e)) && (r = {
-                PanelData: r,
-                BattleViewBaseActor: this.RootActor
-            }, n = (s = new EditMobileBattleViewPanel_1.EditMobileBattleViewPanel).CreateThenShowByActorAsync(n, r), i.push(n), this.Kot.set(e, s))
+            n && n.GetUIItem()
+                .IsUIActiveSelf() && (r = t.get(e)) && (r = {
+                        PanelData: r,
+                        BattleViewBaseActor: this.RootActor
+                    }, n = (s = new EditMobileBattleViewPanel_1.EditMobileBattleViewPanel)
+                    .CreateThenShowByActorAsync(n, r), i.push(n), this.Kot.set(e, s))
         }
         await Promise.all(i)
     }

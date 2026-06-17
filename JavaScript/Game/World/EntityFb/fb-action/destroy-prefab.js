@@ -12,10 +12,12 @@ class DestroyPrefab {
         return this.bb_pos = r, this.bb = e, this
     }
     static getRootAsDestroyPrefab(r, e) {
-        return (e || new DestroyPrefab).__init(r.readInt32(r.position()) + r.position(), r)
+        return (e || new DestroyPrefab)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsDestroyPrefab(r, e) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DestroyPrefab).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DestroyPrefab)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     varNameType() {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class DestroyPrefab {
         return r.endObject()
     }
     static createDestroyPrefab(r, e, t) {
-        return DestroyPrefab.startDestroyPrefab(r), DestroyPrefab.addVarNameType(r, e), DestroyPrefab.addVarName(r, t), DestroyPrefab.endDestroyPrefab(r)
+        return DestroyPrefab.startDestroyPrefab(r), DestroyPrefab.addVarNameType(r, e), DestroyPrefab.addVarName(r,
+            t), DestroyPrefab.endDestroyPrefab(r)
     }
 }
 exports.DestroyPrefab = DestroyPrefab;

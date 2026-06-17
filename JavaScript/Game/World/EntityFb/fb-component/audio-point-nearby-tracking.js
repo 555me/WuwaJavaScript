@@ -11,10 +11,12 @@ class AudioPointNearbyTracking {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsAudioPointNearbyTracking(i, t) {
-        return (t || new AudioPointNearbyTracking).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new AudioPointNearbyTracking)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsAudioPointNearbyTracking(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AudioPointNearbyTracking).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AudioPointNearbyTracking)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class AudioPointNearbyTracking {
         return i.endObject()
     }
     static createAudioPointNearbyTracking(i, t, r, a, e) {
-        return AudioPointNearbyTracking.startAudioPointNearbyTracking(i), AudioPointNearbyTracking.addType(i, t), AudioPointNearbyTracking.addNearRadius(i, r), AudioPointNearbyTracking.addMiddleRadius(i, a), AudioPointNearbyTracking.addFarRadius(i, e), AudioPointNearbyTracking.endAudioPointNearbyTracking(i)
+        return AudioPointNearbyTracking.startAudioPointNearbyTracking(i), AudioPointNearbyTracking.addType(i, t),
+            AudioPointNearbyTracking.addNearRadius(i, r), AudioPointNearbyTracking.addMiddleRadius(i, a),
+            AudioPointNearbyTracking.addFarRadius(i, e), AudioPointNearbyTracking.endAudioPointNearbyTracking(i)
     }
 }
 exports.AudioPointNearbyTracking = AudioPointNearbyTracking;

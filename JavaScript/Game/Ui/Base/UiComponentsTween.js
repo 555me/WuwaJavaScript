@@ -26,7 +26,8 @@ class UiComponentsTween {
             for (let t = 0, e = i.Num(); t < e; ++t) {
                 var o = i.Get(t);
                 if (!s)
-                    if (o.GetOwner().GetComponentByClass(UE.UISafeZone.StaticClass())) {
+                    if (o.GetOwner()
+                        .GetComponentByClass(UE.UISafeZone.StaticClass())) {
                         s = !0;
                         continue
                     } this.b_r.push(o)
@@ -38,7 +39,8 @@ class UiComponentsTween {
         t && (this.B_r = new UiComponentsTweenData(t.GetTweenAlpha(), t.GetTweenSize(), t.GetTweenTime()))
     }
     PlayStartTween() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "关卡序列:播放界面间的Tween"), this.CollectUnSafeItem(), this.q_r()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "关卡序列:播放界面间的Tween"), this.CollectUnSafeItem(), this
+            .q_r()
     }
     PlayCloseTween() {
         this.q_r(!0)

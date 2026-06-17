@@ -12,10 +12,12 @@ class SetBattleTags {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetBattleTags(t, e) {
-        return (e || new SetBattleTags).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetBattleTags)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetBattleTags(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetBattleTags).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetBattleTags)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class SetBattleTags {
     }
     configs(t, e) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (e || new set_battle_tag_config_js_1.SetBattleTagConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new set_battle_tag_config_js_1.SetBattleTagConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     configsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class SetBattleTags {
         return t.endObject()
     }
     static createSetBattleTags(t, e, s) {
-        return SetBattleTags.startSetBattleTags(t), SetBattleTags.addType(t, e), SetBattleTags.addConfigs(t, s), SetBattleTags.endSetBattleTags(t)
+        return SetBattleTags.startSetBattleTags(t), SetBattleTags.addType(t, e), SetBattleTags.addConfigs(t, s),
+            SetBattleTags.endSetBattleTags(t)
     }
 }
 exports.SetBattleTags = SetBattleTags;

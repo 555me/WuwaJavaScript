@@ -14,23 +14,25 @@ const UE = require("ue"),
     KurotatoTabItem_1 = require("./KurotatoTabItem");
 class KurotatoTabMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.pua = [], this.Ivt = void 0, this.TabViewComponent = void 0, this.iZp = void 0, this.rZp = 0, this.Cua = 0, this.fqe = (t, e) => {
-            return new KurotatoTabItem_1.KurotatoTabItem
-        }, this.pqe = t => {
-            this.Cua = t;
-            var e = this.pua[t],
-                t = this.Ivt.GetTabItemByIndex(t),
-                o = this.oZp();
-            this.TabViewComponent.ToggleCallBack(e, e.ViewName, t, o)
-        }, this.yqe = t => {
-            var t = this.pua[t],
-                e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.IconResourceId);
-            return new CommonTabData_1.CommonTabData(e, new CommonTabTitleData_1.CommonTabTitleData(t.TitleId))
-        }, this.Awe = () => {
-            this.CloseMe()
-        }, this.nZp = () => {
-            this.iZp && (this.rZp = 0 === this.rZp ? 1 : 0, this.pqe(this.Cua))
-        }
+        super(...arguments), this.pua = [], this.Ivt = void 0, this.TabViewComponent = void 0, this.iZp =
+            void 0, this.rZp = 0, this.Cua = 0, this.fqe = (t, e) => {
+                return new KurotatoTabItem_1.KurotatoTabItem
+            }, this.pqe = t => {
+                this.Cua = t;
+                var e = this.pua[t],
+                    t = this.Ivt.GetTabItemByIndex(t),
+                    o = this.oZp();
+                this.TabViewComponent.ToggleCallBack(e, e.ViewName, t, o)
+            }, this.yqe = t => {
+                var t = this.pua[t],
+                    e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.IconResourceId);
+                return new CommonTabData_1.CommonTabData(e, new CommonTabTitleData_1.CommonTabTitleData(t
+                    .TitleId))
+            }, this.Awe = () => {
+                this.CloseMe()
+            }, this.nZp = () => {
+                this.iZp && (this.rZp = 0 === this.rZp ? 1 : 0, this.pqe(this.Cua))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,7 +44,8 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.iZp = this.OpenParam, this.iZp && (this.rZp = this.iZp.DefaultIndex), await Promise.all([this.EdC()])
+        this.iZp = this.OpenParam, this.iZp && (this.rZp = this.iZp.DefaultIndex), await Promise.all([this
+        .EdC()])
     }
     async EdC() {
         this.pua = [{
@@ -55,19 +58,25 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase {
             TitleId: "KurotatoHandBookWeaponTabView_Name"
         }];
         var t = new CommonTabComponentData_1.CommonTabComponentData(this.fqe, this.pqe, this.yqe);
-        this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), t, this.Awe), this.Ivt.SetHelpButtonCallBack(() => {
-            var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetHelpIdRoleInfo();
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(t)
-        }), this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(1)), await this.Ivt.RefreshTabItemByLengthAsync(this.pua.length)
+        this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), t, this.Awe),
+            this.Ivt.SetHelpButtonCallBack(() => {
+                var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetHelpIdRoleInfo();
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(t)
+            }), this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(1)), await this.Ivt
+            .RefreshTabItemByLengthAsync(this.pua.length)
     }
     OnBeforeShow() {
-        this.GetButton(2).RootUIComp.SetUIActive(void 0 !== this.iZp && 1 < this.iZp.InstInfos.length), this.Ivt?.SelectToggleByIndex(0, !0)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(void 0 !== this.iZp && 1 < this.iZp.InstInfos.length), this.Ivt
+            ?.SelectToggleByIndex(0, !0)
     }
     oZp() {
         if (this.iZp) return this.iZp.InstInfos[this.rZp]
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        return "DetailTab" === t[0] && !((t = Number(t[1]) - 1) < 0 || Number.isNaN(t)) && (t = (this.Ivt?.GetTabItemByIndex(t))?.GetRootItem()) ? [t, t] : void 0
+        return "DetailTab" === t[0] && !((t = Number(t[1]) - 1) < 0 || Number.isNaN(t)) && (t = (this.Ivt
+                ?.GetTabItemByIndex(t))
+            ?.GetRootItem()) ? [t, t] : void 0
     }
 }
 exports.KurotatoTabMainView = KurotatoTabMainView;

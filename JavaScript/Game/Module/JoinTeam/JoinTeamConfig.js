@@ -14,7 +14,8 @@ class JoinTeamConfig extends ConfigBase_1.ConfigBase {
     }
     GetRoleNameId(e) {
         var e = this.GetRoleDescriptionConfig(e);
-        if (e) return e = e.RoleId, this.GetRoleConfig(e).Name
+        if (e) return e = e.RoleId, this.GetRoleConfig(e)
+            .Name
     }
     GetRoleTexturePath(e) {
         e = this.GetRoleDescriptionConfig(e);
@@ -26,7 +27,8 @@ class JoinTeamConfig extends ConfigBase_1.ConfigBase {
     }
     GetRoleElementId(e) {
         var e = this.GetRoleDescriptionConfig(e);
-        if (e) return e = e.RoleId, this.GetRoleConfig(e).ElementId
+        if (e) return e = e.RoleId, this.GetRoleConfig(e)
+            .ElementId
     }
     GetRoleConfigId(e) {
         e = this.GetRoleDescriptionConfig(e);

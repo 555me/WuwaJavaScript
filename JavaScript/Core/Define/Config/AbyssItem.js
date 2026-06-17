@@ -50,19 +50,24 @@ class AbyssItem {
         return GameUtils_1.GameUtils.ConvertToMap(this.addtagLength(), this.addtagKey, this.addtagValue, this)
     }
     addtagKey(t) {
-        return this.addtag(t)?.key()
+        return this.addtag(t)
+            ?.key()
     }
     addtagValue(t) {
-        return this.addtag(t)?.value()
+        return this.addtag(t)
+            ?.value()
     }
     get CertainTag() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.certaintagLength(), this.certaintagKey, this.certaintagValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.certaintagLength(), this.certaintagKey, this.certaintagValue,
+            this)
     }
     certaintagKey(t) {
-        return this.certaintag(t)?.key()
+        return this.certaintag(t)
+            ?.key()
     }
     certaintagValue(t) {
-        return this.certaintag(t)?.value()
+        return this.certaintag(t)
+            ?.value()
     }
     get AddProp() {
         return GameUtils_1.GameUtils.ConvertToArray(this.addpropLength(), this.addprop, this)
@@ -92,7 +97,8 @@ class AbyssItem {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAbyssItem(t, s) {
-        return (s || new AbyssItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AbyssItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -117,19 +123,22 @@ class AbyssItem {
     passivebuffshowname(t) {
         var s = this.J7.__offset(this.z7, 14),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     passivebuffshowdesc(t) {
         var s = this.J7.__offset(this.z7, 16),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetLeveldescstrarrayAt(t, s) {
         return this.leveldescstrarray(t)
     }
     leveldescstrarray(t, s) {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (s || new StringArray_1.StringArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new StringArray_1.StringArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     leveldescstrarrayLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -148,7 +157,9 @@ class AbyssItem {
     }
     abyssbuffArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetAbyssphantombuffAt(t) {
         return this.abyssphantombuff(t)
@@ -163,14 +174,17 @@ class AbyssItem {
     }
     abyssphantombuffArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetPropAt(t, s) {
         return this.prop(t)
     }
     prop(t, s) {
         var i = this.J7.__offset(this.z7, 24);
-        return i ? (s || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     propLength() {
         var t = this.J7.__offset(this.z7, 24);
@@ -179,14 +193,16 @@ class AbyssItem {
     attributesdescription(t) {
         var s = this.J7.__offset(this.z7, 26),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetAddtagAt(t, s) {
         return this.addtag(t)
     }
     addtag(t, s) {
         var i = this.J7.__offset(this.z7, 28);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     addtagLength() {
         var t = this.J7.__offset(this.z7, 28);
@@ -197,7 +213,8 @@ class AbyssItem {
     }
     certaintag(t, s) {
         var i = this.J7.__offset(this.z7, 30);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     certaintagLength() {
         var t = this.J7.__offset(this.z7, 30);
@@ -208,7 +225,8 @@ class AbyssItem {
     }
     addprop(t, s) {
         var i = this.J7.__offset(this.z7, 32);
-        return i ? (s || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     addpropLength() {
         var t = this.J7.__offset(this.z7, 32);
@@ -217,37 +235,44 @@ class AbyssItem {
     name(t) {
         var s = this.J7.__offset(this.z7, 34),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     typedescription(t) {
         var s = this.J7.__offset(this.z7, 36),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     bgdescription(t) {
         var s = this.J7.__offset(this.z7, 38),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     icon(t) {
         var s = this.J7.__offset(this.z7, 40),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     iconmiddle(t) {
         var s = this.J7.__offset(this.z7, 42),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     iconsmall(t) {
         var s = this.J7.__offset(this.z7, 44),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     mesh(t) {
         var s = this.J7.__offset(this.z7, 46),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.AbyssItem = AbyssItem;

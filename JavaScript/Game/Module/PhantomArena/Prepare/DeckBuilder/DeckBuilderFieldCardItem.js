@@ -10,7 +10,9 @@ const UE = require("ue"),
     CardElementItem_1 = require("../../Common/CardItem/Item/CardElementItem");
 class DeckBuilderFieldCardItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.$Sf = !1, this.FieldSlotItem = void 0, this.FieldElementLayout = void 0, this.SPe = void 0, this.OnEffectBtnClickCallback = void 0, this.jli = () => new CardElementItem_1.CardElementItem
+        super(...arguments), this.$Sf = !1, this.FieldSlotItem = void 0, this.FieldElementLayout = void 0, this
+            .SPe = void 0, this.OnEffectBtnClickCallback = void 0, this.jli = () => new CardElementItem_1
+            .CardElementItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,14 +29,21 @@ class DeckBuilderFieldCardItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.FieldElementLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.jli), await this.FieldSlotItem.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(4)), this.GetText(9)?.SetText("")
+        this.FieldElementLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.jli),
+            await this.FieldSlotItem.CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner()), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(4)), this
+            .GetText(9)
+            ?.SetText("")
     }
     RefreshItem(e, t) {
         var i = e.GetFieldCardSlot(),
             s = void 0 !== i,
-            s = (this.GetItem(7).SetUIActive(s), this.GetItem(8).SetUIActive(!s), s || (this.$Sf = !1), i?.Count ?? 0),
+            s = (this.GetItem(7)
+                .SetUIActive(s), this.GetItem(8)
+                .SetUIActive(!s), s || (this.$Sf = !1), i?.Count ?? 0),
             e = e.GetFieldCardCountLimit(),
-            s = (this.GetText(2).SetText(s + "/" + e), []);
+            s = (this.GetText(2)
+                .SetText(s + "/" + e), []);
         i && s.push(i.Element), this.FieldElementLayout?.RefreshByData(s)
     }
     RefreshSlotItem(e) {
@@ -42,8 +51,11 @@ class DeckBuilderFieldCardItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshEffectUnlock(e) {
         var t = e.CurrentProgress >= e.MaxProgress,
-            i = (this.GetItem(5)?.SetUIActive(t), this.GetItem(6)?.SetUIActive(!t), t ? "PhantomBattle_1163" : "PhantomBattle_1162");
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), i, e.CurrentProgress, e.MaxProgress), e.Icon && this.SetSpriteByPath(e.Icon, this.GetSprite(10), !1), t !== this.$Sf && (this.WSf(t), this.$Sf = t)
+            i = (this.GetItem(5)
+                ?.SetUIActive(t), this.GetItem(6)
+                ?.SetUIActive(!t), t ? "PhantomBattle_1163" : "PhantomBattle_1162");
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), i, e.CurrentProgress, e.MaxProgress), e.Icon &&
+            this.SetSpriteByPath(e.Icon, this.GetSprite(10), !1), t !== this.$Sf && (this.WSf(t), this.$Sf = t)
     }
     OnBeforeDestroy() {
         this.SPe.Clear(), this.SPe = void 0

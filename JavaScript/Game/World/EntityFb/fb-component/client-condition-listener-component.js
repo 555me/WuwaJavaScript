@@ -12,10 +12,13 @@ class ClientConditionListenerComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsClientConditionListenerComponent(t, e) {
-        return (e || new ClientConditionListenerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ClientConditionListenerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsClientConditionListenerComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ClientConditionListenerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new ClientConditionListenerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class ClientConditionListenerComponent {
     }
     listeners(t, e) {
         var n = this.bb.__offset(this.bb_pos, 6);
-        return n ? (e || new client_condition_listener_js_1.ClientConditionListener).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
+        return n ? (e || new client_condition_listener_js_1.ClientConditionListener)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
     }
     listenersLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +54,9 @@ class ClientConditionListenerComponent {
         return t.endObject()
     }
     static createClientConditionListenerComponent(t, e, n) {
-        return ClientConditionListenerComponent.startClientConditionListenerComponent(t), ClientConditionListenerComponent.addDisabled(t, e), ClientConditionListenerComponent.addListeners(t, n), ClientConditionListenerComponent.endClientConditionListenerComponent(t)
+        return ClientConditionListenerComponent.startClientConditionListenerComponent(t),
+            ClientConditionListenerComponent.addDisabled(t, e), ClientConditionListenerComponent.addListeners(t, n),
+            ClientConditionListenerComponent.endClientConditionListenerComponent(t)
     }
 }
 exports.ClientConditionListenerComponent = ClientConditionListenerComponent;

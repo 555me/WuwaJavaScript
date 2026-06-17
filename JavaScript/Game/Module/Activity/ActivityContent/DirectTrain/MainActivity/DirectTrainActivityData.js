@@ -9,7 +9,9 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     ActivityData_1 = require("../../../ActivityData");
 class DirectTrainActivityData extends ActivityData_1.ActivityBaseData {
     PhraseEx(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] PhraseEx()->", ["主活动数据, data:", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainDataUpdate)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] PhraseEx()->", [
+            "主活动数据, data:", e
+        ]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainDataUpdate)
     }
     GetExDataRedPointShowState() {
         return ModelManager_1.ModelManager.DirectTrainModel?.HasUnReadSubActivity() ?? !1

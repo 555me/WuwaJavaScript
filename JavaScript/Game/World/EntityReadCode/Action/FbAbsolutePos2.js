@@ -14,7 +14,8 @@ class FbAbsolutePos2 {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Pos() {
-        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.pos())), this.dch
+        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .pos())), this.dch
     }
 }
 exports.FbAbsolutePos2 = FbAbsolutePos2;

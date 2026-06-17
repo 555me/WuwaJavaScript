@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configCircumEntryByEntryType.I
     CONFIG_LIST_STAT_PREFIX = "configCircumEntryByEntryType.GetConfigList(";
 exports.configCircumEntryByEntryType = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (n, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,26 @@ exports.configCircumEntryByEntryType = {
             if (o) {
                 var r = KEY_PREFIX + `#${n})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(r);
-                if (C) return t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if (C) return t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), C
             }
             if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, n, ...logPair)) {
                 const C = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["EntryType", n])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["EntryType", n]))
+                        break;
                     var e = void 0;
-                    if ([i, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["EntryType", n]), !i) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    e = CircumEntry_1.CircumEntry.getRootAsCircumEntry(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
+                    if ([i, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["EntryType",
+                        n]), !i) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    e = CircumEntry_1.CircumEntry.getRootAsCircumEntry(new byte_buffer_1.ByteBuffer(
+                        new Uint8Array(e.buffer)));
                     C.push(e)
                 }
-                return o && (r = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(r, C, C.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                return o && (r = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(r, C, C.length)),
+                    ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat
+                    ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

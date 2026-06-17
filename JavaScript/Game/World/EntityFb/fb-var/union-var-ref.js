@@ -40,7 +40,9 @@ function unionListToUnionVarRef(r, e, a) {
         default:
             return
     }
-}! function(r) {
-    r[r.NONE = 0] = "NONE", r[r.ConstVarRef = 1] = "ConstVarRef", r[r.GlobalVarRef = 2] = "GlobalVarRef", r[r.OtherVarRef = 3] = "OtherVarRef", r[r.SelfVarRef = 4] = "SelfVarRef"
-}(UnionVarRef = exports.UnionVarRef || (exports.UnionVarRef = {})), exports.unionToUnionVarRef = unionToUnionVarRef, exports.unionListToUnionVarRef = unionListToUnionVarRef;
+}! function (r) {
+    r[r.NONE = 0] = "NONE", r[r.ConstVarRef = 1] = "ConstVarRef", r[r.GlobalVarRef = 2] = "GlobalVarRef", r[r
+        .OtherVarRef = 3] = "OtherVarRef", r[r.SelfVarRef = 4] = "SelfVarRef"
+}(UnionVarRef = exports.UnionVarRef || (exports.UnionVarRef = {})), exports.unionToUnionVarRef = unionToUnionVarRef,
+    exports.unionListToUnionVarRef = unionListToUnionVarRef;
 //# sourceMappingURL=union-var-ref.js.map

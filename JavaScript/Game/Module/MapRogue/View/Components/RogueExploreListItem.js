@@ -16,7 +16,9 @@ class RogueExploreListItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(t, e, r) {
         var i = this.GetSprite(1);
-        i.SetChangeColor(r % 2 != 0, i.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.TitleId), this.GetText(3).SetText(t.ValueTxt)
+        i.SetChangeColor(r % 2 != 0, i.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t
+                .TitleId), this.GetText(3)
+            .SetText(t.ValueTxt)
     }
 }
 exports.RogueExploreListItem = RogueExploreListItem;

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const KscBpDataBase_1 = require("./KscBpDataBase");
 class KscBulletData extends KscBpDataBase_1.default {
     constructor() {
-        super(...arguments), this.BulletConfigId = 0, this.LaunchMeshComponentName = "", this.LaunchBoneOrSocketName = ""
+        super(...arguments), this.BulletConfigId = 0, this.LaunchMeshComponentName = "", this
+            .LaunchBoneOrSocketName = ""
     }
     Constructor() {
         super.Constructor()

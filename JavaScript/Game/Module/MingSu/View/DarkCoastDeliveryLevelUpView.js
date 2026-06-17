@@ -9,9 +9,10 @@ const UE = require("ue"),
     DarkCoastDeliveryLevelUpItem_1 = require("./DarkCoastDeliveryLevelUpItem");
 class DarkCoastDeliveryLevelUpView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.EQa = void 0, this.IQa = () => new DarkCoastDeliveryLevelUpItem_1.DarkCoastDeliveryLevelUpItem, this.Jvt = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.EQa = void 0, this.IQa = () => new DarkCoastDeliveryLevelUpItem_1
+            .DarkCoastDeliveryLevelUpItem, this.Jvt = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,7 +26,12 @@ class DarkCoastDeliveryLevelUpView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e, i = this.OpenParam;
-        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 58, "DarkCoastDeliveryLevelUpView 无效输入") : (this.EQa = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.IQa), e = i.GetLevelDataList(), await this.EQa.RefreshByDataAsync(e), e = i.GetLevelTexture(i.PreLevel), i = i.GetLevelTexture(i.CurLevel), this.SetTextureShowUntilLoaded(e, this.GetTexture(1)), this.SetTextureShowUntilLoaded(i, this.GetTexture(2)))
+        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 58,
+            "DarkCoastDeliveryLevelUpView 无效输入") : (this.EQa = new GenericLayout_1.GenericLayout(this
+                .GetHorizontalLayout(3), this.IQa), e = i.GetLevelDataList(), await this.EQa
+            .RefreshByDataAsync(e), e = i.GetLevelTexture(i.PreLevel), i = i.GetLevelTexture(i.CurLevel),
+            this.SetTextureShowUntilLoaded(e, this.GetTexture(1)), this.SetTextureShowUntilLoaded(i, this
+                .GetTexture(2)))
     }
 }
 exports.DarkCoastDeliveryLevelUpView = DarkCoastDeliveryLevelUpView;

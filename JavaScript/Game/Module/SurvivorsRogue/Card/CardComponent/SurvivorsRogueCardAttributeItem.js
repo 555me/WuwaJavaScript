@@ -13,7 +13,9 @@ class SurvivorsRogueCardAttributeItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetIsUp(e) {
-        this.GetItem(0).SetUIActive(!e), this.GetItem(1).SetUIActive(e)
+        this.GetItem(0)
+            .SetUIActive(!e), this.GetItem(1)
+            .SetUIActive(e)
     }
     SetTextureIcon(e) {
         e && this.SetTextureShowUntilLoaded(e, this.GetTexture(2))

@@ -11,10 +11,12 @@ class CheckSystemFunction {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckSystemFunction(t, e) {
-        return (e || new CheckSystemFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckSystemFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckSystemFunction(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckSystemFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckSystemFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CheckSystemFunction {
         return t.endObject()
     }
     static createCheckSystemFunction(t, e, s, i) {
-        return CheckSystemFunction.startCheckSystemFunction(t), CheckSystemFunction.addType(t, e), CheckSystemFunction.addSystemId(t, s), CheckSystemFunction.addCompare(t, i), CheckSystemFunction.endCheckSystemFunction(t)
+        return CheckSystemFunction.startCheckSystemFunction(t), CheckSystemFunction.addType(t, e),
+            CheckSystemFunction.addSystemId(t, s), CheckSystemFunction.addCompare(t, i), CheckSystemFunction
+            .endCheckSystemFunction(t)
     }
 }
 exports.CheckSystemFunction = CheckSystemFunction;

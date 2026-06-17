@@ -12,10 +12,12 @@ class FbShowTalkFrameEvent {
         if (e) return new FbShowTalkFrameEvent(e)
     }
     get FrameEvent() {
-        return this.cph || (this.cph = !0, this.uph = FbSequenceFrameEvent_1.FbSequenceFrameEvent.Create(this.FbDataInternal.frameEvent())), this.uph
+        return this.cph || (this.cph = !0, this.uph = FbSequenceFrameEvent_1.FbSequenceFrameEvent.Create(this
+            .FbDataInternal.frameEvent())), this.uph
     }
     get Position() {
-        return this.dph || (this.dph = !0, this.Cqn = FbShowTalkFrameEventPosition_1.FbShowTalkFrameEventPosition.Create(this.FbDataInternal.position())), this.Cqn
+        return this.dph || (this.dph = !0, this.Cqn = FbShowTalkFrameEventPosition_1.FbShowTalkFrameEventPosition
+            .Create(this.FbDataInternal.position())), this.Cqn
     }
 }
 exports.FbShowTalkFrameEvent = FbShowTalkFrameEvent;

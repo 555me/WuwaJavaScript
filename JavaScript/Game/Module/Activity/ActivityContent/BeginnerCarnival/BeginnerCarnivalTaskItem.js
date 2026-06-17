@@ -26,7 +26,8 @@ class BeginnerCarnivalTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
                 for (const s of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(o)) {
                     var r, t = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(s);
                     let i = -1;
-                    t.AccessId && (r = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(t.AccessId), i = r.SkipName);
+                    t.AccessId && (r = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(t.AccessId),
+                        i = r.SkipName);
                     const n = {
                         ConditionId: s,
                         ConditionTextId: t.Description,
@@ -68,14 +69,23 @@ class BeginnerCarnivalTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         var i = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData(),
             t = i.GetTaskDataById(this.BOe),
             n = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalTask(this.BOe),
-            o = (this.Gy1 = n.JumpId, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), n.TaskName), this.GetText(5).SetText(t.lMs + "/" + t.j6n), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(n.TaskReward)),
+            o = (this.Gy1 = n.JumpId, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), n.TaskName), this
+                .GetText(5)
+                .SetText(t.lMs + "/" + t.j6n), ConfigManager_1.ConfigManager.RewardConfig
+                .GetDropPackagePreviewItemList(n.TaskReward)),
             o = (this.xqe.RefreshByData(o), t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken),
-            o = (this.GetItem(3).SetUIActive(o), t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish),
-            o = (this.GetButton(1).RootUIComp.SetUIActive(o), this.GetItem(9).SetUIActive(o), t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning),
+            o = (this.GetItem(3)
+                .SetUIActive(o), t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish),
+            o = (this.GetButton(1)
+                .RootUIComp.SetUIActive(o), this.GetItem(9)
+                .SetUIActive(o), t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning),
             t = 0 < n.JumpId,
             i = i.JumpTaskMap.get(this.BOe),
             n = (i?.length ?? 0) >= n.JumpConditionGroups.length;
-        this.Whu = i ?? [], this.GetButton(0).RootUIComp.SetUIActive(o && t && n), this.GetItem(7).SetUIActive(o && t && !n), this.GetText(2).SetUIActive(o && !t)
+        this.Whu = i ?? [], this.GetButton(0)
+            .RootUIComp.SetUIActive(o && t && n), this.GetItem(7)
+            .SetUIActive(o && t && !n), this.GetText(2)
+            .SetUIActive(o && !t)
     }
     Teu(i) {
         return this.Whu.includes(i)

@@ -13,7 +13,8 @@ class WheelTowerSettlementRoundPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshRoundScore(e) {
-        this.GetText(1).SetText(e.toString())
+        this.GetText(1)
+            .SetText(e.toString())
     }
     RefreshRoundTitle(e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)

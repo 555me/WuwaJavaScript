@@ -12,7 +12,10 @@ class FbVehicleSprint {
     }
     get TargetVehicle() {
         var e, t;
-        return !this._Mh && (this._Mh = !0, e = this.FbDataInternal.targetVehicleType(), t = UnionTargetVehicleHelper_1.UnionTargetVehicleHelper.GetUnionTargetVehicleObject(e)) && (this.cMh = UnionTargetVehicleHelper_1.UnionTargetVehicleHelper.ReadUnionTargetVehicle(e, this.FbDataInternal.targetVehicle(t))), this.cMh
+        return !this._Mh && (this._Mh = !0, e = this.FbDataInternal.targetVehicleType(), t =
+            UnionTargetVehicleHelper_1.UnionTargetVehicleHelper.GetUnionTargetVehicleObject(e)) && (this.cMh =
+            UnionTargetVehicleHelper_1.UnionTargetVehicleHelper.ReadUnionTargetVehicle(e, this.FbDataInternal
+                .targetVehicle(t))), this.cMh
     }
 }
 exports.FbVehicleSprint = FbVehicleSprint;

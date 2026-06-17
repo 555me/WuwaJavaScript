@@ -13,7 +13,8 @@ class TsAnimNotifySetMotorSubState extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, t) {
         e = e.GetOwner();
-        return e instanceof TsBaseVehicle_1.default && e.VehicleMovementComponent?.SetMotorSubState(this.SubState), !0
+        return e instanceof TsBaseVehicle_1.default && e.VehicleMovementComponent?.SetMotorSubState(this
+            .SubState), !0
     }
     GetNotifyName() {
         return "设置摩托移动模式"

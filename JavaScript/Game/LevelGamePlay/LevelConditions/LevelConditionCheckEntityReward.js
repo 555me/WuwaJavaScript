@@ -25,7 +25,8 @@ class LevelConditionCheckEntityReward extends LevelGeneralBase_1.LevelConditionB
             if (!t) return !1;
             n = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t)
         }
-        return n?.Entity?.GetComponent(0)?.CanGetReward ?? !1
+        return n?.Entity?.GetComponent(0)
+            ?.CanGetReward ?? !1
     }
 }
 exports.LevelConditionCheckEntityReward = LevelConditionCheckEntityReward;

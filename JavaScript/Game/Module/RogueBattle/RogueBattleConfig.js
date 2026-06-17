@@ -26,7 +26,8 @@ const Log_1 = require("../../../Core/Common/Log"),
 class RogueBattleConfig extends ConfigBase_1.ConfigBase {
     GetRogueResBuffPoolById(e) {
         var o = RogueResBuffPoolById_1.configRogueResBuffPoolById.GetConfig(e);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 77, "RogueBattleTokenItem.RefreshDescText tokenConfig is null", ["ConfigId", e]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 77,
+            "RogueBattleTokenItem.RefreshDescText tokenConfig is null", ["ConfigId", e]), o
     }
     GetRoomPoolConfig(e) {
         return RogueResRoomPoolById_1.configRogueResRoomPoolById.GetConfig(e)

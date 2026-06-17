@@ -15,7 +15,11 @@ class FbCheckPlayerCanJoinActivityCondition {
     }
     get Config() {
         var i, t;
-        return !this.bSh && (this.bSh = !0, i = this.FbDataInternal.configType(), t = UnionCheckPlayerCanJoinActivityHelper_1.UnionCheckPlayerCanJoinActivityHelper.GetUnionCheckPlayerCanJoinActivityObject(i)) && (this.TAe = UnionCheckPlayerCanJoinActivityHelper_1.UnionCheckPlayerCanJoinActivityHelper.ReadUnionCheckPlayerCanJoinActivity(i, this.FbDataInternal.config(t))), this.TAe
+        return !this.bSh && (this.bSh = !0, i = this.FbDataInternal.configType(), t =
+            UnionCheckPlayerCanJoinActivityHelper_1.UnionCheckPlayerCanJoinActivityHelper
+            .GetUnionCheckPlayerCanJoinActivityObject(i)) && (this.TAe = UnionCheckPlayerCanJoinActivityHelper_1
+            .UnionCheckPlayerCanJoinActivityHelper.ReadUnionCheckPlayerCanJoinActivity(i, this.FbDataInternal
+                .config(t))), this.TAe
     }
 }
 exports.FbCheckPlayerCanJoinActivityCondition = FbCheckPlayerCanJoinActivityCondition;

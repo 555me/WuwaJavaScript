@@ -18,7 +18,8 @@ class CommonH5Data extends ActivityData_1.ActivityBaseData {
         void 0 !== t && (this.ChangeServerRedDotState(t.qKc), this.H20 = t.Vx0)
     }
     GetBgPrefabPath() {
-        return H5JumpActivityById_1.configH5JumpActivityById.GetConfig(this.Id)?.BgPath ?? ""
+        return H5JumpActivityById_1.configH5JumpActivityById.GetConfig(this.Id)
+            ?.BgPath ?? ""
     }
     ChangeServerRedDotState(t) {
         this.wer = t
@@ -43,7 +44,9 @@ class CommonH5Data extends ActivityData_1.ActivityBaseData {
     }
     GetRootUrl() {
         var t;
-        return void 0 !== this.GmUrl && "" !== this.GmUrl ? this.GmUrl : (t = H5JumpActivityById_1.configH5JumpActivityById.GetConfig(this.Id), ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? t?.OverseaRootUrl : t?.CNRootUrl)
+        return void 0 !== this.GmUrl && "" !== this.GmUrl ? this.GmUrl : (t = H5JumpActivityById_1
+            .configH5JumpActivityById.GetConfig(this.Id), ControllerHolder_1.ControllerHolder
+            .KuroSdkController.GetIfGlobalSdk() ? t?.OverseaRootUrl : t?.CNRootUrl)
     }
 }
 exports.CommonH5Data = CommonH5Data;

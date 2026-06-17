@@ -23,7 +23,8 @@ class ScratchCardRewardRe {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsScratchCardRewardRe(t, r) {
-        return (r || new ScratchCardRewardRe).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ScratchCardRewardRe)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -39,7 +40,8 @@ class ScratchCardRewardRe {
     }
     rewarditem(t) {
         var r = this.J7.__offset(this.z7, 10);
-        return r ? (t || new IntPair_1.IntPair).__init(this.J7.__indirect(this.z7 + r), this.J7) : null
+        return r ? (t || new IntPair_1.IntPair)
+            .__init(this.J7.__indirect(this.z7 + r), this.J7) : null
     }
 }
 exports.ScratchCardRewardRe = ScratchCardRewardRe;

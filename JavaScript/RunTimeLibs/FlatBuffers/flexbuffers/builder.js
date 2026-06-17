@@ -43,7 +43,8 @@ class Builder {
             const prevBuffer = this.buffer;
             this.buffer = new ArrayBuffer(size);
             this.view = new DataView(this.buffer);
-            new Uint8Array(this.buffer).set(new Uint8Array(prevBuffer), 0);
+            new Uint8Array(this.buffer)
+                .set(new Uint8Array(prevBuffer), 0);
         }
         return targetOffset;
     }
@@ -90,7 +91,8 @@ class Builder {
         this.writeUInt(length, byteWidth);
         const blobOffset = this.offset;
         const newOffset = this.computeOffset(length);
-        new Uint8Array(this.buffer).set(new Uint8Array(arrayBuffer), blobOffset);
+        new Uint8Array(this.buffer)
+            .set(new Uint8Array(arrayBuffer), blobOffset);
         this.stack.push(this.offsetStackValue(blobOffset, value_type_js_1.ValueType.BLOB, bitWidth));
         this.offset = newOffset;
     }
@@ -106,7 +108,8 @@ class Builder {
         this.writeUInt(length, byteWidth);
         const stringOffset = this.offset;
         const newOffset = this.computeOffset(length + 1);
-        new Uint8Array(this.buffer).set(utf8, stringOffset);
+        new Uint8Array(this.buffer)
+            .set(utf8, stringOffset);
         const stackValue = this.offsetStackValue(stringOffset, value_type_js_1.ValueType.STRING, bitWidth);
         this.stack.push(stackValue);
         if (this.dedupStrings) {
@@ -122,8 +125,10 @@ class Builder {
         const utf8 = (0, flexbuffers_util_js_1.toUTF8Array)(str);
         const length = utf8.length;
         const newOffset = this.computeOffset(length + 1);
-        new Uint8Array(this.buffer).set(utf8, this.offset);
-        const stackValue = this.offsetStackValue(this.offset, value_type_js_1.ValueType.KEY, bit_width_js_1.BitWidth.WIDTH8);
+        new Uint8Array(this.buffer)
+            .set(utf8, this.offset);
+        const stackValue = this.offsetStackValue(this.offset, value_type_js_1.ValueType.KEY, bit_width_js_1.BitWidth
+            .WIDTH8);
         this.stack.push(stackValue);
         if (this.dedupKeys) {
             this.keyLookup[str] = stackValue;
@@ -148,7 +153,8 @@ class Builder {
         if (this.finished) {
             throw "Adding values after finish is prohibited";
         }
-        if (this.stackPointers.length !== 0 && this.stackPointers[this.stackPointers.length - 1].isVector === false) {
+        if (this.stackPointers.length !== 0 && this.stackPointers[this.stackPointers.length - 1].isVector ===
+            false) {
             if (this.stack[this.stack.length - 1].type !== value_type_js_1.ValueType.KEY) {
                 throw "Adding value to a map before adding a key is prohibited";
             }
@@ -193,7 +199,8 @@ class Builder {
         if (this.dedupKeyVectors && !Object.prototype.hasOwnProperty.call(this.keyVectorLookup, keyVectorHash)) {
             this.keyVectorLookup[keyVectorHash] = this.createVector(stackPointer.stackPosition, vecLength, 2);
         }
-        const keysStackValue = this.dedupKeyVectors ? this.keyVectorLookup[keyVectorHash] : this.createVector(stackPointer.stackPosition, vecLength, 2);
+        const keysStackValue = this.dedupKeyVectors ? this.keyVectorLookup[keyVectorHash] : this.createVector(
+            stackPointer.stackPosition, vecLength, 2);
         const valuesStackValue = this.createVector(stackPointer.stackPosition + 1, vecLength, 2, keysStackValue);
         this.stack.splice(stackPointer.stackPosition, vecLength << 1);
         this.stack.push(valuesStackValue);
@@ -368,19 +375,24 @@ class Builder {
         return this.offsetStackValue(vecOffset, value_type_js_1.ValueType.VECTOR, bitWidth);
     }
     nullStackValue() {
-        return new stack_value_js_1.StackValue(this, value_type_js_1.ValueType.NULL, bit_width_js_1.BitWidth.WIDTH8);
+        return new stack_value_js_1.StackValue(this, value_type_js_1.ValueType.NULL, bit_width_js_1.BitWidth
+        .WIDTH8);
     }
     boolStackValue(value) {
-        return new stack_value_js_1.StackValue(this, value_type_js_1.ValueType.BOOL, bit_width_js_1.BitWidth.WIDTH8, value);
+        return new stack_value_js_1.StackValue(this, value_type_js_1.ValueType.BOOL, bit_width_js_1.BitWidth.WIDTH8,
+            value);
     }
     intStackValue(value) {
-        return new stack_value_js_1.StackValue(this, value_type_js_1.ValueType.INT, (0, bit_width_util_js_1.iwidth)(value), value);
+        return new stack_value_js_1.StackValue(this, value_type_js_1.ValueType.INT, (0, bit_width_util_js_1.iwidth)(
+            value), value);
     }
     uintStackValue(value) {
-        return new stack_value_js_1.StackValue(this, value_type_js_1.ValueType.UINT, (0, bit_width_util_js_1.uwidth)(value), value);
+        return new stack_value_js_1.StackValue(this, value_type_js_1.ValueType.UINT, (0, bit_width_util_js_1.uwidth)
+            (value), value);
     }
     floatStackValue(value) {
-        return new stack_value_js_1.StackValue(this, value_type_js_1.ValueType.FLOAT, (0, bit_width_util_js_1.fwidth)(value), value);
+        return new stack_value_js_1.StackValue(this, value_type_js_1.ValueType.FLOAT, (0, bit_width_util_js_1
+            .fwidth)(value), value);
     }
     offsetStackValue(offset, valueType, bitWidth) {
         return new stack_value_js_1.StackValue(this, valueType, bitWidth, null, offset);
@@ -424,7 +436,8 @@ class Builder {
             }
             this.end();
         } else if (typeof value === 'object') {
-            const properties = Object.getOwnPropertyNames(value).sort();
+            const properties = Object.getOwnPropertyNames(value)
+                .sort();
             this.startMap(true);
             for (let i = 0; i < properties.length; i++) {
                 const key = properties[i];
@@ -465,7 +478,8 @@ class Builder {
         const newOffset = this.computeOffset(byteWidth);
         const valueOffset = this.offset;
         stackValue.writeToBuffer(byteWidth);
-        const stackOffset = this.offsetStackValue(valueOffset, value_type_js_1.ValueType.INDIRECT_INT, stackValue.width);
+        const stackOffset = this.offsetStackValue(valueOffset, value_type_js_1.ValueType.INDIRECT_INT, stackValue
+            .width);
         this.stack.push(stackOffset);
         this.offset = newOffset;
         if (deduplicate) {
@@ -487,7 +501,8 @@ class Builder {
         const newOffset = this.computeOffset(byteWidth);
         const valueOffset = this.offset;
         stackValue.writeToBuffer(byteWidth);
-        const stackOffset = this.offsetStackValue(valueOffset, value_type_js_1.ValueType.INDIRECT_UINT, stackValue.width);
+        const stackOffset = this.offsetStackValue(valueOffset, value_type_js_1.ValueType.INDIRECT_UINT, stackValue
+            .width);
         this.stack.push(stackOffset);
         this.offset = newOffset;
         if (deduplicate) {
@@ -509,7 +524,8 @@ class Builder {
         const newOffset = this.computeOffset(byteWidth);
         const valueOffset = this.offset;
         stackValue.writeToBuffer(byteWidth);
-        const stackOffset = this.offsetStackValue(valueOffset, value_type_js_1.ValueType.INDIRECT_FLOAT, stackValue.width);
+        const stackOffset = this.offsetStackValue(valueOffset, value_type_js_1.ValueType.INDIRECT_FLOAT, stackValue
+            .width);
         this.stack.push(stackOffset);
         this.offset = newOffset;
         if (deduplicate) {

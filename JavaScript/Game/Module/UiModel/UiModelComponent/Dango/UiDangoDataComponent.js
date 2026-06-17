@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, o, t, n) {
+var __decorate = this && this.__decorate || function (e, o, t, n) {
     var i, a = arguments.length,
         s = a < 3 ? o : null === n ? n = Object.getOwnPropertyDescriptor(o, t) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, o, t, n);
     else
-        for (var r = e.length - 1; 0 <= r; r--)(i = e[r]) && (s = (a < 3 ? i(s) : 3 < a ? i(o, t, s) : i(o, t)) || s);
+        for (var r = e.length - 1; 0 <= r; r--)(i = e[r]) && (s = (a < 3 ? i(s) : 3 < a ? i(o, t, s) : i(o, t)) ||
+            s);
     return 3 < a && s && Object.defineProperty(o, t, s), s
 };
 Object.defineProperty(exports, "__esModule", {
@@ -23,5 +24,6 @@ let UiDangoDataComponent = class UiDangoDataComponent extends UiModelComponentBa
         return this.wpc
     }
 };
-UiDangoDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(29)], UiDangoDataComponent), exports.UiDangoDataComponent = UiDangoDataComponent;
+UiDangoDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(29)], UiDangoDataComponent),
+    exports.UiDangoDataComponent = UiDangoDataComponent;
 //# sourceMappingURL=UiDangoDataComponent.js.map

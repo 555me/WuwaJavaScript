@@ -36,7 +36,8 @@ class ConsumeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
                             LongPressConfigId: 1
                         }
                     };
-                    l.BottomTextId = "VisionLevel", l.BottomTextParameter = [d.GetPhantomLevel()], l.VisionFetterGroupId = d.GetFetterGroupId(), void this.Apply(l)
+                    l.BottomTextId = "VisionLevel", l.BottomTextParameter = [d.GetPhantomLevel()], l
+                        .VisionFetterGroupId = d.GetFetterGroupId(), void this.Apply(l)
                 } else if (2 === i) {
                     d = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(n);
                     const l = {

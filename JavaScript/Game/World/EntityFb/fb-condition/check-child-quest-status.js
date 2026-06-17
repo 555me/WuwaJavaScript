@@ -11,10 +11,12 @@ class CheckChildQuestStatus {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsCheckChildQuestStatus(t, s) {
-        return (s || new CheckChildQuestStatus).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new CheckChildQuestStatus)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckChildQuestStatus(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CheckChildQuestStatus).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CheckChildQuestStatus)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CheckChildQuestStatus {
         return t.endObject()
     }
     static createCheckChildQuestStatus(t, s, e, i) {
-        return CheckChildQuestStatus.startCheckChildQuestStatus(t), CheckChildQuestStatus.addType(t, s), CheckChildQuestStatus.addNodeId(t, e), CheckChildQuestStatus.addStatus(t, i), CheckChildQuestStatus.endCheckChildQuestStatus(t)
+        return CheckChildQuestStatus.startCheckChildQuestStatus(t), CheckChildQuestStatus.addType(t, s),
+            CheckChildQuestStatus.addNodeId(t, e), CheckChildQuestStatus.addStatus(t, i), CheckChildQuestStatus
+            .endCheckChildQuestStatus(t)
     }
 }
 exports.CheckChildQuestStatus = CheckChildQuestStatus;

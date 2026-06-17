@@ -13,12 +13,14 @@ class DamageModel extends ModelBase_1.ModelBase {
     }
     OnInit() {
         var e;
-        return (Info_1.Info.IsPs5Platform() || CloudGameManager_1.CloudGameManager.IsCloudGame) && (this.z9l = new Map, e = DamageByAll_1.configDamageByAll.GetConfigList()) && e.forEach(e => {
+        return (Info_1.Info.IsPs5Platform() || CloudGameManager_1.CloudGameManager.IsCloudGame) && (this.z9l =
+            new Map, e = DamageByAll_1.configDamageByAll.GetConfigList()) && e.forEach(e => {
             this.z9l.set(e.Id, e)
         }), !0
     }
     GetDamageConfigById(e) {
-        return Info_1.Info.IsPs5Platform() || CloudGameManager_1.CloudGameManager.IsCloudGame ? 0 < e ? this.z9l.get(e) : void 0 : 0 < e ? DamageById_1.configDamageById.GetConfig(e) : void 0
+        return Info_1.Info.IsPs5Platform() || CloudGameManager_1.CloudGameManager.IsCloudGame ? 0 < e ? this.z9l
+            .get(e) : void 0 : 0 < e ? DamageById_1.configDamageById.GetConfig(e) : void 0
     }
     OnClear() {
         return this.z9l?.clear(), !0

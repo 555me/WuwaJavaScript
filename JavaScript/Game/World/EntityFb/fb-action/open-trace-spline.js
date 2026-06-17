@@ -11,10 +11,12 @@ class OpenTraceSpline {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsOpenTraceSpline(e, t) {
-        return (t || new OpenTraceSpline).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new OpenTraceSpline)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsOpenTraceSpline(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OpenTraceSpline).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OpenTraceSpline)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class OpenTraceSpline {
         return e.endObject()
     }
     static createOpenTraceSpline(e, t, i, r) {
-        return OpenTraceSpline.startOpenTraceSpline(e), OpenTraceSpline.addType(e, t), OpenTraceSpline.addSplineEntityId(e, i), OpenTraceSpline.addDuration(e, r), OpenTraceSpline.endOpenTraceSpline(e)
+        return OpenTraceSpline.startOpenTraceSpline(e), OpenTraceSpline.addType(e, t), OpenTraceSpline
+            .addSplineEntityId(e, i), OpenTraceSpline.addDuration(e, r), OpenTraceSpline.endOpenTraceSpline(e)
     }
 }
 exports.OpenTraceSpline = OpenTraceSpline;

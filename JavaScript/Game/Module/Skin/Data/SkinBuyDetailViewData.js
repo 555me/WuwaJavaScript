@@ -38,7 +38,9 @@ class SkinBuyDetailViewData {
         var t = [],
             e = {
                 IncId: 0,
-                ItemId: ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(this.GetCurrentSkinData().GetItemId()).HeadId
+                ItemId: ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(this.GetCurrentSkinData()
+                        .GetItemId())
+                    .HeadId
             };
         return t.push([e, 0]), t
     }
@@ -71,25 +73,32 @@ class SkinBuyDetailViewData {
         this.fyl.length <= 1 || (this.NOe = (this.NOe + 1) % this.fyl.length)
     }
     GetIfNeedShowSwitchItem() {
-        return 0 < this.GetCurrentSkinData().GetSuitWeaponSkinId()
+        return 0 < this.GetCurrentSkinData()
+            .GetSuitWeaponSkinId()
     }
     GetDiscountText() {
-        return this.GetCurrentGoodsData() ? this.GetCurrentGoodsData().GetDiscountText() : ""
+        return this.GetCurrentGoodsData() ? this.GetCurrentGoodsData()
+            .GetDiscountText() : ""
     }
     GetDiscountTimeData() {
-        if (this.GetCurrentGoodsData()) return this.GetCurrentGoodsData().GetDiscountTimeData()
+        if (this.GetCurrentGoodsData()) return this.GetCurrentGoodsData()
+            .GetDiscountTimeData()
     }
     GetIfDirect() {
-        return !!this.GetCurrentGoodsData() && this.GetCurrentGoodsData().GetIfDirect()
+        return !!this.GetCurrentGoodsData() && this.GetCurrentGoodsData()
+            .GetIfDirect()
     }
     GetPriceData() {
-        if (this.GetCurrentGoodsData()) return this.GetCurrentGoodsData().GetPriceData()
+        if (this.GetCurrentGoodsData()) return this.GetCurrentGoodsData()
+            .GetPriceData()
     }
     GetDirectPriceText() {
-        return this.GetCurrentGoodsData() ? this.GetCurrentGoodsData().GetDirectPriceText() : ""
+        return this.GetCurrentGoodsData() ? this.GetCurrentGoodsData()
+            .GetDirectPriceText() : ""
     }
     GetIfHaveSkinNeedRole() {
-        return this.GetCurrentSkinData().GetIfHaveRole()
+        return this.GetCurrentSkinData()
+            .GetIfHaveRole()
     }
 }
 exports.SkinBuyDetailViewData = SkinBuyDetailViewData;

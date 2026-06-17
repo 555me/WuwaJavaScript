@@ -8,11 +8,13 @@ class ViewHotKeyHandleContainer {
     }
     Add(t) {
         var s, e = t.ViewName;
-        e && ((s = this.iIa.get(e)) ? s.push(t) : this.iIa.set(e, [t]), (s = this.HZc.get(e)) && t.BindOpenViewCallback(s), s = this.$Zc.get(e)) && t.BindCloseViewCallback(s)
+        e && ((s = this.iIa.get(e)) ? s.push(t) : this.iIa.set(e, [t]), (s = this.HZc.get(e)) && t
+            .BindOpenViewCallback(s), s = this.$Zc.get(e)) && t.BindCloseViewCallback(s)
     }
     Remove(t) {
         var s, e, o = t.ViewName;
-        !o || !(s = this.iIa.get(o)) || (e = s.indexOf(t)) < 0 || (t.Destroy(), s.splice(e, 1), 0 === s.length && this.iIa.delete(o))
+        !o || !(s = this.iIa.get(o)) || (e = s.indexOf(t)) < 0 || (t.Destroy(), s.splice(e, 1), 0 === s.length &&
+            this.iIa.delete(o))
     }
     Clear() {
         for (const t of this.iIa.values())

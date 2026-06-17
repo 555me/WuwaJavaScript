@@ -11,10 +11,12 @@ class CompareEntityStateCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCompareEntityStateCondition(t, i) {
-        return (i || new CompareEntityStateCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CompareEntityStateCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCompareEntityStateCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareEntityStateCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CompareEntityStateCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,10 @@ class CompareEntityStateCondition {
         return t.endObject()
     }
     static createCompareEntityStateCondition(t, i, e, n, o) {
-        return CompareEntityStateCondition.startCompareEntityStateCondition(t), CompareEntityStateCondition.addType(t, i), CompareEntityStateCondition.addEntityId(t, e), CompareEntityStateCondition.addCompare(t, n), CompareEntityStateCondition.addState(t, o), CompareEntityStateCondition.endCompareEntityStateCondition(t)
+        return CompareEntityStateCondition.startCompareEntityStateCondition(t), CompareEntityStateCondition.addType(
+                t, i), CompareEntityStateCondition.addEntityId(t, e), CompareEntityStateCondition.addCompare(t, n),
+            CompareEntityStateCondition.addState(t, o), CompareEntityStateCondition.endCompareEntityStateCondition(
+                t)
     }
 }
 exports.CompareEntityStateCondition = CompareEntityStateCondition;

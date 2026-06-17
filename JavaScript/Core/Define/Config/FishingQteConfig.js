@@ -31,25 +31,31 @@ class FishingQteConfig {
         return this.perfectsize()
     }
     get PerfectAppearRate() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.perfectappearrateLength(), this.perfectappearrateKey, this.perfectappearrateValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.perfectappearrateLength(), this.perfectappearrateKey, this
+            .perfectappearrateValue, this)
     }
     perfectappearrateKey(t) {
-        return this.perfectappearrate(t)?.key()
+        return this.perfectappearrate(t)
+            ?.key()
     }
     perfectappearrateValue(t) {
-        return this.perfectappearrate(t)?.value()
+        return this.perfectappearrate(t)
+            ?.value()
     }
     get PerfectScore() {
         return this.perfectscore()
     }
     get CursorSpeed() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.cursorspeedLength(), this.cursorspeedKey, this.cursorspeedValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.cursorspeedLength(), this.cursorspeedKey, this
+            .cursorspeedValue, this)
     }
     cursorspeedKey(t) {
-        return this.cursorspeed(t)?.key()
+        return this.cursorspeed(t)
+            ?.key()
     }
     cursorspeedValue(t) {
-        return this.cursorspeed(t)?.value()
+        return this.cursorspeed(t)
+            ?.value()
     }
     get HitColdTime() {
         return this.hitcoldtime()
@@ -64,13 +70,16 @@ class FishingQteConfig {
         return GameUtils_1.GameUtils.ConvertToArray(this.hiddenintervalLength(), this.hiddeninterval, this)
     }
     get RouletteRotateSpeed() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rouletterotatespeedLength(), this.rouletterotatespeedKey, this.rouletterotatespeedValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.rouletterotatespeedLength(), this.rouletterotatespeedKey,
+            this.rouletterotatespeedValue, this)
     }
     rouletterotatespeedKey(t) {
-        return this.rouletterotatespeed(t)?.key()
+        return this.rouletterotatespeed(t)
+            ?.key()
     }
     rouletterotatespeedValue(t) {
-        return this.rouletterotatespeed(t)?.value()
+        return this.rouletterotatespeed(t)
+            ?.value()
     }
     get MistakeScore() {
         return this.mistakescore()
@@ -85,7 +94,8 @@ class FishingQteConfig {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsFishingQteConfig(t, e) {
-        return (e || new FishingQteConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FishingQteConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -94,7 +104,8 @@ class FishingQteConfig {
     comment(t) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     GetRandomareaAt(t) {
         return this.randomarea(t)
@@ -109,14 +120,17 @@ class FishingQteConfig {
     }
     randomareaArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetInvalidareaAt(t, e) {
         return this.invalidarea(t)
     }
     invalidarea(t, e) {
         var r = this.J7.__offset(this.z7, 10);
-        return r ? (e || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new IntArray_1.IntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     invalidareaLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -139,7 +153,8 @@ class FishingQteConfig {
     }
     perfectappearrate(t, e) {
         var r = this.J7.__offset(this.z7, 18);
-        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     perfectappearrateLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -154,7 +169,8 @@ class FishingQteConfig {
     }
     cursorspeed(t, e) {
         var r = this.J7.__offset(this.z7, 22);
-        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     cursorspeedLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -185,14 +201,17 @@ class FishingQteConfig {
     }
     hiddenintervalArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRouletterotatespeedAt(t, e) {
         return this.rouletterotatespeed(t)
     }
     rouletterotatespeed(t, e) {
         var r = this.J7.__offset(this.z7, 32);
-        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     rouletterotatespeedLength() {
         var t = this.J7.__offset(this.z7, 32);

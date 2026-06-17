@@ -15,7 +15,8 @@ class PinballLevelInfoStarItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, r) {
         var i = e.ConfigConditionDesc ?? "",
             s = e.ConfigTargetValue ?? 0;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, s), this.GetSprite(0)?.SetUIActive(e.Passed)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, s), this.GetSprite(0)
+            ?.SetUIActive(e.Passed)
     }
 }
 exports.PinballLevelInfoStarItem = PinballLevelInfoStarItem;

@@ -7,7 +7,8 @@ class RoleDevPhantomViewItemDataBase {
         this.RoleIdInternal = 0, this.RoleTypeInternal = 0, this.RoleDevViewModelInternal = void 0
     }
     InitByRoleId(t, e, s) {
-        this.RoleIdInternal = t, this.RoleTypeInternal = e, this.RoleDevViewModelInternal = s, this.InitByRoleType(t)
+        this.RoleIdInternal = t, this.RoleTypeInternal = e, this.RoleDevViewModelInternal = s, this.InitByRoleType(
+            t)
     }
     get RoleId() {
         return this.RoleIdInternal

@@ -11,7 +11,8 @@ class LevelEventFakePlayerInput extends LevelGeneralBase_1.LevelEventBase {
         super(...arguments), this.OPt = void 0
     }
     ExecuteNew(e, n) {
-        e || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[LevelEventFakePlayerInput] 参数配置错误"), this.OPt = e;
+        e || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[LevelEventFakePlayerInput] 参数配置错误"),
+            this.OPt = e;
         let t = InputEnums_1.EInputAction.None;
         switch (this.OPt.Input) {
             case 1:
@@ -35,7 +36,10 @@ class LevelEventFakePlayerInput extends LevelGeneralBase_1.LevelEventBase {
             case 6:
                 t = InputEnums_1.EInputAction.大招
         }
-        t === InputEnums_1.EInputAction.None ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[LevelEventFakePlayerInput] 未知的输入类型", ["Input", this.OPt.Input]) : (ControllerHolder_1.ControllerHolder.InputController.InputAction(t, 1), ControllerHolder_1.ControllerHolder.InputController.InputAction(t, 2))
+        t === InputEnums_1.EInputAction.None ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31,
+            "[LevelEventFakePlayerInput] 未知的输入类型", ["Input", this.OPt.Input]) : (ControllerHolder_1
+            .ControllerHolder.InputController.InputAction(t, 1), ControllerHolder_1.ControllerHolder
+            .InputController.InputAction(t, 2))
     }
 }
 exports.LevelEventFakePlayerInput = LevelEventFakePlayerInput;

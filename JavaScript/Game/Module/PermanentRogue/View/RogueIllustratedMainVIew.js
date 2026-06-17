@@ -14,17 +14,18 @@ const UE = require("ue"),
     RogueOutButtonItem_1 = require("./RogueOutButtonItem");
 class RogueIllustratedView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.x5c = void 0, this.D5c = void 0, this.U5c = void 0, this._5e = () => {
-            this.CloseMe()
-        }, this.B5c = () => {
-            UiManager_1.UiManager.OpenView("RogueTokenIllustratedView")
-        }, this.k5c = () => {
-            UiManager_1.UiManager.OpenView("RogueEventIllustratedView", !0)
-        }, this.O5c = () => {
-            UiManager_1.UiManager.OpenView("RogueEventIllustratedView", !1)
-        }, this.q5c = () => {}, this.QOe = () => {}, this.G5c = () => {
-            this.UnbindRedDot(), this.BindRedDot(), this.RefreshBtn()
-        }
+        super(...arguments), this.lqe = void 0, this.x5c = void 0, this.D5c = void 0, this.U5c = void 0, this
+            ._5e = () => {
+                this.CloseMe()
+            }, this.B5c = () => {
+                UiManager_1.UiManager.OpenView("RogueTokenIllustratedView")
+            }, this.k5c = () => {
+                UiManager_1.UiManager.OpenView("RogueEventIllustratedView", !0)
+            }, this.O5c = () => {
+                UiManager_1.UiManager.OpenView("RogueEventIllustratedView", !1)
+            }, this.q5c = () => {}, this.QOe = () => {}, this.G5c = () => {
+                this.UnbindRedDot(), this.BindRedDot(), this.RefreshBtn()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,12 +41,21 @@ class RogueIllustratedView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this._5e), this.lqe.SetHelpBtnActive(!1);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            ._5e), this.lqe.SetHelpBtnActive(!1);
         var t = [];
-        this.x5c = new RogueOutButtonItem_1.RogueButtonItemCollection, this.x5c.SetOnClickCall(this.B5c), t.push(this.x5c.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.D5c = new RogueOutButtonItem_1.RogueButtonItemCollection, this.D5c.SetOnClickCall(this.k5c), t.push(this.D5c.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.U5c = new RogueOutButtonItem_1.RogueButtonItemCollection, this.U5c.SetOnClickCall(this.O5c), t.push(this.U5c.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(t)
+        this.x5c = new RogueOutButtonItem_1.RogueButtonItemCollection, this.x5c.SetOnClickCall(this.B5c), t
+            .push(this.x5c.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())), this.D5c = new RogueOutButtonItem_1.RogueButtonItemCollection, this.D5c
+            .SetOnClickCall(this.k5c), t.push(this.D5c.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())), this.U5c = new RogueOutButtonItem_1.RogueButtonItemCollection, this.U5c
+            .SetOnClickCall(this.O5c), t.push(this.U5c.CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner())), await Promise.all(t)
     }
     OnStart() {
-        this.GetButton(4).RootUIComp.SetUIActive(!1), this.GetButton(5).RootUIComp.SetUIActive(!1)
+        this.GetButton(4)
+            .RootUIComp.SetUIActive(!1), this.GetButton(5)
+            .RootUIComp.SetUIActive(!1)
     }
     OnBeforeShow() {
         this.RefreshBtn(), this.BindRedDot()
@@ -64,7 +74,8 @@ class RogueIllustratedView extends UiViewBase_1.UiViewBase {
     }
     RefreshBtn() {
         var t = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetTypeIllustratedCountInfo(),
-            e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Rogue_Collection_Progress", "Rogue_Collection_Progress"),
+            e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Rogue_Collection_Progress",
+                "Rogue_Collection_Progress"),
             i = t.get(0),
             s = StringUtils_1.StringUtils.Format(e ?? "", i ? i[0].toString() : "0", i ? i[1].toString() : "0"),
             s = (this.x5c?.SetNum(s), this.x5c?.SetButtonDone(!i || i[0] === i[1]), t.get(1)),
@@ -74,7 +85,8 @@ class RogueIllustratedView extends UiViewBase_1.UiViewBase {
         this.U5c?.SetNum(s), this.U5c?.SetButtonDone(!i || i[0] === i[1])
     }
     BindRedDot() {
-        this.x5c?.BindRedDot("RogueResIllustratedTokenTab", 0), this.D5c?.BindRedDot("RogueResIllustratedNormalTab", 0), this.U5c?.BindRedDot("RogueResIllustratedMapTab", 0)
+        this.x5c?.BindRedDot("RogueResIllustratedTokenTab", 0), this.D5c?.BindRedDot(
+            "RogueResIllustratedNormalTab", 0), this.U5c?.BindRedDot("RogueResIllustratedMapTab", 0)
     }
     UnbindRedDot() {
         this.x5c.UnBindRedDot(), this.D5c.UnBindRedDot(), this.U5c.UnBindRedDot()

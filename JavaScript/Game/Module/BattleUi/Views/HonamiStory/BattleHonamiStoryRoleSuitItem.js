@@ -21,7 +21,8 @@ class BattleHonamiStoryRoleSuitItem extends UiPanelBase_1.UiPanelBase {
     Refresh(e, t) {
         t = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetPluginSubType(t);
         let i = t.ActiveSpritePath;
-        e && (0 <= (e = e.CurCount - e.NeedCount) ? i = t.ActiveAllSpritePath : -1 == e && (i = t.ActiveOneSpritePath)), this.SetSpriteByPath(i, this.GetSprite(0), !0)
+        e && (0 <= (e = e.CurCount - e.NeedCount) ? i = t.ActiveAllSpritePath : -1 == e && (i = t
+            .ActiveOneSpritePath)), this.SetSpriteByPath(i, this.GetSprite(0), !0)
     }
     PlayBurst() {
         this.yvm?.StopPrevSequence(!1, !0), this.yvm?.PlaySequence("Burst")

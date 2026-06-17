@@ -22,11 +22,13 @@ class BusinessTipsCurrencyItem extends CommonCurrencyItem_1.CommonCurrencyItem {
         this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(e => {
             t = Math.min(t + e, r);
             e = i + Math.floor((s - i) * (e / r) * Math.random());
-            i = e, this.RefreshCountText(e.toString()), t >= r && (this.RefreshCountText(s.toString()), this.xHe())
+            i = e, this.RefreshCountText(e.toString()), t >= r && (this.RefreshCountText(s.toString()),
+                this.xHe())
         }, TimerSystem_1.MIN_TIME)
     }
     xHe() {
-        this.GOe && TimerSystem_1.GameplayTimerSystem.Has(this.GOe) && (TimerSystem_1.GameplayTimerSystem.Remove(this.GOe), this.GOe = void 0)
+        this.GOe && TimerSystem_1.GameplayTimerSystem.Has(this.GOe) && (TimerSystem_1.GameplayTimerSystem
+            .Remove(this.GOe), this.GOe = void 0)
     }
 }
 exports.BusinessTipsCurrencyItem = BusinessTipsCurrencyItem;

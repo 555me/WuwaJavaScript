@@ -32,7 +32,8 @@ class FloroRanchWeeklyChoice {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsFloroRanchWeeklyChoice(t, e) {
-        return (e || new FloroRanchWeeklyChoice).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FloroRanchWeeklyChoice)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -41,7 +42,8 @@ class FloroRanchWeeklyChoice {
     desc(t) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     GetNameparamAt(t) {
         return this.nameparam(t)
@@ -49,7 +51,8 @@ class FloroRanchWeeklyChoice {
     nameparam(t, e) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, e) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     nameparamLength() {
         var t = this.J7.__offset(this.z7, 8);

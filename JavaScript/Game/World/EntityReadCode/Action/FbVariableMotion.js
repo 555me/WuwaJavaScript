@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbVariableMotion = void 0;
 class FbVariableMotion {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.KEh = !1, this.$Eh = 0, this.XEh = !1, this.YEh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.KEh = !1, this.$Eh = 0, this.XEh = !1, this
+            .YEh = 0
     }
     static Create(t) {
         if (t) return new FbVariableMotion(t)

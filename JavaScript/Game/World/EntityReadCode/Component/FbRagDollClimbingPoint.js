@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbRagDollClimbingPoint {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.BGh = !1, this.qGh = void 0, this.kGh = !1, this.GGh = void 0, this.OGh = !1, this.FGh = void 0, this.NGh = !1, this.VGh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.BGh = !1, this.qGh = void 0, this.kGh = !1,
+            this.GGh = void 0, this.OGh = !1, this.FGh = void 0, this.NGh = !1, this.VGh = !1
     }
     static Create(t) {
         if (t) return new FbRagDollClimbingPoint(t)

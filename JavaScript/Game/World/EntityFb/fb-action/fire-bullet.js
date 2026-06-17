@@ -12,10 +12,12 @@ class FireBullet {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFireBullet(t, e) {
-        return (e || new FireBullet).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FireBullet)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFireBullet(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FireBullet).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FireBullet)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     typeType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class FireBullet {
         return t.endObject()
     }
     static createFireBullet(t, e, i) {
-        return FireBullet.startFireBullet(t), FireBullet.addTypeType(t, e), FireBullet.addType(t, i), FireBullet.endFireBullet(t)
+        return FireBullet.startFireBullet(t), FireBullet.addTypeType(t, e), FireBullet.addType(t, i), FireBullet
+            .endFireBullet(t)
     }
 }
 exports.FireBullet = FireBullet;

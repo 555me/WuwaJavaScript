@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionMatchRoleOption = exports.unionToUnionMatchRoleOption = exports.UnionMatchRoleOption = void 0;
+        value: !0
+    }), exports.unionListToUnionMatchRoleOption = exports.unionToUnionMatchRoleOption = exports.UnionMatchRoleOption =
+    void 0;
 const match_phantom_role_js_1 = require("../fb-match/match-phantom-role.js"),
     match_player_role_js_1 = require("../fb-match/match-player-role.js");
 var UnionMatchRoleOption;
@@ -30,7 +31,9 @@ function unionListToUnionMatchRoleOption(t, o, e) {
         default:
             return
     }
-}! function(t) {
+}! function (t) {
     t[t.NONE = 0] = "NONE", t[t.MatchPhantomRole = 1] = "MatchPhantomRole", t[t.MatchPlayerRole = 2] = "MatchPlayerRole"
-}(UnionMatchRoleOption = exports.UnionMatchRoleOption || (exports.UnionMatchRoleOption = {})), exports.unionToUnionMatchRoleOption = unionToUnionMatchRoleOption, exports.unionListToUnionMatchRoleOption = unionListToUnionMatchRoleOption;
+}(UnionMatchRoleOption = exports.UnionMatchRoleOption || (exports.UnionMatchRoleOption = {})), exports
+    .unionToUnionMatchRoleOption = unionToUnionMatchRoleOption, exports.unionListToUnionMatchRoleOption =
+    unionListToUnionMatchRoleOption;
 //# sourceMappingURL=union-match-role-option.js.map

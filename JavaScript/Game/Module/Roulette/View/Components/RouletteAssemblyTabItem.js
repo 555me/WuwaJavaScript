@@ -10,12 +10,15 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class RouletteAssemblyTabItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SelectedTypeId = -1, this.ToggleCallBack = void 0, this.eGe = void 0, this.Hwn = () => {
-            var t = new RouletteAssemblyTab;
-            return t.ToggleCallBack = this.kqe, t
-        }, this.kqe = (t, e) => {
-            e && this.SelectedTypeId !== t && (-1 !== this.SelectedTypeId && this.eGe.GetLayoutItemByKey(this.SelectedTypeId).SetToggleState(!1, !1), this.SelectedTypeId = t, this.ToggleCallBack?.(t))
-        }
+        super(...arguments), this.SelectedTypeId = -1, this.ToggleCallBack = void 0, this.eGe = void 0, this
+            .Hwn = () => {
+                var t = new RouletteAssemblyTab;
+                return t.ToggleCallBack = this.kqe, t
+            }, this.kqe = (t, e) => {
+                e && this.SelectedTypeId !== t && (-1 !== this.SelectedTypeId && this.eGe.GetLayoutItemByKey(
+                        this.SelectedTypeId)
+                    .SetToggleState(!1, !1), this.SelectedTypeId = t, this.ToggleCallBack?.(t))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,7 +33,8 @@ class RouletteAssemblyTabItem extends UiPanelBase_1.UiPanelBase {
         await this.eGe.RefreshByDataAsync(t)
     }
     SelectTab(t) {
-        this.eGe.GetLayoutItemByKey(t).SetToggleState(!0, !0)
+        this.eGe.GetLayoutItemByKey(t)
+            .SetToggleState(!0, !0)
     }
 }
 exports.RouletteAssemblyTabItem = RouletteAssemblyTabItem;
@@ -52,11 +56,13 @@ class RouletteAssemblyTab extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, i) {
         this.q8e = t;
         t = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreRouletteTypeById(t);
-        this.SetTextureShowUntilLoaded(t.TabIcon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.TabName), this.SetToggleState(e, !1)
+        this.SetTextureShowUntilLoaded(t.TabIcon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(2), t.TabName), this.SetToggleState(e, !1)
     }
     SetToggleState(t, e) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(t, e)
+        this.GetExtendToggle(0)
+            .SetToggleState(t, e)
     }
     GetKey(t, e) {
         return t

@@ -11,10 +11,12 @@ class SetupMoraleSystem {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetupMoraleSystem(t, e) {
-        return (e || new SetupMoraleSystem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetupMoraleSystem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetupMoraleSystem(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetupMoraleSystem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetupMoraleSystem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     moralePlayId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class SetupMoraleSystem {
         return t.endObject()
     }
     static createSetupMoraleSystem(t, e, s) {
-        return SetupMoraleSystem.startSetupMoraleSystem(t), SetupMoraleSystem.addMoralePlayId(t, e), SetupMoraleSystem.addIsOn(t, s), SetupMoraleSystem.endSetupMoraleSystem(t)
+        return SetupMoraleSystem.startSetupMoraleSystem(t), SetupMoraleSystem.addMoralePlayId(t, e),
+            SetupMoraleSystem.addIsOn(t, s), SetupMoraleSystem.endSetupMoraleSystem(t)
     }
 }
 exports.SetupMoraleSystem = SetupMoraleSystem;

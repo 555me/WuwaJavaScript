@@ -29,7 +29,8 @@ class ExhibitPhantom {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsExhibitPhantom(t, i) {
-        return (i || new ExhibitPhantom).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ExhibitPhantom)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -52,7 +53,9 @@ class ExhibitPhantom {
     }
     zoomArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetLocationAt(t) {
         return this.location(t)
@@ -67,7 +70,9 @@ class ExhibitPhantom {
     }
     locationArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRotatorAt(t) {
         return this.rotator(t)
@@ -82,7 +87,9 @@ class ExhibitPhantom {
     }
     rotatorArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     lock() {
         var t = this.J7.__offset(this.z7, 14);

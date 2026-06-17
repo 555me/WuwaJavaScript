@@ -12,14 +12,17 @@ class FadeOutScreen {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsFadeOutScreen(e, t) {
-        return (t || new FadeOutScreen).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new FadeOutScreen)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsFadeOutScreen(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FadeOutScreen).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FadeOutScreen)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     ease(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? (e || new ease_data_js_1.EaseData).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (e || new ease_data_js_1.EaseData)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     static startFadeOutScreen(e) {
         e.startObject(1)

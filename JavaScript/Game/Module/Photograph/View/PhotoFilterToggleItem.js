@@ -9,9 +9,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class PhotoFilterToggleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.PKi = !0, this.y1_ = void 0, this.S1_ = void 0, this.SPe = void 0, this.UFe = () => {
-            this.PKi = !this.PKi, ModelManager_1.ModelManager.PhotographModel.SetFilterToggleState(this.PKi), this.BKi()
-        }
+        super(...arguments), this.PKi = !0, this.y1_ = void 0, this.S1_ = void 0, this.SPe = void 0, this.UFe =
+            () => {
+                this.PKi = !this.PKi, ModelManager_1.ModelManager.PhotographModel.SetFilterToggleState(this
+                    .PKi), this.BKi()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,7 +24,8 @@ class PhotoFilterToggleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetButton(1).RootUIComp)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetButton(1)
+            .RootUIComp)
     }
     OnBeforeShow() {
         this.PKi = ModelManager_1.ModelManager.PhotographModel.GetFilterToggleState(), this.BKi(!1)

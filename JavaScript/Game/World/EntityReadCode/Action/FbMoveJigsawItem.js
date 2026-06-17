@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbPieceIndex_1 = require("./FbPieceIndex");
 class FbMoveJigsawItem {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.gAh = !1, this.fAh = 0, this.pAh = !1, this.vAh = 0, this.yAh = !1, this.SAh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.gAh = !1, this.fAh = 0, this.pAh = !1, this
+            .vAh = 0, this.yAh = !1, this.SAh = void 0
     }
     static Create(t) {
         if (t) return new FbMoveJigsawItem(t)
@@ -20,7 +21,8 @@ class FbMoveJigsawItem {
         return this.pAh || (this.pAh = !0, this.vAh = this.FbDataInternal.foundationEntityId()), this.vAh
     }
     get Destination() {
-        return this.yAh || (this.yAh = !0, this.SAh = FbPieceIndex_1.FbPieceIndex.Create(this.FbDataInternal.destination())), this.SAh
+        return this.yAh || (this.yAh = !0, this.SAh = FbPieceIndex_1.FbPieceIndex.Create(this.FbDataInternal
+            .destination())), this.SAh
     }
 }
 exports.FbMoveJigsawItem = FbMoveJigsawItem;

@@ -4,8 +4,10 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.TotalTopUpConfig = void 0;
 const TotalTopUpRewardAll_1 = require("../../../../../Core/Define/ConfigQuery/TotalTopUpRewardAll"),
     TotalTopUpRewardById_1 = require("../../../../../Core/Define/ConfigQuery/TotalTopUpRewardById"),
-    TotalTopUpRoleViewConfigByItemId_1 = require("../../../../../Core/Define/ConfigQuery/TotalTopUpRoleViewConfigByItemId"),
-    TotalTopUpViewConfigByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/TotalTopUpViewConfigByActivityId"),
+    TotalTopUpRoleViewConfigByItemId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/TotalTopUpRoleViewConfigByItemId"),
+    TotalTopUpViewConfigByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/TotalTopUpViewConfigByActivityId"),
     ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class TotalTopUpConfig extends ConfigBase_1.ConfigBase {
     GetRewardConfigById(e) {

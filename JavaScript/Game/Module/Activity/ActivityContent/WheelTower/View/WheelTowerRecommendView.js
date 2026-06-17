@@ -20,9 +20,11 @@ class WheelTowerRecommendView extends UiViewBase_1.UiViewBase {
                 var r = ModelManager_1.ModelManager.RoleModel.GetCorrectMainRoleConfig(e);
                 return r ? r.Id : e
             });
-            ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList = o, ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = e.$As[0], e.sjC.forEach((e, r) => {
-                ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(o[r], e, "WheelTower")
-            }), this.CloseMe()
+            ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList = o, ModelManager_1.ModelManager
+                .WheelTowerModel.SelectedBuff = e.$As[0], e.sjC.forEach((e, r) => {
+                    ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(o[r], e,
+                        "WheelTower")
+                }), this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -32,14 +34,21 @@ class WheelTowerRecommendView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Ea_ = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.Grf), await ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestRecommendInfo();
-        var e = ModelManager_1.ModelManager.WheelTowerModel.GetCurrentLevelRecord().gG_,
+        this.Ea_ = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this
+            .Grf), await ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController
+            .RequestRecommendInfo();
+        var e = ModelManager_1.ModelManager.WheelTowerModel.GetCurrentLevelRecord()
+            .gG_,
             r = ModelManager_1.ModelManager.WheelTowerModel.SelectedBossId,
-            r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(r).RecommendId,
+            r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(r)
+            .RecommendId,
             e = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetLevelRecommendTeam(e, r);
-        this.GetText(1)?.SetUIActive(0 === e.length), await this.Ea_.RefreshByDataAsync(e), e.forEach(e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] BossRush刷新推荐", ["RoleId", e.C5n[0]], ["SkillBranchId", e.sjC[0]])
-        })
+        this.GetText(1)
+            ?.SetUIActive(0 === e.length), await this.Ea_.RefreshByDataAsync(e), e.forEach(e => {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] BossRush刷新推荐", ["RoleId", e
+                    .C5n[0]
+                ], ["SkillBranchId", e.sjC[0]])
+            })
     }
 }
 exports.WheelTowerRecommendView = WheelTowerRecommendView;

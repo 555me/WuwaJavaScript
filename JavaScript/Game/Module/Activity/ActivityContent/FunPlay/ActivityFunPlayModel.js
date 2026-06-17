@@ -13,14 +13,17 @@ class ActivityFunPlayModel extends ModelBase_1.ModelBase {
     CreateChallengeData(e, a) {
         e && e.forEach((e, t) => {
             let r = this.GetChallengeData(e.e8n);
-            r ? r.Phrase(e) : ((r = new ActivityFunPlayChallengeData_1.ActivityFunPlayChallengeData(a)).Phrase(e), r.SetIndex(t), this.msd.set(e.e8n, r), this.fsd.push(r))
+            r ? r.Phrase(e) : ((r = new ActivityFunPlayChallengeData_1.ActivityFunPlayChallengeData(a))
+                .Phrase(e), r.SetIndex(t), this.msd.set(e.e8n, r), this.fsd.push(r))
         })
     }
     UpdateChallengeData(e) {
         if (e) {
             var t = this.GetChallengeData(e.e8n);
             if (t) return t.Phrase(e), t;
-            Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "服务器下发的更新关卡信息的id不存在", ["ChallengeId", e.e8n])
+            Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "服务器下发的更新关卡信息的id不存在", [
+                "ChallengeId", e.e8n
+            ])
         }
     }
     Csd() {
@@ -28,7 +31,11 @@ class ActivityFunPlayModel extends ModelBase_1.ModelBase {
         return e.sort((e, t) => {
             var r = e.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayCanReward),
                 a = t.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayCanReward);
-            return r !== a ? r ? -1 : 1 : r && a ? (r = e.Index, t.Index - r) : (a = e.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayRewarded)) !== t.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayRewarded) ? a ? 1 : -1 : (r = e.GetIsUnlock()) !== t.GetIsUnlock() ? r ? -1 : 1 : e.GetChallengeId() - t.GetChallengeId()
+            return r !== a ? r ? -1 : 1 : r && a ? (r = e.Index, t.Index - r) : (a = e
+                    .CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayRewarded)) !== t
+                .CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayRewarded) ? a ? 1 : -1 : (
+                    r = e.GetIsUnlock()) !== t.GetIsUnlock() ? r ? -1 : 1 : e.GetChallengeId() - t
+                .GetChallengeId()
         }), e
     }
     GetAllChallengeData() {

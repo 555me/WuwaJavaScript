@@ -23,7 +23,9 @@ class ShipTowerGetBuffView extends UiViewBase_1.UiViewBase {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam", this.OpenParam])
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.Es_(), this.H3e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
+        await super.OnBeforeStartAsync(), this.Es_(), this.H3e = new GenericScrollViewNew_1
+            .GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), () => new CommonItemSmallItemGrid_1
+                .CommonItemSmallItemGrid)
     }
     OnBeforeShow() {
         this.H3e?.RefreshByData(this.OpenParam.ItemDataList, () => {

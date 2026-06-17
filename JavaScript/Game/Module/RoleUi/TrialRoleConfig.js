@@ -20,12 +20,14 @@ class TrialRoleConfig extends ConfigBase_1.ConfigBase {
     }
     GetTrialRoleAllConfigByType(e) {
         const r = new Map;
-        return this.GetTrialRoleConfigListByType(e).forEach(e => {
-            var o = e.GroupId;
-            r.has(o) || r.set(o, []), r.get(o).push(e)
-        }), r.forEach(e => {
-            e.sort((e, o) => e.WorldLevel - o.WorldLevel)
-        }), r
+        return this.GetTrialRoleConfigListByType(e)
+            .forEach(e => {
+                var o = e.GroupId;
+                r.has(o) || r.set(o, []), r.get(o)
+                    .push(e)
+            }), r.forEach(e => {
+                e.sort((e, o) => e.WorldLevel - o.WorldLevel)
+            }), r
     }
     GetRoleConfigByTrialRoleId(e) {
         e = this.GetTrialRoleConfig(e);
@@ -36,7 +38,8 @@ class TrialRoleConfig extends ConfigBase_1.ConfigBase {
         if (e) return ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(e[0].ParentId)
     }
     GetTrialRoleGroupId(e) {
-        return this.GetTrialRoleConfig(e)?.GroupId
+        return this.GetTrialRoleConfig(e)
+            ?.GroupId
     }
 }
 exports.TrialRoleConfig = TrialRoleConfig;

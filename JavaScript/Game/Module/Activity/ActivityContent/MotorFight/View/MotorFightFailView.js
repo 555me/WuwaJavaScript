@@ -12,7 +12,8 @@ const UE = require("ue"),
 class MotorFightFailView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.ButtonMap = void 0, this.cbf = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.ReChallengeMotorFightDungeon()
+            ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController
+                .ReChallengeMotorFightDungeon()
         }, this.dbf = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.LeaveInstanceDungeon()
         }
@@ -31,11 +32,17 @@ class MotorFightFailView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var i = this.GetText(1),
-            t = i.GetOwner().GetComponentByClass(UE.UIEffectOutline.StaticClass());
-        LguiUtil_1.LguiUtil.SetLocalTextNew(i, "GenericPromptTypes_4_GeneralText"), i.SetColor(UE.Color.FromHex(FAIL_TEXT_COLOR)), i.outlineColor = UE.Color.FromHex(FAIL_OUTLINE_COLOR), t.SetOutlineColor(UE.Color.FromHex(FAIL_OUTLINE_COLOR)), this.PlaySequence("Fail"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "MotorFightGame_FailInfo"), this.GetText(14)?.SetUIActive(!0)
+            t = i.GetOwner()
+            .GetComponentByClass(UE.UIEffectOutline.StaticClass());
+        LguiUtil_1.LguiUtil.SetLocalTextNew(i, "GenericPromptTypes_4_GeneralText"), i.SetColor(UE.Color.FromHex(
+                FAIL_TEXT_COLOR)), i.outlineColor = UE.Color.FromHex(FAIL_OUTLINE_COLOR), t.SetOutlineColor(UE
+                .Color.FromHex(FAIL_OUTLINE_COLOR)), this.PlaySequence("Fail"), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(14), "MotorFightGame_FailInfo"), this.GetText(14)
+            ?.SetUIActive(!0)
     }
     async ZFe() {
-        this.GetItem(5)?.SetUIActive(!1);
+        this.GetItem(5)
+            ?.SetUIActive(!1);
         var i = this.i3e(this.GetItem(5), 0, this.dbf),
             t = this.i3e(this.GetItem(5), 1, this.cbf),
             i = (await Promise.all([i, t]), this.ButtonMap.get(0)),

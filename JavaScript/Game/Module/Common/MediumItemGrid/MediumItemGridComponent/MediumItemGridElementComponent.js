@@ -16,7 +16,10 @@ class MediumItemGridElementComponent extends MediumItemGridComponent_1.MediumIte
     }
     OnRefresh(e) {
         var t, n;
-        void 0 === e || !(e = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(e)) || "" === (t = e.Icon5) || 0 === t.length ? this.SetActive(!1) : (n = this.GetTexture(0), this.SetTextureShowUntilLoaded(t, n), n.SetColor(UE.Color.FromHex(e.ElementColor)), this.SetActive(!0))
+        void 0 === e || !(e = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(e)) || "" === (t = e
+            .Icon5) || 0 === t.length ? this.SetActive(!1) : (n = this.GetTexture(0), this
+            .SetTextureShowUntilLoaded(t, n), n.SetColor(UE.Color.FromHex(e.ElementColor)), this.SetActive(!
+                0))
     }
 }
 exports.MediumItemGridElementComponent = MediumItemGridElementComponent;

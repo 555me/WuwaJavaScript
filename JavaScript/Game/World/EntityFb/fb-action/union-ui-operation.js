@@ -35,7 +35,9 @@ function unionListToUnionUiOperation(e, n, i) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.DisableUiOperation = 1] = "DisableUiOperation", e[e.EnableSectionalUi = 2] = "EnableSectionalUi", e[e.EnableUiOperation = 3] = "EnableUiOperation"
-}(UnionUiOperation = exports.UnionUiOperation || (exports.UnionUiOperation = {})), exports.unionToUnionUiOperation = unionToUnionUiOperation, exports.unionListToUnionUiOperation = unionListToUnionUiOperation;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.DisableUiOperation = 1] = "DisableUiOperation", e[e.EnableSectionalUi = 2] =
+        "EnableSectionalUi", e[e.EnableUiOperation = 3] = "EnableUiOperation"
+}(UnionUiOperation = exports.UnionUiOperation || (exports.UnionUiOperation = {})), exports.unionToUnionUiOperation =
+    unionToUnionUiOperation, exports.unionListToUnionUiOperation = unionListToUnionUiOperation;
 //# sourceMappingURL=union-ui-operation.js.map

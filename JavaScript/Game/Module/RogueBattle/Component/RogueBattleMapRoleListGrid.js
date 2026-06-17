@@ -24,7 +24,12 @@ class MediumItemGridRogueRoleLevelComponent extends MediumItemGridComponent_1.Me
     OnRefresh(e) {
         var t = e.ConfigId,
             o = ModelManager_1.ModelManager.RogueBattleModel.IsRoleGot(t);
-        this.SetActive(o), o && (o = ModelManager_1.ModelManager.RogueBattleModel.GetIncIdByRoleId(t), t = ModelManager_1.ModelManager.RogueBattleModel.GetRoleInfoById(o), e.NeedLevel ? this.GetText(0)?.SetText("Lv." + ModelManager_1.ModelManager.MapRogueModel.GetRogueRoleLevel()) : this.GetText(0)?.SetText(""), this.GetText(3)?.SetText(t.F6n.toString()))
+        this.SetActive(o), o && (o = ModelManager_1.ModelManager.RogueBattleModel.GetIncIdByRoleId(t), t =
+            ModelManager_1.ModelManager.RogueBattleModel.GetRoleInfoById(o), e.NeedLevel ? this.GetText(0)
+            ?.SetText("Lv." + ModelManager_1.ModelManager.MapRogueModel.GetRogueRoleLevel()) : this.GetText(
+                0)
+            ?.SetText(""), this.GetText(3)
+            ?.SetText(t.F6n.toString()))
     }
 }
 exports.MediumItemGridRogueRoleLevelComponent = MediumItemGridRogueRoleLevelComponent;
@@ -33,7 +38,8 @@ class RogueBattleMapRoleLayoutGrid extends LoopScrollMediumItemGrid_1.LoopScroll
         super(...arguments), this.Wst = void 0
     }
     OnRefresh(e, t, o) {
-        var i = !(this.Wst = e).IsGain,
+        var i = !(this.Wst = e)
+            .IsGain,
             n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.ConfigId),
             r = ModelManager_1.ModelManager.RogueBattleModel.GetRoleIsRogueTrial(e.ConfigId);
         i ? (i = ModelManager_1.ModelManager.RogueBattleModel.GetRoleCantGet(e.ConfigId), i = {
@@ -61,7 +67,8 @@ class RogueBattleMapRoleLayoutGrid extends LoopScrollMediumItemGrid_1.LoopScroll
         this.SetComponentVisible(t, e)
     }
     OnExtendToggleStateChanged(e) {
-        1 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResMapSummaryTeamUpdate, this.Wst.ConfigId)
+        1 === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResMapSummaryTeamUpdate, this
+            .Wst.ConfigId)
     }
 }
 exports.RogueBattleMapRoleLayoutGrid = RogueBattleMapRoleLayoutGrid;

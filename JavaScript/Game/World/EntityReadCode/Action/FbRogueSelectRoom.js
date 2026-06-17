@@ -12,7 +12,10 @@ class FbRogueSelectRoom {
     }
     get Config() {
         var e, o;
-        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), o = UnionRogueSelectRoomHelper_1.UnionRogueSelectRoomHelper.GetUnionRogueSelectRoomObject(e)) && (this.TAe = UnionRogueSelectRoomHelper_1.UnionRogueSelectRoomHelper.ReadUnionRogueSelectRoom(e, this.FbDataInternal.config(o))), this.TAe
+        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), o = UnionRogueSelectRoomHelper_1
+            .UnionRogueSelectRoomHelper.GetUnionRogueSelectRoomObject(e)) && (this.TAe =
+            UnionRogueSelectRoomHelper_1.UnionRogueSelectRoomHelper.ReadUnionRogueSelectRoom(e, this
+                .FbDataInternal.config(o))), this.TAe
     }
 }
 exports.FbRogueSelectRoom = FbRogueSelectRoom;

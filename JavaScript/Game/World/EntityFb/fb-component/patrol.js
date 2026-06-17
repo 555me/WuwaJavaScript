@@ -12,10 +12,12 @@ class Patrol {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsPatrol(t, s) {
-        return (s || new Patrol).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new Patrol)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPatrol(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new Patrol).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new Patrol)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class Patrol {
     }
     actions(t, s) {
         var r = this.bb.__offset(this.bb_pos, 10);
-        return r ? (s || new patrol_action_js_1.PatrolAction).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (s || new patrol_action_js_1.PatrolAction)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -64,7 +67,8 @@ class Patrol {
         return t.endObject()
     }
     static createPatrol(t, s, r, i, a) {
-        return Patrol.startPatrol(t), Patrol.addDisabled(t, s), Patrol.addSplineEntityId(t, r), Patrol.addIsCircle(t, i), Patrol.addActions(t, a), Patrol.endPatrol(t)
+        return Patrol.startPatrol(t), Patrol.addDisabled(t, s), Patrol.addSplineEntityId(t, r), Patrol.addIsCircle(
+            t, i), Patrol.addActions(t, a), Patrol.endPatrol(t)
     }
 }
 exports.Patrol = Patrol;

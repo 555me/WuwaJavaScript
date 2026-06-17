@@ -12,10 +12,12 @@ class VehicleNewSplineMoveTarget {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsVehicleNewSplineMoveTarget(e, t) {
-        return (t || new VehicleNewSplineMoveTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new VehicleNewSplineMoveTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsVehicleNewSplineMoveTarget(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleNewSplineMoveTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleNewSplineMoveTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,10 @@ class VehicleNewSplineMoveTarget {
         return e.endObject()
     }
     static createVehicleNewSplineMoveTarget(e, t, i, r, s) {
-        return VehicleNewSplineMoveTarget.startVehicleNewSplineMoveTarget(e), VehicleNewSplineMoveTarget.addType(e, t), VehicleNewSplineMoveTarget.addTargetVehicleType(e, i), VehicleNewSplineMoveTarget.addTargetVehicle(e, r), VehicleNewSplineMoveTarget.addIsLookDir(e, s), VehicleNewSplineMoveTarget.endVehicleNewSplineMoveTarget(e)
+        return VehicleNewSplineMoveTarget.startVehicleNewSplineMoveTarget(e), VehicleNewSplineMoveTarget.addType(e,
+                t), VehicleNewSplineMoveTarget.addTargetVehicleType(e, i), VehicleNewSplineMoveTarget
+            .addTargetVehicle(e, r), VehicleNewSplineMoveTarget.addIsLookDir(e, s), VehicleNewSplineMoveTarget
+            .endVehicleNewSplineMoveTarget(e)
     }
 }
 exports.VehicleNewSplineMoveTarget = VehicleNewSplineMoveTarget;

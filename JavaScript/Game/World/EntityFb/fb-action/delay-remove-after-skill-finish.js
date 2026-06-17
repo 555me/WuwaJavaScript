@@ -11,10 +11,12 @@ class DelayRemoveAfterSkillFinish {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsDelayRemoveAfterSkillFinish(e, i) {
-        return (i || new DelayRemoveAfterSkillFinish).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new DelayRemoveAfterSkillFinish)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsDelayRemoveAfterSkillFinish(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DelayRemoveAfterSkillFinish).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DelayRemoveAfterSkillFinish)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class DelayRemoveAfterSkillFinish {
         return e.endObject()
     }
     static createDelayRemoveAfterSkillFinish(e, i) {
-        return DelayRemoveAfterSkillFinish.startDelayRemoveAfterSkillFinish(e), DelayRemoveAfterSkillFinish.addType(e, i), DelayRemoveAfterSkillFinish.endDelayRemoveAfterSkillFinish(e)
+        return DelayRemoveAfterSkillFinish.startDelayRemoveAfterSkillFinish(e), DelayRemoveAfterSkillFinish.addType(
+            e, i), DelayRemoveAfterSkillFinish.endDelayRemoveAfterSkillFinish(e)
     }
 }
 exports.DelayRemoveAfterSkillFinish = DelayRemoveAfterSkillFinish;

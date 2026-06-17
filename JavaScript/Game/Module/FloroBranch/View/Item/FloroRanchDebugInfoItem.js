@@ -14,7 +14,8 @@ class FloroRanchDebugInfoItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e, s, t) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
     async RefreshAsync(e, s, t) {}
     Clear() {}

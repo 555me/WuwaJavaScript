@@ -29,16 +29,21 @@ class TetrisComboPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.CUC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.pUC), this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.CUC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.pUC), this._Vf =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy() {
         this._Vf?.Clear(), this._Vf = void 0
     }
     Refresh(e) {
-        2 === e.GameMode && e.ClearedLines <= 1 && 0 === e.GemList.length ? (this.SetUiActive(!1), AudioSystem_1.AudioSystem.PostEvent(TerisDefine_1.NORMAL_EFX)) : (this.SetUiActive(!0), this.zFC(e), this.vUC(e.ClearedLines, e.IsBoardEmpty), this.pkC(e.ClearedLines, e.IsBoardEmpty), this.l3e(e.Score, e.GameMode), this.cFd(e.ComboCount), this.yUC(e.GemList))
+        2 === e.GameMode && e.ClearedLines <= 1 && 0 === e.GemList.length ? (this.SetUiActive(!1), AudioSystem_1
+            .AudioSystem.PostEvent(TerisDefine_1.NORMAL_EFX)) : (this.SetUiActive(!0), this.zFC(e), this
+            .vUC(e.ClearedLines, e.IsBoardEmpty), this.pkC(e.ClearedLines, e.IsBoardEmpty), this.l3e(e
+                .Score, e.GameMode), this.cFd(e.ComboCount), this.yUC(e.GemList))
     }
     zFC(e) {
-        e.IsBoardEmpty ? this._Vf.PlayLevelSequenceByName("Yellow") : 4 <= e.ClearedLines ? this._Vf.PlayLevelSequenceByName("Red") : this._Vf.PlayLevelSequenceByName("Normal")
+        e.IsBoardEmpty ? this._Vf.PlayLevelSequenceByName("Yellow") : 4 <= e.ClearedLines ? this._Vf
+            .PlayLevelSequenceByName("Red") : this._Vf.PlayLevelSequenceByName("Normal")
     }
     vUC(i, t) {
         var s = this.GetItem(1),
@@ -47,16 +52,33 @@ class TetrisComboPanel extends UiPanelBase_1.UiPanelBase {
             if (i <= 1 && !t) s.SetUIActive(!1), AudioSystem_1.AudioSystem.PostEvent(TerisDefine_1.NORMAL_EFX);
             else {
                 s.SetUIActive(!0);
-                let e = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatGood.T_FloatGood";
-                t ? e = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatUnbelievable.T_FloatUnbelievable" : 4 <= i ? e = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatExcellent.T_FloatExcellent" : 3 <= i ? (e = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatGreat.T_FloatGreat", AudioSystem_1.AudioSystem.PostEvent(TerisDefine_1.GREAT_EFX)) : 2 <= i && AudioSystem_1.AudioSystem.PostEvent(TerisDefine_1.GREAT_EFX), this.SetTextureByPath(e, r)
+                let e =
+                "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatGood.T_FloatGood";
+                t ? e =
+                    "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatUnbelievable.T_FloatUnbelievable" :
+                    4 <= i ? e =
+                    "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatExcellent.T_FloatExcellent" :
+                    3 <= i ? (e =
+                        "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatGreat.T_FloatGreat",
+                        AudioSystem_1.AudioSystem.PostEvent(TerisDefine_1.GREAT_EFX)) : 2 <= i && AudioSystem_1
+                    .AudioSystem.PostEvent(TerisDefine_1.GREAT_EFX), this.SetTextureByPath(e, r)
             }
     }
     pkC(e, i) {
         let t = "03DD5A",
             s = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatGoodBg.T_FloatGoodBg";
-        i ? (t = "FFA800", s = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatUnbelievableBg.T_FloatUnbelievableBg") : 4 <= e ? (t = "FF3000", s = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatExcellentBg.T_FloatExcellentBg") : 3 <= e ? (s = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatGreatBg.T_FloatGreatBg", t = "D200FF") : e <= 1 && (t = "FFFFFF", s = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatDefaultBg.T_FloatDefaultBg"), currentComboColorHex = t;
+        i ? (t = "FFA800", s =
+            "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatUnbelievableBg.T_FloatUnbelievableBg"
+            ) : 4 <= e ? (t = "FF3000", s =
+            "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatExcellentBg.T_FloatExcellentBg"
+            ) : 3 <= e ? (s =
+            "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatGreatBg.T_FloatGreatBg",
+            t = "D200FF") : e <= 1 && (t = "FFFFFF", s =
+            "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatDefaultBg.T_FloatDefaultBg"
+            ), currentComboColorHex = t;
         i = UE.Color.FromHex(t);
-        this.SetTextureByPath(s, this.GetTexture(0)), this.GetArtText(6)?.SetColor(i)
+        this.SetTextureByPath(s, this.GetTexture(0)), this.GetArtText(6)
+            ?.SetColor(i)
     }
     l3e(e, i) {
         var t = this.GetItem(5),
@@ -69,7 +91,10 @@ class TetrisComboPanel extends UiPanelBase_1.UiPanelBase {
         i && t && (i.SetUIActive(i = 2 <= e), i) && t.SetText(e.toString())
     }
     yUC(e) {
-        0 === e.length ? this.GetHorizontalLayout(3).RootUIComp.SetUIActive(!1) : (this.GetHorizontalLayout(3).RootUIComp.SetUIActive(!0), this.GetItem(5).SetUIActive(!1), this.CUC.RefreshByData(e))
+        0 === e.length ? this.GetHorizontalLayout(3)
+            .RootUIComp.SetUIActive(!1) : (this.GetHorizontalLayout(3)
+                .RootUIComp.SetUIActive(!0), this.GetItem(5)
+                .SetUIActive(!1), this.CUC.RefreshByData(e))
     }
 }
 exports.TetrisComboPanel = TetrisComboPanel;
@@ -83,7 +108,10 @@ class TetrisComboGemGrid extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, i, t) {
         var s = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGemConfig(e.GemId);
-        s && (this.SetSpriteByPath(s.BgPath, this.GetSprite(0), !1), this.SetSpriteByPath(s.GemPath, this.GetSprite(1), !1), this.GetArtText(2).SetText("+" + e.GetGemCount.toString()), this.GetArtText(2)?.SetColor(UE.Color.FromHex(currentComboColorHex)))
+        s && (this.SetSpriteByPath(s.BgPath, this.GetSprite(0), !1), this.SetSpriteByPath(s.GemPath, this
+                .GetSprite(1), !1), this.GetArtText(2)
+            .SetText("+" + e.GetGemCount.toString()), this.GetArtText(2)
+            ?.SetColor(UE.Color.FromHex(currentComboColorHex)))
     }
 }
 //# sourceMappingURL=TetrisComboPanel.js.map

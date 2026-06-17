@@ -26,7 +26,10 @@ class RoleOrnamentObtainItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, i, e) {
         this.Pe = t;
         t = 2 === this.Pe.Type;
-        this.GetItem(1)?.SetUIActive(t), this.GetItem(2)?.SetUIActive(!t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.Pe.Text), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.Pe.Text)
+        this.GetItem(1)
+            ?.SetUIActive(t), this.GetItem(2)
+            ?.SetUIActive(!t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.Pe.Text), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(4), this.Pe.Text)
     }
 }
 exports.RoleOrnamentObtainItem = RoleOrnamentObtainItem;

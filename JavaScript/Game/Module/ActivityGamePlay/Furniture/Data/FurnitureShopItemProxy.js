@@ -14,11 +14,14 @@ class FurnitureShopItemProxy extends CommonGameplayShopItemProxy_1.CommonGamepla
         this.BuyLimitCountTextVisible = !1
     }
     UpdateRedDot() {
-        this.GoodsData && (this.RedDotVisible = ModelManager_1.ModelManager.FurnitureModel.CheckFurnitureShopItemRedDotByData(this.GoodsData))
+        this.GoodsData && (this.RedDotVisible = ModelManager_1.ModelManager.FurnitureModel
+            .CheckFurnitureShopItemRedDotByData(this.GoodsData))
     }
     OnBuyButtonClick() {
         var e;
-        this.GoodsData && ((e = new FurnitureShopExchangePopViewProxy_1.FurnitureShopExchangePopViewProxy).UpdateFromPayShopGoods(this.GoodsData), UiManager_1.UiManager.OpenView("GameplayExchangePopView", e))
+        this.GoodsData && ((e = new FurnitureShopExchangePopViewProxy_1.FurnitureShopExchangePopViewProxy)
+            .UpdateFromPayShopGoods(this.GoodsData), UiManager_1.UiManager.OpenView(
+                "GameplayExchangePopView", e))
     }
 }
 exports.FurnitureShopItemProxy = FurnitureShopItemProxy;

@@ -11,7 +11,8 @@ class FbSetAudioState {
         if (t) return new FbSetAudioState(t)
     }
     get AudioConfig() {
-        return this.KAh || (this.KAh = !0, this.$Ah = FbAudioState_1.FbAudioState.Create(this.FbDataInternal.audioConfig())), this.$Ah
+        return this.KAh || (this.KAh = !0, this.$Ah = FbAudioState_1.FbAudioState.Create(this.FbDataInternal
+            .audioConfig())), this.$Ah
     }
 }
 exports.FbSetAudioState = FbSetAudioState;

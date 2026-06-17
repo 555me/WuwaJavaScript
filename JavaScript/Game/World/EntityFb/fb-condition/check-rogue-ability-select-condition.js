@@ -11,10 +11,13 @@ class CheckRogueAbilitySelectCondition {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckRogueAbilitySelectCondition(t, e) {
-        return (e || new CheckRogueAbilitySelectCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckRogueAbilitySelectCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckRogueAbilitySelectCondition(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckRogueAbilitySelectCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new CheckRogueAbilitySelectCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +47,10 @@ class CheckRogueAbilitySelectCondition {
         return t.endObject()
     }
     static createCheckRogueAbilitySelectCondition(t, e, i, o) {
-        return CheckRogueAbilitySelectCondition.startCheckRogueAbilitySelectCondition(t), CheckRogueAbilitySelectCondition.addType(t, e), CheckRogueAbilitySelectCondition.addBoardId(t, i), CheckRogueAbilitySelectCondition.addIsReceived(t, o), CheckRogueAbilitySelectCondition.endCheckRogueAbilitySelectCondition(t)
+        return CheckRogueAbilitySelectCondition.startCheckRogueAbilitySelectCondition(t),
+            CheckRogueAbilitySelectCondition.addType(t, e), CheckRogueAbilitySelectCondition.addBoardId(t, i),
+            CheckRogueAbilitySelectCondition.addIsReceived(t, o), CheckRogueAbilitySelectCondition
+            .endCheckRogueAbilitySelectCondition(t)
     }
 }
 exports.CheckRogueAbilitySelectCondition = CheckRogueAbilitySelectCondition;

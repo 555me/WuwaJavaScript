@@ -13,10 +13,12 @@ class TriggerExitConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTriggerExitConfig(t, i) {
-        return (i || new TriggerExitConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TriggerExitConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTriggerExitConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TriggerExitConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TriggerExitConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     extraRange() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +30,8 @@ class TriggerExitConfig {
     }
     condition(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     matchTypeCount() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -40,7 +43,8 @@ class TriggerExitConfig {
     }
     actions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 14);
-        return s ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 14);

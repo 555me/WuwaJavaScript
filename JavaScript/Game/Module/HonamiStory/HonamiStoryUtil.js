@@ -33,7 +33,8 @@ class HonamiStoryUtil {
         return this.FindAvailablePosition(e, o, r, !0, n)
     }
     static FindAvailablePosition(e, o, r, n, t = new Set) {
-        for (const a of n ? Array.from(e).sort((e, o) => e - o) : Array.from(e))
+        for (const a of n ? Array.from(e)
+                .sort((e, o) => e - o) : Array.from(e))
             if (!t.has(a)) {
                 if (this.CheckGridPositionValid(a, o.GetBaseGridWidth(!1), r)) {
                     var i = o.GetGridFillPositionByPosition(a, !1);
@@ -67,15 +68,19 @@ class HonamiStoryUtil {
     }
     static GetHonamiStoryItemSwapInfo(e, o) {
         var r = new Protocol_1.Aki.Protocol.G$d;
-        return r.Xmd = e.GetIncId(), r.h5n = 1, r.F$d = new Protocol_1.Aki.Protocol.B$d, r.F$d.l9_ = e.GetPosition(), r.F$d.Gmd = e.GetIsCross(), r.B$d = new Protocol_1.Aki.Protocol.B$d, r.B$d.l9_ = o, r.B$d.Gmd = e.GetIsDragCross(), e.SetOldCross(e.GetIsCross()), r
+        return r.Xmd = e.GetIncId(), r.h5n = 1, r.F$d = new Protocol_1.Aki.Protocol.B$d, r.F$d.l9_ = e
+        .GetPosition(), r.F$d.Gmd = e.GetIsCross(), r.B$d = new Protocol_1.Aki.Protocol.B$d, r.B$d.l9_ = o, r.B$d
+            .Gmd = e.GetIsDragCross(), e.SetOldCross(e.GetIsCross()), r
     }
     static GetHonamiStoryItemAddInfo(e, o) {
         var r = new Protocol_1.Aki.Protocol.G$d;
-        return r.Xmd = e.GetIncId(), r.h5n = 0, r.B$d = new Protocol_1.Aki.Protocol.B$d, r.B$d.l9_ = o, r.B$d.Gmd = e.GetIsDragCross(), e.SetOldCross(e.GetIsCross()), r
+        return r.Xmd = e.GetIncId(), r.h5n = 0, r.B$d = new Protocol_1.Aki.Protocol.B$d, r.B$d.l9_ = o, r.B$d.Gmd =
+            e.GetIsDragCross(), e.SetOldCross(e.GetIsCross()), r
     }
     static GetHonamiStoryItemRemoveInfo(e) {
         var o = new Protocol_1.Aki.Protocol.G$d;
-        return o.Xmd = e.GetIncId(), o.h5n = 2, o.F$d = new Protocol_1.Aki.Protocol.B$d, o.F$d.l9_ = e.GetPosition(), o.F$d.Gmd = e.GetIsCross(), e.SetOldCross(e.GetIsCross()), o
+        return o.Xmd = e.GetIncId(), o.h5n = 2, o.F$d = new Protocol_1.Aki.Protocol.B$d, o.F$d.l9_ = e
+        .GetPosition(), o.F$d.Gmd = e.GetIsCross(), e.SetOldCross(e.GetIsCross()), o
     }
     static GetHonamiStoryItemDataInRange(e) {
         var o = [],
@@ -83,7 +88,11 @@ class HonamiStoryUtil {
             n = (ControllerHolder_1.ControllerHolder.WorldController.GetEntitiesInRange(e, 15, o, !0, !1), new Set);
         for (const i of o) {
             var t = i.Entity.CheckGetComponent(213);
-            t && !t.GetClientCanInteraction() && ModelManager_1.ModelManager.HonamiStoryModel.PickedEntityId.has(i.Entity.Id) || (t = i.Entity.GetComponent(0), !n.has(t) && t && t.HonamiStoryItemInfo && (n.add(t), ModelManager_1.ModelManager.HonamiStoryModel.CheckItemPlayerAlreadyPick(t.HonamiStoryItemInfo.b9n) || (t = ModelManager_1.ModelManager.HonamiStoryModel.CreateHonamiStoryItemData(t.HonamiStoryItemInfo), r.push(t))))
+            t && !t.GetClientCanInteraction() && ModelManager_1.ModelManager.HonamiStoryModel.PickedEntityId.has(i
+                .Entity.Id) || (t = i.Entity.GetComponent(0), !n.has(t) && t && t.HonamiStoryItemInfo && (n.add(
+                t), ModelManager_1.ModelManager.HonamiStoryModel.CheckItemPlayerAlreadyPick(t
+                .HonamiStoryItemInfo.b9n) || (t = ModelManager_1.ModelManager.HonamiStoryModel
+                .CreateHonamiStoryItemData(t.HonamiStoryItemInfo), r.push(t))))
         }
         return r
     }
@@ -158,7 +167,8 @@ class HonamiStoryUtil {
         return !1
     }
     static CheckHonamiQuestOpen() {
-        return !!ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(!1) && this.CheckInHonamiStoryAreaDungeon()
+        return !!ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData(!1) && this
+            .CheckInHonamiStoryAreaDungeon()
     }
     static GetSteadyConsumeByCostGroup(e) {
         var o = HonamiSteadyConsumeByCostGroup_1.configHonamiSteadyConsumeByCostGroup.GetConfigList(e);
@@ -166,13 +176,16 @@ class HonamiStoryUtil {
             var r = ModelManager_1.ModelManager.HonamiStoryModel.DangerLevel;
             for (const n of o)
                 if (n.DangerLevel === r) return n.SteadyConsume;
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 93, "根据消耗组获取稳定值 未匹配到危险等级", ["消耗组", e], ["当前危险等级", r])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 93, "根据消耗组获取稳定值 未匹配到危险等级", ["消耗组", e], ["当前危险等级",
+                r
+            ])
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 93, "根据消耗组获取稳定值", ["未配置的消耗组", e]);
         return 0
     }
     static GetDropQualityInMainQuest() {
         let e = -1;
-        for (const o of ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig()) e = o.MainDropQuality;
+        for (const o of ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig()) e = o
+            .MainDropQuality;
         return e
     }
     static CheckInMainQuest() {
@@ -183,10 +196,15 @@ class HonamiStoryUtil {
         let o = "",
             r = "",
             n = 0;
-        return o = e < CommonDefine_1.THOUSAND ? "" + e : (e >= CommonDefine_1.THOUSAND && e < CommonDefine_1.MILLION ? (n = CommonDefine_1.THOUSAND, r = "K") : e >= CommonDefine_1.MILLION && e < CommonDefine_1.BILLION ? (n = CommonDefine_1.MILLION, r = "M") : e >= CommonDefine_1.BILLION && e < CommonDefine_1.TRILLION ? (n = CommonDefine_1.BILLION, r = "B") : e > CommonDefine_1.TRILLION && (n = CommonDefine_1.TRILLION, r = "T"), Math.floor(e / n * 10) / 10 + r)
+        return o = e < CommonDefine_1.THOUSAND ? "" + e : (e >= CommonDefine_1.THOUSAND && e < CommonDefine_1
+            .MILLION ? (n = CommonDefine_1.THOUSAND, r = "K") : e >= CommonDefine_1.MILLION && e <
+            CommonDefine_1.BILLION ? (n = CommonDefine_1.MILLION, r = "M") : e >= CommonDefine_1.BILLION && e <
+            CommonDefine_1.TRILLION ? (n = CommonDefine_1.BILLION, r = "B") : e > CommonDefine_1.TRILLION && (
+                n = CommonDefine_1.TRILLION, r = "T"), Math.floor(e / n * 10) / 10 + r)
     }
     static CheckRolePowerValid(e, o) {
-        return 0 !== e && 0 !== o && (e === o || (e = ModelManager_1.ModelManager.RoleModel?.IsMainRole(e) ?? !1, o = ModelManager_1.ModelManager.RoleModel?.IsMainRole(o) ?? !1, e && o))
+        return 0 !== e && 0 !== o && (e === o || (e = ModelManager_1.ModelManager.RoleModel?.IsMainRole(e) ?? !1,
+            o = ModelManager_1.ModelManager.RoleModel?.IsMainRole(o) ?? !1, e && o))
     }
 }
 exports.HonamiStoryUtil = HonamiStoryUtil;

@@ -14,7 +14,9 @@ class FloroRanchStageTributeChange extends FloroRanchActionBase_1.FloroRanchActi
     }
     async OnExecute() {
         var e = Number(MathUtils_1.MathUtils.LongToBigInt(this.Fre.ir0));
-        return ModelManager_1.ModelManager.FloroRanchGamePlayModel.SetStageTarget(e), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogStageTributeChangeActionInfo(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchStageInfoRefresh), Promise.resolve()
+        return ModelManager_1.ModelManager.FloroRanchGamePlayModel.SetStageTarget(e), FloroRanchDebugLogUtil_1
+            .FloroRanchDebugLogUtil.LogStageTributeChangeActionInfo(e), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.OnFloroRanchStageInfoRefresh), Promise.resolve()
     }
 }
 exports.FloroRanchStageTributeChange = FloroRanchStageTributeChange;

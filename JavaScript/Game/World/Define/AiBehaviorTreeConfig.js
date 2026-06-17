@@ -31,7 +31,8 @@ class AiBehaviorTreeConfig extends ConfigBase_1.ConfigBase {
     }
     ver() {
         let e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.AiBehaviorTreePath);
-        if (PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.AiBehaviorTreePath)), UE.BlueprintPathsLibrary.FileExists(e)) {
+        if (PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1
+                .globalConfigTemp.AiBehaviorTreePath)), UE.BlueprintPathsLibrary.FileExists(e)) {
             var i = (0, puerts_1.$ref)(""),
                 i = (UE.KuroStaticLibrary.LoadFileToString(i, e), i = (0, puerts_1.$unref)(i), JSON.parse(i));
             for (const r of i) this.sPd.set(r.Id, r)

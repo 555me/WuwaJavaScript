@@ -6,8 +6,10 @@ const EntitySystem_1 = require("../../../Core/Entity/EntitySystem"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, t) {
-        return !!e && (e = e.EntityId, !!(e = EntitySystem_1.EntitySystem.GetComponent(e, 318))) && e.CheckPlayerGravityDirectionAsSelf()
+        return !!e && (e = e.EntityId, !!(e = EntitySystem_1.EntitySystem.GetComponent(e, 318))) && e
+            .CheckPlayerGravityDirectionAsSelf()
     }
 }
-exports.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer = LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer;
+exports.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer =
+    LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer;
 //# sourceMappingURL=LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer.js.map

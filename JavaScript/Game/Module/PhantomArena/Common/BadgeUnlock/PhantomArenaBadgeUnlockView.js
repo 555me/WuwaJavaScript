@@ -14,11 +14,14 @@ const UE = require("ue"),
     PhantomArenaController_1 = require("../../PhantomArenaController");
 class PhantomArenaBadgeUnlockView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.BadgeId = 0, this.IsWaitingChange = !1, this.BadgeSprite = void 0, this.AMo = () => {
-            0 < ModelManager_1.ModelManager.PhantomArenaModel.BadgeUnlockQueue.length ? this.ShowNext() : this.CloseMe()
-        }, this.C0u = e => {
-            this.IsWaitingChange && "Change" === e && (this.RefreshViewByBadgeId(this.BadgeId), this.IsWaitingChange = !1)
-        }
+        super(...arguments), this.BadgeId = 0, this.IsWaitingChange = !1, this.BadgeSprite = void 0, this.AMo =
+            () => {
+                0 < ModelManager_1.ModelManager.PhantomArenaModel.BadgeUnlockQueue.length ? this.ShowNext() :
+                    this.CloseMe()
+            }, this.C0u = e => {
+                this.IsWaitingChange && "Change" === e && (this.RefreshViewByBadgeId(this.BadgeId), this
+                    .IsWaitingChange = !1)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,7 +38,10 @@ class PhantomArenaBadgeUnlockView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetItem(3).SetUIActive(!0), this.GetItem(1).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "PhantomBattle_1121"), this.BadgeId = ModelManager_1.ModelManager.PhantomArenaModel.BadgeUnlockQueue.shift();
+        this.GetItem(3)
+            .SetUIActive(!0), this.GetItem(1)
+            .SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "PhantomBattle_1121"), this
+            .BadgeId = ModelManager_1.ModelManager.PhantomArenaModel.BadgeUnlockQueue.shift();
         var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleBadgeById(this.BadgeId),
             e = new LoadAsyncPromise_1.LoadAsyncPromise(e.ShowIcon, UE.LGUISpriteData_BaseObject);
         this.BadgeSprite = await e.Promise, this.RefreshViewByBadgeId(this.BadgeId)
@@ -54,11 +60,18 @@ class PhantomArenaBadgeUnlockView extends UiViewBase_1.UiViewBase {
     }
     async ShowNextAsync() {
         var e;
-        0 !== ModelManager_1.ModelManager.PhantomArenaModel.BadgeUnlockQueue.length && (this.BadgeId = ModelManager_1.ModelManager.PhantomArenaModel.BadgeUnlockQueue.shift(), e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleBadgeById(this.BadgeId), e = new LoadAsyncPromise_1.LoadAsyncPromise(e.ShowIcon, UE.LGUISpriteData_BaseObject), this.BadgeSprite = await e.Promise, this.IsWaitingChange = !0, await this.PlaySequenceAsync("Switch"), this.IsWaitingChange = !1)
+        0 !== ModelManager_1.ModelManager.PhantomArenaModel.BadgeUnlockQueue.length && (this.BadgeId =
+            ModelManager_1.ModelManager.PhantomArenaModel.BadgeUnlockQueue.shift(), e = ConfigManager_1
+            .ConfigManager.PhantomArenaConfig.GetPhantomBattleBadgeById(this.BadgeId), e =
+            new LoadAsyncPromise_1.LoadAsyncPromise(e.ShowIcon, UE.LGUISpriteData_BaseObject), this
+            .BadgeSprite = await e.Promise, this.IsWaitingChange = !0, await this.PlaySequenceAsync(
+                "Switch"), this.IsWaitingChange = !1)
     }
     RefreshViewByBadgeId(e) {
         e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleBadgeById(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.Desc), this.GetSprite(4).SetSprite(this.BadgeSprite)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(7), e.Desc), this.GetSprite(4)
+            .SetSprite(this.BadgeSprite)
     }
     OnAfterDestroy() {
         PhantomArenaController_1.PhantomArenaController.PostUnlockView()

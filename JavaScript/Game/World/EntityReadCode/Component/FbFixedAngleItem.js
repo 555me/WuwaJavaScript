@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbFixedAngleItem = void 0;
 class FbFixedAngleItem {
     constructor(t) {
-        this.FbDataInternal = t, this.c7h = !1, this.u7h = 0, this.d7h = !1, this.m7h = 0, this.C7h = !1, this.g7h = 0
+        this.FbDataInternal = t, this.c7h = !1, this.u7h = 0, this.d7h = !1, this.m7h = 0, this.C7h = !1, this.g7h =
+            0
     }
     static Create(t) {
         if (t) return new FbFixedAngleItem(t)

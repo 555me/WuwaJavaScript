@@ -14,13 +14,15 @@ class DrinksBlackMask extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(0)?.SetUIActive(!1)
+        this.GetText(0)
+            ?.SetUIActive(!1)
     }
     ShowBackMask(e) {
         e = ConfigManager_1.ConfigManager.DrinksConfig.GetStepConfig(e);
-        return this.SetUiActive(!0), AudioSystem_1.AudioSystem.PostEvent(e.PrevMaskEvent), TimerSystem_1.TimerSystem.Delay(() => {
-            this.HideMask()
-        }, e.PrevMaskEventDelay), e.PrevMaskEventDelay / 2
+        return this.SetUiActive(!0), AudioSystem_1.AudioSystem.PostEvent(e.PrevMaskEvent), TimerSystem_1
+            .TimerSystem.Delay(() => {
+                this.HideMask()
+            }, e.PrevMaskEventDelay), e.PrevMaskEventDelay / 2
     }
     HideMask() {
         this.SetUiActive(!1)

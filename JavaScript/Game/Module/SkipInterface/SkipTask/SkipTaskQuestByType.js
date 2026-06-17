@@ -8,7 +8,9 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
 class SkipTaskQuestByType extends SkipTask_1.SkipTask {
     OnRun(e) {
         var e = Number(e);
-        void 0 === e || e < 0 ? UiManager_1.UiManager.OpenView("QuestView") : (e = ModelManager_1.ModelManager.QuestNewModel.GetFirstShowQuestByType(e), UiManager_1.UiManager.OpenView("QuestView", e?.Id ?? void 0), this.Finish())
+        void 0 === e || e < 0 ? UiManager_1.UiManager.OpenView("QuestView") : (e = ModelManager_1.ModelManager
+            .QuestNewModel.GetFirstShowQuestByType(e), UiManager_1.UiManager.OpenView("QuestView", e?.Id ??
+                void 0), this.Finish())
     }
 }
 exports.SkipTaskQuestByType = SkipTaskQuestByType;

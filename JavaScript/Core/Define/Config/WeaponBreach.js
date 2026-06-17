@@ -27,10 +27,12 @@ class WeaponBreach {
         return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(), this.consumeKey, this.consumeValue, this)
     }
     consumeKey(t) {
-        return this.consume(t)?.key()
+        return this.consume(t)
+            ?.key()
     }
     consumeValue(t) {
-        return this.consume(t)?.value()
+        return this.consume(t)
+            ?.value()
     }
     get GoldConsume() {
         return this.goldconsume()
@@ -39,7 +41,8 @@ class WeaponBreach {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsWeaponBreach(t, e) {
-        return (e || new WeaponBreach).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new WeaponBreach)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -66,7 +69,8 @@ class WeaponBreach {
     }
     consume(t, e) {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     consumeLength() {
         var t = this.J7.__offset(this.z7, 14);

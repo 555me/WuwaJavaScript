@@ -11,7 +11,8 @@ class FbHoldCfg {
         if (t) return new FbHoldCfg(t)
     }
     get TrackTarget() {
-        return this.I2h || (this.I2h = !0, this.$8o = FbHoldingTrackTarget_1.FbHoldingTrackTarget.Create(this.FbDataInternal.trackTarget())), this.$8o
+        return this.I2h || (this.I2h = !0, this.$8o = FbHoldingTrackTarget_1.FbHoldingTrackTarget.Create(this
+            .FbDataInternal.trackTarget())), this.$8o
     }
 }
 exports.FbHoldCfg = FbHoldCfg;

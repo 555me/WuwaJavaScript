@@ -11,10 +11,12 @@ class ColorChangeStrategyOfRGB {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsColorChangeStrategyOfRGB(t, e) {
-        return (e || new ColorChangeStrategyOfRGB).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ColorChangeStrategyOfRGB)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsColorChangeStrategyOfRGB(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ColorChangeStrategyOfRGB).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ColorChangeStrategyOfRGB)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class ColorChangeStrategyOfRGB {
         return t.endObject()
     }
     static createColorChangeStrategyOfRGB(t, e, r, a, o) {
-        return ColorChangeStrategyOfRGB.startColorChangeStrategyOfRGB(t), ColorChangeStrategyOfRGB.addType(t, e), ColorChangeStrategyOfRGB.addBlueState(t, r), ColorChangeStrategyOfRGB.addYellowState(t, a), ColorChangeStrategyOfRGB.addRedState(t, o), ColorChangeStrategyOfRGB.endColorChangeStrategyOfRGB(t)
+        return ColorChangeStrategyOfRGB.startColorChangeStrategyOfRGB(t), ColorChangeStrategyOfRGB.addType(t, e),
+            ColorChangeStrategyOfRGB.addBlueState(t, r), ColorChangeStrategyOfRGB.addYellowState(t, a),
+            ColorChangeStrategyOfRGB.addRedState(t, o), ColorChangeStrategyOfRGB.endColorChangeStrategyOfRGB(t)
     }
 }
 exports.ColorChangeStrategyOfRGB = ColorChangeStrategyOfRGB;

@@ -12,10 +12,12 @@ class GravityFlipComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsGravityFlipComponent(t, i) {
-        return (i || new GravityFlipComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GravityFlipComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGravityFlipComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GravityFlipComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GravityFlipComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class GravityFlipComponent {
     }
     config(t, i) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (i || new gravity_flip_config_js_1.GravityFlipConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (i || new gravity_flip_config_js_1.GravityFlipConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     configLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -57,7 +60,9 @@ class GravityFlipComponent {
         return t.endObject()
     }
     static createGravityFlipComponent(t, i, r, e) {
-        return GravityFlipComponent.startGravityFlipComponent(t), GravityFlipComponent.addDisabled(t, i), GravityFlipComponent.addConfig(t, r), GravityFlipComponent.addDefaultGravity(t, e), GravityFlipComponent.endGravityFlipComponent(t)
+        return GravityFlipComponent.startGravityFlipComponent(t), GravityFlipComponent.addDisabled(t, i),
+            GravityFlipComponent.addConfig(t, r), GravityFlipComponent.addDefaultGravity(t, e), GravityFlipComponent
+            .endGravityFlipComponent(t)
     }
 }
 exports.GravityFlipComponent = GravityFlipComponent;

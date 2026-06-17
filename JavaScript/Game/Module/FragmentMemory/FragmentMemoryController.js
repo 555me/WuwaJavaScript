@@ -21,10 +21,16 @@ class FragmentMemoryController extends ControllerBase_1.ControllerBase {
         return this.OnRemoveEvents(), this.OnUnRegisterNetEvent(), !0
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUse, this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CreateViewInstance, this.AHe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.OnSpecialItemUse, this.e9e), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.CreateViewInstance, this.AHe)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUse, this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView, this.JDe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateViewInstance, this.AHe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUse, this.e9e), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView, this.JDe), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.CreateViewInstance, this.AHe)
     }
     static OnRegisterNetEvent() {
         Net_1.Net.Register(28813, this.ewn), Net_1.Net.Register(16999, this.twn)
@@ -33,7 +39,13 @@ class FragmentMemoryController extends ControllerBase_1.ControllerBase {
         Net_1.Net.UnRegister(28813), Net_1.Net.UnRegister(16999)
     }
     static t6i() {
-        0 !== ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId && !UiManager_1.UiManager.IsViewShow("ObtainFragmentView") && UiManager_1.UiManager.IsViewShow("BattleView") && (ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId === ModelManager_1.ModelManager.FragmentMemoryModel.CurrentTrackFragmentId && ModelManager_1.ModelManager.FragmentMemoryModel.TryRemoveCurrentTrackEntity(), UiManager_1.UiManager.OpenView("ObtainFragmentView", ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId))
+        0 !== ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId && !UiManager_1.UiManager
+            .IsViewShow("ObtainFragmentView") && UiManager_1.UiManager.IsViewShow("BattleView") && (
+                ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId === ModelManager_1
+                .ModelManager.FragmentMemoryModel.CurrentTrackFragmentId && ModelManager_1.ModelManager
+                .FragmentMemoryModel.TryRemoveCurrentTrackEntity(), UiManager_1.UiManager.OpenView(
+                    "ObtainFragmentView", ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId
+                    ))
     }
     static RequestPhotoMemory() {
         Net_1.Net.Call(26596, Protocol_1.Aki.Protocol.Afs.create(), e => {
@@ -43,28 +55,35 @@ class FragmentMemoryController extends ControllerBase_1.ControllerBase {
     static RequestMemoryReward(e) {
         var t = Protocol_1.Aki.Protocol.xfs.create();
         t.QVn = e, Net_1.Net.Call(29495, t, e => {
-            e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 18306)
+            e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(e.fMs, 18306)
         })
     }
     static OpenFragmentMemoryView() {
         UiManager_1.UiManager.OpenView("MemoryDetailView")
     }
 }
-exports.FragmentMemoryController = FragmentMemoryController, (_a = FragmentMemoryController).xkt = () => {
-    _a.RequestPhotoMemory()
-}, FragmentMemoryController.ewn = e => {
-    const t = ModelManager_1.ModelManager.FragmentMemoryModel.GetCollectedIds();
-    ModelManager_1.ModelManager.FragmentMemoryModel.OnPhotoMemoryUpdate(e);
-    e = ModelManager_1.ModelManager.FragmentMemoryModel.GetCollectedIds().filter(e => !t.includes(e));
-    0 < e.length && (ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId = e[0]), _a.t6i();
-    for (const r of ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap().values()) r instanceof FragmentMemoryActivityData_1.FragmentMemoryActivityData && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r.Id)
-}, FragmentMemoryController.JDe = () => {
-    _a.t6i()
-}, FragmentMemoryController.twn = e => {
-    ModelManager_1.ModelManager.FragmentMemoryModel.OnPhotoMemoryCollectUpdate(e), ModelManager_1.ModelManager.FragmentMemoryModel.TryRemoveCurrentTrackEntity()
-}, FragmentMemoryController.e9e = (e, t) => {
-    e === exports.INFO_FRAGMENTMEMORYITEM && _a.OpenFragmentMemoryView()
-}, FragmentMemoryController.AHe = e => {
-    "CommonActivityView" === e.Info.Name && (ModelManager_1.ModelManager.FragmentMemoryModel.ActivitySubViewTryPlayAnimation = "")
-};
+exports.FragmentMemoryController = FragmentMemoryController, (_a = FragmentMemoryController)
+    .xkt = () => {
+        _a.RequestPhotoMemory()
+    }, FragmentMemoryController.ewn = e => {
+        const t = ModelManager_1.ModelManager.FragmentMemoryModel.GetCollectedIds();
+        ModelManager_1.ModelManager.FragmentMemoryModel.OnPhotoMemoryUpdate(e);
+        e = ModelManager_1.ModelManager.FragmentMemoryModel.GetCollectedIds()
+            .filter(e => !t.includes(e));
+        0 < e.length && (ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId = e[0]), _a.t6i();
+        for (const r of ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap()
+                .values()) r instanceof FragmentMemoryActivityData_1.FragmentMemoryActivityData && EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r.Id)
+    }, FragmentMemoryController.JDe = () => {
+        _a.t6i()
+    }, FragmentMemoryController.twn = e => {
+        ModelManager_1.ModelManager.FragmentMemoryModel.OnPhotoMemoryCollectUpdate(e), ModelManager_1.ModelManager
+            .FragmentMemoryModel.TryRemoveCurrentTrackEntity()
+    }, FragmentMemoryController.e9e = (e, t) => {
+        e === exports.INFO_FRAGMENTMEMORYITEM && _a.OpenFragmentMemoryView()
+    }, FragmentMemoryController.AHe = e => {
+        "CommonActivityView" === e.Info.Name && (ModelManager_1.ModelManager.FragmentMemoryModel
+            .ActivitySubViewTryPlayAnimation = "")
+    };
 //# sourceMappingURL=FragmentMemoryController.js.map

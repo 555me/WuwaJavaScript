@@ -22,7 +22,8 @@ class ActivityLordGymController extends ActivityControllerBase_1.ActivityControl
         return new LordGymActivityData_1.LordGymActivityData
     }
     static GetCurrentActivityData() {
-        var e = ModelManager_1.ModelManager.ActivityModel?.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_NewLordGym);
+        var e = ModelManager_1.ModelManager.ActivityModel?.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol
+            .uks.Proto_NewLordGym);
         let t = void 0;
         return e?.forEach(e => {
             t = e

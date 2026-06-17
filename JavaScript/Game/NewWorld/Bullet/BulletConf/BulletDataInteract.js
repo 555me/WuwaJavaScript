@@ -14,7 +14,8 @@ class BulletDataInteract {
         return this.Fqc(), this.qqc
     }
     Fqc() {
-        this.Gqc || (this.Gqc = !0, this.Oqc = this.Pe.场景物件交互.ToAssetPathName(), this.qqc = !StringUtils_1.StringUtils.IsEmpty(this.Oqc) && "None" !== this.Oqc)
+        this.Gqc || (this.Gqc = !0, this.Oqc = this.Pe.场景物件交互.ToAssetPathName(), this.qqc = !StringUtils_1
+            .StringUtils.IsEmpty(this.Oqc) && "None" !== this.Oqc)
     }
 }
 exports.BulletDataInteract = BulletDataInteract;

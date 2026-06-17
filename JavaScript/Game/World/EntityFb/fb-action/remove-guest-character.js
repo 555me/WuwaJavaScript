@@ -11,10 +11,12 @@ class RemoveGuestCharacter {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRemoveGuestCharacter(e, t) {
-        return (t || new RemoveGuestCharacter).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RemoveGuestCharacter)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRemoveGuestCharacter(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RemoveGuestCharacter).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RemoveGuestCharacter)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     guestCharacterId() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class RemoveGuestCharacter {
         return e.endObject()
     }
     static createRemoveGuestCharacter(e, t) {
-        return RemoveGuestCharacter.startRemoveGuestCharacter(e), RemoveGuestCharacter.addGuestCharacterId(e, t), RemoveGuestCharacter.endRemoveGuestCharacter(e)
+        return RemoveGuestCharacter.startRemoveGuestCharacter(e), RemoveGuestCharacter.addGuestCharacterId(e, t),
+            RemoveGuestCharacter.endRemoveGuestCharacter(e)
     }
 }
 exports.RemoveGuestCharacter = RemoveGuestCharacter;

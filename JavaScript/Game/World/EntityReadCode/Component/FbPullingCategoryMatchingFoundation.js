@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbCategoryMatchingConfigBase_1 = require("./FbCategoryMatchingConfigBase");
 class FbPullingCategoryMatchingFoundation {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.sFh = !1, this.aFh = 0, this.hFh = !1, this.lFh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.sFh = !1, this.aFh = 0, this.hFh = !1, this
+            .lFh = void 0
     }
     static Create(t) {
         if (t) return new FbPullingCategoryMatchingFoundation(t)

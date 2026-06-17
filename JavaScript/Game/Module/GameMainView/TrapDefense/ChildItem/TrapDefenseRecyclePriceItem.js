@@ -12,7 +12,8 @@ class TrapDefenseRecyclePriceItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdatePrice(e) {
-        this.GetText(1)?.SetText("+" + e)
+        this.GetText(1)
+            ?.SetText("+" + e)
     }
 }
 exports.TrapDefenseRecyclePriceItem = TrapDefenseRecyclePriceItem;

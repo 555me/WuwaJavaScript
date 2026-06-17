@@ -12,7 +12,9 @@ class InstanceDungeonTowerDefensePanelItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.Uth = void 0, this.hih = () => {
             var e = TowerDefenceController_1.TowerDefenseController.BuildPreviewRewardData();
             e && UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", e, (e, n) => {
-                e && UiManager_1.UiManager.IsViewShow("InstanceDungeonEntranceView") && UiManager_1.UiManager.GetViewByName("InstanceDungeonEntranceView")?.AddChildViewById(n)
+                e && UiManager_1.UiManager.IsViewShow("InstanceDungeonEntranceView") && UiManager_1
+                    .UiManager.GetViewByName("InstanceDungeonEntranceView")
+                    ?.AddChildViewById(n)
             })
         }
     }
@@ -33,7 +35,10 @@ class InstanceDungeonTowerDefensePanelItem extends UiPanelBase_1.UiPanelBase {
         var e;
         this.InAsyncLoading() ? this.Uth = {
             HaveRefresh: !0
-        } : (this.GetItem(2).SetUIActive(TowerDefenceController_1.TowerDefenseController.CheckHasReward()), e = TowerDefenceController_1.TowerDefenseController.BuildTotalScoreContent(), this.GetText(1).SetText("" + e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "TowerDefence_PintDesc"))
+        } : (this.GetItem(2)
+            .SetUIActive(TowerDefenceController_1.TowerDefenseController.CheckHasReward()), e =
+            TowerDefenceController_1.TowerDefenseController.BuildTotalScoreContent(), this.GetText(1)
+            .SetText("" + e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "TowerDefence_PintDesc"))
     }
 }
 exports.InstanceDungeonTowerDefensePanelItem = InstanceDungeonTowerDefensePanelItem;

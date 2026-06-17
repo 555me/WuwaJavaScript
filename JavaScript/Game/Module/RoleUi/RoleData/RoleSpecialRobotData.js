@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const RoleRobotData_1 = require("./RoleRobotData");
 class RoleSpecialRobotData extends RoleRobotData_1.RoleRobotData {
     constructor() {
-        super(...arguments), this.IsUnlockInternal = !1, this.IsVisibleInFormationInternal = !1, this.IsVisibleInRoleSystemInternal = !1
+        super(...arguments), this.IsUnlockInternal = !1, this.IsVisibleInFormationInternal = !1, this
+            .IsVisibleInRoleSystemInternal = !1
     }
     IsUnlock() {
         return this.IsUnlockInternal

@@ -11,13 +11,21 @@ class ProxyLru {
             ownKeys: t => Reflect.ownKeys(t),
             get: (t, e, r) => {
                 var i, e = Reflect.get(t, e);
-                return e && ("object" == (i = typeof e) ? this.P7(t, r, e) : "function" == i ? this.x7(t, r, e) : e)
+                return e && ("object" == (i = typeof e) ? this.P7(t, r, e) : "function" == i ? this.x7(t, r,
+                    e) : e)
             },
-            deleteProperty: (t, e) => (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容器中的对象不允许删除属性", ["target", t], ["property", e]), !1),
-            isExtensible: t => (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容器中的对象不允许扩展", ["target", t]), !1),
-            preventExtensions: t => (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容器中的对象不允许阻止扩展", ["target", t]), !1),
+            deleteProperty: (t, e) => (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容器中的对象不允许删除属性", [
+                "target", t
+            ], ["property", e]), !1),
+            isExtensible: t => (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容器中的对象不允许扩展", ["target",
+                t]), !1),
+            preventExtensions: t => (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容器中的对象不允许阻止扩展", [
+                "target", t
+            ]), !1),
             getPrototypeOf: t => Reflect.getPrototypeOf(t),
-            setPrototypeOf: (t, e) => (e ? Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容器中的对象不允许修改原型", ["target", t], ["prototype", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容器中的对象不允许修改原型", ["target", t]), !1)
+            setPrototypeOf: (t, e) => (e ? Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容器中的对象不允许修改原型",
+                ["target", t], ["prototype", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1,
+                "容器中的对象不允许修改原型", ["target", t]), !1)
         }, this.G9 = new Lru_1.Lru(t, e, r), this.R7 = i, this.U7 = ProxyLru.ProxyLruEnable
     }
     get Enable() {
@@ -93,5 +101,6 @@ class ProxyLru {
     GetCount(t) {
         return this.G9.GetCount(t)
     }
-}(exports.ProxyLru = ProxyLru).ProxyLruEnable = !1;
+}(exports.ProxyLru = ProxyLru)
+.ProxyLruEnable = !1;
 //# sourceMappingURL=ProxyLru.js.map

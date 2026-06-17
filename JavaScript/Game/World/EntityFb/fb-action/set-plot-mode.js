@@ -12,10 +12,12 @@ class SetPlotMode {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSetPlotMode(t, i) {
-        return (i || new SetPlotMode).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SetPlotMode)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetPlotMode(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SetPlotMode).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SetPlotMode)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     mode(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,8 @@ class SetPlotMode {
     }
     fastFadeIn(t) {
         var i = this.bb.__offset(this.bb_pos, 20);
-        return i ? (t || new fade_in_screen_js_1.FadeInScreen).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new fade_in_screen_js_1.FadeInScreen)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     keepMainRolePose() {
         var t = this.bb.__offset(this.bb_pos, 22);

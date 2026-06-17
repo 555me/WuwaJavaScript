@@ -29,7 +29,8 @@ class MotorTask {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsMotorTask(t, r) {
-        return (r || new MotorTask).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new MotorTask)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -46,7 +47,8 @@ class MotorTask {
     title(t) {
         var r = this.J7.__offset(this.z7, 10),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     jumpid() {
         var t = this.J7.__offset(this.z7, 12);

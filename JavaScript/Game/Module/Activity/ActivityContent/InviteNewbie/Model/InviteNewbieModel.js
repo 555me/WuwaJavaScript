@@ -19,7 +19,8 @@ class InviteNewbieModel extends ModelBase_1.ModelBase {
         return this.xVa?.Dispose(), !(this.xVa = void 0)
     }
     get ActivityData() {
-        return void 0 === this.xVa && (this.xVa = new InviteNewbieProtocolContext_1.InviteNewbieProtocolContext(this)), this.xVa
+        return void 0 === this.xVa && (this.xVa = new InviteNewbieProtocolContext_1.InviteNewbieProtocolContext(
+            this)), this.xVa
     }
     get CurrentActivityId() {
         return this.xVa?.Id ?? 0
@@ -38,22 +39,28 @@ class InviteNewbieModel extends ModelBase_1.ModelBase {
     }
     get ScoreTextId() {
         var e;
-        return void 0 === this.xVa ? "" : (e = this.xVa.Id, H5CircumUrlById_1.configH5CircumUrlById.GetConfig(e)?.ScoreText ?? " ")
+        return void 0 === this.xVa ? "" : (e = this.xVa.Id, H5CircumUrlById_1.configH5CircumUrlById.GetConfig(e)
+            ?.ScoreText ?? " ")
     }
     get Score() {
         return this.xVa?.Score ?? 0
     }
     get RootUrl() {
         var e;
-        return void 0 !== this.GmUrl && "" !== this.GmUrl ? this.GmUrl : void 0 !== this.xVa ? (e = this.xVa.Id, e = H5CircumUrlById_1.configH5CircumUrlById.GetConfig(e), ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? e?.OverseaRootUrl : e?.RootUrl) : void 0
+        return void 0 !== this.GmUrl && "" !== this.GmUrl ? this.GmUrl : void 0 !== this.xVa ? (e = this.xVa.Id,
+            e = H5CircumUrlById_1.configH5CircumUrlById.GetConfig(e), ControllerHolder_1.ControllerHolder
+            .KuroSdkController.GetIfGlobalSdk() ? e?.OverseaRootUrl : e?.RootUrl) : void 0
     }
     get IsInternalBrowser() {
         var e;
-        return void 0 !== this.xVa && (e = this.xVa.Id, H5CircumUrlById_1.configH5CircumUrlById.GetConfig(e)?.IsInternalBrowser ?? !1)
+        return void 0 !== this.xVa && (e = this.xVa.Id, H5CircumUrlById_1.configH5CircumUrlById.GetConfig(e)
+            ?.IsInternalBrowser ?? !1)
     }
     SyncActivityNotify(e) {
         e = e.fks;
-        this.xVa && (this.xVa.InviteCode = e?.XRc ?? void 0, this.xVa.Score = e?.SMs ?? 0, this.xVa.ChangeServerRedDotState(e?.qKc ?? !1)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.CurrentActivityId)
+        this.xVa && (this.xVa.InviteCode = e?.XRc ?? void 0, this.xVa.Score = e?.SMs ?? 0, this.xVa
+            .ChangeServerRedDotState(e?.qKc ?? !1)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot, this.CurrentActivityId)
     }
 }
 exports.InviteNewbieModel = InviteNewbieModel;

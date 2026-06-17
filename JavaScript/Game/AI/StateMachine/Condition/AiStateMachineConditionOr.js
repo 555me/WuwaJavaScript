@@ -15,7 +15,8 @@ class AiStateMachineConditionOr extends AiStateMachineCondition_1.AiStateMachine
             for (let t = 0; t < s; t++) {
                 var e = i.CondOr.Conditions[t],
                     o = this.Transition.ConditionDatas[e],
-                    o = ModelManager_1.ModelManager.AiStateMachineModel.AiStateMachineFactory.CreateCondition(this.Transition, o, e, this);
+                    o = ModelManager_1.ModelManager.AiStateMachineModel.AiStateMachineFactory.CreateCondition(
+                        this.Transition, o, e, this);
                 this.HasTaskFinishCondition ||= o.HasTaskFinishCondition, this.Conditions.push(o)
             }
         }

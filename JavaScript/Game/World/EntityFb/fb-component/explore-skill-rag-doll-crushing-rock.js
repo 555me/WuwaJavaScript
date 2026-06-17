@@ -11,10 +11,13 @@ class ExploreSkillRagDollCrushingRock {
         return this.bb_pos = l, this.bb = r, this
     }
     static getRootAsExploreSkillRagDollCrushingRock(l, r) {
-        return (r || new ExploreSkillRagDollCrushingRock).__init(l.readInt32(l.position()) + l.position(), l)
+        return (r || new ExploreSkillRagDollCrushingRock)
+            .__init(l.readInt32(l.position()) + l.position(), l)
     }
     static getSizePrefixedRootAsExploreSkillRagDollCrushingRock(l, r) {
-        return l.setPosition(l.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ExploreSkillRagDollCrushingRock).__init(l.readInt32(l.position()) + l.position(), l)
+        return l.setPosition(l.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r ||
+                new ExploreSkillRagDollCrushingRock)
+            .__init(l.readInt32(l.position()) + l.position(), l)
     }
     type(l) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class ExploreSkillRagDollCrushingRock {
         return l.endObject()
     }
     static createExploreSkillRagDollCrushingRock(l, r) {
-        return ExploreSkillRagDollCrushingRock.startExploreSkillRagDollCrushingRock(l), ExploreSkillRagDollCrushingRock.addType(l, r), ExploreSkillRagDollCrushingRock.endExploreSkillRagDollCrushingRock(l)
+        return ExploreSkillRagDollCrushingRock.startExploreSkillRagDollCrushingRock(l),
+            ExploreSkillRagDollCrushingRock.addType(l, r), ExploreSkillRagDollCrushingRock
+            .endExploreSkillRagDollCrushingRock(l)
     }
 }
 exports.ExploreSkillRagDollCrushingRock = ExploreSkillRagDollCrushingRock;

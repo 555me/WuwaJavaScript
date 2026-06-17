@@ -12,7 +12,9 @@ class PowerCurrencyItem extends CommonCurrencyItem_1.CommonCurrencyItem {
     constructor() {
         super(...arguments), this.ShowMode = 0, this.JXs = 0, this.zXs = e => {
             var t, r, s;
-            this.JXs === e && (t = (e = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(e)).GetCurrentPower(), r = e.GetPowerLimit(), s = e.GetPowerCurrencyShowTextId(), this.SetCountTextNew(s, t, r), s = e.IfNeedShowMax() && r <= t, this.RefreshMaxItem(s))
+            this.JXs === e && (t = (e = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(e))
+                .GetCurrentPower(), r = e.GetPowerLimit(), s = e.GetPowerCurrencyShowTextId(), this
+                .SetCountTextNew(s, t, r), s = e.IfNeedShowMax() && r <= t, this.RefreshMaxItem(s))
         }, this.SetWorldMapSelfShow = e => {
             this.ShowMode = e
         }, this.RefreshWorldMapSelfShow = e => {
@@ -38,7 +40,8 @@ class PowerCurrencyItem extends CommonCurrencyItem_1.CommonCurrencyItem {
         this.JXs = e, super.ShowWithoutText(e), this.zXs(e)
     }
     RefreshAddButtonActive() {
-        this.SetButtonActive(this.JXs === ItemDefines_1.EItemId.Power && !UiManager_1.UiManager.IsViewOpen("PowerView"))
+        this.SetButtonActive(this.JXs === ItemDefines_1.EItemId.Power && !UiManager_1.UiManager.IsViewOpen(
+            "PowerView"))
     }
 }
 exports.PowerCurrencyItem = PowerCurrencyItem;

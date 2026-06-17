@@ -12,10 +12,12 @@ class LevelPrefabParamsConfig {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsLevelPrefabParamsConfig(e, r) {
-        return (r || new LevelPrefabParamsConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new LevelPrefabParamsConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsLevelPrefabParamsConfig(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new LevelPrefabParamsConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new LevelPrefabParamsConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     referenceActorKey(e) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class LevelPrefabParamsConfig {
         return e.endObject()
     }
     static createLevelPrefabParamsConfig(e, r, a, s) {
-        return LevelPrefabParamsConfig.startLevelPrefabParamsConfig(e), LevelPrefabParamsConfig.addReferenceActorKey(e, r), LevelPrefabParamsConfig.addParamsType(e, a), LevelPrefabParamsConfig.addParams(e, s), LevelPrefabParamsConfig.endLevelPrefabParamsConfig(e)
+        return LevelPrefabParamsConfig.startLevelPrefabParamsConfig(e), LevelPrefabParamsConfig
+            .addReferenceActorKey(e, r), LevelPrefabParamsConfig.addParamsType(e, a), LevelPrefabParamsConfig
+            .addParams(e, s), LevelPrefabParamsConfig.endLevelPrefabParamsConfig(e)
     }
 }
 exports.LevelPrefabParamsConfig = LevelPrefabParamsConfig;

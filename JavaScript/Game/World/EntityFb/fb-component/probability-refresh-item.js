@@ -12,10 +12,12 @@ class ProbabilityRefreshItem {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsProbabilityRefreshItem(t, i) {
-        return (i || new ProbabilityRefreshItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ProbabilityRefreshItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsProbabilityRefreshItem(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ProbabilityRefreshItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ProbabilityRefreshItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     probability() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class ProbabilityRefreshItem {
     }
     additionalCondition(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startProbabilityRefreshItem(t) {
         t.startObject(3)

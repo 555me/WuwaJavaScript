@@ -31,5 +31,6 @@ class ExecutableUnitBase {
     OnBeforeExecuteAction() {}
     OnAfterExecuteAction() {}
     OnRollbackRestore() {}
-}(exports.ExecutableUnitBase = ExecutableUnitBase).EnableTick = !1;
+}(exports.ExecutableUnitBase = ExecutableUnitBase)
+.EnableTick = !1;
 //# sourceMappingURL=ExecutableUnitBase.js.map

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.IconItem = exports.ConfirmButtonCompose = exports.MachiningClueExItem = exports.MachiningClueItem = exports.MaterialItem = exports.CookItemView = void 0;
+        value: !0
+    }), exports.IconItem = exports.ConfirmButtonCompose = exports.MachiningClueExItem = exports.MachiningClueItem =
+    exports.MaterialItem = exports.CookItemView = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
@@ -34,26 +35,45 @@ class CookItemView extends GridProxyAbstract_1.GridProxyAbstract {
     }
     BGt() {
         var t;
-        0 === this.fGt.MainType ? 0 === this.fGt.SubType ? (t = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaById(this.fGt.ItemId), this.SetItemQualityIcon(this.GetSprite(10), t.FoodItemId)) : this.SetItemQualityIcon(this.GetSprite(10), this.fGt.ItemId) : (t = ConfigManager_1.ConfigManager.CookConfig.GetCookProcessedById(this.fGt.ItemId), this.SetItemQualityIcon(this.GetSprite(10), t.FinalItemId))
+        0 === this.fGt.MainType ? 0 === this.fGt.SubType ? (t = ConfigManager_1.ConfigManager.CookConfig
+                .GetCookFormulaById(this.fGt.ItemId), this.SetItemQualityIcon(this.GetSprite(10), t.FoodItemId)
+                ) : this.SetItemQualityIcon(this.GetSprite(10), this.fGt.ItemId) : (t = ConfigManager_1
+                .ConfigManager.CookConfig.GetCookProcessedById(this.fGt.ItemId), this.SetItemQualityIcon(this
+                    .GetSprite(10), t.FinalItemId))
     }
     Kbe() {
         var t;
-        0 === this.fGt.MainType ? 0 === this.fGt.SubType ? (t = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaById(this.fGt.ItemId), this.SetItemIcon(this.GetTexture(11), t.FoodItemId)) : this.SetItemIcon(this.GetTexture(11), this.fGt.ItemId) : (t = ConfigManager_1.ConfigManager.CookConfig.GetCookProcessedById(this.fGt.ItemId), this.SetItemIcon(this.GetTexture(11), t.FinalItemId))
+        0 === this.fGt.MainType ? 0 === this.fGt.SubType ? (t = ConfigManager_1.ConfigManager.CookConfig
+                .GetCookFormulaById(this.fGt.ItemId), this.SetItemIcon(this.GetTexture(11), t.FoodItemId)) :
+            this.SetItemIcon(this.GetTexture(11), this.fGt.ItemId) : (t = ConfigManager_1.ConfigManager
+                .CookConfig.GetCookProcessedById(this.fGt.ItemId), this.SetItemIcon(this.GetTexture(11), t
+                    .FinalItemId))
     }
     P5e() {
         var t;
-        this.fGt && (0 === this.fGt.MainType ? (t = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaById(this.fGt.ItemId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), t.Name)) : (t = ConfigManager_1.ConfigManager.CookConfig.GetCookProcessedById(this.fGt.ItemId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), t.Name)))
+        this.fGt && (0 === this.fGt.MainType ? (t = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaById(
+            this.fGt.ItemId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), t.Name)) : (t =
+            ConfigManager_1.ConfigManager.CookConfig.GetCookProcessedById(this.fGt.ItemId), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(12), t.Name)))
     }
     Rxt() {
         var t;
-        1 === this.fGt.MainType ? (t = this.fGt, this.GetItem(7).SetUIActive(!t.IsUnLock)) : (t = this.fGt, this.GetItem(7).SetUIActive(!t.IsUnLock))
+        1 === this.fGt.MainType ? (t = this.fGt, this.GetItem(7)
+            .SetUIActive(!t.IsUnLock)) : (t = this.fGt, this.GetItem(7)
+            .SetUIActive(!t.IsUnLock))
     }
     qGt() {
         var t;
-        1 === this.fGt.MainType ? (t = this.fGt, t = CookController_1.CookController.CheckCanProcessed(t.ItemId) && t.IsUnLock, this.GetItem(8).SetUIActive(!t)) : 6e4 === (t = this.fGt).SubType ? this.GetItem(8).SetUIActive(!1) : (t = CookController_1.CookController.CheckCanCook(t.ItemId), this.GetItem(8).SetUIActive(!t))
+        1 === this.fGt.MainType ? (t = this.fGt, t = CookController_1.CookController.CheckCanProcessed(t
+                .ItemId) && t.IsUnLock, this.GetItem(8)
+                .SetUIActive(!t)) : 6e4 === (t = this.fGt)
+            .SubType ? this.GetItem(8)
+            .SetUIActive(!1) : (t = CookController_1.CookController.CheckCanCook(t.ItemId), this.GetItem(8)
+                .SetUIActive(!t))
     }
     bGt() {
-        this.GetItem(9).SetUIActive(this.fGt.IsNew)
+        this.GetItem(9)
+            .SetUIActive(this.fGt.IsNew)
     }
     BindOnClickedCallback(t) {
         this.oft = t
@@ -72,9 +92,10 @@ class CookItemView extends GridProxyAbstract_1.GridProxyAbstract {
 exports.CookItemView = CookItemView;
 class MaterialItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.ItemData = void 0, this.ItemInfo = void 0, this.Index = 0, this.oft = void 0, this.OnClick = t => {
-            this.oft && this.oft(this.ItemData, this.Index)
-        }, this.CreateThenShowByActor(t.GetOwner())
+        super(), this.ItemData = void 0, this.ItemInfo = void 0, this.Index = 0, this.oft = void 0, this
+            .OnClick = t => {
+                this.oft && this.oft(this.ItemData, this.Index)
+            }, this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -88,22 +109,33 @@ class MaterialItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Update(t, i) {
-        this.ItemData = t, this.Index = i, 0 !== this.ItemData.L8n ? this.ItemInfo = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.ItemData.L8n) : this.ItemInfo = void 0, this.RefreshNeed(), this.RefreshHave(), this.Kbe(), this.BGt()
+        this.ItemData = t, this.Index = i, 0 !== this.ItemData.L8n ? this.ItemInfo = ConfigManager_1
+            .ConfigManager.ItemConfig.GetConfig(this.ItemData.L8n) : this.ItemInfo = void 0, this.RefreshNeed(),
+            this.RefreshHave(), this.Kbe(), this.BGt()
     }
     RefreshNeed(t = 1) {
         let i = this.ItemData.UVn;
-        1 !== t && (i *= t), this.GetText(2).SetText(i.toString())
+        1 !== t && (i *= t), this.GetText(2)
+            .SetText(i.toString())
     }
     RefreshHave() {
         var t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ItemData.L8n);
         let i = void 0;
-        i = this.ItemData.K6n ? t < this.ItemData.UVn ? `<color=#dc0300>${t}</color>` : `<color=#ffffff>${t}</color>` : "<color=#ffffff>--</color>", this.GetText(1).SetText(i)
+        i = this.ItemData.K6n ? t < this.ItemData.UVn ? `<color=#dc0300>${t}</color>` :
+            `<color=#ffffff>${t}</color>` : "<color=#ffffff>--</color>", this.GetText(1)
+            .SetText(i)
     }
     Kbe() {
-        this.ItemData.K6n ? (this.GetTexture(3).SetUIActive(!0), this.SetTextureByPath(this.ItemInfo.Icon, this.GetTexture(3))) : this.GetTexture(3).SetUIActive(!1)
+        this.ItemData.K6n ? (this.GetTexture(3)
+                .SetUIActive(!0), this.SetTextureByPath(this.ItemInfo.Icon, this.GetTexture(3))) : this
+            .GetTexture(3)
+            .SetUIActive(!1)
     }
     BGt() {
-        this.ItemData.K6n ? (this.GetSprite(4).SetUIActive(!0), this.SetItemQualityIcon(this.GetSprite(4), this.ItemData.L8n)) : this.GetSprite(4).SetUIActive(!1)
+        this.ItemData.K6n ? (this.GetSprite(4)
+                .SetUIActive(!0), this.SetItemQualityIcon(this.GetSprite(4), this.ItemData.L8n)) : this
+            .GetSprite(4)
+            .SetUIActive(!1)
     }
     BindOnClickedCallback(t) {
         this.oft = t
@@ -121,7 +153,11 @@ class MachiningClueItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Update(t, i) {
-        this.GetSprite(0).SetUIActive(t), this.GetText(1).SetText(i), t ? this.GetText(1).SetColor(UE.Color.FromHex(CookDefine_1.INVENTORY_ACTIVE_COLOR)) : this.GetText(1).SetColor(UE.Color.FromHex(CookDefine_1.INVENTORY_DEACTIVE_COLOR))
+        this.GetSprite(0)
+            .SetUIActive(t), this.GetText(1)
+            .SetText(i), t ? this.GetText(1)
+            .SetColor(UE.Color.FromHex(CookDefine_1.INVENTORY_ACTIVE_COLOR)) : this.GetText(1)
+            .SetColor(UE.Color.FromHex(CookDefine_1.INVENTORY_DEACTIVE_COLOR))
     }
 }
 exports.MachiningClueItem = MachiningClueItem;
@@ -137,7 +173,11 @@ class MachiningClueExItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Update(t, i) {
-        this.GetSprite(0).SetUIActive(t), this.GetText(2).SetUIActive(t), this.GetText(1).SetUIActive(!t), (t ? this.GetText(2) : this.GetText(1)).SetText(i)
+        this.GetSprite(0)
+            .SetUIActive(t), this.GetText(2)
+            .SetUIActive(t), this.GetText(1)
+            .SetUIActive(!t), (t ? this.GetText(2) : this.GetText(1))
+            .SetText(i)
     }
 }
 exports.MachiningClueExItem = MachiningClueExItem;
@@ -156,10 +196,14 @@ class ConfirmButtonCompose extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdateText(t) {
-        this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetText(t)
     }
     RefreshButton(t) {
-        this.GetButton(0).GetOwner().GetComponentByClass(UE.UIInteractionGroup.StaticClass()).SetInteractable(t)
+        this.GetButton(0)
+            .GetOwner()
+            .GetComponentByClass(UE.UIInteractionGroup.StaticClass())
+            .SetInteractable(t)
     }
     BindClickFunction(t) {
         this.GGt = t

@@ -12,14 +12,17 @@ class ComponentData {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsComponentData(t, e) {
-        return (e || new ComponentData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ComponentData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsComponentData(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ComponentData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ComponentData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     components(t, e) {
         var n = this.bb.__offset(this.bb_pos, 4);
-        return n ? (e || new component_item_js_1.ComponentItem).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
+        return n ? (e || new component_item_js_1.ComponentItem)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
     }
     componentsLength() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -49,7 +52,8 @@ class ComponentData {
         t.finish(e, void 0, !0)
     }
     static createComponentData(t, e) {
-        return ComponentData.startComponentData(t), ComponentData.addComponents(t, e), ComponentData.endComponentData(t)
+        return ComponentData.startComponentData(t), ComponentData.addComponents(t, e), ComponentData
+            .endComponentData(t)
     }
 }
 exports.ComponentData = ComponentData;

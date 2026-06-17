@@ -14,16 +14,21 @@ class InstanceDungeonEntranceFlowTrapDefense extends InstanceDungeonEntranceFlow
             var e = new BaseInstanceDungeonViewModel_1.BaseInstanceDungeonViewModel;
             UiManager_1.UiManager.OpenView("InstanceDungeonEntranceView", e)
         }), this.AddStep(() => {
-            ControllerHolder_1.ControllerHolder.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId)
+            ControllerHolder_1.ControllerHolder.EditBattleTeamController.PlayerOpenEditBattleTeamView(
+                ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId)
         }), this.AddStep(() => {
             var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId,
-                e = (ModelManager_1.ModelManager.TrapDefenseModel?.LevelDataFromInstIdMap.get(e))?.Config?.Id ?? 1;
+                e = (ModelManager_1.ModelManager.TrapDefenseModel?.LevelDataFromInstIdMap.get(e))
+                ?.Config?.Id ?? 1;
             ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.BVu = {
-                v9n: e,
-                Wod: !1
-            }, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeon().then(e => {
-                ControllerHolder_1.ControllerHolder.EditBattleTeamController.CloseEditBattleTeamView(), e ? this.Reset() : this.RevertStep()
-            }, () => {})
+                    v9n: e,
+                    Wod: !1
+                }, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController
+                .EnterInstanceDungeon()
+                .then(e => {
+                    ControllerHolder_1.ControllerHolder.EditBattleTeamController
+                        .CloseEditBattleTeamView(), e ? this.Reset() : this.RevertStep()
+                }, () => {})
         })
     }
 }

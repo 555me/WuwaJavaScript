@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, i, s) {
+var __decorate = this && this.__decorate || function (t, e, i, s) {
     var n, o = arguments.length,
         h = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, s);
     else
-        for (var r = t.length - 1; 0 <= r; r--)(n = t[r]) && (h = (o < 3 ? n(h) : 3 < o ? n(e, i, h) : n(e, i)) || h);
+        for (var r = t.length - 1; 0 <= r; r--)(n = t[r]) && (h = (o < 3 ? n(h) : 3 < o ? n(e, i, h) : n(e, i)) ||
+            h);
     return 3 < o && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule", {
@@ -39,52 +40,81 @@ const cpp_1 = require("cpp"),
     DESTROY_ICON_COMP_TIME = 6e3,
     MAX_ICON_COMP_DISTANCE = 3e3,
     PLAYER_INFO_DECORATOR_KEY = "PrefabTextItem_PlayerName_Text",
-    playerInfoIconPaths = ["/Game/Aki/UI/UIResources/Common/Atlas/SP_Common1P.SP_Common1P", "/Game/Aki/UI/UIResources/Common/Atlas/SP_Common2P.SP_Common2P", "/Game/Aki/UI/UIResources/Common/Atlas/SP_Common3P.SP_Common3P"];
+    playerInfoIconPaths = ["/Game/Aki/UI/UIResources/Common/Atlas/SP_Common1P.SP_Common1P",
+        "/Game/Aki/UI/UIResources/Common/Atlas/SP_Common2P.SP_Common2P",
+        "/Game/Aki/UI/UIResources/Common/Atlas/SP_Common3P.SP_Common3P"
+    ];
 let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.xJr = void 0, this.wJr = void 0, this.BJr = void 0, this.bJr = void 0, this.hor = void 0, this.jMl = void 0, this.WMl = void 0, this.QMl = !0, this.KMl = 0, this.$Ml = !1, this.XMl = !1, this.YMl = !1, this.IsDialogIconInUse = !1, this.DialogWorldScale3D = .5, this.zMl = !1, this.rF1 = !1, this.qJr = !1, this.GJr = !1, this.cna = !0, this.e8 = 0, this.mJa = !1, this.T91 = !1, this.NYs = () => {
-            EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished, this.NYs), this.$Ml = !0, this.FYs()
-        }, this.DestroyPlayerNearbyEvent = () => {
-            this.WMl && (EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.DestroyPlayerPerceptionEvent(this.WMl), this.WMl = void 0)
-        }, this.OnEntityWasRecentlyRenderedOnScreenChange = t => {
-            if (this.VJr() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem) {
-                var e = this.Hte;
-                if (!e || 0 === e.PrefabRadius || e.CurLevelPrefabShowActor?.IsA(UE.TsEffectActor_C.StaticClass()) || e.CurLevelPrefabShowActor?.IsA(UE.EffectSystemActor.StaticClass())) return void this.hor?.OnNpcWasRecentlyRenderedOnScreenChange(!0)
+        super(...arguments), this.Hte = void 0, this.xJr = void 0, this.wJr = void 0, this.BJr = void 0, this
+            .bJr = void 0, this.hor = void 0, this.jMl = void 0, this.WMl = void 0, this.QMl = !0, this.KMl = 0,
+            this.$Ml = !1, this.XMl = !1, this.YMl = !1, this.IsDialogIconInUse = !1, this.DialogWorldScale3D =
+            .5, this.zMl = !1, this.rF1 = !1, this.qJr = !1, this.GJr = !1, this.cna = !0, this.e8 = 0, this
+            .mJa = !1, this.T91 = !1, this.NYs = () => {
+                EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName
+                    .CharBornFinished, this.NYs), this.$Ml = !0, this.FYs()
+            }, this.DestroyPlayerNearbyEvent = () => {
+                this.WMl && (EnvironmentalPerceptionController_1.EnvironmentalPerceptionController
+                    .DestroyPlayerPerceptionEvent(this.WMl), this.WMl = void 0)
+            }, this.OnEntityWasRecentlyRenderedOnScreenChange = t => {
+                if (this.VJr() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem) {
+                    var e = this.Hte;
+                    if (!e || 0 === e.PrefabRadius || e.CurLevelPrefabShowActor?.IsA(UE.TsEffectActor_C
+                            .StaticClass()) || e.CurLevelPrefabShowActor?.IsA(UE.EffectSystemActor
+                        .StaticClass())) return void this.hor?.OnNpcWasRecentlyRenderedOnScreenChange(!0)
+                }
+                this.hor?.OnNpcWasRecentlyRenderedOnScreenChange(t)
+            }, this.Bm1 = () => {
+                this.ZMl(), this.xJr?.UpdateNameAndHeadInfo(), this.HJr(), this.SetCharacterSecondName(), this
+                    .SetCharacterFunctionIcon()
+            }, this.iZe = (t, e) => {
+                this.HJr(), this.SetCharacterSecondName()
+            }, this.jJr = () => {
+                this.hor?.SetRootItemState(!1)
+            }, this.WJr = () => {
+                var e = this.BJr?.GetInteractController();
+                if (e && e.QuestOptionList.length) {
+                    let t = !1;
+                    for (const s of e.QuestOptionList)
+                        if (s.Context) {
+                            var i = this.dJa(s.Context);
+                            if (void 0 !== i) {
+                                if (ControllerHolder_1.ControllerHolder.LevelGeneralController
+                                    .CheckConditionNew(s.Condition, this.Hte.Owner)) return this.km1(i), void(
+                                    this.mJa = !1);
+                                t = !0
+                            }
+                        } t && (this.mJa = !0)
+                } else this.km1()
+            }, this.L21 = t => {
+                this.hor ? this.hor.SetInteractionSpotVisible(t) : this.T91 = t
+            }, this.RefreshPlayerInfoState = () => {
+                var t = !!GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1
+                    .EFunction.ShowOtherName) && this.CanShowPlayerInfo();
+                this.rF1 !== t && (this.rF1 = t, this.UpdatePlayerInfoIcon(t))
+            }, this._7_ = (t, e, i) => {
+                this.SetCharacterIconLocation()
             }
-            this.hor?.OnNpcWasRecentlyRenderedOnScreenChange(t)
-        }, this.Bm1 = () => {
-            this.ZMl(), this.xJr?.UpdateNameAndHeadInfo(), this.HJr(), this.SetCharacterSecondName(), this.SetCharacterFunctionIcon()
-        }, this.iZe = (t, e) => {
-            this.HJr(), this.SetCharacterSecondName()
-        }, this.jJr = () => {
-            this.hor?.SetRootItemState(!1)
-        }, this.WJr = () => {
-            var e = this.BJr?.GetInteractController();
-            if (e && e.QuestOptionList.length) {
-                let t = !1;
-                for (const s of e.QuestOptionList)
-                    if (s.Context) {
-                        var i = this.dJa(s.Context);
-                        if (void 0 !== i) {
-                            if (ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(s.Condition, this.Hte.Owner)) return this.km1(i), void(this.mJa = !1);
-                            t = !0
-                        }
-                    } t && (this.mJa = !0)
-            } else this.km1()
-        }, this.L21 = t => {
-            this.hor ? this.hor.SetInteractionSpotVisible(t) : this.T91 = t
-        }, this.RefreshPlayerInfoState = () => {
-            var t = !!GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.ShowOtherName) && this.CanShowPlayerInfo();
-            this.rF1 !== t && (this.rF1 = t, this.UpdatePlayerInfoIcon(t))
-        }, this._7_ = (t, e, i) => {
-            this.SetCharacterIconLocation()
-        }
     }
     static get Dependencies() {
         return [1, 0]
     }
     OnStart() {
-        return this.xJr = this.Entity.GetComponent(131), this.Hte = this.Entity.GetComponent(1), this.wJr = this.Entity.GetComponent(133), this.BJr = this.Entity.GetComponent(213), this.bJr = Vector_1.Vector.Create(), this.pie(), this.Hte instanceof CharacterActorComponent_1.CharacterActorComponent ? (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished, this.NYs), this.Hte.CreatureData.IsRole() && !this.Hte.IsRoleAndCtrlByMe && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPlayerInfoVisible, this.RefreshPlayerInfoState), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_))) : (this.$Ml = !0, this.FYs()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.WJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption, this.WJr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.WJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.L21), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, this.iZe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.Bm1), !0
+        return this.xJr = this.Entity.GetComponent(131), this.Hte = this.Entity.GetComponent(1), this.wJr = this
+            .Entity.GetComponent(133), this.BJr = this.Entity.GetComponent(213), this.bJr = Vector_1.Vector
+            .Create(), this.pie(), this.Hte instanceof CharacterActorComponent_1.CharacterActorComponent ? (
+                EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished,
+                    this.NYs), this.Hte.CreatureData.IsRole() && !this.Hte.IsRoleAndCtrlByMe && (EventSystem_1
+                    .EventSystem.Add(EventDefine_1.EEventName.RefreshPlayerInfoVisible, this
+                        .RefreshPlayerInfoState), EventSystem_1.EventSystem.AddWithTarget(this.Entity,
+                        EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_))) : (this.$Ml = !0, this
+                .FYs()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName
+                .OnAddDynamicOption, this.WJr), EventSystem_1.EventSystem.AddWithTarget(this.Entity,
+                EventDefine_1.EEventName.OnRemoveDynamicOption, this.WJr), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnQuestStateChange, this.WJr), EventSystem_1.EventSystem.AddWithTarget(
+                this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.L21), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, this.iZe), EventSystem_1.EventSystem
+            .AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.Bm1), !0
     }
     pie() {
         var t = this.Hte.CreatureData;
@@ -93,32 +123,69 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
     FYs() {
         var t, e, i = this.XMl,
             s = (this.XMl = !1, this.RefreshPlayerInfoState(), this.Entity.GetComponent(0));
-        (s?.GetBaseInfo())?.HeadInfo ? (this.QMl = !1, this.ZMl()) : (s = s?.GetEntityTidName()) && "" !== PublicUtil_1.PublicUtil.GetConfigTextByKey(s) && this.GJr ? (t = (s = Math.max(ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconHeadInfoLimitMaxDistance(), MAX_ICON_COMP_DISTANCE)) + 500, e = this.Entity.GameBudgetManagedToken, this.WMl = EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(), this.WMl.Init(s, e, () => {
-            this.zMl = !0, this.ZMl()
-        }, () => {
-            this.zMl = !1
-        }, this.DestroyPlayerNearbyEvent, void 0, t, void 0), e && cpp_1.FKuroPerceptionInterface.MarkElementDisable(e, !this.Entity.Active)) : i && this.ZMl()
+        (s?.GetBaseInfo())
+        ?.HeadInfo ? (this.QMl = !1, this.ZMl()) : (s = s?.GetEntityTidName()) && "" !== PublicUtil_1.PublicUtil
+            .GetConfigTextByKey(s) && this.GJr ? (t = (s = Math.max(ConfigManager_1.ConfigManager.NpcIconConfig
+                    .GetNpcIconHeadInfoLimitMaxDistance(), MAX_ICON_COMP_DISTANCE)) + 500, e = this.Entity
+                .GameBudgetManagedToken, this.WMl = EnvironmentalPerceptionController_1
+                .EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(), this.WMl.Init(s, e, () => {
+                    this.zMl = !0, this.ZMl()
+                }, () => {
+                    this.zMl = !1
+                }, this.DestroyPlayerNearbyEvent, void 0, t, void 0), e && cpp_1.FKuroPerceptionInterface
+                .MarkElementDisable(e, !this.Entity.Active)) : i && this.ZMl()
     }
     ZMl() {
         this.jMl || (this.jMl = new CustomPromise_1.CustomPromise, this.$Ml ? this.eSl() : this.XMl = !0)
     }
     TryDestroyIconComponent(t) {
-        this.QMl && (!this.hor || this.zMl || this.YMl || this.hor.IsHeadIconActive() || this.rF1 || this.hor.IsDialogueTextActive() ? this.KMl = 0 : (this.KMl += t, this.KMl >= DESTROY_ICON_COMP_TIME && this.DestroyIconComponent()))
+        this.QMl && (!this.hor || this.zMl || this.YMl || this.hor.IsHeadIconActive() || this.rF1 || this.hor
+            .IsDialogueTextActive() ? this.KMl = 0 : (this.KMl += t, this.KMl >= DESTROY_ICON_COMP_TIME &&
+                this.DestroyIconComponent()))
     }
     DestroyIconComponent() {
         var t;
-        this.jMl && (this.jMl.IsPending() && this.jMl.SetResult(), this.jMl = void 0, this.hor?.Destroy(), this.hor = void 0, t = this.Entity.GetComponent(0)?.GetPbDataId(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 50, "头顶组件销毁", ["PbDataId", t]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisActiveBattleView, this.jJr))
+        this.jMl && (this.jMl.IsPending() && this.jMl.SetResult(), this.jMl = void 0, this.hor?.Destroy(), this
+            .hor = void 0, t = this.Entity.GetComponent(0)
+            ?.GetPbDataId(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 50, "头顶组件销毁", ["PbDataId",
+                t
+            ]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisActiveBattleView, this.jJr))
     }
     async eSl() {
         await this.tSl(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView, this.jJr)
     }
     async tSl() {
-        var t = this.Entity.GetComponent(0).GetPbDataId(),
+        var t = this.Entity.GetComponent(0)
+            .GetPbDataId(),
             e = new NpcIconComponent_1.NpcIconComponent(this);
-        e.SetEntityPbDataId(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 50, "等待头顶组件创建(开始)", ["PbDataId", t]), await e.AddNpcIconAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 50, "等待头顶组件创建(完成)", ["PbDataId", t]), !this.jMl || this.hor ? e.Destroy() : (this.hor = e, this.KJr(), this.jMl.SetResult())
+        e.SetEntityPbDataId(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 50, "等待头顶组件创建(开始)", [
+            "PbDataId", t
+        ]), await e.AddNpcIconAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 50,
+            "等待头顶组件创建(完成)", ["PbDataId", t]), !this.jMl || this.hor ? e.Destroy() : (this.hor = e, this
+        .KJr(), this.jMl.SetResult())
     }
     OnEnd() {
-        return this.DestroyIconComponent(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished, this.NYs) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBornFinished, this.NYs), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.WJr) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.WJr), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption, this.WJr) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption, this.WJr), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RefreshPlayerInfoVisible, this.RefreshPlayerInfoState) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPlayerInfoVisible, this.RefreshPlayerInfoState), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.WJr), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.L21) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.L21), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TextLanguageChange, this.iZe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange, this.iZe), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.Bm1) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.Bm1), !0
+        return this.DestroyIconComponent(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1
+                .EEventName.CharBornFinished, this.NYs) && EventSystem_1.EventSystem.RemoveWithTarget(this
+                .Entity, EventDefine_1.EEventName.CharBornFinished, this.NYs), EventSystem_1.EventSystem
+            .HasWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.WJr) && EventSystem_1
+            .EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.WJr),
+            EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption,
+                this.WJr) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName
+                .OnRemoveDynamicOption, this.WJr), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName
+                .RefreshPlayerInfoVisible, this.RefreshPlayerInfoState) && EventSystem_1.EventSystem.Remove(
+                EventDefine_1.EEventName.RefreshPlayerInfoVisible, this.RefreshPlayerInfoState), EventSystem_1
+            .EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this
+                ._7_) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName
+                .OnCharacterMorphTypeChanged, this._7_), EventSystem_1.EventSystem.Remove(EventDefine_1
+                .EEventName.OnQuestStateChange, this.WJr), EventSystem_1.EventSystem.HasWithTarget(this.Entity,
+                EventDefine_1.EEventName.OnInteractionSpotStateChange, this.L21) && EventSystem_1.EventSystem
+            .RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.L21),
+            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TextLanguageChange, this.iZe) &&
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange, this.iZe),
+            EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityNameChanged,
+                this.Bm1) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName
+                .OnEntityNameChanged, this.Bm1), !0
     }
     KJr() {
         this.SetCharacterIconLocation(), this.WJr(), this.Bm1(), this.hor?.SetInteractionSpotVisible(this.T91)
@@ -148,15 +215,18 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
         this.hor?.SetHeadItemState(!1)
     }
     VJr() {
-        return this.Entity.GetComponent(0).GetEntityType()
+        return this.Entity.GetComponent(0)
+            .GetEntityType()
     }
     OnTick(t) {
-        super.OnTick(t), this.mJa && (this.e8 += t, this.e8 > CHECK_QUEST_ICON_INTERVAL) && (this.e8 -= CHECK_QUEST_ICON_INTERVAL, this.WJr()), this.TryDestroyIconComponent(t)
+        super.OnTick(t), this.mJa && (this.e8 += t, this.e8 > CHECK_QUEST_ICON_INTERVAL) && (this.e8 -=
+            CHECK_QUEST_ICON_INTERVAL, this.WJr()), this.TryDestroyIconComponent(t)
     }
     async km1(t) {
         if (t) {
             t = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(t);
-            if (!StringUtils_1.StringUtils.IsEmpty(t?.NpcTaskIcon)) return this.YMl = !0, this.hor || (this.ZMl(), await this.jMl.Promise), void this.SetCharacterQuestIcon(t)
+            if (!StringUtils_1.StringUtils.IsEmpty(t?.NpcTaskIcon)) return this.YMl = !0, this.hor || (this
+            .ZMl(), await this.jMl.Promise), void this.SetCharacterQuestIcon(t)
         }
         this.YMl = !1, this.SetCharacterFunctionIcon()
     }
@@ -169,7 +239,9 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
                 break;
             case 6:
                 var s, i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.TreeIncId);
-                i && i.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t.TreeConfigId)) && 4 === s.Type && (s = i.GetNode(t.NodeId)) && s.ContainTag(0) && (e = i.GetTrackIconId())
+                i && i.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (s = ModelManager_1
+                    .ModelManager.QuestNewModel.GetQuest(t.TreeConfigId)) && 4 === s.Type && (s = i.GetNode(
+                    t.NodeId)) && s.ContainTag(0) && (e = i.GetTrackIconId())
         }
         return e
     }
@@ -182,7 +254,8 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
         this.IsDialogIconInUse = t
     }
     UpdateDialogScale(t) {
-        t <= 0 || this.DialogWorldScale3D === t || (this.DialogWorldScale3D = t, this.hor?.UpdateDialogWorldScale())
+        t <= 0 || this.DialogWorldScale3D === t || (this.DialogWorldScale3D = t, this.hor
+            ?.UpdateDialogWorldScale())
     }
     GetDialogWorldScale3D() {
         return this.DialogWorldScale3D
@@ -195,17 +268,25 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
     }
     GetAttachToMeshComponent() {
         var t;
-        return this.VJr() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? (t = this.Entity.GetComponent(353)) ? t.GetSkeletalMeshComponent() : this.Hte.GetStaticMeshComponent() : this.Hte.SkeletalMesh
+        return this.VJr() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? (t = this.Entity.GetComponent(
+            353)) ? t.GetSkeletalMeshComponent() : this.Hte.GetStaticMeshComponent() : this.Hte.SkeletalMesh
     }
     GetAttachToSocketName() {
-        return this.xJr?.GetHeadStateSocketName() ?? ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconSocketName()
+        return this.xJr?.GetHeadStateSocketName() ?? ConfigManager_1.ConfigManager.NpcIconConfig
+            .GetNpcIconSocketName()
     }
     GetAttachToLocation(e) {
         var t, i = this.Hte;
-        if (i instanceof BaseCharacterComponent_1.BaseCharacterComponent) t = i.SkeletalMesh.D_K2_GetComponentLocation(), e.Set(t.X, t.Y, t.Z + 2 * i.HalfHeight), Log_1.Log.CheckInfo() && Log_1.Log.Info("HudUnit", 50, "获取根头顶组件位置", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["RootLocation", e], ["ActorLocation", i.ActorLocationProxy], ["MeshLocation", t]);
+        if (i instanceof BaseCharacterComponent_1.BaseCharacterComponent) t = i.SkeletalMesh
+            .D_K2_GetComponentLocation(), e.Set(t.X, t.Y, t.Z + 2 * i.HalfHeight), Log_1.Log.CheckInfo() &&
+            Log_1.Log.Info("HudUnit", 50, "获取根头顶组件位置", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], [
+                "RootLocation", e
+            ], ["ActorLocation", i.ActorLocationProxy], ["MeshLocation", t]);
         else {
             let t = this.Hte.SkeletalMesh;
-            (t = this.Hte instanceof SceneItemActorComponent_1.SceneItemActorComponent && !t ? this.Hte.GetInteractionSkeletalMeshActor()?.SkeletalMeshComponent : t) && e.FromUeVector(t.D_K2_GetComponentLocation())
+            (t = this.Hte instanceof SceneItemActorComponent_1.SceneItemActorComponent && !t ? this.Hte
+                .GetInteractionSkeletalMeshActor()
+                ?.SkeletalMeshComponent : t) && e.FromUeVector(t.D_K2_GetComponentLocation())
         }
     }
     GetAddOffsetZ() {
@@ -224,17 +305,21 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
         return this.hor?.IsDialogueTextActive() ?? !1
     }
     CanTick() {
-        return !!this.hor && !(!this.Hte?.CreatureData.IsRole() && !this.wJr || (this.CanShowHeadItem() ? (this.hor.SetRootItemState(!0), 0) : (this.hor.SetRootItemState(!1), 1)))
+        return !!this.hor && !(!this.Hte?.CreatureData.IsRole() && !this.wJr || (this.CanShowHeadItem() ? (this
+            .hor.SetRootItemState(!0), 0) : (this.hor.SetRootItemState(!1), 1)))
     }
     CanShowHeadItem() {
-        return !(!this.cna || ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() || !UiModel_1.UiModel.IsInMainView || !this.Entity.Active)
+        return !(!this.cna || ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() || !UiModel_1.UiModel
+            .IsInMainView || !this.Entity.Active)
     }
     IsInHeadItemShowRange(t, e, i) {
-        var s = this.Entity.GetComponent(0)?.GetPbDataId(),
+        var s = this.Entity.GetComponent(0)
+            ?.GetPbDataId(),
             s = ModelManager_1.ModelManager.TrackModel.IsTargetTracking(s);
         if (s && 1 !== s.TrackSource) {
             var n = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
-            if (n) return this.bJr.DeepCopy(this.GetSelfLocation()), Vector_1.Vector.DistSquared(n, this.bJr) < s.TrackHideDis * s.TrackHideDis * 100 * 100
+            if (n) return this.bJr.DeepCopy(this.GetSelfLocation()), Vector_1.Vector.DistSquared(n, this.bJr) <
+                s.TrackHideDis * s.TrackHideDis * 100 * 100
         }
         return t < e && i < t
     }
@@ -246,12 +331,21 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
     }
     CanShowPlayerInfo() {
         var t;
-        return !!this.Hte?.CreatureData.IsRole() && !!ModelManager_1.ModelManager.GameModeModel.IsMulti && (t = this.Hte.CreatureData.GetPlayerId(), ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== t) && !!ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(t)
+        return !!this.Hte?.CreatureData.IsRole() && !!ModelManager_1.ModelManager.GameModeModel.IsMulti && (t =
+                this.Hte.CreatureData.GetPlayerId(), ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== t
+                ) && !!ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(t)
     }
     async UpdatePlayerInfoIcon(t) {
         var e, i;
-        t ? (this.ZMl(), await this.jMl.Promise, t = this.Hte.CreatureData.GetPlayerId(), t = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(t), e = ConfigManager_1.ConfigManager.NpcIconConfig.GetPlayerInfoIconLimitDistance(), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(PLAYER_INFO_DECORATOR_KEY), i = StringUtils_1.StringUtils.Format(i, t.Name), t = playerInfoIconPaths[t.PlayerNumber - 1], this.hor.SetPlayerInfoIcon(t), this.hor.SetCharacterName(i), this.hor.SetupCheckRange(e * e)) : (this.hor?.SetPlayerInfoIconState(!1), this.hor?.SetNameTextState(!0), this.hor?.SetHeadInfoNameState(this.IsShowNameInfo()))
+        t ? (this.ZMl(), await this.jMl.Promise, t = this.Hte.CreatureData.GetPlayerId(), t = ModelManager_1
+            .ModelManager.OnlineModel.GetCurrentTeamListById(t), e = ConfigManager_1.ConfigManager
+            .NpcIconConfig.GetPlayerInfoIconLimitDistance(), i = MultiTextLang_1.configMultiTextLang
+            .GetLocalTextNew(PLAYER_INFO_DECORATOR_KEY), i = StringUtils_1.StringUtils.Format(i, t.Name),
+            t = playerInfoIconPaths[t.PlayerNumber - 1], this.hor.SetPlayerInfoIcon(t), this.hor
+            .SetCharacterName(i), this.hor.SetupCheckRange(e * e)) : (this.hor?.SetPlayerInfoIconState(!1),
+            this.hor?.SetNameTextState(!0), this.hor?.SetHeadInfoNameState(this.IsShowNameInfo()))
     }
 };
-PawnHeadInfoComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(89)], PawnHeadInfoComponent), exports.PawnHeadInfoComponent = PawnHeadInfoComponent;
+PawnHeadInfoComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(89)], PawnHeadInfoComponent), exports
+    .PawnHeadInfoComponent = PawnHeadInfoComponent;
 //# sourceMappingURL=PawnHeadInfoComponent.js.map

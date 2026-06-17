@@ -33,7 +33,9 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
                 s = l <= 0,
                 M = !d && !s && void 0 !== ModelManager_1.ModelManager.WheelTowerModel.CheckConflict(t);
             let e = 0;
-            e = d ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(t)?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : i.GetLevelData().GetLevel();
+            e = d ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(t)
+                ?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : i.GetLevelData()
+                .GetLevel();
             const h = {
                 Type: 2,
                 Data: i,
@@ -41,7 +43,8 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
                 SkinId: i.GetRoleSkinId(),
                 BottomTextId: "Text_LevelShow_Text",
                 BottomTextParameter: [e],
-                ElementId: i.GetRoleConfig().ElementId,
+                ElementId: i.GetRoleConfig()
+                    .ElementId,
                 ShowCostData: {
                     Cost: l,
                     Color: 0 < l ? TowerData_1.highColor : TowerData_1.redColor
@@ -51,8 +54,10 @@ class WheelTowerRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedium
                 SkillBranchIndex: -1 < o.SkillBranchIndex ? o.SkillBranchIndex : void 0
             };
             this.SetUseFixedAsync(!0), this.Apply(h), this.SetWarningTips(M), this.SetTemplateIcon(d);
-            i = ModelManager_1.ModelManager.WheelTowerModel.IsEnhanceRole(a), l = (this.SetUpgradeArrow(i), ModelManager_1.ModelManager.WheelTowerModel.IsSelectRole(t));
-            this.GetItemGridExtendToggle().SetToggleStateForce(l ? 1 : 0, !1)
+            i = ModelManager_1.ModelManager.WheelTowerModel.IsEnhanceRole(a), l = (this.SetUpgradeArrow(i),
+                ModelManager_1.ModelManager.WheelTowerModel.IsSelectRole(t));
+            this.GetItemGridExtendToggle()
+                .SetToggleStateForce(l ? 1 : 0, !1)
         }
     }
     SetToggleClickCallback(e) {

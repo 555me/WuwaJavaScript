@@ -12,10 +12,12 @@ class EntityTrackControl {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsEntityTrackControl(t, r) {
-        return (r || new EntityTrackControl).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new EntityTrackControl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityTrackControl(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new EntityTrackControl).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new EntityTrackControl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class EntityTrackControl {
     }
     controlPoints(t, r) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (r || new entity_track_control_point_js_1.EntityTrackControlPoint).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (r || new entity_track_control_point_js_1.EntityTrackControlPoint)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     controlPointsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class EntityTrackControl {
         return t.endObject()
     }
     static createEntityTrackControl(t, r, i, o) {
-        return EntityTrackControl.startEntityTrackControl(t), EntityTrackControl.addType(t, r), EntityTrackControl.addEntityId(t, i), EntityTrackControl.addControlPoints(t, o), EntityTrackControl.endEntityTrackControl(t)
+        return EntityTrackControl.startEntityTrackControl(t), EntityTrackControl.addType(t, r), EntityTrackControl
+            .addEntityId(t, i), EntityTrackControl.addControlPoints(t, o), EntityTrackControl.endEntityTrackControl(
+                t)
     }
 }
 exports.EntityTrackControl = EntityTrackControl;

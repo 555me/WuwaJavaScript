@@ -12,10 +12,12 @@ class CheckSystemStateCondition {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckSystemStateCondition(t, e) {
-        return (e || new CheckSystemStateCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckSystemStateCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckSystemStateCondition(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckSystemStateCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckSystemStateCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class CheckSystemStateCondition {
         return t.endObject()
     }
     static createCheckSystemStateCondition(t, e, i, s) {
-        return CheckSystemStateCondition.startCheckSystemStateCondition(t), CheckSystemStateCondition.addType(t, e), CheckSystemStateCondition.addConfigType(t, i), CheckSystemStateCondition.addConfig(t, s), CheckSystemStateCondition.endCheckSystemStateCondition(t)
+        return CheckSystemStateCondition.startCheckSystemStateCondition(t), CheckSystemStateCondition.addType(t, e),
+            CheckSystemStateCondition.addConfigType(t, i), CheckSystemStateCondition.addConfig(t, s),
+            CheckSystemStateCondition.endCheckSystemStateCondition(t)
     }
 }
 exports.CheckSystemStateCondition = CheckSystemStateCondition;

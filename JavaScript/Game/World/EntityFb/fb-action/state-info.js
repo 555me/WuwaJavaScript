@@ -13,10 +13,12 @@ class StateInfo {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsStateInfo(t, s) {
-        return (s || new StateInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new StateInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStateInfo(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new StateInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new StateInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -32,7 +34,8 @@ class StateInfo {
     }
     actions(t, s) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (s || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (s || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -72,7 +75,8 @@ class StateInfo {
     }
     plotPos(t) {
         var s = this.bb.__offset(this.bb_pos, 28);
-        return s ? (t || new pos_a_js_1.PosA).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new pos_a_js_1.PosA)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     selectedIndexes(t) {
         var s = this.bb.__offset(this.bb_pos, 30);
@@ -84,7 +88,9 @@ class StateInfo {
     }
     selectedIndexesArray() {
         var t = this.bb.__offset(this.bb_pos, 30);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startStateInfo(t) {
         t.startObject(14)

@@ -38,7 +38,8 @@ class Spring25ConfigContext {
         this.kGl?.clear(), this.kGl = void 0, this.GGl?.clear(), this.GGl = void 0
     }
     FGl(e) {
-        e = this.OGl.get(e)?.ResourceTypeId;
+        e = this.OGl.get(e)
+            ?.ResourceTypeId;
         if (void 0 !== e) {
             e = SpringResourceByRoleType_1.configSpringResourceByRoleType.GetConfigList(e);
             if (void 0 !== e) return e[0]
@@ -57,7 +58,9 @@ class Spring25ConfigContext {
         return this.OGl.size
     }
     StartChatCfgByGender(e) {
-        return 1 === e ? SpringChatById_1.configSpringChatById.GetConfig(Spring25Define_1.START_MALE_CHAT_CONFIG_ID) : SpringChatById_1.configSpringChatById.GetConfig(Spring25Define_1.START_FEMALE_CHAT_CONFIG_ID)
+        return 1 === e ? SpringChatById_1.configSpringChatById.GetConfig(Spring25Define_1
+            .START_MALE_CHAT_CONFIG_ID) : SpringChatById_1.configSpringChatById.GetConfig(Spring25Define_1
+                .START_FEMALE_CHAT_CONFIG_ID)
     }
     GetChatConfigBySignId(i, t) {
         i = this.FGl(i);
@@ -70,28 +73,36 @@ class Spring25ConfigContext {
         }
     }
     GetLetterContentTextIdBySignId(e) {
-        return this.FGl(e)?.LetterContent
+        return this.FGl(e)
+            ?.LetterContent
     }
     GetLetterTitleTextIdBySignId(e) {
-        return this.FGl(e)?.LetterTitle
+        return this.FGl(e)
+            ?.LetterTitle
     }
     GetLetterTabTextIdBySignId(e) {
-        return this.FGl(e)?.LetterTab
+        return this.FGl(e)
+            ?.LetterTab
     }
     GetLetterIconBySignId(e) {
-        return this.FGl(e)?.MailIcon
+        return this.FGl(e)
+            ?.MailIcon
     }
     GetRoleNameTextIdBySignId(e) {
-        return this.FGl(e)?.RoleName
+        return this.FGl(e)
+            ?.RoleName
     }
     GetResourceTypeBySignId(e) {
-        return SpringSignById_1.configSpringSignById.GetConfig(e)?.ResourceTypeId
+        return SpringSignById_1.configSpringSignById.GetConfig(e)
+            ?.ResourceTypeId
     }
     GetTaskNameTextIdByTaskId(e) {
-        return this.NGl.get(e)?.TaskTitle
+        return this.NGl.get(e)
+            ?.TaskTitle
     }
     GetTaskThresholdByTaskId(e) {
-        return this.NGl.get(e)?.TaskThreshold ?? 0
+        return this.NGl.get(e)
+            ?.TaskThreshold ?? 0
     }
 }
 exports.Spring25ConfigContext = Spring25ConfigContext;

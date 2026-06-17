@@ -36,7 +36,9 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase {
         }, this.$At = () => {
             this.r9t()
         }, this.Gac = () => {
-            this.gLt?.Refresh(ModelManager_1.ModelManager.PersonalModel.GetDressedPlayerTitleId(), ModelManager_1.ModelManager.PersonalModel.GetDressedPlayerTitleLevel(), ModelManager_1.ModelManager.PersonalModel.GetSex())
+            this.gLt?.Refresh(ModelManager_1.ModelManager.PersonalModel.GetDressedPlayerTitleId(),
+                ModelManager_1.ModelManager.PersonalModel.GetDressedPlayerTitleLevel(), ModelManager_1
+                .ModelManager.PersonalModel.GetSex())
         }, this.uHt = () => {
             this.cHt()
         }
@@ -68,18 +70,35 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBirthChange, this.mHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHeadIconChange, this.lHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSignChange, this.$At), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerTitleChange, this.Gac), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCardChange, this.uHt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBirthChange, this.mHt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnHeadIconChange, this.lHt), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1.EventSystem.Add(EventDefine_1
+                .EEventName.OnSignChange, this.$At), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+                .OnPlayerTitleChange, this.Gac), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+                .OnCardChange, this.uHt)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBirthChange, this.mHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHeadIconChange, this.lHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSignChange, this.$At), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerTitleChange, this.Gac), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCardChange, this.uHt)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBirthChange, this.mHt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnHeadIconChange, this.lHt), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1.EventSystem.Remove(
+                EventDefine_1.EEventName.OnSignChange, this.$At), EventSystem_1.EventSystem.Remove(EventDefine_1
+                .EEventName.OnPlayerTitleChange, this.Gac), EventSystem_1.EventSystem.Remove(EventDefine_1
+                .EEventName.OnCardChange, this.uHt)
     }
     async OnBeforeStartAsync() {
-        this.gLt = new PlayerTitleItem_1.PlayerTitleItem, await this.gLt.CreateThenShowByActorAsync(this.GetItem(14).GetOwner()), this.gLt.Refresh(ModelManager_1.ModelManager.PersonalModel.GetDressedPlayerTitleId(), ModelManager_1.ModelManager.PersonalModel.GetDressedPlayerTitleLevel(), ModelManager_1.ModelManager.PersonalModel.GetSex())
+        this.gLt = new PlayerTitleItem_1.PlayerTitleItem, await this.gLt.CreateThenShowByActorAsync(this
+            .GetItem(14)
+            .GetOwner()), this.gLt.Refresh(ModelManager_1.ModelManager.PersonalModel
+            .GetDressedPlayerTitleId(), ModelManager_1.ModelManager.PersonalModel
+            .GetDressedPlayerTitleLevel(), ModelManager_1.ModelManager.PersonalModel.GetSex())
     }
     OnStart() {
-        this.g8t = new PlayerHeadItem_1.PlayerHeadItem(this.GetItem(0).GetOwner()), this.RefreshOptions(), this.K7e(), this.r9t();
+        this.g8t = new PlayerHeadItem_1.PlayerHeadItem(this.GetItem(0)
+            .GetOwner()), this.RefreshOptions(), this.K7e(), this.r9t();
         var e = ModelManager_1.ModelManager.FunctionModel.GetPlayerLevel();
-        e && this.GetText(5).SetText(String(e)), this.Kbe(), this.Nxa(), this.GetText(4).SetText(""), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(10), "SetPersonalData"), this.cHt()
+        e && this.GetText(5)
+            .SetText(String(e)), this.Kbe(), this.Nxa(), this.GetText(4)
+            .SetText(""), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(10), "SetPersonalData"), this.cHt()
     }
     OnAfterShow() {}
     Kbe() {
@@ -88,11 +107,25 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase {
     }
     Nxa() {
         var e, t;
-        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), e = ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyOnlineId(), t = "" !== t, this.GetItem(12)?.SetUIActive(t && Info_1.Info.IsPs5Platform()), this.GetTexture(15)?.SetUIActive(t && Info_1.Info.IsPs5Platform()), t && Info_1.Info.IsPs5Platform() && this.GetText(13)?.SetText(e), this.GetButton(18)?.RootUIComp.SetUIActive(t && Info_1.Info.IsXboxPlatform()), t && Info_1.Info.IsXboxPlatform() && this.GetText(19)?.SetText(e), this.GetItem(16)?.SetUIActive(!t)) : (this.GetItem(12)?.SetUIActive(!1), this.GetTexture(15)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(!1))
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = ModelManager_1
+            .ModelManager.PlayerInfoModel.GetThirdPartyUserId(), e = ModelManager_1.ModelManager
+            .PlayerInfoModel.GetThirdPartyOnlineId(), t = "" !== t, this.GetItem(12)
+            ?.SetUIActive(t && Info_1.Info.IsPs5Platform()), this.GetTexture(15)
+            ?.SetUIActive(t && Info_1.Info.IsPs5Platform()), t && Info_1.Info.IsPs5Platform() && this
+            .GetText(13)
+            ?.SetText(e), this.GetButton(18)
+            ?.RootUIComp.SetUIActive(t && Info_1.Info.IsXboxPlatform()), t && Info_1.Info
+        .IsXboxPlatform() && this.GetText(19)
+            ?.SetText(e), this.GetItem(16)
+            ?.SetUIActive(!t)) : (this.GetItem(12)
+            ?.SetUIActive(!1), this.GetTexture(15)
+            ?.SetUIActive(!1), this.GetItem(16)
+            ?.SetUIActive(!1))
     }
     K7e() {
         var e = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
-        e && this.GetText(2).SetText(e)
+        e && this.GetText(2)
+            .SetText(e)
     }
     r9t() {
         var e = ModelManager_1.ModelManager.PersonalModel.GetSignature(),
@@ -101,22 +134,31 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase {
     }
     cHt() {
         var e = ModelManager_1.ModelManager.PersonalModel.GetCurCardId();
-        e && (e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e)) && this.SetTextureByPath(e.FunctionViewCardPath, this.GetTexture(17))
+        e && (e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e)) && this.SetTextureByPath(e
+            .FunctionViewCardPath, this.GetTexture(17))
     }
     RefreshOptions() {
         var e = [];
-        e.push(6), ModelManager_1.ModelManager.FunctionModel.IsOpen(10061) && e.push(7), ModelManager_1.ModelManager.FunctionModel.IsOpen(10082) && e.push(14), e.push(8), e.push(9), ModelManager_1.ModelManager.FunctionModel.IsOpen(10140) && e.push(16), e.push(10), Info_1.Info.IsHomeConsolePlatform() || e.push(11), ModelManager_1.ModelManager.FunctionModel.IsOpen(10060) && e.push(15), this.H8t || (this.H8t = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(9), this.J8t)), this.H8t.ClearChildren(), e.sort((e, t) => {
-            e = PersonalTipsById_1.configPersonalTipsById.GetConfig(e), t = PersonalTipsById_1.configPersonalTipsById.GetConfig(t);
-            return e.Sort - t.Sort
-        }), this.H8t.RebuildLayoutByDataNew(e)
+        e.push(6), ModelManager_1.ModelManager.FunctionModel.IsOpen(10061) && e.push(7), ModelManager_1
+            .ModelManager.FunctionModel.IsOpen(10082) && e.push(14), e.push(8), e.push(9), ModelManager_1
+            .ModelManager.FunctionModel.IsOpen(10140) && e.push(16), e.push(10), Info_1.Info
+            .IsHomeConsolePlatform() || e.push(11), ModelManager_1.ModelManager.FunctionModel.IsOpen(10060) && e
+            .push(15), this.H8t || (this.H8t = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(9),
+                this.J8t)), this.H8t.ClearChildren(), e.sort((e, t) => {
+                e = PersonalTipsById_1.configPersonalTipsById.GetConfig(e), t = PersonalTipsById_1
+                    .configPersonalTipsById.GetConfig(t);
+                return e.Sort - t.Sort
+            }), this.H8t.RebuildLayoutByDataNew(e)
     }
     OnBeforeDestroy() {
-        this.H8t && (this.H8t.ClearChildren(), this.H8t = void 0), this.gLt && (this.gLt.Destroy(), this.gLt = void 0)
+        this.H8t && (this.H8t.ClearChildren(), this.H8t = void 0), this.gLt && (this.gLt.Destroy(), this.gLt =
+            void 0)
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
         if (0 !== t.length) {
             let e = 3;
-            ModelManager_1.ModelManager.FunctionModel.IsOpen(10061) && ++e, ModelManager_1.ModelManager.FunctionModel.IsOpen(10082) && ++e;
+            ModelManager_1.ModelManager.FunctionModel.IsOpen(10061) && ++e, ModelManager_1.ModelManager
+                .FunctionModel.IsOpen(10082) && ++e;
             t = this.H8t.GetGrid(e);
             return t ? [t, t] : void 0
         }

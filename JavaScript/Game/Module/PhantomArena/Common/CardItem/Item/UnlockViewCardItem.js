@@ -30,11 +30,13 @@ class UnlockViewCardItem extends CommonBaseCardItem_1.CommonBaseCardItem {
                 OutlookUnlocked: ModelManager_1.ModelManager.PhantomArenaModel.IsCardOutlookUnlock(e),
                 CanToggleExecuteChange: () => !1
             },
-            a = (this.GetComponent(0)?.Refresh(o), {
-                CardSpineData: r,
-                ShowSpine: 1 === t
-            });
-        this.GetComponent(9)?.Refresh(a)
+            a = (this.GetComponent(0)
+                ?.Refresh(o), {
+                    CardSpineData: r,
+                    ShowSpine: 1 === t
+                });
+        this.GetComponent(9)
+            ?.Refresh(a)
     }
 }
 exports.UnlockViewCardItem = UnlockViewCardItem;

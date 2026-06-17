@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbBuffAreaStateConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.Bch = !1, this.Cbo = void 0, this.Vph = !1, this.jph = void 0, this.f_h = !1, this.X6o = void 0
+        this.FbDataInternal = t, this.Bch = !1, this.Cbo = void 0, this.Vph = !1, this.jph = void 0, this.f_h = !1,
+            this.X6o = void 0
     }
     static Create(t) {
         if (t) return new FbBuffAreaStateConfig(t)
@@ -23,7 +24,8 @@ class FbBuffAreaStateConfig {
         return this.jph
     }
     get Condition() {
-        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition())), this.X6o
+        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .condition())), this.X6o
     }
 }
 exports.FbBuffAreaStateConfig = FbBuffAreaStateConfig;

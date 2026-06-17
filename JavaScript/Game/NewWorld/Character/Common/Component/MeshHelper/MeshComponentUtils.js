@@ -12,7 +12,8 @@ class MeshComponentUtils {
     }
     static HideBone(t, e, i) {
         e = FNameUtil_1.FNameUtil.GetDynamicFName(e);
-        FNameUtil_1.FNameUtil.IsEmpty(t.GetParentBone(e)) ? t.SetHiddenInGame(i) : t.IsBoneHiddenByName(e) !== i && (i ? t.HideBoneByName(e, 0) : t.UnHideBoneByName(e))
+        FNameUtil_1.FNameUtil.IsEmpty(t.GetParentBone(e)) ? t.SetHiddenInGame(i) : t.IsBoneHiddenByName(e) !== i &&
+            (i ? t.HideBoneByName(e, 0) : t.UnHideBoneByName(e))
     }
 }
 exports.MeshComponentUtils = MeshComponentUtils;

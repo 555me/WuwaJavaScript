@@ -18,10 +18,12 @@ class BaseInfoComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsBaseInfoComponent(t, i) {
-        return (i || new BaseInfoComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new BaseInfoComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBaseInfoComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new BaseInfoComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new BaseInfoComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,11 +39,13 @@ class BaseInfoComponent {
     }
     category(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new entity_category_js_1.EntityCategory).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new entity_category_js_1.EntityCategory)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     scanFunction(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new entity_scan_function_js_1.EntityScanFunction).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new entity_scan_function_js_1.EntityScanFunction)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     headInfo() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -65,7 +69,8 @@ class BaseInfoComponent {
     }
     customAoiZRadius(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (t || new custom_aoiz_radius_js_1.CustomAoizRadius).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new custom_aoiz_radius_js_1.CustomAoizRadius)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     mapIcon() {
         var t = this.bb.__offset(this.bb_pos, 26);
@@ -81,7 +86,8 @@ class BaseInfoComponent {
     }
     headStateViewConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 32);
-        return i ? (t || new head_state_view_config_js_1.HeadStateViewConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new head_state_view_config_js_1.HeadStateViewConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     entityPropertyId() {
         var t = this.bb.__offset(this.bb_pos, 34);
@@ -113,7 +119,9 @@ class BaseInfoComponent {
     }
     dataLayersArray() {
         var t = this.bb.__offset(this.bb_pos, 44);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     childEntityIds(t) {
         var i = this.bb.__offset(this.bb_pos, 46);
@@ -125,7 +133,9 @@ class BaseInfoComponent {
     }
     childEntityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 46);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     isOnlineStandalone() {
         var t = this.bb.__offset(this.bb_pos, 48);
@@ -141,7 +151,8 @@ class BaseInfoComponent {
     }
     fixProcessor(t) {
         var i = this.bb.__offset(this.bb_pos, 52);
-        return i ? (t || new fix_processor_js_1.FixProcessor).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new fix_processor_js_1.FixProcessor)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     entityUpdateStrategy() {
         var t = this.bb.__offset(this.bb_pos, 54);
@@ -153,11 +164,13 @@ class BaseInfoComponent {
     }
     gravityConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 58);
-        return i ? (t || new entity_gravity_config_js_1.EntityGravityConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new entity_gravity_config_js_1.EntityGravityConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     headInfoChangeConfig(t, i) {
         var s = this.bb.__offset(this.bb_pos, 60);
-        return s ? (i || new head_info_change_data_js_1.HeadInfoChangeData).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new head_info_change_data_js_1.HeadInfoChangeData)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     headInfoChangeConfigLength() {
         var t = this.bb.__offset(this.bb_pos, 60);

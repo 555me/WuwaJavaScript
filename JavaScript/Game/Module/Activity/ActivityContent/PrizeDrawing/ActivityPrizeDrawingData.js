@@ -17,10 +17,12 @@ class ActivityPrizeDrawingData extends ActivityData_1.ActivityBaseData {
         }), this.D8d = t.LOd.DOd, this.x8d = t.LOd.B5n)
     }
     GetCostCoinId() {
-        return ConfigManager_1.ConfigManager.PrizeDrawingConfig.GetKujiActivityByActivityId(this.Id).CostItemId
+        return ConfigManager_1.ConfigManager.PrizeDrawingConfig.GetKujiActivityByActivityId(this.Id)
+            .CostItemId
     }
     GetCostCoinAmount() {
-        return ConfigManager_1.ConfigManager.PrizeDrawingConfig.GetKujiActivityByActivityId(this.Id).CostItemCount
+        return ConfigManager_1.ConfigManager.PrizeDrawingConfig.GetKujiActivityByActivityId(this.Id)
+            .CostItemCount
     }
     GetAllAwardGroup() {
         return ConfigManager_1.ConfigManager.PrizeDrawingConfig.GetKujiAwardsGroupByKujiId(this.D8d)
@@ -42,7 +44,8 @@ class ActivityPrizeDrawingData extends ActivityData_1.ActivityBaseData {
         return this.U8d.get(t) ?? 0
     }
     GetAwardMaxAmount(t) {
-        return (ConfigManager_1.ConfigManager.PrizeDrawingConfig?.GetKujiAwardsGroupById(t))?.Amount ?? 0
+        return (ConfigManager_1.ConfigManager.PrizeDrawingConfig?.GetKujiAwardsGroupById(t))
+            ?.Amount ?? 0
     }
     IsGotAward(t) {
         return this.GetAwardCurrentAmount(t) >= this.GetAwardMaxAmount(t)
@@ -73,27 +76,34 @@ class ActivityPrizeDrawingData extends ActivityData_1.ActivityBaseData {
         return e?.length ?? 0
     }
     GetQuestTotalProgress() {
-        return (ConfigManager_1.ConfigManager.PrizeDrawingConfig?.GetKujiQuestConfigByKujiId(this.D8d))?.length ?? 0
+        return (ConfigManager_1.ConfigManager.PrizeDrawingConfig?.GetKujiQuestConfigByKujiId(this.D8d))
+            ?.length ?? 0
     }
     IsQuestAllCompleted() {
         return this.GetQuestProgress() >= this.GetQuestTotalProgress()
     }
     IsKujiQuestId(e) {
-        return (ConfigManager_1.ConfigManager.PrizeDrawingConfig?.GetKujiQuestConfigByKujiId(this.D8d))?.some(t => t.CoinQuestId === e) ?? !1
+        return (ConfigManager_1.ConfigManager.PrizeDrawingConfig?.GetKujiQuestConfigByKujiId(this.D8d))
+            ?.some(t => t.CoinQuestId === e) ?? !1
     }
     ReadRedDot() {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0, 0, 0, 1), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     ReadQuestRedDot() {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 1, 0, 0, this.x8d), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 1, 0, 0, this.x8d), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     IsCurQuestReaded() {
-        var t = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 1, 0, 0) === this.x8d,
+        var t = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 1, 0, 0) === this
+            .x8d,
             e = 3 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(this.x8d);
         return t || e
     }
     GetExDataRedPointShowState() {
-        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 0, 0, 0) || !this.IsCurQuestReaded() || !(this.IsAllFinished() || !this.HaveEnoughCoinToRoll() && !this.NeedFinishGuideQuest())
+        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 0, 0, 0) || !
+            this.IsCurQuestReaded() || !(this.IsAllFinished() || !this.HaveEnoughCoinToRoll() && !this
+                .NeedFinishGuideQuest())
     }
     GetExDataFinishShowState() {
         return this.IsAllFinished()
@@ -102,10 +112,13 @@ class ActivityPrizeDrawingData extends ActivityData_1.ActivityBaseData {
         return !this.IsAllFinished() && this.HaveEnoughCoinToRoll()
     }
     HaveEnoughCoinToRoll() {
-        return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.GetCostCoinId()) >= this.GetCostCoinAmount()
+        return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.GetCostCoinId()) >= this
+            .GetCostCoinAmount()
     }
     NeedFinishGuideQuest() {
-        return !this.GetPreGuideQuestFinishState() && this.GetUnFinishPreGuideQuestId() !== ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id
+        return !this.GetPreGuideQuestFinishState() && this.GetUnFinishPreGuideQuestId() !== ModelManager_1
+            .ModelManager.QuestNewModel.GetCurTrackedQuest()
+            ?.Id
     }
     OnAwardsUpdate(t) {
         if (t) {
@@ -113,14 +126,20 @@ class ActivityPrizeDrawingData extends ActivityData_1.ActivityBaseData {
                 var e = this.U8d.get(r.S9n) ?? 0;
                 this.U8d.set(r.S9n, e + r.$Us)
             }
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPrizeDrawingRewardStatusChanged), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPrizeDrawingRewardStatusChanged),
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
         }
     }
     QuestCompletedNotify(t) {
-        !this.GetPreGuideQuestIds()?.includes(t) && this.x8d !== t || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPrizeDrawingQuestUpdated), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
+        !this.GetPreGuideQuestIds()
+            ?.includes(t) && this.x8d !== t || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnPrizeDrawingQuestUpdated), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RefreshCommonActivityRedDot, this.Id))
     }
     QuestAddNotify(t) {
-        this.IsKujiQuestId(t) && (this.x8d = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPrizeDrawingQuestUpdated), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id))
+        this.IsKujiQuestId(t) && (this.x8d = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnPrizeDrawingQuestUpdated), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot, this.Id))
     }
 }
 exports.ActivityPrizeDrawingData = ActivityPrizeDrawingData;

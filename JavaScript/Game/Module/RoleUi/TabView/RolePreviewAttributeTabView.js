@@ -19,19 +19,20 @@ const UE = require("ue"),
     RoleTagSmallIconItem_1 = require("../RoleTag/RoleTagSmallIconItem");
 class RolePreviewAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.RoleViewAgent = void 0, this.RoleInstance = void 0, this.nvt = void 0, this.Klo = void 0, this.Kco = e => {
-            this.PlayMontageStartWithReLoop(), this.VC(e)
-        }, this.iCo = (e, t, i) => {
-            var r = new RoleLevelUpSuccessAttributeView_1.RoleAttributeItem;
-            return r.SetRootActor(t.GetOwner(), !0), r.Refresh(e), {
-                Key: i,
-                Value: r
+        super(...arguments), this.RoleViewAgent = void 0, this.RoleInstance = void 0, this.nvt = void 0, this
+            .Klo = void 0, this.Kco = e => {
+                this.PlayMontageStartWithReLoop(), this.VC(e)
+            }, this.iCo = (e, t, i) => {
+                var r = new RoleLevelUpSuccessAttributeView_1.RoleAttributeItem;
+                return r.SetRootActor(t.GetOwner(), !0), r.Refresh(e), {
+                    Key: i,
+                    Value: r
+                }
+            }, this.qdo = () => new RoleTagSmallIconItem_1.RoleTagSmallIconItem, this.RoleTagClick = () => {
+                var e = this.RoleInstance.GetRoleConfig(),
+                    e = ModelManager_1.ModelManager.RoleModel.GetRoleTagByRoleInfo(e);
+                UiManager_1.UiManager.OpenView("RoleTagDetailView", e)
             }
-        }, this.qdo = () => new RoleTagSmallIconItem_1.RoleTagSmallIconItem, this.RoleTagClick = () => {
-            var e = this.RoleInstance.GetRoleConfig(),
-                e = ModelManager_1.ModelManager.RoleModel.GetRoleTagByRoleInfo(e);
-            UiManager_1.UiManager.OpenView("RoleTagDetailView", e)
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,7 +50,10 @@ class RolePreviewAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        this.RoleViewAgent = this.ExtraParams, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RolePreviewAttributeTabView"]) : (this.nvt = new GenericLayoutNew_1.GenericLayoutNew(this.GetVerticalLayout(3), this.iCo), this.Klo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.qdo))
+        this.RoleViewAgent = this.ExtraParams, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1
+            .Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RolePreviewAttributeTabView"]) : (this.nvt =
+                new GenericLayoutNew_1.GenericLayoutNew(this.GetVerticalLayout(3), this.iCo), this.Klo =
+                new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.qdo))
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole, this.Kco)
@@ -72,18 +76,24 @@ class RolePreviewAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
         RoleController_1.RoleController.PlayRoleMontage(3, !1, !0, !1)
     }
     VC(e) {
-        this.RoleInstance = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e), this.oCo(), this.rCo(), this.nCo(), this.sCo(), this.Jdo()
+        this.RoleInstance = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e), this.oCo(), this.rCo(),
+            this.nCo(), this.sCo(), this.Jdo()
     }
     rCo() {
         var e = this.RoleInstance.GetElementInfo(),
-            e = (this.SetElementIcon(e.Icon, this.GetTexture(1), this.RoleInstance.GetRoleConfig().ElementId), this.SetSpriteByPath(e.Icon, this.GetSprite(8), !1), ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfoLocalName(e.Name));
-        this.GetText(2).SetText(e)
+            e = (this.SetElementIcon(e.Icon, this.GetTexture(1), this.RoleInstance.GetRoleConfig()
+                    .ElementId), this.SetSpriteByPath(e.Icon, this.GetSprite(8), !1), ConfigManager_1
+                .ConfigManager.ElementInfoConfig.GetElementInfoLocalName(e.Name));
+        this.GetText(2)
+            .SetText(e)
     }
     oCo() {
-        this.GetText(0).SetText(this.RoleInstance.GetName())
+        this.GetText(0)
+            .SetText(this.RoleInstance.GetName())
     }
     nCo() {
-        var e = ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorRoleInfoConfig(this.RoleInstance.GetRoleId()),
+        var e = ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorRoleInfoConfig(this.RoleInstance
+                .GetRoleId()),
             t = this.RoleInstance.GetRoleConfig(),
             i = [],
             t = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponTypeName(t.WeaponType),
@@ -115,7 +125,8 @@ class RolePreviewAttributeTabView extends UiTabViewBase_1.UiTabViewBase {
     }
     sCo() {
         var e = this.RoleInstance.GetRoleConfig();
-        this.GetText(4).ShowTextNew(e.Introduction)
+        this.GetText(4)
+            .ShowTextNew(e.Introduction)
     }
 }
 exports.RolePreviewAttributeTabView = RolePreviewAttributeTabView;

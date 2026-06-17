@@ -11,10 +11,12 @@ const UE = require("ue"),
     CharacterNameDefines_1 = require("../../Character/Common/CharacterNameDefines");
 class SceneInteractionModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Fsr = !1, this.JQl = Stats_1.Stat.Create("SceneInteractionModel.GetEntityByActor")
+        super(...arguments), this.Fsr = !1, this.JQl = Stats_1.Stat.Create(
+            "SceneInteractionModel.GetEntityByActor")
     }
     GetEntityByBaseItem(e) {
-        this.Fsr || (this.Fsr = !0, UE.KuroLevelPlayLibrary.RegisterBaseItemInfo(UE.BP_BaseItem_C.StaticClass(), "EntityId"));
+        this.Fsr || (this.Fsr = !0, UE.KuroLevelPlayLibrary.RegisterBaseItemInfo(UE.BP_BaseItem_C.StaticClass(),
+            "EntityId"));
         e = UE.KuroLevelPlayLibrary.GetEntityIdByBaseItem(e);
         return ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e)
     }
@@ -31,15 +33,18 @@ class SceneInteractionModel extends ModelBase_1.ModelBase {
                 if (r) return;
                 if (void 0 === (e = this.Vsr(t))) return
             }
-            return UE.KuroStaticLibrary.IsObjectClassByName(e, CharacterNameDefines_1.CharacterNameDefines.BP_BASEITEM) ? e : r ? void 0 : this.Vsr(t)
+            return UE.KuroStaticLibrary.IsObjectClassByName(e, CharacterNameDefines_1.CharacterNameDefines
+                .BP_BASEITEM) ? e : r ? void 0 : this.Vsr(t)
         }
     }
     Vsr(e) {
         let t = e;
-        for (; t && !UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CreatureInterface_C.StaticClass());) t = t.GetAttachParentActor();
+        for (; t && !UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CreatureInterface_C
+                .StaticClass());) t = t.GetAttachParentActor();
         if (t) {
             e = t;
-            if (EntitySystem_1.EntitySystem.Get(e.GetEntityId())?.Valid) return t
+            if (EntitySystem_1.EntitySystem.Get(e.GetEntityId())
+                ?.Valid) return t
         }
     }
 }

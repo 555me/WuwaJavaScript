@@ -25,8 +25,11 @@ class VisionFetterDescItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Dke(r), this.P5e(r, e.Key)
     }
     P5e(e, t) {
-        e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterById(e), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name);
-        this.GetText(0).SetText(e ?? ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "VisionFetterDetailViewName", e, t.toString())
+        e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterById(e), e = MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew(e.Name);
+        this.GetText(0)
+            .SetText(e ?? ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0),
+                "VisionFetterDetailViewName", e, t.toString())
     }
     Dke(e) {
         e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterById(e);

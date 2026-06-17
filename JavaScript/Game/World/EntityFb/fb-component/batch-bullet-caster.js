@@ -11,10 +11,12 @@ class BatchBulletCaster {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBatchBulletCaster(t, e) {
-        return (e || new BatchBulletCaster).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BatchBulletCaster)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBatchBulletCaster(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BatchBulletCaster).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BatchBulletCaster)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     bulletIndex() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -72,7 +74,10 @@ class BatchBulletCaster {
         return t.endObject()
     }
     static createBatchBulletCaster(t, e, s, a, i, r, l, h) {
-        return BatchBulletCaster.startBatchBulletCaster(t), BatchBulletCaster.addBulletIndex(t, e), BatchBulletCaster.addBulletType(t, s), BatchBulletCaster.addDelayTime(t, a), BatchBulletCaster.addFlyTime(t, i), BatchBulletCaster.addFlyDistance(t, r), BatchBulletCaster.addWarningTime(t, l), BatchBulletCaster.addWarningWidth(t, h), BatchBulletCaster.endBatchBulletCaster(t)
+        return BatchBulletCaster.startBatchBulletCaster(t), BatchBulletCaster.addBulletIndex(t, e),
+            BatchBulletCaster.addBulletType(t, s), BatchBulletCaster.addDelayTime(t, a), BatchBulletCaster
+            .addFlyTime(t, i), BatchBulletCaster.addFlyDistance(t, r), BatchBulletCaster.addWarningTime(t, l),
+            BatchBulletCaster.addWarningWidth(t, h), BatchBulletCaster.endBatchBulletCaster(t)
     }
 }
 exports.BatchBulletCaster = BatchBulletCaster;

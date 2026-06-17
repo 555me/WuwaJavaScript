@@ -16,26 +16,33 @@ class AudioVisualizationInstanceBase extends UE.Actor {
         this.ActorEndPlayCallback && this.ActorEndPlayCallback(this)
     }
     Start() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 25, "音频可视化实例开始", ["名称", this.GetName()], ["标识符", this.Identifier]), this.StartInternal()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 25, "音频可视化实例开始", ["名称", this.GetName()], ["标识符", this
+            .Identifier
+        ]), this.StartInternal()
     }
     End() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 25, "音频可视化实例结束", ["名称", this.GetName()], ["标识符", this.Identifier]), this.EndInternal()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 25, "音频可视化实例结束", ["名称", this.GetName()], ["标识符", this
+            .Identifier
+        ]), this.EndInternal()
     }
     CallBack(i, s, e) {
-        if (i instanceof UE.AkMusicSyncCallbackInfo && this.MidiBpm(), i instanceof UE.AkMIDIEventCallbackInfo) switch (i.GetType()) {
-            case 144:
-                this.TriggerMidiNoteOn(i);
-                break;
-            case 128:
-                this.TriggerMidiNoteOff(i)
-        }
+        if (i instanceof UE.AkMusicSyncCallbackInfo && this.MidiBpm(), i instanceof UE.AkMIDIEventCallbackInfo)
+            switch (i.GetType()) {
+                case 144:
+                    this.TriggerMidiNoteOn(i);
+                    break;
+                case 128:
+                    this.TriggerMidiNoteOff(i)
+            }
         this.CallBackInternal(i, s, e)
     }
     TriggerMidiNoteOn(i) {
         var s = (0, puerts_1.$ref)(void 0);
         if (i.GetNoteOn(s) && s) {
-            var e = (0, puerts_1.$unref)(s).Velocity;
-            switch ((0, puerts_1.$unref)(s).Note) {
+            var e = (0, puerts_1.$unref)(s)
+                .Velocity;
+            switch ((0, puerts_1.$unref)(s)
+                .Note) {
                 case 60:
                     this.MidiC3On(e);
                     break;
@@ -77,8 +84,10 @@ class AudioVisualizationInstanceBase extends UE.Actor {
     TriggerMidiNoteOff(i) {
         var s = (0, puerts_1.$ref)(void 0);
         if (i.GetNoteOff(s) && s) {
-            var e = (0, puerts_1.$unref)(s).Velocity;
-            switch ((0, puerts_1.$unref)(s).Note) {
+            var e = (0, puerts_1.$unref)(s)
+                .Velocity;
+            switch ((0, puerts_1.$unref)(s)
+                .Note) {
                 case 60:
                     this.MidiC3Off(e);
                     break;

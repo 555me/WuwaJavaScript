@@ -6,7 +6,8 @@ const Vector2D_1 = require("../../../Core/Utils/Math/Vector2D"),
     ConfigManager_1 = require("../../Manager/ConfigManager");
 class CommonDragLogicDataItem {
     constructor() {
-        this.YCo = void 0, this.Xy = -1, this.$8i = void 0, this.pgo = new Vector2D_1.Vector2D(0, 0), this.vgo = new Vector2D_1.Vector2D(0, 0), this.ggo = 0, this.fgo = 0, this.zCo = void 0, this.ZCo = void 0
+        this.YCo = void 0, this.Xy = -1, this.$8i = void 0, this.pgo = new Vector2D_1.Vector2D(0, 0), this.vgo =
+            new Vector2D_1.Vector2D(0, 0), this.ggo = 0, this.fgo = 0, this.zCo = void 0, this.ZCo = void 0
     }
     SetCurrentData(t) {
         this.$8i = t
@@ -32,7 +33,10 @@ class CommonDragLogicDataItem {
     SetCurrentDragIndex(t) {}
     ClearCurrentDragIndex() {}
     GetMiddlePosition() {
-        return [this.YCo.RootUIComp.GetLGUISpaceCenterAbsolutePosition().X, this.YCo.RootUIComp.GetLGUISpaceCenterAbsolutePosition().Y]
+        return [this.YCo.RootUIComp.GetLGUISpaceCenterAbsolutePosition()
+            .X, this.YCo.RootUIComp.GetLGUISpaceCenterAbsolutePosition()
+            .Y
+        ]
     }
     CheckIfSelfItem(t) {
         return t === this.Xy
@@ -42,26 +46,36 @@ class CommonDragLogicDataItem {
             t = t.Y,
             i = e.X,
             e = e.Y,
-            n = this.GetBounceX().X,
-            a = this.GetBounceX().Y,
-            s = this.GetBounceY().X,
-            h = this.GetBounceY().Y;
+            n = this.GetBounceX()
+            .X,
+            a = this.GetBounceX()
+            .Y,
+            s = this.GetBounceY()
+            .X,
+            h = this.GetBounceY()
+            .Y;
         return r < a && n < t && i < h && s < e
     }
     GetBounceX() {
-        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetX() * ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetXDir(),
+        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetX() * ConfigManager_1
+            .ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetXDir(),
             e = this.YCo.RootUIComp,
             r = this.ggo / 2,
-            i = e.GetLGUISpaceCenterAbsolutePosition().X - r,
-            e = e.GetLGUISpaceCenterAbsolutePosition().X + r;
+            i = e.GetLGUISpaceCenterAbsolutePosition()
+            .X - r,
+            e = e.GetLGUISpaceCenterAbsolutePosition()
+            .X + r;
         return this.pgo.X = i - t, this.pgo.Y = e - t, this.pgo
     }
     GetBounceY() {
-        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetY() * ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetYDir(),
+        var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetY() * ConfigManager_1
+            .ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetYDir(),
             e = this.YCo.RootUIComp,
             r = this.fgo / 2,
-            i = e.GetLGUISpaceCenterAbsolutePosition().Y - r,
-            e = e.GetLGUISpaceCenterAbsolutePosition().Y + r;
+            i = e.GetLGUISpaceCenterAbsolutePosition()
+            .Y - r,
+            e = e.GetLGUISpaceCenterAbsolutePosition()
+            .Y + r;
         return this.vgo.X = i - t, this.vgo.Y = e - t, this.vgo
     }
     SetOnUnOverlayCallBack(t) {

@@ -17,7 +17,8 @@ class RedDotPhotoSetup extends RedDotBase_1.RedDotBase {
     OnCheck() {
         var e = ConfigManager_1.ConfigManager.PhotographConfig?.GetAllPhotoSetupConfig();
         if (e && 0 !== e.length) {
-            var o = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_Photography);
+            var o = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_Photography);
             for (const r of e)
                 if (r.IsShowRedDot && !o.Has(r.Id)) return !0
         }

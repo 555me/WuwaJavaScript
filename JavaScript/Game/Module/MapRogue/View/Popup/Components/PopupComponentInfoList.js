@@ -31,14 +31,16 @@ class PopupComponentInfoList extends UiPanelBase_1.UiPanelBase {
         if (0 === e.OccupiedEffectIdList.length) this.SetActive(!1);
         else {
             var t = e.IsExplore,
-                i = (this.SetTextByTextId(t ? "RogueRes_Block_Captured_Buff" : "RogueRes_Block_Capture_Buff"), []);
+                i = (this.SetTextByTextId(t ? "RogueRes_Block_Captured_Buff" : "RogueRes_Block_Capture_Buff"),
+                []);
             for (const o of e.OccupiedEffectIdList) {
                 var r, s = ConfigManager_1.ConfigManager.MapRogueConfig.GetRogueEffectById(o);
-                s && (r = ConfigManager_1.ConfigManager.MapRogueConfig.GetRogueEffectTagById(s.Tag)) && (s = r.IsRatio ? s.DescIntParam + "%" : s.DescIntParam.toString(), r = {
-                    TitleId: r.Text,
-                    Value: s,
-                    ValueChangeColor: t
-                }, i.push(r))
+                s && (r = ConfigManager_1.ConfigManager.MapRogueConfig.GetRogueEffectTagById(s.Tag)) && (s = r
+                    .IsRatio ? s.DescIntParam + "%" : s.DescIntParam.toString(), r = {
+                        TitleId: r.Text,
+                        Value: s,
+                        ValueChangeColor: t
+                    }, i.push(r))
             }
             this.ItemLayout.RefreshByData(i)
         }
@@ -55,7 +57,8 @@ class InfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         var r = this.GetText(0),
             s = this.GetText(1);
-        s.SetChangeColor(e.ValueChangeColor, s.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(r, e.TitleId), s.SetText(e.Value)
+        s.SetChangeColor(e.ValueChangeColor, s.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(r, e.TitleId),
+            s.SetText(e.Value)
     }
 }
 //# sourceMappingURL=PopupComponentInfoList.js.map

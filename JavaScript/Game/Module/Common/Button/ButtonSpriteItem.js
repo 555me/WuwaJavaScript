@@ -27,16 +27,19 @@ class ButtonSpriteItem extends UiPanelBase_1.UiPanelBase {
         return this.GetButton(0)
     }
     SetButtonAllowEventBubbleUp(t) {
-        this.GetButton(0).AllowEventBubbleUp = t
+        this.GetButton(0)
+            .AllowEventBubbleUp = t
     }
     SetEnableClick(t) {
-        this.GetButton(0).SetSelfInteractive(t)
+        this.GetButton(0)
+            .SetSelfInteractive(t)
     }
     SetFunction(t) {
         this.Gke = t
     }
     SetSpriteVisible(t) {
-        this.GetSprite(1).SetUIActive(t)
+        this.GetSprite(1)
+            .SetUIActive(t)
     }
     SetSprite(t) {
         const e = this.GetSprite(1);
@@ -45,15 +48,18 @@ class ButtonSpriteItem extends UiPanelBase_1.UiPanelBase {
         })
     }
     SetRedDotVisible(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     BindRedDot(t, e = 0) {
         var i = this.GetItem(2);
-        i && (this.UnBindRedDot(), this.l4e = t, this.c8a = e, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e)
+        i && (this.UnBindRedDot(), this.l4e = t, this.c8a = e, this.l4e) && RedDotController_1.RedDotController
+            .BindRedDot(t, i, void 0, e)
     }
     UnBindRedDot() {
         var t;
-        this.l4e && (t = this.GetItem(2), RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, t, this.c8a), this.l4e = void 0, this.c8a = 0)
+        this.l4e && (t = this.GetItem(2), RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, t, this
+            .c8a), this.l4e = void 0, this.c8a = 0)
     }
 }
 exports.ButtonSpriteItem = ButtonSpriteItem;

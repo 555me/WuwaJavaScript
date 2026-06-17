@@ -10,19 +10,29 @@ const UE = require("ue"),
     GlobalData_1 = require("../../GlobalData");
 class SplineConstrainedDragModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Pev = !1, this.n4p = new Map, this.om0 = void 0, this.nm0 = 0, this.sm0 = new Map, this.am0 = void 0, this.Aev = new Map, this.Uev = new Map, this.hm0 = 0, this.lm0 = 0, this.Dev = void 0, this.xev = void 0, this.l$0 = 0, this.KuroHitResult = new UE.KuroHitResult, this.TempPointerPosition = Vector_1.Vector.Create(), this.TempBeginScreenPosition = Vector_1.Vector.Create(), this.LastPointerPosition = Vector_1.Vector.Create(), this.TempPointerScreenDelta = Vector_1.Vector.Create(), this.TempGamepadScreenDelta = Vector_1.Vector.Create(), this.TempActorScreenPos2D = new UE.Vector2D
+        super(...arguments), this.Pev = !1, this.n4p = new Map, this.om0 = void 0, this.nm0 = 0, this.sm0 =
+            new Map, this.am0 = void 0, this.Aev = new Map, this.Uev = new Map, this.hm0 = 0, this.lm0 = 0, this
+            .Dev = void 0, this.xev = void 0, this.l$0 = 0, this.KuroHitResult = new UE.KuroHitResult, this
+            .TempPointerPosition = Vector_1.Vector.Create(), this.TempBeginScreenPosition = Vector_1.Vector
+            .Create(), this.LastPointerPosition = Vector_1.Vector.Create(), this.TempPointerScreenDelta =
+            Vector_1.Vector.Create(), this.TempGamepadScreenDelta = Vector_1.Vector.Create(), this
+            .TempActorScreenPos2D = new UE.Vector2D
     }
     OnInit() {
         return !0
     }
     OnClear() {
-        return this.n4p.clear(), this.om0 = void 0, this.nm0 = 0, this.sm0.clear(), this.am0 = void 0, this.Aev.clear(), this.Uev.clear(), this.hm0 = 0, this.lm0 = 0, this.Dev = void 0, this.xev = void 0, this.LastPointerPosition.Reset(), this.Pev = !1, 0 < this.l$0 && (this.l$0 = 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), !0
+        return this.n4p.clear(), this.om0 = void 0, this.nm0 = 0, this.sm0.clear(), this.am0 = void 0, this.Aev
+            .clear(), this.Uev.clear(), this.hm0 = 0, this.lm0 = 0, this.Dev = void 0, this.xev = void 0, this
+            .LastPointerPosition.Reset(), this.Pev = !1, 0 < this.l$0 && (this.l$0 = 0, UE.KismetSystemLibrary
+                .ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), !0
     }
     GetDragActorPlayActive() {
         return this.Pev
     }
     SetDragActorPlayActive(t) {
-        this.Pev !== t && (this.Pev = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayActivationChanged, t))
+        this.Pev !== t && (this.Pev = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .DragActorPlayActivationChanged, t))
     }
     BroadcastDragActorPlayConditionRecheck() {
         this.Pev && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayConditionRecheck)
@@ -112,10 +122,12 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase {
         this.lm0 = t
     }
     AcquireForbidEvalDisable() {
-        this.l$0++, 1 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0")
+        this.l$0++, 1 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData
+            .World, "Animation.ForbiddenEvaluateTwice 0")
     }
     ReleaseForbidEvalDisable() {
-        this.l$0 <= 0 || (this.l$0--, 0 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1"))
+        this.l$0 <= 0 || (this.l$0--, 0 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(
+            GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1"))
     }
 }
 exports.SplineConstrainedDragModel = SplineConstrainedDragModel;

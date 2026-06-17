@@ -10,7 +10,9 @@ class MotorParkourRankData {
     }
     UpdateShowTimeString(t, i, s) {
         t = this.LapTime[t - 1];
-        s ? (s = MathUtils_1.MathUtils.GetFloatPointFloor(Math.abs(i - t) * TimeUtil_1.TimeUtil.Millisecond, 2), this.ShowTimeString = t < i ? `-${s}s` : `+${s}s`) : this.ShowTimeString = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat5(t * TimeUtil_1.TimeUtil.Millisecond)
+        s ? (s = MathUtils_1.MathUtils.GetFloatPointFloor(Math.abs(i - t) * TimeUtil_1.TimeUtil.Millisecond, 2),
+                this.ShowTimeString = t < i ? `-${s}s` : `+${s}s`) : this.ShowTimeString = TimeUtil_1.TimeUtil
+            .GetRemainTimeDataFormat5(t * TimeUtil_1.TimeUtil.Millisecond)
     }
 }
 exports.MotorParkourRankData = MotorParkourRankData;

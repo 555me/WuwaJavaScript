@@ -13,7 +13,8 @@ const UE = require("ue"),
     WAIT_ADD_CARD_TIME = 40;
 class OpponentHandArea extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.TotalWidth = 0, this.TotalHeight = 0, this.OriginalSpace = 0, this.GridWidth = 0, this.ParentArea = void 0, this.Layout = void 0, this.HandCardItemList = []
+        super(...arguments), this.TotalWidth = 0, this.TotalHeight = 0, this.OriginalSpace = 0, this.GridWidth =
+            0, this.ParentArea = void 0, this.Layout = void 0, this.HandCardItemList = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,21 +26,28 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase {
     }
     async g0u() {
         var a = new OpponentHandCardItem_1.OpponentHandCardItem,
-            e = (a.SetAreaItem(this.ParentArea), this.HandCardItemList.push(a), ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? "PnlPlayerItem" : "PnlPlayerItemNew");
-        await a.CreateThenShowByResourceIdAsync(e, this.Layout.RootUIComp), await a.PlayMoveInSequence(), this.GridWidth = a.GetRootItem().GetWidth()
+            e = (a.SetAreaItem(this.ParentArea), this.HandCardItemList.push(a), ModelManager_1.ModelManager
+                .PhantomArenaBattleModel.IsOldBvb ? "PnlPlayerItem" : "PnlPlayerItemNew");
+        await a.CreateThenShowByResourceIdAsync(e, this.Layout.RootUIComp), await a.PlayMoveInSequence(), this
+            .GridWidth = a.GetRootItem()
+            .GetWidth()
     }
     iu1() {
-        this.TotalWidth = PhantomArenaDefine_1.HANDCARD_LIMIT * this.GridWidth + (PhantomArenaDefine_1.HANDCARD_LIMIT - 1) * this.OriginalSpace, this.TotalHeight = this.Layout.RootUIComp.GetHeight();
+        this.TotalWidth = PhantomArenaDefine_1.HANDCARD_LIMIT * this.GridWidth + (PhantomArenaDefine_1
+            .HANDCARD_LIMIT - 1) * this.OriginalSpace, this.TotalHeight = this.Layout.RootUIComp.GetHeight();
         let a = this.OriginalSpace;
         var e;
-        this.HandCardItemList.length > PhantomArenaDefine_1.HANDCARD_LIMIT && (e = this.TotalWidth - this.HandCardItemList.length * this.GridWidth, a = e / (this.HandCardItemList.length - 1)), this.Layout.SetSpacing(a)
+        this.HandCardItemList.length > PhantomArenaDefine_1.HANDCARD_LIMIT && (e = this.TotalWidth - this
+                .HandCardItemList.length * this.GridWidth, a = e / (this.HandCardItemList.length - 1)), this
+            .Layout.SetSpacing(a)
     }
     async Aiu() {
         var e = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.HasFourCostInHand() ? 1 : 0,
             t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.HandCardNum,
             i = [];
         for (let a = e; a < t; a++) i.push(this.g0u());
-        await Promise.all(i), this.iu1(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "初始化Npc手牌", ["HandCardNum", t])
+        await Promise.all(i), this.iu1(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10,
+            "初始化Npc手牌", ["HandCardNum", t])
     }
     async PlayStartTimeDrawCardTween(e) {
         var t = [],
@@ -56,7 +64,8 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase {
             i = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.HasFourCostInHand() ? 1 : 0;
         for (let a = i; a < this.HandCardItemList.length; a++) {
             var s = this.HandCardItemList[a];
-            t.push(s.PlayEndTimeLocationTween(e, (a - i + 1) * PhantomArenaDefine_1.PLAY_STARTTIME_CARD_TWEEN_DELAY))
+            t.push(s.PlayEndTimeLocationTween(e, (a - i + 1) * PhantomArenaDefine_1
+                .PLAY_STARTTIME_CARD_TWEEN_DELAY))
         }
         await Promise.all(t), this.HandCardItemList.length = i
     }
@@ -117,12 +126,16 @@ class OpponentHandArea extends UiPanelBase_1.UiPanelBase {
     async RefreshHandCardNum(a) {
         const e = this.HandCardItemList.length;
         var t = new UiAsyncTask_1.UiAsyncTask("OpponentHandArea.RefreshHandCardNum", async () => {
-            a > e ? (await this.AddCardList(a - e), await TimerSystem_1.GameplayTimerSystem.Wait(WAIT_ADD_CARD_TIME), await this.PlayAddCardTween(a - e)) : await this.DestroyCardList(e - a), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "刷新Npc手牌", ["HandCardNum", a])
+            a > e ? (await this.AddCardList(a - e), await TimerSystem_1.GameplayTimerSystem.Wait(
+                    WAIT_ADD_CARD_TIME), await this.PlayAddCardTween(a - e)) : await this
+                .DestroyCardList(e - a), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10,
+                    "刷新Npc手牌", ["HandCardNum", a])
         });
         await this.RunAsyncTask(t)
     }
     async StartTimeDrawCard(a) {
-        await this.Aiu(), await TimerSystem_1.GameplayTimerSystem.Wait(TimerSystem_1.MIN_TIME), await this.PlayStartTimeDrawCardTween(a)
+        await this.Aiu(), await TimerSystem_1.GameplayTimerSystem.Wait(TimerSystem_1.MIN_TIME), await this
+            .PlayStartTimeDrawCardTween(a)
     }
     async EndTimeDiscardCard(a) {
         await this.PlayEndTimeDiscardTween(a)

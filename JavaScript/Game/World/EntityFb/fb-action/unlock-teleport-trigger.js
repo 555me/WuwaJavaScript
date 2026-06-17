@@ -11,10 +11,12 @@ class UnlockTeleportTrigger {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsUnlockTeleportTrigger(e, r) {
-        return (r || new UnlockTeleportTrigger).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new UnlockTeleportTrigger)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsUnlockTeleportTrigger(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new UnlockTeleportTrigger).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new UnlockTeleportTrigger)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     teleportId() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class UnlockTeleportTrigger {
         return e.endObject()
     }
     static createUnlockTeleportTrigger(e, r) {
-        return UnlockTeleportTrigger.startUnlockTeleportTrigger(e), UnlockTeleportTrigger.addTeleportId(e, r), UnlockTeleportTrigger.endUnlockTeleportTrigger(e)
+        return UnlockTeleportTrigger.startUnlockTeleportTrigger(e), UnlockTeleportTrigger.addTeleportId(e, r),
+            UnlockTeleportTrigger.endUnlockTeleportTrigger(e)
     }
 }
 exports.UnlockTeleportTrigger = UnlockTeleportTrigger;

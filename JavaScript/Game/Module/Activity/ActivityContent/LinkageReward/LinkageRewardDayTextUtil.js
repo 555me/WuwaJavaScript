@@ -20,7 +20,9 @@ function setDayTextTransitionUniform(e, i) {
 
 function setDayTextTransitionPending(e, i, t, n) {
     e = e.TransitionInfo;
-    e.NormalTransition.FontColor = i, e.NormalTransition.bSetFontColor = !0, e.HighlightedTransition.FontColor = t, e.HighlightedTransition.bSetFontColor = !0, e.PressedTransition.FontColor = n, e.PressedTransition.bSetFontColor = !0, e.DisabledTransition.FontColor = i, e.DisabledTransition.bSetFontColor = !0
+    e.NormalTransition.FontColor = i, e.NormalTransition.bSetFontColor = !0, e.HighlightedTransition.FontColor = t, e
+        .HighlightedTransition.bSetFontColor = !0, e.PressedTransition.FontColor = n, e.PressedTransition
+        .bSetFontColor = !0, e.DisabledTransition.FontColor = i, e.DisabledTransition.bSetFontColor = !0
 }
 
 function applyLinkageRewardKeepMilestoneDayTextStyle(e, i) {
@@ -32,7 +34,8 @@ function applyLinkageRewardKeepMilestoneDayTextStyle(e, i) {
             s = tryGetUiTextTransition(e);
         switch (i) {
             case 1:
-                e.useChangeColor = !0, s && setDayTextTransitionPending(s, n, a, n), e.SetChangeColor(!0, n), e.SetColor(n);
+                e.useChangeColor = !0, s && setDayTextTransitionPending(s, n, a, n), e.SetChangeColor(!0, n), e
+                    .SetColor(n);
                 break;
             case 2:
             case 0:
@@ -51,7 +54,8 @@ function applyLinkageRewardDayTextStyle(e, i) {
             o = tryGetUiTextTransition(e);
         switch (i) {
             case 1:
-                e.useChangeColor = !0, o && setDayTextTransitionPending(o, n, a, n), e.SetChangeColor(!0, n), e.SetColor(n);
+                e.useChangeColor = !0, o && setDayTextTransitionPending(o, n, a, n), e.SetChangeColor(!0, n), e
+                    .SetColor(n);
                 break;
             case 2:
                 e.useChangeColor = !1, o && setDayTextTransitionUniform(o, r), e.SetChangeColor(!1, r), e.SetColor(r);
@@ -61,5 +65,6 @@ function applyLinkageRewardDayTextStyle(e, i) {
         }
     }
 }
-exports.applyLinkageRewardKeepMilestoneDayTextStyle = applyLinkageRewardKeepMilestoneDayTextStyle, exports.applyLinkageRewardDayTextStyle = applyLinkageRewardDayTextStyle;
+exports.applyLinkageRewardKeepMilestoneDayTextStyle = applyLinkageRewardKeepMilestoneDayTextStyle, exports
+    .applyLinkageRewardDayTextStyle = applyLinkageRewardDayTextStyle;
 //# sourceMappingURL=LinkageRewardDayTextUtil.js.map

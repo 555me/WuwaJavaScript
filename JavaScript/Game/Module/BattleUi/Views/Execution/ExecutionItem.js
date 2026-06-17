@@ -14,9 +14,10 @@ class ExecutionItem extends BattleSkillItem_1.BattleSkillItem {
     }
     RefreshKeyByActionName(t) {
         var e = Info_1.Info.OperationType;
-        2 !== e || this.KeyActionName === t && this.KeyOperationType === e || (this.KeyItem && (this.KeyItem.RefreshByActionOrAxis({
-            ActionOrAxisName: t
-        }), this.KeyItem.SetActive(!0)), this.KeyOperationType = e, this.KeyActionName = t)
+        2 !== e || this.KeyActionName === t && this.KeyOperationType === e || (this.KeyItem && (this.KeyItem
+            .RefreshByActionOrAxis({
+                ActionOrAxisName: t
+            }), this.KeyItem.SetActive(!0)), this.KeyOperationType = e, this.KeyActionName = t)
     }
     RefreshSkillIconByResId(t) {
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);

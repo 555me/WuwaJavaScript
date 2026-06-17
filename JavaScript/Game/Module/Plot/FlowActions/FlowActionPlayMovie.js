@@ -8,9 +8,11 @@ const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
 class FlowActionPlayMovie extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         var e = this.ActionInfo.Params,
-            o = "PlayMovie" === ControllerHolder_1.ControllerHolder.FlowController.GetNextAction()?.Name;
+            o = "PlayMovie" === ControllerHolder_1.ControllerHolder.FlowController.GetNextAction()
+            ?.Name;
         VideoLauncher_1.VideoLauncher.ShowVideoCg(e.VideoName, () => {
-            VideoLauncher_1.VideoLauncher.SetupFrameEvent(void 0), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), this.FinishExecute(!0)
+            VideoLauncher_1.VideoLauncher.SetupFrameEvent(void 0), ControllerHolder_1.ControllerHolder
+                .FlowController.EnableSkip(!1), this.FinishExecute(!0)
         }, {
             BackgroundFade: e.BackgroundFade,
             RemainViewWhenEnd: o,
@@ -23,7 +25,8 @@ class FlowActionPlayMovie extends FlowActionBase_1.FlowActionBase {
         }), VideoLauncher_1.VideoLauncher.SetupFrameEvent(e.Mp4FrameEvents)
     }
     OnInterruptExecute() {
-        VideoLauncher_1.VideoLauncher.CloseVideoCg(), VideoLauncher_1.VideoLauncher.SetupFrameEvent(void 0), this.FinishExecute(!0)
+        VideoLauncher_1.VideoLauncher.CloseVideoCg(), VideoLauncher_1.VideoLauncher.SetupFrameEvent(void 0),
+            this.FinishExecute(!0)
     }
 }
 exports.FlowActionPlayMovie = FlowActionPlayMovie;

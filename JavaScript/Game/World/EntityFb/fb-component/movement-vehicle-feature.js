@@ -12,10 +12,12 @@ class MovementVehicleFeature {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsMovementVehicleFeature(e, t) {
-        return (t || new MovementVehicleFeature).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new MovementVehicleFeature)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsMovementVehicleFeature(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MovementVehicleFeature).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MovementVehicleFeature)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class MovementVehicleFeature {
     }
     movePerformConfig(e) {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? (e || new movement_perform_config_js_1.MovementPerformConfig).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (e || new movement_perform_config_js_1.MovementPerformConfig)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     static startMovementVehicleFeature(e) {
         e.startObject(3)

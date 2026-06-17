@@ -14,7 +14,8 @@ class LongArray {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsLongArray(t, r) {
-        return (r || new LongArray).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new LongArray)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     GetArraylongAt(t) {
         return this.arraylong(t)

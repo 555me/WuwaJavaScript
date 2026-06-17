@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbWait = void 0;
 class FbWait {
     constructor(t) {
-        this.FbDataInternal = t, this.G1h = !1, this.O1h = 0, this.Fph = !1, this.Nph = 0, this.bch = !1, this.Lch = !1
+        this.FbDataInternal = t, this.G1h = !1, this.O1h = 0, this.Fph = !1, this.Nph = 0, this.bch = !1, this
+            .Lch = !1
     }
     static Create(t) {
         if (t) return new FbWait(t)

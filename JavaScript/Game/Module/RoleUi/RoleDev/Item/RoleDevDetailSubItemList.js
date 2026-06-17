@@ -28,12 +28,17 @@ class RoleDevDetailSubItemList extends LoopScrollSmallItemGrid_1.LoopScrollSmall
     Hhd(e) {
         this.SetSelectVisible(!1), this.SetExtendToggleEnable(!1);
         var t, r = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig();
-        e.ItemId === r?.UnknownItemId ? (this.SetIconByPath(r?.UnknownItemIcon ?? ""), this.SetToggleInteractive(!1), this.SetBottomTextVisible(!1), this.SetQuality(void 0)) : (t = (r = ModelManager_1.ModelManager?.InventoryModel?.GetItemCountByConfigId(e.ItemId) ?? 0) >= e.RequiredCount ? CommonDefine_1.MATERIAL_ENOUGHT_TEXT_PATTERN : CommonDefine_1.MATERIAL_NOT_ENOUGHT_TEXT_PATTERN, t = StringUtils_1.StringUtils.Format(t, r.toString(), e.RequiredCount.toString()), r = {
-            Type: 4,
-            ItemConfigId: e.ItemId,
-            BottomText: t,
-            Data: e
-        }, this.Apply(r), this.SetToggleInteractive(!0))
+        e.ItemId === r?.UnknownItemId ? (this.SetIconByPath(r?.UnknownItemIcon ?? ""), this
+            .SetToggleInteractive(!1), this.SetBottomTextVisible(!1), this.SetQuality(void 0)) : (t = (r =
+                ModelManager_1.ModelManager?.InventoryModel?.GetItemCountByConfigId(e.ItemId) ?? 0) >= e
+            .RequiredCount ? CommonDefine_1.MATERIAL_ENOUGHT_TEXT_PATTERN : CommonDefine_1
+            .MATERIAL_NOT_ENOUGHT_TEXT_PATTERN, t = StringUtils_1.StringUtils.Format(t, r.toString(), e
+                .RequiredCount.toString()), r = {
+                Type: 4,
+                ItemConfigId: e.ItemId,
+                BottomText: t,
+                Data: e
+            }, this.Apply(r), this.SetToggleInteractive(!0))
     }
     static CreateMaterialData(e, t) {
         return {
@@ -43,7 +48,8 @@ class RoleDevDetailSubItemList extends LoopScrollSmallItemGrid_1.LoopScrollSmall
     }
     OnExtendToggleClicked() {
         var e = this.$8i;
-        e && e.ItemId !== ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig()?.UnknownItemId && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemId)
+        e && e.ItemId !== ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig()
+            ?.UnknownItemId && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemId)
     }
     OnCanExecuteChange() {
         return !1

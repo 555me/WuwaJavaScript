@@ -31,30 +31,41 @@ const UE = require("ue"),
     RoleElementItem_1 = require("./RoleElementItem");
 class RoleElementView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.kGe = void 0, this.ypt = void 0, this.nVi = 0, this.d1o = void 0, this.g1o = 0, this.f1o = 0, this.p1o = !1, this.dVi = void 0, this.sGe = () => {
-            var e = new RoleElementItem_1.RoleElementItem;
-            return e.SetRoleViewAgent(this.d1o), e.OnToggleCallback = this.OnToggleClick, e.CanToggleChange = this.Bpt, e
-        }, this.OnToggleClick = e => {
-            this.v1o(e), RoleController_1.RoleController.PlayRoleMontage(19), this.g1o && this.M1o()
-        }, this.Bpt = e => e !== this.kGe.GetGenericLayout().GetSelectedGridIndex(), this.OnClickClose = () => {
-            this.CloseMe()
-        }, this.OnClickSwitch = () => {
-            var e;
-            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(221)?.HasTag(1996802261) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")) : this.nVi && (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.nVi)) && MainRoleController_1.MainRoleController.SendRoleElementChangeRequest(e.ElementId)
-        }, this.Y2e = e => {
-            this.p1o = !0, UiLayer_1.UiLayer.SetShowMaskLayer("RoleElementView", !0), this.d1o.SetCurSelectRoleId(e), this.d1o.CheckMainRoleToIdList(e);
-            var t = this.d1o.GetCurSelectRoleData();
-            (this.dVi?.Model?.CheckGetComponent(13))?.SetRoleDataId(e, t.GetRoleSkinId()), this.E1o(e);
-            for (const i of this.kGe.GetScrollItemList()) i.RefreshState();
-            this.Svt()
-        }, this.S1o = e => {
-            e ? this.M1o() : this.HideElementPreviewEffect()
-        }, this.y1o = () => {
-            UiLayer_1.UiLayer.SetShowMaskLayer("RoleElementView", !1), this.p1o = !1, ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ElementTransferSuccess")
-        }, this.M1o = () => {
-            var e;
-            this.p1o || (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.nVi), this.ShowElementPreviewEffectById(e.ElementId))
-        }, this.I1o = () => {}
+        super(...arguments), this.kGe = void 0, this.ypt = void 0, this.nVi = 0, this.d1o = void 0, this.g1o =
+            0, this.f1o = 0, this.p1o = !1, this.dVi = void 0, this.sGe = () => {
+                var e = new RoleElementItem_1.RoleElementItem;
+                return e.SetRoleViewAgent(this.d1o), e.OnToggleCallback = this.OnToggleClick, e
+                    .CanToggleChange = this.Bpt, e
+            }, this.OnToggleClick = e => {
+                this.v1o(e), RoleController_1.RoleController.PlayRoleMontage(19), this.g1o && this.M1o()
+            }, this.Bpt = e => e !== this.kGe.GetGenericLayout()
+            .GetSelectedGridIndex(), this.OnClickClose = () => {
+                this.CloseMe()
+            }, this.OnClickSwitch = () => {
+                var e;
+                Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(221)
+                    ?.HasTag(1996802261) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(
+                        ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")) : this
+                    .nVi && (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.nVi)) &&
+                    MainRoleController_1.MainRoleController.SendRoleElementChangeRequest(e.ElementId)
+            }, this.Y2e = e => {
+                this.p1o = !0, UiLayer_1.UiLayer.SetShowMaskLayer("RoleElementView", !0), this.d1o
+                    .SetCurSelectRoleId(e), this.d1o.CheckMainRoleToIdList(e);
+                var t = this.d1o.GetCurSelectRoleData();
+                (this.dVi?.Model?.CheckGetComponent(13))
+                ?.SetRoleDataId(e, t.GetRoleSkinId()), this.E1o(e);
+                for (const i of this.kGe.GetScrollItemList()) i.RefreshState();
+                this.Svt()
+            }, this.S1o = e => {
+                e ? this.M1o() : this.HideElementPreviewEffect()
+            }, this.y1o = () => {
+                UiLayer_1.UiLayer.SetShowMaskLayer("RoleElementView", !1), this.p1o = !1,
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ElementTransferSuccess")
+            }, this.M1o = () => {
+                var e;
+                this.p1o || (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.nVi), this
+                    .ShowElementPreviewEffectById(e.ElementId))
+            }, this.I1o = () => {}
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -67,7 +78,11 @@ class RoleElementView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleElementView"]) : (this.dVi = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.kGe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.sGe), await this.RefreshAsync(), RoleController_1.RoleController.PlayRoleMontage(20))
+        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58,
+            "RoleViewAgent为空", ["界面名称", "RoleElementView"]) : (this.dVi = UiSceneManager_1.UiSceneManager
+            .GetRoleSystemRoleActor(), this.kGe = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(1), this.sGe), await this.RefreshAsync(), RoleController_1
+            .RoleController.PlayRoleMontage(20))
     }
     async RefreshAsync() {
         var e = ModelManager_1.ModelManager.WorldLevelModel.Sex,
@@ -91,22 +106,27 @@ class RoleElementView extends UiViewBase_1.UiViewBase {
     }
     v1o(e) {
         var t = this.ypt[e];
-        this.nVi = t.Id, this.kGe.GetGenericLayout().SelectGridProxy(e), this.Svt()
+        this.nVi = t.Id, this.kGe.GetGenericLayout()
+            .SelectGridProxy(e), this.Svt()
     }
     Svt() {
         var e = this.d1o.GetCurSelectRoleId() === this.nVi;
-        this.GetButton(2)?.SetSelfInteractive(!e)
+        this.GetButton(2)
+            ?.SetSelfInteractive(!e)
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.Y2e), this.HideElementPreviewEffect()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.Y2e), this
+            .HideElementPreviewEffect()
     }
     OnRemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowRoleElementChangePreviewEffect, this.S1o)
     }
     E1o(e) {
         var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e),
-            t = ConfigManager_1.ConfigManager.ElementInfoConfig?.GetElementInfo(e.ElementId)?.AudioEvent,
-            t = (t && AudioSystem_1.AudioSystem.PostEvent(t), RoleController_1.RoleController.PlayRoleMontage(21), ConfigManager_1.ConfigManager.RoleConfig.GetRoleElementSwitchDelayTime());
+            t = ConfigManager_1.ConfigManager.ElementInfoConfig?.GetElementInfo(e.ElementId)
+            ?.AudioEvent,
+            t = (t && AudioSystem_1.AudioSystem.PostEvent(t), RoleController_1.RoleController.PlayRoleMontage(
+                21), ConfigManager_1.ConfigManager.RoleConfig.GetRoleElementSwitchDelayTime());
         this.ShowElementSuccessEffectById(e.ElementId), TimerSystem_1.GameplayTimerSystem.Delay(() => {
             this.y1o()
         }, t)
@@ -117,17 +137,29 @@ class RoleElementView extends UiViewBase_1.UiViewBase {
         const h = new CustomPromise_1.CustomPromise;
         o && (o = new LoadAsyncPromise_1.LoadAsyncPromise(o, UE.Texture), a = await o.Promise, n = !0);
         o = EffectUtil_1.EffectUtil.GetEffectPath(e);
-        return EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t ?? MathUtils_1.MathUtils.DefaultTransformDouble, o, "[RoleAnimStateEffectManager.PlayEffect]", new EffectContext_1.EffectContext(void 0, i), 1, void 0, (e, t) => {
-            0 !== e && (s && (e = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(s)), this.L1o(t, e, n, a)), i && r && EffectSystem_1.EffectSystem.GetEffectActor(t)?.K2_AttachToComponent(i, r, 0, 0, 0, !1), h.SetResult(t))
-        }, void 0, !1, !0), h.Promise
+        return EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t ?? MathUtils_1.MathUtils
+            .DefaultTransformDouble, o, "[RoleAnimStateEffectManager.PlayEffect]", new EffectContext_1
+            .EffectContext(void 0, i), 1, void 0, (e, t) => {
+                0 !== e && (s && (e = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(s)), this.L1o(t, e, n,
+                        a)), i && r && EffectSystem_1.EffectSystem.GetEffectActor(t)
+                    ?.K2_AttachToComponent(i, r, 0, 0, 0, !1), h.SetResult(t))
+            }, void 0, !1, !0), h.Promise
     }
     L1o(e, t, i, r) {
         var s, e = EffectSystem_1.EffectSystem.GetNiagaraComponent(e);
-        e instanceof UE.NiagaraComponent && (s = e.Asset, e.SetAsset(void 0), e.SetAsset(s)), e && (e.SetNiagaraVariableLinearColor("Color", t), i) && e.SetKuroNiagaraEmitterCustomTexture("Icon", "Mask", r)
+        e instanceof UE.NiagaraComponent && (s = e.Asset, e.SetAsset(void 0), e.SetAsset(s)), e && (e
+            .SetNiagaraVariableLinearColor("Color", t), i) && e.SetKuroNiagaraEmitterCustomTexture("Icon",
+            "Mask", r)
     }
     ShowElementSuccessEffectById(e) {
         var t, i, e = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(e);
-        e && (i = ((t = this.dVi).Model?.CheckGetComponent(1))?.MainMeshComponent) && (this.T1o("AttributeSwitchBodyEffect", t.K2_GetRootComponent(), CharacterNameDefines_1.CharacterNameDefines.ROOT, void 0, e.ElementEffectColor).catch(this.I1o), this.T1o("AttributeSwitchHandEffect", i, CharacterNameDefines_1.CharacterNameDefines.ELEMENT_EFFECT_SOCKET_NAME, void 0, e.ElementEffectColor, e.Icon3).catch(this.I1o))
+        e && (i = ((t = this.dVi)
+                .Model?.CheckGetComponent(1))
+            ?.MainMeshComponent) && (this.T1o("AttributeSwitchBodyEffect", t.K2_GetRootComponent(),
+                CharacterNameDefines_1.CharacterNameDefines.ROOT, void 0, e.ElementEffectColor)
+            .catch(this.I1o), this.T1o("AttributeSwitchHandEffect", i, CharacterNameDefines_1
+                .CharacterNameDefines.ELEMENT_EFFECT_SOCKET_NAME, void 0, e.ElementEffectColor, e.Icon3)
+            .catch(this.I1o))
     }
     ShowElementPreviewEffectById(e) {
         e = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(e);
@@ -139,24 +171,31 @@ class RoleElementView extends UiViewBase_1.UiViewBase {
                 }, 100, this.MemoryTag)
             } else {
                 var t = this.dVi,
-                    i = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1)),
+                    i = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE
+                        .VectorDouble(1, 1, 1)),
                     t = t.Model?.CheckGetComponent(1);
-                this.T1o("AttributePreviewHandEffect", t?.MainMeshComponent, CharacterNameDefines_1.CharacterNameDefines.ELEMENT_EFFECT_SOCKET_NAME, i, e.ElementEffectColor, e.Icon3).then(e => {
-                    this.g1o = e, this.IsDestroyOrDestroying && this.HideElementPreviewEffect()
-                }, this.I1o)
+                this.T1o("AttributePreviewHandEffect", t?.MainMeshComponent, CharacterNameDefines_1
+                        .CharacterNameDefines.ELEMENT_EFFECT_SOCKET_NAME, i, e.ElementEffectColor, e.Icon3)
+                    .then(e => {
+                        this.g1o = e, this.IsDestroyOrDestroying && this.HideElementPreviewEffect()
+                    }, this.I1o)
             }
             try {
-                var r = UiSceneManager_1.UiSceneManager.GetActorByTag(CommonParamById_1.configCommonParamById.GetStringConfig("RoleElementPreviewEffectCase"));
-                this.f1o || this.T1o("AttributePreviewBodyEffect", void 0, void 0, r.D_GetTransform()).then(e => {
-                    this.f1o = e, this.IsDestroyOrDestroying && this.HideElementPreviewEffect()
-                }, this.I1o)
+                var r = UiSceneManager_1.UiSceneManager.GetActorByTag(CommonParamById_1.configCommonParamById
+                    .GetStringConfig("RoleElementPreviewEffectCase"));
+                this.f1o || this.T1o("AttributePreviewBodyEffect", void 0, void 0, r.D_GetTransform())
+                    .then(e => {
+                        this.f1o = e, this.IsDestroyOrDestroying && this.HideElementPreviewEffect()
+                    }, this.I1o)
             } catch (e) {
                 Log_1.Log.CheckError() && Log_1.Log.Error("Role", 49, "给角色属性切换预览特效寻找坐标参考case点失败，中断后续流程")
             }
         }
     }
     HideElementPreviewEffect() {
-        EffectSystem_1.EffectSystem.IsValid(this.g1o) && (EffectSystem_1.EffectSystem.StopEffectById(this.g1o, "HideElementPreviewEffect", !0, !0), this.g1o = 0), this.f1o && (EffectSystem_1.EffectSystem.StopEffectById(this.f1o, "HideElementPreviewEffect", !0, !0), this.f1o = 0)
+        EffectSystem_1.EffectSystem.IsValid(this.g1o) && (EffectSystem_1.EffectSystem.StopEffectById(this.g1o,
+            "HideElementPreviewEffect", !0, !0), this.g1o = 0), this.f1o && (EffectSystem_1.EffectSystem
+            .StopEffectById(this.f1o, "HideElementPreviewEffect", !0, !0), this.f1o = 0)
     }
 }
 exports.RoleElementView = RoleElementView;

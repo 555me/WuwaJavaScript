@@ -19,24 +19,29 @@ class MonsterInfoConfig extends ConfigBase_1.ConfigBase {
         if (e) return e
     }
     GetMonsterIcon(e) {
-        return this.GetMonsterInfoConfig(e).Icon
+        return this.GetMonsterInfoConfig(e)
+            .Icon
     }
     GetMonsterBigIcon(e) {
-        return this.GetMonsterInfoConfig(e).BigIcon
+        return this.GetMonsterInfoConfig(e)
+            .BigIcon
     }
     GetMonsterName(e) {
         e = this.GetMonsterInfoConfig(e);
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name)
     }
     GetMonsterTachine(e) {
-        return this.GetMonsterInfoConfig(e).Tachine
+        return this.GetMonsterInfoConfig(e)
+            .Tachine
     }
     GetMonsterRarity(e) {
-        return this.GetMonsterInfoConfig(e).RarityId
+        return this.GetMonsterInfoConfig(e)
+            .RarityId
     }
     GetMonsterPerch(e) {
         var r = [],
-            t = this.GetMonsterInfoConfig(e).PerchId,
+            t = this.GetMonsterInfoConfig(e)
+            .PerchId,
             n = t.length;
         for (let e = 0; e < n; e++) {
             var o = t[e],

@@ -15,14 +15,18 @@ const UE = require("ue"),
 class BeginnerCarnivalChoseRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.dFe = 0, this.zjt = void 0, this.eWt = void 0, this.L3e = () => {
-            this.dFe !== BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData().ChoseRoleId && BeginnerCarnivalController_1.BeginnerCarnivalController.NewbieCarnivalSwitchRoleRequest(this.dFe), this.CloseMe()
+            this.dFe !== BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData()
+                .ChoseRoleId && BeginnerCarnivalController_1.BeginnerCarnivalController
+                .NewbieCarnivalSwitchRoleRequest(this.dFe), this.CloseMe()
         }, this.nWt = () => {
             var i = new RoleSelectItem;
             return i.ToggleCallBack = this.sWt, i.CanToggleChange = this.Bpt, i
         }, this.sWt = (i, e) => {
-            this.zjt?.GetGenericLayout()?.SelectGridProxy(i), this.aWt(e), this.dFe = e
+            this.zjt?.GetGenericLayout()
+                ?.SelectGridProxy(i), this.aWt(e), this.dFe = e
         }, this.Bpt = i => {
-            return i !== this.zjt?.GetGenericLayout()?.GetSelectedGridIndex()
+            return i !== this.zjt?.GetGenericLayout()
+                ?.GetSelectedGridIndex()
         }
     }
     OnRegisterComponent() {
@@ -38,17 +42,23 @@ class BeginnerCarnivalChoseRoleView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.eWt = new SmallItemGrid_1.SmallItemGrid, await this.eWt.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.zjt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.nWt)
+        this.eWt = new SmallItemGrid_1.SmallItemGrid, await this.eWt.CreateThenShowByActorAsync(this.GetItem(3)
+            .GetOwner()), this.zjt = new GenericScrollViewNew_1.GenericScrollViewNew(this
+            .GetScrollViewWithScrollbar(2), this.nWt)
     }
     OnStart() {
-        const t = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalParam(BeginnerCarnivalController_1.BeginnerCarnivalController.ActivityId)?.Roles ?? [];
+        const t = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalParam(
+                BeginnerCarnivalController_1.BeginnerCarnivalController.ActivityId)
+            ?.Roles ?? [];
         this.zjt?.RefreshByData(t, () => {
-            var i = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData().ChoseRoleId,
-                i = t.indexOf(i),
-                e = this.zjt.GetGenericLayout(),
-                i = Math.max(i, 0);
-            e.SelectGridProxy(i), this.aWt(t[i]), this.dFe = t[i]
-        }), BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData().SetChoseRoleViewEnter()
+                var i = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData()
+                    .ChoseRoleId,
+                    i = t.indexOf(i),
+                    e = this.zjt.GetGenericLayout(),
+                    i = Math.max(i, 0);
+                e.SelectGridProxy(i), this.aWt(t[i]), this.dFe = t[i]
+            }), BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData()
+            .SetChoseRoleViewEnter()
     }
     aWt(i) {
         var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i),
@@ -63,12 +73,15 @@ class BeginnerCarnivalChoseRoleView extends UiViewBase_1.UiViewBase {
 exports.BeginnerCarnivalChoseRoleView = BeginnerCarnivalChoseRoleView;
 class RoleSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.dFe = 0, this.$be = void 0, this.ToggleCallBack = void 0, this.CanToggleChange = void 0, this.N8e = () => {
-            this.ToggleCallBack?.(this.GridIndex, this.dFe)
-        }, this.Ijt = () => {
-            var i = [ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalRole(this.dFe)?.TrialRoleId ?? 0];
-            RoleController_1.RoleController.OpenRoleMainView(1, 0, i)
-        }
+        super(...arguments), this.dFe = 0, this.$be = void 0, this.ToggleCallBack = void 0, this
+            .CanToggleChange = void 0, this.N8e = () => {
+                this.ToggleCallBack?.(this.GridIndex, this.dFe)
+            }, this.Ijt = () => {
+                var i = [ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalRole(this.dFe)
+                    ?.TrialRoleId ?? 0
+                ];
+                RoleController_1.RoleController.OpenRoleMainView(1, 0, i)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -88,22 +101,36 @@ class RoleSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(4)), this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => !this.CanToggleChange || this.CanToggleChange(this.GridIndex)), this.GetText(6).SetUIActive(!1)
+        this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(4)), this
+            .GetExtendToggle(0)
+            ?.CanExecuteChange.Bind(() => !this.CanToggleChange || this.CanToggleChange(this.GridIndex)), this
+            .GetText(6)
+            .SetUIActive(!1)
     }
     Refresh(i, e, t) {
-        this.dFe = i, this.GetItem(9)?.SetUIActive(this.dFe === BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData().ChoseRoleId);
+        this.dFe = i, this.GetItem(9)
+            ?.SetUIActive(this.dFe === BeginnerCarnivalController_1.BeginnerCarnivalController
+                .GetBeginnerCarnivalData()
+                .ChoseRoleId);
         var i = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalRole(this.dFe),
-            r = (this.SetTextureByPath(i.HeadCard, this.GetTexture(1)), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.dFe)),
-            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), r.Name), this.GetItem(2)?.SetUIActive(!0), ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(r.ElementId)),
+            r = (this.SetTextureByPath(i.HeadCard, this.GetTexture(1)), ConfigManager_1.ConfigManager.RoleConfig
+                .GetRoleConfig(this.dFe)),
+            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), r.Name), this.GetItem(2)
+                ?.SetUIActive(!0), ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(r.ElementId)),
             s = s.Icon5,
-            s = (this.SetElementIcon(s, this.GetTexture(3), r.ElementId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.DesText), r.QualityId);
-        this.$be?.RebuildLayout(s), e ? this.GetExtendToggle(0)?.SetToggleState(1) : this.GetExtendToggle(0)?.SetToggleState(0)
+            s = (this.SetElementIcon(s, this.GetTexture(3), r.ElementId), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(5), i.DesText), r.QualityId);
+        this.$be?.RebuildLayout(s), e ? this.GetExtendToggle(0)
+            ?.SetToggleState(1) : this.GetExtendToggle(0)
+            ?.SetToggleState(0)
     }
     OnSelected(i) {
-        this.GetExtendToggle(0)?.SetToggleState(1)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(1)
     }
     OnDeselected(i) {
-        this.GetExtendToggle(0)?.SetToggleState(0)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(0)
     }
 }
 //# sourceMappingURL=BeginnerCarnivalChoseRoleView.js.map

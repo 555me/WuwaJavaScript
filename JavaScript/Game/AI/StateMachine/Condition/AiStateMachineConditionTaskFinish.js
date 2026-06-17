@@ -8,20 +8,25 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
 class AiStateMachineConditionTaskFinish extends AiStateMachineCondition_1.AiStateMachineCondition {
     constructor() {
         super(...arguments), this.Uwu = t => {
-            this.ResultSelf = this.Node.CurrentLeafNode.TaskFinished, this.Node?.Activated && this.Node.Owner.TickStateMachine(this.Result, "AiStateMachineConditionTaskFinish", this.Node.Name)
+            this.ResultSelf = this.Node.CurrentLeafNode.TaskFinished, this.Node?.Activated && this.Node
+                .Owner.TickStateMachine(this.Result, "AiStateMachineConditionTaskFinish", this.Node.Name)
         }
     }
     RegisterEvents() {
         if (super.RegisterEvents()) {
             var t = this.Node.CurrentLeafNode;
-            if (t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.OnStateTaskFinished, this.Uwu)) return EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnStateTaskFinished, this.Uwu), !0
+            if (t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.OnStateTaskFinished,
+                    this.Uwu)) return EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName
+                .OnStateTaskFinished, this.Uwu), !0
         }
         return !1
     }
     UnregisterEvents() {
         if (super.UnregisterEvents()) {
             var t = this.Node.CurrentLeafNode;
-            if (t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.OnStateTaskFinished, this.Uwu)) return EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnStateTaskFinished, this.Uwu), !0
+            if (t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.OnStateTaskFinished,
+                    this.Uwu)) return EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName
+                .OnStateTaskFinished, this.Uwu), !0
         }
         return !1
     }

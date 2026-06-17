@@ -59,16 +59,20 @@ class MediumItemGridVisionSlotComponent extends MediumItemGridComponent_1.Medium
                 for (const N of t) N.SetUIActive(!1);
             else switch (e) {
                 case 0:
-                    t[UNLOCK_AND_HAVE_PROP_INDEX].SetUIActive(!1), t[UNLOCK_AND_NO_PROP_INDEX].SetUIActive(!1), t[PREVIEW_UNLOCK_INDEX].SetUIActive(!1), t[LOCK_INDEX].SetUIActive(!0);
+                    t[UNLOCK_AND_HAVE_PROP_INDEX].SetUIActive(!1), t[UNLOCK_AND_NO_PROP_INDEX].SetUIActive(!
+                        1), t[PREVIEW_UNLOCK_INDEX].SetUIActive(!1), t[LOCK_INDEX].SetUIActive(!0);
                     break;
                 case 2:
-                    t[UNLOCK_AND_HAVE_PROP_INDEX].SetUIActive(!1), t[UNLOCK_AND_NO_PROP_INDEX].SetUIActive(!1), t[PREVIEW_UNLOCK_INDEX].SetUIActive(!0), t[LOCK_INDEX].SetUIActive(!1);
+                    t[UNLOCK_AND_HAVE_PROP_INDEX].SetUIActive(!1), t[UNLOCK_AND_NO_PROP_INDEX].SetUIActive(!
+                        1), t[PREVIEW_UNLOCK_INDEX].SetUIActive(!0), t[LOCK_INDEX].SetUIActive(!1);
                     break;
                 case 1:
-                    t[UNLOCK_AND_HAVE_PROP_INDEX].SetUIActive(!1), t[UNLOCK_AND_NO_PROP_INDEX].SetUIActive(!0), t[PREVIEW_UNLOCK_INDEX].SetUIActive(!1), t[LOCK_INDEX].SetUIActive(!1);
+                    t[UNLOCK_AND_HAVE_PROP_INDEX].SetUIActive(!1), t[UNLOCK_AND_NO_PROP_INDEX].SetUIActive(!
+                        0), t[PREVIEW_UNLOCK_INDEX].SetUIActive(!1), t[LOCK_INDEX].SetUIActive(!1);
                     break;
                 case 3:
-                    t[UNLOCK_AND_HAVE_PROP_INDEX].SetUIActive(!0), t[UNLOCK_AND_NO_PROP_INDEX].SetUIActive(!1), t[PREVIEW_UNLOCK_INDEX].SetUIActive(!1), t[LOCK_INDEX].SetUIActive(!1)
+                    t[UNLOCK_AND_HAVE_PROP_INDEX].SetUIActive(!0), t[UNLOCK_AND_NO_PROP_INDEX].SetUIActive(!
+                        1), t[PREVIEW_UNLOCK_INDEX].SetUIActive(!1), t[LOCK_INDEX].SetUIActive(!1)
             }
     }
 }

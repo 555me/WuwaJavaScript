@@ -39,7 +39,8 @@ class RogueBattleShopButton extends UiPanelBase_1.UiPanelBase {
         this.SetItemIcon(this.GetTexture(3), t)
     }
     SetInteractive(t) {
-        this.GetButton(0).SetSelfInteractive(t)
+        this.GetButton(0)
+            .SetSelfInteractive(t)
     }
 }
 exports.RogueBattleShopButton = RogueBattleShopButton;

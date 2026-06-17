@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbIconNearByTrackingConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.Rjh = !1, this.wjh = 0, this.Pjh = !1, this.Ujh = 0, this.Djh = !1, this.Bjh = void 0, this.qjh = !1, this.kjh = void 0, this.I_h = !1, this.y6o = 0
+        this.FbDataInternal = t, this.Rjh = !1, this.wjh = 0, this.Pjh = !1, this.Ujh = 0, this.Djh = !1, this.Bjh =
+            void 0, this.qjh = !1, this.kjh = void 0, this.I_h = !1, this.y6o = 0
     }
     static Create(t) {
         if (t) return new FbIconNearByTrackingConfig(t)
@@ -20,7 +21,8 @@ class FbIconNearByTrackingConfig {
         return this.Djh || (this.Djh = !0, this.Bjh = this.FbDataInternal.texturePath()), this.Bjh
     }
     get UiOffset() {
-        return this.qjh || (this.qjh = !0, this.kjh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.uiOffset())), this.kjh
+        return this.qjh || (this.qjh = !0, this.kjh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .uiOffset())), this.kjh
     }
     get Duration() {
         return this.I_h || (this.I_h = !0, this.y6o = this.FbDataInternal.duration()), this.y6o

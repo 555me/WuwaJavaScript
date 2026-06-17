@@ -16,7 +16,8 @@ class MowingRiskInstanceView extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.G9a = void 0, this.k9a = () => {
             UiManager_1.UiManager.OpenView("MowingBuffView", 0)
         }, this.N9a = () => {
-            UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", ModelManager_1.ModelManager.MowingRiskModel.BuildActivityRewardViewData())
+            UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", ModelManager_1.ModelManager
+                .MowingRiskModel.BuildActivityRewardViewData())
         }
     }
     get ResourceId() {
@@ -39,10 +40,13 @@ class MowingRiskInstanceView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await this.F9a(), RedDotController_1.RedDotController.BindRedDot("RedDotMowingRiskBuffAll", this.GetItem(5)), RedDotController_1.RedDotController.BindRedDot("RedDotMowingRiskReward", this.GetItem(7))
+        await this.F9a(), RedDotController_1.RedDotController.BindRedDot("RedDotMowingRiskBuffAll", this
+            .GetItem(5)), RedDotController_1.RedDotController.BindRedDot("RedDotMowingRiskReward", this
+            .GetItem(7))
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("RedDotMowingRiskBuffAll", this.GetItem(5)), RedDotController_1.RedDotController.UnBindGivenUi("RedDotMowingRiskReward", this.GetItem(7))
+        RedDotController_1.RedDotController.UnBindGivenUi("RedDotMowingRiskBuffAll", this.GetItem(5)),
+            RedDotController_1.RedDotController.UnBindGivenUi("RedDotMowingRiskReward", this.GetItem(7))
     }
     OnStart() {
         this.V9a(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingRiskOnRefreshRewardRedDot)
@@ -50,8 +54,10 @@ class MowingRiskInstanceView extends UiPanelBase_1.UiPanelBase {
     async RefreshExternalAsync() {
         var e = ModelManager_1.ModelManager.MowingRiskModel,
             i = e.BuildInstanceDetailDataByInstanceId(e.CurrentInstanceId),
-            i = (await this.G9a.RefreshExternalByDataAsync(i), e.BuildInstanceRecommendDataByInstanceId(e.CurrentInstanceId));
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.TextId, i.TextArgs), this.GetText(8)?.SetText(e.BuildInstanceTotalScore())
+            i = (await this.G9a.RefreshExternalByDataAsync(i), e.BuildInstanceRecommendDataByInstanceId(e
+                .CurrentInstanceId));
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.TextId, i.TextArgs), this.GetText(8)
+            ?.SetText(e.BuildInstanceTotalScore())
     }
     RefreshOnTick() {
         var e = ModelManager_1.ModelManager.MowingRiskModel,
@@ -60,10 +66,13 @@ class MowingRiskInstanceView extends UiPanelBase_1.UiPanelBase {
     }
     async F9a() {
         var e = new MowingRiskInstanceDetailView_1.MowingRiskInstanceDetailView;
-        await e.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.G9a = e
+        await e.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner()), this.G9a = e
     }
     V9a() {
-        this.GetItem(1)?.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!0)
+        this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(2)
+            ?.SetUIActive(!0)
     }
 }
 exports.MowingRiskInstanceView = MowingRiskInstanceView;

@@ -37,20 +37,26 @@ class TsAnimNotifyKSCSkillBehavior extends TsAnimNotifyBase_1.default {
         return !!e && (TDPlayerController_1.TowerDefensePlayerController.DoSkill(e.Entity, r.SkillIndex), !0)
     }
     ExecuteBulletAction(e, r) {
-        if (r.BulletConfigId <= 0) return this.Warn(e.GetOwner(), "KSC子弹行为执行失败: BulletConfigId非法", ["BulletConfigId", r.BulletConfigId]), !1;
+        if (r.BulletConfigId <= 0) return this.Warn(e.GetOwner(), "KSC子弹行为执行失败: BulletConfigId非法", [
+            "BulletConfigId", r.BulletConfigId
+        ]), !1;
         var t = this.GetCharacterContext(e, "子弹");
         if (!t) return !1;
         var i = ModelManager_1.ModelManager.BulletModel?.GetKuroBulletWorld();
         if (!i) return this.Warn(t.Owner, "KSC子弹行为执行失败: BulletWorld不存在"), !1;
-        var a = t.Entity.GetComponent(0)?.GetCreatureDataId();
+        var a = t.Entity.GetComponent(0)
+            ?.GetCreatureDataId();
         if (!a) return this.Warn(t.Owner, "KSC子弹行为执行失败: 无法获取CreatureDataId", ["entityId", t.Entity.Id]), !1;
         var o = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetKscEntityHandle(a);
-        if (!o) return this.Warn(t.Owner, "KSC子弹行为执行失败: 无已绑定的KSC实体", ["creatureId", a], ["hasSubModel", void 0 !== ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel]), !1;
+        if (!o) return this.Warn(t.Owner, "KSC子弹行为执行失败: 无已绑定的KSC实体", ["creatureId", a], ["hasSubModel",
+            void 0 !== ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel
+        ]), !1;
         a = i.PoolGet(UE.KSC_Bullet_Context.StaticClass());
         if (!a) return this.Warn(t.Owner, "KSC子弹行为执行失败: 无法从BulletWorld对象池获取BulletContext"), !1;
         a.Owner = o, a.SkillTargetEntityId = 0;
         o = new UE.BulletSpawnParams;
-        return o.InitialTransform = this.ResolveBulletSpawnTransform(e, t.Owner, r), i.CreateBullet(a, BigInt(r.BulletConfigId), o), !0
+        return o.InitialTransform = this.ResolveBulletSpawnTransform(e, t.Owner, r), i.CreateBullet(a, BigInt(r
+            .BulletConfigId), o), !0
     }
     ResolveBulletSpawnTransform(e, r, t) {
         var i = r.D_GetTransform(),
@@ -62,9 +68,17 @@ class TsAnimNotifyKSCSkillBehavior extends TsAnimNotifyBase_1.default {
                 a = FNameUtil_1.FNameUtil.GetDynamicFName(o);
                 if (a) {
                     if (e.DoesSocketExist(a) || 0 <= e.GetBoneIndex(a)) return e.D_GetSocketTransform(a, 0);
-                    this.Warn(r, "KSC子弹行为执行警告: 发射骨骼/Socket不存在，回退RootTransform", ["LaunchMeshComponentName", t.LaunchMeshComponentName], ["LaunchBoneOrSocketName", t.LaunchBoneOrSocketName], ["ResolvedMeshComponent", e.GetName()])
-                } else this.Warn(r, "KSC子弹行为执行警告: 发射骨骼/Socket名字非法，回退RootTransform", ["LaunchMeshComponentName", t.LaunchMeshComponentName], ["LaunchBoneOrSocketName", t.LaunchBoneOrSocketName])
-            } else this.Warn(r, "KSC子弹行为执行警告: 发射骨骼网格体不存在，回退RootTransform", ["LaunchMeshComponentName", t.LaunchMeshComponentName], ["LaunchBoneOrSocketName", t.LaunchBoneOrSocketName])
+                    this.Warn(r, "KSC子弹行为执行警告: 发射骨骼/Socket不存在，回退RootTransform", ["LaunchMeshComponentName", t
+                        .LaunchMeshComponentName
+                    ], ["LaunchBoneOrSocketName", t.LaunchBoneOrSocketName], ["ResolvedMeshComponent", e
+                        .GetName()
+                    ])
+                } else this.Warn(r, "KSC子弹行为执行警告: 发射骨骼/Socket名字非法，回退RootTransform", ["LaunchMeshComponentName",
+                    t.LaunchMeshComponentName
+                ], ["LaunchBoneOrSocketName", t.LaunchBoneOrSocketName])
+            } else this.Warn(r, "KSC子弹行为执行警告: 发射骨骼网格体不存在，回退RootTransform", ["LaunchMeshComponentName", t
+                .LaunchMeshComponentName
+            ], ["LaunchBoneOrSocketName", t.LaunchBoneOrSocketName])
         }
         return i
     }

@@ -11,8 +11,12 @@ class EvolveCardOperation extends NpcAiOperation_1.NpcAiOperation {
     }
     async ExecuteAiOperation(e) {
         var r = this.Info.cC1.Gg1,
-            o = (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行进化卡牌操作", ["进化索引", r.Qg1], ["CardId", r.$g1]), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData);
-        o.RefreshCanEvolveNum(this.Info.eC1), o.SetBattleCardData(this.Info.cC1), o.RefreshHandCardNum(this.Info.Hg1), o.RefreshCardLibraryNum(this.Info.jg1), await e.OpponentArea.FunctionalArea.TryEvolveCard(r.$g1, r.Qg1)
+            o = (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行进化卡牌操作", ["进化索引", r.Qg1], [
+                "CardId", r.$g1
+            ]), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData);
+        o.RefreshCanEvolveNum(this.Info.eC1), o.SetBattleCardData(this.Info.cC1), o.RefreshHandCardNum(this.Info
+                .Hg1), o.RefreshCardLibraryNum(this.Info.jg1), await e.OpponentArea.FunctionalArea
+            .TryEvolveCard(r.$g1, r.Qg1)
     }
 }
 exports.EvolveCardOperation = EvolveCardOperation;

@@ -1,13 +1,17 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.LevelConditionCheckDangoAbyssProgress = exports.LevelConditionOnDangoAbyssEquipPluginWithInvalid = exports.LevelConditionOnDangoAbyssEquipPluginWithValidChange = exports.LevelConditionCheckDangoAbyssHasItemByType = exports.LevelConditionOnDangoAbyssEnterWithTeamExploreBtn = exports.LevelConditionOnDangoAbyssPluginRoleSelect = void 0;
+        value: !0
+    }), exports.LevelConditionCheckDangoAbyssProgress = exports.LevelConditionOnDangoAbyssEquipPluginWithInvalid =
+    exports.LevelConditionOnDangoAbyssEquipPluginWithValidChange = exports.LevelConditionCheckDangoAbyssHasItemByType =
+    exports.LevelConditionOnDangoAbyssEnterWithTeamExploreBtn = exports.LevelConditionOnDangoAbyssPluginRoleSelect =
+    void 0;
 const ModelManager_1 = require("../../Manager/ModelManager"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionOnDangoAbyssPluginRoleSelect extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n, ...s) {
         s = s[0], e = Number(e.LimitParams?.get("Index"));
-        return !(void 0 === e || isNaN(e) || !s || ModelManager_1.ModelManager.DangoAbyssModel.GetSlotLockState(s, e))
+        return !(void 0 === e || isNaN(e) || !s || ModelManager_1.ModelManager.DangoAbyssModel.GetSlotLockState(
+            s, e))
     }
 }
 exports.LevelConditionOnDangoAbyssPluginRoleSelect = LevelConditionOnDangoAbyssPluginRoleSelect;
@@ -21,7 +25,9 @@ exports.LevelConditionOnDangoAbyssEnterWithTeamExploreBtn = LevelConditionOnDang
 class LevelConditionCheckDangoAbyssHasItemByType extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
         e = Number(e.LimitParams?.get("Type"));
-        return void 0 !== e && !isNaN(e) && 0 < ModelManager_1.ModelManager.DangoAbyssModel.GetPluginItemListByType(e).length
+        return void 0 !== e && !isNaN(e) && 0 < ModelManager_1.ModelManager.DangoAbyssModel
+            .GetPluginItemListByType(e)
+            .length
     }
 }
 exports.LevelConditionCheckDangoAbyssHasItemByType = LevelConditionCheckDangoAbyssHasItemByType;
@@ -42,7 +48,10 @@ exports.LevelConditionOnDangoAbyssEquipPluginWithInvalid = LevelConditionOnDango
 class LevelConditionCheckDangoAbyssProgress extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
         e = Number(e.LimitParams?.get("Progress"));
-        return void 0 !== e && !isNaN(e) && (ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentOpenAbyssActivityData()?.GetCanChallengeIdList().length ?? 0) >= e + 1
+        return void 0 !== e && !isNaN(e) && (ModelManager_1.ModelManager.DangoAbyssModel
+            .GetCurrentOpenAbyssActivityData()
+            ?.GetCanChallengeIdList()
+            .length ?? 0) >= e + 1
     }
 }
 exports.LevelConditionCheckDangoAbyssProgress = LevelConditionCheckDangoAbyssProgress;

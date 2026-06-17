@@ -16,17 +16,20 @@ const UE = require("ue"),
     ConfigManager_1 = require("../Manager/ConfigManager"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
     ModelManager_1 = require("../Manager/ModelManager"),
-    CharacterUnifiedStateTypes_1 = require("../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes"),
+    CharacterUnifiedStateTypes_1 = require(
+        "../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes"),
     ActorUtils_1 = require("../Utils/ActorUtils"),
     OperationRestrictUtils_1 = require("./OperationRestrict/OperationRestrictUtils"),
     vectorArrayName = FNameUtil_1.FNameUtil.GetDynamicFName("VectorArray");
 class LevelGamePlayUtils {
     static HasScanInfo(e) {
-        e = e.GetBaseInfo()?.ScanFunction?.ScanId;
+        e = e.GetBaseInfo()
+            ?.ScanFunction?.ScanId;
         return !!e && 0 !== e
     }
     static GetScanCompositeResult(t) {
-        t = t.GetBaseInfo()?.ScanFunction?.ScanId;
+        t = t.GetBaseInfo()
+            ?.ScanFunction?.ScanId;
         if (t && 0 !== t) {
             var a = LevelGamePlayUtils.SUe.get(t);
             if (a) return a;
@@ -48,11 +51,14 @@ class LevelGamePlayUtils {
         }
     }
     static ReleaseOperationRestriction() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 39, "关卡事件-设置玩家操作限制: 全部解除"), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 39, "关卡事件-设置玩家操作限制: 全部解除"), OperationRestrictUtils_1
+            .OperationRestrictUtils.SetOperationRestrictEnableAll()
     }
     static LevelOperationRestriction(e) {
         e = JSON.parse(e);
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "Set Player Operation Action"), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 5, "关卡事件-设置玩家操作限制", ["配置param:", e]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(e)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "Set Player Operation Action"),
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 5, "关卡事件-设置玩家操作限制", ["配置param:", e]),
+            OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(e)
     }
     static CheckVarRefSame(e, t) {
         if (e.Source === t.Source) return !1;
@@ -91,13 +97,18 @@ class LevelGamePlayUtils {
         switch (e) {
             case "Entity":
                 var r = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(a);
-                if (r) return (r.Entity?.GetComponent(0))?.GetEntityVar(t);
+                if (r) return (r.Entity?.GetComponent(0))
+                    ?.GetEntityVar(t);
                 break;
             case "Quest":
-                return (ModelManager_1.ModelManager.QuestNewModel.GetQuest(a)?.Tree)?.GetTreeVarByKey(t);
+                return (ModelManager_1.ModelManager.QuestNewModel.GetQuest(a)
+                        ?.Tree)
+                    ?.GetTreeVarByKey(t);
             case "LevelPlay": {
-                let e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(a)?.Tree;
-                return e || (r = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo())?.TreeConfigId === a && (e = r.Tree), e?.GetTreeVarByKey(t)
+                let e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(a)
+                    ?.Tree;
+                return e || (r = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo())
+                    ?.TreeConfigId === a && (e = r.Tree), e?.GetTreeVarByKey(t)
             }
             default:
                 return
@@ -107,13 +118,16 @@ class LevelGamePlayUtils {
         switch (t.Type) {
             case 1:
                 var a = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.EntityId);
-                if (a) return (a.Entity?.GetComponent(0))?.GetEntityVar(e);
+                if (a) return (a.Entity?.GetComponent(0))
+                    ?.GetEntityVar(e);
                 break;
             case 6:
-                return ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.TreeIncId, !0)?.GetTreeVarByKey(e);
+                return ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.TreeIncId, !0)
+                    ?.GetTreeVarByKey(e);
             case 5:
                 a = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.TriggerEntityId);
-                if (a) return (a.Entity?.GetComponent(0))?.GetEntityVar(e);
+                if (a) return (a.Entity?.GetComponent(0))
+                    ?.GetEntityVar(e);
                 break;
             case 11:
                 for (const i of t.Contexts) {
@@ -210,7 +224,8 @@ class LevelGamePlayUtils {
                     if (a = this.GetEntityHandle(e, r)) break;
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[LevelGamePlayUtils.GetEntityHandle] 对应的Context类型获取实体未实现", ["context.Type", t.Type])
+                Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72,
+                    "[LevelGamePlayUtils.GetEntityHandle] 对应的Context类型获取实体未实现", ["context.Type", t.Type])
         } else e && (a = ActorUtils_1.ActorUtils.GetEntityByActor(e));
         return a
     }
@@ -251,7 +266,10 @@ class LevelGamePlayUtils {
 
         function i() {
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-            e?.Valid ? r.push(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[GetCheckTargetConditionEntityHandles] 玩家实体无效", ["PlayerId", ModelManager_1.ModelManager.CreatureModel.GetPlayerId()])
+            e?.Valid ? r.push(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72,
+                "[GetCheckTargetConditionEntityHandles] 玩家实体无效", ["PlayerId", ModelManager_1.ModelManager
+                    .CreatureModel.GetPlayerId()
+                ])
         }
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti) switch (e.Type) {
             case "Host":
@@ -273,12 +291,15 @@ class LevelGamePlayUtils {
                 r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i.EntityId);
                 break;
             case "Triggered":
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[GetCheckTargetConditionEntityHandles] 指定实体为触发者未实现", ["TargetEntity.Type", "Triggered"]);
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72,
+                    "[GetCheckTargetConditionEntityHandles] 指定实体为触发者未实现", ["TargetEntity.Type", "Triggered"]);
                 break;
             case "Player":
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[GetCheckTargetConditionEntityHandles] 指定实体为某个特定玩家未实现", ["TargetEntity.Type", "Player"])
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72,
+                    "[GetCheckTargetConditionEntityHandles] 指定实体为某个特定玩家未实现", ["TargetEntity.Type", "Player"])
         }
-        return r?.Valid || Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[GetCheckTargetConditionEntityHandles] 指定实体无效", ["TargetEntity.Type", e.Type]), r
+        return r?.Valid || Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72,
+            "[GetCheckTargetConditionEntityHandles] 指定实体无效", ["TargetEntity.Type", e.Type]), r
     }
     static TogglePlayerControl(e, t) {
         var a = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
@@ -289,12 +310,18 @@ class LevelGamePlayUtils {
                 o = a.GetComponent(69),
                 s = a.GetComponent(221),
                 a = a.GetComponent(192),
-                l = [-1697149502, -541178966, -542518289, -732810197, -1802431900, -1752099043, 581080458, -469423249, -2140742267, -1013832153];
+                l = [-1697149502, -541178966, -542518289, -732810197, -1802431900, -1752099043, 581080458, -
+                    469423249, -2140742267, -1013832153
+                ];
             if (e) {
-                a?.StopMove(!1), a?.ResetMaxSpeed(r?.MoveState), n?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!0);
+                a?.StopMove(!1), a?.ResetMaxSpeed(r?.MoveState), n?.ClearInput(), o?.ClearMoveVectorCache(), o
+                    ?.SetActive(!0);
                 for (const c of l) s?.RemoveTag(c)
             } else {
-                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, t), r?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && r?.ExitAimStatus(), i?.CurrentSkill && i.EndOwnerAndFollowSkills(), n?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!1);
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, t), r?.DirectionState ===
+                    CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && r?.ExitAimStatus(), i
+                    ?.CurrentSkill && i.EndOwnerAndFollowSkills(), n?.ClearInput(), o?.ClearMoveVectorCache(), o
+                    ?.SetActive(!1);
                 for (const f of l) s?.AddTag(f)
             }
             ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
@@ -304,17 +331,21 @@ class LevelGamePlayUtils {
         if (EffectSystem_1.EffectSystem.IsValid(e)) {
             var r = UE.NewArray(UE.Vector),
                 i = new UE.Vector;
-            for (const n of a) i.Set(n.Position.X ?? 0, n.Position.Y ?? 0, n.Position.Z ?? 0), r.Add(t.TransformPosition(i));
+            for (const n of a) i.Set(n.Position.X ?? 0, n.Position.Y ?? 0, n.Position.Z ?? 0), r.Add(t
+                .TransformPosition(i));
             a = new EffectParameterNiagara_1.EffectParameterNiagara;
             a.UserParameterArrayVector = [
                 [vectorArrayName, r]
             ], EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, a)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[LevelGamePlayUtils.SetSplinePointEffectParam] 特效handle无效", ["effectHandle", e])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72,
+            "[LevelGamePlayUtils.SetSplinePointEffectParam] 特效handle无效", ["effectHandle", e])
     }
     static GetValueInCurveFloatRange(e, t) {
         if (e.FromMax - e.FromMin < MathUtils_1.MathUtils.SmallNumber) return t;
         let a = (t - e.FromMin) / (e.FromMax - e.FromMin);
-        return e.CurveFloat && (a = e.CurveFloat.GetFloatValue(a)), a = MathUtils_1.MathUtils.Clamp(a, 0, 1), MathUtils_1.MathUtils.Lerp(e.ToMin, e.ToMax, a)
+        return e.CurveFloat && (a = e.CurveFloat.GetFloatValue(a)), a = MathUtils_1.MathUtils.Clamp(a, 0, 1),
+            MathUtils_1.MathUtils.Lerp(e.ToMin, e.ToMax, a)
     }
-}(exports.LevelGamePlayUtils = LevelGamePlayUtils).SUe = new Map;
+}(exports.LevelGamePlayUtils = LevelGamePlayUtils)
+.SUe = new Map;
 //# sourceMappingURL=LevelGamePlayUtils.js.map

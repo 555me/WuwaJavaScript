@@ -15,21 +15,33 @@ const Log_1 = require("../../../../Core/Common/Log"),
     UiNavigationViewManager_1 = require("./UiNavigationViewManager");
 class UiNavigationViewHandle {
     constructor(i, t) {
-        this.TagId = 0, this.ViewName = "", this.hbo = new Map, this.MainPanel = void 0, this.lbo = void 0, this._bo = void 0, this.ubo = void 0, this.cbo = !0, this.dce = !0, this.mbo = !0, this.dYp = new Map, this.dbo = void 0, this.Cbo = "None", this.vev = !1, this.Vgl = !1, this.dQ0 = !1, this.fbo = Stats_1.Stat.Create("UiNavigationViewHandle"), this.pbo = !1, this.vbo = !1, this.Mbo = !1, this.Ebo = !1, this.XCd = 0, this.Gfa = void 0, this.bIa = void 0, this.jud = void 0, this.TagId = i, this.ViewName = t.ViewName, this.MainPanel = t, this.lbo = t, this.dbo = new NavigationScrollbarData_1.NavigationScrollbarData, this.qIa()
+        this.TagId = 0, this.ViewName = "", this.hbo = new Map, this.MainPanel = void 0, this.lbo = void 0, this
+            ._bo = void 0, this.ubo = void 0, this.cbo = !0, this.dce = !0, this.mbo = !0, this.dYp = new Map, this
+            .dbo = void 0, this.Cbo = "None", this.vev = !1, this.Vgl = !1, this.dQ0 = !1, this.fbo = Stats_1.Stat
+            .Create("UiNavigationViewHandle"), this.pbo = !1, this.vbo = !1, this.Mbo = !1, this.Ebo = !1, this
+            .XCd = 0, this.Gfa = void 0, this.bIa = void 0, this.jud = void 0, this.TagId = i, this.ViewName = t
+            .ViewName, this.MainPanel = t, this.lbo = t, this.dbo = new NavigationScrollbarData_1
+            .NavigationScrollbarData, this.qIa()
     }
     set State(i) {
-        this.Cbo !== i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "当前界面句柄状态发生变更", ["当前状态", i], ["之前状态", this.Cbo]), this.Cbo = i
+        this.Cbo !== i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "当前界面句柄状态发生变更", ["当前状态", i],
+            ["之前状态", this.Cbo]), this.Cbo = i
     }
     get State() {
         return this.Cbo
     }
     Sbo() {
-        this.vev = !0, this.State = "None", void 0 !== this.ubo && UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(void 0);
-        for (const i of this.hbo.values()) i.GetPanelHandle().ResetGroupConfigMemory();
+        this.vev = !0, this.State = "None", void 0 !== this.ubo && UiNavigationNewController_1
+            .UiNavigationNewController.SwitchNavigationFocus(void 0);
+        for (const i of this.hbo.values()) i.GetPanelHandle()
+            .ResetGroupConfigMemory();
         this.vev = !1
     }
     GetDepth() {
-        return this.lbo.IsValid() && this.lbo.RootUIComp.IsValid() ? this.lbo.RootUIComp.flattenHierarchyIndex : (Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "查找对象深度索引异常,对象无效", ["ViewName", this.ViewName]), 0)
+        return this.lbo.IsValid() && this.lbo.RootUIComp.IsValid() ? this.lbo.RootUIComp.flattenHierarchyIndex : (
+            Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "查找对象深度索引异常,对象无效", ["ViewName", this
+                .ViewName
+            ]), 0)
     }
     ybo() {
         return "HasNavigation" === this.State
@@ -50,13 +62,15 @@ class UiNavigationViewHandle {
         void 0 === this.ubo && this.IsNonNavigation() && (this.State = "None")
     }
     SetIsUsable(i) {
-        (this.mbo = i) || this.Sbo(), UiNavigationViewManager_1.UiNavigationViewManager.MarkCalculateCurrentPanelDirty()
+        (this.mbo = i) || this.Sbo(), UiNavigationViewManager_1.UiNavigationViewManager
+            .MarkCalculateCurrentPanelDirty()
     }
     GetIsUsable() {
         return this.mbo
     }
     SetIsActive(i) {
-        this.dce !== i && (this.dce = i, UiNavigationViewManager_1.UiNavigationViewManager.MarkCalculateCurrentPanelDirty())
+        this.dce !== i && (this.dce = i, UiNavigationViewManager_1.UiNavigationViewManager
+            .MarkCalculateCurrentPanelDirty())
     }
     GetIsActive() {
         return this.dce
@@ -81,13 +95,16 @@ class UiNavigationViewHandle {
     UQ_() {
         var i = [];
         for (const t of this.hbo.values())
-            for (const e of t.GetPanelHandle().GetListenerSet()) e.IsListenerActive() && e.TagArray.Contains(HotKeyViewDefine_1.EXIT_TAG) && i.push(e);
+            for (const e of t.GetPanelHandle()
+                    .GetListenerSet()) e.IsListenerActive() && e.TagArray.Contains(HotKeyViewDefine_1.EXIT_TAG) && i
+                .push(e);
         return i.sort((i, t) => i.ExitTagPriority < t.ExitTagPriority ? -1 : 1), 0 < i.length ? i[0] : void 0
     }
     GetActiveNavigationGroupByNameCheckAll(i) {
         let t = void 0;
         for (const e of this.hbo.values())
-            if (t = e.GetNavigationGroup(i), UiNavigationLogic_1.UiNavigationLogic.HasActiveListenerInGroup(t)) return t;
+            if (t = e.GetNavigationGroup(i), UiNavigationLogic_1.UiNavigationLogic.HasActiveListenerInGroup(t))
+                return t;
         return t
     }
     GetNavigationGroupByName(i) {
@@ -101,18 +118,23 @@ class UiNavigationViewHandle {
             }
     }
     AddPanelConfig(i, t) {
-        t.SetViewHandle(this), this.hbo.set(i, t), this.UpdateHotKeyVisibleMode(t), this.SetCurrentAddPanel(t), this.dQ0 = !1
+        t.SetViewHandle(this), this.hbo.set(i, t), this.UpdateHotKeyVisibleMode(t), this.SetCurrentAddPanel(t), this
+            .dQ0 = !1
     }
     DeletePanelConfig(i) {
         var t = this.hbo.get(i);
-        t && (this.dYp.delete(t), this.hbo.delete(i), this.lbo === t && (this.lbo = void 0, this.ubo = void 0, this.FindSuitableNavigation(!1)), this._bo === t && (this._bo = void 0, this.ubo?.PanelConfig === t) && (this.ubo = void 0, this.FindSuitableNavigation(!1)), t.SetViewHandle(void 0), this.Dbo(t.TsScrollBarGroup))
+        t && (this.dYp.delete(t), this.hbo.delete(i), this.lbo === t && (this.lbo = void 0, this.ubo = void 0, this
+                .FindSuitableNavigation(!1)), this._bo === t && (this._bo = void 0, this.ubo?.PanelConfig ===
+            t) && (this.ubo = void 0, this.FindSuitableNavigation(!1)), t.SetViewHandle(void 0), this.Dbo(t
+                .TsScrollBarGroup))
     }
     GetPanelConfigMap() {
         return this.hbo
     }
     GetPanelConfigByType(i) {
         for (const t of this.hbo.values())
-            if (t.GetPanelHandle().GetType() === i) return t
+            if (t.GetPanelHandle()
+                .GetType() === i) return t
     }
     GetCurrentPanel() {
         return this.lbo
@@ -139,40 +161,53 @@ class UiNavigationViewHandle {
         }
         this.dbo.ResumeLastListener();
         i = this.cXn();
-        i ? (this.State = "HasNavigation", UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(i)) : (this.State = "None", this.ubo = void 0)
+        i ? (this.State = "HasNavigation", UiNavigationNewController_1.UiNavigationNewController
+            .SwitchNavigationFocus(i)) : (this.State = "None", this.ubo = void 0)
     }
     cXn() {
         if (this.ubo?.IsValid()) {
-            if (this.ubo.IsInScrollOrLayoutCanFocus()) return this.ubo.ScrollProxy?.HasMultiTemplateScrollView() ? this.ubo.ScrollProxy?.GetCurrentFocusListenerInMultiTemplateScrollView() : this.ubo;
+            if (this.ubo.IsInScrollOrLayoutCanFocus()) return this.ubo.ScrollProxy?.HasMultiTemplateScrollView() ?
+                this.ubo.ScrollProxy?.GetCurrentFocusListenerInMultiTemplateScrollView() : this.ubo;
             var e = this.ubo.GetNavigationGroup(),
                 s = this.ubo.GetScrollOrLayoutActor();
             for (let i = 0, t = e.ListenerList.length; i < t; ++i) {
                 var a = e.ListenerList[i];
-                if (a.IsScrollOrLayoutActor() && ((!s || a.GetScrollOrLayoutActor() === s) && a.IsInScrollOrLayoutCanFocus())) return a
+                if (a.IsScrollOrLayoutActor() && ((!s || a.GetScrollOrLayoutActor() === s) && a
+                        .IsInScrollOrLayoutCanFocus())) return a
             }
             return this.ubo.IsListenerActive() ? this.ubo : void 0
         }
     }
     Tbo() {
-        this.ybo() && (this.State = "HasNavigationButDisActive", ModelManager_1.ModelManager.UiNavigationModel?.SetCursorFollowItem(void 0), this.ubo?.ScrollProxy?.RecordFocusListenerIndexInMultiTemplateScrollView())
+        this.ybo() && (this.State = "HasNavigationButDisActive", ModelManager_1.ModelManager.UiNavigationModel
+            ?.SetCursorFollowItem(void 0), this.ubo?.ScrollProxy
+            ?.RecordFocusListenerIndexInMultiTemplateScrollView())
     }
     FindDefaultNavigation() {
         this.HasNavigationButDisActive() ? this.Rbo() : this.Ibo() && this.FindSuitableNavigation(!0)
     }
     mYp() {
         for (var [i, t] of this.dYp)
-            if (i.IsInActive && (this.dYp.delete(i), t.IsValid()) && (t.IsInScrollOrLayoutCanFocus() || t.IsListenerActive())) return t
+            if (i.IsInActive && (this.dYp.delete(i), t.IsValid()) && (t.IsInScrollOrLayoutCanFocus() || t
+                    .IsListenerActive())) return t
     }
     FindSuitableNavigation(i) {
         var t;
-        this.MainPanel?.IsGamepadControlMouse || (this.lbo && !this.Vgl || (this.Vgl = !1, this.Lbo()), this.lbo ? this.ubo ? this.State = "HasNavigation" : (t = this.mYp()) ? (this.State = "HasNavigation", UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(t)) : (this.lbo.FindSuitableNavigation(i), this.IsNonNavigation() && (this.MarkRefreshHotKeyDirty(), this.Ubo(this.lbo, i))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "找不到合适的导航面板", ["ViewName", this.ViewName]))
+        this.MainPanel?.IsGamepadControlMouse || (this.lbo && !this.Vgl || (this.Vgl = !1, this.Lbo()), this.lbo ?
+            this.ubo ? this.State = "HasNavigation" : (t = this.mYp()) ? (this.State = "HasNavigation",
+                UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(t)) : (this.lbo
+                .FindSuitableNavigation(i), this.IsNonNavigation() && (this.MarkRefreshHotKeyDirty(), this.Ubo(
+                    this.lbo, i))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "找不到合适的导航面板", [
+                "ViewName", this.ViewName
+            ]))
     }
     FindAddPanelConfigNavigation() {
         var i = this.IsNonNavigation();
         if (i && this._bo) {
             if (!this._bo.Independent) {
                 i = this.mYp();
-                if (i) return this.State = "HasNavigation", void UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(i)
+                if (i) return this.State = "HasNavigation", void UiNavigationNewController_1
+                    .UiNavigationNewController.SwitchNavigationFocus(i)
             }
             this._bo.FindSuitableNavigation(!1), this.IsNonNavigation() && this.Ubo(this._bo, !1)
         }
@@ -196,7 +231,11 @@ class UiNavigationViewHandle {
                 }
     }
     NotifySuitableNavigation(i) {
-        i.IsFindNavigation() ? (this.State = "HasNavigation", UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(i.Listener)) : i.IsNotFindNavigation() ? this.mbo ? (this.State = "NonNavigation", UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(i.Listener)) : this.Sbo() : (this.ubo && UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(i.Listener), this.State = "NavigateNext")
+        i.IsFindNavigation() ? (this.State = "HasNavigation", UiNavigationNewController_1.UiNavigationNewController
+            .SwitchNavigationFocus(i.Listener)) : i.IsNotFindNavigation() ? this.mbo ? (this.State =
+            "NonNavigation", UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(i
+                .Listener)) : this.Sbo() : (this.ubo && UiNavigationNewController_1.UiNavigationNewController
+            .SwitchNavigationFocus(i.Listener), this.State = "NavigateNext")
     }
     MarkRefreshScrollDataDirty() {
         this.pbo = !0
@@ -226,7 +265,15 @@ class UiNavigationViewHandle {
     }
     UpdateFocus(i) {
         var t;
-        this.HasGamepadControlMouse() || (t = this.ubo === i, this.ubo && !t && this.ubo.ResetNavigationState(), this.ubo && this.ubo.PanelConfig && (this.vev || this.ubo.PanelConfig.Independent || this.dYp.set(this.ubo.PanelConfig, this.ubo)), (this.ubo = i) && (this.lbo = i.PanelConfig), this.cbo && (ModelManager_1.ModelManager.UiNavigationModel?.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "设置当前的导航对象", ["DisplayName", i?.RootUIComp.displayName], ["ViewName", this.ViewName], ["Path", i ? UiNavigationUtil_1.UiNavigationUtil.GetFullPathOfActor(i.GetOwner()) : ""]), UiNavigationLogic_1.UiNavigationLogic.UpdateNavigationListener(i), i) && (this.State = "HasNavigation", i.ActiveNavigationState(t)), this.MarkRefreshHotKeyDirty())
+        this.HasGamepadControlMouse() || (t = this.ubo === i, this.ubo && !t && this.ubo.ResetNavigationState(),
+            this.ubo && this.ubo.PanelConfig && (this.vev || this.ubo.PanelConfig.Independent || this.dYp.set(
+                this.ubo.PanelConfig, this.ubo)), (this.ubo = i) && (this.lbo = i.PanelConfig), this.cbo && (
+                ModelManager_1.ModelManager.UiNavigationModel?.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log
+                .Info("UiNavigation", 10, "设置当前的导航对象", ["DisplayName", i?.RootUIComp.displayName], ["ViewName",
+                    this.ViewName
+                ], ["Path", i ? UiNavigationUtil_1.UiNavigationUtil.GetFullPathOfActor(i.GetOwner()) : ""]),
+                UiNavigationLogic_1.UiNavigationLogic.UpdateNavigationListener(i), i) && (this.State =
+                "HasNavigation", i.ActiveNavigationState(t)), this.MarkRefreshHotKeyDirty())
     }
     ResetNavigationListener() {
         this.Sbo(), this.MarkResetCurrentPanelDirty(), this.ClearDynamicScrollViewNavigationContext()
@@ -238,7 +285,10 @@ class UiNavigationViewHandle {
         return UiNavigationViewManager_1.UiNavigationViewManager.CanFocusViewHandle(this)
     }
     UpdateHotKeyVisibleMode(i) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "界面句柄刷新快捷键表现", ["是否激活", this.cbo], ["名字", this.ViewName]), this.cbo ? i.SetHotKeyVisibleMode(4, !0) : i.SetHotKeyVisibleMode(4, !1), this.MarkRefreshHotKeyDirty()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "界面句柄刷新快捷键表现", ["是否激活", this.cbo], ["名字", this
+                .ViewName
+            ]), this.cbo ? i.SetHotKeyVisibleMode(4, !0) : i.SetHotKeyVisibleMode(4, !1), this
+            .MarkRefreshHotKeyDirty()
     }
     UpdateAllHotKeyVisibleMode() {
         for (const i of this.hbo.values()) this.UpdateHotKeyVisibleMode(i)
@@ -271,13 +321,16 @@ class UiNavigationViewHandle {
         0 !== this.XCd && 0 !== i && this.XCd !== i || (this.Ebo = !1)
     }
     Ffa() {
-        void 0 !== this.Gfa && (this.Gfa.IsValid() && UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(this.Gfa), this.Gfa = void 0)
+        void 0 !== this.Gfa && (this.Gfa.IsValid() && UiNavigationNewController_1.UiNavigationNewController
+            .SwitchNavigationFocus(this.Gfa), this.Gfa = void 0)
     }
     MarkSwitchNavigationFocusDirty(i) {
         this.Gfa = i
     }
     qIa() {
-        this.HasGamepadControlMouse() && (this.bIa = new GamepadControlMouse_1.GamepadControlMouse(this.MainPanel.GamepadMouseItem, this), Log_1.Log.CheckInfo()) && Log_1.Log.Info("UiNavigation", 10, "UiNavigation:GamepadControlMouse 初始化手柄控制鼠标", ["ViewName", this.ViewName])
+        this.HasGamepadControlMouse() && (this.bIa = new GamepadControlMouse_1.GamepadControlMouse(this.MainPanel
+            .GamepadMouseItem, this), Log_1.Log.CheckInfo()) && Log_1.Log.Info("UiNavigation", 10,
+            "UiNavigation:GamepadControlMouse 初始化手柄控制鼠标", ["ViewName", this.ViewName])
     }
     GIa(i) {
         this.bIa?.Tick(i)

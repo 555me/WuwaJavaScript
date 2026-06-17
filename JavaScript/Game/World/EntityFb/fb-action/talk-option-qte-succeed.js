@@ -11,10 +11,12 @@ class TalkOptionQteSucceed {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTalkOptionQteSucceed(t, e) {
-        return (e || new TalkOptionQteSucceed).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TalkOptionQteSucceed)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTalkOptionQteSucceed(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TalkOptionQteSucceed).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TalkOptionQteSucceed)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class TalkOptionQteSucceed {
         return t.endObject()
     }
     static createTalkOptionQteSucceed(t, e) {
-        return TalkOptionQteSucceed.startTalkOptionQteSucceed(t), TalkOptionQteSucceed.addType(t, e), TalkOptionQteSucceed.endTalkOptionQteSucceed(t)
+        return TalkOptionQteSucceed.startTalkOptionQteSucceed(t), TalkOptionQteSucceed.addType(t, e),
+            TalkOptionQteSucceed.endTalkOptionQteSucceed(t)
     }
 }
 exports.TalkOptionQteSucceed = TalkOptionQteSucceed;

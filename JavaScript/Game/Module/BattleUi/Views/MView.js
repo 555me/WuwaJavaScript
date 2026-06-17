@@ -27,14 +27,17 @@ class MView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MReady, this.pbc)
     }
     OnStart() {
-        BaseConfigController_1.BaseConfigController.GetRptIsOpen() ? (this.FQl = ModelManager_1.ModelManager.LoginModel.GetWaterMarkPath(), this.VQl()) : this.OQl = !0
+        BaseConfigController_1.BaseConfigController.GetRptIsOpen() ? (this.FQl = ModelManager_1.ModelManager
+            .LoginModel.GetWaterMarkPath(), this.VQl()) : this.OQl = !0
     }
     OnTick(e) {
         this.OQl || (this.NQl > CHECK_INTERVAL ? (this.NQl = 0, this.VQl()) : this.NQl += e)
     }
     VQl() {
         var e, t;
-        UE.KuroStaticLibrary.FileExists(this.FQl) && (this.OQl = !0, e = this.GetTexture(0), t = UE.LGUIBPLibrary.CreateTexture2DFromPath(this.FQl, "Mask" + this.Xy, 0), this.Xy++, t) && (e?.SetTexture(t), e?.SetUIActive(!0))
+        UE.KuroStaticLibrary.FileExists(this.FQl) && (this.OQl = !0, e = this.GetTexture(0), t = UE
+            .LGUIBPLibrary.CreateTexture2DFromPath(this.FQl, "Mask" + this.Xy, 0), this.Xy++, t) && (e
+            ?.SetTexture(t), e?.SetUIActive(!0))
     }
 }
 exports.MView = MView;

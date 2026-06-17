@@ -17,7 +17,8 @@ const UE = require("ue"),
     CommonManager_1 = require("./CommonManager");
 class RewardPopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.KIi = void 0, this.ZGt = void 0, this.E9 = 0, this.InitCommonPopItem = (e, t, i) => {
+        super(...arguments), this.KIi = void 0, this.ZGt = void 0, this.E9 = 0, this.InitCommonPopItem = (e, t,
+            i) => {
             t = new RewardPopItem(t);
             return t.Update(e), {
                 Key: i,
@@ -56,8 +57,16 @@ class RewardPopView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam,
-            e = (this.E9 = e.RewardPopType, this.KIi = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(1), this.InitCommonPopItem), this.GetItem(2).SetUIActive(0 === this.E9 || 3 === this.E9), this.GetItem(4).SetUIActive(0 === this.E9), 1 === this.E9 || CommonManager_1.CommonManager.CheckCanShowExpItem());
-        this.GetItem(7).SetUIActive(e), e && (this.ZGt = new ExpItem(this.GetItem(7))), this.GetButton(8).GetOwner().GetUIItem().SetUIActive(0 !== this.E9)
+            e = (this.E9 = e.RewardPopType, this.KIi = new GenericScrollView_1.GenericScrollView(this
+                    .GetScrollViewWithScrollbar(1), this.InitCommonPopItem), this.GetItem(2)
+                .SetUIActive(0 === this.E9 || 3 === this.E9), this.GetItem(4)
+                .SetUIActive(0 === this.E9), 1 === this.E9 || CommonManager_1.CommonManager
+                .CheckCanShowExpItem());
+        this.GetItem(7)
+            .SetUIActive(e), e && (this.ZGt = new ExpItem(this.GetItem(7))), this.GetButton(8)
+            .GetOwner()
+            .GetUIItem()
+            .SetUIActive(0 !== this.E9)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixSuccess, this.m2e)
@@ -66,7 +75,8 @@ class RewardPopView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FixSuccess, this.m2e)
     }
     OnBeforeDestroy() {
-        this.KIi && (this.KIi.ClearChildren(), this.KIi = void 0), this.ZGt && (this.ZGt.Destroy(), this.ZGt = void 0)
+        this.KIi && (this.KIi.ClearChildren(), this.KIi = void 0), this.ZGt && (this.ZGt.Destroy(), this.ZGt =
+            void 0)
     }
     OnAfterShow() {
         switch (this.RDt(), this.oNt(), this.E9) {
@@ -107,7 +117,9 @@ class RewardPopView extends UiViewBase_1.UiViewBase {
     oNt() {
         if (0 === this.E9) {
             var e = new Array;
-            for (const i of ConfigManager_1.ConfigManager.CookConfig.GetCookFixToolById(CommonManager_1.CommonManager.GetCurrentFixId()).Items) {
+            for (const i of ConfigManager_1.ConfigManager.CookConfig.GetCookFixToolById(CommonManager_1
+                        .CommonManager.GetCurrentFixId())
+                    .Items) {
                 var t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i[0]);
                 e.push({
                     ItemId: i[0],
@@ -119,7 +131,8 @@ class RewardPopView extends UiViewBase_1.UiViewBase {
     }
     rNt() {
         if (0 === this.E9) {
-            var i = ConfigManager_1.ConfigManager.CookConfig.GetCookFixToolById(CommonManager_1.CommonManager.GetCurrentFixId()),
+            var i = ConfigManager_1.ConfigManager.CookConfig.GetCookFixToolById(CommonManager_1.CommonManager
+                    .GetCurrentFixId()),
                 s = ConfigManager_1.ConfigManager.CookConfig.GetLocalText(i.Description);
             let e = 0,
                 t = "";
@@ -132,14 +145,21 @@ class RewardPopView extends UiViewBase_1.UiViewBase {
         } else LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "MaciningStudyFail")
     }
     sNt() {
-        var e = CommonManager_1.CommonManager.GetSumExpByLevel(CommonManager_1.CommonManager.GetCurrentRewardLevel()),
+        var e = CommonManager_1.CommonManager.GetSumExpByLevel(CommonManager_1.CommonManager
+                .GetCurrentRewardLevel()),
             t = CommonManager_1.CommonManager.GetCurrentRewardTotalProficiency();
-        this.ZGt.SetExpSprite(t, e), this.ZGt.SetAddText(CommonManager_1.CommonManager.GetCurrentRewardAddExp()), this.ZGt.SetLastText(t), this.ZGt.SetSumText(e)
+        this.ZGt.SetExpSprite(t, e), this.ZGt.SetAddText(CommonManager_1.CommonManager
+        .GetCurrentRewardAddExp()), this.ZGt.SetLastText(t), this.ZGt.SetSumText(e)
     }
     nNt() {
-        var e = this.GetButton(6).GetOwner().GetComponentByClass(UE.UIInteractionGroup.StaticClass()),
+        var e = this.GetButton(6)
+            .GetOwner()
+            .GetComponentByClass(UE.UIInteractionGroup.StaticClass()),
             t = CommonManager_1.CommonManager.CheckCanFix();
-        e.SetInteractable(t), this.GetButton(9).GetOwner().GetUIItem().SetUIActive(!t)
+        e.SetInteractable(t), this.GetButton(9)
+            .GetOwner()
+            .GetUIItem()
+            .SetUIActive(!t)
     }
     eNt() {
         switch (this.E9) {
@@ -182,7 +202,8 @@ class RewardPopItem extends UiPanelBase_1.UiPanelBase {
         this.SetItemQualityIcon(this.GetSprite(5), this.fGt.ItemId)
     }
     VTt() {
-        this.GetText(8).SetText(this.fGt.ItemNum.toString())
+        this.GetText(8)
+            .SetText(this.fGt.ItemNum.toString())
     }
 }
 class ExpItem extends UiPanelBase_1.UiPanelBase {
@@ -199,16 +220,20 @@ class ExpItem extends UiPanelBase_1.UiPanelBase {
     }
     SetExpSprite(e, t) {
         e = 1 < (e = MathUtils_1.MathUtils.GetFloatPointFloor(e / t, 3)) ? 1 : e;
-        this.GetSprite(0).SetFillAmount(e)
+        this.GetSprite(0)
+            .SetFillAmount(e)
     }
     SetAddText(e) {
-        this.GetText(1).SetText(e.toString())
+        this.GetText(1)
+            .SetText(e.toString())
     }
     SetLastText(e) {
-        this.GetText(2).SetText(e.toString())
+        this.GetText(2)
+            .SetText(e.toString())
     }
     SetSumText(e) {
-        this.GetText(3).SetText(e.toString())
+        this.GetText(3)
+            .SetText(e.toString())
     }
 }
 //# sourceMappingURL=RewardPopView.js.map

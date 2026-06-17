@@ -9,10 +9,13 @@ class RegressGradeSignItem extends RegressGradeUiItem_1.RegressGradeUiItem {
         super(), this.NormalContext = t, this.HyperContext = e, this._p1 = void 0
     }
     BindRedDot(t) {
-        RedDotController_1.RedDotController.BindRedDot(t, this.NormalContext.RedDotItem), RedDotController_1.RedDotController.BindRedDot(t, this.HyperContext.RedDotItem), this._p1 = t
+        RedDotController_1.RedDotController.BindRedDot(t, this.NormalContext.RedDotItem), RedDotController_1
+            .RedDotController.BindRedDot(t, this.HyperContext.RedDotItem), this._p1 = t
     }
     UnBindRedDot() {
-        this._p1 && (RedDotController_1.RedDotController.UnBindGivenUi(this._p1, this.NormalContext.RedDotItem), RedDotController_1.RedDotController.UnBindGivenUi(this._p1, this.HyperContext.RedDotItem), this._p1 = void 0)
+        this._p1 && (RedDotController_1.RedDotController.UnBindGivenUi(this._p1, this.NormalContext.RedDotItem),
+            RedDotController_1.RedDotController.UnBindGivenUi(this._p1, this.HyperContext.RedDotItem), this
+            ._p1 = void 0)
     }
     Clear() {
         this.UnBindRedDot()
@@ -27,13 +30,15 @@ class RegressGradeSignItem extends RegressGradeUiItem_1.RegressGradeUiItem {
         this.c_1(this.NormalContext, 1), this.c_1(this.HyperContext, 2)
     }
     c_1(t, e) {
-        t.Btn.RootUIComp.SetUIActive(e === this.Grade), t.CurrencyTexNode.SetUIActive(e === this.Grade), t.BubbleNode.SetUIActive(e === this.Grade)
+        t.Btn.RootUIComp.SetUIActive(e === this.Grade), t.CurrencyTexNode.SetUIActive(e === this.Grade), t
+            .BubbleNode.SetUIActive(e === this.Grade)
     }
     GetActivateContext() {
         return 1 === this.Grade ? this.NormalContext : this.HyperContext
     }
     SetClaimRewardBubbleActive(t) {
-        this.GetActivateContext().BubbleNode.SetUIActive(t)
+        this.GetActivateContext()
+            .BubbleNode.SetUIActive(t)
     }
 }
 exports.RegressGradeSignItem = RegressGradeSignItem;

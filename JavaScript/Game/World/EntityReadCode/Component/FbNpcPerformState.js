@@ -13,7 +13,8 @@ class FbNpcPerformState {
         if (t) return new FbNpcPerformState(t)
     }
     get InitState() {
-        return this.wAh || (this.wAh = !0, this.PAh = FbInitNpcPerformState_1.FbInitNpcPerformState.Create(this.FbDataInternal.initState())), this.PAh
+        return this.wAh || (this.wAh = !0, this.PAh = FbInitNpcPerformState_1.FbInitNpcPerformState.Create(this
+            .FbDataInternal.initState())), this.PAh
     }
     get Configs() {
         if (!this.Gvh) {

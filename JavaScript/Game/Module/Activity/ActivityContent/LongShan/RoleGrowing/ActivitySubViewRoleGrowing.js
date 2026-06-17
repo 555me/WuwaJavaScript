@@ -22,8 +22,10 @@ class ActivitySubViewRoleGrowing extends ActivitySubViewBase_1.ActivitySubViewBa
         ]
     }
     async OnBeforeStartAsync() {
-        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), this.CommonInfoPanel.SetClickFunc(this.UOe);
-        var e = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())];
+        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel
+            .SetData(this.ActivityBaseData), this.CommonInfoPanel.SetClickFunc(this.UOe);
+        var e = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())];
         await Promise.all(e)
     }
     OnAddEventListener() {
@@ -37,7 +39,8 @@ class ActivitySubViewRoleGrowing extends ActivitySubViewBase_1.ActivitySubViewBa
         this.CommonInfoPanel?.SetBtnText("LongShanStage_Join01"), this.BNe()
     }
     OnRefreshView() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab, this.ActivityBaseData.Id), this.CommonInfoPanel?.OnRefreshView(), this.AOe()
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab, this.ActivityBaseData.Id),
+            this.CommonInfoPanel?.OnRefreshView(), this.AOe()
     }
     BNe() {
         var e = this.ActivityBaseData.CheckAnyStageRed();

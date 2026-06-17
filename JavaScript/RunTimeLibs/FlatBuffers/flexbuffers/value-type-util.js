@@ -2,7 +2,10 @@
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.packedType = exports.fixedTypedVectorElementSize = exports.fixedTypedVectorElementType = exports.typedVectorElementType = exports.toTypedVector = exports.isAVector = exports.isFixedTypedVector = exports.isTypedVector = exports.isTypedVectorElement = exports.isIndirectNumber = exports.isNumber = exports.isInline = void 0;
+exports.packedType = exports.fixedTypedVectorElementSize = exports.fixedTypedVectorElementType = exports
+    .typedVectorElementType = exports.toTypedVector = exports.isAVector = exports.isFixedTypedVector = exports
+    .isTypedVector = exports.isTypedVectorElement = exports.isIndirectNumber = exports.isNumber = exports.isInline =
+    void 0;
 const value_type_js_1 = require("./value-type");
 
 function isInline(value) {

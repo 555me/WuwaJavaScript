@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.ShipTowerConfig = void 0;
 const SlashAndTowerCfgById_1 = require("../../../Core/Define/ConfigQuery/SlashAndTowerCfgById"),
     SlashAndTowerCfgBySeason_1 = require("../../../Core/Define/ConfigQuery/SlashAndTowerCfgBySeason"),
-    SlashAndTowerRewardByBelongToSeason_1 = require("../../../Core/Define/ConfigQuery/SlashAndTowerRewardByBelongToSeason"),
+    SlashAndTowerRewardByBelongToSeason_1 = require(
+        "../../../Core/Define/ConfigQuery/SlashAndTowerRewardByBelongToSeason"),
     SlashAndTowerSeasonById_1 = require("../../../Core/Define/ConfigQuery/SlashAndTowerSeasonById"),
     SlashBuffToItemAll_1 = require("../../../Core/Define/ConfigQuery/SlashBuffToItemAll"),
     SlashBuffToItemById_1 = require("../../../Core/Define/ConfigQuery/SlashBuffToItemById"),

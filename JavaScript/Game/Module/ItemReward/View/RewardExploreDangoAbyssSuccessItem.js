@@ -17,7 +17,9 @@ class RewardExploreDangoAbyssSuccessItem extends UiPanelBase_1.UiPanelBase {
             var e = e.Data,
                 r = e.ConfigId,
                 e = e.UniqueId;
-            void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, r) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r)
+            void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController
+                .OpenItemTipsByItemUid(e, r) : ControllerHolder_1.ControllerHolder.ItemController
+                .OpenItemTipsByItemId(r)
         }
     }
     OnRegisterComponent() {
@@ -42,10 +44,12 @@ class RewardExploreDangoAbyssSuccessItem extends UiPanelBase_1.UiPanelBase {
     }
     jqe(e) {
         e.sort((e, r) => {
-            var t = e.GetDropItemType(),
-                s = r.GetDropItemType();
-            return t !== s ? s - t : (s = e.GetTypeSortIndex()) !== (t = r.GetTypeSortIndex()) ? t - s : (t = e.GetQualityId()) !== (s = r.GetQualityId()) ? s - t : e.ConfigId - r.ConfigId
-        }), this.kGe.RefreshByData(e), this.GetItem(5).SetUIActive(0 < e.length)
+                var t = e.GetDropItemType(),
+                    s = r.GetDropItemType();
+                return t !== s ? s - t : (s = e.GetTypeSortIndex()) !== (t = r.GetTypeSortIndex()) ? t - s :
+                    (t = e.GetQualityId()) !== (s = r.GetQualityId()) ? s - t : e.ConfigId - r.ConfigId
+            }), this.kGe.RefreshByData(e), this.GetItem(5)
+            .SetUIActive(0 < e.length)
     }
     Pfi() {
         var e = new RewardSmallItemGrid_1.RewardSmallItemGrid;

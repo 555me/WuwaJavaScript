@@ -11,10 +11,12 @@ class ICenterTextShowAll {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsICenterTextShowAll(t, e) {
-        return (e || new ICenterTextShowAll).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ICenterTextShowAll)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsICenterTextShowAll(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ICenterTextShowAll).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ICenterTextShowAll)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ICenterTextShowAll {
         return t.endObject()
     }
     static createICenterTextShowAll(t, e) {
-        return ICenterTextShowAll.startICenterTextShowAll(t), ICenterTextShowAll.addType(t, e), ICenterTextShowAll.endICenterTextShowAll(t)
+        return ICenterTextShowAll.startICenterTextShowAll(t), ICenterTextShowAll.addType(t, e), ICenterTextShowAll
+            .endICenterTextShowAll(t)
     }
 }
 exports.ICenterTextShowAll = ICenterTextShowAll;

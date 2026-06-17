@@ -12,10 +12,12 @@ class NpcUiInteractOnHandInItem {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsNpcUiInteractOnHandInItem(t, n) {
-        return (n || new NpcUiInteractOnHandInItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new NpcUiInteractOnHandInItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcUiInteractOnHandInItem(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new NpcUiInteractOnHandInItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new NpcUiInteractOnHandInItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var n = this.bb.__offset(this.bb_pos, 4);
@@ -35,11 +37,13 @@ class NpcUiInteractOnHandInItem {
     }
     enterFlow(t) {
         var n = this.bb.__offset(this.bb_pos, 12);
-        return n ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + n), this.bb) : void 0
+        return n ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + n), this.bb) : void 0
     }
     handInFailedFlow(t) {
         var n = this.bb.__offset(this.bb_pos, 14);
-        return n ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + n), this.bb) : void 0
+        return n ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + n), this.bb) : void 0
     }
     static startNpcUiInteractOnHandInItem(t) {
         t.startObject(6)

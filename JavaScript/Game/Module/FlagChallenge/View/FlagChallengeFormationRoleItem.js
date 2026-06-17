@@ -20,11 +20,13 @@ class FlagChallengeFormationRoleItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     Refresh(t, s, e) {
-        var i, t = (this.Pe = t).RoleData;
+        var i, t = (this.Pe = t)
+            .RoleData;
         const r = this.GetTexture(2);
-        r.SetUIActive(!1), t && (i = t.GetRoleConfig(), this.SetRoleIcon(i.RoleHeadIconCircle, r, t.GetRoleId(), void 0, () => {
-            r.SetUIActive(!0)
-        }))
+        r.SetUIActive(!1), t && (i = t.GetRoleConfig(), this.SetRoleIcon(i.RoleHeadIconCircle, r, t.GetRoleId(),
+            void 0, () => {
+                r.SetUIActive(!0)
+            }))
     }
     SetClickCallback(t) {
         this.NTt = t

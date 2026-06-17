@@ -10,10 +10,12 @@ class MarkItemViewPoolFactory {
         return e || (e = new MarkPanelPool, this.c8_.set(t, e)), e
     }
     static Get(t) {
-        return this.J2t(t).Get()
+        return this.J2t(t)
+            .Get()
     }
     static Recycle(t, e) {
-        this.J2t(t).Recycle(e)
+        this.J2t(t)
+            .Recycle(e)
     }
     static Tick() {
         for (const t of this.c8_.values()) t.Tick()
@@ -22,13 +24,15 @@ class MarkItemViewPoolFactory {
         for (const t of this.c8_.values()) t.Dispose();
         this.c8_.clear()
     }
-}(exports.MarkItemViewPoolFactory = MarkItemViewPoolFactory).c8_ = new Map;
+}(exports.MarkItemViewPoolFactory = MarkItemViewPoolFactory)
+.c8_ = new Map;
 class MarkItemViewPoolBase {
     constructor() {
         this.Handles = []
     }
     Get() {
-        if (0 < this.Handles.length) return this.Handles.shift().Obj
+        if (0 < this.Handles.length) return this.Handles.shift()
+            .Obj
     }
     Recycle(t) {
         t = {
@@ -50,7 +54,8 @@ class MarkPanelPool extends MarkItemViewPoolBase {
     OnTick() {
         for (let t = this.Handles.length - 1; 0 <= t; --t) {
             var e = this.Handles[t];
-            Time_1.Time.ServerTimeStamp - e.RecycleTimeStamp > MAX_PANEL_HANDLE_CACHE_TIME && (e.Obj.RecycleToPool(), this.Handles.splice(t, 1))
+            Time_1.Time.ServerTimeStamp - e.RecycleTimeStamp > MAX_PANEL_HANDLE_CACHE_TIME && (e.Obj
+            .RecycleToPool(), this.Handles.splice(t, 1))
         }
     }
     OnDispose() {

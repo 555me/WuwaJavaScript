@@ -17,7 +17,9 @@ class BigStuffedRingLightItem extends BigStuffedRingSubItem_1.BigStuffedRingSubI
         var t = e.StartCellIndex,
             e = e.EndCellIndex,
             i = Math.max(t - 1, 0) * BigStuffedDefine_1.SINGLECELL_ANGLE,
-            i = (this.TextureRing.SetUIRelativeRotation(Rotator_1.Rotator.Create(0, -i, 0).ToUeRotator()), (0, BigStuffedDefine_1.calculateCellSize)(t, e) / BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT);
+            i = (this.TextureRing.SetUIRelativeRotation(Rotator_1.Rotator.Create(0, -i, 0)
+                    .ToUeRotator()), (0, BigStuffedDefine_1.calculateCellSize)(t, e) / BigStuffedDefine_1
+                .BIGSTUFFEDDOLL_RINGCELLCOUNT);
         this.TextureRing.SetCustomMaterialScalarParameter(this.awl, i), this.TextureRing.SetUIActive(!0)
     }
 }

@@ -12,14 +12,17 @@ class FaceToPos {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsFaceToPos(t, s) {
-        return (s || new FaceToPos).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new FaceToPos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFaceToPos(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new FaceToPos).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new FaceToPos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     pos(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
-        return s ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startFaceToPos(t) {
         t.startObject(1)

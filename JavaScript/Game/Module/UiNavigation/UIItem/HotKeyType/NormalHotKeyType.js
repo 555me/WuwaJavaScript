@@ -16,7 +16,8 @@ class NormalHotKeyType extends HotKeyTypeBase_1.HotKeyTypeBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        this.HotKeyComponent = await HotKeyItemFactory_1.HotKeyItemFactory.CreateHotKeyComponent(this.GetItem(0).GetOwner(), e[0], this)
+        this.HotKeyComponent = await HotKeyItemFactory_1.HotKeyItemFactory.CreateHotKeyComponent(this.GetItem(0)
+            .GetOwner(), e[0], this)
     }
     OnClear() {
         this.HotKeyComponent.Clear()

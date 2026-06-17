@@ -10,7 +10,8 @@ class ItemInspectPointManager {
     CreatePoint(t) {
         var e = new ItemInspectPoint_1.ItemInspectPoint,
             n = (e.EffectConfigs = t.InteractEffects, t.Tag),
-            n = (e.TagId = n, e.CancelTrace = t.CancelRaycast ?? !1, e.ProtectTime = t.ProtectTime ?? 0, this.fQu.set(n, e), t.IsValidPoint);
+            n = (e.TagId = n, e.CancelTrace = t.CancelRaycast ?? !1, e.ProtectTime = t.ProtectTime ?? 0, this.fQu
+                .set(n, e), t.IsValidPoint);
         return (e.IsValid = n) && this.gQu++, e
     }
     OnCheckPoint() {}

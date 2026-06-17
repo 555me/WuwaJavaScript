@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionCheckDangoCultivationProgressConfig = exports.unionToUnionCheckDangoCultivationProgressConfig = exports.UnionCheckDangoCultivationProgressConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionCheckDangoCultivationProgressConfig = exports
+    .unionToUnionCheckDangoCultivationProgressConfig = exports.UnionCheckDangoCultivationProgressConfig = void 0;
 const count_dango_over_target_level_js_1 = require("../fb-condition/count-dango-over-target-level.js");
 var UnionCheckDangoCultivationProgressConfig;
 
@@ -25,7 +26,10 @@ function unionListToUnionCheckDangoCultivationProgressConfig(o, n, e) {
         default:
             return
     }
-}! function(o) {
+}! function (o) {
     o[o.NONE = 0] = "NONE", o[o.CountDangoOverTargetLevel = 1] = "CountDangoOverTargetLevel"
-}(UnionCheckDangoCultivationProgressConfig = exports.UnionCheckDangoCultivationProgressConfig || (exports.UnionCheckDangoCultivationProgressConfig = {})), exports.unionToUnionCheckDangoCultivationProgressConfig = unionToUnionCheckDangoCultivationProgressConfig, exports.unionListToUnionCheckDangoCultivationProgressConfig = unionListToUnionCheckDangoCultivationProgressConfig;
+}(UnionCheckDangoCultivationProgressConfig = exports.UnionCheckDangoCultivationProgressConfig || (exports
+    .UnionCheckDangoCultivationProgressConfig = {})), exports.unionToUnionCheckDangoCultivationProgressConfig =
+    unionToUnionCheckDangoCultivationProgressConfig, exports.unionListToUnionCheckDangoCultivationProgressConfig =
+    unionListToUnionCheckDangoCultivationProgressConfig;
 //# sourceMappingURL=union-check-dango-cultivation-progress-config.js.map

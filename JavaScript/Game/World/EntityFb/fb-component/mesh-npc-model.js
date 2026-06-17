@@ -11,10 +11,12 @@ class MeshNpcModel {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsMeshNpcModel(e, t) {
-        return (t || new MeshNpcModel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new MeshNpcModel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsMeshNpcModel(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MeshNpcModel).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MeshNpcModel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class MeshNpcModel {
         return e.endObject()
     }
     static createMeshNpcModel(e, t, s) {
-        return MeshNpcModel.startMeshNpcModel(e), MeshNpcModel.addType(e, t), MeshNpcModel.addMesh(e, s), MeshNpcModel.endMeshNpcModel(e)
+        return MeshNpcModel.startMeshNpcModel(e), MeshNpcModel.addType(e, t), MeshNpcModel.addMesh(e, s),
+            MeshNpcModel.endMeshNpcModel(e)
     }
 }
 exports.MeshNpcModel = MeshNpcModel;

@@ -15,7 +15,11 @@ class MainLineItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Data = void 0, this.Xy = 0, this.OnSkipToTask = () => {
             var i, t = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Data.TaskId);
-            0 === t ? (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Data.UnlockTip), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(i)) : 3 !== t && (ModelManager_1.ModelManager.MoonChasingModel.ReadQuestIdUnlockFlag(this.Data.TaskId) && this.RefreshRedDot(), ControllerHolder_1.ControllerHolder.QuestNewController.TryTrackAndOpenWorldMap(this.Data.TaskId))
+            0 === t ? (i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Data.UnlockTip),
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(i)) : 3 !== t && (
+                ModelManager_1.ModelManager.MoonChasingModel.ReadQuestIdUnlockFlag(this.Data.TaskId) &&
+                this.RefreshRedDot(), ControllerHolder_1.ControllerHolder.QuestNewController
+                .TryTrackAndOpenWorldMap(this.Data.TaskId))
         }
     }
     OnRegisterComponent() {
@@ -40,31 +44,41 @@ class MainLineItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshRedDot() {
         var i = ModelManager_1.ModelManager.MoonChasingModel.CheckQuestIdRedDotState(this.Data.TaskId);
-        this.GetItem(4).SetUIActive(i)
+        this.GetItem(4)
+            .SetUIActive(i)
     }
     SetData(i, t) {
         this.Data = i, this.Xy = t
     }
     RefreshName() {
         var i = ConfigManager_1.ConfigManager.TaskConfig.GetMainLineTaskById(this.Data.Id);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.TaskName), this.GetText(7)?.SetText((this.Xy + 1).toString())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.TaskName), this.GetText(7)
+            ?.SetText((this.Xy + 1)
+                .toString())
     }
     RefreshState() {
         var i = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Data.TaskId);
-        this.GetItem(2).SetUIActive(0 === i), this.GetItem(1).SetUIActive(3 === i), 0 === i ? this.GetTexture(5).SetColor(UE.Color.FromHex("#8C836DFF")) : this.GetTexture(5).SetColor(UE.Color.FromHex("#FFFFFFFF"));
+        this.GetItem(2)
+            .SetUIActive(0 === i), this.GetItem(1)
+            .SetUIActive(3 === i), 0 === i ? this.GetTexture(5)
+            .SetColor(UE.Color.FromHex("#8C836DFF")) : this.GetTexture(5)
+            .SetColor(UE.Color.FromHex("#FFFFFFFF"));
         for (const e of [8, 9, 10]) {
             var t = this.GetTexture(e);
             t.SetChangeColor(0 === i, t.changeColor)
         }
     }
     RefreshImage() {
-        StringUtils_1.StringUtils.IsEmpty(this.Data.Icon) || this.SetTextureByPath(this.Data.Icon, this.GetTexture(5))
+        StringUtils_1.StringUtils.IsEmpty(this.Data.Icon) || this.SetTextureByPath(this.Data.Icon, this
+            .GetTexture(5))
     }
     IsPrevTaskActive() {
-        return 0 === this.Data.PrevTaskId || 0 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Data.PrevTaskId)
+        return 0 === this.Data.PrevTaskId || 0 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this
+            .Data.PrevTaskId)
     }
     Refresh() {
-        this.RefreshName(), this.IsPrevTaskActive() ? (this.RefreshState(), this.RefreshImage(), this.RefreshRedDot()) : this.SetActive(!1)
+        this.RefreshName(), this.IsPrevTaskActive() ? (this.RefreshState(), this.RefreshImage(), this
+            .RefreshRedDot()) : this.SetActive(!1)
     }
 }
 class MainLineBranchItem extends MainLineItem {
@@ -90,10 +104,15 @@ class MainLineBranchItem extends MainLineItem {
     }
     RefreshState() {
         var i = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Data.TaskId);
-        this.GetItem(2).SetUIActive(0 === i), this.GetItem(1).SetUIActive(3 === i), 0 === i ? this.GetTexture(5).SetColor(UE.Color.FromHex("#8C836DFF")) : this.GetTexture(5).SetColor(UE.Color.FromHex("#FFFFFFFF"))
+        this.GetItem(2)
+            .SetUIActive(0 === i), this.GetItem(1)
+            .SetUIActive(3 === i), 0 === i ? this.GetTexture(5)
+            .SetColor(UE.Color.FromHex("#8C836DFF")) : this.GetTexture(5)
+            .SetColor(UE.Color.FromHex("#FFFFFFFF"))
     }
     Refresh() {
-        this.RefreshName(), this.IsPrevTaskActive() ? (this.RefreshState(), this.RefreshImage(), this.RefreshRedDot()) : this.SetActive(!1)
+        this.RefreshName(), this.IsPrevTaskActive() ? (this.RefreshState(), this.RefreshImage(), this
+        .RefreshRedDot()) : this.SetActive(!1)
     }
 }
 const QUEST_ON_MAINLINE_LAST_INDEX = 5;
@@ -120,7 +139,12 @@ class TaskMainLineModule extends UiPanelBase_1.UiPanelBase {
     async OnBeforeShowAsyncImplement() {
         var t, e = [],
             s = ConfigManager_1.ConfigManager.TaskConfig.GetAllMainLineTask();
-        for (let i = 0; i < s.length; i++) this.wno[i] || (0 === s[i].TaskType ? this.wno[i] = new MainLineItem : this.wno[i] = new MainLineBranchItem, this.wno[i].SetData(s[i], i), e.push(this.wno[i].CreateThenShowByActorAsync(this.GetItem(i + 1).GetOwner()))), i === QUEST_ON_MAINLINE_LAST_INDEX && (t = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(s[i].TaskId), this.GetItem(9).SetUIActive(3 === t));
+        for (let i = 0; i < s.length; i++) this.wno[i] || (0 === s[i].TaskType ? this.wno[i] =
+            new MainLineItem : this.wno[i] = new MainLineBranchItem, this.wno[i].SetData(s[i], i), e.push(
+                this.wno[i].CreateThenShowByActorAsync(this.GetItem(i + 1)
+                    .GetOwner()))), i === QUEST_ON_MAINLINE_LAST_INDEX && (t = ModelManager_1.ModelManager
+            .QuestNewModel.GetQuestState(s[i].TaskId), this.GetItem(9)
+            .SetUIActive(3 === t));
         await Promise.all(e);
         let r = -1;
         if (this.B3a) {
@@ -145,7 +169,11 @@ class TaskMainLineModule extends UiPanelBase_1.UiPanelBase {
     }
     GetGuideUiItemAndUiItemForShowEx(i) {
         var t, e;
-        if (!(i.length < 2)) return "Start" === (e = i[1]) ? this.wno.length < 1 ? void 0 : [t = this.wno[0].GetRootItem(), t] : "End" !== e || i.length < 3 || (t = i[2], e = this.GetScrollViewWithScrollbar(0), this.wno.length < 1) || (i = this.wno[this.wno.length - 1], e.ScrollTo(i.GetRootItem()), void 0 === (e = this.GetGuideUiItem(t))) ? void 0 : [e, e]
+        if (!(i.length < 2)) return "Start" === (e = i[1]) ? this.wno.length < 1 ? void 0 : [t = this.wno[0]
+            .GetRootItem(), t
+        ] : "End" !== e || i.length < 3 || (t = i[2], e = this.GetScrollViewWithScrollbar(0), this.wno
+            .length < 1) || (i = this.wno[this.wno.length - 1], e.ScrollTo(i.GetRootItem()), void 0 ===
+            (e = this.GetGuideUiItem(t))) ? void 0 : [e, e]
     }
 }
 exports.TaskMainLineModule = TaskMainLineModule;

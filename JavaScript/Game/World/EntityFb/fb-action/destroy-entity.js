@@ -11,10 +11,12 @@ class DestroyEntity {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsDestroyEntity(t, s) {
-        return (s || new DestroyEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new DestroyEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDestroyEntity(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DestroyEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DestroyEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityIds(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class DestroyEntity {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     delayDestroy() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -53,7 +57,8 @@ class DestroyEntity {
         return t.endObject()
     }
     static createDestroyEntity(t, s, i) {
-        return DestroyEntity.startDestroyEntity(t), DestroyEntity.addEntityIds(t, s), DestroyEntity.addDelayDestroy(t, i), DestroyEntity.endDestroyEntity(t)
+        return DestroyEntity.startDestroyEntity(t), DestroyEntity.addEntityIds(t, s), DestroyEntity.addDelayDestroy(
+            t, i), DestroyEntity.endDestroyEntity(t)
     }
 }
 exports.DestroyEntity = DestroyEntity;

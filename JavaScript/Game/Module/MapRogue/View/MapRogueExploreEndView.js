@@ -27,9 +27,10 @@ class MapRogueExploreEndView extends UiViewBase_1.UiViewBase {
         }, this.kv1 = () => {
             ControllerHolder_1.ControllerHolder.MapRogueController.RequestInstResultEnd()
         }, this.Ov1 = () => {
-            this.OpenParam.ExitToMap ? ControllerHolder_1.ControllerHolder.MapRogueController.RequestBackToMap(e => {
-                e && this.CloseMe()
-            }) : ControllerHolder_1.ControllerHolder.MapRogueController.RequestInstLeave()
+            this.OpenParam.ExitToMap ? ControllerHolder_1.ControllerHolder.MapRogueController
+                .RequestBackToMap(e => {
+                    e && this.CloseMe()
+                }) : ControllerHolder_1.ControllerHolder.MapRogueController.RequestInstLeave()
         }
     }
     OnRegisterComponent() {
@@ -47,11 +48,16 @@ class MapRogueExploreEndView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.lqe.SetCloseCallBack(this.B6e), this.cT1 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Bqe), await Promise.all(e)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(this
+                .GetItem(0)
+                .GetOwner())), this.lqe.SetCloseCallBack(this.B6e), this.cT1 = new GenericScrollViewNew_1
+            .GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Bqe), await Promise.all(e)
     }
     OnBeforeShow() {
         var e, i, r = ModelManager_1.ModelManager.MapRogueModel.GameInfo;
-        r && (e = ConfigManager_1.ConfigManager.MapRogueConfig?.GetInsGridConfigByInstId(r.InstanceId)) && (i = this.GetText(5), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Title), this.cT1?.RefreshByData(r.GetAllExplorationData(), void 0, !0))
+        r && (e = ConfigManager_1.ConfigManager.MapRogueConfig?.GetInsGridConfigByInstId(r.InstanceId)) && (i =
+            this.GetText(5), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Title), this.cT1?.RefreshByData(r
+                .GetAllExplorationData(), void 0, !0))
     }
 }
 exports.MapRogueExploreEndView = MapRogueExploreEndView;

@@ -42,7 +42,10 @@ class CookSuccessView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.E9 = e.CookRewardPopType, this.zGt = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(3), this.JGe), this.GetButton(5).GetRootComponent().SetUIActive(!1), this.eOt = new ExpSliderItem(this.GetItem(4))
+        this.E9 = e.CookRewardPopType, this.zGt = new GenericScrollView_1.GenericScrollView(this
+                .GetScrollViewWithScrollbar(3), this.JGe), this.GetButton(5)
+            .GetRootComponent()
+            .SetUIActive(!1), this.eOt = new ExpSliderItem(this.GetItem(4))
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixSuccess, this.m2e)
@@ -62,13 +65,14 @@ class CookSuccessView extends UiViewBase_1.UiViewBase {
     }
     bqe() {
         const i = [];
-        ModelManager_1.ModelManager.CookModel.GetCookItemList().forEach(e => {
-            e = [{
-                IncId: 0,
-                ItemId: e.ItemId
-            }, e.ItemNum];
-            i.push(e)
-        }), this.zGt.RefreshByData(i)
+        ModelManager_1.ModelManager.CookModel.GetCookItemList()
+            .forEach(e => {
+                e = [{
+                    IncId: 0,
+                    ItemId: e.ItemId
+                }, e.ItemNum];
+                i.push(e)
+            }), this.zGt.RefreshByData(i)
     }
     tOt() {
         switch (this.E9) {
@@ -97,9 +101,15 @@ class ExpSliderItem extends UiPanelBase_1.UiPanelBase {
     }
     Update() {
         var e = ModelManager_1.ModelManager.CookModel.GetCookerInfo(),
-            i = ModelManager_1.ModelManager.CookModel.GetSumExpByLevel(ModelManager_1.ModelManager.CookModel.GetCookerInfo().CookingLevel),
+            i = ModelManager_1.ModelManager.CookModel.GetSumExpByLevel(ModelManager_1.ModelManager.CookModel
+                .GetCookerInfo()
+                .CookingLevel),
             t = 1 < (t = MathUtils_1.MathUtils.GetFloatPointFloor(e.TotalProficiencys / i, 3)) ? 1 : t;
-        this.GetSprite(0).SetFillAmount(t), this.GetText(1).SetText(e.AddExp.toString()), this.GetText(2).SetText(e.AddExp.toString()), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "CookProgressText", e.TotalProficiencys, i)
+        this.GetSprite(0)
+            .SetFillAmount(t), this.GetText(1)
+            .SetText(e.AddExp.toString()), this.GetText(2)
+            .SetText(e.AddExp.toString()), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "CookProgressText",
+                e.TotalProficiencys, i)
     }
 }
 //# sourceMappingURL=CookSuccessView.js.map

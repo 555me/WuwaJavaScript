@@ -24,18 +24,25 @@ const UE = require("ue"),
     FlySkinDefine_1 = require("./Tab/Fly/FlySkinDefine");
 class FlySkinShowView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Idm = void 0, this.y31 = 1, this.Vkc = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.x01 = void 0, this.lqe = void 0, this.U01 = !1, this.$Ge = () => {
-            this.CloseMe()
-        }, this.Lyl = () => {
-            const i = this.GetItem(28).bIsUIActive;
-            i ? this.PlaySequence("UiOut", () => {
-                this.IsDestroyOrDestroying || this.GetItem(28).SetUIActive(!i)
-            }, !0) : (this.GetItem(28).SetUIActive(!i), this.PlaySequence("UiIn", () => {}, !0)), this.GetItem(46)?.SetUIActive(i), this.CameraInputComponent.CanCameraInput = i, this.x11()
-        }, this.mmo = i => {
-            i.HandleName === this.x01 && (this.x01 = void 0, this.U01 || (this.U01 = !0, this.TryLoadModel()))
-        }, this.dtt = () => {
-            HelpController_1.HelpController.OpenHelpById(SkinDefine_1.FLY_SKIN_HELP_ID)
-        }
+        super(...arguments), this.Idm = void 0, this.y31 = 1, this.Vkc = void 0, this.CameraInputComponent =
+            new UiCameraInputComponent_1.UiCameraInputComponent, this.x01 = void 0, this.lqe = void 0, this
+            .U01 = !1, this.$Ge = () => {
+                this.CloseMe()
+            }, this.Lyl = () => {
+                const i = this.GetItem(28)
+                    .bIsUIActive;
+                i ? this.PlaySequence("UiOut", () => {
+                        this.IsDestroyOrDestroying || this.GetItem(28)
+                            .SetUIActive(!i)
+                    }, !0) : (this.GetItem(28)
+                        .SetUIActive(!i), this.PlaySequence("UiIn", () => {}, !0)), this.GetItem(46)
+                    ?.SetUIActive(i), this.CameraInputComponent.CanCameraInput = i, this.x11()
+            }, this.mmo = i => {
+                i.HandleName === this.x01 && (this.x01 = void 0, this.U01 || (this.U01 = !0, this
+                .TryLoadModel()))
+            }, this.dtt = () => {
+                HelpController_1.HelpController.OpenHelpById(SkinDefine_1.FLY_SKIN_HELP_ID)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -92,7 +99,22 @@ class FlySkinShowView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         var i = this.OpenParam;
-        this.Idm = ModelManager_1.ModelManager.FlySkinModel.GetFlySkinData(i), this.y31 = this.Idm.GetFlySkinConfig().SkinType, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.$Ge), this.lqe.SetTitleLocalText("FlySkinShopTitle_Text"), this.lqe.SetTitleIconByResourceId("FlySkinShopTitle_Icon"), this.lqe.SetHelpBtnActive(!1), this.lqe.SetHelpCallBack(this.dtt), this.GetItem(7).SetUIActive(!1), this.GetItem(25).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetButton(2).RootUIComp.SetUIActive(!1), this.GetItem(45)?.SetUIActive(!1), this.GetItem(46)?.SetUIActive(!1), this.GetButton(3)?.RootUIComp.SetUIActive(!1), this.GetButton(4)?.RootUIComp.SetUIActive(!1), this.GetItem(51)?.SetUIActive(!1), this.GetItem(9).SetUIActive(!1)
+        this.Idm = ModelManager_1.ModelManager.FlySkinModel.GetFlySkinData(i), this.y31 = this.Idm
+            .GetFlySkinConfig()
+            .SkinType, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe
+            .SetCloseCallBack(this.$Ge), this.lqe.SetTitleLocalText("FlySkinShopTitle_Text"), this.lqe
+            .SetTitleIconByResourceId("FlySkinShopTitle_Icon"), this.lqe.SetHelpBtnActive(!1), this.lqe
+            .SetHelpCallBack(this.dtt), this.GetItem(7)
+            .SetUIActive(!1), this.GetItem(25)
+            .SetUIActive(!1), this.GetItem(13)
+            .SetUIActive(!1), this.GetButton(2)
+            .RootUIComp.SetUIActive(!1), this.GetItem(45)
+            ?.SetUIActive(!1), this.GetItem(46)
+            ?.SetUIActive(!1), this.GetButton(3)
+            ?.RootUIComp.SetUIActive(!1), this.GetButton(4)
+            ?.RootUIComp.SetUIActive(!1), this.GetItem(51)
+            ?.SetUIActive(!1), this.GetItem(9)
+            .SetUIActive(!1)
     }
     OnHandleLoadScene() {
         this.Kkc(), this.InitCameraInputData()
@@ -100,26 +122,39 @@ class FlySkinShowView extends UiTickViewBase_1.UiTickViewBase {
     Kkc() {
         UiSceneManager_1.UiSceneManager.InitGliderSkeletalHandle();
         var i = UiSceneManager_1.UiSceneManager.GetGliderSkeletalHandle();
-        i.Model.CheckGetComponent(1).SetTransformByTag(FlySkinDefine_1.DEFAULT_FLY_SKIN_CASE), this.Vkc = i
+        i.Model.CheckGetComponent(1)
+            .SetTransformByTag(FlySkinDefine_1.DEFAULT_FLY_SKIN_CASE), this.Vkc = i
     }
     InitCameraInputData() {
         var i, e = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig("翱翔滑翔皮肤旋转查看");
-        this.Vkc?.Model && (i = FlySkinDefine_1.flySkinTypeToCase[this.y31], i = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(i), 1).D_K2_GetActorLocation(), e = {
-            DragComponent: this.GetDraggable(29),
-            CameraSettingConfig: e,
-            SourceLocation: i
-        }, this.CameraInputComponent.InitData(e), this.CameraInputComponent.CanCameraInput = !1)
+        this.Vkc?.Model && (i = FlySkinDefine_1.flySkinTypeToCase[this.y31], i = UE.KuroCollectActorComponent
+            .GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(i), 1)
+            .D_K2_GetActorLocation(), e = {
+                DragComponent: this.GetDraggable(29),
+                CameraSettingConfig: e,
+                SourceLocation: i
+            }, this.CameraInputComponent.InitData(e), this.CameraInputComponent.CanCameraInput = !1)
     }
     OnBeforeShow() {
-        this.x11(), this.TryLoadModel(), this.Og(), this.CameraInputComponent.Start(), this.CameraInputComponent.TryActivate()
+        this.x11(), this.TryLoadModel(), this.Og(), this.CameraInputComponent.Start(), this.CameraInputComponent
+            .TryActivate()
     }
     Og() {
         var i;
-        this.Idm && (i = 1 === this.Idm.GetSkinGrade(), this.GetItem(33).SetUIActive(i), this.GetItem(32).SetUIActive(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), this.Idm.GetTitleName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), this.Idm.GetSubTitle()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), this.Idm.GetDesc()), this.SetTextureByPath(this.Idm.GetPreviewTextureInBuyView(), this.GetTexture(23)), this.SetTextureByPath(this.Idm.GetBuyPreviewQualityBgPath(), this.GetTexture(22)), this.GetItem(18).SetUIActive(!1), this.GetItem(20).SetUIActive(!1))
+        this.Idm && (i = 1 === this.Idm.GetSkinGrade(), this.GetItem(33)
+            .SetUIActive(i), this.GetItem(32)
+            .SetUIActive(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), this.Idm.GetTitleName()),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), this.Idm.GetSubTitle()), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(12), this.Idm.GetDesc()), this.SetTextureByPath(this.Idm
+                .GetPreviewTextureInBuyView(), this.GetTexture(23)), this.SetTextureByPath(this.Idm
+                .GetBuyPreviewQualityBgPath(), this.GetTexture(22)), this.GetItem(18)
+            .SetUIActive(!1), this.GetItem(20)
+            .SetUIActive(!1))
     }
     x11() {
         var i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinModelCameraId(this.y31);
-        this.x01 = i, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "10010")
+        this.x01 = i, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !
+            0, "10010")
     }
     TryLoadModel() {
         var i = this.Vkc?.Model;
@@ -140,7 +175,12 @@ class FlySkinShowView extends UiTickViewBase_1.UiTickViewBase {
                 U.SetTransformByTag(e);
                 h.LoadModelByModelId(r.ModelId, !0, () => {
                     var i, e, t = this.Vkc?.Model;
-                    t && (UiModelUtil_1.UiModelUtil.SetVisible(t, !0), (i = h?.GetLoadedResource(a)) || Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 71, "[FlySkin] 商城飞行皮肤待机动画预加载失败"), t.CheckGetComponent(10).PlayAnimation(i, !0), i = t.CheckGetComponent(5), (e = h.GetLoadedResource(o)) && i?.AddRenderingMaterialByData(e), UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(t, "GliderEffect"))
+                    t && (UiModelUtil_1.UiModelUtil.SetVisible(t, !0), (i = h?.GetLoadedResource(a)) ||
+                        Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 71,
+                            "[FlySkin] 商城飞行皮肤待机动画预加载失败"), t.CheckGetComponent(10)
+                        .PlayAnimation(i, !0), i = t.CheckGetComponent(5), (e = h.GetLoadedResource(
+                            o)) && i?.AddRenderingMaterialByData(e), UiModelUtil_1.UiModelUtil
+                        .PlayEffectOnRoot(t, "GliderEffect"))
                 }, s)
             } else {
                 UiModelUtil_1.UiModelUtil.SetVisible(i, !1);
@@ -153,7 +193,9 @@ class FlySkinShowView extends UiTickViewBase_1.UiTickViewBase {
         this.CameraInputComponent?.End()
     }
     OnBeforeDestroy() {
-        UiCameraManager_1.UiCameraManager.Get().DestroyUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent), this.Xkc()
+        UiCameraManager_1.UiCameraManager.Get()
+            .DestroyUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent), this
+            .Xkc()
     }
     Xkc() {
         UiSceneManager_1.UiSceneManager.DestroyGliderSkeletalHandle(), this.Vkc = void 0

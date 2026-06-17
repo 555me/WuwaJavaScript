@@ -10,7 +10,10 @@ const UE = require("ue"),
 class RoleBackgroundMusicSwitchItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.RoleData = void 0, this.fKc = e => {
-            void 0 === this.RoleData || this.RoleData.IsTrialRole() || (1 === e ? ControllerHolder_1.ControllerHolder.RoleController.RoleOperateSelfBgmRequest(this.RoleData.GetDataId(), !1) : 0 === e && ControllerHolder_1.ControllerHolder.RoleController.RoleOperateSelfBgmRequest(this.RoleData.GetDataId(), !0))
+            void 0 === this.RoleData || this.RoleData.IsTrialRole() || (1 === e ? ControllerHolder_1
+                .ControllerHolder.RoleController.RoleOperateSelfBgmRequest(this.RoleData.GetDataId(), !
+                    1) : 0 === e && ControllerHolder_1.ControllerHolder.RoleController
+                .RoleOperateSelfBgmRequest(this.RoleData.GetDataId(), !0))
         }, this.gKc = e => {
             void 0 !== this.RoleData && this.RoleData.GetDataId() === e && this.Refresh()
         }
@@ -24,7 +27,9 @@ class RoleBackgroundMusicSwitchItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e = this.GetExtendToggle(0);
-        e.SetSelfInteractive(!1), e.SetCanClickWhenDisable(!0), e.OnPointUpCallBack.Bind(this.fKc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleBackgroundMusicEnabledChanged, this.gKc)
+        e.SetSelfInteractive(!1), e.SetCanClickWhenDisable(!0), e.OnPointUpCallBack.Bind(this.fKc),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleBackgroundMusicEnabledChanged, this
+                .gKc)
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleBackgroundMusicEnabledChanged, this.gKc)
@@ -34,7 +39,9 @@ class RoleBackgroundMusicSwitchItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var e, t;
-        void 0 !== this.RoleData && (this.SetRoleIcon("", this.GetTexture(2), this.RoleData.GetRoleId()), e = this.GetExtendToggle(0), t = this.RoleData.GetBackgroundMusicEnabled(), e.SetToggleState(t ? 1 : 0))
+        void 0 !== this.RoleData && (this.SetRoleIcon("", this.GetTexture(2), this.RoleData.GetRoleId()), e =
+            this.GetExtendToggle(0), t = this.RoleData.GetBackgroundMusicEnabled(), e.SetToggleState(t ? 1 :
+                0))
     }
 }
 exports.RoleBackgroundMusicSwitchItem = RoleBackgroundMusicSwitchItem;

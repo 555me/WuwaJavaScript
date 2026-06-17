@@ -61,7 +61,9 @@ class RoleVisionFetterDescScrollerItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Update(e) {
-        this.GetText(0).ShowTextNew(e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.EffectDescription, ...e.EffectDescriptionParam)
+        this.GetText(0)
+            .ShowTextNew(e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.EffectDescription, ...e
+                .EffectDescriptionParam)
     }
 }
 //# sourceMappingURL=RoleFetterVisionDesc.js.map

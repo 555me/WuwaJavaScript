@@ -7,7 +7,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventTetrisTriggerDelayFall extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, r, l) {
-        e ? ControllerHolder_1.ControllerHolder.SlidingBlocksController.MainLineModeTriggerDelayFall(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "LevelEventTetrisTriggerDelayFall配置类型不支持")
+        e ? ControllerHolder_1.ControllerHolder.SlidingBlocksController.MainLineModeTriggerDelayFall(e) : Log_1
+            .Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "LevelEventTetrisTriggerDelayFall配置类型不支持")
     }
 }
 exports.LevelEventTetrisTriggerDelayFall = LevelEventTetrisTriggerDelayFall;

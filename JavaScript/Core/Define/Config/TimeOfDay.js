@@ -19,13 +19,16 @@ class TimeOfDay {
         return this.rate()
     }
     get StateSpan() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.statespanLength(), this.statespanKey, this.statespanValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.statespanLength(), this.statespanKey, this.statespanValue,
+            this)
     }
     statespanKey(t) {
-        return this.statespan(t)?.key()
+        return this.statespan(t)
+            ?.key()
     }
     statespanValue(t) {
-        return this.statespan(t)?.value()
+        return this.statespan(t)
+            ?.value()
     }
     get A() {
         return this.a()
@@ -37,19 +40,23 @@ class TimeOfDay {
         return GameUtils_1.GameUtils.ConvertToArray(this.bantagLength(), this.bantag, this)
     }
     get TimePreset() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.timepresetLength(), this.timepresetKey, this.timepresetValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.timepresetLength(), this.timepresetKey, this.timepresetValue,
+            this)
     }
     timepresetKey(t) {
-        return this.timepreset(t)?.key()
+        return this.timepreset(t)
+            ?.key()
     }
     timepresetValue(t) {
-        return this.timepreset(t)?.value()
+        return this.timepreset(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsTimeOfDay(t, i) {
-        return (i || new TimeOfDay).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TimeOfDay)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -68,7 +75,8 @@ class TimeOfDay {
     }
     statespan(t, i) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     statespanLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -88,7 +96,8 @@ class TimeOfDay {
     bantag(t, i) {
         var s = this.J7.__offset(this.z7, 16),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     bantagLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -99,7 +108,8 @@ class TimeOfDay {
     }
     timepreset(t, i) {
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     timepresetLength() {
         var t = this.J7.__offset(this.z7, 18);

@@ -12,16 +12,39 @@ class AnimNotifyAddMaterialControllerData extends UE.KuroAnimNotify {
     }
     Constructor() {}
     IsAllValid(t, e) {
-        return UE.KismetSystemLibrary.IsValid(this.MaterialAssetData) ? t && UE.KismetSystemLibrary.IsValid(t) ? UE.KismetSystemLibrary.IsValid(t.GetOwner()) ? 0 === this.MaterialAssetData.DataType || (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：特效DA不能是Runtime类型,Runtime类型请使用AnimNotifyStateAddMaterialControllerData", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()], ["DA", this.MaterialAssetData?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Owner不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：特效DA不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1)
+        return UE.KismetSystemLibrary.IsValid(this.MaterialAssetData) ? t && UE.KismetSystemLibrary.IsValid(t) ?
+            UE.KismetSystemLibrary.IsValid(t.GetOwner()) ? 0 === this.MaterialAssetData.DataType || (Log_1.Log
+                .CheckError() && Log_1.Log.Error("RenderCharacter", 13,
+                    "错误：特效DA不能是Runtime类型,Runtime类型请使用AnimNotifyStateAddMaterialControllerData", ["Actor", t
+                        ?.GetOwner()
+                        ?.GetName()
+                    ], ["动画", e?.GetName()], ["DA", this.MaterialAssetData?.GetName()]), !1) : (Log_1.Log
+                .CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Owner不合法", ["Actor", t?.GetOwner()
+                    ?.GetName()
+                ], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter",
+                13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()
+                    ?.GetName()
+                ], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter",
+                13, "错误：特效DA不合法", ["Actor", t?.GetOwner()
+                    ?.GetName()
+                ], ["动画", e?.GetName()]), !1)
     }
     K2_Notify(e, r) {
         if (this.IsAllValid(e, r)) {
             var o, i, r = e.GetOwner();
             if (r) {
-                if (r instanceof UE.TsBaseCharacter_C) return r.CharRenderingComponent.CheckInit() || r.CharRenderingComponent.Init(r.RenderType), (i = 0 <= (o = r.CharRenderingComponent.AddMaterialControllerDataWithAnimObject(this.MaterialAssetData, e, void 0))) && this.RemoveWhenRevive && EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 207)?.AddMaterialHandle(o), i;
-                if (r instanceof TsUiSceneRoleActor_1.default) return 0 <= r.Model.CheckGetComponent(5).AddRenderingMaterialByData(this.MaterialAssetData);
+                if (r instanceof UE.TsBaseCharacter_C) return r.CharRenderingComponent.CheckInit() || r
+                    .CharRenderingComponent.Init(r.RenderType), (i = 0 <= (o = r.CharRenderingComponent
+                        .AddMaterialControllerDataWithAnimObject(this.MaterialAssetData, e, void 0))) &&
+                    this.RemoveWhenRevive && EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 207)
+                    ?.AddMaterialHandle(o), i;
+                if (r instanceof TsUiSceneRoleActor_1.default) return 0 <= r.Model.CheckGetComponent(5)
+                    .AddRenderingMaterialByData(this.MaterialAssetData);
                 let t = r.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass());
-                t || ((t = r.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1)).Init(8), t.SetLogicOwner(r)), t.AddMaterialControllerDataWithAnimObject(this.MaterialAssetData, e, void 0)
+                t || ((t = r.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE
+                        .Transform, !1))
+                    .Init(8), t.SetLogicOwner(r)), t.AddMaterialControllerDataWithAnimObject(this
+                    .MaterialAssetData, e, void 0)
             }
         }
         return !1

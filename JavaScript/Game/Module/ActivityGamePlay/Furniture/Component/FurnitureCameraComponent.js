@@ -42,17 +42,20 @@ class FurnitureCameraComponent {
             if (r) {
                 t || (t = a.Slots[i]?.SlotCamera) && (r = t);
                 var a = Vector_1.Vector.Create(),
-                    i = (a.FromConfigVector(r.Pos), Rotator_1.Rotator.Create(r.Rot.Y ?? 0, r.Rot.Z ?? 0, r.Rot.X ?? 0)),
+                    i = (a.FromConfigVector(r.Pos), Rotator_1.Rotator.Create(r.Rot.Y ?? 0, r.Rot.Z ?? 0, r.Rot.X ??
+                        0)),
                     t = {
                         Pos: a,
                         Rot: i,
                         Fov: r.Fov ?? FurnitureDefine_1.FURNITURE_SLOT_CAMERA_FOV
                     };
                 let e = o;
-                e || (a = r.FadeInTime, o = void 0 !== (i = r.FadeInCurve?.BlendExp), a = void 0 !== a ? a : FurnitureDefine_1.FURNITURE_SLOT_CAMERA_FADE_IN_TIME, o = o ? i : FurnitureDefine_1.FURNITURE_SLOT_CAMERA_FADE_IN_EXP, e = {
-                    FadeInTime: a,
-                    FadeInExp: o
-                }), this.t8g(t, e)
+                e || (a = r.FadeInTime, o = void 0 !== (i = r.FadeInCurve?.BlendExp), a = void 0 !== a ? a :
+                    FurnitureDefine_1.FURNITURE_SLOT_CAMERA_FADE_IN_TIME, o = o ? i : FurnitureDefine_1
+                    .FURNITURE_SLOT_CAMERA_FADE_IN_EXP, e = {
+                        FadeInTime: a,
+                        FadeInExp: o
+                    }), this.t8g(t, e)
             }
         }
     }
@@ -62,7 +65,8 @@ class FurnitureCameraComponent {
         t && t.EnterFixSceneSubCamera(e.Pos, e.Rot, e.Fov, r.FadeInTime, 0, 1, void 0, 3, r.FadeInExp, 0, 0)
     }
     ExitFurnitureCamera() {
-        ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitFixSceneSubCamera()
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent
+            .ExitFixSceneSubCamera()
     }
     GetCameraMode() {
         return this.J5g

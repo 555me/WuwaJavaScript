@@ -10,7 +10,9 @@ const ActivityData_1 = require("../../../ActivityData"),
     MowingRiskInBattleRecordData_1 = require("./MowingRiskInBattleRecordData");
 class MowingRiskProtocolContext extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.QVa = new Map, this.KVa = void 0, this.$Va = new Map, this.I6_ = new MowingRiskInBattleRecordData_1.MowingRiskInBattleRecordData, this.XVa = new Set, this.zVa = new Set, this.JVa = 0
+        super(...arguments), this.QVa = new Map, this.KVa = void 0, this.$Va = new Map, this.I6_ =
+            new MowingRiskInBattleRecordData_1.MowingRiskInBattleRecordData, this.XVa = new Set, this.zVa =
+            new Set, this.JVa = 0
     }
     OnInit(t) {
         ModelManager_1.ModelManager.MowingRiskModel.InitContext()
@@ -42,7 +44,8 @@ class MowingRiskProtocolContext extends ActivityData_1.ActivityBaseData {
         void 0 !== t && this.ZVa(t)
     }
     L1h(t) {
-        for (const e of t) this.JVa -= this.QVa.get(e.s5n)?.SMs ?? 0, this.QVa.set(e.s5n, e), this.JVa += e.SMs
+        for (const e of t) this.JVa -= this.QVa.get(e.s5n)
+            ?.SMs ?? 0, this.QVa.set(e.s5n, e), this.JVa += e.SMs
     }
     D1h(t) {
         this.JVa = 0;
@@ -68,7 +71,8 @@ class MowingRiskProtocolContext extends ActivityData_1.ActivityBaseData {
         return this.QVa
     }
     get ArtifactInfo() {
-        return void 0 === this.KVa && Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 64, "尚未获得割草局内buff数据"), this.KVa
+        return void 0 === this.KVa && Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 64,
+            "尚未获得割草局内buff数据"), this.KVa
     }
     get ArtifactId() {
         return this.KVa?.s5n ?? 0
@@ -95,23 +99,28 @@ class MowingRiskProtocolContext extends ActivityData_1.ActivityBaseData {
         return this.BasicBuffInfoInBattle.get(t)
     }
     GetScoreById(t) {
-        return this.QVa.get(t)?.SMs ?? 0
+        return this.QVa.get(t)
+            ?.SMs ?? 0
     }
     IsInstanceUnlockedById(t) {
-        return this.QVa.get(t)?.K6n ?? !1
+        return this.QVa.get(t)
+            ?.K6n ?? !1
     }
     IsInstancePlayedById(t) {
-        return this.QVa.get(t)?.eE_ ?? !1
+        return this.QVa.get(t)
+            ?.eE_ ?? !1
     }
     GetInstanceUnlockTimestampById(t) {
-        t = this.QVa.get(t)?.yzs;
+        t = this.QVa.get(t)
+            ?.yzs;
         return void 0 === t ? Number.MAX_VALUE : MathUtils_1.MathUtils.LongToNumber(t)
     }
     IsInstancePassUnlockTimeById(t) {
         return TimeUtil_1.TimeUtil.GetServerTimeStamp() >= this.GetInstanceUnlockTimestampById(t)
     }
     ResetCacheInBattle() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 64, "ResetCacheInBattle"), this.KVa = void 0, this.$Va.clear(), this.I6_.Clear()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 64, "ResetCacheInBattle"), this.KVa = void 0,
+            this.$Va.clear(), this.I6_.Clear()
     }
     HasScoreRewarded(t) {
         return this.XVa.has(t)

@@ -7,9 +7,10 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class MainTypeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ZNt = 3, this.OnClickedCallback = void 0, this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.OnItemButtonClicked = e => {
-            1 === e && this.ScrollViewDelegate.SelectGridProxy(this.GridIndex, this.DisplayIndex, !0)
-        }
+        super(...arguments), this.ZNt = 3, this.OnClickedCallback = void 0, this.ScrollViewDelegate = void 0,
+            this.GridIndex = 0, this.DisplayIndex = 0, this.OnItemButtonClicked = e => {
+                1 === e && this.ScrollViewDelegate.SelectGridProxy(this.GridIndex, this.DisplayIndex, !0)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,10 +37,12 @@ class MainTypeItem extends UiPanelBase_1.UiPanelBase {
     }
     Clear() {}
     OnSelected(e) {
-        this.GetExtendToggle(1).SetToggleState(1, e), this.OnClickedCallback?.(this.ZNt)
+        this.GetExtendToggle(1)
+            .SetToggleState(1, e), this.OnClickedCallback?.(this.ZNt)
     }
     OnDeselected(e) {
-        this.GetExtendToggle(1).SetToggleState(0, !1)
+        this.GetExtendToggle(1)
+            .SetToggleState(0, !1)
     }
     GetKey(e, t) {
         return this.ZNt

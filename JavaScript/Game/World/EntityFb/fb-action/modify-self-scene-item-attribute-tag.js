@@ -11,10 +11,13 @@ class ModifySelfSceneItemAttributeTag {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsModifySelfSceneItemAttributeTag(t, e) {
-        return (e || new ModifySelfSceneItemAttributeTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ModifySelfSceneItemAttributeTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsModifySelfSceneItemAttributeTag(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ModifySelfSceneItemAttributeTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new ModifySelfSceneItemAttributeTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -34,7 +37,9 @@ class ModifySelfSceneItemAttributeTag {
     }
     performanceTagArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startModifySelfSceneItemAttributeTag(t) {
         t.startObject(3)
@@ -60,7 +65,10 @@ class ModifySelfSceneItemAttributeTag {
         return t.endObject()
     }
     static createModifySelfSceneItemAttributeTag(t, e, i, r) {
-        return ModifySelfSceneItemAttributeTag.startModifySelfSceneItemAttributeTag(t), ModifySelfSceneItemAttributeTag.addType(t, e), ModifySelfSceneItemAttributeTag.addIsAddTag(t, i), ModifySelfSceneItemAttributeTag.addPerformanceTag(t, r), ModifySelfSceneItemAttributeTag.endModifySelfSceneItemAttributeTag(t)
+        return ModifySelfSceneItemAttributeTag.startModifySelfSceneItemAttributeTag(t),
+            ModifySelfSceneItemAttributeTag.addType(t, e), ModifySelfSceneItemAttributeTag.addIsAddTag(t, i),
+            ModifySelfSceneItemAttributeTag.addPerformanceTag(t, r), ModifySelfSceneItemAttributeTag
+            .endModifySelfSceneItemAttributeTag(t)
     }
 }
 exports.ModifySelfSceneItemAttributeTag = ModifySelfSceneItemAttributeTag;

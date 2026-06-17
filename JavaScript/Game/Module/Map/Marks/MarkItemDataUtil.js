@@ -20,35 +20,45 @@ class MarkItemDataUtil {
                 return !o || o.IsClose ? e.LockMarkPic : e.UnlockMarkPic;
             case 39:
             case 40:
-                return ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(r) ? e.UnlockMarkPic : e.LockMarkPic;
+                return ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(r) ? e.UnlockMarkPic : e
+                    .LockMarkPic;
             default:
                 return e.LockMarkPic
         }
     }
     static GetMarkTopRightIconPath(r, e, o, a) {
-        if (o) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(WorldMapDefine_1.BLOCK_MARK_ICON_PATH);
-        if (ModelManager_1.ModelManager.MapModel.IsCompleteMark(r)) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComIconFinish");
+        if (o) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(WorldMapDefine_1
+            .BLOCK_MARK_ICON_PATH);
+        if (ModelManager_1.ModelManager.MapModel.IsCompleteMark(r)) return ConfigManager_1.ConfigManager
+            .UiResourceConfig.GetResourcePath("SP_ComIconFinish");
         var o = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r),
             n = MapDefine_1.canDisableGameplayFinishMarkType.has(e) && o?.IsDisableGameplayFinishIcon;
         if (a && !n) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComIconFinish");
         if (o) {
             if (9 === o.RelativeSubType || 10 === o.RelativeSubType) {
                 a = ModelManager_1.ModelManager.AdventureGuideModel.GetNightMareTarget(o.MapId, o.RelativeId);
-                if (a[0] === a[1] && 0 < a[1]) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MarkTimeLimit")
+                if (a[0] === a[1] && 0 < a[1]) return ConfigManager_1.ConfigManager.UiResourceConfig
+                    .GetResourcePath("SP_MarkTimeLimit")
             }
             if (7 === o.RelativeSubType) {
                 n = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId;
-                if ((ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(n)?.GetStrongholdDataByMarkId(r))?.IsPass) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComIconFinish")
+                if ((ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(n)
+                        ?.GetStrongholdDataByMarkId(r))
+                    ?.IsPass) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                    "SP_ComIconFinish")
             }
         }
         if (43 === e) {
             a = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigByMarkId(r);
-            if (ModelManager_1.ModelManager.InfrastructureModel.GetRoadMaterialEnough(a.Id)) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon")
+            if (ModelManager_1.ModelManager.InfrastructureModel.GetRoadMaterialEnough(a.Id)) return ConfigManager_1
+                .ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon")
         }
-        if (47 === e && ModelManager_1.ModelManager.VillageInfrModel.GetCanVillageLevelUp()) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon");
+        if (47 === e && ModelManager_1.ModelManager.VillageInfrModel.GetCanVillageLevelUp()) return ConfigManager_1
+            .ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon");
         if (48 === e) {
             o = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeConfigByMarkId(r);
-            if (ModelManager_1.ModelManager.VillageInfrModel.GetCanTreeLevelUp(o.Id)) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon")
+            if (ModelManager_1.ModelManager.VillageInfrModel.GetCanTreeLevelUp(o.Id)) return ConfigManager_1
+                .ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon")
         }
     }
     static IsCommonGamePlayMarkComplete(r) {
@@ -64,7 +74,8 @@ class MarkItemDataUtil {
         }
         return !1
     }
-}(exports.MarkItemDataUtil = MarkItemDataUtil).pNa = new Map([
+}(exports.MarkItemDataUtil = MarkItemDataUtil)
+.pNa = new Map([
     [Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_None, 0],
     [Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_Custom, 9],
     [Protocol_1.Aki.Protocol.w5s.ENUMS.aTs, 12],

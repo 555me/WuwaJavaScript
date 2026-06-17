@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionExitVehicleTypeHelper_1 = require("./UnionExitVehicleTypeHelper");
 class FbVehicleExitNpc {
     constructor(t) {
-        this.FbDataInternal = t, this.uMh = !1, this.dMh = 0, this.pMh = !1, this.vMh = !1, this.mMh = !1, this.CMh = void 0
+        this.FbDataInternal = t, this.uMh = !1, this.dMh = 0, this.pMh = !1, this.vMh = !1, this.mMh = !1, this
+            .CMh = void 0
     }
     static Create(t) {
         if (t) return new FbVehicleExitNpc(t)
@@ -18,7 +19,10 @@ class FbVehicleExitNpc {
     }
     get ExitType() {
         var t, e;
-        return !this.mMh && (this.mMh = !0, t = this.FbDataInternal.exitTypeType(), e = UnionExitVehicleTypeHelper_1.UnionExitVehicleTypeHelper.GetUnionExitVehicleTypeObject(t)) && (this.CMh = UnionExitVehicleTypeHelper_1.UnionExitVehicleTypeHelper.ReadUnionExitVehicleType(t, this.FbDataInternal.exitType(e))), this.CMh
+        return !this.mMh && (this.mMh = !0, t = this.FbDataInternal.exitTypeType(), e = UnionExitVehicleTypeHelper_1
+            .UnionExitVehicleTypeHelper.GetUnionExitVehicleTypeObject(t)) && (this.CMh =
+            UnionExitVehicleTypeHelper_1.UnionExitVehicleTypeHelper.ReadUnionExitVehicleType(t, this
+                .FbDataInternal.exitType(e))), this.CMh
     }
 }
 exports.FbVehicleExitNpc = FbVehicleExitNpc;

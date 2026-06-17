@@ -21,7 +21,9 @@ class DeadEyeFloaterShooterTargetItem extends CommonMarkItem_1.CommonMarkItem {
         ]
     }
     OnStart() {
-        this.EQf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.UpdatePositionAndRotation(), this.GetItem(0).SetUIActive(!1), this.Ocm = !1
+        this.EQf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .UpdatePositionAndRotation(), this.GetItem(0)
+            .SetUIActive(!1), this.Ocm = !1
     }
     async OnBeforeHideAsync() {
         var e;
@@ -29,7 +31,16 @@ class DeadEyeFloaterShooterTargetItem extends CommonMarkItem_1.CommonMarkItem {
     }
     OnTick(e) {
         var t;
-        this.RootItem && !this.IsCreateOrCreating && (t = Global_1.Global.CharacterController) && (UE.GameplayStatics.D_ProjectWorldToScreen(t, this.TargetPosition, this.ScreenPositionRef), t = (0, puerts_1.$unref)(this.ScreenPositionRef), this.ScreenPosition.Set(t.X, t.Y), t = ModelManager_1.ModelManager.BattleUiModel, this.ScreenPosition.MultiplyEqual(t.ScreenPositionScale).AdditionEqual(t.ScreenPositionOffset).MultiplyEqual(this.PointTransport), t = this.ScreenPosition.AdditionEqual(this.Center), this.RootItem.SetAnchorOffset(t.ToUeVector2D()), this.IsLocked || (t = this.RootItem.GetAnchorOffset(), this.gzm(t) && (this.m7c(), this.Ocm = !0)), this.GetItem(0).SetUIActive(this.IsLocked))
+        this.RootItem && !this.IsCreateOrCreating && (t = Global_1.Global.CharacterController) && (UE
+            .GameplayStatics.D_ProjectWorldToScreen(t, this.TargetPosition, this.ScreenPositionRef), t = (0,
+                puerts_1.$unref)(this.ScreenPositionRef), this.ScreenPosition.Set(t.X, t.Y), t =
+            ModelManager_1.ModelManager.BattleUiModel, this.ScreenPosition.MultiplyEqual(t
+                .ScreenPositionScale)
+            .AdditionEqual(t.ScreenPositionOffset)
+            .MultiplyEqual(this.PointTransport), t = this.ScreenPosition.AdditionEqual(this.Center), this
+            .RootItem.SetAnchorOffset(t.ToUeVector2D()), this.IsLocked || (t = this.RootItem
+                .GetAnchorOffset(), this.gzm(t) && (this.m7c(), this.Ocm = !0)), this.GetItem(0)
+            .SetUIActive(this.IsLocked))
     }
     async PlayClickSequence() {
         var e = new CustomPromise_1.CustomPromise;
@@ -41,7 +52,9 @@ class DeadEyeFloaterShooterTargetItem extends CommonMarkItem_1.CommonMarkItem {
         return e.X >= -t && e.X <= t && e.Y >= -s && e.Y <= s
     }
     m7c() {
-        this.IsLocked || (this.TargetEntity && ModelManager_1.ModelManager.DeadEyeModeModel.RecordLockedTarget(this.TargetEntity), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked), this.EQf?.PlayLevelSequenceByName("Start"))
+        this.IsLocked || (this.TargetEntity && ModelManager_1.ModelManager.DeadEyeModeModel.RecordLockedTarget(
+            this.TargetEntity), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .DeadEyeModeTargetPointLocked), this.EQf?.PlayLevelSequenceByName("Start"))
     }
     get IsLocked() {
         return this.Ocm

@@ -19,39 +19,65 @@ const ue_1 = require("ue"),
     LordGymItem_1 = require("./LordGymItem");
 class LordGymEntranceView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.jSi = 0, this.WSi = void 0, this.KSi = 0, this.t5e = 0, this.QSi = !1, this.XSi = 0, this.$Si = void 0, this.T8e = void 0, this.YSi = () => {
-            return new LordGymItem_1.LordGymItem(this.JSi, this.zSi)
-        }, this.rOe = () => {
-            return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
-        }, this.xli = () => {
-            UiManager_1.UiManager.CloseView(this.Info.Name)
-        }, this.ZSi = () => {
-            0 < this.t5e && HelpController_1.HelpController.OpenHelpById(this.t5e)
-        }, this.eyi = () => {
-            LordGymController_1.LordGymController.IsInEntranceEntity() && LordGymController_1.LordGymController.LordGymBeginRequest(this.KSi).then(e => {
-                e && this.CloseMe()
-            })
-        }, this.tyi = () => {
-            UiManager_1.UiManager.OpenView("LordGymChallengeRecordView", this.jSi)
-        }, this.iyi = () => {
-            ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(5, PayShopDefine_1.LORD_GYM_TAB_INDEX)
-        }, this.JSi = e => {
-            this.KSi = e;
-            var i = this.$Si?.GetGenericLayout(),
-                t = i?.GetLayoutItemByKey(this.KSi),
-                i = (i?.SelectGridProxy(t.GridIndex), ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(e)),
-                r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "Text_InstanceDungeonRecommendLevel_Text", i.MonsterLevel.toString()), i.RewardId),
-                r = (this.QSi = !ModelManager_1.ModelManager.ExchangeRewardModel.GetRewardIfCanExchange(r), ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(r));
-            const s = ModelManager_1.ModelManager.LordGymModel?.GetLordGymIsFinish(this.KSi);
-            this.T8e.RefreshByDataAsync(r).finally(() => {
-                for (const e of this.T8e.GetScrollItemList()) e.SetReceivedVisible(s)
-            }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), i.PlayDescription), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.GymTitle);
-            var r = ModelManager_1.ModelManager.LordGymModel.LordGymRecord.get(this.KSi),
-                r = (void 0 !== r ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), "BestPassTime", TimeUtil_1.TimeUtil.GetTimeString(r.Qxs)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), "NoPassRecord"), i.HelpId ? (this.GetButton(10).RootUIComp.SetUIActive(!0), this.t5e = i.HelpId) : this.GetButton(10).RootUIComp.SetUIActive(!1), !ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(this.KSi)),
-                o = ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(this.KSi),
-                h = i.MonsterLevel > ModelManager_1.ModelManager.EditFormationModel.GetFormationAverageLevel();
-            this.GetItem(20).SetUIActive(r || !o), this.GetItem(25).SetUIActive(h && !r && o), this.GetButton(19).RootUIComp.SetUIActive(!(r || !o)), r ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21), i.LockDescription) : o ? h && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21), "LordGymLowLevel") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21), "LordGymLockTips"), this.QSi ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(22), "Text_ButtonTextChallengeOneMore_Text") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(22), "Text_StartBattle_Text"), ModelManager_1.ModelManager.LordGymModel.GetLordGymHasRead(e) || r || !o || (LordGymController_1.LordGymController.ReadLordGym(e), t?.RefreshByLordId(e))
-        }, this.zSi = e => this.KSi !== e
+        super(...arguments), this.jSi = 0, this.WSi = void 0, this.KSi = 0, this.t5e = 0, this.QSi = !1, this
+            .XSi = 0, this.$Si = void 0, this.T8e = void 0, this.YSi = () => {
+                return new LordGymItem_1.LordGymItem(this.JSi, this.zSi)
+            }, this.rOe = () => {
+                return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
+            }, this.xli = () => {
+                UiManager_1.UiManager.CloseView(this.Info.Name)
+            }, this.ZSi = () => {
+                0 < this.t5e && HelpController_1.HelpController.OpenHelpById(this.t5e)
+            }, this.eyi = () => {
+                LordGymController_1.LordGymController.IsInEntranceEntity() && LordGymController_1
+                    .LordGymController.LordGymBeginRequest(this.KSi)
+                    .then(e => {
+                        e && this.CloseMe()
+                    })
+            }, this.tyi = () => {
+                UiManager_1.UiManager.OpenView("LordGymChallengeRecordView", this.jSi)
+            }, this.iyi = () => {
+                ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(5, PayShopDefine_1
+                    .LORD_GYM_TAB_INDEX)
+            }, this.JSi = e => {
+                this.KSi = e;
+                var i = this.$Si?.GetGenericLayout(),
+                    t = i?.GetLayoutItemByKey(this.KSi),
+                    i = (i?.SelectGridProxy(t.GridIndex), ConfigManager_1.ConfigManager.LordGymConfig
+                        .GetLordGymConfig(e)),
+                    r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6),
+                        "Text_InstanceDungeonRecommendLevel_Text", i.MonsterLevel.toString()), i.RewardId),
+                    r = (this.QSi = !ModelManager_1.ModelManager.ExchangeRewardModel.GetRewardIfCanExchange(r),
+                        ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(r)
+                        );
+                const s = ModelManager_1.ModelManager.LordGymModel?.GetLordGymIsFinish(this.KSi);
+                this.T8e.RefreshByDataAsync(r)
+                    .finally(() => {
+                        for (const e of this.T8e.GetScrollItemList()) e.SetReceivedVisible(s)
+                    }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), i.PlayDescription), LguiUtil_1
+                    .LguiUtil.SetLocalTextNew(this.GetText(5), i.GymTitle);
+                var r = ModelManager_1.ModelManager.LordGymModel.LordGymRecord.get(this.KSi),
+                    r = (void 0 !== r ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), "BestPassTime",
+                            TimeUtil_1.TimeUtil.GetTimeString(r.Qxs)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                            .GetText(24), "NoPassRecord"), i.HelpId ? (this.GetButton(10)
+                            .RootUIComp.SetUIActive(!0), this.t5e = i.HelpId) : this.GetButton(10)
+                        .RootUIComp.SetUIActive(!1), !ModelManager_1.ModelManager.LordGymModel
+                        .GetLordGymIsUnLock(this.KSi)),
+                    o = ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(this.KSi),
+                    h = i.MonsterLevel > ModelManager_1.ModelManager.EditFormationModel
+                    .GetFormationAverageLevel();
+                this.GetItem(20)
+                    .SetUIActive(r || !o), this.GetItem(25)
+                    .SetUIActive(h && !r && o), this.GetButton(19)
+                    .RootUIComp.SetUIActive(!(r || !o)), r ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                        21), i.LockDescription) : o ? h && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21),
+                        "LordGymLowLevel") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(21),
+                        "LordGymLockTips"), this.QSi ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(22),
+                        "Text_ButtonTextChallengeOneMore_Text") : LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                        .GetText(22), "Text_StartBattle_Text"), ModelManager_1.ModelManager.LordGymModel
+                    .GetLordGymHasRead(e) || r || !o || (LordGymController_1.LordGymController.ReadLordGym(e), t
+                        ?.RefreshByLordId(e))
+            }, this.zSi = e => this.KSi !== e
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -90,7 +116,12 @@ class LordGymEntranceView extends UiViewBase_1.UiViewBase {
         ]
     }
     async ryi() {
-        this.$Si = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.YSi), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(16), this.rOe), this.jSi = this.OpenParam, this.WSi = ModelManager_1.ModelManager.LordGymModel.GetLordGymEntranceList(this.jSi), this.WSi && 0 !== this.WSi.length ? await this.$Si.RefreshByDataAsync(this.WSi) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "获取领主道馆入口信息失败！", ["领主道馆入口Id:", this.jSi])
+        this.$Si = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this
+            .YSi), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(
+                16), this.rOe), this.jSi = this.OpenParam, this.WSi = ModelManager_1.ModelManager.LordGymModel
+            .GetLordGymEntranceList(this.jSi), this.WSi && 0 !== this.WSi.length ? await this.$Si
+            .RefreshByDataAsync(this.WSi) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49,
+                "获取领主道馆入口信息失败！", ["领主道馆入口Id:", this.jSi])
     }
     async OnBeforeStartAsync() {
         await this.ryi()
@@ -99,13 +130,19 @@ class LordGymEntranceView extends UiViewBase_1.UiViewBase {
         LordGymController_1.LordGymController.IsInEntranceEntity() || this.CloseMe()
     }
     OnStart() {
-        var e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(this.WSi[0]).MonsterList[0],
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceName(this.jSi)), ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterBigIcon(e));
-        this.SetTextureByPath(e, this.GetTexture(9)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "SpecialRule"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "FirstPassReward"), this.nyi()
+        var e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(this.WSi[0])
+            .MonsterList[0],
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), ConfigManager_1.ConfigManager
+                    .LordGymConfig.GetLordGymEntranceName(this.jSi)), ConfigManager_1.ConfigManager
+                .MonsterInfoConfig.GetMonsterBigIcon(e));
+        this.SetTextureByPath(e, this.GetTexture(9)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13),
+                "SpecialRule"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "FirstPassReward"), this
+            .nyi()
     }
     nyi() {
         this.XSi = this.WSi[0], this.WSi.forEach(e => {
-            ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(e) && ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(e) && e >= this.XSi && (this.XSi = e)
+            ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(e) && ModelManager_1
+                .ModelManager.LordGymModel.GetLastGymFinish(e) && e >= this.XSi && (this.XSi = e)
         });
         var e = this.$Si?.GetGenericLayout(),
             i = e?.GetLayoutItemByKey(this.XSi);

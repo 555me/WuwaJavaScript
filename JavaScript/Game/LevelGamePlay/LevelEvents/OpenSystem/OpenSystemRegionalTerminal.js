@@ -9,7 +9,8 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
 class OpenSystemRegionalTerminal extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, o) {
         var r = ModelManager_1.ModelManager.RegionalTerminalModel?.GameplayDataMap.get(e.BoardId);
-        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 87, "OpenSystemRegionalTerminal failed, 找不到对应的终端配置数据", ["id", e.BoardId]), !1;
+        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 87,
+            "OpenSystemRegionalTerminal failed, 找不到对应的终端配置数据", ["id", e.BoardId]), !1;
         const n = new CustomPromise_1.CustomPromise;
         return r.TerminalFunction(e => {
             n.SetResult(e)

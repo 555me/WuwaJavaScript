@@ -15,7 +15,15 @@ const CommonDefine_1 = require("../../../../Core/Define/CommonDefine"),
     LogReportDefine_1 = require("../../LogReport/LogReportDefine");
 class GolemHackingGameProxy {
     constructor(t) {
-        this.ConfigId = t, this.Size = 3, this.MaxLength = 0, this.CurGridGroup = 0, this.IsCurRow = !0, this.InfoList = [], this.TargetCode = [], this.TryTimeMax = 0, this.CurTime = 0, this.MaxTime = 0, this.CanInteract = !1, this.CurAnswerIndexList = [], this.OfficialAnswer = [], this.HelpTipsInfo = [], this.HasBroadcastTryTime = !1, this.IsRestart = !1, this.ResetCount = 0, this.FailCount = 0, this.CacheResult = !1, this.IsCodePressing = !1, this.IsMatrixPressing = !1, this.MatrixPressingTime = 0, this.ResetMatrixCallback = void 0, this.StartMatrixTickCallback = void 0, this.StopMatrixTickCallback = void 0, this.ResetCodeCallback = void 0, this.HoverMatrixCallback = void 0, this.UnHoverMatrixCallback = void 0, this.EnterCodeCallback = void 0, this.HoverCodeCallback = void 0, this.UnHoverCodeCallback = void 0, this.OnGameplaySuccessCallback = void 0, this.OnGetHelpTips = void 0
+        this.ConfigId = t, this.Size = 3, this.MaxLength = 0, this.CurGridGroup = 0, this.IsCurRow = !0, this
+            .InfoList = [], this.TargetCode = [], this.TryTimeMax = 0, this.CurTime = 0, this.MaxTime = 0, this
+            .CanInteract = !1, this.CurAnswerIndexList = [], this.OfficialAnswer = [], this.HelpTipsInfo = [], this
+            .HasBroadcastTryTime = !1, this.IsRestart = !1, this.ResetCount = 0, this.FailCount = 0, this
+            .CacheResult = !1, this.IsCodePressing = !1, this.IsMatrixPressing = !1, this.MatrixPressingTime = 0,
+            this.ResetMatrixCallback = void 0, this.StartMatrixTickCallback = void 0, this.StopMatrixTickCallback =
+            void 0, this.ResetCodeCallback = void 0, this.HoverMatrixCallback = void 0, this.UnHoverMatrixCallback =
+            void 0, this.EnterCodeCallback = void 0, this.HoverCodeCallback = void 0, this.UnHoverCodeCallback =
+            void 0, this.OnGameplaySuccessCallback = void 0, this.OnGetHelpTips = void 0
     }
     Init() {
         var t = ConfigManager_1.ConfigManager.GolemHackingConfig.GetPlayConfig(this.ConfigId);
@@ -48,7 +56,8 @@ class GolemHackingGameProxy {
     Reset() {
         this.ResetCount++, this.IsRestart = !0, this.CurGridGroup = 0, this.IsCurRow = !0;
         for (const t of this.InfoList) t.IsUsed = !1;
-        this.CurAnswerIndexList.length = 0, this.CurTime = 0, this.TryTimesAdd(), this.ResetMatrixCallback && this.ResetMatrixCallback(), this.ResetCodeCallback && this.ResetCodeCallback(), this.CurTime = 0
+        this.CurAnswerIndexList.length = 0, this.CurTime = 0, this.TryTimesAdd(), this.ResetMatrixCallback && this
+            .ResetMatrixCallback(), this.ResetCodeCallback && this.ResetCodeCallback(), this.CurTime = 0
     }
     TryTimesAdd() {
         this.AddTryTime() >= this.TryTimeMax && !this.HasBroadcastTryTime && (this.HasBroadcastTryTime = !0)
@@ -66,7 +75,8 @@ class GolemHackingGameProxy {
         return this.MaxLength
     }
     GetHelpTipsInfo() {
-        return 0 === this.HelpTipsInfo.length && this.OnGetHelpTips && (this.HelpTipsInfo = this.OnGetHelpTips()), this.HelpTipsInfo
+        return 0 === this.HelpTipsInfo.length && this.OnGetHelpTips && (this.HelpTipsInfo = this.OnGetHelpTips()),
+            this.HelpTipsInfo
     }
     GetGridInfoMatrix() {
         var i = [];
@@ -77,7 +87,9 @@ class GolemHackingGameProxy {
     OnClickedGrid(t) {
         this.IsCurRow = !this.IsCurRow;
         let i = 0;
-        i = this.IsCurRow ? Math.floor(t / this.Size) : t % this.Size, 0 === this.CurAnswerIndexList.length && this.GetNeedTick() && this.StartMatrixTickCallback && this.StartMatrixTickCallback(), this.CurAnswerIndexList.push(t);
+        i = this.IsCurRow ? Math.floor(t / this.Size) : t % this.Size, 0 === this.CurAnswerIndexList.length && this
+            .GetNeedTick() && this.StartMatrixTickCallback && this.StartMatrixTickCallback(), this
+            .CurAnswerIndexList.push(t);
         var e = [];
         for (const s of this.CurAnswerIndexList) {
             var r = this.InfoList[s];
@@ -90,7 +102,8 @@ class GolemHackingGameProxy {
         let i = 0,
             e = 0;
         for (const h of t) i += 1 === h.State ? 1 : 0, e += 2 === h.State ? 1 : 0;
-        if (i === t.length ? (this.LogReport(1, !0), this.OnOneTurnEndBeforeAnim(!0)) : 0 < e && (this.FailCount++, this.OnOneTurnEndBeforeAnim(!1)), this.EnterCodeCallback) {
+        if (i === t.length ? (this.LogReport(1, !0), this.OnOneTurnEndBeforeAnim(!0)) : 0 < e && (this.FailCount++,
+                this.OnOneTurnEndBeforeAnim(!1)), this.EnterCodeCallback) {
             var r = [];
             for (const o of this.CurAnswerIndexList) {
                 var s = this.InfoList[o];
@@ -197,7 +210,8 @@ class GolemHackingGameProxy {
         return t === this.CurAnswerIndexList.length
     }
     AddCurrentTime(t) {
-        t /= CommonDefine_1.MILLIONSECOND_PER_SECOND, this.CurTime = Math.min(this.MaxTime, this.CurTime + t), t = this.MaxTime - this.CurTime;
+        t /= CommonDefine_1.MILLIONSECOND_PER_SECOND, this.CurTime = Math.min(this.MaxTime, this.CurTime + t), t =
+            this.MaxTime - this.CurTime;
         return t <= 0 && this.OnOneTurnEnd(!1), [t, this.MaxTime]
     }
     GetRealHoverIndex(t, i) {
@@ -206,7 +220,9 @@ class GolemHackingGameProxy {
     }
     OnHoveredMatrixGrid(t) {
         var i;
-        this.HoverMatrixCallback && (t = this.GetRealHoverIndex(t, !1), t = this.InfoList[t], (i = this.CurAnswerIndexList.length) >= this.GetMaxLength() || this.HoverMatrixCallback(i, t.IsUsed ? "" : t.Code))
+        this.HoverMatrixCallback && (t = this.GetRealHoverIndex(t, !1), t = this.InfoList[t], (i = this
+            .CurAnswerIndexList.length) >= this.GetMaxLength() || this.HoverMatrixCallback(i, t.IsUsed ?
+            "" : t.Code))
     }
     OnUnHoveredMatrixGrid() {
         this.UnHoverMatrixCallback && this.UnHoverMatrixCallback()
@@ -219,7 +235,23 @@ class GolemHackingGameProxy {
     }
     LogReport(t, i) {
         var e, r;
-        ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.IsActivityOpen && ((e = new LogReportDefine_1.GolemHackingEndEvent).i_id = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CacheLevelId, e.i_result = t, e.s_trace_id = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.ActivityOpenTime.toString(), t = TimeUtil_1.TimeUtil.GetServerTime() - ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.ActivityOpenTime, e.i_total_duration = t, r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GolemHackingActivityLevelTime) ?? new Map, i ? !(i = r.get(e.i_id)) || t < i ? (e.i_pass_time = t, r.set(e.i_id, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GolemHackingActivityLevelTime, r)) : e.i_pass_time = i : e.i_pass_time = r.get(e.i_id) ?? 0, t = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().GetLevelInfo(e.i_id).State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished, e.i_first_pass = t ? 0 : 1, e.i_recount = this.ResetCount, e.i_false_count = this.FailCount, e.i_count = this.CurAnswerIndexList.length, e.o_path = [...this.CurAnswerIndexList], ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
+        ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.IsActivityOpen && ((e =
+                new LogReportDefine_1.GolemHackingEndEvent)
+            .i_id = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CacheLevelId, e
+            .i_result = t, e.s_trace_id = ActivityControllerHolder_1.ActivityControllerHolder
+            .GolemHackingController.ActivityOpenTime.toString(), t = TimeUtil_1.TimeUtil.GetServerTime() -
+            ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.ActivityOpenTime, e
+            .i_total_duration = t, r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.GolemHackingActivityLevelTime) ?? new Map, i ? !(i = r.get(e.i_id)) ||
+            t < i ? (e.i_pass_time = t, r.set(e.i_id, t), LocalStorage_1.LocalStorage.SetPlayer(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.GolemHackingActivityLevelTime, r)) : e.i_pass_time =
+            i : e.i_pass_time = r.get(e.i_id) ?? 0, t = ActivityControllerHolder_1.ActivityControllerHolder
+            .GolemHackingController.GetActivityData()
+            .GetLevelInfo(e.i_id)
+            .State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished, e.i_first_pass = t ? 0 : 1, e
+            .i_recount = this.ResetCount, e.i_false_count = this.FailCount, e.i_count = this.CurAnswerIndexList
+            .length, e.o_path = [...this.CurAnswerIndexList], ControllerHolder_1.ControllerHolder
+            .LogReportController.LogReport(e))
     }
 }
 exports.GolemHackingGameProxy = GolemHackingGameProxy;

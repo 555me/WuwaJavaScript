@@ -25,7 +25,8 @@ class QuestTreeDetailImageItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var t = this.GetTexture(1);
-        this.PKd = t.GetWidth(), this.hai = t.GetHeight(), await this.SetTextureAsync(this.Pe.ImageLarge, t), this.AKd()
+        this.PKd = t.GetWidth(), this.hai = t.GetHeight(), await this.SetTextureAsync(this.Pe.ImageLarge, t),
+            this.AKd()
     }
     OnStart() {
         this.brd()
@@ -37,12 +38,16 @@ class QuestTreeDetailImageItem extends UiPanelBase_1.UiPanelBase {
         this.Pe = t, await this.SetTextureAsync(this.Pe.ImageSmall, this.GetTexture(1)), this.AKd(), this.brd()
     }
     brd() {
-        this.GetItem(2).SetUIActive(1 === this.Pe.State), this.GetItem(4).SetUIActive(3 === this.Pe.State), this.GetItem(5).SetUIActive(4 <= this.Pe.State)
+        this.GetItem(2)
+            .SetUIActive(1 === this.Pe.State), this.GetItem(4)
+            .SetUIActive(3 === this.Pe.State), this.GetItem(5)
+            .SetUIActive(4 <= this.Pe.State)
     }
     AKd() {
         var t, e, s, i = this.GetTexture(1),
             h = i.GetTexture();
-        h && (s = this.PKd, t = this.hai, e = h.Blueprint_GetSizeX(), h = h.Blueprint_GetSizeY(), s = Math.max(s / e, t / h), i.SetWidth(e * s), i.SetHeight(h * s))
+        h && (s = this.PKd, t = this.hai, e = h.Blueprint_GetSizeX(), h = h.Blueprint_GetSizeY(), s = Math.max(
+            s / e, t / h), i.SetWidth(e * s), i.SetHeight(h * s))
     }
 }
 exports.QuestTreeDetailImageItem = QuestTreeDetailImageItem;

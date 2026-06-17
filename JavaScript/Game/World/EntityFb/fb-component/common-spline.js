@@ -12,10 +12,12 @@ class CommonSpline {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCommonSpline(t, i) {
-        return (i || new CommonSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CommonSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCommonSpline(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CommonSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CommonSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class CommonSpline {
     }
     points(t, i) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (i || new common_spline_point_js_1.CommonSplinePoint).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new common_spline_point_js_1.CommonSplinePoint)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     pointsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class CommonSpline {
         return t.endObject()
     }
     static createCommonSpline(t, i, e) {
-        return CommonSpline.startCommonSpline(t), CommonSpline.addType(t, i), CommonSpline.addPoints(t, e), CommonSpline.endCommonSpline(t)
+        return CommonSpline.startCommonSpline(t), CommonSpline.addType(t, i), CommonSpline.addPoints(t, e),
+            CommonSpline.endCommonSpline(t)
     }
 }
 exports.CommonSpline = CommonSpline;

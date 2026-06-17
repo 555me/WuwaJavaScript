@@ -12,10 +12,12 @@ class InteractActions {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsInteractActions(t, s) {
-        return (s || new InteractActions).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new InteractActions)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInteractActions(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new InteractActions).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new InteractActions)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class InteractActions {
     }
     actions(t, s) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (s || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (s || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class InteractActions {
         return t.endObject()
     }
     static createInteractActions(t, s, i) {
-        return InteractActions.startInteractActions(t), InteractActions.addType(t, s), InteractActions.addActions(t, i), InteractActions.endInteractActions(t)
+        return InteractActions.startInteractActions(t), InteractActions.addType(t, s), InteractActions.addActions(t,
+            i), InteractActions.endInteractActions(t)
     }
 }
 exports.InteractActions = InteractActions;

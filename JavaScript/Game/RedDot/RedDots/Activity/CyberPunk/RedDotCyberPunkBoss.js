@@ -10,7 +10,9 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../../RedDotBase");
 class RedDotCyberPunkBoss extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnCyberPunkItemUnLock, EventDefine_1.EEventName.RefreshCommonActivityRedDot]
+        return [EventDefine_1.EEventName.OnCyberPunkItemUnLock, EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot
+        ]
     }
     OnGetParentName() {
         return "CommonActivityPage"
@@ -22,8 +24,11 @@ class RedDotCyberPunkBoss extends RedDotBase_1.RedDotBase {
         return !1
     }
     OnCheck() {
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData();
-        return !!e && !!e.IsFunctionUnlocked(CyberPunkDefine_1.ADAMSMASHER_FUNCTION_ID) && !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CyberPunkBossEntranceFirstClicked, !1)
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController
+        ?.GetCurrentActivityData();
+        return !!e && !!e.IsFunctionUnlocked(CyberPunkDefine_1.ADAMSMASHER_FUNCTION_ID) && !LocalStorage_1
+            .LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .CyberPunkBossEntranceFirstClicked, !1)
     }
 }
 exports.RedDotCyberPunkBoss = RedDotCyberPunkBoss;

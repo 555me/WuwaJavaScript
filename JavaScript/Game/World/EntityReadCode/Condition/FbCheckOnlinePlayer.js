@@ -15,7 +15,12 @@ class FbCheckOnlinePlayer {
     }
     get OnlinePlayerConditionTargetOption() {
         var e, i;
-        return !this.czh && (this.czh = !0, e = this.FbDataInternal.onlinePlayerConditionTargetOptionType(), i = UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper.GetUnionOnlinePlayerConditionTargetObject(e)) && (this.uzh = UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper.ReadUnionOnlinePlayerConditionTarget(e, this.FbDataInternal.onlinePlayerConditionTargetOption(i))), this.uzh
+        return !this.czh && (this.czh = !0, e = this.FbDataInternal.onlinePlayerConditionTargetOptionType(), i =
+                UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper
+                .GetUnionOnlinePlayerConditionTargetObject(e)) && (this.uzh =
+                UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper
+                .ReadUnionOnlinePlayerConditionTarget(e, this.FbDataInternal.onlinePlayerConditionTargetOption(i))),
+            this.uzh
     }
 }
 exports.FbCheckOnlinePlayer = FbCheckOnlinePlayer;

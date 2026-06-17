@@ -6,7 +6,8 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     TowerDetailData_1 = require("./TowerDetailData");
 class TowerDetailModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CurrentSelectDetailId = 0, this.TowerTitle = "", this.SwitchButtonIndex = 0, this.SwitchData = new Array, this.IQ = new Map, this.VLo = new Map
+        super(...arguments), this.CurrentSelectDetailId = 0, this.TowerTitle = "", this.SwitchButtonIndex = 0,
+            this.SwitchData = new Array, this.IQ = new Map, this.VLo = new Map
     }
     AddSwitchData(e, t) {
         var s = new TowerDetailData_1.TowerSwitchData;
@@ -15,7 +16,8 @@ class TowerDetailModel extends ModelBase_1.ModelBase {
     AddBuff(t, e, s, r) {
         const a = new TowerDetailData_1.TowerDetailBuffData;
         a.Buffs = e, a.Title = s, a.Priority = r, this.SwitchData.forEach(e => {
-            e.Index === t && this.IQ.get(e).push(a)
+            e.Index === t && this.IQ.get(e)
+                .push(a)
         })
     }
     GetBuffs(e) {
@@ -24,7 +26,8 @@ class TowerDetailModel extends ModelBase_1.ModelBase {
     AddMonster(t, e, s, r) {
         const a = new TowerDetailData_1.TowerDetailMonsterData;
         a.Title = s, a.MonsterInfos = e, a.Priority = r, this.SwitchData.forEach(e => {
-            e.Index === t && this.VLo.get(e).push(a)
+            e.Index === t && this.VLo.get(e)
+                .push(a)
         })
     }
     GetMonsters(e) {

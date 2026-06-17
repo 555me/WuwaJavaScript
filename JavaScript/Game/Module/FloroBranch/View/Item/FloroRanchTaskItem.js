@@ -10,9 +10,10 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
 class FloroRanchTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.OnGetBtnClick = () => {}, this.T8e = void 0, this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.nIu = () => {
-            SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.JumpId)
-        }
+        super(...arguments), this.Pe = void 0, this.OnGetBtnClick = () => {}, this.T8e = void 0, this.rOe =
+        () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.nIu = () => {
+                SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.JumpId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,7 +41,14 @@ class FloroRanchTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         var r = 2 === i.Status,
             s = 0 === i.Status,
             o = 1 === i.Status;
-        this.GetButton(4).RootUIComp.SetUIActive(s), this.GetItem(7).SetUIActive(s), this.GetSprite(6).SetUIActive(r), this.GetText(5).SetUIActive(o && 0 === i.JumpId), this.GetButton(8)?.RootUIComp.SetUIActive(o && 0 < i.JumpId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.TaskName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BlackCoastTheme_TaskProgress", i.Current, i.Target)
+        this.GetButton(4)
+            .RootUIComp.SetUIActive(s), this.GetItem(7)
+            .SetUIActive(s), this.GetSprite(6)
+            .SetUIActive(r), this.GetText(5)
+            .SetUIActive(o && 0 === i.JumpId), this.GetButton(8)
+            ?.RootUIComp.SetUIActive(o && 0 < i.JumpId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i
+                .TaskName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BlackCoastTheme_TaskProgress",
+                i.Current, i.Target)
     }
 }
 exports.FloroRanchTaskItem = FloroRanchTaskItem;

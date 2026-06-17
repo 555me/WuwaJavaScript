@@ -11,10 +11,12 @@ class PulseDeviceFoundation {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsPulseDeviceFoundation(e, t) {
-        return (t || new PulseDeviceFoundation).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new PulseDeviceFoundation)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPulseDeviceFoundation(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PulseDeviceFoundation).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PulseDeviceFoundation)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class PulseDeviceFoundation {
         return e.endObject()
     }
     static createPulseDeviceFoundation(e, t) {
-        return PulseDeviceFoundation.startPulseDeviceFoundation(e), PulseDeviceFoundation.addType(e, t), PulseDeviceFoundation.endPulseDeviceFoundation(e)
+        return PulseDeviceFoundation.startPulseDeviceFoundation(e), PulseDeviceFoundation.addType(e, t),
+            PulseDeviceFoundation.endPulseDeviceFoundation(e)
     }
 }
 exports.PulseDeviceFoundation = PulseDeviceFoundation;

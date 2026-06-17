@@ -11,10 +11,12 @@ class CollectComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCollectComponent(t, e) {
-        return (e || new CollectComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CollectComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCollectComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CollectComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CollectComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CollectComponent {
         return t.endObject()
     }
     static createCollectComponent(t, e, o) {
-        return CollectComponent.startCollectComponent(t), CollectComponent.addDisabled(t, e), CollectComponent.addIsDisableOneClickCollection(t, o), CollectComponent.endCollectComponent(t)
+        return CollectComponent.startCollectComponent(t), CollectComponent.addDisabled(t, e), CollectComponent
+            .addIsDisableOneClickCollection(t, o), CollectComponent.endCollectComponent(t)
     }
 }
 exports.CollectComponent = CollectComponent;

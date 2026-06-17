@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbRacingTrackMove = void 0;
 class FbRacingTrackMove {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Dbh = !1, this.Bbh = 0, this.qbh = !1, this.kbh = !1, this.qtc = !1, this.Otc = 0, this.Gbh = !1, this.Obh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Dbh = !1, this.Bbh = 0, this.qbh = !1, this
+            .kbh = !1, this.qtc = !1, this.Otc = 0, this.Gbh = !1, this.Obh = 0
     }
     static Create(t) {
         if (t) return new FbRacingTrackMove(t)

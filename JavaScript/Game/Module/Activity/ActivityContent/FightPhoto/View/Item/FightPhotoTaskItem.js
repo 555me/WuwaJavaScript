@@ -9,7 +9,8 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollViewNew");
 class FightPhotoTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.T8e = void 0, this.OnRewardBtnClick = () => {}, this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
+        super(...arguments), this.T8e = void 0, this.OnRewardBtnClick = () => {}, this.rOe = () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,8 +29,12 @@ class FightPhotoTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(t, e, i) {
         this.T8e.RefreshByData(t.RewardList, () => {
-            this.T8e.ScrollToLeft(0)
-        }), this.GetItem(6)?.SetUIActive(t.IsUnclaimed), this.GetButton(0).RootUIComp.SetUIActive(t.IsUnclaimed), this.GetItem(2).SetUIActive(t.IsFinished), this.GetText(1).SetUIActive(t.IsDoing), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.TaskName)
+                this.T8e.ScrollToLeft(0)
+            }), this.GetItem(6)
+            ?.SetUIActive(t.IsUnclaimed), this.GetButton(0)
+            .RootUIComp.SetUIActive(t.IsUnclaimed), this.GetItem(2)
+            .SetUIActive(t.IsFinished), this.GetText(1)
+            .SetUIActive(t.IsDoing), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.TaskName)
     }
 }
 exports.FightPhotoTaskItem = FightPhotoTaskItem;

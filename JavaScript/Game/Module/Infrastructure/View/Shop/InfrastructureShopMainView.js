@@ -17,13 +17,15 @@ const UE = require("ue"),
     InfrastructureShopMenuItem_1 = require("./InfrastructureShopMenuItem");
 class InfrastructureShopMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.qVl = 0, this.dqc = new PopupCaptionItem_1.PopupCaptionItem, this.U6m = void 0, this.x6m = void 0, this.B6m = e => {
-            this.U6m.GetLayoutItemList().forEach(e => {
-                e.Level === this.qVl && e.SetDeselect()
-            }), this.qVl = e, this.k6m()
-        }, this.YFi = () => {
-            this.k6m()
-        }
+        super(...arguments), this.qVl = 0, this.dqc = new PopupCaptionItem_1.PopupCaptionItem, this.U6m =
+            void 0, this.x6m = void 0, this.B6m = e => {
+                this.U6m.GetLayoutItemList()
+                    .forEach(e => {
+                        e.Level === this.qVl && e.SetDeselect()
+                    }), this.qVl = e, this.k6m()
+            }, this.YFi = () => {
+                this.k6m()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -41,15 +43,22 @@ class InfrastructureShopMainView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.YFi)
     }
     THm() {
-        return ConfigManager_1.ConfigManager.InfrastructureConfig.GetAllLevelConfigs().filter(e => 1 < e.Level).map(e => e.Level).sort((e, t) => e - t)
+        return ConfigManager_1.ConfigManager.InfrastructureConfig.GetAllLevelConfigs()
+            .filter(e => 1 < e.Level)
+            .map(e => e.Level)
+            .sort((e, t) => e - t)
     }
     async OnBeforeStartAsync() {
-        await ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopInfo(!0), await Promise.all([this.dqc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.bHm()]), await this.cQa(), this.O6m()
+        await ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopInfo(!0), await Promise
+            .all([this.dqc.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.bHm()]), await this.cQa(), this.O6m()
     }
     async cQa() {
         this.dqc.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.dqc.SetHelpBtnActive(!1), await this.dqc.SetCurrencyItemList([InfrastructureDefine_1.INFR_SHOP_CURRENCY_ID])
+        }), this.dqc.SetHelpBtnActive(!1), await this.dqc.SetCurrencyItemList([InfrastructureDefine_1
+            .INFR_SHOP_CURRENCY_ID
+        ])
     }
     async bHm() {
         this.U6m = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), () => {
@@ -63,9 +72,11 @@ class InfrastructureShopMainView extends UiViewBase_1.UiViewBase {
         })
     }
     OnStart() {
-        ModelManager_1.ModelManager.InfrastructureModel.RefreshShopHasNewRedDot(), this.qVl = this.THm()[0], this.k6m(), this.RHm(), this.U6m.GetLayoutItemList().forEach(e => {
-            e.Level === this.qVl && e.SetSelect()
-        })
+        ModelManager_1.ModelManager.InfrastructureModel.RefreshShopHasNewRedDot(), this.qVl = this.THm()[0],
+            this.k6m(), this.RHm(), this.U6m.GetLayoutItemList()
+            .forEach(e => {
+                e.Level === this.qVl && e.SetSelect()
+            })
     }
     k6m() {
         var e = ModelManager_1.ModelManager.InfrastructureModel.GetShopDataList(this.qVl);

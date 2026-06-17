@@ -11,10 +11,12 @@ class FlowTemplateMode {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsFlowTemplateMode(e, t) {
-        return (t || new FlowTemplateMode).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new FlowTemplateMode)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsFlowTemplateMode(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FlowTemplateMode).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FlowTemplateMode)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     id() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class FlowTemplateMode {
         return e.endObject()
     }
     static createFlowTemplateMode(e, t, o) {
-        return FlowTemplateMode.startFlowTemplateMode(e), FlowTemplateMode.addId(e, t), FlowTemplateMode.addCameraId(e, o), FlowTemplateMode.endFlowTemplateMode(e)
+        return FlowTemplateMode.startFlowTemplateMode(e), FlowTemplateMode.addId(e, t), FlowTemplateMode
+            .addCameraId(e, o), FlowTemplateMode.endFlowTemplateMode(e)
     }
 }
 exports.FlowTemplateMode = FlowTemplateMode;

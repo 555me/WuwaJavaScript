@@ -14,7 +14,12 @@ class TsAnimNotifySetCollisionSize extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, s) {
         e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && ((this.HalfHeight <= 0 || this.Radius <= 0) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 31, "TsAnimNotifySetCollisionSize配置了错误的大小。为避免穿墙，必须大于0", ["Actor", e.GetName()], ["HalfHeight", this.HalfHeight], ["Radius", this.Radius]), e.CharacterActorComponent.SetRadiusAndHalfHeight(this.Radius, this.HalfHeight, !1), !0)
+        return e instanceof TsBaseCharacter_1.default && ((this.HalfHeight <= 0 || this.Radius <= 0) && Log_1
+            .Log.CheckError() && Log_1.Log.Error("Character", 31,
+                "TsAnimNotifySetCollisionSize配置了错误的大小。为避免穿墙，必须大于0", ["Actor", e.GetName()], ["HalfHeight",
+                    this.HalfHeight
+                ], ["Radius", this.Radius]), e.CharacterActorComponent.SetRadiusAndHalfHeight(this.Radius,
+                this.HalfHeight, !1), !0)
     }
     GetNotifyName() {
         return "设置碰撞大小"

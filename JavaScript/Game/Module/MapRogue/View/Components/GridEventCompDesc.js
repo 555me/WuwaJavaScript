@@ -11,9 +11,10 @@ const puerts_1 = require("puerts"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class GridEventCompDesc extends UiPanelBase_1.UiPanelBase {
     constructor(i, t = 1) {
-        super(), this.StepId = i, this.StepType = t, this.CanInteractCallback = void 0, this.QYt = void 0, this.XYt = void 0, this.GZi = void 0, this.NZi = void 0, this.Po1 = 0, this.xo1 = !1, this.Do1 = () => {
-            this.xo1 = !1, this.CanInteractCallback?.(this.StepId, this.StepType)
-        }
+        super(), this.StepId = i, this.StepType = t, this.CanInteractCallback = void 0, this.QYt = void 0, this
+            .XYt = void 0, this.GZi = void 0, this.NZi = void 0, this.Po1 = 0, this.xo1 = !1, this.Do1 = () => {
+                this.xo1 = !1, this.CanInteractCallback?.(this.StepId, this.StepType)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,21 +26,31 @@ class GridEventCompDesc extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var i = this.GetText(0);
-        i.SetUIActive(!1), this.QYt = i.GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.XYt = i.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.QYt?.SetSelectorOffset(1), this.GZi = (0, puerts_1.toManualReleaseDelegate)(this.Do1), this.NZi = this.XYt.GetPlayTween().RegisterOnComplete(this.GZi), this.Po1 = CommonParamById_1.configCommonParamById.GetFloatConfig("MapRogueRandomEventTextSpeed") ?? 10
+        i.SetUIActive(!1), this.QYt = i.GetOwner()
+            .GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.XYt = i.GetOwner()
+            .GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.QYt?.SetSelectorOffset(1), this
+            .GZi = (0, puerts_1.toManualReleaseDelegate)(this.Do1), this.NZi = this.XYt.GetPlayTween()
+            .RegisterOnComplete(this.GZi), this.Po1 = CommonParamById_1.configCommonParamById.GetFloatConfig(
+                "MapRogueRandomEventTextSpeed") ?? 10
     }
     OnBeforeDestroy() {
-        this.NZi && (this.XYt?.GetPlayTween()?.UnregisterOnComplete(this.NZi), this.NZi = void 0), (0, puerts_1.releaseManualReleaseDelegate)(this.Do1), this.GZi = void 0
+        this.NZi && (this.XYt?.GetPlayTween()
+                ?.UnregisterOnComplete(this.NZi), this.NZi = void 0), (0, puerts_1.releaseManualReleaseDelegate)
+            (this.Do1), this.GZi = void 0
     }
     Uo1(i, t) {
         var s = this.GetText(3),
             e = this.GetSprite(2),
             h = this.GetItem(1);
-        StringUtils_1.StringUtils.IsEmpty(i) ? h.SetUIActive(!1) : (LguiUtil_1.LguiUtil.SetLocalTextNew(s, i), t && (s = UE.Color.FromHex(t), e.SetColor(s)), h.SetUIActive(!0))
+        StringUtils_1.StringUtils.IsEmpty(i) ? h.SetUIActive(!1) : (LguiUtil_1.LguiUtil.SetLocalTextNew(s, i),
+            t && (s = UE.Color.FromHex(t), e.SetColor(s)), h.SetUIActive(!0))
     }
     P9e(i, t) {
         var s = this.GetText(0),
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(s, i), s.SetUIActive(!0), s.GetDisplayCharLength());
-        this.XYt && (t ? this.QYt.SetSelectorOffset(0) : (s = i / this.Po1, this.QYt.SetSelectorOffset(1), this.XYt.GetPlayTween().duration = s, this.XYt.Play(), this.xo1 = !0))
+        this.XYt && (t ? this.QYt.SetSelectorOffset(0) : (s = i / this.Po1, this.QYt.SetSelectorOffset(1), this
+            .XYt.GetPlayTween()
+            .duration = s, this.XYt.Play(), this.xo1 = !0))
     }
     Refresh(i) {
         var t = ConfigManager_1.ConfigManager.MapRogueConfig.GetRogueEventStepById(this.StepId);
@@ -49,7 +60,8 @@ class GridEventCompDesc extends UiPanelBase_1.UiPanelBase {
         this.ShowAllText()
     }
     ShowAllText() {
-        this.xo1 && (this.XYt.Stop(), this.QYt.SetSelectorOffset(0), this.CanInteractCallback?.(this.StepId, this.StepType))
+        this.xo1 && (this.XYt.Stop(), this.QYt.SetSelectorOffset(0), this.CanInteractCallback?.(this.StepId,
+            this.StepType))
     }
 }
 exports.GridEventCompDesc = GridEventCompDesc;

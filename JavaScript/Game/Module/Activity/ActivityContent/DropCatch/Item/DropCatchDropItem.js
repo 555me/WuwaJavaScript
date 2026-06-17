@@ -17,7 +17,13 @@ class DropCatchDropItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, r) {
         e = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchDropItemById(e);
-        e && (this.GetItem(0)?.SetUIActive(r % 2 == 0), this.SetSpriteByPath(e.Icon, this.GetSprite(2), !1), r = 1 === e.EffectType, r = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(r ? "SP_GoldCatchItemBgRed" : "SP_GoldCatchItemBgGreen"), this.SetSpriteByPath(r, this.GetSprite(1), !1), this.GetText(3).ShowTextNew(e.Name), this.GetText(4).ShowTextNew(e.Desc))
+        e && (this.GetItem(0)
+            ?.SetUIActive(r % 2 == 0), this.SetSpriteByPath(e.Icon, this.GetSprite(2), !1), r = 1 === e
+            .EffectType, r = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(r ?
+                "SP_GoldCatchItemBgRed" : "SP_GoldCatchItemBgGreen"), this.SetSpriteByPath(r, this
+                .GetSprite(1), !1), this.GetText(3)
+            .ShowTextNew(e.Name), this.GetText(4)
+            .ShowTextNew(e.Desc))
     }
 }
 exports.DropCatchDropItem = DropCatchDropItem;

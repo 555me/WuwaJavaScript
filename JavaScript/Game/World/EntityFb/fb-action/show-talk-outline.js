@@ -11,10 +11,12 @@ class ShowTalkOutline {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsShowTalkOutline(t, i) {
-        return (i || new ShowTalkOutline).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ShowTalkOutline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsShowTalkOutline(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ShowTalkOutline).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ShowTalkOutline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     textId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class ShowTalkOutline {
         return t.endObject()
     }
     static createShowTalkOutline(t, i, e, s) {
-        return ShowTalkOutline.startShowTalkOutline(t), ShowTalkOutline.addTextId(t, i), ShowTalkOutline.addTidOutline(t, e), ShowTalkOutline.addPlotLineKey(t, s), ShowTalkOutline.endShowTalkOutline(t)
+        return ShowTalkOutline.startShowTalkOutline(t), ShowTalkOutline.addTextId(t, i), ShowTalkOutline
+            .addTidOutline(t, e), ShowTalkOutline.addPlotLineKey(t, s), ShowTalkOutline.endShowTalkOutline(t)
     }
 }
 exports.ShowTalkOutline = ShowTalkOutline;

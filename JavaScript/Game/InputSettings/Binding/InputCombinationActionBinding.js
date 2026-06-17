@@ -8,11 +8,14 @@ const Info_1 = require("../../../Core/Common/Info"),
     InputBindingDefine_1 = require("./InputBindingDefine");
 class InputCombinationActionBinding {
     constructor() {
-        this.hEe = new Map, this.lEe = new Map, this.uEe = new Map, this.cEe = -0, this.ZMe = void 0, this.S_f = new Map, this.M_f = new Map, this.P_f = new Map, this.A_f = new Map, this.D_f = new Map, this.ConfigBindingType = 0, this.CurrentBindingType = 0
+        this.hEe = new Map, this.lEe = new Map, this.uEe = new Map, this.cEe = -0, this.ZMe = void 0, this.S_f =
+            new Map, this.M_f = new Map, this.P_f = new Map, this.A_f = new Map, this.D_f = new Map, this
+            .ConfigBindingType = 0, this.CurrentBindingType = 0
     }
     M2g(t) {
         var i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(t);
-        if (this.ConfigBindingType = i.ExclusiveType, this.CurrentBindingType = i.ExclusiveType, 0 === this.ConfigBindingType)
+        if (this.ConfigBindingType = i.ExclusiveType, this.CurrentBindingType = i.ExclusiveType, 0 === this
+            .ConfigBindingType)
             for (const m of InputBindingDefine_1.inputBindingTypesArray) {
                 var e, s, a, n, r = new Map,
                     h = new Map,
@@ -33,9 +36,12 @@ class InputCombinationActionBinding {
     }
     E2g(t) {
         t = ConfigManager_1.ConfigManager.InputSettingsConfig.GetActionMappingConfigByActionName(t);
-        if (this.ConfigBindingType = t?.ExclusiveType ?? 0, this.CurrentBindingType = t?.ExclusiveType ?? 0, 0 === this.ConfigBindingType)
-            for (const i of InputBindingDefine_1.inputBindingTypesArray) this.A_f.set(i, new Map), this.D_f.set(i, new Map), this.P_f.set(i, new Map);
-        else this.A_f.set(this.ConfigBindingType, new Map), this.D_f.set(this.ConfigBindingType, new Map), this.P_f.set(this.ConfigBindingType, new Map)
+        if (this.ConfigBindingType = t?.ExclusiveType ?? 0, this.CurrentBindingType = t?.ExclusiveType ?? 0, 0 ===
+            this.ConfigBindingType)
+            for (const i of InputBindingDefine_1.inputBindingTypesArray) this.A_f.set(i, new Map), this.D_f.set(i,
+                new Map), this.P_f.set(i, new Map);
+        else this.A_f.set(this.ConfigBindingType, new Map), this.D_f.set(this.ConfigBindingType, new Map), this.P_f
+            .set(this.ConfigBindingType, new Map)
     }
     Initialize(t, i, e) {
         this.ZMe = t, this.cEe = i, e ? this.M2g(t) : this.E2g(t)
@@ -44,7 +50,8 @@ class InputCombinationActionBinding {
         this.CurrentBindingType = t
     }
     Clear() {
-        this.hEe.clear(), this.lEe.clear(), this.uEe.clear(), this.ZMe = void 0, this.P_f.clear(), this.A_f.clear(), this.D_f.clear()
+        this.hEe.clear(), this.lEe.clear(), this.uEe.clear(), this.ZMe = void 0, this.P_f.clear(), this.A_f.clear(),
+            this.D_f.clear()
     }
     SwitchKeysByBindingType(t) {
         var i = this.A_f.get(t) ?? this.A_f.get(0),
@@ -60,15 +67,25 @@ class InputCombinationActionBinding {
         }
     }
     AddKey(t, i, e) {
-        this.U_f(e).set(t, i), this.CurrentBindingType === e && this.uEe.set(t, i);
+        this.U_f(e)
+            .set(t, i), this.CurrentBindingType === e && this.uEe.set(t, i);
         var s = InputSettings_1.InputSettings.GetKey(t);
-        s && ((s.IsKeyboardKey || s.IsMouseButton) && (this.x_f(e).set(t, i), this.CurrentBindingType === e) && this.hEe.set(t, i), s.IsGamepadKey) && (this.B_f(e).set(t, i), this.CurrentBindingType === e) && this.lEe.set(t, i)
+        s && ((s.IsKeyboardKey || s.IsMouseButton) && (this.x_f(e)
+            .set(t, i), this.CurrentBindingType === e) && this.hEe.set(t, i), s.IsGamepadKey) && (this.B_f(e)
+            .set(t, i), this.CurrentBindingType === e) && this.lEe.set(t, i)
     }
     AddKeyEmptyData(t) {
-        this.U_f(t).clear(), this.CurrentBindingType === t && this.uEe.clear(), this.x_f(t).clear(), this.CurrentBindingType === t && this.hEe.clear(), this.B_f(t).clear(), this.CurrentBindingType === t && this.lEe.clear()
+        this.U_f(t)
+            .clear(), this.CurrentBindingType === t && this.uEe.clear(), this.x_f(t)
+            .clear(), this.CurrentBindingType === t && this.hEe.clear(), this.B_f(t)
+            .clear(), this.CurrentBindingType === t && this.lEe.clear()
     }
     RemoveKey(t, i) {
-        return this.P_f.get(i)?.delete(t), this.A_f.get(i)?.delete(t), this.D_f.get(i)?.delete(t), this.CurrentBindingType === i && (this.uEe.delete(t), this.hEe.delete(t), this.lEe.delete(t), !0)
+        return this.P_f.get(i)
+            ?.delete(t), this.A_f.get(i)
+            ?.delete(t), this.D_f.get(i)
+            ?.delete(t), this.CurrentBindingType === i && (this.uEe.delete(t), this.hEe.delete(t), this.lEe.delete(
+                t), !0)
     }
     GetKeyMapByBindingType(t, i) {
         i = this.lng(i);
@@ -168,10 +185,12 @@ class InputCombinationActionBinding {
             for (var [e, s] of i) t.push(e), t.push(s)
     }
     GetCurrentPlatformKeyNameMap(t) {
-        Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameMap(t, this.CurrentBindingType) : Info_1.Info.IsInGamepad() && this.GetGamepadKeyNameMapByBindingType(t, this.CurrentBindingType)
+        Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameMap(t, this.CurrentBindingType) : Info_1.Info.IsInGamepad() &&
+            this.GetGamepadKeyNameMapByBindingType(t, this.CurrentBindingType)
     }
     GetCurrentPlatformKeyNameList(t) {
-        Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameList(t, this.CurrentBindingType) : Info_1.Info.IsInGamepad() && this.GetGamepadKeyNameList(t, this.CurrentBindingType)
+        Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameList(t, this.CurrentBindingType) : Info_1.Info
+        .IsInGamepad() && this.GetGamepadKeyNameList(t, this.CurrentBindingType)
     }
     GetCurrentGamepadKeyNameList(t) {
         this.GetGamepadKeyNameList(t, this.CurrentBindingType)

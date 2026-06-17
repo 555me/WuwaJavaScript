@@ -15,14 +15,16 @@ class SCreatureGenNavAssistAreaExportDefine {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsSCreatureGenNavAssistAreaExportDefine(t, e) {
-        return (e || new SCreatureGenNavAssistAreaExportDefine).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SCreatureGenNavAssistAreaExportDefine)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     GetPointsAt(t, e) {
         return this.points(t)
     }
     points(t, e) {
         var s = this.J7.__offset(this.z7, 4);
-        return s ? (e || new IntVector_1.IntVector).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new IntVector_1.IntVector)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     pointsLength() {
         var t = this.J7.__offset(this.z7, 4);

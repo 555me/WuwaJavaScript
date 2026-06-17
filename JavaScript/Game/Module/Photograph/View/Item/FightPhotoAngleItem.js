@@ -17,7 +17,13 @@ class FightPhotoAngleItem extends AutoAttachItem_1.AutoAttachItem {
     }
     OnRefreshItem(t) {
         var e;
-        void 0 === t ? (this.GetItem(0)?.SetUIActive(!0), this.GetItem(1)?.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!1)) : (e = t % 10 == 0, t = 0 === t, this.GetItem(0)?.SetUIActive(!e), this.GetItem(1)?.SetUIActive(e), this.GetItem(2)?.SetUIActive(t))
+        void 0 === t ? (this.GetItem(0)
+            ?.SetUIActive(!0), this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(2)
+            ?.SetUIActive(!1)) : (e = t % 10 == 0, t = 0 === t, this.GetItem(0)
+            ?.SetUIActive(!e), this.GetItem(1)
+            ?.SetUIActive(e), this.GetItem(2)
+            ?.SetUIActive(t))
     }
     OnSelect() {
         var t = this.AllData?.[this.CurrentShowItemIndex];

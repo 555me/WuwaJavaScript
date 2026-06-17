@@ -11,10 +11,12 @@ class UnlockDungeonEntry {
         return this.bb_pos = n, this.bb = t, this
     }
     static getRootAsUnlockDungeonEntry(n, t) {
-        return (t || new UnlockDungeonEntry).__init(n.readInt32(n.position()) + n.position(), n)
+        return (t || new UnlockDungeonEntry)
+            .__init(n.readInt32(n.position()) + n.position(), n)
     }
     static getSizePrefixedRootAsUnlockDungeonEntry(n, t) {
-        return n.setPosition(n.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new UnlockDungeonEntry).__init(n.readInt32(n.position()) + n.position(), n)
+        return n.setPosition(n.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new UnlockDungeonEntry)
+            .__init(n.readInt32(n.position()) + n.position(), n)
     }
     dungeonEntryId() {
         var n = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class UnlockDungeonEntry {
         return n.endObject()
     }
     static createUnlockDungeonEntry(n, t) {
-        return UnlockDungeonEntry.startUnlockDungeonEntry(n), UnlockDungeonEntry.addDungeonEntryId(n, t), UnlockDungeonEntry.endUnlockDungeonEntry(n)
+        return UnlockDungeonEntry.startUnlockDungeonEntry(n), UnlockDungeonEntry.addDungeonEntryId(n, t),
+            UnlockDungeonEntry.endUnlockDungeonEntry(n)
     }
 }
 exports.UnlockDungeonEntry = UnlockDungeonEntry;

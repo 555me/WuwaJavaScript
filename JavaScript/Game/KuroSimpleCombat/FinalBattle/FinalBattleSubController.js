@@ -36,21 +36,36 @@ class FinalBattleSubController extends KscSubControllerBase_1.KscSubControllerBa
         ControllerHolder_1.ControllerHolder.DamageUiController.UpdateKscWorld()
     }
     OnWorldReset() {
-        this.ClearBulletWorld(), this.GetModel().BulletDataTable = void 0
+        this.ClearBulletWorld(), this.GetModel()
+            .BulletDataTable = void 0
     }
     AddKscPlayerEntity() {}
     w20() {
         var e, t, r = this.GetModel(),
             o = r.GetBulletDtPath();
-        o ? (e = ResourceSystem_1.ResourceSystem.Load(o, UE.DataTable))?.IsValid() ? (r.BulletDataTable = e, (t = ModelManager_1.ModelManager.BulletModel?.GetKuroBulletWorld()) && t.AddCommonBulletDataTable(e)) : (r.BulletDataTable = void 0, KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "FinalBattle加载子弹DT失败", ["Path", o])) : r.BulletDataTable = void 0
+        o ? (e = ResourceSystem_1.ResourceSystem.Load(o, UE.DataTable))
+            ?.IsValid() ? (r.BulletDataTable = e, (t = ModelManager_1.ModelManager.BulletModel
+                ?.GetKuroBulletWorld()) && t.AddCommonBulletDataTable(e)) : (r.BulletDataTable = void 0,
+                KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "FinalBattle加载子弹DT失败", ["Path", o])
+                ) : r.BulletDataTable = void 0
     }
     OnEntityRemoved(e, t) {
-        var r, o, l = this.GetModel().GetEntity(e.CreatureDataId);
-        l && (r = Protocol_1.Aki.Protocol.RWc.create(), (o = Protocol_1.Aki.Protocol.Gks.create()).X = e.Location.X, o.Y = e.Location.Y, o.Z = e.Location.Z, r.DJc = o, 1 === l.EntityType ? ((o = Protocol_1.Aki.Protocol.$90.create()).F4n = e.CreatureDataId, r.V90 = o) : 2 === l.EntityType && ((o = Protocol_1.Aki.Protocol.W90.create()).F4n = e.CreatureDataId, r.H90 = o), t[e.CreatureDataId] = r)
+        var r, o, l = this.GetModel()
+            .GetEntity(e.CreatureDataId);
+        l && (r = Protocol_1.Aki.Protocol.RWc.create(), (o = Protocol_1.Aki.Protocol.Gks.create())
+            .X = e.Location.X, o.Y = e.Location.Y, o.Z = e.Location.Z, r.DJc = o, 1 === l.EntityType ? ((o =
+                    Protocol_1.Aki.Protocol.$90.create())
+                .F4n = e.CreatureDataId, r.V90 = o) : 2 === l.EntityType && ((o = Protocol_1.Aki.Protocol
+                    .W90.create())
+                .F4n = e.CreatureDataId, r.H90 = o), t[e.CreatureDataId] = r)
     }
     SyncPlayerTransform() {
         var e;
-        this.GetModel().KscPlayerEntity && (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && e.Entity && (e = e.Entity.GetComponent(3).Actor.D_GetTransform(), this.GetModel().KscPlayerEntity?.SetTransformByWorld(e))
+        this.GetModel()
+            .KscPlayerEntity && (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && e.Entity &&
+            (e = e.Entity.GetComponent(3)
+                .Actor.D_GetTransform(), this.GetModel()
+                .KscPlayerEntity?.SetTransformByWorld(e))
     }
 }
 exports.FinalBattleSubController = FinalBattleSubController;

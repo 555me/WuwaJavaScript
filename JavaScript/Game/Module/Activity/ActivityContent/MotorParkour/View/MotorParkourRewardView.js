@@ -14,20 +14,21 @@ const UE = require("ue"),
     MotorParkourTaskTabItem_1 = require("./Item/MotorParkourTaskTabItem");
 class MotorParkourRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.mFi = [], this.lbf = void 0, this.Ny1 = void 0, this.ubf = void 0, this.wNe = () => {
-            this.Ny1.RefreshAllGridProxies(), this.Ooh()
-        }, this.HEu = e => {
-            this.lbf = e;
-            e = this.mFi.findIndex(e => e.Id === this.lbf.Id);
-            this.Ny1.SelectGridProxy(e), this.Ooh()
-        }, this.Hwn = () => {
-            var e = new MotorParkourTaskTabItem_1.MotorParkourTaskTabItem;
-            return e.OnToggleCallback = this.HEu, e
-        }, this.kou = () => {
-            return new MotorParkourTaskItem_1.MotorParkourTaskItem
-        }, this.AMo = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.CNe = void 0, this.mFi = [], this.lbf = void 0, this.Ny1 = void 0, this.ubf =
+            void 0, this.wNe = () => {
+                this.Ny1.RefreshAllGridProxies(), this.Ooh()
+            }, this.HEu = e => {
+                this.lbf = e;
+                e = this.mFi.findIndex(e => e.Id === this.lbf.Id);
+                this.Ny1.SelectGridProxy(e), this.Ooh()
+            }, this.Hwn = () => {
+                var e = new MotorParkourTaskTabItem_1.MotorParkourTaskTabItem;
+                return e.OnToggleCallback = this.HEu, e
+            }, this.kou = () => {
+                return new MotorParkourTaskItem_1.MotorParkourTaskItem
+            }, this.AMo = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -48,14 +49,21 @@ class MotorParkourRewardView extends UiTickViewBase_1.UiTickViewBase {
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
         this.CNe = e.ActivityData;
-        new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)).SetCloseCallBack(this.AMo), this.Ny1 = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(3).GetOwner(), this.Hwn), this.ubf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4), this.GetItem(6).GetOwner(), this.kou);
+        new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0))
+            .SetCloseCallBack(this.AMo), this.Ny1 = new LoopScrollView_1.LoopScrollView(this
+                .GetLoopScrollViewComponent(1), this.GetItem(3)
+                .GetOwner(), this.Hwn), this.ubf = new LoopScrollView_1.LoopScrollView(this
+                .GetLoopScrollViewComponent(4), this.GetItem(6)
+                .GetOwner(), this.kou);
         var t = [];
-        this.mFi = this.CNe.GetLevelDataList(), t.push(this.Ny1.RefreshByDataAsync(this.mFi)), await Promise.all(t), this.lbf = e.SelectLevelData, this.HEu(this.lbf)
+        this.mFi = this.CNe.GetLevelDataList(), t.push(this.Ny1.RefreshByDataAsync(this.mFi)), await Promise
+            .all(t), this.lbf = e.SelectLevelData, this.HEu(this.lbf)
     }
     OnTick(e) {
         var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"),
             t = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.EndShowTime, t);
-        this.GetText(7)?.SetText(t)
+        this.GetText(7)
+            ?.SetText(t)
     }
     Ooh() {
         var e = this.lbf.TaskList;

@@ -33,12 +33,15 @@ class FeedbackRewardStartView extends UiViewBase_1.UiViewBase {
         if (!(e.length <= 0)) {
             var r = e[e.length - 1];
             const n = ConfigManager_1.ConfigManager.FeedbackRewardConfig.GetGivebackScoreRewardById(r);
-            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "FeedBackReward_StartView_Text", ModelManager_1.ModelManager.FeedbackRewardModel.CurrentPointCount, n?.Target), this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.sGe);
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "FeedBackReward_StartView_Text", ModelManager_1
+                    .ModelManager.FeedbackRewardModel.CurrentPointCount, n?.Target), this.H3e =
+                new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.sGe);
             var i, a, t = [];
             for (const s of e) {
                 const n = ConfigManager_1.ConfigManager.FeedbackRewardConfig.GetGivebackScoreRewardById(s);
                 if (n)
-                    for ([i, a] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(n.DropId).DropPreview) {
+                    for ([i, a] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(n.DropId)
+                        .DropPreview) {
                         var o = [{
                             ItemId: i,
                             IncId: 0
@@ -48,7 +51,8 @@ class FeedbackRewardStartView extends UiViewBase_1.UiViewBase {
                     }
             }
             this.H3e.RefreshByData(t, () => {
-                for (const e of this.H3e?.GetLayoutItemList() ?? []) e.BindOnCanExecuteChange(() => !1), e.SetAllowClickBack(!1)
+                for (const e of this.H3e?.GetLayoutItemList() ?? []) e.BindOnCanExecuteChange(() => !1),
+                    e.SetAllowClickBack(!1)
             })
         }
     }

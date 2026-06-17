@@ -33,10 +33,13 @@ class AdventureGuideConfig extends ConfigBase_1.ConfigBase {
     OnInit() {
         var e = this.GetPreOpenDetectionConfAll();
         if (e)
-            for (const r of e) this.KQl.has(r.DetectionId) || this.KQl.set(r.DetectionId, []), this.KQl.get(r.DetectionId).push(r);
+            for (const r of e) this.KQl.has(r.DetectionId) || this.KQl.set(r.DetectionId, []), this.KQl.get(r
+                    .DetectionId)
+                .push(r);
         var n, e = LevelPlayInfoMappingConfigAll_1.configLevelPlayInfoMappingConfigAll.GetConfigList();
         if (e)
-            for (const t of e) t.Type !== ILevelPlay_1.ELevelPlayInfoMappingType.NightmareSpawnPoint || (n = JSON.parse(t.Data), this.UDu.has(n.LevelPlayId)) || this.UDu.set(n.LevelPlayId, n);
+            for (const t of e) t.Type !== ILevelPlay_1.ELevelPlayInfoMappingType.NightmareSpawnPoint || (n =
+                JSON.parse(t.Data), this.UDu.has(n.LevelPlayId)) || this.UDu.set(n.LevelPlayId, n);
         return !0
     }
     GetPreOpenDetectionConfListByDetectionId(e, n) {
@@ -57,7 +60,8 @@ class AdventureGuideConfig extends ConfigBase_1.ConfigBase {
         return AdventureTaskAll_1.configAdventureTaskAll.GetConfigList()
     }
     GetDropShowInfo(e) {
-        return DropPackageById_1.configDropPackageById.GetConfig(e).DropPreview
+        return DropPackageById_1.configDropPackageById.GetConfig(e)
+            .DropPreview
     }
     GetShowReward(n, r) {
         var t = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
@@ -123,12 +127,14 @@ class AdventureGuideConfig extends ConfigBase_1.ConfigBase {
         return SilentAreaDetectionById_1.configSilentAreaDetectionById.GetConfig(e)
     }
     GetMaxChapter() {
-        var e = ConfigCommon_1.ConfigCommon.ToList(AdventureTaskChapterAll_1.configAdventureTaskChapterAll.GetConfigList());
+        var e = ConfigCommon_1.ConfigCommon.ToList(AdventureTaskChapterAll_1.configAdventureTaskChapterAll
+            .GetConfigList());
         return e.sort((e, n) => n.Id - e.Id), e[0].Id
     }
     GetMaxDungeonLevel(e) {
         let n = 0;
-        for (const t of InstanceDungeonEntranceById_1.configInstanceDungeonEntranceById.GetConfig(e).InstanceDungeonList) {
+        for (const t of InstanceDungeonEntranceById_1.configInstanceDungeonEntranceById.GetConfig(e)
+                .InstanceDungeonList) {
             var r = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(t),
                 r = r.DifficultyLevel[r.DifficultyLevel.length - 1];
             r > n && (n = r)
@@ -136,7 +142,8 @@ class AdventureGuideConfig extends ConfigBase_1.ConfigBase {
         return n
     }
     GetSecondaryGuideDataTextById(e) {
-        return SecondaryGuideDataById_1.configSecondaryGuideDataById.GetConfig(e).Text
+        return SecondaryGuideDataById_1.configSecondaryGuideDataById.GetConfig(e)
+            .Text
     }
     GetSecondaryGuideDataConf(e) {
         return SecondaryGuideDataById_1.configSecondaryGuideDataById.GetConfig(e)

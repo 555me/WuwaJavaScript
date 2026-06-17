@@ -11,10 +11,12 @@ class VolumeTriggerShape {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsVolumeTriggerShape(e, r) {
-        return (r || new VolumeTriggerShape).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new VolumeTriggerShape)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsVolumeTriggerShape(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new VolumeTriggerShape).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new VolumeTriggerShape)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class VolumeTriggerShape {
         return e.endObject()
     }
     static createVolumeTriggerShape(e, r, t) {
-        return VolumeTriggerShape.startVolumeTriggerShape(e), VolumeTriggerShape.addType(e, r), VolumeTriggerShape.addVolumeKey(e, t), VolumeTriggerShape.endVolumeTriggerShape(e)
+        return VolumeTriggerShape.startVolumeTriggerShape(e), VolumeTriggerShape.addType(e, r), VolumeTriggerShape
+            .addVolumeKey(e, t), VolumeTriggerShape.endVolumeTriggerShape(e)
     }
 }
 exports.VolumeTriggerShape = VolumeTriggerShape;

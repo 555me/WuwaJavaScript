@@ -12,10 +12,12 @@ class RenjuConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsRenjuConfig(t, i) {
-        return (i || new RenjuConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RenjuConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRenjuConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RenjuConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RenjuConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     controller(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -39,11 +41,14 @@ class RenjuConfig {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     actions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 12);
-        return s ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -87,7 +92,9 @@ class RenjuConfig {
         return t.endObject()
     }
     static createRenjuConfig(t, i, s, n, e, r) {
-        return RenjuConfig.startRenjuConfig(t), RenjuConfig.addController(t, i), RenjuConfig.addOrder(t, s), RenjuConfig.addRenjuCount(t, n), RenjuConfig.addEntityIds(t, e), RenjuConfig.addActions(t, r), RenjuConfig.endRenjuConfig(t)
+        return RenjuConfig.startRenjuConfig(t), RenjuConfig.addController(t, i), RenjuConfig.addOrder(t, s),
+            RenjuConfig.addRenjuCount(t, n), RenjuConfig.addEntityIds(t, e), RenjuConfig.addActions(t, r),
+            RenjuConfig.endRenjuConfig(t)
     }
 }
 exports.RenjuConfig = RenjuConfig;

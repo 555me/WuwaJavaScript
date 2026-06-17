@@ -26,13 +26,16 @@ class ButtonAndTextItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, t)
     }
     SetText(e) {
-        this.GetText(1).SetText(e)
+        this.GetText(1)
+            .SetText(e)
     }
     SetTextColor(e) {
-        this.GetText(1).SetColor(e)
+        this.GetText(1)
+            .SetColor(e)
     }
     RefreshEnable(e) {
-        this.GetButton(0).SetSelfInteractive(e)
+        this.GetButton(0)
+            .SetSelfInteractive(e)
     }
     BindCallback(e) {
         this.G6e || (this.G6e = e)

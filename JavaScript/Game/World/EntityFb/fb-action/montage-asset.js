@@ -11,10 +11,12 @@ class MontageAsset {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsMontageAsset(t, s) {
-        return (s || new MontageAsset).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new MontageAsset)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMontageAsset(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new MontageAsset).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new MontageAsset)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class MontageAsset {
         return t.endObject()
     }
     static createMontageAsset(t, s, e) {
-        return MontageAsset.startMontageAsset(t), MontageAsset.addType(t, s), MontageAsset.addAsset(t, e), MontageAsset.endMontageAsset(t)
+        return MontageAsset.startMontageAsset(t), MontageAsset.addType(t, s), MontageAsset.addAsset(t, e),
+            MontageAsset.endMontageAsset(t)
     }
 }
 exports.MontageAsset = MontageAsset;

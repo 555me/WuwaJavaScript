@@ -20,9 +20,16 @@ class LevelFlowFadeOutScreen extends LevelFlowActionBase_1.LevelFlowActionBase {
     }
     OnExecute() {
         var e;
-        this.jwu ? (e = this.jwu, ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, 1 === ModelManager_1.ModelManager.PlotModel.BlackScreenType && "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, !1, this.yDe) : (Global_1.Global.CharacterCameraManager.FadeAmount = 0, ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "LevelFlowFadeOutScreen", () => {
-            this.FinishExecute(!0), ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 0, ModelManager_1.ModelManager.PlotModel.LastPlotAspect = PlotModel_1.INVALID_NUM, ModelManager_1.ModelManager.PlotModel.LastPlotColor = PlotModel_1.INVALID_NUM
-        }, e?.Ease?.Duration))) : this.FinishExecute(!1)
+        this.jwu ? (e = this.jwu, ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, 1 === ModelManager_1
+            .ModelManager.PlotModel.BlackScreenType && "LevelC" === ModelManager_1.ModelManager.PlotModel
+            .PlotConfig.PlotLevel ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .PlotViewBgFadeBlackScreen, !1, this.yDe) : (Global_1.Global.CharacterCameraManager
+                .FadeAmount = 0, ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0,
+                    "LevelFlowFadeOutScreen", () => {
+                        this.FinishExecute(!0), ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 0,
+                            ModelManager_1.ModelManager.PlotModel.LastPlotAspect = PlotModel_1.INVALID_NUM,
+                            ModelManager_1.ModelManager.PlotModel.LastPlotColor = PlotModel_1.INVALID_NUM
+                    }, e?.Ease?.Duration))) : this.FinishExecute(!1)
     }
 }
 exports.LevelFlowFadeOutScreen = LevelFlowFadeOutScreen;

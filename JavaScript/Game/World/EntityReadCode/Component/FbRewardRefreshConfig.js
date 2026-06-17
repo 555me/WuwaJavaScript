@@ -12,7 +12,9 @@ class FbRewardRefreshConfig {
     }
     get RefreshType() {
         var e, s;
-        return !this.cxc && (this.cxc = !0, e = this.FbDataInternal.refreshTypeType(), s = UnionRefreshRuleHelper_1.UnionRefreshRuleHelper.GetUnionRefreshRuleObject(e)) && (this.uxc = UnionRefreshRuleHelper_1.UnionRefreshRuleHelper.ReadUnionRefreshRule(e, this.FbDataInternal.refreshType(s))), this.uxc
+        return !this.cxc && (this.cxc = !0, e = this.FbDataInternal.refreshTypeType(), s = UnionRefreshRuleHelper_1
+            .UnionRefreshRuleHelper.GetUnionRefreshRuleObject(e)) && (this.uxc = UnionRefreshRuleHelper_1
+            .UnionRefreshRuleHelper.ReadUnionRefreshRule(e, this.FbDataInternal.refreshType(s))), this.uxc
     }
     get MaxCount() {
         return this.dxc || (this.dxc = !0, this.mxc = this.FbDataInternal.maxCount()), this.mxc

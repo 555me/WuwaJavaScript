@@ -31,13 +31,17 @@ class WheelTowerSeasonOverviewView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(this.msv), this.lqe.SetHelpBtnActive(!1)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner()), this.lqe.SetCloseCallBack(this.msv), this.lqe.SetHelpBtnActive(!1)
     }
     OnStart() {
-        this.dsv = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Bqe), this.gsv()
+        this.dsv = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this
+            .Bqe), this.gsv()
     }
     gsv() {
-        var e = (ConfigManager_1.ConfigManager.WheelTowerConfig.GetAllSeasonConfigs() ?? []).map(e => e.Id);
+        var e = (ConfigManager_1.ConfigManager.WheelTowerConfig.GetAllSeasonConfigs() ?? [])
+            .map(e => e.Id);
         this.dsv?.RefreshByData(e)
     }
 }

@@ -21,7 +21,8 @@ class FbConditionGroup {
                 for (let i = 0; i < t; ++i) {
                     var o = this.FbDataInternal.conditionsExtType(i),
                         n = UnionCondition2Helper_1.UnionCondition2Helper.GetUnionCondition2Object(o),
-                        o = UnionCondition2Helper_1.UnionCondition2Helper.ReadUnionCondition2(o, this.FbDataInternal.conditions(i, n));
+                        o = UnionCondition2Helper_1.UnionCondition2Helper.ReadUnionCondition2(o, this.FbDataInternal
+                            .conditions(i, n));
                     void 0 !== o && this.rch.push(o)
                 }
         }

@@ -17,14 +17,16 @@ class CommonCostItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdateItem(e, t) {
-        this.ETt = e, this.t6 = t, this.SetItemIcon(this.GetTexture(2), e), this.GetText(1).SetText(t.toString())
+        this.ETt = e, this.t6 = t, this.SetItemIcon(this.GetTexture(2), e), this.GetText(1)
+            .SetText(t.toString())
     }
     RefreshCountEnableState() {
         var e = this.GetText(1);
         e.SetChangeColor(!this.IsEnough, e.changeColor)
     }
     get IsEnough() {
-        return 0 !== this.ETt && ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ETt) >= this.t6
+        return 0 !== this.ETt && ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ETt) >=
+            this.t6
     }
 }
 exports.CommonCostItem = CommonCostItem;

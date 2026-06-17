@@ -14,7 +14,8 @@ class FbCloseFlowTemplate {
         return this.$Mh || (this.$Mh = !0, this.XMh = this.FbDataInternal.isResetPosition()), this.XMh
     }
     get EndState() {
-        return this.D1_ || (this.D1_ = !0, this.B1_ = FbEndState_1.FbEndState.Create(this.FbDataInternal.endState())), this.B1_
+        return this.D1_ || (this.D1_ = !0, this.B1_ = FbEndState_1.FbEndState.Create(this.FbDataInternal
+        .endState())), this.B1_
     }
 }
 exports.FbCloseFlowTemplate = FbCloseFlowTemplate;

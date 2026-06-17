@@ -32,7 +32,8 @@ class TeleportIntercept {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsTeleportIntercept(t, i) {
-        return (i || new TeleportIntercept).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TeleportIntercept)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     interceptid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -71,7 +72,9 @@ class TeleportIntercept {
     }
     targetpositionArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.TeleportIntercept = TeleportIntercept;

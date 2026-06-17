@@ -10,7 +10,8 @@ class DropCatchGameplayRoleMgr extends DropCatchGameplayBaseMgr_1.DropCatchGamep
         super(...arguments), this.BB_ = void 0
     }
     Init() {
-        var e = this.Context.GetProxy().GetGameplayConfig();
+        var e = this.Context.GetProxy()
+            .GetGameplayConfig();
         e ? (this.BB_ || (this.BB_ = new DropCatchGameplayRole_1.DropCatchGameplayRole), this.BB_.Init({
             RoleId: e.RoleId,
             Context: this.Context

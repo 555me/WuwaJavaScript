@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbDynamicBulletConfig = void 0;
 class FbDynamicBulletConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.p0h = !1, this.nXs = 0, this.DKh = !1, this.BKh = void 0, this.q$h = !1, this.k$h = void 0
+        this.FbDataInternal = t, this.p0h = !1, this.nXs = 0, this.DKh = !1, this.BKh = void 0, this.q$h = !1, this
+            .k$h = void 0
     }
     static Create(t) {
         if (t) return new FbDynamicBulletConfig(t)

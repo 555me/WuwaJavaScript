@@ -28,18 +28,22 @@ class AvignonActivityMainView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.AvignonProtocolData = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetTitle(this.AvignonProtocolData.GetTitle()), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseCallBack(this.AMo);
+        this.AvignonProtocolData = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this
+            .GetItem(0)), this.lqe.SetTitle(this.AvignonProtocolData.GetTitle()), this.lqe.SetHelpBtnActive(
+            !1), this.lqe.SetCloseCallBack(this.AMo);
         var e = ConfigManager_1.ConfigManager.AvignonConfig.GetStageConfigAll();
         if (e) {
             var t = [];
             for (let i = 0; i < e?.length; i++) {
                 var s = new AvignonStageItem_1.AvignonStageItem;
-                t.push(s.CreateThenShowByActorAsync(this.GetItem(1 + i).GetOwner(), e[i].Id))
+                t.push(s.CreateThenShowByActorAsync(this.GetItem(1 + i)
+                    .GetOwner(), e[i].Id))
             }
             await Promise.all(t)
         }
         var i = this.AvignonProtocolData.IsAllStagesUnlock();
-        this.GetButton(4).RootUIComp.SetUIActive(!i)
+        this.GetButton(4)
+            .RootUIComp.SetUIActive(!i)
     }
 }
 exports.AvignonActivityMainView = AvignonActivityMainView;

@@ -13,7 +13,8 @@ class TsAnimNotifySendGamePlayEventToRole extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, t) {
         var o = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        return !!o && !!(o = o.GetComponent(19))?.Valid && (o.SendGameplayEventToActor(this.事件Tag), !0)
+        return !!o && !!(o = o.GetComponent(19))
+            ?.Valid && (o.SendGameplayEventToActor(this.事件Tag), !0)
     }
     GetNotifyName() {
         return "发送动画通知广播给主控角色"

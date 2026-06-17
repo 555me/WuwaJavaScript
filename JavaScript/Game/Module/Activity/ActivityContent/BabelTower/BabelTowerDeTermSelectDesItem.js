@@ -9,9 +9,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class BabelTowerDeTermSelectDesItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.DeTermId = 0, this.LevelSequencePlayer = void 0, this.OnClickCallBack = void 0, this.YP = () => {
-            this.OnClickCallBack?.(this.DeTermId)
-        }
+        super(...arguments), this.DeTermId = 0, this.LevelSequencePlayer = void 0, this.OnClickCallBack =
+            void 0, this.YP = () => {
+                this.OnClickCallBack?.(this.DeTermId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,10 +30,13 @@ class BabelTowerDeTermSelectDesItem extends GridProxyAbstract_1.GridProxyAbstrac
     Refresh(e, t, i) {
         this.DeTermId = e;
         e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.DesText), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.NameText), this.GetText(1).SetText(e.Star + ""), this.LevelSequencePlayer?.StopCurrentSequence(!1, !0)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.DesText), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(4), e.NameText), this.GetText(1)
+            .SetText(e.Star + ""), this.LevelSequencePlayer?.StopCurrentSequence(!1, !0)
     }
     PlayChoseSequence() {
-        this.LevelSequencePlayer?.StopCurrentSequence(!1, !0), this.LevelSequencePlayer?.PlayLevelSequenceByName("Loop_Center_Once")
+        this.LevelSequencePlayer?.StopCurrentSequence(!1, !0), this.LevelSequencePlayer
+            ?.PlayLevelSequenceByName("Loop_Center_Once")
     }
 }
 exports.BabelTowerDeTermSelectDesItem = BabelTowerDeTermSelectDesItem;

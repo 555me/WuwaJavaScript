@@ -20,7 +20,8 @@ class CommonEquippedItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), e, ...t)
     }
     SetCurrentEquippedState(e) {
-        this.GetItem(0).SetUIActive(e)
+        this.GetItem(0)
+            .SetUIActive(e)
     }
     SetIconRootItemState(e) {
         this.RootItem.SetUIActive(e)

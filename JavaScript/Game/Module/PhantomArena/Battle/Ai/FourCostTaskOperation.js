@@ -10,7 +10,8 @@ class FourCostTaskOperation extends NpcAiOperation_1.NpcAiOperation {
     }
     async ExecuteAiOperation(e) {
         var r = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData;
-        r.RefreshHandCardNum(this.Info.Hg1, !1), r.RefreshCardLibraryNum(this.Info.aE1), r.TaskData.IsExecuteFourCostLogic = !0, await e.OpponentArea.HandArea.RefreshHandCardNum(this.Info.Hg1)
+        r.RefreshHandCardNum(this.Info.Hg1, !1), r.RefreshCardLibraryNum(this.Info.aE1), r.TaskData
+            .IsExecuteFourCostLogic = !0, await e.OpponentArea.HandArea.RefreshHandCardNum(this.Info.Hg1)
     }
 }
 exports.FourCostTaskOperation = FourCostTaskOperation;

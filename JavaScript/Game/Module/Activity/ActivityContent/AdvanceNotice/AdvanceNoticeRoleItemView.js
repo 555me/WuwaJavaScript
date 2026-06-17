@@ -13,7 +13,9 @@ class AdvanceNoticeRoleItemView extends AdvanceNoticeItemView_1.AdvanceNoticeIte
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetItem(0)?.SetUIActive(!1), this.GetSpine(2).SetAnimation(0, "idle", !0)
+        super.OnStart(), this.GetItem(0)
+            ?.SetUIActive(!1), this.GetSpine(2)
+            .SetAnimation(0, "idle", !0)
     }
 }
 exports.AdvanceNoticeRoleItemView = AdvanceNoticeRoleItemView;

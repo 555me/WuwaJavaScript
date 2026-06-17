@@ -11,13 +11,16 @@ const Json_1 = require("../../../../../../../Core/Common/Json"),
     DropCatchGameplayBaseMgr_1 = require("./DropCatchGameplayBaseMgr");
 class DropCatchGameplayCommandMgr extends DropCatchGameplayBaseMgr_1.DropCatchGameplayBaseMgr {
     constructor() {
-        super(...arguments), this.$Wg = new Map, this.WWg = new Map, this.KWg = [], this.QWg = new Map, this.gz = [], this.GetLogicContext = () => this.Context
+        super(...arguments), this.$Wg = new Map, this.WWg = new Map, this.KWg = [], this.QWg = new Map, this
+            .gz = [], this.GetLogicContext = () => this.Context
     }
     Init() {
-        this.$Wg.clear(), this.WWg.clear(), this.KWg.length = 0, this.QWg.clear(), this.gz.length = 0, this.XWg()
+        this.$Wg.clear(), this.WWg.clear(), this.KWg.length = 0, this.QWg.clear(), this.gz.length = 0, this
+        .XWg()
     }
     XWg() {
-        var t = this.Context.GetProxy().GetGameplayConfig();
+        var t = this.Context.GetProxy()
+            .GetGameplayConfig();
         if (t) {
             this.YWg(t.GameplayTimeCommands, t => {
                 var i = t.Time * TimeUtil_1.TimeUtil.InverseMillisecond,
@@ -57,7 +60,9 @@ class DropCatchGameplayCommandMgr extends DropCatchGameplayBaseMgr_1.DropCatchGa
     }
     ExecuteCommand(t, i) {
         var s = DropCatchDefine_1.commandClass[t];
-        s ? (s.Execute(this, s = i), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "ExecuteCommand success", ["CommandName", t], ["Params", s])) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "ExecuteCommand failed", ["CommandName", t])
+        s ? (s.Execute(this, s = i), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87,
+                "ExecuteCommand success", ["CommandName", t], ["Params", s])) : Log_1.Log.CheckError() && Log_1
+            .Log.Error("DropCatch", 87, "ExecuteCommand failed", ["CommandName", t])
     }
     ExecuteDropItemEffectCommand(t) {
         t = this.QWg.get(t);
@@ -68,13 +73,15 @@ class DropCatchGameplayCommandMgr extends DropCatchGameplayBaseMgr_1.DropCatchGa
         for (const t of this.KWg) this.ExecuteCommand(t.CommandName, t.Params)
     }
     zWg() {
-        var t, i, s = this.Context.GetGameplayTimeMgr().GetTime();
+        var t, i, s = this.Context.GetGameplayTimeMgr()
+            .GetTime();
         this.gz.length = 0;
         for ([t, i] of this.$Wg) s >= t && (i.forEach(t => {
             this.ExecuteCommand(t.CommandName, t.Params)
         }), this.gz.push(t));
         for (const a of this.gz) this.$Wg.delete(a);
-        var o, e, r = this.Context.GetGameplayTimeMgr().GetRemainingTime();
+        var o, e, r = this.Context.GetGameplayTimeMgr()
+            .GetRemainingTime();
         this.gz.length = 0;
         for ([o, e] of this.WWg) r <= o && (e.forEach(t => {
             this.ExecuteCommand(t.CommandName, t.Params)

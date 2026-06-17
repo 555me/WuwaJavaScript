@@ -18,7 +18,8 @@ class PlotCaptionImagePanel extends UiPanelBase_1.UiPanelBase {
     }
     async PlaySequenceAsync(e) {
         var s;
-        e && this.$pt && (s = new CustomPromise_1.CustomPromise, await this.$pt.PlaySequenceAsyncNoStopRunning(e, s))
+        e && this.$pt && (s = new CustomPromise_1.CustomPromise, await this.$pt.PlaySequenceAsyncNoStopRunning(
+            e, s))
     }
 }
 exports.PlotCaptionImagePanel = PlotCaptionImagePanel;

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbEaseData_1 = require("./FbEaseData");
 class FbMaskTransition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.I_h = !1, this.y6o = 0, this.hLh = !1, this.lLh = void 0, this._Lh = !1, this.cLh = void 0, this.uLh = !1, this.dLh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.I_h = !1, this.y6o = 0, this.hLh = !1, this
+            .lLh = void 0, this._Lh = !1, this.cLh = void 0, this.uLh = !1, this.dLh = void 0
     }
     static Create(t) {
         if (t) return new FbMaskTransition(t)
@@ -20,10 +21,12 @@ class FbMaskTransition {
         return this.hLh || (this.hLh = !0, this.lLh = this.FbDataInternal.mask()), this.lLh
     }
     get FadeIn() {
-        return this._Lh || (this._Lh = !0, this.cLh = FbEaseData_1.FbEaseData.Create(this.FbDataInternal.fadeIn())), this.cLh
+        return this._Lh || (this._Lh = !0, this.cLh = FbEaseData_1.FbEaseData.Create(this.FbDataInternal.fadeIn())),
+            this.cLh
     }
     get FadeOut() {
-        return this.uLh || (this.uLh = !0, this.dLh = FbEaseData_1.FbEaseData.Create(this.FbDataInternal.fadeOut())), this.dLh
+        return this.uLh || (this.uLh = !0, this.dLh = FbEaseData_1.FbEaseData.Create(this.FbDataInternal
+        .fadeOut())), this.dLh
     }
 }
 exports.FbMaskTransition = FbMaskTransition;

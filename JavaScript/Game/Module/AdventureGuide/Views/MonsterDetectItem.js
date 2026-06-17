@@ -32,13 +32,19 @@ class MonsterDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
         })
     }
     OnBeforeDestroy() {
-        this.$Ve.OnStateChange.Clear(), this.$Ve.OnPostAudioEvent.Unbind(), this.$Ve.OnPostAudioStateEvent.Unbind()
+        this.$Ve.OnStateChange.Clear(), this.$Ve.OnPostAudioEvent.Unbind(), this.$Ve.OnPostAudioStateEvent
+            .Unbind()
     }
     Refresh(t, e, i) {
         this.Pe = t;
         var s, r = this.GetItem(2),
             h = this.GetTexture(3),
-            r = (t.IsLock ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_UnDiscovered_Text"), r.SetUIActive(!0), h.SetUIActive(!1)) : (s = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(t.Conf.MonsterInfoId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name), r.SetUIActive(!1), h.SetUIActive(!0), this.SetTextureByPath(s.Icon, h)), this.RootItem.SetUIActive(!0), ModelManager_1.ModelManager.AdventureGuideModel.CurrentMonsterId === t.Conf.Id);
+            r = (t.IsLock ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_UnDiscovered_Text"), r
+                    .SetUIActive(!0), h.SetUIActive(!1)) : (s = ConfigManager_1.ConfigManager.MonsterInfoConfig
+                    .GetMonsterInfoConfig(t.Conf.MonsterInfoId), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                        .GetText(1), s.Name), r.SetUIActive(!1), h.SetUIActive(!0), this.SetTextureByPath(s
+                        .Icon, h)), this.RootItem.SetUIActive(!0), ModelManager_1.ModelManager
+                .AdventureGuideModel.CurrentMonsterId === t.Conf.Id);
         this.N6e(r, !1), r && this.G6e()
     }
     OnSelected(t) {
@@ -54,7 +60,8 @@ class MonsterDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
         t ? this.$Ve.SetToggleState(1, e) : this.$Ve.SetToggleState(0, !1)
     }
     GetToggleItem() {
-        return this.GetExtendToggle(0).RootUIComp
+        return this.GetExtendToggle(0)
+            .RootUIComp
     }
 }
 exports.MonsterDetectItem = MonsterDetectItem;

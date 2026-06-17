@@ -11,11 +11,15 @@ const ConfigManager_1 = require("../../Manager/ConfigManager"),
     CalabashSkinDefine_1 = require("./Tab/Calabash/CalabashSkinDefine");
 class SkinRootViewModel extends SkinViewModelBase_1.ViewModelBase {
     constructor() {
-        super(), this.O9m = void 0, this.Til = 0, this.JGi = 0, this.G9m = void 0, this.F9m = !1, this.N9m = new Map([
-            ["RoleSkinTabView", 146],
-            ["CalabashSkinTabView", CalabashSkinDefine_1.CALABASH_SKIN_HELP_ID],
-            ["RoleOrnamentTabView", RoleOrnamentDefine_1.ORANMENT_HELP_ID]
-        ]), this.TsUiSceneRoleActor = void 0, this.qk1 = new UiCameraInputComponent_1.UiCameraInputComponent, this.RFC = void 0, this.m3c = !1, this.DataMap.set(0, void 0), this.DataMap.set(1, !0), this.DataMap.set(2, !0), this.DataMap.set(3, !0), this.DataMap.set(4, void 0), this.DataMap.set(5, void 0)
+        super(), this.O9m = void 0, this.Til = 0, this.JGi = 0, this.G9m = void 0, this.F9m = !1, this.N9m =
+            new Map([
+                ["RoleSkinTabView", 146],
+                ["CalabashSkinTabView", CalabashSkinDefine_1.CALABASH_SKIN_HELP_ID],
+                ["RoleOrnamentTabView", RoleOrnamentDefine_1.ORANMENT_HELP_ID]
+            ]), this.TsUiSceneRoleActor = void 0, this.qk1 = new UiCameraInputComponent_1
+            .UiCameraInputComponent, this.RFC = void 0, this.m3c = !1, this.DataMap.set(0, void 0), this.DataMap
+            .set(1, !0), this.DataMap.set(2, !0), this.DataMap.set(3, !0), this.DataMap.set(4, void 0), this
+            .DataMap.set(5, void 0)
     }
     get ViewData() {
         return this.O9m
@@ -63,10 +67,12 @@ class SkinRootViewModel extends SkinViewModelBase_1.ViewModelBase {
         this.SetData(3, !0)
     }
     Init(e) {
-        this.O9m = e, this.JGi = e.RoleId, this.Til = e.WeaponId, this.F9m = e.NeedLoadRole, this.SetCurSelectTabViewName(e.TabViewName, !0), void 0 === e.OrnamentSkinId && void 0 === e.OrnamentId || this.SetTabViewParam({
-            SkinId: e.OrnamentSkinId,
-            OrnamentId: e.OrnamentId
-        })
+        this.O9m = e, this.JGi = e.RoleId, this.Til = e.WeaponId, this.F9m = e.NeedLoadRole, this
+            .SetCurSelectTabViewName(e.TabViewName, !0), void 0 === e.OrnamentSkinId && void 0 === e
+            .OrnamentId || this.SetTabViewParam({
+                SkinId: e.OrnamentSkinId,
+                OrnamentId: e.OrnamentId
+            })
     }
     SetGetDragItemFunc(e) {
         this.G9m = e
@@ -105,7 +111,8 @@ class SkinRootViewModel extends SkinViewModelBase_1.ViewModelBase {
         e ? this.SetRootUiVisible(!0) : this.SetRootUiVisible(!1)
     }
     GetTabRedDotName(e) {
-        return "FlySkinTabView" === e ? "FlySkinTab" : "CalabashSkinTabView" === e ? "HuluSkinTab" : "RoleOrnamentTabView" === e ? "RoleOrnamentTab" : void 0
+        return "FlySkinTabView" === e ? "FlySkinTab" : "CalabashSkinTabView" === e ? "HuluSkinTab" :
+            "RoleOrnamentTabView" === e ? "RoleOrnamentTab" : void 0
     }
     GetTabRedDotUid(e) {
         if ("RoleOrnamentTabView" === e) return this.RoleId
@@ -119,10 +126,13 @@ class SkinRootViewModel extends SkinViewModelBase_1.ViewModelBase {
     }
     TryShowRoleSystemRoleActor() {
         var e;
-        this.TsUiSceneRoleActor && (e = this.TsUiSceneRoleActor.Model) && UiModelUtil_1.UiModelUtil.SetVisible(e, !0)
+        this.TsUiSceneRoleActor && (e = this.TsUiSceneRoleActor.Model) && UiModelUtil_1.UiModelUtil.SetVisible(
+            e, !0)
     }
     StartCameraInput(e, t, i = !1) {
-        this.m3c ? (this.qk1.TryDeActivate(), this.qk1.UpdateData(e), void 0 !== t && (this.qk1.CanCameraInput = t), this.qk1.TryActivate()) : (this.m3c = !0, this.qk1.InitData(e), void 0 !== t && (this.qk1.CanCameraInput = t), this.qk1.Start(), i ? this.qk1.Activate() : this.qk1.TryActivate())
+        this.m3c ? (this.qk1.TryDeActivate(), this.qk1.UpdateData(e), void 0 !== t && (this.qk1.CanCameraInput =
+            t), this.qk1.TryActivate()) : (this.m3c = !0, this.qk1.InitData(e), void 0 !== t && (this.qk1
+            .CanCameraInput = t), this.qk1.Start(), i ? this.qk1.Activate() : this.qk1.TryActivate())
     }
     EndCameraInput() {
         this.m3c && (this.m3c = !1, this.qk1.End())

@@ -15,7 +15,8 @@ class RacingBetsDangoTransmitCommand extends RacingBetsCommandBase_1.RacingBetsC
         this.PDC = e
     }
     async OnExecute() {
-        var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()?.Id;
+        var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()
+            ?.Id;
         if (e) {
             var a = ConfigManager_1.ConfigManager.RacingBetsConfig?.GetPointTotal(e),
                 n = [],
@@ -26,14 +27,17 @@ class RacingBetsDangoTransmitCommand extends RacingBetsCommandBase_1.RacingBetsC
                     t = ((m.Eps - 1) % a + a) % a + 1,
                     t = ConfigManager_1.ConfigManager.RacingBetsConfig.GetPointIdBySortId(e, t),
                     i = m.vJ_,
-                    g = ModelManager_1.ModelManager.ChessModel.GetChessItem(s)?.GetCurrentPoint()?.GetId();
+                    g = ModelManager_1.ModelManager.ChessModel.GetChessItem(s)
+                    ?.GetCurrentPoint()
+                    ?.GetId();
                 void 0 !== g && o.push(g), r.push(t), n.push({
                     ItemId: s,
                     TargetPointId: t,
                     High: i
                 })
             }
-            ChessController_1.ChessController.BatchTeleportItemsToPointSorted(n), 0 !== this.PDC.w3p && await ChessController_1.ChessController.ChessItemPerformAsync(this.PDC.w3p, 5);
+            ChessController_1.ChessController.BatchTeleportItemsToPointSorted(n), 0 !== this.PDC.w3p &&
+                await ChessController_1.ChessController.ChessItemPerformAsync(this.PDC.w3p, 5);
             var C = [...o, ...r];
             ModelManager_1.ModelManager.RacingBetsModel?.RefreshPointsDynamicEffects(C), await Promise.resolve()
         } else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "无法获取当前赛季ID")

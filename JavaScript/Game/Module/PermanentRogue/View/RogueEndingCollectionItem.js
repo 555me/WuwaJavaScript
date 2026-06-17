@@ -44,15 +44,29 @@ class RogueEndingCollectionItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Lo = e;
         var t = this.Lo.Index,
             t = 10 <= t ? t.toString() : "0" + t,
-            t = (this.GetArtText(2)?.SetText(t), RogueResEndById_1.configRogueResEndById.GetConfig(this.Lo.ConfigId)),
+            t = (this.GetArtText(2)
+                ?.SetText(t), RogueResEndById_1.configRogueResEndById.GetConfig(this.Lo.ConfigId)),
             i = 0 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? t.CGF : t.CGM,
-            i = (!StringUtils_1.StringUtils.IsBlank(i) && e.IsUnlock ? (this.GetUiTextureTransitionComponent(1)?.RootUIComp.SetUIActive(!0), this.SetTextureTransitionByPath(i, this.GetUiTextureTransitionComponent(1))) : this.GetUiTextureTransitionComponent(1)?.RootUIComp.SetUIActive(!1), e.IsUnlock ? t.Title : "RogueRes_CollectionEventLock"),
-            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i), RogueResDungeonConfigById_1.configRogueResDungeonConfigById.GetConfig(t.InstId));
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.Title), this.Uar(), this.GetItem(6)?.SetUIActive(!e.IsUnlock), this.GetItem(7)?.SetUIActive(!e.IsUnlock), this.GetButton(0)?.SetSelfInteractive(!e.IsSubView), e.IsSubView || ((t = Rotator_1.Rotator.Create()).Pitch = e.Rotation, t.Yaw = 0, t.Roll = -90, this.GetButton(0).GetOwner()?.K2_SetActorRotation(t.ToUeRotator(), !1))
+            i = (!StringUtils_1.StringUtils.IsBlank(i) && e.IsUnlock ? (this.GetUiTextureTransitionComponent(1)
+                    ?.RootUIComp.SetUIActive(!0), this.SetTextureTransitionByPath(i, this
+                        .GetUiTextureTransitionComponent(1))) : this.GetUiTextureTransitionComponent(1)
+                ?.RootUIComp.SetUIActive(!1), e.IsUnlock ? t.Title : "RogueRes_CollectionEventLock"),
+            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i), RogueResDungeonConfigById_1
+                .configRogueResDungeonConfigById.GetConfig(t.InstId));
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.Title), this.Uar(), this.GetItem(6)
+            ?.SetUIActive(!e.IsUnlock), this.GetItem(7)
+            ?.SetUIActive(!e.IsUnlock), this.GetButton(0)
+            ?.SetSelfInteractive(!e.IsSubView), e.IsSubView || ((t = Rotator_1.Rotator.Create())
+                .Pitch = e.Rotation, t.Yaw = 0, t.Roll = -90, this.GetButton(0)
+                .GetOwner()
+                ?.K2_SetActorRotation(t.ToUeRotator(), !1))
     }
     Uar() {
         var e, t;
-        this.Lo.IsSubView ? this.GetItem(5)?.SetUIActive(!1) : (e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCacheEndingOpen(this.Lo.ConfigId), t = this.Lo.IsUnlock, this.GetItem(5)?.SetUIActive(!e && t && 0 !== this.Lo.Rotation))
+        this.Lo.IsSubView ? this.GetItem(5)
+            ?.SetUIActive(!1) : (e = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCacheEndingOpen(
+                    this.Lo.ConfigId), t = this.Lo.IsUnlock, this.GetItem(5)
+                ?.SetUIActive(!e && t && 0 !== this.Lo.Rotation))
     }
 }
 exports.RogueEndingCollectionItem = RogueEndingCollectionItem;

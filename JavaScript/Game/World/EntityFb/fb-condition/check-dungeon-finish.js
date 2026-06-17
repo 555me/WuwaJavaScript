@@ -11,10 +11,12 @@ class CheckDungeonFinish {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsCheckDungeonFinish(e, i) {
-        return (i || new CheckDungeonFinish).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new CheckDungeonFinish)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckDungeonFinish(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckDungeonFinish).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckDungeonFinish)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CheckDungeonFinish {
         return e.endObject()
     }
     static createCheckDungeonFinish(e, i, n) {
-        return CheckDungeonFinish.startCheckDungeonFinish(e), CheckDungeonFinish.addType(e, i), CheckDungeonFinish.addDungeonId(e, n), CheckDungeonFinish.endCheckDungeonFinish(e)
+        return CheckDungeonFinish.startCheckDungeonFinish(e), CheckDungeonFinish.addType(e, i), CheckDungeonFinish
+            .addDungeonId(e, n), CheckDungeonFinish.endCheckDungeonFinish(e)
     }
 }
 exports.CheckDungeonFinish = CheckDungeonFinish;

@@ -7,7 +7,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbTypeFunction_1 = require("../Action/FbTypeFunction");
 class FbCalculateComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.RUh = !1, this.wUh = void 0, this.PUh = !1, this.UUh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.RUh = !1, this.wUh = void 0, this.PUh = !1, this
+            .UUh = void 0
     }
     static Create(t) {
         if (t) return new FbCalculateComponent(t)

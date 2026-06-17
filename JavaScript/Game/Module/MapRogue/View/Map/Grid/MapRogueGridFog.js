@@ -15,9 +15,12 @@ class MapRogueGridFog extends UiPanelBase_1.UiPanelBase {
     }
     SetVision(e, s) {
         var i, t;
-        this.x3c !== e && ((this.x3c = e) ? (e = ["Disappear", "Disappear1", "Disappear2"], i = Math.floor(Math.random() * e.length), t = new CustomPromise_1.CustomPromise, this.LevelSequencePlayer.PlaySequenceAsync(e[i], t).finally(() => {
-            this.SetActive(!1)
-        })) : this.SetActive(!0))
+        this.x3c !== e && ((this.x3c = e) ? (e = ["Disappear", "Disappear1", "Disappear2"], i = Math.floor(Math
+                .random() * e.length), t = new CustomPromise_1.CustomPromise, this.LevelSequencePlayer
+            .PlaySequenceAsync(e[i], t)
+            .finally(() => {
+                this.SetActive(!1)
+            })) : this.SetActive(!0))
     }
 }
 exports.MapRogueGridFog = MapRogueGridFog;

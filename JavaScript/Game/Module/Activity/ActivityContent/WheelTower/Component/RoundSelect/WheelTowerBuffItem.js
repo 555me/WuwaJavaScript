@@ -31,7 +31,12 @@ class WheelTowerBuffItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i = 0 < e;
-        this.GetButton(1)?.RootUIComp.SetUIActive(i), this.GetButton(0)?.RootUIComp.SetUIActive(!i), i && (i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBuffConfigById(e), this.GetText(3)?.ShowTextNew(i.Name), this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.Desc, ...i.DescParam))
+        this.GetButton(1)
+            ?.RootUIComp.SetUIActive(i), this.GetButton(0)
+            ?.RootUIComp.SetUIActive(!i), i && (i = ConfigManager_1.ConfigManager.WheelTowerConfig
+                .GetBuffConfigById(e), this.GetText(3)
+                ?.ShowTextNew(i.Name), this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(2)), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(4), i.Desc, ...i.DescParam))
     }
     Srf() {
         UiManager_1.UiManager.OpenView("WheelTowerBuffSelectView")

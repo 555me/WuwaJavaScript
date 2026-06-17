@@ -28,7 +28,8 @@ class MowingBuffGridGroup extends GridProxyAbstract_1.GridProxyAbstract {
         this.Tei.UnBindLateUpdate()
     }
     async RefreshAsync(e, t, i) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.GroupNameTextId), await this.Tei.RefreshByDataAsync(e.BuffItemList)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.GroupNameTextId), await this.Tei
+            .RefreshByDataAsync(e.BuffItemList)
     }
     GetBuffGridItemLayout() {
         return this.Tei
@@ -38,7 +39,8 @@ exports.MowingBuffGridGroup = MowingBuffGridGroup;
 class MowingBuffGridItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this._9a = void 0, this.BZa = void 0, this.Ouo = void 0, this.eTt = () => {
-            ModelManager_1.ModelManager.MowingRiskModel.CurrentChosenOverviewBuffId = this._9a.BuffId, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingBasicBuffGridItemClick)
+            ModelManager_1.ModelManager.MowingRiskModel.CurrentChosenOverviewBuffId = this._9a.BuffId,
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MowingBasicBuffGridItemClick)
         }, this.$$a = () => !this._9a.IsChosen
     }
     OnRegisterComponent() {
@@ -62,18 +64,33 @@ class MowingBuffGridItem extends GridProxyAbstract_1.GridProxyAbstract {
             t = new MowingBuffLevelPanel,
             i = e.CreateByResourceIdAsync("UiItem_ItemLock", this.GetItem(4), !0),
             s = t.CreateByResourceIdAsync("UiItem_ItemState", this.GetItem(4), !0);
-        await Promise.all([i, s]), e.SetUiActive(!1), t.SetUiActive(!1), this.BZa = e, this.Ouo = t, this.GetText(2)?.SetUIActive(!1)
+        await Promise.all([i, s]), e.SetUiActive(!1), t.SetUiActive(!1), this.BZa = e, this.Ouo = t, this
+            .GetText(2)
+            ?.SetUIActive(!1)
     }
     OnStart() {
-        this.GetExtendToggle(6).CanExecuteChange.Bind(this.$$a)
+        this.GetExtendToggle(6)
+            .CanExecuteChange.Bind(this.$$a)
     }
     OnBeforeDestroy() {
-        this.GetExtendToggle(6).CanExecuteChange.Unbind()
+        this.GetExtendToggle(6)
+            .CanExecuteChange.Unbind()
     }
     Refresh(e, t, i) {
         this._9a = e, this.SetSpriteByPath(e.QualityPath, this.GetSprite(0), !1);
         var s = this.GetTexture(1);
-        s?.SetUIActive(void 0 !== e.IconPath), e.IconPath && this.SetTextureByPath(e.IconPath, s), this.GetText(2)?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.NameTextId), this.GetSprite(3).SetUIActive(e.IsShowBackground), this.GetItem(5).SetUIActive(!1), this.GetExtendToggle(6).SetToggleStateForce(e.IsChosen ? 1 : 0), this.GetItem(4).SetUIActive(!0), this.BZa?.SetUiActive(!e.IsUnlock), this.Ouo?.SetUiActive(void 0 !== e.LevelContent), this.Ouo?.RefreshByLevelContent(e.LevelContent), this.GetItem(7).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetItem(9).SetUIActive(!1)
+        s?.SetUIActive(void 0 !== e.IconPath), e.IconPath && this.SetTextureByPath(e.IconPath, s), this.GetText(
+                2)
+            ?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.NameTextId), this
+            .GetSprite(3)
+            .SetUIActive(e.IsShowBackground), this.GetItem(5)
+            .SetUIActive(!1), this.GetExtendToggle(6)
+            .SetToggleStateForce(e.IsChosen ? 1 : 0), this.GetItem(4)
+            .SetUIActive(!0), this.BZa?.SetUiActive(!e.IsUnlock), this.Ouo?.SetUiActive(void 0 !== e
+                .LevelContent), this.Ouo?.RefreshByLevelContent(e.LevelContent), this.GetItem(7)
+            .SetUIActive(!1), this.GetItem(8)
+            .SetUIActive(!1), this.GetItem(9)
+            .SetUIActive(!1)
     }
     CheckNeedPlayUnlockSequence() {
         return !ModelManager_1.ModelManager.MowingRiskModel.HasBuffIdRecord(this._9a.BuffId)
@@ -92,7 +109,8 @@ class MowingBuffGridItem extends GridProxyAbstract_1.GridProxyAbstract {
             case 3:
                 t = 9
         }
-        t && this.GetItem(t).SetUIActive(!0)
+        t && this.GetItem(t)
+            .SetUIActive(!0)
     }
 }
 exports.MowingBuffGridItem = MowingBuffGridItem;
@@ -108,11 +126,15 @@ class MowingBuffLevelPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetSprite(0)?.SetUIActive(!1), this.GetSprite(5)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!1)
+        this.GetSprite(0)
+            ?.SetUIActive(!1), this.GetSprite(5)
+            ?.SetUIActive(!1), this.GetItem(3)
+            ?.SetUIActive(!1)
     }
     RefreshByLevelContent(e) {
         var t = this.GetItem(1);
-        void 0 === e ? t?.SetUIActive(!1) : (t?.SetUIActive(!0), this.GetText(2)?.SetText(e))
+        void 0 === e ? t?.SetUIActive(!1) : (t?.SetUIActive(!0), this.GetText(2)
+            ?.SetText(e))
     }
 }
 //# sourceMappingURL=MowingBuffGridGroup.js.map

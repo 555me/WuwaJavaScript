@@ -15,7 +15,11 @@ class ActivityEncircleSubView extends ActivitySubViewBase_1.ActivitySubViewBase 
     constructor() {
         super(...arguments), this.CommonInfoPanel = void 0, this.GTg = () => {
             var e;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("EncircleSelectLevelView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1
+                .ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.ActivityBaseData
+                .GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("EncircleSelectLevelView") :
+                (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView(
+                    "QuestView", e))
         }, this.FTg = e => {
             this.Nqe()
         }
@@ -35,20 +39,28 @@ class ActivityEncircleSubView extends ActivitySubViewBase_1.ActivitySubViewBase 
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), e.push(this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e), this.CommonInfoPanel.SetClickFunc(this.GTg), this.CommonInfoPanel.SetBtnText("Encircle_OpenBtn_Text")
+        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel
+            .SetData(this.ActivityBaseData), e.push(this.CommonInfoPanel.CreateThenShowByActorAsync(this
+                .GetItem(0)
+                .GetOwner())), await Promise.all(e), this.CommonInfoPanel.SetClickFunc(this.GTg), this
+            .CommonInfoPanel.SetBtnText("Encircle_OpenBtn_Text")
     }
     OnRefreshView() {
         this.BNe()
     }
     BNe() {
-        this.CommonInfoPanel.SetFunctionRedDotVisible(ActivityEncircleController_1.ActivityEncircleController.GetRedPointShow())
+        this.CommonInfoPanel.SetFunctionRedDotVisible(ActivityEncircleController_1.ActivityEncircleController
+            .GetRedPointShow())
     }
     OnStart() {
         this.Nqe()
     }
     Nqe() {
         var e = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
-        this.GetText(2)?.SetText(e.GetCompleteChallengeCount().toString() + "/" + e.GetCurrentChallengeCount().toString())
+        this.GetText(2)
+            ?.SetText(e.GetCompleteChallengeCount()
+                .toString() + "/" + e.GetCurrentChallengeCount()
+                .toString())
     }
 }
 exports.ActivityEncircleSubView = ActivityEncircleSubView;

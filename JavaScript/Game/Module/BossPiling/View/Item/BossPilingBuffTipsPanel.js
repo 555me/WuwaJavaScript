@@ -32,13 +32,21 @@ class BossPilingBuffTipsPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(i) {
-        this.GetSprite(4)?.SetUIActive(!0);
+        this.GetSprite(4)
+            ?.SetUIActive(!0);
         var e = ConfigManager_1.ConfigManager.BossPilingConfig.GetBuffInfo(i.BuffId),
-            t = (this.GetText(1)?.ShowTextNew(e.Name), this.SetTextureByPath(e.Icon, this.GetTexture(3)), this.GetUiNiagara(5)?.SetUIActive(3 === e.Quality), this.GetUiNiagara(5)?.SetUIActive(4 === e.Quality), this.GetUiNiagara(6)?.SetUIActive(5 === e.Quality), qualityTexMap.get(e.Quality) ?? ""),
+            t = (this.GetText(1)
+                ?.ShowTextNew(e.Name), this.SetTextureByPath(e.Icon, this.GetTexture(3)), this.GetUiNiagara(5)
+                ?.SetUIActive(3 === e.Quality), this.GetUiNiagara(5)
+                ?.SetUIActive(4 === e.Quality), this.GetUiNiagara(6)
+                ?.SetUIActive(5 === e.Quality), qualityTexMap.get(e.Quality) ?? ""),
             t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t),
             t = (this.SetTextureByPath(t, this.GetTexture(0)), qualitySpriteMap.get(e.Quality) ?? ""),
             t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
-        this.SetSpriteByPath(t, this.GetSprite(4), !1), this.GetItem(7)?.SetUIActive(1 < i.Count), 1 < i.Count && this.GetText(8)?.SetText("x" + i.Count), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Desc, ...e.DescArgs)
+        this.SetSpriteByPath(t, this.GetSprite(4), !1), this.GetItem(7)
+            ?.SetUIActive(1 < i.Count), 1 < i.Count && this.GetText(8)
+            ?.SetText("x" + i.Count), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Desc, ...e
+                .DescArgs)
     }
 }
 exports.BossPilingBuffTipsPanel = BossPilingBuffTipsPanel;

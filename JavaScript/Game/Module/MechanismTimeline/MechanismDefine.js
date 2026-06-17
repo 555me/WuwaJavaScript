@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.MechanismEventLevelPrefabContext = exports.MechanismEventEntityContext = exports.MechanismEventContext = void 0;
+        value: !0
+    }), exports.MechanismEventLevelPrefabContext = exports.MechanismEventEntityContext = exports.MechanismEventContext =
+    void 0;
 class MechanismEventContext {}
 class MechanismEventEntityContext extends(exports.MechanismEventContext = MechanismEventContext) {
     constructor(t, e, s) {

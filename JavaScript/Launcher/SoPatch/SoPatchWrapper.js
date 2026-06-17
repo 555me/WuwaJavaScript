@@ -6,12 +6,14 @@ const UE = require("ue");
 class SoPatchWrapper {
     static async LoadPatch(e) {
         return new Promise(r => {
-            UE.KuroOnPatchCallback.GetInstance()?.Callback.Clear(), UE.KuroOnPatchCallback.GetInstance()?.Callback.Add((e, s) => {
-                r({
-                    IsSuccess: e,
-                    Message: s
-                })
-            }), UE.KuroTinkerTools.LoadPatch(e)
+            UE.KuroOnPatchCallback.GetInstance()
+                ?.Callback.Clear(), UE.KuroOnPatchCallback.GetInstance()
+                ?.Callback.Add((e, s) => {
+                    r({
+                        IsSuccess: e,
+                        Message: s
+                    })
+                }), UE.KuroTinkerTools.LoadPatch(e)
         })
     }
 }

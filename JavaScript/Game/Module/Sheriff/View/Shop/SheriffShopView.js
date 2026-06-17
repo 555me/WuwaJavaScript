@@ -15,15 +15,17 @@ const UE = require("ue"),
     SheriffShopItems_1 = require("./SheriffShopItems");
 class SheriffShopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.yL0 = [], this.qVl = 0, this.dqc = new PopupCaptionItem_1.PopupCaptionItem, this.U6m = void 0, this.x6m = void 0, this.sGe = () => {
-            return new SheriffShopItems_1.SheriffShopItem
-        }, this.B6m = e => {
-            this.U6m.GetLayoutItemList().forEach(e => {
-                e.Level === this.qVl && e.SetDeselect()
-            }), this.qVl = e, this.k6m()
-        }, this.nAc = () => {
-            this.k6m(), this.rD0()
-        }
+        super(...arguments), this.yL0 = [], this.qVl = 0, this.dqc = new PopupCaptionItem_1.PopupCaptionItem,
+            this.U6m = void 0, this.x6m = void 0, this.sGe = () => {
+                return new SheriffShopItems_1.SheriffShopItem
+            }, this.B6m = e => {
+                this.U6m.GetLayoutItemList()
+                    .forEach(e => {
+                        e.Level === this.qVl && e.SetDeselect()
+                    }), this.qVl = e, this.k6m()
+            }, this.nAc = () => {
+                this.k6m(), this.rD0()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,25 +44,34 @@ class SheriffShopView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.nAc)
     }
     async OnBeforeStartAsync() {
-        await ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopInfo(!0), await Promise.all([this.dqc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.bHm()]), await this.cQa(), this.x6m = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.sGe)
+        await ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopInfo(!0), await Promise
+            .all([this.dqc.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.bHm()]), await this.cQa(), this.x6m = new LoopScrollView_1.LoopScrollView(
+                this.GetLoopScrollViewComponent(2), this.GetItem(3)
+                .GetOwner(), this.sGe)
     }
     OnStart() {
-        this.k6m(), this.rD0(), this.U6m.GetLayoutItemList().forEach(e => {
-            e.Level === this.qVl && e.SetSelect()
-        })
+        this.k6m(), this.rD0(), this.U6m.GetLayoutItemList()
+            .forEach(e => {
+                e.Level === this.qVl && e.SetSelect()
+            })
     }
     async cQa() {
         this.dqc.SetCloseCallBack(() => {
             this.CloseMe()
         }), this.dqc.SetHelpBtnActive(!1);
-        var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(ModelManager_1.ModelManager.SheriffModel.ShopId);
+        var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(ModelManager_1.ModelManager
+            .SheriffModel.ShopId);
         await this.dqc.SetCurrencyItemList(e)
     }
     async bHm() {
-        this.yL0 = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(ModelManager_1.ModelManager.SheriffModel.ShopId, !1), this.yL0.sort((e, t) => e - t), this.qVl = this.yL0[0], this.U6m = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), () => {
-            var e = new SheriffShopItems_1.SheriffShopMenuItem;
-            return e.SetOnClickToggleItem(this.B6m), e
-        }, this.GetItem(5).GetOwner()), await this.U6m.RefreshByDataAsync(this.yL0)
+        this.yL0 = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(ModelManager_1.ModelManager
+                .SheriffModel.ShopId, !1), this.yL0.sort((e, t) => e - t), this.qVl = this.yL0[0], this.U6m =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), () => {
+                    var e = new SheriffShopItems_1.SheriffShopMenuItem;
+                    return e.SetOnClickToggleItem(this.B6m), e
+                }, this.GetItem(5)
+                .GetOwner()), await this.U6m.RefreshByDataAsync(this.yL0)
     }
     k6m() {
         var e = ModelManager_1.ModelManager.SheriffModel.GetShopDataList(this.qVl);

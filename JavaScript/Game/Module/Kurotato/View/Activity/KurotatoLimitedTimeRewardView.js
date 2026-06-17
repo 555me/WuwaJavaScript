@@ -22,25 +22,30 @@ const UE = require("ue"),
     KurotatoRewardItem_1 = require("./KurotatoRewardItem");
 class KurotatoLimitedTimeRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.A4c = void 0, this.fDm = void 0, this.spg = void 0, this.npg = void 0, this.B7t = void 0, this.fVl = -1, this.Hwn = () => {
-            var t = new TabItem;
-            return t.SetTabClickCallback(this.l6c), t
-        }, this.l6c = t => {
-            this.fVl = t, this.B7t?.SelectGridProxy(t), this.apg(), this.npg?.ScrollToTopByIndex(0)
-        }, this._qp = [1, 0, 2], this.Ffm = () => {
-            var t = new KurotatoRewardItem_1.KurotatoRewardItem;
-            return t.SetReceiveClickCallback(this.hpg), t
-        }, this.lPe = () => {
-            this.CloseMe()
-        }, this.Og = () => {
-            this.A4c?.Refresh(), this.apg()
-        }, this.UOe = () => {
-            var t = ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig();
-            t && (t = t.PersonalCardId) && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t)
-        }, this.hpg = () => {
-            var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetLimitedTimeTaskCanClaimableIdListByTabId(this.fVl);
-            t.length <= 0 || ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.RequestLimitTimeReward(t, this.Og)
-        }
+        super(...arguments), this.lqe = void 0, this.A4c = void 0, this.fDm = void 0, this.spg = void 0, this
+            .npg = void 0, this.B7t = void 0, this.fVl = -1, this.Hwn = () => {
+                var t = new TabItem;
+                return t.SetTabClickCallback(this.l6c), t
+            }, this.l6c = t => {
+                this.fVl = t, this.B7t?.SelectGridProxy(t), this.apg(), this.npg?.ScrollToTopByIndex(0)
+            }, this._qp = [1, 0, 2], this.Ffm = () => {
+                var t = new KurotatoRewardItem_1.KurotatoRewardItem;
+                return t.SetReceiveClickCallback(this.hpg), t
+            }, this.lPe = () => {
+                this.CloseMe()
+            }, this.Og = () => {
+                this.A4c?.Refresh(), this.apg()
+            }, this.UOe = () => {
+                var t = ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig();
+                t && (t = t.PersonalCardId) && ControllerHolder_1.ControllerHolder.ItemController
+                    .OpenItemTipsByItemId(t)
+            }, this.hpg = () => {
+                var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+                    .GetActivityData()
+                    .GetLimitedTimeTaskCanClaimableIdListByTabId(this.fVl);
+                t.length <= 0 || ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+                    .RequestLimitTimeReward(t, this.Og)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -65,47 +70,67 @@ class KurotatoLimitedTimeRewardView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshKurotatoLimitRewardData, this.Og)
     }
     OnStart() {
-        this.lpg(), this.wsc(), this.A4c?.Refresh(), this.fDm = this.GetText(7), this.spg = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
-        var t = ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig().PersonalCardId,
+        this.lpg(), this.wsc(), this.A4c?.Refresh(), this.fDm = this.GetText(7), this.spg = MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
+        var t = ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig()
+            .PersonalCardId,
             t = BackgroundCardById_1.configBackgroundCardById.GetConfig(t);
-        t && (this.GetText(8)?.ShowTextNew(t.Title), this.GetText(9)?.ShowTextNew(t.AttributesDescription))
+        t && (this.GetText(8)
+            ?.ShowTextNew(t.Title), this.GetText(9)
+            ?.ShowTextNew(t.AttributesDescription))
     }
     wsc() {
-        this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.Hwn, this.GetItem(4).GetOwner());
+        this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.Hwn, this.GetItem(4)
+            .GetOwner());
         var t = [...ConfigManager_1.ConfigManager.KurotatoConfig.GetAllRewardTabConfig()];
         this.B7t.RefreshByData(t, () => {
-            this.B7t?.GetLayoutItemByIndex(0)?.SetToggleSelect(!0, !0)
+            this.B7t?.GetLayoutItemByIndex(0)
+                ?.SetToggleSelect(!0, !0)
         })
     }
     lpg() {
-        this.npg = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Ffm, void 0)
+        this.npg = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Ffm,
+            void 0)
     }
     apg() {
-        var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetLimitedTimeTaskListByTabId(this.fVl);
+        var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()
+            .GetLimitedTimeTaskListByTabId(this.fVl);
         t.sort((t, e) => {
             t = t.Status, e = e.Status;
             return this._qp.indexOf(t) - this._qp.indexOf(e)
         }), this.npg?.RefreshByData(t, void 0, !0)
     }
     OnTick(t) {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().EndRewardTime, this.spg);
+        var e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(ActivityControllerHolder_1
+            .ActivityControllerHolder.KurotatoActivityController.GetActivityData()
+            .EndRewardTime, this.spg);
         this.fDm?.SetText(e)
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.A4c = new KurotatoLimitedTimeRewardBottomItem_1.KurotatoLimitedTimeRewardBottomItem;
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.A4c = new KurotatoLimitedTimeRewardBottomItem_1
+            .KurotatoLimitedTimeRewardBottomItem;
         var t = [];
-        t.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), t.push(this.A4c.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(t), this.lqe.SetCloseCallBack(this.lPe)
+        t.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())), t.push(this.A4c.CreateThenShowByActorAsync(this.GetItem(5)
+            .GetOwner())), await Promise.all(t), this.lqe.SetCloseCallBack(this.lPe)
     }
     OnBeforeShow() {
-        HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "RewardTakeDataCallback", () => ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetLastNotTakenScoreRewardIndex()), this.Og()
+        HotKeyComponentUtil_1.HotKeyComponentUtil.SetupComponents(this.RootItem, "RewardTakeDataCallback", () =>
+            ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()
+            .GetLastNotTakenScoreRewardIndex()), this.Og()
     }
 }
 exports.KurotatoLimitedTimeRewardView = KurotatoLimitedTimeRewardView;
 class TabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.vua = -1, this.HEu = void 0, this.Pa0 = () => {
-            var [t, e] = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetLimitedTimeTabRewardProgress(this.vua), i = ConfigManager_1.ConfigManager.KurotatoConfig.GetRewardTabConfigById(this.vua);
-            i && (i = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(i.Name) + `（${t}/${e}）`, this.GetText(0)?.SetText(i))
+            var [t, e] = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+                .GetActivityData()
+                .GetLimitedTimeTabRewardProgress(this.vua), i = ConfigManager_1.ConfigManager.KurotatoConfig
+                .GetRewardTabConfigById(this.vua);
+            i && (i = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(i.Name) + `（${t}/${e}）`, this
+                .GetText(0)
+                ?.SetText(i))
         }, this.kqe = () => {
             this.HEu?.(this.vua)
         }
@@ -123,12 +148,17 @@ class TabItem extends GridProxyAbstract_1.GridProxyAbstract {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshKurotatoLimitRewardData, this.Pa0)
     }
     OnBeforeHide() {
-        this.UnBindRedDot(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshKurotatoLimitRewardData, this.Pa0)
+        this.UnBindRedDot(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .OnRefreshKurotatoLimitRewardData, this.Pa0)
     }
     Refresh(t, e, i) {
         this.vua = t.Id;
-        var [r, o] = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetLimitedTimeTabRewardProgress(this.vua), t = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(t.Name) + `（${r}/${o}）`;
-        this.GetText(0)?.SetText(t), this.BindRedDot("RedDotKurotatoLimitRewardTabItem", this.vua)
+        var [r, o] = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+            .GetActivityData()
+            .GetLimitedTimeTabRewardProgress(this.vua), t = ConfigManager_1.ConfigManager.TextConfig
+            .GetMultiText(t.Name) + `（${r}/${o}）`;
+        this.GetText(0)
+            ?.SetText(t), this.BindRedDot("RedDotKurotatoLimitRewardTabItem", this.vua)
     }
     BindRedDot(t, e) {
         RedDotController_1.RedDotController.BindRedDot(t, this.GetItem(2), void 0, e)
@@ -143,7 +173,8 @@ class TabItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.SetToggleSelect(!1, !1)
     }
     SetToggleSelect(t, e) {
-        this.GetExtendToggle(1)?.SetToggleStateForce(t ? 1 : 0, e)
+        this.GetExtendToggle(1)
+            ?.SetToggleStateForce(t ? 1 : 0, e)
     }
 }
 //# sourceMappingURL=KurotatoLimitedTimeRewardView.js.map

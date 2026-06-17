@@ -12,7 +12,8 @@ class PunishReportSettlementSuccessItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     OnStart() {
-        super.OnStart(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(this.yct)
+        super.OnStart(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe
+            .BindSequenceCloseEvent(this.yct)
     }
     OnBeforeDestroy() {
         this.SPe?.Clear(), this.SPe = void 0

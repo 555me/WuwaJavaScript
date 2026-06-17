@@ -11,11 +11,12 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew");
 class TaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.sOn = void 0, this.bOe = void 0, this.JGe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.IOe = () => {
-            SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.sOn.JumpId)
-        }, this.qOe = () => {
-            this.sOn.ReceiveDelegate?.(this.sOn.TaskId)
-        }
+        super(...arguments), this.sOn = void 0, this.bOe = void 0, this.JGe = () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.IOe = () => {
+                SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.sOn.JumpId)
+            }, this.qOe = () => {
+                this.sOn.ReceiveDelegate?.(this.sOn.TaskId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,7 +36,16 @@ class TaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), this.JGe)
     }
     Refresh(i, t, e) {
-        this.sOn = i, this.bOe.RefreshByData(i.RewardList), this.GetButton(1).RootUIComp.SetUIActive(i.IsFinished && !i.IsTaken), this.GetItem(2).SetUIActive(i.IsTaken), this.GetText(6).SetUIActive(!i.IsTaken && !i.IsFinished && 0 === i.JumpId), StringUtils_1.StringUtils.IsEmpty(i.DoingTextId) ? this.GetText(6).ShowTextNew("Moonfiesta_TargetOn") : this.GetText(6).ShowTextNew("Moonfiesta_TargetDone"), this.GetButton(0).RootUIComp.SetUIActive(!i.IsFinished && !i.IsTaken && 0 < i.JumpId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.TitleTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "LongShanStage_Progress", i.Current, i.Target)
+        this.sOn = i, this.bOe.RefreshByData(i.RewardList), this.GetButton(1)
+            .RootUIComp.SetUIActive(i.IsFinished && !i.IsTaken), this.GetItem(2)
+            .SetUIActive(i.IsTaken), this.GetText(6)
+            .SetUIActive(!i.IsTaken && !i.IsFinished && 0 === i.JumpId), StringUtils_1.StringUtils.IsEmpty(i
+                .DoingTextId) ? this.GetText(6)
+            .ShowTextNew("Moonfiesta_TargetOn") : this.GetText(6)
+            .ShowTextNew("Moonfiesta_TargetDone"), this.GetButton(0)
+            .RootUIComp.SetUIActive(!i.IsFinished && !i.IsTaken && 0 < i.JumpId), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(3), i.TitleTextId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                4), "LongShanStage_Progress", i.Current, i.Target)
     }
 }
 exports.TaskItem = TaskItem;

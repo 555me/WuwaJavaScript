@@ -11,10 +11,12 @@ class CommonTipFirstComplete {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCommonTipFirstComplete(t, e) {
-        return (e || new CommonTipFirstComplete).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CommonTipFirstComplete)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCommonTipFirstComplete(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CommonTipFirstComplete).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CommonTipFirstComplete)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CommonTipFirstComplete {
         return t.endObject()
     }
     static createCommonTipFirstComplete(t, e, i) {
-        return CommonTipFirstComplete.startCommonTipFirstComplete(t), CommonTipFirstComplete.addType(t, e), CommonTipFirstComplete.addTidText(t, i), CommonTipFirstComplete.endCommonTipFirstComplete(t)
+        return CommonTipFirstComplete.startCommonTipFirstComplete(t), CommonTipFirstComplete.addType(t, e),
+            CommonTipFirstComplete.addTidText(t, i), CommonTipFirstComplete.endCommonTipFirstComplete(t)
     }
 }
 exports.CommonTipFirstComplete = CommonTipFirstComplete;

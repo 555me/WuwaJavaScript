@@ -13,13 +13,21 @@ class WorldMapFishingCageSecondaryPanel extends WorldMapSecondaryUiLayoutA_1.Wor
         return "UiItem_GeneralPanel_Prefab"
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.Tn_ = new WorldMapFishingCageTipListPanel_1.WorldMapFishingCageTipListPanel, await this.Tn_.CreateThenShowByResourceIdAsync("PnlMapTipListItemA", this.LayoutContext.PanelProgressItem)
+        await super.OnBeforeStartAsync(), this.Tn_ = new WorldMapFishingCageTipListPanel_1
+            .WorldMapFishingCageTipListPanel, await this.Tn_.CreateThenShowByResourceIdAsync(
+                "PnlMapTipListItemA", this.LayoutContext.PanelProgressItem)
     }
     SetupWorldMapSecondaryUiLayout() {
         super.SetupWorldMapSecondaryUiLayout(), this.LayoutContext.PanelListLayout.RootUIComp.SetUIActive(!1)
     }
     OnShowWorldMapSecondaryUi(e) {
-        this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithTrackStyle(this.LayoutContext), this.bn_(), this.UpdateQuickGotoActive(!1)
+        this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper
+            .UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1
+            .WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext),
+            WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateDesc(this.LayoutContext),
+            WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper
+            .UpdateConfirmButtonTextWithTrackStyle(this.LayoutContext), this.bn_(), this.UpdateQuickGotoActive(!
+                1)
     }
     bn_() {
         var e = [this.Ln_(), this.An_()];
@@ -29,7 +37,8 @@ class WorldMapFishingCageSecondaryPanel extends WorldMapSecondaryUiLayoutA_1.Wor
         return {
             Name: "",
             Desc: "",
-            RelativeId: this.LayoutContext.MarkItem.MarkItemEntity.GetComponent(15).MapMarkConfig.RelativeId,
+            RelativeId: this.LayoutContext.MarkItem.MarkItemEntity.GetComponent(15)
+                .MapMarkConfig.RelativeId,
             TipItemType: 0
         }
     }
@@ -37,7 +46,8 @@ class WorldMapFishingCageSecondaryPanel extends WorldMapSecondaryUiLayoutA_1.Wor
         return {
             Name: "",
             Desc: "",
-            RelativeId: this.LayoutContext.MarkItem.MarkItemEntity.GetComponent(15).MapMarkConfig.RelativeId,
+            RelativeId: this.LayoutContext.MarkItem.MarkItemEntity.GetComponent(15)
+                .MapMarkConfig.RelativeId,
             TipItemType: 1
         }
     }

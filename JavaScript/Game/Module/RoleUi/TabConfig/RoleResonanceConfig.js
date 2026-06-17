@@ -9,7 +9,8 @@ const ConfigCommon_1 = require("../../../../Core/Config/ConfigCommon"),
     ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
 class RoleResonanceConfig extends ConfigBase_1.ConfigBase {
     GetRoleResonanceList(e) {
-        e = ConfigCommon_1.ConfigCommon.ToList(ResonantChainByGroupId_1.configResonantChainByGroupId.GetConfigList(e));
+        e = ConfigCommon_1.ConfigCommon.ToList(ResonantChainByGroupId_1.configResonantChainByGroupId
+            .GetConfigList(e));
         if (e) return e.sort((e, n) => e.GroupIndex - n.GroupIndex), e
     }
     GetRoleResonanceById(e) {

@@ -32,29 +32,44 @@ const UE = require("ue"),
     WORLD_PROGRESS_TEXT_TWEEN_DURATION = 1.25;
 class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.AnniversaryData = void 0, this.M8C = [], this.E8C = new Map, this.Zop = new UE.FName("percent"), this.h1p = new UE.Rotator(0, 180, 0), this.l1p = new UE.Rotator(0, 0, 0), this._1p = !1, this.SZC = void 0, this.u1p = void 0, this.c1p = void 0, this.Okp = new LguiFloatTween_1.LguiFloatTween, this.Fkp = !1, this.Nkp = void 0, this.rOe = () => {
-            var e = new AnniversaryPersonalRewardItem_1.AnniversaryPersonalRewardItem;
-            return e.SetClickCallback(this.K$1), e
-        }, this.VOe = () => new AnniversaryEnterRewardProgressItem_1.AnniversaryEnterRewardProgressItem, this.K$1 = e => {
-            this.AnniversaryData && (this.AnniversaryData.TargetPersonalCanReceive(e) ? ActivityControllerHolder_1.ActivityControllerHolder.AnniversaryActivityController.RequestThemePersonalScore(this.AnniversaryData) : (e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveById(e)) && this.yQC(e.MotorPreviewId, e.DropId))
-        }, this.Vkp = e => {
-            this.Hkp(e)
-        }, this.jkp = () => {
-            this.AnniversaryData?.MarkWorldProgressNumberTweenPlayedToday()
-        }, this.L8C = () => {
-            var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(AnniversaryDefine_1.ANNIVERSARY_TIME_MACHINE_ACTIVITY_ID);
-            e && e.IsUnLock ? ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(AnniversaryDefine_1.ANNIVERSARY_TIME_MACHINE_ACTIVITY_ID) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Activity_Anniversary2_Lock")
-        }, this.d1p = () => {
-            this._1p = !this._1p, this.m1p(this._1p)
-        }, this.skp = () => {
-            this.AnniversaryData?.IsPreviousProgressFull() || this.AnniversaryData?.IsCurrentProgressFull() ? (this.k8C(), this.w8C(), this.P8C(), this.q8C()) : ActivityController_1.ActivityController.ShowActivityRefreshAndBackToBattleView()
-        }, this.b8C = () => {
-            this.w8C(), this.P8C(), this.q8C()
-        }, this.zdp = e => {
-            if (e === AnniversaryDefine_1.ANNIVERSARY_TIME_MACHINE_ACTIVITY_ID) this.byp();
-            else
-                for (var [i, t] of this.E8C) ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetAnniversaryEntranceById(i)?.ActivityId === e && (t?.RefreshRedDotItem(), t?.RefreshFinished())
-        }
+        super(...arguments), this.AnniversaryData = void 0, this.M8C = [], this.E8C = new Map, this.Zop = new UE
+            .FName("percent"), this.h1p = new UE.Rotator(0, 180, 0), this.l1p = new UE.Rotator(0, 0, 0), this
+            ._1p = !1, this.SZC = void 0, this.u1p = void 0, this.c1p = void 0, this.Okp = new LguiFloatTween_1
+            .LguiFloatTween, this.Fkp = !1, this.Nkp = void 0, this.rOe = () => {
+                var e = new AnniversaryPersonalRewardItem_1.AnniversaryPersonalRewardItem;
+                return e.SetClickCallback(this.K$1), e
+            }, this.VOe = () => new AnniversaryEnterRewardProgressItem_1.AnniversaryEnterRewardProgressItem,
+            this.K$1 = e => {
+                this.AnniversaryData && (this.AnniversaryData.TargetPersonalCanReceive(e) ?
+                    ActivityControllerHolder_1.ActivityControllerHolder.AnniversaryActivityController
+                    .RequestThemePersonalScore(this.AnniversaryData) : (e = ConfigManager_1.ConfigManager
+                        .AnniversaryActivityConfig.GetPersonProgressCurveById(e)) && this.yQC(e
+                        .MotorPreviewId, e.DropId))
+            }, this.Vkp = e => {
+                this.Hkp(e)
+            }, this.jkp = () => {
+                this.AnniversaryData?.MarkWorldProgressNumberTweenPlayedToday()
+            }, this.L8C = () => {
+                var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(AnniversaryDefine_1
+                    .ANNIVERSARY_TIME_MACHINE_ACTIVITY_ID);
+                e && e.IsUnLock ? ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(
+                        AnniversaryDefine_1.ANNIVERSARY_TIME_MACHINE_ACTIVITY_ID) : ControllerHolder_1
+                    .ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Activity_Anniversary2_Lock")
+            }, this.d1p = () => {
+                this._1p = !this._1p, this.m1p(this._1p)
+            }, this.skp = () => {
+                this.AnniversaryData?.IsPreviousProgressFull() || this.AnniversaryData
+                ?.IsCurrentProgressFull() ? (this.k8C(), this.w8C(), this.P8C(), this.q8C()) :
+                    ActivityController_1.ActivityController.ShowActivityRefreshAndBackToBattleView()
+            }, this.b8C = () => {
+                this.w8C(), this.P8C(), this.q8C()
+            }, this.zdp = e => {
+                if (e === AnniversaryDefine_1.ANNIVERSARY_TIME_MACHINE_ACTIVITY_ID) this.byp();
+                else
+                    for (var [i, t] of this.E8C) ConfigManager_1.ConfigManager.AnniversaryActivityConfig
+                        .GetAnniversaryEntranceById(i)
+                        ?.ActivityId === e && (t?.RefreshRedDotItem(), t?.RefreshFinished())
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -93,28 +108,40 @@ class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBa
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate, this.b8C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.b8C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.zdp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossDay, this.skp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate, this.b8C),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.b8C),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.zdp),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossDay, this.skp)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate, this.b8C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.b8C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.zdp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDay, this.skp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate, this.b8C),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.b8C),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.zdp),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDay, this.skp)
     }
     OnSetData() {
-        this.AnniversaryData = this.ActivityBaseData, ActivityControllerHolder_1.ActivityControllerHolder.AnniversaryActivityController.SetCheckedOpenActivity(!1)
+        this.AnniversaryData = this.ActivityBaseData, ActivityControllerHolder_1.ActivityControllerHolder
+            .AnniversaryActivityController.SetCheckedOpenActivity(!1)
     }
     OnStart() {
         this.g1p()
     }
     OnBeforeShow() {
-        this.Fkp = !1, ControllerHolder_1.ControllerHolder.ActivityController.EnableRefreshTimer(TimeUtil_1.TimeUtil.InverseMillisecond), ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask(8), this.m1p(this._1p), this.f1p(), this.byp(), AudioSystem_1.AudioSystem.PostEvent(LOOP_ANNIVERSARY_ACTIVITY_BGM)
+        this.Fkp = !1, ControllerHolder_1.ControllerHolder.ActivityController.EnableRefreshTimer(TimeUtil_1
+                .TimeUtil.InverseMillisecond), ControllerHolder_1.ControllerHolder.SplashScreenController
+            .FinishCurTask(8), this.m1p(this._1p), this.f1p(), this.byp(), AudioSystem_1.AudioSystem.PostEvent(
+                LOOP_ANNIVERSARY_ACTIVITY_BGM)
     }
     OnBeforeHide() {
-        this.Nkp = void 0, this.Okp.KillTween(), AudioSystem_1.AudioSystem.ExecuteAction(LOOP_ANNIVERSARY_ACTIVITY_BGM, 0), this._1p = !1, this.m1p(this._1p)
+        this.Nkp = void 0, this.Okp.KillTween(), AudioSystem_1.AudioSystem.ExecuteAction(
+            LOOP_ANNIVERSARY_ACTIVITY_BGM, 0), this._1p = !1, this.m1p(this._1p)
     }
     OnBeforeDestroy() {
         this.Okp.Destroy()
     }
     async OnBeforeStartAsync() {
-        this.SZC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(15), this.rOe), this.u1p = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(24), this.VOe);
+        this.SZC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(15), this.rOe), this.u1p =
+            new GenericLayout_1.GenericLayout(this.GetVerticalLayout(24), this.VOe);
         var i = [],
             t = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveHadReward() ?? [];
         for (let e = 0; e < t.length; e++) e < MAX_WORLD_REWARD_COUNT && i.push(this.A8C(t[e].Id, 6 + e));
@@ -135,7 +162,8 @@ class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBa
         "Start" === e && (this.Fkp = !0, this.Wkp())
     }
     async U8C(e, i) {
-        var i = this.GetItem(i)?.GetOwner(),
+        var i = this.GetItem(i)
+            ?.GetOwner(),
             t = this.SQC(e);
         await t.CreateThenShowByActorAsync(i), t.SetClickCallback(() => {
             this.D8C(e)
@@ -156,14 +184,16 @@ class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBa
         }
     }
     async A8C(e, i) {
-        var i = this.GetItem(i)?.GetOwner(),
+        var i = this.GetItem(i)
+            ?.GetOwner(),
             t = new AnniversaryWorldRewardItem_1.AnniversaryWorldRewardItem;
         await t.CreateThenShowByActorAsync(i), t.SetClickCallback(() => {
             this.x8C(e)
         }), this.M8C.push(t)
     }
     async C1p() {
-        var e = this.GetItem(21)?.GetOwner(),
+        var e = this.GetItem(21)
+            ?.GetOwner(),
             i = new AnniversaryPersonalRewardItem_1.AnniversaryPersonalRewardItem;
         await i.CreateThenShowByActorAsync(e), i.SetClickCallback(this.K$1), this.c1p = i
     }
@@ -189,7 +219,8 @@ class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBa
         e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(e);
         if (e && 0 !== e.size)
             for (var [i] of e) {
-                if (35 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i)?.ItemType) {
+                if (35 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i)
+                    ?.ItemType) {
                     ControllerHolder_1.ControllerHolder.RoleController.OpenOrnamentPreviewView(i);
                     break
                 }
@@ -199,14 +230,17 @@ class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     B8C() {
         var e, i, t;
-        this.ActivityBaseData && ([e, i] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.ActivityBaseData), t = this.GetText(1)) && (t.SetUIActive(e), t.SetText(i))
+        this.ActivityBaseData && ([e, i] = ModelManager_1.ModelManager.ActivityModel
+            .GetTimeVisibleAndRemainTime(this.ActivityBaseData), t = this.GetText(1)) && (t.SetUIActive(e),
+            t.SetText(i))
     }
     $kp() {
         this.Okp.BindUpdateTween(this.Vkp), this.Okp.BindCompleteTween(this.jkp)
     }
     Hkp(e) {
         var i = this.GetText(2);
-        i && (e = (e / 100).toFixed(1), i.SetText(e + "%"))
+        i && (e = (e / 100)
+            .toFixed(1), i.SetText(e + "%"))
     }
     Kkp(e) {
         if (e <= 0) return 0;
@@ -233,14 +267,17 @@ class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBa
     k8C() {
         if (this.AnniversaryData && this.GetText(2)) {
             var e = this.AnniversaryData.GetWorldCurProgressId(),
-                i = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveById(e)?.Percent ?? 0,
+                i = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveById(e)
+                ?.Percent ?? 0,
                 e = this.Kkp(e),
                 t = (this.Okp.KillTween(), this.AnniversaryData.NeedPlayWorldProgressNumberTweenToday()),
                 r = this.AnniversaryData.IsPreviousProgressFull(),
-                s = (!t || e === i || r ? (this.Nkp = void 0, this.Hkp(i), r && t && this.AnniversaryData.MarkWorldProgressNumberTweenPlayedToday()) : (this.Hkp(e), this.Nkp = {
-                    StartPercent: e,
-                    EndPercent: i
-                }, this.Wkp()), ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveHadReward());
+                s = (!t || e === i || r ? (this.Nkp = void 0, this.Hkp(i), r && t && this.AnniversaryData
+                        .MarkWorldProgressNumberTweenPlayedToday()) : (this.Hkp(e), this.Nkp = {
+                        StartPercent: e,
+                        EndPercent: i
+                    }, this.Wkp()), ConfigManager_1.ConfigManager.AnniversaryActivityConfig
+                    .GetWorldProgressCurveHadReward());
             if (s && 0 !== s.length) {
                 var n = i;
                 let r = 0;
@@ -249,18 +286,22 @@ class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBa
                         i = 0;
                     n >= (e = t < s.length ? s[t].Percent : e) ? i = 1 : e > r && (i = (n - r) / (e - r));
                     var a = Math.max(0, Math.min(i, 1));
-                    this.GetTexture(3 + t)?.SetFillAmount(a), this.GetTexture(18 + t)?.SetCustomMaterialScalarParameter(this.Zop, a), r = e
+                    this.GetTexture(3 + t)
+                        ?.SetFillAmount(a), this.GetTexture(18 + t)
+                        ?.SetCustomMaterialScalarParameter(this.Zop, a), r = e
                 }
             }
         }
     }
     q8C() {
         var e = this.AnniversaryData?.GetPersonalCurProgress() ?? 0;
-        this.GetText(14)?.SetText(e.toString())
+        this.GetText(14)
+            ?.SetText(e.toString())
     }
     w8C() {
         if (this.AnniversaryData) {
-            var i = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveHadReward() ?? [],
+            var i = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveHadReward() ??
+                [],
                 t = this.AnniversaryData.GetWorldCurProgressId(),
                 r = this.AnniversaryData.GetWorldRewardIds();
             for (let e = 0; e < this.M8C.length; e++) {
@@ -286,7 +327,8 @@ class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBa
                 var a = [];
                 for (let i = 0; i < r.length; i++) {
                     var o = r[i],
-                        _ = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveById(o.Id);
+                        _ = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveById(o
+                            .Id);
                     if (_) {
                         let e = 0;
                         s.includes(o.Id) ? e = 2 : n >= _.Progress && (e = 1);
@@ -319,19 +361,29 @@ class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBa
             for (const e of this.E8C) e[1]?.OnTipsTimerTick()
     }
     m1p(e) {
-        this.GetItem(23)?.SetUIActive(e);
+        this.GetItem(23)
+            ?.SetUIActive(e);
         var i = e ? this.h1p : this.l1p;
-        this.GetButton(22)?.RootUIComp?.SetUIRelativeRotation(i), e && this.f1p()
+        this.GetButton(22)
+            ?.RootUIComp?.SetUIRelativeRotation(i), e && this.f1p()
     }
     x8C(e) {
-        (this.AnniversaryData?.GetWorldCanReceiveRewardIds())?.includes(e) ? ActivityControllerHolder_1.ActivityControllerHolder.AnniversaryActivityController?.RequestThemeWorldScore(this.AnniversaryData) : (e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveById(e)) && this.yQC(e.MotorPreviewId, e.DropId)
+        (this.AnniversaryData?.GetWorldCanReceiveRewardIds())
+        ?.includes(e) ? ActivityControllerHolder_1.ActivityControllerHolder.AnniversaryActivityController
+            ?.RequestThemeWorldScore(this.AnniversaryData) : (e = ConfigManager_1.ConfigManager
+                .AnniversaryActivityConfig.GetWorldProgressCurveById(e)) && this.yQC(e.MotorPreviewId, e.DropId)
     }
     yQC(e, i) {
-        0 < e ? ControllerHolder_1.ControllerHolder.MotorcycleDiyController?.OpenMotorGeneralPreviewView(e) : 0 < i && this.R8C(i)
+        0 < e ? ControllerHolder_1.ControllerHolder.MotorcycleDiyController?.OpenMotorGeneralPreviewView(e) :
+            0 < i && this.R8C(i)
     }
     D8C(e) {
         var i;
-        this.AnniversaryData && (e = this.AnniversaryData.GetTargetSubActivityData(e)) && (0 === (i = e.GetCurrentState()) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Activity_Anniversary2_Lock") : 3 === i ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Activity_Anniversary2_Finish") : e.FirstClickOpenView())
+        this.AnniversaryData && (e = this.AnniversaryData.GetTargetSubActivityData(e)) && (0 === (i = e
+                .GetCurrentState()) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController
+            .ShowTipsByTextId("Activity_Anniversary2_Lock") : 3 === i ? ControllerHolder_1.ControllerHolder
+            .ScrollingTipsController.ShowTipsByTextId("Activity_Anniversary2_Finish") : e
+            .FirstClickOpenView())
     }
     f1p() {
         if (this.AnniversaryData) {
@@ -344,8 +396,10 @@ class AnniversaryActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBa
         }
     }
     byp() {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(AnniversaryDefine_1.ANNIVERSARY_TIME_MACHINE_ACTIVITY_ID);
-        this.GetItem(26)?.SetUIActive(e?.RedPointShowState)
+        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(AnniversaryDefine_1
+            .ANNIVERSARY_TIME_MACHINE_ACTIVITY_ID);
+        this.GetItem(26)
+            ?.SetUIActive(e?.RedPointShowState)
     }
 }
 exports.AnniversaryActivitySubView = AnniversaryActivitySubView;

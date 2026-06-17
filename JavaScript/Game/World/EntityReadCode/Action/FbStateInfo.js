@@ -7,7 +7,11 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbPosA_1 = require("./FbPosA");
 class FbStateInfo {
     constructor(t) {
-        this.FbDataInternal = t, this.tgh = !1, this.FFe = 0, this.x_h = !1, this.FGi = void 0, this.ogh = !1, this.ngh = !1, this.L_h = !1, this.A_h = void 0, this.Gxh = !1, this.Oxh = !1, this.PH_ = !1, this.xH_ = !1, this.DH_ = !1, this.BH_ = !1, this.Fxh = !1, this.Nxh = !1, this.Vxh = !1, this.jxh = !1, this.lu_ = !1, this._u_ = !1, this.rc1 = !1, this.oc1 = !1, this.Hxh = !1, this.Wxh = !1, this.Qxh = !1, this.Kxh = void 0, this.$xh = !1, this.Xxh = void 0
+        this.FbDataInternal = t, this.tgh = !1, this.FFe = 0, this.x_h = !1, this.FGi = void 0, this.ogh = !1, this
+            .ngh = !1, this.L_h = !1, this.A_h = void 0, this.Gxh = !1, this.Oxh = !1, this.PH_ = !1, this.xH_ = !1,
+            this.DH_ = !1, this.BH_ = !1, this.Fxh = !1, this.Nxh = !1, this.Vxh = !1, this.jxh = !1, this.lu_ = !1,
+            this._u_ = !1, this.rc1 = !1, this.oc1 = !1, this.Hxh = !1, this.Wxh = !1, this.Qxh = !1, this.Kxh =
+            void 0, this.$xh = !1, this.Xxh = void 0
     }
     static Create(t) {
         if (t) return new FbStateInfo(t)
@@ -58,7 +62,8 @@ class FbStateInfo {
         return this.Hxh || (this.Hxh = !0, this.Wxh = this.FbDataInternal.showImport()), this.Wxh
     }
     get PlotPos() {
-        return this.Qxh || (this.Qxh = !0, this.Kxh = FbPosA_1.FbPosA.Create(this.FbDataInternal.plotPos())), this.Kxh
+        return this.Qxh || (this.Qxh = !0, this.Kxh = FbPosA_1.FbPosA.Create(this.FbDataInternal.plotPos())), this
+            .Kxh
     }
     get _SelectedIndexes() {
         if (!this.$xh) {

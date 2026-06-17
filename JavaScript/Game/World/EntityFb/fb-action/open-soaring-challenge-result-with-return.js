@@ -12,10 +12,13 @@ class OpenSoaringChallengeResultWithReturn {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsOpenSoaringChallengeResultWithReturn(t, e) {
-        return (e || new OpenSoaringChallengeResultWithReturn).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new OpenSoaringChallengeResultWithReturn)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOpenSoaringChallengeResultWithReturn(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new OpenSoaringChallengeResultWithReturn).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new OpenSoaringChallengeResultWithReturn)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -80,7 +83,13 @@ class OpenSoaringChallengeResultWithReturn {
         return t.endObject()
     }
     static createOpenSoaringChallengeResultWithReturn(t, e, r, n, i, s, a, h, u) {
-        return OpenSoaringChallengeResultWithReturn.startOpenSoaringChallengeResultWithReturn(t), OpenSoaringChallengeResultWithReturn.addType(t, e), OpenSoaringChallengeResultWithReturn.addScoreType(t, r), OpenSoaringChallengeResultWithReturn.addScore(t, n), OpenSoaringChallengeResultWithReturn.addRankS(t, i), OpenSoaringChallengeResultWithReturn.addRankA(t, s), OpenSoaringChallengeResultWithReturn.addRankB(t, a), OpenSoaringChallengeResultWithReturn.addReturnVarType(t, h), OpenSoaringChallengeResultWithReturn.addReturnVar(t, u), OpenSoaringChallengeResultWithReturn.endOpenSoaringChallengeResultWithReturn(t)
+        return OpenSoaringChallengeResultWithReturn.startOpenSoaringChallengeResultWithReturn(t),
+            OpenSoaringChallengeResultWithReturn.addType(t, e), OpenSoaringChallengeResultWithReturn.addScoreType(t,
+                r), OpenSoaringChallengeResultWithReturn.addScore(t, n), OpenSoaringChallengeResultWithReturn
+            .addRankS(t, i), OpenSoaringChallengeResultWithReturn.addRankA(t, s),
+            OpenSoaringChallengeResultWithReturn.addRankB(t, a), OpenSoaringChallengeResultWithReturn
+            .addReturnVarType(t, h), OpenSoaringChallengeResultWithReturn.addReturnVar(t, u),
+            OpenSoaringChallengeResultWithReturn.endOpenSoaringChallengeResultWithReturn(t)
     }
 }
 exports.OpenSoaringChallengeResultWithReturn = OpenSoaringChallengeResultWithReturn;

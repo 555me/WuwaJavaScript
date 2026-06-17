@@ -12,9 +12,10 @@ const UE = require("ue"),
     AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem");
 class HonamiStorySettleFailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.sGe = () => new HonamiStorySettleItem_1.HonamiStorySettleItem, this.Htu = () => {
-            HonamiStoryController_1.HonamiStoryController.LeaveHonamiDungeon()
-        }
+        super(...arguments), this.xqe = void 0, this.sGe = () => new HonamiStorySettleItem_1
+            .HonamiStorySettleItem, this.Htu = () => {
+                HonamiStoryController_1.HonamiStoryController.LeaveHonamiDungeon()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,9 +35,15 @@ class HonamiStorySettleFailView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e, i = this.OpenParam;
-        i && (this.GetItem(6).SetUIActive(!1), this.xqe?.RefreshByData(i.DisplayItems, () => {
-            this.xqe?.IsExpand && this.GetItem(6).SetUIActive(!0)
-        }, !0), this.GetText(1).SetText(i.TotalReward.toString()), this.GetItem(2).SetUIActive(i.IsNewRecord), e = 0 < (i = i.FailAddProportion), this.GetItem(4).SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "HonamiStory_EvacuationInterface_4", i), this.Qjm())
+        i && (this.GetItem(6)
+            .SetUIActive(!1), this.xqe?.RefreshByData(i.DisplayItems, () => {
+                this.xqe?.IsExpand && this.GetItem(6)
+                    .SetUIActive(!0)
+            }, !0), this.GetText(1)
+            .SetText(i.TotalReward.toString()), this.GetItem(2)
+            .SetUIActive(i.IsNewRecord), e = 0 < (i = i.FailAddProportion), this.GetItem(4)
+            .SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5),
+                "HonamiStory_EvacuationInterface_4", i), this.Qjm())
     }
     Qjm() {
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetRandomDialogData(3);

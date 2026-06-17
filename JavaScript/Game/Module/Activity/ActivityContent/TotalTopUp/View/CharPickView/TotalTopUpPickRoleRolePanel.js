@@ -25,25 +25,40 @@ class TotalTopUpPickRoleRolePanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [],
-            i = (this.mWt = new RoleDescribeComponent_1.RoleDescribeComponent, this.mWt.CreateByActorAsync(this.GetItem(1).GetOwner()));
-        e.push(i), await Promise.all(e), this.mWt?.SetUiActive(!0), this.mWt?.SetLookBtnActive(!0), this.mWt && (this.mWt.OnClickLookCallback = () => {
-            this.j7g?.()
-        })
+            i = (this.mWt = new RoleDescribeComponent_1.RoleDescribeComponent, this.mWt.CreateByActorAsync(this
+                .GetItem(1)
+                .GetOwner()));
+        e.push(i), await Promise.all(e), this.mWt?.SetUiActive(!0), this.mWt?.SetLookBtnActive(!0), this.mWt &&
+            (this.mWt.OnClickLookCallback = () => {
+                this.j7g?.()
+            })
     }
     Refresh(e) {
         var i;
-        e.CurrentRoleId <= 0 || (this.ko_ = e.CurrentRoleId, this.j7g = e.PreviewAllRoles, this.dkg(e.CurrentRoleId), this.mWt?.Update(e.CurrentRoleId), i = e.CurrentRoleChainNum, this.GetItem(6)?.SetUIActive(!e.CurrentRoleOwned), this.GetItem(2)?.SetUIActive(e.CurrentRoleOwned), this.NFg(e.CurrentIsFullChain), this.GetText(5)?.SetText(i.toString()))
+        e.CurrentRoleId <= 0 || (this.ko_ = e.CurrentRoleId, this.j7g = e.PreviewAllRoles, this.dkg(e
+                .CurrentRoleId), this.mWt?.Update(e.CurrentRoleId), i = e.CurrentRoleChainNum, this.GetItem(
+                6)
+            ?.SetUIActive(!e.CurrentRoleOwned), this.GetItem(2)
+            ?.SetUIActive(e.CurrentRoleOwned), this.NFg(e.CurrentIsFullChain), this.GetText(5)
+            ?.SetText(i.toString()))
     }
     async dkg(e) {
         const i = this.$hu.get(e);
         if (!i) {
             var o = ConfigManager_1.ConfigManager.TotalTopUpConfig?.GetRoleViewConfigByRoleIdOrItemId(e);
-            if (!o) return void TotalTopUpDefine_1.TotalTopUpUtil.Error("TotalTopUpPickRoleRolePanel.RefreshRoleSpineItem 找不到角色卡池配置", ["RoleId", e]);
+            if (!o) return void TotalTopUpDefine_1.TotalTopUpUtil.Error(
+                "TotalTopUpPickRoleRolePanel.RefreshRoleSpineItem 找不到角色卡池配置", ["RoleId", e]);
             o = o.SpinePrefabResource;
-            if (!o || 0 === o.length) return void TotalTopUpDefine_1.TotalTopUpUtil.Error("TotalTopUpPickRoleRolePanel.RefreshRoleSpineItem 角色卡池配置缺少SpinePrefabResource", ["RoleId", e]);
-            TotalTopUpDefine_1.TotalTopUpUtil.Debug("TotalTopUpPickRoleRolePanel.RefreshRoleSpineItem 创建Spine角色", ["RoleId", e], ["Resource", o]);
+            if (!o || 0 === o.length) return void TotalTopUpDefine_1.TotalTopUpUtil.Error(
+                "TotalTopUpPickRoleRolePanel.RefreshRoleSpineItem 角色卡池配置缺少SpinePrefabResource", [
+                    "RoleId", e
+                ]);
+            TotalTopUpDefine_1.TotalTopUpUtil.Debug(
+                "TotalTopUpPickRoleRolePanel.RefreshRoleSpineItem 创建Spine角色", ["RoleId", e], ["Resource", o]
+                );
             const i = new SpineRoleGachaPoolItem_1.SpineRoleGachaPoolItem(4);
-            await i.CreateByResourceIdAsync(o, this.GetItem(0)), i.SetUiActive(!0), i.SetDescUiActive(!1), this.$hu.set(e, i)
+            await i.CreateByResourceIdAsync(o, this.GetItem(0)), i.SetUiActive(!0), i.SetDescUiActive(!1), this
+                .$hu.set(e, i)
         }
         this.mkg(this.ko_)
     }

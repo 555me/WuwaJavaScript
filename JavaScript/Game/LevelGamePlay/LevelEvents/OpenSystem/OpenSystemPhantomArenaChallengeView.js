@@ -18,11 +18,17 @@ class OpenSystemPhantomArenaChallengeView extends OpenSystemBase_1.OpenSystemBas
     }
     async ExecuteOpenView(e, a) {
         var n, e = e.BoardId;
-        return !!e && !!(n = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallengeConfig(e)) && (0 < n.CardGroupId ? (n.IsReChallenge && await PhantomArenaController_1.PhantomArenaController.ReChallengeRequestAsync(e), await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.RequestEnterPhantomArenaBattleAsync(e, 0, 0)) : (e = {
-            ChallengeId: e,
-            OpenView: ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(n.ActivityId) ? "PhantomArenaChallengeDetailTabViewNew" : "PhantomArenaChallengeDetailTabView",
-            ActivityId: n.ActivityId
-        }, await UiManager_1.UiManager.OpenViewAsync("PhantomArenaMainView", e)), !0)
+        return !!e && !!(n = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallengeConfig(
+            e)) && (0 < n.CardGroupId ? (n.IsReChallenge && await PhantomArenaController_1
+                .PhantomArenaController.ReChallengeRequestAsync(e), await ControllerHolder_1
+                .ControllerHolder.PhantomArenaBattleController.RequestEnterPhantomArenaBattleAsync(e, 0, 0)
+                ) : (e = {
+                ChallengeId: e,
+                OpenView: ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(n
+                        .ActivityId) ? "PhantomArenaChallengeDetailTabViewNew" :
+                    "PhantomArenaChallengeDetailTabView",
+                ActivityId: n.ActivityId
+            }, await UiManager_1.UiManager.OpenViewAsync("PhantomArenaMainView", e)), !0)
     }
 }
 exports.OpenSystemPhantomArenaChallengeView = OpenSystemPhantomArenaChallengeView;

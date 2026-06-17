@@ -18,25 +18,45 @@ const UE = require("ue"),
     TWEEN_DURATION = .3;
 class PhantomArenaBattleDamageStatisticsPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SelectRankType = 0, this.Sequence = void 0, this.LayoutItemMap = new Map, this.GridItemHeight = 0, this.OriginalHeight = 0, this.AllDamage = 0, this.AllInjury = 0, this.DamageDataMap = new Map, this.IsNotifyValueChange = !1, this.LerpCurve = void 0, this.DefaultOffsetY = 0, this.HeightTween = void 0, this.ContentItem = void 0, this.vK1 = t => {
-            "Close" === t && this.GetItem(2).SetUIActive(!1)
-        }, this.E4m = () => 1 !== this.SelectRankType, this.I4m = () => 2 !== this.SelectRankType, this.T4m = t => {
-            1 === t && (this.SelectRankType = 1, this.GetExtendToggle(1).SetToggleStateForce(0), this.Dke())
-        }, this.b4m = t => {
-            1 === t && (this.SelectRankType = 2, this.GetExtendToggle(0).SetToggleStateForce(0), this.Dke())
-        }, this.R4m = t => {
-            var i = this.GetItem(3).Height;
-            let s = 0;
-            s = 1 === t ? this.OriginalHeight + (this.GridItemHeight + ITEM_HEIGHT_INTERVAL) * (this.LayoutItemMap.size - 1) : this.OriginalHeight + (this.GridItemHeight + ITEM_HEIGHT_INTERVAL) * (LIMIT_MIN_NUM - 1), this.HeightTween.PlayTween(i, s, TWEEN_DURATION, this.LerpCurve)
-        }, this.w4m = t => {
-            1 === t ? (this.Sequence.StopSequenceByKey("Close", !1, !0), this.GetItem(2).SetUIActive(!0), this.Sequence.PlaySequence("Start")) : (this.Sequence.StopSequenceByKey("Start", !1, !0), this.Sequence.PlaySequence("Close"))
-        }, this.L4m = (t, i, s, e) => {
-            2 === e ? (this.AllInjury += i, this.DamageDataMap.get(2).get(t).Damage += i) : 1 === e && (this.AllDamage += i, this.DamageDataMap.get(1).get(t).Damage += i), e !== this.SelectRankType || i / s <= LIMIT_DAMAGE_RATE || (this.IsNotifyValueChange = !0)
-        }, this.P4m = () => 1 === this.SelectRankType ? this.AllDamage : this.AllInjury, this.A4m = t => {
-            return (1 === this.SelectRankType ? this.DamageDataMap.get(1) : this.DamageDataMap.get(2)).get(t).Damage
-        }, this.NWm = t => {
-            this.ContentItem.SetHeight(t)
-        }
+        super(...arguments), this.SelectRankType = 0, this.Sequence = void 0, this.LayoutItemMap = new Map, this
+            .GridItemHeight = 0, this.OriginalHeight = 0, this.AllDamage = 0, this.AllInjury = 0, this
+            .DamageDataMap = new Map, this.IsNotifyValueChange = !1, this.LerpCurve = void 0, this
+            .DefaultOffsetY = 0, this.HeightTween = void 0, this.ContentItem = void 0, this.vK1 = t => {
+                "Close" === t && this.GetItem(2)
+                    .SetUIActive(!1)
+            }, this.E4m = () => 1 !== this.SelectRankType, this.I4m = () => 2 !== this.SelectRankType, this
+            .T4m = t => {
+                1 === t && (this.SelectRankType = 1, this.GetExtendToggle(1)
+                    .SetToggleStateForce(0), this.Dke())
+            }, this.b4m = t => {
+                1 === t && (this.SelectRankType = 2, this.GetExtendToggle(0)
+                    .SetToggleStateForce(0), this.Dke())
+            }, this.R4m = t => {
+                var i = this.GetItem(3)
+                    .Height;
+                let s = 0;
+                s = 1 === t ? this.OriginalHeight + (this.GridItemHeight + ITEM_HEIGHT_INTERVAL) * (this
+                    .LayoutItemMap.size - 1) : this.OriginalHeight + (this.GridItemHeight +
+                    ITEM_HEIGHT_INTERVAL) * (LIMIT_MIN_NUM - 1), this.HeightTween.PlayTween(i, s,
+                    TWEEN_DURATION, this.LerpCurve)
+            }, this.w4m = t => {
+                1 === t ? (this.Sequence.StopSequenceByKey("Close", !1, !0), this.GetItem(2)
+                    .SetUIActive(!0), this.Sequence.PlaySequence("Start")) : (this.Sequence
+                    .StopSequenceByKey("Start", !1, !0), this.Sequence.PlaySequence("Close"))
+            }, this.L4m = (t, i, s, e) => {
+                2 === e ? (this.AllInjury += i, this.DamageDataMap.get(2)
+                    .get(t)
+                    .Damage += i) : 1 === e && (this.AllDamage += i, this.DamageDataMap.get(1)
+                    .get(t)
+                    .Damage += i), e !== this.SelectRankType || i / s <= LIMIT_DAMAGE_RATE || (this
+                    .IsNotifyValueChange = !0)
+            }, this.P4m = () => 1 === this.SelectRankType ? this.AllDamage : this.AllInjury, this.A4m = t => {
+                return (1 === this.SelectRankType ? this.DamageDataMap.get(1) : this.DamageDataMap.get(2))
+                    .get(t)
+                    .Damage
+            }, this.NWm = t => {
+                this.ContentItem.SetHeight(t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -70,19 +90,25 @@ class PhantomArenaBattleDamageStatisticsPanel extends UiPanelBase_1.UiPanelBase 
         this.HeightTween = new LguiIntTween_1.LguiIntTween, this.HeightTween.BindUpdateTween(this.NWm)
     }
     U4m() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.vK1)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence
+            .BindOnEndSequenceEvent(this.vK1)
     }
     Mqt() {
         var t = this.GetExtendToggle(0),
             i = this.GetExtendToggle(1),
-            t = (t.CanExecuteChange.Bind(this.E4m), i.CanExecuteChange.Bind(this.I4m), ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetAllEntityIdList());
-        this.GetExtendToggle(5).RootUIComp.SetUIActive(t.length > LIMIT_MIN_NUM), this.GetExtendToggle(0).SetToggleState(1, !0)
+            t = (t.CanExecuteChange.Bind(this.E4m), i.CanExecuteChange.Bind(this.I4m), ModelManager_1
+                .ModelManager.PhantomArenaBattleModel.BattleData.GetAllEntityIdList());
+        this.GetExtendToggle(5)
+            .RootUIComp.SetUIActive(t.length > LIMIT_MIN_NUM), this.GetExtendToggle(0)
+            .SetToggleState(1, !0)
     }
     x4m() {
-        this.ContentItem = this.GetItem(3), this.OriginalHeight = this.ContentItem.Height, this.ContentItem.SetHeight(this.OriginalHeight + (this.GridItemHeight + ITEM_HEIGHT_INTERVAL) * (LIMIT_MIN_NUM - 1))
+        this.ContentItem = this.GetItem(3), this.OriginalHeight = this.ContentItem.Height, this.ContentItem
+            .SetHeight(this.OriginalHeight + (this.GridItemHeight + ITEM_HEIGHT_INTERVAL) * (LIMIT_MIN_NUM - 1))
     }
     B4m() {
-        this.GetItem(4).SetUIActive(!1)
+        this.GetItem(4)
+            .SetUIActive(!1)
     }
     async D4m() {
         const i = new CustomPromise_1.CustomPromise;
@@ -99,9 +125,13 @@ class PhantomArenaBattleDamageStatisticsPanel extends UiPanelBase_1.UiPanelBase 
         this.q4m(), this.AllDamage = 0, this.AllInjury = 0, this.DamageDataMap.clear();
         var i = new Map,
             s = new Map,
-            e = (this.DamageDataMap.set(1, i), this.DamageDataMap.set(2, s), [...ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetPlayerEntityIdList(), ...ModelManager_1.ModelManager.PhantomArenaBattleModel.BattleData.GetNpcEntityIdList()]),
+            e = (this.DamageDataMap.set(1, i), this.DamageDataMap.set(2, s), [...ModelManager_1.ModelManager
+                .PhantomArenaBattleModel.BattleData.GetPlayerEntityIdList(), ...ModelManager_1.ModelManager
+                .PhantomArenaBattleModel.BattleData.GetNpcEntityIdList()
+            ]),
             h = [];
-        this.DefaultOffsetY = this.GetItem(4).GetAnchorOffsetY();
+        this.DefaultOffsetY = this.GetItem(4)
+            .GetAnchorOffsetY();
         for (let t = 0; t < e.length; t++) {
             var a = e[t],
                 r = {
@@ -119,7 +149,8 @@ class PhantomArenaBattleDamageStatisticsPanel extends UiPanelBase_1.UiPanelBase 
         await Promise.all(h)
     }
     q4m() {
-        this.GridItemHeight = this.GetItem(4).Height
+        this.GridItemHeight = this.GetItem(4)
+            .Height
     }
     k4m() {
         this.IsNotifyValueChange && (this.IsNotifyValueChange = !1, this.Dke())
@@ -136,9 +167,12 @@ class PhantomArenaBattleDamageStatisticsPanel extends UiPanelBase_1.UiPanelBase 
         }
     }
     async O4m(t, i) {
-        var s = this.RT1().GetOwner(),
+        var s = this.RT1()
+            .GetOwner(),
             e = new PhantomArenaBattleDamageStatisticsItem_1.PhantomArenaBattleDamageStatisticsItem,
-            s = (e.GetAllCount = this.P4m, e.GetCount = this.A4m, e.NotifyValueChange = this.L4m, await e.CreateThenShowByActorAsync(s), this.DefaultOffsetY - i * (this.GridItemHeight + ITEM_HEIGHT_INTERVAL));
+            s = (e.GetAllCount = this.P4m, e.GetCount = this.A4m, e.NotifyValueChange = this.L4m, await e
+                .CreateThenShowByActorAsync(s), this.DefaultOffsetY - i * (this.GridItemHeight +
+                    ITEM_HEIGHT_INTERVAL));
         e.Init(t, this.LerpCurve, s), this.LayoutItemMap.set(t, e)
     }
 }

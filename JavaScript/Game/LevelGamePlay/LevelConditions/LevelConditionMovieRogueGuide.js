@@ -1,7 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.LevelConditionCheckGridHasExplored = exports.LevelConditionCheckMapRogueEventDetailShow = exports.LevelConditionOnMapRogueEventDetailShow = exports.LevelConditionOnMovieRogueMapMoveEnd = exports.LevelConditionOnMovieRogueLinkRefresh = exports.LevelConditionCheckMovieRogueFinishedEndingCount = exports.LevelConditionOnMovieRogueInfoRefreshWithMultipleEnds = void 0;
+        value: !0
+    }), exports.LevelConditionCheckGridHasExplored = exports.LevelConditionCheckMapRogueEventDetailShow = exports
+    .LevelConditionOnMapRogueEventDetailShow = exports.LevelConditionOnMovieRogueMapMoveEnd = exports
+    .LevelConditionOnMovieRogueLinkRefresh = exports.LevelConditionCheckMovieRogueFinishedEndingCount = exports
+    .LevelConditionOnMovieRogueInfoRefreshWithMultipleEnds = void 0;
 const ModelManager_1 = require("../../Manager/ModelManager"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionOnMovieRogueInfoRefreshWithMultipleEnds extends LevelGeneralBase_1.LevelConditionBase {
@@ -14,7 +17,9 @@ exports.LevelConditionOnMovieRogueInfoRefreshWithMultipleEnds = LevelConditionOn
 class LevelConditionCheckMovieRogueFinishedEndingCount extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
         var o;
-        return !!e.LimitParams && (o = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetNewSeasonId(), e = Number(e.LimitParams.get("TargetCount")), [o] = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetEndingCount(o), e <= o)
+        return !!e.LimitParams && (o = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetNewSeasonId(),
+            e = Number(e.LimitParams.get("TargetCount")), [o] = ModelManager_1.ModelManager
+            .ActivityPermanentRogueModel.GetEndingCount(o), e <= o)
     }
 }
 exports.LevelConditionCheckMovieRogueFinishedEndingCount = LevelConditionCheckMovieRogueFinishedEndingCount;

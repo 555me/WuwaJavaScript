@@ -15,13 +15,15 @@ class SkipTaskDailyTask extends SkipTask_1.SkipTask {
                 l = void 0,
                 i = Number.MAX_SAFE_INTEGER;
             var o = ModelManager_1.ModelManager.DailyTaskModel.GetAllDailyQuest(),
-                r = (r !== DEFAULT_TASK_ID ? a = o.get(parseInt(r))?.TreeId : o.forEach(e => {
-                    var r = e.TreeId,
-                        o = e.GetCurrentActiveChildQuestNode();
-                    o && (o = e.GetTrackDistance(o.NodeId)) < i && (i = o, a = r, l = e)
-                }), l.GetCurrentTrackCustomBoard());
+                r = (r !== DEFAULT_TASK_ID ? a = o.get(parseInt(r))
+                    ?.TreeId : o.forEach(e => {
+                        var r = e.TreeId,
+                            o = e.GetCurrentActiveChildQuestNode();
+                        o && (o = e.GetTrackDistance(o.NodeId)) < i && (i = o, a = r, l = e)
+                    }), l.GetCurrentTrackCustomBoard());
             if (!QuestUtil_1.QuestUtil.HandleTrackCustomBoard(r)) {
-                o = ModelManager_1.ModelManager.MapModel.GetAllDynamicMarks().get(12);
+                o = ModelManager_1.ModelManager.MapModel.GetAllDynamicMarks()
+                    .get(12);
                 if (o) {
                     let e = void 0;
                     for (const t of o.values())

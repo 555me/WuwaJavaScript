@@ -9,7 +9,8 @@ const UE = require("ue"),
 class MotorFightItemSmallGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
     constructor() {
         super(...arguments), this.Data = void 0, this.kqe = () => {
-            this.GetExtendToggle(7)?.SetToggleState(0), UiManager_1.UiManager.OpenView("MotorFightItemTips", this.Data)
+            this.GetExtendToggle(7)
+                ?.SetToggleState(0), UiManager_1.UiManager.OpenView("MotorFightItemTips", this.Data)
         }
     }
     OnRegisterComponent() {
@@ -29,7 +30,10 @@ class MotorFightItemSmallGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
     OnRefresh(e, i, t) {
         this.Data = e;
         var r = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightQuality(e.Quality),
-            r = (this.SetSpriteByPath(r.SmallGridBg, this.GetSprite(0), !1), this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.GetText(3)?.SetText(e.Count.toString()), ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemType(e.Type));
+            r = (this.SetSpriteByPath(r.SmallGridBg, this.GetSprite(0), !1), this.SetTextureByPath(e.Icon, this
+                    .GetTexture(1)), this.GetText(3)
+                ?.SetText(e.Count.toString()), ConfigManager_1.ConfigManager.MotorFightConfig
+                .GetMotorFightItemType(e.Type));
         this.SetLeftTopIconVisible(r.Icon)
     }
 }

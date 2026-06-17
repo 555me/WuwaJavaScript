@@ -13,7 +13,8 @@ class PullRodRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntityRo
 }
 class WuWaGoPullRodEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase {
     constructor(t, e, r, o) {
-        super(IComponent_1.EWuWaGoEntityType.PullRod, t, e, r), this.InteractConfig = [], this.InteractConfig = o.InteractConfig
+        super(IComponent_1.EWuWaGoEntityType.PullRod, t, e, r), this.InteractConfig = [], this.InteractConfig =
+            o.InteractConfig
     }
     Interact() {
         var t = this.State,
@@ -43,7 +44,10 @@ class WuWaGoPullRodEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntit
                 r = (e.GetAttachedActors(r, !0), (0, puerts_1.$unref)(r)),
                 r = 0 < r?.Num() ? r.Get(0) : void 0;
             let t = r?.IsValid() ? r : e;
-            return r?.IsValid() && (e = (0, puerts_1.$ref)(void 0), r.GetAttachedActors(e, !0), (e = 0 < (r = (0, puerts_1.$unref)(e))?.Num() ? r.Get(0) : void 0)?.IsValid()) && (t = e), Vector_1.Vector.Create(t.D_K2_GetActorLocation())
+            return r?.IsValid() && (e = (0, puerts_1.$ref)(void 0), r.GetAttachedActors(e, !0), (e = 0 < (r = (
+                        0, puerts_1.$unref)(e))
+                    ?.Num() ? r.Get(0) : void 0)
+                ?.IsValid()) && (t = e), Vector_1.Vector.Create(t.D_K2_GetActorLocation())
         }
     }
     OnStateChanged(t) {

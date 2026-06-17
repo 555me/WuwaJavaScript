@@ -23,7 +23,8 @@ class GetNextStepsContext {
                 h = new LevelAiPlan_1.LevelAiPlanStepId(i.LevelIndex, t);
             if (r.Node.GetNextSteps(this, h), 0 < this.LIe - e) return this.LIe - e
         }
-        return s.ParentStepId.Equal(LevelAiPlan_1.LevelAiPlanStepId.None) ? this.LIe - e : this.AddNextStepsAfter(s.ParentStepId)
+        return s.ParentStepId.Equal(LevelAiPlan_1.LevelAiPlanStepId.None) ? this.LIe - e : this.AddNextStepsAfter(s
+            .ParentStepId)
     }
     GetNumSubmittedSteps() {
         return this.LIe
@@ -35,10 +36,14 @@ class GetNextStepsContext {
 exports.GetNextStepsContext = GetNextStepsContext;
 class LevelAiPlanInstance {
     constructor() {
-        this.DIe = 0, this.RIe = void 0, this.UIe = new Array, this.AIe = new Array, this.PIe = new Array, this.xIe = void 0, this.wIe = void 0, this.BIe = !1, this.kC = !0, this.bIe = void 0, this.qIe = (t, i) => {
-            var e;
-            this.RIe && t === this.wIe && (e = t.WasCanceled, t.Clear(), this.wIe = void 0, e ? this.Stop() : 1 === this.DIe && (i ? this.GIe(i) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[OnPlanningTaskFinished] 执行规划失败"), this.Stop()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[OnPlanningTaskFinished] 没有有效的规划"), this.Stop())))
-        }
+        this.DIe = 0, this.RIe = void 0, this.UIe = new Array, this.AIe = new Array, this.PIe = new Array, this
+            .xIe = void 0, this.wIe = void 0, this.BIe = !1, this.kC = !0, this.bIe = void 0, this.qIe = (t, i) => {
+                var e;
+                this.RIe && t === this.wIe && (e = t.WasCanceled, t.Clear(), this.wIe = void 0, e ? this.Stop() :
+                    1 === this.DIe && (i ? this.GIe(i) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi",
+                        29, "[OnPlanningTaskFinished] 执行规划失败"), this.Stop()) : (Log_1.Log.CheckDebug() &&
+                        Log_1.Log.Debug("LevelAi", 29, "[OnPlanningTaskFinished] 没有有效的规划"), this.Stop())))
+            }
     }
     Initialize(t) {
         this.RIe = t
@@ -59,30 +64,39 @@ class LevelAiPlanInstance {
         return this.kC && !this.RIe.Paused
     }
     Start() {
-        1 === this.DIe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[Start] 执行中，忽略开始调用") : (this.DIe = 1, this.bIe = void 0, this.NIe(), this.CancelActivePlanning(), this.OIe())
+        1 === this.DIe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[Start] 执行中，忽略开始调用") : (this
+            .DIe = 1, this.bIe = void 0, this.NIe(), this.CancelActivePlanning(), this.OIe())
     }
     Tick(t) {
-        1 !== this.DIe || this.HasActivePlan() || this.IsPlanning() || this.OIe(), 1 === this.DIe && !this.HasActivePlan() && this.IsPlanning() && this.wIe.DoPlanning(), this.HasActivePlan() && this.kIe(t)
+        1 !== this.DIe || this.HasActivePlan() || this.IsPlanning() || this.OIe(), 1 === this.DIe && !this
+            .HasActivePlan() && this.IsPlanning() && this.wIe.DoPlanning(), this.HasActivePlan() && this.kIe(t)
     }
     Stop() {
-        1 !== this.DIe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[Stop] 未执行，忽略停止调用") : (this.CancelActivePlanning(), this.AbortCurrentPlan())
+        1 !== this.DIe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[Stop] 未执行，忽略停止调用") : (this
+            .CancelActivePlanning(), this.AbortCurrentPlan())
     }
     Pause() {
-        1 !== this.DIe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[Pause] 未执行，忽略Pause调用") : (!this.IsPlanning() && this.HasActiveTasks() && (this.bIe = this.xIe), this.CancelActivePlanning(), this.AbortCurrentPlan())
+        1 !== this.DIe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[Pause] 未执行，忽略Pause调用") : (!this
+            .IsPlanning() && this.HasActiveTasks() && (this.bIe = this.xIe), this.CancelActivePlanning(), this
+            .AbortCurrentPlan())
     }
     Resume() {
-        1 === this.DIe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[Resume] 执行中，忽略Resume调用") : (this.DIe = 1, this.NIe(), this.CancelActivePlanning(), this.FIe() ? this.GIe(this.bIe) : this.OIe(), this.bIe = void 0)
+        1 === this.DIe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[Resume] 执行中，忽略Resume调用") : (this
+            .DIe = 1, this.NIe(), this.CancelActivePlanning(), this.FIe() ? this.GIe(this.bIe) : this.OIe(),
+            this.bIe = void 0)
     }
     RecheckCurrentPlan() {
         let t = void 0;
-        for (this.BIe ? t = this.UIe.concat() : (t = new Array, this.VIe(t, new LevelAiPlan_1.LevelAiPlanStepId(0), !1)); 0 < t.length;) {
+        for (this.BIe ? t = this.UIe.concat() : (t = new Array, this.VIe(t, new LevelAiPlan_1.LevelAiPlanStepId(0),
+                !1)); 0 < t.length;) {
             var i = t.pop();
             if (!this.HIe(i, !1, !0)) return !1
         }
         return !0
     }
     RePlan() {
-        1 !== this.DIe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[RePlan] 未执行，忽略RePlan调用") : (this.AbortCurrentPlan(), this.IsPlanning() || this.OIe())
+        1 !== this.DIe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "[RePlan] 未执行，忽略RePlan调用") : (this
+            .AbortCurrentPlan(), this.IsPlanning() || this.OIe())
     }
     AbortCurrentPlan() {
         if (this.HasPlan()) {
@@ -99,10 +113,16 @@ class LevelAiPlanInstance {
         this.IsPlanning() && (this.wIe.CancelPlanning(), this.wIe) && (this.wIe.Clear(), this.wIe = void 0)
     }
     OIe() {
-        this.IsPlanning() ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[StartPlanning] 规划中，重复调用") : this.RIe && this.RIe.GetCurrentLevelAiAsset() && (this.wIe = new LevelAiPlanner_1.LevelAiPlanner, this.wIe.SetUp(this.RIe.GetCurrentLevelAiAsset(), this.RIe), this.wIe.OnPlanningFinished = this.qIe, this.wIe.StartPlanning())
+        this.IsPlanning() ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[StartPlanning] 规划中，重复调用") :
+            this.RIe && this.RIe.GetCurrentLevelAiAsset() && (this.wIe = new LevelAiPlanner_1.LevelAiPlanner, this
+                .wIe.SetUp(this.RIe.GetCurrentLevelAiAsset(), this.RIe), this.wIe.OnPlanningFinished = this.qIe,
+                this.wIe.StartPlanning())
     }
     GIe(t) {
-        return !!t && !(!this.RIe || !this.RIe.GetCurrentLevelAiAsset() || (LevelAiDefines_1.LEVEL_AI_DEBUG_MODE && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "Start Execute Plan"), this.QIe(t), this.RecheckCurrentPlan() ? (t = 0 < this.VIe(this.AIe, new LevelAiPlan_1.LevelAiPlanStepId(0)), this.BIe = !0, t ? this.XIe() : this.$Ie(), 0) : (this.NIe(), 1)))
+        return !!t && !(!this.RIe || !this.RIe.GetCurrentLevelAiAsset() || (LevelAiDefines_1.LEVEL_AI_DEBUG_MODE &&
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "Start Execute Plan"), this.QIe(t),
+            this.RecheckCurrentPlan() ? (t = 0 < this.VIe(this.AIe, new LevelAiPlan_1.LevelAiPlanStepId(0)),
+                this.BIe = !0, t ? this.XIe() : this.$Ie(), 0) : (this.NIe(), 1)))
     }
     XIe() {
         for (var t = new Array; 0 < this.AIe.length;) {
@@ -113,10 +133,13 @@ class LevelAiPlanInstance {
         }
     }
     YIe(i) {
-        if (!this.HasPlan()) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[StartExecuteTask] 当前没有规划"), 1;
-        var t = this.xIe.GetStep(i).Node;
+        if (!this.HasPlan()) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29,
+            "[StartExecuteTask] 当前没有规划"), 1;
+        var t = this.xIe.GetStep(i)
+            .Node;
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[StartExecuteTask] 执行了非Task节点"), 1;
-        LevelAiDefines_1.LEVEL_AI_DEBUG_MODE && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29, "Start Execute Task");
+        LevelAiDefines_1.LEVEL_AI_DEBUG_MODE && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 29,
+            "Start Execute Task");
         var e = new Array;
         this.JIe(e, i);
         for (let t = e.length - 1; 0 <= t; --t) {
@@ -131,7 +154,8 @@ class LevelAiPlanInstance {
     kIe(i) {
         this.XIe();
         var t = t => {
-            return this.HIe(t, !0, !1) ? (this.eTe(t).WrappedTickTask(i), !0) : (this.AbortCurrentPlan(), !1)
+            return this.HIe(t, !0, !1) ? (this.eTe(t)
+                .WrappedTickTask(i), !0) : (this.AbortCurrentPlan(), !1)
         };
         for (const e of this.UIe.concat())
             if (this.UIe.includes(e) && !t(e)) return
@@ -151,17 +175,27 @@ class LevelAiPlanInstance {
         var i = this.eTe(t),
             e = this.UIe.indexOf(t),
             e = (this.UIe.splice(e, 1), this.UIe.push(t), i.WrappedAbortTask());
-        2 !== e ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[AbortExecutingPlanStep] 失败") : 2 === e && this.OnTaskFinished(i, t, e)
+        2 !== e ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[AbortExecutingPlanStep] 失败") : 2 ===
+            e && this.OnTaskFinished(i, t, e)
     }
     OnTaskFinished(t, i, e) {
-        t ? this.HasPlan() ? (t.WrappedOnTaskFinished(e), this.iTe(i, e), 0 === e && this.VIe(this.AIe, i), this.jIe(i, e), t = this.UIe.indexOf(i), this.UIe.splice(t, 1), 0 === e ? this.HasActiveTasks() || this.$Ie() : 2 === e ? (t = this.UIe.indexOf(i), this.PIe.splice(t, 1), this.HasActiveTasks() || this.KIe()) : this.AbortCurrentPlan()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[OnTaskFinished] Plan无效") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[OnTaskFinished] Task无效")
+        t ? this.HasPlan() ? (t.WrappedOnTaskFinished(e), this.iTe(i, e), 0 === e && this.VIe(this.AIe, i), this
+            .jIe(i, e), t = this.UIe.indexOf(i), this.UIe.splice(t, 1), 0 === e ? this.HasActiveTasks() || this
+            .$Ie() : 2 === e ? (t = this.UIe.indexOf(i), this.PIe.splice(t, 1), this.HasActiveTasks() || this
+                .KIe()) : this.AbortCurrentPlan()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29,
+            "[OnTaskFinished] Plan无效") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29,
+            "[OnTaskFinished] Task无效")
     }
     NotifyEventBasedDecoratorCondition(t, i) {
-        return !!this.HasActivePlan() && !i && (t.PrintDescription("[NotifyEventBasedDecoratorCondition] Decorator通知RePlan"), this.RePlan(), !0)
+        return !!this.HasActivePlan() && !i && (t.PrintDescription(
+            "[NotifyEventBasedDecoratorCondition] Decorator通知RePlan"), this.RePlan(), !0)
     }
     iTe(t, i) {
         var e, s, r;
-        0 === this.UIe.length || (e = (s = this.xIe.Levels[t.LevelIndex]).ParentStepId, s = 0 === i && t.StepIndex === s.Steps.length - 1, e.Equal(LevelAiPlan_1.LevelAiPlanStepId.None)) || (r = this.xIe.GetStep(e)).Node && r.Node.OnSubLevelStepFinished(this, e, t, i, s) && this.iTe(e, i)
+        0 === this.UIe.length || (e = (s = this.xIe.Levels[t.LevelIndex])
+                .ParentStepId, s = 0 === i && t.StepIndex === s.Steps.length - 1, e.Equal(LevelAiPlan_1
+                    .LevelAiPlanStepId.None)) || (r = this.xIe.GetStep(e))
+            .Node && r.Node.OnSubLevelStepFinished(this, e, t, i, s) && this.iTe(e, i)
     }
     KIe() {
         this.CanLoop() ? this.DIe = 1 : this.DIe = 3, this.NIe()
@@ -170,7 +204,8 @@ class LevelAiPlanInstance {
         this.CanLoop() ? this.DIe = 1 : this.DIe = 2, this.NIe()
     }
     QIe(t) {
-        if (this.xIe) Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[OnPlanningTaskFinished] 初始化规划失败，当前规划正在运行");
+        if (this.xIe) Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29,
+            "[OnPlanningTaskFinished] 初始化规划失败，当前规划正在运行");
         else {
             this.xIe = t;
             for (const i of this.xIe.Levels)
@@ -189,7 +224,8 @@ class LevelAiPlanInstance {
         this.UIe.length = 0, this.AIe.length = 0, this.PIe.length = 0, this.BIe = !1
     }
     eTe(t) {
-        return this.xIe.GetStep(t).Node
+        return this.xIe.GetStep(t)
+            .Node
     }
     VIe(t, i, e = !0) {
         e = new GetNextStepsContext(this.xIe, e, t);
@@ -212,7 +248,8 @@ class LevelAiPlanInstance {
             for (;;) {
                 var s = this.xIe.Levels[t.LevelIndex],
                     r = s.Steps[t.StepIndex];
-                if (!(r.SubNodesInfo.LastFrameSubNodesTicked !== Time_1.Time.Frame && (i.push(r.SubNodesInfo), 0 < t.LevelIndex))) break;
+                if (!(r.SubNodesInfo.LastFrameSubNodesTicked !== Time_1.Time.Frame && (i.push(r.SubNodesInfo), 0 < t
+                        .LevelIndex))) break;
                 t = s.ParentStepId
             }
         }
@@ -226,7 +263,8 @@ class LevelAiPlanInstance {
                 if (r.SubNodesInfo.SubNodesExecuting) {
                     e.push(r.SubNodesInfo);
                     let t = !0;
-                    for (const h of this.AIe) h.LevelIndex === i.LevelIndex && h.StepIndex <= i.StepIndex || this.xIe.HasStep(h, i.LevelIndex) && (t = !1);
+                    for (const h of this.AIe) h.LevelIndex === i.LevelIndex && h.StepIndex <= i.StepIndex || this
+                        .xIe.HasStep(h, i.LevelIndex) && (t = !1);
                     if (t && 0 < i.LevelIndex) {
                         i = s.ParentStepId;
                         continue
@@ -255,7 +293,8 @@ class LevelAiPlanInstance {
     }
     ZIe(t) {
         var i;
-        if (t.SubNodesExecuting) Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[StartSubNodesInSubNodeGroup] 错误的调用，子节点执行中");
+        if (t.SubNodesExecuting) Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29,
+            "[StartSubNodesInSubNodeGroup] 错误的调用，子节点执行中");
         else {
             t.SubNodesExecuting = !0;
             for (const e of t.SubDecorators)(i = e) && i.WrappedExecutionStart()
@@ -272,7 +311,8 @@ class LevelAiPlanInstance {
                 this.rTe(e, t);
                 break;
             case 3:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[FinishSubNodesAtPlanStep] 错误的调用，结束时节点状态为InProgress")
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29,
+                    "[FinishSubNodesAtPlanStep] 错误的调用，结束时节点状态为InProgress")
         }
         for (const s of e) this.nTe(s, i)
     }
@@ -281,11 +321,13 @@ class LevelAiPlanInstance {
             t.SubNodesExecuting = !1;
             var e, s = t.SubDecorators;
             for (let t = s.length - 1; 0 <= t; --t)(e = s[t]) && e.WrappedExecutionFinish(i)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[FinishSubNodesInSubNodeGroup] 错误的调用，子节点非执行中")
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29,
+            "[FinishSubNodesInSubNodeGroup] 错误的调用，子节点非执行中")
     }
     FindActiveTaskInfo(i) {
         var t;
-        if (this.HasActivePlan()) return t = void 0, (t = (t = this.UIe.find(t => i === this.eTe(t))) || this.PIe.find(t => i === this.eTe(t))) ? {
+        if (this.HasActivePlan()) return t = void 0, (t = (t = this.UIe.find(t => i === this.eTe(t))) || this.PIe
+            .find(t => i === this.eTe(t))) ? {
             PlanInstance: this,
             PlanStepId: t
         } : void 0

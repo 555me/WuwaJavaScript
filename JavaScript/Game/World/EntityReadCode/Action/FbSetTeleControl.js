@@ -12,7 +12,11 @@ class FbSetTeleControl {
     }
     get Config() {
         var e, t;
-        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), t = UnionSetTeleControlConfigHelper_1.UnionSetTeleControlConfigHelper.GetUnionSetTeleControlConfigObject(e)) && (this.TAe = UnionSetTeleControlConfigHelper_1.UnionSetTeleControlConfigHelper.ReadUnionSetTeleControlConfig(e, this.FbDataInternal.config(t))), this.TAe
+        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), t =
+                UnionSetTeleControlConfigHelper_1.UnionSetTeleControlConfigHelper
+                .GetUnionSetTeleControlConfigObject(e)) && (this.TAe = UnionSetTeleControlConfigHelper_1
+                .UnionSetTeleControlConfigHelper.ReadUnionSetTeleControlConfig(e, this.FbDataInternal.config(t))),
+            this.TAe
     }
 }
 exports.FbSetTeleControl = FbSetTeleControl;

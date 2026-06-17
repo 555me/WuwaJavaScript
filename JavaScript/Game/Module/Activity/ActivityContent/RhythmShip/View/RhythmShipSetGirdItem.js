@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.RhythmShipSetItemSlider = exports.RhythmShipSetItemSliderData = exports.RhythmShipSetItemBtn = exports.RhythmShipSetItemBtnData = exports.RhythmShipSetTitle = exports.RhythmShipSetTitleData = void 0;
+        value: !0
+    }), exports.RhythmShipSetItemSlider = exports.RhythmShipSetItemSliderData = exports.RhythmShipSetItemBtn = exports
+    .RhythmShipSetItemBtnData = exports.RhythmShipSetTitle = exports.RhythmShipSetTitleData = void 0;
 const UE = require("ue"),
     Info_1 = require("../../../../../../Core/Common/Info"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
@@ -32,7 +33,8 @@ class RhythmShipSetTitle extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         ]
     }
     Refresh(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Text), this.GetButton(2).RootUIComp.SetUIActive(1 === t.Type)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Text), this.GetButton(2)
+            .RootUIComp.SetUIActive(1 === t.Type)
     }
 }
 exports.RhythmShipSetTitle = RhythmShipSetTitle;
@@ -60,10 +62,12 @@ class RhythmShipSetItemBtn extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         ]
     }
     Refresh(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Text), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RhythmShipSetItem_Btn"), this.TSC = t.BtnCallBack
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Text), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(2), "RhythmShipSetItem_Btn"), this.TSC = t.BtnCallBack
     }
     GetBtnItem() {
-        return this.GetButton(1).RootUIComp
+        return this.GetButton(1)
+            .RootUIComp
     }
     GetNavigationItem() {
         if (!Info_1.Info.IsInTouch()) return this.GetItem(7)
@@ -83,7 +87,8 @@ class RhythmShipSetItemSlider extends SyncGridProxyAbstract_1.SyncGridProxyAbstr
     constructor() {
         super(...arguments), this.OnSliderValueChangeCallBack = void 0, this.CHs = t => {
             t = Math.floor(t);
-            this.OnSliderValueChangeCallBack?.(t), this.GetText(2).SetText(t.toString())
+            this.OnSliderValueChangeCallBack?.(t), this.GetText(2)
+                .SetText(t.toString())
         }
     }
     OnRegisterComponent() {
@@ -95,10 +100,16 @@ class RhythmShipSetItemSlider extends SyncGridProxyAbstract_1.SyncGridProxyAbstr
     }
     OnStart() {
         var t = this.GetSlider(1);
-        t.SetMinValue(-RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE, !0), t.SetMaxValue(RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE, !0), t.OnValueChangeCb.Bind(this.CHs), t.SetValue(ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue, !0), this.GetText(2).SetText(ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue.toString())
+        t.SetMinValue(-RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE, !0), t.SetMaxValue(
+                RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE, !0), t.OnValueChangeCb.Bind(this.CHs), t
+            .SetValue(ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue, !0), this.GetText(2)
+            .SetText(ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue.toString())
     }
     Refresh(t) {
-        this.GetSlider(1).SetValue(ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue, !0), this.GetText(2).SetText(ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Text)
+        this.GetSlider(1)
+            .SetValue(ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue, !0), this.GetText(2)
+            .SetText(ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue.toString()), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(0), t.Text)
     }
 }
 exports.RhythmShipSetItemSlider = RhythmShipSetItemSlider;

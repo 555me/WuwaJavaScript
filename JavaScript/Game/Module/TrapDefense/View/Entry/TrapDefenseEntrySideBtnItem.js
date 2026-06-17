@@ -43,23 +43,28 @@ class TrapDefenseEntrySideBtnItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), t, ...e)
     }
     SetShowText(t) {
-        this.GetText(1).ShowTextNew(t)
+        this.GetText(1)
+            .ShowTextNew(t)
     }
     SetEnableClick(t) {
-        this.GetButton(0)?.SetSelfInteractive(t)
+        this.GetButton(0)
+            ?.SetSelfInteractive(t)
     }
     SetFunction(t) {
         this.Gke = t
     }
     SetRedDotVisible(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     BindRedDot(t, e = 0) {
         var i = this.GetItem(2);
-        i && (this.UnBindRedDot(), this.l4e = t, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e)
+        i && (this.UnBindRedDot(), this.l4e = t, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t,
+            i, void 0, e)
     }
     UnBindRedDot() {
-        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2)), this.l4e = void 0)
+        this.l4e && (RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2)), this.l4e =
+            void 0)
     }
 }
 exports.TrapDefenseEntrySideBtnItem = TrapDefenseEntrySideBtnItem;

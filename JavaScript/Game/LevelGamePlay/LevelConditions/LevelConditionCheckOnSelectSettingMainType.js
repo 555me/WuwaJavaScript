@@ -7,7 +7,9 @@ const UiManager_1 = require("../../Ui/UiManager"),
 class LevelConditionCheckOnSelectSettingMainType extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
         var a;
-        return !!e.LimitParams && !!(e = e.LimitParams.get("MainType")) && !!UiManager_1.UiManager.IsViewOpen("MenuView") && (a = UiManager_1.UiManager.GetViewByName("MenuView"), parseInt(e) === a.MenuViewDataExternal.MenuViewDataCurMainType)
+        return !!e.LimitParams && !!(e = e.LimitParams.get("MainType")) && !!UiManager_1.UiManager.IsViewOpen(
+            "MenuView") && (a = UiManager_1.UiManager.GetViewByName("MenuView"), parseInt(e) === a
+            .MenuViewDataExternal.MenuViewDataCurMainType)
     }
 }
 exports.LevelConditionCheckOnSelectSettingMainType = LevelConditionCheckOnSelectSettingMainType;

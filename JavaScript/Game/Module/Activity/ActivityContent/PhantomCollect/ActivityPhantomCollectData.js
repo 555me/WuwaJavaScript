@@ -24,7 +24,8 @@ class ActivityPhantomCollectData extends ActivityData_1.ActivityBaseData {
         return this.PhantomCollectRewardList?.find(t => t.h5n === e)
     }
     GetCollectPhantomList() {
-        var t = ConfigManager_1.ConfigManager.ActivityPhantomCollectConfig?.GetPhantomCollectConfig(ActivityPhantomCollectController_1.ActivityPhantomCollectController.ActivityId);
+        var t = ConfigManager_1.ConfigManager.ActivityPhantomCollectConfig?.GetPhantomCollectConfig(
+            ActivityPhantomCollectController_1.ActivityPhantomCollectController.ActivityId);
         return void 0 === t ? [] : t.Phantoms
     }
     GetExDataRedPointShowState() {
@@ -42,7 +43,8 @@ class ActivityPhantomCollectData extends ActivityData_1.ActivityBaseData {
     }
     UpadatePhantomCollectReward(e) {
         var t;
-        void 0 !== this.PhantomCollectRewardList && -1 !== (t = this.PhantomCollectRewardList.findIndex(t => t.h5n === e.h5n)) && (this.PhantomCollectRewardList[t] = e)
+        void 0 !== this.PhantomCollectRewardList && -1 !== (t = this.PhantomCollectRewardList.findIndex(t => t
+            .h5n === e.h5n)) && (this.PhantomCollectRewardList[t] = e)
     }
 }
 exports.ActivityPhantomCollectData = ActivityPhantomCollectData;

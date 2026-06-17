@@ -20,22 +20,28 @@ class NewTowerRole {
         return this.templateroleid()
     }
     get EnhanceSkillDesc() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.enhanceskilldescLength(), this.enhanceskilldescKey, this.enhanceskilldescValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.enhanceskilldescLength(), this.enhanceskilldescKey, this
+            .enhanceskilldescValue, this)
     }
     enhanceskilldescKey(t) {
-        return this.enhanceskilldesc(t)?.key()
+        return this.enhanceskilldesc(t)
+            ?.key()
     }
     enhanceskilldescValue(t) {
-        return this.enhanceskilldesc(t)?.value()
+        return this.enhanceskilldesc(t)
+            ?.value()
     }
     get EnhanceSkillDescParam() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.enhanceskilldescparamLength(), this.enhanceskilldescparamKey, this.enhanceskilldescparamValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.enhanceskilldescparamLength(), this.enhanceskilldescparamKey,
+            this.enhanceskilldescparamValue, this)
     }
     enhanceskilldescparamKey(t) {
-        return this.enhanceskilldescparam(t)?.key()
+        return this.enhanceskilldescparam(t)
+            ?.key()
     }
     enhanceskilldescparamValue(t) {
-        return this.enhanceskilldescparam(t)?.value()
+        return this.enhanceskilldescparam(t)
+            ?.value()
     }
     get TemplateDesc() {
         return this.templatedesc()
@@ -44,7 +50,8 @@ class NewTowerRole {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsNewTowerRole(t, e) {
-        return (e || new NewTowerRole).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new NewTowerRole)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -55,7 +62,8 @@ class NewTowerRole {
     }
     addbuffs(t, e) {
         var s = this.J7.__offset(this.z7, 6);
-        return s ? (e || new LongArray_1.LongArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new LongArray_1.LongArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     addbuffsLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -70,7 +78,8 @@ class NewTowerRole {
     }
     enhanceskilldesc(t, e) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (e || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     enhanceskilldescLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -81,7 +90,8 @@ class NewTowerRole {
     }
     enhanceskilldescparam(t, e) {
         var s = this.J7.__offset(this.z7, 12);
-        return s ? (e || new DicIntStringArray_1.DicIntStringArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new DicIntStringArray_1.DicIntStringArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     enhanceskilldescparamLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -90,7 +100,8 @@ class NewTowerRole {
     templatedesc(t) {
         var e = this.J7.__offset(this.z7, 14),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
 }
 exports.NewTowerRole = NewTowerRole;

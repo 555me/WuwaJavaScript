@@ -12,10 +12,12 @@ class FlowActorUnit {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFlowActorUnit(t, i) {
-        return (i || new FlowActorUnit).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FlowActorUnit)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFlowActorUnit(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FlowActorUnit).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FlowActorUnit)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -35,7 +37,8 @@ class FlowActorUnit {
     }
     initialState(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new actor_initial_state_js_1.ActorInitialState).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new actor_initial_state_js_1.ActorInitialState)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startFlowActorUnit(t) {
         t.startObject(5)

@@ -16,7 +16,8 @@ class MiniRoleHeadItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e, i = this.GetTexture(0);
-        i && (e = RoleInfoById_1.configRoleInfoById.GetConfig(this.kwt)) && "" !== (e = e.RoleHeadIconBig) && 0 !== e.length && this.SetRoleIcon(e, i, this.kwt)
+        i && (e = RoleInfoById_1.configRoleInfoById.GetConfig(this.kwt)) && "" !== (e = e.RoleHeadIconBig) &&
+            0 !== e.length && this.SetRoleIcon(e, i, this.kwt)
     }
 }
 exports.MiniRoleHeadItem = MiniRoleHeadItem;

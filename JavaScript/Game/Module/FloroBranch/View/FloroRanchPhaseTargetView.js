@@ -29,9 +29,22 @@ class FloroRanchPhaseTargetView extends UiViewBase_1.UiViewBase {
     OnBeforeShow() {
         var e, i, t = this.OpenParam,
             a = t.StageStartData,
-            t = (this.PNo = t.CloseCallback, ModelManager_1.ModelManager.FloroRanchGamePlayModel.SetStageTarget(MathUtils_1.MathUtils.LongToNumber(a.j6n)), ModelManager_1.ModelManager.FloroRanchGamePlayModel.CurStage),
+            t = (this.PNo = t.CloseCallback, ModelManager_1.ModelManager.FloroRanchGamePlayModel.SetStageTarget(
+                    MathUtils_1.MathUtils.LongToNumber(a.j6n)), ModelManager_1.ModelManager
+                .FloroRanchGamePlayModel.CurStage),
             s = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData();
-        s && (e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, s = s.GetFloroRanchSubDungeonData(e).GetMaxStage(), e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsEndlessMode, i = this.GetText(1), e ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "FloroRanchStageTarget2", t) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "FloroRanchStageTarget", t, s), i.SetChangeColor(e, i.changeColor), this.GetItem(7)?.SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "FloroRanchDayNum", a._lu), t = ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(MathUtils_1.MathUtils.LongToNumber(a.j6n)), this.GetText(4)?.SetText(t), this.GetText(5)?.SetText(MathUtils_1.MathUtils.LongToNumber(a.DS_).toString()))
+        s && (e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, s = s
+            .GetFloroRanchSubDungeonData(e)
+            .GetMaxStage(), e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsEndlessMode, i = this
+            .GetText(1), e ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "FloroRanchStageTarget2", t) :
+            LguiUtil_1.LguiUtil.SetLocalTextNew(i, "FloroRanchStageTarget", t, s), i.SetChangeColor(e, i
+                .changeColor), this.GetItem(7)
+            ?.SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "FloroRanchDayNum", a
+                ._lu), t = ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(MathUtils_1.MathUtils
+                .LongToNumber(a.j6n)), this.GetText(4)
+            ?.SetText(t), this.GetText(5)
+            ?.SetText(MathUtils_1.MathUtils.LongToNumber(a.DS_)
+                .toString()))
     }
 }
 exports.FloroRanchPhaseTargetView = FloroRanchPhaseTargetView;

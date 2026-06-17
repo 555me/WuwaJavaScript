@@ -35,7 +35,8 @@ class RogueBattleSummaryRoleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Spt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), this.I2i), this.Uho()
+        this.Spt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), this
+            .I2i), this.Uho()
     }
     OnBeforeShow() {
         this.UpdateAttribute(), this.Jb1()
@@ -70,7 +71,8 @@ class RogueBattleSummaryRoleItem extends UiPanelBase_1.UiPanelBase {
             a = 0 === e ? r : LguiUtil_1.LguiUtil.CopyItem(r, i);
             var s = t[e],
                 l = new AttributeItem_1.AttributeItem;
-            l.CreateThenShowByActor(a.GetOwner()), l.UpdateParam(s, !1), 2 < o && e % 2 == 0 ? l.SetBgActive(!0) : l.SetBgActive(!1), this.AttributeItemList.push(l)
+            l.CreateThenShowByActor(a.GetOwner()), l.UpdateParam(s, !1), 2 < o && e % 2 == 0 ? l.SetBgActive(!
+                0) : l.SetBgActive(!1), this.AttributeItemList.push(l)
         }
     }
     UpdateAttribute() {

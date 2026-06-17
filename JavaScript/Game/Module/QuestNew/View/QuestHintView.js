@@ -32,7 +32,9 @@ class QuestHintView extends UiViewBase_1.UiViewBase {
         this.vno(!1), this.RootItem.SetAnchorOffsetX(0)
     }
     vno(e) {
-        this.GetText(3).SetUIActive(e), this.GetSprite(2).SetUIActive(e)
+        this.GetText(3)
+            .SetUIActive(e), this.GetSprite(2)
+            .SetUIActive(e)
     }
 }
 exports.QuestHintView = QuestHintView;

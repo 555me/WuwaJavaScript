@@ -6,7 +6,12 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class MoraleAreaFlagData {
     constructor(t) {
-        this.Id = 0, this.AreaId = 0, this.AreaPlotDataList = [], this.AreaPlotDataMap = new Map, this.IsActive = !1, this.HasBox = !1, this.BoxReceivedCount = 0, this.BoxTotalCount = 0, this.Config = void 0, this.TypeConfig = void 0, this.IsSelect = !1, this.IsNewUnlock = !1, this.Id = t.Id, this.AreaId = t.FlagAreaId, this.Config = t, this.TypeConfig = ConfigManager_1.ConfigManager.MoraleConfig.GetFlagTypeConfig(t.FlagType), this.HasBox = 0 < t.BoxRewardId, this.BoxTotalCount = t.treasureboxentitysLength()
+        this.Id = 0, this.AreaId = 0, this.AreaPlotDataList = [], this.AreaPlotDataMap = new Map, this.IsActive = !
+            1, this.HasBox = !1, this.BoxReceivedCount = 0, this.BoxTotalCount = 0, this.Config = void 0, this
+            .TypeConfig = void 0, this.IsSelect = !1, this.IsNewUnlock = !1, this.Id = t.Id, this.AreaId = t
+            .FlagAreaId, this.Config = t, this.TypeConfig = ConfigManager_1.ConfigManager.MoraleConfig
+            .GetFlagTypeConfig(t.FlagType), this.HasBox = 0 < t.BoxRewardId, this.BoxTotalCount = t
+            .treasureboxentitysLength()
     }
     get IsGetBox() {
         return !(this.BoxTotalCount <= 0) && this.BoxReceivedCount >= this.BoxTotalCount
@@ -69,7 +74,9 @@ class MoraleAreaFlagData {
     }
     IsLowMoraleLv() {
         var t;
-        return !ModelManager_1.ModelManager.MoraleModel.IsRichTargetMoraleLv(this.Config.MaxMonsterLv) && (t = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleMaxLevel(), ModelManager_1.ModelManager.MoraleModel.GetSumMoraleLv() < t)
+        return !ModelManager_1.ModelManager.MoraleModel.IsRichTargetMoraleLv(this.Config.MaxMonsterLv) && (t =
+            ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleMaxLevel(), ModelManager_1.ModelManager
+            .MoraleModel.GetSumMoraleLv() < t)
     }
     SetNewUnlockState(t) {
         this.IsNewUnlock = t

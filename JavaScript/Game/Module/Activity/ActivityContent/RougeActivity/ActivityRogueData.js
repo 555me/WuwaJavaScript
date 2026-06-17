@@ -14,7 +14,8 @@ class ActivityRougeData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.qra = !1, this.Mgl = void 0
     }
     set FunctionBtnRedDot(e) {
-        this.qra = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        this.qra = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this
+            .Id)
     }
     get FunctionBtnRedDot() {
         return this.qra
@@ -24,25 +25,32 @@ class ActivityRougeData extends ActivityData_1.ActivityBaseData {
     }
     PhraseEx(e) {
         e = e.Wps;
-        e ? (this.Mgl = e.PS_, ModelManager_1.ModelManager.RoguelikeModel.TempCountdown = e.PS_?.dps, this.qra = this.GetIfFirstOpen()) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58, "ActivityRougeData无肉鸽额外数据")
+        e ? (this.Mgl = e.PS_, ModelManager_1.ModelManager.RoguelikeModel.TempCountdown = e.PS_?.dps, this.qra =
+            this.GetIfFirstOpen()) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58,
+            "ActivityRougeData无肉鸽额外数据")
     }
     NeedSelfControlFirstRedPoint() {
         return !1
     }
     get RedPointShowState() {
-        return 2 !== this.GetRogueActivityState() && (!!this.GetIfFirstOpen() || !!this.IsUnLock() && !!this.GetExDataRedPointShowState())
+        return 2 !== this.GetRogueActivityState() && (!!this.GetIfFirstOpen() || !!this.IsUnLock() && !!this
+            .GetExDataRedPointShowState())
     }
     GetExtraConfig() {
         return ConfigManager_1.ConfigManager.ActivityRogueConfig.GetActivityUniversalConfig(this.Id)
     }
     GetExDataRedPointShowState() {
-        return !!this.GetPreGuideQuestFinishState() && (this.qra || ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeAchievementRedDot() || ModelManager_1.ModelManager.RoguelikeModel.CheckHasCanUnlockSkill() || ModelManager_1.ModelManager.RoguelikeModel.CheckRoguelikeShopRedDot())
+        return !!this.GetPreGuideQuestFinishState() && (this.qra || ModelManager_1.ModelManager.RoguelikeModel
+            .GetRoguelikeAchievementRedDot() || ModelManager_1.ModelManager.RoguelikeModel
+            .CheckHasCanUnlockSkill() || ModelManager_1.ModelManager.RoguelikeModel
+            .CheckRoguelikeShopRedDot())
     }
     GetRogueActivityState() {
         return this.CheckIfInOpenTime() ? 0 : 2
     }
     OnQuestStateChange(e, t) {
-        this.LocalConfig.PreShowGuideQuest.includes(e) && t === Protocol_1.Aki.Protocol.hTs.a3_ && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        this.LocalConfig.PreShowGuideQuest.includes(e) && t === Protocol_1.Aki.Protocol.hTs.a3_ && EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
 }
 exports.ActivityRougeData = ActivityRougeData;

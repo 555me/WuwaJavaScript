@@ -12,10 +12,12 @@ class RenderFlowerBridge {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRenderFlowerBridge(e, t) {
-        return (t || new RenderFlowerBridge).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RenderFlowerBridge)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRenderFlowerBridge(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RenderFlowerBridge).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RenderFlowerBridge)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,9 @@ class RenderFlowerBridge {
         return e.endObject()
     }
     static createRenderFlowerBridge(e, t, r, i, s, d) {
-        return RenderFlowerBridge.startRenderFlowerBridge(e), RenderFlowerBridge.addType(e, t), RenderFlowerBridge.addRadius(e, r), RenderFlowerBridge.addCenterTargetType(e, i), RenderFlowerBridge.addCenterTarget(e, s), RenderFlowerBridge.addAkEvent(e, d), RenderFlowerBridge.endRenderFlowerBridge(e)
+        return RenderFlowerBridge.startRenderFlowerBridge(e), RenderFlowerBridge.addType(e, t), RenderFlowerBridge
+            .addRadius(e, r), RenderFlowerBridge.addCenterTargetType(e, i), RenderFlowerBridge.addCenterTarget(e,
+            s), RenderFlowerBridge.addAkEvent(e, d), RenderFlowerBridge.endRenderFlowerBridge(e)
     }
 }
 exports.RenderFlowerBridge = RenderFlowerBridge;

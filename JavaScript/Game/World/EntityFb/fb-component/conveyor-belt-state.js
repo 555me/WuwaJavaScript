@@ -13,10 +13,12 @@ class ConveyorBeltState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsConveyorBeltState(t, e) {
-        return (e || new ConveyorBeltState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ConveyorBeltState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsConveyorBeltState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ConveyorBeltState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ConveyorBeltState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityState(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class ConveyorBeltState {
     }
     fieldTypeType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_conveyor_belt_field_type_js_1.UnionConveyorBeltFieldType.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_conveyor_belt_field_type_js_1
+            .UnionConveyorBeltFieldType.NONE
     }
     fieldType(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -32,7 +35,8 @@ class ConveyorBeltState {
     }
     moveTypeType() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_conveyor_belt_move_type_js_1.UnionConveyorBeltMoveType.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_conveyor_belt_move_type_js_1.UnionConveyorBeltMoveType
+            .NONE
     }
     moveType(t) {
         var e = this.bb.__offset(this.bb_pos, 12);
@@ -60,7 +64,9 @@ class ConveyorBeltState {
         return t.endObject()
     }
     static createConveyorBeltState(t, e, o, i, r, n) {
-        return ConveyorBeltState.startConveyorBeltState(t), ConveyorBeltState.addEntityState(t, e), ConveyorBeltState.addFieldTypeType(t, o), ConveyorBeltState.addFieldType(t, i), ConveyorBeltState.addMoveTypeType(t, r), ConveyorBeltState.addMoveType(t, n), ConveyorBeltState.endConveyorBeltState(t)
+        return ConveyorBeltState.startConveyorBeltState(t), ConveyorBeltState.addEntityState(t, e),
+            ConveyorBeltState.addFieldTypeType(t, o), ConveyorBeltState.addFieldType(t, i), ConveyorBeltState
+            .addMoveTypeType(t, r), ConveyorBeltState.addMoveType(t, n), ConveyorBeltState.endConveyorBeltState(t)
     }
 }
 exports.ConveyorBeltState = ConveyorBeltState;

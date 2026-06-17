@@ -30,14 +30,23 @@ class GuessJokerHeroSkillItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e = ModelManager_1.ModelManager.WorldLevelModel.Sex,
-            e = (this.GetTexture(1).SetUIActive(e === LoginDefine_1.ELoginSex.Girl), this.GetTexture(2).SetUIActive(e === LoginDefine_1.ELoginSex.Boy), ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerSkill(GuessJokerDefine_1.GUESS_JOKER_PLAYER_SKILL_ID));
-        void 0 !== e && (this.GetText(4).ShowTextNew(e.SkillName), this.GetText(6).ShowTextNew(e.SkillName), this.GetText(7).ShowTextNew(e.SkillDesc), this.Wjt(!1))
+            e = (this.GetTexture(1)
+                .SetUIActive(e === LoginDefine_1.ELoginSex.Girl), this.GetTexture(2)
+                .SetUIActive(e === LoginDefine_1.ELoginSex.Boy), ConfigManager_1.ConfigManager.GuessJokerConfig
+                .GetJokerSkill(GuessJokerDefine_1.GUESS_JOKER_PLAYER_SKILL_ID));
+        void 0 !== e && (this.GetText(4)
+            .ShowTextNew(e.SkillName), this.GetText(6)
+            .ShowTextNew(e.SkillName), this.GetText(7)
+            .ShowTextNew(e.SkillDesc), this.Wjt(!1))
     }
     CloseDetail() {
-        this.GetExtendToggle(0).SetToggleStateForce(0, !1), this.Wjt(!1)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(0, !1), this.Wjt(!1)
     }
     Wjt(e) {
-        this.GetItem(5).SetUIActive(e), this.GetItem(3).SetUIActive(!e)
+        this.GetItem(5)
+            .SetUIActive(e), this.GetItem(3)
+            .SetUIActive(!e)
     }
 }
 exports.GuessJokerHeroSkillItem = GuessJokerHeroSkillItem;

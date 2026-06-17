@@ -30,8 +30,10 @@ class BeginnerCarnivalMainView extends UiViewBase_1.UiViewBase {
         }, this.g3e = e => {
             var i;
             e.has(BeginnerCarnivalController_1.BeginnerCarnivalController.ActivityId) && (e = () => {
-                UiManager_1.UiManager.ResetToBattleView()
-            }, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(115)).FunctionMap.set(1, e), i.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i))
+                    UiManager_1.UiManager.ResetToBattleView()
+                }, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(115))
+                .FunctionMap.set(1, e), i.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder
+                .ConfirmBoxController.ShowConfirmBoxNew(i))
         }
     }
     OnRegisterComponent() {
@@ -53,20 +55,28 @@ class BeginnerCarnivalMainView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshBeginnerCarnivalChoseRole, this.Rsu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose, this.g3e)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshBeginnerCarnivalChoseRole, this.Rsu),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose, this.g3e)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshBeginnerCarnivalChoseRole, this.Rsu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshBeginnerCarnivalChoseRole, this.Rsu),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e)
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(() => {
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
         });
         var e = new BeginnerCarnivalTaskType,
             i = new BeginnerCarnivalTaskType,
             n = new BeginnerCarnivalTaskType,
             r = new BeginnerCarnivalTaskType;
-        await Promise.all([e.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), i.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), n.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), r.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())]), this.y$1.push(e, i, n, r)
+        await Promise.all([e.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner()), i.CreateThenShowByActorAsync(this.GetItem(2)
+            .GetOwner()), n.CreateThenShowByActorAsync(this.GetItem(3)
+            .GetOwner()), r.CreateThenShowByActorAsync(this.GetItem(4)
+            .GetOwner())]), this.y$1.push(e, i, n, r)
     }
     OnStart() {
         var e = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData(),
@@ -85,16 +95,24 @@ class BeginnerCarnivalMainView extends UiViewBase_1.UiViewBase {
             var n = n.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken,
                 r = i.ChoseRoleId,
                 t = 0 < r;
-            if (this.GetItem(8).SetUIActive(!t), t) {
+            if (this.GetItem(8)
+                .SetUIActive(!t), t) {
                 var a, t = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalRole(r);
                 for ([, a] of this.$hu) a.SetUiActive(!1);
                 let e = this.$hu.get(r);
-                e ? (e.SetUiActive(!0), e.SetAnimation(0, "idle", !0)) : ((e = new BeginnerCarnivalRoleTaskView_1.BeginnerCarnivalSpineItem).CreateThenShowByResourceIdAsync(t.MainViewSpineItem, this.GetItem(7)).then(() => {
-                    e.SetAnimation(0, "idle", !0)
-                }), this.$hu.set(r, e))
+                e ? (e.SetUiActive(!0), e.SetAnimation(0, "idle", !0)) : ((e =
+                        new BeginnerCarnivalRoleTaskView_1.BeginnerCarnivalSpineItem)
+                    .CreateThenShowByResourceIdAsync(t.MainViewSpineItem, this.GetItem(7))
+                    .then(() => {
+                        e.SetAnimation(0, "idle", !0)
+                    }), this.$hu.set(r, e))
             }
-            t = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalParam(BeginnerCarnivalController_1.BeginnerCarnivalController.ActivityId);
-            this.GetText(10).SetText(`<color=#f5cf47>${i.GetCurrentItemCount()}</color>/` + t?.AllCount), this.GetItem(9).SetUIActive(i.GetRoleGetTaskTabRedDotShow(ROLE_TAB_INDEX)), this.GetButton(5).RootUIComp.SetUIActive(!n)
+            t = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalParam(
+                BeginnerCarnivalController_1.BeginnerCarnivalController.ActivityId);
+            this.GetText(10)
+                .SetText(`<color=#f5cf47>${i.GetCurrentItemCount()}</color>/` + t?.AllCount), this.GetItem(9)
+                .SetUIActive(i.GetRoleGetTaskTabRedDotShow(ROLE_TAB_INDEX)), this.GetButton(5)
+                .RootUIComp.SetUIActive(!n)
         }
     }
 }
@@ -117,12 +135,19 @@ class BeginnerCarnivalTaskType extends UiPanelBase_1.UiPanelBase {
     }
     RefreshItem(e) {
         this.q8e = e;
-        var e = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData().GetProgress(this.q8e),
+        var e = BeginnerCarnivalController_1.BeginnerCarnivalController.GetBeginnerCarnivalData()
+            .GetProgress(this.q8e),
             i = e[0] === e[1];
-        this.GetText(1).SetUIActive(!i), this.GetItem(2).SetUIActive(i), i || this.GetText(1).SetText(`<color=#f5cf47>${e[0]}</color>/` + e[1]), RedDotController_1.RedDotController.BindRedDot("BeginnerCarnivalTaskTabRedDot", this.GetItem(3), void 0, this.q8e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, this.q8e)
+        this.GetText(1)
+            .SetUIActive(!i), this.GetItem(2)
+            .SetUIActive(i), i || this.GetText(1)
+            .SetText(`<color=#f5cf47>${e[0]}</color>/` + e[1]), RedDotController_1.RedDotController.BindRedDot(
+                "BeginnerCarnivalTaskTabRedDot", this.GetItem(3), void 0, this.q8e), EventSystem_1.EventSystem
+            .Emit(EventDefine_1.EEventName.RefreshBeginnerCarnivalTask, this.q8e)
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("BeginnerCarnivalTaskTabRedDot", this.GetItem(3), this.q8e)
+        RedDotController_1.RedDotController.UnBindGivenUi("BeginnerCarnivalTaskTabRedDot", this.GetItem(3), this
+            .q8e)
     }
 }
 //# sourceMappingURL=BeginnerCarnivalMainView.js.map

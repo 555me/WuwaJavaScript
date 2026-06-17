@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbBuffConsumerComponent = void 0;
 class FbBuffConsumerComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.I5h = !1, this.T5h = 0, this.p0h = !1, this.nXs = 0, this.A5h = !1, this.x5h = 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.I5h = !1, this.T5h = 0, this.p0h = !1, this
+            .nXs = 0, this.A5h = !1, this.x5h = 0
     }
     static Create(t) {
         if (t) return new FbBuffConsumerComponent(t)

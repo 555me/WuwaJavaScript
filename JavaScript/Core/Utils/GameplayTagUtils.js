@@ -13,7 +13,8 @@ class GameplayTagUtils {
         return GameplayTagUtils.MJ.Stop(), a
     }
     static GetNameByTagId(a) {
-        return GameplayTagUtils.GetGameplayTagById(a)?.OriginalTagName
+        return GameplayTagUtils.GetGameplayTagById(a)
+            ?.OriginalTagName
     }
     static GetGameplayTagByName(a) {
         a = GameplayTagUtils.GetTagIdByName(a);
@@ -22,13 +23,15 @@ class GameplayTagUtils {
     static GetGameplayTagById(a) {
         let t = this.qJ.get(a);
         if (t || (t = UE.GASBPLibrary.GetGameplayTagFromTagHash(a), this.qJ.set(a, t)), t) return t;
-        GameplayTagUtils.GJ.has(a) || (GameplayTagUtils.GJ.add(a), Log_1.Log.CheckError() && Log_1.Log.Error("Game", 36, "TagId对应的GameplayTag不存在，请检查GameplayTag设置", ["TagId", a]))
+        GameplayTagUtils.GJ.has(a) || (GameplayTagUtils.GJ.add(a), Log_1.Log.CheckError() && Log_1.Log.Error("Game",
+            36, "TagId对应的GameplayTag不存在，请检查GameplayTag设置", ["TagId", a]))
     }
     static GetParentTag(a) {
         return GameplayTagDefine_1.ParentTagIdMap.get(a)
     }
     static IsChildTag(a, t) {
-        return a === t || (a = this.GetNameByTagId(a), t = this.GetNameByTagId(t), !(!a || !t || a.length <= t.length) && a.startsWith(t) && "." === a[t.length])
+        return a === t || (a = this.GetNameByTagId(a), t = this.GetNameByTagId(t), !(!a || !t || a.length <= t
+            .length) && a.startsWith(t) && "." === a[t.length])
     }
     static Contains(a, t) {
         if (a)
@@ -58,7 +61,8 @@ class GameplayTagUtils {
         if (!t) return [];
         var e = [],
             r = t.GameplayTags.Num();
-        for (let a = 0; a < r; a++) e.push(t.GameplayTags.Get(a).TagId);
+        for (let a = 0; a < r; a++) e.push(t.GameplayTags.Get(a)
+            .TagId);
         return e
     }
     static IsValidTag(a) {
@@ -67,7 +71,8 @@ class GameplayTagUtils {
     static GameplayTagsToTagIds(t) {
         var e = [];
         if (t && 0 < t.Num())
-            for (let a = 0; a < t.Num(); a++) e.push(t.Get(a).TagId);
+            for (let a = 0; a < t.Num(); a++) e.push(t.Get(a)
+                .TagId);
         return e
     }
     static GameplayTagsToTagNames(t) {
@@ -79,5 +84,6 @@ class GameplayTagUtils {
             }
         return e
     }
-}(exports.GameplayTagUtils = GameplayTagUtils).GJ = new Set, GameplayTagUtils.MJ = Stats_1.Stat.Create("GameplayTagUtils.FnvHash"), GameplayTagUtils.qJ = new Map;
+}(exports.GameplayTagUtils = GameplayTagUtils)
+.GJ = new Set, GameplayTagUtils.MJ = Stats_1.Stat.Create("GameplayTagUtils.FnvHash"), GameplayTagUtils.qJ = new Map;
 //# sourceMappingURL=GameplayTagUtils.js.map

@@ -17,7 +17,11 @@ class CircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView {
         else {
             var s, h = this.Items.length;
             for (let t = 0; t < h; t++) this.Items[t].SetUiActive(!1);
-            for (let t = 0; t < this.ShowItemNum + 1; t++) t >= this.Items.length && (s = LguiUtil_1.LguiUtil.DuplicateActor(this.SourceActor, this.ControllerItem), (s = this.CreateItemFunction(s, t, this.ShowItemNum)).SetSourceView(this), this.Items.push(s)), this.Items[t].SetItemIndex(t), this.Items[t].SetUiActive(!0), this.Items[t].SetData(i), this.Items[t].InitItem();
+            for (let t = 0; t < this.ShowItemNum + 1; t++) t >= this.Items.length && (s = LguiUtil_1.LguiUtil
+                    .DuplicateActor(this.SourceActor, this.ControllerItem), (s = this.CreateItemFunction(s, t,
+                        this.ShowItemNum))
+                    .SetSourceView(this), this.Items.push(s)), this.Items[t].SetItemIndex(t), this.Items[t]
+                .SetUiActive(!0), this.Items[t].SetData(i), this.Items[t].InitItem();
             this.RefreshItems(), this.ForceUnSelectItems(), this.AttachToIndex(e, !0)
         }
     }
@@ -50,7 +54,8 @@ class CircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView {
             let t = this.GetCurrentSelectIndex() + i;
             t < 0 ? t = this.DataLength - 1 : t >= this.DataLength && (t = 0), this.CurrentSelectItemIndex = t;
             var e = this.GetAutoAttachMoveMinusOffsetDirection() * this.GetItemGapSize();
-            this.SetMoveTypeOffset(1, -e * i), this.CurrentRunningElasticTime = 0, this.InertiaState = !0, this.Tick(0)
+            this.SetMoveTypeOffset(1, -e * i), this.CurrentRunningElasticTime = 0, this.InertiaState = !0, this
+                .Tick(0)
         }
     }
 }

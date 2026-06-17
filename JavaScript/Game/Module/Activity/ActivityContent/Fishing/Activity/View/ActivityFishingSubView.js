@@ -21,19 +21,25 @@ const UE = require("ue"),
     FishingRewardLimitTimeButton_1 = require("./Components/FishingRewardLimitTimeButton");
 class ActivityFishingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.Atl = void 0, this.hx_ = void 0, this.cxl = void 0, this.ActivityBaseData = void 0, this.mxl = () => {
-            var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(237);
-            i.FunctionMap.set(2, () => {
-                var i = this.ActivityBaseData.GetRecommendQuestLinkId();
-                UiManager_1.UiManager.OpenView("QuestView", i)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
-        }, this.xJa = () => {
-            this.ActivityBaseData.SaveFirstCheckRedDotState(0) || this.BNe()
-        }, this.h6_ = i => {
-            this.ActivityBaseData.Id !== i || (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(i)) || ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(i, !0, 2, 0)
-        }, this.uZ_ = () => !ModelManager_1.ModelManager.GameModeModel.IsMulti || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("CantUseInMultiplayerMode"), !1), this.DFe = () => {
-            ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
-        }
+        super(...arguments), this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this
+            .Atl = void 0, this.hx_ = void 0, this.cxl = void 0, this.ActivityBaseData = void 0, this.mxl =
+        () => {
+                var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(237);
+                i.FunctionMap.set(2, () => {
+                    var i = this.ActivityBaseData.GetRecommendQuestLinkId();
+                    UiManager_1.UiManager.OpenView("QuestView", i)
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
+            }, this.xJa = () => {
+                this.ActivityBaseData.SaveFirstCheckRedDotState(0) || this.BNe()
+            }, this.h6_ = i => {
+                this.ActivityBaseData.Id !== i || (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(),
+                        ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(i)) || ControllerHolder_1
+                    .ControllerHolder.QuestNewController.RequestTrackQuest(i, !0, 2, 0)
+            }, this.uZ_ = () => !ModelManager_1.ModelManager.GameModeModel.IsMulti || (ScrollingTipsController_1
+                .ScrollingTipsController.ShowTipsByTextId("CantUseInMultiplayerMode"), !1), this.DFe = () => {
+                ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this
+                    .ActivityBaseData)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -51,17 +57,31 @@ class ActivityFishingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     async OnBeforeStartAsync() {
         var i = [],
             t = this.GetItem(0),
-            t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, i.push(this.LNe.CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(1)),
-            t = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, i.push(this.DNe.CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(2)),
-            t = (this.UNe = new ActivityRewardList_1.ActivityRewardList, i.push(this.UNe.CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(3)),
-            t = (this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), i.push(this.ANe.CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(4)),
-            t = (this.Atl = new FishingRewardLimitTimeButton_1.FishingRewardLimitTimeButton(this.ActivityBaseData), i.push(this.Atl.CreateByActorAsync(t.GetOwner())), this.GetItem(5)),
-            t = (this.hx_ = new FishingPermanentRewardButton_1.FishingPermanentRewardButton, i.push(this.hx_.CreateByActorAsync(t.GetOwner())), this.GetItem(6));
-        this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, i.push(this.cxl.CreateThenShowByActorAsync(t.GetOwner())), this.cxl.BindClickBtnTipsCallBack(this.mxl), await Promise.all(i)
+            t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, i.push(this.LNe
+                .CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(1)),
+            t = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, i.push(this.DNe
+                .CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(2)),
+            t = (this.UNe = new ActivityRewardList_1.ActivityRewardList, i.push(this.UNe
+                .CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(3)),
+            t = (this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), i
+                .push(this.ANe.CreateThenShowByActorAsync(t.GetOwner())), this.GetItem(4)),
+            t = (this.Atl = new FishingRewardLimitTimeButton_1.FishingRewardLimitTimeButton(this
+                .ActivityBaseData), i.push(this.Atl.CreateByActorAsync(t.GetOwner())), this.GetItem(5)),
+            t = (this.hx_ = new FishingPermanentRewardButton_1.FishingPermanentRewardButton, i.push(this.hx_
+                .CreateByActorAsync(t.GetOwner())), this.GetItem(6));
+        this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, i.push(this.cxl
+                .CreateThenShowByActorAsync(t.GetOwner())), this.cxl.BindClickBtnTipsCallBack(this.mxl),
+            await Promise.all(i)
     }
     OnStart() {
         var i, t, e = this.ActivityBaseData.LocalConfig;
-        e && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe.SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(t), i = e.Desc, this.DNe.SetContentByTextId(i), t = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId("CollectActivity_reward"), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(t), this.ZGe(), this.ANe.FunctionButton.SetExtraFunction(this.xJa), this.KV_())
+        e && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetActivityBaseData(this
+                .ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe
+            .SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(t), i = e.Desc, this.DNe
+            .SetContentByTextId(i), t = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId(
+                "CollectActivity_reward"), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe
+            .RefreshItemLayout(t), this.ZGe(), this.ANe.FunctionButton.SetExtraFunction(this.xJa), this
+            .KV_())
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityPreOpen, this.h6_)
@@ -80,7 +100,9 @@ class ActivityFishingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     KV_() {
         var i = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
-        this.GetItem(7)?.SetUIActive(i), this.GetItem(8)?.SetUIActive(!i)
+        this.GetItem(7)
+            ?.SetUIActive(i), this.GetItem(8)
+            ?.SetUIActive(!i)
     }
     _Fe() {
         var i = {
@@ -108,7 +130,8 @@ class ActivityFishingSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     Cxl() {
         var i = this.RPl();
-        this.cxl.SetUiActive(i), i && (i = this.ActivityBaseData.GetActivityConfig().RecommendQuestLabel, this.cxl.SetTipsTxtByTextId(i))
+        this.cxl.SetUiActive(i), i && (i = this.ActivityBaseData.GetActivityConfig()
+            .RecommendQuestLabel, this.cxl.SetTipsTxtByTextId(i))
     }
 }
 exports.ActivityFishingSubView = ActivityFishingSubView;

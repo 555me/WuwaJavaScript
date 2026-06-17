@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.AvignonTaskData = void 0;
 class AvignonTaskData {
     constructor(s) {
-        this.TaskId = s, this.Status = 1, this.Current = 0, this.Target = 0, this.JumpId = 0, this.TitleTextId = "", this.RewardList = [], this.ReceiveDelegate = void 0
+        this.TaskId = s, this.Status = 1, this.Current = 0, this.Target = 0, this.JumpId = 0, this.TitleTextId = "",
+            this.RewardList = [], this.ReceiveDelegate = void 0
     }
     get IsFinished() {
         return 1 !== this.Status

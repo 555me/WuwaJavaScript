@@ -31,7 +31,10 @@ class AutoAttachExhibitionItemAbstract extends UiPanelBase_1.UiPanelBase {
 exports.AutoAttachExhibitionItemAbstract = AutoAttachExhibitionItemAbstract;
 class AutoAttachExhibitionItem {
     constructor(t, e, i) {
-        this.SelectState = !1, this.CurrentDirection = void 0, this.InitGap = 0, this.ShowItemNum = 0, this.DataLength = 0, this.DragState = !1, this.ExhibitionView = void 0, this.kvt = void 0, this.ShowItemIndex = 0, this.Actor = t.GetComponentByClass(UE.UIItem.StaticClass()), this.FullSizeX = this.Actor.GetWidth(), this.FullSizeY = this.Actor.GetHeight(), this.Index = e, this.ShowItemNum = i
+        this.SelectState = !1, this.CurrentDirection = void 0, this.InitGap = 0, this.ShowItemNum = 0, this
+            .DataLength = 0, this.DragState = !1, this.ExhibitionView = void 0, this.kvt = void 0, this
+            .ShowItemIndex = 0, this.Actor = t.GetComponentByClass(UE.UIItem.StaticClass()), this.FullSizeX = this
+            .Actor.GetWidth(), this.FullSizeY = this.Actor.GetHeight(), this.Index = e, this.ShowItemNum = i
     }
     SetViewItem(t) {
         this.kvt = t, this.kvt.SetAttachItem(this)
@@ -40,7 +43,8 @@ class AutoAttachExhibitionItem {
         this.Actor.SetUIActive(t)
     }
     Init(t) {
-        this.ExhibitionView = t, this.CurrentDirection = t.Direction, this.DataLength = t.GetDataLength(), this.OnInit(), this.SelectState = !1, this.OnUnSelect()
+        this.ExhibitionView = t, this.CurrentDirection = t.Direction, this.DataLength = t.GetDataLength(), this
+            .OnInit(), this.SelectState = !1, this.OnUnSelect()
     }
     ForceUnSelectItem() {
         this.SelectState = !1, this.OnUnSelect()
@@ -84,7 +88,8 @@ class AutoAttachExhibitionItem {
         return this.SelectState
     }
     Select() {
-        this.SelectState || (this.SelectState = !0, this.ExhibitionView.SelectedIndex = this.ShowItemIndex, this.OnSelect())
+        this.SelectState || (this.SelectState = !0, this.ExhibitionView.SelectedIndex = this.ShowItemIndex, this
+            .OnSelect())
     }
     OnSelect() {
         this.kvt.OnSelect()

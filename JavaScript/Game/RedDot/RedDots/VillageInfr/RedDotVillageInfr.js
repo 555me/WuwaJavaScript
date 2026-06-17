@@ -7,7 +7,9 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../RedDotBase");
 class RedDotVillageInfr extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.VillageInfrVillageDataUpdate, EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, EventDefine_1.EEventName.VillageInfrScoreRewardDataUpdate]
+        return [EventDefine_1.EEventName.VillageInfrVillageDataUpdate, EventDefine_1.EEventName
+            .VillageInfrActivityTaskDataUpdate, EventDefine_1.EEventName.VillageInfrScoreRewardDataUpdate
+        ]
     }
     OnCheck() {
         var e = ModelManager_1.ModelManager.VillageInfrModel;

@@ -48,19 +48,23 @@ class GuessJokerLevel {
         return GameUtils_1.GameUtils.ConvertToMap(this.wintextLength(), this.wintextKey, this.wintextValue, this)
     }
     wintextKey(t) {
-        return this.wintext(t)?.key()
+        return this.wintext(t)
+            ?.key()
     }
     wintextValue(t) {
-        return this.wintext(t)?.value()
+        return this.wintext(t)
+            ?.value()
     }
     get FailText() {
         return GameUtils_1.GameUtils.ConvertToMap(this.failtextLength(), this.failtextKey, this.failtextValue, this)
     }
     failtextKey(t) {
-        return this.failtext(t)?.key()
+        return this.failtext(t)
+            ?.key()
     }
     failtextValue(t) {
-        return this.failtext(t)?.value()
+        return this.failtext(t)
+            ?.value()
     }
     get LockText() {
         return this.locktext()
@@ -75,7 +79,8 @@ class GuessJokerLevel {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsGuessJokerLevel(t, i) {
-        return (i || new GuessJokerLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GuessJokerLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -116,7 +121,8 @@ class GuessJokerLevel {
     coiniconpath(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetWinemojipathAt(t) {
         return this.winemojipath(t)
@@ -124,7 +130,8 @@ class GuessJokerLevel {
     winemojipath(t, i) {
         var s = this.J7.__offset(this.z7, 24),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     winemojipathLength() {
         var t = this.J7.__offset(this.z7, 24);
@@ -136,7 +143,8 @@ class GuessJokerLevel {
     failemojipath(t, i) {
         var s = this.J7.__offset(this.z7, 26),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     failemojipathLength() {
         var t = this.J7.__offset(this.z7, 26);
@@ -147,7 +155,8 @@ class GuessJokerLevel {
     }
     wintext(t, i) {
         var s = this.J7.__offset(this.z7, 28);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     wintextLength() {
         var t = this.J7.__offset(this.z7, 28);
@@ -158,7 +167,8 @@ class GuessJokerLevel {
     }
     failtext(t, i) {
         var s = this.J7.__offset(this.z7, 30);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     failtextLength() {
         var t = this.J7.__offset(this.z7, 30);
@@ -167,7 +177,8 @@ class GuessJokerLevel {
     locktext(t) {
         var i = this.J7.__offset(this.z7, 32),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetFirstenterflowAt(t) {
         return this.firstenterflow(t)
@@ -175,7 +186,8 @@ class GuessJokerLevel {
     firstenterflow(t, i) {
         var s = this.J7.__offset(this.z7, 34),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     firstenterflowLength() {
         var t = this.J7.__offset(this.z7, 34);
@@ -187,7 +199,8 @@ class GuessJokerLevel {
     firstleftflow(t, i) {
         var s = this.J7.__offset(this.z7, 36),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     firstleftflowLength() {
         var t = this.J7.__offset(this.z7, 36);

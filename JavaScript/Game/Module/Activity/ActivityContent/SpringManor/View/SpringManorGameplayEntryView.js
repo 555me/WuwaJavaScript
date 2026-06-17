@@ -36,10 +36,16 @@ class SpringManorGameplayEntryView extends UiTickViewBase_1.UiTickViewBase {
     async OnBeforeStartAsync() {
         var i = [],
             e = new FunctionItem(1),
-            e = (this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), new FunctionItem(2)),
-            e = (this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), new FunctionItem(7)),
-            e = (this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new FunctionItem(8));
-        this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(i)
+            e = (this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())), new FunctionItem(2)),
+            e = (this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())), new FunctionItem(7)),
+            e = (this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())), new FunctionItem(8));
+        this.n8f.push(e), i.push(e.CreateThenShowByActorAsync(this.GetItem(3)
+            .GetOwner())), this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.Qyi
+            .CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner())), await Promise.all(i)
     }
     OnBeforeShow() {
         this.PauseTimeDilation()
@@ -68,16 +74,21 @@ exports.SpringManorGameplayEntryView = SpringManorGameplayEntryView;
 class FunctionItem extends UiPanelBase_1.UiPanelBase {
     constructor(i) {
         super(), this.w7t = i, this.ac = 0, this.l4e = void 0, this.GGt = () => {
-            2 !== this.ac ? this.Y8d() : ModelManager_1.ModelManager.SpringManorModel.GetGameplayData(this.w7t).EnterGame()
+            2 !== this.ac ? this.Y8d() : ModelManager_1.ModelManager.SpringManorModel.GetGameplayData(this
+                    .w7t)
+                .EnterGame()
         }, this.Y8d = () => {
-            if (0 === this.ac) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Spring26_Gameplay_TimeLimit");
+            if (0 === this.ac) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(
+                "Spring26_Gameplay_TimeLimit");
             else {
                 var e = [],
                     i = ConfigManager_1.ConfigManager.SpringManorConfig?.GetFunctionConfigById(this.w7t);
-                for (const n of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(i.ConditionGroup)) {
+                for (const n of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(i
+                        .ConditionGroup)) {
                     var t, s = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(n);
                     let i = -1;
-                    s.AccessId && (t = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(s.AccessId), i = t.SkipName);
+                    s.AccessId && (t = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(s.AccessId),
+                        i = t.SkipName);
                     const r = {
                         ConditionId: n,
                         ConditionTextId: s.Description,
@@ -116,7 +127,9 @@ class FunctionItem extends UiPanelBase_1.UiPanelBase {
     }
     eBg() {
         var i = ModelManager_1.ModelManager.SpringManorModel.GetGameplayData(this.w7t);
-        this.l4e = i.GetRedDotName(), this.l4e ? RedDotController_1.RedDotController.BindRedDot(this.l4e, this.GetItem(9)) : this.GetItem(9)?.SetUIActive(!1)
+        this.l4e = i.GetRedDotName(), this.l4e ? RedDotController_1.RedDotController.BindRedDot(this.l4e, this
+                .GetItem(9)) : this.GetItem(9)
+            ?.SetUIActive(!1)
     }
     tBg() {
         this.l4e && RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(9))
@@ -128,8 +141,12 @@ class FunctionItem extends UiPanelBase_1.UiPanelBase {
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "Spring26_Gameplay_TimeLock", i);
                 break;
             case 1:
-                i = (ConfigManager_1.ConfigManager.SpringManorConfig?.GetFunctionConfigById(this.w7t))?.ConditionGroup, i = (ConfigManager_1.ConfigManager.ConditionConfig?.GetConditionGroupConfig(i))?.HintText;
-                this.GetText(5)?.ShowTextNew(i);
+                i = (ConfigManager_1.ConfigManager.SpringManorConfig?.GetFunctionConfigById(this.w7t))
+                    ?.ConditionGroup, i = (ConfigManager_1.ConfigManager.ConditionConfig
+                        ?.GetConditionGroupConfig(i))
+                    ?.HintText;
+                this.GetText(5)
+                    ?.ShowTextNew(i);
                 break;
             case 2:
                 var i = ModelManager_1.ModelManager.SpringManorModel.GetGameplayData(this.w7t),
@@ -141,10 +158,16 @@ class FunctionItem extends UiPanelBase_1.UiPanelBase {
     }
     _Oe() {
         var i = ModelManager_1.ModelManager.SpringManorModel;
-        i.ActivityData.IsFunctionUnlocked(this.w7t) ? this.ac = 2 : (i = i.GetFunctionUnlockRemainText(this.w7t), this.ac = void 0 === i ? 1 : 0)
+        i.ActivityData.IsFunctionUnlocked(this.w7t) ? this.ac = 2 : (i = i.GetFunctionUnlockRemainText(this
+            .w7t), this.ac = void 0 === i ? 1 : 0)
     }
     Euo(i) {
-        this.GetItem(3)?.SetUIActive(!i), this.GetItem(4)?.SetUIActive(i), this.GetItem(7)?.SetUIActive(!i), this.GetItem(1)?.SetUIActive(!i), this.GetItem(2)?.SetUIActive(i)
+        this.GetItem(3)
+            ?.SetUIActive(!i), this.GetItem(4)
+            ?.SetUIActive(i), this.GetItem(7)
+            ?.SetUIActive(!i), this.GetItem(1)
+            ?.SetUIActive(!i), this.GetItem(2)
+            ?.SetUIActive(i)
     }
     Teu(i) {
         return !1

@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbSuiGuangHook {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.BGh = !1, this.qGh = void 0, this.kGh = !1, this.GGh = void 0, this.OGh = !1, this.FGh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.BGh = !1, this.qGh = void 0, this.kGh = !1,
+            this.GGh = void 0, this.OGh = !1, this.FGh = void 0
     }
     static Create(t) {
         if (t) return new FbSuiGuangHook(t)

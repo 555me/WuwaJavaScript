@@ -15,7 +15,9 @@ class SkeletalMeshComponentPool extends SceneComponentPool_1.SceneComponentPool 
     }
     CreateComponent() {
         var e;
-        if (this.CheckPoolRange()) return e = this.ActorInternal.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), MeshComponentUtils_1.MeshComponentUtils.RelativeAttachComponentOnSafe(e, this.AttachComponentInternal), e
+        if (this.CheckPoolRange()) return e = this.ActorInternal.AddComponentByClass(UE.SkeletalMeshComponent
+                .StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), MeshComponentUtils_1
+            .MeshComponentUtils.RelativeAttachComponentOnSafe(e, this.AttachComponentInternal), e
     }
 }
 exports.SkeletalMeshComponentPool = SkeletalMeshComponentPool;

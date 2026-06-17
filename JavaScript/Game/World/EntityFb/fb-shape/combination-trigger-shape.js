@@ -11,10 +11,12 @@ class CombinationTriggerShape {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCombinationTriggerShape(t, i) {
-        return (i || new CombinationTriggerShape).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CombinationTriggerShape)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCombinationTriggerShape(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CombinationTriggerShape).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CombinationTriggerShape)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class CombinationTriggerShape {
     }
     combinationShapesTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     combinationShapes(t, i) {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -72,7 +76,9 @@ class CombinationTriggerShape {
         return t.endObject()
     }
     static createCombinationTriggerShape(t, i, e, r) {
-        return CombinationTriggerShape.startCombinationTriggerShape(t), CombinationTriggerShape.addType(t, i), CombinationTriggerShape.addCombinationShapesType(t, e), CombinationTriggerShape.addCombinationShapes(t, r), CombinationTriggerShape.endCombinationTriggerShape(t)
+        return CombinationTriggerShape.startCombinationTriggerShape(t), CombinationTriggerShape.addType(t, i),
+            CombinationTriggerShape.addCombinationShapesType(t, e), CombinationTriggerShape.addCombinationShapes(t,
+                r), CombinationTriggerShape.endCombinationTriggerShape(t)
     }
 }
 exports.CombinationTriggerShape = CombinationTriggerShape;

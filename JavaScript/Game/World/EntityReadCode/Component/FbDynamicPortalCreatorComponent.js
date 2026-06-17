@@ -15,7 +15,10 @@ class FbDynamicPortalCreatorComponent {
     }
     get Model() {
         var t, e;
-        return !this.I$h && (this.I$h = !0, t = this.FbDataInternal.modelType(), e = UnionDynamicPortalCreateHelper_1.UnionDynamicPortalCreateHelper.GetUnionDynamicPortalCreateObject(t)) && (this.T$h = UnionDynamicPortalCreateHelper_1.UnionDynamicPortalCreateHelper.ReadUnionDynamicPortalCreate(t, this.FbDataInternal.model(e))), this.T$h
+        return !this.I$h && (this.I$h = !0, t = this.FbDataInternal.modelType(), e =
+            UnionDynamicPortalCreateHelper_1.UnionDynamicPortalCreateHelper.GetUnionDynamicPortalCreateObject(t)
+            ) && (this.T$h = UnionDynamicPortalCreateHelper_1.UnionDynamicPortalCreateHelper
+            .ReadUnionDynamicPortalCreate(t, this.FbDataInternal.model(e))), this.T$h
     }
 }
 exports.FbDynamicPortalCreatorComponent = FbDynamicPortalCreatorComponent;

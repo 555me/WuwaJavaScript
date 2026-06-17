@@ -12,10 +12,13 @@ const LocalStorage_1 = require("../../../../../Common/LocalStorage"),
     MotorParkourTaskData_1 = require("./MotorParkourTaskData");
 class MotorParkourLevelData {
     constructor(t) {
-        this.Lo = void 0, this.PreMotorParkourLevelData = void 0, this.TaskList = [], this.RecordList = [], this.YTf = void 0, this.zTf = 0, this.NAu = 0;
-        for (const i of (this.Lo = t).RewardIds) {
+        this.Lo = void 0, this.PreMotorParkourLevelData = void 0, this.TaskList = [], this.RecordList = [], this
+            .YTf = void 0, this.zTf = 0, this.NAu = 0;
+        for (const i of (this.Lo = t)
+                .RewardIds) {
             var e = new MotorParkourTaskData_1.MotorParkourTaskData(i),
-                r = (e.LevelId = t.Id, ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourRecordById(e.RecordId)),
+                r = (e.LevelId = t.Id, ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourRecordById(e
+                    .RecordId)),
                 a = ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourNpcById(r.NPCId),
                 a = new MotorParkourRankData_1.MotorParkourRankData(a.Name, r.Record, r.LapRecord);
             this.RecordList.push(a), this.TaskList.push(e)
@@ -42,7 +45,8 @@ class MotorParkourLevelData {
     }
     set BestRecordTime(t) {
         var e;
-        0 !== (this.zTf = t) && (this.YTf ? this.YTf.Time = t : (e = ModelManager_1.ModelManager.FunctionModel.GetPlayerName(), this.YTf = new MotorParkourRankData_1.MotorParkourRankData(e, t, [], !0)))
+        0 !== (this.zTf = t) && (this.YTf ? this.YTf.Time = t : (e = ModelManager_1.ModelManager.FunctionModel
+            .GetPlayerName(), this.YTf = new MotorParkourRankData_1.MotorParkourRankData(e, t, [], !0)))
     }
     get IsPass() {
         return 0 !== this.BestRecordTime
@@ -88,11 +92,15 @@ class MotorParkourLevelData {
     }
     get HasLevelRedDot() {
         var t;
-        return !(!this.IsUnLock || this.IsFinished || (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorParkourLevelClicked)) && t.has(this.Id))
+        return !(!this.IsUnLock || this.IsFinished || (t = LocalStorage_1.LocalStorage.GetPlayer(
+            LocalStorageDefine_1.ELocalStoragePlayerKey.MotorParkourLevelClicked)) && t.has(this.Id))
     }
     ReadLevelRedDot() {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorParkourLevelClicked);
-        t ? (t.add(this.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorParkourLevelClicked, t)) : LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorParkourLevelClicked, new Set([this.Id]))
+        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .MotorParkourLevelClicked);
+        t ? (t.add(this.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .MotorParkourLevelClicked, t)) : LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.MotorParkourLevelClicked, new Set([this.Id]))
     }
     get HasRewardRedDot() {
         return this.TaskList.some(t => t.IsFinished)

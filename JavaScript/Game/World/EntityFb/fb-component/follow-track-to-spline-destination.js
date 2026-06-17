@@ -11,10 +11,13 @@ class FollowTrackToSplineDestination {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFollowTrackToSplineDestination(t, i) {
-        return (i || new FollowTrackToSplineDestination).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FollowTrackToSplineDestination)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFollowTrackToSplineDestination(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FollowTrackToSplineDestination).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new FollowTrackToSplineDestination)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class FollowTrackToSplineDestination {
         return t.endObject()
     }
     static createFollowTrackToSplineDestination(t, i, e) {
-        return FollowTrackToSplineDestination.startFollowTrackToSplineDestination(t), FollowTrackToSplineDestination.addType(t, i), FollowTrackToSplineDestination.addChangeSelfState(t, e), FollowTrackToSplineDestination.endFollowTrackToSplineDestination(t)
+        return FollowTrackToSplineDestination.startFollowTrackToSplineDestination(t), FollowTrackToSplineDestination
+            .addType(t, i), FollowTrackToSplineDestination.addChangeSelfState(t, e), FollowTrackToSplineDestination
+            .endFollowTrackToSplineDestination(t)
     }
 }
 exports.FollowTrackToSplineDestination = FollowTrackToSplineDestination;

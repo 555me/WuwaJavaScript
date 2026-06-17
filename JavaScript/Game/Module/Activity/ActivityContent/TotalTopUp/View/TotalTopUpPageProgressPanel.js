@@ -22,18 +22,23 @@ class TotalTopUpPageProgressPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         var e = [],
             t = this.GetItem(3),
-            t = (this.vkg = new TotalTopUpPageGetScoreBtnItem_1.TotalTopUpPageGetScoreBtnItem, this.vkg.CreateByActorAsync(t.GetOwner()));
+            t = (this.vkg = new TotalTopUpPageGetScoreBtnItem_1.TotalTopUpPageGetScoreBtnItem, this.vkg
+                .CreateByActorAsync(t.GetOwner()));
         e.push(t), await Promise.all(e), this.vkg.OnClickCallback = () => {
             this.mBg?.GotoStore()
         }, this.vkg.SetUiActive(!0)
     }
     Refresh(e) {
-        this.mBg = e, this.GetText(0)?.SetText("" + e.CurrentScore);
-        this.GetText(1)?.SetText("" + e.NextScore);
+        this.mBg = e, this.GetText(0)
+            ?.SetText("" + e.CurrentScore);
+        this.GetText(1)
+            ?.SetText("" + e.NextScore);
         var t = this.GetSprite(2),
             s = e.ProgressPercent,
             t = (t?.SetFillAmount(s), 1 <= e.ProgressPercent);
-        this.GetItem(5)?.SetUIActive(t), this.GetItem(4)?.SetUIActive(!t)
+        this.GetItem(5)
+            ?.SetUIActive(t), this.GetItem(4)
+            ?.SetUIActive(!t)
     }
 }
 exports.TotalTopUpPageProgressPanel = TotalTopUpPageProgressPanel;

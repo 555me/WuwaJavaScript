@@ -16,7 +16,8 @@ class MediumItemGridCostComponent extends MediumItemGridComponent_1.MediumItemGr
     }
     OnRefresh(e) {
         var t = this.GetText(0);
-        e.Text ? t.SetText(e.Text) : t.SetText("" + e.Cost), t.SetColor(e.Color), this.GetItem(1).SetColor(e.Color), this.SetActive(!0)
+        e.Text ? t.SetText(e.Text) : t.SetText("" + e.Cost), t.SetColor(e.Color), this.GetItem(1)
+            .SetColor(e.Color), this.SetActive(!0)
     }
 }
 exports.MediumItemGridCostComponent = MediumItemGridCostComponent;

@@ -10,13 +10,17 @@ class GameplayAbilityVisionBossRush extends GameplayAbilityVisionMorph_1.Gamepla
     PreInit() {
         var o = this.CreatureDataComponent.GetPlayerId(),
             o = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(o),
-            o = (this.VisionEntity = o ? this.VisionEntity = PhantomUtil_1.PhantomUtil.GetSummonedEntity(o, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantWeakVision) : void 0, this.VisionEntity?.Entity?.GetComponent(0)),
-            o = (o?.SetSummonerId(this.CreatureDataComponent.GetCreatureDataId()), o?.ComponentDataMap.get("lys")),
+            o = (this.VisionEntity = o ? this.VisionEntity = PhantomUtil_1.PhantomUtil.GetSummonedEntity(o,
+                    Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantWeakVision) : void 0, this
+                .VisionEntity?.Entity?.GetComponent(0)),
+            o = (o?.SetSummonerId(this.CreatureDataComponent.GetCreatureDataId()), o?.ComponentDataMap.get(
+                "lys")),
             o = o?.lys?.mIs;
         o && (this.VisionData = PhantomUtil_1.PhantomUtil.GetVisionData(o))
     }
     SetVisionEnable(o, i = this.VisionEntity) {
-        ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i.Entity, o, "GameplayAbilityVisionBossRush.SetVisionEnable", !0);
+        ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i.Entity, o,
+            "GameplayAbilityVisionBossRush.SetVisionEnable", !0);
         i = this.VisionEntity?.Entity?.GetComponent(63);
         o ? i?.SetRelationship(this.EntityHandle) : i?.RemoveFromAttributeHolder()
     }

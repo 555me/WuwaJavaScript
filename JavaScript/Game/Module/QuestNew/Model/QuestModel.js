@@ -29,48 +29,74 @@ const Log_1 = require("../../../../Core/Common/Log"),
     QuestTypeDefine_1 = require("./Quest/QuestTypeDefine");
 class QuestNewModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.eno = void 0, this.tno = void 0, this.ino = void 0, this.FinishedMainQuests = [], this.nVa = void 0, this.OF1 = void 0, this.j7u = new Set, this.TH1 = void 0, this.ono = void 0, this.rno = void 0, this.rnv = new IQuestTrackSlot_1.DefaultQuestTrackSlot, this.onv = void 0, this.nnv = void 0, this.CurShowUpdateTipsQuest = void 0, this.bH1 = 0, this.ano = void 0, this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId = new Map, this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this.IsLackQuestVideoResource = !1, this.QuestVideoResourceDownloadFinished = !1, this.QuestIdToExternalAddedQuestMarkId = void 0, this.Zpi = e => {
-            for (const t of JSON.parse(e).Quests) this.ono.set(t.Id, t), t.Tree && GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitBehaviorNodeConfig(this.rno, t.Id, t.Tree)
-        }, this.SortQuestInView = (e, t) => {
-            var i = [];
-            for (const s of [e.Id, t.Id]) {
-                let e = this.GetQuestBindingActivityId(s);
-                0 === e && (e = this.GetQuestActivityId(s));
-                var r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e);
-                let t = 0;
-                t = void 0 !== r ? r.LocalConfig?.IfShowQuestLeftTime && r.CheckIfInOpenTime() && 0 !== r.EndOpenTime ? 0 : 1 : 2, i.push(t)
-            }
-            return i[0] !== i[1] ? i[0] - i[1] : e.Id - t.Id
-        }, this.OKm = new Map
+        super(...arguments), this.eno = void 0, this.tno = void 0, this.ino = void 0, this
+            .FinishedMainQuests = [], this.nVa = void 0, this.OF1 = void 0, this.j7u = new Set, this.TH1 =
+            void 0, this.ono = void 0, this.rno = void 0, this.rnv = new IQuestTrackSlot_1
+            .DefaultQuestTrackSlot, this.onv = void 0, this.nnv = void 0, this.CurShowUpdateTipsQuest = void 0,
+            this.bH1 = 0, this.ano = void 0, this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId =
+            new Map, this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this
+            .IsLackQuestVideoResource = !1, this.QuestVideoResourceDownloadFinished = !1, this
+            .QuestIdToExternalAddedQuestMarkId = void 0, this.Zpi = e => {
+                for (const t of JSON.parse(e)
+                        .Quests) this.ono.set(t.Id, t), t.Tree && GeneralLogicTreeConfigUtil_1
+                    .GeneralLogicTreeConfigUtil.InitBehaviorNodeConfig(this.rno, t.Id, t.Tree)
+            }, this.SortQuestInView = (e, t) => {
+                var i = [];
+                for (const s of [e.Id, t.Id]) {
+                    let e = this.GetQuestBindingActivityId(s);
+                    0 === e && (e = this.GetQuestActivityId(s));
+                    var r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e);
+                    let t = 0;
+                    t = void 0 !== r ? r.LocalConfig?.IfShowQuestLeftTime && r.CheckIfInOpenTime() && 0 !== r
+                        .EndOpenTime ? 0 : 1 : 2, i.push(t)
+                }
+                return i[0] !== i[1] ? i[0] - i[1] : e.Id - t.Id
+            }, this.OKm = new Map
     }
     OnInit() {
-        return this.eno = new Map, this.tno = new Map, this.ino = new Map, this.nVa = new Map, this.OF1 = new Map, this.TH1 = new Map, this.ono = new Map, this.rno = new Map, this.ano = new Map, this.ActivityIdsByQuestId = new Map, this.ActivityStatesByQuestId = new Map, this.FinishedMainQuests = [], this.QuestIdToExternalAddedQuestMarkId = new Map, this.InitQuestConfig(), this.SetActivityStates(), PublicUtil_1.PublicUtil.RegisterEditorLocalConfig(), !0
+        return this.eno = new Map, this.tno = new Map, this.ino = new Map, this.nVa = new Map, this.OF1 =
+            new Map, this.TH1 = new Map, this.ono = new Map, this.rno = new Map, this.ano = new Map, this
+            .ActivityIdsByQuestId = new Map, this.ActivityStatesByQuestId = new Map, this
+            .FinishedMainQuests = [], this.QuestIdToExternalAddedQuestMarkId = new Map, this.InitQuestConfig(),
+            this.SetActivityStates(), PublicUtil_1.PublicUtil.RegisterEditorLocalConfig(), !0
     }
     OnClear() {
         if (this.eno) {
             for (var [, e] of this.eno) e.Destroy();
             this.eno.clear(), this.eno = void 0
         }
-        return this.rnv.SetTrack(void 0), this.onv = void 0, this.ono?.clear(), this.ono = void 0, this.rno?.clear(), this.rno = void 0, this.tno?.clear(), this.tno = void 0, this.ino?.clear(), this.ino = void 0, this.nVa?.clear(), this.nVa = void 0, this.OF1?.clear(), this.OF1 = void 0, this.TH1?.clear(), this.TH1 = void 0, this.ActivityIdsByQuestId?.clear(), this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId?.clear(), this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this.FinishedMainQuests = [], this.QuestIdToExternalAddedQuestMarkId?.clear(), !0
+        return this.rnv.SetTrack(void 0), this.onv = void 0, this.ono?.clear(), this.ono = void 0, this.rno
+            ?.clear(), this.rno = void 0, this.tno?.clear(), this.tno = void 0, this.ino?.clear(), this.ino =
+            void 0, this.nVa?.clear(), this.nVa = void 0, this.OF1?.clear(), this.OF1 = void 0, this.TH1
+            ?.clear(), this.TH1 = void 0, this.ActivityIdsByQuestId?.clear(), this.ActivityIdsByQuestId =
+            void 0, this.ActivityStatesByQuestId?.clear(), this.IsServerNotifyEnd = !1, this
+            .ServerNotifyEndQuestId = 0, this.FinishedMainQuests = [], this.QuestIdToExternalAddedQuestMarkId
+            ?.clear(), !0
     }
     OnLeaveLevel() {
         return !0
     }
     InitQuestConfig() {
         var e;
-        PublicUtil_1.PublicUtil.UseDbConfig() || (this.ono.clear(), this.rno.clear(), e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.QuestListExportDir), GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitConfig(e, this.Zpi))
+        PublicUtil_1.PublicUtil.UseDbConfig() || (this.ono.clear(), this.rno.clear(), e = (0, PublicUtil_1
+                .getConfigPath)(IGlobal_1.globalConfig.QuestListExportDir), GeneralLogicTreeConfigUtil_1
+            .GeneralLogicTreeConfigUtil.InitConfig(e, this.Zpi))
     }
     AddQuest(e) {
         var t, i = this.GetQuestConfig(e);
-        if (i) return (t = this.eno.get(e)) || (t = (0, QuestTypeDefine_1.createQuestObj)(i), this.eno.set(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddNewQuest, t)), t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "添加任务时找不到任务配置", ["配置路径", QuestDefine_1.QUEST_CONFIGPATH], ["任务Id", e])
+        if (i) return (t = this.eno.get(e)) || (t = (0, QuestTypeDefine_1.createQuestObj)(i), this.eno.set(e,
+            t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddNewQuest, t)), t;
+        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "添加任务时找不到任务配置", ["配置路径", QuestDefine_1
+            .QUEST_CONFIGPATH
+        ], ["任务Id", e])
     }
     RemoveQuest(e) {
         var t = this.eno.get(e);
         t && (t.Destroy(), this.eno.delete(e))
     }
     AddFinishedQuest(e) {
-        this.ino.set(e, !0), 1 === this.GetQuestConfig(e)?.Type && this.FinishedMainQuests.push(e)
+        this.ino.set(e, !0), 1 === this.GetQuestConfig(e)
+            ?.Type && this.FinishedMainQuests.push(e)
     }
     GetCanAcceptQuest() {
         return this.tno
@@ -85,7 +111,8 @@ class QuestNewModel extends ModelBase_1.ModelBase {
         this.nVa.set(e, !0), this.AddQuest(e)
     }
     RemovePreShowQuest(e) {
-        this.nVa.delete(e), this.GetQuest(e)?.Status === Protocol_1.Aki.Protocol.hTs.Proto_InActive && this.RemoveQuest(e)
+        this.nVa.delete(e), this.GetQuest(e)
+            ?.Status === Protocol_1.Aki.Protocol.hTs.Proto_InActive && this.RemoveQuest(e)
     }
     GetPreShowQuests() {
         return this.nVa
@@ -96,25 +123,32 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     AddLackResourceQuest(e) {
         this.OF1.set(e, !0);
         var t = this.AddQuest(e);
-        t && (t.LockByLackResource = !0, 1 === this.GetQuestState(e)) && QuestController_1.QuestNewController.RedDotRequest(e, 0)
+        t && (t.LockByLackResource = !0, 1 === this.GetQuestState(e)) && QuestController_1.QuestNewController
+            .RedDotRequest(e, 0)
     }
     RemoveLackResourceQuest(e) {
         this.OF1.delete(e);
         var t = this.GetQuest(e);
-        t && (t.LockByLackResource = !1, 1 === this.GetQuestState(e)) && QuestController_1.QuestNewController.RedDotRequest(e, 1)
+        t && (t.LockByLackResource = !1, 1 === this.GetQuestState(e)) && QuestController_1.QuestNewController
+            .RedDotRequest(e, 1)
     }
     IsTrackingQuest(e) {
-        return this.GetCurTrackedQuest()?.Id === e
+        return this.GetCurTrackedQuest()
+            ?.Id === e
     }
     GetCurTrackedQuest() {
-        return this.snv().GetTrack()
+        return this.snv()
+            .GetTrack()
     }
     AttachTrackSlot(e) {
-        this.onv ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 27, "[追踪槽] 重复 Attach，已忽略") : (this.onv = e, (e = this.rnv.GetTrack()) && (this.nnv = e).SetTrack(!1, 0))
+        this.onv ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 27, "[追踪槽] 重复 Attach，已忽略") : (this.onv = e,
+            (e = this.rnv.GetTrack()) && (this.nnv = e)
+            .SetTrack(!1, 0))
     }
     DetachTrackSlot() {
         var e;
-        this.onv = void 0, this.nnv && (e = this.nnv, this.nnv = void 0, e.IsProgressing) && this.rnv.GetTrack()?.Id === e.Id && e.SetTrack(!0, 0)
+        this.onv = void 0, this.nnv && (e = this.nnv, this.nnv = void 0, e.IsProgressing) && this.rnv.GetTrack()
+            ?.Id === e.Id && e.SetTrack(!0, 0)
     }
     snv() {
         return this.onv ?? this.rnv
@@ -135,7 +169,8 @@ class QuestNewModel extends ModelBase_1.ModelBase {
             } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 18, "更新任务追踪时,找不到进行中的任务", ["任务Id", e])
         } else {
             s = r.GetTrack();
-            s && s.Id === e && (s.SetTrack(!1, i), r.SetTrack(void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck))
+            s && s.Id === e && (s.SetTrack(!1, i), r.SetTrack(void 0), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck))
         }
     }
     GetCurQuestTrackPosition(e = 0, t) {
@@ -149,7 +184,8 @@ class QuestNewModel extends ModelBase_1.ModelBase {
         var t = this.GetQuest(e);
         if (t) {
             var i = t.TreeId,
-                t = ModelManager_1.ModelManager.MapModel.GetAllDynamicMarks().get(12);
+                t = ModelManager_1.ModelManager.MapModel.GetAllDynamicMarks()
+                .get(12);
             if (t)
                 for (const s of t.values()) {
                     var r = s;
@@ -168,7 +204,8 @@ class QuestNewModel extends ModelBase_1.ModelBase {
         return t
     }
     GetQuestNodeConfig(e, t) {
-        if (!PublicUtil_1.PublicUtil.UseDbConfig()) return this.rno.get(e)?.get(t);
+        if (!PublicUtil_1.PublicUtil.UseDbConfig()) return this.rno.get(e)
+            ?.get(t);
         let i = this.rno.get(e),
             r = (i || (i = new Map, this.rno.set(e, i)), i.get(t));
         if (!r) {
@@ -182,7 +219,8 @@ class QuestNewModel extends ModelBase_1.ModelBase {
         return this.bH1
     }
     SetFocusQuestId(e) {
-        return this.bH1 !== e && (this.bH1 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FocusQuestChange, e), !0)
+        return this.bH1 !== e && (this.bH1 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .FocusQuestChange, e), !0)
     }
     IsInFocusMode() {
         return 0 !== this.bH1
@@ -193,15 +231,19 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     AddPendingAcceptQuestOnFocusMode(e) {
         this.TH1.set(e, !0);
         var t = this.AddQuest(e);
-        t && (t.LockByFocusMode = !0, 1 !== this.GetQuestState(e) || t.LockByLackResource || QuestController_1.QuestNewController.RedDotRequest(e, 1))
+        t && (t.LockByFocusMode = !0, 1 !== this.GetQuestState(e) || t.LockByLackResource || QuestController_1
+            .QuestNewController.RedDotRequest(e, 1))
     }
     RemovePendingAcceptQuestOnFocusMode(e) {
         this.TH1.delete(e);
         var t = this.GetQuest(e);
-        t && (t.LockByFocusMode = !1, t = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromQuestId(e)) && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsHandleQuestTreeNodeResponse, 3, t.Id)
+        t && (t.LockByFocusMode = !1, t = ModelManager_1.ModelManager.QuestTreeModel.GetNodeDataFromQuestId(
+            e)) && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName
+                .TsHandleQuestTreeNodeResponse, 3, t.Id)
     }
     CheckNeedBanQuestPushByFocusMode(e) {
-        return !(!e || !this.IsInFocusMode() || this.IsInFocusOnQuest(e) || this.GetQuestConfig(e)?.FocusModeSetting?.IsFocusModeWhiteList)
+        return !(!e || !this.IsInFocusMode() || this.IsInFocusOnQuest(e) || this.GetQuestConfig(e)
+            ?.FocusModeSetting?.IsFocusModeWhiteList)
     }
     GetQuest(e) {
         return this.eno.get(e)
@@ -282,7 +324,8 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     }
     GetShowQuestConditionFromConfig(e) {
         e = this.GetQuestConfig(e);
-        return !e || !e.PreShowInfo || StringUtils_1.StringUtils.IsBlank(e.PreShowInfo.TidPreShowDesc) ? "" : PublicUtil_1.PublicUtil.GetConfigTextByKey(e.PreShowInfo.TidPreShowDesc)
+        return !e || !e.PreShowInfo || StringUtils_1.StringUtils.IsBlank(e.PreShowInfo.TidPreShowDesc) ? "" :
+            PublicUtil_1.PublicUtil.GetConfigTextByKey(e.PreShowInfo.TidPreShowDesc)
     }
     GetDisplayRewardInfo(e) {
         e = this.GetQuest(e);
@@ -342,12 +385,18 @@ class QuestNewModel extends ModelBase_1.ModelBase {
         t = this.GetQuest(t);
         if (t) {
             let e = void 0;
-            return t.IsSuspend() ? e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconOccupy") : t.IsQuestCanPreShow() ? e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_FuncLock") : t.IsQuestHasRecommendPreQuest() ? e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComExclamation") : t.HasRefOccupiedEntity() && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconOccupy")), e
+            return t.IsSuspend() ? e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                    "SP_IconOccupy") : t.IsQuestCanPreShow() ? e = ConfigManager_1.ConfigManager
+                .UiResourceConfig.GetResourcePath("SP_FuncLock") : t.IsQuestHasRecommendPreQuest() ? e =
+                ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComExclamation") : t
+                .HasRefOccupiedEntity() && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                    "SP_IconOccupy")), e
         }
     }
     IsQuestUnlock(e) {
         e = this.GetQuest(e);
-        return !!e && !(e.IsSuspend() || e.IsQuestCanPreShow() || e.IsQuestHasRecommendPreQuest() || e.HasRefOccupiedEntity())
+        return !!e && !(e.IsSuspend() || e.IsQuestCanPreShow() || e.IsQuestHasRecommendPreQuest() || e
+            .HasRefOccupiedEntity())
     }
     GetQuestSpecialState(e) {
         let t = void 0;
@@ -358,10 +407,15 @@ class QuestNewModel extends ModelBase_1.ModelBase {
             if (!this.GKm(t.Id)) return 2;
             if (!t.SuspendByOnline) return 3
         }
-        return t.SuspendByOnline ? 5 : t.IsQuestCanPreShow() ? 1 : t.IsQuestHasRecommendPreQuest() ? 6 : t.LockByFocusMode ? this.IsInFocusMode() ? 8 : 9 : this.IsInFocusMode() && !this.IsInFocusOnQuest(t.Id) ? 10 : 0 !== this.GetQuestBindingActivityId(t.Id) ? 11 : 0 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestActivityId(t.Id) ? 12 : 0
+        return t.SuspendByOnline ? 5 : t.IsQuestCanPreShow() ? 1 : t.IsQuestHasRecommendPreQuest() ? 6 : t
+            .LockByFocusMode ? this.IsInFocusMode() ? 8 : 9 : this.IsInFocusMode() && !this.IsInFocusOnQuest(t
+                .Id) ? 10 : 0 !== this.GetQuestBindingActivityId(t.Id) ? 11 : 0 !== ModelManager_1.ModelManager
+            .QuestNewModel.GetQuestActivityId(t.Id) ? 12 : 0
     }
     SetQuestRedDot(e, t) {
-        t ? this.ano.set(e, !0) : this.ano.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "任务红点状态改变", ["questId", e], ["bAdd", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuestRedDotStateChange, e)
+        t ? this.ano.set(e, !0) : this.ano.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18,
+            "任务红点状态改变", ["questId", e], ["bAdd", t]), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.OnQuestRedDotStateChange, e)
     }
     CheckQuestRedDotDataState(e) {
         return this.ano.get(e)
@@ -390,19 +444,23 @@ class QuestNewModel extends ModelBase_1.ModelBase {
         return this.ActivityIdsByQuestId.get(e) ?? 0
     }
     GetQuestActivityId(e) {
-        return this.ActivityStatesByQuestId.get(e)?.[0] ?? 0
+        return this.ActivityStatesByQuestId.get(e)
+            ?.[0] ?? 0
     }
     GetQuestShowQuestLeftTime(e) {
-        return this.ActivityStatesByQuestId.get(e)?.[1] ?? !1
+        return this.ActivityStatesByQuestId.get(e)
+            ?.[1] ?? !1
     }
     GetActivityGuideQuestRemainTimeText(e, t) {
         var e = Math.max(e, 1),
             i = this.FOe(e),
-            e = TimeUtil_1.TimeUtil.GetCountDownDataFormat2(e, i[0], i[1]).CountDownText ?? "";
+            e = TimeUtil_1.TimeUtil.GetCountDownDataFormat2(e, i[0], i[1])
+            .CountDownText ?? "";
         return StringUtils_1.StringUtils.Format(t, e)
     }
     FOe(e) {
-        return e > CommonDefine_1.SECOND_PER_DAY ? [3, 2] : e > CommonDefine_1.SECOND_PER_HOUR ? [2, 1] : e > CommonDefine_1.SECOND_PER_MINUTE ? [1, 0] : [0, 0]
+        return e > CommonDefine_1.SECOND_PER_DAY ? [3, 2] : e > CommonDefine_1.SECOND_PER_HOUR ? [2, 1] : e >
+            CommonDefine_1.SECOND_PER_MINUTE ? [1, 0] : [0, 0]
     }
     GetSuccessiveQuestId(e) {
         var r = QuestTrackingConfigAll_1.configQuestTrackingConfigAll.GetConfigList();
@@ -416,7 +474,8 @@ class QuestNewModel extends ModelBase_1.ModelBase {
                         if (!this.CheckQuestFinished(o)) {
                             e = !1;
                             break
-                        } e && (s.Priority > t || s.Priority === t && s.TrackQuestId < i) && (t = s.Priority, i = s.TrackQuestId)
+                        } e && (s.Priority > t || s.Priority === t && s.TrackQuestId < i) && (t = s.Priority,
+                        i = s.TrackQuestId)
                 } return i
         }
     }
@@ -426,14 +485,16 @@ class QuestNewModel extends ModelBase_1.ModelBase {
                 t = void 0;
             for (var [i] of this.eno) {
                 var r = this.GetQuestConfig(i);
-                r?.RecommendationPriority && !this.CheckQuestFinished(i) && (r?.RecommendationPriority > e || r?.RecommendationPriority === e && i < t) && (e = r?.RecommendationPriority, t = i)
+                r?.RecommendationPriority && !this.CheckQuestFinished(i) && (r?.RecommendationPriority > e || r
+                    ?.RecommendationPriority === e && i < t) && (e = r?.RecommendationPriority, t = i)
             }
             return t
         }
     }
     RefreshResidentQuestMapMark() {
         if (this.eno)
-            for (var [, e] of this.eno) e.Tree?.GetMapMarkResident() && (e.Tree.Expression?.RefreshMapMark(!0), e.Tree.Expression?.RefreshMapMark(!1))
+            for (var [, e] of this.eno) e.Tree?.GetMapMarkResident() && (e.Tree.Expression?.RefreshMapMark(!0),
+                e.Tree.Expression?.RefreshMapMark(!1))
     }
     CheckBehaviorStepFinishState(e, t) {
         var i = e.QuestScheduleType;
@@ -443,16 +504,20 @@ class QuestNewModel extends ModelBase_1.ModelBase {
                 return r ? !(r = r.GetNode(i.ChildQuestId)) || r.IsProcessing ? 0 : r.IsSuccess ? 1 : 2 : 0;
             case IQuest_1.EQuestScheduleType.TimeLeft:
                 var r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
-                return r ? (s = i.TimerType, (r = r.GetChallengeRemainTime(s)) ? i.TimeLeft <= r ? 1 : 2 : 0) : 0;
+                return r ? (s = i.TimerType, (r = r.GetChallengeRemainTime(s)) ? i.TimeLeft <= r ? 1 : 2 : 0) :
+                    0;
             case IQuest_1.EQuestScheduleType.Condition:
                 var s = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
-                return s ? (r = i.Condition) ? (s = LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(s.BtType, s.TreeIncId, s.TreeConfigId), ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(r, void 0, s) ? 1 : 2) : 0 : 0
+                return s ? (r = i.Condition) ? (s = LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(s
+                        .BtType, s.TreeIncId, s.TreeConfigId), ControllerHolder_1.ControllerHolder
+                    .LevelGeneralController.CheckConditionNew(r, void 0, s) ? 1 : 2) : 0 : 0
         }
         return 0
     }
     LockQuestSuspendByOnline(e, t) {
         var i = this.GetQuest(e);
-        i ? i.SuspendByOnline = t : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestModel.锁接取的任务不存在", ["questId", e])
+        i ? i.SuspendByOnline = t : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18,
+            "QuestModel.锁接取的任务不存在", ["questId", e])
     }
     AddQuestLockInfo(e) {
         switch (this.j7u.add(e.B5n), e.rpu) {
@@ -475,11 +540,13 @@ class QuestNewModel extends ModelBase_1.ModelBase {
             var [i, r] = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetQuestRefRes(e);
             for (const n of i) {
                 var s = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetBlockBelongToSubPackage(n);
-                if (5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(s)) return t = !1, this.OKm.set(e, t), t
+                if (5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel
+                    .GetSubPackageDownLoadItemStateById(s)) return t = !1, this.OKm.set(e, t), t
             }
             for (const a of r) {
                 var o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetVideoBelongToSubPackage(a);
-                if (0 < o && 5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(o)) return t = !1, this.OKm.set(e, t), t
+                if (0 < o && 5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel
+                    .GetSubPackageDownLoadItemStateById(o)) return t = !1, this.OKm.set(e, t), t
             }
             t = !0, this.OKm.set(e, t)
         }

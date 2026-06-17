@@ -16,10 +16,18 @@ class LevelEventLockMaskModule {
         this.SetLockMask(!1)
     }
     static oiv() {
-        this.iiv ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.riv) : EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.riv)
+        this.iiv ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.riv) :
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.riv)
     }
-}(exports.LevelEventLockMaskModule = LevelEventLockMaskModule).iiv = !1, LevelEventLockMaskModule.riv = () => {
+}(exports.LevelEventLockMaskModule = LevelEventLockMaskModule)
+.iiv = !1, LevelEventLockMaskModule.riv = () => {
     var e;
-    LevelEventLockMaskModule.iiv && !((e = ModelManager_1.ModelManager.InputDistributeModel).IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.MouseInputTag) || e.IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag) || e.IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag)) && UiManager_1.UiManager.IsViewShow("BattleView") ? UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !0) : UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !1)
+    LevelEventLockMaskModule.iiv && !((e = ModelManager_1.ModelManager.InputDistributeModel)
+            .IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot
+                .MouseInputTag) || e.IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1.inputDistributeTagDefine
+                .UiInputRoot.ShortcutKeyTag) || e.IsTagMatchAnyCurrentInputTag(InputDistributeDefine_1
+                .inputDistributeTagDefine.UiInputRoot.NavigationTag)) && UiManager_1.UiManager.IsViewShow(
+            "BattleView") ? UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !0) : UiLayer_1
+        .UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !1)
 };
 //# sourceMappingURL=LevelEventLockMaskModule.js.map

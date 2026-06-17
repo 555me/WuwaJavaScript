@@ -8,7 +8,9 @@ const GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils"),
 class LevelConditionCheckClientEvent extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, t, n) {
         let l = n;
-        if (10 === (l = 11 === n?.Type ? n.GetContextByType(10) : l)?.Type && (l.EventName === EventDefine_1.EEventName.CheckClientEvent && l.GetEventHandleParams()?.[0] === GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e.EventName))) return !0;
+        if (10 === (l = 11 === n?.Type ? n.GetContextByType(10) : l)
+            ?.Type && (l.EventName === EventDefine_1.EEventName.CheckClientEvent && l.GetEventHandleParams()
+                ?.[0] === GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e.EventName))) return !0;
         return !1
     }
 }

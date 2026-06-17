@@ -26,7 +26,8 @@ class RogueHotEntryOverview {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRogueHotEntryOverview(t, s) {
-        return (s || new RogueHotEntryOverview).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RogueHotEntryOverview)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -49,7 +50,9 @@ class RogueHotEntryOverview {
     }
     paramshowpercentArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int8Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int8Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDescAt(t) {
         return this.desc(t)
@@ -57,7 +60,8 @@ class RogueHotEntryOverview {
     desc(t, s) {
         var e = this.J7.__offset(this.z7, 10),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     descLength() {
         var t = this.J7.__offset(this.z7, 10);

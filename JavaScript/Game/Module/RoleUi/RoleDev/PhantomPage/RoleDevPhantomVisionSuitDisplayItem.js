@@ -11,7 +11,8 @@ class RoleDevPhantomVisionSuitDisplayItem extends LoopScrollSmallItemGrid_1.Loop
         super(...arguments), this.fGt = void 0
     }
     OnRefresh(e, o, r) {
-        (this.fGt = e).RewardData ? this.sqe(e.RewardData) : e.MonsterData && this.$hd(e.MonsterData), this.SetSelected(o)
+        (this.fGt = e)
+        .RewardData ? this.sqe(e.RewardData) : e.MonsterData && this.$hd(e.MonsterData), this.SetSelected(o)
     }
     OnSelected(e) {
         this.SetSelected(!0)
@@ -29,22 +30,28 @@ class RoleDevPhantomVisionSuitDisplayItem extends LoopScrollSmallItemGrid_1.Loop
     }
     OnExtendToggleClicked() {
         var e = this.fGt?.RewardData;
-        e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemId) : (e = this.fGt?.MonsterData) && ControllerHolder_1.ControllerHolder.AdventureGuideController.TryJumpToTargetViewByMonsterId(e.MonsterId)
+        e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemId) : (e = this.fGt
+                ?.MonsterData) && ControllerHolder_1.ControllerHolder.AdventureGuideController
+            .TryJumpToTargetViewByMonsterId(e.MonsterId)
     }
     $hd(o) {
         var r = void 0 !== ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(1, o.MonsterId),
             e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(o.RoleId),
-            t = e?.GetPhantomData()?.GetDataMap();
+            t = e?.GetPhantomData()
+            ?.GetDataMap();
         let a = 0;
         if (t)
             for (var [, i] of t)
-                if (i?.GetConfig().MonsterId === o.MonsterId) {
+                if (i?.GetConfig()
+                    .MonsterId === o.MonsterId) {
                     a = e?.GetRoleId();
                     break
-                } t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(o.MonsterId);
+                } t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(o
+            .MonsterId);
         if (t) {
             let e = void 0;
-            0 < o.QualityId && (l = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomItemIdArrayByMonsterId(o.MonsterId), e = l[o.QualityId - 1]);
+            0 < o.QualityId && (l = ModelManager_1.ModelManager.PhantomBattleModel
+                .GetPhantomItemIdArrayByMonsterId(o.MonsterId), e = l[o.QualityId - 1]);
             var l = {
                 Data: o,
                 Type: 3,

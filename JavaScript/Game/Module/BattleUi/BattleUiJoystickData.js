@@ -25,7 +25,8 @@ class BattleUiJoystickData {
             e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.VehicleEntity?.Id ?? 0);
             if (e?.Valid) {
                 var t = e.Entity.GetComponent(221);
-                for (const a of CommonParamById_1.configCommonParamById.GetStringArrayConfig("VehicleRoundJoystickTriggerTags")) {
+                for (const a of CommonParamById_1.configCommonParamById.GetStringArrayConfig(
+                        "VehicleRoundJoystickTriggerTags")) {
                     var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a),
                         i = (t.HasTag(i) && this.mQ0.add(i), t.ListenForTagAddOrRemove(i, this.qzC));
                     this.kzC.push(i)
@@ -49,7 +50,8 @@ class BattleUiJoystickData {
         this.RefreshMotorMobileSkillButtonLayout(e), this.RefreshMotorcycleRoundJoystick(e)
     }
     gQ0(e) {
-        return void 0 !== e ? e : 0 === GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout)
+        return void 0 !== e ? e : 0 === GameSettingsManager_1.GameSettingsManager.GetCurrentValue(
+            GameSettingsDefine_1.EFunction.MotorMobileButtonLayout)
     }
     GzC() {
         for (const e of this.kzC) e.EndTask();

@@ -12,7 +12,10 @@ class FbSetHeadIconVisible {
     }
     get HeadStyleConfig() {
         var e, t;
-        return !this.Rmh && (this.Rmh = !0, e = this.FbDataInternal.headStyleConfigType(), t = UnionHeadStyleHelper_1.UnionHeadStyleHelper.GetUnionHeadStyleObject(e)) && (this.wmh = UnionHeadStyleHelper_1.UnionHeadStyleHelper.ReadUnionHeadStyle(e, this.FbDataInternal.headStyleConfig(t))), this.wmh
+        return !this.Rmh && (this.Rmh = !0, e = this.FbDataInternal.headStyleConfigType(), t =
+            UnionHeadStyleHelper_1.UnionHeadStyleHelper.GetUnionHeadStyleObject(e)) && (this.wmh =
+            UnionHeadStyleHelper_1.UnionHeadStyleHelper.ReadUnionHeadStyle(e, this.FbDataInternal
+                .headStyleConfig(t))), this.wmh
     }
     get Visible() {
         return this.Amh || (this.Amh = !0, this.xmh = this.FbDataInternal.visible()), this.xmh

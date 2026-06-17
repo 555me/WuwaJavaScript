@@ -29,7 +29,11 @@ class ArtemisActivityCertificationView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.RootActor?.OnSequencePlayEvent.Bind(this.AIf), this.GetText(6)?.ShowTextNew("Activity_ArtemisChatFixTips_1"), this.GetText(5)?.ShowTextNew("Activity_ArtemisChatFixTips_2"), this.GetText(7)?.ShowTextNew("Activity_ArtemisChatFixTips_3"), this.GetArtText(2)?.SetText("100")
+        this.RootActor?.OnSequencePlayEvent.Bind(this.AIf), this.GetText(6)
+            ?.ShowTextNew("Activity_ArtemisChatFixTips_1"), this.GetText(5)
+            ?.ShowTextNew("Activity_ArtemisChatFixTips_2"), this.GetText(7)
+            ?.ShowTextNew("Activity_ArtemisChatFixTips_3"), this.GetArtText(2)
+            ?.SetText("100")
     }
     OnAddEventListener() {
         this.UiViewSequence?.AddSequenceFinishEvent("Fix_Done_02", this.JWf)
@@ -39,7 +43,8 @@ class ArtemisActivityCertificationView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var i = this.OpenParam;
-        this.rag = !1, this.zWf = i?.IsPlayFixedDone, this.HDe = i?.CallBack, this.zWf ? this.UiViewSequence?.PlaySequence("Fix_Done_02", !0) : this.UiViewSequence?.PlaySequence("Wanring", !0)
+        this.rag = !1, this.zWf = i?.IsPlayFixedDone, this.HDe = i?.CallBack, this.zWf ? this.UiViewSequence
+            ?.PlaySequence("Fix_Done_02", !0) : this.UiViewSequence?.PlaySequence("Wanring", !0)
     }
 }
 exports.ArtemisActivityCertificationView = ArtemisActivityCertificationView;

@@ -20,7 +20,11 @@ class MotorcycleMusicDetailView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
             e = ConfigManager_1.ConfigManager.PhonographConfig.GetMusicById(e);
-        e && (this.GetText(4).ShowTextNew(e.UnlockConditionText), this.GetText(3).ShowTextNew(e.Title), 0 < e.Album.length) && (e = ConfigManager_1.ConfigManager.PhonographConfig.GetMusicAlbumById(e.Album[0])) && (this.GetText(2).ShowTextNew(e.Title), this.SetTextureByPath(e.Cover, this.GetTexture(1)))
+        e && (this.GetText(4)
+            .ShowTextNew(e.UnlockConditionText), this.GetText(3)
+            .ShowTextNew(e.Title), 0 < e.Album.length) && (e = ConfigManager_1.ConfigManager
+            .PhonographConfig.GetMusicAlbumById(e.Album[0])) && (this.GetText(2)
+            .ShowTextNew(e.Title), this.SetTextureByPath(e.Cover, this.GetTexture(1)))
     }
 }
 exports.MotorcycleMusicDetailView = MotorcycleMusicDetailView;

@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbPointGroupByLayer {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._9h = !1, this.c9h = void 0, this.F9h = !1, this.N9h = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._9h = !1, this.c9h = void 0, this.F9h = !1,
+            this.N9h = void 0
     }
     static Create(t) {
         if (t) return new FbPointGroupByLayer(t)
@@ -16,7 +17,8 @@ class FbPointGroupByLayer {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Space() {
-        return this._9h || (this._9h = !0, this.c9h = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.space())), this.c9h
+        return this._9h || (this._9h = !0, this.c9h = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .space())), this.c9h
     }
     get Layers() {
         if (!this.F9h) {

@@ -18,16 +18,22 @@ class RacingBetsDangoMoveCommand extends RacingBetsCommandBase_1.RacingBetsComma
         this.dkc = e
     }
     async OnExecute() {
-        var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()?.Id;
+        var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()
+            ?.Id;
         if (e) {
             var o = ConfigManager_1.ConfigManager.RacingBetsConfig?.GetPointTotal(e),
                 o = ((this.dkc.SJ_ - 1) % o + o) % o + 1;
             const r = ConfigManager_1.ConfigManager.RacingBetsConfig.GetPointIdBySortId(e, o),
-                a = ModelManager_1.ModelManager.ChessModel.GetChessItem(this.dkc.Kz_)?.GetCurrentPoint()?.GetId();
-            e = ChessController_1.ChessController.MoveItemToPointAsync(this.dkc.Kz_, r, this.dkc.Nfu === Protocol_1.Aki.Protocol.vDC.Proto_DangoForward);
-            TimerSystem_1.GameplayTimerSystem.Wait(DANGO_MOVE_EFFECT_REFRESH_DELAY_MS).then(() => {
-                void 0 !== a && ModelManager_1.ModelManager.RacingBetsModel?.RefreshPointDynamicEffect(a), ModelManager_1.ModelManager.RacingBetsModel?.SetActivePointEffect(r, 1, !1)
-            }), await e
+                a = ModelManager_1.ModelManager.ChessModel.GetChessItem(this.dkc.Kz_)
+                ?.GetCurrentPoint()
+                ?.GetId();
+            e = ChessController_1.ChessController.MoveItemToPointAsync(this.dkc.Kz_, r, this.dkc.Nfu ===
+                Protocol_1.Aki.Protocol.vDC.Proto_DangoForward);
+            TimerSystem_1.GameplayTimerSystem.Wait(DANGO_MOVE_EFFECT_REFRESH_DELAY_MS)
+                .then(() => {
+                    void 0 !== a && ModelManager_1.ModelManager.RacingBetsModel?.RefreshPointDynamicEffect(
+                        a), ModelManager_1.ModelManager.RacingBetsModel?.SetActivePointEffect(r, 1, !1)
+                }), await e
         } else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "无法获取当前赛季ID")
     }
     LogInfo() {

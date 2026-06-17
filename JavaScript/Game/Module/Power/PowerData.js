@@ -13,7 +13,9 @@ const EventDefine_1 = require("../../Common/Event/EventDefine"),
     TRYREQUESTGAP = 1;
 class PowerData {
     constructor() {
-        this.ItemId = 0, this.CurrentPower = 0, this.FinishUpdateTime = 0, this.NeedUpdateFlag = !1, this.CurrentRecoverMode = 0, this.NextRecoverTime = 0, this.ResetTime = 0, this.CurrentRequestNewPowerTime = 0, this.LastTickCountDown = -1
+        this.ItemId = 0, this.CurrentPower = 0, this.FinishUpdateTime = 0, this.NeedUpdateFlag = !1, this
+            .CurrentRecoverMode = 0, this.NextRecoverTime = 0, this.ResetTime = 0, this.CurrentRequestNewPowerTime =
+            0, this.LastTickCountDown = -1
     }
     Phrase(e, t, r) {
         this.ItemId = e, this.Moo(t);
@@ -25,10 +27,12 @@ class PowerData {
     }
     GetIfCanRequestNewPower() {
         var e = TimeUtil_1.TimeUtil.GetServerTime();
-        return 0 < this.NextRecoverTime && e >= this.NextRecoverTime && ControllerHolder_1.ControllerHolder.PowerController.GetIfCanRequestNewPower() && e - this.CurrentRequestNewPowerTime > TRYREQUESTGAP
+        return 0 < this.NextRecoverTime && e >= this.NextRecoverTime && ControllerHolder_1.ControllerHolder
+            .PowerController.GetIfCanRequestNewPower() && e - this.CurrentRequestNewPowerTime > TRYREQUESTGAP
     }
     RequestNewPowerDataAndCacheRequestTime() {
-        PowerController_1.PowerController.SendUpdatePowerRequest([this.ItemId]), this.CurrentRequestNewPowerTime = TimeUtil_1.TimeUtil.GetServerTime()
+        PowerController_1.PowerController.SendUpdatePowerRequest([this.ItemId]), this.CurrentRequestNewPowerTime =
+            TimeUtil_1.TimeUtil.GetServerTime()
     }
     OnCheckPowerUpdate() {
         this.RequestNewPowerDataAndCacheRequestTime()
@@ -37,7 +41,9 @@ class PowerData {
         return this.NeedUpdateFlag ? 0 : 2
     }
     Moo(e) {
-        this.CurrentPower = e, this.CheckPowerIfMax() ? this.NeedUpdateFlag = !1 : this.NeedUpdateFlag = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPowerChanged), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPowerChangedWithId, this.ItemId)
+        this.CurrentPower = e, this.CheckPowerIfMax() ? this.NeedUpdateFlag = !1 : this.NeedUpdateFlag = !0,
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPowerChanged), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.OnPowerChangedWithId, this.ItemId)
     }
     GetCurrentPower() {
         return this.CurrentPower
@@ -69,7 +75,9 @@ class PowerData {
             e = e % TimeUtil_1.TimeUtil.Minute,
             t = Math.trunc(t),
             e = Math.trunc(e);
-        return t.toString().padStart(2, "0") + ":" + e.toString().padStart(2, "0")
+        return t.toString()
+            .padStart(2, "0") + ":" + e.toString()
+            .padStart(2, "0")
     }
     GetFullRecoverText() {
         var e = this.FinishUpdateTime - TimeUtil_1.TimeUtil.GetServerTime(),
@@ -79,17 +87,22 @@ class PowerData {
             t = Math.trunc(t),
             r = Math.trunc(r),
             e = Math.trunc(e);
-        return `${t.toString().padStart(2,"0")}:${r.toString().padStart(2,"0")}:` + e.toString().padStart(2, "0")
+        return `${t.toString().padStart(2,"0")}:${r.toString().padStart(2,"0")}:` + e.toString()
+            .padStart(2, "0")
     }
 }
 class OverPowerData extends(exports.PowerData = PowerData) {
     GetIfCanRequestNewPower() {
         var e = TimeUtil_1.TimeUtil.GetServerTime(),
             t = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(ItemDefines_1.EItemId.Power);
-        return 0 < this.NextRecoverTime && e >= this.NextRecoverTime && ControllerHolder_1.ControllerHolder.PowerController.GetIfCanRequestNewPower() && e - this.CurrentRequestNewPowerTime > TRYREQUESTGAP && ModelManager_1.ModelManager.FunctionModel.IsOpen(10066) && t.CheckPowerIfMax()
+        return 0 < this.NextRecoverTime && e >= this.NextRecoverTime && ControllerHolder_1.ControllerHolder
+            .PowerController.GetIfCanRequestNewPower() && e - this.CurrentRequestNewPowerTime > TRYREQUESTGAP &&
+            ModelManager_1.ModelManager.FunctionModel.IsOpen(10066) && t.CheckPowerIfMax()
     }
     GetPowerRecoveryMode() {
-        return this.CheckPowerIfMax() ? 2 : ModelManager_1.ModelManager.PowerModel.GetPowerDataById(ItemDefines_1.EItemId.Power).CheckPowerIfMax() ? 0 : 1
+        return this.CheckPowerIfMax() ? 2 : ModelManager_1.ModelManager.PowerModel.GetPowerDataById(ItemDefines_1
+                .EItemId.Power)
+            .CheckPowerIfMax() ? 0 : 1
     }
     GetPowerCurrencyShowTextId() {
         return "PowerNumTips"

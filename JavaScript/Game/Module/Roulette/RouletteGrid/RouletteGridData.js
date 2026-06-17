@@ -7,11 +7,14 @@ const RouletteGridEquipItem_1 = require("./RouletteGridEquipItem"),
     RouletteGridFunction_1 = require("./RouletteGridFunction");
 class RouletteData {
     constructor() {
-        this.Id = 0, this.ShowIndex = !1, this.GridIndex = 0, this.GridType = 0, this.ShowNum = !1, this.DataNum = 0, this.DataIndex = 0, this.Name = void 0, this.State = 1, this.ShowRedDot = !0, this.UseType = 0
+        this.Id = 0, this.ShowIndex = !1, this.GridIndex = 0, this.GridType = 0, this.ShowNum = !1, this.DataNum =
+            0, this.DataIndex = 0, this.Name = void 0, this.State = 1, this.ShowRedDot = !0, this.UseType = 0
     }
     DeepCopy() {
         var t = new RouletteData;
-        return t.DataIndex = this.DataIndex, t.GridIndex = this.GridIndex, t.GridType = this.GridType, t.Id = this.Id, t.Name = this.Name, t.State = this.State, t.ShowIndex = this.ShowIndex, t.ShowRedDot = this.ShowRedDot, t.UseType = this.UseType, t
+        return t.DataIndex = this.DataIndex, t.GridIndex = this.GridIndex, t.GridType = this.GridType, t.Id = this
+            .Id, t.Name = this.Name, t.State = this.State, t.ShowIndex = this.ShowIndex, t.ShowRedDot = this
+            .ShowRedDot, t.UseType = this.UseType, t
     }
 }
 exports.RouletteData = RouletteData, exports.rouletteGridGenerator = {

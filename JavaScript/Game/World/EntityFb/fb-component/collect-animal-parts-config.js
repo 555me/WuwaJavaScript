@@ -11,10 +11,12 @@ class CollectAnimalPartsConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCollectAnimalPartsConfig(t, i) {
-        return (i || new CollectAnimalPartsConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CollectAnimalPartsConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCollectAnimalPartsConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CollectAnimalPartsConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CollectAnimalPartsConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     slot() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CollectAnimalPartsConfig {
         return t.endObject()
     }
     static createCollectAnimalPartsConfig(t, i, s, l) {
-        return CollectAnimalPartsConfig.startCollectAnimalPartsConfig(t), CollectAnimalPartsConfig.addSlot(t, i), CollectAnimalPartsConfig.addSkeleton(t, s), CollectAnimalPartsConfig.addCollectEntity(t, l), CollectAnimalPartsConfig.endCollectAnimalPartsConfig(t)
+        return CollectAnimalPartsConfig.startCollectAnimalPartsConfig(t), CollectAnimalPartsConfig.addSlot(t, i),
+            CollectAnimalPartsConfig.addSkeleton(t, s), CollectAnimalPartsConfig.addCollectEntity(t, l),
+            CollectAnimalPartsConfig.endCollectAnimalPartsConfig(t)
     }
 }
 exports.CollectAnimalPartsConfig = CollectAnimalPartsConfig;

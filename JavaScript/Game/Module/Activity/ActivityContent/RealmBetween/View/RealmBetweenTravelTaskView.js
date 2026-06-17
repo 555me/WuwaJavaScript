@@ -22,24 +22,29 @@ const UE = require("ue"),
     ActivityRealmBetweenController_1 = require("../ActivityRealmBetweenController");
 class RealmBetweenTravelTaskView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.b4c = void 0, this.Otl = void 0, this.MVl = void 0, this.l90 = !1, this._90 = -1, this.u90 = [], this.c90 = void 0, this.d90 = [], this.$pt = void 0, this.OnRealmBetweenTaskNavigationNext = () => {
-            var t = this.m90(),
-                t = this.g90(t, this._90),
-                t = this.c90.GetProxyByGridIndex(t + 1)?.GetFirstUiItem();
-            t && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(t)
-        }, this.OnRealmBetweenTaskRefresh = () => {
-            this.f90()
-        }, this.TVl = () => {
-            var t;
-            this.l90 || 0 === this.u90.length || 0 === this.d90.length || (t = this.c90.ScrollView.ContentUIItem.GetAnchorOffsetY(), (t = this.C90(t)) !== this._90 && (this.p90(this._90, !1, !1), this.p90(t, !0, !1), this.v90(t)))
-        }, this.pVl = (t, i) => {
-            i !== this._90 && this.p90(this._90, !1, !1);
-            var e = this.m90(),
-                e = this.g90(e, i);
-            this._90 = i, this.c90.ScrollView.StopMovement(), this.c90.ScrollView.ScrollToGridIndex(e, !0)
-        }, this.IVl = (t, i) => this._90 === i, this.pcr = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.b4c.LocalConfig.HelpId)
-        }
+        super(...arguments), this.b4c = void 0, this.Otl = void 0, this.MVl = void 0, this.l90 = !1, this
+            ._90 = -1, this.u90 = [], this.c90 = void 0, this.d90 = [], this.$pt = void 0, this
+            .OnRealmBetweenTaskNavigationNext = () => {
+                var t = this.m90(),
+                    t = this.g90(t, this._90),
+                    t = this.c90.GetProxyByGridIndex(t + 1)
+                    ?.GetFirstUiItem();
+                t && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(t)
+            }, this.OnRealmBetweenTaskRefresh = () => {
+                this.f90()
+            }, this.TVl = () => {
+                var t;
+                this.l90 || 0 === this.u90.length || 0 === this.d90.length || (t = this.c90.ScrollView
+                    .ContentUIItem.GetAnchorOffsetY(), (t = this.C90(t)) !== this._90 && (this.p90(this._90,
+                        !1, !1), this.p90(t, !0, !1), this.v90(t)))
+            }, this.pVl = (t, i) => {
+                i !== this._90 && this.p90(this._90, !1, !1);
+                var e = this.m90(),
+                    e = this.g90(e, i);
+                this._90 = i, this.c90.ScrollView.StopMovement(), this.c90.ScrollView.ScrollToGridIndex(e, !0)
+            }, this.IVl = (t, i) => this._90 === i, this.pcr = () => {
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.b4c.LocalConfig.HelpId)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -53,19 +58,30 @@ class RealmBetweenTravelTaskView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.b4c = this.OpenParam;
         var t = [];
-        this.Otl = new PopupCaptionItem_1.PopupCaptionItem, this.Otl.SetHelpCallBack(this.pcr), t.push(this.Otl.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Otl.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), this.MVl = new RewardPanel(this.b4c), t.push(this.MVl.CreateByActorAsync(this.GetItem(1).GetOwner())), this.AddChild(this.MVl), this.c90 = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(4)), this.c90.ScrollView.OnScrollValueChange.Bind(this.TVl), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await Promise.all(t), this.bl()
+        this.Otl = new PopupCaptionItem_1.PopupCaptionItem, this.Otl.SetHelpCallBack(this.pcr), t.push(this.Otl
+                .CreateThenShowByActorAsync(this.GetItem(0)
+                    .GetOwner())), this.Otl.SetCloseCallBack(() => {
+                this.CloseMe()
+            }), this.MVl = new RewardPanel(this.b4c), t.push(this.MVl.CreateByActorAsync(this.GetItem(1)
+                .GetOwner())), this.AddChild(this.MVl), this.c90 = new MultiTemplateScrollView_1
+            .MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(4)), this.c90.ScrollView
+            .OnScrollValueChange.Bind(this.TVl), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this
+                .RootItem), await Promise.all(t), this.bl()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RealmBetweenTaskRefresh, this.OnRealmBetweenTaskRefresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RealmBetweenTaskNavigationNext, this.OnRealmBetweenTaskNavigationNext)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RealmBetweenTaskRefresh, this
+            .OnRealmBetweenTaskRefresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .RealmBetweenTaskNavigationNext, this.OnRealmBetweenTaskNavigationNext)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RealmBetweenTaskRefresh, this.OnRealmBetweenTaskRefresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RealmBetweenTaskNavigationNext, this.OnRealmBetweenTaskNavigationNext)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RealmBetweenTaskRefresh, this
+            .OnRealmBetweenTaskRefresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .RealmBetweenTaskNavigationNext, this.OnRealmBetweenTaskNavigationNext)
     }
     async y90(i) {
         var e = this.GetItem(3),
-            s = this.GetScrollView(2).ContentUIItem,
+            s = this.GetScrollView(2)
+            .ContentUIItem,
             r = (0 === this.u90.length && e.SetUIActive(!1), []);
         for (let t = this.u90.length; t < i.length; t++) {
             var h = LguiUtil_1.LguiUtil.CopyItem(e, s),
@@ -75,7 +91,8 @@ class RealmBetweenTravelTaskView extends UiViewBase_1.UiViewBase {
         await Promise.all(r);
         for (let t = 0; t < this.u90.length; t++) {
             var n = t < i.length;
-            this.u90[t].GetRootItem().SetUIActive(n)
+            this.u90[t].GetRootItem()
+                .SetUIActive(n)
         }
     }
     async f90() {
@@ -95,13 +112,16 @@ class RealmBetweenTravelTaskView extends UiViewBase_1.UiViewBase {
         await this.y90(i);
         for (let t = 0; t < i.length; t++) this.u90[t].Update(i[t], t);
         var r = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(s);
-        this.c90.RefreshByData(r), this.E90(s), this.I90(s), this.p90(e, !0, !0), this.v90(e), void 0 !== t && (r = this.g90(i, e), (this.c90?.GetProxyByGridIndex(r))?.PlayUnlockAnim()), this.l90 = !1
+        this.c90.RefreshByData(r), this.E90(s), this.I90(s), this.p90(e, !0, !0), this.v90(e), void 0 !== t && (
+            r = this.g90(i, e), (this.c90?.GetProxyByGridIndex(r))
+            ?.PlayUnlockAnim()), this.l90 = !1
     }
     S90(t) {
         var i = [];
         for (const e of t)
             if (i.push(new AreaTitleGridData(e, this.b4c)), e.IsUnlock)
-                for (const s of this.b4c.GetAreaTaskDataList(e.AreaId)) i.push(new AreaTaskGridData(s, e, this.b4c));
+                for (const s of this.b4c.GetAreaTaskDataList(e.AreaId)) i.push(new AreaTaskGridData(s, e, this
+                    .b4c));
         return i
     }
     g90(t, i) {
@@ -115,7 +135,8 @@ class RealmBetweenTravelTaskView extends UiViewBase_1.UiViewBase {
         this.d90.length = 0;
         var e = this.c90.ScrollView;
         let s = 0;
-        for (let t = 0; t < i.length; t++) 0 === i[t].GetTemplateIndex() && this.d90.push(s), s += e.GetLineHeightWhenVertical(t)
+        for (let t = 0; t < i.length; t++) 0 === i[t].GetTemplateIndex() && this.d90.push(s), s += e
+            .GetLineHeightWhenVertical(t)
     }
     I90(i) {
         var t, e = this.c90.ScrollView,
@@ -125,10 +146,12 @@ class RealmBetweenTravelTaskView extends UiViewBase_1.UiViewBase {
             var h = e.GetLineHeightWhenVertical(t);
             r = 0 < t && 0 === i[t].GetTemplateIndex() ? h : r + h
         }
-        r < s && ((t = e.GetContentPadding()).Bottom = s - r, e.SetContentPadding(t))
+        r < s && ((t = e.GetContentPadding())
+            .Bottom = s - r, e.SetContentPadding(t))
     }
     m90() {
-        var t = this.b4c.GetAllAreaData().filter(t => 0 < t.TravelTaskIdSet.size);
+        var t = this.b4c.GetAllAreaData()
+            .filter(t => 0 < t.TravelTaskIdSet.size);
         return t.sort((t, i) => t.AreaId - i.AreaId), t
     }
     p90(t, i, e) {
@@ -151,7 +174,9 @@ class RealmBetweenTravelTaskView extends UiViewBase_1.UiViewBase {
     v90(t) {
         var i, e, s, r, h = this.GetScrollView(2),
             t = this.u90[t]?.GetRootItem();
-        t && (i = h.RootUIComp.Height, e = h.ContentUIItem.GetHeight(), (e = Math.max(0, e - i)) <= 0 || (t = (s = -t.GetAnchorOffsetY()) + t.GetHeight(), (r = h.ContentUIItem.GetAnchorOffsetY()) <= s && t <= r + i) || h.SetScrollProgress(Math.max(0, Math.min(1, (s < r ? s : t - i) / e))))
+        t && (i = h.RootUIComp.Height, e = h.ContentUIItem.GetHeight(), (e = Math.max(0, e - i)) <= 0 || (t = (
+                s = -t.GetAnchorOffsetY()) + t.GetHeight(), (r = h.ContentUIItem.GetAnchorOffsetY()) <=
+            s && t <= r + i) || h.SetScrollProgress(Math.max(0, Math.min(1, (s < r ? s : t - i) / e))))
     }
     async PlayStartSequence() {
         this.bl(), await this.$pt.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise, !0)
@@ -175,13 +200,15 @@ class RewardPanel extends UiPanelBase_1.UiPanelBase {
             [5, UE.UIText]
         ], this.BtnBindInfo = [
             [1, () => {
-                ActivityRealmBetweenController_1.ActivityRealmBetweenController.RequestTakeTaskFinalReward()
+                ActivityRealmBetweenController_1.ActivityRealmBetweenController
+                    .RequestTakeTaskFinalReward()
             }]
         ]
     }
     async OnBeforeStartAsync() {
         var t = new ActivitySmallItemGrid_1.ActivitySmallItemGrid;
-        await t.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.gOe = t
+        await t.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner()), this.gOe = t
     }
     OnBeforeShow() {
         this.Refresh()
@@ -192,18 +219,26 @@ class RewardPanel extends UiPanelBase_1.UiPanelBase {
             t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t.FinalRewardId)[0],
             e = i.Current === i.Target,
             s = i.IsReceived,
-            i = (this.GetSprite(3).SetFillAmount(i.Current / i.Target), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "MapTravelAllTaskProgress_Text", i.Current, i.Target), this.GetButton(1).RootUIComp.SetUIActive(e && !s), this.GetItem(4).SetUIActive(!e), this.GetItem(2).SetUIActive(s), {
-                Item: t,
-                HasClaimed: s
-            });
+            i = (this.GetSprite(3)
+                .SetFillAmount(i.Current / i.Target), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5),
+                    "MapTravelAllTaskProgress_Text", i.Current, i.Target), this.GetButton(1)
+                .RootUIComp.SetUIActive(e && !s), this.GetItem(4)
+                .SetUIActive(!e), this.GetItem(2)
+                .SetUIActive(s), {
+                    Item: t,
+                    HasClaimed: s
+                });
         this.gOe.Refresh(i)
     }
 }
 class RealmBetweenTabItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.ActivityBaseData = t, this.Data = void 0, this.Index = 0, this.T90 = void 0, this.IVl = void 0, this.AVl = () => {
-            this.Data && (this.ActivityBaseData.SaveFirstCheckRedDotState(5, this.Data.AreaId), this.c4e(this.Data, this.Index), this.T90?.(this.Data, this.Index)), this.GetItem(5).SetUIActive(!1)
-        }
+        super(), this.ActivityBaseData = t, this.Data = void 0, this.Index = 0, this.T90 = void 0, this.IVl =
+            void 0, this.AVl = () => {
+                this.Data && (this.ActivityBaseData.SaveFirstCheckRedDotState(5, this.Data.AreaId), this.c4e(
+                        this.Data, this.Index), this.T90?.(this.Data, this.Index)), this.GetItem(5)
+                    .SetUIActive(!1)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -234,15 +269,21 @@ class RealmBetweenTabItem extends UiPanelBase_1.UiPanelBase {
     }
     SetSelected(t, i) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleStateForce(t, i)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(t, i)
     }
     c4e(t, i) {
         this.Data = t, this.Index = i;
         var i = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(t.AreaId),
-            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.Title), t.IsUnlock && this.ActivityBaseData.IsAreaTaskFinish(t.AreaId)),
+            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.Title), t.IsUnlock && this
+                .ActivityBaseData.IsAreaTaskFinish(t.AreaId)),
             e = t.IsUnlock && this.ActivityBaseData.GetAreaRewardState(t.AreaId),
             s = this.ActivityBaseData.GetAreaNewUnlockState(t.AreaId);
-        this.GetItem(2).SetUIActive(i), this.GetItem(3).SetUIActive(!t.IsUnlock), this.GetItem(4).SetUIActive(e && !s), this.GetItem(5).SetUIActive(s)
+        this.GetItem(2)
+            .SetUIActive(i), this.GetItem(3)
+            .SetUIActive(!t.IsUnlock), this.GetItem(4)
+            .SetUIActive(e && !s), this.GetItem(5)
+            .SetUIActive(s)
     }
 }
 class AreaTitleGridData {
@@ -283,7 +324,9 @@ class AreaTitleItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
             }
         }
         i = this.GetText(1);
-        i.SetChangeColor(!t.IsUnlock, i.changeColor), this.GetItem(2).SetUIActive(!t.IsUnlock), this.GetItem(3).SetUIActive(e)
+        i.SetChangeColor(!t.IsUnlock, i.changeColor), this.GetItem(2)
+            .SetUIActive(!t.IsUnlock), this.GetItem(3)
+            .SetUIActive(e)
     }
     PlayUnlockAnim() {
         this.R90?.PlayLevelSequenceByName("Unlock", !0)
@@ -308,13 +351,20 @@ class AreaTaskGridData {
 }
 class AreaTaskItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor(t) {
-        super(), this.ActivityBaseData = t, this.L90 = 0, this.sOn = void 0, this.bOe = void 0, this.hQ0 = void 0, this.lQ0 = void 0, this.jWt = () => new ActivitySmallItemGrid_1.ActivitySmallItemGrid, this.dxl = () => {
-            var t = ConfigManager_1.ConfigManager.ActivityRealmBetweenConfig.GetRealmBetweenTaskConfig(this.sOn.Id);
-            t.JumpId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.JumpId)
-        }, this.g6e = () => {
-            var t;
-            this.L90 <= 0 || 0 < (t = this.ActivityBaseData.GetAreaTaskDataList(this.L90).filter(t => 0 === t.Status).map(t => t.Id)).length && ActivityRealmBetweenController_1.ActivityRealmBetweenController.RequestMultiRealmBetweenTaskReward(t)
-        }
+        super(), this.ActivityBaseData = t, this.L90 = 0, this.sOn = void 0, this.bOe = void 0, this.hQ0 =
+            void 0, this.lQ0 = void 0, this.jWt = () => new ActivitySmallItemGrid_1.ActivitySmallItemGrid, this
+            .dxl = () => {
+                var t = ConfigManager_1.ConfigManager.ActivityRealmBetweenConfig.GetRealmBetweenTaskConfig(this
+                    .sOn.Id);
+                t.JumpId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.JumpId)
+            }, this.g6e = () => {
+                var t;
+                this.L90 <= 0 || 0 < (t = this.ActivityBaseData.GetAreaTaskDataList(this.L90)
+                        .filter(t => 0 === t.Status)
+                        .map(t => t.Id))
+                    .length && ActivityRealmBetweenController_1.ActivityRealmBetweenController
+                    .RequestMultiRealmBetweenTaskReward(t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -329,7 +379,8 @@ class AreaTaskItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         ]
     }
     OnStart() {
-        this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.jWt), this._Q0(), this.uQ0()
+        this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this
+            .jWt), this._Q0(), this.uQ0()
     }
     Refresh(t) {
         this.L90 = t.AreaData.AreaId, this.sOn = t.TaskData;
@@ -337,18 +388,26 @@ class AreaTaskItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
             i = 2 === this.sOn.Status,
             e = 0 < t.JumpId && 1 === this.sOn.Status,
             s = 0 === this.sOn.Status;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), this.GetText(1).SetText(Math.min(this.sOn.Current, this.sOn.Target) + "/" + this.sOn.Target), this.SVl(t.TaskReward), this.SetButtonUiActive(6, e), this.SetButtonUiActive(5, s), this.GetItem(4).SetUIActive(0 === t.JumpId && !i && !s), this.GetItem(7).SetUIActive(i)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), this.GetText(1)
+            .SetText(Math.min(this.sOn.Current, this.sOn.Target) + "/" + this.sOn.Target), this.SVl(t
+                .TaskReward), this.SetButtonUiActive(6, e), this.SetButtonUiActive(5, s), this.GetItem(4)
+            .SetUIActive(0 === t.JumpId && !i && !s), this.GetItem(7)
+            .SetUIActive(i)
     }
     GetFirstUiItem() {
         return this.RootItem
     }
     _Q0() {
-        var t = this.GetButton(6).GetOwner();
-        this.hQ0 || (this.hQ0 = new AreaTaskBtnProxy, this.hQ0.CreateThenShowByActor(t)), this.hQ0.SetClickFunction(this.dxl), this.hQ0.SetTextById("RealmBetweenEnterName_Text")
+        var t = this.GetButton(6)
+            .GetOwner();
+        this.hQ0 || (this.hQ0 = new AreaTaskBtnProxy, this.hQ0.CreateThenShowByActor(t)), this.hQ0
+            .SetClickFunction(this.dxl), this.hQ0.SetTextById("RealmBetweenEnterName_Text")
     }
     uQ0() {
-        var t = this.GetButton(5).GetOwner();
-        this.lQ0 || (this.lQ0 = new AreaTaskBtnProxy, this.lQ0.CreateThenShowByActor(t)), this.lQ0.SetClickFunction(this.g6e), this.lQ0.SetTextById("RealmBetweenGetReward_Text")
+        var t = this.GetButton(5)
+            .GetOwner();
+        this.lQ0 || (this.lQ0 = new AreaTaskBtnProxy, this.lQ0.CreateThenShowByActor(t)), this.lQ0
+            .SetClickFunction(this.g6e), this.lQ0.SetTextById("RealmBetweenGetReward_Text")
     }
     SVl(t) {
         var i = [];
@@ -380,7 +439,8 @@ class AreaTaskBtnProxy extends UiPanelBase_1.UiPanelBase {
         this.cQ0 = t
     }
     SetText(t) {
-        this.GetText(1)?.SetText(t)
+        this.GetText(1)
+            ?.SetText(t)
     }
     SetTextById(t, ...i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t, ...i)

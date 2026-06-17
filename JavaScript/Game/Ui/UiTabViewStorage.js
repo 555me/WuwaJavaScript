@@ -12,5 +12,6 @@ class UiTabViewStorage {
             ResourceId: t[2]
         })
     }
-}(exports.UiTabViewStorage = UiTabViewStorage).ngr = new Map;
+}(exports.UiTabViewStorage = UiTabViewStorage)
+.ngr = new Map;
 //# sourceMappingURL=UiTabViewStorage.js.map

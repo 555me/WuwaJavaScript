@@ -37,11 +37,14 @@ class FaceExpressionConfig extends ConfigBase_1.ConfigBase {
         if (!this.per) {
             this.per = !0;
             let e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.FaceExpressionConfigPath);
-            if (PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.FaceExpressionConfigPath)), UE.BlueprintPathsLibrary.FileExists(e)) {
+            if (PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1
+                    .globalConfigTemp.FaceExpressionConfigPath)), UE.BlueprintPathsLibrary.FileExists(e)) {
                 var i = (0, puerts_1.$ref)(""),
-                    i = (UE.KuroStaticLibrary.LoadFileToString(i, e), i = (0, puerts_1.$unref)(i), JSON.parse(i));
+                    i = (UE.KuroStaticLibrary.LoadFileToString(i, e), i = (0, puerts_1.$unref)(i), JSON.parse(
+                        i));
                 for (const r of i) r && !this.fer.has(r.Id) && this.fer.set(r.Id, r)
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "[FaceExpressionConfig] 不存在FaceExpressionConfig.json文件。", ["Path", e])
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50,
+                "[FaceExpressionConfig] 不存在FaceExpressionConfig.json文件。", ["Path", e])
         }
     }
 }

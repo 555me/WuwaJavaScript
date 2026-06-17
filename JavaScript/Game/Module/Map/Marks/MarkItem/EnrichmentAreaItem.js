@@ -23,7 +23,8 @@ class EnrichmentAreaItem extends ServerMarkItem_1.ServerMarkItem {
         this.gNa = e
     }
     get EnrichmentAreaConf() {
-        return void 0 === this.Lw1 && (this.Lw1 = ConfigManager_1.ConfigManager.MapConfig.GetEnrichmentAreaConfigByEnrichmentId(this.EntityConfigId)), this.Lw1
+        return void 0 === this.Lw1 && (this.Lw1 = ConfigManager_1.ConfigManager.MapConfig
+            .GetEnrichmentAreaConfigByEnrichmentId(this.EntityConfigId)), this.Lw1
     }
     get MarkType() {
         return 22
@@ -43,13 +44,17 @@ class EnrichmentAreaItem extends ServerMarkItem_1.ServerMarkItem {
     OnInitialize() {
         super.OnInitialize();
         var e, r = this.ServerMarkInfo;
-        if (this.SetTrackData(r.TrackTarget), ModelManager_1.ModelManager.MapModel.CacheEnrichmentAreaEntityId !== r.EntityConfigId) {
+        if (this.SetTrackData(r.TrackTarget), ModelManager_1.ModelManager.MapModel
+            .CacheEnrichmentAreaEntityId !== r.EntityConfigId) {
             var t = this.EnrichmentAreaConf.EntityIds;
             if (t) {
                 var i = [];
                 for (const o of t) {
                     var a = MapUtil_1.MapUtil.GetEntityPositionByConfig(o, this.MapId);
-                    a.Equality(Vector_1.Vector.ZeroVectorProxy) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 63, "[地图系统]_富集区标记->采集物实体坐标异常，请检查配置", ["富集区Id", r.EntityConfigId], ["采集物Id", o]) : (a = MapUtil_1.MapUtil.WorldPosition2UiPosition(a), i.push(Vector2D_1.Vector2D.Create(a.X, a.Y)))
+                    a.Equality(Vector_1.Vector.ZeroVectorProxy) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map",
+                        63, "[地图系统]_富集区标记->采集物实体坐标异常，请检查配置", ["富集区Id", r.EntityConfigId], ["采集物Id", o]) : (
+                        a = MapUtil_1.MapUtil.WorldPosition2UiPosition(a), i.push(Vector2D_1.Vector2D
+                            .Create(a.X, a.Y)))
                 }
                 const n = MapUtil_1.MapUtil.FindMinCircle(i);
                 ModelManager_1.ModelManager.MapModel.CacheEnrichmentAreaWorldMapCircle = n
@@ -57,7 +62,10 @@ class EnrichmentAreaItem extends ServerMarkItem_1.ServerMarkItem {
             ModelManager_1.ModelManager.MapModel.CacheEnrichmentAreaEntityId = r.EntityConfigId ?? 0
         }
         const n = ModelManager_1.ModelManager.MapModel.CacheEnrichmentAreaWorldMapCircle;
-        n && (t = MapUtil_1.MapUtil.UiPosition2WorldPosition(Vector_1.Vector.Create(n.X, n.Y, 0)), e = CommonParamById_1.configCommonParamById.GetFloatConfig("RichZoneExtraRadius"), this.MarkItemEntity.GetComponent(11).RangeSize = n.R + e, this.SetTrackData(t));
+        n && (t = MapUtil_1.MapUtil.UiPosition2WorldPosition(Vector_1.Vector.Create(n.X, n.Y, 0)), e =
+            CommonParamById_1.configCommonParamById.GetFloatConfig("RichZoneExtraRadius"), this
+            .MarkItemEntity.GetComponent(11)
+            .RangeSize = n.R + e, this.SetTrackData(t));
         this.SetConfigId(5), this.UpdateVisibleRelativeState()
     }
     SetConfigId(e) {
@@ -74,11 +82,13 @@ class EnrichmentAreaItem extends ServerMarkItem_1.ServerMarkItem {
         })
     }
     GetEnrichmentItemNameId() {
-        return ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.EnrichmentAreaConf.ItemId).Name
+        return ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.EnrichmentAreaConf.ItemId)
+            .Name
     }
     CheckCanShowIcon() {
         var e = this.MapType;
-        return 1 === this.MarkConfig.MapShow && 1 !== e || 2 === this.MarkConfig.MapShow && 1 === e ? this.IsTracking() : super.CheckCanShowView()
+        return 1 === this.MarkConfig.MapShow && 1 !== e || 2 === this.MarkConfig.MapShow && 1 === e ? this
+            .IsTracking() : super.CheckCanShowView()
     }
     SetTitleText(e) {
         var r = this.MarkConfig.MarkTitle,

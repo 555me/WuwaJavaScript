@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbEntityCategoryWeight_1 = require("./FbEntityCategoryWeight");
 class FbSearchTargetCfg {
     constructor(t) {
-        this.FbDataInternal = t, this._2h = !1, this.c2h = void 0, this.u2h = !1, this.d2h = void 0, this.Kn_ = !1, this.$n_ = !1
+        this.FbDataInternal = t, this._2h = !1, this.c2h = void 0, this.u2h = !1, this.d2h = void 0, this.Kn_ = !1,
+            this.$n_ = !1
     }
     static Create(t) {
         if (t) return new FbSearchTargetCfg(t)

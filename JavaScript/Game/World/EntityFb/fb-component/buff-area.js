@@ -12,10 +12,12 @@ class BuffArea {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBuffArea(t, e) {
-        return (e || new BuffArea).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BuffArea)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBuffArea(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BuffArea).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BuffArea)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class BuffArea {
     }
     buffConfigs(t, e) {
         var f = this.bb.__offset(this.bb_pos, 6);
-        return f ? (e || new buff_area_state_config_js_1.BuffAreaStateConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + f) + 4 * t), this.bb) : void 0
+        return f ? (e || new buff_area_state_config_js_1.BuffAreaStateConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + f) + 4 * t), this.bb) : void 0
     }
     buffConfigsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class BuffArea {
         return t.endObject()
     }
     static createBuffArea(t, e, f) {
-        return BuffArea.startBuffArea(t), BuffArea.addType(t, e), BuffArea.addBuffConfigs(t, f), BuffArea.endBuffArea(t)
+        return BuffArea.startBuffArea(t), BuffArea.addType(t, e), BuffArea.addBuffConfigs(t, f), BuffArea
+            .endBuffArea(t)
     }
 }
 exports.BuffArea = BuffArea;

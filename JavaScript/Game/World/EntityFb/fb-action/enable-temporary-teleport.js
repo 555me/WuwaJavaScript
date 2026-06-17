@@ -11,10 +11,12 @@ class EnableTemporaryTeleport {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsEnableTemporaryTeleport(e, t) {
-        return (t || new EnableTemporaryTeleport).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new EnableTemporaryTeleport)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsEnableTemporaryTeleport(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnableTemporaryTeleport).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnableTemporaryTeleport)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     enable() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EnableTemporaryTeleport {
         return e.endObject()
     }
     static createEnableTemporaryTeleport(e, t, r) {
-        return EnableTemporaryTeleport.startEnableTemporaryTeleport(e), EnableTemporaryTeleport.addEnable(e, t), EnableTemporaryTeleport.addRangeEntity(e, r), EnableTemporaryTeleport.endEnableTemporaryTeleport(e)
+        return EnableTemporaryTeleport.startEnableTemporaryTeleport(e), EnableTemporaryTeleport.addEnable(e, t),
+            EnableTemporaryTeleport.addRangeEntity(e, r), EnableTemporaryTeleport.endEnableTemporaryTeleport(e)
     }
 }
 exports.EnableTemporaryTeleport = EnableTemporaryTeleport;

@@ -42,7 +42,8 @@ class PopupTypeLargeItem extends CommonPopViewBehaviourBase_1.CommonPopViewBase 
     OnSetCloseBtnInteractive(t) {}
     OnRefreshCost(t) {
         t.forEach(t => {
-            t.GetRootItem().SetUIParent(this.GetItem(2))
+            t.GetRootItem()
+                .SetUIParent(this.GetItem(2))
         })
     }
 }

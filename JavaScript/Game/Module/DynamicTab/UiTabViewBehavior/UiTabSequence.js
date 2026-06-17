@@ -6,17 +6,19 @@ const LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
     UiTabViewBehavior_1 = require("./UiTabViewBehavior");
 class UiTabSequence extends UiTabViewBehavior_1.UiTabViewBehavior {
     constructor() {
-        super(...arguments), this.LevelSequencePlayer = void 0, this.JTt = void 0, this.W3t = void 0, this.K3t = e => {
-            e = this.JTt?.get(e);
-            if (e)
-                for (const i of e) i?.()
-        }
+        super(...arguments), this.LevelSequencePlayer = void 0, this.JTt = void 0, this.W3t = void 0, this.K3t =
+            e => {
+                e = this.JTt?.get(e);
+                if (e)
+                    for (const i of e) i?.()
+            }
     }
     SetRootItem(e) {
         this.W3t = e
     }
     Init() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.W3t.GetRootItem()), this.LevelSequencePlayer.BindSequenceCloseEvent(this.K3t)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.W3t.GetRootItem()), this
+            .LevelSequencePlayer.BindSequenceCloseEvent(this.K3t)
     }
     Begin() {
         this.LevelSequencePlayer.PlayLevelSequenceByName("Start")

@@ -7,7 +7,9 @@ const Log_1 = require("../../../../Core/Common/Log"),
     SkipTask_1 = require("./SkipTask");
 class SkipToEnrichmentArea extends SkipTask_1.SkipTask {
     OnRun(e, o, r, t) {
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 63, "跳转富集区失败,道具Id为空->", ["itemId:", t]) : MapController_1.MapController.RequestTrackEnrichmentArea(t)
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 63, "跳转富集区失败,道具Id为空->", [
+            "itemId:", t
+        ]) : MapController_1.MapController.RequestTrackEnrichmentArea(t)
     }
 }
 exports.SkipToEnrichmentArea = SkipToEnrichmentArea;

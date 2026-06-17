@@ -12,9 +12,10 @@ class SpringManorGuessJokerHandle {
         return ModelManager_1.ModelManager.SpringManorModel?.ActivityData.GetGuessJokerTotalProgress() ?? 0
     }
     EnterGame() {
-        ModelManager_1.ModelManager.GuessJokerGamePlayModel.OpenSelectRoleView().then(() => {
-            UiManager_1.UiManager.CloseView("Spring26GameplayEntryView")
-        })
+        ModelManager_1.ModelManager.GuessJokerGamePlayModel.OpenSelectRoleView()
+            .then(() => {
+                UiManager_1.UiManager.CloseView("Spring26GameplayEntryView")
+            })
     }
     GetRedDotName() {
         return "GuessJokerUnlockLevel"

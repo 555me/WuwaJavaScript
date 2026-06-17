@@ -8,10 +8,14 @@ class ComposeExchangeSort extends CommonSort_1.CommonSort {
     constructor() {
         super(...arguments), this.KDt = (e, o, r) => {
             var t;
-            return o.IsUnlock !== e.IsUnlock ? (t = o.IsUnlock - e.IsUnlock, r ? t : -t) : e.Quality !== o.Quality ? (o.Quality - e.Quality) * (r ? -1 : 1) : e.ConfigId - o.ConfigId
+            return o.IsUnlock !== e.IsUnlock ? (t = o.IsUnlock - e.IsUnlock, r ? t : -t) : e.Quality !== o
+                .Quality ? (o.Quality - e.Quality) * (r ? -1 : 1) : e.ConfigId - o.ConfigId
         }, this.zDt = (e, o, r) => {
             var t;
-            return o.IsUnlock !== e.IsUnlock ? (t = o.IsUnlock - e.IsUnlock, r ? t : -t) : (r = ModelManager_1.ModelManager.ComposeModel.CheckCanExchange(e.ConfigId) ? 0 : 1) != (t = ModelManager_1.ModelManager.ComposeModel.CheckCanExchange(o.ConfigId) ? 0 : 1) ? r - t : 0
+            return o.IsUnlock !== e.IsUnlock ? (t = o.IsUnlock - e.IsUnlock, r ? t : -t) : (r =
+                    ModelManager_1.ModelManager.ComposeModel.CheckCanExchange(e.ConfigId) ? 0 : 1) != (t =
+                    ModelManager_1.ModelManager.ComposeModel.CheckCanExchange(o.ConfigId) ? 0 : 1) ? r - t :
+                0
         }
     }
     OnInitSortMap() {

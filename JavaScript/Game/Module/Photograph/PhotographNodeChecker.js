@@ -24,13 +24,16 @@ class PhotoTargetCandidate {
     }
     GetPosition() {
         var t;
-        return void 0 !== this.Jh ? (this.Jh.Entity?.GetComponent(1))?.ActorLocationProxy : void 0 !== this.OC ? (t = this.OC.D_K2_GetActorLocation(), Vector_1.Vector.Create(t.X, t.Y, t.Z)) : void 0
+        return void 0 !== this.Jh ? (this.Jh.Entity?.GetComponent(1))
+            ?.ActorLocationProxy : void 0 !== this.OC ? (t = this.OC.D_K2_GetActorLocation(), Vector_1.Vector
+                .Create(t.X, t.Y, t.Z)) : void 0
     }
     GetPbDataId() {
         return this.Jh?.PbDataId
     }
     GetActor() {
-        return void 0 !== this.Jh ? (this.Jh.Entity?.GetComponent(1))?.Owner : this.OC
+        return void 0 !== this.Jh ? (this.Jh.Entity?.GetComponent(1))
+            ?.Owner : this.OC
     }
     static CreateFromEntity(t) {
         return new PhotoTargetCandidate(t, void 0)
@@ -42,7 +45,9 @@ class PhotoTargetCandidate {
 exports.PhotoTargetCandidate = PhotoTargetCandidate;
 class PhotographNodeChecker {
     constructor() {
-        this.WzC = [], this.KzC = [], this.QzC = new StringBuilder_1.StringBuilder, this.XzC = [t => this.YzC(t), t => this.zzC(t), t => this.JzC(t), t => this.ZzC(t), t => this.eJC(t)]
+        this.WzC = [], this.KzC = [], this.QzC = new StringBuilder_1.StringBuilder, this.XzC = [t => this.YzC(t),
+            t => this.zzC(t), t => this.JzC(t), t => this.ZzC(t), t => this.eJC(t)
+        ]
     }
     tJC(...t) {
         return this.QzC.Clear(), this.QzC.Append(...t), this.QzC.ToString()
@@ -69,7 +74,8 @@ class PhotographNodeChecker {
     }
     JzC(t) {
         var r, t = t.FovCondition;
-        return !t || !(r = ModelManager_1.ModelManager.PhotographModel.GetPhotographerStructure()) || MathUtils_1.MathUtils.InRangeArray(r.GetFov(), [t.MinFov, t.MaxFov])
+        return !t || !(r = ModelManager_1.ModelManager.PhotographModel.GetPhotographerStructure()) || MathUtils_1
+            .MathUtils.InRangeArray(r.GetFov(), [t.MinFov, t.MaxFov])
     }
     ZzC(t) {
         t = t.SequenceCondition?.SequencePath;
@@ -89,11 +95,15 @@ class PhotographNodeChecker {
             if (o * o < s * s + n * n + a * a) return !1
         }
         o = r.TargetPosCondition;
-        return !(o?.Range && !this.IsInRange(t, o.Range) || !ControllerHolder_1.ControllerHolder.PhotographController.CheckInUi(t)) && (s = t.ToUeVectorOld(!0), ControllerHolder_1.ControllerHolder.PhotographController.CheckLineTrace(s, e, i))
+        return !(o?.Range && !this.IsInRange(t, o.Range) || !ControllerHolder_1.ControllerHolder
+            .PhotographController.CheckInUi(t)) && (s = t.ToUeVectorOld(!0), ControllerHolder_1.ControllerHolder
+            .PhotographController.CheckLineTrace(s, e, i))
     }
     rJC(t, r) {
         var e = this.KzC;
-        return e.length = 0, r.Type === IQuest_1.ETakePhoto2TargetType.Entity ? e.push(r.EntityId) : r.Type === IQuest_1.ETakePhoto2TargetType.PhotoTargetEntity ? e.push(r.EntityId) : r.Type === IQuest_1.ETakePhoto2TargetType.TaggedEntity && void 0 !== (r = t.GetPbDataId()) && e.push(r), e
+        return e.length = 0, r.Type === IQuest_1.ETakePhoto2TargetType.Entity ? e.push(r.EntityId) : r.Type ===
+            IQuest_1.ETakePhoto2TargetType.PhotoTargetEntity ? e.push(r.EntityId) : r.Type === IQuest_1
+            .ETakePhoto2TargetType.TaggedEntity && void 0 !== (r = t.GetPbDataId()) && e.push(r), e
     }
     nJC(t) {
         switch (t.Type) {
@@ -142,7 +152,8 @@ class PhotographNodeChecker {
         if (!r?.Entity?.Valid) return !1;
         var r = PhotoTargetCandidate.CreateFromEntity(r),
             e = ControllerHolder_1.ControllerHolder.PhotographController.GetAllCheckPoints(t.EntityId);
-        if (!e || 0 === e.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Photograph", 26, "[PhotographNodeChecker] 获取拍照目标实体检查点失败", ["EntityId", t.EntityId]), !1;
+        if (!e || 0 === e.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Photograph", 26,
+            "[PhotographNodeChecker] 获取拍照目标实体检查点失败", ["EntityId", t.EntityId]), !1;
         var i = this.rJC(r, t),
             a = r.GetActor();
         let o = !0;
@@ -209,8 +220,11 @@ class PhotographNodeChecker {
         for (let t = 0; t < e.length; t++) {
             var o = e[t];
             if (o?.Entity?.Valid) {
-                var s = o.Entity.GetComponent(0)?.GetBaseInfo()?.Category;
-                if (s && (0, IUtil_1.matchCategory)(r.EntityCategory, s) && this._JC(o, r.TargetPlayMontageCondition) && this.uJC(o, r.TargetAnsTagCondition)) {
+                var s = o.Entity.GetComponent(0)
+                    ?.GetBaseInfo()
+                    ?.Category;
+                if (s && (0, IUtil_1.matchCategory)(r.EntityCategory, s) && this._JC(o, r
+                        .TargetPlayMontageCondition) && this.uJC(o, r.TargetAnsTagCondition)) {
                     s = PhotoTargetCandidate.CreateFromEntity(o);
                     if (this.iJC(s, r)) {
                         s = s.GetPosition();
@@ -230,7 +244,8 @@ class PhotographNodeChecker {
         if (e <= 0) return !0;
         var i = UE.NewArray(UE.Actor),
             t = (0, puerts_1.$ref)(i);
-        UE.KuroCollectActorComponent.GetActorsWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(r.Tag), 0, t), i = (0, puerts_1.$unref)(t);
+        UE.KuroCollectActorComponent.GetActorsWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(r.Tag), 0, t), i = (0,
+            puerts_1.$unref)(t);
         let a = 0;
         for (let t = 0; t < i.Num(); t++) {
             var o = i.Get(t);
@@ -249,10 +264,12 @@ class PhotographNodeChecker {
         return !1
     }
     _JC(t, r) {
-        return !r?.MontagePath || !!(t = t.Entity?.GetComponent(49)) && t.MontageManager.GetCurrentMontagePath() === r.MontagePath
+        return !r?.MontagePath || !!(t = t.Entity?.GetComponent(49)) && t.MontageManager.GetCurrentMontagePath() ===
+            r.MontagePath
     }
     uJC(t, r) {
-        return !r?.MontageTag || !!(t = ModelManager_1.ModelManager.PhotographModel.MontageTagSet.get(t.PbDataId)) && t.has(r.MontageTag)
+        return !r?.MontageTag || !!(t = ModelManager_1.ModelManager.PhotographModel.MontageTagSet.get(t
+            .PbDataId)) && t.has(r.MontageTag)
     }
     cJC(i) {
         var t = {
@@ -263,7 +280,8 @@ class PhotographNodeChecker {
             for (const n of i.TargetPartCondition.Tags) {
                 var a = UE.NewArray(UE.Actor),
                     o = (0, puerts_1.$ref)(a);
-                UE.KuroCollectActorComponent.GetActorsWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(n), 0, o), a = (0, puerts_1.$unref)(o);
+                UE.KuroCollectActorComponent.GetActorsWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(n), 0, o), a = (
+                    0, puerts_1.$unref)(o);
                 let r = !1,
                     e = void 0;
                 for (let t = 0; t < a.Num(); t++) {
@@ -311,8 +329,13 @@ class PhotographNodeChecker {
                     e = e?.Z ?? 0,
                     h = r.Rotator;
                 if (!h) return Math.abs(t.X - a) <= s && Math.abs(t.Y - o) <= n && Math.abs(t.Z - i) <= e;
-                MathUtils_1.MathUtils.CommonTempVector.Set(t.X - a, t.Y - o, t.Z - i), MathUtils_1.MathUtils.CommonTempRotator.Set(h.X ?? 0, h.Y ?? 0, h.Z ?? 0), MathUtils_1.MathUtils.CommonTempRotator.Quaternion(MathUtils_1.MathUtils.CommonTempQuat), MathUtils_1.MathUtils.CommonTempQuat.UnRotateVector(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempVector2);
-                a = MathUtils_1.MathUtils.CommonTempVector2.X, o = MathUtils_1.MathUtils.CommonTempVector2.Y, i = MathUtils_1.MathUtils.CommonTempVector2.Z;
+                MathUtils_1.MathUtils.CommonTempVector.Set(t.X - a, t.Y - o, t.Z - i), MathUtils_1.MathUtils
+                    .CommonTempRotator.Set(h.X ?? 0, h.Y ?? 0, h.Z ?? 0), MathUtils_1.MathUtils.CommonTempRotator
+                    .Quaternion(MathUtils_1.MathUtils.CommonTempQuat), MathUtils_1.MathUtils.CommonTempQuat
+                    .UnRotateVector(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils
+                    .CommonTempVector2);
+                a = MathUtils_1.MathUtils.CommonTempVector2.X, o = MathUtils_1.MathUtils.CommonTempVector2.Y, i =
+                    MathUtils_1.MathUtils.CommonTempVector2.Z;
                 return Math.abs(a) <= s && Math.abs(o) <= n && Math.abs(i) <= e;
             case "Cylinder":
                 var h = r.Pos,

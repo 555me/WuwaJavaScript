@@ -18,12 +18,17 @@ class MediumItemGridComposeTag extends MediumItemGridComponent_1.MediumItemGridC
         return "UiItem_ComposeItem"
     }
     OnRefresh(e) {
-        this.GetItem(2).SetUIActive(e.IsRefreshItem), this.GetItem(1).SetUIActive(e.IsLimitTimeItem), this.RefreshBuffIcon(e.BuffItem), this.SetActive(e.IsRefreshItem || e.IsLimitTimeItem || 0 !== e.BuffItem)
+        this.GetItem(2)
+            .SetUIActive(e.IsRefreshItem), this.GetItem(1)
+            .SetUIActive(e.IsLimitTimeItem), this.RefreshBuffIcon(e.BuffItem), this.SetActive(e.IsRefreshItem ||
+                e.IsLimitTimeItem || 0 !== e.BuffItem)
     }
     RefreshBuffIcon(s) {
-        if (void 0 === s || 0 === s) this.GetSprite(3).SetUIActive(!1);
+        if (void 0 === s || 0 === s) this.GetSprite(3)
+            .SetUIActive(!1);
         else {
-            this.GetSprite(3).SetUIActive(!0);
+            this.GetSprite(3)
+                .SetUIActive(!0);
             let e = void 0;
             var t = ModelManager_1.ModelManager.MediumItemGridModel;
             switch (s) {

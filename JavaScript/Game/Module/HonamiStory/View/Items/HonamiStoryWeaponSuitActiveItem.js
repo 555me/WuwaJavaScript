@@ -26,7 +26,9 @@ class HonamiStoryWeaponSuitActiveItem extends UiPanelBase_1.UiPanelBase {
             t = ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponSuitData(t),
             t = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetPluginSubType(t.WeaponPluginType);
         let r = 0;
-        e && (i = e.NeedCount - START_SHOW_MIN_COUNT, i = e.CurCount - i, (e = e.CurCount >= e.NeedCount) && e !== this.E0i && this.yvm?.PlaySequence("Burst"), this.E0i = e, r = 2 <= i ? 2 : 1 <= i ? 1 : 0);
+        e && (i = e.NeedCount - START_SHOW_MIN_COUNT, i = e.CurCount - i, (e = e.CurCount >= e.NeedCount) &&
+            e !== this.E0i && this.yvm?.PlaySequence("Burst"), this.E0i = e, r = 2 <= i ? 2 : 1 <= i ? 1 : 0
+            );
         e = {
             [0]: t.ActiveSpritePath,
             1: t.ActiveOneSpritePath,

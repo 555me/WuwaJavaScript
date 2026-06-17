@@ -13,13 +13,16 @@ class Slide {
         return this.id()
     }
     get FallingLateralFrictions() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.fallinglateralfrictionsLength(), this.fallinglateralfrictionsKey, this.fallinglateralfrictionsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.fallinglateralfrictionsLength(), this
+            .fallinglateralfrictionsKey, this.fallinglateralfrictionsValue, this)
     }
     fallinglateralfrictionsKey(t) {
-        return this.fallinglateralfrictions(t)?.key()
+        return this.fallinglateralfrictions(t)
+            ?.key()
     }
     fallinglateralfrictionsValue(t) {
-        return this.fallinglateralfrictions(t)?.value()
+        return this.fallinglateralfrictions(t)
+            ?.value()
     }
     get SlideFriction() {
         return this.slidefriction()
@@ -64,19 +67,22 @@ class Slide {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSlide(t, i) {
-        return (i || new Slide).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new Slide)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id(t) {
         var i = this.J7.__offset(this.z7, 4),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetFallinglateralfrictionsAt(t, i) {
         return this.fallinglateralfrictions(t)
     }
     fallinglateralfrictions(t, i) {
         var e = this.J7.__offset(this.z7, 6);
-        return e ? (i || new DicIntFloat_1.DicIntFloat).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntFloat_1.DicIntFloat)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     fallinglateralfrictionsLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -104,7 +110,8 @@ class Slide {
     }
     slidemodeswitchrange(t) {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     ski() {
         var t = this.J7.__offset(this.z7, 20);
@@ -128,12 +135,14 @@ class Slide {
     }
     skihorizontalinputspeedthreshold(t) {
         var i = this.J7.__offset(this.z7, 30);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     speedreducecurve(t) {
         var i = this.J7.__offset(this.z7, 32),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.Slide = Slide;

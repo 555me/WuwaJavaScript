@@ -12,10 +12,12 @@ class ActorAttachTarget {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsActorAttachTarget(t, r) {
-        return (r || new ActorAttachTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ActorAttachTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorAttachTarget(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorAttachTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorAttachTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ActorAttachTarget {
     }
     actorRef(t) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (t || new actor_ref_js_1.ActorRef).__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
+        return r ? (t || new actor_ref_js_1.ActorRef)
+            .__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
     }
     static startActorAttachTarget(t) {
         t.startObject(2)

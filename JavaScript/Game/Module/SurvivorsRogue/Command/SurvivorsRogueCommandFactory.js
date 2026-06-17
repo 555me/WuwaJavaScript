@@ -36,7 +36,8 @@ class SurvivorsRogueCommandFactory {
         }
         if (void 0 !== e) return new this.TypeCommandClassCtorMap[e](e)
     }
-}(exports.SurvivorsRogueCommandFactory = SurvivorsRogueCommandFactory).TypeCommandClassCtorMap = {
+}(exports.SurvivorsRogueCommandFactory = SurvivorsRogueCommandFactory)
+.TypeCommandClassCtorMap = {
     [0]: SurvivorsRogueCommandRewardGot_1.SurvivorsRogueCommandRewardGot,
     1: SurvivorsRogueCommandRewardSelect_1.SurvivorsRogueCommandRewardSelect,
     2: SurvivorsRogueCommandWeaponSelect_1.SurvivorsRogueCommandWeaponSelect,

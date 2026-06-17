@@ -14,7 +14,8 @@ class FbAddTrialFollowShooter {
         return this.tgh || (this.tgh = !0, this.FFe = this.FbDataInternal.id()), this.FFe
     }
     get ActiveRange() {
-        return this.gEh || (this.gEh = !0, this.fEh = FbActiveRange_1.FbActiveRange.Create(this.FbDataInternal.activeRange())), this.fEh
+        return this.gEh || (this.gEh = !0, this.fEh = FbActiveRange_1.FbActiveRange.Create(this.FbDataInternal
+            .activeRange())), this.fEh
     }
 }
 exports.FbAddTrialFollowShooter = FbAddTrialFollowShooter;

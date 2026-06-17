@@ -20,7 +20,9 @@ class ShipTowerPassBuffShowView extends UiViewBase_1.UiViewBase {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam", this.OpenParam])
     }
     async OnBeforeStartAsync() {
-        this.Es_(), await super.OnBeforeStartAsync(), this.RA_ = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), () => new ShipTowerPassBuffShowItem_1.ShipTowerPassBuffShowItem)
+        this.Es_(), await super.OnBeforeStartAsync(), this.RA_ = new GenericScrollViewNew_1
+            .GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), () => new ShipTowerPassBuffShowItem_1
+                .ShipTowerPassBuffShowItem)
     }
     OnBeforeShow() {
         var e = this.OpenParam?.StageData.GetPassUnlockBuffList() ?? [];

@@ -36,10 +36,15 @@ class MotorcycleControlPanel extends MotorcycleControlPanelBase_1.MotorcycleCont
         ]
     }
     async OnBeforeStartAsync() {
-        this.InitChildType(46), await this.NewAllKeyItems(), this.etf(), this.SetVisible(1, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(9)), this.Ore()
+        this.InitChildType(46), await this.NewAllKeyItems(), this.etf(), this.SetVisible(1, ModelManager_1
+            .ModelManager.BattleUiModel.ChildViewData.GetChildVisible(9)), this.Ore()
     }
     async NewAllKeyItems() {
-        var e = [this.GetItem(1).GetOwner(), this.GetItem(2).GetOwner(), this.GetItem(3).GetOwner()];
+        var e = [this.GetItem(1)
+            .GetOwner(), this.GetItem(2)
+            .GetOwner(), this.GetItem(3)
+            .GetOwner()
+        ];
         await Promise.all(e.map(async (e, t) => this.ttf(e, t)))
     }
     async ttf(e, t) {
@@ -53,7 +58,8 @@ class MotorcycleControlPanel extends MotorcycleControlPanelBase_1.MotorcycleCont
         this.eht(0, 1, InputMappingsDefine_1.actionMappings.载具漂移, "HotKeyText_MotorDrift_Name")
     }
     zef() {
-        this.eht(1, 6, InputMappingsDefine_1.actionMappings.载具子弹跳, void 0, InputMappingsDefine_1.actionMappings.载具子弹跳1, "HotKeyText_MotorJump_Name")
+        this.eht(1, 6, InputMappingsDefine_1.actionMappings.载具子弹跳, void 0, InputMappingsDefine_1.actionMappings
+            .载具子弹跳1, "HotKeyText_MotorJump_Name")
     }
     sdg() {
         this.eht(2, 8, InputMappingsDefine_1.actionMappings.载具退场技和下车, "HotKeyText_MotorOff_Name")
@@ -79,17 +85,33 @@ class MotorcycleControlPanel extends MotorcycleControlPanelBase_1.MotorcycleCont
         this.dJs.length = 0, this.kre()
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleBulletJumpChanged, this.Yef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonPanelVisibleChange, this.$Mg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleFlyTagChanged, this.eEp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleCannonTagChanged, this.tEp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleBulletJumpChanged, this.Yef),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillButtonPanelVisibleChange, this.$Mg),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleFlyTagChanged, this.eEp),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleCannonTagChanged, this.tEp)
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleBulletJumpChanged, this.Yef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this.uZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this.gZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this.TZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonPanelVisibleChange, this.$Mg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleFlyTagChanged, this.eEp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleCannonTagChanged, this.tEp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleBulletJumpChanged, this
+            .Yef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataRefresh, this
+            .uZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, this
+                .gZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh, this
+                .TZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .OnSkillButtonPanelVisibleChange, this.$Mg), EventSystem_1.EventSystem.Remove(EventDefine_1
+                .EEventName.BattleUiMotorcycleFlyTagChanged, this.eEp), EventSystem_1.EventSystem.Remove(
+                EventDefine_1.EEventName.BattleUiMotorcycleCannonTagChanged, this.tEp)
     }
     odg(e) {
         1 === e ? this.adg(e, 0) : 6 === e ? this.adg(e, 1) : 8 === e && this.adg(e, 2)
     }
     adg(e, t) {
         let i = !0;
-        i = !!ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsShowBulletJumpLeftClick && !(1 === e && this.MYp || 6 === e && this.ZMp) && (ModelManager_1.ModelManager.SkillButtonUiModel.GetSkillButtonDataByButton(e)?.IsEnable() ?? !1), this.dJs[t].SetActive(i)
+        i = !!ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsShowBulletJumpLeftClick && !(1 === e &&
+            this.MYp || 6 === e && this.ZMp) && (ModelManager_1.ModelManager.SkillButtonUiModel
+            .GetSkillButtonDataByButton(e)
+            ?.IsEnable() ?? !1), this.dJs[t].SetActive(i)
     }
 }
 exports.MotorcycleControlPanel = MotorcycleControlPanel;

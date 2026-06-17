@@ -8,7 +8,9 @@ const RedDotController_1 = require("../../../../RedDot/RedDotController"),
     UiTabSequence_1 = require("../../../DynamicTab/UiTabViewBehavior/UiTabSequence");
 class SkinTabItem extends CommonTabItem_1.CommonTabItem {
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabCamera_1.UiTabCamera).SetTabData(e.GetViewName()), e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabCamera_1.UiTabCamera)
+            .SetTabData(e.GetViewName()), e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
     BindRedDot(e, o = 0) {
         0 !== o && RedDotController_1.RedDotController.UnBindRedDotAndClearData(e), super.BindRedDot(e, o)

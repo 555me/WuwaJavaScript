@@ -12,14 +12,17 @@ const UE = require("ue"),
     AUTO_REVIVE_TIME = 60;
 class FlagChallengeReviveView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.HFt = 0, this.QFt = !1, this.KFt = 0, this.$Ft = void 0, this.e3t = void 0, this.i3t = () => {
-            ControllerHolder_1.ControllerHolder.DeadReviveController.ReviveRequest(!1, void 0, 0), this.CloseMe()
-        }, this.o3t = () => {
-            var i = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
-                e = ModelManager_1.ModelManager.FlagChallengeBattleModel.LevelId,
-                i = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelRecommendStrongholdId(i, e);
-            ControllerHolder_1.ControllerHolder.DeadReviveController.ReviveRequest(!1, void 0, i), this.CloseMe()
-        }
+        super(...arguments), this.HFt = 0, this.QFt = !1, this.KFt = 0, this.$Ft = void 0, this.e3t = void 0,
+            this.i3t = () => {
+                ControllerHolder_1.ControllerHolder.DeadReviveController.ReviveRequest(!1, void 0, 0), this
+                    .CloseMe()
+            }, this.o3t = () => {
+                var i = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
+                    e = ModelManager_1.ModelManager.FlagChallengeBattleModel.LevelId,
+                    i = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelRecommendStrongholdId(i, e);
+                ControllerHolder_1.ControllerHolder.DeadReviveController.ReviveRequest(!1, void 0, i), this
+                    .CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,20 +45,27 @@ class FlagChallengeReviveView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        this.QFt = !1, this.$Ft = this.GetText(9), this.KFt = AUTO_REVIVE_TIME, this.$Ft.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.$Ft, "ReviveItemTips", this.KFt);
-        this.GetText(5).ShowTextNew(ModelManager_1.ModelManager.DeadReviveModel.ReviveConfig?.ReviveTitle ?? "");
+        this.QFt = !1, this.$Ft = this.GetText(9), this.KFt = AUTO_REVIVE_TIME, this.$Ft.SetUIActive(!0),
+            LguiUtil_1.LguiUtil.SetLocalText(this.$Ft, "ReviveItemTips", this.KFt);
+        this.GetText(5)
+            .ShowTextNew(ModelManager_1.ModelManager.DeadReviveModel.ReviveConfig?.ReviveTitle ?? "");
         var i = this.GetText(6),
             e = ModelManager_1.ModelManager.DeadReviveModel.ReviveConfig?.ReviveContent ?? "Morale_title_29";
-        i.ShowTextNew(e), this.e3t = new TrainingView_1.TrainingView, this.e3t.Show(this.GetHorizontalLayout(7), ModelManager_1.ModelManager.FlagChallengeBattleModel.GetTrainingDataList()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Morale_32_Fail_LowLevelButt"), this.GetButton(3).RootUIComp.SetUIActive(!0)
+        i.ShowTextNew(e), this.e3t = new TrainingView_1.TrainingView, this.e3t.Show(this.GetHorizontalLayout(7),
+                ModelManager_1.ModelManager.FlagChallengeBattleModel.GetTrainingDataList()), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(12), "Morale_32_Fail_LowLevelButt"), this.GetButton(3)
+            .RootUIComp.SetUIActive(!0)
     }
     OnTick(i) {
         this.QFt || (this.HFt += i, this.HFt >= TIME_SECOND && (this.HFt = 0, this.s3t()))
     }
     OnBeforeDestroy() {
-        this.e3t && this.e3t.Clear(), this.e3t = void 0, this.$Ft = void 0, this.HFt = 0, this.KFt = 0, this.QFt = !1, ModelManager_1.ModelManager.DeadReviveModel.ClearExternalHandles()
+        this.e3t && this.e3t.Clear(), this.e3t = void 0, this.$Ft = void 0, this.HFt = 0, this.KFt = 0, this
+            .QFt = !1, ModelManager_1.ModelManager.DeadReviveModel.ClearExternalHandles()
     }
     s3t() {
-        this.QFt || (this.KFt <= 0 ? (this.QFt = !0, this.i3t()) : (--this.KFt, LguiUtil_1.LguiUtil.SetLocalText(this.$Ft, "ReviveItemTips", this.KFt)))
+        this.QFt || (this.KFt <= 0 ? (this.QFt = !0, this.i3t()) : (--this.KFt, LguiUtil_1.LguiUtil
+            .SetLocalText(this.$Ft, "ReviveItemTips", this.KFt)))
     }
 }
 exports.FlagChallengeReviveView = FlagChallengeReviveView;

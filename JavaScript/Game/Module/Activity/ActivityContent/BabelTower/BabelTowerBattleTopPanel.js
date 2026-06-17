@@ -61,16 +61,19 @@ class BabelTowerBattleTopPanel extends BattleVisibleChildView_1.BattleVisibleChi
         super.Reset()
     }
     LZs() {
-        this.Wd1 || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBabelActivityInstInfoUpdate, this.Zlc), this.Wd1 = !0)
+        this.Wd1 || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBabelActivityInstInfoUpdate, this
+            .Zlc), this.Wd1 = !0)
     }
     DZs() {
-        this.Wd1 && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBabelActivityInstInfoUpdate, this.Zlc), this.Wd1 = !1)
+        this.Wd1 && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBabelActivityInstInfoUpdate,
+            this.Zlc), this.Wd1 = !1)
     }
     Update(e) {
         this.zlc = e, this.Refresh()
     }
     Refresh() {
-        this.GetText(1).SetText(this.zlc.toString())
+        this.GetText(1)
+            .SetText(this.zlc.toString())
     }
     StartShow() {
         var e = ModelManager_1.ModelManager.BabelTowerModel.CurrentChallengeInstData?.CurStarNum ?? 0;

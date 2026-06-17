@@ -13,10 +13,12 @@ class PlayLevelSequence {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsPlayLevelSequence(e, t) {
-        return (t || new PlayLevelSequence).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new PlayLevelSequence)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPlayLevelSequence(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PlayLevelSequence).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PlayLevelSequence)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     levelSequencePath(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -36,7 +38,8 @@ class PlayLevelSequence {
     }
     introType() {
         var e = this.bb.__offset(this.bb_pos, 12);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_level_sequence_transition_js_1.UnionLevelSequenceTransition.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_level_sequence_transition_js_1
+            .UnionLevelSequenceTransition.NONE
     }
     intro(e) {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -44,7 +47,8 @@ class PlayLevelSequence {
     }
     outroType() {
         var e = this.bb.__offset(this.bb_pos, 16);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_level_sequence_transition_js_1.UnionLevelSequenceTransition.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_level_sequence_transition_js_1
+            .UnionLevelSequenceTransition.NONE
     }
     outro(e) {
         var t = this.bb.__offset(this.bb_pos, 18);
@@ -56,7 +60,8 @@ class PlayLevelSequence {
     }
     rateEase(e) {
         var t = this.bb.__offset(this.bb_pos, 22);
-        return t ? (e || new ease_data_js_1.EaseData).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (e || new ease_data_js_1.EaseData)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     static startPlayLevelSequence(e) {
         e.startObject(10)

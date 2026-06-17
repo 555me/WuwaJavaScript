@@ -6,13 +6,16 @@ const FbEntityCategory_1 = require("./FbEntityCategory"),
     FbEntityState_1 = require("./FbEntityState");
 class FbDynamicEntityMatch {
     constructor(t) {
-        this.FbDataInternal = t, this.Rwh = !1, this.wwh = void 0, this.yFh = !1, this.SFh = void 0, this.V1h = !1, this.j1h = void 0, this.Bch = !1, this.Cbo = void 0, this.MFh = !1, this.EFh = void 0, this.IFh = !1, this.TFh = void 0
+        this.FbDataInternal = t, this.Rwh = !1, this.wwh = void 0, this.yFh = !1, this.SFh = void 0, this.V1h = !1,
+            this.j1h = void 0, this.Bch = !1, this.Cbo = void 0, this.MFh = !1, this.EFh = void 0, this.IFh = !1,
+            this.TFh = void 0
     }
     static Create(t) {
         if (t) return new FbDynamicEntityMatch(t)
     }
     get Category() {
-        return this.Rwh || (this.Rwh = !0, this.wwh = FbEntityCategory_1.FbEntityCategory.Create(this.FbDataInternal.category())), this.wwh
+        return this.Rwh || (this.Rwh = !0, this.wwh = FbEntityCategory_1.FbEntityCategory.Create(this.FbDataInternal
+            .category())), this.wwh
     }
     get CategoryType() {
         return this.yFh || (this.yFh = !0, this.SFh = this.FbDataInternal.categoryType()), this.SFh
@@ -27,7 +30,8 @@ class FbDynamicEntityMatch {
         return this.j1h
     }
     get State() {
-        return this.Bch || (this.Bch = !0, this.Cbo = FbEntityState_1.FbEntityState.Create(this.FbDataInternal.state())), this.Cbo
+        return this.Bch || (this.Bch = !0, this.Cbo = FbEntityState_1.FbEntityState.Create(this.FbDataInternal
+            .state())), this.Cbo
     }
     get HasProperty() {
         if (!this.MFh) {

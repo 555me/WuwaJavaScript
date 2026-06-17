@@ -9,13 +9,17 @@ const TimerSystem_1 = require("../../../../../../../Core/Timer/TimerSystem"),
     UPDATE_MATERIAL_DELAY = 500;
 class SpecialSkillKatixiya extends SpecialSkillMorphBase_1.SpecialSkillMorphBase {
     constructor() {
-        super(...arguments), this.yqu = void 0, this.wqu = void 0, this.OnCharacterMorphTypeChanged = (e, i, t) => {
-            0 === i && this.ActorComp?.IsRoleAndCtrlByMe && (this.jm(), this.wqu = TimerSystem_1.TimerSystem.Delay(() => {
-                this.yqu?.RefreshStarScarMaterial(), this.wqu = void 0
-            }, UPDATE_MATERIAL_DELAY)), this.RefreshNoUpdateMeshes(i)
-        }, this.G5u = (e, i, t) => {
-            this.ActorComp?.IsRoleAndCtrlByMe && (this.F5u(), 1 !== this.ActorComp.Actor.DitherEffectController?.CurrentDitherValue) && this.ActorComp.Actor.CharRenderingComponent?.SetDitherEffect(1, 1)
-        }
+        super(...arguments), this.yqu = void 0, this.wqu = void 0, this.OnCharacterMorphTypeChanged = (e, i,
+            t) => {
+                0 === i && this.ActorComp?.IsRoleAndCtrlByMe && (this.jm(), this.wqu = TimerSystem_1.TimerSystem
+                    .Delay(() => {
+                        this.yqu?.RefreshStarScarMaterial(), this.wqu = void 0
+                    }, UPDATE_MATERIAL_DELAY)), this.RefreshNoUpdateMeshes(i)
+            }, this.G5u = (e, i, t) => {
+                this.ActorComp?.IsRoleAndCtrlByMe && (this.F5u(), 1 !== this.ActorComp.Actor
+                        .DitherEffectController?.CurrentDitherValue) && this.ActorComp.Actor
+                    .CharRenderingComponent?.SetDitherEffect(1, 1)
+            }
     }
     get MorphBuffsConfigKey() {
         return "KatixiyaMorphBuffs"
@@ -41,12 +45,14 @@ class SpecialSkillKatixiya extends SpecialSkillMorphBase_1.SpecialSkillMorphBase
     OnStart() {
         super.OnStart();
         var e = this.SpecialSkillComponent.Entity;
-        this.yqu = e.GetComponent(102), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged, this.G5u)
+        this.yqu = e.GetComponent(102), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName
+            .OnBeforeCharacterMorphTypeChanged, this.G5u)
     }
     OnEnd() {
         super.OnEnd();
         var e = this.SpecialSkillComponent.Entity;
-        EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnBeforeCharacterMorphTypeChanged, this.G5u), this.jm()
+        EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName
+            .OnBeforeCharacterMorphTypeChanged, this.G5u), this.jm()
     }
     jm() {
         this.wqu && (TimerSystem_1.TimerSystem.Remove(this.wqu), this.wqu = void 0)

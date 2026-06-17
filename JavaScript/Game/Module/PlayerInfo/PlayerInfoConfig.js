@@ -22,10 +22,12 @@ class PlayerInfoConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetStringConfig("player_female_stand")
     }
     GetPlayerBigIconPath(e) {
-        return HeadIconById_1.configHeadIconById.GetConfig(e).BigIconPath
+        return HeadIconById_1.configHeadIconById.GetConfig(e)
+            .BigIconPath
     }
     GetPlayerIconPath(e) {
-        return HeadIconById_1.configHeadIconById.GetConfig(e)?.IconPath
+        return HeadIconById_1.configHeadIconById.GetConfig(e)
+            ?.IconPath
     }
 }
 exports.PlayerInfoConfig = PlayerInfoConfig;

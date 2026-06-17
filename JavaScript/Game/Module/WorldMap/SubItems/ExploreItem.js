@@ -16,15 +16,21 @@ const UE = require("ue"),
 class ExploreItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.ExploreData = void 0, this.AreaId = 0, this.eTt = () => {
-            ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(this.AreaId).IsDisableInExplore ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExplorationForbid_Text") : this.ExploreData ? UiManager_1.UiManager.OpenView("MapExploreDetailView", {
-                AreaId: this.AreaId
-            }, (e, r) => {
-                e && UiModel_1.UiModel.NormalStack.Peek().AddChildViewById(r)
-            }) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "ExploreItem Click, ExploreData is null")
+            ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(this.AreaId)
+                .IsDisableInExplore ? ControllerHolder_1.ControllerHolder.ScrollingTipsController
+                .ShowTipsByTextId("ExplorationForbid_Text") : this.ExploreData ? UiManager_1.UiManager
+                .OpenView("MapExploreDetailView", {
+                    AreaId: this.AreaId
+                }, (e, r) => {
+                    e && UiModel_1.UiModel.NormalStack.Peek()
+                        .AddChildViewById(r)
+                }) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69,
+                    "ExploreItem Click, ExploreData is null")
         }
     }
     async Init(e) {
-        await this.CreateThenShowByActorAsync(e.GetOwner()), this.GetText(2)?.SetRichText(!0)
+        await this.CreateThenShowByActorAsync(e.GetOwner()), this.GetText(2)
+            ?.SetRichText(!0)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -45,7 +51,14 @@ class ExploreItem extends UiPanelBase_1.UiPanelBase {
             e = ConfigManager_1.ConfigManager.AreaConfig.GetAreaInfo(e),
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title), r?.GetProgress() ?? 0);
         let t = i + "%";
-        r?.IsReachMaxProgress && (t = StringUtils_1.StringUtils.Format("<color=#ffd12f>{0}%</color>", i.toString())), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Text_ExploreRate", t), this.ExploreData = r, this.GetItem(3).SetUIActive(!r?.IsReachMaxProgress), r?.IsReachMaxProgress || (i = r?.GetNextStageNeedProgress() ?? 0, r = r?.GetStageProgress() ?? 0, this.GetText(4).SetText(i + "%"), this.GetSprite(5).SetFillAmount(r), e.IsDisableInExplore && this.GetText(2).SetUIActive(!1))
+        r?.IsReachMaxProgress && (t = StringUtils_1.StringUtils.Format("<color=#ffd12f>{0}%</color>", i
+                .toString())), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Text_ExploreRate", t), this
+            .ExploreData = r, this.GetItem(3)
+            .SetUIActive(!r?.IsReachMaxProgress), r?.IsReachMaxProgress || (i = r?.GetNextStageNeedProgress() ??
+                0, r = r?.GetStageProgress() ?? 0, this.GetText(4)
+                .SetText(i + "%"), this.GetSprite(5)
+                .SetFillAmount(r), e.IsDisableInExplore && this.GetText(2)
+                .SetUIActive(!1))
     }
     OnBeforeShow() {
         this.K8e()

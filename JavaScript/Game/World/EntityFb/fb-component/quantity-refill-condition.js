@@ -11,10 +11,12 @@ class QuantityRefillCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsQuantityRefillCondition(t, i) {
-        return (i || new QuantityRefillCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new QuantityRefillCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsQuantityRefillCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new QuantityRefillCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new QuantityRefillCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class QuantityRefillCondition {
         return t.endObject()
     }
     static createQuantityRefillCondition(t, i, n, e) {
-        return QuantityRefillCondition.startQuantityRefillCondition(t), QuantityRefillCondition.addType(t, i), QuantityRefillCondition.addQuantity(t, n), QuantityRefillCondition.addDelayRefill(t, e), QuantityRefillCondition.endQuantityRefillCondition(t)
+        return QuantityRefillCondition.startQuantityRefillCondition(t), QuantityRefillCondition.addType(t, i),
+            QuantityRefillCondition.addQuantity(t, n), QuantityRefillCondition.addDelayRefill(t, e),
+            QuantityRefillCondition.endQuantityRefillCondition(t)
     }
 }
 exports.QuantityRefillCondition = QuantityRefillCondition;

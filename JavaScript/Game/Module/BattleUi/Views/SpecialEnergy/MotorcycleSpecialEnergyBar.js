@@ -8,12 +8,13 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     SpecialEnergyBarMotorcycle_1 = require("./Motorcycle/SpecialEnergyBarMotorcycle");
 class MotorcycleSpecialEnergyBar {
     constructor() {
-        this.sit = void 0, this.EntityId = 0, this.qBf = void 0, this.rtf = void 0, this.OBf = void 0, this.GBf = void 0, this.FBf = () => {
-            this.NBf()
-        }, this.VBf = (t, e) => {
-            var i = this.IsEnable();
-            e ? this.HBf() : this.jBf(), i !== this.IsEnable() && this.GBf?.()
-        }
+        this.sit = void 0, this.EntityId = 0, this.qBf = void 0, this.rtf = void 0, this.OBf = void 0, this.GBf =
+            void 0, this.FBf = () => {
+                this.NBf()
+            }, this.VBf = (t, e) => {
+                var i = this.IsEnable();
+                e ? this.HBf() : this.jBf(), i !== this.IsEnable() && this.GBf?.()
+            }
     }
     Init(t, e) {
         this.sit = t, this.GBf = e, this.NBf()
@@ -35,7 +36,9 @@ class MotorcycleSpecialEnergyBar {
     }
     NBf() {
         var t = this.IsEnable();
-        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? (this.rtf = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.MotorcycleEntityHandle, this.$Bf(), this.WBf(this.rtf.Entity)) : (this.$Bf(), this.jBf(), this.rtf = void 0), t !== this.IsEnable() && this.GBf?.()
+        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? (this.rtf = ModelManager_1.ModelManager
+            .BattleUiModel.MotorcycleData.MotorcycleEntityHandle, this.$Bf(), this.WBf(this.rtf.Entity)) : (this
+            .$Bf(), this.jBf(), this.rtf = void 0), t !== this.IsEnable() && this.GBf?.()
     }
     WBf(t) {
         t = t.GetComponent(221);
@@ -50,7 +53,8 @@ class MotorcycleSpecialEnergyBar {
     async QBf(t) {
         this.EntityId = t.Id;
         var e = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(101);
-        e && (this.qBf = new SpecialEnergyBarMotorcycle_1.SpecialEnergyBarMotorcycle, this.qBf.InitMotorcycleData(t, e), await this.qBf.InitByPathAsync(this.sit, e.PrefabPath))
+        e && (this.qBf = new SpecialEnergyBarMotorcycle_1.SpecialEnergyBarMotorcycle, this.qBf.InitMotorcycleData(t,
+            e), await this.qBf.InitByPathAsync(this.sit, e.PrefabPath))
     }
     jBf() {
         this.qBf && (this.qBf.Destroy(), this.qBf = void 0)

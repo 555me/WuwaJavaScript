@@ -13,16 +13,24 @@ class MaterialControllerData {
 const materialControllerStateHandleMap = new Map;
 class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.MaterialAssetData = void 0, this.OnlyAddOnTsBaseCharacter = !1, this.OnlyAddOnUiActor = !1
+        super(...arguments), this.MaterialAssetData = void 0, this.OnlyAddOnTsBaseCharacter = !1, this
+            .OnlyAddOnUiActor = !1
     }
     Constructor() {}
     K2_NotifyBegin(r, a, t) {
         let o = -1;
         if (this.IsAllValid(r, a)) {
             a = r.GetOwner();
-            if (a && (!this.OnlyAddOnTsBaseCharacter || a instanceof TsBaseCharacter_1.default) && (!this.OnlyAddOnUiActor || a instanceof UE.TsUiSceneRoleActor_C || a instanceof UE.TsSkeletalObserver_C)) {
+            if (a && (!this.OnlyAddOnTsBaseCharacter || a instanceof TsBaseCharacter_1.default) && (!this
+                    .OnlyAddOnUiActor || a instanceof UE.TsUiSceneRoleActor_C || a instanceof UE
+                    .TsSkeletalObserver_C)) {
                 let e = void 0;
-                if (0 <= (o = (a instanceof UE.TsBaseCharacter_C ? (e = a.CharRenderingComponent).CheckInit() || e.Init(a.RenderType) : (e = a.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || ((e = a.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1)).Init(8), e.SetLogicOwner(a)), e.AddMaterialControllerDataGroupWithAnimObject(this.MaterialAssetData, r)))) {
+                if (0 <= (o = (a instanceof UE.TsBaseCharacter_C ? (e = a.CharRenderingComponent)
+                        .CheckInit() || e.Init(a.RenderType) : (e = a.GetComponentByClass(UE
+                            .CharRenderingComponent_C.StaticClass())) || ((e = a.AddComponentByClass(UE
+                                .CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1))
+                            .Init(8), e.SetLogicOwner(a)), e.AddMaterialControllerDataGroupWithAnimObject(
+                            this.MaterialAssetData, r)))) {
                     let t = materialControllerStateHandleMap.get(r);
                     t || (t = new Map, materialControllerStateHandleMap.set(r, t));
                     a = new MaterialControllerData;
@@ -41,12 +49,25 @@ class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifySta
         try {
             return a.CharRenderingComponent?.RemoveMaterialControllerDataGroupWithEnding(a.HandleId), !0
         } catch {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()], ["handleId", a.HandleId])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25,
+                "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", t?.GetOwner()
+                    ?.GetName()
+                ], ["动画", e?.GetName()], ["handleId", a.HandleId])
         }
         return !1
     }
     IsAllValid(t, e) {
-        return UE.KismetSystemLibrary.IsValid(this.MaterialAssetData) ? t && UE.KismetSystemLibrary.IsValid(t) ? !!UE.KismetSystemLibrary.IsValid(t.GetOwner()) || (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Owner不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：特效DA不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1)
+        return UE.KismetSystemLibrary.IsValid(this.MaterialAssetData) ? t && UE.KismetSystemLibrary.IsValid(t) ?
+            !!UE.KismetSystemLibrary.IsValid(t.GetOwner()) || (Log_1.Log.CheckError() && Log_1.Log.Error(
+                "RenderCharacter", 13, "错误：动画Owner不合法", ["Actor", t?.GetOwner()
+                    ?.GetName()
+                ], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter",
+                13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()
+                    ?.GetName()
+                ], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter",
+                13, "错误：特效DA不合法", ["Actor", t?.GetOwner()
+                    ?.GetName()
+                ], ["动画", e?.GetName()]), !1)
     }
     GetNotifyName() {
         var t = this.MaterialAssetData.GetName();

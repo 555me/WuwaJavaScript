@@ -39,11 +39,13 @@ class AnsPerformConfig extends ConfigBase_1.ConfigBase {
     }
     ver() {
         let e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.AnsPerformDataPath);
-        if (PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.AnsPerformDataPath)), UE.BlueprintPathsLibrary.FileExists(e)) {
+        if (PublicUtil_1.PublicUtil.IsUseTempData() || (e = (0, PublicUtil_1.getConfigPath)(IGlobal_1
+                .globalConfigTemp.AnsPerformDataPath)), UE.BlueprintPathsLibrary.FileExists(e)) {
             var r = (0, puerts_1.$ref)(""),
                 r = (UE.KuroStaticLibrary.LoadFileToString(r, e), r = (0, puerts_1.$unref)(r), JSON.parse(r));
             for (const i of r) i && !this.sPd.has(i.Id) && this.sPd.set(i.Id, i)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 50, "[CharacterFlowDynamic] 不存在AnsPerform.json文件。", ["Path", e])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 50,
+            "[CharacterFlowDynamic] 不存在AnsPerform.json文件。", ["Path", e])
     }
 }
 exports.AnsPerformConfig = AnsPerformConfig;

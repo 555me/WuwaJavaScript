@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MoonChasingMainViewModel = void 0;
 class MoonChasingMainViewModel {
     constructor() {
-        this.SkipTarget = 0, this.BuildingBackToBusiness = !1, this.RefreshBuildingId = 0, this.IsInBuildingModule = !1, this.TaskType = 1, this.IsLastTask = !1
+        this.SkipTarget = 0, this.BuildingBackToBusiness = !1, this.RefreshBuildingId = 0, this
+            .IsInBuildingModule = !1, this.TaskType = 1, this.IsLastTask = !1
     }
 }
 exports.MoonChasingMainViewModel = MoonChasingMainViewModel;

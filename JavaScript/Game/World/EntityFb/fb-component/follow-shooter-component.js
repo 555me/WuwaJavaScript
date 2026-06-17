@@ -12,10 +12,12 @@ class FollowShooterComponent {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsFollowShooterComponent(t, o) {
-        return (o || new FollowShooterComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new FollowShooterComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFollowShooterComponent(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new FollowShooterComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new FollowShooterComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class FollowShooterComponent {
     }
     lockableCategories(t, o) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (o || new entity_category_js_1.EntityCategory).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (o || new entity_category_js_1.EntityCategory)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     lockableCategoriesLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class FollowShooterComponent {
         return t.endObject()
     }
     static createFollowShooterComponent(t, o, e, r) {
-        return FollowShooterComponent.startFollowShooterComponent(t), FollowShooterComponent.addDisabled(t, o), FollowShooterComponent.addConfig(t, e), FollowShooterComponent.addLockableCategories(t, r), FollowShooterComponent.endFollowShooterComponent(t)
+        return FollowShooterComponent.startFollowShooterComponent(t), FollowShooterComponent.addDisabled(t, o),
+            FollowShooterComponent.addConfig(t, e), FollowShooterComponent.addLockableCategories(t, r),
+            FollowShooterComponent.endFollowShooterComponent(t)
     }
 }
 exports.FollowShooterComponent = FollowShooterComponent;

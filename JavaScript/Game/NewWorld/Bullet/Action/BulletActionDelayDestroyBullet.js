@@ -14,11 +14,15 @@ class BulletActionDelayDestroyBullet extends BulletActionBase_1.BulletActionBase
     }
     OnTick(t) {
         var e, l, s = this.BulletInfo;
-        this.BulletInfo.NeedDestroy || (l = this.ActionInfo, e = s.Entity.TimeDilation, !l.IgnoreBulletActorTimeScale && (l = s.Actor)?.IsValid() ? this.b2o -= t * l.CustomTimeDilation * e : this.b2o -= t * e, this.b2o <= 0 && this.HVo())
+        this.BulletInfo.NeedDestroy || (l = this.ActionInfo, e = s.Entity.TimeDilation, !l
+            .IgnoreBulletActorTimeScale && (l = s.Actor)
+            ?.IsValid() ? this.b2o -= t * l.CustomTimeDilation * e : this.b2o -= t * e, this.b2o <= 0 &&
+            this.HVo())
     }
     HVo() {
         var t = this.ActionInfo;
-        BulletController_1.BulletController.DestroyBullet(this.BulletInfo.BulletEntityId, t.SummonChild), this.IsFinish = !0
+        BulletController_1.BulletController.DestroyBullet(this.BulletInfo.BulletEntityId, t.SummonChild), this
+            .IsFinish = !0
     }
     Clear() {
         super.Clear(), this.b2o = 0

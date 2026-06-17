@@ -15,7 +15,8 @@ class TetrisGridColumn {
         this.PLC.clear()
     }
     AddData(i, t) {
-        return this.PLC.has(i) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "AddColumnFailed:重复添加", ["x", this.ColumnIndex], ["y", i]), !1) : (this.PLC.set(i, t), !0)
+        return this.PLC.has(i) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18,
+            "AddColumnFailed:重复添加", ["x", this.ColumnIndex], ["y", i]), !1) : (this.PLC.set(i, t), !0)
     }
     RemoveData(i) {
         return this.PLC.delete(i)
@@ -48,10 +49,12 @@ class TetrisGridColumn {
     async DLC(i, t) {
         var r = i.Coord.X,
             l = i.Coord.Y;
-        await i.TryFall(t) && (this.GameData.RemoveMinoData(r, l, "LineClearFall"), this.GameData.AddMinoData(i.Coord.X, i.Coord.Y, i, "LineClearFall"))
+        await i.TryFall(t) && (this.GameData.RemoveMinoData(r, l, "LineClearFall"), this.GameData.AddMinoData(i
+            .Coord.X, i.Coord.Y, i, "LineClearFall"))
     }
     DrawDebug(i) {
-        for (var [, t] of this.PLC) UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t.CubeActor.D_K2_GetActorLocation(), "x:" + t.Coord.X.toFixed(2), void 0, i)
+        for (var [, t] of this.PLC) UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t
+            .CubeActor.D_K2_GetActorLocation(), "x:" + t.Coord.X.toFixed(2), void 0, i)
     }
 }
 exports.TetrisGridColumn = TetrisGridColumn;

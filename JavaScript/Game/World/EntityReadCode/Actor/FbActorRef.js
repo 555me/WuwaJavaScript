@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbActorRef = void 0;
 class FbActorRef {
     constructor(t) {
-        this.FbDataInternal = t, this.uRh = !1, this.dRh = void 0, this.mRh = !1, this.CRh = void 0, this.gRh = !1, this.fRh = void 0
+        this.FbDataInternal = t, this.uRh = !1, this.dRh = void 0, this.mRh = !1, this.CRh = void 0, this.gRh = !1,
+            this.fRh = void 0
     }
     static Create(t) {
         if (t) return new FbActorRef(t)

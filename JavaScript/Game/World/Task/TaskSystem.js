@@ -13,7 +13,8 @@ class TaskSystem {
         return this.Ife = !0
     }
     static async Run(s) {
-        return !!this.Ife && (this.Running ? this.KEr.Promise : (this.QEr = s, this.Running = !0, this.KEr = new CustomPromise_1.CustomPromise, this.XEr()))
+        return !!this.Ife && (this.Running ? this.KEr.Promise : (this.QEr = s, this.Running = !0, this.KEr =
+            new CustomPromise_1.CustomPromise, this.XEr()))
     }
     static AddTask(s) {
         this.Ife && s.Init() && this.$Er.Push(s)
@@ -30,17 +31,25 @@ class TaskSystem {
             t = -1;
         for (; this.$Er.Size;) {
             var e = this.$Er.Pop(),
-                i = (t++, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:执行Task前", ["Index", t], ["Name", e.Name], ["剩余Task个数", this.$Er.Size]), await e.Run());
-            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:执行Task后", ["Index", t], ["Name", e.Name], ["Result", i], ["剩余Task个数", this.$Er.Size]), !this.Ife) break;
+                i = (t++, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:执行Task前", ["Index", t], [
+                    "Name", e.Name
+                ], ["剩余Task个数", this.$Er.Size]), await e.Run());
+            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:执行Task后", ["Index", t], ["Name", e
+                    .Name
+                ], ["Result", i], ["剩余Task个数", this.$Er.Size]), !this.Ife) break;
             if (!i) {
                 s = !1;
                 break
             }
         }
-        if (!this.Ife) return Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:结束", ["InitState", this.Ife], ["Success", s]), !1;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:结束", ["Success", s]), this.Running = !1, this.KEr.SetResult(s);
+        if (!this.Ife) return Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:结束", ["InitState",
+            this.Ife
+        ], ["Success", s]), !1;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "TaskSystem:结束", ["Success", s]), this.Running = !1,
+            this.KEr.SetResult(s);
         var a = this.QEr;
         return this.AW(), a?.(s), s
     }
-}(exports.TaskSystem = TaskSystem).$Er = new Queue_1.Queue, TaskSystem.HasLoadingTask = !1, TaskSystem.Running = !1, TaskSystem.Ife = !1;
+}(exports.TaskSystem = TaskSystem)
+.$Er = new Queue_1.Queue, TaskSystem.HasLoadingTask = !1, TaskSystem.Running = !1, TaskSystem.Ife = !1;
 //# sourceMappingURL=TaskSystem.js.map

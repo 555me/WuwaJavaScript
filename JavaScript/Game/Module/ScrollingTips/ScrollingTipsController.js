@@ -8,7 +8,8 @@ const ConfigManager_1 = require("../../Manager/ConfigManager"),
     LguiUtil_1 = require("../Util/LguiUtil");
 class ScrollingTipsController extends UiControllerBase_1.UiControllerBase {
     static ShowTipsById(e, ...r) {
-        e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(e), e = new LguiUtil_1.TableTextArgNew(e);
+        e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(e), e = new LguiUtil_1
+            .TableTextArgNew(e);
         ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, e, void 0, r)
     }
     static ShowTipsByText(e) {

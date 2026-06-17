@@ -11,10 +11,12 @@ class MowingTowerGotoNextFloor {
         return this.bb_pos = o, this.bb = t, this
     }
     static getRootAsMowingTowerGotoNextFloor(o, t) {
-        return (t || new MowingTowerGotoNextFloor).__init(o.readInt32(o.position()) + o.position(), o)
+        return (t || new MowingTowerGotoNextFloor)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsMowingTowerGotoNextFloor(o, t) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MowingTowerGotoNextFloor).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new MowingTowerGotoNextFloor)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static startMowingTowerGotoNextFloor(o) {
         o.startObject(0)
@@ -23,7 +25,8 @@ class MowingTowerGotoNextFloor {
         return o.endObject()
     }
     static createMowingTowerGotoNextFloor(o) {
-        return MowingTowerGotoNextFloor.startMowingTowerGotoNextFloor(o), MowingTowerGotoNextFloor.endMowingTowerGotoNextFloor(o)
+        return MowingTowerGotoNextFloor.startMowingTowerGotoNextFloor(o), MowingTowerGotoNextFloor
+            .endMowingTowerGotoNextFloor(o)
     }
 }
 exports.MowingTowerGotoNextFloor = MowingTowerGotoNextFloor;

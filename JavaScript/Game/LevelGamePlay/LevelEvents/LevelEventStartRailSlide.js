@@ -8,7 +8,9 @@ const Log_1 = require("../../../Core/Common/Log"),
 class LevelEventStartRailSlide extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, l) {
         var t;
-        e ? (t = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()) && t.GetComponent(40)?.StartRailSlide(e.RailEntityId, e.SlidePerformDaPath) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 42, "LevelEventStartRailSlide 参数配置错误")
+        e ? (t = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()) && t.GetComponent(40)
+            ?.StartRailSlide(e.RailEntityId, e.SlidePerformDaPath) : Log_1.Log.CheckError() && Log_1.Log.Error(
+                "Event", 42, "LevelEventStartRailSlide 参数配置错误")
     }
 }
 exports.LevelEventStartRailSlide = LevelEventStartRailSlide;

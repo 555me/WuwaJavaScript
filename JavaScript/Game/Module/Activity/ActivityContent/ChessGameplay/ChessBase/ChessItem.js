@@ -6,7 +6,8 @@ const CustomPromise_1 = require("../../../../../../Core/Common/CustomPromise"),
     ModelManager_1 = require("../../../../../Manager/ModelManager");
 class ChessItem {
     constructor() {
-        this.xe = 0, this.CurrentState = 0, this.CurrentPoint = void 0, this.Agent = void 0, this.Zkc = 0, this.tDC = !0
+        this.xe = 0, this.CurrentState = 0, this.CurrentPoint = void 0, this.Agent = void 0, this.Zkc = 0, this
+            .tDC = !0
     }
     Init(t, s, i) {
         this.xe = t, this.Agent = s, this.tDC = i
@@ -17,7 +18,9 @@ class ChessItem {
     }
     SetCurrentPoint(t) {
         var s, i = this.CurrentPoint;
-        this.CurrentPoint = t, i && (s = ModelManager_1.ModelManager.ChessModel.GetTerminalPoint()) && (s.GetId() === t.GetId() || (s = s.GetSortIndex(), t = t.GetSortIndex(), i.GetSortIndex() < s && s < t)) && this.Zkc++
+        this.CurrentPoint = t, i && (s = ModelManager_1.ModelManager.ChessModel.GetTerminalPoint()) && (s
+            .GetId() === t.GetId() || (s = s.GetSortIndex(), t = t.GetSortIndex(), i.GetSortIndex() < s && s < t)
+                ) && this.Zkc++
     }
     GetCurrentPoint() {
         return this.CurrentPoint

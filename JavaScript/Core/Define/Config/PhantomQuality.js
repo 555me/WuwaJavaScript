@@ -18,13 +18,16 @@ class PhantomQuality {
         return GameUtils_1.GameUtils.ConvertToArray(this.slotunlocklevelLength(), this.slotunlocklevel, this)
     }
     get IdentifyCost() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.identifycostLength(), this.identifycostKey, this.identifycostValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.identifycostLength(), this.identifycostKey, this
+            .identifycostValue, this)
     }
     identifycostKey(t) {
-        return this.identifycost(t)?.key()
+        return this.identifycost(t)
+            ?.key()
     }
     identifycostValue(t) {
-        return this.identifycost(t)?.value()
+        return this.identifycost(t)
+            ?.value()
     }
     get IdentifyCoin() {
         return this.identifycoin()
@@ -36,7 +39,8 @@ class PhantomQuality {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPhantomQuality(t, i) {
-        return (i || new PhantomQuality).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PhantomQuality)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     quality() {
         var t = this.J7.__offset(this.z7, 4);
@@ -59,14 +63,17 @@ class PhantomQuality {
     }
     slotunlocklevelArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetIdentifycostAt(t, i) {
         return this.identifycost(t)
     }
     identifycost(t, i) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     identifycostLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -79,7 +86,8 @@ class PhantomQuality {
     qualitysprite(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.PhantomQuality = PhantomQuality;

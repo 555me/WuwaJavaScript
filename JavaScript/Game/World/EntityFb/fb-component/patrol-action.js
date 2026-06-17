@@ -12,10 +12,12 @@ class PatrolAction {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsPatrolAction(t, i) {
-        return (i || new PatrolAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PatrolAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPatrolAction(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PatrolAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PatrolAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     point() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class PatrolAction {
     }
     actions(t, i) {
         var o = this.bb.__offset(this.bb_pos, 6);
-        return o ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class PatrolAction {
         return t.endObject()
     }
     static createPatrolAction(t, i, o) {
-        return PatrolAction.startPatrolAction(t), PatrolAction.addPoint(t, i), PatrolAction.addActions(t, o), PatrolAction.endPatrolAction(t)
+        return PatrolAction.startPatrolAction(t), PatrolAction.addPoint(t, i), PatrolAction.addActions(t, o),
+            PatrolAction.endPatrolAction(t)
     }
 }
 exports.PatrolAction = PatrolAction;

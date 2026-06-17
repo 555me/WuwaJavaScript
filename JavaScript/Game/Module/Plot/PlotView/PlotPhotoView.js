@@ -35,12 +35,23 @@ class PlotPhotoView extends UiViewBase_1.UiViewBase {
         this.B7 = this.OpenParam
     }
     OnAfterShow() {
-        this.GetSprite(0).SetUIActive(!1), this.GetSprite(1).SetUIActive(!1), this.GetText(4).SetUIActive(!1), this.GetText(6).SetUIActive(!1), this.GetText(7).SetUIActive(!1), this.GetText(8).SetUIActive(!1), this.GetTexture(3).SetUIActive(!1);
-        this.GetText(5).SetText("test/残鸣初奏");
+        this.GetSprite(0)
+            .SetUIActive(!1), this.GetSprite(1)
+            .SetUIActive(!1), this.GetText(4)
+            .SetUIActive(!1), this.GetText(6)
+            .SetUIActive(!1), this.GetText(7)
+            .SetUIActive(!1), this.GetText(8)
+            .SetUIActive(!1), this.GetTexture(3)
+            .SetUIActive(!1);
+        this.GetText(5)
+            .SetText("test/残鸣初奏");
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
-            e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(1 === e ? "PlotPhoto_Male" : "PlotPhoto_Female");
+            e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(1 === e ? "PlotPhoto_Male" :
+                "PlotPhoto_Female");
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture, e => {
-            e?.IsValid() && (this.GetTexture(3).SetTexture(e), this.GetTexture(3).SetUIActive(!0))
+            e?.IsValid() && (this.GetTexture(3)
+                .SetTexture(e), this.GetTexture(3)
+                .SetUIActive(!0))
         })
     }
     OnBeforeDestroy() {

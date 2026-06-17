@@ -11,7 +11,9 @@ class SpecialEnergyBarAoGuSiTaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
         super(...arguments), this.wUd = [], this.dJs = [], this.LUd = -1
     }
     OnInitData() {
-        this.wUd.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(130601)), this.wUd.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(130602))
+        this.wUd.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(
+            130601)), this.wUd.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData
+            .GetSpecialEnergyBarInfo(130602))
     }
     async InitKeyItem(e) {
         if (await super.InitKeyItem(e), !Info_1.Info.IsInTouch()) {
@@ -19,7 +21,8 @@ class SpecialEnergyBarAoGuSiTaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
             var t = [];
             for (const a of this.wUd) {
                 var r = new SpecialEnergyBarKeyItem_1.SpecialEnergyBarKeyItem;
-                r.SetConfig(a), this.dJs.push(r), this.ExtraKeyItemList.push(r), t.push(r.CreateThenShowByResourceIdAsync("UiItem_EnergyBarHotKey", e))
+                r.SetConfig(a), this.dJs.push(r), this.ExtraKeyItemList.push(r), t.push(r
+                    .CreateThenShowByResourceIdAsync("UiItem_EnergyBarHotKey", e))
             }
             await Promise.all(t)
         }

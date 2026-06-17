@@ -11,7 +11,9 @@ class CommonGameplayExchangeShopItemProxy extends AbstractGameplayShopItemProxy_
         super(...arguments), this.GoodsData = void 0
     }
     UpdateFromPayShopGoods(t) {
-        this.GoodsData = t, this.UpdateBottomBgVisible(), this.UpdateRaycastTarget(), this.UpdateRedDot(), this.UpdatePriceData(), this.UpdateItemName(), this.UpdateQualityData(), this.UpdateItemIconData(), this.UpdateSoldOutData()
+        this.GoodsData = t, this.UpdateBottomBgVisible(), this.UpdateRaycastTarget(), this.UpdateRedDot(), this
+            .UpdatePriceData(), this.UpdateItemName(), this.UpdateQualityData(), this.UpdateItemIconData(), this
+            .UpdateSoldOutData()
     }
     UpdateBottomBgVisible() {
         this.BottomBgVisible = !1
@@ -26,17 +28,23 @@ class CommonGameplayExchangeShopItemProxy extends AbstractGameplayShopItemProxy_
         this.PriceItemVisible = !1
     }
     UpdateItemName() {
-        this.GoodsData && this.ItemNameTextData.SetContent(this.GoodsData.GetGoodsData().GetGoodsName(LanguageSystem_1.LanguageSystem.PackageLanguage))
+        this.GoodsData && this.ItemNameTextData.SetContent(this.GoodsData.GetGoodsData()
+            .GetGoodsName(LanguageSystem_1.LanguageSystem.PackageLanguage))
     }
     UpdateQualityData() {
         var t;
-        this.GoodsData && (t = this.GoodsData.GetItemData()) && (t = ModelManager_1.ModelManager.PayShopModel.GetPayShopItemQualitySpriteByItemIdAndQuality(t.ItemId, t.Quality), this.QualitySpritePath = t)
+        this.GoodsData && (t = this.GoodsData.GetItemData()) && (t = ModelManager_1.ModelManager.PayShopModel
+            .GetPayShopItemQualitySpriteByItemIdAndQuality(t.ItemId, t.Quality), this.QualitySpritePath = t)
     }
     UpdateItemIconData() {
-        this.GoodsData && (this.ItemId = this.GoodsData.GetGoodsData().ItemId)
+        this.GoodsData && (this.ItemId = this.GoodsData.GetGoodsData()
+            .ItemId)
     }
     UpdateSoldOutData() {
-        this.GoodsData && (this.SoldOutItemVisible = this.GoodsData.IsLimitGoods() && this.GoodsData.IsSoldOut(), this.SoldOutItemVisible) && (this.GoodsData.CheckIfMonthCardItem() ? this.SoldOutTextData.SetData(new LguiUtil_1.TableTextArgNew("MonthlyCardMax")) : this.SoldOutTextData.SetData(new LguiUtil_1.TableTextArgNew("SoldOut")))
+        this.GoodsData && (this.SoldOutItemVisible = this.GoodsData.IsLimitGoods() && this.GoodsData
+        .IsSoldOut(), this.SoldOutItemVisible) && (this.GoodsData.CheckIfMonthCardItem() ? this
+            .SoldOutTextData.SetData(new LguiUtil_1.TableTextArgNew("MonthlyCardMax")) : this
+            .SoldOutTextData.SetData(new LguiUtil_1.TableTextArgNew("SoldOut")))
     }
 }
 exports.CommonGameplayExchangeShopItemProxy = CommonGameplayExchangeShopItemProxy;

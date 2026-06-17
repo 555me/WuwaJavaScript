@@ -24,23 +24,28 @@ class MapTravelSubViewButton extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetNameTextId(e) {
-        this.GetText(1).ShowTextNew(e)
+        this.GetText(1)
+            .ShowTextNew(e)
     }
     SetItemDone(e) {
-        this.GetItem(7).SetUIActive(e)
+        this.GetItem(7)
+            .SetUIActive(e)
     }
     SetItemNew(e) {
-        this.GetItem(8).SetUIActive(e)
+        this.GetItem(8)
+            .SetUIActive(e)
     }
     SetProgressText(e) {
-        this.GetText(2).SetText(e)
+        this.GetText(2)
+            .SetText(e)
     }
     SetProgressTextChangeColor(e) {
         var t = this.GetText(2);
         t.SetChangeColor(e, t.changeColor)
     }
     RefreshRedDot(e) {
-        this.GetItem(6).SetUIActive(e)
+        this.GetItem(6)
+            .SetUIActive(e)
     }
     GetIconItem() {
         return this.GetItem(4)

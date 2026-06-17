@@ -7,17 +7,19 @@ const CustomPromise_1 = require("../../../../../Core/Common/CustomPromise"),
     ModelManager_1 = require("../../../../Manager/ModelManager");
 class PhantomArenaBattleData {
     constructor() {
-        this.gD1 = new Map, this.CD1 = new Map, this.DU1 = new Map, this.PrepareLoadingPromise = void 0, this.UU1 = (t, e) => {
-            t = this.DU1.get(t), e = this.DU1.get(e);
-            return t.ConfigCost === e.ConfigCost ? -1 : e.ConfigCost - t.ConfigCost
-        }
+        this.gD1 = new Map, this.CD1 = new Map, this.DU1 = new Map, this.PrepareLoadingPromise = void 0, this.UU1 =
+            (t, e) => {
+                t = this.DU1.get(t), e = this.DU1.get(e);
+                return t.ConfigCost === e.ConfigCost ? -1 : e.ConfigCost - t.ConfigCost
+            }
     }
     SetNpcMonsterEntityData(t) {
         this.gD1.clear();
         for (const i of Object.keys(t)) {
             var e = Number(i),
                 r = MathUtils_1.MathUtils.LongToNumber(t[i]),
-                e = (this.gD1.set(e, r), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetCardDataByFightId(e));
+                e = (this.gD1.set(e, r), ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData
+                    .GetCardDataByFightId(e));
             this.DU1.set(r, e)
         }
     }
@@ -26,7 +28,8 @@ class PhantomArenaBattleData {
         for (const i of Object.keys(t)) {
             var e = Number(i),
                 r = MathUtils_1.MathUtils.LongToNumber(t[i]),
-                e = (this.CD1.set(e, r), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetCardDataByFightId(e));
+                e = (this.CD1.set(e, r), ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData
+                    .GetCardDataByFightId(e));
             this.DU1.set(r, e)
         }
     }

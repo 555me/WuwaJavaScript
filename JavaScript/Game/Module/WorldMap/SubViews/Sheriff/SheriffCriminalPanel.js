@@ -21,13 +21,14 @@ class SheriffCriminalPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
             return e.ClickCallBack = this.WI0, e
         }, this.WI0 = e => {
             const i = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(e.AnomalyId);
-            i && (0 === i.State ? ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenAnomalyConditionView(e.AnomalyId) : this.Close(() => {
-                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate, {
-                    MarkId: i.MarkId,
-                    MarkType: 49,
-                    Focal: !0
-                })
-            }))
+            i && (0 === i.State ? ActivityControllerHolder_1.ActivityControllerHolder.SheriffController
+                ?.OpenAnomalyConditionView(e.AnomalyId) : this.Close(() => {
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate, {
+                        MarkId: i.MarkId,
+                        MarkType: 49,
+                        Focal: !0
+                    })
+                }))
         }
     }
     GetResourceId() {
@@ -44,10 +45,20 @@ class SheriffCriminalPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
     }
     async OnBeforeStartAsync() {
         var e, i;
-        this.ryi(), this.UiBgItem && (await this.UiBgItem.CreateByResourceIdAsync("UiView_SkyEyeMapMain", this.ParentUiItem, this.UsePool), e = this.GetOriginalActor().GetComponentByClass(UE.UIItem.StaticClass()), this.UiBgItem.AttachItem(e, this.GetRootItem()), this.UiBgItem.SetPopupViewBase(), this.UiBgItem.OverrideBackBtnCallBack(this.Close), e = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_IconMapMonster"), this.UiBgItem.SetTitleIcon(e), i = (e = ModelManager_1.ModelManager.SheriffModel.GetCriminalProgress()).ArrestedCount, e = e.TotalCount, i = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("FunctionMap_Content_1"), i.toString(), e.toString()), this.UiBgItem.SetTitleText(i), this.AddChild(this.UiBgItem))
+        this.ryi(), this.UiBgItem && (await this.UiBgItem.CreateByResourceIdAsync("UiView_SkyEyeMapMain", this
+                .ParentUiItem, this.UsePool), e = this.GetOriginalActor()
+            .GetComponentByClass(UE.UIItem.StaticClass()), this.UiBgItem.AttachItem(e, this.GetRootItem()),
+            this.UiBgItem.SetPopupViewBase(), this.UiBgItem.OverrideBackBtnCallBack(this.Close), e =
+            ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_IconMapMonster"), this
+            .UiBgItem.SetTitleIcon(e), i = (e = ModelManager_1.ModelManager.SheriffModel
+                .GetCriminalProgress())
+            .ArrestedCount, e = e.TotalCount, i = StringUtils_1.StringUtils.Format(MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew("FunctionMap_Content_1"), i.toString(), e.toString()),
+            this.UiBgItem.SetTitleText(i), this.AddChild(this.UiBgItem))
     }
     ryi() {
-        this.Spt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.V2e)
+        this.Spt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1)
+            .GetOwner(), this.V2e)
     }
     OnShowWorldMapSecondaryUi(e) {
         e = ModelManager_1.ModelManager.SheriffModel.GetCriminalList(e);
@@ -58,7 +69,11 @@ class SheriffCriminalPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
             t = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(i.AnomalyId),
             n = this.QI0(r?.State),
             o = this.QI0(t?.State);
-        return n !== o ? n - o : 0 === n && r && t && r.Progress !== t.Progress ? t.Progress - r.Progress : (o = ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(e.CriminalId)?.Priority ?? 0, (ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(i.CriminalId)?.Priority ?? 0) - o)
+        return n !== o ? n - o : 0 === n && r && t && r.Progress !== t.Progress ? t.Progress - r.Progress : (o =
+            ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(e.CriminalId)
+            ?.Priority ?? 0, (ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(i
+                    .CriminalId)
+                ?.Priority ?? 0) - o)
     }
     QI0(e) {
         switch (e) {

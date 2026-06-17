@@ -4,7 +4,10 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbTimedStrikeDevice = void 0;
 class FbTimedStrikeDevice {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.nWh = !1, this.Fke = 0, this.sWh = !1, this.aWh = 0, this.hWh = !1, this.lWh = 0, this.cCc = !1, this.uCc = 0, this.Tuh = !1, this.buh = 0, this.Jgc = !1, this.Zgc = 0, this.eCc = !1, this.tCc = 0, this.Su1 = !1, this.Mu1 = 0, this.uk1 = !1, this.ck1 = 0, this.dk1 = !1, this.mk1 = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.nWh = !1, this.Fke = 0, this.sWh = !1, this
+            .aWh = 0, this.hWh = !1, this.lWh = 0, this.cCc = !1, this.uCc = 0, this.Tuh = !1, this.buh = 0, this
+            .Jgc = !1, this.Zgc = 0, this.eCc = !1, this.tCc = 0, this.Su1 = !1, this.Mu1 = 0, this.uk1 = !1, this
+            .ck1 = 0, this.dk1 = !1, this.mk1 = 0
     }
     static Create(t) {
         if (t) return new FbTimedStrikeDevice(t)

@@ -10,16 +10,22 @@ class MapSceneGameplayUnlock extends MapLifeEventListener_1.MapLifeEventListener
         super(...arguments), this.Pe = void 0
     }
     OnWorldMapBeforeShow() {
-        this.Pe = ModelManager_1.ModelManager.MapModel.MapLifeEventListenerTriggerMap.get(0).Data;
+        this.Pe = ModelManager_1.ModelManager.MapModel.MapLifeEventListenerTriggerMap.get(0)
+            .Data;
         var e = [],
             r = this.TargetExpressionMap.GetMarkItemsByType(19),
             t = this.TargetExpressionMap.GetMarkItemsByType(10);
         r && e.push(...r.values()), t && e.push(...t.values()), e.forEach(e => {
-            e && e.MarkConfig && (e.IsCanShowView = !1, e.ViewUpdateAsync(GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation()))
+            e && e.MarkConfig && (e.IsCanShowView = !1, e.ViewUpdateAsync(GeneralLogicTreeUtil_1
+                .GeneralLogicTreeUtil.GetPlayerLocation()))
         })
     }
     OnWorldMapAfterShow() {
-        this.TargetExpressionMap.HandleSceneGamePlayMarkItemOpen(19, this.Pe.RelativeType, this.Pe.RelativeSubType), this.TargetExpressionMap.HandleSceneGamePlayMarkItemOpen(10, this.Pe.RelativeType, this.Pe.RelativeSubType), ModelManager_1.ModelManager.MapModel.MapLifeEventListenerTriggerMap.get(0).State = !1
+        this.TargetExpressionMap.HandleSceneGamePlayMarkItemOpen(19, this.Pe.RelativeType, this.Pe
+                .RelativeSubType), this.TargetExpressionMap.HandleSceneGamePlayMarkItemOpen(10, this.Pe
+                .RelativeType, this.Pe.RelativeSubType), ModelManager_1.ModelManager.MapModel
+            .MapLifeEventListenerTriggerMap.get(0)
+            .State = !1
     }
 }
 exports.MapSceneGameplayUnlock = MapSceneGameplayUnlock;

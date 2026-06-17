@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbAddBuffToEntity = void 0;
 class FbAddBuffToEntity {
     constructor(t) {
-        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.V1h = !1, this.j1h = void 0, this.Vph = !1, this.jph = void 0, this.Hph = !1, this.Wph = void 0
+        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.V1h = !1, this.j1h = void 0, this.Vph = !1, this
+            .jph = void 0, this.Hph = !1, this.Wph = void 0
     }
     static Create(t) {
         if (t) return new FbAddBuffToEntity(t)
@@ -35,7 +36,8 @@ class FbAddBuffToEntity {
             this.Hph = !0, this.Wph = new Array;
             var i = this.FbDataInternal.persistOnOfflineBuffIdsLength();
             if (i)
-                for (let t = 0; t < i; ++t) this.Wph.push(Number(this.FbDataInternal.persistOnOfflineBuffIds(t) ?? 0))
+                for (let t = 0; t < i; ++t) this.Wph.push(Number(this.FbDataInternal.persistOnOfflineBuffIds(t) ??
+                    0))
         }
         return this.Wph
     }

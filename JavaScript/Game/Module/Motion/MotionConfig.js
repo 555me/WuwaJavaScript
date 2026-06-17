@@ -37,22 +37,28 @@ class MotionConfig extends ConfigBase_1.ConfigBase {
         if (o) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o?.Content)
     }
     GetMotionUnLockConditionGroup(o) {
-        return this.GetMotionConfig(o)?.CondGroupId
+        return this.GetMotionConfig(o)
+            ?.CondGroupId
     }
     GetMotionRoleId(o) {
-        return this.GetMotionConfig(o)?.RoleId
+        return this.GetMotionConfig(o)
+            ?.RoleId
     }
     GetMotionType(o) {
-        return this.GetMotionConfig(o)?.Type
+        return this.GetMotionConfig(o)
+            ?.Type
     }
     GetMotionSort(o) {
-        return this.GetMotionConfig(o)?.Sort
+        return this.GetMotionConfig(o)
+            ?.Sort
     }
     GetMotionImg(o) {
-        return this.GetMotionConfig(o)?.MotionImg
+        return this.GetMotionConfig(o)
+            ?.MotionImg
     }
     GetMotionAnimation(o) {
-        return this.GetMotionConfig(o)?.AniMontage
+        return this.GetMotionConfig(o)
+            ?.AniMontage
     }
 }
 exports.MotionConfig = MotionConfig;

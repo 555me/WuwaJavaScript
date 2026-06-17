@@ -8,7 +8,8 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
 class OpenSystemTetrisBoardGameEndlessLevel extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, t) {
         e = e.BoardId;
-        return !!ConfigManager_1.ConfigManager.ActivityTetrisConfig?.GetLevelConfig(e) && (await TetrisController_1.TetrisController.OpenEndlessTetris(e), !0)
+        return !!ConfigManager_1.ConfigManager.ActivityTetrisConfig?.GetLevelConfig(e) && (
+            await TetrisController_1.TetrisController.OpenEndlessTetris(e), !0)
     }
     GetViewName(e, t) {
         return "TetrisPlayView"

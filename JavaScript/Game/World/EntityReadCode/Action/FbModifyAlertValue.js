@@ -6,7 +6,8 @@ const UnionAlertValueChangeSpeedHelper_1 = require("./UnionAlertValueChangeSpeed
     UnionSetAlertValueTypeHelper_1 = require("./UnionSetAlertValueTypeHelper");
 class FbModifyAlertValue {
     constructor(e) {
-        this.FbDataInternal = e, this.u_h = !1, this.f8o = void 0, this.Yph = !1, this.zph = 0, this.Pvh = !1, this.Uvh = void 0, this.XSh = !1, this.YSh = void 0
+        this.FbDataInternal = e, this.u_h = !1, this.f8o = void 0, this.Yph = !1, this.zph = 0, this.Pvh = !1, this
+            .Uvh = void 0, this.XSh = !1, this.YSh = void 0
     }
     static Create(e) {
         if (e) return new FbModifyAlertValue(e)
@@ -19,11 +20,18 @@ class FbModifyAlertValue {
     }
     get SetType() {
         var e, t;
-        return !this.Pvh && (this.Pvh = !0, e = this.FbDataInternal.setTypeType(), t = UnionSetAlertValueTypeHelper_1.UnionSetAlertValueTypeHelper.GetUnionSetAlertValueTypeObject(e)) && (this.Uvh = UnionSetAlertValueTypeHelper_1.UnionSetAlertValueTypeHelper.ReadUnionSetAlertValueType(e, this.FbDataInternal.setType(t))), this.Uvh
+        return !this.Pvh && (this.Pvh = !0, e = this.FbDataInternal.setTypeType(), t =
+            UnionSetAlertValueTypeHelper_1.UnionSetAlertValueTypeHelper.GetUnionSetAlertValueTypeObject(e)) && (
+            this.Uvh = UnionSetAlertValueTypeHelper_1.UnionSetAlertValueTypeHelper.ReadUnionSetAlertValueType(e,
+                this.FbDataInternal.setType(t))), this.Uvh
     }
     get ChangeSpeed() {
         var e, t;
-        return !this.XSh && (this.XSh = !0, e = this.FbDataInternal.changeSpeedType(), t = UnionAlertValueChangeSpeedHelper_1.UnionAlertValueChangeSpeedHelper.GetUnionAlertValueChangeSpeedObject(e)) && (this.YSh = UnionAlertValueChangeSpeedHelper_1.UnionAlertValueChangeSpeedHelper.ReadUnionAlertValueChangeSpeed(e, this.FbDataInternal.changeSpeed(t))), this.YSh
+        return !this.XSh && (this.XSh = !0, e = this.FbDataInternal.changeSpeedType(), t =
+            UnionAlertValueChangeSpeedHelper_1.UnionAlertValueChangeSpeedHelper
+            .GetUnionAlertValueChangeSpeedObject(e)) && (this.YSh = UnionAlertValueChangeSpeedHelper_1
+            .UnionAlertValueChangeSpeedHelper.ReadUnionAlertValueChangeSpeed(e, this.FbDataInternal.changeSpeed(
+                t))), this.YSh
     }
 }
 exports.FbModifyAlertValue = FbModifyAlertValue;

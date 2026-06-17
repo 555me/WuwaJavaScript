@@ -20,7 +20,8 @@ class NewSoundLordItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(3)?.SetUIActive(!1)
+        this.GetText(3)
+            ?.SetUIActive(!1)
     }
     Update(e) {
         e = e.DetectRecordData;
@@ -29,11 +30,18 @@ class NewSoundLordItem extends UiPanelBase_1.UiPanelBase {
                 t = this.GetText(0),
                 t = (LguiUtil_1.LguiUtil.SetLocalTextNew(t, r.Name), this.GetTexture(1));
             const i = r.AdditionalId;
-            e.IsLock ? (this.SetTextureShowUntilLoaded(r.LockBigIcon, t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "LordGymDifficulty", "0/" + ModelManager_1.ModelManager.LordGymModel?.GetGymCanFightMaxLevel(i).toString())) : (this.SetTextureShowUntilLoaded(r.BigIcon, t), LordGymController_1.LordGymController.LordGymInfoRequest().finally(() => {
-                var e = ModelManager_1.ModelManager.LordGymModel.GetGymCanFightMaxLevelWithoutLockCondition(i),
-                    r = ModelManager_1.ModelManager.LordGymModel.GetHasFinishLord(i);
-                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "NewSoundLordGymDifficulty", r, e)
-            }))
+            e.IsLock ? (this.SetTextureShowUntilLoaded(r.LockBigIcon, t), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(2), "LordGymDifficulty", "0/" + ModelManager_1.ModelManager.LordGymModel
+                ?.GetGymCanFightMaxLevel(i)
+                .toString())) : (this.SetTextureShowUntilLoaded(r.BigIcon, t), LordGymController_1
+                .LordGymController.LordGymInfoRequest()
+                .finally(() => {
+                    var e = ModelManager_1.ModelManager.LordGymModel
+                        .GetGymCanFightMaxLevelWithoutLockCondition(i),
+                        r = ModelManager_1.ModelManager.LordGymModel.GetHasFinishLord(i);
+                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "NewSoundLordGymDifficulty", r,
+                        e)
+                }))
         }
     }
 }

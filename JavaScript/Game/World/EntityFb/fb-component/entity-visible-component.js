@@ -12,10 +12,12 @@ class EntityVisibleComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityVisibleComponent(t, i) {
-        return (i || new EntityVisibleComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityVisibleComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityVisibleComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityVisibleComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityVisibleComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -39,7 +41,8 @@ class EntityVisibleComponent {
     }
     visibleConditions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 14);
-        return s ? (i || new visible_condition_group_js_1.VisibleConditionGroup).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new visible_condition_group_js_1.VisibleConditionGroup)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     visibleConditionsLength() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -85,7 +88,11 @@ class EntityVisibleComponent {
         return t.endObject()
     }
     static createEntityVisibleComponent(t, i, s, e, n, o, r, a) {
-        return EntityVisibleComponent.startEntityVisibleComponent(t), EntityVisibleComponent.addDisabled(t, i), EntityVisibleComponent.addDelayChange(t, s), EntityVisibleComponent.addUseFadeEffect(t, e), EntityVisibleComponent.addUseCutEffect(t, n), EntityVisibleComponent.addUseHolographicEffect(t, o), EntityVisibleComponent.addVisibleConditions(t, r), EntityVisibleComponent.addCustomVisibleRange(t, a), EntityVisibleComponent.endEntityVisibleComponent(t)
+        return EntityVisibleComponent.startEntityVisibleComponent(t), EntityVisibleComponent.addDisabled(t, i),
+            EntityVisibleComponent.addDelayChange(t, s), EntityVisibleComponent.addUseFadeEffect(t, e),
+            EntityVisibleComponent.addUseCutEffect(t, n), EntityVisibleComponent.addUseHolographicEffect(t, o),
+            EntityVisibleComponent.addVisibleConditions(t, r), EntityVisibleComponent.addCustomVisibleRange(t, a),
+            EntityVisibleComponent.endEntityVisibleComponent(t)
     }
 }
 exports.EntityVisibleComponent = EntityVisibleComponent;

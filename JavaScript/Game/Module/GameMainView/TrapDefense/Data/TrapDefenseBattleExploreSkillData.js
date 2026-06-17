@@ -17,8 +17,12 @@ class TrapDefenseBattleExploreSkillData extends TrapDefenseBattleSkillData_1.Tra
     }
     RefreshSkillTexturePath() {
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(SKILL_NONE_PATH),
-            t = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseItemByExploreToolId(this.ExploreSkillId);
-        !t || !(t = ModelManager_1.ModelManager.TrapDefenseModel?.BattleInventoryData.GetItemData(t.Id)) || t.InventoryCount <= 0 ? this.SkillTexturePath = e : (this.SkillTexturePath = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillIcon, this.SkillTexturePath || (this.Config ? this.SkillTexturePath = this.Config.SkillIcon : this.SkillTexturePath = e))
+            t = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseItemByExploreToolId(this
+                .ExploreSkillId);
+        !t || !(t = ModelManager_1.ModelManager.TrapDefenseModel?.BattleInventoryData.GetItemData(t.Id)) || t
+            .InventoryCount <= 0 ? this.SkillTexturePath = e : (this.SkillTexturePath = ModelManager_1
+                .ModelManager.RouletteModel.CurrentExploreSkillIcon, this.SkillTexturePath || (this.Config ?
+                    this.SkillTexturePath = this.Config.SkillIcon : this.SkillTexturePath = e))
     }
     IsEnableLongPress() {
         return !0
@@ -33,23 +37,34 @@ class TrapDefenseBattleExploreSkillData extends TrapDefenseBattleSkillData_1.Tra
         return this.IsSkillInItemUseBuffCd() || this.IsSkillInItemUseSkillCd()
     }
     IsSkillInItemUseBuffCd() {
-        return !(!this.cWc || this.IsExploreAsFight) && ModelManager_1.ModelManager.RouletteModel.IsEquipItemInBuffCd()
+        return !(!this.cWc || this.IsExploreAsFight) && ModelManager_1.ModelManager.RouletteModel
+            .IsEquipItemInBuffCd()
     }
     IsSkillInItemUseSkillCd() {
         if (this.cWc && this.CharacterSkillCdComponent && !this.IsExploreAsFight) {
-            var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(ModelManager_1.ModelManager.RouletteModel.CurrentEquipItemId)?.Parameters.get(ItemDefines_1.EItemFunctionType.UseExploreSkill);
-            if (e) return 0 < this.CharacterSkillCdComponent.GetGroupSkillCdInfo(e)?.CurRemainingCd - TimeUtil_1.TimeUtil.TimeDeviation
+            var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(ModelManager_1.ModelManager
+                    .RouletteModel.CurrentEquipItemId)
+                ?.Parameters.get(ItemDefines_1.EItemFunctionType.UseExploreSkill);
+            if (e) return 0 < this.CharacterSkillCdComponent.GetGroupSkillCdInfo(e)
+                ?.CurRemainingCd - TimeUtil_1.TimeUtil.TimeDeviation
         }
         return !1
     }
     GetEquippedItemUsingBuffCd() {
         var e, t;
-        return this.cWc ? (e = ModelManager_1.ModelManager.RouletteModel.CurrentEquipItemId, [(t = ModelManager_1.ModelManager.BuffItemModel).GetBuffItemRemainCdTime(e), t.GetBuffItemTotalCdTime(e)]) : [0, 0]
+        return this.cWc ? (e = ModelManager_1.ModelManager.RouletteModel.CurrentEquipItemId, [(t =
+                ModelManager_1.ModelManager.BuffItemModel)
+            .GetBuffItemRemainCdTime(e), t.GetBuffItemTotalCdTime(e)
+        ]) : [0, 0]
     }
     GetEquippedItemUsingSkillCd() {
         if (this.cWc && this.CharacterSkillCdComponent) {
-            var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(ModelManager_1.ModelManager.RouletteModel.CurrentEquipItemId)?.Parameters.get(ItemDefines_1.EItemFunctionType.UseExploreSkill);
-            if (e) return [(e = this.CharacterSkillCdComponent.GetGroupSkillCdInfo(e)).CurRemainingCd, e.CurMaxCd]
+            var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(ModelManager_1.ModelManager
+                    .RouletteModel.CurrentEquipItemId)
+                ?.Parameters.get(ItemDefines_1.EItemFunctionType.UseExploreSkill);
+            if (e) return [(e = this.CharacterSkillCdComponent.GetGroupSkillCdInfo(e))
+                .CurRemainingCd, e.CurMaxCd
+            ]
         }
         return [0, 0]
     }
@@ -61,7 +76,8 @@ class TrapDefenseBattleExploreSkillData extends TrapDefenseBattleSkillData_1.Tra
         this.ExploreSkillId = e, this.SetExploreSkillChange(t), this.RefreshSkillTexturePath()
     }
     RefreshSkillCd() {
-        this.cWc && !this.IsExploreAsFight && (this.IsEquippedItemBanReqUse() || this.IsSkillInItemUseCd()) ? this.IsEnableInternal = !1 : super.RefreshSkillCd()
+        this.cWc && !this.IsExploreAsFight && (this.IsEquippedItemBanReqUse() || this.IsSkillInItemUseCd()) ?
+            this.IsEnableInternal = !1 : super.RefreshSkillCd()
     }
 }
 exports.TrapDefenseBattleExploreSkillData = TrapDefenseBattleExploreSkillData;

@@ -14,7 +14,11 @@ class FishingTagItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        0 === e ? this.SetActive(!1) : (e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPointConfigById(e), e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTagConfig(e.UnlockTech), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), e = UE.Color.FromHex(e.Color), this.GetSprite(1).SetColor(e), this.SetActive(!0))
+        0 === e ? this.SetActive(!1) : (e = ConfigManager_1.ConfigManager.FishingConfig
+            .GetFishingPointConfigById(e), e = ConfigManager_1.ConfigManager.FishingConfig
+            .GetFishingTagConfig(e.UnlockTech), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e
+            .Name), e = UE.Color.FromHex(e.Color), this.GetSprite(1)
+            .SetColor(e), this.SetActive(!0))
     }
 }
 exports.FishingTagItem = FishingTagItem;

@@ -11,11 +11,19 @@ class RouletteMainViewProxy extends RouletteMainViewProxyBase_1.RouletteMainView
         super(...arguments), this.Cpo = void 0, this.gpo = void 0
     }
     OnGetRouletteComponent() {
-        return 0 === this.RouletteType ? (this.Cpo || (this.Cpo = new RouletteComponentMain_1.RouletteComponentMainExplore, this.Cpo.RegisterViewProxy(this), this.Cpo.SetRootActor(this.View.RouletteUiItem.GetOwner(), !0)), this.Cpo) : (this.gpo || (this.gpo = new RouletteComponentMain_1.RouletteComponentMainFunction, this.gpo.RegisterViewProxy(this), this.gpo.SetRootActor(this.View.RouletteUiItem.GetOwner(), !0)), this.gpo)
+        return 0 === this.RouletteType ? (this.Cpo || (this.Cpo = new RouletteComponentMain_1
+            .RouletteComponentMainExplore, this.Cpo.RegisterViewProxy(this), this.Cpo.SetRootActor(this
+                .View.RouletteUiItem.GetOwner(), !0)), this.Cpo) : (this.gpo || (this.gpo =
+            new RouletteComponentMain_1.RouletteComponentMainFunction, this.gpo.RegisterViewProxy(this),
+            this.gpo.SetRootActor(this.View.RouletteUiItem.GetOwner(), !0)), this.gpo)
     }
     OnCanOpenView() {
         var e;
-        return Info_1.Info.IsInGamepad() ? ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!0) || ModelManager_1.ModelManager.RouletteModel.IsFunctionRouletteOpen() : 0 === (e = ModelManager_1.ModelManager.RouletteModel.GetRouletteActionOpenConfig(this.ActionType)) ? ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!0) : 1 !== e || ModelManager_1.ModelManager.RouletteModel.IsFunctionRouletteOpen()
+        return Info_1.Info.IsInGamepad() ? ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!
+            0) || ModelManager_1.ModelManager.RouletteModel.IsFunctionRouletteOpen() : 0 === (e = ModelManager_1
+                .ModelManager.RouletteModel.GetRouletteActionOpenConfig(this.ActionType)) ? ModelManager_1
+            .ModelManager.RouletteModel.IsExploreRouletteOpen(!0) : 1 !== e || ModelManager_1.ModelManager
+            .RouletteModel.IsFunctionRouletteOpen()
     }
     OnGetRouletteType() {
         var e = ModelManager_1.ModelManager.RouletteModel.GetRouletteActionOpenConfig(this.ActionType),
@@ -35,7 +43,8 @@ class RouletteMainViewProxy extends RouletteMainViewProxyBase_1.RouletteMainView
     }
     OnRouletteTypeSwitch() {
         var e = 0 === this.RouletteType;
-        this.RouletteType = e ? 1 : 0, ModelManager_1.ModelManager.RouletteModel.SaveRouletteActionOpenConfig(this.ActionType, this.RouletteType)
+        this.RouletteType = e ? 1 : 0, ModelManager_1.ModelManager.RouletteModel.SaveRouletteActionOpenConfig(
+            this.ActionType, this.RouletteType)
     }
     GetToggle1State() {
         var e = 0 === this.RouletteType;
@@ -46,13 +55,18 @@ class RouletteMainViewProxy extends RouletteMainViewProxyBase_1.RouletteMainView
     }
     OnGetCanOpenAssembly(e) {
         let t = !0;
-        return t = 0 === e && ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(0).IsRouletteReplace() || 1 === e && ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(1).IsRouletteReplace() ? !1 : t
+        return t = 0 === e && ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(0)
+            .IsRouletteReplace() || 1 === e && ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap
+            .get(1)
+            .IsRouletteReplace() ? !1 : t
     }
     OnGetExploreRouletteDataMap() {
-        return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(0).GetRouletteDataMap()
+        return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(0)
+            .GetRouletteDataMap()
     }
     OnGetRouletteGridId(e, t) {
-        return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(this.RouletteType).GetRouletteGridId(e, t, !0)
+        return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(this.RouletteType)
+            .GetRouletteGridId(e, t, !0)
     }
     OnGetActionName() {
         var e = ModelManager_1.ModelManager.RouletteModel.GetRouletteActionName[this.ActionType];

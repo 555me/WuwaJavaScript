@@ -14,7 +14,9 @@ class DropCatchGameplayViewModel {
         this.qWg = t, this.GWg.length = 0;
         t = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchGameplayById(t);
         if (t)
-            for (const e of t.RewardIds) this.GWg.push(ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchRewardById(e)?.Score ?? 0)
+            for (const e of t.RewardIds) this.GWg.push(ConfigManager_1.ConfigManager.DropCatchConfig
+                ?.GetDropCatchRewardById(e)
+                ?.Score ?? 0)
     }
     AddScore(t) {
         this.IIn += t

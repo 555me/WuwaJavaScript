@@ -12,10 +12,12 @@ class NpcUiInteractOnGramophone {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsNpcUiInteractOnGramophone(t, i) {
-        return (i || new NpcUiInteractOnGramophone).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NpcUiInteractOnGramophone)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcUiInteractOnGramophone(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcUiInteractOnGramophone).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcUiInteractOnGramophone)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -39,15 +41,18 @@ class NpcUiInteractOnGramophone {
     }
     enterFlow(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     failedFlow(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     successFlow(t) {
         var i = this.bb.__offset(this.bb_pos, 18);
-        return i ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startNpcUiInteractOnGramophone(t) {
         t.startObject(8)

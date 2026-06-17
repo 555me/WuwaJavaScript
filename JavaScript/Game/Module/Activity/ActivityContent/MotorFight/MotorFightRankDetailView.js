@@ -30,10 +30,20 @@ class MotorFightRankDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+        .AMo);
         var i = this.OpenParam,
             t = [];
-        t.push(this.SetTextureAsync(i.TexturePath, this.GetTexture(2))), this.GetText(3)?.SetText(i.Name), this.GetText(4)?.SetText(i.Score.toString()), this.GetText(5)?.SetText(i.WaveNum.toString()), this.GetText(6)?.SetText(i.KillNum.toString()), this.GetText(7)?.SetText(i.BuffGateNum.toString()), this.qcg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(8), this.GetItem(9).GetOwner(), this.Bqe), t.push(this.qcg.RefreshByDataAsync(i.ItemList)), await Promise.all(t), this.GetItem(10)?.SetUIActive(0 === i.ItemList.length)
+        t.push(this.SetTextureAsync(i.TexturePath, this.GetTexture(2))), this.GetText(3)
+            ?.SetText(i.Name), this.GetText(4)
+            ?.SetText(i.Score.toString()), this.GetText(5)
+            ?.SetText(i.WaveNum.toString()), this.GetText(6)
+            ?.SetText(i.KillNum.toString()), this.GetText(7)
+            ?.SetText(i.BuffGateNum.toString()), this.qcg = new LoopScrollView_1.LoopScrollView(this
+                .GetLoopScrollViewComponent(8), this.GetItem(9)
+                .GetOwner(), this.Bqe), t.push(this.qcg.RefreshByDataAsync(i.ItemList)), await Promise.all(t),
+            this.GetItem(10)
+            ?.SetUIActive(0 === i.ItemList.length)
     }
 }
 exports.MotorFightRankDetailView = MotorFightRankDetailView;

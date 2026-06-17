@@ -12,10 +12,12 @@ class GroupFinishDestroy {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsGroupFinishDestroy(t, s) {
-        return (s || new GroupFinishDestroy).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new GroupFinishDestroy)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGroupFinishDestroy(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new GroupFinishDestroy).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new GroupFinishDestroy)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class GroupFinishDestroy {
     }
     switchSpecifiedStatus(t) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (t || new entity_state_js_1.EntityState).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new entity_state_js_1.EntityState)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startGroupFinishDestroy(t) {
         t.startObject(2)

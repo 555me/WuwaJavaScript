@@ -11,7 +11,8 @@ class TsAnimNotifyStateClearInputCache extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyEnd(e, t) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity.GetComponent(69)) && e.ClearInputCache(this.InputAction, this.InputState), !0
+        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity.GetComponent(
+            69)) && e.ClearInputCache(this.InputAction, this.InputState), !0
     }
 }
 exports.default = TsAnimNotifyStateClearInputCache;

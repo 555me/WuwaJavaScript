@@ -12,10 +12,13 @@ class OperationsAfterEntityGroupFailure {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsOperationsAfterEntityGroupFailure(t, r) {
-        return (r || new OperationsAfterEntityGroupFailure).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new OperationsAfterEntityGroupFailure)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOperationsAfterEntityGroupFailure(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new OperationsAfterEntityGroupFailure).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r ||
+                new OperationsAfterEntityGroupFailure)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isResetState() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class OperationsAfterEntityGroupFailure {
     }
     actions(t, r) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (r || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (r || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +54,9 @@ class OperationsAfterEntityGroupFailure {
         return t.endObject()
     }
     static createOperationsAfterEntityGroupFailure(t, r, i) {
-        return OperationsAfterEntityGroupFailure.startOperationsAfterEntityGroupFailure(t), OperationsAfterEntityGroupFailure.addIsResetState(t, r), OperationsAfterEntityGroupFailure.addActions(t, i), OperationsAfterEntityGroupFailure.endOperationsAfterEntityGroupFailure(t)
+        return OperationsAfterEntityGroupFailure.startOperationsAfterEntityGroupFailure(t),
+            OperationsAfterEntityGroupFailure.addIsResetState(t, r), OperationsAfterEntityGroupFailure.addActions(t,
+                i), OperationsAfterEntityGroupFailure.endOperationsAfterEntityGroupFailure(t)
     }
 }
 exports.OperationsAfterEntityGroupFailure = OperationsAfterEntityGroupFailure;

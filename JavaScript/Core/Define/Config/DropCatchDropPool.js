@@ -12,13 +12,16 @@ class DropCatchDropPool {
         return this.id()
     }
     get DropItemList() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.dropitemlistLength(), this.dropitemlistKey, this.dropitemlistValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.dropitemlistLength(), this.dropitemlistKey, this
+            .dropitemlistValue, this)
     }
     dropitemlistKey(t) {
-        return this.dropitemlist(t)?.key()
+        return this.dropitemlist(t)
+            ?.key()
     }
     dropitemlistValue(t) {
-        return this.dropitemlist(t)?.value()
+        return this.dropitemlist(t)
+            ?.value()
     }
     get DropInitPosX() {
         return this.dropinitposx()
@@ -36,7 +39,8 @@ class DropCatchDropPool {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsDropCatchDropPool(t, i) {
-        return (i || new DropCatchDropPool).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DropCatchDropPool)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -47,7 +51,8 @@ class DropCatchDropPool {
     }
     dropitemlist(t, i) {
         var r = this.J7.__offset(this.z7, 6);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     dropitemlistLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -78,7 +83,9 @@ class DropCatchDropPool {
     }
     timerangeArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.DropCatchDropPool = DropCatchDropPool;

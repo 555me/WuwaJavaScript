@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbShowHighlightExploreSkillIcon = void 0;
 class FbShowHighlightExploreSkillIcon {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.sbh = !1, this.abh = 0, this.I_h = !1, this.y6o = 0, this.UAh = !1, this.DAh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.sbh = !1, this.abh = 0, this.I_h = !1, this
+            .y6o = 0, this.UAh = !1, this.DAh = !1
     }
     static Create(t) {
         if (t) return new FbShowHighlightExploreSkillIcon(t)

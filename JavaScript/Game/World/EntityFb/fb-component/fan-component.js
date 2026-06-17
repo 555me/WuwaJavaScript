@@ -15,10 +15,12 @@ class FanComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFanComponent(t, i) {
-        return (i || new FanComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FanComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFanComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FanComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FanComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class FanComponent {
     }
     condition(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     rotateActor(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
@@ -62,11 +65,13 @@ class FanComponent {
     }
     effectConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (t || new fan_effect_config_js_1.FanEffectConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new fan_effect_config_js_1.FanEffectConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     effectByState(t, i) {
         var e = this.bb.__offset(this.bb_pos, 26);
-        return e ? (i || new fan_state_effect_js_1.FanStateEffect).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new fan_state_effect_js_1.FanStateEffect)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     effectByStateLength() {
         var t = this.bb.__offset(this.bb_pos, 26);

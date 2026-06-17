@@ -22,7 +22,8 @@ class MotorFightItemTips extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.Data = this.OpenParam;
         var t = new MotorFightItemDetailPanel_1.MotorFightItemDetailPanel;
-        await t.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), t.Refresh(this.Data)
+        await t.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner()), t.Refresh(this.Data)
     }
 }
 exports.MotorFightItemTips = MotorFightItemTips;

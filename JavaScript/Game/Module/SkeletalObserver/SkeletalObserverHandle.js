@@ -14,7 +14,9 @@ class SkeletalObserverHandle {
         return this.uSo?.Model
     }
     CreateSkeletalObserverHandle(e) {
-        this.uSo = ActorSystem_1.ActorSystem.Get(UE.TsSkeletalObserver_C.StaticClass(), new UE.TransformDouble, void 0), void 0 === this.uSo ? Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 27, "创建SkeletalObserver失败", ["useWay", e]) : this.uSo.Init(e)
+        this.uSo = ActorSystem_1.ActorSystem.Get(UE.TsSkeletalObserver_C.StaticClass(), new UE.TransformDouble,
+            void 0), void 0 === this.uSo ? Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 27,
+            "创建SkeletalObserver失败", ["useWay", e]) : this.uSo.Init(e)
     }
     ResetSkeletalObserverHandle() {
         this.uSo?.Destroy(), this.uSo = void 0

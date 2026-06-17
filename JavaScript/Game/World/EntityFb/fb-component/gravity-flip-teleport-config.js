@@ -13,10 +13,12 @@ class GravityFlipTeleportConfig {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsGravityFlipTeleportConfig(i, t) {
-        return (t || new GravityFlipTeleportConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new GravityFlipTeleportConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsGravityFlipTeleportConfig(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new GravityFlipTeleportConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new GravityFlipTeleportConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     gravityDirectionType() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +30,8 @@ class GravityFlipTeleportConfig {
     }
     safeLocation(i) {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? (i || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (i || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     static startGravityFlipTeleportConfig(i) {
         i.startObject(3)

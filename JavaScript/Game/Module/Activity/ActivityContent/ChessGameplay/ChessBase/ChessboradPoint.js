@@ -6,10 +6,12 @@ const Rotator_1 = require("../../../../../../Core/Utils/Math/Rotator"),
     Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
 class ChessboardPoint {
     constructor() {
-        this.xe = 0, this.aei = 0, this.UAe = Vector_1.Vector.Create(), this.hwe = Rotator_1.Rotator.Create(), this.iDC = void 0
+        this.xe = 0, this.aei = 0, this.UAe = Vector_1.Vector.Create(), this.hwe = Rotator_1.Rotator.Create(), this
+            .iDC = void 0
     }
     Init(t, o, s, r, i) {
-        this.xe = t, this.aei = i, this.UAe.DeepCopy(o), this.hwe.DeepCopy(s), r && (this.iDC = Rotator_1.Rotator.Create(), this.iDC.DeepCopy(r))
+        this.xe = t, this.aei = i, this.UAe.DeepCopy(o), this.hwe.DeepCopy(s), r && (this.iDC = Rotator_1.Rotator
+            .Create(), this.iDC.DeepCopy(r))
     }
     GetId() {
         return this.xe

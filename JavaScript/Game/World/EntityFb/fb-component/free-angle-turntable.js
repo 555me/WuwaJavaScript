@@ -12,10 +12,12 @@ class FreeAngleTurntable {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsFreeAngleTurntable(e, t) {
-        return (t || new FreeAngleTurntable).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new FreeAngleTurntable)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsFreeAngleTurntable(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FreeAngleTurntable).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FreeAngleTurntable)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class FreeAngleTurntable {
     }
     itemConfig(e, t) {
         var r = this.bb.__offset(this.bb_pos, 8);
-        return r ? (t || new free_angle_item_js_1.FreeAngleItem).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * e), this.bb) : void 0
+        return r ? (t || new free_angle_item_js_1.FreeAngleItem)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * e), this.bb) : void 0
     }
     itemConfigLength() {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -64,7 +67,9 @@ class FreeAngleTurntable {
         return e.endObject()
     }
     static createFreeAngleTurntable(e, t, r, n, i) {
-        return FreeAngleTurntable.startFreeAngleTurntable(e), FreeAngleTurntable.addType(e, t), FreeAngleTurntable.addRotationSpeed(e, r), FreeAngleTurntable.addItemConfig(e, n), FreeAngleTurntable.addIntervalAngle(e, i), FreeAngleTurntable.endFreeAngleTurntable(e)
+        return FreeAngleTurntable.startFreeAngleTurntable(e), FreeAngleTurntable.addType(e, t), FreeAngleTurntable
+            .addRotationSpeed(e, r), FreeAngleTurntable.addItemConfig(e, n), FreeAngleTurntable.addIntervalAngle(e,
+                i), FreeAngleTurntable.endFreeAngleTurntable(e)
     }
 }
 exports.FreeAngleTurntable = FreeAngleTurntable;

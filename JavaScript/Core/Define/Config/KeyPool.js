@@ -17,12 +17,14 @@ class KeyPool {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsKeyPool(t, s) {
-        return (s || new KeyPool).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new KeyPool)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id(t) {
         var s = this.J7.__offset(this.z7, 4),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetValidkeysAt(t) {
         return this.validkeys(t)
@@ -30,7 +32,8 @@ class KeyPool {
     validkeys(t, s) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     validkeysLength() {
         var t = this.J7.__offset(this.z7, 6);

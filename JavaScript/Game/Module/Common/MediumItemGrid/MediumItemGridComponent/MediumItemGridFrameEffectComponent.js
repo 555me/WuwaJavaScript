@@ -12,7 +12,8 @@ class MediumItemGridFrameEffectComponent extends MediumItemGridVisibleComponent_
         return "UiItem_ItemAFetterVfx"
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.SPe.PlayLevelSequenceByName("Loop")
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.SPe
+            .PlayLevelSequenceByName("Loop")
     }
 }
 exports.MediumItemGridFrameEffectComponent = MediumItemGridFrameEffectComponent;

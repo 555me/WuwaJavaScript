@@ -14,12 +14,16 @@ class RouletteGridFunction extends RouletteGridBase_1.RouletteGridBase {
             if (!t) return void(this.Data.Id = 0);
             this.Data.Name = t.FuncName;
             var r = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncMenuIconPathByConfig(t);
-            r.includes("Atlas") ? (this.IsIconTexture = !1, await this.LoadSpriteIcon(r)) : (this.IsIconTexture = !0, await this.LoadTextureIcon(r)), this.Data.ShowRedDot && void 0 !== t.UnlockCondition && (r = ModelManager_1.ModelManager.FunctionModel.GetFunctionItemRedDotName(t.UnlockCondition)) && (e = !0, this.BindRedDot(r))
+            r.includes("Atlas") ? (this.IsIconTexture = !1, await this.LoadSpriteIcon(r)) : (this
+                    .IsIconTexture = !0, await this.LoadTextureIcon(r)), this.Data.ShowRedDot && void 0 !== t
+                .UnlockCondition && (r = ModelManager_1.ModelManager.FunctionModel.GetFunctionItemRedDotName(t
+                    .UnlockCondition)) && (e = !0, this.BindRedDot(r))
         }
         e || this.SetRedDotVisible(!1)
     }
     OnSelect(e) {
-        e && this.IsDataValid() && ControllerHolder_1.ControllerHolder.RouletteController.FunctionOpenRequest(this.Data.Id)
+        e && this.IsDataValid() && ControllerHolder_1.ControllerHolder.RouletteController.FunctionOpenRequest(
+            this.Data.Id)
     }
 }
 exports.RouletteGridFunction = RouletteGridFunction;

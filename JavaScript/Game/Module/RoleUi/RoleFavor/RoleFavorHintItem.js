@@ -10,7 +10,8 @@ const UE = require("ue"),
 class RoleFavorHintItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, i) {
         super(), this.x_o = void 0, this.SPe = void 0, this.w_o = e => {
-            "Start" === e ? this.PlayHalfway() : "Move" === e ? this.PlayEnd() : "Close" === e && this.OnSequenceFinish()
+            "Start" === e ? this.PlayHalfway() : "Move" === e ? this.PlayEnd() : "Close" === e && this
+                .OnSequenceFinish()
         }, this.PlayStart = () => {
             this.SPe.PlayLevelSequenceByName("Start")
         }, this.PlayHalfway = () => {
@@ -33,7 +34,11 @@ class RoleFavorHintItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e, i;
-        this.B_o && (e = this.B_o.Exp, i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_IconA80_hgd_UI"), this.SetTextureByPath(i, this.GetTexture(0)), i = this.GetText(1), LguiUtil_1.LguiUtil.SetLocalText(i, "FavorExp"), this.GetText(2).SetText(String(e)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(this.w_o), this.PlayStart())
+        this.B_o && (e = this.B_o.Exp, i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                "T_IconA80_hgd_UI"), this.SetTextureByPath(i, this.GetTexture(0)), i = this.GetText(1),
+            LguiUtil_1.LguiUtil.SetLocalText(i, "FavorExp"), this.GetText(2)
+            .SetText(String(e)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem),
+            this.SPe.BindSequenceCloseEvent(this.w_o), this.PlayStart())
     }
     OnBeforeDestroy() {
         this.SPe?.Clear(), this.x_o = void 0, this.B_o = void 0

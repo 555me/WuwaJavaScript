@@ -55,7 +55,11 @@ function unionListToUnionBlackBoard(a, r, o) {
         default:
             return
     }
-}! function(a) {
-    a[a.NONE = 0] = "NONE", a[a.BlackBoardBoolean = 1] = "BlackBoardBoolean", a[a.BlackBoardEntityId = 2] = "BlackBoardEntityId", a[a.BlackBoardEntityPos = 3] = "BlackBoardEntityPos", a[a.BlackBoardFloat = 4] = "BlackBoardFloat", a[a.BlackBoardInt = 5] = "BlackBoardInt", a[a.BlackBoardString = 6] = "BlackBoardString", a[a.BlackBoardVector = 7] = "BlackBoardVector"
-}(UnionBlackBoard = exports.UnionBlackBoard || (exports.UnionBlackBoard = {})), exports.unionToUnionBlackBoard = unionToUnionBlackBoard, exports.unionListToUnionBlackBoard = unionListToUnionBlackBoard;
+}! function (a) {
+    a[a.NONE = 0] = "NONE", a[a.BlackBoardBoolean = 1] = "BlackBoardBoolean", a[a.BlackBoardEntityId = 2] =
+        "BlackBoardEntityId", a[a.BlackBoardEntityPos = 3] = "BlackBoardEntityPos", a[a.BlackBoardFloat = 4] =
+        "BlackBoardFloat", a[a.BlackBoardInt = 5] = "BlackBoardInt", a[a.BlackBoardString = 6] = "BlackBoardString", a[a
+            .BlackBoardVector = 7] = "BlackBoardVector"
+}(UnionBlackBoard = exports.UnionBlackBoard || (exports.UnionBlackBoard = {})), exports.unionToUnionBlackBoard =
+    unionToUnionBlackBoard, exports.unionListToUnionBlackBoard = unionListToUnionBlackBoard;
 //# sourceMappingURL=union-black-board.js.map

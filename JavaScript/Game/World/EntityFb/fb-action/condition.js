@@ -12,10 +12,12 @@ class Condition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCondition(t, i) {
-        return (i || new Condition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new Condition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new Condition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new Condition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     var1Type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,8 @@ class Condition {
         return t.endObject()
     }
     static createCondition(t, i, n, s, r, o) {
-        return Condition.startCondition(t), Condition.addVar1Type(t, i), Condition.addVar1(t, n), Condition.addVar2Type(t, s), Condition.addVar2(t, r), Condition.addCompare(t, o), Condition.endCondition(t)
+        return Condition.startCondition(t), Condition.addVar1Type(t, i), Condition.addVar1(t, n), Condition
+            .addVar2Type(t, s), Condition.addVar2(t, r), Condition.addCompare(t, o), Condition.endCondition(t)
     }
 }
 exports.Condition = Condition;

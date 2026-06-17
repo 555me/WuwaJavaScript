@@ -11,10 +11,12 @@ class EntityMatchPlayer {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityMatchPlayer(t, i) {
-        return (i || new EntityMatchPlayer).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityMatchPlayer)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityMatchPlayer(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityMatchPlayer).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityMatchPlayer)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class EntityMatchPlayer {
     }
     matchRoleOptionTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     matchRoleOption(t, i) {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -79,7 +83,9 @@ class EntityMatchPlayer {
         return t.endObject()
     }
     static createEntityMatchPlayer(t, i, e, r, a) {
-        return EntityMatchPlayer.startEntityMatchPlayer(t), EntityMatchPlayer.addType(t, i), EntityMatchPlayer.addMatchRoleOptionType(t, e), EntityMatchPlayer.addMatchRoleOption(t, r), EntityMatchPlayer.addChangeRoleTrigger(t, a), EntityMatchPlayer.endEntityMatchPlayer(t)
+        return EntityMatchPlayer.startEntityMatchPlayer(t), EntityMatchPlayer.addType(t, i), EntityMatchPlayer
+            .addMatchRoleOptionType(t, e), EntityMatchPlayer.addMatchRoleOption(t, r), EntityMatchPlayer
+            .addChangeRoleTrigger(t, a), EntityMatchPlayer.endEntityMatchPlayer(t)
     }
 }
 exports.EntityMatchPlayer = EntityMatchPlayer;

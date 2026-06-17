@@ -22,7 +22,9 @@ class WheelTowerSettlementRoleItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(r, e, t) {
         var a = r.RoleId,
             s = 0 < a,
-            i = (this.GetItem(5).SetUIActive(s), this.GetItem(6).SetUIActive(!s), this.GetItem(9));
+            i = (this.GetItem(5)
+                .SetUIActive(s), this.GetItem(6)
+                .SetUIActive(!s), this.GetItem(9));
         if (s) {
             var s = ModelManager_1.ModelManager.WheelTowerModel,
                 o = ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(a),
@@ -30,12 +32,16 @@ class WheelTowerSettlementRoleItem extends GridProxyAbstract_1.GridProxyAbstract
                 a = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataByRoleId(s),
                 n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(s);
             let e = n.Card;
-            !o && a && (e = a.GetRoleSkinConfig().Card);
+            !o && a && (e = a.GetRoleSkinConfig()
+                .Card);
             const l = this.GetTexture(1);
             l.SetUIActive(!1), this.SetRoleIconByRoleIdOrSkinId(e, l, s, n.SkinId, () => {
-                l.SetUIActive(!0)
-            }), this.GetItem(2)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1);
-            o = 0 < r.SkillBranchId, a = (i.SetUIActive(o), 1 === r.SkillBranchIndex ? 180 : 0), s = UE.Rotator.MakeFromEuler(new UE.Vector(0, a, 0));
+                    l.SetUIActive(!0)
+                }), this.GetItem(2)
+                ?.SetUIActive(!1), this.GetItem(4)
+                ?.SetUIActive(!1);
+            o = 0 < r.SkillBranchId, a = (i.SetUIActive(o), 1 === r.SkillBranchIndex ? 180 : 0), s = UE.Rotator
+                .MakeFromEuler(new UE.Vector(0, a, 0));
             i.SetUIRelativeRotation(s)
         } else i.SetUIActive(!1)
     }

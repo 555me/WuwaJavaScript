@@ -20,7 +20,14 @@ class FlowActionChangeEntityPerformanceState extends FlowActionBase_1.FlowAction
                 case IAction_1.EChangeEntityPrefabPerformanceType.Self:
                     e = this.K$i(), t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e)
             }
-            t?.IsInit ? (a = t?.Entity?.GetComponent(147)) ? (o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i.PerformanceTag)) ? a.ChangePerformanceState(o) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[FlowActionChangeEntityPerformanceState] 找不到对应的StateTag", ["pbDataId", e], ["Type", i.Type]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[FlowActionChangeEntityPerformanceState] 找不到对应的SceneItemStateComponent", ["pbDataId", e]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[ FlowActionChangeEntityPerformanceState] 找不到对应的Entity", ["pbDataId", e], ["Type", i.Type])
+            t?.IsInit ? (a = t?.Entity?.GetComponent(147)) ? (o = GameplayTagUtils_1.GameplayTagUtils
+                    .GetTagIdByName(i.PerformanceTag)) ? a.ChangePerformanceState(o) : Log_1.Log.CheckWarn() &&
+                Log_1.Log.Warn("Plot", 7, "[FlowActionChangeEntityPerformanceState] 找不到对应的StateTag", [
+                    "pbDataId", e
+                ], ["Type", i.Type]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7,
+                    "[FlowActionChangeEntityPerformanceState] 找不到对应的SceneItemStateComponent", ["pbDataId", e]) :
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7,
+                    "[ FlowActionChangeEntityPerformanceState] 找不到对应的Entity", ["pbDataId", e], ["Type", i.Type])
         }
     }
     K$i() {

@@ -60,10 +60,15 @@ class AsyncAiPerception {
         this._private_IsEntitiesInSenseDirty = false;
         this._private_IsEntitiesToAddDirty = false;
         this._private_IsEntitiesNotSenseDirty = false;
-        cpp_1.FAiModel.InitTsAsyncAiPerceptionData(this._private_PerceptionData, this._private_ActivateAiSenseObjects, this._private_EntitiesRemoveTime, this._private_EntitiesInSense);
+        cpp_1.FAiModel.InitTsAsyncAiPerceptionData(this._private_PerceptionData, this
+            ._private_ActivateAiSenseObjects, this._private_EntitiesRemoveTime, this._private_EntitiesInSense);
         this._private_FindNewInSenseActor();
         this._private_FindOutSenseActor();
-        cpp_1.FAiModel.UpdateAsyncAiPerceptionData(this._private_PerceptionData, this._private_IsEntitiesRemoveTimeDirty ? this._private_EntitiesRemoveTime : undefined, this._private_IsEntitiesInSenseDirty ? this._private_EntitiesInSense : undefined, this._private_IsEntitiesToAddDirty ? this._private_EntitiesToAdd : undefined, this._private_IsEntitiesNotSenseDirty ? this._private_EntitiesNotSense : undefined);
+        cpp_1.FAiModel.UpdateAsyncAiPerceptionData(this._private_PerceptionData, this
+            ._private_IsEntitiesRemoveTimeDirty ? this._private_EntitiesRemoveTime : undefined, this
+            ._private_IsEntitiesInSenseDirty ? this._private_EntitiesInSense : undefined, this
+            ._private_IsEntitiesToAddDirty ? this._private_EntitiesToAdd : undefined, this
+            ._private_IsEntitiesNotSenseDirty ? this._private_EntitiesNotSense : undefined);
         this._private_PerceptionData = undefined;
         this._private_EntityData = undefined;
         this._private_LineTrace = undefined;
@@ -82,9 +87,11 @@ class AsyncAiPerception {
                     maxRadius = Math.max(maxRadius, aiSenseObject.SenseDistanceRangeMin);
                 }
                 if (senseTargetType === 0) {
-                    AsyncCommon_1.AsyncCommon.GetEntitiesInRangeWithLocation(selfLocation, maxRadius, 496, tempActors);
+                    AsyncCommon_1.AsyncCommon.GetEntitiesInRangeWithLocation(selfLocation, maxRadius, 496,
+                        tempActors);
                 } else {
-                    AsyncCommon_1.AsyncCommon.GetEntitiesInRangeWithLocation(selfLocation, maxRadius, 15, tempActors);
+                    AsyncCommon_1.AsyncCommon.GetEntitiesInRangeWithLocation(selfLocation, maxRadius, 15,
+                        tempActors);
                 }
                 for (const actor of tempActors) {
                     const entityData = JsModelManager_1.JsModelManager.GetEntityByActor(actor);
@@ -94,7 +101,8 @@ class AsyncAiPerception {
                     if (this._private_EntitiesInSense.has(entityData.EntityId)) {
                         continue;
                     }
-                    if (!this._private_IsActorInSense(entityData, Vector_1.Vector.Create(selfLocation), false, senseTargetType)) {
+                    if (!this._private_IsActorInSense(entityData, Vector_1.Vector.Create(selfLocation), false,
+                            senseTargetType)) {
                         continue;
                     }
                     this._private_EntitiesToAdd.set(entityData.EntityId, senseTargetType);
@@ -109,7 +117,8 @@ class AsyncAiPerception {
             return;
         }
         AsyncAiPerception._private_FindOutSenseActorStat.Start();
-        const selfLocation = this._private_EntityData.GetActor().D_K2_GetActorLocation();
+        const selfLocation = this._private_EntityData.GetActor()
+            .D_K2_GetActorLocation();
         for (const [entityId, senseTargetType] of this._private_EntitiesInSense) {
             if (entityId === this._private_EntityData.EntityId) {
                 continue;
@@ -118,7 +127,8 @@ class AsyncAiPerception {
             if (!entityData) {
                 continue;
             }
-            if (this._private_IsActorInSense(entityData, Vector_1.Vector.Create(selfLocation), true, senseTargetType)) {
+            if (this._private_IsActorInSense(entityData, Vector_1.Vector.Create(selfLocation), true,
+                    senseTargetType)) {
                 this._private_EntitiesRemoveTime.delete(entityId);
                 this._private_IsEntitiesRemoveTimeDirty = true;
                 continue;
@@ -144,7 +154,8 @@ class AsyncAiPerception {
         for (const entityId of this._private_EntitiesToRemove) {
             if (!this._private_EntitiesRemoveTime.has(entityId)) {
                 this._private_EntitiesRemoveTime.set(entityId, Time_1.Time.Now +
-                    MathUtils_1.MathUtils.GetRandomRange(this._private_PerceptionData.AiSenseGroupLoseDelayRange.X, this._private_PerceptionData.AiSenseGroupLoseDelayRange.Y));
+                    MathUtils_1.MathUtils.GetRandomRange(this._private_PerceptionData.AiSenseGroupLoseDelayRange
+                        .X, this._private_PerceptionData.AiSenseGroupLoseDelayRange.Y));
                 this._private_IsEntitiesRemoveTimeDirty = true;
             }
         }
@@ -158,18 +169,23 @@ class AsyncAiPerception {
         AsyncAiPerception._private_IsActorInSenseStat.Start();
         const selfRotation = this._private_EntityActor.K2_GetActorRotation();
         const otherLocation = Vector_1.Vector.Create(otherActor.D_K2_GetActorLocation());
-        const debugLogAndRole = debugLog && entity.GetCreatureDataComponent().EntityType === 0;
+        const debugLogAndRole = debugLog && entity.GetCreatureDataComponent()
+            .EntityType === 0;
         otherLocation.Subtraction(selfLocation, this._private_TmpVector);
         const squaredDist = this._private_TmpVector.SizeSquared();
         let horizontalAngle = 0;
         let verticalAngle = 0;
-        if (this._private_PerceptionData.WithAngleHorizontalCount || this._private_PerceptionData.WithAngleVerticalCount) {
-            this._private_TmpVector.FromUeVector(selfRotation.UnrotateVectorDouble(this._private_TmpVector.ToUeVector()));
+        if (this._private_PerceptionData.WithAngleHorizontalCount || this._private_PerceptionData
+            .WithAngleVerticalCount) {
+            this._private_TmpVector.FromUeVector(selfRotation.UnrotateVectorDouble(this._private_TmpVector
+                .ToUeVector()));
             if (this._private_PerceptionData.WithAngleHorizontalCount) {
-                horizontalAngle = MathUtils_1.MathUtils.RadToDeg * Math.atan2(this._private_TmpVector.Y, this._private_TmpVector.X);
+                horizontalAngle = MathUtils_1.MathUtils.RadToDeg * Math.atan2(this._private_TmpVector.Y, this
+                    ._private_TmpVector.X);
             }
             if (this._private_PerceptionData.WithAngleVerticalCount) {
-                verticalAngle = MathUtils_1.MathUtils.RadToDeg * Math.asin(this._private_TmpVector.Z / Math.sqrt(squaredDist));
+                verticalAngle = MathUtils_1.MathUtils.RadToDeg * Math.asin(this._private_TmpVector.Z / Math.sqrt(
+                    squaredDist));
             }
         }
         const unifiedComp = entity.GetCharacterUnifiedStateComponent();
@@ -183,12 +199,15 @@ class AsyncAiPerception {
             return false;
         }
         for (const aiSenseObject of activateAiSenseObjects) {
-            if (!this._private_InArea(aiSenseObject, squaredDist, horizontalAngle, verticalAngle, positionState, moveState, inSenseBefore)) {
+            if (!this._private_InArea(aiSenseObject, squaredDist, horizontalAngle, verticalAngle, positionState,
+                    moveState, inSenseBefore)) {
                 continue;
             }
             if (debugLogAndRole) {
                 if (Log_1.Log.CheckInfo()) {
-                    Log_1.Log.Info("AI", 6, 'Mingzhongzhigui Ai InArea', ['actor', otherActor?.GetName()], ['CantBeBlock', aiSenseObject.AiSenseCantBeBlock]);
+                    Log_1.Log.Info("AI", 6, 'Mingzhongzhigui Ai InArea', ['actor', otherActor?.GetName()], [
+                        'CantBeBlock', aiSenseObject.AiSenseCantBeBlock
+                    ]);
                 }
             }
             if (!aiSenseObject.AiSenseCantBeBlock) {
@@ -203,7 +222,11 @@ class AsyncAiPerception {
                     if (hitResult.bBlockingHit && actors.Get(0) !== otherActor) {
                         if (debugLogAndRole) {
                             if (Log_1.Log.CheckInfo()) {
-                                Log_1.Log.Info("AI", 6, 'Mingzhongzhigui Ai Hit', ['actor', actors.Get(0)?.GetName()], ['Comp', hitResult.Components.Get(0)?.GetName()]);
+                                Log_1.Log.Info("AI", 6, 'Mingzhongzhigui Ai Hit', ['actor', actors.Get(0)
+                                    ?.GetName()
+                                ], ['Comp', hitResult.Components.Get(0)
+                                    ?.GetName()
+                                ]);
                             }
                         }
                         this._private_TmpCheckedTraceType.add(aiSenseObject.AiSenseBlockType);
@@ -217,7 +240,8 @@ class AsyncAiPerception {
         AsyncAiPerception._private_IsActorInSenseStat.Stop();
         return false;
     }
-    _private_InArea(aiSenseObject, squaredDist, angleHorizontal, angleVertical, positionState, moveState, inSenseBefore) {
+    _private_InArea(aiSenseObject, squaredDist, angleHorizontal, angleVertical, positionState, moveState,
+    inSenseBefore) {
         if (aiSenseObject.WithAngleHorizontal) {
             if (!MathUtils_1.MathUtils.InRangeArray(angleHorizontal, [
                     aiSenseObject.AiSenseHorizontalAngle.X,

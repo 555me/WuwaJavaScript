@@ -33,13 +33,17 @@ class TotalTopUpView extends ActivitySubViewBase_1.ActivitySubViewBase {
         var e = [];
         for (const s of rewardNodes) {
             var t = new TotalTopUpPageRewardItem_1.TotalTopUpPageRewardItem,
-                i = (this.vBg.push(t), this.GetItem(s)?.GetOwner()),
+                i = (this.vBg.push(t), this.GetItem(s)
+                    ?.GetOwner()),
                 t = t.CreateByActorAsync(i);
             e.push(t)
         }
         this.S9a = new TotalTopUpPageProgressPanel_1.TotalTopUpPageProgressPanel;
-        var o = this.S9a.CreateByActorAsync(this.GetItem(10).GetOwner()),
-            o = (e.push(o), this._s1 = new TotalTopUpPageTitlePanel_1.TotalTopUpPageTitlePanel, this._s1.CreateByActorAsync(this.GetItem(9).GetOwner()));
+        var o = this.S9a.CreateByActorAsync(this.GetItem(10)
+                .GetOwner()),
+            o = (e.push(o), this._s1 = new TotalTopUpPageTitlePanel_1.TotalTopUpPageTitlePanel, this._s1
+                .CreateByActorAsync(this.GetItem(9)
+                    .GetOwner()));
         e.push(o), await Promise.all(e);
         for (const a of this.vBg) a.SetUiActive(!0);
         this.S9a.SetUiActive(!0), this._s1.SetUiActive(!0)

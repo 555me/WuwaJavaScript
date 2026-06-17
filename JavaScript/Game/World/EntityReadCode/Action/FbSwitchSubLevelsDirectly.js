@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSwitchSubLevelsDirectly = void 0;
 class FbSwitchSubLevelsDirectly {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.HTh = !1, this.WTh = void 0, this.QTh = !1, this.KTh = void 0, this.$Th = !1, this.XTh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.HTh = !1, this.WTh = void 0, this.QTh = !1,
+            this.KTh = void 0, this.$Th = !1, this.XTh = 0
     }
     static Create(t) {
         if (t) return new FbSwitchSubLevelsDirectly(t)

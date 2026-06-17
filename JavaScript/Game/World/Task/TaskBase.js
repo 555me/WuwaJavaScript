@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const CustomPromise_1 = require("../../../Core/Common/CustomPromise");
 class TaskBase {
     constructor(t, s, e) {
-        this.Name = t, this.LogPrefix = "", this.InitHandle = s, this.FinishedCallback = e, this.WEr = new CustomPromise_1.CustomPromise
+        this.Name = t, this.LogPrefix = "", this.InitHandle = s, this.FinishedCallback = e, this.WEr =
+            new CustomPromise_1.CustomPromise
     }
     SetLogPrefix(t) {
         this.LogPrefix = t

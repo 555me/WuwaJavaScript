@@ -19,7 +19,13 @@ const puerts_1 = require("puerts"),
     PhotographDefine_1 = require("./PhotographDefine");
 class PhotographModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.OWi = void 0, this.PlayMontageEntity = void 0, this.MontageId = 0, this.FilterId = 0, this.kWi = new Map, this.j2_ = new Map, this.H2_ = new Map, this.FWi = new UE.TransformDouble, this.RightValue = 0, this.UpValue = 0, this.ForwardValue = 0, this.VWi = 0, this.HWi = void 0, this.IsOpenPhotograph = !1, this.SavePath = "", this.IsSaveButtonVisible = !1, this.IsFilterToggleOpen = !0, this.CameraTransformProxy = Transform_1.Transform.Create(), this.SequenceInValidSectionSet = new Set, this.MontageTagSet = new Map, this.NpcFaceSet = new Set, this.ChangeNpcFaceRangeSquared = 9e6, this.PlayerActionSortId = void 0
+        super(...arguments), this.OWi = void 0, this.PlayMontageEntity = void 0, this.MontageId = 0, this
+            .FilterId = 0, this.kWi = new Map, this.j2_ = new Map, this.H2_ = new Map, this.FWi = new UE
+            .TransformDouble, this.RightValue = 0, this.UpValue = 0, this.ForwardValue = 0, this.VWi = 0, this
+            .HWi = void 0, this.IsOpenPhotograph = !1, this.SavePath = "", this.IsSaveButtonVisible = !1, this
+            .IsFilterToggleOpen = !0, this.CameraTransformProxy = Transform_1.Transform.Create(), this
+            .SequenceInValidSectionSet = new Set, this.MontageTagSet = new Map, this.NpcFaceSet = new Set, this
+            .ChangeNpcFaceRangeSquared = 9e6, this.PlayerActionSortId = void 0
     }
     OnInit() {
         return this.SavePath = CommonParamById_1.configCommonParamById.GetStringConfig("ScreenShotSavePath"), !0
@@ -33,10 +39,15 @@ class PhotographModel extends ModelBase_1.ModelBase {
     SpawnPhotographerStructure(t, e, r, o) {
         this.FWi.SetLocation(t), this.FWi.SetRotation(e), this.FWi.SetScale3D(r);
         t = UiCameraManager_1.UiCameraManager.Get();
-        return this.OWi = t.PushStructure(UiCameraPhotographerStructure_1.UiCameraPhotographerStructure), this.OWi.SetActorTransform(this.FWi), ControllerHolder_1.ControllerHolder.PhotographController.CheckIfInFightPhotographCamera() && this.OWi.SetCameraArmTargetOffset(o, !0), t.GetUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent).SetCameraFocalDistance(PhotographDefine_1.DEFAULT_MANUAL_FOCUS_DISTANCE), this.OWi
+        return this.OWi = t.PushStructure(UiCameraPhotographerStructure_1.UiCameraPhotographerStructure), this
+            .OWi.SetActorTransform(this.FWi), ControllerHolder_1.ControllerHolder.PhotographController
+            .CheckIfInFightPhotographCamera() && this.OWi.SetCameraArmTargetOffset(o, !0), t
+            .GetUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent)
+            .SetCameraFocalDistance(PhotographDefine_1.DEFAULT_MANUAL_FOCUS_DISTANCE), this.OWi
     }
     DestroyUiCamera() {
-        UiCameraManager_1.UiCameraManager.Destroy(PhotographDefine_1.PHOTOGRAPH_CAMERA_BLEND_OUT), this.OWi = void 0
+        UiCameraManager_1.UiCameraManager.Destroy(PhotographDefine_1.PHOTOGRAPH_CAMERA_BLEND_OUT), this.OWi =
+            void 0
     }
     GetPhotographerStructure() {
         return this.OWi
@@ -54,10 +65,15 @@ class PhotographModel extends ModelBase_1.ModelBase {
         return this.kWi
     }
     SetEntityEnable(t, e) {
-        t?.Valid && t.Entity?.Valid && t.Entity.Active !== e && (e ? this.HWi && t.Id === this.HWi.Id ? (t.Entity.Enable(this.VWi, "PhotographModel.SetEntityEnable"), this.VWi = void 0, this.HWi = void 0) : this.ResetEntityEnable() : (this.HWi && this.ResetEntityEnable(), this.MontageId = 0, this.HWi = t, this.VWi = t.Entity.Disable("[PhotographModel.SetEntityEnable] bEnable为false")))
+        t?.Valid && t.Entity?.Valid && t.Entity.Active !== e && (e ? this.HWi && t.Id === this.HWi.Id ? (t
+            .Entity.Enable(this.VWi, "PhotographModel.SetEntityEnable"), this.VWi = void 0, this.HWi =
+            void 0) : this.ResetEntityEnable() : (this.HWi && this.ResetEntityEnable(), this.MontageId =
+            0, this.HWi = t, this.VWi = t.Entity.Disable(
+                "[PhotographModel.SetEntityEnable] bEnable为false")))
     }
     ResetEntityEnable() {
-        this.HWi && this.HWi.Entity?.Enable(this.VWi, "PhotographModel.ResetEntityEnable"), this.VWi = void 0, this.HWi = void 0
+        this.HWi && this.HWi.Entity?.Enable(this.VWi, "PhotographModel.ResetEntityEnable"), this.VWi = void 0,
+            this.HWi = void 0
     }
     SetPhotographFilter(t) {
         this.FilterId = t
@@ -74,10 +90,13 @@ class PhotographModel extends ModelBase_1.ModelBase {
     InitFilterPostProcessVolume() {
         var e = UE.NewArray(UE.Actor),
             t = (0, puerts_1.$ref)(e);
-        if (UE.GameplayStatics.GetAllActorsOfClassWithTag(GlobalData_1.GlobalData.World, UE.PostProcessVolume.StaticClass(), FNameUtil_1.FNameUtil.GetDynamicFName("Filter"), t), e = (0, puerts_1.$unref)(t))
+        if (UE.GameplayStatics.GetAllActorsOfClassWithTag(GlobalData_1.GlobalData.World, UE.PostProcessVolume
+                .StaticClass(), FNameUtil_1.FNameUtil.GetDynamicFName("Filter"), t), e = (0, puerts_1.$unref)(
+            t))
             for (let t = 0; t < e.Num(); t++) {
                 var r, o = e.Get(t);
-                o.BlendWeight = 0, o.Tags.Num() < 2 || (r = o.Tags.Get(1).toString(), this.j2_.set(r, o))
+                o.BlendWeight = 0, o.Tags.Num() < 2 || (r = o.Tags.Get(1)
+                    .toString(), this.j2_.set(r, o))
             }
     }
     GetFilterPostProcessVolumeMap() {
@@ -85,7 +104,8 @@ class PhotographModel extends ModelBase_1.ModelBase {
     }
     GetFilterStrengthByFilterId(t) {
         t = this.H2_.get(t);
-        return void 0 === t ? PhotographDefine_1.FILTER_DEFAULT_STRENGTH / PhotographDefine_1.FILTER_MAX_STREGNTH : t
+        return void 0 === t ? PhotographDefine_1.FILTER_DEFAULT_STRENGTH / PhotographDefine_1
+            .FILTER_MAX_STREGNTH : t
     }
     SetFilterStrength(t, e) {
         this.H2_.set(t, e)
@@ -97,7 +117,11 @@ class PhotographModel extends ModelBase_1.ModelBase {
         return this.IsFilterToggleOpen
     }
     SetPhotographTimeDilation(t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 57, "SetPhotographTimeDilation", ["timeDilation", t]), 1 !== t && (AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "slow"), AudioSystem_1.AudioSystem.PostEvent("play_ui_battlephoto_timestop")), ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(t, 4)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 57, "SetPhotographTimeDilation", ["timeDilation",
+                t
+            ]), 1 !== t && (AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "slow"), AudioSystem_1
+                .AudioSystem.PostEvent("play_ui_battlephoto_timestop")), ControllerHolder_1.ControllerHolder
+            .GameModeController.SetTimeDilation(t, 4)
     }
 }
 exports.PhotographModel = PhotographModel;

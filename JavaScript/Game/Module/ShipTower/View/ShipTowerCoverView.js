@@ -12,9 +12,10 @@ const UE = require("ue"),
     ShipTowerCoverItem_1 = require("./ShipTowerCoverItem");
 class ShipTowerCoverView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.L8e = void 0, this.YGl = void 0, this.abc = !1, this.JGt = (e, i) => {
-            (this.abc = i) && e.SureCoverChallenge(), this.CloseMe()
-        }
+        super(...arguments), this.OpenParam = void 0, this.L8e = void 0, this.YGl = void 0, this.abc = !1, this
+            .JGt = (e, i) => {
+                (this.abc = i) && e.SureCoverChallenge(), this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,7 +25,10 @@ class ShipTowerCoverView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.L8e = new ShipTowerCoverItem_1.ShipTowerCoverItem, this.L8e.ConfirmCallback = this.JGt, await this.L8e.Init(this.GetItem(0)), this.YGl = new ShipTowerCoverItem_1.ShipTowerCoverItem, this.YGl.ConfirmCallback = this.JGt, await this.YGl.Init(this.GetItem(1));
+        await super.OnBeforeStartAsync(), this.L8e = new ShipTowerCoverItem_1.ShipTowerCoverItem, this.L8e
+            .ConfirmCallback = this.JGt, await this.L8e.Init(this.GetItem(0)), this.YGl =
+            new ShipTowerCoverItem_1.ShipTowerCoverItem, this.YGl.ConfirmCallback = this.JGt, await this.YGl
+            .Init(this.GetItem(1));
         var e = this.GetText(2),
             i = ShipTowerDefine_1.shipTowerTextKey.CoverTitle,
             t = this.OpenParam.StageData.TitleKey,
@@ -38,7 +42,9 @@ class ShipTowerCoverView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeDestroy() {
         var e;
-        this.abc || ((e = this.OpenParam.StageData).UpdateToEdit(), ModelManager_1.ModelManager.ShipTowerModel.SetChallengeStageDataNull(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerStageUpdate, e.Id))
+        this.abc || ((e = this.OpenParam.StageData)
+            .UpdateToEdit(), ModelManager_1.ModelManager.ShipTowerModel.SetChallengeStageDataNull(),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerStageUpdate, e.Id))
     }
 }
 exports.ShipTowerCoverView = ShipTowerCoverView;

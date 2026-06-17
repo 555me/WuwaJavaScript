@@ -33,23 +33,32 @@ class RoguelikeRoleAffixDetailView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var i = this.OpenParam;
-        void 0 !== i && (this.w2C = i, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), this.xS1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.Bqe), await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.xS1.RefreshByDataAsync(this.w2C.AffixIds)]), this.xS1.SelectGridProxy(this.w2C.Index ?? 0), this.RefreshDetail())
+        void 0 !== i && (this.w2C = i, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe
+            .SetCloseCallBack(() => {
+                this.CloseMe()
+            }), this.xS1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.Bqe),
+            await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.xS1.RefreshByDataAsync(this.w2C.AffixIds)]), this.xS1.SelectGridProxy(
+                this.w2C.Index ?? 0), this.RefreshDetail())
     }
     RefreshDetail() {
         var i = this.xS1.GetSelectedGridIndex();
         if (!(i < 0)) {
-            i = this.w2C.AffixIds[i], i = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterBuffConfig(i);
+            i = this.w2C.AffixIds[i], i = ConfigManager_1.ConfigManager.RoguelikeConfig
+                .GetRogueCharacterBuffConfig(i);
             if (i) {
-                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.AffixTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.AffixDesc, ...i.AffixDescParam);
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.AffixTitle), LguiUtil_1.LguiUtil
+                    .SetLocalTextNew(this.GetText(3), i.AffixDesc, ...i.AffixDescParam);
                 var e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RogueCharacterBuff_Type"),
                     t = new StringBuilder_1.StringBuilder;
                 for (const s of i.AffixTypeList) {
                     var r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(s);
                     t.Append(StringUtils_1.StringUtils.Format(e, r))
                 }
-                0 < i.AffixTypeList.length ? (this.GetText(6).ShowTextNew(t.ToString()), this.GetText(6).SetUIActive(!0)) : this.GetText(6).SetUIActive(!1), this.SetSpriteByPath(i.AffixIcon, this.GetSprite(1), !1)
+                0 < i.AffixTypeList.length ? (this.GetText(6)
+                        .ShowTextNew(t.ToString()), this.GetText(6)
+                        .SetUIActive(!0)) : this.GetText(6)
+                    .SetUIActive(!1), this.SetSpriteByPath(i.AffixIcon, this.GetSprite(1), !1)
             }
         }
     }

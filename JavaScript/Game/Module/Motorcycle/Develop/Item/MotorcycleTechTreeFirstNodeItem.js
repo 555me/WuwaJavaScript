@@ -10,9 +10,10 @@ const UE = require("ue"),
     MotorcycleTechTreeLevelItem_1 = require("./MotorcycleTechTreeLevelItem");
 class MotorcycleTechTreeFirstNodeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Node = void 0, this.GLl = void 0, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.vmf = () => {
-            this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
-        }
+        super(...arguments), this.Node = void 0, this.GLl = void 0, this.OnClickToggleBack = void 0, this.j1a =
+            () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.vmf = () => {
+                this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -39,8 +40,11 @@ class MotorcycleTechTreeFirstNodeItem extends UiPanelBase_1.UiPanelBase {
                 r = 1 === i,
                 i = 0 === i,
                 s = ModelManager_1.ModelManager.MotorcycleDevelopModel.IsPreNodeActivated(e),
-                a = (this.GetItem(4).SetUIActive(!1), ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e)),
-                o = (i ? this.GetItem(4).SetUIActive(s && a) : r && (i = e.NodeLevel >= t.TechLv.length, this.GetItem(4).SetUIActive(!i && a)), e.NodeLevel),
+                a = (this.GetItem(4)
+                    .SetUIActive(!1), ModelManager_1.ModelManager.MotorcycleDevelopModel.CanUpgradeNode(e)),
+                o = (i ? this.GetItem(4)
+                    .SetUIActive(s && a) : r && (i = e.NodeLevel >= t.TechLv.length, this.GetItem(4)
+                        .SetUIActive(!i && a)), e.NodeLevel),
                 h = [];
             for (let e = 0; e < t.TechLv.length; e++) {
                 var n = {

@@ -8,7 +8,8 @@ const fb_actor_1 = require("../../../../Game/World/EntityFb/fb-actor"),
     FbSceneActorRefGroup_1 = require("./FbSceneActorRefGroup");
 class FbSceneActorRefComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.r7h = !1, this.o7h = void 0, this.n7h = !1, this.s7h = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.r7h = !1, this.o7h = void 0, this.n7h = !1, this
+            .s7h = void 0
     }
     static Create(t) {
         if (t) return new FbSceneActorRefComponent(t)

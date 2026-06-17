@@ -15,7 +15,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     PhotoFilterById_1 = require("../../../Core/Define/ConfigQuery/PhotoFilterById"),
     PhotoMontageById_1 = require("../../../Core/Define/ConfigQuery/PhotoMontageById"),
     PhotoMontageByRoleIdAndSort_1 = require("../../../Core/Define/ConfigQuery/PhotoMontageByRoleIdAndSort"),
-    PhotoMontageBySkinIdAndMainAnimInstanceType_1 = require("../../../Core/Define/ConfigQuery/PhotoMontageBySkinIdAndMainAnimInstanceType"),
+    PhotoMontageBySkinIdAndMainAnimInstanceType_1 = require(
+        "../../../Core/Define/ConfigQuery/PhotoMontageBySkinIdAndMainAnimInstanceType"),
     PhotoSetupAll_1 = require("../../../Core/Define/ConfigQuery/PhotoSetupAll"),
     PhotoSetupByValueType_1 = require("../../../Core/Define/ConfigQuery/PhotoSetupByValueType"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
@@ -26,7 +27,8 @@ class PhotographConfig extends ConfigBase_1.ConfigBase {
         return PhotoMontageById_1.configPhotoMontageById.GetConfig(e)
     }
     GetPhotoMontageConfigListBySkinIdAndMainAnim(e, o) {
-        return PhotoMontageBySkinIdAndMainAnimInstanceType_1.configPhotoMontageBySkinIdAndMainAnimInstanceType.GetConfigList(e, o)
+        return PhotoMontageBySkinIdAndMainAnimInstanceType_1.configPhotoMontageBySkinIdAndMainAnimInstanceType
+            .GetConfigList(e, o)
     }
     GetPhotoMontageConfigByRoleId(e, o) {
         return PhotoMontageByRoleIdAndSort_1.configPhotoMontageByRoleIdAndSort.GetConfigList(e, o)
@@ -57,7 +59,8 @@ class PhotographConfig extends ConfigBase_1.ConfigBase {
     GetUiCameraFightPhotographConfig(e) {
         var o = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(26, e);
         if (o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "在UiCameraFightPhotographSettings表里未找到对应数据", ["handleName", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71,
+            "在UiCameraFightPhotographSettings表里未找到对应数据", ["handleName", e])
     }
     GetPhotoDropDownDataList(e) {
         return PhotoDropDownBySetupType_1.configPhotoDropDownBySetupType.GetConfigList(e)

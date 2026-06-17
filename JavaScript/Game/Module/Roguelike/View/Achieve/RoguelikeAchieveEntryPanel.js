@@ -10,7 +10,8 @@ const UE = require("ue"),
 class RoguelikeAchieveEntryPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.cg0 = void 0, this.HLn = void 0, this.dg0 = void 0, this.mg0 = () => {
-            this.dg0 && this.HLn && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeBossChallengeStartRequest(this.HLn.InstId, this.dg0.SlotId)
+            this.dg0 && this.HLn && ControllerHolder_1.ControllerHolder.RoguelikeController
+                .RoguelikeBossChallengeStartRequest(this.HLn.InstId, this.dg0.SlotId)
         }
     }
     OnRegisterComponent() {
@@ -34,7 +35,8 @@ class RoguelikeAchieveEntryPanel extends UiPanelBase_1.UiPanelBase {
         this.SetUiActive(e), e && this.gg0()
     }
     gg0() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Rogue_Record_Name", this.dg0.ShowIndex.toString().padStart(2, "0"))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Rogue_Record_Name", this.dg0.ShowIndex.toString()
+            .padStart(2, "0"))
     }
 }
 exports.RoguelikeAchieveEntryPanel = RoguelikeAchieveEntryPanel;

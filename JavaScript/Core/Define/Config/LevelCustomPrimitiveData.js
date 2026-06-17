@@ -11,37 +11,47 @@ class LevelCustomPrimitiveData {
         return this.pbdataid()
     }
     get CustomPrimitiveDataIndex0() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex0Length(), this.customprimitivedataindex0, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex0Length(), this
+            .customprimitivedataindex0, this)
     }
     get CustomPrimitiveDataIndex1() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex1Length(), this.customprimitivedataindex1, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex1Length(), this
+            .customprimitivedataindex1, this)
     }
     get CustomPrimitiveDataIndex2() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex2Length(), this.customprimitivedataindex2, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex2Length(), this
+            .customprimitivedataindex2, this)
     }
     get CustomPrimitiveDataIndex3() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex3Length(), this.customprimitivedataindex3, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex3Length(), this
+            .customprimitivedataindex3, this)
     }
     get CustomPrimitiveDataIndex4() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex4Length(), this.customprimitivedataindex4, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex4Length(), this
+            .customprimitivedataindex4, this)
     }
     get CustomPrimitiveDataIndex5() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex5Length(), this.customprimitivedataindex5, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex5Length(), this
+            .customprimitivedataindex5, this)
     }
     get CustomPrimitiveDataIndex6() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex6Length(), this.customprimitivedataindex6, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex6Length(), this
+            .customprimitivedataindex6, this)
     }
     get CustomPrimitiveDataIndex7() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex7Length(), this.customprimitivedataindex7, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex7Length(), this
+            .customprimitivedataindex7, this)
     }
     get CustomPrimitiveDataIndex8() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex8Length(), this.customprimitivedataindex8, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.customprimitivedataindex8Length(), this
+            .customprimitivedataindex8, this)
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsLevelCustomPrimitiveData(t, i) {
-        return (i || new LevelCustomPrimitiveData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new LevelCustomPrimitiveData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     pbdataid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -60,7 +70,9 @@ class LevelCustomPrimitiveData {
     }
     customprimitivedataindex0Array() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetCustomprimitivedataindex1At(t) {
         return this.customprimitivedataindex1(t)
@@ -75,7 +87,9 @@ class LevelCustomPrimitiveData {
     }
     customprimitivedataindex1Array() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetCustomprimitivedataindex2At(t) {
         return this.customprimitivedataindex2(t)
@@ -90,7 +104,9 @@ class LevelCustomPrimitiveData {
     }
     customprimitivedataindex2Array() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetCustomprimitivedataindex3At(t) {
         return this.customprimitivedataindex3(t)
@@ -105,7 +121,9 @@ class LevelCustomPrimitiveData {
     }
     customprimitivedataindex3Array() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetCustomprimitivedataindex4At(t) {
         return this.customprimitivedataindex4(t)
@@ -120,7 +138,9 @@ class LevelCustomPrimitiveData {
     }
     customprimitivedataindex4Array() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetCustomprimitivedataindex5At(t) {
         return this.customprimitivedataindex5(t)
@@ -135,7 +155,9 @@ class LevelCustomPrimitiveData {
     }
     customprimitivedataindex5Array() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetCustomprimitivedataindex6At(t) {
         return this.customprimitivedataindex6(t)
@@ -150,7 +172,9 @@ class LevelCustomPrimitiveData {
     }
     customprimitivedataindex6Array() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetCustomprimitivedataindex7At(t) {
         return this.customprimitivedataindex7(t)
@@ -165,7 +189,9 @@ class LevelCustomPrimitiveData {
     }
     customprimitivedataindex7Array() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetCustomprimitivedataindex8At(t) {
         return this.customprimitivedataindex8(t)
@@ -180,7 +206,9 @@ class LevelCustomPrimitiveData {
     }
     customprimitivedataindex8Array() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.LevelCustomPrimitiveData = LevelCustomPrimitiveData;

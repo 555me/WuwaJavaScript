@@ -17,9 +17,14 @@ class ShipTogetherView extends UiViewBase_1.UiViewBase {
             var e = new ShipTogetherRoleItem_1.ShipTogetherRoleItem;
             return e.BindOnClickToggleCallBack(this.tbl), e
         }, this.tbl = (e, o) => {
-            this.ebl !== e && this.ebl?.SetToggleState(0), this.ebl = e, ModelManager_1.ModelManager.ShipTogetherModel.CurrentSelectTogetherRoleId = o
+            this.ebl !== e && this.ebl?.SetToggleState(0), this.ebl = e, ModelManager_1.ModelManager
+                .ShipTogetherModel.CurrentSelectTogetherRoleId = o
         }, this.L3e = () => {
-            -1 !== ModelManager_1.ModelManager.ShipTogetherModel.CurrentSelectTogetherRoleId ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassenger, ModelManager_1.ModelManager.ShipTogetherModel.CurrentSelectTogetherRoleId, 1) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassenger, -1, -1), this.CloseMe()
+            -1 !== ModelManager_1.ModelManager.ShipTogetherModel.CurrentSelectTogetherRoleId ? EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassenger, ModelManager_1
+                    .ModelManager.ShipTogetherModel.CurrentSelectTogetherRoleId, 1) : EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassenger, -1, -1), this
+                .CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -32,14 +37,18 @@ class ShipTogetherView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.Flo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.I2i), ModelManager_1.ModelManager.ShipTogetherModel.CurrentSelectTogetherRoleId = ModelManager_1.ModelManager.ShipTogetherModel.RiderSharingRoleId
+        this.Flo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1)
+                .GetOwner(), this.I2i), ModelManager_1.ModelManager.ShipTogetherModel
+            .CurrentSelectTogetherRoleId = ModelManager_1.ModelManager.ShipTogetherModel.RiderSharingRoleId
     }
     OnBeforeShow() {
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleList();
         const t = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? [];
         var o, i = [];
         const n = [];
-        for (const r of t) r > RoleDefine_1.ROBOT_DATA_MIN_ID && n.push(ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(r)?.ParentId ?? 0);
+        for (const r of t) r > RoleDefine_1.ROBOT_DATA_MIN_ID && n.push(ConfigManager_1.ConfigManager.RoleConfig
+            .GetTrialRoleConfig(r)
+            ?.ParentId ?? 0);
         for (const s of e) ModelManager_1.ModelManager.RoleModel.IsMainRole(s.GetRoleId()) || (o = {
             RoleInstance: s,
             IsInFormation: t.includes(s.GetRoleId()) || n.includes(s.GetRoleId())
@@ -49,7 +58,9 @@ class ShipTogetherView extends UiViewBase_1.UiViewBase {
                 o = o.RoleInstance,
                 i = t.includes(e.GetRoleId()) || n.includes(e.GetRoleId()),
                 r = t.includes(o.GetRoleId()) || n.includes(o.GetRoleId());
-            return i || r ? i && r ? 0 : i ? 1 : -1 : (r = e.GetFavorData().GetFavorLevel()) !== (i = o.GetFavorData().GetFavorLevel()) ? i - r : o.GetRoleCreateTime() - e.GetRoleCreateTime()
+            return i || r ? i && r ? 0 : i ? 1 : -1 : (r = e.GetFavorData()
+                .GetFavorLevel()) !== (i = o.GetFavorData()
+                .GetFavorLevel()) ? i - r : o.GetRoleCreateTime() - e.GetRoleCreateTime()
         }), this.Flo?.RefreshByData(i)
     }
 }

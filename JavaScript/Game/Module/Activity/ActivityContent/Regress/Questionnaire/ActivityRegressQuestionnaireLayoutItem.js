@@ -12,7 +12,10 @@ class ActivityRegressQuestionnaireLayoutItem extends GridProxyAbstract_1.GridPro
     constructor() {
         super(), this.sft = void 0, this.Pe = void 0, this.Bco = () => {
             var e;
-            1 === this.Pe.ItemData.RewardState ? ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RequestClaimQuestionnaireReward(this.Pe.Type) : (e = this.Pe.ItemData.ItemInfo.Id, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e))
+            1 === this.Pe.ItemData.RewardState ? ActivityControllerHolder_1.ActivityControllerHolder
+                .ActivityRegressController.RequestClaimQuestionnaireReward(this.Pe.Type) : (e = this.Pe
+                    .ItemData.ItemInfo.Id, ControllerHolder_1.ControllerHolder.ItemController
+                    .OpenItemTipsByItemId(e))
         }
     }
     OnRegisterComponent() {
@@ -21,7 +24,9 @@ class ActivityRegressQuestionnaireLayoutItem extends GridProxyAbstract_1.GridPro
         ]
     }
     OnStart() {
-        this.sft = new SmallItemGrid_1.SmallItemGrid, this.sft.Initialize(this.GetItem(7).GetOwner()), this.sft.BindOnCanExecuteChange(() => !1), this.sft.BindOnExtendToggleClicked(this.Bco)
+        this.sft = new SmallItemGrid_1.SmallItemGrid, this.sft.Initialize(this.GetItem(7)
+            .GetOwner()), this.sft.BindOnCanExecuteChange(() => !1), this.sft.BindOnExtendToggleClicked(this
+            .Bco)
     }
     Refresh(e, t, r) {
         this.Pe = e, ActivityRegressHelper_1.ActivityRegressHelper.RefreshItemGridByData(this.sft, e.ItemData)

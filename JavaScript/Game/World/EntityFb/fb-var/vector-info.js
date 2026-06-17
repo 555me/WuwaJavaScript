@@ -11,10 +11,12 @@ class VectorInfo {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsVectorInfo(t, r) {
-        return (r || new VectorInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new VectorInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVectorInfo(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new VectorInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new VectorInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     x() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class VectorInfo {
         return t.endObject()
     }
     static createVectorInfo(t, r, e, s) {
-        return VectorInfo.startVectorInfo(t), VectorInfo.addX(t, r), VectorInfo.addY(t, e), VectorInfo.addZ(t, s), VectorInfo.endVectorInfo(t)
+        return VectorInfo.startVectorInfo(t), VectorInfo.addX(t, r), VectorInfo.addY(t, e), VectorInfo.addZ(t, s),
+            VectorInfo.endVectorInfo(t)
     }
 }
 exports.VectorInfo = VectorInfo;

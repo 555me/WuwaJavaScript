@@ -14,7 +14,13 @@ class TsDecoratorDoOnce extends UE.BTDecorator_BlueprintBase {
     }
     PerformConditionCheckAI(r, e) {
         var o = r.AiController;
-        return o ? !(!(o = o.CharActorComp?.Entity) || this.HasDone || (this.HasDone = !!ControllerHolder_1.ControllerHolder.BlackboardController.GetBooleanValueByEntity(o.Id, this.BlackBoardKey), this.HasDone) || (this.HasDone = !0, ControllerHolder_1.ControllerHolder.BlackboardController.SetBooleanValueByEntity(o.Id, this.BlackBoardKey, !0), 0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", r.GetClass().GetName()]), !1)
+        return o ? !(!(o = o.CharActorComp?.Entity) || this.HasDone || (this.HasDone = !!ControllerHolder_1
+            .ControllerHolder.BlackboardController.GetBooleanValueByEntity(o.Id, this.BlackBoardKey),
+            this.HasDone) || (this.HasDone = !0, ControllerHolder_1.ControllerHolder
+            .BlackboardController.SetBooleanValueByEntity(o.Id, this.BlackBoardKey, !0), 0)) : (Log_1.Log
+            .CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", r.GetClass()
+                .GetName()
+            ]), !1)
     }
 }
 exports.default = TsDecoratorDoOnce;

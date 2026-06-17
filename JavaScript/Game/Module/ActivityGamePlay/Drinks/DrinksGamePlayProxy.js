@@ -29,7 +29,8 @@ class DrinksPlayProxy {
         this.MainView.OnEnterDrinkBaseQTE()
     }
     OnLevelSequenceBegin() {
-        ModelManager_1.ModelManager.DrinksModel.GetSceneController().OnStepSequenceStart(), this.UpdateRoleRequire(), this.MainView.UpdateFlavorBubble()
+        ModelManager_1.ModelManager.DrinksModel.GetSceneController()
+            .OnStepSequenceStart(), this.UpdateRoleRequire(), this.MainView.UpdateFlavorBubble()
     }
     UpdateRoleRequire() {
         this.MainView.UpdateRoleRequire()

@@ -16,7 +16,8 @@ class RacingBetsDangoSkillTip extends UiViewBase_1.UiViewBase {
     OnBeforeShow() {
         var e = this.OpenParam,
             e = DangoManager_1.DangoManager.GetDangoData(e[0]);
-        this.SetTextureShowUntilLoaded(e.IconAttack, this.GetTexture(0)), this.GetText(1).SetText(e.GetDangoActiveSkillDesc())
+        this.SetTextureShowUntilLoaded(e.IconAttack, this.GetTexture(0)), this.GetText(1)
+            .SetText(e.GetDangoActiveSkillDesc())
     }
     OnAfterPlayStartSequence() {
         TimerSystem_1.TimerSystem.Next(() => {

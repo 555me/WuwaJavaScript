@@ -11,10 +11,12 @@ class SwitchSubLevels {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSwitchSubLevels(t, e) {
-        return (e || new SwitchSubLevels).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SwitchSubLevels)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSwitchSubLevels(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SwitchSubLevels).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SwitchSubLevels)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class SwitchSubLevels {
         return t.endObject()
     }
     static createSwitchSubLevels(t, e) {
-        return SwitchSubLevels.startSwitchSubLevels(t), SwitchSubLevels.addType(t, e), SwitchSubLevels.endSwitchSubLevels(t)
+        return SwitchSubLevels.startSwitchSubLevels(t), SwitchSubLevels.addType(t, e), SwitchSubLevels
+            .endSwitchSubLevels(t)
     }
 }
 exports.SwitchSubLevels = SwitchSubLevels;

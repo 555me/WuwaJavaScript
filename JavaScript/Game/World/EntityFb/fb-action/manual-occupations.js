@@ -11,10 +11,12 @@ class ManualOccupations {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsManualOccupations(t, a) {
-        return (a || new ManualOccupations).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new ManualOccupations)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsManualOccupations(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ManualOccupations).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ManualOccupations)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     occupationType(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -49,7 +51,8 @@ class ManualOccupations {
         return t.endObject()
     }
     static createManualOccupations(t, a, s) {
-        return ManualOccupations.startManualOccupations(t), ManualOccupations.addOccupationType(t, a), ManualOccupations.addOccupations(t, s), ManualOccupations.endManualOccupations(t)
+        return ManualOccupations.startManualOccupations(t), ManualOccupations.addOccupationType(t, a),
+            ManualOccupations.addOccupations(t, s), ManualOccupations.endManualOccupations(t)
     }
 }
 exports.ManualOccupations = ManualOccupations;

@@ -11,7 +11,9 @@ class Node {
 }
 class TrimLru {
     constructor(t, i = !1) {
-        this.X7 = i, this.l7 = !0, this.s6 = 0, this.a6 = -0, this._7 = new Map, this.t7 = void 0, this.i7 = void 0, this.n6 = 0, this.h6 = 0, this.l6 = 0, this.u7 = 0, this.c7 = 0, t < 2 ? Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容量必须大于 1", ["capacity", t]) : (this.s6 = t, this.a6 = 1 - 1 / t)
+        this.X7 = i, this.l7 = !0, this.s6 = 0, this.a6 = -0, this._7 = new Map, this.t7 = void 0, this.i7 = void 0,
+            this.n6 = 0, this.h6 = 0, this.l6 = 0, this.u7 = 0, this.c7 = 0, t < 2 ? Log_1.Log.CheckError() && Log_1
+            .Log.Error("Core", 1, "容量必须大于 1", ["capacity", t]) : (this.s6 = t, this.a6 = 1 - 1 / t)
     }
     get Enable() {
         return this.l7
@@ -28,7 +30,8 @@ class TrimLru {
     set Capacity(t) {
         if (t < 2) Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容量必须大于 1", ["capacity", t]);
         else
-            for (this.a6 = 1 - 1 / t, this.h6 = this.h6 / this.s6 * t, this.l6 = this.l6 / this.s6 * t, this.s6 = t; this.n6 > t;) this.d7()
+            for (this.a6 = 1 - 1 / t, this.h6 = this.h6 / this.s6 * t, this.l6 = this.l6 / this.s6 * t, this.s6 =
+                t; this.n6 > t;) this.d7()
     }
     get HitRate() {
         return 0 < this.h6 ? this.h6 / (this.h6 + this.l6) : 0
@@ -42,7 +45,8 @@ class TrimLru {
     Get(t) {
         if (this.l7) {
             t = this._7.get(t);
-            if (t) return this.C7(t), t.Count += 1, this.g7(t), this.h6 = this.h6 * this.a6 + t.Size, this.l6 = this.l6 * this.a6, t.Value;
+            if (t) return this.C7(t), t.Count += 1, this.g7(t), this.h6 = this.h6 * this.a6 + t.Size, this.l6 = this
+                .l6 * this.a6, t.Value;
             this.h6 = this.h6 * this.a6, this.l6 = this.l6 * this.a6 + 1
         }
     }
@@ -60,10 +64,13 @@ class TrimLru {
         this._7.clear(), this.t7 = void 0, this.i7 = void 0, this.h6 = 0, this.l6 = 0
     }
     g7(t) {
-        t.Prev = void 0, t.Next = this.t7, this.t7 ? this.t7.Prev = t : this.i7 = t, this.t7 = t, this.n6 += t.Size, this.u7 += t.Count * t.Size, t.Count >= USED_THRESHOLD && (this.c7 += t.Count * t.Size)
+        t.Prev = void 0, t.Next = this.t7, this.t7 ? this.t7.Prev = t : this.i7 = t, this.t7 = t, this.n6 += t.Size,
+            this.u7 += t.Count * t.Size, t.Count >= USED_THRESHOLD && (this.c7 += t.Count * t.Size)
     }
     C7(t) {
-        t.Prev ? t.Prev.Next = t.Next : this.t7 = t.Next, t.Next ? t.Next.Prev = t.Prev : this.i7 = t.Prev, t.Prev = void 0, t.Next = void 0, this.n6 -= t.Size, this.u7 -= t.Count * t.Size, t.Count >= USED_THRESHOLD && (this.c7 -= t.Count * t.Size)
+        t.Prev ? t.Prev.Next = t.Next : this.t7 = t.Next, t.Next ? t.Next.Prev = t.Prev : this.i7 = t.Prev, t.Prev =
+            void 0, t.Next = void 0, this.n6 -= t.Size, this.u7 -= t.Count * t.Size, t.Count >= USED_THRESHOLD && (
+                this.c7 -= t.Count * t.Size)
     }
     d7() {
         var t;

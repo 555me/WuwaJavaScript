@@ -12,14 +12,17 @@ class NewMoveWithSpline {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsNewMoveWithSpline(t, e) {
-        return (e || new NewMoveWithSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new NewMoveWithSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNewMoveWithSpline(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NewMoveWithSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NewMoveWithSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     moveTargetType() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_new_spline_move_target_js_1.UnionNewSplineMoveTarget.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_new_spline_move_target_js_1.UnionNewSplineMoveTarget
+            .NONE
     }
     moveTarget(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -73,7 +76,11 @@ class NewMoveWithSpline {
         return t.endObject()
     }
     static createNewMoveWithSpline(t, e, i, s, n, r, o, h) {
-        return NewMoveWithSpline.startNewMoveWithSpline(t), NewMoveWithSpline.addMoveTargetType(t, e), NewMoveWithSpline.addMoveTarget(t, i), NewMoveWithSpline.addSplineEntityId(t, s), NewMoveWithSpline.addStartPointIndex(t, n), NewMoveWithSpline.addEndPointIndex(t, r), NewMoveWithSpline.addIsForceToFirstPoint(t, o), NewMoveWithSpline.addIsFollowStrictly(t, h), NewMoveWithSpline.endNewMoveWithSpline(t)
+        return NewMoveWithSpline.startNewMoveWithSpline(t), NewMoveWithSpline.addMoveTargetType(t, e),
+            NewMoveWithSpline.addMoveTarget(t, i), NewMoveWithSpline.addSplineEntityId(t, s), NewMoveWithSpline
+            .addStartPointIndex(t, n), NewMoveWithSpline.addEndPointIndex(t, r), NewMoveWithSpline
+            .addIsForceToFirstPoint(t, o), NewMoveWithSpline.addIsFollowStrictly(t, h), NewMoveWithSpline
+            .endNewMoveWithSpline(t)
     }
 }
 exports.NewMoveWithSpline = NewMoveWithSpline;

@@ -11,10 +11,12 @@ class DaNpcModel {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsDaNpcModel(t, e) {
-        return (e || new DaNpcModel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new DaNpcModel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDaNpcModel(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DaNpcModel).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DaNpcModel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class DaNpcModel {
         return t.endObject()
     }
     static createDaNpcModel(t, e, s) {
-        return DaNpcModel.startDaNpcModel(t), DaNpcModel.addType(t, e), DaNpcModel.addDa(t, s), DaNpcModel.endDaNpcModel(t)
+        return DaNpcModel.startDaNpcModel(t), DaNpcModel.addType(t, e), DaNpcModel.addDa(t, s), DaNpcModel
+            .endDaNpcModel(t)
     }
 }
 exports.DaNpcModel = DaNpcModel;

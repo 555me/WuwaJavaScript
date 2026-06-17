@@ -8,7 +8,8 @@ const UE = require("ue"),
     LaunchUtil_1 = require("./LaunchUtil");
 class LaunchComponentsAction {
     constructor() {
-        this.Nyr = !1, this.RootItem = void 0, this.RootActor = void 0, this.LW = void 0, this.ElementMap = new Map, this.SequencePlayer = void 0
+        this.Nyr = !1, this.RootItem = void 0, this.RootActor = void 0, this.LW = void 0, this.ElementMap = new Map,
+            this.SequencePlayer = void 0
     }
     OnStart() {}
     OnBeforeDestroy() {}
@@ -22,7 +23,8 @@ class LaunchComponentsAction {
         this.SequencePlayer = new HotFixSequencePlayer_1.HotFixSequencePlayer(this.RootItem)
     }
     Fyr() {
-        this.LW = this.RootActor.GetComponentByClass(UE.LGUIComponentsRegistry.StaticClass()), this.LW && (this.LW.TsClassName = this.constructor.name)
+        this.LW = this.RootActor.GetComponentByClass(UE.LGUIComponentsRegistry.StaticClass()), this.LW && (this.LW
+            .TsClassName = this.constructor.name)
     }
     GetElement(t) {
         return this.ElementMap.get(t)
@@ -68,7 +70,8 @@ class LaunchComponentsAction {
     }
     SetActive(t) {
         var e;
-        this.RootItem?.IsValid() && (e = this.RootItem.IsUIActiveSelf(), this.RootItem.SetUIActive(t), e !== t) && (t ? this.OnShow() : this.OnHide())
+        this.RootItem?.IsValid() && (e = this.RootItem.IsUIActiveSelf(), this.RootItem.SetUIActive(t), e !== t) && (
+            t ? this.OnShow() : this.OnHide())
     }
     OnShow() {}
     OnHide() {}
@@ -80,13 +83,15 @@ class LaunchComponentsAction {
     }
     AttachElement(t, e) {
         var i = this.Vyr(t);
-        if (i) return (e = new e).SetRootActorLaunchComponentsAction(i), this.ElementMap.set(t, e), e
+        if (i) return (e = new e)
+            .SetRootActorLaunchComponentsAction(i), this.ElementMap.set(t, e), e
     }
     async AttachElementAsyncFromPath(t, e, i) {
         const r = new i;
-        return await LaunchUtil_1.LaunchUtil.LoadResourceAsync(e, this.RootActor.GetWorld(), this.RootActor.RootComponent, t => {
-            r.SetRootActorLaunchComponentsAction(t)
-        }, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG), this.ElementMap.set(t, r), r
+        return await LaunchUtil_1.LaunchUtil.LoadResourceAsync(e, this.RootActor.GetWorld(), this.RootActor
+            .RootComponent, t => {
+                r.SetRootActorLaunchComponentsAction(t)
+            }, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG), this.ElementMap.set(t, r), r
     }
     DestroyTemp() {
         return !this.Nyr && (this.OnBeforeDestroy(), this.Hyr(), this.jyr(), this.Nyr = !0)
@@ -99,7 +104,8 @@ class LaunchComponentsAction {
         this.SequencePlayer?.ClearSequence()
     }
     Destroy() {
-        this.DestroyTemp(), this.RootActor && UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.RootActor, !0), this.RootActor = void 0, this.RootItem = void 0
+        this.DestroyTemp(), this.RootActor && UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.RootActor, !0), this
+            .RootActor = void 0, this.RootItem = void 0
     }
 }
 exports.LaunchComponentsAction = LaunchComponentsAction;

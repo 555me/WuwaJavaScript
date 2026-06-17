@@ -26,7 +26,8 @@ class TrackMoonMemory {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsTrackMoonMemory(t, s) {
-        return (s || new TrackMoonMemory).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new TrackMoonMemory)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -39,12 +40,14 @@ class TrackMoonMemory {
     title(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     iconpath(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     sort() {
         var t = this.J7.__offset(this.z7, 12);

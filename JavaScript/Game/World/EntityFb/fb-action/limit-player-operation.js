@@ -12,10 +12,12 @@ class LimitPlayerOperation {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsLimitPlayerOperation(t, i) {
-        return (i || new LimitPlayerOperation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new LimitPlayerOperation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLimitPlayerOperation(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new LimitPlayerOperation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new LimitPlayerOperation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     typeType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class LimitPlayerOperation {
         return t.endObject()
     }
     static createLimitPlayerOperation(t, i, e) {
-        return LimitPlayerOperation.startLimitPlayerOperation(t), LimitPlayerOperation.addTypeType(t, i), LimitPlayerOperation.addType(t, e), LimitPlayerOperation.endLimitPlayerOperation(t)
+        return LimitPlayerOperation.startLimitPlayerOperation(t), LimitPlayerOperation.addTypeType(t, i),
+            LimitPlayerOperation.addType(t, e), LimitPlayerOperation.endLimitPlayerOperation(t)
     }
 }
 exports.LimitPlayerOperation = LimitPlayerOperation;

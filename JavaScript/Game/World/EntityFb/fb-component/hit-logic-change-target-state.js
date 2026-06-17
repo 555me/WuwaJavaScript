@@ -13,10 +13,12 @@ class HitLogicChangeTargetState {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsHitLogicChangeTargetState(t, i) {
-        return (i || new HitLogicChangeTargetState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new HitLogicChangeTargetState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHitLogicChangeTargetState(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HitLogicChangeTargetState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HitLogicChangeTargetState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class HitLogicChangeTargetState {
     }
     targetBulletHitConfigs(t, i) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (i || new condition_hit_config_with_bullet_js_1.ConditionHitConfigWithBullet).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new condition_hit_config_with_bullet_js_1.ConditionHitConfigWithBullet)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     targetBulletHitConfigsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -32,7 +35,8 @@ class HitLogicChangeTargetState {
     }
     otherBulletsHitConfig(t, i) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (i || new condition_hit_config_js_1.ConditionHitConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new condition_hit_config_js_1.ConditionHitConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     otherBulletsHitConfigLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -70,7 +74,9 @@ class HitLogicChangeTargetState {
         return t.endObject()
     }
     static createHitLogicChangeTargetState(t, i, e, r) {
-        return HitLogicChangeTargetState.startHitLogicChangeTargetState(t), HitLogicChangeTargetState.addType(t, i), HitLogicChangeTargetState.addTargetBulletHitConfigs(t, e), HitLogicChangeTargetState.addOtherBulletsHitConfig(t, r), HitLogicChangeTargetState.endHitLogicChangeTargetState(t)
+        return HitLogicChangeTargetState.startHitLogicChangeTargetState(t), HitLogicChangeTargetState.addType(t, i),
+            HitLogicChangeTargetState.addTargetBulletHitConfigs(t, e), HitLogicChangeTargetState
+            .addOtherBulletsHitConfig(t, r), HitLogicChangeTargetState.endHitLogicChangeTargetState(t)
     }
 }
 exports.HitLogicChangeTargetState = HitLogicChangeTargetState;

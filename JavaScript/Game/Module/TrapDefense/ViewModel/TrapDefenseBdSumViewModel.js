@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.TrapDefenseBdSumViewModel = void 0;
 class TrapDefenseBdSumViewModel {
     constructor() {
-        this.Model = void 0, this.JumpTabType = void 0, this.JumpBdBuffId = void 0, this.JumpBdId = void 0, this.IsInstance = !1, this.CurSelectBdBuffData = void 0, this.CurSelectBdData = void 0
+        this.Model = void 0, this.JumpTabType = void 0, this.JumpBdBuffId = void 0, this.JumpBdId = void 0, this
+            .IsInstance = !1, this.CurSelectBdBuffData = void 0, this.CurSelectBdData = void 0
     }
     static Create(t) {
         var e = new TrapDefenseBdSumViewModel;

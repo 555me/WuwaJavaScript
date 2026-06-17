@@ -7,7 +7,9 @@ const Log_1 = require("../../../../Core/Common/Log"),
     OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemPhotographView extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, o) {
-        return e && e.PhotographConfig ? await ControllerHolder_1.ControllerHolder.PhotographController.TryOpenTogetherPhotograph(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 45, "打开系统界面：拍照 但找不到对应的目标"), !1)
+        return e && e.PhotographConfig ? await ControllerHolder_1.ControllerHolder.PhotographController
+            .TryOpenTogetherPhotograph(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 45,
+                "打开系统界面：拍照 但找不到对应的目标"), !1)
     }
     GetViewName(e) {
         return "PhotographView"

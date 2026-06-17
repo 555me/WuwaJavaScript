@@ -12,10 +12,13 @@ class TeleportTransitionWithCenterText {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTeleportTransitionWithCenterText(t, e) {
-        return (e || new TeleportTransitionWithCenterText).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TeleportTransitionWithCenterText)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTeleportTransitionWithCenterText(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TeleportTransitionWithCenterText).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new TeleportTransitionWithCenterText)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class TeleportTransitionWithCenterText {
     }
     centerTextFlow(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startTeleportTransitionWithCenterText(t) {
         t.startObject(2)

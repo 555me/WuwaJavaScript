@@ -20,7 +20,8 @@ class InteractionGuide extends UiPanelBase_1.UiPanelBase {
     }
     RefreshTextWidth() {
         var e = this.GetText(1);
-        e?.IsValid() && e.GetWidth() > InteractionDefine_1.INTERACT_GUIDE_MAX_TEXT_WIDTH && (e.SetWidth(InteractionDefine_1.INTERACT_GUIDE_MAX_TEXT_WIDTH), e.SetOverflowType(1))
+        e?.IsValid() && e.GetWidth() > InteractionDefine_1.INTERACT_GUIDE_MAX_TEXT_WIDTH && (e.SetWidth(
+            InteractionDefine_1.INTERACT_GUIDE_MAX_TEXT_WIDTH), e.SetOverflowType(1))
     }
 }
 exports.InteractionGuide = InteractionGuide;

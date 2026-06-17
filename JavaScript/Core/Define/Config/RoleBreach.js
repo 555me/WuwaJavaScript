@@ -21,13 +21,16 @@ class RoleBreach {
         return this.maxlevel()
     }
     get BreachConsume() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.breachconsumeLength(), this.breachconsumeKey, this.breachconsumeValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.breachconsumeLength(), this.breachconsumeKey, this
+            .breachconsumeValue, this)
     }
     breachconsumeKey(t) {
-        return this.breachconsume(t)?.key()
+        return this.breachconsume(t)
+            ?.key()
     }
     breachconsumeValue(t) {
-        return this.breachconsume(t)?.value()
+        return this.breachconsume(t)
+            ?.value()
     }
     get BreachReward() {
         return this.breachreward()
@@ -39,7 +42,8 @@ class RoleBreach {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRoleBreach(t, e) {
-        return (e || new RoleBreach).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RoleBreach)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -62,7 +66,8 @@ class RoleBreach {
     }
     breachconsume(t, e) {
         var r = this.J7.__offset(this.z7, 12);
-        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     breachconsumeLength() {
         var t = this.J7.__offset(this.z7, 12);

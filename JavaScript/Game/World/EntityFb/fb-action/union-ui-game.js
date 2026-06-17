@@ -75,7 +75,12 @@ function unionListToUnionUiGame(e, n, i) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.BrokenRock = 1] = "BrokenRock", e[e.CipherGameplay = 2] = "CipherGameplay", e[e.DaolingAuthentication = 3] = "DaolingAuthentication", e[e.FishingRoulette = 4] = "FishingRoulette", e[e.LifePoint = 5] = "LifePoint", e[e.MorseCode = 6] = "MorseCode", e[e.RenjuChess = 7] = "RenjuChess", e[e.SignalBreakGameplay = 8] = "SignalBreakGameplay", e[e.SignalDevice = 9] = "SignalDevice", e[e.SignalDevice2 = 10] = "SignalDevice2", e[e.SundialPuzzleGameplay = 11] = "SundialPuzzleGameplay"
-}(UnionUiGame = exports.UnionUiGame || (exports.UnionUiGame = {})), exports.unionToUnionUiGame = unionToUnionUiGame, exports.unionListToUnionUiGame = unionListToUnionUiGame;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.BrokenRock = 1] = "BrokenRock", e[e.CipherGameplay = 2] = "CipherGameplay", e[e
+        .DaolingAuthentication = 3] = "DaolingAuthentication", e[e.FishingRoulette = 4] = "FishingRoulette", e[e
+        .LifePoint = 5] = "LifePoint", e[e.MorseCode = 6] = "MorseCode", e[e.RenjuChess = 7] = "RenjuChess", e[e
+        .SignalBreakGameplay = 8] = "SignalBreakGameplay", e[e.SignalDevice = 9] = "SignalDevice", e[e
+        .SignalDevice2 = 10] = "SignalDevice2", e[e.SundialPuzzleGameplay = 11] = "SundialPuzzleGameplay"
+}(UnionUiGame = exports.UnionUiGame || (exports.UnionUiGame = {})), exports.unionToUnionUiGame = unionToUnionUiGame,
+    exports.unionListToUnionUiGame = unionListToUnionUiGame;
 //# sourceMappingURL=union-ui-game.js.map

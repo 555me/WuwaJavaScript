@@ -11,10 +11,12 @@ class PostAkEventGlobal {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsPostAkEventGlobal(t, s) {
-        return (s || new PostAkEventGlobal).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PostAkEventGlobal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPostAkEventGlobal(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PostAkEventGlobal).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PostAkEventGlobal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class PostAkEventGlobal {
         return t.endObject()
     }
     static createPostAkEventGlobal(t, s, e) {
-        return PostAkEventGlobal.startPostAkEventGlobal(t), PostAkEventGlobal.addType(t, s), PostAkEventGlobal.addAkEvent(t, e), PostAkEventGlobal.endPostAkEventGlobal(t)
+        return PostAkEventGlobal.startPostAkEventGlobal(t), PostAkEventGlobal.addType(t, s), PostAkEventGlobal
+            .addAkEvent(t, e), PostAkEventGlobal.endPostAkEventGlobal(t)
     }
 }
 exports.PostAkEventGlobal = PostAkEventGlobal;

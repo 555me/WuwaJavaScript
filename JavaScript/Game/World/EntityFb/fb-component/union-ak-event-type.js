@@ -35,7 +35,9 @@ function unionListToUnionAkEventType(e, n, t) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.BoxAkEvent = 1] = "BoxAkEvent", e[e.DefaultAkEvent = 2] = "DefaultAkEvent", e[e.PointAkEvent = 3] = "PointAkEvent"
-}(UnionAkEventType = exports.UnionAkEventType || (exports.UnionAkEventType = {})), exports.unionToUnionAkEventType = unionToUnionAkEventType, exports.unionListToUnionAkEventType = unionListToUnionAkEventType;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.BoxAkEvent = 1] = "BoxAkEvent", e[e.DefaultAkEvent = 2] = "DefaultAkEvent", e[e
+        .PointAkEvent = 3] = "PointAkEvent"
+}(UnionAkEventType = exports.UnionAkEventType || (exports.UnionAkEventType = {})), exports.unionToUnionAkEventType =
+    unionToUnionAkEventType, exports.unionListToUnionAkEventType = unionListToUnionAkEventType;
 //# sourceMappingURL=union-ak-event-type.js.map

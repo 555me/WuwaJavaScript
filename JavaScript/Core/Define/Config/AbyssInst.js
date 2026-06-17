@@ -40,13 +40,16 @@ class AbyssInst {
         return this.conditionid()
     }
     get ConsumeItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.consumeitemLength(), this.consumeitemKey, this.consumeitemValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.consumeitemLength(), this.consumeitemKey, this
+            .consumeitemValue, this)
     }
     consumeitemKey(t) {
-        return this.consumeitem(t)?.key()
+        return this.consumeitem(t)
+            ?.key()
     }
     consumeitemValue(t) {
-        return this.consumeitem(t)?.value()
+        return this.consumeitem(t)
+            ?.value()
     }
     get BuffIds() {
         return GameUtils_1.GameUtils.ConvertToArray(this.buffidsLength(), this.buffids, this)
@@ -70,34 +73,43 @@ class AbyssInst {
         return this.totaltime()
     }
     get BtPropName() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.btpropnameLength(), this.btpropnameKey, this.btpropnameValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.btpropnameLength(), this.btpropnameKey, this.btpropnameValue,
+            this)
     }
     btpropnameKey(t) {
-        return this.btpropname(t)?.key()
+        return this.btpropname(t)
+            ?.key()
     }
     btpropnameValue(t) {
-        return this.btpropname(t)?.value()
+        return this.btpropname(t)
+            ?.value()
     }
     get TotalScore() {
         return this.totalscore()
     }
     get MonsterTypeScore() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.monstertypescoreLength(), this.monstertypescoreKey, this.monstertypescoreValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.monstertypescoreLength(), this.monstertypescoreKey, this
+            .monstertypescoreValue, this)
     }
     monstertypescoreKey(t) {
-        return this.monstertypescore(t)?.key()
+        return this.monstertypescore(t)
+            ?.key()
     }
     monstertypescoreValue(t) {
-        return this.monstertypescore(t)?.value()
+        return this.monstertypescore(t)
+            ?.value()
     }
     get RewardTime() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewardtimeLength(), this.rewardtimeKey, this.rewardtimeValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewardtimeLength(), this.rewardtimeKey, this.rewardtimeValue,
+            this)
     }
     rewardtimeKey(t) {
-        return this.rewardtime(t)?.key()
+        return this.rewardtime(t)
+            ?.key()
     }
     rewardtimeValue(t) {
-        return this.rewardtime(t)?.value()
+        return this.rewardtime(t)
+            ?.value()
     }
     get DropPreviewId() {
         return this.droppreviewid()
@@ -127,7 +139,8 @@ class AbyssInst {
         return this.abyssshowcake()
     }
     get RecommendLittleRole() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recommendlittleroleLength(), this.recommendlittlerole, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendlittleroleLength(), this.recommendlittlerole,
+            this)
     }
     get AbyssDevelopEntr() {
         return this.abyssdevelopentr()
@@ -148,7 +161,8 @@ class AbyssInst {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsAbyssInst(t, s) {
-        return (s || new AbyssInst).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new AbyssInst)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -195,7 +209,8 @@ class AbyssInst {
     }
     consumeitem(t, s) {
         var i = this.J7.__offset(this.z7, 24);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     consumeitemLength() {
         var t = this.J7.__offset(this.z7, 24);
@@ -214,7 +229,9 @@ class AbyssInst {
     }
     buffidsArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRevivetimesAt(t) {
         return this.revivetimes(t)
@@ -229,7 +246,9 @@ class AbyssInst {
     }
     revivetimesArray() {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     singlerevivedelay() {
         var t = this.J7.__offset(this.z7, 30);
@@ -252,7 +271,9 @@ class AbyssInst {
     }
     unlocklittleroleArray() {
         var t = this.J7.__offset(this.z7, 34);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     rankopen() {
         var t = this.J7.__offset(this.z7, 36);
@@ -267,7 +288,8 @@ class AbyssInst {
     }
     btpropname(t, s) {
         var i = this.J7.__offset(this.z7, 40);
-        return i ? (s || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     btpropnameLength() {
         var t = this.J7.__offset(this.z7, 40);
@@ -282,7 +304,8 @@ class AbyssInst {
     }
     monstertypescore(t, s) {
         var i = this.J7.__offset(this.z7, 44);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     monstertypescoreLength() {
         var t = this.J7.__offset(this.z7, 44);
@@ -293,7 +316,8 @@ class AbyssInst {
     }
     rewardtime(t, s) {
         var i = this.J7.__offset(this.z7, 46);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     rewardtimeLength() {
         var t = this.J7.__offset(this.z7, 46);
@@ -306,42 +330,50 @@ class AbyssInst {
     title(t) {
         var s = this.J7.__offset(this.z7, 50),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     subtitle(t) {
         var s = this.J7.__offset(this.z7, 52),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     desc(t) {
         var s = this.J7.__offset(this.z7, 54),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     goat(t) {
         var s = this.J7.__offset(this.z7, 56),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     unlockdesc(t) {
         var s = this.J7.__offset(this.z7, 58),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     abysscolor(t) {
         var s = this.J7.__offset(this.z7, 60),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     smallworldshowsceneitem(t) {
         var s = this.J7.__offset(this.z7, 62),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     abyssshowcake(t) {
         var s = this.J7.__offset(this.z7, 64),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetRecommendlittleroleAt(t) {
         return this.recommendlittlerole(t)
@@ -356,7 +388,9 @@ class AbyssInst {
     }
     recommendlittleroleArray() {
         var t = this.J7.__offset(this.z7, 66);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     abyssdevelopentr() {
         var t = this.J7.__offset(this.z7, 68);

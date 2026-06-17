@@ -14,7 +14,8 @@ class RoleDevWeaponItem {
         return this.weaponitemgroup()
     }
     get WeaponTypeExperience() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.weapontypeexperienceLength(), this.weapontypeexperience, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.weapontypeexperienceLength(), this.weapontypeexperience,
+            this)
     }
     get WeaponTypeIcon() {
         return this.weapontypeicon()
@@ -26,7 +27,8 @@ class RoleDevWeaponItem {
         return this.z7 = e, this.J7 = t, this
     }
     static getRootAsRoleDevWeaponItem(e, t) {
-        return (t || new RoleDevWeaponItem).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RoleDevWeaponItem)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     weapontype() {
         var e = this.J7.__offset(this.z7, 4);
@@ -49,17 +51,21 @@ class RoleDevWeaponItem {
     }
     weapontypeexperienceArray() {
         var e = this.J7.__offset(this.z7, 8);
-        return e ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + e), this.J7.__vector_len(this.z7 + e)) : null
+        return e ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + e), this.J7.__vector_len(this.z7 + e)) : null
     }
     weapontypeicon(e) {
         var t = this.J7.__offset(this.z7, 10),
             t = t ? this.J7.__string(this.z7 + t, e) : null;
-        return "string" == typeof t && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(t), t
+        return "string" == typeof t && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(t), t
     }
     weapontypedescribe(e) {
         var t = this.J7.__offset(this.z7, 12),
             t = t ? this.J7.__string(this.z7 + t, e) : null;
-        return "string" == typeof t && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(t), t
+        return "string" == typeof t && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(t), t
     }
 }
 exports.RoleDevWeaponItem = RoleDevWeaponItem;

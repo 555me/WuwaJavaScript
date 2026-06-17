@@ -39,7 +39,8 @@ class InputTagModifyUtils {
         return !1
     }
     static rX1(t, i, e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[修改输入Tag] 直接增删Tag", ["新增Tag", i], ["删除Tag", e], ["目标Tag列表", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[修改输入Tag] 直接增删Tag", ["新增Tag", i], ["删除Tag", e],
+            ["目标Tag列表", t]);
         for (const a of e) {
             var s = t.indexOf(a); - 1 !== s && t.splice(s, 1)
         }
@@ -70,7 +71,15 @@ class InputTagModifyUtils {
         }
     }
     static SetEnableInputTag(t, i, e) {
-        e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[修改输入Tag] 添加:开始", ["目标Tag", i], ["当前Tag列表", t]), this.oX1(t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[修改输入Tag] 添加:完成", ["目标Tag", i], ["当前Tag列表", t])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[修改输入Tag] 删除", ["目标Tag", i], ["当前Tag列表", t]), this.nX1(t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[修改输入Tag] 删除:完成", ["目标Tag", i], ["当前Tag列表", t]))
+        e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[修改输入Tag] 添加:开始", ["目标Tag", i], [
+            "当前Tag列表", t
+        ]), this.oX1(t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[修改输入Tag] 添加:完成", [
+            "目标Tag", i
+        ], ["当前Tag列表", t])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[修改输入Tag] 删除", [
+            "目标Tag", i
+        ], ["当前Tag列表", t]), this.nX1(t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39,
+            "[修改输入Tag] 删除:完成", ["目标Tag", i], ["当前Tag列表", t]))
     }
-}(exports.InputTagModifyUtils = InputTagModifyUtils).ZK1 = new Map, InputTagModifyUtils.eX1 = new Map;
+}(exports.InputTagModifyUtils = InputTagModifyUtils)
+.ZK1 = new Map, InputTagModifyUtils.eX1 = new Map;
 //# sourceMappingURL=InputTagModifyUtils.js.map

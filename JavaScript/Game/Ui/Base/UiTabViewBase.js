@@ -10,23 +10,30 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiViewSequence_1 = require("./UiViewSequence");
 class UiTabViewBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.sKe = TickSystem_1.TickSystem.InvalidId, this.IsFirstShow = !0, this.Params = void 0, this.lur = new Map, this.OperationList = [], this.ExtraParams = void 0, this.UiViewSequence = void 0, this._ur = void 0, this.uur = e => {
-            this.OnTickUiTabViewBase(e)
-        }
+        super(...arguments), this.sKe = TickSystem_1.TickSystem.InvalidId, this.IsFirstShow = !0, this.Params =
+            void 0, this.lur = new Map, this.OperationList = [], this.ExtraParams = void 0, this
+            .UiViewSequence = void 0, this._ur = void 0, this.uur = e => {
+                this.OnTickUiTabViewBase(e)
+            }
     }
     SetTabViewName(e) {
         this._ur = e
     }
     OnBeforeShowImplement() {
-        this.sKe === TickSystem_1.TickSystem.InvalidId && (this.sKe = TickSystem_1.TickSystem.Add(this.uur, "TabViewTick", 0, !0, void 0, !0).Id), this.AddEventListener()
+        this.sKe === TickSystem_1.TickSystem.InvalidId && (this.sKe = TickSystem_1.TickSystem.Add(this.uur,
+                "TabViewTick", 0, !0, void 0, !0)
+            .Id), this.AddEventListener()
     }
     OnAfterHideImplement() {
-        this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe = TickSystem_1.TickSystem.InvalidId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseTabView, this._ur), this.RemoveEventListener()
+        this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe =
+            TickSystem_1.TickSystem.InvalidId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .CloseTabView, this._ur), this.RemoveEventListener()
     }
     AddEventListener() {}
     RemoveEventListener() {}
     OnBeforeCreateImplement() {
-        this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiViewSequence)
+        this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this
+            .UiViewSequence)
     }
     OnStartImplement() {
         this.cur(), this.OnInitBehaviour();
@@ -36,7 +43,8 @@ class UiTabViewBase extends UiPanelBase_1.UiPanelBase {
     }
     AddUiTabViewBehavior(e) {
         let i = this.lur.get(e);
-        return i ? Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 10, "功能模块添加重复,查看是否重复添加") : (i = new e, this.lur.set(e, i)), i
+        return i ? Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 10, "功能模块添加重复,查看是否重复添加") : (i =
+            new e, this.lur.set(e, i)), i
     }
     GetTabBehavior(e) {
         e = this.lur.get(e);

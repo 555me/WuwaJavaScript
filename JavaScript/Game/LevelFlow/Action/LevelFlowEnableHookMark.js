@@ -13,7 +13,8 @@ class LevelFlowEnableHookMark extends LevelFlowActionBase_1.LevelFlowActionBase 
         return this.vq = e, this
     }
     OnExecute() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableGrapplingHookMark, this.vq), this.FinishExecute(!0)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableGrapplingHookMark, this.vq), this
+            .FinishExecute(!0)
     }
 }
 exports.LevelFlowEnableHookMark = LevelFlowEnableHookMark;

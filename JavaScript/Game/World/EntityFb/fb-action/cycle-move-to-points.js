@@ -13,10 +13,12 @@ class CycleMoveToPoints {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsCycleMoveToPoints(t, o) {
-        return (o || new CycleMoveToPoints).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new CycleMoveToPoints)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCycleMoveToPoints(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new CycleMoveToPoints).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new CycleMoveToPoints)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class CycleMoveToPoints {
     }
     points(t, o) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (o || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (o || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     pointsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -79,7 +82,10 @@ class CycleMoveToPoints {
         return t.endObject()
     }
     static createCycleMoveToPoints(t, o, e, i, s, n, r) {
-        return CycleMoveToPoints.startCycleMoveToPoints(t), CycleMoveToPoints.addType(t, o), CycleMoveToPoints.addPoints(t, e), CycleMoveToPoints.addIsLoop(t, i), CycleMoveToPoints.addStopTime(t, s), CycleMoveToPoints.addMoveMotionType(t, n), CycleMoveToPoints.addMoveMotion(t, r), CycleMoveToPoints.endCycleMoveToPoints(t)
+        return CycleMoveToPoints.startCycleMoveToPoints(t), CycleMoveToPoints.addType(t, o), CycleMoveToPoints
+            .addPoints(t, e), CycleMoveToPoints.addIsLoop(t, i), CycleMoveToPoints.addStopTime(t, s),
+            CycleMoveToPoints.addMoveMotionType(t, n), CycleMoveToPoints.addMoveMotion(t, r), CycleMoveToPoints
+            .endCycleMoveToPoints(t)
     }
 }
 exports.CycleMoveToPoints = CycleMoveToPoints;

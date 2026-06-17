@@ -11,11 +11,12 @@ const UE = require("ue"),
     MapHelper_1 = require("../../Map/MapHelper");
 class WorldMapSecondaryUi extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.UiBgItem = void 0, this.a3o = void 0, this.jHa = 0, this.Map = void 0, this.h3o = void 0, this.K3t = e => {
-            "Close" === e && this.Gh_()
-        }, this.Close = (e, t = !0) => {
-            this.h3o = e, this.jHa = 1, t ? this.SPe.PlayLevelSequenceByName("Close") : this.Gh_()
-        }
+        super(...arguments), this.UiBgItem = void 0, this.a3o = void 0, this.jHa = 0, this.Map = void 0, this
+            .h3o = void 0, this.K3t = e => {
+                "Close" === e && this.Gh_()
+            }, this.Close = (e, t = !0) => {
+                this.h3o = e, this.jHa = 1, t ? this.SPe.PlayLevelSequenceByName("Close") : this.Gh_()
+            }
     }
     get IsUiOpen() {
         return 0 === this.jHa
@@ -28,7 +29,9 @@ class WorldMapSecondaryUi extends UiPanelBase_1.UiPanelBase {
     }
     get SPe() {
         var e;
-        return this.a3o || (e = this.UiBgItem?.GetRootItem() ?? this.GetRootItem(), this.a3o = new LevelSequencePlayer_1.LevelSequencePlayer(e), this.a3o.BindSequenceCloseEvent(this.K3t)), this.a3o
+        return this.a3o || (e = this.UiBgItem?.GetRootItem() ?? this.GetRootItem(), this.a3o =
+                new LevelSequencePlayer_1.LevelSequencePlayer(e), this.a3o.BindSequenceCloseEvent(this.K3t)),
+            this.a3o
     }
     OnBeforeCreate() {
         this.GetNeedBgItem() && (this.UiBgItem = this.GetPopupRightItem())
@@ -42,13 +45,18 @@ class WorldMapSecondaryUi extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e;
-        this.UiBgItem && (await this.UiBgItem.CreateByResourceIdAsync("UiView_PopupR", this.ParentUiItem, this.UsePool), e = this.GetOriginalActor().GetComponentByClass(UE.UIItem.StaticClass()), this.UiBgItem.AttachItem(e, this.GetRootItem()), this.UiBgItem.SetPopupViewBase(), this.UiBgItem.OverrideBackBtnCallBack(this.Close), this.AddChild(this.UiBgItem))
+        this.UiBgItem && (await this.UiBgItem.CreateByResourceIdAsync("UiView_PopupR", this.ParentUiItem, this
+                .UsePool), e = this.GetOriginalActor()
+            .GetComponentByClass(UE.UIItem.StaticClass()), this.UiBgItem.AttachItem(e, this.GetRootItem()),
+            this.UiBgItem.SetPopupViewBase(), this.UiBgItem.OverrideBackBtnCallBack(this.Close), this
+            .AddChild(this.UiBgItem))
     }
     Gh_(e = !1) {
         this.SetActive(!1), this.m2e(e)
     }
     m2e(e = !1) {
-        this.OnCloseWorldMapSecondaryUi(), this.jHa = 2, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSecondaryUiClosed, e), this.h3o && this.h3o()
+        this.OnCloseWorldMapSecondaryUi(), this.jHa = 2, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .WorldMapSecondaryUiClosed, e), this.h3o && this.h3o()
     }
     OnBeforeHide() {
         this.SPe.IsPlayingSequence("Close") && (this.SPe.StopCurrentSequence(), this.m2e())
@@ -57,7 +65,11 @@ class WorldMapSecondaryUi extends UiPanelBase_1.UiPanelBase {
         this.jHa = 0
     }
     async ShowPanel(e, ...t) {
-        this.IsUiOpen && (this.Map = e, this.SetupWorldMapSecondaryUiLayout(), await this.OnBeforeShowWorldMapSecondaryUiAsync(...t), this.IsUiOpen ? (this.RootItem.SetAlpha(1), this.SetActive(!0), this.OnShowWorldMapSecondaryUi(...t), this.SPe.PlayLevelSequenceByName("Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSecondaryUiOpened)) : this.Gh_(!0))
+        this.IsUiOpen && (this.Map = e, this.SetupWorldMapSecondaryUiLayout(), await this
+            .OnBeforeShowWorldMapSecondaryUiAsync(...t), this.IsUiOpen ? (this.RootItem.SetAlpha(1), this
+                .SetActive(!0), this.OnShowWorldMapSecondaryUi(...t), this.SPe.PlayLevelSequenceByName(
+                    "Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .WorldMapSecondaryUiOpened)) : this.Gh_(!0))
     }
     OnAfterShow() {
         this.OnAfterShowWorldMapSecondaryUi()
@@ -77,7 +89,8 @@ class WorldMapSecondaryUi extends UiPanelBase_1.UiPanelBase {
         return !0
     }
     CheckAndShowCrossMapTips(e) {
-        e.IsTracked || MapHelper_1.MapHelper.CheckAndShowCrossMapTips(e.MarkId, e.MarkType, e.TrackAreaId, e.WorldPosition)
+        e.IsTracked || MapHelper_1.MapHelper.CheckAndShowCrossMapTips(e.MarkId, e.MarkType, e.TrackAreaId, e
+            .WorldPosition)
     }
     OnAfterShowWorldMapSecondaryUi() {}
 }

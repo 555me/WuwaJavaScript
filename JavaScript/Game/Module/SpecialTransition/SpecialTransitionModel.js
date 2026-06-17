@@ -12,7 +12,8 @@ class SpecialTransitionModel extends ModelBase_1.ModelBase {
         return this.oOd
     }
     SetSpecialTransitionParams(e) {
-        return this.oOd ? (Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87, "SpecialTransitionParams已存在,被重复设置"), !1) : (this.oOd = e, !0)
+        return this.oOd ? (Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87,
+            "SpecialTransitionParams已存在,被重复设置"), !1) : (this.oOd = e, !0)
     }
     ClearSpecialTransitionParams() {
         this.oOd = void 0

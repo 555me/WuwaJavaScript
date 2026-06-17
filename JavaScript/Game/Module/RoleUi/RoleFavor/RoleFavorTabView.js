@@ -27,49 +27,73 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase {
                 a = this.GetText(2),
                 n = this.GetText(0),
                 o = 9 !== o.PartyId,
-                o = (r.SetUIActive(o), a.SetUIActive(o), this.GetButton(6).RootUIComp.SetUIActive(o), this.GetButton(3).RootUIComp.SetUIActive(o), o ? n.SetText(t) : n.SetText(i.GetName()), i.GetFavorData()),
+                o = (r.SetUIActive(o), a.SetUIActive(o), this.GetButton(6)
+                    .RootUIComp.SetUIActive(o), this.GetButton(3)
+                    .RootUIComp.SetUIActive(o), o ? n.SetText(t) : n.SetText(i.GetName()), i.GetFavorData()
+                    ),
                 t = o.GetFavorLevel(),
-                n = (LguiUtil_1.LguiUtil.SetLocalText(r, "FavorLevel", t), ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorLevelConfig(t)),
+                n = (LguiUtil_1.LguiUtil.SetLocalText(r, "FavorLevel", t), ConfigManager_1.ConfigManager
+                    .RoleFavorConfig.GetFavorLevelConfig(t)),
                 i = o.GetFavorExp();
-            n ? LguiUtil_1.LguiUtil.SetLocalText(a, "RoleExp", i, n.LevelUpExp) : (r = ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorLevelConfig(t - 1).LevelUpExp, LguiUtil_1.LguiUtil.SetLocalText(a, "RoleExp", r, r)), this.BNe(), this.yl0.Refresh(e)
+            n ? LguiUtil_1.LguiUtil.SetLocalText(a, "RoleExp", i, n.LevelUpExp) : (r = ConfigManager_1
+                    .ConfigManager.RoleFavorConfig.GetFavorLevelConfig(t - 1)
+                    .LevelUpExp, LguiUtil_1.LguiUtil.SetLocalText(a, "RoleExp", r, r)), this.BNe(), this.yl0
+                .Refresh(e)
         }, this.BNe = () => {
-            var e = this.d1o.GetCurSelectRoleData().GetFavorData();
-            this.GetItem(7).SetUIActive(e.IsFavorItemCanUnlock(2)), this.GetItem(8).SetUIActive(e.IsFavorItemCanUnlock(0)), this.GetItem(9).SetUIActive(e.IsFavorItemCanUnlock(3)), this.GetItem(10).SetUIActive(e.IsFavorItemCanUnlock(4))
+            var e = this.d1o.GetCurSelectRoleData()
+                .GetFavorData();
+            this.GetItem(7)
+                .SetUIActive(e.IsFavorItemCanUnlock(2)), this.GetItem(8)
+                .SetUIActive(e.IsFavorItemCanUnlock(0)), this.GetItem(9)
+                .SetUIActive(e.IsFavorItemCanUnlock(3)), this.GetItem(10)
+                .SetUIActive(e.IsFavorItemCanUnlock(4))
         }, this.OnClickExperienceButton = () => {
             var e = this.d1o.GetCurSelectRoleId();
-            ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorRoleInfoConfig(e) ? UiManager_1.UiManager.OpenView("RoleFavorInfoView", {
-                RoleId: e,
-                FavorTabType: 1
-            }) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置FavorRoleInfo找不到!!!", ["角色Id", e])
+            ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorRoleInfoConfig(e) ? UiManager_1.UiManager
+                .OpenView("RoleFavorInfoView", {
+                    RoleId: e,
+                    FavorTabType: 1
+                }) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置FavorRoleInfo找不到!!!", [
+                    "角色Id", e
+                ])
         }, this.OnClickVoiceButton = () => {
             const e = this.d1o.GetCurSelectRoleId();
-            if (ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorWordConfig(e, 1)[0]) UiManager_1.UiManager.OpenView("RoleFavorInfoView", {
-                RoleId: e,
-                FavorTabType: 0
-            });
+            if (ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorWordConfig(e, 1)[0]) UiManager_1
+                .UiManager.OpenView("RoleFavorInfoView", {
+                    RoleId: e,
+                    FavorTabType: 0
+                });
             else {
                 const e = this.d1o.GetCurSelectRoleId();
-                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置FavorWord找不到!!!", ["角色Id", e]))
+                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置FavorWord找不到!!!", [
+                    "角色Id", e
+                ]))
             }
         }, this.OnClickActionButton = () => {
             const e = this.d1o.GetCurSelectRoleId();
-            if (ConfigManager_1.ConfigManager.MotionConfig.GetRoleMotionByType(e, 1)[0]) UiManager_1.UiManager.OpenView("RoleFavorInfoView", {
-                RoleId: e,
-                FavorTabType: 2
-            });
+            if (ConfigManager_1.ConfigManager.MotionConfig.GetRoleMotionByType(e, 1)[0]) UiManager_1
+                .UiManager.OpenView("RoleFavorInfoView", {
+                    RoleId: e,
+                    FavorTabType: 2
+                });
             else {
                 const e = this.d1o.GetCurSelectRoleId();
-                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置Motion找不到!!!", ["角色Id", e]))
+                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置Motion找不到!!!", ["角色Id",
+                    e
+                ]))
             }
         }, this.OnClickPreciousItemButton = () => {
             const e = this.d1o.GetCurSelectRoleId();
-            if (ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorGoodsConfig(e)[0]) UiManager_1.UiManager.OpenView("RoleFavorInfoView", {
-                RoleId: e,
-                FavorTabType: 3
-            });
+            if (ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorGoodsConfig(e)[0]) UiManager_1
+                .UiManager.OpenView("RoleFavorInfoView", {
+                    RoleId: e,
+                    FavorTabType: 3
+                });
             else {
                 const e = this.d1o.GetCurSelectRoleId();
-                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置FavorGoods找不到!!!", ["角色Id", e]))
+                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置FavorGoods找不到!!!", [
+                    "角色Id", e
+                ]))
             }
         }
     }
@@ -95,16 +119,22 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateRoleFavorData, this.bl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole, this.bl)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateRoleFavorData, this.bl), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole, this.bl)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateRoleFavorData, this.bl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.bl)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateRoleFavorData, this.bl), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.bl)
     }
     async OnBeforeStartAsync() {
-        this.yl0 = new RoleLangCustomItem_1.RoleLangCustomItem, await this.yl0.CreateThenShowByActorAsync(this.GetItem(11).GetOwner()), await ModelManager_1.ModelManager.RoleLangCustomModel.RequestServerVoiceData(), await ControllerHolder_1.ControllerHolder.RoleController.SendRoleFavorListRequestAsync()
+        this.yl0 = new RoleLangCustomItem_1.RoleLangCustomItem, await this.yl0.CreateThenShowByActorAsync(this
+                .GetItem(11)
+                .GetOwner()), await ModelManager_1.ModelManager.RoleLangCustomModel.RequestServerVoiceData(),
+            await ControllerHolder_1.ControllerHolder.RoleController.SendRoleFavorListRequestAsync()
     }
     OnStart() {
-        this.d1o = this.ExtraParams, void 0 === this.d1o && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleFavorTabView"])
+        this.d1o = this.ExtraParams, void 0 === this.d1o && Log_1.Log.CheckError() && Log_1.Log.Error("Role",
+            58, "RoleViewAgent为空", ["界面名称", "RoleFavorTabView"])
     }
     OnBeforeShow() {
         this.PlayMontageStart(), this.BNe();
@@ -117,13 +147,15 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase {
     yuo() {
         var e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
         if (e) {
-            e = (e.Model?.CheckGetComponent(1))?.MainMeshComponent;
+            e = (e.Model?.CheckGetComponent(1))
+                ?.MainMeshComponent;
             if (e) return e
         }
     }
     Suo() {
         var e = this.yuo();
-        if (e) return e.GetAnimInstance().GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE)
+        if (e) return e.GetAnimInstance()
+            .GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE)
     }
 }
 exports.RoleFavorTabView = RoleFavorTabView;

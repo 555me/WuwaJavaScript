@@ -12,10 +12,12 @@ class ProbabilityRefreshGroup {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsProbabilityRefreshGroup(t, r) {
-        return (r || new ProbabilityRefreshGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ProbabilityRefreshGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsProbabilityRefreshGroup(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ProbabilityRefreshGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ProbabilityRefreshGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     checkOccupation(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ProbabilityRefreshGroup {
     }
     refreshItems(t, r) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (r || new probability_refresh_item_js_1.ProbabilityRefreshItem).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (r || new probability_refresh_item_js_1.ProbabilityRefreshItem)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     refreshItemsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,9 @@ class ProbabilityRefreshGroup {
         return t.endObject()
     }
     static createProbabilityRefreshGroup(t, r, e) {
-        return ProbabilityRefreshGroup.startProbabilityRefreshGroup(t), ProbabilityRefreshGroup.addCheckOccupation(t, r), ProbabilityRefreshGroup.addRefreshItems(t, e), ProbabilityRefreshGroup.endProbabilityRefreshGroup(t)
+        return ProbabilityRefreshGroup.startProbabilityRefreshGroup(t), ProbabilityRefreshGroup.addCheckOccupation(
+                t, r), ProbabilityRefreshGroup.addRefreshItems(t, e), ProbabilityRefreshGroup
+            .endProbabilityRefreshGroup(t)
     }
 }
 exports.ProbabilityRefreshGroup = ProbabilityRefreshGroup;

@@ -24,13 +24,16 @@ class RoleTrialInfo {
         return this.instanceid()
     }
     get RewardItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue,
+            this)
     }
     rewarditemKey(t) {
-        return this.rewarditem(t)?.key()
+        return this.rewarditem(t)
+            ?.key()
     }
     rewarditemValue(t) {
-        return this.rewarditem(t)?.value()
+        return this.rewarditem(t)
+            ?.value()
     }
     get GachaId() {
         return this.gachaid()
@@ -39,7 +42,8 @@ class RoleTrialInfo {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRoleTrialInfo(t, i) {
-        return (i || new RoleTrialInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RoleTrialInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -56,7 +60,8 @@ class RoleTrialInfo {
     instancetext(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     instanceid() {
         var t = this.J7.__offset(this.z7, 12);
@@ -67,7 +72,8 @@ class RoleTrialInfo {
     }
     rewarditem(t, i) {
         var e = this.J7.__offset(this.z7, 14);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     rewarditemLength() {
         var t = this.J7.__offset(this.z7, 14);

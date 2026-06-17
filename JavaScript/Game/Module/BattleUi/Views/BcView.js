@@ -24,7 +24,8 @@ class Converter {
         for (let e = 0; e < t.length; e++) o += this.dml.indexOf(t[e]) * Math.pow(r, t.length - e - 1);
         return o
     }
-}(exports.Converter = Converter).dml = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+}(exports.Converter = Converter)
+.dml = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 class CodeNBase {
     GetCodeTable() {
         return {}
@@ -33,7 +34,8 @@ class CodeNBase {
         return 0
     }
     SupportCharCount() {
-        return Object.keys(this.GetCodeTable()).length
+        return Object.keys(this.GetCodeTable())
+            .length
     }
 }
 class Code64 extends CodeNBase {
@@ -46,7 +48,8 @@ class Code64 extends CodeNBase {
     SupportCharCount() {
         return 62
     }
-}(exports.Code64 = Code64).CodeTable = {
+}(exports.Code64 = Code64)
+.CodeTable = {
     "+": [1, 0, 0, 0, 0, 0, 0],
     "-": [1, 0, 0, 0, 0, 0, 1],
     0: [1, 0, 0, 0, 0, 1, 0],
@@ -122,7 +125,8 @@ class Code54 extends CodeNBase {
     SupportCharCount() {
         return 52
     }
-}(exports.Code54 = Code54).CodeTable = {
+}(exports.Code54 = Code54)
+.CodeTable = {
     "+": [1, 0, 0, 0],
     "-": [1, 0, 0, 1],
     0: [1, 0, 0, 2],
@@ -188,7 +192,8 @@ class Code12 extends CodeNBase {
     SupportCharCount() {
         return 10
     }
-}(exports.Code12 = Code12).CodeTable = {
+}(exports.Code12 = Code12)
+.CodeTable = {
     "+": [2, 0, 0, 0],
     "-": [2, 0, 0, 1],
     0: [2, 0, 1, 0],
@@ -223,10 +228,16 @@ class BcView extends UiViewBase_1.UiViewBase {
         ], this.gdl = new Code12
     }
     OnStart() {
-        if (!(cpp_1.KuroApplication.IsBuildShipping() && "Product" === cpp_1.KuroApplication.GetAppReleaseType() || "Marketing" === UE.KuroLauncherLibrary.GetAppInternalUseType())) {
+        if (!(cpp_1.KuroApplication.IsBuildShipping() && "Product" === cpp_1.KuroApplication
+            .GetAppReleaseType() || "Marketing" === UE.KuroLauncherLibrary.GetAppInternalUseType())) {
             let e = ModelManager_1.ModelManager.LoginModel.GetLoginUid();
             var t = Number(e),
-                t = (!Number.isNaN(t) && t.toString() === e || (e = "1", ModelManager_1.ModelManager.FunctionModel.PlayerId ? e = ModelManager_1.ModelManager.FunctionModel.PlayerId.toString() : (t = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinInt)), UE.KuroStaticLibrary.GetLocalAdapterAddressesUint32(t), 0 < (t = (0, puerts_1.$unref)(t)).Num() && (e = t.Get(0).toString()))), e),
+                t = (!Number.isNaN(t) && t.toString() === e || (e = "1", ModelManager_1.ModelManager
+                    .FunctionModel.PlayerId ? e = ModelManager_1.ModelManager.FunctionModel.PlayerId
+                    .toString() : (t = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinInt)), UE.KuroStaticLibrary
+                        .GetLocalAdapterAddressesUint32(t), 0 < (t = (0, puerts_1.$unref)(t))
+                        .Num() && (e = t.Get(0)
+                            .toString()))), e),
                 r = this.GetItem(0),
                 o = this.GetItem(1),
                 r = (this.Ovi(r, o, t, 0), this.GetItem(2)),
@@ -240,7 +251,8 @@ class BcView extends UiViewBase_1.UiViewBase {
     }
     Ovi(t, r, e, o) {
         t?.SetAlpha(.4);
-        var s, i, a = 0 === o ? UiLayer_1.UiLayer.UiRootItem.GetWidth() : UiLayer_1.UiLayer.UiRootItem.GetHeight(),
+        var s, i, a = 0 === o ? UiLayer_1.UiLayer.UiRootItem.GetWidth() : UiLayer_1.UiLayer.UiRootItem
+            .GetHeight(),
             n = "+" + e + "-",
             u = this.gdl.SingleCodeLength(),
             _ = n.length * u,
@@ -248,7 +260,9 @@ class BcView extends UiViewBase_1.UiViewBase {
             e = Math.floor(a / e);
         let C = ITEM_WIDTH_MAX,
             M = 1;
-        1 < e ? (s = Math.floor(a / (_ * ITEM_WIDTH_MIN)), M = 1 < s ? (i = Math.floor(a / (_ * s)), C = Math.max(ITEM_WIDTH_MIN, i), s) : (C = ITEM_WIDTH_MAX, e)) : C = Math.floor(a / _), 0 === o ? r?.SetWidth(C) : r?.SetHeight(C);
+        1 < e ? (s = Math.floor(a / (_ * ITEM_WIDTH_MIN)), M = 1 < s ? (i = Math.floor(a / (_ * s)), C = Math
+                .max(ITEM_WIDTH_MIN, i), s) : (C = ITEM_WIDTH_MAX, e)) : C = Math.floor(a / _), 0 === o ? r
+            ?.SetWidth(C) : r?.SetHeight(C);
         var h = M * _,
             p = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 30, "" + h, ["repeatCount", M]), []);
         p.push(r);

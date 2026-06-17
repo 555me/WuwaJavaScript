@@ -21,7 +21,8 @@ class LevelEventSendClientEvent extends LevelGeneralBase_1.LevelEventBase {
                 r = t.TriggerEntityId
         }
         a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r);
-        a?.Valid && a.Entity && EventSystem_1.EventSystem.EmitWithTarget(a.Entity, EventDefine_1.EEventName.CheckClientEvent, GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e.EventName))
+        a?.Valid && a.Entity && EventSystem_1.EventSystem.EmitWithTarget(a.Entity, EventDefine_1.EEventName
+            .CheckClientEvent, GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(e.EventName))
     }
 }
 exports.LevelEventSendClientEvent = LevelEventSendClientEvent;

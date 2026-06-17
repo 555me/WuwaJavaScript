@@ -21,10 +21,12 @@ class FloroRanchCardGroup {
         return GameUtils_1.GameUtils.ConvertToMap(this.minimumLength(), this.minimumKey, this.minimumValue, this)
     }
     minimumKey(t) {
-        return this.minimum(t)?.key()
+        return this.minimum(t)
+            ?.key()
     }
     minimumValue(t) {
-        return this.minimum(t)?.value()
+        return this.minimum(t)
+            ?.value()
     }
     get Price() {
         return this.price()
@@ -42,7 +44,8 @@ class FloroRanchCardGroup {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsFloroRanchCardGroup(t, i) {
-        return (i || new FloroRanchCardGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FloroRanchCardGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -61,7 +64,8 @@ class FloroRanchCardGroup {
     }
     minimum(t, i) {
         var r = this.J7.__offset(this.z7, 10);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     minimumLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -74,17 +78,20 @@ class FloroRanchCardGroup {
     name(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     desc(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     icon(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.FloroRanchCardGroup = FloroRanchCardGroup;

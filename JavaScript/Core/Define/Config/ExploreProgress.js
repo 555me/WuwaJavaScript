@@ -18,13 +18,16 @@ class ExploreProgress {
         return this.exploretype()
     }
     get SubTypeScore() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.subtypescoreLength(), this.subtypescoreKey, this.subtypescoreValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.subtypescoreLength(), this.subtypescoreKey, this
+            .subtypescoreValue, this)
     }
     subtypescoreKey(t) {
-        return this.subtypescore(t)?.key()
+        return this.subtypescore(t)
+            ?.key()
     }
     subtypescoreValue(t) {
-        return this.subtypescore(t)?.value()
+        return this.subtypescore(t)
+            ?.value()
     }
     get PhantomSkillId() {
         return this.phantomskillid()
@@ -39,13 +42,16 @@ class ExploreProgress {
         return this.unlockcondition()
     }
     get SpecialPlayerMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.specialplayermapLength(), this.specialplayermapKey, this.specialplayermapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.specialplayermapLength(), this.specialplayermapKey, this
+            .specialplayermapValue, this)
     }
     specialplayermapKey(t) {
-        return this.specialplayermap(t)?.key()
+        return this.specialplayermap(t)
+            ?.key()
     }
     specialplayermapValue(t) {
-        return this.specialplayermap(t)?.value()
+        return this.specialplayermap(t)
+            ?.value()
     }
     get IsRecommend() {
         return this.isrecommend()
@@ -75,7 +81,8 @@ class ExploreProgress {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsExploreProgress(t, s) {
-        return (s || new ExploreProgress).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new ExploreProgress)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -94,7 +101,8 @@ class ExploreProgress {
     }
     subtypescore(t, s) {
         var e = this.J7.__offset(this.z7, 10);
-        return e ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     subtypescoreLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -107,12 +115,14 @@ class ExploreProgress {
     unlocktextid(t) {
         var s = this.J7.__offset(this.z7, 14),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     locktextid(t) {
         var s = this.J7.__offset(this.z7, 16),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     unlockcondition() {
         var t = this.J7.__offset(this.z7, 18);
@@ -123,7 +133,8 @@ class ExploreProgress {
     }
     specialplayermap(t, s) {
         var e = this.J7.__offset(this.z7, 20);
-        return e ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     specialplayermapLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -144,7 +155,8 @@ class ExploreProgress {
     specialplayerdesc(t) {
         var s = this.J7.__offset(this.z7, 28),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     unlocktracktype() {
         var t = this.J7.__offset(this.z7, 30);

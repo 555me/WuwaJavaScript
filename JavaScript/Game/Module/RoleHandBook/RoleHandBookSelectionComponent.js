@@ -19,7 +19,8 @@ class RoleHandBookSelectionComponent {
     UpdateComponent(e) {}
     RefreshRoleItem(e) {}
     UpdateItemByRoleId(e) {
-        var o = this.GetAllRoleItemMap().get(e),
+        var o = this.GetAllRoleItemMap()
+            .get(e),
             e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
         o.UpdateItem(e)
     }

@@ -14,11 +14,14 @@ class InstanceDungeonEntranceFlowMowingRisk extends InstanceDungeonEntranceFlowB
             var e = new MowingRiskInstanceDungeonViewModel_1.MowingRiskInstanceDungeonViewModel;
             UiManager_1.UiManager.OpenView("InstanceDungeonEntranceView", e)
         }), this.AddStep(() => {
-            EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId)
+            EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(
+                ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId)
         }), this.AddStep(() => {
-            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeon().then(e => {
-                EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(), e ? this.Reset() : this.RevertStep()
-            }, () => {})
+            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.EnterInstanceDungeon()
+                .then(e => {
+                    EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(),
+                        e ? this.Reset() : this.RevertStep()
+                }, () => {})
         })
     }
 }

@@ -12,10 +12,12 @@ class BvbAiDiscardData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBvbAiDiscardData(t, a) {
-        return (a || new BvbAiDiscardData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BvbAiDiscardData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbAiDiscardData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbAiDiscardData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbAiDiscardData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class BvbAiDiscardData {
         return t.endObject()
     }
     static createBvbAiDiscardData(t, a, i, r, s) {
-        return BvbAiDiscardData.startBvbAiDiscardData(t), BvbAiDiscardData.addType(t, a), BvbAiDiscardData.addReserveHandCardType(t, i), BvbAiDiscardData.addReserveHandCard(t, r), BvbAiDiscardData.addStrategy(t, s), BvbAiDiscardData.endBvbAiDiscardData(t)
+        return BvbAiDiscardData.startBvbAiDiscardData(t), BvbAiDiscardData.addType(t, a), BvbAiDiscardData
+            .addReserveHandCardType(t, i), BvbAiDiscardData.addReserveHandCard(t, r), BvbAiDiscardData.addStrategy(
+                t, s), BvbAiDiscardData.endBvbAiDiscardData(t)
     }
 }
 exports.BvbAiDiscardData = BvbAiDiscardData;

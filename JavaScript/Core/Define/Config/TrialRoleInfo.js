@@ -42,7 +42,8 @@ class TrialRoleInfo {
         return this.unlockskilllevel()
     }
     get UnlockSkillNodeList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.unlockskillnodelistLength(), this.unlockskillnodelist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.unlockskillnodelistLength(), this.unlockskillnodelist,
+            this)
     }
     get DefaultSkillBranchId() {
         return this.defaultskillbranchid()
@@ -66,7 +67,8 @@ class TrialRoleInfo {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsTrialRoleInfo(t, i) {
-        return (i || new TrialRoleInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TrialRoleInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -125,7 +127,9 @@ class TrialRoleInfo {
     }
     unlockskillnodelistArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     defaultskillbranchid() {
         var t = this.J7.__offset(this.z7, 28);
@@ -144,7 +148,8 @@ class TrialRoleInfo {
     }
     phantomequiplist(t, i) {
         var s = this.J7.__offset(this.z7, 34);
-        return s ? (i || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntPair_1.IntPair)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     phantomequiplistLength() {
         var t = this.J7.__offset(this.z7, 34);
@@ -153,12 +158,14 @@ class TrialRoleInfo {
     spineprefabresource(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     contenttexturepath(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.TrialRoleInfo = TrialRoleInfo;

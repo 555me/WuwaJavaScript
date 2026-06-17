@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionCommonTipOption = exports.unionToUnionCommonTipOption = exports.UnionCommonTipOption = void 0;
+        value: !0
+    }), exports.unionListToUnionCommonTipOption = exports.unionToUnionCommonTipOption = exports.UnionCommonTipOption =
+    void 0;
 const bad_bu_king_challenge_tip_js_1 = require("../fb-action/bad-bu-king-challenge-tip.js"),
     black_cat_warning_js_1 = require("../fb-action/black-cat-warning.js"),
     common_tip_challenge_condition_js_1 = require("../fb-action/common-tip-challenge-condition.js"),
@@ -110,7 +111,19 @@ function unionListToUnionCommonTipOption(n, e, o) {
         default:
             return
     }
-}! function(n) {
-    n[n.NONE = 0] = "NONE", n[n.BadBuKingChallengeTip = 1] = "BadBuKingChallengeTip", n[n.BlackCatWarning = 2] = "BlackCatWarning", n[n.CommonTipChallengeCondition = 3] = "CommonTipChallengeCondition", n[n.CommonTipChallengeFail = 4] = "CommonTipChallengeFail", n[n.CommonTipChallengeSuccess = 5] = "CommonTipChallengeSuccess", n[n.CommonTipEnterInRange = 6] = "CommonTipEnterInRange", n[n.CommonTipFirstComplete = 7] = "CommonTipFirstComplete", n[n.CommonTipGeneralFloatingTip = 8] = "CommonTipGeneralFloatingTip", n[n.CommonTipId = 9] = "CommonTipId", n[n.CommonTipMissionComplete = 10] = "CommonTipMissionComplete", n[n.CommonTipPrepareCountdown = 11] = "CommonTipPrepareCountdown", n[n.CommonTipReachChallenge = 12] = "CommonTipReachChallenge", n[n.CommonTipTriggerDelegation = 13] = "CommonTipTriggerDelegation", n[n.DreamlessWarning = 14] = "DreamlessWarning", n[n.PunishReport = 15] = "PunishReport", n[n.RemainStarWarning = 16] = "RemainStarWarning", n[n.SlashAndTowerTip = 17] = "SlashAndTowerTip", n[n.WhiteCatWarning = 18] = "WhiteCatWarning"
-}(UnionCommonTipOption = exports.UnionCommonTipOption || (exports.UnionCommonTipOption = {})), exports.unionToUnionCommonTipOption = unionToUnionCommonTipOption, exports.unionListToUnionCommonTipOption = unionListToUnionCommonTipOption;
+}! function (n) {
+    n[n.NONE = 0] = "NONE", n[n.BadBuKingChallengeTip = 1] = "BadBuKingChallengeTip", n[n.BlackCatWarning = 2] =
+        "BlackCatWarning", n[n.CommonTipChallengeCondition = 3] = "CommonTipChallengeCondition", n[n
+            .CommonTipChallengeFail = 4] = "CommonTipChallengeFail", n[n.CommonTipChallengeSuccess = 5] =
+        "CommonTipChallengeSuccess", n[n.CommonTipEnterInRange = 6] = "CommonTipEnterInRange", n[n
+            .CommonTipFirstComplete = 7] = "CommonTipFirstComplete", n[n.CommonTipGeneralFloatingTip = 8] =
+        "CommonTipGeneralFloatingTip", n[n.CommonTipId = 9] = "CommonTipId", n[n.CommonTipMissionComplete = 10] =
+        "CommonTipMissionComplete", n[n.CommonTipPrepareCountdown = 11] = "CommonTipPrepareCountdown", n[n
+            .CommonTipReachChallenge = 12] = "CommonTipReachChallenge", n[n.CommonTipTriggerDelegation = 13] =
+        "CommonTipTriggerDelegation", n[n.DreamlessWarning = 14] = "DreamlessWarning", n[n.PunishReport = 15] =
+        "PunishReport", n[n.RemainStarWarning = 16] = "RemainStarWarning", n[n.SlashAndTowerTip = 17] =
+        "SlashAndTowerTip", n[n.WhiteCatWarning = 18] = "WhiteCatWarning"
+}(UnionCommonTipOption = exports.UnionCommonTipOption || (exports.UnionCommonTipOption = {})), exports
+    .unionToUnionCommonTipOption = unionToUnionCommonTipOption, exports.unionListToUnionCommonTipOption =
+    unionListToUnionCommonTipOption;
 //# sourceMappingURL=union-common-tip-option.js.map

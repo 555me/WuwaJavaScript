@@ -12,9 +12,11 @@ const cpp_1 = require("cpp"),
 class TsPureUiKeyHandle {
     constructor() {
         this.R$e = void 0, this.MDa = () => {
-            ModelManager_1.ModelManager.SundryModel.CanOpenGmView && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "按下 】 键显示所有界面"), UiLayer_1.UiLayer.ForceShowUi())
+            ModelManager_1.ModelManager.SundryModel.CanOpenGmView && (Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                "Input", 10, "按下 】 键显示所有界面"), UiLayer_1.UiLayer.ForceShowUi())
         }, this.SDa = () => {
-            ModelManager_1.ModelManager.SundryModel.CanOpenGmView && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "按下 【 键隐藏所有界面"), UiLayer_1.UiLayer.ForceHideUi())
+            ModelManager_1.ModelManager.SundryModel.CanOpenGmView && (Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                "Input", 10, "按下 【 键隐藏所有界面"), UiLayer_1.UiLayer.ForceHideUi())
         }
     }
     Initialize(e) {
@@ -24,7 +26,9 @@ class TsPureUiKeyHandle {
         this.R$e = void 0
     }
     BindKey() {
-        cpp_1.FKuroInputInterface.RegisterKeyBinding(new UE.InputChord(new UE.Key(LEFT_BARACKET_NAME), !1, !1, !1, !1), 1, this.R$e, this, this.MDa), cpp_1.FKuroInputInterface.RegisterKeyBinding(new UE.InputChord(new UE.Key(RIGHT_BARACKET_NAME), !1, !1, !1, !1), 1, this.R$e, this, this.SDa)
+        cpp_1.FKuroInputInterface.RegisterKeyBinding(new UE.InputChord(new UE.Key(LEFT_BARACKET_NAME), !1, !1, !1, !
+            1), 1, this.R$e, this, this.MDa), cpp_1.FKuroInputInterface.RegisterKeyBinding(new UE.InputChord(
+            new UE.Key(RIGHT_BARACKET_NAME), !1, !1, !1, !1), 1, this.R$e, this, this.SDa)
     }
 }
 exports.TsPureUiKeyHandle = TsPureUiKeyHandle;

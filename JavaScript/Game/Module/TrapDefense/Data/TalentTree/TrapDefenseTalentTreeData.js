@@ -8,7 +8,8 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     TrapDefenseTalentTreeRowData_1 = require("./TrapDefenseTalentTreeRowData");
 class TrapDefenseTalentTreeData {
     constructor() {
-        this.LOe = 0, this.MaxRow = 0, this.RemainPoints = 0, this.MaxPoints = 0, this.NodeRowMap = new Map, this.NodeIdMap = new Map, this.RowDataList = [], this.LineTypeMap = []
+        this.LOe = 0, this.MaxRow = 0, this.RemainPoints = 0, this.MaxPoints = 0, this.NodeRowMap = new Map, this
+            .NodeIdMap = new Map, this.RowDataList = [], this.LineTypeMap = []
     }
     static Create(e) {
         var t = new TrapDefenseTalentTreeData;
@@ -22,13 +23,16 @@ class TrapDefenseTalentTreeData {
     }
     AU() {
         this.RowDataList = [];
-        const e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseTalentTreeConfigByActivityId(this.LOe);
+        const e = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetTrapDefenseTalentTreeConfigByActivityId(this
+            .LOe);
         for (const r of e) {
             var t = TrapDefenseTalentTreeNodeData_1.TrapDefenseTalentTreeNodeData.Create(r);
-            this.NodeRowMap.has(t.Row) || this.NodeRowMap.set(t.Row, []), this.NodeRowMap.get(t.Row).push(t), this.NodeIdMap.set(t.Id, t), this.MaxRow = Math.max(this.MaxRow, t.Row)
+            this.NodeRowMap.has(t.Row) || this.NodeRowMap.set(t.Row, []), this.NodeRowMap.get(t.Row)
+                .push(t), this.NodeIdMap.set(t.Id, t), this.MaxRow = Math.max(this.MaxRow, t.Row)
         }
         this.RefreshLineTypeMap();
-        for (const [s, e] of this.NodeRowMap.entries()) e.sort((e, t) => e.Index - t.Index), this.RowDataList.push(TrapDefenseTalentTreeRowData_1.TrapDefenseTalentTreeRowData.Create(s, e));
+        for (const [s, e] of this.NodeRowMap.entries()) e.sort((e, t) => e.Index - t.Index), this.RowDataList.push(
+            TrapDefenseTalentTreeRowData_1.TrapDefenseTalentTreeRowData.Create(s, e));
         this.RowDataList.sort((e, t) => e.Row - t.Row)
     }
     GetNodeDataListByRow(e) {
@@ -66,7 +70,8 @@ class TrapDefenseTalentTreeData {
         var e = this.NodeRowMap.get(this.MaxRow),
             e = e[e.length - 1];
         for (let e = 1; e <= this.MaxRow; e++)
-            for (const s of this.NodeRowMap.get(e) ?? []) this.CanNodeUnlock(s) && this.CanNodeAfford(s) && !t && (t = s), this.CanNodeUnlock(s) && this.CanNodeAfford(s) || r || s.IsUnlock || (r = s);
+            for (const s of this.NodeRowMap.get(e) ?? []) this.CanNodeUnlock(s) && this.CanNodeAfford(s) && !t && (
+                t = s), this.CanNodeUnlock(s) && this.CanNodeAfford(s) || r || s.IsUnlock || (r = s);
         return t ?? r ?? e
     }
     GetDefaultSelectNodeByFuncType(t) {
@@ -74,7 +79,9 @@ class TrapDefenseTalentTreeData {
             s = void 0,
             i = void 0;
         for (let e = 1; e <= this.MaxRow; e++)
-            for (const n of this.NodeRowMap.get(e) ?? []) n.Config.FuncType === t && (r = r || n, this.CanNodeUnlock(n) && this.CanNodeAfford(n) && !s && (s = n), this.CanNodeUnlock(n) && this.CanNodeAfford(n) || n.IsUnlock || (i = i || n));
+            for (const n of this.NodeRowMap.get(e) ?? []) n.Config.FuncType === t && (r = r || n, this
+                .CanNodeUnlock(n) && this.CanNodeAfford(n) && !s && (s = n), this.CanNodeUnlock(n) && this
+                .CanNodeAfford(n) || n.IsUnlock || (i = i || n));
         return s ?? i ?? r ?? void 0
     }
     IsDotVisible(e, t) {
@@ -86,10 +93,16 @@ class TrapDefenseTalentTreeData {
     }
     gT(t, r) {
         var s = [];
-        for (let e = t.Row + 1; e < r.Row; e++) s.push([e, r.Index + TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_MID_LINE_OFFSET]);
-        s.push([t.Row, t.Index + TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_BOTTOM_LINE_OFFSET]), s.push([r.Row, r.Index + TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_TOP_LINE_OFFSET]);
+        for (let e = t.Row + 1; e < r.Row; e++) s.push([e, r.Index + TrapDefenseDefine_1
+            .TRAP_DEFENSE_TALENT_TREE_MID_LINE_OFFSET
+        ]);
+        s.push([t.Row, t.Index + TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_BOTTOM_LINE_OFFSET]), s.push([r.Row, r
+            .Index + TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_TOP_LINE_OFFSET
+        ]);
         var i = Math.max(t.Index, r.Index);
-        for (let e = Math.min(t.Index, r.Index); e < i; e++) s.push([t.Row, e + TrapDefenseDefine_1.TRAP_DEFENSE_TALENT_TREE_LEFT_LINE_OFFSET]);
+        for (let e = Math.min(t.Index, r.Index); e < i; e++) s.push([t.Row, e + TrapDefenseDefine_1
+            .TRAP_DEFENSE_TALENT_TREE_LEFT_LINE_OFFSET
+        ]);
         return s
     }
     ZHc(e, t) {
@@ -104,7 +117,9 @@ class TrapDefenseTalentTreeData {
                 for (const i of this.GetPreNodesByNodeData(s)) {
                     var e = this.gT(i, s),
                         t = this.ZHc(i, s);
-                    for (const n of e) this.LineTypeMap[n[0]] || (this.LineTypeMap[n[0]] = new Map), this.LineTypeMap[n[0]].has(n[1]) && 0 === this.LineTypeMap[n[0]].get(n[1]) || this.LineTypeMap[n[0]].set(n[1], t)
+                    for (const n of e) this.LineTypeMap[n[0]] || (this.LineTypeMap[n[0]] = new Map), this
+                        .LineTypeMap[n[0]].has(n[1]) && 0 === this.LineTypeMap[n[0]].get(n[1]) || this.LineTypeMap[
+                            n[0]].set(n[1], t)
                 }
     }
 }

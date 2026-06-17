@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionToggleScanSplineEffect = exports.unionToUnionToggleScanSplineEffect = exports.UnionToggleScanSplineEffect = void 0;
+        value: !0
+    }), exports.unionListToUnionToggleScanSplineEffect = exports.unionToUnionToggleScanSplineEffect = exports
+    .UnionToggleScanSplineEffect = void 0;
 const close_trace_spline_js_1 = require("../fb-action/close-trace-spline.js"),
     open_trace_spline_js_1 = require("../fb-action/open-trace-spline.js");
 var UnionToggleScanSplineEffect;
@@ -30,7 +31,9 @@ function unionListToUnionToggleScanSplineEffect(e, n, o) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.CloseTraceSpline = 1] = "CloseTraceSpline", e[e.OpenTraceSpline = 2] = "OpenTraceSpline"
-}(UnionToggleScanSplineEffect = exports.UnionToggleScanSplineEffect || (exports.UnionToggleScanSplineEffect = {})), exports.unionToUnionToggleScanSplineEffect = unionToUnionToggleScanSplineEffect, exports.unionListToUnionToggleScanSplineEffect = unionListToUnionToggleScanSplineEffect;
+}(UnionToggleScanSplineEffect = exports.UnionToggleScanSplineEffect || (exports.UnionToggleScanSplineEffect = {})),
+exports.unionToUnionToggleScanSplineEffect = unionToUnionToggleScanSplineEffect, exports
+    .unionListToUnionToggleScanSplineEffect = unionListToUnionToggleScanSplineEffect;
 //# sourceMappingURL=union-toggle-scan-spline-effect.js.map

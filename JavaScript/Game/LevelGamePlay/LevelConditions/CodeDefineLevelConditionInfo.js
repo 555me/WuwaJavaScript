@@ -1,7 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo = exports.LevelCodeConditionCheckGroupInfo = exports.LevelConditionCheckEntityTagInfo = exports.LevelConditionCheckFanIsNotRotatingInfo = exports.LevelConditionCheckCharacterTagInfo = exports.CodeCondition = exports.LevelConditionGroup = void 0;
+        value: !0
+    }), exports.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo = exports
+    .LevelCodeConditionCheckGroupInfo = exports.LevelConditionCheckEntityTagInfo = exports
+    .LevelConditionCheckFanIsNotRotatingInfo = exports.LevelConditionCheckCharacterTagInfo = exports.CodeCondition =
+    exports.LevelConditionGroup = void 0;
 class LevelConditionGroup {
     constructor() {
         this.Type = 0, this.Conditions = new Array
@@ -42,5 +45,6 @@ class LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo extends Code
         super(), this.EntityId = 0, this.CodeType = 4
     }
 }
-exports.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo = LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo;
+exports.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo =
+    LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo;
 //# sourceMappingURL=CodeDefineLevelConditionInfo.js.map

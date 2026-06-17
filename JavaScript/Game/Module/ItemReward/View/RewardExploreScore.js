@@ -20,11 +20,13 @@ class RewardExploreScore extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Lyn = new NewRecordItem, await this.Lyn.CreateByActorAsync(this.GetItem(1).GetOwner()), this.Lyn.SetActive(!0)
+        this.Lyn = new NewRecordItem, await this.Lyn.CreateByActorAsync(this.GetItem(1)
+            .GetOwner()), this.Lyn.SetActive(!0)
     }
     OnStart() {
         var e = this.GetScrollViewWithScrollbar(0);
-        this.ZHe = new GenericLayout_1.GenericLayout(e.GetContent().GetComponentByClass(UE.UILayoutBase.StaticClass()), this.VOe)
+        this.ZHe = new GenericLayout_1.GenericLayout(e.GetContent()
+            .GetComponentByClass(UE.UILayoutBase.StaticClass()), this.VOe)
     }
     OnBeforeDestroy() {}
     Refresh(e) {
@@ -54,7 +56,8 @@ class ScoreItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.DescriptionTextId)
     }
     Pqe(e) {
-        this.GetText(2)?.SetText(e.Target[0])
+        this.GetText(2)
+            ?.SetText(e.Target[0])
     }
 }
 class NewRecordItem extends UiPanelBase_1.UiPanelBase {
@@ -69,13 +72,16 @@ class NewRecordItem extends UiPanelBase_1.UiPanelBase {
         this.mGe(e), this.Dyn(e), this.Dfi(e.IfNewRecord)
     }
     mGe(e) {
-        StringUtils_1.StringUtils.IsEmpty(e.RecordTextId) || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.RecordTextId)
+        StringUtils_1.StringUtils.IsEmpty(e.RecordTextId) || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+            0), e.RecordTextId)
     }
     Dyn(e) {
-        this.GetText(1)?.SetText(e.FullScore.toString())
+        this.GetText(1)
+            ?.SetText(e.FullScore.toString())
     }
     Dfi(e) {
-        this.GetItem(2)?.SetUIActive(e)
+        this.GetItem(2)
+            ?.SetUIActive(e)
     }
 }
 //# sourceMappingURL=RewardExploreScore.js.map

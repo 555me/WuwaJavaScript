@@ -16,13 +16,15 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class CommunicateView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.iqt = void 0, this.oqt = 0, this.rqt = 0, this.nqt = !1, this.sqt = 0, this.hqt = () => {
-            this.$Oe(e => {
-                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommunicateFinished, this.sqt)
-            })
-        }, this.$Oe = e => {
-            this.CloseMe(e)
-        }
+        super(...arguments), this.iqt = void 0, this.oqt = 0, this.rqt = 0, this.nqt = !1, this.sqt = 0, this
+            .hqt = () => {
+                this.$Oe(e => {
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommunicateFinished, this
+                        .sqt)
+                })
+            }, this.$Oe = e => {
+                this.CloseMe(e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -39,7 +41,14 @@ class CommunicateView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         var e, i = this.GetText(4);
-        i.SetRichText(!0), i.SetHeight(100), LguiUtil_1.LguiUtil.SetLocalText(i, "QuestCommunicateConnect"), this.oqt = CommonParamById_1.configCommonParamById.GetIntConfig("CommunicateViewCloseTime"), this.rqt = this.oqt, this.iqt = new GuideCountDownItem_1.GuideCountDownItem(this.oqt), this.iqt.Init(this.GetItem(0)), this.sqt = this.OpenParam, this.sqt && ((i = CommunicateById_1.configCommunicateById.GetConfig(this.sqt)) ? (e = SpeakerById_1.configSpeakerById.GetConfig(i.Talker)) ? (this.uqt(e), this.cqt(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到通讯对话人配置", ["talkerId", i.Talker]) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到通讯配置", ["communicateId", this.sqt]))
+        i.SetRichText(!0), i.SetHeight(100), LguiUtil_1.LguiUtil.SetLocalText(i, "QuestCommunicateConnect"),
+            this.oqt = CommonParamById_1.configCommonParamById.GetIntConfig("CommunicateViewCloseTime"), this
+            .rqt = this.oqt, this.iqt = new GuideCountDownItem_1.GuideCountDownItem(this.oqt), this.iqt.Init(
+                this.GetItem(0)), this.sqt = this.OpenParam, this.sqt && ((i = CommunicateById_1
+                    .configCommunicateById.GetConfig(this.sqt)) ? (e = SpeakerById_1.configSpeakerById
+                    .GetConfig(i.Talker)) ? (this.uqt(e), this.cqt(e)) : Log_1.Log.CheckError() && Log_1.Log
+                .Error("Quest", 18, "找不到通讯对话人配置", ["talkerId", i.Talker]) : Log_1.Log.CheckError() && Log_1.Log
+                .Error("Quest", 18, "找不到通讯配置", ["communicateId", this.sqt]))
     }
     uqt(e) {
         var i = ConfigManager_1.ConfigManager.TextConfig.GetTextById("QuestCommunicateRequest"),
@@ -52,7 +61,8 @@ class CommunicateView extends UiTickViewBase_1.UiTickViewBase {
         this.SetTextureByPath(e.HeadIconAsset, i)
     }
     OnTick(e) {
-        this.RootItem.bIsUIActive && (this.rqt <= 0 && !this.nqt ? (this.nqt = !0, this.$Oe()) : (this.rqt -= e, this.iqt.OnDurationChange(this.rqt)))
+        this.RootItem.bIsUIActive && (this.rqt <= 0 && !this.nqt ? (this.nqt = !0, this.$Oe()) : (this.rqt -= e,
+            this.iqt.OnDurationChange(this.rqt)))
     }
 }
 exports.CommunicateView = CommunicateView;

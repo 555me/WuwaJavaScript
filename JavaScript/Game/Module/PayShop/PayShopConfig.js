@@ -16,15 +16,19 @@ class PayShopConfig extends ConfigBase_1.ConfigBase {
     }
     GetPayShopConfig(o) {
         var e = PayShopById_1.configPayShopById.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商城数据失败,查看商业化商城表格PayShop", ["商城ID", o]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商城数据失败,查看商业化商城表格PayShop", [
+            "商城ID", o
+        ]), e
     }
     GetPayShopDirectGoods(o) {
         var e = PayShopDirectGoodsByGoodsId_1.configPayShopDirectGoodsByGoodsId.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询直购商品ID数据失败,查看商业化商城表格PayShopDirectGoods", ["直购商品ID", o]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10,
+            "查询直购商品ID数据失败,查看商业化商城表格PayShopDirectGoods", ["直购商品ID", o]), e
     }
     GetPayShopCondition(o) {
         var e = PayShopConditionById_1.configPayShopConditionById.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商品条件ID数据失败,查看商业化商城表格PayShopCondition", ["商品条件ID", o]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10,
+            "查询商品条件ID数据失败,查看商业化商城表格PayShopCondition", ["商品条件ID", o]), e
     }
     GetPayShopConditionLocalText(o) {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o)

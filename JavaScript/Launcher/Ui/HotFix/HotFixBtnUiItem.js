@@ -11,10 +11,12 @@ class HotFixBtnUiItem extends LaunchComponentsAction_1.LaunchComponentsAction {
         }
     }
     OnStart() {
-        this.GetButton(0).OnClickCallBack.Bind(this.OnClickCallback)
+        this.GetButton(0)
+            .OnClickCallBack.Bind(this.OnClickCallback)
     }
     OnBeforeDestroy() {
-        this.Callback && (this.Callback = void 0), this.GetButton(0).OnClickCallBack.Unbind()
+        this.Callback && (this.Callback = void 0), this.GetButton(0)
+            .OnClickCallBack.Unbind()
     }
     SetText(t, ...e) {
         HotFixManager_1.HotFixManager.SetLocalText(this.GetText(1), t, ...e)

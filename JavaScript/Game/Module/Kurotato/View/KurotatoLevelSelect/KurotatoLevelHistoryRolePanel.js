@@ -18,7 +18,14 @@ class KurotatoLevelHistoryRolePanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i = 0 === e;
-        this.GetItem(0)?.SetUIActive(i), this.GetItem(1)?.SetUIActive(!i), i || (i = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoRoleData(e), e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i.RealRoleId), i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i.RealRoleSkinId), this.SetTextureByPath(i.FormationRoleCard, this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Name))
+        this.GetItem(0)
+            ?.SetUIActive(i), this.GetItem(1)
+            ?.SetUIActive(!i), i || (i = ActivityControllerHolder_1.ActivityControllerHolder
+                .KurotatoActivityController.GetActivityData()
+                .GetKurotatoRoleData(e), e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i
+                    .RealRoleId), i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i
+                    .RealRoleSkinId), this.SetTextureByPath(i.FormationRoleCard, this.GetTexture(2)), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(3), e.Name))
     }
 }
 exports.KurotatoLevelHistoryRolePanel = KurotatoLevelHistoryRolePanel;

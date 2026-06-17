@@ -10,7 +10,12 @@ const Log_1 = require("../../../../../Core/Common/Log"),
 class HotKeyTypeCreator {
     static async CreateHotKeyType(e, o, t) {
         var r, i;
-        return o < HotKeyViewDefine_1.ID_SEGMENT ? ((r = new NormalHotKeyType_1.NormalHotKeyType).SetIsMultiKeyItem(t), await r.CreateThenShowByActorAsync(e, [o]), r) : 0 === (r = ConfigManager_1.ConfigManager.UiNavigationConfig.GetHotKeyTypeConfig(o)).Type ? ((i = new MultiHotKeyType_1.MultiHotKeyType).SetIsMultiKeyItem(t), await i.CreateThenShowByActorAsync(e, r.HotKeyList), i) : void(Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "快捷键类型不存在!代码未进行注册", ["Type", o]))
+        return o < HotKeyViewDefine_1.ID_SEGMENT ? ((r = new NormalHotKeyType_1.NormalHotKeyType)
+                .SetIsMultiKeyItem(t), await r.CreateThenShowByActorAsync(e, [o]), r) : 0 === (r = ConfigManager_1
+                .ConfigManager.UiNavigationConfig.GetHotKeyTypeConfig(o))
+            .Type ? ((i = new MultiHotKeyType_1.MultiHotKeyType)
+                .SetIsMultiKeyItem(t), await i.CreateThenShowByActorAsync(e, r.HotKeyList), i) : void(Log_1.Log
+                .CheckError() && Log_1.Log.Error("UiNavigation", 10, "快捷键类型不存在!代码未进行注册", ["Type", o]))
     }
 }
 exports.HotKeyTypeCreator = HotKeyTypeCreator;

@@ -11,10 +11,12 @@ class SetEntityTag {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSetEntityTag(t, i) {
-        return (i || new SetEntityTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SetEntityTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetEntityTag(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SetEntityTag).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SetEntityTag)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -58,7 +60,9 @@ class SetEntityTag {
         return t.endObject()
     }
     static createSetEntityTag(t, i, e, s, a, r) {
-        return SetEntityTag.startSetEntityTag(t), SetEntityTag.addEntityId(t, i), SetEntityTag.addGameplayTag(t, e), SetEntityTag.addSetType(t, s), SetEntityTag.addDelayTime(t, a), SetEntityTag.addBeforeHide(t, r), SetEntityTag.endSetEntityTag(t)
+        return SetEntityTag.startSetEntityTag(t), SetEntityTag.addEntityId(t, i), SetEntityTag.addGameplayTag(t, e),
+            SetEntityTag.addSetType(t, s), SetEntityTag.addDelayTime(t, a), SetEntityTag.addBeforeHide(t, r),
+            SetEntityTag.endSetEntityTag(t)
     }
 }
 exports.SetEntityTag = SetEntityTag;

@@ -22,7 +22,8 @@ class TrapDefenseBuildingDevelopDragDataItem extends CommonDragLogicDataItem_1.C
         ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.ClearCurrentDragIndex()
     }
     GetClickTime() {
-        return -1 === this.dfd && (this.dfd = ConfigManager_1.ConfigManager.TrapDefenseConfig.GetDragItemClickTime()), this.dfd
+        return -1 === this.dfd && (this.dfd = ConfigManager_1.ConfigManager.TrapDefenseConfig
+            .GetDragItemClickTime()), this.dfd
     }
 }
 exports.TrapDefenseBuildingDevelopDragDataItem = TrapDefenseBuildingDevelopDragDataItem;

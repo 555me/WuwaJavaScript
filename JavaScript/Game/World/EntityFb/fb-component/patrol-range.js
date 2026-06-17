@@ -12,14 +12,17 @@ class PatrolRange {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPatrolRange(t, e) {
-        return (e || new PatrolRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PatrolRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPatrolRange(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PatrolRange).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PatrolRange)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     center(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     radius() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,8 @@ class PatrolRange {
         return t.endObject()
     }
     static createPatrolRange(t, e, r) {
-        return PatrolRange.startPatrolRange(t), PatrolRange.addCenter(t, e), PatrolRange.addRadius(t, r), PatrolRange.endPatrolRange(t)
+        return PatrolRange.startPatrolRange(t), PatrolRange.addCenter(t, e), PatrolRange.addRadius(t, r),
+            PatrolRange.endPatrolRange(t)
     }
 }
 exports.PatrolRange = PatrolRange;

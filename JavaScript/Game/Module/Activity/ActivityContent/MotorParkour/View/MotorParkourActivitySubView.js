@@ -12,7 +12,9 @@ class MotorParkourActivitySubView extends ActivitySubViewBase_1.ActivitySubViewB
     constructor() {
         super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this.tWt = () => {
             var e;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MotorParkourMainView", this.ActivityBaseData) : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
+            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView(
+                "MotorParkourMainView", this.ActivityBaseData) : (e = this.ActivityBaseData
+                .GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
         }
     }
     OnRegisterComponent() {
@@ -23,9 +25,13 @@ class MotorParkourActivitySubView extends ActivitySubViewBase_1.ActivitySubViewB
         ]
     }
     async OnBeforeStartAsync() {
-        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData);
-        var e = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())],
-            e = (await Promise.all(e), this.CommonInfoPanel?.SetBtnText("LongShanStage_Join01"), this.CommonInfoPanel?.SetClickFunc(this.tWt), 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()),
+        this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel
+            .SetData(this.ActivityBaseData);
+        var e = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())],
+            e = (await Promise.all(e), this.CommonInfoPanel?.SetBtnText("LongShanStage_Join01"), this
+                .CommonInfoPanel?.SetClickFunc(this.tWt), 0 === ModelManager_1.ModelManager.PlayerInfoModel
+                .GetPlayerGender()),
             i = e ? "T_LevelSelectBgFemale" : "T_LevelSelectBgMale",
             i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i),
             i = (this.SetTextureByPath(i, this.GetTexture(1)), e ? "T_RoleFemale" : "T_RoleMale"),
@@ -33,7 +39,8 @@ class MotorParkourActivitySubView extends ActivitySubViewBase_1.ActivitySubViewB
         this.SetTextureByPath(e, this.GetTexture(2))
     }
     OnRefreshView() {
-        this.CommonInfoPanel.SetFunctionRedDotVisible(this.ActivityBaseData.RedPointShowState), this.CommonInfoPanel?.OnRefreshView()
+        this.CommonInfoPanel.SetFunctionRedDotVisible(this.ActivityBaseData.RedPointShowState), this
+            .CommonInfoPanel?.OnRefreshView()
     }
 }
 exports.MotorParkourActivitySubView = MotorParkourActivitySubView;

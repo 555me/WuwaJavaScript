@@ -39,7 +39,8 @@ class AiTeamLevelNew {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsAiTeamLevelNew(t, i) {
-        return (i || new AiTeamLevelNew).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AiTeamLevelNew)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -58,11 +59,14 @@ class AiTeamLevelNew {
     }
     positionidArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     allocationperiodic(t) {
         var i = this.J7.__offset(this.z7, 8);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     attackernum() {
         var t = this.J7.__offset(this.z7, 10);
@@ -70,15 +74,18 @@ class AiTeamLevelNew {
     }
     attackcountdown(t) {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     noattackcountdown(t) {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     beattackcountdown(t) {
         var i = this.J7.__offset(this.z7, 16);
-        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
     }
     GetEliteratioAt(t) {
         return this.eliteratio(t)
@@ -93,7 +100,9 @@ class AiTeamLevelNew {
     }
     eliteratioArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRangeratioAt(t) {
         return this.rangeratio(t)
@@ -108,7 +117,9 @@ class AiTeamLevelNew {
     }
     rangeratioArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.AiTeamLevelNew = AiTeamLevelNew;

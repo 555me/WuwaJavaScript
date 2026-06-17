@@ -12,14 +12,16 @@ class RoleSkillPanelHandle extends SpecialPanelHandleBase_1.SpecialPanelHandleBa
         var a = this.GetNavigationGroup(e);
         if (a) {
             this.GroupName = e;
-            for (let e = 0, l = a.ListenerList.length; e < l; ++e) a.ListenerList[e].GetBehaviorComponent().bToggleOnSelect = !0
+            for (let e = 0, l = a.ListenerList.length; e < l; ++e) a.ListenerList[e].GetBehaviorComponent()
+                .bToggleOnSelect = !0
         }
     }
     ResetToggleSelect() {
         var a = this.GetNavigationGroup(this.GroupName);
         if (a) {
             this.GroupName = "";
-            for (let e = 0, l = a.ListenerList.length; e < l; ++e) a.ListenerList[e].GetBehaviorComponent().bToggleOnSelect = !1
+            for (let e = 0, l = a.ListenerList.length; e < l; ++e) a.ListenerList[e].GetBehaviorComponent()
+                .bToggleOnSelect = !1
         }
     }
     SetSkillTreeToggleCursorActive(a) {

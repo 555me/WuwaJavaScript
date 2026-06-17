@@ -13,7 +13,8 @@ class PhantomArenaCanvasManager {
         this.AreaCanvasList = []
     }
     SortOrderAreaCanvas(a, s, e) {
-        for (const r of this.AreaCanvasList) r.CheckCanvasSortOrder(a, s) && (r.HandleSortOrder(), r.ReceiveUiInteract?.(e))
+        for (const r of this.AreaCanvasList) r.CheckCanvasSortOrder(a, s) && (r.HandleSortOrder(), r
+            .ReceiveUiInteract?.(e))
     }
     ResetAreaCanvas() {
         for (const a of this.AreaCanvasList) a.CancelSortOrder(), a.ReceiveUiInteract?.(void 0)

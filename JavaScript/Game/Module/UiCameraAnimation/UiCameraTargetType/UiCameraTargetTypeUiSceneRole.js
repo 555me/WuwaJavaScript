@@ -18,13 +18,16 @@ class UiCameraTargetTypeUiSceneRole extends UiCameraTargetTypeBase_1.UiCameraTar
                 a = a.GetCurrentMorphData();
                 if (a) return a.RoleBody
             }
-            a = e.Model?.CheckGetComponent(13), e = a.RoleConfigId, a = a.RoleSkinId, e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
-            if (e) return a <= 0 ? e.RoleBody : ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(a).GetRoleBody()
+            a = e.Model?.CheckGetComponent(13), e = a.RoleConfigId, a = a.RoleSkinId, e = ConfigManager_1
+                .ConfigManager.RoleConfig.GetRoleConfig(e);
+            if (e) return a <= 0 ? e.RoleBody : ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(a)
+                .GetRoleBody()
         }
     }
     GetTargetSkeletalMesh() {
         var e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
-        if (e) return (e.Model?.CheckGetComponent(1))?.MainMeshComponent
+        if (e) return (e.Model?.CheckGetComponent(1))
+            ?.MainMeshComponent
     }
 }
 exports.UiCameraTargetTypeUiSceneRole = UiCameraTargetTypeUiSceneRole;

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionPlayGuestUiAnimationType = exports.unionToUnionPlayGuestUiAnimationType = exports.UnionPlayGuestUiAnimationType = void 0;
+        value: !0
+    }), exports.unionListToUnionPlayGuestUiAnimationType = exports.unionToUnionPlayGuestUiAnimationType = exports
+    .UnionPlayGuestUiAnimationType = void 0;
 const play_guest_cartethyia_js_1 = require("../fb-action/play-guest-cartethyia.js");
 var UnionPlayGuestUiAnimationType;
 
@@ -25,7 +26,10 @@ function unionListToUnionPlayGuestUiAnimationType(t, e, n) {
         default:
             return
     }
-}! function(t) {
+}! function (t) {
     t[t.NONE = 0] = "NONE", t[t.PlayGuestCartethyia = 1] = "PlayGuestCartethyia"
-}(UnionPlayGuestUiAnimationType = exports.UnionPlayGuestUiAnimationType || (exports.UnionPlayGuestUiAnimationType = {})), exports.unionToUnionPlayGuestUiAnimationType = unionToUnionPlayGuestUiAnimationType, exports.unionListToUnionPlayGuestUiAnimationType = unionListToUnionPlayGuestUiAnimationType;
+}(UnionPlayGuestUiAnimationType = exports.UnionPlayGuestUiAnimationType || (exports
+.UnionPlayGuestUiAnimationType = {})), exports.unionToUnionPlayGuestUiAnimationType =
+    unionToUnionPlayGuestUiAnimationType, exports.unionListToUnionPlayGuestUiAnimationType =
+    unionListToUnionPlayGuestUiAnimationType;
 //# sourceMappingURL=union-play-guest-ui-animation-type.js.map

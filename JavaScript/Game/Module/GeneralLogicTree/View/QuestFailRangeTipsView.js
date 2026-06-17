@@ -22,7 +22,9 @@ class QuestFailRangeTipsView extends UiTickViewBase_1.UiTickViewBase {
         this.mNe = e - TimeUtil_1.TimeUtil.GetServerStopTimeStamp(), this.PYt()
     }
     OnTick(e) {
-        0 !== Time_1.Time.FlowTimeDilation && (this.mNe = Math.max(this.mNe - e * Time_1.Time.TimeDilation, 0), this.PYt(), "Loop" !== this.SPe.GetCurrentSequence()) && this.SPe.PlayLevelSequenceByName("Loop", !1)
+        0 !== Time_1.Time.FlowTimeDilation && (this.mNe = Math.max(this.mNe - e * Time_1.Time.TimeDilation, 0),
+            this.PYt(), "Loop" !== this.SPe.GetCurrentSequence()) && this.SPe.PlayLevelSequenceByName(
+            "Loop", !1)
     }
     PYt() {
         var e = this.mNe / 1e3,

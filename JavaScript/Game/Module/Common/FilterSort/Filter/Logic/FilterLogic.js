@@ -145,7 +145,8 @@ class FilterLogic {
                         l.push(a), e = !0;
                         break
                     } e || o.push(a)
-            } else(t.has(F) ? l : o).push(a)
+            } else(t.has(F) ? l : o)
+                .push(a)
         }
         return {
             FindList: l,
@@ -158,12 +159,14 @@ class FilterLogic {
         var F, a, u = this.jLt(i);
         0 === u.length && (o = e);
         for (const b of u)
-            for (const L of e)(b(L) ? l : o).push(L);
+            for (const L of e)(b(L) ? l : o)
+                .push(L);
         if (r && t) {
             let e = o;
             var y, _, c, s = [];
             let r = !1;
-            for ([y, _] of n) _.size <= 0 || (r = !0, c = this.QLt(e, i, y, _), e = c.UnFindList, s.push(...c.FindList));
+            for ([y, _] of n) _.size <= 0 || (r = !0, c = this.QLt(e, i, y, _), e = c.UnFindList, s.push(...c
+                .FindList));
             return r ? s.concat(l) : e.concat(l)
         }
         let p = o;

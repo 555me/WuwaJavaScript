@@ -19,7 +19,9 @@ class SpecialEnergyBarKeyItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Qtt = new InputMultiKeyItemGroup_1.InputMultiKeyItemGroup, await this.Qtt.CreateByActorAsync(this.GetItem(0).GetOwner())
+        this.Qtt = new InputMultiKeyItemGroup_1.InputMultiKeyItemGroup, await this.Qtt.CreateByActorAsync(this
+            .GetItem(0)
+            .GetOwner())
     }
     OnStart() {
         this.SwitchToKeyInfoListInner(this.Lo.KeyInfoList)

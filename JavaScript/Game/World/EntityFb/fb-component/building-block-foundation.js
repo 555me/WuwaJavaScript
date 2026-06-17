@@ -11,10 +11,12 @@ class BuildingBlockFoundation {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsBuildingBlockFoundation(i, t) {
-        return (t || new BuildingBlockFoundation).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new BuildingBlockFoundation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsBuildingBlockFoundation(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BuildingBlockFoundation).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BuildingBlockFoundation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BuildingBlockFoundation {
         return i.endObject()
     }
     static createBuildingBlockFoundation(i, t) {
-        return BuildingBlockFoundation.startBuildingBlockFoundation(i), BuildingBlockFoundation.addType(i, t), BuildingBlockFoundation.endBuildingBlockFoundation(i)
+        return BuildingBlockFoundation.startBuildingBlockFoundation(i), BuildingBlockFoundation.addType(i, t),
+            BuildingBlockFoundation.endBuildingBlockFoundation(i)
     }
 }
 exports.BuildingBlockFoundation = BuildingBlockFoundation;

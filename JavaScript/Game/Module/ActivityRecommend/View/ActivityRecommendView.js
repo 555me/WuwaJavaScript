@@ -10,12 +10,13 @@ const UE = require("ue"),
     ActivityRecommendViewModel_1 = require("./ActivityRecommendViewModel");
 class ActivityRecommendView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.HLn = void 0, this.lqe = void 0, this.Wjf = void 0, this.Qjf = void 0, this.sGe = () => {
-            var e = new ActivityRecommendItem_1.ActivityRecommendItem;
-            return e.SetViewModel(this.HLn), e
-        }, this.xpt = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.HLn = void 0, this.lqe = void 0, this.Wjf = void 0, this.Qjf = void 0, this
+            .sGe = () => {
+                var e = new ActivityRecommendItem_1.ActivityRecommendItem;
+                return e.SetViewModel(this.HLn), e
+            }, this.xpt = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,14 +27,22 @@ class ActivityRecommendView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.HLn = new ActivityRecommendViewModel_1.ActivityRecommendViewModel, this.Wjf = new ActivityRecommendItem_1.ActivityRecommendItem, this.Wjf.SetViewModel(this.HLn), await this.Wjf.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.HLn = new ActivityRecommendViewModel_1.ActivityRecommendViewModel, this.Wjf =
+            new ActivityRecommendItem_1.ActivityRecommendItem, this.Wjf.SetViewModel(this.HLn), await this.Wjf
+            .CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())
     }
     OnStart() {
-        super.OnStart(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.xpt), this.Qjf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.sGe)
+        super.OnStart(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe
+            .SetCloseCallBack(this.xpt), this.Qjf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2),
+                this.sGe)
     }
     OnBeforeShow() {
         var e;
-        super.OnBeforeShow(), this.HLn && (this.Wjf?.Refresh(this.HLn.GetMainQuestItemId(), !1, 0), e = this.HLn.GetRecommendIdList(), this.Qjf?.RefreshByData(e, void 0, !0), e = this.HLn.IsMainQuestAvailable(), this.GetItem(3).SetUIActive(e))
+        super.OnBeforeShow(), this.HLn && (this.Wjf?.Refresh(this.HLn.GetMainQuestItemId(), !1, 0), e = this.HLn
+            .GetRecommendIdList(), this.Qjf?.RefreshByData(e, void 0, !0), e = this.HLn
+            .IsMainQuestAvailable(), this.GetItem(3)
+            .SetUIActive(e))
     }
     OnBeforeDestroy() {
         this.lqe?.Destroy(), this.lqe = void 0

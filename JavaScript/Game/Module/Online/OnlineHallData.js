@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.OtherScenePlayerData = exports.WorldTeamRoleInfo = exports.WorldTeamPlayerFightInfo = exports.OnlineTeamData = exports.OnlineApplyData = exports.OnlineHallData = void 0;
+        value: !0
+    }), exports.OtherScenePlayerData = exports.WorldTeamRoleInfo = exports.WorldTeamPlayerFightInfo = exports
+    .OnlineTeamData = exports.OnlineApplyData = exports.OnlineHallData = void 0;
 const Info_1 = require("../../../Core/Common/Info"),
     Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
@@ -13,7 +14,8 @@ const Info_1 = require("../../../Core/Common/Info"),
 class OnlineHallData {
     constructor(t) {
         this.CardUnlockList = [], this.CurUsingCardId = 0, this.OGi = 0;
-        for (const e of (this.kGi = t).SSs) this.CardUnlockList.push(new PersonalDefine_1.PersonalCardData(e, !0, !0));
+        for (const e of (this.kGi = t)
+                .SSs) this.CardUnlockList.push(new PersonalDefine_1.PersonalCardData(e, !0, !0));
         this.CurUsingCardId = t.ESs
     }
     SetApplyTime(t) {
@@ -77,13 +79,15 @@ class OnlineHallData {
         return Info_1.Info.IsPs5Platform() ? this.kGi.ywa : this.kGi.XboxAccountId
     }
     GetIfCanShowInHallList(t = void 0) {
-        return !(ControllerHolder_1.ControllerHolder.KuroSdkController.PlayOnly() && "" === this.ThirdAvoidId || t && void 0 !== t.get(this.ThirdAvoidId))
+        return !(ControllerHolder_1.ControllerHolder.KuroSdkController.PlayOnly() && "" === this.ThirdAvoidId ||
+            t && void 0 !== t.get(this.ThirdAvoidId))
     }
 }
 exports.OnlineHallData = OnlineHallData;
 class OnlineApplyData {
     constructor(t, e, r, i, s, h) {
-        this.ThirdOnlineId = "", this.FGi = t, this.VGi = e, this.OGi = r, this.HGi = i, this.jGi = s, this.ThirdOnlineId = h
+        this.ThirdOnlineId = "", this.FGi = t, this.VGi = e, this.OGi = r, this.HGi = i, this.jGi = s, this
+            .ThirdOnlineId = h
     }
     get ApplyTimeLeftTime() {
         return Number(MathUtils_1.MathUtils.LongToBigInt(this.OGi)) - TimeUtil_1.TimeUtil.GetServerTime()
@@ -107,7 +111,10 @@ class OnlineApplyData {
 exports.OnlineApplyData = OnlineApplyData;
 class OnlineTeamData {
     constructor(t, e, r, i, s, h, n, o, l, a, u, g) {
-        this.Jmc = 0, this.Zmc = 0, this.Ru1 = 0, this.CardUnlockList = [], this.WGi = 0, this.CTd = 1, this.CurUsingCardId = 0, this.FGi = t, this.VGi = e, this.jGi = r, this.HGi = i, this.KGi = s, this.PlayerNumber = h, this.kGi = n, this.QGi = Protocol_1.Aki.Protocol.r7s.Proto_GREAT, this.Jmc = l, this.Zmc = a, this.Ru1 = u, this.CTd = g;
+        this.Jmc = 0, this.Zmc = 0, this.Ru1 = 0, this.CardUnlockList = [], this.WGi = 0, this.CTd = 1, this
+            .CurUsingCardId = 0, this.FGi = t, this.VGi = e, this.jGi = r, this.HGi = i, this.KGi = s, this
+            .PlayerNumber = h, this.kGi = n, this.QGi = Protocol_1.Aki.Protocol.r7s.Proto_GREAT, this.Jmc = l, this
+            .Zmc = a, this.Ru1 = u, this.CTd = g;
         for (const d of n.SSs) this.CardUnlockList.push(new PersonalDefine_1.PersonalCardData(d, !0, !0));
         this.CurUsingCardId = n.ESs
     }
@@ -148,7 +155,8 @@ class OnlineTeamData {
         return this.CTd
     }
     SetPlayerTitleInfo(t) {
-        0 !== t.length && (t = t.split("_"), this.Jmc = parseInt(t[0]), t = 2 === t.length ? parseInt(t[1]) : 0, this.Zmc = t)
+        0 !== t.length && (t = t.split("_"), this.Jmc = parseInt(t[0]), t = 2 === t.length ? parseInt(t[1]) : 0,
+            this.Zmc = t)
     }
     get PlayerName() {
         return this.GetFormationName()
@@ -209,7 +217,8 @@ class OnlineTeamData {
 exports.OnlineTeamData = OnlineTeamData;
 class WorldTeamPlayerFightInfo {
     constructor(t, e, r, i, s, h, n, o) {
-        this.FGi = t, this.VGi = e, this.XGi = o, this.$Gi = r, Info_1.Info.IsPs5Platform() ? (this.xA0 = s, this.bSl = i) : (this.xA0 = h, this.bSl = n)
+        this.FGi = t, this.VGi = e, this.XGi = o, this.$Gi = r, Info_1.Info.IsPs5Platform() ? (this.xA0 = s, this
+            .bSl = i) : (this.xA0 = h, this.bSl = n)
     }
     get PlayerId() {
         return this.VGi
@@ -261,7 +270,8 @@ class WorldTeamRoleInfo {
 exports.WorldTeamRoleInfo = WorldTeamRoleInfo;
 class OtherScenePlayerData {
     constructor(t, e, r, i) {
-        this.PlayerId = 0, this.MapId = 0, this.Area = 0, this.Location = void 0, this.PlayerId = t, this.MapId = e, this.Location = Vector_1.Vector.Create(r), this.Area = i
+        this.PlayerId = 0, this.MapId = 0, this.Area = 0, this.Location = void 0, this.PlayerId = t, this.MapId = e,
+            this.Location = Vector_1.Vector.Create(r), this.Area = i
     }
     SetLocation(t) {
         this.Location?.Set(t?.X ?? 0, t?.Y ?? 0, t?.Z ?? 0)

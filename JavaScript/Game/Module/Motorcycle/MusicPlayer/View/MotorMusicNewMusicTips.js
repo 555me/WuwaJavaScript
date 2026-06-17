@@ -27,7 +27,9 @@ class MotorMusicNewMusicTips extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ACf = this.OpenParam, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "MotorMusicTips07", this.ACf.length), this._at = TimerSystem_1.TimerSystem.Delay(this.DCf, ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetMusicUnlockTipTime())
+        this.ACf = this.OpenParam, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "MotorMusicTips07", this
+            .ACf.length), this._at = TimerSystem_1.TimerSystem.Delay(this.DCf, ConfigManager_1.ConfigManager
+            .MotorMusicPlayerConfig.GetMusicUnlockTipTime())
     }
     OnBeforeDestroy() {
         this.jm()

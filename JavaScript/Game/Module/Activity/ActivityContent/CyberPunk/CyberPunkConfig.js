@@ -10,7 +10,8 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     EdgeRunnerRewardById_1 = require("../../../../../Core/Define/ConfigQuery/EdgeRunnerRewardById"),
     EdgeRunnerScoreRewardById_1 = require("../../../../../Core/Define/ConfigQuery/EdgeRunnerScoreRewardById"),
     EdgeRunnerTrialByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/EdgeRunnerTrialByActivityId"),
-    EdgeRunnerTrialByCyberPunkActivityId_1 = require("../../../../../Core/Define/ConfigQuery/EdgeRunnerTrialByCyberPunkActivityId"),
+    EdgeRunnerTrialByCyberPunkActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/EdgeRunnerTrialByCyberPunkActivityId"),
     EdgeRunnerTrialById_1 = require("../../../../../Core/Define/ConfigQuery/EdgeRunnerTrialById"),
     EdgeRunnerUnlockAll_1 = require("../../../../../Core/Define/ConfigQuery/EdgeRunnerUnlockAll"),
     EdgeRunnerUnlockById_1 = require("../../../../../Core/Define/ConfigQuery/EdgeRunnerUnlockById"),
@@ -55,13 +56,15 @@ class CyberPunkConfig extends ConfigBase_1.ConfigBase {
         return EdgeRunnerLordGymByActivityId_1.configEdgeRunnerLordGymByActivityId.GetConfigList(e)
     }
     GetFirstRewardPreview(e) {
-        return this.GetStageConfig(e)?.RewardId ?? 0
+        return this.GetStageConfig(e)
+            ?.RewardId ?? 0
     }
     GetTrialRoleListByTrialActivityId(e) {
         return EdgeRunnerTrialByActivityId_1.configEdgeRunnerTrialByActivityId.GetConfigList(e)
     }
     GetTrialRoleListByCyberPunkActivityId(e) {
-        return EdgeRunnerTrialByCyberPunkActivityId_1.configEdgeRunnerTrialByCyberPunkActivityId.GetConfigList(e)
+        return EdgeRunnerTrialByCyberPunkActivityId_1.configEdgeRunnerTrialByCyberPunkActivityId.GetConfigList(
+            e)
     }
 }
 exports.CyberPunkConfig = CyberPunkConfig;

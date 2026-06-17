@@ -26,7 +26,8 @@ class LineCrossChallengeData {
         return this.Mxu
     }
     Phrase(t) {
-        this.xe = t.e8n, this.Tvc = t.mLs, this.APu = Number(MathUtils_1.MathUtils.LongToBigInt(t.pDs)), this.Jkt = t.N6n, this.HYo = t.A5n, this.Mxu = t.hAu
+        this.xe = t.e8n, this.Tvc = t.mLs, this.APu = Number(MathUtils_1.MathUtils.LongToBigInt(t.pDs)), this.Jkt =
+            t.N6n, this.HYo = t.A5n, this.Mxu = t.hAu
     }
 }
 exports.LineCrossChallengeData = LineCrossChallengeData;

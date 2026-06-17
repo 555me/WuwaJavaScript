@@ -12,7 +12,8 @@ const UE = require("ue"),
     MenuScrollSettingBaseItem_1 = require("./MenuScrollSettingBaseItem");
 class MenuScrollSettingDropDown extends MenuScrollSettingBaseItem_1.MenuScrollSettingBaseItem {
     constructor() {
-        super(...arguments), this.hbi = void 0, this.lbi = void 0, this.g8e = t => this.lbi.GetDataTextId(t, this.Data)
+        super(...arguments), this.hbi = void 0, this.lbi = void 0, this.g8e = t => this.lbi.GetDataTextId(t,
+            this.Data)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,16 +26,19 @@ class MenuScrollSettingDropDown extends MenuScrollSettingBaseItem_1.MenuScrollSe
         ]
     }
     async OnBeforeStartAsync() {
-        this.hbi = new CommonDropDown_1.CommonDropDown(this.GetItem(1), t => new OneTextDropDownItem_1.OneTextDropDownItem(t), t => new OneTextTitleItem_1.OneTextTitleItem(t)), await this.hbi.Init(), this.hbi.SetOnSelectCall((t, e) => {
-            this.lbi.TriggerSelectChange(e, this.Data)
-        })
+        this.hbi = new CommonDropDown_1.CommonDropDown(this.GetItem(1), t => new OneTextDropDownItem_1
+                .OneTextDropDownItem(t), t => new OneTextTitleItem_1.OneTextTitleItem(t)), await this.hbi
+        .Init(), this.hbi.SetOnSelectCall((t, e) => {
+                this.lbi.TriggerSelectChange(e, this.Data)
+            })
     }
     OnStart() {}
     OnBeforeDestroy() {
         this.hbi.Destroy()
     }
     mGe() {
-        this.GetText(0).ShowTextNew(this.Data.FunctionName ?? "")
+        this.GetText(0)
+            .ShowTextNew(this.Data.FunctionName ?? "")
     }
     _bi() {
         this.lbi = DropDownLogicCreator_1.DropDownLogicCreator.GetDropDownLogic(this.Data.FunctionId);
@@ -52,14 +56,23 @@ class MenuScrollSettingDropDown extends MenuScrollSettingBaseItem_1.MenuScrollSe
     }
     SetInteractionActive(t) {}
     OnSetDetailVisible(t) {
-        this.GetItem(2)?.SetUIActive(t), this.Data && this.Data.CanClickWhenDisable && !this.Data.GetEnable() && (t = t ? UE.Color.FromHex(MenuDefine_1.DETAIL_SPRITE_VISIBLE_COLOR_SRGB) : UE.Color.FromHex("FFFFFFFF"), this.GetSprite(4).SetColor(t), this.GetUiExtendToggleSpriteTransition(5).TransitionState.UnDetermineUnHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(5).TransitionState.UnDetermineHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(5).TransitionState.UnDeterminePressedState.Color = t)
+        this.GetItem(2)
+            ?.SetUIActive(t), this.Data && this.Data.CanClickWhenDisable && !this.Data.GetEnable() && (t = t ?
+                UE.Color.FromHex(MenuDefine_1.DETAIL_SPRITE_VISIBLE_COLOR_SRGB) : UE.Color.FromHex("FFFFFFFF"),
+                this.GetSprite(4)
+                .SetColor(t), this.GetUiExtendToggleSpriteTransition(5)
+                .TransitionState.UnDetermineUnHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(5)
+                .TransitionState.UnDetermineHoverState.Color = t, this.GetUiExtendToggleSpriteTransition(5)
+                .TransitionState.UnDeterminePressedState.Color = t)
     }
     sxi() {
         var t, e;
-        this.Data && this.Data.HasDetailText() && (t = this.GetText(3), e = this.Data.GetDetailTextId(), LguiUtil_1.LguiUtil.SetLocalTextNew(t, e))
+        this.Data && this.Data.HasDetailText() && (t = this.GetText(3), e = this.Data.GetDetailTextId(),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(t, e))
     }
     cHa() {
-        this.Data && this.GetSprite(4)?.SetUIActive(this.Data.ShowHelpBtn())
+        this.Data && this.GetSprite(4)
+            ?.SetUIActive(this.Data.ShowHelpBtn())
     }
     async RefreshDetailSprite() {
         this.Data && await this.SetToggleSprite(...this.Data.GetDetailSpritePath(), 5, 4)

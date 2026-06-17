@@ -9,10 +9,14 @@ class PostProcessTriggerStateOutsideToInside extends PostProcessTriggerStateBase
         super(...arguments), this.Timer = -0
     }
     OnEnter(s) {
-        this.Timer = 0, this.Owner.GetPostProcessComponent().BlendWeight = 0
+        this.Timer = 0, this.Owner.GetPostProcessComponent()
+            .BlendWeight = 0
     }
     OnUpdate(s) {
-        this.Timer > this.Owner.TransitionTime ? this.StateMachine.Switch(0) : (this.Timer += s / 1e3, s = MathUtils_1.MathUtils.Clamp(this.Timer / this.Owner.TransitionTime, 0, this.GetTargetDefaultValue()), this.Owner.GetPostProcessComponent().BlendWeight = s)
+        this.Timer > this.Owner.TransitionTime ? this.StateMachine.Switch(0) : (this.Timer += s / 1e3, s =
+            MathUtils_1.MathUtils.Clamp(this.Timer / this.Owner.TransitionTime, 0, this
+                .GetTargetDefaultValue()), this.Owner.GetPostProcessComponent()
+            .BlendWeight = s)
     }
 }
 exports.default = PostProcessTriggerStateOutsideToInside;

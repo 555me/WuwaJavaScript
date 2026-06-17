@@ -18,16 +18,21 @@ class AstrologyDotView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.BindOnEndSequenceEvent(this.Nno)
+        this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.BindOnEndSequenceEvent(this
+            .Nno)
     }
     OnBeforeDestroy() {
         this.$pt?.Clear(), this.$pt = void 0
     }
     SetDotActive(e, t = void 0) {
-        e !== this.dce && (this.dce = e, this.Dzu = t, this.$pt.StopPrevSequence(!1, !0), e ? (this.SetActive(!0), this.$pt.PlaySequencePurely("Start"), this.$pt.PlaySequencePurely("Loop")) : this.$pt.PlaySequencePurely("Close"))
+        e !== this.dce && (this.dce = e, this.Dzu = t, this.$pt.StopPrevSequence(!1, !0), e ? (this.SetActive(!
+                0), this.$pt.PlaySequencePurely("Start"), this.$pt.PlaySequencePurely("Loop")) : this.$pt
+            .PlaySequencePurely("Close"))
     }
     SetChecked(e) {
-        this.GetItem(0).SetUIActive(!e), this.GetItem(1).SetUIActive(e)
+        this.GetItem(0)
+            .SetUIActive(!e), this.GetItem(1)
+            .SetUIActive(e)
     }
     GetPointTagId() {
         return this.Dzu

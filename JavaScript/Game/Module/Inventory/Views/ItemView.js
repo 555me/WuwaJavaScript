@@ -57,7 +57,8 @@ class ItemView extends GridProxyAbstract_1.GridProxyAbstract {
         this.SetSelected(!1)
     }
     RefreshItemViewByItemData(e) {
-        var e = (this.rdi = e).GetItemViewInfo(),
+        var e = (this.rdi = e)
+            .GetItemViewInfo(),
             t = e.QualityId,
             i = e.IsLock,
             s = e.IsNewItem,
@@ -68,11 +69,15 @@ class ItemView extends GridProxyAbstract_1.GridProxyAbstract {
                 this.VCi(r);
                 break;
             case 2:
-                r = this.rdi.GetItemDataBase().GetUniqueId(), r = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(r).GetLevel();
+                r = this.rdi.GetItemDataBase()
+                    .GetUniqueId(), r = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(r)
+                    .GetLevel();
                 this.HCi(r);
                 break;
             case 3:
-                r = this.rdi.GetItemDataBase().GetUniqueId(), r = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r).GetPhantomLevel();
+                r = this.rdi.GetItemDataBase()
+                    .GetUniqueId(), r = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r)
+                    .GetPhantomLevel();
                 this.HCi(r);
                 break;
             default:
@@ -97,7 +102,8 @@ class ItemView extends GridProxyAbstract_1.GridProxyAbstract {
         t && t.SetUIActive(e)
     }
     SetIsNewItem(e) {
-        this.GetSprite(7).SetUIActive(e)
+        this.GetSprite(7)
+            .SetUIActive(e)
     }
     VCi(e) {
         var t = this.GetText(4);
@@ -105,10 +111,12 @@ class ItemView extends GridProxyAbstract_1.GridProxyAbstract {
     }
     HCi(e) {
         var t = this.GetText(3);
-        t && (LguiUtil_1.LguiUtil.SetLocalText(t, "LevelShow", e), t.SetUIActive(!0), e = this.GetText(4)) && e.SetUIActive(!1)
+        t && (LguiUtil_1.LguiUtil.SetLocalText(t, "LevelShow", e), t.SetUIActive(!0), e = this.GetText(4)) && e
+            .SetUIActive(!1)
     }
     SetRoleHeadVisible(e) {
-        this.GetItem(14).SetUIActive(e)
+        this.GetItem(14)
+            .SetUIActive(e)
     }
     jCi(e) {
         var t = this.GetItem(16);

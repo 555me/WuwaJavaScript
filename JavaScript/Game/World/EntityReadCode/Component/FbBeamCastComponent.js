@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const FbCylinderTriggerShape_1 = require("../Shape/FbCylinderTriggerShape");
 class FbBeamCastComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.xEh = !1, this.REh = void 0, this.w5l = !1, this.P5l = !1, this.gQh = !1, this.fQh = void 0, this.M_h = !1, this.E_h = void 0, this.IOh = !1, this.TOh = void 0, this.QP_ = !1, this.KP_ = !1
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.xEh = !1, this.REh = void 0, this.w5l = !1, this
+            .P5l = !1, this.gQh = !1, this.fQh = void 0, this.M_h = !1, this.E_h = void 0, this.IOh = !1, this.TOh =
+            void 0, this.QP_ = !1, this.KP_ = !1
     }
     static Create(t) {
         if (t) return new FbBeamCastComponent(t)
@@ -23,7 +25,8 @@ class FbBeamCastComponent {
         return this.gQh || (this.gQh = !0, this.fQh = this.FbDataInternal.hitEffectPath()), this.fQh
     }
     get Range() {
-        return this.M_h || (this.M_h = !0, this.E_h = FbCylinderTriggerShape_1.FbCylinderTriggerShape.Create(this.FbDataInternal.range())), this.E_h
+        return this.M_h || (this.M_h = !0, this.E_h = FbCylinderTriggerShape_1.FbCylinderTriggerShape.Create(this
+            .FbDataInternal.range())), this.E_h
     }
     get TargetState() {
         return this.IOh || (this.IOh = !0, this.TOh = this.FbDataInternal.targetState()), this.TOh

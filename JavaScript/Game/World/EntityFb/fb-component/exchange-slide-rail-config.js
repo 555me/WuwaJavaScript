@@ -12,10 +12,12 @@ class ExchangeSlideRailConfig {
         return this.bb_pos = i, this.bb = e, this
     }
     static getRootAsExchangeSlideRailConfig(i, e) {
-        return (e || new ExchangeSlideRailConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return (e || new ExchangeSlideRailConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsExchangeSlideRailConfig(i, e) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExchangeSlideRailConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExchangeSlideRailConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     maxExchangeDistance() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ExchangeSlideRailConfig {
     }
     nextRails(i, e) {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? (e || new next_slide_rail_js_1.NextSlideRail).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + t) + 4 * i), this.bb) : void 0
+        return t ? (e || new next_slide_rail_js_1.NextSlideRail)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + t) + 4 * i), this.bb) : void 0
     }
     nextRailsLength() {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,9 @@ class ExchangeSlideRailConfig {
         return i.endObject()
     }
     static createExchangeSlideRailConfig(i, e, t) {
-        return ExchangeSlideRailConfig.startExchangeSlideRailConfig(i), ExchangeSlideRailConfig.addMaxExchangeDistance(i, e), ExchangeSlideRailConfig.addNextRails(i, t), ExchangeSlideRailConfig.endExchangeSlideRailConfig(i)
+        return ExchangeSlideRailConfig.startExchangeSlideRailConfig(i), ExchangeSlideRailConfig
+            .addMaxExchangeDistance(i, e), ExchangeSlideRailConfig.addNextRails(i, t), ExchangeSlideRailConfig
+            .endExchangeSlideRailConfig(i)
     }
 }
 exports.ExchangeSlideRailConfig = ExchangeSlideRailConfig;

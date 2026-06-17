@@ -15,7 +15,10 @@ class FbCheckSystemStateCondition {
     }
     get Config() {
         var t, e;
-        return !this.bSh && (this.bSh = !0, t = this.FbDataInternal.configType(), e = UnionCheckSystemStateHelper_1.UnionCheckSystemStateHelper.GetUnionCheckSystemStateObject(t)) && (this.TAe = UnionCheckSystemStateHelper_1.UnionCheckSystemStateHelper.ReadUnionCheckSystemState(t, this.FbDataInternal.config(e))), this.TAe
+        return !this.bSh && (this.bSh = !0, t = this.FbDataInternal.configType(), e = UnionCheckSystemStateHelper_1
+            .UnionCheckSystemStateHelper.GetUnionCheckSystemStateObject(t)) && (this.TAe =
+            UnionCheckSystemStateHelper_1.UnionCheckSystemStateHelper.ReadUnionCheckSystemState(t, this
+                .FbDataInternal.config(e))), this.TAe
     }
 }
 exports.FbCheckSystemStateCondition = FbCheckSystemStateCondition;

@@ -5,13 +5,15 @@ Object.defineProperty(exports, "__esModule", {
 const FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbHeadInfoChangeData {
     constructor(t) {
-        this.FbDataInternal = t, this.ich = !1, this.rch = void 0, this.bwh = !1, this.Lwh = void 0, this.d_h = !1, this.m_h = void 0, this.jZ_ = !1, this.HZ_ = void 0
+        this.FbDataInternal = t, this.ich = !1, this.rch = void 0, this.bwh = !1, this.Lwh = void 0, this.d_h = !1,
+            this.m_h = void 0, this.jZ_ = !1, this.HZ_ = void 0
     }
     static Create(t) {
         if (t) return new FbHeadInfoChangeData(t)
     }
     get Conditions() {
-        return this.ich || (this.ich = !0, this.rch = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.conditions())), this.rch
+        return this.ich || (this.ich = !0, this.rch = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .conditions())), this.rch
     }
     get TidName() {
         return this.bwh || (this.bwh = !0, this.Lwh = this.FbDataInternal.tidName()), this.Lwh

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.NetworkDetectionItem = void 0;
 const UE = require("ue"),
     HotPatchLogReport_1 = require("../../../Launcher/HotPatchLogReport"),
-    LauncherNetworkDetectionController_1 = require("../../../Launcher/NetworkDetection/LauncherNetworkDetectionController"),
+    LauncherNetworkDetectionController_1 = require(
+        "../../../Launcher/NetworkDetection/LauncherNetworkDetectionController"),
     LauncherNetworkDetectionModel_1 = require("../../../Launcher/NetworkDetection/LauncherNetworkDetectionModel"),
     LevelSequencePlayer_1 = require("../Common/LevelSequencePlayer"),
     GridProxyAbstract_1 = require("../Util/Grid/GridProxyAbstract");
@@ -31,20 +32,38 @@ class NetworkDetectionItem extends GridProxyAbstract_1.GridProxyAbstract {
     FTt() {
         var e = this.Aic.EntryData,
             t = this.Aic.Result,
-            r = (this.GetText(0).ShowTextNew(e.NameLocalKey), this.GetSprite(1).SetUIActive(void 0 !== t && !t?.Success), this.GetSprite(2).SetUIActive(void 0 !== t && t?.Success), this.GetSprite(3).SetUIActive(this.Aic.Proceed), !1 === t?.Success && void 0 !== t?.Code);
-        r && (e = LauncherNetworkDetectionModel_1.LauncherNetworkDetectionModel.GetGenericErrorCodeTips(e.Type, t.Code, t), this.GetText(5).SetText(e), this.Aic.ErrorCodeText = e), this.GetItem(4).SetUIActive(r)
+            r = (this.GetText(0)
+                .ShowTextNew(e.NameLocalKey), this.GetSprite(1)
+                .SetUIActive(void 0 !== t && !t?.Success), this.GetSprite(2)
+                .SetUIActive(void 0 !== t && t?.Success), this.GetSprite(3)
+                .SetUIActive(this.Aic.Proceed), !1 === t?.Success && void 0 !== t?.Code);
+        r && (e = LauncherNetworkDetectionModel_1.LauncherNetworkDetectionModel.GetGenericErrorCodeTips(e.Type,
+                    t.Code, t), this.GetText(5)
+                .SetText(e), this.Aic.ErrorCodeText = e), this.GetItem(4)
+            .SetUIActive(r)
     }
     OnBeforeDestroy() {
-        4 === this.Aic.EntryData.Type && (LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.GetGateWayUdpCheckState() ? UE.KuroNetworkDetection.AbortGatewayUdpReachable() : UE.KuroNetworkDetection.DetectionFinish(this.Aic.Result?.Success ?? !1))
+        4 === this.Aic.EntryData.Type && (LauncherNetworkDetectionController_1
+            .LauncherNetworkDetectionController.GetGateWayUdpCheckState() ? UE.KuroNetworkDetection
+            .AbortGatewayUdpReachable() : UE.KuroNetworkDetection.DetectionFinish(this.Aic.Result
+                ?.Success ?? !1))
     }
     async Proceed() {
         if (this.Aic.Proceed) return !1;
-        this.Aic.Proceed = !0, this.GetSprite(3).SetUIActive(!0), this.SPe.PlayLevelSequenceByName("Load_Loop", !1);
+        this.Aic.Proceed = !0, this.GetSprite(3)
+            .SetUIActive(!0), this.SPe.PlayLevelSequenceByName("Load_Loop", !1);
         var e = this.Aic.EntryData,
-            t = (new Date).getTime(),
+            t = (new Date)
+            .getTime(),
             r = await LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.StartDetection(e),
-            o = (new Date).getTime();
-        return void 0 !== this.Aic && (this.Aic.Proceed = !1), !!this.IsShowOrShowing && (this.SPe.StopSequenceByKey("Load_Loop", !1), this.Aic.Result = r, void 0 !== this.Aic?.Result && ((r = new HotPatchLogReport_1.LauncherNetworkDetectionProgressLog).i_cost_time = o - t, r.i_type = e.Type + 1, r.i_result_id = this.Aic.Result.Code ?? 0, LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.ReportDetectionLog(r)), this.FTt(), !0)
+            o = (new Date)
+            .getTime();
+        return void 0 !== this.Aic && (this.Aic.Proceed = !1), !!this.IsShowOrShowing && (this.SPe
+            .StopSequenceByKey("Load_Loop", !1), this.Aic.Result = r, void 0 !== this.Aic?.Result && ((r =
+                    new HotPatchLogReport_1.LauncherNetworkDetectionProgressLog)
+                .i_cost_time = o - t, r.i_type = e.Type + 1, r.i_result_id = this.Aic.Result.Code ?? 0,
+                LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.ReportDetectionLog(
+                    r)), this.FTt(), !0)
     }
 }
 exports.NetworkDetectionItem = NetworkDetectionItem;

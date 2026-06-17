@@ -21,7 +21,8 @@ class ElementInfoConfig extends ConfigBase_1.ConfigBase {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)
     }
     GetElementInfoNameByElementId(e) {
-        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.GetElementInfo(e).Name)
+        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.GetElementInfo(e)
+            .Name)
     }
 }
 exports.ElementInfoConfig = ElementInfoConfig;

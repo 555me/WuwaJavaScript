@@ -8,7 +8,8 @@ class RoleMorphGuYingXiongKaiHandle extends RoleMorphHandleBase_1.RoleMorphHandl
     BeginMorph() {
         ModelManager_1.ModelManager.TrackModel.SetForceCloseTracked(!0);
         var e = [447171607, 2049999375];
-        ModelManager_1.ModelManager.BattleUiModel.SetTagIdJoystickStaticVisible(e), ModelManager_1.ModelManager.BattleUiModel.SetTagIdMoveCursorVisible(e)
+        ModelManager_1.ModelManager.BattleUiModel.SetTagIdJoystickStaticVisible(e), ModelManager_1.ModelManager
+            .BattleUiModel.SetTagIdMoveCursorVisible(e)
     }
     EndMorph() {
         ModelManager_1.ModelManager.TrackModel.SetForceCloseTracked(!1)

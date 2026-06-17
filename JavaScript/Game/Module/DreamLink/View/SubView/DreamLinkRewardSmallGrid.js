@@ -9,7 +9,8 @@ class DreamLinkRewardSmallGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmall
         super(...arguments), this.$Tt = void 0, this.Mne = 0
     }
     OnRefresh(e, r, t) {
-        var l = (this.$Tt = e).Item,
+        var l = (this.$Tt = e)
+            .Item,
             o = l[1],
             l = (this.Mne = l[0].ItemId, {
                 Data: e,
@@ -24,7 +25,8 @@ class DreamLinkRewardSmallGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmall
         return !1
     }
     OnExtendToggleClicked() {
-        0 === this.$Tt.Status ? this.$Tt.ReceiveDelegate() : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Mne)
+        0 === this.$Tt.Status ? this.$Tt.ReceiveDelegate() : ControllerHolder_1.ControllerHolder.ItemController
+            .OpenItemTipsByItemId(this.Mne)
     }
 }
 exports.DreamLinkRewardSmallGrid = DreamLinkRewardSmallGrid;

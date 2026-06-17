@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionLevelAibehaviour = exports.unionToUnionLevelAibehaviour = exports.UnionLevelAIBehaviour = void 0;
+        value: !0
+    }), exports.unionListToUnionLevelAibehaviour = exports.unionToUnionLevelAibehaviour = exports
+    .UnionLevelAIBehaviour = void 0;
 const interact_behaviour_actions_js_1 = require("../fb-component/interact-behaviour-actions.js"),
     level_aibehaviour_spline_js_1 = require("../fb-component/level-aibehaviour-spline.js");
 var UnionLevelAIBehaviour;
@@ -30,7 +31,10 @@ function unionListToUnionLevelAibehaviour(e, i, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.InteractBehaviourActions = 1] = "InteractBehaviourActions", e[e.LevelAIBehaviourSpline = 2] = "LevelAIBehaviourSpline"
-}(UnionLevelAIBehaviour = exports.UnionLevelAIBehaviour || (exports.UnionLevelAIBehaviour = {})), exports.unionToUnionLevelAibehaviour = unionToUnionLevelAibehaviour, exports.unionListToUnionLevelAibehaviour = unionListToUnionLevelAibehaviour;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.InteractBehaviourActions = 1] = "InteractBehaviourActions", e[e.LevelAIBehaviourSpline =
+        2] = "LevelAIBehaviourSpline"
+}(UnionLevelAIBehaviour = exports.UnionLevelAIBehaviour || (exports.UnionLevelAIBehaviour = {})), exports
+    .unionToUnionLevelAibehaviour = unionToUnionLevelAibehaviour, exports.unionListToUnionLevelAibehaviour =
+    unionListToUnionLevelAibehaviour;
 //# sourceMappingURL=union-level-aibehaviour.js.map

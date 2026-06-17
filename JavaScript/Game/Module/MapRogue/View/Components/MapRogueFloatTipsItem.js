@@ -14,7 +14,8 @@ class MapRogueFloatTipsItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(1).SetAnchorOffsetY(TIPS_OFFSET_Y)
+        this.GetItem(1)
+            .SetAnchorOffsetY(TIPS_OFFSET_Y)
     }
     SetText(e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)

@@ -7,7 +7,8 @@ const UE = require("ue"),
     DangoAbyssAttributeItems_1 = require("./DangoAbyssAttributeItems");
 class DangoAbyssAttributeParentItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.ItemTitle = void 0, this.ItemAttribute = void 0, this.ItemTag = void 0
+        super(...arguments), this.Data = void 0, this.ItemTitle = void 0, this.ItemAttribute = void 0, this
+            .ItemTag = void 0
     }
     async Init(t) {
         await super.CreateByActorAsync(t.GetOwner(), void 0, !0)
@@ -32,13 +33,19 @@ class DangoAbyssAttributeParentItem extends UiPanelBase_1.UiPanelBase {
         return s.GetOwner()
     }
     OnStart() {
-        this.ItemTitle = new DangoAbyssAttributeItems_1.DangoAbyssAttributeTitleItem, this.ItemTitle.Initialize(this.GetItem(0)), this.ItemAttribute = new DangoAbyssAttributeItems_1.DangoAbyssAttributeItem, this.ItemAttribute.Initialize(this.GetItem(1)), this.ItemTag = new DangoAbyssAttributeItems_1.DangoAbyssAttributeTagItem, this.ItemTag.Initialize(this.GetItem(2))
+        this.ItemTitle = new DangoAbyssAttributeItems_1.DangoAbyssAttributeTitleItem, this.ItemTitle.Initialize(
+                this.GetItem(0)), this.ItemAttribute = new DangoAbyssAttributeItems_1.DangoAbyssAttributeItem,
+            this.ItemAttribute.Initialize(this.GetItem(1)), this.ItemTag = new DangoAbyssAttributeItems_1
+            .DangoAbyssAttributeTagItem, this.ItemTag.Initialize(this.GetItem(2))
     }
     Update(t, s) {
-        this.Data = t, this.ItemAttribute.SetUiActive(!1), this.ItemTag.SetUiActive(!1), this.ItemTitle.SetUiActive(!1), (t.Attribute ? this.ItemAttribute : t.Tag ? this.ItemTag : this.ItemTitle).Refresh(t)
+        this.Data = t, this.ItemAttribute.SetUiActive(!1), this.ItemTag.SetUiActive(!1), this.ItemTitle
+            .SetUiActive(!1), (t.Attribute ? this.ItemAttribute : t.Tag ? this.ItemTag : this.ItemTitle)
+            .Refresh(t)
     }
     ClearItem() {
-        this.Data = void 0, this.ItemTitle?.Destroy(), this.ItemTitle = void 0, this.ItemAttribute?.Destroy(), this.ItemAttribute = void 0, this.ItemTag?.Destroy(), this.ItemTag = void 0
+        this.Data = void 0, this.ItemTitle?.Destroy(), this.ItemTitle = void 0, this.ItemAttribute?.Destroy(),
+            this.ItemAttribute = void 0, this.ItemTag?.Destroy(), this.ItemTag = void 0
     }
 }
 exports.DangoAbyssAttributeParentItem = DangoAbyssAttributeParentItem;

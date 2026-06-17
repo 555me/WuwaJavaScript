@@ -8,9 +8,10 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 class MotorcycleDiyPresetItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.OnClickToggleBack = void 0, this.CDp = void 0, this.pDp = -1, this.vDp = () => new MotorcycleDiyPresetIconItem, this.jbe = () => {
-            this.OnClickToggleBack?.(this.Pe, this.pDp, this.GetExtendToggle(0))
-        }
+        super(...arguments), this.Pe = void 0, this.OnClickToggleBack = void 0, this.CDp = void 0, this.pDp = -
+            1, this.vDp = () => new MotorcycleDiyPresetIconItem, this.jbe = () => {
+                this.OnClickToggleBack?.(this.Pe, this.pDp, this.GetExtendToggle(0))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,7 +26,8 @@ class MotorcycleDiyPresetItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.CDp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.vDp, this.GetItem(4).GetOwner())
+        this.CDp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.vDp, this.GetItem(4)
+            .GetOwner())
     }
     Refresh(t, e, i) {
         this.pDp = i, this.RefreshPresetInfo(t)
@@ -36,15 +38,19 @@ class MotorcycleDiyPresetItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = this.GetArtText(5),
             e = (e.SetText(t.Name), !t.IsCurEquipped),
             s = this.pDp + 1;
-        if (i.SetText(e ? "0" + s.toString() : ""), 0 < t.OfficialId) i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorPresetConfig(t.OfficialId), this.SetTextureByPath(i.Icon, this.GetTexture(1)), this.CDp.RefreshByData([]);
+        if (i.SetText(e ? "0" + s.toString() : ""), 0 < t.OfficialId) i = ConfigManager_1.ConfigManager
+            .MotorDiyConfig.GetMotorPresetConfig(t.OfficialId), this.SetTextureByPath(i.Icon, this.GetTexture(
+                1)), this.CDp.RefreshByData([]);
         else {
             e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(t.FrameId);
             this.SetTextureByPath(e.PresetIcon, this.GetTexture(1));
             const r = [];
             t.StickerIds.forEach(t => {
-                0 < t && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(t), r.push(t.StickerIconPath))
+                0 < t && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(t), r
+                    .push(t.StickerIconPath))
             }), t.DecorateIds.forEach(t => {
-                0 < t && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(t), r.push(t.DecorationsIconPath))
+                0 < t && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(t),
+                    r.push(t.DecorationsIconPath))
             }), this.CDp.RefreshByData(r)
         }
     }
@@ -52,7 +58,8 @@ class MotorcycleDiyPresetItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.jbe()
     }
     SetToggleState(t, e = !0) {
-        this.GetExtendToggle(0).SetToggleState(t, e)
+        this.GetExtendToggle(0)
+            .SetToggleState(t, e)
     }
 }
 exports.MotorcycleDiyPresetItem = MotorcycleDiyPresetItem;

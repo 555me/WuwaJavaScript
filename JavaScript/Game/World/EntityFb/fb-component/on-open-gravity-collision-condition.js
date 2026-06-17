@@ -11,10 +11,13 @@ class OnOpenGravityCollisionCondition {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsOnOpenGravityCollisionCondition(i, t) {
-        return (t || new OnOpenGravityCollisionCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new OnOpenGravityCollisionCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsOnOpenGravityCollisionCondition(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OnOpenGravityCollisionCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new OnOpenGravityCollisionCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class OnOpenGravityCollisionCondition {
         return i.endObject()
     }
     static createOnOpenGravityCollisionCondition(i, t, n) {
-        return OnOpenGravityCollisionCondition.startOnOpenGravityCollisionCondition(i), OnOpenGravityCollisionCondition.addType(i, t), OnOpenGravityCollisionCondition.addBulletId(i, n), OnOpenGravityCollisionCondition.endOnOpenGravityCollisionCondition(i)
+        return OnOpenGravityCollisionCondition.startOnOpenGravityCollisionCondition(i),
+            OnOpenGravityCollisionCondition.addType(i, t), OnOpenGravityCollisionCondition.addBulletId(i, n),
+            OnOpenGravityCollisionCondition.endOnOpenGravityCollisionCondition(i)
     }
 }
 exports.OnOpenGravityCollisionCondition = OnOpenGravityCollisionCondition;

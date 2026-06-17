@@ -14,7 +14,8 @@ class TowerStarsSimpleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, r, t) {
-        this.GetItem(0).SetUIActive(e)
+        this.GetItem(0)
+            .SetUIActive(e)
     }
 }
 exports.TowerStarsSimpleItem = TowerStarsSimpleItem;

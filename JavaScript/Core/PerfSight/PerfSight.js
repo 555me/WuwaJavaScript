@@ -12,7 +12,15 @@ const cpp_1 = require("cpp"),
 class PerfSight {
     static Initialize() {
         var e;
-        return this.IsEnable && (DEBUG_LOG && UE.PerfSightHelper.EnableDebugMode(), e = "CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea"), Info_1.Info.IsPcOrGamepadPlatform() && (e ? UE.PerfSightHelper.SetPCServerURL("pc.perfsight.wetest.net") : UE.PerfSightHelper.SetPCServerURL("pc.perfsight.qq.com")), e ? UE.PerfSightHelper.InitContext(APP_ID_GLOBAL) : UE.PerfSightHelper.InitContext(APP_ID_LOCAL), cpp_1.FKuroPerfSightHelper.SetFlameGraphQueueSize(20480), cpp_1.FKuroPerfSightHelper.SetFlameGraphDropThresholds(Info_1.Info.IsPlayInEditor ? 1e5 : 5e4), Info_1.Info.IsPlayInEditor || Info_1.Info.IsPs5Platform() || (cpp_1.FKuroPerfSightHelper.RegisterOnFrameBegin("FrameTime"), cpp_1.FKuroPerfSightHelper.RegisterTickGroupEvent())), !0
+        return this.IsEnable && (DEBUG_LOG && UE.PerfSightHelper.EnableDebugMode(), e = "CN" !==
+            BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea"), Info_1.Info
+            .IsPcOrGamepadPlatform() && (e ? UE.PerfSightHelper.SetPCServerURL("pc.perfsight.wetest.net") : UE
+                .PerfSightHelper.SetPCServerURL("pc.perfsight.qq.com")), e ? UE.PerfSightHelper.InitContext(
+                APP_ID_GLOBAL) : UE.PerfSightHelper.InitContext(APP_ID_LOCAL), cpp_1.FKuroPerfSightHelper
+            .SetFlameGraphQueueSize(20480), cpp_1.FKuroPerfSightHelper.SetFlameGraphDropThresholds(Info_1.Info
+                .IsPlayInEditor ? 1e5 : 5e4), Info_1.Info.IsPlayInEditor || Info_1.Info.IsPs5Platform() || (
+                cpp_1.FKuroPerfSightHelper.RegisterOnFrameBegin("FrameTime"), cpp_1.FKuroPerfSightHelper
+                .RegisterTickGroupEvent())), !0
     }
     static SetPcAppVersion(e) {
         UE.PerfSightHelper.SetPCAppVersion(e)
@@ -38,5 +46,6 @@ class PerfSight {
     static PostNetworkLatency(e, t, r) {
         UE.PerfSightHelper.PostNetworkLatency(e, t, r)
     }
-}(exports.PerfSight = PerfSight).IsEnable = !0;
+}(exports.PerfSight = PerfSight)
+.IsEnable = !0;
 //# sourceMappingURL=PerfSight.js.map

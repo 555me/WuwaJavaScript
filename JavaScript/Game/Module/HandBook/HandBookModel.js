@@ -14,7 +14,9 @@ const Log_1 = require("../../../Core/Common/Log"),
     HandBookDefine_1 = require("./HandBookDefine");
 class HandBookModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.kei = new Map, this.Fei = [], this.Hei = new Map, this.CurrentSelectMonsterHandBookId = 0, this.CurrentSelectWeaponHandBookId = 0, this.RoleOpenTimeLockMap = new Map, this.WeaponOpenTimeLockMap = new Map
+        super(...arguments), this.kei = new Map, this.Fei = [], this.Hei = new Map, this
+            .CurrentSelectMonsterHandBookId = 0, this.CurrentSelectWeaponHandBookId = 0, this
+            .RoleOpenTimeLockMap = new Map, this.WeaponOpenTimeLockMap = new Map
     }
     UpdateHandBookActiveStateMap(e, t) {
         var e = this.GetClientHandBookType(e, t.hws),
@@ -60,7 +62,8 @@ class HandBookModel extends ModelBase_1.ModelBase {
             for (let e = 0; e < n; e++) {
                 var s = r[e],
                     l = this.GetClientHandBookType(o, t[e].hws);
-                this.kei.get(l).push(s)
+                this.kei.get(l)
+                    .push(s)
             }
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHandBookDataInit)
@@ -92,7 +95,11 @@ class HandBookModel extends ModelBase_1.ModelBase {
             for (let e = 0; e < a; e++) {
                 var n = r[e];
                 if (n.Id === t) {
-                    n.IsRead = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHandBookRead, o, n.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomReadRedDotUpdate), 5 === o && (n = ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookConfigById(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnItemReadRedDotUpdate, n.Type));
+                    n.IsRead = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHandBookRead, o, n
+                        .Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                        .OnPhantomReadRedDotUpdate), 5 === o && (n = ConfigManager_1.ConfigManager
+                        .HandBookConfig.GetItemHandBookConfigById(t), EventSystem_1.EventSystem.Emit(
+                            EventDefine_1.EEventName.OnItemReadRedDotUpdate, n.Type));
                     break
                 }
             }
@@ -179,7 +186,9 @@ class HandBookModel extends ModelBase_1.ModelBase {
                 t = 11;
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "GetClientHandBookType 错误，不在目标类型内", ["type", e]), t = 0
+                Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "GetClientHandBookType 错误，不在目标类型内", [
+                    "type", e
+                ]), t = 0
         }
         return t
     }
@@ -242,7 +251,9 @@ class HandBookModel extends ModelBase_1.ModelBase {
     }
     GetRoleHandBookCount() {
         let e = 0;
-        var o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleList().filter(e => 1 === e.RoleType && !ModelManager_1.ModelManager.RoleModel.IsMainRole(e.Id) && this.GetRoleCanShowInHandBook(e.Id));
+        var o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleList()
+            .filter(e => 1 === e.RoleType && !ModelManager_1.ModelManager.RoleModel.IsMainRole(e.Id) && this
+                .GetRoleCanShowInHandBook(e.Id));
         for (const t of o) ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t.Id) && e++;
         return [e + 1, o.length + 1]
     }
@@ -250,7 +261,8 @@ class HandBookModel extends ModelBase_1.ModelBase {
         let e = 0;
         var o = ConfigManager_1.ConfigManager.HandBookConfig.GetAllPlotHandBookConfig();
         for (const r of o) {
-            var t = ConfigManager_1.ConfigManager.HandBookConfig.GetPlotTypeConfig(r.Type).Type;
+            var t = ConfigManager_1.ConfigManager.HandBookConfig.GetPlotTypeConfig(r.Type)
+                .Type;
             ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(t, r.Id) && e++
         }
         return [e, o.length]
@@ -258,32 +270,39 @@ class HandBookModel extends ModelBase_1.ModelBase {
     GetMonsterCount() {
         let e = 0,
             o = 0;
-        for (const t of ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigList()) t.IsSkin || 0 < t.OriginalFormInfoId || ((t.DefaultUnlock || ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(0, t.Id)) && e++, o++);
+        for (const t of ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigList()) t.IsSkin ||
+            0 < t.OriginalFormInfoId || ((t.DefaultUnlock || ModelManager_1.ModelManager.HandBookModel
+                .GetHandBookInfo(0, t.Id)) && e++, o++);
         return [e, o]
     }
     GetAllHandBookMonsterIdList() {
         var e = [];
-        for (const o of ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigList() ?? []) o.IsSkin || e.push(o.Id);
+        for (const o of ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigList() ?? []) o
+            .IsSkin || e.push(o.Id);
         return e
     }
     GetAllHandBookWeaponIdList() {
         var e = [];
-        for (const o of ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponForHandBook() ?? []) this.WeaponOpenTimeLockMap.get(o.ItemId) || e.push(o.ItemId);
+        for (const o of ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponForHandBook() ?? []) this
+            .WeaponOpenTimeLockMap.get(o.ItemId) || e.push(o.ItemId);
         return e
     }
     GetAllHandBookWeaponSkinIdList() {
         var e = [];
-        for (const o of ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponSkinForHandBook() ?? []) this.WeaponOpenTimeLockMap.get(o.Id) || e.push(o.Id);
+        for (const o of ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponSkinForHandBook() ?? []) this
+            .WeaponOpenTimeLockMap.get(o.Id) || e.push(o.Id);
         return e
     }
     RefreshRoleHandBookOpenTime(e) {
-        for (const o of e) this.RoleOpenTimeLockMap.set(o.Q6n, MathUtils_1.MathUtils.LongToNumber(o.yzs) > TimeUtil_1.TimeUtil.GetServerTime())
+        for (const o of e) this.RoleOpenTimeLockMap.set(o.Q6n, MathUtils_1.MathUtils.LongToNumber(o.yzs) >
+            TimeUtil_1.TimeUtil.GetServerTime())
     }
     GetRoleCanShowInHandBook(e) {
         return !this.RoleOpenTimeLockMap.get(e)
     }
     RefreshWeaponHandBookOpenTime(e) {
-        for (const o of e) this.WeaponOpenTimeLockMap.set(o.zys, MathUtils_1.MathUtils.LongToNumber(o.yzs) > TimeUtil_1.TimeUtil.GetServerTime())
+        for (const o of e) this.WeaponOpenTimeLockMap.set(o.zys, MathUtils_1.MathUtils.LongToNumber(o.yzs) >
+            TimeUtil_1.TimeUtil.GetServerTime())
     }
 }
 exports.HandBookModel = HandBookModel;

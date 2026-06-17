@@ -9,13 +9,15 @@ const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     RoleBreakPreviewView_1 = require("./RoleBreakPreviewView");
 class RoleBreakPreviewViewModel {
     constructor() {
-        this.OLn = void 0, this.kLn = void 0, this.FLn = void 0, this.VLn = -1, this.CreateLevelLayoutGrid = () => new RoleBreakPreviewView_1.LevelLayoutGrid(this), this.aPn = t => {
-            var e = t.Data;
-            ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemId), t.MediumItemGrid.SetSelected(!0, !0)
-        }, this.CreateItemLayoutGrid = () => {
-            var t = new CostMediumItemGrid_1.CostMediumItemGrid;
-            return t.BindOnExtendToggleClicked(this.aPn), t
-        }
+        this.OLn = void 0, this.kLn = void 0, this.FLn = void 0, this.VLn = -1, this.CreateLevelLayoutGrid = () =>
+            new RoleBreakPreviewView_1.LevelLayoutGrid(this), this.aPn = t => {
+                var e = t.Data;
+                ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemId), t.MediumItemGrid
+                    .SetSelected(!0, !0)
+            }, this.CreateItemLayoutGrid = () => {
+                var t = new CostMediumItemGrid_1.CostMediumItemGrid;
+                return t.BindOnExtendToggleClicked(this.aPn), t
+            }
     }
     Dispose() {
         this.VLn = -1, this.UnbindView(), this.UnbindCostContentItem()
@@ -30,7 +32,8 @@ class RoleBreakPreviewViewModel {
         return this.VLn
     }
     set ChosenLevel(t) {
-        var e = this.CachedRoleInstance.GetLevelData().GetMaxBreachLevel();
+        var e = this.CachedRoleInstance.GetLevelData()
+            .GetMaxBreachLevel();
         let s = t;
         s < 1 ? s = 1 : s > e && (s = e), this.VLn = s, this.OLn.ChosenLevel = s, this.kLn.ChosenLevel = s
     }
@@ -47,7 +50,8 @@ class RoleBreakPreviewViewModel {
         this.kLn?.Dispose(), this.kLn = void 0
     }
     HandleViewOnStart() {
-        var t = this.CachedRoleInstance.GetLevelData().GetBreachLevel();
+        var t = this.CachedRoleInstance.GetLevelData()
+            .GetBreachLevel();
         this.ChosenLevel = t + 1
     }
     HandleCostContentItemOnStart() {
@@ -56,8 +60,9 @@ class RoleBreakPreviewViewModel {
     }
     HandleViewClosePromise(t) {
         t.then(() => {
-            this.CachedRoleInstance = void 0
-        }).catch(() => {})
+                this.CachedRoleInstance = void 0
+            })
+            .catch(() => {})
     }
     HandleItemOnClickToggle(t) {
         this.ChosenLevel = t + 1
@@ -86,7 +91,8 @@ class RoleBreakPreviewViewModel {
         var e, s, i = this.CachedRoleInstance.GetLevelData(),
             o = i.GetBreachLevel() >= t,
             h = [];
-        for ([e, s] of i.GetBreachConfig(t).BreachConsume) e !== ItemDefines_1.EItemId.Gold && h.push({
+        for ([e, s] of i.GetBreachConfig(t)
+            .BreachConsume) e !== ItemDefines_1.EItemId.Gold && h.push({
             ItemId: e,
             Count: s,
             IncId: 0,
@@ -98,7 +104,9 @@ class RoleBreakPreviewViewModel {
     BuildCostContentItemData(t) {
         var e, s;
         let i = 0;
-        for ([e, s] of this.CachedRoleInstance.GetLevelData().GetBreachConfig(t).BreachConsume)
+        for ([e, s] of this.CachedRoleInstance.GetLevelData()
+            .GetBreachConfig(t)
+            .BreachConsume)
             if (e === ItemDefines_1.EItemId.Gold) {
                 i = s;
                 break
@@ -111,7 +119,8 @@ class RoleBreakPreviewViewModel {
 exports.RoleBreakPreviewViewModel = RoleBreakPreviewViewModel;
 class RoleBreakPreviewContext {
     constructor(t, e) {
-        this.HLn = void 0, this.jLn = void 0, this.WLn = -1, this.KLn = [], this.QLn = void 0, this.VLn = -1, this.HLn = t, this.jLn = e
+        this.HLn = void 0, this.jLn = void 0, this.WLn = -1, this.KLn = [], this.QLn = void 0, this.VLn = -1, this
+            .HLn = t, this.jLn = e
     }
     Dispose() {}
     get LevelContent() {
@@ -140,14 +149,19 @@ class RoleBreakPreviewContext {
         var e = this.HLn.CachedRoleInstance.GetLevelData(),
             s = e.GetBreachLevel(),
             i = e.GetMaxBreachLevel(),
-            e = e.GetBreachConfig(t).MaxLevel;
-        t <= s ? (this.jLn.RefreshLevelContentItem(!1), this.jLn.RefreshHasBrokenTip(!0)) : (this.jLn.RefreshLevelContentItem(!0), this.jLn.RefreshHasBrokenTip(!1), this.LevelContent = e), this.jLn.RefreshLeftButton(1 !== t), this.jLn.RefreshRightButton(t !== i), this.LevelLayout = this.HLn.BuildLevelLayoutData(t), this.ItemLayout = this.HLn.BuildItemLayoutData(t)
+            e = e.GetBreachConfig(t)
+            .MaxLevel;
+        t <= s ? (this.jLn.RefreshLevelContentItem(!1), this.jLn.RefreshHasBrokenTip(!0)) : (this.jLn
+                .RefreshLevelContentItem(!0), this.jLn.RefreshHasBrokenTip(!1), this.LevelContent = e), this.jLn
+            .RefreshLeftButton(1 !== t), this.jLn.RefreshRightButton(t !== i), this.LevelLayout = this.HLn
+            .BuildLevelLayoutData(t), this.ItemLayout = this.HLn.BuildItemLayoutData(t)
     }
 }
 exports.RoleBreakPreviewContext = RoleBreakPreviewContext;
 class CostContentItemContext {
     constructor(t, e) {
-        this.HLn = void 0, this.XLn = void 0, this.$Ln = 0, this.YLn = ItemDefines_1.EItemId.Gold, this.VLn = -1, this.HLn = t, this.XLn = e
+        this.HLn = void 0, this.XLn = void 0, this.$Ln = 0, this.YLn = ItemDefines_1.EItemId.Gold, this.VLn = -1,
+            this.HLn = t, this.XLn = e
     }
     Dispose() {}
     get CostNumber() {

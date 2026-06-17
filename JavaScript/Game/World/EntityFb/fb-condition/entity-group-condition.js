@@ -12,10 +12,12 @@ class EntityGroupCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityGroupCondition(t, i) {
-        return (i || new EntityGroupCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityGroupCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityGroupCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityGroupCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityGroupCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     count() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class EntityGroupCondition {
     }
     conditions(t, i) {
         var n = this.bb.__offset(this.bb_pos, 8);
-        return n ? (i || new entity_event_condition_js_1.EntityEventCondition).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
+        return n ? (i || new entity_event_condition_js_1.EntityEventCondition)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
     }
     conditionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class EntityGroupCondition {
         return t.endObject()
     }
     static createEntityGroupCondition(t, i, n, o) {
-        return EntityGroupCondition.startEntityGroupCondition(t), EntityGroupCondition.addCount(t, i), EntityGroupCondition.addCompare(t, n), EntityGroupCondition.addConditions(t, o), EntityGroupCondition.endEntityGroupCondition(t)
+        return EntityGroupCondition.startEntityGroupCondition(t), EntityGroupCondition.addCount(t, i),
+            EntityGroupCondition.addCompare(t, n), EntityGroupCondition.addConditions(t, o), EntityGroupCondition
+            .endEntityGroupCondition(t)
     }
 }
 exports.EntityGroupCondition = EntityGroupCondition;

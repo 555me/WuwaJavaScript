@@ -27,30 +27,42 @@ class GuessJokerSelectRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     get Level() {
-        return 0 === this.yq && Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerSelectRoleItem获取LevelId为0"), this.yq
+        return 0 === this.yq && Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78,
+            "GuessJokerSelectRoleItem获取LevelId为0"), this.yq
     }
     Refresh(e, t, r) {
         this.yq = e;
-        var o = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(e).AiRole,
+        var o = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(e)
+            .AiRole,
             s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o),
-            s = (this.SetRoleIcon(s.RoleHeadIconCircle, this.GetTexture(1), o), ModelManager_1.ModelManager.SpringManorModel.ActivityData);
+            s = (this.SetRoleIcon(s.RoleHeadIconCircle, this.GetTexture(1), o), ModelManager_1.ModelManager
+                .SpringManorModel.ActivityData);
         s && s.GetGuessJokerGameData(e) && this.RefreshRedDot()
     }
     RefreshRedDot() {
         var e, t, r, o = ModelManager_1.ModelManager.SpringManorModel.ActivityData;
-        o && (o = o.GetGuessJokerGameData(this.yq)) && (e = o.Unlock, t = o.FirstPass, o = o.RewardGet, r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerUnlockLevelClicked) ?? new Set, r = e && !t && !r.has(this.yq) || t && !o, this.GetItem(2).SetUIActive(r), this.GetSprite(4).SetUIActive(t && o), this.GetSprite(3).SetUIActive(!e))
+        o && (o = o.GetGuessJokerGameData(this.yq)) && (e = o.Unlock, t = o.FirstPass, o = o.RewardGet, r =
+            LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .GuessJokerUnlockLevelClicked) ?? new Set, r = e && !t && !r.has(this.yq) || t && !o, this
+            .GetItem(2)
+            .SetUIActive(r), this.GetSprite(4)
+            .SetUIActive(t && o), this.GetSprite(3)
+            .SetUIActive(!e))
     }
     BindClickCallBack(e) {
         this.rMt = e
     }
     OnSelected() {
-        this.GetExtendToggle(0).SetToggleStateForce(1)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(1)
     }
     OnDeselected() {
-        this.GetExtendToggle(0).SetToggleStateForce(0)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(0)
     }
     GuideGetToggleItem() {
-        return this.GetExtendToggle(0)?.RootUIComp
+        return this.GetExtendToggle(0)
+            ?.RootUIComp
     }
 }
 exports.GuessJokerSelectRoleItem = GuessJokerSelectRoleItem;

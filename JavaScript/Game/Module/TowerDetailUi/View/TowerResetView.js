@@ -46,8 +46,12 @@ class TowerResetView extends UiViewBase_1.UiViewBase {
             for (const i of e.Formation) t.push(i.Q6n);
             this.tFe.RefreshByData(t);
             var r = ModelManager_1.ModelManager.TowerModel.GetDifficultyStars(e.Difficulties);
-            this.GetText(1).SetText("" + r), this.GetText(2).SetText("" + (r - e.Star))
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("CycleTower", 5, "重置爬塔成绩时，无法获取到爬塔数据", ["TowerId: ", this.TDo])
+            this.GetText(1)
+                .SetText("" + r), this.GetText(2)
+                .SetText("" + (r - e.Star))
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("CycleTower", 5, "重置爬塔成绩时，无法获取到爬塔数据", ["TowerId: ",
+            this.TDo
+        ])
     }
 }
 exports.TowerResetView = TowerResetView;

@@ -10,18 +10,25 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     ExtraEffectBase_1 = require("./ExtraEffectBase");
 class ExtraEffectBuffCopy extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.BuffIds = [], this.BulletId = 0, this.EntityIds = new Set, this.OnHitLocal = (e, t) => {
+        super(...arguments), this.BuffIds = [], this.BulletId = 0, this.EntityIds = new Set, this.OnHitLocal = (
+            e, t) => {
             this.RecordHit(t)
         }, this.OnHitRemote = e => {
             this.RecordHit(e)
         }
     }
     InitParameters(e) {
-        this.BuffIds = e.ExtraEffectParameters[0].split("#").map(e => Number(e)), this.BulletId = Number(e.ExtraEffectParameters[1])
+        this.BuffIds = e.ExtraEffectParameters[0].split("#")
+            .map(e => Number(e)), this.BulletId = Number(e.ExtraEffectParameters[1])
     }
     AddEvent() {
         var e = this.OwnerEntity;
-        e || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 85, "buff监听实体不存在", ["BuffId", this.BuffId]), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharHitLocal, this.OnHitLocal) || EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharHitLocal, this.OnHitLocal), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharHitRemote, this.OnHitRemote) || EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharHitRemote, this.OnHitRemote)
+        e || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 85, "buff监听实体不存在", ["BuffId", this.BuffId]),
+            EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharHitLocal, this
+            .OnHitLocal) || EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharHitLocal,
+                this.OnHitLocal), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName
+                .CharHitRemote, this.OnHitRemote) || EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1
+                .EEventName.CharHitRemote, this.OnHitRemote)
     }
     OnCreated() {
         this.EntityIds.clear(), this.AddEvent()
@@ -43,13 +50,18 @@ class ExtraEffectBuffCopy extends ExtraEffectBase_1.BuffEffect {
     }
     RemoveEvent() {
         var e = this.OwnerEntity;
-        e && (EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharHitLocal, this.OnHitLocal) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharHitLocal, this.OnHitLocal), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharHitRemote, this.OnHitRemote)) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharHitRemote, this.OnHitRemote)
+        e && (EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharHitLocal, this
+            .OnHitLocal) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName
+                .CharHitLocal, this.OnHitLocal), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1
+                .EEventName.CharHitRemote, this.OnHitRemote)) && EventSystem_1.EventSystem.RemoveWithTarget(
+            e, EventDefine_1.EEventName.CharHitRemote, this.OnHitRemote)
     }
     OnRemoved(e) {
         this.RemoveEvent();
         const t = [],
             s = (this.EntityIds.forEach(e => {
-                e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(226);
+                e = EntitySystem_1.EntitySystem.Get(e)
+                    ?.GetComponent(226);
                 e && t.push(e)
             }), []);
         this.BuffIds.forEach(e => {

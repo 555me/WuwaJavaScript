@@ -17,9 +17,12 @@ class PhantomArenaGuideSubView extends ActivitySubViewBase_1.ActivitySubViewBase
             this.ActivityBaseData.Id === e && this.A3d()
         }, this.p5t = e => {
             var i = this.ActivityBaseData.GetQuestId();
-            ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(i) ? ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.OpenPhantomArenaMapEntrance() : UiManager_1.UiManager.OpenView("QuestView", i)
+            ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(i) ? ControllerHolder_1
+                .ControllerHolder.PhantomArenaBattleController.OpenPhantomArenaMapEntrance() : UiManager_1
+                .UiManager.OpenView("QuestView", i)
         }, this.YDo = () => {
-            PhantomArenaGuideController_1.PhantomArenaGuideController.RequestReward(this.ActivityBaseData.Id)
+            PhantomArenaGuideController_1.PhantomArenaGuideController.RequestReward(this.ActivityBaseData
+                .Id)
         }
     }
     OnRegisterComponent() {
@@ -41,24 +44,35 @@ class PhantomArenaGuideSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wYm)
     }
     async OnBeforeStartAsync() {
-        this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.Q6a.SetData(this.ActivityBaseData), this.Q6a.SetClickFunc(this.p5t), await Promise.all([this.Q6a.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())])
+        this.Q6a = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.Q6a.SetData(this
+            .ActivityBaseData), this.Q6a.SetClickFunc(this.p5t), await Promise.all([this.Q6a
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
+        ])
     }
     OnBeforeShow() {
         var e = 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? "IdleF" : "IdleM",
-            e = (this.GetSpine(1).SetAnimation(0, e, !0), this.ActivityBaseData.GetExDataRedPointShowState());
+            e = (this.GetSpine(1)
+                .SetAnimation(0, e, !0), this.ActivityBaseData.GetExDataRedPointShowState());
         this.Q6a?.SetFunctionRedDotVisible(e)
     }
     OnRefreshView() {
         var e = this.ActivityBaseData.GetQuestId(),
             e = ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e);
-        this.Q6a.SetBtnText(e ? "Activity_107200001_Challenge" : "Activity_107200001_Mission"), this.Q6a.RefreshFunction(), this.A3d()
+        this.Q6a.SetBtnText(e ? "Activity_107200001_Challenge" : "Activity_107200001_Mission"), this.Q6a
+            .RefreshFunction(), this.A3d()
     }
     A3d() {
         var e = this.ActivityBaseData.IsUnLock(),
             i = this.ActivityBaseData.GetTargetNum(),
-            t = ModelManager_1.ModelManager.PhantomArenaModel.GetFinishedChallengeCount(this.ActivityBaseData.GetPhantomArenaActivityId()),
+            t = ModelManager_1.ModelManager.PhantomArenaModel.GetFinishedChallengeCount(this.ActivityBaseData
+                .GetPhantomArenaActivityId()),
             r = i <= t && !this.ActivityBaseData.GetIsReceiveReward();
-        this.GetSprite(3)?.SetUIActive(!e), this.GetText(4)?.SetUIActive(e && !r), this.GetButton(5)?.RootUIComp?.SetUIActive(e && r), this.GetText(4).SetText(t + "/" + i)
+        this.GetSprite(3)
+            ?.SetUIActive(!e), this.GetText(4)
+            ?.SetUIActive(e && !r), this.GetButton(5)
+            ?.RootUIComp?.SetUIActive(e && r), this.GetText(4)
+            .SetText(t + "/" + i)
     }
 }
 exports.PhantomArenaGuideSubView = PhantomArenaGuideSubView;

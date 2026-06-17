@@ -22,7 +22,12 @@ class MediumItemGridSkinComponent extends MediumItemGridComponent_1.MediumItemGr
     }
     QSl(e) {
         var n = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e);
-        return 10 === n ? "T_IconFilterSkin3" : 11 === n ? 0 < ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(e).GetSuitWeaponSkinId() ? "T_IconFilterSkin1" : "T_IconFilterSkin2" : 14 === n ? (e = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(e), ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinBottomIconResourceId(e.SkinType)) : 18 === n ? "T_IconFilterSkin6" : 28 === n ? "T_IconFilterSkin7" : ""
+        return 10 === n ? "T_IconFilterSkin3" : 11 === n ? 0 < ModelManager_1.ModelManager.RoleSkinModel
+            .GetRoleSkinData(e)
+            .GetSuitWeaponSkinId() ? "T_IconFilterSkin1" : "T_IconFilterSkin2" : 14 === n ? (e = ConfigManager_1
+                .ConfigManager.SkinConfig.GetFlySkinConfig(e), ConfigManager_1.ConfigManager.SkinConfig
+                .GetFlySkinBottomIconResourceId(e.SkinType)) : 18 === n ? "T_IconFilterSkin6" : 28 === n ?
+            "T_IconFilterSkin7" : ""
     }
     GetLayoutLevel() {
         return 1

@@ -17,7 +17,8 @@ const UE = require("ue"),
 class RogueBattleRoleStarUpView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.m01 = void 0, this.$be = void 0, this.DT1 = () => {
-            var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam).Data.LE1.Al1.zm1,
+            var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam)
+                .Data.LE1.Al1.zm1,
                 e = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(e);
             e && RoleController_1.RoleController.OpenRoleMainView(1, 0, [e.TrialRoleId], "RoleSkillTabView")
         }, this.$An = e => {
@@ -42,18 +43,25 @@ class RogueBattleRoleStarUpView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.m01 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), () => new RogueBattleFetterUpItem_1.RogueBattleFetterUpItem, this.GetItem(3).GetOwner()), this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), () => new RogueBattleRoleStarItem_1.RogueBattleRoleStarItem);
-        var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam).Data.LE1.Al1,
+        this.m01 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), () =>
+            new RogueBattleFetterUpItem_1.RogueBattleFetterUpItem, this.GetItem(3)
+            .GetOwner()), this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), () =>
+            new RogueBattleRoleStarItem_1.RogueBattleRoleStarItem);
+        var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam)
+            .Data.LE1.Al1,
             t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.if1);
-        let r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.zm1).FormationRoleCard;
-        t && -1 !== (e = t.GetRoleSkinId()) && (t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e), r = t.FormationRoleCard), this.SetTextureShowUntilLoaded(r, this.GetTexture(1));
+        let r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.zm1)
+            .FormationRoleCard;
+        t && -1 !== (e = t.GetRoleSkinId()) && (t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(
+            e), r = t.FormationRoleCard), this.SetTextureShowUntilLoaded(r, this.GetTexture(1));
         e = this.BuildFetterData();
         await this.m01.RefreshByDataAsync(e)
     }
     OnAfterShow() {
-        this.m01?.GetScrollItemMap().forEach(e => {
-            e.PlayExpAnimation()
-        })
+        this.m01?.GetScrollItemMap()
+            .forEach(e => {
+                e.PlayExpAnimation()
+            })
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
@@ -63,13 +71,15 @@ class RogueBattleRoleStarUpView extends UiViewBase_1.UiViewBase {
     }
     BuildFetterData() {
         const i = [];
-        const n = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam).Data.LE1.Al1;
+        const n = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam)
+            .Data.LE1.Al1;
         var e = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBondRole(n.zm1);
         const o = n.Zm1 - n.Jm1;
         return e.BondIds.forEach(t => {
             let e = n.Pl1.find(e => e.v9n === t);
             e = e || ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(t);
-            var r = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondPreviewDataById(e.v9n, o, e.F6n, e.Whc),
+            var r = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondPreviewDataById(e.v9n, o, e
+                    .F6n, e.Whc),
                 r = {
                     OldRoleBondInfo: e,
                     NewRoleBondInfo: r,
@@ -79,7 +89,8 @@ class RogueBattleRoleStarUpView extends UiViewBase_1.UiViewBase {
         }), i.sort(RogueBattleDefine_1.sortRogueBattleRoleBondUpdateInfo), i
     }
     RefreshStar() {
-        var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam).Data.LE1.Al1,
+        var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam)
+            .Data.LE1.Al1,
             t = ModelManager_1.ModelManager.RogueBattleModel.MaxRoleStar,
             r = e.Jm1,
             i = e.Zm1,

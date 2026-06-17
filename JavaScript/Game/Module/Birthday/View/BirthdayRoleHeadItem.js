@@ -22,18 +22,22 @@ class BirthdayRoleHeadItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(() => !0)
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(() => !0)
     }
     Refresh(e, t, i) {
         this.dFe = e;
-        let r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe)?.GetRoleSkinId();
-        r = r || RoleInfoById_1.configRoleInfoById.GetConfig(this.dFe).SkinId;
+        let r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe)
+            ?.GetRoleSkinId();
+        r = r || RoleInfoById_1.configRoleInfoById.GetConfig(this.dFe)
+            .SkinId;
         var e = RoleSkinById_1.configRoleSkinById.GetConfig(r);
         e && (e = e.RoleHeadIconCircle, this.SetTextureByPath(e, this.GetTexture(1))), this.SetToggleState(t)
     }
     SetToggleState(e) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(e)
+        this.GetExtendToggle(0)
+            .SetToggleState(e)
     }
     OnSelected(e) {
         this.SetToggleState(!0)

@@ -24,9 +24,14 @@ class FormationSkillBranchItem extends CommonRoleSkillBranchSwitchItem_1.CommonR
     CollectBranchItems() {
         var e = [];
         return e.push(new CommonRoleSkillBranchSwitchItem_1.SkillBranchSwitchItemGroup(this.GetSprite(3), e => {
-            this.GetItem(4).SetUIActive(e), this.GetSprite(1).SetUIActive(e)
-        })), e.push(new CommonRoleSkillBranchSwitchItem_1.SkillBranchSwitchItemGroup(this.GetSprite(5), e => {
-            this.GetItem(6).SetUIActive(e), this.GetSprite(2).SetUIActive(e)
+            this.GetItem(4)
+                .SetUIActive(e), this.GetSprite(1)
+                .SetUIActive(e)
+        })), e.push(new CommonRoleSkillBranchSwitchItem_1.SkillBranchSwitchItemGroup(this.GetSprite(5),
+        e => {
+            this.GetItem(6)
+                .SetUIActive(e), this.GetSprite(2)
+                .SetUIActive(e)
         })), e
     }
 }

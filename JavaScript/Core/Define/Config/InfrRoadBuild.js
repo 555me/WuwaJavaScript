@@ -33,13 +33,16 @@ class InfrRoadBuild {
         return this.difficulty()
     }
     get Requirement() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.requirementLength(), this.requirementKey, this.requirementValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.requirementLength(), this.requirementKey, this
+            .requirementValue, this)
     }
     requirementKey(t) {
-        return this.requirement(t)?.key()
+        return this.requirement(t)
+            ?.key()
     }
     requirementValue(t) {
-        return this.requirement(t)?.value()
+        return this.requirement(t)
+            ?.value()
     }
     get FireExpReward() {
         return this.fireexpreward()
@@ -51,13 +54,16 @@ class InfrRoadBuild {
         return this.giftcd()
     }
     get WeightPasser() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.weightpasserLength(), this.weightpasserKey, this.weightpasserValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.weightpasserLength(), this.weightpasserKey, this
+            .weightpasserValue, this)
     }
     weightpasserKey(t) {
-        return this.weightpasser(t)?.key()
+        return this.weightpasser(t)
+            ?.key()
     }
     weightpasserValue(t) {
-        return this.weightpasser(t)?.value()
+        return this.weightpasser(t)
+            ?.value()
     }
     get LoadDataLayers() {
         return GameUtils_1.GameUtils.ConvertToArray(this.loaddatalayersLength(), this.loaddatalayers, this)
@@ -99,7 +105,8 @@ class InfrRoadBuild {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsInfrRoadBuild(t, i) {
-        return (i || new InfrRoadBuild).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InfrRoadBuild)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -138,7 +145,8 @@ class InfrRoadBuild {
     }
     requirement(t, i) {
         var s = this.J7.__offset(this.z7, 20);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     requirementLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -161,7 +169,8 @@ class InfrRoadBuild {
     }
     weightpasser(t, i) {
         var s = this.J7.__offset(this.z7, 28);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     weightpasserLength() {
         var t = this.J7.__offset(this.z7, 28);
@@ -180,7 +189,9 @@ class InfrRoadBuild {
     }
     loaddatalayersArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUnloaddatalayersAt(t) {
         return this.unloaddatalayers(t)
@@ -195,22 +206,27 @@ class InfrRoadBuild {
     }
     unloaddatalayersArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     name(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     description(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     builddonedes(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetEffectdesAt(t) {
         return this.effectdes(t)
@@ -218,7 +234,8 @@ class InfrRoadBuild {
     effectdes(t, i) {
         var s = this.J7.__offset(this.z7, 40),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     effectdesLength() {
         var t = this.J7.__offset(this.z7, 40);
@@ -227,12 +244,14 @@ class InfrRoadBuild {
     builddoneeffectdes(t) {
         var i = this.J7.__offset(this.z7, 42),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     questdescription(t) {
         var i = this.J7.__offset(this.z7, 44),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     length() {
         var t = this.J7.__offset(this.z7, 46);
@@ -241,12 +260,14 @@ class InfrRoadBuild {
     infopicturepath(t) {
         var i = this.J7.__offset(this.z7, 48),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     bodycamerasettingsname(t) {
         var i = this.J7.__offset(this.z7, 50),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     disablemark() {
         var t = this.J7.__offset(this.z7, 52);

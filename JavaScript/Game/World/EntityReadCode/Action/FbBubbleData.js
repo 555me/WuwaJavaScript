@@ -11,7 +11,8 @@ class FbBubbleData {
         if (t) return new FbBubbleData(t)
     }
     get FlowIndex() {
-        return this._Rh || (this._Rh = !0, this.cRh = FbBubbleIndex_1.FbBubbleIndex.Create(this.FbDataInternal.flowIndex())), this.cRh
+        return this._Rh || (this._Rh = !0, this.cRh = FbBubbleIndex_1.FbBubbleIndex.Create(this.FbDataInternal
+            .flowIndex())), this.cRh
     }
     get WaitTime() {
         return this.vmh || (this.vmh = !0, this.ymh = this.FbDataInternal.waitTime()), this.ymh

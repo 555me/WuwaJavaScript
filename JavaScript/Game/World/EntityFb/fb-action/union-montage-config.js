@@ -30,7 +30,9 @@ function unionListToUnionMontageConfig(e, n, t) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.MontageAsset = 1] = "MontageAsset", e[e.MontageRegistered = 2] = "MontageRegistered"
-}(UnionMontageConfig = exports.UnionMontageConfig || (exports.UnionMontageConfig = {})), exports.unionToUnionMontageConfig = unionToUnionMontageConfig, exports.unionListToUnionMontageConfig = unionListToUnionMontageConfig;
+}(UnionMontageConfig = exports.UnionMontageConfig || (exports.UnionMontageConfig = {})), exports
+    .unionToUnionMontageConfig = unionToUnionMontageConfig, exports.unionListToUnionMontageConfig =
+    unionListToUnionMontageConfig;
 //# sourceMappingURL=union-montage-config.js.map

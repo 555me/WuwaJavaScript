@@ -16,7 +16,8 @@ class FarmGoldScoreItem extends BaseScoreItem_1.BaseScoreItem {
     }
     OnStart() {
         super.OnStart(), this.IWl(this.yWl);
-        for (var [e, t] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreMap()) 0 < t && this.IsValidScore(e) && this.OnBattleScoreChanged(e, t)
+        for (var [e, t] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreMap()) 0 < t && this
+            .IsValidScore(e) && this.OnBattleScoreChanged(e, t)
     }
     IsValidScore(e) {
         e = ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(e);
@@ -26,12 +27,14 @@ class FarmGoldScoreItem extends BaseScoreItem_1.BaseScoreItem {
         super.OnBeforeDestroy()
     }
     OnTick(e) {
-        this.pWl && (this.TWl(this.vWl, this.yWl), this.bWl(this.vWl, this.yWl), this.pWl = !this.EWl(this.vWl, this.yWl, this.SWl), this.pWl || (this.yWl = this.SWl.slice()), this.IWl(this.yWl))
+        this.pWl && (this.TWl(this.vWl, this.yWl), this.bWl(this.vWl, this.yWl), this.pWl = !this.EWl(this.vWl,
+            this.yWl, this.SWl), this.pWl || (this.yWl = this.SWl.slice()), this.IWl(this.yWl))
     }
     IWl(e) {
         let t = "";
         for (const r of e) t += r.toString();
-        t = "" === t ? "0" : t, this.GetArtText(0)?.SetText(t.toString())
+        t = "" === t ? "0" : t, this.GetArtText(0)
+            ?.SetText(t.toString())
     }
     TWl(t, r) {
         var s = r.length;

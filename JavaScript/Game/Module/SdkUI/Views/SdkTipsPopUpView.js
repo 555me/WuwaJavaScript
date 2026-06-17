@@ -22,13 +22,16 @@ class SdkTipsPopUpView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        1 === (this.Pe = e).ViewType ? this.UiViewSequence.AddSequenceFinishEvent("Start", () => {
-            TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.bWe = !0
-            }, LOGINCLOSETIME)
-        }) : this.UiViewSequence.AddSequenceFinishEvent("Start", () => {
-            this.UiViewSequence.PlaySequence("Loop")
-        }), this.GetItem(2)?.SetUIActive(1 === e.ViewType), this.GetItem(0)?.SetUIActive(0 === e.ViewType), this.T2e(e)
+        1 === (this.Pe = e)
+            .ViewType ? this.UiViewSequence.AddSequenceFinishEvent("Start", () => {
+                TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                    this.bWe = !0
+                }, LOGINCLOSETIME)
+            }) : this.UiViewSequence.AddSequenceFinishEvent("Start", () => {
+                this.UiViewSequence.PlaySequence("Loop")
+            }), this.GetItem(2)
+            ?.SetUIActive(1 === e.ViewType), this.GetItem(0)
+            ?.SetUIActive(0 === e.ViewType), this.T2e(e)
     }
     OnBeforeShow() {
         this.Pe?.NeedMask && UiLayer_1.UiLayer.SetShowMaskLayer("SdkLoading", !0)
@@ -37,10 +40,12 @@ class SdkTipsPopUpView extends UiTickViewBase_1.UiTickViewBase {
         this.Pe?.NeedMask && UiLayer_1.UiLayer.SetShowMaskLayer("SdkLoading", !1)
     }
     OnTick(e) {
-        this.bWe && this.IsShow && (this.bWe = !1, this.CloseMe()), 0 === this.Pe?.ViewType && (this.Uqe += e / CommonDefine_1.MILLIONSECOND_PER_SECOND, this.Uqe >= AUTOCLOSETIME) && this.CloseMe()
+        this.bWe && this.IsShow && (this.bWe = !1, this.CloseMe()), 0 === this.Pe?.ViewType && (this.Uqe += e /
+            CommonDefine_1.MILLIONSECOND_PER_SECOND, this.Uqe >= AUTOCLOSETIME) && this.CloseMe()
     }
     T2e(e) {
-        this.GetText(1)?.SetText(e.Text)
+        this.GetText(1)
+            ?.SetText(e.Text)
     }
 }
 exports.SdkTipsPopUpView = SdkTipsPopUpView;

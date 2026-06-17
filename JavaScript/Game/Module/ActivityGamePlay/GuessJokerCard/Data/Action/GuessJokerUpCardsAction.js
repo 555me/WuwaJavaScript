@@ -18,7 +18,8 @@ class GuessJokerUpCardsAction extends GuessJokerActionBase_1.GuessJokerActionBas
             }
             if (0 === s.length) this.Done = !0;
             else {
-                const o = new Array(s.length).fill(!1);
+                const o = new Array(s.length)
+                    .fill(!1);
                 for (let e = 0; e < s.length; e++) s[e].CardUp(this.oLf, () => {
                     o[e] = !0, o.every(e => e) && (this.Done = !0)
                 })

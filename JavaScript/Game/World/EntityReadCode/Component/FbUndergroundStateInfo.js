@@ -14,7 +14,8 @@ class FbUndergroundStateInfo {
         return this.Q_h || (this.Q_h = !0, this.K_h = this.FbDataInternal.stateId()), this.K_h
     }
     get RestartPos() {
-        return this.wkh || (this.wkh = !0, this.Pkh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.restartPos())), this.Pkh
+        return this.wkh || (this.wkh = !0, this.Pkh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .restartPos())), this.Pkh
     }
 }
 exports.FbUndergroundStateInfo = FbUndergroundStateInfo;

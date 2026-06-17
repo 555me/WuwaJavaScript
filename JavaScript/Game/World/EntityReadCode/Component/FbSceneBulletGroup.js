@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbSceneBulletGroup {
     constructor(t) {
-        this.FbDataInternal = t, this._vh = !1, this.cvh = void 0, this.p0h = !1, this.nXs = 0, this.M_h = !1, this.E_h = void 0, this.Kdh = !1, this.$dh = void 0
+        this.FbDataInternal = t, this._vh = !1, this.cvh = void 0, this.p0h = !1, this.nXs = 0, this.M_h = !1, this
+            .E_h = void 0, this.Kdh = !1, this.$dh = void 0
     }
     static Create(t) {
         if (t) return new FbSceneBulletGroup(t)
@@ -17,10 +18,12 @@ class FbSceneBulletGroup {
         return this.p0h || (this.p0h = !0, this.nXs = Number(this.FbDataInternal.bulletId())), this.nXs
     }
     get Range() {
-        return this.M_h || (this.M_h = !0, this.E_h = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.range())), this.E_h
+        return this.M_h || (this.M_h = !0, this.E_h = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .range())), this.E_h
     }
     get Offset() {
-        return this.Kdh || (this.Kdh = !0, this.$dh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.offset())), this.$dh
+        return this.Kdh || (this.Kdh = !0, this.$dh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .offset())), this.$dh
     }
 }
 exports.FbSceneBulletGroup = FbSceneBulletGroup;

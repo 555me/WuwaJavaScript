@@ -12,10 +12,12 @@ class SkyboxComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSkyboxComponent(t, e) {
-        return (e || new SkyboxComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SkyboxComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSkyboxComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SkyboxComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SkyboxComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -80,7 +82,10 @@ class SkyboxComponent {
         return t.endObject()
     }
     static createSkyboxComponent(t, e, o, i, s, r, n, a, d) {
-        return SkyboxComponent.startSkyboxComponent(t), SkyboxComponent.addDisabled(t, e), SkyboxComponent.addWeatherDataAsset(t, o), SkyboxComponent.addPptodDataAsset(t, i), SkyboxComponent.addSkyboxSetting(t, s), SkyboxComponent.addFadeTime(t, r), SkyboxComponent.addPriority(t, n), SkyboxComponent.addTriggerModeType(t, a), SkyboxComponent.addTriggerMode(t, d), SkyboxComponent.endSkyboxComponent(t)
+        return SkyboxComponent.startSkyboxComponent(t), SkyboxComponent.addDisabled(t, e), SkyboxComponent
+            .addWeatherDataAsset(t, o), SkyboxComponent.addPptodDataAsset(t, i), SkyboxComponent.addSkyboxSetting(t,
+                s), SkyboxComponent.addFadeTime(t, r), SkyboxComponent.addPriority(t, n), SkyboxComponent
+            .addTriggerModeType(t, a), SkyboxComponent.addTriggerMode(t, d), SkyboxComponent.endSkyboxComponent(t)
     }
 }
 exports.SkyboxComponent = SkyboxComponent;

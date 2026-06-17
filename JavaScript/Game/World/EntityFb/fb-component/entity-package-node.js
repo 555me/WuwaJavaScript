@@ -11,10 +11,12 @@ class EntityPackageNode {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEntityPackageNode(t, e) {
-        return (e || new EntityPackageNode).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EntityPackageNode)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityPackageNode(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityPackageNode).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityPackageNode)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -22,7 +24,8 @@ class EntityPackageNode {
     }
     children(t, e) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (e || new EntityPackageNode).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new EntityPackageNode)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     childrenLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -49,7 +52,8 @@ class EntityPackageNode {
         return t.endObject()
     }
     static createEntityPackageNode(t, e, i) {
-        return EntityPackageNode.startEntityPackageNode(t), EntityPackageNode.addEntityId(t, e), EntityPackageNode.addChildren(t, i), EntityPackageNode.endEntityPackageNode(t)
+        return EntityPackageNode.startEntityPackageNode(t), EntityPackageNode.addEntityId(t, e), EntityPackageNode
+            .addChildren(t, i), EntityPackageNode.endEntityPackageNode(t)
     }
 }
 exports.EntityPackageNode = EntityPackageNode;

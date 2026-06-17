@@ -6,7 +6,9 @@ const fb_actor_1 = require("../../../../Game/World/EntityFb/fb-actor"),
     FbActorRef_1 = require("../Actor/FbActorRef");
 class FbAirWallSpawnerComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.yRh = !1, this.SRh = 0, this.MRh = !1, this.ERh = void 0, this.IRh = !1, this.TRh = 0, this.mSh = !1, this.CSh = 0, this.bRh = !1, this.LRh = void 0, this.ARh = !1, this.xRh = !1, this.RRh = !1, this.wRh = !1, this.PRh = !1, this.URh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.yRh = !1, this.SRh = 0, this.MRh = !1, this
+            .ERh = void 0, this.IRh = !1, this.TRh = 0, this.mSh = !1, this.CSh = 0, this.bRh = !1, this.LRh =
+            void 0, this.ARh = !1, this.xRh = !1, this.RRh = !1, this.wRh = !1, this.PRh = !1, this.URh = void 0
     }
     static Create(t) {
         if (t) return new FbAirWallSpawnerComponent(t)

@@ -7,9 +7,13 @@ const Global_1 = require("../../Global"),
 class LevelEventChangeToVision extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, l) {
         var s;
-        e && ((s = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity).GetComponent(3).ClearInput(), s.GetComponent(221)?.AddTag(-1697149502), s = s.GetComponent(45)) && (s.EndOwnerAndFollowSkills(), s.BeginSkillAsync(e.Id, {
-            Reason: "LevelEventChangeToVision.ExecuteNew"
-        }))
+        e && ((s = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity)
+            .GetComponent(3)
+            .ClearInput(), s.GetComponent(221)
+            ?.AddTag(-1697149502), s = s.GetComponent(45)) && (s.EndOwnerAndFollowSkills(), s
+            .BeginSkillAsync(e.Id, {
+                Reason: "LevelEventChangeToVision.ExecuteNew"
+            }))
     }
 }
 exports.LevelEventChangeToVision = LevelEventChangeToVision;

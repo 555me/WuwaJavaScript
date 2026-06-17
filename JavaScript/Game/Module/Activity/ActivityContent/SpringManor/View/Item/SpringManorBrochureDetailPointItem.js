@@ -15,7 +15,8 @@ class SpringManorBrochureDetailPointItem extends GridProxyAbstract_1.GridProxyAb
         this.Ayg(t)
     }
     Ayg(e) {
-        this.GetSprite(1)?.SetUIActive(e)
+        this.GetSprite(1)
+            ?.SetUIActive(e)
     }
     OnSelected(e) {
         this.Ayg(!0)

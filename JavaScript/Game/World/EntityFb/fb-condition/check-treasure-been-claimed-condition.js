@@ -11,10 +11,13 @@ class CheckTreasureBeenClaimedCondition {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCheckTreasureBeenClaimedCondition(e, t) {
-        return (t || new CheckTreasureBeenClaimedCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CheckTreasureBeenClaimedCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckTreasureBeenClaimedCondition(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckTreasureBeenClaimedCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new CheckTreasureBeenClaimedCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class CheckTreasureBeenClaimedCondition {
         return e.endObject()
     }
     static createCheckTreasureBeenClaimedCondition(e, t, i) {
-        return CheckTreasureBeenClaimedCondition.startCheckTreasureBeenClaimedCondition(e), CheckTreasureBeenClaimedCondition.addType(e, t), CheckTreasureBeenClaimedCondition.addEntityId(e, i), CheckTreasureBeenClaimedCondition.endCheckTreasureBeenClaimedCondition(e)
+        return CheckTreasureBeenClaimedCondition.startCheckTreasureBeenClaimedCondition(e),
+            CheckTreasureBeenClaimedCondition.addType(e, t), CheckTreasureBeenClaimedCondition.addEntityId(e, i),
+            CheckTreasureBeenClaimedCondition.endCheckTreasureBeenClaimedCondition(e)
     }
 }
 exports.CheckTreasureBeenClaimedCondition = CheckTreasureBeenClaimedCondition;

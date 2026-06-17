@@ -11,8 +11,13 @@ class CommonFilterResetComponent extends LongTimeToTriggerComponent_1.LongTimeTo
         ControllerHolder_1.ControllerHolder.UiNavigationNewController.ClickButton(e), this.ResetToFindListener()
     }
     ResetToFindListener() {
-        var e, o = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener();
-        o && o.IsScrollOrLayoutActor() && listenerGroupNameArray.includes(o.GroupName) && o.PanelConfig && ((e = new FindNavigationByListener_1.FindNavigationByListener).PanelConfig = o.PanelConfig, e.AddParam([o]), o.PanelConfig.SetFindNavigationAction(e), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty())
+        var e, o = ControllerHolder_1.ControllerHolder.UiNavigationNewController
+            .GetCurrentNavigationFocusListener();
+        o && o.IsScrollOrLayoutActor() && listenerGroupNameArray.includes(o.GroupName) && o.PanelConfig && ((e =
+                new FindNavigationByListener_1.FindNavigationByListener)
+            .PanelConfig = o.PanelConfig, e.AddParam([o]), o.PanelConfig.SetFindNavigationAction(e),
+            ControllerHolder_1.ControllerHolder.UiNavigationNewController
+            .MarkViewHandleRefreshNavigationDirty())
     }
 }
 exports.CommonFilterResetComponent = CommonFilterResetComponent;

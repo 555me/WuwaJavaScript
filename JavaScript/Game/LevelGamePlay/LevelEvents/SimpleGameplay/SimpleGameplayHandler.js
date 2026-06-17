@@ -9,7 +9,9 @@ class SimpleGameplayHandlerMap {
     }
     Register(e) {
         var r = this.vYo.get(e.Type);
-        r && r !== e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 72, `[SimpleGameplayHandlerRegistry] 重复注册 Handler: ${e.Type}, 后者覆盖前者`, ["exist", r], ["new", e]), this.vYo.set(e.Type, e)
+        r && r !== e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 72,
+                `[SimpleGameplayHandlerRegistry] 重复注册 Handler: ${e.Type}, 后者覆盖前者`, ["exist", r], ["new", e]), this
+            .vYo.set(e.Type, e)
     }
     Get(e) {
         return this.vYo.get(e)
@@ -25,5 +27,6 @@ class SimpleGameplayHandlerRegistry {
     static RegisterOpen(e) {
         SimpleGameplayHandlerRegistry.Open.Register(e)
     }
-}(exports.SimpleGameplayHandlerRegistry = SimpleGameplayHandlerRegistry).Open = new SimpleGameplayHandlerMap;
+}(exports.SimpleGameplayHandlerRegistry = SimpleGameplayHandlerRegistry)
+.Open = new SimpleGameplayHandlerMap;
 //# sourceMappingURL=SimpleGameplayHandler.js.map

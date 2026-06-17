@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionEnableSubLevelTransitionHelper_1 = require("./UnionEnableSubLevelTransitionHelper");
 class FbClientPreEnableSubLevels {
     constructor(e) {
-        this.FbDataInternal = e, this.R8_ = !1, this.A8_ = void 0, this.x8_ = !1, this.P8_ = void 0, this.L0h = !1, this.khi = void 0
+        this.FbDataInternal = e, this.R8_ = !1, this.A8_ = void 0, this.x8_ = !1, this.P8_ = void 0, this.L0h = !1,
+            this.khi = void 0
     }
     static Create(e) {
         if (e) return new FbClientPreEnableSubLevels(e)
@@ -30,7 +31,11 @@ class FbClientPreEnableSubLevels {
     }
     get TransitionOption() {
         var e, i;
-        return !this.L0h && (this.L0h = !0, e = this.FbDataInternal.transitionOptionType(), i = UnionEnableSubLevelTransitionHelper_1.UnionEnableSubLevelTransitionHelper.GetUnionEnableSubLevelTransitionObject(e)) && (this.khi = UnionEnableSubLevelTransitionHelper_1.UnionEnableSubLevelTransitionHelper.ReadUnionEnableSubLevelTransition(e, this.FbDataInternal.transitionOption(i))), this.khi
+        return !this.L0h && (this.L0h = !0, e = this.FbDataInternal.transitionOptionType(), i =
+            UnionEnableSubLevelTransitionHelper_1.UnionEnableSubLevelTransitionHelper
+            .GetUnionEnableSubLevelTransitionObject(e)) && (this.khi = UnionEnableSubLevelTransitionHelper_1
+            .UnionEnableSubLevelTransitionHelper.ReadUnionEnableSubLevelTransition(e, this.FbDataInternal
+                .transitionOption(i))), this.khi
     }
 }
 exports.FbClientPreEnableSubLevels = FbClientPreEnableSubLevels;

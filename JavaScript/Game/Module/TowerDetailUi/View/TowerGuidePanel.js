@@ -25,13 +25,16 @@ class TowerGuidePanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.UDo = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.xDo);
+        this.UDo = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this
+        .xDo);
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_ImgHelp_DailyTower_001_UI");
-        this.SetTextureByPath(e, this.GetTexture(3)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "TowerGuideDes")
+        this.SetTextureByPath(e, this.GetTexture(3)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+            "TowerGuideDes")
     }
     OnBeforeShow() {
         var e = ModelManager_1.ModelManager.TowerModel.CurrentTowerId;
-        e && (e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e)) && this.UDo.RefreshByData(e.ShowBuffs)
+        e && (e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e)) && this.UDo.RefreshByData(e
+            .ShowBuffs)
     }
 }
 exports.TowerGuidePanel = TowerGuidePanel;

@@ -12,18 +12,21 @@ const UE = require("ue"),
     PhantomArenaEntranceTaskItem_1 = require("./PhantomArenaEntranceTaskItem");
 class PhantomArenaEntranceTaskTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.ActivityId = 0, this.Dou = void 0, this.xqe = void 0, this.Bou = 0, this.TabTypeList = [], this.ypt = [], this.ou_ = () => {
-            var e = new PhantomArenaEntranceTaskItem_1.PhantomBattleTaskTabItem;
-            return e.OnClickedCb = this.l6c, e.ActivityId = this.ActivityId, e
-        }, this.l6c = t => {
-            for (let e = 0; e < this.TabTypeList.length; e++) this.Dou.GetLayoutItemByIndex(e).SetToggleState(t === this.TabTypeList[e], !1);
-            this.Bou = t, this.Esi(this.Bou)
-        }, this.H5c = () => {
-            for (let e = 0; e < this.TabTypeList.length; e++) this.Dou.GetLayoutItemByIndex(e).RefreshRedDot();
-            this.Esi(this.Bou)
-        }, this.kou = () => {
-            return new PhantomArenaEntranceTaskItem_1.PhantomBattleTaskItem
-        }
+        super(...arguments), this.ActivityId = 0, this.Dou = void 0, this.xqe = void 0, this.Bou = 0, this
+            .TabTypeList = [], this.ypt = [], this.ou_ = () => {
+                var e = new PhantomArenaEntranceTaskItem_1.PhantomBattleTaskTabItem;
+                return e.OnClickedCb = this.l6c, e.ActivityId = this.ActivityId, e
+            }, this.l6c = t => {
+                for (let e = 0; e < this.TabTypeList.length; e++) this.Dou.GetLayoutItemByIndex(e)
+                    .SetToggleState(t === this.TabTypeList[e], !1);
+                this.Bou = t, this.Esi(this.Bou)
+            }, this.H5c = () => {
+                for (let e = 0; e < this.TabTypeList.length; e++) this.Dou.GetLayoutItemByIndex(e)
+                    .RefreshRedDot();
+                this.Esi(this.Bou)
+            }, this.kou = () => {
+                return new PhantomArenaEntranceTaskItem_1.PhantomBattleTaskItem
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,7 +36,10 @@ class PhantomArenaEntranceTaskTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        this.ActivityId = this.ExtraParams, this.Dou = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.ou_), this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.kou)
+        this.ActivityId = this.ExtraParams, this.Dou = new GenericLayout_1.GenericLayout(this
+            .GetHorizontalLayout(0), this.ou_), this.xqe = new LoopScrollView_1.LoopScrollView(this
+            .GetLoopScrollViewComponent(1), this.GetItem(2)
+            .GetOwner(), this.kou)
     }
     OnBeforeDestroy() {
         this.Dou = void 0, this.xqe = void 0
@@ -51,12 +57,15 @@ class PhantomArenaEntranceTaskTabView extends UiTabViewBase_1.UiTabViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaTaskAwardUpdate, this.H5c)
     }
     cOn() {
-        return this.TabTypeList = ModelManager_1.ModelManager.PhantomArenaModel.GetTaskTabList(this.ActivityId), this.Bou = 0, this.TabTypeList
+        return this.TabTypeList = ModelManager_1.ModelManager.PhantomArenaModel.GetTaskTabList(this.ActivityId),
+            this.Bou = 0, this.TabTypeList
     }
     Esi(e) {
-        this.ypt.length = 0, this.ypt = ModelManager_1.ModelManager.PhantomArenaModel.GetTaskDataByTabId(e, this.ActivityId), this.xqe.RefreshByDataAsync(this.ypt, !1, !0).then(() => {
-            this.xqe.ScrollToGridIndex(0)
-        })
+        this.ypt.length = 0, this.ypt = ModelManager_1.ModelManager.PhantomArenaModel.GetTaskDataByTabId(e, this
+                .ActivityId), this.xqe.RefreshByDataAsync(this.ypt, !1, !0)
+            .then(() => {
+                this.xqe.ScrollToGridIndex(0)
+            })
     }
 }
 exports.PhantomArenaEntranceTaskTabView = PhantomArenaEntranceTaskTabView;

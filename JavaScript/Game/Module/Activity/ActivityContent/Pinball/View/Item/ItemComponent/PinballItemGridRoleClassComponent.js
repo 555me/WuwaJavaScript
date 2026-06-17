@@ -16,7 +16,8 @@ class PinballItemGridRoleClassComponent extends PinballItemGridComponentBase_1.P
         ]
     }
     async OnBeforeStartAsync() {
-        this.rcp = new ClassComponent, await this.rcp.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.rcp = new ClassComponent, await this.rcp.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
     OnGetResourceId() {
         return "UiItem_ItemBaseRoleJob"
@@ -35,7 +36,8 @@ class ClassComponent extends UiPanelBase_1.UiPanelBase {
     }
     RefreshItem(e) {
         e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballClassConfigById(e);
-        e && (this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.GetItem(0).SetColor(UE.Color.FromHex(e.BgColor)))
+        e && (this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.GetItem(0)
+            .SetColor(UE.Color.FromHex(e.BgColor)))
     }
 }
 //# sourceMappingURL=PinballItemGridRoleClassComponent.js.map

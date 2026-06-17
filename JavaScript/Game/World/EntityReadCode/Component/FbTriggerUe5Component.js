@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbTriggerActions_1 = require("../Action/FbTriggerActions");
 class FbTriggerUe5Component {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.vkh = !1, this.ykh = 0, this.Skh = !1, this.Mkh = !1, this.dkh = !1, this.mkh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.vkh = !1, this.ykh = 0, this.Skh = !1, this
+            .Mkh = !1, this.dkh = !1, this.mkh = void 0
     }
     static Create(t) {
         if (t) return new FbTriggerUe5Component(t)
@@ -20,7 +21,8 @@ class FbTriggerUe5Component {
         return this.Skh || (this.Skh = !0, this.Mkh = this.FbDataInternal.isNotLoad()), this.Mkh
     }
     get TriggerActions() {
-        return this.dkh || (this.dkh = !0, this.mkh = FbTriggerActions_1.FbTriggerActions.Create(this.FbDataInternal.triggerActions())), this.mkh
+        return this.dkh || (this.dkh = !0, this.mkh = FbTriggerActions_1.FbTriggerActions.Create(this.FbDataInternal
+            .triggerActions())), this.mkh
     }
 }
 exports.FbTriggerUe5Component = FbTriggerUe5Component;

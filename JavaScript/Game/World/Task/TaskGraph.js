@@ -24,11 +24,14 @@ class TaskGraph {
                 if (!e) throw new Error(`检查dependencies参数传入的被依赖ID: ${r}, 不在nodeMap中`);
                 if (!o) throw new Error(`检查dependencies参数传入的依赖ID ${s}, 不在nodeMap中`);
                 e.DependedOnBy.add(s), o.DependsOn.add(r)
-            }), this.FK1 = (0, TaskUtils_1.getNodesWithNoDependencies)(this.GK1), 0 === this.FK1.length && 0 < r.size) throw new Error("找不到Task执行起点, 可能有一个依赖链包含了所有的Task");
+            }), this.FK1 = (0, TaskUtils_1.getNodesWithNoDependencies)(this.GK1), 0 === this.FK1.length && 0 < r
+            .size) throw new Error("找不到Task执行起点, 可能有一个依赖链包含了所有的Task");
         r = (0, TaskUtils_1.graphHasCycles)(this.GK1);
         if (r.HasCycle) throw new Error(`检测到了循环依赖:
 ` + r.Cycle.join("\n"));
-        TaskGraph.VisualizeTaskGraph && Log_1.Log.CheckDebug() && Log_1.Log.Debug("TaskGraph", 72, new TaskGraphVisualizer_1.TaskGraphVisualizer(s).Visualize())
+        TaskGraph.VisualizeTaskGraph && Log_1.Log.CheckDebug() && Log_1.Log.Debug("TaskGraph", 72,
+            new TaskGraphVisualizer_1.TaskGraphVisualizer(s)
+            .Visualize())
     }
     async Run(t) {
         const i = t?.Concurrency;
@@ -45,11 +48,16 @@ class TaskGraph {
             try {
                 n += 1, o.Failed || await o.Run()
             } catch (r) {
-                throw o.Failed = !0, r instanceof Error ? (Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TaskGraph", 72, "TaskGraph执行异常", r, ["error", r.message], ["taskToRun", o]), r) : (Log_1.Log.CheckError() && Log_1.Log.Error("TaskGraph", 72, "TaskGraph执行异常", ["error", r], ["taskToRun", o]), new Error("TaskGraph执行异常"))
+                throw o.Failed = !0, r instanceof Error ? (Log_1.Log.CheckError() && Log_1.Log
+                    .ErrorWithStack("TaskGraph", 72, "TaskGraph执行异常", r, ["error", r.message], [
+                        "taskToRun", o
+                    ]), r) : (Log_1.Log.CheckError() && Log_1.Log.Error("TaskGraph", 72,
+                    "TaskGraph执行异常", ["error", r], ["taskToRun", o]), new Error("TaskGraph执行异常"))
             } finally {
                 (t?.ContinueEvenFail ?? !o.Failed) && (--n, o.DependedOnBy.forEach(r => {
                     var s = this.GK1.get(r);
-                    o.Failed && (s.Failed = !0), s.DependsOn.delete(e), 0 === s.DependsOn.size && a.Push(r)
+                    o.Failed && (s.Failed = !0), s.DependsOn.delete(e), 0 === s.DependsOn.size && a
+                        .Push(r)
                 }))
             }
         };
@@ -58,15 +66,18 @@ class TaskGraph {
                 o = () => {
                     if (a.Empty && 0 === n) 0 === e.length ? r() : s(new TaskUtils_1.CompositeError(e));
                     else
-                        for (; !a.Empty && (void 0 === i || n < i);) h().then(() => {
-                            o()
-                        }).catch(r => {
-                            r = r instanceof Error ? r : new Error("trySchedulingTasks error");
-                            e.push(r), t?.ContinueEvenFail ? o() : s(r)
-                        })
+                        for (; !a.Empty && (void 0 === i || n < i);) h()
+                            .then(() => {
+                                o()
+                            })
+                            .catch(r => {
+                                r = r instanceof Error ? r : new Error("trySchedulingTasks error");
+                                e.push(r), t?.ContinueEvenFail ? o() : s(r)
+                            })
                 };
             o()
         })
     }
-}(exports.TaskGraph = TaskGraph).VisualizeTaskGraph = !1;
+}(exports.TaskGraph = TaskGraph)
+.VisualizeTaskGraph = !1;
 //# sourceMappingURL=TaskGraph.js.map

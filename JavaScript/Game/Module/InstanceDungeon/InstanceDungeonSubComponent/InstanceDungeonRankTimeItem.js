@@ -19,7 +19,8 @@ class InstanceDungeonRankTimeItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var e = this.ItemModel.GetContent();
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextKey, ...e.Params), this.GetButton(0).RootUIComp.SetUIActive(!0)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextKey, ...e.Params), this.GetButton(0)
+            .RootUIComp.SetUIActive(!0)
     }
 }
 exports.InstanceDungeonRankTimeItem = InstanceDungeonRankTimeItem;

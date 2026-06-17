@@ -22,11 +22,18 @@ class PhantomBattleFettersObtainView extends UiViewBase_1.UiViewBase {
                 Value: t
             }
         }, this.J6i = e => {
-            ControllerHolder_1.ControllerHolder.AdventureGuideController.JumpToTargetView("MonsterDetectView", ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(e)?.MonsterProbeId)
+            ControllerHolder_1.ControllerHolder.AdventureGuideController.JumpToTargetView(
+                "MonsterDetectView", ConfigManager_1.ConfigManager.CalabashConfig
+                .GetCalabashDevelopRewardByMonsterId(e)
+                ?.MonsterProbeId)
         }, this.m2e = () => {
-            ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = this.X6i, this.CloseMe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionFilterMonster);
+            ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = this.X6i, this.CloseMe(),
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionFilterMonster);
             var e = ModelManager_1.ModelManager.RoleModel.GetBattleTeamFirstRoleId();
-            void 0 === e || UiManager_1.UiManager.IsViewShow("VisionEquipmentView") || (UiManager_1.UiManager.IsViewShow("PhantomBattleFettersView") ? PhantomUtil_1.PhantomUtil.CloseAndOpenVisionEquipmentView("PhantomBattleFettersView", e) : PhantomUtil_1.PhantomUtil.OpenVisionEquipmentView(e))
+            void 0 === e || UiManager_1.UiManager.IsViewShow("VisionEquipmentView") || (UiManager_1
+                .UiManager.IsViewShow("PhantomBattleFettersView") ? PhantomUtil_1.PhantomUtil
+                .CloseAndOpenVisionEquipmentView("PhantomBattleFettersView", e) : PhantomUtil_1
+                .PhantomUtil.OpenVisionEquipmentView(e))
         }
     }
     OnRegisterComponent() {
@@ -39,7 +46,8 @@ class PhantomBattleFettersObtainView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.$6i = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0), this.Y6i), this.ShowFettersObtainView(e)
+        this.$6i = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0), this.Y6i), this
+            .ShowFettersObtainView(e)
     }
     ShowFettersObtainView(e) {
         this.SetActive(!0), this.X6i = e

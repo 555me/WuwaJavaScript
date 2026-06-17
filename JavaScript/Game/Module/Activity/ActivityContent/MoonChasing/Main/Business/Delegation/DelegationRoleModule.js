@@ -22,7 +22,10 @@ class RoleItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var t = void 0 !== e;
-        this.GetItem(2)?.SetUIActive(!t), this.GetTexture(1)?.SetUIActive(t), t && (t = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(e), this.SetTextureByPath(t.Icon, this.GetTexture(1)))
+        this.GetItem(2)
+            ?.SetUIActive(!t), this.GetTexture(1)
+            ?.SetUIActive(t), t && (t = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(e), this
+                .SetTextureByPath(t.Icon, this.GetTexture(1)))
     }
     BindClickFunction(e) {
         this.Tbt = e
@@ -46,7 +49,8 @@ class DelegationRoleModule extends UiPanelBase_1.UiPanelBase {
         return t.BindClickFunction(this.eTt), await t.CreateThenShowByActorAsync(e.GetOwner()), t
     }
     async OnBeforeStartAsync() {
-        this.RoleItemList = await Promise.all([this.bke(this.GetItem(0)), this.bke(this.GetItem(1)), this.bke(this.GetItem(2))])
+        this.RoleItemList = await Promise.all([this.bke(this.GetItem(0)), this.bke(this.GetItem(1)), this.bke(
+            this.GetItem(2))])
     }
     Refresh(e) {
         var t = Array.from(e);

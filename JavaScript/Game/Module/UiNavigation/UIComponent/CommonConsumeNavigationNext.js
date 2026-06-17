@@ -15,7 +15,9 @@ class CommonConsumeNavigationNext extends HotKeyComponent_1.HotKeyComponent {
             var o = o.GetNavigationGroup(),
                 i = this.GetBindButtonTag();
             let e = void 0;
-            e = i ? o.GroupNameMap.Get(i) : o.NextGroupName, !StringUtils_1.StringUtils.IsEmpty(e) && (i = t.GetActiveNavigationGroupByNameCheckAll(e)) ? (o = 0 < i.ActiveListenerList.length, this.SetVisibleMode(2, o)) : this.SetVisibleMode(2, !1)
+            e = i ? o.GroupNameMap.Get(i) : o.NextGroupName, !StringUtils_1.StringUtils.IsEmpty(e) && (i = t
+                .GetActiveNavigationGroupByNameCheckAll(e)) ? (o = 0 < i.ActiveListenerList.length, this
+                .SetVisibleMode(2, o)) : this.SetVisibleMode(2, !1)
         } else this.SetVisibleMode(2, !1)
     }
 }

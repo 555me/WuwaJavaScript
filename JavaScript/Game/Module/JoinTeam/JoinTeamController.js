@@ -9,10 +9,13 @@ class JoinTeamController extends UiControllerBase_1.UiControllerBase {
     static OnAddEvents() {}
     static OnRemoveEvents() {}
     static async OpenJoinTeamView(e, a = !1) {
-        return ModelManager_1.ModelManager.JoinTeamModel.SetRoleDescriptionId(e), !UiManager_1.UiManager.IsViewShow("JoinTeamView") && void 0 !== await UiManager_1.UiManager.OpenViewAsync("JoinTeamView", a)
+        return ModelManager_1.ModelManager.JoinTeamModel.SetRoleDescriptionId(e), !UiManager_1.UiManager
+            .IsViewShow("JoinTeamView") && void 0 !== await UiManager_1.UiManager.OpenViewAsync("JoinTeamView",
+                a)
     }
     static CloseJoinTeamView() {
-        UiManager_1.UiManager.IsViewShow("JoinTeamView") && UiManager_1.UiManager.CloseView("JoinTeamView"), ModelManager_1.ModelManager.JoinTeamModel.SetRoleDescriptionId(void 0)
+        UiManager_1.UiManager.IsViewShow("JoinTeamView") && UiManager_1.UiManager.CloseView("JoinTeamView"),
+            ModelManager_1.ModelManager.JoinTeamModel.SetRoleDescriptionId(void 0)
     }
 }
 exports.JoinTeamController = JoinTeamController;

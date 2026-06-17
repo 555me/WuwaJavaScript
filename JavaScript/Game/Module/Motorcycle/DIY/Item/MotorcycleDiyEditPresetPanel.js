@@ -39,7 +39,9 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Gyf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), this.a2f), this.KEg = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.JEg)
+        this.Gyf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), this
+            .a2f), this.KEg = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(
+                8), this.JEg)
     }
     Refresh(e, t, r, i) {
         let o = !!i && i.FrameId !== e;
@@ -53,20 +55,27 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase {
     }
     gDp(e, i) {
         var t;
-        0 < e && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e), t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFramePartConfig(), this.SetTextureByPath(t.Icon, this.GetTexture(1)), this.SetTextureByPath(e.ModelIconPath, this.GetTexture(3))), this.GetItem(2).SetUIActive(i)
+        0 < e && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e), t = ConfigManager_1
+                .ConfigManager.MotorDiyConfig.GetMotorFramePartConfig(), this.SetTextureByPath(t.Icon, this
+                    .GetTexture(1)), this.SetTextureByPath(e.ModelIconPath, this.GetTexture(3))), this.GetItem(
+                2)
+            .SetUIActive(i)
     }
     _2f(i, t) {
         var r = [];
         let o = void 0;
         for (let e = 0; e < i.length; e++) {
             var s = i[e],
-                c = (0 < s && (o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(s)), new MotorcycleDiyDefine_1.MotorcycleDiyEditStickerDecoItemData);
-            c.Part = e + 1, c.ItemId = s, c.QualityId = o ? o.QualityId : 0, c.SortIndex = o ? o.SortIndex : 0, c.IsSticker = !0, c.HasChange = t.includes(e + 1), r.push(c)
+                c = (0 < s && (o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(s)),
+                    new MotorcycleDiyDefine_1.MotorcycleDiyEditStickerDecoItemData);
+            c.Part = e + 1, c.ItemId = s, c.QualityId = o ? o.QualityId : 0, c.SortIndex = o ? o.SortIndex : 0,
+                c.IsSticker = !0, c.HasChange = t.includes(e + 1), r.push(c)
         }
         this.Gyf.RefreshByData(r, () => {
-            this.Gyf.GetScrollItemList().forEach(e => {
-                e.SetEnableClick(!0)
-            })
+            this.Gyf.GetScrollItemList()
+                .forEach(e => {
+                    e.SetEnableClick(!0)
+                })
         })
     }
     fDp(i, t) {
@@ -74,17 +83,21 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase {
         let o = void 0;
         for (let e = 0; e < i.length; e++) {
             var s = i[e],
-                c = (0 < s && (o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(s)), new MotorcycleDiyDefine_1.MotorcycleDiyEditStickerDecoItemData);
-            c.Part = e + 1, c.ItemId = s, c.QualityId = o ? o.QualityId : 0, c.SortIndex = o ? o.SortIndex : 0, c.IsSticker = !1, c.HasChange = t.includes(e + 1), r.push(c)
+                c = (0 < s && (o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(s)),
+                    new MotorcycleDiyDefine_1.MotorcycleDiyEditStickerDecoItemData);
+            c.Part = e + 1, c.ItemId = s, c.QualityId = o ? o.QualityId : 0, c.SortIndex = o ? o.SortIndex : 0,
+                c.IsSticker = !1, c.HasChange = t.includes(e + 1), r.push(c)
         }
         this.KEg.RefreshByData(r, () => {
-            this.KEg.GetScrollItemList().forEach(e => {
-                e.SetEnableClick(!0)
-            })
+            this.KEg.GetScrollItemList()
+                .forEach(e => {
+                    e.SetEnableClick(!0)
+                })
         })
     }
     HQp(e, i) {
-        UiManager_1.UiManager.GetViewByName("MotorcycleDiyEditRootView")?.SwitchToTabPart(e, i)
+        UiManager_1.UiManager.GetViewByName("MotorcycleDiyEditRootView")
+            ?.SwitchToTabPart(e, i)
     }
 }
 exports.MotorcycleDiyEditPresetPanel = MotorcycleDiyEditPresetPanel;

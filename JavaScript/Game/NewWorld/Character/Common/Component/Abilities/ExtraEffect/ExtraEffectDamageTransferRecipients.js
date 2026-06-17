@@ -8,13 +8,15 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
         super(...arguments), this.XE1 = [], this.ejg = !1
     }
     InitParameters(e) {
-        this.XE1 = e.ExtraEffectParameters[2].split("#").reduce((e, t) => {
-            var r = this.YE1(Number(t));
-            return this.tjg(Number(t)), r && e.push(r), e
-        }, [])
+        this.XE1 = e.ExtraEffectParameters[2].split("#")
+            .reduce((e, t) => {
+                var r = this.YE1(Number(t));
+                return this.tjg(Number(t)), r && e.push(r), e
+            }, [])
     }
     YE1(e) {
-        if (this.ExactOwnerEntity?.GetComponent(226)?.IsTeamBuffComponent()) switch (e) {
+        if (this.ExactOwnerEntity?.GetComponent(226)
+            ?.IsTeamBuffComponent()) switch (e) {
             case 1:
                 return;
             case 0:
@@ -53,7 +55,8 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
         if (!t && s?.IsRoleBuffComponent()) {
             i = s;
             if (i.HasBuffAuthority() && i.GetFormationBuffComp())
-                for (const n of i.GetFormationBuffComp().BuffEffectManager.FilterById(77))
+                for (const n of i.GetFormationBuffComp()
+                        .BuffEffectManager.FilterById(77))
                     if (n.ejg && r.add(e), n.Check({}, s))
                         for (const c of n.Execute()) r.add(c)
         }

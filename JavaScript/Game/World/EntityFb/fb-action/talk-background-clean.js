@@ -11,10 +11,12 @@ class TalkBackgroundClean {
         return this.bb_pos = a, this.bb = t, this
     }
     static getRootAsTalkBackgroundClean(a, t) {
-        return (t || new TalkBackgroundClean).__init(a.readInt32(a.position()) + a.position(), a)
+        return (t || new TalkBackgroundClean)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsTalkBackgroundClean(a, t) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TalkBackgroundClean).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TalkBackgroundClean)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class TalkBackgroundClean {
         return a.endObject()
     }
     static createTalkBackgroundClean(a, t) {
-        return TalkBackgroundClean.startTalkBackgroundClean(a), TalkBackgroundClean.addType(a, t), TalkBackgroundClean.endTalkBackgroundClean(a)
+        return TalkBackgroundClean.startTalkBackgroundClean(a), TalkBackgroundClean.addType(a, t),
+            TalkBackgroundClean.endTalkBackgroundClean(a)
     }
 }
 exports.TalkBackgroundClean = TalkBackgroundClean;

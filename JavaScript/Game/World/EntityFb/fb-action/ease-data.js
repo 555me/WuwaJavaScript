@@ -11,10 +11,12 @@ class EaseData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsEaseData(t, a) {
-        return (a || new EaseData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new EaseData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEaseData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new EaseData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new EaseData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EaseData {
         return t.endObject()
     }
     static createEaseData(t, a, s) {
-        return EaseData.startEaseData(t), EaseData.addType(t, a), EaseData.addDuration(t, s), EaseData.endEaseData(t)
+        return EaseData.startEaseData(t), EaseData.addType(t, a), EaseData.addDuration(t, s), EaseData.endEaseData(
+            t)
     }
 }
 exports.EaseData = EaseData;

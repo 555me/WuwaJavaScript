@@ -11,10 +11,12 @@ class DangoAbyssReceiveReward {
         return this.bb_pos = e, this.bb = s, this
     }
     static getRootAsDangoAbyssReceiveReward(e, s) {
-        return (s || new DangoAbyssReceiveReward).__init(e.readInt32(e.position()) + e.position(), e)
+        return (s || new DangoAbyssReceiveReward)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsDangoAbyssReceiveReward(e, s) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DangoAbyssReceiveReward).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DangoAbyssReceiveReward)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static startDangoAbyssReceiveReward(e) {
         e.startObject(0)
@@ -23,7 +25,8 @@ class DangoAbyssReceiveReward {
         return e.endObject()
     }
     static createDangoAbyssReceiveReward(e) {
-        return DangoAbyssReceiveReward.startDangoAbyssReceiveReward(e), DangoAbyssReceiveReward.endDangoAbyssReceiveReward(e)
+        return DangoAbyssReceiveReward.startDangoAbyssReceiveReward(e), DangoAbyssReceiveReward
+            .endDangoAbyssReceiveReward(e)
     }
 }
 exports.DangoAbyssReceiveReward = DangoAbyssReceiveReward;

@@ -18,22 +18,32 @@ const UE = require("ue"),
     QuestReviewNodeItem_1 = require("./QuestReviewNodeItem");
 class QuestReviewMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.J51 = void 0, this.Z51 = void 0, this.Qyi = void 0, this.Pe = void 0, this.KDu = !1, this.e81 = void 0, this.iha = e => {
-            if (e && 0 < e && (this.e81 = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewTabDataById(e)), e === QuestReviewDefine_1.REFRESH_TIMING_AFTER_BURN) this.Plu();
-            else if (3 !== e || ModelManager_1.ModelManager.QuestReviewModel.HasQuestLineFused())
-                if (e === QuestReviewDefine_1.REFRESH_TIMING_AFTER_FUSION) {
-                    for (const e of this.Pe?.Tabs ?? []) {
-                        var t = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewTabDataById(e);
-                        t && (t.IsFirstTimeShow = !1)
-                    }
-                    this.e81 = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewTabDataById(3), this.e81.IsFirstTimeShow = !0, this.GetHorizontalLayout(3).RootUIComp.SetUIActive(!0), this.Tfa(this.Pe)
-                } else this.Og();
-            else this.GetHorizontalLayout(3).RootUIComp.SetUIActive(!1), e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewTreeDataById(this.e81.QuestTree), this.i81(e)
-        }, this.t81 = () => new QuestReviewLineItem, this.Hwn = () => new QuestReviewTabItem, this.$An = e => {
-            "Start" === e ? this.GetSpine(5).SetAnimation(0, e, !1) : "Open" === e && this.GetSpine(6).SetAnimation(0, e, !1)
-        }, this.pAu = () => {
-            this.Pe?.IsFirstEntry && (this.Pe.IsFirstEntry = !1)
-        }
+        super(...arguments), this.J51 = void 0, this.Z51 = void 0, this.Qyi = void 0, this.Pe = void 0, this
+            .KDu = !1, this.e81 = void 0, this.iha = e => {
+                if (e && 0 < e && (this.e81 = ModelManager_1.ModelManager.QuestReviewModel
+                        .GetQuestReviewTabDataById(e)), e === QuestReviewDefine_1.REFRESH_TIMING_AFTER_BURN)
+                    this.Plu();
+                else if (3 !== e || ModelManager_1.ModelManager.QuestReviewModel.HasQuestLineFused())
+                    if (e === QuestReviewDefine_1.REFRESH_TIMING_AFTER_FUSION) {
+                        for (const e of this.Pe?.Tabs ?? []) {
+                            var t = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewTabDataById(e);
+                            t && (t.IsFirstTimeShow = !1)
+                        }
+                        this.e81 = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewTabDataById(3),
+                            this.e81.IsFirstTimeShow = !0, this.GetHorizontalLayout(3)
+                            .RootUIComp.SetUIActive(!0), this.Tfa(this.Pe)
+                    } else this.Og();
+                else this.GetHorizontalLayout(3)
+                    .RootUIComp.SetUIActive(!1), e = ModelManager_1.ModelManager.QuestReviewModel
+                    .GetQuestReviewTreeDataById(this.e81.QuestTree), this.i81(e)
+            }, this.t81 = () => new QuestReviewLineItem, this.Hwn = () => new QuestReviewTabItem, this.$An =
+            e => {
+                "Start" === e ? this.GetSpine(5)
+                    .SetAnimation(0, e, !1) : "Open" === e && this.GetSpine(6)
+                    .SetAnimation(0, e, !1)
+            }, this.pAu = () => {
+                this.Pe?.IsFirstEntry && (this.Pe.IsFirstEntry = !1)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -47,7 +57,8 @@ class QuestReviewMainView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), this.xlu(), this.Ulu()
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), this
+        .xlu(), this.Ulu()
     }
     OnRemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
@@ -55,20 +66,38 @@ class QuestReviewMainView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.Qyi.SetCloseCallBack(() => {
             this.CloseMe()
-        }), await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Qyi.SetHelpBtnActive(!1), this.Qyi.SetTitleByTextIdAndArgNew("StoryReview_TabName")
+        }), await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner()), this.Qyi.SetHelpBtnActive(!1), this.Qyi.SetTitleByTextIdAndArgNew(
+            "StoryReview_TabName")
     }
     OnStart() {
-        [this.Pe, this.KDu] = this.OpenParam, this.J51 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.t81), this.Z51 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.Hwn);
-        var e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(QuestReviewDefine_1.BURN_QUEST_LINE),
+        [this.Pe, this.KDu] = this.OpenParam, this.J51 = new GenericLayout_1.GenericLayout(this
+            .GetVerticalLayout(1), this.t81), this.Z51 = new GenericLayout_1.GenericLayout(this
+            .GetHorizontalLayout(3), this.Hwn);
+        var e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(QuestReviewDefine_1
+                .BURN_QUEST_LINE),
             e = e.IsDestroy && e.IsFirstTimeDestroy ? QuestReviewDefine_1.BURN_PLAY_TAB : this.Pe.TargetTab;
-        this.e81 = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewTabDataById(e), this.iha(e), ControllerHolder_1.ControllerHolder.QuestReviewController.AddViewRefreshDelegate(this.iha), this.Pe.IsFirstEntry ? (this.UiViewSequence.StartSequenceName = "FirstStart", this.UiViewSequence.AddSequenceFinishEvent("FirstStart", this.pAu)) : this.UiViewSequence.StartSequenceName = "Start"
+        this.e81 = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewTabDataById(e), this.iha(e),
+            ControllerHolder_1.ControllerHolder.QuestReviewController.AddViewRefreshDelegate(this.iha), this.Pe
+            .IsFirstEntry ? (this.UiViewSequence.StartSequenceName = "FirstStart", this.UiViewSequence
+                .AddSequenceFinishEvent("FirstStart", this.pAu)) : this.UiViewSequence.StartSequenceName =
+            "Start"
     }
     OnBeforeHide() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuestReviewMainViewBeforeHide)
     }
     OnBeforeDestroy() {
         var e;
-        ControllerHolder_1.ControllerHolder.QuestReviewController.RemoveViewRefreshDelegate(this.iha), this.UiViewSequence.RemoveSequenceFinishEvent("FirstStart", this.pAu), this.e81?.Id === QuestReviewDefine_1.BURN_PLAY_TAB && (ModelManager_1.ModelManager.QuestReviewModel.HasQuestLineFused() || (ControllerHolder_1.ControllerHolder.QuestReviewController.SetBurnFinish(), ControllerHolder_1.ControllerHolder.QuestReviewController.SetFusionFinish(), ControllerHolder_1.ControllerHolder.QuestReviewController.SetNewTabUnlockFinish(), ModelManager_1.ModelManager.QuestReviewModel.SetQuestLineFused(), (e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(QuestReviewDefine_1.NEW_QUEST_LINE)).HasFused = !0, e.IsFirstTimeShow = !1), this.e81.IsFirstTimeShow = !1)
+        ControllerHolder_1.ControllerHolder.QuestReviewController.RemoveViewRefreshDelegate(this.iha), this
+            .UiViewSequence.RemoveSequenceFinishEvent("FirstStart", this.pAu), this.e81?.Id ===
+            QuestReviewDefine_1.BURN_PLAY_TAB && (ModelManager_1.ModelManager.QuestReviewModel
+                .HasQuestLineFused() || (ControllerHolder_1.ControllerHolder.QuestReviewController
+                    .SetBurnFinish(), ControllerHolder_1.ControllerHolder.QuestReviewController
+                    .SetFusionFinish(), ControllerHolder_1.ControllerHolder.QuestReviewController
+                    .SetNewTabUnlockFinish(), ModelManager_1.ModelManager.QuestReviewModel.SetQuestLineFused(),
+                    (e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(
+                        QuestReviewDefine_1.NEW_QUEST_LINE))
+                    .HasFused = !0, e.IsFirstTimeShow = !1), this.e81.IsFirstTimeShow = !1)
     }
     GetLoopAudioEventSwitch() {
         return this.KDu
@@ -82,15 +111,20 @@ class QuestReviewMainView extends UiViewBase_1.UiViewBase {
         var t = [];
         for (const s of e.QuestLines) {
             var i = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(s);
-            i?.IsFusionLine && ModelManager_1.ModelManager.QuestReviewModel.HasQuestLineFused() || i && i.IsShow && t.push(i)
+            i?.IsFusionLine && ModelManager_1.ModelManager.QuestReviewModel.HasQuestLineFused() || i && i
+                .IsShow && t.push(i)
         }
         t.sort((e, t) => e.DisplayOrder - t.DisplayOrder), this.J51.RefreshByData(t)
     }
     Plu() {
-        var e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(QuestReviewDefine_1.BURN_QUEST_LINE),
-            t = (e.IsFirstTimeDestroy = !1, e.SkipAnim = !0, ModelManager_1.ModelManager.QuestReviewModel.GetTempLineData()),
-            i = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(QuestReviewDefine_1.NEW_QUEST_LINE),
-            s = (i.IsFirstTimeShow = !0, i.HasFused = !0, ModelManager_1.ModelManager.QuestReviewModel.GetTempLineData());
+        var e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(QuestReviewDefine_1
+                .BURN_QUEST_LINE),
+            t = (e.IsFirstTimeDestroy = !1, e.SkipAnim = !0, ModelManager_1.ModelManager.QuestReviewModel
+                .GetTempLineData()),
+            i = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewLineDataById(QuestReviewDefine_1
+                .NEW_QUEST_LINE),
+            s = (i.IsFirstTimeShow = !0, i.HasFused = !0, ModelManager_1.ModelManager.QuestReviewModel
+                .GetTempLineData());
         this.J51.RefreshByData([e, t, i, s]), ModelManager_1.ModelManager.QuestReviewModel.SetQuestLineFused()
     }
     Tfa(e) {
@@ -99,7 +133,8 @@ class QuestReviewMainView extends UiViewBase_1.UiViewBase {
             var i = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewTabDataById(s);
             i && i.IsUnlocked && (i.IsSelected = s === this.e81.Id, t.push(i))
         }
-        if (this.Z51.GetRootUiItem().SetUIActive(1 < t.length), t.length <= 2)
+        if (this.Z51.GetRootUiItem()
+            .SetUIActive(1 < t.length), t.length <= 2)
             for (const r of t) r.IsFirstTimeShow = !1;
         this.Z51.RefreshByData(t)
     }
@@ -128,7 +163,8 @@ class QuestReviewLineItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         if (ModelManager_1.ModelManager.QuestReviewModel.IsQuestLineHasAnyVisibleNode(e.Id))
-            if (this.GetRootItem().SetUIActive(!0), e.IsTempLine) this.r81.RefreshByData([]);
+            if (this.GetRootItem()
+                .SetUIActive(!0), e.IsTempLine) this.r81.RefreshByData([]);
             else {
                 var s = ModelManager_1.ModelManager.QuestReviewModel.GetNodeIdListByQuestLineId(e.Id),
                     r = [],
@@ -136,7 +172,8 @@ class QuestReviewLineItem extends GridProxyAbstract_1.GridProxyAbstract {
                 for (let i = 0; i < s.length; ++i) {
                     var o = s[i],
                         a = ModelManager_1.ModelManager.QuestReviewModel.GetQuestReviewNodeDataById(o),
-                        h = 0 < i && (0 === s[i - 1] || !ModelManager_1.ModelManager.QuestReviewModel.IsNodeVisible(s[i - 1])),
+                        h = 0 < i && (0 === s[i - 1] || !ModelManager_1.ModelManager.QuestReviewModel
+                            .IsNodeVisible(s[i - 1])),
                         _ = e.IsDestroy,
                         l = ModelManager_1.ModelManager.QuestReviewModel.IsNodeVisible(o);
                     let t = !a || !l;
@@ -163,10 +200,12 @@ class QuestReviewLineItem extends GridProxyAbstract_1.GridProxyAbstract {
                     r.push(l)
                 }
                 this.r81.RefreshByData(r), TimerSystem_1.TimerSystem.Next(() => {
-                    e.IsShow && (e.IsFirstTimeShow = !1), e.IsDestroy && (e.IsFirstTimeDestroy = !1), e.SkipAnim && (e.SkipAnim = !1)
+                    e.IsShow && (e.IsFirstTimeShow = !1), e.IsDestroy && (e.IsFirstTimeDestroy = !1), e
+                        .SkipAnim && (e.SkipAnim = !1)
                 })
             }
-        else this.GetRootItem().SetUIActive(!1)
+        else this.GetRootItem()
+            .SetUIActive(!1)
     }
 }
 const MAX_TAB_NUM = 3;
@@ -175,12 +214,15 @@ class QuestReviewTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         super(...arguments), this.Pe = void 0, this.Hea = void 0, this.rsu = !1, this.n81 = () => {
             ControllerHolder_1.ControllerHolder.QuestReviewController.TriggerViewRefresh(this.Pe.Id)
         }, this.Dlu = e => {
-            "Unlock" === e && this.Pe?.IsSelected && this.GetExtendToggle(0).SetToggleStateForce(1, void 0, !0)
+            "Unlock" === e && this.Pe?.IsSelected && this.GetExtendToggle(0)
+                .SetToggleStateForce(1, void 0, !0)
         }, this.$An = e => {
-            "idle" === e && this.GetSpine(2)?.SetAnimation(0, e, !0)
+            "idle" === e && this.GetSpine(2)
+                ?.SetAnimation(0, e, !0)
         }, this.BNe = () => {
             var e = ModelManager_1.ModelManager.QuestReviewModel.TabHasRedDot(this.Pe?.Id ?? 0);
-            this.GetItem(4).SetUIActive(e)
+            this.GetItem(4)
+                .SetUIActive(e)
         }
     }
     OnRegisterComponent() {
@@ -195,18 +237,29 @@ class QuestReviewTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.Hea.BindSequenceCloseEvent(this.Dlu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOpenQuestReviewDetail, this.BNe)
+        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.Hea
+            .BindSequenceCloseEvent(this.Dlu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+                .OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+                .OnOpenQuestReviewDetail, this.BNe)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOpenQuestReviewDetail, this.BNe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOpenQuestReviewDetail, this.BNe)
     }
     Refresh(e, t, i) {
-        this.Clear(), this.Pe = e, this.BNe(), this.Pe.IsFirstTimeShow ? (this.Hea.PlayLevelSequenceByName("Unlock"), this.Pe.IsFirstTimeShow = !1, this.rsu = !0) : (this.rsu || (this.Hea.PlayLevelSequenceByName(e.IsSelected ? "Start" : "UnStart"), this.rsu = !0), this.GetExtendToggle(0).SetToggleState(e.IsSelected ? 1 : 0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.NameId), this.GetSprite(3).SetUIActive(i < MAX_TAB_NUM - 1)
+        this.Clear(), this.Pe = e, this.BNe(), this.Pe.IsFirstTimeShow ? (this.Hea.PlayLevelSequenceByName(
+                "Unlock"), this.Pe.IsFirstTimeShow = !1, this.rsu = !0) : (this.rsu || (this.Hea
+                    .PlayLevelSequenceByName(e.IsSelected ? "Start" : "UnStart"), this.rsu = !0), this
+                .GetExtendToggle(0)
+                .SetToggleState(e.IsSelected ? 1 : 0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e
+                .NameId), this.GetSprite(3)
+            .SetUIActive(i < MAX_TAB_NUM - 1)
     }
     Clear() {
         var e = this.GetExtendToggle(0),
             t = (e.SetToggleStateForce(0, !1), e.StateSwitchAnimations.Get(1));
-        void 0 !== t && (t = t.Animation.LevelSequence, e.GetOwner().SequenceJumpToEnd(t))
+        void 0 !== t && (t = t.Animation.LevelSequence, e.GetOwner()
+            .SequenceJumpToEnd(t))
     }
 }
 //# sourceMappingURL=QuestReviewMainView.js.map

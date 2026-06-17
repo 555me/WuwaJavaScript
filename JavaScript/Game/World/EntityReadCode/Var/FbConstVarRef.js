@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionVarConfigHelper_1 = require("./UnionVarConfigHelper");
 class FbConstVarRef {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.bZh = !1, this.LZh = void 0, this.kmh = !1, this.Gmh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.bZh = !1, this.LZh = void 0, this.kmh = !1,
+            this.Gmh = void 0
     }
     static Create(t) {
         if (t) return new FbConstVarRef(t)
@@ -18,7 +19,9 @@ class FbConstVarRef {
     }
     get Value() {
         var t, i;
-        return !this.kmh && (this.kmh = !0, t = this.FbDataInternal.valueType(), i = UnionVarConfigHelper_1.UnionVarConfigHelper.GetUnionVarConfigObject(t)) && (this.Gmh = UnionVarConfigHelper_1.UnionVarConfigHelper.ReadUnionVarConfig(t, this.FbDataInternal.value(i))), this.Gmh
+        return !this.kmh && (this.kmh = !0, t = this.FbDataInternal.valueType(), i = UnionVarConfigHelper_1
+            .UnionVarConfigHelper.GetUnionVarConfigObject(t)) && (this.Gmh = UnionVarConfigHelper_1
+            .UnionVarConfigHelper.ReadUnionVarConfig(t, this.FbDataInternal.value(i))), this.Gmh
     }
 }
 exports.FbConstVarRef = FbConstVarRef;

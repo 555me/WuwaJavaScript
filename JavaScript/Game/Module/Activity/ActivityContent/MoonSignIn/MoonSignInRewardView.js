@@ -22,10 +22,12 @@ class MoonSignInRewardView extends UiViewBase_1.UiViewBase {
         }, this.Erd = () => {
             return new RewardItem
         }, this.Ird = () => {
-            this.Srd?.RefreshByData(MoonSignInController_1.MoonSignInController.GetData()?.GetMoonNormalRewardData() ?? []), this.Trd(), this.brd(), this.Rrd()
+            this.Srd?.RefreshByData(MoonSignInController_1.MoonSignInController.GetData()
+                ?.GetMoonNormalRewardData() ?? []), this.Trd(), this.brd(), this.Rrd()
         }, this.YDo = () => {
             var e = MoonSignInController_1.MoonSignInController.GetData();
-            e && e.GetCanGetMoonGrandReward() && MoonSignInController_1.MoonSignInController.MoonPhaseRewardRequest(e.Id)
+            e && e.GetCanGetMoonGrandReward() && MoonSignInController_1.MoonSignInController
+                .MoonPhaseRewardRequest(e.Id)
         }
     }
     OnRegisterComponent() {
@@ -51,10 +53,13 @@ class MoonSignInRewardView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         var e = [],
             t = this.GetItem(0),
-            t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(t.GetOwner())), MoonSignInController_1.MoonSignInController.GetData()?.UseItemId);
-        t && e.push(this.lqe.SetCurrencyItemList([t])), this.lqe.SetCurrencyItemVisible(!0), this.lqe.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), await Promise.all(e)
+            t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(
+                    t.GetOwner())), MoonSignInController_1.MoonSignInController.GetData()
+                ?.UseItemId);
+        t && e.push(this.lqe.SetCurrencyItemList([t])), this.lqe.SetCurrencyItemVisible(!0), this.lqe
+            .SetCloseCallBack(() => {
+                this.CloseMe()
+            }), await Promise.all(e)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MoonSignRewardRefresh, this.Ird)
@@ -63,9 +68,15 @@ class MoonSignInRewardView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MoonSignRewardRefresh, this.Ird)
     }
     OnStart() {
-        this.Srd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.W2e), this.Mrd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), this.Erd), this.GetItem(12).SetUIActive(!1), this.GetItem(13).SetUIActive(!0), this.Srd.BindScrollValueChange(e => {
-            e && (this.GetItem(12).SetUIActive(e.X < 1), this.GetItem(13).SetUIActive(0 < e.X))
-        })
+        this.Srd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this
+            .W2e), this.Mrd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(
+                6), this.Erd), this.GetItem(12)
+            .SetUIActive(!1), this.GetItem(13)
+            .SetUIActive(!0), this.Srd.BindScrollValueChange(e => {
+                e && (this.GetItem(12)
+                    .SetUIActive(e.X < 1), this.GetItem(13)
+                    .SetUIActive(0 < e.X))
+            })
     }
     OnBeforeShow() {
         this.Ird()
@@ -75,7 +86,8 @@ class MoonSignInRewardView extends UiViewBase_1.UiViewBase {
         if (e) {
             var t = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonSignReward(e.Id);
             if (t) {
-                var i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t.Reward)?.DropPreview;
+                var i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t.Reward)
+                    ?.DropPreview;
                 if (i) {
                     var r = e.MoonGrandReward,
                         n = new Array;
@@ -96,11 +108,16 @@ class MoonSignInRewardView extends UiViewBase_1.UiViewBase {
     }
     Rrd() {
         var e, t = MoonSignInController_1.MoonSignInController.GetData();
-        t && (e = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonSignReward(t.Id)) && (t = t.HaveSelectMoonPhaseSelectList.length, e = e.NeedMoonNum, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "MoonSignInGrandRewardDes", e.toString(), t.toString(), e.toString()))
+        t && (e = ConfigManager_1.ConfigManager.MoonSignInConfig.GetMoonSignReward(t.Id)) && (t = t
+            .HaveSelectMoonPhaseSelectList.length, e = e.NeedMoonNum, LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(5), "MoonSignInGrandRewardDes", e.toString(), t.toString(), e.toString()))
     }
     brd() {
         var e, t = MoonSignInController_1.MoonSignInController.GetData();
-        t && (e = t.MoonGrandReward, t = t.GetCanGetMoonGrandReward(), this.GetItem(11).SetUIActive(e), this.GetItem(10).SetUIActive(!e && !t), this.GetButton(9).RootUIComp.SetUIActive(!e && t))
+        t && (e = t.MoonGrandReward, t = t.GetCanGetMoonGrandReward(), this.GetItem(11)
+            .SetUIActive(e), this.GetItem(10)
+            .SetUIActive(!e && !t), this.GetButton(9)
+            .RootUIComp.SetUIActive(!e && t))
     }
 }
 exports.MoonSignInRewardView = MoonSignInRewardView;
@@ -122,20 +139,29 @@ class NormalRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     async OnBeforeStartAsync() {
         var e = [],
             t = new RewardItem,
-            i = (e.push(t.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), new RewardItem),
-            r = (e.push(i.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), new RewardItem);
-        e.push(r.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e), this.sOe.push(t), this.sOe.push(i), this.sOe.push(r), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+            i = (e.push(t.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())), new RewardItem),
+            r = (e.push(i.CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner())), new RewardItem);
+        e.push(r.CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner())), await Promise.all(e), this.sOe.push(t), this.sOe.push(i), this.sOe.push(r), this
+            .SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(t, e, i) {
         var r = ConfigManager_1.ConfigManager.MoonSignInConfig.GetPhaseOfMoonById(t);
         if (r) {
-            this.GetItem(5).SetUIActive(i % 2 == 1), this.SetTextureByPath(r.Texture, this.GetTexture(0)), this.SetTextureByPath(r.RewardTexture, this.GetTexture(1)), this.SetTextureByPath(r.Texture, this.GetTexture(6));
-            var n = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(r.Reward)?.DropPreview;
+            this.GetItem(5)
+                .SetUIActive(i % 2 == 1), this.SetTextureByPath(r.Texture, this.GetTexture(0)), this
+                .SetTextureByPath(r.RewardTexture, this.GetTexture(1)), this.SetTextureByPath(r.Texture, this
+                    .GetTexture(6));
+            var n = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(r.Reward)
+                ?.DropPreview;
             if (n) {
                 i = MoonSignInController_1.MoonSignInController.GetData();
                 if (i) {
                     var o = !i.CheckPhaseLock(t),
-                        s = (this.GetTexture(6)?.SetUIActive(!o), new Array);
+                        s = (this.GetTexture(6)
+                            ?.SetUIActive(!o), new Array);
                     for (const l of n.keys()) {
                         const t = {
                             ItemData: [{

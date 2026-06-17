@@ -12,16 +12,24 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     RoleDevWeaponViewItemDataFactory_1 = require("../WeaponPage/Data/RoleDevWeaponViewItemDataFactory");
 class RoleDevViewModel {
     constructor() {
-        this.nud = [], this.byd = [], this.lud = void 0, this._ud = void 0, this.uud = void 0, this.cud = void 0, this.sMm = new Set, this.EMm = new Map, this.IMm = new Map, this.oRm = new Map
+        this.nud = [], this.byd = [], this.lud = void 0, this._ud = void 0, this.uud = void 0, this.cud = void 0,
+            this.sMm = new Set, this.EMm = new Map, this.IMm = new Map, this.oRm = new Map
     }
     InitHotRoleDataList() {
         this.byd.length = 0;
         var e, t, o = ConfigManager_1.ConfigManager.RoleDevConfig.GetAllRoleDevProsListConfig();
-        for (const a of o) 6 !== a.TypeId && 0 !== a.TypeId && (e = RoleDevUtils_1.RoleDevUtils.IsProspectTimeValid(a.Id), t = RoleDevUtils_1.RoleDevUtils.IsGachaValid(a.GachaId), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RoleDev", 88, "角色配置信息", ["roleId", a.Id], ["typeId", a.TypeId], ["gachaId", a.GachaId], ["isForecastValid", e], ["isGachaValid", t]);
+        for (const a of o) 6 !== a.TypeId && 0 !== a.TypeId && (e = RoleDevUtils_1.RoleDevUtils.IsProspectTimeValid(
+                a.Id), t = RoleDevUtils_1.RoleDevUtils.IsGachaValid(a.GachaId), Log_1.Log.CheckDebug()) && Log_1.Log
+            .Debug("RoleDev", 88, "角色配置信息", ["roleId", a.Id], ["typeId", a.TypeId], ["gachaId", a.GachaId], [
+                "isForecastValid", e
+            ], ["isGachaValid", t]);
         o = o.filter(e => {
-            var t;
-            return 6 !== e.TypeId && 0 !== e.TypeId && (t = RoleDevUtils_1.RoleDevUtils.IsProspectTimeValid(e.Id), e = RoleDevUtils_1.RoleDevUtils.IsGachaValid(e.GachaId), t || e)
-        }).map(e => e.Id).map(e => RoleDisplayModelFactory_1.RoleDisplayModelFactory.Instance.BuildRoleDisplayModel(e));
+                var t;
+                return 6 !== e.TypeId && 0 !== e.TypeId && (t = RoleDevUtils_1.RoleDevUtils.IsProspectTimeValid(
+                    e.Id), e = RoleDevUtils_1.RoleDevUtils.IsGachaValid(e.GachaId), t || e)
+            })
+            .map(e => e.Id)
+            .map(e => RoleDisplayModelFactory_1.RoleDisplayModelFactory.Instance.BuildRoleDisplayModel(e));
         this.byd.push(...o), this.wyd()
     }
     wyd() {
@@ -35,7 +43,10 @@ class RoleDevViewModel {
         this.nud = e
     }
     InitAllDevItemDataByRoleId(e) {
-        this.lud = RoleDevRoleViewItemDataFactory_1.RoleDevRoleViewItemDataFactory.Create(e), this._ud = RoleDevWeaponViewItemDataFactory_1.RoleDevWeaponViewItemDataFactory.Create(e, this), this.cud = RoleDevSkillViewItemDataFactory_1.RoleDevSkillViewItemDataFactory.Create(e, this), this.uud = RoleDevPhantomViewItemDataFactory_1.RoleDevPhantomViewItemDataFactory.Create(e, this), this.sMm.add(e)
+        this.lud = RoleDevRoleViewItemDataFactory_1.RoleDevRoleViewItemDataFactory.Create(e), this._ud =
+            RoleDevWeaponViewItemDataFactory_1.RoleDevWeaponViewItemDataFactory.Create(e, this), this.cud =
+            RoleDevSkillViewItemDataFactory_1.RoleDevSkillViewItemDataFactory.Create(e, this), this.uud =
+            RoleDevPhantomViewItemDataFactory_1.RoleDevPhantomViewItemDataFactory.Create(e, this), this.sMm.add(e)
     }
     GetRoleSkillPlanState(e) {
         var t = this.EMm.get(e);

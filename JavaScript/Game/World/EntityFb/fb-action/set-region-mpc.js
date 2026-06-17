@@ -11,10 +11,12 @@ class SetRegionMpc {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetRegionMpc(t, e) {
-        return (e || new SetRegionMpc).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetRegionMpc)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetRegionMpc(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetRegionMpc).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetRegionMpc)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class SetRegionMpc {
         return t.endObject()
     }
     static createSetRegionMpc(t, e, i) {
-        return SetRegionMpc.startSetRegionMpc(t), SetRegionMpc.addType(t, e), SetRegionMpc.addRegionMpcId(t, i), SetRegionMpc.endSetRegionMpc(t)
+        return SetRegionMpc.startSetRegionMpc(t), SetRegionMpc.addType(t, e), SetRegionMpc.addRegionMpcId(t, i),
+            SetRegionMpc.endSetRegionMpc(t)
     }
 }
 exports.SetRegionMpc = SetRegionMpc;

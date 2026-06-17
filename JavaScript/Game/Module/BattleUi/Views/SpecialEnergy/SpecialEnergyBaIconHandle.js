@@ -6,7 +6,8 @@ const UE = require("ue"),
     ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
 class SpecialEnergyBaIconHandle {
     constructor() {
-        this.B1l = void 0, this.OOi = void 0, this.Cdt = ResourceSystem_1.ResourceSystem.InvalidId, this.gdt = !1, this.fdt = void 0
+        this.B1l = void 0, this.OOi = void 0, this.Cdt = ResourceSystem_1.ResourceSystem.InvalidId, this.gdt = !1,
+            this.fdt = void 0
     }
     Init(s, e = void 0) {
         this.B1l = s, this.OOi = e
@@ -29,7 +30,8 @@ class SpecialEnergyBaIconHandle {
     }
     Est() {
         if (!this.fdt && (this.fdt = [], this.OOi)) {
-            var e = this.OOi.GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
+            var e = this.OOi.GetOwner()
+                .K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
             for (let s = 0; s < e.Num(); s++) {
                 var t = e.Get(s);
                 this.fdt.push(t)
@@ -37,7 +39,8 @@ class SpecialEnergyBaIconHandle {
         }
     }
     OnBeforeDestroy() {
-        this.PlayEndAnim(!1), this.Cdt !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Cdt), this.Cdt = ResourceSystem_1.ResourceSystem.InvalidId)
+        this.PlayEndAnim(!1), this.Cdt !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1
+            .ResourceSystem.CancelAsyncLoad(this.Cdt), this.Cdt = ResourceSystem_1.ResourceSystem.InvalidId)
     }
 }
 exports.SpecialEnergyBaIconHandle = SpecialEnergyBaIconHandle;

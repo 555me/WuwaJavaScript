@@ -11,10 +11,12 @@ class TalkOptionQteFailed {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTalkOptionQteFailed(t, e) {
-        return (e || new TalkOptionQteFailed).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TalkOptionQteFailed)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTalkOptionQteFailed(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TalkOptionQteFailed).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TalkOptionQteFailed)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class TalkOptionQteFailed {
         return t.endObject()
     }
     static createTalkOptionQteFailed(t, e) {
-        return TalkOptionQteFailed.startTalkOptionQteFailed(t), TalkOptionQteFailed.addType(t, e), TalkOptionQteFailed.endTalkOptionQteFailed(t)
+        return TalkOptionQteFailed.startTalkOptionQteFailed(t), TalkOptionQteFailed.addType(t, e),
+            TalkOptionQteFailed.endTalkOptionQteFailed(t)
     }
 }
 exports.TalkOptionQteFailed = TalkOptionQteFailed;

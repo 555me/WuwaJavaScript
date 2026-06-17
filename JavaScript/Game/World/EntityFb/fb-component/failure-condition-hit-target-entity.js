@@ -11,10 +11,13 @@ class FailureConditionHitTargetEntity {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFailureConditionHitTargetEntity(t, i) {
-        return (i || new FailureConditionHitTargetEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FailureConditionHitTargetEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFailureConditionHitTargetEntity(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FailureConditionHitTargetEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new FailureConditionHitTargetEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class FailureConditionHitTargetEntity {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startFailureConditionHitTargetEntity(t) {
         t.startObject(2)
@@ -53,7 +58,9 @@ class FailureConditionHitTargetEntity {
         return t.endObject()
     }
     static createFailureConditionHitTargetEntity(t, i, r) {
-        return FailureConditionHitTargetEntity.startFailureConditionHitTargetEntity(t), FailureConditionHitTargetEntity.addType(t, i), FailureConditionHitTargetEntity.addEntityIds(t, r), FailureConditionHitTargetEntity.endFailureConditionHitTargetEntity(t)
+        return FailureConditionHitTargetEntity.startFailureConditionHitTargetEntity(t),
+            FailureConditionHitTargetEntity.addType(t, i), FailureConditionHitTargetEntity.addEntityIds(t, r),
+            FailureConditionHitTargetEntity.endFailureConditionHitTargetEntity(t)
     }
 }
 exports.FailureConditionHitTargetEntity = FailureConditionHitTargetEntity;

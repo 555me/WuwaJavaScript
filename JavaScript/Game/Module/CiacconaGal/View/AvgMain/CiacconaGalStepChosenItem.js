@@ -24,7 +24,8 @@ class CiacconaGalStepChosenItem extends UiPanelBase_1.UiPanelBase {
         this.Hea?.PlayLevelSequenceByName("Start")
     }
     Refresh(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Content), this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_PlotReasoningIcon03"), this.GetTexture(1))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Content), this.SetTextureByPath(ConfigManager_1
+            .ConfigManager.UiResourceConfig.GetResourcePath("T_PlotReasoningIcon03"), this.GetTexture(1))
     }
 }
 exports.CiacconaGalStepChosenItem = CiacconaGalStepChosenItem;

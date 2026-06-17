@@ -15,7 +15,10 @@ class PersonalCardComponent extends UiPanelBase_1.UiPanelBase {
     constructor(e, t, r) {
         super(), this.xqe = void 0, this.L0 = !1, this.bha = void 0, this.P7e = void 0, this.uHt = () => {
             var e;
-            this.L0 || (this.uGe(this.bha), e = this.fwd(), this.xqe.RefreshByData(e), this.xqe.SelectGridProxy(0), this.xqe.ScrollToGridIndex(0), ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(this.xqe.GetGridByDisplayIndex(0), !0))
+            this.L0 || (this.uGe(this.bha), e = this.fwd(), this.xqe.RefreshByData(e), this.xqe
+                .SelectGridProxy(0), this.xqe.ScrollToGridIndex(0), ControllerHolder_1.ControllerHolder
+                .UiNavigationNewController.SetNavigationFocusForView(this.xqe.GetGridByDisplayIndex(0),
+                    !0))
         }, this.OnClickConfirm = () => {
             PersonalController_1.PersonalController.SendChangeCardRequest(this.bha.CardId)
         }, this.qha = () => {
@@ -52,11 +55,15 @@ class PersonalCardComponent extends UiPanelBase_1.UiPanelBase {
         ])
     }
     OnStart() {
-        this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.Y5i), this.AddEventListener()
+        this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1)
+            .GetOwner(), this.Y5i), this.AddEventListener()
     }
     async OnBeforeShowAsyncImplement() {
         var e = this.fwd();
-        await this.xqe.RefreshByDataAsync(e), 0 < e.length && (this.bha = e[0], this.xqe.SelectGridProxy(0), this.xqe.ScrollToGridIndex(0), this.RefreshCardInfo(this.bha), this.uGe(this.bha)), this.GetItem(6).SetUIActive(0 < e.length)
+        await this.xqe.RefreshByDataAsync(e), 0 < e.length && (this.bha = e[0], this.xqe.SelectGridProxy(0),
+                this.xqe.ScrollToGridIndex(0), this.RefreshCardInfo(this.bha), this.uGe(this.bha)), this
+            .GetItem(6)
+            .SetUIActive(0 < e.length)
     }
     OnShowUiTabViewFromToggle() {}
     fwd() {
@@ -80,7 +87,10 @@ class PersonalCardComponent extends UiPanelBase_1.UiPanelBase {
     }
     RefreshCardInfo(e) {
         e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e.CardId);
-        this.SetTextureByPath(e.CardPath, this.GetTexture(2)), this.GetText(3).ShowTextNew(e.Title), this.GetText(4).ShowTextNew(e.AttributesDescription), this.GetText(5).ShowTextNew(e.Tips)
+        this.SetTextureByPath(e.CardPath, this.GetTexture(2)), this.GetText(3)
+            .ShowTextNew(e.Title), this.GetText(4)
+            .ShowTextNew(e.AttributesDescription), this.GetText(5)
+            .ShowTextNew(e.Tips)
     }
     uGe(e) {
         var t = this.p5i.CurCardId,

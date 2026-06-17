@@ -11,10 +11,12 @@ class DisableExploreSkill {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsDisableExploreSkill(t, e) {
-        return (e || new DisableExploreSkill).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new DisableExploreSkill)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDisableExploreSkill(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DisableExploreSkill).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DisableExploreSkill)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     placeTemporaryTeleport() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -34,7 +36,9 @@ class DisableExploreSkill {
     }
     exploreSkillListArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startDisableExploreSkill(t) {
         t.startObject(3)
@@ -60,7 +64,9 @@ class DisableExploreSkill {
         return t.endObject()
     }
     static createDisableExploreSkill(t, e, i, l) {
-        return DisableExploreSkill.startDisableExploreSkill(t), DisableExploreSkill.addPlaceTemporaryTeleport(t, e), DisableExploreSkill.addIsComplementary(t, i), DisableExploreSkill.addExploreSkillList(t, l), DisableExploreSkill.endDisableExploreSkill(t)
+        return DisableExploreSkill.startDisableExploreSkill(t), DisableExploreSkill.addPlaceTemporaryTeleport(t, e),
+            DisableExploreSkill.addIsComplementary(t, i), DisableExploreSkill.addExploreSkillList(t, l),
+            DisableExploreSkill.endDisableExploreSkill(t)
     }
 }
 exports.DisableExploreSkill = DisableExploreSkill;

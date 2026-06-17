@@ -11,10 +11,12 @@ class StopSceneItemMove {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsStopSceneItemMove(t, e) {
-        return (e || new StopSceneItemMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new StopSceneItemMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStopSceneItemMove(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new StopSceneItemMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new StopSceneItemMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityIds(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class StopSceneItemMove {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     stopType(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -53,7 +57,8 @@ class StopSceneItemMove {
         return t.endObject()
     }
     static createStopSceneItemMove(t, e, s) {
-        return StopSceneItemMove.startStopSceneItemMove(t), StopSceneItemMove.addEntityIds(t, e), StopSceneItemMove.addStopType(t, s), StopSceneItemMove.endStopSceneItemMove(t)
+        return StopSceneItemMove.startStopSceneItemMove(t), StopSceneItemMove.addEntityIds(t, e), StopSceneItemMove
+            .addStopType(t, s), StopSceneItemMove.endStopSceneItemMove(t)
     }
 }
 exports.StopSceneItemMove = StopSceneItemMove;

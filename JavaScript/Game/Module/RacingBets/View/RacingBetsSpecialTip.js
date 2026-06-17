@@ -22,7 +22,8 @@ class RacingBetsSpecialTip extends UiViewBase_1.UiViewBase {
             a = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e.Name),
             e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(e.ActivateDesc),
             a = ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Dango_InGame_SkillActivated", a, e);
-        this.GetText(1).SetText(a)
+        this.GetText(1)
+            .SetText(a)
     }
     OnAfterPlayStartSequence() {
         TimerSystem_1.TimerSystem.Next(() => {

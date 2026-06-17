@@ -30,7 +30,8 @@ class BattleUiConfig extends ConfigBase_1.ConfigBase {
         return GamepadKeyByKeyName_1.configGamepadKeyByKeyName.GetConfig(e)
     }
     GetPropertyType(e) {
-        return BasePropertyById_1.configBasePropertyById.GetConfig(e).ElementPropertyType
+        return BasePropertyById_1.configBasePropertyById.GetConfig(e)
+            .ElementPropertyType
     }
     GetThreadColor(e, r) {
         if (0 === r || 2 === r) return ModelManager_1.ModelManager.BattleUiModel.ThreatLevelColor3;
@@ -39,7 +40,9 @@ class BattleUiConfig extends ConfigBase_1.ConfigBase {
             n = ModelManager_1.ModelManager.BattleUiModel.ThreatLevel3;
         let o = void 0;
         r -= e;
-        return o = a <= r ? ModelManager_1.ModelManager.BattleUiModel.ThreatLevelColor3 : r < a && n <= r ? ModelManager_1.ModelManager.BattleUiModel.ThreatLevelColor2 : ModelManager_1.ModelManager.BattleUiModel.ThreatLevelColor1
+        return o = a <= r ? ModelManager_1.ModelManager.BattleUiModel.ThreatLevelColor3 : r < a && n <= r ?
+            ModelManager_1.ModelManager.BattleUiModel.ThreatLevelColor2 : ModelManager_1.ModelManager
+            .BattleUiModel.ThreatLevelColor1
     }
     GetAllHeadIconEnergyBarConfig() {
         return HeadIconEnergyBarAll_1.configHeadIconEnergyBarAll.GetConfigList()

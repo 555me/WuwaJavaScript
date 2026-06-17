@@ -19,7 +19,10 @@ class RogueBattleFetterLvUpItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.pvu = new FetterItem, t.push(this.pvu.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.vvu = new FetterItem, t.push(this.vvu.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(t)
+        this.pvu = new FetterItem, t.push(this.pvu.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner())), this.vvu = new FetterItem, t.push(this.vvu.CreateThenShowByActorAsync(this
+            .GetItem(2)
+            .GetOwner())), await Promise.all(t)
     }
     Refresh(t, e, r) {
         var i = t.OldRoleBondInfo,
@@ -53,7 +56,11 @@ class FetterItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t) {
         var e, r = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResBond(t.Id),
             i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetBondLvConfigByLv(t.Lv);
-        r && i && ((e = this.GetTexture(1)).SetChangeColor(0 === t.Lv, e.changeColor), this.SetTextureShowUntilLoaded(r.Icon, e), r = this.GetSprite(0), e = UE.Color.FromHex(i.LvColor), r.SetColor(e), r.SetUIActive(0 < t.Lv), this.GetText(2).SetText(t.Star.toString()))
+        r && i && ((e = this.GetTexture(1))
+            .SetChangeColor(0 === t.Lv, e.changeColor), this.SetTextureShowUntilLoaded(r.Icon, e), r = this
+            .GetSprite(0), e = UE.Color.FromHex(i.LvColor), r.SetColor(e), r.SetUIActive(0 < t.Lv), this
+            .GetText(2)
+            .SetText(t.Star.toString()))
     }
 }
 //# sourceMappingURL=RogueBattleFetterLvUpItem.js.map

@@ -16,11 +16,17 @@ class MotorFightItemData {
     }
     get HasItemRedDot() {
         var t;
-        return !(!this.IsUnLock || (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightItemClicked)) && t.has(this.Id))
+        return !(!this.IsUnLock || (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.MotorFightItemClicked)) && t.has(this.Id))
     }
     ReadItemRedDot() {
         var t;
-        this.IsUnLock && ((t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightItemClicked)) ? (t.add(this.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightItemClicked, t)) : LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightItemClicked, new Set([this.Id])))
+        this.IsUnLock && ((t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .MotorFightItemClicked)) ? (t.add(this.Id), LocalStorage_1.LocalStorage.SetPlayer(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightItemClicked, t)) : LocalStorage_1
+            .LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightItemClicked, new Set([
+                this.Id
+            ])))
     }
     get Id() {
         return this.Lo.Id

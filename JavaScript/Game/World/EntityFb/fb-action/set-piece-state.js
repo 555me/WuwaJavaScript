@@ -12,10 +12,12 @@ class SetPieceState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetPieceState(t, e) {
-        return (e || new SetPieceState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetPieceState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetPieceState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetPieceState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetPieceState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class SetPieceState {
     }
     pieceState(t, e) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (e || new jigsaw_piece_js_1.JigsawPiece).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new jigsaw_piece_js_1.JigsawPiece)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     pieceStateLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,8 @@ class SetPieceState {
         return t.endObject()
     }
     static createSetPieceState(t, e, i, s) {
-        return SetPieceState.startSetPieceState(t), SetPieceState.addType(t, e), SetPieceState.addEntityId(t, i), SetPieceState.addPieceState(t, s), SetPieceState.endSetPieceState(t)
+        return SetPieceState.startSetPieceState(t), SetPieceState.addType(t, e), SetPieceState.addEntityId(t, i),
+            SetPieceState.addPieceState(t, s), SetPieceState.endSetPieceState(t)
     }
 }
 exports.SetPieceState = SetPieceState;

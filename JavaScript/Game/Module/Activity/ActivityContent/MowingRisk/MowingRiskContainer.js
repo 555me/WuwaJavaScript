@@ -15,7 +15,8 @@ class MowingRiskSortedMap {
     }
     Set(s) {
         if (this.a9a.has(s[this.n9a])) {
-            for (let t = 0; t < this.s9a.length; t++) this.s9a[t][this.n9a] === s[this.n9a] && this.s9a.splice(t, 1, s);
+            for (let t = 0; t < this.s9a.length; t++) this.s9a[t][this.n9a] === s[this.n9a] && this.s9a.splice(t, 1,
+                s);
             this.a9a.set(s[this.n9a], s)
         } else this.qp(s)
     }

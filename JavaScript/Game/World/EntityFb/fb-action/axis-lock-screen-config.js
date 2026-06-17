@@ -11,10 +11,12 @@ class AxisLockScreenConfig {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsAxisLockScreenConfig(e, i) {
-        return (i || new AxisLockScreenConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new AxisLockScreenConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsAxisLockScreenConfig(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AxisLockScreenConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AxisLockScreenConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     triggerAngle() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class AxisLockScreenConfig {
         return e.endObject()
     }
     static createAxisLockScreenConfig(e, i, t, s) {
-        return AxisLockScreenConfig.startAxisLockScreenConfig(e), AxisLockScreenConfig.addTriggerAngle(e, i), AxisLockScreenConfig.addFadeInTime(e, t), AxisLockScreenConfig.addFadeOutTime(e, s), AxisLockScreenConfig.endAxisLockScreenConfig(e)
+        return AxisLockScreenConfig.startAxisLockScreenConfig(e), AxisLockScreenConfig.addTriggerAngle(e, i),
+            AxisLockScreenConfig.addFadeInTime(e, t), AxisLockScreenConfig.addFadeOutTime(e, s),
+            AxisLockScreenConfig.endAxisLockScreenConfig(e)
     }
 }
 exports.AxisLockScreenConfig = AxisLockScreenConfig;

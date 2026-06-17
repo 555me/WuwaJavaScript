@@ -12,10 +12,12 @@ class JigsawItem {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsJigsawItem(t, i) {
-        return (i || new JigsawItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new JigsawItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsJigsawItem(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new JigsawItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new JigsawItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class JigsawItem {
         return t.endObject()
     }
     static createJigsawItem(t, i, s, e) {
-        return JigsawItem.startJigsawItem(t), JigsawItem.addDisabled(t, i), JigsawItem.addFillCfgType(t, s), JigsawItem.addFillCfg(t, e), JigsawItem.endJigsawItem(t)
+        return JigsawItem.startJigsawItem(t), JigsawItem.addDisabled(t, i), JigsawItem.addFillCfgType(t, s),
+            JigsawItem.addFillCfg(t, e), JigsawItem.endJigsawItem(t)
     }
 }
 exports.JigsawItem = JigsawItem;

@@ -25,7 +25,8 @@ function unionListToUnionEntityBatch(t, n, i) {
         default:
             return
     }
-}! function(t) {
+}! function (t) {
     t[t.NONE = 0] = "NONE", t[t.EntityListBatch = 1] = "EntityListBatch"
-}(UnionEntityBatch = exports.UnionEntityBatch || (exports.UnionEntityBatch = {})), exports.unionToUnionEntityBatch = unionToUnionEntityBatch, exports.unionListToUnionEntityBatch = unionListToUnionEntityBatch;
+}(UnionEntityBatch = exports.UnionEntityBatch || (exports.UnionEntityBatch = {})), exports.unionToUnionEntityBatch =
+    unionToUnionEntityBatch, exports.unionListToUnionEntityBatch = unionListToUnionEntityBatch;
 //# sourceMappingURL=union-entity-batch.js.map

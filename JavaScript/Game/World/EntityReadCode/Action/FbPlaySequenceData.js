@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbSequenceFrameEvent_1 = require("./FbSequenceFrameEvent");
 class FbPlaySequenceData {
     constructor(t) {
-        this.FbDataInternal = t, this.Hdh = !1, this.Xdr = void 0, this.Pdh = !1, this.Udh = !1, this.tmh = !1, this.imh = !1, this.rmh = !1, this.omh = !1, this.nmh = !1, this.smh = void 0, this.amh = !1, this.hmh = !1
+        this.FbDataInternal = t, this.Hdh = !1, this.Xdr = void 0, this.Pdh = !1, this.Udh = !1, this.tmh = !1, this
+            .imh = !1, this.rmh = !1, this.omh = !1, this.nmh = !1, this.smh = void 0, this.amh = !1, this.hmh = !1
     }
     static Create(t) {
         if (t) return new FbPlaySequenceData(t)

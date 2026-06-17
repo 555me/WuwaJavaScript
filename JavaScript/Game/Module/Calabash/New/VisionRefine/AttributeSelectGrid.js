@@ -22,23 +22,33 @@ class AttributeSelectGrid extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetItem(3).SetUIActive(!1), this.GetExtendToggle(1).CanExecuteChange.Unbind(), this.GetExtendToggle(1).SetToggleState(2), this.GetExtendToggle(1).CanExecuteChange.Bind(this.Lke)
+        this.GetItem(3)
+            .SetUIActive(!1), this.GetExtendToggle(1)
+            .CanExecuteChange.Unbind(), this.GetExtendToggle(1)
+            .SetToggleState(2), this.GetExtendToggle(1)
+            .CanExecuteChange.Bind(this.Lke)
     }
     Refresh(t, i, s) {
         this.v1c = t;
         var e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t.PropIndexId),
-            r = (this.GetText(0).ShowTextNew(e.Name), this.GetTexture(2)),
-            e = (this.SetTextureShowUntilLoaded(e.Icon, r), r.SetChangeColor(!0, r.changeColor), this.GetItem(3).SetUIActive(t.IsRecommend), i ? 1 : 0);
-        this.GetExtendToggle(1).SetToggleState(e)
+            r = (this.GetText(0)
+                .ShowTextNew(e.Name), this.GetTexture(2)),
+            e = (this.SetTextureShowUntilLoaded(e.Icon, r), r.SetChangeColor(!0, r.changeColor), this.GetItem(3)
+                .SetUIActive(t.IsRecommend), i ? 1 : 0);
+        this.GetExtendToggle(1)
+            .SetToggleState(e)
     }
     OnSelected(t) {
-        this.GetExtendToggle(1).SetToggleState(1, !1)
+        this.GetExtendToggle(1)
+            .SetToggleState(1, !1)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(1).SetToggleState(0, !1)
+        this.GetExtendToggle(1)
+            .SetToggleState(0, !1)
     }
     OnBeforeDestroy() {
-        this.GetExtendToggle(1).CanExecuteChange.Unbind()
+        this.GetExtendToggle(1)
+            .CanExecuteChange.Unbind()
     }
 }
 exports.AttributeSelectGrid = AttributeSelectGrid;

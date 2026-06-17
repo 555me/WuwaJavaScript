@@ -20,31 +20,39 @@ const puerts_1 = require("puerts"),
     fightAreaBegin = 3;
 class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Nbp = void 0, this.Vbp = void 0, this.Hbp = [], this.KX0 = new Map, this.jbp = void 0, this.$bp = void 0, this.Gbp = void 0, this.Wbp = new Map, this.QX0 = new Map, this.XX0 = new Map, this.Kbp = void 0, this.Qbp = 0, this.Xbp = 0, this.Ybp = 0, this.zbp = 0, this.Jbp = void 0, this.Zbp = void 0, this.ewp = {
-            MinX: 0,
-            MaxX: 0,
-            MinY: 0,
-            MaxY: 0
-        }, this.twp = {
-            MinX: 0,
-            MaxX: 0,
-            MinY: 0,
-            MaxY: 0
-        }, this.iwp = t => {
-            this.rwp();
-            t = t.pointerPosition, t = this.owp(t.X, t.Y);
-            this.Qbp = t.X, this.Xbp = t.Y, this.Ybp = 0, this.zbp = 0
-        }, this.nwp = t => {
-            var i, e, s;
-            this.Kbp && (t = t.pointerPosition, s = (t = this.owp(t.X, t.Y)).X - this.Qbp, i = t.Y - this.Xbp, this.Qbp = t.X, this.Xbp = t.Y, this.Ybp = s, this.zbp = i, 0 == s && 0 == i || (t = this.Kbp.GetAnchorOffset(), e = this.twp, s = QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue(t.X + s, e.MinX, e.MaxX), t = QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue(t.Y + i, e.MinY, e.MaxY), this.Kbp.SetAnchorOffset(new UE.Vector2D(s, t)), this.Vh0()))
-        }, this.swp = t => {
-            this.BCa()
-        }, this.awp = t => {
-            this.Kbp?.SetAnchorOffset(t), this.Vh0()
-        }, this.Obp = i => {
-            for (let t = 0; t < this.Nbp.length; t++) this.Vbp[t].RefreshSelected(this.Nbp[t] === i);
-            this.PanMapToCenterOnComponent(i), this.Gbp?.(i)
-        }
+        super(...arguments), this.Nbp = void 0, this.Vbp = void 0, this.Hbp = [], this.KX0 = new Map, this.jbp =
+            void 0, this.$bp = void 0, this.Gbp = void 0, this.Wbp = new Map, this.QX0 = new Map, this.XX0 =
+            new Map, this.Kbp = void 0, this.Qbp = 0, this.Xbp = 0, this.Ybp = 0, this.zbp = 0, this.Jbp =
+            void 0, this.Zbp = void 0, this.ewp = {
+                MinX: 0,
+                MaxX: 0,
+                MinY: 0,
+                MaxY: 0
+            }, this.twp = {
+                MinX: 0,
+                MaxX: 0,
+                MinY: 0,
+                MaxY: 0
+            }, this.iwp = t => {
+                this.rwp();
+                t = t.pointerPosition, t = this.owp(t.X, t.Y);
+                this.Qbp = t.X, this.Xbp = t.Y, this.Ybp = 0, this.zbp = 0
+            }, this.nwp = t => {
+                var i, e, s;
+                this.Kbp && (t = t.pointerPosition, s = (t = this.owp(t.X, t.Y))
+                    .X - this.Qbp, i = t.Y - this.Xbp, this.Qbp = t.X, this.Xbp = t.Y, this.Ybp = s, this
+                    .zbp = i, 0 == s && 0 == i || (t = this.Kbp.GetAnchorOffset(), e = this.twp, s =
+                        QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue(t.X + s, e.MinX, e.MaxX), t =
+                        QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue(t.Y + i, e.MinY, e.MaxY), this
+                        .Kbp.SetAnchorOffset(new UE.Vector2D(s, t)), this.Vh0()))
+            }, this.swp = t => {
+                this.BCa()
+            }, this.awp = t => {
+                this.Kbp?.SetAnchorOffset(t), this.Vh0()
+            }, this.Obp = i => {
+                for (let t = 0; t < this.Nbp.length; t++) this.Vbp[t].RefreshSelected(this.Nbp[t] === i);
+                this.PanMapToCenterOnComponent(i), this.Gbp?.(i)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -68,7 +76,8 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
     RefreshFightArea(i) {
         for (let t = 0; t < QuestMultiLineDefine_1.FIGHT_AREA_MAX; t++) {
             var e = fightAreaBegin + t;
-            this.GetItem(e)?.SetUIActive(!!i.get(t + 1))
+            this.GetItem(e)
+                ?.SetUIActive(!!i.get(t + 1))
         }
     }
     OnBeforeDestroy() {
@@ -76,12 +85,21 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
     }
     hwp() {
         var t, i;
-        this.Kbp = this.GetItem(0), this.Kbp && (t = this.Kbp.GetOwner()?.GetComponentByClass(UE.UIDraggableComponent.StaticClass())) && ((i = this.GetTexture(1)) && i.SetUIRelativeScale3D(new UE.Vector(QuestMultiLineDefine_1.MAP_TEXTURE_SCALE, QuestMultiLineDefine_1.MAP_TEXTURE_SCALE, QuestMultiLineDefine_1.MAP_TEXTURE_SCALE)), this._wp(), this.Zbp = (0, puerts_1.toManualReleaseDelegate)(this.awp), t.OnPointerBeginDragCallBack.Bind(this.iwp), t.OnPointerDragCallBack.Bind(this.nwp), t.OnPointerEndDragCallBack.Bind(this.swp), t.OnPointerCancelCallBack.Bind(this.swp))
+        this.Kbp = this.GetItem(0), this.Kbp && (t = this.Kbp.GetOwner()
+            ?.GetComponentByClass(UE.UIDraggableComponent.StaticClass())) && ((i = this.GetTexture(1)) && i
+            .SetUIRelativeScale3D(new UE.Vector(QuestMultiLineDefine_1.MAP_TEXTURE_SCALE,
+                QuestMultiLineDefine_1.MAP_TEXTURE_SCALE, QuestMultiLineDefine_1.MAP_TEXTURE_SCALE)), this
+            ._wp(), this.Zbp = (0, puerts_1.toManualReleaseDelegate)(this.awp), t.OnPointerBeginDragCallBack
+            .Bind(this.iwp), t.OnPointerDragCallBack.Bind(this.nwp), t.OnPointerEndDragCallBack.Bind(this
+                .swp), t.OnPointerCancelCallBack.Bind(this.swp))
     }
     _wp() {
-        var t = Math.max(0, CommonParamById_1.configCommonParamById.GetIntConfig("QuestMultiLineDragOffsetX") ?? 100),
-            i = Math.max(0, CommonParamById_1.configCommonParamById.GetIntConfig("QuestMultiLineDragOffsetY") ?? 100),
-            t = (this.ewp.MinX = -t, this.ewp.MaxX = t, this.ewp.MinY = -i, this.ewp.MaxY = i, t + QuestMultiLineDefine_1.MAP_DRAG_REBOUND_X),
+        var t = Math.max(0, CommonParamById_1.configCommonParamById.GetIntConfig("QuestMultiLineDragOffsetX") ??
+                100),
+            i = Math.max(0, CommonParamById_1.configCommonParamById.GetIntConfig("QuestMultiLineDragOffsetY") ??
+                100),
+            t = (this.ewp.MinX = -t, this.ewp.MaxX = t, this.ewp.MinY = -i, this.ewp.MaxY = i, t +
+                QuestMultiLineDefine_1.MAP_DRAG_REBOUND_X),
             i = i + QuestMultiLineDefine_1.MAP_DRAG_REBOUND_Y;
         this.twp.MinX = -t, this.twp.MaxX = t, this.twp.MinY = -i, this.twp.MaxY = i
     }
@@ -91,7 +109,14 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
     }
     BCa() {
         var t, i, e, s, n;
-        this.Kbp && (t = this.Kbp.GetAnchorOffset(), s = this.ewp, n = 0 !== this.Ybp || 0 !== this.zbp, i = t.X + this.Ybp * QuestMultiLineDefine_1.MAP_DRAG_INERTIA_MULTIPLIER, e = t.Y + this.zbp * QuestMultiLineDefine_1.MAP_DRAG_INERTIA_MULTIPLIER, i = QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue(i, s.MinX, s.MaxX), e = QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue(e, s.MinY, s.MaxY), t.X !== i || t.Y !== e) && (s = n ? QuestMultiLineDefine_1.MAP_DRAG_INERTIA_DURATION : QuestMultiLineDefine_1.MAP_DRAG_BOUNCE_DURATION, this.rwp(), n = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this.Zbp, t, new UE.Vector2D(i, e), s, 0, 2)) && (this.Jbp = n)
+        this.Kbp && (t = this.Kbp.GetAnchorOffset(), s = this.ewp, n = 0 !== this.Ybp || 0 !== this.zbp, i = t
+            .X + this.Ybp * QuestMultiLineDefine_1.MAP_DRAG_INERTIA_MULTIPLIER, e = t.Y + this.zbp *
+            QuestMultiLineDefine_1.MAP_DRAG_INERTIA_MULTIPLIER, i = QuestMultiLineUtils_1
+            .QuestMultiLineUtils.ClampValue(i, s.MinX, s.MaxX), e = QuestMultiLineUtils_1
+            .QuestMultiLineUtils.ClampValue(e, s.MinY, s.MaxY), t.X !== i || t.Y !== e) && (s = n ?
+            QuestMultiLineDefine_1.MAP_DRAG_INERTIA_DURATION : QuestMultiLineDefine_1
+            .MAP_DRAG_BOUNCE_DURATION, this.rwp(), n = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData
+                .World, this.Zbp, t, new UE.Vector2D(i, e), s, 0, 2)) && (this.Jbp = n)
     }
     rwp() {
         this.Jbp && (this.Jbp.Kill(), this.Jbp = void 0)
@@ -126,16 +151,20 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
             i.push(s.CreateThenShowByResourceIdAsync("PnlMissionMapRoleItem", this.$bp, !0)), this.Vbp.push(s)
         }
         await Promise.all(i);
-        for (let t = 0; t < this.Nbp.length; t++) this.Vbp[t].RefreshComponent(this.Nbp[t]), this.Vbp[t].SetComponentFunction(this.Obp)
+        for (let t = 0; t < this.Nbp.length; t++) this.Vbp[t].RefreshComponent(this.Nbp[t]), this.Vbp[t]
+            .SetComponentFunction(this.Obp)
     }
     async DrawComponentMovePath(t) {
         await this.cwp();
         t = await Promise.all(t.map(async t => {
             var i, e;
-            if (0 < t.AnimMovePoint?.length) return i = LguiUtil_1.LguiUtil.CopyItem(this.jbp, this.$bp), await (e = new QuestMultiLinePathItem_1.QuestMultiLinePathItem).CreateByActorAsync(i.GetOwner()), e.DrawPath(t), {
-                Component: t,
-                Item: e
-            }
+            if (0 < t.AnimMovePoint?.length) return i = LguiUtil_1.LguiUtil.CopyItem(this.jbp,
+                    this.$bp), await (e = new QuestMultiLinePathItem_1
+                    .QuestMultiLinePathItem)
+                .CreateByActorAsync(i.GetOwner()), e.DrawPath(t), {
+                    Component: t,
+                    Item: e
+                }
         }));
         this.Hbp = [], this.KX0.clear();
         for (const i of t) i && (this.Hbp.push(i.Item), this.KX0.set(i.Component.Id, i.Item))
@@ -148,14 +177,16 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
     }
     PlayComponentMoveAlongPath(t, e, s) {
         const n = t.Id;
-        this.Wbp.get(n)?.Remove(), this.Wbp.delete(n);
+        this.Wbp.get(n)
+            ?.Remove(), this.Wbp.delete(n);
         var e = "number" == typeof e ? e : t.MoveSpeed,
             i = this.Nbp?.findIndex(t => t.Id === n) ?? -1;
         if (!(i < 0) && this.Vbp?.[i]) {
             t = t.AnimMovePoint;
             if (t?.length) {
                 const h = new CatmullRomCurve_1.CatmullRomCurve(t),
-                    r = CatmullRomCurve_1.CatmullRomCurve.CreateArcLengthLookup(h, QuestMultiLineDefine_1.PATH_POINT_COUNT),
+                    r = CatmullRomCurve_1.CatmullRomCurve.CreateArcLengthLookup(h, QuestMultiLineDefine_1
+                        .PATH_POINT_COUNT),
                     o = this.Vbp[i].GetRootItem(),
                     a = t => {
                         t = h.GetPoint(t);
@@ -170,10 +201,13 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
                         const l = e / QuestMultiLineDefine_1.MILLISECONDS_PER_SECOND;
                         let i = 0;
                         t = TimerSystem_1.TimerSystem.Forever(t => {
-                            i = Math.min(u, i + l * t);
-                            t = CatmullRomCurve_1.CatmullRomCurve.GetParameterByArcLength(r, i), a(t), t = i >= u;
-                            t && (this.Wbp.get(n)?.Remove(), this.Wbp.delete(n), s?.())
-                        }, TimerSystem_1.MIN_TIME, 1, void 0, "QuestMultiLineMapPanel.ComponentMoveCatmullRom");
+                                i = Math.min(u, i + l * t);
+                                t = CatmullRomCurve_1.CatmullRomCurve.GetParameterByArcLength(r, i), a(t),
+                                    t = i >= u;
+                                t && (this.Wbp.get(n)
+                                    ?.Remove(), this.Wbp.delete(n), s?.())
+                            }, TimerSystem_1.MIN_TIME, 1, void 0,
+                            "QuestMultiLineMapPanel.ComponentMoveCatmullRom");
                         t && this.Wbp.set(n, t)
                     }
                 }
@@ -196,12 +230,16 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
         if (this.Vbp)
             for (const t of this.Vbp) t.SetVisibleForAnim(!1);
         for (const i of this.Hbp) i.SetVisibleForAnim(!1);
-        for (let t = 0; t < QuestMultiLineDefine_1.FIGHT_AREA_MAX; t++) this.GetItem(fightAreaBegin + t)?.SetUIActive(!1);
-        this.GetUiNiagara(9)?.SetUIActive(!1)
+        for (let t = 0; t < QuestMultiLineDefine_1.FIGHT_AREA_MAX; t++) this.GetItem(fightAreaBegin + t)
+            ?.SetUIActive(!1);
+        this.GetUiNiagara(9)
+            ?.SetUIActive(!1)
     }
     async PlayComponentAppearAsync(t) {
         var i = this.YX0(t.Id);
-        i && ((t = t.AnimMovePoint) && 2 <= t.length && (t = new CatmullRomCurve_1.CatmullRomCurve(t).GetPoint(0), i.GetRootItem().SetAnchorOffset(new UE.Vector2D(t.X, t.Y))), await i.PlayAppearAsync())
+        i && ((t = t.AnimMovePoint) && 2 <= t.length && (t = new CatmullRomCurve_1.CatmullRomCurve(t)
+            .GetPoint(0), i.GetRootItem()
+            .SetAnchorOffset(new UE.Vector2D(t.X, t.Y))), await i.PlayAppearAsync())
     }
     async PlayPathAppearAsync(n) {
         const h = this.KX0.get(n.Id);
@@ -231,12 +269,14 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
                 s || (s = !0, this.QX0.delete(i), t())
             };
             this.QX0.set(i, n), this.PlayComponentMoveAlongPath(h, r, () => {
-                this.KX0.get(i)?.SetVisibleForAnim(!1), n()
+                this.KX0.get(i)
+                    ?.SetVisibleForAnim(!1), n()
             })
         })
     }
     ShowFightArea(t) {
-        t < 1 || t > QuestMultiLineDefine_1.FIGHT_AREA_MAX || this.GetItem(fightAreaBegin + (t - 1))?.SetUIActive(!0)
+        t < 1 || t > QuestMultiLineDefine_1.FIGHT_AREA_MAX || this.GetItem(fightAreaBegin + (t - 1))
+            ?.SetUIActive(!0)
     }
     ShowScreenEffectInstant(t) {
         this.RefreshFullScreenNiagara(!!t, t)
@@ -250,18 +290,23 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
             n = s.GetPivot();
         var h = s.GetLGUISpaceAbsolutePositionByPivot(new UE.Vector2D(0, 0)),
             r = s.GetLGUISpaceAbsolutePositionByPivot(new UE.Vector2D(1, 1)),
-            e = this.Vbp[e].GetRootItem().GetLGUISpaceCenterAbsolutePosition(),
+            e = this.Vbp[e].GetRootItem()
+            .GetLGUISpaceCenterAbsolutePosition(),
             o = r.X - h.X,
             r = r.Y - h.Y;
-        return Math.abs(o) < .001 || Math.abs(r) < .001 ? t : (t = new UE.Vector2D(QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue((e.X - h.X) / o, 0, 1), QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue((e.Y - h.Y) / r, 0, 1)), s.SetPivot(t), () => {
+        return Math.abs(o) < .001 || Math.abs(r) < .001 ? t : (t = new UE.Vector2D(QuestMultiLineUtils_1
+            .QuestMultiLineUtils.ClampValue((e.X - h.X) / o, 0, 1), QuestMultiLineUtils_1
+            .QuestMultiLineUtils.ClampValue((e.Y - h.Y) / r, 0, 1)), s.SetPivot(t), () => {
             this.Kbp === s && s.SetPivot(n)
         })
     }
     async PanMapToCenterOnComponentAsync(t, i = !0) {
         this.PanMapToCenterOnComponent(t, i), await new Promise(t => {
             TimerSystem_1.TimerSystem.Delay(() => {
-                t()
-            }, Math.round(QuestMultiLineDefine_1.MAP_CENTER_ON_COMPONENT_DURATION * QuestMultiLineDefine_1.MILLISECONDS_PER_SECOND), void 0, "QuestMultiLineMapPanel.PanMapToCenterOnComponentAsync")
+                    t()
+                }, Math.round(QuestMultiLineDefine_1.MAP_CENTER_ON_COMPONENT_DURATION *
+                    QuestMultiLineDefine_1.MILLISECONDS_PER_SECOND), void 0,
+                "QuestMultiLineMapPanel.PanMapToCenterOnComponentAsync")
         })
     }
     PlayAllComponentsAppearStart() {
@@ -291,7 +336,8 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
         if (this.Kbp && UiLayer_1.UiLayer.UiRootItem) {
             var s = this.Nbp?.findIndex(t => t.Id === i.Id) ?? -1;
             if (!(s < 0) && this.Vbp?.[s]) {
-                var s = this.Vbp[s].GetRootItem().GetLGUISpaceCenterAbsolutePosition(),
+                var s = this.Vbp[s].GetRootItem()
+                    .GetLGUISpaceCenterAbsolutePosition(),
                     n = UiLayer_1.UiLayer.UiRootItem.GetLGUISpaceCenterAbsolutePosition(),
                     h = n.X - s.X,
                     n = n.Y - s.Y;
@@ -300,7 +346,12 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase {
                     s = this.Kbp.GetAnchorOffset();
                     let t = s.X + h,
                         i = s.Y + n;
-                    e && (h = this.ewp, t = QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue(t, h.MinX, h.MaxX), i = QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue(i, h.MinY, h.MaxY)), s.X === t && s.Y === i || (this.Zbp ? (n = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this.Zbp, s, new UE.Vector2D(t, i), QuestMultiLineDefine_1.MAP_CENTER_ON_COMPONENT_DURATION, 0, 5)) && (this.Jbp = n) : this.Kbp.SetAnchorOffset(new UE.Vector2D(t, i)))
+                    e && (h = this.ewp, t = QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue(t, h.MinX, h
+                        .MaxX), i = QuestMultiLineUtils_1.QuestMultiLineUtils.ClampValue(i, h.MinY, h
+                        .MaxY)), s.X === t && s.Y === i || (this.Zbp ? (n = UE.LTweenBPLibrary.Vector2To(
+                        GlobalData_1.GlobalData.World, this.Zbp, s, new UE.Vector2D(t, i),
+                        QuestMultiLineDefine_1.MAP_CENTER_ON_COMPONENT_DURATION, 0, 5)) && (this.Jbp =
+                        n) : this.Kbp.SetAnchorOffset(new UE.Vector2D(t, i)))
                 }
             }
         }

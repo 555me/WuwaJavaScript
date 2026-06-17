@@ -6,5 +6,6 @@ class CampUtils {
     static GetCampRelationship(t, s) {
         return this.Camp[t][s]
     }
-}(exports.CampUtils = CampUtils).Camp = new Array;
+}(exports.CampUtils = CampUtils)
+.Camp = new Array;
 //# sourceMappingURL=CampUtils.js.map

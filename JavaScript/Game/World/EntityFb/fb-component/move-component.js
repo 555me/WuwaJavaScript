@@ -11,10 +11,12 @@ class MoveComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsMoveComponent(t, e) {
-        return (e || new MoveComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new MoveComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMoveComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new MoveComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new MoveComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class MoveComponent {
         return t.endObject()
     }
     static createMoveComponent(t, e, o) {
-        return MoveComponent.startMoveComponent(t), MoveComponent.addDisabled(t, e), MoveComponent.addInitSpeed(t, o), MoveComponent.endMoveComponent(t)
+        return MoveComponent.startMoveComponent(t), MoveComponent.addDisabled(t, e), MoveComponent.addInitSpeed(t,
+            o), MoveComponent.endMoveComponent(t)
     }
 }
 exports.MoveComponent = MoveComponent;

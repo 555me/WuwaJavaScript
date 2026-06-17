@@ -11,10 +11,12 @@ class CameraDepthOfField {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCameraDepthOfField(t, e) {
-        return (e || new CameraDepthOfField).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CameraDepthOfField)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCameraDepthOfField(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CameraDepthOfField).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CameraDepthOfField)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     fstop() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class CameraDepthOfField {
         return t.endObject()
     }
     static createCameraDepthOfField(t, e, a, i, r) {
-        return CameraDepthOfField.startCameraDepthOfField(t), CameraDepthOfField.addFstop(t, e), CameraDepthOfField.addDistance(t, a), CameraDepthOfField.addBlurAmount(t, i), CameraDepthOfField.addBlurRadius(t, r), CameraDepthOfField.endCameraDepthOfField(t)
+        return CameraDepthOfField.startCameraDepthOfField(t), CameraDepthOfField.addFstop(t, e), CameraDepthOfField
+            .addDistance(t, a), CameraDepthOfField.addBlurAmount(t, i), CameraDepthOfField.addBlurRadius(t, r),
+            CameraDepthOfField.endCameraDepthOfField(t)
     }
 }
 exports.CameraDepthOfField = CameraDepthOfField;

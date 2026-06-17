@@ -11,10 +11,12 @@ class CountDangoOverTargetLevel {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCountDangoOverTargetLevel(e, t) {
-        return (t || new CountDangoOverTargetLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CountDangoOverTargetLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCountDangoOverTargetLevel(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CountDangoOverTargetLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CountDangoOverTargetLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CountDangoOverTargetLevel {
         return e.endObject()
     }
     static createCountDangoOverTargetLevel(e, t, r, a) {
-        return CountDangoOverTargetLevel.startCountDangoOverTargetLevel(e), CountDangoOverTargetLevel.addType(e, t), CountDangoOverTargetLevel.addTargetNumber(e, r), CountDangoOverTargetLevel.addTargetLevel(e, a), CountDangoOverTargetLevel.endCountDangoOverTargetLevel(e)
+        return CountDangoOverTargetLevel.startCountDangoOverTargetLevel(e), CountDangoOverTargetLevel.addType(e, t),
+            CountDangoOverTargetLevel.addTargetNumber(e, r), CountDangoOverTargetLevel.addTargetLevel(e, a),
+            CountDangoOverTargetLevel.endCountDangoOverTargetLevel(e)
     }
 }
 exports.CountDangoOverTargetLevel = CountDangoOverTargetLevel;

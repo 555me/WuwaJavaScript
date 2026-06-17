@@ -18,10 +18,12 @@ class FishingQuestItemChildItem extends GridProxyAbstract_1.GridProxyAbstract {
         }, this.kqe = () => {
             this.OnClickTaskCallBack?.(this.Wc_, this.GetExtendToggle(4), this.MO_);
             var i = ModelManager_1.ModelManager.FishingQuestModel.CurrentEntrusts.get(this.Wc_) ?? 0;
-            this.GetText(3).SetColor(UE.Color.FromHex(FishingDefine_1.fishingSelectStateColorText[i]))
+            this.GetText(3)
+                .SetColor(UE.Color.FromHex(FishingDefine_1.fishingSelectStateColorText[i]))
         }, this.MO_ = () => {
             var i = ModelManager_1.ModelManager.FishingQuestModel.CurrentEntrusts.get(this.Wc_) ?? 0;
-            this.GetText(3).SetColor(UE.Color.FromHex(FishingDefine_1.fishingStateColorText[i]))
+            this.GetText(3)
+                .SetColor(UE.Color.FromHex(FishingDefine_1.fishingStateColorText[i]))
         }
     }
     OnRegisterComponent() {
@@ -48,7 +50,12 @@ class FishingQuestItemChildItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.OnAddEventListener(), this.GetSprite(11).SetUIActive(!1), this.GetItem(12).SetUIActive(!1), this.GetItem(10).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetExtendToggle(4).SetToggleState(0)
+        this.OnAddEventListener(), this.GetSprite(11)
+            .SetUIActive(!1), this.GetItem(12)
+            .SetUIActive(!1), this.GetItem(10)
+            .SetUIActive(!1), this.GetItem(13)
+            .SetUIActive(!1), this.GetExtendToggle(4)
+            .SetToggleState(0)
     }
     OnBeforeDestroy() {
         this.OnRemoveEventListener()
@@ -66,16 +73,25 @@ class FishingQuestItemChildItem extends GridProxyAbstract_1.GridProxyAbstract {
         if (-1 === this.Wc_) this.mH_();
         else {
             var e, s, h = ConfigManager_1.ConfigManager.FishingConfig.GetFishingEntrust(this.Wc_);
-            if (this.GetText(15).SetUIActive(!1), this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), h.Name), this.GetItem(0).SetUIActive(this.Wc_ === ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust), this.GetItem(5).SetColor(UE.Color.FromHex(FishingDefine_1.fishingQuestPoolColorText[h.EntrustPool])), 0 === h.EntrustType || 1 === h.EntrustType) {
+            if (this.GetText(15)
+                .SetUIActive(!1), this.GetText(2)
+                .SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), h.Name), this.GetItem(0)
+                .SetUIActive(this.Wc_ === ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust),
+                this.GetItem(5)
+                .SetColor(UE.Color.FromHex(FishingDefine_1.fishingQuestPoolColorText[h.EntrustPool])), 0 === h
+                .EntrustType || 1 === h.EntrustType) {
                 let i = 0,
                     t = 0;
                 for ([e, s] of h.EntrustTarget) {
                     var n = ModelManager_1.ModelManager.DockyardModel.GetItemCountByItemId(e);
                     i += s, t += Math.min(n, s)
                 }
-                this.GetText(9).SetText(t + "/" + i)
-            } else 2 === h.EntrustType && this.GetText(9).SetUIActive(!1);
-            this.GetItem(16).SetUIActive(h.IsNight), this.plc()
+                this.GetText(9)
+                    .SetText(t + "/" + i)
+            } else 2 === h.EntrustType && this.GetText(9)
+                .SetUIActive(!1);
+            this.GetItem(16)
+                .SetUIActive(h.IsNight), this.plc()
         }
     }
     plc() {
@@ -84,39 +100,72 @@ class FishingQuestItemChildItem extends GridProxyAbstract_1.GridProxyAbstract {
                 t = i.EntrustPool === FishingDefine_1.FISHING_HIGHT_VALUE_ENTRUST_POOL,
                 e = ModelManager_1.ModelManager.FishingQuestModel.GetEntrustsLockState(this.Wc_);
             if (t) {
-                this.GetItem(1).SetUIActive(e), this.GetText(9).SetUIActive(!e), this.GetItem(6).SetUIActive(!1), this.GetText(3).SetUIActive(!1);
+                this.GetItem(1)
+                    .SetUIActive(e), this.GetText(9)
+                    .SetUIActive(!e), this.GetItem(6)
+                    .SetUIActive(!1), this.GetText(3)
+                    .SetUIActive(!1);
                 for (const s of this.FA_) s.SetUIActive(!1)
             } else {
-                this.GetText(3).SetUIActive(!0);
+                this.GetText(3)
+                    .SetUIActive(!0);
                 i = i.Star;
                 this.NA_(i), this.RefreshStateText()
             }
-            this.u3e(t), this.GetItem(1).SetUIActive(e), this.GetText(9).SetUIActive(!e)
+            this.u3e(t), this.GetItem(1)
+                .SetUIActive(e), this.GetText(9)
+                .SetUIActive(!e)
         }
     }
     RefreshStateText() {
         var i = ModelManager_1.ModelManager.FishingQuestModel.CurrentEntrusts.get(this.Wc_) ?? 0;
-        this.GetText(3).SetUIActive(!0), 1 !== this.GetExtendToggle(4).GetToggleState() ? this.GetText(3).SetColor(UE.Color.FromHex(FishingDefine_1.fishingStateColorText[i])) : this.GetText(3).SetColor(UE.Color.FromHex(FishingDefine_1.fishingSelectStateColorText[i])), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), FishingDefine_1.fishingStateText[i]), this.GetItem(6).SetUIActive(2 === i)
+        this.GetText(3)
+            .SetUIActive(!0), 1 !== this.GetExtendToggle(4)
+            .GetToggleState() ? this.GetText(3)
+            .SetColor(UE.Color.FromHex(FishingDefine_1.fishingStateColorText[i])) : this.GetText(3)
+            .SetColor(UE.Color.FromHex(FishingDefine_1.fishingSelectStateColorText[i])), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(3), FishingDefine_1.fishingStateText[i]), this.GetItem(6)
+            .SetUIActive(2 === i)
     }
     mH_() {
-        this.GetText(15).SetUIActive(!0), this.GetText(2).SetUIActive(!1), this.GetItem(0).SetUIActive(!1), this.GetText(3).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetText(9).SetUIActive(!1), this.GetText(14).SetUIActive(!1), this.GetItem(16).SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetItem(5).SetColor(UE.Color.FromHex(FishingDefine_1.fishingQuestPoolColorText[4]));
+        this.GetText(15)
+            .SetUIActive(!0), this.GetText(2)
+            .SetUIActive(!1), this.GetItem(0)
+            .SetUIActive(!1), this.GetText(3)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1), this.GetText(9)
+            .SetUIActive(!1), this.GetText(14)
+            .SetUIActive(!1), this.GetItem(16)
+            .SetUIActive(!1), this.GetItem(6)
+            .SetUIActive(!1), this.GetItem(5)
+            .SetColor(UE.Color.FromHex(FishingDefine_1.fishingQuestPoolColorText[4]));
         for (const i of this.FA_) i.SetUIActive(!1)
     }
     NA_(t) {
         for (const i of this.FA_) i.SetUIActive(!1);
         for (let i = 0; i < t; i++) {
             var e = this.GetItem(8);
-            i + 1 > this.FA_.length ? ((e = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(13), e)).SetUIActive(!0), this.FA_.push(e)) : this.FA_[i].SetUIActive(!0)
+            i + 1 > this.FA_.length ? ((e = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(13), e))
+                .SetUIActive(!0), this.FA_.push(e)) : this.FA_[i].SetUIActive(!0)
         }
     }
     SelectToggle() {
-        this.GetExtendToggle(4).SetToggleStateForce(1, !1, !0), this.OnClickTaskCallBack?.(this.Wc_, this.GetExtendToggle(4), this.MO_);
+        this.GetExtendToggle(4)
+            .SetToggleStateForce(1, !1, !0), this.OnClickTaskCallBack?.(this.Wc_, this.GetExtendToggle(4), this
+                .MO_);
         var i = ModelManager_1.ModelManager.FishingQuestModel.CurrentEntrusts.get(this.Wc_) ?? 0;
-        this.GetText(3).SetColor(UE.Color.FromHex(FishingDefine_1.fishingSelectStateColorText[i]))
+        this.GetText(3)
+            .SetColor(UE.Color.FromHex(FishingDefine_1.fishingSelectStateColorText[i]))
     }
     u3e(i) {
         var t;
-        i ? (this.GetText(14).SetUIActive(!0), i = TimeUtil_1.TimeUtil.GetNextDayTimeStamp(), t = TimeUtil_1.TimeUtil.GetServerTimeStamp(), (i = Math.ceil((i - t) * TimeUtil_1.TimeUtil.Millisecond / TimeUtil_1.TimeUtil.Hour)) <= 1 ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "FishingEntrustRefreshRemainTimeInOneHour", i) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "FishingEntrustRefreshRemainTime", i)) : this.GetText(14).SetUIActive(!1)
+        i ? (this.GetText(14)
+                .SetUIActive(!0), i = TimeUtil_1.TimeUtil.GetNextDayTimeStamp(), t = TimeUtil_1.TimeUtil
+                .GetServerTimeStamp(), (i = Math.ceil((i - t) * TimeUtil_1.TimeUtil.Millisecond / TimeUtil_1
+                    .TimeUtil.Hour)) <= 1 ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14),
+                    "FishingEntrustRefreshRemainTimeInOneHour", i) : LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                    .GetText(14), "FishingEntrustRefreshRemainTime", i)) : this.GetText(14)
+            .SetUIActive(!1)
     }
 }
 exports.FishingQuestItemChildItem = FishingQuestItemChildItem;

@@ -26,17 +26,20 @@ class BubbleData {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsBubbleData(t, s) {
-        return (s || new BubbleData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new BubbleData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     actionguid(t) {
         var s = this.J7.__offset(this.z7, 4),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     name(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     async () {
         var t = this.J7.__offset(this.z7, 8);
@@ -45,7 +48,8 @@ class BubbleData {
     params(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     actionid() {
         var t = this.J7.__offset(this.z7, 12);

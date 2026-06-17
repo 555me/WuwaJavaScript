@@ -27,10 +27,16 @@ const UE = require("ue"),
 class NewcomerJourneyTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.CNe = void 0, this.bOe = void 0, this.iWg = () => {
-            this.Pe && this.Pe.TaskData.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning && this.Ju()
+            this.Pe && this.Pe.TaskData.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning &&
+                this.Ju()
         }, this.qOe = () => {
             var e;
-            this.Pe && this.CNe && this.Pe.TaskData.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish && 0 < (e = this.CNe.GetChapterTaskList(this.Pe.ChapterId).filter(e => e.TaskData.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish).map(e => e.TaskData.s5n)).length && ActivityNewcomerJourneyController_1.ActivityNewcomerJourneyController.GetTaskReward(this.CNe.Id, e)
+            this.Pe && this.CNe && this.Pe.TaskData.H6n === Protocol_1.Aki.Protocol.Bwu
+                .Proto_ConditionTaskFinish && 0 < (e = this.CNe.GetChapterTaskList(this.Pe.ChapterId)
+                    .filter(e => e.TaskData.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish)
+                    .map(e => e.TaskData.s5n))
+                .length && ActivityNewcomerJourneyController_1.ActivityNewcomerJourneyController
+                .GetTaskReward(this.CNe.Id, e)
         }, this.W2e = () => {
             return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
         }, this.BX0 = new Map([
@@ -70,7 +76,12 @@ class NewcomerJourneyTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
             a = t === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish,
             t = t === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken,
             l = this.Pe.TaskData,
-            l = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TaskText, l?.lMs, l?.j6n), this.jqe(e.DropId, t), this.GetButton(3).RootUIComp.SetUIActive(o), this.GetButton(4).RootUIComp.SetUIActive(a), this.GetItem(5).SetUIActive(t), this.GetItem(9).SetUIActive(2 === e.TaskType), this.a90(e.TaskType));
+            l = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TaskText, l?.lMs, l?.j6n), this.jqe(e
+                    .DropId, t), this.GetButton(3)
+                .RootUIComp.SetUIActive(o), this.GetButton(4)
+                .RootUIComp.SetUIActive(a), this.GetItem(5)
+                .SetUIActive(t), this.GetItem(9)
+                .SetUIActive(2 === e.TaskType), this.a90(e.TaskType));
         this.h90(l)
     }
     jqe(e, r) {
@@ -98,7 +109,8 @@ class NewcomerJourneyTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
                     this.kX0(Number(t));
                     break;
                 case 2:
-                    "RoleRootView" === t ? RoleController_1.RoleController.OpenRoleMainView(0) : UiManager_1.UiManager.OpenView(t);
+                    "RoleRootView" === t ? RoleController_1.RoleController.OpenRoleMainView(0) : UiManager_1
+                        .UiManager.OpenView(t);
                     break;
                 case 3:
                     var e = t;
@@ -142,7 +154,8 @@ class NewcomerJourneyTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
             var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(i.Id);
             if (0 < r.length) return void UiManager_1.UiManager.OpenView("QuestView", r[0].Id)
         }
-        this.BX0.has(e) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(this.BX0.get(e))
+        this.BX0.has(e) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(this.BX0
+            .get(e))
     }
     kX0(e) {
         var e = ConfigManager_1.ConfigManager.MapConfig?.GetConfigMark(e);
@@ -159,13 +172,23 @@ class NewcomerJourneyTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
                 var o, a = ConfigManager_1.ConfigManager.MapConfig.GetConfigMarkMap();
                 let e = Number.MAX_VALUE,
                     r = -1;
-                for (const l of a.values()) l.ObjectType === i && ModelManager_1.ModelManager.MapModel.IsTeleportLocked(l.MarkId) && (o = Vector_1.Vector.Create(), MapUtil_1.MapUtil.GetConfigPosition(l.EntityConfigId, o, l.RelativeDungeonId), o = Vector_1.Vector.DistSquared(t, o), e > o) && (e = o, r = l.MarkId); - 1 !== r && this.kX0(r)
+                for (const l of a.values()) l.ObjectType === i && ModelManager_1.ModelManager.MapModel
+                    .IsTeleportLocked(l.MarkId) && (o = Vector_1.Vector.Create(), MapUtil_1.MapUtil
+                        .GetConfigPosition(l.EntityConfigId, o, l.RelativeDungeonId), o = Vector_1.Vector
+                        .DistSquared(t, o), e > o) && (e = o, r = l.MarkId); - 1 !== r && this.kX0(r)
             }
         }
     }
     l7c(e) {
         var r = e;
-        ModelManager_1.ModelManager.AdventureGuideModel.CheckTargetDungeonTypeCanShow(r) ? ControllerHolder_1.ControllerHolder.AdventureGuideController.OpenGuideView("DisposableChallengeView", Number(e)) : 0 < (e = ConfigManager_1.ConfigManager.AdventureModuleConfig?.GetSecondaryGuideDataConf(r)?.ConditionGroupId ?? 0) && (r = ConditionGroupById_1.configConditionGroupById.GetConfig(e)?.HintText) && !StringUtils_1.StringUtils.IsEmpty(r) ? (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r) ?? "", ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("UnlockCondition", e)) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotOpen")
+        ModelManager_1.ModelManager.AdventureGuideModel.CheckTargetDungeonTypeCanShow(r) ? ControllerHolder_1
+            .ControllerHolder.AdventureGuideController.OpenGuideView("DisposableChallengeView", Number(e)) : 0 <
+            (e = ConfigManager_1.ConfigManager.AdventureModuleConfig?.GetSecondaryGuideDataConf(r)
+                ?.ConditionGroupId ?? 0) && (r = ConditionGroupById_1.configConditionGroupById.GetConfig(e)
+                ?.HintText) && !StringUtils_1.StringUtils.IsEmpty(r) ? (e = MultiTextLang_1.configMultiTextLang
+                .GetLocalTextNew(r) ?? "", ControllerHolder_1.ControllerHolder.GenericPromptController
+                .ShowPromptByCode("UnlockCondition", e)) : ControllerHolder_1.ControllerHolder
+            .GenericPromptController.ShowPromptByCode("NotOpen")
     }
     a90(e) {
         e = 2 === e ? NEWCOMER_JOURNEY_TASK_BG_B : NEWCOMER_JOURNEY_TASK_BG;

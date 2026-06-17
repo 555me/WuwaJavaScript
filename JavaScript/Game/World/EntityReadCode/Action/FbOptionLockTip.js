@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbOptionLockTip = void 0;
 class FbOptionLockTip {
     constructor(t) {
-        this.FbDataInternal = t, this.Y_h = !1, this.z_h = void 0, this.J_h = !1, this.Z_h = void 0, this.ric = !1, this.oic = 0, this.nic = !1, this.sic = 0
+        this.FbDataInternal = t, this.Y_h = !1, this.z_h = void 0, this.J_h = !1, this.Z_h = void 0, this.ric = !1,
+            this.oic = 0, this.nic = !1, this.sic = 0
     }
     static Create(t) {
         if (t) return new FbOptionLockTip(t)

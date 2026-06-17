@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionSetAlertValueType = exports.unionToUnionSetAlertValueType = exports.UnionSetAlertValueType = void 0;
+        value: !0
+    }), exports.unionListToUnionSetAlertValueType = exports.unionToUnionSetAlertValueType = exports
+    .UnionSetAlertValueType = void 0;
 const add_or_sub_alert_value_js_1 = require("../fb-action/add-or-sub-alert-value.js"),
     custom_alert_value_js_1 = require("../fb-action/custom-alert-value.js"),
     max_alert_value_js_1 = require("../fb-action/max-alert-value.js"),
@@ -40,7 +41,10 @@ function unionListToUnionSetAlertValueType(e, t, r) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.AddOrSubAlertValue = 1] = "AddOrSubAlertValue", e[e.CustomAlertValue = 2] = "CustomAlertValue", e[e.MaxAlertValue = 3] = "MaxAlertValue", e[e.MinAlertValue = 4] = "MinAlertValue"
-}(UnionSetAlertValueType = exports.UnionSetAlertValueType || (exports.UnionSetAlertValueType = {})), exports.unionToUnionSetAlertValueType = unionToUnionSetAlertValueType, exports.unionListToUnionSetAlertValueType = unionListToUnionSetAlertValueType;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.AddOrSubAlertValue = 1] = "AddOrSubAlertValue", e[e.CustomAlertValue = 2] =
+        "CustomAlertValue", e[e.MaxAlertValue = 3] = "MaxAlertValue", e[e.MinAlertValue = 4] = "MinAlertValue"
+}(UnionSetAlertValueType = exports.UnionSetAlertValueType || (exports.UnionSetAlertValueType = {})), exports
+    .unionToUnionSetAlertValueType = unionToUnionSetAlertValueType, exports.unionListToUnionSetAlertValueType =
+    unionListToUnionSetAlertValueType;
 //# sourceMappingURL=union-set-alert-value-type.js.map

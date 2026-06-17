@@ -10,7 +10,8 @@ const UE = require("ue"),
     NORMAL_COLOR = "FFFFFF";
 class CipherCircleAttachItem extends AutoAttachItem_1.AutoAttachItem {
     constructor() {
-        super(...arguments), this.fye = 0, this.pye = void 0, this.vye = UE.Color.FromHex(WRONG_COLOR), this.Mye = UE.Color.FromHex(RIGHT_COLOR), this.Eye = UE.Color.FromHex(NORMAL_COLOR), this.Sye = void 0
+        super(...arguments), this.fye = 0, this.pye = void 0, this.vye = UE.Color.FromHex(WRONG_COLOR), this
+            .Mye = UE.Color.FromHex(RIGHT_COLOR), this.Eye = UE.Color.FromHex(NORMAL_COLOR), this.Sye = void 0
     }
     OnMoveItem() {}
     OnRegisterComponent() {
@@ -19,7 +20,8 @@ class CipherCircleAttachItem extends AutoAttachItem_1.AutoAttachItem {
         ]
     }
     OnRefreshItem(t) {
-        this.pye = t, void 0 !== this.pye && this.GetText(0).SetText(this.pye.toString())
+        this.pye = t, void 0 !== this.pye && this.GetText(0)
+            .SetText(this.pye.toString())
     }
     OnSelect() {
         ModelManager_1.ModelManager.CipherModel.SetCurPassword(this.fye, this.pye);
@@ -35,7 +37,8 @@ class CipherCircleAttachItem extends AutoAttachItem_1.AutoAttachItem {
     }
     HandleConfirm(t) {
         let e = this.vye;
-        t && (e = this.Mye), this.GetText(0).SetColor(e)
+        t && (e = this.Mye), this.GetText(0)
+            .SetColor(e)
     }
     GetNumber() {
         return this.pye

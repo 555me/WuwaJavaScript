@@ -12,10 +12,12 @@ class RewardRefreshConfig {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsRewardRefreshConfig(e, r) {
-        return (r || new RewardRefreshConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new RewardRefreshConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRewardRefreshConfig(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new RewardRefreshConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new RewardRefreshConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     refreshTypeType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class RewardRefreshConfig {
         return e.endObject()
     }
     static createRewardRefreshConfig(e, r, s, t) {
-        return RewardRefreshConfig.startRewardRefreshConfig(e), RewardRefreshConfig.addRefreshTypeType(e, r), RewardRefreshConfig.addRefreshType(e, s), RewardRefreshConfig.addMaxCount(e, t), RewardRefreshConfig.endRewardRefreshConfig(e)
+        return RewardRefreshConfig.startRewardRefreshConfig(e), RewardRefreshConfig.addRefreshTypeType(e, r),
+            RewardRefreshConfig.addRefreshType(e, s), RewardRefreshConfig.addMaxCount(e, t), RewardRefreshConfig
+            .endRewardRefreshConfig(e)
     }
 }
 exports.RewardRefreshConfig = RewardRefreshConfig;

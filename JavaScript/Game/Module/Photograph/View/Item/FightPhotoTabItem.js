@@ -27,27 +27,38 @@ class FightPhotoTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).bLockStateOnSelect = !0
+        this.GetExtendToggle(0)
+            .bLockStateOnSelect = !0
     }
     async RefreshAsync(e, t, r) {
         this.RD0 = e;
         var i = ConfigManager_1.ConfigManager.PhotographConfig?.GetFightPhotoTabConfigById(e),
             s = this.GetUiExtendToggleSpriteTransition(1);
-        i && (await this.SetExtendToggleSpriteTransitionByStateList(i.Icon, s, checkedStates), await this.SetExtendToggleSpriteTransitionByStateList(i.UnselectedIcon, s, uncheckedStates)), this.GetItem(2)?.SetUIActive(this.KD0(e))
+        i && (await this.SetExtendToggleSpriteTransitionByStateList(i.Icon, s, checkedStates), await this
+                .SetExtendToggleSpriteTransitionByStateList(i.UnselectedIcon, s, uncheckedStates)), this
+            .GetItem(2)
+            ?.SetUIActive(this.KD0(e))
     }
     KD0(e) {
         e = ConfigManager_1.ConfigManager.PhotographConfig?.GetFightPhotoTabConfigById(e);
-        return !!e?.IsShowRedDot && !ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FightPhotoTab).Has(e.Id)
+        return !!e?.IsShowRedDot && !ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol
+                .Wjg.Proto_FightPhotoTab)
+            .Has(e.Id)
     }
     QD0() {
         var e, t = ConfigManager_1.ConfigManager.PhotographConfig?.GetFightPhotoTabConfigById(this.RD0);
-        !t?.IsShowRedDot || (e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FightPhotoTab)).Has(t.Id) || (e.Add(t.Id), this.GetItem(2)?.SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotPhotoSetup))
+        !t?.IsShowRedDot || (e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_FightPhotoTab))
+            .Has(t.Id) || (e.Add(t.Id), this.GetItem(2)
+                ?.SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotPhotoSetup))
     }
     OnSelected(e) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(1), this.QD0()
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(1), this.QD0()
     }
     OnDeselected(e) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(0)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(0)
     }
     GetKey(e, t) {
         return e

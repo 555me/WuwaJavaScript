@@ -24,7 +24,9 @@ class RoguelikeBossChallengeDebuffListItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Sf0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Rf0, this.GetItem(2).GetOwner()), this.RefreshToggleState()
+        this.Sf0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Rf0,
+            this.GetItem(2)
+            .GetOwner()), this.RefreshToggleState()
     }
     RefreshDebuffList(e, s) {
         this.Dwn = e, this.Lf0(), this.Sf0?.RefreshByData(e, () => {
@@ -33,7 +35,8 @@ class RoguelikeBossChallengeDebuffListItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshToggleState() {
         var e = 0 === ModelManager_1.ModelManager.RoguelikeModel.GetDescModel() ? 1 : 0;
-        this.GetExtendToggle(3)?.SetToggleState(e, !0)
+        this.GetExtendToggle(3)
+            ?.SetToggleState(e, !0)
     }
     OnDescModelChange() {
         this.RefreshToggleState(), this.Lf0(), this.Sf0?.RefreshByData(this.Dwn)
@@ -54,7 +57,8 @@ class RoguelikeBossChallengeDebuffListItem extends UiPanelBase_1.UiPanelBase {
     }
     GetUiItemByIndex(e) {
         if (this.Sf0) {
-            var s = !0 === this.Sf0.GetGenericLayout()?.IsLock;
+            var s = !0 === this.Sf0.GetGenericLayout()
+                ?.IsLock;
             if (!s) return this.Sf0.GetScrollItemByIndex(e)
         }
     }

@@ -11,10 +11,12 @@ class HideMapMark {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsHideMapMark(t, a) {
-        return (a || new HideMapMark).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new HideMapMark)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHideMapMark(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new HideMapMark).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new HideMapMark)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class HideMapMark {
         return t.endObject()
     }
     static createHideMapMark(t, a, e) {
-        return HideMapMark.startHideMapMark(t), HideMapMark.addType(t, a), HideMapMark.addMarkId(t, e), HideMapMark.endHideMapMark(t)
+        return HideMapMark.startHideMapMark(t), HideMapMark.addType(t, a), HideMapMark.addMarkId(t, e), HideMapMark
+            .endHideMapMark(t)
     }
 }
 exports.HideMapMark = HideMapMark;

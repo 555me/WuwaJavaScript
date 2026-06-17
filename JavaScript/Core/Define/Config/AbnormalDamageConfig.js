@@ -31,7 +31,8 @@ class AbnormalDamageConfig {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsAbnormalDamageConfig(t, r) {
-        return (r || new AbnormalDamageConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new AbnormalDamageConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     level() {
         var t = this.J7.__offset(this.z7, 4);

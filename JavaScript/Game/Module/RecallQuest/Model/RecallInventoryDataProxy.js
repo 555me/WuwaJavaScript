@@ -10,7 +10,9 @@ class RecallInventoryDataProxy extends InventoryDataProxy_1.InventoryDataProxy {
     }
     GetOpenIdMainTypeConfig() {
         const t = this.Pe.GetAvailableMainTypes();
-        return (ConfigManager_1.ConfigManager.InventoryConfig.GetAllMainTypeConfig() ?? []).filter(e => e.bShowInInventoryView && t.has(e.Id)).sort((e, t) => e.SequenceId - t.SequenceId)
+        return (ConfigManager_1.ConfigManager.InventoryConfig.GetAllMainTypeConfig() ?? [])
+            .filter(e => e.bShowInInventoryView && t.has(e.Id))
+            .sort((e, t) => e.SequenceId - t.SequenceId)
     }
     GetItemDataBaseByMainType(e) {
         return this.Pe.GetItemDataBaseSetByMainType(e)

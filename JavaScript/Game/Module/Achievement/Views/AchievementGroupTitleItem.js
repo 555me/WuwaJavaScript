@@ -34,7 +34,10 @@ class AchievementGroupTitleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.oqe = new AchievementGridItem_1.AchievementGridItem, this.oqe.Initialize(this.GetItem(1).GetOwner()), this.oqe.SetActive(!1), this.Vqe = new AchievementProgressConfirmItem_1.AchievementProgressConfirmItem(this.GetItem(0)), this.Vqe.SetClickCallback(this.nqe), this.AddEventListener()
+        this.oqe = new AchievementGridItem_1.AchievementGridItem, this.oqe.Initialize(this.GetItem(1)
+                .GetOwner()), this.oqe.SetActive(!1), this.Vqe = new AchievementProgressConfirmItem_1
+            .AchievementProgressConfirmItem(this.GetItem(0)), this.Vqe.SetClickCallback(this.nqe), this
+            .AddEventListener()
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementGroupDataNotify, this.Fbe)
@@ -44,11 +47,22 @@ class AchievementGroupTitleItem extends UiPanelBase_1.UiPanelBase {
     }
     Hqe(e) {
         var t, i, s, r, n;
-        e && (t = this.GetText(3), i = this.GetText(5), s = this.GetText(6), r = e.GetFinishState(), n = 0 < e.GetRewards().length, this.GetText(2)?.SetText(e.GetTitle()), t.SetText(e.GetAchievementGroupProgress()), t?.SetUIActive(n), s?.SetUIActive(n), this.SetTextureByPath(e.GetTexture(), this.GetTexture(4)), this.SetTextureByPath(e.GetBackgroundIcon(), this.GetTexture(7)), this.Vqe?.SetActive(1 === r && n), this.Vqe?.RefreshRedPoint(e.RedPoint()), !n || 1 === r ? i?.SetUIActive(!1) : 2 === r ? (i?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "CollectActivity_state_recived")) : (i?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_Doing_Text")), this.jqe(e))
+        e && (t = this.GetText(3), i = this.GetText(5), s = this.GetText(6), r = e.GetFinishState(), n = 0 < e
+            .GetRewards()
+            .length, this.GetText(2)
+            ?.SetText(e.GetTitle()), t.SetText(e.GetAchievementGroupProgress()), t?.SetUIActive(n), s
+            ?.SetUIActive(n), this.SetTextureByPath(e.GetTexture(), this.GetTexture(4)), this
+            .SetTextureByPath(e.GetBackgroundIcon(), this.GetTexture(7)), this.Vqe?.SetActive(1 === r && n),
+            this.Vqe?.RefreshRedPoint(e.RedPoint()), !n || 1 === r ? i?.SetUIActive(!1) : 2 === r ? (i
+                ?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "CollectActivity_state_recived")
+                ) : (i?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_Doing_Text")), this
+            .jqe(e))
     }
     jqe(e) {
         var t, i = e?.GetRewards();
-        0 < i.length ? (this.oqe.SetActive(!0), (t = new AchievementGridItem_1.AchievementGridItemData).Data = i[0], t.GetRewardState = 2 === e.GetFinishState(), this.oqe.Refresh(t)) : this.oqe.SetActive(!1)
+        0 < i.length ? (this.oqe.SetActive(!0), (t = new AchievementGridItem_1.AchievementGridItemData)
+                .Data = i[0], t.GetRewardState = 2 === e.GetFinishState(), this.oqe.Refresh(t)) : this.oqe
+            .SetActive(!1)
     }
     OnBeforeDestroy() {
         this.RemoveEventListener()

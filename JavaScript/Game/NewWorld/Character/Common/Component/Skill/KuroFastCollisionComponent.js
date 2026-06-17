@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, n, o) {
+var __decorate = this && this.__decorate || function (t, e, n, o) {
     var i, r = arguments.length,
         s = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, n) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, n, o);
     else
-        for (var l = t.length - 1; 0 <= l; l--)(i = t[l]) && (s = (r < 3 ? i(s) : 3 < r ? i(e, n, s) : i(e, n)) || s);
+        for (var l = t.length - 1; 0 <= l; l--)(i = t[l]) && (s = (r < 3 ? i(s) : 3 < r ? i(e, n, s) : i(e, n)) ||
+            s);
     return 3 < r && s && Object.defineProperty(e, n, s), s
 };
 Object.defineProperty(exports, "__esModule", {
@@ -23,10 +24,13 @@ let KuroFastCollisionComponent = class KuroFastCollisionComponent extends Entity
         }
     }
     OnStart() {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BulletPatternEnvironmentChanged, this.J4g), BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm() && this.K5C(), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BulletPatternEnvironmentChanged, this
+            .J4g), BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm() && this
+        .K5C(), !0
     }
     OnEnd() {
-        return this.Q5C(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BulletPatternEnvironmentChanged, this.J4g), !0
+        return this.Q5C(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .BulletPatternEnvironmentChanged, this.J4g), !0
     }
     OnStartKuroFastCollision() {}
     OnStopKuroFastCollision() {}
@@ -40,7 +44,9 @@ let KuroFastCollisionComponent = class KuroFastCollisionComponent extends Entity
         this.e5g();
         var e = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm();
         if (e) {
-            var n = (this.Entity.GetComponent(2)?.Actor)?.K2_GetComponentsByClass(UE.ShapeComponent.StaticClass()),
+            var n = (this.Entity.GetComponent(2)
+                    ?.Actor)
+                ?.K2_GetComponentsByClass(UE.ShapeComponent.StaticClass()),
                 o = n?.Num() ?? 0;
             for (let t = 0; t < o; ++t) {
                 var i = n.Get(t);
@@ -55,5 +61,6 @@ let KuroFastCollisionComponent = class KuroFastCollisionComponent extends Entity
         this.z4g.length = 0
     }
 };
-KuroFastCollisionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(15)], KuroFastCollisionComponent), exports.KuroFastCollisionComponent = KuroFastCollisionComponent;
+KuroFastCollisionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(15)], KuroFastCollisionComponent),
+    exports.KuroFastCollisionComponent = KuroFastCollisionComponent;
 //# sourceMappingURL=KuroFastCollisionComponent.js.map

@@ -12,10 +12,12 @@ class CategoryMatchingSucceedBase {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCategoryMatchingSucceedBase(t, e) {
-        return (e || new CategoryMatchingSucceedBase).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CategoryMatchingSucceedBase)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCategoryMatchingSucceedBase(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CategoryMatchingSucceedBase).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CategoryMatchingSucceedBase)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isSilent() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -39,11 +41,13 @@ class CategoryMatchingSucceedBase {
     }
     changeItemState(t) {
         var e = this.bb.__offset(this.bb_pos, 14);
-        return e ? (t || new entity_state_js_1.EntityState).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new entity_state_js_1.EntityState)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     changeItemStateAfterDischarged(t) {
         var e = this.bb.__offset(this.bb_pos, 16);
-        return e ? (t || new entity_state_js_1.EntityState).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new entity_state_js_1.EntityState)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startCategoryMatchingSucceedBase(t) {
         t.startObject(7)

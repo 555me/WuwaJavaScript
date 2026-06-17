@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionResetEntityConfig = exports.unionToUnionResetEntityConfig = exports.UnionResetEntityConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionResetEntityConfig = exports.unionToUnionResetEntityConfig = exports
+    .UnionResetEntityConfig = void 0;
 const jigsaw_item_entity_js_1 = require("../fb-action/jigsaw-item-entity.js"),
     reset_tele_control_entity_js_1 = require("../fb-action/reset-tele-control-entity.js");
 var UnionResetEntityConfig;
@@ -30,7 +31,10 @@ function unionListToUnionResetEntityConfig(t, e, n) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.JigsawItemEntity = 1] = "JigsawItemEntity", t[t.ResetTeleControlEntity = 2] = "ResetTeleControlEntity"
-}(UnionResetEntityConfig = exports.UnionResetEntityConfig || (exports.UnionResetEntityConfig = {})), exports.unionToUnionResetEntityConfig = unionToUnionResetEntityConfig, exports.unionListToUnionResetEntityConfig = unionListToUnionResetEntityConfig;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.JigsawItemEntity = 1] = "JigsawItemEntity", t[t.ResetTeleControlEntity = 2] =
+        "ResetTeleControlEntity"
+}(UnionResetEntityConfig = exports.UnionResetEntityConfig || (exports.UnionResetEntityConfig = {})), exports
+    .unionToUnionResetEntityConfig = unionToUnionResetEntityConfig, exports.unionListToUnionResetEntityConfig =
+    unionListToUnionResetEntityConfig;
 //# sourceMappingURL=union-reset-entity-config.js.map

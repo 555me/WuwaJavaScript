@@ -11,10 +11,12 @@ class ThrowDestroyCondition {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsThrowDestroyCondition(t, o) {
-        return (o || new ThrowDestroyCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new ThrowDestroyCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsThrowDestroyCondition(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ThrowDestroyCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ThrowDestroyCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ThrowDestroyCondition {
         return t.endObject()
     }
     static createThrowDestroyCondition(t, o, i) {
-        return ThrowDestroyCondition.startThrowDestroyCondition(t), ThrowDestroyCondition.addType(t, o), ThrowDestroyCondition.addDelayTime(t, i), ThrowDestroyCondition.endThrowDestroyCondition(t)
+        return ThrowDestroyCondition.startThrowDestroyCondition(t), ThrowDestroyCondition.addType(t, o),
+            ThrowDestroyCondition.addDelayTime(t, i), ThrowDestroyCondition.endThrowDestroyCondition(t)
     }
 }
 exports.ThrowDestroyCondition = ThrowDestroyCondition;

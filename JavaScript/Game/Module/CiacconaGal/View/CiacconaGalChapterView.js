@@ -15,9 +15,12 @@ const UE = require("ue"),
     CiacconaGalTitleItem_1 = require("./CiacconaGalTitleItem");
 class CiacconaGalChapterView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.vxc = void 0, this.Txc = void 0, this.bxc = void 0, this.Qyi = void 0, this.sVc = void 0, this.Hea = void 0, this.Lxc = () => {
-            this.vxc.IsFinished ? this.Hea?.PlayLevelSequenceByName("Switch") : ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenGalViewByChapterId(this.vxc.Id, "CiacconaGalChapterView")
-        }
+        super(...arguments), this.vxc = void 0, this.Txc = void 0, this.bxc = void 0, this.Qyi = void 0, this
+            .sVc = void 0, this.Hea = void 0, this.Lxc = () => {
+                this.vxc.IsFinished ? this.Hea?.PlayLevelSequenceByName("Switch") : ControllerHolder_1
+                    .ControllerHolder.CiacconaGalController.OpenGalViewByChapterId(this.vxc.Id,
+                        "CiacconaGalChapterView")
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,12 +32,23 @@ class CiacconaGalChapterView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.vxc = this.OpenParam, this.SetTextureByPath(this.vxc.ImageLargePath, this.GetTexture(2)), this.Txc = new CiacconaGalChapterResultOrInitPanel_1.CiacconaGalChapterResultOrInitPanel(this.vxc, this.Lxc), this.bxc = new CiacconaGalChapterRestartPanel_1.CiacconaGalChapterRestartPanel(this.vxc), this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.sVc = new CiacconaGalTitleItem_1.CiacconaTitleInspirationItem(ModelManager_1.ModelManager.CiacconaGalModel.ActivityData);
+        this.vxc = this.OpenParam, this.SetTextureByPath(this.vxc.ImageLargePath, this.GetTexture(2)), this
+            .Txc = new CiacconaGalChapterResultOrInitPanel_1.CiacconaGalChapterResultOrInitPanel(this.vxc, this
+                .Lxc), this.bxc = new CiacconaGalChapterRestartPanel_1.CiacconaGalChapterRestartPanel(this.vxc),
+            this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.sVc = new CiacconaGalTitleItem_1
+            .CiacconaTitleInspirationItem(ModelManager_1.ModelManager.CiacconaGalModel.ActivityData);
         var e = [],
-            e = (e.push(this.Txc.CreateByActorAsync(this.GetItem(3).GetOwner())), e.push(this.bxc.CreateByActorAsync(this.GetItem(4).GetOwner())), e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), await Promise.all(e), await this.sVc.CreateThenShowByResourceIdAsync("PnlTimeInfo", this.Qyi.GetToggleRootItem()), this.Txc.SetActive(!0), this.bxc.SetActive(!1), this.Qyi.SetCloseCallBack(() => {
-                this.CloseMe()
-            }), CiacconaGalTextConfig_1.CiacconaGalTextConfig.GetTextId(CiacconaGalDefine_1.TEXT_ID_CIACCONA_RESTART_TITLE));
-        this.Qyi.SetTitleByTextIdAndArgNew(e), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+            e = (e.push(this.Txc.CreateByActorAsync(this.GetItem(3)
+                    .GetOwner())), e.push(this.bxc.CreateByActorAsync(this.GetItem(4)
+                    .GetOwner())), e.push(this.Qyi.CreateThenShowByActorAsync(this.GetItem(1)
+                    .GetOwner())), await Promise.all(e), await this.sVc.CreateThenShowByResourceIdAsync(
+                    "PnlTimeInfo", this.Qyi.GetToggleRootItem()), this.Txc.SetActive(!0), this.bxc.SetActive(!
+                1), this.Qyi.SetCloseCallBack(() => {
+                    this.CloseMe()
+                }), CiacconaGalTextConfig_1.CiacconaGalTextConfig.GetTextId(CiacconaGalDefine_1
+                    .TEXT_ID_CIACCONA_RESTART_TITLE));
+        this.Qyi.SetTitleByTextIdAndArgNew(e), this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this
+            .RootItem)
     }
 }
 exports.CiacconaGalChapterView = CiacconaGalChapterView;

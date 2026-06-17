@@ -7,7 +7,9 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionAnyPhantomCouldUpdate extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, a) {
         for (const n of ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleDataMap())
-            if (!n[1].IsMax() && 0 < ModelManager_1.ModelManager.PhantomBattleModel.GetExpMaterialList(n[1].GetIncrId()).length) return !0;
+            if (!n[1].IsMax() && 0 < ModelManager_1.ModelManager.PhantomBattleModel.GetExpMaterialList(n[1]
+                    .GetIncrId())
+                .length) return !0;
         return !1
     }
 }

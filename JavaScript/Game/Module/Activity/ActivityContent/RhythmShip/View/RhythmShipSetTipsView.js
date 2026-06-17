@@ -21,9 +21,11 @@ class RhythmShipSetTipsView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(0);
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe?.CreateThenShowByActorAsync(e.GetOwner()), this.lqe?.SetCloseCallBack(() => {
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe?.CreateThenShowByActorAsync(e
+            .GetOwner()), this.lqe?.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.lqe.SetHelpBtnActive(!1), this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), () => new KeyItem)
+        }), this.lqe.SetHelpBtnActive(!1), this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this
+            .GetScrollViewWithScrollbar(1), () => new KeyItem)
     }
     OnStart() {
         var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipActionAll();
@@ -40,7 +42,8 @@ class KeyItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, i, t) {
         e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipActionById(e);
-        e && (this.SetTextureByPath(e.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name))
+        e && (this.SetTextureByPath(e.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(1), e.Name))
     }
 }
 //# sourceMappingURL=RhythmShipSetTipsView.js.map

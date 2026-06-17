@@ -7,7 +7,10 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbSlashHook {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.BGh = !1, this.qGh = void 0, this.kGh = !1, this.GGh = void 0, this.OGh = !1, this.FGh = void 0, this.JOc = !1, this.ZOc = void 0, this.eqc = !1, this.tqc = void 0, this.qPc = !1, this.GPc = void 0, this.Dx1 = !1, this.Ux1 = 0, this.Rv1 = !1, this.Lv1 = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.BGh = !1, this.qGh = void 0, this.kGh = !1,
+            this.GGh = void 0, this.OGh = !1, this.FGh = void 0, this.JOc = !1, this.ZOc = void 0, this.eqc = !1,
+            this.tqc = void 0, this.qPc = !1, this.GPc = void 0, this.Dx1 = !1, this.Ux1 = 0, this.Rv1 = !1, this
+            .Lv1 = !1
     }
     static Create(t) {
         if (t) return new FbSlashHook(t)
@@ -58,7 +61,8 @@ class FbSlashHook {
         return this.eqc || (this.eqc = !0, this.tqc = this.FbDataInternal.defaultSlashDir()), this.tqc
     }
     get CharacterLookAt() {
-        return this.qPc || (this.qPc = !0, this.GPc = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.characterLookAt())), this.GPc
+        return this.qPc || (this.qPc = !0, this.GPc = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .characterLookAt())), this.GPc
     }
     get CharacterLookAtPointId() {
         return this.Dx1 || (this.Dx1 = !0, this.Ux1 = this.FbDataInternal.characterLookAtPointId()), this.Ux1

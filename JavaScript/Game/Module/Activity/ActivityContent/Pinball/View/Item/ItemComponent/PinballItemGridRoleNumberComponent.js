@@ -16,7 +16,9 @@ class PinballItemGridRoleNumberComponent extends PinballItemGridComponentBase_1.
         return "UiItem_ItemBaseNum"
     }
     OnRefresh(e) {
-        e <= 0 ? this.SetActive(!1) : (this.SetActive(!0), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(PinballDefine_1.PINBALL_ITEMBASE_NUMBER_RESID + e), this.SetSpriteByPath(e, this.GetSprite(0), !1))
+        e <= 0 ? this.SetActive(!1) : (this.SetActive(!0), e = ConfigManager_1.ConfigManager.UiResourceConfig
+            .GetResourcePath(PinballDefine_1.PINBALL_ITEMBASE_NUMBER_RESID + e), this.SetSpriteByPath(e,
+                this.GetSprite(0), !1))
     }
 }
 exports.PinballItemGridRoleNumberComponent = PinballItemGridRoleNumberComponent;

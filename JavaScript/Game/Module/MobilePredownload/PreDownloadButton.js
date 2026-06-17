@@ -25,12 +25,19 @@ class PreDownloadButtonItemA extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e = !1) {
-        e && (ModelManager_1.ModelManager.PreDownloadModel.IsPreDownloadAvailable() || ModelManager_1.ModelManager.PreDownloadModel.IsComplete()) ? (this.SetUiActive(!0), e = ModelManager_1.ModelManager.PreDownloadModel.IsComplete() ? "PreDownload_Complete_Btn_Text" : "PreDownload_Downloading_Btn_Text", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e)) : this.SetUiActive(!1)
+        e && (ModelManager_1.ModelManager.PreDownloadModel.IsPreDownloadAvailable() || ModelManager_1
+                .ModelManager.PreDownloadModel.IsComplete()) ? (this.SetUiActive(!0), e = ModelManager_1
+                .ModelManager.PreDownloadModel.IsComplete() ? "PreDownload_Complete_Btn_Text" :
+                "PreDownload_Downloading_Btn_Text", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e)) :
+            this.SetUiActive(!1)
     }
     RefreshDot() {
-        var e = ModelManager_1.ModelManager.PreDownloadModel.HasClickBtnCheck() && !ModelManager_1.ModelManager.PreDownloadModel.IsComplete(),
+        var e = ModelManager_1.ModelManager.PreDownloadModel.HasClickBtnCheck() && !ModelManager_1.ModelManager
+            .PreDownloadModel.IsComplete(),
             o = ModelManager_1.ModelManager.PreDownloadModel.IsComplete();
-        this.GetItem(2)?.SetUIActive(e), this.GetItem(3)?.SetUIActive(o)
+        this.GetItem(2)
+            ?.SetUIActive(e), this.GetItem(3)
+            ?.SetUIActive(o)
     }
 }
 exports.PreDownloadButtonItemA = PreDownloadButtonItemA;

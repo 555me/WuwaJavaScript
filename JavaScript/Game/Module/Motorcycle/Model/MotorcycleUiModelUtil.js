@@ -31,7 +31,9 @@ class MotorcycleUiModelUtil {
     }
     static ShowMotor(t) {
         var e = this.GetMotorModel();
-        e && (UiModelUtil_1.UiModelUtil.SetVisible(e, t), e.CheckGetComponent(41).ShowAllDecoration(t), e.CheckGetComponent(45).TrySetActive(t))
+        e && (UiModelUtil_1.UiModelUtil.SetVisible(e, t), e.CheckGetComponent(41)
+            .ShowAllDecoration(t), e.CheckGetComponent(45)
+            .TrySetActive(t))
     }
     static SetSoarWingEnabled(t) {
         var e = this.GetMotorModel();
@@ -46,7 +48,9 @@ class MotorcycleUiModelUtil {
         this.LoadMotorByParam(e, t)
     }
     static LoadEquippedMotorAndRole(t, e, i) {
-        this.GetMotorModel().CheckGetComponent(36).SetRoleData(t, e, i);
+        this.GetMotorModel()
+            .CheckGetComponent(36)
+            .SetRoleData(t, e, i);
         t = this.u3g();
         this.LoadMotorByParam(t)
     }
@@ -60,12 +64,16 @@ class MotorcycleUiModelUtil {
     }
     static Lup(t) {
         var e, i = [0, 0, 0];
-        for (const r of t) 0 < r && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(r)) && (e = e.PartId, -1 !== (e = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.indexOf(e))) && (i[e] = r);
+        for (const r of t) 0 < r && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(r)) && (
+            e = e.PartId, -1 !== (e = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.indexOf(e))) && (i[e] =
+            r);
         return i
     }
     static bup(t) {
         var e, i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetDefaultDecorationIdList();
-        for (const r of t) 0 < r && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(r)) && (e = e.PartId, -1 !== (e = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART.indexOf(e))) && (i[e] = r);
+        for (const r of t) 0 < r && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(
+            r)) && (e = e.PartId, -1 !== (e = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART.indexOf(e))) && (
+                i[e] = r);
         return i
     }
     static LoadMotorByParam(i, r) {
@@ -87,14 +95,16 @@ class MotorcycleUiModelUtil {
                 this.ShowMotor(!1);
                 var c, M = [];
                 StringUtils_1.StringUtils.IsBlank(f) || M.push(f);
-                for (const S of g) 0 < S && (c = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(S)) && !StringUtils_1.StringUtils.IsBlank(c.MaterialDA) && M.push(c.MaterialDA);
+                for (const S of g) 0 < S && (c = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(
+                    S)) && !StringUtils_1.StringUtils.IsBlank(c.MaterialDA) && M.push(c.MaterialDA);
                 let e = 1;
                 var l = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART;
                 for (let t = 0; t < l.length; t++) n[t] && e++;
                 s.SetTransformByTag("RoleCase");
                 let t = 0;
                 const U = () => {
-                    ++t >= e && (this.L8g(h), this.CFg(f), this.FGg(g), this.ShowMotor(!0), d.RefreshCurSoarWing(), r?.(a))
+                    ++t >= e && (this.L8g(h), this.CFg(f), this.FGg(g), this.ShowMotor(!0), d
+                        .RefreshCurSoarWing(), r?.(a))
                 };
                 o.LoadModelByModelId(i.ModelId, !0, () => {
                     _.SetFrameId(v), _.SetStickerIdList(g), U()
@@ -122,7 +132,8 @@ class MotorcycleUiModelUtil {
     }
     static CFg(t) {
         var e, i;
-        StringUtils_1.StringUtils.IsBlank(t) || (e = this.GetMotorModel()) && (i = e.CheckGetComponent(2), e = e.CheckGetComponent(10)) && i && (i = i.GetLoadedResource(t), e.PlayAnimation(i, !1))
+        StringUtils_1.StringUtils.IsBlank(t) || (e = this.GetMotorModel()) && (i = e.CheckGetComponent(2), e = e
+            .CheckGetComponent(10)) && i && (i = i.GetLoadedResource(t), e.PlayAnimation(i, !1))
     }
     static FGg(e) {
         var i = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART;
@@ -156,7 +167,8 @@ class MotorcycleUiModelUtil {
         else {
             o = o.HangPoints[0], s = s.CheckGetComponent(41);
             let t = s.GetDecorationHandle(a, o);
-            var o = (t = t || s.AddDecorationHandle(a, o)).Model,
+            var o = (t = t || s.AddDecorationHandle(a, o))
+                .Model,
                 M = o.CheckGetComponent(42);
             M.SetAttachActorComponent(n), M.LoadModelByModelId(r, 0, !0, () => {
                 c.SetDecorationId(a, e), i?.()
@@ -173,7 +185,8 @@ class MotorcycleUiModelUtil {
     }
     static RefreshRoleInMotor(t, e, i) {
         var r, a = UiSceneManager_1.UiSceneManager.GetMotorSkeletalHandle();
-        a && (a = a.Model) && (r = a.CheckGetComponent(38), a = a.CheckGetComponent(36), r) && a && (a.SetRoleData(t, e, i), r.Refresh())
+        a && (a = a.Model) && (r = a.CheckGetComponent(38), a = a.CheckGetComponent(36), r) && a && (a.SetRoleData(
+            t, e, i), r.Refresh())
     }
 }
 exports.MotorcycleUiModelUtil = MotorcycleUiModelUtil;

@@ -13,7 +13,8 @@ class LaunchUtil {
             t = (UE.DataTableFunctionLibrary.GetDataTableRowNames(e, a), (0, puerts_1.$unref)(a)),
             c = UE.DataTableFunctionLibrary.GetDataTableColumnAsString(e, new UE.FName(r));
         for (let e = 0; e < t.Num(); e++) {
-            var n = t.Get(e).toString(),
+            var n = t.Get(e)
+                .toString(),
                 s = c.Get(e);
             u.set(n, s)
         }
@@ -35,5 +36,6 @@ class LaunchUtil {
         }
         return r
     }
-}(exports.LaunchUtil = LaunchUtil).UiRootPath = "/Game/Aki/UI/Module/HotFix/Prefab/ScreenSpaceUIRoot.ScreenSpaceUIRoot";
+}(exports.LaunchUtil = LaunchUtil)
+.UiRootPath = "/Game/Aki/UI/Module/HotFix/Prefab/ScreenSpaceUIRoot.ScreenSpaceUIRoot";
 //# sourceMappingURL=LaunchUtil.js.map

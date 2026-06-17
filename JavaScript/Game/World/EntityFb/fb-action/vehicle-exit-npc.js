@@ -12,10 +12,12 @@ class VehicleExitNpc {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsVehicleExitNpc(t, e) {
-        return (e || new VehicleExitNpc).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new VehicleExitNpc)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVehicleExitNpc(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VehicleExitNpc).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VehicleExitNpc)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     targetNpc() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class VehicleExitNpc {
         return t.endObject()
     }
     static createVehicleExitNpc(t, e, i, c, s) {
-        return VehicleExitNpc.startVehicleExitNpc(t), VehicleExitNpc.addTargetNpc(t, e), VehicleExitNpc.addDestroyVehicle(t, i), VehicleExitNpc.addExitTypeType(t, c), VehicleExitNpc.addExitType(t, s), VehicleExitNpc.endVehicleExitNpc(t)
+        return VehicleExitNpc.startVehicleExitNpc(t), VehicleExitNpc.addTargetNpc(t, e), VehicleExitNpc
+            .addDestroyVehicle(t, i), VehicleExitNpc.addExitTypeType(t, c), VehicleExitNpc.addExitType(t, s),
+            VehicleExitNpc.endVehicleExitNpc(t)
     }
 }
 exports.VehicleExitNpc = VehicleExitNpc;

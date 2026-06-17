@@ -6,7 +6,8 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class FormationLevelUpItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.LevelHandle = void 0, this.CreateThenShowByResourceIdAsync("UiItem_FormationLevelUpItem", e)
+        super(), this.LevelHandle = void 0, this.CreateThenShowByResourceIdAsync("UiItem_FormationLevelUpItem",
+            e)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -14,10 +15,12 @@ class FormationLevelUpItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.LevelHandle && this.GetText(0).SetText(this.LevelHandle), this.LevelHandle = void 0
+        this.LevelHandle && this.GetText(0)
+            .SetText(this.LevelHandle), this.LevelHandle = void 0
     }
     SetLevelText(e) {
-        this.InAsyncLoading() ? this.LevelHandle = e : this.GetText(0).SetText(e)
+        this.InAsyncLoading() ? this.LevelHandle = e : this.GetText(0)
+            .SetText(e)
     }
 }
 exports.FormationLevelUpItem = FormationLevelUpItem;

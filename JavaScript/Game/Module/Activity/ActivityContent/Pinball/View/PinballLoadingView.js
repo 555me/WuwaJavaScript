@@ -27,18 +27,24 @@ class PinballLoadingView extends LoadingViewBase_1.LoadingViewBase {
     }
     async FjC() {
         var e = this.GetScrollViewWithScrollbar(2),
-            i = e.GetViewport().GetUIItem(),
+            i = e.GetViewport()
+            .GetUIItem(),
             o = this.GetTexture(3),
-            a = e.GetContent().GetUIItem(),
+            a = e.GetContent()
+            .GetUIItem(),
             t = o.GetWidth() / o.GetHeight(),
-            e = (o.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight() - e.RootUIComp.GetStretchTop() - e.RootUIComp.GetStretchBottom()), o.SetWidth(o.GetHeight() * t), this.OjC = new LoopAutoScrollView_1.LoopAutoScrollView(i, o, a, this.V2e), CommonParamById_1.configCommonParamById.GetStringArrayConfig("PinballLoadingTex")),
+            e = (o.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight() - e.RootUIComp.GetStretchTop() - e
+                    .RootUIComp.GetStretchBottom()), o.SetWidth(o.GetHeight() * t), this.OjC =
+                new LoopAutoScrollView_1.LoopAutoScrollView(i, o, a, this.V2e), CommonParamById_1
+                .configCommonParamById.GetStringArrayConfig("PinballLoadingTex")),
             s = [];
         if (e)
             for (const r of e) s.push(r);
         await this.OjC.ReloadItems(s), this.OjC.StartAutoScroll(.5)
     }
     UpdateProgressRate(e) {
-        this.GetSlider(0)?.SetValue(e)
+        this.GetSlider(0)
+            ?.SetValue(e)
     }
     UpdateProgressValue(e) {
         this.SetTextProgressValue(1, e, "%")

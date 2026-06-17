@@ -11,7 +11,8 @@ class FbNpcPerformBubble {
         if (t) return new FbNpcPerformBubble(t)
     }
     get Bubble() {
-        return this.G4h || (this.G4h = !0, this.O4h = FbBubbleIndex_1.FbBubbleIndex.Create(this.FbDataInternal.bubble())), this.O4h
+        return this.G4h || (this.G4h = !0, this.O4h = FbBubbleIndex_1.FbBubbleIndex.Create(this.FbDataInternal
+            .bubble())), this.O4h
     }
     get Rate() {
         return this.F4h || (this.F4h = !0, this.DTo = this.FbDataInternal.rate()), this.DTo

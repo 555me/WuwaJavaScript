@@ -18,19 +18,23 @@ class HonamiStoryLimitTaskData {
         this.h0i = t
     }
     get Id() {
-        return this.rTo().Id
+        return this.rTo()
+            .Id
     }
     get DropId() {
-        return this.rTo().DropId
+        return this.rTo()
+            .DropId
     }
     get JumpId() {
-        return this.rTo().JumpId
+        return this.rTo()
+            .JumpId
     }
     get Status() {
         return this.h0i
     }
     get TaskName() {
-        return this.rTo().RewardName
+        return this.rTo()
+            .RewardName
     }
 }
 exports.HonamiStoryLimitTaskData = HonamiStoryLimitTaskData;

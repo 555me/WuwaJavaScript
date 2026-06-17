@@ -11,5 +11,6 @@ class NavigationPanelHandleCreator {
             t = a;
         return e || (e = NavigationPanelHandleCreator.nBo.get("Default"), t = "Default"), new e(t)
     }
-}(exports.NavigationPanelHandleCreator = NavigationPanelHandleCreator).nBo = new Map;
+}(exports.NavigationPanelHandleCreator = NavigationPanelHandleCreator)
+.nBo = new Map;
 //# sourceMappingURL=NavigationPanelHandleCreator.js.map

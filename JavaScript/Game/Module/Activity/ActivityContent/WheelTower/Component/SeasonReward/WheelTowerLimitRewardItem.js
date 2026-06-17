@@ -28,16 +28,23 @@ class WheelTowerLimitRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, void 0)
+        this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, void 0)
     }
     Refresh(e, t, r) {
         var i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetRewardConfigById(e),
-            i = (this.GetText(0)?.ShowTextNew(i.Desc), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(i.DropId)),
+            i = (this.GetText(0)
+                ?.ShowTextNew(i.Desc), ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(
+                    i.DropId)),
             i = (this.H3e?.RefreshByData(i), ModelManager_1.ModelManager.WheelTowerModel.ActivityData),
             o = i.IsRewardCanReceive(e),
             a = i.IsRewardCompleted(e),
-            o = (this.GetButton(4)?.RootUIComp.SetUIActive(o), this.GetItem(6)?.SetUIActive(a), this.GetItem(5)?.SetUIActive(!o && !a), i.GetTask(e));
-        this.GetText(1)?.SetText(o.Current + "/" + o.Target)
+            o = (this.GetButton(4)
+                ?.RootUIComp.SetUIActive(o), this.GetItem(6)
+                ?.SetUIActive(a), this.GetItem(5)
+                ?.SetUIActive(!o && !a), i.GetTask(e));
+        this.GetText(1)
+            ?.SetText(o.Current + "/" + o.Target)
     }
     SetOnClickReceiveCallback(e) {
         this.huf = e

@@ -42,13 +42,16 @@ class CalabashLevel {
         return this.qualitydescription()
     }
     get BuffDescriptionMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.buffdescriptionmapLength(), this.buffdescriptionmapKey, this.buffdescriptionmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.buffdescriptionmapLength(), this.buffdescriptionmapKey, this
+            .buffdescriptionmapValue, this)
     }
     buffdescriptionmapKey(t) {
-        return this.buffdescriptionmap(t)?.key()
+        return this.buffdescriptionmap(t)
+            ?.key()
     }
     buffdescriptionmapValue(t) {
-        return this.buffdescriptionmap(t)?.value()
+        return this.buffdescriptionmap(t)
+            ?.value()
     }
     get Cost() {
         return this.cost()
@@ -57,13 +60,16 @@ class CalabashLevel {
         return this.rewardid()
     }
     get QualityDropWeight() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.qualitydropweightLength(), this.qualitydropweightKey, this.qualitydropweightValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.qualitydropweightLength(), this.qualitydropweightKey, this
+            .qualitydropweightValue, this)
     }
     qualitydropweightKey(t) {
-        return this.qualitydropweight(t)?.key()
+        return this.qualitydropweight(t)
+            ?.key()
     }
     qualitydropweightValue(t) {
-        return this.qualitydropweight(t)?.value()
+        return this.qualitydropweight(t)
+            ?.value()
     }
     get ReachTextChangeColor() {
         return this.reachtextchangecolor()
@@ -84,7 +90,8 @@ class CalabashLevel {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsCalabashLevel(t, i) {
-        return (i || new CalabashLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CalabashLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     level() {
         var t = this.J7.__offset(this.z7, 4);
@@ -127,29 +134,35 @@ class CalabashLevel {
     }
     buffidsArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     buffdescription(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     levelupdescription(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     qualitydescription(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetBuffdescriptionmapAt(t, i) {
         return this.buffdescriptionmap(t)
     }
     buffdescriptionmap(t, i) {
         var e = this.J7.__offset(this.z7, 26);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     buffdescriptionmapLength() {
         var t = this.J7.__offset(this.z7, 26);
@@ -168,7 +181,8 @@ class CalabashLevel {
     }
     qualitydropweight(t, i) {
         var e = this.J7.__offset(this.z7, 32);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     qualitydropweightLength() {
         var t = this.J7.__offset(this.z7, 32);
@@ -177,12 +191,14 @@ class CalabashLevel {
     reachtextchangecolor(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     reachtextoutlinecolor(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     reachtextoutlinesize() {
         var t = this.J7.__offset(this.z7, 38);
@@ -191,12 +207,14 @@ class CalabashLevel {
     texpatternstatepath(t) {
         var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     texaddlight(t) {
         var i = this.J7.__offset(this.z7, 42),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.CalabashLevel = CalabashLevel;

@@ -13,7 +13,10 @@ class TsAnimNotifyBattleMessageBox extends TsAnimNotifyBase_1.default {
         super.Constructor()
     }
     K2_Notify(e, t) {
-        return 0 < this.BoardId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "触发战斗弹框", ["Id", this.BoardId]), ControllerHolder_1.ControllerHolder.SoundAreaPlayTipsController.OpenSoundAreaPlayTips(this.BoardId)), !0
+        return 0 < this.BoardId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "触发战斗弹框", ["Id", this
+            .BoardId
+        ]), ControllerHolder_1.ControllerHolder.SoundAreaPlayTipsController.OpenSoundAreaPlayTips(this
+            .BoardId)), !0
     }
     GetNotifyName() {
         return "战斗弹窗"

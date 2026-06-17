@@ -25,7 +25,8 @@ class ChatPlayerData {
         return this.B9e
     }
     SetPlayerTitle(t) {
-        0 !== t.length && (t = t.split("_"), this.kac = parseInt(t[0]), t = 2 === t.length ? parseInt(t[1]) : void 0, this.qac = t)
+        0 !== t.length && (t = t.split("_"), this.kac = parseInt(t[0]), t = 2 === t.length ? parseInt(t[1]) :
+            void 0, this.qac = t)
     }
     SetPlayerTitleId(t) {
         this.kac = t ?? 0

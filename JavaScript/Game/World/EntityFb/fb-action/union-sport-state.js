@@ -30,7 +30,8 @@ function unionListToUnionSportState(n, t, o) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.SkiConfig = 1] = "SkiConfig", n[n.SlideConfig = 2] = "SlideConfig"
-}(UnionSportState = exports.UnionSportState || (exports.UnionSportState = {})), exports.unionToUnionSportState = unionToUnionSportState, exports.unionListToUnionSportState = unionListToUnionSportState;
+}(UnionSportState = exports.UnionSportState || (exports.UnionSportState = {})), exports.unionToUnionSportState =
+    unionToUnionSportState, exports.unionListToUnionSportState = unionListToUnionSportState;
 //# sourceMappingURL=union-sport-state.js.map

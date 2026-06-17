@@ -44,13 +44,14 @@ class FishingShipMarkItem extends ServerMarkItem_1.ServerMarkItem {
     }
     OnSetConfigId(e) {
         e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
-        this.gNa = e, this.MarkItemEntity.GetComponent(15).MapMarkConfig = e, this.OnAfterSetConfigId({
-            ShowRange: e.ShowRange,
-            MarkPic: e.UnlockMarkPic,
-            ShowPriority: e.ShowPriority,
-            Scale: e.Scale,
-            CornerScale: e.CornerScale
-        })
+        this.gNa = e, this.MarkItemEntity.GetComponent(15)
+            .MapMarkConfig = e, this.OnAfterSetConfigId({
+                ShowRange: e.ShowRange,
+                MarkPic: e.UnlockMarkPic,
+                ShowPriority: e.ShowPriority,
+                Scale: e.Scale,
+                CornerScale: e.CornerScale
+            })
     }
     CheckCanShowView() {
         var e = ModelManager_1.ModelManager.FishingModel.IsOnShipVehicle();

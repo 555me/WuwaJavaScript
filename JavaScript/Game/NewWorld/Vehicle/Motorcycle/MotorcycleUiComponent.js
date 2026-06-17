@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, o, r) {
+var __decorate = this && this.__decorate || function (e, t, o, r) {
     var n, i = arguments.length,
         s = i < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, o) : r;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, o, r);
     else
-        for (var l = e.length - 1; 0 <= l; l--)(n = e[l]) && (s = (i < 3 ? n(s) : 3 < i ? n(t, o, s) : n(t, o)) || s);
+        for (var l = e.length - 1; 0 <= l; l--)(n = e[l]) && (s = (i < 3 ? n(s) : 3 < i ? n(t, o, s) : n(t, o)) ||
+            s);
     return 3 < i && s && Object.defineProperty(t, o, s), s
 };
 Object.defineProperty(exports, "__esModule", {
@@ -34,7 +35,8 @@ let MotorcycleUiComponent = class MotorcycleUiComponent extends EntityComponent_
     }
     mdt(e, t) {
         var o;
-        this.Lie && (o = this.Lie.ListenForTagAddOrRemove(e, t), this.ldt.push(o), this.Lie.HasTag(e)) && t(e, !0)
+        this.Lie && (o = this.Lie.ListenForTagAddOrRemove(e, t), this.ldt.push(o), this.Lie.HasTag(e)) && t(e, !
+            0)
     }
     hTf() {
         if (this.ldt) {
@@ -44,12 +46,16 @@ let MotorcycleUiComponent = class MotorcycleUiComponent extends EntityComponent_
     }
     ZRm(e, t) {
         var o, r = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(r) && (o = ControllerHolder_1.ControllerHolder.FormationDataController.HasPlayerTag(r, e, !0), t && !o ? ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(r, e) : !t && o && ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(r, e))
+        ControllerHolder_1.ControllerHolder.FormationDataController.IsPlayerExist(r) && (o = ControllerHolder_1
+            .ControllerHolder.FormationDataController.HasPlayerTag(r, e, !0), t && !o ? ControllerHolder_1
+            .ControllerHolder.FormationDataController.AddPlayerTag(r, e) : !t && o && ControllerHolder_1
+            .ControllerHolder.FormationDataController.RemovePlayerTag(r, e))
     }
     TPm(e, t) {
         var o;
         this.Lie && (o = this.Lie.HasTag(e), t && !o ? this.Lie.AddTag(e) : !t && o && this.Lie.RemoveTag(e))
     }
 };
-MotorcycleUiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(275)], MotorcycleUiComponent), exports.MotorcycleUiComponent = MotorcycleUiComponent;
+MotorcycleUiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(275)], MotorcycleUiComponent), exports
+    .MotorcycleUiComponent = MotorcycleUiComponent;
 //# sourceMappingURL=MotorcycleUiComponent.js.map

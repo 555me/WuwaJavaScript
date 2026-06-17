@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbRenjuConfig_1 = require("./FbRenjuConfig");
 class FbActiveRenjuPiece {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.INh = !1, this.TNh = void 0, this.Y6l = !1, this.z6l = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.INh = !1, this.TNh = void 0, this.Y6l = !1,
+            this.z6l = void 0
     }
     static Create(t) {
         if (t) return new FbActiveRenjuPiece(t)

@@ -13,7 +13,8 @@ class DailyTaskSeriesType {
         return this.z7 = e, this.J7 = s, this
     }
     static getRootAsDailyTaskSeriesType(e, s) {
-        return (s || new DailyTaskSeriesType).__init(e.readInt32(e.position()) + e.position(), e)
+        return (s || new DailyTaskSeriesType)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     seriestype() {
         var e = this.J7.__offset(this.z7, 4);

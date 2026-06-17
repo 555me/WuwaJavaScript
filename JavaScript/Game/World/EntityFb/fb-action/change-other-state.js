@@ -12,10 +12,12 @@ class ChangeOtherState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeOtherState(t, e) {
-        return (e || new ChangeOtherState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeOtherState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeOtherState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeOtherState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeOtherState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ChangeOtherState {
     }
     state(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startChangeOtherState(t) {
         t.startObject(2)

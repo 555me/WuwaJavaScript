@@ -750,7 +750,89 @@ function unionListToUnionComponent(e, n, o) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.AirWallSpawnerComponent = 1] = "AirWallSpawnerComponent", e[e.ActorStateComponent = 2] = "ActorStateComponent", e[e.AiComponent = 3] = "AiComponent", e[e.LevelAIComponent = 4] = "LevelAIComponent", e[e.AttributeComponent = 5] = "AttributeComponent", e[e.BaseInfoComponent = 6] = "BaseInfoComponent", e[e.BehaviorFlowComponent = 7] = "BehaviorFlowComponent", e[e.CalculateComponent = 8] = "CalculateComponent", e[e.UnUseComponent = 9] = "UnUseComponent", e[e.EntityStateComponent = 10] = "EntityStateComponent", e[e.SceneItemAttributeComponent = 11] = "SceneItemAttributeComponent", e[e.FlowComponent = 12] = "FlowComponent", e[e.GrabComponent = 13] = "GrabComponent", e[e.InteractComponent = 14] = "InteractComponent", e[e.InteractiveComponent = 15] = "InteractiveComponent", e[e.MoveComponent = 16] = "MoveComponent", e[e.RefreshComponent = 17] = "RefreshComponent", e[e.RefreshGroupComponent = 18] = "RefreshGroupComponent", e[e.RefreshSingleComponent = 19] = "RefreshSingleComponent", e[e.RewardComponent = 20] = "RewardComponent", e[e.RotatorComponent = 21] = "RotatorComponent", e[e.RotatorComponent2 = 22] = "RotatorComponent2", e[e.SphereFactoryComponent = 23] = "SphereFactoryComponent", e[e.SpringComponent = 24] = "SpringComponent", e[e.SpawnMonsterComponent = 25] = "SpawnMonsterComponent", e[e.SwitcherComponent = 26] = "SwitcherComponent", e[e.TrampleUe5Component = 27] = "TrampleUe5Component", e[e.TreasureBoxComponent = 28] = "TreasureBoxComponent", e[e.TriggerUe5Component = 29] = "TriggerUe5Component", e[e.UndergroundComponent = 30] = "UndergroundComponent", e[e.VarComponent = 31] = "VarComponent", e[e.TriggerComponent = 32] = "TriggerComponent", e[e.HookLockPoint = 33] = "HookLockPoint", e[e.TargetGearComponent = 34] = "TargetGearComponent", e[e.TargetGearGroupComponent = 35] = "TargetGearGroupComponent", e[e.ItemFoundation = 36] = "ItemFoundation", e[e.ItemFoundation2 = 37] = "ItemFoundation2", e[e.PullingFoundation = 38] = "PullingFoundation", e[e.JigsawItem = 39] = "JigsawItem", e[e.JigsawFoundation = 40] = "JigsawFoundation", e[e.CollectComponent = 41] = "CollectComponent", e[e.TeleControl2 = 42] = "TeleControl2", e[e.DestructibleItem = 43] = "DestructibleItem", e[e.LevelPlayComponent = 44] = "LevelPlayComponent", e[e.VisionComponent = 45] = "VisionComponent", e[e.VisionCaptureComponent = 46] = "VisionCaptureComponent", e[e.ResetEntitiesPosComponent = 47] = "ResetEntitiesPosComponent", e[e.EntityGroupComponent = 48] = "EntityGroupComponent", e[e.AdsorbComponent = 49] = "AdsorbComponent", e[e.TeleportComponent = 50] = "TeleportComponent", e[e.TrampleComponent = 51] = "TrampleComponent", e[e.NpcPerformComponent = 52] = "NpcPerformComponent", e[e.InteractGearComponent = 53] = "InteractGearComponent", e[e.LiftComponent = 54] = "LiftComponent", e[e.FollowTrackComponent = 55] = "FollowTrackComponent", e[e.SceneItemLifeCycleComponent = 56] = "SceneItemLifeCycleComponent", e[e.BubbleComponent = 57] = "BubbleComponent", e[e.FightInteractComponent = 58] = "FightInteractComponent", e[e.NearbyTrackingComponent = 59] = "NearbyTrackingComponent", e[e.EntityPackageComponent = 60] = "EntityPackageComponent", e[e.SkyboxComponent = 61] = "SkyboxComponent", e[e.StateHintComponent = 62] = "StateHintComponent", e[e.EntityVisibleComponent = 63] = "EntityVisibleComponent", e[e.CombinedVisibleGroupComponent = 64] = "CombinedVisibleGroupComponent", e[e.WeaponComponent = 65] = "WeaponComponent", e[e.DungeonEntryComponent = 66] = "DungeonEntryComponent", e[e.ResurrectionComponent = 67] = "ResurrectionComponent", e[e.BuffProducerComponent = 68] = "BuffProducerComponent", e[e.BuffConsumerComponent = 69] = "BuffConsumerComponent", e[e.GuideLineCreatorComponent = 70] = "GuideLineCreatorComponent", e[e.InteractAudioComponent = 71] = "InteractAudioComponent", e[e.DropComponent = 72] = "DropComponent", e[e.AdviseItemComponent = 73] = "AdviseItemComponent", e[e.VisionItemComponent = 74] = "VisionItemComponent", e[e.MonsterComponent = 75] = "MonsterComponent", e[e.CombatComponent = 76] = "CombatComponent", e[e.EntityListComponent = 77] = "EntityListComponent", e[e.AnimalComponent = 78] = "AnimalComponent", e[e.EntityAudioComponent = 79] = "EntityAudioComponent", e[e.EntityStateAudioComponent = 80] = "EntityStateAudioComponent", e[e.EntityCustomAudioComponent = 81] = "EntityCustomAudioComponent", e[e.SceneItemMovementComponent = 82] = "SceneItemMovementComponent", e[e.RangeComponent = 83] = "RangeComponent", e[e.TimelineTrackControlComponent = 84] = "TimelineTrackControlComponent", e[e.SplineComponent = 85] = "SplineComponent", e[e.SceneActorRefComponent = 86] = "SceneActorRefComponent", e[e.EditCustomAoiComponent = 87] = "EditCustomAoiComponent", e[e.SceneBulletComponent = 88] = "SceneBulletComponent", e[e.TurntableControlComponent = 89] = "TurntableControlComponent", e[e.ConditionListenerComponent = 90] = "ConditionListenerComponent", e[e.AttachTargetComponent = 91] = "AttachTargetComponent", e[e.ReboundComponent = 92] = "ReboundComponent", e[e.LevitateMagnetComponent = 93] = "LevitateMagnetComponent", e[e.PhotoTargetComponent = 94] = "PhotoTargetComponent", e[e.AiAlertNotifyComponent = 95] = "AiAlertNotifyComponent", e[e.MonsterGachaItemComponent = 96] = "MonsterGachaItemComponent", e[e.MonsterGachaBaseComponent = 97] = "MonsterGachaBaseComponent", e[e.ProgressBarControlComponent = 98] = "ProgressBarControlComponent", e[e.ConveyorBeltComponent = 99] = "ConveyorBeltComponent", e[e.DynamicTeleportComponent = 100] = "DynamicTeleportComponent", e[e.ExploreSkillInteractComponent = 101] = "ExploreSkillInteractComponent", e[e.FanComponent = 102] = "FanComponent", e[e.ResetSelfPosComponent = 103] = "ResetSelfPosComponent", e[e.PasserbyNpcSpawnComponent = 104] = "PasserbyNpcSpawnComponent", e[e.ModelComponent = 105] = "ModelComponent", e[e.EntityBundleComponent = 106] = "EntityBundleComponent", e[e.BeamCastComponent = 107] = "BeamCastComponent", e[e.BeamReceiveComponent = 108] = "BeamReceiveComponent", e[e.TimeStopComponent = 109] = "TimeStopComponent", e[e.PortalComponent = 110] = "PortalComponent", e[e.NoRenderPortalComponent = 111] = "NoRenderPortalComponent", e[e.EffectAreaComponent = 112] = "EffectAreaComponent", e[e.PhysicsConstraintComponent = 113] = "PhysicsConstraintComponent", e[e.FollowShooterComponent = 114] = "FollowShooterComponent", e[e.ConnectorComponent = 115] = "ConnectorComponent", e[e.CharacterConnectorComponent = 116] = "CharacterConnectorComponent", e[e.HitComponent = 117] = "HitComponent", e[e.DynamicPortalCreatorComponent = 118] = "DynamicPortalCreatorComponent", e[e.AiGearStrategyComponent = 119] = "AiGearStrategyComponent", e[e.PickInteractComponent = 120] = "PickInteractComponent", e[e.ClientTriggerComponent = 121] = "ClientTriggerComponent", e[e.LocationSafetyComponent = 122] = "LocationSafetyComponent", e[e.BatchBulletCasterComponent = 123] = "BatchBulletCasterComponent", e[e.VehicleComponent = 124] = "VehicleComponent", e[e.EnrichmentAreaComponent = 125] = "EnrichmentAreaComponent", e[e.ChessmanComponent = 126] = "ChessmanComponent", e[e.MonitorComponent = 127] = "MonitorComponent", e[e.GroupAiComponent = 128] = "GroupAiComponent", e[e.InhalationAbilityComponent = 129] = "InhalationAbilityComponent", e[e.InhaledItemComponent = 130] = "InhaledItemComponent", e[e.AirPassageComponent = 131] = "AirPassageComponent", e[e.RenderSpecifiedRangeComponent = 132] = "RenderSpecifiedRangeComponent", e[e.LevelPrefabPerformComponent = 133] = "LevelPrefabPerformComponent", e[e.SceneItemAiComponent = 134] = "SceneItemAiComponent", e[e.GravityFlipComponent = 135] = "GravityFlipComponent", e[e.LevelSequenceFrameEventComponent = 136] = "LevelSequenceFrameEventComponent", e[e.LevelQteComponent = 137] = "LevelQteComponent", e[e.WalkingPatternComponent = 138] = "WalkingPatternComponent", e[e.LifePointCenterComponent = 139] = "LifePointCenterComponent", e[e.HackManagementComponent = 140] = "HackManagementComponent", e[e.ClientConditionListenerComponent = 141] = "ClientConditionListenerComponent", e[e.TemplateEntitySpawnerComponent = 142] = "TemplateEntitySpawnerComponent", e[e.WindSourceComponent = 143] = "WindSourceComponent", e[e.SlideRailComponent = 144] = "SlideRailComponent", e[e.CurveControlComponent = 145] = "CurveControlComponent", e[e.EntityBatchRefreshComponent = 146] = "EntityBatchRefreshComponent"
-}(UnionComponent = exports.UnionComponent || (exports.UnionComponent = {})), exports.unionToUnionComponent = unionToUnionComponent, exports.unionListToUnionComponent = unionListToUnionComponent;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.AirWallSpawnerComponent = 1] = "AirWallSpawnerComponent", e[e.ActorStateComponent = 2] =
+        "ActorStateComponent", e[e.AiComponent = 3] = "AiComponent", e[e.LevelAIComponent = 4] = "LevelAIComponent", e[e
+            .AttributeComponent = 5] = "AttributeComponent", e[e.BaseInfoComponent = 6] = "BaseInfoComponent", e[e
+            .BehaviorFlowComponent = 7] = "BehaviorFlowComponent", e[e.CalculateComponent = 8] = "CalculateComponent",
+        e[e.UnUseComponent = 9] = "UnUseComponent", e[e.EntityStateComponent = 10] = "EntityStateComponent", e[e
+            .SceneItemAttributeComponent = 11] = "SceneItemAttributeComponent", e[e.FlowComponent = 12] =
+        "FlowComponent", e[e.GrabComponent = 13] = "GrabComponent", e[e.InteractComponent = 14] = "InteractComponent",
+        e[e.InteractiveComponent = 15] = "InteractiveComponent", e[e.MoveComponent = 16] = "MoveComponent", e[e
+            .RefreshComponent = 17] = "RefreshComponent", e[e.RefreshGroupComponent = 18] = "RefreshGroupComponent", e[e
+            .RefreshSingleComponent = 19] = "RefreshSingleComponent", e[e.RewardComponent = 20] = "RewardComponent", e[e
+            .RotatorComponent = 21] = "RotatorComponent", e[e.RotatorComponent2 = 22] = "RotatorComponent2", e[e
+            .SphereFactoryComponent = 23] = "SphereFactoryComponent", e[e.SpringComponent = 24] = "SpringComponent", e[e
+            .SpawnMonsterComponent = 25] = "SpawnMonsterComponent", e[e.SwitcherComponent = 26] = "SwitcherComponent",
+        e[e.TrampleUe5Component = 27] = "TrampleUe5Component", e[e.TreasureBoxComponent = 28] = "TreasureBoxComponent",
+        e[e.TriggerUe5Component = 29] = "TriggerUe5Component", e[e.UndergroundComponent = 30] = "UndergroundComponent",
+        e[e.VarComponent = 31] = "VarComponent", e[e.TriggerComponent = 32] = "TriggerComponent", e[e.HookLockPoint =
+            33] = "HookLockPoint", e[e.TargetGearComponent = 34] = "TargetGearComponent", e[e.TargetGearGroupComponent =
+            35] = "TargetGearGroupComponent", e[e.ItemFoundation = 36] = "ItemFoundation", e[e.ItemFoundation2 = 37] =
+        "ItemFoundation2", e[e.PullingFoundation = 38] = "PullingFoundation", e[e.JigsawItem = 39] = "JigsawItem", e[e
+            .JigsawFoundation = 40] = "JigsawFoundation", e[e.CollectComponent = 41] = "CollectComponent", e[e
+            .TeleControl2 = 42] = "TeleControl2", e[e.DestructibleItem = 43] = "DestructibleItem", e[e
+            .LevelPlayComponent = 44] = "LevelPlayComponent", e[e.VisionComponent = 45] = "VisionComponent", e[e
+            .VisionCaptureComponent = 46] = "VisionCaptureComponent", e[e.ResetEntitiesPosComponent = 47] =
+        "ResetEntitiesPosComponent", e[e.EntityGroupComponent = 48] = "EntityGroupComponent", e[e.AdsorbComponent =
+        49] = "AdsorbComponent", e[e.TeleportComponent = 50] = "TeleportComponent", e[e.TrampleComponent = 51] =
+        "TrampleComponent", e[e.NpcPerformComponent = 52] = "NpcPerformComponent", e[e.InteractGearComponent = 53] =
+        "InteractGearComponent", e[e.LiftComponent = 54] = "LiftComponent", e[e.FollowTrackComponent = 55] =
+        "FollowTrackComponent", e[e.SceneItemLifeCycleComponent = 56] = "SceneItemLifeCycleComponent", e[e
+            .BubbleComponent = 57] = "BubbleComponent", e[e.FightInteractComponent = 58] = "FightInteractComponent", e[e
+            .NearbyTrackingComponent = 59] = "NearbyTrackingComponent", e[e.EntityPackageComponent = 60] =
+        "EntityPackageComponent", e[e.SkyboxComponent = 61] = "SkyboxComponent", e[e.StateHintComponent = 62] =
+        "StateHintComponent", e[e.EntityVisibleComponent = 63] = "EntityVisibleComponent", e[e
+            .CombinedVisibleGroupComponent = 64] = "CombinedVisibleGroupComponent", e[e.WeaponComponent = 65] =
+        "WeaponComponent", e[e.DungeonEntryComponent = 66] = "DungeonEntryComponent", e[e.ResurrectionComponent = 67] =
+        "ResurrectionComponent", e[e.BuffProducerComponent = 68] = "BuffProducerComponent", e[e.BuffConsumerComponent =
+            69] = "BuffConsumerComponent", e[e.GuideLineCreatorComponent = 70] = "GuideLineCreatorComponent", e[e
+            .InteractAudioComponent = 71] = "InteractAudioComponent", e[e.DropComponent = 72] = "DropComponent", e[e
+            .AdviseItemComponent = 73] = "AdviseItemComponent", e[e.VisionItemComponent = 74] = "VisionItemComponent",
+        e[e.MonsterComponent = 75] = "MonsterComponent", e[e.CombatComponent = 76] = "CombatComponent", e[e
+            .EntityListComponent = 77] = "EntityListComponent", e[e.AnimalComponent = 78] = "AnimalComponent", e[e
+            .EntityAudioComponent = 79] = "EntityAudioComponent", e[e.EntityStateAudioComponent = 80] =
+        "EntityStateAudioComponent", e[e.EntityCustomAudioComponent = 81] = "EntityCustomAudioComponent", e[e
+            .SceneItemMovementComponent = 82] = "SceneItemMovementComponent", e[e.RangeComponent = 83] =
+        "RangeComponent", e[e.TimelineTrackControlComponent = 84] = "TimelineTrackControlComponent", e[e
+            .SplineComponent = 85] = "SplineComponent", e[e.SceneActorRefComponent = 86] = "SceneActorRefComponent", e[e
+            .EditCustomAoiComponent = 87] = "EditCustomAoiComponent", e[e.SceneBulletComponent = 88] =
+        "SceneBulletComponent", e[e.TurntableControlComponent = 89] = "TurntableControlComponent", e[e
+            .ConditionListenerComponent = 90] = "ConditionListenerComponent", e[e.AttachTargetComponent = 91] =
+        "AttachTargetComponent", e[e.ReboundComponent = 92] = "ReboundComponent", e[e.LevitateMagnetComponent = 93] =
+        "LevitateMagnetComponent", e[e.PhotoTargetComponent = 94] = "PhotoTargetComponent", e[e.AiAlertNotifyComponent =
+            95] = "AiAlertNotifyComponent", e[e.MonsterGachaItemComponent = 96] = "MonsterGachaItemComponent", e[e
+            .MonsterGachaBaseComponent = 97] = "MonsterGachaBaseComponent", e[e.ProgressBarControlComponent = 98] =
+        "ProgressBarControlComponent", e[e.ConveyorBeltComponent = 99] = "ConveyorBeltComponent", e[e
+            .DynamicTeleportComponent = 100] = "DynamicTeleportComponent", e[e.ExploreSkillInteractComponent = 101] =
+        "ExploreSkillInteractComponent", e[e.FanComponent = 102] = "FanComponent", e[e.ResetSelfPosComponent = 103] =
+        "ResetSelfPosComponent", e[e.PasserbyNpcSpawnComponent = 104] = "PasserbyNpcSpawnComponent", e[e
+            .ModelComponent = 105] = "ModelComponent", e[e.EntityBundleComponent = 106] = "EntityBundleComponent", e[e
+            .BeamCastComponent = 107] = "BeamCastComponent", e[e.BeamReceiveComponent = 108] = "BeamReceiveComponent",
+        e[e.TimeStopComponent = 109] = "TimeStopComponent", e[e.PortalComponent = 110] = "PortalComponent", e[e
+            .NoRenderPortalComponent = 111] = "NoRenderPortalComponent", e[e.EffectAreaComponent = 112] =
+        "EffectAreaComponent", e[e.PhysicsConstraintComponent = 113] = "PhysicsConstraintComponent", e[e
+            .FollowShooterComponent = 114] = "FollowShooterComponent", e[e.ConnectorComponent = 115] =
+        "ConnectorComponent", e[e.CharacterConnectorComponent = 116] = "CharacterConnectorComponent", e[e.HitComponent =
+            117] = "HitComponent", e[e.DynamicPortalCreatorComponent = 118] = "DynamicPortalCreatorComponent", e[e
+            .AiGearStrategyComponent = 119] = "AiGearStrategyComponent", e[e.PickInteractComponent = 120] =
+        "PickInteractComponent", e[e.ClientTriggerComponent = 121] = "ClientTriggerComponent", e[e
+            .LocationSafetyComponent = 122] = "LocationSafetyComponent", e[e.BatchBulletCasterComponent = 123] =
+        "BatchBulletCasterComponent", e[e.VehicleComponent = 124] = "VehicleComponent", e[e.EnrichmentAreaComponent =
+            125] = "EnrichmentAreaComponent", e[e.ChessmanComponent = 126] = "ChessmanComponent", e[e.MonitorComponent =
+            127] = "MonitorComponent", e[e.GroupAiComponent = 128] = "GroupAiComponent", e[e
+            .InhalationAbilityComponent = 129] = "InhalationAbilityComponent", e[e.InhaledItemComponent = 130] =
+        "InhaledItemComponent", e[e.AirPassageComponent = 131] = "AirPassageComponent", e[e
+            .RenderSpecifiedRangeComponent = 132] = "RenderSpecifiedRangeComponent", e[e.LevelPrefabPerformComponent =
+            133] = "LevelPrefabPerformComponent", e[e.SceneItemAiComponent = 134] = "SceneItemAiComponent", e[e
+            .GravityFlipComponent = 135] = "GravityFlipComponent", e[e.LevelSequenceFrameEventComponent = 136] =
+        "LevelSequenceFrameEventComponent", e[e.LevelQteComponent = 137] = "LevelQteComponent", e[e
+            .WalkingPatternComponent = 138] = "WalkingPatternComponent", e[e.LifePointCenterComponent = 139] =
+        "LifePointCenterComponent", e[e.HackManagementComponent = 140] = "HackManagementComponent", e[e
+            .ClientConditionListenerComponent = 141] = "ClientConditionListenerComponent", e[e
+            .TemplateEntitySpawnerComponent = 142] = "TemplateEntitySpawnerComponent", e[e.WindSourceComponent = 143] =
+        "WindSourceComponent", e[e.SlideRailComponent = 144] = "SlideRailComponent", e[e.CurveControlComponent = 145] =
+        "CurveControlComponent", e[e.EntityBatchRefreshComponent = 146] = "EntityBatchRefreshComponent"
+}(UnionComponent = exports.UnionComponent || (exports.UnionComponent = {})), exports.unionToUnionComponent =
+    unionToUnionComponent, exports.unionListToUnionComponent = unionListToUnionComponent;
 //# sourceMappingURL=union-component.js.map

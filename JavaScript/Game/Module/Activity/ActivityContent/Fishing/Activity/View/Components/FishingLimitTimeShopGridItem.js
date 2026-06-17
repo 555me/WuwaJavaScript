@@ -14,7 +14,8 @@ class FishingLimitTimeShopGridItem extends PayShopItem_1.PayShopItem {
         super.OnStart(), this.SetExtraFunction(this.b2a), this.SetRedDotState(!1)
     }
     Refresh(t, e, s) {
-        t instanceof PayShopGoods_1.PayShopGoods && (super.Refresh(t, e, s), this.SetNewFlagState(t.GetIfNeedRemind()))
+        t instanceof PayShopGoods_1.PayShopGoods && (super.Refresh(t, e, s), this.SetNewFlagState(t
+            .GetIfNeedRemind()))
     }
 }
 exports.FishingLimitTimeShopGridItem = FishingLimitTimeShopGridItem;

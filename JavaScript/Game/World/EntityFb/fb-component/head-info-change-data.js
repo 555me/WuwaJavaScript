@@ -12,14 +12,17 @@ class HeadInfoChangeData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsHeadInfoChangeData(t, a) {
-        return (a || new HeadInfoChangeData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new HeadInfoChangeData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHeadInfoChangeData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new HeadInfoChangeData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new HeadInfoChangeData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     conditions(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
-        return a ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + a), this.bb) : void 0
+        return a ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + a), this.bb) : void 0
     }
     tidName(t) {
         var a = this.bb.__offset(this.bb_pos, 6);
@@ -52,7 +55,9 @@ class HeadInfoChangeData {
         return t.endObject()
     }
     static createHeadInfoChangeData(t, a, e, i, n) {
-        return HeadInfoChangeData.startHeadInfoChangeData(t), HeadInfoChangeData.addConditions(t, a), HeadInfoChangeData.addTidName(t, e), HeadInfoChangeData.addIcon(t, i), HeadInfoChangeData.addTidSecondaryName(t, n), HeadInfoChangeData.endHeadInfoChangeData(t)
+        return HeadInfoChangeData.startHeadInfoChangeData(t), HeadInfoChangeData.addConditions(t, a),
+            HeadInfoChangeData.addTidName(t, e), HeadInfoChangeData.addIcon(t, i), HeadInfoChangeData
+            .addTidSecondaryName(t, n), HeadInfoChangeData.endHeadInfoChangeData(t)
     }
 }
 exports.HeadInfoChangeData = HeadInfoChangeData;

@@ -20,10 +20,13 @@ class GameplayFirstPassView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e, i = this.OpenParam;
-        i && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById(i.InfoId ?? ""), i = PublicUtil_1.PublicUtil.GetConfigTextByKey(i.TitleId ?? ""), this.Tpi(e, i))
+        i && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById(i.InfoId ?? ""), i = PublicUtil_1
+            .PublicUtil.GetConfigTextByKey(i.TitleId ?? ""), this.Tpi(e, i))
     }
     Tpi(e, i) {
-        this.GetText(0).SetText(e ?? ""), this.GetText(1).SetText(i)
+        this.GetText(0)
+            .SetText(e ?? ""), this.GetText(1)
+            .SetText(i)
     }
     OnAfterPlayStartSequence() {
         this.Rbt()

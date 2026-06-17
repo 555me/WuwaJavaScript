@@ -19,30 +19,39 @@ class TimeOfDayConfig extends ConfigBase_1.ConfigBase {
         return TimeOfDayById_1.configTimeOfDayById.GetConfig(1)
     }
     GetInitTimeSecond() {
-        return (this.rTo()?.InitTime ?? 0) * TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE
+        return (this.rTo()
+            ?.InitTime ?? 0) * TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE
     }
     GetMaxV() {
-        return TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE * (this.rTo()?.V ?? 0)
+        return TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE * (this.rTo()
+            ?.V ?? 0)
     }
     GetA() {
-        return TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE * (this.rTo()?.A ?? 0)
+        return TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE * (this.rTo()
+            ?.A ?? 0)
     }
     GetRate() {
-        var e = this.rTo()?.Rate;
+        var e = this.rTo()
+            ?.Rate;
         return e || (Log_1.Log.CheckError() && Log_1.Log.Error("TimeOfDay", 16, "时间流速比未配置"), 0)
     }
     InitDayStateTimeSpanList() {
-        var e = this.rTo()?.StateSpan;
-        return !(!e || e.size <= 0 || (this.iTo = Array.from(e), this.iTo.sort((e, i) => e[0] < i[0] ? 1 : 0), 0))
+        var e = this.rTo()
+            ?.StateSpan;
+        return !(!e || e.size <= 0 || (this.iTo = Array.from(e), this.iTo.sort((e, i) => e[0] < i[0] ? 1 : 0),
+            0))
     }
     GetDayStateByGameTimeMinute(t) {
-        if (0 === this.iTo.length && !this.InitDayStateTimeSpanList()) return Log_1.Log.CheckError() && Log_1.Log.Error("TimeOfDay", 16, "时间区间配置错误"), 0;
+        if (0 === this.iTo.length && !this.InitDayStateTimeSpanList()) return Log_1.Log.CheckError() && Log_1
+            .Log.Error("TimeOfDay", 16, "时间区间配置错误"), 0;
         let r = 0;
-        return this.iTo.every((e, i) => !TimeOfDayModel_1.TodDayTime.CheckInMinuteSpan(t, e) || (r = i, !1)), 4 <= r ? (Log_1.Log.CheckError() && Log_1.Log.Error("TimeOfDay", 16, "时间区间配置超出范围"), 0) : r
+        return this.iTo.every((e, i) => !TimeOfDayModel_1.TodDayTime.CheckInMinuteSpan(t, e) || (r = i, !1)),
+            4 <= r ? (Log_1.Log.CheckError() && Log_1.Log.Error("TimeOfDay", 16, "时间区间配置超出范围"), 0) : r
     }
     GetBanGamePlayTags() {
         if (!(0 < this.oTo.length)) {
-            var e = this.rTo()?.BanTag;
+            var e = this.rTo()
+                ?.BanTag;
             if (e)
                 for (const t of e) {
                     var i = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(t);
@@ -52,7 +61,8 @@ class TimeOfDayConfig extends ConfigBase_1.ConfigBase {
         return this.oTo
     }
     GetTimePresets() {
-        return this.rTo()?.TimePreset ?? void 0
+        return this.rTo()
+            ?.TimePreset ?? void 0
     }
     GetDayTimeChangePresets() {
         return DaySelectPresetAll_1.configDaySelectPresetAll.GetConfigList()

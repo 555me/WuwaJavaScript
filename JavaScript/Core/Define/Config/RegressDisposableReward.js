@@ -31,7 +31,8 @@ class RegressDisposableReward {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRegressDisposableReward(t, s) {
-        return (s || new RegressDisposableReward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RegressDisposableReward)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

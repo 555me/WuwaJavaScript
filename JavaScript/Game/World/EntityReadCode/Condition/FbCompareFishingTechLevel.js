@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCompareFishingTechLevel = void 0;
 class FbCompareFishingTechLevel {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.eF_ = !1, this.tF_ = 0, this._ch = !1, this.cch = void 0, this.iF_ = !1, this.rF_ = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.eF_ = !1, this.tF_ = 0, this._ch = !1, this
+            .cch = void 0, this.iF_ = !1, this.rF_ = 0
     }
     static Create(t) {
         if (t) return new FbCompareFishingTechLevel(t)

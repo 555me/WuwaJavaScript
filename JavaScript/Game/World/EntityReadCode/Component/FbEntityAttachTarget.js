@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbEntityAttachTarget = void 0;
 class FbEntityAttachTarget {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.x7h = !1, this.R7h = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.x7h = !1, this
+            .R7h = void 0
     }
     static Create(t) {
         if (t) return new FbEntityAttachTarget(t)

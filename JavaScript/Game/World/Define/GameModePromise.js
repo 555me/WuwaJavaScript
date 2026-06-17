@@ -16,7 +16,8 @@ class GameModePromise {
     }
     SetResult(e) {
         var o;
-        GlobalData_1.GlobalData.Networking() && !Net_1.Net.IsServerConnected() ? (o = "账号已经登出", Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, o), this.Bvr(new Error(o))) : this.d8(e)
+        GlobalData_1.GlobalData.Networking() && !Net_1.Net.IsServerConnected() ? (o = "账号已经登出", Log_1.Log
+            .CheckError() && Log_1.Log.Error("World", 3, o), this.Bvr(new Error(o))) : this.d8(e)
     }
 }
 exports.GameModePromise = GameModePromise;

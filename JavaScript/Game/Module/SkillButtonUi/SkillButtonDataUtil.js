@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.SkillButtonDataUtil = void 0;
-class SkillButtonDataUtil {}(exports.SkillButtonDataUtil = SkillButtonDataUtil).DisableTagMap = new Map([
+class SkillButtonDataUtil {}(exports.SkillButtonDataUtil = SkillButtonDataUtil)
+.DisableTagMap = new Map([
     [4, -542518289],
     [6, -541178966],
     [8, -732810197],

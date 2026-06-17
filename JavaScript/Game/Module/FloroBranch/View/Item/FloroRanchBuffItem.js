@@ -31,7 +31,12 @@ class FloroRanchBuffItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(r, e, t) {
         var o = r.RemindDay,
             s = 0 < o;
-        this.GetItem(1)?.SetUIActive(s), s && this.GetText(2)?.SetText(o.toString()), this.GetText(3)?.ShowTextNew(r.GetBuffName()), this.GetTexture(4)?.SetUIActive(!1), this.GetText(5)?.SetUIActive(!1)
+        this.GetItem(1)
+            ?.SetUIActive(s), s && this.GetText(2)
+            ?.SetText(o.toString()), this.GetText(3)
+            ?.ShowTextNew(r.GetBuffName()), this.GetTexture(4)
+            ?.SetUIActive(!1), this.GetText(5)
+            ?.SetUIActive(!1)
     }
 }
 exports.FloroRanchBuffItem = FloroRanchBuffItem;

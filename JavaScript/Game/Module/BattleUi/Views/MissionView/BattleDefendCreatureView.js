@@ -12,7 +12,10 @@ class BattleDefendCreatureView extends BattleEntityChildView_1.BattleEntityChild
     constructor() {
         super(...arguments), this.Kut = (e, t, i) => {
             var r, n;
-            this.IsValid() && (r = (n = this.GetEntity().GetComponent(186)).GetCurrentValue(EAttributeId.Proto_Life), n = n.GetCurrentValue(EAttributeId.l5n), this.Qut(0 < n ? r / n : 0))
+            this.IsValid() && (r = (n = this.GetEntity()
+                    .GetComponent(186))
+                .GetCurrentValue(EAttributeId.Proto_Life), n = n.GetCurrentValue(EAttributeId.l5n), this
+                .Qut(0 < n ? r / n : 0))
         }
     }
     OnRegisterComponent() {
@@ -26,7 +29,10 @@ class BattleDefendCreatureView extends BattleEntityChildView_1.BattleEntityChild
         ]
     }
     Initialize(e) {
-        super.Initialize(e), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "InstanceDungeonDefendCreatureTips"), this.GetText(2).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.Qut(1)
+        super.Initialize(e), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0),
+                "InstanceDungeonDefendCreatureTips"), this.GetText(2)
+            .SetUIActive(!1), this.GetItem(5)
+            .SetUIActive(!1), this.Qut(1)
     }
     Reset() {
         super.Reset()
@@ -35,7 +41,8 @@ class BattleDefendCreatureView extends BattleEntityChildView_1.BattleEntityChild
         this.ListenForAttributeChanged(e, EAttributeId.Proto_Life, this.Kut)
     }
     Qut(e) {
-        e = (e * CommonDefine_1.PERCENTAGE_FACTOR).toFixed(0);
+        e = (e * CommonDefine_1.PERCENTAGE_FACTOR)
+            .toFixed(0);
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "InstanceDungeonDefendCreatureNumber", e + "%")
     }
 }

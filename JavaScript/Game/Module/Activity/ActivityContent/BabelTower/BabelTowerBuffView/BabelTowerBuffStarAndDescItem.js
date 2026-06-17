@@ -13,7 +13,9 @@ class BabelTowerBuffStarAndDescItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e, s, t) {
-        this.GetText(0).SetUIActive(s), s && this.GetText(0).SetText(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t)
+        this.GetText(0)
+            .SetUIActive(s), s && this.GetText(0)
+            .SetText(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t)
     }
 }
 exports.BabelTowerBuffStarAndDescItem = BabelTowerBuffStarAndDescItem;

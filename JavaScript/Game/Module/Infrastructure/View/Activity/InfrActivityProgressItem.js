@@ -12,7 +12,9 @@ class InfrActivityProgressItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(r) {
-        this.GetItem(0).SetUIActive(r[0]), this.GetItem(1).SetUIActive(r[1])
+        this.GetItem(0)
+            .SetUIActive(r[0]), this.GetItem(1)
+            .SetUIActive(r[1])
     }
 }
 exports.InfrActivityProgressItem = InfrActivityProgressItem;

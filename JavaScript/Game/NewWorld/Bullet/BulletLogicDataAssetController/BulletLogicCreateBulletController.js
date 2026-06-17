@@ -32,35 +32,50 @@ class BulletLogicCreateBulletController extends BulletLogicController_1.BulletLo
                 if (e && (0, RegisterComponent_1.isComponentInstance)(o, 3)) {
                     const a = o?.Actor;
                     a && e.forEach((t, e, r) => {
-                        t.GetBulletInfo().BulletRowName === n && t.GetComponent(1).Owner.GetAttachParentActor() === a && (t.GetBulletInfo().GenerateTime = Time_1.Time.WorldTime, l = !0)
+                        t.GetBulletInfo()
+                            .BulletRowName === n && t.GetComponent(1)
+                            .Owner.GetAttachParentActor() === a && (t.GetBulletInfo()
+                                .GenerateTime = Time_1.Time.WorldTime, l = !0)
                     })
                 }
                 if (l) return
             }
-            var o = this.Bullet.GetBulletInfo().ContextId,
+            var o = this.Bullet.GetBulletInfo()
+                .ContextId,
                 e = this.l7o(r.BulletTransform, t),
-                l = ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(this.l7o(r.BulletOwner, t)?.Entity, l, e?.ActorTransform ?? MathUtils_1.MathUtils.DefaultTransformDouble, {
-                    SkillId: i.BulletInitParams.SkillId,
-                    SkillContextId: i.BulletInitParams.SkillContextId,
-                    ParentVictimId: t?.Id,
-                    ParentTargetId: i.Target?.Id,
-                    ParentId: this.Bullet.Id,
-                    DtType: i.BulletInitParams.DtType,
-                    BattleContext: i.BulletInitParams.BattleContext,
-                    ParentIds: void 0
-                }, o);
-            l && ((e = l.GetBulletInfo()).BulletDataMain.Render.HandOverParentEffect ? BulletStaticFunction_1.BulletStaticFunction.HandOverEffects(i, e) : (o = r.AttachToBoneName, (i = this.l7o(r.AttachToActor, t)) && o !== StringUtils_1.NONE_STRING && (e = FNameUtil_1.FNameUtil.GetDynamicFName(o), (r = l.GetComponent(183)).SetActorLocation(i.GetSocketLocation(e)), r.SetAttachToComponent(i.Owner.Mesh, e, 1, 0, 0, !1), r.NeedDetach = !0)))
+                l = ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(this.l7o(r
+                        .BulletOwner, t)
+                    ?.Entity, l, e?.ActorTransform ?? MathUtils_1.MathUtils.DefaultTransformDouble, {
+                        SkillId: i.BulletInitParams.SkillId,
+                        SkillContextId: i.BulletInitParams.SkillContextId,
+                        ParentVictimId: t?.Id,
+                        ParentTargetId: i.Target?.Id,
+                        ParentId: this.Bullet.Id,
+                        DtType: i.BulletInitParams.DtType,
+                        BattleContext: i.BulletInitParams.BattleContext,
+                        ParentIds: void 0
+                    }, o);
+            l && ((e = l.GetBulletInfo())
+                .BulletDataMain.Render.HandOverParentEffect ? BulletStaticFunction_1.BulletStaticFunction
+                .HandOverEffects(i, e) : (o = r.AttachToBoneName, (i = this.l7o(r.AttachToActor, t)) &&
+                    o !== StringUtils_1.NONE_STRING && (e = FNameUtil_1.FNameUtil.GetDynamicFName(o), (r = l
+                            .GetComponent(183))
+                        .SetActorLocation(i.GetSocketLocation(e)), r.SetAttachToComponent(i.Owner.Mesh, e,
+                            1, 0, 0, !1), r.NeedDetach = !0)))
         }
     }
     l7o(t, e) {
         switch (t) {
             case 1:
-                return this.Bullet.GetBulletInfo().AttackerActorComp;
+                return this.Bullet.GetBulletInfo()
+                    .AttackerActorComp;
             case 2:
                 var r = e.GetComponent(1);
-                return r?.Valid ? r : this.Bullet.GetBulletInfo().AttackerActorComp;
+                return r?.Valid ? r : this.Bullet.GetBulletInfo()
+                    .AttackerActorComp;
             default:
-                return this.Bullet.GetBulletInfo().AttackerActorComp
+                return this.Bullet.GetBulletInfo()
+                    .AttackerActorComp
         }
     }
 }

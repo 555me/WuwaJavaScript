@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, o, n) {
+var __decorate = this && this.__decorate || function (e, t, o, n) {
     var r, s = arguments.length,
         i = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, t, o, n);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(r = e[a]) && (i = (s < 3 ? r(i) : 3 < s ? r(t, o, i) : r(t, o)) || i);
+        for (var a = e.length - 1; 0 <= a; a--)(r = e[a]) && (i = (s < 3 ? r(i) : 3 < s ? r(t, o, i) : r(t, o)) ||
+            i);
     return 3 < s && i && Object.defineProperty(t, o, i), i
 };
 Object.defineProperty(exports, "__esModule", {
@@ -23,5 +24,6 @@ let VehicleMontageComponent = class VehicleMontageComponent extends BaseMontageC
         return this.AnimationComponent.MainAnimInstance
     }
 };
-VehicleMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(312)], VehicleMontageComponent), exports.VehicleMontageComponent = VehicleMontageComponent;
+VehicleMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(312)], VehicleMontageComponent),
+    exports.VehicleMontageComponent = VehicleMontageComponent;
 //# sourceMappingURL=VehicleMontageComponent.js.map

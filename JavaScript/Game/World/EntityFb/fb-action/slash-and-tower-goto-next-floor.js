@@ -11,10 +11,12 @@ class SlashAndTowerGotoNextFloor {
         return this.bb_pos = o, this.bb = t, this
     }
     static getRootAsSlashAndTowerGotoNextFloor(o, t) {
-        return (t || new SlashAndTowerGotoNextFloor).__init(o.readInt32(o.position()) + o.position(), o)
+        return (t || new SlashAndTowerGotoNextFloor)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsSlashAndTowerGotoNextFloor(o, t) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SlashAndTowerGotoNextFloor).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SlashAndTowerGotoNextFloor)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static startSlashAndTowerGotoNextFloor(o) {
         o.startObject(0)
@@ -23,7 +25,8 @@ class SlashAndTowerGotoNextFloor {
         return o.endObject()
     }
     static createSlashAndTowerGotoNextFloor(o) {
-        return SlashAndTowerGotoNextFloor.startSlashAndTowerGotoNextFloor(o), SlashAndTowerGotoNextFloor.endSlashAndTowerGotoNextFloor(o)
+        return SlashAndTowerGotoNextFloor.startSlashAndTowerGotoNextFloor(o), SlashAndTowerGotoNextFloor
+            .endSlashAndTowerGotoNextFloor(o)
     }
 }
 exports.SlashAndTowerGotoNextFloor = SlashAndTowerGotoNextFloor;

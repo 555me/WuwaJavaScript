@@ -8,7 +8,10 @@ const UE = require("ue"),
     TrapDefenseResultItem_1 = require("../Item/TrapDefenseResultItem");
 class TrapDefenseLevelRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.ItemData = void 0, this.ClickCallBack = void 0, this.LayoutMachineReward = void 0, this.LayoutBdReward = void 0, this.CreateItemBdReward = () => new TrapDefenseResultItem_1.TrapDefenseResultBdUnlockItem, this.CreateItemMachineReward = () => new TrapDefenseResultItem_1.TrapDefenseResultOrganUnlockItem
+        super(...arguments), this.ItemData = void 0, this.ClickCallBack = void 0, this.LayoutMachineReward =
+            void 0, this.LayoutBdReward = void 0, this.CreateItemBdReward = () => new TrapDefenseResultItem_1
+            .TrapDefenseResultBdUnlockItem, this.CreateItemMachineReward = () => new TrapDefenseResultItem_1
+            .TrapDefenseResultOrganUnlockItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,13 +28,17 @@ class TrapDefenseLevelRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync();
         var t = this.GetLayoutBase(5),
-            e = this.GetItem(6)?.GetOwner(),
-            t = (this.LayoutBdReward = new GenericLayout_1.GenericLayout(t, this.CreateItemBdReward, e), this.GetLayoutBase(3)),
-            e = this.GetItem(4)?.GetOwner();
+            e = this.GetItem(6)
+            ?.GetOwner(),
+            t = (this.LayoutBdReward = new GenericLayout_1.GenericLayout(t, this.CreateItemBdReward, e), this
+                .GetLayoutBase(3)),
+            e = this.GetItem(4)
+            ?.GetOwner();
         this.LayoutMachineReward = new GenericLayout_1.GenericLayout(t, this.CreateItemMachineReward, e)
     }
     Refresh(t) {
-        switch ((this.ItemData = t).ItemType) {
+        switch ((this.ItemData = t)
+            .ItemType) {
             case 0:
                 this.UpdateTalent();
                 break;
@@ -43,19 +50,28 @@ class TrapDefenseLevelRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
     }
     IJc(t) {
-        this.GetItem(1)?.SetUIActive(t)
+        this.GetItem(1)
+            ?.SetUIActive(t)
     }
     TJc(t) {
-        this.GetText(0)?.ShowTextNew(t)
+        this.GetText(0)
+            ?.ShowTextNew(t)
     }
     UpdateTalent() {
-        this.IJc(!0), this.LayoutBdReward.SetActive(!1), this.LayoutMachineReward.SetActive(!1), this.TJc(this.ItemData.TypeNameKey), this.GetText(2)?.SetText(this.ItemData.LevelData.Config.RewardMoneyCount.toString()), this.GetItem(7)?.SetUIActive(this.ItemData.LevelData.IsPassed)
+        this.IJc(!0), this.LayoutBdReward.SetActive(!1), this.LayoutMachineReward.SetActive(!1), this.TJc(this
+                .ItemData.TypeNameKey), this.GetText(2)
+            ?.SetText(this.ItemData.LevelData.Config.RewardMoneyCount.toString()), this.GetItem(7)
+            ?.SetUIActive(this.ItemData.LevelData.IsPassed)
     }
     UpdateMachine() {
-        this.LayoutMachineReward.SetActive(!0), this.IJc(!1), this.LayoutBdReward.SetActive(!1), this.TJc(this.ItemData.TypeNameKey), this.LayoutMachineReward.RefreshByData(this.ItemData.LevelData.GetRewardShowListMachineData())
+        this.LayoutMachineReward.SetActive(!0), this.IJc(!1), this.LayoutBdReward.SetActive(!1), this.TJc(this
+            .ItemData.TypeNameKey), this.LayoutMachineReward.RefreshByData(this.ItemData.LevelData
+            .GetRewardShowListMachineData())
     }
     UpdateBdBuff() {
-        this.LayoutBdReward.SetActive(!0), this.IJc(!1), this.LayoutMachineReward.SetActive(!1), this.TJc(this.ItemData.TypeNameKey), this.LayoutBdReward.RefreshByData(this.ItemData.LevelData.GetRewardShowListBdBuffData())
+        this.LayoutBdReward.SetActive(!0), this.IJc(!1), this.LayoutMachineReward.SetActive(!1), this.TJc(this
+            .ItemData.TypeNameKey), this.LayoutBdReward.RefreshByData(this.ItemData.LevelData
+            .GetRewardShowListBdBuffData())
     }
 }
 exports.TrapDefenseLevelRewardItem = TrapDefenseLevelRewardItem;

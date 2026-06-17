@@ -30,7 +30,8 @@ class ExploreDetailLockItem extends UiPanelBase_1.UiPanelBase {
         this.FSd = e, this.RootItem.SetUIActive(!0);
         var e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(this.FSd),
             i = this.GetText(1);
-        e.GameplayLockText ? (i?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.GameplayLockText)) : i?.SetUIActive(!1)
+        e.GameplayLockText ? (i?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.GameplayLockText)) :
+            i?.SetUIActive(!1)
     }
     Reset(e) {
         this.FSd = e ?? 0, this.RootItem.SetUIActive(!1)

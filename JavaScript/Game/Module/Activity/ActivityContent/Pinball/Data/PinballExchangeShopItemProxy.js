@@ -8,7 +8,9 @@ const LguiUtil_1 = require("../../../../../Module/Util/LguiUtil"),
     CommonGameplayShopItemProxy_1 = require("./../../../../PayShop/GameplayShop/Data/CommonGameplayShopItemProxy");
 class PinballExchangeShopItemProxy extends CommonGameplayShopItemProxy_1.CommonGameplayShopItemProxy {
     UpdateFromPayShopGoods(t) {
-        this.GoodsData = t, this.UpdateBottomBgVisible(), this.UpdateRaycastTarget(), this.UpdateRedDot(), this.UpdatePriceData(), this.UpdateItemName(), this.UpdateQualityData(), this.UpdateItemIconData(), this.UpdateSoldOutData(), this.UpdateBuyLimitCountText(), this.UpdateDiscountData()
+        this.GoodsData = t, this.UpdateBottomBgVisible(), this.UpdateRaycastTarget(), this.UpdateRedDot(), this
+            .UpdatePriceData(), this.UpdateItemName(), this.UpdateQualityData(), this.UpdateItemIconData(), this
+            .UpdateSoldOutData(), this.UpdateBuyLimitCountText(), this.UpdateDiscountData()
     }
     UpdateBottomBgVisible() {
         this.BottomBgVisible = !1
@@ -24,14 +26,17 @@ class PinballExchangeShopItemProxy extends CommonGameplayShopItemProxy_1.CommonG
     }
     UpdateQualityData() {
         var t;
-        this.GoodsData && (t = this.GoodsData.GetItemData()) && (t = ModelManager_1.ModelManager.PayShopModel.GetPayShopItemQualitySpriteByItemIdAndQuality(t.ItemId, t.Quality), this.QualitySpritePath = t)
+        this.GoodsData && (t = this.GoodsData.GetItemData()) && (t = ModelManager_1.ModelManager.PayShopModel
+            .GetPayShopItemQualitySpriteByItemIdAndQuality(t.ItemId, t.Quality), this.QualitySpritePath = t)
     }
     UpdateItemIconData() {
-        this.GoodsData && (this.ItemId = this.GoodsData.GetGoodsData().ItemId)
+        this.GoodsData && (this.ItemId = this.GoodsData.GetGoodsData()
+            .ItemId)
     }
     UpdateItemName() {
         if (this.GoodsData) {
-            var t = this.GoodsData.GetGoodsData()?.ItemId ?? 0;
+            var t = this.GoodsData.GetGoodsData()
+                ?.ItemId ?? 0;
             if (30 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(t)) {
                 t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponConfigById(t);
                 if (t) return void this.ItemNameTextData.SetData(new LguiUtil_1.TableTextArgNew(t.Name))

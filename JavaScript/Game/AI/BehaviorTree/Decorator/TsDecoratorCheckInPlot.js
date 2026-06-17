@@ -10,7 +10,8 @@ class TsDecoratorCheckInPlot extends UE.BTDecorator_BlueprintBase {
     }
     Constructor() {}
     PerformConditionCheckAI(r, e) {
-        var o, t = (this.PlotName ?? "").trim();
+        var o, t = (this.PlotName ?? "")
+            .trim();
         return !t || !!(o = ControllerHolder_1.ControllerHolder.FlowController?.GetFlowName()) && o === t
     }
 }

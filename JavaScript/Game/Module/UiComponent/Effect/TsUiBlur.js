@@ -14,7 +14,8 @@ class TsUiBlur extends UE.LGUIBehaviour {
     }
     SetGlobalBlurUiItem() {
         var t;
-        this.ApplyItem && (t = this.GetUiBlurComponent(), UE.LGUIBPLibrary.SetGlobalBlurUIItem(t, this.ApplyItem.GetWorld()))
+        this.ApplyItem && (t = this.GetUiBlurComponent(), UE.LGUIBPLibrary.SetGlobalBlurUIItem(t, this.ApplyItem
+            .GetWorld()))
     }
     ResetGlobalBlurUiItem() {
         UE.LGUIBPLibrary.ResetGlobalBlurUIItem(GlobalData_1.GlobalData.GameInstance.GetWorld())

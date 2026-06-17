@@ -9,12 +9,14 @@ const UE = require("ue"),
     PhantomArenaGymStarItem_1 = require("./PhantomArenaGymStarItem");
 class MatchGymItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Level = -1, this.ActivityId = 0, this.CallbackOnClick = void 0, this.i_u = void 0, this.zbe = () => {
-            return new PhantomArenaGymStarItem_1.GymStarItem
-        }, this.kqe = () => {
-            var t;
-            this.CallbackOnClick && this.Level && (t = this.GetExtendToggle(0).GetToggleState(), this.CallbackOnClick(this.Level, this.GridIndex, t))
-        }
+        super(...arguments), this.Level = -1, this.ActivityId = 0, this.CallbackOnClick = void 0, this.i_u =
+            void 0, this.zbe = () => {
+                return new PhantomArenaGymStarItem_1.GymStarItem
+            }, this.kqe = () => {
+                var t;
+                this.CallbackOnClick && this.Level && (t = this.GetExtendToggle(0)
+                    .GetToggleState(), this.CallbackOnClick(this.Level, this.GridIndex, t))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,21 +37,40 @@ class MatchGymItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetItem(11).SetUIActive(!1), this.i_u = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.zbe), this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.kqe)
+        this.GetItem(11)
+            .SetUIActive(!1), this.i_u = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this
+                .zbe), this.GetExtendToggle(0)
+            .OnUndeterminedClicked.Add(this.kqe)
     }
     Refresh(t, e, i) {
         this.Level = t;
-        var s, h, r, t = ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomBattleGymConfigByLevel(t, this.ActivityId);
-        t && (r = (s = ModelManager_1.ModelManager.PhantomArenaModel.IsGymLock(this.Level, this.ActivityId)) ? t.IconLock : t.Icon, h = this.GetSprite(4), this.SetSpriteByPath(r, h, !1), h.SetChangeColor(s, h.changeColor), this.SetSpriteByPath(t.IconRoman, this.GetSprite(1), !1), this.SetSpriteByPath(t.IconRoman, this.GetSprite(2), !1), this.SetSpriteByPath(t.IconBg, this.GetSprite(3), !1), this.Oei(e), r = ModelManager_1.ModelManager.PhantomArenaModel.GetChallengeStateListByGymLevel(this.Level, this.ActivityId), this.i_u.RefreshByData(r), this.i_u.SetActive(!s), this.RefreshRedDot())
+        var s, h, r, t = ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomBattleGymConfigByLevel(t, this
+            .ActivityId);
+        t && (r = (s = ModelManager_1.ModelManager.PhantomArenaModel.IsGymLock(this.Level, this.ActivityId)) ? t
+            .IconLock : t.Icon, h = this.GetSprite(4), this.SetSpriteByPath(r, h, !1), h.SetChangeColor(s, h
+                .changeColor), this.SetSpriteByPath(t.IconRoman, this.GetSprite(1), !1), this
+            .SetSpriteByPath(t.IconRoman, this.GetSprite(2), !1), this.SetSpriteByPath(t.IconBg, this
+                .GetSprite(3), !1), this.Oei(e), r = ModelManager_1.ModelManager.PhantomArenaModel
+            .GetChallengeStateListByGymLevel(this.Level, this.ActivityId), this.i_u.RefreshByData(r), this
+            .i_u.SetActive(!s), this.RefreshRedDot())
     }
     RefreshRedDot() {
-        var t = 0 < this.Level && ModelManager_1.ModelManager.PhantomArenaModel.GetGymRedDotById(this.Level, this.ActivityId);
-        this.GetItem(11).SetUIActive(t)
+        var t = 0 < this.Level && ModelManager_1.ModelManager.PhantomArenaModel.GetGymRedDotById(this.Level,
+            this.ActivityId);
+        this.GetItem(11)
+            .SetUIActive(t)
     }
     Oei(t) {
         var e = ModelManager_1.ModelManager.PhantomArenaModel.IsGymLock(this.Level, this.ActivityId),
             i = e ? 2 : !e && t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(i, !1), this.GetSprite(1).SetUIActive(!t), this.GetSprite(2).SetUIActive(t), this.GetSprite(3).SetUIActive(!e && !t), this.GetSprite(7).SetUIActive(e), this.GetSprite(8).SetUIActive(e), this.GetSprite(1).SetIsGray(!0)
+        this.GetExtendToggle(0)
+            .SetToggleState(i, !1), this.GetSprite(1)
+            .SetUIActive(!t), this.GetSprite(2)
+            .SetUIActive(t), this.GetSprite(3)
+            .SetUIActive(!e && !t), this.GetSprite(7)
+            .SetUIActive(e), this.GetSprite(8)
+            .SetUIActive(e), this.GetSprite(1)
+            .SetIsGray(!0)
     }
     OnSelected(t) {
         this.Oei(!0)

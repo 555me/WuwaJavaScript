@@ -12,10 +12,12 @@ class CheckOnlinePlayer {
         return this.bb_pos = e, this.bb = n, this
     }
     static getRootAsCheckOnlinePlayer(e, n) {
-        return (n || new CheckOnlinePlayer).__init(e.readInt32(e.position()) + e.position(), e)
+        return (n || new CheckOnlinePlayer)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckOnlinePlayer(e, n) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new CheckOnlinePlayer).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new CheckOnlinePlayer)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var n = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class CheckOnlinePlayer {
     }
     onlinePlayerConditionTargetOptionType() {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_online_player_condition_target_js_1.UnionOnlinePlayerConditionTarget.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_online_player_condition_target_js_1
+            .UnionOnlinePlayerConditionTarget.NONE
     }
     onlinePlayerConditionTargetOption(e) {
         var n = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,9 @@ class CheckOnlinePlayer {
         return e.endObject()
     }
     static createCheckOnlinePlayer(e, n, t, i) {
-        return CheckOnlinePlayer.startCheckOnlinePlayer(e), CheckOnlinePlayer.addType(e, n), CheckOnlinePlayer.addOnlinePlayerConditionTargetOptionType(e, t), CheckOnlinePlayer.addOnlinePlayerConditionTargetOption(e, i), CheckOnlinePlayer.endCheckOnlinePlayer(e)
+        return CheckOnlinePlayer.startCheckOnlinePlayer(e), CheckOnlinePlayer.addType(e, n), CheckOnlinePlayer
+            .addOnlinePlayerConditionTargetOptionType(e, t), CheckOnlinePlayer.addOnlinePlayerConditionTargetOption(
+                e, i), CheckOnlinePlayer.endCheckOnlinePlayer(e)
     }
 }
 exports.CheckOnlinePlayer = CheckOnlinePlayer;

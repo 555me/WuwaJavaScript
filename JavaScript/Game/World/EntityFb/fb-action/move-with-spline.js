@@ -14,10 +14,12 @@ class MoveWithSpline {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsMoveWithSpline(t, i) {
-        return (i || new MoveWithSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MoveWithSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMoveWithSpline(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new MoveWithSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new MoveWithSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     moveTargetType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -33,7 +35,8 @@ class MoveWithSpline {
     }
     checkClimb(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new check_climb_js_1.CheckClimb).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new check_climb_js_1.CheckClimb)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     moveState() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -61,7 +64,8 @@ class MoveWithSpline {
     }
     npcFollow(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (t || new npc_follow_config_js_1.NpcFollowConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new npc_follow_config_js_1.NpcFollowConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     npcCollisionEnabled() {
         var t = this.bb.__offset(this.bb_pos, 26);

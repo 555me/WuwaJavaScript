@@ -27,7 +27,8 @@ class FragmentMemoryActivityData extends ActivityData_1.ActivityBaseData {
         return ModelManager_1.ModelManager.FragmentMemoryModel.GetRedDotState()
     }
     GetCurrentTopicId() {
-        return ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryActivityById(this.Id).TopicId
+        return ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryActivityById(this.Id)
+            .TopicId
     }
 }
 exports.FragmentMemoryActivityData = FragmentMemoryActivityData;

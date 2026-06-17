@@ -11,10 +11,12 @@ class FinishState {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFinishState(t, i) {
-        return (i || new FinishState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FinishState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFinishState(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FinishState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FinishState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startFinishState(t) {
         t.startObject(0)

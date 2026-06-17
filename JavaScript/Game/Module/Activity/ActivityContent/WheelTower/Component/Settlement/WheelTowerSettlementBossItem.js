@@ -25,7 +25,14 @@ class WheelTowerSettlementBossItem extends GridProxyAbstract_1.GridProxyAbstract
             o = StringUtils_1.StringUtils.Format("{0}%", i.HpPercentage.toString()),
             n = StringUtils_1.StringUtils.Format("R{0}", i.Round.toString()),
             a = this.GetTexture(0);
-        this.SetTextureByPath(s.Icon, this.GetTexture(0)), a?.SetChangeColor(i.HpPercentage <= 0, a.changeColor), this.GetText(1).ShowTextNew(s.Name), this.GetSprite(2).SetFillAmount(i.HpPercentage / 100), this.GetText(3).SetText(o), this.GetSprite(4).SetUIActive(i.HpPercentage <= 0), this.GetItem(5).SetUIActive(t && 0 < i.Round), this.GetText(6).SetText(n)
+        this.SetTextureByPath(s.Icon, this.GetTexture(0)), a?.SetChangeColor(i.HpPercentage <= 0, a
+            .changeColor), this.GetText(1)
+            .ShowTextNew(s.Name), this.GetSprite(2)
+            .SetFillAmount(i.HpPercentage / 100), this.GetText(3)
+            .SetText(o), this.GetSprite(4)
+            .SetUIActive(i.HpPercentage <= 0), this.GetItem(5)
+            .SetUIActive(t && 0 < i.Round), this.GetText(6)
+            .SetText(n)
     }
 }
 exports.WheelTowerSettlementBossItem = WheelTowerSettlementBossItem;

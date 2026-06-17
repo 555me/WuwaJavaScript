@@ -11,10 +11,12 @@ class ActorLookAtData {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsActorLookAtData(t, o) {
-        return (o || new ActorLookAtData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new ActorLookAtData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorLookAtData(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ActorLookAtData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ActorLookAtData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ActorLookAtData {
         return t.endObject()
     }
     static createActorLookAtData(t, o) {
-        return ActorLookAtData.startActorLookAtData(t), ActorLookAtData.addType(t, o), ActorLookAtData.endActorLookAtData(t)
+        return ActorLookAtData.startActorLookAtData(t), ActorLookAtData.addType(t, o), ActorLookAtData
+            .endActorLookAtData(t)
     }
 }
 exports.ActorLookAtData = ActorLookAtData;

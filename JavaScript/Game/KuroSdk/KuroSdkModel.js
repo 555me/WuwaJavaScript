@@ -32,16 +32,28 @@ const UE = require("ue"),
     DEFAULTEMPTY = " ";
 class KuroSdkModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ReportedInitState = !1, this.TSe = void 0, this.LSe = new Map, this.rba = new Map, this.CanUseSdk = !1, this.CurrentPayItemName = "", this.SdkGetFocusState = !1, this.SdkBlockUserMap = new Map, this.kxa = !1, this.PlayStationPlayOnlyState = !1, this.XboxPlayOnlyState = !1, this.UserId = void 0, this.OnlineId = void 0, this.OFa = -1, this.kFa = void 0, this.AccountId = void 0, this.CurrentPayingOrderId = "", this.NeedOpenReviewState = !1, this.ReviewDelay = 0, this.CurrentReviewId = 0, this.NeedReviewConfirmBox = !1, this.QueryPromise = void 0, this.W3l = void 0, this.jrd = void 0, this.NoticeRedDotState = !1, this.NoticeSign = "1", this.GmIntroductionLink = "", this.IntroductionNoticeState = !1, this.a0d = [], this.fB0 = new Map
+        super(...arguments), this.ReportedInitState = !1, this.TSe = void 0, this.LSe = new Map, this.rba =
+            new Map, this.CanUseSdk = !1, this.CurrentPayItemName = "", this.SdkGetFocusState = !1, this
+            .SdkBlockUserMap = new Map, this.kxa = !1, this.PlayStationPlayOnlyState = !1, this
+            .XboxPlayOnlyState = !1, this.UserId = void 0, this.OnlineId = void 0, this.OFa = -1, this.kFa =
+            void 0, this.AccountId = void 0, this.CurrentPayingOrderId = "", this.NeedOpenReviewState = !1, this
+            .ReviewDelay = 0, this.CurrentReviewId = 0, this.NeedReviewConfirmBox = !1, this.QueryPromise =
+            void 0, this.W3l = void 0, this.jrd = void 0, this.NoticeRedDotState = !1, this.NoticeSign = "1",
+            this.GmIntroductionLink = "", this.IntroductionNoticeState = !1, this.a0d = [], this.fB0 = new Map
     }
     OnInit() {
-        return this.CanUseSdk = UE.KuroStaticLibrary.IsModuleLoaded("KuroSDK") && BaseConfigController_1.BaseConfigController.GetPublicValue("UseSDK") === KuroSdkDefine_1.USESDK, KuroSdkReport_1.KuroSdkReport.Init(), this.oba(), this.InitProgressActivityList(), !0
+        return this.CanUseSdk = UE.KuroStaticLibrary.IsModuleLoaded("KuroSDK") && BaseConfigController_1
+            .BaseConfigController.GetPublicValue("UseSDK") === KuroSdkDefine_1.USESDK, KuroSdkReport_1
+            .KuroSdkReport.Init(), this.oba(), this.InitProgressActivityList(), !0
     }
     OnGetSdkBlockUserMap(e) {
-        this.SdkBlockUserMap = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SDK屏蔽好友列表", ["blockUserMap", e]), this.kxa = !0
+        this.SdkBlockUserMap = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SDK屏蔽好友列表", [
+            "blockUserMap", e
+        ]), this.kxa = !0
     }
     async GetSdkBlockUserMap() {
-        return this.kxa || await ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkBlockingUser(), this.SdkBlockUserMap
+        return this.kxa || await ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkBlockingUser(),
+            this.SdkBlockUserMap
     }
     async oba() {
         var e = AchievementAll_1.configAchievementAll.GetConfigList();
@@ -49,7 +61,8 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
         e?.forEach(e => {
             0 <= e.ThirdPartyTrophyId && t++
         });
-        e = await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetSdkTrophyInfo(0, t);
+        e = await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+            ?.GetSdkTrophyInfo(0, t);
         this.rba = new Map, e?.forEach(e => {
             this.rba.set(e.TrophyId, e)
         })
@@ -76,7 +89,8 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
     h0d(e) {
         if (!this.kFa || 0 === this.kFa.length) return !1;
         var r = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk();
-        if (this.OFa < 0 && (this.OFa = 0, r.StartActivity(this.kFa[0].ActivityStringId)), this.OFa >= this.kFa.length - 1) return e !== this.OFa;
+        if (this.OFa < 0 && (this.OFa = 0, r.StartActivity(this.kFa[0].ActivityStringId)), this.OFa >= this.kFa
+            .length - 1) return e !== this.OFa;
         var i = this.kFa.length,
             o = ModelManager_1.ModelManager.QuestNewModel;
         for (let e = this.OFa, t = e + 1; t < i; e++, t++) {
@@ -93,20 +107,25 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
         let t = !1;
         var r = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk(),
             i = ModelManager_1.ModelManager.QuestNewModel;
-        for (const o of e) i.CheckQuestFinished(o.QuestId) && !this.a0d.includes(o.ActivityStringId) && (r.StartActivity(o.ActivityStringId), this.a0d.includes(o.ActivityStringId) || (this.a0d.push(o.ActivityStringId), t = !0));
+        for (const o of e) i.CheckQuestFinished(o.QuestId) && !this.a0d.includes(o.ActivityStringId) && (r
+            .StartActivity(o.ActivityStringId), this.a0d.includes(o.ActivityStringId) || (this.a0d.push(o
+                .ActivityStringId), t = !0));
         return t
     }
     _0d() {
         var t = UE.NewArray(UE.BuiltinString),
             r = UE.NewArray(UE.BuiltinString);
         if (this.kFa)
-            for (let e = 0; e < this.kFa.length; e++) e === this.OFa ? t.Add(this.kFa[e].ActivityStringId) : this.a0d.includes(this.kFa[e].ActivityStringId) || r.Add(this.kFa[e].ActivityStringId);
+            for (let e = 0; e < this.kFa.length; e++) e === this.OFa ? t.Add(this.kFa[e].ActivityStringId) :
+                this.a0d.includes(this.kFa[e].ActivityStringId) || r.Add(this.kFa[e].ActivityStringId);
         if (this.a0d)
             for (const e of this.a0d) t.Contains(e) || t.Add(e);
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().ChangeActivityAvailability(t, r)
+        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+            .ChangeActivityAvailability(t, r)
     }
     GetNextProgressActivityQuestId() {
-        return !this.kFa || this.OFa < 0 || this.OFa + 1 >= this.kFa.length ? -1 : this.kFa[this.OFa + 1].QuestId
+        return !this.kFa || this.OFa < 0 || this.OFa + 1 >= this.kFa.length ? -1 : this.kFa[this.OFa + 1]
+            .QuestId
     }
     OnQueryProductInfo(e) {
         e.forEach(e => {
@@ -115,17 +134,27 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
     }
     GetQueryProductCurrency(e) {
         var t;
-        return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? (t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(Number(e)).ProductId, ModelManager_1.ModelManager.PayItemModel.GetProductCurrencyByGoodsId(t) ?? "") : (t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(Number(e)), (e = this.LSe.get(t.ProductId)) && e.Currency ? e.Currency : "")
+        return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? (t = ConfigManager_1.ConfigManager
+            .PayItemConfig.GetPayConf(Number(e))
+            .ProductId, ModelManager_1.ModelManager.PayItemModel.GetProductCurrencyByGoodsId(t) ?? "") : (
+            t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(Number(e)), (e = this.LSe.get(t
+                .ProductId)) && e.Currency ? e.Currency : "")
     }
     GetQueryProductPrice(e) {
         var t;
-        return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? (t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(Number(e)).ProductId, (t = ModelManager_1.ModelManager.PayItemModel.GetProductPriceByGoodsId(t)) ? Number(t) : 0) : (t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(Number(e)), (e = this.LSe.get(t.ProductId)) && e.Price ? e.Price : 0)
+        return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? (t = ConfigManager_1.ConfigManager
+            .PayItemConfig.GetPayConf(Number(e))
+            .ProductId, (t = ModelManager_1.ModelManager.PayItemModel.GetProductPriceByGoodsId(t)) ? Number(
+                t) : 0) : (t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(Number(e)), (e = this
+            .LSe.get(t.ProductId)) && e.Price ? e.Price : 0)
     }
     GetQueryProductShowPrice(e) {
         if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn) {
-            var t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(Number(e)).ProductId;
+            var t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(Number(e))
+                .ProductId;
             const r = ModelManager_1.ModelManager.PayItemModel.GetProductInfoByGoodsId(t);
-            return r ? r.Price : PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfShowDefaultPrice() ? void 0 : DEFAULTEMPTY
+            return r ? r.Price : PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()
+                .GetIfShowDefaultPrice() ? void 0 : DEFAULTEMPTY
         }
         t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(Number(e));
         const r = this.LSe.get(t.ProductId);
@@ -169,7 +198,10 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
         }
     }
     RJs(e) {
-        return Platform_1.Platform.IsIOSPlatform() || Platform_1.Platform.IsMacPlatform() ? e === LAGUSANSBOLD ? "LaguSans-Bold.otf" : e === H7GBKHEAVY ? "ARFangXinShuH7GBK-Heavy.TTF" : e === MOTOYTA ? "MotoyaAporoStd-W5.otf" : e === SUITEBOLD ? "SUITE-Bold.otf" : e === KANIT ? "Kanit-Medium.ttf" : e : e
+        return Platform_1.Platform.IsIOSPlatform() || Platform_1.Platform.IsMacPlatform() ? e === LAGUSANSBOLD ?
+            "LaguSans-Bold.otf" : e === H7GBKHEAVY ? "ARFangXinShuH7GBK-Heavy.TTF" : e === MOTOYTA ?
+            "MotoyaAporoStd-W5.otf" : e === SUITEBOLD ? "SUITE-Bold.otf" : e === KANIT ? "Kanit-Medium.ttf" :
+            e : e
     }
     GetCurrentFontName() {
         switch (this.GetFontAsset()) {
@@ -188,19 +220,33 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
         }
     }
     OnSdkFocusChange(e) {
-        this.SdkGetFocusState = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OnSdkFocusChange", ["state", e]), this.SdkGetFocusState ? UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("SdkFocus") : UiNavigationGlobalData_1.UiNavigationGlobalData.DeleteBlockListenerFocusTag("SdkFocus"), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSdkFocusStateChange, this.SdkGetFocusState)
+        this.SdkGetFocusState = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OnSdkFocusChange", [
+                "state", e
+            ]), this.SdkGetFocusState ? UiNavigationGlobalData_1.UiNavigationGlobalData
+            .AddBlockListenerFocusTag("SdkFocus") : UiNavigationGlobalData_1.UiNavigationGlobalData
+            .DeleteBlockListenerFocusTag("SdkFocus"), ControllerHolder_1.ControllerHolder
+            .InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.OnSdkFocusStateChange, this.SdkGetFocusState)
     }
     GetSdkFocusState() {
         return this.SdkGetFocusState
     }
     SetPlayStationPlayOnlyState(e) {
-        this.PlayStationPlayOnlyState = e, ControllerHolder_1.ControllerHolder.KuroSdkController.SetPlayOnly(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SetPlayStationPlayOnlyState", ["state", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.PlayStationOnly)
+        this.PlayStationPlayOnlyState = e, ControllerHolder_1.ControllerHolder.KuroSdkController.SetPlayOnly(e),
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SetPlayStationPlayOnlyState", ["state",
+                e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting,
+                GameSettingsDefine_1.EFunction.PlayStationOnly)
     }
     SetXboxPlayOnlyState(e) {
-        this.XboxPlayOnlyState = e, ControllerHolder_1.ControllerHolder.KuroSdkController.SetPlayOnly(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SetXboxPlayOnlyState", ["state", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.XboxOnly)
+        this.XboxPlayOnlyState = e, ControllerHolder_1.ControllerHolder.KuroSdkController.SetPlayOnly(e), Log_1
+            .Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SetXboxPlayOnlyState", ["state", e]),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1
+                .EFunction.XboxOnly)
     }
     GetSdkPackageId() {
-        return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetProductId() : ControllerHolder_1.ControllerHolder.KuroSdkController.GetPackageId()
+        return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1
+            .PlatformSdkManagerNew.GetPlatformSdk()
+            .GetProductId() : ControllerHolder_1.ControllerHolder.KuroSdkController.GetPackageId()
     }
     SetEntryPointData(e) {
         this.W3l = e
@@ -209,20 +255,29 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
         return this.W3l
     }
     SetIntroductionData(e) {
-        this.jrd = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SetIntroductionData", ["data", e]), this.Hrd()
+        this.jrd = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SetIntroductionData", ["data",
+            e]), this.Hrd()
     }
     GetIntroductionData() {
         return this.jrd
     }
     Hrd() {
-        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_IntroductionVersion).Get() ?? "";
-        this.jrd && this.jrd.version.toString() !== e.toString() ? this.IntroductionNoticeState = !0 : this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
+        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_IntroductionVersion)
+            .Get() ?? "";
+        this.jrd && this.jrd.version.toString() !== e.toString() ? this.IntroductionNoticeState = !0 : this
+            .IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .SdkIntroductionRedPointRefresh)
     }
     SaveCurrentClickIntroductionVersion() {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_IntroductionVersion).Set(this.jrd ? this.jrd.version.toString() : ""), this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_IntroductionVersion)
+            .Set(this.jrd ? this.jrd.version.toString() : ""), this.IntroductionNoticeState = !1, EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
     }
     GetNoticePlatformId() {
-        return Platform_1.Platform.IsAndroidPlatform() ? 2 : Platform_1.Platform.IsIOSPlatform() ? 3 : Platform_1.Platform.IsPs5Platform() ? 4 : Platform_1.Platform.IsMacPlatform() ? 5 : 1
+        return Platform_1.Platform.IsAndroidPlatform() ? 2 : Platform_1.Platform.IsIOSPlatform() ? 3 :
+            Platform_1.Platform.IsPs5Platform() ? 4 : Platform_1.Platform.IsMacPlatform() ? 5 : 1
     }
     FilterCurrentNeedShowNoticeContent(e, t) {
         var r = [],
@@ -233,7 +288,8 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
             a = this.GetNoticePlatformId();
         for (const s of o) {
             var n = "0" !== t;
-            this.Q3l(s) && this.K3l(s, t) && (0 !== s.permanent || n) && this.$3l(s, i) && this.X3l(s, a) && r.push(s)
+            this.Q3l(s) && this.K3l(s, t) && (0 !== s.permanent || n) && this.$3l(s, i) && this.X3l(s, a) && r
+                .push(s)
         }
         return r
     }
@@ -272,13 +328,19 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
     }
     GetNoticeContentUrl(e) {
         var t;
-        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? e >= (t = ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData()).contentUrl.length ? t.contentUrl[e - 1] : t.contentUrl[e] : ""
+        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? e >= (t = ModelManager_1
+                .ModelManager.KuroSdkModel.GetEntryPointData())
+            .contentUrl.length ? t.contentUrl[e - 1] : t.contentUrl[e] : ""
     }
     GetQueryNoticeReadStateUrl(e = 0) {
-        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? this.q$m(e) + `/notice/read-ids/list?uid=${void 0===ModelManager_1.ModelManager.PlayerInfoModel.GetId()?"0":ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString()}&sign=${ModelManager_1.ModelManager.KuroSdkModel.NoticeSign}&serverId=` + ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId() : ""
+        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? this.q$m(e) +
+            `/notice/read-ids/list?uid=${void 0===ModelManager_1.ModelManager.PlayerInfoModel.GetId()?"0":ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString()}&sign=${ModelManager_1.ModelManager.KuroSdkModel.NoticeSign}&serverId=` +
+            ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId() : ""
     }
     GetQueryNoticeRedDotStateUrl(e = 0) {
-        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? this.q$m(e) + `/notice/red-dot/get?uid=${void 0===ModelManager_1.ModelManager.PlayerInfoModel.GetId()?"0":ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString()}&sign=${ModelManager_1.ModelManager.KuroSdkModel.NoticeSign}&serverId=${ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId()}&language=${LanguageSystem_1.LanguageSystem.PackageLanguage}&channel=${ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId()}&platform=${this.GetPlatformStr()}&gameId=${PublicUtil_1.PublicUtil.GetGameId()}&svrArea=` + (ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? "global" : "cn") : ""
+        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? this.q$m(e) +
+            `/notice/red-dot/get?uid=${void 0===ModelManager_1.ModelManager.PlayerInfoModel.GetId()?"0":ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString()}&sign=${ModelManager_1.ModelManager.KuroSdkModel.NoticeSign}&serverId=${ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId()}&language=${LanguageSystem_1.LanguageSystem.PackageLanguage}&channel=${ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId()}&platform=${this.GetPlatformStr()}&gameId=${PublicUtil_1.PublicUtil.GetGameId()}&svrArea=` +
+            (ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? "global" : "cn") : ""
     }
     GetEntryPointUrl() {
         var e = ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId();
@@ -286,14 +348,20 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
     }
     Y3l(e = 0) {
         var t;
-        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? e >= (t = ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData()).h5AppUrl.length ? t.h5AppUrl[e - 1] : t.h5AppUrl[e] : ""
+        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? e >= (t = ModelManager_1
+                .ModelManager.KuroSdkModel.GetEntryPointData())
+            .h5AppUrl.length ? t.h5AppUrl[e - 1] : t.h5AppUrl[e] : ""
     }
     q$m(e = 0) {
         var t;
-        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? e >= (t = ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData()).apiUrls.length ? t.apiUrls[e - 1] : t.apiUrls[e] : ""
+        return ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointData() ? e >= (t = ModelManager_1
+                .ModelManager.KuroSdkModel.GetEntryPointData())
+            .apiUrls.length ? t.apiUrls[e - 1] : t.apiUrls[e] : ""
     }
     GetPlatformStr() {
-        return Platform_1.Platform.IsAndroidPlatform() ? "Android" : Platform_1.Platform.IsIOSPlatform() ? "iOS" : Platform_1.Platform.IsMacPlatform() ? "Mac" : Platform_1.Platform.IsPs5Platform() ? "PS5" : "PC"
+        return Platform_1.Platform.IsAndroidPlatform() ? "Android" : Platform_1.Platform.IsIOSPlatform() ?
+            "iOS" : Platform_1.Platform.IsMacPlatform() ? "Mac" : Platform_1.Platform.IsPs5Platform() ? "PS5" :
+            "PC"
     }
     GetNoticeUrl(e = 0, t = 0) {
         var e = this.Y3l(e),
@@ -307,14 +375,22 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
             _ = this.GetPlatformStr();
         let u = "",
             d = "0";
-        d = 1 === t ? (u = "before_login", "1000000000") : (u = ModelManager_1.ModelManager.LoginModel.GetSdkLoginInfo()?.Uid ?? "", void 0 === a.GetId() ? "0" : a.GetId().toString());
-        t = ModelManager_1.ModelManager.KuroSdkModel.NoticeSign, a = PublicUtil_1.PublicUtil.GetPublicInfo(), a = UE.KuroStaticLibrary.Base64Encode(a);
-        return `${e}?server_id=${r}&lang=${i}&did=${o}&role_id=${d}&svr_area=${n}&game_id=${s}&channel=${l}&platform=${_}&user_id=${u}&sign=${t}&login_info=` + a
+        d = 1 === t ? (u = "before_login", "1000000000") : (u = ModelManager_1.ModelManager.LoginModel
+            .GetSdkLoginInfo()
+            ?.Uid ?? "", void 0 === a.GetId() ? "0" : a.GetId()
+            .toString());
+        t = ModelManager_1.ModelManager.KuroSdkModel.NoticeSign, a = PublicUtil_1.PublicUtil.GetPublicInfo(),
+            a = UE.KuroStaticLibrary.Base64Encode(a);
+        return `${e}?server_id=${r}&lang=${i}&did=${o}&role_id=${d}&svr_area=${n}&game_id=${s}&channel=${l}&platform=${_}&user_id=${u}&sign=${t}&login_info=` +
+            a
     }
     GetIntroductionVersionUrl() {
         let e = "";
         var t;
-        return "" === (e = "" !== this.GmIntroductionLink ? this.GmIntroductionLink : e) && (t = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk(), e = t ? ConfigManager_1.ConfigManager.CommonConfig.GetGuideOverseaLinkUrl() : ConfigManager_1.ConfigManager.CommonConfig.GetGuideMainlandLinkUrl()), e + "/introduction/redot.json"
+        return "" === (e = "" !== this.GmIntroductionLink ? this.GmIntroductionLink : e) && (t =
+            ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk(), e = t ? ConfigManager_1
+            .ConfigManager.CommonConfig.GetGuideOverseaLinkUrl() : ConfigManager_1.ConfigManager
+            .CommonConfig.GetGuideMainlandLinkUrl()), e + "/introduction/redot.json"
     }
     OnMatchTeamNotify(e) {
         for (const t of e.TRs) t.lTC && this.RefreshPlayerChatPermission(t.W5n, t.lTC.toString())

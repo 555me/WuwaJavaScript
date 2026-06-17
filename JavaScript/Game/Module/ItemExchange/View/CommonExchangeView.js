@@ -24,9 +24,11 @@ class CommonExchangeView extends UiTickViewBase_1.UiTickViewBase {
             this.WGe.SelectMax()
         }, this.m8t = () => {
             var e, t = this.xgi();
-            t?.ConfirmCallBack && (e = this.WGe.GetSelectNumber(), t?.ConfirmCallBack(t.GetDestItemId(), e)), t.ConfirmNoClose || this.CloseMe()
+            t?.ConfirmCallBack && (e = this.WGe.GetSelectNumber(), t?.ConfirmCallBack(t.GetDestItemId(),
+                e)), t.ConfirmNoClose || this.CloseMe()
         }, this.wgi = () => {
-            var e = this.xgi()?.CancelCallBack;
+            var e = this.xgi()
+                ?.CancelCallBack;
             e && e(), this.CloseMe()
         }
     }
@@ -34,7 +36,8 @@ class CommonExchangeView extends UiTickViewBase_1.UiTickViewBase {
         return this.OpenParam.ExchangeData
     }
     Bgi() {
-        return this.xgi().GetDestItemId()
+        return this.xgi()
+            .GetDestItemId()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -59,40 +62,59 @@ class CommonExchangeView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.FXs = this.OpenParam, this.xgi().ShowPayGold && (this.fqt = new CommonCurrencyItem_1.CommonCurrencyItem, await this.fqt.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem"))
+        this.FXs = this.OpenParam, this.xgi()
+            .ShowPayGold && (this.fqt = new CommonCurrencyItem_1.CommonCurrencyItem, await this.fqt
+                .CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem"))
     }
     OnStart() {
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.wgi);
         var e = this.xgi();
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), ItemExchangeDefine_1.EXCHANGE_TITLE, e.GetDestName()), this.SetItemIcon(this.GetTexture(1), e.GetSrcItemId()), this.SetItemIcon(this.GetTexture(2), e.GetDestItemId()), this.SetItemIcon(this.GetTexture(5), e.GetSrcItemId()), this.rNe(), 0 < this.FXs.StartSliderValue && this.WGe?.ChangeValue(this.FXs.StartSliderValue, !1), this.bgi()
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), ItemExchangeDefine_1.EXCHANGE_TITLE, e.GetDestName()),
+            this.SetItemIcon(this.GetTexture(1), e.GetSrcItemId()), this.SetItemIcon(this.GetTexture(2), e
+                .GetDestItemId()), this.SetItemIcon(this.GetTexture(5), e.GetSrcItemId()), this.rNe(), 0 < this
+            .FXs.StartSliderValue && this.WGe?.ChangeValue(this.FXs.StartSliderValue, !1), this.bgi()
     }
     OnBeforeShow() {
         var e;
-        this.xgi().ShowPayGold && (this.fqt?.GetOriginalItem()?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()), e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerMoney(ItemDefines_1.EItemId.PayGold), this.fqt.RefreshTemp(ItemDefines_1.EItemId.PayGold, e.toString()), this.fqt.RefreshAddButtonActive(), this.fqt.SetBeforeButtonFunction(this.Pgi), this.fqt.SetToPayShopFunction()), this.ChildPopView?.PopItem.SetCurrencyItemList(this.FXs.ShowCurrencyList)
+        this.xgi()
+            .ShowPayGold && (this.fqt?.GetOriginalItem()
+                ?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()), e = ModelManager_1.ModelManager
+                .PlayerInfoModel.GetPlayerMoney(ItemDefines_1.EItemId.PayGold), this.fqt.RefreshTemp(
+                    ItemDefines_1.EItemId.PayGold, e.toString()), this.fqt.RefreshAddButtonActive(), this.fqt
+                .SetBeforeButtonFunction(this.Pgi), this.fqt.SetToPayShopFunction()), this.ChildPopView?.PopItem
+            .SetCurrencyItemList(this.FXs.ShowCurrencyList)
     }
     rNe() {
-        this.WGe = new NumberSelectComponent_1.NumberSelectComponent(this.GetItem(13)), this.WGe.SetLimitMaxValueForce(ItemExchangeDefine_1.EXCHANGE_MAX_COUNT);
+        this.WGe = new NumberSelectComponent_1.NumberSelectComponent(this.GetItem(13)), this.WGe
+            .SetLimitMaxValueForce(ItemExchangeDefine_1.EXCHANGE_MAX_COUNT);
         var e = this.FXs.MaxExchangeTime,
             t = {
                 MaxNumber: e,
                 GetExchangeTableText: this.KGe,
                 ValueChangeFunction: this.QGe
             };
-        this.WGe.Init(t), this.WGe.SetMaxBtnShowState(!0), this.WGe.SetAddReduceButtonActive(!0), this.WGe.SetAddReduceButtonInteractive(1 < e)
+        this.WGe.Init(t), this.WGe.SetMaxBtnShowState(!0), this.WGe.SetAddReduceButtonActive(!0), this.WGe
+            .SetAddReduceButtonInteractive(1 < e)
     }
     bgi() {
         var e = this.FXs.MaxExchangeTime;
-        this.GetInteractionGroup(10).SetInteractable(0 < e)
+        this.GetInteractionGroup(10)
+            .SetInteractable(0 < e)
     }
     bl(e) {
         var t = this.xgi(),
             i = this.Bgi(),
             s = this.FXs.GetConsumeCount(i, e),
-            i = (this.GetText(3).SetText(t.GetSrcName()), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(11), ItemExchangeDefine_1.EXCHANGE_COUNT_DESCRIBE2, s), this.FXs.GetGainCount(i, e)),
-            t = (this.GetText(4).SetText(t.GetDestName()), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(12), ItemExchangeDefine_1.EXCHANGE_COUNT_DESCRIBE2, i), this.GetText(6)),
+            i = (this.GetText(3)
+                .SetText(t.GetSrcName()), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(11),
+                    ItemExchangeDefine_1.EXCHANGE_COUNT_DESCRIBE2, s), this.FXs.GetGainCount(i, e)),
+            t = (this.GetText(4)
+                .SetText(t.GetDestName()), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(12),
+                    ItemExchangeDefine_1.EXCHANGE_COUNT_DESCRIBE2, i), this.GetText(6)),
             i = this.FXs.GetConsumeTotalCount(s, e),
             s = (t.SetText(i.toString()), this.FXs.OwnSrcItemNum);
-        t.SetChangeColor(s < i, t.changeColor), this.GetItem(14).SetUIActive(s < i)
+        t.SetChangeColor(s < i, t.changeColor), this.GetItem(14)
+            .SetUIActive(s < i)
     }
     OnBeforeDestroy() {
         this.fqt?.Destroy()

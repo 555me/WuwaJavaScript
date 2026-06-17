@@ -12,10 +12,12 @@ class OpenSkiConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsOpenSkiConfig(t, i) {
-        return (i || new OpenSkiConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new OpenSkiConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOpenSkiConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OpenSkiConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OpenSkiConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,8 @@ class OpenSkiConfig {
         return t.endObject()
     }
     static createOpenSkiConfig(t, i, e, n, s) {
-        return OpenSkiConfig.startOpenSkiConfig(t), OpenSkiConfig.addType(t, i), OpenSkiConfig.addTargetType(t, e), OpenSkiConfig.addTarget(t, n), OpenSkiConfig.addSkiConfig(t, s), OpenSkiConfig.endOpenSkiConfig(t)
+        return OpenSkiConfig.startOpenSkiConfig(t), OpenSkiConfig.addType(t, i), OpenSkiConfig.addTargetType(t, e),
+            OpenSkiConfig.addTarget(t, n), OpenSkiConfig.addSkiConfig(t, s), OpenSkiConfig.endOpenSkiConfig(t)
     }
 }
 exports.OpenSkiConfig = OpenSkiConfig;

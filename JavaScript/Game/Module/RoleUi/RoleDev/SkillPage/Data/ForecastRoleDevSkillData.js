@@ -73,7 +73,8 @@ class ForecastRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDevSki
         return this.Y1d
     }
     GetSkillGoalUpgradeLevel() {
-        return new Array(5).fill(10)
+        return new Array(5)
+            .fill(10)
     }
     GetNormalDetailItems() {
         return this.E1d
@@ -85,7 +86,8 @@ class ForecastRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDevSki
         return !0
     }
     GetPerfectGoalUpgradeLevel() {
-        return new Array(5).fill(10)
+        return new Array(5)
+            .fill(10)
     }
     GetPerfectDetailItems() {
         return this.X1d

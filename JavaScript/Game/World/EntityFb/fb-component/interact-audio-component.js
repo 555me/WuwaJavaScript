@@ -12,10 +12,12 @@ class InteractAudioComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsInteractAudioComponent(t, e) {
-        return (e || new InteractAudioComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new InteractAudioComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInteractAudioComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new InteractAudioComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new InteractAudioComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class InteractAudioComponent {
     }
     interactEventConfig(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (t || new audio_event_config_js_1.AudioEventConfig).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new audio_event_config_js_1.AudioEventConfig)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startInteractAudioComponent(t) {
         t.startObject(3)

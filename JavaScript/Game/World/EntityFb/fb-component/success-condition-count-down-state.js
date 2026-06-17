@@ -11,10 +11,13 @@ class SuccessConditionCountDownState {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsSuccessConditionCountDownState(t, o) {
-        return (o || new SuccessConditionCountDownState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new SuccessConditionCountDownState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSuccessConditionCountDownState(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new SuccessConditionCountDownState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o ||
+                new SuccessConditionCountDownState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,8 @@ class SuccessConditionCountDownState {
         return t.endObject()
     }
     static createSuccessConditionCountDownState(t, o) {
-        return SuccessConditionCountDownState.startSuccessConditionCountDownState(t), SuccessConditionCountDownState.addType(t, o), SuccessConditionCountDownState.endSuccessConditionCountDownState(t)
+        return SuccessConditionCountDownState.startSuccessConditionCountDownState(t), SuccessConditionCountDownState
+            .addType(t, o), SuccessConditionCountDownState.endSuccessConditionCountDownState(t)
     }
 }
 exports.SuccessConditionCountDownState = SuccessConditionCountDownState;

@@ -10,7 +10,8 @@ class SpecialItemLogicEntityQuestMultiLine extends SpecialItemLogicBase_1.Specia
         return !0
     }
     OnUse() {
-        UiManager_1.UiManager.IsViewOpen("QuestMultiLineView") || ControllerHolder_1.ControllerHolder.QuestMultiLineController.OpenQuestMultiLineView()
+        UiManager_1.UiManager.IsViewOpen("QuestMultiLineView") || ControllerHolder_1.ControllerHolder
+            .QuestMultiLineController.OpenQuestMultiLineView()
     }
 }
 exports.SpecialItemLogicEntityQuestMultiLine = SpecialItemLogicEntityQuestMultiLine;

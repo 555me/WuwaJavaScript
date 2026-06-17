@@ -15,7 +15,8 @@ const UE = require("ue"),
 class BabelTowerNormalQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Wec = void 0, this.tfc = () => {
-            var e = BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetFinishedTaskIds();
+            var e = BabelTowerController_1.BabelTowerController.GetBabelTowerData()
+                .GetFinishedTaskIds();
             0 < e.length && BabelTowerController_1.BabelTowerController.BabelTowerMultiTaskRewardRequest(e)
         }, this.jWt = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
@@ -39,7 +40,23 @@ class BabelTowerNormalQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, r, t) {
         var i, o, l = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerNormalQuest(e);
-        l && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), l.Title), o = 0 < l.DropId ? ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(l.DropId) : [], this.Wec?.RefreshByData(o), e = (o = BabelTowerController_1.BabelTowerController.GetBabelTowerData()).NormalQuest.get(e)?.H6n ?? Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning, this.GetButton(3).RootUIComp.SetUIActive(e === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this.GetItem(6).SetUIActive(e === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), i = e === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning, this.GetText(5).SetUIActive(i), this.GetItem(4).SetUIActive(e === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), i) && (e = o.NormalLevelDataMap.get(l.LevelId) ?? o.HardLevelDataMap.get(l.LevelId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "BabelTowerTaskDoing"), e) && (i = MathUtils_1.MathUtils.LongToNumber(e.yzs), TimeUtil_1.TimeUtil.GetServerTimeStamp() < i) && (o = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((i - TimeUtil_1.TimeUtil.GetServerTimeStamp()) * TimeUtil_1.TimeUtil.Millisecond), this.GetText(5).SetText(o.CountDownText))
+        l && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), l.Title), o = 0 < l.DropId ? ConfigManager_1
+            .ConfigManager.RewardConfig.GetDropPackagePreviewItemList(l.DropId) : [], this.Wec
+            ?.RefreshByData(o), e = (o = BabelTowerController_1.BabelTowerController.GetBabelTowerData())
+            .NormalQuest.get(e)
+            ?.H6n ?? Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning, this.GetButton(3)
+            .RootUIComp.SetUIActive(e === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this
+            .GetItem(6)
+            .SetUIActive(e === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), i = e === Protocol_1
+            .Aki.Protocol.I$s.Proto_ActivityTaskRunning, this.GetText(5)
+            .SetUIActive(i), this.GetItem(4)
+            .SetUIActive(e === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), i) && (e = o
+            .NormalLevelDataMap.get(l.LevelId) ?? o.HardLevelDataMap.get(l.LevelId), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(5), "BabelTowerTaskDoing"), e) && (i = MathUtils_1.MathUtils
+            .LongToNumber(e.yzs), TimeUtil_1.TimeUtil.GetServerTimeStamp() < i) && (o = TimeUtil_1.TimeUtil
+            .GetRemainTimeDataFormat((i - TimeUtil_1.TimeUtil.GetServerTimeStamp()) * TimeUtil_1.TimeUtil
+                .Millisecond), this.GetText(5)
+            .SetText(o.CountDownText))
     }
 }
 exports.BabelTowerNormalQuestItem = BabelTowerNormalQuestItem;

@@ -16,10 +16,14 @@ class KurotatoItemData {
         return this.P4e
     }
     get HasRedDot() {
-        return !(!this.IsUnLock || 0 === this.ConditionId) && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0, 3, this.Id, 0)
+        return !(!this.IsUnLock || 0 === this.ConditionId) && 0 === ModelManager_1.ModelManager.ActivityModel
+            .GetActivityCacheData(this.LOe, 0, 3, this.Id, 0)
     }
     ReadRedDot(t = !0) {
-        this.IsUnLock && this.HasRedDot && (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, 3, this.Id, 0, 1), t) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.LOe), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshKurotatoWeaponAndPropRedDot))
+        this.IsUnLock && this.HasRedDot && (ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, 3,
+            this.Id, 0, 1), t) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot, this.LOe), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnRefreshKurotatoWeaponAndPropRedDot))
     }
     get Id() {
         return this.Lo.Id

@@ -12,10 +12,12 @@ class SpawnChild {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsSpawnChild(t, s) {
-        return (s || new SpawnChild).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new SpawnChild)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSpawnChild(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new SpawnChild).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new SpawnChild)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     templateGuid(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class SpawnChild {
     }
     transform(t) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (t || new transform_js_1.Transform).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new transform_js_1.Transform)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startSpawnChild(t) {
         t.startObject(2)

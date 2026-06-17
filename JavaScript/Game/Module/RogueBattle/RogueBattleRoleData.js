@@ -12,7 +12,8 @@ class RogueBattleRoleData extends RoleDataBase_1.RoleDataBase {
         return !1
     }
     GetName(e) {
-        return this.GetRoleInstanceData().GetName(e)
+        return this.GetRoleInstanceData()
+            .GetName(e)
     }
     GetRoleId() {
         return this.Id
@@ -30,7 +31,8 @@ class RogueBattleRoleData extends RoleDataBase_1.RoleDataBase {
         return !1
     }
     GetRoleSkinId() {
-        return this.GetRoleInstanceData().GetRoleSkinId()
+        return this.GetRoleInstanceData()
+            .GetRoleSkinId()
     }
     GetRoleInstanceData() {
         return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.GetRoleId())

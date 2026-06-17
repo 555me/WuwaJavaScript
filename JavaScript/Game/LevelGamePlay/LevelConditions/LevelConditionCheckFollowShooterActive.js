@@ -17,7 +17,8 @@ class LevelConditionCheckFollowShooterActive extends LevelGeneralBase_1.LevelCon
             r = i[0]
         } else 1 === l?.Type && (r = FollowUtils_1.FollowUtils.IsFollowShooterEnable(t));
         i = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(t), l = void 0 !== i;
-        return (l = l && (i.Entity?.GetComponent(0))?.SummonCfgId === e.Id) ? r === e.Active : l === e.Active
+        return (l = l && (i.Entity?.GetComponent(0))
+            ?.SummonCfgId === e.Id) ? r === e.Active : l === e.Active
     }
 }
 exports.LevelConditionCheckFollowShooterActive = LevelConditionCheckFollowShooterActive;

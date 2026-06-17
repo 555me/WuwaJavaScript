@@ -9,7 +9,8 @@ class SnapReplacer extends ExtraEffectBase_1.BuffEffect {
     }
     static ApplyEffects(e, t, r) {
         for (const s of t.BuffEffectManager.FilterById(27))
-            if (s.InstigatorEntity?.Valid && s.InstigatorEntity?.Entity.Id !== s.OwnerBuffComponent.GetEntity().Id && s.Check(e, r)) return s.Execute();
+            if (s.InstigatorEntity?.Valid && s.InstigatorEntity?.Entity.Id !== s.OwnerBuffComponent.GetEntity()
+                .Id && s.Check(e, r)) return s.Execute();
         return t
     }
 }

@@ -63,12 +63,14 @@ class InputDevice {
             default:
                 InputDevice.f8o = 1
         }
-        LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]初始化输入类型", ["PlatformType", InputDevice.f8o]), Platform_1.Platform.IsPcPlatform() || InputDevice.eqa()
+        LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]初始化输入类型", ["PlatformType", InputDevice.f8o]), Platform_1
+            .Platform.IsPcPlatform() || InputDevice.eqa()
     }
     static cXi(e) {
         if (InputDevice.f8o !== e) {
             var t = InputDevice.f8o;
-            InputDevice.f8o = e, LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]设置输入方式", ["lastInputController", t], ["InputController", InputDevice.f8o]);
+            InputDevice.f8o = e, LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]设置输入方式", ["lastInputController",
+                t], ["InputController", InputDevice.f8o]);
             for (const r of InputDevice.tqa) r(t, e)
         }
     }
@@ -98,7 +100,8 @@ class InputDevice {
             if (e) return InputDevice.iqa(e), !0
         }
         var t = UE.KismetSystemLibrary.GetCurrentActiveGamepadName();
-        if (LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]当前激活的手柄", ["设备名", t]), Platform_1.Platform.IsAndroidPlatform()) {
+        if (LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]当前激活的手柄", ["设备名", t]), Platform_1.Platform
+            .IsAndroidPlatform()) {
             if ("None" !== t) {
                 var r, n, e = exports.deviceIdMap.get(t);
                 if (e) return InputDevice.iqa(e), !0;
@@ -112,13 +115,17 @@ class InputDevice {
             }
             return !1
         }
-        return !!Platform_1.Platform.IsIOSPlatform() && !("None" === t || (t.includes("Xbox") ? (InputDevice.iqa(2), 0) : t.includes("DualShock") ? (InputDevice.iqa(4), 0) : t.includes("BackBoneOne") ? (InputDevice.iqa(6), 0) : !t.includes("nspro") || (InputDevice.iqa(7), 0)))
+        return !!Platform_1.Platform.IsIOSPlatform() && !("None" === t || (t.includes("Xbox") ? (InputDevice.iqa(2),
+            0) : t.includes("DualShock") ? (InputDevice.iqa(4), 0) : t.includes("BackBoneOne") ? (
+            InputDevice.iqa(6), 0) : !t.includes("nspro") || (InputDevice.iqa(7), 0)))
     }
     static iqa(e) {
         InputDevice.cXi(e)
     }
     static SwitchInputControllerTypeByKey(e) {
-        UE.KismetInputLibrary.Key_IsGamepadKey(e) ? InputDevice.eqa() || InputDevice.iqa(2) : UE.KismetInputLibrary.Key_IsKeyboardKey(e) || UE.KismetInputLibrary.Key_IsMouseButton(e) ? InputDevice.iqa(1) : InputDevice.iqa(5)
+        UE.KismetInputLibrary.Key_IsGamepadKey(e) ? InputDevice.eqa() || InputDevice.iqa(2) : UE.KismetInputLibrary
+            .Key_IsKeyboardKey(e) || UE.KismetInputLibrary.Key_IsMouseButton(e) ? InputDevice.iqa(1) : InputDevice
+            .iqa(5)
     }
     static SwitchInputControllerTypeByMouseMove() {
         InputDevice.iqa(1)
@@ -136,7 +143,8 @@ class InputDevice {
         return 5 === InputDevice.f8o
     }
     static IsInGamepad() {
-        return InputDevice.IsPsGamepad() || InputDevice.IsXboxGamepad() || InputDevice.IsBackBoneGamepad() || InputDevice.IsNsProGamepad()
+        return InputDevice.IsPsGamepad() || InputDevice.IsXboxGamepad() || InputDevice.IsBackBoneGamepad() ||
+            InputDevice.IsNsProGamepad()
     }
     static IsPsGamepad() {
         return 3 === InputDevice.f8o || 4 === InputDevice.f8o
@@ -150,5 +158,6 @@ class InputDevice {
     static IsNsProGamepad() {
         return 7 === InputDevice.f8o
     }
-}(exports.InputDevice = InputDevice).f8o = void 0, InputDevice.tqa = new Set;
+}(exports.InputDevice = InputDevice)
+.f8o = void 0, InputDevice.tqa = new Set;
 //# sourceMappingURL=InputDevice.js.map

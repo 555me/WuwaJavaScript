@@ -11,9 +11,11 @@ const UE = require("ue"),
     ActivityPermanentRogueController_1 = require("../ActivityPermanentRogueController");
 class RogueTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.bOe = void 0, this.sOn = void 0, this.JGe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.qOe = () => {
-            ActivityPermanentRogueController_1.ActivityPermanentRogueController.RequestTaskAward(this.sOn.Id)
-        }
+        super(...arguments), this.bOe = void 0, this.sOn = void 0, this.JGe = () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.qOe = () => {
+                ActivityPermanentRogueController_1.ActivityPermanentRogueController.RequestTaskAward(this.sOn
+                    .Id)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -32,9 +34,16 @@ class RogueTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6), this.JGe)
     }
     Refresh(e, t, i) {
-        this.sOn = e, this.bOe.RefreshByData(e.GetRewardList()), this.GetButton(1).RootUIComp.SetUIActive(e.IsFinished() && !e.IsTaken()), this.GetItem(3).SetUIActive(e.IsTaken()), this.GetText(2).SetUIActive(!e.IsTaken() && !e.IsFinished()), this.GetButton(0).RootUIComp.SetUIActive(!1);
+        this.sOn = e, this.bOe.RefreshByData(e.GetRewardList()), this.GetButton(1)
+            .RootUIComp.SetUIActive(e.IsFinished() && !e.IsTaken()), this.GetItem(3)
+            .SetUIActive(e.IsTaken()), this.GetText(2)
+            .SetUIActive(!e.IsTaken() && !e.IsFinished()), this.GetButton(0)
+            .RootUIComp.SetUIActive(!1);
         var r = RogueResTaskById_1.configRogueResTaskById.GetConfig(e.Id);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.Text), 0 < e.Target ? (this.GetText(5)?.SetUIActive(!0), this.GetText(5)?.SetText(e.Current + "/" + e.Target)) : this.GetText(5)?.SetUIActive(!1)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.Text), 0 < e.Target ? (this.GetText(5)
+                ?.SetUIActive(!0), this.GetText(5)
+                ?.SetText(e.Current + "/" + e.Target)) : this.GetText(5)
+            ?.SetUIActive(!1)
     }
 }
 exports.RogueTaskItem = RogueTaskItem;

@@ -11,10 +11,12 @@ class CompareTeammateDieCondition {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCompareTeammateDieCondition(e, t) {
-        return (t || new CompareTeammateDieCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CompareTeammateDieCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCompareTeammateDieCondition(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareTeammateDieCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareTeammateDieCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CompareTeammateDieCondition {
         return e.endObject()
     }
     static createCompareTeammateDieCondition(e, t, i, a) {
-        return CompareTeammateDieCondition.startCompareTeammateDieCondition(e), CompareTeammateDieCondition.addType(e, t), CompareTeammateDieCondition.addCompare(e, i), CompareTeammateDieCondition.addDieCount(e, a), CompareTeammateDieCondition.endCompareTeammateDieCondition(e)
+        return CompareTeammateDieCondition.startCompareTeammateDieCondition(e), CompareTeammateDieCondition.addType(
+                e, t), CompareTeammateDieCondition.addCompare(e, i), CompareTeammateDieCondition.addDieCount(e, a),
+            CompareTeammateDieCondition.endCompareTeammateDieCondition(e)
     }
 }
 exports.CompareTeammateDieCondition = CompareTeammateDieCondition;

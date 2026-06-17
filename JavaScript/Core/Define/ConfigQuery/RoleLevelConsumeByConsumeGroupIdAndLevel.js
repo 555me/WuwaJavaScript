@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configRoleLevelConsumeByConsum
     CONFIG_STAT_PREFIX = "configRoleLevelConsumeByConsumeGroupIdAndLevel.GetConfig(";
 exports.configRoleLevelConsumeByConsumeGroupIdAndLevel = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, e, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,20 @@ exports.configRoleLevelConsumeByConsumeGroupIdAndLevel = {
             if (n) {
                 var t = KEY_PREFIX + `#${o}#${e})`;
                 const l = ConfigCommon_1.ConfigCommon.GetConfig(t);
-                if (l) return C?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
+                if (l) return C?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), l
             }
-            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, e, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["ConsumeGroupId", o], ["Level", e])) {
+            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, e, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["ConsumeGroupId", o], ["Level", e])) {
                 t = void 0;
-                if ([i, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ConsumeGroupId", o], ["Level", e]), i) {
-                    const l = RoleLevelConsume_1.RoleLevelConsume.getRootAsRoleLevelConsume(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
-                    return n && (i = KEY_PREFIX + `#${o}#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, l)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), C?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
+                if ([i, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ConsumeGroupId",
+                        o], ["Level", e]), i) {
+                    const l = RoleLevelConsume_1.RoleLevelConsume.getRootAsRoleLevelConsume(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(t.buffer)));
+                    return n && (i = KEY_PREFIX + `#${o}#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, l)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), C?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

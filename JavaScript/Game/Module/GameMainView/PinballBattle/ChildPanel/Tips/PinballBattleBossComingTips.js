@@ -15,7 +15,8 @@ class PinballBattleBossComingTips extends PinballBattleTipsBase_1.PinballBattleT
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
             e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterTypeConfigById(e.BossTypeId);
-        this.GetText(0)?.ShowTextNew(e.Name), await this.SetTextureAsync(e.BigIcon, this.GetTexture(1))
+        this.GetText(0)
+            ?.ShowTextNew(e.Name), await this.SetTextureAsync(e.BigIcon, this.GetTexture(1))
     }
 }
 exports.PinballBattleBossComingTips = PinballBattleBossComingTips;

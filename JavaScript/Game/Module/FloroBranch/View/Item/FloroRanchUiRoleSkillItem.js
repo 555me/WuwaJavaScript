@@ -31,32 +31,46 @@ class FloroRanchUiRoleSkillItem extends FloroRanchUiItemBase_1.FloroRanchUiItemB
     async PlayShowAnim() {
         await this.RefreshItem();
         var e = this.GetSpine(1);
-        e && !e.GetCurrent(0) && e.SetAnimation(0, "idle", !0), this.GetRootItem().SetUIActive(!0)
+        e && !e.GetCurrent(0) && e.SetAnimation(0, "idle", !0), this.GetRootItem()
+            .SetUIActive(!0)
     }
     async PlaySkillAnim() {
-        await this.RefreshItem(), this.GetSpine(1).SetAnimation(0, "skill", !1).AnimationComplete.Add(() => {
-            this.GetSpine(1).SetAnimation(0, "idle", !0)
-        }), this.GetRootItem().SetUIActive(!0)
+        await this.RefreshItem(), this.GetSpine(1)
+            .SetAnimation(0, "skill", !1)
+            .AnimationComplete.Add(() => {
+                this.GetSpine(1)
+                    .SetAnimation(0, "idle", !0)
+            }), this.GetRootItem()
+            .SetUIActive(!0)
     }
     async PlayHideAnim() {
-        this.GetRootItem().SetUIActive(!1);
+        this.GetRootItem()
+            .SetUIActive(!1);
         var e = this.GetSpine(1);
         e && e.ClearTracks(), await Promise.resolve()
     }
     Pause() {
-        this.GetSpine(1).SetTimeScale(0)
+        this.GetSpine(1)
+            .SetTimeScale(0)
     }
     Resume() {
-        this.GetSpine(1).SetTimeScale(1)
+        this.GetSpine(1)
+            .SetTimeScale(1)
     }
     async RefreshItem() {
         var e = this.Entity.CheckGetComponent(4),
             i = e.SkillData,
             t = e.CanUseSkill();
-        this.GetButton(3).SetSelfInteractive(t), this.GetUiNiagara(6).SetUIActive(t), this.GetText(2).SetText(e.CanUseCount.toString()), this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(4)), await Promise.resolve()
+        this.GetButton(3)
+            .SetSelfInteractive(t), this.GetUiNiagara(6)
+            .SetUIActive(t), this.GetText(2)
+            .SetText(e.CanUseCount.toString()), this.SetTextureShowUntilLoaded(i.Icon, this.GetTexture(4)),
+            await Promise.resolve()
     }
     GetRewardPopTransform() {
-        return this.GetItem(5).GetOwner().GetTransform()
+        return this.GetItem(5)
+            .GetOwner()
+            .GetTransform()
     }
     BindClickSkillCallback(e) {
         this.vqu = e

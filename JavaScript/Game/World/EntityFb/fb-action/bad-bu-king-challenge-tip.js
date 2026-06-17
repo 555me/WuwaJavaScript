@@ -11,10 +11,12 @@ class BadBuKingChallengeTip {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsBadBuKingChallengeTip(e, i) {
-        return (i || new BadBuKingChallengeTip).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new BadBuKingChallengeTip)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsBadBuKingChallengeTip(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new BadBuKingChallengeTip).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new BadBuKingChallengeTip)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class BadBuKingChallengeTip {
         return e.endObject()
     }
     static createBadBuKingChallengeTip(e, i, t) {
-        return BadBuKingChallengeTip.startBadBuKingChallengeTip(e), BadBuKingChallengeTip.addType(e, i), BadBuKingChallengeTip.addWarningText(e, t), BadBuKingChallengeTip.endBadBuKingChallengeTip(e)
+        return BadBuKingChallengeTip.startBadBuKingChallengeTip(e), BadBuKingChallengeTip.addType(e, i),
+            BadBuKingChallengeTip.addWarningText(e, t), BadBuKingChallengeTip.endBadBuKingChallengeTip(e)
     }
 }
 exports.BadBuKingChallengeTip = BadBuKingChallengeTip;

@@ -12,7 +12,8 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ActivityBlackCoastDefine_1 = require("./ActivityBlackCoastDefine");
 class ActivityBlackCoastData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.bja = new Map, this.ROe = new Map, this.qja = 0, this.Oja = 0, this.y7s = (t, e) => t.Goal - e.Goal
+        super(...arguments), this.bja = new Map, this.ROe = new Map, this.qja = 0, this.Oja = 0, this.y7s = (t,
+            e) => t.Goal - e.Goal
     }
     OnInit(t) {
         this.InitProgressReward(), this.Gja()
@@ -23,7 +24,8 @@ class ActivityBlackCoastData extends ActivityData_1.ActivityBaseData {
             this.StageUpdate(t.gMs);
             for (const r of t.rM_) {
                 var e = this.GetProgressRewardDataById(r);
-                e ? e.Achieved = !0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 37, "[BlackCoastActivity] 奖励Id不存在", ["RewardId", r])
+                e ? e.Achieved = !0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 37,
+                    "[BlackCoastActivity] 奖励Id不存在", ["RewardId", r])
             }
         }
     }
@@ -48,17 +50,20 @@ class ActivityBlackCoastData extends ActivityData_1.ActivityBaseData {
     InitProgressReward() {
         this.bja.clear();
         var t = ConfigManager_1.ConfigManager.ActivityBlackCoastConfig.GetActivityConfig(this.Id),
-            t = (this.qja = t.ItemId, ConfigManager_1.ConfigManager.ActivityBlackCoastConfig.GetAllRewardConfigByActivityId(this.Id));
+            t = (this.qja = t.ItemId, ConfigManager_1.ConfigManager.ActivityBlackCoastConfig
+                .GetAllRewardConfigByActivityId(this.Id));
         for (const r of t) {
             var e = new ActivityBlackCoastDefine_1.BlackCoastProgressRewardData;
-            e.Id = r.Id, e.Goal = r.Active, e.DropId = r.DropId, e.GetCurrentGoal = () => this.GetProgressItemCount(), this.Oja = Math.max(this.Oja, e.Goal), this.bja.set(r.Id, e)
+            e.Id = r.Id, e.Goal = r.Active, e.DropId = r.DropId, e.GetCurrentGoal = () => this
+                .GetProgressItemCount(), this.Oja = Math.max(this.Oja, e.Goal), this.bja.set(r.Id, e)
         }
     }
     GetProgressRewardDataById(t) {
         return this.bja.get(t)
     }
     GetAllProgressRewardData() {
-        return Array.from(this.bja.values()).sort(this.y7s)
+        return Array.from(this.bja.values())
+            .sort(this.y7s)
     }
     GetAllAvailableProgressRewardIds() {
         var t = [];
@@ -78,7 +83,9 @@ class ActivityBlackCoastData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     SetTaskRewardGot(t, e) {
-        this.ROe.get(t).SetTaskRewardGot(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        this.ROe.get(t)
+            .SetTaskRewardGot(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RefreshCommonActivityRedDot, this.Id)
     }
     Gja() {
         this.ROe.clear();
@@ -93,15 +100,18 @@ class ActivityBlackCoastData extends ActivityData_1.ActivityBaseData {
         return this.ROe.get(t)
     }
     GetAllStages() {
-        return Array.from(this.ROe.values()).sort((t, e) => t.StageId - e.StageId)
+        return Array.from(this.ROe.values())
+            .sort((t, e) => t.StageId - e.StageId)
     }
     GetAllStagesId() {
-        return Array.from(this.ROe.keys()).sort((t, e) => t - e)
+        return Array.from(this.ROe.keys())
+            .sort((t, e) => t - e)
     }
     StageUpdate(t) {
         for (const r of t) {
             var e = this.ROe.get(r.s5n);
-            e ? e.StageUpdate(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 37, "[BlackCoastActivity] 活动Stage不存在", ["Id", r.s5n])
+            e ? e.StageUpdate(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 37,
+                "[BlackCoastActivity] 活动Stage不存在", ["Id", r.s5n])
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
@@ -113,18 +123,23 @@ class ActivityBlackCoastData extends ActivityData_1.ActivityBaseData {
     HasAnyNewStageRedDot() {
         for (const t of this.ROe.values())
             if (1 === t.StageState)
-                if (!ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t.StageId, 0, 0)) return !0;
+                if (!ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t.StageId, 0,
+                    0)) return !0;
         return !1
     }
     HasNewStageFlag(t) {
-        return 1 === this.ROe.get(t).StageState && !ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t, 0, 0)
+        return 1 === this.ROe.get(t)
+            .StageState && !ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, t, 0, 0)
     }
     SaveNewStageFlag(t) {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, t, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, t, 0, 0, 1), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     GetCurrentLockQuestId() {
         for (const t of this.GetAllStages())
-            if (!t.IsUnlock) return ConfigManager_1.ConfigManager.ActivityBlackCoastConfig.GetStageConfig(t.StageId).QuestionId
+            if (!t.IsUnlock) return ConfigManager_1.ConfigManager.ActivityBlackCoastConfig.GetStageConfig(t
+                    .StageId)
+                .QuestionId
     }
     GetPreviewWeaponDataList() {
         var t = [],

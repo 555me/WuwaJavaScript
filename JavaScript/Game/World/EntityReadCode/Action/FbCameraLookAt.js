@@ -5,13 +5,18 @@ Object.defineProperty(exports, "__esModule", {
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbCameraLookAt {
     constructor(t) {
-        this.FbDataInternal = t, this.uch = !1, this.dch = void 0, this.ISh = !1, this.TSh = 0, this.mch = !1, this.Cch = 0, this.gch = !1, this.fch = 0, this.pch = !1, this.vch = 0, this.ych = !1, this.Sch = !1, this.Mch = !1, this.Ech = void 0, this.Aw1 = !1, this.Pw1 = 0, this.tR1 = !1, this.iR1 = !1, this.Ich = !1, this.Tch = 0, this.bch = !1, this.Lch = !1, this.Ach = !1, this.xch = !1, this.Rch = !1, this.wch = !1, this.Pch = !1, this.Uch = !1
+        this.FbDataInternal = t, this.uch = !1, this.dch = void 0, this.ISh = !1, this.TSh = 0, this.mch = !1, this
+            .Cch = 0, this.gch = !1, this.fch = 0, this.pch = !1, this.vch = 0, this.ych = !1, this.Sch = !1, this
+            .Mch = !1, this.Ech = void 0, this.Aw1 = !1, this.Pw1 = 0, this.tR1 = !1, this.iR1 = !1, this.Ich = !1,
+            this.Tch = 0, this.bch = !1, this.Lch = !1, this.Ach = !1, this.xch = !1, this.Rch = !1, this.wch = !1,
+            this.Pch = !1, this.Uch = !1
     }
     static Create(t) {
         if (t) return new FbCameraLookAt(t)
     }
     get Pos() {
-        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.pos())), this.dch
+        return this.uch || (this.uch = !0, this.dch = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .pos())), this.dch
     }
     get PosEntityId() {
         return this.ISh || (this.ISh = !0, this.TSh = this.FbDataInternal.posEntityId()), this.TSh
@@ -29,13 +34,15 @@ class FbCameraLookAt {
         return this.ych || (this.ych = !0, this.Sch = this.FbDataInternal.lockCamera()), this.Sch
     }
     get CameraPos() {
-        return this.Mch || (this.Mch = !0, this.Ech = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.cameraPos())), this.Ech
+        return this.Mch || (this.Mch = !0, this.Ech = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .cameraPos())), this.Ech
     }
     get CameraPosEntityId() {
         return this.Aw1 || (this.Aw1 = !0, this.Pw1 = this.FbDataInternal.cameraPosEntityId()), this.Pw1
     }
     get DisableCameraMoveWithCameraPos() {
-        return this.tR1 || (this.tR1 = !0, this.iR1 = this.FbDataInternal.disableCameraMoveWithCameraPos()), this.iR1
+        return this.tR1 || (this.tR1 = !0, this.iR1 = this.FbDataInternal.disableCameraMoveWithCameraPos()), this
+            .iR1
     }
     get Fov() {
         return this.Ich || (this.Ich = !0, this.Tch = this.FbDataInternal.fov()), this.Tch

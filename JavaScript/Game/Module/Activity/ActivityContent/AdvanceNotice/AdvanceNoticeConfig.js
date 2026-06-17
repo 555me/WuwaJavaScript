@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.AdvanceNoticeConfig = void 0;
-const AdvertisingPageInfoByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/AdvertisingPageInfoByActivityId"),
+const AdvertisingPageInfoByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/AdvertisingPageInfoByActivityId"),
     AdvertisingPageInfoById_1 = require("../../../../../Core/Define/ConfigQuery/AdvertisingPageInfoById"),
     AdvertisingTabActivityById_1 = require("../../../../../Core/Define/ConfigQuery/AdvertisingTabActivityById"),
     AdvertisingTabCharacterById_1 = require("../../../../../Core/Define/ConfigQuery/AdvertisingTabCharacterById"),

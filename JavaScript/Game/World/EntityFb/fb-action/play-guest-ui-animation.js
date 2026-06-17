@@ -12,10 +12,12 @@ class PlayGuestUiAnimation {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsPlayGuestUiAnimation(t, i) {
-        return (i || new PlayGuestUiAnimation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PlayGuestUiAnimation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPlayGuestUiAnimation(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PlayGuestUiAnimation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PlayGuestUiAnimation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class PlayGuestUiAnimation {
     }
     playGuestUiAnimationType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_play_guest_ui_animation_type_js_1.UnionPlayGuestUiAnimationType.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_play_guest_ui_animation_type_js_1
+            .UnionPlayGuestUiAnimationType.NONE
     }
     playGuestUiAnimation(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,9 @@ class PlayGuestUiAnimation {
         return t.endObject()
     }
     static createPlayGuestUiAnimation(t, i, a, s) {
-        return PlayGuestUiAnimation.startPlayGuestUiAnimation(t), PlayGuestUiAnimation.addType(t, i), PlayGuestUiAnimation.addPlayGuestUiAnimationType(t, a), PlayGuestUiAnimation.addPlayGuestUiAnimation(t, s), PlayGuestUiAnimation.endPlayGuestUiAnimation(t)
+        return PlayGuestUiAnimation.startPlayGuestUiAnimation(t), PlayGuestUiAnimation.addType(t, i),
+            PlayGuestUiAnimation.addPlayGuestUiAnimationType(t, a), PlayGuestUiAnimation.addPlayGuestUiAnimation(t,
+                s), PlayGuestUiAnimation.endPlayGuestUiAnimation(t)
     }
 }
 exports.PlayGuestUiAnimation = PlayGuestUiAnimation;

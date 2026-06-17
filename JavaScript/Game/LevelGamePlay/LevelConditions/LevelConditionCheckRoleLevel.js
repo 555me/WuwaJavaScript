@@ -7,7 +7,10 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckRoleLevel extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, l) {
         var r, a;
-        return !!(e.LimitParams && (r = e.LimitParams.get("Level")) && (a = e.LimitParams.get("RoleId")) && (a = parseInt(a), a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(a)?.GetLevelData())) && (e = e.LimitParams.get("Op"), this.CheckCompareValue(e, a.GetLevel(), Number(r)))
+        return !!(e.LimitParams && (r = e.LimitParams.get("Level")) && (a = e.LimitParams.get("RoleId")) && (a =
+            parseInt(a), a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(a)
+            ?.GetLevelData())) && (e = e.LimitParams.get("Op"), this.CheckCompareValue(e, a.GetLevel(),
+            Number(r)))
     }
 }
 exports.LevelConditionCheckRoleLevel = LevelConditionCheckRoleLevel;

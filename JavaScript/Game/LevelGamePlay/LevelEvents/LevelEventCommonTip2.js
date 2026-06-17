@@ -21,7 +21,13 @@ class LevelEventCommonTip2 extends LevelGeneralBase_1.LevelEventBase {
         if (e) {
             e = e.TipOption;
             if (e.Type === IAction_1.ECommonTip2Type.PrepareCountdown) {
-                switch (this.Zkl = e.IsBlockPlayer ?? !1, this.Zkl && (LevelEventLockInputState_1.LevelEventLockInputState.IsLockInput() ? (LevelEventLockInputState_1.LevelEventLockInputState.InputTagNames.push(BLOCK_INPUTTAG), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()) : (ModelManager_1.ModelManager.InputDistributeModel.SetInputDistributeTag(BLOCK_INPUTTAG), LevelEventLockInputState_1.LevelEventLockInputState.Lock([BLOCK_INPUTTAG]))), e.UiStyle) {
+                switch (this.Zkl = e.IsBlockPlayer ?? !1, this.Zkl && (LevelEventLockInputState_1
+                        .LevelEventLockInputState.IsLockInput() ? (LevelEventLockInputState_1
+                            .LevelEventLockInputState.InputTagNames.push(BLOCK_INPUTTAG), ControllerHolder_1
+                            .ControllerHolder.InputDistributeController.RefreshInputTag()) : (ModelManager_1
+                            .ModelManager.InputDistributeModel.SetInputDistributeTag(BLOCK_INPUTTAG),
+                            LevelEventLockInputState_1.LevelEventLockInputState.Lock([BLOCK_INPUTTAG]))), e
+                    .UiStyle) {
                     case "Common":
                         this.WDe = "LevelGamePlayPrepareCountDown";
                         break;
@@ -37,12 +43,16 @@ class LevelEventCommonTip2 extends LevelGeneralBase_1.LevelEventBase {
                     TidText: e.TidCountDownTxt,
                     UiStyle: e.UiStyle
                 };
-                UiManager_1.UiManager.OpenView(this.WDe, e), this.IsAsync ? this.FinishExecute(!0) : EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd, this.Z4l)
+                UiManager_1.UiManager.OpenView(this.WDe, e), this.IsAsync ? this.FinishExecute(!0) :
+                    EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd,
+                        this.Z4l)
             }
         }
     }
     OnFinish() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd, this.Z4l), this.Zkl && (LevelEventLockInputState_1.LevelEventLockInputState.Unlock(), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), this.Zkl = !1
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelGamePlayPrepareCountDownEnd, this.Z4l),
+            this.Zkl && (LevelEventLockInputState_1.LevelEventLockInputState.Unlock(), ControllerHolder_1
+                .ControllerHolder.InputDistributeController.RefreshInputTag()), this.Zkl = !1
     }
 }
 exports.LevelEventCommonTip2 = LevelEventCommonTip2;

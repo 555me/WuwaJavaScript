@@ -32,7 +32,9 @@ class FishingHandBookRewardView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FishingRefreshHandBookRewardView, this.ck_)
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(() => {
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
         })
     }
@@ -47,7 +49,8 @@ class FishingHandBookRewardView extends UiViewBase_1.UiViewBase {
             }), []);
         for (const i of e) t.push(i.Id);
         this.NGt.RefreshByData(t, () => {
-            this.NGt?.GetUiAnimController()?.Play()
+            this.NGt?.GetUiAnimController()
+                ?.Play()
         })
     }
 }

@@ -11,10 +11,12 @@ class WindDirectionalStateGrade {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsWindDirectionalStateGrade(t, e) {
-        return (e || new WindDirectionalStateGrade).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new WindDirectionalStateGrade)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsWindDirectionalStateGrade(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new WindDirectionalStateGrade).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new WindDirectionalStateGrade)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     state(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class WindDirectionalStateGrade {
         return t.endObject()
     }
     static createWindDirectionalStateGrade(t, e, i, a) {
-        return WindDirectionalStateGrade.startWindDirectionalStateGrade(t), WindDirectionalStateGrade.addState(t, e), WindDirectionalStateGrade.addSpeed(t, i), WindDirectionalStateGrade.addStrength(t, a), WindDirectionalStateGrade.endWindDirectionalStateGrade(t)
+        return WindDirectionalStateGrade.startWindDirectionalStateGrade(t), WindDirectionalStateGrade.addState(t,
+            e), WindDirectionalStateGrade.addSpeed(t, i), WindDirectionalStateGrade.addStrength(t, a),
+            WindDirectionalStateGrade.endWindDirectionalStateGrade(t)
     }
 }
 exports.WindDirectionalStateGrade = WindDirectionalStateGrade;

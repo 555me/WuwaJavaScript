@@ -12,10 +12,12 @@ class VarComponent {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsVarComponent(t, r) {
-        return (r || new VarComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new VarComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVarComponent(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new VarComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new VarComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class VarComponent {
     }
     vars(t, r) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (r || new var_define_js_1.VarDefine).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (r || new var_define_js_1.VarDefine)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     varsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class VarComponent {
         return t.endObject()
     }
     static createVarComponent(t, r, e) {
-        return VarComponent.startVarComponent(t), VarComponent.addDisabled(t, r), VarComponent.addVars(t, e), VarComponent.endVarComponent(t)
+        return VarComponent.startVarComponent(t), VarComponent.addDisabled(t, r), VarComponent.addVars(t, e),
+            VarComponent.endVarComponent(t)
     }
 }
 exports.VarComponent = VarComponent;

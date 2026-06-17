@@ -28,18 +28,30 @@ class BossPilingLevelDescItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(i, t, s) {
         this.IsFirstLevel = i.IsFirstLevel;
         const e = i.IsFirstLevel ? "BossPilingActivity_DungeonDetail05" : "BossPilingActivity_DungeonDetail07";
-        this.GetText(0)?.ShowTextNew(e), this.GetText(2)?.ShowTextNew(i.LevelMechanism);
+        this.GetText(0)
+            ?.ShowTextNew(e), this.GetText(2)
+            ?.ShowTextNew(i.LevelMechanism);
         var l = PublicUtil_1.PublicUtil.GetConfigTextByKey("BossPilingActivity_DungeonDetail17");
         if (StringUtils_1.StringUtils.IsBlank(i.MonsterDesc)) {
-            this.GetText(5)?.SetUIActive(!1);
+            this.GetText(5)
+                ?.SetUIActive(!1);
             const e = PublicUtil_1.PublicUtil.GetConfigTextByKey("BossPilingActivity_DungeonDetail09");
-            this.GetText(3)?.SetText(e + ": " + l)
-        } else this.GetText(5)?.SetUIActive(!0), this.GetText(5)?.ShowTextNew(i.MonsterDesc), this.GetText(3)?.ShowTextNew("BossPilingActivity_DungeonDetail09");
+            this.GetText(3)
+                ?.SetText(e + ": " + l)
+        } else this.GetText(5)
+            ?.SetUIActive(!0), this.GetText(5)
+            ?.ShowTextNew(i.MonsterDesc), this.GetText(3)
+            ?.ShowTextNew("BossPilingActivity_DungeonDetail09");
         if (StringUtils_1.StringUtils.IsBlank(i.LevelDesc)) {
-            this.GetText(6)?.SetUIActive(!1);
+            this.GetText(6)
+                ?.SetUIActive(!1);
             const e = PublicUtil_1.PublicUtil.GetConfigTextByKey("BossPilingActivity_DungeonDetail10");
-            this.GetText(4)?.SetText("" + e + l)
-        } else this.GetText(6)?.SetUIActive(!0), this.GetText(6)?.ShowTextNew(i.LevelDesc), this.GetText(4)?.ShowTextNew("BossPilingActivity_DungeonDetail10")
+            this.GetText(4)
+                ?.SetText("" + e + l)
+        } else this.GetText(6)
+            ?.SetUIActive(!0), this.GetText(6)
+            ?.ShowTextNew(i.LevelDesc), this.GetText(4)
+            ?.ShowTextNew("BossPilingActivity_DungeonDetail10")
     }
 }
 exports.BossPilingLevelDescItem = BossPilingLevelDescItem;

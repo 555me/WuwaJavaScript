@@ -11,13 +11,16 @@ class FurnitureSubSlotData extends FurnitureSlotDataBase_1.FurnitureSlotDataBase
         return 1
     }
     DeepCopy(t) {
-        super.DeepCopy(t), this.RootFurnitureEntityId = t.RootFurnitureEntityId, this.RootFurnitureConfigId = t.RootFurnitureConfigId, this.SlotIndex = t.SlotIndex
+        super.DeepCopy(t), this.RootFurnitureEntityId = t.RootFurnitureEntityId, this.RootFurnitureConfigId = t
+            .RootFurnitureConfigId, this.SlotIndex = t.SlotIndex
     }
     Compare(t) {
-        return !!super.Compare(t) && this.RootFurnitureEntityId === t.RootFurnitureEntityId && this.RootFurnitureConfigId === t.RootFurnitureConfigId && this.SlotIndex === t.SlotIndex
+        return !!super.Compare(t) && this.RootFurnitureEntityId === t.RootFurnitureEntityId && this
+            .RootFurnitureConfigId === t.RootFurnitureConfigId && this.SlotIndex === t.SlotIndex
     }
     SetSlotData(t, e, r, s, i) {
-        this.RootFurnitureEntityId = t, this.RootFurnitureConfigId = e, this.SlotIndex = r, this.SlotTagId = s, this.ExcludedFurnitureIds = i
+        this.RootFurnitureEntityId = t, this.RootFurnitureConfigId = e, this.SlotIndex = r, this.SlotTagId = s,
+            this.ExcludedFurnitureIds = i
     }
     PlaceFurniture(t) {
         this.PlacedFurnitureConfigId = t

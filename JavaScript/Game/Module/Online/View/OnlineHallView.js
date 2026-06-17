@@ -26,61 +26,100 @@ const puerts_1 = require("puerts"),
     REFERSH_BTN_CD = 5;
 class OnlineHallView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.bNi = void 0, this.qNi = void 0, this.oli = void 0, this.a9t = void 0, this.GNi = () => new OnlineHallItem_1.OnlineHallItem(this.Info.Name), this.NNi = () => new OnlineTeamItem_1.OnlineTeamItem, this.ONi = e => {
-            ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching = !1, this.GetInputText(12).SetText(""), this.h9t(), this.IWs(), 1 === e && (ModelManager_1.ModelManager.OnlineModel.SetHallShowFriend(!0), this.kNi(ModelManager_1.ModelManager.OnlineModel.ShowCanJoin ? ModelManager_1.ModelManager.OnlineModel.GetCanJoinFormFriend() : ModelManager_1.ModelManager.OnlineModel.FriendWorld)), 0 === e && (ModelManager_1.ModelManager.OnlineModel.SetHallShowFriend(!1), this.kNi(ModelManager_1.ModelManager.OnlineModel.ShowCanJoin ? ModelManager_1.ModelManager.OnlineModel.GetCanJoinFormStranger() : ModelManager_1.ModelManager.OnlineModel.StrangerWorld))
-        }, this.Jvt = () => {
-            this.CloseMe()
-        }, this.VNi = () => {
-            UiManager_1.UiManager.OpenView("OnlineSettingView")
-        }, this.jNi = () => {
-            var e = this.GetText(7),
-                t = "PermissionsSetting_" + ModelManager_1.ModelManager.OnlineModel.CurrentPermissionsSetting;
-            LguiUtil_1.LguiUtil.SetLocalText(e, t), ControllerHolder_1.ControllerHolder.KuroSdkController.RefreshOnlineHallActivity()
-        }, this.WNi = () => {
-            1 === this.GetExtendToggle(2).ToggleState ? this.kNi(ModelManager_1.ModelManager.OnlineModel.FriendWorld) : this.kNi(ModelManager_1.ModelManager.OnlineModel.StrangerWorld)
-        }, this.KNi = () => {
-            this.QNi(ModelManager_1.ModelManager.OnlineModel.GetTeamList()), this.XNi()
-        }, this.$Ye = () => {
-            var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState();
-            0 === e || 2 === e ? this.oli?.GetActive() && this.oli?.PlayAnimation("Close") : 1 === e && (this.oli?.PlayAnimation("Start"), this.oli.SetMatchingTime(0), this.oli.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()), this.oli.StartTimer())
-        }, this.YYe = () => {
-            this.oli?.PlayAnimation("Start"), this.oli.SetMatchingTime(0), this.oli.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()), this.oli.StartTimer()
-        }, this.h9t = () => {
-            this.a9t && ("" === this.GetInputText(12).GetText() ? this.a9t.RefreshSprite("SP_Paste") : this.a9t.RefreshSprite("SP_Clear"))
-        }, this.aOi = () => {
-            const t = this.GetInputText(12);
-            if ("" === t.GetText())
-                if (Platform_1.Platform.IsCloudGame()) {
-                    let e;
-                    const i = (0, puerts_1.$ref)("");
-                    UE.KuroCloudGameWrapper.ClipBoardPaste(), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                        UE.LGUIBPLibrary.ClipBoardPaste(i), e = (0, puerts_1.$unref)(i), t.SetText(e)
-                    }, 200)
-                } else {
-                    var e = (0, puerts_1.$ref)("");
-                    UE.LGUIBPLibrary.ClipBoardPaste(e), e = (0, puerts_1.$unref)(e), t.SetText(e)
+        super(...arguments), this.bNi = void 0, this.qNi = void 0, this.oli = void 0, this.a9t = void 0, this
+            .GNi = () => new OnlineHallItem_1.OnlineHallItem(this.Info.Name), this.NNi = () =>
+            new OnlineTeamItem_1.OnlineTeamItem, this.ONi = e => {
+                ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching = !1, this.GetInputText(12)
+                    .SetText(""), this.h9t(), this.IWs(), 1 === e && (ModelManager_1.ModelManager.OnlineModel
+                        .SetHallShowFriend(!0), this.kNi(ModelManager_1.ModelManager.OnlineModel.ShowCanJoin ?
+                            ModelManager_1.ModelManager.OnlineModel.GetCanJoinFormFriend() : ModelManager_1
+                            .ModelManager.OnlineModel.FriendWorld)), 0 === e && (ModelManager_1.ModelManager
+                        .OnlineModel.SetHallShowFriend(!1), this.kNi(ModelManager_1.ModelManager.OnlineModel
+                            .ShowCanJoin ? ModelManager_1.ModelManager.OnlineModel.GetCanJoinFormStranger() :
+                            ModelManager_1.ModelManager.OnlineModel.StrangerWorld))
+            }, this.Jvt = () => {
+                this.CloseMe()
+            }, this.VNi = () => {
+                UiManager_1.UiManager.OpenView("OnlineSettingView")
+            }, this.jNi = () => {
+                var e = this.GetText(7),
+                    t = "PermissionsSetting_" + ModelManager_1.ModelManager.OnlineModel
+                    .CurrentPermissionsSetting;
+                LguiUtil_1.LguiUtil.SetLocalText(e, t), ControllerHolder_1.ControllerHolder.KuroSdkController
+                    .RefreshOnlineHallActivity()
+            }, this.WNi = () => {
+                1 === this.GetExtendToggle(2)
+                    .ToggleState ? this.kNi(ModelManager_1.ModelManager.OnlineModel.FriendWorld) : this.kNi(
+                        ModelManager_1.ModelManager.OnlineModel.StrangerWorld)
+            }, this.KNi = () => {
+                this.QNi(ModelManager_1.ModelManager.OnlineModel.GetTeamList()), this.XNi()
+            }, this.$Ye = () => {
+                var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState();
+                0 === e || 2 === e ? this.oli?.GetActive() && this.oli?.PlayAnimation("Close") : 1 === e && (
+                    this.oli?.PlayAnimation("Start"), this.oli.SetMatchingTime(0), this.oli.BindOnStopTimer(
+                        () => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel
+                        .GetMatchingState()), this.oli.StartTimer())
+            }, this.YYe = () => {
+                this.oli?.PlayAnimation("Start"), this.oli.SetMatchingTime(0), this.oli.BindOnStopTimer(() =>
+                        1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()), this
+                    .oli.StartTimer()
+            }, this.h9t = () => {
+                this.a9t && ("" === this.GetInputText(12)
+                    .GetText() ? this.a9t.RefreshSprite("SP_Paste") : this.a9t.RefreshSprite("SP_Clear"))
+            }, this.aOi = () => {
+                const t = this.GetInputText(12);
+                if ("" === t.GetText())
+                    if (Platform_1.Platform.IsCloudGame()) {
+                        let e;
+                        const i = (0, puerts_1.$ref)("");
+                        UE.KuroCloudGameWrapper.ClipBoardPaste(), TimerSystem_1.GameplayTimerSystem.Delay(
+                    () => {
+                            UE.LGUIBPLibrary.ClipBoardPaste(i), e = (0, puerts_1.$unref)(i), t.SetText(
+                                e)
+                        }, 200)
+                    } else {
+                        var e = (0, puerts_1.$ref)("");
+                        UE.LGUIBPLibrary.ClipBoardPaste(e), e = (0, puerts_1.$unref)(e), t.SetText(e)
+                    }
+                else t.SetText("");
+                this.h9t()
+            }, this.l9t = () => {
+                var e;
+                ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching ? (ModelManager_1.ModelManager
+                        .OnlineModel.HallViewIsShowSearching = !1, this.GetButton(15)
+                        .RootUIComp.SetUIActive(!0), this.GetInputText(12)
+                        .SetText(""), this.h9t(), this.IWs(), this.kNi(1 === this.GetExtendToggle(2)
+                            .ToggleState ? ModelManager_1.ModelManager.OnlineModel.FriendWorld : ModelManager_1
+                            .ModelManager.OnlineModel.StrangerWorld)) : 0 < (e = this.GetInputText(12)
+                        .GetText())
+                    .length ? OnlineController_1.OnlineController.LobbyQueryPlayersRequest(Number(e)) :
+                    ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(
+                        "OnlineUserIdIsNull")
+            }, this.pTd = 0, this.vTd = void 0, this.yTd = () => {
+                if (!(0 < this.pTd)) {
+                    this.pTd = REFERSH_BTN_CD;
+                    const e = this.GetButton(15),
+                        t = (e.SetSelfInteractive(!1), this.STd(), this.GetText(16));
+                    LguiUtil_1.LguiUtil.SetLocalTextNew(t, "OnlineHallViewRefreshBtnCd", this.pTd.toString()),
+                        this.vTd = TimerSystem_1.GameplayTimerSystem.Forever(() => {
+                            this.pTd--, this.pTd <= 0 ? (e.SetSelfInteractive(!0), this.STd(), LguiUtil_1
+                                    .LguiUtil.SetLocalTextNew(t, "OnlineHallViewRefreshBtnNormal")) :
+                                LguiUtil_1.LguiUtil.SetLocalTextNew(t, "OnlineHallViewRefreshBtnCd", this
+                                    .pTd.toString())
+                        }, TimeUtil_1.TimeUtil.InverseMillisecond), OnlineController_1.OnlineController
+                        .RefreshWorldList()
+                        .then(e => {
+                            e || this.bNi?.GetUiAnimController()
+                                ?.Play("Start")
+                        })
                 }
-            else t.SetText("");
-            this.h9t()
-        }, this.l9t = () => {
-            var e;
-            ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching ? (ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching = !1, this.GetButton(15).RootUIComp.SetUIActive(!0), this.GetInputText(12).SetText(""), this.h9t(), this.IWs(), this.kNi(1 === this.GetExtendToggle(2).ToggleState ? ModelManager_1.ModelManager.OnlineModel.FriendWorld : ModelManager_1.ModelManager.OnlineModel.StrangerWorld)) : 0 < (e = this.GetInputText(12).GetText()).length ? OnlineController_1.OnlineController.LobbyQueryPlayersRequest(Number(e)) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("OnlineUserIdIsNull")
-        }, this.pTd = 0, this.vTd = void 0, this.yTd = () => {
-            if (!(0 < this.pTd)) {
-                this.pTd = REFERSH_BTN_CD;
-                const e = this.GetButton(15),
-                    t = (e.SetSelfInteractive(!1), this.STd(), this.GetText(16));
-                LguiUtil_1.LguiUtil.SetLocalTextNew(t, "OnlineHallViewRefreshBtnCd", this.pTd.toString()), this.vTd = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-                    this.pTd--, this.pTd <= 0 ? (e.SetSelfInteractive(!0), this.STd(), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "OnlineHallViewRefreshBtnNormal")) : LguiUtil_1.LguiUtil.SetLocalTextNew(t, "OnlineHallViewRefreshBtnCd", this.pTd.toString())
-                }, TimeUtil_1.TimeUtil.InverseMillisecond), OnlineController_1.OnlineController.RefreshWorldList().then(e => {
-                    e || this.bNi?.GetUiAnimController()?.Play("Start")
-                })
+            }, this.sOi = () => {
+                this.GetButton(15)
+                    .RootUIComp.SetUIActive(!1);
+                var e = ModelManager_1.ModelManager.OnlineModel.SearchResult;
+                e && (this.kNi(e), ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching = !0), this
+                    .IWs()
             }
-        }, this.sOi = () => {
-            this.GetButton(15).RootUIComp.SetUIActive(!1);
-            var e = ModelManager_1.ModelManager.OnlineModel.SearchResult;
-            e && (this.kNi(e), ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching = !0), this.IWs()
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -109,32 +148,63 @@ class OnlineHallView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() || await OnlineController_1.OnlineController.RefreshWorldList(), this.oli = new InstanceDungeonMatchingCountDown_1.InstanceDungeonMatchingCountDown, await this.oli.CreateByActorAsync(this.GetItem(11).GetOwner()), this.oli.SetUiActive(!1), this.$Ni()
+        ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() || await OnlineController_1.OnlineController
+            .RefreshWorldList(), this.oli = new InstanceDungeonMatchingCountDown_1
+            .InstanceDungeonMatchingCountDown, await this.oli.CreateByActorAsync(this.GetItem(11)
+                .GetOwner()), this.oli.SetUiActive(!1), this.$Ni()
     }
     OnStart() {
-        this.XNi(), ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? (this.GetButton(15).RootUIComp.SetUIActive(!1), this.QNi(ModelManager_1.ModelManager.OnlineModel.GetTeamList())) : this.kNi(ModelManager_1.ModelManager.OnlineModel.StrangerWorld), ModelManager_1.ModelManager.OnlineModel.SetHallShowCanJoin(!1), ModelManager_1.ModelManager.OnlineModel.SetHallShowFriend(!1), ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching = !1, this.jNi(), ModelManager_1.ModelManager.FriendModel.ShowingView = this.Info.Name;
+        this.XNi(), ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? (this.GetButton(15)
+                .RootUIComp.SetUIActive(!1), this.QNi(ModelManager_1.ModelManager.OnlineModel.GetTeamList())) :
+            this.kNi(ModelManager_1.ModelManager.OnlineModel.StrangerWorld), ModelManager_1.ModelManager
+            .OnlineModel.SetHallShowCanJoin(!1), ModelManager_1.ModelManager.OnlineModel.SetHallShowFriend(!1),
+            ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching = !1, this.jNi(), ModelManager_1
+            .ModelManager.FriendModel.ShowingView = this.Info.Name;
         var e = !Info_1.Info.IsHomeConsolePlatform();
-        e && (this.a9t = new ButtonAndSpriteItem_1.ButtonAndSpriteItem(this.GetItem(13)), this.a9t.BindCallback(this.aOi)), this.GetItem(13)?.SetUIActive(e), this.GetInputText(12).OnTextChange.Bind(this.h9t), this.h9t(), this.IWs(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "OnlineHallViewRefreshBtnNormal"), ControllerHolder_1.ControllerHolder.KuroSdkController.RefreshOnlineHallActivity()
+        e && (this.a9t = new ButtonAndSpriteItem_1.ButtonAndSpriteItem(this.GetItem(13)), this.a9t.BindCallback(
+                this.aOi)), this.GetItem(13)
+            ?.SetUIActive(e), this.GetInputText(12)
+            .OnTextChange.Bind(this.h9t), this.h9t(), this.IWs(), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(16), "OnlineHallViewRefreshBtnNormal"), ControllerHolder_1.ControllerHolder
+            .KuroSdkController.RefreshOnlineHallActivity()
     }
     OnAfterShow() {
-        this.oli.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()), this.oli.BindOnClickBtnCancelMatching(() => {
-            this.oli?.PlayAnimation("Close"), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.CancelMatchRequest()
+        this.oli.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel
+            .GetMatchingState()), this.oli.BindOnClickBtnCancelMatching(() => {
+            this.oli?.PlayAnimation("Close"), InstanceDungeonEntranceController_1
+                .InstanceDungeonEntranceController.CancelMatchRequest()
         }), this.oli?.BindOnAfterCloseAnimation(e => {
             "Close" === e && this.oli?.SetUiActive(!1)
-        }), 1 === ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState() && (this.oli?.PlayAnimation("Start"), this.oli.StartTimer())
+        }), 1 === ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState() && (this.oli
+            ?.PlayAnimation("Start"), this.oli.StartTimer())
     }
     OnBeforeDestroy() {
-        this.GetExtendToggle(2).OnStateChange.Remove(this.ONi), this.bNi = void 0, this.qNi = void 0, this.oli = void 0, this.STd()
+        this.GetExtendToggle(2)
+            .OnStateChange.Remove(this.ONi), this.bNi = void 0, this.qNi = void 0, this.oli = void 0, this.STd()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshPermissionsSetting, this.jNi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshWorldList, this.WNi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshOnlineTeamList, this.KNi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchingChange, this.$Ye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchingBegin, this.YYe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSearchWorld, this.sOi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshPermissionsSetting, this.jNi),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshWorldList, this.WNi), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnRefreshOnlineTeamList, this.KNi), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnMatchingChange, this.$Ye), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.OnMatchingBegin, this.YYe), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnSearchWorld, this.sOi)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshPermissionsSetting, this.jNi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshWorldList, this.WNi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshOnlineTeamList, this.KNi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchingChange, this.$Ye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchingBegin, this.YYe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSearchWorld, this.sOi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshPermissionsSetting, this.jNi),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshWorldList, this.WNi),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshOnlineTeamList, this.KNi),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMatchingChange, this.$Ye), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnMatchingBegin, this.YYe), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.OnSearchWorld, this.sOi)
     }
     XNi() {
         var e;
-        ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? (this.GetItem(8).SetUIActive(!1), this.Lrh(), e = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(), this.GetButton(1)?.RootUIComp.SetUIActive(e)) : this.GetExtendToggle(2).OnStateChange.Add(this.ONi)
+        ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? (this.GetItem(8)
+                .SetUIActive(!1), this.Lrh(), e = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam(), this
+                .GetButton(1)
+                ?.RootUIComp.SetUIActive(e)) : this.GetExtendToggle(2)
+            .OnStateChange.Add(this.ONi)
     }
     async Lrh() {
         var e = await this.Arh(ModelManager_1.ModelManager.OnlineModel.GetTeamList()),
@@ -144,7 +214,10 @@ class OnlineHallView extends UiTickViewBase_1.UiTickViewBase {
     }
     $Ni() {
         var e, t = this.GetLoopScrollViewComponent(4);
-        ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? (e = this.GetItem(5).GetOwner(), this.qNi = new LoopScrollView_1.LoopScrollView(t, e, this.NNi, !0)) : (e = this.GetItem(5).GetOwner(), this.bNi = new LoopScrollView_1.LoopScrollView(t, e, this.GNi, !0))
+        ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? (e = this.GetItem(5)
+            .GetOwner(), this.qNi = new LoopScrollView_1.LoopScrollView(t, e, this.NNi, !0)) : (e = this
+            .GetItem(5)
+            .GetOwner(), this.bNi = new LoopScrollView_1.LoopScrollView(t, e, this.GNi, !0))
     }
     async bFa(e) {
         var t = await ModelManager_1.ModelManager.KuroSdkModel.GetSdkBlockUserMap();
@@ -160,11 +233,16 @@ class OnlineHallView extends UiTickViewBase_1.UiTickViewBase {
     async qFa(e) {
         var e = await this.bFa(e),
             t = this.GetItem(6),
-            i = this.GetLoopScrollViewComponent(4).RootUIComp;
-        !e || e.length <= 0 ? (t.SetUIActive(!0), i.SetUIActive(!1)) : (i.SetUIActive(!0), t.SetUIActive(!1), this.bNi && this.bNi.RefreshByData(e, !1, () => {
-            var e;
-            this.bNi.GetDisplayGridNum() <= 0 || (e = this.bNi.UnsafeGetGridProxy(0)) && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 5, "HallLoopScroll_Item_Alpha:" + e.GetRootItem().GetAlpha())
-        }, !0))
+            i = this.GetLoopScrollViewComponent(4)
+            .RootUIComp;
+        !e || e.length <= 0 ? (t.SetUIActive(!0), i.SetUIActive(!1)) : (i.SetUIActive(!0), t.SetUIActive(!1),
+            this.bNi && this.bNi.RefreshByData(e, !1, () => {
+                var e;
+                this.bNi.GetDisplayGridNum() <= 0 || (e = this.bNi.UnsafeGetGridProxy(0)) && Log_1.Log
+                    .CheckInfo() && Log_1.Log.Info("UiComponent", 5, "HallLoopScroll_Item_Alpha:" + e
+                        .GetRootItem()
+                        .GetAlpha())
+            }, !0))
     }
     async Arh(e) {
         var t = await ModelManager_1.ModelManager.KuroSdkModel.GetSdkBlockUserMap(),
@@ -174,16 +252,21 @@ class OnlineHallView extends UiTickViewBase_1.UiTickViewBase {
     }
     async Drh(e) {
         e = await this.Arh(e);
-        this.GetItem(6).SetUIActive(e.length <= 0), this.qNi && this.qNi.RefreshByData(e, !1, () => {
-            var e;
-            this.qNi.GetDisplayGridNum() <= 0 || (e = this.qNi.UnsafeGetGridProxy(0)) && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 5, "TeamLoopScroll_Item_Alpha:" + e.GetRootItem().GetAlpha())
-        }, !0)
+        this.GetItem(6)
+            .SetUIActive(e.length <= 0), this.qNi && this.qNi.RefreshByData(e, !1, () => {
+                var e;
+                this.qNi.GetDisplayGridNum() <= 0 || (e = this.qNi.UnsafeGetGridProxy(0)) && Log_1.Log
+                    .CheckInfo() && Log_1.Log.Info("UiComponent", 5, "TeamLoopScroll_Item_Alpha:" + e
+                        .GetRootItem()
+                        .GetAlpha())
+            }, !0)
     }
     QNi(e) {
         this.Drh(e)
     }
     IWs() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching ? "Online_ResetSearch" : "Online_Search")
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), ModelManager_1.ModelManager.OnlineModel
+            .HallViewIsShowSearching ? "Online_ResetSearch" : "Online_Search")
     }
     STd() {
         this.vTd && TimerSystem_1.GameplayTimerSystem.Remove(this.vTd), this.vTd = void 0

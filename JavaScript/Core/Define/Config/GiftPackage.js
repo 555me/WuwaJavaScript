@@ -19,19 +19,23 @@ class GiftPackage {
         return GameUtils_1.GameUtils.ConvertToMap(this.contentLength(), this.contentKey, this.contentValue, this)
     }
     contentKey(t) {
-        return this.content(t)?.key()
+        return this.content(t)
+            ?.key()
     }
     contentValue(t) {
-        return this.content(t)?.value()
+        return this.content(t)
+            ?.value()
     }
     get Weight() {
         return GameUtils_1.GameUtils.ConvertToMap(this.weightLength(), this.weightKey, this.weightValue, this)
     }
     weightKey(t) {
-        return this.weight(t)?.key()
+        return this.weight(t)
+            ?.key()
     }
     weightValue(t) {
-        return this.weight(t)?.value()
+        return this.weight(t)
+            ?.value()
     }
     get AvailableNum() {
         return this.availablenum()
@@ -46,7 +50,8 @@ class GiftPackage {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsGiftPackage(t, i) {
-        return (i || new GiftPackage).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GiftPackage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -61,7 +66,8 @@ class GiftPackage {
     }
     content(t, i) {
         var e = this.J7.__offset(this.z7, 8);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     contentLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -72,7 +78,8 @@ class GiftPackage {
     }
     weight(t, i) {
         var e = this.J7.__offset(this.z7, 10);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     weightLength() {
         var t = this.J7.__offset(this.z7, 10);

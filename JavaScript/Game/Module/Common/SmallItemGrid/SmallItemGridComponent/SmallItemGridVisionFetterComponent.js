@@ -19,9 +19,11 @@ class SmallItemGridVisionFetterComponent extends SmallItemGridComponent_1.SmallI
         ]
     }
     async OnBeforeStartAsync() {
-        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(0)), await this.bxt.Init().finally(() => {
-            this.GetItem(0).SetUIActive(!0)
-        })
+        this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(0)), await this.bxt.Init()
+            .finally(() => {
+                this.GetItem(0)
+                    .SetUIActive(!0)
+            })
     }
     OnRefresh(e) {
         e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e);

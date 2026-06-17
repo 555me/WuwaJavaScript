@@ -18,13 +18,16 @@ const UE = require("ue"),
     ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
 class WuWuLogisticsActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ConfirmQuick = void 0, this.Qkp = void 0, this.cnp = () => {
-            var t;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("WuWuLogisticsMissionView") : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", t))
-        }, this.Fsp = () => {
-            var t = this.ActivityData?.RedPointShowState ?? !1;
-            this.ConfirmQuick?.SetRedDotVisible(t)
-        }
+        super(...arguments), this.ActivityData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe =
+            void 0, this.ConfirmQuick = void 0, this.Qkp = void 0, this.cnp = () => {
+                var t;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView(
+                    "WuWuLogisticsMissionView") : (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId(),
+                    UiManager_1.UiManager.OpenView("QuestView", t))
+            }, this.Fsp = () => {
+                var t = this.ActivityData?.RedPointShowState ?? !1;
+                this.ConfirmQuick?.SetRedDotVisible(t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,14 +52,21 @@ class WuWuLogisticsActivitySubView extends ActivitySubViewBase_1.ActivitySubView
     async OnBeforeStartAsync() {
         var t = [],
             i = this.GetItem(0),
-            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, t.push(this.LNe.CreateThenShowByActorAsync(i.GetOwner())), this.GetVerticalLayout(1)),
-            i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, t.push(this.DNe.CreateThenShowByActorAsync(i.GetOwner())), this.GetItem(3));
-        this.UNe = new ActivityRewardList_1.ActivityRewardList, t.push(this.UNe.CreateThenShowByActorAsync(i.GetOwner())), this.Qkp = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, t.push(this.Qkp.CreateByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(t)
+            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, t.push(this.LNe
+                .CreateThenShowByActorAsync(i.GetOwner())), this.GetVerticalLayout(1)),
+            i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, t.push(this.DNe
+                .CreateThenShowByActorAsync(i.GetOwner())), this.GetItem(3));
+        this.UNe = new ActivityRewardList_1.ActivityRewardList, t.push(this.UNe.CreateThenShowByActorAsync(i
+            .GetOwner())), this.Qkp = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, t.push(
+            this.Qkp.CreateByActorAsync(this.GetItem(5)
+                .GetOwner())), await Promise.all(t)
     }
     OnStart() {
         var t = this.ActivityBaseData,
-            i = (this.LNe?.SetActivityBaseData(t), this.LNe?.SetTitleByText(t.GetTitle()), t.LocalConfig.DescTheme);
-        StringUtils_1.StringUtils.IsEmpty(i) || this.LNe.SetSubTitleByTextId(i), this.DNe?.SetContentByTextId(t.LocalConfig.Desc), this.InitButtonState(), this.Xkp()
+            i = (this.LNe?.SetActivityBaseData(t), this.LNe?.SetTitleByText(t.GetTitle()), t.LocalConfig
+                .DescTheme);
+        StringUtils_1.StringUtils.IsEmpty(i) || this.LNe.SetSubTitleByTextId(i), this.DNe?.SetContentByTextId(t
+            .LocalConfig.Desc), this.InitButtonState(), this.Xkp()
     }
     OnRefreshView() {
         this.kNe(), this.FNe(), this.dnp(), this.Fsp(), this.Xkp()
@@ -65,7 +75,8 @@ class WuWuLogisticsActivitySubView extends ActivitySubViewBase_1.ActivitySubView
         this.FNe()
     }
     InitButtonState() {
-        this.ConfirmQuick = new ButtonItem_1.ButtonItem(this.GetButton(6).RootUIComp), this.ConfirmQuick.SetFunction(this.cnp)
+        this.ConfirmQuick = new ButtonItem_1.ButtonItem(this.GetButton(6)
+            .RootUIComp), this.ConfirmQuick.SetFunction(this.cnp)
     }
     FNe() {
         var [t, i] = this.GetTimeVisibleAndRemainTime();
@@ -79,14 +90,22 @@ class WuWuLogisticsActivitySubView extends ActivitySubViewBase_1.ActivitySubView
         const t = this.ActivityBaseData;
         var i, e = this.Qkp,
             s = this.GetItem(5);
-        t && e && s && (t.IsUnLock() ? t.GetPreGuideQuestFinishState() ? (s.SetUIActive(!1), this.ConfirmQuick?.SetUiActive(!0)) : (s.SetUIActive(!0), e.SetSpriteVisible(!1), e.SetButtonVisible(!1), i = t.GetPreShowGuideQuestName(), e.SetTextByTextId("Text_ActivityNeedPreGiideQuest_Text", i), e.ButtonCallBack = void 0, this.ConfirmQuick?.SetUiActive(!1)) : (s.SetUIActive(!0), e.SetSpriteVisible(!0), e.SetButtonVisible(!0), (i = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t.ConditionGroupId)) && e.SetTextByTextId(i), e.ButtonCallBack = () => {
-            ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(t.Id)
-        }, this.ConfirmQuick?.SetUiActive(!1)))
+        t && e && s && (t.IsUnLock() ? t.GetPreGuideQuestFinishState() ? (s.SetUIActive(!1), this.ConfirmQuick
+            ?.SetUiActive(!0)) : (s.SetUIActive(!0), e.SetSpriteVisible(!1), e.SetButtonVisible(!1), i =
+            t.GetPreShowGuideQuestName(), e.SetTextByTextId("Text_ActivityNeedPreGiideQuest_Text", i), e
+            .ButtonCallBack = void 0, this.ConfirmQuick?.SetUiActive(!1)) : (s.SetUIActive(!0), e
+            .SetSpriteVisible(!0), e.SetButtonVisible(!0), (i = LevelGeneralCommons_1
+                .LevelGeneralCommons.GetConditionGroupHintText(t.ConditionGroupId)) && e
+            .SetTextByTextId(i), e.ButtonCallBack = () => {
+                ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(t.Id)
+            }, this.ConfirmQuick?.SetUiActive(!1)))
     }
     dnp() {
-        var t = (ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetAllTaskPackage())?.length ?? 0,
+        var t = (ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetAllTaskPackage())
+            ?.length ?? 0,
             i = this.ActivityData.GetCompletedPackCount();
-        this.GetText(2)?.SetText(i + "/" + t)
+        this.GetText(2)
+            ?.SetText(i + "/" + t)
     }
 }
 exports.WuWuLogisticsActivitySubView = WuWuLogisticsActivitySubView;

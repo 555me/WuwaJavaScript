@@ -17,14 +17,17 @@ class FloroRanchEntityChangeActionData extends FloroRanchActionBase_1.FloroRanch
         }
     }
     async OnExecute() {
-        if (this.InitActionData(this.Fre.xSu), this.IsIgnoreCasterAnim || await this.CasterEntity.GetUiItemComponent().PlayNormalAnim(), await this.WaitIfPause(), !this.IsExit()) {
+        if (this.InitActionData(this.Fre.xSu), this.IsIgnoreCasterAnim || await this.CasterEntity
+            .GetUiItemComponent()
+            .PlayNormalAnim(), await this.WaitIfPause(), !this.IsExit()) {
             var t = [];
             for (const o of this.aCu) t.push(this.w9u(o));
             await Promise.all(t)
         }
     }
     async w9u(t) {
-        await t.ExecuteAction(), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogEntityChangeActionInfo(this.CasterEntity, t.OperateType, t.EntityData)
+        await t.ExecuteAction(), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogEntityChangeActionInfo(this
+            .CasterEntity, t.OperateType, t.EntityData)
     }
 }
 exports.FloroRanchEntityChangeActionData = FloroRanchEntityChangeActionData;

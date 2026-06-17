@@ -45,7 +45,10 @@ function unionListToUnionInitState(t, i, n) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.InitStateBarrierLock = 1] = "InitStateBarrierLock", t[t.InitStateBirth = 2] = "InitStateBirth", t[t.InitStateDigital = 3] = "InitStateDigital", t[t.InitStateStandby = 4] = "InitStateStandby", t[t.InitStateWuYinQu = 5] = "InitStateWuYinQu"
-}(UnionInitState = exports.UnionInitState || (exports.UnionInitState = {})), exports.unionToUnionInitState = unionToUnionInitState, exports.unionListToUnionInitState = unionListToUnionInitState;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.InitStateBarrierLock = 1] = "InitStateBarrierLock", t[t.InitStateBirth = 2] =
+        "InitStateBirth", t[t.InitStateDigital = 3] = "InitStateDigital", t[t.InitStateStandby = 4] =
+        "InitStateStandby", t[t.InitStateWuYinQu = 5] = "InitStateWuYinQu"
+}(UnionInitState = exports.UnionInitState || (exports.UnionInitState = {})), exports.unionToUnionInitState =
+    unionToUnionInitState, exports.unionListToUnionInitState = unionListToUnionInitState;
 //# sourceMappingURL=union-init-state.js.map

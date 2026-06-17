@@ -18,7 +18,9 @@ class RogueBattleElementTipPanel extends UiPanelBase_1.UiPanelBase {
     }
     OnBeforeShow() {
         var i = ModelManager_1.ModelManager.RogueBattleModel.GetTotalElementCount();
-        if (this.GetText(1).SetText("" + i), 0 === i) LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Roguelike_Yuansu_Empty");
+        if (this.GetText(1)
+            .SetText("" + i), 0 === i) LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2),
+            "Roguelike_Yuansu_Empty");
         else {
             var a = ConfigManager_1.ConfigManager.RogueBattleConfig.GetElementLevelGain(4);
             if (a) {
@@ -28,7 +30,8 @@ class RogueBattleElementTipPanel extends UiPanelBase_1.UiPanelBase {
                     r && (e += r.ModifierMagnitude[0] * i / 100)
                 }
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), a.TextId, e)
-            } else this.GetText(2).SetText("")
+            } else this.GetText(2)
+                .SetText("")
         }
     }
 }

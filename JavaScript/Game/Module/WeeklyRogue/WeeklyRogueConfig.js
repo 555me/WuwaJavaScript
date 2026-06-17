@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const RogueWeeklyBFAll_1 = require("../../../Core/Define/ConfigQuery/RogueWeeklyBFAll"),
     RogueWeeklyBFById_1 = require("../../../Core/Define/ConfigQuery/RogueWeeklyBFById"),
     RogueWeeklyBuffPoolById_1 = require("../../../Core/Define/ConfigQuery/RogueWeeklyBuffPoolById"),
-    RogueWeeklyBuffPoolByRelatedArtifactId_1 = require("../../../Core/Define/ConfigQuery/RogueWeeklyBuffPoolByRelatedArtifactId"),
+    RogueWeeklyBuffPoolByRelatedArtifactId_1 = require(
+        "../../../Core/Define/ConfigQuery/RogueWeeklyBuffPoolByRelatedArtifactId"),
     RogueWeeklyCycleById_1 = require("../../../Core/Define/ConfigQuery/RogueWeeklyCycleById"),
     RogueWeeklyParamById_1 = require("../../../Core/Define/ConfigQuery/RogueWeeklyParamById"),
     RogueWeeklyRewardById_1 = require("../../../Core/Define/ConfigQuery/RogueWeeklyRewardById"),
@@ -25,7 +26,8 @@ class WeeklyRogueConfig extends ConfigBase_1.ConfigBase {
         return RogueWeeklyBuffPoolById_1.configRogueWeeklyBuffPoolById.GetConfig(e)
     }
     GetRogueWeeklyBuffPoolByRelatedArtifactId(e) {
-        return RogueWeeklyBuffPoolByRelatedArtifactId_1.configRogueWeeklyBuffPoolByRelatedArtifactId.GetConfigList(e)
+        return RogueWeeklyBuffPoolByRelatedArtifactId_1.configRogueWeeklyBuffPoolByRelatedArtifactId
+            .GetConfigList(e)
     }
     GetRogueWeeklyQualityConfig(e) {
         return RogueWeekQualityConfigById_1.configRogueWeekQualityConfigById.GetConfig(e)

@@ -12,18 +12,22 @@ class CameraPosAndRot {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCameraPosAndRot(t, e) {
-        return (e || new CameraPosAndRot).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CameraPosAndRot)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCameraPosAndRot(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CameraPosAndRot).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CameraPosAndRot)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     cameraOffset(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     cameraRotate(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startCameraPosAndRot(t) {
         t.startObject(2)

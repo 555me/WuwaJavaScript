@@ -17,7 +17,9 @@ class DangoMonopolyTipsView extends UiViewBase_1.UiViewBase {
         ]
     }
     Es_() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["DataParam", this.OpenParam])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["DataParam", this
+            .OpenParam
+        ])
     }
     async OnBeforeStartAsync() {
         this.Es_(), await super.OnBeforeStartAsync()
@@ -27,7 +29,10 @@ class DangoMonopolyTipsView extends UiViewBase_1.UiViewBase {
     }
     async ShowData() {
         var e;
-        this.OpenParam?.TipsTextList.length ? (e = this.OpenParam.TipsTextList.shift(), this.GetText(1)?.SetText(e.Text), this.UpdateIcon(e.Icon), this.OpenParam.ShowTime && (await TimerSystem_1.GameplayTimerSystem.Wait(this.OpenParam.ShowTime), this.IsDestroyOrDestroying) || await this.ShowData()) : this.CloseMe()
+        this.OpenParam?.TipsTextList.length ? (e = this.OpenParam.TipsTextList.shift(), this.GetText(1)
+            ?.SetText(e.Text), this.UpdateIcon(e.Icon), this.OpenParam.ShowTime && (await TimerSystem_1
+                .GameplayTimerSystem.Wait(this.OpenParam.ShowTime), this.IsDestroyOrDestroying) ||
+            await this.ShowData()) : this.CloseMe()
     }
     UpdateIcon(e) {
         e && this.SetTextureShowUntilLoaded(e, this.GetTexture(0))

@@ -14,10 +14,12 @@ const UE = require("ue"),
     RoleSelectItem_1 = require("./RoleSelectItem");
 class RogueInfoOverview extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.PhantomItem = void 0, this.RoleItem = void 0, this.AttributeItemList = [], this.UiViewSequence = void 0, this.HLn = void 0, this.Rho = () => {
-            var e;
-            this.HLn && (e = this.HLn.GetAttrList(), UiManager_1.UiManager.OpenView("RogueAttributeDetailView", e))
-        }
+        super(...arguments), this.PhantomItem = void 0, this.RoleItem = void 0, this.AttributeItemList = [],
+            this.UiViewSequence = void 0, this.HLn = void 0, this.Rho = () => {
+                var e;
+                this.HLn && (e = this.HLn.GetAttrList(), UiManager_1.UiManager.OpenView(
+                    "RogueAttributeDetailView", e))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,10 +33,15 @@ class RogueInfoOverview extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeCreateImplement() {
-        this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiViewSequence)
+        this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this
+            .UiViewSequence)
     }
     async OnBeforeStartAsync() {
-        this.RoleItem = new RoleSelectItem_1.RoleSelectItem, await this.RoleItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.PhantomItem = new PhantomSelectItem_1.PhantomSelectItem(!1), await this.PhantomItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.RoleItem = new RoleSelectItem_1.RoleSelectItem, await this.RoleItem.CreateThenShowByActorAsync(this
+                .GetItem(1)
+                .GetOwner()), this.PhantomItem = new PhantomSelectItem_1.PhantomSelectItem(!1), await this
+            .PhantomItem.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     OnStart() {
         this.PhantomItem?.SetToggleRaycastTarget(!1), this.Uho(), this.sf0()
@@ -50,20 +57,22 @@ class RogueInfoOverview extends UiPanelBase_1.UiPanelBase {
             e = 0 === t ? r : LguiUtil_1.LguiUtil.CopyItem(r, s);
             const h = i[t],
                 u = new AttributeItem_1.AttributeItem;
-            var n = u.CreateThenShowByActorAsync(e.GetOwner()).then(() => {
-                var e = {
-                    Id: h,
-                    IsRatio: !1,
-                    CurValue: 0,
-                    BgActive: 2 < o && t % 2 == 0
-                };
-                u.Refresh(e, !1, t)
-            });
+            var n = u.CreateThenShowByActorAsync(e.GetOwner())
+                .then(() => {
+                    var e = {
+                        Id: h,
+                        IsRatio: !1,
+                        CurValue: 0,
+                        BgActive: 2 < o && t % 2 == 0
+                    };
+                    u.Refresh(e, !1, t)
+                });
             this.AttributeItemList.push(u), a.push(n)
         }
-        Promise.all(a).then(() => {
-            this.UpdateAttribute()
-        })
+        Promise.all(a)
+            .then(() => {
+                this.UpdateAttribute()
+            })
     }
     UpdateAttribute() {
         if (this.HLn) {
@@ -85,9 +94,14 @@ class RogueInfoOverview extends UiPanelBase_1.UiPanelBase {
     sf0() {
         var e, t;
         this.HLn && (void 0 !== (e = this.HLn.PhantomEntry) ? (t = {
-            RogueGainEntry: e,
-            RoguelikeInfo: this.HLn.RogueInfo
-        }, this.PhantomItem?.Update(t), t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(e.ConfigId), this.PhantomItem?.GetRootItem().SetUIActive(void 0 !== t)) : this.PhantomItem?.GetRootItem().SetUIActive(!1), e = this.HLn.RoleEntry, this.RoleItem?.Update(e), t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterConfig(e.ConfigId), this.RoleItem?.GetRootItem().SetUIActive(void 0 !== t))
+                    RogueGainEntry: e,
+                    RoguelikeInfo: this.HLn.RogueInfo
+                }, this.PhantomItem?.Update(t), t = ConfigManager_1.ConfigManager.RoguelikeConfig
+                .GetRoguePhantomConfig(e.ConfigId), this.PhantomItem?.GetRootItem()
+                .SetUIActive(void 0 !== t)) : this.PhantomItem?.GetRootItem()
+            .SetUIActive(!1), e = this.HLn.RoleEntry, this.RoleItem?.Update(e), t = ConfigManager_1
+            .ConfigManager.RoguelikeConfig.GetRogueCharacterConfig(e.ConfigId), this.RoleItem?.GetRootItem()
+            .SetUIActive(void 0 !== t))
     }
 }
 exports.RogueInfoOverview = RogueInfoOverview;

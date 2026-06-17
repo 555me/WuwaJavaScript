@@ -40,7 +40,8 @@ class TrapDefensePreparationPanel extends BattleChildViewPanel_1.BattleChildView
         this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem)
     }
     OnBeforeShow() {
-        this.Sequence.PlaySequencePurely("UiIn"), this.RefreshShopItemActive(), this.RefreshWeaponPreparationBtnActive()
+        this.Sequence.PlaySequencePurely("UiIn"), this.RefreshShopItemActive(), this
+            .RefreshWeaponPreparationBtnActive()
     }
     async OnBeforeHideAsync() {
         var e = new CustomPromise_1.CustomPromise;
@@ -72,14 +73,17 @@ class TrapDefensePreparationPanel extends BattleChildViewPanel_1.BattleChildView
         return !(!e || r || ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.IsSlotFull())
     }
     async odd() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefenseBattle", 10, "开始挑战"), await TowerDefenseEventController_1.TowerDefenseEventController.ExecuteStartFighting()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefenseBattle", 10, "开始挑战"),
+            await TowerDefenseEventController_1.TowerDefenseEventController.ExecuteStartFighting()
     }
     RefreshShopItemActive() {
-        this.GetButton(2)?.RootUIComp.SetUIActive(ModelManager_1.ModelManager.TrapDefenseModel.BattleData.IsShopOpen)
+        this.GetButton(2)
+            ?.RootUIComp.SetUIActive(ModelManager_1.ModelManager.TrapDefenseModel.BattleData.IsShopOpen)
     }
     RefreshWeaponPreparationBtnActive() {
         var e = ModelManager_1.ModelManager.TrapDefenseModel.BattleData.IsCanBuildMachine;
-        this.GetButton(1)?.RootUIComp.SetUIActive(e)
+        this.GetButton(1)
+            ?.RootUIComp.SetUIActive(e)
     }
 }
 exports.TrapDefensePreparationPanel = TrapDefensePreparationPanel;

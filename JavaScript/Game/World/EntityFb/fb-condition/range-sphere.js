@@ -13,10 +13,12 @@ class RangeSphere {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsRangeSphere(t, e) {
-        return (e || new RangeSphere).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RangeSphere)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRangeSphere(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RangeSphere).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RangeSphere)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class RangeSphere {
     }
     center(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     radius() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -32,7 +35,8 @@ class RangeSphere {
     }
     onlinePlayerConditionTargetOptionType() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1.UnionOnlinePlayerConditionTarget.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1
+            .UnionOnlinePlayerConditionTarget.NONE
     }
     onlinePlayerConditionTargetOption(t) {
         var e = this.bb.__offset(this.bb_pos, 12);

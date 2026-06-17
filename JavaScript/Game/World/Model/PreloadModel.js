@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.PreloadModel = exports.EntityAssetElement = exports.CommonAssetElement = exports.AssetElement = exports.preloadAssetTypeForName = void 0;
+        value: !0
+    }), exports.PreloadModel = exports.EntityAssetElement = exports.CommonAssetElement = exports.AssetElement = exports
+    .preloadAssetTypeForName = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../Core/Common/Log"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
@@ -20,10 +21,14 @@ exports.preloadAssetTypeForName = new Map([
 ]);
 class AssetElement {
     constructor() {
-        this.AssetForIndexMap = new Map, this.HasError = !1, this.AssetPathSet = new Set, this.AnimationAssetSet = new Set, this.MajorAssets = new Set, this.EffectAssetSet = new Set, this.AudioAssetSet = new Set, this.MeshAssetSet = new Set, this.MaterialAssetSet = new Set, this.OtherAssetSet = new Set, this.AnimationBlueprintClassAssetSet = new Set
+        this.AssetForIndexMap = new Map, this.HasError = !1, this.AssetPathSet = new Set, this.AnimationAssetSet =
+            new Set, this.MajorAssets = new Set, this.EffectAssetSet = new Set, this.AudioAssetSet = new Set, this
+            .MeshAssetSet = new Set, this.MaterialAssetSet = new Set, this.OtherAssetSet = new Set, this
+            .AnimationBlueprintClassAssetSet = new Set
     }
     CheckPath(t) {
-        return !(!t || 0 === t.length) || (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "搜集资源失败，asset=undefined或asset.length=0。"), !1)
+        return !(!t || 0 === t.length) || (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3,
+            "搜集资源失败，asset=undefined或asset.length=0。"), !1)
     }
     AddPath(t) {
         return !this.AssetPathSet.has(t) && (this.AssetPathSet.add(t), !0)
@@ -57,10 +62,13 @@ class AssetElement {
         var t = this.OtherAssetSet.size,
             e = this.AnimationAssetSet.size,
             s = this.AudioAssetSet.size;
-        return t + e + this.AudioAssetSet.size + this.EffectAssetSet.size + this.MeshAssetSet.size + s + this.AnimationBlueprintClassAssetSet.size
+        return t + e + this.AudioAssetSet.size + this.EffectAssetSet.size + this.MeshAssetSet.size + s + this
+            .AnimationBlueprintClassAssetSet.size
     }
     Clear() {
-        this.AssetPathSet.clear(), this.OtherAssetSet.clear(), this.MaterialAssetSet.clear(), this.MeshAssetSet.clear(), this.AnimationAssetSet.clear(), this.AudioAssetSet.clear(), this.EffectAssetSet.clear(), this.AnimationBlueprintClassAssetSet.clear()
+        this.AssetPathSet.clear(), this.OtherAssetSet.clear(), this.MaterialAssetSet.clear(), this.MeshAssetSet
+            .clear(), this.AnimationAssetSet.clear(), this.AudioAssetSet.clear(), this.EffectAssetSet.clear(), this
+            .AnimationBlueprintClassAssetSet.clear()
     }
     GetLoadPriority() {
         return 100
@@ -79,7 +87,11 @@ class CommonAssetElement extends(exports.AssetElement = AssetElement) {
 exports.CommonAssetElement = CommonAssetElement;
 class EntityAssetElement extends AssetElement {
     constructor(t) {
-        super(), this.IEr = 100, this.uar = 0, this.CreatureDataComponent = void 0, this.car = !1, this.Kpo = void 0, this.mar = void 0, this.TEr = void 0, this.LEr = void 0, this.DEr = void 0, this.IsDestroy = !1, this.Kpo = t, this.CreatureDataComponent = t.Entity.GetComponent(0), (ModelManager_1.ModelManager.PreloadModel.LoadingNeedWaitEntitySet.has(t.Id) || this.CreatureDataComponent.IsRole()) && (this.IEr = 101), t.Priority = this.IEr
+        super(), this.IEr = 100, this.uar = 0, this.CreatureDataComponent = void 0, this.car = !1, this.Kpo =
+            void 0, this.mar = void 0, this.TEr = void 0, this.LEr = void 0, this.DEr = void 0, this.IsDestroy = !1,
+            this.Kpo = t, this.CreatureDataComponent = t.Entity.GetComponent(0), (ModelManager_1.ModelManager
+                .PreloadModel.LoadingNeedWaitEntitySet.has(t.Id) || this.CreatureDataComponent.IsRole()) && (this
+                .IEr = 101), t.Priority = this.IEr
     }
     get LoadState() {
         return this.uar
@@ -127,7 +139,9 @@ class EntityAssetElement extends AssetElement {
         this.Kpo?.Valid && ModelManager_1.ModelManager.PreloadModel.HoldPreloadObject.AddEntityAsset(this.Kpo.Id, e)
     }
     Clear() {
-        ModelManager_1.ModelManager.PreloadModel.HoldPreloadObject.RemoveEntityAssets(this.Entity.Id), this.MajorAssets.clear(), this.DEr = void 0, this.TEr = void 0, this.mar = void 0, this.Kpo = void 0, this.CreatureDataComponent = void 0, this.car = !1, this.uar = 0, this.IsDestroy = !0, super.Clear()
+        ModelManager_1.ModelManager.PreloadModel.HoldPreloadObject.RemoveEntityAssets(this.Entity.Id), this
+            .MajorAssets.clear(), this.DEr = void 0, this.TEr = void 0, this.mar = void 0, this.Kpo = void 0, this
+            .CreatureDataComponent = void 0, this.car = !1, this.uar = 0, this.IsDestroy = !0, super.Clear()
     }
     GetLoadPriority() {
         return this.IEr
@@ -137,20 +151,30 @@ class EntityAssetElement extends AssetElement {
 exports.EntityAssetElement = EntityAssetElement;
 class PreloadModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.PreCreateEffect = new PreCreateEffect_1.PreCreateEffect, this.CommonAssetElement = new CommonAssetElement, this.PreloadAssetMap = new Map, this.AllEntityAssetMap = new Map, this.REr = void 0, this.UEr = !0, this.LoadAssetOneByOneState = !1, this.UseEntityProfilerInternal = !0, this.ResourcesLoadTime = new Array, this.LoadingNeedWaitEntitySet = new Set
+        super(...arguments), this.PreCreateEffect = new PreCreateEffect_1.PreCreateEffect, this
+            .CommonAssetElement = new CommonAssetElement, this.PreloadAssetMap = new Map, this
+            .AllEntityAssetMap = new Map, this.REr = void 0, this.UEr = !0, this.LoadAssetOneByOneState = !1,
+            this.UseEntityProfilerInternal = !0, this.ResourcesLoadTime = new Array, this
+            .LoadingNeedWaitEntitySet = new Set
     }
     OnInit() {
-        return GlobalData_1.GlobalData.IsPlayInEditor || (this.UEr = !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 3, "预加载信息", ["是否开启预加载", this.UEr], ["是否使用LoadOneByOne", this.LoadAssetOneByOneState]), this.REr = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance), this.PreCreateEffect.RegisterTick(), this.PreCreateEffect.Init(), !0
+        return GlobalData_1.GlobalData.IsPlayInEditor || (this.UEr = !0), Log_1.Log.CheckInfo() && Log_1.Log
+            .Info("Preload", 3, "预加载信息", ["是否开启预加载", this.UEr], ["是否使用LoadOneByOne", this
+                .LoadAssetOneByOneState]), this.REr = UE.NewObject(UE.HoldPreloadObject.StaticClass(),
+                GlobalData_1.GlobalData.GameInstance), this.PreCreateEffect.RegisterTick(), this.PreCreateEffect
+            .Init(), !0
     }
     OnClear() {
-        return this.ResourcesLoadTime.length = 0, this.REr.Clear(), this.REr?.IsValid() && this.REr.Clear(), this.REr = void 0, this.PreCreateEffect.UnregisterTick(), this.PreCreateEffect.Clear(), !0
+        return this.ResourcesLoadTime.length = 0, this.REr.Clear(), this.REr?.IsValid() && this.REr.Clear(),
+            this.REr = void 0, this.PreCreateEffect.UnregisterTick(), this.PreCreateEffect.Clear(), !0
     }
     get HoldPreloadObject() {
         return this.REr
     }
     AddPreloadResource(t) {
         var e;
-        this.PreloadAssetMap.has(t) ? (e = this.PreloadAssetMap.get(t), this.PreloadAssetMap.set(t, e + 1)) : this.PreloadAssetMap.set(t, 1)
+        this.PreloadAssetMap.has(t) ? (e = this.PreloadAssetMap.get(t), this.PreloadAssetMap.set(t, e + 1)) :
+            this.PreloadAssetMap.set(t, 1)
     }
     RemovePreloadResource(t) {
         if (!this.PreloadAssetMap.has(t)) return !1;

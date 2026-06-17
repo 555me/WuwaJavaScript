@@ -12,10 +12,12 @@ class AccelerateSkiConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsAccelerateSkiConfig(t, e) {
-        return (e || new AccelerateSkiConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AccelerateSkiConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAccelerateSkiConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AccelerateSkiConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AccelerateSkiConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -73,7 +75,10 @@ class AccelerateSkiConfig {
         return t.endObject()
     }
     static createAccelerateSkiConfig(t, e, i, r, s, a, c, n) {
-        return AccelerateSkiConfig.startAccelerateSkiConfig(t), AccelerateSkiConfig.addType(t, e), AccelerateSkiConfig.addTargetType(t, i), AccelerateSkiConfig.addTarget(t, r), AccelerateSkiConfig.addDuration(t, s), AccelerateSkiConfig.addLimitSpeed(t, a), AccelerateSkiConfig.addAcceleration(t, c), AccelerateSkiConfig.addInstantSpeed(t, n), AccelerateSkiConfig.endAccelerateSkiConfig(t)
+        return AccelerateSkiConfig.startAccelerateSkiConfig(t), AccelerateSkiConfig.addType(t, e),
+            AccelerateSkiConfig.addTargetType(t, i), AccelerateSkiConfig.addTarget(t, r), AccelerateSkiConfig
+            .addDuration(t, s), AccelerateSkiConfig.addLimitSpeed(t, a), AccelerateSkiConfig.addAcceleration(t, c),
+            AccelerateSkiConfig.addInstantSpeed(t, n), AccelerateSkiConfig.endAccelerateSkiConfig(t)
     }
 }
 exports.AccelerateSkiConfig = AccelerateSkiConfig;

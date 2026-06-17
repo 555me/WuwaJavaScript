@@ -19,7 +19,8 @@ class CycleTimeLang {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsCycleTimeLang(t, e) {
-        return (e || new CycleTimeLang).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CycleTimeLang)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     cycletype() {
         var t = this.J7.__offset(this.z7, 4);

@@ -11,23 +11,28 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine");
 class BossPilingModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ActivityData = void 0, this.InstLevelInfo = new Map, this.InstKeyBuffList = [], this.InstBuffAcquireCount = 0
+        super(...arguments), this.ActivityData = void 0, this.InstLevelInfo = new Map, this
+        .InstKeyBuffList = [], this.InstBuffAcquireCount = 0
     }
     GetActivityData() {
-        return this.ActivityData || (this.ActivityData = ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.GetActivityData()), this.ActivityData
+        return this.ActivityData || (this.ActivityData = ActivityControllerHolder_1.ActivityControllerHolder
+            .BossPilingController.GetActivityData()), this.ActivityData
     }
     GetBuffList(e, r) {
         var o = new Map;
         if (r) {
             var i, t, n = [],
                 a = [];
-            for ([i, t] of this.GetActivityData().GetDungeonBuff()) {
-                var l = ConfigManager_1.ConfigManager.BossPilingConfig.GetBuffInfo(i).Quality,
+            for ([i, t] of this.GetActivityData()
+                .GetDungeonBuff()) {
+                var l = ConfigManager_1.ConfigManager.BossPilingConfig.GetBuffInfo(i)
+                    .Quality,
                     s = {
                         BuffId: i,
                         Count: t
                     };
-                (l < 5 ? a : n).push(s)
+                (l < 5 ? a : n)
+                .push(s)
             }
             0 < n.length && o.set(5, n), 0 < a.length && o.set(4, a)
         } else {
@@ -70,9 +75,14 @@ class BossPilingModel extends ModelBase_1.ModelBase {
     }
     CloseActivityView(e) {
         var r;
-        e.has(ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.ActivityId) && (e = () => {
-            this.CheckIsBossPiling() ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest() : UiManager_1.UiManager.ResetToBattleView()
-        }, (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(115)).FunctionMap.set(1, e), r.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r))
+        e.has(ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.ActivityId) && (e =
+        () => {
+                this.CheckIsBossPiling() ? ControllerHolder_1.ControllerHolder
+                    .InstanceDungeonEntranceController.LeaveInstanceDungeonRequest() : UiManager_1.UiManager
+                    .ResetToBattleView()
+            }, (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(115))
+            .FunctionMap.set(1, e), r.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder
+            .ConfirmBoxController.ShowConfirmBoxNew(r))
     }
 }
 exports.BossPilingModel = BossPilingModel;

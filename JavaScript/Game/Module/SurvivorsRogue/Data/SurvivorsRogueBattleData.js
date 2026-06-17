@@ -7,18 +7,22 @@ const IQuest_1 = require("../../../../UniverseEditor/Interface/IQuest"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
     SurvivorsRogueBattleSkillData_1 = require("../../GameMainView/SurvivorsRogue/Data/SurvivorsRogueBattleSkillData"),
-    BehaviorTreeUpdateDelegateProxy_1 = require("../../GeneralLogicTree/BaseBehaviorTree/BehaviorTreeUpdateDelegateProxy"),
+    BehaviorTreeUpdateDelegateProxy_1 = require(
+        "../../GeneralLogicTree/BaseBehaviorTree/BehaviorTreeUpdateDelegateProxy"),
     ACTIVE_SKILL_ID = 220003,
     DODGE_SKILL_ID = 100001;
 class SurvivorsRogueBattleData {
     constructor() {
-        this.BehaviorDelegate = new BehaviorTreeUpdateDelegateProxy_1.BehaviorTreeUpdateDelegateProxy, this.fXc = new Map
+        this.BehaviorDelegate = new BehaviorTreeUpdateDelegateProxy_1.BehaviorTreeUpdateDelegateProxy, this.fXc =
+            new Map
     }
     static Create() {
         return new SurvivorsRogueBattleData
     }
     InitBattleSkillData() {
-        this.fXc.set(InputMappingsDefine_1.actionMappings.技能1, this.pxd(ACTIVE_SKILL_ID, InputMappingsDefine_1.actionMappings.技能1)), this.fXc.set(InputMappingsDefine_1.actionMappings.闪避, this.pxd(DODGE_SKILL_ID, InputMappingsDefine_1.actionMappings.闪避))
+        this.fXc.set(InputMappingsDefine_1.actionMappings.技能1, this.pxd(ACTIVE_SKILL_ID, InputMappingsDefine_1
+            .actionMappings.技能1)), this.fXc.set(InputMappingsDefine_1.actionMappings.闪避, this.pxd(
+            DODGE_SKILL_ID, InputMappingsDefine_1.actionMappings.闪避))
     }
     pxd(e, t) {
         e = new SurvivorsRogueBattleSkillData_1.SurvivorsRogueBattleSkillData(e);
@@ -74,7 +78,8 @@ class SurvivorsRogueBattleData {
     }
     nYc(e) {
         for (const t of e.SkillCdInfoMap.keys())
-            for (const r of this.fXc.values()) r.GetSkillId() === t && (r.RefreshSkillCd(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh, r.GetButtonType()))
+            for (const r of this.fXc.values()) r.GetSkillId() === t && (r.RefreshSkillCd(), EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh, r.GetButtonType()))
     }
 }
 exports.SurvivorsRogueBattleData = SurvivorsRogueBattleData;

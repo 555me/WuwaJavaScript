@@ -11,10 +11,12 @@ class QuestStateEqualCondition {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsQuestStateEqualCondition(t, e) {
-        return (e || new QuestStateEqualCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new QuestStateEqualCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsQuestStateEqualCondition(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new QuestStateEqualCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new QuestStateEqualCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class QuestStateEqualCondition {
         return t.endObject()
     }
     static createQuestStateEqualCondition(t, e, i, s, a) {
-        return QuestStateEqualCondition.startQuestStateEqualCondition(t), QuestStateEqualCondition.addType(t, e), QuestStateEqualCondition.addQuestId(t, i), QuestStateEqualCondition.addState(t, s), QuestStateEqualCondition.addCompare(t, a), QuestStateEqualCondition.endQuestStateEqualCondition(t)
+        return QuestStateEqualCondition.startQuestStateEqualCondition(t), QuestStateEqualCondition.addType(t, e),
+            QuestStateEqualCondition.addQuestId(t, i), QuestStateEqualCondition.addState(t, s),
+            QuestStateEqualCondition.addCompare(t, a), QuestStateEqualCondition.endQuestStateEqualCondition(t)
     }
 }
 exports.QuestStateEqualCondition = QuestStateEqualCondition;

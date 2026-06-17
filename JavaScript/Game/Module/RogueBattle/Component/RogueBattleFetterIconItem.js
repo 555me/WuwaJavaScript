@@ -23,7 +23,10 @@ class RogueBattleFetterIconItem extends GridProxyAbstract_1.GridProxyAbstract {
         var t, e = e ? this.Pe.NewRoleBondInfo : this.Pe.OldRoleBondInfo,
             r = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResBond(e.v9n),
             s = ConfigManager_1.ConfigManager.RogueBattleConfig.GetBondLvConfigByLv(e.F6n);
-        r && s && ((t = this.GetTexture(1)).SetChangeColor(0 === e.F6n, t.changeColor), this.SetTextureShowUntilLoaded(r.Icon, t), r = this.GetSprite(0), t = 0 < e.F6n ? s.LvColor : ZERO_LV_COLOR, e = UE.Color.FromHex(t), r.SetColor(e))
+        r && s && ((t = this.GetTexture(1))
+            .SetChangeColor(0 === e.F6n, t.changeColor), this.SetTextureShowUntilLoaded(r.Icon, t), r = this
+            .GetSprite(0), t = 0 < e.F6n ? s.LvColor : ZERO_LV_COLOR, e = UE.Color.FromHex(t), r.SetColor(e)
+            )
     }
 }
 exports.RogueBattleFetterIconItem = RogueBattleFetterIconItem;

@@ -27,14 +27,17 @@ class UiPanelFormationRoleDangoExtension extends UiPanelBase_1.UiPanelBase {
         ]
     }
     LZs() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssDangoLevelUp, this.nbc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.wSc)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssDangoLevelUp, this.nbc), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.wSc)
     }
     DZs() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssDangoLevelUp, this.nbc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.wSc)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssDangoLevelUp, this.nbc), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRoleInfoUpdate, this.wSc)
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(26);
-        this.Lwc = new DangoItem, await this.Lwc.CreateByResourceIdAsync("UiItem_TuanziRoleItem", e), this.Lwc.SetActive(!0)
+        this.Lwc = new DangoItem, await this.Lwc.CreateByResourceIdAsync("UiItem_TuanziRoleItem", e), this.Lwc
+            .SetActive(!0)
     }
     OnStart() {
         this.LZs()
@@ -43,11 +46,18 @@ class UiPanelFormationRoleDangoExtension extends UiPanelBase_1.UiPanelBase {
         this.DZs()
     }
     SetRelativeUiActive(e) {
-        this.GetItem(26).SetUIActive(e)
+        this.GetItem(26)
+            .SetUIActive(e)
     }
     Refresh(e, t, i) {
         var s;
-        void 0 === i ? ModelManager_1.ModelManager.DangoAbyssModel.RefreshOwnDataAfterChange(ModelManager_1.ModelManager.PlayerInfoModel.GetId()) : (ModelManager_1.ModelManager.DangoAbyssModel.RefreshOwnDataAfterChange(i), (s = new DangoItemData).Index = e, s.IfSelf = i === ModelManager_1.ModelManager.PlayerInfoModel.GetId(), e = ModelManager_1.ModelManager.DangoAbyssModel.GetRoleOwnerData(i, t), s.DangoId = e?.DangoId ?? 0, s.RoleConfigId = t, s.Level = e?.DangoLevel ?? 0, s.DangoEquipIds = e?.DangoEquipIds ?? [], this.Lwc.Refresh(s))
+        void 0 === i ? ModelManager_1.ModelManager.DangoAbyssModel.RefreshOwnDataAfterChange(ModelManager_1
+            .ModelManager.PlayerInfoModel.GetId()) : (ModelManager_1.ModelManager.DangoAbyssModel
+            .RefreshOwnDataAfterChange(i), (s = new DangoItemData)
+            .Index = e, s.IfSelf = i === ModelManager_1.ModelManager.PlayerInfoModel.GetId(), e =
+            ModelManager_1.ModelManager.DangoAbyssModel.GetRoleOwnerData(i, t), s.DangoId = e?.DangoId ?? 0,
+            s.RoleConfigId = t, s.Level = e?.DangoLevel ?? 0, s.DangoEquipIds = e?.DangoEquipIds ?? [], this
+            .Lwc.Refresh(s))
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         return 0 !== e.length && (e = this.Lwc?.GetRootItem()) ? [e, e] : void 0
@@ -56,7 +66,8 @@ class UiPanelFormationRoleDangoExtension extends UiPanelBase_1.UiPanelBase {
 exports.UiPanelFormationRoleDangoExtension = UiPanelFormationRoleDangoExtension;
 class DangoItemData {
     constructor() {
-        this.RoleConfigId = 0, this.DangoId = 0, this.Level = 0, this.IfSelf = !0, this.Index = 0, this.DangoEquipIds = []
+        this.RoleConfigId = 0, this.DangoId = 0, this.Level = 0, this.IfSelf = !0, this.Index = 0, this
+            .DangoEquipIds = []
     }
 }
 class DangoItem extends UiPanelBase_1.UiPanelBase {
@@ -65,8 +76,11 @@ class DangoItem extends UiPanelBase_1.UiPanelBase {
             if (this.$8i && this.$8i.IfSelf) {
                 var s = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
                     e = new DangoAbyssSelectDangoView_1.DangoSelectViewData,
-                    n = (e.Index = this.$8i.Index, e.RoleConfigId = this.$8i.RoleConfigId, e.GroupIndex = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationId ?? 0, ModelManager_1.ModelManager.DangoAbyssModel.GetAllDangoList());
-                if (e.CurrentSelectDangoId = n[0].GetId(), 0 !== this.$8i?.DangoId) e.CurrentSelectDangoId = this.$8i.DangoId;
+                    n = (e.Index = this.$8i.Index, e.RoleConfigId = this.$8i.RoleConfigId, e.GroupIndex =
+                        ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationId ?? 0,
+                        ModelManager_1.ModelManager.DangoAbyssModel.GetAllDangoList());
+                if (e.CurrentSelectDangoId = n[0].GetId(), 0 !== this.$8i?.DangoId) e.CurrentSelectDangoId =
+                    this.$8i.DangoId;
                 else {
                     var a = ModelManager_1.ModelManager.EditBattleTeamModel.GetAllRoleSlotData,
                         t = n.length,
@@ -75,7 +89,9 @@ class DangoItem extends UiPanelBase_1.UiPanelBase {
                         let t = !1;
                         for (let e = 0; e < r; e++)
                             if (a[e].GetRoleConfigId)
-                                if (ModelManager_1.ModelManager.DangoAbyssModel.GetRoleOwnerData(s, a[e].GetRoleConfigId)?.DangoId === n[i].GetId()) {
+                                if (ModelManager_1.ModelManager.DangoAbyssModel.GetRoleOwnerData(s, a[e]
+                                        .GetRoleConfigId)
+                                    ?.DangoId === n[i].GetId()) {
                                     t = !0;
                                     break
                                 } if (!t) {
@@ -85,7 +101,8 @@ class DangoItem extends UiPanelBase_1.UiPanelBase {
                     }
                 }
                 UiManager_1.UiManager.OpenView("DangoAbyssSelectDangoView", e, (e, t) => {
-                    UiModel_1.UiModel.NormalStack.Peek()?.AddChildViewById(t)
+                    UiModel_1.UiModel.NormalStack.Peek()
+                        ?.AddChildViewById(t)
                 })
             }
         }
@@ -104,30 +121,41 @@ class DangoItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.hUc = new AbyssDangoCircleQulityItem_1.AbyssDangoCircleQualityItem, await this.hUc.CreateByActorAsync(this.GetItem(0).GetOwner())
+        this.hUc = new AbyssDangoCircleQulityItem_1.AbyssDangoCircleQualityItem, await this.hUc
+            .CreateByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     OnStart() {}
     OnBeforeDestroy() {
         this.Yk1()
     }
     Yk1() {
-        this.wCo && (RedDotController_1.RedDotController.UnBindGivenUi("RedDotDangoFormation", this.GetItem(6)), this.wCo = !1)
+        this.wCo && (RedDotController_1.RedDotController.UnBindGivenUi("RedDotDangoFormation", this.GetItem(6)),
+            this.wCo = !1)
     }
     OnDangoInfoUpdate() {
         var e;
-        this.$8i && (e = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(this.$8i.DangoId)) && (e = e.GetEquipItemConfigIdList(), this.$8i.DangoEquipIds = e, this.BGt(this.$8i))
+        this.$8i && (e = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(this.$8i.DangoId)) &&
+            (e = e.GetEquipItemConfigIdList(), this.$8i.DangoEquipIds = e, this.BGt(this.$8i))
     }
     OnLevelUp(e, t) {
         this.$8i && e === this.$8i.DangoId && (this.$8i.Level = t, this.pmt(this.$8i))
     }
     Refresh(e) {
-        (this.$8i = e) && (this.Rwc(e), this.Awc(e), this.BGt(e), this.Pwc(e), this.pmt(e), this.Yk1(), e.IfSelf ? (RedDotController_1.RedDotController.BindRedDot("RedDotDangoFormation", this.GetItem(6)), this.wCo = !0) : this.GetItem(6).SetUIActive(!1))
+        (this.$8i = e) && (this.Rwc(e), this.Awc(e), this.BGt(e), this.Pwc(e), this.pmt(e), this.Yk1(), e
+            .IfSelf ? (RedDotController_1.RedDotController.BindRedDot("RedDotDangoFormation", this.GetItem(6)),
+                this.wCo = !0) : this.GetItem(6)
+            .SetUIActive(!1))
     }
     Pwc(e) {
-        0 === e.DangoId ? this.GetItem(1).SetUIActive(!1) : this.GetItem(1).SetUIActive(!0)
+        0 === e.DangoId ? this.GetItem(1)
+            .SetUIActive(!1) : this.GetItem(1)
+            .SetUIActive(!0)
     }
     Awc(e) {
-        0 === e.DangoId ? this.GetTexture(3) : (e = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(e.DangoId).GetFormationIcon(), this.SetTextureByPath(e, this.GetTexture(3)))
+        0 === e.DangoId ? this.GetTexture(3) : (e = ModelManager_1.ModelManager.DangoAbyssModel
+            .GetDangoAbyssRoleData(e.DangoId)
+            .GetFormationIcon(), this.SetTextureByPath(e, this.GetTexture(3)))
     }
     BGt(e) {
         var t = new AbyssDangoCircleQulityItem_1.DangoCircleQualityData,
@@ -138,11 +166,13 @@ class DangoItem extends UiPanelBase_1.UiPanelBase {
         t.PluginIdMap = n, this.hUc.RefreshData(t), this.hUc.SetActive(!0)
     }
     pmt(e) {
-        0 !== e.DangoId && (e = e.Level, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "AbyssDango_LV", e?.toString()))
+        0 !== e.DangoId && (e = e.Level, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "AbyssDango_LV", e
+            ?.toString()))
     }
     Rwc(e) {
         e = 0 === e.DangoId;
-        this.GetItem(5).SetUIActive(e)
+        this.GetItem(5)
+            .SetUIActive(e)
     }
 }
 //# sourceMappingURL=UiPanelFormationRoleDangoExtension.js.map

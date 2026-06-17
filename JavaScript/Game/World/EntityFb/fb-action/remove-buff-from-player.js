@@ -11,10 +11,12 @@ class RemoveBuffFromPlayer {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRemoveBuffFromPlayer(e, t) {
-        return (t || new RemoveBuffFromPlayer).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RemoveBuffFromPlayer)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRemoveBuffFromPlayer(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RemoveBuffFromPlayer).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RemoveBuffFromPlayer)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     buffIds(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -42,7 +44,8 @@ class RemoveBuffFromPlayer {
         return e.endObject()
     }
     static createRemoveBuffFromPlayer(e, t) {
-        return RemoveBuffFromPlayer.startRemoveBuffFromPlayer(e), RemoveBuffFromPlayer.addBuffIds(e, t), RemoveBuffFromPlayer.endRemoveBuffFromPlayer(e)
+        return RemoveBuffFromPlayer.startRemoveBuffFromPlayer(e), RemoveBuffFromPlayer.addBuffIds(e, t),
+            RemoveBuffFromPlayer.endRemoveBuffFromPlayer(e)
     }
 }
 exports.RemoveBuffFromPlayer = RemoveBuffFromPlayer;

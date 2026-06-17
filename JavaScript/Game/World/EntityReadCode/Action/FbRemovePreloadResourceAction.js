@@ -12,7 +12,12 @@ class FbRemovePreloadResourceAction {
     }
     get RemovePreloadResourceObjectType() {
         var e, o;
-        return !this.kSh && (this.kSh = !0, e = this.FbDataInternal.removePreloadResourceObjectTypeType(), o = UnionRemovePreloadResourceConfigHelper_1.UnionRemovePreloadResourceConfigHelper.GetUnionRemovePreloadResourceConfigObject(e)) && (this.GSh = UnionRemovePreloadResourceConfigHelper_1.UnionRemovePreloadResourceConfigHelper.ReadUnionRemovePreloadResourceConfig(e, this.FbDataInternal.removePreloadResourceObjectType(o))), this.GSh
+        return !this.kSh && (this.kSh = !0, e = this.FbDataInternal.removePreloadResourceObjectTypeType(), o =
+                UnionRemovePreloadResourceConfigHelper_1.UnionRemovePreloadResourceConfigHelper
+                .GetUnionRemovePreloadResourceConfigObject(e)) && (this.GSh =
+                UnionRemovePreloadResourceConfigHelper_1.UnionRemovePreloadResourceConfigHelper
+                .ReadUnionRemovePreloadResourceConfig(e, this.FbDataInternal.removePreloadResourceObjectType(o))),
+            this.GSh
     }
 }
 exports.FbRemovePreloadResourceAction = FbRemovePreloadResourceAction;

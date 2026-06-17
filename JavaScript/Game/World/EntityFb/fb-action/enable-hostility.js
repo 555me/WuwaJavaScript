@@ -11,10 +11,12 @@ class EnableHostility {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEnableHostility(t, i) {
-        return (i || new EnableHostility).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EnableHostility)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnableHostility(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EnableHostility).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EnableHostility)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isEnable() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class EnableHostility {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startEnableHostility(t) {
         t.startObject(2)
@@ -53,7 +57,8 @@ class EnableHostility {
         return t.endObject()
     }
     static createEnableHostility(t, i, s) {
-        return EnableHostility.startEnableHostility(t), EnableHostility.addIsEnable(t, i), EnableHostility.addEntityIds(t, s), EnableHostility.endEnableHostility(t)
+        return EnableHostility.startEnableHostility(t), EnableHostility.addIsEnable(t, i), EnableHostility
+            .addEntityIds(t, s), EnableHostility.endEnableHostility(t)
     }
 }
 exports.EnableHostility = EnableHostility;

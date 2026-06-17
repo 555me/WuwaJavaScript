@@ -6,7 +6,8 @@ const UE = require("ue"),
     ActorSystem_1 = require("../../../../Core/Actor/ActorSystem");
 class SceneEffectStateManager {
     static GetPostProcessVolume() {
-        return void 0 === this.PostProcessVolume && (this.PostProcessVolume = ActorSystem_1.ActorSystem.Get(UE.SceneEffectStatePostVolume_C.StaticClass(), void 0)), this.PostProcessVolume
+        return void 0 === this.PostProcessVolume && (this.PostProcessVolume = ActorSystem_1.ActorSystem.Get(UE
+            .SceneEffectStatePostVolume_C.StaticClass(), void 0)), this.PostProcessVolume
     }
     static SetSceneEffectState(e, t) {
         switch (e) {
@@ -18,10 +19,14 @@ class SceneEffectStateManager {
         }
     }
     static SetAirWall(e) {
-        SceneEffectStateManager.GetPostProcessVolume()?.IsValid() && SceneEffectStateManager.GetPostProcessVolume().SetAirWall(e)
+        SceneEffectStateManager.GetPostProcessVolume()
+            ?.IsValid() && SceneEffectStateManager.GetPostProcessVolume()
+            .SetAirWall(e)
     }
     static SetToxicFog(e) {
-        SceneEffectStateManager.GetPostProcessVolume()?.IsValid() && SceneEffectStateManager.GetPostProcessVolume().SetToxicFog(e)
+        SceneEffectStateManager.GetPostProcessVolume()
+            ?.IsValid() && SceneEffectStateManager.GetPostProcessVolume()
+            .SetToxicFog(e)
     }
 }
 SceneEffectStateManager.PostProcessVolume = void 0, exports.default = SceneEffectStateManager;

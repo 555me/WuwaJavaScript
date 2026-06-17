@@ -11,9 +11,10 @@ const UE = require("ue"),
     ANIM_BUTTON_START = "BtnChangeBack";
 class FishingButtonItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.LevelSequencePlayer = void 0, this.Gke = void 0, this.CurrentCdTime = 0, this.TotalCdTime = 0, this.ije = () => {
-            this.Gke?.()
-        }
+        super(...arguments), this.LevelSequencePlayer = void 0, this.Gke = void 0, this.CurrentCdTime = 0, this
+            .TotalCdTime = 0, this.ije = () => {
+                this.Gke?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,40 +29,52 @@ class FishingButtonItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(3).SetUIActive(!1)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(3)
+            .SetUIActive(!1)
     }
     OnTick(t) {
-        this.TotalCdTime <= 0 || (this.CurrentCdTime += t, this.sc_(), this.CurrentCdTime >= this.TotalCdTime && this.ac_())
+        this.TotalCdTime <= 0 || (this.CurrentCdTime += t, this.sc_(), this.CurrentCdTime >= this.TotalCdTime &&
+            this.ac_())
     }
     OnBeforeDestroy() {
         this.Gke = void 0
     }
     SetEnableClick(t) {
-        this.GetButton(0)?.SetSelfInteractive(t)
+        this.GetButton(0)
+            ?.SetSelfInteractive(t)
     }
     IsButtonEnable() {
-        return this.GetButton(0).GetEnable()
+        return this.GetButton(0)
+            .GetEnable()
     }
     SetFunction(t) {
         this.Gke = t
     }
     SetPauseWithoutAnim(t) {
-        this.GetSprite(1).SetUIActive(!t), this.GetSprite(2).SetUIActive(t)
+        this.GetSprite(1)
+            .SetUIActive(!t), this.GetSprite(2)
+            .SetUIActive(t)
     }
     SetPause(t) {
         t = t ? ANIM_BUTTON_PAUSE : ANIM_BUTTON_START;
-        this.LevelSequencePlayer.StopPlayingSequence(!1, !0), this.LevelSequencePlayer.PlayLevelSequenceByName(t)
+        this.LevelSequencePlayer.StopPlayingSequence(!1, !0), this.LevelSequencePlayer.PlayLevelSequenceByName(
+            t)
     }
     sc_() {
         var t = (this.TotalCdTime - this.CurrentCdTime) / this.TotalCdTime,
             e = (this.TotalCdTime - this.CurrentCdTime) / TimeUtil_1.TimeUtil.InverseMillisecond;
-        this.GetSprite(4).SetFillAmount(t), this.GetText(5).SetText("" + e.toFixed(FIXED_DIGITS))
+        this.GetSprite(4)
+            .SetFillAmount(t), this.GetText(5)
+            .SetText("" + e.toFixed(FIXED_DIGITS))
     }
     SetForbiddenStart(t) {
-        t <= 0 || (this.SetEnableClick(!1), this.CurrentCdTime = 0, this.TotalCdTime = t, this.sc_(), this.GetItem(3).SetUIActive(!0))
+        t <= 0 || (this.SetEnableClick(!1), this.CurrentCdTime = 0, this.TotalCdTime = t, this.sc_(), this
+            .GetItem(3)
+            .SetUIActive(!0))
     }
     ac_() {
-        this.SetEnableClick(!0), this.TotalCdTime = 0, this.GetItem(3).SetUIActive(!1)
+        this.SetEnableClick(!0), this.TotalCdTime = 0, this.GetItem(3)
+            .SetUIActive(!1)
     }
 }
 exports.FishingButtonItem = FishingButtonItem;

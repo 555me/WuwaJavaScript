@@ -11,7 +11,10 @@ class RewardExploreFriendItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.eZs = void 0, this.sMt = () => {
             var e = this.eZs.PlayerId;
-            this.GetSprite(5).SetUIActive(!0), this.GetTexture(6).SetUIActive(!0), this.SetButtonUiActive(4, !1), this.eZs.IsMyFriend || this.eZs.OnClickCallback(e)
+            this.GetSprite(5)
+                .SetUIActive(!0), this.GetTexture(6)
+                .SetUIActive(!0), this.SetButtonUiActive(4, !1), this.eZs.IsMyFriend || this.eZs
+                .OnClickCallback(e)
         }, this.Jra = e => {
             e === this.eZs.PlayerId && this.SetButtonUiActive(4, !1)
         }
@@ -33,11 +36,18 @@ class RewardExploreFriendItem extends GridProxyAbstract_1.GridProxyAbstract {
         super.OnAfterShow(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ApplicationSent, this.Jra)
     }
     OnBeforeHide() {
-        super.OnBeforeHide(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ApplicationSent, this.Jra)
+        super.OnBeforeHide(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ApplicationSent, this
+            .Jra)
     }
     Refresh(e, t, i) {
-        var s = (this.eZs = e).IsMyFriend;
-        this.GetSprite(5).SetUIActive(s), this.GetTexture(6).SetUIActive(s), this.SetButtonUiActive(4, !s), this.SetTextureByPath(e.PlayerIconPath, this.GetTexture(0)), this.SetTextureByPath(e.PlayerIndexPath, this.GetTexture(1)), this.GetText(2).SetText(e.PlayerName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "TowerDefence_Rolename", e.PlayerLevel)
+        var s = (this.eZs = e)
+            .IsMyFriend;
+        this.GetSprite(5)
+            .SetUIActive(s), this.GetTexture(6)
+            .SetUIActive(s), this.SetButtonUiActive(4, !s), this.SetTextureByPath(e.PlayerIconPath, this
+                .GetTexture(0)), this.SetTextureByPath(e.PlayerIndexPath, this.GetTexture(1)), this.GetText(2)
+            .SetText(e.PlayerName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3),
+                "TowerDefence_Rolename", e.PlayerLevel)
     }
 }
 exports.RewardExploreFriendItem = RewardExploreFriendItem;

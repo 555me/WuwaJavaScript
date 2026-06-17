@@ -12,9 +12,10 @@ const UE = require("ue"),
     BabelTowerTeamRoleItem_1 = require("./BabelTowerTeamRoleItem");
 class BabelTowerTeamItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.NSn = void 0, this.OSn = void 0, this.kSn = [], this.jSn = void 0, this.OnClickBtnCallBack = void 0, this.nqe = () => {
-            this.OnClickBtnCallBack?.()
-        }, this.KSn = () => new BabelTowerTeamRoleItem_1.BabelTowerTeamRoleItem
+        super(...arguments), this.NSn = void 0, this.OSn = void 0, this.kSn = [], this.jSn = void 0, this
+            .OnClickBtnCallBack = void 0, this.nqe = () => {
+                this.OnClickBtnCallBack?.()
+            }, this.KSn = () => new BabelTowerTeamRoleItem_1.BabelTowerTeamRoleItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,7 +31,11 @@ class BabelTowerTeamItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.NSn = new CommonSelectItem_1.CommonElementItem, this.OSn = new CommonSelectItem_1.CommonElementItem, await this.NSn.CreateByActorAsync(this.GetItem(3).GetOwner()), this.NSn.SetActive(!0), await this.OSn.CreateByActorAsync(this.GetItem(4).GetOwner()), this.OSn.SetActive(!0), this.kSn.push(this.NSn), this.kSn.push(this.OSn), this.jSn = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.KSn)
+        this.NSn = new CommonSelectItem_1.CommonElementItem, this.OSn = new CommonSelectItem_1
+            .CommonElementItem, await this.NSn.CreateByActorAsync(this.GetItem(3)
+                .GetOwner()), this.NSn.SetActive(!0), await this.OSn.CreateByActorAsync(this.GetItem(4)
+                .GetOwner()), this.OSn.SetActive(!0), this.kSn.push(this.NSn), this.kSn.push(this.OSn), this
+            .jSn = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.KSn)
     }
     RefreshItem(e, t) {
         this.jSn?.RefreshByData(e);
@@ -38,8 +43,10 @@ class BabelTowerTeamItem extends UiPanelBase_1.UiPanelBase {
             i = (this.kSn.forEach(e => {
                 e.SetActive(!1)
             }), e?.RecommendElement ?? []);
-        for (let e = 0; e < i.length; e++) 0 !== i[e] && (this.kSn[e].SetActive(!0), this.kSn[e].Refresh(i[e], !1, e));
-        e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(t, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel);
+        for (let e = 0; e < i.length; e++) 0 !== i[e] && (this.kSn[e].SetActive(!0), this.kSn[e].Refresh(i[e], !
+            1, e));
+        e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(t, ModelManager_1.ModelManager
+            .WorldLevelModel.CurWorldLevel);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BossRushRecommendLevel", e)
     }
 }

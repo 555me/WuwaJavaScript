@@ -22,14 +22,21 @@ class TrapDefenseDesktopSkillPanel extends TrapDefenseSkillPanelBase_1.TrapDefen
     }
     async _Wc() {
         var e = new Map([
-            [0, this.GetItem(0).GetOwner()],
-            [1, this.GetItem(1).GetOwner()]
+            [0, this.GetItem(0)
+                .GetOwner()
+            ],
+            [1, this.GetItem(1)
+                .GetOwner()
+            ]
         ]);
-        await Promise.all(Array.from(e.entries()).map(async ([e, i]) => this.NewBattleSkillItem(i, e, !1)))
+        await Promise.all(Array.from(e.entries())
+            .map(async ([e, i]) => this.NewBattleSkillItem(i, e, !1)))
     }
     Xlh() {
         var e, i, a = this.DataMap.get(1);
-        a && (e = ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!1), i = ModelManager_1.ModelManager.TrapDefenseModel.GetCurInstToLevelDataHasShop(), a.SetVisible(e && i)), this.BattleSkillItemList[1].RefreshVisible()
+        a && (e = ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!1), i = ModelManager_1
+                .ModelManager.TrapDefenseModel.GetCurInstToLevelDataHasShop(), a.SetVisible(e && i)), this
+            .BattleSkillItemList[1].RefreshVisible()
     }
     RefreshButtonByIsInBuild(e) {
         var e = !e,

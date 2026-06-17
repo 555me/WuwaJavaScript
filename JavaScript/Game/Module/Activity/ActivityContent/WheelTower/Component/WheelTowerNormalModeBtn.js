@@ -11,7 +11,8 @@ const UE = require("ue"),
 class WheelTowerNormalModeBtn extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Fr = () => {
-            ModelManager_1.ModelManager.WheelTowerModel.SetEndlessMode(!1), UiManager_1.UiManager.OpenView("WheelTowerModeDetailView")
+            ModelManager_1.ModelManager.WheelTowerModel.SetEndlessMode(!1), UiManager_1.UiManager.OpenView(
+                "WheelTowerModeDetailView")
         }
     }
     OnRegisterComponent() {
@@ -29,7 +30,8 @@ class WheelTowerNormalModeBtn extends UiPanelBase_1.UiPanelBase {
             r = e.ActivityData.GetTotalScore(!1),
             r = e.GetTotalScoreLevel(r, !1),
             r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(r),
-            [r, e] = (this.SetTextureByPath(r.Icon, this.GetTexture(1)), this.GetTexture(3)?.SetColor(UE.Color.FromHex(r.BgColor)), e.GetBossProgress(e.GetMaxChallengeRound(!1), !1));
+            [r, e] = (this.SetTextureByPath(r.Icon, this.GetTexture(1)), this.GetTexture(3)
+                ?.SetColor(UE.Color.FromHex(r.BgColor)), e.GetBossProgress(e.GetMaxChallengeRound(!1), !1));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "WheelTowerNormalFinishedNum", r, e)
     }
 }

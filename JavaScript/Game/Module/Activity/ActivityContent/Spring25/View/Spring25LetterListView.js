@@ -18,7 +18,8 @@ class Spring25LetterListView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.ujr = void 0, this.mFi = void 0, this.JGl = () => {
             this.CloseMe()
         }, this.lkl = () => {
-            this.OpenParam = ModelManager_1.ModelManager.Spring25Model.BuildLetterListViewData(), this.skl(), this.ujr.LiteReplayAsync("Switch")
+            this.OpenParam = ModelManager_1.ModelManager.Spring25Model.BuildLetterListViewData(), this
+            .skl(), this.ujr.LiteReplayAsync("Switch")
         }, this.fva = () => new TabItem
     }
     OnRegisterComponent() {
@@ -34,7 +35,8 @@ class Spring25LetterListView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        return this.ujr = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem()), this.mFi = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.fva), Promise.resolve()
+        return this.ujr = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem()), this.mFi =
+            new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.fva), Promise.resolve()
     }
     OnStart() {
         this.skl()
@@ -50,7 +52,9 @@ class Spring25LetterListView extends UiViewBase_1.UiViewBase {
     }
     skl() {
         var e = this.OpenParam,
-            e = (this.mFi.RefreshByData(e.TabDataList), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), e.InfoTextId), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(4), e.TitleTextId), this.GetScrollViewWithScrollbar(5));
+            e = (this.mFi.RefreshByData(e.TabDataList), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1),
+                    e.InfoTextId), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(4), e.TitleTextId), this
+                .GetScrollViewWithScrollbar(5));
         e.ScrollToTop((0, puerts_1.$ref)(new UE.Vector2D(e.ContentUIItem.RelativeLocation)), this.GetText(1))
     }
 }
@@ -58,7 +62,8 @@ exports.Spring25LetterListView = Spring25LetterListView;
 class TabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.eZs = void 0, this.hkl = () => {
-            void 0 !== this.eZs && ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleLetterClickInLetterListView(this.eZs.SignId)
+            void 0 !== this.eZs && ActivitySpring25Controller_1.ActivitySpring25Controller.Instance
+                .HandleLetterClickInLetterListView(this.eZs.SignId)
         }, this.$$a = () => void 0 !== this.eZs && !this.eZs.IsChosen
     }
     OnRegisterComponent() {
@@ -72,16 +77,20 @@ class TabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        return await super.OnBeforeStartAsync(), this.GetExtendToggle(0).CanExecuteChange.Bind(this.$$a), Promise.resolve()
+        return await super.OnBeforeStartAsync(), this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.$$a), Promise.resolve()
     }
     OnBeforeDestroy() {
-        this.GetExtendToggle(0)?.CanExecuteChange.Unbind()
+        this.GetExtendToggle(0)
+            ?.CanExecuteChange.Unbind()
     }
     Refresh(e, t, i) {
         this.eZs = e;
         var r = this.GetTexture(1),
             r = (this.TrySetTextureByPath(e.TexturePath, r), this.GetText(2));
-        LguiUtil_1.LguiUtil.TrySetLocalTextNew(r, e.DescriptionTextId), this.GetExtendToggle(0)?.SetToggleStateForce(e.IsChosen ? 1 : 0), this.GetItem(3)?.SetUIActive(e.IsNew)
+        LguiUtil_1.LguiUtil.TrySetLocalTextNew(r, e.DescriptionTextId), this.GetExtendToggle(0)
+            ?.SetToggleStateForce(e.IsChosen ? 1 : 0), this.GetItem(3)
+            ?.SetUIActive(e.IsNew)
     }
 }
 //# sourceMappingURL=Spring25LetterListView.js.map

@@ -31,19 +31,24 @@ class FlagChallengeBuffItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         var t = this.GetItem(8),
             e = this.dDo.Id,
-            i = (RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityBuffItemNewlyUnlocked", t, void 0, e), FlagChallengeUtils_1.FlagChallengeUtils.GetBuffActivityId(e)),
+            i = (RedDotController_1.RedDotController.BindRedDot(
+                    "RedDotFlagChallengeActivityBuffItemNewlyUnlocked", t, void 0, e), FlagChallengeUtils_1
+                .FlagChallengeUtils.GetBuffActivityId(e)),
             i = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(i);
         t.SetUIActive(i.IsBuffNewlyUnlocked(e))
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("RedDotFlagChallengeActivityBuffItemNewlyUnlocked", this.GetItem(8), this.dDo.Id)
+        RedDotController_1.RedDotController.UnBindGivenUi("RedDotFlagChallengeActivityBuffItemNewlyUnlocked",
+            this.GetItem(8), this.dDo.Id)
     }
     RefreshView() {
-        this.GetText(6).SetText(this.dDo.Config.Level.toString()), this.UpdateToggleState(), this.UpdateState()
+        this.GetText(6)
+            .SetText(this.dDo.Config.Level.toString()), this.UpdateToggleState(), this.UpdateState()
     }
     UpdateToggleState() {
         var t = this.dDo.IsSelected ? 1 : 0;
-        this.GetExtendToggle(1).SetToggleStateForce(t)
+        this.GetExtendToggle(1)
+            .SetToggleStateForce(t)
     }
     SetClickCallback(t) {
         this.NTt = t
@@ -70,10 +75,12 @@ class FlagChallengeBuffItem extends UiPanelBase_1.UiPanelBase {
         this.xJ1(!1), this.Euo(!0), this.AJ1(4), this.Ost(this.dDo.Config.IconPathNormal), this.nhC(!1)
     }
     xJ1(t) {
-        this.GetSprite(0).SetUIActive(t)
+        this.GetSprite(0)
+            .SetUIActive(t)
     }
     Euo(t) {
-        this.GetItem(7).SetUIActive(t)
+        this.GetItem(7)
+            .SetUIActive(t)
     }
     Ost(t) {
         var e = this.GetTexture(5);
@@ -84,7 +91,8 @@ class FlagChallengeBuffItem extends UiPanelBase_1.UiPanelBase {
         e.SetChangeColor(t, e.changeColor)
     }
     AJ1(t) {
-        for (const e of [3, 2, 4]) this.GetItem(e).SetUIActive(t === e)
+        for (const e of [3, 2, 4]) this.GetItem(e)
+            .SetUIActive(t === e)
     }
 }
 exports.FlagChallengeBuffItem = FlagChallengeBuffItem;

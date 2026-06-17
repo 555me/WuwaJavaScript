@@ -10,18 +10,23 @@ const UE = require("ue"),
 class NetworkDetectionSelectServerItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Pe = void 0, this.ySi = e => {
-            this.Pe && (ModelManager_1.ModelManager.NetworkDetectionModel.CurrentUiSelectSeverData = this.Pe, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNetworkDetectionSelectServerItem))
+            this.Pe && (ModelManager_1.ModelManager.NetworkDetectionModel.CurrentUiSelectSeverData = this
+                .Pe, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .OnNetworkDetectionSelectServerItem))
         }, this.ISi = () => {
             this.Oqe()
         }
     }
     GetUsingItem(e) {
-        return this.GetRootItem().GetOwner()
+        return this.GetRootItem()
+            .GetOwner()
     }
     async Init(e) {
-        await super.CreateByActorAsync(e.GetOwner(), void 0, !0).finally(() => {
-            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNetworkDetectionSelectServerItem, this.ISi)
-        })
+        await super.CreateByActorAsync(e.GetOwner(), void 0, !0)
+            .finally(() => {
+                EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNetworkDetectionSelectServerItem,
+                    this.ISi)
+            })
     }
     ClearItem() {
         this.Destroy()
@@ -40,16 +45,22 @@ class NetworkDetectionSelectServerItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(7).SetUIActive(!1), this.GetItem(4).SetUIActive(!1)
+        this.GetItem(7)
+            .SetUIActive(!1), this.GetItem(4)
+            .SetUIActive(!1)
     }
     Oqe() {
-        this.GetExtendToggle(0).SetToggleState(ModelManager_1.ModelManager.NetworkDetectionModel.CurrentUiSelectSeverData === this.Pe ? 1 : 0, !1)
+        this.GetExtendToggle(0)
+            .SetToggleState(ModelManager_1.ModelManager.NetworkDetectionModel.CurrentUiSelectSeverData === this
+                .Pe ? 1 : 0, !1)
     }
     Update(e, t) {
-        this.Pe = e, this.GetText(1).SetText(e.name), this.Oqe()
+        this.Pe = e, this.GetText(1)
+            .SetText(e.name), this.Oqe()
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNetworkDetectionSelectServerItem, this.ISi), this.Pe = void 0
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNetworkDetectionSelectServerItem, this.ISi),
+            this.Pe = void 0
     }
 }
 exports.NetworkDetectionSelectServerItem = NetworkDetectionSelectServerItem;

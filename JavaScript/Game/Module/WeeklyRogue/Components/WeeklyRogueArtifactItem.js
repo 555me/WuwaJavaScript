@@ -14,14 +14,16 @@ const UE = require("ue"),
     WeeklyRogueTagItem_1 = require("./WeeklyRogueTagItem");
 class WeeklyRogueArtifactItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.ESc = void 0, this.Pe = void 0, this.Mne = 0, this.OnSelectedChange = void 0, this.eTt = () => {
-            var e = 1 === this.GetExtendToggle(0).GetToggleState() ? this.GridIndex : void 0;
-            this.OnSelectedChange?.(e)
-        }, this.iV_ = () => {
-            0 !== this.Mne && this.Pqe()
-        }, this.X9u = () => {
-            return new WeeklyRogueTagItem_1.WeeklyRogueTagItem
-        }
+        super(...arguments), this.ESc = void 0, this.Pe = void 0, this.Mne = 0, this.OnSelectedChange = void 0,
+            this.eTt = () => {
+                var e = 1 === this.GetExtendToggle(0)
+                    .GetToggleState() ? this.GridIndex : void 0;
+                this.OnSelectedChange?.(e)
+            }, this.iV_ = () => {
+                0 !== this.Mne && this.Pqe()
+            }, this.X9u = () => {
+                return new WeeklyRogueTagItem_1.WeeklyRogueTagItem
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,22 +51,36 @@ class WeeklyRogueArtifactItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Pe = e, this.UpdateByConfigId(e.v9n)
     }
     OnSelected(e) {
-        this.GetExtendToggle(0).SetToggleState(1), ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry = this.Pe
+        this.GetExtendToggle(0)
+            .SetToggleState(1), ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry = this.Pe
     }
     OnDeselected(e) {
-        this.GetExtendToggle(0).SetToggleState(0), ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry = void 0
+        this.GetExtendToggle(0)
+            .SetToggleState(0), ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry = void 0
     }
     Pqe() {
         var e = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(this.Mne);
-        e ? 0 === ModelManager_1.ModelManager.WeeklyRogueModel?.DescMode ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDescSimple, ...ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffDescParam(this.Mne)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDesc, ...ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffDescParam(this.Mne)) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId", this.Mne])
+        e ? 0 === ModelManager_1.ModelManager.WeeklyRogueModel?.DescMode ? LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(3), e.BuffDescSimple, ...ModelManager_1.ModelManager.WeeklyRogueModel
+            .GetRogueWeeklyBuffDescParam(this.Mne)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e
+            .BuffDesc, ...ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffDescParam(this.Mne)
+            ) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "刷新周常肉鸽信物格子失败，找不到对应的配置", [
+            "ConfigId", this.Mne
+        ])
     }
     UpdateByConfigId(e) {
         this.Mne = e;
         var t = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(e);
-        t ? (this.GetItem(6).SetUIActive(this.Pe?.DN_?.dws ?? !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.BuffName), this.Pqe(), this.SetTextureByPath(t.BuffIcon, this.GetTexture(1)), this.ESc.RefreshByData(ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffTagIdList(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId", e])
+        t ? (this.GetItem(6)
+                .SetUIActive(this.Pe?.DN_?.dws ?? !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t
+                    .BuffName), this.Pqe(), this.SetTextureByPath(t.BuffIcon, this.GetTexture(1)), this.ESc
+                .RefreshByData(ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffTagIdList(e))) :
+            Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId",
+                e])
     }
     SetInteractive(e) {
-        this.GetExtendToggle(0).SetSelfInteractive(e)
+        this.GetExtendToggle(0)
+            .SetSelfInteractive(e)
     }
 }
 exports.WeeklyRogueArtifactItem = WeeklyRogueArtifactItem;

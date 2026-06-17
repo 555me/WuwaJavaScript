@@ -11,9 +11,12 @@ class QuickHackWorldTimeDilationManager {
     }
     BeginTimeScale(e, r) {
         var i = e.TimeScaleDuration;
-        0 !== i && 1 !== (e = MathUtils_1.MathUtils.Clamp(e.TimeDilation, 0, 1)) && (this.eSp = !0, ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(e, 6), ControllerHolder_1.ControllerHolder.CameraController.SetTimeDilation(1), 0 < i) && (this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.TDe = void 0, this.FDh()
-        }, i))
+        0 !== i && 1 !== (e = MathUtils_1.MathUtils.Clamp(e.TimeDilation, 0, 1)) && (this.eSp = !0,
+            ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(e, 6), ControllerHolder_1
+            .ControllerHolder.CameraController.SetTimeDilation(1), 0 < i) && (this.TDe = TimerSystem_1
+            .GameplayTimerSystem.Delay(() => {
+                this.TDe = void 0, this.FDh()
+            }, i))
     }
     EndTimeScale() {
         this.TDe?.Remove(), this.TDe = void 0, this.FDh()

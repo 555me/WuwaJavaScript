@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbTalkBackgroundImageByMcGender = void 0;
 class FbTalkBackgroundImageByMcGender {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.nph = !1, this.sph = void 0, this.aph = !1, this.hph = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.nph = !1, this.sph = void 0, this.aph = !1,
+            this.hph = void 0
     }
     static Create(t) {
         if (t) return new FbTalkBackgroundImageByMcGender(t)

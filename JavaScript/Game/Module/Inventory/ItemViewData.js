@@ -37,10 +37,12 @@ class ItemViewData {
         return this.Lmi.ConfigId
     }
     GetUniqueId() {
-        return this.GetItemDataBase()?.GetUniqueId()
+        return this.GetItemDataBase()
+            ?.GetUniqueId()
     }
     GetQuality() {
-        return this.GetItemDataBase()?.GetQuality()
+        return this.GetItemDataBase()
+            ?.GetQuality()
     }
     SetCount(e) {
         this.Lmi.Count = e
@@ -73,7 +75,8 @@ class ItemViewData {
         return this.Lmi.ItemDataType
     }
     GetSortIndex() {
-        return this.GetItemDataBase().GetSortIndex()
+        return this.GetItemDataBase()
+            .GetSortIndex()
     }
     RemoveNewItem() {
         var e = ModelManager_1.ModelManager.InventoryModel,
@@ -100,12 +103,14 @@ class ItemViewData {
         return UiPlayItemById_1.configUiPlayItemById.GetConfig(e)
     }
     GetItemType() {
-        return this.GetItemDataBase()?.GetType()
+        return this.GetItemDataBase()
+            ?.GetType()
     }
     GetAttributeLevel() {
         var e, t = this.GetItemDataType(),
             r = this.GetUniqueId();
-        return 3 === t ? (e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r)) ? e.GetPhantomLevel() : 0 : 2 === t ? ModelManager_1.ModelManager.WeaponModel.GetWeaponLevelById(r) : 0
+        return 3 === t ? (e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r)) ? e
+            .GetPhantomLevel() : 0 : 2 === t ? ModelManager_1.ModelManager.WeaponModel.GetWeaponLevelById(r) : 0
     }
     GetItemOperationType() {
         return this.Lmi.ItemOperationMode
@@ -113,19 +118,24 @@ class ItemViewData {
     IsItemCanDestroy() {
         switch (this.GetItemDataType()) {
             case 0:
-                return this.GetItemDataBase().GetConfig().Destructible;
+                return this.GetItemDataBase()
+                    .GetConfig()
+                    .Destructible;
             case 2:
                 var e = this.GetItemDataBase(),
                     t = e.GetUniqueId(),
                     t = t ? ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(t) : void 0,
                     r = e.GetIsLock(),
                     i = !!t && 0 !== t.GetRoleId(),
-                    e = e.GetConfig().Destructible,
+                    e = e.GetConfig()
+                    .Destructible,
                     t = !!t && t.HasWeaponCultivated();
                 return e && !r && !i && !t;
             case 3:
-                e = this.GetItemDataBase(), r = e.GetUniqueId(), i = e.GetIsLock(), t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(r), r = !!t && 0 !== t;
-                return e.GetConfig().Destructible && !i && !r
+                e = this.GetItemDataBase(), r = e.GetUniqueId(), i = e.GetIsLock(), t = ControllerHolder_1
+                    .ControllerHolder.PhantomBattleController.GetEquipRole(r), r = !!t && 0 !== t;
+                return e.GetConfig()
+                    .Destructible && !i && !r
         }
         return !1
     }

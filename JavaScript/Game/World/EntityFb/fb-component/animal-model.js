@@ -12,10 +12,12 @@ class AnimalModel {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsAnimalModel(t, i) {
-        return (i || new AnimalModel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AnimalModel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAnimalModel(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AnimalModel).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AnimalModel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,9 @@ class AnimalModel {
         return t.endObject()
     }
     static createAnimalModel(t, i, e, a, l, s) {
-        return AnimalModel.startAnimalModel(t), AnimalModel.addType(t, i), AnimalModel.addBlueprintPath(t, e), AnimalModel.addAnimalModelType(t, a), AnimalModel.addAnimalModel(t, l), AnimalModel.addAbp(t, s), AnimalModel.endAnimalModel(t)
+        return AnimalModel.startAnimalModel(t), AnimalModel.addType(t, i), AnimalModel.addBlueprintPath(t, e),
+            AnimalModel.addAnimalModelType(t, a), AnimalModel.addAnimalModel(t, l), AnimalModel.addAbp(t, s),
+            AnimalModel.endAnimalModel(t)
     }
 }
 exports.AnimalModel = AnimalModel;

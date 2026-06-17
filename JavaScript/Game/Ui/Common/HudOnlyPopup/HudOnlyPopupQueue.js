@@ -14,7 +14,8 @@ class HudOnlyPopupQueue {
         return this.AWi.length
     }
     Push(e) {
-        void 0 !== e.DedupKey && this.uB0(e.DedupKey) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 108, "[HudOnlyPopup] 重复任务跳过", ["ViewName", e.ViewName], ["DedupKey", e.DedupKey]) : this.AWi.push(e)
+        void 0 !== e.DedupKey && this.uB0(e.DedupKey) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 108,
+            "[HudOnlyPopup] 重复任务跳过", ["ViewName", e.ViewName], ["DedupKey", e.DedupKey]) : this.AWi.push(e)
     }
     Shift() {
         return this.AWi.shift()

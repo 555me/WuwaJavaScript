@@ -8,15 +8,16 @@ const UE = require("ue"),
     HandBookCommonItem_1 = require("./HandBookCommonItem");
 class HandBookFetterItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.PhantomFetter = void 0, this.HandBookCommonItemDataList = [], this.ContentGenericLayout = void 0, this.Lei = 0, this.FetterToggleFunction = void 0, this.Gei = t => {
-            this.FetterToggleFunction && 1 === t && this.FetterToggleFunction(this)
-        }, this.GetPhantomFetter = () => this.PhantomFetter, this.Nei = (t, e, i) => {
-            var s = new HandBookCommonItem_1.HandBookCommonItem;
-            return s.Initialize(e.GetOwner()), s.Refresh(t, !1, 0), s.SetToggleInteractive(!1), {
-                Key: i,
-                Value: s
+        super(...arguments), this.PhantomFetter = void 0, this.HandBookCommonItemDataList = [], this
+            .ContentGenericLayout = void 0, this.Lei = 0, this.FetterToggleFunction = void 0, this.Gei = t => {
+                this.FetterToggleFunction && 1 === t && this.FetterToggleFunction(this)
+            }, this.GetPhantomFetter = () => this.PhantomFetter, this.Nei = (t, e, i) => {
+                var s = new HandBookCommonItem_1.HandBookCommonItem;
+                return s.Initialize(e.GetOwner()), s.Refresh(t, !1, 0), s.SetToggleInteractive(!1), {
+                    Key: i,
+                    Value: s
+                }
             }
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -32,7 +33,15 @@ class HandBookFetterItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, i) {
-        this.PhantomFetter = t, this.Lei = i, this.GetTexture(1).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.GetText(3).SetUIActive(!1), this.GetSprite(5).SetUIActive(!1), this.GetText(4).ShowTextNew(this.PhantomFetter.Name), this.ContentGenericLayout && this.ContentGenericLayout.ClearChildren(), this.ContentGenericLayout = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(6), this.Nei), this.HandBookCommonItemDataList = [], this.ContentGenericLayout.RebuildLayoutByDataNew(this.HandBookCommonItemDataList), this.Oei(e)
+        this.PhantomFetter = t, this.Lei = i, this.GetTexture(1)
+            .SetUIActive(!1), this.GetItem(2)
+            .SetUIActive(!1), this.GetText(3)
+            .SetUIActive(!1), this.GetSprite(5)
+            .SetUIActive(!1), this.GetText(4)
+            .ShowTextNew(this.PhantomFetter.Name), this.ContentGenericLayout && this.ContentGenericLayout
+            .ClearChildren(), this.ContentGenericLayout = new GenericLayoutNew_1.GenericLayoutNew(this
+                .GetHorizontalLayout(6), this.Nei), this.HandBookCommonItemDataList = [], this
+            .ContentGenericLayout.RebuildLayoutByDataNew(this.HandBookCommonItemDataList), this.Oei(e)
     }
     GetGirdIndex() {
         return this.Lei
@@ -48,13 +57,16 @@ class HandBookFetterItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Oei(!1)
     }
     SetToggleStateForce(t, e = !1) {
-        this.GetExtendToggle(0).SetToggleState(t, e)
+        this.GetExtendToggle(0)
+            .SetToggleState(t, e)
     }
     OnSelected(t) {
         t && (this.SetToggleStateForce(1), this.Gei(1))
     }
     OnBeforeDestroy() {
-        this.PhantomFetter = void 0, this.HandBookCommonItemDataList = [], this.ContentGenericLayout && (this.ContentGenericLayout.ClearChildren(), this.ContentGenericLayout = void 0), this.FetterToggleFunction = void 0
+        this.PhantomFetter = void 0, this.HandBookCommonItemDataList = [], this.ContentGenericLayout && (this
+                .ContentGenericLayout.ClearChildren(), this.ContentGenericLayout = void 0), this
+            .FetterToggleFunction = void 0
     }
 }
 exports.HandBookFetterItem = HandBookFetterItem;

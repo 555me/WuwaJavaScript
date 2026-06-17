@@ -26,7 +26,8 @@ class UnionOpenSystemBoardWithReturnHelper {
             case fb_action_1.UnionOpenSystemBoardWithReturn.OpenFishingItemDeliveryWithReturn:
                 return FbOpenFishingItemDeliveryWithReturn_1.FbOpenFishingItemDeliveryWithReturn.Create(t);
             case fb_action_1.UnionOpenSystemBoardWithReturn.OpenSoaringChallengeResultWithReturn:
-                return FbOpenSoaringChallengeResultWithReturn_1.FbOpenSoaringChallengeResultWithReturn.Create(t);
+                return FbOpenSoaringChallengeResultWithReturn_1.FbOpenSoaringChallengeResultWithReturn.Create(
+                t);
             default:
                 return
         }

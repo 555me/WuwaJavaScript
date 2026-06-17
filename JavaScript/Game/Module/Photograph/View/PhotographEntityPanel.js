@@ -12,13 +12,14 @@ const UE = require("ue"),
     PhotographController_1 = require("../PhotographController");
 class PhotographEntityPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.MKi = void 0, this.EKi = void 0, this.SKi = new Map, this.Uh1 = new Map, this.yKi = new Map, this.qxt = (t, i, e) => {
-            var s = new EntityInfoItem;
-            return s.SetRootActor(i.GetOwner(), !0), s.InitSpr(), s.Refresh(t), {
-                Key: e,
-                Value: s
+        super(...arguments), this.MKi = void 0, this.EKi = void 0, this.SKi = new Map, this.Uh1 = new Map, this
+            .yKi = new Map, this.qxt = (t, i, e) => {
+                var s = new EntityInfoItem;
+                return s.SetRootActor(i.GetOwner(), !0), s.InitSpr(), s.Refresh(t), {
+                    Key: e,
+                    Value: s
+                }
             }
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,10 +32,12 @@ class PhotographEntityPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.MKi = new GenericLayoutNew_1.GenericLayoutNew(this.GetVerticalLayout(1), this.qxt), this.EKi = this.GetItem(5), PhotographController_1.PhotographController.CloseBlackScreen()
+        this.MKi = new GenericLayoutNew_1.GenericLayoutNew(this.GetVerticalLayout(1), this.qxt), this.EKi = this
+            .GetItem(5), PhotographController_1.PhotographController.CloseBlackScreen()
     }
     OnBeforeDestroy() {
-        this.MKi && (this.MKi.ClearChildren(), this.MKi = void 0), this.Uh1.clear(), this.SKi.clear(), this.yKi.clear(), this.EKi = void 0
+        this.MKi && (this.MKi.ClearChildren(), this.MKi = void 0), this.Uh1.clear(), this.SKi.clear(), this.yKi
+            .clear(), this.EKi = void 0
     }
     Refresh(i) {
         this.SKi.clear();
@@ -42,11 +45,21 @@ class PhotographEntityPanel extends UiPanelBase_1.UiPanelBase {
         this.MKi.RebuildLayoutByDataNew(i)
     }
     SetInfoPanelVisible(t) {
-        this.GetVerticalLayout(1).RootUIComp.SetUIActive(t)
+        this.GetVerticalLayout(1)
+            .RootUIComp.SetUIActive(t)
     }
     UpdateIcons(t, i) {
         var e, s, h = new Set(t.map(t => t.Id));
-        for (const a of t) this.yKi.has(a.Id) ? (e = this.yKi.get(a.Id), this.Move(e, a.Vector, a.NotShow, a.IsOptional, a.IsOptionalFinished, i)) : ((e = new EntityIconItem(LguiUtil_1.LguiUtil.CopyItem(this.EKi, this.GetItem(0)))).CreateByActorAsync(e.GetItsItem().GetOwner()), e ? (e.SetUiActive(!0), e.InitSpr(), this.yKi.set(a.Id, e), this.Uh1.has(i) ? (s = this.Uh1.get(i)) && !s.includes(e) && (s.push(e), this.Uh1.set(i, s)) : ((s = new Array).push(e), this.Uh1.set(i, s)), this.Move(e, a.Vector, !0, a.IsOptional, a.IsOptionalFinished, i)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "tempUiItem为空", ["名称：", a.Id]));
+        for (const a of t) this.yKi.has(a.Id) ? (e = this.yKi.get(a.Id), this.Move(e, a.Vector, a.NotShow, a
+            .IsOptional, a.IsOptionalFinished, i)) : ((e = new EntityIconItem(LguiUtil_1.LguiUtil.CopyItem(
+                this.EKi, this.GetItem(0))))
+            .CreateByActorAsync(e.GetItsItem()
+                .GetOwner()), e ? (e.SetUiActive(!0), e.InitSpr(), this.yKi.set(a.Id, e), this.Uh1.has(i) ?
+                (s = this.Uh1.get(i)) && !s.includes(e) && (s.push(e), this.Uh1.set(i, s)) : ((s =
+                        new Array)
+                    .push(e), this.Uh1.set(i, s)), this.Move(e, a.Vector, !0, a.IsOptional, a
+                    .IsOptionalFinished, i)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45,
+                "tempUiItem为空", ["名称：", a.Id]));
         if (i) {
             var o = this.Uh1.get(i);
             if (o)
@@ -55,7 +68,9 @@ class PhotographEntityPanel extends UiPanelBase_1.UiPanelBase {
     }
     Move(t, i, e, s, h, o) {
         var r = t.GetItsItem();
-        r.SetUIActive(!0), i && r.SetAnchorOffset(i), h || e ? t.UpdateNowIcon(0) : s ? t.UpdateNowIcon(2) : t.UpdateNowIcon(PhotographController_1.PhotographController.PhotoMissionFinishMap.get(o.RangeEntity) ? 2 : 1)
+        r.SetUIActive(!0), i && r.SetAnchorOffset(i), h || e ? t.UpdateNowIcon(0) : s ? t.UpdateNowIcon(2) : t
+            .UpdateNowIcon(PhotographController_1.PhotographController.PhotoMissionFinishMap.get(o
+                .RangeEntity) ? 2 : 1)
     }
     GetInfoItemByDesc(t) {
         t = this.SKi.get(t);
@@ -75,24 +90,34 @@ class EntityInfoItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     InitSpr() {
-        this.UiSequencePlayer || (this.UiSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())), this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("Fail"), this.EDr = !1
+        this.UiSequencePlayer || (this.UiSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this
+                .GetRootItem())), this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer
+            .PlayLevelSequenceByName("Fail"), this.EDr = !1
     }
     Refresh(t) {
         var i = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.Text);
-        i ? t.IsOptionFinished ? this.SetTextLine(t.Text) : this.GetText(2).SetText(i) : this.RefreshFinishState(t.IsFinish)
+        i ? t.IsOptionFinished ? this.SetTextLine(t.Text) : this.GetText(2)
+            .SetText(i) : this.RefreshFinishState(t.IsFinish)
     }
     RefreshFinishState(t) {
-        t && !this.EDr ? (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("Complete"), this.EDr = !0) : !t && this.EDr && (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("Fail"), this.EDr = !1)
+        t && !this.EDr ? (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer
+            .PlayLevelSequenceByName("Complete"), this.EDr = !0) : !t && this.EDr && (this.UiSequencePlayer
+            .StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("Fail"), this
+            .EDr = !1)
     }
     SetTextLine(t) {
         t = PublicUtil_1.PublicUtil.GetConfigTextByKey(t);
-        t && (this.GetText(2).SetText("<s>" + t + "</s>"), this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("Complete"), this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.EDr = !0)
+        t && (this.GetText(2)
+            .SetText("<s>" + t + "</s>"), this.UiSequencePlayer.StopCurrentSequence(!1, !0), this
+            .UiSequencePlayer.PlayLevelSequenceByName("Complete"), this.UiSequencePlayer
+            .StopCurrentSequence(!1, !0), this.EDr = !0)
     }
 }
 exports.EntityInfoItem = EntityInfoItem;
 class EntityIconItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.UiSequencePlayer = void 0, this.Item = void 0, this.ItsColor = 0, this.Item = t, this.UiSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(t)
+        super(), this.UiSequencePlayer = void 0, this.Item = void 0, this.ItsColor = 0, this.Item = t, this
+            .UiSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(t)
     }
     GetItsItem() {
         return this.Item
@@ -104,18 +129,29 @@ class EntityIconItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     InitSpr() {
-        this.GetItem(0)?.SetUIActive(!1), this.GetItem(1)?.SetUIActive(!1)
+        this.GetItem(0)
+            ?.SetUIActive(!1), this.GetItem(1)
+            ?.SetUIActive(!1)
     }
     UpdateNowIcon(t) {
         switch (t) {
             case 2:
-                0 === this.ItsColor ? (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("NtoG"), this.ItsColor = 2) : 1 === this.ItsColor && (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("YtoG"), this.ItsColor = 2);
+                0 === this.ItsColor ? (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer
+                    .PlayLevelSequenceByName("NtoG"), this.ItsColor = 2) : 1 === this.ItsColor && (this
+                    .UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer
+                    .PlayLevelSequenceByName("YtoG"), this.ItsColor = 2);
                 break;
             case 1:
-                0 === this.ItsColor ? (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("NtoY"), this.ItsColor = 1) : 2 === this.ItsColor && (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("GtoY"), this.ItsColor = 1);
+                0 === this.ItsColor ? (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer
+                    .PlayLevelSequenceByName("NtoY"), this.ItsColor = 1) : 2 === this.ItsColor && (this
+                    .UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer
+                    .PlayLevelSequenceByName("GtoY"), this.ItsColor = 1);
                 break;
             case 0:
-                2 === this.ItsColor ? (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("GtoN"), this.ItsColor = 0) : 1 === this.ItsColor && (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer.PlayLevelSequenceByName("YtoN"), this.ItsColor = 0)
+                2 === this.ItsColor ? (this.UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer
+                    .PlayLevelSequenceByName("GtoN"), this.ItsColor = 0) : 1 === this.ItsColor && (this
+                    .UiSequencePlayer.StopCurrentSequence(!1, !0), this.UiSequencePlayer
+                    .PlayLevelSequenceByName("YtoN"), this.ItsColor = 0)
         }
     }
 }

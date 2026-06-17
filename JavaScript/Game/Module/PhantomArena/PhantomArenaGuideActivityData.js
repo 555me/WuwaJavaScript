@@ -13,22 +13,27 @@ class PhantomArenaGuideActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetExDataFinishShowState() {
         var t = ModelManager_1.ModelManager.PhantomArenaModel;
-        for (const i of t.GetPhantomArenaActivityData(this._Ym).GetTaskMap().values())
+        for (const i of t.GetPhantomArenaActivityData(this._Ym)
+                .GetTaskMap()
+                .values())
             if (i.H6n !== Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken) return !1;
         var e = t.GetPhantomArenaActivityData(this._Ym);
         for (const r of t.GetCardRewardConfigList(this._Ym))
-            if (!e.GetCardRewardInfoById(r).Rg1) return !1;
+            if (!e.GetCardRewardInfoById(r)
+                .Rg1) return !1;
         return !0
     }
     GetExDataRedPointShowState() {
-        return !!ModelManager_1.ModelManager.ActivityModel.IsActivityOpen(this._Ym) && ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentPhantomArenaActivityRedDot(this._Ym)
+        return !!ModelManager_1.ModelManager.ActivityModel.IsActivityOpen(this._Ym) && ModelManager_1
+            .ModelManager.PhantomArenaModel.GetPermanentPhantomArenaActivityRedDot(this._Ym)
     }
     PhraseEx(t) {
         t = t.zWm;
         t && (this.FRe = t.B5n, this.THs = t.P6n, this.lYm = t.JWm, this.pQa = t.ZWm, this._Ym = t.eQm)
     }
     UpdateReceiveState(t) {
-        this.pQa = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        this.pQa = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this
+            .Id)
     }
     GetQuestId() {
         return this.FRe

@@ -50,7 +50,8 @@ class KeySetting {
         return this.connectedkeysettingid()
     }
     get ConnectedKeySettingIdList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.connectedkeysettingidlistLength(), this.connectedkeysettingidlist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.connectedkeysettingidlistLength(), this
+            .connectedkeysettingidlist, this)
     }
     get PcAxisValue() {
         return this.pcaxisvalue()
@@ -101,7 +102,8 @@ class KeySetting {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsKeySetting(t, i) {
-        return (i || new KeySetting).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new KeySetting)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -126,7 +128,8 @@ class KeySetting {
     name(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     openviewtype() {
         var t = this.J7.__offset(this.z7, 16);
@@ -135,7 +138,8 @@ class KeySetting {
     buttontextid(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     actionoraxis() {
         var t = this.J7.__offset(this.z7, 20);
@@ -144,7 +148,8 @@ class KeySetting {
     actionoraxisname(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     cancombination() {
         var t = this.J7.__offset(this.z7, 24);
@@ -175,7 +180,9 @@ class KeySetting {
     }
     connectedkeysettingidlistArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     pcaxisvalue() {
         var t = this.J7.__offset(this.z7, 34);
@@ -195,7 +202,8 @@ class KeySetting {
     bothactionname(t, i) {
         var s = this.J7.__offset(this.z7, 40),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     bothactionnameLength() {
         var t = this.J7.__offset(this.z7, 40);
@@ -219,7 +227,8 @@ class KeySetting {
     allowkeys(t, i) {
         var s = this.J7.__offset(this.z7, 48),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     allowkeysLength() {
         var t = this.J7.__offset(this.z7, 48);
@@ -231,7 +240,8 @@ class KeySetting {
     allowmainkeys(t, i) {
         var s = this.J7.__offset(this.z7, 50),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     allowmainkeysLength() {
         var t = this.J7.__offset(this.z7, 50);
@@ -243,7 +253,8 @@ class KeySetting {
     allowsecondkeys(t, i) {
         var s = this.J7.__offset(this.z7, 52),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     allowsecondkeysLength() {
         var t = this.J7.__offset(this.z7, 52);
@@ -252,22 +263,26 @@ class KeySetting {
     allowkeyspool(t) {
         var i = this.J7.__offset(this.z7, 54),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     allowmainkeyspool(t) {
         var i = this.J7.__offset(this.z7, 56),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     allowsecondkeyspool(t) {
         var i = this.J7.__offset(this.z7, 58),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     detailtextid(t) {
         var i = this.J7.__offset(this.z7, 60),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     onlyworknotshow() {
         var t = this.J7.__offset(this.z7, 62);

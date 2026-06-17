@@ -20,7 +20,8 @@ class NavigateIconItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t) {
-        var t = (this.DNl = t).IconId ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.IconId) : t.IconPath,
+        var t = (this.DNl = t)
+            .IconId ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.IconId) : t.IconPath,
             e = this.GetSprite(1);
         this.SetSpriteByPath(t, e, !1)
     }

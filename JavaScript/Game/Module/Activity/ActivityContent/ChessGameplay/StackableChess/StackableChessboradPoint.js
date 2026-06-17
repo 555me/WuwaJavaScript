@@ -34,7 +34,8 @@ class StackableChessboardPoint extends ChessboradPoint_1.ChessboardPoint {
             let t = void 0,
                 i = 0,
                 s = this.iGi;
-            for (; i < this.s7 && s !== e;) s = (t = s)?.GetNextItem(), i++;
+            for (; i < this.s7 && s !== e;) s = (t = s)
+                ?.GetNextItem(), i++;
             i !== this.s7 && (this.cdc = t, this.cdc?.SetNextItem(void 0), this.s7 = i)
         }
     }
@@ -49,7 +50,8 @@ class StackableChessboardPoint extends ChessboradPoint_1.ChessboardPoint {
                     if (e === this.iGi.GetId()) {
                         s.SetNextItem(void 0);
                         const n = this.cdc.GetStackableLocation();
-                        s.Teleport(n || h, o), this.cdc.SetNextItem(s), this.cdc = s, r.Teleport(h, o), void(this.iGi = r)
+                        s.Teleport(n || h, o), this.cdc.SetNextItem(s), this.cdc = s, r.Teleport(h, o), void(
+                            this.iGi = r)
                     } else {
                         let t = 0,
                             i = this.iGi;

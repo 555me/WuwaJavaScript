@@ -39,7 +39,9 @@ class RoleFavorHintView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        this.b_o = this.OpenParam, this.b_o = this.O_o(this.b_o), this.q_o = new GenericLayoutNew_1.GenericLayoutNew(this.GetVerticalLayout(1), exports.initFavorExpItem), this.q_o.RebuildLayoutByDataNew(this.b_o), this.G_o = this.b_o.length;
+        this.b_o = this.OpenParam, this.b_o = this.O_o(this.b_o), this.q_o = new GenericLayoutNew_1
+            .GenericLayoutNew(this.GetVerticalLayout(1), exports.initFavorExpItem), this.q_o
+            .RebuildLayoutByDataNew(this.b_o), this.G_o = this.b_o.length;
         for (var [, e] of this.q_o.GetLayoutItemMap()) e.SetSequenceFinishCallBack(this.x_o)
     }
     OnAddEventListener() {

@@ -11,10 +11,12 @@ class CheckCertainFishingItemCount {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCheckCertainFishingItemCount(t, i) {
-        return (i || new CheckCertainFishingItemCount).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CheckCertainFishingItemCount)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckCertainFishingItemCount(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckCertainFishingItemCount).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckCertainFishingItemCount)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,10 @@ class CheckCertainFishingItemCount {
         return t.endObject()
     }
     static createCheckCertainFishingItemCount(t, i, e, n, s) {
-        return CheckCertainFishingItemCount.startCheckCertainFishingItemCount(t), CheckCertainFishingItemCount.addType(t, i), CheckCertainFishingItemCount.addId(t, e), CheckCertainFishingItemCount.addCompare(t, n), CheckCertainFishingItemCount.addCount(t, s), CheckCertainFishingItemCount.endCheckCertainFishingItemCount(t)
+        return CheckCertainFishingItemCount.startCheckCertainFishingItemCount(t), CheckCertainFishingItemCount
+            .addType(t, i), CheckCertainFishingItemCount.addId(t, e), CheckCertainFishingItemCount.addCompare(t, n),
+            CheckCertainFishingItemCount.addCount(t, s), CheckCertainFishingItemCount
+            .endCheckCertainFishingItemCount(t)
     }
 }
 exports.CheckCertainFishingItemCount = CheckCertainFishingItemCount;

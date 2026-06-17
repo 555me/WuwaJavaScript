@@ -28,9 +28,21 @@ class TopPanelWavePlateTip extends BattleVisibleChildView_1.BattleVisibleChildVi
     }
     OnShowBattleChildView() {
         var e, i;
-        this.Ogl ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 58, "TopPanelWavePlateTip-OnShow Return") : ModelManager_1.ModelManager.PowerModel.GetCanShowPowerTip() ? (this.Ogl = !0, this.SetVisible(0, !0), i = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(InventoryDefine_1.WAVEPLATE_COIN), e = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(InventoryDefine_1.WAVEPLATE_CRYSTAL_COIN), this.GetText(1).SetText(i.GetCurrentPower() + "/" + i.GetPowerLimit()), this.GetText(0).SetText(e.GetCurrentPower().toString()), i = CommonParamById_1.configCommonParamById.GetIntConfig("PowerTipShowTime"), ModelManager_1.ModelManager.PowerModel.SetCanShowPowerTip(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 58, "TopPanelWavePlateTip-PlaySequence Show"), this.kgl.PlaySequence("Show"), TimerSystem_1.TimerSystem.Delay(() => {
-            this.kgl?.PlaySequence("Hide"), Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 58, "TopPanelWavePlateTip-PlaySequence Hide")
-        }, i)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 58, "TopPanelWavePlateTip-Hide"), this.SetVisible(0, !1))
+        this.Ogl ? Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 58,
+                "TopPanelWavePlateTip-OnShow Return") : ModelManager_1.ModelManager.PowerModel
+            .GetCanShowPowerTip() ? (this.Ogl = !0, this.SetVisible(0, !0), i = ModelManager_1.ModelManager
+                .PowerModel.GetPowerDataById(InventoryDefine_1.WAVEPLATE_COIN), e = ModelManager_1.ModelManager
+                .PowerModel.GetPowerDataById(InventoryDefine_1.WAVEPLATE_CRYSTAL_COIN), this.GetText(1)
+                .SetText(i.GetCurrentPower() + "/" + i.GetPowerLimit()), this.GetText(0)
+                .SetText(e.GetCurrentPower()
+                    .toString()), i = CommonParamById_1.configCommonParamById.GetIntConfig("PowerTipShowTime"),
+                ModelManager_1.ModelManager.PowerModel.SetCanShowPowerTip(!1), Log_1.Log.CheckInfo() && Log_1
+                .Log.Info("PowerModule", 58, "TopPanelWavePlateTip-PlaySequence Show"), this.kgl.PlaySequence(
+                    "Show"), TimerSystem_1.TimerSystem.Delay(() => {
+                    this.kgl?.PlaySequence("Hide"), Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule",
+                        58, "TopPanelWavePlateTip-PlaySequence Hide")
+                }, i)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 58,
+                "TopPanelWavePlateTip-Hide"), this.SetVisible(0, !1))
     }
     OnHideBattleChildView() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 58, "TopPanelWavePlateTip-OnHide"), this.Ogl = !1

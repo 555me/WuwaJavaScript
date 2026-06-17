@@ -23,7 +23,8 @@ class RewardItemBar extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.H3e = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.JGe), this.GetText(0).SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PassReward") ?? "")
+        this.H3e = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.JGe), this.GetText(0)
+            .SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PassReward") ?? "")
     }
     RebuildRewardsByData(e) {
         this.H3e.RefreshByData(e ?? [])

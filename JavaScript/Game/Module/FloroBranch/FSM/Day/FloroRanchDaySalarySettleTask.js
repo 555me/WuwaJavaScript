@@ -9,9 +9,10 @@ class FloroRanchDaySalarySettleTask extends FloroRanchDailyTaskBase_1.FloroRanch
         super(), this.i3u = void 0, this.i3u = t
     }
     OnExecute() {
-        FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.ExecuteWageSettleAction(this.i3u).then(() => {
-            this.AsyncComplete()
-        })
+        FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.ExecuteWageSettleAction(this.i3u)
+            .then(() => {
+                this.AsyncComplete()
+            })
     }
 }
 exports.FloroRanchDaySalarySettleTask = FloroRanchDaySalarySettleTask;

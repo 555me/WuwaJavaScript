@@ -33,77 +33,93 @@ const UE = require("ue"),
     FunctionTabLayout_1 = require("./FunctionTabLayout");
 class FunctionView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ovt = void 0, this.B7t = void 0, this.G7t = void 0, this.N7t = void 0, this.O7t = void 0, this.k7t = void 0, this.F7t = void 0, this.V7t = void 0, this._4_ = void 0, this.KKd = void 0, this.gLt = void 0, this.TCc = void 0, this.P31 = void 0, this.H7t = new Map, this.ypt = new Array, this.j7t = void 0, this.Gac = () => {
-            this.gLt?.Refresh(ModelManager_1.ModelManager.PersonalModel.GetDressedPlayerTitleId(), ModelManager_1.ModelManager.PersonalModel.GetDressedPlayerTitleLevel(), ModelManager_1.ModelManager.PersonalModel.GetSex())
-        }, this.W7t = () => {
-            this.CloseMe()
-        }, this.K7t = () => {
-            ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowReturnLoginConfirmBox()
-        }, this.Q7t = () => {
-            ControllerHolder_1.ControllerHolder.KuroSdkController.OpenNotice()
-        }, this.X7t = () => {
-            FunctionController_1.FunctionController.OpenFunctionRelateView(10020)
-        }, this.$7t = () => {
-            WorldLevelController_1.WorldLevelController.OpenWorldLevelInfoView()
-        }, this.Y7t = () => {
-            UiManager_1.UiManager.OpenView("TimeOfDaySecondView")
-        }, this.J7t = () => {
-            FunctionController_1.FunctionController.OpenFunctionRelateView(10019)
-        }, this.z7t = () => {
-            ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CopiedMyUid"), UE.LGUIBPLibrary.ClipBoardCopy(ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString())
-        }, this.Z7t = () => {
-            FunctionController_1.FunctionController.OpenFunctionRelateView(10049)
-        }, this.eHt = () => {
-            ModelManager_1.ModelManager.FunctionModel.IsOpen(10060) && UiManager_1.UiManager.OpenView("PersonalRootView", ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData())
-        }, this.tHt = () => {
-            UiManager_1.UiManager.OpenView("PersonalOptionView")
-        }, this.iHt = () => {
-            CommonInputViewController_1.CommonInputViewController.OpenPersonalSignInputView()
-        }, this.oHt = () => {
-            CommonInputViewController_1.CommonInputViewController.OpenSetRoleNameInputView()
-        }, this.UEd = () => {
-            UiManager_1.UiManager.OpenView("PersonalEditView", 2), this.gLt?.SetToggleState()
-        }, this.rHt = () => {
-            var e;
-            this.ovt.MovingState() || this.ovt.GetCurrentSelectIndex() <= 0 || (e = this.ovt.GetCurrentSelectIndex() - 1, this.ovt.AttachToIndex(e, !1))
-        }, this.nHt = () => {
-            var e;
-            this.ovt.MovingState() || this.ovt.GetCurrentSelectIndex() >= this.ovt.GetDataLength() || (e = this.ovt.GetCurrentSelectIndex() + 1, this.ovt.AttachToIndex(e, !1))
-        }, this.cWs = () => {
-            if (ModelManager_1.ModelManager.GameModeModel.IsMulti) {
-                let e = void 0;
-                (e = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? new ConfirmBoxDefine_1.ConfirmBoxDataNew(100) : new ConfirmBoxDefine_1.ConfirmBoxDataNew(78)).FunctionMap.set(2, () => {
-                    ControllerHolder_1.ControllerHolder.OnlineController.LeaveWorldTeamRequest(ModelManager_1.ModelManager.FunctionModel.PlayerId), this.CloseMe()
-                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+        super(...arguments), this.ovt = void 0, this.B7t = void 0, this.G7t = void 0, this.N7t = void 0, this
+            .O7t = void 0, this.k7t = void 0, this.F7t = void 0, this.V7t = void 0, this._4_ = void 0, this
+            .KKd = void 0, this.gLt = void 0, this.TCc = void 0, this.P31 = void 0, this.H7t = new Map, this
+            .ypt = new Array, this.j7t = void 0, this.Gac = () => {
+                this.gLt?.Refresh(ModelManager_1.ModelManager.PersonalModel.GetDressedPlayerTitleId(),
+                    ModelManager_1.ModelManager.PersonalModel.GetDressedPlayerTitleLevel(), ModelManager_1
+                    .ModelManager.PersonalModel.GetSex())
+            }, this.W7t = () => {
+                this.CloseMe()
+            }, this.K7t = () => {
+                ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowReturnLoginConfirmBox()
+            }, this.Q7t = () => {
+                ControllerHolder_1.ControllerHolder.KuroSdkController.OpenNotice()
+            }, this.X7t = () => {
+                FunctionController_1.FunctionController.OpenFunctionRelateView(10020)
+            }, this.$7t = () => {
+                WorldLevelController_1.WorldLevelController.OpenWorldLevelInfoView()
+            }, this.Y7t = () => {
+                UiManager_1.UiManager.OpenView("TimeOfDaySecondView")
+            }, this.J7t = () => {
+                FunctionController_1.FunctionController.OpenFunctionRelateView(10019)
+            }, this.z7t = () => {
+                ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CopiedMyUid"), UE
+                    .LGUIBPLibrary.ClipBoardCopy(ModelManager_1.ModelManager.PlayerInfoModel.GetId()
+                        .toString())
+            }, this.Z7t = () => {
+                FunctionController_1.FunctionController.OpenFunctionRelateView(10049)
+            }, this.eHt = () => {
+                ModelManager_1.ModelManager.FunctionModel.IsOpen(10060) && UiManager_1.UiManager.OpenView(
+                    "PersonalRootView", ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData())
+            }, this.tHt = () => {
+                UiManager_1.UiManager.OpenView("PersonalOptionView")
+            }, this.iHt = () => {
+                CommonInputViewController_1.CommonInputViewController.OpenPersonalSignInputView()
+            }, this.oHt = () => {
+                CommonInputViewController_1.CommonInputViewController.OpenSetRoleNameInputView()
+            }, this.UEd = () => {
+                UiManager_1.UiManager.OpenView("PersonalEditView", 2), this.gLt?.SetToggleState()
+            }, this.rHt = () => {
+                var e;
+                this.ovt.MovingState() || this.ovt.GetCurrentSelectIndex() <= 0 || (e = this.ovt
+                    .GetCurrentSelectIndex() - 1, this.ovt.AttachToIndex(e, !1))
+            }, this.nHt = () => {
+                var e;
+                this.ovt.MovingState() || this.ovt.GetCurrentSelectIndex() >= this.ovt.GetDataLength() || (e =
+                    this.ovt.GetCurrentSelectIndex() + 1, this.ovt.AttachToIndex(e, !1))
+            }, this.cWs = () => {
+                if (ModelManager_1.ModelManager.GameModeModel.IsMulti) {
+                    let e = void 0;
+                    (e = ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? new ConfirmBoxDefine_1
+                        .ConfirmBoxDataNew(100) : new ConfirmBoxDefine_1.ConfirmBoxDataNew(78))
+                    .FunctionMap.set(2, () => {
+                        ControllerHolder_1.ControllerHolder.OnlineController.LeaveWorldTeamRequest(
+                            ModelManager_1.ModelManager.FunctionModel.PlayerId), this.CloseMe()
+                    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+                }
+            }, this.bCc = () => {
+                ControllerHolder_1.ControllerHolder.PreDownloadController.OnPreDownloadBtnClick(!1)
+            }, this.sHt = () => {
+                this.N7t.SetUIActive(!1), this.G7t.SetUIActive(!1)
+            }, this.aHt = () => {
+                this.hHt()
+            }, this.$At = () => {
+                this.r9t()
+            }, this.XAt = () => {
+                var e = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
+                e && this.GetText(0)
+                    .SetText(e)
+            }, this.lHt = () => {
+                this._Ht()
+            }, this.uHt = () => {
+                this.cHt()
+            }, this.mHt = () => {
+                this.yHt()
+            }, this.dHt = e => {
+                this.BNe(e), this.B7t.SetToggleSelectByIndex(e)
+            }, this.CHt = (e, t, i) => {
+                e = new FunctionAttachItemGrid_1.FunctionAttachItemGrid(e);
+                return e.SetNeedAnim(0 === t), this.H7t.set(t, e), e
+            }, this.AF1 = e => {
+                this.PF1()
+            }, this.Veu = () => {
+                var e = ModelManager_1.ModelManager.PreDownloadModel.IsPreDownloadAvailable() || ModelManager_1
+                    .ModelManager.PreDownloadModel.IsComplete();
+                this.GetButton(37)
+                    ?.RootUIComp.SetUIActive(e)
             }
-        }, this.bCc = () => {
-            ControllerHolder_1.ControllerHolder.PreDownloadController.OnPreDownloadBtnClick(!1)
-        }, this.sHt = () => {
-            this.N7t.SetUIActive(!1), this.G7t.SetUIActive(!1)
-        }, this.aHt = () => {
-            this.hHt()
-        }, this.$At = () => {
-            this.r9t()
-        }, this.XAt = () => {
-            var e = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
-            e && this.GetText(0).SetText(e)
-        }, this.lHt = () => {
-            this._Ht()
-        }, this.uHt = () => {
-            this.cHt()
-        }, this.mHt = () => {
-            this.yHt()
-        }, this.dHt = e => {
-            this.BNe(e), this.B7t.SetToggleSelectByIndex(e)
-        }, this.CHt = (e, t, i) => {
-            e = new FunctionAttachItemGrid_1.FunctionAttachItemGrid(e);
-            return e.SetNeedAnim(0 === t), this.H7t.set(t, e), e
-        }, this.AF1 = e => {
-            this.PF1()
-        }, this.Veu = () => {
-            var e = ModelManager_1.ModelManager.PreDownloadModel.IsPreDownloadAvailable() || ModelManager_1.ModelManager.PreDownloadModel.IsComplete();
-            this.GetButton(37)?.RootUIComp.SetUIActive(e)
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -168,35 +184,82 @@ class FunctionView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.gLt = new PlayerTitleItem_1.PlayerTitleItem, this.gLt.CallBack = this.UEd, this.gLt.CanShowTip = !1, await this.gLt.CreateThenShowByActorAsync(this.GetItem(38).GetOwner()), this.Gac(), this.P31 = new FunctionResDownLoadItem_1.FunctionResDownLoadItem, await this.P31.CreateByActorAsync(this.GetItem(39).GetOwner())
+        this.gLt = new PlayerTitleItem_1.PlayerTitleItem, this.gLt.CallBack = this.UEd, this.gLt.CanShowTip = !
+            1, await this.gLt.CreateThenShowByActorAsync(this.GetItem(38)
+                .GetOwner()), this.Gac(), this.P31 = new FunctionResDownLoadItem_1.FunctionResDownLoadItem,
+            await this.P31.CreateByActorAsync(this.GetItem(39)
+                .GetOwner())
     }
     OnStart() {
-        this.G7t = this.GetButton(17).RootUIComp, this.N7t = this.GetButton(16).RootUIComp, this.O7t = this.GetItem(19), this.k7t = this.GetItem(18), this.B7t = new FunctionTabLayout_1.FunctionTabLayout(this.GetItem(28)), this.ovt = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(10).GetOwner());
+        this.G7t = this.GetButton(17)
+            .RootUIComp, this.N7t = this.GetButton(16)
+            .RootUIComp, this.O7t = this.GetItem(19), this.k7t = this.GetItem(18), this.B7t =
+            new FunctionTabLayout_1.FunctionTabLayout(this.GetItem(28)), this.ovt = new NoCircleAttachView_1
+            .NoCircleAttachView(this.GetItem(10)
+                .GetOwner());
         var e = this.GetItem(29),
-            e = (e.SetUIActive(!1), this.mKu(), this.ovt.CreateItems(e.GetOwner(), 0, this.CHt), this.ovt.SetDragBeginCallback(this.sHt), this.ovt.SetMoveMultiFactor(50), this.ovt.SetPageLimitState(!0), this.F7t = new FunctionBottomButtonItem_1.FunctionBottomButtonItem(this.GetButton(8).RootUIComp, "FunctionMail"), this.V7t = new FunctionBottomButtonItem_1.FunctionBottomButtonItem(this.GetButton(15).RootUIComp, "FunctionNotice"), this._4_ = new FunctionBottomButtonItem_1.FunctionBottomButtonItem(this.GetButton(20).RootUIComp, "FunctionPhotograph"), this.KKd = new FunctionBottomButtonItem_1.FunctionBottomButtonItem(this.GetButton(13).RootUIComp, "FunctionSetting"), this.TCc = new PreDownloadButton_1.PreDownloadButtonItemB(this.GetButton(37).RootUIComp), ModelManager_1.ModelManager.FunctionModel.IsOpen(10060)),
-            e = (this.GetButton(21).RootUIComp.SetRaycastTarget(e), this.$Vu(), this.gHt(), this.ovt.GetCurrentSelectIndex());
-        this.BNe(e), this.B7t.SetToggleSelectByIndex(e), Info_1.Info.IsHomeConsolePlatform() && (this.GetButton(14)?.SetSelfInteractive(!1), this.GetSprite(36)?.SetUIActive(!1))
+            e = (e.SetUIActive(!1), this.mKu(), this.ovt.CreateItems(e.GetOwner(), 0, this.CHt), this.ovt
+                .SetDragBeginCallback(this.sHt), this.ovt.SetMoveMultiFactor(50), this.ovt.SetPageLimitState(!
+                0), this.F7t = new FunctionBottomButtonItem_1.FunctionBottomButtonItem(this.GetButton(8)
+                    .RootUIComp, "FunctionMail"), this.V7t = new FunctionBottomButtonItem_1
+                .FunctionBottomButtonItem(this.GetButton(15)
+                    .RootUIComp, "FunctionNotice"), this._4_ = new FunctionBottomButtonItem_1
+                .FunctionBottomButtonItem(this.GetButton(20)
+                    .RootUIComp, "FunctionPhotograph"), this.KKd = new FunctionBottomButtonItem_1
+                .FunctionBottomButtonItem(this.GetButton(13)
+                    .RootUIComp, "FunctionSetting"), this.TCc = new PreDownloadButton_1.PreDownloadButtonItemB(
+                    this.GetButton(37)
+                    .RootUIComp), ModelManager_1.ModelManager.FunctionModel.IsOpen(10060)),
+            e = (this.GetButton(21)
+                .RootUIComp.SetRaycastTarget(e), this.$Vu(), this.gHt(), this.ovt.GetCurrentSelectIndex());
+        this.BNe(e), this.B7t.SetToggleSelectByIndex(e), Info_1.Info.IsHomeConsolePlatform() && (this.GetButton(
+                14)
+            ?.SetSelfInteractive(!1), this.GetSprite(36)
+            ?.SetUIActive(!1))
     }
     mKu() {
         var e = this.GetGridLayout(30),
             t = e.GetCellSize(),
             e = e.GetSpacing(),
             t = t.X + e.X,
-            e = this.THt().HorizontalGridNum * t;
-        this.GetItem(10)?.SetWidth(e)
+            e = this.THt()
+            .HorizontalGridNum * t;
+        this.GetItem(10)
+            ?.SetWidth(e)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CurWorldLevelChange, this.aHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSignChange, this.$At), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHeadIconChange, this.lHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCardChange, this.uHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBirthChange, this.mHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FunctionGridSelected, this.dHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerTitleChange, this.Gac), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResDownLoadStateRefresh, this.AF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate, this.Veu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFunctionViewShow)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CurWorldLevelChange, this.aHt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnSignChange, this.$At), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1.EventSystem.Add(EventDefine_1
+                .EEventName.OnHeadIconChange, this.lHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+                .OnCardChange, this.uHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBirthChange,
+                this.mHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FunctionGridSelected, this
+                .dHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerTitleChange, this.Gac),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResDownLoadStateRefresh, this.AF1),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate, this.Veu),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFunctionViewShow)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CurWorldLevelChange, this.aHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSignChange, this.$At), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHeadIconChange, this.lHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCardChange, this.uHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBirthChange, this.mHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerTitleChange, this.Gac), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FunctionGridSelected, this.dHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ResDownLoadStateRefresh, this.AF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate, this.Veu)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CurWorldLevelChange, this.aHt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnSignChange, this.$At), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.OnNameChange, this.XAt), EventSystem_1.EventSystem.Remove(
+                EventDefine_1.EEventName.OnHeadIconChange, this.lHt), EventSystem_1.EventSystem.Remove(
+                EventDefine_1.EEventName.OnCardChange, this.uHt), EventSystem_1.EventSystem.Remove(EventDefine_1
+                .EEventName.OnBirthChange, this.mHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .OnPlayerTitleChange, this.Gac), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .FunctionGridSelected, this.dHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .ResDownLoadStateRefresh, this.AF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .OnPreDownloadAvailableUpdate, this.Veu)
     }
     BNe(e) {
-        this.G7t.SetUIActive(0 < e), this.N7t.SetUIActive(e < this.ovt.GetDataLength() - 1), this.O7t.SetUIActive(this.fHt(e)), this.k7t.SetUIActive(this.pHt(e))
+        this.G7t.SetUIActive(0 < e), this.N7t.SetUIActive(e < this.ovt.GetDataLength() - 1), this.O7t
+            .SetUIActive(this.fHt(e)), this.k7t.SetUIActive(this.pHt(e))
     }
     $Vu() {
         let e = !0;
-        (CloudGameManager_1.CloudGameManager.IsCloudGame || Info_1.Info.IsPs5Platform() || Info_1.Info.IsXboxPlatform()) && (e = !1), this.GetButton(7).RootUIComp.SetUIActive(e)
+        (CloudGameManager_1.CloudGameManager.IsCloudGame || Info_1.Info.IsPs5Platform() || Info_1.Info
+            .IsXboxPlatform()) && (e = !1), this.GetButton(7)
+            .RootUIComp.SetUIActive(e)
     }
     fHt(i) {
         var r = [];
@@ -223,7 +286,8 @@ class FunctionView extends UiViewBase_1.UiViewBase {
         return !1
     }
     OnBeforeShow() {
-        this.vHt(), this.MHt(), this.K8e(), this.mWs(), this.PF1(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("FunctionView")
+        this.vHt(), this.MHt(), this.K8e(), this.mWs(), this.PF1(), GameSettingsDeviceRender_1
+            .GameSettingsDeviceRender.TemporaryDisableFrameGeneration("FunctionView")
     }
     OnAfterShow() {
         this.EHt(), this.DUd()
@@ -233,40 +297,53 @@ class FunctionView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeDestroy() {
         for (const e of this.ovt.GetItems()) this.AddChild(e);
-        this.B7t.Destroy(), this.F7t.Destroy(), this.V7t.Destroy(), this._4_.Destroy(), this.KKd.Destroy(), this.gLt.Destroy(), this.TCc.Destroy(), this.P31.EndShow(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("FunctionView")
+        this.B7t.Destroy(), this.F7t.Destroy(), this.V7t.Destroy(), this._4_.Destroy(), this.KKd.Destroy(), this
+            .gLt.Destroy(), this.TCc.Destroy(), this.P31.EndShow(), GameSettingsDeviceRender_1
+            .GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("FunctionView")
     }
     K8e() {
-        this.F7t.BindRedDot(), this.V7t.BindRedDot(), this._4_.BindRedDot(), this.KKd.BindRedDot(), this.TCc.BindRedDot(), RedDotController_1.RedDotController.BindRedDot("PersonalInfo", this.GetItem(34))
+        this.F7t.BindRedDot(), this.V7t.BindRedDot(), this._4_.BindRedDot(), this.KKd.BindRedDot(), this.TCc
+            .BindRedDot(), RedDotController_1.RedDotController.BindRedDot("PersonalInfo", this.GetItem(34))
     }
     Ovt() {
-        this.F7t.UnBindRedDot(), this.V7t.UnBindRedDot(), this._4_.UnBindRedDot(), this.KKd.UnBindRedDot(), this.TCc.UnBindRedDot(), RedDotController_1.RedDotController.UnBindGivenUi("PersonalInfo", this.GetItem(34))
+        this.F7t.UnBindRedDot(), this.V7t.UnBindRedDot(), this._4_.UnBindRedDot(), this.KKd.UnBindRedDot(), this
+            .TCc.UnBindRedDot(), RedDotController_1.RedDotController.UnBindGivenUi("PersonalInfo", this.GetItem(
+                34))
     }
     vHt() {
         this.K7e(), this.SHt(), this.hHt(), this._Ht(), this.cHt(), this.r9t(), this.yHt(), this.Gac()
     }
     K7e() {
         var e = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
     SHt() {
         var e, t = ModelManager_1.ModelManager.FunctionModel.GetPlayerLevel(),
-            t = (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), "PlayerLevelNum", t), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "UserId", ModelManager_1.ModelManager.FunctionModel.PlayerId), PlayerExpByPlayerLevel_1.configPlayerExpByPlayerLevel.GetConfig(t));
-        t?.LevelExp && (e = ModelManager_1.ModelManager.FunctionModel.GetPlayerExp(), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "ExpText", e, t.LevelExp), this.GetSprite(9).SetFillAmount(e / t.LevelExp))
+            t = (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), "PlayerLevelNum", t), LguiUtil_1.LguiUtil
+                .SetLocalText(this.GetText(1), "UserId", ModelManager_1.ModelManager.FunctionModel.PlayerId),
+                PlayerExpByPlayerLevel_1.configPlayerExpByPlayerLevel.GetConfig(t));
+        t?.LevelExp && (e = ModelManager_1.ModelManager.FunctionModel.GetPlayerExp(), LguiUtil_1.LguiUtil
+            .SetLocalText(this.GetText(5), "ExpText", e, t.LevelExp), this.GetSprite(9)
+            .SetFillAmount(e / t.LevelExp))
     }
     hHt() {
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "WorldLevelNum", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel)
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "WorldLevelNum", ModelManager_1.ModelManager
+            .WorldLevelModel.CurWorldLevel)
     }
     _Ht() {
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(4);
         const t = this.GetTexture(11);
         var e = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(e);
         void 0 !== e && (t.SetUIActive(!1), this.SetTextureShowUntilLoaded(e.GetRoleHeadIconCircle(), t, () => {
-            t.SetUIActive(!0)
-        }), e = ModelManager_1.ModelManager.PersonalModel.CheckCanShowPersonalTip(), this.GetItem(35).SetUIActive(e))
+                t.SetUIActive(!0)
+            }), e = ModelManager_1.ModelManager.PersonalModel.CheckCanShowPersonalTip(), this.GetItem(35)
+            .SetUIActive(e))
     }
     cHt() {
         var e = ModelManager_1.ModelManager.PersonalModel.GetCurCardId();
-        e && (e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e)) && this.SetTextureByPath(e.FunctionViewCardPath, this.GetTexture(23))
+        e && (e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e)) && this.SetTextureByPath(e
+            .FunctionViewCardPath, this.GetTexture(23))
     }
     r9t() {
         var e = ModelManager_1.ModelManager.PersonalModel.GetSignature(),
@@ -276,7 +353,10 @@ class FunctionView extends UiViewBase_1.UiViewBase {
     yHt() {
         var e, t = ModelManager_1.ModelManager.PersonalModel.GetBirthday(),
             i = this.GetText(26);
-        0 === t ? LguiUtil_1.LguiUtil.SetLocalText(i, "BirthDay", "--", "--") : (e = Math.floor(t / 100), t = t % 100, e = ConfigManager_1.ConfigManager.PersonalConfig.GetBirthLocalText(e, 1), t = ConfigManager_1.ConfigManager.PersonalConfig.GetBirthLocalText(t, 0), LguiUtil_1.LguiUtil.SetLocalText(i, "BirthDay", e, t))
+        0 === t ? LguiUtil_1.LguiUtil.SetLocalText(i, "BirthDay", "--", "--") : (e = Math.floor(t / 100), t =
+            t % 100, e = ConfigManager_1.ConfigManager.PersonalConfig.GetBirthLocalText(e, 1), t =
+            ConfigManager_1.ConfigManager.PersonalConfig.GetBirthLocalText(t, 0), LguiUtil_1.LguiUtil
+            .SetLocalText(i, "BirthDay", e, t))
     }
     IHt(e) {
         var t = this.GetItem(31),
@@ -289,7 +369,8 @@ class FunctionView extends UiViewBase_1.UiViewBase {
             t = e.length;
         this.ypt = [];
         let i = 0;
-        for (; t > i + this.j7t.TotalGridNumber;) this.ypt.push(e.slice(i, i + this.j7t.TotalGridNumber)), i += this.j7t.TotalGridNumber;
+        for (; t > i + this.j7t.TotalGridNumber;) this.ypt.push(e.slice(i, i + this.j7t.TotalGridNumber)), i +=
+            this.j7t.TotalGridNumber;
         this.ypt.push(e.slice(i, t));
         var r = Math.ceil(t / this.j7t.TotalGridNumber);
         this.B7t.RefreshTab(r), this.ovt.SetBoundDistance(0), this.ovt.ReloadView(r, this.ypt)
@@ -301,19 +382,31 @@ class FunctionView extends UiViewBase_1.UiViewBase {
         return n
     }
     mWs() {
-        var e, t = this.GetButton(32)?.RootUIComp;
-        ModelManager_1.ModelManager.GameModeModel.IsMulti ? (t?.SetUIActive(!0), e = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(ModelManager_1.ModelManager.FunctionModel.PlayerId)?.PingState, this.pOi(e)) : t?.SetUIActive(!1)
+        var e, t = this.GetButton(32)
+            ?.RootUIComp;
+        ModelManager_1.ModelManager.GameModeModel.IsMulti ? (t?.SetUIActive(!0), e = ModelManager_1.ModelManager
+            .OnlineModel.GetCurrentTeamListById(ModelManager_1.ModelManager.FunctionModel.PlayerId)
+            ?.PingState, this.pOi(e)) : t?.SetUIActive(!1)
     }
     pOi(e) {
         var t, i = this.GetSprite(33);
-        i.SetUIActive(!0), e === Protocol_1.Aki.Protocol.r7s.Proto_UNKNOWN ? (t = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalUnknown"), this.SetSpriteByPath(t, i, !1)) : e === Protocol_1.Aki.Protocol.r7s.Proto_GREAT ? (t = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalGreat"), this.SetSpriteByPath(t, i, !1)) : e === Protocol_1.Aki.Protocol.r7s.Proto_GOOD ? (t = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalGood"), this.SetSpriteByPath(t, i, !1)) : e === Protocol_1.Aki.Protocol.r7s.Proto_POOR && (t = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("SP_SignalPoor"), this.SetSpriteByPath(t, i, !1))
+        i.SetUIActive(!0), e === Protocol_1.Aki.Protocol.r7s.Proto_UNKNOWN ? (t = ConfigManager_1.ConfigManager
+                .UiResourceConfig?.GetResourcePath("SP_SignalUnknown"), this.SetSpriteByPath(t, i, !1)) : e ===
+            Protocol_1.Aki.Protocol.r7s.Proto_GREAT ? (t = ConfigManager_1.ConfigManager.UiResourceConfig
+                ?.GetResourcePath("SP_SignalGreat"), this.SetSpriteByPath(t, i, !1)) : e === Protocol_1.Aki
+            .Protocol.r7s.Proto_GOOD ? (t = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(
+                "SP_SignalGood"), this.SetSpriteByPath(t, i, !1)) : e === Protocol_1.Aki.Protocol.r7s
+            .Proto_POOR && (t = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(
+                "SP_SignalPoor"), this.SetSpriteByPath(t, i, !1))
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        if (1 < e.length || isNaN(Number(e[0]))) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "功能菜单聚焦引导的ExtraParam配置错误", ["configParams", e]);
+        if (1 < e.length || isNaN(Number(e[0]))) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16,
+            "功能菜单聚焦引导的ExtraParam配置错误", ["configParams", e]);
         else {
             var e = Number(e[0]),
                 t = this.LHt(e);
-            if (-1 === t) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "功能菜单聚焦引导的ExtraParam配置错误, 检查functionId", ["functionId", e]);
+            if (-1 === t) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16,
+                "功能菜单聚焦引导的ExtraParam配置错误, 检查functionId", ["functionId", e]);
             else {
                 this.ovt.AttachToIndex(t, !0);
                 t = this.H7t.get(t);
@@ -323,23 +416,36 @@ class FunctionView extends UiViewBase_1.UiViewBase {
                         t = t.GetButtonItem();
                         if (t) return [t, t]
                     }
-                } else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "功能菜单聚焦引导的ExtraParam配置错误, 检查functionId", ["functionId", e])
+                } else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16,
+                    "功能菜单聚焦引导的ExtraParam配置错误, 检查functionId", ["functionId", e])
             }
         }
     }
     MHt() {
-        this.GetButton(8).SetSelfInteractive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10020)), this.GetButton(12).SetSelfInteractive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10018)), this.GetButton(13).SetSelfInteractive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10019)), this.GetButton(15).SetSelfInteractive(ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() || PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn);
-        this.GetButton(20).SetSelfInteractive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10049));
-        var e = ModelManager_1.ModelManager.PreDownloadModel.IsPreDownloadAvailable() || ModelManager_1.ModelManager.PreDownloadModel.IsComplete();
-        this.GetButton(37)?.RootUIComp.SetUIActive(e)
+        this.GetButton(8)
+            .SetSelfInteractive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10020)), this.GetButton(12)
+            .SetSelfInteractive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10018)), this.GetButton(13)
+            .SetSelfInteractive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10019)), this.GetButton(15)
+            .SetSelfInteractive(ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ||
+                PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn);
+        this.GetButton(20)
+            .SetSelfInteractive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10049));
+        var e = ModelManager_1.ModelManager.PreDownloadModel.IsPreDownloadAvailable() || ModelManager_1
+            .ModelManager.PreDownloadModel.IsComplete();
+        this.GetButton(37)
+            ?.RootUIComp.SetUIActive(e)
     }
     DUd() {
         ControllerHolder_1.ControllerHolder.ParallelPackageController.TryShowParallelPackageUpdateConfirmBox(0)
     }
     EHt() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10, "功能开启界面Start阶段计算数据输出", ["剩余宽度", this.j7t.OffsetWidth], ["显示数量", this.j7t.TotalGridNumber]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10, "功能开启界面Start阶段计算数据输出", ["剩余宽度", this.j7t
+            .OffsetWidth
+        ], ["显示数量", this.j7t.TotalGridNumber]);
         var e = this.THt();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10, "功能开启界面AfterShow阶段计算数据输出", ["剩余宽度", e.OffsetWidth], ["显示数量", e.TotalGridNumber])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 10, "功能开启界面AfterShow阶段计算数据输出", ["剩余宽度", e
+            .OffsetWidth
+        ], ["显示数量", e.TotalGridNumber])
     }
     THt() {
         var e = this.GetItem(29),
@@ -362,7 +468,8 @@ class FunctionView extends UiViewBase_1.UiViewBase {
         }
     }
     PF1() {
-        ModelManager_1.ModelManager.SubPackageDownLoadModel.NeedShowBattleViewButton() ? (this.P31?.SetUiActive(!0), this.P31?.StartShow()) : (this.P31?.SetUiActive(!1), this.P31?.EndShow())
+        ModelManager_1.ModelManager.SubPackageDownLoadModel.NeedShowBattleViewButton() ? (this.P31?.SetUiActive(
+            !0), this.P31?.StartShow()) : (this.P31?.SetUiActive(!1), this.P31?.EndShow())
     }
 }
 exports.FunctionView = FunctionView;

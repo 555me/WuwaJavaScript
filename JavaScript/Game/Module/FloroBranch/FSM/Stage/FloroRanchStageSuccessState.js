@@ -11,7 +11,10 @@ class FloroRanchStageSuccessState extends FloroRanchStateBase_1.FloroRanchStateB
             o = e.ActivityId,
             e = e.SubInstanceId;
         FloroRanchController_1.FloroRanchController.SendFloroRanchSettleDataRequest(o, e, e => {
-            e?.yQu ? e.H4u.j1u ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.OpenAndRecordView("FloroRanchDungeonEndlessSettleView", e) : ModelManager_1.ModelManager.FloroRanchGamePlayModel.OpenAndRecordView("FloroRanchDungeonSuccessSettleView", e) : ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!0)
+            e?.yQu ? e.H4u.j1u ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.OpenAndRecordView(
+                    "FloroRanchDungeonEndlessSettleView", e) : ModelManager_1.ModelManager
+                .FloroRanchGamePlayModel.OpenAndRecordView("FloroRanchDungeonSuccessSettleView", e) :
+                ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!0)
         })
     }
 }

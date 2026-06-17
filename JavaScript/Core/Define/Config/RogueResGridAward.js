@@ -13,7 +13,8 @@ class RogueResGridAward {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRogueResGridAward(t, s) {
-        return (s || new RogueResGridAward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RogueResGridAward)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

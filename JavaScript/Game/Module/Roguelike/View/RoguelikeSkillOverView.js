@@ -27,7 +27,10 @@ class RoguelikeSkillDesc extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var e;
-        this.Data && (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeDescConfig(this.Data.Describe), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.BaseDesc, ...e.Params), this.Index % 2 == 1 && (this.GetSprite(2).useChangeColor = !0), this.SetTextureByPath(e.TalentIcon, this.GetTexture(0)))
+        this.Data && (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeDescConfig(this.Data
+                .Describe), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.BaseDesc, ...e.Params),
+            this.Index % 2 == 1 && (this.GetSprite(2)
+                .useChangeColor = !0), this.SetTextureByPath(e.TalentIcon, this.GetTexture(0)))
     }
 }
 exports.RoguelikeSkillDesc = RoguelikeSkillDesc;
@@ -45,9 +48,10 @@ class RoguelikeSkillOverView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(1)), this.CaptionItem.SetCloseCallBack(() => {
-            UiManager_1.UiManager.CloseView(this.Info.Name)
-        }), await this.InitDescItem()
+        this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(1)), this.CaptionItem
+            .SetCloseCallBack(() => {
+                UiManager_1.UiManager.CloseView(this.Info.Name)
+            }), await this.InitDescItem()
     }
     OnBeforeDestroy() {
         this.SkillDescItemList = []
@@ -55,13 +59,22 @@ class RoguelikeSkillOverView extends UiViewBase_1.UiViewBase {
     async InitDescItem() {
         let s = 0;
         const r = [];
-        Array.from(ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap).sort((e, i) => {
-            e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeById(e[0]), i = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeById(i[0]);
-            return e.TalentType !== i.TalentType ? e.TalentType - i.TalentType : e.Id - i.Id
-        }).forEach(e => {
-            var i, t;
-            1 <= e[1] && (i = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(2), this.GetItem(3)), t = new RoguelikeSkillDesc, s += 1, t.Index = s, t.Data = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeById(e[0]), this.SkillDescItemList.push(t), r.push(t.CreateThenShowByActorAsync(i.GetOwner())))
-        }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Roguelike_SkillNumOverView_Title", s, ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.size), this.GetItem(2).SetUIActive(!1), this.GetItem(4).SetUIActive(0 === s), await Promise.all(r)
+        Array.from(ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap)
+            .sort((e, i) => {
+                e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeById(e[0]), i =
+                    ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeById(i[0]);
+                return e.TalentType !== i.TalentType ? e.TalentType - i.TalentType : e.Id - i.Id
+            })
+            .forEach(e => {
+                var i, t;
+                1 <= e[1] && (i = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(2), this.GetItem(3)), t =
+                    new RoguelikeSkillDesc, s += 1, t.Index = s, t.Data = ConfigManager_1.ConfigManager
+                    .RoguelikeConfig.GetRogueTalentTreeById(e[0]), this.SkillDescItemList.push(t), r
+                    .push(t.CreateThenShowByActorAsync(i.GetOwner())))
+            }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Roguelike_SkillNumOverView_Title", s,
+                ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.size), this.GetItem(2)
+            .SetUIActive(!1), this.GetItem(4)
+            .SetUIActive(0 === s), await Promise.all(r)
     }
 }
 exports.RoguelikeSkillOverView = RoguelikeSkillOverView;

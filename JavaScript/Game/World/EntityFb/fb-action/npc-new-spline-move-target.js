@@ -11,10 +11,12 @@ class NpcNewSplineMoveTarget {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsNpcNewSplineMoveTarget(e, t) {
-        return (t || new NpcNewSplineMoveTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new NpcNewSplineMoveTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsNpcNewSplineMoveTarget(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new NpcNewSplineMoveTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new NpcNewSplineMoveTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class NpcNewSplineMoveTarget {
         return e.endObject()
     }
     static createNpcNewSplineMoveTarget(e, t, i) {
-        return NpcNewSplineMoveTarget.startNpcNewSplineMoveTarget(e), NpcNewSplineMoveTarget.addType(e, t), NpcNewSplineMoveTarget.addNpcId(e, i), NpcNewSplineMoveTarget.endNpcNewSplineMoveTarget(e)
+        return NpcNewSplineMoveTarget.startNpcNewSplineMoveTarget(e), NpcNewSplineMoveTarget.addType(e, t),
+            NpcNewSplineMoveTarget.addNpcId(e, i), NpcNewSplineMoveTarget.endNpcNewSplineMoveTarget(e)
     }
 }
 exports.NpcNewSplineMoveTarget = NpcNewSplineMoveTarget;

@@ -17,7 +17,8 @@ class NetworkDetectionSelectServerDynItem extends UiPanelBase_1.UiPanelBase {
         return this.eqe.Set(t.GetWidth(), t.GetHeight()), this.eqe.ToUeVector2D(!0)
     }
     GetUsingItem() {
-        return this.GetRootItem().GetOwner()
+        return this.GetRootItem()
+            .GetOwner()
     }
     ClearItem() {}
 }

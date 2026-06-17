@@ -12,10 +12,12 @@ class BvbAiGetBestSwapData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBvbAiGetBestSwapData(t, a) {
-        return (a || new BvbAiGetBestSwapData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BvbAiGetBestSwapData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbAiGetBestSwapData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbAiGetBestSwapData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbAiGetBestSwapData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,10 @@ class BvbAiGetBestSwapData {
         return t.endObject()
     }
     static createBvbAiGetBestSwapData(t, a, e, s, i, r) {
-        return BvbAiGetBestSwapData.startBvbAiGetBestSwapData(t), BvbAiGetBestSwapData.addType(t, a), BvbAiGetBestSwapData.addHandCard1StoredType(t, e), BvbAiGetBestSwapData.addHandCard1Stored(t, s), BvbAiGetBestSwapData.addHandCard2StoredType(t, i), BvbAiGetBestSwapData.addHandCard2Stored(t, r), BvbAiGetBestSwapData.endBvbAiGetBestSwapData(t)
+        return BvbAiGetBestSwapData.startBvbAiGetBestSwapData(t), BvbAiGetBestSwapData.addType(t, a),
+            BvbAiGetBestSwapData.addHandCard1StoredType(t, e), BvbAiGetBestSwapData.addHandCard1Stored(t, s),
+            BvbAiGetBestSwapData.addHandCard2StoredType(t, i), BvbAiGetBestSwapData.addHandCard2Stored(t, r),
+            BvbAiGetBestSwapData.endBvbAiGetBestSwapData(t)
     }
 }
 exports.BvbAiGetBestSwapData = BvbAiGetBestSwapData;

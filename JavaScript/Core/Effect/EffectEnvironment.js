@@ -9,7 +9,8 @@ class EffectEnvironment {
         return this.Lgl
     }
     static set GlobalTimeScale(t) {
-        this.Lgl !== t && (this.Lgl = t, this.OpenTickOptimize && cpp_1.FKuroEffectSystemInterface.UpdateGlobalTimeScale(t), this.OpenCppOptimize) && cpp_1.FEffectSystem.SetGlobalTimeScale(t)
+        this.Lgl !== t && (this.Lgl = t, this.OpenTickOptimize && cpp_1.FKuroEffectSystemInterface
+            .UpdateGlobalTimeScale(t), this.OpenCppOptimize) && cpp_1.FEffectSystem.SetGlobalTimeScale(t)
     }
     static get DisableOtherEffect() {
         return this.qdc
@@ -21,7 +22,8 @@ class EffectEnvironment {
         return this.Gdc
     }
     static set EffectQualityBiasRemote(t) {
-        this.Gdc !== t && (this.Gdc = t, this.OpenCppOptimize) && cpp_1.FEffectSystem.OnEffectQualityBiasRemoteChange(t)
+        this.Gdc !== t && (this.Gdc = t, this.OpenCppOptimize) && cpp_1.FEffectSystem
+            .OnEffectQualityBiasRemoteChange(t)
     }
     static get OpenTickOptimize() {
         return !Info_1.Info.IsInEditorTick() && this.f0l
@@ -32,5 +34,9 @@ class EffectEnvironment {
     static Tick(t, e) {
         this.GameTimeInSeconds += .001 * t
     }
-}(exports.EffectEnvironment = EffectEnvironment).GameTimeInSeconds = 0, EffectEnvironment.Lgl = 1, EffectEnvironment.UseLog = !0, EffectEnvironment.qdc = !1, EffectEnvironment.UsePool = !0, EffectEnvironment.Gdc = -1, EffectEnvironment.CloseEffectSubStat = !0, EffectEnvironment.OpenVisibilityOptimize = !0, EffectEnvironment.OpenDistanceOptimize = !0, EffectEnvironment.OpenCppOptimize = !0, EffectEnvironment.f0l = !0;
+}(exports.EffectEnvironment = EffectEnvironment)
+.GameTimeInSeconds = 0, EffectEnvironment.Lgl = 1, EffectEnvironment.UseLog = !0, EffectEnvironment.qdc = !1,
+    EffectEnvironment.UsePool = !0, EffectEnvironment.Gdc = -1, EffectEnvironment.CloseEffectSubStat = !0,
+    EffectEnvironment.OpenVisibilityOptimize = !0, EffectEnvironment.OpenDistanceOptimize = !0, EffectEnvironment
+    .OpenCppOptimize = !0, EffectEnvironment.f0l = !0;
 //# sourceMappingURL=EffectEnvironment.js.map

@@ -15,17 +15,26 @@ const UE = require("ue"),
     TrapDefenseBuildingDevelopDragDataItem_1 = require("./TrapDefenseBuildingDevelopDragDataItem");
 class TrapDefenseBuildingDevelopBottomItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.IsInDungeon = e, this.Layout = void 0, this.DataList = [], this.MenuData = void 0, this.CurSelectedIndex = 0, this.HasInit = !1, this.ezc = () => {
-            ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.EquipOrgan(this.CurSelectedIndex, this.MenuData)
-        }, this.B0d = () => {
-            ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.QuickEquipOrgan()
-        }, this.Kwi = e => {
-            var t = e.GetSlotData();
-            t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseBuildingBottomSelectUpdate, t), this.CurSelectedIndex = e.GetIndex(), t === this.MenuData ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "TowerDefense_Battle_Unload") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.uKd(t)), this.Layout.DeselectCurrentGridProxy(), this.Layout?.SelectGridProxy(this.CurSelectedIndex)
-        }, this.Lke = e => this.HasInit ? this.CurSelectedIndex !== e.GetIndex() : this.HasInit = !0, this.Bqe = () => {
-            var e = new TrapDefenseBuildingDevelopBottomGrid;
-            return e.OnClickCb = this.Kwi, e.CanExecuteChangeCb = this.Lke, e
-        }, this.xtd = () => new TrapDefenseBuildingDevelopDragDataItem_1.TrapDefenseBuildingDevelopDragDataItem
+        super(), this.IsInDungeon = e, this.Layout = void 0, this.DataList = [], this.MenuData = void 0, this
+            .CurSelectedIndex = 0, this.HasInit = !1, this.ezc = () => {
+                ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.EquipOrgan(this
+                    .CurSelectedIndex, this.MenuData)
+            }, this.B0d = () => {
+                ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.QuickEquipOrgan()
+            }, this.Kwi = e => {
+                var t = e.GetSlotData();
+                t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                        .TrapDefenseBuildingBottomSelectUpdate, t), this.CurSelectedIndex = e.GetIndex(), t ===
+                    this.MenuData ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4),
+                        "TowerDefense_Battle_Unload") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4),
+                        this.uKd(t)), this.Layout.DeselectCurrentGridProxy(), this.Layout?.SelectGridProxy(this
+                        .CurSelectedIndex)
+            }, this.Lke = e => this.HasInit ? this.CurSelectedIndex !== e.GetIndex() : this.HasInit = !0, this
+            .Bqe = () => {
+                var e = new TrapDefenseBuildingDevelopBottomGrid;
+                return e.OnClickCb = this.Kwi, e.CanExecuteChangeCb = this.Lke, e
+            }, this.xtd = () => new TrapDefenseBuildingDevelopDragDataItem_1
+            .TrapDefenseBuildingDevelopDragDataItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,19 +51,31 @@ class TrapDefenseBuildingDevelopBottomItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e;
-        this.GetItem(0)?.SetUIActive(this.IsInDungeon), this.IsInDungeon && (this.Layout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.Bqe), this.DataList = ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.GetSlotData(), await this.Layout.RefreshByDataAsync(this.DataList, !0), this.Layout.SelectGridProxy(0, !0), e = 0 < (e = ModelManager_1.ModelManager.TrapDefenseModel.GetCurInstToLevelData()).Config.RecommendBuildingType.length || 0 < e.Config.RecommendAuxiliaryType.length, this.GetButton(3)?.RootUIComp.SetUIActive(e))
+        this.GetItem(0)
+            ?.SetUIActive(this.IsInDungeon), this.IsInDungeon && (this.Layout = new GenericLayout_1
+                .GenericLayout(this.GetHorizontalLayout(1), this.Bqe), this.DataList = ModelManager_1
+                .ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.GetSlotData(), await this.Layout
+                .RefreshByDataAsync(this.DataList, !0), this.Layout.SelectGridProxy(0, !0), e = 0 < (e =
+                    ModelManager_1.ModelManager.TrapDefenseModel.GetCurInstToLevelData())
+                .Config.RecommendBuildingType.length || 0 < e.Config.RecommendAuxiliaryType.length, this
+                .GetButton(3)
+                ?.RootUIComp.SetUIActive(e))
     }
     CheckCurSlotEmpty() {
         return this.DataList[this.CurSelectedIndex].GetSlotData()
     }
     SetMenuSelectedData(e) {
-        (this.MenuData = e) === this.DataList[this.CurSelectedIndex].GetSlotData() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "TowerDefense_Battle_Unload") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.uKd(e))
+        (this.MenuData = e) === this.DataList[this.CurSelectedIndex].GetSlotData() ? LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(4), "TowerDefense_Battle_Unload") : LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(4), this.uKd(e))
     }
     UpdateSlot() {
         for (const e of this.Layout.GetLayoutItemList()) e.UpdateData()
     }
     UpdateEquipTxt() {
-        this.DataList[this.CurSelectedIndex].GetSlotData() === this.MenuData ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "TowerDefense_Battle_Unload") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.uKd(this.MenuData))
+        this.DataList[this.CurSelectedIndex].GetSlotData() === this.MenuData ? LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(4), "TowerDefense_Battle_Unload") : LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(4), this.uKd(this.MenuData))
     }
     uKd(e) {
         return !e || e.IsBuilding ? "TowerDefense_Battle_Equip" : "TowerDefense_Battle_Equip_Auxiliary"
@@ -63,7 +84,8 @@ class TrapDefenseBuildingDevelopBottomItem extends UiPanelBase_1.UiPanelBase {
         var e = [];
         for (const s of this.Layout.GetLayoutItemList()) {
             var t = s.GetDataItem(),
-                i = new CommonDragLogic_1.CommonDragItemLogic(t.GetRootItem(), t.GetDragComp(), s.GridIndex, this.xtd);
+                i = new CommonDragLogic_1.CommonDragItemLogic(t.GetRootItem(), t.GetDragComp(), s.GridIndex,
+                    this.xtd);
             t.SetDragLogic(i), e.push(i)
         }
         return e
@@ -77,7 +99,8 @@ class TrapDefenseBuildingDevelopBottomItem extends UiPanelBase_1.UiPanelBase {
 exports.TrapDefenseBuildingDevelopBottomItem = TrapDefenseBuildingDevelopBottomItem;
 class TrapDefenseBuildingDevelopBottomGrid extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnClickCb = void 0, this.CanExecuteChangeCb = void 0, this.Data = void 0, this.DataItem = void 0
+        super(...arguments), this.OnClickCb = void 0, this.CanExecuteChangeCb = void 0, this.Data = void 0, this
+            .DataItem = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -85,7 +108,10 @@ class TrapDefenseBuildingDevelopBottomGrid extends GridProxyAbstract_1.GridProxy
         ]
     }
     async OnBeforeStartAsync() {
-        this.DataItem = new TrapDefenseBuildingDevelopBottomInfoItem_1.TrapDefenseBuildingDevelopBottomInfoItem, this.DataItem.OnClickCb = this.OnClickCb, this.DataItem.CanExecuteChangeCb = this.CanExecuteChangeCb, await this.DataItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.DataItem = new TrapDefenseBuildingDevelopBottomInfoItem_1.TrapDefenseBuildingDevelopBottomInfoItem,
+            this.DataItem.OnClickCb = this.OnClickCb, this.DataItem.CanExecuteChangeCb = this
+            .CanExecuteChangeCb, await this.DataItem.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     OnBeforeDestroy() {
         this.DataItem = void 0

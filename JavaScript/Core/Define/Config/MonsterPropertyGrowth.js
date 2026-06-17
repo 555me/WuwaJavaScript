@@ -49,7 +49,8 @@ class MonsterPropertyGrowth {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsMonsterPropertyGrowth(t, r) {
-        return (r || new MonsterPropertyGrowth).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new MonsterPropertyGrowth)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

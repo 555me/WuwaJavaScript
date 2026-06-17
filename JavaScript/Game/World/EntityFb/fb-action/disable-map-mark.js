@@ -11,10 +11,12 @@ class DisableMapMark {
         return this.bb_pos = a, this.bb = t, this
     }
     static getRootAsDisableMapMark(a, t) {
-        return (t || new DisableMapMark).__init(a.readInt32(a.position()) + a.position(), a)
+        return (t || new DisableMapMark)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsDisableMapMark(a, t) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableMapMark).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableMapMark)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class DisableMapMark {
         return a.endObject()
     }
     static createDisableMapMark(a, t, s) {
-        return DisableMapMark.startDisableMapMark(a), DisableMapMark.addType(a, t), DisableMapMark.addMarkId(a, s), DisableMapMark.endDisableMapMark(a)
+        return DisableMapMark.startDisableMapMark(a), DisableMapMark.addType(a, t), DisableMapMark.addMarkId(a, s),
+            DisableMapMark.endDisableMapMark(a)
     }
 }
 exports.DisableMapMark = DisableMapMark;

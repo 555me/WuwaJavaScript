@@ -6,7 +6,8 @@ const EntitySystem_1 = require("../../../Core/Entity/EntitySystem"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionCheckFanIsNotRotating extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, t) {
-        return !!e && (e = e.EntityId, !!(e = EntitySystem_1.EntitySystem.GetComponent(e, 165))) && !e.IsRotating
+        return !!e && (e = e.EntityId, !!(e = EntitySystem_1.EntitySystem.GetComponent(e, 165))) && !e
+            .IsRotating
     }
 }
 exports.LevelConditionCheckFanIsNotRotating = LevelConditionCheckFanIsNotRotating;

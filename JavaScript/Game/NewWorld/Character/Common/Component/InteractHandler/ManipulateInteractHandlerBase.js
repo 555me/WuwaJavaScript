@@ -8,15 +8,19 @@ class ManipulateInteractHandlerBase {
         this.Context = t
     }
     ApplyInteractBuff() {
-        var t = this.Context.ActorComp.CreatureData.GetRoleConfig().RoleBody;
-        this.Context.CurBuffId = "MaleXL" === t ? CharacterBuffIds_1.buffId.ManipulateInteractBuffIdMaleX : CharacterBuffIds_1.buffId.ManipulateInteractBuffId, this.Context.BuffComp.AddBuff(this.Context.CurBuffId, {
-            InstigatorId: this.Context.CreatureDataComp.GetCreatureDataId(),
-            Level: 1,
-            Reason: "[CharacterManipulateInteractComponent]"
-        })
+        var t = this.Context.ActorComp.CreatureData.GetRoleConfig()
+            .RoleBody;
+        this.Context.CurBuffId = "MaleXL" === t ? CharacterBuffIds_1.buffId.ManipulateInteractBuffIdMaleX :
+            CharacterBuffIds_1.buffId.ManipulateInteractBuffId, this.Context.BuffComp.AddBuff(this.Context
+                .CurBuffId, {
+                    InstigatorId: this.Context.CreatureDataComp.GetCreatureDataId(),
+                    Level: 1,
+                    Reason: "[CharacterManipulateInteractComponent]"
+                })
     }
     RemoveInteractBuffImmediate() {
-        this.Context.BuffComp && this.Context.CurBuffId && (this.Context.BuffComp.RemoveBuff(this.Context.CurBuffId, -1, "[CharacterManipulateInteractComponent]"), this.Context.CurBuffId = void 0)
+        this.Context.BuffComp && this.Context.CurBuffId && (this.Context.BuffComp.RemoveBuff(this.Context.CurBuffId,
+            -1, "[CharacterManipulateInteractComponent]"), this.Context.CurBuffId = void 0)
     }
 }
 exports.ManipulateInteractHandlerBase = ManipulateInteractHandlerBase;

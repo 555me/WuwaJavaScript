@@ -12,7 +12,10 @@ class SequentialRoundStepExecutor {
         if (i) {
             for (const s of o) {
                 if (this.ek0() !== e) return void this.tk0();
-                if (i.includes(s) && (this.tk0(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "开始行动", ["type", s.Type], ["id", s.Id]), await s.ExecuteAction(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "结束行动", ["type", s.Type], ["id", s.Id]), this.w00(e))) return void this.tk0()
+                if (i.includes(s) && (this.tk0(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "开始行动", [
+                        "type", s.Type
+                    ], ["id", s.Id]), await s.ExecuteAction(), Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+                        "WuWaGo", 18, "结束行动", ["type", s.Type], ["id", s.Id]), this.w00(e))) return void this.tk0()
             }
             this.tk0()
         }

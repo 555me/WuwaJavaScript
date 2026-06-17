@@ -15,16 +15,21 @@ const UE = require("ue"),
     wheelTowerDiffList = [0, 1];
 class WheelTowerLimitRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.uzg = void 0, this.czg = void 0, this.T8e = void 0, this.Lhd = void 0, this.ouf = !1, this.pqe = (e, i) => {
-            this.Lhd && this.Lhd.SetToggleStateForce(0), this.Lhd = i, this.Lhd.SetToggleStateForce(1), this.ouf = 1 === e, this.nuf()
-        }, this.rOe = () => {
-            var e = new WheelTowerLimitRewardItem_1.WheelTowerLimitRewardItem;
-            return e.SetOnClickReceiveCallback(this.suf), e
-        }, this.suf = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestTaskReceive(this.ouf).then(() => {
-                this.uzg.Refresh(wheelTowerDiffList[0]), this.czg.Refresh(wheelTowerDiffList[1]), this.nuf()
-            })
-        }
+        super(...arguments), this.Qyi = void 0, this.uzg = void 0, this.czg = void 0, this.T8e = void 0, this
+            .Lhd = void 0, this.ouf = !1, this.pqe = (e, i) => {
+                this.Lhd && this.Lhd.SetToggleStateForce(0), this.Lhd = i, this.Lhd.SetToggleStateForce(1), this
+                    .ouf = 1 === e, this.nuf()
+            }, this.rOe = () => {
+                var e = new WheelTowerLimitRewardItem_1.WheelTowerLimitRewardItem;
+                return e.SetOnClickReceiveCallback(this.suf), e
+            }, this.suf = () => {
+                ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestTaskReceive(this
+                        .ouf)
+                    .then(() => {
+                        this.uzg.Refresh(wheelTowerDiffList[0]), this.czg.Refresh(wheelTowerDiffList[1]),
+                            this.nuf()
+                    })
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,15 +43,26 @@ class WheelTowerLimitRewardView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.uzg = new WheelTowerLimitRewardTabItem_1.WheelTowerLimitRewardTabItem, this.czg = new WheelTowerLimitRewardTabItem_1.WheelTowerLimitRewardTabItem, await Promise.all([this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.uzg.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.czg.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]), this.uzg.SetToggleClickCallback(this.pqe), this.czg.SetToggleClickCallback(this.pqe), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.rOe, void 0)
+        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.uzg = new WheelTowerLimitRewardTabItem_1
+            .WheelTowerLimitRewardTabItem, this.czg = new WheelTowerLimitRewardTabItem_1
+            .WheelTowerLimitRewardTabItem, await Promise.all([this.Qyi.CreateThenShowByActorAsync(this.GetItem(
+                    0)
+                .GetOwner()), this.uzg.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner()), this.czg.CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner())]), this.uzg.SetToggleClickCallback(this.pqe), this.czg.SetToggleClickCallback(this
+                .pqe), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(4), this.rOe, void 0)
     }
     OnStart() {
-        this.uzg.Refresh(wheelTowerDiffList[0]), this.czg.Refresh(wheelTowerDiffList[1]), this.uzg.SetToggleStateForce(!0, !0), this.Qyi.SetCloseCallBack(() => {
-            this.CloseMe()
-        })
+        this.uzg.Refresh(wheelTowerDiffList[0]), this.czg.Refresh(wheelTowerDiffList[1]), this.uzg
+            .SetToggleStateForce(!0, !0), this.Qyi.SetCloseCallBack(() => {
+                this.CloseMe()
+            })
     }
     OnTick(e) {
-        var [i, t] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(ModelManager_1.ModelManager.WheelTowerModel.ActivityData, MultiTextLang_1.configMultiTextLang.GetLocalTextNew("WheelTower_LimitReward_RemainTime")), r = this.GetText(6);
+        var [i, t] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(ModelManager_1
+            .ModelManager.WheelTowerModel.ActivityData, MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "WheelTower_LimitReward_RemainTime")), r = this.GetText(6);
         r?.SetUIActive(i), i && r?.SetText(t)
     }
     nuf() {

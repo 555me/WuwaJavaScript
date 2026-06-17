@@ -15,7 +15,10 @@ class AchievementSmallItem extends GridProxyAbstract_1.GridProxyAbstract {
             e === this.iqe?.GetId() && this.Hqe(this.iqe)
         }, this.nqe = () => {
             var e;
-            this.iqe && (e = ModelManager_1.ModelManager.AchievementModel.GetAchievementGroupData(this.iqe.GetGroupId()), e = ModelManager_1.ModelManager.AchievementModel.GetCategory(e.GetCategory()), AchievementController_1.AchievementController.OpenAchievementDetailView(e.GetId(), this.iqe.GetGroupId(), this.iqe.GetId()))
+            this.iqe && (e = ModelManager_1.ModelManager.AchievementModel.GetAchievementGroupData(this.iqe
+                    .GetGroupId()), e = ModelManager_1.ModelManager.AchievementModel.GetCategory(e
+                    .GetCategory()), AchievementController_1.AchievementController
+                .OpenAchievementDetailView(e.GetId(), this.iqe.GetGroupId(), this.iqe.GetId()))
         }
     }
     OnRegisterComponent() {
@@ -46,10 +49,19 @@ class AchievementSmallItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Hqe(e) {
         var t = e.GetFinishState(),
-            e = (this.GetText(0).SetText(e.GetTitle()), this.GetItem(3).SetUIActive(e.RedPoint()), this.GetItem(2).SetUIActive(1 === t), this.GetItem(4).SetUIActive(1 === t), this.GetItem(5).SetUIActive(2 === t), ModelManager_1.ModelManager.AchievementModel.GetAchievementGroupData(this.iqe.GetGroupId()));
-        StringUtils_1.StringUtils.IsEmpty(e.GetSmallIcon()) || this.SetTextureByPath(e.GetSmallIcon(), this.GetTexture(1), void 0, () => {
-            this.GetUiTextureTransitionComponent(7).SetAllStateTexture(this.GetTexture(1).GetTexture())
-        })
+            e = (this.GetText(0)
+                .SetText(e.GetTitle()), this.GetItem(3)
+                .SetUIActive(e.RedPoint()), this.GetItem(2)
+                .SetUIActive(1 === t), this.GetItem(4)
+                .SetUIActive(1 === t), this.GetItem(5)
+                .SetUIActive(2 === t), ModelManager_1.ModelManager.AchievementModel.GetAchievementGroupData(this
+                    .iqe.GetGroupId()));
+        StringUtils_1.StringUtils.IsEmpty(e.GetSmallIcon()) || this.SetTextureByPath(e.GetSmallIcon(), this
+            .GetTexture(1), void 0, () => {
+                this.GetUiTextureTransitionComponent(7)
+                    .SetAllStateTexture(this.GetTexture(1)
+                        .GetTexture())
+            })
     }
     OnBeforeDestroy() {
         this.RemoveEventListener()

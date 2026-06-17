@@ -9,20 +9,24 @@ class ProxyLruMap {
         this._7 = new Map, this.B7 = void 0, this.B7 = t
     }
     Add(t, e, r, i = void 0) {
-        this._7.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "池中已存在该种类", ["category", t]) : this._7.set(t, new ProxyLru_1.ProxyLru(e, r, i))
+        this._7.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "池中已存在该种类", ["category", t]) : this._7
+            .set(t, new ProxyLru_1.ProxyLru(e, r, i))
     }
     Remove(t) {
         var e = this.b7(t);
         e && (this._7.delete(t), e.Clear(), this.B7?.(t))
     }
     Create(t, e) {
-        return this.b7(t)?.Create(e)
+        return this.b7(t)
+            ?.Create(e)
     }
     Get(t, e) {
-        return this.b7(t)?.Get(e)
+        return this.b7(t)
+            ?.Get(e)
     }
     Put(t, e) {
-        this.b7(t)?.Put(e) && this.B7?.(t)
+        this.b7(t)
+            ?.Put(e) && this.B7?.(t)
     }
     GetEnable(t) {
         t = this.b7(t);

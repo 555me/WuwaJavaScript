@@ -12,9 +12,12 @@ class GuessJokerShuffleCardsAction extends GuessJokerActionBase_1.GuessJokerActi
     OnStart() {
         const e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
         var s;
-        !e || !(s = e.GetPositionPanel(this.l$t)) || s.CardItemList.length <= 1 ? this.Done = !0 : (Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "【action】开始洗牌动画：" + this.l$t), e.ClearAllCardsChecking(), s.ShuffleCardsWithAnimation(() => {
-            e.UpdateCardItemsHierarchyIndex(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "【action】洗牌动画完成"), this.Done = !0
-        }))
+        !e || !(s = e.GetPositionPanel(this.l$t)) || s.CardItemList.length <= 1 ? this.Done = !0 : (Log_1.Log
+            .CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "【action】开始洗牌动画：" + this.l$t), e
+            .ClearAllCardsChecking(), s.ShuffleCardsWithAnimation(() => {
+                e.UpdateCardItemsHierarchyIndex(), Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                    "GuessJokerCard", 78, "【action】洗牌动画完成"), this.Done = !0
+            }))
     }
 }
 exports.GuessJokerShuffleCardsAction = GuessJokerShuffleCardsAction;

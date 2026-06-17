@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionSetJigsawFoundation = exports.unionToUnionSetJigsawFoundation = exports.UnionSetJigsawFoundation = void 0;
+        value: !0
+    }), exports.unionListToUnionSetJigsawFoundation = exports.unionToUnionSetJigsawFoundation = exports
+    .UnionSetJigsawFoundation = void 0;
 const set_piece_state_js_1 = require("../fb-action/set-piece-state.js");
 var UnionSetJigsawFoundation;
 
@@ -25,7 +26,9 @@ function unionListToUnionSetJigsawFoundation(e, t, n) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.SetPieceState = 1] = "SetPieceState"
-}(UnionSetJigsawFoundation = exports.UnionSetJigsawFoundation || (exports.UnionSetJigsawFoundation = {})), exports.unionToUnionSetJigsawFoundation = unionToUnionSetJigsawFoundation, exports.unionListToUnionSetJigsawFoundation = unionListToUnionSetJigsawFoundation;
+}(UnionSetJigsawFoundation = exports.UnionSetJigsawFoundation || (exports.UnionSetJigsawFoundation = {})), exports
+    .unionToUnionSetJigsawFoundation = unionToUnionSetJigsawFoundation, exports.unionListToUnionSetJigsawFoundation =
+    unionListToUnionSetJigsawFoundation;
 //# sourceMappingURL=union-set-jigsaw-foundation.js.map

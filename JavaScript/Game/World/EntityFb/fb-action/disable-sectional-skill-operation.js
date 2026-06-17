@@ -12,10 +12,13 @@ class DisableSectionalSkillOperation {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsDisableSectionalSkillOperation(i, t) {
-        return (t || new DisableSectionalSkillOperation).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new DisableSectionalSkillOperation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsDisableSectionalSkillOperation(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableSectionalSkillOperation).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new DisableSectionalSkillOperation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +30,8 @@ class DisableSectionalSkillOperation {
     }
     disableExploreSkill(i) {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? (i || new disable_explore_skill_js_1.DisableExploreSkill).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (i || new disable_explore_skill_js_1.DisableExploreSkill)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     disableSkillWheel() {
         var i = this.bb.__offset(this.bb_pos, 10);

@@ -34,35 +34,49 @@ class ActivityTitleTypeA extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SetSubTitleVisible(!1), this.GetExtendToggle(5).RootUIComp.SetUIActive(!1)
+        this.SetSubTitleVisible(!1), this.GetExtendToggle(5)
+            .RootUIComp.SetUIActive(!1)
     }
     SetActivityBaseData(t) {
         t && (this.CNe = t, this.pwm())
     }
     pwm() {
         var t, i, e;
-        this.CNe && ((t = this.CNe.LocalConfig) && (i = 1 <= t.ShowActTypeIds.length, e = 2 <= t.ShowActTypeIds.length, i) ? (this.GetExtendToggle(5).RootUIComp.SetUIActive(!0), this.GetItem(6).SetUIActive(i), this.GetItem(9).SetUIActive(e), i && t.ShowActTypeIds[0] && (this.Kwm = t.ShowActTypeIds[0], this.Ywm(this.Kwm)), e && t.ShowActTypeIds[1] && (this.Xwm = t.ShowActTypeIds[1], this.zwm(this.Xwm))) : this.GetExtendToggle(5).RootUIComp.SetUIActive(!1))
+        this.CNe && ((t = this.CNe.LocalConfig) && (i = 1 <= t.ShowActTypeIds.length, e = 2 <= t.ShowActTypeIds
+                .length, i) ? (this.GetExtendToggle(5)
+                .RootUIComp.SetUIActive(!0), this.GetItem(6)
+                .SetUIActive(i), this.GetItem(9)
+                .SetUIActive(e), i && t.ShowActTypeIds[0] && (this.Kwm = t.ShowActTypeIds[0], this.Ywm(this
+                    .Kwm)), e && t.ShowActTypeIds[1] && (this.Xwm = t.ShowActTypeIds[1], this.zwm(this.Xwm))
+                ) : this.GetExtendToggle(5)
+            .RootUIComp.SetUIActive(!1))
     }
     Ywm(t) {
         var i, t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(t);
-        t && (i = t.TogIcon, this.SetSpriteByPath(i, this.GetSprite(7), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), t.TagName))
+        t && (i = t.TogIcon, this.SetSpriteByPath(i, this.GetSprite(7), !1), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(8), t.TagName))
     }
     zwm(t) {
         var i, t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(t);
-        t && (i = t.TogIcon, this.SetSpriteByPath(i, this.GetSprite(10), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.TagName))
+        t && (i = t.TogIcon, this.SetSpriteByPath(i, this.GetSprite(10), !1), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(11), t.TagName))
     }
     SetTitleByTextId(t, ...i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t, i)
     }
     SetTitleByText(t) {
-        this.GetText(0).SetText(t)
+        this.GetText(0)
+            .SetText(t)
     }
     SetTimeTextByText(t) {
         var i = this.GetText(1);
-        i ? i.SetText(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[活动][DEBUG] SetTimeTextByText.Text不存在")
+        i ? i.SetText(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37,
+            "[活动][DEBUG] SetTimeTextByText.Text不存在")
     }
     SetTimeTextVisible(t) {
-        this.GetText(1) ? this.GetItem(12).SetUIActive(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[活动][DEBUG] SetTimeTextVisible.Text不存在")
+        this.GetText(1) ? this.GetItem(12)
+            .SetUIActive(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37,
+                "[活动][DEBUG] SetTimeTextVisible.Text不存在")
     }
     SetTimeTextByTextId(t, ...i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t, i)
@@ -71,25 +85,30 @@ class ActivityTitleTypeA extends UiPanelBase_1.UiPanelBase {
         this.SetTextureByPath(t, this.GetTexture(2), void 0, i)
     }
     SetBgTextureVisible(t) {
-        this.GetTexture(2).SetUIActive(t)
+        this.GetTexture(2)
+            .SetUIActive(t)
     }
     SetSubTitleVisible(t) {
-        this.GetText(3).SetUIActive(!1)
+        this.GetText(3)
+            .SetUIActive(!1)
     }
     SetSubTitleByTextId(t, ...i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t, i)
     }
     SetSubTitleByText(t) {
-        this.GetText(3).SetText(t)
+        this.GetText(3)
+            .SetText(t)
     }
     SetSubTitleIconVisible(t) {
-        this.GetSprite(4).SetUIActive(t)
+        this.GetSprite(4)
+            .SetUIActive(t)
     }
     SetSubTitleIconByPath(t, i) {
         this.SetSpriteByPath(t, this.GetSprite(4), !0, void 0, i)
     }
     SetTogActPlayTypeVisible(t) {
-        this.GetExtendToggle(5).RootUIComp.SetUIActive(t)
+        this.GetExtendToggle(5)
+            .RootUIComp.SetUIActive(t)
     }
 }
 exports.ActivityTitleTypeA = ActivityTitleTypeA;

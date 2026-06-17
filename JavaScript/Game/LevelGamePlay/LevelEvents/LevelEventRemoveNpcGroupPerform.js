@@ -6,7 +6,8 @@ const HoldingHandsController_1 = require("../../Module/HoldHands/HoldingHandsCon
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventRemoveNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, o) {
-        HoldingHandsController_1.HoldingHandsController.RequestReleaseHands(e.Key, "关卡行为"), this.FinishExecute(!0)
+        HoldingHandsController_1.HoldingHandsController.RequestReleaseHands(e.Key, "关卡行为"), this.FinishExecute(!
+            0)
     }
 }
 exports.LevelEventRemoveNpcGroupPerform = LevelEventRemoveNpcGroupPerform;

@@ -24,7 +24,8 @@ class MapComponent {
         return this.PropertyMap.tryGet("Enable", !1)
     }
     set Enable(t) {
-        this.PropertyMap.set("Enable", t), this.PropertyMap.isDirty("Enable") && (t ? (this.dYa && (this.dYa = !1, this.OnStart()), this.OnEnable()) : this.OnDisable())
+        this.PropertyMap.set("Enable", t), this.PropertyMap.isDirty("Enable") && (t ? (this.dYa && (this.dYa = !1,
+            this.OnStart()), this.OnEnable()) : this.OnDisable())
     }
     get dYa() {
         return this.PropertyMap.tryGet("FirstEnable", !0)
@@ -70,5 +71,6 @@ class MapComponent {
     LogError(t, e, ...n) {
         MapLogger_1.MapLogger.Error(t, e, ...n)
     }
-}(exports.MapComponent = MapComponent)._Xe = 0;
+}(exports.MapComponent = MapComponent)
+._Xe = 0;
 //# sourceMappingURL=MapComponent.js.map

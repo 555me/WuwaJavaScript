@@ -21,7 +21,8 @@ class WheelTowerBossBuffTip extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = new WheelTowerBossBuffItem_1.WheelTowerBossBuffItem;
-        await e.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), e.Refresh(this.OpenParam)
+        await e.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner()), e.Refresh(this.OpenParam)
     }
 }
 exports.WheelTowerBossBuffTip = WheelTowerBossBuffTip;

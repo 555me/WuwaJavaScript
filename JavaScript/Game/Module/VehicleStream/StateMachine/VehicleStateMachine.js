@@ -8,7 +8,9 @@ class VehicleStateMachine {
         this.kh = new Map, this.xz = void 0
     }
     Start(t) {
-        return void 0 !== this.xz ? (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "状态机重复启动", ["state", t]), !1) : (this.xz = this.GetState(t), !!this.xz && (this.xz.Enter(0), !0))
+        return void 0 !== this.xz ? (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "状态机重复启动", [
+            "state", t
+        ]), !1) : (this.xz = this.GetState(t), !!this.xz && (this.xz.Enter(0), !0))
     }
     Destroy() {
         for (const t of this.kh.values()) t.Destroy()
@@ -24,10 +26,14 @@ class VehicleStateMachine {
     }
     Switch(t, ...e) {
         var s, i;
-        return void 0 === this.xz ? (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "状态机没有开始", ["state", t]), !1) : !!(s = this.GetState(t)) && (i = this.xz.State, this.xz.Exit(t), this.xz = s, this.xz.Enter(i, ...e), !0)
+        return void 0 === this.xz ? (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "状态机没有开始", [
+            "state", t
+        ]), !1) : !!(s = this.GetState(t)) && (i = this.xz.State, this.xz.Exit(t), this.xz = s, this.xz.Enter(i,
+            ...e), !0)
     }
     AddState(t, e) {
-        this.kh.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "状态重复添加", ["state", t]) : this.kh.set(t, e)
+        this.kh.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "状态重复添加", ["state", t]) :
+            this.kh.set(t, e)
     }
     GetState(t) {
         var e = this.kh.get(t);

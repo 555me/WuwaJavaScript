@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbDestroyQuestItem = void 0;
 class FbDestroyQuestItem {
     constructor(t) {
-        this.FbDataInternal = t, this.auh = !1, this.huh = 0, this.luh = !1, this.v4i = 0, this.muh = !1, this.Cuh = !1
+        this.FbDataInternal = t, this.auh = !1, this.huh = 0, this.luh = !1, this.v4i = 0, this.muh = !1, this
+            .Cuh = !1
     }
     static Create(t) {
         if (t) return new FbDestroyQuestItem(t)

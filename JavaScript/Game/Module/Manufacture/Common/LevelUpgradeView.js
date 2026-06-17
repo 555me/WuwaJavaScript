@@ -25,7 +25,9 @@ class StarItem extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = []
     }
     SetState(e) {
-        e ? this.GetSprite(0).SetUIActive(!0) : this.GetSprite(0).SetUIActive(!1)
+        e ? this.GetSprite(0)
+            .SetUIActive(!0) : this.GetSprite(0)
+            .SetUIActive(!1)
     }
 }
 class LevelRewardItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
@@ -49,29 +51,36 @@ class LevelRewardItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid 
 }
 class LevelUpgradeView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.NGt = void 0, this.OGt = void 0, this.UOt = !0, this.$be = void 0, this.kGt = (e, t, i) => {
-            var n = new StarItem;
-            return n.CreateThenShowByActor(t.GetOwner()), n.SetState(e), {
-                Key: i,
-                Value: n
+        super(...arguments), this.NGt = void 0, this.OGt = void 0, this.UOt = !0, this.$be = void 0, this.kGt =
+            (e, t, i) => {
+                var n = new StarItem;
+                return n.CreateThenShowByActor(t.GetOwner()), n.SetState(e), {
+                    Key: i,
+                    Value: n
+                }
+            }, this.FGt = () => {
+                return new LevelRewardItem
+            }, this.VGt = () => {
+                0 !== this.OGt.length && this.Cl()
+            }, this.YHt = e => {
+                "WorldMapView" === e && this.CloseMe()
+            }, this.hu_ = () => {
+                this.CloseMe(), UiManager_1.UiManager.IsViewOpen("ItemTipsView") && UiManager_1.UiManager
+                    .CloseView("ItemTipsView")
+            }, this.eTt = () => {
+                this.GetButton(4)
+                    .GetSelfInteractive() ? CommonManager_1.CommonManager.SendLevelRewardRequest() :
+                    ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(
+                        "ComposeUpgrade")
+            }, this.XGt = () => {
+                CommonManager_1.CommonManager.SetSelectedLevel(CommonManager_1.CommonManager
+                .GetSelectedLevel() - 1), this.bl()
+            }, this.$Gt = () => {
+                CommonManager_1.CommonManager.SetSelectedLevel(CommonManager_1.CommonManager
+                .GetSelectedLevel() + 1), this.bl()
+            }, this.YP = () => {
+                this.CloseMe()
             }
-        }, this.FGt = () => {
-            return new LevelRewardItem
-        }, this.VGt = () => {
-            0 !== this.OGt.length && this.Cl()
-        }, this.YHt = e => {
-            "WorldMapView" === e && this.CloseMe()
-        }, this.hu_ = () => {
-            this.CloseMe(), UiManager_1.UiManager.IsViewOpen("ItemTipsView") && UiManager_1.UiManager.CloseView("ItemTipsView")
-        }, this.eTt = () => {
-            this.GetButton(4).GetSelfInteractive() ? CommonManager_1.CommonManager.SendLevelRewardRequest() : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ComposeUpgrade")
-        }, this.XGt = () => {
-            CommonManager_1.CommonManager.SetSelectedLevel(CommonManager_1.CommonManager.GetSelectedLevel() - 1), this.bl()
-        }, this.$Gt = () => {
-            CommonManager_1.CommonManager.SetSelectedLevel(CommonManager_1.CommonManager.GetSelectedLevel() + 1), this.bl()
-        }, this.YP = () => {
-            this.CloseMe()
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -106,33 +115,51 @@ class LevelUpgradeView extends UiViewBase_1.UiViewBase {
         this.M3e(), this.ChildPopView?.PopItem?.SetTexBgVisible(!1)
     }
     OnStart() {
-        this.NGt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), this.FGt), this.OGt = new Array, LguiUtil_1.LguiUtil.SetLocalText(this.GetText(12), "ComposeUpgradeButtonText"), this.$be = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(11), this.kGt), this.GetButton(4).SetCanClickWhenDisable(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SwitchViewType, 1), this.UOt && (this.UOt = !1), CommonManager_1.CommonManager.SetSelectedLevel(CommonManager_1.CommonManager.GetCurrentRewardLevel()), RedDotController_1.RedDotController.BindRedDot("ComposeReagentProduction", this.GetItem(13)), this.bl()
+        this.NGt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), this.FGt), this.OGt =
+            new Array, LguiUtil_1.LguiUtil.SetLocalText(this.GetText(12), "ComposeUpgradeButtonText"), this
+            .$be = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(11), this.kGt), this
+            .GetButton(4)
+            .SetCanClickWhenDisable(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SwitchViewType,
+                1), this.UOt && (this.UOt = !1), CommonManager_1.CommonManager.SetSelectedLevel(CommonManager_1
+                .CommonManager.GetCurrentRewardLevel()), RedDotController_1.RedDotController.BindRedDot(
+                "ComposeReagentProduction", this.GetItem(13)), this.bl()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpgradeComposeLevel, this.VGt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.YHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SwitchComposeType, this.hu_)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpgradeComposeLevel, this.VGt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OpenView, this.YHt), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.SwitchComposeType, this.hu_)
     }
     OnRemoveEventListener() {
-        this.UOt || EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpgradeComposeLevel, this.VGt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.YHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SwitchComposeType, this.hu_)
+        this.UOt || EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpgradeComposeLevel, this.VGt),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.YHt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.SwitchComposeType, this.hu_)
     }
     Cl() {
-        CommonManager_1.CommonManager.SetSelectedLevel(CommonManager_1.CommonManager.GetCurrentRewardLevel()), this.bl()
+        CommonManager_1.CommonManager.SetSelectedLevel(CommonManager_1.CommonManager.GetCurrentRewardLevel()),
+            this.bl()
     }
     bl() {
-        this.qIi(), this.P5e(), this.nOe(), this.pmt(), this.jGt(), this.WGt(), this.M3e(), this.KGt(), this.QGt(), this.sqe(), this.rVs()
+        this.qIi(), this.P5e(), this.nOe(), this.pmt(), this.jGt(), this.WGt(), this.M3e(), this.KGt(), this
+            .QGt(), this.sqe(), this.rVs()
     }
     qIi() {
-        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(ComposeDefine_1.COMPOSE_TYPE_TEXTURE_PATH_KEY);
+        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(ComposeDefine_1
+            .COMPOSE_TYPE_TEXTURE_PATH_KEY);
         this.SetTextureByPath(e, this.GetTexture(9))
     }
     P5e() {
-        var e = CommonManager_1.CommonManager.GetComposeLevelByLevel(CommonManager_1.CommonManager.GetSelectedLevel()),
+        var e = CommonManager_1.CommonManager.GetComposeLevelByLevel(CommonManager_1.CommonManager
+                .GetSelectedLevel()),
             e = ConfigManager_1.ConfigManager.ComposeConfig.GetLocalText(e.Name);
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
     nOe() {
-        var e = CommonManager_1.CommonManager.GetComposeLevelByLevel(CommonManager_1.CommonManager.GetSelectedLevel()),
+        var e = CommonManager_1.CommonManager.GetComposeLevelByLevel(CommonManager_1.CommonManager
+                .GetSelectedLevel()),
             e = ConfigManager_1.ConfigManager.ComposeConfig.GetLocalText(e.AttributesDescription);
-        this.GetText(1).SetText(e)
+        this.GetText(1)
+            .SetText(e)
     }
     pmt() {
         var e = CommonManager_1.CommonManager.GetComposeMaxLevel(),
@@ -143,45 +170,73 @@ class LevelUpgradeView extends UiViewBase_1.UiViewBase {
     jGt() {
         var e = CommonManager_1.CommonManager.GetCurrentRewardTotalProficiency();
         let t = "";
-        t = CommonManager_1.CommonManager.GetSelectedLevel() === CommonManager_1.CommonManager.GetComposeMaxLevel() ? "MAX" : e + "/" + CommonManager_1.CommonManager.GetSumExpByLevel(CommonManager_1.CommonManager.GetSelectedLevel()), this.GetText(2).SetText(t)
+        t = CommonManager_1.CommonManager.GetSelectedLevel() === CommonManager_1.CommonManager
+            .GetComposeMaxLevel() ? "MAX" : e + "/" + CommonManager_1.CommonManager.GetSumExpByLevel(
+                CommonManager_1.CommonManager.GetSelectedLevel()), this.GetText(2)
+            .SetText(t)
     }
     WGt() {
         var e = CommonManager_1.CommonManager.GetCurrentRewardTotalProficiency(),
-            t = CommonManager_1.CommonManager.GetSumExpByLevel(CommonManager_1.CommonManager.GetSelectedLevel()),
+            t = CommonManager_1.CommonManager.GetSumExpByLevel(CommonManager_1.CommonManager
+        .GetSelectedLevel()),
             e = 1 < (e = MathUtils_1.MathUtils.GetFloatPointFloor(e / t, 3)) ? 1 : e;
-        this.GetSprite(3).SetFillAmount(e)
+        this.GetSprite(3)
+            .SetFillAmount(e)
     }
     M3e() {
         var e = CommonManager_1.CommonManager.GetComposeMaxLevel(),
             t = CommonManager_1.CommonManager.GetCurrentRewardLevel(),
             i = CommonManager_1.CommonManager.GetSelectedLevel(),
-            n = this.GetButton(4).GetOwner();
-        n.GetUIItem().SetUIActive(!0), e <= t || e <= i || i < t ? n.GetUIItem().SetUIActive(!1) : (i = CommonManager_1.CommonManager.GetCurrentRewardTotalProficiency(), n = CommonManager_1.CommonManager.GetSumExpByLevel(CommonManager_1.CommonManager.GetSelectedLevel()), this.GetButton(4).SetSelfInteractive(n <= i && t < e))
+            n = this.GetButton(4)
+            .GetOwner();
+        n.GetUIItem()
+            .SetUIActive(!0), e <= t || e <= i || i < t ? n.GetUIItem()
+            .SetUIActive(!1) : (i = CommonManager_1.CommonManager.GetCurrentRewardTotalProficiency(), n =
+                CommonManager_1.CommonManager.GetSumExpByLevel(CommonManager_1.CommonManager
+            .GetSelectedLevel()), this.GetButton(4)
+                .SetSelfInteractive(n <= i && t < e))
     }
     KGt() {
         this.OGt.length = 0;
-        var e = CommonManager_1.CommonManager.GetDropIdByLevel(CommonManager_1.CommonManager.GetSelectedLevel());
-        if (-1 === e) this.GetItem(8).SetUIActive(!1);
+        var e = CommonManager_1.CommonManager.GetDropIdByLevel(CommonManager_1.CommonManager
+    .GetSelectedLevel());
+        if (-1 === e) this.GetItem(8)
+            .SetUIActive(!1);
         else {
-            this.GetItem(8).SetUIActive(!0);
+            this.GetItem(8)
+                .SetUIActive(!0);
             e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e);
             if (e)
                 for (const t of e.DropPreview) this.OGt.push({
                     RewardId: t[0],
                     Count: t[1],
-                    IsGet: CommonManager_1.CommonManager.GetSelectedLevel() < CommonManager_1.CommonManager.GetCurrentRewardLevel()
+                    IsGet: CommonManager_1.CommonManager.GetSelectedLevel() < CommonManager_1
+                        .CommonManager.GetCurrentRewardLevel()
                 });
             this.NGt.RefreshByData(this.OGt)
         }
     }
     QGt() {
-        this.GetButton(5).GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(1 !== CommonManager_1.CommonManager.GetSelectedLevel()), this.GetButton(6).GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(CommonManager_1.CommonManager.GetSelectedLevel() !== CommonManager_1.CommonManager.GetComposeMaxLevel())
+        this.GetButton(5)
+            .GetOwner()
+            .GetComponentByClass(UE.UIItem.StaticClass())
+            .SetUIActive(1 !== CommonManager_1.CommonManager.GetSelectedLevel()), this.GetButton(6)
+            .GetOwner()
+            .GetComponentByClass(UE.UIItem.StaticClass())
+            .SetUIActive(CommonManager_1.CommonManager.GetSelectedLevel() !== CommonManager_1.CommonManager
+                .GetComposeMaxLevel())
     }
     sqe() {
-        this.GetItem(10).SetUIActive(CommonManager_1.CommonManager.GetSelectedLevel() !== CommonManager_1.CommonManager.GetComposeMaxLevel())
+        this.GetItem(10)
+            .SetUIActive(CommonManager_1.CommonManager.GetSelectedLevel() !== CommonManager_1.CommonManager
+                .GetComposeMaxLevel())
     }
     rVs() {
-        CommonManager_1.CommonManager.GetCurrentRewardLevel() === CommonManager_1.CommonManager.GetSelectedLevel() ? RedDotController_1.RedDotController.BindRedDot("ComposeReagentProduction", this.GetItem(13)) : (RedDotController_1.RedDotController.UnBindGivenUi("ComposeReagentProduction", this.GetItem(13)), this.GetItem(13)?.SetUIActive(!1))
+        CommonManager_1.CommonManager.GetCurrentRewardLevel() === CommonManager_1.CommonManager
+            .GetSelectedLevel() ? RedDotController_1.RedDotController.BindRedDot("ComposeReagentProduction",
+                this.GetItem(13)) : (RedDotController_1.RedDotController.UnBindGivenUi(
+                    "ComposeReagentProduction", this.GetItem(13)), this.GetItem(13)
+                ?.SetUIActive(!1))
     }
 }
 exports.LevelUpgradeView = LevelUpgradeView;

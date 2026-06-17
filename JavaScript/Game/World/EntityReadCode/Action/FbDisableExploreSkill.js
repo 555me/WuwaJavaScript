@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbDisableExploreSkill = void 0;
 class FbDisableExploreSkill {
     constructor(t) {
-        this.FbDataInternal = t, this.eSh = !1, this.tSh = !1, this.Sh_ = !1, this.Mh_ = !1, this.Eh_ = !1, this.Ih_ = void 0
+        this.FbDataInternal = t, this.eSh = !1, this.tSh = !1, this.Sh_ = !1, this.Mh_ = !1, this.Eh_ = !1, this
+            .Ih_ = void 0
     }
     static Create(t) {
         if (t) return new FbDisableExploreSkill(t)

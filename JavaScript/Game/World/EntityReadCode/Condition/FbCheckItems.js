@@ -6,7 +6,8 @@ const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition"),
     FbItemConfig_1 = require("./FbItemConfig");
 class FbCheckItems {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._ch = !1, this.cch = void 0, this.tuh = !1, this.iuh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._ch = !1, this.cch = void 0, this.tuh = !1,
+            this.iuh = void 0
     }
     static Create(t) {
         if (t) return new FbCheckItems(t)

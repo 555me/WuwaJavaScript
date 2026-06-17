@@ -22,7 +22,8 @@ class FlagChallengeMonLevel {
         return this.z7 = e, this.J7 = t, this
     }
     static getRootAsFlagChallengeMonLevel(e, t) {
-        return (t || new FlagChallengeMonLevel).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new FlagChallengeMonLevel)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     id() {
         var e = this.J7.__offset(this.z7, 4);

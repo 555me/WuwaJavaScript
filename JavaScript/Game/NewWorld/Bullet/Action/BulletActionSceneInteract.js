@@ -10,12 +10,22 @@ class BulletActionSceneInteract extends BulletActionBase_1.BulletActionBase {
     constructor() {
         super(...arguments), this.hJ = 0, this.Swr = (e, t) => {
             var s = this.BulletInfo.GetCollisionLocation(!1);
-            t ? (e.FromUeVector(this.BulletInfo.CollisionInfo.CollisionTransform.TransformVector(t)), e.AdditionEqual(s)) : e.FromUeVector(s)
+            t ? (e.FromUeVector(this.BulletInfo.CollisionInfo.CollisionTransform.TransformVector(t)), e
+                .AdditionEqual(s)) : e.FromUeVector(s)
         }
     }
     OnExecute() {
         var e, t, s = this.BulletInfo.BulletDataMain;
-        if (s.Interact.IsSceneInteract && ModelManager_1.ModelManager.SceneBattleInteractModel.Open) return this.BulletInfo.CollisionInfo.CollisionComponent ? (s = ResourceSystem_1.ResourceSystem.Load(s.Interact.SceneInteract, UE.BP_SceneBattleInteract_C), void((e = ModelManager_1.ModelManager.SceneBattleInteractModel.CreateSceneBattleInteract(s, this.eoc())) && (this.hJ = e.Id, e.SetUpdateLocationFunc(this.Swr), e.SetEnable(!0), 0 !== (s = s.EntityType) && 1 !== s || (t = this.BulletInfo.Attacker)?.Valid && (1 === s ? (s = this.BulletInfo.AttackerCreatureDataComp?.GetSummonerId()) && (s = ModelManager_1.ModelManager.CreatureModel.GetEntityId(s), e.BindEntityId(s)) : e.BindEntityId(t.Id))))) : void(this.IsFinish = !0);
+        if (s.Interact.IsSceneInteract && ModelManager_1.ModelManager.SceneBattleInteractModel.Open) return this
+            .BulletInfo.CollisionInfo.CollisionComponent ? (s = ResourceSystem_1.ResourceSystem.Load(s
+                .Interact.SceneInteract, UE.BP_SceneBattleInteract_C), void((e = ModelManager_1
+                    .ModelManager.SceneBattleInteractModel.CreateSceneBattleInteract(s, this.eoc())) &&
+                (this.hJ = e.Id, e.SetUpdateLocationFunc(this.Swr), e.SetEnable(!0), 0 !== (s = s
+                        .EntityType) && 1 !== s || (t = this.BulletInfo.Attacker)
+                    ?.Valid && (1 === s ? (s = this.BulletInfo.AttackerCreatureDataComp
+                    ?.GetSummonerId()) && (s = ModelManager_1.ModelManager.CreatureModel
+                        .GetEntityId(s), e.BindEntityId(s)) : e.BindEntityId(t.Id))))) : void(this
+                .IsFinish = !0);
         this.IsFinish = !0
     }
     eoc() {

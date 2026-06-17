@@ -12,10 +12,12 @@ class Circumnutation {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCircumnutation(t, i) {
-        return (i || new Circumnutation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new Circumnutation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCircumnutation(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new Circumnutation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new Circumnutation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -47,7 +49,8 @@ class Circumnutation {
     }
     renderTrajectoryConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 18);
-        return i ? (t || new render_trajectory_config_js_1.RenderTrajectoryConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new render_trajectory_config_js_1.RenderTrajectoryConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startCircumnutation(t) {
         t.startObject(8)

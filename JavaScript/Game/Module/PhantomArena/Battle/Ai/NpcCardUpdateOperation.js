@@ -9,7 +9,8 @@ class NpcCardUpdateOperation extends NpcAiOperation_1.NpcAiOperation {
         super(), this.Info = e
     }
     ExecuteAiOperation(e) {
-        var r = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetCardDataByFightId(this.Info.uC1);
+        var r = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData.GetCardDataByFightId(this.Info
+            .uC1);
         r && r.NotifyRefreshCardData(this.Info.YM1, this.Info.k1f, this.Info.__u)
     }
 }

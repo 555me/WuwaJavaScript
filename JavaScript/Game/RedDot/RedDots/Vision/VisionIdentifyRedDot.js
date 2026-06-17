@@ -7,7 +7,9 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../RedDotBase");
 class VisionIdentifyRedDot extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.PhantomLevelUpWithId, EventDefine_1.EEventName.OnVisionIdentifyWithId, EventDefine_1.EEventName.RefreshVisionIdentifyRedPoint]
+        return [EventDefine_1.EEventName.PhantomLevelUpWithId, EventDefine_1.EEventName.OnVisionIdentifyWithId,
+            EventDefine_1.EEventName.RefreshVisionIdentifyRedPoint
+        ]
     }
     OnCheck(e) {
         return ModelManager_1.ModelManager.PhantomBattleModel.CheckVisionIdentifyRedDot(e)

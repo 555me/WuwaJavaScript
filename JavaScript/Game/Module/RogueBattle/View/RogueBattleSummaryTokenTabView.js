@@ -25,9 +25,15 @@ class RogueBattleSummaryTokenTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.mF1 = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(2).GetOwner(), this.Bqe), this.fF1 = new RogueBattleTokenItem_1.RogueBattleTokenItem;
+        this.mF1 = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(2)
+            .GetOwner(), this.Bqe), this.fF1 = new RogueBattleTokenItem_1.RogueBattleTokenItem;
         var e = ModelManager_1.ModelManager.RogueBattleModel.GetTokenData();
-        await Promise.all([this.fF1.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.mF1.RefreshByDataAsync(e, !0)]), 0 < e.length ? (this.GetLoopScrollViewComponent(0).RootUIComp.SetUIActive(!0), this.mF1.SelectGridProxy(0), this.fF1.Refresh(e[0], !1, 0), this.fF1.SetUiActive(!0)) : (this.GetLoopScrollViewComponent(0).RootUIComp.SetUIActive(!1), this.fF1.SetUiActive(!1))
+        await Promise.all([this.fF1.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner()), this.mF1.RefreshByDataAsync(e, !0)]), 0 < e.length ? (this
+            .GetLoopScrollViewComponent(0)
+            .RootUIComp.SetUIActive(!0), this.mF1.SelectGridProxy(0), this.fF1.Refresh(e[0], !1, 0), this
+            .fF1.SetUiActive(!0)) : (this.GetLoopScrollViewComponent(0)
+            .RootUIComp.SetUIActive(!1), this.fF1.SetUiActive(!1))
     }
 }
 exports.RogueBattleSummaryTokenTabView = RogueBattleSummaryTokenTabView;

@@ -47,10 +47,12 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        this.UMC?.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
+        this.UMC?.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .OnRefreshRewardView, this.V0i)
     }
     OnRemoveEventListener() {
-        this.UMC?.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
+        this.UMC?.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .OnRefreshRewardView, this.V0i)
     }
     async OnCreateAsync() {
         var e = {
@@ -73,7 +75,8 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam,
-            e = (this.UMC?.Refresh(e), e.GetRewardInfo().AudioId);
+            e = (this.UMC?.Refresh(e), e.GetRewardInfo()
+                .AudioId);
         ItemRewardController_1.ItemRewardController.PlayAudio(e)
     }
     OnAfterPlayStartSequence() {
@@ -86,7 +89,9 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
         this.UiViewSequence.StopSequenceByKey("Switch")
     }
     OnBeforeDestroy() {
-        this.UMC?.HandleCloseCallback(), this.UMC?.Destroy(), this.UMC = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCloseRewardView), ModelManager_1.ModelManager.ItemRewardModel.ClearCurrentRewardData()
+        this.UMC?.HandleCloseCallback(), this.UMC?.Destroy(), this.UMC = void 0, EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.OnCloseRewardView), ModelManager_1.ModelManager.ItemRewardModel
+            .ClearCurrentRewardData()
     }
 }
 exports.CommonRewardView = CommonRewardView;

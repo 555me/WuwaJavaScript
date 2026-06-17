@@ -11,10 +11,12 @@ class LevelAIBehaviourSpline {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsLevelAIBehaviourSpline(e, i) {
-        return (i || new LevelAIBehaviourSpline).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new LevelAIBehaviourSpline)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsLevelAIBehaviourSpline(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new LevelAIBehaviourSpline).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new LevelAIBehaviourSpline)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class LevelAIBehaviourSpline {
         return e.endObject()
     }
     static createLevelAIBehaviourSpline(e, i, t) {
-        return LevelAIBehaviourSpline.startLevelAIBehaviourSpline(e), LevelAIBehaviourSpline.addType(e, i), LevelAIBehaviourSpline.addSplineEntityId(e, t), LevelAIBehaviourSpline.endLevelAIBehaviourSpline(e)
+        return LevelAIBehaviourSpline.startLevelAIBehaviourSpline(e), LevelAIBehaviourSpline.addType(e, i),
+            LevelAIBehaviourSpline.addSplineEntityId(e, t), LevelAIBehaviourSpline.endLevelAIBehaviourSpline(e)
     }
 }
 exports.LevelAIBehaviourSpline = LevelAIBehaviourSpline;

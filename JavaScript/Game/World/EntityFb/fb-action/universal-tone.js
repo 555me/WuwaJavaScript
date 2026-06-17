@@ -11,10 +11,12 @@ class UniversalTone {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsUniversalTone(e, t) {
-        return (t || new UniversalTone).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new UniversalTone)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsUniversalTone(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new UniversalTone).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new UniversalTone)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     universalToneId() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class UniversalTone {
         return e.endObject()
     }
     static createUniversalTone(e, t, s) {
-        return UniversalTone.startUniversalTone(e), UniversalTone.addUniversalToneId(e, t), UniversalTone.addTimberId(e, s), UniversalTone.endUniversalTone(e)
+        return UniversalTone.startUniversalTone(e), UniversalTone.addUniversalToneId(e, t), UniversalTone
+            .addTimberId(e, s), UniversalTone.endUniversalTone(e)
     }
 }
 exports.UniversalTone = UniversalTone;

@@ -13,10 +13,12 @@ class SpawnMonsterConfig {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsSpawnMonsterConfig(t, n) {
-        return (n || new SpawnMonsterConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new SpawnMonsterConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSpawnMonsterConfig(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new SpawnMonsterConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new SpawnMonsterConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -36,11 +38,14 @@ class SpawnMonsterConfig {
     }
     targetsToAwakeArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     completeConditionType() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_spawn_monster_complete_condition_js_1.UnionSpawnMonsterCompleteCondition.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_spawn_monster_complete_condition_js_1
+            .UnionSpawnMonsterCompleteCondition.NONE
     }
     completeCondition(t) {
         var n = this.bb.__offset(this.bb_pos, 12);
@@ -48,7 +53,8 @@ class SpawnMonsterConfig {
     }
     preConditionType() {
         var t = this.bb.__offset(this.bb_pos, 14);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_spawn_monster_pre_condition_js_1.UnionSpawnMonsterPreCondition.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_spawn_monster_pre_condition_js_1
+            .UnionSpawnMonsterPreCondition.NONE
     }
     preCondition(t) {
         var n = this.bb.__offset(this.bb_pos, 16);
@@ -90,7 +96,11 @@ class SpawnMonsterConfig {
         return t.endObject()
     }
     static createSpawnMonsterConfig(t, n, i, s, e, o, r, a) {
-        return SpawnMonsterConfig.startSpawnMonsterConfig(t), SpawnMonsterConfig.addId(t, n), SpawnMonsterConfig.addDelayTime(t, i), SpawnMonsterConfig.addTargetsToAwake(t, s), SpawnMonsterConfig.addCompleteConditionType(t, e), SpawnMonsterConfig.addCompleteCondition(t, o), SpawnMonsterConfig.addPreConditionType(t, r), SpawnMonsterConfig.addPreCondition(t, a), SpawnMonsterConfig.endSpawnMonsterConfig(t)
+        return SpawnMonsterConfig.startSpawnMonsterConfig(t), SpawnMonsterConfig.addId(t, n), SpawnMonsterConfig
+            .addDelayTime(t, i), SpawnMonsterConfig.addTargetsToAwake(t, s), SpawnMonsterConfig
+            .addCompleteConditionType(t, e), SpawnMonsterConfig.addCompleteCondition(t, o), SpawnMonsterConfig
+            .addPreConditionType(t, r), SpawnMonsterConfig.addPreCondition(t, a), SpawnMonsterConfig
+            .endSpawnMonsterConfig(t)
     }
 }
 exports.SpawnMonsterConfig = SpawnMonsterConfig;

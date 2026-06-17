@@ -7,7 +7,9 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
     ViewHotKeyHandle_1 = require("../ViewHotKeyHandle");
 class ViewHotKeyHandleMapView extends ViewHotKeyHandle_1.ViewHotKeyHandle {
     SpecialConditionCheck() {
-        return !ModelManager_1.ModelManager.BabelTowerModel.CheckInBattleBabelTower() && !ModelManager_1.ModelManager.DangoAbyssModel.CheckInAbyss() && !HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryMainDungeon()
+        return !ModelManager_1.ModelManager.BabelTowerModel.CheckInBattleBabelTower() && !ModelManager_1
+            .ModelManager.DangoAbyssModel.CheckInAbyss() && !HonamiStoryUtil_1.HonamiStoryUtil
+            .CheckInHonamiStoryMainDungeon()
     }
 }
 exports.ViewHotKeyHandleMapView = ViewHotKeyHandleMapView;

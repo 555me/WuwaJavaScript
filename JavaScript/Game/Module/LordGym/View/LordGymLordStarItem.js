@@ -11,7 +11,8 @@ class LordGymLordStarItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(r, t, e) {
-        this.GetItem(0)?.SetUIActive(r)
+        this.GetItem(0)
+            ?.SetUIActive(r)
     }
 }
 exports.LordGymLordStarItem = LordGymLordStarItem;

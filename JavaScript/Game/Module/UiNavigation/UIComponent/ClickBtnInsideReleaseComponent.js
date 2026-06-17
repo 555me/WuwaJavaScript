@@ -15,7 +15,8 @@ class ClickBtnInsideReleaseComponent extends HotKeyComponent_1.HotKeyComponent {
             t = t.GetFocusListener();
             if (t)
                 if (this.IsLinkListener(t.GetOwner())) {
-                    let e = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetFocusListenerInsideListenerByTag(t, o);
+                    let e = ControllerHolder_1.ControllerHolder.UiNavigationNewController
+                        .GetFocusListenerInsideListenerByTag(t, o);
                     e = e || t.GetChildListenerByTag(o), this.SetVisibleMode(2, e?.IsListenerActive() ?? !1)
                 } else this.SetVisibleMode(2, !1);
             else this.SetVisibleMode(2, !1)

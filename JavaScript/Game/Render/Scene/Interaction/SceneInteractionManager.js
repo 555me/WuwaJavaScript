@@ -18,13 +18,17 @@ const puerts_1 = require("puerts"),
     SceneInteractionLevel_1 = require("../Item/SceneInteractionLevel");
 class SceneInteractionManager {
     constructor() {
-        this.IsOnMobile = !1, this.UniqueLevelInstanceId = 0, this.AllSceneInteractionInfos = void 0, this.TempCacheIds = new Array, this.ActorMap = void 0, this.MainPlayerConfig = void 0, this.WaterObjects = void 0, this.AirWallObjects = void 0, this.TempVector = void 0, this.B$a = 0, this.TDe = void 0, this.xie = () => {
-            0 === this.B$a && (this.TDe && (this.TDe.Remove(), this.TDe = void 0), this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, this.m8g))
-        }, this.m8g = e => {
-            this.B$a = 0, this.TDe = TimerSystem_1.TimerSystem.Next(() => {
-                this.TDe = void 0, this.Bkn()
-            })
-        }
+        this.IsOnMobile = !1, this.UniqueLevelInstanceId = 0, this.AllSceneInteractionInfos = void 0, this
+            .TempCacheIds = new Array, this.ActorMap = void 0, this.MainPlayerConfig = void 0, this.WaterObjects =
+            void 0, this.AirWallObjects = void 0, this.TempVector = void 0, this.B$a = 0, this.TDe = void 0, this
+            .xie = () => {
+                0 === this.B$a && (this.TDe && (this.TDe.Remove(), this.TDe = void 0), this.B$a =
+                    TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, this.m8g))
+            }, this.m8g = e => {
+                this.B$a = 0, this.TDe = TimerSystem_1.TimerSystem.Next(() => {
+                    this.TDe = void 0, this.Bkn()
+                })
+            }
     }
     static Get() {
         return this.Instanced
@@ -34,21 +38,31 @@ class SceneInteractionManager {
     }
     static Tick(e) {
         RenderModuleConfig_1.RenderStats.StatSceneInteractionManagerTick.Start();
-        this.Instanced && this.Instanced.Tick(e / 1e3), RenderModuleConfig_1.RenderStats.StatSceneInteractionManagerTick.Stop()
+        this.Instanced && this.Instanced.Tick(e / 1e3), RenderModuleConfig_1.RenderStats
+            .StatSceneInteractionManagerTick.Stop()
     }
     Init() {
-        this.IsOnMobile = 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(GlobalData_1.GlobalData.World), this.UniqueLevelInstanceId = 1, this.AllSceneInteractionInfos = new Map, this.TempCacheIds.length = 0, this.ActorMap = new Map, this.TempVector = Vector_1.Vector.Create(), this.WaterObjects = new Array, this.AirWallObjects = new Array, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.xie), this.LoadAssets()
+        this.IsOnMobile = 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(GlobalData_1
+                .GlobalData.World), this.UniqueLevelInstanceId = 1, this.AllSceneInteractionInfos = new Map, this
+            .TempCacheIds.length = 0, this.ActorMap = new Map, this.TempVector = Vector_1.Vector.Create(), this
+            .WaterObjects = new Array, this.AirWallObjects = new Array, EventSystem_1.EventSystem.Add(EventDefine_1
+                .EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+                .OnUpdateSceneTeam, this.xie), this.LoadAssets()
     }
     Bkn() {
         for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems()) {
-            var e = t.EntityHandle?.Entity?.GetComponent(3)?.Owner;
-            e && (t.IsControl() ? e.CharRenderingComponent?.AddInteraction(this.MainPlayerConfig, t.IsMyRole() ? 1 : 2) : e.CharRenderingComponent?.RemoveInteraction())
+            var e = t.EntityHandle?.Entity?.GetComponent(3)
+                ?.Owner;
+            e && (t.IsControl() ? e.CharRenderingComponent?.AddInteraction(this.MainPlayerConfig, t.IsMyRole() ? 1 :
+                2) : e.CharRenderingComponent?.RemoveInteraction())
         }
     }
     LoadAssets() {
-        ResourceSystem_1.ResourceSystem.LoadAsync("/Game/Aki/Render/Data/Interaction/DA_InteractionMainPlayerConfig.DA_InteractionMainPlayerConfig", UE.PDA_InteractionPlayerConfig_C, e => {
-            this.MainPlayerConfig = e, this.xie()
-        })
+        ResourceSystem_1.ResourceSystem.LoadAsync(
+            "/Game/Aki/Render/Data/Interaction/DA_InteractionMainPlayerConfig.DA_InteractionMainPlayerConfig",
+            UE.PDA_InteractionPlayerConfig_C, e => {
+                this.MainPlayerConfig = e, this.xie()
+            })
     }
     CreateSceneInteractionLevel(e, t, i, r, n, s = !0, o = !1, c = 0, a) {
         var h = GlobalData_1.GlobalData.World;
@@ -59,7 +73,9 @@ class SceneInteractionManager {
             f = (0, puerts_1.$ref)(!1),
             u = "KuroSceneInteraction_" + e,
             h = UE.LevelStreamingDynamic.LoadLevelInstance(h, l, i.op_ToVector(), r, f, u);
-        return (0, puerts_1.$unref)(f) && h ? ((u = new SceneInteractionLevel_1.SceneInteractionLevel).Init(h, l, i, r, e, t, n, s, o, c, a), this.UniqueLevelInstanceId++, this.AllSceneInteractionInfos.set(e, u), e) : -1
+        return (0, puerts_1.$unref)(f) && h ? ((u = new SceneInteractionLevel_1.SceneInteractionLevel)
+            .Init(h, l, i, r, e, t, n, s, o, c, a), this.UniqueLevelInstanceId++, this.AllSceneInteractionInfos
+            .set(e, u), e) : -1
     }
     DestroySceneInteraction(e) {
         var t = this.AllSceneInteractionInfos.get(e);
@@ -154,7 +170,9 @@ class SceneInteractionManager {
         }
     }
     EmitActor(e, t, i) {
-        e && (e = this.ActorMap.get(e), e = this.AllSceneInteractionInfos.get(e)) && (e = e.GetAttachActor()) && (e = ActorUtils_1.ActorUtils.GetEntityByActor(e)) && EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.SceneItemInteractionEvent, t, i)
+        e && (e = this.ActorMap.get(e), e = this.AllSceneInteractionInfos.get(e)) && (e = e.GetAttachActor()) && (
+            e = ActorUtils_1.ActorUtils.GetEntityByActor(e)) && EventSystem_1.EventSystem.EmitWithTarget(e,
+            EventDefine_1.EEventName.SceneItemInteractionEvent, t, i)
     }
     GetMainCollisionActor(e) {
         e = this.AllSceneInteractionInfos.get(e);
@@ -216,13 +234,19 @@ class SceneInteractionManager {
         this.WaterObjects.push(e), e.AfterRegistered()
     }
     UnregisterWaterEffectObject(t) {
-        var e = this.WaterObjects.findIndex(e => e === t); - 1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "要移除的SceneObjectWaterEffect不存在队列中"), t && t.BeforeUnregistered()) : (t.BeforeUnregistered(), this.WaterObjects[e] = this.WaterObjects[this.WaterObjects.length - 1], this.WaterObjects.pop())
+        var e = this.WaterObjects.findIndex(e => e === t); - 1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error(
+            "RenderEffect", 25, "要移除的SceneObjectWaterEffect不存在队列中"), t && t.BeforeUnregistered()) : (t
+            .BeforeUnregistered(), this.WaterObjects[e] = this.WaterObjects[this.WaterObjects.length - 1], this
+            .WaterObjects.pop())
     }
     RegisterAirWallEffectObject(e) {
         this.AirWallObjects.push(e), e.AfterRegistered()
     }
     UnregisterAirWallEffectObject(t) {
-        var e = this.AirWallObjects.findIndex(e => e === t); - 1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 31, "要移除的SceneObjectAirWallEffect不存在队列中"), t && t.BeforeUnregistered()) : (t.BeforeUnregistered(), this.AirWallObjects[e] = this.AirWallObjects[this.AirWallObjects.length - 1], this.AirWallObjects.pop())
+        var e = this.AirWallObjects.findIndex(e => e === t); - 1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error(
+            "RenderEffect", 31, "要移除的SceneObjectAirWallEffect不存在队列中"), t && t.BeforeUnregistered()) : (t
+            .BeforeUnregistered(), this.AirWallObjects[e] = this.AirWallObjects[this.AirWallObjects.length - 1],
+            this.AirWallObjects.pop())
     }
     PlayExtraEffectByTag(e, t, i) {
         e = this.AllSceneInteractionInfos.get(e);
@@ -276,5 +300,6 @@ class SceneInteractionManager {
         }
         RenderModuleConfig_1.RenderStats.StatSceneInteractionOthers.Stop()
     }
-}(exports.SceneInteractionManager = SceneInteractionManager).Instanced = void 0;
+}(exports.SceneInteractionManager = SceneInteractionManager)
+.Instanced = void 0;
 //# sourceMappingURL=SceneInteractionManager.js.map

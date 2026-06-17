@@ -21,7 +21,8 @@ class DockyardBackpackOriginalData {
             for (const t of this.dgt.values()) e.Append(t.IncId), e.Append(":"), e.Append(t.ItemId), e.Append(",");
             for (const r of this.PosDataDoublyList) {
                 e.Append("\n");
-                for (const a of r) e.Append(a.toString().padStart(4, " ")), e.Append(",")
+                for (const a of r) e.Append(a.toString()
+                    .padStart(4, " ")), e.Append(",")
             }
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Dockyard", 10, "捕鱼背包数据", ["道具以及格子数据", e.ToString()])
         }
@@ -42,7 +43,9 @@ class DockyardBackpackOriginalData {
                 s = n.length,
                 c = n[0].length;
             for (let t = 0; t < s; t++)
-                for (let e = 0; e < c; e++) 1 === n[t][e] && (i = t + f.GetServerData().l8n.rPs, o = e + f.GetServerData().l8n.iPs, this.PosDataDoublyList[i][o] = f.IncId)
+                for (let e = 0; e < c; e++) 1 === n[t][e] && (i = t + f.GetServerData()
+                    .l8n.rPs, o = e + f.GetServerData()
+                    .l8n.iPs, this.PosDataDoublyList[i][o] = f.IncId)
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshBackpackData), this.Z5_()
     }

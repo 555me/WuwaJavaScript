@@ -21,7 +21,8 @@ class RomanNumeralUtils {
     static IsValidRange(l) {
         return this.del(l)
     }
-}(exports.RomanNumeralUtils = RomanNumeralUtils).jz = new StringBuilder_1.StringBuilder, RomanNumeralUtils.tVg = [{
+}(exports.RomanNumeralUtils = RomanNumeralUtils)
+.jz = new StringBuilder_1.StringBuilder, RomanNumeralUtils.tVg = [{
     Value: 1e3,
     Symbol: "M"
 }, {

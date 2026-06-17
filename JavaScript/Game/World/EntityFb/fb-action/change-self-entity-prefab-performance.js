@@ -11,10 +11,13 @@ class ChangeSelfEntityPrefabPerformance {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsChangeSelfEntityPrefabPerformance(e, t) {
-        return (t || new ChangeSelfEntityPrefabPerformance).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ChangeSelfEntityPrefabPerformance)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsChangeSelfEntityPrefabPerformance(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ChangeSelfEntityPrefabPerformance).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new ChangeSelfEntityPrefabPerformance)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class ChangeSelfEntityPrefabPerformance {
         return e.endObject()
     }
     static createChangeSelfEntityPrefabPerformance(e, t, r) {
-        return ChangeSelfEntityPrefabPerformance.startChangeSelfEntityPrefabPerformance(e), ChangeSelfEntityPrefabPerformance.addType(e, t), ChangeSelfEntityPrefabPerformance.addPerformanceTag(e, r), ChangeSelfEntityPrefabPerformance.endChangeSelfEntityPrefabPerformance(e)
+        return ChangeSelfEntityPrefabPerformance.startChangeSelfEntityPrefabPerformance(e),
+            ChangeSelfEntityPrefabPerformance.addType(e, t), ChangeSelfEntityPrefabPerformance.addPerformanceTag(e,
+                r), ChangeSelfEntityPrefabPerformance.endChangeSelfEntityPrefabPerformance(e)
     }
 }
 exports.ChangeSelfEntityPrefabPerformance = ChangeSelfEntityPrefabPerformance;

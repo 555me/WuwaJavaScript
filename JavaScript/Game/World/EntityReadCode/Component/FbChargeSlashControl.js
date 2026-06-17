@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbChargeSlashControl = void 0;
 class FbChargeSlashControl {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.$u1 = !1, this.Wu1 = 0, this.Qu1 = !1, this.Ku1 = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.$u1 = !1, this.Wu1 = 0, this.Qu1 = !1, this
+            .Ku1 = void 0
     }
     static Create(t) {
         if (t) return new FbChargeSlashControl(t)

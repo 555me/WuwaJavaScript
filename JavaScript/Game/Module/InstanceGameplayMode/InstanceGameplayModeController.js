@@ -24,31 +24,50 @@ class InstanceGameplayModeController extends ControllerBase_1.ControllerBase {
         return this.Tt1(), !0
     }
     static Tt1() {
-        1 === ModelManager_1.ModelManager.InstanceGameplayModeModel.DefaultCameraMode && this.bt1(), ModelManager_1.ModelManager.InstanceGameplayModeModel.DefaultCameraMode = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CreateEntity, this.Jpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateEntity, this.Jpe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe)
+        1 === ModelManager_1.ModelManager.InstanceGameplayModeModel.DefaultCameraMode && this.bt1(),
+            ModelManager_1.ModelManager.InstanceGameplayModeModel.DefaultCameraMode = 0, EventSystem_1
+            .EventSystem.Has(EventDefine_1.EEventName.CreateEntity, this.Jpe) && EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.CreateEntity, this.Jpe), EventSystem_1.EventSystem.Has(
+                EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.Remove(
+                EventDefine_1.EEventName.RemoveEntity, this.zpe)
     }
     static Lt1(e, t) {
-        0 !== (ModelManager_1.ModelManager.InstanceGameplayModeModel.DefaultCameraMode = e) && 1 === e && this.Rt1(t)
+        0 !== (ModelManager_1.ModelManager.InstanceGameplayModeModel.DefaultCameraMode = e) && 1 === e && this
+            .Rt1(t)
     }
     static Rt1(e) {
-        ModelManager_1.ModelManager.CameraModel.MainModel.CreateFreeCamera(), ModelManager_1.ModelManager.CameraModel.MainModel.FreeCamera.LogicComponent.InitConfig(e), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(5)
+        ModelManager_1.ModelManager.CameraModel.MainModel.CreateFreeCamera(), ModelManager_1.ModelManager
+            .CameraModel.MainModel.FreeCamera.LogicComponent.InitConfig(e), ControllerHolder_1.ControllerHolder
+            .CameraController.EnterCameraMode(5)
     }
     static bt1() {
-        ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(5), ModelManager_1.ModelManager.CameraModel.MainModel.DestroyFreeCamera()
+        ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(5), ModelManager_1.ModelManager
+            .CameraModel.MainModel.DestroyFreeCamera()
     }
     static DisableAllPlayerRole() {
         var e, t, n = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
         if (n)
-            for (const r of n) r.Valid && r.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player && (e = r.Entity) && (t = r.CreatureDataId, e.DisableByKey(5, !0), ModelManager_1.ModelManager.InstanceGameplayModeModel.DisabledCreatureSet.add(t));
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CreateEntity, this.Jpe) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CreateEntity, this.Jpe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity, this.zpe) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe)
+            for (const r of n) r.Valid && r.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player && (e = r
+                .Entity) && (t = r.CreatureDataId, e.DisableByKey(5, !0), ModelManager_1.ModelManager
+                .InstanceGameplayModeModel.DisabledCreatureSet.add(t));
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CreateEntity, this.Jpe) || EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.CreateEntity, this.Jpe), EventSystem_1.EventSystem.Has(
+                EventDefine_1.EEventName.RemoveEntity, this.zpe) || EventSystem_1.EventSystem.Add(EventDefine_1
+                .EEventName.RemoveEntity, this.zpe)
     }
 }
-exports.InstanceGameplayModeController = InstanceGameplayModeController, (_a = InstanceGameplayModeController).nye = () => {
-    var e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.GameplayMode ?? 0;
-    e <= 0 || (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetGameplayModeConfig(e)) && (e.DisableAllPlayerRole && _a.DisableAllPlayerRole(), _a.Lt1(e.DefaultCameraMode, e.CameraParams))
-}, InstanceGameplayModeController.Jpe = (e, t) => {
-    var n;
-    t.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player && (n = t.Entity)?.Valid && (n.DisableByKey(5, !0), ModelManager_1.ModelManager.InstanceGameplayModeModel.DisabledCreatureSet.add(t.CreatureDataId))
-}, InstanceGameplayModeController.zpe = (e, t) => {
-    t.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player && ModelManager_1.ModelManager.InstanceGameplayModeModel.DisabledCreatureSet.delete(t.CreatureDataId)
-};
+exports.InstanceGameplayModeController = InstanceGameplayModeController, (_a = InstanceGameplayModeController)
+    .nye = () => {
+        var e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.GameplayMode ?? 0;
+        e <= 0 || (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetGameplayModeConfig(e)) && (e
+            .DisableAllPlayerRole && _a.DisableAllPlayerRole(), _a.Lt1(e.DefaultCameraMode, e.CameraParams))
+    }, InstanceGameplayModeController.Jpe = (e, t) => {
+        var n;
+        t.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player && (n = t.Entity)
+            ?.Valid && (n.DisableByKey(5, !0), ModelManager_1.ModelManager.InstanceGameplayModeModel.DisabledCreatureSet
+                .add(t.CreatureDataId))
+    }, InstanceGameplayModeController.zpe = (e, t) => {
+        t.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player && ModelManager_1.ModelManager
+            .InstanceGameplayModeModel.DisabledCreatureSet.delete(t.CreatureDataId)
+    };
 //# sourceMappingURL=InstanceGameplayModeController.js.map

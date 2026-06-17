@@ -12,13 +12,14 @@ const UE = require("ue"),
     UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase");
 class DollGrabFloatCountDownView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Cce = -0, this.cJt = "", this.mJt = "", this.dJt = "", this.Gjr = !1, this.BU0 = e => {
-            this.Cce = ControllerHolder_1.ControllerHolder.DollGrabMachineController.RemainingTime / 1e3
-        }, this.QN0 = () => {
-            this.Gjr = !0
-        }, this.XN0 = () => {
-            this.Gjr = !1
-        }
+        super(...arguments), this.Cce = -0, this.cJt = "", this.mJt = "", this.dJt = "", this.Gjr = !1, this
+            .BU0 = e => {
+                this.Cce = ControllerHolder_1.ControllerHolder.DollGrabMachineController.RemainingTime / 1e3
+            }, this.QN0 = () => {
+                this.Gjr = !0
+            }, this.XN0 = () => {
+                this.Gjr = !1
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,13 +28,19 @@ class DollGrabFloatCountDownView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnBeforeShow() {
-        this.Cce = ControllerHolder_1.ControllerHolder.DollGrabMachineController.RemainingTime / 1e3, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd, this.BU0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachinePause, this.QN0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineResume, this.XN0)
+        this.Cce = ControllerHolder_1.ControllerHolder.DollGrabMachineController.RemainingTime / 1e3,
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd, this.BU0),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachinePause, this.QN0),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineResume, this.XN0)
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd, this.BU0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachinePause, this.QN0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineResume, this.XN0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd, this.BU0),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachinePause, this.QN0),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineResume, this.XN0)
     }
     OnTick(e) {
-        TickSystem_1.TickSystem.IsPaused || this.Gjr || (this.Cce -= e * Time_1.Time.TimeDilation / 1e3, this.Cce = Math.max(this.Cce, 0), this.PYt(), this.SetExtraText(this.mJt, this.dJt, this.cJt))
+        TickSystem_1.TickSystem.IsPaused || this.Gjr || (this.Cce -= e * Time_1.Time.TimeDilation / 1e3, this
+            .Cce = Math.max(this.Cce, 0), this.PYt(), this.SetExtraText(this.mJt, this.dJt, this.cJt))
     }
     PYt() {
         var e = this.Cce,
@@ -43,7 +50,8 @@ class DollGrabFloatCountDownView extends UiTickViewBase_1.UiTickViewBase {
         this.cJt = (t < 10 ? "0" : "") + t
     }
     SetExtraText(e, t, i) {
-        this.GetText(1)?.SetText(e + `:${t}:` + i)
+        this.GetText(1)
+            ?.SetText(e + `:${t}:` + i)
     }
 }
 exports.DollGrabFloatCountDownView = DollGrabFloatCountDownView;

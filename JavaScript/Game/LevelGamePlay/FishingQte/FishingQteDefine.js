@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.ContinuousRingArea = exports.RingArea = exports.FishingQteRingInfo = exports.FishingQteGameInfo = exports.fixedCellIndex = exports.calculateCellSize = exports.FISHINGQTE_SINGLECELL_ANGLE = exports.FISHINGQTE_RING_ANGLE = exports.FISHINGQTE_RINGCELLCOUNT = void 0;
+        value: !0
+    }), exports.ContinuousRingArea = exports.RingArea = exports.FishingQteRingInfo = exports.FishingQteGameInfo =
+    exports.fixedCellIndex = exports.calculateCellSize = exports.FISHINGQTE_SINGLECELL_ANGLE = exports
+    .FISHINGQTE_RING_ANGLE = exports.FISHINGQTE_RINGCELLCOUNT = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem");
@@ -12,12 +14,16 @@ function calculateCellSize(e, t) {
 
 function fixedCellIndex(e) {
     var t;
-    return e > exports.FISHINGQTE_RINGCELLCOUNT ? 0 == (t = e % exports.FISHINGQTE_RINGCELLCOUNT) ? exports.FISHINGQTE_RINGCELLCOUNT : t : e <= 0 ? e + exports.FISHINGQTE_RINGCELLCOUNT : e
+    return e > exports.FISHINGQTE_RINGCELLCOUNT ? 0 == (t = e % exports.FISHINGQTE_RINGCELLCOUNT) ? exports
+        .FISHINGQTE_RINGCELLCOUNT : t : e <= 0 ? e + exports.FISHINGQTE_RINGCELLCOUNT : e
 }
-exports.FISHINGQTE_RINGCELLCOUNT = 36, exports.FISHINGQTE_RING_ANGLE = 360, exports.FISHINGQTE_SINGLECELL_ANGLE = exports.FISHINGQTE_RING_ANGLE / exports.FISHINGQTE_RINGCELLCOUNT, exports.calculateCellSize = calculateCellSize, exports.fixedCellIndex = fixedCellIndex;
+exports.FISHINGQTE_RINGCELLCOUNT = 36, exports.FISHINGQTE_RING_ANGLE = 360, exports.FISHINGQTE_SINGLECELL_ANGLE =
+    exports.FISHINGQTE_RING_ANGLE / exports.FISHINGQTE_RINGCELLCOUNT, exports.calculateCellSize = calculateCellSize,
+    exports.fixedCellIndex = fixedCellIndex;
 class FishingQteGameInfo {
     constructor() {
-        this.Ebl = void 0, this.afl = 0, this.CurrentScore = 0, this.CurrentRound = 0, this.MaxRound = 0, this.CursorSpeed = 0, this.RingSpeed = 0, this.PerfectAppearRate = 0
+        this.Ebl = void 0, this.afl = 0, this.CurrentScore = 0, this.CurrentRound = 0, this.MaxRound = 0, this
+            .CursorSpeed = 0, this.RingSpeed = 0, this.PerfectAppearRate = 0
     }
     CreateRingInfo(e) {
         this.Ebl = new FishingQteRingInfo(e)
@@ -26,7 +32,8 @@ class FishingQteGameInfo {
         return this.Ebl
     }
     Clear() {
-        this.Ebl?.Clear(), this.Ebl = void 0, this.afl = 0, this.CurrentScore = 0, this.CurrentRound = 0, this.MaxRound = 0
+        this.Ebl?.Clear(), this.Ebl = void 0, this.afl = 0, this.CurrentScore = 0, this.CurrentRound = 0, this
+            .MaxRound = 0
     }
     SetGameStage(e) {
         this.afl = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingQteStageUpdate, this.afl)
@@ -44,7 +51,8 @@ class FishingQteGameInfo {
 exports.FishingQteGameInfo = FishingQteGameInfo;
 class FishingQteRingInfo {
     constructor(e) {
-        this.ArrowDirection = e, this.CurrentArrowStayRelativeValidAreaIndex = -1, this.CurrentArrowStayCellIndex = 0, this.ValidAreas = [], this.ft_ = new Map, this.Mbl = new Map, this.IsWholeRing = !0
+        this.ArrowDirection = e, this.CurrentArrowStayRelativeValidAreaIndex = -1, this.CurrentArrowStayCellIndex =
+            0, this.ValidAreas = [], this.ft_ = new Map, this.Mbl = new Map, this.IsWholeRing = !0
     }
     Clear() {
         this.ValidAreas.length = 0, this.ft_.clear()
@@ -65,7 +73,8 @@ class FishingQteRingInfo {
         return this.ft_.get(e)
     }
     AddQteArea(e, t, s) {
-        this.ft_.set(e, new ContinuousRingArea(e, t, s, this.ArrowDirection)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 37, "[FishingQte] AddQteArea", ["Index", e], ["Start", t], ["End", s])
+        this.ft_.set(e, new ContinuousRingArea(e, t, s, this.ArrowDirection)), Log_1.Log.CheckDebug() && Log_1.Log
+            .Debug("SceneGameplay", 37, "[FishingQte] AddQteArea", ["Index", e], ["Start", t], ["End", s])
     }
     RemoveQteArea(e) {
         this.ft_.delete(e)
@@ -77,7 +86,8 @@ class FishingQteRingInfo {
         return this.Mbl.get(e)
     }
     AddPerfectArea(e, t, s) {
-        this.Mbl.set(e, new ContinuousRingArea(e, t, s, this.ArrowDirection)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 37, "[FishingQte] AddPerfectArea", ["Index", e], ["Start", t], ["End", s])
+        this.Mbl.set(e, new ContinuousRingArea(e, t, s, this.ArrowDirection)), Log_1.Log.CheckDebug() && Log_1.Log
+            .Debug("SceneGameplay", 37, "[FishingQte] AddPerfectArea", ["Index", e], ["Start", t], ["End", s])
     }
     RemovePerfectArea(e) {
         this.Mbl.delete(e)
@@ -101,7 +111,10 @@ class FishingQteRingInfo {
                 case 1:
                     this.CurrentArrowStayRelativeValidAreaIndex--
             }
-            this.CurrentArrowStayRelativeValidAreaIndex >= e ? this.CurrentArrowStayRelativeValidAreaIndex = 0 : this.CurrentArrowStayRelativeValidAreaIndex < 0 && (this.CurrentArrowStayRelativeValidAreaIndex = e - 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingQteAreaChange, this.CurrentArrowStayRelativeValidAreaIndex)
+            this.CurrentArrowStayRelativeValidAreaIndex >= e ? this.CurrentArrowStayRelativeValidAreaIndex = 0 :
+                this.CurrentArrowStayRelativeValidAreaIndex < 0 && (this.CurrentArrowStayRelativeValidAreaIndex =
+                    e - 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingQteAreaChange, this
+                    .CurrentArrowStayRelativeValidAreaIndex)
         }
     }
     OnArrowDirectionReverse() {
@@ -133,7 +146,8 @@ class RingArea {
 }
 class ContinuousRingArea extends(exports.RingArea = RingArea) {
     constructor(e, t, s, i) {
-        super(t, s, i), this.ContinuousIndex = e, this.StartCellIndex = t, this.EndCellIndex = s, this.ArrowDirection = i
+        super(t, s, i), this.ContinuousIndex = e, this.StartCellIndex = t, this.EndCellIndex = s, this
+            .ArrowDirection = i
     }
 }
 exports.ContinuousRingArea = ContinuousRingArea;

@@ -12,10 +12,12 @@ class ChangeActorMaterialData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsChangeActorMaterialData(t, a) {
-        return (a || new ChangeActorMaterialData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new ChangeActorMaterialData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeActorMaterialData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ChangeActorMaterialData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ChangeActorMaterialData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class ChangeActorMaterialData {
     }
     actorRefs(t, a) {
         var r = this.bb.__offset(this.bb_pos, 8);
-        return r ? (a || new actor_ref_js_1.ActorRef).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (a || new actor_ref_js_1.ActorRef)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     actorRefsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class ChangeActorMaterialData {
         return t.endObject()
     }
     static createChangeActorMaterialData(t, a, r, e) {
-        return ChangeActorMaterialData.startChangeActorMaterialData(t), ChangeActorMaterialData.addType(t, a), ChangeActorMaterialData.addMaterialData(t, r), ChangeActorMaterialData.addActorRefs(t, e), ChangeActorMaterialData.endChangeActorMaterialData(t)
+        return ChangeActorMaterialData.startChangeActorMaterialData(t), ChangeActorMaterialData.addType(t, a),
+            ChangeActorMaterialData.addMaterialData(t, r), ChangeActorMaterialData.addActorRefs(t, e),
+            ChangeActorMaterialData.endChangeActorMaterialData(t)
     }
 }
 exports.ChangeActorMaterialData = ChangeActorMaterialData;

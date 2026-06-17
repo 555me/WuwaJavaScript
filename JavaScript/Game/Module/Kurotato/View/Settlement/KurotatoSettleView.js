@@ -27,13 +27,17 @@ const UE = require("ue"),
     KurotatoSettleRightPanel_1 = require("./KurotatoSettleRightPanel");
 class KurotatoSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.JAu = new KurotatoSettleRightPanel_1.KurotatoSettleRightPanel, this.O_p = new ButtonItem_1.ButtonItem, this.F_p = new ButtonItem_1.ButtonItem, this.N_p = new ButtonItem_1.ButtonItem, this.R0m = void 0, this.V_p = void 0, this.H_p = !1, this.T_p = 0, this.E$p = 0, this.f$a = "", this.Sai = 0, this.bB0 = !1, this.OWe = () => new AttributeItem, this.t1o = () => new SkillItem, this.j_p = () => {
-            this.b_c()
-        }, this.PB0 = () => {
-            this.OWt()
-        }, this.$_p = () => {
-            this.H_p = !this.H_p, this.W_p()
-        }
+        super(...arguments), this.JAu = new KurotatoSettleRightPanel_1.KurotatoSettleRightPanel, this.O_p =
+            new ButtonItem_1.ButtonItem, this.F_p = new ButtonItem_1.ButtonItem, this.N_p = new ButtonItem_1
+            .ButtonItem, this.R0m = void 0, this.V_p = void 0, this.H_p = !1, this.T_p = 0, this.E$p = 0, this
+            .f$a = "", this.Sai = 0, this.bB0 = !1, this.OWe = () => new AttributeItem, this.t1o = () =>
+            new SkillItem, this.j_p = () => {
+                this.b_c()
+            }, this.PB0 = () => {
+                this.OWt()
+            }, this.$_p = () => {
+                this.H_p = !this.H_p, this.W_p()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -75,33 +79,52 @@ class KurotatoSettleView extends UiViewBase_1.UiViewBase {
     }
     iZa() {
         var t = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData(),
-            t = 0 < (t?.UnlockRoles?.length ?? 0) || 0 < (t?.UnlockWeapons?.length ?? 0) || 0 < (t?.UnlockItems?.length ?? 0),
+            t = 0 < (t?.UnlockRoles?.length ?? 0) || 0 < (t?.UnlockWeapons?.length ?? 0) || 0 < (t?.UnlockItems
+                ?.length ?? 0),
             t = (this.T_p = t ? 0 : 1, ModelManager_1.ModelManager.KurotatoModel.GetCurLevelId()),
-            e = (this.E$p = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetNextLevelId(t) ?? 0, this.f$a = TimeUtil_1.TimeUtil.DateFormat2(new Date(TimeUtil_1.TimeUtil.GetServerTimeStamp())), ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig()),
-            e = (this.Sai = e.ShareId, ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetKurotatoLevelData(t));
+            e = (this.E$p = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+                .GetActivityData()
+                ?.GetNextLevelId(t) ?? 0, this.f$a = TimeUtil_1.TimeUtil.DateFormat2(new Date(TimeUtil_1
+                    .TimeUtil.GetServerTimeStamp())), ModelManager_1.ModelManager.KurotatoModel
+                .GetActivityConfig()),
+            e = (this.Sai = e.ShareId, ActivityControllerHolder_1.ActivityControllerHolder
+                .KurotatoActivityController.GetActivityData()
+                ?.GetKurotatoLevelData(t));
         this.bB0 = e?.IsEndless ?? !1
     }
     async K_p() {
-        await this.JAu.CreateThenShowByActorAsync(this.GetItem(10).GetOwner(), this.T_p)
+        await this.JAu.CreateThenShowByActorAsync(this.GetItem(10)
+            .GetOwner(), this.T_p)
     }
     async Q_p() {
-        await this.O_p.CreateThenShowByActorAsync(this.GetItem(12).GetOwner()), this.O_p.SetFunction(() => {
+        await this.O_p.CreateThenShowByActorAsync(this.GetItem(12)
+            .GetOwner()), this.O_p.SetFunction(() => {
             this.T_p = 1, this.JAu.SetPageState(1), this.mGe(), this.cGu(), this.PlaySequence("Switch")
         })
     }
     async X_p() {
-        await this.F_p.CreateThenShowByActorAsync(this.GetItem(13).GetOwner()), this.F_p.SetFunction(() => {
+        await this.F_p.CreateThenShowByActorAsync(this.GetItem(13)
+            .GetOwner()), this.F_p.SetFunction(() => {
             ControllerHolder_1.ControllerHolder.KurotatoController.LeaveInstanceDungeon()
         })
     }
     async Y_p() {
-        await this.N_p.CreateThenShowByActorAsync(this.GetItem(14).GetOwner()), this.N_p.SetFunction(() => {
+        await this.N_p.CreateThenShowByActorAsync(this.GetItem(14)
+            .GetOwner()), this.N_p.SetFunction(() => {
             var t, e;
-            ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.IsPass && 0 !== this.E$p ? (t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetKurotatoLevelData(this.E$p)) && ((e = new KurotatoLevelSelectView_1.KurotatoLevelSelectViewData).LevelMode = t.LevelGroup, e.LevelId = this.E$p, UiManager_1.UiManager.OpenView("KurotatoLevelSelectView", e)) : ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoReChallenge(!1)
+            ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()
+                ?.IsPass && 0 !== this.E$p ? (t = ActivityControllerHolder_1.ActivityControllerHolder
+                    .KurotatoActivityController.GetActivityData()
+                    ?.GetKurotatoLevelData(this.E$p)) && ((e = new KurotatoLevelSelectView_1
+                        .KurotatoLevelSelectViewData)
+                    .LevelMode = t.LevelGroup, e.LevelId = this.E$p, UiManager_1.UiManager.OpenView(
+                        "KurotatoLevelSelectView", e)) : ControllerHolder_1.ControllerHolder
+                .KurotatoController.RequestKurotatoReChallenge(!1)
         })
     }
     OnStart() {
-        this.sdC(), this.z_p(), this.mGe(), this.U5t(), this.CdC(), this.J_p(), this.W_p(), this.cGu(), this.OWt(), this.Whv()
+        this.sdC(), this.z_p(), this.mGe(), this.U5t(), this.CdC(), this.J_p(), this.W_p(), this.cGu(), this
+            .OWt(), this.Whv()
     }
     sdC() {
         this.R0m = new GenericLayout_1.GenericLayout(this.GetGridLayout(5), this.OWe)
@@ -110,22 +133,28 @@ class KurotatoSettleView extends UiViewBase_1.UiViewBase {
         this.V_p = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.t1o)
     }
     CdC() {
-        const i = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.PropertyMap;
-        var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetAllProperty().filter(t => 1 === t.RoleType).map(t => {
-            var e = i ? i.get(t.Id) : void 0;
-            return {
-                AttrId: t.Id,
-                Value: e ?? ModelManager_1.ModelManager.KurotatoModel.BattleData.GetPlayerPropertyValue(t.Id),
-                IsRecommend: !1
-            }
-        });
+        const i = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()
+            ?.PropertyMap;
+        var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetAllProperty()
+            .filter(t => 1 === t.RoleType)
+            .map(t => {
+                var e = i ? i.get(t.Id) : void 0;
+                return {
+                    AttrId: t.Id,
+                    Value: e ?? ModelManager_1.ModelManager.KurotatoModel.BattleData.GetPlayerPropertyValue(
+                        t.Id),
+                    IsRecommend: !1
+                }
+            });
         this.R0m.RefreshByData(t)
     }
     J_p() {
         const e = ConfigManager_1.ConfigManager.KurotatoConfig;
         var t = ModelManager_1.ModelManager.KurotatoModel.GetRoleId(),
             t = ConfigManager_1.ConfigManager.KurotatoConfig.GetCharacterById(t),
-            i = KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(t.InitItemIds.flatMap(t => e.GetItemConfigByItemId(t)?.Effect ?? [])),
+            i = KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(t.InitItemIds.flatMap(t => e
+                .GetItemConfigByItemId(t)
+                ?.Effect ?? [])),
             t = t.InitItemIds.flatMap(t => {
                 t = e.GetItemConfigByItemId(t);
                 return t ? [KurotatoUtil_1.KurotatoUtil.GetCardDesc(t.Desc, t.DescParams)] : []
@@ -134,7 +163,9 @@ class KurotatoSettleView extends UiViewBase_1.UiViewBase {
         this.V_p.RefreshByData(i)
     }
     mGe() {
-        0 === this.T_p ? this.GetText(21).ShowTextNew("Kurotato_FinishprefabTilte_GetAll") : this.GetText(21).ShowTextNew("Kurotato_FinishprefabTilte_All")
+        0 === this.T_p ? this.GetText(21)
+            .ShowTextNew("Kurotato_FinishprefabTilte_GetAll") : this.GetText(21)
+            .ShowTextNew("Kurotato_FinishprefabTilte_All")
     }
     U5t() {
         var t = ModelManager_1.ModelManager.KurotatoModel.GetRoleId(),
@@ -142,31 +173,60 @@ class KurotatoSettleView extends UiViewBase_1.UiViewBase {
             t = ModelManager_1.ModelManager.KurotatoModel.GetRoleDataByKurotatoRoleId(t),
             t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t.GetRoleSkinId());
         const i = this.GetSpine(0);
-        var r = i.GetOwner().GetComponentByClass(UE.UIItem.StaticClass()),
+        var r = i.GetOwner()
+            .GetComponentByClass(UE.UIItem.StaticClass()),
             a = t.SpineParam;
-        r.SetAnchorOffsetX(a[0]), r.SetAnchorOffsetY(a[1]), r.SetUIItemScale(new UE.Vector(a[2], a[2], a[2])), this.SetSpineAssetByPath(t.FormationSpineAtlas, t.FormationSpineSkeletonData, i).then(() => {
-            i.SetAnimation(0, "idle", !0)
-        }), this.GetText(2).ShowTextNew(e.Name), this.GetText(3).SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Kurotato_Lv") + ModelManager_1.ModelManager.KurotatoModel.BattleData.GetRoleLevel().toString())
+        r.SetAnchorOffsetX(a[0]), r.SetAnchorOffsetY(a[1]), r.SetUIItemScale(new UE.Vector(a[2], a[2], a[2])),
+            this.SetSpineAssetByPath(t.FormationSpineAtlas, t.FormationSpineSkeletonData, i)
+            .then(() => {
+                i.SetAnimation(0, "idle", !0)
+            }), this.GetText(2)
+            .ShowTextNew(e.Name), this.GetText(3)
+            .SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Kurotato_Lv") + ModelManager_1
+                .ModelManager.KurotatoModel.BattleData.GetRoleLevel()
+                .toString())
     }
     W_p() {
-        this.R0m?.SetActive(!this.H_p), this.GetItem(7).SetUIActive(this.H_p)
+        this.R0m?.SetActive(!this.H_p), this.GetItem(7)
+            .SetUIActive(this.H_p)
     }
     cGu() {
-        this.O_p.GetRootItem().SetUIActive(0 === this.T_p), this.F_p.GetRootItem().SetUIActive(1 === this.T_p), this.N_p.GetRootItem().SetUIActive(1 === this.T_p && 0 !== this.E$p), ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.IsPass && 0 !== this.E$p ? this.N_p.SetLocalTextNew("PrefabTextItem_2819293743_Text") : this.N_p.SetLocalTextNew("Kurotato_finishbutton_back")
+        this.O_p.GetRootItem()
+            .SetUIActive(0 === this.T_p), this.F_p.GetRootItem()
+            .SetUIActive(1 === this.T_p), this.N_p.GetRootItem()
+            .SetUIActive(1 === this.T_p && 0 !== this.E$p), ModelManager_1.ModelManager.KurotatoModel
+            .GetSettlementData()
+            ?.IsPass && 0 !== this.E$p ? this.N_p.SetLocalTextNew("PrefabTextItem_2819293743_Text") : this.N_p
+            .SetLocalTextNew("Kurotato_finishbutton_back")
     }
     OWt() {
         var t = ControllerHolder_1.ControllerHolder.ChannelController.CouldShare() && 0 < this.Sai,
             t = this.bB0 && t,
             e = t && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(this.Sai);
-        this.GetButton(1)?.RootUIComp.SetUIActive(t), this.GetItem(20)?.SetUIActive(e), this.GetItem(15).SetUIActive(!1), this.GetText(17)?.SetUIActive(!1), this.GetText(18)?.SetUIActive(!1), this.GetText(19)?.SetUIActive(!1)
+        this.GetButton(1)
+            ?.RootUIComp.SetUIActive(t), this.GetItem(20)
+            ?.SetUIActive(e), this.GetItem(15)
+            .SetUIActive(!1), this.GetText(17)
+            ?.SetUIActive(!1), this.GetText(18)
+            ?.SetUIActive(!1), this.GetText(19)
+            ?.SetUIActive(!1)
     }
     Whv() {
         var t;
-        this.bB0 ? AudioSystem_1.AudioSystem.PostEvent("play_ui_tudou_settlement_start") : (t = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.IsPass ?? !1, AudioSystem_1.AudioSystem.PostEvent(t ? "play_ui_tudou_settlement_success_start" : "play_ui_tudou_settlement_fail_start"))
+        this.bB0 ? AudioSystem_1.AudioSystem.PostEvent("play_ui_tudou_settlement_start") : (t = ModelManager_1
+            .ModelManager.KurotatoModel.GetSettlementData()
+            ?.IsPass ?? !1, AudioSystem_1.AudioSystem.PostEvent(t ?
+                "play_ui_tudou_settlement_success_start" : "play_ui_tudou_settlement_fail_start"))
     }
     TJu(t) {
-        var e = this.bB0 && 0 < this.Sai && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(this.Sai);
-        this.GetItem(15)?.SetUIActive(!t), this.GetButton(1)?.RootUIComp.SetUIActive(t && 0 < this.Sai), this.GetItem(20)?.SetUIActive(t && e), this.GetButton(4)?.RootUIComp.SetUIActive(t), this.GetItem(11)?.SetUIActive(t)
+        var e = this.bB0 && 0 < this.Sai && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(this
+            .Sai);
+        this.GetItem(15)
+            ?.SetUIActive(!t), this.GetButton(1)
+            ?.RootUIComp.SetUIActive(t && 0 < this.Sai), this.GetItem(20)
+            ?.SetUIActive(t && e), this.GetButton(4)
+            ?.RootUIComp.SetUIActive(t), this.GetItem(11)
+            ?.SetUIActive(t)
     }
     b_c() {
         var t = new UiAsyncTask_1.UiAsyncTask("OpenShareView", async () => {
@@ -187,13 +247,16 @@ class KurotatoSettleView extends UiViewBase_1.UiViewBase {
                 GachaData: void 0,
                 FragmentMemory: void 0,
                 RoleSkinData: void 0,
-                ExternalTexture: await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync(),
+                ExternalTexture: await ScreenShotManager_1.ScreenShotManager
+                    .TakeFullScreenShotToTextureAsync(),
                 DateText: this.f$a,
                 ShareId: this.Sai
             };
             await UiManager_1.UiManager.OpenViewAsync("PhotoSaveView", t)
         } catch (t) {
-            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Kurotato", 71, "打开分享界面异常", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "打开分享界面异常", ["error", t])
+            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Kurotato", 71, "打开分享界面异常",
+                t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71,
+                "打开分享界面异常", ["error", t])
         } finally {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0), this.TJu(!0)
         }
@@ -217,7 +280,9 @@ class AttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(t, e, i) {
         var r = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(t.AttrId);
-        this.SetTextureByPath(r.Icon, this.GetTexture(0)), this.GetText(1).ShowTextNew(r.ShowName), this.GetText(2).SetText(KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(t.AttrId, t.Value))
+        this.SetTextureByPath(r.Icon, this.GetTexture(0)), this.GetText(1)
+            .ShowTextNew(r.ShowName), this.GetText(2)
+            .SetText(KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(t.AttrId, t.Value))
     }
 }
 class SkillItem extends GridProxyAbstract_1.GridProxyAbstract {
@@ -235,7 +300,8 @@ class SkillItem extends GridProxyAbstract_1.GridProxyAbstract {
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(t)
     }
     Refresh(t, e, i) {
-        this.GetText(0).SetText(t)
+        this.GetText(0)
+            .SetText(t)
     }
 }
 //# sourceMappingURL=KurotatoSettleView.js.map

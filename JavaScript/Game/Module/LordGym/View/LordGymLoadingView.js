@@ -21,7 +21,8 @@ class LordGymLoadingView extends LoadingViewBase_1.LoadingViewBase {
     }
     SetTextProgressValue(e, i) {
         i = Math.round(i);
-        this.GetArtText(e).SetText(i.toString())
+        this.GetArtText(e)
+            .SetText(i.toString())
     }
 }
 exports.LordGymLoadingView = LordGymLoadingView;

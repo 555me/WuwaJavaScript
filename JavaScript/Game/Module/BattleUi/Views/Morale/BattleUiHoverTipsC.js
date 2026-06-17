@@ -14,11 +14,14 @@ const UE = require("ue"),
     BattleChildView_1 = require("../BattleChildView/BattleChildView");
 class BattleUiHoverTipsC extends BattleChildView_1.BattleChildView {
     constructor() {
-        super(...arguments), this.Hmt = !1, this.TDe = void 0, this.SPe = void 0, this.LAe = void 0, this.xKt = void 0, this.EndShow = () => {
-            this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe), this.TDe = void 0), this.SPe?.StopCurrentSequence(), this.SPe?.PlayLevelSequenceByName("Close")
-        }, this.eRe = () => {
-            this.TDe && (this.EndShow(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiToggleMoraleBuffInfo))
-        }
+        super(...arguments), this.Hmt = !1, this.TDe = void 0, this.SPe = void 0, this.LAe = void 0, this.xKt =
+            void 0, this.EndShow = () => {
+                this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe), this.TDe = void 0), this.SPe
+                    ?.StopCurrentSequence(), this.SPe?.PlayLevelSequenceByName("Close")
+            }, this.eRe = () => {
+                this.TDe && (this.EndShow(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .BattleUiToggleMoraleBuffInfo))
+            }
     }
     Initialize(e) {
         super.Initialize(e)
@@ -34,14 +37,18 @@ class BattleUiHoverTipsC extends BattleChildView_1.BattleChildView {
         ]
     }
     OnStart() {
-        this.RootItem?.SetAnchorHAlign(2), this.RootItem?.SetAnchorVAlign(1), this.RootItem?.SetAnchorOffsetX(0), this.RootItem?.SetAnchorOffsetY(0), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(e => {
-            "Close" === e && this.SetActive(!1)
-        })
+        this.RootItem?.SetAnchorHAlign(2), this.RootItem?.SetAnchorVAlign(1), this.RootItem?.SetAnchorOffsetX(
+            0), this.RootItem?.SetAnchorOffsetY(0), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(
+                this.RootItem), this.SPe.BindSequenceCloseEvent(e => {
+                "Close" === e && this.SetActive(!1)
+            })
     }
     CreateAndShow(e, t) {
-        this.Hmt ? (this.UpdateInfo(t), this.SetActive(!0), this.Wmt()) : this.NewByResourceId(e, "UiItem_HoverTipsC").finally(() => {
-            this.Hmt = !0, this.UpdateInfo(t), this.Wmt()
-        })
+        this.Hmt ? (this.UpdateInfo(t), this.SetActive(!0), this.Wmt()) : this.NewByResourceId(e,
+                "UiItem_HoverTipsC")
+            .finally(() => {
+                this.Hmt = !0, this.UpdateInfo(t), this.Wmt()
+            })
     }
     OnShowBattleChildView() {
         this.SPe.StopCurrentSequence(), this.SPe.PlaySequencePurely("Start")
@@ -69,7 +76,8 @@ class BattleUiInfoItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.AZs = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2), this.Bqe)
+        await super.OnBeforeStartAsync(), this.AZs = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2),
+            this.Bqe)
     }
     Refresh(e) {
         this.AZs.RefreshByData(e.DescInfoList);
@@ -87,7 +95,8 @@ class BattleUiDescInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e) {
         var t = this.GetText(1),
             i = this.GetText(0);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.DescKey), i?.SetUIActive(!!e.TitleKey), e.TitleKey && LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.TitleKey)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.DescKey), i?.SetUIActive(!!e.TitleKey), e.TitleKey &&
+            LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.TitleKey)
     }
 }
 //# sourceMappingURL=BattleUiHoverTipsC.js.map

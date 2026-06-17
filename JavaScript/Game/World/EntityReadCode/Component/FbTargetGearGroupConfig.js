@@ -9,7 +9,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     UnionTargetGearGroupSuccessConditionHelper_1 = require("./UnionTargetGearGroupSuccessConditionHelper");
 class FbTargetGearGroupConfig {
     constructor(i) {
-        this.FbDataInternal = i, this.ROh = !1, this.wOh = void 0, this.POh = !1, this.UOh = void 0, this.DOh = !1, this.BOh = void 0, this.qOh = !1, this.kOh = void 0, this.GOh = !1, this.OOh = void 0
+        this.FbDataInternal = i, this.ROh = !1, this.wOh = void 0, this.POh = !1, this.UOh = void 0, this.DOh = !1,
+            this.BOh = void 0, this.qOh = !1, this.kOh = void 0, this.GOh = !1, this.OOh = void 0
     }
     static Create(i) {
         if (i) return new FbTargetGearGroupConfig(i)
@@ -25,7 +26,11 @@ class FbTargetGearGroupConfig {
     }
     get SuccessCondition() {
         var i, e;
-        return !this.POh && (this.POh = !0, i = this.FbDataInternal.successConditionType(), e = UnionTargetGearGroupSuccessConditionHelper_1.UnionTargetGearGroupSuccessConditionHelper.GetUnionTargetGearGroupSuccessConditionObject(i)) && (this.UOh = UnionTargetGearGroupSuccessConditionHelper_1.UnionTargetGearGroupSuccessConditionHelper.ReadUnionTargetGearGroupSuccessCondition(i, this.FbDataInternal.successCondition(e))), this.UOh
+        return !this.POh && (this.POh = !0, i = this.FbDataInternal.successConditionType(), e =
+            UnionTargetGearGroupSuccessConditionHelper_1.UnionTargetGearGroupSuccessConditionHelper
+            .GetUnionTargetGearGroupSuccessConditionObject(i)) && (this.UOh =
+            UnionTargetGearGroupSuccessConditionHelper_1.UnionTargetGearGroupSuccessConditionHelper
+            .ReadUnionTargetGearGroupSuccessCondition(i, this.FbDataInternal.successCondition(e))), this.UOh
     }
     get FailureConditions() {
         if (!this.DOh) {
@@ -34,8 +39,11 @@ class FbTargetGearGroupConfig {
             if (e)
                 for (let i = 0; i < e; ++i) {
                     var r = this.FbDataInternal.failureConditionsType(i),
-                        t = UnionTargetGearGroupFailureConditionHelper_1.UnionTargetGearGroupFailureConditionHelper.GetUnionTargetGearGroupFailureConditionObject(r);
-                    t && void 0 !== (r = UnionTargetGearGroupFailureConditionHelper_1.UnionTargetGearGroupFailureConditionHelper.ReadUnionTargetGearGroupFailureCondition(r, this.FbDataInternal.failureConditions(i, t))) && this.BOh.push(r)
+                        t = UnionTargetGearGroupFailureConditionHelper_1.UnionTargetGearGroupFailureConditionHelper
+                        .GetUnionTargetGearGroupFailureConditionObject(r);
+                    t && void 0 !== (r = UnionTargetGearGroupFailureConditionHelper_1
+                        .UnionTargetGearGroupFailureConditionHelper.ReadUnionTargetGearGroupFailureCondition(r,
+                            this.FbDataInternal.failureConditions(i, t))) && this.BOh.push(r)
                 }
         }
         return this.BOh
@@ -54,7 +62,10 @@ class FbTargetGearGroupConfig {
     }
     get FinishConfig() {
         var i, e;
-        return !this.GOh && (this.GOh = !0, i = this.FbDataInternal.finishConfigType(), e = UnionGroupFinishConfigHelper_1.UnionGroupFinishConfigHelper.GetUnionGroupFinishConfigObject(i)) && (this.OOh = UnionGroupFinishConfigHelper_1.UnionGroupFinishConfigHelper.ReadUnionGroupFinishConfig(i, this.FbDataInternal.finishConfig(e))), this.OOh
+        return !this.GOh && (this.GOh = !0, i = this.FbDataInternal.finishConfigType(), e =
+            UnionGroupFinishConfigHelper_1.UnionGroupFinishConfigHelper.GetUnionGroupFinishConfigObject(i)) && (
+            this.OOh = UnionGroupFinishConfigHelper_1.UnionGroupFinishConfigHelper.ReadUnionGroupFinishConfig(i,
+                this.FbDataInternal.finishConfig(e))), this.OOh
     }
 }
 exports.FbTargetGearGroupConfig = FbTargetGearGroupConfig;

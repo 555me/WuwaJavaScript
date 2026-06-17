@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbPatrolAction_1 = require("./FbPatrolAction");
 class FbPatrol {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.kuh = !1, this.Guh = 0, this.QRh = !1, this.KRh = !1, this.L_h = !1, this.A_h = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.kuh = !1, this.Guh = 0, this.QRh = !1, this
+            .KRh = !1, this.L_h = !1, this.A_h = void 0
     }
     static Create(t) {
         if (t) return new FbPatrol(t)

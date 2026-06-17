@@ -17,7 +17,14 @@ class WuYinQuBattleStateFighting1 extends WuYinQuBattleStateBase_1.default {
     OnEnter(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "进入战斗阶段"), this.Owner.当前状态 = "战斗阶段1";
         var t, i = this.GetFightingData();
-        this.Timer = 0, UE.KismetSystemLibrary.IsValid(i) ? (i = this.Owner.WuYinQuFightingData.GlobalMPC, t = this.Owner.WuYinQuFightingData, i && UE.KismetMaterialLibrary.SetVectorParameterValue(this.Owner.GetWorld(), i, WuYinQuBattleNameDefines_1.WuYinQuBattleNameDefines.GlobalLandscapeRadiusAndHardness, new UE.LinearColor(t.LandscapeShowingRadiusCurve.GetFloatValue(1), WuYinQuBattleConfig_1.default.LandscapeHardness, 0, 0)), i && UE.KismetMaterialLibrary.SetScalarParameterValue(this.Owner.GetWorld(), i, WuYinQuBattleNameDefines_1.WuYinQuBattleNameDefines.GlobalBlackStoneErosion, 1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderBattle", 11, "没有配置有效的战斗氛围数据")
+        this.Timer = 0, UE.KismetSystemLibrary.IsValid(i) ? (i = this.Owner.WuYinQuFightingData.GlobalMPC, t =
+                this.Owner.WuYinQuFightingData, i && UE.KismetMaterialLibrary.SetVectorParameterValue(this.Owner
+                    .GetWorld(), i, WuYinQuBattleNameDefines_1.WuYinQuBattleNameDefines
+                    .GlobalLandscapeRadiusAndHardness, new UE.LinearColor(t.LandscapeShowingRadiusCurve
+                        .GetFloatValue(1), WuYinQuBattleConfig_1.default.LandscapeHardness, 0, 0)), i && UE
+                .KismetMaterialLibrary.SetScalarParameterValue(this.Owner.GetWorld(), i,
+                    WuYinQuBattleNameDefines_1.WuYinQuBattleNameDefines.GlobalBlackStoneErosion, 1)) : Log_1.Log
+            .CheckWarn() && Log_1.Log.Warn("RenderBattle", 11, "没有配置有效的战斗氛围数据")
     }
     OnUpdate(e) {}
     OnExit(e) {

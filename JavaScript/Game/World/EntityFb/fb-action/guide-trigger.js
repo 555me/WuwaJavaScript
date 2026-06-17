@@ -11,10 +11,12 @@ class GuideTrigger {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsGuideTrigger(t, i) {
-        return (i || new GuideTrigger).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GuideTrigger)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGuideTrigger(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GuideTrigger).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GuideTrigger)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class GuideTrigger {
     }
     conditionsExtTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     conditionsType(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
@@ -42,7 +46,9 @@ class GuideTrigger {
     }
     conditionsTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     conditions(t, i) {
         var r = this.bb.__offset(this.bb_pos, 10);
@@ -102,7 +108,9 @@ class GuideTrigger {
         return t.endObject()
     }
     static createGuideTrigger(t, i, r, e, s, n) {
-        return GuideTrigger.startGuideTrigger(t), GuideTrigger.addType(t, i), GuideTrigger.addConditionsExtType(t, r), GuideTrigger.addConditionsType(t, e), GuideTrigger.addConditions(t, s), GuideTrigger.addGuideId(t, n), GuideTrigger.endGuideTrigger(t)
+        return GuideTrigger.startGuideTrigger(t), GuideTrigger.addType(t, i), GuideTrigger.addConditionsExtType(t,
+            r), GuideTrigger.addConditionsType(t, e), GuideTrigger.addConditions(t, s), GuideTrigger.addGuideId(
+            t, n), GuideTrigger.endGuideTrigger(t)
     }
 }
 exports.GuideTrigger = GuideTrigger;

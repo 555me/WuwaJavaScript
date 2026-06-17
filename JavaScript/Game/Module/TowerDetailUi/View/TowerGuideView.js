@@ -12,7 +12,8 @@ const UE = require("ue"),
 class TowerGuideView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.SPe = void 0, this.Vgt = () => {
-            this.CloseMe(), this.SPe?.StopCurrentSequence(!1, !0), this.SPe?.PlayLevelSequenceByName("Close")
+            this.CloseMe(), this.SPe?.StopCurrentSequence(!1, !0), this.SPe?.PlayLevelSequenceByName(
+                "Close")
         }
     }
     OnRegisterComponent() {
@@ -36,7 +37,13 @@ class TowerGuideView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.GetItem(14).SetUIActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(4)?.SetUIActive(!1), (new TowerGuidePanel_1.TowerGuidePanel).CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "TowerGuideTitle"), this.SPe?.StopCurrentSequence(!1, !0), this.SPe?.PlayLevelSequenceByName("StartAtOnce")
+        this.GetItem(14)
+            .SetUIActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .GetItem(4)
+            ?.SetUIActive(!1), (new TowerGuidePanel_1.TowerGuidePanel)
+            .CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "TowerGuideTitle"), this.SPe
+            ?.StopCurrentSequence(!1, !0), this.SPe?.PlayLevelSequenceByName("StartAtOnce")
     }
     OnAfterDestroy() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerGuideClose)

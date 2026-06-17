@@ -11,10 +11,13 @@ class ExploreSkillStatueInteractPoint {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsExploreSkillStatueInteractPoint(t, i) {
-        return (i || new ExploreSkillStatueInteractPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ExploreSkillStatueInteractPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsExploreSkillStatueInteractPoint(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ExploreSkillStatueInteractPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new ExploreSkillStatueInteractPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -56,7 +59,10 @@ class ExploreSkillStatueInteractPoint {
         return t.endObject()
     }
     static createExploreSkillStatueInteractPoint(t, i, e, r) {
-        return ExploreSkillStatueInteractPoint.startExploreSkillStatueInteractPoint(t), ExploreSkillStatueInteractPoint.addType(t, i), ExploreSkillStatueInteractPoint.addPullTime(t, e), ExploreSkillStatueInteractPoint.addHangingPointList(t, r), ExploreSkillStatueInteractPoint.endExploreSkillStatueInteractPoint(t)
+        return ExploreSkillStatueInteractPoint.startExploreSkillStatueInteractPoint(t),
+            ExploreSkillStatueInteractPoint.addType(t, i), ExploreSkillStatueInteractPoint.addPullTime(t, e),
+            ExploreSkillStatueInteractPoint.addHangingPointList(t, r), ExploreSkillStatueInteractPoint
+            .endExploreSkillStatueInteractPoint(t)
     }
 }
 exports.ExploreSkillStatueInteractPoint = ExploreSkillStatueInteractPoint;

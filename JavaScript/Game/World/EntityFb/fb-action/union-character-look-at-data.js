@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionCharacterLookAtData = exports.unionToUnionCharacterLookAtData = exports.UnionCharacterLookAtData = void 0;
+        value: !0
+    }), exports.unionListToUnionCharacterLookAtData = exports.unionToUnionCharacterLookAtData = exports
+    .UnionCharacterLookAtData = void 0;
 const character_look_at_empty_data_js_1 = require("../fb-action/character-look-at-empty-data.js"),
     character_look_at_entity_data_js_1 = require("../fb-action/character-look-at-entity-data.js"),
     character_look_at_player_data_js_1 = require("../fb-action/character-look-at-player-data.js"),
@@ -45,7 +46,12 @@ function unionListToUnionCharacterLookAtData(a, t, o) {
         default:
             return
     }
-}! function(a) {
-    a[a.NONE = 0] = "NONE", a[a.CharacterLookAtEmptyData = 1] = "CharacterLookAtEmptyData", a[a.CharacterLookAtEntityData = 2] = "CharacterLookAtEntityData", a[a.CharacterLookAtPlayerData = 3] = "CharacterLookAtPlayerData", a[a.CharacterLookAtPositionData = 4] = "CharacterLookAtPositionData", a[a.CharacterLookAtUnlockData = 5] = "CharacterLookAtUnlockData"
-}(UnionCharacterLookAtData = exports.UnionCharacterLookAtData || (exports.UnionCharacterLookAtData = {})), exports.unionToUnionCharacterLookAtData = unionToUnionCharacterLookAtData, exports.unionListToUnionCharacterLookAtData = unionListToUnionCharacterLookAtData;
+}! function (a) {
+    a[a.NONE = 0] = "NONE", a[a.CharacterLookAtEmptyData = 1] = "CharacterLookAtEmptyData", a[a
+            .CharacterLookAtEntityData = 2] = "CharacterLookAtEntityData", a[a.CharacterLookAtPlayerData = 3] =
+        "CharacterLookAtPlayerData", a[a.CharacterLookAtPositionData = 4] = "CharacterLookAtPositionData", a[a
+            .CharacterLookAtUnlockData = 5] = "CharacterLookAtUnlockData"
+}(UnionCharacterLookAtData = exports.UnionCharacterLookAtData || (exports.UnionCharacterLookAtData = {})), exports
+    .unionToUnionCharacterLookAtData = unionToUnionCharacterLookAtData, exports.unionListToUnionCharacterLookAtData =
+    unionListToUnionCharacterLookAtData;
 //# sourceMappingURL=union-character-look-at-data.js.map

@@ -7,7 +7,8 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionTrapDefenseTotalStar extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, a) {
         var r = Number(e.LimitParams.get("ActivityId"));
-        return ModelManager_1.ModelManager.TrapDefenseModel?.GetActivityId() === r && (r = e.NeedNum, ModelManager_1.ModelManager.TrapDefenseModel.GetAllGetStarByLevel() >= r)
+        return ModelManager_1.ModelManager.TrapDefenseModel?.GetActivityId() === r && (r = e.NeedNum,
+            ModelManager_1.ModelManager.TrapDefenseModel.GetAllGetStarByLevel() >= r)
     }
 }
 exports.LevelConditionTrapDefenseTotalStar = LevelConditionTrapDefenseTotalStar;

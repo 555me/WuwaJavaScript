@@ -11,7 +11,9 @@ const UE = require("ue"),
 class CommonQteFocusSingleButton extends CommonQteItemBase_1.CommonQteItemBase {
     constructor() {
         super(...arguments), this.SPe = void 0, this.$Xu = void 0, this.Qtt = void 0, this.$xt = t => {
-            "Start" === t ? this.IsQteEnd || (this.SPe?.PlayLevelSequenceByName("Loop"), this.IsMobile || this.Qtt?.Show(), this.IsQteStart = !0, this.IsQteInteractive = !0) : "Close" === t && this.Destroy()
+            "Start" === t ? this.IsQteEnd || (this.SPe?.PlayLevelSequenceByName("Loop"), this.IsMobile ||
+                    this.Qtt?.Show(), this.IsQteStart = !0, this.IsQteInteractive = !0) : "Close" === t &&
+                this.Destroy()
         }
     }
     OnRegisterComponent() {
@@ -22,14 +24,17 @@ class CommonQteFocusSingleButton extends CommonQteItemBase_1.CommonQteItemBase {
     }
     async OnBeforeStartAsync() {
         var t;
-        !Info_1.Info.IsInTouch() && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, t = this.GetItem(2)) && await this.Qtt?.CreateByActorAsync(t.GetOwner())
+        !Info_1.Info.IsInTouch() && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, t = this.GetItem(
+            2)) && await this.Qtt?.CreateByActorAsync(t.GetOwner())
     }
     OnStart() {
         super.OnStart(), this.$Xu = this.GetButton(1), this.$Xu?.OnPointDownCallBack.Bind(() => {
-            this.OnInputCallback(this.QteAction, 0)
-        }), this.Qtt ? this.Qtt?.Hide() : this.GetItem(2)?.SetUIActive(!1), this.SetUiActive(!1);
+                this.OnInputCallback(this.QteAction, 0)
+            }), this.Qtt ? this.Qtt?.Hide() : this.GetItem(2)
+            ?.SetUIActive(!1), this.SetUiActive(!1);
         var t = this.GetItem(0);
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(t), this.SetAttachRootItem(t), this.SPe.BindSequenceCloseEvent(this.$xt)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(t), this.SetAttachRootItem(t), this.SPe
+            .BindSequenceCloseEvent(this.$xt)
     }
     OnBeforeDestroy() {
         super.OnBeforeDestroy(), this.$Xu?.OnPointDownCallBack.Unbind(), this.SPe?.Clear()
@@ -53,7 +58,11 @@ class CommonQteFocusSingleButton extends CommonQteItemBase_1.CommonQteItemBase {
     }
     RefreshUiOffset() {
         var t, e;
-        this.CommonQteContext && (t = this.CommonQteContext.GetUiConfig()) && (e = t.UIConfig, this.RootItem?.SetAnchorAlign(e.AnchorHAlign, e.AnchorVAlign), this.RootItem?.SetAnchorOffset(e.AnchorOffset), this.IsAttaching && this.Reattach(this.CommonQteContext), e = this.GetButton(1)?.RootUIComp) && (e.SetAnchorAlign(t.ButtonAnchorHAlign, t.ButtonAnchorVAlign), e.SetAnchorOffset(t.ButtonOffset))
+        this.CommonQteContext && (t = this.CommonQteContext.GetUiConfig()) && (e = t.UIConfig, this.RootItem
+            ?.SetAnchorAlign(e.AnchorHAlign, e.AnchorVAlign), this.RootItem?.SetAnchorOffset(e
+            .AnchorOffset), this.IsAttaching && this.Reattach(this.CommonQteContext), e = this.GetButton(1)
+            ?.RootUIComp) && (e.SetAnchorAlign(t.ButtonAnchorHAlign, t.ButtonAnchorVAlign), e
+            .SetAnchorOffset(t.ButtonOffset))
     }
 }
 exports.CommonQteFocusSingleButton = CommonQteFocusSingleButton;

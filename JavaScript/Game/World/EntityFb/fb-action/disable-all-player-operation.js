@@ -11,10 +11,12 @@ class DisableAllPlayerOperation {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsDisableAllPlayerOperation(e, t) {
-        return (t || new DisableAllPlayerOperation).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new DisableAllPlayerOperation)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsDisableAllPlayerOperation(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableAllPlayerOperation).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableAllPlayerOperation)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class DisableAllPlayerOperation {
         return e.endObject()
     }
     static createDisableAllPlayerOperation(e, t, l) {
-        return DisableAllPlayerOperation.startDisableAllPlayerOperation(e), DisableAllPlayerOperation.addType(e, t), DisableAllPlayerOperation.addDisplayMode(e, l), DisableAllPlayerOperation.endDisableAllPlayerOperation(e)
+        return DisableAllPlayerOperation.startDisableAllPlayerOperation(e), DisableAllPlayerOperation.addType(e, t),
+            DisableAllPlayerOperation.addDisplayMode(e, l), DisableAllPlayerOperation.endDisableAllPlayerOperation(
+                e)
     }
 }
 exports.DisableAllPlayerOperation = DisableAllPlayerOperation;

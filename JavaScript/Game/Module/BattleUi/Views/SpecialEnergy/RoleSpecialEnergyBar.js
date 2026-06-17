@@ -86,7 +86,14 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
         [161001, SpecialEnergyBarXuanling_1.SpecialEnergyBarXuanling],
         [111001, SpecialEnergyBarSuisui_1.SpecialEnergyBarSuisui]
     ]),
-    specialEnergyBarClassList = [SpecialEnergyBarPoint_1.SpecialEnergyBarPoint, SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, SpecialEnergyBarPointGraduate_1.SpecialEnergyBarPointGraduate, SpecialEnergyBarMorph_1.SpecialEnergyBarMorph, SpecialEnergyBarMorph_1.SpecialEnergyBarMorph, SpecialEnergyBarMorphCountDown_1.SpecialEnergyBarMorphCountDown, SpecialEnergyBarJianXin_1.SpecialEnergyBarJianXin, SpecialEnergyBarSanHua_1.SpecialEnergyBarSanHua, SpecialEnergyBarChiXia_1.SpecialEnergyBarChiXia, SpecialEnergyBarMorphCountDown_1.SpecialEnergyBarMorphCountDown, SpecialEnergyBarJinXi_1.SpecialEnergyBarMorphJinXi, SpecialEnergyBarXiangLiYao_1.SpecialEnergyBarXiangLiYao, SpecialEnergyBarZheZhi_1.SpecialEnergyBarZheZhi];
+    specialEnergyBarClassList = [SpecialEnergyBarPoint_1.SpecialEnergyBarPoint, SpecialEnergyBarSlot_1
+        .SpecialEnergyBarSlot, SpecialEnergyBarPointGraduate_1.SpecialEnergyBarPointGraduate, SpecialEnergyBarMorph_1
+        .SpecialEnergyBarMorph, SpecialEnergyBarMorph_1.SpecialEnergyBarMorph, SpecialEnergyBarMorphCountDown_1
+        .SpecialEnergyBarMorphCountDown, SpecialEnergyBarJianXin_1.SpecialEnergyBarJianXin, SpecialEnergyBarSanHua_1
+        .SpecialEnergyBarSanHua, SpecialEnergyBarChiXia_1.SpecialEnergyBarChiXia, SpecialEnergyBarMorphCountDown_1
+        .SpecialEnergyBarMorphCountDown, SpecialEnergyBarJinXi_1.SpecialEnergyBarMorphJinXi,
+        SpecialEnergyBarXiangLiYao_1.SpecialEnergyBarXiangLiYao, SpecialEnergyBarZheZhi_1.SpecialEnergyBarZheZhi
+    ];
 class RoleSpecialEnergyBar {
     constructor() {
         this.Wst = void 0, this.hdt = new Map, this.ldt = [], this.lne = (e, a) => {
@@ -123,7 +130,8 @@ class RoleSpecialEnergyBar {
             e = e.RoleConfig;
             if (e) {
                 e = e.SpecialEnergyBarId;
-                if (0 !== e) return ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(e)
+                if (0 !== e) return ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData
+                    .GetSpecialEnergyBarInfo(e)
             }
         }
     }
@@ -133,7 +141,8 @@ class RoleSpecialEnergyBar {
         l.InitData(a, i), this.hdt.set(r, l), await l.InitByPathAsync(e, i.PrefabPath)
     }
     _dt(a = !1) {
-        if (this.hdt.size <= 1) this.hdt.get(0)?.SetVisible(!0, 1);
+        if (this.hdt.size <= 1) this.hdt.get(0)
+            ?.SetVisible(!0, 1);
         else {
             var r, i, n = this.Wst?.GameplayTagComponent;
             let e = 0;

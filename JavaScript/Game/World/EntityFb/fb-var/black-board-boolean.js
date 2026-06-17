@@ -11,10 +11,12 @@ class BlackBoardBoolean {
         return this.bb_pos = a, this.bb = t, this
     }
     static getRootAsBlackBoardBoolean(a, t) {
-        return (t || new BlackBoardBoolean).__init(a.readInt32(a.position()) + a.position(), a)
+        return (t || new BlackBoardBoolean)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsBlackBoardBoolean(a, t) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BlackBoardBoolean).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BlackBoardBoolean)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class BlackBoardBoolean {
         return a.endObject()
     }
     static createBlackBoardBoolean(a, t, o, e) {
-        return BlackBoardBoolean.startBlackBoardBoolean(a), BlackBoardBoolean.addType(a, t), BlackBoardBoolean.addKey(a, o), BlackBoardBoolean.addValue(a, e), BlackBoardBoolean.endBlackBoardBoolean(a)
+        return BlackBoardBoolean.startBlackBoardBoolean(a), BlackBoardBoolean.addType(a, t), BlackBoardBoolean
+            .addKey(a, o), BlackBoardBoolean.addValue(a, e), BlackBoardBoolean.endBlackBoardBoolean(a)
     }
 }
 exports.BlackBoardBoolean = BlackBoardBoolean;

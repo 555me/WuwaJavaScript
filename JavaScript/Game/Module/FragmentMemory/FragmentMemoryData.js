@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.FragmentMemoryMainViewOpenData = exports.FragmentMemoryTopicData = exports.FragmentMemoryCollectData = void 0;
+        value: !0
+    }), exports.FragmentMemoryMainViewOpenData = exports.FragmentMemoryTopicData = exports.FragmentMemoryCollectData =
+    void 0;
 const MathUtils_1 = require("../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
@@ -32,16 +33,20 @@ class FragmentMemoryCollectData {
         return 1 == (this.ige >> 1 & 1)
     }
     GetTraceEntityId() {
-        return this.GetConfig().TraceEntityId
+        return this.GetConfig()
+            .TraceEntityId
     }
     GetTraceMarkId() {
-        return this.GetConfig().TraceMarkId
+        return this.GetConfig()
+            .TraceMarkId
     }
     GetTrackMapId() {
-        return this.GetConfig().TrackMapId
+        return this.GetConfig()
+            .TrackMapId
     }
     GetQuestList() {
-        return this.GetConfig().QuestIdList
+        return this.GetConfig()
+            .QuestIdList
     }
     GetFinishTime() {
         return this._be
@@ -50,10 +55,12 @@ class FragmentMemoryCollectData {
         this.xe = t.Id
     }
     GetRank() {
-        return this.GetConfig().Rank
+        return this.GetConfig()
+            .Rank
     }
     Phrase(t) {
-        this.xe = t.s5n, this.ige = t.o5n, this._be = Number(MathUtils_1.MathUtils.LongToBigInt(t.kBs)) / 1e3, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FragmentRewardRedDot, this.xe)
+        this.xe = t.s5n, this.ige = t.o5n, this._be = Number(MathUtils_1.MathUtils.LongToBigInt(t.kBs)) / 1e3,
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FragmentRewardRedDot, this.xe)
     }
     GetTimeText() {
         return 0 === this._be ? "" : TimeUtil_1.TimeUtil.DateFormatString(this._be)
@@ -65,29 +72,36 @@ class FragmentMemoryCollectData {
         return ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetClueEntrance(this.GetClueId())
     }
     GetClueContent() {
-        return ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetClueContent(this.GetClueEntrance().ContentGroupId)
+        return ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetClueContent(this.GetClueEntrance()
+            .ContentGroupId)
     }
     GetClueId() {
-        return this.GetConfig().ClueId
+        return this.GetConfig()
+            .ClueId
     }
     GetConfig() {
         return ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryCollectById(this.xe)
     }
     GetTitle() {
-        return this.GetConfig().Title
+        return this.GetConfig()
+            .Title
     }
     GetTipsDesc() {
-        return this.GetConfig().TipsDesc
+        return this.GetConfig()
+            .TipsDesc
     }
     GetDesc() {
-        return this.GetConfig().Desc
+        return this.GetConfig()
+            .Desc
     }
     GetDropId() {
-        return this.GetConfig().DropId
+        return this.GetConfig()
+            .DropId
     }
     GetPreviewReward() {
         var t, e, r = [];
-        for ([t, e] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(this.GetDropId()).DropPreview) {
+        for ([t, e] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(this.GetDropId())
+            .DropPreview) {
             var n = [{
                 IncId: 0,
                 ItemId: t
@@ -104,10 +118,12 @@ class FragmentMemoryCollectData {
         return 1 === t ? this.rwn() : 0 === t ? this.own() : ""
     }
     rwn() {
-        return this.GetConfig().BgResourceM
+        return this.GetConfig()
+            .BgResourceM
     }
     own() {
-        return this.GetConfig().BgResourceF
+        return this.GetConfig()
+            .BgResourceF
     }
 }
 exports.FragmentMemoryCollectData = FragmentMemoryCollectData;
@@ -122,12 +138,16 @@ class FragmentMemoryTopicData {
         this.xe = e.s5n, this.swn = e.K6n, this.nwn = [];
         for (const i of e.NBs) {
             var t = new FragmentMemoryCollectData,
-                r = (t.Phrase(i), ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryCollectById(i.s5n));
+                r = (t.Phrase(i), ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryCollectById(i
+                    .s5n));
             t.PhraseFromConfig(r), t.BindSourceTopic(this), this.nwn.push(t)
         }
         var n;
-        for (const e of ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryCollectConfigListByTopicId(this.xe)) this.nwn.find(t => t.GetId() === e.Id) || ((n = new FragmentMemoryCollectData).PhraseFromConfig(e), n.BindSourceTopic(this), this.nwn.push(n));
-        this.nwn.sort((t, e) => t.GetRank() - e.GetRank()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FragmentRewardTopicRedDot, this.xe)
+        for (const e of ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryCollectConfigListByTopicId(
+                this.xe)) this.nwn.find(t => t.GetId() === e.Id) || ((n = new FragmentMemoryCollectData)
+            .PhraseFromConfig(e), n.BindSourceTopic(this), this.nwn.push(n));
+        this.nwn.sort((t, e) => t.GetRank() - e.GetRank()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .FragmentRewardTopicRedDot, this.xe)
     }
     GetFirstOpen() {
         return ModelManager_1.ModelManager.FragmentMemoryModel.GetTopicFirstOpenRedDotState(this.xe)
@@ -150,7 +170,8 @@ class FragmentMemoryTopicData {
         return ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetClueEntrance(t.ClueId)
     }
     GetClueContent() {
-        return ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetClueContent(this.GetClueEntrance().ContentGroupId)
+        return ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetClueContent(this.GetClueEntrance()
+            .ContentGroupId)
     }
     GetCollectDataList() {
         return this.nwn
@@ -181,7 +202,8 @@ class FragmentMemoryTopicData {
         return ConfigManager_1.ConfigManager.FragmentMemoryConfig.GetPhotoMemoryTopicById(this.xe)
     }
     GetConditionDesc() {
-        var t = this.GetConfig().ConditionGroupId;
+        var t = this.GetConfig()
+            .ConditionGroupId;
         return LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t) ?? ""
     }
 }

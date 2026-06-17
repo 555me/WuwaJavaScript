@@ -18,7 +18,8 @@ class TsEntityBase extends UE.KuroEffectActor {
     }
     Constructor() {}
     EditorInit() {
-        super.EditorInit(), this.bSetActorComponentTickEnabledByFocus = !0, this.EditorSetActorComponentsTickEnabled(!1)
+        super.EditorInit(), this.bSetActorComponentTickEnabledByFocus = !0, this
+            .EditorSetActorComponentsTickEnabled(!1)
     }
     ReceiveBeginPlay() {
         super.ReceiveBeginPlay(), (0, Init_1.isUe5)() || this.K2_DestroyActor()

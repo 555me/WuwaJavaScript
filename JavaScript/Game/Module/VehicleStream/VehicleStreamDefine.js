@@ -1,25 +1,42 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.checkObstacleDetectionTypeMatch = exports.MoveCheckInfo = exports.ObstructionCheckInfo = exports.COLLISION_AUDIO_ENABLE_RANGE = exports.HORN_AUDIO_PLAY_INTERVAL_TIME = exports.CHANGE_VEHICLE_SPEED_TOLERENCE = exports.WAIT_ENTITY_TIMEOUT = exports.METER_TO_CENTIMETER = exports.CENTIMETER_TO_METER = exports.MIN_BRAKING_DISTANCE = exports.INTERSECTION_CEHCKDISTANCE = exports.MAX_BRAKING_DISTANCE_WHEN_CHECKOBSTRUCTION = exports.DISTANCE_BETWEEN_PLAYER = exports.DISTANCE_BE_TO_NEXTVEHICLE = exports.DISTANCE_BE_TO_OBSTRUCTION = void 0;
+        value: !0
+    }), exports.checkObstacleDetectionTypeMatch = exports.MoveCheckInfo = exports.ObstructionCheckInfo = exports
+    .COLLISION_AUDIO_ENABLE_RANGE = exports.HORN_AUDIO_PLAY_INTERVAL_TIME = exports.CHANGE_VEHICLE_SPEED_TOLERENCE =
+    exports.WAIT_ENTITY_TIMEOUT = exports.METER_TO_CENTIMETER = exports.CENTIMETER_TO_METER = exports
+    .MIN_BRAKING_DISTANCE = exports.INTERSECTION_CEHCKDISTANCE = exports.MAX_BRAKING_DISTANCE_WHEN_CHECKOBSTRUCTION =
+    exports.DISTANCE_BETWEEN_PLAYER = exports.DISTANCE_BE_TO_NEXTVEHICLE = exports.DISTANCE_BE_TO_OBSTRUCTION = void 0;
 const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ICommon_1 = require("../../../UniverseEditor/Interface/ICommon");
-exports.DISTANCE_BE_TO_OBSTRUCTION = 3, exports.DISTANCE_BE_TO_NEXTVEHICLE = 6, exports.DISTANCE_BETWEEN_PLAYER = 5, exports.MAX_BRAKING_DISTANCE_WHEN_CHECKOBSTRUCTION = 5, exports.INTERSECTION_CEHCKDISTANCE = 5, exports.MIN_BRAKING_DISTANCE = .1, exports.CENTIMETER_TO_METER = .01, exports.METER_TO_CENTIMETER = 100, exports.WAIT_ENTITY_TIMEOUT = -1, exports.CHANGE_VEHICLE_SPEED_TOLERENCE = .1, exports.HORN_AUDIO_PLAY_INTERVAL_TIME = 1e4, exports.COLLISION_AUDIO_ENABLE_RANGE = 5e3;
+exports.DISTANCE_BE_TO_OBSTRUCTION = 3, exports.DISTANCE_BE_TO_NEXTVEHICLE = 6, exports.DISTANCE_BETWEEN_PLAYER = 5,
+    exports.MAX_BRAKING_DISTANCE_WHEN_CHECKOBSTRUCTION = 5, exports.INTERSECTION_CEHCKDISTANCE = 5, exports
+    .MIN_BRAKING_DISTANCE = .1, exports.CENTIMETER_TO_METER = .01, exports.METER_TO_CENTIMETER = 100, exports
+    .WAIT_ENTITY_TIMEOUT = -1, exports.CHANGE_VEHICLE_SPEED_TOLERENCE = .1, exports.HORN_AUDIO_PLAY_INTERVAL_TIME = 1e4,
+    exports.COLLISION_AUDIO_ENABLE_RANGE = 5e3;
 class ObstructionCheckInfo {
     constructor() {
-        this.HitChanged = !1, this.CheckResultType = "None", this.HitDistance = 0, this.HitEntityCreatureDataId = 0, this.HitEntityType = void 0, this.DistanceToKeep = exports.DISTANCE_BE_TO_OBSTRUCTION, this.IsPlayer = !1, this.PlayerHitDistance = 0
+        this.HitChanged = !1, this.CheckResultType = "None", this.HitDistance = 0, this.HitEntityCreatureDataId = 0,
+            this.HitEntityType = void 0, this.DistanceToKeep = exports.DISTANCE_BE_TO_OBSTRUCTION, this.IsPlayer = !
+            1, this.PlayerHitDistance = 0
     }
     Reset() {
-        this.HitChanged = !1, this.CheckResultType = "None", this.HitDistance = Number.MAX_SAFE_INTEGER, this.HitEntityCreatureDataId = 0, this.DistanceToKeep = 0, this.HitEntityType = void 0, this.IsPlayer = !1, this.PlayerHitDistance = 0
+        this.HitChanged = !1, this.CheckResultType = "None", this.HitDistance = Number.MAX_SAFE_INTEGER, this
+            .HitEntityCreatureDataId = 0, this.DistanceToKeep = 0, this.HitEntityType = void 0, this.IsPlayer = !1,
+            this.PlayerHitDistance = 0
     }
     DeepCopy(t) {
-        this.CheckResultType = t.CheckResultType, this.HitDistance = t.HitDistance, this.HitChanged = t.HitChanged, this.HitEntityCreatureDataId = t.HitEntityCreatureDataId, this.HitEntityType = t.HitEntityType, this.DistanceToKeep = t.DistanceToKeep, this.IsPlayer = t.IsPlayer, this.PlayerHitDistance = t.PlayerHitDistance
+        this.CheckResultType = t.CheckResultType, this.HitDistance = t.HitDistance, this.HitChanged = t.HitChanged,
+            this.HitEntityCreatureDataId = t.HitEntityCreatureDataId, this.HitEntityType = t.HitEntityType, this
+            .DistanceToKeep = t.DistanceToKeep, this.IsPlayer = t.IsPlayer, this.PlayerHitDistance = t
+            .PlayerHitDistance
     }
     IsHitTargetChanged(t) {
-        return this.CheckResultType !== t.CheckResultType || this.HitEntityCreatureDataId !== t.HitEntityCreatureDataId
+        return this.CheckResultType !== t.CheckResultType || this.HitEntityCreatureDataId !== t
+            .HitEntityCreatureDataId
     }
     TryUpdateHitDistance(t, e, o, s, r = !1) {
-        if (!(s >= this.HitDistance)) switch (this.CheckResultType = t, this.HitEntityCreatureDataId = e, this.HitEntityType = o, this.HitDistance = s, this.IsPlayer = r, t) {
+        if (!(s >= this.HitDistance)) switch (this.CheckResultType = t, this.HitEntityCreatureDataId = e, this
+            .HitEntityType = o, this.HitDistance = s, this.IsPlayer = r, t) {
             case "TraceBlock":
                 this.DistanceToKeep = r ? exports.DISTANCE_BETWEEN_PLAYER : exports.DISTANCE_BE_TO_OBSTRUCTION;
                 break;
@@ -43,10 +60,12 @@ class MoveCheckInfo {
         }, this.BrakingDistance = 0
     }
     Reset() {
-        this.BeforeMoveCheckResult = "None", this.AfterMoveCheckResult = "None", this.AfterMoveCheckInfo.Result = "None", this.AfterMoveCheckInfo.AfterAdjustDistance = Number.MAX_SAFE_INTEGER
+        this.BeforeMoveCheckResult = "None", this.AfterMoveCheckResult = "None", this.AfterMoveCheckInfo.Result =
+            "None", this.AfterMoveCheckInfo.AfterAdjustDistance = Number.MAX_SAFE_INTEGER
     }
     TryUpdateAdjustDistance(t, e) {
-        e < this.AfterMoveCheckInfo.AfterAdjustDistance && (this.AfterMoveCheckInfo.Result = t, this.AfterMoveCheckInfo.AfterAdjustDistance = e)
+        e < this.AfterMoveCheckInfo.AfterAdjustDistance && (this.AfterMoveCheckInfo.Result = t, this
+            .AfterMoveCheckInfo.AfterAdjustDistance = e)
     }
 }
 

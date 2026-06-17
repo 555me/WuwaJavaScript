@@ -13,26 +13,32 @@ class KscActionBuffLayoutUpdate extends KscActionBase_1.KscActionBase {
     }
     async RunContent() {
         var t = this.KscCtrl.CurSubModel.GetLogicProxy(this.EntityId);
-        void 0 === t ? (this.Warn("Skill", "刷新buff Layer时时找不到Id", ["EntityId", this.EntityId], ["Params", this.Params]), this.SetResult()) : (this.sjd(t), await this.Promise?.Promise)
+        void 0 === t ? (this.Warn("Skill", "刷新buff Layer时时找不到Id", ["EntityId", this.EntityId], ["Params", this
+            .Params
+        ]), this.SetResult()) : (this.sjd(t), await this.Promise?.Promise)
     }
     sjd(t) {
         const s = this.Params.b6n,
             i = this.Params.Z0d,
             a = this.KscCtrl.CurSubModel.KscEntities.get(t);
         var e;
-        a && a.Valid ? (e = KSCBuffById_1.configKSCBuffById.GetConfig(s)?.AssetPath) ? KscUtil_1.KscUtil.AsyncLoadKscAsset({
-            Context: KscEnv_1.KscEnv.KscWorld,
-            Id: s,
-            Path: e,
-            NativeContainer: KscEnv_1.KscEnv.KscWorld?.LoadedBuffDa,
-            Callback: t => {
-                this.KscCtrl.WorldInit ? a.KscEntity.UpdateBuffWithStackNumSelf(t, i) : this.Warn("Load", "战斗实体加载失败，KSC世界已清理"), this.SetResult()
-            },
-            FailCallback: t => {
-                this.Warn("Skill", "添加buff Layout时失败,未查到资产,BuffId:" + s, ["Params", this.Params]), this.SetResult()
-            },
-            KscWorldHandle: KscEnv_1.KscEnv.KscWorldHandle
-        }) : (this.Warn("Skill", `Buff Layout时 ${s}安全加载路径非法`, ["Params", this.Params]), this.SetResult()) : (this.Warn("Skill", "刷新buff Layout时失败", ["id", t], ["Params", this.Params]), this.SetResult())
+        a && a.Valid ? (e = KSCBuffById_1.configKSCBuffById.GetConfig(s)
+                ?.AssetPath) ? KscUtil_1.KscUtil.AsyncLoadKscAsset({
+                Context: KscEnv_1.KscEnv.KscWorld,
+                Id: s,
+                Path: e,
+                NativeContainer: KscEnv_1.KscEnv.KscWorld?.LoadedBuffDa,
+                Callback: t => {
+                    this.KscCtrl.WorldInit ? a.KscEntity.UpdateBuffWithStackNumSelf(t, i) : this.Warn(
+                        "Load", "战斗实体加载失败，KSC世界已清理"), this.SetResult()
+                },
+                FailCallback: t => {
+                    this.Warn("Skill", "添加buff Layout时失败,未查到资产,BuffId:" + s, ["Params", this.Params]),
+                        this.SetResult()
+                },
+                KscWorldHandle: KscEnv_1.KscEnv.KscWorldHandle
+            }) : (this.Warn("Skill", `Buff Layout时 ${s}安全加载路径非法`, ["Params", this.Params]), this.SetResult()) :
+            (this.Warn("Skill", "刷新buff Layout时失败", ["id", t], ["Params", this.Params]), this.SetResult())
     }
 }
 exports.KscActionBuffLayoutUpdate = KscActionBuffLayoutUpdate;

@@ -12,7 +12,8 @@ const DropPackageById_1 = require("../../../../../../Core/Define/ConfigQuery/Dro
     SolarSpeedDefine_1 = require("../SolarSpeedDefine");
 class SolarSpeedConfigContext extends ActivityData_1.ActivityBaseData {
     constructor(e) {
-        super(), this.i5l = void 0, this.p3_ = void 0, this.v3_ = void 0, this.y3_ = void 0, this.S3_ = void 0, this.i5l = e
+        super(), this.i5l = void 0, this.p3_ = void 0, this.v3_ = void 0, this.y3_ = void 0, this.S3_ = void 0,
+            this.i5l = e
     }
     get CurrentCfgCache() {
         return void 0 === this.p3_ && this.M3_(), this.p3_
@@ -36,17 +37,20 @@ class SolarSpeedConfigContext extends ActivityData_1.ActivityBaseData {
     }
     M3_() {
         this.p3_ = new Map, this.y3_ = new Map;
-        for (const e of TeamParKOurCfgAll_1.configTeamParKOurCfgAll.GetConfigList()) e.ActivityId === this.i5l.CurrentActivityId && (this.p3_.set(e.Id, e), this.y3_.set(e.InstId, e.Id))
+        for (const e of TeamParKOurCfgAll_1.configTeamParKOurCfgAll.GetConfigList()) e.ActivityId === this.i5l
+            .CurrentActivityId && (this.p3_.set(e.Id, e), this.y3_.set(e.InstId, e.Id))
     }
     E3_() {
         this.v3_ = new Map;
-        for (const e of TeamParKOurRewardAll_1.configTeamParKOurRewardAll.GetConfigList()) e.ActivityId === this.i5l.CurrentActivityId && this.v3_.set(e.Id, e)
+        for (const e of TeamParKOurRewardAll_1.configTeamParKOurRewardAll.GetConfigList()) e.ActivityId === this
+            .i5l.CurrentActivityId && this.v3_.set(e.Id, e)
     }
     Dispose() {
         this.CurrentCfgCache.clear(), this.CurrentRewardCache.clear()
     }
     GetInfoPicturePathById(e) {
-        return this.CurrentCfgCache.get(e)?.DescPicPath
+        return this.CurrentCfgCache.get(e)
+            ?.DescPicPath
     }
     GetLevelIdByInstanceId(e) {
         return this.I3_.get(e)
@@ -56,18 +60,25 @@ class SolarSpeedConfigContext extends ActivityData_1.ActivityBaseData {
         if (void 0 !== e) return this.GetInfoPicturePathById(e)
     }
     GetTitleTextIdById(e) {
-        e = this.CurrentCfgCache.get(e)?.InstId;
-        if (void 0 !== e) return InstanceDungeonById_1.configInstanceDungeonById.GetConfig(e)?.MapName
+        e = this.CurrentCfgCache.get(e)
+            ?.InstId;
+        if (void 0 !== e) return InstanceDungeonById_1.configInstanceDungeonById.GetConfig(e)
+            ?.MapName
     }
     GetRomePathById(e) {
-        e = this.CurrentCfgCache.get(e)?.InstId;
-        if (void 0 !== e) return InstanceDungeonById_1.configInstanceDungeonById.GetConfig(e)?.DifficultyIcon
+        e = this.CurrentCfgCache.get(e)
+            ?.InstId;
+        if (void 0 !== e) return InstanceDungeonById_1.configInstanceDungeonById.GetConfig(e)
+            ?.DifficultyIcon
     }
     GetTaskListById(e) {
-        return e === SolarSpeedDefine_1.SOLAR_SPEED_BONUS_LEVEL_ID ? SolarSpeedDefine_1.bonusRewardList : this.CurrentCfgCache.get(e)?.TaskList ?? []
+        return e === SolarSpeedDefine_1.SOLAR_SPEED_BONUS_LEVEL_ID ? SolarSpeedDefine_1.bonusRewardList : this
+            .CurrentCfgCache.get(e)
+            ?.TaskList ?? []
     }
     GetRewardThresholdById(e) {
-        return this.CurrentRewardCache.get(e)?.RewardThreshold ?? 0
+        return this.CurrentRewardCache.get(e)
+            ?.RewardThreshold ?? 0
     }
     GetRewardItemDataListById(e) {
         var t = [],
@@ -86,7 +97,8 @@ class SolarSpeedConfigContext extends ActivityData_1.ActivityBaseData {
         return t
     }
     GetRewardTitleTextId(e) {
-        return TeamParKOurRewardById_1.configTeamParKOurRewardById.GetConfig(e)?.TaskTitle
+        return TeamParKOurRewardById_1.configTeamParKOurRewardById.GetConfig(e)
+            ?.TaskTitle
     }
 }
 exports.SolarSpeedConfigContext = SolarSpeedConfigContext;

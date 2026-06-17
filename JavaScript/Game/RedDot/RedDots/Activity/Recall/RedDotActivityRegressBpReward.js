@@ -13,7 +13,8 @@ class RedDotActivityRegressBpReward extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RecallActivityInfoUpdate]
     }
     OnCheck(e) {
-        return ModelManager_1.ModelManager.ActivityRegressModel.ActivityData?.CheckRegressScoreRewardReached() ?? !1
+        return ModelManager_1.ModelManager.ActivityRegressModel.ActivityData
+        ?.CheckRegressScoreRewardReached() ?? !1
     }
 }
 exports.RedDotActivityRegressBpReward = RedDotActivityRegressBpReward;

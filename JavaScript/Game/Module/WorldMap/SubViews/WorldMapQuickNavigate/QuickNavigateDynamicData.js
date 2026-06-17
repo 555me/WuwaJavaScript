@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.QuickNavigateDynamicData = void 0;
 class QuickNavigateDynamicData {
     constructor() {
-        this.ItemType = 0, this.CountryId = 0, this.StateId = 0, this.AreaId = 0, this.Index = 0, this.IsSelected = !1, this.RefreshType = 0, this.HasState = !0, this.IsExpand = !1
+        this.ItemType = 0, this.CountryId = 0, this.StateId = 0, this.AreaId = 0, this.Index = 0, this
+            .IsSelected = !1, this.RefreshType = 0, this.HasState = !0, this.IsExpand = !1
     }
 }
 exports.QuickNavigateDynamicData = QuickNavigateDynamicData;

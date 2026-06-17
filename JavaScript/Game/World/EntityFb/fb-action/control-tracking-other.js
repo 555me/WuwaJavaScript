@@ -11,10 +11,12 @@ class ControlTrackingOther {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsControlTrackingOther(t, r) {
-        return (r || new ControlTrackingOther).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ControlTrackingOther)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsControlTrackingOther(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ControlTrackingOther).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ControlTrackingOther)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class ControlTrackingOther {
     }
     entitiesArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startControlTrackingOther(t) {
         t.startObject(2)
@@ -53,7 +57,8 @@ class ControlTrackingOther {
         return t.endObject()
     }
     static createControlTrackingOther(t, r, i) {
-        return ControlTrackingOther.startControlTrackingOther(t), ControlTrackingOther.addType(t, r), ControlTrackingOther.addEntities(t, i), ControlTrackingOther.endControlTrackingOther(t)
+        return ControlTrackingOther.startControlTrackingOther(t), ControlTrackingOther.addType(t, r),
+            ControlTrackingOther.addEntities(t, i), ControlTrackingOther.endControlTrackingOther(t)
     }
 }
 exports.ControlTrackingOther = ControlTrackingOther;

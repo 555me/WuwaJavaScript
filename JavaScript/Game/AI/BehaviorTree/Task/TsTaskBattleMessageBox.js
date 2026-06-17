@@ -13,7 +13,12 @@ class TsTaskBattleMessageBox extends TsTaskAbortImmediatelyBase_1.default {
         super.Constructor()
     }
     ReceiveExecuteAI(e, s) {
-        e.AiController ? (0 < this.BoardId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "触发战斗弹框", ["Id", this.BoardId]), ControllerHolder_1.ControllerHolder.SoundAreaPlayTipsController.OpenSoundAreaPlayTips(this.BoardId)), this.FinishExecute(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()])
+        e.AiController ? (0 < this.BoardId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "触发战斗弹框",
+                    ["Id", this.BoardId]), ControllerHolder_1.ControllerHolder.SoundAreaPlayTipsController
+                .OpenSoundAreaPlayTips(this.BoardId)), this.FinishExecute(!0)) : Log_1.Log.CheckError() && Log_1
+            .Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass()
+                .GetName()
+            ])
     }
 }
 exports.default = TsTaskBattleMessageBox;

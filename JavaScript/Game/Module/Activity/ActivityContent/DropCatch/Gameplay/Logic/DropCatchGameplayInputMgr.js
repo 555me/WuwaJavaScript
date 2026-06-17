@@ -18,15 +18,21 @@ class DropCatchGameplayInputMgr extends DropCatchGameplayBaseMgr_1.DropCatchGame
     }
     Set(t, e, a) {
         var i = this.MKg.get(t);
-        i ? i.Set(e, a) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", ["channel:", t])
+        i ? i.Set(e, a) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", [
+            "channel:", t
+        ])
     }
     Get(t, e) {
         var a = this.MKg.get(t);
-        return a ? a.Get(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", ["channel:", t]), e)
+        return a ? a.Get(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", [
+            "channel:", t
+        ]), e)
     }
     Delete(t, e) {
         var a = this.MKg.get(t);
-        a ? a.Delete(e) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", ["channel:", t])
+        a ? a.Delete(e) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", [
+            "channel:", t
+        ])
     }
     Destroy() {
         this.RKg()
@@ -40,14 +46,21 @@ class DropCatchGameplayInputMgr extends DropCatchGameplayBaseMgr_1.DropCatchGame
     bKg(t) {
         const e = new DropCatchGameplayInput_1.DropCatchGameplayInput;
         e.Init(t => {
-            void 0 === t ? this.Context.GetProxy().GetGameplayView()?.GetJoystickView()?.SetHandleByDirection(0) : 1 === t && this.Context.GetProxy().GetGameplayView()?.GetJoystickView()?.SetHandleByDirection(e.Get(0))
+            void 0 === t ? this.Context.GetProxy()
+                .GetGameplayView()
+                ?.GetJoystickView()
+                ?.SetHandleByDirection(0) : 1 === t && this.Context.GetProxy()
+                .GetGameplayView()
+                ?.GetJoystickView()
+                ?.SetHandleByDirection(e.Get(0))
         }), this.MKg.set(t, e)
     }
     LKg(t) {
         this.MKg.delete(t)
     }
     OnReadyTick(t) {
-        this.MKg.get(0)?.OnTick()
+        this.MKg.get(0)
+            ?.OnTick()
     }
     OnTick(t) {
         for (const e of this.MKg.values()) e.OnTick();

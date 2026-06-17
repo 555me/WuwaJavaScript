@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbVehicleEnteringNpcTarget = void 0;
 class FbVehicleEnteringNpcTarget {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._Mh = !1, this.cMh = 0, this.uMh = !1, this.dMh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._Mh = !1, this.cMh = 0, this.uMh = !1, this
+            .dMh = 0
     }
     static Create(t) {
         if (t) return new FbVehicleEnteringNpcTarget(t)

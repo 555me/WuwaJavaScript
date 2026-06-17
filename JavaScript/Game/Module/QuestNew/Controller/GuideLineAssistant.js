@@ -40,37 +40,56 @@ class EndShowProcess extends PendingProcess {
 }
 class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
     constructor(t) {
-        super(), this.tnv = [], this.inv = 0, this._ro = void 0, this.uro = void 0, this.UYt = [], this.QZe = void 0, this.cro = 0, this.mro = UE.NewArray(UE.VectorDouble), this.dro = Vector_1.Vector.Create(), this.Cro = Vector_1.Vector.Create(QUERY_VALUE, QUERY_VALUE, QUERY_VALUE), this.gro = 0, this.fro = 0, this.pro = -0, this.vro = 0, this.Mro = -0, this.Ero = !1, this.Sro = !1, this.ero = (t, e) => {
-            210004 === e && ModelManager_1.ModelManager.GeneralLogicTreeModel.UpdateGuideLineStartShowTime()
-        }, this.$Ct = t => {
-            this.tnv.includes(t) && (this.inv = t, ModelManager_1.ModelManager.GeneralLogicTreeModel.UpdateGuideLineStartShowTime(), this.CheckCanShowGuideLine()) && this.yro()
-        }, this.DQt = (t, e, i) => {
-            6 === t.Type && (this.lzs(t.BtType)?.Id ?? 0) === t.TreeConfigId && i === Protocol_1.Aki.Protocol.BNs._5n && this.$Ct(t.BtType)
-        }, this.SpawnQuestGuideLine = () => {
-            this.Tro(), ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_Fx_WayFinding_C", () => {
-                this._ro = ActorSystem_1.ActorSystem.Get(UE.BP_Fx_WayFinding_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble)
-            }), this.Lro(), this.uro = UE.NewArray(UE.VectorDouble)
-        }, this.yro = () => {
-            this.QZe = void 0, (this.UYt.length = 0) < this.vro && this.UYt.push(new EndShowProcess), this.UYt.push(new StartShowProcess), this.Sro = !0
-        }, this.Iro = () => {
-            this.QZe.Finished = !0, this.UYt.shift(), this.QZe = void 0
-        }, this.tnv = t, this.inv = this.tnv[0] ?? 0
+        super(), this.tnv = [], this.inv = 0, this._ro = void 0, this.uro = void 0, this.UYt = [], this.QZe =
+            void 0, this.cro = 0, this.mro = UE.NewArray(UE.VectorDouble), this.dro = Vector_1.Vector.Create(),
+            this.Cro = Vector_1.Vector.Create(QUERY_VALUE, QUERY_VALUE, QUERY_VALUE), this.gro = 0, this.fro =
+            0, this.pro = -0, this.vro = 0, this.Mro = -0, this.Ero = !1, this.Sro = !1, this.ero = (t, e) => {
+                210004 === e && ModelManager_1.ModelManager.GeneralLogicTreeModel.UpdateGuideLineStartShowTime()
+            }, this.$Ct = t => {
+                this.tnv.includes(t) && (this.inv = t, ModelManager_1.ModelManager.GeneralLogicTreeModel
+                    .UpdateGuideLineStartShowTime(), this.CheckCanShowGuideLine()) && this.yro()
+            }, this.DQt = (t, e, i) => {
+                6 === t.Type && (this.lzs(t.BtType)
+                    ?.Id ?? 0) === t.TreeConfigId && i === Protocol_1.Aki.Protocol.BNs._5n && this.$Ct(t
+                    .BtType)
+            }, this.SpawnQuestGuideLine = () => {
+                this.Tro(), ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_Fx_WayFinding_C", () => {
+                    this._ro = ActorSystem_1.ActorSystem.Get(UE.BP_Fx_WayFinding_C.StaticClass(),
+                        MathUtils_1.MathUtils.DefaultTransformDouble)
+                }), this.Lro(), this.uro = UE.NewArray(UE.VectorDouble)
+            }, this.yro = () => {
+                this.QZe = void 0, (this.UYt.length = 0) < this.vro && this.UYt.push(new EndShowProcess), this
+                    .UYt.push(new StartShowProcess), this.Sro = !0
+            }, this.Iro = () => {
+                this.QZe.Finished = !0, this.UYt.shift(), this.QZe = void 0
+            }, this.tnv = t, this.inv = this.tnv[0] ?? 0
     }
     OnInit() {}
     OnDestroy() {
         this.UYt.length = 0, this.Tro(), this.mro.Empty()
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeWakeUp, this.SpawnQuestGuideLine), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.$Ct), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.DQt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.yro)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeWakeUp, this
+            .SpawnQuestGuideLine), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this
+                .ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.$Ct),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.DQt),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.yro)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeWakeUp, this.SpawnQuestGuideLine), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.$Ct), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeNodeStatusChange, this.DQt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.yro)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeWakeUp, this
+            .SpawnQuestGuideLine), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill,
+            this.ero), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate,
+            this.$Ct), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .OnLogicTreeNodeStatusChange, this.DQt), EventSystem_1.EventSystem.Remove(EventDefine_1
+            .EEventName.TeleportComplete, this.yro)
     }
     Tro() {
-        ObjectUtils_1.ObjectUtils.IsValid(this._ro) && ActorSystem_1.ActorSystem.Put("GuideLineAssistant.DestroyGuideSpline", this._ro), this._ro = void 0
+        ObjectUtils_1.ObjectUtils.IsValid(this._ro) && ActorSystem_1.ActorSystem.Put(
+            "GuideLineAssistant.DestroyGuideSpline", this._ro), this._ro = void 0
     }
     Tick(t) {
-        this.Dro(t), this.sii(), this.CheckCanShowGuideLine() ? (t = this.Rro(), this.Sro && (!t || this.Ero) || this.yro()) : (0 < this.vro && this.Sro && this.Lro(), this.Sro = !1)
+        this.Dro(t), this.sii(), this.CheckCanShowGuideLine() ? (t = this.Rro(), this.Sro && (!t || this.Ero) ||
+            this.yro()) : (0 < this.vro && this.Sro && this.Lro(), this.Sro = !1)
     }
     sii() {
         if (0 !== this.UYt?.length && !this.QZe) switch (this.QZe = this.UYt[0], this.QZe.ProcessType) {
@@ -86,14 +105,21 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
     }
     CheckCanShowGuideLine() {
         var t, e;
-        return !ModelManager_1.ModelManager.PlotModel?.IsInHighLevelPlot() && ((t = this.lzs()) && t.CanShowGuideLine() ? !!t.IsAlwaysShowGuideLine() || (t = ModelManager_1.ModelManager.GeneralLogicTreeModel?.GetGuideLineStartShowTime() ?? 0, this.cro || (e = ConfigManager_1.ConfigManager.QuestNewConfig?.GetGlobalConfig("GuideLineShowTime")) && (this.cro = parseInt(e)), TimeUtil_1.TimeUtil.GetServerTime() - t <= this.cro) : (this.Lro(), !1))
+        return !ModelManager_1.ModelManager.PlotModel?.IsInHighLevelPlot() && ((t = this.lzs()) && t
+            .CanShowGuideLine() ? !!t.IsAlwaysShowGuideLine() || (t = ModelManager_1.ModelManager
+                .GeneralLogicTreeModel?.GetGuideLineStartShowTime() ?? 0, this.cro || (e = ConfigManager_1
+                    .ConfigManager.QuestNewConfig?.GetGlobalConfig("GuideLineShowTime")) && (this.cro =
+                    parseInt(e)), TimeUtil_1.TimeUtil.GetServerTime() - t <= this.cro) : (this.Lro(), !1))
     }
     Rro() {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(50);
         return t ? this.Pro(t.IsMoving) : (this.Pro(!1), !1)
     }
     Dro(t) {
-        this.QZe && ObjectUtils_1.ObjectUtils.IsValid(this._ro) && (this.Mro = MathUtils_1.MathUtils.Clamp(this.Mro + t / 50, 0, 1), this.vro = MathUtils_1.MathUtils.Lerp(this.gro, this.fro, this.Mro), this._ro.NS_Fx_WayFinding.SetNiagaraVariableFloat("Spawn", this.vro), 1 <= this.Mro && this.pro < 1 && this.Iro(), this.pro = this.Mro)
+        this.QZe && ObjectUtils_1.ObjectUtils.IsValid(this._ro) && (this.Mro = MathUtils_1.MathUtils.Clamp(this
+                .Mro + t / 50, 0, 1), this.vro = MathUtils_1.MathUtils.Lerp(this.gro, this.fro, this.Mro),
+            this._ro.NS_Fx_WayFinding.SetNiagaraVariableFloat("Spawn", this.vro), 1 <= this.Mro && this
+            .pro < 1 && this.Iro(), this.pro = this.Mro)
     }
     Uro() {
         if (ObjectUtils_1.ObjectUtils.IsValid(this._ro)) {
@@ -105,7 +131,8 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
                         s = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
                     if (i && s) {
                         this.dro.Set(s.X, s.Y, s.Z);
-                        var r = UE.RoadNetNavigationSystem.RoadNet_FindPathToLocationSynchronously(GlobalData_1.GlobalData.World, this.dro.ToUeVectorOld(), i.ToUeVectorOld());
+                        var r = UE.RoadNetNavigationSystem.RoadNet_FindPathToLocationSynchronously(GlobalData_1
+                            .GlobalData.World, this.dro.ToUeVectorOld(), i.ToUeVectorOld());
                         if (r && r.PathPoints.Num())
                             if (r.Length <= 100 * t.GetGuideLineHideDistance(e.NodeId)) this.Lro();
                             else {
@@ -117,13 +144,15 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
                                 }
                                 this.xro(this._ro.Spline, this.uro, 4), this._ro.EnsureEffect();
                                 s = t.GetCurrentActiveChildQuestNode();
-                                s && this._ro.NS_Fx_WayFinding.SetIntParameter(FNameUtil_1.FNameUtil.GetDynamicFName("Type"), s.NavigationStyle)
+                                s && this._ro.NS_Fx_WayFinding.SetIntParameter(FNameUtil_1.FNameUtil
+                                    .GetDynamicFName("Type"), s.NavigationStyle)
                             }
                         else this.Lro()
                     } else this.Lro()
                 } else this.Lro()
             } else this.Lro()
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "GuideLineAssistant:UE.BP_Fx_WayFinding_C还未加载")
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18,
+            "GuideLineAssistant:UE.BP_Fx_WayFinding_C还未加载")
     }
     xro(i, e, s) {
         i.ClearSplinePoints();
@@ -144,7 +173,8 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
                 var c = i.D_GetLocationAtDistanceAlongSpline(e, 1),
                     v = (0, puerts_1.$ref)(void 0);
                 let t = c;
-                UE.NavigationSystemV1.D_K2_ProjectPointToNavigation(GlobalData_1.GlobalData.World, c, v, void 0, void 0, this.Cro.ToUeVector()) && (t = (0, puerts_1.$unref)(v)), this.mro.Add(t)
+                UE.NavigationSystemV1.D_K2_ProjectPointToNavigation(GlobalData_1.GlobalData.World, c, v, void 0,
+                    void 0, this.Cro.ToUeVector()) && (t = (0, puerts_1.$unref)(v)), this.mro.Add(t)
             }
         }
         i.D_SetSplinePoints(this.mro, 1, !0), this.Aro(1)

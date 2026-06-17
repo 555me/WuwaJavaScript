@@ -21,9 +21,12 @@ class RoguelikeTalentTreeNodeGroupItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        for (let e = 0; e < RogueTalentTreeDefine_1.ROGUE_MAX_TALENT_NODES_IN_ROW; e++) this.n$c.push(new RoguelikeTalentTreeNodeItem_1.RoguelikeTalentTreeNodeItem);
+        for (let e = 0; e < RogueTalentTreeDefine_1.ROGUE_MAX_TALENT_NODES_IN_ROW; e++) this.n$c.push(
+            new RoguelikeTalentTreeNodeItem_1.RoguelikeTalentTreeNodeItem);
         var t = [];
-        for (let e = 0; e < this.n$c.length; e++) t.push(this.n$c[e].CreateThenShowByActorAsync(this.GetItem(0 + e).GetOwner()));
+        for (let e = 0; e < this.n$c.length; e++) t.push(this.n$c[e].CreateThenShowByActorAsync(this.GetItem(0 +
+                e)
+            .GetOwner()));
         await Promise.all(t)
     }
     GetNodeItem(e) {
@@ -38,7 +41,13 @@ class RoguelikeTalentTreeNodeGroupItem extends UiPanelBase_1.UiPanelBase {
         return e
     }
     GetLineByIndexInLineId(e) {
-        return e < RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_MID_LINE_OFFSET ? this.n$c[e].GetUpLine() : e >= RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_BOTTOM_LINE_OFFSET && e < RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_LEFT_LINE_OFFSET ? this.n$c[e - RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_BOTTOM_LINE_OFFSET].GetDownLine() : e >= RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_MID_LINE_OFFSET && e < RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_BOTTOM_LINE_OFFSET ? this.n$c[e - RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_MID_LINE_OFFSET].GetMidLine() : void 0
+        return e < RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_MID_LINE_OFFSET ? this.n$c[e].GetUpLine() : e >=
+            RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_BOTTOM_LINE_OFFSET && e < RogueTalentTreeDefine_1
+            .ROGUE_TALENT_TREE_LEFT_LINE_OFFSET ? this.n$c[e - RogueTalentTreeDefine_1
+                .ROGUE_TALENT_TREE_BOTTOM_LINE_OFFSET].GetDownLine() : e >= RogueTalentTreeDefine_1
+            .ROGUE_TALENT_TREE_MID_LINE_OFFSET && e < RogueTalentTreeDefine_1
+            .ROGUE_TALENT_TREE_BOTTOM_LINE_OFFSET ? this.n$c[e - RogueTalentTreeDefine_1
+                .ROGUE_TALENT_TREE_MID_LINE_OFFSET].GetMidLine() : void 0
     }
 }
 exports.RoguelikeTalentTreeNodeGroupItem = RoguelikeTalentTreeNodeGroupItem;

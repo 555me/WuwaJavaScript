@@ -20,7 +20,8 @@ class CommonInputViewController extends UiControllerBase_1.UiControllerBase {
                 TitleTextArgs: new LguiUtil_1.TableTextArgNew(t),
                 ConfirmFunc: PersonalController_1.PersonalController.RequestModifyName,
                 InputText: e,
-                DefaultText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PrefabTextItem_3848209236_Text"),
+                DefaultText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                    "PrefabTextItem_3848209236_Text"),
                 IsCheckNone: !0,
                 NeedFunctionButton: !1,
                 BottomTipsText: "",
@@ -29,14 +30,19 @@ class CommonInputViewController extends UiControllerBase_1.UiControllerBase {
         UiManager_1.UiManager.OpenView("CommonModifyNameInputView", t)
     }
     static OpenSetPlayerRemarkNameInputView() {
-        let e = ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance()?.FriendRemark;
-        StringUtils_1.StringUtils.IsEmpty(e) && (e = ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance()?.PlayerName);
+        let e = ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance()
+            ?.FriendRemark;
+        StringUtils_1.StringUtils.IsEmpty(e) && (e = ModelManager_1.ModelManager.FriendModel
+            .GetSelectedPlayerOrItemInstance()
+            ?.PlayerName);
         var t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("SetRemark"),
             t = {
                 TitleTextArgs: new LguiUtil_1.TableTextArgNew(t),
-                ConfirmFunc: async e => FriendController_1.FriendController.RequestFriendRemarkChange(ModelManager_1.ModelManager.FriendModel.GetCurrentOperationPlayerId(), e),
+                ConfirmFunc: async e => FriendController_1.FriendController.RequestFriendRemarkChange(
+                    ModelManager_1.ModelManager.FriendModel.GetCurrentOperationPlayerId(), e),
                 InputText: e,
-                DefaultText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PrefabTextItem_3848209236_Text"),
+                DefaultText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                    "PrefabTextItem_3848209236_Text"),
                 IsCheckNone: !1,
                 NeedFunctionButton: !1,
                 BottomTipsText: "",

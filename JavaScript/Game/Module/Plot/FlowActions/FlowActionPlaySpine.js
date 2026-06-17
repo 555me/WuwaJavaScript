@@ -8,7 +8,8 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
 class FlowActionPlaySpine extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         var e = this.ActionInfo.Params;
-        "Play" === e.Config.Type && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlayPlotSpine, e.Config.Name, e.Config.IsLoop)
+        "Play" === e.Config.Type && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlayPlotSpine, e
+            .Config.Name, e.Config.IsLoop)
     }
     OnBackgroundExecute() {}
 }

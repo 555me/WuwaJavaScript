@@ -28,7 +28,9 @@ class BulletEntity extends Entity_1.Entity {
         return this.LAe.NeedDestroy
     }
     OnCreate() {
-        return !!this.AddComponent(BulletActorComponent_1.BulletActorComponent) && !!this.AddComponent(BulletActionLogicComponent_1.BulletActionLogicComponent) && (this.RegisterToGameBudgetController(void 0), !0)
+        return !!this.AddComponent(BulletActorComponent_1.BulletActorComponent) && !!this.AddComponent(
+            BulletActionLogicComponent_1.BulletActionLogicComponent) && (this
+            .RegisterToGameBudgetController(void 0), !0)
     }
     OnStart() {
         return this.SetTimeDilation(Time_1.Time.TimeDilation), !0

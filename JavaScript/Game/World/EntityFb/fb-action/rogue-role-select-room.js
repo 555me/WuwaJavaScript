@@ -11,10 +11,12 @@ class RogueRoleSelectRoom {
         return this.bb_pos = e, this.bb = o, this
     }
     static getRootAsRogueRoleSelectRoom(e, o) {
-        return (o || new RogueRoleSelectRoom).__init(e.readInt32(e.position()) + e.position(), e)
+        return (o || new RogueRoleSelectRoom)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRogueRoleSelectRoom(e, o) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new RogueRoleSelectRoom).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new RogueRoleSelectRoom)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class RogueRoleSelectRoom {
         return e.endObject()
     }
     static createRogueRoleSelectRoom(e, o) {
-        return RogueRoleSelectRoom.startRogueRoleSelectRoom(e), RogueRoleSelectRoom.addType(e, o), RogueRoleSelectRoom.endRogueRoleSelectRoom(e)
+        return RogueRoleSelectRoom.startRogueRoleSelectRoom(e), RogueRoleSelectRoom.addType(e, o),
+            RogueRoleSelectRoom.endRogueRoleSelectRoom(e)
     }
 }
 exports.RogueRoleSelectRoom = RogueRoleSelectRoom;

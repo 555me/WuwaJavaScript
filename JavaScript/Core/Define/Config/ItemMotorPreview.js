@@ -16,7 +16,8 @@ class ItemMotorPreview {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsItemMotorPreview(t, e) {
-        return (e || new ItemMotorPreview).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ItemMotorPreview)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     itemid() {
         var t = this.J7.__offset(this.z7, 4);

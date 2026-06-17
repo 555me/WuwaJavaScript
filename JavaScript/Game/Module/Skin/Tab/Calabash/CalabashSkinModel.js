@@ -14,13 +14,17 @@ class CalabashSkinModel extends ModelBase_1.ModelBase {
         super(...arguments), this.wBd = new Set, this.LBd = CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID
     }
     OnClear() {
-        return ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashSkinRedDot), !0
+        return ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.CalabashSkinRedDot), !0
     }
     PBd(e) {
-        if (ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashSkinRedDot, e)) return !1;
-        ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashSkinRedDot, e);
+        if (ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .CalabashSkinRedDot, e)) return !1;
+        ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .CalabashSkinRedDot, e);
         e = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId();
-        return e && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleSkinRedDotRefresh, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HuluSkinRedDotRefresh)), !0
+        return e && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleSkinRedDotRefresh, e),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HuluSkinRedDotRefresh)), !0
     }
     ABd(e) {
         this.LBd = e
@@ -30,9 +34,11 @@ class CalabashSkinModel extends ModelBase_1.ModelBase {
         for (const a of e) this.wBd.add(a)
     }
     RemoveCalabashSkinRedDot(e) {
-        ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashSkinRedDot, e);
+        ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .CalabashSkinRedDot, e);
         e = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId();
-        e && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleSkinRedDotRefresh, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HuluSkinRedDotRefresh))
+        e && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleSkinRedDotRefresh, e), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.HuluSkinRedDotRefresh))
     }
     GetCurrentEquipSkinId() {
         return this.LBd
@@ -41,7 +47,9 @@ class CalabashSkinModel extends ModelBase_1.ModelBase {
         return this.wBd.has(e) ? 1 : 0
     }
     NotifyCalabashSkinData(e, a) {
-        this.ABd(e), this.DBd(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("CalabashSkin", 10, "葫芦皮肤全量推送", ["equipSkinId", e], ["skinIdList", a])
+        this.ABd(e), this.DBd(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("CalabashSkin", 10, "葫芦皮肤全量推送", [
+            "equipSkinId", e
+        ], ["skinIdList", a])
     }
     NotifyAddUnlockSkinData(e) {
         for (const a of e) this.wBd.add(a), this.PBd(a);
@@ -51,11 +59,13 @@ class CalabashSkinModel extends ModelBase_1.ModelBase {
         this.ABd(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("CalabashSkin", 10, "葫芦皮肤装备", ["skinId", e])
     }
     CheckCalabashSkinHasRedDotByRoleId(e) {
-        return e === ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId() && this.CheckCalabashSkinHasRedDot()
+        return e === ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId() && this
+            .CheckCalabashSkinHasRedDot()
     }
     CheckCalabashSkinHasRedDot() {
         for (const e of this.wBd)
-            if (ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.CalabashSkinRedDot, e)) return !0;
+            if (ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+                    .CalabashSkinRedDot, e)) return !0;
         return !1
     }
 }

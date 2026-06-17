@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionGroupFinishConfig = exports.unionToUnionGroupFinishConfig = exports.UnionGroupFinishConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionGroupFinishConfig = exports.unionToUnionGroupFinishConfig = exports
+    .UnionGroupFinishConfig = void 0;
 const group_finish_destroy_js_1 = require("../fb-component/group-finish-destroy.js"),
     group_finish_silence_js_1 = require("../fb-component/group-finish-silence.js");
 var UnionGroupFinishConfig;
@@ -30,7 +31,10 @@ function unionListToUnionGroupFinishConfig(n, i, o) {
         default:
             return
     }
-}! function(n) {
-    n[n.NONE = 0] = "NONE", n[n.GroupFinishDestroy = 1] = "GroupFinishDestroy", n[n.GroupFinishSilence = 2] = "GroupFinishSilence"
-}(UnionGroupFinishConfig = exports.UnionGroupFinishConfig || (exports.UnionGroupFinishConfig = {})), exports.unionToUnionGroupFinishConfig = unionToUnionGroupFinishConfig, exports.unionListToUnionGroupFinishConfig = unionListToUnionGroupFinishConfig;
+}! function (n) {
+    n[n.NONE = 0] = "NONE", n[n.GroupFinishDestroy = 1] = "GroupFinishDestroy", n[n.GroupFinishSilence = 2] =
+        "GroupFinishSilence"
+}(UnionGroupFinishConfig = exports.UnionGroupFinishConfig || (exports.UnionGroupFinishConfig = {})), exports
+    .unionToUnionGroupFinishConfig = unionToUnionGroupFinishConfig, exports.unionListToUnionGroupFinishConfig =
+    unionListToUnionGroupFinishConfig;
 //# sourceMappingURL=union-group-finish-config.js.map

@@ -14,13 +14,14 @@ const UE = require("ue"),
     DangoMonopolyViewBase_1 = require("./DangoMonopolyViewBase");
 class DangoMonopolyBuffActiveView extends DangoMonopolyViewBase_1.DangoMonopolyViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.ShowPanel = void 0, this.GetPanel = void 0, this.DangoActorList = [], this.EVc = () => {
-            this.SetBtnEmptyActive(!0), this.PlayDangoAni()
-        }, this.OnClickClose = () => {
-            this.GetPanel?.IsShow && this.CloseMe()
-        }, this.kVc = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.OpenParam = void 0, this.ShowPanel = void 0, this.GetPanel = void 0, this
+            .DangoActorList = [], this.EVc = () => {
+                this.SetBtnEmptyActive(!0), this.PlayDangoAni()
+            }, this.OnClickClose = () => {
+                this.GetPanel?.IsShow && this.CloseMe()
+            }, this.kVc = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,12 +34,17 @@ class DangoMonopolyBuffActiveView extends DangoMonopolyViewBase_1.DangoMonopolyV
         ]
     }
     Es_() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["BoardId", this.OpenParam?.BoardId], ["GridId", this.OpenParam?.GridData.Id])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["BoardId", this
+            .OpenParam?.BoardId
+        ], ["GridId", this.OpenParam?.GridData.Id])
     }
     async OnBeforeStartAsync() {
-        this.Es_(), await super.OnBeforeStartAsync(), this.ShowPanel = new DangoMonopolyBuffActiveShowPanel_1.DangoMonopolyBuffActiveShowPanel, this.GetPanel = new DangoMonopolyBuffActiveGetPanel_1.DangoMonopolyBuffActiveGetPanel;
+        this.Es_(), await super.OnBeforeStartAsync(), this.ShowPanel = new DangoMonopolyBuffActiveShowPanel_1
+            .DangoMonopolyBuffActiveShowPanel, this.GetPanel = new DangoMonopolyBuffActiveGetPanel_1
+            .DangoMonopolyBuffActiveGetPanel;
         var o = this.OpenParam.GridData;
-        await this.ShowPanel.Init(this.GetItem(0), o), await this.GetPanel.Init(this.GetItem(1), o), this.SetBtnEmptyActive(!1)
+        await this.ShowPanel.Init(this.GetItem(0), o), await this.GetPanel.Init(this.GetItem(1), o), this
+            .SetBtnEmptyActive(!1)
     }
     async InitDangoActorList() {
         var o = {
@@ -58,7 +64,8 @@ class DangoMonopolyBuffActiveView extends DangoMonopolyViewBase_1.DangoMonopolyV
         o.DangoVoice && AudioSystem_1.AudioSystem.PostEvent(o.DangoVoice)
     }
     ct1() {
-        return this.OpenParam.GridData.GetDangoData()?.Id ?? 0
+        return this.OpenParam.GridData.GetDangoData()
+            ?.Id ?? 0
     }
     a3c() {
         for (const o of this.DangoActorList) UiSceneManager_1.UiSceneManager.DestroyDangoActor(o);
@@ -71,15 +78,20 @@ class DangoMonopolyBuffActiveView extends DangoMonopolyViewBase_1.DangoMonopolyV
         this.UpdateData()
     }
     OnBeforeDestroy() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>关闭激活特性"), this.a3c(), this.OpenParam?.Promise?.SetResult(), this.ActivityData.UpdateBoardGridUiInfoShow(!0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>关闭激活特性"), this.a3c(), this
+            .OpenParam?.Promise?.SetResult(), this.ActivityData.UpdateBoardGridUiInfoShow(!0)
     }
     OnAfterDestroy() {}
     async UpdateData() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>展示激活特性"), this.ShowPanel?.SetActive(!0), this.GetPanel?.SetActive(!0), await Promise.all([this.PlaySequenceAsync("Start01"), this.InitDangoActorList()]), this.EVc()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>展示激活特性"), this.ShowPanel
+            ?.SetActive(!0), this.GetPanel?.SetActive(!0), await Promise.all([this.PlaySequenceAsync("Start01"),
+                this.InitDangoActorList()
+            ]), this.EVc()
     }
     OnHandleLoadScene() {}
     SetBtnEmptyActive(o) {
-        this.GetButton(3)?.RootUIComp.SetUIActive(o)
+        this.GetButton(3)
+            ?.RootUIComp.SetUIActive(o)
     }
 }
 exports.DangoMonopolyBuffActiveView = DangoMonopolyBuffActiveView;

@@ -25,13 +25,17 @@ class DangoSelectViewData {
 exports.DangoSelectViewData = DangoSelectViewData;
 class DangoAbyssSelectDangoView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.NRc = 0, this.pwc = 0, this.vVt = void 0, this.vwc = void 0, this.ywc = void 0, this.Swc = void 0, this.Mwc = void 0, this.Ewc = void 0, this.ucc = void 0, this.sGe = () => {
-            return new AbyssDangoItem_1.AbyssDangoItem
-        }, this.AMo = () => {
-            this.CloseMe()
-        }, this.Cwc = e => {
-            this.pwc = e.DangoId, 0 < this.pwc && (ModelManager_1.ModelManager.DangoAbyssModel.SetDangoFormationIfNew(this.pwc, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshAbyssDangoRedDot, this.pwc)), this.Iwc(), this.nOe()
-        }
+        super(...arguments), this.NRc = 0, this.pwc = 0, this.vVt = void 0, this.vwc = void 0, this.ywc =
+            void 0, this.Swc = void 0, this.Mwc = void 0, this.Ewc = void 0, this.ucc = void 0, this.sGe =
+        () => {
+                return new AbyssDangoItem_1.AbyssDangoItem
+            }, this.AMo = () => {
+                this.CloseMe()
+            }, this.Cwc = e => {
+                this.pwc = e.DangoId, 0 < this.pwc && (ModelManager_1.ModelManager.DangoAbyssModel
+                    .SetDangoFormationIfNew(this.pwc, !1), EventSystem_1.EventSystem.Emit(EventDefine_1
+                        .EEventName.RefreshAbyssDangoRedDot, this.pwc)), this.Iwc(), this.nOe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -51,15 +55,31 @@ class DangoAbyssSelectDangoView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.sGe);
+        this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2)
+            .GetOwner(), this.sGe);
         var e = [];
-        this.vwc = new RoleInfoPanel, e.push(this.vwc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.ywc = new BuffPanel, e.push(this.ywc.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.Swc = new SkillPanel, e.push(this.Swc.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.Mwc = new SkillPanel, e.push(this.Mwc.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.Mwc.SkillType = 1, this.Ewc = new ButtonItem_1.ButtonItem, e.push(this.Ewc.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), this.Ewc.SetFunction(() => {
+        this.vwc = new RoleInfoPanel, e.push(this.vwc.CreateThenShowByActorAsync(this.GetItem(4)
+            .GetOwner())), this.ywc = new BuffPanel, e.push(this.ywc.CreateThenShowByActorAsync(this
+            .GetItem(5)
+            .GetOwner())), this.Swc = new SkillPanel, e.push(this.Swc.CreateThenShowByActorAsync(this
+            .GetItem(6)
+            .GetOwner())), this.Mwc = new SkillPanel, e.push(this.Mwc.CreateThenShowByActorAsync(this
+            .GetItem(7)
+            .GetOwner())), this.Mwc.SkillType = 1, this.Ewc = new ButtonItem_1.ButtonItem, e.push(this.Ewc
+            .CreateThenShowByActorAsync(this.GetItem(9)
+                .GetOwner())), this.Ewc.SetFunction(() => {
             var e, t = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentOpenAbyssActivityData();
-            t && ((e = new DangoAbyssRootView_1.DangoRootViewData).ActivityId = t.Id, e.DangoId = this.pwc, UiManager_1.UiManager.OpenView("DangoAbyssRootView", e))
-        }), this.ucc = new ButtonItem_1.ButtonItem, e.push(this.ucc.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), this.ucc.SetFunction(() => {
+            t && ((e = new DangoAbyssRootView_1.DangoRootViewData)
+                .ActivityId = t.Id, e.DangoId = this.pwc, UiManager_1.UiManager.OpenView(
+                    "DangoAbyssRootView", e))
+        }), this.ucc = new ButtonItem_1.ButtonItem, e.push(this.ucc.CreateThenShowByActorAsync(this.GetItem(
+                10)
+            .GetOwner())), this.ucc.SetFunction(() => {
             if (0 < this.pwc) {
-                if (ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(this.pwc)?.GetIfLock()) return;
-                var e = ModelManager_1.ModelManager.DangoAbyssModel.CacheDangoSelect(ModelManager_1.ModelManager.PlayerInfoModel.GetId(), this.NRc, this.pwc);
+                if (ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(this.pwc)
+                    ?.GetIfLock()) return;
+                var e = ModelManager_1.ModelManager.DangoAbyssModel.CacheDangoSelect(ModelManager_1
+                    .ModelManager.PlayerInfoModel.GetId(), this.NRc, this.pwc);
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssDangoSelect, e)
             }
             this.CloseMe()
@@ -67,7 +87,9 @@ class DangoAbyssSelectDangoView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.NRc = e.RoleConfigId, this.pwc = e.CurrentSelectDangoId, 0 < this.pwc && (ModelManager_1.ModelManager.DangoAbyssModel.SetDangoFormationIfNew(this.pwc, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshAbyssDangoRedDot, this.pwc))
+        this.NRc = e.RoleConfigId, this.pwc = e.CurrentSelectDangoId, 0 < this.pwc && (ModelManager_1
+            .ModelManager.DangoAbyssModel.SetDangoFormationIfNew(this.pwc, !1), EventSystem_1.EventSystem
+            .Emit(EventDefine_1.EEventName.RefreshAbyssDangoRedDot, this.pwc))
     }
     OnBeforeShow() {
         this.Iwc(), this.nOe()
@@ -80,13 +102,18 @@ class DangoAbyssSelectDangoView extends UiViewBase_1.UiViewBase {
         this.ucc?.SetActive(void 0 !== e)
     }
     Zc1(e) {
-        e ? (e = e.GetIfLock(), this.GetItem(8)?.SetUIActive(e)) : this.GetItem(8)?.SetUIActive(!1)
+        e ? (e = e.GetIfLock(), this.GetItem(8)
+                ?.SetUIActive(e)) : this.GetItem(8)
+            ?.SetUIActive(!1)
     }
     Iwc() {
         var e = [];
         for (const i of ModelManager_1.ModelManager.DangoAbyssModel.GetAllDangoList()) {
             var t = new AbyssDangoItem_1.AbyssDangoItemData;
-            t.DangoId = i.GetId(), t.PlayerId = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), t.RoleId = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoBelongRoleId(ModelManager_1.ModelManager.PlayerInfoModel.GetId(), i.GetId()), t.SelectState = i.GetId() === this.pwc, t.OnSelectCallBack = this.Cwc, e.push(t)
+            t.DangoId = i.GetId(), t.PlayerId = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), t.RoleId =
+                ModelManager_1.ModelManager.DangoAbyssModel.GetDangoBelongRoleId(ModelManager_1.ModelManager
+                    .PlayerInfoModel.GetId(), i.GetId()), t.SelectState = i.GetId() === this.pwc, t
+                .OnSelectCallBack = this.Cwc, e.push(t)
         }
         this.vVt.RefreshByData(e)
     }
@@ -99,7 +126,8 @@ class DangoAbyssSelectDangoView extends UiViewBase_1.UiViewBase {
     }
     tst(e) {
         var t;
-        e ? (t = e.GetId(), t = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoTagData(t, 1), this.ywc?.SetActive(0 < t.length), this.ywc?.Refresh(e)) : this.ywc?.SetActive(!1)
+        e ? (t = e.GetId(), t = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoTagData(t, 1), this.ywc
+            ?.SetActive(0 < t.length), this.ywc?.Refresh(e)) : this.ywc?.SetActive(!1)
     }
     Twc(e) {
         e ? (this.Swc?.SetActive(!0), this.Swc?.Refresh(e)) : this.Swc?.SetActive(!1)
@@ -108,7 +136,8 @@ class DangoAbyssSelectDangoView extends UiViewBase_1.UiViewBase {
         e ? this.Mwc?.Refresh(e) : this.Mwc?.SetActive(!1)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        return 2 === e.length && void 0 !== (e = Number(e[1])) && !isNaN(e) && (e = this.vVt?.GetGridByDisplayIndex(e)) ? [e, e] : void 0
+        return 2 === e.length && void 0 !== (e = Number(e[1])) && !isNaN(e) && (e = this.vVt
+            ?.GetGridByDisplayIndex(e)) ? [e, e] : void 0
     }
 }
 exports.DangoAbyssSelectDangoView = DangoAbyssSelectDangoView;
@@ -126,7 +155,8 @@ class RoleInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.eGe = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(1), this.mvt, this.GetItem(2).GetOwner())
+        this.eGe = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(1), this.mvt, this.GetItem(2)
+            .GetOwner())
     }
     Refresh(e) {
         var t = e.GetName();
@@ -157,7 +187,8 @@ class BuffPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.vSc = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(1), this.ySc, this.GetItem(2).GetOwner())
+        this.vSc = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(1), this.ySc, this.GetItem(2)
+            .GetOwner())
     }
     Refresh(e) {
         this.$8i = e, this.qSo(e)
@@ -187,7 +218,8 @@ class SkillPanel extends UiPanelBase_1.UiPanelBase {
             let t = "";
             var r = s.length;
             for (let e = 0; e < r; e++) t += s[e] + (e !== r - 1 ? "\n\n" : "");
-            this.GetText(1)?.SetText(t), this.SetActive(0 < s.length)
+            this.GetText(1)
+                ?.SetText(t), this.SetActive(0 < s.length)
         }
     }
 }
@@ -206,7 +238,9 @@ class AttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         var s;
-        e.DangoRoleData && (s = (e = e.DangoRoleData).GetSkillCastTypeName(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s), s = e.GetSkillCastTypeIconPath(), this.SetTextureByPath(s, this.GetTexture(2)))
+        e.DangoRoleData && (s = (e = e.DangoRoleData)
+            .GetSkillCastTypeName(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s), s = e
+            .GetSkillCastTypeIconPath(), this.SetTextureByPath(s, this.GetTexture(2)))
     }
 }
 class DangoAbyssTagItem extends GridProxyAbstract_1.GridProxyAbstract {
@@ -220,18 +254,23 @@ class DangoAbyssTagItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         var s = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoPluginPropDescById(e.TagId);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name), this.bSc(s.BgColor), this.Iwn(e), this.OR1(e)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name), this.bSc(s.BgColor), this.Iwn(e), this
+            .OR1(e)
     }
     Iwn(e) {
         e = ModelManager_1.ModelManager.DangoAbyssModel.GetFormatAttributeValueByTagId(e.Value, e.TagId, !0);
-        this.GetText(2).SetText(e), this.GetText(2).SetUIActive(!0)
+        this.GetText(2)
+            .SetText(e), this.GetText(2)
+            .SetUIActive(!0)
     }
     bSc(e) {
         e = UE.Color.FromHex(e);
-        this.GetSprite(0).SetColor(e)
+        this.GetSprite(0)
+            .SetColor(e)
     }
     OR1(e) {
-        this.GetItem(3).SetUIActive(!0)
+        this.GetItem(3)
+            .SetUIActive(!0)
     }
 }
 //# sourceMappingURL=DangoAbyssSelectDangoView.js.map

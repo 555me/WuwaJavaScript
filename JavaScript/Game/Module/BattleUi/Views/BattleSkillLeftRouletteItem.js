@@ -23,7 +23,9 @@ class BattleSkillLeftRouletteItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(0);
-        this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, await this.Qtt.CreateThenShowByActorAsync(e.GetOwner()), this.RefreshKeyItem(), this.RefreshVisible(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRouletteKeyChanged, this.Aah)
+        this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, await this.Qtt.CreateThenShowByActorAsync(e
+            .GetOwner()), this.RefreshKeyItem(), this.RefreshVisible(), EventSystem_1.EventSystem.Add(
+            EventDefine_1.EEventName.BattleUiRouletteKeyChanged, this.Aah)
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRouletteKeyChanged, this.Aah)
@@ -36,7 +38,12 @@ class BattleSkillLeftRouletteItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshVisible() {
         var e, t;
-        this.IsDestroyOrDestroying || (ModelManager_1.ModelManager.DangoAbyssModel.CheckIfInSmallWorldInstance() || !Info_1.Info.IsInGamepad() || (t = ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData).GetIsPressCombineButton() ? this.SetActive(!1) : (e = ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1), t = "Gamepad_LeftShoulder" !== t.RouletteKey && void 0 !== t.RouletteKey && e, this.SetActive(t)))
+        this.IsDestroyOrDestroying || (ModelManager_1.ModelManager.DangoAbyssModel
+        .CheckIfInSmallWorldInstance() || !Info_1.Info.IsInGamepad() || (t = ModelManager_1.ModelManager
+                .SkillButtonUiModel.GamepadData)
+            .GetIsPressCombineButton() ? this.SetActive(!1) : (e = ModelManager_1.ModelManager
+                .LevelFuncFlagModel.GetFuncFlagEnable(1), t = "Gamepad_LeftShoulder" !== t.RouletteKey &&
+                void 0 !== t.RouletteKey && e, this.SetActive(t)))
     }
 }
 exports.BattleSkillLeftRouletteItem = BattleSkillLeftRouletteItem;

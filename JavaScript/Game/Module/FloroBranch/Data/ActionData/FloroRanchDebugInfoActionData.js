@@ -9,7 +9,8 @@ class FloroRanchDebugInfoActionData extends FloroRanchActionBase_1.FloroRanchAct
         super(o), this.R9u = void 0, this.R9u = o.l7u
     }
     async OnExecute() {
-        return FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogTagActionInfo(this.CasterEntity, this.R9u), Promise.resolve()
+        return FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogTagActionInfo(this.CasterEntity, this.R9u),
+            Promise.resolve()
     }
 }
 exports.FloroRanchDebugInfoActionData = FloroRanchDebugInfoActionData;

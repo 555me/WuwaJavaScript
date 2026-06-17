@@ -18,24 +18,28 @@ const ue_1 = require("ue"),
     StepBaseItem_1 = require("./TreeStep/StepBaseItem");
 class MissionPanelStep extends StepBaseItem_1.StepBaseItem {
     constructor() {
-        super(...arguments), this.Qct = [], this.TitleSequencePlayer = void 0, this.YF_ = void 0, this.zF_ = void 0, this.yct = t => {
-            switch (t) {
-                case "Start":
-                    this.YF_?.IsPending() && this.YF_.SetResult(!0);
-                    break;
-                case "Close":
-                case "Finish":
-                    this.zF_?.IsPending() && this.zF_.SetResult(!0)
+        super(...arguments), this.Qct = [], this.TitleSequencePlayer = void 0, this.YF_ = void 0, this.zF_ =
+            void 0, this.yct = t => {
+                switch (t) {
+                    case "Start":
+                        this.YF_?.IsPending() && this.YF_.SetResult(!0);
+                        break;
+                    case "Close":
+                    case "Finish":
+                        this.zF_?.IsPending() && this.zF_.SetResult(!0)
+                }
             }
-        }
     }
     OnRegisterComponent() {
-        super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, ue_1.UIItem]), this.ComponentRegisterInfos.push([3, ue_1.UIItem])
+        super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, ue_1.UIItem]), this
+            .ComponentRegisterInfos.push([3, ue_1.UIItem])
     }
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync();
         var t = this.GetItem(3),
-            t = (t.SetUIActive(!0), this.TitleSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(t), this.TitleSequencePlayer.BindSequenceCloseEvent(this.yct), new MissionPanelChildStep_1.MissionPanelChildStep(this.ViewId, 0)),
+            t = (t.SetUIActive(!0), this.TitleSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(t),
+                this.TitleSequencePlayer.BindSequenceCloseEvent(this.yct), new MissionPanelChildStep_1
+                .MissionPanelChildStep(this.ViewId, 0)),
             i = this.GetItem(2);
         await t.CreateThenShowByActorAsync(i.GetOwner(), 0), await t.HideAsync(), this.Qct.push(t)
     }
@@ -65,7 +69,17 @@ class MissionPanelStep extends StepBaseItem_1.StepBaseItem {
             for (let t = 0; t < this.ShowData.SubStepInfos.length; t++) this.Qct[t].UpdateByConfig()
     }
     async StartShow(t, i) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 更新自父步骤数据"), await this.ZOn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 隐藏子步骤"), await this.Fj_(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 显示父步骤"), await this.ShowAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 播放父步骤Start动画"), await this.bco(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 播放子步骤Start动画"), await this.Xct(), await this.Mxn(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 子步骤Start动画结束")
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18,
+                "MissionPanel:MissionPanelStep.StartShow 更新自父步骤数据"), await this.ZOn(t), Log_1.Log
+        .CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 隐藏子步骤"),
+            await this.Fj_(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18,
+                "MissionPanel:MissionPanelStep.StartShow 显示父步骤"), await this.ShowAsync(), Log_1.Log
+        .CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18,
+                "MissionPanel:MissionPanelStep.StartShow 播放父步骤Start动画"), await this.bco(i), Log_1.Log
+            .CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18,
+                "MissionPanel:MissionPanelStep.StartShow 播放子步骤Start动画"), await this.Xct(), await this.Mxn(i),
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18,
+                "MissionPanel:MissionPanelStep.StartShow 子步骤Start动画结束")
     }
     async OnReset() {
         var t = [];
@@ -75,14 +89,25 @@ class MissionPanelStep extends StepBaseItem_1.StepBaseItem {
     async ExecuteSequenceOnUpdate(t, i, e) {
         var s = this.ShowData,
             a = t;
-        MissionViewStepTextUtil_1.MissionViewStepTextUtil.CheckTextEqual(this.ShowData, t) ? (i(t), await this.ZOn(t), await this.Xct()) : (a = MissionViewStepTextUtil_1.MissionViewStepTextUtil.CheckStepTextSame(s?.MainStepInfo, a.MainStepInfo), await this.i2n(s?.SubStepInfos, e), a || await this.Gj_(e), i(t), await this.ZOn(t), a || await this.bco(e), await this.Xct(), await this.Mxn(e))
+        MissionViewStepTextUtil_1.MissionViewStepTextUtil.CheckTextEqual(this.ShowData, t) ? (i(t), await this
+            .ZOn(t), await this.Xct()) : (a = MissionViewStepTextUtil_1.MissionViewStepTextUtil
+            .CheckStepTextSame(s?.MainStepInfo, a.MainStepInfo), await this.i2n(s?.SubStepInfos, e), a ||
+            await this.Gj_(e), i(t), await this.ZOn(t), a || await this.bco(e), await this.Xct(), await this
+            .Mxn(e))
     }
     async bco(t) {
-        this.CheckVisible() && this.TitleSequencePlayer && (this.TitleSequencePlayer.PlayLevelSequenceByName("Start"), this.YF_ = new CustomPromise_1.CustomPromise, t && this.TitleSequencePlayer.EndSequenceLastFrame("Start"), await this.YF_.Promise)
+        this.CheckVisible() && this.TitleSequencePlayer && (this.TitleSequencePlayer.PlayLevelSequenceByName(
+                "Start"), this.YF_ = new CustomPromise_1.CustomPromise, t && this.TitleSequencePlayer
+            .EndSequenceLastFrame("Start"), await this.YF_.Promise)
     }
     async Gj_(t) {
         var i;
-        return this.CheckVisible() && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MissionPanelStepTitleAnimStart, this.ShowData.Id), i = this.Cjs() ? "Finish" : "Close", this.TitleSequencePlayer.PlayLevelSequenceByName(i), this.zF_ = new CustomPromise_1.CustomPromise, t && this.TitleSequencePlayer.EndSequenceLastFrame(i), await this.zF_.Promise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MissionPanelStepTitleAnimEnd, this.ShowData.Id)), !0
+        return this.CheckVisible() && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .MissionPanelStepTitleAnimStart, this.ShowData.Id), i = this.Cjs() ? "Finish" : "Close",
+            this.TitleSequencePlayer.PlayLevelSequenceByName(i), this.zF_ = new CustomPromise_1
+            .CustomPromise, t && this.TitleSequencePlayer.EndSequenceLastFrame(i), await this.zF_.Promise,
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MissionPanelStepTitleAnimEnd, this
+                .ShowData.Id)), !0
     }
     async Mxn(i) {
         var e = this.ShowData?.SubStepInfos;
@@ -118,7 +143,10 @@ class MissionPanelStep extends StepBaseItem_1.StepBaseItem {
                 i.SubStepInfos.forEach(t => {
                     let i = void 0;
                     var e;
-                    this.Qct.length > s ? i = this.Qct[s] : (e = LguiUtil_1.LguiUtil.CopyItem(a, a.GetParentAsUIItem()), i = new MissionPanelChildStep_1.MissionPanelChildStep(this.ViewId, s), n.push(i.CreateThenShowByActorAsync(e.GetOwner(), 0)), this.Qct.push(i)), s++
+                    this.Qct.length > s ? i = this.Qct[s] : (e = LguiUtil_1.LguiUtil.CopyItem(a, a
+                            .GetParentAsUIItem()), i = new MissionPanelChildStep_1
+                        .MissionPanelChildStep(this.ViewId, s), n.push(i.CreateThenShowByActorAsync(
+                            e.GetOwner(), 0)), this.Qct.push(i)), s++
                 }), await Promise.all(n);
                 for (let t = n.length = 0; t < i.SubStepInfos.length; t++) {
                     var e = i.SubStepInfos[t];
@@ -135,7 +163,8 @@ class MissionPanelStep extends StepBaseItem_1.StepBaseItem {
     }
     CheckVisible() {
         var t;
-        return !!this.Config && (t = PublicUtil_1.PublicUtil.GetConfigTextByKey(this.Config.TidTitle), !StringUtils_1.StringUtils.IsBlank(t)) && super.CheckVisible()
+        return !!this.Config && (t = PublicUtil_1.PublicUtil.GetConfigTextByKey(this.Config.TidTitle), !
+            StringUtils_1.StringUtils.IsBlank(t)) && super.CheckVisible()
     }
     Cjs() {
         if (0 === this.ShowData?.DataSource) {

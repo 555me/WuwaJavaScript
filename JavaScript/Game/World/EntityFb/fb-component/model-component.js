@@ -12,10 +12,12 @@ class ModelComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsModelComponent(t, e) {
-        return (e || new ModelComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ModelComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsModelComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ModelComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ModelComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -47,7 +49,9 @@ class ModelComponent {
     }
     performanceTagsArray() {
         var t = this.bb.__offset(this.bb_pos, 14);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startModelComponent(t) {
         t.startObject(6)
@@ -82,7 +86,10 @@ class ModelComponent {
         return t.endObject()
     }
     static createModelComponent(t, e, o, s, i, r, n) {
-        return ModelComponent.startModelComponent(t), ModelComponent.addDisabled(t, e), ModelComponent.addModelTypeType(t, o), ModelComponent.addModelType(t, s), ModelComponent.addHalfHeight(t, i), ModelComponent.addTrackHeight(t, r), ModelComponent.addPerformanceTags(t, n), ModelComponent.endModelComponent(t)
+        return ModelComponent.startModelComponent(t), ModelComponent.addDisabled(t, e), ModelComponent
+            .addModelTypeType(t, o), ModelComponent.addModelType(t, s), ModelComponent.addHalfHeight(t, i),
+            ModelComponent.addTrackHeight(t, r), ModelComponent.addPerformanceTags(t, n), ModelComponent
+            .endModelComponent(t)
     }
 }
 exports.ModelComponent = ModelComponent;

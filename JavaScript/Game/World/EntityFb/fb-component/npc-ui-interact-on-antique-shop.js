@@ -13,10 +13,12 @@ class NpcUiInteractOnAntiqueShop {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsNpcUiInteractOnAntiqueShop(t, i) {
-        return (i || new NpcUiInteractOnAntiqueShop).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NpcUiInteractOnAntiqueShop)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcUiInteractOnAntiqueShop(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcUiInteractOnAntiqueShop).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcUiInteractOnAntiqueShop)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -36,15 +38,18 @@ class NpcUiInteractOnAntiqueShop {
     }
     enterFlow(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     shopFailedFlow(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     shopSuccessFlow(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     upgradeSequence(t) {
         var i = this.bb.__offset(this.bb_pos, 18);
@@ -60,7 +65,8 @@ class NpcUiInteractOnAntiqueShop {
     }
     exitFlow(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startNpcUiInteractOnAntiqueShop(t) {
         t.startObject(11)

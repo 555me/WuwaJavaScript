@@ -21,14 +21,20 @@ class SwimConfig extends ConfigBase_1.ConfigBase {
     }
     GetSwimConfigByRoleBodyId(i) {
         var e = this.UZo.get(i);
-        return e || ((e = SwimById_1.configSwimById.GetConfig(i)) || Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 57, "以下身高没有配置游泳", ["RoleBody", i]), this.UZo.set(i, e), e)
+        return e || ((e = SwimById_1.configSwimById.GetConfig(i)) || Log_1.Log.CheckError() && Log_1.Log.Error(
+            "Movement", 57, "以下身高没有配置游泳", ["RoleBody", i]), this.UZo.set(i, e), e)
     }
     GetSwimBuffId(i, e) {
         return i ? e ? this.PZo : this.AZo : this.xZo
     }
     InitSwimBuffConfig() {
         var i = SwimBuffById_1.configSwimBuffById.GetConfig(NORMAL_SWIM_CONFIG_ID);
-        i ? (this.AZo = i.BuffId, (i = SwimBuffById_1.configSwimBuffById.GetConfig(NO_INPUT_CONFIG_ID)) ? (this.xZo = i.BuffId, (i = SwimBuffById_1.configSwimBuffById.GetConfig(FAST_SWIM_CONFIG_ID)) ? this.PZo = i.BuffId : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 57, "游泳Buff表没有配置Id为3的基础配置")) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 57, "游泳Buff表没有配置Id为1的基础配置")) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 57, "游泳Buff表没有配置Id为0的基础配置")
+        i ? (this.AZo = i.BuffId, (i = SwimBuffById_1.configSwimBuffById.GetConfig(NO_INPUT_CONFIG_ID)) ? (this
+            .xZo = i.BuffId, (i = SwimBuffById_1.configSwimBuffById.GetConfig(FAST_SWIM_CONFIG_ID)) ?
+            this.PZo = i.BuffId : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 57,
+                "游泳Buff表没有配置Id为3的基础配置")) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 57,
+            "游泳Buff表没有配置Id为1的基础配置")) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 57,
+            "游泳Buff表没有配置Id为0的基础配置")
     }
 }
 exports.SwimConfig = SwimConfig;

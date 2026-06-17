@@ -25,7 +25,14 @@ class PrizeDrawingFinalRewardItem extends UiPanelBase_1.UiPanelBase {
     }
     async aGe(e, i) {
         var r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
-        this.GetText(1)?.ShowTextNew(r.Name), this.GetText(4)?.SetText("x" + i), this.GetItem(2)?.SetUIActive(!1), this.GetSprite(3)?.SetUIActive(!1), this.n7d = new PrizeDrawingRewardItem_1.GotItem, await Promise.all([this.n7d?.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.SetItemIconAsync(this.GetTexture(0), e)])
+        this.GetText(1)
+            ?.ShowTextNew(r.Name), this.GetText(4)
+            ?.SetText("x" + i), this.GetItem(2)
+            ?.SetUIActive(!1), this.GetSprite(3)
+            ?.SetUIActive(!1), this.n7d = new PrizeDrawingRewardItem_1.GotItem, await Promise.all([this.n7d
+                ?.CreateThenShowByActorAsync(this.GetItem(5)
+                    .GetOwner()), this.SetItemIconAsync(this.GetTexture(0), e)
+            ])
     }
     Refresh(e, i = !1) {
         this.n7d?.RefreshGotState(e, i)

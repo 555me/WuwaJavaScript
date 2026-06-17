@@ -13,7 +13,8 @@ class RoleSkinTrailContentData {
         var t = ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoByRoleId(this.RoleId);
         if (t && t.DropId) {
             var e, r, n = [];
-            for ([e, r] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t.DropId).DropPreview) {
+            for ([e, r] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t.DropId)
+                .DropPreview) {
                 var i = {
                     Item: [{
                         IncId: 0,
@@ -30,16 +31,22 @@ class RoleSkinTrailContentData {
         return ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoByRoleId(this.RoleId)
     }
     GetInstanceDungeonId() {
-        return this.GetRoleSkinTrialInfo().InstanceId
+        return this.GetRoleSkinTrialInfo()
+            .InstanceId
     }
     GetAccessId() {
-        return this.GetRoleSkinTrialInfo().AccessId
+        return this.GetRoleSkinTrialInfo()
+            .AccessId
     }
     GetRoleSkinTrialUiConfig() {
-        return ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialUiConfigById(this.GetRoleSkinTrialInfo().UiConfigId)
+        return ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialUiConfigById(this
+            .GetRoleSkinTrialInfo()
+            .UiConfigId)
     }
     Phrase(t) {
-        this.Id = t.v7l, this.RoleId = ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoById(this.Id).RoleId, this.ChallengeState = t.Lps
+        this.Id = t.v7l, this.RoleId = ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoById(
+                this.Id)
+            .RoleId, this.ChallengeState = t.Lps
     }
 }
 exports.RoleSkinTrailContentData = RoleSkinTrailContentData;
@@ -72,10 +79,12 @@ class RoleSkinTrialData extends ActivityData_1.ActivityBaseData {
         return e.length <= t ? 0 : e[t]
     }
     GetInstanceIdById(t) {
-        return ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoById(t)?.InstanceId
+        return ConfigManager_1.ConfigManager.RoleSkinTrialConfig.GetRoleSkinTrialInfoById(t)
+            ?.InstanceId
     }
     GetRoleList() {
-        return this.GetConfig().RoleIdList
+        return this.GetConfig()
+            .RoleIdList
     }
     GetRewardStateById(t) {
         t = this.GetRoleSkinTrailContentDataById(t);

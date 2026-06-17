@@ -27,7 +27,8 @@ class PerformanceCondition {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPerformanceCondition(t, i) {
-        return (i || new PerformanceCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PerformanceCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -46,7 +47,9 @@ class PerformanceCondition {
     }
     waterheightArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetStandingnormalzAt(t) {
         return this.standingnormalz(t)
@@ -61,14 +64,17 @@ class PerformanceCondition {
     }
     standingnormalzArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDisabletagsAt(t, i) {
         return this.disabletags(t)
     }
     disabletags(t, i) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new GameplayTagArray_1.GameplayTagArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new GameplayTagArray_1.GameplayTagArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     disabletagsLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -87,7 +93,9 @@ class PerformanceCondition {
     }
     radiusArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.PerformanceCondition = PerformanceCondition;

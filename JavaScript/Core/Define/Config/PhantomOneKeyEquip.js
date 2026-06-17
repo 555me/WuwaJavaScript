@@ -21,28 +21,35 @@ class PhantomOneKeyEquip {
         return this.firstvisionspecial()
     }
     get SpecialPlan() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.specialplanLength(), this.specialplanKey, this.specialplanValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.specialplanLength(), this.specialplanKey, this
+            .specialplanValue, this)
     }
     specialplanKey(t) {
-        return this.specialplan(t)?.key()
+        return this.specialplan(t)
+            ?.key()
     }
     specialplanValue(t) {
-        return this.specialplan(t)?.value()
+        return this.specialplan(t)
+            ?.value()
     }
     get NormalPlan() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.normalplanLength(), this.normalplanKey, this.normalplanValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.normalplanLength(), this.normalplanKey, this.normalplanValue,
+            this)
     }
     normalplanKey(t) {
-        return this.normalplan(t)?.key()
+        return this.normalplan(t)
+            ?.key()
     }
     normalplanValue(t) {
-        return this.normalplan(t)?.value()
+        return this.normalplan(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPhantomOneKeyEquip(t, i) {
-        return (i || new PhantomOneKeyEquip).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PhantomOneKeyEquip)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -61,7 +68,9 @@ class PhantomOneKeyEquip {
     }
     levelrangeArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     firstvisioncost() {
         var t = this.J7.__offset(this.z7, 8);
@@ -76,7 +85,8 @@ class PhantomOneKeyEquip {
     }
     specialplan(t, i) {
         var s = this.J7.__offset(this.z7, 12);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     specialplanLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -87,7 +97,8 @@ class PhantomOneKeyEquip {
     }
     normalplan(t, i) {
         var s = this.J7.__offset(this.z7, 14);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     normalplanLength() {
         var t = this.J7.__offset(this.z7, 14);

@@ -12,10 +12,12 @@ class SetGlobalTimeScale {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSetGlobalTimeScale(e, t) {
-        return (t || new SetGlobalTimeScale).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SetGlobalTimeScale)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSetGlobalTimeScale(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetGlobalTimeScale).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetGlobalTimeScale)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class SetGlobalTimeScale {
     }
     configType() {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_set_global_time_scale_js_1.UnionSetGlobalTimeScale.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_set_global_time_scale_js_1.UnionSetGlobalTimeScale
+            .NONE
     }
     config(e) {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,8 @@ class SetGlobalTimeScale {
         return e.endObject()
     }
     static createSetGlobalTimeScale(e, t, i, l) {
-        return SetGlobalTimeScale.startSetGlobalTimeScale(e), SetGlobalTimeScale.addType(e, t), SetGlobalTimeScale.addConfigType(e, i), SetGlobalTimeScale.addConfig(e, l), SetGlobalTimeScale.endSetGlobalTimeScale(e)
+        return SetGlobalTimeScale.startSetGlobalTimeScale(e), SetGlobalTimeScale.addType(e, t), SetGlobalTimeScale
+            .addConfigType(e, i), SetGlobalTimeScale.addConfig(e, l), SetGlobalTimeScale.endSetGlobalTimeScale(e)
     }
 }
 exports.SetGlobalTimeScale = SetGlobalTimeScale;

@@ -12,19 +12,23 @@ class FishingDelivery {
         return this.id()
     }
     get NeedItems() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.needitemsLength(), this.needitemsKey, this.needitemsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.needitemsLength(), this.needitemsKey, this.needitemsValue,
+            this)
     }
     needitemsKey(t) {
-        return this.needitems(t)?.key()
+        return this.needitems(t)
+            ?.key()
     }
     needitemsValue(t) {
-        return this.needitems(t)?.value()
+        return this.needitems(t)
+            ?.value()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsFishingDelivery(t, e) {
-        return (e || new FishingDelivery).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FishingDelivery)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -35,7 +39,8 @@ class FishingDelivery {
     }
     needitems(t, e) {
         var i = this.J7.__offset(this.z7, 6);
-        return i ? (e || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicIntIntArray_1.DicIntIntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     needitemsLength() {
         var t = this.J7.__offset(this.z7, 6);

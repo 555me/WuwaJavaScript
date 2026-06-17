@@ -10,7 +10,10 @@ class TsAnimNotifyDisableUiMotorSoarWing extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, s) {
         var e = e.GetOwner();
-        return e instanceof TsSkeletalObserver_1.default && !!(e = ((e.Model?.CheckGetComponent(42))?.GetAttachActorComponent()?.Owner)?.CheckGetComponent(45)) && (e.SetActive(!1), !0)
+        return e instanceof TsSkeletalObserver_1.default && !!(e = ((e.Model?.CheckGetComponent(42))
+                ?.GetAttachActorComponent()
+                ?.Owner)
+            ?.CheckGetComponent(45)) && (e.SetActive(!1), !0)
     }
     GetNotifyName() {
         return "隐藏Ui摩托翱翔翼"

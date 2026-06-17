@@ -42,7 +42,8 @@ class TemporaryTeleportMarkItem extends ServerMarkItem_1.ServerMarkItem {
     OnInitialize() {
         super.OnInitialize();
         var e = this.ServerMarkInfo;
-        this.SetTrackData(e.TrackTarget), this.SetConfigId(this.ConfigId), this.UpdateVisibleRelativeState(), this.UpdateMultiMapFloorSelectedState()
+        this.SetTrackData(e.TrackTarget), this.SetConfigId(this.ConfigId), this.UpdateVisibleRelativeState(),
+            this.UpdateMultiMapFloorSelectedState()
     }
     GetMarkItemViewType() {
         return 25

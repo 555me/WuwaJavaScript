@@ -14,7 +14,8 @@ class DangoMonopolyPosition extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdatePosition(e, o = !0) {
-        this.SetActive(o), this.GetRootItem().SetAnchorOffset(e)
+        this.SetActive(o), this.GetRootItem()
+            .SetAnchorOffset(e)
     }
 }
 exports.DangoMonopolyPosition = DangoMonopolyPosition;

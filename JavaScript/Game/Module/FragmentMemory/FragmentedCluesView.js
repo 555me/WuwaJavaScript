@@ -9,11 +9,12 @@ const UE = require("ue"),
     LguiUtil_1 = require("../Util/LguiUtil");
 class FragmentedCluesView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.uwn = void 0, this.cwn = void 0, this.mwn = void 0, this.eBo = 0, this.dwn = 0, this.Cwn = () => {
-            this.gwn(), this.eBo--, this.eBo < 0 && (this.eBo = 0), this.Og()
-        }, this.fwn = () => {
-            this.gwn(), this.eBo++, this.eBo > this.dwn - 1 && (this.eBo = this.dwn - 1), this.Og()
-        }, this.pwn = () => new MemoryPageDot
+        super(...arguments), this.uwn = void 0, this.cwn = void 0, this.mwn = void 0, this.eBo = 0, this.dwn =
+            0, this.Cwn = () => {
+                this.gwn(), this.eBo--, this.eBo < 0 && (this.eBo = 0), this.Og()
+            }, this.fwn = () => {
+                this.gwn(), this.eBo++, this.eBo > this.dwn - 1 && (this.eBo = this.dwn - 1), this.Og()
+            }, this.pwn = () => new MemoryPageDot
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,7 +37,8 @@ class FragmentedCluesView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         this.cwn = this.OpenParam, this.uwn = [];
-        var i = this.cwn.GetClueContent().length;
+        var i = this.cwn.GetClueContent()
+            .length;
         for (let t = 0; t < i; t++) this.uwn?.push(!1);
         this.dwn = this.uwn.length, this.eBo = 0, this.uwn[this.eBo] = !0, this.Og()
     }
@@ -50,18 +52,21 @@ class FragmentedCluesView extends UiViewBase_1.UiViewBase {
         return this.cwn.GetClueContent()[t].Desc
     }
     P5e() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.cwn.GetClueEntrance().Title)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.cwn.GetClueEntrance()
+            .Title)
     }
     ufo() {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.ywn(this.eBo))
     }
     Mwn() {
         var t = this.eBo < this.dwn - 1;
-        this.GetButton(5)?.SetSelfInteractive(t)
+        this.GetButton(5)
+            ?.SetSelfInteractive(t)
     }
     Swn() {
         var t = 0 < this.eBo;
-        this.GetButton(4)?.SetSelfInteractive(t)
+        this.GetButton(4)
+            ?.SetSelfInteractive(t)
     }
     Aqe() {
         var t = this.Ewn(this.eBo);
@@ -79,7 +84,8 @@ class MemoryPageDot extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, i, e) {
-        this.GetItem(0)?.SetUIActive(t)
+        this.GetItem(0)
+            ?.SetUIActive(t)
     }
 }
 //# sourceMappingURL=FragmentedCluesView.js.map

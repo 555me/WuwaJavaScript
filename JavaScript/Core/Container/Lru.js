@@ -11,9 +11,13 @@ class Node {
 }
 class Lru {
     constructor(t, i = void 0, s = void 0) {
-        this.a7 = i, this.h7 = s, this.l7 = !0, this.s6 = 0, this.a6 = -0, this._7 = new Map, this.ve = new WeakMap, this.t7 = void 0, this.i7 = void 0, this.n6 = 0, this.h6 = 0, this.l6 = 0, this.u7 = 0, this.c7 = 0, this.m7 = new FinalizationRegistry(t => {
-            Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "对象被意外回收", ["key", t])
-        }), this.a7 ? t < 2 ? Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容量必须大于 1", ["capacity", t]) : (this.s6 = t, this.a6 = 1 - 1 / t) : Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "创建器不存在")
+        this.a7 = i, this.h7 = s, this.l7 = !0, this.s6 = 0, this.a6 = -0, this._7 = new Map, this.ve = new WeakMap,
+            this.t7 = void 0, this.i7 = void 0, this.n6 = 0, this.h6 = 0, this.l6 = 0, this.u7 = 0, this.c7 = 0,
+            this.m7 = new FinalizationRegistry(t => {
+                Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "对象被意外回收", ["key", t])
+            }), this.a7 ? t < 2 ? Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容量必须大于 1", ["capacity",
+            t]) : (this.s6 = t, this.a6 = 1 - 1 / t) : Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1,
+                "创建器不存在")
     }
     get Enable() {
         return this.l7
@@ -30,7 +34,8 @@ class Lru {
     set Capacity(t) {
         if (t < 2) Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "容量必须大于 1", ["capacity", t]);
         else
-            for (this.h6 = this.h6 / this.s6 * t, this.l6 = this.l6 / this.s6 * t, this.s6 = t, this.a6 = 1 - 1 / t; this.n6 > t;) this.d7()
+            for (this.h6 = this.h6 / this.s6 * t, this.l6 = this.l6 / this.s6 * t, this.s6 = t, this.a6 = 1 - 1 /
+                t; this.n6 > t;) this.d7()
     }
     get HitRate() {
         return 0 < this.h6 ? this.h6 / (this.h6 + this.l6) : 0
@@ -52,9 +57,13 @@ class Lru {
         if (this.l7 && Lru.IsLruEnabledGlobal) {
             var i = this._7.get(t);
             if (i) {
-                var s = i.values().next().value;
-                if (s) return i.delete(s) && 0 === i.size && this._7.delete(t), this.C7(s), s.Count += 1, this.h6 = this.h6 * this.a6 + 1, this.l6 = this.l6 * this.a6, s.Value;
-                Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "存在键对应的节点集合，但集合为空", ["key", t]), this.h6 = this.h6 * this.a6, this.l6 = this.l6 * this.a6 + 1
+                var s = i.values()
+                    .next()
+                    .value;
+                if (s) return i.delete(s) && 0 === i.size && this._7.delete(t), this.C7(s), s.Count += 1, this.h6 =
+                    this.h6 * this.a6 + 1, this.l6 = this.l6 * this.a6, s.Value;
+                Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "存在键对应的节点集合，但集合为空", ["key", t]), this.h6 = this
+                    .h6 * this.a6, this.l6 = this.l6 * this.a6 + 1
             }
         }
     }
@@ -71,21 +80,26 @@ class Lru {
         return s || (s = new Set, this._7.set(i.Key, s)), s.add(i), this.n6 > this.s6 && this.d7(), !0
     }
     RemoveExternal(t) {
-        return t ? (this.m7.unregister(t), this.ve.delete(t), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 1, "无效对象", ["value", t]), !1)
+        return t ? (this.m7.unregister(t), this.ve.delete(t), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error(
+            "Core", 1, "无效对象", ["value", t]), !1)
     }
     Clear() {
         for (; this.n6;) this.d7();
         this._7.clear(), this.t7 = void 0, this.i7 = void 0, this.h6 = 0, this.l6 = 0
     }
     g7(t) {
-        t.Prev = void 0, t.Next = this.t7, this.t7 ? this.t7.Prev = t : this.i7 = t, this.t7 = t, this.n6 += 1, this.u7 += t.Count, t.Count >= USED_THRESHOLD && (this.c7 += 1)
+        t.Prev = void 0, t.Next = this.t7, this.t7 ? this.t7.Prev = t : this.i7 = t, this.t7 = t, this.n6 += 1, this
+            .u7 += t.Count, t.Count >= USED_THRESHOLD && (this.c7 += 1)
     }
     C7(t) {
-        t.Prev ? t.Prev.Next = t.Next : this.t7 = t.Next, t.Next ? t.Next.Prev = t.Prev : this.i7 = t.Prev, t.Prev = void 0, t.Next = void 0, --this.n6, this.u7 -= t.Count, t.Count >= USED_THRESHOLD && --this.c7
+        t.Prev ? t.Prev.Next = t.Next : this.t7 = t.Next, t.Next ? t.Next.Prev = t.Prev : this.i7 = t.Prev, t.Prev =
+            void 0, t.Next = void 0, --this.n6, this.u7 -= t.Count, t.Count >= USED_THRESHOLD && --this.c7
     }
     d7() {
         var t, i, s;
-        this.i7 && (t = this.i7, this.C7(t), t.Count = 0, i = t.Value, this.m7.unregister(i), (s = this._7.get(t.Key)) && s.delete(t) && 0 === s.size && this._7.delete(t.Key), this.ve.delete(i), this.h7?.(i))
+        this.i7 && (t = this.i7, this.C7(t), t.Count = 0, i = t.Value, this.m7.unregister(i), (s = this._7.get(t
+            .Key)) && s.delete(t) && 0 === s.size && this._7.delete(t.Key), this.ve.delete(i), this.h7?.(i))
     }
-}(exports.Lru = Lru).IsLruEnabledGlobal = !0;
+}(exports.Lru = Lru)
+.IsLruEnabledGlobal = !0;
 //# sourceMappingURL=Lru.js.map

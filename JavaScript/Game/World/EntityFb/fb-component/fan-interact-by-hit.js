@@ -11,10 +11,12 @@ class FanInteractByHit {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFanInteractByHit(t, e) {
-        return (e || new FanInteractByHit).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FanInteractByHit)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFanInteractByHit(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FanInteractByHit).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FanInteractByHit)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class FanInteractByHit {
         return t.endObject()
     }
     static createFanInteractByHit(t, e) {
-        return FanInteractByHit.startFanInteractByHit(t), FanInteractByHit.addType(t, e), FanInteractByHit.endFanInteractByHit(t)
+        return FanInteractByHit.startFanInteractByHit(t), FanInteractByHit.addType(t, e), FanInteractByHit
+            .endFanInteractByHit(t)
     }
 }
 exports.FanInteractByHit = FanInteractByHit;

@@ -12,7 +12,8 @@ class AdviceExpressionItem extends GridProxyAbstract_1.GridProxyAbstract {
         super(...arguments), this.U9e = 0, this.oHe = () => {
             this.rHe(), this.nHe()
         }, this.sHe = () => {
-            ModelManager_1.ModelManager.AdviceModel.PreSelectExpressionId = this.U9e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickAdviceExpression)
+            ModelManager_1.ModelManager.AdviceModel.PreSelectExpressionId = this.U9e, EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.OnClickAdviceExpression)
         }
     }
     OnRegisterComponent() {
@@ -32,16 +33,20 @@ class AdviceExpressionItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.U9e = e.Id;
         var i = e.ExpressionTexturePath,
             i = (this.SetTextureByPath(i, this.GetTexture(2)), e.Name);
-        this.GetText(1).ShowTextNew(i), this.rHe(), this.nHe()
+        this.GetText(1)
+            .ShowTextNew(i), this.rHe(), this.nHe()
     }
     nHe() {
-        var e = this.GetExtendToggle(0).ToggleState,
+        var e = this.GetExtendToggle(0)
+            .ToggleState,
             t = ModelManager_1.ModelManager.AdviceModel.PreSelectExpressionId === this.U9e ? 1 : 0;
-        e !== t && this.GetExtendToggle(0).SetToggleStateForce(t, !1)
+        e !== t && this.GetExtendToggle(0)
+            .SetToggleStateForce(t, !1)
     }
     rHe() {
         var e = ModelManager_1.ModelManager.AdviceModel.CurrentExpressionId;
-        this.GetItem(3).SetUIActive(e === this.U9e)
+        this.GetItem(3)
+            .SetUIActive(e === this.U9e)
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClickAdviceExpression, this.oHe)

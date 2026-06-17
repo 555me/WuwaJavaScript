@@ -15,7 +15,8 @@ class MediumItemGridRightTopValueComponent extends MediumItemGridComponent_1.Med
     }
     OnRefresh(e) {
         var t = !!e;
-        this.SetActive(t), t && this.GetText(0)?.SetText(e)
+        this.SetActive(t), t && this.GetText(0)
+            ?.SetText(e)
     }
     GetLayoutLevel() {
         return 1

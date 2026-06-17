@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbEnableSubLevelTransitionWithSceneCapture = void 0;
 class FbEnableSubLevelTransitionWithSceneCapture {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.U8_ = !1, this.D8_ = void 0, this.B8_ = !1, this.LIo = void 0, this.xu1 = !1, this.Uu1 = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.U8_ = !1, this.D8_ = void 0, this.B8_ = !1,
+            this.LIo = void 0, this.xu1 = !1, this.Uu1 = void 0
     }
     static Create(t) {
         if (t) return new FbEnableSubLevelTransitionWithSceneCapture(t)

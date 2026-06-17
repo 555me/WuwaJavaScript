@@ -25,22 +25,31 @@ class LordGymDifficultyItem extends GridProxyAbstract_1.GridProxyAbstract {
         ])
     }
     OnStart() {
-        this.CanExecuteChangeCallBack && this.GetExtendToggle(0)?.CanExecuteChange.Bind(() => this.CanExecuteChangeCallBack?.(this.GridIndex) ?? !0), this.GetItem(4).SetUIActive(!1)
+        this.CanExecuteChangeCallBack && this.GetExtendToggle(0)
+            ?.CanExecuteChange.Bind(() => this.CanExecuteChangeCallBack?.(this.GridIndex) ?? !0), this.GetItem(
+                4)
+            .SetUIActive(!1)
     }
     Refresh(t, e, i) {
         this.syi = t;
-        var r, t = !ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(this.syi) || !ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(this.syi),
-            t = (this.GetItem(2).SetUIActive(t), ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(this.syi));
-        t && (r = ModelManager_1.ModelManager.LordGymModel.GetLordGymIsFinish(this.syi), this.GetItem(3).SetUIActive(r), this.SetLevelText(t), r = e ? 1 : 0, this.GetExtendToggle(0).SetToggleState(r, !1))
+        var r, t = !ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(this.syi) || !ModelManager_1
+            .ModelManager.LordGymModel.GetLastGymFinish(this.syi),
+            t = (this.GetItem(2)
+                .SetUIActive(t), ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(this.syi));
+        t && (r = ModelManager_1.ModelManager.LordGymModel.GetLordGymIsFinish(this.syi), this.GetItem(3)
+            .SetUIActive(r), this.SetLevelText(t), r = e ? 1 : 0, this.GetExtendToggle(0)
+            .SetToggleState(r, !1))
     }
     SetLevelText(t) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.GymTitle)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0).SetToggleState(1, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(1, t)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleState(0, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(0, t)
     }
 }
 exports.LordGymDifficultyItem = LordGymDifficultyItem;

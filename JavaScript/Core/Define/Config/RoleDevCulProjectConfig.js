@@ -41,7 +41,8 @@ class RoleDevCulProjectConfig {
         return this.phantomlevelthreshold()
     }
     get PhantomSpecialGroupList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.phantomspecialgrouplistLength(), this.phantomspecialgrouplist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.phantomspecialgrouplistLength(), this
+            .phantomspecialgrouplist, this)
     }
     get PopTipsTime() {
         return this.poptipstime()
@@ -50,7 +51,8 @@ class RoleDevCulProjectConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRoleDevCulProjectConfig(t, i) {
-        return (i || new RoleDevCulProjectConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RoleDevCulProjectConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -69,7 +71,9 @@ class RoleDevCulProjectConfig {
     }
     rolelvupArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWeaponlvupAt(t) {
         return this.weaponlvup(t)
@@ -84,7 +88,9 @@ class RoleDevCulProjectConfig {
     }
     weaponlvupArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSkilllvupAt(t) {
         return this.skilllvup(t)
@@ -99,7 +105,9 @@ class RoleDevCulProjectConfig {
     }
     skilllvupArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     unknownitemid() {
         var t = this.J7.__offset(this.z7, 12);
@@ -108,7 +116,8 @@ class RoleDevCulProjectConfig {
     unknownitemicon(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     overflowexperience() {
         var t = this.J7.__offset(this.z7, 16);
@@ -143,7 +152,9 @@ class RoleDevCulProjectConfig {
     }
     phantomspecialgrouplistArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     poptipstime() {
         var t = this.J7.__offset(this.z7, 28);

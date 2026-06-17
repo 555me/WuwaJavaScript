@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.NewSoundDetectTabItemDungeonItem = exports.NewSoundDetectTabItemDungeonData = exports.NewSoundDetectPreOpenTitleItem = exports.NewSoundDetectPreOpenTitleData = exports.NewSoundDetectTabItemTitleItem = exports.NewSoundDetectTabItemTitleData = void 0;
+        value: !0
+    }), exports.NewSoundDetectTabItemDungeonItem = exports.NewSoundDetectTabItemDungeonData = exports
+    .NewSoundDetectPreOpenTitleItem = exports.NewSoundDetectPreOpenTitleData = exports.NewSoundDetectTabItemTitleItem =
+    exports.NewSoundDetectTabItemTitleData = void 0;
 const UE = require("ue"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     SyncGridProxyAbstract_1 = require("../../Util/Grid/SyncGridProxyAbstract"),
@@ -37,7 +39,14 @@ class NewSoundDetectTabItemTitleItem extends SyncGridProxyAbstract_1.SyncGridPro
     Refresh(t) {
         this.Cjg = t.Area, this.Lrt = t.IsVisible;
         var e = t.IsVisible ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleState(e, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.TabTextId), t.IconPath && this.SetSpriteByPath(t.IconPath, this.GetSprite(2), !1), this.GetSprite(2)?.SetUIActive(void 0 !== t.IconPath && !StringUtils_1.StringUtils.IsBlank(t.IconPath)), this.GetItem(3)?.SetUIActive(void 0 !== t.IconPath && !StringUtils_1.StringUtils.IsBlank(t.IconPath)), this.GetItem(4)?.SetUIActive(void 0 === t.IconPath || StringUtils_1.StringUtils.IsBlank(t.IconPath))
+        this.GetExtendToggle(0)
+            ?.SetToggleState(e, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.TabTextId), t
+            .IconPath && this.SetSpriteByPath(t.IconPath, this.GetSprite(2), !1), this.GetSprite(2)
+            ?.SetUIActive(void 0 !== t.IconPath && !StringUtils_1.StringUtils.IsBlank(t.IconPath)), this
+            .GetItem(3)
+            ?.SetUIActive(void 0 !== t.IconPath && !StringUtils_1.StringUtils.IsBlank(t.IconPath)), this
+            .GetItem(4)
+            ?.SetUIActive(void 0 === t.IconPath || StringUtils_1.StringUtils.IsBlank(t.IconPath))
     }
 }
 exports.NewSoundDetectTabItemTitleItem = NewSoundDetectTabItemTitleItem;
@@ -67,7 +76,8 @@ class NewSoundDetectPreOpenTitleItem extends SyncGridProxyAbstract_1.SyncGridPro
     Refresh(t) {
         this.Cjg = t.Area, this.Lrt = t.IsVisible;
         t = t.IsVisible ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleState(t, !1)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(t, !1)
     }
 }
 exports.NewSoundDetectPreOpenTitleItem = NewSoundDetectPreOpenTitleItem;
@@ -84,7 +94,8 @@ class NewSoundDetectTabItemDungeonItem extends SyncGridProxyAbstract_1.SyncGridP
         super(...arguments), this.pjg = void 0
     }
     OnStart() {
-        this.pjg = new NewSoundDetectItem_1.NewSoundDetectItem, this.pjg.CreateThenShowByActor(this.RootItem.GetOwner()), this.pjg.SyncStart()
+        this.pjg = new NewSoundDetectItem_1.NewSoundDetectItem, this.pjg.CreateThenShowByActor(this.RootItem
+            .GetOwner()), this.pjg.SyncStart()
     }
     Refresh(t) {
         t.Dungeon && this.pjg?.Refresh(t.Dungeon, !1, 0)

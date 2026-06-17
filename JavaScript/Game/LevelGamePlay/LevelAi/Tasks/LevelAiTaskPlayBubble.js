@@ -10,7 +10,10 @@ class LevelAiTaskPlayBubble extends LevelAiTask_1.LevelAiTask {
         var e, r = this.Params;
         if (!r) return 1;
         let o = void 0;
-        return r.EntityId ? o = this.gig(r.EntityId, r.Flow) : (e = this.CharacterPlanComponent.Entity.GetComponent(1)?.CreatureData.GetCreatureDataId()) && (o = this.Cig(e, r.Flow)), o ? (ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(o), 0) : 1
+        return r.EntityId ? o = this.gig(r.EntityId, r.Flow) : (e = this.CharacterPlanComponent.Entity
+            .GetComponent(1)
+            ?.CreatureData.GetCreatureDataId()) && (o = this.Cig(e, r.Flow)), o ? (ControllerHolder_1
+            .ControllerHolder.DynamicFlowController.AddDynamicFlow(o), 0) : 1
     }
     gig(e, r) {
         var o = new DynamicFlowController_1.CharacterDynamicFlowData,

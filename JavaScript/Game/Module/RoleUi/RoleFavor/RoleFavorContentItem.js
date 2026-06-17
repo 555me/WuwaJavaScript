@@ -9,20 +9,26 @@ const puerts_1 = require("puerts"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class RoleFavorContentItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.ContentData = void 0, this.H5e = void 0, this.e0t = void 0, this.j5e = void 0, this.Gke = void 0, this.f_o = 1, this.p_o = void 0, this.CloseAudioDelegate = void 0, this.OnMontageCompleted = void 0, this.OnToggleClick = t => {
-            this.j5e && (this.e0t.RootUIComp.SetUIActive(t = 1 === t), this.j5e(t, this.ContentData, this))
-        }, this.OnButtonClick = () => {
-            this.Gke && this.Gke(this.ContentData, this)
-        }, this.EndPlay = () => {
-            this.M_o(1)
-        }, this.StartPlay = () => {
-            this.M_o(0)
-        }, this.BNe = () => {
-            let t = 0;
-            var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.ContentData.RoleId),
-                s = i.GetFavorData();
-            t = 3 === this.ContentData.FavorContentType ? (i = ModelManager_1.ModelManager.MotionModel.GetRoleMotionState(i.GetRoleId(), this.ContentData.ConfigId), Number(i)) : s.GetFavorItemState(this.ContentData.ConfigId, this.ContentData.FavorContentType), this.GetItem(5).SetUIActive(1 === t)
-        }
+        super(...arguments), this.ContentData = void 0, this.H5e = void 0, this.e0t = void 0, this.j5e = void 0,
+            this.Gke = void 0, this.f_o = 1, this.p_o = void 0, this.CloseAudioDelegate = void 0, this
+            .OnMontageCompleted = void 0, this.OnToggleClick = t => {
+                this.j5e && (this.e0t.RootUIComp.SetUIActive(t = 1 === t), this.j5e(t, this.ContentData, this))
+            }, this.OnButtonClick = () => {
+                this.Gke && this.Gke(this.ContentData, this)
+            }, this.EndPlay = () => {
+                this.M_o(1)
+            }, this.StartPlay = () => {
+                this.M_o(0)
+            }, this.BNe = () => {
+                let t = 0;
+                var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.ContentData.RoleId),
+                    s = i.GetFavorData();
+                t = 3 === this.ContentData.FavorContentType ? (i = ModelManager_1.ModelManager.MotionModel
+                        .GetRoleMotionState(i.GetRoleId(), this.ContentData.ConfigId), Number(i)) : s
+                    .GetFavorItemState(this.ContentData.ConfigId, this.ContentData.FavorContentType), this
+                    .GetItem(5)
+                    .SetUIActive(1 === t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -67,10 +73,14 @@ class RoleFavorContentItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Gke = t
     }
     T_o() {
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "FavorBaseInfo"), this.SetLockItemActive(!1), this.GetItem(5).SetUIActive(!1), this.p_o = 2
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "FavorBaseInfo"), this.SetLockItemActive(!1), this
+            .GetItem(5)
+            .SetUIActive(!1), this.p_o = 2
     }
     L_o() {
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "FavorPowerFile"), this.SetLockItemActive(!1), this.GetItem(5).SetUIActive(!1), this.p_o = 2
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "FavorPowerFile"), this.SetLockItemActive(!1), this
+            .GetItem(5)
+            .SetUIActive(!1), this.p_o = 2
     }
     S_o() {
         var t = this.ContentData.FavorExperienceSubType;
@@ -78,15 +88,18 @@ class RoleFavorContentItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     D_o() {
         var t = this.ContentData;
-        this.R_o(), this.GetText(3).SetText(t.Title), this.BNe()
+        this.R_o(), this.GetText(3)
+            .SetText(t.Title), this.BNe()
     }
     E_o() {
         var t = this.ContentData;
-        this.R_o(), this.GetText(3).SetText(t.Title), 2 === this.p_o && this.M_o(1), this.U_o(), this.BNe()
+        this.R_o(), this.GetText(3)
+            .SetText(t.Title), 2 === this.p_o && this.M_o(1), this.U_o(), this.BNe()
     }
     y_o() {
         var t = this.ContentData;
-        this.R_o(), this.GetText(3).SetText(t.Title), 0 !== this.p_o && this.M_o(1), this.A_o(), this.BNe()
+        this.R_o(), this.GetText(3)
+            .SetText(t.Title), 0 !== this.p_o && this.M_o(1), this.A_o(), this.BNe()
     }
     I_o() {
         var t = this.ContentData,
@@ -104,19 +117,34 @@ class RoleFavorContentItem extends GridProxyAbstract_1.GridProxyAbstract {
         }))
     }
     OnBeforeDestroy() {
-        this.ContentData = void 0, this.H5e = void 0, this.e0t = void 0, this.j5e = void 0, this.Gke = void 0, this.f_o = 1, this.p_o = 0, this.CloseAudioDelegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.EndPlay), this.CloseAudioDelegate = void 0), this.OnMontageCompleted && (this.OnMontageCompleted = void 0)
+        this.ContentData = void 0, this.H5e = void 0, this.e0t = void 0, this.j5e = void 0, this.Gke = void 0,
+            this.f_o = 1, this.p_o = 0, this.CloseAudioDelegate && ((0, puerts_1.releaseManualReleaseDelegate)(
+                this.EndPlay), this.CloseAudioDelegate = void 0), this.OnMontageCompleted && (this
+                .OnMontageCompleted = void 0)
     }
     R_o() {
         var t, i = this.ContentData.FavorContentType,
             s = this.ContentData.ConfigId;
-        3 === i ? (t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.ContentData.RoleId), t = ModelManager_1.ModelManager.MotionModel.GetRoleMotionState(t.GetRoleId(), s), this.p_o = Number(t), this.SetLockItemActive(2 !== this.p_o)) : (t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.ContentData.RoleId).GetFavorData().GetFavorItemState(s, i), this.SetLockItemActive(0 === t), this.p_o = t)
+        3 === i ? (t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.ContentData.RoleId), t =
+            ModelManager_1.ModelManager.MotionModel.GetRoleMotionState(t.GetRoleId(), s), this.p_o = Number(
+                t), this.SetLockItemActive(2 !== this.p_o)) : (t = ModelManager_1.ModelManager.RoleModel
+            .GetRoleInstanceById(this.ContentData.RoleId)
+            .GetFavorData()
+            .GetFavorItemState(s, i), this.SetLockItemActive(0 === t), this.p_o = t)
     }
     SetLockItemActive(t) {
-        this.GetItem(0).SetUIActive(t), this.GetItem(1).SetUIActive(!1), this.GetItem(2).SetUIActive(!1)
+        this.GetItem(0)
+            .SetUIActive(t), this.GetItem(1)
+            .SetUIActive(!1), this.GetItem(2)
+            .SetUIActive(!1)
     }
     M_o(t) {
         var i;
-        !this.ContentData || 3 !== (i = this.ContentData.FavorContentType) && 0 !== i || 0 !== this.p_o && (this.f_o = t, this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(0 === t), this.GetItem(2).SetUIActive(1 === t))
+        !this.ContentData || 3 !== (i = this.ContentData.FavorContentType) && 0 !== i || 0 !== this.p_o && (this
+            .f_o = t, this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(0 === t), this.GetItem(2)
+            .SetUIActive(1 === t))
     }
     GetCurVoiceState() {
         return this.f_o

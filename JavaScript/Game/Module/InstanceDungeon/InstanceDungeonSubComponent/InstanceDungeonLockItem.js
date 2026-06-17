@@ -15,7 +15,8 @@ class InstanceDungeonLockItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TextKey, ...e.Params)
     }
     SetLockText(e) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
 }
 exports.InstanceDungeonLockItem = InstanceDungeonLockItem;

@@ -35,26 +35,32 @@ class FishingTechLevelUpSuccessEffectView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.GetItem(1);
-        this.Xuo = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.$uo, e.GetOwner())
+        this.Xuo = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.$uo,
+            e.GetOwner())
     }
     OnBeforeShow() {
         this.RDt(), this.Yuo(), this.uuo()
     }
     Dbt() {
         var e = this.Pe.AudioId;
-        e && (e = ConfigManager_1.ConfigManager.AudioConfig.GetAudioPath(e).Path, this.SetAudioEvent(e))
+        e && (e = ConfigManager_1.ConfigManager.AudioConfig.GetAudioPath(e)
+            .Path, this.SetAudioEvent(e))
     }
     uuo() {
         var e = this.Pe.ClickText ?? "Text_BackToView_Text";
-        this.GetText(3).ShowTextNew(e)
+        this.GetText(3)
+            .ShowTextNew(e)
     }
     RDt() {
         var e = this.Pe.Title ?? "Text_ActivedSucceed_Text";
-        this.GetText(2).ShowTextNew(e)
+        this.GetText(2)
+            .ShowTextNew(e)
     }
     Yuo() {
         var e;
-        this.Xuo && (void 0 !== (e = this.Pe.TextList) ? (this.GetScrollViewWithScrollbar(0).RootUIComp.SetUIActive(!0), this.Xuo.RefreshByData(e)) : this.GetScrollViewWithScrollbar(0).RootUIComp.SetUIActive(!1))
+        this.Xuo && (void 0 !== (e = this.Pe.TextList) ? (this.GetScrollViewWithScrollbar(0)
+                .RootUIComp.SetUIActive(!0), this.Xuo.RefreshByData(e)) : this.GetScrollViewWithScrollbar(0)
+            .RootUIComp.SetUIActive(!1))
     }
 }
 exports.FishingTechLevelUpSuccessEffectView = FishingTechLevelUpSuccessEffectView;

@@ -17,7 +17,9 @@ class SmallItemGridLockAndDeprecateComponent extends SmallItemGridComponent_1.Sm
     OnRefresh(e) {
         var t = e.IsLock ?? !1,
             e = e.IsDeprecate ?? !1;
-        this.GetSprite(0).SetUIActive(t), this.GetSprite(1).SetUIActive(e), this.SetActive(t || e)
+        this.GetSprite(0)
+            .SetUIActive(t), this.GetSprite(1)
+            .SetUIActive(e), this.SetActive(t || e)
     }
 }
 exports.SmallItemGridLockAndDeprecateComponent = SmallItemGridLockAndDeprecateComponent;

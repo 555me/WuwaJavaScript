@@ -13,8 +13,11 @@ class CipherModel extends ModelBase_1.ModelBase {
     }
     InitCipherConfig(e) {
         if (this.Pye = e, this.GetCipherConfig(e)) {
-            this.xye || (this.xye = new Array), this.wye || (this.wye = new Array), this.Bye || (this.Bye = new Map), this.xye.length = 0, this.wye.length = 0, this.Bye.clear();
-            var t = this.GetCipherConfig(e).Password.toString().padStart(LEN, "0");
+            this.xye || (this.xye = new Array), this.wye || (this.wye = new Array), this.Bye || (this.Bye =
+                new Map), this.xye.length = 0, this.wye.length = 0, this.Bye.clear();
+            var t = this.GetCipherConfig(e)
+                .Password.toString()
+                .padStart(LEN, "0");
             for (let e = 0; e < LEN; e++) {
                 var i = UE.KismetStringLibrary.Conv_StringToInt(t[e]);
                 this.xye.push(i), this.wye.push(INVLID), this.Bye.set(i, !1)

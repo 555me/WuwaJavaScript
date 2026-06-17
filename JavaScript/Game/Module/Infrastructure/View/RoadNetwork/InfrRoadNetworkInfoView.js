@@ -9,9 +9,10 @@ const UE = require("ue"),
     InfrMaterialsDeliveryInfoPanel_1 = require("../MaterialsDelivery/InfrMaterialsDeliveryInfoPanel");
 class InfrRoadNetworkInfoView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.LSc = new InfrMaterialsDeliveryInfoPanel_1.InfrMaterialsDeliveryInfoPanel, this.CEf = void 0, this.i6m = e => {
-            this.tPf(e)
-        }
+        super(...arguments), this.LSc = new InfrMaterialsDeliveryInfoPanel_1.InfrMaterialsDeliveryInfoPanel,
+            this.CEf = void 0, this.i6m = e => {
+                this.tPf(e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,7 +29,8 @@ class InfrRoadNetworkInfoView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InfrastructureSelectRoadNetworkMark, this.i6m)
     }
     async QVm() {
-        await this.LSc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner(), this.OpenParam.InfoParam)
+        await this.LSc.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner(), this.OpenParam.InfoParam)
     }
     OnStart() {
         this.tPf(this.OpenParam)

@@ -16,7 +16,8 @@ class FindSunSpiritView extends UiViewBase_1.UiViewBase {
         }, this.Ndf = () => {
             this.yRn || this.A6g()
         }, this.dV1 = () => {
-            this.yRn || (FindSunSpiritController_1.FindSunSpiritController.FinishFindSunSpirit(), this.CloseMe())
+            this.yRn || (FindSunSpiritController_1.FindSunSpiritController.FinishFindSunSpirit(), this
+                .CloseMe())
         }, this.OW1 = () => {
             this.yRn || FindSunSpiritController_1.FindSunSpiritController.SelectModifier(!1)
         }, this.qW1 = () => {
@@ -39,23 +40,33 @@ class FindSunSpiritView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetHelpBtnActive(!0), this.lqe.SetCloseCallBack(this.dV1)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner()), this.lqe.SetHelpBtnActive(!0), this.lqe.SetCloseCallBack(this.dV1)
     }
     OnBeforeShow() {
         this.QWf()
     }
     OnBeforeDestroy() {
-        ModelManager_1.ModelManager.FindSunSpiritModel.Config && FindSunSpiritController_1.FindSunSpiritController.FinishFindSunSpirit()
+        ModelManager_1.ModelManager.FindSunSpiritModel.Config && FindSunSpiritController_1
+            .FindSunSpiritController.FinishFindSunSpirit()
     }
     async p4f() {
         if (!this.yRn && !FindSunSpiritController_1.FindSunSpiritController.IsTriggerCooldown()) {
             this.yRn = !0;
             var i, e = ModelManager_1.ModelManager.FindSunSpiritModel,
                 r = FindSunSpiritController_1.FindSunSpiritController.TriggerModifierAndFindPaths();
-            if (FindSunSpiritController_1.FindSunSpiritController.StartTriggerCooldown(), this.QWf(), e.IsGameFinish && !e.GameFinishResult) return ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("LevelPlay_ShootTimesRunOutTip"), (i = e.FailResetDelayTime) <= 0 ? void this.A6g() : void TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.A6g()
-            }, i);
-            e.GameFinishResult ? (await FindSunSpiritController_1.FindSunSpiritController.PlaySunSpiritPerformAsync(r), FindSunSpiritController_1.FindSunSpiritController.FinishFindSunSpirit(), this.CloseMe()) : (FindSunSpiritController_1.FindSunSpiritController.PlaySunSpiritPerformAsync(r), this.yRn = !1)
+            if (FindSunSpiritController_1.FindSunSpiritController.StartTriggerCooldown(), this.QWf(), e
+                .IsGameFinish && !e.GameFinishResult) return ControllerHolder_1.ControllerHolder
+                .ScrollingTipsController.ShowTipsByTextId("LevelPlay_ShootTimesRunOutTip"), (i = e
+                    .FailResetDelayTime) <= 0 ? void this.A6g() : void TimerSystem_1.GameplayTimerSystem
+                .Delay(() => {
+                    this.A6g()
+                }, i);
+            e.GameFinishResult ? (await FindSunSpiritController_1.FindSunSpiritController
+                .PlaySunSpiritPerformAsync(r), FindSunSpiritController_1.FindSunSpiritController
+                .FinishFindSunSpirit(), this.CloseMe()) : (FindSunSpiritController_1.FindSunSpiritController
+                .PlaySunSpiritPerformAsync(r), this.yRn = !1)
         }
     }
     A6g() {
@@ -68,7 +79,8 @@ class FindSunSpiritView extends UiViewBase_1.UiViewBase {
             e = i.LevelConfig,
             i = i.LevelPlay,
             e = e.MaxStep - i.CurrentStep;
-        this.GetText(5).SetText(e.toString())
+        this.GetText(5)
+            .SetText(e.toString())
     }
 }
 exports.FindSunSpiritView = FindSunSpiritView;

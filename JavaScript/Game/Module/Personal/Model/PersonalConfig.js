@@ -17,7 +17,8 @@ class PersonalConfig extends ConfigBase_1.ConfigBase {
     GetBirthLocalText(e, r) {
         r = BirthDayTextByDateAndType_1.configBirthDayTextByDateAndType.GetConfig(e, r);
         let a = "";
-        return a = "" === (a = r ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.TextId) ?? "" : a) ? String(e) : a
+        return a = "" === (a = r ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.TextId) ?? "" : a) ?
+            String(e) : a
     }
 }
 exports.PersonalConfig = PersonalConfig;

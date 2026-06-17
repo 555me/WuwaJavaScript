@@ -16,10 +16,12 @@ class GameplayCueController {
         return ++this.i$a
     }
     static GetMaterialType(e) {
-        return e instanceof UE.PD_CharacterControllerData_C ? 1 : e instanceof UE.PD_CharacterControllerDataGroup_C ? 2 : 0
+        return e instanceof UE.PD_CharacterControllerData_C ? 1 : e instanceof UE
+            .PD_CharacterControllerDataGroup_C ? 2 : 0
     }
     static GetTargetSourceType(e) {
         return 1 === Number(e[0] ?? 0) ? 1 : 0
     }
-}(exports.GameplayCueController = GameplayCueController).i$a = 0;
+}(exports.GameplayCueController = GameplayCueController)
+.i$a = 0;
 //# sourceMappingURL=GameplayCueController.js.map

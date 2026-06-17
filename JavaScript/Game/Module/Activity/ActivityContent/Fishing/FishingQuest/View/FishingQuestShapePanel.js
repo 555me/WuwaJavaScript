@@ -23,17 +23,21 @@ class FishingQuestShapePanel extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e = this.GetItem(1);
-        this.Kc_ = e.Width, this.$c_ = e.Height, this.zq_ = e.GetAnchorOffsetX(), this.Jq_ = e.GetAnchorOffsetY(), e.SetUIActive(!1)
+        this.Kc_ = e.Width, this.$c_ = e.Height, this.zq_ = e.GetAnchorOffsetX(), this.Jq_ = e
+        .GetAnchorOffsetY(), e.SetUIActive(!1)
     }
     RefreshPanel(e, i = !0) {
         var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(e),
-            s = ConfigManager_1.ConfigManager.FishingConfig.GetFishingShapeConfig(t.Shap).FillState;
+            s = ConfigManager_1.ConfigManager.FishingConfig.GetFishingShapeConfig(t.Shap)
+            .FillState;
         let h = -1,
             a = -1,
             r = -1,
             n = -1;
         for (let t = 0, e = s.length; t < e; t++)
-            for (let e = 0, i = s[t].ArrayInt.length; e < i; e++) 1 === s[t].ArrayInt[e] && (h = -1 === h ? t : Math.min(h, t), a = -1 === a ? t : Math.max(a, t), r = -1 === r ? e : Math.min(r, e), n = -1 === n ? e : Math.max(n, e));
+            for (let e = 0, i = s[t].ArrayInt.length; e < i; e++) 1 === s[t].ArrayInt[e] && (h = -1 === h ? t :
+                Math.min(h, t), a = -1 === a ? t : Math.max(a, t), r = -1 === r ? e : Math.min(r, e), n = -
+                1 === n ? e : Math.max(n, e));
         e = this.Zq_;
         for (const f of e) f.SetUiActive(!1);
         this.eO_(s, h, r);
@@ -43,20 +47,30 @@ class FishingQuestShapePanel extends UiPanelBase_1.UiPanelBase {
             u = (g.SetWidth(l), g.SetHeight(o), this.GetItem(0)),
             _ = (u.SetWidth(l), u.SetHeight(o), t.Sprite);
         for (const p of e) p.SetGirdSprite(t.Category, _);
-        this.SetTextureByPath(t.Pic, g), this.$A_(i), this.GetItem(3).SetUIActive(!i), this.GetItem(4).useChangeColor = i
+        this.SetTextureByPath(t.Pic, g), this.$A_(i), this.GetItem(3)
+            .SetUIActive(!i), this.GetItem(4)
+            .useChangeColor = i
     }
     $A_(e) {
-        e ? this.GetTexture(2).SetCustomMaterialScalarParameter(FishingDefine_1.materialProgressName, 1) : this.GetTexture(2).SetCustomMaterialScalarParameter(FishingDefine_1.materialProgressName, 0)
+        e ? this.GetTexture(2)
+            .SetCustomMaterialScalarParameter(FishingDefine_1.materialProgressName, 1) : this.GetTexture(2)
+            .SetCustomMaterialScalarParameter(FishingDefine_1.materialProgressName, 0)
     }
     eO_(s, h, a) {
         let r = 0;
         for (let t = 0, e = s.length; t < e; t++)
-            for (let e = 0, i = s[t].ArrayInt.length; e < i; e++) 1 === s[t].ArrayInt[e] && this.tO_(r++, t - h, e - a)
+            for (let e = 0, i = s[t].ArrayInt.length; e < i; e++) 1 === s[t].ArrayInt[e] && this.tO_(r++, t - h,
+                e - a)
     }
     tO_(e, i, t) {
         let s = void 0;
         t = this.zq_ + t * this.Kc_, i = this.Jq_ - i * this.$c_;
-        this.Zq_.length > e ? (s = this.Zq_[e]).SetUiActive(!0) : (e = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(1), this.GetItem(0)), (s = new FishingQuestShapePanelItem_1.FishingQuestShapePanelItem).CreateThenShowByActorAsync(e.GetOwner()), this.Zq_.push(s)), s.GetRootItem().SetAnchorOffsetX(t), s.GetRootItem().SetAnchorOffsetY(i)
+        this.Zq_.length > e ? (s = this.Zq_[e])
+            .SetUiActive(!0) : (e = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(1), this.GetItem(0)), (s =
+                    new FishingQuestShapePanelItem_1.FishingQuestShapePanelItem)
+                .CreateThenShowByActorAsync(e.GetOwner()), this.Zq_.push(s)), s.GetRootItem()
+            .SetAnchorOffsetX(t), s.GetRootItem()
+            .SetAnchorOffsetY(i)
     }
 }
 exports.FishingQuestShapePanel = FishingQuestShapePanel;

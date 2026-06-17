@@ -11,10 +11,12 @@ class PointAkEvent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsPointAkEvent(t, i) {
-        return (i || new PointAkEvent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PointAkEvent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPointAkEvent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PointAkEvent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PointAkEvent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class PointAkEvent {
     }
     pointIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     useListenerCone() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -67,7 +71,9 @@ class PointAkEvent {
         return t.endObject()
     }
     static createPointAkEvent(t, i, s, e, n) {
-        return PointAkEvent.startPointAkEvent(t), PointAkEvent.addType(t, i), PointAkEvent.addPointIds(t, s), PointAkEvent.addUseListenerCone(t, e), PointAkEvent.addEnableOcclusion(t, n), PointAkEvent.endPointAkEvent(t)
+        return PointAkEvent.startPointAkEvent(t), PointAkEvent.addType(t, i), PointAkEvent.addPointIds(t, s),
+            PointAkEvent.addUseListenerCone(t, e), PointAkEvent.addEnableOcclusion(t, n), PointAkEvent
+            .endPointAkEvent(t)
     }
 }
 exports.PointAkEvent = PointAkEvent;

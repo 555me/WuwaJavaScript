@@ -11,10 +11,12 @@ class GazePerformance {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsGazePerformance(e, t) {
-        return (t || new GazePerformance).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new GazePerformance)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsGazePerformance(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new GazePerformance).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new GazePerformance)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     fadeInTime() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class GazePerformance {
         return e.endObject()
     }
     static createGazePerformance(e, t, r, a, s) {
-        return GazePerformance.startGazePerformance(e), GazePerformance.addFadeInTime(e, t), GazePerformance.addStayTime(e, r), GazePerformance.addFadeOutTime(e, a), GazePerformance.addLockCamera(e, s), GazePerformance.endGazePerformance(e)
+        return GazePerformance.startGazePerformance(e), GazePerformance.addFadeInTime(e, t), GazePerformance
+            .addStayTime(e, r), GazePerformance.addFadeOutTime(e, a), GazePerformance.addLockCamera(e, s),
+            GazePerformance.endGazePerformance(e)
     }
 }
 exports.GazePerformance = GazePerformance;

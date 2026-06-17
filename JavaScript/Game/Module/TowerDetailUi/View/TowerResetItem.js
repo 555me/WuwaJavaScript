@@ -19,11 +19,15 @@ class TowerResetItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.nRo = new TowerCostItem_1.TowerCostItem, this.nRo.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.sRo = new TowerCostItem_1.TowerCostItem, this.sRo.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.nRo = new TowerCostItem_1.TowerCostItem, this.nRo.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner()), this.sRo = new TowerCostItem_1.TowerCostItem, this.sRo.CreateThenShowByActorAsync(
+            this.GetItem(2)
+            .GetOwner())
     }
     Refresh(e) {
         var r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e),
-            r = (this.SetRoleIcon(r.RoleHeadIcon, this.GetTexture(0), e), ModelManager_1.ModelManager.TowerModel.GetFloorData(ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor)),
+            r = (this.SetRoleIcon(r.RoleHeadIcon, this.GetTexture(0), e), ModelManager_1.ModelManager.TowerModel
+                .GetFloorData(ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor)),
             e = ModelManager_1.ModelManager.TowerModel.GetRoleRemainCost(e, r.Difficulties);
         this.nRo.Update(e), this.sRo.Update(e + r.Cost)
     }

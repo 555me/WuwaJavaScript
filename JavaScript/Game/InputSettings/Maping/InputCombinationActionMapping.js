@@ -28,7 +28,8 @@ class InputCombinationActionMapping {
         if (e) {
             var s = e.get(t);
             if (!s) return;
-            i.HasKeyByAll(n, t) || s.delete(o), s.size <= 0 && e.delete(t), e.size <= 0 && (this.JEe.delete(n), this.zEe.delete(n))
+            i.HasKeyByAll(n, t) || s.delete(o), s.size <= 0 && e.delete(t), e.size <= 0 && (this.JEe.delete(n), this
+                .zEe.delete(n))
         } else this.zEe.delete(n);
         i.HasAnyKey() || this.YEe.delete(o)
     }

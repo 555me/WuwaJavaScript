@@ -26,7 +26,8 @@ class InteractBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     OnCreate(e) {
         if (!super.OnCreate(e)) return !1;
         var t = e,
-            t = (this.VA_ = GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.IsAlwaysFalseChildNode(this.TreeIncId, t.ParentNodeId), e.Condition);
+            t = (this.VA_ = GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.IsAlwaysFalseChildNode(this
+                .TreeIncId, t.ParentNodeId), e.Condition);
         if (t.Type !== IQuest_1.EChildQuest.DoInteract) return !1;
         if (!t.AddOptions) return !1;
         var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.Blackboard.DungeonId);
@@ -35,7 +36,8 @@ class InteractBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
         for (const s of t.AddOptions) {
             this.PXt.push(s.EntityId);
             var i = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(s.EntityId, r.MapConfigId);
-            i && (i = (0, IComponent_1.getComponent)(i.ComponentsData, "BaseInfoComponent")) && i.Occupation && this.fKs.push(i.Occupation)
+            i && (i = (0, IComponent_1.getComponent)(i.ComponentsData, "BaseInfoComponent")) && i.Occupation &&
+                this.fKs.push(i.Occupation)
         }
         return !0
     }
@@ -48,7 +50,8 @@ class InteractBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
             for (const e of this.fKs) this.Blackboard.RemoveRefOccupationId(this.NodeId, e)
     }
     OnUpdateProgress(e) {
-        return !!e.vEs && (this.xXt = e.vEs.TEs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeEntityInteractFinished, this.NodeId, this.xXt), !0)
+        return !!e.vEs && (this.xXt = e.vEs.TEs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .GeneralLogicTreeEntityInteractFinished, this.NodeId, this.xXt), !0)
     }
     GetProgress() {
         return this.xXt?.length.toString() ?? "0"

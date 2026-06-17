@@ -24,7 +24,8 @@ class AchievementGroupDataItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.Bqe)
+        this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1)
+            .GetOwner(), this.Bqe)
     }
     Update(e) {
         e = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(e.GetId());

@@ -27,7 +27,8 @@ class TowerDetailView extends UiViewBase_1.UiViewBase {
                 Value: t
             }
         }, this.SortFunc = (e, t) => e.Priority - t.Priority, this._Do = () => {
-            this.NHe = ModelManager_1.ModelManager.TowerDetailModel.CurrentSelectDetailId, this.uDo(), this.cDo()
+            this.NHe = ModelManager_1.ModelManager.TowerDetailModel.CurrentSelectDetailId, this.uDo(), this
+                .cDo()
         }
     }
     OnRegisterComponent() {
@@ -40,13 +41,15 @@ class TowerDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.aDo = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(2), this.lDo), this.hDo = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(4), this.PCo)
+        this.aDo = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(2), this.lDo), this
+            .hDo = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(4), this.PCo)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnClickSingleTimeTowerDetailSwitchBtn, this._Do)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClickSingleTimeTowerDetailSwitchBtn, this._Do)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClickSingleTimeTowerDetailSwitchBtn, this
+            ._Do)
     }
     OnAfterShow() {
         this.NHe = ModelManager_1.ModelManager.TowerDetailModel.CurrentSelectDetailId, this.Og()
@@ -65,17 +68,20 @@ class TowerDetailView extends UiViewBase_1.UiViewBase {
             e.Index === this.NHe && (t = e)
         });
         const i = new Array;
-        ModelManager_1.ModelManager.TowerDetailModel.GetBuffs(t).forEach(e => {
-            var t = new TowerDetailData_1.TowerInformationData;
-            t.Type = 0, t.TowerDetailBuffData = e, t.Title = e.Title, t.Priority = e.Priority, i.push(t)
-        }), ModelManager_1.ModelManager.TowerDetailModel.GetMonsters(t).forEach(e => {
-            var t = new TowerDetailData_1.TowerInformationData;
-            t.Type = 1, t.MonsterData = e, t.Title = e.Title, t.Priority = e.Priority, i.push(t)
-        }), i.sort(this.SortFunc), this.aDo.RefreshByData(i)
+        ModelManager_1.ModelManager.TowerDetailModel.GetBuffs(t)
+            .forEach(e => {
+                var t = new TowerDetailData_1.TowerInformationData;
+                t.Type = 0, t.TowerDetailBuffData = e, t.Title = e.Title, t.Priority = e.Priority, i.push(t)
+            }), ModelManager_1.ModelManager.TowerDetailModel.GetMonsters(t)
+            .forEach(e => {
+                var t = new TowerDetailData_1.TowerInformationData;
+                t.Type = 1, t.MonsterData = e, t.Title = e.Title, t.Priority = e.Priority, i.push(t)
+            }), i.sort(this.SortFunc), this.aDo.RefreshByData(i)
     }
     mDo() {
         var e = ModelManager_1.ModelManager.TowerDetailModel.TowerTitle;
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
     OnBeforeDestroy() {
         this.aDo.ClearChildren(), this.hDo.ClearChildren()

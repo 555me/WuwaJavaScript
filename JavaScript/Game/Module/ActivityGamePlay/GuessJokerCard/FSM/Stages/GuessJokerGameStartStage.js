@@ -9,9 +9,11 @@ class GuessJokerGameStartStage extends GuessJokerStageBase_1.GuessJokerStageBase
     OnEnter() {
         var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId(),
             e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(e);
-        e && (e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerAiConfigByRoleId(e.AiRole)) && ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowOnlyGuessJokerNpc(e.NpcId), ModelManager_1.ModelManager.GuessJokerGamePlayModel.OpenGamePlayView(() => {
-            ModelManager_1.ModelManager.GuessJokerGamePlayModel.ChangeState(2)
-        })
+        e && (e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerAiConfigByRoleId(e.AiRole)) &&
+            ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShowOnlyGuessJokerNpc(e.NpcId), ModelManager_1
+            .ModelManager.GuessJokerGamePlayModel.OpenGamePlayView(() => {
+                ModelManager_1.ModelManager.GuessJokerGamePlayModel.ChangeState(2)
+            })
     }
 }
 exports.GuessJokerGameStartStage = GuessJokerGameStartStage;

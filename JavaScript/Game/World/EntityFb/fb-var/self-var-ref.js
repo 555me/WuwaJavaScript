@@ -11,10 +11,12 @@ class SelfVarRef {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSelfVarRef(e, t) {
-        return (t || new SelfVarRef).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SelfVarRef)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSelfVarRef(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SelfVarRef).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SelfVarRef)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class SelfVarRef {
         return e.endObject()
     }
     static createSelfVarRef(e, t, r, s) {
-        return SelfVarRef.startSelfVarRef(e), SelfVarRef.addType(e, t), SelfVarRef.addSource(e, r), SelfVarRef.addName(e, s), SelfVarRef.endSelfVarRef(e)
+        return SelfVarRef.startSelfVarRef(e), SelfVarRef.addType(e, t), SelfVarRef.addSource(e, r), SelfVarRef
+            .addName(e, s), SelfVarRef.endSelfVarRef(e)
     }
 }
 exports.SelfVarRef = SelfVarRef;

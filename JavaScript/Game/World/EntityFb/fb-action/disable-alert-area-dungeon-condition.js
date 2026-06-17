@@ -11,10 +11,13 @@ class DisableAlertAreaDungeonCondition {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsDisableAlertAreaDungeonCondition(e, t) {
-        return (t || new DisableAlertAreaDungeonCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new DisableAlertAreaDungeonCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsDisableAlertAreaDungeonCondition(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableAlertAreaDungeonCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new DisableAlertAreaDungeonCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class DisableAlertAreaDungeonCondition {
         return e.endObject()
     }
     static createDisableAlertAreaDungeonCondition(e, t, n) {
-        return DisableAlertAreaDungeonCondition.startDisableAlertAreaDungeonCondition(e), DisableAlertAreaDungeonCondition.addType(e, t), DisableAlertAreaDungeonCondition.addRelatedDungeonId(e, n), DisableAlertAreaDungeonCondition.endDisableAlertAreaDungeonCondition(e)
+        return DisableAlertAreaDungeonCondition.startDisableAlertAreaDungeonCondition(e),
+            DisableAlertAreaDungeonCondition.addType(e, t), DisableAlertAreaDungeonCondition.addRelatedDungeonId(e,
+                n), DisableAlertAreaDungeonCondition.endDisableAlertAreaDungeonCondition(e)
     }
 }
 exports.DisableAlertAreaDungeonCondition = DisableAlertAreaDungeonCondition;

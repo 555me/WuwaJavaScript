@@ -24,47 +24,61 @@ const UE = require("ue"),
     ActivityRegressHelper_1 = require("./Misc/ActivityRegressHelper");
 class ActivityRegress30MainView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.LNe = void 0, this.GJf = void 0, this.S2t = void 0, this.y$f = void 0, this.lI0 = () => {
-            this.GetItem(21).SetUIActive(ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward)
-        }, this.S$f = () => {
-            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(2), UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
-                SubView: 0,
-                OpenType: 0
-            })
-        }, this.M$f = () => {
-            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(4), ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.OpenTrialRoleView(), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetTrialRoleRedDotChecked(!0)
-        }, this.E$f = () => {
-            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(0), UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
-                SubView: 6,
-                OpenType: 0
-            })
-        }, this.I$f = () => {
-            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(3), UiManager_1.UiManager.OpenView("ActivityRegressNewVersionMainView")
-        }, this.T$f = () => {
-            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(1), UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
-                SubView: 3,
-                OpenType: 0
-            })
-        }, this.b$f = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressStartupView", !0)
-        }, this.R$f = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressQuestionnaireView")
-        }, this.L$f = () => {
-            SkipTaskManager_1.SkipTaskManager.RunByConfigId(RegressDefine_1.REGRESS_SKIP_SHOPID), ActivityRegressHelper_1.ActivityRegressHelper.ReportRegressLog1060(), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetShopRedDotChecked()
-        }, this.YDo = () => {
-            ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetRegressRewardBtnReached();
-            var e = ModelManager_1.ModelManager.ActivityRegressModel.Grade,
-                e = {
-                    RewardLists: this.GetRegressRewardList(e).map(e => ({
-                        Id: e[0].ItemId,
-                        Num: e[1],
-                        Received: !ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.CheckDisposableRewardRedDot()
-                    })),
-                    MountItem: this.GetButton(18).RootUIComp,
-                    PosBias: new UE.Vector(0, 0, 0)
-                };
-            this.S2t.Refresh(e)
-        }
+        super(...arguments), this.LNe = void 0, this.GJf = void 0, this.S2t = void 0, this.y$f = void 0, this
+            .lI0 = () => {
+                this.GetItem(21)
+                    .SetUIActive(ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward)
+            }, this.S$f = () => {
+                ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(2), UiManager_1.UiManager
+                    .OpenView("ActivityRegressMainView", {
+                        SubView: 0,
+                        OpenType: 0
+                    })
+            }, this.M$f = () => {
+                ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(4),
+                    ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController
+                    .OpenTrialRoleView(), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData
+                    .SetTrialRoleRedDotChecked(!0)
+            }, this.E$f = () => {
+                ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(0), UiManager_1.UiManager
+                    .OpenView("ActivityRegressMainView", {
+                        SubView: 6,
+                        OpenType: 0
+                    })
+            }, this.I$f = () => {
+                ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(3), UiManager_1.UiManager
+                    .OpenView("ActivityRegressNewVersionMainView")
+            }, this.T$f = () => {
+                ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(1), UiManager_1.UiManager
+                    .OpenView("ActivityRegressMainView", {
+                        SubView: 3,
+                        OpenType: 0
+                    })
+            }, this.b$f = () => {
+                UiManager_1.UiManager.OpenView("ActivityRegressStartupView", !0)
+            }, this.R$f = () => {
+                UiManager_1.UiManager.OpenView("ActivityRegressQuestionnaireView")
+            }, this.L$f = () => {
+                SkipTaskManager_1.SkipTaskManager.RunByConfigId(RegressDefine_1.REGRESS_SKIP_SHOPID),
+                    ActivityRegressHelper_1.ActivityRegressHelper.ReportRegressLog1060(), ModelManager_1
+                    .ModelManager.ActivityRegressModel.ActivityData.SetShopRedDotChecked()
+            }, this.YDo = () => {
+                ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetRegressRewardBtnReached();
+                var e = ModelManager_1.ModelManager.ActivityRegressModel.Grade,
+                    e = {
+                        RewardLists: this.GetRegressRewardList(e)
+                            .map(e => ({
+                                Id: e[0].ItemId,
+                                Num: e[1],
+                                Received: !ModelManager_1.ModelManager.ActivityRegressModel.ActivityData
+                                    .CheckDisposableRewardRedDot()
+                            })),
+                        MountItem: this.GetButton(18)
+                            .RootUIComp,
+                        PosBias: new UE.Vector(0, 0, 0)
+                    };
+                this.S2t.Refresh(e)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -103,13 +117,23 @@ class ActivityRegress30MainView extends ActivitySubViewBase_1.ActivitySubViewBas
         ]
     }
     async OnBeforeStartAsync() {
-        this.y$f = new ActivityRegressRoleItem, await this.y$f.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.GJf = new SignItem, await this.GJf.CreateThenShowByActorAsync(this.GetButton(2).RootUIComp.GetOwner()), ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward || ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RegressDisposableRewardRequest(), this.S2t = new RegressRewardPopup, await this.S2t.CreateByActorAsync(this.GetItem(20).GetOwner())
+        this.y$f = new ActivityRegressRoleItem, await this.y$f.CreateThenShowByActorAsync(this.GetItem(9)
+                .GetOwner()), this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.GJf = new SignItem, await this.GJf.CreateThenShowByActorAsync(this.GetButton(
+                    2)
+                .RootUIComp.GetOwner()), ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward ||
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController
+            .RegressDisposableRewardRequest(), this.S2t = new RegressRewardPopup, await this.S2t
+            .CreateByActorAsync(this.GetItem(20)
+                .GetOwner())
     }
     OnTimer(e) {
         this.mGe()
     }
     mGe() {
-        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
+        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData
+            .GetTitle());
         var [e, t] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(e), e && this.LNe.SetTimeTextByText(t)
     }
@@ -118,30 +142,56 @@ class ActivityRegress30MainView extends ActivitySubViewBase_1.ActivitySubViewBas
             e = (this.y$f?.RefreshItem(e), this.ActivityBaseData.LocalConfig),
             e = e.DescTheme,
             t = !StringUtils_1.StringUtils.IsEmpty(e),
-            [t, e] = (this.LNe.SetSubTitleVisible(t), t && this.LNe.SetSubTitleByTextId(e), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.GetTimeVisibleAndRemainTime()),
-            t = (this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(e), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetCurLevelProgressData());
-        this.GetText(10).SetText("Lv." + t.Level), this.GetText(11).SetText("/" + t.MaxLevel), this.GJf?.RefreshSignItem(2 === ModelManager_1.ModelManager.ActivityRegressModel.Grade, ModelManager_1.ModelManager.ActivityRegressModel.HasSignRewardCanClaimed()), this.lI0()
+            [t, e] = (this.LNe.SetSubTitleVisible(t), t && this.LNe.SetSubTitleByTextId(e), this.LNe
+                .SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData
+                    .GetTitle()), this.GetTimeVisibleAndRemainTime()),
+            t = (this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(e), ModelManager_1.ModelManager
+                .ActivityRegressModel.ActivityData.GetCurLevelProgressData());
+        this.GetText(10)
+            .SetText("Lv." + t.Level), this.GetText(11)
+            .SetText("/" + t.MaxLevel), this.GJf?.RefreshSignItem(2 === ModelManager_1.ModelManager
+                .ActivityRegressModel.Grade, ModelManager_1.ModelManager.ActivityRegressModel
+                .HasSignRewardCanClaimed()), this.lI0()
     }
     OnStart() {
-        RedDotController_1.RedDotController.BindRedDot("ActivityRegressQuestionnaire", this.GetItem(16)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressShopDiscount", this.GetItem(17)), RedDotController_1.RedDotController.BindRedDot("ActivityRecallSignEntry", this.GetItem(12)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressDisposableReward", this.GetItem(15)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressTrialRole", this.GetItem(14)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressBp", this.GetItem(13)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressRewardBtn", this.GetItem(19)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.lI0)
+        RedDotController_1.RedDotController.BindRedDot("ActivityRegressQuestionnaire", this.GetItem(16)),
+            RedDotController_1.RedDotController.BindRedDot("ActivityRegressShopDiscount", this.GetItem(17)),
+            RedDotController_1.RedDotController.BindRedDot("ActivityRecallSignEntry", this.GetItem(12)),
+            RedDotController_1.RedDotController.BindRedDot("ActivityRegressDisposableReward", this.GetItem(15)),
+            RedDotController_1.RedDotController.BindRedDot("ActivityRegressTrialRole", this.GetItem(14)),
+            RedDotController_1.RedDotController.BindRedDot("ActivityRegressBp", this.GetItem(13)),
+            RedDotController_1.RedDotController.BindRedDot("ActivityRegressRewardBtn", this.GetItem(19)),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.lI0)
     }
     OnBeforeShow() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate)
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressQuestionnaire", this.GetItem(16)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressShopDiscount", this.GetItem(17)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRecallSignEntry", this.GetItem(12)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressDisposableReward", this.GetItem(15)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressTrialRole", this.GetItem(14)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressBp", this.GetItem(13)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressRewardBtn", this.GetItem(19)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.lI0)
+        RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressQuestionnaire", this.GetItem(16)),
+            RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressShopDiscount", this.GetItem(17)),
+            RedDotController_1.RedDotController.UnBindGivenUi("ActivityRecallSignEntry", this.GetItem(12)),
+            RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressDisposableReward", this.GetItem(
+                15)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressTrialRole", this
+                .GetItem(14)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressBp", this
+                .GetItem(13)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressRewardBtn",
+                this.GetItem(19)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .RecallActivityInfoUpdate, this.lI0)
     }
     GetRegressRewardList(e) {
-        var t, i, s = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressDisposableReward(ModelManager_1.ModelManager.ActivityRegressModel.ActivityId),
+        var t, i, s = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressDisposableReward(
+                ModelManager_1.ModelManager.ActivityRegressModel.ActivityId),
             r = [];
-        for ([t, i] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(2 === e ? s.HighDropId : s.DropId).DropPreview) r.push([{
+        for ([t, i] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(2 === e ? s.HighDropId : s
+                .DropId)
+            .DropPreview) r.push([{
             ItemId: t,
             IncId: 0
         }, i]);
         return r
     }
     OnBeforeHide() {
-        this.GetItem(21)?.SetUIActive(!1), this.S2t.SetActive(!1)
+        this.GetItem(21)
+            ?.SetUIActive(!1), this.S2t.SetActive(!1)
     }
 }
 exports.ActivityRegress30MainView = ActivityRegress30MainView;
@@ -156,7 +206,14 @@ class ActivityRegressRoleItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshItem(e) {
         var t;
-        e ? (this.GetItem(1).SetUIActive(!1), this.GetItem(3).SetUIActive(!0), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), this.SetRoleIcon(t.FormationRoleCard, this.GetTexture(4), e)) : (this.GetItem(1).SetUIActive(!0), this.GetItem(3).SetUIActive(!1), t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(1 === t ? "T_RoleTrialBoy" : "T_RoleTrialGirl"), this.SetTextureByPath(e, this.GetTexture(2)))
+        e ? (this.GetItem(1)
+            .SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(!0), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e), this
+            .SetRoleIcon(t.FormationRoleCard, this.GetTexture(4), e)) : (this.GetItem(1)
+            .SetUIActive(!0), this.GetItem(3)
+            .SetUIActive(!1), t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(), e =
+            ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(1 === t ? "T_RoleTrialBoy" :
+                "T_RoleTrialGirl"), this.SetTextureByPath(e, this.GetTexture(2)))
     }
 }
 class SignItem extends UiPanelBase_1.UiPanelBase {
@@ -174,14 +231,22 @@ class SignItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshSignItem(e, t) {
-        this.GetItem(1).SetUIActive(!e), this.GetItem(2).SetUIActive(!e), this.GetItem(3).SetUIActive(!e), this.GetItem(4).SetUIActive(e), this.GetItem(5).SetUIActive(e), this.GetItem(6).SetUIActive(e), this.GetItem(7).SetUIActive(e && t)
+        this.GetItem(1)
+            .SetUIActive(!e), this.GetItem(2)
+            .SetUIActive(!e), this.GetItem(3)
+            .SetUIActive(!e), this.GetItem(4)
+            .SetUIActive(e), this.GetItem(5)
+            .SetUIActive(e), this.GetItem(6)
+            .SetUIActive(e), this.GetItem(7)
+            .SetUIActive(e && t)
     }
 }
 class RegressRewardPopup extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.KTt = void 0, this.QTt = void 0, this.$pt = void 0, this.rOe = () => new RegressRewardPanelItem, this.XTt = () => {
-            this.SetActive(!1)
-        }
+        super(...arguments), this.KTt = void 0, this.QTt = void 0, this.$pt = void 0, this.rOe = () =>
+            new RegressRewardPanelItem, this.XTt = () => {
+                this.SetActive(!1)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -208,9 +273,10 @@ class RegressRewardPopup extends UiPanelBase_1.UiPanelBase {
         await this.$pt?.PlaySequenceAsync("Hide", e)
     }
     Refresh(e) {
-        this.QTt = e, 0 !== this.QTt.RewardLists.length && this.KTt.RefreshByDataAsync(this.QTt.RewardLists).then(() => {
-            this.SetActive(!0)
-        })
+        this.QTt = e, 0 !== this.QTt.RewardLists.length && this.KTt.RefreshByDataAsync(this.QTt.RewardLists)
+            .then(() => {
+                this.SetActive(!0)
+            })
     }
 }
 class RegressRewardPanelItem extends GridProxyAbstract_1.GridProxyAbstract {
@@ -223,7 +289,8 @@ class RegressRewardPanelItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        var e = this.GetItem(0).GetOwner();
+        var e = this.GetItem(0)
+            .GetOwner();
         this._Ne = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this._Ne.Initialize(e)
     }
     Refresh(e, t, i) {

@@ -11,11 +11,14 @@ const UE = require("ue"),
     PhotographSetupBase_1 = require("./PhotographSetupBase");
 class PhotographOptionSetup extends PhotographSetupBase_1.PhotographSetupBase {
     constructor() {
-        super(...arguments), this.AKi = 0, this.PKi = !1, this.MU_ = void 0, this.xKi = void 0, this.SPe = void 0, this.UFe = () => {
-            this.EUt(!this.PKi), this.wKi(this.PKi), this.BKi(), this.xKi && this.xKi(this.AKi), this.MarkPhotoSetupRedDotAsRead(() => {
-                this.GetItem(2)?.SetUIActive(!1)
-            })
-        }
+        super(...arguments), this.AKi = 0, this.PKi = !1, this.MU_ = void 0, this.xKi = void 0, this.SPe =
+            void 0, this.UFe = () => {
+                this.EUt(!this.PKi), this.wKi(this.PKi), this.BKi(), this.xKi && this.xKi(this.AKi), this
+                    .MarkPhotoSetupRedDotAsRead(() => {
+                        this.GetItem(2)
+                            ?.SetUIActive(!1)
+                    })
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,7 +30,8 @@ class PhotographOptionSetup extends PhotographSetupBase_1.PhotographSetupBase {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetButton(1).RootUIComp), this.MU_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetButton(1)
+            .RootUIComp), this.MU_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy() {
         this.SPe.Clear(), this.SPe = void 0, this.MU_ = void 0
@@ -47,10 +51,14 @@ class PhotographOptionSetup extends PhotographSetupBase_1.PhotographSetupBase {
     }
     Refresh() {
         var t, e;
-        this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfig(this.SetupValueType), 0 === this.SetupConfig.Type && (t = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType), this.Mqt(t), t = this.SetupConfig.Name, e = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t))
+        this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfig(this
+            .SetupValueType), 0 === this.SetupConfig.Type && (t = ModelManager_1.ModelManager
+            .PhotographModel.GetPhotographOption(this.SetupValueType), this.Mqt(t), t = this.SetupConfig
+            .Name, e = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t))
     }
     SetEnable(t) {
-        this.RootItem.SetAlpha(t ? 1 : .5), this.GetButton(1).SetEnable(t)
+        this.RootItem.SetAlpha(t ? 1 : .5), this.GetButton(1)
+            .SetEnable(t)
     }
     BindOnIndexChanged(t) {
         this.xKi = t

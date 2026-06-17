@@ -20,7 +20,8 @@ class PhantomBattleCardFilter {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsPhantomBattleCardFilter(t, s) {
-        return (s || new PhantomBattleCardFilter).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PhantomBattleCardFilter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -29,7 +30,8 @@ class PhantomBattleCardFilter {
     name(t) {
         var s = this.J7.__offset(this.z7, 6),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetCostlistAt(t) {
         return this.costlist(t)
@@ -44,7 +46,9 @@ class PhantomBattleCardFilter {
     }
     costlistArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.PhantomBattleCardFilter = PhantomBattleCardFilter;

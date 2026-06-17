@@ -7,7 +7,8 @@ const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLa
     FloroRanchTagData_1 = require("./FloroRanchTagData");
 class FloroRanchToyData {
     constructor(t) {
-        this.Lo = void 0, this.TagData = new FloroRanchTagData_1.FloroRanchTagData, this.Lo = t, this.TagData.SetTagId(this.Lo.Tag)
+        this.Lo = void 0, this.TagData = new FloroRanchTagData_1.FloroRanchTagData, this.Lo = t, this.TagData
+            .SetTagId(this.Lo.Tag)
     }
     get Id() {
         return this.Lo.Id

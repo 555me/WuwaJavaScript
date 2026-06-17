@@ -3,11 +3,13 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FurnitureConfig = void 0;
 const AtmosphereLevelByActivityId_1 = require("../../../../Core/Define/ConfigQuery/AtmosphereLevelByActivityId"),
-    AtmosphereLevelByActivityIdAndLevel_1 = require("../../../../Core/Define/ConfigQuery/AtmosphereLevelByActivityIdAndLevel"),
+    AtmosphereLevelByActivityIdAndLevel_1 = require(
+        "../../../../Core/Define/ConfigQuery/AtmosphereLevelByActivityIdAndLevel"),
     FurnitureAll_1 = require("../../../../Core/Define/ConfigQuery/FurnitureAll"),
     FurnitureByActivityId_1 = require("../../../../Core/Define/ConfigQuery/FurnitureByActivityId"),
     FurnitureById_1 = require("../../../../Core/Define/ConfigQuery/FurnitureById"),
-    FurnitureBySourceTypeAndGetWayId_1 = require("../../../../Core/Define/ConfigQuery/FurnitureBySourceTypeAndGetWayId"),
+    FurnitureBySourceTypeAndGetWayId_1 = require(
+    "../../../../Core/Define/ConfigQuery/FurnitureBySourceTypeAndGetWayId"),
     FurnitureByTagId_1 = require("../../../../Core/Define/ConfigQuery/FurnitureByTagId"),
     FurnitureDiyTagAll_1 = require("../../../../Core/Define/ConfigQuery/FurnitureDiyTagAll"),
     FurnitureDiyTagById_1 = require("../../../../Core/Define/ConfigQuery/FurnitureDiyTagById"),
@@ -38,7 +40,8 @@ class FurnitureConfig extends ConfigBase_1.ConfigBase {
         return FurnitureDiyTagById_1.configFurnitureDiyTagById.GetConfig(e)
     }
     HasFurnitureLimit(e) {
-        return 0 < this.GetFurnitureConfig(e).LimitCount
+        return 0 < this.GetFurnitureConfig(e)
+            .LimitCount
     }
     GetFurniturePresetConfig(e) {
         return FurniturePresetConfigByAreaId_1.configFurniturePresetConfigByAreaId.GetConfig(e)

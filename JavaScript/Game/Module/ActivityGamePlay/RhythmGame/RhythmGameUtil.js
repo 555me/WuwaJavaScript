@@ -12,7 +12,11 @@ class RhythmGameUtil {
         if (t)
             for (const n of t.SkillEffectList) {
                 var r, i, a = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleEffectById(n);
-                a && ((r = new UE.KuroRhythmSkillEffectParam).EffectType = a.Type, i = UE.NewArray(UE.BuiltinString), a.Param1 !== StringUtils_1.EMPTY_STRING && i.Add(a.Param1), a.Param2 !== StringUtils_1.EMPTY_STRING && i.Add(a.Param2), a.Param3 !== StringUtils_1.EMPTY_STRING && i.Add(a.Param3), r.EffectParams = i, e.Add(r))
+                a && ((r = new UE.KuroRhythmSkillEffectParam)
+                    .EffectType = a.Type, i = UE.NewArray(UE.BuiltinString), a.Param1 !== StringUtils_1
+                    .EMPTY_STRING && i.Add(a.Param1), a.Param2 !== StringUtils_1.EMPTY_STRING && i.Add(a
+                    .Param2), a.Param3 !== StringUtils_1.EMPTY_STRING && i.Add(a.Param3), r.EffectParams = i, e
+                    .Add(r))
             }
         return e
     }

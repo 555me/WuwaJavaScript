@@ -23,18 +23,24 @@ class MotorParkourTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).bLockStateOnSelect = !0
+        this.GetExtendToggle(0)
+            .bLockStateOnSelect = !0
     }
     Refresh(t, i, s) {
         this.Pe = t, this.SetSpriteByPath(t.RomanNum, this.GetSprite(1), !1, void 0, () => {
-            this.GetUiExtendToggleSpriteTransition(3).SetAllStateSprite(this.GetSprite(1).GetSprite())
-        }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.LevelName), this.GetItem(4)?.SetUIActive(t.HasRewardRedDot)
+                this.GetUiExtendToggleSpriteTransition(3)
+                    .SetAllStateSprite(this.GetSprite(1)
+                        .GetSprite())
+            }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.LevelName), this.GetItem(4)
+            ?.SetUIActive(t.HasRewardRedDot)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0)?.SetToggleState(1)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(1)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0)?.SetToggleState(0)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(0)
     }
     GetKey(t, i) {
         return t.Id

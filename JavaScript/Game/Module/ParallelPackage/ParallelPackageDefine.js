@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.ParallelPackageLanguageConfig = exports.ParallelPackageLanguageContent = exports.ParallelPackageUrlConfig = exports.ParallelPackageConfig = void 0;
+        value: !0
+    }), exports.ParallelPackageLanguageConfig = exports.ParallelPackageLanguageContent = exports
+    .ParallelPackageUrlConfig = exports.ParallelPackageConfig = void 0;
 const Json_1 = require("../../../Core/Common/Json");
 class ParallelPackageConfig extends Json_1.JsonObjBase {
     constructor() {

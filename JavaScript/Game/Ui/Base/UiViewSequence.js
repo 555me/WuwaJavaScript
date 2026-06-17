@@ -6,15 +6,16 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiSequencePlayer_1 = require("./UiSequencePlayer");
 class UiBehaviorLevelSequence {
     constructor(e) {
-        this.rcr = void 0, this.ncr = "Start", this.scr = "Close", this.dva = "ShowView", this.mva = "HideView", this.acr = new Map, this.hcr = new Map, this.lcr = "", this.OQt = void 0, this.owt = e => {
-            var t = this.hcr?.get(e);
-            if (t)
-                for (const i of t) i?.(e)
-        }, this._cr = e => {
-            var t = this.acr?.get(e);
-            if (t)
-                for (const i of t) i?.(e)
-        }, this.OQt = e
+        this.rcr = void 0, this.ncr = "Start", this.scr = "Close", this.dva = "ShowView", this.mva = "HideView",
+            this.acr = new Map, this.hcr = new Map, this.lcr = "", this.OQt = void 0, this.owt = e => {
+                var t = this.hcr?.get(e);
+                if (t)
+                    for (const i of t) i?.(e)
+            }, this._cr = e => {
+                var t = this.acr?.get(e);
+                if (t)
+                    for (const i of t) i?.(e)
+            }, this.OQt = e
     }
     get StartSequenceName() {
         return this.ncr
@@ -41,7 +42,8 @@ class UiBehaviorLevelSequence {
         this.mva = e
     }
     OnAfterUiStart() {
-        this.rcr = new UiSequencePlayer_1.UiSequencePlayer(this.OQt.GetRootItem()), this.rcr.BindOnStartSequenceEvent(this.owt), this.rcr.BindOnEndSequenceEvent(this._cr)
+        this.rcr = new UiSequencePlayer_1.UiSequencePlayer(this.OQt.GetRootItem()), this.rcr
+            .BindOnStartSequenceEvent(this.owt), this.rcr.BindOnEndSequenceEvent(this._cr)
     }
     IsInSequence() {
         return this.rcr.IsInSequence()
@@ -54,14 +56,16 @@ class UiBehaviorLevelSequence {
     }
     AddSequenceFinishEvent(e, t, i = !1) {
         let s = this.acr.get(e);
-        s ? i && s.clear() : (s = new Set, this.acr.set(e, s)), s.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 3, "SequenceFinishEvent重复添加。") : s.add(t)
+        s ? i && s.clear() : (s = new Set, this.acr.set(e, s)), s.has(t) ? Log_1.Log.CheckError() && Log_1.Log
+            .Error("UiCore", 3, "SequenceFinishEvent重复添加。") : s.add(t)
     }
     RemoveSequenceFinishEvent(e, t) {
         this.acr && t && (e = this.acr.get(e)) && e.has(t) && e.delete(t)
     }
     AddSequenceStartEvent(e, t) {
         let i = this.hcr.get(e);
-        i || (i = new Set, this.hcr.set(e, i)), i.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 27, "AddSequenceStartEvent重复添加。") : i.add(t)
+        i || (i = new Set, this.hcr.set(e, i)), i.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 27,
+            "AddSequenceStartEvent重复添加。") : i.add(t)
     }
     StopSequenceByKey(e, t = !1, i = !1) {
         this.rcr.StopSequenceByKey(e, t, i)
@@ -70,7 +74,8 @@ class UiBehaviorLevelSequence {
         this.rcr.PlaySequencePurely(e, t, !0)
     }
     PlaySequence(e, t = !1, i = void 0) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 27, "开始PlaySequence", ["Name", e]), this.lcr = e, this.rcr.PlaySequence(e, t, i)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 27, "开始PlaySequence", ["Name", e]), this.lcr = e, this
+            .rcr.PlaySequence(e, t, i)
     }
     get CurrentSequenceName() {
         return this.lcr
@@ -82,7 +87,8 @@ class UiBehaviorLevelSequence {
         this.lcr = e, await this.rcr?.PlaySequenceAsyncNoStopRunning(e, t, i, s, n)
     }
     PlaySequencePurely(e, t = !1, i = !1) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 27, "开始PurePlaySequence", ["Name", e]), this.lcr = e, this.rcr?.PlaySequencePurely(e, t, i)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 27, "开始PurePlaySequence", ["Name", e]), this.lcr = e,
+            this.rcr?.PlaySequencePurely(e, t, i)
     }
     PlayOrReplaySequenceByName(e, t = !1, i = void 0) {
         this.rcr?.PlayOrReplaySequenceByName(e, t, i)

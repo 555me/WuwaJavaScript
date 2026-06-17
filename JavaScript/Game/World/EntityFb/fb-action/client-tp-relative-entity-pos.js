@@ -11,10 +11,12 @@ class ClientTpRelativeEntityPos {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsClientTpRelativeEntityPos(t, e) {
-        return (e || new ClientTpRelativeEntityPos).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ClientTpRelativeEntityPos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsClientTpRelativeEntityPos(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ClientTpRelativeEntityPos).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ClientTpRelativeEntityPos)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class ClientTpRelativeEntityPos {
         return t.endObject()
     }
     static createClientTpRelativeEntityPos(t, e, i, s) {
-        return ClientTpRelativeEntityPos.startClientTpRelativeEntityPos(t), ClientTpRelativeEntityPos.addType(t, e), ClientTpRelativeEntityPos.addSourcePosEntityId(t, i), ClientTpRelativeEntityPos.addTargetPosEntityId(t, s), ClientTpRelativeEntityPos.endClientTpRelativeEntityPos(t)
+        return ClientTpRelativeEntityPos.startClientTpRelativeEntityPos(t), ClientTpRelativeEntityPos.addType(t, e),
+            ClientTpRelativeEntityPos.addSourcePosEntityId(t, i), ClientTpRelativeEntityPos.addTargetPosEntityId(t,
+                s), ClientTpRelativeEntityPos.endClientTpRelativeEntityPos(t)
     }
 }
 exports.ClientTpRelativeEntityPos = ClientTpRelativeEntityPos;

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.MarkBookPrevReleaseComponent = exports.MarkBookNextReleaseComponent = exports.MarkBookPrevComponent = exports.MarkBookNextComponent = void 0;
+        value: !0
+    }), exports.MarkBookPrevReleaseComponent = exports.MarkBookNextReleaseComponent = exports.MarkBookPrevComponent =
+    exports.MarkBookNextComponent = void 0;
 const StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     UiNavigationNewController_1 = require("../New/UiNavigationNewController"),
     HotKeyComponent_1 = require("./HotKeyComponent");
@@ -11,7 +12,9 @@ class MarkBookNextComponent extends HotKeyComponent_1.HotKeyComponent {
     }
     OnRefreshSelfHotKeyState(e) {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), t = UiNavigationNewController_1.UiNavigationNewController.GetMarkBookActiveListenerList(e?.GetNavigationGroup()), this.SetVisibleMode(2, 1 < t.length))
+        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), t =
+            UiNavigationNewController_1.UiNavigationNewController.GetMarkBookActiveListenerList(e
+                ?.GetNavigationGroup()), this.SetVisibleMode(2, 1 < t.length))
     }
 }
 exports.MarkBookNextComponent = MarkBookNextComponent;
@@ -21,7 +24,9 @@ class MarkBookPrevComponent extends HotKeyComponent_1.HotKeyComponent {
     }
     OnRefreshSelfHotKeyState(e) {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), t = UiNavigationNewController_1.UiNavigationNewController.GetMarkBookActiveListenerList(e?.GetNavigationGroup()), this.SetVisibleMode(2, 1 < t.length))
+        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), t =
+            UiNavigationNewController_1.UiNavigationNewController.GetMarkBookActiveListenerList(e
+                ?.GetNavigationGroup()), this.SetVisibleMode(2, 1 < t.length))
     }
 }
 exports.MarkBookPrevComponent = MarkBookPrevComponent;
@@ -31,7 +36,9 @@ class MarkBookNextReleaseComponent extends HotKeyComponent_1.HotKeyComponent {
     }
     OnRefreshSelfHotKeyState(e) {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), t = UiNavigationNewController_1.UiNavigationNewController.GetMarkBookActiveListenerList(e?.GetNavigationGroup()), this.SetVisibleMode(2, 1 < t.length))
+        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), t =
+            UiNavigationNewController_1.UiNavigationNewController.GetMarkBookActiveListenerList(e
+                ?.GetNavigationGroup()), this.SetVisibleMode(2, 1 < t.length))
     }
 }
 exports.MarkBookNextReleaseComponent = MarkBookNextReleaseComponent;
@@ -41,7 +48,9 @@ class MarkBookPrevReleaseComponent extends HotKeyComponent_1.HotKeyComponent {
     }
     OnRefreshSelfHotKeyState(e) {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), t = UiNavigationNewController_1.UiNavigationNewController.GetMarkBookActiveListenerList(e?.GetNavigationGroup()), this.SetVisibleMode(2, 1 < t.length))
+        StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), t =
+            UiNavigationNewController_1.UiNavigationNewController.GetMarkBookActiveListenerList(e
+                ?.GetNavigationGroup()), this.SetVisibleMode(2, 1 < t.length))
     }
 }
 exports.MarkBookPrevReleaseComponent = MarkBookPrevReleaseComponent;

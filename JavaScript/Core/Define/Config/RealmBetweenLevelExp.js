@@ -32,7 +32,8 @@ class RealmBetweenLevelExp {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRealmBetweenLevelExp(t, e) {
-        return (e || new RealmBetweenLevelExp).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RealmBetweenLevelExp)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -57,12 +58,14 @@ class RealmBetweenLevelExp {
     tipslock(t) {
         var e = this.J7.__offset(this.z7, 14),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     tipsdone(t) {
         var e = this.J7.__offset(this.z7, 16),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
 }
 exports.RealmBetweenLevelExp = RealmBetweenLevelExp;

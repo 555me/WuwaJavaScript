@@ -11,10 +11,12 @@ class CheckNodeStatus {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckNodeStatus(t, e) {
-        return (e || new CheckNodeStatus).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckNodeStatus)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckNodeStatus(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckNodeStatus).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckNodeStatus)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class CheckNodeStatus {
         return t.endObject()
     }
     static createCheckNodeStatus(t, e, s, a) {
-        return CheckNodeStatus.startCheckNodeStatus(t), CheckNodeStatus.addType(t, e), CheckNodeStatus.addNodeId(t, s), CheckNodeStatus.addStatus(t, a), CheckNodeStatus.endCheckNodeStatus(t)
+        return CheckNodeStatus.startCheckNodeStatus(t), CheckNodeStatus.addType(t, e), CheckNodeStatus.addNodeId(t,
+            s), CheckNodeStatus.addStatus(t, a), CheckNodeStatus.endCheckNodeStatus(t)
     }
 }
 exports.CheckNodeStatus = CheckNodeStatus;

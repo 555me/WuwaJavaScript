@@ -11,10 +11,12 @@ class Collect {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCollect(t, e) {
-        return (e || new Collect).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new Collect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCollect(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Collect).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new Collect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     targetEntity() {
         var t = this.bb.__offset(this.bb_pos, 4);

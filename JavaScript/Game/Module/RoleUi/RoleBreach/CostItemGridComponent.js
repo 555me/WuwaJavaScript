@@ -12,16 +12,21 @@ const UE = require("ue"),
     CostMediumItemGrid_1 = require("./CostMediumItemGrid");
 class CostItemGridComponent extends UiPanelBase_1.UiPanelBase {
     constructor(t, e, i, s = void 0) {
-        super(), this.A1o = e, this.P1o = i, this.BelongView = s, this.ScrollView = void 0, this.ypt = void 0, this.x1o = 0, this.w1o = 0, this.p4e = void 0, this.B1o = !1, this.sGe = (t, e, i) => {
-            var s = new CostMediumItemGrid_1.CostMediumItemGrid;
-            return s.Initialize(e.GetOwner()), s.Refresh(t, !1, i), s.BindOnCanExecuteChange(() => !1), s.BindOnExtendToggleRelease(this.Jgt), {
-                Key: i,
-                Value: s
-            }
-        }, this.Jgt = t => {
-            t = t.Data;
-            ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t.ItemId), ModelManager_1.ModelManager.ComposeModel.ComposeSelectItem = t, ModelManager_1.ModelManager.ComposeModel.ComposeSkipSourceView = this.BelongView, ModelManager_1.ModelManager.InventoryModel.SetItemNeedCount(t.Count - t.SelectedCount)
-        }, this.CreateThenShowByActor(t.GetOwner())
+        super(), this.A1o = e, this.P1o = i, this.BelongView = s, this.ScrollView = void 0, this.ypt = void 0,
+            this.x1o = 0, this.w1o = 0, this.p4e = void 0, this.B1o = !1, this.sGe = (t, e, i) => {
+                var s = new CostMediumItemGrid_1.CostMediumItemGrid;
+                return s.Initialize(e.GetOwner()), s.Refresh(t, !1, i), s.BindOnCanExecuteChange(() => !1), s
+                    .BindOnExtendToggleRelease(this.Jgt), {
+                        Key: i,
+                        Value: s
+                    }
+            }, this.Jgt = t => {
+                t = t.Data;
+                ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t.ItemId),
+                    ModelManager_1.ModelManager.ComposeModel.ComposeSelectItem = t, ModelManager_1.ModelManager
+                    .ComposeModel.ComposeSkipSourceView = this.BelongView, ModelManager_1.ModelManager
+                    .InventoryModel.SetItemNeedCount(t.Count - t.SelectedCount)
+            }, this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,7 +47,8 @@ class CostItemGridComponent extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         this.p4e = new ButtonItem_1.ButtonItem(this.GetItem(11)), this.p4e.SetFunction(this.A1o);
         var t = this.GetScrollViewWithScrollbar(5);
-        this.ScrollView = new GenericScrollView_1.GenericScrollView(t, this.sGe), this.GetButton(17)?.RootUIComp?.SetUIActive(void 0 !== this.P1o)
+        this.ScrollView = new GenericScrollView_1.GenericScrollView(t, this.sGe), this.GetButton(17)
+            ?.RootUIComp?.SetUIActive(void 0 !== this.P1o)
     }
     Update(t, e, i) {
         this.UpdateByDataList(t), this.UpdateMoney(e, i)
@@ -52,7 +58,8 @@ class CostItemGridComponent extends UiPanelBase_1.UiPanelBase {
     }
     UpdateMoney(t, e) {
         this.x1o = t, this.w1o = e, this.SetItemIcon(this.GetTexture(7), this.x1o);
-        t = this.GetText(8), t.SetText(this.w1o.toString()), e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.x1o);
+        t = this.GetText(8), t.SetText(this.w1o.toString()), e = ModelManager_1.ModelManager.InventoryModel
+            .GetItemCountByConfigId(this.x1o);
         this.B1o = e >= this.w1o, t.SetChangeColor(!this.B1o, t.changeColor)
     }
     GetIsMoneyEnough() {
@@ -62,10 +69,12 @@ class CostItemGridComponent extends UiPanelBase_1.UiPanelBase {
         return this.ypt
     }
     SetMaxItemActive(t) {
-        this.GetItem(12).SetUIActive(t)
+        this.GetItem(12)
+            .SetUIActive(t)
     }
     SetLockItemActive(t) {
-        this.GetItem(13).SetUIActive(t)
+        this.GetItem(13)
+            .SetUIActive(t)
     }
     SetButtonItemActive(t) {
         this.p4e.SetActive(t)
@@ -83,7 +92,8 @@ class CostItemGridComponent extends UiPanelBase_1.UiPanelBase {
         this.p4e.SetText(t)
     }
     SetButtonItemInteractive(t) {
-        this.p4e.GetBtn()?.SetSelfInteractive(t)
+        this.p4e.GetBtn()
+            ?.SetSelfInteractive(t)
     }
 }
 exports.CostItemGridComponent = CostItemGridComponent;

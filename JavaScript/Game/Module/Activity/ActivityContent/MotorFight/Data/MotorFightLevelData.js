@@ -7,7 +7,8 @@ const LocalStorage_1 = require("../../../../../Common/LocalStorage"),
     TimeUtil_1 = require("../../../../../Common/TimeUtil");
 class MotorFightLevelData {
     constructor(e) {
-        this.Lo = void 0, this.PreMotorFightLevelData = void 0, this.NAu = 0, this.ucg = 0, this.ccg = 0, this.VAu = !1, this.Lo = e
+        this.Lo = void 0, this.PreMotorFightLevelData = void 0, this.NAu = 0, this.ucg = 0, this.ccg = 0, this
+            .VAu = !1, this.Lo = e
     }
     set UnlockTime(e) {
         this.NAu = e / TimeUtil_1.TimeUtil.InverseMillisecond
@@ -45,11 +46,15 @@ class MotorFightLevelData {
     }
     get HasLevelRedDot() {
         var e;
-        return !(!this.IsUnLock || this.IsFinished || (e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightLevelClicked)) && e.has(this.Id))
+        return !(!this.IsUnLock || this.IsFinished || (e = LocalStorage_1.LocalStorage.GetPlayer(
+            LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightLevelClicked)) && e.has(this.Id))
     }
     ReadLevelRedDot() {
-        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightLevelClicked);
-        e ? (e.add(this.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightLevelClicked, e)) : LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightLevelClicked, new Set([this.Id]))
+        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .MotorFightLevelClicked);
+        e ? (e.add(this.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .MotorFightLevelClicked, e)) : LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.MotorFightLevelClicked, new Set([this.Id]))
     }
     get Id() {
         return this.Lo.Id

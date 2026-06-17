@@ -25,17 +25,36 @@ const Log_1 = require("../../../../Core/Common/Log"),
     FloroRanchUnlockToyData_1 = require("./UnlockData/FloroRanchUnlockToyData");
 class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.QUp = new Map, this.XUp = new Map, this.YUp = new Map, this.zUp = new Map, this.snu = new Map, this.anu = new Map, this.UAu = void 0, this.ynu = void 0, this.hnu = new Map, this.T3u = [], this.WUu = [], this.wEu = new Map, this.LEu = new Map, this.AEu = new Map, this.lVl = (t, e) => t.Status !== e.Status ? t.Status - e.Status : t.Id - e.Id, this.PEu = new Map, this.DAu = void 0, this.GetMilestoneItemCount = () => {
-            return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.BAu.MilestoneItemId)
-        }, this.BAu = void 0, this.ActivityDataType = 0, this.WeeklySubInstanceId = 0, this.vjc = 0, this.yjc = 0, this.Sjc = !1, this.g2u = 0, this.w$u = 0
+        super(...arguments), this.QUp = new Map, this.XUp = new Map, this.YUp = new Map, this.zUp = new Map,
+            this.snu = new Map, this.anu = new Map, this.UAu = void 0, this.ynu = void 0, this.hnu = new Map,
+            this.T3u = [], this.WUu = [], this.wEu = new Map, this.LEu = new Map, this.AEu = new Map, this.lVl =
+            (t, e) => t.Status !== e.Status ? t.Status - e.Status : t.Id - e.Id, this.PEu = new Map, this.DAu =
+            void 0, this.GetMilestoneItemCount = () => {
+                return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.BAu
+                    .MilestoneItemId)
+            }, this.BAu = void 0, this.ActivityDataType = 0, this.WeeklySubInstanceId = 0, this.vjc = 0, this
+            .yjc = 0, this.Sjc = !1, this.g2u = 0, this.w$u = 0
     }
     OnInit(t) {
         var e, t = t.lru;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "FloroRanchActivityData初始化 无效activityInfo") : t.jRs && (this.WeeklySubInstanceId = t.dMp ?? 0, this.kAu(), this.cnu(), this.dnu(), this.UEu(), this.DEu(), e = t.jRs, this.vjc = MathUtils_1.MathUtils.LongToNumber(e.QZu), this.yjc = MathUtils_1.MathUtils.LongToNumber(e.KZu), this.Sjc = e.WZu, this.BEu(e.uru), this.kEu(e.dru), this.OAu(e.Fld), this.OEu(e.q9u), this.qEu(e.cru), this.GEu(e.Wsu), this.FEu(e.nAu), this.NEu(e.mEu), this.UpdateFloroRanchMilestoneDataList(e.Cru), this.GAu(e.oAu), this.UpdateFloroRanchSubDungeonRedDot(e.$Zu), this.g2u = t._ru, this.w$u = t.Gru)
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58,
+            "FloroRanchActivityData初始化 无效activityInfo") : t.jRs && (this.WeeklySubInstanceId = t.dMp ?? 0,
+            this.kAu(), this.cnu(), this.dnu(), this.UEu(), this.DEu(), e = t.jRs, this.vjc = MathUtils_1
+            .MathUtils.LongToNumber(e.QZu), this.yjc = MathUtils_1.MathUtils.LongToNumber(e.KZu), this.Sjc =
+            e.WZu, this.BEu(e.uru), this.kEu(e.dru), this.OAu(e.Fld), this.OEu(e.q9u), this.qEu(e.cru), this
+            .GEu(e.Wsu), this.FEu(e.nAu), this.NEu(e.mEu), this.UpdateFloroRanchMilestoneDataList(e.Cru),
+            this.GAu(e.oAu), this.UpdateFloroRanchSubDungeonRedDot(e.$Zu), this.g2u = t._ru, this.w$u = t
+            .Gru)
     }
     PhraseEx(t) {
         var t = t.lru;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "FloroRanchActivityData刷新 无效activityInfo") : t.jRs && (this.WeeklySubInstanceId = t.dMp ?? 0, this.g2u = t._ru, this.w$u = t.Gru, t = t.jRs, this.vjc = MathUtils_1.MathUtils.LongToNumber(t.QZu), this.yjc = MathUtils_1.MathUtils.LongToNumber(t.KZu), this.Sjc = t.WZu, this.BEu(t.uru), this.kEu(t.dru), this.OAu(t.Fld), this.OEu(t.q9u), this.qEu(t.cru), this.GEu(t.Wsu), this.FEu(t.nAu), this.NEu(t.mEu), this.UpdateFloroRanchMilestoneDataList(t.Cru), this.GAu(t.oAu), this.UpdateFloroRanchSubDungeonRedDot(t.$Zu), this.UAu = void 0, this.ynu = void 0)
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58,
+            "FloroRanchActivityData刷新 无效activityInfo") : t.jRs && (this.WeeklySubInstanceId = t.dMp ?? 0,
+            this.g2u = t._ru, this.w$u = t.Gru, t = t.jRs, this.vjc = MathUtils_1.MathUtils.LongToNumber(t
+                .QZu), this.yjc = MathUtils_1.MathUtils.LongToNumber(t.KZu), this.Sjc = t.WZu, this.BEu(t
+                .uru), this.kEu(t.dru), this.OAu(t.Fld), this.OEu(t.q9u), this.qEu(t.cru), this.GEu(t.Wsu),
+            this.FEu(t.nAu), this.NEu(t.mEu), this.UpdateFloroRanchMilestoneDataList(t.Cru), this.GAu(t
+            .oAu), this.UpdateFloroRanchSubDungeonRedDot(t.$Zu), this.UAu = void 0, this.ynu = void 0)
     }
     GetExDataFinishShowState() {
         for (const t of this.LEu.values())
@@ -46,25 +65,36 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
         return this.CheckRedDot()
     }
     CheckRedDot() {
-        return !!this.JUp && !!this.IsUnLock() && (!(0 !== this.TimeType || !this.IsLimitTaskHasRedDot()) || this.IsPermanentTaskHasRedDot() || this.IsDungeonHasRedDot())
+        return !!this.JUp && !!this.IsUnLock() && (!(0 !== this.TimeType || !this.IsLimitTaskHasRedDot()) ||
+            this.IsPermanentTaskHasRedDot() || this.IsDungeonHasRedDot())
     }
     BEu(t) {
         for (const e of t) this.UpdateFloroRanchCardData(e)
     }
     UpdateFloroRanchCardData(t) {
         var e, o = this.QUp.get(t.Z4n);
-        o ? o.UpdateInfo(t.MT_, t.dEu) : (o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardData(t.Z4n)) && ((e = new FloroRanchUnlockCardData_1.FloroRanchUnlockCardData(t.Z4n, t.MT_, t.dEu)).SetCardData(o), this.QUp.set(t.Z4n, e))
+        o ? o.UpdateInfo(t.MT_, t.dEu) : (o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardData(
+            t.Z4n)) && ((e = new FloroRanchUnlockCardData_1.FloroRanchUnlockCardData(t.Z4n, t.MT_, t.dEu))
+            .SetCardData(o), this.QUp.set(t.Z4n, e))
     }
     IsCardUnlocked(t) {
-        return this.QUp.get(t)?.IsUnLock ?? !0
+        return this.QUp.get(t)
+            ?.IsUnLock ?? !0
     }
     GetCardConditionText(t) {
         var e, o, t = this.GetCardUnlockData(t);
-        return t ? (o = t.GetCardData().GetRace(), e = this.IsRaceUnlocked(o), o = this.GetRaceConditionId(o), e || 0 === o ? t.IsDefaultUnlock ? "" : LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t.ConditionId) ?? "" : LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(o) ?? "") : ""
+        return t ? (o = t.GetCardData()
+            .GetRace(), e = this.IsRaceUnlocked(o), o = this.GetRaceConditionId(o), e || 0 === o ? t
+            .IsDefaultUnlock ? "" : LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t
+                .ConditionId) ?? "" : LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(
+            o) ?? "") : ""
     }
     IsCardHasNewLabel(t) {
         var e;
-        return !!this.JUp && !(!(e = this.GetCardUnlockData(t)) || e.IsDefaultUnlock || !e.IsUnLock || (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot) ?? new Set).has(t))
+        return !!this.JUp && !(!(e = this.GetCardUnlockData(t)) || e.IsDefaultUnlock || !e.IsUnLock || (
+                LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                    .FloroRanchCardInGameRedDot) ?? new Set)
+            .has(t))
     }
     GetCardUnlockData(t) {
         return this.QUp.get(t)
@@ -73,7 +103,8 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
         var e = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardDataListByRace(t);
         if (e) return [...e].sort((t, e) => {
             var o = this.IsCardUnlocked(t.Id);
-            return o !== this.IsCardUnlocked(e.Id) ? o ? -1 : 1 : t.GetRarity() !== e.GetRarity() ? t.GetRarity() - e.GetRarity() : t.Id - e.Id
+            return o !== this.IsCardUnlocked(e.Id) ? o ? -1 : 1 : t.GetRarity() !== e.GetRarity() ?
+                t.GetRarity() - e.GetRarity() : t.Id - e.Id
         });
         Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 71, "FloroRanchRaceId 无效", ["Id", t])
     }
@@ -81,7 +112,9 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
         if (this.JUp)
             for (var [t, e] of this.QUp)
                 if (!e?.IsDefaultUnlock && e.IsUnLock)
-                    if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardRedDot) ?? new Set).has(t)) return !0;
+                    if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                            .FloroRanchCardRedDot) ?? new Set)
+                        .has(t)) return !0;
         return !1
     }
     GEu(t) {
@@ -89,10 +122,14 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateFloroRanchSkillData(t) {
         var e, o = this.XUp.get(t.Z4n);
-        o ? o.UpdateInfo(t.MT_, t.dEu) : (o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchSkillData(t.Z4n)) && ((e = new FloroRanchUnlockSkillData_1.FloroRanchUnlockSkillData(t.Z4n, t.MT_, t.dEu)).SetSkillData(o), this.XUp.set(t.Z4n, e))
+        o ? o.UpdateInfo(t.MT_, t.dEu) : (o = ModelManager_1.ModelManager.FloroRanchModel
+            .GetFloroRanchSkillData(t.Z4n)) && ((e = new FloroRanchUnlockSkillData_1
+                .FloroRanchUnlockSkillData(t.Z4n, t.MT_, t.dEu))
+            .SetSkillData(o), this.XUp.set(t.Z4n, e))
     }
     IsSkillUnlocked(t) {
-        return this.XUp.get(t)?.IsUnLock ?? !0
+        return this.XUp.get(t)
+            ?.IsUnLock ?? !0
     }
     GetSkillUnlockData(t) {
         return this.XUp.get(t)
@@ -103,18 +140,26 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
     }
     IsSkillHasNewLabel(t) {
         var e;
-        return !!this.JUp && !(!(e = this.GetSkillUnlockData(t)) || e.IsDefaultUnlock || !e.IsUnLock || (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillRedDot) ?? new Set).has(t))
+        return !!this.JUp && !(!(e = this.GetSkillUnlockData(t)) || e.IsDefaultUnlock || !e.IsUnLock || (
+                LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                    .FloroRanchSkillRedDot) ?? new Set)
+            .has(t))
     }
     IsSkillHasRedDot() {
         if (this.JUp)
             for (var [t, e] of this.XUp)
                 if (!e.IsDefaultUnlock && e.IsUnLock)
-                    if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillRedDot) ?? new Set).has(t)) return !0;
+                    if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                            .FloroRanchSkillRedDot) ?? new Set)
+                        .has(t)) return !0;
         return !1
     }
     SaveSkillRedDot() {
         if (this.JUp) {
-            for (var [t, e] of this.XUp) e.IsDefaultUnlock || !e.IsUnLock || (e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillRedDot) ?? new Set).has(t) || (e.add(t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillRedDot, e));
+            for (var [t, e] of this.XUp) e.IsDefaultUnlock || !e.IsUnLock || (e = LocalStorage_1.LocalStorage
+                    .GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillRedDot) ?? new Set)
+                .has(t) || (e.add(t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+                    .ELocalStoragePlayerKey.FloroRanchSkillRedDot, e));
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchDataRedDot)
         }
     }
@@ -123,24 +168,36 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateFloroRanchRaceData(t) {
         var e, o = this.YUp.get(t.Z4n);
-        o ? o.UpdateInfo(t.MT_, t.dEu) : (o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(t.Z4n)) && (e = new FloroRanchUnlockRaceData_1.FloroRanchUnlockRaceData(t.Z4n, t.MT_, t.dEu), this.YUp.set(t.Z4n, e), e.SetRaceData(o))
+        o ? o.UpdateInfo(t.MT_, t.dEu) : (o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(
+            t.Z4n)) && (e = new FloroRanchUnlockRaceData_1.FloroRanchUnlockRaceData(t.Z4n, t.MT_, t.dEu),
+            this.YUp.set(t.Z4n, e), e.SetRaceData(o))
     }
     IsRaceUnlocked(t) {
-        return this.YUp.get(t)?.IsUnLock ?? !0
+        return this.YUp.get(t)
+            ?.IsUnLock ?? !0
     }
     GetRaceConditionId(t) {
-        return this.YUp.get(t)?.ConditionId ?? 0
+        return this.YUp.get(t)
+            ?.ConditionId ?? 0
     }
     IsUnlockDataHasNewTag(t) {
         var e;
-        return !(!this.JUp || t.IsDefaultUnlock || !t.IsUnLock || (e = 1 === t.Type ? LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchToyRedDot : LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardRedDot, (LocalStorage_1.LocalStorage.GetPlayer(e) ?? new Set).has(t.Id)))
+        return !(!this.JUp || t.IsDefaultUnlock || !t.IsUnLock || (e = 1 === t.Type ? LocalStorageDefine_1
+            .ELocalStoragePlayerKey.FloroRanchToyRedDot : LocalStorageDefine_1.ELocalStoragePlayerKey
+            .FloroRanchCardRedDot, (LocalStorage_1.LocalStorage.GetPlayer(e) ?? new Set)
+            .has(t.Id)))
     }
     MarkUnlockDataAsViewed(t) {
         var e, o;
-        this.JUp && !t.IsDefaultUnlock && t.IsUnLock && (e = 1 === t.Type ? LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchToyRedDot : LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardRedDot, (o = LocalStorage_1.LocalStorage.GetPlayer(e) ?? new Set).has(t.Id) || (o.add(t.Id), LocalStorage_1.LocalStorage.SetPlayer(e, o)))
+        this.JUp && !t.IsDefaultUnlock && t.IsUnLock && (e = 1 === t.Type ? LocalStorageDefine_1
+            .ELocalStoragePlayerKey.FloroRanchToyRedDot : LocalStorageDefine_1.ELocalStoragePlayerKey
+            .FloroRanchCardRedDot, (o = LocalStorage_1.LocalStorage.GetPlayer(e) ?? new Set)
+            .has(t.Id) || (o.add(t.Id), LocalStorage_1.LocalStorage.SetPlayer(e, o)))
     }
     IsRaceItemHasRedDot(t) {
-        return !!this.JUp && !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchRaceRedDot) ?? new Set).has(t)
+        return !!this.JUp && !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .FloroRanchRaceRedDot) ?? new Set)
+            .has(t)
     }
     IsOtherRaceHasRedDot(t) {
         if (this.JUp)
@@ -148,7 +205,9 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
                 var a = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(e);
                 if (a && !t.includes(e) && !a.IsCommon)
                     if (!o.IsDefaultUnlock && o.IsUnLock)
-                        if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchRaceRedDot) ?? new Set).has(e)) return !0
+                        if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                                .FloroRanchRaceRedDot) ?? new Set)
+                            .has(e)) return !0
             }
         return !1
     }
@@ -157,38 +216,50 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateFloroRanchToyData(t) {
         var e, o = this.zUp.get(t.Z4n);
-        o ? o.UpdateInfo(t.MT_, t.dEu) : (o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyData(t.Z4n)) && ((e = new FloroRanchUnlockToyData_1.FloroRanchUnlockToyData(t.Z4n, t.MT_, t.dEu)).SetToyData(o), this.zUp.set(t.Z4n, e))
+        o ? o.UpdateInfo(t.MT_, t.dEu) : (o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyData(t
+            .Z4n)) && ((e = new FloroRanchUnlockToyData_1.FloroRanchUnlockToyData(t.Z4n, t.MT_, t.dEu))
+            .SetToyData(o), this.zUp.set(t.Z4n, e))
     }
     IsToyUnlocked(t) {
-        return this.zUp.get(t)?.IsUnLock ?? !1
+        return this.zUp.get(t)
+            ?.IsUnLock ?? !1
     }
     GetToyUnlockData(t) {
         return this.zUp.get(t)
     }
     GetToyConditionText(t) {
-        t = this.zUp.get(t)?.ConditionId ?? 0;
+        t = this.zUp.get(t)
+            ?.ConditionId ?? 0;
         return t <= 0 ? "" : LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t) ?? ""
     }
     GetFloroRanchToyDataList() {
-        return [...ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyDataMap().values()].sort((t, e) => {
+        return [...ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyDataMap()
+            .values()
+        ].sort((t, e) => {
             var o = this.IsToyUnlocked(t.Id);
-            return o !== this.IsToyUnlocked(e.Id) ? o ? -1 : 1 : t.GetRarity() !== e.GetRarity() ? t.GetRarity() - e.GetRarity() : t.IsAdaptAllRace !== e.IsAdaptAllRace ? t.IsAdaptAllRace ? -1 : 1 : t.Id - e.Id
+            return o !== this.IsToyUnlocked(e.Id) ? o ? -1 : 1 : t.GetRarity() !== e.GetRarity() ? t
+                .GetRarity() - e.GetRarity() : t.IsAdaptAllRace !== e.IsAdaptAllRace ? t
+                .IsAdaptAllRace ? -1 : 1 : t.Id - e.Id
         })
     }
     IsToyHasRedDot() {
         if (this.JUp)
             for (var [t, e] of this.zUp)
                 if (!e.IsDefaultUnlock && e.IsUnLock)
-                    if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchToyRedDot) ?? new Set).has(t)) return !0;
+                    if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                            .FloroRanchToyRedDot) ?? new Set)
+                        .has(t)) return !0;
         return !1
     }
     cnu() {
-        for (const a of ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchDungeonConfigList(this.Id)) {
+        for (const a of ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchDungeonConfigList(this
+            .Id)) {
             var t = new FloroRanchDungeonData_1.FloroRanchDungeonData(a);
             this.snu.set(a.Id, t);
             for (const i of a.SubInsList) {
                 var e, o = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchSubDungeonConfig(i);
-                void 0 !== o && ((e = new FloroRanchSubDungeonData_1.FloroRanchSubDungeonData(o)).SetInstanceId(a.Id), this.anu.set(o.Id, e), t.PushSubDungeonData(e))
+                void 0 !== o && ((e = new FloroRanchSubDungeonData_1.FloroRanchSubDungeonData(o))
+                    .SetInstanceId(a.Id), this.anu.set(o.Id, e), t.PushSubDungeonData(e))
             }
         }
     }
@@ -211,7 +282,8 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateFloroRanchSubDungeon(t, e = !0) {
         var o = this.GetFloroRanchSubDungeonData(t.Z4n);
-        void 0 !== o && (o.UpdateUnLockState(t.MT_), o.ConditionId = t.dEu, o.IsFinished = t.eE_, e) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        void 0 !== o && (o.UpdateUnLockState(t.MT_), o.ConditionId = t.dEu, o.IsFinished = t.eE_, e) &&
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     UpdateFloroRanchSubDungeonRedDot(t) {
         if (this.JUp)
@@ -248,7 +320,8 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
         }
     }
     GetFloroRanchDungeonDataList() {
-        return this.UAu || (this.UAu = [...this.snu.values()], this.UAu.sort((t, e) => t.SortId - e.SortId)), this.UAu
+        return this.UAu || (this.UAu = [...this.snu.values()], this.UAu.sort((t, e) => t.SortId - e.SortId)),
+            this.UAu
     }
     GetFloroRanchSubDungeonDataList() {
         return this.ynu || (this.ynu = [...this.anu.values()], this.ynu.sort((t, e) => t.Id - e.Id)), this.ynu
@@ -270,9 +343,11 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
         return e
     }
     dnu() {
-        for (const e of ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTechnologyConfigList(this.Id)) {
+        for (const e of ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTechnologyConfigList(this
+                .Id)) {
             var t = new FloroRanchTechnologyData_1.FloroRanchTechnologyData(e);
-            this.hnu.set(e.Id, t), this.T3u.push(t), this.WUu[t.Column] || (this.WUu[t.Column] = []), this.WUu[t.Column].push(t)
+            this.hnu.set(e.Id, t), this.T3u.push(t), this.WUu[t.Column] || (this.WUu[t.Column] = []), this.WUu[t
+                .Column].push(t)
         }
         for (const o of this.WUu) o?.sort((t, e) => t.Row - e.Row);
         this.T3u.sort((t, e) => t.Id - e.Id)
@@ -306,7 +381,8 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
     }
     IsPreNodeAllUnlock(t) {
         for (const e of t.PreNode)
-            if (!this.GetFloroRanchTechnologyData(e)?.IsUnLock) return !1;
+            if (!this.GetFloroRanchTechnologyData(e)
+                ?.IsUnLock) return !1;
         return !0
     }
     HasAnyTechPointCanUnlock() {
@@ -325,7 +401,8 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
     UEu() {
         for (const o of ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTaskConfigList(this.Id)) {
             var t, e = new FloroRanchTaskData_1.FloroRanchTaskData(o);
-            e.IsLimitTime ? (this.wEu.set(o.Id, e), (t = this.AEu.get(e.TabType) ?? []).push(e), this.AEu.set(e.TabType, t)) : this.LEu.set(o.Id, e)
+            e.IsLimitTime ? (this.wEu.set(o.Id, e), (t = this.AEu.get(e.TabType) ?? [])
+                .push(e), this.AEu.set(e.TabType, t)) : this.LEu.set(o.Id, e)
         }
     }
     FEu(t) {
@@ -333,7 +410,9 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateFloroRanchTaskData(t, e = !0) {
         var o = this.GetFloroRanchTaskData(t.s5n);
-        void 0 !== o && (o.Status = ActivityCommonDefine_1.taskStateResolver[t.H6n], o.Current = t.lMs, o.Target = t.j6n, e) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        void 0 !== o && (o.Status = ActivityCommonDefine_1.taskStateResolver[t.H6n], o.Current = t.lMs, o
+            .Target = t.j6n, e) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot, this.Id)
     }
     GetFloroRanchTaskData(t) {
         let e = this.wEu.get(t);
@@ -355,7 +434,8 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
         return o
     }
     UpdateTaskRewardStatus(t) {
-        for (const e of t) this.GetFloroRanchTaskData(e).Status = 2;
+        for (const e of t) this.GetFloroRanchTaskData(e)
+            .Status = 2;
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     GetPermanentRewardProgress() {
@@ -428,16 +508,19 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
         }
     }
     kAu() {
-        this.BAu = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchActivityConfig(this.Id), this.ActivityDataType = this.BAu.ActivityType
+        this.BAu = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchActivityConfig(this.Id), this
+            .ActivityDataType = this.BAu.ActivityType
     }
     GetFloroRanchParamConfig() {
         return this.BAu
     }
     GetVoiceCharacterType() {
-        return 1 !== this.ActivityDataType ? 0 : 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? 1 : 2
+        return 1 !== this.ActivityDataType ? 0 : 0 === ModelManager_1.ModelManager.PlayerInfoModel
+            .GetPlayerGender() ? 1 : 2
     }
     get CardLimitCount() {
-        return this.GetFloroRanchParamConfig().AnimalNumLimit
+        return this.GetFloroRanchParamConfig()
+            .AnimalNumLimit
     }
     IsInLimitTime() {
         var t = TimeUtil_1.TimeUtil.GetServerTime();
@@ -454,11 +537,14 @@ class FloroRanchActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetUnlockNum(t) {
         let e = 0;
-        for (const o of (0 === t ? this.QUp : this.zUp).values()) o.IsUnLock && (e += 1);
+        for (const o of (0 === t ? this.QUp : this.zUp)
+                .values()) o.IsUnLock && (e += 1);
         return e
     }
     GetTotalNum(t) {
-        return (0 === t ? ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardDataMap() : ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyDataMap()).size
+        return (0 === t ? ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardDataMap() :
+                ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyDataMap())
+            .size
     }
     GetHandBookProgress() {
         return this.GetUnlockNum(0) + this.GetUnlockNum(1) + "/" + (this.GetTotalNum(0) + this.GetTotalNum(1))

@@ -8,7 +8,9 @@ const Global_1 = require("../../Global"),
 class LevelConditionCheckCharacterVehicleTagByEvent extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, a, ...r) {
         var l;
-        return !(r[2] >= r[3] || !(l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || (r = r[0]) !== l.Id && (!(l = Global_1.Global.BaseCharacter?.CharacterActorComponent) || !(l = l.Entity.CheckGetComponent(246)) || r !== l.VehicleEntity?.Id))
+        return !(r[2] >= r[3] || !(l = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || (r = r[
+            0]) !== l.Id && (!(l = Global_1.Global.BaseCharacter?.CharacterActorComponent) || !(l = l
+            .Entity.CheckGetComponent(246)) || r !== l.VehicleEntity?.Id))
     }
 }
 exports.LevelConditionCheckCharacterVehicleTagByEvent = LevelConditionCheckCharacterVehicleTagByEvent;

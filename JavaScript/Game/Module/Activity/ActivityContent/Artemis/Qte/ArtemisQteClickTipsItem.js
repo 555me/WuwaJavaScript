@@ -29,7 +29,8 @@ class ArtemisQteClickTipsItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(this.yct)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe
+            .BindSequenceCloseEvent(this.yct)
     }
     OnBeforeHide() {
         this.InProgressType = 0
@@ -38,7 +39,8 @@ class ArtemisQteClickTipsItem extends UiPanelBase_1.UiPanelBase {
         this.SPe?.Clear(), this.SPe = void 0
     }
     Gti(e) {
-        this.SPe.GetCurrentSequence() === e ? this.SPe.ReplaySequenceByKey(e) : (this.SPe.StopPlayingSequence(!1, !0), this.SPe.PlayLevelSequenceByName(e, !1)), this.SetActive(!0)
+        this.SPe.GetCurrentSequence() === e ? this.SPe.ReplaySequenceByKey(e) : (this.SPe.StopPlayingSequence(!
+            1, !0), this.SPe.PlayLevelSequenceByName(e, !1)), this.SetActive(!0)
     }
     ShowTip(e) {
         let i = "Success";

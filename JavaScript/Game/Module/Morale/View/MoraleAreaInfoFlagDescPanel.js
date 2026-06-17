@@ -23,7 +23,8 @@ class MoraleAreaInfoFlagDescPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdateDesc(e) {
-        this.GetText(2)?.ShowTextNew(e)
+        this.GetText(2)
+            ?.ShowTextNew(e)
     }
 }
 exports.MoraleAreaInfoFlagDescPanel = MoraleAreaInfoFlagDescPanel;

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionModifySceneItemAttributeTag = exports.unionToUnionModifySceneItemAttributeTag = exports.UnionModifySceneItemAttributeTag = void 0;
+        value: !0
+    }), exports.unionListToUnionModifySceneItemAttributeTag = exports.unionToUnionModifySceneItemAttributeTag = exports
+    .UnionModifySceneItemAttributeTag = void 0;
 const modify_self_scene_item_attribute_tag_js_1 = require("../fb-action/modify-self-scene-item-attribute-tag.js"),
     modify_target_scene_item_attribute_tag_js_1 = require("../fb-action/modify-target-scene-item-attribute-tag.js");
 var UnionModifySceneItemAttributeTag;
@@ -30,7 +31,11 @@ function unionListToUnionModifySceneItemAttributeTag(e, t, i) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.ModifySelfSceneItemAttributeTag = 1] = "ModifySelfSceneItemAttributeTag", e[e.ModifyTargetSceneItemAttributeTag = 2] = "ModifyTargetSceneItemAttributeTag"
-}(UnionModifySceneItemAttributeTag = exports.UnionModifySceneItemAttributeTag || (exports.UnionModifySceneItemAttributeTag = {})), exports.unionToUnionModifySceneItemAttributeTag = unionToUnionModifySceneItemAttributeTag, exports.unionListToUnionModifySceneItemAttributeTag = unionListToUnionModifySceneItemAttributeTag;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.ModifySelfSceneItemAttributeTag = 1] = "ModifySelfSceneItemAttributeTag", e[e
+        .ModifyTargetSceneItemAttributeTag = 2] = "ModifyTargetSceneItemAttributeTag"
+}(UnionModifySceneItemAttributeTag = exports.UnionModifySceneItemAttributeTag || (exports
+    .UnionModifySceneItemAttributeTag = {})), exports.unionToUnionModifySceneItemAttributeTag =
+    unionToUnionModifySceneItemAttributeTag, exports.unionListToUnionModifySceneItemAttributeTag =
+    unionListToUnionModifySceneItemAttributeTag;
 //# sourceMappingURL=union-modify-scene-item-attribute-tag.js.map

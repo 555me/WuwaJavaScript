@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbLinearOverRangeCameraShake = void 0;
 class FbLinearOverRangeCameraShake {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.eAh = !1, this.tAh = 0, this.iAh = !1, this.rAh = 0, this.oAh = !1, this.nAh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.eAh = !1, this.tAh = 0, this.iAh = !1, this
+            .rAh = 0, this.oAh = !1, this.nAh = 0
     }
     static Create(t) {
         if (t) return new FbLinearOverRangeCameraShake(t)

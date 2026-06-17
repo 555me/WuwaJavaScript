@@ -23,8 +23,10 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
             var i = ModelManager_1.ModelManager.PinballModel.ActivityData;
             if (i) {
                 var t = e.Dwu,
-                    t = (t && (i.UpdateTaskData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, i.Id)), e.oNC),
-                    t = (t && (i.UpdateLevelData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, i.Id)), e.sNC?.fUs);
+                    t = (t && (i.UpdateTaskData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                        .RefreshCommonActivityRedDot, i.Id)), e.oNC),
+                    t = (t && (i.UpdateLevelData(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                        .RefreshCommonActivityRedDot, i.Id)), e.sNC?.fUs);
                 if (t && 0 < t.length)
                     for (const n of t) i.UpdateRoleByServerData(n);
                 t = e.nNC?.rNC;
@@ -35,11 +37,15 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
             }
         }, this.v3p = e => {
             var i, t = ModelManager_1.ModelManager.PinballModel?.ActivityData;
-            t && (i = t.GetPreGuideQuestIds())?.length && (0 === e || i.includes(e)) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)
-        }, this.ZQC = () => !!this.CheckInPinballBattleDungeon() && (ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon(), !0)
+            t && (i = t.GetPreGuideQuestIds())
+                ?.length && (0 === e || i.includes(e)) && EventSystem_1.EventSystem.Emit(EventDefine_1
+                    .EEventName.RefreshCommonActivityRedDot, t.Id)
+        }, this.ZQC = () => !!this.CheckInPinballBattleDungeon() && (ControllerHolder_1.ControllerHolder
+            .InstanceDungeonEntranceController.LeaveInstanceDungeon(), !0)
     }
     e$p() {
-        return !!ModelManager_1.ModelManager.GameModeModel?.IsMulti && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PinballMultiTips"), !0)
+        return !!ModelManager_1.ModelManager.GameModeModel?.IsMulti && (ScrollingTipsController_1
+            .ScrollingTipsController.ShowTipsByTextId("PinballMultiTips"), !0)
     }
     OnRegisterNetEvent() {
         Net_1.Net.Register(19600, this.A4C)
@@ -60,7 +66,10 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
         var n, r = new Protocol_1.Aki.Protocol.XwC,
             r = (r.Q6n = i, r.dPC = t, await Net_1.Net.CallAsync(25825, r));
         if (r) {
-            if (r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return (n = ModelManager_1.ModelManager.PinballModel.GetActivityDataByActivityId(e)) && (n = n.GetRoleData(i)) && (n.SetLevel(n.GetLevel() + t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballRoleLevelUp, e, i, t)), !0;
+            if (r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return (n = ModelManager_1.ModelManager.PinballModel
+                .GetActivityDataByActivityId(e)) && (n = n.GetRoleData(i)) && (n.SetLevel(n.GetLevel() +
+                t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballRoleLevelUp, e,
+                i, t)), !0;
             ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 27203)
         }
         return !1
@@ -68,7 +77,12 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
     async PinballWeaponWearRequestAsync(e, i, t) {
         var n, r, o = new Protocol_1.Aki.Protocol.ZwC,
             o = (o.Q6n = i, o.gPC = t, await Net_1.Net.CallAsync(26919, o));
-        return !(!o || (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 19443), 1) : !(o = ModelManager_1.ModelManager.PinballModel.GetActivityDataByActivityId(e)) || !(e = o.GetRoleData(i)) || (n = e.GetWeaponData(), !(t = o.GetWeaponDataByIncId(t))) || ((o = 0 < (r = t.RoleId) ? o.GetRoleData(r) : void 0) && o.SetWeaponData(n), e.SetWeaponData(t), t.RoleId = i, n && (n.RoleId = r), 0)))
+        return !(!o || (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 19443), 1) : !(o = ModelManager_1
+                .ModelManager.PinballModel.GetActivityDataByActivityId(e)) || !(e = o.GetRoleData(i)) ||
+            (n = e.GetWeaponData(), !(t = o.GetWeaponDataByIncId(t))) || ((o = 0 < (r = t.RoleId) ? o
+                    .GetRoleData(r) : void 0) && o.SetWeaponData(n), e.SetWeaponData(t), t.RoleId = i,
+                n && (n.RoleId = r), 0)))
     }
     OnOpenView(e) {}
     OnGetActivityResource(e) {
@@ -131,18 +145,27 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
         for (const t of e) i.mPC.push(t);
         e = await Net_1.Net.CallAsync(21246, i);
         if (e) {
-            if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return ModelManager_1.ModelManager.PinballModel?.RemoveWeaponData(i.mPC), e;
+            if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return ModelManager_1.ModelManager.PinballModel
+                ?.RemoveWeaponData(i.mPC), e;
             ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23892)
         }
     }
     RequestWeaponLock(i, t) {
         var e = Protocol_1.Aki.Protocol.hns.create();
         e.b9n = i, e.q9n = t ? 1 : 2, Net_1.Net.Call(29074, e, e => {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19115) : (t ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemLockSuccess") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemUnlockSuccess"), ModelManager_1.ModelManager.PinballModel?.GetWeaponDataByIncId(i)?.SetIsLock(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballWeaponLockChanged, i, t)))
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19115) : (t ?
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(
+                        "ItemLockSuccess") : ScrollingTipsController_1.ScrollingTipsController
+                    .ShowTipsById("ItemUnlockSuccess"), ModelManager_1.ModelManager.PinballModel
+                    ?.GetWeaponDataByIncId(i)
+                    ?.SetIsLock(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                        .OnPinballWeaponLockChanged, i, t)))
         })
     }
     OpenPinballSmallConfirmBoxView(e) {
-        e.CustomPopType = 15, e.CustomResourceId = "UiItem_ComConfirmPopup", ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+        e.CustomPopType = 15, e.CustomResourceId = "UiItem_ComConfirmPopup", ControllerHolder_1.ControllerHolder
+            .ConfirmBoxController.ShowConfirmBoxNew(e)
     }
     ShowBossTips(e) {
         e = {
@@ -154,7 +177,8 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
     }
     ShowFailureTips(i) {
         this.NWp();
-        var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.WorldConfigCache?.SettleDelay ?? 0;
+        var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.WorldConfigCache
+            ?.SettleDelay ?? 0;
         TimerSystem_1.TimerSystem.Delay(() => {
             var e = {
                 CloseCallback: i,
@@ -174,7 +198,8 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
     }
     ShowSuccessTips(i) {
         this.NWp();
-        var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.WorldConfigCache?.SettleDelay ?? 0;
+        var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.WorldConfigCache
+            ?.SettleDelay ?? 0;
         TimerSystem_1.TimerSystem.Delay(() => {
             var e = {
                 CloseCallback: i,
@@ -185,7 +210,8 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
         }, e)
     }
     NWp() {
-        UiManager_1.UiManager.GetViewByName("CommonGameMainView")?.SetMaskItemActive(!0)
+        UiManager_1.UiManager.GetViewByName("CommonGameMainView")
+            ?.SetMaskItemActive(!0)
     }
     ShowBossSkillTips(e) {
         e = {
@@ -213,7 +239,8 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
         UiManager_1.UiManager.OpenView("PinballWaveStartTipsView", e)
     }
     WLp(e) {
-        return ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.WorldConfigCache?.TipsTime?.get(e)
+        return ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.WorldConfigCache
+            ?.TipsTime?.get(e)
     }
     r6C(e) {
         if (e instanceof PinballActivityData_1.PinballActivityData) return e
@@ -231,7 +258,8 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
             if (0 !== e.length) {
                 i = Protocol_1.Aki.Protocol.KwC.create(), i = (i.B6n = e, await Net_1.Net.CallAsync(26314, i));
                 if (i)
-                    if (i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 26540);
+                    if (i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder
+                        .ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 26540);
                     else {
                         for (const o of e) {
                             var r = n.GetTaskDataById(o),
@@ -243,14 +271,20 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
                                 };
                             n.UpdateTaskData(r)
                         }
-                        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, n.Id), t?.()
+                        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, n
+                            .Id), t?.()
                     }
             }
         }
     }
     async RequestRankDataList(e) {
         var i, e = this.r6C(e);
-        e && (i = Protocol_1.Aki.Protocol.tPC.create(), i = await Net_1.Net.CallAsync(20048, i)) && (i.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_PinballTowerRankCd ? i.CPC && e.SetMyRankData(i.CPC) : i.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_PinballNoFriend || i.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_PinballRankDataEmpty ? (e.SetRankDataList([]), e.SetMyRankData(void 0)) : i.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e.SetRankDataList(i.fPC || []), i.CPC) && e.SetMyRankData(i.CPC))
+        e && (i = Protocol_1.Aki.Protocol.tPC.create(), i = await Net_1.Net.CallAsync(20048, i)) && (i.Q4n ===
+            Protocol_1.Aki.Protocol.Q4n.Proto_PinballTowerRankCd ? i.CPC && e.SetMyRankData(i.CPC) : i
+            .Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_PinballNoFriend || i.Q4n === Protocol_1.Aki.Protocol
+            .Q4n.Proto_PinballRankDataEmpty ? (e.SetRankDataList([]), e.SetMyRankData(void 0)) : i.Q4n ===
+            Protocol_1.Aki.Protocol.Q4n.KRs && (e.SetRankDataList(i.fPC || []), i.CPC) && e.SetMyRankData(i
+                .CPC))
     }
     async RequestMyRankData(e) {
         await this.RequestRankDataList(e)
@@ -261,18 +295,26 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
     }
     CheckInPinballBattleDungeon() {
         var e;
-        return !(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e))) || 45 !== e.InstSubType)
+        return !(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || (e = ModelManager_1
+            .ModelManager.CreatureModel.GetInstanceId(), !(e = ConfigManager_1.ConfigManager
+                .InstanceDungeonConfig.GetConfig(e))) || 45 !== e.InstSubType)
     }
     CheckToSetRoleRedDotAsRead(e, i) {
-        return !!ModelManager_1.ModelManager.PinballModel.GetRoleRedDot(e, i) && (this.SetRoleRedDotAsRead(e, i), !0)
+        return !!ModelManager_1.ModelManager.PinballModel.GetRoleRedDot(e, i) && (this.SetRoleRedDotAsRead(e,
+            i), !0)
     }
     SetRoleRedDotAsRead(e, i) {
         var t = ModelManager_1.ModelManager.ActivityModel,
             n = ModelManager_1.ModelManager.PinballModel.GetActivityDataByActivityId(e);
-        n && (n = n.GetRoleData(i)) && (n = n.GetConfig()) && (n = n.SubId, t.SaveActivityData(e, n, PinballDefine_1.PINBALL_ACTIVITY_CACHE_KEY2_ROLE_RED_DOT, PinballDefine_1.PINBALL_ACTIVITY_CACHE_KEY3_ROLE, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPinballRoleRedDot, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e))
+        n && (n = n.GetRoleData(i)) && (n = n.GetConfig()) && (n = n.SubId, t.SaveActivityData(e, n,
+            PinballDefine_1.PINBALL_ACTIVITY_CACHE_KEY2_ROLE_RED_DOT, PinballDefine_1
+            .PINBALL_ACTIVITY_CACHE_KEY3_ROLE, 1), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.RefreshPinballRoleRedDot, i), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.RefreshCommonActivityRedDot, e))
     }
     OpenBubbleView(e) {
-        UiManager_1.UiManager.IsViewOpen("PinballBubbleView") ? e.SetResult() : UiManager_1.UiManager.OpenView("PinballBubbleView", e)
+        UiManager_1.UiManager.IsViewOpen("PinballBubbleView") ? e.SetResult() : UiManager_1.UiManager.OpenView(
+            "PinballBubbleView", e)
     }
 }
 exports.PinballController = PinballController;

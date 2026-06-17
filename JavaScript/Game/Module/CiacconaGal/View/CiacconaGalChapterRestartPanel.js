@@ -13,7 +13,10 @@ const UE = require("ue"),
 class CiacconaGalChapterRestartChoiceItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.eTt = () => {
-            1 === this.Pe.Type ? ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenGalViewByStepId(this.Pe.ChapterData.BranchingStepId, this.Pe.ChapterData.Id, "CiacconaGalChapterView") : ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenGalViewByChapterId(this.Pe.ChapterData.Id, "CiacconaGalChapterView")
+            1 === this.Pe.Type ? ControllerHolder_1.ControllerHolder.CiacconaGalController
+                .OpenGalViewByStepId(this.Pe.ChapterData.BranchingStepId, this.Pe.ChapterData.Id,
+                    "CiacconaGalChapterView") : ControllerHolder_1.ControllerHolder.CiacconaGalController
+                .OpenGalViewByChapterId(this.Pe.ChapterData.Id, "CiacconaGalChapterView")
         }
     }
     OnRegisterComponent() {
@@ -26,7 +29,8 @@ class CiacconaGalChapterRestartChoiceItem extends GridProxyAbstract_1.GridProxyA
         ]
     }
     Refresh(e) {
-        this.Pe = e, this.GetSprite(1).SetUIActive(1 === this.Pe.Type), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.Pe.Desc)
+        this.Pe = e, this.GetSprite(1)
+            .SetUIActive(1 === this.Pe.Type), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.Pe.Desc)
     }
 }
 class CiacconaGalChapterRestartPanel extends UiPanelBase_1.UiPanelBase {
@@ -54,7 +58,8 @@ class CiacconaGalChapterRestartPanel extends UiPanelBase_1.UiPanelBase {
                 Desc: CiacconaGalDefine_1.TEXT_CIACCONA_BTN_RESTART_FROM_BRANCHING,
                 ChapterData: this.vxc
             },
-            t = (this.eGe.RefreshByData([t, e]), CiacconaGalTextConfig_1.CiacconaGalTextConfig.GetTextId(CiacconaGalDefine_1.TEXT_ID_CIACCONA_RESTART_INTERNAL_TITLE));
+            t = (this.eGe.RefreshByData([t, e]), CiacconaGalTextConfig_1.CiacconaGalTextConfig.GetTextId(
+                CiacconaGalDefine_1.TEXT_ID_CIACCONA_RESTART_INTERNAL_TITLE));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t)
     }
 }

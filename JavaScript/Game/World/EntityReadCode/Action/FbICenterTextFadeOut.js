@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbICenterTextFadeOut = void 0;
 class FbICenterTextFadeOut {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.mch = !1, this.Cch = 0, this.pch = !1, this.vch = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.mch = !1, this.Cch = 0, this.pch = !1, this
+            .vch = 0
     }
     static Create(t) {
         if (t) return new FbICenterTextFadeOut(t)

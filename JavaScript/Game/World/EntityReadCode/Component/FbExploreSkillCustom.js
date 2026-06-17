@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbExploreSkillCustom {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.GWh = !1, this.OWh = 0, this.L_h = !1, this.A_h = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.GWh = !1, this.OWh = 0, this.L_h = !1, this
+            .A_h = void 0
     }
     static Create(t) {
         if (t) return new FbExploreSkillCustom(t)

@@ -26,7 +26,8 @@ class MotorcycleDiyPresetStickerItem extends GridProxyAbstract_1.GridProxyAbstra
     }
     SetEnableClick(t) {
         t = t ? 0 : 2;
-        this.GetExtendToggle(0).SetToggleState(t, !1)
+        this.GetExtendToggle(0)
+            .SetToggleState(t, !1)
     }
     Refresh(t, i, e) {
         this.Pe = t;
@@ -37,8 +38,14 @@ class MotorcycleDiyPresetStickerItem extends GridProxyAbstract_1.GridProxyAbstra
             a = this.GetItem(4),
             n = this.GetSprite(5),
             c = this.GetItem(6),
-            s = (s.SetToggleState(2), r.SetUIActive(!1), h.SetUIActive(!1), a.SetUIActive(!1), n.SetUIActive(!1), c.SetUIActive(t.HasChange), ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(t.Part));
-        this.SetTextureByPath(s.Icon, o), t.ItemId <= 0 ? a.SetUIActive(!0) : (c = (h = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(t.ItemId)).QualityId, s = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(c), r.SetUIActive(!0), n.SetUIActive(!0), this.SetSpriteByPath(s.Path, n, !1), this.SetTextureByPath(h.StickerIconPath, r))
+            s = (s.SetToggleState(2), r.SetUIActive(!1), h.SetUIActive(!1), a.SetUIActive(!1), n.SetUIActive(!
+                1), c.SetUIActive(t.HasChange), ConfigManager_1.ConfigManager.MotorDiyConfig
+                .GetMotorStickerPartConfig(t.Part));
+        this.SetTextureByPath(s.Icon, o), t.ItemId <= 0 ? a.SetUIActive(!0) : (c = (h = ConfigManager_1
+                .ConfigManager.MotorDiyConfig.GetMotorStickerConfig(t.ItemId))
+            .QualityId, s = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorQualityConfig(c), r
+            .SetUIActive(!0), n.SetUIActive(!0), this.SetSpriteByPath(s.Path, n, !1), this.SetTextureByPath(
+                h.StickerIconPath, r))
     }
 }
 exports.MotorcycleDiyPresetStickerItem = MotorcycleDiyPresetStickerItem;

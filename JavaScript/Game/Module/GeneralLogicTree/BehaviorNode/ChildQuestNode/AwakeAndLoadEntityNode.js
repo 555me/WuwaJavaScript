@@ -14,7 +14,9 @@ class AwakeAndLoadEntityNode extends TickBehaviorNode_1.TickBehaviorNode {
         }
     }
     OnCreate(e) {
-        return !!super.OnCreate(e) && (e = e.Condition).Type === IQuest_1.EChildQuest.AwakeAndLoadEntity && (this.fLe = e.EntityIds, this.IntervalTime = 1e3, this.pzd = e.IsWaitForShow ?? !1, !0)
+        return !!super.OnCreate(e) && (e = e.Condition)
+            .Type === IQuest_1.EChildQuest.AwakeAndLoadEntity && (this.fLe = e.EntityIds, this.IntervalTime =
+                1e3, this.pzd = e.IsWaitForShow ?? !1, !0)
     }
     OnTick() {
         if (0 === this.GAc) {
@@ -28,13 +30,19 @@ class AwakeAndLoadEntityNode extends TickBehaviorNode_1.TickBehaviorNode {
                             if (t && !t.LoadingBaseConfigFinish) return;
                             t = e.Entity.GetComponent(218);
                             if (this.pzd && t && !t.GetIsSceneInteractionLoadCompleted()) return
-                        } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18, "GeneralLogicTree.AwakeAndLoadEntityNode AOI范围外的实体", ["TreeConfigId", this.TreeConfigId], ["NodeId", this.NodeId], ["pbDataId", i])
-                    } else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 18, "GeneralLogicTree.AwakeAndLoadEntityNode 找不到实体配置", ["entityId", i]);
+                        } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18,
+                            "GeneralLogicTree.AwakeAndLoadEntityNode AOI范围外的实体", ["TreeConfigId", this
+                                .TreeConfigId
+                            ], ["NodeId", this.NodeId], ["pbDataId", i])
+                    } else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 18,
+                        "GeneralLogicTree.AwakeAndLoadEntityNode 找不到实体配置", ["entityId", i]);
             this._Qa()
         }
     }
     _Qa() {
-        this.Blackboard.ContainTag(6) || this.Blackboard.IsSuspend() || (this.uQa(), GeneralLogicTreeController_1.GeneralLogicTreeController.RequestSubmitAwakeAndLoadEntityNode(this.Context, this.lQa))
+        this.Blackboard.ContainTag(6) || this.Blackboard.IsSuspend() || (this.uQa(),
+            GeneralLogicTreeController_1.GeneralLogicTreeController.RequestSubmitAwakeAndLoadEntityNode(this
+                .Context, this.lQa))
     }
     uQa() {
         this.GAc = 1

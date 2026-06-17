@@ -56,7 +56,8 @@ class StrengthItemForAimisi extends StrengthItem_1.StrengthItem {
     OnAddEntityEvents() {}
     SetNormal(e) {
         var t, i;
-        this.IsNormalState !== e && (this.IsNormalState = e, t = this.GetSprite(1), i = this.GetSprite(0), t.IsUIActiveSelf() === e && t.SetUIActive(!e), t.IsUIActiveSelf() !== e) && i.SetUIActive(e)
+        this.IsNormalState !== e && (this.IsNormalState = e, t = this.GetSprite(1), i = this.GetSprite(0), t
+            .IsUIActiveSelf() === e && t.SetUIActive(!e), t.IsUIActiveSelf() !== e) && i.SetUIActive(e)
     }
 }
 exports.StrengthItemForAimisi = StrengthItemForAimisi;

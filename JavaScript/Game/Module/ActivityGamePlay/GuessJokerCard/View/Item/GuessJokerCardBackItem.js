@@ -12,10 +12,14 @@ class GuessJokerCardBackItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1)
+        this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
-        this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1)
+        this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1)
     }
 }
 exports.GuessJokerCardBackItem = GuessJokerCardBackItem;

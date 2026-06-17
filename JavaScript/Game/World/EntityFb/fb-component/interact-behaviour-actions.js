@@ -12,10 +12,12 @@ class InteractBehaviourActions {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsInteractBehaviourActions(t, i) {
-        return (i || new InteractBehaviourActions).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InteractBehaviourActions)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInteractBehaviourActions(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InteractBehaviourActions).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InteractBehaviourActions)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class InteractBehaviourActions {
     }
     actions(t, i) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class InteractBehaviourActions {
         return t.endObject()
     }
     static createInteractBehaviourActions(t, i, e) {
-        return InteractBehaviourActions.startInteractBehaviourActions(t), InteractBehaviourActions.addType(t, i), InteractBehaviourActions.addActions(t, e), InteractBehaviourActions.endInteractBehaviourActions(t)
+        return InteractBehaviourActions.startInteractBehaviourActions(t), InteractBehaviourActions.addType(t, i),
+            InteractBehaviourActions.addActions(t, e), InteractBehaviourActions.endInteractBehaviourActions(t)
     }
 }
 exports.InteractBehaviourActions = InteractBehaviourActions;

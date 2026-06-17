@@ -11,10 +11,12 @@ class ItemChangeAdsorbateState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsItemChangeAdsorbateState(t, e) {
-        return (e || new ItemChangeAdsorbateState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ItemChangeAdsorbateState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsItemChangeAdsorbateState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ItemChangeAdsorbateState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ItemChangeAdsorbateState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startItemChangeAdsorbateState(t) {
         t.startObject(0)
@@ -23,7 +25,8 @@ class ItemChangeAdsorbateState {
         return t.endObject()
     }
     static createItemChangeAdsorbateState(t) {
-        return ItemChangeAdsorbateState.startItemChangeAdsorbateState(t), ItemChangeAdsorbateState.endItemChangeAdsorbateState(t)
+        return ItemChangeAdsorbateState.startItemChangeAdsorbateState(t), ItemChangeAdsorbateState
+            .endItemChangeAdsorbateState(t)
     }
 }
 exports.ItemChangeAdsorbateState = ItemChangeAdsorbateState;

@@ -33,13 +33,16 @@ class GuessJokerRoundPlayStage extends GuessJokerStageBase_1.GuessJokerStageBase
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuessJokerCardUpdateTaskData, this.cLf)
     }
     OnEnter() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "RoundPlay Stage OnEnter"), this.dLf(), this.g_u()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "RoundPlay Stage OnEnter"), this.dLf(),
+            this.g_u()
     }
     OnTick(e) {
-        this.CurrentTask && (this.CurrentTask.Tick(e), this.CurrentTask.IsFinished()) && (this.TaskList.shift(), this.CurrentTask = void 0, this.g_u())
+        this.CurrentTask && (this.CurrentTask.Tick(e), this.CurrentTask.IsFinished()) && (this.TaskList.shift(),
+            this.CurrentTask = void 0, this.g_u())
     }
     dLf() {
-        this.coc(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "RoundPlay Stage InitTaskList: " + this.TaskList.length)
+        this.coc(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78,
+            "RoundPlay Stage InitTaskList: " + this.TaskList.length)
     }
     coc() {
         for (const s of ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetTaskDataList()) {
@@ -49,7 +52,11 @@ class GuessJokerRoundPlayStage extends GuessJokerStageBase_1.GuessJokerStageBase
     }
     g_u() {
         var e;
-        this.CurrentTask || (0 === this.TaskList.length ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "RoundPlay Stage TryExecuteTask: No task") : (this.CurrentTask = this.TaskList[0], this.CurrentTask.Execute(), e = this.TaskList.map(e => e.constructor.name), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "猜鬼牌待执行Task列表: " + e.join(", "))))
+        this.CurrentTask || (0 === this.TaskList.length ? Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+            "GuessJokerCard", 78, "RoundPlay Stage TryExecuteTask: No task") : (this.CurrentTask = this
+            .TaskList[0], this.CurrentTask.Execute(), e = this.TaskList.map(e => e.constructor.name),
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "猜鬼牌待执行Task列表: " + e.join(
+                ", "))))
     }
     CreateTaskData(e) {
         let s = void 0;
@@ -83,17 +90,20 @@ class GuessJokerRoundPlayStage extends GuessJokerStageBase_1.GuessJokerStageBase
     mLf(e) {
         let s = void 0;
         var r = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.gvf);
-        return s = 0 === r ? new GuessJokerPlayerDrawCardTask_1.GuessJokerPlayerDrawCardTask : new GuessJokerAiDrawCardTask_1.GuessJokerAiDrawCardTask(e)
+        return s = 0 === r ? new GuessJokerPlayerDrawCardTask_1.GuessJokerPlayerDrawCardTask :
+            new GuessJokerAiDrawCardTask_1.GuessJokerAiDrawCardTask(e)
     }
     fLf(e) {
         let s = void 0;
         var r = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.fvf);
-        return s = 0 === r ? new GuessJokerPlayerPlayCardTask_1.GuessJokerPlayerPlayCardTask : new GuessJokerAiPlayCardTask_1.GuessJokerAiPlayCardTask(e)
+        return s = 0 === r ? new GuessJokerPlayerPlayCardTask_1.GuessJokerPlayerPlayCardTask :
+            new GuessJokerAiPlayCardTask_1.GuessJokerAiPlayCardTask(e)
     }
     gLf(e) {
         let s = void 0;
         var r = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.PXm);
-        return s = new(0 === r ? GuessJokerPlayerSkillTriggerTask_1.GuessJokerPlayerSkillTriggerTask : GuessJokerAiSkillTriggerTask_1.GuessJokerAiSkillTriggerTask)(e)
+        return s = new(0 === r ? GuessJokerPlayerSkillTriggerTask_1.GuessJokerPlayerSkillTriggerTask :
+            GuessJokerAiSkillTriggerTask_1.GuessJokerAiSkillTriggerTask)(e)
     }
 }
 exports.GuessJokerRoundPlayStage = GuessJokerRoundPlayStage;

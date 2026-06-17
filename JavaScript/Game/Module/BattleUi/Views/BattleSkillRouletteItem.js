@@ -23,10 +23,14 @@ class BattleSkillRouletteItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(0);
-        this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, await this.Qtt.CreateThenShowByActorAsync(e.GetOwner()), this.RefreshKeyItem(), this.RefreshVisible(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRouletteKeyChanged, this.Aah), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo)
+        this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, await this.Qtt.CreateThenShowByActorAsync(e
+            .GetOwner()), this.RefreshKeyItem(), this.RefreshVisible(), EventSystem_1.EventSystem.Add(
+            EventDefine_1.EEventName.BattleUiRouletteKeyChanged, this.Aah), EventSystem_1.EventSystem.Add(
+            EventDefine_1.EEventName.InputControllerChange, this.XBo)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRouletteKeyChanged, this.Aah), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRouletteKeyChanged, this.Aah),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo)
     }
     RefreshKeyItem() {
         var e = ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData;
@@ -38,7 +42,8 @@ class BattleSkillRouletteItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshVisible() {
         var e = ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData;
-        e.GetIsPressCombineButton() ? (e = "Gamepad_LeftShoulder" === e.RouletteKey || void 0 === e.RouletteKey && void 0 !== e.RouletteSecondKey, this.SetActive(e)) : this.SetActive(!1)
+        e.GetIsPressCombineButton() ? (e = "Gamepad_LeftShoulder" === e.RouletteKey || void 0 === e
+            .RouletteKey && void 0 !== e.RouletteSecondKey, this.SetActive(e)) : this.SetActive(!1)
     }
 }
 exports.BattleSkillRouletteItem = BattleSkillRouletteItem;

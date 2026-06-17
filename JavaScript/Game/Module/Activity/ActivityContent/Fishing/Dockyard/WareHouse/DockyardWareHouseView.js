@@ -16,7 +16,8 @@ const UE = require("ue"),
     DockyardTipsPanel_1 = require("../Tips/DockyardTipsPanel");
 class DockyardWareHouseView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.HXl = void 0, this.jYl = void 0, this.WXl = void 0, this.ii_ = void 0, this.S9_ = void 0, this.HLn = void 0, this.vQ_ = 1, this.oec = !1, this.nec = 0
+        super(...arguments), this.lqe = void 0, this.HXl = void 0, this.jYl = void 0, this.WXl = void 0, this
+            .ii_ = void 0, this.S9_ = void 0, this.HLn = void 0, this.vQ_ = 1, this.oec = !1, this.nec = 0
     }
     OnRegisterComponent() {
         this.QXl(), this.ComponentRegisterInfos = [
@@ -32,33 +33,47 @@ class DockyardWareHouseView extends UiTickViewBase_1.UiTickViewBase {
         this.HLn = this.OpenParam, this.HLn.RegisterView(this)
     }
     async $D_() {
-        await (new FishingCurrencyItem_1.FishingCurrencyItem).CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem", this.lqe.GetCostContent())
+        await (new FishingCurrencyItem_1.FishingCurrencyItem)
+        .CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem", this.lqe.GetCostContent())
     }
     async zDn() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.HLn.CloseClick), this.lqe.SetTitleByTextIdAndArgNew(this.HLn.ViewTitle), await this.$D_(), await this.lqe.SetCurrencyItemList([FishingDefine_1.FISHING_CURRENCY_ITEMID]);
-        for (const i of this.lqe.GetCurrencyItemList()) i.SetTextureClickCheckFunction(this.HLn.CheckCurrencyItemClick)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.HLn
+                .CloseClick), this.lqe.SetTitleByTextIdAndArgNew(this.HLn.ViewTitle), await this.$D_(),
+            await this.lqe.SetCurrencyItemList([FishingDefine_1.FISHING_CURRENCY_ITEMID]);
+        for (const i of this.lqe.GetCurrencyItemList()) i.SetTextureClickCheckFunction(this.HLn
+            .CheckCurrencyItemClick)
     }
     async $Xl() {
-        this.HXl = new DockyardBackpackPanel_1.DockyardBackpackPanel(this.HLn.BackpackPanelModel), await this.HXl.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.HXl = new DockyardBackpackPanel_1.DockyardBackpackPanel(this.HLn.BackpackPanelModel), await this
+            .HXl.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())
     }
     async OYl() {
-        this.jYl = new DockyardItemListPanel_1.DockyardItemListPanel, await this.jYl.CreateByActorAsync(this.GetItem(2).GetOwner(), this.HLn.ListPanelModel), this.AddChild(this.jYl)
+        this.jYl = new DockyardItemListPanel_1.DockyardItemListPanel, await this.jYl.CreateByActorAsync(this
+            .GetItem(2)
+            .GetOwner(), this.HLn.ListPanelModel), this.AddChild(this.jYl)
     }
     async XXl() {
-        this.WXl = new DockyardTipsPanel_1.DockyardTipsPanel, await this.WXl.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
+        this.WXl = new DockyardTipsPanel_1.DockyardTipsPanel, await this.WXl.CreateThenShowByActorAsync(this
+            .GetItem(3)
+            .GetOwner())
     }
     MQ_() {
         return this.ii_ ?? this.S9_
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.zDn(), this.$Xl(), this.OYl(), this.XXl(), this.HLn.BeforeStartAsync()]), this.HLn.BackpackPanelModel.IsInSelectState = !1
+        await Promise.all([this.zDn(), this.$Xl(), this.OYl(), this.XXl(), this.HLn.BeforeStartAsync()]), this
+            .HLn.BackpackPanelModel.IsInSelectState = !1
     }
     OnBeforeShow() {
         this.S9_?.Refresh()
     }
     OnTick(i) {
         var t;
-        this.oec && (0 === this.vQ_ ? (t = this.HLn.GetItemBlockData(this.nec)) && (this.WXl.Refresh(t), this.WXl.SetPanelVisible(!0), this.MQ_().SetPanelVisible(!1)) : 1 === this.vQ_ && (this.WXl.SetPanelVisible(!1), this.MQ_().SetPanelVisible(!0)), this.oec = !1, this.nec = 0)
+        this.oec && (0 === this.vQ_ ? (t = this.HLn.GetItemBlockData(this.nec)) && (this.WXl.Refresh(t), this
+            .WXl.SetPanelVisible(!0), this.MQ_()
+            .SetPanelVisible(!1)) : 1 === this.vQ_ && (this.WXl.SetPanelVisible(!1), this.MQ_()
+            .SetPanelVisible(!0)), this.oec = !1, this.nec = 0)
     }
     ShowTipsPanel(i) {
         this.oec = !0, this.vQ_ = 0, this.nec = i
@@ -72,10 +87,12 @@ class DockyardWareHouseView extends UiTickViewBase_1.UiTickViewBase {
     NotifyQuicklySellActive(i) {
         var t = this.MQ_(),
             e = 0 === this.vQ_ ? this.WXl : t;
-        i ? (e.SetPanelVisible(!1), t.LockState = !0, this.WXl.LockState = !0) : (t.LockState = !1, this.WXl.LockState = !1, e.SetPanelVisible(!0))
+        i ? (e.SetPanelVisible(!1), t.LockState = !0, this.WXl.LockState = !0) : (t.LockState = !1, this.WXl
+            .LockState = !1, e.SetPanelVisible(!0))
     }
     async CreateQteSkipPanel() {
-        this.ii_ = new DockyardQteSkipPanel_1.DockyardQteSkipPanel, await this.ii_.CreateThenShowByResourceIdAsync("PnlNavigationFishNum", this.GetItem(5));
+        this.ii_ = new DockyardQteSkipPanel_1.DockyardQteSkipPanel, await this.ii_
+            .CreateThenShowByResourceIdAsync("PnlNavigationFishNum", this.GetItem(5));
         var i = ModelManager_1.ModelManager.FishingQteModel.GameInfo,
             [i, t] = [i.CurrentRound, i.MaxRound];
         this.ii_.SetQtePanelText(i, t);
@@ -88,7 +105,8 @@ class DockyardWareHouseView extends UiTickViewBase_1.UiTickViewBase {
         }
     }
     async CreateQuestPanel(i) {
-        this.S9_ = new DockyardQuestInfoPanel_1.DockyardQuestInfoPanel, await this.S9_.CreateByResourceIdAsync("PnlNavigationEntrustInfo", this.GetItem(5));
+        this.S9_ = new DockyardQuestInfoPanel_1.DockyardQuestInfoPanel, await this.S9_.CreateByResourceIdAsync(
+            "PnlNavigationEntrustInfo", this.GetItem(5));
         this.S9_.ExitFunc = () => {
             ControllerHolder_1.ControllerHolder.FishingController.ShowConfirmBoxAndRequestFishingExit(i => {
                 i && this.CloseMe()

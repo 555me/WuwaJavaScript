@@ -9,7 +9,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbDelayChangeState_1 = require("./FbDelayChangeState");
 class FbStateChangeBehavior {
     constructor(t) {
-        this.FbDataInternal = t, this.Bch = !1, this.Cbo = void 0, this.QUh = !1, this.KUh = void 0, this.$Uh = !1, this.XUh = void 0, this.YUh = !1, this.zUh = void 0
+        this.FbDataInternal = t, this.Bch = !1, this.Cbo = void 0, this.QUh = !1, this.KUh = void 0, this.$Uh = !1,
+            this.XUh = void 0, this.YUh = !1, this.zUh = void 0
     }
     static Create(t) {
         if (t) return new FbStateChangeBehavior(t)
@@ -30,7 +31,8 @@ class FbStateChangeBehavior {
         return this.KUh
     }
     get DelayChangeState() {
-        return this.$Uh || (this.$Uh = !0, this.XUh = FbDelayChangeState_1.FbDelayChangeState.Create(this.FbDataInternal.delayChangeState())), this.XUh
+        return this.$Uh || (this.$Uh = !0, this.XUh = FbDelayChangeState_1.FbDelayChangeState.Create(this
+            .FbDataInternal.delayChangeState())), this.XUh
     }
     get ConditionAction() {
         if (!this.YUh) {

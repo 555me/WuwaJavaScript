@@ -24,7 +24,8 @@ class PayShopGoods {
         this.PayShopId = t
     }
     SetGoodsData(t) {
-        this.Pe = t, this.EFi = this.InSellTime(), this.XOi = new PayShopItemBase_1.PayShopItemBaseSt, this.XOi.PhraseFromPayItemData(this)
+        this.Pe = t, this.EFi = this.InSellTime(), this.XOi = new PayShopItemBase_1.PayShopItemBaseSt, this.XOi
+            .PhraseFromPayItemData(this)
     }
     SetPayGiftId(t) {
         this.SFi = t
@@ -100,22 +101,27 @@ class PayShopGoods {
     }
     HasDiscount() {
         var t = this.GetGetPayGiftData();
-        return (t || this.Pe).HasDiscount()
+        return (t || this.Pe)
+            .HasDiscount()
     }
     IsPermanentDiscount() {
-        return 0 === this.Pe.EndPromotionTime && 0 === this.Pe.BeginPromotionTime || 0 === this.Pe.EndPromotionTime && TimeUtil_1.TimeUtil.GetServerTime() >= Number(this.Pe.BeginTime)
+        return 0 === this.Pe.EndPromotionTime && 0 === this.Pe.BeginPromotionTime || 0 === this.Pe
+            .EndPromotionTime && TimeUtil_1.TimeUtil.GetServerTime() >= Number(this.Pe.BeginTime)
     }
     IsPermanentSell() {
-        return 0 === this.Pe.BeginTime && 0 === this.Pe.EndTime || TimeUtil_1.TimeUtil.GetServerTime() >= Number(this.Pe.BeginTime) && 0 === this.Pe.EndTime
+        return 0 === this.Pe.BeginTime && 0 === this.Pe.EndTime || TimeUtil_1.TimeUtil.GetServerTime() >= Number(
+            this.Pe.BeginTime) && 0 === this.Pe.EndTime
     }
     InSellTime() {
-        return !!this.IsPermanentSell() || Number(this.Pe.EndTime) > TimeUtil_1.TimeUtil.GetServerTime() && TimeUtil_1.TimeUtil.GetServerTime() >= Number(this.Pe.BeginTime)
+        return !!this.IsPermanentSell() || Number(this.Pe.EndTime) > TimeUtil_1.TimeUtil.GetServerTime() &&
+            TimeUtil_1.TimeUtil.GetServerTime() >= Number(this.Pe.BeginTime)
     }
     InLabelShowTime() {
         return this.Pe.InLabelShowTime()
     }
     InUnPermanentSellTime() {
-        return !this.IsPermanentSell() && Number(this.Pe.EndTime) > TimeUtil_1.TimeUtil.GetServerTime() && TimeUtil_1.TimeUtil.GetServerTime() >= Number(this.Pe.BeginTime)
+        return !this.IsPermanentSell() && Number(this.Pe.EndTime) > TimeUtil_1.TimeUtil.GetServerTime() &&
+            TimeUtil_1.TimeUtil.GetServerTime() >= Number(this.Pe.BeginTime)
     }
     WillSell() {
         return !this.EFi && TimeUtil_1.TimeUtil.GetServerTime() < Number(this.Pe.BeginTime)
@@ -145,19 +151,23 @@ class PayShopGoods {
         return Number(this.Pe.UpdateTime) - TimeUtil_1.TimeUtil.GetServerTime() + TimeUtil_1.TimeUtil.TimeDeviation
     }
     InUpdateTime() {
-        return !!this.Pe.HasBuyLimit() && 0 !== this.Pe.UpdateTime && Number(this.Pe.UpdateTime) > TimeUtil_1.TimeUtil.GetServerTime()
+        return !!this.Pe.HasBuyLimit() && 0 !== this.Pe.UpdateTime && Number(this.Pe.UpdateTime) > TimeUtil_1
+            .TimeUtil.GetServerTime()
     }
     NeedDown() {
         return !(!this.EFi || this.IsPermanentSell() || this.InUnPermanentSellTime() || (this.EFi = !1))
     }
     NeedUpdate() {
-        return this.InSellTime() && !this.EFi ? this.EFi = !0 : !!this.Pe.HasBuyLimit() && 0 !== this.Pe.UpdateTime && Number(this.Pe.UpdateTime) <= TimeUtil_1.TimeUtil.GetServerTime() && this.InSellTime()
+        return this.InSellTime() && !this.EFi ? this.EFi = !0 : !!this.Pe.HasBuyLimit() && 0 !== this.Pe
+            .UpdateTime && Number(this.Pe.UpdateTime) <= TimeUtil_1.TimeUtil.GetServerTime() && this.InSellTime()
     }
     static GetEndTimeShowText(t) {
         var e = TimeUtil_1.TimeUtil.GetServerTime(),
             t = Math.max(t - e, 0),
             e = PayShopGoods.GetTimeTypeData(t);
-        return 0 === e[0] ? ConfigManager_1.ConfigManager.TextConfig.GetTextById("NotEnoughOneHour") : TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, e[0], e[1]).CountDownText
+        return 0 === e[0] ? ConfigManager_1.ConfigManager.TextConfig.GetTextById("NotEnoughOneHour") : TimeUtil_1
+            .TimeUtil.GetCountDownDataFormat2(t, e[0], e[1])
+            .CountDownText
     }
     static GetTimeTypeData(t) {
         return t > CommonDefine_1.SECOND_PER_DAY ? [3, 2] : t > CommonDefine_1.SECOND_PER_HOUR ? [2, 2] : [0, 0]
@@ -176,11 +186,17 @@ class PayShopGoods {
         return PayShopGoods.GetEndTimeShowText(t)
     }
     GetDownTipsText() {
-        if (this.CheckIfMonthCardItem()) return ConfigManager_1.ConfigManager.TextConfig.GetTextById("MonthlyCardMax");
-        if (this.IsLimitGoods() && this.IsSoldOut()) return ConfigManager_1.ConfigManager.TextConfig.GetTextById("SoldOut");
+        if (this.CheckIfMonthCardItem()) return ConfigManager_1.ConfigManager.TextConfig.GetTextById(
+            "MonthlyCardMax");
+        if (this.IsLimitGoods() && this.IsSoldOut()) return ConfigManager_1.ConfigManager.TextConfig.GetTextById(
+            "SoldOut");
         if (!this.IfCanBuy()) {
-            var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.GetGoodsData().ItemId);
-            if (this.GetGoodsData().GetItemConfig().ShowTypes.includes(30) || 1 === t) return ConfigManager_1.ConfigManager.TextConfig.GetTextById("Text_Shop_Role_Text");
+            var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.GetGoodsData()
+                .ItemId);
+            if (this.GetGoodsData()
+                .GetItemConfig()
+                .ShowTypes.includes(30) || 1 === t) return ConfigManager_1.ConfigManager.TextConfig.GetTextById(
+                "Text_Shop_Role_Text");
             t = this.GetConditionTextId();
             if (!StringUtils_1.StringUtils.IsEmpty(t)) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t)
         }
@@ -192,16 +208,26 @@ class PayShopGoods {
     GetExtraLimitText() {
         if (this.CheckIfMonthCardItem()) return "Text_MonthlyCardMax_Text";
         if (!this.IfCanBuy()) {
-            var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.GetGoodsData().ItemId);
-            if (this.GetGoodsData().GetItemConfig().ShowTypes.includes(30) || 1 === t) {
+            var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.GetGoodsData()
+                .ItemId);
+            if (this.GetGoodsData()
+                .GetItemConfig()
+                .ShowTypes.includes(30) || 1 === t) {
                 let t = 0;
-                return t = this.GetGoodsData().GetItemConfig().ShowTypes.includes(30) ? ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(this.GetGoodsData().ItemId)[0] : this.GetGoodsData().ItemId, void 0 === ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(t) ? "DontHaveRole" : "RoleBrenchItemMax"
+                return t = this.GetGoodsData()
+                    .GetItemConfig()
+                    .ShowTypes.includes(30) ? ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(this
+                        .GetGoodsData()
+                        .ItemId)[0] : this.GetGoodsData()
+                    .ItemId, void 0 === ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(t) ?
+                    "DontHaveRole" : "RoleBrenchItemMax"
             }
             return this.GetConditionTextId()
         }
     }
     GetIfNeedExtraLimitText() {
-        return this.CheckIfMonthCardItem() ? !ModelManager_1.ModelManager.MonthCardModel.IsRemainDayInMaxLimit() : !this.IfCanBuy()
+        return this.CheckIfMonthCardItem() ? !ModelManager_1.ModelManager.MonthCardModel.IsRemainDayInMaxLimit() : !
+            this.IfCanBuy()
     }
     GetIfNeedShowDownTipsText() {
         if (this.CheckIfMonthCardItem()) {
@@ -228,21 +254,44 @@ class PayShopGoods {
         let t = void 0,
             e = 0,
             i = 0;
-        return t || this.IsLimitGoods() && this.GetGoodsData().IsWeeklyRefresh() && 0 === this.GetRemainingData().Count && this.GetGoodsData().IfMayReSell() && (t = this.GetUpdateTimeRemainData(), e = 2, i = this.GetTimeRemainData(this.Pe.UpdateTime)?.RemainingTime), t || (this.HasDiscount() && 0 < (i = this.GetTimeRemainData(this.Pe.EndPromotionTime).RemainingTime) && (t = this.GetDiscountTimeData(), e = 1), t) || (t = this.GetEndTimeRemainData(), e = 3, i = this.GetTimeRemainData(this.Pe.EndTime)?.RemainingTime), [e, t, i]
+        return t || this.IsLimitGoods() && this.GetGoodsData()
+            .IsWeeklyRefresh() && 0 === this.GetRemainingData()
+            .Count && this.GetGoodsData()
+            .IfMayReSell() && (t = this.GetUpdateTimeRemainData(), e = 2, i = this.GetTimeRemainData(this.Pe
+                    .UpdateTime)
+                ?.RemainingTime), t || (this.HasDiscount() && 0 < (i = this.GetTimeRemainData(this.Pe
+                    .EndPromotionTime)
+                .RemainingTime) && (t = this.GetDiscountTimeData(), e = 1), t) || (t = this.GetEndTimeRemainData(),
+                e = 3, i = this.GetTimeRemainData(this.Pe.EndTime)
+                ?.RemainingTime), [e, t, i]
     }
     GetResellText() {
         let t = "";
-        return this.IsLimitGoods() && this.GetGoodsData().IsWeeklyRefresh() && (0 !== this.GetRemainingData().Count || this.GetGoodsData().IfMayReSell() ? 0 === this.GetRemainingData().Count && this.GetGoodsData().IfMayReSell() && (t = "ReSell") : t = "DistanceToDown"), t
+        return this.IsLimitGoods() && this.GetGoodsData()
+            .IsWeeklyRefresh() && (0 !== this.GetRemainingData()
+                .Count || this.GetGoodsData()
+                .IfMayReSell() ? 0 === this.GetRemainingData()
+                .Count && this.GetGoodsData()
+                .IfMayReSell() && (t = "ReSell") : t = "DistanceToDown"), t
     }
     GetExchangePopViewResellText() {
         let t = "";
-        return t = this.IsLimitGoods() && this.GetGoodsData().IsWeeklyRefresh() && 0 === this.GetRemainingData().Count && this.GetGoodsData().IfMayReSell() ? "SoldOut" : t
+        return t = this.IsLimitGoods() && this.GetGoodsData()
+            .IsWeeklyRefresh() && 0 === this.GetRemainingData()
+            .Count && this.GetGoodsData()
+            .IfMayReSell() ? "SoldOut" : t
     }
     GetBuyLimitText() {
         if (this.IsLimitGoods()) {
             let t = "";
             var e;
-            return "LimitBuy" === (t = 0 === this.Pe.UpdateType ? "LimitBuy" : 1 === this.Pe.UpdateType ? "DailyLeftTime" : 2 === this.Pe.UpdateType ? "WeekLeftTime" : 3 === this.Pe.UpdateType ? "MonthLeftTime" : "LimitBuy") ? (e = this.Pe.BuyLimit - this.Pe.BoughtCount, StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById(t), e.toString(), this.Pe.BuyLimit.toString())) : StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById(t), (this.Pe.BuyLimit - this.Pe.BoughtCount).toString())
+            return "LimitBuy" === (t = 0 === this.Pe.UpdateType ? "LimitBuy" : 1 === this.Pe.UpdateType ?
+                "DailyLeftTime" : 2 === this.Pe.UpdateType ? "WeekLeftTime" : 3 === this.Pe.UpdateType ?
+                "MonthLeftTime" : "LimitBuy") ? (e = this.Pe.BuyLimit - this.Pe.BoughtCount, StringUtils_1
+                .StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById(t), e.toString(), this
+                    .Pe.BuyLimit.toString())) : StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager
+                .TextConfig.GetTextById(t), (this.Pe.BuyLimit - this.Pe.BoughtCount)
+                .toString())
         }
         return ""
     }
@@ -250,9 +299,16 @@ class PayShopGoods {
         if (this.CheckIfMonthCardItem()) return ModelManager_1.ModelManager.MonthCardModel.GetRemainDayText();
         if (this.IsLimitGoods()) {
             let t = "",
-                e = (t = 0 === this.Pe.UpdateType ? "LimitBuy_B" : 1 === this.Pe.UpdateType ? "DayLimitBuy_B" : 2 === this.Pe.UpdateType ? "WeekLimitBuy_B" : 3 === this.Pe.UpdateType ? "MonthLimitBuy_B" : "LimitBuy_B", "");
+                e = (t = 0 === this.Pe.UpdateType ? "LimitBuy_B" : 1 === this.Pe.UpdateType ? "DayLimitBuy_B" :
+                    2 === this.Pe.UpdateType ? "WeekLimitBuy_B" : 3 === this.Pe.UpdateType ? "MonthLimitBuy_B" :
+                    "LimitBuy_B", "");
             var i = this.Pe.BuyLimit - this.Pe.BoughtCount;
-            return e = 0 < this.GetGoodsData().GetRemainingCount() ? StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById("BuyTextEnough"), i.toString(), this.Pe.BuyLimit.toString()) : StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById("BuyTextNotEnough"), i.toString(), this.Pe.BuyLimit.toString()), StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById(t), e)
+            return e = 0 < this.GetGoodsData()
+                .GetRemainingCount() ? StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig
+                    .GetTextById("BuyTextEnough"), i.toString(), this.Pe.BuyLimit.toString()) : StringUtils_1
+                .StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById("BuyTextNotEnough"), i
+                    .toString(), this.Pe.BuyLimit.toString()), StringUtils_1.StringUtils.Format(ConfigManager_1
+                    .ConfigManager.TextConfig.GetTextById(t), e)
         }
         return ""
     }
@@ -260,9 +316,11 @@ class PayShopGoods {
         if (this.CheckIfMonthCardItem()) return ModelManager_1.ModelManager.MonthCardModel.GetRemainDayText();
         if (this.IsLimitGoods()) {
             let t = "";
-            t = 0 === this.Pe.UpdateType ? "LimitBuy" : 1 === this.Pe.UpdateType ? "DayLimitBuy" : 2 === this.Pe.UpdateType ? "WeekLimitBuy" : 3 === this.Pe.UpdateType ? "MonthLimitBuy" : "LimitBuy";
+            t = 0 === this.Pe.UpdateType ? "LimitBuy" : 1 === this.Pe.UpdateType ? "DayLimitBuy" : 2 === this.Pe
+                .UpdateType ? "WeekLimitBuy" : 3 === this.Pe.UpdateType ? "MonthLimitBuy" : "LimitBuy";
             var e = this.Pe.BuyLimit - this.Pe.BoughtCount;
-            return StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById(t), e.toString(), this.Pe.BuyLimit.toString())
+            return StringUtils_1.StringUtils.Format(ConfigManager_1.ConfigManager.TextConfig.GetTextById(t), e
+                .toString(), this.Pe.BuyLimit.toString())
         }
         return ""
     }
@@ -274,22 +332,27 @@ class PayShopGoods {
     }
     IfCanBuy() {
         if (this.CheckIfMonthCardItem()) {
-            var e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.GetGoodsData().ItemId);
+            var e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.GetGoodsData()
+                .ItemId);
             let t = e.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenMonthCard);
             if (!(t = t || e.Parameters.get(ItemDefines_1.EItemFunctionType.AutoOpenMonthCard))) return !0;
             if (!ModelManager_1.ModelManager.MonthCardModel.CheckMonthCardIfCanBuy()) return !1
         }
-        e = this.GetGoodsData().GetItemConfig();
+        e = this.GetGoodsData()
+            .GetItemConfig();
         if (e && e.ShowTypes?.includes(30)) {
-            var e = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(this.GetGoodsData().ItemId);
-            if (e && 0 < e.length) return e = e[0], !!ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e) && 0 < ModelManager_1.ModelManager.RoleModel.GetRoleLeftResonantCountWithInventoryItem(e)
+            var e = ModelManager_1.ModelManager.RoleModel.GetResonantItemRoleId(this.GetGoodsData()
+                .ItemId);
+            if (e && 0 < e.length) return e = e[0], !!ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(
+                e) && 0 < ModelManager_1.ModelManager.RoleModel.GetRoleLeftResonantCountWithInventoryItem(e)
         }
         return this.Pe.GetIfCanBuy()
     }
     IsSoldOut() {
         if (this.Pe.HasBuyLimit()) return this.Pe.BoughtCount === this.Pe.BuyLimit;
         var t = this.GetRewardRoleSkinId();
-        if (0 < t && !ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t).IsLocked()) return !0;
+        if (0 < t && !ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t)
+            .IsLocked()) return !0;
         return !1
     }
     GetGoodsId() {
@@ -308,25 +371,42 @@ class PayShopGoods {
         return this.XOi.Refresh(this), this.XOi
     }
     CheckIfMonthCardItem() {
-        return this.GetGoodsData().CheckIfMonthCardItem()
+        return this.GetGoodsData()
+            .CheckIfMonthCardItem()
     }
     GetIfNeedRemind() {
         return !(!this.HZa() && !this.jZa())
     }
     HZa() {
-        return !(this.IsLocked() || !this.IfCanBuy() || this.IsSoldOut() || !this.CheckGoodIfShow() || this.IsDirect()) && 0 === this.GetPriceData().NowPrice
+        return !(this.IsLocked() || !this.IfCanBuy() || this.IsSoldOut() || !this.CheckGoodIfShow() || this
+                .IsDirect()) && 0 === this.GetPriceData()
+            .NowPrice
     }
     jZa() {
         return !(!this.IfCanBuy() || this.IsSoldOut() || !this.CheckGoodIfShow()) && this.Pe.GetIfNeedRemind()
     }
     CheckGoodIfShow() {
-        return !(!this.IsShowInShop() || !this.InSellTime() || !this.GetGoodsData().Show || this.GetGoodsData().HasBuyLimit() && 0 === this.GetGoodsData().GetRemainingCount() && !this.GetGoodsData().IsWeeklyRefresh() && !this.GetGoodsData().IfShowAfterSoldOut() || this.GetGoodsData().HasBuyLimit() && 0 === this.GetGoodsData().GetRemainingCount() && this.GetGoodsData().IsWeeklyRefresh() && this.GetGoodsData().UpdateTime >= this.GetGoodsData().EndTime && !this.IsPermanentSell())
+        return !(!this.IsShowInShop() || !this.InSellTime() || !this.GetGoodsData()
+            .Show || this.GetGoodsData()
+            .HasBuyLimit() && 0 === this.GetGoodsData()
+            .GetRemainingCount() && !this.GetGoodsData()
+            .IsWeeklyRefresh() && !this.GetGoodsData()
+            .IfShowAfterSoldOut() || this.GetGoodsData()
+            .HasBuyLimit() && 0 === this.GetGoodsData()
+            .GetRemainingCount() && this.GetGoodsData()
+            .IsWeeklyRefresh() && this.GetGoodsData()
+            .UpdateTime >= this.GetGoodsData()
+            .EndTime && !this.IsPermanentSell())
     }
     SaveRemindState(t) {
-        0 === this.Pe.SaveRemindState(t) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShopEntranceRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShopInstanceRedDot, this.PayShopId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShopTabRedDot, this.GetTabId()))
+        0 === this.Pe.SaveRemindState(t) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshPayShopEntranceRedDot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshPayShopInstanceRedDot, this.PayShopId), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.RefreshPayShopTabRedDot, this.GetTabId()))
     }
     CheckIfGiftPackage() {
-        var e = this.GetGoodsData().ItemId,
+        var e = this.GetGoodsData()
+            .ItemId,
             e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e);
         if (e && e.Parameters) {
             let t = e.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift);
@@ -335,7 +415,8 @@ class PayShopGoods {
         return !1
     }
     GetPackageRewardId() {
-        var e = this.GetGoodsData().ItemId,
+        var e = this.GetGoodsData()
+            .ItemId,
             e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e);
         if (e && e.Parameters) {
             let t = e.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift);
@@ -344,7 +425,8 @@ class PayShopGoods {
         return 0
     }
     GetRewardRoleSkinId() {
-        var t = this.GetGoodsData().ItemId,
+        var t = this.GetGoodsData()
+            .ItemId,
             t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t);
         if (t && t.Parameters) {
             if (!this.CheckIfGiftPackage()) return 0;
@@ -358,7 +440,8 @@ class PayShopGoods {
         return 0
     }
     GetRewardFlySkinId() {
-        var t = this.GetGoodsData().ItemId,
+        var t = this.GetGoodsData()
+            .ItemId,
             t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t);
         if (t && t.Parameters) {
             if (!this.CheckIfGiftPackage()) return 0;
@@ -372,7 +455,8 @@ class PayShopGoods {
         return 0
     }
     GetRewardOrnamentId() {
-        const t = this.GetGoodsData().ItemId,
+        const t = this.GetGoodsData()
+            .ItemId,
             e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t);
         if (28 === e) return t;
         var i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t);
@@ -396,7 +480,8 @@ class PayShopGoods {
         return 0 !== this.GetRewardRoleSkinId()
     }
     CheckIfFlySkinGoods() {
-        var t = this.GetGoodsData().ItemId,
+        var t = this.GetGoodsData()
+            .ItemId,
             t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t);
         if (t && t.Parameters) {
             if (!this.CheckIfGiftPackage()) return !1;
@@ -421,7 +506,8 @@ class PayShopGoods {
         return t && (t = t.GetConfigId(), t = CouponById_1.configCouponById.GetConfig(t)) ? t.Param : 0
     }
     GetRewardMotorSkinId() {
-        var t = this.GetGoodsData().ItemId,
+        var t = this.GetGoodsData()
+            .ItemId,
             t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t);
         if (t && t.Parameters) {
             if (!this.CheckIfGiftPackage()) return 0;
@@ -441,13 +527,16 @@ class PayShopGoods {
         return 0 < this.Pe.CloudGameTime
     }
     GetCloudGameDesc() {
-        return this.HasCloudGameInfo() ? StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Pe.CloudGameDesc), this.Pe.CloudGameTime.toString()) : StringUtils_1.EMPTY_STRING
+        return this.HasCloudGameInfo() ? StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang
+                .GetLocalTextNew(this.Pe.CloudGameDesc), this.Pe.CloudGameTime.toString()) : StringUtils_1
+            .EMPTY_STRING
     }
     GetCloudGameIcon() {
         return this.Pe.CloudGameIcon
     }
     GetIfShowTotalTopUpScore() {
-        return 0 < (ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetGoodsScore(this.GetGoodsId()) ?? 0)
+        return 0 < (ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetGoodsScore(this
+            .GetGoodsId()) ?? 0)
     }
     GetIfShowRecommendTag() {
         return this.Pe.ShowRecommendTag

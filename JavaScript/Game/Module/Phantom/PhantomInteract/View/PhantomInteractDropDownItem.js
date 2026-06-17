@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     DropDownItemBase_1 = require("../../../Common/DropDown/Item/DropDownItemBase"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
-exports.phantomInteractDropDownItemOptionTextId = ["PhantomDisplay_SelectAll", "PhantomDisplay_SelectSpecial", "PhantomDisplay_SelectCommon"];
+exports.phantomInteractDropDownItemOptionTextId = ["PhantomDisplay_SelectAll", "PhantomDisplay_SelectSpecial",
+    "PhantomDisplay_SelectCommon"
+];
 class PhantomInteractDropDownItem extends DropDownItemBase_1.DropDownItemBase {
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

@@ -19,7 +19,8 @@ class RedDotPhantomArenaMapUnlockDropDownItem extends RedDotBase_1.RedDotBase {
         return !0
     }
     GetParentCheckUid(e) {
-        return ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentPhantomArenaActivityData()?.Id ?? 0
+        return ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentPhantomArenaActivityData()
+            ?.Id ?? 0
     }
 }
 exports.RedDotPhantomArenaMapUnlockDropDownItem = RedDotPhantomArenaMapUnlockDropDownItem;

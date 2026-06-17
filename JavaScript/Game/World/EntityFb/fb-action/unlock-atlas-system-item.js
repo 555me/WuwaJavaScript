@@ -12,10 +12,12 @@ class UnlockAtlasSystemItem {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsUnlockAtlasSystemItem(t, s) {
-        return (s || new UnlockAtlasSystemItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new UnlockAtlasSystemItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUnlockAtlasSystemItem(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new UnlockAtlasSystemItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new UnlockAtlasSystemItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class UnlockAtlasSystemItem {
     }
     unlockOptionType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_unlock_atlas_system_option_js_1.UnionUnlockAtlasSystemOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_unlock_atlas_system_option_js_1
+            .UnionUnlockAtlasSystemOption.NONE
     }
     unlockOption(t) {
         var s = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,9 @@ class UnlockAtlasSystemItem {
         return t.endObject()
     }
     static createUnlockAtlasSystemItem(t, s, e, n) {
-        return UnlockAtlasSystemItem.startUnlockAtlasSystemItem(t), UnlockAtlasSystemItem.addType(t, s), UnlockAtlasSystemItem.addUnlockOptionType(t, e), UnlockAtlasSystemItem.addUnlockOption(t, n), UnlockAtlasSystemItem.endUnlockAtlasSystemItem(t)
+        return UnlockAtlasSystemItem.startUnlockAtlasSystemItem(t), UnlockAtlasSystemItem.addType(t, s),
+            UnlockAtlasSystemItem.addUnlockOptionType(t, e), UnlockAtlasSystemItem.addUnlockOption(t, n),
+            UnlockAtlasSystemItem.endUnlockAtlasSystemItem(t)
     }
 }
 exports.UnlockAtlasSystemItem = UnlockAtlasSystemItem;

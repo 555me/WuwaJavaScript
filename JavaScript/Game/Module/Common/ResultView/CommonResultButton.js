@@ -36,13 +36,16 @@ class CommonResultButton extends UiPanelBase_1.UiPanelBase {
         this.sbt = t
     }
     DoClickCallBack() {
-        this.sbt?.GetButtonClickCallBack()?.()
+        this.sbt?.GetButtonClickCallBack()
+            ?.()
     }
     DoTimerCallBack(t) {
-        this.sbt?.GetButtonTimerCallBack()?.(t, this)
+        this.sbt?.GetButtonTimerCallBack()
+            ?.(t, this)
     }
     DoRefreshCallBack() {
-        this.sbt?.GetButtonRefreshCallBack()?.(this)
+        this.sbt?.GetButtonRefreshCallBack()
+            ?.(this)
     }
     SetBtnFunction(t) {
         this.nbt = t
@@ -58,25 +61,35 @@ class CommonResultButton extends UiPanelBase_1.UiPanelBase {
         return this.GetText(1)
     }
     SetTipsItem(t, i) {
-        i = "×" + (i ?? ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t)).toString();
-        this.GetText(4).SetText(i), this.SetItemIcon(this.GetTexture(3), t), this.GetItem(5).SetUIActive(!0)
+        i = "×" + (i ?? ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t))
+            .toString();
+        this.GetText(4)
+            .SetText(i), this.SetItemIcon(this.GetTexture(3), t), this.GetItem(5)
+            .SetUIActive(!0)
     }
     SetTipsItemTextColor(t) {
-        this.GetText(4).SetColor(t)
+        this.GetText(4)
+            .SetColor(t)
     }
     SetFloatText(t, ...i) {
-        this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), t, i)
+        this.GetText(2)
+            .SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), t, i)
     }
     GetBtnFloatText() {
-        return this.GetText(2).SetUIActive(!0), this.GetText(2)
+        return this.GetText(2)
+            .SetUIActive(!0), this.GetText(2)
     }
     SetFloatTextWithTimer(t, i, e) {
-        this.ClearBtnTimer(), i || this.SetBtnCanClick(i), this.rbt = t, this.IRe = TimerSystem_1.GameplayTimerSystem.Loop(() => {
-            this.rbt <= 0 ? i ? this.ije() : this.SetBtnCanClick(!0) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), e, this.rbt--)
-        }, CommonDefine_1.MILLIONSECOND_PER_SECOND, t + 1), this.GetText(2).SetUIActive(!0)
+        this.ClearBtnTimer(), i || this.SetBtnCanClick(i), this.rbt = t, this.IRe = TimerSystem_1
+            .GameplayTimerSystem.Loop(() => {
+                this.rbt <= 0 ? i ? this.ije() : this.SetBtnCanClick(!0) : LguiUtil_1.LguiUtil.SetLocalText(
+                    this.GetText(2), e, this.rbt--)
+            }, CommonDefine_1.MILLIONSECOND_PER_SECOND, t + 1), this.GetText(2)
+            .SetUIActive(!0)
     }
     ClearBtnTimer() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.IRe) && TimerSystem_1.GameplayTimerSystem.Remove(this.IRe), this.IRe = void 0
+        TimerSystem_1.GameplayTimerSystem.Has(this.IRe) && TimerSystem_1.GameplayTimerSystem.Remove(this.IRe),
+            this.IRe = void 0
     }
 }
 exports.CommonResultButton = CommonResultButton;

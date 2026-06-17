@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.BitWidth = void 0;
 var BitWidth;
-(function(BitWidth) {
+(function (BitWidth) {
     BitWidth[BitWidth["WIDTH8"] = 0] = "WIDTH8";
     BitWidth[BitWidth["WIDTH16"] = 1] = "WIDTH16";
     BitWidth[BitWidth["WIDTH32"] = 2] = "WIDTH32";

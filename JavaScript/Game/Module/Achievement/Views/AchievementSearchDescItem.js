@@ -22,14 +22,16 @@ class AchievementSearchDescItem extends UiPanelBase_1.UiPanelBase {
         this.Pe = e, this.Pqe()
     }
     Pqe() {
-        this.Pe && this.GetText(0).SetText(this.Pe.AchievementSearchGroupData.AchievementGroupData.GetTitle())
+        this.Pe && this.GetText(0)
+            .SetText(this.Pe.AchievementSearchGroupData.AchievementGroupData.GetTitle())
     }
     GetItemSize(e) {
         var t = this.GetRootItem();
         return e.Set(t.GetWidth(), t.GetHeight()), e.ToUeVector2D(!0)
     }
     GetUsingItem() {
-        return this.GetRootItem().GetOwner()
+        return this.GetRootItem()
+            .GetOwner()
     }
     ClearItem() {
         this.Destroy()

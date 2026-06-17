@@ -8,7 +8,8 @@ const ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     SpecialItemDefine_1 = require("./SpecialItemDefine");
 class SpecialItemModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.igi = new Map, this.ogi = [], this.TagWatchedItemId = 0, this.TagWatchedEntityHandle = void 0, this.WatchedAllowTagIds = new Set, this.WatchedBanTagIds = new Set
+        super(...arguments), this.igi = new Map, this.ogi = [], this.TagWatchedItemId = 0, this
+            .TagWatchedEntityHandle = void 0, this.WatchedAllowTagIds = new Set, this.WatchedBanTagIds = new Set
     }
     OnInit() {
         for (const t of this.ogi) {
@@ -24,7 +25,8 @@ class SpecialItemModel extends ModelBase_1.ModelBase {
         }
     }
     GetEquipSpecialItemId() {
-        if (13 === ModelManager_1.ModelManager.RouletteModel.EquipItemType) return ModelManager_1.ModelManager.RouletteModel.CurrentEquipItemId
+        if (13 === ModelManager_1.ModelManager.RouletteModel.EquipItemType) return ModelManager_1.ModelManager
+            .RouletteModel.CurrentEquipItemId
     }
     OnClear() {
         return this.igi.forEach(e => {

@@ -11,10 +11,12 @@ class HeadStyleVoiceOnly {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsHeadStyleVoiceOnly(e, t) {
-        return (t || new HeadStyleVoiceOnly).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new HeadStyleVoiceOnly)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsHeadStyleVoiceOnly(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new HeadStyleVoiceOnly).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new HeadStyleVoiceOnly)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class HeadStyleVoiceOnly {
         return e.endObject()
     }
     static createHeadStyleVoiceOnly(e, t, i) {
-        return HeadStyleVoiceOnly.startHeadStyleVoiceOnly(e), HeadStyleVoiceOnly.addType(e, t), HeadStyleVoiceOnly.addWhoId(e, i), HeadStyleVoiceOnly.endHeadStyleVoiceOnly(e)
+        return HeadStyleVoiceOnly.startHeadStyleVoiceOnly(e), HeadStyleVoiceOnly.addType(e, t), HeadStyleVoiceOnly
+            .addWhoId(e, i), HeadStyleVoiceOnly.endHeadStyleVoiceOnly(e)
     }
 }
 exports.HeadStyleVoiceOnly = HeadStyleVoiceOnly;

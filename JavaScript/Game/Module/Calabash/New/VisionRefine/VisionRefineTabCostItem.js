@@ -7,9 +7,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class VisionRefineTabCostItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.eZs = void 0, this.DisplayIndex = 0, this.GridIndex = 0, this.ScrollViewDelegate = void 0, this.eTt = () => {
-            this.eZs?.OnClick?.()
-        }
+        super(...arguments), this.eZs = void 0, this.DisplayIndex = 0, this.GridIndex = 0, this
+            .ScrollViewDelegate = void 0, this.eTt = () => {
+                this.eZs?.OnClick?.()
+            }
     }
     Clear() {
         this.eZs = void 0, this.DisplayIndex = 0, this.GridIndex = 0
@@ -28,7 +29,8 @@ class VisionRefineTabCostItem extends UiPanelBase_1.UiPanelBase {
         void 0 !== t && t.SetToggleState(1, i)
     }
     Refresh(i, t, s) {
-        void 0 !== (this.eZs = i).TabTextId && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.TabTextId);
+        void 0 !== (this.eZs = i)
+            .TabTextId && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i.TabTextId);
         var e = this.GetExtendToggle(0);
         void 0 !== e && e.SetToggleState(i.IsChosen ? 1 : 0, !1)
     }
@@ -41,7 +43,8 @@ class VisionRefineTabCostItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).bLockStateOnSelect = !0
+        this.GetExtendToggle(0)
+            .bLockStateOnSelect = !0
     }
     CheckChosen(i) {
         return i === this.eZs?.CostType
@@ -50,7 +53,8 @@ class VisionRefineTabCostItem extends UiPanelBase_1.UiPanelBase {
 exports.VisionRefineTabCostItem = VisionRefineTabCostItem;
 class VisionRefineTabCostItemData {
     constructor() {
-        this.IsChosen = !1, this.CostType = 0, this.TabTextId = void 0, this.OnClick = void 0, this.CanChangeExecute = void 0
+        this.IsChosen = !1, this.CostType = 0, this.TabTextId = void 0, this.OnClick = void 0, this
+            .CanChangeExecute = void 0
     }
 }
 exports.VisionRefineTabCostItemData = VisionRefineTabCostItemData;

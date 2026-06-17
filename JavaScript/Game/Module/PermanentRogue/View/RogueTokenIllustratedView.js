@@ -20,26 +20,30 @@ const UE = require("ue"),
     RogueResOutDefine_1 = require("../Define/RogueResOutDefine");
 class RogueTokenIllustratedView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.TabComponent = void 0, this.TabViewComponent = void 0, this.L6e = void 0, this.TabDataList = [], this.l8c = 0, this.TIc = () => {
-            this.CloseMe()
-        }, this.yqe = e => {
-            e = this.TabDataList[e];
-            return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
-        }, this.CanToggleChange = e => {
-            var t;
-            return !!Info_1.Info.IsInGamepad() || (t = CommonParamById_1.configCommonParamById.GetIntConfig("panel_interval_time"), !this.L6e) || Time_1.Time.Now - this.L6e >= t
-        }, this.R6e = (e, t) => {
-            return new CommonTabItem_1.CommonTabItem
-        }, this.pqe = e => {
-            this.L6e = Time_1.Time.Now;
-            var t = this.TabDataList[e],
-                o = this._8c(),
-                e = this.TabComponent.GetTabItemByIndex(e),
-                i = this.GetExtendToggle(3).GetToggleState();
-            this.TabViewComponent.ToggleCallBack(t, o, e, i), this.l8c = t.Config ? t.Config.Id : 0
-        }, this.wIc = e => {
-            ModelManager_1.ModelManager.RogueBattleModel.ChangeDescMode()
-        }
+        super(...arguments), this.TabComponent = void 0, this.TabViewComponent = void 0, this.L6e = void 0, this
+            .TabDataList = [], this.l8c = 0, this.TIc = () => {
+                this.CloseMe()
+            }, this.yqe = e => {
+                e = this.TabDataList[e];
+                return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e
+                    .TabName))
+            }, this.CanToggleChange = e => {
+                var t;
+                return !!Info_1.Info.IsInGamepad() || (t = CommonParamById_1.configCommonParamById.GetIntConfig(
+                    "panel_interval_time"), !this.L6e) || Time_1.Time.Now - this.L6e >= t
+            }, this.R6e = (e, t) => {
+                return new CommonTabItem_1.CommonTabItem
+            }, this.pqe = e => {
+                this.L6e = Time_1.Time.Now;
+                var t = this.TabDataList[e],
+                    o = this._8c(),
+                    e = this.TabComponent.GetTabItemByIndex(e),
+                    i = this.GetExtendToggle(3)
+                    .GetToggleState();
+                this.TabViewComponent.ToggleCallBack(t, o, e, i), this.l8c = t.Config ? t.Config.Id : 0
+            }, this.wIc = e => {
+                ModelManager_1.ModelManager.RogueBattleModel.ChangeDescMode()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -50,7 +54,8 @@ class RogueTokenIllustratedView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.GetItem(2)?.SetUIActive(!1), this.InitTabComponent(), this.InitExtendToggle()
+        this.GetItem(2)
+            ?.SetUIActive(!1), this.InitTabComponent(), this.InitExtendToggle()
     }
     OnBeforeShow() {
         this.RIc()
@@ -60,7 +65,10 @@ class RogueTokenIllustratedView extends UiViewBase_1.UiViewBase {
     }
     InitTabComponent() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e, this.pqe, this.yqe);
-        this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), e, this.TIc), this.L6e = void 0, this.TabComponent.SetHelpButtonShowState(!1), this.TabComponent.SetCanChange(this.CanToggleChange), this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(1))
+        this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), e,
+                this.TIc), this.L6e = void 0, this.TabComponent.SetHelpButtonShowState(!1), this.TabComponent
+            .SetCanChange(this.CanToggleChange), this.TabViewComponent = new TabViewComponent_1
+            .TabViewComponent(this.GetItem(1))
     }
     InitExtendToggle() {
         var e = this.GetExtendToggle(3),
@@ -92,7 +100,9 @@ class RogueTokenIllustratedView extends UiViewBase_1.UiViewBase {
     }
     _8c() {
         var e = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("RogueTokenIllustratedView");
-        return 0 === e.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 77, "Missing Rogue Illustrated View Config, Use Default"), "RogueIllustratedTokenTabView") : e[0].ChildViewName
+        return 0 === e.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 77,
+                "Missing Rogue Illustrated View Config, Use Default"), "RogueIllustratedTokenTabView") : e[0]
+            .ChildViewName
     }
     c8c() {
         var t = new Array,
@@ -100,11 +110,13 @@ class RogueTokenIllustratedView extends UiViewBase_1.UiViewBase {
         if (0 !== e.length) {
             var e = e[0],
                 o = new RogueResOutDefine_1.RogueIllustratedTabData,
-                i = (o.TabType = 0, o.Icon = e.Icon, o.TabName = e.TabName, o.Index = e.TabIndex, o.Config = void 0, t.push(o), RogueResThemeAll_1.configRogueResThemeAll.GetConfigList());
+                i = (o.TabType = 0, o.Icon = e.Icon, o.TabName = e.TabName, o.Index = e.TabIndex, o.Config =
+                    void 0, t.push(o), RogueResThemeAll_1.configRogueResThemeAll.GetConfigList());
             if (i)
                 for (let e = 0; e < i.length; e++) {
                     var n = new RogueResOutDefine_1.RogueIllustratedTabData;
-                    n.TabType = 0, n.Icon = i[e].Icon, n.TabName = i[e].Name, n.Config = i[e], n.Index = e + 2, t.push(n)
+                    n.TabType = 0, n.Icon = i[e].Icon, n.TabName = i[e].Name, n.Config = i[e], n.Index = e + 2,
+                        t.push(n)
                 }
         }
         return t

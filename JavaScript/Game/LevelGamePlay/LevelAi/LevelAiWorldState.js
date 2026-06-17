@@ -30,5 +30,6 @@ class LevelAiWorldState {
         for (const o of this.IntWorldState) t.IntWorldState.set(o[0], o[1]);
         return t
     }
-}(exports.LevelAiWorldState = LevelAiWorldState).MIe = 0;
+}(exports.LevelAiWorldState = LevelAiWorldState)
+.MIe = 0;
 //# sourceMappingURL=LevelAiWorldState.js.map

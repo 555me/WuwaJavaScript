@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbGramophoneCheckCondition_1 = require("./FbGramophoneCheckCondition");
 class FbCheckIsGramophonePlayingMusic {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.xbc = !1, this.Ubc = 0, this.Dbc = !1, this.Bbc = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.xbc = !1, this.Ubc = 0, this.Dbc = !1, this
+            .Bbc = void 0
     }
     static Create(t) {
         if (t) return new FbCheckIsGramophonePlayingMusic(t)
@@ -17,7 +18,8 @@ class FbCheckIsGramophonePlayingMusic {
         return this.xbc || (this.xbc = !0, this.Ubc = this.FbDataInternal.targetGramophone()), this.Ubc
     }
     get CheckCondition() {
-        return this.Dbc || (this.Dbc = !0, this.Bbc = FbGramophoneCheckCondition_1.FbGramophoneCheckCondition.Create(this.FbDataInternal.checkCondition())), this.Bbc
+        return this.Dbc || (this.Dbc = !0, this.Bbc = FbGramophoneCheckCondition_1.FbGramophoneCheckCondition
+            .Create(this.FbDataInternal.checkCondition())), this.Bbc
     }
 }
 exports.FbCheckIsGramophonePlayingMusic = FbCheckIsGramophonePlayingMusic;

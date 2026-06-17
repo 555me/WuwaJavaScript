@@ -7,7 +7,9 @@ const ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
 class WeaponSkinHandBookSort extends CommonSort_1.CommonSort {
     constructor() {
         super(...arguments), this.KDt = (o, n, r) => {
-            o = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponSkinConfig(o).QualityId, n = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponSkinConfig(n).QualityId;
+            o = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponSkinConfig(o)
+                .QualityId, n = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponSkinConfig(n)
+                .QualityId;
             return o !== n ? (o - n) * (r ? 1 : -1) : 0
         }
     }

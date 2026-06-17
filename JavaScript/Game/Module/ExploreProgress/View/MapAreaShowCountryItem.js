@@ -8,7 +8,8 @@ class MapAreaShowCountryItem extends CommonTabItem_1.CommonTabItem {
         this.UpdateTabIcon(e.Data?.GetIcon() ?? ""), this.GOl(e.Data?.GetTitleData())
     }
     GOl(e) {
-        e = !!(e?.Args[0])?.HasCanTakeStageReward();
+        e = !!(e?.Args[0])
+            ?.HasCanTakeStageReward();
         this.SetRedDotState(e)
     }
 }

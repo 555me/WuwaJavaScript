@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbResetSelfPosComponent = void 0;
 class FbResetSelfPosComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.pQh = !1, this.vQh = 0, this.yQh = !1, this.SQh = !1, this.MQh = !1, this.EQh = !1, this.IQh = !1, this.TQh = 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.pQh = !1, this.vQh = 0, this.yQh = !1, this
+            .SQh = !1, this.MQh = !1, this.EQh = !1, this.IQh = !1, this.TQh = 0
     }
     static Create(t) {
         if (t) return new FbResetSelfPosComponent(t)

@@ -7,7 +7,8 @@ const BulletController_1 = require("../BulletController"),
 class BulletActionUpdateAttackerFrozen extends BulletActionBase_1.BulletActionBase {
     OnTick(e) {
         var t = this.BulletInfo;
-        (t.Attacker?.GetComponent(18)).IsFrozen() && BulletController_1.BulletController.DestroyBullet(t.BulletEntityId, !1)
+        (t.Attacker?.GetComponent(18))
+        .IsFrozen() && BulletController_1.BulletController.DestroyBullet(t.BulletEntityId, !1)
     }
 }
 exports.BulletActionUpdateAttackerFrozen = BulletActionUpdateAttackerFrozen;

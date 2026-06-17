@@ -9,11 +9,12 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class PersonalCardBaseItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.CardData = void 0, this.CardConfig = void 0, this.NeedShowRedDot = !0, this.OnToggleCallBack = void 0, this.kqe = () => {
-            this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.CardData)
-        }, this.$5i = e => {
-            e === this.CardData.CardId && this.BNe(this.CardData)
-        }
+        super(...arguments), this.CardData = void 0, this.CardConfig = void 0, this.NeedShowRedDot = !0, this
+            .OnToggleCallBack = void 0, this.kqe = () => {
+                this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.CardData)
+            }, this.$5i = e => {
+                e === this.CardData.CardId && this.BNe(this.CardData)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,10 +32,13 @@ class PersonalCardBaseItem extends GridProxyAbstract_1.GridProxyAbstract {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPersonalCardRead, this.$5i)
     }
     Refresh(e, t, s) {
-        this.CardData = e, this.GridIndex = s, this.CardConfig = ConfigManager_1.ConfigManager.InventoryConfig.GetCardItemConfig(e.CardId), this.BNe(e), this.SetToggleState(t), this.SetTextureByPath(this.CardConfig.CardPath, this.GetTexture(0))
+        this.CardData = e, this.GridIndex = s, this.CardConfig = ConfigManager_1.ConfigManager.InventoryConfig
+            .GetCardItemConfig(e.CardId), this.BNe(e), this.SetToggleState(t), this.SetTextureByPath(this
+                .CardConfig.CardPath, this.GetTexture(0))
     }
     BNe(e) {
-        this.GetItem(1).SetUIActive(e.IsUnLock && !e.IsRead && this.NeedShowRedDot)
+        this.GetItem(1)
+            .SetUIActive(e.IsUnLock && !e.IsRead && this.NeedShowRedDot)
     }
     SetNeedShowRedDot(e) {
         this.NeedShowRedDot = e
@@ -44,7 +48,8 @@ class PersonalCardBaseItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     SetToggleState(e) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(2).SetToggleState(e)
+        this.GetExtendToggle(2)
+            .SetToggleState(e)
     }
     OnSelected(e) {
         this.SetToggleState(!0)

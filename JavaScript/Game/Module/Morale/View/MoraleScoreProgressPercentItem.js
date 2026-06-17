@@ -18,10 +18,13 @@ class MoraleScoreProgressPercentItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     Refresh(e) {
-        this.fGt = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, this.constructor.name, ["", this.fGt]);
+        this.fGt = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, this.constructor.name, ["", this
+            .fGt
+        ]);
         var r = this.GetSprite(1),
             e = ModelManager_1.ModelManager.MoraleModel.GetStageProgressPercent(e);
-        this.GetSprite(2)?.SetUIActive(!1), r?.SetFillAmount(e)
+        this.GetSprite(2)
+            ?.SetUIActive(!1), r?.SetFillAmount(e)
     }
     UpdatePercentHandle() {
         var e = this.GetSprite(1),

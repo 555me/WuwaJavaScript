@@ -15,7 +15,8 @@ const UE = require("ue"),
     BabelTowerQuestTabItem_1 = require("./BabelTowerQuestTabItem");
 class BabelTowerQuestView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.Kec = void 0, this.Xec = void 0, this.b7t = 0, this.zec = [], this.Jec = [], this.Hno = [], this.ebl = void 0, this.C5e = () => {
+        super(...arguments), this.lqe = void 0, this.Kec = void 0, this.Xec = void 0, this.b7t = 0, this
+        .zec = [], this.Jec = [], this.Hno = [], this.ebl = void 0, this.C5e = () => {
             var e = new BabelTowerQuestTabItem_1.BabelTowerQuestTabItem;
             return e.OnClickToggleCallBack = this.etc, e
         }, this.ttc = () => {
@@ -46,26 +47,37 @@ class BabelTowerQuestView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BabelTowerRefreshQuestState, this.DMc)
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(() => {
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this
+            .GetItem(0)
+            .GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.Kec = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.C5e), this.Xec = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.ttc)
+        }), this.Kec = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3),
+            this.C5e), this.Xec = new GenericScrollViewNew_1.GenericScrollViewNew(this
+            .GetScrollViewWithScrollbar(1), this.ttc)
     }
     OnStart() {
         var e;
-        this.GetItem(5).SetUIActive(!1);
-        for ([e] of BabelTowerController_1.BabelTowerController.GetBabelTowerData().NormalQuest) {
+        this.GetItem(5)
+            .SetUIActive(!1);
+        for ([e] of BabelTowerController_1.BabelTowerController.GetBabelTowerData()
+            .NormalQuest) {
             var t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerNormalQuest(e);
-            (ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(t.LevelId).IsDifficult ? this.Jec : this.zec).push(e)
+            (ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(t.LevelId)
+                .IsDifficult ? this.Jec : this.zec)
+            .push(e)
         }
         this.UMc(), this.Hno.push(0, 1), this.Kec?.RefreshByData(this.Hno, () => {
-            var t = this.Kec.GetScrollItemList().length,
+            var t = this.Kec.GetScrollItemList()
+                .length,
                 i = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
             let r = !1;
             for (let e = 0; e < t; e++)
                 if (i.GetQuestTabRedDot(this.Hno[e])) {
-                    this.Kec?.GetScrollItemByIndex(e)?.SelectToggle(), r = !0;
+                    this.Kec?.GetScrollItemByIndex(e)
+                        ?.SelectToggle(), r = !0;
                     break
-                } r || this.Kec?.GetScrollItemByIndex(0)?.SelectToggle()
+                } r || this.Kec?.GetScrollItemByIndex(0)
+                ?.SelectToggle()
         })
     }
     OnBeforeShow() {
@@ -74,8 +86,10 @@ class BabelTowerQuestView extends UiViewBase_1.UiViewBase {
     Og() {
         switch (this.b7t) {
             case 0: {
-                this.GetScrollViewWithScrollbar(1).RootUIComp.SetUIActive(!0);
-                const e = this.GetScrollViewWithScrollbar(1).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass());
+                this.GetScrollViewWithScrollbar(1)
+                    .RootUIComp.SetUIActive(!0);
+                const e = this.GetScrollViewWithScrollbar(1)
+                    .Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass());
                 this.Xec.RefreshByData(this.zec, () => {
                     this.Xec.LateScrollTo(this.Xec.GetItemByIndex(0), () => {
                         e?.Play()
@@ -84,8 +98,10 @@ class BabelTowerQuestView extends UiViewBase_1.UiViewBase {
             }
             break;
             case 1: {
-                this.GetScrollViewWithScrollbar(1).RootUIComp.SetUIActive(!0);
-                const t = this.GetScrollViewWithScrollbar(1).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass());
+                this.GetScrollViewWithScrollbar(1)
+                    .RootUIComp.SetUIActive(!0);
+                const t = this.GetScrollViewWithScrollbar(1)
+                    .Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass());
                 this.Xec.RefreshByData(this.Jec, () => {
                     this.Xec.LateScrollTo(this.Xec.GetItemByIndex(0), () => {
                         t?.Play()
@@ -97,11 +113,17 @@ class BabelTowerQuestView extends UiViewBase_1.UiViewBase {
     UMc() {
         const i = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
         this.zec.sort((e, t) => {
-            e = i.NormalQuest.get(e), e = e?.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish ? 0 : e?.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning ? 1 : 2, t = i.NormalQuest.get(t);
-            return e - (t?.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish ? 0 : t?.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning ? 1 : 2)
+            e = i.NormalQuest.get(e), e = e?.H6n === Protocol_1.Aki.Protocol.I$s
+                .Proto_ActivityTaskFinish ? 0 : e?.H6n === Protocol_1.Aki.Protocol.I$s
+                .Proto_ActivityTaskRunning ? 1 : 2, t = i.NormalQuest.get(t);
+            return e - (t?.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish ? 0 : t?.H6n ===
+                Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning ? 1 : 2)
         }), this.Jec.sort((e, t) => {
-            e = i.NormalQuest.get(e), e = e?.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish ? 0 : e?.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning ? 1 : 2, t = i.NormalQuest.get(t);
-            return e - (t?.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish ? 0 : t?.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning ? 1 : 2)
+            e = i.NormalQuest.get(e), e = e?.H6n === Protocol_1.Aki.Protocol.I$s
+                .Proto_ActivityTaskFinish ? 0 : e?.H6n === Protocol_1.Aki.Protocol.I$s
+                .Proto_ActivityTaskRunning ? 1 : 2, t = i.NormalQuest.get(t);
+            return e - (t?.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish ? 0 : t?.H6n ===
+                Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning ? 1 : 2)
         })
     }
 }

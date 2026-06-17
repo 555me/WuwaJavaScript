@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionSceneItemAiType = exports.unionToUnionSceneItemAiType = exports.UnionSceneItemAiType = void 0;
+        value: !0
+    }), exports.unionListToUnionSceneItemAiType = exports.unionToUnionSceneItemAiType = exports.UnionSceneItemAiType =
+    void 0;
 const scene_item_patrol_js_1 = require("../fb-component/scene-item-patrol.js");
 var UnionSceneItemAiType;
 
@@ -25,7 +26,9 @@ function unionListToUnionSceneItemAiType(e, n, t) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.SceneItemPatrol = 1] = "SceneItemPatrol"
-}(UnionSceneItemAiType = exports.UnionSceneItemAiType || (exports.UnionSceneItemAiType = {})), exports.unionToUnionSceneItemAiType = unionToUnionSceneItemAiType, exports.unionListToUnionSceneItemAiType = unionListToUnionSceneItemAiType;
+}(UnionSceneItemAiType = exports.UnionSceneItemAiType || (exports.UnionSceneItemAiType = {})), exports
+    .unionToUnionSceneItemAiType = unionToUnionSceneItemAiType, exports.unionListToUnionSceneItemAiType =
+    unionListToUnionSceneItemAiType;
 //# sourceMappingURL=union-scene-item-ai-type.js.map

@@ -29,7 +29,8 @@ class HonamiScanMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
         return new HonamiScanMarkItemView_1.HonamiScanMarkItemView(this)
     }
     get IsLocked() {
-        return ModelManager_1.ModelManager.MapModel.GetHonamiScanMarkInfo(this.MarkId) === Protocol_1.Aki.Protocol.Tom.Proto_MarkDisable
+        return ModelManager_1.ModelManager.MapModel.GetHonamiScanMarkInfo(this.MarkId) === Protocol_1.Aki
+            .Protocol.Tom.Proto_MarkDisable
     }
     get IconPath() {
         return this.Kvm
@@ -38,7 +39,8 @@ class HonamiScanMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
         this.Kvm = e
     }
     GamePlayIsFinish() {
-        return ModelManager_1.ModelManager.MapModel.GetHonamiScanMarkInfo(this.MarkId) === Protocol_1.Aki.Protocol.Tom.Proto_MarkComplete
+        return ModelManager_1.ModelManager.MapModel.GetHonamiScanMarkInfo(this.MarkId) === Protocol_1.Aki
+            .Protocol.Tom.Proto_MarkComplete
     }
     yn_() {
         this.MarkItemEntity.GamePlay.GamePlayState = this.GamePlayIsFinish() ? 2 : 0

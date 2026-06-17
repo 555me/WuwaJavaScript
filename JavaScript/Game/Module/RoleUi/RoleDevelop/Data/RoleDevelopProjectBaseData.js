@@ -16,16 +16,20 @@ class RoleDevelopProjectBaseData {
         return this.Id
     }
     GetSortedRoleExpItemList() {
-        return ModelManager_1.ModelManager.RoleModel.GetExpItemInInventory().sort((e, t) => {
-            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
-            return (e?.QualityId ?? 0) - (t?.QualityId ?? 0)
-        })
+        return ModelManager_1.ModelManager.RoleModel.GetExpItemInInventory()
+            .sort((e, t) => {
+                e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t =
+                    ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
+                return (e?.QualityId ?? 0) - (t?.QualityId ?? 0)
+            })
     }
     GetSortedWeaponExpItemList() {
-        return ModelManager_1.ModelManager.WeaponModel.GetExpItemInInventory().sort((e, t) => {
-            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
-            return (e?.QualityId ?? 0) - (t?.QualityId ?? 0)
-        })
+        return ModelManager_1.ModelManager.WeaponModel.GetExpItemInInventory()
+            .sort((e, t) => {
+                e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t =
+                    ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
+                return (e?.QualityId ?? 0) - (t?.QualityId ?? 0)
+            })
     }
     IsShouldSkipItem(e) {
         return e === ItemDefines_1.EItemId.Gold

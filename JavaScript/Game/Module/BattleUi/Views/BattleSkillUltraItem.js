@@ -11,9 +11,11 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class BattleSkillUltraItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.Visible = !1, this.Uot = void 0, this.Aot = void 0, this.Pot = "", this.xot = void 0, this.wot = "", this.dsh = "", this.Bot = void 0, this.bot = void 0, this.Csh = void 0, this.qot = -1, this.vot = new Map, this.Qel = !1, this.Eoh = t => {
-            this.ixl()
-        }, this.CreateByResourceIdAsync("UiItem_BattleSkillUltraItem", t)
+        super(), this.Visible = !1, this.Uot = void 0, this.Aot = void 0, this.Pot = "", this.xot = void 0, this
+            .wot = "", this.dsh = "", this.Bot = void 0, this.bot = void 0, this.Csh = void 0, this.qot = -1,
+            this.vot = new Map, this.Qel = !1, this.Eoh = t => {
+                this.ixl()
+            }, this.CreateByResourceIdAsync("UiItem_BattleSkillUltraItem", t)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,10 +29,12 @@ class BattleSkillUltraItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         this.Uot = this.GetSprite(0);
         for (const t of this.vot.values()) t();
-        ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() && (this.ixl(), this.Qel = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleLinkStatusChanged, this.Eoh))
+        ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() && (this.ixl(), this.Qel = !0,
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleLinkStatusChanged, this.Eoh))
     }
     OnBeforeDestroy() {
-        this.Uot = void 0, this.vot.clear(), this.Got(), this.Not(), this.Qel && (this.Qel = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleLinkStatusChanged, this.Eoh))
+        this.Uot = void 0, this.vot.clear(), this.Got(), this.Not(), this.Qel && (this.Qel = !1, EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnBattleLinkStatusChanged, this.Eoh))
     }
     SetComponentActive(t) {
         this.Visible = t;
@@ -62,7 +66,10 @@ class BattleSkillUltraItem extends UiPanelBase_1.UiPanelBase {
     }
     SetUltraEffectEnable(t) {
         var i = () => {
-            this.HasValidUltDynamicEffect() ? t ? (this.SetBarVisible(!1), this.gsh(this.GetUiNiagara(1), !1), this.gsh(this.GetUiNiagara(4), !0)) : (this.SetBarVisible(!0), this.gsh(this.GetUiNiagara(1), !1), this.gsh(this.GetUiNiagara(4), !1)) : (this.SetBarVisible(!0), this.gsh(this.GetUiNiagara(1), t), this.gsh(this.GetUiNiagara(4), !1))
+            this.HasValidUltDynamicEffect() ? t ? (this.SetBarVisible(!1), this.gsh(this.GetUiNiagara(1), !
+                1), this.gsh(this.GetUiNiagara(4), !0)) : (this.SetBarVisible(!0), this.gsh(this
+                .GetUiNiagara(1), !1), this.gsh(this.GetUiNiagara(4), !1)) : (this.SetBarVisible(!0),
+                this.gsh(this.GetUiNiagara(1), t), this.gsh(this.GetUiNiagara(4), !1))
         };
         this.InAsyncLoading() ? this.vot.set("SetUltraEffectEnable", i) : i()
     }
@@ -76,7 +83,8 @@ class BattleSkillUltraItem extends UiPanelBase_1.UiPanelBase {
     SetUltraUpEffectEnable(i) {
         var t = () => {
             var t = this.GetUiNiagara(3);
-            t.bIsUIActive !== i && t.SetUIActive(i), i ? (t.SetNiagaraVarFloat("Time", this.qot), t.ActivateSystem(!0)) : t.DeactivateSystem()
+            t.bIsUIActive !== i && t.SetUIActive(i), i ? (t.SetNiagaraVarFloat("Time", this.qot), t
+                .ActivateSystem(!0)) : t.DeactivateSystem()
         };
         this.InAsyncLoading() ? this.vot.set("SetUltraUpEffectEnable", t) : t()
     }
@@ -85,9 +93,12 @@ class BattleSkillUltraItem extends UiPanelBase_1.UiPanelBase {
         StringUtils_1.StringUtils.IsEmpty(this.Pot) || this.Pot !== t ? (this.xot = i, e = () => {
             this.Got(), this.Bot = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.NiagaraSystem, t => {
                 var i;
-                t?.IsValid() && ((i = this.GetUiNiagara(1))?.SetNiagaraSystem(t), i?.SetNiagaraVarLinearColor("Color", this.xot))
+                t?.IsValid() && ((i = this.GetUiNiagara(1))
+                    ?.SetNiagaraSystem(t), i?.SetNiagaraVarLinearColor("Color", this.xot))
             }), this.Pot = t
-        }, this.InAsyncLoading() ? this.vot.set("RefreshUltraEffect", e) : e()) : this.xot !== i && (this.xot = i, this.InAsyncLoading() || this.GetUiNiagara(1)?.SetNiagaraVarLinearColor("Color", this.xot))
+        }, this.InAsyncLoading() ? this.vot.set("RefreshUltraEffect", e) : e()) : this.xot !== i && (this
+            .xot = i, this.InAsyncLoading() || this.GetUiNiagara(1)
+            ?.SetNiagaraVarLinearColor("Color", this.xot))
     }
     Got() {
         this.Bot && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Bot), this.Bot = void 0)
@@ -96,7 +107,8 @@ class BattleSkillUltraItem extends UiPanelBase_1.UiPanelBase {
         var i;
         !StringUtils_1.StringUtils.IsEmpty(this.wot) && this.wot === t || (i = () => {
             this.Not(), this.bot = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.NiagaraSystem, t => {
-                t?.IsValid() && this.GetUiNiagara(2)?.SetNiagaraSystem(t)
+                t?.IsValid() && this.GetUiNiagara(2)
+                    ?.SetNiagaraSystem(t)
             }), this.wot = t
         }, this.InAsyncLoading() ? this.vot.set("RefreshUltraTipsEffect", i) : i())
     }
@@ -107,7 +119,8 @@ class BattleSkillUltraItem extends UiPanelBase_1.UiPanelBase {
         var e;
         !StringUtils_1.StringUtils.IsEmpty(this.dsh) && this.dsh === t || (e = () => {
             this.fsh(), this.Csh = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.NiagaraSystem, t => {
-                t?.IsValid() && this.GetUiNiagara(4)?.SetNiagaraSystem(t)
+                t?.IsValid() && this.GetUiNiagara(4)
+                    ?.SetNiagaraSystem(t)
             }), this.dsh = t
         }, this.InAsyncLoading() ? this.vot.set("RefreshUltraDynamicEffect", e) : e())
     }
@@ -119,10 +132,12 @@ class BattleSkillUltraItem extends UiPanelBase_1.UiPanelBase {
         t?.DeactivateSystem(), t?.SetUIActive(!1)
     }
     HasValidUltDynamicEffect() {
-        return !(!this.Csh || !ModelManager_1.ModelManager.BattleLinkModel.CheckInDreamLink()) && ModelManager_1.ModelManager.BattleLinkModel.CanUseLinkSkill()
+        return !(!this.Csh || !ModelManager_1.ModelManager.BattleLinkModel.CheckInDreamLink()) && ModelManager_1
+            .ModelManager.BattleLinkModel.CanUseLinkSkill()
     }
     ixl() {
-        ModelManager_1.ModelManager.BattleLinkModel?.CanUseLinkSkill() ? this.SetUltraEffectEnable(!0) : this.SetUltraEffectEnable(!1)
+        ModelManager_1.ModelManager.BattleLinkModel?.CanUseLinkSkill() ? this.SetUltraEffectEnable(!0) : this
+            .SetUltraEffectEnable(!1)
     }
 }
 exports.BattleSkillUltraItem = BattleSkillUltraItem;

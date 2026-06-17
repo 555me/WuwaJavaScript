@@ -16,10 +16,15 @@ class ActivityNewbieCourseV2Controller extends ActivityControllerBase_1.Activity
     constructor() {
         super(...arguments), this.sNe = 0, this.x2e = () => {
             var e;
-            0 !== this.sNe && (e = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(this.sNe)) && e.Type === Protocol_1.Aki.Protocol.uks.Proto_NewbieCourseV2 && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.sNe)
+            0 !== this.sNe && (e = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(this.sNe)) &&
+                e.Type === Protocol_1.Aki.Protocol.uks.Proto_NewbieCourseV2 && EventSystem_1.EventSystem
+                .Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.sNe)
         }, this.lBg = e => {
             var t;
-            e.w6n === this.sNe && (t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(this.sNe)) && t.Type === Protocol_1.Aki.Protocol.uks.Proto_NewbieCourseV2 && (t.SetReceiveData(e.Tps ?? []), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.sNe))
+            e.w6n === this.sNe && (t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(this
+                .sNe)) && t.Type === Protocol_1.Aki.Protocol.uks.Proto_NewbieCourseV2 && (t.SetReceiveData(e
+                    .Tps ?? []), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .RefreshCommonActivityRedDot, this.sNe))
         }
     }
     OnAddEvents() {
@@ -57,12 +62,14 @@ class ActivityNewbieCourseV2Controller extends ActivityControllerBase_1.Activity
             F6n: r
         }, Net_1.Net.Call(16035, e, e => {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16961);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder
+                    .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16961);
                 else {
                     var t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(o);
                     if (t && t.Type === Protocol_1.Aki.Protocol.uks.Proto_NewbieCourseV2) {
                         for (const i of r) t.AddReceivedData(i);
-                        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, o)
+                        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                            .RefreshCommonActivityRedDot, o)
                     }
                 }
         }))
@@ -76,7 +83,8 @@ class ActivityNewbieCourseV2Controller extends ActivityControllerBase_1.Activity
             var t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e);
             if (t && t.Type === Protocol_1.Aki.Protocol.uks.Proto_NewbieCourseV2) {
                 var i = [];
-                for (const r of ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config.GetConfigList(e)) 2 === t.GetRewardState(r.TargetLevel) && i.push(r.TargetLevel);
+                for (const r of ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config.GetConfigList(e))
+                    2 === t.GetRewardState(r.TargetLevel) && i.push(r.TargetLevel);
                 this.RequestRewards(i, e)
             }
         }

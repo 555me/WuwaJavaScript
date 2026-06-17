@@ -21,10 +21,12 @@ class NpcPerformComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsNpcPerformComponent(t, i) {
-        return (i || new NpcPerformComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new NpcPerformComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcPerformComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcPerformComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new NpcPerformComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -32,7 +34,8 @@ class NpcPerformComponent {
     }
     specialNpcPerformConfigType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_special_npc_perform_type_js_1.UnionSpecialNpcPerformType.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_special_npc_perform_type_js_1
+            .UnionSpecialNpcPerformType.NONE
     }
     specialNpcPerformConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
@@ -44,7 +47,8 @@ class NpcPerformComponent {
     }
     npcHitShow(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new npc_hit_show_js_1.NpcHitShow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new npc_hit_show_js_1.NpcHitShow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     isShowStrike() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -52,15 +56,18 @@ class NpcPerformComponent {
     }
     npcBumpShow(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (t || new npc_bump_show_js_1.NpcBumpShow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new npc_bump_show_js_1.NpcBumpShow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     showOnAwake(t) {
         var i = this.bb.__offset(this.bb_pos, 18);
-        return i ? (t || new npc_awake_show_js_1.NpcAwakeShow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new npc_awake_show_js_1.NpcAwakeShow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     showOnStandbyType() {
         var t = this.bb.__offset(this.bb_pos, 20);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_npc_standby_show_option_js_1.UnionNpcStandbyShowOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_npc_standby_show_option_js_1.UnionNpcStandbyShowOption
+            .NONE
     }
     showOnStandby(t) {
         var i = this.bb.__offset(this.bb_pos, 22);
@@ -68,11 +75,13 @@ class NpcPerformComponent {
     }
     showOnInteract(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (t || new npc_perform_on_interact_js_1.NpcPerformOnInteract).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new npc_perform_on_interact_js_1.NpcPerformOnInteract)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     showOnUiInteractType() {
         var t = this.bb.__offset(this.bb_pos, 26);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_npc_ui_interact_option_js_1.UnionNpcUiInteractOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_npc_ui_interact_option_js_1.UnionNpcUiInteractOption
+            .NONE
     }
     showOnUiInteract(t) {
         var i = this.bb.__offset(this.bb_pos, 28);
@@ -88,7 +97,9 @@ class NpcPerformComponent {
     }
     showOnRideInVehicleTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 30);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     showOnRideInVehicle(t, i) {
         var e = this.bb.__offset(this.bb_pos, 32);
@@ -100,15 +111,18 @@ class NpcPerformComponent {
     }
     npcMonsterClosePerform(t) {
         var i = this.bb.__offset(this.bb_pos, 34);
-        return i ? (t || new npc_perform_on_monster_closeby_js_1.NpcPerformOnMonsterCloseby).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new npc_perform_on_monster_closeby_js_1.NpcPerformOnMonsterCloseby)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     npcPerformState(t) {
         var i = this.bb.__offset(this.bb_pos, 36);
-        return i ? (t || new npc_perform_state_js_1.NpcPerformState).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new npc_perform_state_js_1.NpcPerformState)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     deathInteract(t) {
         var i = this.bb.__offset(this.bb_pos, 38);
-        return i ? (t || new npc_death_interact_js_1.NpcDeathInteract).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new npc_death_interact_js_1.NpcDeathInteract)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     fixedPosition() {
         var t = this.bb.__offset(this.bb_pos, 40);

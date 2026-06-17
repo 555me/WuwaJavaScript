@@ -8,13 +8,15 @@ const UE = require("ue"),
     SheriffMainConclusionInfo_1 = require("./SheriffMainConclusionInfo");
 class SheriffMainConclusionPanel extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.Proxy = void 0, this.bT0 = void 0, this.qxt = () => new SheriffMainConclusionInfo_1.SheriffMainConclusionInfo(this.Proxy), this.PT0 = () => {
-            this.Proxy.RestartGameplay()
-        }, this.AT0 = () => {
-            this.Proxy.RequestConfirm().then(i => {
-                i && this.Proxy.CloseGameplay()
-            })
-        }
+        super(...arguments), this.Proxy = void 0, this.bT0 = void 0, this.qxt = () =>
+            new SheriffMainConclusionInfo_1.SheriffMainConclusionInfo(this.Proxy), this.PT0 = () => {
+                this.Proxy.RestartGameplay()
+            }, this.AT0 = () => {
+                this.Proxy.RequestConfirm()
+                    .then(i => {
+                        i && this.Proxy.CloseGameplay()
+                    })
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,7 +30,8 @@ class SheriffMainConclusionPanel extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        this.Proxy = this.ExtraParams, this.bT0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.qxt);
+        this.Proxy = this.ExtraParams, this.bT0 = new GenericScrollViewNew_1.GenericScrollViewNew(this
+            .GetScrollViewWithScrollbar(0), this.qxt);
         var i = this.Proxy.GetQuestionList();
         this.bT0.RefreshByData(i, void 0, !0)
     }

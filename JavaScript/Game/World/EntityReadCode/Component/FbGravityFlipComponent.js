@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbGravityFlipConfig_1 = require("./FbGravityFlipConfig");
 class FbGravityFlipComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.bSh = !1, this.TAe = void 0, this._Q_ = !1, this.cQ_ = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.bSh = !1, this.TAe = void 0, this._Q_ = !1, this
+            .cQ_ = void 0
     }
     static Create(t) {
         if (t) return new FbGravityFlipComponent(t)

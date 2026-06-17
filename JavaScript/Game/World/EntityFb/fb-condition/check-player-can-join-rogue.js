@@ -11,10 +11,12 @@ class CheckPlayerCanJoinRogue {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCheckPlayerCanJoinRogue(e, t) {
-        return (t || new CheckPlayerCanJoinRogue).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CheckPlayerCanJoinRogue)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckPlayerCanJoinRogue(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckPlayerCanJoinRogue).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckPlayerCanJoinRogue)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CheckPlayerCanJoinRogue {
         return e.endObject()
     }
     static createCheckPlayerCanJoinRogue(e, t, i, a) {
-        return CheckPlayerCanJoinRogue.startCheckPlayerCanJoinRogue(e), CheckPlayerCanJoinRogue.addType(e, t), CheckPlayerCanJoinRogue.addCanJoin(e, i), CheckPlayerCanJoinRogue.addRogueType(e, a), CheckPlayerCanJoinRogue.endCheckPlayerCanJoinRogue(e)
+        return CheckPlayerCanJoinRogue.startCheckPlayerCanJoinRogue(e), CheckPlayerCanJoinRogue.addType(e, t),
+            CheckPlayerCanJoinRogue.addCanJoin(e, i), CheckPlayerCanJoinRogue.addRogueType(e, a),
+            CheckPlayerCanJoinRogue.endCheckPlayerCanJoinRogue(e)
     }
 }
 exports.CheckPlayerCanJoinRogue = CheckPlayerCanJoinRogue;

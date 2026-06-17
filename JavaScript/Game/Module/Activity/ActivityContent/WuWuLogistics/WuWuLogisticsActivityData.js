@@ -30,7 +30,8 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData {
         if (r) {
             var a = r.s5n;
             let t = this.QY.get(a);
-            t || (t = new WuWuTaskData_1.WuWuTaskData, this.QY.set(a, t)), t.TaskId = a, t.TaskPackId = e, t.Progress = r.lMs ?? 0, t.TargetProgress = r.j6n ?? 0, t.State = this.e6C(r.H6n)
+            t || (t = new WuWuTaskData_1.WuWuTaskData, this.QY.set(a, t)), t.TaskId = a, t.TaskPackId = e, t
+                .Progress = r.lMs ?? 0, t.TargetProgress = r.j6n ?? 0, t.State = this.e6C(r.H6n)
         }
     }
     unp(t) {
@@ -124,7 +125,8 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData {
     }
     IsPackUnlocked(t) {
         t = this.GetTaskPackById(t);
-        return !(!t || !t.IsUnlock) && (0 === t.PrePackCfgId || 0 < t.PrePackCfgId && this.TargetPackIsAllCompleted(t.PrePackCfgId))
+        return !(!t || !t.IsUnlock) && (0 === t.PrePackCfgId || 0 < t.PrePackCfgId && this
+            .TargetPackIsAllCompleted(t.PrePackCfgId))
     }
     GetDefaultOpenPackCfgId() {
         var t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig.GetAllTaskPackage();
@@ -141,7 +143,8 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData {
                 if (n)
                     for (const f of n) {
                         var o = this?.GetTaskById(f.Id);
-                        o && o.IsCompleted ? o?.CanReceiveReward && (r = 0 === r ? s.Id : r) : (a = 0 === a ? s.Id : a, t = !1)
+                        o && o.IsCompleted ? o?.CanReceiveReward && (r = 0 === r ? s.Id : r) : (a = 0 === a ? s
+                            .Id : a, t = !1)
                     }
                 n = this?.GetTaskPackById(s.Id);
                 if (t && !n?.HadReward) return s.Id
@@ -186,7 +189,8 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData {
         t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetWeekTaskByWrapId(t);
         if (t) {
             var r = [];
-            for (const e of t) this.GetTaskById(e.Id)?.CanReceiveReward && r.push(e.Id);
+            for (const e of t) this.GetTaskById(e.Id)
+                ?.CanReceiveReward && r.push(e.Id);
             return r
         }
     }

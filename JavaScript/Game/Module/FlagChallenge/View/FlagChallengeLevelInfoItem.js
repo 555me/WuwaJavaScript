@@ -27,16 +27,21 @@ class FlagChallengeLevelInfoItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleLevelHelpId();
-        this.GetButton(3).RootUIComp.SetUIActive(0 < e)
+        this.GetButton(3)
+            .RootUIComp.SetUIActive(0 < e)
     }
     RefreshView() {
         var e = ModelManager_1.ModelManager.FlagChallengeModel,
             r = e.GetTotalLevel(this.LOe),
             a = e.GetTotalLevelExp(this.LOe),
-            i = (this.GetArtText(0).SetText(r.toString()), e.GetTargetLevelExp(this.LOe, r, a)),
+            i = (this.GetArtText(0)
+                .SetText(r.toString()), e.GetTargetLevelExp(this.LOe, r, a)),
             i = i + "/" + e.GetTargetLevelUpExp(this.LOe, r),
-            i = (this.GetText(1)?.SetText(i), e.GetTargetLevelExpProgress(this.LOe, r, a));
-        this.GetSprite(2)?.SetFillAmount(i), this.GetText(4).ShowTextNew("Morale_32_Main_Lv")
+            i = (this.GetText(1)
+                ?.SetText(i), e.GetTargetLevelExpProgress(this.LOe, r, a));
+        this.GetSprite(2)
+            ?.SetFillAmount(i), this.GetText(4)
+            .ShowTextNew("Morale_32_Main_Lv")
     }
 }
 exports.FlagChallengeLevelInfoItem = FlagChallengeLevelInfoItem;

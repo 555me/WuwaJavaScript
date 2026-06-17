@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSetCameraAnim = void 0;
 class FbSetCameraAnim {
     constructor(t) {
-        this.FbDataInternal = t, this.ifh = !1, this.rfh = void 0, this.qmh = !1, this.H8o = 0, this.ofh = !1, this.nfh = !1
+        this.FbDataInternal = t, this.ifh = !1, this.rfh = void 0, this.qmh = !1, this.H8o = 0, this.ofh = !1, this
+            .nfh = !1
     }
     static Create(t) {
         if (t) return new FbSetCameraAnim(t)

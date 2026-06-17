@@ -10,17 +10,21 @@ const Log_1 = require("../../../Core/Common/Log"),
 class LevelEventToggleScanSplineEffect extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, o) {
         if (e) {
-            (6 !== o.Type || o.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && o.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall) && Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "该事件仅用于任务/回顾任务行为树内配置");
+            (6 !== o.Type || o.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && o.BtType !==
+                Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall) && Log_1.Log.CheckError() && Log_1.Log.Error(
+                "Event", 31, "该事件仅用于任务/回顾任务行为树内配置");
             var r = o,
                 l = e;
             switch (l.Type) {
                 case IAction_1.ETraceSplineOptionType.Open:
                     var t = l;
-                    ControllerHolder_1.ControllerHolder.QuestNewController.AddQuestTraceEffect(r.TreeConfigId, t.Duration, t.SplineEntityId);
+                    ControllerHolder_1.ControllerHolder.QuestNewController.AddQuestTraceEffect(r.TreeConfigId, t
+                        .Duration, t.SplineEntityId);
                     break;
                 case IAction_1.ETraceSplineOptionType.Close:
                     t = l;
-                    ControllerHolder_1.ControllerHolder.QuestNewController.RemoveQuestTraceEffect(r.TreeConfigId, t.SplineEntityId)
+                    ControllerHolder_1.ControllerHolder.QuestNewController.RemoveQuestTraceEffect(r
+                        .TreeConfigId, t.SplineEntityId)
             }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "参数配置错误")
     }

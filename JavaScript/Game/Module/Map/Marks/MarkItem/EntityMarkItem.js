@@ -16,13 +16,16 @@ class EntityMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
         return new EntityMarkItemView_1.EntityMarkItemView(this)
     }
     InitPosition() {
-        this.TrackTarget || this.SetTrackData(ModelManager_1.ModelManager.MapModel.GetConfigMarkTrackTarget(this.MarkId)), this.UpdateVisibleRelativeState()
+        this.TrackTarget || this.SetTrackData(ModelManager_1.ModelManager.MapModel.GetConfigMarkTrackTarget(this
+            .MarkId)), this.UpdateVisibleRelativeState()
     }
     CheckCanShowView() {
-        return ("number" != typeof this.TrackTarget || !!ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget)) && super.CheckCanShowView()
+        return ("number" != typeof this.TrackTarget || !!ModelManager_1.ModelManager.CreatureModel
+            .CheckEntityVisible(this.TrackTarget)) && super.CheckCanShowView()
     }
     get MapId() {
-        return 16 === this.MarkType ? ModelManager_1.ModelManager.MapModel.CurrentMapConfigId : this.MarkConfig.MapId
+        return 16 === this.MarkType ? ModelManager_1.ModelManager.MapModel.CurrentMapConfigId : this.MarkConfig
+            .MapId
     }
 }
 exports.EntityMarkItem = EntityMarkItem;

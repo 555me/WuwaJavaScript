@@ -9,11 +9,14 @@ class ItemFilter extends CommonFilter_1.CommonFilter {
     constructor() {
         super(...arguments), this.zLt = e => {
             var t = e.GetConfigId();
-            if (3 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t)) return t = e.GetUniqueId(), (e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t)) ? e.GetMonsterId() : void 0
+            if (3 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t)) return t =
+                e.GetUniqueId(), (e = ModelManager_1.ModelManager.PhantomBattleModel
+                    .GetPhantomBattleData(t)) ? e.GetMonsterId() : void 0
         }
     }
     OnInitFilterMap() {
-        this.FilterMap.set(3, this.zLt), this.FilterMap.set(18, this.zLt), this.FilterMap.set(19, this.zLt), this.FilterMap.set(20, this.zLt), this.FilterMap.set(21, this.zLt)
+        this.FilterMap.set(3, this.zLt), this.FilterMap.set(18, this.zLt), this.FilterMap.set(19, this.zLt),
+            this.FilterMap.set(20, this.zLt), this.FilterMap.set(21, this.zLt)
     }
 }
 exports.ItemFilter = ItemFilter;

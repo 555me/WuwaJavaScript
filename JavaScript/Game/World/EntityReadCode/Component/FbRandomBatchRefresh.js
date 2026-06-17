@@ -21,7 +21,8 @@ class FbRandomBatchRefresh {
                 for (let t = 0; t < i; ++t) {
                     var e = this.FbDataInternal.entityBatchesType(t),
                         s = UnionEntityBatchHelper_1.UnionEntityBatchHelper.GetUnionEntityBatchObject(e);
-                    s && void 0 !== (e = UnionEntityBatchHelper_1.UnionEntityBatchHelper.ReadUnionEntityBatch(e, this.FbDataInternal.entityBatches(t, s))) && this.Mw1.push(e)
+                    s && void 0 !== (e = UnionEntityBatchHelper_1.UnionEntityBatchHelper.ReadUnionEntityBatch(e,
+                        this.FbDataInternal.entityBatches(t, s))) && this.Mw1.push(e)
                 }
         }
         return this.Mw1

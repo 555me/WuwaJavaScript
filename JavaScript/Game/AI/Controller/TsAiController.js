@@ -32,10 +32,13 @@ const puerts_1 = require("puerts"),
     maxHateInitAreaColor = new UE.LinearColor(0, 1, 0, 1);
 class TsAiController extends UE.KuroAIController {
     constructor() {
-        super(...arguments), this.CharAiDesignComp = void 0, this.CharTagComp = void 0, this.CharBuffComp = void 0, this.CharStateMachineComp = void 0, this.AiController = void 0, this.BehaviorTree = void 0, this.StateMachineGroup = void 0
+        super(...arguments), this.CharAiDesignComp = void 0, this.CharTagComp = void 0, this.CharBuffComp =
+            void 0, this.CharStateMachineComp = void 0, this.AiController = void 0, this.BehaviorTree = void 0,
+            this.StateMachineGroup = void 0
     }
     Constructor() {
-        this.CharAiDesignComp = void 0, this.CharTagComp = void 0, this.CharBuffComp = void 0, this.CharStateMachineComp = void 0, this.AiController = void 0
+        this.CharAiDesignComp = void 0, this.CharTagComp = void 0, this.CharBuffComp = void 0, this
+            .CharStateMachineComp = void 0, this.AiController = void 0
     }
     GetEntity() {
         return this.CharAiDesignComp?.Entity
@@ -47,47 +50,89 @@ class TsAiController extends UE.KuroAIController {
         return this.BehaviorTree !== t && (this.BehaviorTree = t, this.RunBehaviorTree(t), !0)
     }
     InitAiController(t) {
-        this.CharAiDesignComp = t, this.AiController = t.AiController, this.CharBuffComp = t.Entity.GetComponent(188), this.CharTagComp = t.Entity.GetComponent(221), this.CharStateMachineComp = t.Entity.GetComponent(83)
+        this.CharAiDesignComp = t, this.AiController = t.AiController, this.CharBuffComp = t.Entity
+            .GetComponent(188), this.CharTagComp = t.Entity.GetComponent(221), this.CharStateMachineComp = t
+            .Entity.GetComponent(83)
     }
     DrawDebugLines(t) {
         var e, i, r, o;
-        this.CharAiDesignComp?.Valid && (o = this.AiController.CharActorComp.ActorLocationProxy, e = this.AiController.AiHateList.GetCurrentTarget(), this.DrawPerception(o, e), e?.Valid) && (e = e.Entity.GetComponent(3), this.DrawArrow(o, e.ActorLocationProxy, targetLinkColor), (e = this.AiController.AiTeam.GetAiTeamAreaMemberData(this.AiController))?.IsAttacker && (TsAiController.TmpVector.DeepCopy(o), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.AiController.CharActorComp, TsAiController.TmpVector, this.AiController.CharActorComp.HalfHeight), UE.KismetSystemLibrary.D_DrawDebugBox(this, TsAiController.TmpVector.ToUeVector(), new UE.VectorDouble(10, 10, 10), enemyLinkColor, this.AiController.CharActorComp.ActorRotation, 0, DRAW_LINE_THICKNESS)), e) && 0 <= e.AreaIndex && (i = TsAiController.TmpVector3, r = TsAiController.TmpVector2, i.DeepCopy(o), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.AiController.CharActorComp, i, 10 - this.AiController.CharActorComp.HalfHeight), o = (e.CachedControllerYaw + e.AngleCenter) * MathUtils_1.MathUtils.DegToRad, r.Set(Math.cos(o) * e.DistanceCenter, Math.sin(o) * e.DistanceCenter, 0), e.Group.GravityQuat.RotateVector(r, r), r.AdditionEqual(i), this.DrawArrow(i, r, areaCenterColor))
+        this.CharAiDesignComp?.Valid && (o = this.AiController.CharActorComp.ActorLocationProxy, e = this
+                .AiController.AiHateList.GetCurrentTarget(), this.DrawPerception(o, e), e?.Valid) && (e = e
+                .Entity.GetComponent(3), this.DrawArrow(o, e.ActorLocationProxy, targetLinkColor), (e = this
+                    .AiController.AiTeam.GetAiTeamAreaMemberData(this.AiController))
+                ?.IsAttacker && (TsAiController.TmpVector.DeepCopy(o), GravityUtils_1.GravityUtils
+                    .AddZnInGravityForActor(this.AiController.CharActorComp, TsAiController.TmpVector, this
+                        .AiController.CharActorComp.HalfHeight), UE.KismetSystemLibrary.D_DrawDebugBox(this,
+                        TsAiController.TmpVector.ToUeVector(), new UE.VectorDouble(10, 10, 10), enemyLinkColor,
+                        this.AiController.CharActorComp.ActorRotation, 0, DRAW_LINE_THICKNESS)), e) && 0 <= e
+            .AreaIndex && (i = TsAiController.TmpVector3, r = TsAiController.TmpVector2, i.DeepCopy(o),
+                GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.AiController.CharActorComp, i, 10 - this
+                    .AiController.CharActorComp.HalfHeight), o = (e.CachedControllerYaw + e.AngleCenter) *
+                MathUtils_1.MathUtils.DegToRad, r.Set(Math.cos(o) * e.DistanceCenter, Math.sin(o) * e
+                    .DistanceCenter, 0), e.Group.GravityQuat.RotateVector(r, r), r.AdditionEqual(i), this
+                .DrawArrow(i, r, areaCenterColor))
     }
     DrawPerception(t, e) {
         var i, r, o = this.AiController.AiPerception;
         if (o) {
             for (const C of o.ShareAllyLink) {
-                var s = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(C);
+                var s = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(
+                    C);
                 s && this.DrawArrow(t, s.ActorLocationProxy, teamMemberLinkColor)
             }
-            for (const A of o.Allies) o.ShareAllyLink.has(A) || (i = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(A)) && this.DrawArrow(t, i.ActorLocationProxy, allyLinkColor);
-            for (const d of o.AllEnemies) e?.Valid && d === e.Id || (r = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(d)) && this.DrawArrow(t, r.ActorLocationProxy, enemyLinkColor);
+            for (const A of o.Allies) o.ShareAllyLink.has(A) || (i = ControllerHolder_1.ControllerHolder
+                .CharacterController.GetCharacterActorComponentById(A)) && this.DrawArrow(t, i
+                .ActorLocationProxy, allyLinkColor);
+            for (const d of o.AllEnemies) e?.Valid && d === e.Id || (r = ControllerHolder_1.ControllerHolder
+                .CharacterController.GetCharacterActorComponentById(d)) && this.DrawArrow(t, r
+                .ActorLocationProxy, enemyLinkColor);
             for (const _ of o.Neutrals) {
-                var n = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(_);
+                var n = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(
+                    _);
                 n && this.DrawArrow(t, n.ActorLocationProxy, neutralLinkColor)
             }
         }
         var l = this.AiController.CharActorComp,
-            h = (TsAiController.TmpVector.DeepCopy(this.AiController.CharAiDesignComp.HatredInitLocation), UE.KismetSystemLibrary.D_DrawDebugSphere(this, TsAiController.TmpVector.ToUeVector(), 30, DEFAULT_SEGMENTS, initLocationColor), TsAiController.TmpVector),
-            a = (GravityUtils_1.GravityUtils.AddZnInGravityForActor(l, h, -l.HalfHeight), this.AiController.AiHateList.AiHate),
+            h = (TsAiController.TmpVector.DeepCopy(this.AiController.CharAiDesignComp.HatredInitLocation), UE
+                .KismetSystemLibrary.D_DrawDebugSphere(this, TsAiController.TmpVector.ToUeVector(), 30,
+                    DEFAULT_SEGMENTS, initLocationColor), TsAiController.TmpVector),
+            a = (GravityUtils_1.GravityUtils.AddZnInGravityForActor(l, h, -l.HalfHeight), this.AiController
+                .AiHateList.AiHate),
             l = l.FloorLocation;
-        UE.KismetSystemLibrary.D_DrawDebugSphere(this, l.ToUeVector(), a.DisengageDistanceRange.Min, DEFAULT_SEGMENTS, minHateAreaColor), UE.KismetSystemLibrary.D_DrawDebugSphere(this, l.ToUeVector(), a.DisengageDistanceRange.Max, DEFAULT_SEGMENTS, maxHateAreaColor), UE.KismetSystemLibrary.D_DrawDebugSphere(this, h.ToUeVector(), a.DisengageBornDistance.Min, DEFAULT_SEGMENTS, minHateInitAreaColor), UE.KismetSystemLibrary.D_DrawDebugSphere(this, h.ToUeVector(), a.DisengageBornDistance.Max, DEFAULT_SEGMENTS, maxHateInitAreaColor)
+        UE.KismetSystemLibrary.D_DrawDebugSphere(this, l.ToUeVector(), a.DisengageDistanceRange.Min,
+                DEFAULT_SEGMENTS, minHateAreaColor), UE.KismetSystemLibrary.D_DrawDebugSphere(this, l
+                .ToUeVector(), a.DisengageDistanceRange.Max, DEFAULT_SEGMENTS, maxHateAreaColor), UE
+            .KismetSystemLibrary.D_DrawDebugSphere(this, h.ToUeVector(), a.DisengageBornDistance.Min,
+                DEFAULT_SEGMENTS, minHateInitAreaColor), UE.KismetSystemLibrary.D_DrawDebugSphere(this, h
+                .ToUeVector(), a.DisengageBornDistance.Max, DEFAULT_SEGMENTS, maxHateInitAreaColor)
     }
     OnStart() {}
     "获取控制权时"() {}
     "状态切换时"(t, e, i) {}
     "渲染状态改变时"(t) {}
     AddComplicatedEventBinder(t, e) {
-        this.AiController ? this.AiController.AiConditionEvents.AddConditionEvent(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "Error Call AddComplicatedEventBinder", ["AIC", this.GetName()])
+        this.AiController ? this.AiController.AiConditionEvents.AddConditionEvent(t, e) : Log_1.Log
+        .CheckError() && Log_1.Log.Error("Test", 6, "Error Call AddComplicatedEventBinder", ["AIC", this
+                .GetName()
+            ])
     }
     AddSceneItemDestroyEventBinder(t, e) {
-        this.AiController ? this.AiController.AiPerceptionEvents.AddSceneItemDestroyEvent(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "Error Call AddSceneItemDestroyEventBinder", ["AIC", this.GetName()])
+        this.AiController ? this.AiController.AiPerceptionEvents.AddSceneItemDestroyEvent(t, e) : Log_1.Log
+            .CheckError() && Log_1.Log.Error("Test", 6, "Error Call AddSceneItemDestroyEventBinder", ["AIC",
+                this.GetName()
+            ])
     }
     AddLevelVarBoolEventBinder(t, e) {
-        this.AiController ? this.AiController.AiLevelVarEvents.AddLevelVarEvent(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 31, "Error Call AddLevelVarBoolEventBinder", ["AIC", this.GetName()])
+        this.AiController ? this.AiController.AiLevelVarEvents.AddLevelVarEvent(t, e) : Log_1.Log
+        .CheckError() && Log_1.Log.Error("Test", 31, "Error Call AddLevelVarBoolEventBinder", ["AIC", this
+                .GetName()
+            ])
     }
     AddLevelVarIntEventBinder(t, e) {
-        this.AiController ? this.AiController.AiLevelVarEvents.AddLevelVarEvent(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 31, "Error Call AddLevelVarBoolEventBinder", ["AIC", this.GetName()])
+        this.AiController ? this.AiController.AiLevelVarEvents.AddLevelVarEvent(t, e) : Log_1.Log
+        .CheckError() && Log_1.Log.Error("Test", 31, "Error Call AddLevelVarBoolEventBinder", ["AIC", this
+                .GetName()
+            ])
     }
     AddHateEventBinder(t) {
         this.AiController?.AiPerceptionEvents.AddAiHateEvent(t)
@@ -108,7 +153,8 @@ class TsAiController extends UE.KuroAIController {
         this.AiController?.AiSkill && this.AiController.AiSkill.AddSkillCd(t, e)
     }
     AicApplyBuff(t) {
-        this.CharBuffComp?.Valid && this.CharBuffComp.AddBuffFromAi(this.AiController.AiCombatMessageId, Number(t), {
+        this.CharBuffComp?.Valid && this.CharBuffComp.AddBuffFromAi(this.AiController.AiCombatMessageId, Number(
+            t), {
             InstigatorId: this.CharBuffComp.CreatureDataId,
             Reason: "AIC蓝图添加buff(AicApplyBuff)"
         })
@@ -127,16 +173,25 @@ class TsAiController extends UE.KuroAIController {
         this.CharTagComp?.Valid && this.CharTagComp.AddTag(t?.TagId)
     }
     AicRemoveTag(t) {
-        this.CharTagComp?.Valid && this.CharTagComp.RemoveTag(t?.TagId), this.CharBuffComp?.Valid && this.CharBuffComp.RemoveBuffByTag(t?.TagId, "AIC蓝图移除buff")
+        this.CharTagComp?.Valid && this.CharTagComp.RemoveTag(t?.TagId), this.CharBuffComp?.Valid && this
+            .CharBuffComp.RemoveBuffByTag(t?.TagId, "AIC蓝图移除buff")
     }
     SetBattleWanderTime(t, e) {
-        this.AiController.AiWanderInfos?.AiBattleWanderGroups ? this.AiController.AiWanderInfos.SetOverrideBattleWanderTime(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 6, "没有配置战斗游荡，不能设置战斗游荡时长", ["AiBaseConfigId", this.AiController.AiBase.Id])
+        this.AiController.AiWanderInfos?.AiBattleWanderGroups ? this.AiController.AiWanderInfos
+            .SetOverrideBattleWanderTime(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 6,
+                "没有配置战斗游荡，不能设置战斗游荡时长", ["AiBaseConfigId", this.AiController.AiBase.Id])
     }
     SetBattleWanderIndex(t) {
-        this.AiController.AiWanderInfos?.AiBattleWanderGroups ? t < 0 || this.AiController.AiWanderInfos.AiBattleWanderGroups.length <= t ? Log_1.Log.CheckError() && Log_1.Log.Error("AI", 6, "设置战斗游荡组不合法", ["AiBaseConfigId", this.AiController.AiBase.Id], ["TargetIndex", t]) : this.AiController.AiWanderInfos.CurrentBattleWanderIndex = t : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 6, "没有配置战斗游荡，不能设置战斗游荡组", ["AiBaseConfigId", this.AiController.AiBase.Id])
+        this.AiController.AiWanderInfos?.AiBattleWanderGroups ? t < 0 || this.AiController.AiWanderInfos
+            .AiBattleWanderGroups.length <= t ? Log_1.Log.CheckError() && Log_1.Log.Error("AI", 6, "设置战斗游荡组不合法",
+                ["AiBaseConfigId", this.AiController.AiBase.Id], ["TargetIndex", t]) : this.AiController
+            .AiWanderInfos.CurrentBattleWanderIndex = t : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 6,
+                "没有配置战斗游荡，不能设置战斗游荡组", ["AiBaseConfigId", this.AiController.AiBase.Id])
     }
     AddBattleWanderEndTime(t) {
-        this.AiController.AiWanderInfos?.AiBattleWanderGroups ? this.AiController.AiWanderInfos.BattleWanderAddTime += t : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 6, "没有配置战斗游荡，不能增加游荡结束时间", ["AiBaseConfigId", this.AiController.AiBase.Id])
+        this.AiController.AiWanderInfos?.AiBattleWanderGroups ? this.AiController.AiWanderInfos
+            .BattleWanderAddTime += t : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 6,
+                "没有配置战斗游荡，不能增加游荡结束时间", ["AiBaseConfigId", this.AiController.AiBase.Id])
     }
     SetAiSenseEnable(t, e) {
         this.AiController.AiPerception?.SetAiSenseEnable(t, e)
@@ -148,7 +203,9 @@ class TsAiController extends UE.KuroAIController {
         this.AiController.AiPerception?.EnableAiSenseByType(t, e)
     }
     SetAiHateConfig(t) {
-        TsAiController.StatSetAiHateConfig.Start(), this.AiController.AiHateList.AiHate = t ? ConfigManager_1.ConfigManager.AiConfig.LoadAiHate(Number(t)) : ConfigManager_1.ConfigManager.AiConfig.LoadAiHateByController(this.AiController, void 0), TsAiController.StatSetAiHateConfig.Stop()
+        TsAiController.StatSetAiHateConfig.Start(), this.AiController.AiHateList.AiHate = t ? ConfigManager_1
+            .ConfigManager.AiConfig.LoadAiHate(Number(t)) : ConfigManager_1.ConfigManager.AiConfig
+            .LoadAiHateByController(this.AiController, void 0), TsAiController.StatSetAiHateConfig.Stop()
     }
     ChangeHatred(t, e, i) {
         this.AiController.AiHateList.ChangeHatred(t, e, i)
@@ -163,7 +220,9 @@ class TsAiController extends UE.KuroAIController {
         this.AiController.AiAlert.CallbackEvent = t
     }
     SetAiAlertConfig(t) {
-        this.AiController.AiAlert.AiAlertConfig = t ? ConfigManager_1.ConfigManager.AiConfig.LoadAiAlert(t) : ConfigManager_1.ConfigManager.AiConfig.LoadAiAlert(this.AiController.AiBase.SubBehaviorConfigs.get("AiAlert"))
+        this.AiController.AiAlert.AiAlertConfig = t ? ConfigManager_1.ConfigManager.AiConfig.LoadAiAlert(t) :
+            ConfigManager_1.ConfigManager.AiConfig.LoadAiAlert(this.AiController.AiBase.SubBehaviorConfigs.get(
+                "AiAlert"))
     }
     SetAiEnable(t, e) {
         e = "TsAiController_" + e;
@@ -192,14 +251,16 @@ class TsAiController extends UE.KuroAIController {
         return this.AiController.GetCoolDownRemainTime(t)
     }
     SetCoolDown(t, e) {
-        var i = ModelManager_1.ModelManager.GameModeModel.IsMulti ? Time_1.Time.ServerTimeStamp : Time_1.Time.WorldTime;
+        var i = ModelManager_1.ModelManager.GameModeModel.IsMulti ? Time_1.Time.ServerTimeStamp : Time_1.Time
+            .WorldTime;
         this.AiController.SetCoolDownTime(t, i + e, !0, "蓝图")
     }
     InitCooldownEvent(t, e) {
         this.AiController.InitCooldownTimer(t, e)
     }
     StartCooldownTimer(t, e) {
-        var i = ModelManager_1.ModelManager.GameModeModel.IsMulti ? Time_1.Time.ServerTimeStamp : Time_1.Time.WorldTime;
+        var i = ModelManager_1.ModelManager.GameModeModel.IsMulti ? Time_1.Time.ServerTimeStamp : Time_1.Time
+            .WorldTime;
         this.AiController.SetCoolDownTime(t, i + e, !0, "蓝图AIC延迟节点")
     }
     GetDebugStateMachine(t) {
@@ -231,13 +292,18 @@ ${this.AiController.AiHateList.GetHatredMapDebugText()}
         ObjectUtils_1.ObjectUtils.IsValid(this) && (this.Clear(), super.ReceiveDestroyed())
     }
     Clear() {
-        this.CharAiDesignComp = void 0, this.CharBuffComp = void 0, this.CharTagComp = void 0, this.AiController = void 0, this.BehaviorTree = void 0, this.CharStateMachineComp = void 0
+        this.CharAiDesignComp = void 0, this.CharBuffComp = void 0, this.CharTagComp = void 0, this
+            .AiController = void 0, this.BehaviorTree = void 0, this.CharStateMachineComp = void 0
     }
     DrawArrow(t, e, i) {
         e.Subtraction(t, TsAiController.TmpVector);
         e = TsAiController.TmpVector.Size();
-        TsAiController.TmpVector.MultiplyEqual((e - ARROW_LENGTH_SUB) / e), TsAiController.TmpVector.AdditionEqual(t), UE.KismetSystemLibrary.D_DrawDebugArrow(this, t.ToUeVector(), TsAiController.TmpVector.ToUeVector(), DRAW_ARROW_SIZE, i, 0, DRAW_LINE_THICKNESS)
+        TsAiController.TmpVector.MultiplyEqual((e - ARROW_LENGTH_SUB) / e), TsAiController.TmpVector
+            .AdditionEqual(t), UE.KismetSystemLibrary.D_DrawDebugArrow(this, t.ToUeVector(), TsAiController
+                .TmpVector.ToUeVector(), DRAW_ARROW_SIZE, i, 0, DRAW_LINE_THICKNESS)
     }
 }
-TsAiController.TmpVector = Vector_1.Vector.Create(), TsAiController.TmpVector2 = Vector_1.Vector.Create(), TsAiController.TmpVector3 = Vector_1.Vector.Create(), TsAiController.StatSetAiHateConfig = Stats_1.Stat.Create("SetAiHateConfig"), exports.default = TsAiController;
+TsAiController.TmpVector = Vector_1.Vector.Create(), TsAiController.TmpVector2 = Vector_1.Vector.Create(),
+    TsAiController.TmpVector3 = Vector_1.Vector.Create(), TsAiController.StatSetAiHateConfig = Stats_1.Stat.Create(
+        "SetAiHateConfig"), exports.default = TsAiController;
 //# sourceMappingURL=TsAiController.js.map

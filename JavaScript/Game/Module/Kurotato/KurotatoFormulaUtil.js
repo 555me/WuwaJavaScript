@@ -47,14 +47,16 @@ class KurotatoFormulaUtil {
     static rn0(t, r) {
         var a = r.LimitType;
         let e = t;
-        return 1 !== a && 3 !== a || (e = Math.min(e, r.UpperLimit)), e = 2 !== a && 3 !== a ? e : Math.max(e, r.LowerLimit)
+        return 1 !== a && 3 !== a || (e = Math.min(e, r.UpperLimit)), e = 2 !== a && 3 !== a ? e : Math.max(e, r
+            .LowerLimit)
     }
     static GetAttr(t) {
         return ModelManager_1.ModelManager.KurotatoModel.BattleData.GetPlayerPropertyValue(t)
     }
     static XU0(t, r) {
         r = this.ln0(r);
-        return r ? r.GetSkillComp()?.AttrSet_?.Attrs_?.Get(t) ?? 0 : 0
+        return r ? r.GetSkillComp()
+            ?.AttrSet_?.Attrs_?.Get(t) ?? 0 : 0
     }
     static zJp(t, r, a) {
         r = this.on0(t.Prop1, r, a) + this.on0(t.Prop2, r, a) + this.on0(t.Prop3, r, a);
@@ -81,8 +83,11 @@ class KurotatoFormulaUtil {
         }
     }
     static an0(t, r) {
-        var a = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(t)?.KSCBasePropertyVarName;
-        return a && (r = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(r)) ? (t = weaponBasicPropertyMap.get(t)) ? t(r) : (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetBaseProperty(r.BasicProperty)) ? t[a] ?? 0 : 0 : 0
+        var a = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(t)
+            ?.KSCBasePropertyVarName;
+        return a && (r = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(r)) ? (t =
+            weaponBasicPropertyMap.get(t)) ? t(r) : (t = ConfigManager_1.ConfigManager.KurotatoConfig
+            .GetBaseProperty(r.BasicProperty)) ? t[a] ?? 0 : 0 : 0
     }
     static ln0(t) {
         var r = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel;
@@ -116,7 +121,10 @@ class KurotatoFormulaUtil {
             Y = u(131),
             u = u(132),
             l = 1 + l / PERMYRIAD_RATIO;
-        return (M * l * a + A * l * e + I * (l + v / PERMYRIAD_RATIO) * i + c * (l + P / PERMYRIAD_RATIO) * R + p * (l + E / PERMYRIAD_RATIO) * s + h * (l + O / PERMYRIAD_RATIO) * _ + T * l * n) * (1 + ((1 + D / PERMYRIAD_RATIO) * (1 + u / PERMYRIAD_RATIO) - 1) * o) * (1 + ((1 + g / PERMYRIAD_RATIO) * (1 + Y / PERMYRIAD_RATIO) - 1) * t)
+        return (M * l * a + A * l * e + I * (l + v / PERMYRIAD_RATIO) * i + c * (l + P / PERMYRIAD_RATIO) * R + p *
+            (l + E / PERMYRIAD_RATIO) * s + h * (l + O / PERMYRIAD_RATIO) * _ + T * l * n) * (1 + ((1 + D /
+            PERMYRIAD_RATIO) * (1 + u / PERMYRIAD_RATIO) - 1) * o) * (1 + ((1 + g / PERMYRIAD_RATIO) * (1 + Y /
+            PERMYRIAD_RATIO) - 1) * t)
     }
     static tn0(t, r, a) {
         var e = this.on0(t.Prop1, r, a),
@@ -133,5 +141,6 @@ class KurotatoFormulaUtil {
         var e = this.on0(t.Prop1, r, a);
         return 0 === t.ParamInt1 ? e : e * (1 + this.on0(t.Prop2, r, a) / t.ParamInt1)
     }
-}(exports.KurotatoFormulaUtil = KurotatoFormulaUtil)._n0 = .1;
+}(exports.KurotatoFormulaUtil = KurotatoFormulaUtil)
+._n0 = .1;
 //# sourceMappingURL=KurotatoFormulaUtil.js.map

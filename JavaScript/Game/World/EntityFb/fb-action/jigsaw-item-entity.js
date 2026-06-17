@@ -11,10 +11,12 @@ class JigsawItemEntity {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsJigsawItemEntity(t, i) {
-        return (i || new JigsawItemEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new JigsawItemEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsJigsawItemEntity(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new JigsawItemEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new JigsawItemEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class JigsawItemEntity {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startJigsawItemEntity(t) {
         t.startObject(2)
@@ -53,7 +57,8 @@ class JigsawItemEntity {
         return t.endObject()
     }
     static createJigsawItemEntity(t, i, s) {
-        return JigsawItemEntity.startJigsawItemEntity(t), JigsawItemEntity.addType(t, i), JigsawItemEntity.addEntityIds(t, s), JigsawItemEntity.endJigsawItemEntity(t)
+        return JigsawItemEntity.startJigsawItemEntity(t), JigsawItemEntity.addType(t, i), JigsawItemEntity
+            .addEntityIds(t, s), JigsawItemEntity.endJigsawItemEntity(t)
     }
 }
 exports.JigsawItemEntity = JigsawItemEntity;

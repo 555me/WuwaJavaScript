@@ -32,7 +32,8 @@ class HardnessMode {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsHardnessMode(t, s) {
-        return (s || new HardnessMode).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new HardnessMode)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -51,7 +52,9 @@ class HardnessMode {
     }
     reductiondataArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetAttacktypedataAt(t) {
         return this.attacktypedata(t)
@@ -66,7 +69,9 @@ class HardnessMode {
     }
     attacktypedataArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetCorrectdataAt(t) {
         return this.correctdata(t)
@@ -81,7 +86,9 @@ class HardnessMode {
     }
     correctdataArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWeaponreductionAt(t) {
         return this.weaponreduction(t)
@@ -96,7 +103,9 @@ class HardnessMode {
     }
     weaponreductionArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSkilltypeparamAt(t) {
         return this.skilltypeparam(t)
@@ -111,7 +120,9 @@ class HardnessMode {
     }
     skilltypeparamArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     percent() {
         var t = this.J7.__offset(this.z7, 16);

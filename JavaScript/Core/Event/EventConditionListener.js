@@ -43,7 +43,8 @@ class ConditionListener {
     }
     Remove(e, t) {
         var n, e = this.nK.get(e);
-        return !!e && (e = e.delete(t), (n = this.BCu.get(t)) && (0 < --n ? this.BCu.set(t, n) : this.BCu.delete(t)), e)
+        return !!e && (e = e.delete(t), (n = this.BCu.get(t)) && (0 < --n ? this.BCu.set(t, n) : this.BCu.delete(
+            t)), e)
     }
     AddToPendingAddHandles(e, t, n) {
         this.sK || (this.sK = new Map);

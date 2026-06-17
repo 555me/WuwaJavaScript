@@ -11,10 +11,12 @@ class DynamicBulletConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsDynamicBulletConfig(t, i) {
-        return (i || new DynamicBulletConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DynamicBulletConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDynamicBulletConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DynamicBulletConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DynamicBulletConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     bulletId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class DynamicBulletConfig {
         return t.endObject()
     }
     static createDynamicBulletConfig(t, i, e, l) {
-        return DynamicBulletConfig.startDynamicBulletConfig(t), DynamicBulletConfig.addBulletId(t, i), DynamicBulletConfig.addPortalModel(t, e), DynamicBulletConfig.addTemplateId(t, l), DynamicBulletConfig.endDynamicBulletConfig(t)
+        return DynamicBulletConfig.startDynamicBulletConfig(t), DynamicBulletConfig.addBulletId(t, i),
+            DynamicBulletConfig.addPortalModel(t, e), DynamicBulletConfig.addTemplateId(t, l), DynamicBulletConfig
+            .endDynamicBulletConfig(t)
     }
 }
 exports.DynamicBulletConfig = DynamicBulletConfig;

@@ -18,13 +18,16 @@ class TurntableAwards {
         return this.groupid()
     }
     get RewardItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewarditemLength(), this.rewarditemKey, this.rewarditemValue,
+            this)
     }
     rewarditemKey(t) {
-        return this.rewarditem(t)?.key()
+        return this.rewarditem(t)
+            ?.key()
     }
     rewarditemValue(t) {
-        return this.rewarditem(t)?.value()
+        return this.rewarditem(t)
+            ?.value()
     }
     get IsSpecial() {
         return this.isspecial()
@@ -33,7 +36,8 @@ class TurntableAwards {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsTurntableAwards(t, i) {
-        return (i || new TurntableAwards).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TurntableAwards)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -52,7 +56,8 @@ class TurntableAwards {
     }
     rewarditem(t, i) {
         var r = this.J7.__offset(this.z7, 10);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     rewarditemLength() {
         var t = this.J7.__offset(this.z7, 10);

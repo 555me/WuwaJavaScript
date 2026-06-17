@@ -11,10 +11,12 @@ class EnableLevelPlayConfig {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsEnableLevelPlayConfig(e, t) {
-        return (t || new EnableLevelPlayConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new EnableLevelPlayConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsEnableLevelPlayConfig(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnableLevelPlayConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnableLevelPlayConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     levelPlayId() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EnableLevelPlayConfig {
         return e.endObject()
     }
     static createEnableLevelPlayConfig(e, t, l) {
-        return EnableLevelPlayConfig.startEnableLevelPlayConfig(e), EnableLevelPlayConfig.addLevelPlayId(e, t), EnableLevelPlayConfig.addEnable(e, l), EnableLevelPlayConfig.endEnableLevelPlayConfig(e)
+        return EnableLevelPlayConfig.startEnableLevelPlayConfig(e), EnableLevelPlayConfig.addLevelPlayId(e, t),
+            EnableLevelPlayConfig.addEnable(e, l), EnableLevelPlayConfig.endEnableLevelPlayConfig(e)
     }
 }
 exports.EnableLevelPlayConfig = EnableLevelPlayConfig;

@@ -26,7 +26,8 @@ class SlashAndTowerSeason {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsSlashAndTowerSeason(t, s) {
-        return (s || new SlashAndTowerSeason).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new SlashAndTowerSeason)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -39,12 +40,14 @@ class SlashAndTowerSeason {
     buringtidedesc(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     hotdesc(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     isopenhot() {
         var t = this.J7.__offset(this.z7, 12);

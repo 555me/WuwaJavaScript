@@ -20,14 +20,18 @@ class SpecialEnergyBarPoint extends SpecialEnergyBarBase_1.SpecialEnergyBarBase 
     }
     async OnBeforeStartAsync() {
         var e = [];
-        e.push(this.InitPointItem(this.GetItem(0))), e.push(this.InitKeyItem(this.GetItem(1))), await Promise.all(e)
+        e.push(this.InitPointItem(this.GetItem(0))), e.push(this.InitKeyItem(this.GetItem(1))), await Promise
+            .all(e)
     }
     async InitPointItem(e) {
-        this.edt = new SpecialEnergyBarPointItem_1.SpecialEnergyBarPointItem, this.edt.InitPrefabInfo(POINT_NUM, POINT_WIDTH), await this.edt.CreateThenShowByActorAsync(e.GetOwner())
+        this.edt = new SpecialEnergyBarPointItem_1.SpecialEnergyBarPointItem, this.edt.InitPrefabInfo(POINT_NUM,
+            POINT_WIDTH), await this.edt.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnStart() {
         var e;
-        this.Config && (this.Config.EffectColor && (e = new UE.LinearColor(UE.Color.FromHex(this.Config.EffectColor)), this.edt.SetFullEffectColor(e)), this.GetItem(2).SetUIActive(!this.IsMorph), this.RefreshBarPercent(!0))
+        this.Config && (this.Config.EffectColor && (e = new UE.LinearColor(UE.Color.FromHex(this.Config
+                .EffectColor)), this.edt.SetFullEffectColor(e)), this.GetItem(2)
+            .SetUIActive(!this.IsMorph), this.RefreshBarPercent(!0))
     }
     RefreshBarPercent(e = !1) {
         var t = this.PercentMachine.GetCurPercent();

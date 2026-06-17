@@ -7,25 +7,32 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbPatrolSplinePoint {
     constructor(t) {
-        this.FbDataInternal = t, this.dph = !1, this.Cqn = void 0, this.VHh = !1, this.jHh = void 0, this.HHh = !1, this.WHh = void 0, this.QHh = !1, this.KHh = void 0, this.$Hh = !1, this.XHh = void 0, this.Nuh = !1, this.Vuh = void 0, this.p9h = !1, this.v9h = void 0, this.YHh = !1, this.zHh = 0, this.JHh = !1, this.ZHh = !1, this.gch = !1, this.fch = 0, this.e7h = !1, this.t7h = !1, this.L_h = !1, this.A_h = void 0
+        this.FbDataInternal = t, this.dph = !1, this.Cqn = void 0, this.VHh = !1, this.jHh = void 0, this.HHh = !1,
+            this.WHh = void 0, this.QHh = !1, this.KHh = void 0, this.$Hh = !1, this.XHh = void 0, this.Nuh = !1,
+            this.Vuh = void 0, this.p9h = !1, this.v9h = void 0, this.YHh = !1, this.zHh = 0, this.JHh = !1, this
+            .ZHh = !1, this.gch = !1, this.fch = 0, this.e7h = !1, this.t7h = !1, this.L_h = !1, this.A_h = void 0
     }
     static Create(t) {
         if (t) return new FbPatrolSplinePoint(t)
     }
     get Position() {
-        return this.dph || (this.dph = !0, this.Cqn = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.position())), this.Cqn
+        return this.dph || (this.dph = !0, this.Cqn = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .position())), this.Cqn
     }
     get ArriveTangent() {
-        return this.VHh || (this.VHh = !0, this.jHh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.arriveTangent())), this.jHh
+        return this.VHh || (this.VHh = !0, this.jHh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .arriveTangent())), this.jHh
     }
     get LeaveTangent() {
-        return this.HHh || (this.HHh = !0, this.WHh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.leaveTangent())), this.WHh
+        return this.HHh || (this.HHh = !0, this.WHh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .leaveTangent())), this.WHh
     }
     get LineType() {
         return this.QHh || (this.QHh = !0, this.KHh = this.FbDataInternal.lineType()), this.KHh
     }
     get Rotation() {
-        return this.$Hh || (this.$Hh = !0, this.XHh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.rotation())), this.XHh
+        return this.$Hh || (this.$Hh = !0, this.XHh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .rotation())), this.XHh
     }
     get MoveState() {
         return this.Nuh || (this.Nuh = !0, this.Vuh = this.FbDataInternal.moveState()), this.Vuh

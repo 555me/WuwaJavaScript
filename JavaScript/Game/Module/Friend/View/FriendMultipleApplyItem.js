@@ -14,9 +14,15 @@ var Proto_FriendApplyOperator = Protocol_1.Aki.Protocol.A6s;
 class FriendMultipleApplyItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(), this.$ra = void 0, this.pNi = void 0, this.T8t = () => {
-            FriendController_1.FriendController.RequestFriendApplyHandle([this.$ra.ApplyPlayerData.PlayerId], Proto_FriendApplyOperator.Proto_Approve), this.$ra && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FriendOnMultiItemAction, this.$ra.ApplyPlayerData.PlayerId)
+            FriendController_1.FriendController.RequestFriendApplyHandle([this.$ra.ApplyPlayerData
+                    .PlayerId], Proto_FriendApplyOperator.Proto_Approve), this.$ra && EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.FriendOnMultiItemAction, this.$ra.ApplyPlayerData
+                    .PlayerId)
         }, this.I8t = () => {
-            FriendController_1.FriendController.RequestFriendApplyHandle([this.$ra.ApplyPlayerData.PlayerId], Proto_FriendApplyOperator.Proto_Reject), this.$ra && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FriendOnMultiItemAction, this.$ra.ApplyPlayerData.PlayerId)
+            FriendController_1.FriendController.RequestFriendApplyHandle([this.$ra.ApplyPlayerData
+                    .PlayerId], Proto_FriendApplyOperator.Proto_Reject), this.$ra && EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.FriendOnMultiItemAction, this.$ra.ApplyPlayerData
+                    .PlayerId)
         }
     }
     OnRegisterComponent() {
@@ -36,12 +42,18 @@ class FriendMultipleApplyItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.pNi = this.GetSprite(3)
     }
     Refresh(e, t, r) {
-        var e = (this.$ra = e).ApplyPlayerData,
-            i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.PlayerHeadPhoto)?.Card;
-        i && this.SetTextureByPath(i, this.GetTexture(1)), this.GetText(0).SetText(e.PlayerName), this.GetText(2).SetText(e.PlayerLevel.toString())
+        var e = (this.$ra = e)
+            .ApplyPlayerData,
+            i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.PlayerHeadPhoto)
+            ?.Card;
+        i && this.SetTextureByPath(i, this.GetTexture(1)), this.GetText(0)
+            .SetText(e.PlayerName), this.GetText(2)
+            .SetText(e.PlayerLevel.toString())
     }
     UpdateCountDownProgressBar() {
-        this.$ra && (this.pNi.SetFillAmount(this.$ra.ApplyTimeLeftTime / ModelManager_1.ModelManager.FriendModel.ApplyCdTime), this.$ra.ApplyTimeLeftTime <= 0) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FriendOnMultiItemAction, this.$ra.ApplyPlayerData.PlayerId)
+        this.$ra && (this.pNi.SetFillAmount(this.$ra.ApplyTimeLeftTime / ModelManager_1.ModelManager.FriendModel
+            .ApplyCdTime), this.$ra.ApplyTimeLeftTime <= 0) && EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.FriendOnMultiItemAction, this.$ra.ApplyPlayerData.PlayerId)
     }
 }
 exports.FriendMultipleApplyItem = FriendMultipleApplyItem;

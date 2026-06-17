@@ -16,8 +16,10 @@ class RoleDevModel extends ModelBase_1.ModelBase {
     }
     UpdateRoleDevConfig(e) {
         var t = e.omd,
-            t = (t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevProsListConfig(t), e.RFd && this.UpdateDevTargetRoleId(e.RFd), e.TIg);
-        t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevPropsProjectConfig(t), e.K7n && (this.STg = e.K7n)
+            t = (t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevProsListConfig(t), e
+                .RFd && this.UpdateDevTargetRoleId(e.RFd), e.TIg);
+        t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevPropsProjectConfig(t), e
+            .K7n && (this.STg = e.K7n)
     }
     UpdateDevTargetRoleId(e) {
         this.G7d = e
@@ -26,10 +28,12 @@ class RoleDevModel extends ModelBase_1.ModelBase {
         return this.G7d
     }
     GetRoleDevPropsConfig(t) {
-        return ConfigManager_1.ConfigManager.RoleDevConfig.GetAllRoleDevProsListConfig().find(e => e.Id === t)
+        return ConfigManager_1.ConfigManager.RoleDevConfig.GetAllRoleDevProsListConfig()
+            .find(e => e.Id === t)
     }
     get IsConfigDataInitialized() {
-        return 0 < ConfigManager_1.ConfigManager.RoleDevConfig.GetAllRoleDevProsListConfig().length
+        return 0 < ConfigManager_1.ConfigManager.RoleDevConfig.GetAllRoleDevProsListConfig()
+            .length
     }
     get HotRoleDataList() {
         return this.byd

@@ -29,13 +29,15 @@ class RoleDevCultivateProject {
         return GameUtils_1.GameUtils.ConvertToArray(this.prefectskilllevelLength(), this.prefectskilllevel, this)
     }
     get SkillTreeConfigArray() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skilltreeconfigarrayLength(), this.skilltreeconfigarray, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.skilltreeconfigarrayLength(), this.skilltreeconfigarray,
+            this)
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRoleDevCultivateProject(t, e) {
-        return (e || new RoleDevCultivateProject).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RoleDevCultivateProject)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     projectprojectid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -70,7 +72,9 @@ class RoleDevCultivateProject {
     }
     normalskilllevelArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetPrefectskilllevelAt(t) {
         return this.prefectskilllevel(t)
@@ -85,7 +89,9 @@ class RoleDevCultivateProject {
     }
     prefectskilllevelArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSkilltreeconfigarrayAt(t) {
         return this.skilltreeconfigarray(t)
@@ -100,7 +106,9 @@ class RoleDevCultivateProject {
     }
     skilltreeconfigarrayArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RoleDevCultivateProject = RoleDevCultivateProject;

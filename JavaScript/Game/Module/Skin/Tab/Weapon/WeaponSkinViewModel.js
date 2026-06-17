@@ -14,12 +14,14 @@ class WeaponSkinViewModel extends SkinViewModelBase_1.ViewModelBase {
         super(), this.C0t = void 0, this.K9m = WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID, this.Ail = (e, i) => {
             this.C0t.RoleId === e && (this.K9m = this.GetEquipSkinId(), this.SetEquipSkinId(i))
         }, this.xil = e => {
-            this.C0t.RoleId === e && (this.K9m = this.GetEquipSkinId(), this.SetEquipSkinId(WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID))
+            this.C0t.RoleId === e && (this.K9m = this.GetEquipSkinId(), this.SetEquipSkinId(
+                WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID))
         }, this.GridItemCanExecuteChange = e => {
             e = e.SkinId;
             return this.GetSelectedSkinId() !== e
         };
-        this.DataMap.set(1, []), this.DataMap.set(0, !1), this.DataMap.set(2, void 0), this.DataMap.set(3, void 0), this.DataMap.set(4, !0)
+        this.DataMap.set(1, []), this.DataMap.set(0, !1), this.DataMap.set(2, void 0), this.DataMap.set(3,
+            void 0), this.DataMap.set(4, !0)
     }
     get PrevEquipSkinId() {
         return this.K9m
@@ -55,13 +57,17 @@ class WeaponSkinViewModel extends SkinViewModelBase_1.ViewModelBase {
         return this.GetData(4)
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EquipWeaponSkin, this.Ail), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UninstallWeaponSkin, this.xil)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EquipWeaponSkin, this.Ail), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.UninstallWeaponSkin, this.xil)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EquipWeaponSkin, this.Ail), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UninstallWeaponSkin, this.xil)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EquipWeaponSkin, this.Ail), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.UninstallWeaponSkin, this.xil)
     }
     sTl() {
-        var e = (ModelManager_1.ModelManager.WeaponModel?.GetWeaponDataByIncId(this.C0t.WeaponId)).GetWeaponConfig().WeaponType,
+        var e = (ModelManager_1.ModelManager.WeaponModel?.GetWeaponDataByIncId(this.C0t.WeaponId))
+            .GetWeaponConfig()
+            .WeaponType,
             e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfigListByType(e),
             i = this.C0t.RoleId;
         const t = this.wil(WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID, i);
@@ -87,7 +93,8 @@ class WeaponSkinViewModel extends SkinViewModelBase_1.ViewModelBase {
         this.GetEquipSkinId() !== e && this.SetEquipSkinId(e, !0)
     }
     GetDataIndexBySkinId(i) {
-        var e = this.GetSkinDataList().findIndex(e => e.SkinId === i);
+        var e = this.GetSkinDataList()
+            .findIndex(e => e.SkinId === i);
         return e < 0 ? 0 : e
     }
 }

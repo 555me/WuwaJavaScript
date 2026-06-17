@@ -19,7 +19,9 @@ class VisionGridItem extends GridProxyAbstract_1.GridProxyAbstract {
         await Promise.all([this.jmi()])
     }
     async jmi() {
-        this.sft = new MediumItemGrid_1.MediumItemGrid, await this.sft.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.sft = new MediumItemGrid_1.MediumItemGrid, await this.sft.CreateThenShowByActorAsync(this.GetItem(
+                0)
+            .GetOwner())
     }
     MRu(e) {
         var i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(e),

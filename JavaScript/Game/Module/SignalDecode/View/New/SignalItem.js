@@ -18,10 +18,14 @@ const UE = require("ue"),
     NIAGARA_ORANGE_COLOR = "FFBCA4FF";
 class SignalItem extends SignalItemBase_1.SignalItemBase {
     constructor() {
-        super(...arguments), this.i0o = void 0, this.CEo = void 0, this.gEo = void 0, this.fEo = void 0, this.pEo = void 0, this.vEo = void 0, this.MEo = void 0, this.EEo = void 0, this.sBn = void 0, this.LevelSequencePlayer = void 0, this.ac = 0
+        super(...arguments), this.i0o = void 0, this.CEo = void 0, this.gEo = void 0, this.fEo = void 0, this
+            .pEo = void 0, this.vEo = void 0, this.MEo = void 0, this.EEo = void 0, this.sBn = void 0, this
+            .LevelSequencePlayer = void 0, this.ac = 0
     }
     Init(t, i) {
-        this.SetRootActor(t.GetOwner(), !0), this.Width = this.RootItem.Width, this.RootItem.SetAnchorOffsetX(i), this.vEo = UE.Color.FromHex("E8CD74"), this.EEo = UE.Color.FromHex("FF6A6A"), this.MEo = UE.Color.FromHex("9DED87"), this.sBn = UE.Color.FromHex("FF6827")
+        this.SetRootActor(t.GetOwner(), !0), this.Width = this.RootItem.Width, this.RootItem.SetAnchorOffsetX(
+            i), this.vEo = UE.Color.FromHex("E8CD74"), this.EEo = UE.Color.FromHex("FF6A6A"), this.MEo = UE
+            .Color.FromHex("9DED87"), this.sBn = UE.Color.FromHex("FF6827")
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,13 +37,19 @@ class SignalItem extends SignalItemBase_1.SignalItemBase {
         ]
     }
     OnStart() {
-        this.i0o = this.GetSprite(0), this.CEo = this.GetSprite(4), this.gEo = this.GetUiNiagara(1), this.fEo = this.GetUiNiagara(2), this.pEo = this.GetSprite(3), this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.i0o = this.GetSprite(0), this.CEo = this.GetSprite(4), this.gEo = this.GetUiNiagara(1), this.fEo =
+            this.GetUiNiagara(2), this.pEo = this.GetSprite(3), this.LevelSequencePlayer =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnReset() {
         this.i0o.SetFillAmount(1), this.i0o.SetAlpha(1), this.i0o.SetUIActive(!0), this.CEo.SetFillAmount(0);
         var t = ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType;
         let i = 2 === t ? this.MEo : this.vEo;
-        3 === t && (i = this.sBn, this.i0o.SetColor(i)), this.CEo.SetColor(i), this.i0o.SetAlpha(1), this.CEo.SetUIActive(!1), this.gEo?.SetUIActive(1 === t), this.gEo.SetUIItemScale(Vector_1.Vector.OneVector), this.gEo.SetAlpha(1), this.fEo.SetNiagaraVarFloat(NIAGARA_PARAM_NAME, 1), this.fEo.SetUIActive(!0), this.fEo.SetUIItemScale(Vector_1.Vector.OneVector), this.fEo.SetAlpha(1), this.SEo(), this.pEo.SetAlpha(0), this.ac = 0
+        3 === t && (i = this.sBn, this.i0o.SetColor(i)), this.CEo.SetColor(i), this.i0o.SetAlpha(1), this.CEo
+            .SetUIActive(!1), this.gEo?.SetUIActive(1 === t), this.gEo.SetUIItemScale(Vector_1.Vector
+            .OneVector), this.gEo.SetAlpha(1), this.fEo.SetNiagaraVarFloat(NIAGARA_PARAM_NAME, 1), this.fEo
+            .SetUIActive(!0), this.fEo.SetUIItemScale(Vector_1.Vector.OneVector), this.fEo.SetAlpha(1), this
+            .SEo(), this.pEo.SetAlpha(0), this.ac = 0
     }
     InitByGameplayType(t) {
         super.InitByGameplayType(t);
@@ -57,7 +67,9 @@ class SignalItem extends SignalItemBase_1.SignalItemBase {
     }
     UpdateState() {
         var t = -this.StartDecisionSize / 2;
-        this.CurrentRelativeX < t ? this.Owt(0) : (this.EndDecisionSize / 2 < this.CurrentRelativeX - this.Width && 2 !== this.ac || (t = this.StartDecisionSize / 2, this.CurrentRelativeX > t && 0 === this.ac)) && this.Owt(3)
+        this.CurrentRelativeX < t ? this.Owt(0) : (this.EndDecisionSize / 2 < this.CurrentRelativeX - this
+            .Width && 2 !== this.ac || (t = this.StartDecisionSize / 2, this.CurrentRelativeX > t && 0 ===
+                this.ac)) && this.Owt(3)
     }
     Owt(t) {
         if (this.ac !== t) switch (this.ac = t) {
@@ -73,7 +85,8 @@ class SignalItem extends SignalItemBase_1.SignalItemBase {
     }
     yEo() {
         var t = this.GetProgress();
-        this.fEo.SetNiagaraVarFloat(NIAGARA_PARAM_NAME, 1 - t), this.CEo.SetUIActive(!0), this.i0o.SetFillAmount(1 - t), this.CEo.SetFillAmount(t)
+        this.fEo.SetNiagaraVarFloat(NIAGARA_PARAM_NAME, 1 - t), this.CEo.SetUIActive(!0), this.i0o
+            .SetFillAmount(1 - t), this.CEo.SetFillAmount(t)
     }
     eEo() {
         switch (this.Type) {
@@ -81,7 +94,8 @@ class SignalItem extends SignalItemBase_1.SignalItemBase {
                 this.IEo();
                 break;
             case 2:
-                if (this.CEo.bIsUIActive) this.CEo.SetColor(this.EEo), this.fEo.SetColor(UE.Color.FromHex(NIAGARA_RED_COLOR));
+                if (this.CEo.bIsUIActive) this.CEo.SetColor(this.EEo), this.fEo.SetColor(UE.Color.FromHex(
+                    NIAGARA_RED_COLOR));
                 else if (2 === ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType) {
                     this.IEo();
                     break
@@ -90,7 +104,8 @@ class SignalItem extends SignalItemBase_1.SignalItemBase {
         }
     }
     zMo() {
-        this.fEo.SetNiagaraVarFloat(NIAGARA_PARAM_NAME, 0), this.fEo.SetUIActive(!0), this.gEo.SetUIActive(!1), this.i0o.SetUIActive(!1), this.CEo.SetUIActive(!1), this.pEo.SetAlpha(0)
+        this.fEo.SetNiagaraVarFloat(NIAGARA_PARAM_NAME, 0), this.fEo.SetUIActive(!0), this.gEo.SetUIActive(!1),
+            this.i0o.SetUIActive(!1), this.CEo.SetUIActive(!1), this.pEo.SetAlpha(0)
     }
     OnCatchBtnDown() {
         super.OnCatchBtnDown(), 0 === this.ac && this.TEo() && this.Owt(1)
@@ -131,15 +146,18 @@ class SignalItem extends SignalItemBase_1.SignalItemBase {
         return t
     }
     IEo() {
-        this.CEo.SetUIActive(!1), this.fEo.SetUIActive(!1), this.gEo.SetUIActive(!1), this.i0o.SetUIActive(!1), this.pEo.SetAlpha(1)
+        this.CEo.SetUIActive(!1), this.fEo.SetUIActive(!1), this.gEo.SetUIActive(!1), this.i0o.SetUIActive(!1),
+            this.pEo.SetAlpha(1)
     }
     TestCanBtnDown() {
         var t, i;
-        return 0 === this.ac && (t = -this.StartDecisionSize / 2, i = this.StartDecisionSize / 2, this.CurrentRelativeX > t) && this.CurrentRelativeX < i
+        return 0 === this.ac && (t = -this.StartDecisionSize / 2, i = this.StartDecisionSize / 2, this
+            .CurrentRelativeX > t) && this.CurrentRelativeX < i
     }
     TestCanBtnUp() {
         var t, i;
-        return 1 === this.ac && (t = this.EndDecisionSize / 2, -this.EndDecisionSize / 2 < (i = this.CurrentRelativeX - this.Width)) && i < t
+        return 1 === this.ac && (t = this.EndDecisionSize / 2, -this.EndDecisionSize / 2 < (i = this
+            .CurrentRelativeX - this.Width)) && i < t
     }
 }
 exports.SignalItem = SignalItem;

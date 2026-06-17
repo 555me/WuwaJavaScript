@@ -26,24 +26,28 @@ const UE = require("ue"),
     ActivityRegressDoubleDropSubView_1 = require("./DoubleDrop/ActivityRegressDoubleDropSubView");
 class ActivityRegressTaskMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.cda = void 0, this.uSc = void 0, this.L_1 = new Map, this.sma = void 0, this.TDa = e => {
-            var i = this.L_1.get(this.uSc);
-            i && 0 === this.uSc && e === ActivityRegressDefine_1.RECALL_SCORE_ITEM_ID && i.Update()
-        }, this.TTi = () => {
-            this.L_1.get(this.uSc)?.Update()
-        }, this.yqe = e => {
-            e = ActivityRegressTaskDefine_1.taskSubViewTabDataMap.get(e), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.IconName);
-            return new CommonTabData_1.CommonTabData(e, void 0)
-        }, this.jdi = (e, i) => {
-            return new ActivityRegressTabItemPanel_1.ActivityRegressTabItemPanel
-        }, this.zno = e => {
-            var i = new UiAsyncTask_1.UiAsyncTask("ActivityRegressTaskSubViewBase.OnTabSelected", async () => {
-                await this.mda(e)
-            });
-            this.RunAsyncTask(i)
-        }, this.kOe = e => {
-            this.mGe()
-        }
+        super(...arguments), this.cda = void 0, this.uSc = void 0, this.L_1 = new Map, this.sma = void 0, this
+            .TDa = e => {
+                var i = this.L_1.get(this.uSc);
+                i && 0 === this.uSc && e === ActivityRegressDefine_1.RECALL_SCORE_ITEM_ID && i.Update()
+            }, this.TTi = () => {
+                this.L_1.get(this.uSc)
+                    ?.Update()
+            }, this.yqe = e => {
+                e = ActivityRegressTaskDefine_1.taskSubViewTabDataMap.get(e), e = ConfigManager_1.ConfigManager
+                    .UiResourceConfig.GetResourcePath(e.IconName);
+                return new CommonTabData_1.CommonTabData(e, void 0)
+            }, this.jdi = (e, i) => {
+                return new ActivityRegressTabItemPanel_1.ActivityRegressTabItemPanel
+            }, this.zno = e => {
+                var i = new UiAsyncTask_1.UiAsyncTask("ActivityRegressTaskSubViewBase.OnTabSelected",
+            async () => {
+                        await this.mda(e)
+                    });
+                this.RunAsyncTask(i)
+            }, this.kOe = e => {
+                this.mGe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -59,13 +63,16 @@ class ActivityRegressTaskMainView extends UiViewBase_1.UiViewBase {
         await this.sso(), this.cda.SelectToggleByIndex(e, !0), this.cda.SetPnlListUiActive(!0)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.TTi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.TTi)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.TTi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.TTi)
     }
     OnBeforeShow() {
-        this.mGe(), this.TTi(), this.sma = TimerSystem_1.RealTimeTimerSystem.Forever(this.kOe, TimeUtil_1.TimeUtil.InverseMillisecond)
+        this.mGe(), this.TTi(), this.sma = TimerSystem_1.RealTimeTimerSystem.Forever(this.kOe, TimeUtil_1
+            .TimeUtil.InverseMillisecond)
     }
     OnAfterHide() {
         this.jm()
@@ -76,23 +83,27 @@ class ActivityRegressTaskMainView extends UiViewBase_1.UiViewBase {
     async sso() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.jdi, this.zno, this.yqe);
         this.cda = new ActivityRegressMainCaptionListPanel_1.ActivityRegressMainCaptionListPanel;
-        var i = this.GetItem(0).GetOwner();
-        this.cda.Init(e), await this.cda.CreateThenShowByActorAsync(i), await this.Tfa(), this.cda.BindTabTitleCallBack(() => {
-            UiManager_1.UiManager.CloseView("ActivityRegressTaskMainView")
-        })
+        var i = this.GetItem(0)
+            .GetOwner();
+        this.cda.Init(e), await this.cda.CreateThenShowByActorAsync(i), await this.Tfa(), this.cda
+            .BindTabTitleCallBack(() => {
+                UiManager_1.UiManager.CloseView("ActivityRegressTaskMainView")
+            })
     }
     async Tfa() {
         var i = new Array,
             t = ActivityRegressTaskDefine_1.taskSubViewTabDataMap.size;
         for (let e = 0; e < t; ++e) {
             var s = new CommonTabItemBase_1.CommonTabItemData,
-                a = (s.Index = e, s.Data = this.cda.GetTabComponentData(e), i.push(s), ActivityRegressTaskDefine_1.taskSubViewTabDataMap.get(e));
+                a = (s.Index = e, s.Data = this.cda.GetTabComponentData(e), i.push(s),
+                    ActivityRegressTaskDefine_1.taskSubViewTabDataMap.get(e));
             s.RedDotName = a.RedDotName
         }
         await this.cda.RefreshTabItemByDataAsync(i)
     }
     async mda(e) {
-        e !== this.uSc && (void 0 !== this.uSc && await this.pda(this.uSc), await this.gda(e), this.uSc = e, this.qEi())
+        e !== this.uSc && (void 0 !== this.uSc && await this.pda(this.uSc), await this.gda(e), this.uSc = e,
+            this.qEi())
     }
     qEi() {
         var e = ActivityRegressTaskDefine_1.taskSubViewTabDataMap.get(this.uSc),
@@ -104,25 +115,32 @@ class ActivityRegressTaskMainView extends UiViewBase_1.UiViewBase {
         var t = this.GetItem(2);
         switch (e) {
             case 0:
-                await (i = new ActivityRegressTaskSubView_1.ActivityRegressTaskSubView).CreateThenShowByResourceIdAsync("UiItem_CircumfluenceMission", t);
+                await (i = new ActivityRegressTaskSubView_1.ActivityRegressTaskSubView)
+                .CreateThenShowByResourceIdAsync("UiItem_CircumfluenceMission", t);
                 break;
             case 1:
-                await (i = new ActivityRegressCultivateTaskSubView_1.ActivityRegressRoleCultivateSubView).CreateThenShowByResourceIdAsync("UiItem_RoleDevelop", t);
+                await (i = new ActivityRegressCultivateTaskSubView_1.ActivityRegressRoleCultivateSubView)
+                .CreateThenShowByResourceIdAsync("UiItem_RoleDevelop", t);
                 break;
             case 2:
-                await (i = new ActivityRegressDoubleDropSubView_1.ActivityRegressDoubleDropSubView).CreateThenShowByResourceIdAsync("UiItem_CircumfluenceChallenge", t);
+                await (i = new ActivityRegressDoubleDropSubView_1.ActivityRegressDoubleDropSubView)
+                .CreateThenShowByResourceIdAsync("UiItem_CircumfluenceChallenge", t);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动->未定义的子任务界面类型!", ["viewType", e])
+                Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动->未定义的子任务界面类型!", [
+                    "viewType", e
+                ])
         }
         return i
     }
     async gda(e) {
         var i;
-        this.L_1.has(e) || (i = await this.vda(e)) && this.L_1.set(e, i), await this.L_1.get(e).ShowAsync()
+        this.L_1.has(e) || (i = await this.vda(e)) && this.L_1.set(e, i), await this.L_1.get(e)
+            .ShowAsync()
     }
     async pda(e) {
-        await this.L_1.get(e)?.HideAsync()
+        await this.L_1.get(e)
+            ?.HideAsync()
     }
     Cda() {
         for (var [, e] of this.L_1) e.CloseMeAsync();
@@ -131,10 +149,13 @@ class ActivityRegressTaskMainView extends UiViewBase_1.UiViewBase {
     mGe() {
         var e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData,
             [e, i] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(e);
-        this.GetText(4).SetUIActive(e), e && this.GetText(4).SetText(i)
+        this.GetText(4)
+            .SetUIActive(e), e && this.GetText(4)
+            .SetText(i)
     }
     jm() {
-        TimerSystem_1.RealTimeTimerSystem.Has(this.sma) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.sma), this.sma = void 0)
+        TimerSystem_1.RealTimeTimerSystem.Has(this.sma) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.sma),
+            this.sma = void 0)
     }
 }
 exports.ActivityRegressTaskMainView = ActivityRegressTaskMainView;

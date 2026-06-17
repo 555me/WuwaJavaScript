@@ -17,13 +17,15 @@ class RoguelikePhantomLockItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, t)
     }
     SetTextByText(e) {
-        this.GetText(1).SetText(e)
+        this.GetText(1)
+            .SetText(e)
     }
     GetIconSprite() {
         return this.GetSprite(0)
     }
     SetSpriteVisible(e) {
-        this.GetSprite(0).SetUIActive(e)
+        this.GetSprite(0)
+            .SetUIActive(e)
     }
 }
 exports.RoguelikePhantomLockItem = RoguelikePhantomLockItem;

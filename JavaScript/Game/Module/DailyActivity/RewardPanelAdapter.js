@@ -7,9 +7,10 @@ const ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     WeeklyChallengeController_1 = require("../WeeklyChallenge/WeeklyChallengeController");
 class DailyActivityRewardAdapter {
     constructor() {
-        this.GetCanRewardIdList = () => ModelManager_1.ModelManager.DailyActivityModel.GetCanRewardIdList(), this.RequestReward = (e, r) => {
-            ControllerHolder_1.ControllerHolder.DailyActivityController.RequestDailyActivityReward(e, r)
-        }, this.GetRewardById = e => ModelManager_1.ModelManager.DailyActivityModel.GetActivityRewardById(e)
+        this.GetCanRewardIdList = () => ModelManager_1.ModelManager.DailyActivityModel.GetCanRewardIdList(), this
+            .RequestReward = (e, r) => {
+                ControllerHolder_1.ControllerHolder.DailyActivityController.RequestDailyActivityReward(e, r)
+            }, this.GetRewardById = e => ModelManager_1.ModelManager.DailyActivityModel.GetActivityRewardById(e)
     }
     get CurrentValue() {
         return ModelManager_1.ModelManager.DailyActivityModel.ActivityValue
@@ -24,9 +25,10 @@ class DailyActivityRewardAdapter {
 exports.DailyActivityRewardAdapter = DailyActivityRewardAdapter;
 class WeeklyActivityRewardAdapter {
     constructor() {
-        this.GetCanRewardIdList = () => ModelManager_1.ModelManager.WeeklyChallengeModel.GetCanRewardIdList(), this.RequestReward = (e, r) => {
-            WeeklyChallengeController_1.WeeklyChallengeController.RequestWeeklyFrameworkScoreReward(e), r()
-        }, this.GetRewardById = e => ModelManager_1.ModelManager.WeeklyChallengeModel.GetRewardById(e)
+        this.GetCanRewardIdList = () => ModelManager_1.ModelManager.WeeklyChallengeModel.GetCanRewardIdList(), this
+            .RequestReward = (e, r) => {
+                WeeklyChallengeController_1.WeeklyChallengeController.RequestWeeklyFrameworkScoreReward(e), r()
+            }, this.GetRewardById = e => ModelManager_1.ModelManager.WeeklyChallengeModel.GetRewardById(e)
     }
     get CurrentValue() {
         return ModelManager_1.ModelManager.WeeklyChallengeModel.WeeklyCurrentScore

@@ -6,7 +6,8 @@ const NavigationToggle_1 = require("../NavigationToggle");
 class NavigationInventoryItemGridToggle extends NavigationToggle_1.NavigationToggle {
     OnStart() {
         var t;
-        "Inventory" === this.PanelHandle?.GetType() && (t = this.PanelHandle, this.Selectable.bToggleOnSelect = !t.IsInDestroyMode)
+        "Inventory" === this.PanelHandle?.GetType() && (t = this.PanelHandle, this.Selectable
+            .bToggleOnSelect = !t.IsInDestroyMode)
     }
 }
 exports.NavigationInventoryItemGridToggle = NavigationInventoryItemGridToggle;

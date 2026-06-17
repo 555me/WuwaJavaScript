@@ -6,7 +6,8 @@ const ActivityControllerHolder_1 = require("../../../Module/Activity/ActivityCon
     OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemActivityFunPlay extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, t) {
-        return ActivityControllerHolder_1.ActivityControllerHolder.ActivityFunPlayController.OpenActivityFunPlayView()
+        return ActivityControllerHolder_1.ActivityControllerHolder.ActivityFunPlayController
+            .OpenActivityFunPlayView()
     }
     GetViewName(e, t) {
         return "ActivityFunPlayView"

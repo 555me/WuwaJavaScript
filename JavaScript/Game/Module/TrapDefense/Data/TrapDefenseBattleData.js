@@ -10,13 +10,15 @@ const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
-    TrapDefenseBattleExploreSkillData_1 = require("../../GameMainView/TrapDefense/Data/TrapDefenseBattleExploreSkillData"),
+    TrapDefenseBattleExploreSkillData_1 = require(
+        "../../GameMainView/TrapDefense/Data/TrapDefenseBattleExploreSkillData"),
     TrapDefenseBattleSkillData_1 = require("../../GameMainView/TrapDefense/Data/TrapDefenseBattleSkillData"),
     TrapDefenseBattleDefine_1 = require("../../GameMainView/TrapDefense/TrapDefenseBattleDefine"),
     TowerDefenseEventController_1 = require("../../TowerDefenseEvent/TowerDefenseEventController");
 class TrapDefenseBattleData {
     constructor() {
-        this.u9u = new Map, this.Mkd = new Map, this.cQc = new Map, this.fXc = new Map, this.IsShopOpen = !1, this.IsSpecialShow = !1, this.PreviewCountDown = 0, this.ComboNum = 0, this.HasStartAkEvent = !1
+        this.u9u = new Map, this.Mkd = new Map, this.cQc = new Map, this.fXc = new Map, this.IsShopOpen = !1, this
+            .IsSpecialShow = !1, this.PreviewCountDown = 0, this.ComboNum = 0, this.HasStartAkEvent = !1
     }
     static Create() {
         var e = new TrapDefenseBattleData;
@@ -87,7 +89,8 @@ class TrapDefenseBattleData {
         return this.GetBehaviorTreeVarToNumber(IQuest_1.ETrapDefenseSystemVarType.MaxTrapCount)
     }
     GetCurrentPurificationItemCount() {
-        var e = ModelManager_1.ModelManager.TrapDefenseModel?.BattleInventoryData.GetItemData(TrapDefenseBattleDefine_1.TRAPDEFENSE_PURIFICATION_ID);
+        var e = ModelManager_1.ModelManager.TrapDefenseModel?.BattleInventoryData.GetItemData(
+            TrapDefenseBattleDefine_1.TRAPDEFENSE_PURIFICATION_ID);
         return e ? e.InventoryCount : 0
     }
     GetPurificationItemConsume() {
@@ -110,7 +113,8 @@ class TrapDefenseBattleData {
     }
     get IsCanBuildMachine() {
         var e, t = ModelManager_1.ModelManager.TrapDefenseModel.GetCurrentBatchData();
-        return !!t && (e = TowerDefenseEventController_1.TowerDefenseEventController.IsInPreview(), t.CanBuildMachine) && e
+        return !!t && (e = TowerDefenseEventController_1.TowerDefenseEventController.IsInPreview(), t
+            .CanBuildMachine) && e
     }
     SetShopOpen(e) {
         this.IsShopOpen = e
@@ -126,16 +130,24 @@ class TrapDefenseBattleData {
     }
     GetSkillData(e) {
         let t = this.fXc.get(e);
-        return t || ((t = new(e === InputMappingsDefine_1.actionMappings.塔防道具 ? TrapDefenseBattleExploreSkillData_1.TrapDefenseBattleExploreSkillData : TrapDefenseBattleSkillData_1.TrapDefenseBattleSkillData)).InitData(e), this.fXc.set(e, t)), t
+        return t || ((t = new(e === InputMappingsDefine_1.actionMappings.塔防道具 ? TrapDefenseBattleExploreSkillData_1
+                .TrapDefenseBattleExploreSkillData : TrapDefenseBattleSkillData_1.TrapDefenseBattleSkillData
+                ))
+            .InitData(e), this.fXc.set(e, t)), t
     }
     RefreshExploreSkillData() {
         var e, t = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId,
             r = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(t);
-        r && 5 === r.SkillType && ((r = this.GetSkillData(InputMappingsDefine_1.actionMappings.塔防道具)).SetExploreSkillId(t), t = ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!1), e = ModelManager_1.ModelManager.TrapDefenseModel.GetCurInstToLevelDataHasShop(), r.SetVisible(t && e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, r.GetButtonType()))
+        r && 5 === r.SkillType && ((r = this.GetSkillData(InputMappingsDefine_1.actionMappings.塔防道具))
+            .SetExploreSkillId(t), t = ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!1), e =
+            ModelManager_1.ModelManager.TrapDefenseModel.GetCurInstToLevelDataHasShop(), r.SetVisible(t && e),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh, r
+                .GetButtonType()))
     }
     nYc(e) {
         for (const t of e.SkillCdInfoMap.keys())
-            for (const r of this.fXc.values()) r.GetSkillId() === t && (r.RefreshSkillCd(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh, r.GetButtonType()))
+            for (const r of this.fXc.values()) r.GetSkillId() === t && (r.RefreshSkillCd(), EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh, r.GetButtonType()))
     }
     EquipExplorePhantomSkill() {
         this.RefreshExploreSkillData()
@@ -147,7 +159,8 @@ class TrapDefenseBattleData {
         this.nYc(e)
     }
     GetExploreSkillId() {
-        return this.GetSkillData(InputMappingsDefine_1.actionMappings.塔防道具).GetSkillId()
+        return this.GetSkillData(InputMappingsDefine_1.actionMappings.塔防道具)
+            .GetSkillId()
     }
     SetHasStartAkEvent(e) {
         this.HasStartAkEvent = e

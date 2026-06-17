@@ -23,8 +23,10 @@ class KingShipFailView extends UiViewBase_1.UiViewBase {
     OnStart() {
         var i = this.OpenParam.CardId,
             e = PublicUtil_1.PublicUtil.GetConfigTextByKey("ReignsCard_" + i + "_CardDesc"),
-            e = (this.GetText(1).SetText(e), PublicUtil_1.PublicUtil.GetConfigTextByKey("ReignsCard_" + i + "_CardTitle"));
-        this.GetText(0).SetText(e)
+            e = (this.GetText(1)
+                .SetText(e), PublicUtil_1.PublicUtil.GetConfigTextByKey("ReignsCard_" + i + "_CardTitle"));
+        this.GetText(0)
+            .SetText(e)
     }
     OnBeforeDestroy() {}
 }

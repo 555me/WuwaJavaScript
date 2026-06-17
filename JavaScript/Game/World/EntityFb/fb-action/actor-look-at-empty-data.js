@@ -11,10 +11,12 @@ class ActorLookAtEmptyData {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsActorLookAtEmptyData(t, o) {
-        return (o || new ActorLookAtEmptyData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new ActorLookAtEmptyData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorLookAtEmptyData(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ActorLookAtEmptyData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ActorLookAtEmptyData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ActorLookAtEmptyData {
         return t.endObject()
     }
     static createActorLookAtEmptyData(t, o, a) {
-        return ActorLookAtEmptyData.startActorLookAtEmptyData(t), ActorLookAtEmptyData.addType(t, o), ActorLookAtEmptyData.addLock(t, a), ActorLookAtEmptyData.endActorLookAtEmptyData(t)
+        return ActorLookAtEmptyData.startActorLookAtEmptyData(t), ActorLookAtEmptyData.addType(t, o),
+            ActorLookAtEmptyData.addLock(t, a), ActorLookAtEmptyData.endActorLookAtEmptyData(t)
     }
 }
 exports.ActorLookAtEmptyData = ActorLookAtEmptyData;

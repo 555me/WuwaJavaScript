@@ -15,7 +15,8 @@ class ExtraEffectBehaviorControl extends ExtraEffectBase_1.BuffEffect {
         this.tXo = Number(t[0] ?? 0)
     }
     OnCreated() {
-        this.TryExecute({}, this.OwnerBuffComponent) || (this.dce = !1, this.OwnerBuffComponent.RemoveBuffByHandle(this.ActiveHandleId, -1, "怪物类型不满足条件，移除自身"))
+        this.TryExecute({}, this.OwnerBuffComponent) || (this.dce = !1, this.OwnerBuffComponent
+            .RemoveBuffByHandle(this.ActiveHandleId, -1, "怪物类型不满足条件，移除自身"))
     }
     OnRemoved() {
         this.dce && (this.iXo(!1), 1 === this.tXo) && this.oXo(!1)
@@ -23,14 +24,19 @@ class ExtraEffectBehaviorControl extends ExtraEffectBase_1.BuffEffect {
     OnExecute() {
         this.dce = !0;
         var t = `被嘲讽buff ${this.BuffId}覆盖`;
-        for (const e of this.OwnerEffectManager.FilterById(10)) e !== this && this.OwnerBuffComponent.RemoveBuffByHandle(e.ActiveHandleId, -1, t);
+        for (const e of this.OwnerEffectManager.FilterById(10)) e !== this && this.OwnerBuffComponent
+            .RemoveBuffByHandle(e.ActiveHandleId, -1, t);
         this.iXo(!0), 1 === this.tXo && this.oXo(!0)
     }
     iXo(t) {
-        EventSystem_1.EventSystem.EmitWithTarget(this.OwnerEntity, EventDefine_1.EEventName.AiTauntAddOrRemove, t, this.InstigatorEntityId, this.ActiveHandleId)
+        EventSystem_1.EventSystem.EmitWithTarget(this.OwnerEntity, EventDefine_1.EEventName.AiTauntAddOrRemove,
+            t, this.InstigatorEntityId, this.ActiveHandleId)
     }
     oXo(t) {
-        t ? BlackboardController_1.BlackboardController.SetEntityIdByEntity(this.OwnerEntity.Id, "TemptTarget", this.InstigatorEntityId) : BlackboardController_1.BlackboardController.HasValueByEntity(this.OwnerEntity.Id, "TemptTarget") && BlackboardController_1.BlackboardController.RemoveValueByEntity(this.OwnerEntity.Id, "TemptTarget")
+        t ? BlackboardController_1.BlackboardController.SetEntityIdByEntity(this.OwnerEntity.Id, "TemptTarget",
+                this.InstigatorEntityId) : BlackboardController_1.BlackboardController.HasValueByEntity(this
+                .OwnerEntity.Id, "TemptTarget") && BlackboardController_1.BlackboardController
+            .RemoveValueByEntity(this.OwnerEntity.Id, "TemptTarget")
     }
 }
 exports.ExtraEffectBehaviorControl = ExtraEffectBehaviorControl;

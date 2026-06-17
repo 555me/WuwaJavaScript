@@ -15,9 +15,11 @@ const UE = require("ue"),
 class InviteNewbieSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.C5c = void 0, this.qsi = void 0, this.iJs = void 0, this.jWu = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityInviteNewbieController.HandleOnCopyInviteCodeClick()
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityInviteNewbieController
+                .HandleOnCopyInviteCodeClick()
         }, this.Xk1 = e => {
-            this.GetText(3)?.SetText(e ?? "")
+            this.GetText(3)
+                ?.SetText(e ?? "")
         }
     }
     OnRegisterComponent() {
@@ -39,14 +41,20 @@ class InviteNewbieSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged, this.Xk1)
     }
     async OnBeforeStartAsync() {
-        this.C5c = new InviteNewbieActivityItem_1.InviteNewbieActivityItem, this.qsi = new InviteNewbieRewardItem_1.InviteNewbieRewardItem;
+        this.C5c = new InviteNewbieActivityItem_1.InviteNewbieActivityItem, this.qsi =
+            new InviteNewbieRewardItem_1.InviteNewbieRewardItem;
         var e = this.ActivityBaseData,
-            e = (this.qsi.SetActivityData(e), this.iJs = new InviteNewbieBgItem_1.InviteNewbieBgItem, e.BgPath ?? "");
-        await Promise.all([this.C5c.CreateThenShowByActorAsync(this.GetItem(0).GetOwner(), this.ActivityBaseData), this.qsi.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.iJs.CreateThenShowByResourceIdAsync(e, this.GetItem(4))]), this.qsi.SetUiActive(!1)
+            e = (this.qsi.SetActivityData(e), this.iJs = new InviteNewbieBgItem_1.InviteNewbieBgItem, e
+                .BgPath ?? "");
+        await Promise.all([this.C5c.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner(), this.ActivityBaseData), this.qsi.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner()), this.iJs.CreateThenShowByResourceIdAsync(e, this.GetItem(4))]), this.qsi
+            .SetUiActive(!1)
     }
     OnRefreshView() {
         var e = ModelManager_1.ModelManager.InviteNewbieModel;
-        this.sSt(), this.GetText(3)?.SetText(e.InviteCode), this.HWu()
+        this.sSt(), this.GetText(3)
+            ?.SetText(e.InviteCode), this.HWu()
     }
     OnTimer(e) {
         this.sSt()

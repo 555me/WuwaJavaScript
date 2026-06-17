@@ -41,7 +41,8 @@ class PhantomBattleMasterLevel {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsPhantomBattleMasterLevel(t, e) {
-        return (e || new PhantomBattleMasterLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PhantomBattleMasterLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -85,7 +86,8 @@ class PhantomBattleMasterLevel {
     desc(t, e) {
         var s = this.J7.__offset(this.z7, 22),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, e) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     descLength() {
         var t = this.J7.__offset(this.z7, 22);

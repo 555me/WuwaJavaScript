@@ -12,7 +12,8 @@ class RangeItemModel extends ModelBase_1.ModelBase {
         return this.ksr = new Map, !0
     }
     AddBoxRange(e, o) {
-        this.ksr.has(e) && Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[RangeItemModel] Box Range Id 重复", ["BoxRangeItem", o.GetName()]), this.ksr.set(e, o)
+        this.ksr.has(e) && Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29,
+            "[RangeItemModel] Box Range Id 重复", ["BoxRangeItem", o.GetName()]), this.ksr.set(e, o)
     }
     RemoveBoxRange(e) {
         this.ksr.delete(e)

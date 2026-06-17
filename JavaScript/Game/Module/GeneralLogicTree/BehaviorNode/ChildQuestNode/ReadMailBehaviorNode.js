@@ -16,7 +16,8 @@ class ReadMailBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && (e = e.Condition).Type === IQuest_1.EChildQuest.ReadMail && (this.E$t = e.MailId, !0)
+        return !!super.OnCreate(e) && (e = e.Condition)
+            .Type === IQuest_1.EChildQuest.ReadMail && (this.E$t = e.MailId, !0)
     }
     OnStart() {
         this.QXt = !1
@@ -25,10 +26,12 @@ class ReadMailBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
         super.OnDestroy(), this.E$t = 0
     }
     AddEventsOnChildQuestStart() {
-        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectedMail, this.S$t)
+        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectedMail,
+            this.S$t)
     }
     RemoveEventsOnChildQuestEnd() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectedMail, this.S$t), super.RemoveEventsOnChildQuestEnd()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectedMail, this.S$t), super
+            .RemoveEventsOnChildQuestEnd()
     }
 }
 exports.ReadMailBehaviorNode = ReadMailBehaviorNode;

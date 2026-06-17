@@ -8,7 +8,8 @@ const UE = require("ue"),
 class HonamiStorySkillDescToggle extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.EXu = () => {
-            var e = 1 === this.GetExtendToggle(0)?.GetToggleState();
+            var e = 1 === this.GetExtendToggle(0)
+                ?.GetToggleState();
             ModelManager_1.ModelManager.HonamiStoryModel.SetSkillDescMode(e)
         }
     }
@@ -25,7 +26,8 @@ class HonamiStorySkillDescToggle extends UiPanelBase_1.UiPanelBase {
     }
     RefreshState() {
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetSkillDescMode() ? 1 : 0;
-        this.GetExtendToggle(0)?.SetToggleState(e)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(e)
     }
 }
 exports.HonamiStorySkillDescToggle = HonamiStorySkillDescToggle;

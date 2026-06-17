@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
 class RoguelikeEntriesGroupData {
     constructor() {
-        this.Id = 0, this.Index = 0, this.IsUnlock = !1, this.mQo = !1, this.VBC = !1, this.GroupDataListRow1 = [], this.GroupDataListRow2 = [], this.GroupDataListRow3 = [], this.ActiveStateChange = void 0, this.FocusStateChange = void 0
+        this.Id = 0, this.Index = 0, this.IsUnlock = !1, this.mQo = !1, this.VBC = !1, this.GroupDataListRow1 = [],
+            this.GroupDataListRow2 = [], this.GroupDataListRow3 = [], this.ActiveStateChange = void 0, this
+            .FocusStateChange = void 0
     }
     set IsActive(t) {
         this.mQo !== t && (this.mQo = t, this.ActiveStateChange?.(t))

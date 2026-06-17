@@ -11,10 +11,13 @@ class OnlinePlayerConditionTargetParticipator {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsOnlinePlayerConditionTargetParticipator(t, i) {
-        return (i || new OnlinePlayerConditionTargetParticipator).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new OnlinePlayerConditionTargetParticipator)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOnlinePlayerConditionTargetParticipator(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OnlinePlayerConditionTargetParticipator).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new OnlinePlayerConditionTargetParticipator)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,10 @@ class OnlinePlayerConditionTargetParticipator {
         return t.endObject()
     }
     static createOnlinePlayerConditionTargetParticipator(t, i, r) {
-        return OnlinePlayerConditionTargetParticipator.startOnlinePlayerConditionTargetParticipator(t), OnlinePlayerConditionTargetParticipator.addType(t, i), OnlinePlayerConditionTargetParticipator.addAnyPlayer(t, r), OnlinePlayerConditionTargetParticipator.endOnlinePlayerConditionTargetParticipator(t)
+        return OnlinePlayerConditionTargetParticipator.startOnlinePlayerConditionTargetParticipator(t),
+            OnlinePlayerConditionTargetParticipator.addType(t, i), OnlinePlayerConditionTargetParticipator
+            .addAnyPlayer(t, r), OnlinePlayerConditionTargetParticipator.endOnlinePlayerConditionTargetParticipator(
+                t)
     }
 }
 exports.OnlinePlayerConditionTargetParticipator = OnlinePlayerConditionTargetParticipator;

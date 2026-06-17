@@ -12,18 +12,22 @@ class NpcFollowConfig {
         return this.bb_pos = r, this.bb = t, this
     }
     static getRootAsNpcFollowConfig(r, t) {
-        return (t || new NpcFollowConfig).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new NpcFollowConfig)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsNpcFollowConfig(r, t) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new NpcFollowConfig).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new NpcFollowConfig)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     performerWhenEnter(r) {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? (r || new performer_range_boundary_action_trigger_js_1.PerformerRangeBoundaryActionTrigger).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (r || new performer_range_boundary_action_trigger_js_1.PerformerRangeBoundaryActionTrigger)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     performerWhenExit(r) {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? (r || new performer_range_boundary_action_trigger_js_1.PerformerRangeBoundaryActionTrigger).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (r || new performer_range_boundary_action_trigger_js_1.PerformerRangeBoundaryActionTrigger)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     static startNpcFollowConfig(r) {
         r.startObject(2)

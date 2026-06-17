@@ -10,7 +10,10 @@ class LevelEventExitDungeon extends LevelGeneralBase_1.LevelEventBase {
         this.FinishExecute(!0)
     }
     ExecuteNew(e, r) {
-        ModelManager_1.ModelManager.SundryModel?.IsBlockTpDungeon() ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText("ExitDungeon被GM屏蔽，跳过执行"), this.FinishExecute(!0)) : (this.FinishExecute(!0), e.IsNeedSecondaryConfirmation && ControllerHolder_1.ControllerHolder.InstanceDungeonController.OnClickInstanceDungeonExitButton(void 0, void 0, !1))
+        ModelManager_1.ModelManager.SundryModel?.IsBlockTpDungeon() ? (ControllerHolder_1.ControllerHolder
+            .ScrollingTipsController.ShowTipsByText("ExitDungeon被GM屏蔽，跳过执行"), this.FinishExecute(!0)) : (
+            this.FinishExecute(!0), e.IsNeedSecondaryConfirmation && ControllerHolder_1.ControllerHolder
+            .InstanceDungeonController.OnClickInstanceDungeonExitButton(void 0, void 0, !1))
     }
 }
 exports.LevelEventExitDungeon = LevelEventExitDungeon;

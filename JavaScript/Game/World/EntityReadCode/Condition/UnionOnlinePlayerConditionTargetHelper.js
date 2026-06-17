@@ -21,7 +21,8 @@ class UnionOnlinePlayerConditionTargetHelper {
             case fb_condition_1.UnionOnlinePlayerConditionTarget.OnlinePlayerConditionTargetHost:
                 return FbOnlinePlayerConditionTargetHost_1.FbOnlinePlayerConditionTargetHost.Create(i);
             case fb_condition_1.UnionOnlinePlayerConditionTarget.OnlinePlayerConditionTargetParticipator:
-                return FbOnlinePlayerConditionTargetParticipator_1.FbOnlinePlayerConditionTargetParticipator.Create(i);
+                return FbOnlinePlayerConditionTargetParticipator_1.FbOnlinePlayerConditionTargetParticipator
+                    .Create(i);
             default:
                 return
         }

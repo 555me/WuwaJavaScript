@@ -11,10 +11,12 @@ class InitStateBirth {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsInitStateBirth(t, i) {
-        return (i || new InitStateBirth).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InitStateBirth)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInitStateBirth(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InitStateBirth).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InitStateBirth)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class InitStateBirth {
         return t.endObject()
     }
     static createInitStateBirth(t, i, e) {
-        return InitStateBirth.startInitStateBirth(t), InitStateBirth.addType(t, i), InitStateBirth.addBirthTag(t, e), InitStateBirth.endInitStateBirth(t)
+        return InitStateBirth.startInitStateBirth(t), InitStateBirth.addType(t, i), InitStateBirth.addBirthTag(t,
+            e), InitStateBirth.endInitStateBirth(t)
     }
 }
 exports.InitStateBirth = InitStateBirth;

@@ -12,10 +12,12 @@ class PlayCommonEffect {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPlayCommonEffect(t, e) {
-        return (e || new PlayCommonEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PlayCommonEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPlayCommonEffect(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PlayCommonEffect).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PlayCommonEffect)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class PlayCommonEffect {
         return t.endObject()
     }
     static createPlayCommonEffect(t, e, s, o, f) {
-        return PlayCommonEffect.startPlayCommonEffect(t), PlayCommonEffect.addType(t, e), PlayCommonEffect.addPath(t, s), PlayCommonEffect.addPos2Type(t, o), PlayCommonEffect.addPos2(t, f), PlayCommonEffect.endPlayCommonEffect(t)
+        return PlayCommonEffect.startPlayCommonEffect(t), PlayCommonEffect.addType(t, e), PlayCommonEffect.addPath(
+                t, s), PlayCommonEffect.addPos2Type(t, o), PlayCommonEffect.addPos2(t, f), PlayCommonEffect
+            .endPlayCommonEffect(t)
     }
 }
 exports.PlayCommonEffect = PlayCommonEffect;

@@ -23,7 +23,8 @@ class FloroRanchDayProgressItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Tot = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.l_u, this.GetItem(3).GetOwner())
+        this.Tot = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.l_u, this.GetItem(3)
+            .GetOwner())
     }
     RefreshDay(t, s) {
         var i = [];
@@ -33,7 +34,9 @@ class FloroRanchDayProgressItem extends UiPanelBase_1.UiPanelBase {
         });
         this.Tot?.RefreshByData(i, () => {
             var e = 100 / (s - 1) * (t - 1) / 100;
-            this.GetSprite(1)?.SetFillAmount(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Farm_DayLast", t)
+            this.GetSprite(1)
+                ?.SetFillAmount(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Farm_DayLast",
+                    t)
         })
     }
 }
@@ -48,10 +51,12 @@ class PointItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, s) {
-        this.GetSprite(0)?.SetUIActive(!e.IsPassed), !this.cju && e.IsPassed && this.ShowPassAnim(), this.cju = e.IsPassed
+        this.GetSprite(0)
+            ?.SetUIActive(!e.IsPassed), !this.cju && e.IsPassed && this.ShowPassAnim(), this.cju = e.IsPassed
     }
     ShowPassAnim() {
-        this.SPe || (this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())), this.SPe.PlayLevelSequenceByName("DayGone")
+        this.SPe || (this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())), this.SPe
+            .PlayLevelSequenceByName("DayGone")
     }
 }
 //# sourceMappingURL=FloroRanchDayProgressItem.js.map

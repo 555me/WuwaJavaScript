@@ -33,5 +33,6 @@ class KscLog {
     static Error(o, e, r, a, ...t) {
         this.A5(3, e, o, r, a, t)
     }
-}(exports.KscLog = KscLog).DebugCombatInfo = new Set;
+}(exports.KscLog = KscLog)
+.DebugCombatInfo = new Set;
 //# sourceMappingURL=KscLog.js.map

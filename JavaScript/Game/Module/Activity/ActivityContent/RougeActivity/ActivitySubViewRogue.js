@@ -26,17 +26,34 @@ const UE = require("ue"),
     ActivityRogueController_1 = require("./ActivityRogueController");
 class ActivitySubViewRogue extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.Sgl = void 0, this.OnBtnAchievement = () => {
-            var i;
-            2 === ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData().GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_End_Tip") : void 0 !== (i = this.ActivityBaseData?.SeasonData) && 0 !== ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(i.UHn).Achievement && UiManager_1.UiManager.OpenView("RoguelikeAchievementView")
-        }, this.OnBtnShop = () => {
-            var i, e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData();
-            2 === e.GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_End_Tip") : void 0 !== (e = e?.SeasonData) && 0 !== (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e.UHn)).ShopId && ((i = new PayShopViewData_1.PayShopViewData).ShowShopIdList = [e.ShopId], i.PayShopId = e.ShopId, ModelManager_1.ModelManager.RoguelikeModel?.RecordRoguelikeShopRedDot(!0), e = TimeUtil_1.TimeUtil.GetNextDayTimeStamp(), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopNextTimeStamp, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeDataUpdate), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopView(i))
-        }, this.DFe = () => {
-            var i = this.ActivityBaseData.GetPreGuideQuestFinishState(),
-                e = this.ActivityBaseData.GetRogueActivityState();
-            i || 0 !== e ? ActivityRogueController_1.ActivityRogueController.ActivityFunctionExecute(this.ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i)), this.ActivityBaseData.FunctionBtnRedDot = !1
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe =
+            void 0, this.ANe = void 0, this.Sgl = void 0, this.OnBtnAchievement = () => {
+                var i;
+                2 === ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()
+                    .GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(
+                        "Rogue_Function_End_Tip") : void 0 !== (i = this.ActivityBaseData?.SeasonData) && 0 !==
+                    ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(i.UHn)
+                    .Achievement && UiManager_1.UiManager.OpenView("RoguelikeAchievementView")
+            }, this.OnBtnShop = () => {
+                var i, e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData();
+                2 === e.GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController
+                    .ShowTipsById("Rogue_Function_End_Tip") : void 0 !== (e = e?.SeasonData) && 0 !== (e =
+                        ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e.UHn))
+                    .ShopId && ((i = new PayShopViewData_1.PayShopViewData)
+                        .ShowShopIdList = [e.ShopId], i.PayShopId = e.ShopId, ModelManager_1.ModelManager
+                        .RoguelikeModel?.RecordRoguelikeShopRedDot(!0), e = TimeUtil_1.TimeUtil
+                        .GetNextDayTimeStamp(), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+                            .ELocalStoragePlayerKey.RoguelikeShopNextTimeStamp, e), EventSystem_1.EventSystem
+                        .Emit(EventDefine_1.EEventName.RoguelikeDataUpdate), ControllerHolder_1.ControllerHolder
+                        .PayShopController.OpenPayShopView(i))
+            }, this.DFe = () => {
+                var i = this.ActivityBaseData.GetPreGuideQuestFinishState(),
+                    e = this.ActivityBaseData.GetRogueActivityState();
+                i || 0 !== e ? ActivityRogueController_1.ActivityRogueController.ActivityFunctionExecute(this
+                        .ActivityBaseData.Id) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(),
+                        UiManager_1.UiManager.OpenView("QuestView", i)), this.ActivityBaseData
+                    .FunctionBtnRedDot = !1
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -59,26 +76,45 @@ class ActivitySubViewRogue extends ActivitySubViewBase_1.ActivitySubViewBase {
     OnSetData() {}
     async OnBeforeStartAsync() {
         var i = this.GetItem(0),
-            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(1)),
-            i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
-            i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(3)),
-            i = (this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.ANe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(10));
-        ModelManager_1.ModelManager.RoguelikeModel.HasBlackFlowerDrop() ? (this.Sgl = new RoguelikeBlackFlowerItem_1.RoguelikeBlackFlowerItem, await this.Sgl.CreateThenShowByActorAsync(i.GetOwner())) : i.SetUIActive(!1)
+            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(1)),
+            i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
+            i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(3)),
+            i = (this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData),
+                await this.ANe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(10));
+        ModelManager_1.ModelManager.RoguelikeModel.HasBlackFlowerDrop() ? (this.Sgl =
+            new RoguelikeBlackFlowerItem_1.RoguelikeBlackFlowerItem, await this.Sgl
+            .CreateThenShowByActorAsync(i.GetOwner())) : i.SetUIActive(!1)
     }
     OnStart() {
         var i, e = this.ActivityBaseData.LocalConfig,
             t = this.ActivityBaseData.GetExtraConfig();
-        e && t && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(t), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), i = e.Desc, this.DNe.SetContentByTextId(i), t = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId("CollectActivity_reward"), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(t), this.ANe.FunctionButton.SetFunction(this.DFe), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead"), this.ANe.FunctionButton.SetText(e), this.OnRefreshView())
+        e && t && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetSubTitleVisible(i),
+            i && this.LNe.SetSubTitleByTextId(t), this.LNe.SetActivityBaseData(this.ActivityBaseData), this
+            .LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), i = e.Desc, this.DNe.SetContentByTextId(
+                i), t = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId(
+                "CollectActivity_reward"), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe
+            .RefreshItemLayout(t), this.ANe.FunctionButton.SetFunction(this.DFe), e = MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead"), this.ANe.FunctionButton
+            .SetText(e), this.OnRefreshView())
     }
     async OnBeforeHideSelfAsync() {
-        RedDotController_1.RedDotController.UnBindRedDot("RoguelikeAchievement"), RedDotController_1.RedDotController.UnBindRedDot("RoguelikeShop")
+        RedDotController_1.RedDotController.UnBindRedDot("RoguelikeAchievement"), RedDotController_1
+            .RedDotController.UnBindRedDot("RoguelikeShop")
     }
     OnRefreshView() {
-        this._Fe(), this.FNe(), this.BNe(), RedDotController_1.RedDotController.BindRedDot("RoguelikeAchievement", this.GetItem(6)), RedDotController_1.RedDotController.BindRedDot("RoguelikeShop", this.GetItem(7), i => {
-            this.GetItem(7)?.SetUIActive(i)
-        });
+        this._Fe(), this.FNe(), this.BNe(), RedDotController_1.RedDotController.BindRedDot(
+            "RoguelikeAchievement", this.GetItem(6)), RedDotController_1.RedDotController.BindRedDot(
+            "RoguelikeShop", this.GetItem(7), i => {
+                this.GetItem(7)
+                    ?.SetUIActive(i)
+            });
         var i = this.ActivityBaseData.GetPreGuideQuestFinishState();
-        this.GetItem(8).SetUIActive(i), this.GetItem(9).SetUIActive(i)
+        this.GetItem(8)
+            .SetUIActive(i), this.GetItem(9)
+            .SetUIActive(i)
     }
     OnTimer(i) {
         this._Fe(), this.FNe(), this.BNe()
@@ -92,7 +128,12 @@ class ActivitySubViewRogue extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     _Fe() {
         var i, e = this.ActivityBaseData.GetExtraConfig();
-        e && (i = this.ActivityBaseData.IsUnLock(), e = 0 === e.FunctionType, i ? e ? (this.ANe.FunctionButton?.SetUiActive(!1), this.ANe.SetPanelConditionVisible(!1)) : (i = this.ActivityBaseData.GetRogueActivityState(), this.ANe.FunctionButton?.SetUiActive(2 !== i), this.ANe.SetPanelConditionVisible(2 === i), this.ANe.SetLockTextByTextId("Rogue_Function_End_Tip")) : (this.ANe.FunctionButton?.SetUiActive(!1), this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id)))
+        e && (i = this.ActivityBaseData.IsUnLock(), e = 0 === e.FunctionType, i ? e ? (this.ANe.FunctionButton
+                ?.SetUiActive(!1), this.ANe.SetPanelConditionVisible(!1)) : (i = this.ActivityBaseData
+                .GetRogueActivityState(), this.ANe.FunctionButton?.SetUiActive(2 !== i), this.ANe
+                .SetPanelConditionVisible(2 === i), this.ANe.SetLockTextByTextId("Rogue_Function_End_Tip")
+                ) : (this.ANe.FunctionButton?.SetUiActive(!1), this.ANe.SetPerformanceConditionLock(this
+                .ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id)))
     }
 }
 exports.ActivitySubViewRogue = ActivitySubViewRogue;

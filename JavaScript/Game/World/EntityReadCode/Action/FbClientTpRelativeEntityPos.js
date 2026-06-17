@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbClientTpRelativeEntityPos = void 0;
 class FbClientTpRelativeEntityPos {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.svh = !1, this.avh = 0, this.hvh = !1, this.lvh = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.svh = !1, this.avh = 0, this.hvh = !1, this
+            .lvh = 0
     }
     static Create(t) {
         if (t) return new FbClientTpRelativeEntityPos(t)

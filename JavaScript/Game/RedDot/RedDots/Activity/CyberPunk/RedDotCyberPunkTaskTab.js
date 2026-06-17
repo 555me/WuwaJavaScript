@@ -7,7 +7,9 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../../RedDotBase");
 class RedDotCyberPunkTaskTab extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnCyberPunkTaskRefresh, EventDefine_1.EEventName.RefreshCommonActivityRedDot]
+        return [EventDefine_1.EEventName.OnCyberPunkTaskRefresh, EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot
+        ]
     }
     OnGetParentName() {
         return "CommonActivityPage"
@@ -16,7 +18,8 @@ class RedDotCyberPunkTaskTab extends RedDotBase_1.RedDotBase {
         return !0
     }
     OnCheck(e) {
-        var t = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData();
+        var t = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController
+        ?.GetCurrentActivityData();
         return !!t && t.HasCyberPunkTaskRedDot(e)
     }
 }

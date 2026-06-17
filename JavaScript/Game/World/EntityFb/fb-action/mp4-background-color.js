@@ -11,10 +11,12 @@ class Mp4BackgroundColor {
         return this.bb_pos = r, this.bb = t, this
     }
     static getRootAsMp4BackgroundColor(r, t) {
-        return (t || new Mp4BackgroundColor).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new Mp4BackgroundColor)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsMp4BackgroundColor(r, t) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new Mp4BackgroundColor).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new Mp4BackgroundColor)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     fadeIn(r) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class Mp4BackgroundColor {
         return r.endObject()
     }
     static createMp4BackgroundColor(r, t, o) {
-        return Mp4BackgroundColor.startMp4BackgroundColor(r), Mp4BackgroundColor.addFadeIn(r, t), Mp4BackgroundColor.addFadeOut(r, o), Mp4BackgroundColor.endMp4BackgroundColor(r)
+        return Mp4BackgroundColor.startMp4BackgroundColor(r), Mp4BackgroundColor.addFadeIn(r, t), Mp4BackgroundColor
+            .addFadeOut(r, o), Mp4BackgroundColor.endMp4BackgroundColor(r)
     }
 }
 exports.Mp4BackgroundColor = Mp4BackgroundColor;

@@ -13,10 +13,12 @@ class CreateStageConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCreateStageConfig(t, e) {
-        return (e || new CreateStageConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CreateStageConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCreateStageConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CreateStageConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CreateStageConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     performDuration() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -24,11 +26,13 @@ class CreateStageConfig {
     }
     bulletConfig(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new create_bullet_config_js_1.CreateBulletConfig).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new create_bullet_config_js_1.CreateBulletConfig)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     actions(t, e) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);

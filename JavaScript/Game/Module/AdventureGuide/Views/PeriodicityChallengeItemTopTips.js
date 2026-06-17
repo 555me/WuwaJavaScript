@@ -13,7 +13,8 @@ class PeriodicityChallengeItemTopTips extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TitleTips, ...e.Args), this.GetText(1)?.SetText(e.TxtNum)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.TitleTips, ...e.Args), this.GetText(1)
+            ?.SetText(e.TxtNum)
     }
 }
 exports.PeriodicityChallengeItemTopTips = PeriodicityChallengeItemTopTips;

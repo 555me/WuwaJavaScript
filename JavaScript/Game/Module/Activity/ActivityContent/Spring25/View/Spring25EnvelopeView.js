@@ -9,9 +9,11 @@ const UE = require("ue"),
 class Spring25EnvelopeView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.JGl = () => {
-            ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleResetCurrentSignId(), this.CloseMe()
+            ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleResetCurrentSignId(),
+                this.CloseMe()
         }, this.zGl = () => {
-            ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleResetCurrentSignId(), this.CloseMe()
+            ActivitySpring25Controller_1.ActivitySpring25Controller.Instance.HandleResetCurrentSignId(),
+                this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -27,7 +29,8 @@ class Spring25EnvelopeView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var i = this.OpenParam;
-        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), i.InfoTextId), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), i.TitleTextId)
+        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), i.InfoTextId), LguiUtil_1.LguiUtil
+            .TrySetLocalTextNew(this.GetText(3), i.TitleTextId)
     }
 }
 exports.Spring25EnvelopeView = Spring25EnvelopeView;

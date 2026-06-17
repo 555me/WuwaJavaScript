@@ -23,7 +23,9 @@ class Json {
                 return o
             }, o)
         } catch (r) {
-            r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Json", 1, "序列化异常", r, ["error", r.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Json", 1, "序列化异常", ["error", r])
+            r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Json", 1, "序列化异常", r, ["error",
+                r.message
+            ]) : Log_1.Log.CheckError() && Log_1.Log.Error("Json", 1, "序列化异常", ["error", r])
         }
     }
     static Stringify(r, o) {
@@ -37,21 +39,27 @@ class Json {
                 return o
             }, o)
         } catch (r) {
-            r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Json", 1, "序列化异常", r, ["error", r.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Json", 1, "序列化异常", ["error", r])
+            r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Json", 1, "序列化异常", r, ["error",
+                r.message
+            ]) : Log_1.Log.CheckError() && Log_1.Log.Error("Json", 1, "序列化异常", ["error", r])
         }
     }
     static Parse(r) {
         try {
             return JSON.parse(r)
         } catch (r) {
-            r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Json", 1, "反序列化异常", r, ["error", r.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Json", 1, "反序列化异常", ["error", r])
+            r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Json", 1, "反序列化异常", r, [
+                "error", r.message
+            ]) : Log_1.Log.CheckError() && Log_1.Log.Error("Json", 1, "反序列化异常", ["error", r])
         }
     }
     static Decode(r) {
         try {
             return JSON.parse(r)
         } catch (r) {
-            r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Json", 1, "反序列化异常", r, ["error", r.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Json", 1, "反序列化异常", ["error", r])
+            r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Json", 1, "反序列化异常", r, [
+                "error", r.message
+            ]) : Log_1.Log.CheckError() && Log_1.Log.Error("Json", 1, "反序列化异常", ["error", r])
         }
     }
 }

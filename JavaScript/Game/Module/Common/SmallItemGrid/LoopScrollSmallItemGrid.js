@@ -7,7 +7,8 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     SmallItemGrid_1 = require("./SmallItemGrid");
 class LoopScrollSmallItemGrid extends SmallItemGrid_1.SmallItemGrid {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.pbt = void 0
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this
+            .pbt = void 0
     }
     Refresh(e, t, i) {
         this.OnRefresh(e, t, i)
@@ -21,7 +22,8 @@ class LoopScrollSmallItemGrid extends SmallItemGrid_1.SmallItemGrid {
         }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowGridAnimation, this.pbt)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowGridAnimation, this.pbt), this.pbt = void 0
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowGridAnimation, this.pbt), this.pbt =
+            void 0
     }
     OnShowGridAnimation(e, t) {
         e === this.GridIndex && this.IsSelected && (this.SetSelected(!1), this.SetSelected(!0))

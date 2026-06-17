@@ -11,10 +11,12 @@ class NumberVar {
         return this.bb_pos = r, this.bb = t, this
     }
     static getRootAsNumberVar(r, t) {
-        return (t || new NumberVar).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new NumberVar)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsNumberVar(r, t) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new NumberVar).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new NumberVar)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     name(r) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class NumberVar {
         return r.endObject()
     }
     static createNumberVar(r, t, e) {
-        return NumberVar.startNumberVar(r), NumberVar.addName(r, t), NumberVar.addValue(r, e), NumberVar.endNumberVar(r)
+        return NumberVar.startNumberVar(r), NumberVar.addName(r, t), NumberVar.addValue(r, e), NumberVar
+            .endNumberVar(r)
     }
 }
 exports.NumberVar = NumberVar;

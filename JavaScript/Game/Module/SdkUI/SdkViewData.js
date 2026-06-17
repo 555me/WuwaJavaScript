@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.SdkPayProductInformationViewData = exports.SdkLoadPopUpViewData = exports.SdkPayTipData = exports.SdkLoginViewLayoutData = exports.SdkLoginViewData = exports.SdkPopUpViewData = exports.SdkEnterTipsViewData = exports.SdkProtocolData = exports.SdkMailViewData = void 0;
+        value: !0
+    }), exports.SdkPayProductInformationViewData = exports.SdkLoadPopUpViewData = exports.SdkPayTipData = exports
+    .SdkLoginViewLayoutData = exports.SdkLoginViewData = exports.SdkPopUpViewData = exports.SdkEnterTipsViewData =
+    exports.SdkProtocolData = exports.SdkMailViewData = void 0;
 class SdkMailViewData {
     constructor() {
         this.ProtocolData = []
@@ -48,11 +50,13 @@ class SdkLoginViewLayoutData {
 exports.SdkLoginViewLayoutData = SdkLoginViewLayoutData;
 class SdkPayTipData {
     constructor() {
-        this.PayStateSpritePath = "", this.PayResultTextId = "", this.PayContentTextId = "", this.CountDownTime = 0, this.CountDownTextId = ""
+        this.PayStateSpritePath = "", this.PayResultTextId = "", this.PayContentTextId = "", this.CountDownTime = 0,
+            this.CountDownTextId = ""
     }
     static Create(t, a, s, o, r) {
         var i = new SdkPayTipData;
-        return i.PayStateSpritePath = t, i.PayResultTextId = a, i.PayContentTextId = s, i.CountDownTime = o, i.CountDownTextId = r, i
+        return i.PayStateSpritePath = t, i.PayResultTextId = a, i.PayContentTextId = s, i.CountDownTime = o, i
+            .CountDownTextId = r, i
     }
 }
 exports.SdkPayTipData = SdkPayTipData;

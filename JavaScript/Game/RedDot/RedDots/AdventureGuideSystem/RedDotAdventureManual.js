@@ -11,10 +11,13 @@ class RedDotAdventureManual extends RedDotBase_1.RedDotBase {
         return "FunctionAdventure"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.RedDotAdventureManualUpdate, EventDefine_1.EEventName.RedDotSilentFirstAward]
+        return [EventDefine_1.EEventName.RedDotAdventureManualUpdate, EventDefine_1.EEventName
+            .RedDotSilentFirstAward
+        ]
     }
     OnCheck(e) {
-        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && ControllerHolder_1.ControllerHolder.AdventureGuideController.CheckCanGetTaskAward()
+        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && ControllerHolder_1.ControllerHolder
+            .AdventureGuideController.CheckCanGetTaskAward()
     }
 }
 exports.RedDotAdventureManual = RedDotAdventureManual;

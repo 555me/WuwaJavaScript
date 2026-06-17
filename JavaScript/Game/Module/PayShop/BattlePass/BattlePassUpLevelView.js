@@ -19,12 +19,16 @@ class BattlePassUpLevelView extends UiViewBase_1.UiViewBase {
     OnStart() {
         var e = ModelManager_1.ModelManager.BattlePassModel.BattlePassLevel,
             i = this.OpenParam.IncreasedLevel;
-        this.GetText(1).SetText(e.toString()), this.GetText(0).SetText((e - i).toString()), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            UiManager_1.UiManager.CloseView(this.Info.Name)
-        }, 2e3)
+        this.GetText(1)
+            .SetText(e.toString()), this.GetText(0)
+            .SetText((e - i)
+                .toString()), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                UiManager_1.UiManager.CloseView(this.Info.Name)
+            }, 2e3)
     }
     OnAfterHide() {
-        this.OpenParam.FirstUnlockPass && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattlePassFirstUnlockAnime)
+        this.OpenParam.FirstUnlockPass && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .BattlePassFirstUnlockAnime)
     }
 }
 exports.BattlePassUpLevelView = BattlePassUpLevelView;

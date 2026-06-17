@@ -10,13 +10,14 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 class RoleBreakPreviewView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xLn = void 0, this.wLn = void 0, this.BLn = void 0, this.bLn = void 0, this.qLn = () => {
-            this.bLn.HandleClickLeft()
-        }, this.GLn = () => {
-            this.bLn.HandleClickRight()
-        }, this.I5t = () => {
-            this.bLn.HandleViewClosePromise(UiManager_1.UiManager.CloseViewAsync("RoleBreakPreviewView"))
-        }
+        super(...arguments), this.xLn = void 0, this.wLn = void 0, this.BLn = void 0, this.bLn = void 0, this
+            .qLn = () => {
+                this.bLn.HandleClickLeft()
+            }, this.GLn = () => {
+                this.bLn.HandleClickRight()
+            }, this.I5t = () => {
+                this.bLn.HandleViewClosePromise(UiManager_1.UiManager.CloseViewAsync("RoleBreakPreviewView"))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,10 +39,14 @@ class RoleBreakPreviewView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.bLn = this.OpenParam, this.BLn = new CostContentItem(this.bLn), await this.BLn.CreateByActorAsync(this.GetItem(5).GetOwner())
+        this.bLn = this.OpenParam, this.BLn = new CostContentItem(this.bLn), await this.BLn.CreateByActorAsync(
+            this.GetItem(5)
+            .GetOwner())
     }
     OnStart() {
-        this.xLn = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.bLn.CreateLevelLayoutGrid), this.wLn = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.bLn.CreateItemLayoutGrid), this.bLn.BindView(this), this.bLn.HandleViewOnStart()
+        this.xLn = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.bLn
+            .CreateLevelLayoutGrid), this.wLn = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(
+            3), this.bLn.CreateItemLayoutGrid), this.bLn.BindView(this), this.bLn.HandleViewOnStart()
     }
     OnBeforeDestroy() {
         this.bLn.Dispose(), this.bLn = void 0, this.xLn = void 0, this.wLn = void 0, this.BLn = void 0
@@ -51,23 +56,29 @@ class RoleBreakPreviewView extends UiViewBase_1.UiViewBase {
     }
     RefreshItemLayout(t) {
         this.wLn.RefreshByData(t, () => {
-            this.wLn?.GetUiAnimController()?.Play()
+            this.wLn?.GetUiAnimController()
+                ?.Play()
         })
     }
     RefreshLevelContent(t) {
-        this.GetText(2).SetText(t.toString())
+        this.GetText(2)
+            .SetText(t.toString())
     }
     RefreshLeftButton(t) {
-        this.GetButton(6).SetSelfInteractive(t)
+        this.GetButton(6)
+            .SetSelfInteractive(t)
     }
     RefreshRightButton(t) {
-        this.GetButton(7).SetSelfInteractive(t)
+        this.GetButton(7)
+            .SetSelfInteractive(t)
     }
     RefreshLevelContentItem(t) {
-        this.GetItem(9).SetUIActive(t)
+        this.GetItem(9)
+            .SetUIActive(t)
     }
     RefreshHasBrokenTip(t) {
-        this.GetText(10).SetUIActive(t)
+        this.GetText(10)
+            .SetUIActive(t)
     }
 }
 exports.RoleBreakPreviewView = RoleBreakPreviewView;
@@ -96,7 +107,13 @@ class LevelLayoutGrid extends GridProxyAbstract_1.GridProxyAbstract {
         this.GridIndex = s;
         var i = t.IsAvailable,
             h = t.LevelContent.toString();
-        this.GetItem(0).SetUIActive(!i), this.GetText(1).SetText(i ? "" : h), this.GetItem(2).SetUIActive(i), this.GetText(3).SetText(i ? h : ""), this.GetItem(4).SetUIActive(0 !== s), this.GetExtendToggle(5).SetToggleState(t.IsChosen ? 1 : 0)
+        this.GetItem(0)
+            .SetUIActive(!i), this.GetText(1)
+            .SetText(i ? "" : h), this.GetItem(2)
+            .SetUIActive(i), this.GetText(3)
+            .SetText(i ? h : ""), this.GetItem(4)
+            .SetUIActive(0 !== s), this.GetExtendToggle(5)
+            .SetToggleState(t.IsChosen ? 1 : 0)
     }
     OnBeforeDestroy() {
         super.OnBeforeDestroy(), this.NLn()
@@ -122,11 +139,13 @@ class CostContentItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshTitle(t) {
         t = t || "";
-        this.GetText(0).SetText(t)
+        this.GetText(0)
+            .SetText(t)
     }
     RefreshCostNumber(t) {
         t = t || "";
-        this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetText(t)
     }
     RefreshMoneyIcon(t) {
         this.SetItemIcon(this.GetTexture(2), t)

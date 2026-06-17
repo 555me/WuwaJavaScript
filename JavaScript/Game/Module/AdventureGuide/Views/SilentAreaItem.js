@@ -31,14 +31,18 @@ class SilentAreaItem extends GridProxyAbstract_1.GridProxyAbstract {
         })
     }
     OnBeforeDestroy() {
-        this.$Ve.OnStateChange.Clear(), this.$Ve.OnPostAudioEvent.Unbind(), this.$Ve.OnPostAudioStateEvent.Unbind()
+        this.$Ve.OnStateChange.Clear(), this.$Ve.OnPostAudioEvent.Unbind(), this.$Ve.OnPostAudioStateEvent
+            .Unbind()
     }
     Refresh(t, i, e) {
-        this.Pe = t.SilentAreaDetectionData, this.Pe.IsLock ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_UnDiscovered_Text") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Pe.Conf.Name);
+        this.Pe = t.SilentAreaDetectionData, this.Pe.IsLock ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+            1), "Text_UnDiscovered_Text") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Pe
+            .Conf.Name);
         var t = this.GetSprite(2),
             s = (t.SetUIActive(!0), this.Pe.Conf.DangerType),
             s = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(s),
-            s = (this.SetSpriteByPath(s.Icon, t, !1), this.RootItem.SetUIActive(!0), ModelManager_1.ModelManager.AdventureGuideModel.CurrentSilentId === this.Pe.Conf.Id);
+            s = (this.SetSpriteByPath(s.Icon, t, !1), this.RootItem.SetUIActive(!0), ModelManager_1.ModelManager
+                .AdventureGuideModel.CurrentSilentId === this.Pe.Conf.Id);
         this.N6e(s, !1), s && this.G6e()
     }
     OnSelected(t) {

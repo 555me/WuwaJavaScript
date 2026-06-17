@@ -11,11 +11,17 @@ class UiMask {
         this.o8_ = new Map
     }
     n8_(e) {
-        void 0 !== e.Timer && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiMask", 10, "[UiMask]移除定时器", ["MaskTag", e.Tag], ["MaskCount", e.Count]), TimerSystem_1.GameplayTimerSystem.Remove(e.Timer), e.Timer = void 0)
+        void 0 !== e.Timer && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiMask", 10, "[UiMask]移除定时器", ["MaskTag",
+            e.Tag
+        ], ["MaskCount", e.Count]), TimerSystem_1.GameplayTimerSystem.Remove(e.Timer), e.Timer = void 0)
     }
     s8_(e, i) {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiMask", 10, "[UiMask]添加定时器", ["MaskTag", e], ["MaskCount", i]), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiMask", 10, "[UiMask]超过保底时间,定时器执行逻辑,解除遮罩", ["MaskTag", e]), this.a8_(e)
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiMask", 10, "[UiMask]添加定时器", ["MaskTag", e], [
+            "MaskCount", i
+        ]), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiMask", 10, "[UiMask]超过保底时间,定时器执行逻辑,解除遮罩", ["MaskTag",
+                e
+            ]), this.a8_(e)
         }, MASK_DESTROY_TIME)
     }
     h8_(e) {

@@ -12,14 +12,17 @@ class NpcPerformBubble {
         return this.bb_pos = e, this.bb = r, this
     }
     static getRootAsNpcPerformBubble(e, r) {
-        return (r || new NpcPerformBubble).__init(e.readInt32(e.position()) + e.position(), e)
+        return (r || new NpcPerformBubble)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsNpcPerformBubble(e, r) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new NpcPerformBubble).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new NpcPerformBubble)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     bubble(e) {
         var r = this.bb.__offset(this.bb_pos, 4);
-        return r ? (e || new bubble_index_js_1.BubbleIndex).__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
+        return r ? (e || new bubble_index_js_1.BubbleIndex)
+            .__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
     }
     rate() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,8 @@ class NpcPerformBubble {
         return e.endObject()
     }
     static createNpcPerformBubble(e, r, t) {
-        return NpcPerformBubble.startNpcPerformBubble(e), NpcPerformBubble.addBubble(e, r), NpcPerformBubble.addRate(e, t), NpcPerformBubble.endNpcPerformBubble(e)
+        return NpcPerformBubble.startNpcPerformBubble(e), NpcPerformBubble.addBubble(e, r), NpcPerformBubble
+            .addRate(e, t), NpcPerformBubble.endNpcPerformBubble(e)
     }
 }
 exports.NpcPerformBubble = NpcPerformBubble;

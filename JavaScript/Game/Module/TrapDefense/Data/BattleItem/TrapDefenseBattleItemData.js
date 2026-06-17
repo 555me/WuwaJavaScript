@@ -34,7 +34,8 @@ class TrapDefenseBattleItemData {
         return this.Config.SkillIndex
     }
     UpdateByServerData(e, t) {
-        this.InventoryCount = e, this.LimitCount = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseInventoryDataUpdate)
+        this.InventoryCount = e, this.LimitCount = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .TrapDefenseInventoryDataUpdate)
     }
 }
 exports.TrapDefenseBattleItemData = TrapDefenseBattleItemData;

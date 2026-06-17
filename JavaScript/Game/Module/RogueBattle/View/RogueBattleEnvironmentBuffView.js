@@ -18,7 +18,11 @@ class RogueBattleEnvironmentBuffView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.$T1 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), () => new RogueBattleEnvironmentBuffItem_1.RogueBattleEnvironmentBuffItemWithTexture), this.WT1 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => new RogueBattleEnvironmentBuffItem_1.RogueBattleEnvironmentBuffItemWithSprite), await this.RefreshView()
+        this.$T1 = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), () =>
+                new RogueBattleEnvironmentBuffItem_1.RogueBattleEnvironmentBuffItemWithTexture), this.WT1 =
+            new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () =>
+                new RogueBattleEnvironmentBuffItem_1.RogueBattleEnvironmentBuffItemWithSprite), await this
+            .RefreshView()
     }
     async RefreshView() {
         var e = this.OpenParam,

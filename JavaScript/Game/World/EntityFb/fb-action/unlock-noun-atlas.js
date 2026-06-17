@@ -11,10 +11,12 @@ class UnlockNounAtlas {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsUnlockNounAtlas(t, s) {
-        return (s || new UnlockNounAtlas).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new UnlockNounAtlas)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUnlockNounAtlas(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new UnlockNounAtlas).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new UnlockNounAtlas)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class UnlockNounAtlas {
         return t.endObject()
     }
     static createUnlockNounAtlas(t, s, n) {
-        return UnlockNounAtlas.startUnlockNounAtlas(t), UnlockNounAtlas.addType(t, s), UnlockNounAtlas.addId(t, n), UnlockNounAtlas.endUnlockNounAtlas(t)
+        return UnlockNounAtlas.startUnlockNounAtlas(t), UnlockNounAtlas.addType(t, s), UnlockNounAtlas.addId(t, n),
+            UnlockNounAtlas.endUnlockNounAtlas(t)
     }
 }
 exports.UnlockNounAtlas = UnlockNounAtlas;

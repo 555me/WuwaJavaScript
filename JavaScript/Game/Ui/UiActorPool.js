@@ -113,7 +113,11 @@ class UiPoolActor {
 exports.UiPoolActor = UiPoolActor;
 class UiActorFactory {
     constructor(o, e) {
-        this.Xdr = "", this.Ydr = void 0, this.Jdr = 0, this.IsKeepWhileCleaning = !1, this.mp = new Queue_1.Queue(DEFAULT_CAPACITY), this.zdr = LguiResourceManager_1.LguiResourceManager.InvalidId, this.Xdr = o, this.Ydr = e, this.Jdr = UiActorPool.PrepareConfigMap.get(o)?.() ?? 0, e || Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 10, "[UiActorFactory:constructor]初始化缓存池有问题,缓存池挂载根节点为空")
+        this.Xdr = "", this.Ydr = void 0, this.Jdr = 0, this.IsKeepWhileCleaning = !1, this.mp = new Queue_1.Queue(
+                DEFAULT_CAPACITY), this.zdr = LguiResourceManager_1.LguiResourceManager.InvalidId, this.Xdr = o,
+            this.Ydr = e, this.Jdr = UiActorPool.PrepareConfigMap.get(o)
+            ?.() ?? 0, e || Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 10,
+                "[UiActorFactory:constructor]初始化缓存池有问题,缓存池挂载根节点为空")
     }
     a7() {
         var o = new UiPoolActor(this.Xdr);
@@ -129,13 +133,20 @@ class UiActorFactory {
             if (this.Ydr) {
                 var t = [];
                 for (let o = 0; o < e; o++) t.push(this.GetAsync(this.Xdr, this.Ydr, "UiActorPool"));
-                (await Promise.all(t)).forEach(o => {
+                (await Promise.all(t))
+                .forEach(o => {
                     this.mp.Push(o)
-                }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16, "预加载UiPoolActor对象", ["预加载数量", e], ["资源路径", this.Xdr])
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 10, "[UiActorFactory:PreloadActor]初始化缓存池有问题,缓存池挂载根节点为空")
+                }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16, "预加载UiPoolActor对象", ["预加载数量", e], [
+                    "资源路径", this.Xdr
+                ])
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 10,
+                "[UiActorFactory:PreloadActor]初始化缓存池有问题,缓存池挂载根节点为空")
     }
     Release(o) {
-        return o ? (this.mp.Push(o), o.IsValid ? (o.UiItem?.SetUIParent(this.Ydr), o.EndTime = Time_1.Time.Now + CACHE_TIME) : o.EndTime = Time_1.Time.Now, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16, "回收UiPoolActor对象", ["目前未使用数量", this.mp.Size], ["资源路径", o.Path]), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 16, "回收UiPoolActor对象不存在"), this.CancelGetAsync(), !1)
+        return o ? (this.mp.Push(o), o.IsValid ? (o.UiItem?.SetUIParent(this.Ydr), o.EndTime = Time_1.Time.Now +
+            CACHE_TIME) : o.EndTime = Time_1.Time.Now, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16,
+            "回收UiPoolActor对象", ["目前未使用数量", this.mp.Size], ["资源路径", o.Path]), !0) : (Log_1.Log.CheckError() &&
+            Log_1.Log.Error("Pool", 16, "回收UiPoolActor对象不存在"), this.CancelGetAsync(), !1)
     }
     GarbageCollect(e) {
         if (this.mp.Size <= this.Jdr) return e;
@@ -143,7 +154,8 @@ class UiActorFactory {
         for (let o = 0; o < e && !this.mp.Empty; ++o) {
             var r = this.mp.Front;
             if (r.EndTime > Time_1.Time.Now) break;
-            this.mp.Pop(), this.h7(r), t++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16, "缓存池中UiPoolActor未使用对象执行GC", ["目前未使用数量", this.mp.Size], ["资源路径", this.Xdr])
+            this.mp.Pop(), this.h7(r), t++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16,
+                "缓存池中UiPoolActor未使用对象执行GC", ["目前未使用数量", this.mp.Size], ["资源路径", this.Xdr])
         }
         return e - t
     }
@@ -165,12 +177,15 @@ class UiActorFactory {
     }
     async GetAsync(o, e, t = "js_undefined") {
         var r = this.mp.Empty ? this.a7() : this.mp.Pop(),
-            t = (r.IsValid || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16, "获取UiPoolActor对象失败, 未成功加载Actor", ["资源路径", o]), r.Actor = await this.Zdr(t)), r.UiItem);
-        if (t) return e && t?.SetUIParent(e), t?.SetUIActive(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16, "获取UiPoolActor对象", ["资源路径", o]), r;
+            t = (r.IsValid || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16,
+                "获取UiPoolActor对象失败, 未成功加载Actor", ["资源路径", o]), r.Actor = await this.Zdr(t)), r.UiItem);
+        if (t) return e && t?.SetUIParent(e), t?.SetUIActive(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool",
+            16, "获取UiPoolActor对象", ["资源路径", o]), r;
         Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 16, "获取UiPoolActor对象失败, 未成功加载Actor", ["资源路径", o])
     }
     CancelGetAsync() {
-        LguiResourceManager_1.LguiResourceManager.CancelLoadPrefab(this.zdr), this.zdr = LguiResourceManager_1.LguiResourceManager.InvalidId
+        LguiResourceManager_1.LguiResourceManager.CancelLoadPrefab(this.zdr), this.zdr = LguiResourceManager_1
+            .LguiResourceManager.InvalidId
     }
 }
 class UiActorPool {
@@ -182,7 +197,8 @@ class UiActorPool {
         return UiActorPool.tCr.get(o)
     }
     static async Init() {
-        this.IsOpenPool && (UiActorPool.iCr = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pool), await UiActorPool.e$e())
+        this.IsOpenPool && (UiActorPool.iCr = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pool),
+            await UiActorPool.e$e())
     }
     static async e$e() {
         UiActorPool.PrepareConfigMap.clear();
@@ -208,7 +224,8 @@ class UiActorPool {
         this.IsOpenPool && (o = UiActorPool.eCr(o)) && (o.IsKeepWhileCleaning = e)
     }
     static async GetAsync(o, e, t = "UiActorPool") {
-        return this.IsOpenPool ? UiActorPool.eCr(o).GetAsync(o, e, t) : UiActorPool.rCr(o, e, t)
+        return this.IsOpenPool ? UiActorPool.eCr(o)
+            .GetAsync(o, e, t) : UiActorPool.rCr(o, e, t)
     }
     static async rCr(t, o, e = "UiActorPool") {
         const r = new CustomPromise_1.CustomPromise;
@@ -221,5 +238,7 @@ class UiActorPool {
         e = UiActorPool.oCr(e);
         e ? e.Release(o) : o?.Actor && o.Clear()
     }
-}(exports.UiActorPool = UiActorPool).tCr = new Map, UiActorPool.xW = Stats_1.Stat.Create("UiActorPool.Tick"), UiActorPool.iCr = void 0, UiActorPool.PrepareConfigMap = new Map, UiActorPool.IsOpenPool = !0;
+}(exports.UiActorPool = UiActorPool)
+.tCr = new Map, UiActorPool.xW = Stats_1.Stat.Create("UiActorPool.Tick"), UiActorPool.iCr = void 0, UiActorPool
+    .PrepareConfigMap = new Map, UiActorPool.IsOpenPool = !0;
 //# sourceMappingURL=UiActorPool.js.map

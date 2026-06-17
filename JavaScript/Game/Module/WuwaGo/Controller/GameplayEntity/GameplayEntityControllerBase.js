@@ -17,10 +17,12 @@ class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBa
         await Promise.resolve()
     }
     RegisterAttachedGridMoveParticipant() {
-        this.GameData.GetGridById(this.Entity.StandGridId)?.RegisterMoveParticipant(this.GetAttachedGridMoveParticipant())
+        this.GameData.GetGridById(this.Entity.StandGridId)
+            ?.RegisterMoveParticipant(this.GetAttachedGridMoveParticipant())
     }
     UnregisterAttachedGridMoveParticipant() {
-        this.GameData.GetGridById(this.Entity.StandGridId)?.UnregisterMoveParticipant(this.GetAttachedGridMoveParticipant())
+        this.GameData.GetGridById(this.Entity.StandGridId)
+            ?.UnregisterMoveParticipant(this.GetAttachedGridMoveParticipant())
     }
     GetAttachedGridMoveParticipant() {
         return this.FB0 ??= {

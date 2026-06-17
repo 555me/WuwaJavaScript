@@ -14,7 +14,8 @@ class LineCrossActivityData extends ActivityData_1.ActivityBaseData {
     PhraseEx(e) {
         e.Med?.mps.forEach(e => {
             var t = this.GetChallengeData(e.e8n);
-            t ? t.Phrase(e) : ((t = new LineCrossDataDefine_1.LineCrossChallengeData).Phrase(e), this.LPu.set(t.GetId(), t))
+            t ? t.Phrase(e) : ((t = new LineCrossDataDefine_1.LineCrossChallengeData)
+                .Phrase(e), this.LPu.set(t.GetId(), t))
         })
     }
     GetChallengeData(e) {
@@ -22,7 +23,8 @@ class LineCrossActivityData extends ActivityData_1.ActivityBaseData {
     }
     OnChallengeDataUpdate(e) {
         var t = this.GetChallengeData(e.e8n);
-        t ? t.Phrase(e) : ((t = new LineCrossDataDefine_1.LineCrossChallengeData).Phrase(e), this.LPu.set(t.GetId(), t))
+        t ? t.Phrase(e) : ((t = new LineCrossDataDefine_1.LineCrossChallengeData)
+            .Phrase(e), this.LPu.set(t.GetId(), t))
     }
     GetChallengeNumber() {
         return this.LPu.size
@@ -35,12 +37,14 @@ class LineCrossActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetGroupChallengeNumber(e) {
         let t = 0;
-        for (const r of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e).ChallengeList) this.GetChallengeData(r) && t++;
+        for (const r of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e)
+                .ChallengeList) this.GetChallengeData(r) && t++;
         return t
     }
     GetGroupRewardProgress(e) {
         let t = 0;
-        for (const i of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e).ChallengeList) {
+        for (const i of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e)
+                .ChallengeList) {
             var r = this.GetChallengeData(i);
             r && r.GetHasGetReward() && t++
         }
@@ -48,21 +52,24 @@ class LineCrossActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetGroupUnlockTime(e) {
         let t = 0;
-        for (const i of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e).ChallengeList) {
+        for (const i of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e)
+                .ChallengeList) {
             var r = this.GetChallengeData(i);
             r && r.GetOpenTime() > t && (t = r.GetOpenTime())
         }
         return t
     }
     GetGroupHasGetReward(e) {
-        for (const r of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e).ChallengeList) {
+        for (const r of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e)
+                .ChallengeList) {
             var t = this.GetChallengeData(r);
             if (t && !t.GetHasGetReward()) return !1
         }
         return !0
     }
     GetIfHiddenGroup(e) {
-        return 0 < ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e).NeedFinishGroup.length
+        return 0 < ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e)
+            .NeedFinishGroup.length
     }
     GetChallengeRequireFinishState(e) {
         e = this.GetChallengeData(e);
@@ -70,13 +77,15 @@ class LineCrossActivityData extends ActivityData_1.ActivityBaseData {
     }
     IfGroupShow(e) {
         if (this.GetIfHiddenGroup(e))
-            for (const t of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e).NeedFinishGroup)
+            for (const t of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e)
+                    .NeedFinishGroup)
                 if (!this.GetGroupHasGetReward(t)) return !1;
         return !0
     }
     GetGroupState(e) {
         let t = !0;
-        for (const i of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e).ChallengeList) {
+        for (const i of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossGroupByGroupId(e)
+                .ChallengeList) {
             var r = this.GetChallengeData(i);
             if (!r || !r.GetHasGetReward()) {
                 t = !1;
@@ -87,7 +96,8 @@ class LineCrossActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetShowGroupList() {
         var e = [];
-        for (const t of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossEntranceById(this.Id).GroupList) this.IfGroupShow(t) && e.push(t);
+        for (const t of ConfigManager_1.ConfigManager.LineCrossConfig.GetLineCrossEntranceById(this.Id)
+                .GroupList) this.IfGroupShow(t) && e.push(t);
         return e
     }
     GetGroupIfOverUnlockTime(e) {

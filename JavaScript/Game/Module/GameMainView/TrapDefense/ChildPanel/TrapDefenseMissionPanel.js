@@ -15,7 +15,8 @@ class TrapDefenseMissionPanel extends BattleChildViewPanel_1.BattleChildViewPane
         ]
     }
     async InitializeAsync() {
-        this.MissionPanel = new MissionPanel_1.MissionPanel, this.MissionPanel.OpenParam = 5, await this.MissionPanel.CreateThenShowByResourceIdAsync("UiItem_Mission", this.GetItem(0))
+        this.MissionPanel = new MissionPanel_1.MissionPanel, this.MissionPanel.OpenParam = 5, await this
+            .MissionPanel.CreateThenShowByResourceIdAsync("UiItem_Mission", this.GetItem(0))
     }
     OnShowBattleChildViewPanel() {
         this.MissionPanel.ShowBattleChildViewPanel()

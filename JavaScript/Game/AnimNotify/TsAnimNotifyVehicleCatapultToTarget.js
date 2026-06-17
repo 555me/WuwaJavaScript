@@ -13,7 +13,8 @@ const UE = require("ue"),
     DEBUG_SPHERE_DURATION = 3;
 class TsAnimNotifyVehicleCatapultToTarget extends TsAnimNotifyBase_1.default {
     constructor() {
-        super(...arguments), this.LocationOffset = new UE.Vector(0, 0, 0), this.HeightOffset = 0, this.NoTargetCameraDistance = 3e3, this.GravityMagnitude = 1960, this.Debug = !1
+        super(...arguments), this.LocationOffset = new UE.Vector(0, 0, 0), this.HeightOffset = 0, this
+            .NoTargetCameraDistance = 3e3, this.GravityMagnitude = 1960, this.Debug = !1
     }
     Constructor() {
         super.Constructor()
@@ -32,16 +33,22 @@ class TsAnimNotifyVehicleCatapultToTarget extends TsAnimNotifyBase_1.default {
         else {
             var e = e.GetComponent(251);
             if (!e) return !1;
-            var a = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.CameraForward;
-            s.DeepCopy(e.ActorLocationProxy), s.X += a.X * this.NoTargetCameraDistance, s.Y += a.Y * this.NoTargetCameraDistance, s.Z += a.Z * this.NoTargetCameraDistance
+            var a = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent
+                .CameraForward;
+            s.DeepCopy(e.ActorLocationProxy), s.X += a.X * this.NoTargetCameraDistance, s.Y += a.Y * this
+                .NoTargetCameraDistance, s.Z += a.Z * this.NoTargetCameraDistance
         }
-        this.Debug && (e = i ? new UE.LinearColor(0, 1, 0, 1) : new UE.LinearColor(1, 0, 0, 1), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, s.ToUeVector(), DEBUG_SPHERE_RADIUS, DEBUG_SPHERE_SEGMENTS, e, DEBUG_SPHERE_DURATION));
+        this.Debug && (e = i ? new UE.LinearColor(0, 1, 0, 1) : new UE.LinearColor(1, 0, 0, 1), UE
+            .KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, s.ToUeVector(),
+                DEBUG_SPHERE_RADIUS, DEBUG_SPHERE_SEGMENTS, e, DEBUG_SPHERE_DURATION));
         a = TsAnimNotifyVehicleCatapultToTarget.TmpOffset;
-        return a.FromUeVector(this.LocationOffset), r.StartCatapultToTarget(s, a, this.HeightOffset, this.GravityMagnitude), !0
+        return a.FromUeVector(this.LocationOffset), r.StartCatapultToTarget(s, a, this.HeightOffset, this
+            .GravityMagnitude), !0
     }
     GetNotifyName() {
         return "载具弹射到目标"
     }
 }
-TsAnimNotifyVehicleCatapultToTarget.TmpPos = Vector_1.Vector.Create(), TsAnimNotifyVehicleCatapultToTarget.TmpOffset = Vector_1.Vector.Create(), exports.default = TsAnimNotifyVehicleCatapultToTarget;
+TsAnimNotifyVehicleCatapultToTarget.TmpPos = Vector_1.Vector.Create(), TsAnimNotifyVehicleCatapultToTarget.TmpOffset =
+    Vector_1.Vector.Create(), exports.default = TsAnimNotifyVehicleCatapultToTarget;
 //# sourceMappingURL=TsAnimNotifyVehicleCatapultToTarget.js.map

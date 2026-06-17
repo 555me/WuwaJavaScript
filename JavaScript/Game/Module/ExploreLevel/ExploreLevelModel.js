@@ -11,17 +11,20 @@ class ExploreLevelModel extends ModelBase_1.ModelBase {
         super(...arguments), this.uVt = new Map, this.ExploreScoreItemTexturePath = ""
     }
     OnInit() {
-        for (const s of ConfigManager_1.ConfigManager.InfluenceConfig.GetCountryList()) this.AddCountryExploreLevelData(s.Id);
+        for (const s of ConfigManager_1.ConfigManager.InfluenceConfig.GetCountryList()) this
+            .AddCountryExploreLevelData(s.Id);
         var e = ConfigManager_1.ConfigManager.ExploreLevelConfig.GetExploreScoreConfigList(),
             r = ConfigManager_1.ConfigManager.AreaConfig;
         for (const i of e) {
             var o, t, a = i.Area,
-                n = r.GetAreaInfo(a).CountryId,
+                n = r.GetAreaInfo(a)
+                .CountryId,
                 l = this.GetCountryExploreLevelData(n);
             let e = 0;
             for ([o, t] of i.Score) l.AddExploreScoreData(a, o, e, t), e = o
         }
-        return this.ExploreScoreItemTexturePath = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_IconA_currency_5_UI"), !0
+        return this.ExploreScoreItemTexturePath = ConfigManager_1.ConfigManager.UiResourceConfig
+            .GetResourcePath("T_IconA_currency_5_UI"), !0
     }
     OnClear() {
         return this.uVt.clear(), !0

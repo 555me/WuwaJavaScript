@@ -12,22 +12,26 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     LOWEST_QUALITY = 3;
 class MotorFightRankData {
     constructor(t) {
-        this.IsMyRank = t, this.Name = "", this.HasData = !1, this.Score = 0, this.TexturePath = "", this.KillNum = 0, this.WaveNum = 0, this.BuffGateNum = 0, this.DisplayThreshold = 0, this.ItemNumMap = new Map, this.ItemList = [], this.UMc = (t, i) => {
-            if (t.Type === i.Type) return t.Quality !== i.Quality ? i.Quality - t.Quality : t.Id - i.Id;
-            var e = this.ItemNumMap.get(t.Type),
-                r = this.ItemNumMap.get(i.Type);
-            if (e.size !== r.size) return r.size - e.size;
-            for (let t = HIGHEST_QUALITY; t >= LOWEST_QUALITY; t--) {
-                var o = e.get(t) ?? 0,
-                    a = r.get(t) ?? 0;
-                if (o !== a) return a - o
+        this.IsMyRank = t, this.Name = "", this.HasData = !1, this.Score = 0, this.TexturePath = "", this.KillNum =
+            0, this.WaveNum = 0, this.BuffGateNum = 0, this.DisplayThreshold = 0, this.ItemNumMap = new Map, this
+            .ItemList = [], this.UMc = (t, i) => {
+                if (t.Type === i.Type) return t.Quality !== i.Quality ? i.Quality - t.Quality : t.Id - i.Id;
+                var e = this.ItemNumMap.get(t.Type),
+                    r = this.ItemNumMap.get(i.Type);
+                if (e.size !== r.size) return r.size - e.size;
+                for (let t = HIGHEST_QUALITY; t >= LOWEST_QUALITY; t--) {
+                    var o = e.get(t) ?? 0,
+                        a = r.get(t) ?? 0;
+                    if (o !== a) return a - o
+                }
+                return t.Type - i.Type
             }
-            return t.Type - i.Type
-        }
     }
     SetDataByConfig(t) {
         var i, e, r = this.FUu(t.RoleId);
-        this.Name = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Name), this.TexturePath = r.FormationRoleCard, this.Score = t.Score, this.WaveNum = t.WaveNum, this.KillNum = t.KillNum, this.DisplayThreshold = t.DisplayThreshold, this.BuffGateNum = t.BuffGateNum;
+        this.Name = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.Name), this.TexturePath = r
+            .FormationRoleCard, this.Score = t.Score, this.WaveNum = t.WaveNum, this.KillNum = t.KillNum, this
+            .DisplayThreshold = t.DisplayThreshold, this.BuffGateNum = t.BuffGateNum;
         for ([i, e] of t.CollectionItem) {
             var o = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemConfig(i),
                 a = new MotorFightItemData_1.MotorFightItemData(o, e),
@@ -38,7 +42,8 @@ class MotorFightRankData {
     }
     SetDataByServerInfo(t) {
         if (t && 0 !== t.bgg.Yma) {
-            this.Name = t.H8n, this.Score = t.bgg.Yma, this.KillNum = t.bgg.vDd, this.WaveNum = t.bgg.Pgg, this.BuffGateNum = t.bgg.s4g, this.ItemList = [];
+            this.Name = t.H8n, this.Score = t.bgg.Yma, this.KillNum = t.bgg.vDd, this.WaveNum = t.bgg.Pgg, this
+                .BuffGateNum = t.bgg.s4g, this.ItemList = [];
             for (const r of t.bgg.bMs) {
                 var i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemConfig(r.L8n),
                     e = new MotorFightItemData_1.MotorFightItemData(i, r.m9n),
@@ -54,7 +59,8 @@ class MotorFightRankData {
             }
         } else {
             this.Name = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
-            t = ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.GetMotorFightActivityData().GetMotorFightRoleList()[0].TrialRoleId;
+            t = ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.GetMotorFightActivityData()
+                .GetMotorFightRoleList()[0].TrialRoleId;
             const o = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(t),
                 a = this.FUu(o.ParentId);
             void(this.TexturePath = a.FormationRoleCard)

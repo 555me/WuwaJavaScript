@@ -20,20 +20,24 @@ class DockyardShopTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetItem(1).SetUIActive(!1)
+        super.OnStart(), this.GetItem(1)
+            .SetUIActive(!1)
     }
     OnUpdateTabIcon(e) {}
     OnSetToggleState(e, t) {
-        this.GetExtendToggle(0).SetToggleState(e, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(e, t)
     }
     GetTabToggle() {
         return this.GetExtendToggle(0)
     }
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
     SetRedDotActive(e) {
-        this.GetItem(1).SetUIActive(e)
+        this.GetItem(1)
+            .SetUIActive(e)
     }
 }
 exports.DockyardShopTabItem = DockyardShopTabItem;

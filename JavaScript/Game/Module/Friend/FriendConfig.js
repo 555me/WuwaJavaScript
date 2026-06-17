@@ -11,7 +11,8 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
 class FriendConfig extends ConfigBase_1.ConfigBase {
     constructor() {
         super(...arguments), this.D6t = (e, r) => {
-            e = PersonalTipsById_1.configPersonalTipsById.GetConfig(e), r = PersonalTipsById_1.configPersonalTipsById.GetConfig(r);
+            e = PersonalTipsById_1.configPersonalTipsById.GetConfig(e), r = PersonalTipsById_1
+                .configPersonalTipsById.GetConfig(r);
             return e.Sort - r.Sort
         }
     }

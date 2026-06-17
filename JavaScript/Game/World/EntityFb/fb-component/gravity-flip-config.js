@@ -11,10 +11,12 @@ class GravityFlipConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsGravityFlipConfig(t, i) {
-        return (i || new GravityFlipConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GravityFlipConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsGravityFlipConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GravityFlipConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new GravityFlipConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class GravityFlipConfig {
         return t.endObject()
     }
     static createGravityFlipConfig(t, i, r) {
-        return GravityFlipConfig.startGravityFlipConfig(t), GravityFlipConfig.addType(t, i), GravityFlipConfig.addLocationEntityId(t, r), GravityFlipConfig.endGravityFlipConfig(t)
+        return GravityFlipConfig.startGravityFlipConfig(t), GravityFlipConfig.addType(t, i), GravityFlipConfig
+            .addLocationEntityId(t, r), GravityFlipConfig.endGravityFlipConfig(t)
     }
 }
 exports.GravityFlipConfig = GravityFlipConfig;

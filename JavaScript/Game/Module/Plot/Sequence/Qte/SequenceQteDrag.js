@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const SequenceQteHandleBase_1 = require("./SequenceQteHandleBase");
 class SequenceQteDrag extends SequenceQteHandleBase_1.SequenceQteHandleBase {
     OnCommonQteFinished() {
-        this.Context.IsPreSuccess && this.ProgressLerpSpeed < 0 && (this.Progress = 1, this.ProgressLerpSpeed = this.Context.LerpSpeedInProgress), super.OnCommonQteFinished()
+        this.Context.IsPreSuccess && this.ProgressLerpSpeed < 0 && (this.Progress = 1, this.ProgressLerpSpeed =
+            this.Context.LerpSpeedInProgress), super.OnCommonQteFinished()
     }
     OnReceiveTick(e) {
         this.HasCommonQteFinished ? this.Progress = 1 : this.Progress = this.Context.GetProgress()

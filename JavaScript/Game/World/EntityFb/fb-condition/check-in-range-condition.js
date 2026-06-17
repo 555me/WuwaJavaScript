@@ -12,10 +12,12 @@ class CheckInRangeCondition {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsCheckInRangeCondition(t, n) {
-        return (n || new CheckInRangeCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new CheckInRangeCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckInRangeCondition(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new CheckInRangeCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new CheckInRangeCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var n = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,9 @@ class CheckInRangeCondition {
     }
     rangeEntitiesArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     inRange() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -39,7 +43,8 @@ class CheckInRangeCondition {
     }
     onlinePlayerConditionTargetOptionType() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1.UnionOnlinePlayerConditionTarget.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1
+            .UnionOnlinePlayerConditionTarget.NONE
     }
     onlinePlayerConditionTargetOption(t) {
         var n = this.bb.__offset(this.bb_pos, 12);
@@ -75,7 +80,10 @@ class CheckInRangeCondition {
         return t.endObject()
     }
     static createCheckInRangeCondition(t, n, i, e, o, s) {
-        return CheckInRangeCondition.startCheckInRangeCondition(t), CheckInRangeCondition.addType(t, n), CheckInRangeCondition.addRangeEntities(t, i), CheckInRangeCondition.addInRange(t, e), CheckInRangeCondition.addOnlinePlayerConditionTargetOptionType(t, o), CheckInRangeCondition.addOnlinePlayerConditionTargetOption(t, s), CheckInRangeCondition.endCheckInRangeCondition(t)
+        return CheckInRangeCondition.startCheckInRangeCondition(t), CheckInRangeCondition.addType(t, n),
+            CheckInRangeCondition.addRangeEntities(t, i), CheckInRangeCondition.addInRange(t, e),
+            CheckInRangeCondition.addOnlinePlayerConditionTargetOptionType(t, o), CheckInRangeCondition
+            .addOnlinePlayerConditionTargetOption(t, s), CheckInRangeCondition.endCheckInRangeCondition(t)
     }
 }
 exports.CheckInRangeCondition = CheckInRangeCondition;

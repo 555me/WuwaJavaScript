@@ -31,7 +31,9 @@ class ShipTowerReviewView extends UiViewBase_1.UiViewBase {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam", this.OpenParam])
     }
     async OnBeforeStartAsync() {
-        this.Es_(), await super.OnBeforeStartAsync(), this.RD_ = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(2).GetOwner(), this.AD_, !0)
+        this.Es_(), await super.OnBeforeStartAsync(), this.RD_ = new LoopScrollView_1.LoopScrollView(this
+            .GetLoopScrollViewComponent(0), this.GetItem(2)
+            .GetOwner(), this.AD_, !0)
     }
     OnBeforeShow() {
         this.UpdateData()
@@ -42,7 +44,8 @@ class ShipTowerReviewView extends UiViewBase_1.UiViewBase {
     UpdateData() {
         var e = ModelManager_1.ModelManager.ShipTowerModel.ReviewList,
             e = (this.RD_?.RefreshByData(e), e.some(e => e.IsQuickPass)),
-            e = (this.GetText(4)?.SetUIActive(e), ModelManager_1.ModelManager.ShipTowerModel.ReviewProgressList),
+            e = (this.GetText(4)
+                ?.SetUIActive(e), ModelManager_1.ModelManager.ShipTowerModel.ReviewProgressList),
             i = ShipTowerDefine_1.shipTowerTextKey.LastReviewProgress,
             r = this.GetText(3);
         LguiUtil_1.LguiUtil.SetLocalTextNew(r, i, ...e)

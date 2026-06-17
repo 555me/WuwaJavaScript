@@ -20,7 +20,8 @@ const UE = require("ue"),
     DEBUG_DRAW_LENGTH = 500;
 class AnsRotateParam {
     constructor(t) {
-        this.RotateDetectionType = 0, this.SkillRotateTarget = new BaseSkillComponent_1.SkillRotateTarget, this.NowTime = 0, this.TotalDurationReciprocal = 0, this.NowTime = 0, this.TotalDurationReciprocal = 1 / t
+        this.RotateDetectionType = 0, this.SkillRotateTarget = new BaseSkillComponent_1.SkillRotateTarget, this
+            .NowTime = 0, this.TotalDurationReciprocal = 0, this.NowTime = 0, this.TotalDurationReciprocal = 1 / t
     }
     Update(t, i) {
         this.NowTime = t, this.TotalDurationReciprocal = 1 / i
@@ -31,23 +32,38 @@ class AnsRotateParam {
 }
 class TsAnimNotifyStateRotate extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.旋转速度 = 100, this.是否自动朝向目标 = !1, this.是否平滑旋转 = !1, this.Curve = void 0, this.是否应用旋转偏移 = !1, this.旋转偏移 = -0, this.设置为朝向黑板目标 = !1, this.黑板类型 = 0, this.朝向黑板目标名 = "HateTarget", this.停止旋转阈值 = -0, this.继续旋转阈值 = -0, this.在横板模式中禁用 = !1, this.只在横板模式中生效 = !1, this.定向旋转功能 = !1, this.定向旋转阈值最小值 = -MathUtils_1.PI_DEG, this.定向旋转阈值最大值 = MathUtils_1.PI_DEG, this.定向旋转方式 = 0, this.调试定向旋转范围 = !1, this.屏蔽标签列表 = void 0, this.ParamsMap = void 0, this.IsInitialize = !1, this.TmpVector = Vector_1.Vector.Create(), this.TmpVector1 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create()
+        super(...arguments), this.旋转速度 = 100, this.是否自动朝向目标 = !1, this.是否平滑旋转 = !1, this.Curve = void 0, this
+            .是否应用旋转偏移 = !1, this.旋转偏移 = -0, this.设置为朝向黑板目标 = !1, this.黑板类型 = 0, this.朝向黑板目标名 = "HateTarget",
+            this.停止旋转阈值 = -0, this.继续旋转阈值 = -0, this.在横板模式中禁用 = !1, this.只在横板模式中生效 = !1, this.定向旋转功能 = !1, this
+            .定向旋转阈值最小值 = -MathUtils_1.PI_DEG, this.定向旋转阈值最大值 = MathUtils_1.PI_DEG, this.定向旋转方式 = 0, this
+            .调试定向旋转范围 = !1, this.屏蔽标签列表 = void 0, this.ParamsMap = void 0, this.IsInitialize = !1, this
+            .TmpVector = Vector_1.Vector.Create(), this.TmpVector1 = Vector_1.Vector.Create(), this.TmpQuat =
+            Quat_1.Quat.Create()
     }
     Constructor() {
-        this.ParamsMap = void 0, this.IsInitialize = !1, this.TmpVector = Vector_1.Vector.Create(), this.TmpVector1 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create()
+        this.ParamsMap = void 0, this.IsInitialize = !1, this.TmpVector = Vector_1.Vector.Create(), this
+            .TmpVector1 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create()
     }
     K2_NotifyBegin(t, i, s) {
         this.Initialize();
         t = t.GetOwner();
-        if (t instanceof TsBaseCharacter_1.default && !t.AbilitySystemComponent?.HasAnyGameplayTag(this.屏蔽标签列表)) {
+        if (t instanceof TsBaseCharacter_1.default && !t.AbilitySystemComponent?.HasAnyGameplayTag(this
+            .屏蔽标签列表)) {
             var e = t.CharacterActorComponent?.Entity;
             if (!e?.Valid) return !1;
-            if (this.ParamsMap.has(e.Id) ? this.ParamsMap.get(e.Id).Update(0, s) : this.ParamsMap.set(e.Id, new AnsRotateParam(s)), this.在横板模式中禁用) {
-                if (e.GetComponent(121)?.Active) return !1
+            if (this.ParamsMap.has(e.Id) ? this.ParamsMap.get(e.Id)
+                .Update(0, s) : this.ParamsMap.set(e.Id, new AnsRotateParam(s)), this.在横板模式中禁用) {
+                if (e.GetComponent(121)
+                    ?.Active) return !1
             } else if (this.只在横板模式中生效)
-                if (!e.GetComponent(121)?.Active) return !1;
+                if (!e.GetComponent(121)
+                    ?.Active) return !1;
             s = e.GetComponent(45);
-            return s?.Valid ? (e = this.ParamsMap.get(e.Id), this.定向旋转功能 ? (this.UpdateAnsBlackBoardTargetType(e), this.UpdateContinueDetection(e, s, t.CharacterActorComponent)) : this.UpdateBlackBoardTargetType(s), s.SetSkillCanRotate(!0), s.SetSkillRotateToTarget(this.是否自动朝向目标 || this.设置为朝向黑板目标, this.是否应用旋转偏移, this.旋转偏移, this.停止旋转阈值, this.继续旋转阈值), !0) : !1
+            return s?.Valid ? (e = this.ParamsMap.get(e.Id), this.定向旋转功能 ? (this.UpdateAnsBlackBoardTargetType(
+                        e), this.UpdateContinueDetection(e, s, t.CharacterActorComponent)) : this
+                    .UpdateBlackBoardTargetType(s), s.SetSkillCanRotate(!0), s.SetSkillRotateToTarget(this
+                        .是否自动朝向目标 || this.设置为朝向黑板目标, this.是否应用旋转偏移, this.旋转偏移, this.停止旋转阈值, this.继续旋转阈值), !0) :
+                !1
         }
         return !1
     }
@@ -60,9 +76,11 @@ class TsAnimNotifyStateRotate extends UE.KuroAnimNotifyState {
             if (!h) return !1;
             var o = h.NowTime;
             if (h.NowTime += r, this.在横板模式中禁用) {
-                if (a.GetComponent(121)?.Active) return !1
+                if (a.GetComponent(121)
+                    ?.Active) return !1
             } else if (this.只在横板模式中生效)
-                if (!a.GetComponent(121)?.Active) return !1;
+                if (!a.GetComponent(121)
+                    ?.Active) return !1;
             a = a.GetComponent(45);
             if (!a?.Valid) return !1;
             this.定向旋转功能 && this.UpdateContinueDetection(h, a, e.CharacterActorComponent);
@@ -70,8 +88,10 @@ class TsAnimNotifyStateRotate extends UE.KuroAnimNotifyState {
             if (this.是否平滑旋转) {
                 let t = o * h.TotalDurationReciprocal,
                     i = h.NowTime * h.TotalDurationReciprocal;
-                this.Curve && (t = this.Curve.GetFloatValue(MathUtils_1.MathUtils.Clamp(t, 0, 1)), i = this.Curve.GetFloatValue(MathUtils_1.MathUtils.Clamp(i, 0, 1)));
-                o = Math.abs(this.GetSkillRotateAngle(e.CharacterActorComponent, a)) * MathUtils_1.MathUtils.Clamp((i - t) / (1 - t), 0, 1) / r;
+                this.Curve && (t = this.Curve.GetFloatValue(MathUtils_1.MathUtils.Clamp(t, 0, 1)), i = this
+                    .Curve.GetFloatValue(MathUtils_1.MathUtils.Clamp(i, 0, 1)));
+                o = Math.abs(this.GetSkillRotateAngle(e.CharacterActorComponent, a)) * MathUtils_1.MathUtils
+                    .Clamp((i - t) / (1 - t), 0, 1) / r;
                 s = MathUtils_1.MathUtils.Clamp(o, 0, s)
             }
             return a.SetSkillRotateSpeed(s), !0
@@ -81,11 +101,14 @@ class TsAnimNotifyStateRotate extends UE.KuroAnimNotifyState {
     GetSkillRotateAngle(t, i) {
         var s = t.ActorForwardProxy,
             i = i.GetSkillRotateDirect();
-        return s.IsNearlyZero() || i.IsNearlyZero() ? MathUtils_1.PI_DEG : GravityUtils_1.GravityUtils.GetAngleOffsetInGravityAbsForActor(t, s, i)
+        return s.IsNearlyZero() || i.IsNearlyZero() ? MathUtils_1.PI_DEG : GravityUtils_1.GravityUtils
+            .GetAngleOffsetInGravityAbsForActor(t, s, i)
     }
     K2_NotifyEnd(t, i) {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (this.ParamsMap?.delete(t.CharacterActorComponent?.Entity.Id ?? 0), (t = t.CharacterActorComponent?.Entity?.GetComponent(45))?.Valid) && (t.SetSkillCanRotate(!1), t.SetRotateTarget(void 0, 0)), !1
+        return t instanceof TsBaseCharacter_1.default && (this.ParamsMap?.delete(t.CharacterActorComponent
+                ?.Entity.Id ?? 0), (t = t.CharacterActorComponent?.Entity?.GetComponent(45))
+            ?.Valid) && (t.SetSkillCanRotate(!1), t.SetRotateTarget(void 0, 0)), !1
     }
     Initialize() {
         this.IsInitialize || (this.IsInitialize = !0, this.ParamsMap = new Map)
@@ -131,22 +154,33 @@ class TsAnimNotifyStateRotate extends UE.KuroAnimNotifyState {
     }
     IsInContinueDetectionAngle(t) {
         var i = (this.定向旋转阈值最大值 - this.定向旋转阈值最小值) % 360;
-        return !(MathUtils_1.MathUtils.IsNearlyEqual(this.定向旋转阈值最大值, this.定向旋转阈值最小值) || !MathUtils_1.MathUtils.IsNearlyZero(i) && !MathUtils_1.MathUtils.IsNearlyEqual(i, 360)) || (i = MathUtils_1.PI_DEG + this.定向旋转阈值最小值, t = MathUtils_1.MathUtils.WrapAngle(t - i), i = MathUtils_1.MathUtils.WrapAngle(this.定向旋转阈值最大值 - i), -MathUtils_1.PI_DEG <= t && t <= i)
+        return !(MathUtils_1.MathUtils.IsNearlyEqual(this.定向旋转阈值最大值, this.定向旋转阈值最小值) || !MathUtils_1.MathUtils
+            .IsNearlyZero(i) && !MathUtils_1.MathUtils.IsNearlyEqual(i, 360)) || (i = MathUtils_1.PI_DEG +
+            this.定向旋转阈值最小值, t = MathUtils_1.MathUtils.WrapAngle(t - i), i = MathUtils_1.MathUtils.WrapAngle(
+                this.定向旋转阈值最大值 - i), -MathUtils_1.PI_DEG <= t && t <= i)
     }
     UpdateContinueDetection(t, i, s) {
         var e = this.TmpVector;
-        if (SkillUtils_1.SkillUtils.GetSkillRotateDirect(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(s.Entity), t.SkillRotateTarget, void 0, e), e.IsNearlyZero()) t.RotateDetectionType = 0;
+        if (SkillUtils_1.SkillUtils.GetSkillRotateDirect(ModelManager_1.ModelManager.CharacterModel
+                .GetHandleByEntity(s.Entity), t.SkillRotateTarget, void 0, e), e.IsNearlyZero()) t
+            .RotateDetectionType = 0;
         else {
             var r = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(s, s.ActorForwardProxy, e);
             switch (this.定向旋转方式) {
                 case 0:
-                    2 !== t.RotateDetectionType && (this.IsInContinueDetectionAngle(r) ? (t.RotateDetectionType = 2, this.UpdateBlackBoardTargetType(i)) : i.SetRotateTarget(void 0, 7));
+                    2 !== t.RotateDetectionType && (this.IsInContinueDetectionAngle(r) ? (t
+                            .RotateDetectionType = 2, this.UpdateBlackBoardTargetType(i)) : i
+                        .SetRotateTarget(void 0, 7));
                     break;
                 case 1:
-                    1 !== t.RotateDetectionType && (t.RotateDetectionType = 1, this.IsInContinueDetectionAngle(r) ? i.SetRotateTarget(Vector_1.Vector.Create(e), 2) : i.SetRotateTarget(void 0, 7));
+                    1 !== t.RotateDetectionType && (t.RotateDetectionType = 1, this.IsInContinueDetectionAngle(
+                        r) ? i.SetRotateTarget(Vector_1.Vector.Create(e), 2) : i.SetRotateTarget(void 0,
+                        7));
                     break;
                 case 2:
-                    3 !== t.RotateDetectionType && (this.IsInContinueDetectionAngle(r) ? (t.RotateDetectionType = 3, i.SetRotateTarget(Vector_1.Vector.Create(e), 2)) : i.SetRotateTarget(void 0, 7))
+                    3 !== t.RotateDetectionType && (this.IsInContinueDetectionAngle(r) ? (t
+                            .RotateDetectionType = 3, i.SetRotateTarget(Vector_1.Vector.Create(e), 2)) : i
+                        .SetRotateTarget(void 0, 7))
             }
         }
     }

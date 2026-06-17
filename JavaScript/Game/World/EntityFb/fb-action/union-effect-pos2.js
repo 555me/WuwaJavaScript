@@ -35,7 +35,9 @@ function unionListToUnionEffectPos2(e, t, s) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.AbsolutePos2 = 1] = "AbsolutePos2", e[e.EffectEntityPos2 = 2] = "EffectEntityPos2", e[e.EffectPlayerPos2 = 3] = "EffectPlayerPos2"
-}(UnionEffectPos2 = exports.UnionEffectPos2 || (exports.UnionEffectPos2 = {})), exports.unionToUnionEffectPos2 = unionToUnionEffectPos2, exports.unionListToUnionEffectPos2 = unionListToUnionEffectPos2;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.AbsolutePos2 = 1] = "AbsolutePos2", e[e.EffectEntityPos2 = 2] = "EffectEntityPos2", e[e
+        .EffectPlayerPos2 = 3] = "EffectPlayerPos2"
+}(UnionEffectPos2 = exports.UnionEffectPos2 || (exports.UnionEffectPos2 = {})), exports.unionToUnionEffectPos2 =
+    unionToUnionEffectPos2, exports.unionListToUnionEffectPos2 = unionListToUnionEffectPos2;
 //# sourceMappingURL=union-effect-pos2.js.map

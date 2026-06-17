@@ -11,9 +11,14 @@ const UE = require("ue"),
     TrapDefenseLevelStarItem_1 = require("./TrapDefenseLevelStarItem");
 class TrapDefenseLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.ItemData = void 0, this.OnSelectLevelCallBack = void 0, this.LayoutStar = void 0, this.CreateItemStar = () => new TrapDefenseLevelStarItem_1.TrapDefenseLevelStarItem, this.OnClickToggleSelf = () => {
-            this.ScrollViewDelegate?.GetSelectedGridIndex() === this.GridIndex ? this.GetExtendToggle(0)?.SetToggleStateForce(1) : (ModelManager_1.ModelManager.GuideModel.FinishFocusGuideGroupOnView("TrapDefenseMainLevelView"), this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1))
-        }
+        super(...arguments), this.ItemData = void 0, this.OnSelectLevelCallBack = void 0, this.LayoutStar =
+            void 0, this.CreateItemStar = () => new TrapDefenseLevelStarItem_1.TrapDefenseLevelStarItem, this
+            .OnClickToggleSelf = () => {
+                this.ScrollViewDelegate?.GetSelectedGridIndex() === this.GridIndex ? this.GetExtendToggle(0)
+                    ?.SetToggleStateForce(1) : (ModelManager_1.ModelManager.GuideModel
+                        .FinishFocusGuideGroupOnView("TrapDefenseMainLevelView"), this.ScrollViewDelegate
+                        ?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,28 +39,38 @@ class TrapDefenseLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(4),
-            t = this.GetItem(5)?.GetOwner();
+            t = this.GetItem(5)
+            ?.GetOwner();
         this.LayoutStar = new GenericLayout_1.GenericLayout(e, this.CreateItemStar, t)
     }
     async RefreshAsync(e) {
-        this.ItemData = e, this.GetArtText(2)?.SetText(e.Position.toString()), this.GetText(3)?.ShowTextNew(e.Config.Name), this.GetItem(8)?.SetUIActive(!e.IsUnlock);
+        this.ItemData = e, this.GetArtText(2)
+            ?.SetText(e.Position.toString()), this.GetText(3)
+            ?.ShowTextNew(e.Config.Name), this.GetItem(8)
+            ?.SetUIActive(!e.IsUnlock);
         let t = !0;
         for (const s of e.GetStarStateList())
             if (!s) {
                 t = !1;
                 break
-            } this.GetItem(7)?.SetUIActive(t), this.UpdateLevelBg(), await this.LayoutStar.RefreshByDataAsync(e.GetStarStateList())
+            } this.GetItem(7)
+            ?.SetUIActive(t), this.UpdateLevelBg(), await this.LayoutStar.RefreshByDataAsync(e
+            .GetStarStateList())
     }
     UpdateLevelBg() {
         var e = this.ItemData.IsEndless,
             t = this.GetUiExtendToggleTextureTransition(1);
-        t.RootUIComp.SetUIActive(!e), e || this.SetExtendToggleTextureTransitionByPath(this.ItemData.Config.LevelNameImage, t), this.GetItem(6)?.SetUIActive(e)
+        t.RootUIComp.SetUIActive(!e), e || this.SetExtendToggleTextureTransitionByPath(this.ItemData.Config
+                .LevelNameImage, t), this.GetItem(6)
+            ?.SetUIActive(e)
     }
     OnSelected(e) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(1), this.OnSelectLevelCallBack?.(this)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(1), this.OnSelectLevelCallBack?.(this)
     }
     OnDeselected(e) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(0)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(0)
     }
 }
 exports.TrapDefenseLevelItem = TrapDefenseLevelItem;

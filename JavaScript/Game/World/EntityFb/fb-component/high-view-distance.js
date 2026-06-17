@@ -11,10 +11,12 @@ class HighViewDistance {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsHighViewDistance(i, t) {
-        return (t || new HighViewDistance).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new HighViewDistance)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsHighViewDistance(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new HighViewDistance).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new HighViewDistance)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class HighViewDistance {
         return i.endObject()
     }
     static createHighViewDistance(i, t) {
-        return HighViewDistance.startHighViewDistance(i), HighViewDistance.addType(i, t), HighViewDistance.endHighViewDistance(i)
+        return HighViewDistance.startHighViewDistance(i), HighViewDistance.addType(i, t), HighViewDistance
+            .endHighViewDistance(i)
     }
 }
 exports.HighViewDistance = HighViewDistance;

@@ -10,7 +10,8 @@ const UE = require("ue"),
     HandBookDefine_1 = require("./HandBookDefine");
 class GeographyHandBookItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.VZt = void 0, this.Cei = [], this.gei = [], this.fei = [], this.WZt = (e, t, i) => {
+        super(...arguments), this.VZt = void 0, this.Cei = [], this.gei = [], this.fei = [], this.WZt = (e, t,
+            i) => {
             t = new GeographyHandBookChildItem_1.GeographyHandBookChildItem(t);
             return t.Refresh(e, !1, i), this.fei.push(t), {
                 Key: i,
@@ -28,7 +29,8 @@ class GeographyHandBookItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.VZt = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(1), this.WZt)
     }
     Refresh(e, t, i) {
-        this.Cei = e.HandBookList, this.Cei.sort((e, t) => e.Id - t.Id), this.GetText(0).ShowTextNew(e.Type.TypeDescription), this.gei = [];
+        this.Cei = e.HandBookList, this.Cei.sort((e, t) => e.Id - t.Id), this.GetText(0)
+            .ShowTextNew(e.Type.TypeDescription), this.gei = [];
         var r = this.Cei.length;
         for (let e = 0; e < r; e++) {
             var o = this.Cei[e],

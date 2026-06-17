@@ -11,10 +11,12 @@ class CloseTraceSpline {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCloseTraceSpline(e, t) {
-        return (t || new CloseTraceSpline).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CloseTraceSpline)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCloseTraceSpline(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CloseTraceSpline).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CloseTraceSpline)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CloseTraceSpline {
         return e.endObject()
     }
     static createCloseTraceSpline(e, t, s) {
-        return CloseTraceSpline.startCloseTraceSpline(e), CloseTraceSpline.addType(e, t), CloseTraceSpline.addSplineEntityId(e, s), CloseTraceSpline.endCloseTraceSpline(e)
+        return CloseTraceSpline.startCloseTraceSpline(e), CloseTraceSpline.addType(e, t), CloseTraceSpline
+            .addSplineEntityId(e, s), CloseTraceSpline.endCloseTraceSpline(e)
     }
 }
 exports.CloseTraceSpline = CloseTraceSpline;

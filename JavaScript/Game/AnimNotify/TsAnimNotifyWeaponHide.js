@@ -7,7 +7,8 @@ const UE = require("ue"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 class TsAnimNotifyWeaponHide extends TsAnimNotifyBase_1.default {
     constructor() {
-        super(...arguments), this.Hide = !0, this.WeaponIndex = -1, this.HideEffect = !0, this.UseHighPriority = !1, this.ActivateTag = new UE.GameplayTag
+        super(...arguments), this.Hide = !0, this.WeaponIndex = -1, this.HideEffect = !0, this
+            .UseHighPriority = !1, this.ActivateTag = new UE.GameplayTag
     }
     Constructor() {
         super.Constructor()
@@ -21,7 +22,9 @@ class TsAnimNotifyWeaponHide extends TsAnimNotifyBase_1.default {
                 var t = e.GetComponent(221);
                 if (t && !t.HasTag(this.ActivateTag.TagId)) return !1
             }
-            e.GetComponent(88)?.HideWeapon(this.WeaponIndex, this.Hide, this.HideEffect, !1, this.UseHighPriority ? 1 : 0, "TsAnimNotifyWeaponHide")
+            e.GetComponent(88)
+                ?.HideWeapon(this.WeaponIndex, this.Hide, this.HideEffect, !1, this.UseHighPriority ? 1 : 0,
+                    "TsAnimNotifyWeaponHide")
         }
         return !0
     }

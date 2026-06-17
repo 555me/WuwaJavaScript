@@ -16,15 +16,26 @@ class PatchManifestParser {
             var r, a = LauncherSerialize_1.LauncherJson.Parse(e);
             return "number" == typeof a.Pv && 1 === a.Pv ? (r = a, PatchManifest_1.PatchManifestJson.Convert(r)) : a
         } catch (e) {
-            throw e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("PatchManifestParser ParseOld config failed!", e, ["err", e.message]) : "string" == typeof e ? LauncherLog_1.LauncherLog.Error("PatchManifestParser ParseOld config failed!", ["errInfo", e]) : LauncherLog_1.LauncherLog.Error("PatchManifestParser ParseOld config failed!", ["error", "unknown exception"]), e
+            throw e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack(
+                    "PatchManifestParser ParseOld config failed!", e, ["err", e.message]) : "string" == typeof e ?
+                LauncherLog_1.LauncherLog.Error("PatchManifestParser ParseOld config failed!", ["errInfo", e]) :
+                LauncherLog_1.LauncherLog.Error("PatchManifestParser ParseOld config failed!", ["error",
+                    "unknown exception"
+                ]), e
         }
     }
     static ParseNew(e) {
         try {
             var r, a = LauncherSerialize_1.LauncherJson.Parse(e);
-            return "number" == typeof a.Pv && 1 === a.Pv ? a : (r = a, PatchManifest_1.PatchManifestJsonNew.Convert(r))
+            return "number" == typeof a.Pv && 1 === a.Pv ? a : (r = a, PatchManifest_1.PatchManifestJsonNew.Convert(
+                r))
         } catch (e) {
-            throw e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("PatchManifestParser ParseNew config failed!", e, ["err", e.message]) : "string" == typeof e ? LauncherLog_1.LauncherLog.Error("PatchManifestParser ParseNew config failed!", ["errInfo", e]) : LauncherLog_1.LauncherLog.Error("PatchManifestParser ParseNew config failed!", ["error", "unknown exception"]), e
+            throw e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack(
+                    "PatchManifestParser ParseNew config failed!", e, ["err", e.message]) : "string" == typeof e ?
+                LauncherLog_1.LauncherLog.Error("PatchManifestParser ParseNew config failed!", ["errInfo", e]) :
+                LauncherLog_1.LauncherLog.Error("PatchManifestParser ParseNew config failed!", ["error",
+                    "unknown exception"
+                ]), e
         }
     }
 }

@@ -12,7 +12,9 @@ class FbSetTimeScale {
     }
     get Config() {
         var e, t;
-        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), t = UnionSetTimeScaleHelper_1.UnionSetTimeScaleHelper.GetUnionSetTimeScaleObject(e)) && (this.TAe = UnionSetTimeScaleHelper_1.UnionSetTimeScaleHelper.ReadUnionSetTimeScale(e, this.FbDataInternal.config(t))), this.TAe
+        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), t = UnionSetTimeScaleHelper_1
+            .UnionSetTimeScaleHelper.GetUnionSetTimeScaleObject(e)) && (this.TAe = UnionSetTimeScaleHelper_1
+            .UnionSetTimeScaleHelper.ReadUnionSetTimeScale(e, this.FbDataInternal.config(t))), this.TAe
     }
 }
 exports.FbSetTimeScale = FbSetTimeScale;

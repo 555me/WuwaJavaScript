@@ -21,7 +21,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     ServerStorageUtil_1 = require("../../ServerStorage/ServerStorageUtil"),
-    ActivityDoubleRewardController_1 = require("../Activity/ActivityContent/DoubleReward/ActivityDoubleRewardController"),
+    ActivityDoubleRewardController_1 = require(
+        "../Activity/ActivityContent/DoubleReward/ActivityDoubleRewardController"),
     ActivityControllerHolder_1 = require("../Activity/ActivityControllerHolder"),
     LogReportDefine_1 = require("../LogReport/LogReportDefine"),
     MapUtil_1 = require("../Map/MapUtil"),
@@ -37,13 +38,24 @@ function generatePeriodicActivityRedLogKey(e, t, r, i = 0) {
 }
 class AdventureGuideModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.P4l = !1, this.EVe = new Map, this.U4l = new Map, this.eql = new Map, this.CurrentGuideTabName = void 0, this.SVe = new Map, this.yVe = 0, this.IVe = 0, this.TVe = 0, this.LVe = 0, this.DVe = 0, this.RVe = 0, this.UVe = void 0, this.AVe = 0, this.PVe = 0, this.xVe = 0, this.wVe = 0, this.XAg = !1, this.BVe = 0, this.bVe = 0, this.qVe = !1, this.CurrentMonsterId = 0, this.CurrentSilentId = 0, this.DetectionRedDotCache = void 0, this.GVe = new Map, this.NVe = new Map, this.OVe = new Map, this.AllMonsterDetectionRecord = new Map, this.YAg = new Map, this.AllDungeonDetectionRecord = new Map, this.AllSilentAreaDetectionRecord = new Map, this.hK1 = [], this.lK1 = [], this.CurrentShowLevel = 1, this.CurrentSelectSuitIndex = 0, this.HandleShowNightMareParam = 0, this.VVe = new Map, this.TypeUnLockMap = new Map, this.GuideTypeUnLockMap = new Map, this.HVe = void 0, this.jVe = new Array, this.tql = new Set([0, 1]), this.DDu = new Map
+        super(...arguments), this.P4l = !1, this.EVe = new Map, this.U4l = new Map, this.eql = new Map, this
+            .CurrentGuideTabName = void 0, this.SVe = new Map, this.yVe = 0, this.IVe = 0, this.TVe = 0, this
+            .LVe = 0, this.DVe = 0, this.RVe = 0, this.UVe = void 0, this.AVe = 0, this.PVe = 0, this.xVe = 0,
+            this.wVe = 0, this.XAg = !1, this.BVe = 0, this.bVe = 0, this.qVe = !1, this.CurrentMonsterId = 0,
+            this.CurrentSilentId = 0, this.DetectionRedDotCache = void 0, this.GVe = new Map, this.NVe =
+            new Map, this.OVe = new Map, this.AllMonsterDetectionRecord = new Map, this.YAg = new Map, this
+            .AllDungeonDetectionRecord = new Map, this.AllSilentAreaDetectionRecord = new Map, this.hK1 = [],
+            this.lK1 = [], this.CurrentShowLevel = 1, this.CurrentSelectSuitIndex = 0, this
+            .HandleShowNightMareParam = 0, this.VVe = new Map, this.TypeUnLockMap = new Map, this
+            .GuideTypeUnLockMap = new Map, this.HVe = void 0, this.jVe = new Array, this.tql = new Set([0, 1]),
+            this.DDu = new Map
     }
     get HasInitData() {
         return this.P4l
     }
     UpdateSilentFirstAwards(e, t = !1) {
-        t ? this.EVe.set(e, Protocol_1.Aki.Protocol.wks.ovs) : this.EVe.set(e, Protocol_1.Aki.Protocol.wks.CM_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SilentRewardReceived, e)
+        t ? this.EVe.set(e, Protocol_1.Aki.Protocol.wks.ovs) : this.EVe.set(e, Protocol_1.Aki.Protocol.wks.CM_),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SilentRewardReceived, e)
     }
     OnLeaveLevel() {
         return !0
@@ -75,7 +87,8 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         var n = this.GetAllTaskFinish();
         for (let e = 0; e < r; e++) {
             var a = t[e];
-            n && "AdventureTargetView" === a.ChildViewName ? o = e : this.GetIsTabViewHaveData(a.ChildViewName) && ModelManager_1.ModelManager.FunctionModel.IsOpen(a.FunctionId) && i.push(a)
+            n && "AdventureTargetView" === a.ChildViewName ? o = e : this.GetIsTabViewHaveData(a
+                .ChildViewName) && ModelManager_1.ModelManager.FunctionModel.IsOpen(a.FunctionId) && i.push(a)
         }
         return -1 !== o && i.push(t[o]), i
     }
@@ -99,7 +112,8 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
     }
     SetTaskById(e, t, r) {
         var i = this.GetTaskRecordById(e);
-        i ? (i.Status = t, i.Progress = r) : Log_1.Log.CheckError() && Log_1.Log.Error("AdventureGuide", 5, "开拓任务id不存在", ["Id", e])
+        i ? (i.Status = t, i.Progress = r) : Log_1.Log.CheckError() && Log_1.Log.Error("AdventureGuide", 5,
+            "开拓任务id不存在", ["Id", e])
     }
     GetDetectingMonsterMarkId() {
         return this.LVe
@@ -187,16 +201,25 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         if (e.ReferenceAllEntity)
             for (const o of e.ReferenceAllEntity) {
                 var r, i = ModelManager_1.ModelManager.CreatureModel.GetEntityData(o);
-                void 0 === i ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("AdventureGuide", 9, "玩法关联实体丢失", ["entity ", o]) : (r = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(i.BlueprintType), i = (0, IEntity_1.decompressEntityData)(i, r), (r = (0, IComponent_1.getComponent)(i.ComponentsData, "AttributeComponent")).Level > t && (t = r.Level))
+                void 0 === i ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("AdventureGuide", 9, "玩法关联实体丢失", [
+                    "entity ", o
+                ]) : (r = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(i.BlueprintType), i =
+                    (0, IEntity_1.decompressEntityData)(i, r), (r = (0, IComponent_1.getComponent)(i
+                        .ComponentsData, "AttributeComponent"))
+                    .Level > t && (t = r.Level))
             }
         return t
     }
     GetCostOfLevelPlay(e) {
         var e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e);
-        return void 0 === e || "None" === (e = e.LevelPlayRewardConfig).Type || "Variable" === e.Type ? 0 : ConfigManager_1.ConfigManager.LevelPlayConfig.GetExchangeRewardInfo(e.RewardId).Cost.get(ENERGYCOST_ID)
+        return void 0 === e || "None" === (e = e.LevelPlayRewardConfig)
+            .Type || "Variable" === e.Type ? 0 : ConfigManager_1.ConfigManager.LevelPlayConfig
+            .GetExchangeRewardInfo(e.RewardId)
+            .Cost.get(ENERGYCOST_ID)
     }
     GetPlayLevelPosition(e) {
-        e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e), e = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.LevelPlayEntityId);
+        e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(e), e = ModelManager_1.ModelManager
+            .CreatureModel.GetEntityData(e.LevelPlayEntityId);
         return Vector_1.Vector.Create(e.Transform.Pos.X, e.Transform.Pos.Y, e.Transform.Pos.Z)
     }
     GetSilentAreaDetectData(e) {
@@ -215,33 +238,45 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         var r = new Array,
             e = this.VVe.get(e);
         if (e)
-            for (const i of e) t && i.DungeonDetectionRecord.Conf.MatType !== t || this.GetIsDetectionPreOpenByData(i) || i.IsLock || r.push(i);
+            for (const i of e) t && i.DungeonDetectionRecord.Conf.MatType !== t || this
+                .GetIsDetectionPreOpenByData(i) || i.IsLock || r.push(i);
         return r
     }
     GetCanShowDungeonRecordsByType(e, t, r = !0) {
         var i = new Array,
             o = this.VVe.get(e);
         if (!o) return [!1, i];
-        for (const n of o) t && n.DungeonDetectionRecord.Conf.MatType !== t || !this.GetIsDetectionPreOpenByData(n) && n.IsLock && 63 !== e && 64 !== e && 61 !== e && !n.Conf.PeriodicityChallengeType || i.push(n);
+        for (const n of o) t && n.DungeonDetectionRecord.Conf.MatType !== t || !this
+            .GetIsDetectionPreOpenByData(n) && n.IsLock && 63 !== e && 64 !== e && 61 !== e && !n.Conf
+            .PeriodicityChallengeType || i.push(n);
         if (r)
             if (6 === e || 62 === e) {
-                const a = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTutorialNew) ?? new Map;
+                const a = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                    .RoleTutorialNew) ?? new Map;
                 i.forEach(e => {
                     var t = e.Conf.SubDungeonId;
-                    ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(t) && a.set(e.Conf.Id, !0)
-                }), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTutorialNew, a), i.sort((e, t) => {
+                    ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(t) && a.set(e.Conf
+                        .Id, !0)
+                }), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                    .RoleTutorialNew, a), i.sort((e, t) => {
                     var r = e.Conf.SubDungeonId,
                         i = t.Conf.SubDungeonId,
                         r = ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(r) ? 1 : 0,
                         i = ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(i) ? 1 : 0;
-                    return r != i ? r - i : (r = !a.get(e.Conf.Id)) != !a.get(t.Conf.Id) ? r ? -1 : 1 : (i = e.Conf.SortId) !== (r = t.Conf.SortId) ? r - i : e.Conf.Id - t.Conf.Id
+                    return r != i ? r - i : (r = !a.get(e.Conf.Id)) != !a.get(t.Conf.Id) ? r ? -1 : 1 :
+                        (i = e.Conf.SortId) !== (r = t.Conf.SortId) ? r - i : e.Conf.Id - t.Conf.Id
                 })
             } else i.sort((e, t) => {
                 var r = this.GetIsDetectionPreOpenByData(e) ? 1 : 0,
                     i = this.GetIsDetectionPreOpenByData(t) ? 1 : 0;
-                return r != i ? i - r : (i = this.IsDetectionNewContentOpen(e) ? 1 : 0) != (r = this.IsDetectionNewContentOpen(t) ? 1 : 0) ? r - i : (r = e.Conf.SortId) !== (i = t.Conf.SortId) ? i - r : e.Conf.Id - t.Conf.Id
+                return r != i ? i - r : (i = this.IsDetectionNewContentOpen(e) ? 1 : 0) != (r = this
+                    .IsDetectionNewContentOpen(t) ? 1 : 0) ? r - i : (r = e.Conf.SortId) !== (i = t
+                    .Conf.SortId) ? i - r : e.Conf.Id - t.Conf.Id
             });
-        return [void 0 !== i[0].DungeonDetectionRecord && 0 !== i[0].DungeonDetectionRecord.Conf.DetectionTabType || void 0 !== i[0].SilentAreaDetectionRecord && 0 !== i[0].SilentAreaDetectionRecord.Conf.DetectionTabType, i]
+        return [void 0 !== i[0].DungeonDetectionRecord && 0 !== i[0].DungeonDetectionRecord.Conf
+            .DetectionTabType || void 0 !== i[0].SilentAreaDetectionRecord && 0 !== i[0]
+            .SilentAreaDetectionRecord.Conf.DetectionTabType, i
+        ]
     }
     GetAllDetectSilentAreas() {
         return this.AllSilentAreaDetectionRecord
@@ -259,15 +294,18 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         return !0
     }
     SetCurDetectingMonsterConfId(e) {
-        0 !== this.yVe && (this.AllMonsterDetectionRecord.get(this.yVe).IsTargeting = !1);
+        0 !== this.yVe && (this.AllMonsterDetectionRecord.get(this.yVe)
+            .IsTargeting = !1);
         var t = this.AllMonsterDetectionRecord.get(e);
         void 0 !== t && (t.IsTargeting = !0), this.yVe = e
     }
     SetDetectingMonsterRefreshTime(e, t) {
-        this.AllMonsterDetectionRecord.get(e).RefreshTime = t
+        this.AllMonsterDetectionRecord.get(e)
+            .RefreshTime = t
     }
     SetCurDetectingDungeonConfId(e) {
-        0 !== this.IVe && (this.AllDungeonDetectionRecord.get(this.IVe).IsTargeting = !1);
+        0 !== this.IVe && (this.AllDungeonDetectionRecord.get(this.IVe)
+            .IsTargeting = !1);
         var t = this.AllDungeonDetectionRecord.get(e);
         void 0 !== t && (t.IsTargeting = !0), this.IVe = e
     }
@@ -313,20 +351,25 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
             r = new AdventureDefine_1.SoundAreaDetectionRecord(1, void 0, r);
             e.push(r)
         }
-        for ([e] of this.VVe)(ConfigManager_1.ConfigManager.AdventureModuleConfig?.GetSecondaryGuideDataConf(e))?.ConditionGroupId || this.TypeUnLockMap.set(e, !0);
+        for ([e] of this.VVe)(ConfigManager_1.ConfigManager.AdventureModuleConfig?.GetSecondaryGuideDataConf(e))
+            ?.ConditionGroupId || this.TypeUnLockMap.set(e, !0);
         ControllerHolder_1.ControllerHolder.AdventureGuideController.GetDetectionLabelInfoRequest()
     }
     UpdateByAdventureManualResponse(e) {
-        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17290);
+        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController
+            .OpenErrorCodeTipView(e.Cvs, 17290);
         else {
             this.P4l = !0, this.hK1 = e.NMs.sK1, this.lK1 = e.NMs.aK1;
             for (const i of e.NMs.UMs) this.WVe(i);
             for (const o of e.FMs) this.KVe(o);
-            if (this.HandleMonsterDetectLockStatus(e.$Ms), this.FullUpdateDetectionPreOpenData(1, e.wE_), this.FullUpdateDetectionPreOpenData(0, e.LE_), this.UpdateDetectionServerConfig(0, e.bE_), this.UpdateDetectionServerConfig(1, e.TE_), this.EVe.clear(), 0 !== e.jMs.size)
+            if (this.HandleMonsterDetectLockStatus(e.$Ms), this.FullUpdateDetectionPreOpenData(1, e.wE_), this
+                .FullUpdateDetectionPreOpenData(0, e.LE_), this.UpdateDetectionServerConfig(0, e.bE_), this
+                .UpdateDetectionServerConfig(1, e.TE_), this.EVe.clear(), 0 !== e.jMs.size)
                 for (const n of Object.keys(e.jMs)) {
                     var t = e.jMs[n],
                         r = Number(n);
-                    this.EVe.set(r, t), t === Protocol_1.Aki.Protocol.wks.CM_ && ControllerHolder_1.ControllerHolder.AdventureGuideController.EmitRedDotFirstAwardEvent(r)
+                    this.EVe.set(r, t), t === Protocol_1.Aki.Protocol.wks.CM_ && ControllerHolder_1
+                        .ControllerHolder.AdventureGuideController.EmitRedDotFirstAwardEvent(r)
                 }
         }
     }
@@ -355,7 +398,9 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
             var n = this.GetSilentAreaDetectData(d);
             void 0 !== n && (n.IsLock = !1, t = !0)
         }
-        t && ControllerHolder_1.ControllerHolder.AdventureGuideController.UpdateAdventureNewSoundAreaTabRedDot(), r && ControllerHolder_1.ControllerHolder.AdventureGuideController.UpdateAdventureNewChallengeTabRedDot()
+        t && ControllerHolder_1.ControllerHolder.AdventureGuideController
+        .UpdateAdventureNewSoundAreaTabRedDot(), r && ControllerHolder_1.ControllerHolder
+            .AdventureGuideController.UpdateAdventureNewChallengeTabRedDot()
     }
     WVe(t) {
         var r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetAdventureTaskConfig(t.s5n);
@@ -365,20 +410,27 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
             let e = void 0;
             void 0 === o ? (e = new Array, this.SVe.set(i, e)) : e = o;
             i = e.find(e => e.AdventureTaskBase.Id === t.s5n);
-            void 0 !== i ? (i.Progress = t.PMs, i.Status = t.Y4n) : e.push(new AdventureDefine_1.AdventureTaskRecord(r, t.Y4n))
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("AdventureGuide", 5, "找不到id为的开拓任务", ["task.Proto_Id", t.s5n])
+            void 0 !== i ? (i.Progress = t.PMs, i.Status = t.Y4n) : e.push(new AdventureDefine_1
+                .AdventureTaskRecord(r, t.Y4n))
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("AdventureGuide", 5, "找不到id为的开拓任务", ["task.Proto_Id", t
+            .s5n
+        ])
     }
     KVe(t) {
         switch (t.h5n) {
             case Protocol_1.Aki.Protocol.r8n.Proto_NormalMonster:
                 var r = this.AllMonsterDetectionRecord.get(t.o8n);
-                void 0 !== r ? r.RefreshTime > t.qMs && (r.RefreshTime = t.qMs) : (r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetMonsterDetectionConfById(t.o8n), this.AllMonsterDetectionRecord.set(t.o8n, new AdventureDefine_1.MonsterDetectionRecord(r, 0 === r.LockCon, t.qMs)));
+                void 0 !== r ? r.RefreshTime > t.qMs && (r.RefreshTime = t.qMs) : (r = ConfigManager_1
+                    .ConfigManager.AdventureModuleConfig.GetMonsterDetectionConfById(t.o8n), this
+                    .AllMonsterDetectionRecord.set(t.o8n, new AdventureDefine_1.MonsterDetectionRecord(r,
+                        0 === r.LockCon, t.qMs)));
                 break;
             case Protocol_1.Aki.Protocol.r8n.sxu:
                 r = this.AllDungeonDetectionRecord.get(t.o8n);
                 if (void 0 !== r) r.RefreshTime > t.qMs && (r.RefreshTime = t.qMs);
                 else {
-                    var r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetDungeonDetectionConfById(t.o8n),
+                    var r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetDungeonDetectionConfById(t
+                            .o8n),
                         i = new AdventureDefine_1.DungeonDetectionRecord(r, 0 === r.LockCon, t.qMs);
                     this.AllDungeonDetectionRecord.set(t.o8n, i);
                     let e = this.VVe.get(r.Secondary);
@@ -391,7 +443,9 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
                 i = this.AllSilentAreaDetectionRecord.get(t.o8n);
                 if (void 0 !== i) i.RefreshTime > t.qMs && (i.RefreshTime = t.qMs);
                 else {
-                    r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSilentAreaDetectionConfById(t.o8n), i = new AdventureDefine_1.SilentAreaDetectionRecord(r, 0 === r.LockCon, t.qMs);
+                    r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSilentAreaDetectionConfById(t
+                        .o8n), i = new AdventureDefine_1.SilentAreaDetectionRecord(r, 0 === r.LockCon, t
+                        .qMs);
                     this.AllSilentAreaDetectionRecord.set(t.o8n, i), this.UpdateDetectSilentAreas(i);
                     let e = this.VVe.get(i.Conf.Secondary);
                     e || (e = [], this.VVe.set(i.Conf.Secondary, e));
@@ -435,7 +489,8 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         for (const r of ConfigManager_1.ConfigManager.AdventureModuleConfig.GetAllAdventureTaskConfig()) {
             var t = r.ChapterId;
             let e = void 0;
-            void 0 === this.SVe.get(t) ? (e = new Array, this.SVe.set(t, e)) : e = this.SVe.get(t), e.push(new AdventureDefine_1.AdventureTaskRecord(r, Protocol_1.Aki.Protocol.Aks.Proto_UnFinish))
+            void 0 === this.SVe.get(t) ? (e = new Array, this.SVe.set(t, e)) : e = this.SVe.get(t), e.push(
+                new AdventureDefine_1.AdventureTaskRecord(r, Protocol_1.Aki.Protocol.Aks.Proto_UnFinish))
         }
     }
     GetMaxLevelOfBlueprintType(e) {
@@ -444,20 +499,26 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         0 === t.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AdventureGuide", 9, "未找到实体配置", ["type ", e]);
         for (const o of t) {
             var i = ModelManager_1.ModelManager.CreatureModel.GetEntityData(o);
-            void 0 !== i?.ComponentsData && (i = (0, IComponent_1.getComponent)(i.ComponentsData, "AttributeComponent")).Level > r && (r = i.Level)
+            void 0 !== i?.ComponentsData && (i = (0, IComponent_1.getComponent)(i.ComponentsData,
+                    "AttributeComponent"))
+                .Level > r && (r = i.Level)
         }
         return r
     }
     GetSilentAreaLevel(e) {
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e);
-        if (void 0 !== e?.ComponentsData) return (0, IComponent_1.getComponent)(e.ComponentsData, "AttributeComponent").Level
+        if (void 0 !== e?.ComponentsData) return (0, IComponent_1.getComponent)(e.ComponentsData,
+                "AttributeComponent")
+            .Level
     }
     UpdatePendingMonsterList(e, t, r = !1) {
         if (!(e.length <= 0)) {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "更新怪物探测信息", ["配置Id", t]), t !== this.GetCurDetectingMonsterConfId() && (this.GVe.clear(), this.wVe = t, this.XAg = r);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "更新怪物探测信息", ["配置Id", t]), t !== this
+                .GetCurDetectingMonsterConfId() && (this.GVe.clear(), this.wVe = t, this.XAg = r);
             for (const o of e)
                 for (const n of o.FLd) {
-                    var i = ModelManager_1.ModelManager.CreatureModel.GetEntityData(n, o.w7n).Transform.Pos,
+                    var i = ModelManager_1.ModelManager.CreatureModel.GetEntityData(n, o.w7n)
+                        .Transform.Pos,
                         i = {
                             Id: n,
                             RefreshTime: 0,
@@ -471,14 +532,16 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         }
     }
     DeletePendingMonsterList(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "更新怪物探测信息-删除对应怪物", ["怪物id", e]), this.GVe.delete(e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 5, "更新怪物探测信息-删除对应怪物", ["怪物id", e]), this.GVe
+            .delete(e)
     }
     UpdatePendingDungeonList(e, t) {
         t !== this.GetCurDetectingDungeonConfId() && (this.NVe.clear(), this.BVe = t);
         for (const i of e)
             for (const o of i.FLd) {
                 var r = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(o),
-                    r = ModelManager_1.ModelManager.CreatureModel.GetEntityData(r.TeleportEntityConfigId, i.w7n);
+                    r = ModelManager_1.ModelManager.CreatureModel.GetEntityData(r.TeleportEntityConfigId, i
+                    .w7n);
                 r && (r = {
                     Id: o,
                     RefreshTime: 0,
@@ -494,14 +557,16 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         for (const i of e)
             for (const o of i.FLd) {
                 var r = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(o);
-                void 0 !== r && (r = ModelManager_1.ModelManager.CreatureModel.GetEntityData(r.LevelPlayEntityId, i.w7n).Transform.Pos, r = {
-                    Id: o,
-                    RefreshTime: 0,
-                    MapId: i.w7n,
-                    PositionX: r.X,
-                    PositionY: r.Y,
-                    PositionZ: r.Z
-                }, this.OVe.set(o, r))
+                void 0 !== r && (r = ModelManager_1.ModelManager.CreatureModel.GetEntityData(r
+                        .LevelPlayEntityId, i.w7n)
+                    .Transform.Pos, r = {
+                        Id: o,
+                        RefreshTime: 0,
+                        MapId: i.w7n,
+                        PositionX: r.X,
+                        PositionY: r.Y,
+                        PositionZ: r.Z
+                    }, this.OVe.set(o, r))
             }
     }
     GetMonsterPendingList() {
@@ -514,23 +579,28 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         return this.OVe
     }
     IsTaskOfChapter(e, t) {
-        return this.GetTaskRecordById(e).AdventureTaskBase.ChapterId === t
+        return this.GetTaskRecordById(e)
+            .AdventureTaskBase.ChapterId === t
     }
     CleanCurTrackingMonster() {
         var e = this.GetMonsterDetectData(this.yVe);
-        e && (e.IsTargeting = !1), this.SetCurDetectingMonsterConfId(0), this.SetCurDetectingMonsterMarkId(0), this.SetDetectingMonsterId(0)
+        e && (e.IsTargeting = !1), this.SetCurDetectingMonsterConfId(0), this.SetCurDetectingMonsterMarkId(0),
+            this.SetDetectingMonsterId(0)
     }
     CleanCurTrackingDungeon() {
         var e = this.GetSoundAreaDetectData(this.IVe);
-        e && (e.IsTargeting = !1), this.SetCurDetectingDungeonConfId(0), this.SetDetectingDungeonMarkId(0), this.SetDetectingDungeonId(0)
+        e && (e.IsTargeting = !1), this.SetCurDetectingDungeonConfId(0), this.SetDetectingDungeonMarkId(0), this
+            .SetDetectingDungeonId(0)
     }
     CleanCurTrackingSilentArea() {
         var e = this.GetSilentAreaDetectData(this.TVe);
-        e && (e.IsTargeting = !1), this.SetCurDetectingSilentAreaConfId(0), this.SetDetectingSilentAreaMarkId(0), this.SetDetectingSilentAreaId(0)
+        e && (e.IsTargeting = !1), this.SetCurDetectingSilentAreaConfId(0), this.SetDetectingSilentAreaMarkId(
+            0), this.SetDetectingSilentAreaId(0)
     }
     GetAllCulledMonsters() {
         var e;
-        return this.HVe || (e = MonsterDetectionFilterAll_1.configMonsterDetectionFilterAll.GetConfigList(), this.HVe = e ? new Set(e.map(e => e.EntityConfigId)) : new Set), this.HVe
+        return this.HVe || (e = MonsterDetectionFilterAll_1.configMonsterDetectionFilterAll.GetConfigList(),
+            this.HVe = e ? new Set(e.map(e => e.EntityConfigId)) : new Set), this.HVe
     }
     CheckTargetDungeonTypeCanShow(e) {
         var t = AdventureDefine_1.checkDungeonTypeCanShowHandlerMap.get(e);
@@ -539,19 +609,30 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
     GetAllCanShowDungeonTypeList(e, t = !0) {
         let r = void 0;
         var i, o, e = e || this.CurrentGuideTabName,
-            n = ("NewSoundAreaView" === e ? r = 3 : "DisposableChallengeView" === e ? r = 2 : "PeriodicityChallengeView" === e && (r = 5), new Array);
+            n = ("NewSoundAreaView" === e ? r = 3 : "DisposableChallengeView" === e ? r = 2 :
+                "PeriodicityChallengeView" === e && (r = 5), new Array);
         for ([i, o] of this.VVe) {
             var a = o[0];
-            0 === a.Type && a.DungeonDetectionRecord.Conf.GuideId !== r || 1 === a.Type && a.SilentAreaDetectionRecord.Conf.GuideId !== r || ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(i)?.Shield || this.CheckTargetDungeonTypeCanShow(i) && n.push(i)
+            0 === a.Type && a.DungeonDetectionRecord.Conf.GuideId !== r || 1 === a.Type && a
+                .SilentAreaDetectionRecord.Conf.GuideId !== r || ConfigManager_1.ConfigManager
+                .AdventureModuleConfig.GetSecondaryGuideDataConf(i)
+                ?.Shield || this.CheckTargetDungeonTypeCanShow(i) && n.push(i)
         }
-        return t ? n.sort((e, t) => ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(e).SortNumber - ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(t).SortNumber) : n
+        return t ? n.sort((e, t) => ConfigManager_1.ConfigManager.AdventureModuleConfig
+            .GetSecondaryGuideDataConf(e)
+            .SortNumber - ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(t)
+            .SortNumber) : n
     }
     GetIsTabViewHaveData(e) {
         let t = void 0;
-        if ("NewSoundAreaView" === e ? t = 3 : "DisposableChallengeView" === e ? t = 2 : "PeriodicityChallengeView" === e && (t = 5), !t) return !0;
+        if ("NewSoundAreaView" === e ? t = 3 : "DisposableChallengeView" === e ? t = 2 :
+            "PeriodicityChallengeView" === e && (t = 5), !t) return !0;
         for (var [r, i] of this.VVe) {
             i = i[0];
-            if (!(0 === i.Type && i.DungeonDetectionRecord.Conf.GuideId !== t || 1 === i.Type && i.SilentAreaDetectionRecord.Conf.GuideId !== t) && (!ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(r)?.Shield && this.CheckTargetDungeonTypeCanShow(r))) return !0
+            if (!(0 === i.Type && i.DungeonDetectionRecord.Conf.GuideId !== t || 1 === i.Type && i
+                    .SilentAreaDetectionRecord.Conf.GuideId !== t) && (!ConfigManager_1.ConfigManager
+                    .AdventureModuleConfig.GetSecondaryGuideDataConf(r)
+                    ?.Shield && this.CheckTargetDungeonTypeCanShow(r))) return !0
         }
         return !1
     }
@@ -562,10 +643,12 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         var e = new Map;
         for (const o of this.AllSilentAreaDetectionRecord.values()) {
             var t = e.get(o.Conf.Secondary);
-            t ? t.push(o) : ((t = new Array).push(o), e.set(o.Conf.Secondary, t))
+            t ? t.push(o) : ((t = new Array)
+                .push(o), e.set(o.Conf.Secondary, t))
         }
         for (const n of e.values()) n.sort(AdventureGuideController_1.silentAreasSortFunc);
-        for (const a of Array.from(e.keys()).sort((e, t) => t - e)) {
+        for (const a of Array.from(e.keys())
+                .sort((e, t) => t - e)) {
             var r = e.get(a);
             if (0 !== r.length) {
                 var i = r[0].Conf.DangerType;
@@ -601,7 +684,11 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
     }
     CheckShowDoubleRewardRedDot() {
         var e;
-        return !!ActivityDoubleRewardController_1.ActivityDoubleRewardController.HasAnyDoubleRewardActivityShowing() && !!ActivityDoubleRewardController_1.ActivityDoubleRewardController.IsAnyActivityHasLeftUpCount() && (!(e = this.GetRedDotAdventureNewSoundAreaTabLastUpdateTime()) || e < TimeUtil_1.TimeUtil.GetCurrentCrossDayStamp())
+        return !!ActivityDoubleRewardController_1.ActivityDoubleRewardController
+            .HasAnyDoubleRewardActivityShowing() && !!ActivityDoubleRewardController_1
+            .ActivityDoubleRewardController.IsAnyActivityHasLeftUpCount() && (!(e = this
+                    .GetRedDotAdventureNewSoundAreaTabLastUpdateTime()) || e < TimeUtil_1.TimeUtil
+                .GetCurrentCrossDayStamp())
     }
     CheckRedDotAdventureNewSoundAreaTab() {
         if (this.CheckShowDoubleRewardRedDot()) return !0;
@@ -621,17 +708,25 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
     }
     CheckRedDotDetectionItemByRecord(e) {
         var t = e.Conf;
-        return !(!t || e.IsLock || 62 !== t.Secondary && !t.LockCon || this.DetectionRedDotCache?.Has(t.Id) || this.IsDetectionFinished(e))
+        return !(!t || e.IsLock || 62 !== t.Secondary && !t.LockCon || this.DetectionRedDotCache?.Has(t.Id) ||
+            this.IsDetectionFinished(e))
     }
     CheckRedDotPeriodicityTab() {
-        return !!ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(3, ModelManager_1.ModelManager.TowerModel.CurrentSeason) || !!ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(6, ModelManager_1.ModelManager.ShipTowerModel.CurSeason) || !(!ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(9, 0) && !ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(8, 0))
+        return !!ModelManager_1.ModelManager.AdventureGuideModel.GetPeriodicityRedDot(3, ModelManager_1
+                .ModelManager.TowerModel.CurrentSeason) || !!ModelManager_1.ModelManager.AdventureGuideModel
+            .GetPeriodicityRedDot(6, ModelManager_1.ModelManager.ShipTowerModel.CurSeason) || !(!ModelManager_1
+                .ModelManager.AdventureGuideModel.GetPeriodicityRedDot(9, 0) && !ModelManager_1.ModelManager
+                .AdventureGuideModel.GetPeriodicityRedDot(8, 0))
     }
     IsDetectionFinished(e) {
         var t = e.Conf.Secondary;
-        return 61 === t ? ModelManager_1.ModelManager.LordGymModel.GetGymEntranceAllFinish(e.Conf.AdditionalId) : (6 === t || 62 === t) && (t = e.Conf.SubDungeonId, ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(t))
+        return 61 === t ? ModelManager_1.ModelManager.LordGymModel.GetGymEntranceAllFinish(e.Conf
+            .AdditionalId) : (6 === t || 62 === t) && (t = e.Conf.SubDungeonId, ModelManager_1.ModelManager
+                .ExchangeRewardModel.IsFinishInstance(t))
     }
     RecordAllDetectionBySecondary(e) {
-        for (const t of this.GetDungeonRecordsForRedDot(e, void 0)) this.CheckRedDotDetectionItemByRecord(t) && this.RecordDetection(t)
+        for (const t of this.GetDungeonRecordsForRedDot(e, void 0)) this.CheckRedDotDetectionItemByRecord(t) &&
+            this.RecordDetection(t)
     }
     RecordDetection(e) {
         e = e.Conf.Id;
@@ -660,16 +755,20 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
             } if (!o) return !1;
         e = i.ConditionGroup;
         let n = !0;
-        0 < e && (n = !ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.toString(), void 0));
-        var r = this.U4l.get(t)?.get(i.Id);
+        0 < e && (n = !ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.toString(),
+            void 0));
+        var r = this.U4l.get(t)
+            ?.get(i.Id);
         let a = !1;
-        return r && (e = MathUtils_1.MathUtils.LongToNumber(r.AE_), t = MathUtils_1.MathUtils.LongToNumber(r.PE_), e <= (r = TimeUtil_1.TimeUtil.GetServerTimeStamp())) && r <= t && (a = !0), n && a
+        return r && (e = MathUtils_1.MathUtils.LongToNumber(r.AE_), t = MathUtils_1.MathUtils.LongToNumber(r
+            .PE_), e <= (r = TimeUtil_1.TimeUtil.GetServerTimeStamp())) && r <= t && (a = !0), n && a
     }
     GetIsDetectionPreOpenByData(e) {
         return this.GetIsDetectionPreOpen(e.Conf.Id, e.Type, e.Conf.PreOpenId)
     }
     GetIsDetectionPreOpenByRecord(e) {
-        return this.GetIsDetectionPreOpen(e.Conf.Id, e instanceof AdventureDefine_1.DungeonDetectionRecord ? 0 : 1, e.Conf.PreOpenId)
+        return this.GetIsDetectionPreOpen(e.Conf.Id, e instanceof AdventureDefine_1.DungeonDetectionRecord ? 0 :
+            1, e.Conf.PreOpenId)
     }
     GetIsDetectionPreOpenByPreOpenId(e) {
         e = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetPreOpenDetectionConfById(e);
@@ -681,9 +780,11 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         return !1
     }
     IsDetectionNewContentOpen(e) {
-        var t, e = this.eql.get(e.Type)?.get(e.Conf.Id);
+        var t, e = this.eql.get(e.Type)
+            ?.get(e.Conf.Id);
         let r = !1;
-        return r = e && (t = MathUtils_1.MathUtils.LongToNumber(e.xE_), e = MathUtils_1.MathUtils.LongToNumber(e.UE_), t <= (t = TimeUtil_1.TimeUtil.GetServerTimeStamp())) && t <= e ? !0 : r
+        return r = e && (t = MathUtils_1.MathUtils.LongToNumber(e.xE_), e = MathUtils_1.MathUtils.LongToNumber(e
+            .UE_), t <= (t = TimeUtil_1.TimeUtil.GetServerTimeStamp())) && t <= e ? !0 : r
     }
     GetPreOpenDetectionConf(e, t, r) {
         var e = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetPreOpenDetectionConfList(e, t, r),
@@ -701,7 +802,9 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
             } catch {
                 return i
             }
-            for (const o of t) o.IsLock || !o.Conf || (MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o.Conf.Name) ?? "").search(e) < 0 || i.push(o)
+            for (const o of t) o.IsLock || !o.Conf || (MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o
+                    .Conf.Name) ?? "")
+                .search(e) < 0 || i.push(o)
         }
         return i
     }
@@ -713,10 +816,13 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         return MapUtil_1.MapUtil.GetGamePlayKey(e, t)
     }
     rGg(e) {
-        return ConfigManager_1.ConfigManager.ActivityRegressConfig.GetGachaRoleDevelopInsByDungeonId(e)?.LevelPlayParam ?? 0
+        return ConfigManager_1.ConfigManager.ActivityRegressConfig.GetGachaRoleDevelopInsByDungeonId(e)
+            ?.LevelPlayParam ?? 0
     }
     GetNightMarePreOpenTarget(e) {
-        return [ModelManager_1.ModelManager.ActivityRegressModel.NightmarePhantomInstInfoMap.get(e) ?? 0, this.rGg(e)]
+        return [ModelManager_1.ModelManager.ActivityRegressModel.NightmarePhantomInstInfoMap.get(e) ?? 0, this
+            .rGg(e)
+        ]
     }
     GetNightMareTarget(e, t) {
         if (!e || !t) return [-1, -1];
@@ -762,11 +868,15 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         return void 0 !== ConfigManager_1.ConfigManager.AdventureModuleConfig?.GetLevelPlayNightMareConfig(t)
     }
     IsRoleTutorialNew(e) {
-        return !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTutorialNew) ?? new Map).get(e)
+        return !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .RoleTutorialNew) ?? new Map)
+            .get(e)
     }
     SetRoleTutorialNew(e) {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTutorialNew) ?? new Map;
-        t.set(e, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTutorialNew, t)
+        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RoleTutorialNew) ?? new Map;
+        t.set(e, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RoleTutorialNew, t)
     }
     IsTowerType(e) {
         return 3 === e || 1 === e || 2 === e || 4 === e
@@ -793,26 +903,44 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         return t
     }
     GetPeriodicityRedDot(e, t) {
-        return this.IsTowerType(e) ? !!this.CheckTargetDungeonTypeCanShow(5) && ModelManager_1.ModelManager.TowerModel.GetLoopTowerIsClickSeason() < t : this.IsShipTowerType(e) ? !!this.CheckTargetDungeonTypeCanShow(28) && ((ActivityControllerHolder_1.ActivityControllerHolder.ActivityShipTowerController?.Data)?.HasNewCycle() ?? !1) : !!this.IsWheelTowerType(e) && !!this.CheckTargetDungeonTypeCanShow(30) && ModelManager_1.ModelManager.WheelTowerModel.ActivityData.CheckFirstOpenPage()
+        return this.IsTowerType(e) ? !!this.CheckTargetDungeonTypeCanShow(5) && ModelManager_1.ModelManager
+            .TowerModel.GetLoopTowerIsClickSeason() < t : this.IsShipTowerType(e) ? !!this
+            .CheckTargetDungeonTypeCanShow(28) && ((ActivityControllerHolder_1.ActivityControllerHolder
+                    .ActivityShipTowerController?.Data)
+                ?.HasNewCycle() ?? !1) : !!this.IsWheelTowerType(e) && !!this.CheckTargetDungeonTypeCanShow(
+            30) && ModelManager_1.ModelManager.WheelTowerModel.ActivityData.CheckFirstOpenPage()
     }
     SetPeriodicityRedDot(e, t) {
-        this.IsTowerType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_AdventrueTower).Set(t), this.IsShipTowerType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_AdventrueShipTowerSeason).Set(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate)
+        this.IsTowerType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_AdventrueTower)
+            .Set(t), this.IsShipTowerType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1
+                .Aki.Protocol.Wjg.Proto_AdventrueShipTowerSeason)
+            .Set(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RedDotAdventurePeriodicityTabUpdate)
     }
     GetRecordById(e) {
         return this.AllDungeonDetectionRecord.get(e) ?? this.AllSilentAreaDetectionRecord.get(e)
     }
     GetRedDotAdventureNewSoundAreaTabLastUpdateTime() {
-        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerLong(LocalStorageDefine_1.ELocalStoragePlayerKey.RedDotAdventureNewSoundAreaTabLastUpdateTime, Protocol_1.Aki.Protocol.Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime), ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime).Get()
+        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerLong(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.RedDotAdventureNewSoundAreaTabLastUpdateTime, Protocol_1.Aki.Protocol
+                .Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime), ModelManager_1.ModelManager
+            .ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime)
+            .Get()
     }
     SetRedDotAdventureNewSoundAreaTabLastUpdateTime(e) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime).Set(e)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime)
+            .Set(e)
     }
     cbC(e) {
         let t = 0,
             r = 0;
         switch (e) {
             case 9:
-                t = ModelManager_1.ModelManager.TowerModel.CurrentSeason, r = TowerModel_1.TOWER_LOOP_ACTIVITY_ID;
+                t = ModelManager_1.ModelManager.TowerModel.CurrentSeason, r = TowerModel_1
+                    .TOWER_LOOP_ACTIVITY_ID;
                 break;
             case 27:
                 t = ModelManager_1.ModelManager.ShipTowerModel.CurSeason;
@@ -831,7 +959,8 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
     dbC(e, t) {
         switch (e) {
             case 9:
-                return ModelManager_1.ModelManager.TowerModel.GetRewardIdsByDifficulties(TowerData_1.VARIATION_RISK_DIFFICULTY, t);
+                return ModelManager_1.ModelManager.TowerModel.GetRewardIdsByDifficulties(TowerData_1
+                    .VARIATION_RISK_DIFFICULTY, t);
             case 27:
                 return ModelManager_1.ModelManager.ShipTowerModel.GetRewardIdsByDifficulties(t);
             default:
@@ -841,7 +970,8 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
     YPC(e) {
         switch (e) {
             case 9:
-                var t = ModelManager_1.ModelManager.TowerModel.GetDifficultyReward(TowerData_1.VARIATION_RISK_DIFFICULTY);
+                var t = ModelManager_1.ModelManager.TowerModel.GetDifficultyReward(TowerData_1
+                    .VARIATION_RISK_DIFFICULTY);
                 return t ? t.map(e => e.RewardId) : void 0;
             case 27: {
                 t = ModelManager_1.ModelManager.ShipTowerModel.GetAreaList();
@@ -869,7 +999,8 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
     zPC(e, t) {
         var r = t - PERIODIC_ACTIVITY_CLEAR_ROUND_COUNT;
         if (!(r <= 0)) {
-            var i = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PeriodicActivityRedLogReport),
+            var i = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                    .Proto_PeriodicActivityRedLogReport),
                 t = generatePeriodicActivityRedLogKey(e, r, 1, 0),
                 t = (i.Remove(t), generatePeriodicActivityRedLogKey(e, r, 2, 0)),
                 t = (i.Remove(t), this.YPC(e));
@@ -883,34 +1014,52 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
     }
     ReportPeriodicActivityRedAppear(e) {
         var t, r, i = this.cbC(e);
-        i && (r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PeriodicActivityRedLogReport), t = generatePeriodicActivityRedLogKey(e, i.Round, 1), r.Has(t) || (r.Add(t), this.zPC(e, i.Round), (r = new LogReportDefine_1.PeriodicActivityRedAppearReport).i_activity_id = i.ActivityId, r.i_round = i.Round, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)))
+        i && (r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_PeriodicActivityRedLogReport), t = generatePeriodicActivityRedLogKey(e, i.Round, 1),
+            r.Has(t) || (r.Add(t), this.zPC(e, i.Round), (r = new LogReportDefine_1
+                    .PeriodicActivityRedAppearReport)
+                .i_activity_id = i.ActivityId, r.i_round = i.Round, ControllerHolder_1.ControllerHolder
+                .LogReportController.LogReport(r)))
     }
     ReportPeriodicActivityRedClear(e, t) {
         var r, i, o, n = this.cbC(e);
-        n && (r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PeriodicActivityRedLogReport), o = generatePeriodicActivityRedLogKey(e, n.Round, 1), i = generatePeriodicActivityRedLogKey(e, n.Round, 2), r.Has(o)) && !r.Has(i) && (r.Add(i), (o = new LogReportDefine_1.PeriodicActivityRedClearReport).i_activity_id = n.ActivityId, o.i_round = n.Round, o.i_result = t ? 2 : 1, o.i_way = this.mbC(e) ? 2 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
+        n && (r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_PeriodicActivityRedLogReport), o = generatePeriodicActivityRedLogKey(e, n.Round, 1),
+            i = generatePeriodicActivityRedLogKey(e, n.Round, 2), r.Has(o)) && !r.Has(i) && (r.Add(i), (o =
+                new LogReportDefine_1.PeriodicActivityRedClearReport)
+            .i_activity_id = n.ActivityId, o.i_round = n.Round, o.i_result = t ? 2 : 1, o.i_way = this.mbC(
+                e) ? 2 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
     }
     ReportPeriodicActivityRewardAppear(e) {
         var t = this.cbC(e);
         if (t) {
-            var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PeriodicActivityRedLogReport),
+            var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                    .Proto_PeriodicActivityRedLogReport),
                 i = this.dbC(e, !0);
             if (i)
                 for (const n of i) {
                     var o = generatePeriodicActivityRedLogKey(e, t.Round, 3, n);
-                    r.Has(o) || (r.Add(o), (o = new LogReportDefine_1.PeriodicActivityRewardAppearReport).i_activity_id = t.ActivityId, o.i_round = t.Round, o.i_step_id = n, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
+                    r.Has(o) || (r.Add(o), (o = new LogReportDefine_1.PeriodicActivityRewardAppearReport)
+                        .i_activity_id = t.ActivityId, o.i_round = t.Round, o.i_step_id = n,
+                        ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
                 }
         }
     }
     ReportPeriodicActivityRewardClear(e) {
         var t = this.cbC(e);
         if (t) {
-            var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PeriodicActivityRedLogReport),
+            var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                    .Proto_PeriodicActivityRedLogReport),
                 i = this.dbC(e, !1);
             if (i)
                 for (const a of i) {
                     var o = generatePeriodicActivityRedLogKey(e, t.Round, 3, a),
                         n = generatePeriodicActivityRedLogKey(e, t.Round, 4, a);
-                    r.Has(o) && !r.Has(n) && (r.Add(n), (o = new LogReportDefine_1.PeriodicActivityRewardClearReport).i_activity_id = t.ActivityId, o.i_round = t.Round, o.i_step_id = a, o.i_way = this.mbC(e) ? 2 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
+                    r.Has(o) && !r.Has(n) && (r.Add(n), (o = new LogReportDefine_1
+                            .PeriodicActivityRewardClearReport)
+                        .i_activity_id = t.ActivityId, o.i_round = t.Round, o.i_step_id = a, o.i_way = this
+                        .mbC(e) ? 2 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(
+                            o))
                 }
         }
     }

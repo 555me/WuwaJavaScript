@@ -12,10 +12,12 @@ class RecordTalkSequenceTransition {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRecordTalkSequenceTransition(e, t) {
-        return (t || new RecordTalkSequenceTransition).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RecordTalkSequenceTransition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRecordTalkSequenceTransition(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RecordTalkSequenceTransition).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RecordTalkSequenceTransition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     key() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class RecordTalkSequenceTransition {
     }
     value(e, t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new talk_sequence_transition_js_1.TalkSequenceTransition).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
+        return i ? (t || new talk_sequence_transition_js_1.TalkSequenceTransition)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * e), this.bb) : void 0
     }
     valueLength() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,9 @@ class RecordTalkSequenceTransition {
         return e.endObject()
     }
     static createRecordTalkSequenceTransition(e, t, i) {
-        return RecordTalkSequenceTransition.startRecordTalkSequenceTransition(e), RecordTalkSequenceTransition.addKey(e, t), RecordTalkSequenceTransition.addValue(e, i), RecordTalkSequenceTransition.endRecordTalkSequenceTransition(e)
+        return RecordTalkSequenceTransition.startRecordTalkSequenceTransition(e), RecordTalkSequenceTransition
+            .addKey(e, t), RecordTalkSequenceTransition.addValue(e, i), RecordTalkSequenceTransition
+            .endRecordTalkSequenceTransition(e)
     }
 }
 exports.RecordTalkSequenceTransition = RecordTalkSequenceTransition;

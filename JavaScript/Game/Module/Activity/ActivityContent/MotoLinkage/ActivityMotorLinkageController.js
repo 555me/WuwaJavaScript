@@ -43,7 +43,9 @@ class ActivityMotorLinkageController extends ActivityControllerBase_1.ActivityCo
     async ReceiveAllRewardRequest(e) {
         var t = new Protocol_1.Aki.Protocol.ULm,
             e = (t.qLm = e, await Net_1.Net.CallAsync(17786, t));
-        void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20179) : this.ActivityData?.OnRewardReceiveNotify(e.BVn))
+        void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder
+            .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20179) : this.ActivityData
+            ?.OnRewardReceiveNotify(e.BVn))
     }
 }
 exports.ActivityMotorLinkageController = ActivityMotorLinkageController;

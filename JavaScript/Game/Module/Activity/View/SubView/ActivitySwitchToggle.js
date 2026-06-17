@@ -30,15 +30,18 @@ class CategoryToggleItem extends UiPanelBase_1.UiPanelBase {
         return this.GetExtendToggle(0)
     }
     SetRedDotState(t) {
-        this.GetItem(2)?.SetUIActive(t)
+        this.GetItem(2)
+            ?.SetUIActive(t)
     }
 }
 class ActivitySwitchToggle extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.N8e = void 0, this.nAd = void 0, this.Nel = new Map, this.Fel = 0, this.BNe = t => {
-            var e, i = this.Nel.get(t);
-            void 0 !== i && (e = this.Vel(t), this.Nel.set(t, e), i && !e ? this.Hel(!1) : !i && e && this.Hel(!0))
-        }
+        super(...arguments), this.Pe = void 0, this.N8e = void 0, this.nAd = void 0, this.Nel = new Map, this
+            .Fel = 0, this.BNe = t => {
+                var e, i = this.Nel.get(t);
+                void 0 !== i && (e = this.Vel(t), this.Nel.set(t, e), i && !e ? this.Hel(!1) : !i && e && this
+                    .Hel(!0))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,10 +52,13 @@ class ActivitySwitchToggle extends UiPanelBase_1.UiPanelBase {
     async Init(t) {
         this.nAd = new CategoryToggleItem, this.nAd.OnToggleClickCallBack = this.sAd.bind(this);
         var e = [];
-        e.push(super.CreateThenShowByActorAsync(t.GetOwner(), void 0, !0)), e.push(this.nAd.CreateByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e)
+        e.push(super.CreateThenShowByActorAsync(t.GetOwner(), void 0, !0)), e.push(this.nAd.CreateByActorAsync(
+            this.GetItem(0)
+            .GetOwner())), await Promise.all(e)
     }
     OnBeforeShow() {
-        this.KBl(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.BNe)
+        this.KBl(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this
+            .BNe)
     }
     OnBeforeHide() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.BNe)
@@ -65,10 +71,12 @@ class ActivitySwitchToggle extends UiPanelBase_1.UiPanelBase {
     }
     ClearItem() {}
     GetUsingItem(t) {
-        return (t.IsLineType ? this.GetItem(1) : this.GetRootItem()).GetOwner()
+        return (t.IsLineType ? this.GetItem(1) : this.GetRootItem())
+            .GetOwner()
     }
     Update(t, e) {
-        (this.Pe = t).IsLineType ? this.mco() : (this.jFi(), this.BindRedDotIds(t.Activities.map(t => t.Id)))
+        (this.Pe = t)
+        .IsLineType ? this.mco() : (this.jFi(), this.BindRedDotIds(t.Activities.map(t => t.Id)))
     }
     InitData(t) {
         this.Pe = t
@@ -77,13 +85,16 @@ class ActivitySwitchToggle extends UiPanelBase_1.UiPanelBase {
         this.N8e = t
     }
     mco() {
-        this.GetItem(1).SetUIActive(!0), this.nAd?.SetUiActive(!1)
+        this.GetItem(1)
+            .SetUIActive(!0), this.nAd?.SetUiActive(!1)
     }
     jFi() {
-        this.GetItem(1).SetUIActive(!1), this.nAd?.SetUiActive(!0), this.nAd?.SetIcon(this.Pe.IconPath)
+        this.GetItem(1)
+            .SetUIActive(!1), this.nAd?.SetUiActive(!0), this.nAd?.SetIcon(this.Pe.IconPath)
     }
     OnSelected(t) {
-        this.nAd?.GetTabToggle().SetToggleStateForce(1, t)
+        this.nAd?.GetTabToggle()
+            .SetToggleStateForce(1, t)
     }
     KBl() {
         for (const t of this.Nel.keys()) this.BNe(t)
@@ -122,7 +133,9 @@ class ActivitySwitchToggleDynamicItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     GetItemSize(t) {
-        return void 0 === this.eqe && (this.eqe = Vector2D_1.Vector2D.Create()), t.IsLineType ? (t = this.GetItem(1), this.eqe.Set(t.GetWidth(), t.GetHeight())) : (t = this.GetRootItem(), this.eqe.Set(t.GetWidth(), t.GetHeight())), this.eqe.ToUeVector2D(!0)
+        return void 0 === this.eqe && (this.eqe = Vector2D_1.Vector2D.Create()), t.IsLineType ? (t = this
+            .GetItem(1), this.eqe.Set(t.GetWidth(), t.GetHeight())) : (t = this.GetRootItem(), this.eqe.Set(
+            t.GetWidth(), t.GetHeight())), this.eqe.ToUeVector2D(!0)
     }
     ClearItem() {}
 }

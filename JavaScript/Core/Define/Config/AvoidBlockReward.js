@@ -19,7 +19,8 @@ class AvoidBlockReward {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsAvoidBlockReward(t, r) {
-        return (r || new AvoidBlockReward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new AvoidBlockReward)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     rewardid() {
         var t = this.J7.__offset(this.z7, 4);

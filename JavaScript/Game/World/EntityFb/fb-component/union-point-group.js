@@ -25,7 +25,8 @@ function unionListToUnionPointGroup(o, n, r) {
         default:
             return
     }
-}! function(o) {
+}! function (o) {
     o[o.NONE = 0] = "NONE", o[o.PointGroupByLayer = 1] = "PointGroupByLayer"
-}(UnionPointGroup = exports.UnionPointGroup || (exports.UnionPointGroup = {})), exports.unionToUnionPointGroup = unionToUnionPointGroup, exports.unionListToUnionPointGroup = unionListToUnionPointGroup;
+}(UnionPointGroup = exports.UnionPointGroup || (exports.UnionPointGroup = {})), exports.unionToUnionPointGroup =
+    unionToUnionPointGroup, exports.unionListToUnionPointGroup = unionListToUnionPointGroup;
 //# sourceMappingURL=union-point-group.js.map

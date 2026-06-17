@@ -16,26 +16,31 @@ const UE = require("ue"),
     ShipTowerRewardItem_1 = require("./ShipTowerRewardItem");
 class ShipTowerRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.zJa = void 0, this.PA_ = void 0, this.xA_ = void 0, this.uA_ = void 0, this.iJl = void 0, this.OW_ = !0, this.sma = void 0, this.n9_ = e => {
-            "Start" === e && this.PA_?.SelectGridProxy(this.kA_())
-        }, this.UA_ = () => {
-            var e = new ShipTowerAreaItem_1.ShipTowerAreaItem;
-            return e.ClickCallBack = this.DA_, e
-        }, this.rOe = () => {
-            var e = new ShipTowerRewardItem_1.ShipTowerRewardItem;
-            return e.ClickCallBack = this.u6e, e
-        }, this.DA_ = e => {
-            this.iJl = e, this.xA_?.RefreshByData(e.RewardList, void 0, void 0, this.OW_), this.OW_ = !0
-        }, this.u6e = e => {
-            var i = (this.iJl?.RewardList.filter(e => e.IsReceive))?.map(e => e.Id) ?? [];
-            ModelManager_1.ModelManager.ShipTowerModel.ReceiveAward(e.Id, i)
-        }, this.kOe = () => {
-            this.VG_(), ModelManager_1.ModelManager.ShipTowerModel.TimeIsOver() && this.jm()
-        }, this.BA_ = e => {
-            this.iJl && (this.PA_?.RefreshByData(this.uA_, !0, () => {
-                this.OW_ = !1, this.PA_?.DeselectCurrentGridProxy(), this.PA_?.SelectGridProxy(this.dq_())
-            }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Temp", 69, "", ["EventRewardReceive", e], ["SelectId", this.iJl?.Id])
-        }
+        super(...arguments), this.OpenParam = void 0, this.zJa = void 0, this.PA_ = void 0, this.xA_ = void 0,
+            this.uA_ = void 0, this.iJl = void 0, this.OW_ = !0, this.sma = void 0, this.n9_ = e => {
+                "Start" === e && this.PA_?.SelectGridProxy(this.kA_())
+            }, this.UA_ = () => {
+                var e = new ShipTowerAreaItem_1.ShipTowerAreaItem;
+                return e.ClickCallBack = this.DA_, e
+            }, this.rOe = () => {
+                var e = new ShipTowerRewardItem_1.ShipTowerRewardItem;
+                return e.ClickCallBack = this.u6e, e
+            }, this.DA_ = e => {
+                this.iJl = e, this.xA_?.RefreshByData(e.RewardList, void 0, void 0, this.OW_), this.OW_ = !0
+            }, this.u6e = e => {
+                var i = (this.iJl?.RewardList.filter(e => e.IsReceive))
+                    ?.map(e => e.Id) ?? [];
+                ModelManager_1.ModelManager.ShipTowerModel.ReceiveAward(e.Id, i)
+            }, this.kOe = () => {
+                this.VG_(), ModelManager_1.ModelManager.ShipTowerModel.TimeIsOver() && this.jm()
+            }, this.BA_ = e => {
+                this.iJl && (this.PA_?.RefreshByData(this.uA_, !0, () => {
+                    this.OW_ = !1, this.PA_?.DeselectCurrentGridProxy(), this.PA_?.SelectGridProxy(
+                        this.dq_())
+                }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Temp", 69, "", ["EventRewardReceive", e], [
+                    "SelectId", this.iJl?.Id
+                ])
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -48,19 +53,29 @@ class ShipTowerRewardView extends UiViewBase_1.UiViewBase {
         ]
     }
     Es_() {
-        this.uA_ = ModelManager_1.ModelManager.ShipTowerModel.GetAreaList(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam", this.OpenParam])
+        this.uA_ = ModelManager_1.ModelManager.ShipTowerModel.GetAreaList(), Log_1.Log.CheckDebug() && Log_1.Log
+            .Debug("Temp", 69, "", ["DataParam", this.OpenParam])
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), await this.s1c(), this.Es_(), this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.CloseMe.bind(this)), this.zJa.SetHelpBtnActive(!1), this.PA_ = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(3).GetOwner(), this.UA_, !0), this.xA_ = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(4).GetOwner(), this.rOe, !0), await this.PA_.RefreshByDataAsync(this.uA_)
+        await super.OnBeforeStartAsync(), await this.s1c(), this.Es_(), this.zJa = new PopupCaptionItem_1
+            .PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.CloseMe.bind(this)), this.zJa
+            .SetHelpBtnActive(!1), this.PA_ = new LoopScrollView_1.LoopScrollView(this
+                .GetLoopScrollViewComponent(1), this.GetItem(3)
+                .GetOwner(), this.UA_, !0), this.xA_ = new LoopScrollView_1.LoopScrollView(this
+                .GetLoopScrollViewComponent(2), this.GetItem(4)
+                .GetOwner(), this.rOe, !0), await this.PA_.RefreshByDataAsync(this.uA_)
     }
     async s1c() {
-        UiManager_1.UiManager.IsViewOpen("ShipTowerView") || await ModelManager_1.ModelManager.ShipTowerModel.CheckIsNeedShowSeasonReview()
+        UiManager_1.UiManager.IsViewOpen("ShipTowerView") || await ModelManager_1.ModelManager.ShipTowerModel
+            .CheckIsNeedShowSeasonReview()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerRewardReceive, this.BA_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.n9_)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShipTowerRewardReceive, this.BA_), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.n9_)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerRewardReceive, this.BA_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.n9_)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShipTowerRewardReceive, this.BA_),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.n9_)
     }
     OnBeforeShow() {
         this.VG_();
@@ -68,7 +83,8 @@ class ShipTowerRewardView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeDestroy() {}
     jm() {
-        TimerSystem_1.RealTimeTimerSystem.Has(this.sma) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.sma), this.sma = void 0)
+        TimerSystem_1.RealTimeTimerSystem.Has(this.sma) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.sma),
+            this.sma = void 0)
     }
     kA_() {
         if (!this.OpenParam?.RewardId) return this.dq_();
@@ -85,7 +101,8 @@ class ShipTowerRewardView extends UiViewBase_1.UiViewBase {
     }
     VG_() {
         var e = ModelManager_1.ModelManager.ShipTowerModel.GetRewardCountDownDesc();
-        this.GetText(5)?.SetText(e)
+        this.GetText(5)
+            ?.SetText(e)
     }
 }
 exports.ShipTowerRewardView = ShipTowerRewardView;

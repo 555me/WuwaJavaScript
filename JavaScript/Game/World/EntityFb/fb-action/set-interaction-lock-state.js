@@ -11,10 +11,12 @@ class SetInteractionLockState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetInteractionLockState(t, e) {
-        return (e || new SetInteractionLockState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetInteractionLockState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetInteractionLockState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetInteractionLockState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetInteractionLockState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isLock() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class SetInteractionLockState {
         return t.endObject()
     }
     static createSetInteractionLockState(t, e) {
-        return SetInteractionLockState.startSetInteractionLockState(t), SetInteractionLockState.addIsLock(t, e), SetInteractionLockState.endSetInteractionLockState(t)
+        return SetInteractionLockState.startSetInteractionLockState(t), SetInteractionLockState.addIsLock(t, e),
+            SetInteractionLockState.endSetInteractionLockState(t)
     }
 }
 exports.SetInteractionLockState = SetInteractionLockState;

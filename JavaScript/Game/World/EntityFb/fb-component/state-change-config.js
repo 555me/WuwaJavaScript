@@ -11,10 +11,12 @@ class StateChangeConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsStateChangeConfig(t, e) {
-        return (e || new StateChangeConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new StateChangeConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStateChangeConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new StateChangeConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new StateChangeConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     refreshState(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class StateChangeConfig {
         return t.endObject()
     }
     static createStateChangeConfig(t, e, a) {
-        return StateChangeConfig.startStateChangeConfig(t), StateChangeConfig.addRefreshState(t, e), StateChangeConfig.addSubDestroyState(t, a), StateChangeConfig.endStateChangeConfig(t)
+        return StateChangeConfig.startStateChangeConfig(t), StateChangeConfig.addRefreshState(t, e),
+            StateChangeConfig.addSubDestroyState(t, a), StateChangeConfig.endStateChangeConfig(t)
     }
 }
 exports.StateChangeConfig = StateChangeConfig;

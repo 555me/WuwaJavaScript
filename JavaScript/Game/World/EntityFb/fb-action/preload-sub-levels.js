@@ -11,10 +11,12 @@ class PreloadSubLevels {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsPreloadSubLevels(e, t) {
-        return (t || new PreloadSubLevels).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new PreloadSubLevels)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPreloadSubLevels(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PreloadSubLevels).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PreloadSubLevels)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -49,7 +51,8 @@ class PreloadSubLevels {
         return e.endObject()
     }
     static createPreloadSubLevels(e, t, s) {
-        return PreloadSubLevels.startPreloadSubLevels(e), PreloadSubLevels.addType(e, t), PreloadSubLevels.addPreloadLevels(e, s), PreloadSubLevels.endPreloadSubLevels(e)
+        return PreloadSubLevels.startPreloadSubLevels(e), PreloadSubLevels.addType(e, t), PreloadSubLevels
+            .addPreloadLevels(e, s), PreloadSubLevels.endPreloadSubLevels(e)
     }
 }
 exports.PreloadSubLevels = PreloadSubLevels;

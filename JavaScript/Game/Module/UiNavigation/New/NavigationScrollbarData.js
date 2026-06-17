@@ -19,7 +19,9 @@ class NavigationScrollbarData {
         }
     }
     Ywo(i) {
-        this.Kwo && (this.Kwo.IsFocusScrollbar = !1), i && (i.IsFocusScrollbar = !0), this.Xwo = this.Kwo, this.Kwo = i, this.Qwo = i?.GetBehaviorComponent(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "设置当前的滚动区域对象", ["名字", i?.RootUIComp.displayName])
+        this.Kwo && (this.Kwo.IsFocusScrollbar = !1), i && (i.IsFocusScrollbar = !0), this.Xwo = this.Kwo, this
+            .Kwo = i, this.Qwo = i?.GetBehaviorComponent(), Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+                "UiNavigation", 10, "设置当前的滚动区域对象", ["名字", i?.RootUIComp.displayName])
     }
     AddScrollbar(r) {
         this.Wwo = [];
@@ -53,7 +55,8 @@ class NavigationScrollbarData {
         return this.Qwo
     }
     HasActiveScrollbarList() {
-        return 1 < this.Wwo.filter(i => i.IsListenerActive()).length
+        return 1 < this.Wwo.filter(i => i.IsListenerActive())
+            .length
     }
     FindNextScrollbar() {
         if (this.Kwo) {

@@ -11,7 +11,9 @@ class QuestTreeNodeDetailTipsItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.Pe = e, this.eje = () => {
             var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.Pe.QuestId);
-            e && e.IsSuspend() && (e = e.GetOccupations(), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SetOverrideLockReasonGoto(!0), UiManager_1.UiManager.OpenView("QuestLockPreview", e))
+            e && e.IsSuspend() && (e = e.GetOccupations(), ModelManager_1.ModelManager.QuestTreeModel
+                .ViewModelChapter.SetOverrideLockReasonGoto(!0), UiManager_1.UiManager.OpenView(
+                    "QuestLockPreview", e))
         }
     }
     OnRegisterComponent() {
@@ -27,7 +29,9 @@ class QuestTreeNodeDetailTipsItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e)
     }
     SetBtnActive(e) {
-        this.GetButton(2).GetRootComponent().SetUIActive(e)
+        this.GetButton(2)
+            .GetRootComponent()
+            .SetUIActive(e)
     }
     UpdateData(e) {
         this.Pe = e

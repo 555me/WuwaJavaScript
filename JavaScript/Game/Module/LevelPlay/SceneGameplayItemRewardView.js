@@ -20,10 +20,12 @@ class SceneGameplayItemRewardView extends CommonResultView_1.CommonResultView {
         }
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.evi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.tvi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.evi), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.tvi)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.evi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.tvi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.evi), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.tvi)
     }
     OnStart() {
         super.OnStart(), this.FTt()

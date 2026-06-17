@@ -12,9 +12,11 @@ class RoleSkillChainItem extends UiPanelBase_1.UiPanelBase {
     }
     Update(i, e) {
         this.SkillNodeItemList[0].Update(i, e);
-        let r = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(e).NodeIndex,
+        let r = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(e)
+            .NodeIndex,
             t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(i);
-        var a = (t = t || ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i)).GetRoleSkillTreeConfig();
+        var a = (t = t || ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i))
+            .GetRoleSkillTreeConfig();
         for (let e = 1; e < this.SkillNodeItemList.length; e++)
             for (const l of a)
                 if (1 === l.ParentNodes.length && l.ParentNodes[0] === r) {
@@ -49,7 +51,8 @@ class RoleSkillChainItem extends UiPanelBase_1.UiPanelBase {
     }
     FindDoubleTagSkillTog() {
         for (const e of this.SkillNodeItemList)
-            if (e instanceof RoleSkillTreeSkillItemBase_1.RoleSkillTreeSkillItemBase && e.HasActiveBranchItem()) return e.GetRootItem()
+            if (e instanceof RoleSkillTreeSkillItemBase_1.RoleSkillTreeSkillItemBase && e.HasActiveBranchItem())
+                return e.GetRootItem()
     }
 }
 exports.RoleSkillChainItem = RoleSkillChainItem;

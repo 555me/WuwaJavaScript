@@ -11,10 +11,12 @@ class UnLockDangoCollectSystemItem {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsUnLockDangoCollectSystemItem(t, e) {
-        return (e || new UnLockDangoCollectSystemItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new UnLockDangoCollectSystemItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUnLockDangoCollectSystemItem(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new UnLockDangoCollectSystemItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new UnLockDangoCollectSystemItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class UnLockDangoCollectSystemItem {
         return t.endObject()
     }
     static createUnLockDangoCollectSystemItem(t, e, o) {
-        return UnLockDangoCollectSystemItem.startUnLockDangoCollectSystemItem(t), UnLockDangoCollectSystemItem.addType(t, e), UnLockDangoCollectSystemItem.addId(t, o), UnLockDangoCollectSystemItem.endUnLockDangoCollectSystemItem(t)
+        return UnLockDangoCollectSystemItem.startUnLockDangoCollectSystemItem(t), UnLockDangoCollectSystemItem
+            .addType(t, e), UnLockDangoCollectSystemItem.addId(t, o), UnLockDangoCollectSystemItem
+            .endUnLockDangoCollectSystemItem(t)
     }
 }
 exports.UnLockDangoCollectSystemItem = UnLockDangoCollectSystemItem;

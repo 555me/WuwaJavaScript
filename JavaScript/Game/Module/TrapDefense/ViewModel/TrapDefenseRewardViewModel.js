@@ -28,7 +28,8 @@ class TrapDefenseRewardViewModel {
         var r = [];
         for (let e = 1; e < 5; e++) {
             var t = e;
-            0 !== ModelManager_1.ModelManager.TrapDefenseModel.RewardData.GetRewardListByType(t).length && r.push(new TrapDefenseRewardTabItem_1.TrapDefenseRewardTabData(t))
+            0 !== ModelManager_1.ModelManager.TrapDefenseModel.RewardData.GetRewardListByType(t)
+                .length && r.push(new TrapDefenseRewardTabItem_1.TrapDefenseRewardTabData(t))
         }
         return r
     }

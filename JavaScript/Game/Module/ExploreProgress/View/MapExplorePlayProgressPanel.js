@@ -20,7 +20,8 @@ class MapExplorePlayProgressPanel extends UiPanelBase_1.UiPanelBase {
         await this.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnBeforeShow() {
-        this.ANl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), () => new MapExplorePlayProgressItem_1.MapExplorePlayProgressItem)
+        this.ANl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), () =>
+            new MapExplorePlayProgressItem_1.MapExplorePlayProgressItem)
     }
     UpdateData(e, r) {
         this.ANl?.RefreshByData(e, () => {
@@ -28,9 +29,10 @@ class MapExplorePlayProgressPanel extends UiPanelBase_1.UiPanelBase {
         })
     }
     CheckPlayStateChanged() {
-        this.ANl?.GetLayoutItemList().forEach(e => {
-            e.CheckPlayStateChanged()
-        })
+        this.ANl?.GetLayoutItemList()
+            .forEach(e => {
+                e.CheckPlayStateChanged()
+            })
     }
 }
 exports.MapExplorePlayProgressPanel = MapExplorePlayProgressPanel;

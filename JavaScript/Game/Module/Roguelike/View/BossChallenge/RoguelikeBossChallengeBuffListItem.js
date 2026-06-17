@@ -8,7 +8,8 @@ const UE = require("ue"),
     RoguelikeBossChallengeDebuffItem_1 = require("./RoguelikeBossChallengeDebuffItem");
 class RoguelikeBossChallengeBuffListItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Sf0 = void 0, this.CurrentDataList = [], this.Mf0 = () => new RoguelikeBossChallengeDebuffItem_1.RoguelikeBossChallengeDebuffItem
+        super(...arguments), this.Sf0 = void 0, this.CurrentDataList = [], this.Mf0 = () =>
+            new RoguelikeBossChallengeDebuffItem_1.RoguelikeBossChallengeDebuffItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -18,7 +19,9 @@ class RoguelikeBossChallengeBuffListItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Sf0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Mf0, this.GetItem(2).GetOwner())
+        this.Sf0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Mf0,
+            this.GetItem(2)
+            .GetOwner())
     }
     RefreshBuffList(e) {
         this.CurrentDataList = e, this.Sf0?.RefreshByData(e)

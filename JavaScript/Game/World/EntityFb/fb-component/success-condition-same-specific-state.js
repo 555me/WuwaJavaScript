@@ -11,10 +11,13 @@ class SuccessConditionSameSpecificState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSuccessConditionSameSpecificState(t, e) {
-        return (e || new SuccessConditionSameSpecificState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SuccessConditionSameSpecificState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSuccessConditionSameSpecificState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SuccessConditionSameSpecificState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new SuccessConditionSameSpecificState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class SuccessConditionSameSpecificState {
         return t.endObject()
     }
     static createSuccessConditionSameSpecificState(t, e, i) {
-        return SuccessConditionSameSpecificState.startSuccessConditionSameSpecificState(t), SuccessConditionSameSpecificState.addType(t, e), SuccessConditionSameSpecificState.addState(t, i), SuccessConditionSameSpecificState.endSuccessConditionSameSpecificState(t)
+        return SuccessConditionSameSpecificState.startSuccessConditionSameSpecificState(t),
+            SuccessConditionSameSpecificState.addType(t, e), SuccessConditionSameSpecificState.addState(t, i),
+            SuccessConditionSameSpecificState.endSuccessConditionSameSpecificState(t)
     }
 }
 exports.SuccessConditionSameSpecificState = SuccessConditionSameSpecificState;

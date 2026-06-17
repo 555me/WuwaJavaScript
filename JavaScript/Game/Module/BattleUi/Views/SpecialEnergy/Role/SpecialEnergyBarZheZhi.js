@@ -25,7 +25,8 @@ class SpecialEnergyBarZheZhi extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
             var t = e.CustomServerEntityIds;
             for (let e = 0; e < SUMMON_NUM && !(e > t.length - 1); e++) {
                 var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t[e]);
-                r?.IsInit ? this.wca.push(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "折枝能量条读取伴生物实体时异常", ["creatureDataId", t[e]])
+                r?.IsInit ? this.wca.push(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17,
+                    "折枝能量条读取伴生物实体时异常", ["creatureDataId", t[e]])
             }
         }
     }
@@ -38,11 +39,13 @@ class SpecialEnergyBarZheZhi extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
     }
     qca() {
         this.Bca = 0;
-        for (const e of this.wca)(e.Entity?.GetComponent(221))?.HasTag(-1285044114) && this.Bca++;
+        for (const e of this.wca)(e.Entity?.GetComponent(221))
+            ?.HasTag(-1285044114) && this.Bca++;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】折枝飞鹤数量更新", ["", this.Bca])
     }
     OnStart() {
-        for (let e = 0; e < this.SlotItemList.length; e++) this.SlotItemList[e].SetEffectItemNiagaraParam("Color_Offset", extraEnergyEffectParams[e]);
+        for (let e = 0; e < this.SlotItemList.length; e++) this.SlotItemList[e].SetEffectItemNiagaraParam(
+            "Color_Offset", extraEnergyEffectParams[e]);
         this.qca(), super.OnStart()
     }
     RefreshBarPercent(e = !1) {
@@ -50,7 +53,8 @@ class SpecialEnergyBarZheZhi extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
             r = this.GetKeyEnable();
         for (let e = 0; e < this.SlotItemList.length; e++) {
             var a = this.SlotItemList[e];
-            e < this.Bca ? (a.UpdatePercent(0, !1, !0), a.SetEffectItemVisible(!0)) : (a.UpdatePercent(t * this.SlotNum - (e - this.Bca), r, !0), a.SetEffectItemVisible(!1))
+            e < this.Bca ? (a.UpdatePercent(0, !1, !0), a.SetEffectItemVisible(!0)) : (a.UpdatePercent(t * this
+                .SlotNum - (e - this.Bca), r, !0), a.SetEffectItemVisible(!1))
         }
         this.KeyItem?.RefreshKeyEnable(r, e)
     }

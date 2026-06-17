@@ -7,7 +7,9 @@ const UiNavigationNewController_1 = require("../../UiNavigationNewController"),
 class NavigationRoguelikeGridToggle extends NavigationToggle_1.NavigationToggle {
     OnHandlePointerSelect(e) {
         var i = this.Selectable;
-        return 0 === i.ToggleState && e && 1 === e.inputType && i.bToggleOnSelect && UiNavigationNewController_1.UiNavigationNewController.InteractClickByListener(this.Listener), this.ScrollToSelectableComponent(i), !!this.IsAllowNavigationByGroup()
+        return 0 === i.ToggleState && e && 1 === e.inputType && i.bToggleOnSelect && UiNavigationNewController_1
+            .UiNavigationNewController.InteractClickByListener(this.Listener), this.ScrollToSelectableComponent(
+                i), !!this.IsAllowNavigationByGroup()
     }
     OnIsIgnoreScrollOrLayoutCheck() {
         return !0

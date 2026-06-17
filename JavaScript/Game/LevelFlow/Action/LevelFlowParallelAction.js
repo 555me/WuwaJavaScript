@@ -6,7 +6,8 @@ const LevelFlowActionBase_1 = require("./LevelFlowActionBase");
 class LevelFlowParallelAction extends LevelFlowActionBase_1.LevelFlowActionBase {
     constructor() {
         super(...arguments), this._Tr = [], this.Ysm = new Set, this.AXd = (t, e) => {
-            e ? (this.Ysm.add(t), this.Ysm.size >= this._Tr.length && this.FinishExecute(!0)) : this.FinishExecute(!1)
+            e ? (this.Ysm.add(t), this.Ysm.size >= this._Tr.length && this.FinishExecute(!0)) : this
+                .FinishExecute(!1)
         }
     }
     Init(t) {

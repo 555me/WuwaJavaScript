@@ -19,10 +19,12 @@ class InteractComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsInteractComponent(t, i) {
-        return (i || new InteractComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InteractComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInteractComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InteractComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InteractComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,9 @@ class InteractComponent {
     }
     questIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     range() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -54,11 +58,13 @@ class InteractComponent {
     }
     sectorRange(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
-        return i ? (t || new interact_sector_range_js_1.InteractSectorRange).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new interact_sector_range_js_1.InteractSectorRange)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     sectorRangeFromPlayerToEntityType() {
         var t = this.bb.__offset(this.bb_pos, 16);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_interact_player_diraction_option_js_1.UnionInteractPlayerDiractionOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_interact_player_diraction_option_js_1
+            .UnionInteractPlayerDiractionOption.NONE
     }
     sectorRangeFromPlayerToEntity(t) {
         var i = this.bb.__offset(this.bb_pos, 18);
@@ -66,7 +72,8 @@ class InteractComponent {
     }
     options(t, i) {
         var r = this.bb.__offset(this.bb_pos, 20);
-        return r ? (i || new interact_option_js_1.InteractOption).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (i || new interact_option_js_1.InteractOption)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     optionsLength() {
         var t = this.bb.__offset(this.bb_pos, 20);
@@ -74,7 +81,8 @@ class InteractComponent {
     }
     randomInteract(t) {
         var i = this.bb.__offset(this.bb_pos, 22);
-        return i ? (t || new random_interact_js_1.RandomInteract).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new random_interact_js_1.RandomInteract)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     interactDefaultIcon(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
@@ -98,7 +106,8 @@ class InteractComponent {
     }
     preFlow(t) {
         var i = this.bb.__offset(this.bb_pos, 34);
-        return i ? (t || new play_flow_js_1.PlayFlow).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new play_flow_js_1.PlayFlow)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     tidContent(t) {
         var i = this.bb.__offset(this.bb_pos, 36);
@@ -106,7 +115,8 @@ class InteractComponent {
     }
     interactPointOffset(t) {
         var i = this.bb.__offset(this.bb_pos, 38);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     matchRoleOptionType(t) {
         var i = this.bb.__offset(this.bb_pos, 40);
@@ -118,7 +128,9 @@ class InteractComponent {
     }
     matchRoleOptionTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 40);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     matchRoleOption(t, i) {
         var r = this.bb.__offset(this.bb_pos, 42);
@@ -130,7 +142,8 @@ class InteractComponent {
     }
     interactAdditionalInfoType() {
         var t = this.bb.__offset(this.bb_pos, 44);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_interact_additional_info_js_1.UnionInteractAdditionalInfo.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_interact_additional_info_js_1
+            .UnionInteractAdditionalInfo.NONE
     }
     interactAdditionalInfo(t) {
         var i = this.bb.__offset(this.bb_pos, 46);
@@ -138,7 +151,8 @@ class InteractComponent {
     }
     pointIconConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 48);
-        return i ? (t || new interact_point_icon_config_js_1.InteractPointIconConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new interact_point_icon_config_js_1.InteractPointIconConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startInteractComponent(t) {
         t.startObject(23)

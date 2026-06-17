@@ -23,13 +23,18 @@ class QuestMultiLineNormalItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshItem(i) {
-        i ? (this.SetUiActive(!0), this.dwp = i, this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils.GetIconForGender(i.Icons), this.GetTexture(0)), this.GetItem(1).SetUIActive(2 === i.State), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name)) : (this.dwp = void 0, this.GetItem(1).SetUIActive(!1), this.SetUiActive(!1))
+        i ? (this.SetUiActive(!0), this.dwp = i, this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils
+                .GetIconForGender(i.Icons), this.GetTexture(0)), this.GetItem(1)
+            .SetUIActive(2 === i.State), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name)) : (
+            this.dwp = void 0, this.GetItem(1)
+            .SetUIActive(!1), this.SetUiActive(!1))
     }
     SetClickFunction(i) {
         this.Tbt = i
     }
     ResetFinishIcon() {
-        this.GetItem(1).SetUIActive(!1)
+        this.GetItem(1)
+            .SetUIActive(!1)
     }
 }
 exports.QuestMultiLineNormalItem = QuestMultiLineNormalItem;

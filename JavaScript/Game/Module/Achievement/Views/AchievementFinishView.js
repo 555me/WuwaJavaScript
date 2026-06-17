@@ -10,9 +10,10 @@ const UE = require("ue"),
     CLOSE_TIMER_DOWN = 4e3;
 class AchievementFinishView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.iqe = void 0, this.Rqe = TickSystem_1.TickSystem.InvalidId, this.Uqe = 0, this.J_ = e => {
-            this.Uqe += e, this.Uqe >= CLOSE_TIMER_DOWN && (this.CloseMe(), this.jm())
-        }
+        super(...arguments), this.iqe = void 0, this.Rqe = TickSystem_1.TickSystem.InvalidId, this.Uqe = 0, this
+            .J_ = e => {
+                this.Uqe += e, this.Uqe >= CLOSE_TIMER_DOWN && (this.CloseMe(), this.jm())
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,18 +23,23 @@ class AchievementFinishView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e = ModelManager_1.ModelManager.AchievementModel.CurrentFinishAchievementArray.shift();
-        this.iqe = ModelManager_1.ModelManager.AchievementModel.GetAchievementData(e), this.Aqe(), this.Pqe(), this.jm(), this.Rqe = TickSystem_1.TickSystem.Add(this.J_, "Achievement", 0, !0, void 0, !0).Id
+        this.iqe = ModelManager_1.ModelManager.AchievementModel.GetAchievementData(e), this.Aqe(), this.Pqe(),
+            this.jm(), this.Rqe = TickSystem_1.TickSystem.Add(this.J_, "Achievement", 0, !0, void 0, !0)
+            .Id
     }
     Aqe() {
         var e = this.iqe.GetGroupId(),
             e = ModelManager_1.ModelManager.AchievementModel.GetAchievementGroupData(e);
-        StringUtils_1.StringUtils.IsEmpty(e.GetTexture()) || this.SetTextureByPath(e.GetTexture(), this.GetTexture(0))
+        StringUtils_1.StringUtils.IsEmpty(e.GetTexture()) || this.SetTextureByPath(e.GetTexture(), this
+            .GetTexture(0))
     }
     Pqe() {
-        this.GetText(1).SetText(this.iqe.GetTitle())
+        this.GetText(1)
+            .SetText(this.iqe.GetTitle())
     }
     jm() {
-        this.Uqe = 0, this.Rqe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Rqe), this.Rqe = TickSystem_1.TickSystem.InvalidId)
+        this.Uqe = 0, this.Rqe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this
+            .Rqe), this.Rqe = TickSystem_1.TickSystem.InvalidId)
     }
     OnBeforeDestroy() {
         this.jm()

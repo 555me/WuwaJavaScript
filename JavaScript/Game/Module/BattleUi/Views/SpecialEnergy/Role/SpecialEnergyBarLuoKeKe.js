@@ -12,9 +12,12 @@ const UE = require("ue"),
     ghostTags = [1459704896, -1325526953, -1895287750];
 class SpecialEnergyBarLuoKeKe extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.Rdt = void 0, this.T5l = [], this.b5l = [], this.Fdt = !1, this.L5l = 0, this.I4l = !1, this.T4l = 0, this.b4l = 0, this.L4l = (t, s) => {
-            s ? (this.I4l = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】洛可可鬼头状态更新", ["", this.I4l])) : this.A4l(), this.x4l()
-        }
+        super(...arguments), this.Rdt = void 0, this.T5l = [], this.b5l = [], this.Fdt = !1, this.L5l = 0, this
+            .I4l = !1, this.T4l = 0, this.b4l = 0, this.L4l = (t, s) => {
+                s ? (this.I4l = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】洛可可鬼头状态更新", [
+                    "", this.I4l
+                ])) : this.A4l(), this.x4l()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,7 +37,9 @@ class SpecialEnergyBarLuoKeKe extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         t.push(this.InitBarItem()), await Promise.all(t)
     }
     async InitBarItem() {
-        this.Rdt = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.Rdt.InitData(this.RoleData, this.Config, !0), await this.Rdt.InitByActorAsync(this.GetItem(0).GetOwner())
+        this.Rdt = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.Rdt.InitData(this.RoleData, this
+            .Config, !0), await this.Rdt.InitByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
     A4l() {
         this.I4l = !1;
@@ -50,7 +55,8 @@ class SpecialEnergyBarLuoKeKe extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     OnStart() {
         this.InitTweenAnim(7), this.InitTweenAnim(8), this.A4l();
-        for (let t = 0; t < NUM; t++) this.T5l.push(this.GetItem(1 + t)), this.b5l.push(this.GetItem(4 + t)), this.b5l[t].SetUIActive(!1);
+        for (let t = 0; t < NUM; t++) this.T5l.push(this.GetItem(1 + t)), this.b5l.push(this.GetItem(4 + t)),
+            this.b5l[t].SetUIActive(!1);
         this.x4l(!0)
     }
     OnBarPercentChanged() {
@@ -61,7 +67,9 @@ class SpecialEnergyBarLuoKeKe extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
             i = Math.floor(3 * t),
             e = this.I4l ? i : 0;
         if (this.b4l !== e) {
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】洛可可鬼头数量更新", ["new", e], ["old", this.b4l], ["inGhost", this.I4l]), e > this.b4l) {
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】洛可可鬼头数量更新", ["new", e], ["old",
+                    this.b4l
+                ], ["inGhost", this.I4l]), e > this.b4l) {
                 for (let t = 0; t < NUM; t++) {
                     var h = t < e;
                     this.T5l[t].SetUIActive(h), s && h && this.T5l[t].SetAlpha(1)
@@ -79,8 +87,11 @@ class SpecialEnergyBarLuoKeKe extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         }
         if (this.T4l !== i) {
             if (i < this.T4l) {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】洛可可鬼头使用", ["new", i], ["old", this.T4l], ["inGhost", this.I4l]);
-                for (let t = i; t < this.T4l; t++) this.b5l[t].SetUIActive(!0), this.L5l = Time_1.Time.Now + EFFECT_TIME, this.Fdt = !0
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "【能量条】洛可可鬼头使用", ["new", i], ["old", this
+                    .T4l
+                ], ["inGhost", this.I4l]);
+                for (let t = i; t < this.T4l; t++) this.b5l[t].SetUIActive(!0), this.L5l = Time_1.Time.Now +
+                    EFFECT_TIME, this.Fdt = !0
             }
             this.T4l = i
         }

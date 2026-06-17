@@ -37,17 +37,22 @@ class SurvivorsTabViewBase extends UiTabViewBase_1.UiTabViewBase {
         this.ItemScroll?.ResetGridController(), this.UiViewSequence?.PlaySequence("Start")
     }
     async Zqd() {
-        this.ItemScroll = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(this.GetLoopScrollComponentIndex()), this.GetItem(this.GetLoopItemIndex()).GetOwner(), this.CreateLoopItem.bind(this), !0);
+        this.ItemScroll = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(this
+                .GetLoopScrollComponentIndex()), this.GetItem(this.GetLoopItemIndex())
+            .GetOwner(), this.CreateLoopItem.bind(this), !0);
         var e = this.GenerateItemUiDataList();
         this.mGe(e), await this.ItemScroll.RefreshByDataAsync(e, !1, !0);
         const t = this.ExtraParams;
         let i = 0;
-        void 0 !== t && -1 !== (e = e.findIndex(e => e.Id === t)) && (i = e), this.ItemScroll.SelectGridProxy(i, !1), this.sWt(i, !1)
+        void 0 !== t && -1 !== (e = e.findIndex(e => e.Id === t)) && (i = e), this.ItemScroll.SelectGridProxy(i,
+            !1), this.sWt(i, !1)
     }
     sWt(e, t = !0) {
         this.ItemScroll.SelectGridProxy(e);
         var i = this.ItemScroll.TryGetCachedData(e);
-        this.CurrentItemId = i.Id, i.IsNew && (ModelManager_1.ModelManager.SurvivorsRogueModel.SetItemClicked(this.ItemType, i.Id), i.IsNew = !1, this.ItemScroll?.RefreshGridProxy(e)), this.OnSelectItem(i, t)
+        this.CurrentItemId = i.Id, i.IsNew && (ModelManager_1.ModelManager.SurvivorsRogueModel.SetItemClicked(
+            this.ItemType, i.Id), i.IsNew = !1, this.ItemScroll?.RefreshGridProxy(e)), this.OnSelectItem(i,
+            t)
     }
     mGe(e) {
         let t = 0;

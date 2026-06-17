@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configSkillLevelBySkillLevelGr
     CONFIG_STAT_PREFIX = "configSkillLevelBySkillLevelGroupIdAndSkillId.GetConfig(";
 exports.configSkillLevelBySkillLevelGroupIdAndSkillId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (o, l, i = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,21 @@ exports.configSkillLevelBySkillLevelGroupIdAndSkillId = {
             if (i) {
                 var t = KEY_PREFIX + `#${o}#${l})`;
                 const C = ConfigCommon_1.ConfigCommon.GetConfig(t);
-                if (C) return e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if (C) return e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), C
             }
-            if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, l, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["SkillLevelGroupId", o], ["SkillId", l])) {
+            if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, l, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["SkillLevelGroupId", o], ["SkillId", l])) {
                 t = void 0;
-                if ([n, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["SkillLevelGroupId", o], ["SkillId", l]), n) {
-                    const C = SkillLevel_1.SkillLevel.getRootAsSkillLevel(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
-                    return i && (n = KEY_PREFIX + `#${o}#${l})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                if ([n, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["SkillLevelGroupId",
+                        o
+                    ], ["SkillId", l]), n) {
+                    const C = SkillLevel_1.SkillLevel.getRootAsSkillLevel(new byte_buffer_1.ByteBuffer(
+                        new Uint8Array(t.buffer)));
+                    return i && (n = KEY_PREFIX + `#${o}#${l})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, C)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

@@ -15,7 +15,10 @@ class FbCharacterLookAt {
     }
     get Target() {
         var t, r;
-        return !this.ldh && (this.ldh = !0, t = this.FbDataInternal.targetType(), r = UnionCharacterLookAtDataHelper_1.UnionCharacterLookAtDataHelper.GetUnionCharacterLookAtDataObject(t)) && (this.NHo = UnionCharacterLookAtDataHelper_1.UnionCharacterLookAtDataHelper.ReadUnionCharacterLookAtData(t, this.FbDataInternal.target(r))), this.NHo
+        return !this.ldh && (this.ldh = !0, t = this.FbDataInternal.targetType(), r =
+            UnionCharacterLookAtDataHelper_1.UnionCharacterLookAtDataHelper.GetUnionCharacterLookAtDataObject(t)
+            ) && (this.NHo = UnionCharacterLookAtDataHelper_1.UnionCharacterLookAtDataHelper
+            .ReadUnionCharacterLookAtData(t, this.FbDataInternal.target(r))), this.NHo
     }
 }
 exports.FbCharacterLookAt = FbCharacterLookAt;

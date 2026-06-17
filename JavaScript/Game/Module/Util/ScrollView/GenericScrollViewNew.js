@@ -9,11 +9,14 @@ const puerts_1 = require("puerts"),
 class GenericScrollViewNew {
     constructor(t, e, i = void 0, r = !1, s = void 0) {
         this.cNo = void 0, this.Sui = void 0, this.cNo = t;
-        s = s ?? this.cNo.GetContent().GetComponentByClass(UE.UILayoutBase.StaticClass());
-        this.Sui = new GenericLayout_1.GenericLayout(s, e, i, r), this.Sui.AnimControllerComponent = t?.GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+        s = s ?? this.cNo.GetContent()
+            .GetComponentByClass(UE.UILayoutBase.StaticClass());
+        this.Sui = new GenericLayout_1.GenericLayout(s, e, i, r), this.Sui.AnimControllerComponent = t?.GetOwner()
+            .GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
     get IsExpand() {
-        return this.cNo.Horizontal ? this.cNo.RootUIComp.Width < this.cNo.ContentUIItem.Width : this.cNo.RootUIComp.Height < this.cNo.ContentUIItem.Height
+        return this.cNo.Horizontal ? this.cNo.RootUIComp.Width < this.cNo.ContentUIItem.Width : this.cNo.RootUIComp
+            .Height < this.cNo.ContentUIItem.Height
     }
     get ContentItem() {
         return this.cNo.ContentUIItem
@@ -123,12 +126,14 @@ class GenericScrollViewNew {
         return this.Sui?.GetSelectedGridIndex() ?? -1
     }
     PlayTurnAnimation() {
-        this.Sui?.GetUiAnimController()?.Play()
+        this.Sui?.GetUiAnimController()
+            ?.Play()
     }
     IsItemInViewport(t, e) {
         var i = (0, puerts_1.$ref)(3),
             r = (0, puerts_1.$ref)(3);
-        return this.cNo.GetOutOfBottomBoundsType(t, i, r, e), this.cNo.Vertical ? (0, puerts_1.$unref)(i) : (0, puerts_1.$unref)(r)
+        return this.cNo.GetOutOfBottomBoundsType(t, i, r, e), this.cNo.Vertical ? (0, puerts_1.$unref)(i) : (0,
+            puerts_1.$unref)(r)
     }
     IsItemFullyOutOfViewport(t, e) {
         var i = this.cNo.Vertical ? t.GetHeight() : t.GetWidth();

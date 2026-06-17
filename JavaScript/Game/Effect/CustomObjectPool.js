@@ -25,18 +25,21 @@ class CustomObjectPool {
             }
             e = void 0
         }
-        return this.OnObjectIsValid(e) || (e = this.OnCreateObject(...t), i = !1), this.OnSpawn(i, e, ...t), this.wCe && (this.BCe && (TimerSystem_1.TimerSystem.Remove(this.BCe), this.BCe = void 0), this.BCe = TimerSystem_1.TimerSystem.Delay(() => {
-            var t = this.bCe.Size,
-                e = Math.floor(t / 2);
-            if (this.BCe = void 0, !(t <= this.o7))
-                for (var i = Math.max(e, this.o7); this.bCe.Size >= i;) {
-                    var s = this.bCe.Pop();
-                    this.OnDestroyObject(s)
-                }
-        }, this.wCe)), e
+        return this.OnObjectIsValid(e) || (e = this.OnCreateObject(...t), i = !1), this.OnSpawn(i, e, ...t), this
+            .wCe && (this.BCe && (TimerSystem_1.TimerSystem.Remove(this.BCe), this.BCe = void 0), this.BCe =
+                TimerSystem_1.TimerSystem.Delay(() => {
+                    var t = this.bCe.Size,
+                        e = Math.floor(t / 2);
+                    if (this.BCe = void 0, !(t <= this.o7))
+                        for (var i = Math.max(e, this.o7); this.bCe.Size >= i;) {
+                            var s = this.bCe.Pop();
+                            this.OnDestroyObject(s)
+                        }
+                }, this.wCe)), e
     }
     DeSpawn(t) {
-        return this.OnObjectIsValid(t) ? (this.OnDeSpawn(t), this.bCe.Push(t), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "poolObject无效，回池失败"), !1)
+        return this.OnObjectIsValid(t) ? (this.OnDeSpawn(t), this.bCe.Push(t), !0) : (Log_1.Log.CheckError() &&
+            Log_1.Log.Error("RenderEffect", 3, "poolObject无效，回池失败"), !1)
     }
     Clear() {
         for (; this.bCe.Size;) {
@@ -55,11 +58,13 @@ class EffectActorPool extends CustomObjectPool {
         return ActorSystem_1.ActorSystem.Get(UE.TsEffectActor_C.StaticClass(), e, i)
     }
     OnSpawn(t, e, ...i) {
-        e?.SetActorHiddenInGame(!1), e?.K2_DetachFromActor(1, 1, 1), t && (t = i[1], e?.D_K2_SetActorTransform(t, !1, void 0, !0))
+        e?.SetActorHiddenInGame(!1), e?.K2_DetachFromActor(1, 1, 1), t && (t = i[1], e?.D_K2_SetActorTransform(t, !
+            1, void 0, !0))
     }
     OnDeSpawn(t) {
         if (!this.qCe?.IsValid()) {
-            if (this.qCe = ActorSystem_1.ActorSystem.Get(UE.TsEffectActor_C.StaticClass(), new UE.TransformDouble), void 0 === this.qCe) return;
+            if (this.qCe = ActorSystem_1.ActorSystem.Get(UE.TsEffectActor_C.StaticClass(), new UE.TransformDouble),
+                void 0 === this.qCe) return;
             var e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(t);
             3 !== e && 2 !== e || (this.qCe.ActorLabel = "EffectActorPool")
         }

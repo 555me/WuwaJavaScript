@@ -13,7 +13,14 @@ class SpecialEnergyBarLinNaiSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBar
         this.SlotItemList[0].SetPointColor(e)
     }
     SwitchKeyItem(e, t = !1) {
-        e && (this.Config = e, this.KeyItem?.SetConfig(e), this.KeyItem?.SwitchToKeyInfoList(this.Config.KeyInfoList)), t ? (this.GetItem(0)?.SetUIActive(!1), this.GetItem(1)?.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!1)) : (this.GetItem(0)?.SetUIActive(!0), this.GetItem(1)?.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!0))
+        e && (this.Config = e, this.KeyItem?.SetConfig(e), this.KeyItem?.SwitchToKeyInfoList(this.Config
+            .KeyInfoList)), t ? (this.GetItem(0)
+            ?.SetUIActive(!1), this.GetItem(1)
+            ?.SetUIActive(!0), this.GetItem(2)
+            ?.SetUIActive(!1)) : (this.GetItem(0)
+            ?.SetUIActive(!0), this.GetItem(1)
+            ?.SetUIActive(!0), this.GetItem(2)
+            ?.SetUIActive(!0))
     }
     GetKeyEnable() {
         return this.OwnerLogic?.GetKeyEnable() ?? !1

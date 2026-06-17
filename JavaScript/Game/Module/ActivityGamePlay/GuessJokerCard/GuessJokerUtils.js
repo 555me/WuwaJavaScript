@@ -18,7 +18,9 @@ class GuessJokerUtils {
     static LogCardsGlobalIndex(e, r = "") {
         var a = [];
         for (const t of e) a.push(t.GetGlobalIndex());
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, r + ": cards index", ["globalIndexList", a.join(",")])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, r + ": cards index", ["globalIndexList", a
+            .join(",")
+        ])
     }
     static LogCardsIdList(e, r = "") {
         var a = [];
@@ -63,7 +65,8 @@ class GuessJokerUtils {
                 t = r.Id;
                 const o = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLastUsedPlotId(t);
                 let e = a;
-                r = (e = 0 === (e = void 0 !== o && 1 < a.length ? a.filter(e => e !== o) : e).length ? a : e)[Math.floor(Math.random() * e.length)];
+                r = (e = 0 === (e = void 0 !== o && 1 < a.length ? a.filter(e => e !== o) : e)
+                    .length ? a : e)[Math.floor(Math.random() * e.length)];
                 return ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerPlotConfig(r)
             }
         }
@@ -73,7 +76,8 @@ class GuessJokerUtils {
         if (!a) return 0;
         var t = a.GetHandCardsByPlayer(1),
             o = t.length,
-            s = a.GetHandCardsByPlayer(0).length,
+            s = a.GetHandCardsByPlayer(0)
+            .length,
             i = t.some(e => 1 === e.Type);
         let n = !1;
         0 < r && (t = a.GetCardDataById(r)) && (n = 1 === t.Type);
@@ -83,13 +87,15 @@ class GuessJokerUtils {
                 u = o > GuessJokerUtils.GetJokerParamConfig("GuessJokerBeChooseAiCardCount") ? 2 : 1;
                 break;
             case 2:
-                u = 0 === o || n ? 3 : o <= GuessJokerUtils.GetJokerParamConfig("GuessJokerBeDrawAiCardCount") && i ? 4 : 0;
+                u = 0 === o || n ? 3 : o <= GuessJokerUtils.GetJokerParamConfig("GuessJokerBeDrawAiCardCount") &&
+                    i ? 4 : 0;
                 break;
             case 3:
                 u = o > GuessJokerUtils.GetJokerParamConfig("GuessJokerDrawAiCardCount") ? 5 : 6;
                 break;
             case 4:
-                u = 0 === s || n ? 8 : s <= GuessJokerUtils.GetJokerParamConfig("GuessJokerDrawAiCardCount") ? 7 : 0;
+                u = 0 === s || n ? 8 : s <= GuessJokerUtils.GetJokerParamConfig("GuessJokerDrawAiCardCount") ? 7 :
+                0;
                 break;
             default:
                 u = 0
@@ -99,10 +105,13 @@ class GuessJokerUtils {
     static GetPlayerGetCardState(e) {
         var r = ModelManager_1.ModelManager.GuessJokerGamePlayModel;
         if (!r) return 12;
-        var a = r.GetHandCardsByPlayer(0).length,
-            t = r.GetHandCardsByPlayer(1).length;
+        var a = r.GetHandCardsByPlayer(0)
+            .length,
+            t = r.GetHandCardsByPlayer(1)
+            .length;
         let o = !1;
-        return 0 < e && (r = r.GetCardDataById(e)) && (o = 1 === r.Type), 0 === t || o ? 11 : a <= GuessJokerUtils.GetJokerParamConfig("GuessJokerBeDrawPlayerCardCount") ? 10 : 12
+        return 0 < e && (r = r.GetCardDataById(e)) && (o = 1 === r.Type), 0 === t || o ? 11 : a <= GuessJokerUtils
+            .GetJokerParamConfig("GuessJokerBeDrawPlayerCardCount") ? 10 : 12
     }
     static GetOtherPlayerType(e) {
         return 1 === e ? 0 : 1

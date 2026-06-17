@@ -21,10 +21,12 @@ class DestructibleItem {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsDestructibleItem(t, i) {
-        return (i || new DestructibleItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DestructibleItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDestructibleItem(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DestructibleItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DestructibleItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -40,15 +42,18 @@ class DestructibleItem {
     }
     attackerHitTimeScaleRatio(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
-        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     victimHitTimeScaleRatio(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new hit_time_scale_ratio_js_1.HitTimeScaleRatio)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     aimParts(t, i) {
         var e = this.bb.__offset(this.bb_pos, 14);
-        return e ? (i || new aim_part_js_1.AimPart).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new aim_part_js_1.AimPart)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     aimPartsLength() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -64,19 +69,23 @@ class DestructibleItem {
     }
     durabilityWorn(t) {
         var i = this.bb.__offset(this.bb_pos, 20);
-        return i ? (t || new durability_worn_js_1.DurabilityWorn).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new durability_worn_js_1.DurabilityWorn)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     durabilityStateConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 22);
-        return i ? (t || new durability_state_config_js_1.DurabilityStateConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new durability_state_config_js_1.DurabilityStateConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     hitPoint(t) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     destructionActions(t, i) {
         var e = this.bb.__offset(this.bb_pos, 26);
-        return e ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     destructionActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 26);
@@ -84,15 +93,18 @@ class DestructibleItem {
     }
     skillDamage(t) {
         var i = this.bb.__offset(this.bb_pos, 28);
-        return i ? (t || new skill_damage_js_1.SkillDamage).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new skill_damage_js_1.SkillDamage)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     elementDamage(t) {
         var i = this.bb.__offset(this.bb_pos, 30);
-        return i ? (t || new element_damage_js_1.ElementDamage).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new element_damage_js_1.ElementDamage)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     weaponDamage(t) {
         var i = this.bb.__offset(this.bb_pos, 32);
-        return i ? (t || new weapon_damage_js_1.WeaponDamage).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new weapon_damage_js_1.WeaponDamage)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     matchRoleOptionType(t) {
         var i = this.bb.__offset(this.bb_pos, 34);
@@ -104,7 +116,9 @@ class DestructibleItem {
     }
     matchRoleOptionTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 34);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     matchRoleOption(t, i) {
         var e = this.bb.__offset(this.bb_pos, 36);

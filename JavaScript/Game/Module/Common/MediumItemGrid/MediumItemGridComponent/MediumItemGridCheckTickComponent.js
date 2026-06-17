@@ -16,18 +16,23 @@ class MediumItemGridCheckTickComponent extends MediumItemGridComponent_1.MediumI
     }
     OnRefresh(e) {
         var t = e.IsCheckTick;
-        void 0 !== t && (this.SetActive(t), void 0 !== (t = e.HexColor) && this.SetSpriteColor(t), void 0 !== (t = e.Alpha) && this.SetSpriteAlpha(t), void 0 !== (t = e.TickHexColor)) && this.SetSpriteTickColor(t)
+        void 0 !== t && (this.SetActive(t), void 0 !== (t = e.HexColor) && this.SetSpriteColor(t), void 0 !== (
+                t = e.Alpha) && this.SetSpriteAlpha(t), void 0 !== (t = e.TickHexColor)) && this
+            .SetSpriteTickColor(t)
     }
     SetSpriteColor(e) {
         e = UE.Color.FromHex(e);
-        this.GetSprite(0).SetColor(e)
+        this.GetSprite(0)
+            .SetColor(e)
     }
     SetSpriteAlpha(e) {
-        this.GetSprite(0).SetAlpha(e)
+        this.GetSprite(0)
+            .SetAlpha(e)
     }
     SetSpriteTickColor(e) {
         e = UE.Color.FromHex(e);
-        this.GetSprite(1).SetColor(e)
+        this.GetSprite(1)
+            .SetColor(e)
     }
     GetLayoutLevel() {
         return 1

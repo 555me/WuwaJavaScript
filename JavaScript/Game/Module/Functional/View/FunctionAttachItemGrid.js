@@ -16,7 +16,8 @@ class FunctionAttachItemGrid extends AutoAttachItem_1.AutoAttachItem {
         t && (this.Layout?.SetNeedAnim(this.P7t), this.Layout?.RebuildLayoutByDataNew(t), this.P7t = !1)
     }
     OnSelect() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FunctionGridSelected, this.GetCurrentShowItemIndex())
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FunctionGridSelected, this
+            .GetCurrentShowItemIndex())
     }
     OnUnSelect() {}
     OnMoveItem() {}
@@ -27,7 +28,8 @@ class FunctionAttachItemGrid extends AutoAttachItem_1.AutoAttachItem {
         ]
     }
     OnStart() {
-        this.Layout = new GenericLayoutNew_1.GenericLayoutNew(this.GetLayoutBase(0), (t, e, n) => this.x7t(t, e, n), this.GetItem(1))
+        this.Layout = new GenericLayoutNew_1.GenericLayoutNew(this.GetLayoutBase(0), (t, e, n) => this.x7t(t, e,
+            n), this.GetItem(1))
     }
     x7t(t, e, n) {
         e = new FunctionItem_1.FunctionItem(e);

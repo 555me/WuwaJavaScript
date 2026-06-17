@@ -12,14 +12,17 @@ class NpcDeathInteract {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsNpcDeathInteract(t, e) {
-        return (e || new NpcDeathInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new NpcDeathInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcDeathInteract(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NpcDeathInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NpcDeathInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     montage(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (t || new montage_id_js_1.MontageId).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new montage_id_js_1.MontageId)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     materialDa(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -38,7 +41,8 @@ class NpcDeathInteract {
         return t.endObject()
     }
     static createNpcDeathInteract(t, e, a) {
-        return NpcDeathInteract.startNpcDeathInteract(t), NpcDeathInteract.addMontage(t, e), NpcDeathInteract.addMaterialDa(t, a), NpcDeathInteract.endNpcDeathInteract(t)
+        return NpcDeathInteract.startNpcDeathInteract(t), NpcDeathInteract.addMontage(t, e), NpcDeathInteract
+            .addMaterialDa(t, a), NpcDeathInteract.endNpcDeathInteract(t)
     }
 }
 exports.NpcDeathInteract = NpcDeathInteract;

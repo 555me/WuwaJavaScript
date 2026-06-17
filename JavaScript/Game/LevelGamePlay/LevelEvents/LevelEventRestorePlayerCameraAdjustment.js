@@ -17,10 +17,18 @@ class LevelEventRestorePlayerCameraAdjustment extends LevelGeneralBase_1.LevelEv
     }
     ExecuteNew(e, r) {
         e || this.FinishExecute(!1);
-        var t, a, n, s = (this.OPt = e)?.SubScreenKey ?? "",
+        var t, a, n, s = (this.OPt = e)
+            ?.SubScreenKey ?? "",
             o = StringUtils_1.StringUtils.IsNothing(s) ? CameraModel_1.MAIN_CAMERA : s,
             i = ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel(o);
-        i ? ((t = Global_1.Global.BaseCharacter) && e?.ResetFocus && (a = e.ResetFocus.FadeInTime, n = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.ResetFocus.FadeInCurve), t.GetEntityNoBlueprint().GetComponent(36).ResetPitch(a, n, !0, 0, o)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 57, "离开相机调整", ["subScreenParam", s], ["subScreenKey", o]), i.FightCamera.LogicComponent.RestoreCameraFromAdjust(e?.ResetFocus?.FadeInTime)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 57, "离开相机调整失败，因为非法的副屏相机", ["subScreenKey", o]), this.FinishExecute(!1))
+        i ? ((t = Global_1.Global.BaseCharacter) && e?.ResetFocus && (a = e.ResetFocus.FadeInTime, n =
+                ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.ResetFocus.FadeInCurve), t
+                .GetEntityNoBlueprint()
+                .GetComponent(36)
+                .ResetPitch(a, n, !0, 0, o)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 57, "离开相机调整",
+                ["subScreenParam", s], ["subScreenKey", o]), i.FightCamera.LogicComponent
+            .RestoreCameraFromAdjust(e?.ResetFocus?.FadeInTime)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info(
+            "Event", 57, "离开相机调整失败，因为非法的副屏相机", ["subScreenKey", o]), this.FinishExecute(!1))
     }
     OnUpdateGuarantee() {
         var e = {
@@ -29,7 +37,8 @@ class LevelEventRestorePlayerCameraAdjustment extends LevelGeneralBase_1.LevelEv
                 SubScreenKey: this.OPt?.SubScreenKey ?? ""
             }
         };
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemGuaranteeAction, this.Type, this.BaseContext, e, !0)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemGuaranteeAction, this.Type, this.BaseContext,
+            e, !0)
     }
 }
 exports.LevelEventRestorePlayerCameraAdjustment = LevelEventRestorePlayerCameraAdjustment;

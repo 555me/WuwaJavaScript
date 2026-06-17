@@ -4,12 +4,16 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PlotTextWriterComponent = void 0;
 class PlotTextWriterComponent {
     constructor() {
-        this.jsi = void 0, this.pZ1 = void 0, this.kRC = void 0, this.sye = !1, this.Gjr = !1, this.qRC = void 0, this.Ggp = void 0, this.OnTweenComplete = () => {
-            this.OnTextWriterAnimComplete()
-        }
+        this.jsi = void 0, this.pZ1 = void 0, this.kRC = void 0, this.sye = !1, this.Gjr = !1, this.qRC = void 0,
+            this.Ggp = void 0, this.OnTweenComplete = () => {
+                this.OnTextWriterAnimComplete()
+            }
     }
     Init(t) {
-        this.pZ1 = t.TextAnimComp, this.kRC = t.TweenComp, this.jsi = t.TextComponent, this.qRC = t.OnAnimCompleteDelegate, this.Ggp = t.OnStopDelegate, this.kRC?.GetPlayTween()?.GetTweener()?.OnCompleteCallBack.Bind(this.OnTweenComplete)
+        this.pZ1 = t.TextAnimComp, this.kRC = t.TweenComp, this.jsi = t.TextComponent, this.qRC = t
+            .OnAnimCompleteDelegate, this.Ggp = t.OnStopDelegate, this.kRC?.GetPlayTween()
+            ?.GetTweener()
+            ?.OnCompleteCallBack.Bind(this.OnTweenComplete)
     }
     SetPlayDuration(t) {
         var i = this.kRC?.GetPlayTween();
@@ -34,10 +38,14 @@ class PlotTextWriterComponent {
         this.GRC(), this.pZ1 = void 0, this.kRC = void 0
     }
     ORC() {
-        this.kRC?.GetPlayTween()?.GetTweener()?.OnCompleteCallBack.Bind(this.OnTweenComplete)
+        this.kRC?.GetPlayTween()
+            ?.GetTweener()
+            ?.OnCompleteCallBack.Bind(this.OnTweenComplete)
     }
     GRC() {
-        this.kRC?.GetPlayTween()?.GetTweener()?.OnCompleteCallBack.Unbind()
+        this.kRC?.GetPlayTween()
+            ?.GetTweener()
+            ?.OnCompleteCallBack.Unbind()
     }
     OnTextWriterAnimComplete() {
         this.sye = !1, this.Gjr = !1, this.GRC(), this.qRC?.()

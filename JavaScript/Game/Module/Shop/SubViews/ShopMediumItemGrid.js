@@ -23,7 +23,8 @@ class ShopMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItem
         }, this.Apply(t))
     }
     OnSelected(e) {
-        ModelManager_1.ModelManager.ShopModel.OpenItemInfo = this.ItemInfo, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenItemInfo), this.SetSelected(!0, !1)
+        ModelManager_1.ModelManager.ShopModel.OpenItemInfo = this.ItemInfo, EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.OpenItemInfo), this.SetSelected(!0, !1)
     }
     OnDeselected(e) {
         this.SetSelected(!1, !1)

@@ -11,7 +11,8 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     ShopItemFullInfo_1 = require("./SubViews/ShopItemFullInfo");
 class ShopModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.OpenItemInfo = void 0, this.cMo = void 0, this.Qre = "", this.InteractTarget = 0, this.CurrentInteractCreatureDataLongId = void 0
+        super(...arguments), this.OpenItemInfo = void 0, this.cMo = void 0, this.Qre = "", this.InteractTarget =
+            0, this.CurrentInteractCreatureDataLongId = void 0
     }
     get VersionId() {
         return this.Qre
@@ -37,7 +38,8 @@ class ShopModel extends ModelBase_1.ModelBase {
     }
     UpdateShopData(e) {
         let t = this.GetShopInfo(e.tjn);
-        t ? (t.UpdateRefreshTime(e.Lxs), t.UpdateShopItemList(e.eGs)) : (t = new ShopDefine_1.Shop(e), this.cMo.set(e.tjn, t)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShopUpdate, e.tjn)
+        t ? (t.UpdateRefreshTime(e.Lxs), t.UpdateShopItemList(e.eGs)) : (t = new ShopDefine_1.Shop(e), this.cMo
+            .set(e.tjn, t)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShopUpdate, e.tjn)
     }
     UpdateItemData(e) {
         var t = this.GetShopItem(e.tjn, e.s5n);
@@ -56,7 +58,10 @@ class ShopModel extends ModelBase_1.ModelBase {
                 var n = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(r.L8n);
                 n && (n = new ShopItemFullInfo_1.ShopItemFullInfo(n, r, e), o.push(n))
             }
-            o.sort((e, t) => e.IsInteractive() !== t.IsInteractive() ? e.IsInteractive() ? -1 : 1 : e.IsUnlocked() !== t.IsUnlocked() ? e.IsUnlocked() ? 1 : -1 : e.IsOutOfStock() !== t.IsOutOfStock() ? e.IsOutOfStock() ? 1 : -1 : e.SortIndex !== t.SortIndex ? e.SortIndex - t.SortIndex : e.Id <= t.Id ? -1 : 1)
+            o.sort((e, t) => e.IsInteractive() !== t.IsInteractive() ? e.IsInteractive() ? -1 : 1 : e
+                .IsUnlocked() !== t.IsUnlocked() ? e.IsUnlocked() ? 1 : -1 : e.IsOutOfStock() !== t
+                .IsOutOfStock() ? e.IsOutOfStock() ? 1 : -1 : e.SortIndex !== t.SortIndex ? e.SortIndex - t
+                .SortIndex : e.Id <= t.Id ? -1 : 1)
         }
         return o
     }

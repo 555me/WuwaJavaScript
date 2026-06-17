@@ -7,14 +7,15 @@ const EventDefine_1 = require("../../Common/Event/EventDefine"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     UiControllerBase_1 = require("../../Ui/Base/UiControllerBase");
 class InteractionController extends UiControllerBase_1.UiControllerBase {
-    static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LocalStorageInitPlayerId, this.M_i)
-    }
-    static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LocalStorageInitPlayerId, this.M_i)
-    }
-}(exports.InteractionController = InteractionController).M_i = () => {
-    var e = ModelManager_1.ModelManager.InteractionModel;
-    e.LoadInteractGuideData(), e.LoadAutoInteractionGuideAppearCount()
-};
+        static OnAddEvents() {
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LocalStorageInitPlayerId, this.M_i)
+        }
+        static OnRemoveEvents() {
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LocalStorageInitPlayerId, this.M_i)
+        }
+    }(exports.InteractionController = InteractionController)
+    .M_i = () => {
+        var e = ModelManager_1.ModelManager.InteractionModel;
+        e.LoadInteractGuideData(), e.LoadAutoInteractionGuideAppearCount()
+    };
 //# sourceMappingURL=InteractionController.js.map

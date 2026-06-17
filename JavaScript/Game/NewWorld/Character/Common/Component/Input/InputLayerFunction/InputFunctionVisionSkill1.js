@@ -48,11 +48,13 @@ class CharacterResponseInputDisableHandler extends DisableHandler {
 }
 class PositionStateDisableHandler extends DisableHandler {
     ShouldStop(e) {
-        var n = e.Entity.GetComponent(114)?.PositionState;
+        var n = e.Entity.GetComponent(114)
+            ?.PositionState;
         switch (e.SkillId) {
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE:
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE_AUTOPILOT:
-                return n !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground && n !== CharacterUnifiedStateTypes_1.ECharPositionState.Air;
+                return n !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground && n !==
+                    CharacterUnifiedStateTypes_1.ECharPositionState.Air;
             case InputDefine_1.SKILL_ID_SUMMON_PARK_MOTOCYCLE:
                 return n !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground;
             default:
@@ -74,11 +76,14 @@ class TagDisableHandler extends DisableHandler {
         return !1
     }
 }
-TagDisableHandler.xpg = [1996802261, 229891237], TagDisableHandler.Okg = [...TagDisableHandler.xpg, -1178928415, 283451623, -2112257652, 1950824539, 1949638808];
+TagDisableHandler.xpg = [1996802261, 229891237], TagDisableHandler.Okg = [...TagDisableHandler.xpg, -1178928415,
+    283451623, -2112257652, 1950824539, 1949638808
+];
 class EntityDisableHandler extends DisableHandler {
     ShouldStop(e) {
         var n = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(),
-            i = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(n, "Motorcycle")?.Entity?.GetComponent(269);
+            i = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(n, "Motorcycle")
+            ?.Entity?.GetComponent(269);
         switch (e.SkillId) {
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE:
             case InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE_AUTOPILOT:
@@ -92,11 +97,16 @@ class EntityDisableHandler extends DisableHandler {
 }
 class OnlineDisableHandler extends DisableHandler {
     ShouldStop(e) {
-        return e.SkillId === InputDefine_1.SKILL_ID_SUMMON_PARK_MOTOCYCLE && ModelManager_1.ModelManager.GameModeModel.IsMulti
+        return e.SkillId === InputDefine_1.SKILL_ID_SUMMON_PARK_MOTOCYCLE && ModelManager_1.ModelManager
+            .GameModeModel.IsMulti
     }
 }
 const motorcycleDisableChain = new MotorFunctionDisableHandler,
-    SOAR_HEIGHT_LIMIT = (motorcycleDisableChain.SetNext(new CharacterResponseInputDisableHandler).SetNext(new PositionStateDisableHandler).SetNext(new TagDisableHandler).SetNext(new EntityDisableHandler).SetNext(new OnlineDisableHandler), 650),
+    SOAR_HEIGHT_LIMIT = (motorcycleDisableChain.SetNext(new CharacterResponseInputDisableHandler)
+        .SetNext(new PositionStateDisableHandler)
+        .SetNext(new TagDisableHandler)
+        .SetNext(new EntityDisableHandler)
+        .SetNext(new OnlineDisableHandler), 650),
     soarLandDetectOffset = new UE.VectorDouble(1100, 0, -500),
     ROLE_ID_CALBRENA = 1208,
     PROFILE_KEY = "SoarEnterDetect",
@@ -104,7 +114,12 @@ const motorcycleDisableChain = new MotorFunctionDisableHandler,
 
 function visionSkill1TraceDetectHasGround(e) {
     var n, e = e.GetComponent(3);
-    return !!e && ((n = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace()).WorldContextObject = e.Actor, n.Radius = e.ScaledRadius, TraceElementCommon_1.TraceElementCommon.SetStartLocation(n, e.FloorLocation), tmpVector.FromUeVector(e.ActorTransform.TransformVectorNoScale(soarLandDetectOffset)), tmpVector.AdditionEqual(e.FloorLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(n, tmpVector), n.ActorsToIgnore.Empty(), TraceElementCommon_1.TraceElementCommon.ShapeTrace(e.Actor.CapsuleComponent, n, PROFILE_KEY, PROFILE_KEY))
+    return !!e && ((n = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace())
+        .WorldContextObject = e.Actor, n.Radius = e.ScaledRadius, TraceElementCommon_1.TraceElementCommon
+        .SetStartLocation(n, e.FloorLocation), tmpVector.FromUeVector(e.ActorTransform.TransformVectorNoScale(
+            soarLandDetectOffset)), tmpVector.AdditionEqual(e.FloorLocation), TraceElementCommon_1
+        .TraceElementCommon.SetEndLocation(n, tmpVector), n.ActorsToIgnore.Empty(), TraceElementCommon_1
+        .TraceElementCommon.ShapeTrace(e.Actor.CapsuleComponent, n, PROFILE_KEY, PROFILE_KEY))
 }
 
 function isFollowerDisable(e) {
@@ -117,14 +132,21 @@ function visionSkill1Function(e) {
         var i = n.CharacterActorComponent?.Entity;
         if (i) {
             var r = i.GetComponent(221);
-            if (r && r.Valid && i.GetComponent(50)?.CanResponseInput() && !r.HasTag(-2100129479)) {
+            if (r && r.Valid && i.GetComponent(50)
+                ?.CanResponseInput() && !r.HasTag(-2100129479)) {
                 var t = (0, InputFunctionCommon_1.createInputCommandFromDataTable)(i.Id, 7, 1);
                 if (t) return t;
                 if (r.HasTag(-376090703)) {
-                    if (i.GetComponent(192)?.IsOnGroundOrOnWater()) return (0, InputFunctionCommon_1.createSkillCommand)(i, InputDefine_1.SKILL_ID_YUANNIAOZE_TORNADO)
+                    if (i.GetComponent(192)
+                        ?.IsOnGroundOrOnWater()) return (0, InputFunctionCommon_1.createSkillCommand)(i, InputDefine_1
+                        .SKILL_ID_YUANNIAOZE_TORNADO)
                 } else {
-                    if (r.HasTag(-1652473093)) return r.HasTag(2081853303) ? (0, InputFunctionCommon_1.createSkillCommand)(i, InputDefine_1.SKILL_ID_CHENGXIAOSHAN_TIMEDILATION_STOP) : (0, InputFunctionCommon_1.createSkillCommand)(i, InputDefine_1.SKILL_ID_CHENGXIAOSHAN_TIMEDILATION);
-                    if (r.HasTag(-648597304)) return isFollowerDisable(r) ? void 0 : (0, InputFunctionCommon_1.createSkillCommand)(i, InputDefine_1.SKILL_ID_FOLLOWSHOOTER_AIM_START)
+                    if (r.HasTag(-1652473093)) return r.HasTag(2081853303) ? (0, InputFunctionCommon_1
+                        .createSkillCommand)(i, InputDefine_1.SKILL_ID_CHENGXIAOSHAN_TIMEDILATION_STOP) : (0,
+                        InputFunctionCommon_1.createSkillCommand)(i, InputDefine_1
+                        .SKILL_ID_CHENGXIAOSHAN_TIMEDILATION);
+                    if (r.HasTag(-648597304)) return isFollowerDisable(r) ? void 0 : (0, InputFunctionCommon_1
+                        .createSkillCommand)(i, InputDefine_1.SKILL_ID_FOLLOWSHOOTER_AIM_START)
                 }
                 t = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId;
                 if (t) {
@@ -132,14 +154,18 @@ function visionSkill1Function(e) {
                     var l = PhantomUtil_1.PhantomUtil.GetVisionData(t);
                     if ((e = l && 2 === l.类型 ? l.技能ID : e) === InputDefine_1.SKILL_ID_HOOK) {
                         var l = n.CharacterActorComponent.CreatureData.GetPbDataId();
-                        if (ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(l) === ROLE_ID_CALBRENA && r.HasTag(-869438579)) e = InputDefine_1.SKILL_ID_FLYING_FEATHER;
+                        if (ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(l) === ROLE_ID_CALBRENA && r.HasTag(-
+                                869438579)) e = InputDefine_1.SKILL_ID_FLYING_FEATHER;
                         else if (r.HasTag(-1526637662)) e = InputDefine_1.SKILL_ID_XA_KITE;
                         else if (r.HasTag(-1771378495)) e = InputDefine_1.SKILL_ID_XA_MOVABLE;
                         else if (r.HasTag(-677422311)) e = InputDefine_1.SKILL_ID_ROLE_EJECT_START;
-                        else if (i.GetComponent(110)?.CanActivateFixHook()) e = r.HasTag(-1958756056) ? InputDefine_1.SKILL_ID_FIX_HOOK_2 : InputDefine_1.SKILL_ID_FIX_HOOK_1;
+                        else if (i.GetComponent(110)
+                            ?.CanActivateFixHook()) e = r.HasTag(-1958756056) ? InputDefine_1.SKILL_ID_FIX_HOOK_2 :
+                            InputDefine_1.SKILL_ID_FIX_HOOK_1;
                         else {
                             if (r.HasTag(-1009010563)) return;
-                            if (r.HasTag(-1002623896)) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ExploreToolsDisable011007");
+                            if (r.HasTag(-1002623896)) return void ControllerHolder_1.ControllerHolder
+                                .GenericPromptController.ShowPromptByCode("ExploreToolsDisable011007");
                             if (r.HasTag(-833935142)) return
                         }
                     } else if (e === InputDefine_1.SKILL_ID_SHOW_VISION_ENTRY) {
@@ -150,7 +176,9 @@ function visionSkill1Function(e) {
                         else if (r.HasTag(504239013) || !r.HasTag(1193763416)) return
                     } else if (e === InputDefine_1.SKILL_ID_FOLLOWSHOOTER_AIM_START) {
                         if (!r.HasTag(-405107291)) {
-                            if (r.HasTag(-1488322179) || r.HasTag(-1036349300)) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ExploreToolsShooterDisable");
+                            if (r.HasTag(-1488322179) || r.HasTag(-1036349300)) return void ControllerHolder_1
+                                .ControllerHolder.GenericPromptController.ShowPromptByCode(
+                                    "ExploreToolsShooterDisable");
                             if (isFollowerDisable(r)) return
                         }
                     } else if (e === InputDefine_1.SKILL_ID_XA) {
@@ -159,23 +187,42 @@ function visionSkill1Function(e) {
                             Mode: 3,
                             Context: "[visionSkill1Function]"
                         });
-                        l = i.GetComponent(66)?.CheckSoarAllowed();
-                        if (!l?.[0]) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 39, "Soar not allowed", ["Reason", l?.[1]]), void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002");
-                        if (r.HasTag(1996802261)) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002");
-                        n = i.GetComponent(114)?.PositionState;
+                        l = i.GetComponent(66)
+                            ?.CheckSoarAllowed();
+                        if (!l?.[0]) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 39, "Soar not allowed", [
+                            "Reason", l?.[1]
+                        ]), void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                            "Flying_Tip_002");
+                        if (r.HasTag(1996802261)) return void ScrollingTipsController_1.ScrollingTipsController
+                            .ShowTipsByTextId("Flying_Tip_002");
+                        n = i.GetComponent(114)
+                            ?.PositionState;
                         if (n === CharacterUnifiedStateTypes_1.ECharPositionState.Air) {
-                            l = i.GetComponent(50)?.GetHeightAboveGround(SOAR_HEIGHT_LIMIT);
-                            if ((!l || l < SOAR_HEIGHT_LIMIT) && visionSkill1TraceDetectHasGround(i)) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip")
+                            l = i.GetComponent(50)
+                                ?.GetHeightAboveGround(SOAR_HEIGHT_LIMIT);
+                            if ((!l || l < SOAR_HEIGHT_LIMIT) && visionSkill1TraceDetectHasGround(i))
+                            return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                                    "Flying_Tip")
                         } else {
-                            if (n !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002");
+                            if (n !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground)
+                            return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                                    "Flying_Tip_002");
                             e = InputDefine_1.SKILL_ID_XA_GROUND
                         }
-                    } else if (e === InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE || e === InputDefine_1.SKILL_ID_SUMMON_PARK_MOTOCYCLE || e === InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE_AUTOPILOT) {
-                        if (motorcycleDisableChain.Stop(new InputFunctionContext(i, e))) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002")
-                    } else if (t === SpecialSkillAimisi_1.AIMISI_MORPH_EXPLORE_SKILL_ID && (!r.HasTag(225676701) || r.HasTag(1175208527))) return;
+                    } else if (e === InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE || e === InputDefine_1
+                        .SKILL_ID_SUMMON_PARK_MOTOCYCLE || e === InputDefine_1.SKILL_ID_SUMMON_MOTOCYCLE_AUTOPILOT) {
+                        if (motorcycleDisableChain.Stop(new InputFunctionContext(i, e)))
+                        return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                                "Flying_Tip_002")
+                    } else if (t === SpecialSkillAimisi_1.AIMISI_MORPH_EXPLORE_SKILL_ID && (!r.HasTag(225676701) || r
+                            .HasTag(1175208527))) return;
                     if (0 !== e) {
-                        if (ModelManager_1.ModelManager.ExploreSkillFlagModel.GetExploreSkillFlagEnable(e)) return l = i?.GetComponent(60), ModelManager_1.ModelManager.RouletteModel.TrySendExploreToolGeneralUseLogData(t, e, l?.FocusTarget?.EntityConfigId), (0, InputFunctionCommon_1.createSkillCommand)(i, e);
-                        ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ExploreTeleporterBan")
+                        if (ModelManager_1.ModelManager.ExploreSkillFlagModel.GetExploreSkillFlagEnable(e)) return l = i
+                            ?.GetComponent(60), ModelManager_1.ModelManager.RouletteModel
+                            .TrySendExploreToolGeneralUseLogData(t, e, l?.FocusTarget?.EntityConfigId), (0,
+                                InputFunctionCommon_1.createSkillCommand)(i, e);
+                        ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(
+                            "ExploreTeleporterBan")
                     }
                 }
             }
@@ -188,12 +235,14 @@ function visionSkill1OnPress(e) {
 }
 
 function visionSkill1OnRelease(e) {
-    if (Info_1.Info.IsInTouch() && !UiBlueprintFunctionLibrary_1.default.IsLongPressExploreButton()) return visionSkill1Function(e)
+    if (Info_1.Info.IsInTouch() && !UiBlueprintFunctionLibrary_1.default.IsLongPressExploreButton())
+    return visionSkill1Function(e)
 }
 
 function getVisionSkill1SkillId() {
     var e = visionSkill1Function(0);
     if (e) return e.IntValue
 }
-exports.visionSkill1OnPress = visionSkill1OnPress, exports.visionSkill1OnRelease = visionSkill1OnRelease, exports.getVisionSkill1SkillId = getVisionSkill1SkillId;
+exports.visionSkill1OnPress = visionSkill1OnPress, exports.visionSkill1OnRelease = visionSkill1OnRelease, exports
+    .getVisionSkill1SkillId = getVisionSkill1SkillId;
 //# sourceMappingURL=InputFunctionVisionSkill1.js.map

@@ -30,19 +30,23 @@ class MotorFightRank {
         return this.buffgatenum()
     }
     get CollectionItem() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.collectionitemLength(), this.collectionitemKey, this.collectionitemValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.collectionitemLength(), this.collectionitemKey, this
+            .collectionitemValue, this)
     }
     collectionitemKey(t) {
-        return this.collectionitem(t)?.key()
+        return this.collectionitem(t)
+            ?.key()
     }
     collectionitemValue(t) {
-        return this.collectionitem(t)?.value()
+        return this.collectionitem(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsMotorFightRank(t, i) {
-        return (i || new MotorFightRank).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new MotorFightRank)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -77,7 +81,8 @@ class MotorFightRank {
     }
     collectionitem(t, i) {
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     collectionitemLength() {
         var t = this.J7.__offset(this.z7, 18);

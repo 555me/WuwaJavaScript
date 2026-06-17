@@ -12,10 +12,12 @@ class SetExploreState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetExploreState(t, e) {
-        return (e || new SetExploreState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetExploreState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetExploreState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetExploreState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetExploreState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     configType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class SetExploreState {
         return t.endObject()
     }
     static createSetExploreState(t, e, r) {
-        return SetExploreState.startSetExploreState(t), SetExploreState.addConfigType(t, e), SetExploreState.addConfig(t, r), SetExploreState.endSetExploreState(t)
+        return SetExploreState.startSetExploreState(t), SetExploreState.addConfigType(t, e), SetExploreState
+            .addConfig(t, r), SetExploreState.endSetExploreState(t)
     }
 }
 exports.SetExploreState = SetExploreState;

@@ -14,18 +14,24 @@ class GameplayCueManipulateInteract extends GameplayCueBase_1.GameplayCueBase {
     OnTick(e) {}
     OnCreate() {
         var e, t = this.GetTargetPosition();
-        t && (e = !(0 < (e = this.CueConfig.Parameters).length) || 0 === Number(e[0]), this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), t, this.CueConfig.Resources, e))
+        t && (e = !(0 < (e = this.CueConfig.Parameters)
+                .length) || 0 === Number(e[0]), this.$$o = GameplayCueHookCommonItem_1
+            .GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this
+                .CueConfig.Socket), t, this.CueConfig.Resources, e))
     }
     OnDestroy() {
         this.$$o && (this.$$o.Destroy(), this.$$o = void 0)
     }
     GetTargetPosition() {
-        return this.Isf()?.GetTargetLocation()?.ToUeVector()
+        return this.Isf()
+            ?.GetTargetLocation()
+            ?.ToUeVector()
     }
     Isf() {
         var e = this.EntityHandle.Entity,
             t = e.GetComponent(73);
-        return t || (e.GetComponent(239) ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(73) : void 0)
+        return t || (e.GetComponent(239) ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity
+            ?.GetComponent(73) : void 0)
     }
 }
 exports.GameplayCueManipulateInteract = GameplayCueManipulateInteract;

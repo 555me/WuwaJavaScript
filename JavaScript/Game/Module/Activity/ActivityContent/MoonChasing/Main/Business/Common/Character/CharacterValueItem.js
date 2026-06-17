@@ -18,17 +18,23 @@ class CharacterValueItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.OriginalProgressWidth = this.GetSprite(1).Width, this.GetSprite(2).SetFillAmount(0)
+        this.OriginalProgressWidth = this.GetSprite(1)
+            .Width, this.GetSprite(2)
+            .SetFillAmount(0)
     }
     Refresh(e) {
-        this.GetText(0).SetText(e.CurrentValue.toString()), this.RefreshProgress(e.CurrentValue, e.MaxValue), this.RefreshSprite(e.Id)
+        this.GetText(0)
+            .SetText(e.CurrentValue.toString()), this.RefreshProgress(e.CurrentValue, e.MaxValue), this
+            .RefreshSprite(e.Id)
     }
     RefreshCurrentValue(e) {
-        this.GetText(0).SetText(e.toString())
+        this.GetText(0)
+            .SetText(e.toString())
     }
     RefreshProgress(e, r) {
         e = this.OriginalProgressWidth * (e < r ? e / r : 1);
-        this.GetSprite(1)?.SetWidth(e)
+        this.GetSprite(1)
+            ?.SetWidth(e)
     }
     RefreshSprite(e) {
         e = ConfigManager_1.ConfigManager.BusinessConfig.GetCharacterConfig(e);
@@ -36,11 +42,14 @@ class CharacterValueItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RefreshProgressAdd(e, r) {
         e /= r;
-        this.GetSprite(2).SetFillAmount(e)
+        this.GetSprite(2)
+            .SetFillAmount(e)
     }
     SetLightProgressWidth() {
-        var e = this.GetSprite(1).GetWidth();
-        this.GetSprite(3)?.SetWidth(e)
+        var e = this.GetSprite(1)
+            .GetWidth();
+        this.GetSprite(3)
+            ?.SetWidth(e)
     }
 }
 exports.CharacterValueItem = CharacterValueItem;

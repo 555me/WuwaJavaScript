@@ -12,10 +12,12 @@ class ShowCenterText {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsShowCenterText(t, e) {
-        return (e || new ShowCenterText).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ShowCenterText)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsShowCenterText(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ShowCenterText).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ShowCenterText)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     textId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -35,7 +37,8 @@ class ShowCenterText {
     }
     textStyle(t) {
         var e = this.bb.__offset(this.bb_pos, 12);
-        return e ? (t || new text_style_js_1.TextStyle).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new text_style_js_1.TextStyle)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     bgImageId(t) {
         var e = this.bb.__offset(this.bb_pos, 14);

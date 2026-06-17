@@ -14,7 +14,10 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     TrapDefenseLevelModeDataBase_1 = require("./TrapDefenseLevelModeDataBase");
 class TrapDefenseRougeModeData extends TrapDefenseLevelModeDataBase_1.TrapDefenseLevelModeDataBase {
     constructor() {
-        super(...arguments), this.BdDataList = [], this.BdDataListIgnoreZero = [], this.BdDataMap = new Map, this.BdBuffDataMap = new Map, this.BdBuffDataList = [], this.LastGetBdBuffData = void 0, this.IsCheckBdProgress = !1, this.CacheIsOpenMode = void 0, this.CacheUnlockBdBuffs = new Set, this.IsChangeCacheBdBuffs = !1
+        super(...arguments), this.BdDataList = [], this.BdDataListIgnoreZero = [], this.BdDataMap = new Map,
+            this.BdBuffDataMap = new Map, this.BdBuffDataList = [], this.LastGetBdBuffData = void 0, this
+            .IsCheckBdProgress = !1, this.CacheIsOpenMode = void 0, this.CacheUnlockBdBuffs = new Set, this
+            .IsChangeCacheBdBuffs = !1
     }
     Init() {
         this.I5u()
@@ -29,10 +32,15 @@ class TrapDefenseRougeModeData extends TrapDefenseLevelModeDataBase_1.TrapDefens
         this.BdDataList.sort((e, t) => e.Id - t.Id), this.BdDataListIgnoreZero.sort((e, t) => e.Id - t.Id)
     }
     InitLocalData() {
-        super.InitLocalData(), this.CacheIsOpenMode = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseRougeModeOpen), this.CacheUnlockBdBuffs = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseBdBuffUnlock) ?? new Set
+        super.InitLocalData(), this.CacheIsOpenMode = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.TrapDefenseRougeModeOpen), this.CacheUnlockBdBuffs = LocalStorage_1
+            .LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseBdBuffUnlock) ??
+            new Set
     }
     SaveCacheUnlockBdBuffs() {
-        this.IsChangeCacheBdBuffs && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseBdBuffUnlock, this.CacheUnlockBdBuffs), this.IsChangeCacheBdBuffs = !1)
+        this.IsChangeCacheBdBuffs && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.TrapDefenseBdBuffUnlock, this.CacheUnlockBdBuffs), this
+            .IsChangeCacheBdBuffs = !1)
     }
     GetBdDataListIsActive() {
         return this.BdDataList.filter(e => e.IsActive())
@@ -45,9 +53,10 @@ class TrapDefenseRougeModeData extends TrapDefenseLevelModeDataBase_1.TrapDefens
     }
     GetEndlessPassedMaxWaveTimes() {
         let t = 0;
-        return this.LevelDataList.filter(e => e.IsEndless).forEach(e => {
-            e.MaxFinishWaveTimes > t && (t = e.MaxFinishWaveTimes)
-        }), t
+        return this.LevelDataList.filter(e => e.IsEndless)
+            .forEach(e => {
+                e.MaxFinishWaveTimes > t && (t = e.MaxFinishWaveTimes)
+            }), t
     }
     GetUnlockTime() {
         let t = 1 / 0;
@@ -66,10 +75,17 @@ class TrapDefenseRougeModeData extends TrapDefenseLevelModeDataBase_1.TrapDefens
         return this.LevelDataList.some(e => e.IsReachOpenTime())
     }
     RedDotModeOpen() {
-        return void 0 !== this.CacheIsOpenMode ? this.CacheIsOpenMode : !!this.ModeIsOpen() && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseRougeModeOpen, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseRougeModeOpenSub, !0), this.CacheIsOpenMode = !0)
+        return void 0 !== this.CacheIsOpenMode ? this.CacheIsOpenMode : !!this.ModeIsOpen() && (LocalStorage_1
+            .LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseRougeModeOpen, !
+                0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .TrapDefenseRougeModeOpenSub, !0), this.CacheIsOpenMode = !0)
     }
     CheckModeOpenRedDotState() {
-        return !!this.CacheIsOpenMode && (this.CacheIsOpenMode = !1, LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseRougeModeOpen, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateTrapDefenseRougeModeOpen), ActivityControllerHolder_1.ActivityControllerHolder.ActivityTrapDefenseController?.RefreshActivityRedDot(), !0)
+        return !!this.CacheIsOpenMode && (this.CacheIsOpenMode = !1, LocalStorage_1.LocalStorage.SetPlayer(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseRougeModeOpen, !1), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateTrapDefenseRougeModeOpen),
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityTrapDefenseController
+            ?.RefreshActivityRedDot(), !0)
     }
     GetLevelReachOpenTimeRedDotEventName() {
         return EventDefine_1.EEventName.RedDotUpdateTrapDefenseRougeModeLevelReachOpenTime
@@ -78,26 +94,35 @@ class TrapDefenseRougeModeData extends TrapDefenseLevelModeDataBase_1.TrapDefens
         return this.BdBuffDataList.some(e => e.IsUnlock && !this.CacheUnlockBdBuffs.has(e.Id))
     }
     CheckBdBuffUnlockRedDotState(e) {
-        return !!this.GetBdBuffNewTagState(e) && (this.IsChangeCacheBdBuffs = !0, this.CacheUnlockBdBuffs.add(e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateTrapDefenseBdBuffNewUnlock), ActivityControllerHolder_1.ActivityControllerHolder.ActivityTrapDefenseController?.RefreshActivityRedDot(), !0)
+        return !!this.GetBdBuffNewTagState(e) && (this.IsChangeCacheBdBuffs = !0, this.CacheUnlockBdBuffs.add(e
+                .Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .RedDotUpdateTrapDefenseBdBuffNewUnlock), ActivityControllerHolder_1
+            .ActivityControllerHolder.ActivityTrapDefenseController?.RefreshActivityRedDot(), !0)
     }
     GetBdBuffNewTagState(e) {
-        return !!e.IsUnlock && !ModelManager_1.ModelManager.TrapDefenseModel?.ViewModelBdSum.IsInstance && !this.CacheUnlockBdBuffs.has(e.Id)
+        return !!e.IsUnlock && !ModelManager_1.ModelManager.TrapDefenseModel?.ViewModelBdSum.IsInstance && !this
+            .CacheUnlockBdBuffs.has(e.Id)
     }
     IsShowRougeModeTipsToActivity() {
-        return !!this.CacheIsOpenMode && !!LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseRougeModeOpenSub)
+        return !!this.CacheIsOpenMode && !!LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.TrapDefenseRougeModeOpenSub)
     }
     CheckModeOpenSubState() {
         if (!this.CacheIsOpenMode) return !1;
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseRougeModeOpenSub, !1);
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .TrapDefenseRougeModeOpenSub, !1);
         var e = ModelManager_1.ModelManager.TrapDefenseModel.GetActivityId();
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e), !0
     }
     GetUnlockBdBuffSum() {
-        return this.BdBuffDataList.filter(e => e.IsUnlock).length
+        return this.BdBuffDataList.filter(e => e.IsUnlock)
+            .length
     }
     CheckBdBuffGetUpdate(e, t) {
         var a = this.BdBuffDataMap.get(e);
-        a && (a.SetActive(!0), a.SetLevel(t), a.IsStrengthenFinish() ? ModelManager_1.ModelManager.TrapDefenseModel?.OpenViewBdBuffStrengthen(e) : ModelManager_1.ModelManager.TrapDefenseModel?.OpenViewBdBuffNewGet(e))
+        a && (a.SetActive(!0), a.SetLevel(t), a.IsStrengthenFinish() ? ModelManager_1.ModelManager
+            .TrapDefenseModel?.OpenViewBdBuffStrengthen(e) : ModelManager_1.ModelManager.TrapDefenseModel
+            ?.OpenViewBdBuffNewGet(e))
     }
 }
 exports.TrapDefenseRougeModeData = TrapDefenseRougeModeData;

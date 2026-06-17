@@ -18,7 +18,8 @@ class LevelFlowEnterMovieMode extends LevelFlowActionBase_1.LevelFlowActionBase 
     OnExecute() {
         var e;
         void 0 === this.OPt ? this.FinishExecute(!1) : (e = {
-            BlendTime: this.OPt.BorderAnimDuration ?? CommonParamById_1.configCommonParamById.GetIntConfig("EnterMovieModeTimeThreshold") ?? 1,
+            BlendTime: this.OPt.BorderAnimDuration ?? CommonParamById_1.configCommonParamById
+                .GetIntConfig("EnterMovieModeTimeThreshold") ?? 1,
             MovieCameraConfig: this.OPt.MovieCameraConfig,
             DelayDuration: this.OPt.EnableFuncConfig?.DelayDuration,
             IsEnableEsc: this.OPt.EnableFuncConfig?.IsEnableEsc,
@@ -30,7 +31,9 @@ class LevelFlowEnterMovieMode extends LevelFlowActionBase_1.LevelFlowActionBase 
         const i = new CustomPromise_1.CustomPromise;
         ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(e, e => {
             i.SetResult()
-        }), o && ("BorderAnimFinished" === o.Type ? await i.Promise : "FixedTime" === o.Type && await TimerSystem_1.GameplayTimerSystem.Wait(o.Duration * TimeUtil_1.TimeUtil.InverseMillisecond)), this.FinishExecute(!0)
+        }), o && ("BorderAnimFinished" === o.Type ? await i.Promise : "FixedTime" === o.Type &&
+            await TimerSystem_1.GameplayTimerSystem.Wait(o.Duration * TimeUtil_1.TimeUtil
+                .InverseMillisecond)), this.FinishExecute(!0)
     }
 }
 exports.LevelFlowEnterMovieMode = LevelFlowEnterMovieMode;

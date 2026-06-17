@@ -12,10 +12,12 @@ class StopGuestUiAnimation {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsStopGuestUiAnimation(t, i) {
-        return (i || new StopGuestUiAnimation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new StopGuestUiAnimation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStopGuestUiAnimation(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new StopGuestUiAnimation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new StopGuestUiAnimation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class StopGuestUiAnimation {
     }
     stopGuestUiAnimationType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_stop_guest_ui_animation_type_js_1.UnionStopGuestUiAnimationType.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_stop_guest_ui_animation_type_js_1
+            .UnionStopGuestUiAnimationType.NONE
     }
     stopGuestUiAnimation(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,9 @@ class StopGuestUiAnimation {
         return t.endObject()
     }
     static createStopGuestUiAnimation(t, i, s, n) {
-        return StopGuestUiAnimation.startStopGuestUiAnimation(t), StopGuestUiAnimation.addType(t, i), StopGuestUiAnimation.addStopGuestUiAnimationType(t, s), StopGuestUiAnimation.addStopGuestUiAnimation(t, n), StopGuestUiAnimation.endStopGuestUiAnimation(t)
+        return StopGuestUiAnimation.startStopGuestUiAnimation(t), StopGuestUiAnimation.addType(t, i),
+            StopGuestUiAnimation.addStopGuestUiAnimationType(t, s), StopGuestUiAnimation.addStopGuestUiAnimation(t,
+                n), StopGuestUiAnimation.endStopGuestUiAnimation(t)
     }
 }
 exports.StopGuestUiAnimation = StopGuestUiAnimation;

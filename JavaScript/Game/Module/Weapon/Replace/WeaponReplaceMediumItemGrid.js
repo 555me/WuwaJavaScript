@@ -40,10 +40,11 @@ class WeaponReplaceMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
         if (1 === this.Source) {
             var e = e.IncId,
                 t = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo;
-            if (!t.GetWeaponCanUse(e, this.RoleId)) return t = t.GetWeaponOccupyRoleId(e, this.RoleId), e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t), {
-                TipText: ConfigManager_1.ConfigManager.TextConfig.GetMultiText("WheelTower_Occupy_Tip"),
-                IconPath: e.Card
-            }
+            if (!t.GetWeaponCanUse(e, this.RoleId)) return t = t.GetWeaponOccupyRoleId(e, this.RoleId), e =
+                ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t), {
+                    TipText: ConfigManager_1.ConfigManager.TextConfig.GetMultiText("WheelTower_Occupy_Tip"),
+                    IconPath: e.Card
+                }
         }
     }
 }

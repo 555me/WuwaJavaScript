@@ -18,7 +18,8 @@ class FurnitureSceneSlotData extends FurnitureSlotDataBase_1.FurnitureSlotDataBa
         t && (this.SlotTagId = t.FurnitureTag, this.ExcludedFurnitureIds = t.ExcludedFurnitureIds ?? [])
     }
     DeepCopy(t) {
-        super.DeepCopy(t), this.SlotEntityId = t.SlotEntityId, this.SubSlotDataList = t.SubSlotDataList.map(t => {
+        super.DeepCopy(t), this.SlotEntityId = t.SlotEntityId, this.SubSlotDataList = t.SubSlotDataList.map(
+        t => {
             var e = new FurnitureSubSlotData_1.FurnitureSubSlotData;
             return e.DeepCopy(t), e
         }), this.MapId = t.MapId
@@ -35,18 +36,21 @@ class FurnitureSceneSlotData extends FurnitureSlotDataBase_1.FurnitureSlotDataBa
     GetSceneSlotDiff(t) {
         let e = 0,
             r = 0;
-        this.PlacedFurnitureConfigId !== t.PlacedFurnitureConfigId && (e = this.PlacedFurnitureConfigId, r = t.PlacedFurnitureConfigId);
+        this.PlacedFurnitureConfigId !== t.PlacedFurnitureConfigId && (e = this.PlacedFurnitureConfigId, r = t
+            .PlacedFurnitureConfigId);
         var i = this.GetSubSlotDataList(),
             u = t.GetSubSlotDataList(),
             a = new Array(i.length),
             s = new Array(u.length);
         for (let t = 0; t < this.SubSlotDataList.length; t++) {
             var n, o = this.SubSlotDataList[t].GetPlacedFurnitureConfigId();
-            o <= 0 ? a[t] = 0 : t >= u.length ? a[t] = o : (n = u[t].GetPlacedFurnitureConfigId(), a[t] = o !== n ? o : 0)
+            o <= 0 ? a[t] = 0 : t >= u.length ? a[t] = o : (n = u[t].GetPlacedFurnitureConfigId(), a[t] = o !==
+                n ? o : 0)
         }
         for (let t = 0; t < u.length; t++) {
             var l, h = u[t].GetPlacedFurnitureConfigId();
-            h <= 0 ? s[t] = 0 : t >= i.length ? s[t] = h : (l = i[t].GetPlacedFurnitureConfigId(), s[t] = l !== h ? h : 0)
+            h <= 0 ? s[t] = 0 : t >= i.length ? s[t] = h : (l = i[t].GetPlacedFurnitureConfigId(), s[t] = l !==
+                h ? h : 0)
         }
         return {
             RootFurnitureToUnPlace: e,
@@ -62,7 +66,8 @@ class FurnitureSceneSlotData extends FurnitureSlotDataBase_1.FurnitureSlotDataBa
             for (let t = 0; t < r.length; t++) {
                 var i = r[t],
                     u = new FurnitureSubSlotData_1.FurnitureSubSlotData;
-                u.SetSlotData(this.SlotEntityId, e, t, i.FurnitureTag, i.ExcludedFurnitureIds ?? []), this.SubSlotDataList.push(u)
+                u.SetSlotData(this.SlotEntityId, e, t, i.FurnitureTag, i.ExcludedFurnitureIds ?? []), this
+                    .SubSlotDataList.push(u)
             }
     }
     UnPlaceFurniture() {

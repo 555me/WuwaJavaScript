@@ -14,11 +14,13 @@ const UE = require("ue"),
     ConfirmBoxButton_1 = require("./ConfirmBoxButton");
 class RacingBetsConfirmBoxView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ButtonList = [], this.Config = void 0, this.ConfirmBoxData = void 0, this.SelectedIndex = -1, this.ButtonComponentList = new Array, this.NXs = void 0, this.fea = void 0, this.OnClose = () => {
-            this.SelectedIndex = -1, this.ConfirmBoxButtonClick()
-        }, this.lyt = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.ButtonList = [], this.Config = void 0, this.ConfirmBoxData = void 0, this
+            .SelectedIndex = -1, this.ButtonComponentList = new Array, this.NXs = void 0, this.fea = void 0,
+            this.OnClose = () => {
+                this.SelectedIndex = -1, this.ConfirmBoxButtonClick()
+            }, this.lyt = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -36,23 +38,43 @@ class RacingBetsConfirmBoxView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetText(4).SetText(""), this.ButtonComponentList.push(this.GetButton(1)), this.ButtonComponentList.push(this.GetButton(2));
+        this.GetText(4)
+            .SetText(""), this.ButtonComponentList.push(this.GetButton(1)), this.ButtonComponentList.push(this
+                .GetButton(2));
         var t = this.OpenParam,
-            i = (this.ConfirmBoxData = t, this.Config = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(t.ConfigId), StringUtils_1.StringUtils.IsBlank(t.GetTitle()) ? ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetTitle(this.Config.Title) : t.GetTitle()),
-            i = (this.GetText(5).SetText(i), t.TextArgs || []);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.Config.Content, ...i), await this.InitButton(), this.ConfirmBoxData.ShowPowerItem && (this.fea = new PowerCurrencyItem_1.PowerCurrencyItem, await this.fea.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem"), this.fea.ShowWithoutText(ItemDefines_1.EItemId.OverPower), this.fea.RefreshAddButtonActive(), this.fea.SetActive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10066)), this.NXs = new PowerCurrencyItem_1.PowerCurrencyItem, await this.NXs.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem"))
+            i = (this.ConfirmBoxData = t, this.Config = ConfigManager_1.ConfigManager.ConfirmBoxConfig
+                .GetConfirmBoxConfig(t.ConfigId), StringUtils_1.StringUtils.IsBlank(t.GetTitle()) ?
+                ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetTitle(this.Config.Title) : t.GetTitle()),
+            i = (this.GetText(5)
+                .SetText(i), t.TextArgs || []);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.Config.Content, ...i), await this
+        .InitButton(), this.ConfirmBoxData.ShowPowerItem && (this.fea = new PowerCurrencyItem_1
+                .PowerCurrencyItem, await this.fea.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem"),
+                this.fea.ShowWithoutText(ItemDefines_1.EItemId.OverPower), this.fea.RefreshAddButtonActive(),
+                this.fea.SetActive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10066)), this.NXs =
+                new PowerCurrencyItem_1.PowerCurrencyItem, await this.NXs.CreateThenShowByResourceIdAsync(
+                    "UIItem_CommonCurrencyItem"))
     }
     OnStart() {
         var t = this.OpenParam.AttachView?.GetRootItem();
-        t && (this.ChildPopView?.GetPopViewOriginalActor().GetComponentByClass(UE.UIItem.StaticClass()))?.SetUIParent(t)
+        t && (this.ChildPopView?.GetPopViewOriginalActor()
+                .GetComponentByClass(UE.UIItem.StaticClass()))
+            ?.SetUIParent(t)
     }
     OnBeforeShow() {
-        this.ChildPopView?.SetBackBtnShowState(this.Config.NeedClose), this.ChildPopView?.PopItem.SetMaskResponsibleState(this.Config.NeedMaskClose), this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.OnClose), this.ConfirmBoxData.ShowPowerItem && (this.fea?.GetOriginalItem()?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()), this.NXs?.GetOriginalItem()?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()), this.NXs.ShowWithoutText(ItemDefines_1.EItemId.Power), this.NXs?.SetButtonFunction(() => {
-            PowerController_1.PowerController.OpenPowerView()
-        }))
+        this.ChildPopView?.SetBackBtnShowState(this.Config.NeedClose), this.ChildPopView?.PopItem
+            .SetMaskResponsibleState(this.Config.NeedMaskClose), this.ChildPopView?.PopItem
+            .OverrideBackBtnCallBack(this.OnClose), this.ConfirmBoxData.ShowPowerItem && (this.fea
+                ?.GetOriginalItem()
+                ?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()), this.NXs?.GetOriginalItem()
+                ?.SetUIParent(this.ChildPopView?.PopItem?.GetCostParent()), this.NXs.ShowWithoutText(
+                    ItemDefines_1.EItemId.Power), this.NXs?.SetButtonFunction(() => {
+                    PowerController_1.PowerController.OpenPowerView()
+                }))
     }
     OnAfterShow() {
-        this.ConfirmBoxData.GetAfterShowFunction()?.()
+        this.ConfirmBoxData.GetAfterShowFunction()
+            ?.()
     }
     OnBeforeHide() {
         this.LastHide && this.ConfirmBoxData?.BeforePlayCloseFunction?.()
@@ -64,14 +86,17 @@ class RacingBetsConfirmBoxView extends UiViewBase_1.UiViewBase {
     }
     ConfirmBoxButtonClick() {
         var t = this.ConfirmBoxData?.CanExecuteCloseFunc;
-        t && !t(this.SelectedIndex) ? (t = this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex)) && t() : this.CloseMe(this.ConfirmBoxData.GetCloseFunction())
+        t && !t(this.SelectedIndex) ? (t = this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex)) && t() :
+            this.CloseMe(this.ConfirmBoxData.GetCloseFunction())
     }
     vqt() {
-        -1 === this.SelectedIndex && (1 === this.Config.ButtonText.length || this.ConfirmBoxData.IsEscViewTriggerCallBack ? this.SelectedIndex = 1 : this.SelectedIndex = 0)
+        -1 === this.SelectedIndex && (1 === this.Config.ButtonText.length || this.ConfirmBoxData
+            .IsEscViewTriggerCallBack ? this.SelectedIndex = 1 : this.SelectedIndex = 0)
     }
     async InitButton() {
         var t = 0 < this.Config.ButtonText.length;
-        if (this.GetItem(7).SetUIActive(t), t) {
+        if (this.GetItem(7)
+            .SetUIActive(t), t) {
             var s = [];
             for (let t = 0, i = this.ButtonComponentList.length; t < i; ++t) {
                 var e = this.ButtonComponentList[t];
@@ -84,7 +109,13 @@ class RacingBetsConfirmBoxView extends UiViewBase_1.UiViewBase {
     }
     async i3e(t, i, s) {
         var e = new ConfirmBoxButton_1.ConfirmBoxButton;
-        return await e.CreateByActorAsync(t.GetOwner()), this.Config.ButtonText.length > i && (e.SetClickFunction(s), i + 1 === this.Config.DelayButtonIndex && 0 < this.Config.DelayTime ? e.SetTimer(this.Config.ButtonText[i], this.Config.DelayTime, this.ConfirmBoxData.CanClickDuringTimer) : (t = this.ConfirmBoxData.GetBtnText(i), StringUtils_1.StringUtils.IsBlank(t) ? e.SetTextById(this.Config.ButtonText[i]) : e.SetText(t))), this.ConfirmBoxData.InteractionMap.has(i) && (s = this.ConfirmBoxData.InteractionMap.get(i), e.SetBtnCanClick(s)), this.Config.ButtonText.length >= i + 1 && await e.ShowAsync(), e
+        return await e.CreateByActorAsync(t.GetOwner()), this.Config.ButtonText.length > i && (e
+                .SetClickFunction(s), i + 1 === this.Config.DelayButtonIndex && 0 < this.Config.DelayTime ? e
+                .SetTimer(this.Config.ButtonText[i], this.Config.DelayTime, this.ConfirmBoxData
+                    .CanClickDuringTimer) : (t = this.ConfirmBoxData.GetBtnText(i), StringUtils_1.StringUtils
+                    .IsBlank(t) ? e.SetTextById(this.Config.ButtonText[i]) : e.SetText(t))), this.ConfirmBoxData
+            .InteractionMap.has(i) && (s = this.ConfirmBoxData.InteractionMap.get(i), e.SetBtnCanClick(s)), this
+            .Config.ButtonText.length >= i + 1 && await e.ShowAsync(), e
     }
     dbt() {
         for (let t = 0, i = this.ButtonList.length; t < i; ++t) this.ButtonList[t].Destroy();

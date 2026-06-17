@@ -12,10 +12,12 @@ class FireBulletForwardFront {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsFireBulletForwardFront(t, r) {
-        return (r || new FireBulletForwardFront).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new FireBulletForwardFront)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFireBulletForwardFront(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new FireBulletForwardFront).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new FireBulletForwardFront)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class FireBulletForwardFront {
         return t.endObject()
     }
     static createFireBulletForwardFront(t, r, e, i, s) {
-        return FireBulletForwardFront.startFireBulletForwardFront(t), FireBulletForwardFront.addType(t, r), FireBulletForwardFront.addBulletId(t, e), FireBulletForwardFront.addLauncherType(t, i), FireBulletForwardFront.addLauncher(t, s), FireBulletForwardFront.endFireBulletForwardFront(t)
+        return FireBulletForwardFront.startFireBulletForwardFront(t), FireBulletForwardFront.addType(t, r),
+            FireBulletForwardFront.addBulletId(t, e), FireBulletForwardFront.addLauncherType(t, i),
+            FireBulletForwardFront.addLauncher(t, s), FireBulletForwardFront.endFireBulletForwardFront(t)
     }
 }
 exports.FireBulletForwardFront = FireBulletForwardFront;

@@ -20,33 +20,38 @@ const UE = require("ue"),
     DangoMonopolyViewBase_1 = require("./DangoMonopolyViewBase");
 class DangoMonopolyTaskView extends DangoMonopolyViewBase_1.DangoMonopolyViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.Ivt = void 0, this.I6e = 0, this.bOe = void 0, this.sma = void 0, this.Cfe = 0, this.IsNeedClose = !1, this.CurrencyItemListComponent = void 0, this.IsShowRemainTime = !1, this.fqe = () => {
-            return new ShipTowerTeamTabItem_1.ShipTowerTeamTabItem
-        }, this.KOl = e => {
-            this.I6e = e;
-            e = this.OpenParam?.TaskList[this.I6e];
-            e && this.VVc(e)
-        }, this.rOe = () => {
-            var e = new DangoMonopolyTaskItem_1.DangoMonopolyTaskItem;
-            return e.ClickCallBack = this.FVc, e
-        }, this.FVc = e => {
-            this.ActivityData?.RequestReceiveTask(e.Id)
-        }, this.I5t = () => {
-            this.CloseMe()
-        }, this.jVc = e => {
-            switch (e) {
-                case 0:
-                    this.KOl(this.I6e);
-                    break;
-                case 1:
-                case 2:
-                    this.ShowTipClose()
+        super(...arguments), this.OpenParam = void 0, this.Ivt = void 0, this.I6e = 0, this.bOe = void 0, this
+            .sma = void 0, this.Cfe = 0, this.IsNeedClose = !1, this.CurrencyItemListComponent = void 0, this
+            .IsShowRemainTime = !1, this.fqe = () => {
+                return new ShipTowerTeamTabItem_1.ShipTowerTeamTabItem
+            }, this.KOl = e => {
+                this.I6e = e;
+                e = this.OpenParam?.TaskList[this.I6e];
+                e && this.VVc(e)
+            }, this.rOe = () => {
+                var e = new DangoMonopolyTaskItem_1.DangoMonopolyTaskItem;
+                return e.ClickCallBack = this.FVc, e
+            }, this.FVc = e => {
+                this.ActivityData?.RequestReceiveTask(e.Id)
+            }, this.I5t = () => {
+                this.CloseMe()
+            }, this.jVc = e => {
+                switch (e) {
+                    case 0:
+                        this.KOl(this.I6e);
+                        break;
+                    case 1:
+                    case 2:
+                        this.ShowTipClose()
+                }
+                this.UpdateTabRedDotState()
+            }, this.kOe = () => {
+                var e, t;
+                this.Cfe && (e = Math.max(this.Cfe - TimeUtil_1.TimeUtil.GetServerTime(), 0), e = TimeUtil_1
+                    .TimeUtil.GetRemainTimeDataFormat3(e), t = this.GetText(4), LguiUtil_1.LguiUtil
+                    .SetLocalTextNew(t, DangoMonopolyDefine_1.dangoMonopolyTextKey.TaskRefresh, e
+                        .CountDownText))
             }
-            this.UpdateTabRedDotState()
-        }, this.kOe = () => {
-            var e, t;
-            this.Cfe && (e = Math.max(this.Cfe - TimeUtil_1.TimeUtil.GetServerTime(), 0), e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e), t = this.GetText(4), LguiUtil_1.LguiUtil.SetLocalTextNew(t, DangoMonopolyDefine_1.dangoMonopolyTextKey.TaskRefresh, e.CountDownText))
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -64,15 +69,24 @@ class DangoMonopolyTaskView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
         ]
     }
     Es_() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["DataParam", this.OpenParam])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["DataParam", this
+            .OpenParam
+        ])
     }
     async OnBeforeStartAsync() {
-        this.Es_(), await super.OnBeforeStartAsync(), this.Ivt = new TabComponent_1.TabComponent(this.GetItem(1), this.fqe, this.KOl, void 0), this.bOe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.rOe, this.GetItem(3).GetOwner());
+        this.Es_(), await super.OnBeforeStartAsync(), this.Ivt = new TabComponent_1.TabComponent(this.GetItem(
+            1), this.fqe, this.KOl, void 0), this.bOe = new GenericLayout_1.GenericLayout(this
+            .GetVerticalLayout(2), this.rOe, this.GetItem(3)
+            .GetOwner());
         var e = this.OpenParam?.TaskList.length ?? 2;
-        await this.Ivt.RefreshTabItemByLengthAsync(e), this.GetText(4)?.SetUIActive(!1), this.CurrencyItemListComponent = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(this.GetItem(7)), await this.CurrencyItemListComponent.SetCurrencyItemList([this.ActivityData.DiceItemId])
+        await this.Ivt.RefreshTabItemByLengthAsync(e), this.GetText(4)
+            ?.SetUIActive(!1), this.CurrencyItemListComponent = new CommonCurrencyItemListComponent_1
+            .CommonCurrencyItemListComponent(this.GetItem(7)), await this.CurrencyItemListComponent
+            .SetCurrencyItemList([this.ActivityData.DiceItemId])
     }
     OnStart() {
-        this.GetText(6)?.ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.TaskTitle)
+        this.GetText(6)
+            ?.ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.TaskTitle)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DangoMonopolyTaskUpdate, this.jVc)
@@ -81,7 +95,8 @@ class DangoMonopolyTaskView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DangoMonopolyTaskUpdate, this.jVc)
     }
     OnBeforeShow() {
-        this.HVc(), this.IsShowRemainTime && (this.sma = TimerSystem_1.RealTimeTimerSystem.Forever(this.kOe, 200))
+        this.HVc(), this.IsShowRemainTime && (this.sma = TimerSystem_1.RealTimeTimerSystem.Forever(this.kOe,
+            200))
     }
     OnAfterHide() {
         this.jm()
@@ -89,7 +104,8 @@ class DangoMonopolyTaskView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
     HVc() {
         var e, t, i = this.Ivt.GetTabItemMap(),
             o = this.OpenParam?.TaskList ?? [];
-        for ([e, t] of i) t.UpdateNameText(o[e].TaskTypeName), t.UpdateRedDotVisible(this.GetTaskListRedDotState(e));
+        for ([e, t] of i) t.UpdateNameText(o[e].TaskTypeName), t.UpdateRedDotVisible(this
+            .GetTaskListRedDotState(e));
         this.Ivt.SelectToggleByIndex(this.$Vc(), !0)
     }
     UpdateTabRedDotState() {
@@ -97,7 +113,8 @@ class DangoMonopolyTaskView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
         for ([e, t] of this.Ivt.GetTabItemMap()) t.UpdateRedDotVisible(this.GetTaskListRedDotState(e))
     }
     GetTaskListRedDotState(e) {
-        return (this.OpenParam?.TaskList ?? [])[e].TaskList.some(e => e.IsCanReceive() || !this.ActivityData.TaskLookedSet.has(e.Id))
+        return (this.OpenParam?.TaskList ?? [])[e].TaskList.some(e => e.IsCanReceive() || !this.ActivityData
+            .TaskLookedSet.has(e.Id))
     }
     UpdateTabRedDotStateByIndex(e) {
         var t = this.Ivt.GetTabItemByIndex(e),
@@ -106,7 +123,8 @@ class DangoMonopolyTaskView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
     }
     $Vc() {
         var e = this.OpenParam.TaskId ?? 0;
-        const t = this.ActivityData?.TaskIdMap.get(e)?.TaskType;
+        const t = this.ActivityData?.TaskIdMap.get(e)
+            ?.TaskType;
         e = this.OpenParam.TaskList;
         if (t) {
             const i = e.findIndex(e => e.TaskType === t);
@@ -126,10 +144,12 @@ class DangoMonopolyTaskView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
         if (this.IsShowRemainTime) this.Cfe = e.EndTime, t?.SetUIActive(0 < this.Cfe), this.kOe();
         else switch (e.TaskType) {
             case 0:
-                t?.SetUIActive(!0), t?.ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.TaskRefreshTipsDay);
+                t?.SetUIActive(!0), t?.ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey
+                    .TaskRefreshTipsDay);
                 break;
             case 1:
-                t?.SetUIActive(!0), t?.ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.TaskRefreshTipsWeek);
+                t?.SetUIActive(!0), t?.ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey
+                    .TaskRefreshTipsWeek);
                 break;
             default:
                 t?.SetUIActive(!1)
@@ -137,10 +157,13 @@ class DangoMonopolyTaskView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
     }
     ShowTipClose() {
         var e;
-        this.IsNeedClose || (this.IsNeedClose = !0, (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(146)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(1, this.CloseMe.bind(this)), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
+        this.IsNeedClose || (this.IsNeedClose = !0, (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(146))
+            .IsEscViewTriggerCallBack = !1, e.FunctionMap.set(1, this.CloseMe.bind(this)),
+            ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
     }
     jm() {
-        TimerSystem_1.RealTimeTimerSystem.Has(this.sma) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.sma), this.sma = void 0)
+        TimerSystem_1.RealTimeTimerSystem.Has(this.sma) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.sma),
+            this.sma = void 0)
     }
 }
 exports.DangoMonopolyTaskView = DangoMonopolyTaskView;

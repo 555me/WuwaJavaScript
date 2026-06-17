@@ -13,11 +13,17 @@ class PlatformSdkConfig {
     static Initialize() {
         var t = (0, puerts_1.$ref)(void 0),
             e = this.Reh();
-        ue_1.KuroStaticLibrary.LoadFileToString(t, e) ? (this.IsGlobal = "CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea"), this.ssl = JSON.parse((0, puerts_1.$unref)(t)), LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]PlatformSdkConfig.Initialized", ["Json", this.ssl]), this.S_e = !0) : LauncherLog_1.LauncherLog.Error("[PlatformSdkNew]PlatformSdkConfig.Initialize failed", ["path", e])
+        ue_1.KuroStaticLibrary.LoadFileToString(t, e) ? (this.IsGlobal = "CN" !== BaseConfigController_1
+            .BaseConfigController.GetPublicValue("SdkArea"), this.ssl = JSON.parse((0, puerts_1.$unref)(t)),
+            LauncherLog_1.LauncherLog.Info("[PlatformSdkNew]PlatformSdkConfig.Initialized", ["Json", this.ssl]),
+            this.S_e = !0) : LauncherLog_1.LauncherLog.Error(
+            "[PlatformSdkNew]PlatformSdkConfig.Initialize failed", ["path", e])
     }
     static Kd1() {
         var t, e = BaseConfigController_1.BaseConfigController.GetSdkEnvironment();
-        return e && (t = cpp_1.KuroApplication.IniPlatformName(), LauncherLog_1.LauncherLog.Debug("GetApplicationReleaseType", ["platformName", e[t]]), void 0 !== e[t]) && "" !== e[t] ? e[t] : "Product"
+        return e && (t = cpp_1.KuroApplication.IniPlatformName(), LauncherLog_1.LauncherLog.Debug(
+                "GetApplicationReleaseType", ["platformName", e[t]]), void 0 !== e[t]) && "" !== e[t] ? e[t] :
+            "Product"
     }
     static asl() {
         var t = this.lsl();
@@ -36,28 +42,36 @@ class PlatformSdkConfig {
         return this.S_e || this.Initialize(), 7 === Platform_1.Platform.Type && this.ssl ? this.ssl.PS5 : {}
     }
     static Reh() {
-        return void 0 === this.Ueh && (this.Ueh = ue_1.BlueprintPathsLibrary.ProjectConfigDir() + "Kuro/KuroPlatformSdkConfig.json"), this.Ueh
+        return void 0 === this.Ueh && (this.Ueh = ue_1.BlueprintPathsLibrary.ProjectConfigDir() +
+            "Kuro/KuroPlatformSdkConfig.json"), this.Ueh
     }
     static GetProjectId() {
-        return this.lsl().projectId
+        return this.lsl()
+            .projectId
     }
     static GetProductId() {
-        return this.asl().productId
+        return this.asl()
+            .productId
     }
     static GetChannelId() {
-        return this.lsl().channelId
+        return this.lsl()
+            .channelId
     }
     static GetPlatform() {
-        return this.lsl().platform
+        return this.lsl()
+            .platform
     }
     static GetVersion() {
-        return this.lsl().version
+        return this.lsl()
+            .version
     }
     static GetSdkVersion() {
-        return this.lsl().sdkVersion
+        return this.lsl()
+            .sdkVersion
     }
     static GetSdkServerVersion() {
-        return this.lsl().sdkServerVersion
+        return this.lsl()
+            .sdkServerVersion
     }
     static eRa(t) {
         var e = LauncherLanguageLib_1.LauncherLanguageLib.GetPackageLanguage();
@@ -65,15 +79,18 @@ class PlatformSdkConfig {
     }
     static GetPrivacyPolicy() {
         var t;
-        return this.hsl ? (t = this.hsl.PrivacyPolicy, this.IsGlobal && this.hsl.PrivacyPolicy ? this.eRa(t) : t) : ""
+        return this.hsl ? (t = this.hsl.PrivacyPolicy, this.IsGlobal && this.hsl.PrivacyPolicy ? this.eRa(t) : t) :
+            ""
     }
     static GetTermsOfService() {
         var t;
-        return this.hsl ? (t = this.hsl.TermsOfService, this.IsGlobal && this.hsl.TermsOfService ? this.eRa(t) : t) : ""
+        return this.hsl ? (t = this.hsl.TermsOfService, this.IsGlobal && this.hsl.TermsOfService ? this.eRa(t) :
+            t) : ""
     }
     static GetChildPolicy() {
         var t;
-        return this.hsl ? (t = this.hsl.ChildProtocol, this.IsGlobal && this.hsl.ChildProtocol ? this.eRa(t) : t) : ""
+        return this.hsl ? (t = this.hsl.ChildProtocol, this.IsGlobal && this.hsl.ChildProtocol ? this.eRa(t) : t) :
+            ""
     }
     static GetServerUrl(t = !1) {
         t = t ? 1 : 0;
@@ -123,15 +140,18 @@ class PlatformSdkConfig {
     }
     static GetCustomerServiceUrl(t) {
         let e = this._sl.get(t);
-        return LauncherLog_1.LauncherLog.Debug("获取客服链接", ["data", this._sl], ["language", t]), e = e || this._sl.get("en"), LauncherLog_1.LauncherLog.Debug("获取客服链接", ["jsonLinkData.link", e.link]), e.link
+        return LauncherLog_1.LauncherLog.Debug("获取客服链接", ["data", this._sl], ["language", t]), e = e || this._sl
+            .get("en"), LauncherLog_1.LauncherLog.Debug("获取客服链接", ["jsonLinkData.link", e.link]), e.link
     }
     static TMi(t) {
         return t + `/${this.Kd1()}/${this.GetProjectId()}/${this.GetChannelId()}/${this.GetProductId()}/config.json`
     }
     static async RequestBaseData(t) {
         var e = this.Kd1(),
-            e = (LauncherLog_1.LauncherLog.Debug("当前版本", ["edition", e]), this.asl().CdnUrlPrefix),
-            e = (this.ShuffleArray(e), await BaseConfigController_1.BaseConfigController.DoRequest(e, t => this.TMi(t), t));
+            e = (LauncherLog_1.LauncherLog.Debug("当前版本", ["edition", e]), this.asl()
+                .CdnUrlPrefix),
+            e = (this.ShuffleArray(e), await BaseConfigController_1.BaseConfigController.DoRequest(e, t => this.TMi(
+                t), t));
         if (!e) return LauncherLog_1.LauncherLog.Error("获取CDN数据失败，异常流程"), !1;
         var t = JSON.parse(e.Result),
             r = (this.hsl = t, LauncherLog_1.LauncherLog.Info("获取CDN数据成功", ["serverConfig", t]), t.cs_links);
@@ -146,5 +166,7 @@ class PlatformSdkConfig {
         }
         return e
     }
-}(exports.PlatformSdkConfig = PlatformSdkConfig)._sl = new Map, PlatformSdkConfig.ssl = void 0, PlatformSdkConfig.hsl = void 0, PlatformSdkConfig.IsGlobal = !1, PlatformSdkConfig.Ueh = void 0, PlatformSdkConfig.S_e = !1;
+}(exports.PlatformSdkConfig = PlatformSdkConfig)
+._sl = new Map, PlatformSdkConfig.ssl = void 0, PlatformSdkConfig.hsl = void 0, PlatformSdkConfig.IsGlobal = !1,
+    PlatformSdkConfig.Ueh = void 0, PlatformSdkConfig.S_e = !1;
 //# sourceMappingURL=PlatformSdkConfig.js.map

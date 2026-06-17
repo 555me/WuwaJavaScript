@@ -14,10 +14,12 @@ class LinkData {
         return this.battlescoreid()
     }
     get BuffIdsInAccumulate() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.buffidsinaccumulateLength(), this.buffidsinaccumulate, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.buffidsinaccumulateLength(), this.buffidsinaccumulate,
+            this)
     }
     get BulletIdsInAccumulate() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.bulletidsinaccumulateLength(), this.bulletidsinaccumulate, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.bulletidsinaccumulateLength(), this.bulletidsinaccumulate,
+            this)
     }
     get BuffIdsInReady() {
         return GameUtils_1.GameUtils.ConvertToArray(this.buffidsinreadyLength(), this.buffidsinready, this)
@@ -44,7 +46,8 @@ class LinkData {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsLinkData(t, i) {
-        return (i || new LinkData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new LinkData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

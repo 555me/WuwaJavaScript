@@ -11,10 +11,12 @@ class ActorRef {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsActorRef(t, r) {
-        return (r || new ActorRef).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ActorRef)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorRef(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorRef).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorRef)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     actorName(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class ActorRef {
         return t.endObject()
     }
     static createActorRef(t, r, e, s) {
-        return ActorRef.startActorRef(t), ActorRef.addActorName(t, r), ActorRef.addPathName(t, e), ActorRef.addPlatform(t, s), ActorRef.endActorRef(t)
+        return ActorRef.startActorRef(t), ActorRef.addActorName(t, r), ActorRef.addPathName(t, e), ActorRef
+            .addPlatform(t, s), ActorRef.endActorRef(t)
     }
 }
 exports.ActorRef = ActorRef;

@@ -14,19 +14,23 @@ const UE = require("ue"),
     LguiUtil_1 = require("../Util/LguiUtil");
 class PlayerTitleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Fac = void 0, this.L0 = !1, this.qac = 0, this.CallBack = void 0, this.CanShowTip = !0, this.eje = () => {
-            var e, t, i;
-            this.L0 || (e = this.GetItem(11), t = ModelManager_1.ModelManager.PersonalModel.GetPlayerTitleInfoString(this.Fac.Id, this.qac), i = this.Fac.IconInTitleInfo, this.CanShowTip && UiManager_1.UiManager.OpenView("PlayerTitleInfoTip", {
-                ItemForLocation: e,
-                PlayerTitleInfoString: t,
-                PlayerTitleInfoIcon: i
-            }, () => {
-                var e = UiManager_1.UiManager.GetViewByName("PlayerTitleInfoTip");
-                e && e.BindCloseCallback(this.SetToggleState)
-            }), this.CallBack && this.CallBack())
-        }, this.SetToggleState = () => {
-            this.GetExtendToggle(12).SetToggleStateForce(0)
-        }
+        super(...arguments), this.Fac = void 0, this.L0 = !1, this.qac = 0, this.CallBack = void 0, this
+            .CanShowTip = !0, this.eje = () => {
+                var e, t, i;
+                this.L0 || (e = this.GetItem(11), t = ModelManager_1.ModelManager.PersonalModel
+                    .GetPlayerTitleInfoString(this.Fac.Id, this.qac), i = this.Fac.IconInTitleInfo, this
+                    .CanShowTip && UiManager_1.UiManager.OpenView("PlayerTitleInfoTip", {
+                        ItemForLocation: e,
+                        PlayerTitleInfoString: t,
+                        PlayerTitleInfoIcon: i
+                    }, () => {
+                        var e = UiManager_1.UiManager.GetViewByName("PlayerTitleInfoTip");
+                        e && e.BindCloseCallback(this.SetToggleState)
+                    }), this.CallBack && this.CallBack())
+            }, this.SetToggleState = () => {
+                this.GetExtendToggle(12)
+                    .SetToggleStateForce(0)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,29 +56,46 @@ class PlayerTitleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e, t, i) {
-        e && 0 !== e ? (this.SetUiActive(!0), this.Fac = ConfigManager_1.ConfigManager.InventoryConfig.GetPlayerTitleItemConfig(e), this.Fac && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), this.Fac.TitleName), (e = this.Fac.TitleBgIcon) && this.SetTextureByPath(e, this.GetTexture(0)), e = this.Fac.SelectedIcon, this.SetTextureByPath(e, this.GetTexture(10)), e = this.Fac.TitleStyle, this.GetItem(7)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(!1), this.GetItem(1)?.SetUIActive(!1), 1 === e ? this.RefreshCommonTitle(0 === i) : 2 === e && this.RefreshStarTitle(t), this.RefreshDecorate())) : this.SetUiActive(!1)
+        e && 0 !== e ? (this.SetUiActive(!0), this.Fac = ConfigManager_1.ConfigManager.InventoryConfig
+            .GetPlayerTitleItemConfig(e), this.Fac && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9),
+                    this.Fac.TitleName), (e = this.Fac.TitleBgIcon) && this.SetTextureByPath(e, this
+                    .GetTexture(0)), e = this.Fac.SelectedIcon, this.SetTextureByPath(e, this.GetTexture(
+                    10)), e = this.Fac.TitleStyle, this.GetItem(7)
+                ?.SetUIActive(!1), this.GetItem(16)
+                ?.SetUIActive(!1), this.GetItem(1)
+                ?.SetUIActive(!1), 1 === e ? this.RefreshCommonTitle(0 === i) : 2 === e && this
+                .RefreshStarTitle(t), this.RefreshDecorate())) : this.SetUiActive(!1)
     }
     RefreshCommonTitle(t) {
-        if (this.Fac.TitleIcon && (this.GetItem(7)?.SetUIActive(!0), this.Nac(this.Fac.TitleIcon, this.GetTexture(8))), this.Fac.RoleHeadIcon) {
-            this.GetItem(16)?.SetUIActive(!0);
+        if (this.Fac.TitleIcon && (this.GetItem(7)
+                ?.SetUIActive(!0), this.Nac(this.Fac.TitleIcon, this.GetTexture(8))), this.Fac.RoleHeadIcon) {
+            this.GetItem(16)
+                ?.SetUIActive(!0);
             let e = this.Fac.RoleHeadIcon;
-            t && (e = this.Fac.FemaleRoleHeadIcon), this.SetTextureShowUntilLoaded(e, this.GetTexture(17), () => {
-                this.GetTexture(17)?.SetSizeFromTexture()
+            t && (e = this.Fac.FemaleRoleHeadIcon), this.SetTextureShowUntilLoaded(e, this.GetTexture(17),
+        () => {
+                this.GetTexture(17)
+                    ?.SetSizeFromTexture()
             })
         }
     }
     RefreshStarTitle(e) {
-        this.GetItem(1)?.SetUIActive(!0), this.Nac(this.Fac.TitleIcon, this.GetTexture(6)), this.Nac(this.Fac.StarTitleBgIcon, this.GetTexture(2)), this.Nac(this.Fac.StarTitleIcon, this.GetTexture(3));
+        this.GetItem(1)
+            ?.SetUIActive(!0), this.Nac(this.Fac.TitleIcon, this.GetTexture(6)), this.Nac(this.Fac
+                .StarTitleBgIcon, this.GetTexture(2)), this.Nac(this.Fac.StarTitleIcon, this.GetTexture(3));
         var t = this.GetText(4),
             e = e ?? 0;
-        t && (this.qac = e, t.SetText(e.toString()), t.SetColor(UE.Color.FromHex(PersonalDefine_1.playerTitleQualityToColor[this.Fac.TitleQuality])))
+        t && (this.qac = e, t.SetText(e.toString()), t.SetColor(UE.Color.FromHex(PersonalDefine_1
+            .playerTitleQualityToColor[this.Fac.TitleQuality])))
     }
     RefreshDecorate() {
         var e = this.Fac.DecorateLeftNiagara,
             t = this.GetUiNiagara(13),
-            e = (e ? (this.SetNiagaraSystemByPath(e, t), t.SetUIActive(!0)) : t.SetUIActive(!1), this.Fac.DecorateRightNiagara),
+            e = (e ? (this.SetNiagaraSystemByPath(e, t), t.SetUIActive(!0)) : t.SetUIActive(!1), this.Fac
+                .DecorateRightNiagara),
             t = this.GetUiNiagara(14),
-            e = (e ? (this.SetNiagaraSystemByPath(e, t), t.SetUIActive(!0)) : t.SetUIActive(!1), this.Fac.DecorateBgNiagara),
+            e = (e ? (this.SetNiagaraSystemByPath(e, t), t.SetUIActive(!0)) : t.SetUIActive(!1), this.Fac
+                .DecorateBgNiagara),
             t = this.GetUiNiagara(15);
         e ? (this.SetNiagaraSystemByPath(e, t), t.SetUIActive(!0)) : t.SetUIActive(!1)
     }
@@ -110,23 +131,32 @@ class PlayerTitleInfoTip extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateNavigationListener, this.kMc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeModeFinish, this.kMc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnResetToBattleView, this.kMc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddChatContent, this.$St)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateNavigationListener, this.kMc),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeModeFinish, this.kMc), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnResetToBattleView, this.kMc), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.OnAddChatContent, this.$St)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateNavigationListener, this.kMc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeModeFinish, this.kMc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnResetToBattleView, this.kMc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddChatContent, this.$St)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateNavigationListener, this.kMc),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeModeFinish, this.kMc), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnResetToBattleView, this.kMc), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnAddChatContent, this.$St)
     }
     OnBeforeShow() {
         var e = this.OpenParam;
         this.Vac = e.ItemForLocation, this.jac = e.PlayerTitleInfoString;
-        this.GetItem(1).D_K2_SetWorldLocation(this.Vac.D_K2_GetComponentLocation(), !1, void 0, !0), this.UpdateText();
+        this.GetItem(1)
+            .D_K2_SetWorldLocation(this.Vac.D_K2_GetComponentLocation(), !1, void 0, !0), this.UpdateText();
         var t = this.GetTexture(4);
-        e.PlayerTitleInfoIcon ? (t.SetUIActive(!0), this.SetTextureByPath(e.PlayerTitleInfoIcon, t)) : t.SetUIActive(!1)
+        e.PlayerTitleInfoIcon ? (t.SetUIActive(!0), this.SetTextureByPath(e.PlayerTitleInfoIcon, t)) : t
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.PNo && this.PNo()
     }
     UpdateText() {
-        this.GetText(2)?.SetText(this.jac)
+        this.GetText(2)
+            ?.SetText(this.jac)
     }
     BindCloseCallback(e) {
         this.PNo = e

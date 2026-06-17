@@ -14,7 +14,8 @@ class LevelConditionCheckTeamRoleCouldLevelUp extends LevelGeneralBase_1.LevelCo
             } if (o)
             for (const n of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0)) {
                 var r = n.GetConfigId,
-                    r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r).GetLevelData();
+                    r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r)
+                    .GetLevelData();
                 if (r.GetLevel() < r.GetCurrentMaxLevel()) return !0
             }
         return !1

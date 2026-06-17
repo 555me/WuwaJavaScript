@@ -14,35 +14,43 @@ const MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"
 class TowerClimbConfig extends ConfigBase_1.ConfigBase {
     GetAreaFloorNumber(e, r, o) {
         let t = 0;
-        for (const f of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1.VARIATION_RISK_DIFFICULTY ? e : 0)) f.Difficulty === r && f.AreaNum === o && t++;
+        for (const f of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1
+                .VARIATION_RISK_DIFFICULTY ? e : 0)) f.Difficulty === r && f.AreaNum === o && t++;
         return t
     }
     GetDifficultyFloorNumber(e, r) {
         let o = 0;
-        for (const t of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1.VARIATION_RISK_DIFFICULTY ? e : 0)) t.Difficulty === r && o++;
+        for (const t of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1
+                .VARIATION_RISK_DIFFICULTY ? e : 0)) t.Difficulty === r && o++;
         return o
     }
     GetDifficultyLastFloor(e, r) {
         let o = -1,
             t = -1,
             f = -1;
-        for (const n of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1.VARIATION_RISK_DIFFICULTY ? e : 0)) n.Difficulty === r && (o < n.AreaNum && (o = n.AreaNum, t = -1), t < n.Floor) && (f = n.Id);
+        for (const n of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1
+                .VARIATION_RISK_DIFFICULTY ? e : 0)) n.Difficulty === r && (o < n.AreaNum && (o = n.AreaNum,
+            t = -1), t < n.Floor) && (f = n.Id);
         return f
     }
     GetDifficultyAllFloor(e, r) {
         var o = [];
-        for (const t of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1.VARIATION_RISK_DIFFICULTY ? e : 0)) t.Difficulty === r && o.push(t.Id);
+        for (const t of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1
+                .VARIATION_RISK_DIFFICULTY ? e : 0)) t.Difficulty === r && o.push(t.Id);
         return o
     }
     GetDifficultyAllAreaFirstFloor(e, r) {
         let o = -1;
         var t = [];
-        for (const f of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1.VARIATION_RISK_DIFFICULTY ? e : 0)) f.Difficulty === r && o !== f.AreaNum && (t.push(f.Id), o = f.AreaNum);
+        for (const f of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1
+                .VARIATION_RISK_DIFFICULTY ? e : 0)) f.Difficulty === r && o !== f.AreaNum && (t.push(f.Id), o =
+            f.AreaNum);
         return t
     }
     GetDifficultyAreaAllFloor(e, r, o) {
         var t = [];
-        for (const f of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1.VARIATION_RISK_DIFFICULTY ? e : 0)) r === f.Difficulty && o === f.AreaNum && t.push(f.Id);
+        for (const f of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r === TowerData_1
+                .VARIATION_RISK_DIFFICULTY ? e : 0)) r === f.Difficulty && o === f.AreaNum && t.push(f.Id);
         return t
     }
     GetDifficultyReward(e, r) {
@@ -62,14 +70,16 @@ class TowerClimbConfig extends ConfigBase_1.ConfigBase {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name)
     }
     GetTowerBuffIcon(e) {
-        return this.GetTowerBuffConfig(e)?.Icon
+        return this.GetTowerBuffConfig(e)
+            ?.Icon
     }
     GetTowerBuffConfig(e) {
         e = TowerBuffById_1.configTowerBuffById.GetConfig(e);
         if (e) return e
     }
     GetFloorTarget(e) {
-        return TowerConfigById_1.configTowerConfigById.GetConfig(e)?.TargetConfig
+        return TowerConfigById_1.configTowerConfigById.GetConfig(e)
+            ?.TargetConfig
     }
     GetTargetConfig(e) {
         return TowerTargetById_1.configTowerTargetById.GetConfig(e)
@@ -84,7 +94,8 @@ class TowerClimbConfig extends ConfigBase_1.ConfigBase {
         var r = TowerConfigById_1.configTowerConfigById.GetConfig(e);
         if (1 === r.Floor) return 0;
         let o = 0;
-        for (const t of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r.Season)) t.Difficulty === r.Difficulty && t.AreaNum === r.AreaNum && t.Floor < r.Floor && (o = t.Id);
+        for (const t of TowerConfigBySeason_1.configTowerConfigBySeason.GetConfigList(r.Season)) t
+            .Difficulty === r.Difficulty && t.AreaNum === r.AreaNum && t.Floor < r.Floor && (o = t.Id);
         return o
     }
     GetTowerInfo(e) {

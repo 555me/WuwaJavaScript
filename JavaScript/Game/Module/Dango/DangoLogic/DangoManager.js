@@ -8,5 +8,6 @@ class DangoManager {
         var t;
         return this.zTc.has(a) ? this.zTc.get(a) : (t = DangoData_1.DangoData.Create(a), this.zTc.set(a, t), t)
     }
-}(exports.DangoManager = DangoManager).zTc = new Map;
+}(exports.DangoManager = DangoManager)
+.zTc = new Map;
 //# sourceMappingURL=DangoManager.js.map

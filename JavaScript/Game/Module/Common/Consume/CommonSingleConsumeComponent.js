@@ -12,7 +12,8 @@ const UE = require("ue"),
     ConsumeItemUtil_1 = require("./ConsumeItemUtil");
 class CommonSingleConsumeComponent extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.StrengthItem = void 0, this.ConsumeItem = void 0, this.EnoughMoney = !0, this.CreateThenShowByActor(e.GetOwner())
+        super(), this.StrengthItem = void 0, this.ConsumeItem = void 0, this.EnoughMoney = !0, this
+            .CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,7 +28,8 @@ class CommonSingleConsumeComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.StrengthItem = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.ConsumeItem = new ConsumeItem_1.ConsumeItem(this.GetItem(4))
+        this.StrengthItem = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.ConsumeItem = new ConsumeItem_1
+            .ConsumeItem(this.GetItem(4))
     }
     OnBeforeDestroy() {
         this.StrengthItem.Destroy(), this.StrengthItem = void 0
@@ -35,21 +37,28 @@ class CommonSingleConsumeComponent extends UiPanelBase_1.UiPanelBase {
     UpdateComponent(e, t, n) {
         this.SetMaxState(!1);
         let i = void 0;
-        n && (i = ConsumeItemUtil_1.ConsumeItemUtil.GetConsumeItemData(n[0], n[1])), this.ConsumeItem.UpdateItem(i);
+        n && (i = ConsumeItemUtil_1.ConsumeItemUtil.GetConsumeItemData(n[0], n[1])), this.ConsumeItem
+            .UpdateItem(i);
         var n = this.GetText(1),
             o = this.GetTexture(0),
             s = this.GetText(3),
             r = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerMoney(e),
-            n = (this.EnoughMoney = UiComponentUtil_1.UiComponentUtil.SetMoneyState(n, s, t, r), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e));
+            n = (this.EnoughMoney = UiComponentUtil_1.UiComponentUtil.SetMoneyState(n, s, t, r), ConfigManager_1
+                .ConfigManager.InventoryConfig.GetItemConfigData(e));
         this.SetTextureByPath(n.Icon, o)
     }
     UpdateComponentOnlyConsume(e) {
-        this.SetMaxState(!1), this.GetItem(6).SetUIActive(!1);
+        this.SetMaxState(!1), this.GetItem(6)
+            .SetUIActive(!1);
         let t = void 0;
-        e && (t = ConsumeItemUtil_1.ConsumeItemUtil.GetConsumeItemData(e[0], e[1])), this.ConsumeItem.UpdateItem(t)
+        e && (t = ConsumeItemUtil_1.ConsumeItemUtil.GetConsumeItemData(e[0], e[1])), this.ConsumeItem
+            .UpdateItem(t)
     }
     SetMaxState(e) {
-        this.GetItem(6).SetUIActive(!e), this.GetItem(7).SetUIActive(!e), this.StrengthItem.SetEnableClick(!e), e ? this.StrengthItem.SetLocalText("ReachMaxLevelStage") : this.StrengthItem.SetLocalText("WeaponResonanceText")
+        this.GetItem(6)
+            .SetUIActive(!e), this.GetItem(7)
+            .SetUIActive(!e), this.StrengthItem.SetEnableClick(!e), e ? this.StrengthItem.SetLocalText(
+                "ReachMaxLevelStage") : this.StrengthItem.SetLocalText("WeaponResonanceText")
     }
     SetStrengthFunction(e) {
         this.StrengthItem.SetFunction(e)

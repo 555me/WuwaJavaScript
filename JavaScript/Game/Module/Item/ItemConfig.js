@@ -38,18 +38,22 @@ class ItemConfig extends ConfigBase_1.ConfigBase {
     }
     GetItemListMaxSize() {
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("item_list_max_size");
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Reward", 8, '外入包列表最大数量无法找到, 请检测c.参数字段"item_list_max_size"'), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Reward", 8,
+            '外入包列表最大数量无法找到, 请检测c.参数字段"item_list_max_size"'), e
     }
     GetPriorItemListMaxSize() {
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("item_prior_list_max_size");
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Reward", 5, '外入包列表最大数量无法找到, 请检测c.参数字段"item_prior_list_max_size"'), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Reward", 5,
+            '外入包列表最大数量无法找到, 请检测c.参数字段"item_prior_list_max_size"'), e
     }
     GetItemName(e) {
-        e = this.GetConfig(e).Name;
+        e = this.GetConfig(e)
+            .Name;
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""
     }
     GetItemDesc(e) {
-        e = this.GetConfig(e).ShowTypes[0];
+        e = this.GetConfig(e)
+            .ShowTypes[0];
         if (e) {
             var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemShowTypeConfig(e);
             if (e) return e = e.Name, MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)

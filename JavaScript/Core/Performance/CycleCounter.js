@@ -45,11 +45,16 @@ class CycleCounter {
                 var i = [];
                 i.push(this.dY.pop());
                 let t = i[0];
-                for (; t !== s;) cpp_1.FKuroCycleCounter.StopCycleCounter(), i.push(this.dY.pop()), t = i[i.length - 1];
-                return puerts_1.logger.error(`CycleCounter.Stop()匹配失败，已尝试从栈中恢复 current stat name: ${s}, none stopped names: ` + i), !0
+                for (; t !== s;) cpp_1.FKuroCycleCounter.StopCycleCounter(), i.push(this.dY.pop()), t = i[i.length -
+                    1];
+                return puerts_1.logger.error(
+                    `CycleCounter.Stop()匹配失败，已尝试从栈中恢复 current stat name: ${s}, none stopped names: ` + i), !0
             }
         }
-        return this.uY ? (puerts_1.logger.log("CycleCounter.Stop()匹配失败，但当前帧切换过开关状态 name: " + s), !0) : (puerts_1.logger.error("CycleCounter.Stop()匹配失败 name: " + s), !1)
+        return this.uY ? (puerts_1.logger.log("CycleCounter.Stop()匹配失败，但当前帧切换过开关状态 name: " + s), !0) : (puerts_1
+            .logger.error("CycleCounter.Stop()匹配失败 name: " + s), !1)
     }
-}(exports.CycleCounter = CycleCounter).cY = cpp_1.KuroApplication.IsWithStat(), CycleCounter.mY = CycleCounter.cY, CycleCounter.CY = !cpp_1.KuroApplication.IsBuildShipping(), CycleCounter.gY = CycleCounter.CY, CycleCounter.uY = !1, CycleCounter.dY = new Array;
+}(exports.CycleCounter = CycleCounter)
+.cY = cpp_1.KuroApplication.IsWithStat(), CycleCounter.mY = CycleCounter.cY, CycleCounter.CY = !cpp_1.KuroApplication
+    .IsBuildShipping(), CycleCounter.gY = CycleCounter.CY, CycleCounter.uY = !1, CycleCounter.dY = new Array;
 //# sourceMappingURL=CycleCounter.js.map

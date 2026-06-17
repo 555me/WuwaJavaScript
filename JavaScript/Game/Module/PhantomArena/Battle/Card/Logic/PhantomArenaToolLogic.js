@@ -13,9 +13,14 @@ class PhantomArenaToolLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLogi
     CheckMonsterSettingCondition(t) {
         if (this.Card.Data.Index === PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX) {
             if (t) return [!1, ""];
-            if (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleStatusValue(Protocol_1.Aki.Protocol.qC1.Proto_PhantomBattleCostPoint) - this.Card.Data.UseCost < 0) return [!1, "PhantomBattle_1051"]
+            if (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData.GetBattleStatusValue(Protocol_1.Aki
+                    .Protocol.qC1.Proto_PhantomBattleCostPoint) - this.Card.Data.UseCost < 0) return [!1,
+                "PhantomBattle_1051"
+            ]
         }
-        return this.Card.Data.CanUse && (!t || ModelManager_1.ModelManager.PhantomArenaBattleModel.CanSetSlotIndex(t.Data.Index)) && ModelManager_1.ModelManager.PhantomArenaBattleModel.CanSetSlotIndex(this.Card.Data.Index) ? [!0, ""] : [!1, ""]
+        return this.Card.Data.CanUse && (!t || ModelManager_1.ModelManager.PhantomArenaBattleModel
+                .CanSetSlotIndex(t.Data.Index)) && ModelManager_1.ModelManager.PhantomArenaBattleModel
+            .CanSetSlotIndex(this.Card.Data.Index) ? [!0, ""] : [!1, ""]
     }
     OnCheckRecycleSettingConditionFromHead() {
         return [!0, ""]
@@ -29,7 +34,11 @@ class PhantomArenaToolLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLogi
     }
     GetComponentsDataList() {
         var t = [];
-        return this.Card.Data.HasClickActiveSkill && t.push([12, "UiItem_ActiveSkill", this.Card.GetPhantomArenaCardSpineRootItem()]), this.Card.Data.HasCountSkill && t.push([13, "UiItem_CardCount", this.Card.GetPhantomArenaCardSpineRootItem()]), t
+        return this.Card.Data.HasClickActiveSkill && t.push([12, "UiItem_ActiveSkill", this.Card
+            .GetPhantomArenaCardSpineRootItem()
+        ]), this.Card.Data.HasCountSkill && t.push([13, "UiItem_CardCount", this.Card
+            .GetPhantomArenaCardSpineRootItem()
+        ]), t
     }
     OnRefresh() {
         var t = this.Card.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX,
@@ -38,12 +47,14 @@ class PhantomArenaToolLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLogi
                 InSelect: !1,
                 InFight: t
             },
-            e = (this.Card.GetComponent(12)?.Refresh(e), {
-                EffectCount: this.Card.Data.CurEffectCount,
-                EffectCountMax: this.Card.Data.MaxEffectCount,
-                InFight: t
-            });
-        this.Card.GetComponent(13)?.Refresh(e)
+            e = (this.Card.GetComponent(12)
+                ?.Refresh(e), {
+                    EffectCount: this.Card.Data.CurEffectCount,
+                    EffectCountMax: this.Card.Data.MaxEffectCount,
+                    InFight: t
+                });
+        this.Card.GetComponent(13)
+            ?.Refresh(e)
     }
     OnSetSelectedState(t) {
         t = {
@@ -51,7 +62,8 @@ class PhantomArenaToolLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLogi
             InSelect: t && !this.Card.Data.IsNpcCard,
             InFight: this.Card.Data.Index !== PhantomArenaDefine_1.HAND_PHANTOMARENA_INDEX
         };
-        this.Card.GetComponent(12)?.Refresh(t)
+        this.Card.GetComponent(12)
+            ?.Refresh(t)
     }
     async OnRefreshEffect(t) {
         t = {
@@ -59,7 +71,8 @@ class PhantomArenaToolLogic extends PhantomArenaCardLogic_1.PhantomArenaCardLogi
             EffectCountMax: this.Card.Data.MaxEffectCount,
             InFight: !0
         };
-        await this.Card.GetComponent(13)?.RefreshEffect(t)
+        await this.Card.GetComponent(13)
+            ?.RefreshEffect(t)
     }
 }
 exports.PhantomArenaToolLogic = PhantomArenaToolLogic;

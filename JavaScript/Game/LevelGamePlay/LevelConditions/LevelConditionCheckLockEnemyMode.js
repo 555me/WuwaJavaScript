@@ -11,8 +11,10 @@ class LevelConditionCheckLockEnemyMode extends LevelGeneralBase_1.LevelCondition
         e = e.LimitParams.get("ModeIndex");
         if (void 0 === e) return !1;
         var t = parseInt(e),
-            a = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.KeyboardLockEnemyMode),
-            r = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.GamepadLockEnemyMode);
+            a = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction
+                .KeyboardLockEnemyMode),
+            r = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction
+                .GamepadLockEnemyMode);
         switch (Info_1.Info.InputControllerMainType) {
             case 1:
                 return t === a;

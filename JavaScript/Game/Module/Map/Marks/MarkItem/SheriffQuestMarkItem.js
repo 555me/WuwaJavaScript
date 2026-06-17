@@ -23,7 +23,8 @@ class SheriffQuestMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     }
     yn_() {
         var e = ConfigManager_1.ConfigManager.SheriffConfig?.GetQuestConfigByMarkId(this.MarkId);
-        e && void 0 !== (e = ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(e.QuestId)) && (this.MarkItemEntity.GamePlay.GamePlayState = 3 === e ? 2 : 1)
+        e && void 0 !== (e = ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(e.QuestId)) && (this
+            .MarkItemEntity.GamePlay.GamePlayState = 3 === e ? 2 : 1)
     }
     GetMarkItemViewType() {
         return 34
@@ -44,7 +45,9 @@ class SheriffQuestMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
         return ModelManager_1.ModelManager.MapModel.IsExtraUiMarkType(this.MapType, this.MarkType)
     }
     GetTitleText() {
-        return PublicUtil_1.PublicUtil.GetConfigTextByKey(ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(this.QuestId).TidName)
+        return PublicUtil_1.PublicUtil.GetConfigTextByKey(ModelManager_1.ModelManager.QuestNewModel
+            .GetQuestConfig(this.QuestId)
+            .TidName)
     }
 }
 exports.SheriffQuestMarkItem = SheriffQuestMarkItem;

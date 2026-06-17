@@ -17,7 +17,8 @@ class CommonWarningItem extends UiPanelBase_1.UiPanelBase {
         this.SetTextureByPath(e, this.GetTexture(1))
     }
     SetIconVisible(e) {
-        this.GetTexture(1)?.SetUIActive(e)
+        this.GetTexture(1)
+            ?.SetUIActive(e)
     }
     SetLocalText(e, ...t) {
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), e, ...t)
@@ -29,10 +30,12 @@ class CommonWarningItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), e, ...t)
     }
     SetShowText(e) {
-        this.GetText(2).SetText(e)
+        this.GetText(2)
+            .SetText(e)
     }
     SetTextShowState(e) {
-        this.GetText(2).SetUIActive(e)
+        this.GetText(2)
+            .SetUIActive(e)
     }
 }
 exports.CommonWarningItem = CommonWarningItem;

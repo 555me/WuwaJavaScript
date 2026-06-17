@@ -14,7 +14,9 @@ class TsAnimNotifyFishingSkill extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, s) {
         e = e.GetOwner();
-        return e instanceof TsBaseVehicle_1.default && !!(e.VehicleActorComponent?.Entity)?.Valid && (ControllerHolder_1.ControllerHolder.FishingController.BeginFishingSkill(this.SkillType), !0)
+        return e instanceof TsBaseVehicle_1.default && !!(e.VehicleActorComponent?.Entity)
+            ?.Valid && (ControllerHolder_1.ControllerHolder.FishingController.BeginFishingSkill(this.SkillType),
+                !0)
     }
     GetNotifyName() {
         return "捕鱼技能"

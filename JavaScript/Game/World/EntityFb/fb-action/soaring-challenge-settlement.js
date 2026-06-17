@@ -11,10 +11,12 @@ class SoaringChallengeSettlement {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSoaringChallengeSettlement(e, t) {
-        return (t || new SoaringChallengeSettlement).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SoaringChallengeSettlement)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSoaringChallengeSettlement(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SoaringChallengeSettlement).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SoaringChallengeSettlement)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class SoaringChallengeSettlement {
         return e.endObject()
     }
     static createSoaringChallengeSettlement(e, t) {
-        return SoaringChallengeSettlement.startSoaringChallengeSettlement(e), SoaringChallengeSettlement.addType(e, t), SoaringChallengeSettlement.endSoaringChallengeSettlement(e)
+        return SoaringChallengeSettlement.startSoaringChallengeSettlement(e), SoaringChallengeSettlement.addType(e,
+            t), SoaringChallengeSettlement.endSoaringChallengeSettlement(e)
     }
 }
 exports.SoaringChallengeSettlement = SoaringChallengeSettlement;

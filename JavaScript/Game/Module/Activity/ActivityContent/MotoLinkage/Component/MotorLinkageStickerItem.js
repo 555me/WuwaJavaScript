@@ -22,13 +22,16 @@ class MotorLinkageStickerItem extends UiPanelBase_1.UiPanelBase {
     Refresh(e) {
         this.n4f = e;
         e = this.IsReceived();
-        this.GetItem(1)?.SetUIActive(e)
+        this.GetItem(1)
+            ?.SetUIActive(e)
     }
     IsReceived() {
-        return ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData.IsStickerReceived(this.n4f)
+        return ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData
+            .IsStickerReceived(this.n4f)
     }
     SetToggleSelect(e, t) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(e ? 1 : 0, t)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(e ? 1 : 0, t)
     }
 }
 exports.MotorLinkageStickerItem = MotorLinkageStickerItem;

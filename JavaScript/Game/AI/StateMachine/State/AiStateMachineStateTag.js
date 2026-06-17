@@ -18,8 +18,11 @@ class AiStateMachineStateTag extends AiStateMachineState_1.AiStateMachineState {
     OnDeactivate(t) {
         let e = !1;
         if (t && t.BindStates && 0 < t.BindStates?.length)
-            for (const i of t.BindStates) i instanceof AiStateMachineStateTag && i.TagId === this.TagId && (i.TagHandle = this.TagHandle, e = !0);
-        this.TagHandle || CombatLog_1.CombatLog.Error("StateMachineNew", this.Node.Entity, "AiStateMachineStateTag移除Tag失败，TagHandle不存在", ["node", this.Node.Name]), e || this.Node.BuffComponent.RemoveBuffByHandle(this.TagHandle), this.TagHandle = void 0
+            for (const i of t.BindStates) i instanceof AiStateMachineStateTag && i.TagId === this.TagId && (i
+                .TagHandle = this.TagHandle, e = !0);
+        this.TagHandle || CombatLog_1.CombatLog.Error("StateMachineNew", this.Node.Entity,
+                "AiStateMachineStateTag移除Tag失败，TagHandle不存在", ["node", this.Node.Name]), e || this.Node
+            .BuffComponent.RemoveBuffByHandle(this.TagHandle), this.TagHandle = void 0
     }
     ToString(t, e = 0) {
         (0, AiStateMachine_1.appendDepthSpace)(t, e)

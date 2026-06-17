@@ -8,13 +8,14 @@ const UE = require("ue"),
     ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 class MotorLinkageButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this._Dm = 0, this.NTt = void 0, this.x6f = void 0, this.Z9f = void 0, this.Fr = () => {
-            this.NTt?.(this._Dm)
-        }, this.D6f = () => {
-            this.x6f?.(this._Dm)
-        }, this.Y9f = () => {
-            this.Z9f?.()
-        }
+        super(...arguments), this._Dm = 0, this.NTt = void 0, this.x6f = void 0, this.Z9f = void 0, this.Fr =
+        () => {
+                this.NTt?.(this._Dm)
+            }, this.D6f = () => {
+                this.x6f?.(this._Dm)
+            }, this.Y9f = () => {
+                this.Z9f?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,7 +36,12 @@ class MotorLinkageButton extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var t, i = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(this._Dm);
-        i && (t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController.ActivityData, this.GetItem(1)?.SetUIActive(t.IsStickerReceived(i.IpStickerList[0])), this.GetItem(2)?.SetUIActive(t.IsStickerReceived(i.IpStickerList[1])), i = t.IpHasAnyRewardCanReceive(this._Dm), this.GetItem(3)?.SetUIActive(i))
+        i && (t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityMotorLinkageController
+            .ActivityData, this.GetItem(1)
+            ?.SetUIActive(t.IsStickerReceived(i.IpStickerList[0])), this.GetItem(2)
+            ?.SetUIActive(t.IsStickerReceived(i.IpStickerList[1])), i = t.IpHasAnyRewardCanReceive(this
+            ._Dm), this.GetItem(3)
+            ?.SetUIActive(i))
     }
     SetIpId(t) {
         this._Dm = t

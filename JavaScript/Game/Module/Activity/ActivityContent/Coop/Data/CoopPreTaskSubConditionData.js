@@ -13,7 +13,8 @@ class CoopPreTaskSubConditionData extends CoopSubConditionDataBase_1.CoopSubCond
         o && (this.CoopPreQuestId = o.CoopPreQuest, this.Title = CoopDefines_1.COOP_FIRST_TITLE)
     }
     IsTaskDone() {
-        return 0 !== this.CoopPreQuestId && ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(this.CoopPreQuestId)
+        return 0 !== this.CoopPreQuestId && ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(this
+            .CoopPreQuestId)
     }
 }
 exports.CoopPreTaskSubConditionData = CoopPreTaskSubConditionData;

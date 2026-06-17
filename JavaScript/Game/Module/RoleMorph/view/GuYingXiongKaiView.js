@@ -22,13 +22,17 @@ const puerts_1 = require("puerts"),
 class GuYingXiongKaiView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.det = [], this.au1 = void 0, this.I5t = () => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChallengeAgain, InputMappingsDefine_1.actionMappings.玩法放弃)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChallengeAgain, InputMappingsDefine_1
+                .actionMappings.玩法放弃)
         }, this.hu1 = () => {
-            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1.actionMappings.攻击, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 20, "攻击按下")
+            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1
+                .actionMappings.攻击, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 20, "攻击按下")
         }, this.lu1 = () => {
-            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1.actionMappings.攻击, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 20, "攻击取消")
+            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1
+                .actionMappings.攻击, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 20, "攻击取消")
         }, this._u1 = () => {
-            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1.actionMappings.攻击, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 20, "攻击释放")
+            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1
+                .actionMappings.攻击, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 20, "攻击释放")
         }, this.AO1 = 0
     }
     OnRegisterComponent() {
@@ -49,8 +53,14 @@ class GuYingXiongKaiView extends UiTickViewBase_1.UiTickViewBase {
         await this.NewAllSkillItems()
     }
     async NewAllSkillItems() {
-        Info_1.Info.IsInTouch() || this.GetItem(0).SetUIActive(!1);
-        var t = [this.GetItem(1).GetOwner(), this.GetItem(2).GetOwner(), this.GetItem(3).GetOwner(), this.GetItem(4).GetOwner()];
+        Info_1.Info.IsInTouch() || this.GetItem(0)
+            .SetUIActive(!1);
+        var t = [this.GetItem(1)
+            .GetOwner(), this.GetItem(2)
+            .GetOwner(), this.GetItem(3)
+            .GetOwner(), this.GetItem(4)
+            .GetOwner()
+        ];
         await Promise.all(t.map(async (t, e) => this.fet(t, e)))
     }
     async fet(t, e) {
@@ -58,10 +68,12 @@ class GuYingXiongKaiView extends UiTickViewBase_1.UiTickViewBase {
         return await n.CreateThenShowByActorAsync(t, e), this.det.push(n), n.SetUiActive(!1), n
     }
     OnAddEventListener() {
-        this.au1 = this.GetButton(5), this.au1 && (this.au1.OnPointDownCallBack.Bind(this.hu1), this.au1.OnPointUpCallBack.Bind(this._u1), this.au1.OnPointCancelCallBack.Bind(this.lu1))
+        this.au1 = this.GetButton(5), this.au1 && (this.au1.OnPointDownCallBack.Bind(this.hu1), this.au1
+            .OnPointUpCallBack.Bind(this._u1), this.au1.OnPointCancelCallBack.Bind(this.lu1))
     }
     OnRemoveEventListener() {
-        this.au1 && (this.au1.OnPointDownCallBack.Unbind(), this.au1.OnPointUpCallBack.Unbind(), this.au1.OnPointCancelCallBack.Unbind())
+        this.au1 && (this.au1.OnPointDownCallBack.Unbind(), this.au1.OnPointUpCallBack.Unbind(), this.au1
+            .OnPointCancelCallBack.Unbind())
     }
     OnBeforeDestroy() {
         for (const t of this.det) t.Destroy();
@@ -86,34 +98,48 @@ class GuYingXiongKaiView extends UiTickViewBase_1.UiTickViewBase {
                     i = n.X - i,
                     e = e - n.Y;
                 if (!(Math.abs(i) < r && Math.abs(e) < s)) {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 20, "坐标", ["dx, dy", i + ", " + e], ["sX, sY", r + ", " + s]);
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 20, "坐标", ["dx, dy", i + ", " + e], [
+                        "sX, sY", r + ", " + s
+                    ]);
                     let t = Math.atan2(e, i) * MathUtils_1.MathUtils.RadToDeg;
                     t < 0 && (t += 360);
                     n = Math.floor((t + HALF_SECTOR_ANGLE_SIZE) * SECTOR_ANGLE_SIZE) % SECTOR_NUM;
                     if (n !== this.AO1) switch (this.AO1 = n) {
                         case 0:
-                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, 1);
+                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight,
+                                1);
                             break;
                         case 1:
-                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, 1), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, 1);
+                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight,
+                                1), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis
+                                .MoveForward, 1);
                             break;
                         case 2:
-                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, 1);
+                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward,
+                                1);
                             break;
                         case 3:
-                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, -1), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, 1);
+                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, -
+                                1), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis
+                                .MoveForward, 1);
                             break;
                         case 4:
-                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, -1);
+                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, -
+                                1);
                             break;
                         case 5:
-                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, -1), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, -1);
+                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, -
+                                1), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis
+                                .MoveForward, -1);
                             break;
                         case 6:
-                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, -1);
+                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward,
+                                -1);
                             break;
                         case 7:
-                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, 1), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, -1)
+                            InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight,
+                                1), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis
+                                .MoveForward, -1)
                     }
                 }
             }

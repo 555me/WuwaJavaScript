@@ -11,10 +11,12 @@ class SetBattleTagConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetBattleTagConfig(t, e) {
-        return (e || new SetBattleTagConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetBattleTagConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetBattleTagConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetBattleTagConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetBattleTagConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class SetBattleTagConfig {
         return t.endObject()
     }
     static createSetBattleTagConfig(t, e, i, a) {
-        return SetBattleTagConfig.startSetBattleTagConfig(t), SetBattleTagConfig.addEntityId(t, e), SetBattleTagConfig.addTagConfigId(t, i), SetBattleTagConfig.addDelayTime(t, a), SetBattleTagConfig.endSetBattleTagConfig(t)
+        return SetBattleTagConfig.startSetBattleTagConfig(t), SetBattleTagConfig.addEntityId(t, e),
+            SetBattleTagConfig.addTagConfigId(t, i), SetBattleTagConfig.addDelayTime(t, a), SetBattleTagConfig
+            .endSetBattleTagConfig(t)
     }
 }
 exports.SetBattleTagConfig = SetBattleTagConfig;

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 class SequenceMouthAnimUtil {
     static GetSequenceMouthAnimKey(t) {
-        if (this._u0(t)) return StringUtils_1.StringUtils.IsEmpty(t.PlotLineKey) ? StringUtils_1.StringUtils.IsEmpty(t.TidTalk) ? void 0 : t.TidTalk : t.PlotLineKey
+        if (this._u0(t)) return StringUtils_1.StringUtils.IsEmpty(t.PlotLineKey) ? StringUtils_1.StringUtils
+            .IsEmpty(t.TidTalk) ? void 0 : t.TidTalk : t.PlotLineKey
     }
     static GetSequenceMouthAnimSpeakerIds(t, e) {
         var i = new Array;

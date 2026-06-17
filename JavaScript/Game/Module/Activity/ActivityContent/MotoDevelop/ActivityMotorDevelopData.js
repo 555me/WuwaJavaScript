@@ -32,8 +32,10 @@ class ActivityMotorDevelopData extends ActivityData_1.ActivityBaseData {
         this.IsUnLock() && this.SetActivityFirstUnlockUnReadFlag(0)
     }
     GetExDataRedPointShowState() {
-        if (ModelManager_1.ModelManager.ActivityModel?.GetActivityCacheData(this.Id, 0, FIRSTOPEN, 0, 0)) return !0;
-        if (ModelManager_1.ModelManager.ActivityModel?.GetActivityCacheData(this.Id, 0, FIRSTUNLOCK, 0, 0)) return !0;
+        if (ModelManager_1.ModelManager.ActivityModel?.GetActivityCacheData(this.Id, 0, FIRSTOPEN, 0, 0))
+        return !0;
+        if (ModelManager_1.ModelManager.ActivityModel?.GetActivityCacheData(this.Id, 0, FIRSTUNLOCK, 0, 0))
+            return !0;
         for (const t of Array.from(this.QY.values()))
             if (t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish) return !0;
         return !1

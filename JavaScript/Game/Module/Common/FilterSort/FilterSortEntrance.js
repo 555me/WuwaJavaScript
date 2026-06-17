@@ -9,7 +9,8 @@ const UE = require("ue"),
     SortEntrance_1 = require("./Sort/View/SortEntrance");
 class FilterSortEntrance extends UiPanelBase_1.UiPanelBase {
     constructor(t, e) {
-        super(), this.UpdateList = e, this.vpt = void 0, this.Mpt = void 0, this.CreateThenShowByActor(t.GetOwner())
+        super(), this.UpdateList = e, this.vpt = void 0, this.Mpt = void 0, this.CreateThenShowByActor(t
+            .GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -18,18 +19,21 @@ class FilterSortEntrance extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(0), this.UpdateList), this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(1), this.UpdateList)
+        this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(0), this.UpdateList), this.Mpt =
+            new SortEntrance_1.SortEntrance(this.GetItem(1), this.UpdateList)
     }
     UpdateData(t, e, ...i) {
         this.vpt.UpdateData(t, e, ...i);
         var r = this.vpt.GetUniqueIdByGroupId(t),
-            r = (this.Mpt.SetFilterUniqueId(r), this.Mpt.UpdateData(t, e, ...i), this.Mpt.GetUniqueIdByGroupId(t));
+            r = (this.Mpt.SetFilterUniqueId(r), this.Mpt.UpdateData(t, e, ...i), this.Mpt.GetUniqueIdByGroupId(
+                t));
         this.vpt.SetSortUniqueId(r)
     }
     UpdateDataWithConfig(t, e, i) {
         this.vpt.UpdateDataWithConfig(t, e, i);
         var r = this.vpt.GetUniqueIdByGroupId(t),
-            r = (this.Mpt.SetFilterUniqueId(r), this.Mpt.UpdateDataWithConfig(t, e, i), this.Mpt.GetUniqueIdByGroupId(t));
+            r = (this.Mpt.SetFilterUniqueId(r), this.Mpt.UpdateDataWithConfig(t, e, i), this.Mpt
+                .GetUniqueIdByGroupId(t));
         this.vpt.SetSortUniqueId(r)
     }
     ClearData(t) {

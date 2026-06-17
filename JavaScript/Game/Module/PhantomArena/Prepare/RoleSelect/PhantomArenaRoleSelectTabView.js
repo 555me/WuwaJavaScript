@@ -17,30 +17,34 @@ const UE = require("ue"),
     PhantomArenaRoleSkillItem_1 = require("./PhantomArenaRoleSkillItem");
 class PhantomArenaRoleSelectTabView extends PhantomArenaChildViewBase_1.PhantomArenaChildViewBase {
     constructor() {
-        super(...arguments), this._Iu = [], this.D61 = -1, this.U61 = -1, this.aho = void 0, this.B61 = void 0, this.det = [], this.k61 = [], this.qsi = void 0, this.uyi = () => {
-            var t = new PhantomArenaRoleSelectionItem_1.PhantomArenaRoleSelectionItem;
-            return t.BindOnExtendToggleStateChanged(this.j5e), t.BindOnCanExecuteChange(this.CanExecuteChange), t
-        }, this.j5e = t => {
-            1 === t.State && (t = t.Data, this.SelectCardRoleByCardRoleId(t.CardRoleId, !0))
-        }, this.CanExecuteChange = (t, e, i) => {
-            return 1 !== i || t.CardRoleId !== this.GetSelectedCardRoleId()
-        }, this.O61 = t => {
-            t !== this.U61 && (0 <= this.U61 && this.det[this.U61].SetSelected(!1), this.U61 = t, this.det[this.U61].SetSelected(!0), this.RefreshSkillDetailView())
-        }, this.tWt = () => {
-            this.ViewModel.SelectedCardRoleId = this.GetSelectedCardRoleId(), this.ViewModel.RoleSelectedConfirmFlag = !0, this.CloseMe()
-        }, this.G3e = () => {
-            var t = this.GetSelectedCardRoleId();
-            PhantomArenaController_1.PhantomArenaController.RoleRewardRequest(t, this.Feu)
-        }, this.Feu = e => {
-            for (let t = 0; t < this._Iu.length; t++) {
-                var i = this._Iu[t];
-                if (i.CardRoleId === e) {
-                    i.CanReceived = !1, this.B61?.RefreshGridProxy(t);
-                    break
+        super(...arguments), this._Iu = [], this.D61 = -1, this.U61 = -1, this.aho = void 0, this.B61 = void 0,
+            this.det = [], this.k61 = [], this.qsi = void 0, this.uyi = () => {
+                var t = new PhantomArenaRoleSelectionItem_1.PhantomArenaRoleSelectionItem;
+                return t.BindOnExtendToggleStateChanged(this.j5e), t.BindOnCanExecuteChange(this
+                    .CanExecuteChange), t
+            }, this.j5e = t => {
+                1 === t.State && (t = t.Data, this.SelectCardRoleByCardRoleId(t.CardRoleId, !0))
+            }, this.CanExecuteChange = (t, e, i) => {
+                return 1 !== i || t.CardRoleId !== this.GetSelectedCardRoleId()
+            }, this.O61 = t => {
+                t !== this.U61 && (0 <= this.U61 && this.det[this.U61].SetSelected(!1), this.U61 = t, this.det[
+                    this.U61].SetSelected(!0), this.RefreshSkillDetailView())
+            }, this.tWt = () => {
+                this.ViewModel.SelectedCardRoleId = this.GetSelectedCardRoleId(), this.ViewModel
+                    .RoleSelectedConfirmFlag = !0, this.CloseMe()
+            }, this.G3e = () => {
+                var t = this.GetSelectedCardRoleId();
+                PhantomArenaController_1.PhantomArenaController.RoleRewardRequest(t, this.Feu)
+            }, this.Feu = e => {
+                for (let t = 0; t < this._Iu.length; t++) {
+                    var i = this._Iu[t];
+                    if (i.CardRoleId === e) {
+                        i.CanReceived = !1, this.B61?.RefreshGridProxy(t);
+                        break
+                    }
                 }
+                this.RefreshDetailView()
             }
-            this.RefreshDetailView()
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -62,20 +66,32 @@ class PhantomArenaRoleSelectTabView extends PhantomArenaChildViewBase_1.PhantomA
         ]
     }
     async OnBeforeStartAsync() {
-        for (const r of ModelManager_1.ModelManager.PhantomArenaModel.GetCardRoleList(this.ActivityId)) this._Iu.push(this.CreateCardRoleItemData(r));
-        this.aho = new MiniElementItem_1.MiniElementItem(0, void 0, this.GetItem(3).GetOwner()), this.B61 = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.uyi);
+        for (const r of ModelManager_1.ModelManager.PhantomArenaModel.GetCardRoleList(this.ActivityId)) this._Iu
+            .push(this.CreateCardRoleItemData(r));
+        this.aho = new MiniElementItem_1.MiniElementItem(0, void 0, this.GetItem(3)
+            .GetOwner()), this.B61 = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0),
+            this.GetItem(1)
+            .GetOwner(), this.uyi);
         var t, e = [];
         for (let t = 4; t <= 5; t++) {
             var i = new PhantomArenaRoleSkillItem_1.PhantomArenaRoleSkillItem;
-            i.OnToggleSelect = this.O61, this.det.push(i), e.push(i.CreateByActorAsync(this.GetItem(t).GetOwner()))
+            i.OnToggleSelect = this.O61, this.det.push(i), e.push(i.CreateByActorAsync(this.GetItem(t)
+                .GetOwner()))
         }
-        this.qsi = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, e.push(this.qsi.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.B61?.RefreshByDataAsync(this._Iu)), await Promise.all(e), this.qsi.SetAllowClickBack(!1), this.qsi.BindOnExtendToggleClicked(this.G3e);
+        this.qsi = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, e.push(this.qsi
+                .CreateThenShowByActorAsync(this.GetItem(10)
+                    .GetOwner()), this.B61?.RefreshByDataAsync(this._Iu)), await Promise.all(e), this.qsi
+            .SetAllowClickBack(!1), this.qsi.BindOnExtendToggleClicked(this.G3e);
         const s = this.ViewModel.SelectedCardRoleId;
         let h = 0;
-        s && 0 < s && -1 !== (t = this._Iu.findIndex(t => t.CardRoleId === s)) && (h = t), this.D61 = h, this.B61?.SelectGridProxy(h), this.RefreshDetailView()
+        s && 0 < s && -1 !== (t = this._Iu.findIndex(t => t.CardRoleId === s)) && (h = t), this.D61 = h, this
+            .B61?.SelectGridProxy(h), this.RefreshDetailView()
     }
     OnBeforeShow() {
-        this.ViewModel.SetViewTitle?.("PhantomArenaRoleSelectTabView_Name"), this.ViewModel.SetViewHelpId?.(337), this.ViewModel.SetViewHelpBtnActive?.(!0), this.ViewModel.SetViewIcon?.("SP_IconSoundRemnantArena4"), this.ViewModel.TextureCardRoleId = this.GetSelectedCardRoleId(), this.ViewModel.RefreshRoleTexture?.(), this.ViewModel.ShowRoleTexture?.(!0)
+        this.ViewModel.SetViewTitle?.("PhantomArenaRoleSelectTabView_Name"), this.ViewModel.SetViewHelpId?.(
+            337), this.ViewModel.SetViewHelpBtnActive?.(!0), this.ViewModel.SetViewIcon?.(
+                "SP_IconSoundRemnantArena4"), this.ViewModel.TextureCardRoleId = this.GetSelectedCardRoleId(),
+            this.ViewModel.RefreshRoleTexture?.(), this.ViewModel.ShowRoleTexture?.(!0)
     }
     CreateCardRoleItemData(t) {
         var e = ModelManager_1.ModelManager.PhantomArenaModel.IsRoleUnlock(t),
@@ -99,7 +115,8 @@ class PhantomArenaRoleSelectTabView extends PhantomArenaChildViewBase_1.PhantomA
         var i = this._Iu.findIndex(t => t.CardRoleId === e); - 1 !== i && this.SelectCardRoleByIndex(i, t)
     }
     SelectCardRoleByIndex(t, e) {
-        -1 !== t && (this.D61 = t, this.B61?.SelectGridProxy(t), t = this._Iu[t].CardRoleId, this.ViewModel.ChangeRoleTexture?.(t, e), this.RefreshDetailView())
+        -1 !== t && (this.D61 = t, this.B61?.SelectGridProxy(t), t = this._Iu[t].CardRoleId, this.ViewModel
+            .ChangeRoleTexture?.(t, e), this.RefreshDetailView())
     }
     RefreshDetailView() {
         if (!(-1 === this.D61 || this.D61 >= this._Iu.length)) {
@@ -107,7 +124,8 @@ class PhantomArenaRoleSelectTabView extends PhantomArenaChildViewBase_1.PhantomA
                 t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(t),
                 e = t.RoleConfigId,
                 e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e),
-                e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), this.aho?.RefreshMiniElement(e.ElementId), this.RefreshStates(), [...t.PassiveSkillIconList, ...t.SkillIconList]),
+                e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), this.aho?.RefreshMiniElement(
+                    e.ElementId), this.RefreshStates(), [...t.PassiveSkillIconList, ...t.SkillIconList]),
                 i = (this.U61 = 0, e.length);
             this.k61.length = 0;
             for (const o of e) {
@@ -130,11 +148,18 @@ class PhantomArenaRoleSelectTabView extends PhantomArenaChildViewBase_1.PhantomA
         var t = this.GetSelectedCardRoleData(),
             e = t.CardRoleId,
             i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(e);
-        if (this.GetItem(11).SetUIActive(t.IsLocked), this.GetItem(9).SetUIActive(t.CanReceived), this.GetButton(8).RootUIComp.SetUIActive(t.CanSelect), t.IsLocked && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), i.UnlockConditionTip), t.CanReceived) {
+        if (this.GetItem(11)
+            .SetUIActive(t.IsLocked), this.GetItem(9)
+            .SetUIActive(t.CanReceived), this.GetButton(8)
+            .RootUIComp.SetUIActive(t.CanSelect), t.IsLocked && LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(12), i.UnlockConditionTip), t.CanReceived) {
             t = i.DropId;
             if (0 < t) {
-                var s, h, i = DropPackageById_1.configDropPackageById.GetConfig(t).DropPreview;
-                1 < i.size && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "奖励物品数量大于1，请检查配置", ["cardRoleConfig", e]);
+                var s, h, i = DropPackageById_1.configDropPackageById.GetConfig(t)
+                    .DropPreview;
+                1 < i.size && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "奖励物品数量大于1，请检查配置", [
+                    "cardRoleConfig", e
+                ]);
                 for ([s, h] of i) {
                     var r = [{
                         ItemId: s,
@@ -168,7 +193,10 @@ class PhantomArenaRoleSelectTabView extends PhantomArenaChildViewBase_1.PhantomA
                     Params: a
                 })
             }
-            i.length !== this.k61.length || s.length !== this.k61.length ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "技能名称、技能描述数量不一致，请检查配置", ["cardRoleConfig", t]) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i[this.U61]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), s[this.U61].Desc, ...s[this.U61].Params))
+            i.length !== this.k61.length || s.length !== this.k61.length ? Log_1.Log.CheckError() && Log_1.Log
+                .Error("PhantomArena", 43, "技能名称、技能描述数量不一致，请检查配置", ["cardRoleConfig", t]) : (LguiUtil_1.LguiUtil
+                    .SetLocalTextNew(this.GetText(6), i[this.U61]), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                        .GetText(7), s[this.U61].Desc, ...s[this.U61].Params))
         }
     }
 }

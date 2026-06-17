@@ -21,7 +21,8 @@ class LevelAiDecoratorCheckLevelPlayState extends LevelAiDecorator_1.LevelAiDeco
     }
     CheckCondition(e) {
         var t = this.Params;
-        return !!t && ModelManager_1.ModelManager.LevelPlayModel.CheckLevelPlayState(t.LevelId, t.State, t.Compare)
+        return !!t && ModelManager_1.ModelManager.LevelPlayModel.CheckLevelPlayState(t.LevelId, t.State, t
+            .Compare)
     }
 }
 exports.LevelAiDecoratorCheckLevelPlayState = LevelAiDecoratorCheckLevelPlayState;

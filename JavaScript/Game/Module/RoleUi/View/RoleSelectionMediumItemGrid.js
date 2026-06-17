@@ -23,16 +23,20 @@ class RoleSelectionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollM
                 ItemConfigId: e.GetDataId(),
                 SkinId: e.GetRoleSkinId(),
                 BottomTextId: "Text_LevelShow_Text",
-                BottomTextParameter: [e.GetLevelData().GetLevel()],
+                BottomTextParameter: [e.GetLevelData()
+                    .GetLevel()
+                ],
                 IsInTeam: i,
-                ElementId: e.GetRoleConfig().ElementId,
+                ElementId: e.GetRoleConfig()
+                    .ElementId,
                 IsTrialRoleVisible: e.IsTrialRole() && this.f1a,
                 IsNewVisible: e.GetIsNew()
             };
         this.Apply(i), this.SetSelected(t)
     }
     OnSelected(e) {
-        this.SetSelected(!0), this.SetNewVisible(!1), this.Data instanceof RoleDataBase_1.RoleDataBase && this.Data.TryRemoveNewFlag()
+        this.SetSelected(!0), this.SetNewVisible(!1), this.Data instanceof RoleDataBase_1.RoleDataBase && this
+            .Data.TryRemoveNewFlag()
     }
     OnDeselected(e) {
         this.SetSelected(!1, !0)

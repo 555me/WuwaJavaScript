@@ -12,7 +12,8 @@ const UE = require("ue"),
 class TotalTopUpPageActivityEnterPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.SPe = void 0, this.Cfe = 0, this.eTt = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.SkipToCurrentActivityView()
+            ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController
+                ?.SkipToCurrentActivityView()
         }
     }
     OnRegisterComponent() {
@@ -28,8 +29,10 @@ class TotalTopUpPageActivityEnterPanel extends UiPanelBase_1.UiPanelBase {
         return this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), Promise.resolve()
     }
     OnStart() {
-        var e = ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetSingleActivityData();
-        this.Cfe = e?.EndOpenTime ?? 0, RedDotController_1.RedDotController.BindRedDot("CommonActivityPage", this.GetItem(2), void 0, e?.Id ?? 0)
+        var e = ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController
+        ?.GetSingleActivityData();
+        this.Cfe = e?.EndOpenTime ?? 0, RedDotController_1.RedDotController.BindRedDot("CommonActivityPage",
+            this.GetItem(2), void 0, e?.Id ?? 0)
     }
     OnAfterHide() {
         RedDotController_1.RedDotController.UnBindGivenUi("CommonActivityPage", this.GetItem(2))
@@ -39,7 +42,8 @@ class TotalTopUpPageActivityEnterPanel extends UiPanelBase_1.UiPanelBase {
     }
     OnTick() {
         var e;
-        this.GetActive() && (e = TimeUtil_1.TimeUtil.GetServerTime(), (e = this.Cfe - e) < 0 ? this.SetActive(!1) : (this.SetActive(!0), this.RefreshTime(e)))
+        this.GetActive() && (e = TimeUtil_1.TimeUtil.GetServerTime(), (e = this.Cfe - e) < 0 ? this.SetActive(!
+            1) : (this.SetActive(!0), this.RefreshTime(e)))
     }
     RefreshTime(e) {
         var e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e),

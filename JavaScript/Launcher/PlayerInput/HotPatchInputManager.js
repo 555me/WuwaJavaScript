@@ -14,9 +14,12 @@ const UE = require("ue"),
 class HotPatchInputManager {
     static async ZRa() {
         await new Promise(i => {
-            LauncherResourceLib_1.LauncherResourceLib.LoadAsync("/Game/Aki/HotPatch/TsHotFixActionHandle.TsHotFixActionHandle_C", UE.BlueprintGeneratedClass, (t, e) => {
-                t ? this.XY.set(e, t) : LauncherLog_1.LauncherLog.Error("预加载HotPatchInputManager类型失败"), i()
-            }, 0, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG)
+            LauncherResourceLib_1.LauncherResourceLib.LoadAsync(
+                "/Game/Aki/HotPatch/TsHotFixActionHandle.TsHotFixActionHandle_C", UE
+                .BlueprintGeneratedClass, (t, e) => {
+                    t ? this.XY.set(e, t) : LauncherLog_1.LauncherLog.Error(
+                        "预加载HotPatchInputManager类型失败"), i()
+                }, 0, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG)
         }), this.eUa(), this.tUa(), this._qa()
     }
     static uqa(t, e) {
@@ -47,7 +50,8 @@ class HotPatchInputManager {
     }
     static mqa(t) {
         var e = UE.NewObject(UE.TsHotFixActionHandle_C.StaticClass(), this.RSr);
-        e.OnPressActionCallback.Add(this.dqa), e.AddPressBinding(t, this.R$e), e.AddReleaseBinding(t, this.R$e), this.Cqa.set(t, e)
+        e.OnPressActionCallback.Add(this.dqa), e.AddPressBinding(t, this.R$e), e.AddReleaseBinding(t, this.R$e),
+            this.Cqa.set(t, e)
     }
     static gqa(t) {
         var e = UE.NewObject(UE.TsHotFixActionHandle_C.StaticClass(), this.RSr);
@@ -60,11 +64,13 @@ class HotPatchInputManager {
     }
     static tUa() {
         var t = UE.NewObject(UE.TsHotFixActionHandle_C.StaticClass(), this.RSr);
-        t.OnTouchActionCallback.Add(this.aUa), t.OnTouchMovedActionCallback.Add(this.hUa), t.AddTouchPressBinding(this.R$e), t.AddTouchReleaseBinding(this.R$e), t.AddTouchMoveBinding(this.R$e), this.vqa = t
+        t.OnTouchActionCallback.Add(this.aUa), t.OnTouchMovedActionCallback.Add(this.hUa), t.AddTouchPressBinding(
+            this.R$e), t.AddTouchReleaseBinding(this.R$e), t.AddTouchMoveBinding(this.R$e), this.vqa = t
     }
     static _qa() {
         var t = UE.NewObject(UE.TsHotFixActionHandle_C.StaticClass(), this.RSr);
-        t.OnAnyKeyPressCallback.Add(this.Mqa), t.AddAnyKeyPress(this.R$e, new UE.InputChord(new UE.Key(new UE.FName(HotPatchInputDefine_1.ANY_KEY)), !1, !1, !1, !1)), this.Sqa = t
+        t.OnAnyKeyPressCallback.Add(this.Mqa), t.AddAnyKeyPress(this.R$e, new UE.InputChord(new UE.Key(new UE.FName(
+            HotPatchInputDefine_1.ANY_KEY)), !1, !1, !1, !1)), this.Sqa = t
     }
     static async WaitAnyKeyPress() {
         return new Promise(t => {
@@ -74,11 +80,14 @@ class HotPatchInputManager {
         })
     }
     static async Init(t) {
-        this.RSr = t, this.R$e = UE.GameplayStatics.GetPlayerController(t, 0), this.rUa(), await Promise.all([this.Eqa(), this.ZRa(), this.yqa()]), InputDevice_1.InputDevice.RegisterInputChangeDelegate(HotPatchInputManager.lqa)
+        this.RSr = t, this.R$e = UE.GameplayStatics.GetPlayerController(t, 0), this.rUa(), await Promise.all([this
+            .Eqa(), this.ZRa(), this.yqa()
+        ]), InputDevice_1.InputDevice.RegisterInputChangeDelegate(HotPatchInputManager.lqa)
     }
     static RegisterInputAction(t, e) {
         let i = this.lUa.get(t);
-        (i = i || new Set).add(e), this.lUa.set(t, i)
+        (i = i || new Set)
+        .add(e), this.lUa.set(t, i)
     }
     static UnRegisterInputAction(t, e) {
         var i = this.lUa.get(t);
@@ -86,7 +95,8 @@ class HotPatchInputManager {
     }
     static RegisterInputAxis(t, e) {
         let i = this.Iqa.get(t);
-        (i = i || new Set).add(e), this.Iqa.set(t, i)
+        (i = i || new Set)
+        .add(e), this.Iqa.set(t, i)
     }
     static UnRegisterInputAxis(t, e) {
         var i = this.Iqa.get(t);
@@ -105,24 +115,31 @@ class HotPatchInputManager {
         this.uUa = void 0
     }
     static Destroy() {
-        InputDevice_1.InputDevice.UnRegisterInputChangeDelegate(HotPatchInputManager.lqa), this.oUa(), this.Tqa(), this.Lqa();
+        InputDevice_1.InputDevice.UnRegisterInputChangeDelegate(HotPatchInputManager.lqa), this.oUa(), this.Tqa(),
+            this.Lqa();
         for (const t of this.Cqa.values()) t.ClearActionBinding(this.R$e), t.OnPressActionCallback.Clear();
         this.Cqa.clear();
         for (const e of this.pqa.values()) e.ClearAxisBinding(this.R$e), e.OnAxisCallback.Clear();
-        this.pqa.clear(), this.vqa && (this.vqa.OnTouchActionCallback.Clear(), this.vqa.OnTouchMovedActionCallback.Clear(), this.vqa = void 0), this.Sqa && (this.Sqa.ClearKeyBinding(this.R$e), this.Sqa = void 0), this.RSr = void 0, this.R$e = void 0
+        this.pqa.clear(), this.vqa && (this.vqa.OnTouchActionCallback.Clear(), this.vqa.OnTouchMovedActionCallback
+                .Clear(), this.vqa = void 0), this.Sqa && (this.Sqa.ClearKeyBinding(this.R$e), this.Sqa = void 0),
+            this.RSr = void 0, this.R$e = void 0
     }
     static async Eqa() {
         await new Promise(i => {
-            LauncherResourceLib_1.LauncherResourceLib.LoadAsync("/Game/Aki/TypeScript/Launcher/PlayerInput/TsHotPatchPanelConfig.TsHotPatchPanelConfig_C", UE.BlueprintGeneratedClass, (t, e) => {
-                t ? this.XY.set(e, t) : LauncherLog_1.LauncherLog.Error("预加载HotPatchInputManager类型失败"), i()
-            }, 0, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG)
+            LauncherResourceLib_1.LauncherResourceLib.LoadAsync(
+                "/Game/Aki/TypeScript/Launcher/PlayerInput/TsHotPatchPanelConfig.TsHotPatchPanelConfig_C",
+                UE.BlueprintGeneratedClass, (t, e) => {
+                    t ? this.XY.set(e, t) : LauncherLog_1.LauncherLog.Error(
+                        "预加载HotPatchInputManager类型失败"), i()
+                }, 0, LauncherEnum_1.UI_LAUNCH_MEMORY_TAG)
         })
     }
     static Tqa() {
         this.XY.clear()
     }
     static InsertPanelConfig(t) {
-        this.Dqa?.HideTexture(), this.Dqa?.UnRegisterActionAndAxis(), this.Aqa.push(t), (this.Dqa = t).RefreshTexture(), t.RegisterActionAndAxis()
+        this.Dqa?.HideTexture(), this.Dqa?.UnRegisterActionAndAxis(), this.Aqa.push(t), (this.Dqa = t)
+            .RefreshTexture(), t.RegisterActionAndAxis()
     }
     static RemovePanelConfig(t) {
         t.HideTexture(), t.UnRegisterActionAndAxis();
@@ -138,7 +155,8 @@ class HotPatchInputManager {
         if (Platform_1.Platform.IsPs5Platform())
             for (const e of HotPatchInputDefine_1.gamepadKeyPathMap) t.push(this.Rqa(e[0], e[1].Ps));
         else
-            for (const i of HotPatchInputDefine_1.gamepadKeyPathMap) i[1].XBox && t.push(this.Uqa(i[0], i[1].XBox)), t.push(this.Rqa(i[0], i[1].Ps));
+            for (const i of HotPatchInputDefine_1.gamepadKeyPathMap) i[1].XBox && t.push(this.Uqa(i[0], i[1].XBox)),
+                t.push(this.Rqa(i[0], i[1].Ps));
         await Promise.all(t)
     }
     static async Uqa(a, t) {
@@ -160,25 +178,34 @@ class HotPatchInputManager {
     }
     static GetTextureByActionName(t) {
         t = HotPatchInputDefine_1.gamepadActionInputMap.get(t);
-        if (t) return (InputDevice_1.InputDevice.IsPsGamepad() ? this.Pqa : this.xqa).get(t)
+        if (t) return (InputDevice_1.InputDevice.IsPsGamepad() ? this.Pqa : this.xqa)
+            .get(t)
     }
 }
-exports.HotPatchInputManager = HotPatchInputManager, (_a = HotPatchInputManager).RSr = void 0, HotPatchInputManager.R$e = void 0, HotPatchInputManager.lUa = new Map, HotPatchInputManager.Iqa = new Map, HotPatchInputManager.Cqa = new Map, HotPatchInputManager.pqa = new Map, HotPatchInputManager.vqa = void 0, HotPatchInputManager.Sqa = void 0, HotPatchInputManager._Ua = void 0, HotPatchInputManager.uUa = void 0, HotPatchInputManager.SEe = [], HotPatchInputManager.yEe = [], HotPatchInputManager.H3a = void 0, HotPatchInputManager.dqa = (t, e) => {
-    var i = _a.lUa.get(e);
-    if (i)
-        for (const a of i) a(t, e)
-}, HotPatchInputManager.fqa = (t, e) => {
-    var i = _a.Iqa.get(e);
-    if (i)
-        for (const a of i) a(t, e)
-}, HotPatchInputManager.aUa = (t, e, i) => {
-    _a._Ua?.(t, e, i)
-}, HotPatchInputManager.hUa = (t, e) => {
-    _a.uUa?.(t, e)
-}, HotPatchInputManager.lqa = () => {
-    _a.Dqa.RefreshTexture(), _a.R$e.bShowMouseCursor = InputDevice_1.InputDevice.IsInKeyBoard()
-}, HotPatchInputManager.Mqa = t => {
-    if (Platform_1.Platform.IsMobilePlatform() && t.KeyName.toString().includes("Android")) return;
-    UE.KismetInputLibrary.Key_IsGamepadKey(t) && HotPatchEventSystem_1.HotPatchEventSystem.SwitchToNavigationInputType(), InputDevice_1.InputDevice.SwitchInputControllerTypeByKey(t), _a.H3a?.()
-}, HotPatchInputManager.Aqa = [], HotPatchInputManager.Dqa = void 0, HotPatchInputManager.XY = new Map, HotPatchInputManager.xqa = new Map, HotPatchInputManager.Pqa = new Map;
+exports.HotPatchInputManager = HotPatchInputManager, (_a = HotPatchInputManager)
+    .RSr = void 0, HotPatchInputManager.R$e = void 0, HotPatchInputManager.lUa = new Map, HotPatchInputManager.Iqa =
+    new Map, HotPatchInputManager.Cqa = new Map, HotPatchInputManager.pqa = new Map, HotPatchInputManager.vqa = void 0,
+    HotPatchInputManager.Sqa = void 0, HotPatchInputManager._Ua = void 0, HotPatchInputManager.uUa = void 0,
+    HotPatchInputManager.SEe = [], HotPatchInputManager.yEe = [], HotPatchInputManager.H3a = void 0,
+    HotPatchInputManager.dqa = (t, e) => {
+        var i = _a.lUa.get(e);
+        if (i)
+            for (const a of i) a(t, e)
+    }, HotPatchInputManager.fqa = (t, e) => {
+        var i = _a.Iqa.get(e);
+        if (i)
+            for (const a of i) a(t, e)
+    }, HotPatchInputManager.aUa = (t, e, i) => {
+        _a._Ua?.(t, e, i)
+    }, HotPatchInputManager.hUa = (t, e) => {
+        _a.uUa?.(t, e)
+    }, HotPatchInputManager.lqa = () => {
+        _a.Dqa.RefreshTexture(), _a.R$e.bShowMouseCursor = InputDevice_1.InputDevice.IsInKeyBoard()
+    }, HotPatchInputManager.Mqa = t => {
+        if (Platform_1.Platform.IsMobilePlatform() && t.KeyName.toString()
+            .includes("Android")) return;
+        UE.KismetInputLibrary.Key_IsGamepadKey(t) && HotPatchEventSystem_1.HotPatchEventSystem
+            .SwitchToNavigationInputType(), InputDevice_1.InputDevice.SwitchInputControllerTypeByKey(t), _a.H3a?.()
+    }, HotPatchInputManager.Aqa = [], HotPatchInputManager.Dqa = void 0, HotPatchInputManager.XY = new Map,
+    HotPatchInputManager.xqa = new Map, HotPatchInputManager.Pqa = new Map;
 //# sourceMappingURL=HotPatchInputManager.js.map

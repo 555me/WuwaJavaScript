@@ -12,7 +12,8 @@ class DelegationData {
     }
     GetConsumeList() {
         var e, t, r = [];
-        for ([e, t] of ConfigManager_1.ConfigManager.BusinessConfig.GetDelegationConfig(this.Id).Consume) r.push({
+        for ([e, t] of ConfigManager_1.ConfigManager.BusinessConfig.GetDelegationConfig(this.Id)
+            .Consume) r.push({
             ItemId: e,
             Count: t
         });
@@ -20,7 +21,8 @@ class DelegationData {
     }
     GetRecommendList() {
         var e = [];
-        for (const t of ConfigManager_1.ConfigManager.BusinessConfig.GetDelegationConfig(this.Id).CapacityMap.keys()) e.push(t);
+        for (const t of ConfigManager_1.ConfigManager.BusinessConfig.GetDelegationConfig(this.Id)
+                .CapacityMap.keys()) e.push(t);
         return e
     }
     GetLockText() {
@@ -39,7 +41,8 @@ class DelegationData {
     }
     GetNotEnoughConsumeItemId() {
         for (const e of this.GetConsumeList())
-            if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e.ItemId) < e.Count) return e.ItemId;
+            if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e.ItemId) < e.Count) return e
+                .ItemId;
         return -1
     }
 }

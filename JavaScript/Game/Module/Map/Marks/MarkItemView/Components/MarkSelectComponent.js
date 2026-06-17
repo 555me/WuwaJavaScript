@@ -22,7 +22,11 @@ class MarkSelectComponent extends MarkPanelBase_1.MarkPanelBase {
         this.PlaySequenceAndSetActive(e)
     }
     async PlaySequenceAndSetActive(e) {
-        return this.LastVisibility !== e && (this.LastVisibility = e, this.LastVisibility ? (this.RootItem.SetUIActive(this.LastVisibility), await this.LevelSequencePlayer.PlaySequenceAsync(this.GetSelectSequenceName(), new CustomPromise_1.CustomPromise)) : (await this.LevelSequencePlayer.PlaySequenceAsync(this.GetUnSelectSequenceName(), new CustomPromise_1.CustomPromise), this.RootItem.SetUIActive(this.LastVisibility))), !0
+        return this.LastVisibility !== e && (this.LastVisibility = e, this.LastVisibility ? (this.RootItem
+            .SetUIActive(this.LastVisibility), await this.LevelSequencePlayer.PlaySequenceAsync(this
+                .GetSelectSequenceName(), new CustomPromise_1.CustomPromise)) : (await this
+            .LevelSequencePlayer.PlaySequenceAsync(this.GetUnSelectSequenceName(), new CustomPromise_1
+                .CustomPromise), this.RootItem.SetUIActive(this.LastVisibility))), !0
     }
 }
 exports.MarkSelectComponent = MarkSelectComponent;

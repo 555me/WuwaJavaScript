@@ -17,7 +17,8 @@ class RoleVoiceLanguageTable extends LauncherTable_1.TableReader {
         var a = new RoleVoiceLanguageTableRow,
             r = e.readInt32(e.position()) + e.position(),
             t = e.__offset(r, 4);
-        return a.LanguageId = t ? e.readInt32(r + t) : 0, t = e.__offset(r, 6), a.Text = t && e.__string(r + t) || "", a
+        return a.LanguageId = t ? e.readInt32(r + t) : 0, t = e.__offset(r, 6), a.Text = t && e.__string(r +
+            t) || "", a
     }
 }
 exports.RoleVoiceLanguageTable = RoleVoiceLanguageTable;

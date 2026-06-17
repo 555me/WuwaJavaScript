@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckEntityLockedCondition = void 0;
 class FbCheckEntityLockedCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Ayh = !1, this.xyh = void 0, this.$ph = !1, this.Xph = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Ayh = !1, this.xyh = void 0, this.$ph = !1,
+            this.Xph = !1
     }
     static Create(t) {
         if (t) return new FbCheckEntityLockedCondition(t)

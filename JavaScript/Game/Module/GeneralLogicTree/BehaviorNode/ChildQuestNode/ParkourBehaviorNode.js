@@ -27,13 +27,16 @@ class ParkourBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && (e = e.Condition, this.TrackTextRuleInner = 2, e.Type === IQuest_1.EChildQuest.Parkour) && (this.s$t = e.SplineEntityId, this.a$t = e.MatchRoleOption, !0)
+        return !!super.OnCreate(e) && (e = e.Condition, this.TrackTextRuleInner = 2, e.Type === IQuest_1
+            .EChildQuest.Parkour) && (this.s$t = e.SplineEntityId, this.a$t = e.MatchRoleOption, !0)
     }
     OnStart(e) {
-        super.OnStart(e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ParkourFinished, this.h$t), this.s$t && ParkourController_1.ParkourController.StartParkour(this.s$t, this.Context, this.a$t)
+        super.OnStart(e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ParkourFinished, this.h$t),
+            this.s$t && ParkourController_1.ParkourController.StartParkour(this.s$t, this.Context, this.a$t)
     }
     OnEnd(e) {
-        super.OnEnd(e), this.s$t && ParkourController_1.ParkourController.EndParkour(this.s$t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ParkourFinished, this.h$t)
+        super.OnEnd(e), this.s$t && ParkourController_1.ParkourController.EndParkour(this.s$t), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.ParkourFinished, this.h$t)
     }
     OnDestroy() {
         super.OnDestroy()
@@ -44,8 +47,10 @@ class ParkourBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
         if (this.s$t) {
             var o = ModelManager_1.ModelManager.ParkourModel.GetParkour(this.s$t);
             if (!o?.ParkourInfo) return e;
-            if (-1 !== e.search("{show_only}")) return r = o.ParkourInfo.CheckPointsRequire - o.CurCheckPointCount, e.replace("{show_only}", " " + r.toString());
-            t = o.ParkourInfo.CheckPointsRequire, r = Math.min(o.ParkourInfo.CheckPointsRequire - o.CurCheckPointCount, o.ParkourInfo.CheckPointsRequire)
+            if (-1 !== e.search("{show_only}")) return r = o.ParkourInfo.CheckPointsRequire - o
+                .CurCheckPointCount, e.replace("{show_only}", " " + r.toString());
+            t = o.ParkourInfo.CheckPointsRequire, r = Math.min(o.ParkourInfo.CheckPointsRequire - o
+                .CurCheckPointCount, o.ParkourInfo.CheckPointsRequire)
         }
         return 0 === t ? e : `${e}(${r}/${t})`
     }

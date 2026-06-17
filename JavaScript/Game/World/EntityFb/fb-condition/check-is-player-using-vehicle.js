@@ -12,10 +12,12 @@ class CheckIsPlayerUsingVehicle {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsCheckIsPlayerUsingVehicle(e, i) {
-        return (i || new CheckIsPlayerUsingVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new CheckIsPlayerUsingVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckIsPlayerUsingVehicle(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckIsPlayerUsingVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckIsPlayerUsingVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class CheckIsPlayerUsingVehicle {
     }
     onlinePlayerConditionTargetOptionType() {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_online_player_condition_target_js_1.UnionOnlinePlayerConditionTarget.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_online_player_condition_target_js_1
+            .UnionOnlinePlayerConditionTarget.NONE
     }
     onlinePlayerConditionTargetOption(e) {
         var i = this.bb.__offset(this.bb_pos, 12);
@@ -59,7 +62,10 @@ class CheckIsPlayerUsingVehicle {
         return e.endObject()
     }
     static createCheckIsPlayerUsingVehicle(e, i, t, s, n, r) {
-        return CheckIsPlayerUsingVehicle.startCheckIsPlayerUsingVehicle(e), CheckIsPlayerUsingVehicle.addType(e, i), CheckIsPlayerUsingVehicle.addVehicleType(e, t), CheckIsPlayerUsingVehicle.addCheckType(e, s), CheckIsPlayerUsingVehicle.addOnlinePlayerConditionTargetOptionType(e, n), CheckIsPlayerUsingVehicle.addOnlinePlayerConditionTargetOption(e, r), CheckIsPlayerUsingVehicle.endCheckIsPlayerUsingVehicle(e)
+        return CheckIsPlayerUsingVehicle.startCheckIsPlayerUsingVehicle(e), CheckIsPlayerUsingVehicle.addType(e, i),
+            CheckIsPlayerUsingVehicle.addVehicleType(e, t), CheckIsPlayerUsingVehicle.addCheckType(e, s),
+            CheckIsPlayerUsingVehicle.addOnlinePlayerConditionTargetOptionType(e, n), CheckIsPlayerUsingVehicle
+            .addOnlinePlayerConditionTargetOption(e, r), CheckIsPlayerUsingVehicle.endCheckIsPlayerUsingVehicle(e)
     }
 }
 exports.CheckIsPlayerUsingVehicle = CheckIsPlayerUsingVehicle;

@@ -11,10 +11,12 @@ class SetRegionConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetRegionConfig(t, e) {
-        return (e || new SetRegionConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetRegionConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetRegionConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetRegionConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetRegionConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class SetRegionConfig {
         return t.endObject()
     }
     static createSetRegionConfig(t, e) {
-        return SetRegionConfig.startSetRegionConfig(t), SetRegionConfig.addType(t, e), SetRegionConfig.endSetRegionConfig(t)
+        return SetRegionConfig.startSetRegionConfig(t), SetRegionConfig.addType(t, e), SetRegionConfig
+            .endSetRegionConfig(t)
     }
 }
 exports.SetRegionConfig = SetRegionConfig;

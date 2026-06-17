@@ -21,17 +21,28 @@ class PhantomArenaDeckOverviewTabView extends PhantomArenaChildViewBase_1.Phanto
         }, this.I61 = () => {
             const e = this.ViewModel.EditableDeckList[this.ViewModel.SelectedDeckIndex];
             var t, i;
-            e.GetDeckServerId() < 0 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhantomBattle_1070") : this.ViewModel && ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(315)).FunctionMap.set(2, () => {
-                var t = e.GetDeckServerId();
-                PhantomArenaController_1.PhantomArenaController.CardGroupDeleteRequest(t, this.ActivityId, t => {
-                    var i = this.ViewModel.UsedDeckIndex;
-                    0 <= i && (i === t ? this.ViewModel.UsedDeckIndex = -1 : t < i && this.ViewModel.UsedDeckIndex--), this.ViewModel?.UpdateEditableDeckList(), this.RefreshDeckInfoLayout(), this.ViewModel.ReportDeckDelete(e)
-                })
-            }), i = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.ActivityId), PhantomArenaController_1.PhantomArenaController.OpenPhantomArenaConfirmBoxView(t, i))
+            e.GetDeckServerId() < 0 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                "PhantomBattle_1070") : this.ViewModel && ((t = new ConfirmBoxDefine_1
+                    .ConfirmBoxDataNew(315))
+                .FunctionMap.set(2, () => {
+                    var t = e.GetDeckServerId();
+                    PhantomArenaController_1.PhantomArenaController.CardGroupDeleteRequest(t, this
+                        .ActivityId, t => {
+                            var i = this.ViewModel.UsedDeckIndex;
+                            0 <= i && (i === t ? this.ViewModel.UsedDeckIndex = -1 : t < i &&
+                                    this.ViewModel.UsedDeckIndex--), this.ViewModel
+                                ?.UpdateEditableDeckList(), this.RefreshDeckInfoLayout(), this
+                                .ViewModel.ReportDeckDelete(e)
+                        })
+                }), i = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this
+                    .ActivityId), PhantomArenaController_1.PhantomArenaController
+                .OpenPhantomArenaConfirmBoxView(t, i))
         }, this.T61 = () => {
             if (this.ViewModel?.RecommendDeck) this.IYm(this.ViewModel.RecommendDeck);
             else {
-                var t = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.ActivityId) ? "PhantomArenaNewDeckBuilderTabView" : "PhantomArenaDeckBuilderTabView",
+                var t = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this
+                        .ActivityId) ? "PhantomArenaNewDeckBuilderTabView" :
+                    "PhantomArenaDeckBuilderTabView",
                     i = this.ViewModel.EditableDeckList[this.ViewModel.SelectedDeckIndex];
                 if (i) {
                     const e = this.ViewModel?.CreateTempDeckFromDeck(i);
@@ -43,19 +54,26 @@ class PhantomArenaDeckOverviewTabView extends PhantomArenaChildViewBase_1.Phanto
             }
         }, this.Efu = (t, i) => {
             const e = () => {
-                this.ViewModel?.UpdateEditableDeckList(), this.ViewModel.RecommendDeck = void 0, this.RefreshDeckInfoLayout(), this.RefreshButtonAndTip()
+                this.ViewModel?.UpdateEditableDeckList(), this.ViewModel.RecommendDeck = void 0, this
+                    .RefreshDeckInfoLayout(), this.RefreshButtonAndTip()
             };
             var s;
-            i < 0 ? PhantomArenaController_1.PhantomArenaController.CardGroupAddRequest(t.GetName(), t.CoverToCardIdList(), this.ActivityId, () => {
-                e(), t && this.ViewModel.ReportDeckCreate(t)
-            }) : (s = t.CoverToCardIdList(), PhantomArenaController_1.PhantomArenaController.CardGroupUpdateRequest(i, s, this.ActivityId, () => {
-                e(), t && this.ViewModel.ReportDeckCover(t)
-            }))
+            i < 0 ? PhantomArenaController_1.PhantomArenaController.CardGroupAddRequest(t.GetName(), t
+                .CoverToCardIdList(), this.ActivityId, () => {
+                    e(), t && this.ViewModel.ReportDeckCreate(t)
+                }) : (s = t.CoverToCardIdList(), PhantomArenaController_1.PhantomArenaController
+                .CardGroupUpdateRequest(i, s, this.ActivityId, () => {
+                    e(), t && this.ViewModel.ReportDeckCover(t)
+                }))
         }, this.tWt = () => {
             var t = this.ViewModel.EditableDeckList[this.ViewModel.SelectedDeckIndex];
-            t.GetDeckServerId() < 0 || t.GetTotalCardCount() <= 0 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhantomBattle_1069") : (this.ViewModel.DeckSelectedConfirmFlag = !0, this.ViewModel.UsedDeckIndex = this.ViewModel.SelectedDeckIndex, this.CloseMe())
+            t.GetDeckServerId() < 0 || t.GetTotalCardCount() <= 0 ? ScrollingTipsController_1
+                .ScrollingTipsController.ShowTipsByTextId("PhantomBattle_1069") : (this.ViewModel
+                    .DeckSelectedConfirmFlag = !0, this.ViewModel.UsedDeckIndex = this.ViewModel
+                    .SelectedDeckIndex, this.CloseMe())
         }, this.AMo = () => {
-            this.ViewModel.RecommendDeck = void 0, this.BackToLastView(), this.ViewModel.ResetOverrideCloseFunc()
+            this.ViewModel.RecommendDeck = void 0, this.BackToLastView(), this.ViewModel
+                .ResetOverrideCloseFunc()
         }
     }
     OnRegisterComponent() {
@@ -75,35 +93,50 @@ class PhantomArenaDeckOverviewTabView extends PhantomArenaChildViewBase_1.Phanto
         ]
     }
     OnStart() {
-        super.OnStart(), this.Hlu = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.M61, !0)
+        super.OnStart(), this.Hlu = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this
+            .GetItem(1)
+            .GetOwner(), this.M61, !0)
     }
     OnBeforeShow() {
         this.ViewModel.SetViewTitle?.("PhantomArenaDeckOverviewTabView_Name");
         var t = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.ActivityId);
-        this.ViewModel.SetViewHelpId?.(t ? 481 : 336), this.ViewModel.SetViewHelpBtnActive?.(!0), this.ViewModel.SetViewIcon?.("SP_IconSoundRemnantArena3"), this.ViewModel?.HideRoleTexture?.(!0), this.RefreshDeckInfoLayout(), this.RefreshButtonAndTip(), this.ViewModel && this.ViewModel.SetOverrideCloseFunc(this.AMo)
+        this.ViewModel.SetViewHelpId?.(t ? 481 : 336), this.ViewModel.SetViewHelpBtnActive?.(!0), this.ViewModel
+            .SetViewIcon?.("SP_IconSoundRemnantArena3"), this.ViewModel?.HideRoleTexture?.(!0), this
+            .RefreshDeckInfoLayout(), this.RefreshButtonAndTip(), this.ViewModel && this.ViewModel
+            .SetOverrideCloseFunc(this.AMo)
     }
     RefreshDeckInfoLayout() {
         this.Hlu.RefreshByData(this.ViewModel.EditableDeckList, !1, () => {
-            this.Hlu.ScrollToGridIndex(this.ViewModel.SelectedDeckIndex, !1), this.Hlu.SelectGridProxy(this.ViewModel.SelectedDeckIndex)
+            this.Hlu.ScrollToGridIndex(this.ViewModel.SelectedDeckIndex, !1), this.Hlu.SelectGridProxy(
+                this.ViewModel.SelectedDeckIndex)
         })
     }
     RefreshButtonAndTip() {
         var t = void 0 !== this.ViewModel?.RecommendDeck,
-            i = (this.GetButton(4).RootUIComp.SetUIActive(!!this.ViewModel?.CanShowSelectBtnInDeckOverviewTabView && !t), t ? "PhantomBattle_1140" : "PrefabTextItem_1635688567_Text");
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), i), this.GetItem(5)?.SetUIActive(!t), this.GetItem(6)?.SetUIActive(t)
+            i = (this.GetButton(4)
+                .RootUIComp.SetUIActive(!!this.ViewModel?.CanShowSelectBtnInDeckOverviewTabView && !t), t ?
+                "PhantomBattle_1140" : "PrefabTextItem_1635688567_Text");
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), i), this.GetItem(5)
+            ?.SetUIActive(!t), this.GetItem(6)
+            ?.SetUIActive(t)
     }
     SelectDeckByIndex(t) {
-        t < 0 || t >= this.ViewModel.EditableDeckList.length || (this.ViewModel.SelectedDeckIndex = t, this.Hlu.SelectGridProxy(t))
+        t < 0 || t >= this.ViewModel.EditableDeckList.length || (this.ViewModel.SelectedDeckIndex = t, this.Hlu
+            .SelectGridProxy(t))
     }
     IYm(t) {
         var i, e;
         const s = this.ViewModel.EditableDeckList[this.ViewModel.SelectedDeckIndex].GetDeckServerId();
-        0 <= s ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(414)).FunctionMap.set(2, () => {
-            this.Efu(t, s)
-        }), e = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.ActivityId), PhantomArenaController_1.PhantomArenaController.OpenPhantomArenaConfirmBoxView(i, e)) : this.Efu(t, s)
+        0 <= s ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(414))
+            .FunctionMap.set(2, () => {
+                this.Efu(t, s)
+            }), e = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this
+            .ActivityId), PhantomArenaController_1.PhantomArenaController.OpenPhantomArenaConfirmBoxView(i,
+                e)) : this.Efu(t, s)
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        return t && !(t.length <= 0) && "FirstDeck" === t[0] && (t = this.Hlu?.GetGridByDisplayIndex(0)) ? [t, t] : void 0
+        return t && !(t.length <= 0) && "FirstDeck" === t[0] && (t = this.Hlu?.GetGridByDisplayIndex(0)) ? [t,
+            t] : void 0
     }
 }
 exports.PhantomArenaDeckOverviewTabView = PhantomArenaDeckOverviewTabView;

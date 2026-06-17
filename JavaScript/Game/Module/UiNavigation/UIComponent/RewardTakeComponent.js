@@ -13,7 +13,8 @@ class RewardTakeComponent extends HotKeyComponent_1.HotKeyComponent {
     }
     OnPress(t) {
         var e;
-        this.Nxo && (e = this.Nxo.GetBehaviorComponent().RootUIComp, UiNavigationNewController_1.UiNavigationNewController.SimulateClickItem(e))
+        this.Nxo && (e = this.Nxo.GetBehaviorComponent()
+            .RootUIComp, UiNavigationNewController_1.UiNavigationNewController.SimulateClickItem(e))
     }
     OnRefreshSelfHotKeyState(t) {
         var e = this.GetBindButtonTag();

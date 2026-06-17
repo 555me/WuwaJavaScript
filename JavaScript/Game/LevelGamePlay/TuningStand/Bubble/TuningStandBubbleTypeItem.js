@@ -1,7 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.TuningStandBubbleTypeTooLong = exports.TuningStandBubbleTypeReset = exports.TuningStandBubbleTypeLinkComplete = exports.TuningStandBubbleTypeLinkMiss = exports.TuningStandBubbleTypeLinkUp = exports.TuningStandBubbleTypeInValidLink = exports.TuningStandBubbleTypeStartLink = exports.TuningStandBubbleTypeEnter = exports.TuningStandBubbleTypeBase = void 0;
+        value: !0
+    }), exports.TuningStandBubbleTypeTooLong = exports.TuningStandBubbleTypeReset = exports
+    .TuningStandBubbleTypeLinkComplete = exports.TuningStandBubbleTypeLinkMiss = exports.TuningStandBubbleTypeLinkUp =
+    exports.TuningStandBubbleTypeInValidLink = exports.TuningStandBubbleTypeStartLink = exports
+    .TuningStandBubbleTypeEnter = exports.TuningStandBubbleTypeBase = void 0;
 const Log_1 = require("../../../../Core/Common/Log"),
     Time_1 = require("../../../../Core/Common/Time"),
     SpeakerById_1 = require("../../../../Core/Define/ConfigQuery/SpeakerById"),
@@ -16,7 +19,9 @@ const Log_1 = require("../../../../Core/Common/Log"),
     FEMALE_TALK = "F";
 class TuningStandBubbleTypeBase {
     constructor() {
-        this.CanInterruptBySelf = !1, this.PlayFlow = void 0, this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.Enter, this.TalkList = [], this.TimerHandle = void 0, this.CurIndex = 0, this.RemainTime = 2
+        this.CanInterruptBySelf = !1, this.PlayFlow = void 0, this.BubbleType = IAction_1
+            .ETuningStandBubbleTriggerType.Enter, this.TalkList = [], this.TimerHandle = void 0, this.CurIndex = 0,
+            this.RemainTime = 2
     }
     GetCanInterruptBySelf() {
         return this.CanInterruptBySelf
@@ -35,10 +40,13 @@ class TuningStandBubbleTypeBase {
                         i && this.TalkList.push(i)
                     }
             0 === this.TalkList.length && (this.PlayFlow = void 0)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 77, "找不到对应的剧本配置", ["FlowListName", t.FlowListName], ["FlowId", t.FlowId], ["StateId", t.StateId])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 77, "找不到对应的剧本配置", ["FlowListName", t
+            .FlowListName
+        ], ["FlowId", t.FlowId], ["StateId", t.StateId])
     }
     Interrupted() {
-        this.TimerHandle && (TimerSystem_1.GameplayTimerSystem.Has(this.TimerHandle) && TimerSystem_1.GameplayTimerSystem.Remove(this.TimerHandle), this.TimerHandle = void 0)
+        this.TimerHandle && (TimerSystem_1.GameplayTimerSystem.Has(this.TimerHandle) && TimerSystem_1
+            .GameplayTimerSystem.Remove(this.TimerHandle), this.TimerHandle = void 0)
     }
     OnBubbleEnd() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TuningStandBubbleEnd, this.BubbleType)
@@ -51,7 +59,8 @@ class TuningStandBubbleTypeBase {
                 WaitTime: 0
             },
             [i, s, n] = (t.WaitTime && 0 < t.WaitTime && (e.WaitTime = t.WaitTime), this.GetTalkData(t));
-        if (i) return s ? (e.MainRoleTex = n, e.MainRoleTalk = t.TidTalk) : (e.FloroTex = n, e.FloroTalk = t.TidTalk), 0 === e.WaitTime && (e.WaitTime = this.RemainTime), e
+        if (i) return s ? (e.MainRoleTex = n, e.MainRoleTalk = t.TidTalk) : (e.FloroTex = n, e.FloroTalk = t
+            .TidTalk), 0 === e.WaitTime && (e.WaitTime = this.RemainTime), e
     }
     GetTalkData(t) {
         var e = SpeakerById_1.configSpeakerById.GetConfig(t.WhoId ?? -1);
@@ -66,14 +75,17 @@ class TuningStandBubbleTypeBase {
     }
     UpdateBubble() {
         var t;
-        this.CurIndex >= this.TalkList.length ? this.OnBubbleEnd() : (t = this.TalkList[this.CurIndex], this.CurIndex++, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TuningStandBubbleUpdate, t), this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.UpdateBubble()
-        }, 1e3 * t.WaitTime))
+        this.CurIndex >= this.TalkList.length ? this.OnBubbleEnd() : (t = this.TalkList[this.CurIndex], this
+            .CurIndex++, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TuningStandBubbleUpdate, t),
+            this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                this.UpdateBubble()
+            }, 1e3 * t.WaitTime))
     }
 }
 class TuningStandBubbleTypeEnter extends(exports.TuningStandBubbleTypeBase = TuningStandBubbleTypeBase) {
     constructor() {
-        super(...arguments), this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.Enter, this.HasPlayedOnce = !1
+        super(...arguments), this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.Enter, this.HasPlayedOnce = !
+            1
     }
     TryStartBubble(t) {
         return !(!this.PlayFlow || this.HasPlayedOnce || (this.HasPlayedOnce = !0, this.UpdateBubble(), 0))
@@ -85,7 +97,8 @@ class TuningStandBubbleTypeStartLink extends TuningStandBubbleTypeBase {
         super(...arguments), this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.StartLink, this.cxu = !1
     }
     TryStartBubble(t) {
-        return t ? !(!this.PlayFlow || this.cxu) && (this.CurIndex = 0, this.UpdateBubble(), this.cxu = !0) : !(this.cxu = !0)
+        return t ? !(!this.PlayFlow || this.cxu) && (this.CurIndex = 0, this.UpdateBubble(), this.cxu = !0) : !(this
+            .cxu = !0)
     }
 }
 exports.TuningStandBubbleTypeStartLink = TuningStandBubbleTypeStartLink;
@@ -95,16 +108,19 @@ class TuningStandBubbleTypeInValidLink extends TuningStandBubbleTypeBase {
         super(...arguments), this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.InvalidLink, this.dxu = 0
     }
     TryStartBubble(t) {
-        return !!this.PlayFlow && !(Time_1.Time.Now - COOL_DOWN_TIME < this.dxu || (this.dxu = Time_1.Time.Now, this.CurIndex = 0, this.UpdateBubble(), 0))
+        return !!this.PlayFlow && !(Time_1.Time.Now - COOL_DOWN_TIME < this.dxu || (this.dxu = Time_1.Time.Now, this
+            .CurIndex = 0, this.UpdateBubble(), 0))
     }
 }
 exports.TuningStandBubbleTypeInValidLink = TuningStandBubbleTypeInValidLink;
 class TuningStandBubbleTypeLinkUp extends TuningStandBubbleTypeBase {
     constructor() {
-        super(...arguments), this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.LinkUp, this.HasPlayedOnce = !1
+        super(...arguments), this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.LinkUp, this
+            .HasPlayedOnce = !1
     }
     TryStartBubble(t) {
-        return t ? !(!this.PlayFlow || this.HasPlayedOnce || (this.HasPlayedOnce = !0, this.CurIndex = 0, this.UpdateBubble(), 0)) : !(this.HasPlayedOnce = !0)
+        return t ? !(!this.PlayFlow || this.HasPlayedOnce || (this.HasPlayedOnce = !0, this.CurIndex = 0, this
+            .UpdateBubble(), 0)) : !(this.HasPlayedOnce = !0)
     }
 }
 exports.TuningStandBubbleTypeLinkUp = TuningStandBubbleTypeLinkUp;
@@ -128,22 +144,26 @@ class TuningStandBubbleTypeLinkComplete extends TuningStandBubbleTypeBase {
 exports.TuningStandBubbleTypeLinkComplete = TuningStandBubbleTypeLinkComplete;
 class TuningStandBubbleTypeReset extends TuningStandBubbleTypeBase {
     constructor() {
-        super(...arguments), this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.Reset, this.HasPlayedOnce = !1
+        super(...arguments), this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.Reset, this.HasPlayedOnce = !
+            1
     }
     TryStartBubble(t) {
-        return t ? !(!this.PlayFlow || this.HasPlayedOnce || (this.HasPlayedOnce = !0, this.CurIndex = 0, this.UpdateBubble(), 0)) : !(this.HasPlayedOnce = !0)
+        return t ? !(!this.PlayFlow || this.HasPlayedOnce || (this.HasPlayedOnce = !0, this.CurIndex = 0, this
+            .UpdateBubble(), 0)) : !(this.HasPlayedOnce = !0)
     }
 }
 exports.TuningStandBubbleTypeReset = TuningStandBubbleTypeReset;
 class TuningStandBubbleTypeTooLong extends TuningStandBubbleTypeBase {
     constructor() {
-        super(...arguments), this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.TooLong, this.HasPlayedOnce = !1
+        super(...arguments), this.BubbleType = IAction_1.ETuningStandBubbleTriggerType.TooLong, this
+            .HasPlayedOnce = !1
     }
     TryStartBubble(t) {
         if (!this.PlayFlow || this.HasPlayedOnce) return !1;
         this.HasPlayedOnce = !0, this.CurIndex = 0;
         var e = this.TalkList[0];
-        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TuningStandTooLongTime, void 0 !== e.MainRoleTex), this.UpdateBubble(), !0
+        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TuningStandTooLongTime, void 0 !== e
+            .MainRoleTex), this.UpdateBubble(), !0
     }
 }
 exports.TuningStandBubbleTypeTooLong = TuningStandBubbleTypeTooLong;

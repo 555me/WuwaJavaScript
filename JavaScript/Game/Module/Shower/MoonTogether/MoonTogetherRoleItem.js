@@ -17,13 +17,22 @@ class MoonTogetherRoleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).SetToggleState(1), this.GetItem(3)?.SetUIActive(!1)
+        this.GetExtendToggle(0)
+            .SetToggleState(1), this.GetItem(3)
+            ?.SetUIActive(!1)
     }
     RefreshRoleInfo(e) {
         var a;
-        e <= 0 ? (this.GetTexture(1)?.SetUIActive(!0), this.GetTexture(2)?.SetUIActive(!1)) : (this.GetTexture(1)?.SetUIActive(!1), this.GetTexture(2)?.SetUIActive(!0), e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e).GetRoleSkinId(), a = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e).RoleHeadIconCircle, this.SetRoleSkinIcon(a, this.GetTexture(2), e, void 0, () => {
-            this.GetTexture(2)?.SetUIActive(!0)
-        }))
+        e <= 0 ? (this.GetTexture(1)
+            ?.SetUIActive(!0), this.GetTexture(2)
+            ?.SetUIActive(!1)) : (this.GetTexture(1)
+            ?.SetUIActive(!1), this.GetTexture(2)
+            ?.SetUIActive(!0), e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e)
+            .GetRoleSkinId(), a = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)
+            .RoleHeadIconCircle, this.SetRoleSkinIcon(a, this.GetTexture(2), e, void 0, () => {
+                this.GetTexture(2)
+                    ?.SetUIActive(!0)
+            }))
     }
 }
 exports.MoonTogetherRoleItem = MoonTogetherRoleItem;

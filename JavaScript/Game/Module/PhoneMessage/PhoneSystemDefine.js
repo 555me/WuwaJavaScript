@@ -1,13 +1,22 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.GROUP_CHAT_FILTER_ID = exports.PhoneMsgInputTimeData = exports.PhoneMsgBgItemData = exports.PhoneMsgDialogItemData = exports.ShortMessageDisplayData = exports.ChatTalkTabItemData = exports.ChatPartnerTabItemData = exports.PhoneMsgShortMsgData = exports.PhoneMsgChatData = exports.DEFAULT_CHAT_BG_ID = exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = exports.ALPHA_ENABLE = exports.ALPHA_DISABLE = void 0;
+        value: !0
+    }), exports.GROUP_CHAT_FILTER_ID = exports.PhoneMsgInputTimeData = exports.PhoneMsgBgItemData = exports
+    .PhoneMsgDialogItemData = exports.ShortMessageDisplayData = exports.ChatTalkTabItemData = exports
+    .ChatPartnerTabItemData = exports.PhoneMsgShortMsgData = exports.PhoneMsgChatData = exports.DEFAULT_CHAT_BG_ID =
+    exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = exports.ALPHA_ENABLE = exports.ALPHA_DISABLE = void 0;
 const ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager");
-exports.ALPHA_DISABLE = 1, exports.ALPHA_ENABLE = .5, exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = .25, exports.DEFAULT_CHAT_BG_ID = 80820001;
+exports.ALPHA_DISABLE = 1, exports.ALPHA_ENABLE = .5, exports.TIPS_ITEM_FLY_TO_LOCATION_DURATION = .25, exports
+    .DEFAULT_CHAT_BG_ID = 80820001;
 class PhoneMsgChatData {
     constructor(t) {
-        this.ChatContentType = 2, this.ContentType = 0, this.SpeakerIcon = 0, this.SpeakerHeadIconPath = "", this.SpeakerName = "", this.ChatDialogId = 0, this.ContentStr = "", this.ContentNum = 0, this.IsSendError = !1, this.IsFinish = !1, this.QuestId = 0, this.BirthdayCardItemId = 0, this.DropId = 0, this.IsGroupChat = !1, this.TalkItem = void 0, this.VoiceLength = 0, this.VoiceEvent = "", this.ScrollWaitTime = 0, this.ScrollWaitTimeType = 0, this.ShortMessageId = 0, this.ChatParnetId = 0, this.UnLockTime = 0, this.ChatContentType = t
+        this.ChatContentType = 2, this.ContentType = 0, this.SpeakerIcon = 0, this.SpeakerHeadIconPath = "", this
+            .SpeakerName = "", this.ChatDialogId = 0, this.ContentStr = "", this.ContentNum = 0, this
+            .IsSendError = !1, this.IsFinish = !1, this.QuestId = 0, this.BirthdayCardItemId = 0, this.DropId = 0,
+            this.IsGroupChat = !1, this.TalkItem = void 0, this.VoiceLength = 0, this.VoiceEvent = "", this
+            .ScrollWaitTime = 0, this.ScrollWaitTimeType = 0, this.ShortMessageId = 0, this.ChatParnetId = 0, this
+            .UnLockTime = 0, this.ChatContentType = t
     }
     SetScrollWaitTime(t) {
         if (0 < t) this.ScrollWaitTimeType = 1, this.ScrollWaitTime = t;
@@ -26,7 +35,8 @@ class PhoneMsgChatData {
 exports.PhoneMsgChatData = PhoneMsgChatData;
 class PhoneMsgShortMsgData {
     constructor(t) {
-        this.ShortMsgId = 0, this.IsRead = !1, this.IsReceived = !1, this.UnLockTime = 0, this.LatestProgress = 0, this.SelectedOptionsDict = new Map, this.ShortMsgId = t
+        this.ShortMsgId = 0, this.IsRead = !1, this.IsReceived = !1, this.UnLockTime = 0, this.LatestProgress = 0,
+            this.SelectedOptionsDict = new Map, this.ShortMsgId = t
     }
 }
 exports.PhoneMsgShortMsgData = PhoneMsgShortMsgData;
@@ -38,20 +48,31 @@ class ChatPartnerTabItemData {
 exports.ChatPartnerTabItemData = ChatPartnerTabItemData;
 class ChatTalkTabItemData {
     constructor(t) {
-        this.ShortMsgData = void 0, this.Title = "", this.IsFinish = !1, this.UnFinishIconNormal = "", this.UnFinishIconSelect = "", this.ShortMsgData = t;
+        this.ShortMsgData = void 0, this.Title = "", this.IsFinish = !1, this.UnFinishIconNormal = "", this
+            .UnFinishIconSelect = "", this.ShortMsgData = t;
         var s = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(t.ShortMsgId);
         switch (s.FinallPopType) {
             case 4:
-                this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgTaskIconSel"), this.UnFinishIconNormal = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgTaskIconNml"), 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(s.QuestId) && (this.IsFinish = !0);
+                this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                        "PhoneMsgTaskIconSel"), this.UnFinishIconNormal = ConfigManager_1.ConfigManager
+                    .UiResourceConfig.GetResourcePath("PhoneMsgTaskIconNml"), 3 === ModelManager_1.ModelManager
+                    .QuestNewModel.GetQuestState(s.QuestId) && (this.IsFinish = !0);
                 break;
             case 5:
-                this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgJumpIconSel"), this.UnFinishIconNormal = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgJumpIconNml"), t.IsRead && (this.IsFinish = !0);
+                this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                        "PhoneMsgJumpIconSel"), this.UnFinishIconNormal = ConfigManager_1.ConfigManager
+                    .UiResourceConfig.GetResourcePath("PhoneMsgJumpIconNml"), t.IsRead && (this.IsFinish = !0);
                 break;
             case 6:
-                this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgRewardIconSel"), this.UnFinishIconNormal = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgRewardIconNml"), t.IsReceived && (this.IsFinish = !0);
+                this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                        "PhoneMsgRewardIconSel"), this.UnFinishIconNormal = ConfigManager_1.ConfigManager
+                    .UiResourceConfig.GetResourcePath("PhoneMsgRewardIconNml"), t.IsReceived && (this.IsFinish = !
+                    0);
                 break;
             default:
-                this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgNormalIconSel"), this.UnFinishIconNormal = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgNormalIconNml"), t.IsRead && (this.IsFinish = !0)
+                this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                        "PhoneMsgNormalIconSel"), this.UnFinishIconNormal = ConfigManager_1.ConfigManager
+                    .UiResourceConfig.GetResourcePath("PhoneMsgNormalIconNml"), t.IsRead && (this.IsFinish = !0)
         }
         var e = ModelManager_1.ModelManager.PhoneMsgModel.GetFirstMsgDataByShortMsgId(t.ShortMsgId);
         this.Title = e ? e[2] : ""
@@ -60,7 +81,9 @@ class ChatTalkTabItemData {
 exports.ChatTalkTabItemData = ChatTalkTabItemData;
 class ShortMessageDisplayData {
     constructor(t) {
-        this.ShortMsgId = 0, this.ChatDialogId = 0, this.ChatBgId = 0, this.ReadIndex = -1, this.ChatDataList = [], this.OptionSelectedMap = new Map, this.IsJumpToFirstOption = !1, this.IsReceivedReward = !1, this.ShowTalkConfig = void 0, this.IdToIndexMap = new Map, this.ShortMsgId = t
+        this.ShortMsgId = 0, this.ChatDialogId = 0, this.ChatBgId = 0, this.ReadIndex = -1, this.ChatDataList = [],
+            this.OptionSelectedMap = new Map, this.IsJumpToFirstOption = !1, this.IsReceivedReward = !1, this
+            .ShowTalkConfig = void 0, this.IdToIndexMap = new Map, this.ShortMsgId = t
     }
     IsLastOption() {
         var t = this.ChatDataList[this.ChatDataList.length - 1];
@@ -68,7 +91,9 @@ class ShortMessageDisplayData {
     }
     IsLastFocusableItem() {
         var t;
-        return !!this.IsLastOption() || !!(t = this.ChatDataList[this.ChatDataList.length - 1]) && (4 === t.ContentType ? 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t.QuestId) : 5 === t.ContentType || 6 === t.ContentType)
+        return !!this.IsLastOption() || !!(t = this.ChatDataList[this.ChatDataList.length - 1]) && (4 === t
+            .ContentType ? 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t.QuestId) : 5 === t
+            .ContentType || 6 === t.ContentType)
     }
     IsFinished() {
         return this.IsAllChatRead() && !this.IsLastOption()
@@ -77,7 +102,8 @@ class ShortMessageDisplayData {
         return this.ReadIndex >= this.ChatDataList.length - 1
     }
     InitTalkItemData(t) {
-        (this.ShowTalkConfig = t).TalkItems.forEach((t, s) => {
+        (this.ShowTalkConfig = t)
+        .TalkItems.forEach((t, s) => {
             this.IdToIndexMap.set(t.Id, s)
         })
     }
@@ -109,7 +135,8 @@ class PhoneMsgBgItemData {
 exports.PhoneMsgBgItemData = PhoneMsgBgItemData;
 class PhoneMsgInputTimeData {
     constructor(t) {
-        this.DelayTime = 0, this.MinChatNum = 0, this.MaxChatNum = 0, this.DelayTime = t.DelayTime, this.MinChatNum = t.StartChatNum, this.MaxChatNum = t.EndChatNum
+        this.DelayTime = 0, this.MinChatNum = 0, this.MaxChatNum = 0, this.DelayTime = t.DelayTime, this
+            .MinChatNum = t.StartChatNum, this.MaxChatNum = t.EndChatNum
     }
     GetDelayTime(t) {
         return this.MinChatNum <= t && (0 === this.MaxChatNum || t < this.MaxChatNum) ? this.DelayTime : -1

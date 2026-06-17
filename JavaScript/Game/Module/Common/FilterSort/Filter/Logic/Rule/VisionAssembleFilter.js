@@ -8,7 +8,8 @@ class VisionAssembleFilter extends CommonFilter_1.CommonFilter {
     constructor() {
         super(...arguments), this.Jh_ = e => {
             var r = new Array;
-            for (const s of ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionAssembleViewAttrData(e, !1, 0)) {
+            for (const s of ModelManager_1.ModelManager.VisionEquipGroupModel.GetVisionAssembleViewAttrData(
+                    e, !1, 0)) {
                 var o = 10 * s.AttrId + (s.IfPercentage ? 2 : 1);
                 r.includes(o) || r.push(o)
             }

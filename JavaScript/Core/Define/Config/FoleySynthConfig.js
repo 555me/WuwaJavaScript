@@ -29,7 +29,8 @@ class FoleySynthConfig {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsFoleySynthConfig(t, i) {
-        return (i || new FoleySynthConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FoleySynthConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -38,7 +39,8 @@ class FoleySynthConfig {
     name(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetModel1configAt(t) {
         return this.model1config(t)
@@ -53,7 +55,9 @@ class FoleySynthConfig {
     }
     model1configArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetModel2configAt(t) {
         return this.model2config(t)
@@ -68,7 +72,9 @@ class FoleySynthConfig {
     }
     model2configArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     model2accmaxcount() {
         var t = this.J7.__offset(this.z7, 12);

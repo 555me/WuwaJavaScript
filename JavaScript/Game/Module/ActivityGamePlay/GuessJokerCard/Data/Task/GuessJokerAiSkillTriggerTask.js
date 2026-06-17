@@ -18,15 +18,25 @@ class GuessJokerAiSkillTriggerTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
         Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `Ai技能触发：${this.wmo} 剩余次数：` + this.aLf);
         var e = [];
         const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel?.GetGamePlayView();
-        s && (s.UpdateCurrentPlayer(1), this.wmo !== GuessJokerDefine_1.GUESS_JOKER_JIABEI_SKILL_ID && this.wmo !== GuessJokerDefine_1.GUESS_JOKER_LUHESI_SKILL_ID || e.push(new GuessJokerRoundStartTipAction_1.GuessJokerRoundStartTipAction(1)), ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShouldPlaySkillEffect(this.wmo) && (e.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
-            this.X7g = !0, this.FinishTime = GuessJokerUtils_1.GuessJokerUtils.GetJokerParamConfig("GuessJokerAiSkillConsiderTime"), s.SetSkillProgress(1, 0), s.ShowAiSkillProgress(!0), s.SetPositionPanelCardsDark(3, !0)
-        })), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushPlotActions([new GuessJokerPlotAction_1.GuessJokerPlotAction(1, 8)])), 0 < e.length) ? (ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShouldPlaySkillEffect(this.wmo) || e.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
+        s && (s.UpdateCurrentPlayer(1), this.wmo !== GuessJokerDefine_1.GUESS_JOKER_JIABEI_SKILL_ID && this
+            .wmo !== GuessJokerDefine_1.GUESS_JOKER_LUHESI_SKILL_ID || e.push(
+                new GuessJokerRoundStartTipAction_1.GuessJokerRoundStartTipAction(1)), ModelManager_1
+            .ModelManager.GuessJokerGamePlayModel.ShouldPlaySkillEffect(this.wmo) && (e.push(
+                new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
+                    this.X7g = !0, this.FinishTime = GuessJokerUtils_1.GuessJokerUtils
+                        .GetJokerParamConfig("GuessJokerAiSkillConsiderTime"), s.SetSkillProgress(1,
+                            0), s.ShowAiSkillProgress(!0), s.SetPositionPanelCardsDark(3, !0)
+                })), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushPlotActions([
+                new GuessJokerPlotAction_1.GuessJokerPlotAction(1, 8)
+            ])), 0 < e.length) ? (ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShouldPlaySkillEffect(
+            this.wmo) || e.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() => {
             this.FinishTask()
         })), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions(e)) : this.FinishTask()
     }
     OnTick(e) {
         var s = ModelManager_1.ModelManager.GuessJokerGamePlayModel?.GetGamePlayView();
-        !s || this.FinishTime <= 0 || !this.X7g || (this.W$f += e, e = this.W$f / this.FinishTime, s.SetSkillProgress(1, e))
+        !s || this.FinishTime <= 0 || !this.X7g || (this.W$f += e, e = this.W$f / this.FinishTime, s
+            .SetSkillProgress(1, e))
     }
     OnComplete() {
         var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel?.GetGamePlayView();

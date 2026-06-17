@@ -13,7 +13,8 @@ class QuestResourceWhite {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsQuestResourceWhite(t, e) {
-        return (e || new QuestResourceWhite).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new QuestResourceWhite)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     questid() {
         var t = this.J7.__offset(this.z7, 4);

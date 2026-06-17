@@ -12,14 +12,17 @@ class JigsawPiece {
         return this.bb_pos = i, this.bb = e, this
     }
     static getRootAsJigsawPiece(i, e) {
-        return (e || new JigsawPiece).__init(i.readInt32(i.position()) + i.position(), i)
+        return (e || new JigsawPiece)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsJigsawPiece(i, e) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new JigsawPiece).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new JigsawPiece)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     index(i) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (i || new piece_index_js_1.PieceIndex).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (i || new piece_index_js_1.PieceIndex)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     active() {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -52,7 +55,8 @@ class JigsawPiece {
         return i.endObject()
     }
     static createJigsawPiece(i, e, t, s, a) {
-        return JigsawPiece.startJigsawPiece(i), JigsawPiece.addIndex(i, e), JigsawPiece.addActive(i, t), JigsawPiece.addIsCorrect(i, s), JigsawPiece.addInitState(i, a), JigsawPiece.endJigsawPiece(i)
+        return JigsawPiece.startJigsawPiece(i), JigsawPiece.addIndex(i, e), JigsawPiece.addActive(i, t), JigsawPiece
+            .addIsCorrect(i, s), JigsawPiece.addInitState(i, a), JigsawPiece.endJigsawPiece(i)
     }
 }
 exports.JigsawPiece = JigsawPiece;

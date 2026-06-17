@@ -16,7 +16,8 @@ class RegressPayGift {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRegressPayGift(t, s) {
-        return (s || new RegressPayGift).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RegressPayGift)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

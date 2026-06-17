@@ -30,7 +30,13 @@ class DropCatchLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.NTt = t
     }
     Refresh(t, e, s) {
-        t && (this.AQo = t.CfgId, this.SetToggleSelect(e), e = (s + 1).toString(), s = this.QiC(t.State ?? 0), this.SetSpriteByPath(StringUtils_1.StringUtils.Format(ROME_ICON_PATH, e, e), this.GetSprite(s), !1), this.GetItem(2)?.SetUIActive(0 === t.State), this.GetItem(0)?.SetUIActive(1 === t.State), this.GetItem(4)?.SetUIActive(2 === t.State), this.GetItem(7)?.SetUIActive(t.HasRedPoint))
+        t && (this.AQo = t.CfgId, this.SetToggleSelect(e), e = (s + 1)
+            .toString(), s = this.QiC(t.State ?? 0), this.SetSpriteByPath(StringUtils_1.StringUtils.Format(
+                ROME_ICON_PATH, e, e), this.GetSprite(s), !1), this.GetItem(2)
+            ?.SetUIActive(0 === t.State), this.GetItem(0)
+            ?.SetUIActive(1 === t.State), this.GetItem(4)
+            ?.SetUIActive(2 === t.State), this.GetItem(7)
+            ?.SetUIActive(t.HasRedPoint))
     }
     OnSelected(t) {
         this.SetToggleSelect(!0)
@@ -39,7 +45,8 @@ class DropCatchLevelItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.SetToggleSelect(!1)
     }
     SetToggleSelect(t) {
-        this.GetExtendToggle(6)?.SetToggleStateForce(t ? 1 : 0, !1)
+        this.GetExtendToggle(6)
+            ?.SetToggleStateForce(t ? 1 : 0, !1)
     }
     QiC(t) {
         switch (t) {

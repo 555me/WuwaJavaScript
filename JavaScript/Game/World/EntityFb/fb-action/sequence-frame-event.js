@@ -12,10 +12,12 @@ class SequenceFrameEvent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSequenceFrameEvent(e, t) {
-        return (t || new SequenceFrameEvent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SequenceFrameEvent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSequenceFrameEvent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SequenceFrameEvent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SequenceFrameEvent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     eventKey(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class SequenceFrameEvent {
     }
     eventActions(e, t) {
         var n = this.bb.__offset(this.bb_pos, 6);
-        return n ? (t || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * e), this.bb) : void 0
+        return n ? (t || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * e), this.bb) : void 0
     }
     eventActionsLength() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class SequenceFrameEvent {
         return e.endObject()
     }
     static createSequenceFrameEvent(e, t, n) {
-        return SequenceFrameEvent.startSequenceFrameEvent(e), SequenceFrameEvent.addEventKey(e, t), SequenceFrameEvent.addEventActions(e, n), SequenceFrameEvent.endSequenceFrameEvent(e)
+        return SequenceFrameEvent.startSequenceFrameEvent(e), SequenceFrameEvent.addEventKey(e, t),
+            SequenceFrameEvent.addEventActions(e, n), SequenceFrameEvent.endSequenceFrameEvent(e)
     }
 }
 exports.SequenceFrameEvent = SequenceFrameEvent;

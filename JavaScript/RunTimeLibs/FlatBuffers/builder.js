@@ -78,7 +78,8 @@ class Builder {
      * called finish().
      */
     asUint8Array() {
-        return this.bb.bytes().subarray(this.bb.position(), this.bb.position() + this.offset());
+        return this.bb.bytes()
+            .subarray(this.bb.position(), this.bb.position() + this.offset());
     }
     /**
      * Prepare to write an element of `size` after `additional_bytes` have been
@@ -280,7 +281,8 @@ class Builder {
         const new_buf_size = old_buf_size << 1;
         const nbb = byte_buffer_js_1.ByteBuffer.allocate(new_buf_size);
         nbb.setPosition(new_buf_size - old_buf_size);
-        nbb.bytes().set(bb.bytes(), new_buf_size - old_buf_size);
+        nbb.bytes()
+            .set(bb.bytes(), new_buf_size - old_buf_size);
         return nbb;
     }
     /**
@@ -515,7 +517,8 @@ class Builder {
     }
     createStructOffsetList(list, startFunc) {
         startFunc(this, list.length);
-        this.createObjectOffsetList(list.slice().reverse());
+        this.createObjectOffsetList(list.slice()
+            .reverse());
         return this.endVector();
     }
 }

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSwitchPermission = void 0;
 class FbSwitchPermission {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.qH_ = !1, this.OH_ = !1, this.GH_ = !1, this.FH_ = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.qH_ = !1, this.OH_ = !1, this.GH_ = !1, this
+            .FH_ = void 0
     }
     static Create(t) {
         if (t) return new FbSwitchPermission(t)

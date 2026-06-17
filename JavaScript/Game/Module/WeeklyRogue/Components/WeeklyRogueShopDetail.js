@@ -15,9 +15,13 @@ const UE = require("ue"),
 class WeeklyRogueShopDetail extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.ESc = void 0, this.ilo = () => {
-            this.GetButton(7)?.SetSelfInteractive(!1), WeeklyRogueController_1.WeeklyRogueController.Instance?.SelectOptionRequest(e => {
-                this.GetButton(7)?.SetSelfInteractive(!0), e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WeRogueStorePurchaseSuccessText")
-            })
+            this.GetButton(7)
+                ?.SetSelfInteractive(!1), WeeklyRogueController_1.WeeklyRogueController.Instance
+                ?.SelectOptionRequest(e => {
+                    this.GetButton(7)
+                        ?.SetSelfInteractive(!0), e && ControllerHolder_1.ControllerHolder
+                        .ScrollingTipsController.ShowTipsByTextId("WeRogueStorePurchaseSuccessText")
+                })
         }, this.X9u = () => {
             return new WeeklyRogueTagItem_1.WeeklyRogueTagItem
         }
@@ -47,7 +51,24 @@ class WeeklyRogueShopDetail extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i, t, r, o = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(e.v9n);
-        void 0 !== o && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), o.BuffName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), o.BuffDesc, ...o.BuffDescParam), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "WeeklyRoguelikeShopItemType" + e.h5n.toString()), i = (o = e.BN_.qN_ !== e.BN_.kN_) ? e.BN_.qN_ : e.BN_.kN_, t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCurrencyConfig(RoguelikeDefine_1.INSIDE_CURRENCY_ID), r = ModelManager_1.ModelManager.WeeklyRogueModel.GetCurrency(RoguelikeDefine_1.INSIDE_CURRENCY_ID), o ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RogueShopOriginPriceDiscount", e.BN_.kN_.toString()) : this.GetText(10)?.SetText(""), this.GetText(9)?.SetText(i.toString()), this.GetText(9).useChangeColor = r < i, this.SetTextureByPath(t?.IconSmall ?? "", this.GetTexture(8)), this.GetItem(6)?.SetUIActive(!e.BN_.O2s), this.GetButton(7)?.SetSelfInteractive(!0), this.GetButton(7)?.RootUIComp.SetUIActive(!e.BN_.O2s), this.GetHorizontalLayout(11)?.RootUIComp.SetUIActive(!1), o = ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffTagIdList(e.v9n), this.ESc.SetActive(0 < o.length), 0 < o.length) && this.ESc.RefreshByData(o)
+        void 0 !== o && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), o.BuffName), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(3), o.BuffDesc, ...o.BuffDescParam), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(2), "WeeklyRoguelikeShopItemType" + e.h5n.toString()), i = (o = e
+                    .BN_.qN_ !== e.BN_.kN_) ? e.BN_.qN_ : e.BN_.kN_, t = ConfigManager_1.ConfigManager
+                .RoguelikeConfig.GetRogueCurrencyConfig(RoguelikeDefine_1.INSIDE_CURRENCY_ID), r =
+                ModelManager_1.ModelManager.WeeklyRogueModel.GetCurrency(RoguelikeDefine_1.INSIDE_CURRENCY_ID),
+                o ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RogueShopOriginPriceDiscount", e.BN_
+                    .kN_.toString()) : this.GetText(10)
+                ?.SetText(""), this.GetText(9)
+                ?.SetText(i.toString()), this.GetText(9)
+                .useChangeColor = r < i, this.SetTextureByPath(t?.IconSmall ?? "", this.GetTexture(8)), this
+                .GetItem(6)
+                ?.SetUIActive(!e.BN_.O2s), this.GetButton(7)
+                ?.SetSelfInteractive(!0), this.GetButton(7)
+                ?.RootUIComp.SetUIActive(!e.BN_.O2s), this.GetHorizontalLayout(11)
+                ?.RootUIComp.SetUIActive(!1), o = ModelManager_1.ModelManager.WeeklyRogueModel
+                .GetRogueWeeklyBuffTagIdList(e.v9n), this.ESc.SetActive(0 < o.length), 0 < o.length) && this.ESc
+            .RefreshByData(o)
     }
 }
 exports.WeeklyRogueShopDetail = WeeklyRogueShopDetail;

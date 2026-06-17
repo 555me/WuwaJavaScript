@@ -15,8 +15,11 @@ class DynamicTabCamera {
             e = this.k3t.get(e);
         return e ? e(a.UiCameraSettingsName) : a.UiCameraSettingsName
     }
-}(exports.DynamicTabCamera = DynamicTabCamera).F3t = new Map, DynamicTabCamera.V3t = a => {
-    return a + "_" + ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleInstance().GetRoleConfig().RoleBody
+}(exports.DynamicTabCamera = DynamicTabCamera)
+.F3t = new Map, DynamicTabCamera.V3t = a => {
+    return a + "_" + ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleInstance()
+        .GetRoleConfig()
+        .RoleBody
 }, DynamicTabCamera.k3t = new Map([
     ["RoleRootView", DynamicTabCamera.V3t],
     ["RoleHandBookRootView", DynamicTabCamera.V3t]

@@ -15,8 +15,12 @@ class ObtainFragmentView extends UiViewBase_1.UiViewBase {
             var e = this.Jwn.GetTopicData();
             e.GetUnlockState() ? this.CloseMe(() => {
                 var e = new FragmentMemoryData_1.FragmentMemoryMainViewOpenData;
-                e.FragmentMemoryTopicData = this.Jwn.GetTopicData(), e.CurrentSelectId = this.Jwn.GetId(), ModelManager_1.ModelManager.FragmentMemoryModel.MemoryFragmentMainViewTryPlayAnimation = "Start02", UiManager_1.UiManager.OpenView("MemoryFragmentMainView", e)
-            }) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(e.GetConditionDesc())
+                e.FragmentMemoryTopicData = this.Jwn.GetTopicData(), e.CurrentSelectId = this.Jwn
+                    .GetId(), ModelManager_1.ModelManager.FragmentMemoryModel
+                    .MemoryFragmentMainViewTryPlayAnimation = "Start02", UiManager_1.UiManager
+                    .OpenView("MemoryFragmentMainView", e)
+            }) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(e
+            .GetConditionDesc())
         }
     }
     OnRegisterComponent() {
@@ -31,8 +35,10 @@ class ObtainFragmentView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e = this.ChildPopView.PopItem,
-            e = (e && ((e = e).SetCaptionTitleVisible(!1), e.SetCaptionTitleIconVisible(!1)), this.OpenParam);
-        this.Jwn = ModelManager_1.ModelManager.FragmentMemoryModel.GetCollectDataById(e), ModelManager_1.ModelManager.FragmentMemoryModel.CurrentUnlockCollectId = 0, this.Og()
+            e = (e && ((e = e)
+                .SetCaptionTitleVisible(!1), e.SetCaptionTitleIconVisible(!1)), this.OpenParam);
+        this.Jwn = ModelManager_1.ModelManager.FragmentMemoryModel.GetCollectDataById(e), ModelManager_1
+            .ModelManager.FragmentMemoryModel.CurrentUnlockCollectId = 0, this.Og()
     }
     Og() {
         this.zwn(), this.P5e(), this.u3e()

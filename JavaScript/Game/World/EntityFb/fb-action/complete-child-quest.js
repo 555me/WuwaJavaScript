@@ -11,10 +11,12 @@ class CompleteChildQuest {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCompleteChildQuest(t, e) {
-        return (e || new CompleteChildQuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CompleteChildQuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCompleteChildQuest(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CompleteChildQuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CompleteChildQuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     questId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CompleteChildQuest {
         return t.endObject()
     }
     static createCompleteChildQuest(t, e, s) {
-        return CompleteChildQuest.startCompleteChildQuest(t), CompleteChildQuest.addQuestId(t, e), CompleteChildQuest.addNodeId(t, s), CompleteChildQuest.endCompleteChildQuest(t)
+        return CompleteChildQuest.startCompleteChildQuest(t), CompleteChildQuest.addQuestId(t, e),
+            CompleteChildQuest.addNodeId(t, s), CompleteChildQuest.endCompleteChildQuest(t)
     }
 }
 exports.CompleteChildQuest = CompleteChildQuest;

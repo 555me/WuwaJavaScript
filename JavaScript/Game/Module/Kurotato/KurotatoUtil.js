@@ -13,7 +13,8 @@ class KurotatoUtil {
         t = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(t);
         const e = Number(t.Precision),
             o = 10 ** e;
-        var a = t => (Math.ceil(t * o) / o).toFixed(e);
+        var a = t => (Math.ceil(t * o) / o)
+            .toFixed(e);
         switch (t.ShowType) {
             case 2:
                 return a(r / 100) + "%";
@@ -24,10 +25,13 @@ class KurotatoUtil {
         }
     }
     static SetAttrValueColor(t, r, e) {
-        void 0 !== e && e < r ? t.SetColor(UE.Color.FromHex(KurotatoDefine_1.KUROTATO_COLOR_UP)) : void 0 !== e && r < e ? t.SetColor(UE.Color.FromHex(KurotatoDefine_1.KUROTATO_COLOR_DOWN)) : t.SetColor(UE.Color.FromHex("#ffffff"))
+        void 0 !== e && e < r ? t.SetColor(UE.Color.FromHex(KurotatoDefine_1.KUROTATO_COLOR_UP)) : void 0 !== e &&
+            r < e ? t.SetColor(UE.Color.FromHex(KurotatoDefine_1.KUROTATO_COLOR_DOWN)) : t.SetColor(UE.Color
+                .FromHex("#ffffff"))
     }
     static WrapAttrValueColor(t, r, e) {
-        return e < r ? `<color=${KurotatoDefine_1.KUROTATO_COLOR_UP}>${t}</color>` : r < e ? `<color=${KurotatoDefine_1.KUROTATO_COLOR_DOWN}>${t}</color>` : t
+        return e < r ? `<color=${KurotatoDefine_1.KUROTATO_COLOR_UP}>${t}</color>` : r < e ?
+            `<color=${KurotatoDefine_1.KUROTATO_COLOR_DOWN}>${t}</color>` : t
     }
     static GetItemAttrDisplayList(t, r = !1, e = !0, o = !1) {
         var a = [],
@@ -60,13 +64,15 @@ class KurotatoUtil {
         return a
     }
     static sD0(t, r, e) {
-        return e ? 0 < t ? `<color=${KurotatoDefine_1.KUROTATO_COLOR_UP}>${r}</color>` : t < 0 ? `<color=${KurotatoDefine_1.KUROTATO_COLOR_DOWN}>-${r}</color>` : r : (0 <= t ? "+" : "-") + r
+        return e ? 0 < t ? `<color=${KurotatoDefine_1.KUROTATO_COLOR_UP}>${r}</color>` : t < 0 ?
+            `<color=${KurotatoDefine_1.KUROTATO_COLOR_DOWN}>-${r}</color>` : r : (0 <= t ? "+" : "-") + r
     }
     static GetItemAttrPreviewList(t) {
-        return KurotatoUtil.GetItemAttrDisplayList(t, !1, !1, !1).map(t => ({
-            ...t,
-            Text: KurotatoUtil.vhv(t.Text)
-        }))
+        return KurotatoUtil.GetItemAttrDisplayList(t, !1, !1, !1)
+            .map(t => ({
+                ...t,
+                Text: KurotatoUtil.vhv(t.Text)
+            }))
     }
     static vhv(t) {
         return `<color=${t.startsWith("-")?KurotatoDefine_1.KUROTATO_COLOR_DOWN:KurotatoDefine_1.KUROTATO_COLOR_UP}>${t}</color>`
@@ -78,7 +84,14 @@ class KurotatoUtil {
             var l, n, c, s = e[r],
                 f = `{${r}}`;
             let t = s;
-            s.startsWith("GS") ? (c = Number(s.slice(2)), l = ConfigManager_1.ConfigManager.KurotatoConfig.GetFormulaById(c)?.Precision ?? 0, n = KurotatoFormulaUtil_1.KurotatoFormulaUtil.GetFormulaResult(c, o, a), l = 0 < l ? n.toFixed(l) : n.toString(), t = i && 0 < a ? (c = KurotatoFormulaUtil_1.KurotatoFormulaUtil.GetFormulaResult(c, o)) < n ? `<color=#31dea7>${l}</color>` : n < c ? `<color=#f53864>${l}</color>` : l : l) : s.startsWith("TB") && (n = Number(s.slice(2)), c = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(n), t = c?.Icon ? `<texture=${c.Icon},0.3/>` : ""), u = u.replace(f, t)
+            s.startsWith("GS") ? (c = Number(s.slice(2)), l = ConfigManager_1.ConfigManager.KurotatoConfig
+                .GetFormulaById(c)
+                ?.Precision ?? 0, n = KurotatoFormulaUtil_1.KurotatoFormulaUtil.GetFormulaResult(c, o, a), l =
+                0 < l ? n.toFixed(l) : n.toString(), t = i && 0 < a ? (c = KurotatoFormulaUtil_1
+                    .KurotatoFormulaUtil.GetFormulaResult(c, o)) < n ? `<color=#31dea7>${l}</color>` : n < c ?
+                `<color=#f53864>${l}</color>` : l : l) : s.startsWith("TB") && (n = Number(s.slice(2)), c =
+                ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(n), t = c?.Icon ?
+                `<texture=${c.Icon},0.3/>` : ""), u = u.replace(f, t)
         }
         return u
     }
@@ -112,7 +125,8 @@ class KurotatoUtil {
                 return !1
         }
         t = r[0];
-        return !(1 !== r.length || !t?.startsWith("GS")) && (r = Number(t.slice(2)), 0 === KurotatoFormulaUtil_1.KurotatoFormulaUtil.GetFormulaResult(r, e, o))
+        return !(1 !== r.length || !t?.startsWith("GS")) && (r = Number(t.slice(2)), 0 === KurotatoFormulaUtil_1
+            .KurotatoFormulaUtil.GetFormulaResult(r, e, o))
     }
     static gR0(t) {
         switch (t) {

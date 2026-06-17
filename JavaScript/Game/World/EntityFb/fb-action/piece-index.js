@@ -11,10 +11,12 @@ class PieceIndex {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsPieceIndex(e, t) {
-        return (t || new PieceIndex).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new PieceIndex)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPieceIndex(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PieceIndex).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PieceIndex)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     rowIndex() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class PieceIndex {
         return e.endObject()
     }
     static createPieceIndex(e, t, i) {
-        return PieceIndex.startPieceIndex(e), PieceIndex.addRowIndex(e, t), PieceIndex.addColumnIndex(e, i), PieceIndex.endPieceIndex(e)
+        return PieceIndex.startPieceIndex(e), PieceIndex.addRowIndex(e, t), PieceIndex.addColumnIndex(e, i),
+            PieceIndex.endPieceIndex(e)
     }
 }
 exports.PieceIndex = PieceIndex;

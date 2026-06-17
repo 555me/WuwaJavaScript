@@ -11,10 +11,12 @@ class VisibleConditionGroup {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsVisibleConditionGroup(i, t) {
-        return (t || new VisibleConditionGroup).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new VisibleConditionGroup)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsVisibleConditionGroup(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VisibleConditionGroup).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VisibleConditionGroup)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     conditionsType(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class VisibleConditionGroup {
     }
     conditionsTypeArray() {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + i), this.bb.__vector_len(this.bb_pos + i)) : void 0
+        return i ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + i), this.bb.__vector_len(this.bb_pos + i)) : void 0
     }
     conditions(i, t) {
         var s = this.bb.__offset(this.bb_pos, 6);
@@ -65,7 +69,8 @@ class VisibleConditionGroup {
         return i.endObject()
     }
     static createVisibleConditionGroup(i, t, s) {
-        return VisibleConditionGroup.startVisibleConditionGroup(i), VisibleConditionGroup.addConditionsType(i, t), VisibleConditionGroup.addConditions(i, s), VisibleConditionGroup.endVisibleConditionGroup(i)
+        return VisibleConditionGroup.startVisibleConditionGroup(i), VisibleConditionGroup.addConditionsType(i, t),
+            VisibleConditionGroup.addConditions(i, s), VisibleConditionGroup.endVisibleConditionGroup(i)
     }
 }
 exports.VisibleConditionGroup = VisibleConditionGroup;

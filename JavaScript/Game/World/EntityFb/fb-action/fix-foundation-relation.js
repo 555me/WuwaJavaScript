@@ -11,10 +11,12 @@ class FixFoundationRelation {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFixFoundationRelation(t, i) {
-        return (i || new FixFoundationRelation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FixFoundationRelation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFixFoundationRelation(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FixFoundationRelation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FixFoundationRelation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startFixFoundationRelation(t) {
         t.startObject(0)
@@ -23,7 +25,8 @@ class FixFoundationRelation {
         return t.endObject()
     }
     static createFixFoundationRelation(t) {
-        return FixFoundationRelation.startFixFoundationRelation(t), FixFoundationRelation.endFixFoundationRelation(t)
+        return FixFoundationRelation.startFixFoundationRelation(t), FixFoundationRelation.endFixFoundationRelation(
+            t)
     }
 }
 exports.FixFoundationRelation = FixFoundationRelation;

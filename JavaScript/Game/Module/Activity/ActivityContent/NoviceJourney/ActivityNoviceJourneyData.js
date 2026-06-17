@@ -38,7 +38,8 @@ class ActivityNoviceJourneyData extends ActivityData_1.ActivityBaseData {
         return this.B2e.has(e)
     }
     GetRewardStateByLevel(e) {
-        return ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerLevel() < e ? 1 : this.CheckRewardReceived(e) ? 3 : 2
+        return ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerLevel() < e ? 1 : this.CheckRewardReceived(
+            e) ? 3 : 2
     }
 }
 exports.ActivityNoviceJourneyData = ActivityNoviceJourneyData;

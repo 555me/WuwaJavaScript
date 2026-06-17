@@ -12,7 +12,8 @@ class RedDotFlagChallengeActivityBuffItemNewlyUnlocked extends RedDotBase_1.RedD
     }
     OnCheck(e) {
         var l;
-        return !!e && (l = FlagChallengeUtils_1.FlagChallengeUtils.GetBuffActivityId(e), !!(l = ModelManager_1.ModelManager.FlagChallengeModel?.GetFlagChallengeData(l))) && l.IsBuffNewlyUnlocked(e)
+        return !!e && (l = FlagChallengeUtils_1.FlagChallengeUtils.GetBuffActivityId(e), !!(l = ModelManager_1
+            .ModelManager.FlagChallengeModel?.GetFlagChallengeData(l))) && l.IsBuffNewlyUnlocked(e)
     }
 }
 exports.RedDotFlagChallengeActivityBuffItemNewlyUnlocked = RedDotFlagChallengeActivityBuffItemNewlyUnlocked;

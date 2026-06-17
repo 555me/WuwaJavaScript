@@ -19,18 +19,21 @@ class CommonSwitchItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).SetToggleGroup(void 0)
+        this.GetExtendToggle(0)
+            .SetToggleGroup(void 0)
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleStateForce(t, !1)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(t, !1)
     }
     SetOnStateChangedCallback(t) {
         this.P61 = t
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
         if (t && !(t.length <= 0) && "SwitchItem" === t[0]) {
-            var t = this.GetExtendToggle(0).GetRootComponent(),
+            var t = this.GetExtendToggle(0)
+                .GetRootComponent(),
                 e = this.GetRootItem();
             if (t && e) return [t, e]
         }

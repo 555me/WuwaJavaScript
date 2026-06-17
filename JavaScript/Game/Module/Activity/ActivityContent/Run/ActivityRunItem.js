@@ -13,14 +13,18 @@ const UE = require("ue"),
     ActivityRunController_1 = require("./ActivityRunController");
 class ActivityRunItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.bOe = void 0, this.HFe = 0, this.r3e = e => {
-            e === this.HFe && this.n3e()
-        }, this.JGe = () => {
-            return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
-        }, this.s3e = () => {
-            var e = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId).GetScoreIndex(this.HFe);
-            ActivityRunController_1.ActivityRunController.RequestTakeChallengeReward(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId, e)
-        }
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this
+            .bOe = void 0, this.HFe = 0, this.r3e = e => {
+                e === this.HFe && this.n3e()
+            }, this.JGe = () => {
+                return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
+            }, this.s3e = () => {
+                var e = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1
+                        .ModelManager.ActivityRunModel.CurrentSelectChallengeId)
+                    .GetScoreIndex(this.HFe);
+                ActivityRunController_1.ActivityRunController.RequestTakeChallengeReward(ModelManager_1
+                    .ModelManager.ActivityRunModel.CurrentSelectChallengeId, e)
+            }
     }
     GetKey(e, t) {}
     OnRegisterComponent() {
@@ -55,15 +59,25 @@ class ActivityRunItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "ActivityRunPointNeed", this.HFe.toString())
     }
     jqe() {
-        var e = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId),
+        var e = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager
+                .ActivityRunModel.CurrentSelectChallengeId),
             t = e.GetScoreIndex(this.HFe),
             e = e.GetScoreIndexPreviewItem(t);
         this.bOe.RefreshByData(e)
     }
     n3e() {
-        var e = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager.ActivityRunModel.CurrentSelectChallengeId),
+        var e = ModelManager_1.ModelManager.ActivityRunModel.GetActivityRunData(ModelManager_1.ModelManager
+                .ActivityRunModel.CurrentSelectChallengeId),
             e = e.GetScoreIndexCannotGetReward(e.GetScoreIndex(this.HFe));
-        this.GetText(2).SetUIActive(!1), this.GetButton(4).RootUIComp.SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetSprite(3).SetUIActive(!1), 0 === e ? this.GetText(2).SetUIActive(!0) : 1 === e ? (this.GetItem(5).SetUIActive(!0), this.GetButton(4).RootUIComp.SetUIActive(!0)) : 2 === e && this.GetSprite(3).SetUIActive(!0)
+        this.GetText(2)
+            .SetUIActive(!1), this.GetButton(4)
+            .RootUIComp.SetUIActive(!1), this.GetItem(5)
+            .SetUIActive(!1), this.GetSprite(3)
+            .SetUIActive(!1), 0 === e ? this.GetText(2)
+            .SetUIActive(!0) : 1 === e ? (this.GetItem(5)
+                .SetUIActive(!0), this.GetButton(4)
+                .RootUIComp.SetUIActive(!0)) : 2 === e && this.GetSprite(3)
+            .SetUIActive(!0)
     }
     OnBeforeDestroy() {
         this.RemoveEventListener()

@@ -17,19 +17,23 @@ class SpringManorAlbumTabItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetTitle(e) {
-        this.GetText(1)?.ShowTextNew(e)
+        this.GetText(1)
+            ?.ShowTextNew(e)
     }
     InitProgress(e, t) {
         this.Lyg = t, this.SetCurProgress(e)
     }
     SetCurProgress(e) {
-        this.GetText(2)?.SetText(e + "/" + this.Lyg)
+        this.GetText(2)
+            ?.SetText(e + "/" + this.Lyg)
     }
     SetSelected(e) {
-        this.GetExtendToggle(0)?.SetToggleState(e ? 1 : 0)
+        this.GetExtendToggle(0)
+            ?.SetToggleState(e ? 1 : 0)
     }
     SetRedDotActive(e) {
-        this.GetItem(3)?.SetUIActive(e)
+        this.GetItem(3)
+            ?.SetUIActive(e)
     }
 }
 exports.SpringManorAlbumTabItem = SpringManorAlbumTabItem;

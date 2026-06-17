@@ -7,9 +7,10 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 class CyberPunkEntranceItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.NTt = void 0, this.wKp = void 0, this.vtv = [], this.ytv = new Map, this.RS = !1, this.yUe = !1, this.Mne = 0, this.nqe = () => {
-            this.RS ? this.wKp?.() : this.NTt?.()
-        }
+        super(...arguments), this.NTt = void 0, this.wKp = void 0, this.vtv = [], this.ytv = new Map, this
+            .RS = !1, this.yUe = !1, this.Mne = 0, this.nqe = () => {
+                this.RS ? this.wKp?.() : this.NTt?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -40,7 +41,8 @@ class CyberPunkEntranceItem extends UiPanelBase_1.UiPanelBase {
         return this.Mne
     }
     SetLocked(t) {
-        this.RS = t, this.GetItem(1)?.SetUIActive(t), this.bKp()
+        this.RS = t, this.GetItem(1)
+            ?.SetUIActive(t), this.bKp()
     }
     SetNumText(i) {
         var s = this.GetText(4);
@@ -66,9 +68,10 @@ class CyberPunkEntranceItem extends UiPanelBase_1.UiPanelBase {
         this.SetLocked(t), this.SetNumText(i)
     }
     BindRedDot(i) {
-        this.vtv.includes(i) || (this.vtv.push(i), this.ytv.set(i, !1), RedDotController_1.RedDotController.BindRedDot(i, this.GetItem(5), t => {
-            this.ytv.set(i, t), this.Stv()
-        }))
+        this.vtv.includes(i) || (this.vtv.push(i), this.ytv.set(i, !1), RedDotController_1.RedDotController
+            .BindRedDot(i, this.GetItem(5), t => {
+                this.ytv.set(i, t), this.Stv()
+            }))
     }
     Stv() {
         let t = !1;
@@ -76,10 +79,20 @@ class CyberPunkEntranceItem extends UiPanelBase_1.UiPanelBase {
             if (i) {
                 t = !0;
                 break
-            } this.GetItem(5)?.SetUIActive(t)
+            } this.GetItem(5)
+            ?.SetUIActive(t)
     }
     bKp() {
-        this.RS ? (this.GetItem(1)?.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!1)) : this.yUe ? (this.GetItem(1)?.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!0), this.GetItem(3)?.SetUIActive(!0)) : (this.GetItem(1)?.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!0), this.GetItem(3)?.SetUIActive(!1))
+        this.RS ? (this.GetItem(1)
+            ?.SetUIActive(!0), this.GetItem(2)
+            ?.SetUIActive(!1), this.GetItem(3)
+            ?.SetUIActive(!1)) : this.yUe ? (this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(2)
+            ?.SetUIActive(!0), this.GetItem(3)
+            ?.SetUIActive(!0)) : (this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(2)
+            ?.SetUIActive(!0), this.GetItem(3)
+            ?.SetUIActive(!1))
     }
 }
 exports.CyberPunkEntranceItem = CyberPunkEntranceItem;

@@ -9,12 +9,26 @@ const UE = require("ue"),
     charMeshName = new UE.FName("CharacterMesh0");
 class CharMaterialContainerV2 extends CharRenderBase_1.CharRenderBase {
     constructor() {
-        super(...arguments), this.gel = void 0, this.xW = void 0, this.pk1 = void 0, this.IdentifyName = "", this.d91 = void 0, this.pel = void 0
+        super(...arguments), this.gel = void 0, this.xW = void 0, this.pk1 = void 0, this.IdentifyName = "",
+            this.d91 = void 0, this.pel = void 0
     }
     Start() {
-        var t = this.GetRenderingComponent().GetCachedOwner(),
-            e = this.GetRenderingComponent().RenderType;
-        t && (this.gel = t.GetComponentByClass(UE.KuroMaterialControllerComponent.StaticClass()), this.gel || (this.gel = t.AddComponentByClass(UE.KuroMaterialControllerComponent.StaticClass(), !1, void 0, !1), 6 === e || 7 === e ? this.gel.SetInitTakeOver(!1) : this.gel.SetInitTakeOver(!0), this.gel.InitFromOwner()), 0 === e && this.gel.SetToonCustomStencilValue(1), this.IdentifyName = t.GetClass().GetName(), (e = this.gel.GetRegisteredSkeletalMeshComponent(charMeshName)?.SkeletalMesh) && (this.IdentifyName = this.IdentifyName + "_" + e.GetName()), this.d91 = this.GetRenderingComponent().GetComponent(RenderConfig_1.RenderConfig.IdBodyEffect), this.xW = Stats_1.Stat.CreateNoFlameGraph("CharMaterialContainerV2_Tick_" + this.IdentifyName), this.pk1 = Stats_1.Stat.CreateNoFlameGraph("CharMaterialContainerV2_UpdateEffectOnly_" + this.IdentifyName), this.OnInitSuccess())
+        var t = this.GetRenderingComponent()
+            .GetCachedOwner(),
+            e = this.GetRenderingComponent()
+            .RenderType;
+        t && (this.gel = t.GetComponentByClass(UE.KuroMaterialControllerComponent.StaticClass()), this.gel || (
+                this.gel = t.AddComponentByClass(UE.KuroMaterialControllerComponent.StaticClass(), !1,
+                    void 0, !1), 6 === e || 7 === e ? this.gel.SetInitTakeOver(!1) : this.gel
+                .SetInitTakeOver(!0), this.gel.InitFromOwner()), 0 === e && this.gel
+            .SetToonCustomStencilValue(1), this.IdentifyName = t.GetClass()
+            .GetName(), (e = this.gel.GetRegisteredSkeletalMeshComponent(charMeshName)
+                ?.SkeletalMesh) && (this.IdentifyName = this.IdentifyName + "_" + e.GetName()), this.d91 =
+            this.GetRenderingComponent()
+            .GetComponent(RenderConfig_1.RenderConfig.IdBodyEffect), this.xW = Stats_1.Stat
+            .CreateNoFlameGraph("CharMaterialContainerV2_Tick_" + this.IdentifyName), this.pk1 = Stats_1
+            .Stat.CreateNoFlameGraph("CharMaterialContainerV2_UpdateEffectOnly_" + this.IdentifyName), this
+            .OnInitSuccess())
     }
     Update() {
         this.xW?.Start();
@@ -22,7 +36,8 @@ class CharMaterialContainerV2 extends CharRenderBase_1.CharRenderBase {
                 LogicalTimeDilation: 1
             },
             e = this.RenderComponent.GetTimeDilation(t),
-            i = (this.gel.ManualTick(this.GetDeltaTime() * e, !1, !1, t.LogicalTimeDilation), this.gel.UpdateEffects(), this.gel.SetUpdateForce(!1), this.gel.RemoveDeadEffects());
+            i = (this.gel.ManualTick(this.GetDeltaTime() * e, !1, !1, t.LogicalTimeDilation), this.gel
+                .UpdateEffects(), this.gel.SetUpdateForce(!1), this.gel.RemoveDeadEffects());
         if (this.pel)
             for (let t = 0, e = i.Num(); t < e; ++t)
                 for (const s of this.pel) s(i.Get(t));
@@ -143,7 +158,8 @@ class CharMaterialContainerV2 extends CharRenderBase_1.CharRenderBase {
     EnableTickGetHeadPosInAllMeshes(e) {
         var i = this.gel.GetAllRegisteredBodyNames(),
             s = i.Num();
-        for (let t = 0; t < s; ++t) this.gel.GetRegisteredSkeletalMeshComponent(i.Get(t))?.EnableTickGetHeadBonePos(e)
+        for (let t = 0; t < s; ++t) this.gel.GetRegisteredSkeletalMeshComponent(i.Get(t))
+            ?.EnableTickGetHeadBonePos(e)
     }
     Destroy() {}
     GetStatName() {

@@ -7,20 +7,29 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     Global_1 = require("../../../../Global");
 class CharacterExploreModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.qWC = void 0, this.AutoResetSkillFinishedInternal = !0, this.FAc = new Array(4).fill(0), this.NAc = 1001, this.VAc = 0
+        super(...arguments), this.qWC = void 0, this.AutoResetSkillFinishedInternal = !0, this.FAc = new Array(
+                4)
+            .fill(0), this.NAc = 1001, this.VAc = 0
     }
     GetActiveExploreComponent() {
         if (this.qWC?.Valid) return this.qWC;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 当前没有激活的探索组件", ["Valid", this.qWC?.Valid])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] 当前没有激活的探索组件", [
+            "Valid", this.qWC?.Valid
+        ])
     }
     RegisterExploreComponent(e) {
-        this.qWC?.Valid && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] RegisterExploreComponent", ["OldComponentEntityId", this.qWC?.Entity.Id]), this.qWC = e
+        this.qWC?.Valid && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79,
+            "[CharacterExploreModel] RegisterExploreComponent", ["OldComponentEntityId", this.qWC?.Entity
+                .Id]), this.qWC = e
     }
     get AutoResetSkillFinished() {
         return this.AutoResetSkillFinishedInternal
     }
     set AutoResetSkillFinished(e) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] AutoResetSkillFinished Changed", ["OldValue", this.AutoResetSkillFinishedInternal], ["NewValue", e]), this.AutoResetSkillFinishedInternal = e
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79,
+            "[CharacterExploreModel] AutoResetSkillFinished Changed", ["OldValue", this
+                .AutoResetSkillFinishedInternal
+            ], ["NewValue", e]), this.AutoResetSkillFinishedInternal = e
     }
     get IsPlayerDrivingMotorcycle() {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
@@ -38,7 +47,10 @@ class CharacterExploreModel extends ModelBase_1.ModelBase {
         }
     }
     HAc(e, t, r) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] DoSetExploreSkillId", ["SkillId", e], ["Layer", t], ["Reason", r], ["DefaultExploreSkillId", this.NAc], ["ExploreSkillIdLayerData", this.FAc])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreModel] DoSetExploreSkillId",
+            ["SkillId", e], ["Layer", t], ["Reason", r], ["DefaultExploreSkillId", this.NAc], [
+                "ExploreSkillIdLayerData", this.FAc
+            ])
     }
     SetDefaultExploreSkillId(e) {
         this.NAc = e, this.$Ac(e, 0, "SetDefaultExploreSkillId")

@@ -9,11 +9,16 @@ const InputEnums_1 = require("../../../../Input/InputEnums"),
     BattleSkillDataBase_1 = require("../../Data/BattleSkillDataBase");
 class SurvivorsRogueBattleSkillData extends BattleSkillDataBase_1.BattleSkillDataBase {
     constructor(t) {
-        super(), this.bSo = !0, this.wmo = void 0, this.FUd = void 0, this.ESo = void 0, this.SSo = void 0, this.sDe = void 0, this.TSo = void 0, this.LSo = void 0, this.NUd = !0, this.wmo = t
+        super(), this.bSo = !0, this.wmo = void 0, this.FUd = void 0, this.ESo = void 0, this.SSo = void 0, this
+            .sDe = void 0, this.TSo = void 0, this.LSo = void 0, this.NUd = !0, this.wmo = t
     }
     OnInitData() {
         var t;
-        this.wmo && (this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.sDe && (t = this.sDe.Entity, this.LSo = t.GetComponent(224), this.TSo = t.GetComponent(45)), this.GetActionName() === InputMappingsDefine_1.actionMappings.闪避 ? (this.NUd = !1, this.ESo = this.TSo.GetSkillInfo(this.wmo)) : this.FUd = this.VUd(), this.SSo = this.LSo?.GetGroupSkillCdInfo(this.wmo))
+        this.wmo && (this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.sDe && (t =
+                this.sDe.Entity, this.LSo = t.GetComponent(224), this.TSo = t.GetComponent(45)), this
+            .GetActionName() === InputMappingsDefine_1.actionMappings.闪避 ? (this.NUd = !1, this.ESo = this
+                .TSo.GetSkillInfo(this.wmo)) : this.FUd = this.VUd(), this.SSo = this.LSo
+            ?.GetGroupSkillCdInfo(this.wmo))
     }
     VUd() {
         var t = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetSkillButtonConfigByType(2);
@@ -34,7 +39,8 @@ class SurvivorsRogueBattleSkillData extends BattleSkillDataBase_1.BattleSkillDat
         return this.wmo
     }
     GetSkillTexturePath() {
-        return this.GetActionName() === InputMappingsDefine_1.actionMappings.闪避 ? this.ESo?.SkillIcon?.AssetPathName.toString() : this.FUd?.SkillIcon
+        return this.GetActionName() === InputMappingsDefine_1.actionMappings.闪避 ? this.ESo?.SkillIcon
+            ?.AssetPathName.toString() : this.FUd?.SkillIcon
     }
     GetActionType() {
         return this.FUd ? this.FUd.ButtonType : InputEnums_1.EInputAction.闪避

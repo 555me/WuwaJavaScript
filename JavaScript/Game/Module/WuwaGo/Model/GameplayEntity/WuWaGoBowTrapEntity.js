@@ -15,14 +15,17 @@ class BowTrapRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntityRo
 }
 class WuWaGoBowTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase {
     constructor(t, e, o, r) {
-        super(IComponent_1.EWuWaGoEntityType.BowTrap, t, e, o), this.Z00 = Vector_1.Vector.Create(), this.FN0 = -1, this.Z00 = WuWaGoBowTrapEntity.ev0(o)
+        super(IComponent_1.EWuWaGoEntityType.BowTrap, t, e, o), this.Z00 = Vector_1.Vector.Create(), this
+            .FN0 = -1, this.Z00 = WuWaGoBowTrapEntity.ev0(o)
     }
     get Direction() {
         return this.Z00
     }
     static ev0(t) {
         var e = Vector_1.Vector.Create();
-        return t.Quaternion().RotateVector(Vector_1.Vector.RightVectorProxy, e), e.Set(Math.round(e.X), Math.round(e.Y), Math.round(e.Z)), e
+        return t.Quaternion()
+            .RotateVector(Vector_1.Vector.RightVectorProxy, e), e.Set(Math.round(e.X), Math.round(e.Y), Math
+                .round(e.Z)), e
     }
     CanShootInRound(t) {
         return "关卡.Common.状态.激活" === this.State && this.FN0 !== t

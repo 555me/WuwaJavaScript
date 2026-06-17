@@ -11,10 +11,12 @@ class RemoveTrialFollowShooter {
         return this.bb_pos = o, this.bb = e, this
     }
     static getRootAsRemoveTrialFollowShooter(o, e) {
-        return (e || new RemoveTrialFollowShooter).__init(o.readInt32(o.position()) + o.position(), o)
+        return (e || new RemoveTrialFollowShooter)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsRemoveTrialFollowShooter(o, e) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RemoveTrialFollowShooter).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RemoveTrialFollowShooter)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     id() {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class RemoveTrialFollowShooter {
         return o.endObject()
     }
     static createRemoveTrialFollowShooter(o, e) {
-        return RemoveTrialFollowShooter.startRemoveTrialFollowShooter(o), RemoveTrialFollowShooter.addId(o, e), RemoveTrialFollowShooter.endRemoveTrialFollowShooter(o)
+        return RemoveTrialFollowShooter.startRemoveTrialFollowShooter(o), RemoveTrialFollowShooter.addId(o, e),
+            RemoveTrialFollowShooter.endRemoveTrialFollowShooter(o)
     }
 }
 exports.RemoveTrialFollowShooter = RemoveTrialFollowShooter;

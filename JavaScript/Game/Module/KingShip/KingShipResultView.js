@@ -13,11 +13,15 @@ class KingShipResultView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.$It = !1, this.Ubu = 0, this.DWu = 0, this.aRo = () => {
             var i;
-            this.$It && GeneralLogicTreeController_1.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_Reigns, this.Ubu.toString()), this.$It && this.DWu ? (i = KingShipUtil_1.KingShipUtil.GetKingShipOpenData(this.DWu), UiManager_1.UiManager.OpenView("KingShipLoadingView", i, () => {
-                this.CloseMe()
-            })) : this.CloseMe()
+            this.$It && GeneralLogicTreeController_1.GeneralLogicTreeController.RequestFinishUiGameplay(
+                Protocol_1.Aki.Protocol.h3s.Proto_Reigns, this.Ubu.toString()), this.$It && this.DWu ? (
+                i = KingShipUtil_1.KingShipUtil.GetKingShipOpenData(this.DWu), UiManager_1.UiManager
+                .OpenView("KingShipLoadingView", i, () => {
+                    this.CloseMe()
+                })) : this.CloseMe()
         }, this.Jvt = () => {
-            this.$It && GeneralLogicTreeController_1.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_Reigns, this.Ubu.toString()), this.CloseMe()
+            this.$It && GeneralLogicTreeController_1.GeneralLogicTreeController.RequestFinishUiGameplay(
+                Protocol_1.Aki.Protocol.h3s.Proto_Reigns, this.Ubu.toString()), this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -38,9 +42,12 @@ class KingShipResultView extends UiViewBase_1.UiViewBase {
         var i = this.OpenParam,
             i = (this.$It = i.IsSuccess, this.Ubu = i.ReignsId, this.DWu = i.NextReignsId, i.CardId),
             e = PublicUtil_1.PublicUtil.GetConfigTextByKey("ReignsCard_" + i + "_CardDesc"),
-            e = (this.GetText(3).SetText(e), PublicUtil_1.PublicUtil.GetConfigTextByKey("ReignsCard_" + i + "_CardTitle")),
-            e = (this.GetText(0).SetText(e), PublicUtil_1.PublicUtil.GetConfigTextByKey("ReignsCard_" + i + "_CardHeader"));
-        this.GetText(1).SetText(e)
+            e = (this.GetText(3)
+                .SetText(e), PublicUtil_1.PublicUtil.GetConfigTextByKey("ReignsCard_" + i + "_CardTitle")),
+            e = (this.GetText(0)
+                .SetText(e), PublicUtil_1.PublicUtil.GetConfigTextByKey("ReignsCard_" + i + "_CardHeader"));
+        this.GetText(1)
+            .SetText(e)
     }
 }
 exports.KingShipResultView = KingShipResultView;

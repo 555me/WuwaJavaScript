@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbWeaponDamage = void 0;
 class FbWeaponDamage {
     constructor(t) {
-        this.FbDataInternal = t, this.I3h = !1, this.T3h = 0, this.eVh = !1, this.tVh = 0, this.iVh = !1, this.rVh = 0, this.oVh = !1, this.nVh = 0, this.sVh = !1, this.aVh = 0, this.hVh = !1, this.lVh = 0
+        this.FbDataInternal = t, this.I3h = !1, this.T3h = 0, this.eVh = !1, this.tVh = 0, this.iVh = !1, this.rVh =
+            0, this.oVh = !1, this.nVh = 0, this.sVh = !1, this.aVh = 0, this.hVh = !1, this.lVh = 0
     }
     static Create(t) {
         if (t) return new FbWeaponDamage(t)

@@ -5,11 +5,14 @@ Object.defineProperty(exports, "__esModule", {
 const StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 class NavigationGroup {
     constructor(t) {
-        this.Lo = void 0, this.Rsm = new Set, this.Oeh = void 0, this.Geh = void 0, this.keh = !1, this.Neh = [], this.Jo1 = (t, e) => {
-            let i = 0,
-                r = 0;
-            return t.IsValid() && (i = t.RootUIComp.flattenHierarchyIndex), e.IsValid() && (r = e.RootUIComp.flattenHierarchyIndex), i === r || i < r ? -1 : 1
-        }, this.Lo = t, StringUtils_1.StringUtils.IsBlank(this.Lo.InsideGroupName) || this.Rsm.add(this.Lo.InsideGroupName);
+        this.Lo = void 0, this.Rsm = new Set, this.Oeh = void 0, this.Geh = void 0, this.keh = !1, this.Neh = [],
+            this.Jo1 = (t, e) => {
+                let i = 0,
+                    r = 0;
+                return t.IsValid() && (i = t.RootUIComp.flattenHierarchyIndex), e.IsValid() && (r = e.RootUIComp
+                    .flattenHierarchyIndex), i === r || i < r ? -1 : 1
+            }, this.Lo = t, StringUtils_1.StringUtils.IsBlank(this.Lo.InsideGroupName) || this.Rsm.add(this.Lo
+                .InsideGroupName);
         for (let t = 0, e = this.Lo.ExtraInsideGroupNameList.Num(); t < e; ++t) {
             var i = this.Lo.ExtraInsideGroupNameList.Get(t);
             StringUtils_1.StringUtils.IsBlank(i) || this.Rsm.add(i)
@@ -25,18 +28,24 @@ class NavigationGroup {
         return this.keh && (this.keh = !1, this.Neh.sort(this.Jo1)), this.Neh
     }
     get LoopScrollSortListenerList() {
-        return this.ListenerList.slice().sort((t, e) => {
-            let i = 0,
-                r = 0;
-            return t.HasLoopScrollView() && e.HasLoopScrollView() && (t.IsValid() && (i = t.LoopScrollViewGridIndex), e.IsValid() && (r = e.LoopScrollViewGridIndex), i !== r) ? i - r : this.Jo1(t, e)
-        })
+        return this.ListenerList.slice()
+            .sort((t, e) => {
+                let i = 0,
+                    r = 0;
+                return t.HasLoopScrollView() && e.HasLoopScrollView() && (t.IsValid() && (i = t
+                        .LoopScrollViewGridIndex), e.IsValid() && (r = e.LoopScrollViewGridIndex), i !== r) ?
+                    i - r : this.Jo1(t, e)
+            })
     }
     get MultiTemplateScrollSortListenerList() {
-        return this.ListenerList.slice().sort((t, e) => {
-            let i = 0,
-                r = 0;
-            return t.HasMultiTemplateScrollView() && e.HasMultiTemplateScrollView() && (t.IsValid() && (i = t.LoopScrollViewGridIndex), e.IsValid() && (r = e.LoopScrollViewGridIndex), i !== r) ? i - r : this.Jo1(t, e)
-        })
+        return this.ListenerList.slice()
+            .sort((t, e) => {
+                let i = 0,
+                    r = 0;
+                return t.HasMultiTemplateScrollView() && e.HasMultiTemplateScrollView() && (t.IsValid() && (i =
+                        t.LoopScrollViewGridIndex), e.IsValid() && (r = e.LoopScrollViewGridIndex), i !== r) ?
+                    i - r : this.Jo1(t, e)
+            })
     }
     get ActiveListenerList() {
         var i = [];
@@ -51,7 +60,8 @@ class NavigationGroup {
         var s = [];
         for (let t = 0, e = this.ListenerList.length; t < e; ++t) {
             var n = this.ListenerList[t];
-            void 0 === i && void 0 === n.ScrollViewActor && void 0 === r && void 0 === n.LayoutActor || i === n.ScrollViewActor && r === n.LayoutActor && s.push(n)
+            void 0 === i && void 0 === n.ScrollViewActor && void 0 === r && void 0 === n.LayoutActor || i === n
+                .ScrollViewActor && r === n.LayoutActor && s.push(n)
         }
         return s
     }

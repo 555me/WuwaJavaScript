@@ -24,8 +24,10 @@ class AdvanceNoticeController extends ActivityControllerBase_1.ActivityControlle
     }
     OpenAdvanceNoticeView(e, i) {
         var t = new AdvanceNoticeViewModel_1.AdvanceNoticeViewModel,
-            i = (t.DefaultSelectedTabId = i, ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingPageInfoById(e));
-        t.TabList = i.TabIdArray, t.ActivityId = i.ActivityId, UiManager_1.UiManager.OpenView("AdvanceNoticeRootView", t)
+            i = (t.DefaultSelectedTabId = i, ConfigManager_1.ConfigManager.AdvanceNoticeConfig
+                .GetAdvertisingPageInfoById(e));
+        t.TabList = i.TabIdArray, t.ActivityId = i.ActivityId, UiManager_1.UiManager.OpenView(
+            "AdvanceNoticeRootView", t)
     }
 }
 exports.AdvanceNoticeController = AdvanceNoticeController;

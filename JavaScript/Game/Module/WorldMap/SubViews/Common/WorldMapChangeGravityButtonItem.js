@@ -21,7 +21,8 @@ class WorldMapChangeGravityButtonItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetEnableClick(t) {
-        this.GetButton(0).SetSelfInteractive(t)
+        this.GetButton(0)
+            .SetSelfInteractive(t)
     }
     SetFunction(t) {
         this.Gke = t
@@ -29,7 +30,8 @@ class WorldMapChangeGravityButtonItem extends UiPanelBase_1.UiPanelBase {
     SetSprite(t) {
         const e = this.GetSprite(1);
         e.SetUIActive(!1), this.SetSpriteByPath(t, e, !1, void 0, t => {
-            this.GetUiSpriteTransition(3).SetAllTransitionSprite(e.GetSprite()), e.SetUIActive(t)
+            this.GetUiSpriteTransition(3)
+                .SetAllTransitionSprite(e.GetSprite()), e.SetUIActive(t)
         })
     }
 }

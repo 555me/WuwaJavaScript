@@ -11,10 +11,12 @@ class EnterNpcVehicle {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsEnterNpcVehicle(e, t) {
-        return (t || new EnterNpcVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new EnterNpcVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsEnterNpcVehicle(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnterNpcVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnterNpcVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     target() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EnterNpcVehicle {
         return e.endObject()
     }
     static createEnterNpcVehicle(e, t, r) {
-        return EnterNpcVehicle.startEnterNpcVehicle(e), EnterNpcVehicle.addTarget(e, t), EnterNpcVehicle.addSeat(e, r), EnterNpcVehicle.endEnterNpcVehicle(e)
+        return EnterNpcVehicle.startEnterNpcVehicle(e), EnterNpcVehicle.addTarget(e, t), EnterNpcVehicle.addSeat(e,
+            r), EnterNpcVehicle.endEnterNpcVehicle(e)
     }
 }
 exports.EnterNpcVehicle = EnterNpcVehicle;

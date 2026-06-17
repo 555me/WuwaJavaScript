@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbBossStateViewConfig = void 0;
 class FbBossStateViewConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.o8h = !1, this.n8h = void 0, this.s8h = !1, this.a8h = void 0, this.h8h = !1, this.l8h = void 0, this._8h = !1, this.c8h = void 0, this.u8h = !1, this.d8h = !1, this.m8h = !1, this.C8h = 0
+        this.FbDataInternal = t, this.o8h = !1, this.n8h = void 0, this.s8h = !1, this.a8h = void 0, this.h8h = !1,
+            this.l8h = void 0, this._8h = !1, this.c8h = void 0, this.u8h = !1, this.d8h = !1, this.m8h = !1, this
+            .C8h = 0
     }
     static Create(t) {
         if (t) return new FbBossStateViewConfig(t)

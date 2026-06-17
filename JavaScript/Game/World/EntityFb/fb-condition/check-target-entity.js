@@ -12,10 +12,12 @@ class CheckTargetEntity {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckTargetEntity(t, e) {
-        return (e || new CheckTargetEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckTargetEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckTargetEntity(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckTargetEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckTargetEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class CheckTargetEntity {
         return t.endObject()
     }
     static createCheckTargetEntity(t, e, i, r) {
-        return CheckTargetEntity.startCheckTargetEntity(t), CheckTargetEntity.addType(t, e), CheckTargetEntity.addTargetEntityType(t, i), CheckTargetEntity.addTargetEntity(t, r), CheckTargetEntity.endCheckTargetEntity(t)
+        return CheckTargetEntity.startCheckTargetEntity(t), CheckTargetEntity.addType(t, e), CheckTargetEntity
+            .addTargetEntityType(t, i), CheckTargetEntity.addTargetEntity(t, r), CheckTargetEntity
+            .endCheckTargetEntity(t)
     }
 }
 exports.CheckTargetEntity = CheckTargetEntity;

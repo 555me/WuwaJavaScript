@@ -37,25 +37,31 @@ class VideoConfig extends ConfigBase_1.ConfigBase {
     }
     GetVideoCaptions(e, o) {
         var i = VideoCaptionByCgName_1.configVideoCaptionByCgName.GetConfigList(e);
-        if (!i || 0 === i.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 38, "找不到cg字幕配置！", ["名称", e]), [];
+        if (!i || 0 === i.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 38, "找不到cg字幕配置！", [
+            "名称", e
+        ]), [];
         const r = [];
         switch (o) {
             case "en":
                 i.forEach(e => {
-                    0 !== e.DurationEn && r.push(new VideoSubtitle(e.ShowMomentEn, e.DurationEn, e.CaptionText, e.CaptionId))
+                    0 !== e.DurationEn && r.push(new VideoSubtitle(e.ShowMomentEn, e.DurationEn, e
+                        .CaptionText, e.CaptionId))
                 });
                 break;
             case "ja":
                 i.forEach(e => {
-                    0 !== e.DurationJa && r.push(new VideoSubtitle(e.ShowMomentJa, e.DurationJa, e.CaptionText, e.CaptionId))
+                    0 !== e.DurationJa && r.push(new VideoSubtitle(e.ShowMomentJa, e.DurationJa, e
+                        .CaptionText, e.CaptionId))
                 });
                 break;
             case "ko":
                 i.forEach(e => {
-                    0 !== e.DurationKo && r.push(new VideoSubtitle(e.ShowMomentKo, e.DurationKo, e.CaptionText, e.CaptionId))
+                    0 !== e.DurationKo && r.push(new VideoSubtitle(e.ShowMomentKo, e.DurationKo, e
+                        .CaptionText, e.CaptionId))
                 })
         }
-        return 0 < r.length ? r : i.map(e => new VideoSubtitle(e.ShowMoment, e.Duration, e.CaptionText, e.CaptionId))
+        return 0 < r.length ? r : i.map(e => new VideoSubtitle(e.ShowMoment, e.Duration, e.CaptionText, e
+            .CaptionId))
     }
     GetVideoQte(e, o) {
         var i = VideoQteByCgName_1.configVideoQteByCgName.GetConfigList(e);
@@ -87,9 +93,12 @@ class VideoConfig extends ConfigBase_1.ConfigBase {
         let i = VideoSoundByCgNameAndGirlOrBoy_1.configVideoSoundByCgNameAndGirlOrBoy.GetConfigList(o, 2);
         if (!i || 0 === i.length) {
             let e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
-            2 === e && (e = 0), i = VideoSoundByCgNameAndGirlOrBoy_1.configVideoSoundByCgNameAndGirlOrBoy.GetConfigList(o, e)
+            2 === e && (e = 0), i = VideoSoundByCgNameAndGirlOrBoy_1.configVideoSoundByCgNameAndGirlOrBoy
+                .GetConfigList(o, e)
         }
-        return i && 0 !== i.length ? i : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 38, "找不到cg字幕配置！", ["名称", o]), [])
+        return i && 0 !== i.length ? i : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 38, "找不到cg字幕配置！", [
+            "名称", o
+        ]), [])
     }
 }
 exports.VideoConfig = VideoConfig;

@@ -11,10 +11,12 @@ class EnrichmentAreaComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEnrichmentAreaComponent(t, e) {
-        return (e || new EnrichmentAreaComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EnrichmentAreaComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnrichmentAreaComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EnrichmentAreaComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EnrichmentAreaComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class EnrichmentAreaComponent {
     }
     refEntityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     fogIds(t) {
         var e = this.bb.__offset(this.bb_pos, 8);
@@ -42,7 +46,9 @@ class EnrichmentAreaComponent {
     }
     fogIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startEnrichmentAreaComponent(t) {
         t.startObject(3)
@@ -76,7 +82,9 @@ class EnrichmentAreaComponent {
         return t.endObject()
     }
     static createEnrichmentAreaComponent(t, e, r, i) {
-        return EnrichmentAreaComponent.startEnrichmentAreaComponent(t), EnrichmentAreaComponent.addDisabled(t, e), EnrichmentAreaComponent.addRefEntityIds(t, r), EnrichmentAreaComponent.addFogIds(t, i), EnrichmentAreaComponent.endEnrichmentAreaComponent(t)
+        return EnrichmentAreaComponent.startEnrichmentAreaComponent(t), EnrichmentAreaComponent.addDisabled(t, e),
+            EnrichmentAreaComponent.addRefEntityIds(t, r), EnrichmentAreaComponent.addFogIds(t, i),
+            EnrichmentAreaComponent.endEnrichmentAreaComponent(t)
     }
 }
 exports.EnrichmentAreaComponent = EnrichmentAreaComponent;

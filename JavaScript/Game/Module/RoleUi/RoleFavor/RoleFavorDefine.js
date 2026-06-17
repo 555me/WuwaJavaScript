@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.createClassifyData = exports.createContentHandler = exports.RoleFavorHintData = exports.RoleFavorLockItemData = void 0;
+        value: !0
+    }), exports.createClassifyData = exports.createContentHandler = exports.RoleFavorHintData = exports
+    .RoleFavorLockItemData = void 0;
 const Log_1 = require("../../../../Core/Common/Log"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     RoleFavorClassifyDataBase_1 = require("./Data/RoleFavorClassifyDataBase");
@@ -35,8 +36,10 @@ function createClassifyData(e, t, a, s) {
         case 0:
             return new RoleFavorClassifyDataBase_1.RoleFavorVoiceClassifyData(e, a, s);
         default:
-            throw Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "不支持的好感度类型", ["favorTabType", t]), new Error("不支持的好感度类型")
+            throw Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "不支持的好感度类型", ["favorTabType", t]), new Error(
+                "不支持的好感度类型")
     }
 }
-exports.RoleFavorHintData = RoleFavorHintData, exports.createContentHandler = createContentHandler, exports.createClassifyData = createClassifyData;
+exports.RoleFavorHintData = RoleFavorHintData, exports.createContentHandler = createContentHandler, exports
+    .createClassifyData = createClassifyData;
 //# sourceMappingURL=RoleFavorDefine.js.map

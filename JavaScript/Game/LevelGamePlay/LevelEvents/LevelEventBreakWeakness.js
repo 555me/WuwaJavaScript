@@ -8,7 +8,9 @@ const EntitySystem_1 = require("../../../Core/Entity/EntitySystem"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventBreakWeakness extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, t) {
-        1 === t.Type && (t = EntitySystem_1.EntitySystem.Get(t.EntityId))?.Valid ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MonsterBeginBroken, t.Id), this.FinishExecute(!0)) : this.FinishExecute(!1)
+        1 === t.Type && (t = EntitySystem_1.EntitySystem.Get(t.EntityId))
+            ?.Valid ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MonsterBeginBroken, t.Id), this
+                .FinishExecute(!0)) : this.FinishExecute(!1)
     }
 }
 exports.LevelEventBreakWeakness = LevelEventBreakWeakness;

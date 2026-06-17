@@ -17,15 +17,16 @@ const UE = require("ue"),
     GAP = 1e3;
 class PowerTipsItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.i4i = void 0, this.Xbe = void 0, this.$8i = void 0, this.ZXs = void 0, this.eYs = void 0, this.tYs = void 0, this.SPe = void 0, this.iYs = () => {
-            this.tYs?.()
-        }, this.dde = () => {
-            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPowerChanged, this.A6e)
-        }, this.Cde = () => {
-            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPowerChanged, this.A6e)
-        }, this.A6e = () => {
-            this.mGe(), this.WXs()
-        }
+        super(...arguments), this.i4i = void 0, this.Xbe = void 0, this.$8i = void 0, this.ZXs = void 0, this
+            .eYs = void 0, this.tYs = void 0, this.SPe = void 0, this.iYs = () => {
+                this.tYs?.()
+            }, this.dde = () => {
+                EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPowerChanged, this.A6e)
+            }, this.Cde = () => {
+                EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPowerChanged, this.A6e)
+            }, this.A6e = () => {
+                this.mGe(), this.WXs()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -46,9 +47,12 @@ class PowerTipsItem extends UiPanelBase_1.UiPanelBase {
         this.tYs = e
     }
     OnStart() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "Energy_Title"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "Energy_Text"), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "Energy_Title"), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(7), "Energy_Text"), this.SPe = new LevelSequencePlayer_1
+            .LevelSequencePlayer(this.RootItem);
         var e = this.GetItem(2);
-        this.i4i.GetOriginalItem().SetUIParent(e), this.dde()
+        this.i4i.GetOriginalItem()
+            .SetUIParent(e), this.dde()
     }
     OnBeforeShow() {
         this.PlayStartSequence()
@@ -62,13 +66,17 @@ class PowerTipsItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnCreateAsync() {
         return new Promise(i => {
-            LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId("UiItem_ShopItem", void 0, e => {
-                this.i4i = new PayShopItem_1.PayShopItem, this.i4i.CreateThenShowByActor(e), i()
-            })
+            LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId("UiItem_ShopItem", void 0,
+                e => {
+                    this.i4i = new PayShopItem_1.PayShopItem, this.i4i.CreateThenShowByActor(e), i()
+                })
         })
     }
     Refresh(e) {
-        this.$8i = e, this.eYs = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.$8i.ConfigId), this.ZXs = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(this.$8i.ConfigId), this.i4i.HideExchangePopViewElement(), this.i4i.Refresh(this.$8i.ConvertToPayShopGoods(), !1, 0), this.Xbe = TimerSystem_1.TimerSystem.Forever(() => {
+        this.$8i = e, this.eYs = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.$8i
+            .ConfigId), this.ZXs = ModelManager_1.ModelManager.PowerModel.GetPowerDataById(this.$8i
+            .ConfigId), this.i4i.HideExchangePopViewElement(), this.i4i.Refresh(this.$8i
+            .ConvertToPayShopGoods(), !1, 0), this.Xbe = TimerSystem_1.TimerSystem.Forever(() => {
             this.q7e()
         }, GAP), this.Og()
     }
@@ -77,18 +85,23 @@ class PowerTipsItem extends UiPanelBase_1.UiPanelBase {
     }
     WXs() {
         var e = this.ZXs.GetPowerRecoveryMode();
-        2 === e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PowerMax") : 1 === e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PowerStopRecovery") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PowerNextRecovery", this.ZXs.GetNextTimerRecoverText())
+        2 === e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PowerMax") : 1 === e ? LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(4), "PowerStopRecovery") : LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(4), "PowerNextRecovery", this.ZXs.GetNextTimerRecoverText())
     }
     mGe() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Energy_Number", this.ZXs.GetCurrentPower(), this.ZXs.GetPowerLimit())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Energy_Number", this.ZXs.GetCurrentPower(), this
+            .ZXs.GetPowerLimit())
     }
     Pqe() {
         var e = this.eYs.AttributesDescription;
-        this.GetText(3).ShowTextNew(e)
+        this.GetText(3)
+            .ShowTextNew(e)
     }
     kra() {
         var e = this.eYs.BgDescription;
-        e && this.GetText(8).ShowTextNew(e)
+        e && this.GetText(8)
+            .ShowTextNew(e)
     }
     u3e() {
         this.WXs()

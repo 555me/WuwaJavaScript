@@ -15,7 +15,9 @@ class FbWeaponLevel {
     }
     get Option() {
         var e, t;
-        return !this.s_h && (this.s_h = !0, e = this.FbDataInternal.optionType(), t = UnionWeaponLevelHelper_1.UnionWeaponLevelHelper.GetUnionWeaponLevelObject(e)) && (this.Hye = UnionWeaponLevelHelper_1.UnionWeaponLevelHelper.ReadUnionWeaponLevel(e, this.FbDataInternal.option(t))), this.Hye
+        return !this.s_h && (this.s_h = !0, e = this.FbDataInternal.optionType(), t = UnionWeaponLevelHelper_1
+            .UnionWeaponLevelHelper.GetUnionWeaponLevelObject(e)) && (this.Hye = UnionWeaponLevelHelper_1
+            .UnionWeaponLevelHelper.ReadUnionWeaponLevel(e, this.FbDataInternal.option(t))), this.Hye
     }
 }
 exports.FbWeaponLevel = FbWeaponLevel;

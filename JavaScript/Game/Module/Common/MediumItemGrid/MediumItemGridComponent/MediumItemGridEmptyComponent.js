@@ -33,7 +33,8 @@ class MediumItemGridEmptyComponent extends MediumItemGridVisibleComponent_1.Medi
         super.OnRefresh(e), this.DV_()
     }
     DV_() {
-        this.GetButton(0)?.SetSelfInteractive(this.UV_)
+        this.GetButton(0)
+            ?.SetSelfInteractive(this.UV_)
     }
 }
 exports.MediumItemGridEmptyComponent = MediumItemGridEmptyComponent;

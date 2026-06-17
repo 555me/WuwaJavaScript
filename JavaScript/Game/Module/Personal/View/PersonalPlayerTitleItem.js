@@ -32,24 +32,34 @@ class PersonalPlayerTitleItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(4);
-        this.rhc = new PlayerTitleItem_1.PlayerTitleItem, this.rhc.SetIsPreview(!0), await this.rhc.CreateThenShowByActorAsync(e.GetOwner())
+        this.rhc = new PlayerTitleItem_1.PlayerTitleItem, this.rhc.SetIsPreview(!0), await this.rhc
+            .CreateThenShowByActorAsync(e.GetOwner())
     }
     Refresh(e, t, i) {
-        e && (this.ihc = e, this.GridIndex = i, this.BNe(e), this.SetToggleState(t), this.RefreshState(e), this.rhc) && (i = ModelManager_1.ModelManager.PersonalModel.GetSex(), this.rhc.Refresh(e.PlayerTitleId, e.StarLevel, i))
+        e && (this.ihc = e, this.GridIndex = i, this.BNe(e), this.SetToggleState(t), this.RefreshState(e), this
+            .rhc) && (i = ModelManager_1.ModelManager.PersonalModel.GetSex(), this.rhc.Refresh(e
+            .PlayerTitleId, e.StarLevel, i))
     }
     BNe(e) {
-        this.GetItem(0).SetUIActive(e.GetIsShowRedDot())
+        this.GetItem(0)
+            .SetUIActive(e.GetIsShowRedDot())
     }
     SetToggleCallBack(e) {
         this.Yco = e
     }
     SetToggleState(e) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(1).SetToggleState(e)
+        this.GetExtendToggle(1)
+            .SetToggleState(e)
     }
     OnSelected(e) {
         var t;
-        this.SetToggleState(!0), this.ihc.GetIsShowRedDot() && ((t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord) ?? new Map).set(this.ihc.PlayerTitleId, !1), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord, t), this.GetItem(0).SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerTitleRefreshRedDot))
+        this.SetToggleState(!0), this.ihc.GetIsShowRedDot() && ((t = LocalStorage_1.LocalStorage.GetPlayer(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord) ?? new Map)
+            .set(this.ihc.PlayerTitleId, !1), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.PlayerTitleRecord, t), this.GetItem(0)
+            .SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnPlayerTitleRefreshRedDot))
     }
     OnDeselected(e) {
         this.SetToggleState(!1)
@@ -57,11 +67,13 @@ class PersonalPlayerTitleItem extends GridProxyAbstract_1.GridProxyAbstract {
     RefreshState(e) {
         var t = this.GetItem(3),
             i = this.GetItem(2),
-            t = (t?.SetUIActive(!e.IsEffective()), ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData()),
+            t = (t?.SetUIActive(!e.IsEffective()), ModelManager_1.ModelManager.PersonalModel
+                .GetPersonalInfoData()),
             i = (i?.SetUIActive(e.PlayerTitleId === t?.CurPlayerTitleId), e.IsTimeLimitTitle()),
             t = this.GetItem(5),
             r = this.GetText(6);
-        t?.SetUIActive(i && !e.IsExpired()), i && !e.IsExpired() && r && (t = e.GetRemainingDays(), LguiUtil_1.LguiUtil.SetLocalTextNew(r, "LimitTimeTitleShowTime", t))
+        t?.SetUIActive(i && !e.IsExpired()), i && !e.IsExpired() && r && (t = e.GetRemainingDays(), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(r, "LimitTimeTitleShowTime", t))
     }
 }
 exports.PersonalPlayerTitleItem = PersonalPlayerTitleItem;

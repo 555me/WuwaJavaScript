@@ -12,16 +12,21 @@ class SurvivorsRogueCommandResultSettle extends SurvivorsRogueCommandBase_1.Surv
         super(...arguments), this.StepSize = 1
     }
     ToString() {
-        return "[Settle] Reason: " + this.GetViewInfo()?.x9n
+        return "[Settle] Reason: " + this.GetViewInfo()
+            ?.x9n
     }
     OnUpdate() {}
     Back2Fore() {}
     Fore2Back() {}
     OnStartExecute() {
         var e;
-        1 === this.GetViewInfo()?.x9n ? (e = CommonParamById_1.configCommonParamById.GetIntConfig("SurvivorsDeathDelaySettleTime") ?? TIME_DEATH_DELAY, UiLayer_1.UiLayer.SetShowMaskLayer("SurvivorsRogueSettleView.DelayOpen", !0), TimerSystem_1.TimerSystem.Delay(() => {
-            this.OpenView("SurvivorsRogueSettleView", !1), UiLayer_1.UiLayer.SetShowMaskLayer("SurvivorsRogueSettleView.DelayOpen", !1)
-        }, e)) : this.OpenView("SurvivorsRogueSettleView", !1)
+        1 === this.GetViewInfo()
+            ?.x9n ? (e = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "SurvivorsDeathDelaySettleTime") ?? TIME_DEATH_DELAY, UiLayer_1.UiLayer.SetShowMaskLayer(
+                    "SurvivorsRogueSettleView.DelayOpen", !0), TimerSystem_1.TimerSystem.Delay(() => {
+                    this.OpenView("SurvivorsRogueSettleView", !1), UiLayer_1.UiLayer.SetShowMaskLayer(
+                        "SurvivorsRogueSettleView.DelayOpen", !1)
+                }, e)) : this.OpenView("SurvivorsRogueSettleView", !1)
     }
     OnExecute() {}
     OnFinish() {}

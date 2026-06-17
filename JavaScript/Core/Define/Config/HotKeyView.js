@@ -11,13 +11,15 @@ class HotKeyView {
         return this.id()
     }
     get FunctionButtonArray() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.functionbuttonarrayLength(), this.functionbuttonarray, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.functionbuttonarrayLength(), this.functionbuttonarray,
+            this)
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsHotKeyView(t, i) {
-        return (i || new HotKeyView).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new HotKeyView)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -36,7 +38,9 @@ class HotKeyView {
     }
     functionbuttonarrayArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.HotKeyView = HotKeyView;

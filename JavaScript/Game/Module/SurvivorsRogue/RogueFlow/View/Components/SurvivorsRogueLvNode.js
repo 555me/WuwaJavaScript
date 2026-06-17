@@ -32,18 +32,28 @@ class SurvivorsRogueLvNode extends GridProxyAbstract_1.GridProxyAbstract {
         this.Data = e, this.iw1(e.IsImportant), this.RefreshState(e.State)
     }
     iw1(e) {
-        this.GetItem(0).SetUIActive(e), this.GetItem(4).SetUIActive(!e)
+        this.GetItem(0)
+            .SetUIActive(e), this.GetItem(4)
+            .SetUIActive(!e)
     }
     RefreshState(e) {
         var t = 1 === e,
             e = 2 === e;
-        this.GetItem(2).SetUIActive(e), this.GetItem(3).SetUIActive(t), this.GetItem(6).SetUIActive(e), this.GetItem(7).SetUIActive(t), this.SetAnimOn(e)
+        this.GetItem(2)
+            .SetUIActive(e), this.GetItem(3)
+            .SetUIActive(t), this.GetItem(6)
+            .SetUIActive(e), this.GetItem(7)
+            .SetUIActive(t), this.SetAnimOn(e)
     }
     SetAnimOn(e) {
-        e !== this.U0n && (this.U0n = e, this.LevelSequencePlayer?.IsPlayingSequence(SEQ_LIGHT) && this.LevelSequencePlayer.StopSequenceByKey(SEQ_LIGHT, !1, !0), this.LevelSequencePlayer?.IsPlayingSequence(SEQ_CLOSE) && this.LevelSequencePlayer.StopSequenceByKey(SEQ_CLOSE, !1, !0), this.LevelSequencePlayer.PlayLevelSequenceByName(e ? SEQ_LIGHT : SEQ_CLOSE))
+        e !== this.U0n && (this.U0n = e, this.LevelSequencePlayer?.IsPlayingSequence(SEQ_LIGHT) && this
+            .LevelSequencePlayer.StopSequenceByKey(SEQ_LIGHT, !1, !0), this.LevelSequencePlayer
+            ?.IsPlayingSequence(SEQ_CLOSE) && this.LevelSequencePlayer.StopSequenceByKey(SEQ_CLOSE, !1, !0),
+            this.LevelSequencePlayer.PlayLevelSequenceByName(e ? SEQ_LIGHT : SEQ_CLOSE))
     }
     async PlayImportantNodeAnim() {
-        this.SetAnimOn(!0), await this.LevelSequencePlayer.PlaySequenceAsync(SEQ_EVOLVE, new CustomPromise_1.CustomPromise, !0)
+        this.SetAnimOn(!0), await this.LevelSequencePlayer.PlaySequenceAsync(SEQ_EVOLVE, new CustomPromise_1
+            .CustomPromise, !0)
     }
     GetKey(e, t) {
         return e.Lv

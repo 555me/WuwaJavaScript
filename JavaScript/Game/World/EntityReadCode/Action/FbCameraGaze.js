@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCameraGaze = void 0;
 class FbCameraGaze {
     constructor(t) {
-        this.FbDataInternal = t, this.mch = !1, this.Cch = 0, this.gch = !1, this.fch = 0, this.pch = !1, this.vch = 0, this.ych = !1, this.Sch = !1, this.Yxh = !1, this.zxh = 0, this.Jxh = !1, this.Zxh = !1
+        this.FbDataInternal = t, this.mch = !1, this.Cch = 0, this.gch = !1, this.fch = 0, this.pch = !1, this.vch =
+            0, this.ych = !1, this.Sch = !1, this.Yxh = !1, this.zxh = 0, this.Jxh = !1, this.Zxh = !1
     }
     static Create(t) {
         if (t) return new FbCameraGaze(t)

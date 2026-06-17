@@ -9,7 +9,11 @@ const AudioSystem_1 = require("../../../Core/Audio/AudioSystem"),
     CommonDefine_1 = require("../../../Core/Define/CommonDefine");
 class PhonographModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CurrentPlayMusicId = 0, this.CurrentSelectMusicId = 0, this.CurrentPlayActorEntityId = 0, this.IsGlobal = !1, this.CurrentPlayMusicTime = 0, this.CurrentPlayMusicTotalTime = 0, this.UnlockMusicIds = [], this.NewMusicIds = [], this.GlobalMusicId = 0, this.CurrentMusicHandleId = 0, this.RecordMusicIdMap = new Map, this.Gn_ = new Map, this.KQf = new Set
+        super(...arguments), this.CurrentPlayMusicId = 0, this.CurrentSelectMusicId = 0, this
+            .CurrentPlayActorEntityId = 0, this.IsGlobal = !1, this.CurrentPlayMusicTime = 0, this
+            .CurrentPlayMusicTotalTime = 0, this.UnlockMusicIds = [], this.NewMusicIds = [], this
+            .GlobalMusicId = 0, this.CurrentMusicHandleId = 0, this.RecordMusicIdMap = new Map, this.Gn_ =
+            new Map, this.KQf = new Set
     }
     OnInit() {
         var e = ConfigManager_1.ConfigManager.PhonographConfig.GetMusicList();
@@ -34,7 +38,8 @@ class PhonographModel extends ModelBase_1.ModelBase {
         this.Gn_.delete(e)
     }
     IsUnlockMusic(e) {
-        return !!ConfigManager_1.ConfigManager.PhonographConfig.GetMusicById(e).Lock || this.UnlockMusicIds.includes(e)
+        return !!ConfigManager_1.ConfigManager.PhonographConfig.GetMusicById(e)
+            .Lock || this.UnlockMusicIds.includes(e)
     }
     IsNewMusic(e) {
         return this.NewMusicIds.includes(e)
@@ -60,15 +65,20 @@ class PhonographModel extends ModelBase_1.ModelBase {
         return !1
     }
     ClearPlayInfo() {
-        this.CurrentPlayMusicId = 0, this.CurrentPlayActorEntityId = 0, this.CurrentPlayMusicTime = 0, this.CurrentPlayMusicTotalTime = 0
+        this.CurrentPlayMusicId = 0, this.CurrentPlayActorEntityId = 0, this.CurrentPlayMusicTime = 0, this
+            .CurrentPlayMusicTotalTime = 0
     }
     async GetMusicDuration(e) {
-        e = ConfigManager_1.ConfigManager.PhonographConfig.GetMusicById(e).MusicEvent;
-        return (await AudioSystem_1.AudioSystem.GetAudioEvent(e))?.MaximumDuration ?? 0
+        e = ConfigManager_1.ConfigManager.PhonographConfig.GetMusicById(e)
+            .MusicEvent;
+        return (await AudioSystem_1.AudioSystem.GetAudioEvent(e))
+            ?.MaximumDuration ?? 0
     }
     GetCurrentPlayTimeFromAudio() {
         var e;
-        return -1 === this.CurrentMusicHandleId || void 0 === (e = AudioSystem_1.AudioSystem.GetSourcePlayPosition(this.CurrentMusicHandleId)) ? 0 : Math.floor(e * CommonDefine_1.SECOND_PER_MILLIONSECOND)
+        return -1 === this.CurrentMusicHandleId || void 0 === (e = AudioSystem_1.AudioSystem
+            .GetSourcePlayPosition(this.CurrentMusicHandleId)) ? 0 : Math.floor(e * CommonDefine_1
+            .SECOND_PER_MILLIONSECOND)
     }
     GetUnlockItemIds() {
         const t = [];

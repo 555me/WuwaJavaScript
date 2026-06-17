@@ -31,14 +31,17 @@ class CommonCardItem extends CommonBaseCardItem_1.CommonBaseCardItem {
                 ShowCardFaceTexture: 0 === t,
                 OutlookUnlocked: ModelManager_1.ModelManager.PhantomArenaModel.IsCardOutlookUnlock(e)
             },
-            o = (this.lOm()?.Refresh(a), {
-                CardSpineData: r,
-                ShowSpine: 1 === t
-            });
-        this.GetComponent(9)?.Refresh(o)
+            o = (this.lOm()
+                ?.Refresh(a), {
+                    CardSpineData: r,
+                    ShowSpine: 1 === t
+                });
+        this.GetComponent(9)
+            ?.Refresh(o)
     }
     lOm() {
-        return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.GetComponent(0) : this.GetComponent(1)
+        return ModelManager_1.ModelManager.PhantomArenaBattleModel.IsOldBvb ? this.GetComponent(0) : this
+            .GetComponent(1)
     }
 }
 exports.CommonCardItem = CommonCardItem;

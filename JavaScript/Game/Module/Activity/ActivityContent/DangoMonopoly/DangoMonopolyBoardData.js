@@ -10,17 +10,23 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     DangoMonopolyGridData_1 = require("./DangoMonopolyGridData");
 class DangoMonopolyBoardData {
     constructor(t, i) {
-        this.Id = 0, this.GroupId = 0, this.Index = 0, this.IsRewarded = !1, this.RewardItemId = 0, this.RewardItemCount = 0, this.FinishTitle = "", this.FinishDesc = "", this.GridList = [], this.GridMap = new Map, this.ActivityData = void 0, this.UnlockTime = 0, this.RecordRollDiceTimes = 0, this.RecordTriggerBuffMap = new Map, this.OwnedBuffIdList = [], this.Id = t, this.Index = i
+        this.Id = 0, this.GroupId = 0, this.Index = 0, this.IsRewarded = !1, this.RewardItemId = 0, this
+            .RewardItemCount = 0, this.FinishTitle = "", this.FinishDesc = "", this.GridList = [], this.GridMap =
+            new Map, this.ActivityData = void 0, this.UnlockTime = 0, this.RecordRollDiceTimes = 0, this
+            .RecordTriggerBuffMap = new Map, this.OwnedBuffIdList = [], this.Id = t, this.Index = i
     }
     static Create(t, i) {
         i = new DangoMonopolyBoardData(t.BoardId, i);
         return i.AU(t), i
     }
     AU(t) {
-        this.RewardItemId = t.ItemId, this.RewardItemCount = t.ItemNum, this.GroupId = t.BoardGroupId, this.FinishTitle = t.FinishTitle, this.FinishDesc = t.FinishDesc, ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig.GetGridList(t.GridGroupId).forEach((t, i) => {
-            i = DangoMonopolyGridData_1.DangoMonopolyGridData.Create(t, i, this);
-            this.GridList.push(i), this.GridMap.set(t.GridId, i)
-        })
+        this.RewardItemId = t.ItemId, this.RewardItemCount = t.ItemNum, this.GroupId = t.BoardGroupId, this
+            .FinishTitle = t.FinishTitle, this.FinishDesc = t.FinishDesc, ConfigManager_1.ConfigManager
+            .ActivityDangoMonopolyConfig.GetGridList(t.GridGroupId)
+            .forEach((t, i) => {
+                i = DangoMonopolyGridData_1.DangoMonopolyGridData.Create(t, i, this);
+                this.GridList.push(i), this.GridMap.set(t.GridId, i)
+            })
     }
     SetActivityData(t) {
         this.ActivityData = t
@@ -31,11 +37,13 @@ class DangoMonopolyBoardData {
     IsFinish() {
         var t = this.ActivityData?.CurrentBoardData;
         if (t?.IsGreaterIndex(this.Index)) return !0;
-        if (t?.IsEqualIndex(this.Index) && !this.GetCurrentGridData()?.IsLessIndex(this.GridList.length - 1)) return !0;
+        if (t?.IsEqualIndex(this.Index) && !this.GetCurrentGridData()
+            ?.IsLessIndex(this.GridList.length - 1)) return !0;
         return !1
     }
     IsRunning() {
-        return !!(this.ActivityData?.CurrentBoardData)?.IsEqualIndex(this.Index)
+        return !!(this.ActivityData?.CurrentBoardData)
+            ?.IsEqualIndex(this.Index)
     }
     GetCurrentGridData() {
         if (this.IsRunning()) return this.ActivityData?.RunningGridData
@@ -98,11 +106,15 @@ class DangoMonopolyBoardData {
             r = Math.min(i + t, this.GridList.length - 1),
             e = r - i;
         const s = this.GridList[r];
-        return this.ActivityData?.UpdateTargetGrid(s?.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "InitStartMoveDango=>初始化移动", ["骰子最终结果(包含特性之后)", t], ["实际移动步数", e], ["起点Index", i], ["目标格子Id", s.Id], ["目标格子Index", r], ["目标格子位置", s.GetPosition()]), e
+        return this.ActivityData?.UpdateTargetGrid(s?.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+            "DangoMonopoly", 69, "InitStartMoveDango=>初始化移动", ["骰子最终结果(包含特性之后)", t], ["实际移动步数", e], ["起点Index",
+                i
+            ], ["目标格子Id", s.Id], ["目标格子Index", r], ["目标格子位置", s.GetPosition()]), e
     }
     MoveDangoOneStep() {
         var t, i;
-        return !!this.IsRunning() && (i = this.ActivityData?.RunningGridData?.Id ?? 0, t = this.ActivityData?.TargetGridData?.Id ?? 0, i = Math.min(i + 1, t), this.ActivityData?.UpdateRunningGrid(i), !0)
+        return !!this.IsRunning() && (i = this.ActivityData?.RunningGridData?.Id ?? 0, t = this.ActivityData
+            ?.TargetGridData?.Id ?? 0, i = Math.min(i + 1, t), this.ActivityData?.UpdateRunningGrid(i), !0)
     }
     IsMoveToTarget() {
         return (this.ActivityData?.RunningGridData?.Id ?? 0) === (this.ActivityData?.TargetGridData?.Id ?? 0)
@@ -137,10 +149,14 @@ class DangoMonopolyBoardData {
     }
     AddRecordTriggerBuff(t) {
         var i;
-        t <= 0 || (i = this.RecordTriggerBuffMap.get(t) ?? 0, this.RecordTriggerBuffMap.set(t, i + 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "添加触发的特性记录", ["棋盘id", this.Id], ["特性id", t], ["次数", i + 1]))
+        t <= 0 || (i = this.RecordTriggerBuffMap.get(t) ?? 0, this.RecordTriggerBuffMap.set(t, i + 1), Log_1.Log
+            .CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "添加触发的特性记录", ["棋盘id", this.Id], ["特性id", t], [
+                "次数", i + 1
+            ]))
     }
     ClearRecordTriggerBuff() {
-        this.RecordTriggerBuffMap.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "清理触发的特性记录", ["棋盘id", this.Id])
+        this.RecordTriggerBuffMap.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69,
+            "清理触发的特性记录", ["棋盘id", this.Id])
     }
     GetRecordTriggerBuffTotalTimes() {
         let r = 0;
@@ -158,7 +174,9 @@ class DangoMonopolyBoardData {
         return this.GridList.filter(t => t.IsExistDango())
     }
     GetDangoIdByBuffId(i) {
-        return this.GetGridListDango().find(t => t.AddPropertyId === i)?.DangoId ?? this.ActivityData?.Dango?.Id ?? 0
+        return this.GetGridListDango()
+            .find(t => t.AddPropertyId === i)
+            ?.DangoId ?? this.ActivityData?.Dango?.Id ?? 0
     }
 }
 exports.DangoMonopolyBoardData = DangoMonopolyBoardData;

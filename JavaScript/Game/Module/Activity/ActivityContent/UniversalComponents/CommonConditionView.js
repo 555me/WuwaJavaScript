@@ -13,12 +13,13 @@ const UE = require("ue"),
     LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView");
 class CommonConditionView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ConditionGroupData = void 0, this.ConditionLayout = void 0, this.TextIdMap = new Map([
-            ["FinishAllConditionOpen", "TaskNotOpen_Tips01"],
-            ["FinishAnyConditionOpen", "TaskNotOpen_Tips02"],
-            ["FinishAllConditionPreOpen", "TaskNotPreOpen_Tips01"],
-            ["FinishAnyConditionPreOpen", "TaskNotPreOpen_Tips02"]
-        ]), this.n8a = () => new ActivityConditionItem
+        super(...arguments), this.ConditionGroupData = void 0, this.ConditionLayout = void 0, this.TextIdMap =
+            new Map([
+                ["FinishAllConditionOpen", "TaskNotOpen_Tips01"],
+                ["FinishAnyConditionOpen", "TaskNotOpen_Tips02"],
+                ["FinishAllConditionPreOpen", "TaskNotPreOpen_Tips01"],
+                ["FinishAnyConditionPreOpen", "TaskNotPreOpen_Tips02"]
+            ]), this.n8a = () => new ActivityConditionItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,7 +34,8 @@ class CommonConditionView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var i;
-        this.ConditionGroupData && (i = this.ConditionGroupData.DataList, this.ConditionLayout?.RefreshByData(i), this.a8a())
+        this.ConditionGroupData && (i = this.ConditionGroupData.DataList, this.ConditionLayout?.RefreshByData(
+            i), this.a8a())
     }
     CreateConditionLayout() {
         var i = this.GetLoopScrollViewComponent(2),
@@ -45,7 +47,9 @@ class CommonConditionView extends UiViewBase_1.UiViewBase {
         if (t) {
             var e = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(t.ConditionGroupId);
             let i = "";
-            i = t.IsPreOpen ? e?.Relation ? this.TextIdMap.get("FinishAnyConditionPreOpen") : this.TextIdMap.get("FinishAllConditionPreOpen") : e?.Relation ? this.TextIdMap.get("FinishAnyConditionOpen") : this.TextIdMap.get("FinishAllConditionOpen");
+            i = t.IsPreOpen ? e?.Relation ? this.TextIdMap.get("FinishAnyConditionPreOpen") : this.TextIdMap
+                .get("FinishAllConditionPreOpen") : e?.Relation ? this.TextIdMap.get("FinishAnyConditionOpen") :
+                this.TextIdMap.get("FinishAllConditionOpen");
             e = t.TitleId ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.TitleId) : "";
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, e)
         }
@@ -75,12 +79,22 @@ class ActivityConditionItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(i, t, e) {
-        var s = (this.Pe = i).IsFinished,
+        var s = (this.Pe = i)
+            .IsFinished,
             n = 7 === i.AccessType,
             r = 16 === i.AccessType,
             o = 0 === i.AccessId,
             h = this.GetText(4);
-        StringUtils_1.StringUtils.IsEmpty(i.ConditionTextId) ? h.SetText("") : h.ShowTextNew(i.ConditionTextId), h.SetChangeColor(s, h.changeColor), this.GetItem(0).SetUIActive(s), this.GetItem(1).SetUIActive(!s && n), this.GetItem(2).SetUIActive(!s && !n), this.GetItem(3).SetUIActive(!s), this.GetItem(6).SetUIActive(s), this.GetItem(7).SetUIActive(!s && o), this.GetButton(5).RootUIComp.SetUIActive(!s && !o && !r), this.GetButton(8).RootUIComp.SetUIActive(!s && !o && r)
+        StringUtils_1.StringUtils.IsEmpty(i.ConditionTextId) ? h.SetText("") : h.ShowTextNew(i.ConditionTextId),
+            h.SetChangeColor(s, h.changeColor), this.GetItem(0)
+            .SetUIActive(s), this.GetItem(1)
+            .SetUIActive(!s && n), this.GetItem(2)
+            .SetUIActive(!s && !n), this.GetItem(3)
+            .SetUIActive(!s), this.GetItem(6)
+            .SetUIActive(s), this.GetItem(7)
+            .SetUIActive(!s && o), this.GetButton(5)
+            .RootUIComp.SetUIActive(!s && !o && !r), this.GetButton(8)
+            .RootUIComp.SetUIActive(!s && !o && r)
     }
 }
 //# sourceMappingURL=CommonConditionView.js.map

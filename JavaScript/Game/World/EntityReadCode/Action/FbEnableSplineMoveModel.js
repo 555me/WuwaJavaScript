@@ -12,7 +12,10 @@ class FbEnableSplineMoveModel {
     }
     get Config() {
         var e, o;
-        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), o = UnionSplineMoveModelHelper_1.UnionSplineMoveModelHelper.GetUnionSplineMoveModelObject(e)) && (this.TAe = UnionSplineMoveModelHelper_1.UnionSplineMoveModelHelper.ReadUnionSplineMoveModel(e, this.FbDataInternal.config(o))), this.TAe
+        return !this.bSh && (this.bSh = !0, e = this.FbDataInternal.configType(), o = UnionSplineMoveModelHelper_1
+            .UnionSplineMoveModelHelper.GetUnionSplineMoveModelObject(e)) && (this.TAe =
+            UnionSplineMoveModelHelper_1.UnionSplineMoveModelHelper.ReadUnionSplineMoveModel(e, this
+                .FbDataInternal.config(o))), this.TAe
     }
 }
 exports.FbEnableSplineMoveModel = FbEnableSplineMoveModel;

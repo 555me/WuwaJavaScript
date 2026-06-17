@@ -11,10 +11,13 @@ class LifePointMaxStepRewardRuleItem {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsLifePointMaxStepRewardRuleItem(t, e) {
-        return (e || new LifePointMaxStepRewardRuleItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new LifePointMaxStepRewardRuleItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLifePointMaxStepRewardRuleItem(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new LifePointMaxStepRewardRuleItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new LifePointMaxStepRewardRuleItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     paintCount() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class LifePointMaxStepRewardRuleItem {
         return t.endObject()
     }
     static createLifePointMaxStepRewardRuleItem(t, e, i) {
-        return LifePointMaxStepRewardRuleItem.startLifePointMaxStepRewardRuleItem(t), LifePointMaxStepRewardRuleItem.addPaintCount(t, e), LifePointMaxStepRewardRuleItem.addAddStep(t, i), LifePointMaxStepRewardRuleItem.endLifePointMaxStepRewardRuleItem(t)
+        return LifePointMaxStepRewardRuleItem.startLifePointMaxStepRewardRuleItem(t), LifePointMaxStepRewardRuleItem
+            .addPaintCount(t, e), LifePointMaxStepRewardRuleItem.addAddStep(t, i), LifePointMaxStepRewardRuleItem
+            .endLifePointMaxStepRewardRuleItem(t)
     }
 }
 exports.LifePointMaxStepRewardRuleItem = LifePointMaxStepRewardRuleItem;

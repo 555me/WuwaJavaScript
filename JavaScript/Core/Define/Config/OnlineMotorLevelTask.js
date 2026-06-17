@@ -47,7 +47,8 @@ class OnlineMotorLevelTask {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsOnlineMotorLevelTask(t, s) {
-        return (s || new OnlineMotorLevelTask).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new OnlineMotorLevelTask)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -72,7 +73,8 @@ class OnlineMotorLevelTask {
     playcountdes(t) {
         var s = this.J7.__offset(this.z7, 14),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     champion() {
         var t = this.J7.__offset(this.z7, 16);
@@ -81,7 +83,8 @@ class OnlineMotorLevelTask {
     championdes(t) {
         var s = this.J7.__offset(this.z7, 18),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     speedlap() {
         var t = this.J7.__offset(this.z7, 20);
@@ -90,7 +93,8 @@ class OnlineMotorLevelTask {
     speedlapdes(t) {
         var s = this.J7.__offset(this.z7, 22),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     firstrunner() {
         var t = this.J7.__offset(this.z7, 24);
@@ -99,7 +103,8 @@ class OnlineMotorLevelTask {
     firstrunnerdes(t) {
         var s = this.J7.__offset(this.z7, 26),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.OnlineMotorLevelTask = OnlineMotorLevelTask;

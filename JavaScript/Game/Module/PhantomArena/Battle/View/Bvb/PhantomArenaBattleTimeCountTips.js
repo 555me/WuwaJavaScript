@@ -18,7 +18,8 @@ class PhantomArenaBattleFloatTips extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnTick(i) {
-        TickSystem_1.TickSystem.IsPaused || (this.Cce += i * Time_1.Time.TimeDilation / 1e3, this.PYt(), this.SetExtraText(this.mJt, this.dJt, this.cJt))
+        TickSystem_1.TickSystem.IsPaused || (this.Cce += i * Time_1.Time.TimeDilation / 1e3, this.PYt(), this
+            .SetExtraText(this.mJt, this.dJt, this.cJt))
     }
     PYt() {
         var i = this.Cce,
@@ -28,7 +29,8 @@ class PhantomArenaBattleFloatTips extends UiTickViewBase_1.UiTickViewBase {
         this.cJt = (e < 10 ? "0" : "") + e
     }
     SetExtraText(i, e, t) {
-        this.GetText(1)?.SetText(i + `:${e}:` + t)
+        this.GetText(1)
+            ?.SetText(i + `:${e}:` + t)
     }
 }
 exports.PhantomArenaBattleFloatTips = PhantomArenaBattleFloatTips;

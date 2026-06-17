@@ -76,7 +76,8 @@ class KSCDamage {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsKSCDamage(t, e) {
-        return (e || new KSCDamage).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new KSCDamage)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);

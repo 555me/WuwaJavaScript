@@ -14,7 +14,8 @@ class GreatSwordOpenTipsView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        e && (e.MainText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.MainText), e.SubText) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SubText)
+        e && (e.MainText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.MainText), e.SubText) &&
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.SubText)
     }
     OnAfterShow() {
         this.CloseMe()

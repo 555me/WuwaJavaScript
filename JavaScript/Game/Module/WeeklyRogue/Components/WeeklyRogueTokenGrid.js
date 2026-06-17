@@ -29,7 +29,8 @@ class WeeklyRogueTokenGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumIt
                 };
                 void this.Apply(s)
             } else {
-                var r = ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(RoguelikeDefine_1.INSIDE_CURRENCY_ID) ?? 0,
+                var r = ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(RoguelikeDefine_1
+                        .INSIDE_CURRENCY_ID) ?? 0,
                     a = void 0 !== n && n.qN_ !== n.kN_,
                     r = {
                         CurPrice: n.qN_,
@@ -55,7 +56,11 @@ class WeeklyRogueTokenGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumIt
         1 === e && this.OnSelected(!0)
     }
     OnSelected(e) {
-        this.SetSelected(!0), ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry = this.Data, e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueShopSelect, this.GridIndex, this.Data), UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(this.GetItemGridExtendToggle().RootUIComp)
+        this.SetSelected(!0), ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry = this.Data, e &&
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueShopSelect, this.GridIndex, this
+                .Data), UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(this
+                .GetItemGridExtendToggle()
+                .RootUIComp)
     }
     OnDeselected(e) {
         this.SetSelected(!1), ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry = void 0

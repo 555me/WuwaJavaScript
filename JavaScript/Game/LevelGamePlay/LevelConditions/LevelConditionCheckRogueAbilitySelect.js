@@ -7,7 +7,10 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckRogueAbilitySelect extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e) {
         var a, l;
-        return !!e && (a = (e = e).IsReceived, l = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, (e = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeChooseDataById(e.BoardId)) && e.Layer === l ? a ? e.IsSelect : !e.IsSelect : a)
+        return !!e && (a = (e = e)
+            .IsReceived, l = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, (e = ModelManager_1
+                .ModelManager.RoguelikeModel.GetRoguelikeChooseDataById(e.BoardId)) && e.Layer === l ? a ? e
+            .IsSelect : !e.IsSelect : a)
     }
 }
 exports.LevelConditionCheckRogueAbilitySelect = LevelConditionCheckRogueAbilitySelect;

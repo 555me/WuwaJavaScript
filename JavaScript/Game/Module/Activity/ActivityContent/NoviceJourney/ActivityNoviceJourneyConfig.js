@@ -11,7 +11,8 @@ class ActivityNoviceJourneyConfig extends ConfigBase_1.ConfigBase {
     }
     GetRewardList(e) {
         var r = [];
-        for (const i of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e).DropPreview) {
+        for (const i of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)
+                .DropPreview) {
             var o = {
                 ItemId: i[0],
                 Count: i[1]

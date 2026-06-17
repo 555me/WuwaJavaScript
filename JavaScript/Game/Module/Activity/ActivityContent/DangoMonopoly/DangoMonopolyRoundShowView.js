@@ -19,19 +19,24 @@ class DangoMonopolyRoundShowView extends DangoMonopolyViewBase_1.DangoMonopolyVi
         ]
     }
     Es_() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["DataParam", this.OpenParam])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["DataParam", this
+            .OpenParam
+        ])
     }
     async OnBeforeStartAsync() {
         this.Es_(), await super.OnBeforeStartAsync()
     }
     OnStart() {
-        this.GetText(0).SetText(this.OpenParam?.TipsText ?? ""), TimerSystem_1.GameplayTimerSystem.Delay(this.vt1, this.OpenParam.ShowTime)
+        this.GetText(0)
+            .SetText(this.OpenParam?.TipsText ?? ""), TimerSystem_1.GameplayTimerSystem.Delay(this.vt1, this
+                .OpenParam.ShowTime)
     }
     OnAfterPlayStartSequence() {
         this.oO1()
     }
     async oO1() {
-        await this.OpenPromise?.Promise, await TimerSystem_1.GameplayTimerSystem.Wait(TimerSystem_1.MIN_TIME), this.CloseMe()
+        await this.OpenPromise?.Promise, await TimerSystem_1.GameplayTimerSystem.Wait(TimerSystem_1.MIN_TIME),
+            this.CloseMe()
     }
     OnBeforeDestroy() {
         var e = this.OpenParam?.BoardId ?? 0,

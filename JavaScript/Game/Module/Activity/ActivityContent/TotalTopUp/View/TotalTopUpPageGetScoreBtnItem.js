@@ -19,7 +19,8 @@ class TotalTopUpPageGetScoreBtnItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(1)?.SetUIActive(!1)
+        this.GetItem(1)
+            ?.SetUIActive(!1)
     }
 }
 exports.TotalTopUpPageGetScoreBtnItem = TotalTopUpPageGetScoreBtnItem;

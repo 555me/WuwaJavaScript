@@ -15,7 +15,10 @@ class FbEnableNearbyTracking {
     }
     get ControlType() {
         var e, t;
-        return !this.byh && (this.byh = !0, e = this.FbDataInternal.controlTypeType(), t = UnionControlTrackingTypeHelper_1.UnionControlTrackingTypeHelper.GetUnionControlTrackingTypeObject(e)) && (this.Lyh = UnionControlTrackingTypeHelper_1.UnionControlTrackingTypeHelper.ReadUnionControlTrackingType(e, this.FbDataInternal.controlType(t))), this.Lyh
+        return !this.byh && (this.byh = !0, e = this.FbDataInternal.controlTypeType(), t =
+            UnionControlTrackingTypeHelper_1.UnionControlTrackingTypeHelper.GetUnionControlTrackingTypeObject(e)
+            ) && (this.Lyh = UnionControlTrackingTypeHelper_1.UnionControlTrackingTypeHelper
+            .ReadUnionControlTrackingType(e, this.FbDataInternal.controlType(t))), this.Lyh
     }
 }
 exports.FbEnableNearbyTracking = FbEnableNearbyTracking;

@@ -13,7 +13,8 @@ class GuaranteeActionExitMovieMode extends GuaranteeActionBase_1.GuaranteeAction
         }), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 87, "保底退出电影模式")
     }
     OnClear(e, o) {
-        ModelManager_1.ModelManager.GeneralLogicTreeModel.AddGuaranteeActionsWhenLogicTreeRemove("ActionExitMovieMode", e, o)
+        ModelManager_1.ModelManager.GeneralLogicTreeModel.AddGuaranteeActionsWhenLogicTreeRemove(
+            "ActionExitMovieMode", e, o)
     }
 }
 exports.GuaranteeActionExitMovieMode = GuaranteeActionExitMovieMode;

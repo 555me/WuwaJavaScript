@@ -12,10 +12,12 @@ class JigsawConfig {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsJigsawConfig(i, t) {
-        return (t || new JigsawConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new JigsawConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsJigsawConfig(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new JigsawConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new JigsawConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     row() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -35,7 +37,8 @@ class JigsawConfig {
     }
     pieces(i, t) {
         var s = this.bb.__offset(this.bb_pos, 12);
-        return s ? (t || new jigsaw_piece_js_1.JigsawPiece).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * i), this.bb) : void 0
+        return s ? (t || new jigsaw_piece_js_1.JigsawPiece)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * i), this.bb) : void 0
     }
     piecesLength() {
         var i = this.bb.__offset(this.bb_pos, 12);
@@ -71,7 +74,9 @@ class JigsawConfig {
         return i.endObject()
     }
     static createJigsawConfig(i, t, s, e, a, r) {
-        return JigsawConfig.startJigsawConfig(i), JigsawConfig.addRow(i, t), JigsawConfig.addColumn(i, s), JigsawConfig.addSize(i, e), JigsawConfig.addShape(i, a), JigsawConfig.addPieces(i, r), JigsawConfig.endJigsawConfig(i)
+        return JigsawConfig.startJigsawConfig(i), JigsawConfig.addRow(i, t), JigsawConfig.addColumn(i, s),
+            JigsawConfig.addSize(i, e), JigsawConfig.addShape(i, a), JigsawConfig.addPieces(i, r), JigsawConfig
+            .endJigsawConfig(i)
     }
 }
 exports.JigsawConfig = JigsawConfig;

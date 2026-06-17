@@ -11,10 +11,14 @@ class DgmClawReleaseState extends DgmClawBaseMoveState_1.DgmClawBaseMoveState {
             0 < this.RM0 && this.Igp ? TimerSystem_1.TimerSystem.Delay(() => {
                 this.End()
             }, this.RM0) : this.End()
-        }, this.StateInternal = 4, this.NextStateMap.set(1, () => !this.Igp), this.NextStateMap.set(3, () => this.Igp), ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig && (this.RM0 = 1e3 * ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.钩爪延迟合上时间)
+        }, this.StateInternal = 4, this.NextStateMap.set(1, () => !this.Igp), this.NextStateMap.set(3, () =>
+            this.Igp), ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig && (this.RM0 =
+            1e3 * ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.钩爪延迟合上时间)
     }
     Enter() {
-        this.IsFirstEnter || (this.IsFirstEnter = !0, this.Rhp = this.Owner.ClawAnimSeqActor), this.Rhp && this.Rhp.SequencePlayer && (this.Rhp.SequencePlayer.OnFinished.Add(this.uwa), this.Rhp.SequencePlayer.Play()), this.Igp = this.Owner.HasGrabbingActor
+        this.IsFirstEnter || (this.IsFirstEnter = !0, this.Rhp = this.Owner.ClawAnimSeqActor), this.Rhp && this
+            .Rhp.SequencePlayer && (this.Rhp.SequencePlayer.OnFinished.Add(this.uwa), this.Rhp.SequencePlayer
+                .Play()), this.Igp = this.Owner.HasGrabbingActor
     }
     Exit() {
         this.Rhp && this.Rhp.SequencePlayer && this.Rhp.SequencePlayer.OnFinished.Remove(this.uwa)

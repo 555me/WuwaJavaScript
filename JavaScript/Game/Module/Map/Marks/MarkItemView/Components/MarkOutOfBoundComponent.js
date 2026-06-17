@@ -23,7 +23,8 @@ class MarkOutOfBoundComponent extends MarkPanelBase_1.MarkPanelBase {
         this.cie.Yaw = e, this.IsShowOrShowing && this.T_e()
     }
     T_e() {
-        this.GetItem(0).SetUIRelativeRotation(this.cie)
+        this.GetItem(0)
+            .SetUIRelativeRotation(this.cie)
     }
 }
 exports.MarkOutOfBoundComponent = MarkOutOfBoundComponent;

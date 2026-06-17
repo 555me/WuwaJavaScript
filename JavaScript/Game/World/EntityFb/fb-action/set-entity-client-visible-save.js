@@ -11,10 +11,12 @@ class SetEntityClientVisibleSave {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsSetEntityClientVisibleSave(t, i) {
-        return (i || new SetEntityClientVisibleSave).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SetEntityClientVisibleSave)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetEntityClientVisibleSave(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SetEntityClientVisibleSave).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new SetEntityClientVisibleSave)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityIds(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class SetEntityClientVisibleSave {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     visible() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -53,7 +57,9 @@ class SetEntityClientVisibleSave {
         return t.endObject()
     }
     static createSetEntityClientVisibleSave(t, i, e) {
-        return SetEntityClientVisibleSave.startSetEntityClientVisibleSave(t), SetEntityClientVisibleSave.addEntityIds(t, i), SetEntityClientVisibleSave.addVisible(t, e), SetEntityClientVisibleSave.endSetEntityClientVisibleSave(t)
+        return SetEntityClientVisibleSave.startSetEntityClientVisibleSave(t), SetEntityClientVisibleSave
+            .addEntityIds(t, i), SetEntityClientVisibleSave.addVisible(t, e), SetEntityClientVisibleSave
+            .endSetEntityClientVisibleSave(t)
     }
 }
 exports.SetEntityClientVisibleSave = SetEntityClientVisibleSave;

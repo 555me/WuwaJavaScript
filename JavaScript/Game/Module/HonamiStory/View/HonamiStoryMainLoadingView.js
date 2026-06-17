@@ -19,9 +19,12 @@ class HonamiStoryMainLoadingView extends LoadingViewBase_1.LoadingViewBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetText(2)?.SetUIActive(!1);
+        super.OnStart(), this.GetText(2)
+            ?.SetUIActive(!1);
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetCurLoadingData();
-        e && ((e = e).LoadingId && 0 < e.LoadingId && (this.BGc = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetLoadingPerformConfigById(e.LoadingId)), this.upm())
+        e && ((e = e)
+            .LoadingId && 0 < e.LoadingId && (this.BGc = ConfigManager_1.ConfigManager.HonamiStoryConfig
+                .GetLoadingPerformConfigById(e.LoadingId)), this.upm())
     }
     UpdateProgressRate(e) {}
     UpdateProgressValue(e) {
@@ -29,7 +32,8 @@ class HonamiStoryMainLoadingView extends LoadingViewBase_1.LoadingViewBase {
     }
     upm() {
         var e;
-        this.BGc && (e = this.BGc, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title), ModelManager_1.ModelManager.HonamiStoryModel.ClearCurLoadingData())
+        this.BGc && (e = this.BGc, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title), ModelManager_1
+            .ModelManager.HonamiStoryModel.ClearCurLoadingData())
     }
     OnLevelSequencePlayerBandStateChange(e) {
         this.PlaySequence("Start")

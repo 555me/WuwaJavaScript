@@ -29,20 +29,29 @@ class WheelTowerSeasonMedalItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, r, s) {
         this.Znv(e);
         var t, e = ModelManager_1.ModelManager.WheelTowerModel?.GetMedalGroupData(e.GroupId);
-        e && (t = 0 === e.CurrentMedalId, this.GetItem(1)?.SetUIActive(t), this.GetItem(2)?.SetUIActive(!t), t || (this.Nqe(e), this.esv(e)))
+        e && (t = 0 === e.CurrentMedalId, this.GetItem(1)
+            ?.SetUIActive(t), this.GetItem(2)
+            ?.SetUIActive(!t), t || (this.Nqe(e), this.esv(e)))
     }
     Znv(e) {
-        this.GetButton(0)?.SetSelfInteractive(!e.DisableInteract), this.GetItem(5)?.SetUIActive(!e.HideDetails), this.GetItem(9)?.SetUIActive(e.IsLast ?? !1)
+        this.GetButton(0)
+            ?.SetSelfInteractive(!e.DisableInteract), this.GetItem(5)
+            ?.SetUIActive(!e.HideDetails), this.GetItem(9)
+            ?.SetUIActive(e.IsLast ?? !1)
     }
     Nqe(e) {
         var r = e.Progress,
             e = e.CurrentTarget,
-            r = (this.GetText(7)?.SetText(r + "/" + e), 0 < e ? r / e : 0);
-        this.GetSprite(8)?.SetFillAmount(r)
+            r = (this.GetText(7)
+                ?.SetText(r + "/" + e), 0 < e ? r / e : 0);
+        this.GetSprite(8)
+            ?.SetFillAmount(r)
     }
     esv(e) {
         e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetMedalConfigById(e.CurrentMedalId);
-        e && (this.GetText(6)?.ShowTextNew(e.Name), this.SetTextureByPath(e.Icon, this.GetTexture(4)), this.SetTextureByPath(e.Background, this.GetTexture(3)))
+        e && (this.GetText(6)
+            ?.ShowTextNew(e.Name), this.SetTextureByPath(e.Icon, this.GetTexture(4)), this.SetTextureByPath(
+                e.Background, this.GetTexture(3)))
     }
 }
 exports.WheelTowerSeasonMedalItem = WheelTowerSeasonMedalItem;

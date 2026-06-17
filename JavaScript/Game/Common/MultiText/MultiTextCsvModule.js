@@ -21,7 +21,8 @@ class MultiTextCsvModule {
                 if (!StringUtils_1.StringUtils.IsBlank(s)) {
                     const o = new Map;
                     r.forEach((t, e) => {
-                        1 < e && (t = t.replace(/\\n/g, "\n"), o.set(i[e], t ?? "test/NoLocalTextNoLocalTextNoLocalText"))
+                        1 < e && (t = t.replace(/\\n/g, "\n"), o.set(i[e], t ??
+                            "test/NoLocalTextNoLocalTextNoLocalText"))
                     }), this.Ade.set(s, o)
                 }
             }
@@ -37,7 +38,8 @@ class MultiTextCsvModule {
                 if (!StringUtils_1.StringUtils.IsBlank(n)) {
                     const l = new Map;
                     a.forEach((t, e) => {
-                        r < e && (t = t.replace(/\\n/g, "\n"), l.set(o[e], t ?? "test/NoLocalTextNoLocalTextNoLocalText"))
+                        r < e && (t = t.replace(/\\n/g, "\n"), l.set(o[e], t ??
+                            "test/NoLocalTextNoLocalTextNoLocalText"))
                     }), this.Ade.set(n, l)
                 }
             }
@@ -45,11 +47,13 @@ class MultiTextCsvModule {
     }
     RegisterTextLocalConfig(t, e = !1) {
         var i;
-        !e && this.Ude.has(t) || (this.Ude.add(t), i = (e = void 0, puerts_1.$ref)(void 0), UE.KuroStaticLibrary.LoadFileToString(i, t), e = (0, puerts_1.$unref)(i), this.Pde(e))
+        !e && this.Ude.has(t) || (this.Ude.add(t), i = (e = void 0, puerts_1.$ref)(void 0), UE.KuroStaticLibrary
+            .LoadFileToString(i, t), e = (0, puerts_1.$unref)(i), this.Pde(e))
     }
     RegisterTextLocalConfigWithParam(t, e = !1, i = 1, r = 8, s = 2) {
         var o;
-        !e && this.Ude.has(t) || (this.Ude.add(t), o = (e = void 0, puerts_1.$ref)(void 0), UE.KuroStaticLibrary.LoadFileToString(o, t), e = (0, puerts_1.$unref)(o), this.vMd(e, i, r, s))
+        !e && this.Ude.has(t) || (this.Ude.add(t), o = (e = void 0, puerts_1.$ref)(void 0), UE.KuroStaticLibrary
+            .LoadFileToString(o, t), e = (0, puerts_1.$unref)(o), this.vMd(e, i, r, s))
     }
     GetLocalText(t) {
         var e = LanguageSystem_1.LanguageSystem.PackageLanguage,

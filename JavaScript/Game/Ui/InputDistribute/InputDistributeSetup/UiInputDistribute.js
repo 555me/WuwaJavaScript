@@ -9,7 +9,16 @@ const Log_1 = require("../../../../Core/Common/Log"),
     InputDistributeSetup_1 = require("./InputDistributeSetup");
 class UiInputDistribute extends InputDistributeSetup_1.InputDistributeSetup {
     OnRefresh() {
-        return UiManager_1.UiManager.IsViewShow(UiModel_1.UiModel.MainViewName) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]刷新UI输入时，主界面已经打开，设置输入分发Tag为 UiInputRootTag"), this.SetInputDistributeTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]刷新UI输入时，主界面没有打开，设置输入分发Tag为 ShortcutKeyTag，MouseInputTag，NavigationTag"), this.SetInputDistributeTags([InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.ShortcutKeyTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.MouseInputTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag])), !0
+        return UiManager_1.UiManager.IsViewShow(UiModel_1.UiModel.MainViewName) ? (Log_1.Log.CheckInfo() &&
+            Log_1.Log.Info("Input", 10, "[InputDistribute]刷新UI输入时，主界面已经打开，设置输入分发Tag为 UiInputRootTag"), this
+            .SetInputDistributeTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag)) : (
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10,
+                "[InputDistribute]刷新UI输入时，主界面没有打开，设置输入分发Tag为 ShortcutKeyTag，MouseInputTag，NavigationTag"),
+            this.SetInputDistributeTags([InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot
+                .ShortcutKeyTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot
+                .MouseInputTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot
+                .NavigationTag
+            ])), !0
     }
 }
 exports.UiInputDistribute = UiInputDistribute;

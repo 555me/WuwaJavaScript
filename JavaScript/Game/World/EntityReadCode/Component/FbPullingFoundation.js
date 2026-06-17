@@ -15,7 +15,10 @@ class FbPullingFoundation {
     }
     get Config() {
         var i, t;
-        return !this.bSh && (this.bSh = !0, i = this.FbDataInternal.configType(), t = UnionPullingFoundationHelper_1.UnionPullingFoundationHelper.GetUnionPullingFoundationObject(i)) && (this.TAe = UnionPullingFoundationHelper_1.UnionPullingFoundationHelper.ReadUnionPullingFoundation(i, this.FbDataInternal.config(t))), this.TAe
+        return !this.bSh && (this.bSh = !0, i = this.FbDataInternal.configType(), t = UnionPullingFoundationHelper_1
+            .UnionPullingFoundationHelper.GetUnionPullingFoundationObject(i)) && (this.TAe =
+            UnionPullingFoundationHelper_1.UnionPullingFoundationHelper.ReadUnionPullingFoundation(i, this
+                .FbDataInternal.config(t))), this.TAe
     }
 }
 exports.FbPullingFoundation = FbPullingFoundation;

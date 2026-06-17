@@ -11,10 +11,12 @@ class AdviseItemComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsAdviseItemComponent(t, e) {
-        return (e || new AdviseItemComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AdviseItemComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAdviseItemComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AdviseItemComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new AdviseItemComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class AdviseItemComponent {
         return t.endObject()
     }
     static createAdviseItemComponent(t, e) {
-        return AdviseItemComponent.startAdviseItemComponent(t), AdviseItemComponent.addDisabled(t, e), AdviseItemComponent.endAdviseItemComponent(t)
+        return AdviseItemComponent.startAdviseItemComponent(t), AdviseItemComponent.addDisabled(t, e),
+            AdviseItemComponent.endAdviseItemComponent(t)
     }
 }
 exports.AdviseItemComponent = AdviseItemComponent;

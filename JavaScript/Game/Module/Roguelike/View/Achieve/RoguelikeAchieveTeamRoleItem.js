@@ -18,10 +18,16 @@ class RoguelikeAchieveTeamRoleItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e, t) {
         var s;
-        !(t < 0) && !((e = e?.RoleIds.at(t) ?? 0) <= 0) && (s = (e = (t = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(e))?.GetRoleConfig())?.RoleHeadIconCircle, t) && e && s ? (e = t.GetRoleSkinId(), this.SetRoleSkinIcon(s, this.GetTexture(2), e), this.U$l(!1)) : this.U$l(!0)
+        !(t < 0) && !((e = e?.RoleIds.at(t) ?? 0) <= 0) && (s = (e = (t = ModelManager_1.ModelManager
+                    .RoguelikeModel.GetRoguelikeRoleData(e))
+                ?.GetRoleConfig())
+            ?.RoleHeadIconCircle, t) && e && s ? (e = t.GetRoleSkinId(), this.SetRoleSkinIcon(s, this
+            .GetTexture(2), e), this.U$l(!1)) : this.U$l(!0)
     }
     U$l(e) {
-        this.GetItem(1).SetUIActive(e), this.GetTexture(2).SetUIActive(!e)
+        this.GetItem(1)
+            .SetUIActive(e), this.GetTexture(2)
+            .SetUIActive(!e)
     }
 }
 exports.RoguelikeAchieveTeamRoleItem = RoguelikeAchieveTeamRoleItem;

@@ -5,10 +5,12 @@ Object.defineProperty(exports, "__esModule", {
 const LoopScrollMediumItemGrid_1 = require("../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class ShipTowerBuffItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
-        super(...arguments), this.BuffData = void 0, this.OnItemClickCallback = void 0, this.GetStageIdCallback = void 0, this.pZ_ = void 0
+        super(...arguments), this.BuffData = void 0, this.OnItemClickCallback = void 0, this
+            .GetStageIdCallback = void 0, this.pZ_ = void 0
     }
     OnRefresh(e) {
-        this.BuffData = e, this.UpdateBuffInfo(), this.UpdateBuffSelected(), e.IsSelected && this.OnExtendToggleStateChanged(1)
+        this.BuffData = e, this.UpdateBuffInfo(), this.UpdateBuffSelected(), e.IsSelected && this
+            .OnExtendToggleStateChanged(1)
     }
     UpdateBuffInfo() {
         var e = this.BuffData,
@@ -38,7 +40,8 @@ class ShipTowerBuffItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemG
         this.BuffData?.ClearSelected()
     }
     OnExtendToggleStateChanged(e) {
-        this.BuffData?.SetSelected(!0), this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !1), this.OnItemClickCallback?.(this.BuffData)
+        this.BuffData?.SetSelected(!0), this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this
+            .DisplayIndex, !1), this.OnItemClickCallback?.(this.BuffData)
     }
     OnCanExecuteChange() {
         return !this.BuffData?.IsSelected
@@ -47,7 +50,8 @@ class ShipTowerBuffItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemG
         this.UpdateBuffInfo()
     }
     UpdateBuffSelected() {
-        this.BuffData?.IsSelected !== this.pZ_ && (this.SetSelected(!!this.BuffData?.IsSelected, !0), this.pZ_ = this.BuffData?.IsSelected)
+        this.BuffData?.IsSelected !== this.pZ_ && (this.SetSelected(!!this.BuffData?.IsSelected, !0), this.pZ_ =
+            this.BuffData?.IsSelected)
     }
 }
 exports.ShipTowerBuffItem = ShipTowerBuffItem;

@@ -12,10 +12,12 @@ class CloseSplineMove {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCloseSplineMove(e, t) {
-        return (t || new CloseSplineMove).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CloseSplineMove)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCloseSplineMove(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CloseSplineMove).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CloseSplineMove)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class CloseSplineMove {
         return e.endObject()
     }
     static createCloseSplineMove(e, t, i, s, o) {
-        return CloseSplineMove.startCloseSplineMove(e), CloseSplineMove.addType(e, t), CloseSplineMove.addTargetType(e, i), CloseSplineMove.addTarget(e, s), CloseSplineMove.addSplineEntityId(e, o), CloseSplineMove.endCloseSplineMove(e)
+        return CloseSplineMove.startCloseSplineMove(e), CloseSplineMove.addType(e, t), CloseSplineMove
+            .addTargetType(e, i), CloseSplineMove.addTarget(e, s), CloseSplineMove.addSplineEntityId(e, o),
+            CloseSplineMove.endCloseSplineMove(e)
     }
 }
 exports.CloseSplineMove = CloseSplineMove;

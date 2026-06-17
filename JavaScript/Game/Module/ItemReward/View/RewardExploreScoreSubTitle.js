@@ -20,17 +20,29 @@ class RewardExploreScoreSubTitle extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = new RewardExploreScoreSubTitleItem_1.RewardExploreScoreSubTitleItem,
-            e = (await e.CreateByActorAsync(this.GetItem(0).GetOwner()), this.RUl.push(e), new RewardExploreScoreSubTitleItem_1.RewardExploreScoreSubTitleItem),
-            e = (await e.CreateByActorAsync(this.GetItem(1).GetOwner()), this.RUl.push(e), new RewardExploreScoreSubTitleItem_1.RewardExploreScoreSubTitleItem),
-            e = (await e.CreateByActorAsync(this.GetItem(2).GetOwner()), this.UUl.push(e), new RewardExploreScoreSubTitleItem_1.RewardExploreScoreSubTitleItem);
-        await e.CreateByActorAsync(this.GetItem(3).GetOwner()), this.UUl.push(e), this.Lyn = new NewRecordItem, await this.Lyn.CreateByActorAsync(this.GetItem(4).GetOwner()), this.Lyn.SetActive(!0)
+            e = (await e.CreateByActorAsync(this.GetItem(0)
+                    .GetOwner()), this.RUl.push(e), new RewardExploreScoreSubTitleItem_1
+                .RewardExploreScoreSubTitleItem),
+            e = (await e.CreateByActorAsync(this.GetItem(1)
+                    .GetOwner()), this.RUl.push(e), new RewardExploreScoreSubTitleItem_1
+                .RewardExploreScoreSubTitleItem),
+            e = (await e.CreateByActorAsync(this.GetItem(2)
+                    .GetOwner()), this.UUl.push(e), new RewardExploreScoreSubTitleItem_1
+                .RewardExploreScoreSubTitleItem);
+        await e.CreateByActorAsync(this.GetItem(3)
+            .GetOwner()), this.UUl.push(e), this.Lyn = new NewRecordItem, await this.Lyn.CreateByActorAsync(
+            this.GetItem(4)
+            .GetOwner()), this.Lyn.SetActive(!0)
     }
     RefreshData(e) {
         let t = 0,
             i = 0;
         for (const r of e.ItemList) {
             var s;
-            0 === r.Belong ? t < this.RUl.length && ((s = this.RUl[t++]).SetUiActive(!0), s.RefreshText(r)) : 1 === r.Belong && i < this.UUl.length && ((s = this.UUl[i++]).SetUiActive(!0), s.RefreshText(r))
+            0 === r.Belong ? t < this.RUl.length && ((s = this.RUl[t++])
+                .SetUiActive(!0), s.RefreshText(r)) : 1 === r.Belong && i < this.UUl.length && ((s = this
+                    .UUl[i++])
+                .SetUiActive(!0), s.RefreshText(r))
         }
         this.Lyn?.Refresh(e)
     }
@@ -48,10 +60,12 @@ class NewRecordItem extends UiPanelBase_1.UiPanelBase {
         this.Dyn(e), this.Dfi(e.IfNewRecord)
     }
     Dyn(e) {
-        this.GetText(1)?.SetText(e.FullScore.toString())
+        this.GetText(1)
+            ?.SetText(e.FullScore.toString())
     }
     Dfi(e) {
-        this.GetItem(2)?.SetUIActive(e)
+        this.GetItem(2)
+            ?.SetUIActive(e)
     }
 }
 //# sourceMappingURL=RewardExploreScoreSubTitle.js.map

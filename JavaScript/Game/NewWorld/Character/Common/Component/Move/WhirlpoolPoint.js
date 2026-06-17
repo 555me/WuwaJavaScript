@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
 class WhirlpoolPoint {
     constructor() {
-        this.xe = 0, this.ToLocation = Vector_1.Vector.Create(), this.BeginLocation = Vector_1.Vector.Create(), this.WI = !1, this.J7o = 0, this.H6 = 0, this.r1t = -1, this.dzo = 0, this.Hhf = !0, this.jhf = 0
+        this.xe = 0, this.ToLocation = Vector_1.Vector.Create(), this.BeginLocation = Vector_1.Vector.Create(), this
+            .WI = !1, this.J7o = 0, this.H6 = 0, this.r1t = -1, this.dzo = 0, this.Hhf = !0, this.jhf = 0
     }
     static GenId() {
         return WhirlpoolPoint.Czo++
@@ -23,7 +24,8 @@ class WhirlpoolPoint {
         return this.xe
     }
     Begin(t, i, s, h, e = -1, r = 0, n = !0, o = 0) {
-        this.xe = t, this.J7o = i, this.ToLocation.FromUeVector(s), this.BeginLocation.FromUeVector(h), this.WI = !0, this.H6 = 0, this.r1t = e, this.dzo = r, this.Hhf = n, this.jhf = o
+        this.xe = t, this.J7o = i, this.ToLocation.FromUeVector(s), this.BeginLocation.FromUeVector(h), this.WI = !
+            0, this.H6 = 0, this.r1t = e, this.dzo = r, this.Hhf = n, this.jhf = o
     }
     UpdateLocation(t) {
         this.ToLocation.FromUeVector(t)
@@ -52,5 +54,6 @@ class WhirlpoolPoint {
     GetNeedTagId() {
         return this.jhf
     }
-}(exports.WhirlpoolPoint = WhirlpoolPoint).Czo = 0;
+}(exports.WhirlpoolPoint = WhirlpoolPoint)
+.Czo = 0;
 //# sourceMappingURL=WhirlpoolPoint.js.map

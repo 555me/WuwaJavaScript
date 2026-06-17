@@ -24,7 +24,8 @@ class PopupTypeRightItem extends CommonPopViewBehaviourBase_1.CommonPopViewBase 
         ]
     }
     OnSetBackBtnShowState(e) {
-        this.GetButton(0).RootUIComp.SetUIActive(e)
+        this.GetButton(0)
+            .RootUIComp.SetUIActive(e)
     }
     OnSetCloseBtnInteractive(e) {}
     OnSetHelpButtonActive(e) {}
@@ -34,10 +35,12 @@ class PopupTypeRightItem extends CommonPopViewBehaviourBase_1.CommonPopViewBase 
         this.omu(e), this.nmu(!e)
     }
     omu(e) {
-        this.GetTexture(4)?.SetUIActive(e)
+        this.GetTexture(4)
+            ?.SetUIActive(e)
     }
     nmu(e) {
-        this.GetTexture(3)?.SetUIActive(e)
+        this.GetTexture(3)
+            ?.SetUIActive(e)
     }
 }
 exports.PopupTypeRightItem = PopupTypeRightItem;

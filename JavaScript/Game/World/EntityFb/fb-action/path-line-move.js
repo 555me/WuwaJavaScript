@@ -11,10 +11,12 @@ class PathLineMove {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPathLineMove(t, e) {
-        return (e || new PathLineMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PathLineMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPathLineMove(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PathLineMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PathLineMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class PathLineMove {
         return t.endObject()
     }
     static createPathLineMove(t, e, i, s, a) {
-        return PathLineMove.startPathLineMove(t), PathLineMove.addType(t, e), PathLineMove.addMaxOffsetDistance(t, i), PathLineMove.addIsOneWay(t, s), PathLineMove.addLayerVerticalLimit(t, a), PathLineMove.endPathLineMove(t)
+        return PathLineMove.startPathLineMove(t), PathLineMove.addType(t, e), PathLineMove.addMaxOffsetDistance(t,
+                i), PathLineMove.addIsOneWay(t, s), PathLineMove.addLayerVerticalLimit(t, a), PathLineMove
+            .endPathLineMove(t)
     }
 }
 exports.PathLineMove = PathLineMove;

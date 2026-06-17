@@ -24,9 +24,13 @@ class WheelTowerScoreLevelRuleView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.F_C = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), () => new WheelTowerScoreLevelTargetItem_1.WheelTowerScoreLevelTargetItem);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            .AMo), this.F_C = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this
+                .GetItem(3)
+                .GetOwner(), () => new WheelTowerScoreLevelTargetItem_1.WheelTowerScoreLevelTargetItem);
         var e = ModelManager_1.ModelManager.WheelTowerModel.GetScoreLevelList(),
-            e = (await this.F_C.RefreshByDataAsync(e), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode ? "WheelTowerModeTitle_Endless" : "WheelTowerModeTitle_Normal");
+            e = (await this.F_C.RefreshByDataAsync(e), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode ?
+                "WheelTowerModeTitle_Endless" : "WheelTowerModeTitle_Normal");
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e)
     }
 }

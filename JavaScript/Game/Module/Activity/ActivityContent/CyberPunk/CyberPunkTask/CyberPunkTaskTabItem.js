@@ -24,7 +24,10 @@ class CyberPunkTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, i) {
-        this.bD = t.TabId, this.GetItem(3)?.SetUIActive(e), this.GetExtendToggle(0)?.SetToggleStateForce(e ? 1 : 0), this.GetText(2)?.SetText(t.TabName), this.K8e()
+        this.bD = t.TabId, this.GetItem(3)
+            ?.SetUIActive(e), this.GetExtendToggle(0)
+            ?.SetToggleStateForce(e ? 1 : 0), this.GetText(2)
+            ?.SetText(t.TabName), this.K8e()
     }
     K8e() {
         var t = this.GetItem(4);
@@ -38,10 +41,13 @@ class CyberPunkTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Ovt()
     }
     SetRedDotVisible(t) {
-        this.GetItem(4)?.SetUIActive(t)
+        this.GetItem(4)
+            ?.SetUIActive(t)
     }
     SetSelected(t, e = !1) {
-        this.GetItem(3)?.SetUIActive(t), this.GetExtendToggle(0)?.SetToggleStateForce(t ? 1 : 0), e && this.OnTabClickCallback?.(this.bD, this)
+        this.GetItem(3)
+            ?.SetUIActive(t), this.GetExtendToggle(0)
+            ?.SetToggleStateForce(t ? 1 : 0), e && this.OnTabClickCallback?.(this.bD, this)
     }
     GetTabId() {
         return this.bD

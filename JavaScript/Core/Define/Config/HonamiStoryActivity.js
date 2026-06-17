@@ -36,13 +36,16 @@ class HonamiStoryActivity {
         return GameUtils_1.GameUtils.ConvertToArray(this.mainlineinstidLength(), this.mainlineinstid, this)
     }
     get MainLineInstIdUnlock() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.mainlineinstidunlockLength(), this.mainlineinstidunlockKey, this.mainlineinstidunlockValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.mainlineinstidunlockLength(), this.mainlineinstidunlockKey,
+            this.mainlineinstidunlockValue, this)
     }
     mainlineinstidunlockKey(t) {
-        return this.mainlineinstidunlock(t)?.key()
+        return this.mainlineinstidunlock(t)
+            ?.key()
     }
     mainlineinstidunlockValue(t) {
-        return this.mainlineinstidunlock(t)?.value()
+        return this.mainlineinstidunlock(t)
+            ?.value()
     }
     get AreaInstId() {
         return this.areainstid()
@@ -147,7 +150,8 @@ class HonamiStoryActivity {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsHonamiStoryActivity(t, i) {
-        return (i || new HonamiStoryActivity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new HonamiStoryActivity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     activityid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -194,14 +198,17 @@ class HonamiStoryActivity {
     }
     mainlineinstidArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetMainlineinstidunlockAt(t, i) {
         return this.mainlineinstidunlock(t)
     }
     mainlineinstidunlock(t, i) {
         var e = this.J7.__offset(this.z7, 22);
-        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     mainlineinstidunlockLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -234,7 +241,8 @@ class HonamiStoryActivity {
     toptowervarname(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     limitshopid() {
         var t = this.J7.__offset(this.z7, 38);
@@ -319,7 +327,8 @@ class HonamiStoryActivity {
     towername(t) {
         var i = this.J7.__offset(this.z7, 78),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     shopfuncid() {
         var t = this.J7.__offset(this.z7, 80);

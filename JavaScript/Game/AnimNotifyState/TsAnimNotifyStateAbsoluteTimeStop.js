@@ -12,11 +12,13 @@ class TsAnimNotifyStateAbsoluteTimeStop extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(t, e, s) {
         t = t.GetOwner();
-        return this.bRestartWithReplay = !0, t instanceof TsBaseCharacter_1.default && (SkillUtils_1.SkillUtils.BeginAbsoluteTimeStop(t.EntityId, s, this.是否冻结移动效果), !0)
+        return this.bRestartWithReplay = !0, t instanceof TsBaseCharacter_1.default && (SkillUtils_1.SkillUtils
+            .BeginAbsoluteTimeStop(t.EntityId, s, this.是否冻结移动效果), !0)
     }
     K2_NotifyEnd(t, e) {
         t = t?.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (SkillUtils_1.SkillUtils.EndAbsoluteTimeStop(t.EntityId), !0)
+        return t instanceof TsBaseCharacter_1.default && (SkillUtils_1.SkillUtils.EndAbsoluteTimeStop(t
+            .EntityId), !0)
     }
     GetNotifyName() {
         return "动画和子弹冻结"

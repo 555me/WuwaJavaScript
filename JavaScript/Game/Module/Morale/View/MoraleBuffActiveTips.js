@@ -27,14 +27,23 @@ class MoraleBuffActiveTips extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        this.ShowBuffList = ModelManager_1.ModelManager.MoraleModel.BuffActiveTipsList, this.GetItem(3)?.SetUIActive(!0), this.GetItem(5)?.SetUIActive(!0), this.GetItem(4)?.SetUIActive(!1)
+        this.ShowBuffList = ModelManager_1.ModelManager.MoraleModel.BuffActiveTipsList, this.GetItem(3)
+            ?.SetUIActive(!0), this.GetItem(5)
+            ?.SetUIActive(!0), this.GetItem(4)
+            ?.SetUIActive(!1)
     }
     OnBeforeShow() {
         this.UpdateData()
     }
     UpdateData() {
         var t;
-        this.CurShowInfo = this.ShowBuffList.shift(), this.CurShowInfo ? (this.TipCountDown = ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleBuffShowTime(), (t = ModelManager_1.ModelManager.MoraleModel.BuffMap.get(this.CurShowInfo.BuffId)) ? (this.GetText(1).ShowTextNew(t.Config.BuffName), this.GetText(2).ShowTextNew(t.Config.BuffDescDetail), this.UpdateState()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "buffData is not find", ["buffId", this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "buffData show is finish"), this.CloseMe())
+        this.CurShowInfo = this.ShowBuffList.shift(), this.CurShowInfo ? (this.TipCountDown = ConfigManager_1
+            .ConfigManager.MoraleConfig.GetMoraleBuffShowTime(), (t = ModelManager_1.ModelManager
+                .MoraleModel.BuffMap.get(this.CurShowInfo.BuffId)) ? (this.GetText(1)
+                .ShowTextNew(t.Config.BuffName), this.GetText(2)
+                .ShowTextNew(t.Config.BuffDescDetail), this.UpdateState()) : Log_1.Log.CheckDebug() && Log_1
+            .Log.Debug("Morale", 69, "buffData is not find", ["buffId", this.CurShowInfo.BuffId])) : (Log_1
+            .Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "buffData show is finish"), this.CloseMe())
     }
     UpdateState() {
         switch (this.CurShowInfo.State) {
@@ -49,19 +58,24 @@ class MoraleBuffActiveTips extends UiTickViewBase_1.UiTickViewBase {
         }
     }
     SetStateActive() {
-        this.rWi(!1), this._iu("Morale_title_24"), this.uiu("SP_ItemNewBg"), this.ciu(9), this.diu(!1), this.miu(!1)
+        this.rWi(!1), this._iu("Morale_title_24"), this.uiu("SP_ItemNewBg"), this.ciu(9), this.diu(!1), this
+            .miu(!1)
     }
     SetStateTempActive() {
-        this.rWi(!0), this._iu("Morale_title_25"), this.uiu("SP_ItemNewBg"), this.ciu(9), this.diu(!1), this.miu(!1)
+        this.rWi(!0), this._iu("Morale_title_25"), this.uiu("SP_ItemNewBg"), this.ciu(9), this.diu(!1), this
+            .miu(!1)
     }
     SetStateNotActive() {
-        this.rWi(!1), this._iu("Morale_title_26"), this.uiu("SP_InvalidationBg"), this.ciu(10), this.diu(!0), this.miu(!0)
+        this.rWi(!1), this._iu("Morale_title_26"), this.uiu("SP_InvalidationBg"), this.ciu(10), this.diu(!0),
+            this.miu(!0)
     }
     rWi(t) {
-        this.GetItem(7).SetUIActive(t)
+        this.GetItem(7)
+            .SetUIActive(t)
     }
     _iu(t) {
-        this.GetText(8)?.ShowTextNew(t)
+        this.GetText(8)
+            ?.ShowTextNew(t)
     }
     uiu(t) {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t),
@@ -69,10 +83,12 @@ class MoraleBuffActiveTips extends UiTickViewBase_1.UiTickViewBase {
         this.SetSpriteByPath(t, i, !1)
     }
     ciu(t) {
-        for (const i of [9, 10]) this.GetItem(i).SetUIActive(i === t)
+        for (const i of [9, 10]) this.GetItem(i)
+            .SetUIActive(i === t)
     }
     diu(t) {
-        this.GetItem(11).SetUIActive(t)
+        this.GetItem(11)
+            .SetUIActive(t)
     }
     miu(t) {
         var i = this.GetText(1);
@@ -82,7 +98,8 @@ class MoraleBuffActiveTips extends UiTickViewBase_1.UiTickViewBase {
         this.TipCountDown <= 0 || (this.TipCountDown -= t, this.TipCountDown <= 0 && this.fiu())
     }
     fiu() {
-        0 < this.ShowBuffList.length ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "刷新下个Buff数据"), this.s9_()) : this.CloseMe()
+        0 < this.ShowBuffList.length ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "刷新下个Buff数据"),
+            this.s9_()) : this.CloseMe()
     }
     async s9_() {
         await this.PlaySequenceAsync("Close"), this.PlaySequence("Start"), this.UpdateData()

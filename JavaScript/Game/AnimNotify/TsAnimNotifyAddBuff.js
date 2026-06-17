@@ -19,7 +19,8 @@ class TsAnimNotifyAddBuff extends TsAnimNotifyBase_1.default {
                 t = e?.GetComponent(0),
                 e = e.GetComponent(188);
             if (!e) return !0;
-            if (!e.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController.CloseMonsterServerLogic) return !0;
+            if (!e.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController
+                .CloseMonsterServerLogic) return !0;
             if (t.IsRole() && !e.HasBuffAuthority()) return !0;
             t = e.CreateAnimNotifyContent(r.GetName(), this.exportIndex);
             e.AddBuff(Number(this.BuffId), {

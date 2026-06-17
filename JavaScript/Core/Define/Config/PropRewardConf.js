@@ -19,10 +19,12 @@ class PropRewardConf {
         return GameUtils_1.GameUtils.ConvertToMap(this.tipsLength(), this.tipsKey, this.tipsValue, this)
     }
     tipsKey(t) {
-        return this.tips(t)?.key()
+        return this.tips(t)
+            ?.key()
     }
     tipsValue(t) {
-        return this.tips(t)?.value()
+        return this.tips(t)
+            ?.value()
     }
     get IsFormation() {
         return this.isformation()
@@ -31,7 +33,8 @@ class PropRewardConf {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsPropRewardConf(t, i) {
-        return (i || new PropRewardConf).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PropRewardConf)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -42,7 +45,8 @@ class PropRewardConf {
     }
     props(t, i) {
         var s = this.J7.__offset(this.z7, 6);
-        return s ? (i || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     propsLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -53,7 +57,8 @@ class PropRewardConf {
     }
     tips(t, i) {
         var s = this.J7.__offset(this.z7, 8);
-        return s ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicStringInt_1.DicStringInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     tipsLength() {
         var t = this.J7.__offset(this.z7, 8);

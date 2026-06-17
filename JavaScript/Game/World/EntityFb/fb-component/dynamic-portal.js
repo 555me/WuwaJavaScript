@@ -12,10 +12,12 @@ class DynamicPortal {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsDynamicPortal(t, r) {
-        return (r || new DynamicPortal).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new DynamicPortal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDynamicPortal(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new DynamicPortal).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new DynamicPortal)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class DynamicPortal {
     }
     renderConfig(t) {
         var r = this.bb.__offset(this.bb_pos, 8);
-        return r ? (t || new portal_render_config_js_1.PortalRenderConfig).__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
+        return r ? (t || new portal_render_config_js_1.PortalRenderConfig)
+            .__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
     }
     static startDynamicPortal(t) {
         t.startObject(3)

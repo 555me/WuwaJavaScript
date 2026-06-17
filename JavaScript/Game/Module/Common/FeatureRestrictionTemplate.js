@@ -16,7 +16,8 @@ class FeatureRestrictionTemplate {
     }
     CNn() {
         let e = 0;
-        return (ConfigManager_1.ConfigManager.CommonConfig?.GetPioneerFlag() || ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfPioneer()) && (e |= 8), e
+        return (ConfigManager_1.ConfigManager.CommonConfig?.GetPioneerFlag() || ControllerHolder_1.ControllerHolder
+            .KuroSdkController.CheckIfPioneer()) && (e |= 8), e
     }
     gNn() {
         return 0
@@ -41,7 +42,9 @@ class FeatureRestrictionTemplate {
     }
     static get TemplateForPioneerClient() {
         var e;
-        return FeatureRestrictionTemplate.fNn || ((e = new FeatureRestrictionTemplate(0)).mNn(8), FeatureRestrictionTemplate.fNn = e)
+        return FeatureRestrictionTemplate.fNn || ((e = new FeatureRestrictionTemplate(0))
+            .mNn(8), FeatureRestrictionTemplate.fNn = e)
     }
-}(exports.FeatureRestrictionTemplate = FeatureRestrictionTemplate).fNn = void 0;
+}(exports.FeatureRestrictionTemplate = FeatureRestrictionTemplate)
+.fNn = void 0;
 //# sourceMappingURL=FeatureRestrictionTemplate.js.map

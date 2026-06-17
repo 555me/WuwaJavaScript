@@ -33,7 +33,22 @@ class InstanceDungeonEntranceConfig extends ConfigBase_1.ConfigBase {
         return this.MXa
     }
     OnInit() {
-        return this.hhi.set(1, new InstanceDungeonEntranceFlowNormal_1.InstanceDungeonEntranceFlowNormal), this.hhi.set(2, new InstanceDungeonEntranceFlowSkipEditFormation_1.InstanceDungeonEntranceFlowSkipEditFormation), this.hhi.set(6, new InstanceDungeonEntranceFlowRoguelike_1.InstanceDungeonEntranceFlowRoguelike), this.hhi.set(8, new InstanceDungeonEntranceFlowTowerDefence_1.InstanceDungeonEntranceFlowTowerDefense), this.hhi.set(9, new InstanceDungeonEntranceFlowAttached_1.InstanceDungeonEntranceFlowAttached), this.hhi.set(10, new InstanceDungeonEntranceFlowFarmGold_1.InstanceDungeonEntranceFlowFarmGold), this.hhi.set(12, new InstanceDungeonEntranceFlowMowingRisk_1.InstanceDungeonEntranceFlowMowingRisk), this.hhi.set(13, new InstanceDungeonEntranceFlowAbyss_1.InstanceDungeonEntranceFlowAbyss), this.hhi.set(15, new InstanceDungeonEntranceFlowTrapDefense_1.InstanceDungeonEntranceFlowTrapDefense), this.hhi.set(16, new InstanceDungeonEntranceFlowLordGym_1.InstanceDungeonEntranceFlowLordGym), this.hhi.set(18, new InstanceDungeonEntranceFlowAdamSmasher_1.InstanceDungeonEntranceFlowAdamSmasher), this.hhi.set(20, new InstanceDungeonEntranceFlowLordGymFirst_1.InstanceDungeonEntranceFlowLordGymFirst), this.hhi.set(21, new InstanceDungeonEntranceFlowLordGymSecond_1.InstanceDungeonEntranceFlowLordGymSecond), this.hhi.set(19, new InstanceDungeonEntranceFlowLordGymThird5_1.InstanceDungeonEntranceFlowLordGymThird5), !0
+        return this.hhi.set(1, new InstanceDungeonEntranceFlowNormal_1.InstanceDungeonEntranceFlowNormal), this
+            .hhi.set(2, new InstanceDungeonEntranceFlowSkipEditFormation_1
+                .InstanceDungeonEntranceFlowSkipEditFormation), this.hhi.set(6,
+                new InstanceDungeonEntranceFlowRoguelike_1.InstanceDungeonEntranceFlowRoguelike), this.hhi.set(
+                8, new InstanceDungeonEntranceFlowTowerDefence_1.InstanceDungeonEntranceFlowTowerDefense), this
+            .hhi.set(9, new InstanceDungeonEntranceFlowAttached_1.InstanceDungeonEntranceFlowAttached), this.hhi
+            .set(10, new InstanceDungeonEntranceFlowFarmGold_1.InstanceDungeonEntranceFlowFarmGold), this.hhi
+            .set(12, new InstanceDungeonEntranceFlowMowingRisk_1.InstanceDungeonEntranceFlowMowingRisk), this
+            .hhi.set(13, new InstanceDungeonEntranceFlowAbyss_1.InstanceDungeonEntranceFlowAbyss), this.hhi.set(
+                15, new InstanceDungeonEntranceFlowTrapDefense_1.InstanceDungeonEntranceFlowTrapDefense), this
+            .hhi.set(16, new InstanceDungeonEntranceFlowLordGym_1.InstanceDungeonEntranceFlowLordGym), this.hhi
+            .set(18, new InstanceDungeonEntranceFlowAdamSmasher_1.InstanceDungeonEntranceFlowAdamSmasher), this
+            .hhi.set(20, new InstanceDungeonEntranceFlowLordGymFirst_1.InstanceDungeonEntranceFlowLordGymFirst),
+            this.hhi.set(21, new InstanceDungeonEntranceFlowLordGymSecond_1
+                .InstanceDungeonEntranceFlowLordGymSecond), this.hhi.set(19,
+                new InstanceDungeonEntranceFlowLordGymThird5_1.InstanceDungeonEntranceFlowLordGymThird5), !0
     }
     GetConfig(n) {
         var e = InstanceDungeonEntranceById_1.configInstanceDungeonEntranceById.GetConfig(n);
@@ -41,54 +56,71 @@ class InstanceDungeonEntranceConfig extends ConfigBase_1.ConfigBase {
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "获取副本入口配置错误", ["id", n])
     }
     GetInstanceDungeonEntranceFlowId(n) {
-        let e = this.GetConfig(n)?.FlowId;
-        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "获取副本入口流程错误", ["flowId", e]), e = 1), e
+        let e = this.GetConfig(n)
+            ?.FlowId;
+        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "获取副本入口流程错误", ["flowId",
+            e]), e = 1), e
     }
     GetInstanceDungeonEntranceFlow(n) {
-        let e = this.GetConfig(n)?.FlowId;
-        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "获取副本入口流程错误", ["flowId", e]), e = 1), this.hhi.get(e)
+        let e = this.GetConfig(n)
+            ?.FlowId;
+        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 16, "获取副本入口流程错误", ["flowId",
+            e]), e = 1), this.hhi.get(e)
     }
     OnEditBattleViewClose() {
         for (var [, n] of this.hhi) n.OnEditBattleViewClose()
     }
     GetEntranceIdByMarkId(n) {
-        return this.GetEntranceMarkIdMap().get(n) ?? 0
+        return this.GetEntranceMarkIdMap()
+            .get(n) ?? 0
     }
     CheckMarkIdLinkDungeonEntrance(n) {
         return 0 < this.GetEntranceIdByMarkId(n)
     }
     CheckMarkIdIsTowerEntrance(n) {
-        var n = this.GetEntranceMarkIdMap().get(n);
-        return !!n && (4 === (n = this.GetConfig(n))?.FlowId || 3 === n?.FlowId || 5 === n?.FlowId)
+        var n = this.GetEntranceMarkIdMap()
+            .get(n);
+        return !!n && (4 === (n = this.GetConfig(n))
+            ?.FlowId || 3 === n?.FlowId || 5 === n?.FlowId)
     }
     CheckMarkIdIsShipTowerEntrance(n) {
-        n = this.GetEntranceMarkIdMap().get(n);
-        return !!n && 11 === this.GetConfig(n)?.FlowId
+        n = this.GetEntranceMarkIdMap()
+            .get(n);
+        return !!n && 11 === this.GetConfig(n)
+            ?.FlowId
     }
     CheckMarkIdIsRoguelike(n) {
-        n = this.GetEntranceMarkIdMap().get(n);
-        return !!n && 6 === this.GetConfig(n)?.FlowId
+        n = this.GetEntranceMarkIdMap()
+            .get(n);
+        return !!n && 6 === this.GetConfig(n)
+            ?.FlowId
     }
     CheckMarkIdIsRogueRes(n) {
-        n = this.GetEntranceMarkIdMap().get(n);
-        return !!n && 14 === this.GetConfig(n)?.FlowId
+        n = this.GetEntranceMarkIdMap()
+            .get(n);
+        return !!n && 14 === this.GetConfig(n)
+            ?.FlowId
     }
     CheckInstanceIdIsTowerDefense(n) {
         n = this.SXa.get(n);
         return !!n && 8 === n.FlowId
     }
     CheckMarkIdIsWheelTower(n) {
-        n = this.GetEntranceMarkIdMap().get(n);
-        return !!n && 17 === this.GetConfig(n)?.FlowId
+        n = this.GetEntranceMarkIdMap()
+            .get(n);
+        return !!n && 17 === this.GetConfig(n)
+            ?.FlowId
     }
     GetEntranceIdByInstanceId(n) {
         var e = this.SXa.get(n);
-        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 64, "未找到副本入口，请检查副本表配置，instanceId: " + n), 0) : e.Id
+        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 64,
+            "未找到副本入口，请检查副本表配置，instanceId: " + n), 0) : e.Id
     }
     GetEntranceMarkIdMap() {
         if (!this.lhi) {
             this.lhi = new Map;
-            for (const n of InstanceDungeonEntranceAll_1.configInstanceDungeonEntranceAll.GetConfigList()) n.MarkId && this.lhi.set(n.MarkId, n.Id)
+            for (const n of InstanceDungeonEntranceAll_1.configInstanceDungeonEntranceAll.GetConfigList()) n
+                .MarkId && this.lhi.set(n.MarkId, n.Id)
         }
         return this.lhi
     }

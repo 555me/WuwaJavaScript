@@ -25,19 +25,23 @@ class DeckBuilderQuicklyBuildView extends UiViewBase_1.UiViewBase {
                 i = (e.FunctionMap.set(2, () => {
                     var e = this.DeckLayout.GetSelectedGridIndex();
                     e < 0 || (e = this.DeckList[e], this.Pe?.ConfirmCallback(e), this.CloseMe())
-                }), ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.Pe.ActivityId));
+                }), ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.Pe
+                    .ActivityId));
             PhantomArenaController_1.PhantomArenaController.OpenPhantomArenaConfirmBoxView(e, i)
         }, this.bK1 = () => {
             var e, i = this.DeckLayout.GetSelectedGridIndex();
             i < 0 || (i = {
-                DeckInfo: this.DeckList[i],
-                ShowLocked: !0,
-                ActivityId: this.Pe.ActivityId
-            }, e = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.Pe.ActivityId) ? "PhantomArenaDeckDetailViewNew" : "PhantomArenaDeckDetailView", UiManager_1.UiManager.OpenView(e, i))
+                    DeckInfo: this.DeckList[i],
+                    ShowLocked: !0,
+                    ActivityId: this.Pe.ActivityId
+                }, e = ModelManager_1.ModelManager.PhantomArenaModel.IsNewPhantomArenaActivity(this.Pe
+                    .ActivityId) ? "PhantomArenaDeckDetailViewNew" : "PhantomArenaDeckDetailView",
+                UiManager_1.UiManager.OpenView(e, i))
         }, this.PV1 = e => {
-            this.DeckLayout.GetLayoutItemList().forEach(e => {
-                e.RefreshCountText()
-            })
+            this.DeckLayout.GetLayoutItemList()
+                .forEach(e => {
+                    e.RefreshCountText()
+                })
         }
     }
     OnRegisterComponent() {
@@ -58,7 +62,9 @@ class DeckBuilderQuicklyBuildView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomArenaCardUnlock, this.PV1)
     }
     async OnBeforeStartAsync() {
-        this.Pe = this.OpenParam, this.DeckLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.M61, this.GetItem(1).GetOwner());
+        this.Pe = this.OpenParam, this.DeckLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0),
+            this.M61, this.GetItem(1)
+            .GetOwner());
         var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetQuicklyBuildDeckList(this.Pe.ActivityId);
         this.DeckList.length = 0;
         for (const t of e) {
@@ -71,7 +77,9 @@ class DeckBuilderQuicklyBuildView extends UiViewBase_1.UiViewBase {
         this.DeckLayout.SelectGridProxy(e)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        return e && 0 !== e.length && "Group" === e[0] && (e = Number(e[1]), e = this.DeckLayout?.GetLayoutItemByIndex(e)?.GetRootItem()) ? [e, e] : void 0
+        return e && 0 !== e.length && "Group" === e[0] && (e = Number(e[1]), e = this.DeckLayout
+            ?.GetLayoutItemByIndex(e)
+            ?.GetRootItem()) ? [e, e] : void 0
     }
 }
 exports.DeckBuilderQuicklyBuildView = DeckBuilderQuicklyBuildView;

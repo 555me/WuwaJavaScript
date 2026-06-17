@@ -11,7 +11,8 @@ class FbCheckClimb {
         if (t) return new FbCheckClimb(t)
     }
     get Direction() {
-        return this.tdh || (this.tdh = !0, this.idh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.direction())), this.idh
+        return this.tdh || (this.tdh = !0, this.idh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .direction())), this.idh
     }
     get Distance() {
         return this.rdh || (this.rdh = !0, this.odh = this.FbDataInternal.distance()), this.odh

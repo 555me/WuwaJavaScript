@@ -12,10 +12,12 @@ class FbCameraData {
         if (t) return new FbCameraData(t)
     }
     get Camera() {
-        return this.Ygh || (this.Ygh = !0, this.zgh = FbFlowTemplateMode_1.FbFlowTemplateMode.Create(this.FbDataInternal.camera())), this.zgh
+        return this.Ygh || (this.Ygh = !0, this.zgh = FbFlowTemplateMode_1.FbFlowTemplateMode.Create(this
+            .FbDataInternal.camera())), this.zgh
     }
     get CameraAnim() {
-        return this.Jgh || (this.Jgh = !0, this.Zgh = FbSetCameraAnim_1.FbSetCameraAnim.Create(this.FbDataInternal.cameraAnim())), this.Zgh
+        return this.Jgh || (this.Jgh = !0, this.Zgh = FbSetCameraAnim_1.FbSetCameraAnim.Create(this.FbDataInternal
+            .cameraAnim())), this.Zgh
     }
 }
 exports.FbCameraData = FbCameraData;

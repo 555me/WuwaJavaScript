@@ -10,7 +10,8 @@ class OpenRacingBetsGamePlayViewCommand extends RacingBetsCommandBase_1.RacingBe
         super(...arguments), this.CommandType = 51
     }
     async OnExecute() {
-        await UiManager_1.UiManager.OpenViewAsync("RacingBetsGamePlayView"), UiSceneDangoActorManager_1.UiSceneDangoActorManager.SetAllActorVisible(!1)
+        await UiManager_1.UiManager.OpenViewAsync("RacingBetsGamePlayView"), UiSceneDangoActorManager_1
+            .UiSceneDangoActorManager.SetAllActorVisible(!1)
     }
     LogInfo() {
         return "OpenRacingBetsGamePlayViewCommand"

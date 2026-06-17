@@ -9,7 +9,18 @@ const UE = require("ue"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 class BulletDataBase {
     constructor(t) {
-        this.$Vo = void 0, this.YVo = void 0, this.JVo = void 0, this.lGl = !1, this.hGl = void 0, this.zVo = void 0, this.ZVo = void 0, this.e6o = void 0, this.t6o = void 0, this.i6o = void 0, this.o6o = void 0, this.r6o = void 0, this.n6 = void 0, this.IsOversizeForTrace = !1, this.kJ = void 0, this.n6o = void 0, this.s6o = 0, this.a6o = !1, this.h6o = void 0, this.l6o = !1, this._6o = "", this.BulletCamp = void 0, this.u6o = void 0, this.c6o = void 0, this.m6o = void 0, this.d6o = 0, this.C6o = !1, this.g6o = void 0, this.f6o = void 0, this.p6o = !1, this.v6o = void 0, this.M6o = !1, this._Gl = void 0, this.uGl = !1, this.E6o = void 0, this.S6o = void 0, this.y6o = void 0, this.I6o = void 0, this.T6o = !1, this.L6o = void 0, this.Huc = void 0, this.D6o = void 0, this.R6o = void 0, this.Ptc = void 0, this.U6o = void 0, this.A6o = void 0, this.P6o = void 0, this.x6o = void 0, this.w6o = void 0, this.B6o = void 0, this.b6o = !1, this.cGl = void 0, this.mGl = !1, this.q6o = void 0, this.G6o = 0, this.N6o = !1, this.O6o = void 0, this.iSa = void 0, this.HitActorTypeInternal = void 0, this._au = void 0, this.qLg = void 0, this.Pe = t
+        this.$Vo = void 0, this.YVo = void 0, this.JVo = void 0, this.lGl = !1, this.hGl = void 0, this.zVo =
+            void 0, this.ZVo = void 0, this.e6o = void 0, this.t6o = void 0, this.i6o = void 0, this.o6o = void 0,
+            this.r6o = void 0, this.n6 = void 0, this.IsOversizeForTrace = !1, this.kJ = void 0, this.n6o = void 0,
+            this.s6o = 0, this.a6o = !1, this.h6o = void 0, this.l6o = !1, this._6o = "", this.BulletCamp = void 0,
+            this.u6o = void 0, this.c6o = void 0, this.m6o = void 0, this.d6o = 0, this.C6o = !1, this.g6o = void 0,
+            this.f6o = void 0, this.p6o = !1, this.v6o = void 0, this.M6o = !1, this._Gl = void 0, this.uGl = !1,
+            this.E6o = void 0, this.S6o = void 0, this.y6o = void 0, this.I6o = void 0, this.T6o = !1, this.L6o =
+            void 0, this.Huc = void 0, this.D6o = void 0, this.R6o = void 0, this.Ptc = void 0, this.U6o = void 0,
+            this.A6o = void 0, this.P6o = void 0, this.x6o = void 0, this.w6o = void 0, this.B6o = void 0, this
+            .b6o = !1, this.cGl = void 0, this.mGl = !1, this.q6o = void 0, this.G6o = 0, this.N6o = !1, this.O6o =
+            void 0, this.iSa = void 0, this.HitActorTypeInternal = void 0, this._au = void 0, this.qLg = void 0,
+            this.Pe = t
     }
     get IgnoreGradient() {
         return void 0 === this.$Vo && (this.$Vo = this.Pe.不适配坡度), this.$Vo
@@ -68,7 +79,8 @@ class BulletDataBase {
     }
     k6o() {
         var t;
-        this.a6o || (this.a6o = !0, (t = this.Pe.命中判定Tag)?.TagName !== StringUtils_1.NONE_STRING ? this.s6o = t.TagId : this.s6o = 0)
+        this.a6o || (this.a6o = !0, (t = this.Pe.命中判定Tag)
+            ?.TagName !== StringUtils_1.NONE_STRING ? this.s6o = t.TagId : this.s6o = 0)
     }
     get HitType() {
         return void 0 === this.h6o && (this.h6o = this.Pe.命中判定类型), this.h6o
@@ -78,7 +90,8 @@ class BulletDataBase {
     }
     F6o() {
         var t;
-        this.l6o || (this.l6o = !0, this._6o = this.Pe.命中判定类型预设.ToAssetPathName(), 0 < this._6o?.length && (t = ResourceSystem_1.ResourceSystem.Load(this._6o, UE.BulletCampType_C), this.BulletCamp = t?.阵营))
+        this.l6o || (this.l6o = !0, this._6o = this.Pe.命中判定类型预设.ToAssetPathName(), 0 < this._6o?.length && (t =
+            ResourceSystem_1.ResourceSystem.Load(this._6o, UE.BulletCampType_C), this.BulletCamp = t?.阵营))
     }
     get RelativeDirection() {
         return void 0 === this.u6o && (this.u6o = this.Pe.子弹受击方向), this.u6o
@@ -94,7 +107,8 @@ class BulletDataBase {
     }
     V6o() {
         var t;
-        this.C6o || (this.C6o = !0, (t = this.Pe.子弹标签)?.TagName !== StringUtils_1.NONE_STRING ? this.d6o = t.TagId : this.d6o = 0)
+        this.C6o || (this.C6o = !0, (t = this.Pe.子弹标签)
+            ?.TagName !== StringUtils_1.NONE_STRING ? this.d6o = t.TagId : this.d6o = 0)
     }
     get BornRequireTagIds() {
         return this.H6o(), this.g6o
@@ -225,7 +239,8 @@ class BulletDataBase {
     }
     j6o() {
         var t;
-        this.N6o || (this.N6o = !0, (t = this.Pe.禁止命中Tag)?.TagName !== StringUtils_1.NONE_STRING ? this.G6o = t.TagId : this.G6o = 0)
+        this.N6o || (this.N6o = !0, (t = this.Pe.禁止命中Tag)
+            ?.TagName !== StringUtils_1.NONE_STRING ? this.G6o = t.TagId : this.G6o = 0)
     }
     get DebugShowProgress() {
         return void 0 === this.O6o && (this.O6o = this.Pe.Debug显示子弹进度), this.O6o
@@ -234,7 +249,8 @@ class BulletDataBase {
         return void 0 === this.iSa && (this.iSa = this.Pe.大范围子弹对场景物件生效), this.iSa
     }
     get HitActorType() {
-        return void 0 === this.HitActorTypeInternal && (this.HitActorTypeInternal = this.Pe.命中实体类型), this.HitActorTypeInternal
+        return void 0 === this.HitActorTypeInternal && (this.HitActorTypeInternal = this.Pe.命中实体类型), this
+            .HitActorTypeInternal
     }
     get BigRangeSearchType() {
         return void 0 === this._au && (this._au = this.Pe.大范围子弹检测方式), this._au
@@ -245,7 +261,10 @@ class BulletDataBase {
     Preload() {
         this.F6o(), this.H6o(), this.k6o(), this.j6o();
         this.CenterOffset;
-        return this.Interval, this.ShareCounter, this.BornPosition, this.BornPositionStandard, this.BornPositionRandom, this.Size, this.Rotator, this.HitType, this.Shape, this.TagId, this.Duration, this.CollisionActiveDelay, this.CollisionActiveDuration, this.SyncType, this.BornDistLimit, this.HitActorType, !0
+        return this.Interval, this.ShareCounter, this.BornPosition, this.BornPositionStandard, this
+            .BornPositionRandom, this.Size, this.Rotator, this.HitType, this.Shape, this.TagId, this.Duration, this
+            .CollisionActiveDelay, this.CollisionActiveDuration, this.SyncType, this.BornDistLimit, this
+            .HitActorType, !0
     }
 }
 exports.BulletDataBase = BulletDataBase;

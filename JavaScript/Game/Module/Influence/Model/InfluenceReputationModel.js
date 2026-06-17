@@ -18,12 +18,15 @@ class InfluenceReputationModel extends ModelBase_1.ModelBase {
     SetInfluenceInfoList(e) {
         for (const t of e) {
             var n = this.Xni.get(t.y9n);
-            n ? (n.SetRelation(t.Cws), n.SetReceiveReward(t.I9n)) : this.Xni.set(t.y9n, new InfluenceInstance_1.InfluenceInstance(t.y9n, t.I9n, t.Cws)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotInfluence, t.y9n)
+            n ? (n.SetRelation(t.Cws), n.SetReceiveReward(t.I9n)) : this.Xni.set(t.y9n, new InfluenceInstance_1
+                .InfluenceInstance(t.y9n, t.I9n, t.Cws)), EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.RedDotInfluence, t.y9n)
         }
     }
     UpdateInfluenceRewardIndex(e, n) {
         var t = this.Xni.get(e);
-        return t ? (t.SetReceiveReward(n), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("InfluenceReputation", 10, "奖励获取有问题,当前客户端没有该势力数据", ["Id", e]), !1)
+        return t ? (t.SetReceiveReward(n), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error(
+            "InfluenceReputation", 10, "奖励获取有问题,当前客户端没有该势力数据", ["Id", e]), !1)
     }
     GetInfluenceInstance(e) {
         return this.Xni.get(e)
@@ -48,7 +51,8 @@ class InfluenceReputationModel extends ModelBase_1.ModelBase {
     GetReputationProgress(e) {
         let n = 0,
             t = 0;
-        for (const o of ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(e).ReputationItem) {
+        for (const o of ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(e)
+                .ReputationItem) {
             n += o.Item2;
             var r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(o.Item1);
             t += MathUtils_1.MathUtils.Clamp(r, 0, o.Item2)
@@ -71,7 +75,9 @@ class InfluenceReputationModel extends ModelBase_1.ModelBase {
         var o = [];
         for (let e = 0, n = t.length; e < n; ++e) {
             var a, i, u = t[e];
-            u !== InfluenceReputationDefine_1.RAMDOM_INFLUENCE_ID && this.Xni.has(u) && (a = ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceTitle(u), i = new RegExp(r, "i"), a.search(i) < 0 || o.push(u))
+            u !== InfluenceReputationDefine_1.RAMDOM_INFLUENCE_ID && this.Xni.has(u) && (a = ConfigManager_1
+                .ConfigManager.InfluenceConfig.GetInfluenceTitle(u), i = new RegExp(r, "i"), a.search(i) <
+                0 || o.push(u))
         }
         return o
     }
@@ -80,12 +86,15 @@ class InfluenceReputationModel extends ModelBase_1.ModelBase {
             HasResult: !1,
             InfluenceList: []
         };
-        for (const o of e) o !== InfluenceReputationDefine_1.RAMDOM_COUNTRY_ID && (t = ConfigManager_1.ConfigManager.InfluenceConfig.GetCountryConfig(o), t = this.FilterUnLockInfluence(t.Influences, n), r.InfluenceList.push([o, t]), r.HasResult = r.HasResult || 0 < t.length);
+        for (const o of e) o !== InfluenceReputationDefine_1.RAMDOM_COUNTRY_ID && (t = ConfigManager_1
+            .ConfigManager.InfluenceConfig.GetCountryConfig(o), t = this.FilterUnLockInfluence(t.Influences,
+                n), r.InfluenceList.push([o, t]), r.HasResult = r.HasResult || 0 < t.length);
         return r
     }
     RedDotInfluenceRewardCondition(e) {
         var n = this.GetCanReceiveReward(e);
-        return !!n && !n.IsAllReceived && this.GetReputationProgress(e).Current >= n.Reward.Item1
+        return !!n && !n.IsAllReceived && this.GetReputationProgress(e)
+            .Current >= n.Reward.Item1
     }
     HasRedDotExcludeCurrentCountry(e) {
         for (const n of this.$ni)
@@ -94,7 +103,8 @@ class InfluenceReputationModel extends ModelBase_1.ModelBase {
         return !1
     }
     HasRedDotInCurrentCountry(e) {
-        for (const n of ConfigManager_1.ConfigManager.InfluenceConfig.GetCountryConfig(e).Influences)
+        for (const n of ConfigManager_1.ConfigManager.InfluenceConfig.GetCountryConfig(e)
+                .Influences)
             if (this.RedDotInfluenceRewardCondition(n)) return !0;
         return !1
     }

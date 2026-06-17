@@ -10,7 +10,8 @@ class TsAnimNotifyResetCollisionSize extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, s) {
         e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e.CharacterActorComponent.ResetCapsuleRadiusAndHeight(), !0)
+        return e instanceof TsBaseCharacter_1.default && (e.CharacterActorComponent
+        .ResetCapsuleRadiusAndHeight(), !0)
     }
     GetNotifyName() {
         return "恢复默认碰撞大小"

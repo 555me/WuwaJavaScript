@@ -1,11 +1,18 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.PunishReportSettlementViewParams = exports.MotorSettlementViewParams = exports.FlySettlementViewParams = exports.ChallengeCountDownViewParams = exports.ModifyTrackAreaConfig = exports.SilentAreaShowInfo = exports.TreeTrackTextExpressionInfo = exports.BtCustomUiConfig = exports.btChildQuestNodeStatusLogString = exports.btNodeStatusLogString = exports.btTypeLogString = exports.NodeInfo = exports.NPCFARAWAY_TIMERTYPE = exports.OUTRANGEFAILED_TIMERTYPE = exports.CHALLENGELEVELPLAY_TRACKICONID = exports.COMMONLEVELPLAY_TRACKICONID = exports.INVALID_INTERACTOPTION_ID = void 0;
+        value: !0
+    }), exports.PunishReportSettlementViewParams = exports.MotorSettlementViewParams = exports.FlySettlementViewParams =
+    exports.ChallengeCountDownViewParams = exports.ModifyTrackAreaConfig = exports.SilentAreaShowInfo = exports
+    .TreeTrackTextExpressionInfo = exports.BtCustomUiConfig = exports.btChildQuestNodeStatusLogString = exports
+    .btNodeStatusLogString = exports.btTypeLogString = exports.NodeInfo = exports.NPCFARAWAY_TIMERTYPE = exports
+    .OUTRANGEFAILED_TIMERTYPE = exports.CHALLENGELEVELPLAY_TRACKICONID = exports.COMMONLEVELPLAY_TRACKICONID = exports
+    .INVALID_INTERACTOPTION_ID = void 0;
 const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     PublicUtil_1 = require("../../../Common/PublicUtil"),
     MissionViewDefine_1 = require("../../BattleUi/Views/MissionView/MissionViewDefine");
-exports.INVALID_INTERACTOPTION_ID = -1, exports.COMMONLEVELPLAY_TRACKICONID = 8, exports.CHALLENGELEVELPLAY_TRACKICONID = 9, exports.OUTRANGEFAILED_TIMERTYPE = "FailedNodeOutRangeTimerType", exports.NPCFARAWAY_TIMERTYPE = "NpcFarAwayOutRangeTimerType";
+exports.INVALID_INTERACTOPTION_ID = -1, exports.COMMONLEVELPLAY_TRACKICONID = 8, exports
+    .CHALLENGELEVELPLAY_TRACKICONID = 9, exports.OUTRANGEFAILED_TIMERTYPE = "FailedNodeOutRangeTimerType", exports
+    .NPCFARAWAY_TIMERTYPE = "NpcFarAwayOutRangeTimerType";
 class NodeInfo extends Protocol_1.Aki.Protocol.qNs {
     constructor() {
         super(...arguments), this.NodeId = 0
@@ -44,10 +51,13 @@ class TreeTrackTextExpressionInfo {
         this.MainTitle = void 0, this.ClearSubTitle()
     }
     SetMainTitle(t) {
-        this.MainTitle = t ? new MissionViewDefine_1.BehaviorTreeStepTextInfo(t.TidTitle, t.QuestScheduleType) : void 0
+        this.MainTitle = t ? new MissionViewDefine_1.BehaviorTreeStepTextInfo(t.TidTitle, t.QuestScheduleType) :
+            void 0
     }
     AddSubTitle(t) {
-        this.SubTitles.push(new MissionViewDefine_1.BehaviorTreeStepTextInfo(t.TidTitle, t.QuestScheduleType, t.ShowConditions, t.ConditionText, t.ProgressBar, t.BlankTitleStillShow, t.CustomPlaceholderBindingProgressList))
+        this.SubTitles.push(new MissionViewDefine_1.BehaviorTreeStepTextInfo(t.TidTitle, t.QuestScheduleType, t
+            .ShowConditions, t.ConditionText, t.ProgressBar, t.BlankTitleStillShow, t
+            .CustomPlaceholderBindingProgressList))
     }
     ClearSubTitle() {
         this.SubTitles = []

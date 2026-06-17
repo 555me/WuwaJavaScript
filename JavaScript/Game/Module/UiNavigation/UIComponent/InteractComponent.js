@@ -13,7 +13,8 @@ class InteractComponent extends HotKeyComponent_1.HotKeyComponent {
         this.SetVisibleMode(2, void 0 !== e)
     }
     OnRefreshHotKeyText(e) {
-        e = e.GetFocusListener()?.GetTextChangeComponent();
+        e = e.GetFocusListener()
+            ?.GetTextChangeComponent();
         e ? this.SetHotKeyDescTextForce(e.Text.GetText()) : this.ResetHotKeyDescTextForce()
     }
     OnRefreshHotKeyTextId(e) {

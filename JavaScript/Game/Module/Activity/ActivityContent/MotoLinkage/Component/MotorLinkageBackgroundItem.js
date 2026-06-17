@@ -21,14 +21,19 @@ class MotorLinkageBackgroundItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.r4f = new MotorLinkageStickerItem_1.MotorLinkageStickerItem, e.push(this.r4f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.o4f = new MotorLinkageStickerItem_1.MotorLinkageStickerItem, e.push(this.o4f.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(e)
+        this.r4f = new MotorLinkageStickerItem_1.MotorLinkageStickerItem, e.push(this.r4f
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())), this.o4f = new MotorLinkageStickerItem_1.MotorLinkageStickerItem, e.push(this
+            .o4f.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner())), await Promise.all(e)
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.r4f.ClickToggleCallback = () => {
-            this.N8e(0)
-        }, this.o4f.ClickToggleCallback = () => {
-            this.N8e(1)
-        }, this.R3a(), this.J9f()
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.r4f.ClickToggleCallback =
+            () => {
+                this.N8e(0)
+            }, this.o4f.ClickToggleCallback = () => {
+                this.N8e(1)
+            }, this.R3a(), this.J9f()
     }
     OnBeforeDestroy() {
         this.SPe?.Clear()
@@ -37,7 +42,8 @@ class MotorLinkageBackgroundItem extends UiPanelBase_1.UiPanelBase {
         this.Refresh()
     }
     Refresh(e = !1) {
-        ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(this._Dm) && (this.R3a(), e || this.SPe?.PlaySequencePurely("Start"))
+        ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(this._Dm) && (this.R3a(), e || this
+            .SPe?.PlaySequencePurely("Start"))
     }
     R3a() {
         var e = ConfigManager_1.ConfigManager.ActivityMotorLinkageConfig.GetIpConfig(this._Dm);
@@ -47,13 +53,18 @@ class MotorLinkageBackgroundItem extends UiPanelBase_1.UiPanelBase {
         this._Dm = e
     }
     N8e(e) {
-        (0 === e ? this.o4f : this.r4f)?.SetToggleSelect(!1), this.hLt = e, this.SPe?.PlayOrReplaySequenceByName("Switch")
+        (0 === e ? this.o4f : this.r4f)
+        ?.SetToggleSelect(!1), this.hLt = e, this.SPe?.PlayOrReplaySequenceByName("Switch")
     }
     RefreshTexture() {
-        this.GetItem(1)?.SetUIActive(0 === this.hLt), this.GetItem(3)?.SetUIActive(1 === this.hLt)
+        this.GetItem(1)
+            ?.SetUIActive(0 === this.hLt), this.GetItem(3)
+            ?.SetUIActive(1 === this.hLt)
     }
     J9f() {
-        this.r4f && !this.r4f.IsReceived() ? this.r4f.SetToggleSelect(!0, !0) : this.o4f && !this.o4f.IsReceived() ? this.o4f.SetToggleSelect(!0, !0) : this.r4f?.SetToggleSelect(!0, !0), this.RefreshTexture()
+        this.r4f && !this.r4f.IsReceived() ? this.r4f.SetToggleSelect(!0, !0) : this.o4f && !this.o4f
+            .IsReceived() ? this.o4f.SetToggleSelect(!0, !0) : this.r4f?.SetToggleSelect(!0, !0), this
+            .RefreshTexture()
     }
 }
 exports.MotorLinkageBackgroundItem = MotorLinkageBackgroundItem;

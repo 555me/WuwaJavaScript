@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
 class FloroRanchMilestoneData {
     constructor(e) {
-        this.Lo = void 0, this.VEu = !1, this.VAu = !1, this.RewardList = [], this.Lo = e, this.RewardList = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.DropId)
+        this.Lo = void 0, this.VEu = !1, this.VAu = !1, this.RewardList = [], this.Lo = e, this.RewardList =
+            ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.DropId)
     }
     set IsReceive(e) {
         this.VEu = e

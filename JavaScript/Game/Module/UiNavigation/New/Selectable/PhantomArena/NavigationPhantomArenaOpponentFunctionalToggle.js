@@ -10,7 +10,8 @@ class NavigationPhantomArenaOpponentFunctionalToggle extends NavigationButton_1.
     }
     get Proxy() {
         var t;
-        return this.ProxyInternal || (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView"), this.ProxyInternal = t?.OpenParam), this.ProxyInternal
+        return this.ProxyInternal || (t = UiManager_1.UiManager.GetViewByName("PhantomArenaBattleView"), this
+            .ProxyInternal = t?.OpenParam), this.ProxyInternal
     }
     OnButtonClick() {}
     OnNotifyFocusListener(t) {

@@ -25,10 +25,12 @@ class SurvivorsFunctionButtonItem extends UiPanelBase_1.UiPanelBase {
         this.SetNewItemVisible(!1), this.SetRedDotVisible(!1)
     }
     SetRedDotVisible(t) {
-        this.GetItem(1).SetUIActive(t)
+        this.GetItem(1)
+            .SetUIActive(t)
     }
     SetNewItemVisible(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     SetDescText(t, ...e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t, ...e)

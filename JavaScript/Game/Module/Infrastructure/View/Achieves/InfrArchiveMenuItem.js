@@ -7,7 +7,8 @@ const UE = require("ue"),
 class InfrArchiveMenuItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.SelectedCallBack = void 0, this.Bke = t => {
-            1 === t ? this.SelectedCallBack(this.Pe.CardType) : this.GetExtendToggle(0).SetToggleState(1, !1)
+            1 === t ? this.SelectedCallBack(this.Pe.CardType) : this.GetExtendToggle(0)
+                .SetToggleState(1, !1)
         }
     }
     get CardType() {
@@ -22,16 +23,19 @@ class InfrArchiveMenuItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t) {
-        this.Pe = t, this.GetText(1).ShowTextNew(t.DesText)
+        this.Pe = t, this.GetText(1)
+            .ShowTextNew(t.DesText)
     }
     SetToggleClickCb(t) {
         this.SelectedCallBack = t
     }
     SetToggleSelected(t) {
-        this.GetExtendToggle(0).SetToggleState(t)
+        this.GetExtendToggle(0)
+            .SetToggleState(t)
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        var e = this.GetExtendToggle(0)?.GetRootComponent();
+        var e = this.GetExtendToggle(0)
+            ?.GetRootComponent();
         return e ? [e, e] : void 0
     }
 }

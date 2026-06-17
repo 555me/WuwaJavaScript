@@ -12,10 +12,12 @@ class RogueSelectRoom {
         return this.bb_pos = e, this.bb = o, this
     }
     static getRootAsRogueSelectRoom(e, o) {
-        return (o || new RogueSelectRoom).__init(e.readInt32(e.position()) + e.position(), e)
+        return (o || new RogueSelectRoom)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRogueSelectRoom(e, o) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new RogueSelectRoom).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new RogueSelectRoom)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     configType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class RogueSelectRoom {
         return e.endObject()
     }
     static createRogueSelectRoom(e, o, t) {
-        return RogueSelectRoom.startRogueSelectRoom(e), RogueSelectRoom.addConfigType(e, o), RogueSelectRoom.addConfig(e, t), RogueSelectRoom.endRogueSelectRoom(e)
+        return RogueSelectRoom.startRogueSelectRoom(e), RogueSelectRoom.addConfigType(e, o), RogueSelectRoom
+            .addConfig(e, t), RogueSelectRoom.endRogueSelectRoom(e)
     }
 }
 exports.RogueSelectRoom = RogueSelectRoom;

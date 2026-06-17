@@ -6,7 +6,9 @@ class SpineAnimationQueue {
     constructor(i) {
         this.Oxg = i, this.Gxg = void 0, this.Fxg = void 0, this.Nxg = () => {
             var i;
-            this.Fxg = void 0, this.Gxg && 0 < this.Gxg.length && (i = this.Gxg.shift(), this.Fxg = this.Oxg?.SetAnimation(i.LayerIndex, i.AnimationName, i.Loop), this.Fxg?.AnimationComplete.Add(this.Nxg))
+            this.Fxg = void 0, this.Gxg && 0 < this.Gxg.length && (i = this.Gxg.shift(), this.Fxg = this.Oxg
+                ?.SetAnimation(i.LayerIndex, i.AnimationName, i.Loop), this.Fxg?.AnimationComplete.Add(this
+                    .Nxg))
         }
     }
     PushAnimation(i, t, s) {

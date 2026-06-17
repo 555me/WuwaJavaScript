@@ -18,7 +18,8 @@ class BattleSkillDpadItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.x5e.push(this.GetItem(1)), this.x5e.push(this.GetItem(2)), this.x5e.push(this.GetItem(3)), this.x5e.push(this.GetItem(4));
+        this.x5e.push(this.GetItem(1)), this.x5e.push(this.GetItem(2)), this.x5e.push(this.GetItem(3)), this.x5e
+            .push(this.GetItem(4));
         for (let t = 0; t < 4; t++) this.DNf.push(!0)
     }
     SetVisible(t) {
@@ -28,7 +29,8 @@ class BattleSkillDpadItem extends UiPanelBase_1.UiPanelBase {
         this.x5e[t].SetUIActive(s)
     }
     SetBgVisible(t) {
-        this.GetItem(0).SetUIActive(t)
+        this.GetItem(0)
+            .SetUIActive(t)
     }
     SetArrowEnable(t, s, e = !1) {
         this.DNf[t] === s && !e || (s ? this.x5e[t].SetAlpha(1) : this.x5e[t].SetAlpha(.2), this.DNf[t] = s)

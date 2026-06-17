@@ -32,12 +32,21 @@ class ExploreProgressItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(i) {
-        var s = (this.ijs = i).GetProgress();
-        if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.GetNameId()), this.GetSprite(2).SetFillAmount(s / 100), i.IsPercent() ? this.GetText(1).SetText(Math.floor(s).toString() + "%") : this.GetText(1).SetText(i.GetCurrentCount() + "/" + i.GetTotalCount()), this.GetItem(3).SetUIActive(6 === i.ExploreType), i.IsCompleted()) this.GetItem(5).SetUIActive(!1);
+        var s = (this.ijs = i)
+            .GetProgress();
+        if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.GetNameId()), this.GetSprite(2)
+            .SetFillAmount(s / 100), i.IsPercent() ? this.GetText(1)
+            .SetText(Math.floor(s)
+                .toString() + "%") : this.GetText(1)
+            .SetText(i.GetCurrentCount() + "/" + i.GetTotalCount()), this.GetItem(3)
+            .SetUIActive(6 === i.ExploreType), i.IsCompleted()) this.GetItem(5)
+            .SetUIActive(!1);
         else {
-            s = i.HasPhantomSkill(), s = (this.GetItem(5).SetUIActive(s), this.GetText(7));
+            s = i.HasPhantomSkill(), s = (this.GetItem(5)
+                .SetUIActive(s), this.GetText(7));
             let e = void 0;
-            (e = i.GetIsPhantomSkillUnlock() ? (s.SetChangeColor(!1), i.GetUnlockTextId()) : (s.SetChangeColor(!0, s.changeColor), i.GetLockTextId())) && LguiUtil_1.LguiUtil.SetLocalTextNew(s, e)
+            (e = i.GetIsPhantomSkillUnlock() ? (s.SetChangeColor(!1), i.GetUnlockTextId()) : (s.SetChangeColor(!
+                0, s.changeColor), i.GetLockTextId())) && LguiUtil_1.LguiUtil.SetLocalTextNew(s, e)
         }
     }
 }

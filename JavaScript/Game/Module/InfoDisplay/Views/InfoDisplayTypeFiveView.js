@@ -25,7 +25,8 @@ class InfoDisplayTypeFiveView extends UiViewBase_1.UiViewBase {
     OnStart() {
         var e = ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId(),
             e = InfoDisplayById_1.configInfoDisplayById.GetConfig(e);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Text))
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Title), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), e.Text))
     }
 }
 exports.InfoDisplayTypeFiveView = InfoDisplayTypeFiveView;

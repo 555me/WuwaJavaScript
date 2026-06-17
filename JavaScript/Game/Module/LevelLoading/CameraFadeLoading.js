@@ -16,7 +16,8 @@ class CameraFadeLoading {
     constructor() {
         this.ipi = !1, this.opi = new UE.LinearColor(0, 0, 0, 1), this.kti = new UE.LinearColor(1, 1, 1, 1)
     }
-    EnterInterlude(e = INTERLUDE_FADE_IN_TIME, a = !1, r = !0, t = void 0, i = IAction_1.EFadeInScreenShowType.Black, o) {
+    EnterInterlude(e = INTERLUDE_FADE_IN_TIME, a = !1, r = !0, t = void 0, i = IAction_1.EFadeInScreenShowType.Black,
+    o) {
         e = MathUtils_1.MathUtils.Clamp(e, 0, INTERLUDE_LIMIT_TIME);
         this.rpi(e * TimeUtil_1.TimeUtil.InverseMillisecond, a, r, t, i, o)
     }
@@ -41,22 +42,29 @@ class CameraFadeLoading {
                 case IAction_1.EFadeInScreenShowType.Black:
                     _.FadeColor = this.opi
             }
-            BlackScreenFadeController_1.BlackScreenFadeController.ChangeColor(i), this.spi(e, a, r, t).finally(o)
+            BlackScreenFadeController_1.BlackScreenFadeController.ChangeColor(i), this.spi(e, a, r, t)
+                .finally(o)
         }
     }
     npi(e = 1, a) {
-        this.api(e).finally(() => {
-            this.ipi = !1, a?.()
-        })
+        this.api(e)
+            .finally(() => {
+                this.ipi = !1, a?.()
+            })
     }
     async spi(e, a = !1, r = !0, t = void 0) {
-        BlackScreenFadeController_1.BlackScreenFadeController.AddFadeBlackScreen(e, a, r, t, "CameraFadeLoading:FadeIn"), await ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeShowPromise?.Promise
+        BlackScreenFadeController_1.BlackScreenFadeController.AddFadeBlackScreen(e, a, r, t,
+                "CameraFadeLoading:FadeIn"), await ModelManager_1.ModelManager.LevelLoadingModel
+            .CameraFadeShowPromise?.Promise
     }
     async api(e) {
-        BlackScreenFadeController_1.BlackScreenFadeController.RemoveFadeBlackScreen(e, "CameraFadeLoading:FadeOut"), await ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeHidePromise?.Promise
+        BlackScreenFadeController_1.BlackScreenFadeController.RemoveFadeBlackScreen(e, "CameraFadeLoading:FadeOut"),
+            await ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeHidePromise?.Promise
     }
     ColorSearch() {
-        return .5 <= Global_1.Global.CharacterCameraManager.FadeColor.R && .5 <= Global_1.Global.CharacterCameraManager.FadeColor.G && .5 <= Global_1.Global.CharacterCameraManager.FadeColor.B ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black
+        return .5 <= Global_1.Global.CharacterCameraManager.FadeColor.R && .5 <= Global_1.Global
+            .CharacterCameraManager.FadeColor.G && .5 <= Global_1.Global.CharacterCameraManager.FadeColor.B ?
+            IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black
     }
     SetColor(e) {
         if (!this.IsInFade()) return !1;

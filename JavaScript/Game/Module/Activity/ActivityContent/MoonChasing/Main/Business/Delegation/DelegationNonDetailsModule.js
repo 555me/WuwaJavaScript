@@ -20,14 +20,16 @@ class CostItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdateItem(t, i) {
-        this.ETt = t, this.t6 = i, this.SetItemIcon(this.GetTexture(1), t), this.GetText(0).SetText(i.toString()), this.RefreshCountEnableState()
+        this.ETt = t, this.t6 = i, this.SetItemIcon(this.GetTexture(1), t), this.GetText(0)
+            .SetText(i.toString()), this.RefreshCountEnableState()
     }
     RefreshCountEnableState() {
         var t = this.GetText(0);
         t.SetChangeColor(!this.IsEnough, t.changeColor)
     }
     get IsEnough() {
-        return 0 !== this.ETt && ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ETt) >= this.t6
+        return 0 !== this.ETt && ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ETt) >=
+            this.t6
     }
 }
 class StarItem extends GridProxyAbstract_1.GridProxyAbstract {
@@ -35,10 +37,15 @@ class StarItem extends GridProxyAbstract_1.GridProxyAbstract {
 }
 class DelegationNonDetailsModule extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.FirstCost = void 0, this.SecondCurrency = void 0, this.Data = void 0, this.StarLayout = void 0, this.aOn = void 0, this.xke = () => {
-            var t, i, e;
-            this.Data.IsVisible ? (t = this.Data.GetNotEnoughConsumeItemId()) <= 0 ? this.aOn?.SwitchToState(1, this.Data.Id) : (i = ConfigManager_1.ConfigManager.BusinessConfig.GetPowerItemId(), e = ConfigManager_1.ConfigManager.BusinessConfig.GetCoinItemId(), t === i ? this.aOn?.JumpEnergyNotEnough() : t === e && this.aOn?.JumpMoneyNotEnough()) : this.aOn?.JumpByConfigCondition(this.Data.Id)
-        }, this.vke = () => new StarItem
+        super(...arguments), this.FirstCost = void 0, this.SecondCurrency = void 0, this.Data = void 0, this
+            .StarLayout = void 0, this.aOn = void 0, this.xke = () => {
+                var t, i, e;
+                this.Data.IsVisible ? (t = this.Data.GetNotEnoughConsumeItemId()) <= 0 ? this.aOn
+                    ?.SwitchToState(1, this.Data.Id) : (i = ConfigManager_1.ConfigManager.BusinessConfig
+                        .GetPowerItemId(), e = ConfigManager_1.ConfigManager.BusinessConfig.GetCoinItemId(),
+                        t === i ? this.aOn?.JumpEnergyNotEnough() : t === e && this.aOn?.JumpMoneyNotEnough()) :
+                    this.aOn?.JumpByConfigCondition(this.Data.Id)
+            }, this.vke = () => new StarItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -60,14 +67,21 @@ class DelegationNonDetailsModule extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.FirstCost = new CostItem, this.SecondCurrency = new CostItem, this.StarLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(5), this.vke, this.GetItem(6).GetOwner()), await Promise.all([this.FirstCost.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.SecondCurrency.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())])
+        this.FirstCost = new CostItem, this.SecondCurrency = new CostItem, this.StarLayout = new GenericLayout_1
+            .GenericLayout(this.GetLayoutBase(5), this.vke, this.GetItem(6)
+                .GetOwner()), await Promise.all([this.FirstCost.CreateThenShowByActorAsync(this.GetItem(9)
+                .GetOwner()), this.SecondCurrency.CreateThenShowByActorAsync(this.GetItem(10)
+                .GetOwner())])
     }
     wke() {
         var t = this.Data.IsVisible;
-        this.GetItem(1)?.SetUIActive(!t), this.GetItem(3)?.SetUIActive(t)
+        this.GetItem(1)
+            ?.SetUIActive(!t), this.GetItem(3)
+            ?.SetUIActive(t)
     }
     LAn() {
-        this.GetText(2)?.SetText(this.Data.GetLockText())
+        this.GetText(2)
+            ?.SetText(this.Data.GetLockText())
     }
     Owa() {
         var t = this.Data.GetConsumeList(),
@@ -85,7 +99,10 @@ class DelegationNonDetailsModule extends UiPanelBase_1.UiPanelBase {
     }
     Rke() {
         var t;
-        this.GetItem(7).SetUIActive(this.Data.HasBestEvaluate()), this.Data.HasBestEvaluate() && (t = ConfigManager_1.ConfigManager.BusinessConfig.GetEvaluateByLevel(this.Data.BestEvaluateLevel), this.SetTextureByPath(t.Icon, this.GetTexture(8)))
+        this.GetItem(7)
+            .SetUIActive(this.Data.HasBestEvaluate()), this.Data.HasBestEvaluate() && (t = ConfigManager_1
+                .ConfigManager.BusinessConfig.GetEvaluateByLevel(this.Data.BestEvaluateLevel), this
+                .SetTextureByPath(t.Icon, this.GetTexture(8)))
     }
     Kbe() {
         var t = ConfigManager_1.ConfigManager.BusinessConfig.GetDelegationConfig(this.Data.Id),
@@ -94,10 +111,12 @@ class DelegationNonDetailsModule extends UiPanelBase_1.UiPanelBase {
         this.SetTextureByPath(t.Icon, i), i.SetChangeColor(!this.Data.IsVisible, i.changeColor)
     }
     zPa() {
-        this.GetItem(12)?.SetUIActive(!this.Data.HasBestEvaluate())
+        this.GetItem(12)
+            ?.SetUIActive(!this.Data.HasBestEvaluate())
     }
     Refresh(t) {
-        this.Data = t, this.Data.IsVisible ? (this.wke(), this.Owa(), this.mGe(), this.aqe(), this.Rke(), this.Kbe(), this.zPa()) : (this.wke(), this.LAn(), this.Kbe())
+        this.Data = t, this.Data.IsVisible ? (this.wke(), this.Owa(), this.mGe(), this.aqe(), this.Rke(), this
+            .Kbe(), this.zPa()) : (this.wke(), this.LAn(), this.Kbe())
     }
     RefreshConsume() {
         this.Data.IsVisible && this.Owa()

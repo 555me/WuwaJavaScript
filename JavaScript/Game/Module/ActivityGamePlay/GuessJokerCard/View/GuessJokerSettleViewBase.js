@@ -24,10 +24,15 @@ class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
             var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId();
             ModelManager_1.ModelManager.GuessJokerGamePlayModel.ExitGame();
             let i = !1;
-            var r = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetGuessJokerGameData(e).FirstPass;
-            (i = !ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsFinish && r ? !0 : i) && e === GuessJokerDefine_1.GUESS_JOKER_JINXI_LEVEL_ID ? (ModelManager_1.ModelManager.GuessJokerGamePlayModel?.HideAllGuessJokerNpc(), this.CloseMe()) : ModelManager_1.ModelManager.GuessJokerGamePlayModel.OpenSelectRoleView().then(() => {
-                this.CloseMe()
-            })
+            var r = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetGuessJokerGameData(e)
+                .FirstPass;
+            (i = !ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsFinish && r ? !0 : i) && e ===
+                GuessJokerDefine_1.GUESS_JOKER_JINXI_LEVEL_ID ? (ModelManager_1.ModelManager
+                    .GuessJokerGamePlayModel?.HideAllGuessJokerNpc(), this.CloseMe()) : ModelManager_1
+                .ModelManager.GuessJokerGamePlayModel.OpenSelectRoleView()
+                .then(() => {
+                    this.CloseMe()
+                })
         }
     }
     OnRegisterComponent() {
@@ -49,23 +54,33 @@ class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
     OnStart() {
         let e = !0;
         var i = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelId(),
-            i = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetGuessJokerGameData(i).FirstPass;
-        !ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsFinish && i && (e = !1), this.GetButton(4)?.RootUIComp.SetUIActive(e)
+            i = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetGuessJokerGameData(i)
+            .FirstPass;
+        !ModelManager_1.ModelManager.GuessJokerGamePlayModel.IsFinish && i && (e = !1), this.GetButton(4)
+            ?.RootUIComp.SetUIActive(e)
     }
     OnBeforeShow() {
-        this.PauseTimeDilation(), this.zOg || (this.zOg = new GuessJokerDialogLogic_1.GuessJokerDialogLogic), this.zOg.InitData({
-            GetDialogItem: e => this.GetItem(6),
-            GetDialogText: e => this.GetText(8)
-        }), this.GetItem(6)?.SetUIActive(!1);
+        this.PauseTimeDilation(), this.zOg || (this.zOg = new GuessJokerDialogLogic_1.GuessJokerDialogLogic),
+            this.zOg.InitData({
+                GetDialogItem: e => this.GetItem(6),
+                GetDialogText: e => this.GetText(8)
+            }), this.GetItem(6)
+            ?.SetUIActive(!1);
         var e = this.GetText(1),
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, "GuessJoker_WinText", this.GetWinnerName()), this.SetTextureByPath(this.GetEmojiTexturePath(), this.GetTexture(2)), this.GetText(3).ShowTextNew(this.GetDescText()), ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetPlayerNameByType(1));
-        this.GetText(7).SetText(e)
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, "GuessJoker_WinText", this.GetWinnerName()), this
+                .SetTextureByPath(this.GetEmojiTexturePath(), this.GetTexture(2)), this.GetText(3)
+                .ShowTextNew(this.GetDescText()), ModelManager_1.ModelManager.GuessJokerGamePlayModel
+                .GetPlayerNameByType(1));
+        this.GetText(7)
+            .SetText(e)
     }
     OnAfterShow() {
-        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(this.zOg), ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetNpcPokerState(this.GetNpcPokerState())
+        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(this.zOg), ModelManager_1
+            .ModelManager.GuessJokerGamePlayModel?.SetNpcPokerState(this.GetNpcPokerState())
     }
     OnBeforeHide() {
-        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(void 0), this.zOg?.Clear(), this.ResumeTimeDilation()
+        ModelManager_1.ModelManager.GuessJokerGamePlayModel?.SetActiveDialogLogic(void 0), this.zOg?.Clear(),
+            this.ResumeTimeDilation()
     }
     PauseTimeDilation() {
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("GuessJokerSettleViewBase")
@@ -76,10 +91,13 @@ class GuessJokerSettleViewBase extends UiViewBase_1.UiViewBase {
     PushCameraHandle(e, i, r) {
         var a = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetRoleId(),
             a = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerAiConfigByRoleId(a);
-        void 0 !== a && (a = a.SettleCameraId, a = GuessJokerUtils_1.GuessJokerUtils.GetCameraNameByCameraId(a)) && (this.CameraName = a, UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(a, i, r))
+        void 0 !== a && (a = a.SettleCameraId, a = GuessJokerUtils_1.GuessJokerUtils.GetCameraNameByCameraId(
+            a)) && (this.CameraName = a, UiCameraAnimationController_1.UiCameraAnimationController
+                .PushCameraHandle(a, i, r))
     }
     PopCameraHandle(e, i, r, a) {
-        this.CameraName && (UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(this.CameraName, i, r, a), this.CameraName = void 0)
+        this.CameraName && (UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(this
+            .CameraName, i, r, a), this.CameraName = void 0)
     }
 }
 exports.GuessJokerSettleViewBase = GuessJokerSettleViewBase;

@@ -14,7 +14,8 @@ class CommonItemSimpleGrid extends GridProxyAbstract_1.GridProxyAbstract {
         super(), this.qTt = 0, this.tPt = "ShowCount", this.GTt = void 0, this.NTt = t => {
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t)
         }, this.OTt = t => {
-            t === this.qTt && this.GetExtendToggle(4).SetToggleState(0, !1)
+            t === this.qTt && this.GetExtendToggle(4)
+                .SetToggleState(0, !1)
         }, this.Bke = t => {
             this.NTt && 1 === t && this.NTt(this.qTt)
         }, t && this.CreateThenShowByActor(t)
@@ -43,7 +44,9 @@ class CommonItemSimpleGrid extends GridProxyAbstract_1.GridProxyAbstract {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseItemTips, this.OTt)
     }
     ResetToggleClick() {
-        this.GetExtendToggle(4).OnStateChange.Clear(), this.GetExtendToggle(4).OnStateChange.Add(this.Bke)
+        this.GetExtendToggle(4)
+            .OnStateChange.Clear(), this.GetExtendToggle(4)
+            .OnStateChange.Add(this.Bke)
     }
     FTt() {
         var t = this.GetTexture(1),
@@ -56,16 +59,20 @@ class CommonItemSimpleGrid extends GridProxyAbstract_1.GridProxyAbstract {
         this.RefreshItem(s.ItemId, t)
     }
     SetQualityActive(t) {
-        this.GetSprite(0).SetUIActive(t)
+        this.GetSprite(0)
+            .SetUIActive(t)
     }
     SetCanReceiveActive(t) {
-        this.GetSprite(5).SetUIActive(!1)
+        this.GetSprite(5)
+            .SetUIActive(!1)
     }
     SetLockReceiveActive(t) {
-        this.GetSprite(6).SetUIActive(t)
+        this.GetSprite(6)
+            .SetUIActive(t)
     }
     SetReceivedActive(t) {
-        this.GetItem(7).SetUIActive(t)
+        this.GetItem(7)
+            .SetUIActive(t)
     }
     SetBelongViewName(t) {
         this.GTt = t
@@ -77,7 +84,9 @@ class CommonItemSimpleGrid extends GridProxyAbstract_1.GridProxyAbstract {
         this.NTt = t
     }
     SetCount(t = 0) {
-        t ? (LguiUtil_1.LguiUtil.SetLocalText(this.GetCountText(), this.tPt, t), this.GetCountItem().SetUIActive(!0)) : this.GetCountItem().SetUIActive(!1)
+        t ? (LguiUtil_1.LguiUtil.SetLocalText(this.GetCountText(), this.tPt, t), this.GetCountItem()
+                .SetUIActive(!0)) : this.GetCountItem()
+            .SetUIActive(!1)
     }
     GetCountText() {
         return this.GetText(2)

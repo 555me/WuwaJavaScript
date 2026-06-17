@@ -16,33 +16,53 @@ const UE = require("ue"),
     BulletUtil_1 = require("../BulletUtil");
 class BulletLogicReboundController extends BulletLogicController_1.BulletLogicController {
     constructor(t, e) {
-        super(t, e), this.n$t = void 0, this.a7o = void 0, this.n$t = e.GetComponent(183), this.a7o = this.Bullet.GetBulletInfo()
+        super(t, e), this.n$t = void 0, this.a7o = void 0, this.n$t = e.GetComponent(183), this.a7o = this
+            .Bullet.GetBulletInfo()
     }
     OnInit() {
-        this.Bullet.GetBulletInfo().BulletDataMain.Execution.ReboundBitMask |= this.LogicController.ReboundBitMask
+        this.Bullet.GetBulletInfo()
+            .BulletDataMain.Execution.ReboundBitMask |= this.LogicController.ReboundBitMask
     }
     BulletLogicAction(t) {
         var e = t.BulletDataMain.Logic.ReboundChannel;
         if (!((this.LogicController.ReboundBitMask & e) <= 0)) {
-            this.LogicController.EffectRebound && UE.KismetSystemLibrary.IsValidSoftObjectReference(this.LogicController.EffectRebound) && (l = (e = t.Attacker).GetComponent(1)) && (e = e.GetComponent(68)) && (r = UE.KismetMathLibrary.Conv_VectorToVectorDouble(this.LogicController.PositionOffset), r = UE.KismetMathLibrary.D_TransformLocation(l.ActorTransform, r), l = UE.KismetMathLibrary.D_TransformRotation(l.ActorTransform, this.LogicController.RotationOffset), l = new UE.TransformDouble(l, r, Vector_1.Vector.OneVectorDouble), e.OnReboundSuccess(this.LogicController.EffectRebound, l, t.EffectInfo.DisablePostProcess)), this.LogicController.ScreenShake && UE.KismetSystemLibrary.IsValidSoftClassReference(this.LogicController.ScreenShake) && CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(this.a7o.AttackerHandle) && ResourceSystem_1.ResourceSystem.LoadAsync(this.LogicController.ScreenShake.ToAssetPathName(), UE.Class, t => {
-                var e = Global_1.Global.CharacterCameraManager.D_GetCameraLocation();
-                CameraController_1.CameraController.PlayWorldCameraShake(t, e, 0, OUTER_RADIUS, 1, !1)
-            }), this.LogicController.CameraModified && CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5).ApplyCameraModify(void 0, this.LogicController.CameraModified.持续时间, this.LogicController.CameraModified.淡入时间, this.LogicController.CameraModified.淡出时间, this.LogicController.CameraModified.摄像机配置, void 0);
+            this.LogicController.EffectRebound && UE.KismetSystemLibrary.IsValidSoftObjectReference(this
+                    .LogicController.EffectRebound) && (l = (e = t.Attacker)
+                    .GetComponent(1)) && (e = e.GetComponent(68)) && (r = UE.KismetMathLibrary
+                    .Conv_VectorToVectorDouble(this.LogicController.PositionOffset), r = UE.KismetMathLibrary
+                    .D_TransformLocation(l.ActorTransform, r), l = UE.KismetMathLibrary.D_TransformRotation(l
+                        .ActorTransform, this.LogicController.RotationOffset), l = new UE.TransformDouble(l, r,
+                        Vector_1.Vector.OneVectorDouble), e.OnReboundSuccess(this.LogicController.EffectRebound,
+                        l, t.EffectInfo.DisablePostProcess)), this.LogicController.ScreenShake && UE
+                .KismetSystemLibrary.IsValidSoftClassReference(this.LogicController.ScreenShake) &&
+                CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(this.a7o
+                    .AttackerHandle) && ResourceSystem_1.ResourceSystem.LoadAsync(this.LogicController
+                    .ScreenShake.ToAssetPathName(), UE.Class, t => {
+                        var e = Global_1.Global.CharacterCameraManager.D_GetCameraLocation();
+                        CameraController_1.CameraController.PlayWorldCameraShake(t, e, 0, OUTER_RADIUS, 1, !1)
+                    }), this.LogicController.CameraModified && CameraController_1.CameraController.MainModel
+                .FightCamera.GetComponent(5)
+                .ApplyCameraModify(void 0, this.LogicController.CameraModified.持续时间, this.LogicController
+                    .CameraModified.淡入时间, this.LogicController.CameraModified.淡出时间, this.LogicController
+                    .CameraModified.摄像机配置, void 0);
             var r, l, i = this.LogicController.BulletRowName.Num(),
                 o = this.a7o.ContextId;
             for (let t = 0; t < i; t++) {
                 var s = this.LogicController.BulletRowName.Get(t),
-                    s = BulletController_1.BulletController.CreateBulletCustomTarget(this.a7o.Attacker, s, this.n$t.ActorTransform, {
-                        SyncType: 1,
-                        ParentId: this.Bullet.Id,
-                        SkillId: this.a7o.BulletInitParams.SkillId,
-                        SkillContextId: this.a7o.BulletInitParams.SkillContextId,
-                        Source: Protocol_1.Aki.Protocol.E4s.Proto_ReboundSource,
-                        DtType: this.a7o.BulletInitParams.DtType,
-                        BattleContext: this.a7o.BulletInitParams.BattleContext,
-                        ParentIds: void 0
-                    }, o);
-                s?.Valid && (s = s.GetBulletInfo()).BulletDataMain.Render.HandOverParentEffect && BulletStaticFunction_1.BulletStaticFunction.HandOverEffects(this.a7o, s)
+                    s = BulletController_1.BulletController.CreateBulletCustomTarget(this.a7o.Attacker, s, this
+                        .n$t.ActorTransform, {
+                            SyncType: 1,
+                            ParentId: this.Bullet.Id,
+                            SkillId: this.a7o.BulletInitParams.SkillId,
+                            SkillContextId: this.a7o.BulletInitParams.SkillContextId,
+                            Source: Protocol_1.Aki.Protocol.E4s.Proto_ReboundSource,
+                            DtType: this.a7o.BulletInitParams.DtType,
+                            BattleContext: this.a7o.BulletInitParams.BattleContext,
+                            ParentIds: void 0
+                        }, o);
+                s?.Valid && (s = s.GetBulletInfo())
+                    .BulletDataMain.Render.HandOverParentEffect && BulletStaticFunction_1.BulletStaticFunction
+                    .HandOverEffects(this.a7o, s)
             }
         }
     }

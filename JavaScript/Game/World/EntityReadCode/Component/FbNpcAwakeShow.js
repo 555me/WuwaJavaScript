@@ -11,7 +11,8 @@ class FbNpcAwakeShow {
         if (t) return new FbNpcAwakeShow(t)
     }
     get RegisteredMontageId() {
-        return this.j4h || (this.j4h = !0, this.H4h = FbMontageId_1.FbMontageId.Create(this.FbDataInternal.registeredMontageId())), this.H4h
+        return this.j4h || (this.j4h = !0, this.H4h = FbMontageId_1.FbMontageId.Create(this.FbDataInternal
+            .registeredMontageId())), this.H4h
     }
     get MaterialDa() {
         return this.L6h || (this.L6h = !0, this.A6h = this.FbDataInternal.materialDa()), this.A6h

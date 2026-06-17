@@ -11,10 +11,12 @@ class ChangeFightTeam {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeFightTeam(t, e) {
-        return (e || new ChangeFightTeam).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeFightTeam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeFightTeam(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeFightTeam).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeFightTeam)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     teamIndex() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ChangeFightTeam {
         return t.endObject()
     }
     static createChangeFightTeam(t, e) {
-        return ChangeFightTeam.startChangeFightTeam(t), ChangeFightTeam.addTeamIndex(t, e), ChangeFightTeam.endChangeFightTeam(t)
+        return ChangeFightTeam.startChangeFightTeam(t), ChangeFightTeam.addTeamIndex(t, e), ChangeFightTeam
+            .endChangeFightTeam(t)
     }
 }
 exports.ChangeFightTeam = ChangeFightTeam;

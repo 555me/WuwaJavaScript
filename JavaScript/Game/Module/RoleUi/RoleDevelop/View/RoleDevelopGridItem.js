@@ -15,16 +15,22 @@ class RoleDevelopGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumIte
         this.SetSelected(!1, !0)
     }
     OnRefresh(e, r, t) {
-        var o = (this.Data = e).GetId(),
+        var o = (this.Data = e)
+            .GetId(),
             i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o);
-        let a = e.GetDevelopRoleData().GetName();
+        let a = e.GetDevelopRoleData()
+            .GetName();
         var l = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(o),
             n = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === o,
             M = void 0 !== ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(o, {
                 ParamType: 0,
                 OnlyMyRole: !0
             }),
-            d = (l && (d = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(o), a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_LevelShow_Text"), a = StringUtils_1.StringUtils.Format(a, d.GetLevelData().GetLevel().toString())), ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataByRoleId(o)),
+            d = (l && (d = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(o), a = MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew("Text_LevelShow_Text"), a = StringUtils_1.StringUtils
+                .Format(a, d.GetLevelData()
+                    .GetLevel()
+                    .toString())), ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinDataByRoleId(o)),
             e = {
                 Type: 2,
                 Data: e,

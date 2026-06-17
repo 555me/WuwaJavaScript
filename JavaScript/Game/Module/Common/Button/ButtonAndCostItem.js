@@ -30,36 +30,43 @@ class ButtonAndCostItem extends UiPanelBase_1.UiPanelBase {
         this.UnBindRedDot()
     }
     SetButtonAllowEventBubbleUp(t) {
-        this.GetBtn().AllowEventBubbleUp = t
+        this.GetBtn()
+            .AllowEventBubbleUp = t
     }
     SetText(t) {
-        this.GetText(1)?.SetText(t)
+        this.GetText(1)
+            ?.SetText(t)
     }
     SetLocalTextNew(t, ...e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t, ...e)
     }
     SetShowText(t) {
-        this.GetText(1).ShowTextNew(t)
+        this.GetText(1)
+            .ShowTextNew(t)
     }
     SetData(t) {
         this.Pe = t
     }
     SetEnableClick(t) {
-        this.GetBtn().SetSelfInteractive(t)
+        this.GetBtn()
+            .SetSelfInteractive(t)
     }
     SetFunction(t) {
         this.Gke = t
     }
     SetRedDotVisible(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     BindRedDot(t, e = 0) {
         var i;
-        this.UnBindRedDot(), this.l4e = t, this.l4e && (i = this.GetItem(2), RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e))
+        this.UnBindRedDot(), this.l4e = t, this.l4e && (i = this.GetItem(2), RedDotController_1.RedDotController
+            .BindRedDot(t, i, void 0, e))
     }
     BindGivenUid(t, e) {
         var i;
-        this.l4e = t, this.l4e && (i = this.GetItem(2), RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e))
+        this.l4e = t, this.l4e && (i = this.GetItem(2), RedDotController_1.RedDotController.BindRedDot(t, i,
+            void 0, e))
     }
     UnBindGivenUid(t) {
         this.l4e && RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(2), t)
@@ -75,7 +82,8 @@ class ButtonAndCostItem extends UiPanelBase_1.UiPanelBase {
         this.SetTextureByPath(t, e)
     }
     UpdateCostNum(t) {
-        this.GetText(4).SetText(t.toString())
+        this.GetText(4)
+            .SetText(t.toString())
     }
     UpdateCostColor(t) {
         var e = this.GetText(4);

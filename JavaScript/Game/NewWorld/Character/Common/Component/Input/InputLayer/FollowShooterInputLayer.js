@@ -16,17 +16,22 @@ const UE = require("ue"),
     ]);
 class FollowShooterInputLayer extends InputLayer_1.InputLayer {
     constructor() {
-        super(...arguments), this.orl = void 0, this.Aia = void 0, this.nrl = new Set, this.YY_ = new Array, this.zY_ = new Set, this.JY_ = (t, s) => {
-            t = blockInputTagToActionMap.get(t);
-            t && (s ? this.zY_.add(t) : this.zY_.delete(t))
-        }
+        super(...arguments), this.orl = void 0, this.Aia = void 0, this.nrl = new Set, this.YY_ = new Array,
+            this.zY_ = new Set, this.JY_ = (t, s) => {
+                t = blockInputTagToActionMap.get(t);
+                t && (s ? this.zY_.add(t) : this.zY_.delete(t))
+            }
     }
     Start(t) {
-        t = (this.orl = t).Entity;
-        const s = t.GetComponent(3)?.Actor;
-        s && s.InputComponentClass && ResourceSystem_1.ResourceSystem.LoadAsync(s.InputComponentClass.AssetPathName?.toString(), UE.Class, t => {
-            this.Aia = s.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.Aia.OwnerActor = s
-        });
+        t = (this.orl = t)
+            .Entity;
+        const s = t.GetComponent(3)
+            ?.Actor;
+        s && s.InputComponentClass && ResourceSystem_1.ResourceSystem.LoadAsync(s.InputComponentClass
+            .AssetPathName?.toString(), UE.Class, t => {
+                this.Aia = s.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1), this
+                    .Aia.OwnerActor = s
+            });
         var e = t.GetComponent(221);
         if (e)
             for (var [n, u] of blockInputTagToActionMap) {

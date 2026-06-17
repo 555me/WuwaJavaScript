@@ -30,7 +30,8 @@ class InputActionMapping {
     }
     RemoveActionBinding(n) {
         var t, i, e = this.WEe.get(n);
-        e && (t = e.GetConfigId(), i = e.GetActionMappingType(), this.QEe.get(i)?.delete(e), this.WEe.delete(n), this.KEe.delete(t), e.Clear())
+        e && (t = e.GetConfigId(), i = e.GetActionMappingType(), this.QEe.get(i)
+            ?.delete(e), this.WEe.delete(n), this.KEe.delete(t), e.Clear())
     }
     ClearAllActionKeys() {
         for (const n of this.WEe.values()) n.ClearAllKeys()
@@ -49,11 +50,15 @@ class InputActionMapping {
     }
     SetKeys(n, t, i) {
         var e = this.WEe.get(n);
-        e ? (e.SetKeys(t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedActionKeys, n, e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Action按键时，找不到对应Action", ["ActionName", n])
+        e ? (e.SetKeys(t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedActionKeys, n, e)) :
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Action按键时，找不到对应Action", ["ActionName",
+                n])
     }
     RefreshKeysByActionMappings(n, t, i) {
         var e = this.WEe.get(n);
-        e ? (e.RefreshKeysByActionMappings(t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangedActionKeys, n, e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "设置Action按键时，找不到对应Action", ["ActionName", n])
+        e ? (e.RefreshKeysByActionMappings(t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnChangedActionKeys, n, e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10,
+            "设置Action按键时，找不到对应Action", ["ActionName", n])
     }
     SwitchKeysByBindingType(n) {
         for (const t of this.WEe.values()) t.SwitchKeysByBindingType(n)

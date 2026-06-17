@@ -10,7 +10,8 @@ class RedDotKurotatoWeaponAndProp extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.OnRefreshKurotatoWeaponAndPropRedDot]
     }
     OnCheck(e = 0) {
-        var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData();
+        var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController
+    .GetActivityData();
         return !!t && (t.IsKurotatoItemHasRedDot() || t.IsKurotatoWeaponHasRedDot())
     }
 }

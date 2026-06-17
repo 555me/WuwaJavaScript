@@ -11,10 +11,13 @@ class CompareLevelPlayRewardStateCondition {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCompareLevelPlayRewardStateCondition(e, t) {
-        return (t || new CompareLevelPlayRewardStateCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CompareLevelPlayRewardStateCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCompareLevelPlayRewardStateCondition(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareLevelPlayRewardStateCondition).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new CompareLevelPlayRewardStateCondition)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class CompareLevelPlayRewardStateCondition {
         return e.endObject()
     }
     static createCompareLevelPlayRewardStateCondition(e, t, a) {
-        return CompareLevelPlayRewardStateCondition.startCompareLevelPlayRewardStateCondition(e), CompareLevelPlayRewardStateCondition.addType(e, t), CompareLevelPlayRewardStateCondition.addCompare(e, a), CompareLevelPlayRewardStateCondition.endCompareLevelPlayRewardStateCondition(e)
+        return CompareLevelPlayRewardStateCondition.startCompareLevelPlayRewardStateCondition(e),
+            CompareLevelPlayRewardStateCondition.addType(e, t), CompareLevelPlayRewardStateCondition.addCompare(e,
+                a), CompareLevelPlayRewardStateCondition.endCompareLevelPlayRewardStateCondition(e)
     }
 }
 exports.CompareLevelPlayRewardStateCondition = CompareLevelPlayRewardStateCondition;

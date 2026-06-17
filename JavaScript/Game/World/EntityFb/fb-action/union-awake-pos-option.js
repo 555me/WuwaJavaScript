@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionAwakePosOption = exports.unionToUnionAwakePosOption = exports.UnionAwakePosOption = void 0;
+        value: !0
+    }), exports.unionListToUnionAwakePosOption = exports.unionToUnionAwakePosOption = exports.UnionAwakePosOption =
+    void 0;
 const awake_with_transform_var_js_1 = require("../fb-action/awake-with-transform-var.js");
 var UnionAwakePosOption;
 
@@ -25,7 +26,9 @@ function unionListToUnionAwakePosOption(n, o, t) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.AwakeWithTransformVar = 1] = "AwakeWithTransformVar"
-}(UnionAwakePosOption = exports.UnionAwakePosOption || (exports.UnionAwakePosOption = {})), exports.unionToUnionAwakePosOption = unionToUnionAwakePosOption, exports.unionListToUnionAwakePosOption = unionListToUnionAwakePosOption;
+}(UnionAwakePosOption = exports.UnionAwakePosOption || (exports.UnionAwakePosOption = {})), exports
+    .unionToUnionAwakePosOption = unionToUnionAwakePosOption, exports.unionListToUnionAwakePosOption =
+    unionListToUnionAwakePosOption;
 //# sourceMappingURL=union-awake-pos-option.js.map

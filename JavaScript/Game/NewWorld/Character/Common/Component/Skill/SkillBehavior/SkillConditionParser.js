@@ -65,7 +65,8 @@ class Parser {
         if ("(" === this.Ugr[this.Xy].Value) {
             this.Xy++;
             var t = this.Agr();
-            if (this.Xy >= this.Ugr.length || ")" !== this.Ugr[this.Xy].Value) throw new Error("Missing closing parenthesis");
+            if (this.Xy >= this.Ugr.length || ")" !== this.Ugr[this.Xy].Value) throw new Error(
+                "Missing closing parenthesis");
             return this.Xy++, t
         }
         t = this.Ugr[this.Xy];
@@ -87,7 +88,8 @@ class ConditionArray {
         return this.WOn(this.jOn)
     }
     WOn(t) {
-        return "Index" in t && void 0 !== t.Index ? this.Qte[t.Index] : t.Or ? t.Or.some(t => this.WOn(t)) : t.And ? t.And.every(t => this.WOn(t)) : !!t.Not && !this.WOn(t.Not)
+        return "Index" in t && void 0 !== t.Index ? this.Qte[t.Index] : t.Or ? t.Or.some(t => this.WOn(t)) : t.And ?
+            t.And.every(t => this.WOn(t)) : !!t.Not && !this.WOn(t.Not)
     }
 }
 exports.ConditionArray = ConditionArray;

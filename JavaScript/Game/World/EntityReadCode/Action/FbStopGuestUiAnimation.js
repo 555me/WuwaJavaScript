@@ -15,7 +15,11 @@ class FbStopGuestUiAnimation {
     }
     get StopGuestUiAnimation() {
         var t, i;
-        return !this.C2c && (this.C2c = !0, t = this.FbDataInternal.stopGuestUiAnimationType(), i = UnionStopGuestUiAnimationTypeHelper_1.UnionStopGuestUiAnimationTypeHelper.GetUnionStopGuestUiAnimationTypeObject(t)) && (this.p2c = UnionStopGuestUiAnimationTypeHelper_1.UnionStopGuestUiAnimationTypeHelper.ReadUnionStopGuestUiAnimationType(t, this.FbDataInternal.stopGuestUiAnimation(i))), this.p2c
+        return !this.C2c && (this.C2c = !0, t = this.FbDataInternal.stopGuestUiAnimationType(), i =
+            UnionStopGuestUiAnimationTypeHelper_1.UnionStopGuestUiAnimationTypeHelper
+            .GetUnionStopGuestUiAnimationTypeObject(t)) && (this.p2c = UnionStopGuestUiAnimationTypeHelper_1
+            .UnionStopGuestUiAnimationTypeHelper.ReadUnionStopGuestUiAnimationType(t, this.FbDataInternal
+                .stopGuestUiAnimation(i))), this.p2c
     }
 }
 exports.FbStopGuestUiAnimation = FbStopGuestUiAnimation;

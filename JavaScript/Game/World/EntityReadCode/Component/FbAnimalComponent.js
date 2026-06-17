@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionSpecialAnimalConfigHelper_1 = require("./UnionSpecialAnimalConfigHelper");
 class FbAnimalComponent {
     constructor(i) {
-        this.FbDataInternal = i, this.q_h = !1, this.k_h = !1, this.s4h = !1, this.a4h = !1, this.p8h = !1, this.v8h = 0, this.y8h = !1, this.S8h = 0, this.M8h = !1, this.E8h = !1, this.I8h = !1, this.T8h = void 0
+        this.FbDataInternal = i, this.q_h = !1, this.k_h = !1, this.s4h = !1, this.a4h = !1, this.p8h = !1, this
+            .v8h = 0, this.y8h = !1, this.S8h = 0, this.M8h = !1, this.E8h = !1, this.I8h = !1, this.T8h = void 0
     }
     static Create(i) {
         if (i) return new FbAnimalComponent(i)
@@ -27,7 +28,10 @@ class FbAnimalComponent {
     }
     get SpecialAnimalConfig() {
         var i, t;
-        return !this.I8h && (this.I8h = !0, i = this.FbDataInternal.specialAnimalConfigType(), t = UnionSpecialAnimalConfigHelper_1.UnionSpecialAnimalConfigHelper.GetUnionSpecialAnimalConfigObject(i)) && (this.T8h = UnionSpecialAnimalConfigHelper_1.UnionSpecialAnimalConfigHelper.ReadUnionSpecialAnimalConfig(i, this.FbDataInternal.specialAnimalConfig(t))), this.T8h
+        return !this.I8h && (this.I8h = !0, i = this.FbDataInternal.specialAnimalConfigType(), t =
+            UnionSpecialAnimalConfigHelper_1.UnionSpecialAnimalConfigHelper.GetUnionSpecialAnimalConfigObject(i)
+            ) && (this.T8h = UnionSpecialAnimalConfigHelper_1.UnionSpecialAnimalConfigHelper
+            .ReadUnionSpecialAnimalConfig(i, this.FbDataInternal.specialAnimalConfig(t))), this.T8h
     }
 }
 exports.FbAnimalComponent = FbAnimalComponent;

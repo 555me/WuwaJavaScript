@@ -20,7 +20,15 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     FishingShipData_1 = require("./FishingShipData");
 class FishingModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.FishingReputationItemId = 0, this.FishingShipFixItem = 0, this.FishingShipFixCost = 0, this.NormalTechNodeMap = new Map, this.RoleTechNodeMap = new Map, this.AQ_ = void 0, this.FishingSlotCountTech = 0, this.FishingBagRedPercentage = 0, this.rzl = new Map, this.ozl = new Map, this.Nn_ = new Map, this.Vn_ = new Map, this.jn_ = new Map, this.C8_ = 0, this.Hn_ = new Map, this.nzl = new Map, this.gO_ = new Set([11, 10]), this.EffectType2TechIdsMap = new Map, this.Ux_ = 0, this.uh_ = new FishingShipData_1.FishingShipData, this.LocalSailingTime = 0, this.FishingItemHandBookDataMap = new Map, this.FishingItemHandBookRewardMap = new Map, this.FishingItemHandBookUnlockTraceList = [], this.RoleTalkIds = void 0, this.UnlockPort = [], this.CurrentShipSkin = 0, this.UnlockShipSkin = []
+        super(...arguments), this.FishingReputationItemId = 0, this.FishingShipFixItem = 0, this
+            .FishingShipFixCost = 0, this.NormalTechNodeMap = new Map, this.RoleTechNodeMap = new Map, this
+            .AQ_ = void 0, this.FishingSlotCountTech = 0, this.FishingBagRedPercentage = 0, this.rzl = new Map,
+            this.ozl = new Map, this.Nn_ = new Map, this.Vn_ = new Map, this.jn_ = new Map, this.C8_ = 0, this
+            .Hn_ = new Map, this.nzl = new Map, this.gO_ = new Set([11, 10]), this.EffectType2TechIdsMap =
+            new Map, this.Ux_ = 0, this.uh_ = new FishingShipData_1.FishingShipData, this.LocalSailingTime = 0,
+            this.FishingItemHandBookDataMap = new Map, this.FishingItemHandBookRewardMap = new Map, this
+            .FishingItemHandBookUnlockTraceList = [], this.RoleTalkIds = void 0, this.UnlockPort = [], this
+            .CurrentShipSkin = 0, this.UnlockShipSkin = []
     }
     SetFishingLevelUpInfo(e) {
         void 0 === this.AQ_ ? this.AQ_ = e : this.AQ_.CurrentLevel = e.CurrentLevel
@@ -32,9 +40,14 @@ class FishingModel extends ModelBase_1.ModelBase {
         this.AQ_ = void 0
     }
     OnInit() {
-        this.FishingReputationItemId = CommonParamById_1.configCommonParamById.GetIntConfig("FishingSailingExpItemId");
+        this.FishingReputationItemId = CommonParamById_1.configCommonParamById.GetIntConfig(
+            "FishingSailingExpItemId");
         var e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("FishingShipFixCost");
-        return this.FishingShipFixItem = e[0], this.FishingShipFixCost = CommonParamById_1.configCommonParamById.GetIntConfig("FishingShipFixCostCount"), this.C8_ = CommonParamById_1.configCommonParamById.GetIntConfig("FishingMaxBaitCount") ?? 0, this.FishingSlotCountTech = CommonParamById_1.configCommonParamById.GetIntConfig("FishingSlotCountTech") ?? 0, this.FishingBagRedPercentage = CommonParamById_1.configCommonParamById.GetIntConfig("FishingBagRedPercentage") ?? 0, this.Va_(), !0
+        return this.FishingShipFixItem = e[0], this.FishingShipFixCost = CommonParamById_1.configCommonParamById
+            .GetIntConfig("FishingShipFixCostCount"), this.C8_ = CommonParamById_1.configCommonParamById
+            .GetIntConfig("FishingMaxBaitCount") ?? 0, this.FishingSlotCountTech = CommonParamById_1
+            .configCommonParamById.GetIntConfig("FishingSlotCountTech") ?? 0, this.FishingBagRedPercentage =
+            CommonParamById_1.configCommonParamById.GetIntConfig("FishingBagRedPercentage") ?? 0, this.Va_(), !0
     }
     Va_() {
         for (const i of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechList())
@@ -62,12 +75,14 @@ class FishingModel extends ModelBase_1.ModelBase {
     }
     GetFishingReputationLevelByItemCount(e) {
         let t = 1;
-        for (const i of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingReputation()) e >= i.Exp && t <= i.Level && (t = i.Level);
+        for (const i of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingReputation()) e >= i.Exp &&
+            t <= i.Level && (t = i.Level);
         return t
     }
     GetConfigMaxFishingReputationLevel() {
         let e = 0;
-        for (const t of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingReputation()) e <= t.Level && (e = t.Level);
+        for (const t of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingReputation()) e <= t.Level && (
+            e = t.Level);
         return e
     }
     szl(e, t) {
@@ -152,7 +167,9 @@ class FishingModel extends ModelBase_1.ModelBase {
     WZl(e, t, i) {
         var n = i.A5n;
         let a = this.Nn_.get(n);
-        a || ((a = new FishingPointData_1.FishingPointData).SceneId = e, t.add(n), this.Nn_.set(n, a), this.jn_.set(i.s5n, n)), a.Refresh(i), this.Qn_(n, a)
+        a || ((a = new FishingPointData_1.FishingPointData)
+            .SceneId = e, t.add(n), this.Nn_.set(n, a), this.jn_.set(i.s5n, n)), a.Refresh(i), this.Qn_(n,
+            a)
     }
     RemoveOneFishingPointData(e, t) {
         var i = t.A5n,
@@ -162,7 +179,8 @@ class FishingModel extends ModelBase_1.ModelBase {
     }
     Qn_(e, t) {
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        e?.Valid && e.Entity.GetComponent(310)?.RefreshFishingPoint(t)
+        e?.Valid && e.Entity.GetComponent(310)
+            ?.RefreshFishingPoint(t)
     }
     GetFishingPointDataById(e) {
         e = this.jn_.get(e);
@@ -191,7 +209,8 @@ class FishingModel extends ModelBase_1.ModelBase {
     SetTempFishingPointData(e, t) {
         var i = MathUtils_1.MathUtils.LongToNumber(t.F4n);
         let n = this.Hn_.get(i);
-        n || ((n = new FishingPointData_1.TempFishingPointData).SceneId = e, this.Hn_.set(i, n)), n.Refresh(t)
+        n || ((n = new FishingPointData_1.TempFishingPointData)
+            .SceneId = e, this.Hn_.set(i, n)), n.Refresh(t)
     }
     RemoveTempFishingPointData(e) {
         e = MathUtils_1.MathUtils.LongToNumber(e.F4n);
@@ -210,23 +229,28 @@ class FishingModel extends ModelBase_1.ModelBase {
         this.nzl.clear();
         for (const n of e) {
             var t = n.b5n;
-            for (const a of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(t).Effect) {
+            for (const a of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(t)
+                    .Effect) {
                 var i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(a);
                 if (i && this.gO_.has(i.Type)) {
                     let e = this.EffectType2TechIdsMap.get(i.Type);
                     e || (e = new Set, this.EffectType2TechIdsMap.set(i.Type, e)), e.add(t)
                 }
             }
-            this.nzl.set(t, n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingTechNodeRedDotRefresh, n.b5n)
+            this.nzl.set(t, n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnFishingTechNodeRedDotRefresh, n.b5n)
         }
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingRoleTechRefresh, 4), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingRoleTechRefresh, 5)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingRoleTechRefresh, 4), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.OnFishingRoleTechRefresh, 5)
     }
     UpdateFishingTechData(e) {
-        this.nzl.set(e.b5n, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingTechNodeRefresh, e.b5n)
+        this.nzl.set(e.b5n, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnFishingTechNodeRefresh, e.b5n)
     }
     GetFishingTechUnlock(e) {
         var t = this.nzl.get(e);
-        return !(0 < ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(e).UnlockCondition && !t?.CMs) && 0 < (t?.F6n ?? 0)
+        return !(0 < ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(e)
+            .UnlockCondition && !t?.CMs) && 0 < (t?.F6n ?? 0)
     }
     GetFishingTechUnlockByEffectType(e) {
         var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechList(),
@@ -244,7 +268,8 @@ class FishingModel extends ModelBase_1.ModelBase {
         if (!(e.length <= 0)) {
             var i, n = e[0].Id;
             for (const a of t)
-                if (a.Effect.includes(n)) return (i = this.nzl.get(a.Id)?.F6n ?? 0) <= 0 ? 0 : a.Effect[i - 1]
+                if (a.Effect.includes(n)) return (i = this.nzl.get(a.Id)
+                    ?.F6n ?? 0) <= 0 ? 0 : a.Effect[i - 1]
         }
         return 0
     }
@@ -254,14 +279,16 @@ class FishingModel extends ModelBase_1.ModelBase {
         return e
     }
     get AllFishingTechCount() {
-        return ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechList().length
+        return ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechList()
+            .length
     }
     GetTechNodeCanLevelUp(e) {
         var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(e),
             i = this.nzl.get(e);
         if (i.F6n >= t.Effect.length || !this.GetNodePreNodeUnlock(e)) return !1;
         var n, a, e = t.Effect[i.F6n];
-        for ([n, a] of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(e).Consume)
+        for ([n, a] of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(e)
+            .Consume)
             if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(n) < a) return !1;
         return !0
     }
@@ -270,7 +297,8 @@ class FishingModel extends ModelBase_1.ModelBase {
             var n = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(t);
             if (n.Type === e && !(i.F6n >= n.Effect.length) && this.GetNodePreNodeUnlock(t)) {
                 var a, r, t = n.Effect[i.F6n];
-                for ([a, r] of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(t).Consume)
+                for ([a, r] of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(t)
+                    .Consume)
                     if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(a) >= r) return !0
             }
         }
@@ -281,16 +309,21 @@ class FishingModel extends ModelBase_1.ModelBase {
             var i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(e);
             if (!(t.F6n >= i.Effect.length) && this.GetNodePreNodeUnlock(e)) {
                 var n, a, i = i.Effect[t.F6n];
-                for ([n, a] of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(i).Consume) ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(n) >= a && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingTechNodeRedDotRefresh, e)
+                for ([n, a] of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(i)
+                    .Consume) ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(n) >= a &&
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingTechNodeRedDotRefresh, e)
             }
         }
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingRoleTechRefresh, 4), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingRoleTechRefresh, 5)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFishingRoleTechRefresh, 4), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.OnFishingRoleTechRefresh, 5)
     }
     GetTechNodeCurrentLevel(e) {
-        return this.nzl.get(e)?.F6n ?? 0
+        return this.nzl.get(e)
+            ?.F6n ?? 0
     }
     GetTechNodeMaxLevel(e) {
-        return ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(e).Effect.length
+        return ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(e)
+            .Effect.length
     }
     GetFirstNode() {
         var e = this.NormalTechNodeMap.get(FishingDefine_1.FISHING_TECH_FIRST_NODE_AREA);
@@ -324,14 +357,18 @@ class FishingModel extends ModelBase_1.ModelBase {
     }
     GetNodePreNodeUnlock(e) {
         var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(e);
-        return t.PreNode ? this.GetFishingTechUnlock(t.PreNode) : !(0 < ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(e).UnlockCondition) || (this.nzl.get(e)?.CMs ?? !1)
+        return t.PreNode ? this.GetFishingTechUnlock(t.PreNode) : !(0 < ConfigManager_1.ConfigManager
+            .FishingConfig.GetFishingTechById(e)
+            .UnlockCondition) || (this.nzl.get(e)
+            ?.CMs ?? !1)
     }
     GetNodeLevelUpItemEnough(e) {
         var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(e),
             e = this.nzl.get(e);
         let i = 0;
         i = e?.F6n ? t.Effect[e.F6n] : t.Effect[0];
-        for (const n of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(i).Consume)
+        for (const n of ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechEffectById(i)
+                .Consume)
             if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(n[0]) < n[1]) return !1;
         return !0
     }
@@ -351,35 +388,53 @@ class FishingModel extends ModelBase_1.ModelBase {
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SailingIsFix, e)
     }
     GetShipCapacityInfoTuple(e) {
-        return [ModelManager_1.ModelManager.DockyardModel.BackpackUseSize, ModelManager_1.ModelManager.DockyardModel.BackpackSize]
+        return [ModelManager_1.ModelManager.DockyardModel.BackpackUseSize, ModelManager_1.ModelManager
+            .DockyardModel.BackpackSize
+        ]
     }
     GetShipCageCapacityInfoTuple(e) {
         var t = this.GetCageDataByConfigId(e);
-        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63, "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", ["configId", e]), [0, 0]) : [(e = t.Data).bMs.length, e.zT_]
+        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63,
+            "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", ["configId", e]), [0, 0]) : [(e = t.Data)
+            .bMs.length, e.zT_
+        ]
     }
     GetShipCageNextHarvestTimeStamp(e) {
         var t = this.GetCageDataByConfigId(e);
-        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63, "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", ["configId", e]), 0) : MathUtils_1.MathUtils.LongToNumber(t.Data.ZT_)
+        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63,
+            "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", ["configId", e]), 0) : MathUtils_1.MathUtils.LongToNumber(t
+            .Data.ZT_)
     }
     GetFishingPointCapacityInfoTuple(e) {
         var t = this.GetFishingPointDataByPbEntityId(e);
-        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63, "[捕鱼系统]->获取捕鱼点容量错误，未找到对应捕鱼点数据。", ["entityId", e]), [0, 0]) : [t.CurrentCount, t.MaxCount]
+        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63,
+            "[捕鱼系统]->获取捕鱼点容量错误，未找到对应捕鱼点数据。", ["entityId", e]), [0, 0]) : [t.CurrentCount, t.MaxCount]
     }
     GetFishingPointAppearTimeLocalKey(e) {
-        var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPointConfigByEntityId(e).ShowItem,
-            i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(t).Time;
-        return 1 === i ? "Fishing_WholeDay" : 2 === i ? "Fishing_OnlyDay" : 3 === i ? "Fishing_OnlyNight" : (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63, "[捕鱼系统]->获取鱼点的出没时间文本Key错误。", ["entityId", e], ["展示道具", t], ["出没时间", i]), "")
+        var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPointConfigByEntityId(e)
+            .ShowItem,
+            i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(t)
+            .Time;
+        return 1 === i ? "Fishing_WholeDay" : 2 === i ? "Fishing_OnlyDay" : 3 === i ? "Fishing_OnlyNight" : (
+            Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63, "[捕鱼系统]->获取鱼点的出没时间文本Key错误。", [
+                "entityId", e
+            ], ["展示道具", t], ["出没时间", i]), "")
     }
     GetFishingPointNameLocalKey(e) {
-        e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPointConfigByEntityId(e).ShowItem;
-        return ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(e).Name
+        e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPointConfigByEntityId(e)
+            .ShowItem;
+        return ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(e)
+            .Name
     }
     GetFishingPointTechNameLocalKey(e) {
-        e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPointConfigByEntityId(e).UnlockTech;
-        return ConfigManager_1.ConfigManager.FishingConfig.GetFishingTagConfig(e).Name
+        e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPointConfigByEntityId(e)
+            .UnlockTech;
+        return ConfigManager_1.ConfigManager.FishingConfig.GetFishingTagConfig(e)
+            .Name
     }
     IsOnShipVehicle() {
-        var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Entity.GetComponent(246);
+        var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent)
+            ?.Entity.GetComponent(246);
         return (e && e.IsOnVehicle) ?? !1
     }
     SetHandBookData(e) {
@@ -399,7 +454,8 @@ class FishingModel extends ModelBase_1.ModelBase {
             };
             this.FishingItemHandBookRewardMap.set(a.s5n, i)
         }
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshHandBookRewardView), ModelManager_1.ModelManager.FishingModel.FishingItemHandBookUnlockTraceList = e.WA_
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshHandBookRewardView),
+            ModelManager_1.ModelManager.FishingModel.FishingItemHandBookUnlockTraceList = e.WA_
     }
     RefreshHandBookData(e) {
         var t;
@@ -411,24 +467,27 @@ class FishingModel extends ModelBase_1.ModelBase {
     }
     GetFishingItemIdList() {
         var e = [];
-        for (const t of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingItemConfig()) t.IllustratedNum <= 0 || e.push(t.Id);
+        for (const t of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingItemConfig()) t
+            .IllustratedNum <= 0 || e.push(t.Id);
         return e
     }
     GetFishingItemList() {
         var e, t = [];
-        for (const i of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingItemConfig()) i.IllustratedNum <= 0 || (e = {
-            Id: i.Id,
-            Type: i.Category,
-            Area: i.Area,
-            Tech: i.Tech,
-            Time: i.Time,
-            HandBookId: i.IllustratedNum
-        }, t.push(e));
+        for (const i of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingItemConfig()) i
+            .IllustratedNum <= 0 || (e = {
+                Id: i.Id,
+                Type: i.Category,
+                Area: i.Area,
+                Tech: i.Tech,
+                Time: i.Time,
+                HandBookId: i.IllustratedNum
+            }, t.push(e));
         return t
     }
     get AllFishingItemCount() {
         let e = 0;
-        for (const t of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingItemConfig()) 0 < t.IllustratedNum && e++;
+        for (const t of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingItemConfig()) 0 < t
+            .IllustratedNum && e++;
         return e
     }
     get UnLockFishingItemCount() {
@@ -437,7 +496,9 @@ class FishingModel extends ModelBase_1.ModelBase {
     GetSizeIsGoldSize(e) {
         var t, i = [],
             n = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(e);
-        return n.SizeWeight.length < FishingDefine_1.FISHING_SIZE_TYPE || (e = this.FishingItemHandBookDataMap.get(e)) && (t = n.SizeWeight[0], e.MinSize <= t.ArrayInt[1] && i.push(0), t = n.SizeWeight[2], e.MaxSize >= t.ArrayInt[0]) && i.push(2), i
+        return n.SizeWeight.length < FishingDefine_1.FISHING_SIZE_TYPE || (e = this.FishingItemHandBookDataMap
+            .get(e)) && (t = n.SizeWeight[0], e.MinSize <= t.ArrayInt[1] && i.push(0), t = n.SizeWeight[2],
+            e.MaxSize >= t.ArrayInt[0]) && i.push(2), i
     }
     GetHandBookRewardHaveTakenCount() {
         let e = 0;
@@ -452,7 +513,8 @@ class FishingModel extends ModelBase_1.ModelBase {
             Current: e.lMs,
             Target: e.j6n
         };
-        this.FishingItemHandBookRewardMap.set(e.s5n, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingRefreshHandBookRewardView)
+        this.FishingItemHandBookRewardMap.set(e.s5n, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .FishingRefreshHandBookRewardView)
     }
     GetHandBookRewardRedDotState() {
         for (const e of this.FishingItemHandBookRewardMap.values())

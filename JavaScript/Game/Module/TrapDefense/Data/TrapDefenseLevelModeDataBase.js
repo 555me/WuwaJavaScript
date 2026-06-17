@@ -10,17 +10,21 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     TrapDefenseLevelData_1 = require("./TrapDefenseLevelData");
 class TrapDefenseLevelModeDataBase {
     constructor(e) {
-        this.ActivityId = 0, this.LevelDataList = [], this.CacheReachOpenTimeLevels = new Set, this.IsChangeCacheLevels = !1, this.ActivityId = e
+        this.ActivityId = 0, this.LevelDataList = [], this.CacheReachOpenTimeLevels = new Set, this
+            .IsChangeCacheLevels = !1, this.ActivityId = e
     }
     static Create(e) {
         e = new this(e);
         return e.Init(), e.InitLocalData(), e
     }
     InitLocalData() {
-        this.CacheReachOpenTimeLevels = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseLevelReachOpenTime) ?? new Set
+        this.CacheReachOpenTimeLevels = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.TrapDefenseLevelReachOpenTime) ?? new Set
     }
     SaveCacheReachOpenTimeLevels() {
-        this.IsChangeCacheLevels && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.TrapDefenseLevelReachOpenTime, this.CacheReachOpenTimeLevels), this.IsChangeCacheLevels = !1)
+        this.IsChangeCacheLevels && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.TrapDefenseLevelReachOpenTime, this.CacheReachOpenTimeLevels), this
+            .IsChangeCacheLevels = !1)
     }
     AddLevelConfig(e) {
         e = TrapDefenseLevelData_1.TrapDefenseLevelData.Create(e);
@@ -46,7 +50,8 @@ class TrapDefenseLevelModeDataBase {
     }
     GetNextChallengeData() {
         var e = this.LevelDataList.findIndex(e => !e.IsUnlock);
-        return e < 0 ? this.LevelDataList[this.LevelDataList.length - 1] : 0 === e ? this.LevelDataList[0] : this.LevelDataList[e - 1]
+        return e < 0 ? this.LevelDataList[this.LevelDataList.length - 1] : 0 === e ? this.LevelDataList[0] : this
+            .LevelDataList[e - 1]
     }
     RedDotLevelReachOpenTime() {
         for (const e of this.LevelDataList)
@@ -54,7 +59,10 @@ class TrapDefenseLevelModeDataBase {
         return !1
     }
     CheckLevelReachOpenTimeRedDotState(e) {
-        return !!this.GetLevelReachOpenTimeRedDotState(e) && (this.IsChangeCacheLevels = !0, this.CacheReachOpenTimeLevels.add(e.Id), EventSystem_1.EventSystem.Emit(this.GetLevelReachOpenTimeRedDotEventName()), ActivityControllerHolder_1.ActivityControllerHolder.ActivityTrapDefenseController?.RefreshActivityRedDot(), !0)
+        return !!this.GetLevelReachOpenTimeRedDotState(e) && (this.IsChangeCacheLevels = !0, this
+            .CacheReachOpenTimeLevels.add(e.Id), EventSystem_1.EventSystem.Emit(this
+                .GetLevelReachOpenTimeRedDotEventName()), ActivityControllerHolder_1.ActivityControllerHolder
+            .ActivityTrapDefenseController?.RefreshActivityRedDot(), !0)
     }
     GetLevelReachOpenTimeRedDotState(e) {
         return !this.CacheReachOpenTimeLevels.has(e.Id) && e.IsReachOpenTimeIgnoreZero()

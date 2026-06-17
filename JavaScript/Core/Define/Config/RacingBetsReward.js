@@ -27,19 +27,23 @@ class RacingBetsReward {
         return this.rewardtype()
     }
     get TargetReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.targetrewardLength(), this.targetrewardKey, this.targetrewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.targetrewardLength(), this.targetrewardKey, this
+            .targetrewardValue, this)
     }
     targetrewardKey(t) {
-        return this.targetreward(t)?.key()
+        return this.targetreward(t)
+            ?.key()
     }
     targetrewardValue(t) {
-        return this.targetreward(t)?.value()
+        return this.targetreward(t)
+            ?.value()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsRacingBetsReward(t, e) {
-        return (e || new RacingBetsReward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RacingBetsReward)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -56,7 +60,8 @@ class RacingBetsReward {
     rewardname(t) {
         var e = this.J7.__offset(this.z7, 10),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     resettype() {
         var t = this.J7.__offset(this.z7, 12);
@@ -71,7 +76,8 @@ class RacingBetsReward {
     }
     targetreward(t, e) {
         var r = this.J7.__offset(this.z7, 16);
-        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     targetrewardLength() {
         var t = this.J7.__offset(this.z7, 16);

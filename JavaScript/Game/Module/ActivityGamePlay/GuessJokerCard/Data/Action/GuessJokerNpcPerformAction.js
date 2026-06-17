@@ -12,12 +12,18 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
 class GuessJokerNpcPerformAction extends GuessJokerActionBase_1.GuessJokerActionBase {
     constructor(e, s = 0, t = GuessJokerUtils_1.GuessJokerUtils.GetJokerParamConfig("GuessJokerMaxPerformTime")) {
         super(), this.tLf = 0, this.iLf = 0, this.ac = 0, this.Aag = e => {
-            e !== this.ac ? Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "OnGuessJokerFinishPokerPerformAction state is not match", ["notify state", e], ["this.State", this.ac]) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "OnGuessJokerFinishPokerPerformAction!!"), this.Done = !0)
+            e !== this.ac ? Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78,
+                "OnGuessJokerFinishPokerPerformAction state is not match", ["notify state", e], [
+                    "this.State", this.ac
+                ]) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78,
+                "OnGuessJokerFinishPokerPerformAction!!"), this.Done = !0)
         }, this.tLf = e, this.iLf = s, this.Duration = t
     }
     OnStart() {
         var e;
-        ModelManager_1.ModelManager.GuessJokerGamePlayModel ? (e = GuessJokerUtils_1.GuessJokerUtils.CalculateNpcState(this.tLf, this.iLf), this.ac = e, this.b_g(), ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetNpcPokerState(e)) : this.Done = !0
+        ModelManager_1.ModelManager.GuessJokerGamePlayModel ? (e = GuessJokerUtils_1.GuessJokerUtils
+            .CalculateNpcState(this.tLf, this.iLf), this.ac = e, this.b_g(), ModelManager_1.ModelManager
+            .GuessJokerGamePlayModel.SetNpcPokerState(e)) : this.Done = !0
     }
     b_g() {
         let e = void 0;

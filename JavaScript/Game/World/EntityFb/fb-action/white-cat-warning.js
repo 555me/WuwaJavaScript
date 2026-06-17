@@ -11,10 +11,12 @@ class WhiteCatWarning {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsWhiteCatWarning(t, i) {
-        return (i || new WhiteCatWarning).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new WhiteCatWarning)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsWhiteCatWarning(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new WhiteCatWarning).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new WhiteCatWarning)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class WhiteCatWarning {
         return t.endObject()
     }
     static createWhiteCatWarning(t, i, e) {
-        return WhiteCatWarning.startWhiteCatWarning(t), WhiteCatWarning.addType(t, i), WhiteCatWarning.addWarningText(t, e), WhiteCatWarning.endWhiteCatWarning(t)
+        return WhiteCatWarning.startWhiteCatWarning(t), WhiteCatWarning.addType(t, i), WhiteCatWarning
+            .addWarningText(t, e), WhiteCatWarning.endWhiteCatWarning(t)
     }
 }
 exports.WhiteCatWarning = WhiteCatWarning;

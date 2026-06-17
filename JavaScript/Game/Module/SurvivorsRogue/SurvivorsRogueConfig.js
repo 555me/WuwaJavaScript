@@ -2,8 +2,10 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.SurvivorsRogueConfig = void 0;
-const SkillGameplayButtonByGameplayType_1 = require("../../../Core/Define/ConfigQuery/SkillGameplayButtonByGameplayType"),
-    SurvivorsActivityConfigByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsActivityConfigByActivityId"),
+const SkillGameplayButtonByGameplayType_1 = require(
+        "../../../Core/Define/ConfigQuery/SkillGameplayButtonByGameplayType"),
+    SurvivorsActivityConfigByActivityId_1 = require(
+        "../../../Core/Define/ConfigQuery/SurvivorsActivityConfigByActivityId"),
     SurvivorsComboById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsComboById"),
     SurvivorsItemByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsItemByActivityId"),
     SurvivorsItemById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsItemById"),

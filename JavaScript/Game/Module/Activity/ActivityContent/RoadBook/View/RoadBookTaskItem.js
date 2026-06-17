@@ -13,9 +13,10 @@ const UE = require("ue"),
     ActivityButtonItem_1 = require("../../UniversalComponents/Functional/ActivityButtonItem");
 class RoadBookTaskItemBase extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(t) {
-        super(), this.ActivityBaseData = t, this.RewardScrollView = void 0, this.ButtonItem = void 0, this.RewardButtonItem = void 0, this.TaskData = void 0, this.sGe = () => {
-            return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
-        }, this.OnClickedButton = () => {}, this.OnClickedRewardButton = () => {}
+        super(), this.ActivityBaseData = t, this.RewardScrollView = void 0, this.ButtonItem = void 0, this
+            .RewardButtonItem = void 0, this.TaskData = void 0, this.sGe = () => {
+                return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
+            }, this.OnClickedButton = () => {}, this.OnClickedRewardButton = () => {}
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,11 +32,16 @@ class RoadBookTaskItemBase extends GridProxyAbstract_1.GridProxyAbstract {
     }
     async OnBeforeStartAsync() {
         var t = this.GetItem(4),
-            t = (this.ButtonItem = new ActivityButtonItem_1.ActivityButtonItem, await this.ButtonItem.CreateByActorAsync(t.GetOwner()), this.ButtonItem.SetFunction(this.OnClickedButton), this.GetItem(7));
-        this.RewardButtonItem = new ActivityButtonItem_1.ActivityButtonItem, await this.RewardButtonItem.CreateByActorAsync(t.GetOwner()), this.RewardButtonItem.SetFunction(this.OnClickedRewardButton)
+            t = (this.ButtonItem = new ActivityButtonItem_1.ActivityButtonItem, await this.ButtonItem
+                .CreateByActorAsync(t.GetOwner()), this.ButtonItem.SetFunction(this.OnClickedButton), this
+                .GetItem(7));
+        this.RewardButtonItem = new ActivityButtonItem_1.ActivityButtonItem, await this.RewardButtonItem
+            .CreateByActorAsync(t.GetOwner()), this.RewardButtonItem.SetFunction(this.OnClickedRewardButton)
     }
     OnStart() {
-        this.RewardScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.sGe), this.ButtonItem.SetLocalTextNew("MapTravelJump_Text"), this.RewardButtonItem.SetLocalTextNew("MapTravelGetReward_Text")
+        this.RewardScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(
+                2), this.sGe), this.ButtonItem.SetLocalTextNew("MapTravelJump_Text"), this.RewardButtonItem
+            .SetLocalTextNew("MapTravelGetReward_Text")
     }
     Refresh(t) {
         this.TaskData = t
@@ -44,7 +50,8 @@ class RoadBookTaskItemBase extends GridProxyAbstract_1.GridProxyAbstract {
 class RoadBookTaskNormalItem extends RoadBookTaskItemBase {
     constructor() {
         super(...arguments), this.TaskData = void 0, this.D8u = void 0, this.OnClickedButton = () => {
-            var t = ConfigManager_1.ConfigManager.ActivityRoadBookConfig.GetRoadBookTaskConfig(this.TaskData.Id);
+            var t = ConfigManager_1.ConfigManager.ActivityRoadBookConfig.GetRoadBookTaskConfig(this.TaskData
+            .Id);
             t.JumpId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.JumpId)
         }, this.OnClickedRewardButton = () => {
             this.D8u?.()
@@ -56,7 +63,11 @@ class RoadBookTaskNormalItem extends RoadBookTaskItemBase {
             i = 2 === t.Status,
             s = 0 < e.JumpId && 1 === t.Status,
             r = 0 === t.Status;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), this.GetText(1).SetText(Math.min(t.Current, t.Target) + "/" + t.Target), this.SVl(e.TaskReward), this.ButtonItem.SetUiActive(s), this.RewardButtonItem.SetUiActive(r), this.GetItem(6).SetUIActive(0 === e.JumpId && !i), this.GetItem(5).SetUIActive(i)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), this.GetText(1)
+            .SetText(Math.min(t.Current, t.Target) + "/" + t.Target), this.SVl(e.TaskReward), this.ButtonItem
+            .SetUiActive(s), this.RewardButtonItem.SetUiActive(r), this.GetItem(6)
+            .SetUIActive(0 === e.JumpId && !i), this.GetItem(5)
+            .SetUIActive(i)
     }
     SVl(t) {
         var e = [];
@@ -81,7 +92,11 @@ class RoadBookTaskLockItem extends RoadBookTaskItemBase {
         }
     }
     Refresh(t) {
-        this.TaskData = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t.ConditionGroupId) ?? ""), this.GetText(1).SetUIActive(!1), this.ButtonItem.SetUiActive(0 < t.JumpId), this.GetItem(6).SetUIActive(0 === t.JumpId), this.GetItem(5).SetUIActive(!0)
+        this.TaskData = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), LevelGeneralCommons_1
+                .LevelGeneralCommons.GetConditionGroupHintText(t.ConditionGroupId) ?? ""), this.GetText(1)
+            .SetUIActive(!1), this.ButtonItem.SetUiActive(0 < t.JumpId), this.GetItem(6)
+            .SetUIActive(0 === t.JumpId), this.GetItem(5)
+            .SetUIActive(!0)
     }
 }
 exports.RoadBookTaskLockItem = RoadBookTaskLockItem;
@@ -95,7 +110,11 @@ class MotorChallengeItem extends RoadBookTaskItemBase {
         this.TaskData = t;
         var e = ConfigManager_1.ConfigManager.ActivityRoadBookConfig.GetMotorChallengeConfig(this.TaskData.Id),
             i = 2 === t.Status;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.ScoreText), this.GetText(1).SetText(t.Current + "/" + t.Target), this.SVl(e.Reward), this.RewardButtonItem.SetUiActive(0 === t.Status), this.GetItem(6).SetUIActive(1 === t.Status), this.GetItem(5).SetUIActive(i)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.ScoreText), this.GetText(1)
+            .SetText(t.Current + "/" + t.Target), this.SVl(e.Reward), this.RewardButtonItem.SetUiActive(0 === t
+                .Status), this.GetItem(6)
+            .SetUIActive(1 === t.Status), this.GetItem(5)
+            .SetUIActive(i)
     }
     SetClickRewardCb(t) {
         this.GKc = t

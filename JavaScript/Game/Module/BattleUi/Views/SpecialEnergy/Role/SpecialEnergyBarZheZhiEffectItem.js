@@ -23,20 +23,27 @@ class SpecialEnergyBarZheZhiEffectItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetUiNiagara(3).SetUIActive(!1), this.GetUiNiagara(4).SetUIActive(!1), this.Est(5), this.Est(6)
+        super.OnStart(), this.GetUiNiagara(3)
+            .SetUIActive(!1), this.GetUiNiagara(4)
+            .SetUIActive(!1), this.Est(5), this.Est(6)
     }
     SetNiagaraParam(t, e) {
-        this.GetUiNiagara(2).SetNiagaraVarFloat(t, e)
+        this.GetUiNiagara(2)
+            .SetNiagaraVarFloat(t, e)
     }
     SetVisible(t) {
-        this.yne !== t && ((this.yne = t) ? (this.Gnt(6), this.GetUiNiagara(4).SetUIActive(!1), this.bnt(5)) : (this.Gnt(5), this.GetUiNiagara(3).SetUIActive(!1), this.bnt(6)))
+        this.yne !== t && ((this.yne = t) ? (this.Gnt(6), this.GetUiNiagara(4)
+            .SetUIActive(!1), this.bnt(5)) : (this.Gnt(5), this.GetUiNiagara(3)
+            .SetUIActive(!1), this.bnt(6)))
     }
     OnBeforeHide() {
         this.Hnt = void 0
     }
     Est(t) {
         var e = [],
-            i = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
+            i = this.GetItem(t)
+            .GetOwner()
+            .K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
             s = i.Num();
         for (let t = 0; t < s; t++) e.push(i.Get(t));
         this.Hnt || (this.Hnt = new Map), this.Hnt.set(t, e)

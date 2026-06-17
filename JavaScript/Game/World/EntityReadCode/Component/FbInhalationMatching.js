@@ -14,7 +14,8 @@ class FbInhalationMatching {
         return this.oYh || (this.oYh = !0, this.nYh = this.FbDataInternal.inhalationStrength()), this.nYh
     }
     get EntityMatch() {
-        return this.gFh || (this.gFh = !0, this.fFh = FbCategoryMatchingCondition_1.FbCategoryMatchingCondition.Create(this.FbDataInternal.entityMatch())), this.fFh
+        return this.gFh || (this.gFh = !0, this.fFh = FbCategoryMatchingCondition_1.FbCategoryMatchingCondition
+            .Create(this.FbDataInternal.entityMatch())), this.fFh
     }
 }
 exports.FbInhalationMatching = FbInhalationMatching;

@@ -13,7 +13,8 @@ class Theme26MainView extends SevenHillsMainView_1.SevenHillsMainView {
     }
     RefreshTitleIcon() {}
     GetExtraResourceId(e) {
-        return ActivityLongShanController_1.ActivityLongShanController.GetActivityUiConfig(e.Id).MainViewId
+        return ActivityLongShanController_1.ActivityLongShanController.GetActivityUiConfig(e.Id)
+            .MainViewId
     }
 }
 exports.Theme26MainView = Theme26MainView;

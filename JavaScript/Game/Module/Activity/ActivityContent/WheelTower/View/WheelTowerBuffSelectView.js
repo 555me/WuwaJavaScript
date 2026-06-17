@@ -17,9 +17,11 @@ class WheelTowerBuffSelectView extends UiViewBase_1.UiViewBase {
             var e = new BuffCard;
             return e.SetToggleCallback(this.ZW1), e
         }, this.ZW1 = (e, i) => {
-            this.jrf = e, this.Hrf?.SelectGridProxy(i), this.GetButton(4)?.SetSelfInteractive(!0)
+            this.jrf = e, this.Hrf?.SelectGridProxy(i), this.GetButton(4)
+                ?.SetSelfInteractive(!0)
         }, this.p5t = () => {
-            -1 !== this.jrf && (ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = this.jrf), this.CloseMe()
+            -1 !== this.jrf && (ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = this.jrf), this
+                .CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -36,13 +38,19 @@ class WheelTowerBuffSelectView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Hrf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.$rf), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.GetItem(5)?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.EndlessMode), this.GetItem(6)?.SetUIActive(!ModelManager_1.ModelManager.WheelTowerModel.EndlessMode)
+        this.Hrf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2)
+                .GetOwner(), this.$rf), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.GetItem(5)
+            ?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.EndlessMode), this.GetItem(6)
+            ?.SetUIActive(!ModelManager_1.ModelManager.WheelTowerModel.EndlessMode)
     }
     OnStart() {
         var e = ModelManager_1.ModelManager.WheelTowerModel.GetLevelBuffList();
         this.Hrf?.RefreshByData([...e]), this.lqe?.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), this.GetButton(4)?.SetSelfInteractive(-1 !== this.jrf)
+                this.CloseMe()
+            }), this.GetButton(4)
+            ?.SetSelfInteractive(-1 !== this.jrf)
     }
     GetExtraResourceId(e) {
         return e === WheelTowerDefine_1.WHEEL_TOWER_VERSION_32 ? "UiView_WheelTowerBuffSelect32" : ""
@@ -69,7 +77,11 @@ class BuffCard extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, i, t) {
         this.eHr = e;
         var s = ConfigManager_1.ConfigManager.WheelTowerConfig.GetBuffConfigById(e);
-        this.SetTextureShowUntilLoaded(s.Icon, this.GetTexture(1)), this.GetText(2)?.ShowTextNew(s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s.Desc, ...s.DescParam), this.GetItem(4)?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff === e), this.SetToggleSelect(!1, !0)
+        this.SetTextureShowUntilLoaded(s.Icon, this.GetTexture(1)), this.GetText(2)
+            ?.ShowTextNew(s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s.Desc, ...s.DescParam),
+            this.GetItem(4)
+            ?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff === e), this.SetToggleSelect(
+                !1, !0)
     }
     OnDeselected(e) {
         this.SetToggleSelect(!1)
@@ -78,7 +90,8 @@ class BuffCard extends GridProxyAbstract_1.GridProxyAbstract {
         this.WYl = e
     }
     SetToggleSelect(e, i = !1) {
-        this.GetExtendToggle(0).SetToggleStateForce(e ? 1 : 0, !1, !1, i)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(e ? 1 : 0, !1, !1, i)
     }
 }
 //# sourceMappingURL=WheelTowerBuffSelectView.js.map

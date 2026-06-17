@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 });
 const UE = require("ue"),
-    GameplayCueController_1 = require("../NewWorld/Character/Common/Component/Abilities/GameplayCueSFX/Controller/GameplayCueController"),
+    GameplayCueController_1 = require(
+        "../NewWorld/Character/Common/Component/Abilities/GameplayCueSFX/Controller/GameplayCueController"),
     entityCueMap = new Map;
 class TsAnimNotifyStateAddGameplayCue extends UE.KuroAnimNotifyState {
     constructor() {
@@ -11,7 +12,8 @@ class TsAnimNotifyStateAddGameplayCue extends UE.KuroAnimNotifyState {
     }
     Constructor() {}
     K2_NotifyBegin(e, t, r) {
-        e = e.GetOwner()?.CharacterActorComponent;
+        e = e.GetOwner()
+            ?.CharacterActorComponent;
         if (!e?.Valid) return !1;
         var e = e.Entity,
             o = e?.GetComponent(23);
@@ -28,7 +30,8 @@ class TsAnimNotifyStateAddGameplayCue extends UE.KuroAnimNotifyState {
         return !0
     }
     K2_NotifyEnd(e, t) {
-        e = e.GetOwner()?.CharacterActorComponent;
+        e = e.GetOwner()
+            ?.CharacterActorComponent;
         if (!e?.Valid) return !1;
         var e = e.Entity,
             r = e?.GetComponent(23);

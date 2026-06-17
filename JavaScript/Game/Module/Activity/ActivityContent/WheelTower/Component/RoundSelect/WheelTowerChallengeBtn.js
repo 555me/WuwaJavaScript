@@ -21,10 +21,12 @@ class WheelTowerChallengeBtn extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetRedDotVisible(e) {
-        this.GetItem(3).SetUIActive(e)
+        this.GetItem(3)
+            .SetUIActive(e)
     }
     SetEnableClick(e) {
-        this.GetButton(0)?.SetSelfInteractive(e)
+        this.GetButton(0)
+            ?.SetSelfInteractive(e)
     }
     SetFunction(e) {
         this.Gke = e

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.unionListToUnionCondition2 = exports.unionToUnionCondition2 = exports.UnionCondition2 = void 0;
 const check_ai_state_js_1 = require("../fb-condition/check-ai-state.js"),
     check_alert_area_enabled_js_1 = require("../fb-condition/check-alert-area-enabled.js"),
-    check_calabash_develop_reward_condition_js_1 = require("../fb-condition/check-calabash-develop-reward-condition.js"),
+    check_calabash_develop_reward_condition_js_1 = require(
+    "../fb-condition/check-calabash-develop-reward-condition.js"),
     check_certain_fishing_item_count_js_1 = require("../fb-condition/check-certain-fishing-item-count.js"),
     check_chess_winner_js_1 = require("../fb-condition/check-chess-winner.js"),
     check_child_quest_finished_js_1 = require("../fb-condition/check-child-quest-finished.js"),
@@ -20,7 +21,8 @@ const check_ai_state_js_1 = require("../fb-condition/check-ai-state.js"),
     check_entities_exist_js_1 = require("../fb-condition/check-entities-exist.js"),
     check_entity_distance_condition_js_1 = require("../fb-condition/check-entity-distance-condition.js"),
     check_entity_gravity_direction_js_1 = require("../fb-condition/check-entity-gravity-direction.js"),
-    check_entity_has_scene_item_attribute_tag_js_1 = require("../fb-condition/check-entity-has-scene-item-attribute-tag.js"),
+    check_entity_has_scene_item_attribute_tag_js_1 = require(
+        "../fb-condition/check-entity-has-scene-item-attribute-tag.js"),
     check_entity_is_visibility_js_1 = require("../fb-condition/check-entity-is-visibility.js"),
     check_entity_locked_condition_js_1 = require("../fb-condition/check-entity-locked-condition.js"),
     check_entity_position_js_1 = require("../fb-condition/check-entity-position.js"),
@@ -41,11 +43,13 @@ const check_ai_state_js_1 = require("../fb-condition/check-ai-state.js"),
     check_level_play_state_js_1 = require("../fb-condition/check-level-play-state.js"),
     check_lord_gym_finish_condition_js_1 = require("../fb-condition/check-lord-gym-finish-condition.js"),
     check_node_status_js_1 = require("../fb-condition/check-node-status.js"),
-    check_player_can_join_activity_condition_js_1 = require("../fb-condition/check-player-can-join-activity-condition.js"),
+    check_player_can_join_activity_condition_js_1 = require(
+        "../fb-condition/check-player-can-join-activity-condition.js"),
     check_player_gender_js_1 = require("../fb-condition/check-player-gender.js"),
     check_player_position_js_1 = require("../fb-condition/check-player-position.js"),
     check_player_skill_ready_condition_js_1 = require("../fb-condition/check-player-skill-ready-condition.js"),
-    check_player_state_restriction_condition_js_1 = require("../fb-condition/check-player-state-restriction-condition.js"),
+    check_player_state_restriction_condition_js_1 = require(
+        "../fb-condition/check-player-state-restriction-condition.js"),
     check_rogue_ability_select_condition_js_1 = require("../fb-condition/check-rogue-ability-select-condition.js"),
     check_sub_level_state_js_1 = require("../fb-condition/check-sub-level-state.js"),
     check_system_event_bvb_js_1 = require("../fb-condition/check-system-event-bvb.js"),
@@ -63,9 +67,11 @@ const check_ai_state_js_1 = require("../fb-condition/check-ai-state.js"),
     compare_entity_state_condition_js_1 = require("../fb-condition/compare-entity-state-condition.js"),
     compare_explore_level_condition_js_1 = require("../fb-condition/compare-explore-level-condition.js"),
     compare_fishing_boat_state_js_1 = require("../fb-condition/compare-fishing-boat-state.js"),
-    compare_fishing_prestige_level_condition_js_1 = require("../fb-condition/compare-fishing-prestige-level-condition.js"),
+    compare_fishing_prestige_level_condition_js_1 = require(
+        "../fb-condition/compare-fishing-prestige-level-condition.js"),
     compare_fishing_tech_level_js_1 = require("../fb-condition/compare-fishing-tech-level.js"),
-    compare_level_play_reward_state_condition_js_1 = require("../fb-condition/compare-level-play-reward-state-condition.js"),
+    compare_level_play_reward_state_condition_js_1 = require(
+        "../fb-condition/compare-level-play-reward-state-condition.js"),
     compare_lift_condition_js_1 = require("../fb-condition/compare-lift-condition.js"),
     compare_npc_perform_state_condition_js_1 = require("../fb-condition/compare-npc-perform-state-condition.js"),
     compare_player_motion_state_js_1 = require("../fb-condition/compare-player-motion-state.js"),
@@ -425,7 +431,60 @@ function unionListToUnionCondition2(e, n, i) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.CompareVarCondition = 1] = "CompareVarCondition", e[e.QuestStateEqualCondition = 2] = "QuestStateEqualCondition", e[e.CompareExploreLevelCondition = 3] = "CompareExploreLevelCondition", e[e.CompareCalabashLevelCondition = 4] = "CompareCalabashLevelCondition", e[e.CompareLiftCondition = 5] = "CompareLiftCondition", e[e.CompareEntityStateCondition = 6] = "CompareEntityStateCondition", e[e.CompareNpcPerformStateCondition = 7] = "CompareNpcPerformStateCondition", e[e.CheckTreasureBeenClaimedCondition = 8] = "CheckTreasureBeenClaimedCondition", e[e.CompareEntityGroupStateCondition = 9] = "CompareEntityGroupStateCondition", e[e.CompareEntitySelfStateCondition = 10] = "CompareEntitySelfStateCondition", e[e.CompareLevelPlayRewardStateCondition = 11] = "CompareLevelPlayRewardStateCondition", e[e.HourToHourCondition = 12] = "HourToHourCondition", e[e.RangeSphere = 13] = "RangeSphere", e[e.CheckItems = 14] = "CheckItems", e[e.HasBuff = 15] = "HasBuff", e[e.CheckSystemFunction = 16] = "CheckSystemFunction", e[e.CheckAiState = 17] = "CheckAiState", e[e.CompareDungeonId = 18] = "CompareDungeonId", e[e.CompareTimePeriod = 19] = "CompareTimePeriod", e[e.CompareWeather = 20] = "CompareWeather", e[e.CheckLevelPlayState = 21] = "CheckLevelPlayState", e[e.CheckLevelPlayCompleteNumber = 22] = "CheckLevelPlayCompleteNumber", e[e.CheckCurrentRole = 23] = "CheckCurrentRole", e[e.CheckPlayerGender = 24] = "CheckPlayerGender", e[e.CheckInCombat = 25] = "CheckInCombat", e[e.CheckChildQuestFinished = 26] = "CheckChildQuestFinished", e[e.CheckNodeStatus = 27] = "CheckNodeStatus", e[e.CheckChildQuestStatus = 28] = "CheckChildQuestStatus", e[e.CheckEntitiesExist = 29] = "CheckEntitiesExist", e[e.CheckPlayerPosition = 30] = "CheckPlayerPosition", e[e.CheckEntityPosition = 31] = "CheckEntityPosition", e[e.CheckDungeonFinish = 32] = "CheckDungeonFinish", e[e.CheckEntityIsVisibility = 33] = "CheckEntityIsVisibility", e[e.ComparePlayerMotionState = 34] = "ComparePlayerMotionState", e[e.ComparePlayerMotionState2 = 35] = "ComparePlayerMotionState2", e[e.CheckDataLayerCondition = 36] = "CheckDataLayerCondition", e[e.CheckHookLockPointCondition = 37] = "CheckHookLockPointCondition", e[e.CheckPlayerSkillReadyCondition = 38] = "CheckPlayerSkillReadyCondition", e[e.CheckPlayerStateRestrictionCondition = 39] = "CheckPlayerStateRestrictionCondition", e[e.CheckLordGymFinishCondition = 40] = "CheckLordGymFinishCondition", e[e.CheckCalabashDevelopRewardCondition = 41] = "CheckCalabashDevelopRewardCondition", e[e.CompareFishingPrestigeLevelCondition = 42] = "CompareFishingPrestigeLevelCondition", e[e.CheckCertainFishingItemCount = 43] = "CheckCertainFishingItemCount", e[e.CompleteCertainFishingEntrust = 44] = "CompleteCertainFishingEntrust", e[e.CompareFishingBoatState = 45] = "CompareFishingBoatState", e[e.CheckJigsawInfoCondition = 46] = "CheckJigsawInfoCondition", e[e.CheckGameplayTagCondition = 47] = "CheckGameplayTagCondition", e[e.CheckFormationRoleInfoCondition = 48] = "CheckFormationRoleInfoCondition", e[e.CheckTargetAttributeCondition = 49] = "CheckTargetAttributeCondition", e[e.CheckRogueAbilitySelectCondition = 50] = "CheckRogueAbilitySelectCondition", e[e.CheckDirectionCondition = 51] = "CheckDirectionCondition", e[e.CheckPlayerCanJoinActivityCondition = 52] = "CheckPlayerCanJoinActivityCondition", e[e.CheckSystemStateCondition = 53] = "CheckSystemStateCondition", e[e.CheckInRangeCondition = 54] = "CheckInRangeCondition", e[e.CheckEntityLockedCondition = 55] = "CheckEntityLockedCondition", e[e.CompareTeammateDieCondition = 56] = "CompareTeammateDieCondition", e[e.ListenEntitySelfEventCondition = 57] = "ListenEntitySelfEventCondition", e[e.CheckEntityDistanceCondition = 58] = "CheckEntityDistanceCondition", e[e.CheckEntityHasSceneItemAttributeTag = 59] = "CheckEntityHasSceneItemAttributeTag", e[e.ListenEntityThroughPortal = 60] = "ListenEntityThroughPortal", e[e.CheckTeleControlState = 61] = "CheckTeleControlState", e[e.CustomJsonCondition = 62] = "CustomJsonCondition", e[e.CheckChessWinner = 63] = "CheckChessWinner", e[e.CheckVehicleCondition = 64] = "CheckVehicleCondition", e[e.CompareAlertValue = 65] = "CompareAlertValue", e[e.CheckEntityGravityDirection = 66] = "CheckEntityGravityDirection", e[e.CheckCollectAnimalParts = 67] = "CheckCollectAnimalParts", e[e.CheckFinishLoading = 68] = "CheckFinishLoading", e[e.CheckFishingPointHasFish = 69] = "CheckFishingPointHasFish", e[e.CheckFishingCageFillingRatio = 70] = "CheckFishingCageFillingRatio", e[e.CompareFishingTechLevel = 71] = "CompareFishingTechLevel", e[e.CheckGuestCharacter = 72] = "CheckGuestCharacter", e[e.CheckSubLevelState = 73] = "CheckSubLevelState", e[e.ComparePlayerNumInDungeon = 74] = "ComparePlayerNumInDungeon", e[e.CheckAlertAreaEnabled = 75] = "CheckAlertAreaEnabled", e[e.CheckClientEvent = 76] = "CheckClientEvent", e[e.CheckIsGramophonePlayingMusic = 77] = "CheckIsGramophonePlayingMusic", e[e.CheckEntityReward = 78] = "CheckEntityReward", e[e.CheckDungeonHasSaveConfig = 79] = "CheckDungeonHasSaveConfig", e[e.CheckSystemEventBvb = 80] = "CheckSystemEventBvb", e[e.CheckDangoCultivationProgress = 81] = "CheckDangoCultivationProgress"
-}(UnionCondition2 = exports.UnionCondition2 || (exports.UnionCondition2 = {})), exports.unionToUnionCondition2 = unionToUnionCondition2, exports.unionListToUnionCondition2 = unionListToUnionCondition2;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.CompareVarCondition = 1] = "CompareVarCondition", e[e.QuestStateEqualCondition = 2] =
+        "QuestStateEqualCondition", e[e.CompareExploreLevelCondition = 3] = "CompareExploreLevelCondition", e[e
+            .CompareCalabashLevelCondition = 4] = "CompareCalabashLevelCondition", e[e.CompareLiftCondition = 5] =
+        "CompareLiftCondition", e[e.CompareEntityStateCondition = 6] = "CompareEntityStateCondition", e[e
+            .CompareNpcPerformStateCondition = 7] = "CompareNpcPerformStateCondition", e[e
+            .CheckTreasureBeenClaimedCondition = 8] = "CheckTreasureBeenClaimedCondition", e[e
+            .CompareEntityGroupStateCondition = 9] = "CompareEntityGroupStateCondition", e[e
+            .CompareEntitySelfStateCondition = 10] = "CompareEntitySelfStateCondition", e[e
+            .CompareLevelPlayRewardStateCondition = 11] = "CompareLevelPlayRewardStateCondition", e[e
+            .HourToHourCondition = 12] = "HourToHourCondition", e[e.RangeSphere = 13] = "RangeSphere", e[e.CheckItems =
+            14] = "CheckItems", e[e.HasBuff = 15] = "HasBuff", e[e.CheckSystemFunction = 16] = "CheckSystemFunction", e[
+            e.CheckAiState = 17] = "CheckAiState", e[e.CompareDungeonId = 18] = "CompareDungeonId", e[e
+            .CompareTimePeriod = 19] = "CompareTimePeriod", e[e.CompareWeather = 20] = "CompareWeather", e[e
+            .CheckLevelPlayState = 21] = "CheckLevelPlayState", e[e.CheckLevelPlayCompleteNumber = 22] =
+        "CheckLevelPlayCompleteNumber", e[e.CheckCurrentRole = 23] = "CheckCurrentRole", e[e.CheckPlayerGender = 24] =
+        "CheckPlayerGender", e[e.CheckInCombat = 25] = "CheckInCombat", e[e.CheckChildQuestFinished = 26] =
+        "CheckChildQuestFinished", e[e.CheckNodeStatus = 27] = "CheckNodeStatus", e[e.CheckChildQuestStatus = 28] =
+        "CheckChildQuestStatus", e[e.CheckEntitiesExist = 29] = "CheckEntitiesExist", e[e.CheckPlayerPosition = 30] =
+        "CheckPlayerPosition", e[e.CheckEntityPosition = 31] = "CheckEntityPosition", e[e.CheckDungeonFinish = 32] =
+        "CheckDungeonFinish", e[e.CheckEntityIsVisibility = 33] = "CheckEntityIsVisibility", e[e
+            .ComparePlayerMotionState = 34] = "ComparePlayerMotionState", e[e.ComparePlayerMotionState2 = 35] =
+        "ComparePlayerMotionState2", e[e.CheckDataLayerCondition = 36] = "CheckDataLayerCondition", e[e
+            .CheckHookLockPointCondition = 37] = "CheckHookLockPointCondition", e[e.CheckPlayerSkillReadyCondition =
+        38] = "CheckPlayerSkillReadyCondition", e[e.CheckPlayerStateRestrictionCondition = 39] =
+        "CheckPlayerStateRestrictionCondition", e[e.CheckLordGymFinishCondition = 40] = "CheckLordGymFinishCondition",
+        e[e.CheckCalabashDevelopRewardCondition = 41] = "CheckCalabashDevelopRewardCondition", e[e
+            .CompareFishingPrestigeLevelCondition = 42] = "CompareFishingPrestigeLevelCondition", e[e
+            .CheckCertainFishingItemCount = 43] = "CheckCertainFishingItemCount", e[e.CompleteCertainFishingEntrust =
+            44] = "CompleteCertainFishingEntrust", e[e.CompareFishingBoatState = 45] = "CompareFishingBoatState", e[e
+            .CheckJigsawInfoCondition = 46] = "CheckJigsawInfoCondition", e[e.CheckGameplayTagCondition = 47] =
+        "CheckGameplayTagCondition", e[e.CheckFormationRoleInfoCondition = 48] = "CheckFormationRoleInfoCondition", e[e
+            .CheckTargetAttributeCondition = 49] = "CheckTargetAttributeCondition", e[e
+            .CheckRogueAbilitySelectCondition = 50] = "CheckRogueAbilitySelectCondition", e[e.CheckDirectionCondition =
+            51] = "CheckDirectionCondition", e[e.CheckPlayerCanJoinActivityCondition = 52] =
+        "CheckPlayerCanJoinActivityCondition", e[e.CheckSystemStateCondition = 53] = "CheckSystemStateCondition", e[e
+            .CheckInRangeCondition = 54] = "CheckInRangeCondition", e[e.CheckEntityLockedCondition = 55] =
+        "CheckEntityLockedCondition", e[e.CompareTeammateDieCondition = 56] = "CompareTeammateDieCondition", e[e
+            .ListenEntitySelfEventCondition = 57] = "ListenEntitySelfEventCondition", e[e.CheckEntityDistanceCondition =
+            58] = "CheckEntityDistanceCondition", e[e.CheckEntityHasSceneItemAttributeTag = 59] =
+        "CheckEntityHasSceneItemAttributeTag", e[e.ListenEntityThroughPortal = 60] = "ListenEntityThroughPortal", e[e
+            .CheckTeleControlState = 61] = "CheckTeleControlState", e[e.CustomJsonCondition = 62] =
+        "CustomJsonCondition", e[e.CheckChessWinner = 63] = "CheckChessWinner", e[e.CheckVehicleCondition = 64] =
+        "CheckVehicleCondition", e[e.CompareAlertValue = 65] = "CompareAlertValue", e[e.CheckEntityGravityDirection =
+            66] = "CheckEntityGravityDirection", e[e.CheckCollectAnimalParts = 67] = "CheckCollectAnimalParts", e[e
+            .CheckFinishLoading = 68] = "CheckFinishLoading", e[e.CheckFishingPointHasFish = 69] =
+        "CheckFishingPointHasFish", e[e.CheckFishingCageFillingRatio = 70] = "CheckFishingCageFillingRatio", e[e
+            .CompareFishingTechLevel = 71] = "CompareFishingTechLevel", e[e.CheckGuestCharacter = 72] =
+        "CheckGuestCharacter", e[e.CheckSubLevelState = 73] = "CheckSubLevelState", e[e.ComparePlayerNumInDungeon =
+        74] = "ComparePlayerNumInDungeon", e[e.CheckAlertAreaEnabled = 75] = "CheckAlertAreaEnabled", e[e
+            .CheckClientEvent = 76] = "CheckClientEvent", e[e.CheckIsGramophonePlayingMusic = 77] =
+        "CheckIsGramophonePlayingMusic", e[e.CheckEntityReward = 78] = "CheckEntityReward", e[e
+            .CheckDungeonHasSaveConfig = 79] = "CheckDungeonHasSaveConfig", e[e.CheckSystemEventBvb = 80] =
+        "CheckSystemEventBvb", e[e.CheckDangoCultivationProgress = 81] = "CheckDangoCultivationProgress"
+}(UnionCondition2 = exports.UnionCondition2 || (exports.UnionCondition2 = {})), exports.unionToUnionCondition2 =
+    unionToUnionCondition2, exports.unionListToUnionCondition2 = unionListToUnionCondition2;
 //# sourceMappingURL=union-condition2.js.map

@@ -9,7 +9,8 @@ class EffectAudioContext extends EffectContext_1.EffectContext {
         super(...arguments), this.FromPrimaryRole = !1
     }
     ToKuroEffectContext(t) {
-        super.ToKuroEffectContext(t), t instanceof cpp_1.FEffectAudioContext && (t.FromPrimaryRole = this.FromPrimaryRole)
+        super.ToKuroEffectContext(t), t instanceof cpp_1.FEffectAudioContext && (t.FromPrimaryRole = this
+            .FromPrimaryRole)
     }
 }
 exports.EffectAudioContext = EffectAudioContext;

@@ -34,21 +34,24 @@ class PhantomBattleTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RefreshRedDot() {
         var t = ModelManager_1.ModelManager.PhantomArenaModel.CheckTaskRedDotByTab(this.Pe, this.ActivityId);
-        this.GetItem(2)?.SetUIActive(t)
+        this.GetItem(2)
+            ?.SetUIActive(t)
     }
     SetToggleState(t, e) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(t, e)
+        this.GetExtendToggle(0)
+            .SetToggleState(t, e)
     }
 }
 exports.PhantomBattleTaskTabItem = PhantomBattleTaskTabItem;
 class PhantomBattleTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.bOe = void 0, this.Pe = void 0, this.Uou = 0, this.JGe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.qOe = () => {
-            PhantomArenaController_1.PhantomArenaController.TaskAllRewardRequest(this.Pe.TaskConfig.s5n)
-        }, this.i9i = () => {
-            this.Pe && this.Uou && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Uou)
-        }
+        super(...arguments), this.bOe = void 0, this.Pe = void 0, this.Uou = 0, this.JGe = () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.qOe = () => {
+                PhantomArenaController_1.PhantomArenaController.TaskAllRewardRequest(this.Pe.TaskConfig.s5n)
+            }, this.i9i = () => {
+                this.Pe && this.Uou && SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Uou)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -70,8 +73,16 @@ class PhantomBattleTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, i) {
         this.Pe = t, this.bOe.RefreshByData(t.Reward);
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetTaskConfigById(this.Pe.TaskConfig.s5n),
-            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.Desc), this.GetText(4)?.SetText(this.Pe.TaskConfig.lMs + "/" + this.Pe.TaskConfig.j6n), this.Pe.TaskConfig.H6n);
-        this.Uou = t.AccessPath, r === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning && 0 !== t.AccessPath ? this.GetButton(0)?.RootUIComp.SetUIActive(!0) : this.GetButton(0)?.RootUIComp.SetUIActive(!1), this.GetItem(2)?.SetUIActive(r === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), this.GetButton(1)?.RootUIComp.SetUIActive(r === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this.GetText(6)?.SetUIActive(r === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning)
+            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.Desc), this.GetText(4)
+                ?.SetText(this.Pe.TaskConfig.lMs + "/" + this.Pe.TaskConfig.j6n), this.Pe.TaskConfig.H6n);
+        this.Uou = t.AccessPath, r === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning && 0 !== t
+            .AccessPath ? this.GetButton(0)
+            ?.RootUIComp.SetUIActive(!0) : this.GetButton(0)
+            ?.RootUIComp.SetUIActive(!1), this.GetItem(2)
+            ?.SetUIActive(r === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken), this.GetButton(1)
+            ?.RootUIComp.SetUIActive(r === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish), this.GetText(
+                6)
+            ?.SetUIActive(r === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning)
     }
 }
 exports.PhantomBattleTaskItem = PhantomBattleTaskItem;

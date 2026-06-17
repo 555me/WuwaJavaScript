@@ -11,10 +11,12 @@ class ExecResurrection {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsExecResurrection(e, t) {
-        return (t || new ExecResurrection).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ExecResurrection)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsExecResurrection(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ExecResurrection).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ExecResurrection)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     reviveId() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ExecResurrection {
         return e.endObject()
     }
     static createExecResurrection(e, t) {
-        return ExecResurrection.startExecResurrection(e), ExecResurrection.addReviveId(e, t), ExecResurrection.endExecResurrection(e)
+        return ExecResurrection.startExecResurrection(e), ExecResurrection.addReviveId(e, t), ExecResurrection
+            .endExecResurrection(e)
     }
 }
 exports.ExecResurrection = ExecResurrection;

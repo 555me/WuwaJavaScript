@@ -7,7 +7,8 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer");
 class MapRogueGridSelectBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.InteractAnimationPlayer = void 0, this.StateAnimationPlayer = void 0, this.vIl = !1
+        super(...arguments), this.InteractAnimationPlayer = void 0, this.StateAnimationPlayer = void 0, this
+            .vIl = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -16,13 +17,16 @@ class MapRogueGridSelectBase extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.InteractAnimationPlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.StateAnimationPlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.InteractAnimationPlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .StateAnimationPlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     SetSelected(e) {
         this.vIl = e
     }
     SetState(e) {
-        this.GetItem(0).SetUIActive(e), this.GetItem(1).SetUIActive(!e)
+        this.GetItem(0)
+            .SetUIActive(e), this.GetItem(1)
+            .SetUIActive(!e)
     }
     SetSequenceToStart(e) {
         this.uBd(this.RootItem.GetOwner(), e)
@@ -30,7 +34,9 @@ class MapRogueGridSelectBase extends UiPanelBase_1.UiPanelBase {
     ResetAllSequence() {
         this.SetSequenceToStart("Float");
         var e = this.InteractAnimationPlayer.GetCurrentSequence();
-        e && (this.uBd(this.RootItem.GetOwner(), e), this.InteractAnimationPlayer.StopPlayingSequence()), this.StateAnimationPlayer.PlayLevelSequenceByName("UnSle"), this.StateAnimationPlayer.StopSequenceByKey("UnSle", !1, !0)
+        e && (this.uBd(this.RootItem.GetOwner(), e), this.InteractAnimationPlayer.StopPlayingSequence()), this
+            .StateAnimationPlayer.PlayLevelSequenceByName("UnSle"), this.StateAnimationPlayer.StopSequenceByKey(
+                "UnSle", !1, !0)
     }
     PlaySequence(e, t = !1) {
         switch (e) {
@@ -39,7 +45,8 @@ class MapRogueGridSelectBase extends UiPanelBase_1.UiPanelBase {
             case "Pre":
             case "PreUp":
                 var s = this.InteractAnimationPlayer.GetCurrentSequence();
-                if (s && (this.uBd(this.RootItem.GetOwner(), s), this.InteractAnimationPlayer.StopPlayingSequence()), this.vIl) return;
+                if (s && (this.uBd(this.RootItem.GetOwner(), s), this.InteractAnimationPlayer
+                        .StopPlayingSequence()), this.vIl) return;
                 this.InteractAnimationPlayer.PlayLevelSequenceByName(e);
                 break;
             case "Sle":

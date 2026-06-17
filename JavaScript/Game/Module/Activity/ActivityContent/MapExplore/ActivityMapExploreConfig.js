@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ActivityMapExploreConfig = void 0;
 const ExploreActivityById_1 = require("../../../../../Core/Define/ConfigQuery/ExploreActivityById"),
-    ExploreActivityTaskByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/ExploreActivityTaskByActivityId"),
+    ExploreActivityTaskByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/ExploreActivityTaskByActivityId"),
     ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
 class ActivityMapExploreConfig extends ConfigBase_1.ConfigBase {
     OnInit() {

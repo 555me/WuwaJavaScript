@@ -35,16 +35,19 @@ class FunctionConfig extends ConfigBase_1.ConfigBase {
     }
     GetDifferenceExp(e, n, r, o) {
         let i = 0;
-        for (const t of PlayerExpByPlayerLevelArea_1.configPlayerExpByPlayerLevelArea.GetConfigList(e, r)) i += t.LevelExp;
+        for (const t of PlayerExpByPlayerLevelArea_1.configPlayerExpByPlayerLevelArea.GetConfigList(e, r)) i +=
+            t.LevelExp;
         return i - n + o
     }
     GetRoleFunctionIconPath() {
         let e = "SP_FuncIconRole";
-        return ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Girl && (e = "SP_FuncIconRole2"), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)
+        return ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Girl && (e =
+            "SP_FuncIconRole2"), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)
     }
     GetFightIconResonancePath() {
         let e = "SP_FightIconResonance";
-        return ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Girl && (e = "SP_FightIconResonance2"), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)
+        return ModelManager_1.ModelManager.WorldLevelModel.Sex === LoginDefine_1.ELoginSex.Girl && (e =
+            "SP_FightIconResonance2"), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)
     }
 }
 exports.FunctionConfig = FunctionConfig;

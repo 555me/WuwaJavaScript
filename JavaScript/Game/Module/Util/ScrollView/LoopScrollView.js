@@ -15,30 +15,44 @@ class OperationParam {
 }
 class LoopScrollView {
     constructor(i, t, s, e = !1) {
-        this.cNo = void 0, this.uGo = void 0, this.cGo = void 0, this.mNo = [], this.dNo = 0, this.CNo = -1, this.gNo = -1, this.fGo = void 0, this.fNo = !1, this.pjt = !1, this.gWt = new Queue_1.Queue, this.znl = void 0, this.HDa = !1, this.pNo = (i, t) => {
-            this.uGo.CreateGridProxy(i, t)
-        }, this.vNo = (i, t) => {
-            const s = this.uGo.CreateGridProxyAsync(i, t);
-            this.HDa ? this.mNo.push(s) : (this.mNo.push(s), s.then(() => {
-                var i = this.mNo.indexOf(s);
-                this.mNo.splice(i, 1)
-            }))
-        }, this.MNo = (e, h) => {
-            if (!(0 < this.mNo.length || this.Iei === e && this.NCi === h)) {
-                var r, o, n, a, d = this.Iei,
-                    l = this.NCi,
-                    G = this.IGo,
-                    p = h - e + 1;
-                for (let i = d; i <= l; ++i) i < 0 || i >= this.dNo || (r = i % G, o = i % p, i >= e && i <= h && i <= l && r == o) || this.uGo.ClearGridProxy(i, this.ENo(i));
-                this.Iei = e, this.NCi = h;
-                let t = -1,
-                    s = -1;
-                for (let i = e; i <= h; ++i) i < 0 || i >= this.dNo || (n = i % G, a = i % p, 0 <= d && i >= d && i <= l && n == a) || (this.SNo(i), IS_DEBUG && (t < 0 && (t = i), s = i));
-                IS_DEBUG && Log_1.Log.CheckInfo() && Log_1.Log.Info("LoopScrollView", 16, "更新格子", ["起始Index", t], ["终止Index", s], ["展示中数量", this.IGo])
-            }
-        }, this.pGo = () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LoopScrollView", 24, "LoopScrollView.OnDestroy"), this.cNo.GetOwner().OnPreDestroyed.Remove(this.pGo), this.cNo.OnGridsUpdate.Unbind(), this.cNo.OnGridCreate.Unbind(), this.cGo && this.cGo.Clear(), this.uGo.Destroy()
-        }, this.BZi = -1, t ? (t.GetUIItem().SetUIActive(!1), i.SetTickableWhenPaused(!0), i.GetOwner().OnPreDestroyed.Add(this.pGo), e ? i.OnGridCreate.Bind(this.vNo) : i.OnGridCreate.Bind(this.pNo), i.OnGridsUpdate.Bind(this.MNo), this.cNo = i, this.fGo = t, this.uGo = new ScrollViewDelegate_1.ScrollViewDelegate(s), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this), this.cGo.RegisterAnimController()) : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "设置格子模板错误，grid为空!")
+        this.cNo = void 0, this.uGo = void 0, this.cGo = void 0, this.mNo = [], this.dNo = 0, this.CNo = -1, this
+            .gNo = -1, this.fGo = void 0, this.fNo = !1, this.pjt = !1, this.gWt = new Queue_1.Queue, this.znl =
+            void 0, this.HDa = !1, this.pNo = (i, t) => {
+                this.uGo.CreateGridProxy(i, t)
+            }, this.vNo = (i, t) => {
+                const s = this.uGo.CreateGridProxyAsync(i, t);
+                this.HDa ? this.mNo.push(s) : (this.mNo.push(s), s.then(() => {
+                    var i = this.mNo.indexOf(s);
+                    this.mNo.splice(i, 1)
+                }))
+            }, this.MNo = (e, h) => {
+                if (!(0 < this.mNo.length || this.Iei === e && this.NCi === h)) {
+                    var r, o, n, a, d = this.Iei,
+                        l = this.NCi,
+                        G = this.IGo,
+                        p = h - e + 1;
+                    for (let i = d; i <= l; ++i) i < 0 || i >= this.dNo || (r = i % G, o = i % p, i >= e && i <=
+                        h && i <= l && r == o) || this.uGo.ClearGridProxy(i, this.ENo(i));
+                    this.Iei = e, this.NCi = h;
+                    let t = -1,
+                        s = -1;
+                    for (let i = e; i <= h; ++i) i < 0 || i >= this.dNo || (n = i % G, a = i % p, 0 <= d && i >=
+                        d && i <= l && n == a) || (this.SNo(i), IS_DEBUG && (t < 0 && (t = i), s = i));
+                    IS_DEBUG && Log_1.Log.CheckInfo() && Log_1.Log.Info("LoopScrollView", 16, "更新格子", ["起始Index",
+                        t], ["终止Index", s], ["展示中数量", this.IGo])
+                }
+            }, this.pGo = () => {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("LoopScrollView", 24, "LoopScrollView.OnDestroy"), this
+                    .cNo.GetOwner()
+                    .OnPreDestroyed.Remove(this.pGo), this.cNo.OnGridsUpdate.Unbind(), this.cNo.OnGridCreate
+                    .Unbind(), this.cGo && this.cGo.Clear(), this.uGo.Destroy()
+            }, this.BZi = -1, t ? (t.GetUIItem()
+                .SetUIActive(!1), i.SetTickableWhenPaused(!0), i.GetOwner()
+                .OnPreDestroyed.Add(this.pGo), e ? i.OnGridCreate.Bind(this.vNo) : i.OnGridCreate.Bind(this.pNo), i
+                .OnGridsUpdate.Bind(this.MNo), this.cNo = i, this.fGo = t, this.uGo = new ScrollViewDelegate_1
+                .ScrollViewDelegate(s), this.cGo = new InTurnGridAppearAnimation_1.InTurnGridAppearAnimation(this),
+                this.cGo.RegisterAnimController()) : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16,
+                "设置格子模板错误，grid为空!")
     }
     get IGo() {
         return this.CN ? 0 : this.NCi - this.Iei + 1
@@ -69,7 +83,8 @@ class LoopScrollView {
     }
     Jft() {
         var i;
-        this.pjt = !1, this.gWt.Empty || (i = this.gWt.Pop(), this.RefreshByData(i.Data, i?.KeepContentPosition, i.CallBack, i.PlayGridAnim))
+        this.pjt = !1, this.gWt.Empty || (i = this.gWt.Pop(), this.RefreshByData(i.Data, i?.KeepContentPosition, i
+            .CallBack, i.PlayGridAnim))
     }
     GetDisplayGridNum() {
         return this.IGo
@@ -123,10 +138,13 @@ class LoopScrollView {
         this.uGo.ClearSelectInfo(), this.uGo.SetDataProxy(i, t, s), this.MGo(t, e)
     }
     ReloadData(i, t = !1) {
-        i.length === this.uGo.GetDataLength() ? (this.UpdateData(i), this.cGo?.PlayGridAnim(this.IGo, !0)) : (this.uGo.ClearSelectInfo(), this.uGo.SetData(i), this.MGo(i.length, t))
+        i.length === this.uGo.GetDataLength() ? (this.UpdateData(i), this.cGo?.PlayGridAnim(this.IGo, !0)) : (this
+            .uGo.ClearSelectInfo(), this.uGo.SetData(i), this.MGo(i.length, t))
     }
     UpdateData(i) {
-        i.length !== this.uGo.GetDataLength() ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, `UpdateData要求新的数据长度必须跟旧的数据长度相等. 新长度: ${i.length}, 旧长度：` + this.uGo.GetDataLength()) : (this.uGo.SetData(i), this.RefreshAllGridProxies())
+        i.length !== this.uGo.GetDataLength() ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24,
+            `UpdateData要求新的数据长度必须跟旧的数据长度相等. 新长度: ${i.length}, 旧长度：` + this.uGo.GetDataLength()) : (this.uGo
+            .SetData(i), this.RefreshAllGridProxies())
     }
     RefreshAllGridProxies() {
         if (!this.CN)
@@ -163,20 +181,30 @@ class LoopScrollView {
     }
     MGo(i, t) {
         var s;
-        this.cNo ? (s = this.fGo) ? (this.Iei = -1, this.NCi = -1, this.dNo = i, this.cNo.RefreshByData(s, i, t), this.fNo = !0, this.cGo && this.cGo.PlayGridAnim(this.IGo, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "更新数据错误，TemplateGrid为空!") : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "更新数据错误，UILoopScrollViewComponent组件为空!")
+        this.cNo ? (s = this.fGo) ? (this.Iei = -1, this.NCi = -1, this.dNo = i, this.cNo.RefreshByData(s, i, t),
+                this.fNo = !0, this.cGo && this.cGo.PlayGridAnim(this.IGo, !0)) : Log_1.Log.CheckError() && Log_1
+            .Log.Error("LoopScrollView", 16, "更新数据错误，TemplateGrid为空!") : Log_1.Log.CheckError() && Log_1.Log.Error(
+                "LoopScrollView", 16, "更新数据错误，UILoopScrollViewComponent组件为空!")
     }
     RefreshByData(i, t = !1, s, e = !1) {
         var h;
-        this.Rjt ? (h = new OperationParam(i, t, s), this.gWt.Push(h)) : (this.Ujt(), this.RefreshByDataAsync(i, t, e).finally(() => {
-            s?.(), this.Jft()
-        }))
+        this.Rjt ? (h = new OperationParam(i, t, s), this.gWt.Push(h)) : (this.Ujt(), this.RefreshByDataAsync(i, t,
+                e)
+            .finally(() => {
+                s?.(), this.Jft()
+            }))
     }
     async RefreshByDataAsync(i, t = !1, s = !1) {
-        i.length === this.uGo.GetDataLength() ? this.UpdateData(i) : (this.uGo.ClearSelectInfo(), this.uGo.SetData(i), await this.yNo(i.length, t)), s && this.cGo && this.cGo.PlayGridAnim(this.IGo, !0)
+        i.length === this.uGo.GetDataLength() ? this.UpdateData(i) : (this.uGo.ClearSelectInfo(), this.uGo.SetData(
+            i), await this.yNo(i.length, t)), s && this.cGo && this.cGo.PlayGridAnim(this.IGo, !0)
     }
     async yNo(i, t) {
         var s;
-        this.cNo ? (s = this.fGo) ? (this.Iei = -1, this.NCi = -1, this.dNo = i, this.HDa = !0, this.mNo.length = 0, this.cNo.RefreshByData(s, i, t), await Promise.all(this.mNo), 0 < this.mNo.length && (this.mNo.length = 0, this.cNo.RefreshByData(s, i, t)), this.HDa = !1, this.fNo = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 43, "更新数据错误，TemplateGrid为空!") : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 43, "更新数据错误，UILoopScrollViewComponent组件为空!")
+        this.cNo ? (s = this.fGo) ? (this.Iei = -1, this.NCi = -1, this.dNo = i, this.HDa = !0, this.mNo.length = 0,
+                this.cNo.RefreshByData(s, i, t), await Promise.all(this.mNo), 0 < this.mNo.length && (this.mNo
+                    .length = 0, this.cNo.RefreshByData(s, i, t)), this.HDa = !1, this.fNo = !0) : Log_1.Log
+            .CheckError() && Log_1.Log.Error("LoopScrollView", 43, "更新数据错误，TemplateGrid为空!") : Log_1.Log
+            .CheckError() && Log_1.Log.Error("LoopScrollView", 43, "更新数据错误，UILoopScrollViewComponent组件为空!")
     }
     IsGridDisplaying(i) {
         i = this.ENo(i, !1);
@@ -196,7 +224,12 @@ class LoopScrollView {
         this.uGo.OnGridsUpdate(i, t, this.Iei, this.NCi)
     }
     ENo(i, t = !1) {
-        return this.Iei < 0 || this.IGo <= 0 ? (t && Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "GetGridDisplayIndex: 未初始化", ["this.StartGridIndex", this.Iei], ["this.DisplayGridNum", this.IGo]), -1) : i < this.Iei || i >= this.Iei + this.IGo ? (t && Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16, "GetGridDisplayIndex: 未处于展示中", ["gridIndex", i], ["this.StartGridIndex", this.Iei], ["this.StartGridIndex + this.DisplayGridNum", this.Iei + this.IGo]), -1) : i % this.IGo
+        return this.Iei < 0 || this.IGo <= 0 ? (t && Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 16,
+            "GetGridDisplayIndex: 未初始化", ["this.StartGridIndex", this.Iei], ["this.DisplayGridNum", this
+                .IGo]), -1) : i < this.Iei || i >= this.Iei + this.IGo ? (t && Log_1.Log.CheckError() && Log_1
+            .Log.Error("LoopScrollView", 16, "GetGridDisplayIndex: 未处于展示中", ["gridIndex", i], [
+                "this.StartGridIndex", this.Iei
+            ], ["this.StartGridIndex + this.DisplayGridNum", this.Iei + this.IGo]), -1) : i % this.IGo
     }
     BindOnScrollValueChanged(i) {
         this.cNo.OnScrollValueChange.Bind(i)
@@ -219,7 +252,8 @@ class LoopScrollView {
         this.cNo.ScrollToNextLine(i)
     }
     SetTargetRootComponentActive(i) {
-        this.cNo.GetRootComponent().SetUIActive(i)
+        this.cNo.GetRootComponent()
+            .SetUIActive(i)
     }
     ResetGridController() {
         this.cGo && this.cGo.PlayGridAnim(this.IGo, !0)
@@ -229,11 +263,17 @@ class LoopScrollView {
         i && this.cNo.ScrollTo(i)
     }
     GetUiAnimController() {
-        return (this.cNo?.GetContent())?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+        return (this.cNo?.GetContent())
+            ?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
     GetDisplayGridEndIndexPurely() {
         var i, t, s, e;
-        return -1 === this.BZi && (i = this.cNo?.GetViewport()?.GetUIItem()?.GetHeight() ?? 0, t = this.cNo?.PaddingVertical ?? 0, s = this.cNo?.SpacingVertical ?? 0, (e = this.cNo?.TemplateGrid?.GetUIItem()?.GetHeight() ?? 0) + s !== 0) && (this.BZi = Math.ceil((i - 2 * t + s) / (e + s))), this.Iei + this.BZi - 1
+        return -1 === this.BZi && (i = this.cNo?.GetViewport()
+                ?.GetUIItem()
+                ?.GetHeight() ?? 0, t = this.cNo?.PaddingVertical ?? 0, s = this.cNo?.SpacingVertical ?? 0, (e =
+                    this.cNo?.TemplateGrid?.GetUIItem()
+                    ?.GetHeight() ?? 0) + s !== 0) && (this.BZi = Math.ceil((i - 2 * t + s) / (e + s))), this.Iei +
+            this.BZi - 1
     }
 }
 exports.LoopScrollView = LoopScrollView;

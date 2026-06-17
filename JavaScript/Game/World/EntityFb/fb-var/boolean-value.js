@@ -11,10 +11,12 @@ class BooleanValue {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsBooleanValue(e, t) {
-        return (t || new BooleanValue).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new BooleanValue)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsBooleanValue(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BooleanValue).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BooleanValue)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     v() {
         var e = this.bb.__offset(this.bb_pos, 4);

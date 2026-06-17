@@ -14,9 +14,11 @@ class HonamiStoryPollutionLevelUpdateView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam;
-        this.GetText(0).SetText(e.PollutionLevel.toString()), this.GetText(1).SetText(e.MonsterIncreaseLevel.toString()), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.CloseMe()
-        }, 3500)
+        this.GetText(0)
+            .SetText(e.PollutionLevel.toString()), this.GetText(1)
+            .SetText(e.MonsterIncreaseLevel.toString()), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                this.CloseMe()
+            }, 3500)
     }
 }
 exports.HonamiStoryPollutionLevelUpdateView = HonamiStoryPollutionLevelUpdateView;

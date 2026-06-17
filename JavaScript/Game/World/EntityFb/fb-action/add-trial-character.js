@@ -13,10 +13,12 @@ class AddTrialCharacter {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsAddTrialCharacter(t, r) {
-        return (r || new AddTrialCharacter).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new AddTrialCharacter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAddTrialCharacter(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new AddTrialCharacter).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new AddTrialCharacter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     characterId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -32,11 +34,14 @@ class AddTrialCharacter {
     }
     characterGroupArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     characterGroupNew(t, r) {
         var a = this.bb.__offset(this.bb_pos, 8);
-        return a ? (r || new character_group_new_js_1.CharacterGroupNew).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + a) + 4 * t), this.bb) : void 0
+        return a ? (r || new character_group_new_js_1.CharacterGroupNew)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + a) + 4 * t), this.bb) : void 0
     }
     characterGroupNewLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -56,7 +61,8 @@ class AddTrialCharacter {
     }
     activeRange(t) {
         var r = this.bb.__offset(this.bb_pos, 16);
-        return r ? (t || new active_range_js_1.ActiveRange).__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
+        return r ? (t || new active_range_js_1.ActiveRange)
+            .__init(this.bb.__indirect(this.bb_pos + r), this.bb) : void 0
     }
     enableMapAndTeleport() {
         var t = this.bb.__offset(this.bb_pos, 18);
@@ -72,7 +78,9 @@ class AddTrialCharacter {
     }
     dungeonListArray() {
         var t = this.bb.__offset(this.bb_pos, 20);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startAddTrialCharacter(t) {
         t.startObject(9)

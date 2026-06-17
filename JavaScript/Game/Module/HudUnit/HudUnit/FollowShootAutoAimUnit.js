@@ -10,7 +10,8 @@ const UE = require("ue"),
     CLOSE_ANIM_TIME = 200;
 class FollowShootAutoAimUnit extends HudUnitBase_1.HudUnitBase {
     constructor() {
-        super(...arguments), this.Kti = void 0, this.xii = void 0, this.uAl = void 0, this.dce = !1, this.Yti = !1, this.jKC = void 0
+        super(...arguments), this.Kti = void 0, this.xii = void 0, this.uAl = void 0, this.dce = !1, this
+            .Yti = !1, this.jKC = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,15 +25,20 @@ class FollowShootAutoAimUnit extends HudUnitBase_1.HudUnitBase {
         ]
     }
     OnStart() {
-        this.Kti = this.GetItem(0), this.jKC = this.GetItem(6), this.Yti = !1, this.Kti.SetUIActive(!1), this.Qnt(), this.dce = !0
+        this.Kti = this.GetItem(0), this.jKC = this.GetItem(6), this.Yti = !1, this.Kti.SetUIActive(!1), this
+            .Qnt(), this.dce = !0
     }
     OnAfterShow() {
-        this.StopTweenAnim(2), this.PlayTweenAnim(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "FollowShootAutoAimUnit AnimStart")
+        this.StopTweenAnim(2), this.PlayTweenAnim(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17,
+            "FollowShootAutoAimUnit AnimStart")
     }
     async OnBeforeHideAsync() {
-        this.StopTweenAnim(1), this.PlayTweenAnim(2), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "FollowShootAutoAimUnit AnimClose"), this.uAl ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("HudUnit", 17, "重复隐藏FollowShootAutoAimUnit") : (this.Gii(), this.uAl = new CustomPromise_1.CustomPromise, this.xii = TimerSystem_1.TimerSystem.Delay(() => {
-            this.xii = void 0, this.uAl && (this.uAl.SetResult(), this.uAl = void 0)
-        }, CLOSE_ANIM_TIME), await this.uAl.Promise)
+        this.StopTweenAnim(1), this.PlayTweenAnim(2), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17,
+            "FollowShootAutoAimUnit AnimClose"), this.uAl ? Log_1.Log.CheckWarn() && Log_1.Log.Warn(
+            "HudUnit", 17, "重复隐藏FollowShootAutoAimUnit") : (this.Gii(), this.uAl = new CustomPromise_1
+            .CustomPromise, this.xii = TimerSystem_1.TimerSystem.Delay(() => {
+                this.xii = void 0, this.uAl && (this.uAl.SetResult(), this.uAl = void 0)
+            }, CLOSE_ANIM_TIME), await this.uAl.Promise)
     }
     OnBeforeDestroy() {
         this.Kti = void 0, this.Gii(), super.OnBeforeDestroy()
@@ -41,16 +47,21 @@ class FollowShootAutoAimUnit extends HudUnitBase_1.HudUnitBase {
         this.Kti && (this.Kti.SetAnchorOffsetX(i), this.Kti.SetAnchorOffsetY(t))
     }
     SetTargetAimVisible(i, t) {
-        this.Kti && this.Yti !== i && (this.Yti = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "FollowShootAutoAim设置目标准心是否可见", ["", i]), this.Kti.SetUIActive(i), i ? (this.Kti.SetUIActive(i), this.PlayStartAimAnim(), this.PlayLoopAimAnim()) : (this.StopLoopAimAnim(), this.PlayCloseAimAnim()))
+        this.Kti && this.Yti !== i && (this.Yti = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17,
+            "FollowShootAutoAim设置目标准心是否可见", ["", i]), this.Kti.SetUIActive(i), i ? (this.Kti
+            .SetUIActive(i), this.PlayStartAimAnim(), this.PlayLoopAimAnim()) : (this.StopLoopAimAnim(),
+            this.PlayCloseAimAnim()))
     }
     SetRingAimVisible(i) {
         this.jKC && this.jKC.SetUIActive(i)
     }
     Gii() {
-        this.xii && (TimerSystem_1.TimerSystem.Remove(this.xii), this.xii = void 0), this.uAl && (this.uAl.SetResult(), this.uAl = void 0)
+        this.xii && (TimerSystem_1.TimerSystem.Remove(this.xii), this.xii = void 0), this.uAl && (this.uAl
+            .SetResult(), this.uAl = void 0)
     }
     Qnt() {
-        this.InitTweenAnim(1), this.InitTweenAnim(2), this.InitTweenAnim(3), this.InitTweenAnim(4), this.InitTweenAnim(5)
+        this.InitTweenAnim(1), this.InitTweenAnim(2), this.InitTweenAnim(3), this.InitTweenAnim(4), this
+            .InitTweenAnim(5)
     }
     PlayStartAimAnim() {
         this.dce && this.PlayTweenAnim(3)

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbTimeStopTarget_1 = require("./FbTimeStopTarget");
 class FbTimeStopComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.PKh = !1, this.UKh = void 0, this.jEh = !1, this.HEh = 0, this.ldh = !1, this.NHo = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.PKh = !1, this.UKh = void 0, this.jEh = !1, this
+            .HEh = 0, this.ldh = !1, this.NHo = void 0
     }
     static Create(t) {
         if (t) return new FbTimeStopComponent(t)
@@ -20,7 +21,8 @@ class FbTimeStopComponent {
         return this.jEh || (this.jEh = !0, this.HEh = this.FbDataInternal.stopTime()), this.HEh
     }
     get Target() {
-        return this.ldh || (this.ldh = !0, this.NHo = FbTimeStopTarget_1.FbTimeStopTarget.Create(this.FbDataInternal.target())), this.NHo
+        return this.ldh || (this.ldh = !0, this.NHo = FbTimeStopTarget_1.FbTimeStopTarget.Create(this.FbDataInternal
+            .target())), this.NHo
     }
 }
 exports.FbTimeStopComponent = FbTimeStopComponent;

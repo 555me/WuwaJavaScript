@@ -11,11 +11,16 @@ class TsAnimNotifyStateCaughtTrigger extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(e, t, r) {
         var s, e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e.GetComponent(226)?.CreateAnimNotifyContent(t.GetName(), this.exportIndex), s = e.GetComponent(45), !!(e = e.GetComponent(57))) && (e.SetCaughtTriggerAnsInfo(t), e.BeginCaughtTrigger(this.CaughtIds, s?.CurrentSkill?.SkillId ?? 0), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e
+            .GetComponent(226)
+            ?.CreateAnimNotifyContent(t.GetName(), this.exportIndex), s = e.GetComponent(45), !!(e = e
+                .GetComponent(57))) && (e.SetCaughtTriggerAnsInfo(t), e.BeginCaughtTrigger(this.CaughtIds, s
+            ?.CurrentSkill?.SkillId ?? 0), !0)
     }
     K2_NotifyEnd(e, t) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && !!(e = e.GetComponent(57)) && (e.EndCaughtTrigger(), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && !!(e = e
+            .GetComponent(57)) && (e.EndCaughtTrigger(), !0)
     }
     GetNotifyName() {
         return "抓取判定"

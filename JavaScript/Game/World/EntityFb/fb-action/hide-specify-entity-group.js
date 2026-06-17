@@ -11,10 +11,12 @@ class HideSpecifyEntityGroup {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsHideSpecifyEntityGroup(t, i) {
-        return (i || new HideSpecifyEntityGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new HideSpecifyEntityGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHideSpecifyEntityGroup(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HideSpecifyEntityGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HideSpecifyEntityGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class HideSpecifyEntityGroup {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     forceClean() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -60,7 +64,9 @@ class HideSpecifyEntityGroup {
         return t.endObject()
     }
     static createHideSpecifyEntityGroup(t, i, e, r) {
-        return HideSpecifyEntityGroup.startHideSpecifyEntityGroup(t), HideSpecifyEntityGroup.addType(t, i), HideSpecifyEntityGroup.addEntityIds(t, e), HideSpecifyEntityGroup.addForceClean(t, r), HideSpecifyEntityGroup.endHideSpecifyEntityGroup(t)
+        return HideSpecifyEntityGroup.startHideSpecifyEntityGroup(t), HideSpecifyEntityGroup.addType(t, i),
+            HideSpecifyEntityGroup.addEntityIds(t, e), HideSpecifyEntityGroup.addForceClean(t, r),
+            HideSpecifyEntityGroup.endHideSpecifyEntityGroup(t)
     }
 }
 exports.HideSpecifyEntityGroup = HideSpecifyEntityGroup;

@@ -9,7 +9,8 @@ const UE = require("ue"),
 class ActivityListItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.DNl = void 0, this.YSd = void 0, this.LZ_ = () => {
-            this.DNl.OnClickCb(), this.YSd?.(), this.GetExtendToggle(0).SetToggleState(0)
+            this.DNl.OnClickCb(), this.YSd?.(), this.GetExtendToggle(0)
+                .SetToggleState(0)
         }
     }
     OnRegisterComponent() {
@@ -33,14 +34,23 @@ class ActivityListItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.DNl = i.Data, this.YSd = i.OnclickCb, this.RefreshReadPoint(), this.RefreshInfo()
     }
     RefreshReadPoint() {
-        this.GetItem(1).SetUIActive(this.DNl.RedPoint)
+        this.GetItem(1)
+            .SetUIActive(this.DNl.RedPoint)
     }
     GetMapPeriodicActivityId() {
         return this.DNl.Id
     }
     RefreshInfo() {
         var i = ConfigManager_1.ConfigManager.MapConfig.GetMapPeriodicActivityConfig(this.DNl.Id),
-            i = (this.GetText(2).ShowTextNew(i?.TitleKey ?? ""), this.GetText(4).ShowTextNew(i?.DescriptionKey ?? ""), this.SetSpriteByPath(i.IconPath, this.GetSprite(7), !0), this.GetText(3).SetText(this.DNl.LeftTimeText), this.GetText(6).SetText(this.DNl.CurrentNum + "/" + this.DNl.TotalNum), this.GetItem(5).SetUIActive(!1), this.GetSprite(8).SetUIActive(this.DNl.IsFinish), CommonParamById_1.configCommonParamById.GetIntConfig("MapPeriodicActivityTime")),
+            i = (this.GetText(2)
+                .ShowTextNew(i?.TitleKey ?? ""), this.GetText(4)
+                .ShowTextNew(i?.DescriptionKey ?? ""), this.SetSpriteByPath(i.IconPath, this.GetSprite(7), !0),
+                this.GetText(3)
+                .SetText(this.DNl.LeftTimeText), this.GetText(6)
+                .SetText(this.DNl.CurrentNum + "/" + this.DNl.TotalNum), this.GetItem(5)
+                .SetUIActive(!1), this.GetSprite(8)
+                .SetUIActive(this.DNl.IsFinish), CommonParamById_1.configCommonParamById.GetIntConfig(
+                    "MapPeriodicActivityTime")),
             t = this.DNl.LeftTime,
             s = this.GetText(3);
         s.SetChangeColor(0 < t && t <= i, s.changeColor)

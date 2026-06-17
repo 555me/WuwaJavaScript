@@ -24,7 +24,10 @@ class InputCombinationAxisMapping {
     AddKeyMap(i, n, t, e) {
         let s = this.eSe.get(t),
             o = (s || (s = new Map, this.eSe.set(t, s)), s.get(n));
-        o || (o = [], s.set(n, o)), o.push(i), i.AddKey(n, t, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[AddKeyMap]", ["mainKeyName", t], ["secondaryKeyName", n], ["MainKeySet", this.zEe]), this.zEe.add(t)
+        o || (o = [], s.set(n, o)), o.push(i), i.AddKey(n, t, e), Log_1.Log.CheckInfo() && Log_1.Log.Info(
+            "InputSettings", 10, "[AddKeyMap]", ["mainKeyName", t], ["secondaryKeyName", n], ["MainKeySet", this
+                .zEe
+            ]), this.zEe.add(t)
     }
     RemoveKeyMap(i, n, t, e) {
         i.RemoveKey(t, e);

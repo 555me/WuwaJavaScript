@@ -18,7 +18,8 @@ class TeamChatRoomBase extends ChatRoom_1.ChatRoom {
                 h = n.NoticeType,
                 C = n.UtcTime;
             let t = 0,
-                e = (t = "number" == typeof C ? C : C ? Number(MathUtils_1.MathUtils.LongToBigInt(n.UtcTime)) : TimeUtil_1.TimeUtil.GetServerTime(), 0);
+                e = (t = "number" == typeof C ? C : C ? Number(MathUtils_1.MathUtils.LongToBigInt(n.UtcTime)) :
+                    TimeUtil_1.TimeUtil.GetServerTime(), 0);
             a && (e = a.TimeStamp);
             var C = n.SenderPlayerName,
                 m = n.SenderIcon,

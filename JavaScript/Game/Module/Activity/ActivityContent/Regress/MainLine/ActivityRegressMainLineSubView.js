@@ -18,14 +18,18 @@ class ActivityRegressMainLineSubView extends ActivityRegressMainSubViewBase_1.Ac
         this.ComponentRegisterInfos = ActivityRegressDefine_1.activityRegressMainViewComponentsInfo
     }
     async OnBeforeStartAsync() {
-        var e = this.GetItem(6).GetOwner();
-        this.$da = new ActivityRegressMainLineActivityInfoPanel_1.ActivityRegressMainLineActivityInfoPanel, await this.$da.CreateThenShowByActorAsync(e)
+        var e = this.GetItem(6)
+            .GetOwner();
+        this.$da = new ActivityRegressMainLineActivityInfoPanel_1.ActivityRegressMainLineActivityInfoPanel,
+            await this.$da.CreateThenShowByActorAsync(e)
     }
     OnStart() {
         super.OnStart();
         var e = this.GetHorizontalLayout(0),
             i = this.GetItem(5);
-        this.Oda = new ActivityRegressTabGroupPanel_1.ActivityRegressTabGroupPanel(e, i, this.Wwn), this.Oda.Init(), this.GetItem(3).SetUIActive(!1)
+        this.Oda = new ActivityRegressTabGroupPanel_1.ActivityRegressTabGroupPanel(e, i, this.Wwn), this.Oda
+            .Init(), this.GetItem(3)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.Oda.Destroy(), this.Oda = void 0
@@ -37,7 +41,8 @@ class ActivityRegressMainLineSubView extends ActivityRegressMainSubViewBase_1.Ac
             var t = new ActivityRegressDefine_1.ActivityRegressTabSwitchItemCommonData;
             t.RecallEntryType = 1, t.Config = s, t.Title = s.Title, this.Gda.push(t)
         }
-        this.GetItem(7).SetUIActive(1 < this.Gda.length), this.Oda.RefreshByData(this.Gda, e)
+        this.GetItem(7)
+            .SetUIActive(1 < this.Gda.length), this.Oda.RefreshByData(this.Gda, e)
     }
 }
 exports.ActivityRegressMainLineSubView = ActivityRegressMainLineSubView;

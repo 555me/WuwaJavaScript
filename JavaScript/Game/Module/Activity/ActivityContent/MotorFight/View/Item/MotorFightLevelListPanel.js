@@ -31,7 +31,8 @@ class MotorFightLevelListPanel extends GridProxyAbstract_1.GridProxyAbstract {
             if (!t[e].IsFinished) {
                 r = e;
                 break
-            } return this.GLl.GetLayoutItemByIndex(r)?.GetNavigationItem()
+            } return this.GLl.GetLayoutItemByIndex(r)
+            ?.GetNavigationItem()
     }
 }
 exports.MotorFightLevelListPanel = MotorFightLevelListPanel;

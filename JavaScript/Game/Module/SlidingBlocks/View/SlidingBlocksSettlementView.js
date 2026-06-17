@@ -33,13 +33,17 @@ class SlidingBlocksSettlementView extends UiViewBase_1.UiViewBase {
         ], this.BtnBindInfo = []
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.GetItem(5).SetUIActive(!1), this.GetText(1).ShowTextNew("GenericPromptTypes_3_GeneralText");
+        await super.OnBeforeStartAsync(), this.GetItem(5)
+            .SetUIActive(!1), this.GetText(1)
+            .ShowTextNew("GenericPromptTypes_3_GeneralText");
         var e = ModelManager_1.ModelManager.SlidingBlocksModel.GameData.ServerData;
         this.$It = e.IsWin, await this.cZC(e.HistoryScore, e.RewardList), this.GLf(e.InstanceId)
     }
     async cZC(e, t) {
         var i, r = ModelManager_1.ModelManager.SlidingBlocksModel.GameData;
-        "MainLine" !== r.PlayMode && (i = this.GetItem(20), this.uZC = new CubeResultItem_1.CubeResultItem(r.Score, r.Score > e, t), await this.uZC.CreateThenShowByResourceIdAsync("UiItem_CubeResult", i))
+        "MainLine" !== r.PlayMode && (i = this.GetItem(20), this.uZC = new CubeResultItem_1.CubeResultItem(r
+            .Score, r.Score > e, t), await this.uZC.CreateThenShowByResourceIdAsync("UiItem_CubeResult",
+            i))
     }
     GLf(e) {
         var t = [],
@@ -47,16 +51,20 @@ class SlidingBlocksSettlementView extends UiViewBase_1.UiViewBase {
                 ButtonTextId: "Text_ButtonTextExit_Text",
                 DescriptionTextId: "GenericPromptTypes_2_GeneralText",
                 DescriptionArgs: void 0,
-                TimeDown: ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).AutoLeaveTime * TimeUtil_1.TimeUtil.InverseMillisecond,
+                TimeDown: ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)
+                    .AutoLeaveTime * TimeUtil_1.TimeUtil.InverseMillisecond,
                 IsTimeDownCloseView: !0,
                 OnTimeDownOnCallback: () => {
-                    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
+                    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController
+                        .LeaveInstanceDungeon()
                 },
                 IsClickedCloseView: !1,
                 OnClickedCallback: e => {
-                    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon().finally(() => {
-                        this.CloseMe()
-                    })
+                    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController
+                        .LeaveInstanceDungeon()
+                        .finally(() => {
+                            this.CloseMe()
+                        })
                 }
             },
             e = (t.push(e), {
@@ -66,9 +74,11 @@ class SlidingBlocksSettlementView extends UiViewBase_1.UiViewBase {
                 IsTimeDownCloseView: !1,
                 IsClickedCloseView: !1,
                 OnClickedCallback: e => {
-                    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon().finally(() => {
-                        this.CloseMe()
-                    })
+                    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController
+                        .RestartInstanceDungeon()
+                        .finally(() => {
+                            this.CloseMe()
+                        })
                 }
             });
         if (t.push(e), t && 0 < t?.length) {
@@ -85,7 +95,8 @@ class SlidingBlocksSettlementView extends UiViewBase_1.UiViewBase {
     }
     OnAfterShow() {}
     OnAfterPlayStartSequence() {
-        this.$It ? this.UiViewSequence.PlaySequence("Success", !0) : this.UiViewSequence.PlaySequence("Fail", !0)
+        this.$It ? this.UiViewSequence.PlaySequence("Success", !0) : this.UiViewSequence.PlaySequence("Fail", !
+            0)
     }
     OnBeforeDestroy() {}
 }

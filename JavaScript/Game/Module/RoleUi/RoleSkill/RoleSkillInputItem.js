@@ -29,7 +29,9 @@ class RoleSkillInputItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, i) {
         this.Imo = t.InputId;
         var r = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillInputConfigById(this.Imo);
-        r && (this.tV1(t.InputIndex % 2 != 0), Info_1.Info.IsInKeyBoard() ? this.HandlePcInputText(r) : Info_1.Info.IsInTouch() ? this.HandleMobileInputText(r) : Info_1.Info.IsInGamepad() && this.HandleGamepadInputText(r))
+        r && (this.tV1(t.InputIndex % 2 != 0), Info_1.Info.IsInKeyBoard() ? this.HandlePcInputText(r) : Info_1
+            .Info.IsInTouch() ? this.HandleMobileInputText(r) : Info_1.Info.IsInGamepad() && this
+            .HandleGamepadInputText(r))
     }
     tV1(t) {
         var e = this.GetItem(1);
@@ -51,7 +53,8 @@ class RoleSkillInputItem extends GridProxyAbstract_1.GridProxyAbstract {
                 for (let t = 0; t < g; t++) {
                     var _ = t < a ? l[t] : s[t - a],
                         _ = InputKeyUtils_1.InputKeyUtils.GetPcKeyIconPathByCurrentPlatform(_);
-                    _ && (u.Append("<texture="), u.Append(_), u.Append("/>")), t === a - 1 && 0 < o ? u.Append("/") : t < g - 1 && u.Append("+")
+                    _ && (u.Append("<texture="), u.Append(_), u.Append("/>")), t === a - 1 && 0 < o ? u.Append(
+                        "/") : t < g - 1 && u.Append("+")
                 }
                 i.push(u.ToString())
             }
@@ -72,7 +75,8 @@ class RoleSkillInputItem extends GridProxyAbstract_1.GridProxyAbstract {
                     for (let t = 0; t < r; t++) {
                         var a = s[t],
                             a = InputSettings_1.InputSettings.GetKeyIconPath(a);
-                        StringUtils_1.StringUtils.IsEmpty(a) || u.Append(`<texture=${a}>`), t < r - 1 && u.Append("+")
+                        StringUtils_1.StringUtils.IsEmpty(a) || u.Append(`<texture=${a}>`), t < r - 1 && u
+                            .Append("+")
                     }
                     i.push(u.ToString())
                 }
@@ -99,10 +103,12 @@ class RoleSkillInputItem extends GridProxyAbstract_1.GridProxyAbstract {
             LguiUtil_1.LguiUtil.LoadAndSetText(this.GetText(0), l, r, e => {
                 for (let t = 0; t < e.length; t++) {
                     var i = e[t];
-                    new RoleSkillTreeSkillSpriteItem_1.RoleSkillTreeSkillSpriteItem(i).Update(a[t])
+                    new RoleSkillTreeSkillSpriteItem_1.RoleSkillTreeSkillSpriteItem(i)
+                        .Update(a[t])
                 }
             })
-        } else this.GetText(0).SetText(t)
+        } else this.GetText(0)
+            .SetText(t)
     }
 }
 exports.RoleSkillInputItem = RoleSkillInputItem;

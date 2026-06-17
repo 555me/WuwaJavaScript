@@ -12,10 +12,12 @@ class PortalComponent {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsPortalComponent(t, o) {
-        return (o || new PortalComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new PortalComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPortalComponent(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new PortalComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new PortalComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class PortalComponent {
         return t.endObject()
     }
     static createPortalComponent(t, o, n, e) {
-        return PortalComponent.startPortalComponent(t), PortalComponent.addDisabled(t, o), PortalComponent.addConfigType(t, n), PortalComponent.addConfig(t, e), PortalComponent.endPortalComponent(t)
+        return PortalComponent.startPortalComponent(t), PortalComponent.addDisabled(t, o), PortalComponent
+            .addConfigType(t, n), PortalComponent.addConfig(t, e), PortalComponent.endPortalComponent(t)
     }
 }
 exports.PortalComponent = PortalComponent;

@@ -12,7 +12,8 @@ class PhantomFetterFilter extends CommonFilter_1.CommonFilter {
         }
     }
     OnInitFilterMap() {
-        this.FilterMap.set(18, this.GetPhantomItemIdList), this.FilterMap.set(19, this.GetPhantomItemIdList), this.FilterMap.set(20, this.GetPhantomItemIdList), this.FilterMap.set(21, this.GetPhantomItemIdList)
+        this.FilterMap.set(18, this.GetPhantomItemIdList), this.FilterMap.set(19, this.GetPhantomItemIdList),
+            this.FilterMap.set(20, this.GetPhantomItemIdList), this.FilterMap.set(21, this.GetPhantomItemIdList)
     }
 }
 exports.PhantomFetterFilter = PhantomFetterFilter;

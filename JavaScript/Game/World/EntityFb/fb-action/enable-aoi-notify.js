@@ -11,10 +11,12 @@ class EnableAoiNotify {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEnableAoiNotify(t, i) {
-        return (i || new EnableAoiNotify).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EnableAoiNotify)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEnableAoiNotify(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EnableAoiNotify).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EnableAoiNotify)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     state(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class EnableAoiNotify {
         return t.endObject()
     }
     static createEnableAoiNotify(t, i) {
-        return EnableAoiNotify.startEnableAoiNotify(t), EnableAoiNotify.addState(t, i), EnableAoiNotify.endEnableAoiNotify(t)
+        return EnableAoiNotify.startEnableAoiNotify(t), EnableAoiNotify.addState(t, i), EnableAoiNotify
+            .endEnableAoiNotify(t)
     }
 }
 exports.EnableAoiNotify = EnableAoiNotify;

@@ -7,7 +7,9 @@ const ModelManager_1 = require("../../../../../../Manager/ModelManager"),
 class CalabashCollectSort extends CommonSort_1.CommonSort {
     constructor() {
         super(...arguments), this.KDt = (e, t, r) => {
-            e = e.DevelopRewardData.MonsterId, e = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterRarity(e), t = t.DevelopRewardData.MonsterId, t = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterRarity(t);
+            e = e.DevelopRewardData.MonsterId, e = ModelManager_1.ModelManager.PhantomBattleModel
+                .GetMonsterRarity(e), t = t.DevelopRewardData.MonsterId, t = ModelManager_1.ModelManager
+                .PhantomBattleModel.GetMonsterRarity(t);
             return e !== t ? (e - t) * (r ? -1 : 1) : 0
         }, this.XDt = (e, t, r) => {
             e = e.DevelopRewardData.SortId, t = t.DevelopRewardData.SortId;
@@ -16,15 +18,22 @@ class CalabashCollectSort extends CommonSort_1.CommonSort {
             e = e.DevelopRewardData.MonsterId, t = t.DevelopRewardData.MonsterId;
             return e !== t ? (e - t) * (r ? -1 : 1) : 0
         }, this.YDt = (e, t, r) => {
-            e = e.DevelopRewardData.MonsterId, t = t.DevelopRewardData.MonsterId, e = ModelManager_1.ModelManager.CalabashModel.GetCalabashDevelopRewardExpByMonsterId(e), t = ModelManager_1.ModelManager.CalabashModel.GetCalabashDevelopRewardExpByMonsterId(t);
+            e = e.DevelopRewardData.MonsterId, t = t.DevelopRewardData.MonsterId, e = ModelManager_1
+                .ModelManager.CalabashModel.GetCalabashDevelopRewardExpByMonsterId(e), t = ModelManager_1
+                .ModelManager.CalabashModel.GetCalabashDevelopRewardExpByMonsterId(t);
             return e !== t ? (e - t) * (r ? 1 : -1) : 0
         }, this.JDt = (e, t, r) => {
-            e = e.DevelopRewardData.MonsterId, t = t.DevelopRewardData.MonsterId, e = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(e)?.length ?? 0, t = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(t)?.length ?? 0;
+            e = e.DevelopRewardData.MonsterId, t = t.DevelopRewardData.MonsterId, e = ModelManager_1
+                .ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(e)
+                ?.length ?? 0, t = ModelManager_1.ModelManager.PhantomBattleModel
+                .GetMonsterSkinListByMonsterId(t)
+                ?.length ?? 0;
             return e !== t ? (e - t) * (r ? 1 : -1) : 0
         }
     }
     OnInitSortMap() {
-        this.SortMap.set(1, this.KDt), this.SortMap.set(2, this.XDt), this.SortMap.set(3, this.$Dt), this.SortMap.set(4, this.YDt), this.SortMap.set(5, this.JDt)
+        this.SortMap.set(1, this.KDt), this.SortMap.set(2, this.XDt), this.SortMap.set(3, this.$Dt), this
+            .SortMap.set(4, this.YDt), this.SortMap.set(5, this.JDt)
     }
 }
 exports.CalabashCollectSort = CalabashCollectSort;

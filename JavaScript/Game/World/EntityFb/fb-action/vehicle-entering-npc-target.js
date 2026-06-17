@@ -11,10 +11,12 @@ class VehicleEnteringNpcTarget {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsVehicleEnteringNpcTarget(e, t) {
-        return (t || new VehicleEnteringNpcTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new VehicleEnteringNpcTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsVehicleEnteringNpcTarget(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleEnteringNpcTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleEnteringNpcTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class VehicleEnteringNpcTarget {
         return e.endObject()
     }
     static createVehicleEnteringNpcTarget(e, t, i, r) {
-        return VehicleEnteringNpcTarget.startVehicleEnteringNpcTarget(e), VehicleEnteringNpcTarget.addType(e, t), VehicleEnteringNpcTarget.addTargetVehicle(e, i), VehicleEnteringNpcTarget.addTargetNpc(e, r), VehicleEnteringNpcTarget.endVehicleEnteringNpcTarget(e)
+        return VehicleEnteringNpcTarget.startVehicleEnteringNpcTarget(e), VehicleEnteringNpcTarget.addType(e, t),
+            VehicleEnteringNpcTarget.addTargetVehicle(e, i), VehicleEnteringNpcTarget.addTargetNpc(e, r),
+            VehicleEnteringNpcTarget.endVehicleEnteringNpcTarget(e)
     }
 }
 exports.VehicleEnteringNpcTarget = VehicleEnteringNpcTarget;

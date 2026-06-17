@@ -12,14 +12,17 @@ class HoldCfg {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHoldCfg(t, e) {
-        return (e || new HoldCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HoldCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHoldCfg(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HoldCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HoldCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     trackTarget(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (t || new holding_track_target_js_1.HoldingTrackTarget).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new holding_track_target_js_1.HoldingTrackTarget)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startHoldCfg(t) {
         t.startObject(1)

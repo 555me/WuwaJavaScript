@@ -12,10 +12,12 @@ class InhalationAbilityComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsInhalationAbilityComponent(t, i) {
-        return (i || new InhalationAbilityComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InhalationAbilityComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInhalationAbilityComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InhalationAbilityComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InhalationAbilityComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class InhalationAbilityComponent {
     }
     inhalationConfigs(t, i) {
         var n = this.bb.__offset(this.bb_pos, 6);
-        return n ? (i || new inhalation_config_js_1.InhalationConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
+        return n ? (i || new inhalation_config_js_1.InhalationConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
     }
     inhalationConfigsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,9 @@ class InhalationAbilityComponent {
         return t.endObject()
     }
     static createInhalationAbilityComponent(t, i, n) {
-        return InhalationAbilityComponent.startInhalationAbilityComponent(t), InhalationAbilityComponent.addDisabled(t, i), InhalationAbilityComponent.addInhalationConfigs(t, n), InhalationAbilityComponent.endInhalationAbilityComponent(t)
+        return InhalationAbilityComponent.startInhalationAbilityComponent(t), InhalationAbilityComponent
+            .addDisabled(t, i), InhalationAbilityComponent.addInhalationConfigs(t, n), InhalationAbilityComponent
+            .endInhalationAbilityComponent(t)
     }
 }
 exports.InhalationAbilityComponent = InhalationAbilityComponent;

@@ -22,7 +22,9 @@ class HonamiStoryBozaiTalkPanel extends UiPanelBase_1.UiPanelBase {
             let e = this.kom.get(i.Type);
             e = e || 0;
             var t = Time_1.Time.ServerTimeStamp / 1e3;
-            Math.abs(t - e) < i.Interval || (this.kom.set(i.Type, Time_1.Time.ServerTimeStamp), StringUtils_1.StringUtils.IsBlank(i.Desc) || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Desc), AudioSystem_1.AudioSystem.PostEvent(i.AudioEvent))
+            Math.abs(t - e) < i.Interval || (this.kom.set(i.Type, Time_1.Time.ServerTimeStamp), StringUtils_1
+                .StringUtils.IsBlank(i.Desc) || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i
+                .Desc), AudioSystem_1.AudioSystem.PostEvent(i.AudioEvent))
         }
     }
 }

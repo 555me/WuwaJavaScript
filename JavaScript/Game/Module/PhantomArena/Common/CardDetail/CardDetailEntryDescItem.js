@@ -15,7 +15,8 @@ class CardDetailEntryDescItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e) {
         e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleEntryConfig(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Description)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(1), e.Description)
     }
 }
 exports.CardDetailEntryDescItem = CardDetailEntryDescItem;

@@ -29,53 +29,71 @@ const UE = require("ue"),
     DangoMonopolyViewBase_1 = require("./DangoMonopolyViewBase");
 class DangoMonopolyMainView extends DangoMonopolyViewBase_1.DangoMonopolyViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.zJa = void 0, this.bVc = void 0, this.H3e = void 0, this.LVc = void 0, this.ShowBoardData = void 0, this.IsCheckShow = !1, this.WaitTimeActiveClose = 500, this.RewardViewClosePromise = void 0, this.ResultClosePromise = void 0, this.ResultShowPromise = void 0, this.RefreshTimerHandle = void 0, this.IsBoardLock = !1, this.DangoPosition = void 0, this.IsOverView = !1, this.OnTimerRefresh = () => {
-            this.CheckBoardUnlockTime()
-        }, this.Usa = () => {
-            var t;
-            this.ActivityData?.IsDangoMoveProcess || ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(4)).IsEscViewTriggerCallBack = !1, t.FunctionMap.set(1, () => {
-                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LeaveInstanceExternalCancel)
-            }), t.FunctionMap.set(2, () => {
-                this.CloseMe()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
-        }, this.wVc = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(DangoMonopolyDefine_1.DANGO_MONOPOLY_HELP_ID)
-        }, this.RVc = () => {
-            this.ActivityData.SetActivitySpeed(), this.UpdateSpeed()
-        }, this.AVc = () => {
-            this.ActivityData.OpenViewDangoMonopolyTransition(async () => {
-                var t = new CustomPromise_1.CustomPromise;
-                return UiManager_1.UiManager.OpenView("DangoMonopolyResultView", {
-                    ShowType: 1,
-                    BoardId: this.ShowBoardData?.Id ?? 0,
-                    IsShowAllRound: !0,
-                    ShowPromise: t
-                }), t.Promise
-            })
-        }, this.PVc = () => {
-            this.CheckActivityClose() || this.ActivityData.OpenViewDiceTask()
-        }, this.xVc = () => {
-            this.CheckActivityClose() || (this.ActivityData?.IsExistGridReward() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "OnClickBtnUseDice - 格子奖励未领取") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "RollDice=>点击掷骰子", ["棋盘初始化状态", this.ActivityData.IsBoardEntityInit]), this.ActivityData.RequestUseDice() || (this.ActivityData.IsRunningBoardLock() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyBoardLock) : this.PVc())))
-        }, this.gDo = () => {
-            return new DangoMonopolyBuffStateItem_1.DangoMonopolyBuffStateItem
-        }, this.t8_ = () => {
-            var t = new DangoMonopolyRoundRewardItem_1.DangoMonopolyRoundRewardItem;
-            return t.ClickCallBack = this.hoc, t
-        }, this.hoc = t => {
-            this.CheckActivityClose() || (t.IsCanReceived ? this.ActivityData.RequestReceiveBoard(t.BoardId, !0) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t.ItemId))
-        }, this.ut1 = () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动开始"), this.UpdateSpeed(), this.UpdateDiceUseState(), this.ResetAngleOfView(), this.SetMoveDangoUiState(!1), this.MoveDangoOneStepAsync(!0)
-        }, this.Wr1 = () => {
-            this.UpdateReward(!0)
-        }, this._n1 = () => {
-            this.RewardViewClosePromise?.SetResult()
-        }, this.gM1 = () => {
-            this.DangoPosition?.SetActive(!1)
-        }, this.CM1 = () => {
-            this.UpdateDangoPosition()
-        }, this.WR1 = () => {
-            this.UpdateAngleOfView()
-        }
+        super(...arguments), this.OpenParam = void 0, this.zJa = void 0, this.bVc = void 0, this.H3e = void 0,
+            this.LVc = void 0, this.ShowBoardData = void 0, this.IsCheckShow = !1, this.WaitTimeActiveClose =
+            500, this.RewardViewClosePromise = void 0, this.ResultClosePromise = void 0, this
+            .ResultShowPromise = void 0, this.RefreshTimerHandle = void 0, this.IsBoardLock = !1, this
+            .DangoPosition = void 0, this.IsOverView = !1, this.OnTimerRefresh = () => {
+                this.CheckBoardUnlockTime()
+            }, this.Usa = () => {
+                var t;
+                this.ActivityData?.IsDangoMoveProcess || ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(4))
+                    .IsEscViewTriggerCallBack = !1, t.FunctionMap.set(1, () => {
+                        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                            .LeaveInstanceExternalCancel)
+                    }), t.FunctionMap.set(2, () => {
+                        this.CloseMe()
+                    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
+            }, this.wVc = () => {
+                ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(DangoMonopolyDefine_1
+                    .DANGO_MONOPOLY_HELP_ID)
+            }, this.RVc = () => {
+                this.ActivityData.SetActivitySpeed(), this.UpdateSpeed()
+            }, this.AVc = () => {
+                this.ActivityData.OpenViewDangoMonopolyTransition(async () => {
+                    var t = new CustomPromise_1.CustomPromise;
+                    return UiManager_1.UiManager.OpenView("DangoMonopolyResultView", {
+                        ShowType: 1,
+                        BoardId: this.ShowBoardData?.Id ?? 0,
+                        IsShowAllRound: !0,
+                        ShowPromise: t
+                    }), t.Promise
+                })
+            }, this.PVc = () => {
+                this.CheckActivityClose() || this.ActivityData.OpenViewDiceTask()
+            }, this.xVc = () => {
+                this.CheckActivityClose() || (this.ActivityData?.IsExistGridReward() ? Log_1.Log.CheckDebug() &&
+                    Log_1.Log.Debug("DangoMonopoly", 69, "OnClickBtnUseDice - 格子奖励未领取") : (Log_1.Log
+                        .CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "RollDice=>点击掷骰子", ["棋盘初始化状态",
+                            this.ActivityData.IsBoardEntityInit
+                        ]), this.ActivityData.RequestUseDice() || (this.ActivityData.IsRunningBoardLock() ?
+                            ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(
+                                DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyBoardLock) : this
+                            .PVc())))
+            }, this.gDo = () => {
+                return new DangoMonopolyBuffStateItem_1.DangoMonopolyBuffStateItem
+            }, this.t8_ = () => {
+                var t = new DangoMonopolyRoundRewardItem_1.DangoMonopolyRoundRewardItem;
+                return t.ClickCallBack = this.hoc, t
+            }, this.hoc = t => {
+                this.CheckActivityClose() || (t.IsCanReceived ? this.ActivityData.RequestReceiveBoard(t.BoardId,
+                    !0) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t
+                    .ItemId))
+            }, this.ut1 = () => {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动开始"), this
+                    .UpdateSpeed(), this.UpdateDiceUseState(), this.ResetAngleOfView(), this
+                    .SetMoveDangoUiState(!1), this.MoveDangoOneStepAsync(!0)
+            }, this.Wr1 = () => {
+                this.UpdateReward(!0)
+            }, this._n1 = () => {
+                this.RewardViewClosePromise?.SetResult()
+            }, this.gM1 = () => {
+                this.DangoPosition?.SetActive(!1)
+            }, this.CM1 = () => {
+                this.UpdateDangoPosition()
+            }, this.WR1 = () => {
+                this.UpdateAngleOfView()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -112,35 +130,65 @@ class DangoMonopolyMainView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
         ]
     }
     Es_() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["DataParam", this.OpenParam])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["DataParam", this
+            .OpenParam
+        ])
     }
     async OnBeforeStartAsync() {
-        this.Es_(), await super.OnBeforeStartAsync(), this.zJa = new DangoMonopolyMainCaption_1.DangoMonopolyMainCaption, await this.zJa.Init(this.GetItem(0)), this.zJa.OnCloseCallback = this.Usa, this.zJa.SetBtnHelpVisible(!0), this.zJa.OnHelpCallback = this.wVc, this.bVc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5), this.gDo, this.GetItem(6).GetOwner());
+        this.Es_(), await super.OnBeforeStartAsync(), this.zJa = new DangoMonopolyMainCaption_1
+            .DangoMonopolyMainCaption, await this.zJa.Init(this.GetItem(0)), this.zJa.OnCloseCallback = this
+            .Usa, this.zJa.SetBtnHelpVisible(!0), this.zJa.OnHelpCallback = this.wVc, this.bVc =
+            new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5), this.gDo, this.GetItem(6)
+                .GetOwner());
         var t = this.GetLoopScrollViewComponent(14),
-            i = this.GetItem(15).GetOwner(),
+            i = this.GetItem(15)
+            .GetOwner(),
             t = (this.H3e = new LoopScrollView_1.LoopScrollView(t, i, this.t8_, !0), this.GetItem(16));
-        this.LVc = new DangoMonopolyRoundRewardItem_1.DangoMonopolyRoundRewardItem, await this.LVc.CreateThenShowByActorAsync(t.GetOwner()), this.LVc.ClickCallBack = this.hoc, this.DangoPosition = new DangoMonopolyPosition_1.DangoMonopolyPosition, await this.DangoPosition.Init(this.RootItem)
+        this.LVc = new DangoMonopolyRoundRewardItem_1.DangoMonopolyRoundRewardItem, await this.LVc
+            .CreateThenShowByActorAsync(t.GetOwner()), this.LVc.ClickCallBack = this.hoc, this.DangoPosition =
+            new DangoMonopolyPosition_1.DangoMonopolyPosition, await this.DangoPosition.Init(this.RootItem)
     }
     OnStart() {
-        this.ActivityData ? (this.GetItem(7)?.SetUIActive(!1), this.UpdateAngleOfViewBtnState(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyViewStart), this.CheckShowProcess()) : this.DVc()
+        this.ActivityData ? (this.GetItem(7)
+            ?.SetUIActive(!1), this.UpdateAngleOfViewBtnState(), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.DangoMonopolyViewStart), this.CheckShowProcess()) : this.DVc()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DangoMonopolyMoveStart, this.ut1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DangoMonopolyBoardRewardUpdate, this.Wr1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCloseRewardView, this._n1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DangoMonopolyStartShowProcess, this.gM1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DangoMonopolyEndShowProcess, this.CM1), RedDotController_1.RedDotController.BindRedDot("DangoMonopolyTask", this.GetItem(19)), RedDotController_1.RedDotController.BindRedDot("DangoMonopolyDiceNum", this.GetItem(20), this.UpdateDiceUseState.bind(this))
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DangoMonopolyMoveStart, this.ut1), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.DangoMonopolyBoardRewardUpdate, this.Wr1), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnCloseRewardView, this._n1), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.DangoMonopolyStartShowProcess, this.gM1), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.DangoMonopolyEndShowProcess, this.CM1), RedDotController_1
+            .RedDotController.BindRedDot("DangoMonopolyTask", this.GetItem(19)), RedDotController_1
+            .RedDotController.BindRedDot("DangoMonopolyDiceNum", this.GetItem(20), this.UpdateDiceUseState.bind(
+                this))
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DangoMonopolyMoveStart, this.ut1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DangoMonopolyBoardRewardUpdate, this.Wr1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseRewardView, this._n1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DangoMonopolyStartShowProcess, this.gM1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DangoMonopolyEndShowProcess, this.CM1), RedDotController_1.RedDotController.UnBindRedDot("DangoMonopolyTask"), RedDotController_1.RedDotController.UnBindRedDot("DangoMonopolyDiceNum")
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DangoMonopolyMoveStart, this.ut1),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DangoMonopolyBoardRewardUpdate, this.Wr1),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseRewardView, this._n1),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DangoMonopolyStartShowProcess, this.gM1),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DangoMonopolyEndShowProcess, this.CM1),
+            RedDotController_1.RedDotController.UnBindRedDot("DangoMonopolyTask"), RedDotController_1
+            .RedDotController.UnBindRedDot("DangoMonopolyDiceNum")
     }
     OnBeforeShow() {
-        this.UpdateActivityData() ? (this.zJa.SetCurrencyItemList([this.ActivityData.DiceItemId]), this.UpdateShowBoardData(this.ActivityData.CurrentBoardData), this.UpdateData(), this.RefreshTimerHandle = TimerSystem_1.RealTimeTimerSystem.Forever(this.OnTimerRefresh, 500)) : this.DVc()
+        this.UpdateActivityData() ? (this.zJa.SetCurrencyItemList([this.ActivityData.DiceItemId]), this
+                .UpdateShowBoardData(this.ActivityData.CurrentBoardData), this.UpdateData(), this
+                .RefreshTimerHandle = TimerSystem_1.RealTimeTimerSystem.Forever(this.OnTimerRefresh, 500)) :
+            this.DVc()
     }
     CheckBoardUnlockTime() {
-        this.ActivityData.IsRunningBoardLock() !== this.IsBoardLock && this.UpdateData(), this.UpdateBoardRemainTime()
+        this.ActivityData.IsRunningBoardLock() !== this.IsBoardLock && this.UpdateData(), this
+            .UpdateBoardRemainTime()
     }
     CheckActivityClose() {
-        return !!this.ActivityData.CheckIfClose() && (ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView(), !0)
+        return !!this.ActivityData.CheckIfClose() && (ControllerHolder_1.ControllerHolder.ActivityController
+            .ShowActivityRefreshAndBackToBattleView(), !0)
     }
     ClearTimer() {
-        TimerSystem_1.RealTimeTimerSystem.Has(this.RefreshTimerHandle) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.RefreshTimerHandle), this.RefreshTimerHandle = void 0)
+        TimerSystem_1.RealTimeTimerSystem.Has(this.RefreshTimerHandle) && (TimerSystem_1.RealTimeTimerSystem
+            .Remove(this.RefreshTimerHandle), this.RefreshTimerHandle = void 0)
     }
     OnBeforeHide() {
         this.ClearTimer(), this.SetBattleFloatVisible(!1)
@@ -149,32 +197,56 @@ class DangoMonopolyMainView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
         this.SetBattleFloatVisible(!0)
     }
     async SetBattleFloatVisible(t) {
-        ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig.GetIsOpenHintShow() && (await this.ActivityData?.BoardInitPromise?.Promise, t ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveBattleView) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DisActiveBattleView), UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.BattleFloat, 0).SetUIActive(t))
+        ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig.GetIsOpenHintShow() && (await this
+            .ActivityData?.BoardInitPromise?.Promise, t ? EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.ActiveBattleView) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .DisActiveBattleView), UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.BattleFloat,
+                0)
+            .SetUIActive(t))
     }
     async CheckShowProcess() {
-        await ControllerHolder_1.ControllerHolder.GuideController.WaitForCurrentTutorialFinish(), UiLayer_1.UiLayer.SetShowMaskLayer("DangoMonopolyMainView", !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyViewShowProcessStartOrEnd, !0), await this.ActivityData.BoardInitPromise?.Promise, UiLayer_1.UiLayer.SetShowMaskLayer("DangoMonopolyMainView", !1), await this.CheckShowInfo(), await this.CheckUpdateDangoPosition(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyViewShowProcessStartOrEnd, !1)
+        await ControllerHolder_1.ControllerHolder.GuideController.WaitForCurrentTutorialFinish(), UiLayer_1
+            .UiLayer.SetShowMaskLayer("DangoMonopolyMainView", !0), EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.DangoMonopolyViewShowProcessStartOrEnd, !0), await this.ActivityData
+            .BoardInitPromise?.Promise, UiLayer_1.UiLayer.SetShowMaskLayer("DangoMonopolyMainView", !1),
+            await this.CheckShowInfo(), await this.CheckUpdateDangoPosition(), EventSystem_1.EventSystem.Emit(
+                EventDefine_1.EEventName.DangoMonopolyViewShowProcessStartOrEnd, !1)
     }
     async CheckUpdateDangoPosition() {
-        await TimerSystem_1.RealTimeTimerSystem.Wait(2 * TimerSystem_1.MIN_TIME), await this.UpdateDangoPosition()
+        await TimerSystem_1.RealTimeTimerSystem.Wait(2 * TimerSystem_1.MIN_TIME), await this
+            .UpdateDangoPosition()
     }
     async CheckShowInfo() {
         this.IsCheckShow || (this.IsCheckShow = !0, await this.CheckWelcome(), await this.CheckEnterNextRound())
     }
     async CheckWelcome(t = !1) {
-        await this.ActivityData.BoardInitPromise?.Promise, await this.ActivityData?.CheckShowRoundWelcomeProcess(), this.DangoPosition?.SetActive(t), this.ActivityData?.IsExistGridReward() && (await this.ActivityData.RequestReceiveGrid(), await this.AwaitRewardShowClose())
+        await this.ActivityData.BoardInitPromise?.Promise, await this.ActivityData
+            ?.CheckShowRoundWelcomeProcess(), this.DangoPosition?.SetActive(t), this.ActivityData
+            ?.IsExistGridReward() && (await this.ActivityData.RequestReceiveGrid(), await this
+                .AwaitRewardShowClose())
     }
     DVc() {
-        this.GetButton(1)?.RootUIComp.SetUIActive(!1), this.GetButton(8)?.RootUIComp.SetUIActive(!1), this.GetButton(23)?.RootUIComp.SetUIActive(!1), this.GetItem(17)?.SetUIActive(!1), this.GetItem(18)?.SetUIActive(!1)
+        this.GetButton(1)
+            ?.RootUIComp.SetUIActive(!1), this.GetButton(8)
+            ?.RootUIComp.SetUIActive(!1), this.GetButton(23)
+            ?.RootUIComp.SetUIActive(!1), this.GetItem(17)
+            ?.SetUIActive(!1), this.GetItem(18)
+            ?.SetUIActive(!1)
     }
     UpdateShowBoardData(t) {
         this.ShowBoardData = t ?? this.ActivityData.BoardList[0]
     }
     OnBeforeDestroy() {
-        this.ClearTimer(), this.LVc?.Destroy(), this.DangoPosition?.Destroy(), this.ActivityData?.GameplayExit(), UiLayer_1.UiLayer.SetShowMaskLayer("DangoMonopolyMainView", !1), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LeaveInstanceDungeonConfirm), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LeaveInstanceExternalConfirm)
+        this.ClearTimer(), this.LVc?.Destroy(), this.DangoPosition?.Destroy(), this.ActivityData
+        ?.GameplayExit(), UiLayer_1.UiLayer.SetShowMaskLayer("DangoMonopolyMainView", !1),
+            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest(),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LeaveInstanceDungeonConfirm), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.LeaveInstanceExternalConfirm)
     }
     UpdateBtnRoundRecord() {
         var t = 0 < this.ActivityData.GetFinishedRoundNum();
-        this.GetButton(8)?.RootUIComp.SetUIActive(t)
+        this.GetButton(8)
+            ?.RootUIComp.SetUIActive(t)
     }
     UpdateData() {
         var t = this.ActivityData,
@@ -183,8 +255,13 @@ class DangoMonopolyMainView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
             t = t.GetFinishedRoundNum(),
             e = "/" + e,
             i = "" + i,
-            i = (this.GetText(3)?.SetText(i), this.GetText(12)?.SetText(t.toString()), this.GetText(4)?.SetText(e), this.GetText(13)?.SetText(e), this.GetBuffItemData());
-        this.bVc?.RefreshByData(i, void 0, !0), this.UpdateReward(), this.UpdateProgress(), this.UpdateSpeed(), this.UpdateBtnRoundRecord(), this.UpdateDiceUseState(), this.UpdateBoardLockTips()
+            i = (this.GetText(3)
+                ?.SetText(i), this.GetText(12)
+                ?.SetText(t.toString()), this.GetText(4)
+                ?.SetText(e), this.GetText(13)
+                ?.SetText(e), this.GetBuffItemData());
+        this.bVc?.RefreshByData(i, void 0, !0), this.UpdateReward(), this.UpdateProgress(), this.UpdateSpeed(),
+            this.UpdateBtnRoundRecord(), this.UpdateDiceUseState(), this.UpdateBoardLockTips()
     }
     GetBuffItemData() {
         return this.ShowBoardData?.GetDangoBuffShowList() ?? []
@@ -193,16 +270,21 @@ class DangoMonopolyMainView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
         this.IsBoardLock = !!this.ActivityData.IsRunningBoardLock();
         var t = this.GetItem(21),
             i = this.ActivityData.IsFinishAllRound();
-        t?.SetUIActive(i), this.GetButton(9)?.RootUIComp.SetUIActive(!i), i ? this.GetText(22)?.ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyAllRoundFinish) : (t?.SetUIActive(this.IsBoardLock), this.UpdateBoardRemainTime())
+        t?.SetUIActive(i), this.GetButton(9)
+            ?.RootUIComp.SetUIActive(!i), i ? this.GetText(22)
+            ?.ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyAllRoundFinish) : (t
+                ?.SetUIActive(this.IsBoardLock), this.UpdateBoardRemainTime())
     }
     UpdateBoardRemainTime() {
-        this.IsBoardLock && this.GetText(22)?.SetText(this.ActivityData.GetBoardRemainTimeStr())
+        this.IsBoardLock && this.GetText(22)
+            ?.SetText(this.ActivityData.GetBoardRemainTimeStr())
     }
     UpdateDiceUseState() {
         var t = this.GetSprite(11),
             i = !this.ActivityData.IsCanUseDice(),
             t = (t.SetUIActive(i), !this.ShowBoardData?.IsFinish());
-        this.GetButton(10)?.RootUIComp.SetUIActive(t)
+        this.GetButton(10)
+            ?.RootUIComp.SetUIActive(t)
     }
     UpdateReward(t = !1) {
         const i = this.ActivityData.BoardList.map(t => {
@@ -223,7 +305,9 @@ class DangoMonopolyMainView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
     }
     UpdateRewardPos(t, i = !1) {
         var e = this.GetRewardPos(t);
-        this.H3e?.ScrollToGridIndex(e), i && (i = this.H3e?.UnsafeGetGridProxy(Math.min(e + 1, t.length - 1))) && (e = i.RewardItem.GetRootItem(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirtyByItem(e))
+        this.H3e?.ScrollToGridIndex(e), i && (i = this.H3e?.UnsafeGetGridProxy(Math.min(e + 1, t.length -
+            1))) && (e = i.RewardItem.GetRootItem(), ControllerHolder_1.ControllerHolder
+                .UiNavigationNewController.MarkViewHandleRefreshNavigationDirtyByItem(e))
     }
     GetRewardPos(t) {
         var i = t.findIndex(t => t.IsCanReceived);
@@ -232,14 +316,22 @@ class DangoMonopolyMainView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
     UpdateProgress() {}
     UpdateSpeed() {
         var t = this.ActivityData.GetSpeedStr();
-        this.GetText(2)?.SetText(t)
+        this.GetText(2)
+            ?.SetText(t)
     }
     SetMoveDangoUiState(t) {
-        this.GetItem(18)?.SetUIActive(t), this.GetButton(8)?.RootUIComp.SetUIActive(t), this.GetExtendToggle(23)?.RootUIComp.SetUIActive(t), this.zJa?.SetBtnCloseVisible(t), this.zJa?.SetBtnHelpVisible(t), this.zJa?.SetCurrencyVisible(t)
+        this.GetItem(18)
+            ?.SetUIActive(t), this.GetButton(8)
+            ?.RootUIComp.SetUIActive(t), this.GetExtendToggle(23)
+            ?.RootUIComp.SetUIActive(t), this.zJa?.SetBtnCloseVisible(t), this.zJa?.SetBtnHelpVisible(t), this
+            .zJa?.SetCurrencyVisible(t)
     }
     async MoveDangoOneStepAsync(t = !1) {
-        if (this.ActivityData.CurrentBoardData?.IsMoveToTarget()) return this.CheckActivityClose() ? void 0 : (await this.ActivityData.MoveDangoEnd(), await this.DangoMonopolyMoveEnd(), void await this.UpdateDangoPosition());
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动一步"), this.DangoPosition?.SetActive(!1);
+        if (this.ActivityData.CurrentBoardData?.IsMoveToTarget()) return this.CheckActivityClose() ? void 0 : (
+            await this.ActivityData.MoveDangoEnd(), await this.DangoMonopolyMoveEnd(), void await this
+            .UpdateDangoPosition());
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动一步"), this.DangoPosition
+            ?.SetActive(!1);
         const i = this.ActivityData.GetMoveDangoId();
         var e = this.ActivityData.RunningGridData?.Id ?? 0,
             e = this.ActivityData.BoardGridUiInfoMap.get(e);
@@ -247,44 +339,67 @@ class DangoMonopolyMainView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
         const o = this.ActivityData.RunningGridData?.Id ?? 0,
             s = this.ActivityData.BoardGridUiInfoMap.get(o);
         await Promise.all([(async () => {
-            await ControllerHolder_1.ControllerHolder.ChessController.MoveItemToPointAsync(i, o), this.ActivityData.CurrentBoardData?.IsMoveToTarget() && await s?.EnterEndGirdUpdate()
-        })(), s?.EnterStartGridUpdate(), e?.OutStartGridUpdate()]), await this.CheckTriggerBuffAsync(), await this.ShowPromise?.Promise, await this.MoveDangoOneStepAsync()
+                await ControllerHolder_1.ControllerHolder.ChessController.MoveItemToPointAsync(
+                        i, o), this.ActivityData.CurrentBoardData?.IsMoveToTarget() && await s
+                    ?.EnterEndGirdUpdate()
+            })(), s?.EnterStartGridUpdate(), e?.OutStartGridUpdate()]), await this.CheckTriggerBuffAsync(),
+            await this.ShowPromise?.Promise, await this.MoveDangoOneStepAsync()
     }
     async CheckTriggerBuffAsync() {
         var t, i = this.ActivityData.RunningGridData;
-        i && (i.IsExistDango() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动触发特性"), t = new CustomPromise_1.CustomPromise, UiManager_1.UiManager.OpenView("DangoMonopolyBuffActiveView", {
-            BoardId: this.ShowBoardData?.Id ?? 0,
-            GridData: i,
-            Promise: t
-        }), await t.Promise, await TimerSystem_1.GameplayTimerSystem.Wait(this.WaitTimeActiveClose)), i.MoveFinishBuffId && this.ActivityData.OpenViewDangoTips(i.MoveFinishBuffId), await this.CheckGridIsActiveDouble(i))
+        i && (i.IsExistDango() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69,
+                    "MoveDango=>团子移动触发特性"), t = new CustomPromise_1.CustomPromise, UiManager_1.UiManager
+                .OpenView("DangoMonopolyBuffActiveView", {
+                    BoardId: this.ShowBoardData?.Id ?? 0,
+                    GridData: i,
+                    Promise: t
+                }), await t.Promise, await TimerSystem_1.GameplayTimerSystem.Wait(this.WaitTimeActiveClose)
+                ), i.MoveFinishBuffId && this.ActivityData.OpenViewDangoTips(i.MoveFinishBuffId), await this
+            .CheckGridIsActiveDouble(i))
     }
     CheckBuffIsWhenMoveFire(t) {
-        this.ActivityData.BuffIsWhenMoveFire(t) && (this.ActivityData.OpenViewDangoTips(t), this.ShowBoardData?.AddRecordTriggerBuff(t))
+        this.ActivityData.BuffIsWhenMoveFire(t) && (this.ActivityData.OpenViewDangoTips(t), this.ShowBoardData
+            ?.AddRecordTriggerBuff(t))
     }
     async CheckGridIsActiveDouble(t) {
         if (t?.PropertyIsDouble()) {
             this.CheckBuffIsWhenMoveFire(t.AddPropertyId);
             const i = [];
-            t.BelongBoard.GridList.slice(t.Index).forEach(t => {
-                t = this.ActivityData.BoardGridUiInfoMap.get(t.Id);
-                t && i.push(t.PlayActiveSequence())
-            }), await Promise.all(i)
+            t.BelongBoard.GridList.slice(t.Index)
+                .forEach(t => {
+                    t = this.ActivityData.BoardGridUiInfoMap.get(t.Id);
+                    t && i.push(t.PlayActiveSequence())
+                }), await Promise.all(i)
         }
     }
     async DangoMonopolyMoveEnd() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动结束"), this.SetMoveDangoUiState(!0), this.ActivityData.ResetSpeed(), this.UpdateData(), await this.AwaitRewardShowClose(), this.ActivityData.CurrentBoardData?.IsFinish() && (await this.ResultClosePromise?.Promise, await this.ResultShowPromise?.Promise, this.ResultClosePromise = new CustomPromise_1.CustomPromise, this.ResultShowPromise = new CustomPromise_1.CustomPromise, this.ActivityData.OpenViewDangoMonopolyTransition(async () => (UiManager_1.UiManager.OpenView("DangoMonopolyResultView", {
-            ShowType: 0,
-            BoardId: this.ShowBoardData?.Id ?? 0,
-            IsShowAllRound: !1,
-            ClosePromise: this.ResultClosePromise,
-            ShowPromise: this.ResultShowPromise
-        }), this.ResultShowPromise?.Promise)), await this.ResultShowPromise.Promise, await this.CheckEnterNextRound())
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动结束"), this
+            .SetMoveDangoUiState(!0), this.ActivityData.ResetSpeed(), this.UpdateData(), await this
+            .AwaitRewardShowClose(), this.ActivityData.CurrentBoardData?.IsFinish() && (await this
+                .ResultClosePromise?.Promise, await this.ResultShowPromise?.Promise, this.ResultClosePromise =
+                new CustomPromise_1.CustomPromise, this.ResultShowPromise = new CustomPromise_1.CustomPromise,
+                this.ActivityData.OpenViewDangoMonopolyTransition(async () => (UiManager_1.UiManager.OpenView(
+                    "DangoMonopolyResultView", {
+                        ShowType: 0,
+                        BoardId: this.ShowBoardData?.Id ?? 0,
+                        IsShowAllRound: !1,
+                        ClosePromise: this.ResultClosePromise,
+                        ShowPromise: this.ResultShowPromise
+                    }), this.ResultShowPromise?.Promise)), await this.ResultShowPromise.Promise, await this
+                .CheckEnterNextRound())
     }
     async CheckEnterNextRound() {
-        await this.ActivityData.CheckEnterNextRound() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "Board=>进入下一轮"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyViewShowProcessStartOrEnd, !0), this.UpdateShowBoardData(this.ActivityData.CurrentBoardData), this.UpdateData(), await this.ResultClosePromise?.Promise, await this.CheckWelcome(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyViewShowProcessStartOrEnd, !1))
+        await this.ActivityData.CheckEnterNextRound() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+                "DangoMonopoly", 69, "Board=>进入下一轮"), EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.DangoMonopolyViewShowProcessStartOrEnd, !0), this.UpdateShowBoardData(this
+                .ActivityData.CurrentBoardData), this.UpdateData(), await this.ResultClosePromise?.Promise,
+            await this.CheckWelcome(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .DangoMonopolyViewShowProcessStartOrEnd, !1))
     }
     async AwaitRewardShowClose() {
-        UiManager_1.UiManager.GetViewByName("CommonRewardView") && (this.RewardViewClosePromise = new CustomPromise_1.CustomPromise, await this.RewardViewClosePromise.Promise, this.RewardViewClosePromise = void 0)
+        UiManager_1.UiManager.GetViewByName("CommonRewardView") && (this.RewardViewClosePromise =
+            new CustomPromise_1.CustomPromise, await this.RewardViewClosePromise.Promise, this
+            .RewardViewClosePromise = void 0)
     }
     async UpdateDangoPosition(t = !0) {
         await this.ActivityData.BoardInitPromise?.Promise;
@@ -294,14 +409,22 @@ class DangoMonopolyMainView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
     GetDangoCursorPosition() {
         var t, i = this.ActivityData.GetRunningGridId(),
             i = this.ActivityData.BoardGridUiInfoMap.get(i);
-        return i ? i.GetCursorPosition() : (i = this.ActivityData.MainRoleDangoEntityId, (i = ModelManager_1.ModelManager.CreatureModel.GetEntity(i))?.Valid && i.IsInit && i.Entity ? (t = 2 * (((i = i.Entity.GetComponent(1))?.SkeletalMesh?.Bounds)?.BoxExtent.Z ?? 0), UiModelUtil_1.UiModelUtil.GetActorLguiPos(i.Owner, Vector_1.Vector.Create(0, 0, t))) : new UE.Vector2D)
+        return i ? i.GetCursorPosition() : (i = this.ActivityData.MainRoleDangoEntityId, (i = ModelManager_1
+                .ModelManager.CreatureModel.GetEntity(i))
+            ?.Valid && i.IsInit && i.Entity ? (t = 2 * (((i = i.Entity.GetComponent(1))
+                    ?.SkeletalMesh?.Bounds)
+                ?.BoxExtent.Z ?? 0), UiModelUtil_1.UiModelUtil.GetActorLguiPos(i.Owner, Vector_1.Vector
+                .Create(0, 0, t))) : new UE.Vector2D)
     }
     async UpdateAngleOfView() {
-        await this.ActivityData.MoveCameraPromise?.Promise, this.IsOverView = !this.IsOverView, this.DangoPosition?.SetActive(!1), this.IsOverView ? await this.ActivityData.MoveCameraToOverview() : (await this.ActivityData.MoveCameraToMainDango(), await this.UpdateDangoPosition())
+        await this.ActivityData.MoveCameraPromise?.Promise, this.IsOverView = !this.IsOverView, this
+            .DangoPosition?.SetActive(!1), this.IsOverView ? await this.ActivityData.MoveCameraToOverview() : (
+                await this.ActivityData.MoveCameraToMainDango(), await this.UpdateDangoPosition())
     }
     UpdateAngleOfViewBtnState() {
         var t = this.IsOverView ? 1 : 0;
-        this.GetExtendToggle(23)?.SetToggleStateForce(t)
+        this.GetExtendToggle(23)
+            ?.SetToggleStateForce(t)
     }
     ResetAngleOfView() {
         this.IsOverView && (this.IsOverView = !1, this.UpdateAngleOfViewBtnState())

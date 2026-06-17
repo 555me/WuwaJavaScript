@@ -11,10 +11,12 @@ class HotFixButtonItem extends LaunchComponentsAction_1.LaunchComponentsAction {
         }
     }
     OnStart() {
-        this.GetButton(0).OnClickCallBack.Bind(this.OnClickCallback)
+        this.GetButton(0)
+            .OnClickCallBack.Bind(this.OnClickCallback)
     }
     OnBeforeDestroy() {
-        this.Callback && (this.Callback = void 0), this.GetButton(0).OnClickCallBack.Unbind()
+        this.Callback && (this.Callback = void 0), this.GetButton(0)
+            .OnClickCallBack.Unbind()
     }
     BindClickCallback(t) {
         this.Callback = t
@@ -23,7 +25,8 @@ class HotFixButtonItem extends LaunchComponentsAction_1.LaunchComponentsAction {
         HotFixManager_1.HotFixManager.SetLocalText(this.GetText(1), t)
     }
     SetEnableClick(t) {
-        this.GetButton(0)?.SetSelfInteractive(t)
+        this.GetButton(0)
+            ?.SetSelfInteractive(t)
     }
 }
 exports.HotFixButtonItem = HotFixButtonItem;

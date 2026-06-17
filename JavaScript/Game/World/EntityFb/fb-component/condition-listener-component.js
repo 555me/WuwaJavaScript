@@ -12,10 +12,12 @@ class ConditionListenerComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsConditionListenerComponent(t, e) {
-        return (e || new ConditionListenerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ConditionListenerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsConditionListenerComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ConditionListenerComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ConditionListenerComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ConditionListenerComponent {
     }
     listeners(t, e) {
         var n = this.bb.__offset(this.bb_pos, 6);
-        return n ? (e || new condtion_listener_js_1.CondtionListener).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
+        return n ? (e || new condtion_listener_js_1.CondtionListener)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + n) + 4 * t), this.bb) : void 0
     }
     listenersLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,9 @@ class ConditionListenerComponent {
         return t.endObject()
     }
     static createConditionListenerComponent(t, e, n) {
-        return ConditionListenerComponent.startConditionListenerComponent(t), ConditionListenerComponent.addDisabled(t, e), ConditionListenerComponent.addListeners(t, n), ConditionListenerComponent.endConditionListenerComponent(t)
+        return ConditionListenerComponent.startConditionListenerComponent(t), ConditionListenerComponent
+            .addDisabled(t, e), ConditionListenerComponent.addListeners(t, n), ConditionListenerComponent
+            .endConditionListenerComponent(t)
     }
 }
 exports.ConditionListenerComponent = ConditionListenerComponent;

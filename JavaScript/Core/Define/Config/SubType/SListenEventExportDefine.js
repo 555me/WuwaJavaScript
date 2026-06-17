@@ -17,7 +17,8 @@ class SListenEventExportDefine {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSListenEventExportDefine(t, i) {
-        return (i || new SListenEventExportDefine).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SListenEventExportDefine)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     GetListenconfigidsAt(t) {
         return this.listenconfigids(t)
@@ -32,7 +33,9 @@ class SListenEventExportDefine {
     }
     listenconfigidsArray() {
         var t = this.J7.__offset(this.z7, 4);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     listenrange() {
         var t = this.J7.__offset(this.z7, 6);

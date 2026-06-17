@@ -5,7 +5,10 @@ Object.defineProperty(exports, "__esModule", {
 const FbPlayFlow_1 = require("../Action/FbPlayFlow");
 class FbNpcUiInteractOnChengXiaoShanShop {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.K4h = !1, this.$4h = void 0, this.X4h = !1, this.Y4h = void 0, this.z4h = !1, this.J4h = void 0, this.Z4h = !1, this.e6h = void 0, this.t6h = !1, this.i6h = void 0, this.r6h = !1, this.o6h = void 0, this.n6h = !1, this.s6h = void 0, this.c6h = !1, this.u6h = void 0, this.d6h = !1, this.m6h = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.K4h = !1, this.$4h = void 0, this.X4h = !1,
+            this.Y4h = void 0, this.z4h = !1, this.J4h = void 0, this.Z4h = !1, this.e6h = void 0, this.t6h = !1,
+            this.i6h = void 0, this.r6h = !1, this.o6h = void 0, this.n6h = !1, this.s6h = void 0, this.c6h = !1,
+            this.u6h = void 0, this.d6h = !1, this.m6h = !1
     }
     static Create(t) {
         if (t) return new FbNpcUiInteractOnChengXiaoShanShop(t)
@@ -23,13 +26,16 @@ class FbNpcUiInteractOnChengXiaoShanShop {
         return this.z4h || (this.z4h = !0, this.J4h = this.FbDataInternal.shopSuccessMontage()), this.J4h
     }
     get EnterFlow() {
-        return this.Z4h || (this.Z4h = !0, this.e6h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.enterFlow())), this.e6h
+        return this.Z4h || (this.Z4h = !0, this.e6h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal
+        .enterFlow())), this.e6h
     }
     get ShopFailedFlow() {
-        return this.t6h || (this.t6h = !0, this.i6h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.shopFailedFlow())), this.i6h
+        return this.t6h || (this.t6h = !0, this.i6h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal
+            .shopFailedFlow())), this.i6h
     }
     get ShopSuccessFlow() {
-        return this.r6h || (this.r6h = !0, this.o6h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal.shopSuccessFlow())), this.o6h
+        return this.r6h || (this.r6h = !0, this.o6h = FbPlayFlow_1.FbPlayFlow.Create(this.FbDataInternal
+            .shopSuccessFlow())), this.o6h
     }
     get UpgradeSequence() {
         return this.n6h || (this.n6h = !0, this.s6h = this.FbDataInternal.upgradeSequence()), this.s6h

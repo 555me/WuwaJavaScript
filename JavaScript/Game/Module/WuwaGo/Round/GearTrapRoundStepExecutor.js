@@ -11,7 +11,11 @@ class GearTrapRoundStepExecutor {
     async Execute(o, t, e) {
         if (this.ek0() === e) {
             const r = this.ZB0(o);
-            r && (0 !== (e = t.filter(o => o instanceof GearTrapController_1.GearTrapController && r.includes(o))).length && (this.tk0(void 0, "GearTrapBatch:" + e.length), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "开始批量行动", ["step", o], ["count", e.length]), await Promise.all(e.map(async o => o.ExecuteAction())), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("WuWaGo", 18, "结束批量行动", ["step", o], ["count", e.length]), this.tk0())
+            r && (0 !== (e = t.filter(o => o instanceof GearTrapController_1.GearTrapController && r.includes(o)))
+                .length && (this.tk0(void 0, "GearTrapBatch:" + e.length), Log_1.Log.CheckDebug() && Log_1.Log
+                    .Debug("WuWaGo", 18, "开始批量行动", ["step", o], ["count", e.length]), await Promise.all(e.map(
+                        async o => o.ExecuteAction())), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("WuWaGo", 18,
+                    "结束批量行动", ["step", o], ["count", e.length]), this.tk0())
         }
     }
 }

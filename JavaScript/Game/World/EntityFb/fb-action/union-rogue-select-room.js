@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionRogueSelectRoom = exports.unionToUnionRogueSelectRoom = exports.UnionRogueSelectRoom = void 0;
+        value: !0
+    }), exports.unionListToUnionRogueSelectRoom = exports.unionToUnionRogueSelectRoom = exports.UnionRogueSelectRoom =
+    void 0;
 const rogue_role_select_room_js_1 = require("../fb-action/rogue-role-select-room.js");
 var UnionRogueSelectRoom;
 
@@ -25,7 +26,9 @@ function unionListToUnionRogueSelectRoom(o, e, t) {
         default:
             return
     }
-}! function(o) {
+}! function (o) {
     o[o.NONE = 0] = "NONE", o[o.RogueRoleSelectRoom = 1] = "RogueRoleSelectRoom"
-}(UnionRogueSelectRoom = exports.UnionRogueSelectRoom || (exports.UnionRogueSelectRoom = {})), exports.unionToUnionRogueSelectRoom = unionToUnionRogueSelectRoom, exports.unionListToUnionRogueSelectRoom = unionListToUnionRogueSelectRoom;
+}(UnionRogueSelectRoom = exports.UnionRogueSelectRoom || (exports.UnionRogueSelectRoom = {})), exports
+    .unionToUnionRogueSelectRoom = unionToUnionRogueSelectRoom, exports.unionListToUnionRogueSelectRoom =
+    unionListToUnionRogueSelectRoom;
 //# sourceMappingURL=union-rogue-select-room.js.map

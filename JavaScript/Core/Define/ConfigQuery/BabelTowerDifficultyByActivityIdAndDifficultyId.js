@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configBabelTowerDifficultyByAc
     CONFIG_STAT_PREFIX = "configBabelTowerDifficultyByActivityIdAndDifficultyId.GetConfig(";
 exports.configBabelTowerDifficultyByActivityIdAndDifficultyId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfig: (i, o, t = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
@@ -33,13 +34,21 @@ exports.configBabelTowerDifficultyByActivityIdAndDifficultyId = {
             if (t) {
                 var e = KEY_PREFIX + `#${i}#${o})`;
                 const l = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (l) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
+                if (l) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), l
             }
-            if (f = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && ConfigCommon_1.ConfigCommon.BindInt(handleId, 2, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["ActivityId", i], ["DifficultyId", o])) {
+            if (f = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && ConfigCommon_1
+                .ConfigCommon.BindInt(handleId, 2, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(
+                    handleId, !0, ...logPair, ["ActivityId", i], ["DifficultyId", o])) {
                 e = void 0;
-                if ([f, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", i], ["DifficultyId", o]), f) {
-                    const l = BabelTowerDifficulty_1.BabelTowerDifficulty.getRootAsBabelTowerDifficulty(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return t && (f = KEY_PREFIX + `#${i}#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(f, l)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
+                if ([f, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", i], [
+                        "DifficultyId", o
+                    ]), f) {
+                    const l = BabelTowerDifficulty_1.BabelTowerDifficulty.getRootAsBabelTowerDifficulty(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
+                    return t && (f = KEY_PREFIX + `#${i}#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(f, l)),
+                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
+                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

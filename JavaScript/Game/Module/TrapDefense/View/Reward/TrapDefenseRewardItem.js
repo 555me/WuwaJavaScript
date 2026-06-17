@@ -9,9 +9,10 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
 class TrapDefenseRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.n9u = void 0, this.OnClaimRewardCallback = void 0, this.s9u = () => {
-            this.OnClaimRewardCallback?.(this.Pe)
-        }
+        super(...arguments), this.Pe = void 0, this.n9u = void 0, this.OnClaimRewardCallback = void 0, this
+            .s9u = () => {
+                this.OnClaimRewardCallback?.(this.Pe)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,10 +30,22 @@ class TrapDefenseRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.n9u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
+        this.n9u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid)
     }
     Refresh(e, i, t) {
-        this.Pe = e, this.Pe && (this.GetButton(0).GetRootComponent().SetUIActive(!1), this.GetButton(7).GetRootComponent().SetUIActive(3 === e.State), this.GetText(1).SetUIActive(3 !== e.State && 1 !== e.State), 0 === e.State && this.GetText(1).SetText(e.GetUnlockRemainTimeStr()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc), this.GetItem(6).SetUIActive(!1), this.GetItem(3).SetUIActive(1 === e.State), this.GetSprite(2).SetUIActive(1 === e.State), this.GetText(8).SetText(e.CurProgress + "/" + e.Target), this.n9u.RefreshByData(e.ItemList))
+        this.Pe = e, this.Pe && (this.GetButton(0)
+            .GetRootComponent()
+            .SetUIActive(!1), this.GetButton(7)
+            .GetRootComponent()
+            .SetUIActive(3 === e.State), this.GetText(1)
+            .SetUIActive(3 !== e.State && 1 !== e.State), 0 === e.State && this.GetText(1)
+            .SetText(e.GetUnlockRemainTimeStr()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e
+                .Desc), this.GetItem(6)
+            .SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(1 === e.State), this.GetSprite(2)
+            .SetUIActive(1 === e.State), this.GetText(8)
+            .SetText(e.CurProgress + "/" + e.Target), this.n9u.RefreshByData(e.ItemList))
     }
 }
 exports.TrapDefenseRewardItem = TrapDefenseRewardItem;

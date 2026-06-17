@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbLevelSequenceSectionInfo {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.ubh = !1, this.dbh = void 0, this.OYh = !1, this.FYh = 0, this.Bch = !1, this.Cbo = void 0, this.oyh = !1, this.nyh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.ubh = !1, this.dbh = void 0, this.OYh = !1,
+            this.FYh = 0, this.Bch = !1, this.Cbo = void 0, this.oyh = !1, this.nyh = void 0
     }
     static Create(t) {
         if (t) return new FbLevelSequenceSectionInfo(t)

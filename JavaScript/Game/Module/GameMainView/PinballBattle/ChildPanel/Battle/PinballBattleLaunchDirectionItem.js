@@ -12,7 +12,8 @@ class PinballBattleLaunchDirectionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetTexture(0)?.SetUIActive(!1)
+        this.GetTexture(0)
+            ?.SetUIActive(!1)
     }
 }
 exports.PinballBattleLaunchDirectionItem = PinballBattleLaunchDirectionItem;

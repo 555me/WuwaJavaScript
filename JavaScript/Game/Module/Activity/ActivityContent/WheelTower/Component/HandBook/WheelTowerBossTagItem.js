@@ -15,7 +15,9 @@ class WheelTowerBossTagItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e) {
         e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetTagConfigByTagId(e);
-        this.GetText(1).ShowTextNew(e.Name), this.GetSprite(0).SetColor(UE.Color.FromHex(e.Color)), this.SetSpriteByPath(e.Path, this.GetSprite(2), !1)
+        this.GetText(1)
+            .ShowTextNew(e.Name), this.GetSprite(0)
+            .SetColor(UE.Color.FromHex(e.Color)), this.SetSpriteByPath(e.Path, this.GetSprite(2), !1)
     }
 }
 exports.WheelTowerBossTagItem = WheelTowerBossTagItem;

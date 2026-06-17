@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbEntityState_1 = require("./FbEntityState");
 class FbEntityMatch {
     constructor(t) {
-        this.FbDataInternal = t, this.Wkh = !1, this.Qkh = !1, this.Kkh = !1, this.$kh = !1, this.Xkh = !1, this.Ykh = void 0, this.Dxh = !1, this.Bxh = void 0, this.zkh = !1, this.Jkh = void 0
+        this.FbDataInternal = t, this.Wkh = !1, this.Qkh = !1, this.Kkh = !1, this.$kh = !1, this.Xkh = !1, this
+            .Ykh = void 0, this.Dxh = !1, this.Bxh = void 0, this.zkh = !1, this.Jkh = void 0
     }
     static Create(t) {
         if (t) return new FbEntityMatch(t)

@@ -14,7 +14,8 @@ class FbHitBulletTypeCrystalAttack {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get TrackOffset() {
-        return this.rOh || (this.rOh = !0, this.oOh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.trackOffset())), this.oOh
+        return this.rOh || (this.rOh = !0, this.oOh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .trackOffset())), this.oOh
     }
 }
 exports.FbHitBulletTypeCrystalAttack = FbHitBulletTypeCrystalAttack;

@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("./FbActionInfo");
 class FbInterludeActions {
     constructor(t) {
-        this.FbDataInternal = t, this.uvh = !1, this.dvh = void 0, this.mvh = !1, this.Cvh = void 0, this.gvh = !1, this.fvh = !1, this.pvh = !1, this.vvh = !1
+        this.FbDataInternal = t, this.uvh = !1, this.dvh = void 0, this.mvh = !1, this.Cvh = void 0, this.gvh = !1,
+            this.fvh = !1, this.pvh = !1, this.vvh = !1
     }
     static Create(t) {
         if (t) return new FbInterludeActions(t)

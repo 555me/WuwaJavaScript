@@ -25,7 +25,8 @@ class RoleShopSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        this._3i = this.ExtraParams, this.bD = this.Params, this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.oWi)
+        this._3i = this.ExtraParams, this.bD = this.Params, this.eGe = new GenericLayout_1.GenericLayout(this
+            .GetHorizontalLayout(0), this.oWi)
     }
     OnBeforeShow() {
         this.v4e()
@@ -57,9 +58,12 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
                 e.push(t)
             }
             var i = SkinBuyDetailViewData_1.SkinBuyDetailViewData.Create(e),
-                s = (i.SetIndex(this.NOe), i.SetPreviewTitle("RoleSkinShopTitle_Text"), e[this.NOe].GetPayShopGoods()),
+                s = (i.SetIndex(this.NOe), i.SetPreviewTitle("RoleSkinShopTitle_Text"), e[this.NOe]
+                    .GetPayShopGoods()),
                 r = new LogReportDefine_1.OnClickPayShopItemLogEvent;
-            r.i_id = s.GetGoodsId(), r.i_shop_id = s.PayShopId, r.i_tab_id = s.GetGoodsData().TabId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r), UiManager_1.UiManager.OpenView("SkinBuyDetailView", i)
+            r.i_id = s.GetGoodsId(), r.i_shop_id = s.PayShopId, r.i_tab_id = s.GetGoodsData()
+                .TabId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r), UiManager_1
+                .UiManager.OpenView("SkinBuyDetailView", i)
         }
     }
     OnRegisterComponent() {
@@ -92,23 +96,32 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         var s = e.ShopSkinData;
-        this.YSl = e, this.NOe = i, this.Zke(s), this.ZSl(s), this.eyl(s), this.tyl(s), this.iyl(s), this.ryl(s), this.oyl(s), this.nyl(s), this.syl(s), this.FEl(s), this.VEl(s), this.HEl(s), this.JSl(s), this.nbl(s), this.f7l(s), this.CK1(s)
+        this.YSl = e, this.NOe = i, this.Zke(s), this.ZSl(s), this.eyl(s), this.tyl(s), this.iyl(s), this.ryl(
+            s), this.oyl(s), this.nyl(s), this.syl(s), this.FEl(s), this.VEl(s), this.HEl(s), this.JSl(s), this
+            .nbl(s), this.f7l(s), this.CK1(s)
     }
     f7l(e) {
-        e = 0 < e.GetRoleSkinData().GetSuitWeaponSkinId();
-        this.GetItem(17).SetUIActive(e), this.GetItem(16).SetUIActive(e)
+        e = 0 < e.GetRoleSkinData()
+            .GetSuitWeaponSkinId();
+        this.GetItem(17)
+            .SetUIActive(e), this.GetItem(16)
+            .SetUIActive(e)
     }
     HEl(e) {
-        e = e.GetCurrentGoodsData().GetIfNeedRemind();
-        this.GetItem(13).SetUIActive(e)
+        e = e.GetCurrentGoodsData()
+            .GetIfNeedRemind();
+        this.GetItem(13)
+            .SetUIActive(e)
     }
     FEl(e) {
         e = e.GetIfCanBuy();
-        this.GetItem(11).SetUIActive(e)
+        this.GetItem(11)
+            .SetUIActive(e)
     }
     VEl(e) {
         e = !e.GetIfCanBuy();
-        this.GetItem(12).SetUIActive(e)
+        this.GetItem(12)
+            .SetUIActive(e)
     }
     Zke(e) {
         e = e.GetPayShopPreviewRoleTexturePath();
@@ -116,43 +129,80 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
     }
     ZSl(e) {
         e = e.GetPayShopPreviewBuyRoleSuitWeaponTexturePath();
-        "" === e ? this.GetTexture(2)?.SetUIActive(!1) : (this.GetTexture(2)?.SetUIActive(!0), this.SetTextureByPath(e, this.GetTexture(2)))
+        "" === e ? this.GetTexture(2)
+            ?.SetUIActive(!1) : (this.GetTexture(2)
+                ?.SetUIActive(!0), this.SetTextureByPath(e, this.GetTexture(2)))
     }
     ryl(e) {
-        e ? !e.GetIfDirect() && (e = e.GetPriceData().OriginalPrice) ? (this.GetText(6).SetUIActive(!0), this.GetText(6).SetText(`<s>${e.toString()}</s>`)) : this.GetText(6).SetUIActive(!1) : this.GetText(6).SetText("")
+        e ? !e.GetIfDirect() && (e = e.GetPriceData()
+                .OriginalPrice) ? (this.GetText(6)
+                .SetUIActive(!0), this.GetText(6)
+                .SetText(`<s>${e.toString()}</s>`)) : this.GetText(6)
+            .SetUIActive(!1) : this.GetText(6)
+            .SetText("")
     }
     iyl(e) {
         var t;
-        e ? e.GetIfDirect() ? (t = e.GetDirectPriceText(), this.GetText(5).SetText(t)) : (t = e.GetPriceData().NowPrice, this.GetText(5).SetText(t.toString())) : this.GetText(5).SetText("")
+        e ? e.GetIfDirect() ? (t = e.GetDirectPriceText(), this.GetText(5)
+                .SetText(t)) : (t = e.GetPriceData()
+                .NowPrice, this.GetText(5)
+                .SetText(t.toString())) : this.GetText(5)
+            .SetText("")
     }
     syl(e) {
         var t;
-        e ? (t = e.GetIfDirect(), this.GetTexture(10).SetUIActive(!t), t || (t = e.GetPriceData(), this.SetItemIcon(this.GetTexture(10), t.CurrencyId))) : this.GetTexture(10).SetUIActive(!1)
+        e ? (t = e.GetIfDirect(), this.GetTexture(10)
+                .SetUIActive(!t), t || (t = e.GetPriceData(), this.SetItemIcon(this.GetTexture(10), t
+                    .CurrencyId))) : this.GetTexture(10)
+            .SetUIActive(!1)
     }
     eyl(e) {
-        e = e.GetPayShopGoods().GetShopTipsText();
-        this.GetText(3).SetText(e)
+        e = e.GetPayShopGoods()
+            .GetShopTipsText();
+        this.GetText(3)
+            .SetText(e)
     }
     tyl(e) {
-        e = e.GetRoleSkinData().GetTitleName();
+        e = e.GetRoleSkinData()
+            .GetTitleName();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e)
     }
     oyl(e) {
         var t;
-        (e = e && e.GetDiscountTimeData()) ? (this.GetItem(7).SetUIActive(!0), t = this.GetText(9), "string" == typeof e ? t.SetText(e) : LguiUtil_1.LguiUtil.SetLocalText(t, e.TextId, e.TimeValue)) : this.GetItem(7).SetUIActive(!1)
+        (e = e && e.GetDiscountTimeData()) ? (this.GetItem(7)
+            .SetUIActive(!0), t = this.GetText(9), "string" == typeof e ? t.SetText(e) : LguiUtil_1.LguiUtil
+            .SetLocalText(t, e.TextId, e.TimeValue)) : this.GetItem(7)
+            .SetUIActive(!1)
     }
     nyl(e) {
-        e ? (e = e.GetDiscountText(), this.GetItem(24).SetUIActive("" !== e), this.GetText(8).SetText(e)) : this.GetItem(7).SetUIActive(!1)
+        e ? (e = e.GetDiscountText(), this.GetItem(24)
+                .SetUIActive("" !== e), this.GetText(8)
+                .SetText(e)) : this.GetItem(7)
+            .SetUIActive(!1)
     }
     JSl(e) {
-        e ? (e = 0 < e.GetRoleSkinData().GetSuitWeaponSkinId() ? "T_ShopRoleItemBg1" : "T_ShopRoleItemBg", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetTextureByPath(e, this.GetTexture(14))) : this.GetTexture(14).SetUIActive(!1)
+        e ? (e = 0 < e.GetRoleSkinData()
+                .GetSuitWeaponSkinId() ? "T_ShopRoleItemBg1" : "T_ShopRoleItemBg", e = ConfigManager_1
+                .ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetTextureByPath(e, this.GetTexture(
+                    14))) : this.GetTexture(14)
+            .SetUIActive(!1)
     }
     nbl(e) {
-        e ? (e = 0 < e.GetRoleSkinData().GetSuitWeaponSkinId() ? "T_ShopRoleItemTopBg1" : "T_ShopRoleItemTopBg", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetTextureByPath(e, this.GetTexture(15))) : this.GetTexture(15).SetUIActive(!1)
+        e ? (e = 0 < e.GetRoleSkinData()
+                .GetSuitWeaponSkinId() ? "T_ShopRoleItemTopBg1" : "T_ShopRoleItemTopBg", e = ConfigManager_1
+                .ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetTextureByPath(e, this.GetTexture(
+                    15))) : this.GetTexture(15)
+            .SetUIActive(!1)
     }
     CK1(e) {
         var t;
-        !e || void 0 === (t = e.GetCurrentGoodsData().GetAvailableCouponItem()) ? this.GetItem(18).SetUIActive(!1) : (this.GetItem(18).SetUIActive(!0), e = e.GetCurrentGoodsData().GetAvailableCouponDiscount(), this.GetText(19).SetText("-" + e), this.SetTextureByPath(t.GetConfig().IconSmall, this.GetTexture(20)))
+        !e || void 0 === (t = e.GetCurrentGoodsData()
+                .GetAvailableCouponItem()) ? this.GetItem(18)
+            .SetUIActive(!1) : (this.GetItem(18)
+                .SetUIActive(!0), e = e.GetCurrentGoodsData()
+                .GetAvailableCouponDiscount(), this.GetText(19)
+                .SetText("-" + e), this.SetTextureByPath(t.GetConfig()
+                    .IconSmall, this.GetTexture(20)))
     }
 }
 //# sourceMappingURL=RoleSkinTabView.js.map

@@ -15,7 +15,8 @@ const UE = require("ue"),
 class RoleResonanceTabViewNew extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
         super(...arguments), this.d1o = void 0, this.aCo = void 0, this.Vdo = e => {
-            this.aCo = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e), this.PlayMontageStart(), this.FTt()
+            this.aCo = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e), this.PlayMontageStart(),
+                this.FTt()
         }
     }
     OnRegisterComponent() {
@@ -31,7 +32,9 @@ class RoleResonanceTabViewNew extends UiTabViewBase_1.UiTabViewBase {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole, this.Vdo)
     }
     OnStart() {
-        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleResonanceTabViewNew"]) : (this.aCo = this.d1o.GetCurSelectRoleData(), this.PlayMontageStart())
+        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58,
+            "RoleViewAgent为空", ["界面名称", "RoleResonanceTabViewNew"]) : (this.aCo = this.d1o
+            .GetCurSelectRoleData(), this.PlayMontageStart())
     }
     PlayMontageStart() {
         RoleController_1.RoleController.PlayRoleMontage(7)
@@ -43,8 +46,13 @@ class RoleResonanceTabViewNew extends UiTabViewBase_1.UiTabViewBase {
         var e = this.aCo.GetRoleConfig(),
             t = this.GetText(0),
             e = ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceList(e.ResonantChainGroupId),
-            e = (t.SetText(this.aCo.GetResonanceData().GetResonantChainGroupIndex() + "/" + e.length), this.GetItem(1).SetUIActive(!this.aCo.IsTrialRole()), UiManager_1.UiManager.IsViewShow("RoleHandBookRootView"));
-        e && t.GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(!1)
+            e = (t.SetText(this.aCo.GetResonanceData()
+                    .GetResonantChainGroupIndex() + "/" + e.length), this.GetItem(1)
+                .SetUIActive(!this.aCo.IsTrialRole()), UiManager_1.UiManager.IsViewShow("RoleHandBookRootView")
+                );
+        e && t.GetOwner()
+            .GetComponentByClass(UE.UIItem.StaticClass())
+            .SetUIActive(!1)
     }
     OnBeforeHide() {
         this.UnBindRedDot()

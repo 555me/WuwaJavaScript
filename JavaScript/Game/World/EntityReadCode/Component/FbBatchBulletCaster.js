@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbBatchBulletCaster = void 0;
 class FbBatchBulletCaster {
     constructor(t) {
-        this.FbDataInternal = t, this.gXh = !1, this.fXh = 0, this.pXh = !1, this.vXh = 0, this.Gfh = !1, this.Ofh = 0, this.yXh = !1, this.SXh = 0, this.MXh = !1, this.EXh = 0, this.IXh = !1, this.TXh = 0, this.bXh = !1, this.LXh = 0
+        this.FbDataInternal = t, this.gXh = !1, this.fXh = 0, this.pXh = !1, this.vXh = 0, this.Gfh = !1, this.Ofh =
+            0, this.yXh = !1, this.SXh = 0, this.MXh = !1, this.EXh = 0, this.IXh = !1, this.TXh = 0, this.bXh = !1,
+            this.LXh = 0
     }
     static Create(t) {
         if (t) return new FbBatchBulletCaster(t)

@@ -12,10 +12,12 @@ class ParkourSpline {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsParkourSpline(t, r) {
-        return (r || new ParkourSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ParkourSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsParkourSpline(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ParkourSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ParkourSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -47,7 +49,8 @@ class ParkourSpline {
     }
     points(t, r) {
         var i = this.bb.__offset(this.bb_pos, 18);
-        return i ? (r || new parkour_spline_point_js_1.ParkourSplinePoint).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (r || new parkour_spline_point_js_1.ParkourSplinePoint)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     pointsLength() {
         var t = this.bb.__offset(this.bb_pos, 18);
@@ -92,7 +95,10 @@ class ParkourSpline {
         return t.endObject()
     }
     static createParkourSpline(t, r, i, e, s, o, a, n, u) {
-        return ParkourSpline.startParkourSpline(t), ParkourSpline.addType(t, r), ParkourSpline.addIsRequireToEnd(t, i), ParkourSpline.addCheckPointsRequire(t, e), ParkourSpline.addCheckPointResource(t, s), ParkourSpline.addCheckPointsDestroyRes(t, o), ParkourSpline.addStartResource(t, a), ParkourSpline.addEndResource(t, n), ParkourSpline.addPoints(t, u), ParkourSpline.endParkourSpline(t)
+        return ParkourSpline.startParkourSpline(t), ParkourSpline.addType(t, r), ParkourSpline.addIsRequireToEnd(t,
+                i), ParkourSpline.addCheckPointsRequire(t, e), ParkourSpline.addCheckPointResource(t, s),
+            ParkourSpline.addCheckPointsDestroyRes(t, o), ParkourSpline.addStartResource(t, a), ParkourSpline
+            .addEndResource(t, n), ParkourSpline.addPoints(t, u), ParkourSpline.endParkourSpline(t)
     }
 }
 exports.ParkourSpline = ParkourSpline;

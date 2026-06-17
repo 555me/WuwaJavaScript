@@ -14,7 +14,11 @@ class RedDotFunctionPhotograph extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RedDotFilter, EventDefine_1.EEventName.LocalStorageInitPlayerId]
     }
     OnCheck() {
-        return !LocalStorage_1.LocalStorage.HasPlayerId() || (ServerStorageUtil_1.ServerStorageUtil.OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterRedPoint, Protocol_1.Aki.Protocol.Wjg.Proto_FilterRedPoint), ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FilterRedPoint).Get() ?? !0)
+        return !LocalStorage_1.LocalStorage.HasPlayerId() || (ServerStorageUtil_1.ServerStorageUtil
+            .OverrideLocalBooleanToServerBoolean(LocalStorageDefine_1.ELocalStoragePlayerKey.FilterRedPoint,
+                Protocol_1.Aki.Protocol.Wjg.Proto_FilterRedPoint), ModelManager_1.ModelManager
+            .ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FilterRedPoint)
+            .Get() ?? !0)
     }
 }
 exports.RedDotFunctionPhotograph = RedDotFunctionPhotograph;

@@ -20,7 +20,8 @@ class EditBattleRoleSlotData {
             s = t.GetLevel(),
             l = t.IsSelf(),
             h = t.GetIsReady();
-        this.Wst || (this.Wst = new EditBattleRoleData_1.EditBattleRoleData), this.Wst.Init(r, e, a, i, o, s, l, h), this.Wst.ThirdPartyOnlineId = t.GetPlayerOnlineId()
+        this.Wst || (this.Wst = new EditBattleRoleData_1.EditBattleRoleData), this.Wst.Init(r, e, a, i, o, s, l, h),
+            this.Wst.ThirdPartyOnlineId = t.GetPlayerOnlineId()
     }
     ResetRoleData() {
         this.Wst = void 0
@@ -40,10 +41,12 @@ class EditBattleRoleSlotData {
     }
     get IsProhibit() {
         var t, e = ModelManager_1.ModelManager.EditBattleTeamModel;
-        return !e.IsMultiInstanceDungeon && (e.GetLeaderIsSelf ? (t = this.GetPosition, 0 !== (e = e.GetMaxLimitRoleCount()) && e < t) : !this.HasRole || !this.GetRoleData.IsSelf)
+        return !e.IsMultiInstanceDungeon && (e.GetLeaderIsSelf ? (t = this.GetPosition, 0 !== (e = e
+            .GetMaxLimitRoleCount()) && e < t) : !this.HasRole || !this.GetRoleData.IsSelf)
     }
     get CanEditRoleSlot() {
-        return !this.IsProhibit && (this.HasRole ? this.GetRoleData.IsSelf : ModelManager_1.ModelManager.EditBattleTeamModel.GetLeaderIsSelf)
+        return !this.IsProhibit && (this.HasRole ? this.GetRoleData.IsSelf : ModelManager_1.ModelManager
+            .EditBattleTeamModel.GetLeaderIsSelf)
     }
 }
 exports.EditBattleRoleSlotData = EditBattleRoleSlotData;

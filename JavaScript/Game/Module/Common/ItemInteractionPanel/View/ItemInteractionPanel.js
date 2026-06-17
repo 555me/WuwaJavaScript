@@ -12,19 +12,23 @@ const UE = require("ue"),
     ItemInteractionPanelMainTypeItem_1 = require("./ItemInteractionPanelMainTypeItem");
 class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.KPt = void 0, this.QPt = new Map, this.dgt = new Map, this.XPt = [], this.$Pt = [], this.YPt = new Map, this.JPt = void 0, this.zPt = void 0, this.ZPt = void 0, this.LPt = void 0, this.ext = void 0, this.aMa = void 0, this.cHe = () => {
-            var t = new ItemInteractionMediumItemGrid_1.ItemInteractionMediumItemGrid;
-            return t.BindOnExtendToggleStateChanged(this.txt), t.BindOnCanExecuteChange(this.gke), t.BindReduceLongPress(this.ixt), t
-        }, this.ixt = (t, i, e) => {
-            e && this.ZPt && this.ZPt(e)
-        }, this.txt = t => {
-            t = t.Data;
-            this.SetItemGridSelected(!0, t), this.zPt && this.zPt(t)
-        }, this.gke = (t, i, e) => {
-            return !(this.aMa && this.aMa.IsSelected && t === this.aMa || this.$Pt.indexOf(t) < 0) && (!this.LPt || this.LPt(t))
-        }, this.oxt = t => {
-            this.SelectedMainType(t)
-        }
+        super(...arguments), this.KPt = void 0, this.QPt = new Map, this.dgt = new Map, this.XPt = [], this
+            .$Pt = [], this.YPt = new Map, this.JPt = void 0, this.zPt = void 0, this.ZPt = void 0, this.LPt =
+            void 0, this.ext = void 0, this.aMa = void 0, this.cHe = () => {
+                var t = new ItemInteractionMediumItemGrid_1.ItemInteractionMediumItemGrid;
+                return t.BindOnExtendToggleStateChanged(this.txt), t.BindOnCanExecuteChange(this.gke), t
+                    .BindReduceLongPress(this.ixt), t
+            }, this.ixt = (t, i, e) => {
+                e && this.ZPt && this.ZPt(e)
+            }, this.txt = t => {
+                t = t.Data;
+                this.SetItemGridSelected(!0, t), this.zPt && this.zPt(t)
+            }, this.gke = (t, i, e) => {
+                return !(this.aMa && this.aMa.IsSelected && t === this.aMa || this.$Pt.indexOf(t) < 0) && (!this
+                    .LPt || this.LPt(t))
+            }, this.oxt = t => {
+                this.SelectedMainType(t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,7 +42,8 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.JPt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5), this.GetItem(6).GetOwner(), this.cHe)
+        this.JPt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5), this.GetItem(6)
+            .GetOwner(), this.cHe)
     }
     async Refresh(t) {
         this.KPt = t, this.rxt(), await this.nxt();
@@ -55,7 +60,8 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase {
         this.LPt = t
     }
     OnBeforeDestroy() {
-        this.XPt.length = 0, this.$Pt.length = 0, this.JPt = void 0, this.ext = void 0, this.QPt.clear(), this.dgt.clear(), this.zPt = void 0, this.ZPt = void 0, this.sxt()
+        this.XPt.length = 0, this.$Pt.length = 0, this.JPt = void 0, this.ext = void 0, this.QPt.clear(), this
+            .dgt.clear(), this.zPt = void 0, this.ZPt = void 0, this.sxt()
     }
     rxt() {
         this.QPt.clear(), this.dgt.clear(), this.XPt.length = 0, this.$Pt.length = 0;
@@ -63,12 +69,15 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase {
         for (const n of this.KPt.ItemInfoList) {
             var i, e, s = n.ItemConfigId,
                 h = t.GetItemConfig(s);
-            h && (i = h.MainTypeId, h = new ItemInteractionPanelItemData_1.ItemInteractionPanelItemData(n, h.QualityId), (e = this.QPt.get(i)) ? e.push(h) : (this.QPt.set(i, [h]), this.XPt.push(i)), this.dgt.set(s, h))
+            h && (i = h.MainTypeId, h = new ItemInteractionPanelItemData_1.ItemInteractionPanelItemData(n, h
+                .QualityId), (e = this.QPt.get(i)) ? e.push(h) : (this.QPt.set(i, [h]), this.XPt.push(
+                i)), this.dgt.set(s, h))
         }
         for (const r of this.QPt.values()) r.sort((t, i) => {
             var e = t.GetQualityId(),
                 s = i.GetQualityId();
-            return e !== s ? e - s : (e = t.GetItemCount()) !== (s = i.GetItemCount()) ? s - e : t.ItemConfigId - i.ItemConfigId
+            return e !== s ? e - s : (e = t.GetItemCount()) !== (s = i.GetItemCount()) ? s - e : t
+                .ItemConfigId - i.ItemConfigId
         })
     }
     async nxt() {
@@ -89,7 +98,8 @@ class ItemInteractionPanel extends UiPanelBase_1.UiPanelBase {
         t && (t.SetSelected(!0), t.SetRedDotVisible(!1), this.ext = t)
     }
     SetMainTypeRedDotVisible(t, i) {
-        this.YPt.get(t)?.SetRedDotVisible(i)
+        this.YPt.get(t)
+            ?.SetRedDotVisible(i)
     }
     sxt() {
         for (const t of this.YPt.values()) t.Destroy();

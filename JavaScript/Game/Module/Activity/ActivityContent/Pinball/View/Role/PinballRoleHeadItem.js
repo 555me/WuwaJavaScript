@@ -8,7 +8,8 @@ const UE = require("ue"),
 class PinballRoleHeadItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.OnSelectCallBack = void 0, this.MUt = () => {
-            return !(!this.Pe || 1 === this.GetExtendToggle(0).GetToggleState() && this.Pe.IsSelected)
+            return !(!this.Pe || 1 === this.GetExtendToggle(0)
+                .GetToggleState() && this.Pe.IsSelected)
         }, this.Yai = t => {
             1 === t && this.OnSelectCallBack?.(this.Pe)
         }
@@ -26,28 +27,39 @@ class PinballRoleHeadItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.MUt)
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(this.MUt)
     }
     Refresh(t, s, i) {
-        this.Pe = t, this.RefreshSelectState(!0), this.RefreshHeadTexture(), this.RefreshLockState(), this.RefreshTrailState(), this.Pe.NeedRedDot ? (this.UnBindRedDot(), this.BindRedDot()) : this.GetItem(4)?.SetUIActive(!1)
+        this.Pe = t, this.RefreshSelectState(!0), this.RefreshHeadTexture(), this.RefreshLockState(), this
+            .RefreshTrailState(), this.Pe.NeedRedDot ? (this.UnBindRedDot(), this.BindRedDot()) : this.GetItem(
+                4)
+            ?.SetUIActive(!1)
     }
     RefreshSelectState(t) {
         var s = this.Pe?.IsSelected ?? !1 ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(s, !1, !1, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(s, !1, !1, t)
     }
     RefreshHeadTexture() {
         var t;
-        this.Pe && (t = this.Pe.RoleConfig.MiddleIcon, this.SetTextureByPath(t, this.GetTexture(1)), this.SetTextureByPath(t, this.GetTexture(2)))
+        this.Pe && (t = this.Pe.RoleConfig.MiddleIcon, this.SetTextureByPath(t, this.GetTexture(1)), this
+            .SetTextureByPath(t, this.GetTexture(2)))
     }
     RefreshLockState() {
         var t, s;
-        this.Pe && (t = this.Pe.IsLocked, this.GetItem(3).SetUIActive(t), (s = this.GetTexture(1)).SetChangeColor(t, s.changeColor), (s = this.GetTexture(2)).SetChangeColor(t, s.changeColor))
+        this.Pe && (t = this.Pe.IsLocked, this.GetItem(3)
+            .SetUIActive(t), (s = this.GetTexture(1))
+            .SetChangeColor(t, s.changeColor), (s = this.GetTexture(2))
+            .SetChangeColor(t, s.changeColor))
     }
     RefreshTrailState() {
-        this.Pe && this.GetItem(5).SetUIActive(this.Pe.IsTrail)
+        this.Pe && this.GetItem(5)
+            .SetUIActive(this.Pe.IsTrail)
     }
     BindRedDot() {
-        this.Pe && RedDotController_1.RedDotController.BindRedDot("RedDotPinballRole", this.GetItem(4), void 0, this.Pe.RoleConfig.Id)
+        this.Pe && RedDotController_1.RedDotController.BindRedDot("RedDotPinballRole", this.GetItem(4), void 0,
+            this.Pe.RoleConfig.Id)
     }
     UnBindRedDot() {
         this.Pe && RedDotController_1.RedDotController.UnBindGivenUi("RedDotPinballRole", this.GetItem(4))

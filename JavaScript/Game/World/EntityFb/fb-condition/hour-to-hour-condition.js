@@ -12,10 +12,12 @@ class HourToHourCondition {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsHourToHourCondition(t, o) {
-        return (o || new HourToHourCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new HourToHourCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHourToHourCondition(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new HourToHourCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new HourToHourCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -23,11 +25,13 @@ class HourToHourCondition {
     }
     start(t) {
         var o = this.bb.__offset(this.bb_pos, 6);
-        return o ? (t || new hour_js_1.Hour).__init(this.bb.__indirect(this.bb_pos + o), this.bb) : void 0
+        return o ? (t || new hour_js_1.Hour)
+            .__init(this.bb.__indirect(this.bb_pos + o), this.bb) : void 0
     }
     end(t) {
         var o = this.bb.__offset(this.bb_pos, 8);
-        return o ? (t || new hour_js_1.Hour).__init(this.bb.__indirect(this.bb_pos + o), this.bb) : void 0
+        return o ? (t || new hour_js_1.Hour)
+            .__init(this.bb.__indirect(this.bb_pos + o), this.bb) : void 0
     }
     compare(t) {
         var o = this.bb.__offset(this.bb_pos, 10);

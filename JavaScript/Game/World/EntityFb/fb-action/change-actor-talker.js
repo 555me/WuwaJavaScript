@@ -11,10 +11,12 @@ class ChangeActorTalker {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsChangeActorTalker(t, e) {
-        return (e || new ChangeActorTalker).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ChangeActorTalker)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsChangeActorTalker(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeActorTalker).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ChangeActorTalker)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     actorIndex() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ChangeActorTalker {
         return t.endObject()
     }
     static createChangeActorTalker(t, e, r) {
-        return ChangeActorTalker.startChangeActorTalker(t), ChangeActorTalker.addActorIndex(t, e), ChangeActorTalker.addTalker(t, r), ChangeActorTalker.endChangeActorTalker(t)
+        return ChangeActorTalker.startChangeActorTalker(t), ChangeActorTalker.addActorIndex(t, e), ChangeActorTalker
+            .addTalker(t, r), ChangeActorTalker.endChangeActorTalker(t)
     }
 }
 exports.ChangeActorTalker = ChangeActorTalker;

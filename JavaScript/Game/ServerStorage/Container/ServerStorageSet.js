@@ -14,7 +14,8 @@ class ServerStorageSet extends ServerStorageContainerEntry_1.ServerStorageContai
             var r = this.GetContainer();
             r.clear();
             for (const t of e.Ajg.R5n) r.add(t)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageSet Serialize error, Proto_SetData is null", ["key", this.Key], ["info", e])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58,
+            "ServerStorageSet Serialize error, Proto_SetData is null", ["key", this.Key], ["info", e])
     }
     Deserialize() {
         var e = this.GetContainer(),
@@ -24,16 +25,20 @@ class ServerStorageSet extends ServerStorageContainerEntry_1.ServerStorageContai
         }, r
     }
     Add(e) {
-        this.Has(e) || (this.GetContainer().add(e), this.MarkDirty())
+        this.Has(e) || (this.GetContainer()
+            .add(e), this.MarkDirty())
     }
     Remove(e) {
-        this.Has(e) && (this.GetContainer().delete(e), this.MarkDirty())
+        this.Has(e) && (this.GetContainer()
+            .delete(e), this.MarkDirty())
     }
     Has(e) {
-        return this.GetContainer().has(e)
+        return this.GetContainer()
+            .has(e)
     }
     Size() {
-        return this.GetContainer().size
+        return this.GetContainer()
+            .size
     }
     Overwrite(e) {
         var r = this.GetContainer();

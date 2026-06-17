@@ -33,18 +33,22 @@ class ChangeActionRowView extends UiPanelBase_1.UiPanelBase {
             t = InputSettingsManager_1.InputSettingsManager.GetActionBinding(t),
             n = [],
             h = [],
-            s = (s.GetKeyNameListByBindingType(n, this.uPi.BindingType), t.GetKeyNameListByBindingType(h, this.uPi.BindingType), n[this.uPi.GetKeyIndex(i)]),
+            s = (s.GetKeyNameListByBindingType(n, this.uPi.BindingType), t.GetKeyNameListByBindingType(h, this
+                .uPi.BindingType), n[this.uPi.GetKeyIndex(i)]),
             t = h[this.uPi.GetKeyIndex(i)],
             n = this.uPi.GetSettingName(),
             h = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), n), e ? [t, s] : [s, t]),
             n = this.uPi.GetKeyNameRichTextByKeyNameList(i, h, "/");
-        this.GetText(2)?.SetText(n)
+        this.GetText(2)
+            ?.SetText(n)
     }
     BindOnSelected(t) {
         this.q6e = t
     }
     SetSelected(t) {
-        t ? this.GetExtendToggle(0)?.SetToggleState(1) : this.GetExtendToggle(0)?.SetToggleState(0)
+        t ? this.GetExtendToggle(0)
+            ?.SetToggleState(1) : this.GetExtendToggle(0)
+            ?.SetToggleState(0)
     }
 }
 exports.ChangeActionRowView = ChangeActionRowView;

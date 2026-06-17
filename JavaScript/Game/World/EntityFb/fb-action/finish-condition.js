@@ -11,10 +11,12 @@ class FinishCondition {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsFinishCondition(i, t) {
-        return (t || new FinishCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new FinishCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsFinishCondition(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FinishCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FinishCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static startFinishCondition(i) {
         i.startObject(0)

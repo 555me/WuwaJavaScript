@@ -13,10 +13,12 @@ class EntityMatch {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEntityMatch(t, e) {
-        return (e || new EntityMatch).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EntityMatch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityMatch(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityMatch).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityMatch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     allCharacter() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +30,8 @@ class EntityMatch {
     }
     categories(t, e) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (e || new entity_category_js_1.EntityCategory).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new entity_category_js_1.EntityCategory)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     categoriesLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -36,7 +39,8 @@ class EntityMatch {
     }
     states(t, e) {
         var s = this.bb.__offset(this.bb_pos, 10);
-        return s ? (e || new entity_state_js_1.EntityState).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new entity_state_js_1.EntityState)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     statesLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -96,7 +100,9 @@ class EntityMatch {
         return t.endObject()
     }
     static createEntityMatch(t, e, s, i, r, a) {
-        return EntityMatch.startEntityMatch(t), EntityMatch.addAllCharacter(t, e), EntityMatch.addOnlyPlayer(t, s), EntityMatch.addCategories(t, i), EntityMatch.addStates(t, r), EntityMatch.addPerformanceStates(t, a), EntityMatch.endEntityMatch(t)
+        return EntityMatch.startEntityMatch(t), EntityMatch.addAllCharacter(t, e), EntityMatch.addOnlyPlayer(t, s),
+            EntityMatch.addCategories(t, i), EntityMatch.addStates(t, r), EntityMatch.addPerformanceStates(t, a),
+            EntityMatch.endEntityMatch(t)
     }
 }
 exports.EntityMatch = EntityMatch;

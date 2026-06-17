@@ -8,7 +8,9 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../RedDotBase");
 class RedDotTrialRoleGroup extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnGroupTrialRoleRedDotUpdate, EventDefine_1.EEventName.CurWorldLevelChange, EventDefine_1.EEventName.OnGroupTrialRoleChanged]
+        return [EventDefine_1.EEventName.OnGroupTrialRoleRedDotUpdate, EventDefine_1.EEventName
+            .CurWorldLevelChange, EventDefine_1.EEventName.OnGroupTrialRoleChanged
+        ]
     }
     IsAllEventParamAsUId() {
         return !1
@@ -18,7 +20,9 @@ class RedDotTrialRoleGroup extends RedDotBase_1.RedDotBase {
     }
     OnCheck(e) {
         var r;
-        return !(!e || !RoleUtils_1.RoleUtils.IsTrialRole(e)) && (r = ModelManager_1.ModelManager.TrialRoleModel.GetTrialRoleUnlockRedDotById(e), e = ModelManager_1.ModelManager.TrialRoleModel.GetUpgradeRedDotById(e), r || e)
+        return !(!e || !RoleUtils_1.RoleUtils.IsTrialRole(e)) && (r = ModelManager_1.ModelManager.TrialRoleModel
+            .GetTrialRoleUnlockRedDotById(e), e = ModelManager_1.ModelManager.TrialRoleModel
+            .GetUpgradeRedDotById(e), r || e)
     }
 }
 exports.RedDotTrialRoleGroup = RedDotTrialRoleGroup;

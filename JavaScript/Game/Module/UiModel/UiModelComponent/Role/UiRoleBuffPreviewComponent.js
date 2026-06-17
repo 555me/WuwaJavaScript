@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, n, o) {
+var __decorate = this && this.__decorate || function (e, t, n, o) {
     var i, r = arguments.length,
         f = r < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, n) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) f = Reflect.decorate(e, t, n, o);
     else
-        for (var s = e.length - 1; 0 <= s; s--)(i = e[s]) && (f = (r < 3 ? i(f) : 3 < r ? i(t, n, f) : i(t, n)) || f);
+        for (var s = e.length - 1; 0 <= s; s--)(i = e[s]) && (f = (r < 3 ? i(f) : 3 < r ? i(t, n, f) : i(t, n)) ||
+            f);
     return 3 < r && f && Object.defineProperty(t, n, f), f
 };
 Object.defineProperty(exports, "__esModule", {
@@ -26,11 +27,16 @@ let UiRoleBuffPreviewComponent = class UiRoleBuffPreviewComponent extends UiMode
         }
     }
     OnStart() {
-        super.OnStart(), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.r6l), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.X8c)
+        super.OnStart(), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName
+            .OnUiModelLoadComplete, this.r6l), EventSystem_1.EventSystem.AddWithTarget(this.Owner,
+            EventDefine_1.EEventName.BeforeUiModelLoadStart, this.X8c)
     }
     OnEnd() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.r6l), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.X8c), super.OnEnd()
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete,
+            this.r6l), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName
+            .BeforeUiModelLoadStart, this.X8c), super.OnEnd()
     }
 };
-UiRoleBuffPreviewComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(39)], UiRoleBuffPreviewComponent), exports.UiRoleBuffPreviewComponent = UiRoleBuffPreviewComponent;
+UiRoleBuffPreviewComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(39)],
+    UiRoleBuffPreviewComponent), exports.UiRoleBuffPreviewComponent = UiRoleBuffPreviewComponent;
 //# sourceMappingURL=UiRoleBuffPreviewComponent.js.map

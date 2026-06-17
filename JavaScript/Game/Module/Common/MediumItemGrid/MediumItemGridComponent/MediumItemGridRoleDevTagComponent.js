@@ -26,7 +26,8 @@ class MediumItemGridRoleDevTagComponent extends MediumItemGridComponent_1.Medium
                 if (2 !== o) return void this.SetActive(!1);
                 e = "RoleProject_Popular"
             }
-            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.GetTexture(0).SetColor(UE.Color.FromHex(RoleDevelopDefine_1.roleDevelopHotRoleTagColor[o]))
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.GetTexture(0)
+                .SetColor(UE.Color.FromHex(RoleDevelopDefine_1.roleDevelopHotRoleTagColor[o]))
         }
     }
     GetLayoutLevel() {

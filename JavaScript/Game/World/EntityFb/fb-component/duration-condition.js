@@ -11,10 +11,12 @@ class DurationCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsDurationCondition(t, i) {
-        return (i || new DurationCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DurationCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDurationCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DurationCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DurationCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class DurationCondition {
         return t.endObject()
     }
     static createDurationCondition(t, i, n, o) {
-        return DurationCondition.startDurationCondition(t), DurationCondition.addType(t, i), DurationCondition.addDuration(t, n), DurationCondition.addRefill(t, o), DurationCondition.endDurationCondition(t)
+        return DurationCondition.startDurationCondition(t), DurationCondition.addType(t, i), DurationCondition
+            .addDuration(t, n), DurationCondition.addRefill(t, o), DurationCondition.endDurationCondition(t)
     }
 }
 exports.DurationCondition = DurationCondition;

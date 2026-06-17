@@ -6,7 +6,8 @@ const fb_condition_1 = require("../../../../Game/World/EntityFb/fb-condition"),
     FbEntityStateCondition_1 = require("../Condition/FbEntityStateCondition");
 class FbSplineMove {
     constructor(t) {
-        this.FbDataInternal = t, this.bOh = !1, this.LOh = void 0, this.qmh = !1, this.H8o = 0, this.kuh = !1, this.Guh = 0, this.QRh = !1, this.KRh = !1, this.zuh = !1, this.Juh = !1
+        this.FbDataInternal = t, this.bOh = !1, this.LOh = void 0, this.qmh = !1, this.H8o = 0, this.kuh = !1, this
+            .Guh = 0, this.QRh = !1, this.KRh = !1, this.zuh = !1, this.Juh = !1
     }
     static Create(t) {
         if (t) return new FbSplineMove(t)

@@ -8,7 +8,10 @@ const ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventShowPlotPhoto extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, r) {
-        e && (ControllerHolder_1.ControllerHolder.PhotographController.CameraCaptureType = 1, UiManager_1.UiManager.IsViewOpen("PhotographView") || ControllerHolder_1.ControllerHolder.PhotographController.TryOpenPhotograph(1) && TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("PhotographView"), this.FinishExecute(!0))
+        e && (ControllerHolder_1.ControllerHolder.PhotographController.CameraCaptureType = 1, UiManager_1
+            .UiManager.IsViewOpen("PhotographView") || ControllerHolder_1.ControllerHolder
+            .PhotographController.TryOpenPhotograph(1) && TsInteractionUtils_1.TsInteractionUtils
+            .RegisterOpenViewName("PhotographView"), this.FinishExecute(!0))
     }
 }
 exports.LevelEventShowPlotPhoto = LevelEventShowPlotPhoto;

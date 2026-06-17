@@ -16,7 +16,8 @@ class BossRushBuffDesc {
         return this.z7 = s, this.J7 = t, this
     }
     static getRootAsBossRushBuffDesc(s, t) {
-        return (t || new BossRushBuffDesc).__init(s.readInt32(s.position()) + s.position(), s)
+        return (t || new BossRushBuffDesc)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     id() {
         var s = this.J7.__offset(this.z7, 4);

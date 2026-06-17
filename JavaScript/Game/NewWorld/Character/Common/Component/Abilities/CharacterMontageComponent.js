@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, o, r) {
+var __decorate = this && this.__decorate || function (e, t, o, r) {
     var n, s = arguments.length,
         i = s < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, o) : r;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) i = Reflect.decorate(e, t, o, r);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(n = e[a]) && (i = (s < 3 ? n(i) : 3 < s ? n(t, o, i) : n(t, o)) || i);
+        for (var a = e.length - 1; 0 <= a; a--)(n = e[a]) && (i = (s < 3 ? n(i) : 3 < s ? n(t, o, i) : n(t, o)) ||
+            i);
     return 3 < s && i && Object.defineProperty(t, o, i), i
 };
 Object.defineProperty(exports, "__esModule", {
@@ -30,7 +31,9 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
             var r = this.MorphComponent;
             if (r) {
                 var n = r.GetMontagePathMorphType(o);
-                if (0 !== n) return r.AddMorphMontagePath(o, n), t ? (r.AddMontage(e, t, o), void UE.KuroStaticLibrary.SetMontageANIndex(t)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "添加的多形态蒙太奇不存在", ["Name", e]))
+                if (0 !== n) return r.AddMorphMontagePath(o, n), t ? (r.AddMontage(e, t, o), void UE
+                    .KuroStaticLibrary.SetMontageANIndex(t)) : void(Log_1.Log.CheckError() && Log_1.Log
+                    .Error("Battle", 67, "添加的多形态蒙太奇不存在", ["Name", e]))
             }
         }
         super.AddMontage(e, t, o)
@@ -59,5 +62,6 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
         this.$Rc = e
     }
 };
-CharacterMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(27)], CharacterMontageComponent), exports.CharacterMontageComponent = CharacterMontageComponent;
+CharacterMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(27)], CharacterMontageComponent),
+    exports.CharacterMontageComponent = CharacterMontageComponent;
 //# sourceMappingURL=CharacterMontageComponent.js.map

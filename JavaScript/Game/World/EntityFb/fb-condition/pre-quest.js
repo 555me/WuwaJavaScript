@@ -11,10 +11,12 @@ class PreQuest {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPreQuest(t, e) {
-        return (e || new PreQuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PreQuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPreQuest(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PreQuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PreQuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class PreQuest {
         return t.endObject()
     }
     static createPreQuest(t, e, s, r) {
-        return PreQuest.startPreQuest(t), PreQuest.addType(t, e), PreQuest.addCompare(t, s), PreQuest.addPreQuestId(t, r), PreQuest.endPreQuest(t)
+        return PreQuest.startPreQuest(t), PreQuest.addType(t, e), PreQuest.addCompare(t, s), PreQuest.addPreQuestId(
+            t, r), PreQuest.endPreQuest(t)
     }
 }
 exports.PreQuest = PreQuest;

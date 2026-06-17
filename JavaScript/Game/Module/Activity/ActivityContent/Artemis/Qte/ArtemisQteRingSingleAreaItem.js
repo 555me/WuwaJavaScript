@@ -18,13 +18,19 @@ class ArtemisQteRingSingleAreaItem extends UiPanelBase_1.UiPanelBase {
         this.awl = void 0
     }
     SetFillAmount(e) {
-        this.GetTexture(0)?.SetFillAmount(e), this.GetTexture(1)?.SetFillAmount(e)
+        this.GetTexture(0)
+            ?.SetFillAmount(e), this.GetTexture(1)
+            ?.SetFillAmount(e)
     }
     SetCustomMaterialScalarParameter(e) {
-        this.GetTexture(0)?.SetCustomMaterialScalarParameter(this.awl, e), this.GetTexture(1)?.SetCustomMaterialScalarParameter(this.awl, e)
+        this.GetTexture(0)
+            ?.SetCustomMaterialScalarParameter(this.awl, e), this.GetTexture(1)
+            ?.SetCustomMaterialScalarParameter(this.awl, e)
     }
     SetHighLight(e) {
-        this.GetTexture(0).SetUIActive(!e), this.GetTexture(1).SetUIActive(e)
+        this.GetTexture(0)
+            .SetUIActive(!e), this.GetTexture(1)
+            .SetUIActive(e)
     }
 }
 exports.ArtemisQteRingSingleAreaItem = ArtemisQteRingSingleAreaItem;

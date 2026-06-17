@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionTalkOptionParam = exports.unionToUnionTalkOptionParam = exports.UnionTalkOptionParam = void 0;
+        value: !0
+    }), exports.unionListToUnionTalkOptionParam = exports.unionToUnionTalkOptionParam = exports.UnionTalkOptionParam =
+    void 0;
 const talk_option_qte_failed_js_1 = require("../fb-action/talk-option-qte-failed.js"),
     talk_option_qte_failed_delay_exec_js_1 = require("../fb-action/talk-option-qte-failed-delay-exec.js"),
     talk_option_qte_succeed_js_1 = require("../fb-action/talk-option-qte-succeed.js"),
@@ -45,7 +46,12 @@ function unionListToUnionTalkOptionParam(e, t, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.TalkOptionQteFailed = 1] = "TalkOptionQteFailed", e[e.TalkOptionQteFailedDelayExec = 2] = "TalkOptionQteFailedDelayExec", e[e.TalkOptionQteSucceed = 3] = "TalkOptionQteSucceed", e[e.TalkOptionQteSucceedDelayExec = 4] = "TalkOptionQteSucceedDelayExec", e[e.TalkOptionRogueRandomEvent = 5] = "TalkOptionRogueRandomEvent"
-}(UnionTalkOptionParam = exports.UnionTalkOptionParam || (exports.UnionTalkOptionParam = {})), exports.unionToUnionTalkOptionParam = unionToUnionTalkOptionParam, exports.unionListToUnionTalkOptionParam = unionListToUnionTalkOptionParam;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.TalkOptionQteFailed = 1] = "TalkOptionQteFailed", e[e.TalkOptionQteFailedDelayExec =
+        2] = "TalkOptionQteFailedDelayExec", e[e.TalkOptionQteSucceed = 3] = "TalkOptionQteSucceed", e[e
+            .TalkOptionQteSucceedDelayExec = 4] = "TalkOptionQteSucceedDelayExec", e[e.TalkOptionRogueRandomEvent = 5] =
+        "TalkOptionRogueRandomEvent"
+}(UnionTalkOptionParam = exports.UnionTalkOptionParam || (exports.UnionTalkOptionParam = {})), exports
+    .unionToUnionTalkOptionParam = unionToUnionTalkOptionParam, exports.unionListToUnionTalkOptionParam =
+    unionListToUnionTalkOptionParam;
 //# sourceMappingURL=union-talk-option-param.js.map

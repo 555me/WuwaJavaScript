@@ -11,10 +11,12 @@ class FinishTalk {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsFinishTalk(i, t) {
-        return (t || new FinishTalk).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new FinishTalk)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsFinishTalk(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FinishTalk).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FinishTalk)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static startFinishTalk(i) {
         i.startObject(0)

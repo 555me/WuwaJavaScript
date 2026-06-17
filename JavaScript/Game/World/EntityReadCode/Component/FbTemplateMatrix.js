@@ -11,7 +11,9 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbTemplateMatrix {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.JPc = !1, this.ZPc = void 0, this.exc = !1, this.txc = void 0, this.ixc = !1, this.rxc = void 0, this.oxc = !1, this.nxc = void 0, this.sxc = !1, this.axc = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.JPc = !1, this.ZPc = void 0, this.exc = !1,
+            this.txc = void 0, this.ixc = !1, this.rxc = void 0, this.oxc = !1, this.nxc = void 0, this.sxc = !1,
+            this.axc = void 0
     }
     static Create(t) {
         if (t) return new FbTemplateMatrix(t)
@@ -20,7 +22,8 @@ class FbTemplateMatrix {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get MatrixSize() {
-        return this.JPc || (this.JPc = !0, this.ZPc = FbVector2_1.FbVector2.Create(this.FbDataInternal.matrixSize())), this.ZPc
+        return this.JPc || (this.JPc = !0, this.ZPc = FbVector2_1.FbVector2.Create(this.FbDataInternal
+        .matrixSize())), this.ZPc
     }
     get TemplateMatrix() {
         if (!this.exc) {
@@ -35,7 +38,8 @@ class FbTemplateMatrix {
         return this.txc
     }
     get EntityInterval() {
-        return this.ixc || (this.ixc = !0, this.rxc = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.entityInterval())), this.rxc
+        return this.ixc || (this.ixc = !0, this.rxc = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .entityInterval())), this.rxc
     }
     get GroupDestroyListenConfigs() {
         if (!this.oxc) {
@@ -43,7 +47,8 @@ class FbTemplateMatrix {
             var i = this.FbDataInternal.groupDestroyListenConfigsLength();
             if (i)
                 for (let t = 0; t < i; ++t) {
-                    var e = this.FbDataInternal.groupDestroyListenConfigs(t, new fb_component_1.GroupDestroyListenConfig);
+                    var e = this.FbDataInternal.groupDestroyListenConfigs(t, new fb_component_1
+                        .GroupDestroyListenConfig);
                     this.nxc.push(FbGroupDestroyListenConfig_1.FbGroupDestroyListenConfig.Create(e))
                 }
         }

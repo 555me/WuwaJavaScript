@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbInteractGearComponent = void 0;
 class FbInteractGearComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.x6h = !1, this.R6h = 0, this.w6h = !1, this.P6h = 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.x6h = !1, this.R6h = 0, this.w6h = !1, this
+            .P6h = 0
     }
     static Create(t) {
         if (t) return new FbInteractGearComponent(t)

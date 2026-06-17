@@ -23,7 +23,8 @@ class FloroRanchHelpView extends UiViewBase_1.UiViewBase {
         this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => new FloroRanchHelpItem);
         var e = this.OpenParam,
             e = ConfigManager_1.ConfigManager.HelpConfig.GetHelpContentInfoByGroupId(e);
-        this.eGe.RefreshByData(e), 0 < e.length && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e[0].Title)
+        this.eGe.RefreshByData(e), 0 < e.length && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e[0]
+            .Title)
     }
 }
 exports.FloroRanchHelpView = FloroRanchHelpView;

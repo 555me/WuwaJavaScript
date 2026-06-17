@@ -9,9 +9,10 @@ const UE = require("ue"),
     MotorcycleTechTreeListLevelItem_1 = require("../Item/MotorcycleTechTreeListLevelItem");
 class MotorcycleTechTreeLevelDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.BDf = void 0, this.sGe = () => new MotorcycleTechTreeListLevelItem_1.MotorcycleTechTreeListLevelItem, this.xpt = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.lqe = void 0, this.BDf = void 0, this.sGe = () =>
+            new MotorcycleTechTreeListLevelItem_1.MotorcycleTechTreeListLevelItem, this.xpt = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,7 +22,10 @@ class MotorcycleTechTreeLevelDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.xpt), this.lqe.SetTitleLocalText("MotorBike_TechTree_TechLevelDetail"), this.lqe.SetHelpBtnActive(!1), this.BDf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.sGe);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            .xpt), this.lqe.SetTitleLocalText("MotorBike_TechTree_TechLevelDetail"), this.lqe.SetHelpBtnActive(!
+                1), this.BDf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(
+                1), this.sGe);
         var e = this.OpenParam;
         this.BDf.RefreshByData(e)
     }

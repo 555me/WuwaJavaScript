@@ -17,7 +17,8 @@ class CaveHoleMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
     }
     OnIconPathChanged(e) {
         var t = this.GetSprite(1);
-        t.SetUIActive(!0), this.LoadIcon(t, e), this.MarkItemChildIconHandle.Update(), this.MarkItemChildIconHandle.ApplyModified()
+        t.SetUIActive(!0), this.LoadIcon(t, e), this.MarkItemChildIconHandle.Update(), this
+            .MarkItemChildIconHandle.ApplyModified()
     }
     CreateChildIconHandle(e) {
         return new CaveHoleMarkItemChildIconHandle_1.CaveHoleMarkItemChildIconHandle(e)

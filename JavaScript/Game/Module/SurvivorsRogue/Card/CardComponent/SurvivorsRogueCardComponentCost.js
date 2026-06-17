@@ -20,7 +20,8 @@ class SurvivorsRogueCardCostItem extends SurvivorsRogueCardComponent_1.Survivors
     }
     OnRefresh(e, r) {
         var o;
-        void 0 === e ? this.SetActive(!1) : (o = ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.GetCurrencyCount(), this.SetCost(e, r && o < e), this.SetActive(!0))
+        void 0 === e ? this.SetActive(!1) : (o = ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData
+            .GetCurrencyCount(), this.SetCost(e, r && o < e), this.SetActive(!0))
     }
     SetCostItem(e) {
         this.SetItemIcon(this.GetTexture(0), e)

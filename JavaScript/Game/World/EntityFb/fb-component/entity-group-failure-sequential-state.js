@@ -12,10 +12,13 @@ class EntityGroupFailureSequentialState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEntityGroupFailureSequentialState(t, e) {
-        return (e || new EntityGroupFailureSequentialState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EntityGroupFailureSequentialState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityGroupFailureSequentialState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntityGroupFailureSequentialState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new EntityGroupFailureSequentialState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class EntityGroupFailureSequentialState {
     }
     order(t, e) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (e || new entity_state_condition_js_1.EntityStateCondition).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new entity_state_condition_js_1.EntityStateCondition)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     orderLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +54,9 @@ class EntityGroupFailureSequentialState {
         return t.endObject()
     }
     static createEntityGroupFailureSequentialState(t, e, i) {
-        return EntityGroupFailureSequentialState.startEntityGroupFailureSequentialState(t), EntityGroupFailureSequentialState.addType(t, e), EntityGroupFailureSequentialState.addOrder(t, i), EntityGroupFailureSequentialState.endEntityGroupFailureSequentialState(t)
+        return EntityGroupFailureSequentialState.startEntityGroupFailureSequentialState(t),
+            EntityGroupFailureSequentialState.addType(t, e), EntityGroupFailureSequentialState.addOrder(t, i),
+            EntityGroupFailureSequentialState.endEntityGroupFailureSequentialState(t)
     }
 }
 exports.EntityGroupFailureSequentialState = EntityGroupFailureSequentialState;

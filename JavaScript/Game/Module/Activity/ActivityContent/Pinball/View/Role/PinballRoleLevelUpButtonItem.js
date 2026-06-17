@@ -19,12 +19,19 @@ class PinballRoleLevelUpButtonItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.p9t = new ButtonItem_1.ButtonItem, this.U1a = new CostItem_1.CostItem, await Promise.all([this.p9t.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.U1a.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())])
+        this.p9t = new ButtonItem_1.ButtonItem, this.U1a = new CostItem_1.CostItem, await Promise.all([this.p9t
+            .CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.U1a.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())
+        ])
     }
     Refresh(t) {
-        var e = (this.Pe = t).CostItemData,
+        var e = (this.Pe = t)
+            .CostItemData,
             e = (this.U1a?.Refresh(e), this.p9t?.SetFunction(this.Mke), e.Cost <= e.Count);
-        this.p9t?.SetEnableClick(e), this.p9t?.SetRedDotVisible(e), t.IsToMaxLevel ? this.p9t?.SetLocalTextNew("Pinball_Character_levelupMax") : this.p9t?.SetLocalTextNew("Pinball_Character_levelup", t.Times)
+        this.p9t?.SetEnableClick(e), this.p9t?.SetRedDotVisible(e), t.IsToMaxLevel ? this.p9t?.SetLocalTextNew(
+            "Pinball_Character_levelupMax") : this.p9t?.SetLocalTextNew("Pinball_Character_levelup", t
+            .Times)
     }
 }
 exports.PinballRoleLevelUpButtonItem = PinballRoleLevelUpButtonItem;

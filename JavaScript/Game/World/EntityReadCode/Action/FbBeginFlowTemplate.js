@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbFlowActorUnit_1 = require("./FbFlowActorUnit");
 class FbBeginFlowTemplate {
     constructor(t) {
-        this.FbDataInternal = t, this.ogh = !1, this.ngh = !1, this.GMh = !1, this.OMh = void 0, this.FMh = !1, this.NMh = void 0, this.VMh = !1, this.jMh = !1, this.Omh = !1, this.Fmh = !1
+        this.FbDataInternal = t, this.ogh = !1, this.ngh = !1, this.GMh = !1, this.OMh = void 0, this.FMh = !1, this
+            .NMh = void 0, this.VMh = !1, this.jMh = !1, this.Omh = !1, this.Fmh = !1
     }
     static Create(t) {
         if (t) return new FbBeginFlowTemplate(t)

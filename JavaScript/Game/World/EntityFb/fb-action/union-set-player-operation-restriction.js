@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionSetPlayerOperationRestriction = exports.unionToUnionSetPlayerOperationRestriction = exports.UnionSetPlayerOperationRestriction = void 0;
+        value: !0
+    }), exports.unionListToUnionSetPlayerOperationRestriction = exports.unionToUnionSetPlayerOperationRestriction =
+    exports.UnionSetPlayerOperationRestriction = void 0;
 const disable_all_player_operation_js_1 = require("../fb-action/disable-all-player-operation.js"),
     disable_module_player_operation_js_1 = require("../fb-action/disable-module-player-operation.js"),
     enable_all_player_operation_js_1 = require("../fb-action/enable-all-player-operation.js");
@@ -35,7 +36,12 @@ function unionListToUnionSetPlayerOperationRestriction(e, a, r) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.DisableAllPlayerOperation = 1] = "DisableAllPlayerOperation", e[e.DisableModulePlayerOperation = 2] = "DisableModulePlayerOperation", e[e.EnableAllPlayerOperation = 3] = "EnableAllPlayerOperation"
-}(UnionSetPlayerOperationRestriction = exports.UnionSetPlayerOperationRestriction || (exports.UnionSetPlayerOperationRestriction = {})), exports.unionToUnionSetPlayerOperationRestriction = unionToUnionSetPlayerOperationRestriction, exports.unionListToUnionSetPlayerOperationRestriction = unionListToUnionSetPlayerOperationRestriction;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.DisableAllPlayerOperation = 1] = "DisableAllPlayerOperation", e[e
+            .DisableModulePlayerOperation = 2] = "DisableModulePlayerOperation", e[e.EnableAllPlayerOperation = 3] =
+        "EnableAllPlayerOperation"
+}(UnionSetPlayerOperationRestriction = exports.UnionSetPlayerOperationRestriction || (exports
+    .UnionSetPlayerOperationRestriction = {})), exports.unionToUnionSetPlayerOperationRestriction =
+    unionToUnionSetPlayerOperationRestriction, exports.unionListToUnionSetPlayerOperationRestriction =
+    unionListToUnionSetPlayerOperationRestriction;
 //# sourceMappingURL=union-set-player-operation-restriction.js.map

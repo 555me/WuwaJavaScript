@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.ResonantChainOptionLimitItemInfo = exports.ResonantChainOptionLimitInfo = exports.GachaAccumulateData = exports.GachaAccumulateGroupData = exports.GachaAccumulateRewardData = void 0;
+        value: !0
+    }), exports.ResonantChainOptionLimitItemInfo = exports.ResonantChainOptionLimitInfo = exports.GachaAccumulateData =
+    exports.GachaAccumulateGroupData = exports.GachaAccumulateRewardData = void 0;
 const GiftType_1 = require("../../../Core/Define/Config/SubType/GiftType"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ItemDefines_1 = require("../Item/Data/ItemDefines"),
@@ -22,7 +23,8 @@ class GachaAccumulateRewardData {
             if (11 === t?.ItemType) {
                 t = t.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift) ?? 0;
                 if (0 !== t)
-                    if (ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(t)?.Type === GiftType_1.GiftType.ResonantChainOptional) return !0
+                    if (ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(t)
+                        ?.Type === GiftType_1.GiftType.ResonantChainOptional) return !0
             }
         }
         return !1
@@ -51,7 +53,8 @@ class GachaAccumulateData {
         return this.GroupData?.CurGachaNum ?? 0
     }
     GetCurrentGachaProgress() {
-        return this.CurGachaNum / (this.GroupData?.RewardInfos[this.GroupData?.RewardInfos.length - 1]?.GachaNum ?? 0)
+        return this.CurGachaNum / (this.GroupData?.RewardInfos[this.GroupData?.RewardInfos.length - 1]?.GachaNum ??
+            0)
     }
     GetProgress() {
         let t = 0;

@@ -10,11 +10,25 @@ class AnimNotifyAddMaterialControllerDataGroup extends UE.KuroAnimNotify {
     }
     Constructor() {}
     IsAllValid(t, e) {
-        if (!UE.KismetSystemLibrary.IsValid(this.MaterialAssetData)) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：特效DA不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1;
-        if (!t || !UE.KismetSystemLibrary.IsValid(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1;
-        if (!UE.KismetSystemLibrary.IsValid(t.GetOwner())) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Owner不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1;
+        if (!UE.KismetSystemLibrary.IsValid(this.MaterialAssetData)) return Log_1.Log.CheckError() && Log_1.Log
+            .Error("RenderCharacter", 13, "错误：特效DA不合法", ["Actor", t?.GetOwner()
+                ?.GetName()
+            ], ["动画", e?.GetName()]), !1;
+        if (!t || !UE.KismetSystemLibrary.IsValid(t)) return Log_1.Log.CheckError() && Log_1.Log.Error(
+            "RenderCharacter", 13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()
+                ?.GetName()
+            ], ["动画", e?.GetName()]), !1;
+        if (!UE.KismetSystemLibrary.IsValid(t.GetOwner())) return Log_1.Log.CheckError() && Log_1.Log.Error(
+            "RenderCharacter", 13, "错误：动画Owner不合法", ["Actor", t?.GetOwner()
+                ?.GetName()
+            ], ["动画", e?.GetName()]), !1;
         for (let r = 0; r < this.MaterialAssetData.DataMap.Num(); r++)
-            if (0 !== this.MaterialAssetData.DataMap.GetKey(r).DataType) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：DAGroup的每一个子项不能是Runtime类型,Runtime类型请使用AnimNotifyStateAddMaterialControllerDataGroup", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()], ["DAGroup", this.MaterialAssetData?.GetName()]), !1;
+            if (0 !== this.MaterialAssetData.DataMap.GetKey(r)
+                .DataType) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13,
+                "错误：DAGroup的每一个子项不能是Runtime类型,Runtime类型请使用AnimNotifyStateAddMaterialControllerDataGroup",
+                ["Actor", t?.GetOwner()
+                    ?.GetName()
+                ], ["动画", e?.GetName()], ["DAGroup", this.MaterialAssetData?.GetName()]), !1;
         return !0
     }
     K2_Notify(r, t) {
@@ -22,11 +36,13 @@ class AnimNotifyAddMaterialControllerDataGroup extends UE.KuroAnimNotify {
         t = r.GetOwner();
         if (t instanceof UE.TsBaseCharacter_C) {
             t.CharRenderingComponent.CheckInit() || t.CharRenderingComponent.Init(t.RenderType);
-            const o = t.CharRenderingComponent.AddMaterialControllerDataGroupWithAnimObject(this.MaterialAssetData, r);
+            const o = t.CharRenderingComponent.AddMaterialControllerDataGroupWithAnimObject(this
+                .MaterialAssetData, r);
             return 0 <= o
         }
         let e = t.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass());
-        e || ((e = t.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1)).Init(8), e.SetLogicOwner(t));
+        e || ((e = t.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1))
+            .Init(8), e.SetLogicOwner(t));
         const o = e.AddMaterialControllerDataGroupWithAnimObject(this.MaterialAssetData, r);
         return 0 <= o
     }

@@ -21,12 +21,20 @@ class WeaponDescribeComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2)), this.GetTexture(3)?.SetUIActive(!1), this.GetSprite(5)?.SetUIActive(!0)
+        this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(2)), this.GetTexture(
+                3)
+            ?.SetUIActive(!1), this.GetSprite(5)
+            ?.SetUIActive(!0)
     }
     Update(e, i = !1) {
         this.cWt = e;
-        e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(this.cWt), e = e.IdArray.length <= 0 ? this.cWt : e.IdArray[0], e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e);
-        e && (this.GetText(0).ShowTextNew(e.WeaponName), this.GetItem(1).SetUIActive(i), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_GachaWeaponBg"), this.SetSpriteByPath(i, this.GetSprite(4), !1), this.vWt(e.WeaponType), this.n4e(e.QualityId))
+        e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(this.cWt), e = e.IdArray.length <= 0 ?
+            this.cWt : e.IdArray[0], e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e);
+        e && (this.GetText(0)
+            .ShowTextNew(e.WeaponName), this.GetItem(1)
+            .SetUIActive(i), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                "SP_GachaWeaponBg"), this.SetSpriteByPath(i, this.GetSprite(4), !1), this.vWt(e.WeaponType),
+            this.n4e(e.QualityId))
     }
     n4e(e) {
         this.$be.RebuildLayout(e)

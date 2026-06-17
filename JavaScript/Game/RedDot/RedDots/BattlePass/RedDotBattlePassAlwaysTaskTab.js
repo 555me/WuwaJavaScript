@@ -13,7 +13,9 @@ class RedDotBattlePassAlwaysTaskTab extends RedDotBase_1.RedDotBase {
         return ModelManager_1.ModelManager.BattlePassModel.CheckHasTaskWaitTakeWithType(0)
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.UpdateBattlePassTaskEvent, EventDefine_1.EEventName.ReceiveBattlePassTaskEvent]
+        return [EventDefine_1.EEventName.UpdateBattlePassTaskEvent, EventDefine_1.EEventName
+            .ReceiveBattlePassTaskEvent
+        ]
     }
     IsAllEventParamAsUId() {
         return !1

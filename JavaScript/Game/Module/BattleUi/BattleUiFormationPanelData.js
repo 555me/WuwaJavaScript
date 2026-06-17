@@ -6,7 +6,9 @@ const Log_1 = require("../../../Core/Common/Log"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     InputMappingsDefine_1 = require("../../Ui/InputDistribute/InputMappingsDefine"),
-    actionNames = [InputMappingsDefine_1.actionMappings.切换角色1, InputMappingsDefine_1.actionMappings.切换角色2, InputMappingsDefine_1.actionMappings.切换角色3, InputMappingsDefine_1.actionMappings.切换角色4];
+    actionNames = [InputMappingsDefine_1.actionMappings.切换角色1, InputMappingsDefine_1.actionMappings.切换角色2,
+        InputMappingsDefine_1.actionMappings.切换角色3, InputMappingsDefine_1.actionMappings.切换角色4
+    ];
 class FormationItemData {
     constructor() {
         this.PlayerId = 0, this.RoleId = 0, this.RoleSkinId = 0, this.CreatureDataId = 0
@@ -25,11 +27,13 @@ class BattleUiFormationPanelData {
         this.PositionItemMap.clear();
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0,
             t = !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance();
-        for (const p of ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.GetAllWorldTeamPlayer() : [e]) {
+        for (const p of ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel
+                .GetAllWorldTeamPlayer() : [e]) {
             var a = p === e,
                 r = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(p);
             if (r) {
-                r = r.GetGroup(1)?.GetRoleList();
+                r = r.GetGroup(1)
+                    ?.GetRoleList();
                 if (r)
                     if (a)
                         for (const M of r) {
@@ -46,13 +50,16 @@ class BattleUiFormationPanelData {
                                 else {
                                     l = u.CreatureDataId;
                                     if (!l) return;
-                                    e = ModelManager_1.ModelManager.CreatureModel.GetEntity(l)?.Entity?.GetComponent(0)?.GetSkinId() ?? 0
+                                    e = ModelManager_1.ModelManager.CreatureModel.GetEntity(l)
+                                        ?.Entity?.GetComponent(0)
+                                        ?.GetSkinId() ?? 0
                                 }
                                 this.PAl(p, s, e, u.CreatureDataId)
                             }
                         }
             } else if (!a && t) {
-                r = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(p)?.RoleInfos;
+                r = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(p)
+                    ?.RoleInfos;
                 if (r)
                     for (const d of r) this.PAl(p, d.RoleId, d.RoleSkinId)
             }
@@ -61,7 +68,8 @@ class BattleUiFormationPanelData {
     PAl(e, t, a, r = void 0) {
         var o = this.PositionItemMap.size + 1,
             n = new FormationItemData;
-        n.PlayerId = e, n.RoleId = t, n.RoleSkinId = a, void 0 !== r && (n.CreatureDataId = r), this.PositionItemMap.set(o, n)
+        n.PlayerId = e, n.RoleId = t, n.RoleSkinId = a, void 0 !== r && (n.CreatureDataId = r), this.PositionItemMap
+            .set(o, n)
     }
     GetItemData(e) {
         return this.PositionItemMap.get(e)
@@ -75,7 +83,8 @@ class BattleUiFormationPanelData {
         return actionNames
     }
     SetInputType(e) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 48, "切换编队ActionInputHandler", ["type", e]), this.HIt = this.Nk_.get(e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 48, "切换编队ActionInputHandler", ["type", e]), this.HIt =
+            this.Nk_.get(e)
     }
     RegisterInputHandler(e, t) {
         this.Nk_.set(e, t)

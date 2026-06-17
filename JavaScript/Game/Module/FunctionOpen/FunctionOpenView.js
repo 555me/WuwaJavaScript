@@ -37,13 +37,16 @@ class FunctionOpenView extends UiViewBase_1.UiViewBase {
     }
     nOe(e) {
         var i = this.GetTexture(0);
-        this.SetTextureByPath(e.Icon, i), this.GetText(1).ShowTextNew(e.Title), this.GetText(2).ShowTextNew(e.Desc)
+        this.SetTextureByPath(e.Icon, i), this.GetText(1)
+            .ShowTextNew(e.Title), this.GetText(2)
+            .ShowTextNew(e.Desc)
     }
     OnBeforeShow() {
         GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("FunctionOpenView")
     }
     OnAfterHide() {
-        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("FunctionOpenView")
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration(
+            "FunctionOpenView")
     }
 }
 exports.FunctionOpenView = FunctionOpenView;

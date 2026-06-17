@@ -13,7 +13,8 @@ class FlowActionOpenSimpleGameplay extends FlowActionBase_1.FlowActionBase {
         var e = this.ActionInfo.Params;
         if (e) switch (e.GameplayConfig.Type) {
             case "SceneInspection":
-                var t = LevelGeneralContextDefine_1.PlotContext.Create(this.Context.FlowIncId, this.Context.Context?.SubType),
+                var t = LevelGeneralContextDefine_1.PlotContext.Create(this.Context.FlowIncId, this.Context
+                        .Context?.SubType),
                     t = {
                         Config: e.GameplayConfig,
                         Context: t
@@ -21,16 +22,18 @@ class FlowActionOpenSimpleGameplay extends FlowActionBase_1.FlowActionBase {
                 UiManager_1.UiManager.OpenViewByPlot("CheckInteractionView", t);
                 break;
             case "ItemInspection":
-                ControllerHolder_1.ControllerHolder.ItemInspectController.OpenItemInspect(e.GameplayConfig, e => {
-                    TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(e)
-                }, () => {
-                    this.FinishExecute(!0)
-                });
+                ControllerHolder_1.ControllerHolder.ItemInspectController.OpenItemInspect(e.GameplayConfig,
+                    e => {
+                        TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(e)
+                    }, () => {
+                        this.FinishExecute(!0)
+                    });
                 break;
             case "DaemonHack":
-                ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OpenGameplayViewByPlot(e.GameplayConfig.Ids, e => {
-                    e && this.FinishExecute(!0)
-                }, e.GameplayConfig.FinishOnClose ?? !1);
+                ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController
+                    .OpenGameplayViewByPlot(e.GameplayConfig.Ids, e => {
+                        e && this.FinishExecute(!0)
+                    }, e.GameplayConfig.FinishOnClose ?? !1);
                 break;
             case "QteHourglass":
                 t = {
@@ -41,7 +44,8 @@ class FlowActionOpenSimpleGameplay extends FlowActionBase_1.FlowActionBase {
         }
     }
     OnInterruptExecute() {
-        "ItemInspection" === this.ActionInfo.Params.GameplayConfig.Type && ControllerHolder_1.ControllerHolder.ItemInspectController.InterruptItemInspect()
+        "ItemInspection" === this.ActionInfo.Params.GameplayConfig.Type && ControllerHolder_1.ControllerHolder
+            .ItemInspectController.InterruptItemInspect()
     }
 }
 exports.FlowActionOpenSimpleGameplay = FlowActionOpenSimpleGameplay;

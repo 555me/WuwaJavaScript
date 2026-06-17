@@ -24,7 +24,8 @@ class QtaCustomizationBaseLogic {
         return !1
     }
     OnPreEndQta() {
-        !this.QtaContext || this.QtaContext.IsEnd() || (this.QtaContext.HasResult() ? this.QtaContext.SetQtaResult(this.QtaContext.PendingResultType) : this.QtaContext.SetQtaResult(this.CheckIsValid() ? 1 : 2))
+        !this.QtaContext || this.QtaContext.IsEnd() || (this.QtaContext.HasResult() ? this.QtaContext.SetQtaResult(
+            this.QtaContext.PendingResultType) : this.QtaContext.SetQtaResult(this.CheckIsValid() ? 1 : 2))
     }
     OnQtaEnd(t = 0) {}
 }

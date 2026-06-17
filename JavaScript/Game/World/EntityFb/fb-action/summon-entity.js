@@ -12,10 +12,12 @@ class SummonEntity {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsSummonEntity(t, n) {
-        return (n || new SummonEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new SummonEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSummonEntity(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new SummonEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new SummonEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     summonEntityConfigType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class SummonEntity {
         return t.endObject()
     }
     static createSummonEntity(t, n, i) {
-        return SummonEntity.startSummonEntity(t), SummonEntity.addSummonEntityConfigType(t, n), SummonEntity.addSummonEntityConfig(t, i), SummonEntity.endSummonEntity(t)
+        return SummonEntity.startSummonEntity(t), SummonEntity.addSummonEntityConfigType(t, n), SummonEntity
+            .addSummonEntityConfig(t, i), SummonEntity.endSummonEntity(t)
     }
 }
 exports.SummonEntity = SummonEntity;

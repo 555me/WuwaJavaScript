@@ -23,7 +23,8 @@ class MoraleIndomitableLevelView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e;
-        this.RL1 = this.GetArtText(0), this.RL1 && (e = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleIndomitableLevel(), this.RL1.SetText(e.toString()))
+        this.RL1 = this.GetArtText(0), this.RL1 && (e = ModelManager_1.ModelManager.MoraleBattleModel
+            .GetMoraleIndomitableLevel(), this.RL1.SetText(e.toString()))
     }
     OnBeforeShow() {
         this.Lyu()
@@ -50,7 +51,8 @@ class MoraleIndomitableLevelView extends UiViewBase_1.UiViewBase {
     }
     Lyu() {
         this.wyu(), this.GOe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.GOe = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMoralePlayIndomitableLevelAnim)
+            this.GOe = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnMoralePlayIndomitableLevelAnim)
         }, DELAY_EVENT_TIME)
     }
     YN1() {

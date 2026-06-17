@@ -8,7 +8,9 @@ const ConfigManager_1 = require("../../Manager/ConfigManager"),
     ThaiLanguageKeyTrans_1 = require("./ThaiLanguageKeyTrans");
 class LanguageKeyTransUtils {
     static bfg() {
-        this.Rfg.set("Default", new DefaultLanguageKeyTrans_1.DefaultLanguageKeyTrans), this.Rfg.set("French", new FrenchLanguageKeyTrans_1.FrenchLanguageKeyTrans), this.Rfg.set("Thai", new ThaiLanguageKeyTrans_1.ThaiLanguageKeyTrans)
+        this.Rfg.set("Default", new DefaultLanguageKeyTrans_1.DefaultLanguageKeyTrans), this.Rfg.set("French",
+            new FrenchLanguageKeyTrans_1.FrenchLanguageKeyTrans), this.Rfg.set("Thai",
+            new ThaiLanguageKeyTrans_1.ThaiLanguageKeyTrans)
     }
     static Lfg() {
         for (const e of ConfigManager_1.ConfigManager.InputSettingsConfig.GetPcKeyConfigList())
@@ -21,5 +23,6 @@ class LanguageKeyTransUtils {
         e = this.Rfg.get(e);
         return e || this.Rfg.get("Default")
     }
-}(exports.LanguageKeyTransUtils = LanguageKeyTransUtils).Rfg = new Map;
+}(exports.LanguageKeyTransUtils = LanguageKeyTransUtils)
+.Rfg = new Map;
 //# sourceMappingURL=LanguageKeyTransUtils.js.map

@@ -45,7 +45,10 @@ function unionListToUnionHeadStyle(e, a, n) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.HeadStyleMonsterDisplay = 1] = "HeadStyleMonsterDisplay", e[e.HeadStyleNormal = 2] = "HeadStyleNormal", e[e.HeadStyleVoiceOnly = 3] = "HeadStyleVoiceOnly", e[e.HeadStyleWarning = 4] = "HeadStyleWarning", e[e.HeadStyleWeakSignal = 5] = "HeadStyleWeakSignal"
-}(UnionHeadStyle = exports.UnionHeadStyle || (exports.UnionHeadStyle = {})), exports.unionToUnionHeadStyle = unionToUnionHeadStyle, exports.unionListToUnionHeadStyle = unionListToUnionHeadStyle;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.HeadStyleMonsterDisplay = 1] = "HeadStyleMonsterDisplay", e[e.HeadStyleNormal = 2] =
+        "HeadStyleNormal", e[e.HeadStyleVoiceOnly = 3] = "HeadStyleVoiceOnly", e[e.HeadStyleWarning = 4] =
+        "HeadStyleWarning", e[e.HeadStyleWeakSignal = 5] = "HeadStyleWeakSignal"
+}(UnionHeadStyle = exports.UnionHeadStyle || (exports.UnionHeadStyle = {})), exports.unionToUnionHeadStyle =
+    unionToUnionHeadStyle, exports.unionListToUnionHeadStyle = unionListToUnionHeadStyle;
 //# sourceMappingURL=union-head-style.js.map

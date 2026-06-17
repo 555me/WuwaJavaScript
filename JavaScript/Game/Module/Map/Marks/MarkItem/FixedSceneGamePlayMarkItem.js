@@ -21,7 +21,8 @@ class FixedSceneGameplayMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     }
     InitIcon() {
         var e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(this.MarkConfig.RelativeId);
-        !e || e.IsClose ? this.IconPath = this.MarkConfig.LockMarkPic : this.IconPath = this.MarkConfig.UnlockMarkPic
+        !e || e.IsClose ? this.IconPath = this.MarkConfig.LockMarkPic : this.IconPath = this.MarkConfig
+            .UnlockMarkPic
     }
     IsMultiMap() {
         return 0 !== this.MarkConfig.MultiMapFloorId
@@ -34,10 +35,13 @@ class FixedSceneGameplayMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     }
     uil() {
         var e = this.IsSelectThisFloor;
-        this.IsSelectThisFloor = this.GetIsSelectThisFloor(), e !== this.IsSelectThisFloor && this.UpdateViewIcon()
+        this.IsSelectThisFloor = this.GetIsSelectThisFloor(), e !== this.IsSelectThisFloor && this
+            .UpdateViewIcon()
     }
     GetSecondaryUiType() {
-        return 24 === this.MarkType ? WorldMapDefine_1.ESecondaryPanel.CorniceMeetingPanel : this.IsLordGym() || this.IsNewLordGym() ? WorldMapDefine_1.ESecondaryPanel.LordGymPanel : WorldMapDefine_1.ESecondaryPanel.SceneGameplayPanel
+        return 24 === this.MarkType ? WorldMapDefine_1.ESecondaryPanel.CorniceMeetingPanel : this.IsLordGym() ||
+            this.IsNewLordGym() ? WorldMapDefine_1.ESecondaryPanel.LordGymPanel : WorldMapDefine_1
+            .ESecondaryPanel.SceneGameplayPanel
     }
 }
 exports.FixedSceneGameplayMarkItem = FixedSceneGameplayMarkItem;

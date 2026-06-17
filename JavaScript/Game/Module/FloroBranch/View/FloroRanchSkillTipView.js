@@ -14,11 +14,16 @@ class FloroRanchSkillTipView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.fqu = void 0, this.r1u = () => {
             var i, e;
-            ModelManager_1.ModelManager.FloroRanchGamePlayModel.CanFsmInsertSkillTask() ? (i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActivityId, e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, FloroRanchController_1.FloroRanchController.SendFloroRanchExecuteSkillPlayRequest(i, e, this.gqu)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("FloroRanchSkillCantUse")
+            ModelManager_1.ModelManager.FloroRanchGamePlayModel.CanFsmInsertSkillTask() ? (i =
+                    ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActivityId, e = ModelManager_1
+                    .ModelManager.FloroRanchGamePlayModel.SubInstanceId, FloroRanchController_1
+                    .FloroRanchController.SendFloroRanchExecuteSkillPlayRequest(i, e, this.gqu)) :
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("FloroRanchSkillCantUse")
         }, this.dV1 = () => {
             this.CloseMe()
         }, this.gqu = i => {
-            i && !this.IsDestroyOrDestroying && ((i = UiManager_1.UiManager.GetViewByName("FloroRanchGamePlayView")) && i.PlayFloroAudio(0), this.CloseMe())
+            i && !this.IsDestroyOrDestroying && ((i = UiManager_1.UiManager.GetViewByName(
+                "FloroRanchGamePlayView")) && i.PlayFloroAudio(0), this.CloseMe())
         }
     }
     OnRegisterComponent() {
@@ -52,8 +57,17 @@ class FloroRanchSkillTipView extends UiViewBase_1.UiViewBase {
         this.fqu = this.OpenParam;
         var i = this.fqu.CheckGetComponent(4),
             e = i.SkillData,
-            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.Desc), this.GetSprite(3).useChangeColor = e.IsActiveSkill, e.IsActiveSkill ? "FloroRanchActiveSkill" : "FloroRanchPassiveSkill");
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r), this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(1)), this.GetItem(6).SetUIActive(!0), this.GetItem(7).SetUIActive(0 < i.CanUseCount), this.GetItem(9).SetUIActive(i.CanUseCount <= 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Farm_SkillTimes", i.CanUseCount), this.GetButton(10).RootUIComp.SetUIActive(i.CanUseSkill())
+            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(5), e.Desc), this.GetSprite(3)
+                .useChangeColor = e.IsActiveSkill, e.IsActiveSkill ? "FloroRanchActiveSkill" :
+                "FloroRanchPassiveSkill");
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r), this.SetTextureShowUntilLoaded(e.Icon, this
+                .GetTexture(1)), this.GetItem(6)
+            .SetUIActive(!0), this.GetItem(7)
+            .SetUIActive(0 < i.CanUseCount), this.GetItem(9)
+            .SetUIActive(i.CanUseCount <= 0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8),
+                "Farm_SkillTimes", i.CanUseCount), this.GetButton(10)
+            .RootUIComp.SetUIActive(i.CanUseSkill())
     }
     OnBeforeDestroy() {
         ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(5))

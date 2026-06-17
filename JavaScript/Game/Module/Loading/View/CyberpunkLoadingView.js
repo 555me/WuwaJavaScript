@@ -17,7 +17,8 @@ class CyberpunkLoadingView extends LoadingViewBase_1.LoadingViewBase {
         ]
     }
     UpdateProgressRate(e) {
-        this.GetSprite(0)?.SetFillAmount(e)
+        this.GetSprite(0)
+            ?.SetFillAmount(e)
     }
     UpdateProgressValue(e) {}
     OnTick(e) {

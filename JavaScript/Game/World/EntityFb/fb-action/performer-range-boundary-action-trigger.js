@@ -12,10 +12,13 @@ class PerformerRangeBoundaryActionTrigger {
         return this.bb_pos = r, this.bb = e, this
     }
     static getRootAsPerformerRangeBoundaryActionTrigger(r, e) {
-        return (e || new PerformerRangeBoundaryActionTrigger).__init(r.readInt32(r.position()) + r.position(), r)
+        return (e || new PerformerRangeBoundaryActionTrigger)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsPerformerRangeBoundaryActionTrigger(r, e) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PerformerRangeBoundaryActionTrigger).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new PerformerRangeBoundaryActionTrigger)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     range() {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class PerformerRangeBoundaryActionTrigger {
     }
     actions(r, e) {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + t) + 4 * r), this.bb) : void 0
+        return t ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + t) + 4 * r), this.bb) : void 0
     }
     actionsLength() {
         var r = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +54,9 @@ class PerformerRangeBoundaryActionTrigger {
         return r.endObject()
     }
     static createPerformerRangeBoundaryActionTrigger(r, e, t) {
-        return PerformerRangeBoundaryActionTrigger.startPerformerRangeBoundaryActionTrigger(r), PerformerRangeBoundaryActionTrigger.addRange(r, e), PerformerRangeBoundaryActionTrigger.addActions(r, t), PerformerRangeBoundaryActionTrigger.endPerformerRangeBoundaryActionTrigger(r)
+        return PerformerRangeBoundaryActionTrigger.startPerformerRangeBoundaryActionTrigger(r),
+            PerformerRangeBoundaryActionTrigger.addRange(r, e), PerformerRangeBoundaryActionTrigger.addActions(r,
+            t), PerformerRangeBoundaryActionTrigger.endPerformerRangeBoundaryActionTrigger(r)
     }
 }
 exports.PerformerRangeBoundaryActionTrigger = PerformerRangeBoundaryActionTrigger;

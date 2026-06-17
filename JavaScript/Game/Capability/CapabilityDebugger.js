@@ -42,7 +42,8 @@ class CapabilityDebugger {
     }
     EndActiveSpan(t, s) {
         var i;
-        this.cY && (s = s.GetCapabilityId(), void 0 !== (i = this.yj0.get(s))) && (i.EndTime = t, this.Sj0.push(i), this.yj0.delete(s), this.Sj0.length > this.vj0) && this.Sj0.shift()
+        this.cY && (s = s.GetCapabilityId(), void 0 !== (i = this.yj0.get(s))) && (i.EndTime = t, this.Sj0.push(i),
+            this.yj0.delete(s), this.Sj0.length > this.vj0) && this.Sj0.shift()
     }
     GetRecords() {
         return this.It

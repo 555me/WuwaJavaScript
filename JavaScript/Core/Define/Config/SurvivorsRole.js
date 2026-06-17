@@ -27,13 +27,16 @@ class SurvivorsRole {
         return this.maxlevel()
     }
     get EvolveIds() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.evolveidsLength(), this.evolveidsKey, this.evolveidsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.evolveidsLength(), this.evolveidsKey, this.evolveidsValue,
+            this)
     }
     evolveidsKey(t) {
-        return this.evolveids(t)?.key()
+        return this.evolveids(t)
+            ?.key()
     }
     evolveidsValue(t) {
-        return this.evolveids(t)?.value()
+        return this.evolveids(t)
+            ?.value()
     }
     get SortId() {
         return this.sortid()
@@ -54,7 +57,8 @@ class SurvivorsRole {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSurvivorsRole(t, i) {
-        return (i || new SurvivorsRole).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SurvivorsRole)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -85,7 +89,8 @@ class SurvivorsRole {
     }
     evolveids(t, i) {
         var r = this.J7.__offset(this.z7, 16);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     evolveidsLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -108,7 +113,9 @@ class SurvivorsRole {
     }
     recommendpropertyArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetPropertylistAt(t) {
         return this.propertylist(t)
@@ -123,7 +130,9 @@ class SurvivorsRole {
     }
     propertylistArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     templateid() {
         var t = this.J7.__offset(this.z7, 24);

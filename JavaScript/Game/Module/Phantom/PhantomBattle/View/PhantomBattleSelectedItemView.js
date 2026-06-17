@@ -17,11 +17,15 @@ class PhantomBattleSelectedItem extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = []
     }
     OnStart() {
-        this.GetItem(0).SetUIActive(!0), this.GetItem(2).SetUIActive(!1)
+        this.GetItem(0)
+            .SetUIActive(!0), this.GetItem(2)
+            .SetUIActive(!1)
     }
     UpdateSelectedItem(e, t) {
         let o = "";
-        o = e !== t ? `<color=#9d2437>${e}</color><color=#ffffff>/${t}</color>` : `<color=#ffffff>${e}</color><color=#ffffff>/${t}</color>`, this.GetText(1).SetText(o)
+        o = e !== t ? `<color=#9d2437>${e}</color><color=#ffffff>/${t}</color>` :
+            `<color=#ffffff>${e}</color><color=#ffffff>/${t}</color>`, this.GetText(1)
+            .SetText(o)
     }
 }
 exports.PhantomBattleSelectedItem = PhantomBattleSelectedItem;

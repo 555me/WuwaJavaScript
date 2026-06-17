@@ -18,7 +18,8 @@ class FixHookClientLevelEventExecutor {
     static ExecuteHookActions(e, t) {
         var l = t.GetHookInteractConfig(),
             e = FixHookClientLevelEventExecutor.b4g(e, l);
-        e && 0 !== e.length && (l = t.Entity.Id, LevelGeneralController_1.LevelGeneralController.ExecuteActionsNew(e, LevelGeneralContextDefine_1.EntityContext.Create(l)))
+        e && 0 !== e.length && (l = t.Entity.Id, LevelGeneralController_1.LevelGeneralController.ExecuteActionsNew(
+            e, LevelGeneralContextDefine_1.EntityContext.Create(l)))
     }
 }
 exports.FixHookClientLevelEventExecutor = FixHookClientLevelEventExecutor;

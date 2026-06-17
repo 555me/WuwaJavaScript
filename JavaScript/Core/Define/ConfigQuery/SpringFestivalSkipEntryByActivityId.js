@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configSpringFestivalSkipEntryB
     CONFIG_LIST_STAT_PREFIX = "configSpringFestivalSkipEntryByActivityId.GetConfigList(";
 exports.configSpringFestivalSkipEntryByActivityId = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (i, t = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,26 @@ exports.configSpringFestivalSkipEntryByActivityId = {
             if (t) {
                 var e = KEY_PREFIX + `#${i})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (g) return n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if (g) return n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), g
             }
             if (o = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair)) {
                 const g = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["Activity", i])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["Activity", i]))
+                break;
                     var r = void 0;
-                    if ([o, r] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Activity", i]), !o) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    r = SpringFestivalSkipEntry_1.SpringFestivalSkipEntry.getRootAsSpringFestivalSkipEntry(new byte_buffer_1.ByteBuffer(new Uint8Array(r.buffer)));
+                    if ([o, r] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Activity", i]),
+                        !o) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    r = SpringFestivalSkipEntry_1.SpringFestivalSkipEntry.getRootAsSpringFestivalSkipEntry(
+                        new byte_buffer_1.ByteBuffer(new Uint8Array(r.buffer)));
                     g.push(r)
                 }
-                return t && (e = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, g, g.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                return t && (e = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, g, g.length)),
+                    ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigListStat
+                    ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

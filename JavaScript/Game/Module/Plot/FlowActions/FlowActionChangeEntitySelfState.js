@@ -22,7 +22,8 @@ class FlowActionChangeEntitySelfState extends FlowActionBase_1.FlowActionBase {
                 return
         }
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(a);
-        t?.IsInit && e && LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(t), e, "ShowInPlotSequence")
+        t?.IsInit && e && LevelGeneralCommons_1.LevelGeneralCommons.PrechangeStateTag(ModelManager_1
+            .ModelManager.CreatureModel.GetPbDataIdByEntity(t), e, "ShowInPlotSequence")
     }
 }
 exports.FlowActionChangeEntitySelfState = FlowActionChangeEntitySelfState;

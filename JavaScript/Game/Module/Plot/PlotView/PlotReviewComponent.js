@@ -6,14 +6,16 @@ const InputManager_1 = require("../../../Ui/Input/InputManager");
 class PlotReviewComponent {
     constructor(t, s) {
         this.dce = !1, this.quc = void 0, this.xPC = !0, this.EnableReviewButton = s => {
-            if (this.dce !== s) {
-                this.dce = s;
-                let t = this.dce;
-                t && InputManager_1.InputManager.IsImmersiveMouseModeEnabled() && (t = this.xPC), this.Ouc.SetUIActive(t)
-            }
-        }, this.Guc = () => {
-            this.dce && this.NTt?.()
-        }, this.quc = t, this.Ouc = t.RootUIComp, this.NTt = s, this.quc.OnClickCallBack.Bind(this.Guc), this.dce = !1
+                if (this.dce !== s) {
+                    this.dce = s;
+                    let t = this.dce;
+                    t && InputManager_1.InputManager.IsImmersiveMouseModeEnabled() && (t = this.xPC), this.Ouc
+                        .SetUIActive(t)
+                }
+            }, this.Guc = () => {
+                this.dce && this.NTt?.()
+            }, this.quc = t, this.Ouc = t.RootUIComp, this.NTt = s, this.quc.OnClickCallBack.Bind(this.Guc), this
+            .dce = !1
     }
     OnClear() {
         this.dce = !1, this.NTt = void 0, this.quc?.OnClickCallBack.Unbind()

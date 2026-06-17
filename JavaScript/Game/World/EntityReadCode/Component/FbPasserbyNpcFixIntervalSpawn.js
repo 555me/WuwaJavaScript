@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbPasserbyNpcFixIntervalSpawn = void 0;
 class FbPasserbyNpcFixIntervalSpawn {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.DQh = !1, this.BQh = 0, this.qQh = !1, this.kQh = 0, this.W6h = !1, this.e6o = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.DQh = !1, this.BQh = 0, this.qQh = !1, this
+            .kQh = 0, this.W6h = !1, this.e6o = 0
     }
     static Create(t) {
         if (t) return new FbPasserbyNpcFixIntervalSpawn(t)

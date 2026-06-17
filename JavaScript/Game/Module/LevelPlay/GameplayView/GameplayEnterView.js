@@ -33,7 +33,10 @@ class GameplayEnterView extends UiViewBase_1.UiViewBase {
     }
     Tpi() {
         var e, i = this.OpenParam;
-        i && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById(i.InfoId ?? ""), i = PublicUtil_1.PublicUtil.GetConfigTextByKey(i.TitleId ?? ""), this.GetText(0).SetText(e ?? ""), this.GetText(1).SetText(i))
+        i && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById(i.InfoId ?? ""), i = PublicUtil_1
+            .PublicUtil.GetConfigTextByKey(i.TitleId ?? ""), this.GetText(0)
+            .SetText(e ?? ""), this.GetText(1)
+            .SetText(i))
     }
     OnAfterPlayStartSequence() {
         this.Rbt()

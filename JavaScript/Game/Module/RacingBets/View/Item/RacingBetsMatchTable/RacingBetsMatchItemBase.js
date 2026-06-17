@@ -9,7 +9,8 @@ class RacingBetsMatchItemBase extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.DangoLayout = void 0, this.UiLevelSequence = void 0
     }
     OnBeforeCreate() {
-        this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiLevelSequence)
+        this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this
+            .UiLevelSequence)
     }
     PlayAnim() {
         this.UiLevelSequence?.PlaySequence("Start"), this.DangoLayout?.PlayGridAnim()

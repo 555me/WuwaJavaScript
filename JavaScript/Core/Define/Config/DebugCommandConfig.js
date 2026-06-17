@@ -26,7 +26,8 @@ class DebugCommandConfig {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsDebugCommandConfig(t, e) {
-        return (e || new DebugCommandConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new DebugCommandConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -42,7 +43,8 @@ class DebugCommandConfig {
     paramgettarget(t, e) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, e) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     paramgettargetLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -58,7 +60,8 @@ class DebugCommandConfig {
     parameffect(t, e) {
         var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, e) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     parameffectLength() {
         var t = this.J7.__offset(this.z7, 12);

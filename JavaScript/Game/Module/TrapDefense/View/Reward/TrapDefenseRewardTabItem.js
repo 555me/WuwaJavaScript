@@ -36,7 +36,8 @@ class TrapDefenseRewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         }, this.a9u = e => {
             this.Pe && e !== this.Pe.Type && this.OnDeselected(!1)
         }, this.RId = () => {
-            this.Pe && this.GetItem(4)?.SetUIActive(this.Pe.HasRedDot())
+            this.Pe && this.GetItem(4)
+                ?.SetUIActive(this.Pe.HasRedDot())
         }
     }
     OnRegisterComponent() {
@@ -51,18 +52,25 @@ class TrapDefenseRewardTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.RegisterOnSelectRewardTypeChange(this.a9u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RedDotUpdateTrapDefenseLimitReward, this.RId)
+        ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.RegisterOnSelectRewardTypeChange(this.a9u),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RedDotUpdateTrapDefenseLimitReward, this.RId)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RedDotUpdateTrapDefenseLimitReward, this.RId), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.UnregisterOnSelectRewardTypeChange(this.a9u)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RedDotUpdateTrapDefenseLimitReward, this.RId),
+            ModelManager_1.ModelManager.TrapDefenseModel.ViewModelReward.UnregisterOnSelectRewardTypeChange(this
+                .a9u)
     }
     Refresh(e, t, r) {
-        e && (this.Pe = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.GetTitle()), this.GetText(2).SetText(e.GetProgressText()), this.GetTexture(3).SetUIActive(e.IsFinished()), this.GetItem(4).SetUIActive(e.HasRedDot()))
+        e && (this.Pe = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.GetTitle()), this.GetText(2)
+            .SetText(e.GetProgressText()), this.GetTexture(3)
+            .SetUIActive(e.IsFinished()), this.GetItem(4)
+            .SetUIActive(e.HasRedDot()))
     }
     OnSelected(e) {
         this.EUt(1, e);
         e = ModelManager_1.ModelManager.TrapDefenseModel;
-        e.ViewModelReward.CurSelectRewardType !== this.Pe.Type && e.ViewModelReward.SetCurSelectRewardType(this.Pe.Type)
+        e.ViewModelReward.CurSelectRewardType !== this.Pe.Type && e.ViewModelReward.SetCurSelectRewardType(this
+            .Pe.Type)
     }
     OnDeselected(e) {
         this.EUt(0, e)

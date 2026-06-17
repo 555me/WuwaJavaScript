@@ -45,13 +45,15 @@ class GuideGroup {
         return this.priority()
     }
     get PriorityBreakExclude() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.prioritybreakexcludeLength(), this.prioritybreakexclude, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.prioritybreakexcludeLength(), this.prioritybreakexclude,
+            this)
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsGuideGroup(t, i) {
-        return (i || new GuideGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new GuideGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -70,7 +72,9 @@ class GuideGroup {
     }
     stepArray() {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetMultiplatformstepAt(t) {
         return this.multiplatformstep(t)
@@ -85,7 +89,9 @@ class GuideGroup {
     }
     multiplatformstepArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     openlimitcondition() {
         var t = this.J7.__offset(this.z7, 10);
@@ -108,7 +114,9 @@ class GuideGroup {
     }
     limitrepeatArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDungeonidAt(t) {
         return this.dungeonid(t)
@@ -123,7 +131,9 @@ class GuideGroup {
     }
     dungeonidArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDungeonsetsAt(t) {
         return this.dungeonsets(t)
@@ -131,7 +141,8 @@ class GuideGroup {
     dungeonsets(t, i) {
         var s = this.J7.__offset(this.z7, 18),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     dungeonsetsLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -142,7 +153,8 @@ class GuideGroup {
     }
     dungeontypes(t, i) {
         var s = this.J7.__offset(this.z7, 20);
-        return s ? (i || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntPair_1.IntPair)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     dungeontypesLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -173,7 +185,9 @@ class GuideGroup {
     }
     prioritybreakexcludeArray() {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.GuideGroup = GuideGroup;

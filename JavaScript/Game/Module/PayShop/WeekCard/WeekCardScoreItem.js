@@ -16,7 +16,9 @@ class WeekCardScoreItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i = this.GetText(0);
-        i.SetUIActive(!StringUtils_1.StringUtils.IsEmpty(e.Tips)), StringUtils_1.StringUtils.IsEmpty(e.Tips) || LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Tips), this.GetText(1).SetText(e.Count.toString()), this.SetTextureByPath(e.IconPath, this.GetTexture(2))
+        i.SetUIActive(!StringUtils_1.StringUtils.IsEmpty(e.Tips)), StringUtils_1.StringUtils.IsEmpty(e.Tips) ||
+            LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Tips), this.GetText(1)
+            .SetText(e.Count.toString()), this.SetTextureByPath(e.IconPath, this.GetTexture(2))
     }
 }
 exports.WeekCardScoreItem = WeekCardScoreItem;

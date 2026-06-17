@@ -33,16 +33,23 @@ class InstanceDungeonMonsterView extends UiViewBase_1.UiViewBase {
             e = (this.yyn = e.InstanceId, e.InfoType);
         switch (e) {
             case 0:
-                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PrefabTextItem_3355612697_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "PrefabTextItem_2611535427_T");
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PrefabTextItem_3355612697_Text"),
+                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "PrefabTextItem_2611535427_T");
                 break;
             case 1:
-                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "WeeklyBossInfo_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "WeeklyBossInfo_Title")
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "WeeklyBossInfo_Text"), LguiUtil_1.LguiUtil
+                    .SetLocalTextNew(this.GetText(5), "WeeklyBossInfo_Title")
         }
-        this.GetText(0).ShowTextNew(ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.yyn).MonsterTips), this.H1i = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.j1i), this.Mli = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.jli)
+        this.GetText(0)
+            .ShowTextNew(ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.yyn)
+                .MonsterTips), this.H1i = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.j1i),
+            this.Mli = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.jli)
     }
     OnBeforeShow() {
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.yyn);
-        this.H1i.RefreshByData(e.MonsterPreview), 0 < e.RecommendElement?.length ? (this.GetItem(2)?.SetUIActive(!0), this.Mli.RefreshByData(e.RecommendElement)) : this.GetItem(2)?.SetUIActive(!1)
+        this.H1i.RefreshByData(e.MonsterPreview), 0 < e.RecommendElement?.length ? (this.GetItem(2)
+                ?.SetUIActive(!0), this.Mli.RefreshByData(e.RecommendElement)) : this.GetItem(2)
+            ?.SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.H1i.ClearChildren()

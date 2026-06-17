@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbPortalRenderConfig_1 = require("./FbPortalRenderConfig");
 class FbDynamicPortal {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.DKh = !1, this.BKh = void 0, this.qKh = !1, this.kKh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.DKh = !1, this.BKh = void 0, this.qKh = !1,
+            this.kKh = void 0
     }
     static Create(t) {
         if (t) return new FbDynamicPortal(t)
@@ -17,7 +18,8 @@ class FbDynamicPortal {
         return this.DKh || (this.DKh = !0, this.BKh = this.FbDataInternal.portalModel()), this.BKh
     }
     get RenderConfig() {
-        return this.qKh || (this.qKh = !0, this.kKh = FbPortalRenderConfig_1.FbPortalRenderConfig.Create(this.FbDataInternal.renderConfig())), this.kKh
+        return this.qKh || (this.qKh = !0, this.kKh = FbPortalRenderConfig_1.FbPortalRenderConfig.Create(this
+            .FbDataInternal.renderConfig())), this.kKh
     }
 }
 exports.FbDynamicPortal = FbDynamicPortal;

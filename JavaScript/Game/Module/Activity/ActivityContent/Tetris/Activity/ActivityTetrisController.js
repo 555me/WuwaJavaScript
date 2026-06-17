@@ -12,47 +12,52 @@ const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     ActivityTetrisData_1 = require("./ActivityTetrisData"),
     ActivityTetrisSubView_1 = require("./ActivityTetrisSubView");
 class ActivityTetrisController extends ActivityControllerBase_1.ActivityControllerBase {
-    OnOpenView(e) {}
-    OnRegisterNetEvent() {}
-    OnUnRegisterNetEvent() {}
-    OnGetActivityResource(e) {
-        return "UiItem_ActivityCube"
-    }
-    OnCreateSubPageComponent(e) {
-        return new ActivityTetrisSubView_1.ActivityTetrisSubView
-    }
-    OnCreateActivityData(e) {
-        return ActivityTetrisController.ActivityId = e.s5n, new ActivityTetrisData_1.ActivityTetrisData
-    }
-    static SendCompleteRequest(e, t) {
-        Net_1.Net.Call(21261, e, e => {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21250), t) && t()
-        })
-    }
-    static GetRedPointShow() {
-        var e = ActivityTetrisController.ActivityId,
-            e = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetAllGroupByActivityId(e);
-        if (e) {
-            var t = ActivityTetrisController.GetTetrisData();
-            if (t)
-                for (const r of e)
-                    if (t.CheckGroupRedPointShow(r.ChallengeIds)) return !0
+        OnOpenView(e) {}
+        OnRegisterNetEvent() {}
+        OnUnRegisterNetEvent() {}
+        OnGetActivityResource(e) {
+            return "UiItem_ActivityCube"
         }
-        return !1
-    }
-    static GetTetrisData() {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_TetrisActivity);
-        let t = void 0;
-        return t = e ? e[0] : t
-    }
-    static GetAllLevelSelectData() {
-        return ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetAllGroupByActivityId(ActivityTetrisController.ActivityId)
-    }
-    OnGetIsOpeningActivityRelativeView() {
-        return !1
-    }
-    async OnOpenSubView(e, t) {
-        return "TetrisSelectLevelView" === e ? !!await UiManager_1.UiManager.OpenViewAsync("TetrisSelectLevelView", 1) : Promise.resolve(!1)
-    }
-}(exports.ActivityTetrisController = ActivityTetrisController).ActivityId = 0;
+        OnCreateSubPageComponent(e) {
+            return new ActivityTetrisSubView_1.ActivityTetrisSubView
+        }
+        OnCreateActivityData(e) {
+            return ActivityTetrisController.ActivityId = e.s5n, new ActivityTetrisData_1.ActivityTetrisData
+        }
+        static SendCompleteRequest(e, t) {
+            Net_1.Net.Call(21261, e, e => {
+                e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder
+                    .ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21250), t) && t()
+            })
+        }
+        static GetRedPointShow() {
+            var e = ActivityTetrisController.ActivityId,
+                e = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetAllGroupByActivityId(e);
+            if (e) {
+                var t = ActivityTetrisController.GetTetrisData();
+                if (t)
+                    for (const r of e)
+                        if (t.CheckGroupRedPointShow(r.ChallengeIds)) return !0
+            }
+            return !1
+        }
+        static GetTetrisData() {
+            var e = ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks
+                .Proto_TetrisActivity);
+            let t = void 0;
+            return t = e ? e[0] : t
+        }
+        static GetAllLevelSelectData() {
+            return ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetAllGroupByActivityId(
+                ActivityTetrisController.ActivityId)
+        }
+        OnGetIsOpeningActivityRelativeView() {
+            return !1
+        }
+        async OnOpenSubView(e, t) {
+            return "TetrisSelectLevelView" === e ? !!await UiManager_1.UiManager.OpenViewAsync(
+                "TetrisSelectLevelView", 1) : Promise.resolve(!1)
+        }
+    }(exports.ActivityTetrisController = ActivityTetrisController)
+    .ActivityId = 0;
 //# sourceMappingURL=ActivityTetrisController.js.map

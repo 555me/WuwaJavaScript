@@ -11,10 +11,12 @@ class VariableMotion {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsVariableMotion(t, i) {
-        return (i || new VariableMotion).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new VariableMotion)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVariableMotion(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new VariableMotion).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new VariableMotion)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class VariableMotion {
         return t.endObject()
     }
     static createVariableMotion(t, i, e, a) {
-        return VariableMotion.startVariableMotion(t), VariableMotion.addType(t, i), VariableMotion.addAcceleration(t, e), VariableMotion.addMaxSpeed(t, a), VariableMotion.endVariableMotion(t)
+        return VariableMotion.startVariableMotion(t), VariableMotion.addType(t, i), VariableMotion.addAcceleration(
+            t, e), VariableMotion.addMaxSpeed(t, a), VariableMotion.endVariableMotion(t)
     }
 }
 exports.VariableMotion = VariableMotion;

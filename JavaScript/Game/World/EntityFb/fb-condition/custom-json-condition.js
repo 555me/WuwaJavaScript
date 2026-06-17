@@ -11,10 +11,12 @@ class CustomJsonCondition {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsCustomJsonCondition(t, o) {
-        return (o || new CustomJsonCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new CustomJsonCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCustomJsonCondition(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new CustomJsonCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new CustomJsonCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CustomJsonCondition {
         return t.endObject()
     }
     static createCustomJsonCondition(t, o, s, i) {
-        return CustomJsonCondition.startCustomJsonCondition(t), CustomJsonCondition.addType(t, o), CustomJsonCondition.addName(t, s), CustomJsonCondition.addJsonString(t, i), CustomJsonCondition.endCustomJsonCondition(t)
+        return CustomJsonCondition.startCustomJsonCondition(t), CustomJsonCondition.addType(t, o),
+            CustomJsonCondition.addName(t, s), CustomJsonCondition.addJsonString(t, i), CustomJsonCondition
+            .endCustomJsonCondition(t)
     }
 }
 exports.CustomJsonCondition = CustomJsonCondition;

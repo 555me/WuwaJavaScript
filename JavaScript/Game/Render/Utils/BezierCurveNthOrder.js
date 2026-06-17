@@ -20,14 +20,17 @@ class BezierCurveNthOrder {
         if (e < 0 || 1 < e) throw new Error("参数 t 必须在 [0, 1] 范围内");
         var i = this.uwe.map(t => Vector_1.Vector.Create(t.X, t.Y, 0));
         for (let r = 1; r <= this.Kwp; r++)
-            for (let t = 0; t <= this.Kwp - r; t++) i[t].X = (1 - e) * i[t].X + e * i[t + 1].X, i[t].Y = (1 - e) * i[t].Y + e * i[t + 1].Y;
+            for (let t = 0; t <= this.Kwp - r; t++) i[t].X = (1 - e) * i[t].X + e * i[t + 1].X, i[t].Y = (1 - e) *
+                i[t].Y + e * i[t + 1].Y;
         return i[0]
     }
     GetDerivative(t) {
         if (0 === this.Kwp) return Vector_1.Vector.Create(0, 0, 0);
         var r = [];
-        for (let t = 0; t < this.Kwp; t++) r.push(Vector_1.Vector.Create(this.Kwp * (this.uwe[t + 1].X - this.uwe[t].X), this.Kwp * (this.uwe[t + 1].Y - this.uwe[t].Y), 0));
-        return new BezierCurveNthOrder(r).GetPoint(t)
+        for (let t = 0; t < this.Kwp; t++) r.push(Vector_1.Vector.Create(this.Kwp * (this.uwe[t + 1].X - this.uwe[t]
+            .X), this.Kwp * (this.uwe[t + 1].Y - this.uwe[t].Y), 0));
+        return new BezierCurveNthOrder(r)
+            .GetPoint(t)
     }
     GetPoints(r = 100) {
         var e = [];
@@ -71,7 +74,9 @@ class BezierCurveNthOrder {
             t.CumulativeArcLengths[s] <= e ? i = s : h = s - 1
         }
         var o, a, r = i;
-        return r >= t.ParamSamples.length - 1 ? 1 : (a = t.CumulativeArcLengths[r], a = (o = t.CumulativeArcLengths[r + 1] - a) > ARC_LENGTH_SEGMENT_LENGTH_EPSILON ? (e - a) / o : 0, t.ParamSamples[r] + a * (t.ParamSamples[r + 1] - t.ParamSamples[r]))
+        return r >= t.ParamSamples.length - 1 ? 1 : (a = t.CumulativeArcLengths[r], a = (o = t.CumulativeArcLengths[
+            r + 1] - a) > ARC_LENGTH_SEGMENT_LENGTH_EPSILON ? (e - a) / o : 0, t.ParamSamples[r] + a * (t
+            .ParamSamples[r + 1] - t.ParamSamples[r]))
     }
 }
 exports.BezierCurveNthOrder = BezierCurveNthOrder;

@@ -45,7 +45,10 @@ function unionListToUnionTargetEntity(t, e, n) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.PlayerEntity = 1] = "PlayerEntity", t[t.SelfEntity = 2] = "SelfEntity", t[t.TargetEntity = 3] = "TargetEntity", t[t.TriggeredEntity = 4] = "TriggeredEntity", t[t.VehicleEntity = 5] = "VehicleEntity"
-}(UnionTargetEntity = exports.UnionTargetEntity || (exports.UnionTargetEntity = {})), exports.unionToUnionTargetEntity = unionToUnionTargetEntity, exports.unionListToUnionTargetEntity = unionListToUnionTargetEntity;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.PlayerEntity = 1] = "PlayerEntity", t[t.SelfEntity = 2] = "SelfEntity", t[t
+            .TargetEntity = 3] = "TargetEntity", t[t.TriggeredEntity = 4] = "TriggeredEntity", t[t.VehicleEntity = 5] =
+        "VehicleEntity"
+}(UnionTargetEntity = exports.UnionTargetEntity || (exports.UnionTargetEntity = {})), exports.unionToUnionTargetEntity =
+    unionToUnionTargetEntity, exports.unionListToUnionTargetEntity = unionListToUnionTargetEntity;
 //# sourceMappingURL=union-target-entity.js.map

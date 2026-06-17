@@ -17,21 +17,26 @@ const UE = require("ue"),
     GachaSelectionItem_1 = require("./GachaSelectionItem");
 class GachaSelectionView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Jjt = void 0, this.zjt = void 0, this.Zjt = void 0, this.eWt = void 0, this.tWt = () => {
-            GachaController_1.GachaController.GachaUsePoolRequest(this.Jjt.Id, this.iWt), UiManager_1.UiManager.CloseView("GachaSelectionView")
-        }, this.oWt = e => {
-            this.Jjt = e, this.rWt()
-        }, this.nWt = () => {
-            var e = new GachaSelectionItem_1.GachaSelectionItem;
-            return e.ToggleCallBack = this.sWt, e.CanToggleChange = this.Bpt, e
-        }, this.sWt = e => {
-            this.zjt?.GetGenericLayout()?.SelectGridProxy(e), this.aWt()
-        }, this.Bpt = e => {
-            return e !== this.zjt?.GetGenericLayout()?.GetSelectedGridIndex()
-        }
+        super(...arguments), this.Jjt = void 0, this.zjt = void 0, this.Zjt = void 0, this.eWt = void 0, this
+            .tWt = () => {
+                GachaController_1.GachaController.GachaUsePoolRequest(this.Jjt.Id, this.iWt), UiManager_1
+                    .UiManager.CloseView("GachaSelectionView")
+            }, this.oWt = e => {
+                this.Jjt = e, this.rWt()
+            }, this.nWt = () => {
+                var e = new GachaSelectionItem_1.GachaSelectionItem;
+                return e.ToggleCallBack = this.sWt, e.CanToggleChange = this.Bpt, e
+            }, this.sWt = e => {
+                this.zjt?.GetGenericLayout()
+                    ?.SelectGridProxy(e), this.aWt()
+            }, this.Bpt = e => {
+                return e !== this.zjt?.GetGenericLayout()
+                    ?.GetSelectedGridIndex()
+            }
     }
     get iWt() {
-        var e = this.zjt.GetGenericLayout().GetSelectedGridIndex();
+        var e = this.zjt.GetGenericLayout()
+            .GetSelectedGridIndex();
         return !this.Zjt || e < 0 || e >= this.Zjt.length ? 0 : this.Zjt[e].PoolInfo.Id
     }
     OnRegisterComponent() {
@@ -54,7 +59,10 @@ class GachaSelectionView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GachaSelectionViewRefresh, this.oWt)
     }
     async OnBeforeStartAsync() {
-        this.zjt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.nWt), this.eWt = new SmallItemGrid_1.SmallItemGrid, await this.eWt.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.Jjt = this.OpenParam.GachaInfo, this.rWt()
+        this.zjt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this
+            .nWt), this.eWt = new SmallItemGrid_1.SmallItemGrid, await this.eWt.CreateThenShowByActorAsync(this
+                .GetItem(3)
+                .GetOwner()), this.Jjt = this.OpenParam.GachaInfo, this.rWt()
     }
     _Wt() {
         if (this.Jjt) {
@@ -80,31 +88,39 @@ class GachaSelectionView extends UiViewBase_1.UiViewBase {
                 if (this.lWt()) {
                     const i = 0 < t ? t : this.Jjt.UsePoolId;
                     let e = 0;
-                    0 < i && (e = this.Zjt.findIndex(e => e.PoolInfo.Id === i)) < 0 && (e = 0), this.zjt.GetGenericLayout().SelectGridProxy(e), this.aWt()
+                    0 < i && (e = this.Zjt.findIndex(e => e.PoolInfo.Id === i)) < 0 && (e = 0), this.zjt
+                        .GetGenericLayout()
+                        .SelectGridProxy(e), this.aWt()
                 } else this.rWt()
             })
         }
     }
     aWt() {
-        var e = this.zjt.GetGenericLayout().GetSelectedGridIndex(),
+        var e = this.zjt.GetGenericLayout()
+            .GetSelectedGridIndex(),
             e = this.Zjt[e].PoolInfo.Id,
             i = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(e),
             t = i.ShowIdList[0],
             i = i.Type,
             s = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(i),
-            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), s.OptionalTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.OptionalDesc), ModelManager_1.ModelManager.GachaModel.IsRolePool(i)),
-            i = (s ? (i = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.Name), this.eWt.Apply({
-                Data: void 0,
-                Type: 2,
-                ItemConfigId: t
-            })) : (s = ConfigManager_1.ConfigManager.InventoryConfig.GetWeaponItemConfig(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.WeaponName), this.eWt.Apply({
-                Data: void 0,
-                Type: 4,
-                ItemConfigId: t
-            })), this.Jjt.UsePoolId),
+            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), s.OptionalTitle), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(1), s.OptionalDesc), ModelManager_1.ModelManager.GachaModel
+                .IsRolePool(i)),
+            i = (s ? (i = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(t), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(4), i.Name), this.eWt.Apply({
+                    Data: void 0,
+                    Type: 2,
+                    ItemConfigId: t
+                })) : (s = ConfigManager_1.ConfigManager.InventoryConfig.GetWeaponItemConfig(t), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(4), s.WeaponName), this.eWt.Apply({
+                    Data: void 0,
+                    Type: 4,
+                    ItemConfigId: t
+                })), this.Jjt.UsePoolId),
             s = i === e,
             t = s ? "Text_GachaOptionalText1_Text" : "Text_GachaOptionalText2_Text";
-        this.GetButton(5)?.SetSelfInteractive(!s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t)
+        this.GetButton(5)
+            ?.SetSelfInteractive(!s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t)
     }
 }
 exports.GachaSelectionView = GachaSelectionView;

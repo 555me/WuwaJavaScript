@@ -7,14 +7,17 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
 class TrapDefenseShopGoodsItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
         super(...arguments), this.uXc = void 0, this.hJs = () => {
-            !this.uXc || this.IsSelected || ModelManager_1.ModelManager.TrapDefenseModel.ViewModelShop.SelectGoods(this.uXc)
+            !this.uXc || this.IsSelected || ModelManager_1.ModelManager.TrapDefenseModel.ViewModelShop
+                .SelectGoods(this.uXc)
         }, this._Xc = e => {
             var t = this.GetItemGridExtendToggle();
-            e === this.uXc && 1 !== t.GetToggleState() && (this.IsSelected = !0, t.SetToggleState(1)), e !== this.uXc && 0 !== t.GetToggleState() && (this.IsSelected = !1, t.SetToggleStateForce(0))
+            e === this.uXc && 1 !== t.GetToggleState() && (this.IsSelected = !0, t.SetToggleState(1)), e !==
+                this.uXc && 0 !== t.GetToggleState() && (this.IsSelected = !1, t.SetToggleStateForce(0))
         }
     }
     OnStart() {
-        this.BindOnExtendToggleClicked(this.hJs), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelShop.AddOnSelectGoodsDelegate(this._Xc)
+        this.BindOnExtendToggleClicked(this.hJs), ModelManager_1.ModelManager.TrapDefenseModel.ViewModelShop
+            .AddOnSelectGoodsDelegate(this._Xc)
     }
     OnBeforeDestroy() {
         ModelManager_1.ModelManager.TrapDefenseModel.ViewModelShop.RemoveOnSelectGoodsDelegate(this._Xc)
@@ -24,7 +27,8 @@ class TrapDefenseShopGoodsItem extends LoopScrollMediumItemGrid_1.LoopScrollMedi
     }
     OnExtendToggleStateChanged(e) {
         var t = this.GetItemGridExtendToggle();
-        0 === e && this.IsSelected && t.SetToggleStateForce(1), 1 !== e || this.IsSelected || ModelManager_1.ModelManager.TrapDefenseModel.ViewModelShop.SelectGoods(this.uXc)
+        0 === e && this.IsSelected && t.SetToggleStateForce(1), 1 !== e || this.IsSelected || ModelManager_1
+            .ModelManager.TrapDefenseModel.ViewModelShop.SelectGoods(this.uXc)
     }
 }
 exports.TrapDefenseShopGoodsItem = TrapDefenseShopGoodsItem;

@@ -12,7 +12,8 @@ class RedDotFlagChallengeActivityLevelNewlyUnlocked extends RedDotBase_1.RedDotB
     }
     OnCheck(e) {
         var n, e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(e);
-        return !!e && !!(n = ModelManager_1.ModelManager.FlagChallengeModel?.GetFlagChallengeData(e.ActivityId)) && n.IsLevelNewlyUnlocked(e.Id)
+        return !!e && !!(n = ModelManager_1.ModelManager.FlagChallengeModel?.GetFlagChallengeData(e
+            .ActivityId)) && n.IsLevelNewlyUnlocked(e.Id)
     }
 }
 exports.RedDotFlagChallengeActivityLevelNewlyUnlocked = RedDotFlagChallengeActivityLevelNewlyUnlocked;

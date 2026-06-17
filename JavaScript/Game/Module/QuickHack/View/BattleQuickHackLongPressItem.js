@@ -35,7 +35,8 @@ class BattleQuickHackLongPressItem extends UiPanelBase_1.UiPanelBase {
     }
     cEo() {
         var s = this.Fl0 <= 0 ? 0 : this.CurrentPressTime >= this.Fl0 ? 1 : this.CurrentPressTime / this.Fl0;
-        this.GetTexture(0).SetFillAmount(s)
+        this.GetTexture(0)
+            .SetFillAmount(s)
     }
 }
 exports.BattleQuickHackLongPressItem = BattleQuickHackLongPressItem;

@@ -13,14 +13,17 @@ class PhysicsAngularLimit {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsPhysicsAngularLimit(t, i) {
-        return (i || new PhysicsAngularLimit).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PhysicsAngularLimit)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPhysicsAngularLimit(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PhysicsAngularLimit).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PhysicsAngularLimit)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     swing1MotionType() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_angular_constraint_motion_js_1.UnionAngularConstraintMotion.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_angular_constraint_motion_js_1
+            .UnionAngularConstraintMotion.NONE
     }
     swing1Motion(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -28,7 +31,8 @@ class PhysicsAngularLimit {
     }
     swing2MotionType() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_angular_constraint_motion_js_1.UnionAngularConstraintMotion.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_angular_constraint_motion_js_1
+            .UnionAngularConstraintMotion.NONE
     }
     swing2Motion(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
@@ -36,7 +40,8 @@ class PhysicsAngularLimit {
     }
     twistMotionType() {
         var t = this.bb.__offset(this.bb_pos, 12);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_angular_constraint_motion_js_1.UnionAngularConstraintMotion.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_angular_constraint_motion_js_1
+            .UnionAngularConstraintMotion.NONE
     }
     twistMotion(t) {
         var i = this.bb.__offset(this.bb_pos, 14);
@@ -44,7 +49,8 @@ class PhysicsAngularLimit {
     }
     angularRotationOffset(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startPhysicsAngularLimit(t) {
         t.startObject(7)

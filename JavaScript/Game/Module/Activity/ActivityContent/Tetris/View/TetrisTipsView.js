@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.TetrisTipsEndLessStartView = exports.TetrisTipsEndLessEndView = exports.TetrisTipsLoseView = exports.TetrisTipsTargetView = exports.TetrisTipsWinView = void 0;
+        value: !0
+    }), exports.TetrisTipsEndLessStartView = exports.TetrisTipsEndLessEndView = exports.TetrisTipsLoseView = exports
+    .TetrisTipsTargetView = exports.TetrisTipsWinView = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
@@ -46,7 +47,8 @@ class TetrisTipsTargetView extends TetrisTipsBaseView {
         ]
     }
     OnStart() {
-        super.OnStart(), this.pDe = this.OpenParam, this.KpC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.Xqe)
+        super.OnStart(), this.pDe = this.OpenParam, this.KpC = new GenericLayout_1.GenericLayout(this
+            .GetHorizontalLayout(0), this.Xqe)
     }
     OnBeforeShow() {
         this.bl()
@@ -54,7 +56,8 @@ class TetrisTipsTargetView extends TetrisTipsBaseView {
     bl() {
         var e, i, s = [];
         for ([e, i] of this.pDe) s.push({
-            Icon: ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGemConfig(e).TargetIconPath,
+            Icon: ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetGemConfig(e)
+                .TargetIconPath,
             Num: i,
             Tip: 0 === e ? "Tetristext_09" : "Tetristext_10"
         });
@@ -70,7 +73,8 @@ class TetrisTipsTargetGrid extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, i, s) {
-        this.SetSpriteByPath(e.Icon, this.GetSprite(0), !1), this.GetText(1).SetText(e.Num.toString())
+        this.SetSpriteByPath(e.Icon, this.GetSprite(0), !1), this.GetText(1)
+            .SetText(e.Num.toString())
     }
 }
 class TetrisTipsLoseView extends TetrisTipsBaseView {
@@ -93,7 +97,8 @@ class TetrisTipsEndLessEndView extends TetrisTipsBaseView {
         ]
     }
     OnStart() {
-        super.OnStart(), "number" == typeof this.OpenParam ? this.pDe = this.OpenParam : (this.pDe = this.OpenParam.Score, this.JHC = this.OpenParam.IsQuit)
+        super.OnStart(), "number" == typeof this.OpenParam ? this.pDe = this.OpenParam : (this.pDe = this.OpenParam
+            .Score, this.JHC = this.OpenParam.IsQuit)
     }
     OnBeforeShow() {
         this.bl()
@@ -102,10 +107,13 @@ class TetrisTipsEndLessEndView extends TetrisTipsBaseView {
         var e;
         this.JHC ? this.CloseMe(() => {
             UiManager_1.UiManager.CloseView("TetrisPlayView")
-        }) : (super.OnClose(), (e = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && e.OpenLoseConfirm())
+        }) : (super.OnClose(), (e = UiManager_1.UiManager.GetViewByName("TetrisPlayView")) && e
+        .OpenLoseConfirm())
     }
     bl() {
-        this.JHC && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_ChallengeFinish_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Tetristext_13", this.pDe.toString()), this.GetItem(2).SetUIActive(this.pDe > ControllerHolder_1.ControllerHolder.TetrisController.GetHighestScore())
+        this.JHC && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_ChallengeFinish_Text"), LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(0), "Tetristext_13", this.pDe.toString()), this.GetItem(2)
+            .SetUIActive(this.pDe > ControllerHolder_1.ControllerHolder.TetrisController.GetHighestScore())
     }
 }
 exports.TetrisTipsEndLessEndView = TetrisTipsEndLessEndView;
@@ -120,7 +128,9 @@ class TetrisTipsEndLessStartView extends TetrisTipsBaseView {
         this.bl()
     }
     bl() {
-        0 !== ModelManager_1.ModelManager.AchievementModel.GetAchievementData(ACHIEVEMENT_ID)?.GetFinishState() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Tetristext_16") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Tetristext_15")
+        0 !== ModelManager_1.ModelManager.AchievementModel.GetAchievementData(ACHIEVEMENT_ID)
+            ?.GetFinishState() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Tetristext_16") : LguiUtil_1
+            .LguiUtil.SetLocalTextNew(this.GetText(0), "Tetristext_15")
     }
 }
 exports.TetrisTipsEndLessStartView = TetrisTipsEndLessStartView;

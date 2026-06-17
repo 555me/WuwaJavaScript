@@ -11,10 +11,12 @@ class CheckFishingCageFillingRatio {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCheckFishingCageFillingRatio(i, t) {
-        return (t || new CheckFishingCageFillingRatio).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CheckFishingCageFillingRatio)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCheckFishingCageFillingRatio(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckFishingCageFillingRatio).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckFishingCageFillingRatio)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CheckFishingCageFillingRatio {
         return i.endObject()
     }
     static createCheckFishingCageFillingRatio(i, t, e, s) {
-        return CheckFishingCageFillingRatio.startCheckFishingCageFillingRatio(i), CheckFishingCageFillingRatio.addType(i, t), CheckFishingCageFillingRatio.addCompare(i, e), CheckFishingCageFillingRatio.addRatio(i, s), CheckFishingCageFillingRatio.endCheckFishingCageFillingRatio(i)
+        return CheckFishingCageFillingRatio.startCheckFishingCageFillingRatio(i), CheckFishingCageFillingRatio
+            .addType(i, t), CheckFishingCageFillingRatio.addCompare(i, e), CheckFishingCageFillingRatio.addRatio(i,
+                s), CheckFishingCageFillingRatio.endCheckFishingCageFillingRatio(i)
     }
 }
 exports.CheckFishingCageFillingRatio = CheckFishingCageFillingRatio;

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbEffectPlayerPos2 {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Kdh = !1, this.$dh = void 0, this.Z11 = !1, this.ec1 = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Kdh = !1, this.$dh = void 0, this.Z11 = !1,
+            this.ec1 = void 0
     }
     static Create(t) {
         if (t) return new FbEffectPlayerPos2(t)
@@ -14,7 +15,8 @@ class FbEffectPlayerPos2 {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Offset() {
-        return this.Kdh || (this.Kdh = !0, this.$dh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.offset())), this.$dh
+        return this.Kdh || (this.Kdh = !0, this.$dh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .offset())), this.$dh
     }
     get AttachSocket() {
         return this.Z11 || (this.Z11 = !0, this.ec1 = this.FbDataInternal.attachSocket()), this.ec1

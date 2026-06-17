@@ -28,10 +28,12 @@ class QuestReviewEntryData {
         return this.Lo.TimerDuration * TimeUtil_1.TimeUtil.InverseMillisecond
     }
     get IsFirstEntry() {
-        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewMainViewEntryAnim) ?? !0
+        return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewMainViewEntryAnim) ?? !0
     }
     set IsFirstEntry(e) {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.QuestReviewMainViewEntryAnim, e)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .QuestReviewMainViewEntryAnim, e)
     }
     UpdateByServerData(e) {
         this.X51 = e._J1 && !e.dJ1

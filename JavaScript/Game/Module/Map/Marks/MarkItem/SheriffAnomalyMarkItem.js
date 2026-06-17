@@ -24,10 +24,12 @@ class SheriffAnomalyMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     CheckCanShowViewInExtraUi() {
         var e = ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigByMarkId(this.MarkId),
             e = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(e.Id);
-        return 0 !== e.State && (5 !== e.State || !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SheriffHideCompletedMarkItem, !1))
+        return 0 !== e.State && (5 !== e.State || !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.SheriffHideCompletedMarkItem, !1))
     }
     IsTracking() {
-        return !ModelManager_1.ModelManager.MapModel.IsExtraUiMarkType(this.MapType, this.MarkType) && super.IsTracking()
+        return !ModelManager_1.ModelManager.MapModel.IsExtraUiMarkType(this.MapType, this.MarkType) && super
+            .IsTracking()
     }
 }
 exports.SheriffAnomalyMarkItem = SheriffAnomalyMarkItem;

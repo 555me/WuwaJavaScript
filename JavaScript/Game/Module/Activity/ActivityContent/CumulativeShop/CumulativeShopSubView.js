@@ -19,15 +19,16 @@ const UE = require("ue"),
     TIMEGAP = 1e3;
 class CumulativeShopSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.Oy1 = void 0, this.LNe = void 0, this.uxl = void 0, this.vVt = void 0, this.PayShopGoodsList = [], this.TDe = void 0, this.Ftl = "", this.CF1 = "", this.qy1 = () => {
-            UiManager_1.UiManager.OpenView("CumulativeShopTaskView")
-        }, this.sGe = () => {
-            return new PayShopItem_1.PayShopItem
-        }, this.GetProxyData = i => this.PayShopGoodsList[i], this.t3i = (i, e, t) => {
-            215 === e && this.vVt.RefreshAllGridProxies()
-        }, this.i3i = i => {
-            this.RefreshLoopScroll()
-        }
+        super(...arguments), this.Oy1 = void 0, this.LNe = void 0, this.uxl = void 0, this.vVt = void 0, this
+            .PayShopGoodsList = [], this.TDe = void 0, this.Ftl = "", this.CF1 = "", this.qy1 = () => {
+                UiManager_1.UiManager.OpenView("CumulativeShopTaskView")
+            }, this.sGe = () => {
+                return new PayShopItem_1.PayShopItem
+            }, this.GetProxyData = i => this.PayShopGoodsList[i], this.t3i = (i, e, t) => {
+                215 === e && this.vVt.RefreshAllGridProxies()
+            }, this.i3i = i => {
+                this.RefreshLoopScroll()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -48,23 +49,36 @@ class CumulativeShopSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     async OnBeforeStartAsync() {
         var i = this.GetItem(4),
-            i = (this.uxl = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.Oy1), await this.uxl.CreateThenShowByActorAsync(i.GetOwner()), this.uxl.FunctionButton.SetFunction(this.qy1), this.uxl.FunctionButton.SetLocalTextNew("LeiXiao_GetScore"), this.GetItem(0));
-        this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.sGe)
+            i = (this.uxl = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.Oy1), await this.uxl
+                .CreateThenShowByActorAsync(i.GetOwner()), this.uxl.FunctionButton.SetFunction(this.qy1), this
+                .uxl.FunctionButton.SetLocalTextNew("LeiXiao_GetScore"), this.GetItem(0));
+        this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(i
+            .GetOwner()), this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2),
+            this.GetItem(3)
+            .GetOwner(), this.sGe)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GoodsSoldOut, this.i3i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.t3i)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GoodsSoldOut, this.i3i), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.t3i)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GoodsSoldOut, this.i3i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.t3i)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GoodsSoldOut, this.i3i), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.t3i)
     }
     OnStart() {
-        this.Ftl = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("LeiXiao_GetScore_prompt") ?? "", this.CF1 = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("ActivityRemainingTime") ?? "", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "keyActivity_105100001_Desc"), this.LNe.SetActivityBaseData(this.Oy1), this.LNe.SetTitleByText(this.Oy1.GetTitle()), this.LNe.SetTimeTextVisible(!0);
-        var i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.Oy1.EndShowTime, this.CF1) ?? "";
+        this.Ftl = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("LeiXiao_GetScore_prompt") ?? "",
+            this.CF1 = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("ActivityRemainingTime") ??
+            "", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "keyActivity_105100001_Desc"), this.LNe
+            .SetActivityBaseData(this.Oy1), this.LNe.SetTitleByText(this.Oy1.GetTitle()), this.LNe
+            .SetTimeTextVisible(!0);
+        var i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.Oy1.EndShowTime, this.CF1) ??
+            "";
         this.LNe.SetTimeTextByText(i), this.RefreshLoopScroll(), this.FG1()
     }
     OnRefreshView() {
         var i = this.Oy1?.CurrencyId ?? 0,
-            e = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewCurrency, [i]), this.BNe(), this.GetTexture(6)),
+            e = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetActivityViewCurrency, [i]), this
+                .BNe(), this.GetTexture(6)),
             e = (0 < i && this.SetItemIcon(e, i), this.Oy1?.TotalScore ?? 0),
             i = this.GetText(7);
         LguiUtil_1.LguiUtil.SetLocalTextNew(i, "LeiXiao_AllScore", [e])
@@ -74,7 +88,10 @@ class CumulativeShopSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     RefreshLoopScroll() {
         var i = this.Oy1?.ShopId ?? 0;
-        this.PayShopGoodsList = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(i), this.vVt.ReloadProxyData(this.GetProxyData, this.PayShopGoodsList.length, !1), this.vVt.GetUiAnimController().Play()
+        this.PayShopGoodsList = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(i), this.vVt
+            .ReloadProxyData(this.GetProxyData, this.PayShopGoodsList.length, !1), this.vVt
+            .GetUiAnimController()
+            .Play()
     }
     kot() {
         this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
@@ -89,12 +106,17 @@ class CumulativeShopSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     o3i() {
         this.LNe.SetTimeTextVisible(!0);
-        var i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.Oy1.EndShowTime, this.CF1) ?? "";
-        this.LNe.SetTimeTextByText(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DiscountShopTimerRefresh)
+        var i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.Oy1.EndShowTime, this.CF1) ??
+            "";
+        this.LNe.SetTimeTextByText(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .DiscountShopTimerRefresh)
     }
     FG1() {
         var i = this.Oy1.EndOpenTime;
-        i <= TimeUtil_1.TimeUtil.GetServerTime() ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "CumulativeShopOpenTimeEnd"), this.uxl.FunctionButton.SetEnableClick(!1)) : (i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i, this.Ftl), this.GetText(9).SetText(i))
+        i <= TimeUtil_1.TimeUtil.GetServerTime() ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9),
+            "CumulativeShopOpenTimeEnd"), this.uxl.FunctionButton.SetEnableClick(!1)) : (i = ModelManager_1
+            .ModelManager.ActivityModel.GetRemainTimeText(i, this.Ftl), this.GetText(9)
+            .SetText(i))
     }
     BNe() {
         var i = this.Oy1.GetAnyTaskRedDot();

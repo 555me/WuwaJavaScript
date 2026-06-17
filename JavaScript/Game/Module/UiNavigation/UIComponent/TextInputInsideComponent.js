@@ -11,7 +11,9 @@ class TextInputInsideComponent extends HotKeyComponent_1.HotKeyComponent {
     }
     OnRefreshSelfHotKeyState(e) {
         var t = this.GetBindButtonTag();
-        StringUtils_1.StringUtils.IsEmpty(t) || ((e = e.GetFocusListener()) && (e = UiNavigationNewController_1.UiNavigationNewController.GetFocusListenerInsideListenerByTag(e, t)) ? this.SetVisibleMode(2, e?.IsListenerActive() ?? !1) : this.SetVisibleMode(2, !1))
+        StringUtils_1.StringUtils.IsEmpty(t) || ((e = e.GetFocusListener()) && (e = UiNavigationNewController_1
+            .UiNavigationNewController.GetFocusListenerInsideListenerByTag(e, t)) ? this.SetVisibleMode(
+            2, e?.IsListenerActive() ?? !1) : this.SetVisibleMode(2, !1))
     }
 }
 exports.TextInputInsideComponent = TextInputInsideComponent;

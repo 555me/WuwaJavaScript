@@ -11,10 +11,12 @@ class CdRefreshRule {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCdRefreshRule(e, t) {
-        return (t || new CdRefreshRule).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CdRefreshRule)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCdRefreshRule(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CdRefreshRule).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CdRefreshRule)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CdRefreshRule {
         return e.endObject()
     }
     static createCdRefreshRule(e, t, s) {
-        return CdRefreshRule.startCdRefreshRule(e), CdRefreshRule.addType(e, t), CdRefreshRule.addCd(e, s), CdRefreshRule.endCdRefreshRule(e)
+        return CdRefreshRule.startCdRefreshRule(e), CdRefreshRule.addType(e, t), CdRefreshRule.addCd(e, s),
+            CdRefreshRule.endCdRefreshRule(e)
     }
 }
 exports.CdRefreshRule = CdRefreshRule;

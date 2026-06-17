@@ -20,7 +20,8 @@ class FlagChallengePrompt extends GenericPromptFloatTipsBase_1.GenericPromptFloa
     OnStart() {
         super.OnStart();
         [2, 3, 4, 5, 6].forEach(e => {
-            this.GetItem(e).SetUIActive(!1)
+            this.GetItem(e)
+                .SetUIActive(!1)
         });
         var e = this.OpenParam;
         this.udu(e.AreaId)
@@ -44,9 +45,12 @@ class FlagChallengePrompt extends GenericPromptFloatTipsBase_1.GenericPromptFloa
             case "MoraleArea5":
                 a = 6, r = 5
         }
-        this.GetItem(a).SetUIActive(!0);
+        this.GetItem(a)
+            .SetUIActive(!0);
         var s, e = ModelManager_1.ModelManager.FlagChallengeBattleModel;
-        r && e.IsInFlagChallengeDungeon && (s = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(e.ActivityId)) && (s = s.GetLevelAreaDataList(e.LevelId)?.find(e => e.Config.UiPos === r)) && (e.AreaId = s.Id)
+        r && e.IsInFlagChallengeDungeon && (s = ModelManager_1.ModelManager.FlagChallengeModel
+            .GetFlagChallengeData(e.ActivityId)) && (s = s.GetLevelAreaDataList(e.LevelId)
+            ?.find(e => e.Config.UiPos === r)) && (e.AreaId = s.Id)
     }
 }
 exports.FlagChallengePrompt = FlagChallengePrompt;

@@ -22,24 +22,28 @@ const UE = require("ue"),
     WuWuLogisticsRewardPreviewPanel_1 = require("./WuWuLogisticsRewardPreviewPanel");
 class WuWuLogisticsMissionView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.lqe = void 0, this.Cnp = void 0, this.pnp = void 0, this.vnp = void 0, this.ynp = void 0, this.Snp = 1, this.TickHandle = void 0, this.Xva = void 0, this.AIf = (i, t) => {
-            "Sequence_Switch" === t && (this.bnp(), this.wnp(), this.Pnp(), this.KTp())
-        }, this.Mnp = () => {
-            var i = new WuWuLogisticsPackItem_1.WuWuLogisticsPackItem;
-            return i.SetClickCallback(this.Enp), i
-        }, this.pZC = () => {
-            var i = new WuWuLogisticsMissionItem_1.WuWuLogisticsMissionItem;
-            return i.SetClickCallback(this.Inp), i
-        }, this.Tnp = () => new WuWuLogisticsInfoItem_1.WuWuLogisticsInfoItem, this.Enp = i => {
-            i !== this.Snp && (this.Snp = i, this.akp(i, !1), this.Lnp(), this.PlaySequence("Switch", () => {
-                this.hkp(!0)
-            }), this.Xva?.Play("Start"))
-        }, this.Inp = i => {
-            var t = this.Data?.GetTargetPackCanReceiveTaskIds(this.Snp);
-            t && 0 < t.length && ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController?.RequestTaskReward(t)
-        }, this.Rnp = () => {
-            this.Lnp(), this.bnp(), this.wnp(), this.Pnp(), this.KTp()
-        }
+        super(...arguments), this.Data = void 0, this.lqe = void 0, this.Cnp = void 0, this.pnp = void 0, this
+            .vnp = void 0, this.ynp = void 0, this.Snp = 1, this.TickHandle = void 0, this.Xva = void 0, this
+            .AIf = (i, t) => {
+                "Sequence_Switch" === t && (this.bnp(), this.wnp(), this.Pnp(), this.KTp())
+            }, this.Mnp = () => {
+                var i = new WuWuLogisticsPackItem_1.WuWuLogisticsPackItem;
+                return i.SetClickCallback(this.Enp), i
+            }, this.pZC = () => {
+                var i = new WuWuLogisticsMissionItem_1.WuWuLogisticsMissionItem;
+                return i.SetClickCallback(this.Inp), i
+            }, this.Tnp = () => new WuWuLogisticsInfoItem_1.WuWuLogisticsInfoItem, this.Enp = i => {
+                i !== this.Snp && (this.Snp = i, this.akp(i, !1), this.Lnp(), this.PlaySequence("Switch",
+            () => {
+                    this.hkp(!0)
+                }), this.Xva?.Play("Start"))
+            }, this.Inp = i => {
+                var t = this.Data?.GetTargetPackCanReceiveTaskIds(this.Snp);
+                t && 0 < t.length && ActivityControllerHolder_1.ActivityControllerHolder
+                    .WuWuLogisticsActivityController?.RequestTaskReward(t)
+            }, this.Rnp = () => {
+                this.Lnp(), this.bnp(), this.wnp(), this.Pnp(), this.KTp()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -60,14 +64,23 @@ class WuWuLogisticsMissionView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         this.ynp = new WuWuLogisticsRewardPreviewPanel_1.WuWuLogisticsRewardPreviewPanel;
-        var i = this.GetItem(9).GetOwner();
+        var i = this.GetItem(9)
+            .GetOwner();
         await this.ynp.CreateThenShowByActorAsync(i)
     }
     OnStart() {
-        this.zDn(), this.Cnp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Mnp), this.pnp = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.pZC), this.vnp = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.Tnp), this.Xva = this.GetVerticalLayout(12).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()), this.RootActor?.OnSequencePlayEvent.Bind(this.AIf)
+        this.zDn(), this.Cnp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Mnp), this
+            .pnp = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this
+            .pZC), this.vnp = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(
+                7), this.Tnp), this.Xva = this.GetVerticalLayout(12)
+            .GetOwner()
+            .GetComponentByClass(UE.UIInturnAnimController.StaticClass()), this.RootActor?.OnSequencePlayEvent
+            .Bind(this.AIf)
     }
     OnBeforeShow() {
-        this.Data = ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController.GetActivityData(), this.lqe?.SetTitle(this.Data?.GetTitle()), this.Snp = this.Data?.GetDefaultOpenPackCfgId(), this.Rnp(), this.Data?.SetFirstUnlockPack()
+        this.Data = ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController
+            .GetActivityData(), this.lqe?.SetTitle(this.Data?.GetTitle()), this.Snp = this.Data
+            ?.GetDefaultOpenPackCfgId(), this.Rnp(), this.Data?.SetFirstUnlockPack()
     }
     OnBeforeDestroy() {
         this.rfp()
@@ -83,7 +96,8 @@ class WuWuLogisticsMissionView extends UiViewBase_1.UiViewBase {
         i && (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(i), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
         }), this.lqe.SetHelpCallBack(() => {
-            this.Data && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.Data.LocalConfig.HelpId)
+            this.Data && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.Data
+                .LocalConfig.HelpId)
         }), this.lqe.SetCloseBtnActive(!0))
     }
     akp(t, e) {
@@ -108,14 +122,16 @@ class WuWuLogisticsMissionView extends UiViewBase_1.UiViewBase {
                     const r = [];
                     var t = this.Data.GetTaskPackById(this.Snp);
                     if (t) {
-                        var e = ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController?.GetActivityData();
+                        var e = ActivityControllerHolder_1.ActivityControllerHolder
+                            .WuWuLogisticsActivityController?.GetActivityData();
                         if (e) {
                             var s = TimeUtil_1.TimeUtil.GetServerTime();
-                            for (const o of i) o.UnlockTime * TimeUtil_1.TimeUtil.OneDaySeconds + e.BeginOpenTime <= s && r.push({
-                                CfgId: o.Id,
-                                IsToday: !1,
-                                Content: void 0
-                            });
+                            for (const o of i) o.UnlockTime * TimeUtil_1.TimeUtil.OneDaySeconds + e
+                                .BeginOpenTime <= s && r.push({
+                                    CfgId: o.Id,
+                                    IsToday: !1,
+                                    Content: void 0
+                                });
                             e.IsPackUnlocked(this.Snp) && r.push({
                                 CfgId: 0,
                                 IsToday: !1,
@@ -124,7 +140,8 @@ class WuWuLogisticsMissionView extends UiViewBase_1.UiViewBase {
                                 CfgId: 0,
                                 IsToday: !1,
                                 Content: "Express_Delivery_Finished"
-                            }), 0 < r.length && (r[r.length - 1].IsToday = !0), this.vnp?.RefreshByData(r, () => {
+                            }), 0 < r.length && (r[r.length - 1].IsToday = !0), this.vnp?.RefreshByData(r,
+                            () => {
                                 const i = this.vnp?.GetItemByIndex(r.length - 1);
                                 i && TimerSystem_1.GameplayTimerSystem.Delay(() => {
                                     this.vnp?.LateScrollTo(i)
@@ -153,12 +170,17 @@ class WuWuLogisticsMissionView extends UiViewBase_1.UiViewBase {
     bnp() {
         if (this.Data && 0 !== this.Snp && this.Data.GetTaskPackById(this.Snp)) {
             var t = this.Data.IsPackUnlocked(this.Snp);
-            if (this.GetScrollViewWithScrollbar(4).RootUIComp?.SetUIActive(t), this.GetItem(6).SetUIActive(!t), this.GetText(3).SetUIActive(t), this.GetScrollViewWithScrollbar(4).RootUIComp.SetUIActive(t), this.ofp(), t) {
+            if (this.GetScrollViewWithScrollbar(4)
+                .RootUIComp?.SetUIActive(t), this.GetItem(6)
+                .SetUIActive(!t), this.GetText(3)
+                .SetUIActive(t), this.GetScrollViewWithScrollbar(4)
+                .RootUIComp.SetUIActive(t), this.ofp(), t) {
                 var e = [],
                     t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetWeekTaskByWrapId(this.Snp);
                 if (t) {
                     let i = 0;
-                    for (const s of t) e.push(s.Id), this.Data.GetTaskById(s.Id)?.IsRewarded && i++;
+                    for (const s of t) e.push(s.Id), this.Data.GetTaskById(s.Id)
+                        ?.IsRewarded && i++;
                     this.yUp(i, t.length)
                 }
                 this.pnp?.RefreshByData(e)
@@ -168,7 +190,8 @@ class WuWuLogisticsMissionView extends UiViewBase_1.UiViewBase {
     yUp(i, t) {
         var e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Express_Delivery_Task_Progress"),
             e = StringUtils_1.StringUtils.Format(e, `<color=#ffa200>${i}</color>`, "" + t);
-        this.GetText(3)?.SetText(e)
+        this.GetText(3)
+            ?.SetText(e)
     }
     Pnp() {
         this.ynp?.SetPackConfigId(this.Snp, this.Data), this.ynp?.RefreshConfirmButtonRedPoint()
@@ -176,11 +199,15 @@ class WuWuLogisticsMissionView extends UiViewBase_1.UiViewBase {
     ofp() {
         this.rfp();
         var i, t, e = this.Data.GetTaskPackById(this.Snp);
-        e && (i = e.IsUnlock, t = this.Data.IsPackUnlocked(this.Snp), i && t || (i ? t || this.GetText(10)?.ShowTextNew("Express_Delivery_Delivered") : this.nfp(e.UnlockTime)))
+        e && (i = e.IsUnlock, t = this.Data.IsPackUnlocked(this.Snp), i && t || (i ? t || this.GetText(10)
+            ?.ShowTextNew("Express_Delivery_Delivered") : this.nfp(e.UnlockTime)))
     }
     sfp(i) {
         var t;
-        i - TimeUtil_1.TimeUtil.GetServerTime() <= 0 ? (this.Rnp(), this.rfp()) : (t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Activity_Anniversary2_04_Time"), (i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i, t)) && this.GetText(10)?.SetText(i))
+        i - TimeUtil_1.TimeUtil.GetServerTime() <= 0 ? (this.Rnp(), this.rfp()) : (t = ConfigManager_1
+            .ConfigManager.TextConfig.GetMultiTextByKey("Activity_Anniversary2_04_Time"), (i =
+                ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i, t)) && this.GetText(10)
+            ?.SetText(i))
     }
     nfp(i) {
         this.sfp(i), this.TickHandle = TimerSystem_1.GameplayTimerSystem.Forever(() => {

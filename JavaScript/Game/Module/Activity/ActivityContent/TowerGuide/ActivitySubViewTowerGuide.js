@@ -18,26 +18,34 @@ const UE = require("ue"),
     ActivityTowerGuideRewardGrid_1 = require("./ActivityTowerGuideRewardGrid");
 class ActivitySubViewTowerGuide extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.V3e = 0, this.ViewState = 0, this.H3e = void 0, this.mNe = void 0, this.dNe = !0, this.j3e = void 0, this.W3e = void 0, this.K3e = () => {
-            var e = new ActivityTowerGuideRewardGrid_1.ActivityTowerGuideRewardGrid;
-            return e.BindOnCanExecuteChange(() => !1), e.BindOnExtendToggleClicked(e => {
-                e = e.Data;
-                ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.Item[0].ItemId)
-            }), e
-        }, this.wNe = e => {
-            e === this.ActivityBaseData.Id && this.OnRefreshView()
-        }, this.X2e = () => {
-            RoleController_1.RoleController.OpenRoleMainView(1, 0, [this.V3e])
-        }, this.Q3e = () => {
-            2 === this.ActivityBaseData.GetTowerProgressState(1) && ActivityTowerGuideController_1.ActivityTowerGuideController.RequestTowerReward(1)
-        }, this.X3e = () => {
-            2 === this.ActivityBaseData.GetTowerProgressState(2) && ActivityTowerGuideController_1.ActivityTowerGuideController.RequestTowerReward(2)
-        }, this.$3e = () => {
-            var e;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? TowerController_1.TowerController.OpenTowerView() : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e)), ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(this.ActivityBaseData)
-        }, this.hhh = () => {
-            ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(this.ActivityBaseData.Id)
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.V3e = 0, this.ViewState = 0, this.H3e =
+            void 0, this.mNe = void 0, this.dNe = !0, this.j3e = void 0, this.W3e = void 0, this.K3e = () => {
+                var e = new ActivityTowerGuideRewardGrid_1.ActivityTowerGuideRewardGrid;
+                return e.BindOnCanExecuteChange(() => !1), e.BindOnExtendToggleClicked(e => {
+                    e = e.Data;
+                    ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.Item[0]
+                        .ItemId)
+                }), e
+            }, this.wNe = e => {
+                e === this.ActivityBaseData.Id && this.OnRefreshView()
+            }, this.X2e = () => {
+                RoleController_1.RoleController.OpenRoleMainView(1, 0, [this.V3e])
+            }, this.Q3e = () => {
+                2 === this.ActivityBaseData.GetTowerProgressState(1) && ActivityTowerGuideController_1
+                    .ActivityTowerGuideController.RequestTowerReward(1)
+            }, this.X3e = () => {
+                2 === this.ActivityBaseData.GetTowerProgressState(2) && ActivityTowerGuideController_1
+                    .ActivityTowerGuideController.RequestTowerReward(2)
+            }, this.$3e = () => {
+                var e;
+                this.ActivityBaseData.GetPreGuideQuestFinishState() ? TowerController_1.TowerController
+                    .OpenTowerView() : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1
+                        .UiManager.OpenView("QuestView", e)), ModelManager_1.ModelManager.ActivityModel
+                    .SendActivityViewJumpClickLogData(this.ActivityBaseData)
+            }, this.hhh = () => {
+                ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(this
+                    .ActivityBaseData.Id)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -76,7 +84,11 @@ class ActivitySubViewTowerGuide extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     OnSetData() {}
     async OnBeforeStartAsync() {
-        this.j3e = new TowerGuideProgress, await this.j3e.CreateByActorAsync(this.GetItem(4).GetOwner()), this.W3e = new TowerGuideProgress, await this.W3e.CreateByActorAsync(this.GetItem(10).GetOwner()), this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9), this.K3e), this.mNe = this.GetText(22)
+        this.j3e = new TowerGuideProgress, await this.j3e.CreateByActorAsync(this.GetItem(4)
+            .GetOwner()), this.W3e = new TowerGuideProgress, await this.W3e.CreateByActorAsync(this.GetItem(
+                10)
+            .GetOwner()), this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9), this
+            .K3e), this.mNe = this.GetText(22)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
@@ -95,31 +107,52 @@ class ActivitySubViewTowerGuide extends ActivitySubViewBase_1.ActivitySubViewBas
         this.fNe(), this.z3e(e)
     }
     Y3e() {
-        this.GetText(18).SetText(this.ActivityBaseData.GetTitle()), this.GetText(19).ShowTextNew(this.ActivityBaseData.LocalConfig.Desc)
+        this.GetText(18)
+            .SetText(this.ActivityBaseData.GetTitle()), this.GetText(19)
+            .ShowTextNew(this.ActivityBaseData.LocalConfig.Desc)
     }
     J3e() {
         this.V3e = this.ActivityBaseData.TrialRoleId;
         var e = this.ActivityBaseData.GetTrialRoleData();
-        e && this.GetText(17).SetText(e.GetName())
+        e && this.GetText(17)
+            .SetText(e.GetName())
     }
     z3e(e) {
         var i, t = 0 === (this.ViewState = e),
             s = 1 === e,
             e = 2 === e,
-            r = (this.GetItem(0).SetUIActive(t), this.GetItem(1).SetUIActive(t), this.GetItem(2).SetUIActive(t), this.GetItem(8).SetUIActive(t), this.GetItem(13).SetUIActive(t), this.GetButton(23).RootUIComp.SetUIActive(t), t && this.GetText(14).ShowTextNew(this.GetCurrentLockConditionText()), this.ActivityBaseData.GetTowerProgressState(1)),
+            r = (this.GetItem(0)
+                .SetUIActive(t), this.GetItem(1)
+                .SetUIActive(t), this.GetItem(2)
+                .SetUIActive(t), this.GetItem(8)
+                .SetUIActive(t), this.GetItem(13)
+                .SetUIActive(t), this.GetButton(23)
+                .RootUIComp.SetUIActive(t), t && this.GetText(14)
+                .ShowTextNew(this.GetCurrentLockConditionText()), this.ActivityBaseData.GetTowerProgressState(1)
+                ),
             h = this.ActivityBaseData.GetTowerProgressState(2);
-        if (this.Z3e(t, 2 === h), this.j3e.SetUiActive(1 === r), 1 === r && ([t, i] = this.ActivityBaseData.GetTowerProgress(1), this.j3e.Refresh(t, i)), this.GetItem(3).SetUIActive(3 === r), this.GetButton(6).RootUIComp.SetUIActive(2 === r), this.W3e.SetUiActive(1 === h), 1 === h && ([t, i] = this.ActivityBaseData.GetTowerProgress(2), this.W3e.Refresh(t, i)), this.GetItem(7).SetUIActive(3 === h), this.GetButton(11).RootUIComp.SetUIActive(2 === h), this.GetButton(12).RootUIComp.SetUIActive(s), s) {
+        if (this.Z3e(t, 2 === h), this.j3e.SetUiActive(1 === r), 1 === r && ([t, i] = this.ActivityBaseData
+                .GetTowerProgress(1), this.j3e.Refresh(t, i)), this.GetItem(3)
+            .SetUIActive(3 === r), this.GetButton(6)
+            .RootUIComp.SetUIActive(2 === r), this.W3e.SetUiActive(1 === h), 1 === h && ([t, i] = this
+                .ActivityBaseData.GetTowerProgress(2), this.W3e.Refresh(t, i)), this.GetItem(7)
+            .SetUIActive(3 === h), this.GetButton(11)
+            .RootUIComp.SetUIActive(2 === h), this.GetButton(12)
+            .RootUIComp.SetUIActive(s), s) {
             let e = "";
             r = this.ActivityBaseData.GetPreGuideQuestFinishState();
-            e = r ? "ReadyToFightText" : "JumpToQuestText", this.GetText(20).ShowTextNew(e)
+            e = r ? "ReadyToFightText" : "JumpToQuestText", this.GetText(20)
+                .ShowTextNew(e)
         }
-        this.GetItem(15).SetUIActive(e)
+        this.GetItem(15)
+            .SetUIActive(e)
     }
     OnTimer(e) {
         this.fNe()
     }
     pNe(e) {
-        this.dNe !== e && (this.dNe = e, this.GetItem(21).SetUIActive(e))
+        this.dNe !== e && (this.dNe = e, this.GetItem(21)
+            .SetUIActive(e))
     }
     fNe() {
         var [e, i] = this.GetTimeVisibleAndRemainTime();
@@ -153,7 +186,9 @@ class TowerGuideProgress extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e, i) {
-        this.GetText(0).SetText(e.toString()), this.GetText(1).SetText("/" + i.toString())
+        this.GetText(0)
+            .SetText(e.toString()), this.GetText(1)
+            .SetText("/" + i.toString())
     }
 }
 //# sourceMappingURL=ActivitySubViewTowerGuide.js.map

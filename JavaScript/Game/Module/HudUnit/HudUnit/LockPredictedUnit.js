@@ -28,10 +28,12 @@ class LockPredictedUnit extends HudUnitBase_1.HudUnitBase {
         this.hga()
     }
     async OnBeforeHideAsync() {
-        CLOSE_ANIM_TIME <= 0 || (this.Wti(), this.uat = new CustomPromise_1.CustomPromise, this._at = TimerSystem_1.TimerSystem.Delay(this.dat, CLOSE_ANIM_TIME), await this.uat.Promise)
+        CLOSE_ANIM_TIME <= 0 || (this.Wti(), this.uat = new CustomPromise_1.CustomPromise, this._at =
+            TimerSystem_1.TimerSystem.Delay(this.dat, CLOSE_ANIM_TIME), await this.uat.Promise)
     }
     OnBeforeDestroy() {
-        this._at && (TimerSystem_1.TimerSystem.Remove(this._at), this._at = void 0, this.uat.SetResult(), this.uat = void 0)
+        this._at && (TimerSystem_1.TimerSystem.Remove(this._at), this._at = void 0, this.uat.SetResult(), this
+            .uat = void 0)
     }
     Activate() {
         this.SetVisible(!0, 0)

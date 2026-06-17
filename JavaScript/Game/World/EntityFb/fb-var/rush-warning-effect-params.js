@@ -11,10 +11,12 @@ class RushWarningEffectParams {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsRushWarningEffectParams(t, s) {
-        return (s || new RushWarningEffectParams).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RushWarningEffectParams)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRushWarningEffectParams(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new RushWarningEffectParams).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new RushWarningEffectParams)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class RushWarningEffectParams {
         return t.endObject()
     }
     static createRushWarningEffectParams(t, s, a, r, i) {
-        return RushWarningEffectParams.startRushWarningEffectParams(t), RushWarningEffectParams.addType(t, s), RushWarningEffectParams.addLength(t, a), RushWarningEffectParams.addWidth(t, r), RushWarningEffectParams.addTime(t, i), RushWarningEffectParams.endRushWarningEffectParams(t)
+        return RushWarningEffectParams.startRushWarningEffectParams(t), RushWarningEffectParams.addType(t, s),
+            RushWarningEffectParams.addLength(t, a), RushWarningEffectParams.addWidth(t, r), RushWarningEffectParams
+            .addTime(t, i), RushWarningEffectParams.endRushWarningEffectParams(t)
     }
 }
 exports.RushWarningEffectParams = RushWarningEffectParams;

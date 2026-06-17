@@ -12,10 +12,12 @@ class ConnectorComponent {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsConnectorComponent(t, o) {
-        return (o || new ConnectorComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new ConnectorComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsConnectorComponent(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ConnectorComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ConnectorComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class ConnectorComponent {
         return t.endObject()
     }
     static createConnectorComponent(t, o, n, e) {
-        return ConnectorComponent.startConnectorComponent(t), ConnectorComponent.addDisabled(t, o), ConnectorComponent.addLogicTypeType(t, n), ConnectorComponent.addLogicType(t, e), ConnectorComponent.endConnectorComponent(t)
+        return ConnectorComponent.startConnectorComponent(t), ConnectorComponent.addDisabled(t, o),
+            ConnectorComponent.addLogicTypeType(t, n), ConnectorComponent.addLogicType(t, e), ConnectorComponent
+            .endConnectorComponent(t)
     }
 }
 exports.ConnectorComponent = ConnectorComponent;

@@ -27,22 +27,27 @@ class ShopBankInfo {
         return this.limitnum()
     }
     get OriginalPrice() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.originalpriceLength(), this.originalpriceKey, this.originalpriceValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.originalpriceLength(), this.originalpriceKey, this
+            .originalpriceValue, this)
     }
     originalpriceKey(t) {
-        return this.originalprice(t)?.key()
+        return this.originalprice(t)
+            ?.key()
     }
     originalpriceValue(t) {
-        return this.originalprice(t)?.value()
+        return this.originalprice(t)
+            ?.value()
     }
     get Price() {
         return GameUtils_1.GameUtils.ConvertToMap(this.priceLength(), this.priceKey, this.priceValue, this)
     }
     priceKey(t) {
-        return this.price(t)?.key()
+        return this.price(t)
+            ?.key()
     }
     priceValue(t) {
-        return this.price(t)?.value()
+        return this.price(t)
+            ?.value()
     }
     get Show() {
         return this.show()
@@ -54,7 +59,8 @@ class ShopBankInfo {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsShopBankInfo(t, i) {
-        return (i || new ShopBankInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ShopBankInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -85,7 +91,8 @@ class ShopBankInfo {
     }
     originalprice(t, i) {
         var r = this.J7.__offset(this.z7, 16);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     originalpriceLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -96,7 +103,8 @@ class ShopBankInfo {
     }
     price(t, i) {
         var r = this.J7.__offset(this.z7, 18);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     priceLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -109,7 +117,8 @@ class ShopBankInfo {
     label(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
 }
 exports.ShopBankInfo = ShopBankInfo;

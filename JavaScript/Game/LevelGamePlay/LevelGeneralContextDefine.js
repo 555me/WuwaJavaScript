@@ -1,7 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.InteractSecondConfirmContext = exports.CustomContext = exports.SplinePointArrivalContext = exports.CombinationContext = exports.ClientEventContext = exports.GeneralLogicTreeContext = exports.FlowActionContext = exports.PlotContext = exports.GmLevelActionContext = exports.GuaranteeContext = exports.TriggerContext = exports.InstanceDungeonContext = exports.LevelPlayContext = exports.QuestContext = exports.DynamicInteractContext = exports.EntityContext = exports.GeneralContext = void 0;
+        value: !0
+    }), exports.InteractSecondConfirmContext = exports.CustomContext = exports.SplinePointArrivalContext = exports
+    .CombinationContext = exports.ClientEventContext = exports.GeneralLogicTreeContext = exports.FlowActionContext =
+    exports.PlotContext = exports.GmLevelActionContext = exports.GuaranteeContext = exports.TriggerContext = exports
+    .InstanceDungeonContext = exports.LevelPlayContext = exports.QuestContext = exports.DynamicInteractContext = exports
+    .EntityContext = exports.GeneralContext = void 0;
 class GeneralContext {
     constructor() {
         this.Type = void 0, this.SubType = void 0, this.DUe = !1
@@ -12,7 +16,8 @@ class GeneralContext {
     static GetObj(t, e, n) {
         let s = void 0,
             r = GeneralContext.RUe.get(t);
-        return r || (r = [], GeneralContext.RUe.set(t, r)), 0 < r.length ? (s = r.pop()).DUe = !1 : s = new n, s.SubType = e, s
+        return r || (r = [], GeneralContext.RUe.set(t, r)), 0 < r.length ? (s = r.pop())
+            .DUe = !1 : s = new n, s.SubType = e, s
     }
     Release() {
         if (this.Reset(), !this.DUe) {
@@ -66,7 +71,8 @@ class GeneralContext {
     static ExtractContext(t, e) {
         return t.Type === e ? t : 11 === t.Type && t.GetContextByType(e) || void 0
     }
-}(exports.GeneralContext = GeneralContext).RUe = new Map;
+}(exports.GeneralContext = GeneralContext)
+.RUe = new Map;
 class EntityContext extends GeneralContext {
     constructor() {
         super(), this.EntityId = 0, this.ClientExecuteActions = !1, this.SequencePath = void 0, this.Type = 1
@@ -134,7 +140,8 @@ class InstanceDungeonContext extends GeneralContext {
 exports.InstanceDungeonContext = InstanceDungeonContext;
 class TriggerContext extends GeneralContext {
     constructor() {
-        super(), this.TriggerEntityId = 0, this.OtherEntityId = 0, this.TriggerType = 0, this.IsClientTrigger = !1, this.Type = 5
+        super(), this.TriggerEntityId = 0, this.OtherEntityId = 0, this.TriggerType = 0, this.IsClientTrigger = !1,
+            this.Type = 5
     }
     static Create(t = 0, e = 0, n, s, r) {
         n = GeneralContext.GetObj(5, n, TriggerContext);

@@ -16,7 +16,8 @@ class CharacterListModule extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.eGe = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.dke, this.GetItem(1).GetOwner())
+        this.eGe = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), this.dke, this.GetItem(1)
+            .GetOwner())
     }
     async RefreshByDataAsync(e) {
         await this.eGe?.RefreshByDataAsync(e)

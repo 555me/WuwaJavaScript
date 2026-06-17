@@ -11,10 +11,12 @@ class CustomJson {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsCustomJson(t, s) {
-        return (s || new CustomJson).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new CustomJson)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCustomJson(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CustomJson).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CustomJson)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     name(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CustomJson {
         return t.endObject()
     }
     static createCustomJson(t, s, o) {
-        return CustomJson.startCustomJson(t), CustomJson.addName(t, s), CustomJson.addJsonString(t, o), CustomJson.endCustomJson(t)
+        return CustomJson.startCustomJson(t), CustomJson.addName(t, s), CustomJson.addJsonString(t, o), CustomJson
+            .endCustomJson(t)
     }
 }
 exports.CustomJson = CustomJson;

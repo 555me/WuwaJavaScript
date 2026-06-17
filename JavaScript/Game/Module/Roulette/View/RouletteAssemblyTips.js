@@ -17,10 +17,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class RouletteAssemblyTips extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.Axt = void 0, this.hfo = void 0, this.lfo = void 0, this.bwf = void 0, this.XOe = () => {
-            var t = this.Pe.HelpId;
-            0 !== t && HelpController_1.HelpController.OpenHelpById(t)
-        }
+        super(...arguments), this.Pe = void 0, this.Axt = void 0, this.hfo = void 0, this.lfo = void 0, this
+            .bwf = void 0, this.XOe = () => {
+                var t = this.Pe.HelpId;
+                0 !== t && HelpController_1.HelpController.OpenHelpById(t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -50,7 +51,8 @@ class RouletteAssemblyTips extends UiPanelBase_1.UiPanelBase {
             e = (t.push(e), this.GetItem(11)),
             e = (this.lfo = new RouletteTipsItemPanel, this.lfo.CreateByActorAsync(e.GetOwner())),
             e = (t.push(e), this.GetItem(14)),
-            e = (this.bwf = new PhantomInteractRouletteTipsPanel_1.PhantomInteractRouletteTipsPanel, this.bwf.CreateByResourceIdAsync("UiItem_VisionEditExploring", e));
+            e = (this.bwf = new PhantomInteractRouletteTipsPanel_1.PhantomInteractRouletteTipsPanel, this.bwf
+                .CreateByResourceIdAsync("UiItem_VisionEditExploring", e));
         t.push(e), await Promise.all(t)
     }
     OnStart() {
@@ -58,17 +60,21 @@ class RouletteAssemblyTips extends UiPanelBase_1.UiPanelBase {
         this.Axt = new ItemTipsGetWay_1.TipsGetWayPanel(t)
     }
     OnBeforeDestroy() {
-        this.Axt && (this.Axt.Destroy(), this.Axt = void 0), this.hfo && (this.hfo.Destroy(), this.hfo = void 0), this.lfo && (this.lfo.Destroy(), this.lfo = void 0)
+        this.Axt && (this.Axt.Destroy(), this.Axt = void 0), this.hfo && (this.hfo.Destroy(), this.hfo =
+            void 0), this.lfo && (this.lfo.Destroy(), this.lfo = void 0)
     }
     Refresh(t) {
-        this.Pe = t, this.mGe(), this._fo(), this.WNe(), this.ufo(), this.Kbe(), this.cfo(), this.mfo(), this.dfo(), this.Cfo(), this.RefreshPhantomInteractEquipmentPanel()
+        this.Pe = t, this.mGe(), this._fo(), this.WNe(), this.ufo(), this.Kbe(), this.cfo(), this.mfo(), this
+            .dfo(), this.Cfo(), this.RefreshPhantomInteractEquipmentPanel()
     }
     mGe() {
-        this.GetText(3).ShowTextNew(this.Pe.Title)
+        this.GetText(3)
+            .ShowTextNew(this.Pe.Title)
     }
     _fo() {
         var t = this.Pe.HelpId;
-        this.GetButton(4).RootUIComp.SetUIActive(0 !== t)
+        this.GetButton(4)
+            .RootUIComp.SetUIActive(0 !== t)
     }
     WNe() {
         var t = this.GetTexture(0),
@@ -77,17 +83,22 @@ class RouletteAssemblyTips extends UiPanelBase_1.UiPanelBase {
     }
     ufo() {
         var t = "" !== this.Pe.TextMain && void 0 !== this.Pe.TextMain,
-            t = (this.GetText(5).SetUIActive(t), t && this.GetText(5).ShowTextNew(this.Pe.TextMain), "" !== this.Pe.TextSub && void 0 !== this.Pe.TextSub);
-        this.GetItem(6).SetUIActive(t), t && this.GetText(7).ShowTextNew(this.Pe.TextSub)
+            t = (this.GetText(5)
+                .SetUIActive(t), t && this.GetText(5)
+                .ShowTextNew(this.Pe.TextMain), "" !== this.Pe.TextSub && void 0 !== this.Pe.TextSub);
+        this.GetItem(6)
+            .SetUIActive(t), t && this.GetText(7)
+            .ShowTextNew(this.Pe.TextSub)
     }
     Kbe() {
         const t = this.GetTexture(2),
             e = (t.SetUIActive(!1), this.GetSprite(1));
         e.SetUIActive(!1), 2 === this.Pe.GridType ? this.SetItemIcon(t, this.Pe.GridId, void 0, () => {
             t.SetUIActive(!0)
-        }) : "" !== this.Pe.IconPath && (this.Pe.IsIconTexture ? this.SetTextureByPath(this.Pe.IconPath, t, void 0, () => {
-            t.SetUIActive(!0)
-        }) : this.SetSpriteByPath(this.Pe.IconPath, e, !1, void 0, () => {
+        }) : "" !== this.Pe.IconPath && (this.Pe.IsIconTexture ? this.SetTextureByPath(this.Pe.IconPath, t,
+            void 0, () => {
+                t.SetUIActive(!0)
+            }) : this.SetSpriteByPath(this.Pe.IconPath, e, !1, void 0, () => {
             e.SetUIActive(!0)
         }))
     }
@@ -97,7 +108,10 @@ class RouletteAssemblyTips extends UiPanelBase_1.UiPanelBase {
     }
     mfo() {
         var [t, e] = this.Pe.CanSetItemNum;
-        this.GetItem(12).SetUIActive(0 !== e), 0 !== e && (t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_CollectProgress_Text"), t.toString(), e.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "Explore_Count", t))
+        this.GetItem(12)
+            .SetUIActive(0 !== e), 0 !== e && (t = StringUtils_1.StringUtils.Format(MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew("Text_CollectProgress_Text"), t.toString(), e
+                .toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "Explore_Count", t))
     }
     dfo() {
         var t = this.Pe.NeedItemMap;
@@ -108,7 +122,9 @@ class RouletteAssemblyTips extends UiPanelBase_1.UiPanelBase {
                     e = {
                         ItemId: e,
                         NeedLock: !1,
-                        Text: StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_CollectProgress_Text"), i.toString(), t.toString())
+                        Text: StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang
+                            .GetLocalTextNew("Text_CollectProgress_Text"), i.toString(), t
+                            .toString())
                     };
                 s.push(e)
             }), this.hfo.RefreshItemPanel(s)
@@ -130,7 +146,8 @@ class RouletteAssemblyTips extends UiPanelBase_1.UiPanelBase {
         }
     }
     RefreshPhantomInteractEquipmentPanel() {
-        this.Pe?.ShowPhantomInteractEquipment ? (this.bwf.SetUiActive(!0), this.bwf.Refresh()) : this.bwf.SetUiActive(!1)
+        this.Pe?.ShowPhantomInteractEquipment ? (this.bwf.SetUiActive(!0), this.bwf.Refresh()) : this.bwf
+            .SetUiActive(!1)
     }
 }
 exports.RouletteAssemblyTips = RouletteAssemblyTips;
@@ -151,7 +168,8 @@ class RouletteTipsItemPanel extends UiPanelBase_1.UiPanelBase {
         this.s4e = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), this.W2e)
     }
     RefreshTitle(t) {
-        this.GetText(2).ShowTextNew(t)
+        this.GetText(2)
+            .ShowTextNew(t)
     }
     RefreshItemPanel(t) {
         this.s4e.RefreshByData(t)

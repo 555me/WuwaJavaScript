@@ -13,7 +13,8 @@ const UE = require("ue"),
 class GolemHackingGameTipsPopView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.GridList = [], this.TimerHandle = void 0, this.J2i = () => {
-            this.TimerHandle && (this.TimerHandle.Valid() && TimerSystem_1.TimerSystem.Remove(this.TimerHandle), this.TimerHandle = void 0), this.CloseMe()
+            this.TimerHandle && (this.TimerHandle.Valid() && TimerSystem_1.TimerSystem.Remove(this
+                .TimerHandle), this.TimerHandle = void 0), this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -27,7 +28,8 @@ class GolemHackingGameTipsPopView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetText(1)?.ShowTextNew("IntrusionProtocol_ReminderTips");
+        this.GetText(1)
+            ?.ShowTextNew("IntrusionProtocol_ReminderTips");
         var i = this.OpenParam,
             t = [],
             s = this.GetItem(3);
@@ -52,7 +54,10 @@ const PIXEL_OFFSET = 60,
     GRID_WIDTH = 135;
 class GolemHackingTipsPopGrid extends UiPanelBase_1.UiPanelBase {
     constructor(i) {
-        super(), this.Code = "", this.Index = 0, this.NextIndex = -1, this.Position = Vector_1.Vector.Create(0, 0, 0), this.Size = 0, this.$pt = void 0, this.EH1 = void 0, this.Code = i.Code, this.Index = i.Index, this.NextIndex = i.NextIndex, this.Position.X = i.PosX, this.Position.Y = i.PosY, this.Position.Z = i.PosZ, this.Size = i.Size
+        super(), this.Code = "", this.Index = 0, this.NextIndex = -1, this.Position = Vector_1.Vector.Create(0,
+                0, 0), this.Size = 0, this.$pt = void 0, this.EH1 = void 0, this.Code = i.Code, this.Index = i
+            .Index, this.NextIndex = i.NextIndex, this.Position.X = i.PosX, this.Position.Y = i.PosY, this
+            .Position.Z = i.PosZ, this.Size = i.Size
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -65,7 +70,9 @@ class GolemHackingTipsPopGrid extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.GetText(5)?.SetText(this.Code), this.GetRootItem().SetLGUISpaceAbsolutePosition(this.Position.ToUeVectorOld()), this.InitLine()
+        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.GetText(5)
+            ?.SetText(this.Code), this.GetRootItem()
+            .SetLGUISpaceAbsolutePosition(this.Position.ToUeVectorOld()), this.InitLine()
     }
     OnBeforeDestroy() {
         this.YN1(), this.$pt?.Clear(), this.$pt = void 0
@@ -76,12 +83,23 @@ class GolemHackingTipsPopGrid extends UiPanelBase_1.UiPanelBase {
     PlayAnim(i) {
         this.YN1();
         i *= INTERVAL_TIME;
-        0 == i ? this.$pt?.PlayOrReplaySequenceByName("Notice") : this.EH1 = TimerSystem_1.TimerSystem.Delay(() => {
-            this.$pt?.PlayOrReplaySequenceByName("Notice")
-        }, i)
+        0 == i ? this.$pt?.PlayOrReplaySequenceByName("Notice") : this.EH1 = TimerSystem_1.TimerSystem.Delay(
+        () => {
+                this.$pt?.PlayOrReplaySequenceByName("Notice")
+            }, i)
     }
     InitLine() {
-        var i, t, s; - 1 !== this.NextIndex && (s = this.Index % this.Size, i = Math.floor(this.Index / this.Size), t = this.NextIndex % this.Size, i = Math.floor(this.NextIndex / this.Size) - i, t = t - s, this.GetSprite(1)?.SetUIActive(0 < i), this.GetSprite(0)?.SetUIActive(i < 0), this.GetSprite(3)?.SetUIActive(0 < t), this.GetSprite(2)?.SetUIActive(t < 0), 0 < t ? (s = GRID_WIDTH * (t - 1) + PIXEL_OFFSET, this.GetSprite(3)?.SetWidth(s)) : t < 0 && (s = GRID_WIDTH * (-t - 1) + PIXEL_OFFSET, this.GetSprite(2)?.SetWidth(s)), 0 < i ? (t = GRID_WIDTH * (i - 1) + PIXEL_OFFSET, this.GetSprite(1)?.SetWidth(t)) : i < 0 && (s = GRID_WIDTH * (-i - 1) + PIXEL_OFFSET, this.GetSprite(0)?.SetWidth(s)))
+        var i, t, s; - 1 !== this.NextIndex && (s = this.Index % this.Size, i = Math.floor(this.Index / this
+                .Size), t = this.NextIndex % this.Size, i = Math.floor(this.NextIndex / this.Size) - i, t =
+            t - s, this.GetSprite(1)
+            ?.SetUIActive(0 < i), this.GetSprite(0)
+            ?.SetUIActive(i < 0), this.GetSprite(3)
+            ?.SetUIActive(0 < t), this.GetSprite(2)
+            ?.SetUIActive(t < 0), 0 < t ? (s = GRID_WIDTH * (t - 1) + PIXEL_OFFSET, this.GetSprite(3)
+                ?.SetWidth(s)) : t < 0 && (s = GRID_WIDTH * (-t - 1) + PIXEL_OFFSET, this.GetSprite(2)
+                ?.SetWidth(s)), 0 < i ? (t = GRID_WIDTH * (i - 1) + PIXEL_OFFSET, this.GetSprite(1)
+                ?.SetWidth(t)) : i < 0 && (s = GRID_WIDTH * (-i - 1) + PIXEL_OFFSET, this.GetSprite(0)
+                ?.SetWidth(s)))
     }
 }
 //# sourceMappingURL=GolemHackingGameTipsPopView.js.map

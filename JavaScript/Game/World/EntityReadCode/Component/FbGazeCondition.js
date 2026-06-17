@@ -14,7 +14,8 @@ class FbGazeCondition {
         return this.wGh || (this.wGh = !0, this.PGh = this.FbDataInternal.gazeInDistance()), this.PGh
     }
     get ScanRange() {
-        return this.UGh || (this.UGh = !0, this.DGh = FbConeTriggerShape_1.FbConeTriggerShape.Create(this.FbDataInternal.scanRange())), this.DGh
+        return this.UGh || (this.UGh = !0, this.DGh = FbConeTriggerShape_1.FbConeTriggerShape.Create(this
+            .FbDataInternal.scanRange())), this.DGh
     }
 }
 exports.FbGazeCondition = FbGazeCondition;

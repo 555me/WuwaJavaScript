@@ -12,10 +12,12 @@ class HideByRangeInFlow {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsHideByRangeInFlow(t, s) {
-        return (s || new HideByRangeInFlow).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new HideByRangeInFlow)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHideByRangeInFlow(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new HideByRangeInFlow).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new HideByRangeInFlow)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class HideByRangeInFlow {
     }
     center(t) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     radius() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -39,7 +42,9 @@ class HideByRangeInFlow {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     isCleanSimpleNpc() {
         var t = this.bb.__offset(this.bb_pos, 12);

@@ -18,7 +18,8 @@ class LevelEventSetSubLevelsVisible extends LevelGeneralBase_1.LevelEventBase {
             FinishCallback: () => {
                 this.FinishExecute(!0)
             }
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为.LevelEventSetSubLevelsVisible 参数不正确"))
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18,
+            "执行行为.LevelEventSetSubLevelsVisible 参数不正确"))
     }
 }
 exports.LevelEventSetSubLevelsVisible = LevelEventSetSubLevelsVisible;

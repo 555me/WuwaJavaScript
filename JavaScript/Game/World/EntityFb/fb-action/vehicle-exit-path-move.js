@@ -11,10 +11,12 @@ class VehicleExitPathMove {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsVehicleExitPathMove(t, e) {
-        return (e || new VehicleExitPathMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new VehicleExitPathMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVehicleExitPathMove(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VehicleExitPathMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VehicleExitPathMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class VehicleExitPathMove {
         return t.endObject()
     }
     static createVehicleExitPathMove(t, e) {
-        return VehicleExitPathMove.startVehicleExitPathMove(t), VehicleExitPathMove.addType(t, e), VehicleExitPathMove.endVehicleExitPathMove(t)
+        return VehicleExitPathMove.startVehicleExitPathMove(t), VehicleExitPathMove.addType(t, e),
+            VehicleExitPathMove.endVehicleExitPathMove(t)
     }
 }
 exports.VehicleExitPathMove = VehicleExitPathMove;

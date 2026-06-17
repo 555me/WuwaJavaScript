@@ -11,10 +11,13 @@ class RemovePreloadResourceTrialCharacter {
         return this.bb_pos = r, this.bb = e, this
     }
     static getRootAsRemovePreloadResourceTrialCharacter(r, e) {
-        return (e || new RemovePreloadResourceTrialCharacter).__init(r.readInt32(r.position()) + r.position(), r)
+        return (e || new RemovePreloadResourceTrialCharacter)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsRemovePreloadResourceTrialCharacter(r, e) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RemovePreloadResourceTrialCharacter).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new RemovePreloadResourceTrialCharacter)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     type(r) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class RemovePreloadResourceTrialCharacter {
     }
     characterGroupArray() {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + r), this.bb.__vector_len(this.bb_pos + r)) : void 0
+        return r ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + r), this.bb.__vector_len(this.bb_pos + r)) : void 0
     }
     static startRemovePreloadResourceTrialCharacter(r) {
         r.startObject(2)
@@ -53,7 +58,9 @@ class RemovePreloadResourceTrialCharacter {
         return r.endObject()
     }
     static createRemovePreloadResourceTrialCharacter(r, e, t) {
-        return RemovePreloadResourceTrialCharacter.startRemovePreloadResourceTrialCharacter(r), RemovePreloadResourceTrialCharacter.addType(r, e), RemovePreloadResourceTrialCharacter.addCharacterGroup(r, t), RemovePreloadResourceTrialCharacter.endRemovePreloadResourceTrialCharacter(r)
+        return RemovePreloadResourceTrialCharacter.startRemovePreloadResourceTrialCharacter(r),
+            RemovePreloadResourceTrialCharacter.addType(r, e), RemovePreloadResourceTrialCharacter
+            .addCharacterGroup(r, t), RemovePreloadResourceTrialCharacter.endRemovePreloadResourceTrialCharacter(r)
     }
 }
 exports.RemovePreloadResourceTrialCharacter = RemovePreloadResourceTrialCharacter;

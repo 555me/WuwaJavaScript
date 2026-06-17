@@ -15,13 +15,14 @@ const UE = require("ue"),
     DangoAbyssTagItem_1 = require("./DangoAbyssTagItem");
 class ItemTipsAbyssDangoComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubComponent {
     constructor(e) {
-        super(e), this.$8i = void 0, this.Yyc = void 0, this.ucc = void 0, this.pSc = void 0, this.vSc = void 0, this.L3a = e => {
-            this.Og(this.$8i)
-        }, this.tWt = () => {}, this.ySc = () => {
-            return new DangoAbyssTagItem_1.DangoAbyssTagItem
-        }, this.Bqe = () => {
-            return new RoleAttributeItem_1.RoleAttributeItem
-        }, this.CreateThenShowByResourceIdAsync("UiItem_TipsChipInfo", e)
+        super(e), this.$8i = void 0, this.Yyc = void 0, this.ucc = void 0, this.pSc = void 0, this.vSc = void 0,
+            this.L3a = e => {
+                this.Og(this.$8i)
+            }, this.tWt = () => {}, this.ySc = () => {
+                return new DangoAbyssTagItem_1.DangoAbyssTagItem
+            }, this.Bqe = () => {
+                return new RoleAttributeItem_1.RoleAttributeItem
+            }, this.CreateThenShowByResourceIdAsync("UiItem_TipsChipInfo", e)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -44,10 +45,17 @@ class ItemTipsAbyssDangoComponent extends ItemTipsBaseSubComponent_1.TipsBaseSub
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Yyc = new InActiveRedItem_1.InActiveRedItem, e.push(this.Yyc.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), this.ucc = new ButtonItem_1.ButtonItem, e.push(this.ucc.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.ucc.SetFunction(this.tWt), await Promise.all(e)
+        this.Yyc = new InActiveRedItem_1.InActiveRedItem, e.push(this.Yyc.CreateThenShowByActorAsync(this
+            .GetItem(8)
+            .GetOwner())), this.ucc = new ButtonItem_1.ButtonItem, e.push(this.ucc
+            .CreateThenShowByActorAsync(this.GetItem(7)
+                .GetOwner())), this.ucc.SetFunction(this.tWt), await Promise.all(e)
     }
     OnStart() {
-        this.pSc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Bqe, this.GetItem(2).GetOwner()), this.vSc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.ySc, this.GetItem(4).GetOwner())
+        this.pSc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.Bqe, this.GetItem(2)
+            .GetOwner()), this.vSc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.ySc,
+            this.GetItem(4)
+            .GetOwner())
     }
     Refresh(e) {
         var t = () => {
@@ -60,11 +68,13 @@ class ItemTipsAbyssDangoComponent extends ItemTipsBaseSubComponent_1.TipsBaseSub
         var t = ModelManager_1.ModelManager.DangoAbyssModel.GetPluginShowAttributeList(e.ConfigId),
             t = (this.fvt(t), ModelManager_1.ModelManager.DangoAbyssModel.GetPluginShowTagDataList(e.ConfigId)),
             t = (this.qSo(t), ModelManager_1.ModelManager.DangoAbyssModel.GetDangoItemConfig(e.ConfigId));
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.BgDescription), this.Zyc(e), this.P7e(e), this.ASc(e)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.BgDescription), this.Zyc(e), this.P7e(e), this
+            .ASc(e)
     }
     ASc(e) {
         e = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoItemLockState(e.IncId) ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(e)
+        this.GetExtendToggle(0)
+            .SetToggleState(e)
     }
     P7e(e) {
         var t = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoItemBelongId(e.IncId),

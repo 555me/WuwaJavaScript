@@ -14,7 +14,11 @@ class PhantomArenaAiManager {
     }
     async ExecuteAllOperation() {
         var e;
-        this.gWt.Empty || (e = this.gWt.Pop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "开始执行Npc操作", ["operationName", e.constructor.name]), await e.ExecuteAiOperation(this.BattleProxy), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "完成执行Npc操作", ["operationName", e.constructor.name]), this.ExecCount++, await this.ExecuteAllOperation())
+        this.gWt.Empty || (e = this.gWt.Pop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10,
+            "开始执行Npc操作", ["operationName", e.constructor.name]), await e.ExecuteAiOperation(this
+            .BattleProxy), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "完成执行Npc操作", [
+            "operationName", e.constructor.name
+        ]), this.ExecCount++, await this.ExecuteAllOperation())
     }
     ClearAllOperation() {
         this.gWt.Clear()

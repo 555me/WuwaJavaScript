@@ -15,7 +15,8 @@ class LauncherLogUploadHelper {
                 GetId: () => 0
             },
             LocalStorage: {
-                GetRecentlyLoginUid: () => LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.RecentlyLoginUID)
+                GetRecentlyLoginUid: () => LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1
+                    .ELauncherStorageGlobalKey.RecentlyLoginUID)
             },
             KuroSdkController: {
                 CanUseSdk: () => HotPatchKuroSdk_1.HotPatchKuroSdk.CanUseSdk()
@@ -26,7 +27,8 @@ class LauncherLogUploadHelper {
         }
     }
     static InitLogUpload() {
-        LauncherLogUpload_1.LauncherLogUpload.SetParams(LauncherLogUploadHelper.CreateParams()), LauncherLogUpload_1.LauncherLogUpload.Init()
+        LauncherLogUpload_1.LauncherLogUpload.SetParams(LauncherLogUploadHelper.CreateParams()), LauncherLogUpload_1
+            .LauncherLogUpload.Init()
     }
 }
 exports.LauncherLogUploadHelper = LauncherLogUploadHelper;

@@ -9,7 +9,8 @@ class UnionAnimalModelTypeHelper {
         if (e === fb_component_1.UnionAnimalModelType.MeshAnimalModel) return new fb_component_1.MeshAnimalModel
     }
     static ReadUnionAnimalModelType(e, n) {
-        return void 0 !== n && e === fb_component_1.UnionAnimalModelType.MeshAnimalModel ? FbMeshAnimalModel_1.FbMeshAnimalModel.Create(n) : void 0
+        return void 0 !== n && e === fb_component_1.UnionAnimalModelType.MeshAnimalModel ? FbMeshAnimalModel_1
+            .FbMeshAnimalModel.Create(n) : void 0
     }
 }
 exports.UnionAnimalModelTypeHelper = UnionAnimalModelTypeHelper;

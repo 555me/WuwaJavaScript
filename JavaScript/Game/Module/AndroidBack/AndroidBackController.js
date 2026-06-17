@@ -25,13 +25,23 @@ class AndroidBackController extends UiControllerBase_1.UiControllerBase {
         return Info_1.Info.IsMobilePlatform() && (this.IsLogOpen = !0), !0
     }
     static OnAddEvents() {
-        InputDistributeController_1.InputDistributeController.BindKey(InputMappingsDefine_1.keyMappings.AndroidBack, this.Tje)
+        InputDistributeController_1.InputDistributeController.BindKey(InputMappingsDefine_1.keyMappings
+            .AndroidBack, this.Tje)
     }
     static OnRemoveEvents() {
-        InputDistributeController_1.InputDistributeController.UnBindKey(InputMappingsDefine_1.keyMappings.AndroidBack, this.Tje)
+        InputDistributeController_1.InputDistributeController.UnBindKey(InputMappingsDefine_1.keyMappings
+            .AndroidBack, this.Tje)
     }
     static Lje() {
-        UiManager_1.UiManager.IsViewOpen("LoginView") ? (AndroidBackController.IsLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("AndroidBack", 10, "在登录界面"), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowExitGameConfirmBox()) : UiManager_1.UiManager.IsViewOpen("BattleView") ? ModelManager_1.ModelManager.LoadingModel.IsLoading ? AndroidBackController.IsLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("AndroidBack", 10, "loading界面打开") : (AndroidBackController.IsLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("AndroidBack", 10, "当前处于主界面并且不在loading界面"), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowReturnLoginConfirmBox()) : AndroidBackController.IsLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("AndroidBack", 10, "不在主界面")
+        UiManager_1.UiManager.IsViewOpen("LoginView") ? (AndroidBackController.IsLogOpen && Log_1.Log
+                .CheckInfo() && Log_1.Log.Info("AndroidBack", 10, "在登录界面"), ControllerHolder_1.ControllerHolder
+                .ConfirmBoxController.ShowExitGameConfirmBox()) : UiManager_1.UiManager.IsViewOpen(
+            "BattleView") ? ModelManager_1.ModelManager.LoadingModel.IsLoading ? AndroidBackController
+            .IsLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("AndroidBack", 10, "loading界面打开") : (
+                AndroidBackController.IsLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("AndroidBack", 10,
+                    "当前处于主界面并且不在loading界面"), ControllerHolder_1.ControllerHolder.ConfirmBoxController
+                .ShowReturnLoginConfirmBox()) : AndroidBackController.IsLogOpen && Log_1.Log.CheckInfo() &&
+            Log_1.Log.Info("AndroidBack", 10, "不在主界面")
     }
     static Dje(e) {
         var r = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor;
@@ -42,16 +52,36 @@ class AndroidBackController extends UiControllerBase_1.UiControllerBase {
     }
     static GmTestAndroidBack() {
         var e, r;
-        this.Rje ? this.Uje() : (e = ResourceSystem_1.ResourceSystem.Load("/Game/Aki/UI/UIResources/Common/Prefabs/UiItem_BackBtn1.UiItem_BackBtn1", UE.PrefabAsset, "Debug"), this.Rje = UE.LGUIBPLibrary.LoadPrefabWithAsset(GlobalData_1.GlobalData.World, e, UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Debug)), (e = this.Rje.GetComponentByClass(UE.UIItem.StaticClass())).SetDisplayName("GmTestAndroidBack"), e.SetAnchorAlign(2, 2), e.SetAnchorOffset(new UE.Vector2D(0, 0)), e = this.Rje.GetComponentByClass(UE.UIButtonComponent.StaticClass()), (r = this.Rje.GetComponentByClass(UE.UIAndroidBackComponent.StaticClass())) && this.Rje.K2_DestroyComponent(r), e.OnClickCallBack.Bind(() => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("AndroidBack", 10, "安卓返回点击"), InputDistributeController_1.InputDistributeController.InputKey(InputMappingsDefine_1.keyMappings.AndroidBack, !0), InputDistributeController_1.InputDistributeController.InputKey(InputMappingsDefine_1.keyMappings.AndroidBack, !1)
-        }), LguiUtil_1.LguiUtil.SetActorIsPermanent(this.Rje, !0, !0))
+        this.Rje ? this.Uje() : (e = ResourceSystem_1.ResourceSystem.Load(
+                "/Game/Aki/UI/UIResources/Common/Prefabs/UiItem_BackBtn1.UiItem_BackBtn1", UE.PrefabAsset,
+                "Debug"), this.Rje = UE.LGUIBPLibrary.LoadPrefabWithAsset(GlobalData_1.GlobalData.World, e,
+                UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Debug)), (e = this.Rje
+                .GetComponentByClass(UE.UIItem.StaticClass()))
+            .SetDisplayName("GmTestAndroidBack"), e.SetAnchorAlign(2, 2), e.SetAnchorOffset(new UE.Vector2D(
+                0, 0)), e = this.Rje.GetComponentByClass(UE.UIButtonComponent.StaticClass()), (r = this.Rje
+                .GetComponentByClass(UE.UIAndroidBackComponent.StaticClass())) && this.Rje
+            .K2_DestroyComponent(r), e.OnClickCallBack.Bind(() => {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("AndroidBack", 10, "安卓返回点击"),
+                    InputDistributeController_1.InputDistributeController.InputKey(InputMappingsDefine_1
+                        .keyMappings.AndroidBack, !0), InputDistributeController_1
+                    .InputDistributeController.InputKey(InputMappingsDefine_1.keyMappings.AndroidBack, !
+                        1)
+            }), LguiUtil_1.LguiUtil.SetActorIsPermanent(this.Rje, !0, !0))
     }
     static Uje() {
-        this.Rje.GetComponentByClass(UE.UIButtonComponent.StaticClass()).OnClickCallBack.Unbind(), this.Rje.K2_DestroyActor(), this.Rje = void 0
+        this.Rje.GetComponentByClass(UE.UIButtonComponent.StaticClass())
+            .OnClickCallBack.Unbind(), this.Rje.K2_DestroyActor(), this.Rje = void 0
     }
 }
-exports.AndroidBackController = AndroidBackController, (_a = AndroidBackController).IsLogOpen = !1, AndroidBackController.Tje = (e, r) => {
-    var i;
-    0 !== r && (AndroidBackController.IsLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("AndroidBack", 10, "安卓返回键触发"), UE.UIAndroidBackComponent.GetActiveAndroidBackComponentSize() <= 0 ? _a.Lje() : (r = UE.UIAndroidBackComponent.GetTopActiveAndroidBack(), AndroidBackController.IsLogOpen && (i = (0, puerts_1.$ref)(""), UE.LGUIBPLibrary.GetFullPathOfActor(GlobalData_1.GlobalData.World, r.GetOwner(), i), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AndroidBack", 10, "触发了关闭按钮", ["按钮的节点路径", (0, puerts_1.$unref)(i)]), _a.Dje(r)))
-}, AndroidBackController.Rje = void 0;
+exports.AndroidBackController = AndroidBackController, (_a = AndroidBackController)
+    .IsLogOpen = !1, AndroidBackController.Tje = (e, r) => {
+        var i;
+        0 !== r && (AndroidBackController.IsLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("AndroidBack", 10,
+            "安卓返回键触发"), UE.UIAndroidBackComponent.GetActiveAndroidBackComponentSize() <= 0 ? _a.Lje() : (r = UE
+            .UIAndroidBackComponent.GetTopActiveAndroidBack(), AndroidBackController.IsLogOpen && (i = (0,
+                puerts_1.$ref)(""), UE.LGUIBPLibrary.GetFullPathOfActor(GlobalData_1.GlobalData.World, r
+                .GetOwner(), i), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AndroidBack", 10, "触发了关闭按钮", [
+                "按钮的节点路径", (0, puerts_1.$unref)(i)
+            ]), _a.Dje(r)))
+    }, AndroidBackController.Rje = void 0;
 //# sourceMappingURL=AndroidBackController.js.map

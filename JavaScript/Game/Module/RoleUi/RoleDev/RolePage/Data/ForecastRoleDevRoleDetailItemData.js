@@ -52,7 +52,8 @@ class ForecastRoleDevRoleDetailItemData {
     }
     J7d(e) {
         return e.sort((e, t) => {
-            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
+            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), t =
+                ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
             return (e?.QualityId ?? 0) - (t?.QualityId ?? 0)
         })
     }
@@ -76,10 +77,11 @@ class ForecastRoleDevRoleDetailItemData {
     }
     z7d(e, t, r, a) {
         var i;
-        t <= a || (e = e[e.length - 1], i = ModelManager_1.ModelManager.RoleModel.GetRoleExpItemExp(e.ItemId), t = Math.ceil((t - a) / i), r.push({
-            ItemId: e.ItemId,
-            RequiredCount: t
-        }))
+        t <= a || (e = e[e.length - 1], i = ModelManager_1.ModelManager.RoleModel.GetRoleExpItemExp(e.ItemId), t =
+            Math.ceil((t - a) / i), r.push({
+                ItemId: e.ItemId,
+                RequiredCount: t
+            }))
     }
     K7d(e) {
         var t = [];

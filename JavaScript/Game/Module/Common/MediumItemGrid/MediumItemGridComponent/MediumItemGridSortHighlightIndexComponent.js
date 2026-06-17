@@ -14,7 +14,8 @@ class MediumItemGridSortHighlightIndexComponent extends MediumItemGridComponent_
         return "UiItem_ItemSortNumYellow"
     }
     OnRefresh(e) {
-        void 0 === e || 0 === e ? this.SetActive(!1) : (this.GetText(0).SetText(e.toString()), this.SetActive(!0))
+        void 0 === e || 0 === e ? this.SetActive(!1) : (this.GetText(0)
+            .SetText(e.toString()), this.SetActive(!0))
     }
 }
 exports.MediumItemGridSortHighlightIndexComponent = MediumItemGridSortHighlightIndexComponent;

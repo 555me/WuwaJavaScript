@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbHoldingTrackTarget = void 0;
 class FbHoldingTrackTarget {
     constructor(t) {
-        this.FbDataInternal = t, this.xEh = !1, this.REh = void 0, this.T2h = !1, this.b2h = 0, this.a_h = !1, this.I9o = 0
+        this.FbDataInternal = t, this.xEh = !1, this.REh = void 0, this.T2h = !1, this.b2h = 0, this.a_h = !1, this
+            .I9o = 0
     }
     static Create(t) {
         if (t) return new FbHoldingTrackTarget(t)

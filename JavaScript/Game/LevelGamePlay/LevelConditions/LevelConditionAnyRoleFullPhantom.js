@@ -11,7 +11,8 @@ class LevelConditionAnyRoleFullPhantom extends LevelGeneralBase_1.LevelCondition
         if (!e) return !1;
         var n = "TRUE" === e;
         for (const a of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0))
-            if (!ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(a.GetConfigId)?.CheckHasEmpty()) return n;
+            if (!ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(a.GetConfigId)
+                ?.CheckHasEmpty()) return n;
         return !n
     }
 }

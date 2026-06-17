@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbHideSpecifyEntityGroup = void 0;
 class FbHideSpecifyEntityGroup {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.V1h = !1, this.j1h = void 0, this.R9_ = !1, this.A9_ = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.V1h = !1, this.j1h = void 0, this.R9_ = !1,
+            this.A9_ = !1
     }
     static Create(t) {
         if (t) return new FbHideSpecifyEntityGroup(t)

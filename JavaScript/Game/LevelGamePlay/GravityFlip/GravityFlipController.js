@@ -15,10 +15,12 @@ class GravityFlipController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), this.PY_ = e
     }
     static CancelWaitTeleport() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TeleportComplete, this.Ilt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt), this.PY_?.(3)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TeleportComplete, this.Ilt) && EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt), this.PY_?.(3)
     }
 }
-exports.GravityFlipController = GravityFlipController, (_a = GravityFlipController).PY_ = void 0, GravityFlipController.Ilt = () => {
-    EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, _a.Ilt), _a.PY_?.(3)
-};
+exports.GravityFlipController = GravityFlipController, (_a = GravityFlipController)
+    .PY_ = void 0, GravityFlipController.Ilt = () => {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, _a.Ilt), _a.PY_?.(3)
+    };
 //# sourceMappingURL=GravityFlipController.js.map

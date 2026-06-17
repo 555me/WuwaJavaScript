@@ -21,13 +21,16 @@ class FightPhotoOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, i, e) {
-        this.Pe = t, this.SetTextureByPath(t.Picture, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name)
+        this.Pe = t, this.SetTextureByPath(t.Picture, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(
+            this.GetText(2), t.Name)
     }
     OnSelected(t) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(1)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(1)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(0)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(0)
     }
     GetKey(t, i) {
         return t.Id

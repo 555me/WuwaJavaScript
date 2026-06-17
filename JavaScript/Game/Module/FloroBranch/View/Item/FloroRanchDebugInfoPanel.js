@@ -30,17 +30,21 @@ class FloroRanchDebugInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.InitItem)
+        this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this
+            .GetItem(2)
+            .GetOwner(), this.InitItem)
     }
     async OnBeforeShowAsyncImplement() {
         var e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActionInfoList;
         await this.LoopScrollView.RefreshByDataAsync(e), this.LoopScrollView.ScrollToGridIndex(e.length - 1)
     }
     OnBeforeShow() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFloroRanchDebugInfoRefresh, this.OnDebugInfoRefresh)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFloroRanchDebugInfoRefresh, this
+            .OnDebugInfoRefresh)
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFloroRanchDebugInfoRefresh, this.OnDebugInfoRefresh)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFloroRanchDebugInfoRefresh, this
+            .OnDebugInfoRefresh)
     }
 }
 exports.FloroRanchDebugInfoPanel = FloroRanchDebugInfoPanel;

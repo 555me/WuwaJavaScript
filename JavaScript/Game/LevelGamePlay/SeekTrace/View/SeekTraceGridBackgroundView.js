@@ -8,7 +8,8 @@ class SeekTraceGridBackgroundView extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0
     }
     Refresh(e, s, r) {
-        e || this.GetRootItem().SetAlpha(0)
+        e || this.GetRootItem()
+            .SetAlpha(0)
     }
     Clear() {}
     OnSelected(e) {}

@@ -16,11 +16,12 @@ const UE = require("ue"),
     BabelTowerController_1 = require("./BabelTowerController");
 class BabelTowerHardLevelChoseItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.gQl = !1, this.dEc = !1, this.yq = 0, this.tFe = void 0, this.OnClickButtonCallBack = void 0, this.fbc = void 0, this.nqe = e => {
-            this.gQl && this.OnClickButtonCallBack?.(this.yq), this.fbc.StopCurrentSequence()
-        }, this.ifc = e => {
-            UiManager_1.UiManager.OpenView("BabelTowerResetView", this.yq)
-        }, this.nFe = () => new RoleItem
+        super(...arguments), this.gQl = !1, this.dEc = !1, this.yq = 0, this.tFe = void 0, this
+            .OnClickButtonCallBack = void 0, this.fbc = void 0, this.nqe = e => {
+                this.gQl && this.OnClickButtonCallBack?.(this.yq), this.fbc.StopCurrentSequence()
+            }, this.ifc = e => {
+                UiManager_1.UiManager.OpenView("BabelTowerResetView", this.yq)
+            }, this.nFe = () => new RoleItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -50,31 +51,59 @@ class BabelTowerHardLevelChoseItem extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     OnStart() {
-        this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.nFe), this.fbc = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.nFe), this.fbc =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(e, t, i) {
-        this.GetText(2).SetText(i + 1 + ""), this.yq = e.ELl;
-        var i = BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetLevelPassTime(e.ELl),
+        this.GetText(2)
+            .SetText(i + 1 + ""), this.yq = e.ELl;
+        var i = BabelTowerController_1.BabelTowerController.GetBabelTowerData()
+            .GetLevelPassTime(e.ELl),
             s = e.dMs;
-        this.GetItem(9).SetUIActive(!1), this.GetItem(10).SetUIActive(!1);
+        this.GetItem(9)
+            .SetUIActive(!1), this.GetItem(10)
+            .SetUIActive(!1);
         let r = 1;
         for (const h of e.Dt1) {
             const o = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerBuff(h);
-            1 === r && (this.GetItem(9).SetUIActive(!0), this.SetTextureByPath(o.Texture, this.GetTexture(15))), 2 === r && (this.GetItem(10).SetUIActive(!0), this.SetTextureByPath(o.Texture, this.GetTexture(16))), r++
+            1 === r && (this.GetItem(9)
+                .SetUIActive(!0), this.SetTextureByPath(o.Texture, this.GetTexture(15))), 2 === r && (this
+                .GetItem(10)
+                .SetUIActive(!0), this.SetTextureByPath(o.Texture, this.GetTexture(16))), r++
         }
         const o = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e.ELl);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), o.NameText), this.SetTextureByPath(o.Texture, this.GetTexture(1)), this.GetItem(5).SetUIActive(s), this.GetItem(19).SetUIActive(s), this.GetItem(6).SetUIActive(!s), this.GetButton(11).RootUIComp.SetUIActive(s), s ? (this.GetText(7).SetText(e.jX_ + ""), this.tFe?.RefreshByData(e.xt1), this.GetText(4).SetText(TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(i))) : this.GetText(4).SetText("");
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), o.NameText), this.SetTextureByPath(o.Texture, this
+                .GetTexture(1)), this.GetItem(5)
+            .SetUIActive(s), this.GetItem(19)
+            .SetUIActive(s), this.GetItem(6)
+            .SetUIActive(!s), this.GetButton(11)
+            .RootUIComp.SetUIActive(s), s ? (this.GetText(7)
+                .SetText(e.jX_ + ""), this.tFe?.RefreshByData(e.xt1), this.GetText(4)
+                .SetText(TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(i))) : this.GetText(4)
+            .SetText("");
         s = MathUtils_1.MathUtils.LongToNumber(e.yzs);
-        this.gQl = s <= TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.GetItem(12).SetUIActive(this.gQl), this.GetItem(13).SetUIActive(!this.gQl), this.gQl || (i = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((s - TimeUtil_1.TimeUtil.GetServerTimeStamp()) * TimeUtil_1.TimeUtil.Millisecond), this.GetText(14).SetText(i.CountDownText)), this.dEc ? RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerNewLevel", this.GetItem(17), this.yq) : this.dEc = !0, RedDotController_1.RedDotController.BindRedDot("BabelTowerNewLevel", this.GetItem(17), void 0, this.yq), ModelManager_1.ModelManager.BabelTowerModel.LevelChoseHandle === this.yq ? this.PlayLoopSequence() : this.StopLoopSequence()
+        this.gQl = s <= TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.GetItem(12)
+            .SetUIActive(this.gQl), this.GetItem(13)
+            .SetUIActive(!this.gQl), this.gQl || (i = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((s -
+                    TimeUtil_1.TimeUtil.GetServerTimeStamp()) * TimeUtil_1.TimeUtil.Millisecond), this.GetText(
+                    14)
+                .SetText(i.CountDownText)), this.dEc ? RedDotController_1.RedDotController.UnBindGivenUi(
+                "BabelTowerNewLevel", this.GetItem(17), this.yq) : this.dEc = !0, RedDotController_1
+            .RedDotController.BindRedDot("BabelTowerNewLevel", this.GetItem(17), void 0, this.yq),
+            ModelManager_1.ModelManager.BabelTowerModel.LevelChoseHandle === this.yq ? this.PlayLoopSequence() :
+            this.StopLoopSequence()
     }
     OnBeforeDestroy() {
         RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerNewLevel", this.GetItem(17), this.yq)
     }
     DisableButton() {
-        this.GetButton(11).RootUIComp.SetUIActive(!1), this.GetItem(12).SetUIActive(!1)
+        this.GetButton(11)
+            .RootUIComp.SetUIActive(!1), this.GetItem(12)
+            .SetUIActive(!1)
     }
     PlayLoopSequence() {
-        this.fbc.IsPlayingSequence("Loop_item") ? this.fbc.ReplaySequenceByKey("Loop_item") : this.fbc.PlayLevelSequenceByName("Loop_item")
+        this.fbc.IsPlayingSequence("Loop_item") ? this.fbc.ReplaySequenceByKey("Loop_item") : this.fbc
+            .PlayLevelSequenceByName("Loop_item")
     }
     StopLoopSequence() {
         this.fbc.StopCurrentSequence(!1, !0)

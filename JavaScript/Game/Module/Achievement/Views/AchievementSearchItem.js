@@ -12,13 +12,14 @@ const UE = require("ue"),
     AchievementSearchResultItem_1 = require("./AchievementSearchResultItem");
 class AchievementSearchItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.xqe = void 0, this.dGe = void 0, this.CGe = !1, this.gGe = "", this.wqe = void 0, this.fGe = (e, t, i) => {
-            return new AchievementSearchResultItem_1.AchievementSearchResultItem
-        }, this.pGe = () => {
-            ModelManager_1.ModelManager.AchievementModel.AchievementSearchState && this.vGe()
-        }, this.Hbe = () => {
-            ModelManager_1.ModelManager.AchievementModel.RefreshSearchResult(), this.Hqe()
-        }, this.wqe = e
+        super(), this.xqe = void 0, this.dGe = void 0, this.CGe = !1, this.gGe = "", this.wqe = void 0, this
+            .fGe = (e, t, i) => {
+                return new AchievementSearchResultItem_1.AchievementSearchResultItem
+            }, this.pGe = () => {
+                ModelManager_1.ModelManager.AchievementModel.AchievementSearchState && this.vGe()
+            }, this.Hbe = () => {
+                ModelManager_1.ModelManager.AchievementModel.RefreshSearchResult(), this.Hqe()
+            }, this.wqe = e
     }
     async Init() {
         await this.CreateByActorAsync(this.wqe.GetOwner())
@@ -30,19 +31,26 @@ class AchievementSearchItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.dGe = new AchievementSearchResultDynItem_1.AchievementSearchResultDynItem, this.xqe = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(0), this.GetItem(1), this.dGe, this.fGe), await this.xqe.Init()
+        this.dGe = new AchievementSearchResultDynItem_1.AchievementSearchResultDynItem, this.xqe =
+            new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(0), this.GetItem(1), this
+                .dGe, this.fGe), await this.xqe.Init()
     }
     OnStart() {
-        this.GetUIDynScrollViewComponent(0).GetRootComponent().SetUIActive(this.CGe), this.AddEventListener()
+        this.GetUIDynScrollViewComponent(0)
+            .GetRootComponent()
+            .SetUIActive(this.CGe), this.AddEventListener()
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetAchievementSearchTextChange, this.pGe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementDataNotify, this.Hbe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetAchievementSearchTextChange, this.pGe),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAchievementDataNotify, this.Hbe)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetAchievementSearchTextChange, this.pGe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementDataNotify, this.Hbe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetAchievementSearchTextChange, this.pGe),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementDataNotify, this.Hbe)
     }
     OnBeforeDestroy() {
-        this.xqe && (this.xqe.ClearChildren(), this.xqe = void 0), this.dGe && (this.dGe.ClearItem(), this.dGe = void 0), this.RemoveEventListener()
+        this.xqe && (this.xqe.ClearChildren(), this.xqe = void 0), this.dGe && (this.dGe.ClearItem(), this.dGe =
+            void 0), this.RemoveEventListener()
     }
     Update() {
         this.vGe()
@@ -56,7 +64,11 @@ class AchievementSearchItem extends UiPanelBase_1.UiPanelBase {
     }
     Hqe() {
         var e, t, i = ModelManager_1.ModelManager.AchievementModel;
-        i.AchievementSearchState && (t = i.CurrentSearchText, e = i.GetSearchResult(), this.gGe = t, t = i.GetSearchResultIfNull(), this.GetUIDynScrollViewComponent(0).GetRootComponent().SetUIActive(!t), this.CGe = !t, t = i.GetSearchResultData(e), i.CurrentCacheSearchData = t, this.xqe.RefreshByData(t))
+        i.AchievementSearchState && (t = i.CurrentSearchText, e = i.GetSearchResult(), this.gGe = t, t = i
+            .GetSearchResultIfNull(), this.GetUIDynScrollViewComponent(0)
+            .GetRootComponent()
+            .SetUIActive(!t), this.CGe = !t, t = i.GetSearchResultData(e), i.CurrentCacheSearchData = t,
+            this.xqe.RefreshByData(t))
     }
 }
 exports.AchievementSearchItem = AchievementSearchItem;

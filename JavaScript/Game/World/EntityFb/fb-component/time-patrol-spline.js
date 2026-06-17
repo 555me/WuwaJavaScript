@@ -12,10 +12,12 @@ class TimePatrolSpline {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTimePatrolSpline(t, i) {
-        return (i || new TimePatrolSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TimePatrolSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTimePatrolSpline(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TimePatrolSpline).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TimePatrolSpline)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class TimePatrolSpline {
     }
     points(t, i) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (i || new time_patrol_spline_point_js_1.TimePatrolSplinePoint).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new time_patrol_spline_point_js_1.TimePatrolSplinePoint)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     pointsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class TimePatrolSpline {
         return t.endObject()
     }
     static createTimePatrolSpline(t, i, e) {
-        return TimePatrolSpline.startTimePatrolSpline(t), TimePatrolSpline.addType(t, i), TimePatrolSpline.addPoints(t, e), TimePatrolSpline.endTimePatrolSpline(t)
+        return TimePatrolSpline.startTimePatrolSpline(t), TimePatrolSpline.addType(t, i), TimePatrolSpline
+            .addPoints(t, e), TimePatrolSpline.endTimePatrolSpline(t)
     }
 }
 exports.TimePatrolSpline = TimePatrolSpline;

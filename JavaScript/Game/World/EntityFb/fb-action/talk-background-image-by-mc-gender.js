@@ -11,10 +11,13 @@ class TalkBackgroundImageByMcGender {
         return this.bb_pos = e, this.bb = a, this
     }
     static getRootAsTalkBackgroundImageByMcGender(e, a) {
-        return (a || new TalkBackgroundImageByMcGender).__init(e.readInt32(e.position()) + e.position(), e)
+        return (a || new TalkBackgroundImageByMcGender)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsTalkBackgroundImageByMcGender(e, a) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new TalkBackgroundImageByMcGender).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a ||
+                new TalkBackgroundImageByMcGender)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +47,9 @@ class TalkBackgroundImageByMcGender {
         return e.endObject()
     }
     static createTalkBackgroundImageByMcGender(e, a, t, r) {
-        return TalkBackgroundImageByMcGender.startTalkBackgroundImageByMcGender(e), TalkBackgroundImageByMcGender.addType(e, a), TalkBackgroundImageByMcGender.addImageAssetMale(e, t), TalkBackgroundImageByMcGender.addImageAssetFemale(e, r), TalkBackgroundImageByMcGender.endTalkBackgroundImageByMcGender(e)
+        return TalkBackgroundImageByMcGender.startTalkBackgroundImageByMcGender(e), TalkBackgroundImageByMcGender
+            .addType(e, a), TalkBackgroundImageByMcGender.addImageAssetMale(e, t), TalkBackgroundImageByMcGender
+            .addImageAssetFemale(e, r), TalkBackgroundImageByMcGender.endTalkBackgroundImageByMcGender(e)
     }
 }
 exports.TalkBackgroundImageByMcGender = TalkBackgroundImageByMcGender;

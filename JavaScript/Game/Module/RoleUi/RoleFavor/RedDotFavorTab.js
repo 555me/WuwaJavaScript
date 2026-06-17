@@ -13,7 +13,9 @@ class RedDotFavorTab extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.UnLockRoleFavorItem, EventDefine_1.EEventName.UpdateRoleFavorData]
     }
     OnCheck(e) {
-        return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e).GetFavorData().IsExistCanUnlockFavorItem()
+        return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)
+            .GetFavorData()
+            .IsExistCanUnlockFavorItem()
     }
 }
 exports.RedDotFavorTab = RedDotFavorTab;

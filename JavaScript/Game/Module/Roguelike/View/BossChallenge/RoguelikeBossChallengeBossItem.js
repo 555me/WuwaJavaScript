@@ -29,10 +29,12 @@ class RoguelikeBossChallengeBossItem extends GridProxyAbstract_1.GridProxyAbstra
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(e, t, s) {
-        this.CurrentData = e, this.mf0(e.IsSpecial), this._Oe(e.State, e.IsSpecial), this.gf0(e.Id, s), this.ff0(e.State, e.IsSpecial), this.Cf0(s)
+        this.CurrentData = e, this.mf0(e.IsSpecial), this._Oe(e.State, e.IsSpecial), this.gf0(e.Id, s), this
+            .ff0(e.State, e.IsSpecial), this.Cf0(s)
     }
     SetArrowVisible(e) {
-        this.GetSprite(6).SetUIActive(e)
+        this.GetSprite(6)
+            .SetUIActive(e)
     }
     IsCurrentBoss(e) {
         return this.CurrentData?.Id === e
@@ -44,11 +46,16 @@ class RoguelikeBossChallengeBossItem extends GridProxyAbstract_1.GridProxyAbstra
         this.$pt?.Clear(), this.$pt = void 0, this.CurrentData = void 0
     }
     mf0(e) {
-        this.GetItem(7).SetUIActive(!e), this.GetItem(8).SetUIActive(e)
+        this.GetItem(7)
+            .SetUIActive(!e), this.GetItem(8)
+            .SetUIActive(e)
     }
     _Oe(e, t) {
         e = this.pf0(e);
-        e && (this.GetItem(0).SetUIActive(e.ShowUnlock), this.GetItem(2).SetUIActive(e.ShowFinished), (t ? this.GetTexture(9) : this.GetTexture(1)).SetUIActive(e.ShowEmptyIcon))
+        e && (this.GetItem(0)
+            .SetUIActive(e.ShowUnlock), this.GetItem(2)
+            .SetUIActive(e.ShowFinished), (t ? this.GetTexture(9) : this.GetTexture(1))
+            .SetUIActive(e.ShowEmptyIcon))
     }
     gf0(e, t) {
         e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTowerConfig(e);
@@ -56,10 +63,13 @@ class RoguelikeBossChallengeBossItem extends GridProxyAbstract_1.GridProxyAbstra
     }
     ff0(e, t) {
         e = 1 === e;
-        this.GetTexture(4).SetUIActive(this.ShowCurrentArrow && !t && e), this.GetTexture(10).SetUIActive(this.ShowCurrentArrow && t && e)
+        this.GetTexture(4)
+            .SetUIActive(this.ShowCurrentArrow && !t && e), this.GetTexture(10)
+            .SetUIActive(this.ShowCurrentArrow && t && e)
     }
     Cf0(e) {
-        e < 0 || (e = this.vf0(e), (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)) && this.SetSpriteByPath(e, this.GetSprite(5), !1))
+        e < 0 || (e = this.vf0(e), (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)) &&
+            this.SetSpriteByPath(e, this.GetSprite(5), !1))
     }
     pf0(e) {
         switch (e) {

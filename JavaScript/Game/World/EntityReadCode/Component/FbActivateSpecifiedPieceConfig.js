@@ -11,7 +11,8 @@ class FbActivateSpecifiedPieceConfig {
         if (i) return new FbActivateSpecifiedPieceConfig(i)
     }
     get Jigsaw() {
-        return this.MNh || (this.MNh = !0, this.ENh = FbJigsawConfig_1.FbJigsawConfig.Create(this.FbDataInternal.jigsaw())), this.ENh
+        return this.MNh || (this.MNh = !0, this.ENh = FbJigsawConfig_1.FbJigsawConfig.Create(this.FbDataInternal
+            .jigsaw())), this.ENh
     }
     get SelfState() {
         return this.pFh || (this.pFh = !0, this.vFh = this.FbDataInternal.selfState()), this.vFh

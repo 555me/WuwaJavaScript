@@ -6,7 +6,8 @@ const UE = require("ue");
 class TsDecoratorFight extends UE.BTDecorator_BlueprintBase {
     Constructor() {}
     PerformConditionCheckAI(e, r) {
-        e = e.AiController?.AiHateList.GetCurrentTarget()?.Valid;
+        e = e.AiController?.AiHateList.GetCurrentTarget()
+            ?.Valid;
         return e || !1
     }
 }

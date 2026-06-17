@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: true
 });
-exports.keyForIndex = exports.diffKeys = exports.keyIndex = exports.indirect = exports.readFloat = exports.readUInt = exports.readInt = exports.validateOffset = void 0;
+exports.keyForIndex = exports.diffKeys = exports.keyIndex = exports.indirect = exports.readFloat = exports.readUInt =
+    exports.readInt = exports.validateOffset = void 0;
 const bit_width_js_1 = require("./bit-width");
 const bit_width_util_js_1 = require("./bit-width-util");
 const flexbuffers_util_js_1 = require("./flexbuffers-util");
@@ -26,7 +27,8 @@ function readInt(dataView, offset, width) {
             return dataView.getInt32(offset, true);
         } else {
             if (dataView.setBigInt64 === undefined) {
-                return BigInt(dataView.getUint32(offset, true)) + (BigInt(dataView.getUint32(offset + 4, true)) << BigInt(32));
+                return BigInt(dataView.getUint32(offset, true)) + (BigInt(dataView.getUint32(offset + 4, true)) <<
+                    BigInt(32));
             }
             return dataView.getBigInt64(offset, true);
         }
@@ -46,7 +48,8 @@ function readUInt(dataView, offset, width) {
             return dataView.getUint32(offset, true);
         } else {
             if (dataView.getBigUint64 === undefined) {
-                return BigInt(dataView.getUint32(offset, true)) + (BigInt(dataView.getUint32(offset + 4, true)) << BigInt(32));
+                return BigInt(dataView.getUint32(offset, true)) + (BigInt(dataView.getUint32(offset + 4, true)) <<
+                    BigInt(32));
             }
             return dataView.getBigUint64(offset, true);
         }
@@ -96,7 +99,8 @@ exports.keyIndex = keyIndex;
 
 function diffKeys(input, index, dataView, offset, width) {
     const keyOffset = offset + index * width;
-    const keyIndirectOffset = keyOffset - Number(readUInt(dataView, keyOffset, (0, bit_width_util_js_1.fromByteWidth)(width)));
+    const keyIndirectOffset = keyOffset - Number(readUInt(dataView, keyOffset, (0, bit_width_util_js_1.fromByteWidth)(
+        width)));
     for (let i = 0; i < input.length; i++) {
         const dif = input[i] - dataView.getUint8(keyIndirectOffset + i);
         if (dif !== 0) {
@@ -113,7 +117,8 @@ function keyForIndex(index, dataView, offset, parentWidth, byteWidth) {
     const indirectOffset = keysVectorOffset - Number(readUInt(dataView, keysVectorOffset, bitWidth));
     const _byteWidth = Number(readUInt(dataView, keysVectorOffset + byteWidth, bitWidth));
     const keyOffset = indirectOffset + index * _byteWidth;
-    const keyIndirectOffset = keyOffset - Number(readUInt(dataView, keyOffset, (0, bit_width_util_js_1.fromByteWidth)(_byteWidth)));
+    const keyIndirectOffset = keyOffset - Number(readUInt(dataView, keyOffset, (0, bit_width_util_js_1.fromByteWidth)(
+        _byteWidth)));
     let length = 0;
     while (dataView.getUint8(keyIndirectOffset + length) !== 0) {
         length++;

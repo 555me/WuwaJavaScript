@@ -11,7 +11,9 @@ const UE = require("ue"),
 class InfrastructureShopItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.P6m = () => {
-            this.Pe.IfCanBuy() ? ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.Pe) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("JijianTask_Rewardsunlocked")
+            this.Pe.IfCanBuy() ? ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(
+                this.Pe) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(
+                "JijianTask_Rewardsunlocked")
         }
     }
     get A6m() {
@@ -41,22 +43,35 @@ class InfrastructureShopItem extends GridProxyAbstract_1.GridProxyAbstract {
     Aqe() {
         var e = this.Pe.ConvertToPayShopBaseSt(),
             r = this.GetTexture(1);
-        e.IfRechargeItem ? this.SetTextureByPath(e.StageImage, r) : "" !== e.ShowStageImage ? this.SetTextureByPath(e.ShowStageImage, r) : this.SetItemIcon(r, e.ItemId)
+        e.IfRechargeItem ? this.SetTextureByPath(e.StageImage, r) : "" !== e.ShowStageImage ? this
+            .SetTextureByPath(e.ShowStageImage, r) : this.SetItemIcon(r, e.ItemId)
     }
     k3i() {
         var e = ConfigManager_1.ConfigManager.InfrastructureConfig.GetItemQualityColor(this.A6m.Quality);
-        this.GetSprite(2).SetColor(UE.Color.FromHex(e))
+        this.GetSprite(2)
+            .SetColor(UE.Color.FromHex(e))
     }
     F3i() {
-        this.GetText(4).SetText(this.A6m.ItemName)
+        this.GetText(4)
+            .SetText(this.A6m.ItemName)
     }
     iFi() {
         var e, r, t = this.GetTexture(5);
-        this.A6m.IsDirect || 0 === (e = this.A6m.PriceData).NowPrice ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.SetItemIcon(t, e.CurrencyId), (t = this.GetText(6)).SetText(e.NowPrice.toString()), r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(InfrastructureDefine_1.INFR_SHOP_CURRENCY_ID), t.SetChangeColor(r < e.NowPrice, t.changeColor))
+        this.A6m.IsDirect || 0 === (e = this.A6m.PriceData)
+            .NowPrice ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.SetItemIcon(t, e.CurrencyId), (t = this
+                    .GetText(6))
+                .SetText(e.NowPrice.toString()), r = ModelManager_1.ModelManager.InventoryModel
+                .GetItemCountByConfigId(InfrastructureDefine_1.INFR_SHOP_CURRENCY_ID), t.SetChangeColor(r < e
+                    .NowPrice, t.changeColor))
     }
     B3i() {
         var e = !this.Pe.IfCanBuy();
-        this.GetItem(7).SetUIActive(e), this.GetItem(9).SetUIActive(!1), e ? this.GetText(8).SetText(this.Pe.GetConditionLimitText()) : this.Pe.IsSoldOut() && this.GetItem(9).SetUIActive(!0), this.GetText(11).SetText(this.Pe.GetBuyLimitText())
+        this.GetItem(7)
+            .SetUIActive(e), this.GetItem(9)
+            .SetUIActive(!1), e ? this.GetText(8)
+            .SetText(this.Pe.GetConditionLimitText()) : this.Pe.IsSoldOut() && this.GetItem(9)
+            .SetUIActive(!0), this.GetText(11)
+            .SetText(this.Pe.GetBuyLimitText())
     }
 }
 exports.InfrastructureShopItem = InfrastructureShopItem;

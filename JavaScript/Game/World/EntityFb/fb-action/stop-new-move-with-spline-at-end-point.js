@@ -11,10 +11,13 @@ class StopNewMoveWithSplineAtEndPoint {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsStopNewMoveWithSplineAtEndPoint(t, e) {
-        return (e || new StopNewMoveWithSplineAtEndPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new StopNewMoveWithSplineAtEndPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStopNewMoveWithSplineAtEndPoint(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new StopNewMoveWithSplineAtEndPoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new StopNewMoveWithSplineAtEndPoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class StopNewMoveWithSplineAtEndPoint {
         return t.endObject()
     }
     static createStopNewMoveWithSplineAtEndPoint(t, e) {
-        return StopNewMoveWithSplineAtEndPoint.startStopNewMoveWithSplineAtEndPoint(t), StopNewMoveWithSplineAtEndPoint.addType(t, e), StopNewMoveWithSplineAtEndPoint.endStopNewMoveWithSplineAtEndPoint(t)
+        return StopNewMoveWithSplineAtEndPoint.startStopNewMoveWithSplineAtEndPoint(t),
+            StopNewMoveWithSplineAtEndPoint.addType(t, e), StopNewMoveWithSplineAtEndPoint
+            .endStopNewMoveWithSplineAtEndPoint(t)
     }
 }
 exports.StopNewMoveWithSplineAtEndPoint = StopNewMoveWithSplineAtEndPoint;

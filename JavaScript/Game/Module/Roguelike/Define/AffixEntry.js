@@ -7,7 +7,8 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     RoguelikeDefine_1 = require("./RoguelikeDefine");
 class AffixEntry {
     constructor(e) {
-        this.Id = 0, this.IsUnlock = !1, this.ElementDict = new Map, this.Id = e.s5n ?? 0, this.IsUnlock = e.K6n ?? !1;
+        this.Id = 0, this.IsUnlock = !1, this.ElementDict = new Map, this.Id = e.s5n ?? 0, this.IsUnlock = e.K6n ??
+            !1;
         for (const t of Object.keys(e.x2s ?? {})) {
             var r = e.x2s[t] ?? 0;
             r && this.ElementDict.set(Number(t), r)
@@ -20,7 +21,8 @@ class AffixEntry {
     }
     GetAffixDesc() {
         var e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueAffixConfig(this.Id);
-        return 0 === ModelManager_1.ModelManager.RoguelikeModel?.GetDescModel() ? e?.AffixDescSimple ?? "" : e?.AffixDesc ?? ""
+        return 0 === ModelManager_1.ModelManager.RoguelikeModel?.GetDescModel() ? e?.AffixDescSimple ?? "" : e
+            ?.AffixDesc ?? ""
     }
 }
 exports.AffixEntry = AffixEntry;

@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, a, i) {
+var __decorate = this && this.__decorate || function (t, e, a, i) {
     var o, s = arguments.length,
         r = s < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, a) : i;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, a, i);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (r = (s < 3 ? o(r) : 3 < s ? o(e, a, r) : o(e, a)) || r);
+        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (r = (s < 3 ? o(r) : 3 < s ? o(e, a, r) : o(e, a)) ||
+            r);
     return 3 < s && r && Object.defineProperty(e, a, r), r
 };
 Object.defineProperty(exports, "__esModule", {
@@ -32,20 +33,30 @@ let LevelTagComponent = class LevelTagComponent extends BaseTagComponent_1.BaseT
         if (super.OnInitData(), this.Jrn.clear(), this.u1t = this.Entity.GetComponent(0), this.u1t) {
             var t = this.u1t.GetPbDataId(),
                 e = this.u1t.GetCreatureDataId();
-            for (const a of this.u1t.GetEntityCommonTags()) this.Zrn(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 19, "初始添加标签:", ["pbDataId", t], ["creatureDataId", e], ["tagId", a], ["tagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(a)])
+            for (const a of this.u1t.GetEntityCommonTags()) this.Zrn(a), Log_1.Log.CheckDebug() && Log_1.Log
+                .Debug("Entity", 19, "初始添加标签:", ["pbDataId", t], ["creatureDataId", e], ["tagId", a], [
+                    "tagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(a)
+                ])
         }
         return !0
     }
     OnStart() {
         super.OnStart();
         var t = this.Entity.GetComponent(0),
-            t = (t?.IsConcealed && this.AddTag(1227933697), t?.GetModelComponent()?.PerformanceTags);
+            t = (t?.IsConcealed && this.AddTag(1227933697), t?.GetModelComponent()
+                ?.PerformanceTags);
         if (t)
-            for (const e of t) GameplayTagUtils_1.GameplayTagUtils.IsChildTag(e, 991613615) ? this.AddTag(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 39, "实体配置了非【关卡.Common.表现】子Tag的客户端模型表现Tag，请检查配置", ["pbDataId", this.u1t?.GetPbDataId()], ["creatureDataId", this.u1t?.GetCreatureDataId()], ["tagId", e], ["tagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)]);
+            for (const e of t) GameplayTagUtils_1.GameplayTagUtils.IsChildTag(e, 991613615) ? this.AddTag(e) :
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 39,
+                    "实体配置了非【关卡.Common.表现】子Tag的客户端模型表现Tag，请检查配置", ["pbDataId", this.u1t?.GetPbDataId()], [
+                        "creatureDataId", this.u1t?.GetCreatureDataId()
+                    ], ["tagId", e], ["tagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)]);
         return !0
     }
     OnTick(t) {
-        this.NotifyLock && (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 7, "Notifylock在Tick结束时不为0", ["pbDataId", this.u1t?.GetPbDataId()], ["LockCount", this.NotifyLock]), this.NotifyLock = 0)
+        this.NotifyLock && (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 7, "Notifylock在Tick结束时不为0", [
+            "pbDataId", this.u1t?.GetPbDataId()
+        ], ["LockCount", this.NotifyLock]), this.NotifyLock = 0)
     }
     GetTagNames() {
         if (GlobalData_1.GlobalData.IsPlayInEditor) {
@@ -78,10 +89,20 @@ let LevelTagComponent = class LevelTagComponent extends BaseTagComponent_1.BaseT
     }
     Zrn(t) {
         var e;
-        this.HasTag(t) || (void 0 === (e = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 17, "要添加的tagId找不到对应的gameplayTag", ["tagId", t]) : (this.NotifyLock++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "添加服务端标签:", ["pbDataId", this.u1t?.GetPbDataId()], ["creatureDataId", this.u1t?.GetCreatureDataId()], ["tagId", t], ["tagName", e]), this.TagContainer.AddExactTag(3, t), this.NotifyLock--))
+        this.HasTag(t) || (void 0 === (e = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)) ? Log_1.Log
+            .CheckError() && Log_1.Log.Error("Entity", 17, "要添加的tagId找不到对应的gameplayTag", ["tagId", t]) : (
+                this.NotifyLock++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "添加服务端标签:", [
+                    "pbDataId", this.u1t?.GetPbDataId()
+                ], ["creatureDataId", this.u1t?.GetCreatureDataId()], ["tagId", t], ["tagName", e]), this
+                .TagContainer.AddExactTag(3, t), this.NotifyLock--))
     }
     enn(t) {
-        this.TagContainer.GetRawTagCount(3, t) <= 0 || (this.NotifyLock++, this.TagContainer.RemoveExactTag(3, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "移除服务端标签:", ["pbDataId", this.u1t.GetPbDataId()], ["creatureDataId", this.u1t.GetCreatureDataId()], ["tagId", t], ["tagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)]), this.NotifyLock--)
+        this.TagContainer.GetRawTagCount(3, t) <= 0 || (this.NotifyLock++, this.TagContainer.RemoveExactTag(3,
+            t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "移除服务端标签:", ["pbDataId", this
+            .u1t.GetPbDataId()
+        ], ["creatureDataId", this.u1t.GetCreatureDataId()], ["tagId", t], ["tagName",
+            GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)
+        ]), this.NotifyLock--)
     }
     SyncTagsFromServer(t) {
         for (const a of t) {
@@ -115,7 +136,8 @@ let LevelTagComponent = class LevelTagComponent extends BaseTagComponent_1.BaseT
                 if (this.tnn(n)) {
                     o = !0;
                     break
-                } o && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnLevelTagChanged, t, e)
+                } o && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName
+            .OnLevelTagChanged, t, e)
     }* GetTagIds() {
         for (const t of this.TagContainer.GetAllExactTags()) yield t
     }
@@ -128,5 +150,6 @@ let LevelTagComponent = class LevelTagComponent extends BaseTagComponent_1.BaseT
         return !1
     }
 };
-LevelTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(212)], LevelTagComponent), exports.LevelTagComponent = LevelTagComponent;
+LevelTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(212)], LevelTagComponent), exports
+    .LevelTagComponent = LevelTagComponent;
 //# sourceMappingURL=LevelTagComponent.js.map

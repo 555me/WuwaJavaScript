@@ -12,22 +12,28 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
         return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(this.Id)
     }
     GetName() {
-        return this.tVp().RoleName
+        return this.tVp()
+            .RoleName
     }
     GetElementId() {
-        return this.tVp().ElementId
+        return this.tVp()
+            .ElementId
     }
     GetRoleIllustrationPath() {
-        return this.tVp().FormationRoleCard
+        return this.tVp()
+            .FormationRoleCard
     }
     GetRoleIconPath() {
-        return this.tVp().RoleHeadIcon
+        return this.tVp()
+            .RoleHeadIcon
     }
     GetRoleSmallIconPath() {
-        return this.tVp().RoleHeadIconSmall
+        return this.tVp()
+            .RoleHeadIconSmall
     }
     GetRoleCircleIconPath() {
-        return this.tVp().RoleHeadIconSmall
+        return this.tVp()
+            .RoleHeadIconSmall
     }
     GetKeyProperty() {
         return 0
@@ -48,17 +54,20 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
         return !0
     }
     GetRoleTargetLevel() {
-        return this.tVp().RoleGoalLevel
+        return this.tVp()
+            .RoleGoalLevel
     }
     GetRoleTargetBreachLevel() {
         return 0
     }
     GetWeaponType() {
-        return this.tVp().WeaponType
+        return this.tVp()
+            .WeaponType
     }
     GetWeaponInstance() {}
     GetWeaponName() {
-        return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(this.GetWeaponType()).WeaponTypeDescribe
+        return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(this.GetWeaponType())
+            .WeaponTypeDescribe
     }
     GetWeaponLevel() {
         return 1
@@ -70,7 +79,8 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
         return 0
     }
     GetWeaponTargetLevel() {
-        return this.tVp().WeaponGoalLevel
+        return this.tVp()
+            .WeaponGoalLevel
     }
     GetWeaponTargetBreachLevel() {
         return 0

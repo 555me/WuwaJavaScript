@@ -17,28 +17,31 @@ const UE = require("ue"),
     ActivitySubMapExploreItem_1 = require("./ActivitySubMapExploreItem");
 class ActivitySubViewMapExplore extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.s4e = void 0, this.wVl = void 0, this.loc = void 0, this.OnBtnJump = () => {
-            var e = this.loc?.RecommendAreaList;
-            if (e?.length) {
-                var i = this.GetJumpExploreInfo();
-                if (i) {
-                    var t = i.AreaId;
-                    if (!ModelManager_1.ModelManager.MapModel.CheckAreasUnlocked(t)) {
-                        e = e.indexOf(t), e = this.loc?.SourceList[e];
-                        if (e) return void SkipTaskManager_1.SkipTaskManager.RunByConfigId(e)
+        super(...arguments), this.ActivityBaseData = void 0, this.s4e = void 0, this.wVl = void 0, this.loc =
+            void 0, this.OnBtnJump = () => {
+                var e = this.loc?.RecommendAreaList;
+                if (e?.length) {
+                    var i = this.GetJumpExploreInfo();
+                    if (i) {
+                        var t = i.AreaId;
+                        if (!ModelManager_1.ModelManager.MapModel.CheckAreasUnlocked(t)) {
+                            e = e.indexOf(t), e = this.loc?.SourceList[e];
+                            if (e) return void SkipTaskManager_1.SkipTaskManager.RunByConfigId(e)
+                        }
+                        e = i.GetRecommendExploreItemDataList(!1)
+                            ?.find(e => !e.IsCompleted());
+                        SkipTaskManager_1.SkipTaskManager.Run(23, t, e?.ExploreType)
                     }
-                    e = i.GetRecommendExploreItemDataList(!1)?.find(e => !e.IsCompleted());
-                    SkipTaskManager_1.SkipTaskManager.Run(23, t, e?.ExploreType)
                 }
+            }, this.Bqe = () => {
+                var e = new ActivitySubMapExploreItem_1.ActivitySubMapExploreItem;
+                return e.GetRewardCallBack = this.rJs, e
+            }, this.rJs = e => {
+                ActivityManager_1.ActivityManager.GetActivityController(this.ActivityBaseData.Type)
+                    .RequestGetReward(e.TaskId)
+            }, this._oc = () => {
+                this.coc()
             }
-        }, this.Bqe = () => {
-            var e = new ActivitySubMapExploreItem_1.ActivitySubMapExploreItem;
-            return e.GetRewardCallBack = this.rJs, e
-        }, this.rJs = e => {
-            ActivityManager_1.ActivityManager.GetActivityController(this.ActivityBaseData.Type).RequestGetReward(e.TaskId)
-        }, this._oc = () => {
-            this.coc()
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -73,12 +76,19 @@ class ActivitySubViewMapExplore extends ActivitySubViewBase_1.ActivitySubViewBas
         }), i
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), await ControllerHolder_1.ControllerHolder.ExploreProgressController.AllExploreProgressAsyncRequest(), this.s4e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10), this.Bqe), this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, await this.wVl.CreateByActorAsync(this.GetItem(14).GetOwner()), this.wVl.ButtonCallBack = () => {
-            ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(this.ActivityBaseData.Id)
-        }
+        await super.OnBeforeStartAsync(), await ControllerHolder_1.ControllerHolder.ExploreProgressController
+            .AllExploreProgressAsyncRequest(), this.s4e = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(10), this.Bqe), this.wVl = new ActivityFunctionalTypeA_1
+            .FunctionalPanelConditionLock, await this.wVl.CreateByActorAsync(this.GetItem(14)
+                .GetOwner()), this.wVl.ButtonCallBack = () => {
+                ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(this
+                    .ActivityBaseData.Id)
+            }
     }
     OnStart() {
-        this.ActivityBaseData.IsFirstUnlockState(1) && (this.ActivityBaseData.SetFirstUnlockState(2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ActivityBaseData.Id))
+        this.ActivityBaseData.IsFirstUnlockState(1) && (this.ActivityBaseData.SetFirstUnlockState(2),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this
+                .ActivityBaseData.Id))
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityMapExploreStateUpdate, this._oc)
@@ -87,7 +97,8 @@ class ActivitySubViewMapExplore extends ActivitySubViewBase_1.ActivitySubViewBas
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityMapExploreStateUpdate, this._oc)
     }
     OnRefreshView() {
-        this.coc(), this.loc = ConfigManager_1.ConfigManager.ActivityMapExploreConfig.GetActivityInfo(this.ActivityBaseData.Id);
+        this.coc(), this.loc = ConfigManager_1.ConfigManager.ActivityMapExploreConfig.GetActivityInfo(this
+            .ActivityBaseData.Id);
         var e = this.loc,
             i = e.PercentDesc,
             t = e.AreaTitle,
@@ -95,13 +106,24 @@ class ActivitySubViewMapExplore extends ActivitySubViewBase_1.ActivitySubViewBas
             s = this.GetText(0),
             n = this.GetText(1),
             a = this.GetText(2),
-            o = (r && (o = e.RecommendAreaList[0], i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i, i), s.SetText(i), i = ModelManager_1.ModelManager.ExploreProgressModel?.GetExploreAreaData(o)?.GetProgress() ?? 0, n.SetText(i + "%"), a.ShowTextNew(t)), s.SetUIActive(r), n.SetUIActive(r), a.SetUIActive(r), this.GetText(3).ShowTextNew(e.MainTitle), this.UpdateRemainTime(), this.GetText(6).ShowTextNew(e.Desc), this.GetText(8).SetText(e.SumRewardNum.toString()), this.GetText(9).ShowTextNew(e.SumRewardDesc), this.GetText(13).ShowTextNew("Activity_Exploration_Go"), this.uoc(), this.GetTexture(16)),
+            o = (r && (o = e.RecommendAreaList[0], i = ConfigManager_1.ConfigManager.TextConfig
+                    .GetMultiTextByKey(i, i), s.SetText(i), i = ModelManager_1.ModelManager.ExploreProgressModel
+                    ?.GetExploreAreaData(o)
+                    ?.GetProgress() ?? 0, n.SetText(i + "%"), a.ShowTextNew(t)), s.SetUIActive(r), n
+                .SetUIActive(r), a.SetUIActive(r), this.GetText(3)
+                .ShowTextNew(e.MainTitle), this.UpdateRemainTime(), this.GetText(6)
+                .ShowTextNew(e.Desc), this.GetText(8)
+                .SetText(e.SumRewardNum.toString()), this.GetText(9)
+                .ShowTextNew(e.SumRewardDesc), this.GetText(13)
+                .ShowTextNew("Activity_Exploration_Go"), this.uoc(), this.GetTexture(16)),
             i = this.GetTexture(15);
         this.SetTextureShowUntilLoaded(e.Bg, o), this.SetTextureShowUntilLoaded(e.Bg, i)
     }
     UpdateRemainTime() {
         var e, i, t;
-        this.ActivityBaseData && ([e, i] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.ActivityBaseData), (t = this.GetText(4)).SetText(i), t.SetUIActive(e))
+        this.ActivityBaseData && ([e, i] = ModelManager_1.ModelManager.ActivityModel
+            .GetTimeVisibleAndRemainTime(this.ActivityBaseData), (t = this.GetText(4))
+            .SetText(i), t.SetUIActive(e))
     }
     OnTimer(e) {
         this.UpdateRemainTime()
@@ -111,7 +133,11 @@ class ActivitySubViewMapExplore extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     uoc() {
         var e, i = this.ActivityBaseData.CanPreOpen();
-        this.wVl.SetUiActive(!i), this.GetButton(12).RootUIComp.SetUIActive(i), i || (this.wVl.SetButtonVisible(!0), i = this.ActivityBaseData.HasPreOpenCondition(), e = this.ActivityBaseData.PreOpenConditionGroupId, (i = i ? e : this.ActivityBaseData.ConditionGroupId) && (e = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(i)) && this.wVl.SetTextByTextId(e))
+        this.wVl.SetUiActive(!i), this.GetButton(12)
+            .RootUIComp.SetUIActive(i), i || (this.wVl.SetButtonVisible(!0), i = this.ActivityBaseData
+                .HasPreOpenCondition(), e = this.ActivityBaseData.PreOpenConditionGroupId, (i = i ? e : this
+                    .ActivityBaseData.ConditionGroupId) && (e = LevelGeneralCommons_1.LevelGeneralCommons
+                    .GetConditionGroupHintText(i)) && this.wVl.SetTextByTextId(e))
     }
 }
 exports.ActivitySubViewMapExplore = ActivitySubViewMapExplore;

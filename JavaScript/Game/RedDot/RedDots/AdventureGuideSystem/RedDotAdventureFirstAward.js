@@ -14,7 +14,8 @@ class RedDotAdventureFirstAward extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RedDotSilentFirstAward]
     }
     OnCheck(e) {
-        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && ControllerHolder_1.ControllerHolder.AdventureGuideController.CheckCanGetFirstAward()
+        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && ControllerHolder_1.ControllerHolder
+            .AdventureGuideController.CheckCanGetFirstAward()
     }
 }
 exports.RedDotAdventureFirstAward = RedDotAdventureFirstAward;

@@ -13,10 +13,12 @@ class ModifyAlertValue {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsModifyAlertValue(e, t) {
-        return (t || new ModifyAlertValue).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ModifyAlertValue)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsModifyAlertValue(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ModifyAlertValue).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ModifyAlertValue)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -36,7 +38,8 @@ class ModifyAlertValue {
     }
     changeSpeedType() {
         var e = this.bb.__offset(this.bb_pos, 12);
-        return e ? this.bb.readUint8(this.bb_pos + e) : union_alert_value_change_speed_js_1.UnionAlertValueChangeSpeed.NONE
+        return e ? this.bb.readUint8(this.bb_pos + e) : union_alert_value_change_speed_js_1
+            .UnionAlertValueChangeSpeed.NONE
     }
     changeSpeed(e) {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -67,7 +70,10 @@ class ModifyAlertValue {
         return e.endObject()
     }
     static createModifyAlertValue(e, t, i, a, s, r, l) {
-        return ModifyAlertValue.startModifyAlertValue(e), ModifyAlertValue.addType(e, t), ModifyAlertValue.addAreaId(e, i), ModifyAlertValue.addSetTypeType(e, a), ModifyAlertValue.addSetType(e, s), ModifyAlertValue.addChangeSpeedType(e, r), ModifyAlertValue.addChangeSpeed(e, l), ModifyAlertValue.endModifyAlertValue(e)
+        return ModifyAlertValue.startModifyAlertValue(e), ModifyAlertValue.addType(e, t), ModifyAlertValue
+            .addAreaId(e, i), ModifyAlertValue.addSetTypeType(e, a), ModifyAlertValue.addSetType(e, s),
+            ModifyAlertValue.addChangeSpeedType(e, r), ModifyAlertValue.addChangeSpeed(e, l), ModifyAlertValue
+            .endModifyAlertValue(e)
     }
 }
 exports.ModifyAlertValue = ModifyAlertValue;

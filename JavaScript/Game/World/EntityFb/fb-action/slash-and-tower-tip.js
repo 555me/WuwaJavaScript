@@ -11,10 +11,12 @@ class SlashAndTowerTip {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsSlashAndTowerTip(t, s) {
-        return (s || new SlashAndTowerTip).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new SlashAndTowerTip)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSlashAndTowerTip(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new SlashAndTowerTip).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new SlashAndTowerTip)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class SlashAndTowerTip {
         return t.endObject()
     }
     static createSlashAndTowerTip(t, s, e) {
-        return SlashAndTowerTip.startSlashAndTowerTip(t), SlashAndTowerTip.addType(t, s), SlashAndTowerTip.addWarningText(t, e), SlashAndTowerTip.endSlashAndTowerTip(t)
+        return SlashAndTowerTip.startSlashAndTowerTip(t), SlashAndTowerTip.addType(t, s), SlashAndTowerTip
+            .addWarningText(t, e), SlashAndTowerTip.endSlashAndTowerTip(t)
     }
 }
 exports.SlashAndTowerTip = SlashAndTowerTip;

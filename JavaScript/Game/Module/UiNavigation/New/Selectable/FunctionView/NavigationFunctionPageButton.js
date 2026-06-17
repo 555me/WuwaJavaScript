@@ -9,7 +9,8 @@ class NavigationFunctionPageButton extends NavigationButton_1.NavigationButton {
     }
     OnCheckFindOpposite() {
         var t = this.Selectable?.GetRootComponent();
-        return !!(t?.GetRenderCanvas())?.IsUIVisible(t)
+        return !!(t?.GetRenderCanvas())
+            ?.IsUIVisible(t)
     }
 }
 exports.NavigationFunctionPageButton = NavigationFunctionPageButton;

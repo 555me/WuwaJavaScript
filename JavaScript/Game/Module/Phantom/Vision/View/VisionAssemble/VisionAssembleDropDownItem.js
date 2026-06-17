@@ -26,7 +26,11 @@ class VisionAssembleDropDownItem extends DropDownItemBase_1.DropDownItemBase {
         this.bxt = new VisionFetterSuitItem_1.VisionFetterSuitItem(this.GetItem(2)), this.bxt.Init();
         var t = e;
         let i = "";
-        i = 0 < e ? (e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.FetterGroupName) ?? "") : MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_FilterTextAllVisionFetter_Text") ?? "", this.GetText(1).SetText(i), this.GetText(3).SetText("");
+        i = 0 < e ? (e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(e),
+                MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.FetterGroupName) ?? "") : MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew("Text_FilterTextAllVisionFetter_Text") ?? "", this.GetText(1)
+            .SetText(i), this.GetText(3)
+            .SetText("");
         e = t ? ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(t) : void 0;
         this.bxt.Update(e), this.bxt.SetActive(!0)
     }

@@ -17,7 +17,10 @@ class InstanceDungeonTrialRoleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(7).CanExecuteChange.Bind(() => !1), this.GetExtendToggle(7).IsSelfInteractive = !1, this.GetItem(2)?.SetUIActive(!1), this.Q1i()
+        this.GetExtendToggle(7)
+            .CanExecuteChange.Bind(() => !1), this.GetExtendToggle(7)
+            .IsSelfInteractive = !1, this.GetItem(2)
+            ?.SetUIActive(!1), this.Q1i()
     }
     OnBeforeDestroy() {
         this.dFe = 0

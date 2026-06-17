@@ -20,8 +20,10 @@ class MotorcycleRewardPreviewView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam,
-            i = this.GetItem(1).GetOwner();
-        this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), i, this.cHe), this.avt = e
+            i = this.GetItem(1)
+            .GetOwner();
+        this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), i, this.cHe), this
+            .avt = e
     }
     OnBeforeShow() {
         this.Og()

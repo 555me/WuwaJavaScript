@@ -9,7 +9,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class SkipMainQuestWindowView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.wgi = void 0, this.vKt = void 0, this.Sxl = void 0, this.LOe = 0, this.Yko = () => {
+        super(...arguments), this.wgi = void 0, this.vKt = void 0, this.Sxl = void 0, this.LOe = 0, this.Yko =
+        () => {
             this.CloseMe()
         }, this.Mxl = () => {
             this.CloseMe(), this.Sxl?.()
@@ -27,7 +28,12 @@ class SkipMainQuestWindowView extends UiViewBase_1.UiViewBase {
     OnStart() {
         var t = this.OpenParam,
             i = ModelManager_1.ModelManager.ActivityDirectTrainModel;
-        this.Sxl = t?.SkipCallBack, this.LOe = t?.ActivityId, this.wgi = new ButtonItem_1.ButtonItem(this.GetButton(2).RootUIComp), this.wgi.SetFunction(this.Yko), this.wgi.SetLocalTextNew("ConfirmBox_1_ButtonText_0"), this.vKt = new ButtonItem_1.ButtonItem(this.GetButton(3).RootUIComp), this.vKt.SetFunction(this.Mxl), this.PPl(i.GetSkipTipTitleTextId(this.LOe)), this.xPl(i.GetSkipTipContentTextId(this.LOe))
+        this.Sxl = t?.SkipCallBack, this.LOe = t?.ActivityId, this.wgi = new ButtonItem_1.ButtonItem(this
+                .GetButton(2)
+                .RootUIComp), this.wgi.SetFunction(this.Yko), this.wgi.SetLocalTextNew(
+                "ConfirmBox_1_ButtonText_0"), this.vKt = new ButtonItem_1.ButtonItem(this.GetButton(3)
+                .RootUIComp), this.vKt.SetFunction(this.Mxl), this.PPl(i.GetSkipTipTitleTextId(this.LOe)), this
+            .xPl(i.GetSkipTipContentTextId(this.LOe))
     }
     xPl(t, ...i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t, i)

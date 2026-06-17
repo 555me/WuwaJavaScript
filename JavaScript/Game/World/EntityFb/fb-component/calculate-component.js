@@ -13,10 +13,12 @@ class CalculateComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCalculateComponent(t, e) {
-        return (e || new CalculateComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CalculateComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCalculateComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CalculateComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CalculateComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -24,7 +26,8 @@ class CalculateComponent {
     }
     vars(t, e) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (e || new number_var_js_1.NumberVar).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new number_var_js_1.NumberVar)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     varsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -32,7 +35,8 @@ class CalculateComponent {
     }
     functions(t, e) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (e || new type_function_js_1.TypeFunction).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (e || new type_function_js_1.TypeFunction)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     functionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -70,7 +74,9 @@ class CalculateComponent {
         return t.endObject()
     }
     static createCalculateComponent(t, e, s, a) {
-        return CalculateComponent.startCalculateComponent(t), CalculateComponent.addDisabled(t, e), CalculateComponent.addVars(t, s), CalculateComponent.addFunctions(t, a), CalculateComponent.endCalculateComponent(t)
+        return CalculateComponent.startCalculateComponent(t), CalculateComponent.addDisabled(t, e),
+            CalculateComponent.addVars(t, s), CalculateComponent.addFunctions(t, a), CalculateComponent
+            .endCalculateComponent(t)
     }
 }
 exports.CalculateComponent = CalculateComponent;

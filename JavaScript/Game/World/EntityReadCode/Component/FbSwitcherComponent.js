@@ -6,7 +6,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbActionInfo_1 = require("../Action/FbActionInfo");
 class FbSwitcherComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Euh = !1, this.Iuh = void 0, this.d_h = !1, this.m_h = void 0, this.akh = !1, this.hkh = void 0, this.lkh = !1, this._kh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Euh = !1, this.Iuh = void 0, this.d_h = !1, this
+            .m_h = void 0, this.akh = !1, this.hkh = void 0, this.lkh = !1, this._kh = void 0
     }
     static Create(t) {
         if (t) return new FbSwitcherComponent(t)

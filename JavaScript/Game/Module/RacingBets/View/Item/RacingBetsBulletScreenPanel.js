@@ -10,9 +10,12 @@ const UE = require("ue"),
     RacingBetsBulletScreenItem_1 = require("./RacingBetsBulletScreenItem");
 class RacingBetsBulletScreenPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Ue1 = 0, this.Be1 = 0, this.ke1 = 80, this.Oe1 = 200, this.qe1 = .2, this.Ge1 = 5, this.Fe1 = 0, this.TDe = void 0, this.Ne1 = new Map, this.Ve1 = 0, this.je1 = new Set, this.He1 = [], this.$e1 = [], this.Q01 = [], this.NQC = [], this.fGo = void 0, this.J_ = t => {
-            this.We1(t), this.Fe1 += t, this.Fe1 < this.Oe1 || this.Qe1() && (this.Fe1 %= this.Oe1, this.Ke1())
-        }
+        super(...arguments), this.Ue1 = 0, this.Be1 = 0, this.ke1 = 80, this.Oe1 = 200, this.qe1 = .2, this
+            .Ge1 = 5, this.Fe1 = 0, this.TDe = void 0, this.Ne1 = new Map, this.Ve1 = 0, this.je1 = new Set,
+            this.He1 = [], this.$e1 = [], this.Q01 = [], this.NQC = [], this.fGo = void 0, this.J_ = t => {
+                this.We1(t), this.Fe1 += t, this.Fe1 < this.Oe1 || this.Qe1() && (this.Fe1 %= this.Oe1, this
+                    .Ke1())
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,7 +24,12 @@ class RacingBetsBulletScreenPanel extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var t;
-        this.TDe = TimerSystem_1.FlowTimeTimerSystem.Forever(this.J_, TimerSystem_1.MIN_TIME, 1, void 0, void 0, !1), this.fGo = this.GetRootItem().GetAttachUIChild(0)?.GetOwner(), this.fGo && (t = this.GetItem(0), this.Ue1 = t.GetHeight(), this.Be1 = t.GetWidth(), this.Ve1 = Math.floor(this.Ue1 / this.ke1), this.fGo.GetUIItem().SetUIActive(!1))
+        this.TDe = TimerSystem_1.FlowTimeTimerSystem.Forever(this.J_, TimerSystem_1.MIN_TIME, 1, void 0, void 0,
+                !1), this.fGo = this.GetRootItem()
+            .GetAttachUIChild(0)
+            ?.GetOwner(), this.fGo && (t = this.GetItem(0), this.Ue1 = t.GetHeight(), this.Be1 = t.GetWidth(),
+                this.Ve1 = Math.floor(this.Ue1 / this.ke1), this.fGo.GetUIItem()
+                .SetUIActive(!1))
     }
     We1(t) {
         var e = t * this.qe1;
@@ -42,11 +50,13 @@ class RacingBetsBulletScreenPanel extends UiPanelBase_1.UiPanelBase {
                 e = !1;
             0 < this.Q01.length ? (t = this.Q01.shift(), e = !0) : t = this.$e1.shift();
             var i = await this.Ye1();
-            i.RefreshUi(t, e), this.ze1(t, i), i.GetRootItem().SetUIActive(!0), this.je1.add(i)
+            i.RefreshUi(t, e), this.ze1(t, i), i.GetRootItem()
+                .SetUIActive(!0), this.je1.add(i)
         }
     }
     Xe1(t) {
-        this.je1.delete(t), t.GetRootItem().SetUIActive(!1), this.He1.push(t);
+        this.je1.delete(t), t.GetRootItem()
+            .SetUIActive(!1), this.He1.push(t);
         for (const e of t.OccupiedTracks) this.Ne1.delete(e);
         t.OccupiedTracks.length = 0
     }
@@ -96,14 +106,18 @@ class RacingBetsBulletScreenPanel extends UiPanelBase_1.UiPanelBase {
     }
     Ze1(t) {
         t = this.Ne1.get(t);
-        return !t || t.GetRootItem().GetAnchorOffsetX() + t.GetBulletScreenItemWidth() < this.Be1
+        return !t || t.GetRootItem()
+            .GetAnchorOffsetX() + t.GetBulletScreenItemWidth() < this.Be1
     }
     async Ye1() {
         var t, e;
-        return 0 < this.He1.length ? this.He1.pop() : (t = this.et1().GetOwner(), await (e = new RacingBetsBulletScreenItem_1.RacingBetsBulletScreenItem).CreateThenShowByActorAsync(t), e)
+        return 0 < this.He1.length ? this.He1.pop() : (t = this.et1()
+            .GetOwner(), await (e = new RacingBetsBulletScreenItem_1.RacingBetsBulletScreenItem)
+            .CreateThenShowByActorAsync(t), e)
     }
     K01(t) {
-        return 1 === ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsBulletScreen(t).Type ? 2 : 1
+        return 1 === ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsBulletScreen(t)
+            .Type ? 2 : 1
     }
     et1() {
         return LguiUtil_1.LguiUtil.CopyItem(this.fGo.GetUIItem(), this.GetRootItem())

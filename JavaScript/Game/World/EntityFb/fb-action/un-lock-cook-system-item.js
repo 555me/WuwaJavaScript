@@ -12,10 +12,12 @@ class UnLockCookSystemItem {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsUnLockCookSystemItem(t, o) {
-        return (o || new UnLockCookSystemItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new UnLockCookSystemItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUnLockCookSystemItem(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new UnLockCookSystemItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new UnLockCookSystemItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class UnLockCookSystemItem {
     }
     unlockOptionType() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_unlock_cook_system_option_js_1.UnionUnlockCookSystemOption.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_unlock_cook_system_option_js_1
+            .UnionUnlockCookSystemOption.NONE
     }
     unlockOption(t) {
         var o = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +48,9 @@ class UnLockCookSystemItem {
         return t.endObject()
     }
     static createUnLockCookSystemItem(t, o, e, s) {
-        return UnLockCookSystemItem.startUnLockCookSystemItem(t), UnLockCookSystemItem.addType(t, o), UnLockCookSystemItem.addUnlockOptionType(t, e), UnLockCookSystemItem.addUnlockOption(t, s), UnLockCookSystemItem.endUnLockCookSystemItem(t)
+        return UnLockCookSystemItem.startUnLockCookSystemItem(t), UnLockCookSystemItem.addType(t, o),
+            UnLockCookSystemItem.addUnlockOptionType(t, e), UnLockCookSystemItem.addUnlockOption(t, s),
+            UnLockCookSystemItem.endUnLockCookSystemItem(t)
     }
 }
 exports.UnLockCookSystemItem = UnLockCookSystemItem;

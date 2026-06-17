@@ -13,19 +13,26 @@ class GameAudioModel extends ModelBase_1.ModelBase {
         super(...arguments), this.Uq1 = void 0, this.u_l = new Map
     }
     get Bq1() {
-        return this.Uq1 || (this.Uq1 = new VehicleAudioEventInfo_1.VehicleAudioEventInfo, this.Uq1.Init()), this.Uq1
+        return this.Uq1 || (this.Uq1 = new VehicleAudioEventInfo_1.VehicleAudioEventInfo, this.Uq1.Init()), this
+            .Uq1
     }
     CheckTimeOutCooldownRecords() {
         var t = [];
         for (const o of this.u_l) o[1].CheckTimeOutCooldownRecords() && (o[1].Clear(), t.push(o[0]));
-        for (const e of t) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EntityCooldownProbability] 记录的实体上所有AudioEvent都一定时间未使用过，删除该条记录", ["EntityId", e]), this.u_l.delete(e)
+        for (const e of t) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42,
+                "[EntityCooldownProbability] 记录的实体上所有AudioEvent都一定时间未使用过，删除该条记录", ["EntityId", e]), this.u_l
+            .delete(e)
     }
     CheckAudioProbabilityInfo(t, o, e, i = !0, r = !0, n = !0) {
         if (!e) return !0;
-        var s = EntitySystem_1.EntitySystem.GetComponent(t, 316)?.GetMorphData()?.ModelId ?? 0;
-        if (n && s && !ControllerHolder_1.ControllerHolder.GameAudioController.CheckMorphAudioPlay(s, o)) return !1;
+        var s = EntitySystem_1.EntitySystem.GetComponent(t, 316)
+            ?.GetMorphData()
+            ?.ModelId ?? 0;
+        if (n && s && !ControllerHolder_1.ControllerHolder.GameAudioController.CheckMorphAudioPlay(s, o))
+        return !1;
         if (!e.TagProbability || 0 === e.TagProbability.Num()) {
-            if (0 === e.DefaultCooldownTime) return EntityCooldownProbability_1.EntityCooldownProbability.GetProbability(e.DefaultProbability);
+            if (0 === e.DefaultCooldownTime) return EntityCooldownProbability_1.EntityCooldownProbability
+                .GetProbability(e.DefaultProbability);
             if (0 === e.DefaultProbability) return !1
         }
         n = this.kq1(t, s);
@@ -39,9 +46,12 @@ class GameAudioModel extends ModelBase_1.ModelBase {
         return d.CheckPlayAudio(o, e, i, r)
     }
     UpdateAudioCooldownRecord(t, o, e, i, r = !0) {
-        var n = EntitySystem_1.EntitySystem.GetComponent(t, 316)?.GetMorphData()?.ModelId ?? 0,
+        var n = EntitySystem_1.EntitySystem.GetComponent(t, 316)
+            ?.GetMorphData()
+            ?.ModelId ?? 0,
             t = this.kq1(t, n);
-        this.u_l.get(t).UpdateCooldownRecord(o, e, i, r)
+        this.u_l.get(t)
+            .UpdateCooldownRecord(o, e, i, r)
     }
     kq1(t, o) {
         let e = t;

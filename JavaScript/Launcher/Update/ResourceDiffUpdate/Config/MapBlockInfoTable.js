@@ -17,7 +17,9 @@ class MapBlockInfoTable extends LauncherTable_1.TableReader {
         var t = new MapBlockInfoRow,
             o = r.readInt32(r.position()) + r.position(),
             a = r.__offset(o, 4),
-            n = (t.BlockId = a ? r.readInt32(o + a) : 0, a = r.__offset(o, 6), t.MapId = a ? r.readInt32(o + a) : 0, a = r.__offset(o, 8), t.PackName = a && r.__string(o + a) || "", (a = r.__offset(o, 14)) ? r.__vector_len(o + a) : 0);
+            n = (t.BlockId = a ? r.readInt32(o + a) : 0, a = r.__offset(o, 6), t.MapId = a ? r.readInt32(o +
+                a) : 0, a = r.__offset(o, 8), t.PackName = a && r.__string(o + a) || "", (a = r.__offset(o,
+                14)) ? r.__vector_len(o + a) : 0);
         for (let e = 0; e < n; e++) {
             var s = r.__indirect(r.__vector(o + a) + 4 * e),
                 l = r.__offset(s, 4),
@@ -32,7 +34,8 @@ class MapBlockInfoTable extends LauncherTable_1.TableReader {
 exports.MapBlockInfoTable = MapBlockInfoTable;
 class MapBlockInfoRow extends LauncherTable_1.TableBaseRow {
     constructor() {
-        super(...arguments), this.BlockId = 0, this.MapId = 0, this.PackName = "", this.BlockDatalayer = "", this.RegionName = "", this.RegionBoxes = []
+        super(...arguments), this.BlockId = 0, this.MapId = 0, this.PackName = "", this.BlockDatalayer = "",
+            this.RegionName = "", this.RegionBoxes = []
     }
     GetId() {
         return this.BlockId

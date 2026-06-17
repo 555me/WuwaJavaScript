@@ -13,14 +13,17 @@ class SearchTargetCfg {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSearchTargetCfg(t, e) {
-        return (e || new SearchTargetCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SearchTargetCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSearchTargetCfg(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SearchTargetCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SearchTargetCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     angleWeight(t, e) {
         var r = this.bb.__offset(this.bb_pos, 4);
-        return r ? (e || new entity_angle_weight_js_1.EntityAngleWeight).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new entity_angle_weight_js_1.EntityAngleWeight)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     angleWeightLength() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -28,7 +31,8 @@ class SearchTargetCfg {
     }
     lockConditions(t, e) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (e || new entity_category_weight_js_1.EntityCategoryWeight).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new entity_category_weight_js_1.EntityCategoryWeight)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     lockConditionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -70,7 +74,9 @@ class SearchTargetCfg {
         return t.endObject()
     }
     static createSearchTargetCfg(t, e, r, i) {
-        return SearchTargetCfg.startSearchTargetCfg(t), SearchTargetCfg.addAngleWeight(t, e), SearchTargetCfg.addLockConditions(t, r), SearchTargetCfg.addIgnoreDistanceWeight(t, i), SearchTargetCfg.endSearchTargetCfg(t)
+        return SearchTargetCfg.startSearchTargetCfg(t), SearchTargetCfg.addAngleWeight(t, e), SearchTargetCfg
+            .addLockConditions(t, r), SearchTargetCfg.addIgnoreDistanceWeight(t, i), SearchTargetCfg
+            .endSearchTargetCfg(t)
     }
 }
 exports.SearchTargetCfg = SearchTargetCfg;

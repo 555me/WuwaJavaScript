@@ -2,10 +2,13 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ActivityBlackCoastConfig = void 0;
-const BlackCoastThemeConfigByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/BlackCoastThemeConfigByActivityId"),
-    BlackCoastThemeRewardReByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/BlackCoastThemeRewardReByActivityId"),
+const BlackCoastThemeConfigByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/BlackCoastThemeConfigByActivityId"),
+    BlackCoastThemeRewardReByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/BlackCoastThemeRewardReByActivityId"),
     BlackCoastThemeRewardReById_1 = require("../../../../../Core/Define/ConfigQuery/BlackCoastThemeRewardReById"),
-    BlackCoastThemeStageReByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/BlackCoastThemeStageReByActivityId"),
+    BlackCoastThemeStageReByActivityId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/BlackCoastThemeStageReByActivityId"),
     BlackCoastThemeStageReById_1 = require("../../../../../Core/Define/ConfigQuery/BlackCoastThemeStageReById"),
     BlackCoastThemeTaskReByStageId_1 = require("../../../../../Core/Define/ConfigQuery/BlackCoastThemeTaskReByStageId"),
     BlackCoastThemeTaskReByTaskId_1 = require("../../../../../Core/Define/ConfigQuery/BlackCoastThemeTaskReByTaskId"),
@@ -18,7 +21,8 @@ class ActivityBlackCoastConfig extends ConfigBase_1.ConfigBase {
         return BlackCoastThemeStageReById_1.configBlackCoastThemeStageReById.GetConfig(e)
     }
     GetAllStageConfigByActivityId(e) {
-        return BlackCoastThemeStageReByActivityId_1.configBlackCoastThemeStageReByActivityId.GetConfigList(e) ?? []
+        return BlackCoastThemeStageReByActivityId_1.configBlackCoastThemeStageReByActivityId.GetConfigList(e) ??
+            []
     }
     GetTaskConfig(e) {
         return BlackCoastThemeTaskReByTaskId_1.configBlackCoastThemeTaskReByTaskId.GetConfig(e)
@@ -30,7 +34,8 @@ class ActivityBlackCoastConfig extends ConfigBase_1.ConfigBase {
         return BlackCoastThemeRewardReById_1.configBlackCoastThemeRewardReById.GetConfig(e)
     }
     GetAllRewardConfigByActivityId(e) {
-        return BlackCoastThemeRewardReByActivityId_1.configBlackCoastThemeRewardReByActivityId.GetConfigList(e) ?? []
+        return BlackCoastThemeRewardReByActivityId_1.configBlackCoastThemeRewardReByActivityId.GetConfigList(
+            e) ?? []
     }
 }
 exports.ActivityBlackCoastConfig = ActivityBlackCoastConfig;

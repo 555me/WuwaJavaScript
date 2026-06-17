@@ -16,7 +16,8 @@ class HiddenBossWindow extends UiViewBase_1.UiViewBase {
             var i = ConfigManager_1.ConfigManager.LevelPlayReportConfig.GetHiddenBossWindowConfig(e.UiId),
                 r = i.MarkId,
                 o = ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(r);
-            if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlayReport", 63, "[讨伐报告]隐藏boss解锁弹窗找不到对应的标记配置", ["弹窗Id", e.UiId], ["标记Id", i.MarkId]);
+            if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlayReport", 63,
+                "[讨伐报告]隐藏boss解锁弹窗找不到对应的标记配置", ["弹窗Id", e.UiId], ["标记Id", i.MarkId]);
             else {
                 this.CloseMe();
                 const e = {

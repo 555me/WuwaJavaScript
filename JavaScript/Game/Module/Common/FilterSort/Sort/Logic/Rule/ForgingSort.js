@@ -26,7 +26,8 @@ class ForgingSort extends CommonSort_1.CommonSort {
             const i = e - n;
             return i * (o ? -1 : 1)
         }, this.rje = (r, t, o) => {
-            return t.WeaponType !== r.WeaponType ? (t.WeaponType - r.WeaponType) * (o ? -1 : 1) : r.SortId - t.SortId
+            return t.WeaponType !== r.WeaponType ? (t.WeaponType - r.WeaponType) * (o ? -1 : 1) : r.SortId -
+                t.SortId
         }, this.iRt = (r, t, o) => {
             return r.ItemId !== t.ItemId ? (t.ItemId - r.ItemId) * (o ? -1 : 1) : r.SortId - t.SortId
         }

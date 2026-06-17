@@ -21,12 +21,14 @@ class KeySettingExclusiveTypeTabItem extends CommonTabItemBase_1.CommonTabItemBa
         ]
     }
     OnStart() {
-        super.OnStart(), this.GetExtendToggle(0).SetToggleState(0)
+        super.OnStart(), this.GetExtendToggle(0)
+            .SetToggleState(0)
     }
     OnRefresh(e, t, s) {
         this.UpdateTabIcon(e.Data?.GetIcon() ?? "");
         var i = this.GetText(2);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Data?.GetTitleData()?.TextId ?? "")
+        LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Data?.GetTitleData()
+            ?.TextId ?? "")
     }
     GetTabToggle() {
         return this.GetExtendToggle(0)

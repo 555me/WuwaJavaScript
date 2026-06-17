@@ -11,14 +11,18 @@ const CustomPromise_1 = require("../../../../../../../Core/Common/CustomPromise"
 class DockyardViewModelBase {
     constructor() {
         this.Yzt = void 0, this.IsInTrawlState = !1, this.CloseClick = () => {
-            this.BackpackPanelModel?.IsInSelectState ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Fishing_SelectingQuit") : this.Yzt?.CloseMe()
-        }, this.CheckCurrencyItemClick = () => !this.BackpackPanelModel?.IsInSelectState || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Fishing_SelectingQuit"), !1)
+            this.BackpackPanelModel?.IsInSelectState ? ScrollingTipsController_1.ScrollingTipsController
+                .ShowTipsByTextId("Fishing_SelectingQuit") : this.Yzt?.CloseMe()
+        }, this.CheckCurrencyItemClick = () => !this.BackpackPanelModel?.IsInSelectState || (
+            ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Fishing_SelectingQuit"), !1)
     }
     get RequestCabinType() {
-        return this.IsInTrawlState ? Protocol_1.Aki.Protocol.IXl.Proto_NetCabin : Protocol_1.Aki.Protocol.IXl.Proto_ShipCabin
+        return this.IsInTrawlState ? Protocol_1.Aki.Protocol.IXl.Proto_NetCabin : Protocol_1.Aki.Protocol.IXl
+            .Proto_ShipCabin
     }
     RegisterView(t) {
-        this.Yzt = t, this.BackpackPanelModel.RegisterViewModel(this), this.ListPanelModel.RegisterBackpackPanelModel(this.BackpackPanelModel)
+        this.Yzt = t, this.BackpackPanelModel.RegisterViewModel(this), this.ListPanelModel
+            .RegisterBackpackPanelModel(this.BackpackPanelModel)
     }
     AllSellClick() {}
     IsTrawlInteractive() {
@@ -42,7 +46,8 @@ class DockyardViewModelBase {
                 RightDataList: e,
                 RemoveIncId: this.BackpackPanelModel.InSelectedBlockId,
                 Callback: t => {
-                    t && (this.ListPanelModel.DeleteSelectedItemBlockAndRefresh(), this.BackpackPanelModel.Panel.DestroySelectItemBlock())
+                    t && (this.ListPanelModel.DeleteSelectedItemBlockAndRefresh(), this.BackpackPanelModel.Panel
+                        .DestroySelectItemBlock())
                 }
             };
         ControllerHolder_1.ControllerHolder.FishingController.RequestFishingCabinPut(t)
@@ -51,12 +56,15 @@ class DockyardViewModelBase {
         this.BackpackPanelModel.IsOutOfRange || this.BackpackPanelModel.Panel.RotateClick()
     }
     ConfirmClick() {
-        this.BackpackPanelModel.CanConfirm() ? this.BackpackPanelModel.IsOverlap() ? this.BackpackPanelModel.Panel.HandleOverlapConfirm() : this.TrySetSelectedItemBlockToBackpack() : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Fishing_CantPutDown")
+        this.BackpackPanelModel.CanConfirm() ? this.BackpackPanelModel.IsOverlap() ? this.BackpackPanelModel.Panel
+            .HandleOverlapConfirm() : this.TrySetSelectedItemBlockToBackpack() : ControllerHolder_1.ControllerHolder
+            .ScrollingTipsController.ShowTipsByTextId("Fishing_CantPutDown")
     }
     HandleDragResult() {
         if (this.BackpackPanelModel?.IsDragFail) {
             if (this.IsInTrawlState) {
-                if (this.BackpackPanelModel.Panel.IsWareHouseDragToBackpack()) return void this.BackpackPanelModel.Panel.SetItemBlockToWareHouse();
+                if (this.BackpackPanelModel.Panel.IsWareHouseDragToBackpack()) return void this.BackpackPanelModel
+                    .Panel.SetItemBlockToWareHouse();
                 if (this.ListPanelModel.CanDragToListPanel(!1)) return void this.bXl();
                 this.ListPanelModel.RefreshDragTips(!1, !0)
             }
@@ -64,7 +72,8 @@ class DockyardViewModelBase {
         } else this.BackpackPanelModel?.Panel.HandleDragSuccess()
     }
     BackpackTick(t) {
-        this.BackpackPanelModel.Tick(), this.ListPanelModel.RefreshDragTips(this.BackpackPanelModel.IsInDragState, !this.BackpackPanelModel.IsDragFail)
+        this.BackpackPanelModel.Tick(), this.ListPanelModel.RefreshDragTips(this.BackpackPanelModel.IsInDragState, !
+            this.BackpackPanelModel.IsDragFail)
     }
     NotifyItemBlockToWareHouse(t) {
         this.ListPanelModel.SetItemBlockToWareHouse(t)
@@ -87,7 +96,8 @@ class DockyardViewModelBase {
                 LeftDataList: t,
                 RightDataList: i,
                 Callback: t => {
-                    t && (this.ListPanelModel.DeleteSelectedItemBlockAndRefresh(), this.BackpackPanelModel.Panel.HandleFinishConfirm()), e.SetResult(t)
+                    t && (this.ListPanelModel.DeleteSelectedItemBlockAndRefresh(), this.BackpackPanelModel.Panel
+                        .HandleFinishConfirm()), e.SetResult(t)
                 }
             };
         return ControllerHolder_1.ControllerHolder.FishingController.RequestFishingCabinPut(t), e.Promise
@@ -95,17 +105,22 @@ class DockyardViewModelBase {
     GetLeftPanelItemBlockDataList() {
         var t = [];
         if (this.IsInTrawlState)
-            for (const e of this.ListPanelModel.ShowItemList) e.IncId !== this.ListPanelModel.InSelectedBlockId && t.push(e.GetServerData());
+            for (const e of this.ListPanelModel.ShowItemList) e.IncId !== this.ListPanelModel.InSelectedBlockId && t
+                .push(e.GetServerData());
         return t
     }
     TXl() {
         var t = [];
         if (this.IsInTrawlState)
-            for (const e of this.ListPanelModel.ShowItemList) e.IncId !== this.ListPanelModel.InSelectedBlockId && e.IncId !== this.BackpackPanelModel.InSelectedBlockId && t.push(e.GetServerData());
+            for (const e of this.ListPanelModel.ShowItemList) e.IncId !== this.ListPanelModel.InSelectedBlockId && e
+                .IncId !== this.BackpackPanelModel.InSelectedBlockId && t.push(e.GetServerData());
         return t
     }
     async bXl() {
-        if (this.ListPanelModel.HasItemBlockInWareHouse(this.BackpackPanelModel.InSelectedBlockId)) return this.ListPanelModel.ResetSelectedBlock(), this.ListPanelModel.Panel.RefreshListItemStateByIncId(this.BackpackPanelModel.InSelectedBlockId), this.BackpackPanelModel.Panel.DestroySelectItemBlock(), !0;
+        if (this.ListPanelModel.HasItemBlockInWareHouse(this.BackpackPanelModel.InSelectedBlockId)) return this
+            .ListPanelModel.ResetSelectedBlock(), this.ListPanelModel.Panel.RefreshListItemStateByIncId(this
+                .BackpackPanelModel.InSelectedBlockId), this.BackpackPanelModel.Panel.DestroySelectItemBlock(),
+            !0;
         const e = new CustomPromise_1.CustomPromise;
         var t = this.GetLeftPanelItemBlockDataList(),
             i = this.BackpackPanelModel.Panel.GetItemBlockDataListExcludeSelected(),
@@ -116,7 +131,8 @@ class DockyardViewModelBase {
                 LeftDataList: t,
                 RightDataList: i,
                 Callback: t => {
-                    t ? this.BackpackPanelModel.Panel.SetItemBlockToWareHouse() : this.BackpackPanelModel.Panel.HandleDragFail(), e.SetResult(t)
+                    t ? this.BackpackPanelModel.Panel.SetItemBlockToWareHouse() : this.BackpackPanelModel
+                        .Panel.HandleDragFail(), e.SetResult(t)
                 }
             });
         return ControllerHolder_1.ControllerHolder.FishingController.RequestFishingCabinPut(s), e.Promise

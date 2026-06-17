@@ -10,14 +10,23 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
 class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default {
     constructor() {
-        super(...arguments), this.FlowListName = "", this.FlowId = 0, this.StateId = 0, this.PbDataIds = void 0, this.EnterRadius = 0, this.LeaveRadius = 0, this.EnterHeight = 0, this.LeaveHeight = 0, this.IsInitTsVariables = !1, this.TsFlowListName = "", this.TsFlowId = 0, this.TsStateId = 0, this.TsPbDataIds = new Array, this.TsEnterRadius = 0, this.TsLeaveRadius = 0, this.TsEnterHeight = 0, this.TsLeaveHeight = 0
+        super(...arguments), this.FlowListName = "", this.FlowId = 0, this.StateId = 0, this.PbDataIds = void 0,
+            this.EnterRadius = 0, this.LeaveRadius = 0, this.EnterHeight = 0, this.LeaveHeight = 0, this
+            .IsInitTsVariables = !1, this.TsFlowListName = "", this.TsFlowId = 0, this.TsStateId = 0, this
+            .TsPbDataIds = new Array, this.TsEnterRadius = 0, this.TsLeaveRadius = 0, this.TsEnterHeight = 0,
+            this.TsLeaveHeight = 0
     }
     Constructor() {
-        super.Constructor(), this.IsInitTsVariables = !1, this.TsFlowListName = "", this.TsFlowId = 0, this.TsStateId = 0, this.TsPbDataIds = new Array, this.TsEnterRadius = 0, this.TsLeaveRadius = 0, this.TsEnterHeight = 0, this.TsLeaveHeight = 0
+        super.Constructor(), this.IsInitTsVariables = !1, this.TsFlowListName = "", this.TsFlowId = 0, this
+            .TsStateId = 0, this.TsPbDataIds = new Array, this.TsEnterRadius = 0, this.TsLeaveRadius = 0, this
+            .TsEnterHeight = 0, this.TsLeaveHeight = 0
     }
     InitTsVariables() {
         if (!this.IsInitTsVariables || GlobalData_1.GlobalData.IsPlayInEditor) {
-            this.IsInitTsVariables = !0, this.TsFlowListName = this.FlowListName, this.TsFlowId = this.FlowId, this.TsStateId = this.StateId, this.TsEnterRadius = this.EnterRadius, this.TsLeaveRadius = this.LeaveRadius, this.TsEnterHeight = this.EnterHeight, this.TsLeaveHeight = this.LeaveHeight, this.TsPbDataIds.length = 0;
+            this.IsInitTsVariables = !0, this.TsFlowListName = this.FlowListName, this.TsFlowId = this.FlowId,
+                this.TsStateId = this.StateId, this.TsEnterRadius = this.EnterRadius, this.TsLeaveRadius = this
+                .LeaveRadius, this.TsEnterHeight = this.EnterHeight, this.TsLeaveHeight = this.LeaveHeight, this
+                .TsPbDataIds.length = 0;
             var i = this.PbDataIds?.Num() ?? 0;
             for (let t = 0; t < i; t++) {
                 var s = this.PbDataIds.Get(t);
@@ -35,10 +44,23 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default {
                             o = [e];
                         let t = !1;
                         for (const r of this.TsPbDataIds) r === e ? t = !0 : o.push(r);
-                        t ? (s = this.CreateCharacterFlowData(), ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 50, "禁止添加非自身参与的多人冒泡", ["PbDataId", e], ["FlowName", this.TsFlowListName], ["FlowId", this.TsFlowId], ["StateId", this.TsStateId])
-                    } else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskPlayBubble]无效的ActorComp", ["Type", t.GetClass().GetName()])
-                } else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskPlayBubble]无效的FlowListName", ["Type", t.GetClass().GetName()])
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()]);
+                        t ? (s = this.CreateCharacterFlowData(), ControllerHolder_1.ControllerHolder
+                                .DynamicFlowController.AddDynamicFlow(s)) : Log_1.Log.CheckError() && Log_1.Log
+                            .Error("LevelAi", 50, "禁止添加非自身参与的多人冒泡", ["PbDataId", e], ["FlowName", this
+                                .TsFlowListName
+                            ], ["FlowId", this.TsFlowId], ["StateId", this.TsStateId])
+                    } else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50,
+                        "[TsTaskPlayBubble]无效的ActorComp", ["Type", t.GetClass()
+                            .GetName()
+                        ])
+                } else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50,
+                    "[TsTaskPlayBubble]无效的FlowListName", ["Type", t.GetClass()
+                        .GetName()
+                    ])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t
+            .GetClass()
+            .GetName()
+        ]);
         this.FinishExecute(!0)
     }
     CreateCharacterFlowData() {

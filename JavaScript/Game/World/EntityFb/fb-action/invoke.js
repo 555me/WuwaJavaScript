@@ -12,10 +12,12 @@ class Invoke {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsInvoke(t, i) {
-        return (i || new Invoke).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new Invoke)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInvoke(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new Invoke).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new Invoke)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     who() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class Invoke {
     }
     actionInfo(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startInvoke(t) {
         t.startObject(2)

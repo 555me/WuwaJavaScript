@@ -11,10 +11,12 @@ class UnlockCookSystemCookBook {
         return this.bb_pos = o, this.bb = t, this
     }
     static getRootAsUnlockCookSystemCookBook(o, t) {
-        return (t || new UnlockCookSystemCookBook).__init(o.readInt32(o.position()) + o.position(), o)
+        return (t || new UnlockCookSystemCookBook)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsUnlockCookSystemCookBook(o, t) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new UnlockCookSystemCookBook).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new UnlockCookSystemCookBook)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     type(o) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class UnlockCookSystemCookBook {
         return o.endObject()
     }
     static createUnlockCookSystemCookBook(o, t, k) {
-        return UnlockCookSystemCookBook.startUnlockCookSystemCookBook(o), UnlockCookSystemCookBook.addType(o, t), UnlockCookSystemCookBook.addCookBookId(o, k), UnlockCookSystemCookBook.endUnlockCookSystemCookBook(o)
+        return UnlockCookSystemCookBook.startUnlockCookSystemCookBook(o), UnlockCookSystemCookBook.addType(o, t),
+            UnlockCookSystemCookBook.addCookBookId(o, k), UnlockCookSystemCookBook.endUnlockCookSystemCookBook(o)
     }
 }
 exports.UnlockCookSystemCookBook = UnlockCookSystemCookBook;

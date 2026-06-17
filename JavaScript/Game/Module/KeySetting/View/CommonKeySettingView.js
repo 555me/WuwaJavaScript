@@ -33,7 +33,8 @@ class CommonKeySettingView extends UiViewBase_1.UiViewBase {
     }
     UR1() {
         var e = this.OpenParam;
-        e?.BgSourceId && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.BgSourceId), this.SetTextureByPath(e, this.GetTexture(2)))
+        e?.BgSourceId && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.BgSourceId), this
+            .SetTextureByPath(e, this.GetTexture(2)))
     }
 }
 exports.CommonKeySettingView = CommonKeySettingView;

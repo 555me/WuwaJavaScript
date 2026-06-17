@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, i, s) {
+var __decorate = this && this.__decorate || function (t, e, i, s) {
     var o, n = arguments.length,
         r = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, s);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(o = t[h]) && (r = (n < 3 ? o(r) : 3 < n ? o(e, i, r) : o(e, i)) || r);
+        for (var h = t.length - 1; 0 <= h; h--)(o = t[h]) && (r = (n < 3 ? o(r) : 3 < n ? o(e, i, r) : o(e, i)) ||
+            r);
     return 3 < n && r && Object.defineProperty(e, i, r), r
 };
 Object.defineProperty(exports, "__esModule", {
@@ -24,27 +25,43 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     UiModelComponentInterface_1 = require("../UiModelComponentInterface");
 let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.mBr = void 0, this.ywr = void 0, this.n$t = void 0, this.m1t = void 0, this.Xte = void 0, this.Yfp = new Map, this.f4C = new Map, this.C4C = new Map, this.Icp = new Map, this.zfp = new Map, this.T4p = new Map, this.R4p = new Map, this.xXp = new Map, this.BXp = new Map, this.kXp = new Map, this.f9p = !1, this.K$p = void 0, this.qXp = (t, e) => {
-            for (const i of this.xXp.values()) i.has(t) && i.set(t, e);
-            for (const s of this.BXp.values()) s.has(t) && s.set(t, e);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp Tag变化", ["tagId", t], ["tagExist", e]), this.bcp()
-        }, this.Tcp = () => {
-            this.f9p = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 角色模型开始加载", ["handles", [...this.C4C.keys()]]), this.Rcp(!1), this.Jfp(), this.Zfp();
-            var t = this.K$p;
-            this.K$p = void 0, this.RefreshModels(t)
-        }, this.Lcp = () => {
-            this.f9p = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 角色模型加载完成", ["handles", [...this.C4C.keys()]]), this.p4C(), this.bcp();
-            for (var [t, e] of this.Yfp) e.HideInUi ? this.eCp(t, e.OrnamentUiBuff) : this.C4C.has(t) && (this.Dcp(t), this.eCp(t, e.OrnamentUiBuff))
-        }
+        super(...arguments), this.mBr = void 0, this.ywr = void 0, this.n$t = void 0, this.m1t = void 0, this
+            .Xte = void 0, this.Yfp = new Map, this.f4C = new Map, this.C4C = new Map, this.Icp = new Map, this
+            .zfp = new Map, this.T4p = new Map, this.R4p = new Map, this.xXp = new Map, this.BXp = new Map, this
+            .kXp = new Map, this.f9p = !1, this.K$p = void 0, this.qXp = (t, e) => {
+                for (const i of this.xXp.values()) i.has(t) && i.set(t, e);
+                for (const s of this.BXp.values()) s.has(t) && s.set(t, e);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp Tag变化", ["tagId", t], [
+                    "tagExist", e
+                ]), this.bcp()
+            }, this.Tcp = () => {
+                this.f9p = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 角色模型开始加载",
+                    ["handles", [...this.C4C.keys()]]), this.Rcp(!1), this.Jfp(), this.Zfp();
+                var t = this.K$p;
+                this.K$p = void 0, this.RefreshModels(t)
+            }, this.Lcp = () => {
+                this.f9p = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 角色模型加载完成",
+                    ["handles", [...this.C4C.keys()]]), this.p4C(), this.bcp();
+                for (var [t, e] of this.Yfp) e.HideInUi ? this.eCp(t, e.OrnamentUiBuff) : this.C4C.has(t) && (
+                    this.Dcp(t), this.eCp(t, e.OrnamentUiBuff))
+            }
     }
     OnInit() {
-        this.mBr = this.Owner.CheckGetComponent(13), this.ywr = this.Owner.CheckGetComponent(0), this.n$t = this.Owner.CheckGetComponent(1), this.m1t = this.Owner.CheckGetComponent(23), this.Xte = this.Owner.GetComponent(7)
+        this.mBr = this.Owner.CheckGetComponent(13), this.ywr = this.Owner.CheckGetComponent(0), this.n$t = this
+            .Owner.CheckGetComponent(1), this.m1t = this.Owner.CheckGetComponent(23), this.Xte = this.Owner
+            .GetComponent(7)
     }
     OnStart() {
-        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.Tcp), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.Lcp), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete, this.Lcp)
+        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart,
+            this.Tcp), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName
+            .OnUiModelLoadComplete, this.Lcp), EventSystem_1.EventSystem.AddWithTarget(this.Owner,
+            EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete, this.Lcp)
     }
     OnEnd() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.Tcp), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.Lcp), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete, this.Lcp), this.Pcp()
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart,
+            this.Tcp), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName
+            .OnUiModelLoadComplete, this.Lcp), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner,
+            EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete, this.Lcp), this.Pcp()
     }
     SetPendingContexts(t) {
         this.K$p = t
@@ -57,28 +74,52 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
         return void 0 !== this.K$p
     }
     RefreshModels(t, e = !1) {
-        t = t?.length ? t : UiModelUtil_1.UiModelUtil.GetSkinWearingOrnamentContexts(this.mBr.RoleDataId, this.mBr.RoleSkinId);
+        t = t?.length ? t : UiModelUtil_1.UiModelUtil.GetSkinWearingOrnamentContexts(this.mBr.RoleDataId, this
+            .mBr.RoleSkinId);
         if (t?.length) {
             if (e || !this.tCp(t)) {
                 var i = t.map(t => t.ModelId),
                     s = [...this.C4C.keys()],
                     o = this.Ucp();
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 更新饰品", ["oldHandles", s], ["newList", i], ["roleModelLoaded", o], ["forceRefresh", e], ["ownerMeshName", this.n$t?.MainMeshComponent?.SkeletalMesh?.GetName()]), this.Yfp.clear();
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 更新饰品", ["oldHandles", s],
+                    ["newList", i], ["roleModelLoaded", o], ["forceRefresh", e], ["ownerMeshName", this.n$t
+                        ?.MainMeshComponent?.SkeletalMesh?.GetName()
+                    ]), this.Yfp.clear();
                 for (const h of t) this.Yfp.set(h.ModelId, h);
                 var n, r = new Set;
-                for (const a of [...this.C4C.keys()]) this.Yfp.has(a) ? r.add(a) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 销毁饰品", ["modelId", a]), this.Acp(a));
-                for (const [l, f] of this.Yfp) f.HideInUi ? o && this.eCp(l, f.OrnamentUiBuff) : (this.f4C.set(l, 1), r.has(l) || (this.C4C.get(l) ? o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 复用已有Handle", ["modelId", l]), this.v4C(l), this.y4C(l), this.Dcp(l), this.eCp(l, f.OrnamentUiBuff)) : (n = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(24), this.C4C.set(l, n), this.GXp(l), (n = n.Model.CheckGetComponent(42)).SetAttachActorComponent(this.n$t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 开始加载饰品", ["modelId", l]), n.LoadModelByModelId(l, 0, !1, () => {
-                    var t;
-                    this.C4C.has(l) ? (t = this.Ucp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 饰品加载回调", ["modelId", l], ["roleModelLoaded", t], ["ownerMeshName", this.n$t?.MainMeshComponent?.SkeletalMesh?.GetName()]), t && (this.v4C(l), this.y4C(l), this.Dcp(l), this.eCp(l, f.OrnamentUiBuff))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 饰品加载回调-Handle已销毁", ["modelId", l])
-                }, void 0, !0))))
+                for (const a of [...this.C4C.keys()]) this.Yfp.has(a) ? r.add(a) : (Log_1.Log.CheckDebug() &&
+                    Log_1.Log.Debug("UiModel", 97, "OrnamentComp 销毁饰品", ["modelId", a]), this.Acp(a));
+                for (const [l, f] of this.Yfp) f.HideInUi ? o && this.eCp(l, f.OrnamentUiBuff) : (this.f4C.set(
+                    l, 1), r.has(l) || (this.C4C.get(l) ? o && (Log_1.Log.CheckDebug() && Log_1.Log
+                    .Debug("UiModel", 97, "OrnamentComp 复用已有Handle", ["modelId", l]), this.v4C(l),
+                    this.y4C(l), this.Dcp(l), this.eCp(l, f.OrnamentUiBuff)) : (n =
+                    SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(24), this
+                    .C4C.set(l, n), this.GXp(l), (n = n.Model.CheckGetComponent(42))
+                    .SetAttachActorComponent(this.n$t), Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+                        "UiModel", 97, "OrnamentComp 开始加载饰品", ["modelId", l]), n.LoadModelByModelId(
+                        l, 0, !1, () => {
+                            var t;
+                            this.C4C.has(l) ? (t = this.Ucp(), Log_1.Log.CheckDebug() && Log_1.Log
+                                    .Debug("UiModel", 97, "OrnamentComp 饰品加载回调", ["modelId", l], [
+                                        "roleModelLoaded", t
+                                    ], ["ownerMeshName", this.n$t?.MainMeshComponent
+                                        ?.SkeletalMesh?.GetName()
+                                    ]), t && (this.v4C(l), this.y4C(l), this.Dcp(l), this.eCp(l, f
+                                        .OrnamentUiBuff))) : Log_1.Log.CheckDebug() && Log_1.Log
+                                .Debug("UiModel", 97, "OrnamentComp 饰品加载回调-Handle已销毁", ["modelId",
+                                    l])
+                        }, void 0, !0))))
             }
         } else this.Pcp()
     }
     GetActorByModelId(t) {
-        return this.C4C.get(t)?.Model?.CheckGetComponent(1)?.Actor
+        return this.C4C.get(t)
+            ?.Model?.CheckGetComponent(1)
+            ?.Actor
     }
     OnModelDitherEffectChange(t) {
-        for (const e of this.C4C.values())(e.Model?.CheckGetComponent(0))?.SetDitherEffect(t)
+        for (const e of this.C4C.values())(e.Model?.CheckGetComponent(0))
+            ?.SetDitherEffect(t)
     }
     OnRenderingMaterialAdd(t, e, i, s) {
         this.T4p.set(t, {
@@ -107,7 +148,8 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
     }
     xcp(t, e) {
         var t = this.C4C.get(t);
-        t && e !== (t = t.Model.CheckGetComponent(0))?.GetVisible() && t?.SetVisible(e)
+        t && e !== (t = t.Model.CheckGetComponent(0))
+            ?.GetVisible() && t?.SetVisible(e)
     }
     tCp(t) {
         if (t.length !== this.Yfp.size) return !1;
@@ -120,7 +162,11 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
     }
     v4C(t) {
         var e;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 饰品AttachToRole", ["modelId", t], ["defer", this.f9p], ["roleModelLoaded", this.Ucp()], ["ownerMeshName", this.n$t?.MainMeshComponent?.SkeletalMesh?.GetName()]), !this.f9p && this.Ucp() && (e = this.C4C.get(t)) && ((e.Model?.CheckGetComponent(42))?.AttachToTarget(), this.b4p(t, e))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 饰品AttachToRole", ["modelId", t],
+            ["defer", this.f9p], ["roleModelLoaded", this.Ucp()], ["ownerMeshName", this.n$t
+                ?.MainMeshComponent?.SkeletalMesh?.GetName()
+            ]), !this.f9p && this.Ucp() && (e = this.C4C.get(t)) && ((e.Model?.CheckGetComponent(42))
+            ?.AttachToTarget(), this.b4p(t, e))
     }
     p4C() {
         for (const t of this.C4C.keys()) this.v4C(t)
@@ -131,11 +177,15 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
     Acp(t) {
         this.R4p.delete(t), this.FXp(t), this.iCp(t), this.kcp(t);
         var e = this.C4C.get(t);
-        e && SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(e), this.C4C.delete(t), this.f4C.delete(t), this.Yfp.delete(t)
+        e && SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(e), this.C4C.delete(t),
+            this.f4C.delete(t), this.Yfp.delete(t)
     }
     Pcp() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 销毁所有饰品", ["handles", [...this.C4C.keys()]]), this.R4p.clear(), this.NXp(), this.Zfp(), this.Jfp();
-        for (const t of this.C4C.values()) SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(t);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "OrnamentComp 销毁所有饰品", ["handles", [...this.C4C
+            .keys()
+        ]]), this.R4p.clear(), this.NXp(), this.Zfp(), this.Jfp();
+        for (const t of this.C4C.values()) SkeletalObserverManager_1.SkeletalObserverManager
+            .DestroySkeletalObserver(t);
         this.C4C.clear(), this.f4C.clear(), this.Yfp.clear()
     }
     eCp(t, e) {
@@ -159,13 +209,16 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
     }
     GXp(t) {
         var e, i, s;
-        this.Xte && (e = this.M4C(t), i = new Map, s = new Map, this.VXp(i, e.UIDisplayTags.GameplayTags), this.VXp(s, e.UIHideTags.GameplayTags), this.xXp.set(t, i), this.BXp.set(t, s))
+        this.Xte && (e = this.M4C(t), i = new Map, s = new Map, this.VXp(i, e.UIDisplayTags.GameplayTags), this
+            .VXp(s, e.UIHideTags.GameplayTags), this.xXp.set(t, i), this.BXp.set(t, s))
     }
     VXp(e, i) {
         if (this.Xte)
             for (let t = 0; t < i.Num(); t++) {
                 var s, o = i.Get(t);
-                o.TagId && !e.has(o.TagId) && (e.set(o.TagId, this.Xte.ContainsTagById(o.TagId)), 0 === (s = this.kXp.get(o.TagId) ?? 0) && this.Xte.AddTagListener(o.TagId, this.qXp), this.kXp.set(o.TagId, s + 1))
+                o.TagId && !e.has(o.TagId) && (e.set(o.TagId, this.Xte.ContainsTagById(o.TagId)), 0 === (s =
+                        this.kXp.get(o.TagId) ?? 0) && this.Xte.AddTagListener(o.TagId, this.qXp), this.kXp
+                    .set(o.TagId, s + 1))
             }
     }
     FXp(t) {
@@ -204,7 +257,8 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "饰品有配置常驻特效", ["Id", e]);
                 var t = this.C4C.get(e);
                 if (t) {
-                    var o = t.Model?.CheckGetComponent(1)?.MainMeshComponent;
+                    var o = t.Model?.CheckGetComponent(1)
+                        ?.MainMeshComponent;
                     if (o) {
                         var n = t.Model?.CheckGetComponent(4);
                         if (n) {
@@ -212,8 +266,14 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
                             for (let t = 0; t < s.Effects.Num(); t++) {
                                 var r = s.Effects.Get(t),
                                     h = new UiModelEffectComponent_1.UiModelEffectPlayContext,
-                                    r = (h.EffectPath = r.EffectData.ToAssetPathName(), h.AttachTargetComponent = o, h.Transform = MathUtils_1.MathUtils.DefaultTransformDouble, h.SocketName = FNameUtil_1.FNameUtil.GetDynamicFName(r.EffectSocketName) ?? FNameUtil_1.FNameUtil.EMPTY, n.PlayEffectByContext(h));
-                                i.add(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "加载饰品常驻特效", ["Id", e], ["EffectHandle", r], ["EffectPath", h.EffectPath])
+                                    r = (h.EffectPath = r.EffectData.ToAssetPathName(), h
+                                        .AttachTargetComponent = o, h.Transform = MathUtils_1.MathUtils
+                                        .DefaultTransformDouble, h.SocketName = FNameUtil_1.FNameUtil
+                                        .GetDynamicFName(r.EffectSocketName) ?? FNameUtil_1.FNameUtil.EMPTY, n
+                                        .PlayEffectByContext(h));
+                                i.add(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "加载饰品常驻特效", [
+                                    "Id", e
+                                ], ["EffectHandle", r], ["EffectPath", h.EffectPath])
                             }
                         }
                     }
@@ -228,7 +288,8 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
             if (i) {
                 var s = i.Model?.CheckGetComponent(4);
                 if (s) {
-                    for (const o of e) s.StopEffect(o, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "移除饰品常驻特效", ["Id", t], ["EffectHandle", o]);
+                    for (const o of e) s.StopEffect(o, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel",
+                        97, "移除饰品常驻特效", ["Id", t], ["EffectHandle", o]);
                     e.clear()
                 }
             }
@@ -245,7 +306,8 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
         var i = i.Model?.CheckGetComponent(1),
             h = i?.CharRenderingComponent;
         if (h) {
-            r = r ? h.AddMaterialControllerDataWithAnimObject(o, i.MainMeshComponent, void 0) : n ? h.AddMaterialControllerDataGroup(o) : h.AddMaterialControllerData(o);
+            r = r ? h.AddMaterialControllerDataWithAnimObject(o, i.MainMeshComponent, void 0) : n ? h
+                .AddMaterialControllerDataGroup(o) : h.AddMaterialControllerData(o);
             let t = this.R4p.get(e);
             t || (t = new Map, this.R4p.set(e, t)), t.set(s, r)
         }
@@ -253,8 +315,13 @@ let UiRoleOrnamentComponent = class UiRoleOrnamentComponent extends UiModelCompo
     w4p(t, e, i, s, o) {
         var t = this.R4p.get(t),
             n = t?.get(i);
-        void 0 !== n && (t.delete(i), t = (e.Model?.CheckGetComponent(1))?.CharRenderingComponent) && (o ? s ? t.RemoveMaterialControllerDataGroupWithEnding(n) : t.RemoveMaterialControllerDataWithEnding(n) : s ? t.RemoveMaterialControllerDataGroup(n) : t.RemoveMaterialControllerData(n))
+        void 0 !== n && (t.delete(i), t = (e.Model?.CheckGetComponent(1))
+            ?.CharRenderingComponent) && (o ? s ? t.RemoveMaterialControllerDataGroupWithEnding(n) : t
+            .RemoveMaterialControllerDataWithEnding(n) : s ? t.RemoveMaterialControllerDataGroup(n) : t
+            .RemoveMaterialControllerData(n))
     }
 };
-UiRoleOrnamentComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1, 2), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(24)], UiRoleOrnamentComponent), exports.UiRoleOrnamentComponent = UiRoleOrnamentComponent;
+UiRoleOrnamentComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1, 2), (0,
+        UiModelComponentDefine_1.RegisterUiModelComponent)(24)], UiRoleOrnamentComponent), exports
+    .UiRoleOrnamentComponent = UiRoleOrnamentComponent;
 //# sourceMappingURL=UiRoleOrnamentComponent.js.map

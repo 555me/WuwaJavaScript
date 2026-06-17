@@ -27,7 +27,9 @@ class TrapDefenseShopGoodsDetailPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.e0t = new ButtonItem_1.ButtonItem, this.e0t.SetFunction(this.xco), e.push(this.e0t.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(e)
+        this.e0t = new ButtonItem_1.ButtonItem, this.e0t.SetFunction(this.xco), e.push(this.e0t
+            .CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner())), await Promise.all(e)
     }
     OnStart() {
         ModelManager_1.ModelManager.TrapDefenseModel.ViewModelShop.AddOnSelectGoodsDelegate(this._Xc)

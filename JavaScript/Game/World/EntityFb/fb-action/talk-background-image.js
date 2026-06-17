@@ -11,10 +11,12 @@ class TalkBackgroundImage {
         return this.bb_pos = a, this.bb = t, this
     }
     static getRootAsTalkBackgroundImage(a, t) {
-        return (t || new TalkBackgroundImage).__init(a.readInt32(a.position()) + a.position(), a)
+        return (t || new TalkBackgroundImage)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsTalkBackgroundImage(a, t) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TalkBackgroundImage).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TalkBackgroundImage)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class TalkBackgroundImage {
         return a.endObject()
     }
     static createTalkBackgroundImage(a, t, e) {
-        return TalkBackgroundImage.startTalkBackgroundImage(a), TalkBackgroundImage.addType(a, t), TalkBackgroundImage.addImageAsset(a, e), TalkBackgroundImage.endTalkBackgroundImage(a)
+        return TalkBackgroundImage.startTalkBackgroundImage(a), TalkBackgroundImage.addType(a, t),
+            TalkBackgroundImage.addImageAsset(a, e), TalkBackgroundImage.endTalkBackgroundImage(a)
     }
 }
 exports.TalkBackgroundImage = TalkBackgroundImage;

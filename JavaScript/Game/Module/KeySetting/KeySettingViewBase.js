@@ -25,10 +25,24 @@ class KeySettingViewBase extends UiViewBase_1.UiViewBase {
         }
     }
     OnStartImplementImplement() {
-        KeySettingViewModel_1.KeySettingViewModel.OnViewStart(), KeySettingViewModel_1.KeySettingViewModel.AddOnWaitKeySettingDelegate(this.DYu), KeySettingViewModel_1.KeySettingViewModel.AddOnBeforeBeginEditKeyDelegate(this.UYu), KeySettingViewModel_1.KeySettingViewModel.AddOnBeginEditKeyDelegate(this.BYu), KeySettingViewModel_1.KeySettingViewModel.AddOnFinishEditKeyDelegate(this.kYu), KeySettingViewModel_1.KeySettingViewModel.AddOnKeySelectedDelegate(this.qYu), KeySettingViewModel_1.KeySettingViewModel.AddOnKeyChangeDelegate(this.OYu), KeySettingViewModel_1.KeySettingViewModel.AddOnKeyHoverDelegate(this.GYu), KeySettingViewModel_1.KeySettingViewModel.AddOnKeyUnHoverDelegate(this.FYu)
+        KeySettingViewModel_1.KeySettingViewModel.OnViewStart(), KeySettingViewModel_1.KeySettingViewModel
+            .AddOnWaitKeySettingDelegate(this.DYu), KeySettingViewModel_1.KeySettingViewModel
+            .AddOnBeforeBeginEditKeyDelegate(this.UYu), KeySettingViewModel_1.KeySettingViewModel
+            .AddOnBeginEditKeyDelegate(this.BYu), KeySettingViewModel_1.KeySettingViewModel
+            .AddOnFinishEditKeyDelegate(this.kYu), KeySettingViewModel_1.KeySettingViewModel
+            .AddOnKeySelectedDelegate(this.qYu), KeySettingViewModel_1.KeySettingViewModel
+            .AddOnKeyChangeDelegate(this.OYu), KeySettingViewModel_1.KeySettingViewModel.AddOnKeyHoverDelegate(
+                this.GYu), KeySettingViewModel_1.KeySettingViewModel.AddOnKeyUnHoverDelegate(this.FYu)
     }
     OnBeforeDestroyImplement() {
-        KeySettingViewModel_1.KeySettingViewModel.RemoveOnWaitKeySettingDelegate(this.DYu), KeySettingViewModel_1.KeySettingViewModel.RemoveOnBeforeBeginEditKeyDelegate(this.UYu), KeySettingViewModel_1.KeySettingViewModel.RemoveOnBeginEditKeyDelegate(this.BYu), KeySettingViewModel_1.KeySettingViewModel.RemoveOnFinishEditKeyDelegate(this.kYu), KeySettingViewModel_1.KeySettingViewModel.RemoveOnKeySelectedDelegate(this.qYu), KeySettingViewModel_1.KeySettingViewModel.RemoveOnKeyChangeDelegate(this.OYu), KeySettingViewModel_1.KeySettingViewModel.RemoveOnKeyHoverDelegate(this.GYu), KeySettingViewModel_1.KeySettingViewModel.RemoveOnKeyUnHoverDelegate(this.FYu), KeySettingViewModel_1.KeySettingViewModel.OnViewDestroy()
+        KeySettingViewModel_1.KeySettingViewModel.RemoveOnWaitKeySettingDelegate(this.DYu),
+            KeySettingViewModel_1.KeySettingViewModel.RemoveOnBeforeBeginEditKeyDelegate(this.UYu),
+            KeySettingViewModel_1.KeySettingViewModel.RemoveOnBeginEditKeyDelegate(this.BYu),
+            KeySettingViewModel_1.KeySettingViewModel.RemoveOnFinishEditKeyDelegate(this.kYu),
+            KeySettingViewModel_1.KeySettingViewModel.RemoveOnKeySelectedDelegate(this.qYu),
+            KeySettingViewModel_1.KeySettingViewModel.RemoveOnKeyChangeDelegate(this.OYu), KeySettingViewModel_1
+            .KeySettingViewModel.RemoveOnKeyHoverDelegate(this.GYu), KeySettingViewModel_1.KeySettingViewModel
+            .RemoveOnKeyUnHoverDelegate(this.FYu), KeySettingViewModel_1.KeySettingViewModel.OnViewDestroy()
     }
     OnWaitKeySetting() {}
     OnBeforeBeginEditKey() {}

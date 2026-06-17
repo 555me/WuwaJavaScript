@@ -9,7 +9,8 @@ class SurvivorsRogueCommandEvolve extends SurvivorsRogueCommandBase_1.SurvivorsR
         super(...arguments), this.StepSize = 1
     }
     ToString() {
-        return "[Evolve] Count: " + this.Dwd().length
+        return "[Evolve] Count: " + this.Dwd()
+            .length
     }
     OnStartExecute() {
         this.OpenView("SurvivorsRogueEvolveView", !0)
@@ -48,23 +49,27 @@ class SurvivorsRogueCommandEvolve extends SurvivorsRogueCommandBase_1.SurvivorsR
                     o = {
                         SourceType: 1,
                         SourceId: t.zys,
-                        TitleId: i ? "SurvivorsWeaponEvolution_SuperTitle" : "SurvivorsWeaponEvolution_Title",
+                        TitleId: i ? "SurvivorsWeaponEvolution_SuperTitle" :
+                            "SurvivorsWeaponEvolution_Title",
                         EvolveId: v.v9n,
                         BondType: 1,
                         BondId: t.NTd
                     };
                     let e = r.get(t.zys);
-                    (e = e || new Array).push(v.v9n), r.set(t.zys, e);
+                    (e = e || new Array)
+                    .push(v.v9n), r.set(t.zys, e);
                     break
                 }
             }
             o && e.push(o)
         }
-        var s = e.sort((e, o) => e.SourceType !== o.SourceType ? o.SourceType - e.SourceType : e.SourceId !== o.SourceId ? e.SourceId - o.SourceId : e.EvolveId - o.EvolveId);
+        var s = e.sort((e, o) => e.SourceType !== o.SourceType ? o.SourceType - e.SourceType : e.SourceId !== o
+            .SourceId ? e.SourceId - o.SourceId : e.EvolveId - o.EvolveId);
         for (let e = 0; e < s.length; e++) {
             var u = s[e],
                 a = s.at(e + 1);
-            1 !== u.SourceType || e !== s.length - 1 && u.SourceId === a?.SourceId || (u.WeaponEvolveIds = r.get(u.SourceId), u.PlayTween = !0)
+            1 !== u.SourceType || e !== s.length - 1 && u.SourceId === a?.SourceId || (u.WeaponEvolveIds = r
+                .get(u.SourceId), u.PlayTween = !0)
         }
         return s
     }

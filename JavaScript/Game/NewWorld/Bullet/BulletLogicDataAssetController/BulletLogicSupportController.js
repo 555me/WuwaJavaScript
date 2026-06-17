@@ -18,24 +18,42 @@ class BulletLogicSupportController extends BulletLogicController_1.BulletLogicCo
         super(t, e), this.uoe = void 0, this.Q7o = void 0, this.X7o = void 0
     }
     OnInit() {
-        this.koe(), this.Bullet.GetBulletInfo().BulletDataMain.Execution.SupportCamp.push(this.LogicController.Camp)
+        this.koe(), this.Bullet.GetBulletInfo()
+            .BulletDataMain.Execution.SupportCamp.push(this.LogicController.Camp)
     }
     koe() {
-        this.Q7o = new UE.TransformDouble, this.X7o = Vector_1.Vector.Create(0, 0, 0), this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass()), this.uoe.bIsSingle = !0, this.uoe.bIgnoreSelf = !0, this.uoe.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.Bullet), this.uoe.DrawTime = DRAW_TIME, TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.uoe, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.uoe, ColorUtils_1.ColorUtils.LinearRed)
+        this.Q7o = new UE.TransformDouble, this.X7o = Vector_1.Vector.Create(0, 0, 0), this.uoe = UE.NewObject(
+                UE.TraceLineElement.StaticClass()), this.uoe.bIsSingle = !0, this.uoe.bIgnoreSelf = !0, this.uoe
+            .AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.Bullet), this.uoe.DrawTime = DRAW_TIME,
+            TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.uoe, ColorUtils_1.ColorUtils
+            .LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.uoe, ColorUtils_1
+                .ColorUtils.LinearRed)
     }
     BulletLogicAction(t) {
         var e = t.GetBulletInfo();
-        e.AttackerCamp !== this.LogicController.Camp || e.HasTag(this.LogicController.Tag) || (e.AddTag(this.LogicController.Tag), ObjectUtils_1.ObjectUtils.SoftObjectReferenceValid(this.LogicController.Effect) && (t = this.$7o(t), BulletStaticFunction_1.BulletStaticFunction.PlayBulletEffect(GlobalData_1.GlobalData.World, this.LogicController.Effect.ToAssetPathName(), t, this.Bullet.GetBulletInfo(), "[BulletLogicSupportController.BulletLogicAction] " + e.BulletRowName)))
+        e.AttackerCamp !== this.LogicController.Camp || e.HasTag(this.LogicController.Tag) || (e.AddTag(this
+            .LogicController.Tag), ObjectUtils_1.ObjectUtils.SoftObjectReferenceValid(this
+            .LogicController.Effect) && (t = this.$7o(t), BulletStaticFunction_1.BulletStaticFunction
+            .PlayBulletEffect(GlobalData_1.GlobalData.World, this.LogicController.Effect
+                .ToAssetPathName(), t, this.Bullet.GetBulletInfo(),
+                "[BulletLogicSupportController.BulletLogicAction] " + e.BulletRowName)))
     }
     $7o(t) {
         var e = this.Bullet.GetComponent(183),
-            i = t.GetComponent(183).Owner,
-            t = UE.KismetMathLibrary.D_TransformLocation(i.D_GetTransform(), t.Data.Base.CenterOffset.ToUeVector()),
-            o = UE.KismetMathLibrary.D_TransformLocation(e.ActorTransform, this.Bullet.Data.Base.CenterOffset.ToUeVector());
-        this.uoe || this.koe(), this.uoe.WorldContextObject = i, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.uoe, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.uoe, o);
+            i = t.GetComponent(183)
+            .Owner,
+            t = UE.KismetMathLibrary.D_TransformLocation(i.D_GetTransform(), t.Data.Base.CenterOffset
+                .ToUeVector()),
+            o = UE.KismetMathLibrary.D_TransformLocation(e.ActorTransform, this.Bullet.Data.Base.CenterOffset
+                .ToUeVector());
+        this.uoe || this.koe(), this.uoe.WorldContextObject = i, TraceElementCommon_1.TraceElementCommon
+            .SetStartLocation(this.uoe, t), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.uoe, o);
         let r = this.Q7o;
         t = TraceElementCommon_1.TraceElementCommon.LineTrace(this.uoe, PROFILE_KEY), o = this.uoe.HitResult;
-        return t && o.bBlockingHit ? (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(o, 0, this.X7o), r.SetRotation(e.ActorRotation.Quaternion()), r.SetTranslation(this.X7o.ToUeVector()), r.SetScale3D(Vector_1.Vector.OneVectorDouble)) : r = i.D_GetTransform(), this.uoe.WorldContextObject = void 0, r
+        return t && o.bBlockingHit ? (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(o, 0, this.X7o), r
+                .SetRotation(e.ActorRotation.Quaternion()), r.SetTranslation(this.X7o.ToUeVector()), r
+                .SetScale3D(Vector_1.Vector.OneVectorDouble)) : r = i.D_GetTransform(), this.uoe
+            .WorldContextObject = void 0, r
     }
 }
 exports.BulletLogicSupportController = BulletLogicSupportController;

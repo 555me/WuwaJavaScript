@@ -11,9 +11,10 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     UseBuffItemRoleData_1 = require("./UseBuffItemRoleData");
 class BuffItemModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.F0t = new Map, this.lnt = new Map, this.K4l = new Map, this.dqm = new Map, this.V0t = 0, this.H0t = void 0, this.j0t = void 0, this.W0t = 0, this.LOg = [], this.K0t = e => {
-            this.GetBuffItemRemainCdTime(this.W0t) <= 0 && (this.j0t && this.j0t(), this.Q0t())
-        }
+        super(...arguments), this.F0t = new Map, this.lnt = new Map, this.K4l = new Map, this.dqm = new Map,
+            this.V0t = 0, this.H0t = void 0, this.j0t = void 0, this.W0t = 0, this.LOg = [], this.K0t = e => {
+                this.GetBuffItemRemainCdTime(this.W0t) <= 0 && (this.j0t && this.j0t(), this.Q0t())
+            }
     }
     OnInit() {
         return !0
@@ -79,10 +80,12 @@ class BuffItemModel extends ModelBase_1.ModelBase {
         r ? (r.SetEndCdTimeStamp(t), r.SetTotalCdTime(i)) : this.NewBuffItemData(e, t, i)
     }
     SetBuffItemCdEndCallback(e, t) {
-        this.GetBuffItemData(e) && (this.W0t = e, this.j0t = t, this.H0t = TimerSystem_1.TimerSystem.Forever(this.K0t, TimeUtil_1.TimeUtil.InverseMillisecond))
+        this.GetBuffItemData(e) && (this.W0t = e, this.j0t = t, this.H0t = TimerSystem_1.TimerSystem.Forever(
+            this.K0t, TimeUtil_1.TimeUtil.InverseMillisecond))
     }
     Q0t() {
-        TimerSystem_1.TimerSystem.Has(this.H0t) && TimerSystem_1.TimerSystem.Remove(this.H0t), this.W0t = 0, this.j0t = void 0, this.H0t = void 0
+        TimerSystem_1.TimerSystem.Has(this.H0t) && TimerSystem_1.TimerSystem.Remove(this.H0t), this.W0t = 0,
+            this.j0t = void 0, this.H0t = void 0
     }
     SetBuffEquipItem(e, t) {
         this.K4l.set(e, t);
@@ -100,12 +103,14 @@ class BuffItemModel extends ModelBase_1.ModelBase {
     }
     GetEquippedBuffsByRoleId(e, t = !1) {
         var i = new Array;
-        for (const r of ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffEquipItemByRoleId(e)) !this.IsEquippedBuffItem(r.ItemId) || t && !r.EnableInUI || i.push(...r.Buffs);
+        for (const r of ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffEquipItemByRoleId(e)) !this
+            .IsEquippedBuffItem(r.ItemId) || t && !r.EnableInUI || i.push(...r.Buffs);
         return i
     }
     GetEquippedBuffItemConfigByRoleId(e) {
         var t = new Array;
-        for (const i of ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffEquipItemByRoleId(e)) this.IsEquippedBuffItem(i.ItemId) && t.push(i);
+        for (const i of ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffEquipItemByRoleId(e)) this
+            .IsEquippedBuffItem(i.ItemId) && t.push(i);
         return t
     }
     SetCurrentPreviewItemData(e, t) {
@@ -114,7 +119,8 @@ class BuffItemModel extends ModelBase_1.ModelBase {
         if (0 !== (e?.length ?? 0))
             for (const i of e)
                 if (i.RoleId === t) {
-                    TotalTopUpDefine_1.TotalTopUpUtil.Debug("填充Buff", ["RoleId", i.RoleId], ["Buffs", i.Buffs]), this.LOg = [...i.Buffs];
+                    TotalTopUpDefine_1.TotalTopUpUtil.Debug("填充Buff", ["RoleId", i.RoleId], ["Buffs", i.Buffs]),
+                        this.LOg = [...i.Buffs];
                     break
                 }
     }

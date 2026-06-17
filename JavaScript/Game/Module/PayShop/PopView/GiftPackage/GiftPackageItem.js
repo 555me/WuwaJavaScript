@@ -22,13 +22,16 @@ class GiftPackageItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.CommonItemSimpleGrid = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.CommonItemSimpleGrid.Initialize(this.GetItem(0).GetOwner())
+        this.CommonItemSimpleGrid = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this
+            .CommonItemSimpleGrid.Initialize(this.GetItem(0)
+                .GetOwner())
     }
     SetBelongViewName(e) {}
     UpdateItem(e, t) {
         this.ItemId = e, this.CommonItemSimpleGrid.RefreshByConfigId(e);
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
-        this.GetText(1).ShowTextNew(e.Name), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "Quantity", t)
+        this.GetText(1)
+            .ShowTextNew(e.Name), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "Quantity", t)
     }
     OnBeforeDestroy() {}
 }

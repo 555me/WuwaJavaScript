@@ -5,10 +5,12 @@ Object.defineProperty(exports, "__esModule", {
 const ModelBase_1 = require("../../../Core/Framework/ModelBase");
 class ExploreResultModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.f6t = 0, this.p6t = "", this.v6t = "", this.M6t = "", this.E6t = "", this.S6t = "", this.y6t = void 0, this.I6t = void 0, this.T6t = void 0, this.L6t = void 0
+        super(...arguments), this.f6t = 0, this.p6t = "", this.v6t = "", this.M6t = "", this.E6t = "", this
+            .S6t = "", this.y6t = void 0, this.I6t = void 0, this.T6t = void 0, this.L6t = void 0
     }
     ResetFailData() {
-        this.f6t = 0, this.p6t = "", this.y6t = void 0, this.I6t = void 0, this.T6t = void 0, this.v6t = "", this.E6t = "", this.S6t = "", this.M6t = "", this.L6t = void 0
+        this.f6t = 0, this.p6t = "", this.y6t = void 0, this.I6t = void 0, this.T6t = void 0, this.v6t = "",
+            this.E6t = "", this.S6t = "", this.M6t = "", this.L6t = void 0
     }
     SetLeftBtnData(t, i) {
         this.y6t = t, this.v6t = i
@@ -29,7 +31,8 @@ class ExploreResultModel extends ModelBase_1.ModelBase {
         this.L6t = t
     }
     SetData(t, i, e, s, h, r, o, d) {
-        this.ResetFailData(), this.y6t = t, this.I6t = i, this.f6t = e, this.p6t = s, this.v6t = h, this.E6t = r, this.S6t = o, this.L6t = d
+        this.ResetFailData(), this.y6t = t, this.I6t = i, this.f6t = e, this.p6t = s, this.v6t = h, this.E6t =
+            r, this.S6t = o, this.L6t = d
     }
     GetFailScore() {
         return this.f6t

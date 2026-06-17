@@ -17,11 +17,30 @@ const FloroRanchCardDataComponent_1 = require("./Component/FloroRanchCardDataCom
     FloroRanchEntityCreateData_1 = require("./FloroRanchEntityCreateData");
 let floroRanchEntityComponentDefine = void 0;
 const getFloroRanchEntityComponentDefine = o => (floroRanchEntityComponentDefine = floroRanchEntityComponentDefine || {
-    [1]: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(1, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchCardDataComponent_1.FloroRanchCardDataComponent, FloroRanchMoveComponent_1.FloroRanchMoveComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiCardComponent_1.FloroRanchUiCardComponent]),
-    0: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(0, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchTerrainDataComponent_1.FloroRanchTerrainDataComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiTerrainComponent_1.FloroRanchUiTerrainComponent]),
-    2: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(2, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchToyDataComponent_1.FloroRanchToyDataComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiToyComponent_1.FloroRanchUiToyComponent]),
-    3: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(3, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchEmptyUiComponent_1.FloroRanchEmptyUiComponent]),
-    4: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(4, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchRoleSkillDataComponent_1.FloroRanchRoleSkillDataComponent, FloroRanchUiRoleSkillComponent_1.FloroRanchUiRoleSkillComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent])
+    [1]: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(1, [FloroRanchEntityDataComponent_1
+        .FloroRanchEntityDataComponent, FloroRanchCardDataComponent_1.FloroRanchCardDataComponent,
+        FloroRanchMoveComponent_1.FloroRanchMoveComponent, FloroRanchUiPopupRewardComponent_1
+        .FloroRanchUiPopupRewardComponent, FloroRanchUiCardComponent_1.FloroRanchUiCardComponent
+    ]),
+    0: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(0, [FloroRanchEntityDataComponent_1
+        .FloroRanchEntityDataComponent, FloroRanchTerrainDataComponent_1.FloroRanchTerrainDataComponent,
+        FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent,
+        FloroRanchUiTerrainComponent_1.FloroRanchUiTerrainComponent
+    ]),
+    2: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(2, [FloroRanchEntityDataComponent_1
+        .FloroRanchEntityDataComponent, FloroRanchToyDataComponent_1.FloroRanchToyDataComponent,
+        FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiToyComponent_1
+        .FloroRanchUiToyComponent
+    ]),
+    3: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(3, [FloroRanchEntityDataComponent_1
+        .FloroRanchEntityDataComponent, FloroRanchEmptyUiComponent_1.FloroRanchEmptyUiComponent
+    ]),
+    4: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(4, [FloroRanchEntityDataComponent_1
+        .FloroRanchEntityDataComponent, FloroRanchRoleSkillDataComponent_1
+        .FloroRanchRoleSkillDataComponent, FloroRanchUiRoleSkillComponent_1
+        .FloroRanchUiRoleSkillComponent, FloroRanchUiPopupRewardComponent_1
+        .FloroRanchUiPopupRewardComponent
+    ])
 })[o];
 exports.getFloroRanchEntityComponentDefine = getFloroRanchEntityComponentDefine;
 //# sourceMappingURL=FloroRanchEntityDefine.js.map

@@ -13,7 +13,10 @@ class ActivityRegressRoleActivityInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Lo = void 0, this.Bda = void 0, this.ema = () => {
             var e = this.Lo.GachaId;
-            ModelManager_1.ModelManager.GachaModel.GetGachaInfo(e) || ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RecallActivity_Tips_01"), ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024(2), ControllerHolder_1.ControllerHolder.GachaController.OpenGachaView(e)
+            ModelManager_1.ModelManager.GachaModel.GetGachaInfo(e) || ScrollingTipsController_1
+                .ScrollingTipsController.ShowTipsByTextId("RecallActivity_Tips_01"), ActivityRegressHelper_1
+                .ActivityRegressHelper.ReportRecallLog1024(2), ControllerHolder_1.ControllerHolder
+                .GachaController.OpenGachaView(e)
         }
     }
     OnRegisterComponent() {
@@ -25,13 +28,18 @@ class ActivityRegressRoleActivityInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1);
-        this.GetItem(2).SetUIActive(!1);
+        this.GetItem(0)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!1);
+        this.GetItem(2)
+            .SetUIActive(!1);
         var e = this.GetItem(3);
-        this.Bda = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(void 0), await this.Bda.CreateThenShowByActorAsync(e.GetOwner())
+        this.Bda = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(void 0), await this.Bda
+            .CreateThenShowByActorAsync(e.GetOwner())
     }
     OnStart() {
-        this.Bda.FunctionButton.SetFunction(this.ema), this.Bda.FunctionButton.SetLocalTextNew("RecallActivity_Go")
+        this.Bda.FunctionButton.SetFunction(this.ema), this.Bda.FunctionButton.SetLocalTextNew(
+            "RecallActivity_Go")
     }
     RefreshData(e) {
         this.Lo = e

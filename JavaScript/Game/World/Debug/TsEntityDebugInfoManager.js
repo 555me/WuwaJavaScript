@@ -7,7 +7,8 @@ const UE = require("ue"),
 class TsEntityDebugInfoManager extends UE.Object {
     Constructor() {}
     static GetInstance() {
-        return this.Instance && this.Instance.IsValid() || (this.Instance = UE.NewObject(UE.TsEntityDebugInfoManager_C.StaticClass())), this.Instance
+        return this.Instance && this.Instance.IsValid() || (this.Instance = UE.NewObject(UE
+            .TsEntityDebugInfoManager_C.StaticClass())), this.Instance
     }
     GetDebugEntityNameList() {
         return EntityDebugUtils_1.EntityDebugUtils.GetDebugEntityNameList()

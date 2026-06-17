@@ -34,17 +34,21 @@ class CookMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItem
             },
             t = e.MainType;
         if (1 === t) {
-            var n = ConfigManager_1.ConfigManager.CookConfig.GetCookProcessedById(o).FinalItemId,
+            var n = ConfigManager_1.ConfigManager.CookConfig.GetCookProcessedById(o)
+                .FinalItemId,
                 s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(n);
             if (!s) return;
             var l = CookController_1.CookController.CheckCanProcessed(o) && e.IsUnLock;
-            i.IsDisable = e.IsUnLock && !l, i.BottomTextId = s.Name, i.ItemConfigId = n, i.StarLevel = s.QualityId
+            i.IsDisable = e.IsUnLock && !l, i.BottomTextId = s.Name, i.ItemConfigId = n, i.StarLevel = s
+                .QualityId
         }
         if (0 === t) {
-            l = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaById(o), n = l.FoodItemId, s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(n);
+            l = ConfigManager_1.ConfigManager.CookConfig.GetCookFormulaById(o), n = l.FoodItemId, s =
+                ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(n);
             if (!s) return;
             t = e, n = CookController_1.CookController.CheckCanCook(o) && e.IsUnLock;
-            i.IsDisable = e.IsUnLock && !n, i.BottomTextId = s.Name, i.ItemConfigId = l.FoodItemId, i.StarLevel = s.QualityId, i.IsTimeFlagVisible = 0 < t.ExistEndTime
+            i.IsDisable = e.IsUnLock && !n, i.BottomTextId = s.Name, i.ItemConfigId = l.FoodItemId, i
+                .StarLevel = s.QualityId, i.IsTimeFlagVisible = 0 < t.ExistEndTime
         }
         this.Apply(i)
     }

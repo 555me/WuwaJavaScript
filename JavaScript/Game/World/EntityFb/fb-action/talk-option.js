@@ -15,10 +15,12 @@ class TalkOption {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsTalkOption(t, i) {
-        return (i || new TalkOption).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new TalkOption)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTalkOption(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TalkOption).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new TalkOption)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     tidTalkOption(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -46,7 +48,8 @@ class TalkOption {
     }
     actions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 16);
-        return s ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 16);
@@ -58,7 +61,8 @@ class TalkOption {
     }
     preConditionType() {
         var t = this.bb.__offset(this.bb_pos, 20);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_talk_option_pre_condition_js_1.UnionTalkOptionPreCondition.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_talk_option_pre_condition_js_1
+            .UnionTalkOptionPreCondition.NONE
     }
     preCondition(t) {
         var i = this.bb.__offset(this.bb_pos, 22);
@@ -74,7 +78,8 @@ class TalkOption {
     }
     optionLockTip(t) {
         var i = this.bb.__offset(this.bb_pos, 28);
-        return i ? (t || new option_lock_tip_js_1.OptionLockTip).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new option_lock_tip_js_1.OptionLockTip)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     typeParamsType() {
         var t = this.bb.__offset(this.bb_pos, 30);

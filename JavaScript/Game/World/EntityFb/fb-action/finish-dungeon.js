@@ -11,10 +11,12 @@ class FinishDungeon {
         return this.bb_pos = s, this.bb = i, this
     }
     static getRootAsFinishDungeon(s, i) {
-        return (i || new FinishDungeon).__init(s.readInt32(s.position()) + s.position(), s)
+        return (i || new FinishDungeon)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     static getSizePrefixedRootAsFinishDungeon(s, i) {
-        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FinishDungeon).__init(s.readInt32(s.position()) + s.position(), s)
+        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FinishDungeon)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     isSuccess() {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class FinishDungeon {
         return s.endObject()
     }
     static createFinishDungeon(s, i) {
-        return FinishDungeon.startFinishDungeon(s), FinishDungeon.addIsSuccess(s, i), FinishDungeon.endFinishDungeon(s)
+        return FinishDungeon.startFinishDungeon(s), FinishDungeon.addIsSuccess(s, i), FinishDungeon
+            .endFinishDungeon(s)
     }
 }
 exports.FinishDungeon = FinishDungeon;

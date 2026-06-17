@@ -14,9 +14,17 @@ const UE = require("ue"),
 class LockReasonItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.hno = "", this.lno = "", this.KMa = "", this.$mt = BigInt(0), this.YP = () => {
-            var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.$mt);
-            e && (ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.OverrideLockReasonGoto ? (ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SetOverrideLockReasonGoto(!1), ControllerHolder_1.ControllerHolder.QuestTreeController.JumpToQuest(e.TreeConfigId)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNavigationQuest, e.TreeConfigId), UiManager_1.UiManager.CloseView("QuestLockPreview"))
-        }, this.hno = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeName(e.TreeIncId), this.lno = ConfigManager_1.ConfigManager.QuestNewConfig.GetOccupationResourceName(e.ResourceName), this.KMa = ConfigManager_1.ConfigManager.QuestNewConfig.GetOccupationType(e.ResourceName), this.$mt = e.TreeIncId
+                var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.$mt);
+                e && (ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.OverrideLockReasonGoto ? (
+                        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter
+                        .SetOverrideLockReasonGoto(!1), ControllerHolder_1.ControllerHolder
+                        .QuestTreeController.JumpToQuest(e.TreeConfigId)) : EventSystem_1.EventSystem.Emit(
+                        EventDefine_1.EEventName.OnNavigationQuest, e.TreeConfigId), UiManager_1.UiManager
+                    .CloseView("QuestLockPreview"))
+            }, this.hno = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeName(e.TreeIncId),
+            this.lno = ConfigManager_1.ConfigManager.QuestNewConfig.GetOccupationResourceName(e.ResourceName),
+            this.KMa = ConfigManager_1.ConfigManager.QuestNewConfig.GetOccupationType(e.ResourceName), this
+            .$mt = e.TreeIncId
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,10 +39,14 @@ class LockReasonItem extends UiPanelBase_1.UiPanelBase {
         this.UpdateItem()
     }
     UpdateItem() {
-        this.GetText(0)?.SetText(this.hno);
+        this.GetText(0)
+            ?.SetText(this.hno);
         let e = "";
-        var t = (e = "Area" === this.KMa ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_OccupiedArea") ?? "" : MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_OccupiedRole") ?? "") + ":" + this.lno;
-        this.GetText(1)?.SetText(t)
+        var t = (e = "Area" === this.KMa ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+            "Text_OccupiedArea") ?? "" : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+            "Text_OccupiedRole") ?? "") + ":" + this.lno;
+        this.GetText(1)
+            ?.SetText(t)
     }
 }
 exports.LockReasonItem = LockReasonItem;

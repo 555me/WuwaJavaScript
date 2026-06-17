@@ -19,7 +19,8 @@ const UE = require("ue"),
     UiAsyncTask_1 = require("../../../../Ui/Base/UiAsyncTask"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     InputMappingsDefine_1 = require("../../../../Ui/InputDistribute/InputMappingsDefine"),
-    BuildingMapMoveComponent_1 = require("../../../Activity/ActivityContent/MoonChasing/Main/Build/BuildingMapMoveComponent"),
+    BuildingMapMoveComponent_1 = require(
+        "../../../Activity/ActivityContent/MoonChasing/Main/Build/BuildingMapMoveComponent"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     LongPressButton_1 = require("../../../Util/LongPressButton"),
@@ -44,44 +45,72 @@ const UE = require("ue"),
     RESOURCE_BACK_PATH = "/Game/Aki/UI/UIResources/UiRogue/Prefabs/RogueMap/PnlMapPieceBack.PnlMapPieceBack";
 class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
     constructor(i) {
-        super(), this.GameInfo = i, this.LevelSequencePlayer = void 0, this.MoveComponent = void 0, this.RolePanel = void 0, this.GridItemMap = new Map, this.GridEventItemMap = new Map, this.GridPathItemMap = new Map, this.GridFogItemMap = new Map, this.GridPosItemMap = new Map, this.GridFogPosItemMap = new Map, this.CachedPathItemList = [], this.PosTempVector = Vector2D_1.Vector2D.Create(), this.MapTempPos = Vector2D_1.Vector2D.Create(), this.MapTempScaleVector = Vector_1.Vector.Create(), this.DE1 = CommonParamById_1.configCommonParamById.GetIntConfig("MapRogueClickOffsetTolerance") ?? 10, this.wk1 = ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig().FocusTime / THOUSANDTH_RATIO, this.lqt = () => {
-            this.KR1()
-        }, this.UiPoolActorHandle = [], this.CreatePendingList = [], this.a91 = 0, this.h91 = 0, this.l91 = !1, this.BE1 = CommonParamById_1.configCommonParamById.GetIntConfig("MapRogueDoubleClickInterval"), this.kE1 = void 0, this.OE1 = -1, this.qE1 = !1, this.GE1 = !1, this.FE1 = !1, this.XTt = () => {}, this.bMe = (i, t) => {
-            this.NE1 && this.GameInfo.IsStageAvailable && (0 === t ? this.VE1 ? (this.GE1 && this.GameInfo.OnMove(this.OE1), this.jE1()) : (this.jE1(), this.OE1 = this.GameInfo.CurHoverIndex, this.qE1 = !1, this.kE1 = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.VE1 && (this.qE1 && this.SetMapGridBgState(this.OE1, !0, !0), this.kE1 = void 0, this.OE1 = -1)
-            }, this.BE1)) : this.qE1 = !0)
-        }, this.cFc = (i, t) => !this.VE1 && !this.HE1() && (this.GameInfo.CurHoverIndex !== t.GridIndex && this.GameInfo.HoverOnTarget(t.GridIndex), !i) && this.FE1, this.uFc = (i, t) => {
-            this.MapTempPos.FromUeVector2D(this.MoveComponent.GetMapItem().GetAnchorOffset()), this.MoveComponent.EmitPointerDown()
-        }, this.dFc = (i, t) => {
-            this.GameInfo.OnCheck(t.GridIndex)
-        }, this.mFc = i => {
-            this.SetSelectPanel(i), this.VE1 && this.jE1(), this.MoveComponent.IsInDrag || this.GameInfo.HoverOnTarget(i.GridIndex, !Info_1.Info.IsInTouch())
-        }, this.fFc = i => {
-            Info_1.Info.IsInTouch() || this.GameInfo.UnHoverOnTarget(i.GridIndex)
-        }, this.y01 = () => {
-            this.VE1 && this.jE1(), this.GameInfo.BlankPlaneEnter()
-        }, this.S01 = () => {
-            this.MoveComponent.EmitPointerDown()
-        }, this.MR1 = () => {
-            this.GetButton(16).RootUIComp.SetUIActive(!0), this.GetItem(12).SetUIActive(!1)
-        }, this.ER1 = () => {
-            this.GetButton(16).RootUIComp.SetUIActive(!1), this.SetInteractState(this.GE1, this.FE1, this.GameInfo.CurHoverIndex)
-        }, this.ScaleUp = void 0, this.ScaleDown = void 0, this.gFc = () => {
-            this.MoveComponent.LongPressScroll(-this.MoveComponent.ScaleStep)
-        }, this.CFc = () => {
-            this.MoveComponent.LongPressScroll(this.MoveComponent.ScaleStep)
-        }, this.CHs = i => {
-            this.MoveComponent.SliderScroll(i)
-        }, this.$E1 = i => {
-            this.GameInfo.MapScale = this.MoveComponent.MapScale;
-            var t = this.GetSlider(9),
-                i = (3 !== i && t.SetValue(this.MoveComponent.MapScale, !1), this.MoveComponent.MapScaleSafeArea.Min),
-                t = this.MoveComponent.MapScaleSafeArea.Max,
-                t = (this.MoveComponent.MapScale - i) / (t - i),
-                i = MathUtils_1.MathUtils.Lerp(BG_MIN_SCALE, BG_MAX_SCALE, t),
-                t = (this.MapTempScaleVector.Set(i, i, i), this.GetTexture(11).SetUIItemScale(this.MapTempScaleVector.ToUeVectorOld()), 1 / this.MoveComponent.MapScale);
-            this.MapTempScaleVector.Set(t, t, t), this.GetItem(12).SetUIItemScale(this.MapTempScaleVector.ToUeVectorOld()), this.RolePanel && this.RolePanel.SetListRootItem(this.MapTempScaleVector)
-        }, this.CachedSelectPanelList = [], this.cBd = new Array(CACHED_SELECT_PANEL_COUNT).fill(-1), this.dBd = 0
+        super(), this.GameInfo = i, this.LevelSequencePlayer = void 0, this.MoveComponent = void 0, this
+            .RolePanel = void 0, this.GridItemMap = new Map, this.GridEventItemMap = new Map, this
+            .GridPathItemMap = new Map, this.GridFogItemMap = new Map, this.GridPosItemMap = new Map, this
+            .GridFogPosItemMap = new Map, this.CachedPathItemList = [], this.PosTempVector = Vector2D_1.Vector2D
+            .Create(), this.MapTempPos = Vector2D_1.Vector2D.Create(), this.MapTempScaleVector = Vector_1.Vector
+            .Create(), this.DE1 = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "MapRogueClickOffsetTolerance") ?? 10, this.wk1 = ConfigManager_1.ConfigManager.MapRogueConfig
+            .GetGlobalParamConfig()
+            .FocusTime / THOUSANDTH_RATIO, this.lqt = () => {
+                this.KR1()
+            }, this.UiPoolActorHandle = [], this.CreatePendingList = [], this.a91 = 0, this.h91 = 0, this
+            .l91 = !1, this.BE1 = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "MapRogueDoubleClickInterval"), this.kE1 = void 0, this.OE1 = -1, this.qE1 = !1, this.GE1 = !1,
+            this.FE1 = !1, this.XTt = () => {}, this.bMe = (i, t) => {
+                this.NE1 && this.GameInfo.IsStageAvailable && (0 === t ? this.VE1 ? (this.GE1 && this.GameInfo
+                    .OnMove(this.OE1), this.jE1()) : (this.jE1(), this.OE1 = this.GameInfo
+                    .CurHoverIndex, this.qE1 = !1, this.kE1 = TimerSystem_1.GameplayTimerSystem.Delay(
+                    () => {
+                            this.VE1 && (this.qE1 && this.SetMapGridBgState(this.OE1, !0, !0), this
+                                .kE1 = void 0, this.OE1 = -1)
+                        }, this.BE1)) : this.qE1 = !0)
+            }, this.cFc = (i, t) => !this.VE1 && !this.HE1() && (this.GameInfo.CurHoverIndex !== t.GridIndex &&
+                this.GameInfo.HoverOnTarget(t.GridIndex), !i) && this.FE1, this.uFc = (i, t) => {
+                this.MapTempPos.FromUeVector2D(this.MoveComponent.GetMapItem()
+                    .GetAnchorOffset()), this.MoveComponent.EmitPointerDown()
+            }, this.dFc = (i, t) => {
+                this.GameInfo.OnCheck(t.GridIndex)
+            }, this.mFc = i => {
+                this.SetSelectPanel(i), this.VE1 && this.jE1(), this.MoveComponent.IsInDrag || this.GameInfo
+                    .HoverOnTarget(i.GridIndex, !Info_1.Info.IsInTouch())
+            }, this.fFc = i => {
+                Info_1.Info.IsInTouch() || this.GameInfo.UnHoverOnTarget(i.GridIndex)
+            }, this.y01 = () => {
+                this.VE1 && this.jE1(), this.GameInfo.BlankPlaneEnter()
+            }, this.S01 = () => {
+                this.MoveComponent.EmitPointerDown()
+            }, this.MR1 = () => {
+                this.GetButton(16)
+                    .RootUIComp.SetUIActive(!0), this.GetItem(12)
+                    .SetUIActive(!1)
+            }, this.ER1 = () => {
+                this.GetButton(16)
+                    .RootUIComp.SetUIActive(!1), this.SetInteractState(this.GE1, this.FE1, this.GameInfo
+                        .CurHoverIndex)
+            }, this.ScaleUp = void 0, this.ScaleDown = void 0, this.gFc = () => {
+                this.MoveComponent.LongPressScroll(-this.MoveComponent.ScaleStep)
+            }, this.CFc = () => {
+                this.MoveComponent.LongPressScroll(this.MoveComponent.ScaleStep)
+            }, this.CHs = i => {
+                this.MoveComponent.SliderScroll(i)
+            }, this.$E1 = i => {
+                this.GameInfo.MapScale = this.MoveComponent.MapScale;
+                var t = this.GetSlider(9),
+                    i = (3 !== i && t.SetValue(this.MoveComponent.MapScale, !1), this.MoveComponent
+                        .MapScaleSafeArea.Min),
+                    t = this.MoveComponent.MapScaleSafeArea.Max,
+                    t = (this.MoveComponent.MapScale - i) / (t - i),
+                    i = MathUtils_1.MathUtils.Lerp(BG_MIN_SCALE, BG_MAX_SCALE, t),
+                    t = (this.MapTempScaleVector.Set(i, i, i), this.GetTexture(11)
+                        .SetUIItemScale(this.MapTempScaleVector.ToUeVectorOld()), 1 / this.MoveComponent
+                        .MapScale);
+                this.MapTempScaleVector.Set(t, t, t), this.GetItem(12)
+                    .SetUIItemScale(this.MapTempScaleVector.ToUeVectorOld()), this.RolePanel && this.RolePanel
+                    .SetListRootItem(this.MapTempScaleVector)
+            }, this.CachedSelectPanelList = [], this.cBd = new Array(CACHED_SELECT_PANEL_COUNT)
+            .fill(-1), this.dBd = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -110,8 +139,11 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var i = [],
-            i = (this.S7s(), this.pFc(), i.push(this.x3t()), i.push(this.mBd()), i.push(this.CreateMapGridPath(0, 34, !1, !0)), i.push(this.OKs()), this.GetButton(5).RootUIComp.SetUIActive(!1), await Promise.all(i), this.ResetPath(0), this.GetButton(10));
-        i.OnPointEnterCallBack.Bind(this.y01), i.OnPointDownCallBack.Bind(this.S01), this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+            i = (this.S7s(), this.pFc(), i.push(this.x3t()), i.push(this.mBd()), i.push(this.CreateMapGridPath(
+                    0, 34, !1, !0)), i.push(this.OKs()), this.GetButton(5)
+                .RootUIComp.SetUIActive(!1), await Promise.all(i), this.ResetPath(0), this.GetButton(10));
+        i.OnPointEnterCallBack.Bind(this.y01), i.OnPointDownCallBack.Bind(this.S01), this.LevelSequencePlayer =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     async x3t() {
         var s = [],
@@ -123,28 +155,50 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
             for (let i = this.GameInfo.MapWidth - 1; 0 <= i; i--) {
                 var o, n = this.GameInfo.GetGridIndex(i, t),
                     _ = this.GameInfo.MapGrids[n];
-                _.IsValid() && (this.GridPosItemMap.set(n, this._91(e, a, _)), this.GridFogPosItemMap.set(n, this._91(h, r, _)), 0 < (o = this.u91(n)) ? this.CreatePendingList.push({
+                _.IsValid() && (this.GridPosItemMap.set(n, this._91(e, a, _)), this.GridFogPosItemMap.set(n,
+                    this._91(h, r, _)), 0 < (o = this.u91(n)) ? this.CreatePendingList.push({
                     Index: n,
                     Priority: o
                 }) : s.push(this.CreateMapGridBg(_)))
             }
-        await Promise.all(s), this.CreatePendingList.sort((i, t) => t.Priority - i.Priority), this.GameInfo.SetInteractAvailable(5, !1), this.l91 = 0 < this.CreatePendingList.length, this.Nsd()
+        await Promise.all(s), this.CreatePendingList.sort((i, t) => t.Priority - i.Priority), this.GameInfo
+            .SetInteractAvailable(5, !1), this.l91 = 0 < this.CreatePendingList.length, this.Nsd()
     }
     S7s() {
-        var i, t, s, e = ConfigManager_1.ConfigManager.MapRogueConfig.GetInsGridConfigByInstId(this.GameInfo.InstanceId);
-        e && ((i = this.GetDraggable(0)).RootUIComp.SetHeight(e.MapHeight), i.RootUIComp.SetWidth(e.MapWidth), this.MoveComponent = new BuildingMapMoveComponent_1.BuildingMapMoveComponent(this.GetDraggable(0), !0, !0, !0), this.KR1(), this.MoveComponent.PointerBeginDragExtraCallBack = this.MR1, this.MoveComponent.PointerUpExtraCallBack = this.ER1, i = e.MapScaleMin / THOUSANDTH_RATIO, t = e.MapScaleMax / THOUSANDTH_RATIO, s = Math.max(Math.min(t, this.GameInfo.MapScale), i), this.MoveComponent.SetScaleSafeArea(i, t), this.SetTextureByPath(e.MapBackground, this.GetTexture(11)), this.MoveComponent.SetChangeScaleCallback(this.$E1), this.MoveComponent.SetScale(s, 5), this.GameInfo.TriggerGuideEventOnFocusStart(), this.FocusOnGrid(this.GameInfo.PlayerGridIndex, !1), this.GameInfo.TriggerGuideEventOnFocusEnd())
+        var i, t, s, e = ConfigManager_1.ConfigManager.MapRogueConfig.GetInsGridConfigByInstId(this.GameInfo
+            .InstanceId);
+        e && ((i = this.GetDraggable(0))
+            .RootUIComp.SetHeight(e.MapHeight), i.RootUIComp.SetWidth(e.MapWidth), this.MoveComponent =
+            new BuildingMapMoveComponent_1.BuildingMapMoveComponent(this.GetDraggable(0), !0, !0, !0), this
+            .KR1(), this.MoveComponent.PointerBeginDragExtraCallBack = this.MR1, this.MoveComponent
+            .PointerUpExtraCallBack = this.ER1, i = e.MapScaleMin / THOUSANDTH_RATIO, t = e.MapScaleMax /
+            THOUSANDTH_RATIO, s = Math.max(Math.min(t, this.GameInfo.MapScale), i), this.MoveComponent
+            .SetScaleSafeArea(i, t), this.SetTextureByPath(e.MapBackground, this.GetTexture(11)), this
+            .MoveComponent.SetChangeScaleCallback(this.$E1), this.MoveComponent.SetScale(s, 5), this
+            .GameInfo.TriggerGuideEventOnFocusStart(), this.FocusOnGrid(this.GameInfo.PlayerGridIndex, !1),
+            this.GameInfo.TriggerGuideEventOnFocusEnd())
     }
     KR1() {
-        Info_1.Info.IsInGamepad() ? this.MoveComponent.MoveSpeed = CommonParamById_1.configCommonParamById.GetFloatConfig("MapRogueMapMoveSpeedGamepad") : Info_1.Info.IsInKeyBoard() && (this.MoveComponent.MoveSpeed = CommonParamById_1.configCommonParamById.GetFloatConfig("MapRogueMapMoveSpeedKeyboard"))
+        Info_1.Info.IsInGamepad() ? this.MoveComponent.MoveSpeed = CommonParamById_1.configCommonParamById
+            .GetFloatConfig("MapRogueMapMoveSpeedGamepad") : Info_1.Info.IsInKeyBoard() && (this.MoveComponent
+                .MoveSpeed = CommonParamById_1.configCommonParamById.GetFloatConfig(
+                    "MapRogueMapMoveSpeedKeyboard"))
     }
     MapShow() {
-        this.ResetAllPath(), this.MoveComponent.BindTouch(), this.MoveComponent.AddGamepadEvent(), this.MoveComponent.AddMoveListener(this.GameInfo.CanInteract), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui左键点击, this.bMe)
+        this.ResetAllPath(), this.MoveComponent.BindTouch(), this.MoveComponent.AddGamepadEvent(), this
+            .MoveComponent.AddMoveListener(this.GameInfo.CanInteract), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.InputControllerChange, this.lqt), ControllerHolder_1.ControllerHolder
+            .InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui左键点击, this.bMe)
     }
     MapHide() {
-        this.MoveComponent.UnbindTouch(), this.MoveComponent.RemoveGamepadEvent(), this.MoveComponent.RemoveMoveListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui左键点击, this.bMe)
+        this.MoveComponent.UnbindTouch(), this.MoveComponent.RemoveGamepadEvent(), this.MoveComponent
+            .RemoveMoveListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .InputControllerChange, this.lqt), ControllerHolder_1.ControllerHolder.InputDistributeController
+            .UnBindAction(InputMappingsDefine_1.actionMappings.Ui左键点击, this.bMe)
     }
     OnBeforeDestroy() {
-        this.GridEventItemMap.clear(), this.GridPosItemMap.clear(), this.GridFogPosItemMap.clear(), this.MoveComponent.Destroy(), this.ScaleUp?.OnDestroy(), this.ScaleDown?.OnDestroy(), this.jE1()
+        this.GridEventItemMap.clear(), this.GridPosItemMap.clear(), this.GridFogPosItemMap.clear(), this
+            .MoveComponent.Destroy(), this.ScaleUp?.OnDestroy(), this.ScaleDown?.OnDestroy(), this.jE1()
     }
     async PlaySequence(i) {
         await this.LevelSequencePlayer?.PlaySequenceAsync(i, new CustomPromise_1.CustomPromise)
@@ -153,7 +207,8 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
         this.RolePanel?.OnTick(i), this.MoveComponent.TickMove(), this.TickPendingList(i)
     }
     HE1() {
-        var i = Vector2D_1.Vector2D.Create(this.MoveComponent.GetMapItem().GetAnchorOffset());
+        var i = Vector2D_1.Vector2D.Create(this.MoveComponent.GetMapItem()
+            .GetAnchorOffset());
         return !this.MapTempPos.Equals(i, this.DE1)
     }
     vFc(i, t) {
@@ -179,15 +234,20 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
         this.MoveComponent.MoveToTarget([i, h], 12, t, s)
     }
     SetInteractAvailable(i) {
-        this.GetButton(5).RootUIComp.SetUIActive(!i), this.MoveComponent.SwitchOnMove(i)
+        this.GetButton(5)
+            .RootUIComp.SetUIActive(!i), this.MoveComponent.SwitchOnMove(i)
     }
     SetInteractState(i, t, s) {
-        this.GE1 = i, this.FE1 = t, void 0 !== s && this.vFc(s, this.GetItem(12)), this.GetItem(13).SetUIActive(i), this.GetItem(14).SetUIActive(t), this.GetItem(12).SetUIActive((i || t) && !this.MoveComponent.IsInDrag)
+        this.GE1 = i, this.FE1 = t, void 0 !== s && this.vFc(s, this.GetItem(12)), this.GetItem(13)
+            .SetUIActive(i), this.GetItem(14)
+            .SetUIActive(t), this.GetItem(12)
+            .SetUIActive((i || t) && !this.MoveComponent.IsInDrag)
     }
     TickPendingList(i) {
-        this.l91 && (this.h91 += i, this.h91 < PROCESSING_INTERVAL || (this.h91 = 0, i = new UiAsyncTask_1.UiAsyncTask("MapRogueMapModule.TickPendingList", async () => {
-            await this.c91()
-        }), this.RunAsyncTask(i)))
+        this.l91 && (this.h91 += i, this.h91 < PROCESSING_INTERVAL || (this.h91 = 0, i = new UiAsyncTask_1
+            .UiAsyncTask("MapRogueMapModule.TickPendingList", async () => {
+                await this.c91()
+            }), this.RunAsyncTask(i)))
     }
     async c91() {
         if (0 !== this.CreatePendingList.length) {
@@ -200,7 +260,9 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
         }
     }
     Nsd() {
-        this.l91 ? this.GameInfo.SetTipsItemProxy(!0, "RogueRes_Map_Loading") : (this.GameInfo.SetInteractAvailable(5, !0), this.GameInfo.ViewLoadPromise?.SetResult(), this.GameInfo.SetTipsItemProxy(!1))
+        this.l91 ? this.GameInfo.SetTipsItemProxy(!0, "RogueRes_Map_Loading") : (this.GameInfo
+            .SetInteractAvailable(5, !0), this.GameInfo.ViewLoadPromise?.SetResult(), this.GameInfo
+            .SetTipsItemProxy(!1))
     }
     async P2c(i) {
         this.a91++;
@@ -208,14 +270,16 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
         await this.CreateMapGridBg(i)
     }
     async GetActor(i, t) {
-        if (this.GameInfo.ActorPool) return i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), (i = await this.GameInfo.ActorPool.GetAsync(i, t)) && this.UiPoolActorHandle.push(i), i
+        if (this.GameInfo.ActorPool) return i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+            i), (i = await this.GameInfo.ActorPool.GetAsync(i, t)) && this.UiPoolActorHandle.push(i), i
     }
     RecycleAllActor() {
         for (const i of this.UiPoolActorHandle) this.RecycleActor(i);
         this.UiPoolActorHandle.length = 0
     }
     RecycleActor(i) {
-        this.GameInfo && this.GameInfo.ActorPool && !this.GameInfo.IsEnd && this.GameInfo.ActorPool.RecycleAsync(i, i.Path)
+        this.GameInfo && this.GameInfo.ActorPool && !this.GameInfo.IsEnd && this.GameInfo.ActorPool
+            .RecycleAsync(i, i.Path)
     }
     _91(i, t, s) {
         i = LguiUtil_1.LguiUtil.CopyItem(i, t);
@@ -223,11 +287,17 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
     }
     async CreateMapGridBg(i) {
         var t, s, e;
-        i.IsValid() && (t = [], s = new MapRogueGrid_1.MapRogueGrid, this.GridItemMap.set(i.GridIndex, s), (e = await this.GetActor("UiItem_MapBlockBg", this.GridPosItemMap.get(i.GridIndex))) && t.push(s.CreateByActorAsync(e.Actor)), i.HasVision || t.push(this.CreateMapGridFog(i.GridIndex)), await Promise.all(t), s.Refresh(i), s.OnCanExecuteChangeFunc = this.cFc, s.OnExtendToggleStateChanged = this.dFc, s.OnExtendTogglePointerDown = this.uFc, s.OnHoverFunc = this.mFc, s.OnUnHoverFunc = this.fFc, i.HasEvent()) && await this.CreateMapGridEvent(i)
+        i.IsValid() && (t = [], s = new MapRogueGrid_1.MapRogueGrid, this.GridItemMap.set(i.GridIndex, s), (e =
+                await this.GetActor("UiItem_MapBlockBg", this.GridPosItemMap.get(i.GridIndex))) && t.push(s
+                .CreateByActorAsync(e.Actor)), i.HasVision || t.push(this.CreateMapGridFog(i.GridIndex)),
+            await Promise.all(t), s.Refresh(i), s.OnCanExecuteChangeFunc = this.cFc, s
+            .OnExtendToggleStateChanged = this.dFc, s.OnExtendTogglePointerDown = this.uFc, s.OnHoverFunc =
+            this.mFc, s.OnUnHoverFunc = this.fFc, i.HasEvent()) && await this.CreateMapGridEvent(i)
     }
     async CreateMapGridFog(i) {
         var t = new MapRogueGridFog_1.MapRogueGridFog,
-            i = (this.GridFogItemMap.set(i, t), await this.GetActor("UiItem_MapBlockFog", this.GridFogPosItemMap.get(i)));
+            i = (this.GridFogItemMap.set(i, t), await this.GetActor("UiItem_MapBlockFog", this.GridFogPosItemMap
+                .get(i)));
         i && await t.CreateThenShowByActorAsync(i.Actor)
     }
     async RefreshMapGridFogVision(i, t) {
@@ -235,38 +305,48 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
         s ? s.SetVision(t, !0) : t || await this.CreateMapGridFog(i)
     }
     RefreshMapGrid(t) {
-        this.GridItemMap.get(t.GridIndex).Refresh(t);
+        this.GridItemMap.get(t.GridIndex)
+            .Refresh(t);
         var i = new UiAsyncTask_1.UiAsyncTask("MapRogueMapModule.RefreshMapGridTask", async () => {
             var i = [];
-            i.push(this.RefreshMapGridFogVision(t.GridIndex, t.HasVision)), i.push(this.RefreshMapGridEventVision(t, t.HasVision)), await Promise.all(i)
+            i.push(this.RefreshMapGridFogVision(t.GridIndex, t.HasVision)), i.push(this
+                .RefreshMapGridEventVision(t, t.HasVision)), await Promise.all(i)
         });
         this.RunAsyncTask(i)
     }
     SetMapGridBgVision(s, e) {
         var i = new UiAsyncTask_1.UiAsyncTask("MapRogueMapModule.SetMapGridBgVision", async () => {
             var i = this.GameInfo.MapGrids[s],
-                t = (this.GridItemMap.get(i.GridIndex).SetVision(e), []);
-            t.push(this.RefreshMapGridFogVision(s, e)), t.push(this.RefreshMapGridEventVision(i, e)), await Promise.all(t)
+                t = (this.GridItemMap.get(i.GridIndex)
+                    .SetVision(e), []);
+            t.push(this.RefreshMapGridFogVision(s, e)), t.push(this.RefreshMapGridEventVision(i,
+                e)), await Promise.all(t)
         });
         this.RunAsyncTask(i)
     }
     SetMapGridBgState(i, t, s) {
-        this.GridItemMap.get(i)?.SetGridToggleState(t, s)
+        this.GridItemMap.get(i)
+            ?.SetGridToggleState(t, s)
     }
     SetMapGridMoveEnable(i, t) {
-        this.GridItemMap.get(i)?.SetToggleMoveEnable(t)
+        this.GridItemMap.get(i)
+            ?.SetToggleMoveEnable(t)
     }
     SetPerspectiveMode(i, t) {
-        this.MoveComponent.IsInDrag || this.GridItemMap.get(i)?.SetPerspectiveMode(t)
+        this.MoveComponent.IsInDrag || this.GridItemMap.get(i)
+            ?.SetPerspectiveMode(t)
     }
     GetGridRangeInfo(i) {
         var t, i = this.GridItemMap.get(i);
-        if (i) return i = i.GetOriginalItem().GetLGUISpaceAbsolutePosition(), t = ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig().GridValidRangeTolerance / THOUSANDTH_RATIO * this.MoveComponent.MapScale, {
-            CenterX: i.X,
-            CenterY: i.Y + CENTER_Y_BIAS * this.MoveComponent.MapScale,
-            RadiusX: RANGE_X * this.MoveComponent.MapScale + t,
-            RadiusY: RANGE_Y * this.MoveComponent.MapScale + t
-        }
+        if (i) return i = i.GetOriginalItem()
+            .GetLGUISpaceAbsolutePosition(), t = ConfigManager_1.ConfigManager.MapRogueConfig
+            .GetGlobalParamConfig()
+            .GridValidRangeTolerance / THOUSANDTH_RATIO * this.MoveComponent.MapScale, {
+                CenterX: i.X,
+                CenterY: i.Y + CENTER_Y_BIAS * this.MoveComponent.MapScale,
+                RadiusX: RANGE_X * this.MoveComponent.MapScale + t,
+                RadiusY: RANGE_Y * this.MoveComponent.MapScale + t
+            }
     }
     get NE1() {
         return Info_1.Info.IsInKeyBoard()
@@ -275,11 +355,13 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
         return 0 <= this.OE1
     }
     jE1() {
-        this.kE1 && TimerSystem_1.GameplayTimerSystem.Has(this.kE1) && TimerSystem_1.GameplayTimerSystem.Remove(this.kE1), this.kE1 = void 0, this.OE1 = -1
+        this.kE1 && TimerSystem_1.GameplayTimerSystem.Has(this.kE1) && TimerSystem_1.GameplayTimerSystem.Remove(
+            this.kE1), this.kE1 = void 0, this.OE1 = -1
     }
     async CreateMapGridEvent(i, t = i.HasVision) {
         var s = new MapRogueGridEvent_1.MapRogueGridEvent,
-            e = (this.GridEventItemMap.set(i.GridIndex, s), this.GridItemMap.get(i.GridIndex).GetPanelEvent()),
+            e = (this.GridEventItemMap.set(i.GridIndex, s), this.GridItemMap.get(i.GridIndex)
+                .GetPanelEvent()),
             e = await this.GetActor("UiItem_MapBlockEvent", e);
         e && await s.CreateByActorAsync(e.Actor), s.Refresh(i), s.SetVision(t)
     }
@@ -311,13 +393,17 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
                 n = s[i + 1],
                 _ = a < i + 1,
                 p = this.GridPathItemMap.get(r);
-            p ? p.SetShape(this.GetShapeType(r, o, n), i === s.length - 2) : e.push(this.CreateMapGridPath(r, this.GetShapeType(r, o, n), i === s.length - 2, _))
+            p ? p.SetShape(this.GetShapeType(r, o, n), i === s.length - 2) : e.push(this.CreateMapGridPath(r,
+                this.GetShapeType(r, o, n), i === s.length - 2, _))
         }
         await Promise.all(e)
     }
     async CreateMapGridPath(i, t, s, e) {
         let h = void 0;
-        e ? (h = new MapRogueGridPath_1.MapRogueGridPath, this.GridPathItemMap.set(i, h), await h.CreateByResourceIdAsync("UiItem_MapBlockSign", this.GetItem(3))) : (h = this.CachedPathItemList.pop(), this.GridPathItemMap.set(i, h)), this.vFc(i, h.GetRootItem()), h.SetShape(t, s), h.SetUiActive(!0)
+        e ? (h = new MapRogueGridPath_1.MapRogueGridPath, this.GridPathItemMap.set(i, h), await h
+                .CreateByResourceIdAsync("UiItem_MapBlockSign", this.GetItem(3))) : (h = this.CachedPathItemList
+                .pop(), this.GridPathItemMap.set(i, h)), this.vFc(i, h.GetRootItem()), h.SetShape(t, s), h
+            .SetUiActive(!0)
     }
     GetShapeType(i, t, s) {
         var e = (i, t) => i < t ? i + 1 === t ? 2 : 4 : i - 1 === t ? 1 : 3;
@@ -332,7 +418,9 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
         this.GridPathItemMap.clear()
     }
     async OKs() {
-        this.RolePanel = new MapRoguePanelRole_1.MapRoguePanelRole(this.GameInfo), await this.RolePanel.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
+        this.RolePanel = new MapRoguePanelRole_1.MapRoguePanelRole(this.GameInfo), await this.RolePanel
+            .CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner());
         var i = 1 / this.MoveComponent.MapScale;
         this.MapTempScaleVector.Set(i, i, i), this.RolePanel.SetListRootItem(this.MapTempScaleVector)
     }
@@ -350,20 +438,28 @@ class MapRogueMapModule extends UiPanelBase_1.UiPanelBase {
     }
     pFc() {
         var i = this.GetSlider(9);
-        i.SetMinValue(this.MoveComponent.MapScaleSafeArea.Min, !1, !1), i.SetMaxValue(this.MoveComponent.MapScaleSafeArea.Max, !1, !1), i.SetValue(this.MoveComponent.MapScale, !0), i.OnValueChangeCb.Bind(this.CHs), this.ScaleUp = new LongPressButton_1.LongPressButton(this.GetButton(7), this.CFc), this.ScaleDown = new LongPressButton_1.LongPressButton(this.GetButton(8), this.gFc)
+        i.SetMinValue(this.MoveComponent.MapScaleSafeArea.Min, !1, !1), i.SetMaxValue(this.MoveComponent
+                .MapScaleSafeArea.Max, !1, !1), i.SetValue(this.MoveComponent.MapScale, !0), i.OnValueChangeCb
+            .Bind(this.CHs), this.ScaleUp = new LongPressButton_1.LongPressButton(this.GetButton(7), this.CFc),
+            this.ScaleDown = new LongPressButton_1.LongPressButton(this.GetButton(8), this.gFc)
     }
     async mBd() {
         var t = [];
         for (let i = 0; i < CACHED_SELECT_PANEL_COUNT; i++) {
             var s = new MapRogueGridSelectBase_1.MapRogueGridSelectBase,
                 e = new MapRogueGridSelectBase_1.MapRogueGridSelectBase;
-            t.push(s.CreateByPathAsync(RESOURCE_BACK_PATH, this.RootItem)), t.push(e.CreateByPathAsync(RESOURCE_FRONT_PATH, this.RootItem)), this.CachedSelectPanelList.push([s, e])
+            t.push(s.CreateByPathAsync(RESOURCE_BACK_PATH, this.RootItem)), t.push(e.CreateByPathAsync(
+                RESOURCE_FRONT_PATH, this.RootItem)), this.CachedSelectPanelList.push([s, e])
         }
         await Promise.all(t)
     }
     SetSelectPanel(i) {
         var t, s, e, h = i.GridIndex;
-        this.CachedSelectPanelList.length <= this.dBd || !(t = this.GridItemMap.get(h)) || 0 < t.SelectPanel.length || i.Walkable && ([i, s] = this.CachedSelectPanelList.at(this.dBd), i.SetUiActive(!1), s.SetUiActive(!1), e = this.cBd.at(this.dBd), (e = this.GridItemMap.get(e)) && e.ClearSelectPanel(), t.SetSelectPanel(i, s), this.cBd[this.dBd] = h, this.dBd++, this.dBd >= this.CachedSelectPanelList.length) && (this.dBd = 0)
+        this.CachedSelectPanelList.length <= this.dBd || !(t = this.GridItemMap.get(h)) || 0 < t.SelectPanel
+            .length || i.Walkable && ([i, s] = this.CachedSelectPanelList.at(this.dBd), i.SetUiActive(!1), s
+                .SetUiActive(!1), e = this.cBd.at(this.dBd), (e = this.GridItemMap.get(e)) && e
+                .ClearSelectPanel(), t.SetSelectPanel(i, s), this.cBd[this.dBd] = h, this.dBd++, this.dBd >=
+                this.CachedSelectPanelList.length) && (this.dBd = 0)
     }
     GetGuideUiItemAndUiItemForShowEx(i) {
         if (0 !== i.length) {

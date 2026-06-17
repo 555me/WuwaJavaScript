@@ -31,19 +31,30 @@ class NewSoundVisionItem extends UiPanelBase_1.UiPanelBase {
             a = (LguiUtil_1.LguiUtil.SetLocalTextNew(a, i.Conf.Name), this.GetTexture(1)),
             r = this.GetText(2);
         if (this.Co_(t), 63 === i.Conf.Secondary || 64 === i.Conf.Secondary) {
-            var t = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(i.SilentAreaDetectionRecord);
+            var t = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(i
+                .SilentAreaDetectionRecord);
             let e = [0, 0];
-            (e = t ? (t = ModelManager_1.ModelManager.AdventureGuideModel.GetPreOpenDetectionConf(i.Conf.Id, i.Type, i.Conf.PreOpenId), ModelManager_1.ModelManager.AdventureGuideModel.GetNightMarePreOpenTarget(t.InstanceID)) : ModelManager_1.ModelManager.AdventureGuideModel.GetNightMareTarget(i.SilentAreaDetectionRecord?.Conf?.MapId, i.SilentAreaDetectionRecord?.Conf?.LevelPlayList?.[0]))[1] < 0 ? r?.SetText("") : LguiUtil_1.LguiUtil.SetLocalTextNew(r, "NightMareLeftTimes", e[0], e[1]), this.SetTextureShowUntilLoaded(i.Conf.BigIcon, a)
+            (e = t ? (t = ModelManager_1.ModelManager.AdventureGuideModel.GetPreOpenDetectionConf(i.Conf.Id, i
+                        .Type, i.Conf.PreOpenId), ModelManager_1.ModelManager.AdventureGuideModel
+                    .GetNightMarePreOpenTarget(t.InstanceID)) : ModelManager_1.ModelManager.AdventureGuideModel
+                .GetNightMareTarget(i.SilentAreaDetectionRecord?.Conf?.MapId, i.SilentAreaDetectionRecord?.Conf
+                    ?.LevelPlayList?.[0]))[1] < 0 ? r?.SetText("") : LguiUtil_1.LguiUtil.SetLocalTextNew(r,
+                "NightMareLeftTimes", e[0], e[1]), this.SetTextureShowUntilLoaded(i.Conf.BigIcon, a)
         } else {
             t = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(i);
-            if (i.IsLock && !t) return this.SetTextureShowUntilLoaded(i.Conf.LockBigIcon, a), LguiUtil_1.LguiUtil.SetLocalTextNew(r, i.Conf.AttributesDescriptionUnlock), void this.B8e?.SetActive(!1);
-            this.SetTextureShowUntilLoaded(i.Conf.BigIcon, a), LguiUtil_1.LguiUtil.SetLocalTextNew(r, i.Conf.InstanceSubTypeDescription)
+            if (i.IsLock && !t) return this.SetTextureShowUntilLoaded(i.Conf.LockBigIcon, a), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(r, i.Conf.AttributesDescriptionUnlock), void this.B8e?.SetActive(!
+                    1);
+            this.SetTextureShowUntilLoaded(i.Conf.BigIcon, a), LguiUtil_1.LguiUtil.SetLocalTextNew(r, i.Conf
+                .InstanceSubTypeDescription)
         }
-        22 === i.Conf.Secondary && i.Conf.PhantomId && 0 !== i.Conf.PhantomId.length ? (this.B8e?.SetActive(!0), this.B8e?.RefreshByData(i.Conf.PhantomId)) : this.B8e?.SetActive(!1)
+        22 === i.Conf.Secondary && i.Conf.PhantomId && 0 !== i.Conf.PhantomId.length ? (this.B8e?.SetActive(!0),
+            this.B8e?.RefreshByData(i.Conf.PhantomId)) : this.B8e?.SetActive(!1)
     }
     Co_(e) {
         e = e.TracingList?.includes(e.DetectRecordData.Conf.Id) ?? !1;
-        this.GetItem(5)?.SetUIActive(e)
+        this.GetItem(5)
+            ?.SetUIActive(e)
     }
 }
 exports.NewSoundVisionItem = NewSoundVisionItem;

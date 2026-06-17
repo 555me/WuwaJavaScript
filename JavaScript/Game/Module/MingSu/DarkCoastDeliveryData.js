@@ -13,7 +13,8 @@ class DarkCoastDeliveryData extends MingSuInstance_1.MingSuInstance {
     constructor(e) {
         super(e), this.dQa = [], this.DragonPoolConfig.DarkCoastDeliveryList.forEach((e, t) => {
             var e = ConfigManager_1.ConfigManager.CollectItemConfig.GetDarkCoastDeliveryById(e);
-            void 0 !== e && (e = new DarkCoastDeliveryLevelData_1.DarkCoastDeliveryLevelData(e, this.DragonPoolConfig.Goal[t], this.DragonPoolConfig.DropIds[t]), this.dQa.push(e))
+            void 0 !== e && (e = new DarkCoastDeliveryLevelData_1.DarkCoastDeliveryLevelData(e, this
+                .DragonPoolConfig.Goal[t], this.DragonPoolConfig.DropIds[t]), this.dQa.push(e))
         })
     }
     SetDragonPoolLevel(t) {
@@ -47,7 +48,8 @@ class DarkCoastDeliveryData extends MingSuInstance_1.MingSuInstance {
     }
     GetLevelTexturePath(e) {
         e = this.GetLevelData(e);
-        return void 0 !== e ? e.Config.LevelTexture : CommonParamById_1.configCommonParamById.GetStringConfig("DarkShoreDefaultLevel")
+        return void 0 !== e ? e.Config.LevelTexture : CommonParamById_1.configCommonParamById.GetStringConfig(
+            "DarkShoreDefaultLevel")
     }
     GetActivityRewardViewData() {
         return {
@@ -67,7 +69,8 @@ class DarkCoastDeliveryData extends MingSuInstance_1.MingSuInstance {
                 o = 1 === i ? t : r,
                 a = {
                     RewardList: a,
-                    NameText: StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DarkCoastDelivery_Reward"), n.Id.toString()),
+                    NameText: StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang
+                        .GetLocalTextNew("DarkCoastDelivery_Reward"), n.Id.toString()),
                     RewardState: i,
                     RewardButtonRedDot: 1 === i,
                     RewardButtonText: o,

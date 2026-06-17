@@ -15,7 +15,9 @@ class FbVehicleEntity {
     }
     get Vehicle() {
         var e, t;
-        return !this.Tic && (this.Tic = !0, e = this.FbDataInternal.vehicleType(), t = UnionTargetVehicleHelper_1.UnionTargetVehicleHelper.GetUnionTargetVehicleObject(e)) && (this.bic = UnionTargetVehicleHelper_1.UnionTargetVehicleHelper.ReadUnionTargetVehicle(e, this.FbDataInternal.vehicle(t))), this.bic
+        return !this.Tic && (this.Tic = !0, e = this.FbDataInternal.vehicleType(), t = UnionTargetVehicleHelper_1
+            .UnionTargetVehicleHelper.GetUnionTargetVehicleObject(e)) && (this.bic = UnionTargetVehicleHelper_1
+            .UnionTargetVehicleHelper.ReadUnionTargetVehicle(e, this.FbDataInternal.vehicle(t))), this.bic
     }
 }
 exports.FbVehicleEntity = FbVehicleEntity;

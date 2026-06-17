@@ -11,7 +11,8 @@ class MissionViewStepTextUtil {
     static GetStepTextByConfig(e, t) {
         switch (t.ShowSource) {
             case 0:
-                return GeneralLogicTreeController_1.GeneralLogicTreeController.GetTitleText(e, t.TidTitle, t.QuestScheduleType, t.UsePreStateText ?? !1, t.CustomPlaceholderBindingProgressList);
+                return GeneralLogicTreeController_1.GeneralLogicTreeController.GetTitleText(e, t.TidTitle, t
+                    .QuestScheduleType, t.UsePreStateText ?? !1, t.CustomPlaceholderBindingProgressList);
             case 1:
                 return MissionViewStepTextUtil.QU_(t);
             case 2:
@@ -31,7 +32,8 @@ class MissionViewStepTextUtil {
     }
     static GetEntrustProgressTotalCount(e) {
         var t = ModelManager_1.ModelManager.FishingQuestModel.CurrentTraceEntrust;
-        return !t || 2 === (t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingEntrust(t)).EntrustType ? 0 : t.EntrustTarget.get(e) ?? 0
+        return !t || 2 === (t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingEntrust(t))
+            .EntrustType ? 0 : t.EntrustTarget.get(e) ?? 0
     }
     static CheckStepTextSame(e, t) {
         return e?.TidTitle === t?.TidTitle

@@ -5,7 +5,7 @@
  * @fileoverview Global |this| required for resolving indexes in node.
  * @suppress {globalThis}
  */
-(function(global) {
+(function (global) {
     'use strict';
 
     // If we're in node require encoding-indexes and attach it to the global.
@@ -152,7 +152,6 @@
         return s;
     }
 
-
     //
     // Implementation of Encoding specification
     // https://encoding.spec.whatwg.org/
@@ -176,7 +175,6 @@
      * U+007F, inclusive.
      */
     var isASCIICodePoint = isASCIIByte;
-
 
     /**
      * End-of-stream is a special token that signifies no more tokens
@@ -203,7 +201,7 @@
         /**
          * @return {boolean} True if end-of-stream has been hit.
          */
-        endOfStream: function() {
+        endOfStream: function () {
             return !this.tokens.length;
         },
 
@@ -215,7 +213,7 @@
          * @return {number} Get the next token from the stream, or
          * end_of_stream.
          */
-        read: function() {
+        read: function () {
             if (!this.tokens.length)
                 return end_of_stream;
             return this.tokens.pop();
@@ -229,7 +227,7 @@
          * @param {(number|!Array.<number>)} token The token(s) to prepend to the
          * stream.
          */
-        prepend: function(token) {
+        prepend: function (token) {
             if (Array.isArray(token)) {
                 var tokens = /**@type {!Array.<number>}*/ (token);
                 while (tokens.length)
@@ -247,7 +245,7 @@
          * @param {(number|!Array.<number>)} token The tokens(s) to push to the
          * stream.
          */
-        push: function(token) {
+        push: function (token) {
             if (Array.isArray(token)) {
                 var tokens = /**@type {!Array.<number>}*/ (token);
                 while (tokens.length)
@@ -296,7 +294,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point, or |finished|.
          */
-        handler: function(stream, bite) {}
+        handler: function (stream, bite) {}
     };
 
     /** @interface */
@@ -307,7 +305,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit, or |finished|.
          */
-        handler: function(stream, code_point) {}
+        handler: function (stream, code_point) {}
     };
 
     // 5.2 Names and labels
@@ -321,7 +319,9 @@
      */
     function getEncoding(label) {
         // 1. Remove any leading and trailing ASCII whitespace from label.
-        label = String(label).trim().toLowerCase();
+        label = String(label)
+            .trim()
+            .toLowerCase();
 
         // 2. If label is an ASCII case-insensitive match for any of the
         // labels listed in the table below, return the corresponding
@@ -744,9 +744,9 @@
     // Label to encoding registry.
     /** @type {Object.<string,{name:string,labels:Array.<string>}>} */
     var label_to_encoding = {};
-    encodings.forEach(function(category) {
-        category.encodings.forEach(function(encoding) {
-            encoding.labels.forEach(function(label) {
+    encodings.forEach(function (category) {
+        category.encodings.forEach(function (encoding) {
+            encoding.labels.forEach(function (label) {
                 label_to_encoding[label] = encoding;
             });
         });
@@ -875,7 +875,8 @@
         // 1. Let index be index jis0208 excluding all entries whose
         // pointer is in the range 8272 to 8835, inclusive.
         shift_jis_index = shift_jis_index ||
-            index('jis0208').map(function(code_point, pointer) {
+            index('jis0208')
+            .map(function (code_point, pointer) {
                 return inRange(pointer, 8272, 8835) ? null : code_point;
             });
         var index_ = shift_jis_index;
@@ -894,7 +895,8 @@
     function indexBig5PointerFor(code_point) {
         // 1. Let index be index Big5 excluding all entries whose pointer
         big5_index_no_hkscs = big5_index_no_hkscs ||
-            index('big5').map(function(code_point, pointer) {
+            index('big5')
+            .map(function (code_point, pointer) {
                 return (pointer < (0xA1 - 0x81) * 157) ? null : code_point;
             });
         var index_ = big5_index_no_hkscs;
@@ -953,7 +955,6 @@
         /** @private @type {boolean} */
         this._do_not_flush = false;
 
-
         // 1. Let encoding be the result of getting an encoding from
         // label.
         var encoding = getEncoding(label);
@@ -997,7 +998,7 @@
         // The encoding attribute's getter must return encoding's name.
         Object.defineProperty(TextDecoder.prototype, 'encoding', {
             /** @this {TextDecoder} */
-            get: function() {
+            get: function () {
                 return this._encoding.name.toLowerCase();
             }
         });
@@ -1006,7 +1007,7 @@
         // is fatal, and false otherwise.
         Object.defineProperty(TextDecoder.prototype, 'fatal', {
             /** @this {TextDecoder} */
-            get: function() {
+            get: function () {
                 return this._error_mode === 'fatal';
             }
         });
@@ -1015,7 +1016,7 @@
         // BOM flag is set, and false otherwise.
         Object.defineProperty(TextDecoder.prototype, 'ignoreBOM', {
             /** @this {TextDecoder} */
-            get: function() {
+            get: function () {
                 return this._ignoreBOM;
             }
         });
@@ -1213,7 +1214,7 @@
         // The encoding attribute's getter must return encoding's name.
         Object.defineProperty(TextEncoder.prototype, 'encoding', {
             /** @this {TextEncoder} */
-            get: function() {
+            get: function () {
                 return this._encoding.name.toLowerCase();
             }
         });
@@ -1280,7 +1281,6 @@
         return new Uint8Array(output);
     };
 
-
     //
     // 9. The encoding
     //
@@ -1317,7 +1317,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point.
          */
-        this.handler = function(stream, bite) {
+        this.handler = function (stream, bite) {
             // 1. If byte is end-of-stream and utf-8 bytes needed is not 0,
             // set utf-8 bytes needed to 0 and return error.
             if (bite === end_of_stream && utf8_bytes_needed !== 0) {
@@ -1445,7 +1445,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit.
          */
-        this.handler = function(stream, code_point) {
+        this.handler = function (stream, code_point) {
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -1499,11 +1499,11 @@
     }
 
     /** @param {{fatal: boolean}} options */
-    encoders['UTF-8'] = function(options) {
+    encoders['UTF-8'] = function (options) {
         return new UTF8Encoder(options);
     };
     /** @param {{fatal: boolean}} options */
-    decoders['UTF-8'] = function(options) {
+    decoders['UTF-8'] = function (options) {
         return new UTF8Decoder(options);
     };
 
@@ -1527,7 +1527,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point.
          */
-        this.handler = function(stream, bite) {
+        this.handler = function (stream, bite) {
             // 1. If byte is end-of-stream, return finished.
             if (bite === end_of_stream)
                 return finished;
@@ -1564,7 +1564,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit.
          */
-        this.handler = function(stream, code_point) {
+        this.handler = function (stream, code_point) {
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -1587,21 +1587,21 @@
         };
     }
 
-    (function() {
+    (function () {
         if (!('encoding-indexes' in global))
             return;
-        encodings.forEach(function(category) {
+        encodings.forEach(function (category) {
             if (category.heading !== 'Legacy single-byte encodings')
                 return;
-            category.encodings.forEach(function(encoding) {
+            category.encodings.forEach(function (encoding) {
                 var name = encoding.name;
                 var idx = index(name.toLowerCase());
                 /** @param {{fatal: boolean}} options */
-                decoders[name] = function(options) {
+                decoders[name] = function (options) {
                     return new SingleByteDecoder(idx, options);
                 };
                 /** @param {{fatal: boolean}} options */
-                encoders[name] = function(options) {
+                encoders[name] = function (options) {
                     return new SingleByteEncoder(idx, options);
                 };
             });
@@ -1617,14 +1617,14 @@
     // 11.1.1 gbk decoder
     // gbk's decoder is gb18030's decoder.
     /** @param {{fatal: boolean}} options */
-    decoders['GBK'] = function(options) {
+    decoders['GBK'] = function (options) {
         return new GB18030Decoder(options);
     };
 
     // 11.1.2 gbk encoder
     // gbk's encoder is gb18030's encoder with its gbk flag set.
     /** @param {{fatal: boolean}} options */
-    encoders['GBK'] = function(options) {
+    encoders['GBK'] = function (options) {
         return new GB18030Encoder(options, true);
     };
 
@@ -1652,7 +1652,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point.
          */
-        this.handler = function(stream, bite) {
+        this.handler = function (stream, bite) {
             // 1. If byte is end-of-stream and gb18030 first, gb18030
             // second, and gb18030 third are 0x00, return finished.
             if (bite === end_of_stream && gb18030_first === 0x00 &&
@@ -1804,7 +1804,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit.
          */
-        this.handler = function(stream, code_point) {
+        this.handler = function (stream, code_point) {
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -1880,14 +1880,13 @@
     }
 
     /** @param {{fatal: boolean}} options */
-    encoders['gb18030'] = function(options) {
+    encoders['gb18030'] = function (options) {
         return new GB18030Encoder(options);
     };
     /** @param {{fatal: boolean}} options */
-    decoders['gb18030'] = function(options) {
+    decoders['gb18030'] = function (options) {
         return new GB18030Decoder(options);
     };
-
 
     //
     // 12. Legacy multi-byte Chinese (traditional) encodings
@@ -1913,7 +1912,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point.
          */
-        this.handler = function(stream, bite) {
+        this.handler = function (stream, bite) {
             // 1. If byte is end-of-stream and Big5 lead is not 0x00, set
             // Big5 lead to 0x00 and return error.
             if (bite === end_of_stream && Big5_lead !== 0x00) {
@@ -2012,7 +2011,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit.
          */
-        this.handler = function(stream, code_point) {
+        this.handler = function (stream, code_point) {
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -2049,14 +2048,13 @@
     }
 
     /** @param {{fatal: boolean}} options */
-    encoders['Big5'] = function(options) {
+    encoders['Big5'] = function (options) {
         return new Big5Encoder(options);
     };
     /** @param {{fatal: boolean}} options */
-    decoders['Big5'] = function(options) {
+    decoders['Big5'] = function (options) {
         return new Big5Decoder(options);
     };
-
 
     //
     // 13. Legacy multi-byte Japanese encodings
@@ -2086,7 +2084,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point.
          */
-        this.handler = function(stream, bite) {
+        this.handler = function (stream, bite) {
             // 1. If byte is end-of-stream and euc-jp lead is not 0x00, set
             // euc-jp lead to 0x00, and return error.
             if (bite === end_of_stream && eucjp_lead !== 0x00) {
@@ -2181,7 +2179,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit.
          */
-        this.handler = function(stream, code_point) {
+        this.handler = function (stream, code_point) {
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -2229,11 +2227,11 @@
     }
 
     /** @param {{fatal: boolean}} options */
-    encoders['EUC-JP'] = function(options) {
+    encoders['EUC-JP'] = function (options) {
         return new EUCJPEncoder(options);
     };
     /** @param {{fatal: boolean}} options */
-    decoders['EUC-JP'] = function(options) {
+    decoders['EUC-JP'] = function (options) {
         return new EUCJPDecoder(options);
     };
 
@@ -2275,7 +2273,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point.
          */
-        this.handler = function(stream, bite) {
+        this.handler = function (stream, bite) {
             // switching on iso-2022-jp decoder state:
             switch (iso2022jp_decoder_state) {
                 default:
@@ -2574,7 +2572,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit.
          */
-        this.handler = function(stream, code_point) {
+        this.handler = function (stream, code_point) {
             // 1. If code point is end-of-stream and iso-2022-jp encoder
             // state is not ASCII, prepend code point to stream, set
             // iso-2022-jp encoder state to ASCII, and return three bytes
@@ -2683,11 +2681,11 @@
     }
 
     /** @param {{fatal: boolean}} options */
-    encoders['ISO-2022-JP'] = function(options) {
+    encoders['ISO-2022-JP'] = function (options) {
         return new ISO2022JPEncoder(options);
     };
     /** @param {{fatal: boolean}} options */
-    decoders['ISO-2022-JP'] = function(options) {
+    decoders['ISO-2022-JP'] = function (options) {
         return new ISO2022JPDecoder(options);
     };
 
@@ -2711,7 +2709,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point.
          */
-        this.handler = function(stream, bite) {
+        this.handler = function (stream, bite) {
             // 1. If byte is end-of-stream and Shift_JIS lead is not 0x00,
             // set Shift_JIS lead to 0x00 and return error.
             if (bite === end_of_stream && Shift_JIS_lead !== 0x00) {
@@ -2805,7 +2803,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit.
          */
-        this.handler = function(stream, code_point) {
+        this.handler = function (stream, code_point) {
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -2860,11 +2858,11 @@
     }
 
     /** @param {{fatal: boolean}} options */
-    encoders['Shift_JIS'] = function(options) {
+    encoders['Shift_JIS'] = function (options) {
         return new ShiftJISEncoder(options);
     };
     /** @param {{fatal: boolean}} options */
-    decoders['Shift_JIS'] = function(options) {
+    decoders['Shift_JIS'] = function (options) {
         return new ShiftJISDecoder(options);
     };
 
@@ -2892,7 +2890,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point.
          */
-        this.handler = function(stream, bite) {
+        this.handler = function (stream, bite) {
             // 1. If byte is end-of-stream and euc-kr lead is not 0x00, set
             // euc-kr lead to 0x00 and return error.
             if (bite === end_of_stream && euckr_lead !== 0) {
@@ -2966,7 +2964,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit.
          */
-        this.handler = function(stream, code_point) {
+        this.handler = function (stream, code_point) {
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -2996,14 +2994,13 @@
     }
 
     /** @param {{fatal: boolean}} options */
-    encoders['EUC-KR'] = function(options) {
+    encoders['EUC-KR'] = function (options) {
         return new EUCKREncoder(options);
     };
     /** @param {{fatal: boolean}} options */
-    decoders['EUC-KR'] = function(options) {
+    decoders['EUC-KR'] = function (options) {
         return new EUCKRDecoder(options);
     };
-
 
     //
     // 15. Legacy miscellaneous encodings
@@ -3054,7 +3051,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point.
          */
-        this.handler = function(stream, bite) {
+        this.handler = function (stream, bite) {
             // 1. If byte is end-of-stream and either utf-16 lead byte or
             // utf-16 lead surrogate is not null, set utf-16 lead byte and
             // utf-16 lead surrogate to null, and return error.
@@ -3144,7 +3141,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit.
          */
-        this.handler = function(stream, code_point) {
+        this.handler = function (stream, code_point) {
             // 1. If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -3173,24 +3170,24 @@
     // 15.3 utf-16be
     // 15.3.1 utf-16be decoder
     /** @param {{fatal: boolean}} options */
-    encoders['UTF-16BE'] = function(options) {
+    encoders['UTF-16BE'] = function (options) {
         return new UTF16Encoder(true, options);
     };
     // 15.3.2 utf-16be encoder
     /** @param {{fatal: boolean}} options */
-    decoders['UTF-16BE'] = function(options) {
+    decoders['UTF-16BE'] = function (options) {
         return new UTF16Decoder(true, options);
     };
 
     // 15.4 utf-16le
     // 15.4.1 utf-16le decoder
     /** @param {{fatal: boolean}} options */
-    encoders['UTF-16LE'] = function(options) {
+    encoders['UTF-16LE'] = function (options) {
         return new UTF16Encoder(false, options);
     };
     // 15.4.2 utf-16le encoder
     /** @param {{fatal: boolean}} options */
-    decoders['UTF-16LE'] = function(options) {
+    decoders['UTF-16LE'] = function (options) {
         return new UTF16Decoder(false, options);
     };
 
@@ -3211,7 +3208,7 @@
          *     decoded, or null if not enough data exists in the input
          *     stream to decode a complete code point.
          */
-        this.handler = function(stream, bite) {
+        this.handler = function (stream, bite) {
             // 1. If byte is end-of-stream, return finished.
             if (bite === end_of_stream)
                 return finished;
@@ -3239,7 +3236,7 @@
          * @param {number} code_point Next code point read from the stream.
          * @return {(number|!Array.<number>)} Byte(s) to emit.
          */
-        this.handler = function(stream, code_point) {
+        this.handler = function (stream, code_point) {
             // 1.If code point is end-of-stream, return finished.
             if (code_point === end_of_stream)
                 return finished;
@@ -3260,11 +3257,11 @@
     }
 
     /** @param {{fatal: boolean}} options */
-    encoders['x-user-defined'] = function(options) {
+    encoders['x-user-defined'] = function (options) {
         return new XUserDefinedEncoder(options);
     };
     /** @param {{fatal: boolean}} options */
-    decoders['x-user-defined'] = function(options) {
+    decoders['x-user-defined'] = function (options) {
         return new XUserDefinedDecoder(options);
     };
 

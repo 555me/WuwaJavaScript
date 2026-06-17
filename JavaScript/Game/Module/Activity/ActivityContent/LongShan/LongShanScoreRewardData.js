@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../../Manager/ConfigManager");
 class LongShanScoreRewardData {
     constructor() {
-        this.Id = 0, this.Goal = 0, this.Achieved = !1, this.DropId = 0, this.cbe = [], this.GetCurrentScore = void 0
+        this.Id = 0, this.Goal = 0, this.Achieved = !1, this.DropId = 0, this.cbe = [], this.GetCurrentScore =
+            void 0
     }
     GetPreviewReward() {
         if (0 === this.cbe.length) {

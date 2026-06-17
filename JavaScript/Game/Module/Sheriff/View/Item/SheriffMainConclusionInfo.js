@@ -27,8 +27,10 @@ class SheriffMainConclusionInfo extends GridProxyAbstract_1.GridProxyAbstract {
         var r = ConfigManager_1.ConfigManager.SheriffConfig.GetQuestionById(i),
             s = this.Proxy.GetConclusionKey(i),
             r = PublicUtil_1.PublicUtil.GetConfigTextByKey(`ReasoningQuestion_${r.Id}_QuestionDesc`),
-            i = this.Proxy.GetQuestionList().indexOf(i),
-            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Inference_Desc_" + (27 + i), r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s), this.Proxy.GetClueRecords(i));
+            i = this.Proxy.GetQuestionList()
+            .indexOf(i),
+            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Inference_Desc_" + (27 + i), r),
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s), this.Proxy.GetClueRecords(i));
         this.LT0.RefreshByData(r, void 0, !0)
     }
 }

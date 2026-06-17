@@ -19,7 +19,8 @@ class WheelTowerBossHandBookButtonItem extends UiPanelBase_1.UiPanelBase {
                     BossRound: e,
                     TeamRound: this.QXC
                 });
-            UiManager_1.UiManager.OpenView("WheelTowerBossHandBookView", s), ModelManager_1.ModelManager.WheelTowerModel.ActivityData.RecordOpenBossHandBook(), this.RefreshRedDot()
+            UiManager_1.UiManager.OpenView("WheelTowerBossHandBookView", s), ModelManager_1.ModelManager
+                .WheelTowerModel.ActivityData.RecordOpenBossHandBook(), this.RefreshRedDot()
         }
     }
     OnRegisterComponent() {
@@ -32,7 +33,8 @@ class WheelTowerBossHandBookButtonItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshRedDot() {
         var e = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.HasBossHandBookRedDot();
-        this.GetSprite(1)?.SetUIActive(e)
+        this.GetSprite(1)
+            ?.SetUIActive(e)
     }
     SetJumpInfo(e, s, a) {
         this.LfC = e, this.QXC = s, this.bfC = a

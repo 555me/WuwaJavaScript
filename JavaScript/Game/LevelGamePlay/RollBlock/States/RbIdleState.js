@@ -13,7 +13,11 @@ class RbIdleState extends RbBaseMoveState_1.RbBaseMoveState {
     }
     Enter(e) {
         var t;
-        (0, RollBlockDefind_1.isRbBlockIdleState)(e) ? (this.StateName = 1, this.Info = e, this.Owner.AvailableInputDirs = [], (t = Vector_1.Vector.Create()).FromConfigVector(e.l9_), e = Rotator_1.Rotator.Create(e.g8n.Y, e.g8n.Z, e.g8n.X), this.Owner.SetActorLocationAndRotation(t, e), this.IsFinishedInternal = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "RbIdleState Enter without IdleState info")
+        (0, RollBlockDefind_1.isRbBlockIdleState)(e) ? (this.StateName = 1, this.Info = e, this.Owner
+            .AvailableInputDirs = [], (t = Vector_1.Vector.Create())
+            .FromConfigVector(e.l9_), e = Rotator_1.Rotator.Create(e.g8n.Y, e.g8n.Z, e.g8n.X), this.Owner
+            .SetActorLocationAndRotation(t, e), this.IsFinishedInternal = !0) : Log_1.Log.CheckError() && Log_1
+            .Log.Error("RollBlock", 31, "RbIdleState Enter without IdleState info")
     }
 }
 exports.RbIdleState = RbIdleState;

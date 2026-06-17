@@ -8,13 +8,14 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class CoopEntryRoleItem extends UiPanelBase_1.UiPanelBase {
     constructor(i) {
-        super(), this.Pe = void 0, this.SelectCallback = void 0, this.PointerEnterCallback = void 0, this.PointerExitCallback = void 0, this.CNe = void 0, this.YP = () => {
-            this.SelectCallback?.(this.Pe)
-        }, this.ki1 = () => {
-            this.Pe?.IsUnLock && this.PointerEnterCallback?.(this.Pe)
-        }, this.sHm = () => {
-            this.PointerExitCallback?.()
-        }, this.CNe = i
+        super(), this.Pe = void 0, this.SelectCallback = void 0, this.PointerEnterCallback = void 0, this
+            .PointerExitCallback = void 0, this.CNe = void 0, this.YP = () => {
+                this.SelectCallback?.(this.Pe)
+            }, this.ki1 = () => {
+                this.Pe?.IsUnLock && this.PointerEnterCallback?.(this.Pe)
+            }, this.sHm = () => {
+                this.PointerExitCallback?.()
+            }, this.CNe = i
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,8 +44,16 @@ class CoopEntryRoleItem extends UiPanelBase_1.UiPanelBase {
     Refresh(i, t, s) {
         this.Pe = i;
         var e = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopRoleConfigByRoleId(i.RoleId),
-            e = (this.SetTextureByPath(i.IconPath, this.GetTexture(2)), e?.RoleName && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.RoleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "Coop_Role_Number", i.CurRoleLevel, i.MaxCoopLevel), this.GetItem(1).SetUIActive(i.IsUnLock), this.GetItem(5).SetUIActive(i.IsUnLock), this.GetItem(4).SetUIActive(!i.IsUnLock), this.GetItem(3).SetUIActive(i.IsMaxLevel), this.CNe.IsRoleHasRedDot(i.RoleId));
-        this.GetSprite(8).SetUIActive(i.IsMaxLevel && !e), this.GetItem(9).SetUIActive(e)
+            e = (this.SetTextureByPath(i.IconPath, this.GetTexture(2)), e?.RoleName && LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(6), e.RoleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                    7), "Coop_Role_Number", i.CurRoleLevel, i.MaxCoopLevel), this.GetItem(1)
+                .SetUIActive(i.IsUnLock), this.GetItem(5)
+                .SetUIActive(i.IsUnLock), this.GetItem(4)
+                .SetUIActive(!i.IsUnLock), this.GetItem(3)
+                .SetUIActive(i.IsMaxLevel), this.CNe.IsRoleHasRedDot(i.RoleId));
+        this.GetSprite(8)
+            .SetUIActive(i.IsMaxLevel && !e), this.GetItem(9)
+            .SetUIActive(e)
     }
 }
 exports.CoopEntryRoleItem = CoopEntryRoleItem;

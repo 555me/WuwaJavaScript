@@ -16,7 +16,8 @@ class FlySkinModel extends ModelBase_1.ModelBase {
         super(...arguments), this.fGc = new Set, this.Okc = new Map, this.qkc = new Map, this.b31 = new Map
     }
     OnClear() {
-        return ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot), !0
+        return ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.FlySkinRedDot), !0
     }
     UpdateFlySkinEquipDataList(e) {
         this.Okc.clear(), this.qkc.clear(), this.fGc.clear();
@@ -42,24 +43,32 @@ class FlySkinModel extends ModelBase_1.ModelBase {
     }
     EquipFlySkin(e, n) {
         var i, t;
-        n <= 0 || (i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(n).SkinType, (t = this.GetRoleEquipFlySkinId(e, i)) !== n && (this.Fkc(e, t, i), this.Gkc(e, n, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleFlySkinChange, e, i, t, n)))
+        n <= 0 || (i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(n)
+            .SkinType, (t = this.GetRoleEquipFlySkinId(e, i)) !== n && (this.Fkc(e, t, i), this.Gkc(e, n,
+                i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleFlySkinChange, e, i, t, n)
+                ))
     }
     UnLoadRoleFlySkinBySkinId(e, n) {
-        var i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(n).SkinType;
-        this.Fkc(e, n, i) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleFlySkinChange, e, i, n, 0)
+        var i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(n)
+            .SkinType;
+        this.Fkc(e, n, i) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleFlySkinChange, e, i,
+            n, 0)
     }
     UnLoadRoleFlySkinBySkinType(e, n) {
         var i = this.qkc.get(e);
-        i && (i = i.SkinEquipMap.get(n)) && this.Fkc(e, i, n) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleFlySkinChange, e, n, i, 0)
+        i && (i = i.SkinEquipMap.get(n)) && this.Fkc(e, i, n) && EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.OnRoleFlySkinChange, e, n, i, 0)
     }
     Gkc(e, n, i) {
         let t = this.Okc.get(n),
             r = (t ? t.push(e) : (t = [e], this.Okc.set(n, t)), this.qkc.get(e));
-        r || ((r = new FlySkinDefine_1.RoleFlySkinEquipData).RoleDataId = e, this.qkc.set(e, r)), r.SkinEquipMap.set(i, n), r.SkinEquipSet.add(n)
+        r || ((r = new FlySkinDefine_1.RoleFlySkinEquipData)
+            .RoleDataId = e, this.qkc.set(e, r)), r.SkinEquipMap.set(i, n), r.SkinEquipSet.add(n)
     }
     Fkc(n, e, i) {
         var t, r, a = this.Okc.get(e);
-        return !!a && -1 !== (t = a.findIndex(e => e === n)) && !!(r = this.qkc.get(n)) && (a.splice(t, 1), r.SkinEquipMap.delete(i), r.SkinEquipSet.delete(e), !0)
+        return !!a && -1 !== (t = a.findIndex(e => e === n)) && !!(r = this.qkc.get(n)) && (a.splice(t, 1), r
+            .SkinEquipMap.delete(i), r.SkinEquipSet.delete(e), !0)
     }
     GetRoleEquipFlySkinId(e, n) {
         e = this.qkc.get(e);
@@ -80,11 +89,14 @@ class FlySkinModel extends ModelBase_1.ModelBase {
         return this.GetRoleEquipFlySkinId(e, 0)
     }
     _3c(e) {
-        return 0 !== e && !ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot, e) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot, e), !0)
+        return 0 !== e && !ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.FlySkinRedDot, e) && (ModelManager_1.ModelManager.NewFlagModel
+            .AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot, e), !0)
     }
     CheckFlySkinHasRedDotBySkinType(e) {
         for (const n of ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfigListByType(e))
-            if (this.CheckSkinIsUnlock(n.Id) && ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot, n.Id)) return !0;
+            if (this.CheckSkinIsUnlock(n.Id) && ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(
+                    LocalStorageDefine_1.ELocalStoragePlayerKey.FlySkinRedDot, n.Id)) return !0;
         return !1
     }
     CheckFlySkinHasRedDot() {
@@ -92,7 +104,9 @@ class FlySkinModel extends ModelBase_1.ModelBase {
     }
     GetFlySkinData(e) {
         var n = this.b31.get(e);
-        return n || (14 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(e) ? (n = new FlySkinData_1.FlySkinData(e), this.b31.set(e, n), n) : void(Log_1.Log.CheckError() && Log_1.Log.Error("FlySkin,", 71, "无效的飞行皮肤道具id", ["itemId", e])))
+        return n || (14 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(e) ? (n =
+            new FlySkinData_1.FlySkinData(e), this.b31.set(e, n), n) : void(Log_1.Log.CheckError() &&
+            Log_1.Log.Error("FlySkin,", 71, "无效的飞行皮肤道具id", ["itemId", e])))
     }
 }
 exports.FlySkinModel = FlySkinModel;

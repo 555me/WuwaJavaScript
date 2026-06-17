@@ -8,7 +8,9 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     InstanceDungeonMapDefine_1 = require("../Define/InstanceDungeonMapDefine");
 class InstanceDungeonViewModelBase {
     constructor() {
-        this.View = void 0, this.EntranceId = 0, this.InstanceIdList = [], this.InstanceByTitleMap = new Map, this.aH_ = void 0, this.RankItemModel = void 0, this.EntranceId = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId, this.Onc(), this.Jfc()
+        this.View = void 0, this.EntranceId = 0, this.InstanceIdList = [], this.InstanceByTitleMap = new Map, this
+            .aH_ = void 0, this.RankItemModel = void 0, this.EntranceId = ModelManager_1.ModelManager
+            .InstanceDungeonEntranceModel.EntranceId, this.Onc(), this.Jfc()
     }
     Onc() {
         this.InstanceByTitleMap = this.GetInstanceByTitleMap();
@@ -16,7 +18,8 @@ class InstanceDungeonViewModelBase {
             for (const t of e) this.InstanceIdList.push(t)
     }
     Jfc() {
-        var e = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(this.EntranceId).FlowId;
+        var e = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(this.EntranceId)
+            .FlowId;
         this.aH_ = (0, InstanceDungeonMapDefine_1.getInstanceDungeonEntranceViewGetterDataMap)()[e]
     }
     RegisterView(e) {
@@ -68,7 +71,8 @@ class InstanceDungeonViewModelBase {
         return "T_TogListNor"
     }
     GetInstanceByTitleMap() {
-        var t, n, e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetSortedByTitleEntranceInstanceIdList(this.EntranceId),
+        var t, n, e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel
+            .GetSortedByTitleEntranceInstanceIdList(this.EntranceId),
             r = new Map;
         for ([t, n] of e) {
             let e = r.get(n);
@@ -87,10 +91,12 @@ class InstanceDungeonViewModelBase {
         return ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(e)
     }
     OnGetInstanceDetectItemIcon(e) {
-        return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).DifficultyIcon
+        return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)
+            .DifficultyIcon
     }
     OnGetDefaultSelectData() {
-        if (this.InstanceByTitleMap && this.aH_?.DefaultSelectDataGetter) return this.aH_.DefaultSelectDataGetter(this.InstanceByTitleMap)
+        if (this.InstanceByTitleMap && this.aH_?.DefaultSelectDataGetter) return this.aH_.DefaultSelectDataGetter(
+            this.InstanceByTitleMap)
     }
     OnCheckNeedOnTimer(e) {
         return !1

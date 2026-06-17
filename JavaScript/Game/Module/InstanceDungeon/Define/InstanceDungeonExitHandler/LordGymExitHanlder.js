@@ -17,15 +17,21 @@ class LordGymExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeo
             r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(r);
         const n = this.MK0();
         r.IsEscViewTriggerCallBack = !1, r.FunctionMap.set(0, e?.CancelBack), r.FunctionMap.set(1, () => {
-            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(n).then(e => {
-                e && ControllerHolder_1.ControllerHolder.LordGymController.ClearChallengeFailViewDelay()
-            })
+            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(n)
+                .then(e => {
+                    e && ControllerHolder_1.ControllerHolder.LordGymController
+                        .ClearChallengeFailViewDelay()
+                })
         }), r.FunctionMap.set(2, () => {
-            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon().then(e => {
-                e && ControllerHolder_1.ControllerHolder.LordGymController.ClearChallengeFailViewDelay()
-            }).finally(() => {
-                e?.CancelBack && e.CancelBack()
-            })
+            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController
+                .RestartInstanceDungeon()
+                .then(e => {
+                    e && ControllerHolder_1.ControllerHolder.LordGymController
+                        .ClearChallengeFailViewDelay()
+                })
+                .finally(() => {
+                    e?.CancelBack && e.CancelBack()
+                })
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
     }
     MK0() {
@@ -51,7 +57,8 @@ class LordGymExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeo
     }
     RZ0() {
         var e = ModelManager_1.ModelManager.LordGymModel?.CurrentChallengeLordGymId ?? 0;
-        return !(e <= 0) && (e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(e)) ? e.Version : void 0
+        return !(e <= 0) && (e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(e)) ? e.Version :
+            void 0
     }
 }
 exports.LordGymExitHandler = LordGymExitHandler;

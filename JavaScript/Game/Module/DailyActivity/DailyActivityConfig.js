@@ -14,7 +14,8 @@ class DailyActivityConfig extends ConfigBase_1.ConfigBase {
         return LivenessTaskByTaskId_1.configLivenessTaskByTaskId.GetConfig(e)
     }
     GetDropShowInfo(e) {
-        return DropPackageById_1.configDropPackageById.GetConfig(e).DropPreview
+        return DropPackageById_1.configDropPackageById.GetConfig(e)
+            .DropPreview
     }
 }
 exports.DailyActivityConfig = DailyActivityConfig;

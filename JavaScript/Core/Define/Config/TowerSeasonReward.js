@@ -24,7 +24,8 @@ class TowerSeasonReward {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsTowerSeasonReward(t, r) {
-        return (r || new TowerSeasonReward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new TowerSeasonReward)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -43,7 +44,8 @@ class TowerSeasonReward {
     }
     reward(t, r) {
         var e = this.J7.__offset(this.z7, 10);
-        return e ? (r || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (r || new IntPair_1.IntPair)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     rewardLength() {
         var t = this.J7.__offset(this.z7, 10);

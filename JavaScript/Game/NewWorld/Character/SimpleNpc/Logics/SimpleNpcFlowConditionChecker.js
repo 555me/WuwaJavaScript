@@ -71,5 +71,6 @@ class SimpleNpcFlowConditionChecker {
     static SetFirstEnter(e) {
         this.nor.add(e)
     }
-}(exports.SimpleNpcFlowConditionChecker = SimpleNpcFlowConditionChecker).nor = new Set;
+}(exports.SimpleNpcFlowConditionChecker = SimpleNpcFlowConditionChecker)
+.nor = new Set;
 //# sourceMappingURL=SimpleNpcFlowConditionChecker.js.map

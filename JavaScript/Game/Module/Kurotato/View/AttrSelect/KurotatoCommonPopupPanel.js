@@ -14,11 +14,13 @@ const UE = require("ue"),
     KurotatoAttributePanel_1 = require("../Overview/KurotatoAttributePanel");
 class KurotatoCommonPopupPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.F5C = new CostInfoItem, this.fqt = new KurotatoCurrencyItem_1.KurotatoCurrencyItem, this.DM0 = new KurotatoAttributePanel_1.KurotatoAttributePanel, this.CEf = void 0, this.fR0 = () => {
-            this.DM0.RefreshAttributeList()
-        }, this.I5t = () => {
-            this.CEf?.()
-        }
+        super(...arguments), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.F5C = new CostInfoItem,
+            this.fqt = new KurotatoCurrencyItem_1.KurotatoCurrencyItem, this.DM0 = new KurotatoAttributePanel_1
+            .KurotatoAttributePanel, this.CEf = void 0, this.fR0 = () => {
+                this.DM0.RefreshAttributeList()
+            }, this.I5t = () => {
+                this.CEf?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,21 +36,27 @@ class KurotatoCommonPopupPanel extends UiPanelBase_1.UiPanelBase {
         await Promise.all([this.e7a(), this.N5C(), this.xM0()])
     }
     OnStart() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnItemUpdate, this.fR0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate, this.fR0), this.lqe.SetCloseBtnActive(!1), this.SetCloseBtnVisible(!0)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnItemUpdate, this.fR0), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate, this.fR0), this.lqe
+            .SetCloseBtnActive(!1), this.SetCloseBtnVisible(!0)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnItemUpdate, this.fR0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate, this.fR0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnItemUpdate, this.fR0), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate, this.fR0)
     }
     async e7a() {
-        await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await this.i_0()
+        await this.lqe.CreateThenShowByActorAsync(this.GetItem(0)
+            .GetOwner()), await this.i_0()
     }
     async N5C() {
-        await this.F5C.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.F5C.SetOnClickCb(() => {
+        await this.F5C.CreateThenShowByActorAsync(this.GetItem(2)
+            .GetOwner()), this.F5C.SetOnClickCb(() => {
             UiManager_1.UiManager.OpenView("KurotatoTabMainView")
         })
     }
     async xM0() {
-        await this.DM0.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
+        await this.DM0.CreateThenShowByActorAsync(this.GetItem(3)
+            .GetOwner())
     }
     async i_0() {
         var t = this.lqe.GetCostContent(),
@@ -59,7 +67,8 @@ class KurotatoCommonPopupPanel extends UiPanelBase_1.UiPanelBase {
         this.CEf = t
     }
     SetCloseBtnVisible(t) {
-        this.GetButton(1).RootUIComp.SetUIActive(t)
+        this.GetButton(1)
+            .RootUIComp.SetUIActive(t)
     }
     SetHelpButtonCallBack(t) {
         this.lqe.SetHelpCallBack(t)

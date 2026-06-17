@@ -12,10 +12,12 @@ class ActorTurnTo {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsActorTurnTo(t, r) {
-        return (r || new ActorTurnTo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ActorTurnTo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorTurnTo(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorTurnTo).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new ActorTurnTo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     actorIndex() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,8 @@ class ActorTurnTo {
         return t.endObject()
     }
     static createActorTurnTo(t, r, o, s, i) {
-        return ActorTurnTo.startActorTurnTo(t), ActorTurnTo.addActorIndex(t, r), ActorTurnTo.addTargetType(t, o), ActorTurnTo.addTarget(t, s), ActorTurnTo.addDelayTime(t, i), ActorTurnTo.endActorTurnTo(t)
+        return ActorTurnTo.startActorTurnTo(t), ActorTurnTo.addActorIndex(t, r), ActorTurnTo.addTargetType(t, o),
+            ActorTurnTo.addTarget(t, s), ActorTurnTo.addDelayTime(t, i), ActorTurnTo.endActorTurnTo(t)
     }
 }
 exports.ActorTurnTo = ActorTurnTo;

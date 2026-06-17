@@ -18,7 +18,12 @@ class TipsAttributeItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetSprite(0).useChangeColor = !this.Pe.IsMainAttribute, this.SetTextureByPath(this.Pe.IconPath, this.GetTexture(1)), this.GetText(2).ShowTextNew(this.Pe.Name), this.GetText(3).SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(this.Pe.Id, this.Pe.Value, this.Pe.IsRatio))
+        this.GetSprite(0)
+            .useChangeColor = !this.Pe.IsMainAttribute, this.SetTextureByPath(this.Pe.IconPath, this.GetTexture(
+                1)), this.GetText(2)
+            .ShowTextNew(this.Pe.Name), this.GetText(3)
+            .SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(this.Pe.Id, this
+                .Pe.Value, this.Pe.IsRatio))
     }
     OnBeforeDestroy() {
         this.Pe = void 0

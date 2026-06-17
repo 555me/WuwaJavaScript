@@ -20,18 +20,23 @@ class CaveHoleMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     }
     CheckCanShowView() {
         var e, t, r, i, a = super.CheckCanShowView();
-        return this.IsMultiMap() ? (e = this.GetMultiMapId(), t = this.GetConnectMultiMapIds(), i = this.ConnectGround(), r = ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId ?? 0, i = i || e === r || t.includes(r), a && i) : a
+        return this.IsMultiMap() ? (e = this.GetMultiMapId(), t = this.GetConnectMultiMapIds(), i = this
+            .ConnectGround(), r = ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId ?? 0,
+            i = i || e === r || t.includes(r), a && i) : a
     }
     OnUpdate(e) {
         super.OnUpdate(e), 1 === this.MapType && this.uil()
     }
     GetIsSelectThisFloor() {
         var e, t, r;
-        return this.IsMultiMap() ? (e = this.GetMultiMapId(), t = this.MarkConfig.MultiMapFloorId, 1 === this.MapType ? !!this.InMultiMapArea(e) || this.InMultiMapArea(t) : (r = ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId ?? 0) === e || r === t) : this.LocateInGround()
+        return this.IsMultiMap() ? (e = this.GetMultiMapId(), t = this.MarkConfig.MultiMapFloorId, 1 === this
+            .MapType ? !!this.InMultiMapArea(e) || this.InMultiMapArea(t) : (r = ModelManager_1.ModelManager
+                .WorldMapModel.WorldMapCurrentMultiMapId ?? 0) === e || r === t) : this.LocateInGround()
     }
     uil() {
         var e = this.IsSelectThisFloor;
-        this.IsSelectThisFloor = this.GetIsSelectThisFloor(), e !== this.IsSelectThisFloor && this.UpdateViewIcon()
+        this.IsSelectThisFloor = this.GetIsSelectThisFloor(), e !== this.IsSelectThisFloor && this
+            .UpdateViewIcon()
     }
 }
 exports.CaveHoleMarkItem = CaveHoleMarkItem;

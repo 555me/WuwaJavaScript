@@ -10,7 +10,8 @@ class NavigationChatTalkPartnerToggle extends NavigationToggle_1.NavigationToggl
     }
     get Proxy() {
         var e;
-        return this.ProxyInternal || (e = UiManager_1.UiManager.GetViewByName("PhoneMsgPanelViewBig")) && (this.ProxyInternal = e.GetProxy()), this.ProxyInternal
+        return this.ProxyInternal || (e = UiManager_1.UiManager.GetViewByName("PhoneMsgPanelViewBig")) && (this
+            .ProxyInternal = e.GetProxy()), this.ProxyInternal
     }
     OnCanFocusInScrollOrLayout() {
         return this.IsInteractive, !1

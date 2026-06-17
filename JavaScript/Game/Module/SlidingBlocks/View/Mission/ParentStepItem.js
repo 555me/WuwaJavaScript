@@ -21,11 +21,14 @@ class ParentStepItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.GetText(1)?.SetUIActive(!1);
+        await super.OnBeforeStartAsync(), this.GetText(1)
+            ?.SetUIActive(!1);
         var e = this.GetItem(3),
-            e = (e.SetUIActive(!0), this.TitleSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(e), new ChildStepItem_1.ChildStepItem),
+            e = (e.SetUIActive(!0), this.TitleSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(e),
+                new ChildStepItem_1.ChildStepItem),
             t = this.GetItem(2),
-            i = (await e.CreateByActorAsync(t.GetOwner()), e.SetUiActive(!1), this.Qct.push(e), ModelManager_1.ModelManager.SlidingBlocksModel.GameData);
+            i = (await e.CreateByActorAsync(t.GetOwner()), e.SetUiActive(!1), this.Qct.push(e), ModelManager_1
+                .ModelManager.SlidingBlocksModel.GameData);
         switch (i.PlayMode) {
             case "Normal":
                 await this.oZC(i.ServerData);
@@ -38,11 +41,13 @@ class ParentStepItem extends UiPanelBase_1.UiPanelBase {
         for (const t of this.Qct) t.OnTick(e)
     }
     async oZC(e) {
-        this.GetText(0)?.SetUIActive(!1), this.Qct[0].SetTextKey(e.AchieveTextKey ?? ""), await this.Qct[0].ShowAsync()
+        this.GetText(0)
+            ?.SetUIActive(!1), this.Qct[0].SetTextKey(e.AchieveTextKey ?? ""), await this.Qct[0].ShowAsync()
     }
     async nZC(e, t) {
         var i = this.GetText(0),
-            i = (i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.AchieveTextKey ?? "", t.HistoryScore.toString()), e.Targets);
+            i = (i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.AchieveTextKey ?? "", t
+                .HistoryScore.toString()), e.Targets);
         if (i && i.length) {
             let s = 0;
             const a = [],
@@ -51,7 +56,10 @@ class ParentStepItem extends UiPanelBase_1.UiPanelBase {
             i.forEach(e => {
                 let t = void 0;
                 var i;
-                this.Qct.length > s ? ((t = this.Qct[s]).InitByOpenParam(e), r.push(t.ShowAsync())) : (i = LguiUtil_1.LguiUtil.CopyItem(n, n.GetParentAsUIItem()), t = new ChildStepItem_1.ChildStepItem, a.push(t.CreateThenShowByActorAsync(i.GetOwner(), e)), this.Qct.push(t)), s++
+                this.Qct.length > s ? ((t = this.Qct[s])
+                    .InitByOpenParam(e), r.push(t.ShowAsync())) : (i = LguiUtil_1.LguiUtil.CopyItem(
+                    n, n.GetParentAsUIItem()), t = new ChildStepItem_1.ChildStepItem, a.push(t
+                    .CreateThenShowByActorAsync(i.GetOwner(), e)), this.Qct.push(t)), s++
             }), await Promise.all(a), await Promise.all(r)
         }
     }

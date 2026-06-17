@@ -15,7 +15,10 @@ class FbCheckTargetEntity {
     }
     get TargetEntity() {
         var t, e;
-        return !this.Hch && (this.Hch = !0, t = this.FbDataInternal.targetEntityType(), e = UnionTargetEntityHelper_1.UnionTargetEntityHelper.GetUnionTargetEntityObject(t)) && (this.Wch = UnionTargetEntityHelper_1.UnionTargetEntityHelper.ReadUnionTargetEntity(t, this.FbDataInternal.targetEntity(e))), this.Wch
+        return !this.Hch && (this.Hch = !0, t = this.FbDataInternal.targetEntityType(), e =
+            UnionTargetEntityHelper_1.UnionTargetEntityHelper.GetUnionTargetEntityObject(t)) && (this.Wch =
+            UnionTargetEntityHelper_1.UnionTargetEntityHelper.ReadUnionTargetEntity(t, this.FbDataInternal
+                .targetEntity(e))), this.Wch
     }
 }
 exports.FbCheckTargetEntity = FbCheckTargetEntity;

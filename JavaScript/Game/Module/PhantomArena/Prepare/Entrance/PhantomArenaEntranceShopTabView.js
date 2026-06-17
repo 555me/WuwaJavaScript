@@ -31,7 +31,9 @@ class PhantomArenaEntranceShopTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        this.ActivityId = this.ExtraParams, this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.InitItem)
+        this.ActivityId = this.ExtraParams, this.xqe = new LoopScrollView_1.LoopScrollView(this
+            .GetLoopScrollViewComponent(0), this.GetItem(1)
+            .GetOwner(), this.InitItem)
     }
     OnBeforeDestroy() {
         this.xqe = void 0

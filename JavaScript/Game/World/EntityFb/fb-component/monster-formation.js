@@ -11,10 +11,12 @@ class MonsterFormation {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsMonsterFormation(t, o) {
-        return (o || new MonsterFormation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new MonsterFormation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMonsterFormation(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new MonsterFormation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new MonsterFormation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     formationPosConfig(t) {
         var o = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class MonsterFormation {
     }
     formationPosConfigArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startMonsterFormation(t) {
         t.startObject(1)
@@ -46,7 +50,8 @@ class MonsterFormation {
         return t.endObject()
     }
     static createMonsterFormation(t, o) {
-        return MonsterFormation.startMonsterFormation(t), MonsterFormation.addFormationPosConfig(t, o), MonsterFormation.endMonsterFormation(t)
+        return MonsterFormation.startMonsterFormation(t), MonsterFormation.addFormationPosConfig(t, o),
+            MonsterFormation.endMonsterFormation(t)
     }
 }
 exports.MonsterFormation = MonsterFormation;

@@ -8,7 +8,8 @@ const EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     NavigationButton_1 = require("../NavigationButton");
 class NavigationRouletteExitButton extends NavigationButton_1.NavigationButton {
     InteractClickPrevGroup() {
-        "Group1" === UiNavigationNewController_1.UiNavigationNewController.GetCurrentNavigationFocusListener()?.GroupName && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteItemUnlock)
+        "Group1" === UiNavigationNewController_1.UiNavigationNewController.GetCurrentNavigationFocusListener()
+            ?.GroupName && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteItemUnlock)
     }
 }
 exports.NavigationRouletteExitButton = NavigationRouletteExitButton;

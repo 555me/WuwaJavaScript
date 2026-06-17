@@ -6,10 +6,12 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     LauncherNetworkDetectionDefine_1 = require("../../../Launcher/NetworkDetection/LauncherNetworkDetectionDefine");
 class NetworkDetectionModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CurrentSelectServerData = void 0, this.CurrentUiSelectSeverData = void 0, this.xic = 0
+        super(...arguments), this.CurrentSelectServerData = void 0, this.CurrentUiSelectSeverData = void 0, this
+            .xic = 0
     }
     NeedInterruptDetectionDoubleCheckTips() {
-        return Date.now() * LauncherNetworkDetectionDefine_1.MS_TO_SECONDS - this.xic >= LauncherNetworkDetectionDefine_1.DOUBLE_CHECK_INTERVAL
+        return Date.now() * LauncherNetworkDetectionDefine_1.MS_TO_SECONDS - this.xic >=
+            LauncherNetworkDetectionDefine_1.DOUBLE_CHECK_INTERVAL
     }
     ConfirmInterruptDetection() {
         var e = Date.now() * LauncherNetworkDetectionDefine_1.MS_TO_SECONDS;

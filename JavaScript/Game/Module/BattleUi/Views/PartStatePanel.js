@@ -14,11 +14,14 @@ class PartStatePanel {
     constructor() {
         this.smt = new Map, this.amt = (t, e, a) => {
             var i = EntitySystem_1.EntitySystem.Get(t);
-            if (FNameUtil_1.FNameUtil.IsNothing(e)) i && (a ? this.ActivatePartStateByRole(i) : this.DestroyPartStateFromRole(i));
+            if (FNameUtil_1.FNameUtil.IsNothing(e)) i && (a ? this.ActivatePartStateByRole(i) : this
+                .DestroyPartStateFromRole(i));
             else if (i) {
-                var r, s = i.GetComponent(76).Parts;
+                var r, s = i.GetComponent(76)
+                    .Parts;
                 if (!(s.length <= 0))
-                    for (const o of s) o.BoneName.op_Equality(e) && (a ? this.ActivatePartState(i, o) : (r = o.Index, this.DestroyPartState(t, r)))
+                    for (const o of s) o.BoneName.op_Equality(e) && (a ? this.ActivatePartState(i, o) : (r = o
+                        .Index, this.DestroyPartState(t, r)))
             }
         }
     }
@@ -45,15 +48,19 @@ class PartStatePanel {
             if (e) {
                 e = e.Parts;
                 if (e && 0 !== e.length) {
-                    var a, i = t.GetComponent(1).Owner.Mesh;
-                    for (const r of e) r.IsPartStateVisible && (a = r.PartSocketName, i.DoesSocketExist(a) ? this.ActivatePartState(t, r) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[BattleView]激活部位血条时找不到部位插槽:", ["SocketName", a]))
+                    var a, i = t.GetComponent(1)
+                        .Owner.Mesh;
+                    for (const r of e) r.IsPartStateVisible && (a = r.PartSocketName, i.DoesSocketExist(a) ? this
+                        .ActivatePartState(t, r) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17,
+                            "[BattleView]激活部位血条时找不到部位插槽:", ["SocketName", a]))
                 }
             }
         }
     }
     ActivatePartStateByRole(t) {
         if (t) {
-            var e = t.GetComponent(76).Parts;
+            var e = t.GetComponent(76)
+                .Parts;
             if (0 !== e.length)
                 for (const a of e) this.ActivatePartState(t, a)
         }
@@ -72,7 +79,8 @@ class PartStatePanel {
             e = this.GetAllPartStates(t);
         if (e) {
             for (const a of e.values()) a.Destroy();
-            this.smt.get(t).clear()
+            this.smt.get(t)
+                .clear()
         }
     }
     DestroyPartState(t, e) {
@@ -89,7 +97,8 @@ class PartStatePanel {
         var a = t.Id,
             t = new PartState_1.PartState(t, e);
         let i = this.smt.get(a);
-        return i ? i.set(e.Index, t) : ((i = new Map).set(e.Index, t), this.smt.set(a, i)), t
+        return i ? i.set(e.Index, t) : ((i = new Map)
+            .set(e.Index, t), this.smt.set(a, i)), t
     }
     GetPartState(t, e) {
         t = this.smt.get(t);
@@ -98,5 +107,6 @@ class PartStatePanel {
     GetAllPartStates(t) {
         return this.smt.get(t)
     }
-}(exports.PartStatePanel = PartStatePanel).vJe = Stats_1.Stat.Create("[BattleView]PartStatePanelTick");
+}(exports.PartStatePanel = PartStatePanel)
+.vJe = Stats_1.Stat.Create("[BattleView]PartStatePanelTick");
 //# sourceMappingURL=PartStatePanel.js.map

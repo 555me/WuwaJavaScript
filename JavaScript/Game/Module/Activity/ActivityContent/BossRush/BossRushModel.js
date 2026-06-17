@@ -15,13 +15,15 @@ class BossRushRoleInfo {
 exports.BossRushRoleInfo = BossRushRoleInfo;
 class BossRushBuffInfo {
     constructor() {
-        this.BuffId = 0, this.Slot = 0, this.ChangeAble = !0, this.State = Protocol_1.Aki.Protocol.Iks.Proto_BuffEmpty
+        this.BuffId = 0, this.Slot = 0, this.ChangeAble = !0, this.State = Protocol_1.Aki.Protocol.Iks
+            .Proto_BuffEmpty
     }
 }
 exports.BossRushBuffInfo = BossRushBuffInfo;
 class BossRushTeamInfo {
     constructor() {
-        this.ActivityId = 0, this.uyn = void 0, this.tyn = [], this.cyn = [], this.myn = [], this._ll = [], this.ull = [], this.cll = [], this.dyn = [], this.LevelInfo = void 0
+        this.ActivityId = 0, this.uyn = void 0, this.tyn = [], this.cyn = [], this.myn = [], this._ll = [], this
+            .ull = [], this.cll = [], this.dyn = [], this.LevelInfo = void 0
     }
     GetCurrentSelectLevel() {
         return this.uyn
@@ -68,7 +70,8 @@ class BossRushTeamInfo {
     GetOptionBuff() {
         var e = [];
         if (0 === ModelManager_1.ModelManager.BossRushModel.CurrentSelectBuffTabName)
-            for (const t of this.cyn)(0 < t.BuffId && t.State === Protocol_1.Aki.Protocol.Iks.Proto_BuffLocked || t.Slot < 0) && -1 === e.findIndex(e => e.BuffId === t.BuffId) && e.push(t);
+            for (const t of this.cyn)(0 < t.BuffId && t.State === Protocol_1.Aki.Protocol.Iks.Proto_BuffLocked || t
+                .Slot < 0) && -1 === e.findIndex(e => e.BuffId === t.BuffId) && e.push(t);
         else
             for (const s of this.ull) - 1 === e.findIndex(e => e.BuffId === s.BuffId) && e.push(s);
         return e
@@ -114,15 +117,18 @@ class BossRushTeamInfo {
         this.dyn = e
     }
     GetRecommendLevel() {
-        return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.LevelInfo.GetConfig().InstId, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel)
+        return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.LevelInfo.GetConfig()
+            .InstId, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel)
     }
     GetIfLevelTooLow() {
         let e = 0,
             t = 0;
         for (const r of this.dyn) {
             var s = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(r),
-                s = (s && (e += s.GetLevelData().GetLevel(), t++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r));
-            s && (e += s.GetLevelData().GetLevel(), t++)
+                s = (s && (e += s.GetLevelData()
+                    .GetLevel(), t++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r));
+            s && (e += s.GetLevelData()
+                .GetLevel(), t++)
         }
         return e / t < this.GetRecommendLevel() || 0 === t
     }
@@ -136,11 +142,15 @@ class BossRushTeamInfo {
 exports.BossRushTeamInfo = BossRushTeamInfo;
 class BossRushModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CurrentSelectLevelDetailData = void 0, this.CurrentTeamInfo = void 0, this.CurrentChangeBuffSlot = 0, this.PlayBackAnimation = !1, this.CurrentOpenBossRushActivityIds = [], this.CurrentSelectActivityId = 0, this.gyn = new Map, this.fyn = new Map, this.CurrentSelectBuffTabName = 0, this.OnlyOpenRewardView = !1, this.ChoseBuffInGameHandleList = []
+        super(...arguments), this.CurrentSelectLevelDetailData = void 0, this.CurrentTeamInfo = void 0, this
+            .CurrentChangeBuffSlot = 0, this.PlayBackAnimation = !1, this.CurrentOpenBossRushActivityIds = [],
+            this.CurrentSelectActivityId = 0, this.gyn = new Map, this.fyn = new Map, this
+            .CurrentSelectBuffTabName = 0, this.OnlyOpenRewardView = !1, this.ChoseBuffInGameHandleList = []
     }
     GetFullScore(e) {
         let t = 0;
-        for (const s of ModelManager_1.ModelManager.ActivityModel.GetActivityById(e).GetBossRushLevelDetailInfo()) t += s.GetScore();
+        for (const s of ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)
+                .GetBossRushLevelDetailInfo()) t += s.GetScore();
         return t
     }
     GetBossRushTeamInfoByActivityId(e) {
@@ -160,7 +170,9 @@ class BossRushModel extends ModelBase_1.ModelBase {
         return e.GetCurrentTeamMembers()
     }
     CheckInBossRush() {
-        return 20 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.CreatureModel.GetInstanceId())?.InstSubType && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()
+        return 20 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager
+                .CreatureModel.GetInstanceId())
+            ?.InstSubType && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()
     }
 }
 exports.BossRushModel = BossRushModel;

@@ -24,10 +24,12 @@ class ActivityRunConfig extends ConfigBase_1.ConfigBase {
         }), i
     }
     GetActivityRunMarkId(e) {
-        return this.GetActivityRunChallengeConfig(e).MarkId
+        return this.GetActivityRunChallengeConfig(e)
+            .MarkId
     }
     GetActivityRunTexture(e) {
-        return this.GetActivityRunChallengeConfig(e).BackGroundTexture
+        return this.GetActivityRunChallengeConfig(e)
+            .BackGroundTexture
     }
 }
 exports.ActivityRunConfig = ActivityRunConfig;

@@ -13,10 +13,12 @@ class FixAction {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFixAction(t, i) {
-        return (i || new FixAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FixAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFixAction(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FixAction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FixAction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     timing(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -24,11 +26,13 @@ class FixAction {
     }
     condition(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     thenActions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     thenActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);

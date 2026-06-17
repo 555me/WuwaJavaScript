@@ -11,10 +11,12 @@ class FreeAngleItem {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsFreeAngleItem(e, t) {
-        return (t || new FreeAngleItem).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new FreeAngleItem)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsFreeAngleItem(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FreeAngleItem).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FreeAngleItem)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     initAngle() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class FreeAngleItem {
         return e.endObject()
     }
     static createFreeAngleItem(e, t, r) {
-        return FreeAngleItem.startFreeAngleItem(e), FreeAngleItem.addInitAngle(e, t), FreeAngleItem.addTargetAngle(e, r), FreeAngleItem.endFreeAngleItem(e)
+        return FreeAngleItem.startFreeAngleItem(e), FreeAngleItem.addInitAngle(e, t), FreeAngleItem.addTargetAngle(
+            e, r), FreeAngleItem.endFreeAngleItem(e)
     }
 }
 exports.FreeAngleItem = FreeAngleItem;

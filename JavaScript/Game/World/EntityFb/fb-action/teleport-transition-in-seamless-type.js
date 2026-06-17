@@ -12,10 +12,13 @@ class TeleportTransitionInSeamlessType {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTeleportTransitionInSeamlessType(t, e) {
-        return (e || new TeleportTransitionInSeamlessType).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TeleportTransitionInSeamlessType)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTeleportTransitionInSeamlessType(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TeleportTransitionInSeamlessType).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new TeleportTransitionInSeamlessType)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -43,7 +46,8 @@ class TeleportTransitionInSeamlessType {
     }
     floorSettings(t) {
         var e = this.bb.__offset(this.bb_pos, 16);
-        return e ? (t || new floor_settings_js_1.FloorSettings).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new floor_settings_js_1.FloorSettings)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     isTeleportInPlace() {
         var t = this.bb.__offset(this.bb_pos, 18);

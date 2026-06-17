@@ -13,7 +13,8 @@ class TsAnimNotifyIgnoreLookInput extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(t, e) {
         var o = Global_1.Global.CharacterController;
-        return o?.IsValid() && o.IsLookInputIgnored() !== this.bIgnoreLookInput && o.SetIgnoreLookInput(this.bIgnoreLookInput), !0
+        return o?.IsValid() && o.IsLookInputIgnored() !== this.bIgnoreLookInput && o.SetIgnoreLookInput(this
+            .bIgnoreLookInput), !0
     }
     GetNotifyName() {
         return "设置禁用镜头输入"

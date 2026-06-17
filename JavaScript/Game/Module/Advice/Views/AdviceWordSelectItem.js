@@ -13,7 +13,8 @@ class AdviceWordSelectItem extends UiPanelBase_1.UiPanelBase {
         super(), this.sje = 0, this.E9 = 0, this.vje = () => {
             this.Og()
         }, this.jbe = () => {
-            ModelManager_1.ModelManager.AdviceModel.CurrentPreSelectWordId = this.sje, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickAdviceWord)
+            ModelManager_1.ModelManager.AdviceModel.CurrentPreSelectWordId = this.sje, EventSystem_1
+                .EventSystem.Emit(EventDefine_1.EEventName.OnClickAdviceWord)
         }, this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent() {
@@ -32,21 +33,28 @@ class AdviceWordSelectItem extends UiPanelBase_1.UiPanelBase {
         this.sje = e, this.E9 = t, this.Og(), this.T2e()
     }
     nHe() {
-        var e = this.GetExtendToggle(0).ToggleState;
-        this.sje === ModelManager_1.ModelManager.AdviceModel.CurrentPreSelectWordId ? 1 !== e && this.GetExtendToggle(0).SetToggleStateForce(1, !1) : 0 !== e && this.GetExtendToggle(0).SetToggleStateForce(0, !1)
+        var e = this.GetExtendToggle(0)
+            .ToggleState;
+        this.sje === ModelManager_1.ModelManager.AdviceModel.CurrentPreSelectWordId ? 1 !== e && this
+            .GetExtendToggle(0)
+            .SetToggleStateForce(1, !1) : 0 !== e && this.GetExtendToggle(0)
+            .SetToggleStateForce(0, !1)
     }
     T2e() {
         if (0 === this.E9) {
             let e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSentenceText(this.sje);
-            e = e.replace("{}", "_"), this.GetText(1).SetText(e)
+            e = e.replace("{}", "_"), this.GetText(1)
+                .SetText(e)
         } else {
             var e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceConjunctionText(this.sje);
-            this.GetText(1).SetText(e)
+            this.GetText(1)
+                .SetText(e)
         }
     }
     Og() {
         var e = this.sje === ModelManager_1.ModelManager.AdviceModel.CurrentSelectWordId;
-        this.GetItem(2).SetUIActive(e), this.nHe()
+        this.GetItem(2)
+            .SetUIActive(e), this.nHe()
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClickAdviceWord, this.vje)

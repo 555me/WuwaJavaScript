@@ -26,10 +26,17 @@ class KurotatoLevelItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     }
     Refresh(t) {
         this.Id = t;
-        var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoLevelData(this.Id),
-            e = (this.GetText(1)?.SetText(t.Number), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name), this.GetItem(3)?.SetUIActive(t.IsFinished), this.GetItem(4)?.SetUIActive(!t.IsUnLock), this.IsSelected(this.Id)),
+        var t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()
+            .GetKurotatoLevelData(this.Id),
+            e = (this.GetText(1)
+                ?.SetText(t.Number), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name), this.GetItem(
+                    3)
+                ?.SetUIActive(t.IsFinished), this.GetItem(4)
+                ?.SetUIActive(!t.IsUnLock), this.IsSelected(this.Id)),
             i = e ? 1 : 0;
-        this.GetExtendToggle(0).SetToggleState(i), e && t.ReadRedDot(), this.GetItem(5)?.SetUIActive(t.HasRedDot)
+        this.GetExtendToggle(0)
+            .SetToggleState(i), e && t.ReadRedDot(), this.GetItem(5)
+            ?.SetUIActive(t.HasRedDot)
     }
 }
 exports.KurotatoLevelItem = KurotatoLevelItem;

@@ -11,10 +11,12 @@ class ExitVehicleLaunch {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsExitVehicleLaunch(t, e) {
-        return (e || new ExitVehicleLaunch).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ExitVehicleLaunch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsExitVehicleLaunch(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExitVehicleLaunch).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExitVehicleLaunch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ExitVehicleLaunch {
         return t.endObject()
     }
     static createExitVehicleLaunch(t, e) {
-        return ExitVehicleLaunch.startExitVehicleLaunch(t), ExitVehicleLaunch.addType(t, e), ExitVehicleLaunch.endExitVehicleLaunch(t)
+        return ExitVehicleLaunch.startExitVehicleLaunch(t), ExitVehicleLaunch.addType(t, e), ExitVehicleLaunch
+            .endExitVehicleLaunch(t)
     }
 }
 exports.ExitVehicleLaunch = ExitVehicleLaunch;

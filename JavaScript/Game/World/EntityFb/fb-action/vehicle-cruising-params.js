@@ -11,10 +11,12 @@ class VehicleCruisingParams {
         return this.bb_pos = i, this.bb = r, this
     }
     static getRootAsVehicleCruisingParams(i, r) {
-        return (r || new VehicleCruisingParams).__init(i.readInt32(i.position()) + i.position(), i)
+        return (r || new VehicleCruisingParams)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsVehicleCruisingParams(i, r) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new VehicleCruisingParams).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new VehicleCruisingParams)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     forwardSpeed() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class VehicleCruisingParams {
         return i.endObject()
     }
     static createVehicleCruisingParams(i, r, s, e) {
-        return VehicleCruisingParams.startVehicleCruisingParams(i), VehicleCruisingParams.addForwardSpeed(i, r), VehicleCruisingParams.addForwardAcceleration(i, s), VehicleCruisingParams.addDisableSprint(i, e), VehicleCruisingParams.endVehicleCruisingParams(i)
+        return VehicleCruisingParams.startVehicleCruisingParams(i), VehicleCruisingParams.addForwardSpeed(i, r),
+            VehicleCruisingParams.addForwardAcceleration(i, s), VehicleCruisingParams.addDisableSprint(i, e),
+            VehicleCruisingParams.endVehicleCruisingParams(i)
     }
 }
 exports.VehicleCruisingParams = VehicleCruisingParams;

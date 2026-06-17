@@ -12,12 +12,14 @@ const UE = require("ue"),
     NoviceJourneyItem_1 = require("./NoviceJourneyItem");
 class ActivitySubViewNoviceJourney extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.eGe = void 0, this.mNe = void 0, this.dNe = !0, this.CNe = void 0, this.sGe = () => {
-            var e = new NoviceJourneyItem_1.NoviceJourneyItem;
-            return e.SetActivityData(this.CNe), e
-        }, this.q2e = e => {
-            this.eGe.GetLayoutItemByKey(e).RefreshCurrentState()
-        }
+        super(...arguments), this.eGe = void 0, this.mNe = void 0, this.dNe = !0, this.CNe = void 0, this.sGe =
+            () => {
+                var e = new NoviceJourneyItem_1.NoviceJourneyItem;
+                return e.SetActivityData(this.CNe), e
+            }, this.q2e = e => {
+                this.eGe.GetLayoutItemByKey(e)
+                    .RefreshCurrentState()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,7 +37,8 @@ class ActivitySubViewNoviceJourney extends ActivitySubViewBase_1.ActivitySubView
         var e = ConfigManager_1.ConfigManager.ActivityNoviceJourneyConfig.GetNoticeJourneyConfigList(),
             t = [];
         for (const i of e) t.push(i.Id);
-        this.eGe = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2), this.sGe, this.GetItem(3).GetOwner()), await this.eGe.RefreshByDataAsync(e)
+        this.eGe = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2), this.sGe, this.GetItem(3)
+            .GetOwner()), await this.eGe.RefreshByDataAsync(e)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NoticeJourneyReceive, this.q2e)
@@ -44,9 +47,12 @@ class ActivitySubViewNoviceJourney extends ActivitySubViewBase_1.ActivitySubView
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NoticeJourneyReceive, this.q2e)
     }
     OnStart() {
-        this.mNe = this.GetText(1), this.dNe = 0 !== this.CNe.EndShowTime, this.mNe.SetUIActive(0 !== this.CNe.EndShowTime);
+        this.mNe = this.GetText(1), this.dNe = 0 !== this.CNe.EndShowTime, this.mNe.SetUIActive(0 !== this.CNe
+            .EndShowTime);
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerLevel();
-        this.GetText(0).SetText(e.toString()), this.GetText(4).SetText(this.CNe.GetTitle())
+        this.GetText(0)
+            .SetText(e.toString()), this.GetText(4)
+            .SetText(this.CNe.GetTitle())
     }
     OnBeforeShow() {
         this.fNe()

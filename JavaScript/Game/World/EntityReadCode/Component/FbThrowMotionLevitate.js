@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const FbRenderTrajectoryConfig_1 = require("./FbRenderTrajectoryConfig");
 class FbThrowMotionLevitate {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.x2h = !1, this.R2h = 0, this.w2h = !1, this.P2h = void 0, this.Q2h = !1, this.K2h = 0, this.$2h = !1, this.X2h = 0, this.O2h = !1, this.F2h = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.x2h = !1, this.R2h = 0, this.w2h = !1, this
+            .P2h = void 0, this.Q2h = !1, this.K2h = 0, this.$2h = !1, this.X2h = 0, this.O2h = !1, this.F2h =
+            void 0
     }
     static Create(t) {
         if (t) return new FbThrowMotionLevitate(t)
@@ -26,7 +28,8 @@ class FbThrowMotionLevitate {
         return this.$2h || (this.$2h = !0, this.X2h = this.FbDataInternal.rayRadius()), this.X2h
     }
     get RenderTrajectoryConfig() {
-        return this.O2h || (this.O2h = !0, this.F2h = FbRenderTrajectoryConfig_1.FbRenderTrajectoryConfig.Create(this.FbDataInternal.renderTrajectoryConfig())), this.F2h
+        return this.O2h || (this.O2h = !0, this.F2h = FbRenderTrajectoryConfig_1.FbRenderTrajectoryConfig.Create(
+            this.FbDataInternal.renderTrajectoryConfig())), this.F2h
     }
 }
 exports.FbThrowMotionLevitate = FbThrowMotionLevitate;

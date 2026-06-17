@@ -13,7 +13,8 @@ class PhantomRecommend {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsPhantomRecommend(t, e) {
-        return (e || new PhantomRecommend).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PhantomRecommend)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     roleid() {
         var t = this.J7.__offset(this.z7, 4);

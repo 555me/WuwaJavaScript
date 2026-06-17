@@ -6,7 +6,8 @@ const fb_actor_1 = require("../../../../Game/World/EntityFb/fb-actor"),
     FbActorRef_1 = require("../Actor/FbActorRef");
 class FbEnableActor {
     constructor(t) {
-        this.FbDataInternal = t, this.bLh = !1, this.LLh = void 0, this.ALh = !1, this.xLh = void 0, this.Jch = !1, this.l7 = !1, this.RLh = !1, this.wLh = !1
+        this.FbDataInternal = t, this.bLh = !1, this.LLh = void 0, this.ALh = !1, this.xLh = void 0, this.Jch = !1,
+            this.l7 = !1, this.RLh = !1, this.wLh = !1
     }
     static Create(t) {
         if (t) return new FbEnableActor(t)

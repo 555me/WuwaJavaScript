@@ -16,8 +16,10 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     RhythmShipPlanetByType_1 = require("../../../../../Core/Define/ConfigQuery/RhythmShipPlanetByType"),
     RhythmSubLevelById_1 = require("../../../../../Core/Define/ConfigQuery/RhythmSubLevelById"),
     RhythmSubLevelByLevelId_1 = require("../../../../../Core/Define/ConfigQuery/RhythmSubLevelByLevelId"),
-    RhythmTaskByActivityIdAndTaskTab_1 = require("../../../../../Core/Define/ConfigQuery/RhythmTaskByActivityIdAndTaskTab"),
-    RhythmTaskByActivityIdAndTaskType_1 = require("../../../../../Core/Define/ConfigQuery/RhythmTaskByActivityIdAndTaskType"),
+    RhythmTaskByActivityIdAndTaskTab_1 = require(
+        "../../../../../Core/Define/ConfigQuery/RhythmTaskByActivityIdAndTaskTab"),
+    RhythmTaskByActivityIdAndTaskType_1 = require(
+        "../../../../../Core/Define/ConfigQuery/RhythmTaskByActivityIdAndTaskType"),
     RhythmTaskById_1 = require("../../../../../Core/Define/ConfigQuery/RhythmTaskById"),
     RhythmTaskTabById_1 = require("../../../../../Core/Define/ConfigQuery/RhythmTaskTabById"),
     ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
@@ -27,7 +29,8 @@ class RhythmShipConfig extends ConfigBase_1.ConfigBase {
     }
     GetRhythmShipPlanetIdListByType(e, h) {
         var t = [];
-        for (const y of RhythmShipPlanetByType_1.configRhythmShipPlanetByType.GetConfigList(e) ?? []) 2 !== e && y.ActivityId !== h || t.push(y.Id);
+        for (const y of RhythmShipPlanetByType_1.configRhythmShipPlanetByType.GetConfigList(e) ?? []) 2 !== e &&
+            y.ActivityId !== h || t.push(y.Id);
         return t
     }
     GetRhythmShipLevelById(e) {
@@ -41,12 +44,14 @@ class RhythmShipConfig extends ConfigBase_1.ConfigBase {
     }
     GetRhythmShipSubLevelIdByLevelId(e) {
         var h = [];
-        for (const t of RhythmSubLevelByLevelId_1.configRhythmSubLevelByLevelId.GetConfigList(e) ?? []) h.push(t.Id);
+        for (const t of RhythmSubLevelByLevelId_1.configRhythmSubLevelByLevelId.GetConfigList(e) ?? []) h.push(t
+            .Id);
         return h
     }
     GetRhythmShipLevelIdListByPlanet(e) {
         var h = [];
-        for (const t of RhythmShipLevelByPlanet_1.configRhythmShipLevelByPlanet.GetConfigList(e) ?? []) h.push(t.Id);
+        for (const t of RhythmShipLevelByPlanet_1.configRhythmShipLevelByPlanet.GetConfigList(e) ?? []) h.push(t
+            .Id);
         return h
     }
     GetRhythmRoleById(e) {
@@ -67,7 +72,8 @@ class RhythmShipConfig extends ConfigBase_1.ConfigBase {
     }
     GetRhythmShipTaskIdByTypeAndActivityId(e, h) {
         var t = [];
-        for (const y of RhythmTaskByActivityIdAndTaskType_1.configRhythmTaskByActivityIdAndTaskType.GetConfigList(h, e) ?? []) t.push(y.Id);
+        for (const y of RhythmTaskByActivityIdAndTaskType_1.configRhythmTaskByActivityIdAndTaskType
+                .GetConfigList(h, e) ?? []) t.push(y.Id);
         return t
     }
     GetRhythmShipTaskTabById(e) {
@@ -75,7 +81,8 @@ class RhythmShipConfig extends ConfigBase_1.ConfigBase {
     }
     GetRhythmShipTaskTabByTabIdAndActivityId(e, h) {
         var t = [];
-        for (const y of RhythmTaskByActivityIdAndTaskTab_1.configRhythmTaskByActivityIdAndTaskTab.GetConfigList(h, e) ?? []) t.push(y.Id);
+        for (const y of RhythmTaskByActivityIdAndTaskTab_1.configRhythmTaskByActivityIdAndTaskTab.GetConfigList(
+                h, e) ?? []) t.push(y.Id);
         return t
     }
     GetRhythmShipBgById(e) {

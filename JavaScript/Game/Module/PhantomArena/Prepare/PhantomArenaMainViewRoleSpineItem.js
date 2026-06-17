@@ -12,7 +12,9 @@ class PhantomArenaMainViewRoleSpineItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetSpine(0).SetAnimation(0, "idle", !0), this.GetSpine(1).SetAnimation(0, "idle", !0)
+        this.GetSpine(0)
+            .SetAnimation(0, "idle", !0), this.GetSpine(1)
+            .SetAnimation(0, "idle", !0)
     }
 }
 exports.PhantomArenaMainViewRoleSpineItem = PhantomArenaMainViewRoleSpineItem;

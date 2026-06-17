@@ -7,7 +7,8 @@ const ConfigCommon_1 = require("../../../Core/Config/ConfigCommon"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class TrialRoleGroupData {
     constructor(t) {
-        this.uNf = void 0, this.cNf = void 0, this.h0i = 0, this.nOf = void 0, this.dNf = void 0, this.uNf = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(t);
+        this.uNf = void 0, this.cNf = void 0, this.h0i = 0, this.nOf = void 0, this.dNf = void 0, this.uNf =
+            ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(t);
         t = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfigsByGroupId(this.uNf.GroupId);
         this.nOf = ConfigCommon_1.ConfigCommon.ToList(t), this.nOf?.sort((t, e) => t.WorldLevel - e.WorldLevel)
     }
@@ -33,7 +34,10 @@ class TrialRoleGroupData {
         return this.uNf.Type
     }
     SetIsUnlocked(t) {
-        this.h0i = t ? 1 : 0, t && !this.cNf && (this.cNf = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(this.TrialRoleId), this.cNf.SetIsVisibleInFormation(!1), this.cNf.SetIsVisibleInRoleSystem(!1)), this.cNf?.SetIsUnlock(t), void 0 !== this.dNf && (this.cNf?.SetIsVisibleInFormation(this.dNf), this.dNf = void 0)
+        this.h0i = t ? 1 : 0, t && !this.cNf && (this.cNf = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(
+                this.TrialRoleId), this.cNf.SetIsVisibleInFormation(!1), this.cNf.SetIsVisibleInRoleSystem(!1)),
+            this.cNf?.SetIsUnlock(t), void 0 !== this.dNf && (this.cNf?.SetIsVisibleInFormation(this.dNf), this
+                .dNf = void 0)
     }
     SetIsVisibleInFormation(t) {
         this.cNf ? this.cNf.SetIsVisibleInFormation(t) : this.dNf = t
@@ -43,7 +47,9 @@ class TrialRoleGroupData {
     }
     SetActivatedTrialRoleId(t) {
         var e = this.cNf;
-        this.uNf = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(t), this.cNf = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(t), e && e !== this.cNf && (e.SetIsVisibleInFormation(!1), e.SetIsVisibleInRoleSystem(!1))
+        this.uNf = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(t), this.cNf = ModelManager_1
+            .ModelManager.RoleModel?.GetRoleDataById(t), e && e !== this.cNf && (e.SetIsVisibleInFormation(!1), e
+                .SetIsVisibleInRoleSystem(!1))
     }
     IsLocked() {
         return 0 === this.h0i
@@ -67,7 +73,8 @@ class TrialRoleGroupData {
     }
     IsReachUpgradeCondition() {
         var t;
-        return !(this.IsMaxLevel() || (t = this.GetNextWorldLevel()) < 0) && t <= ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel
+        return !(this.IsMaxLevel() || (t = this.GetNextWorldLevel()) < 0) && t <= ModelManager_1.ModelManager
+            .WorldLevelModel.OriginWorldLevel
     }
     GetPreviewTrialRoleId() {
         if (this.IsUnlocked()) return this.TrialRoleId;

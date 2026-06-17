@@ -8,11 +8,18 @@ const Rotator_1 = require("../../../../Core/Utils/Math/Rotator"),
     EventSystem_1 = require("../../../Common/Event/EventSystem");
 class DgmClawBaseMoveState {
     constructor(t, e, i, s) {
-        this.IsFirstEnter = !1, this.Owner = void 0, this.OwnerLocation = Vector_1.Vector.Create(), this.OwnerScale = Vector_1.Vector.Create(), this.OwnerRotation = Rotator_1.Rotator.Create(), this.ClawActor = void 0, this.ClawRootActor = void 0, this.StateInternal = 0, this.NextStateMap = new Map, this.Owner = t, this.ClawActor = e, this.ClawRootActor = i, this.OwnerLocation.FromUeVector(s.GetLocation()), this.OwnerScale.FromUeVector(s.GetScale3D()), this.OwnerRotation.FromUeRotator(s.GetRotation().Rotator())
+        this.IsFirstEnter = !1, this.Owner = void 0, this.OwnerLocation = Vector_1.Vector.Create(), this
+            .OwnerScale = Vector_1.Vector.Create(), this.OwnerRotation = Rotator_1.Rotator.Create(), this
+            .ClawActor = void 0, this.ClawRootActor = void 0, this.StateInternal = 0, this.NextStateMap = new Map,
+            this.Owner = t, this.ClawActor = e, this.ClawRootActor = i, this.OwnerLocation.FromUeVector(s
+                .GetLocation()), this.OwnerScale.FromUeVector(s.GetScale3D()), this.OwnerRotation.FromUeRotator(s
+                .GetRotation()
+                .Rotator())
     }
     Enter() {}
     End() {
-        EventSystem_1.EventSystem.EmitWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnDollGrabMachineClawStateEnd)
+        EventSystem_1.EventSystem.EmitWithTarget(this.Owner.Entity, EventDefine_1.EEventName
+            .OnDollGrabMachineClawStateEnd)
     }
     Exit() {}
     Update(t) {}

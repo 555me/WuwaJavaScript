@@ -14,5 +14,6 @@ class UiCameraManager {
     static Destroy(t = 0, i = 0, e = 0) {
         this.XUo?.Destroy(t, i, e), this.XUo = void 0
     }
-}(exports.UiCameraManager = UiCameraManager).XUo = void 0;
+}(exports.UiCameraManager = UiCameraManager)
+.XUo = void 0;
 //# sourceMappingURL=UiCameraManager.js.map

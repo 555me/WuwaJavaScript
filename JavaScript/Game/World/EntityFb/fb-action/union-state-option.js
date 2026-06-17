@@ -35,7 +35,9 @@ function unionListToUnionStateOption(t, e, n) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.NotifyMonsterPerception = 1] = "NotifyMonsterPerception", t[t.NotifyMonsterPlayStandbyTags = 2] = "NotifyMonsterPlayStandbyTags", t[t.SetBattleTag = 3] = "SetBattleTag"
-}(UnionStateOption = exports.UnionStateOption || (exports.UnionStateOption = {})), exports.unionToUnionStateOption = unionToUnionStateOption, exports.unionListToUnionStateOption = unionListToUnionStateOption;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.NotifyMonsterPerception = 1] = "NotifyMonsterPerception", t[t
+        .NotifyMonsterPlayStandbyTags = 2] = "NotifyMonsterPlayStandbyTags", t[t.SetBattleTag = 3] = "SetBattleTag"
+}(UnionStateOption = exports.UnionStateOption || (exports.UnionStateOption = {})), exports.unionToUnionStateOption =
+    unionToUnionStateOption, exports.unionListToUnionStateOption = unionListToUnionStateOption;
 //# sourceMappingURL=union-state-option.js.map

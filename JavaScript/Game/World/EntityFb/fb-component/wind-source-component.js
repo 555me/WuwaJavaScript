@@ -12,10 +12,12 @@ class WindSourceComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsWindSourceComponent(t, e) {
-        return (e || new WindSourceComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new WindSourceComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsWindSourceComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new WindSourceComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new WindSourceComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class WindSourceComponent {
         return t.endObject()
     }
     static createWindSourceComponent(t, e, n, o) {
-        return WindSourceComponent.startWindSourceComponent(t), WindSourceComponent.addDisabled(t, e), WindSourceComponent.addWindSourceType(t, n), WindSourceComponent.addWindSource(t, o), WindSourceComponent.endWindSourceComponent(t)
+        return WindSourceComponent.startWindSourceComponent(t), WindSourceComponent.addDisabled(t, e),
+            WindSourceComponent.addWindSourceType(t, n), WindSourceComponent.addWindSource(t, o),
+            WindSourceComponent.endWindSourceComponent(t)
     }
 }
 exports.WindSourceComponent = WindSourceComponent;

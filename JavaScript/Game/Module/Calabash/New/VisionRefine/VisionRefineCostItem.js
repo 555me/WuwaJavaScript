@@ -13,7 +13,8 @@ class VisionRefineCostItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetCost(e, s) {
-        this.SetItemIcon(this.GetTexture(2), e), this.GetText(1)?.SetText(s.toString())
+        this.SetItemIcon(this.GetTexture(2), e), this.GetText(1)
+            ?.SetText(s.toString())
     }
 }
 exports.VisionRefineCostItem = VisionRefineCostItem;

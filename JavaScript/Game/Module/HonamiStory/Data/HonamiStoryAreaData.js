@@ -12,7 +12,11 @@ class HonamiStoryAreaData {
     UpdateData(t) {
         this.C5d = t.x4d;
         var e, r, t = t.H6n;
-        0 === this.p5d && 1 === t && (e = this.L9e, this.Config.UnLockTips) && !(r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvAreaUnLockTips) ?? new Map).has(e) && (r.set(e, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvAreaUnLockTips, r)), this.p5d = t
+        0 === this.p5d && 1 === t && (e = this.L9e, this.Config.UnLockTips) && !(r = LocalStorage_1.LocalStorage
+                .GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStorySelectLvAreaUnLockTips) ?? new Map
+                )
+            .has(e) && (r.set(e, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.HonamiStorySelectLvAreaUnLockTips, r)), this.p5d = t
     }
     UpdateCollectMascotState(t) {
         this.C5d = t

@@ -11,10 +11,12 @@ class SlideConfig {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsSlideConfig(i, t) {
-        return (t || new SlideConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new SlideConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsSlideConfig(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SlideConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SlideConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class SlideConfig {
         return i.endObject()
     }
     static createSlideConfig(i, t, e) {
-        return SlideConfig.startSlideConfig(i), SlideConfig.addType(i, t), SlideConfig.addSlideId(i, e), SlideConfig.endSlideConfig(i)
+        return SlideConfig.startSlideConfig(i), SlideConfig.addType(i, t), SlideConfig.addSlideId(i, e), SlideConfig
+            .endSlideConfig(i)
     }
 }
 exports.SlideConfig = SlideConfig;

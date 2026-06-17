@@ -19,7 +19,8 @@ class KurotatoHandBookView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.yvt = [], this.Ivt = void 0, this.Tvt = void 0, this.i71 = () => {
             this.CloseMe()
         }, this.QCu = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(KurotatoDefine_1.KUROTATO_HAND_BOOK_HELPID)
+            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(KurotatoDefine_1
+                .KUROTATO_HAND_BOOK_HELPID)
         }, this.fqe = o => new KurotatoTabItem_1.KurotatoTabItem, this.pqe = o => {
             var t = this.yvt[o],
                 e = t.ChildViewName,
@@ -31,7 +32,8 @@ class KurotatoHandBookView extends UiViewBase_1.UiViewBase {
             this.Tvt.ToggleCallBack(t, e, o, i)
         }, this.yqe = o => {
             o = this.yvt[o];
-            return new CommonTabData_1.CommonTabData(o.Icon, new CommonTabTitleData_1.CommonTabTitleData(o.TabName))
+            return new CommonTabData_1.CommonTabData(o.Icon, new CommonTabTitleData_1.CommonTabTitleData(o
+                .TabName))
         }
     }
     OnRegisterComponent() {
@@ -42,7 +44,10 @@ class KurotatoHandBookView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var o = new CommonTabComponentData_1.CommonTabComponentData(this.fqe, this.pqe, this.yqe),
-            o = (this.Tvt = new TabViewComponent_1.TabViewComponent(this.GetItem(1)), this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), o, this.i71), this.Ivt.SetHelpButtonShowState(!0), this.Ivt.SetHelpButtonCallBack(this.QCu), this.yvt = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList(this.Info.Name), this.yvt.length),
+            o = (this.Tvt = new TabViewComponent_1.TabViewComponent(this.GetItem(1)), this.Ivt =
+                new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), o, this.i71),
+                this.Ivt.SetHelpButtonShowState(!0), this.Ivt.SetHelpButtonCallBack(this.QCu), this.yvt =
+                ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList(this.Info.Name), this.yvt.length),
             o = this.Ivt.CreateTabItemDataByLength(o);
         await this.Ivt.RefreshTabItemAsync(o)
     }
@@ -53,14 +58,19 @@ class KurotatoHandBookView extends UiViewBase_1.UiViewBase {
         this.jN0(), this.Ovt()
     }
     K8e() {
-        this.p1c("KurotatoHandBookRoleTabView", "RedDotKurotatoRole", !0), this.p1c("KurotatoHandBookWeaponTabView", "RedDotKurotatoWeaponAndProp", !0)
+        this.p1c("KurotatoHandBookRoleTabView", "RedDotKurotatoRole", !0), this.p1c(
+            "KurotatoHandBookWeaponTabView", "RedDotKurotatoWeaponAndProp", !0)
     }
     Ovt() {
-        this.p1c("KurotatoHandBookRoleTabView", "RedDotKurotatoRole", !1), this.p1c("KurotatoHandBookWeaponTabView", "RedDotKurotatoWeaponAndProp", !1)
+        this.p1c("KurotatoHandBookRoleTabView", "RedDotKurotatoRole", !1), this.p1c(
+            "KurotatoHandBookWeaponTabView", "RedDotKurotatoWeaponAndProp", !1)
     }
     jN0() {
         var o, t = this.Ivt.GetSelectedIndex();
-        t < 0 || (t = this.yvt[t]?.ChildViewName, o = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData(), "KurotatoHandBookRoleTabView" === t ? o.ReadRoleRedDot() : "KurotatoHandBookWeaponTabView" === t && (o.ReadKurotatoItemRedDot(), o.ReadKurotatoWeaponRedDot()))
+        t < 0 || (t = this.yvt[t]?.ChildViewName, o = ActivityControllerHolder_1.ActivityControllerHolder
+            .KurotatoActivityController.GetActivityData(), "KurotatoHandBookRoleTabView" === t ? o
+            .ReadRoleRedDot() : "KurotatoHandBookWeaponTabView" === t && (o.ReadKurotatoItemRedDot(), o
+                .ReadKurotatoWeaponRedDot()))
     }
     p1c(t, o, e) {
         var i = this.yvt.findIndex(o => o.ChildViewName === t);

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.Vector2D = exports.TableReaderUtil = exports.TableRegistry = exports.TableBaseRow = exports.TableReader = void 0;
+        value: !0
+    }), exports.Vector2D = exports.TableReaderUtil = exports.TableRegistry = exports.TableBaseRow = exports
+    .TableReader = void 0;
 const puerts_1 = require("puerts"),
     UE = require("ue"),
     byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
@@ -22,19 +23,24 @@ class TableReader {
             r = new UE.KuroSqliteResultSet;
         if (UE.KuroSqliteLibrary.Query(this.I2f(), t, r) && r.HasValue()) {
             var t = (0, puerts_1.$ref)(void 0);
-            if (r.GetBytes("BinData", t)) return t = new DataView((0, puerts_1.$unref)(t).slice(0)), (t = this.Parse(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)))) && this.RowMap.set(e, t), r.Release(), t;
+            if (r.GetBytes("BinData", t)) return t = new DataView((0, puerts_1.$unref)(t)
+                    .slice(0)), (t = this.Parse(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)))) && this
+                .RowMap.set(e, t), r.Release(), t;
             LauncherLog_1.LauncherLog.Error(`获取${this.GetTableName()}数据字段失败，没有BinData字段`)
         } else LauncherLog_1.LauncherLog.Warn(`查询${this.GetTableName()}失败`, ["id", e])
     }
     LoadFromDb() {
         var e = `SELECT BinData FROM \`${this.GetTableName()}\``,
             t = new UE.KuroSqliteResultSet;
-        if (!UE.KuroSqliteLibrary.Query(this.I2f(), e, t) || !t.HasValue()) return LauncherLog_1.LauncherLog.Error(`查询${this.GetTableName()}失败`), [];
+        if (!UE.KuroSqliteLibrary.Query(this.I2f(), e, t) || !t.HasValue()) return LauncherLog_1.LauncherLog.Error(
+            `查询${this.GetTableName()}失败`), [];
         var r = [];
         do {
             var i = (0, puerts_1.$ref)(void 0);
-            if (!t.GetBytes("BinData", i)) return LauncherLog_1.LauncherLog.Error(`获取${this.GetTableName()}数据字段失败，没有BinData字段`), [];
-            i = new DataView((0, puerts_1.$unref)(i).slice(0)), i = this.Parse(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+            if (!t.GetBytes("BinData", i)) return LauncherLog_1.LauncherLog.Error(
+                `获取${this.GetTableName()}数据字段失败，没有BinData字段`), [];
+            i = new DataView((0, puerts_1.$unref)(i)
+                .slice(0)), i = this.Parse(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
             i && (r.push(i), this.RowMap.set(i.GetId(), i))
         } while (t.MoveToNext());
         return t.Release(), r
@@ -48,9 +54,11 @@ class TableBaseRow {}
 exports.TableBaseRow = TableBaseRow;
 class TableRegistry {
     static Register(e, t) {
-        this.T2f.has(e) ? LauncherLog_1.LauncherLog.Warn(`TableRegistry: 表 ${e} 已经注册过了`) : (t = new t, this.T2f.set(e, t))
+        this.T2f.has(e) ? LauncherLog_1.LauncherLog.Warn(`TableRegistry: 表 ${e} 已经注册过了`) : (t = new t, this.T2f.set(
+            e, t))
     }
-}(exports.TableRegistry = TableRegistry).T2f = new Map;
+}(exports.TableRegistry = TableRegistry)
+.T2f = new Map;
 class TableReaderUtil {
     static ReadArray(e, t, r, i) {
         var a = t.__offset(r, e),
@@ -68,14 +76,16 @@ class TableReaderUtil {
         if (UE.KuroSqliteLibrary.Query(r, a, i) && i.HasValue()) {
             r = (0, puerts_1.$ref)(void 0);
             if (i.GetBytes("BinData", r)) {
-                a = new DataView((0, puerts_1.$unref)(r).slice(0));
+                a = new DataView((0, puerts_1.$unref)(r)
+                    .slice(0));
                 if (4 <= a.byteLength) return r = a.getInt32(0, !0), i.Release(), r;
                 i.Release()
             } else LauncherLog_1.LauncherLog.Error(`获取${this.f7f}数据字段失败，没有BinData字段`)
         } else LauncherLog_1.LauncherLog.Error(`查询${this.f7f}失败`, ["key", e]);
         return t
     }
-}(exports.TableReaderUtil = TableReaderUtil).xpl = {
+}(exports.TableReaderUtil = TableReaderUtil)
+.xpl = {
     length: 0
 }, TableReaderUtil.Ppl = () => 0, TableReaderUtil.m7f = "db_common_param.db", TableReaderUtil.f7f = "CommonParam";
 class Vector2D {

@@ -7,12 +7,13 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class PayShopSecondTabItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.TabId = 0, this.IsSelected = !1, this.ToggleFunction = void 0, this.Toggle = void 0, this.Bke = t => {
-            1 === t && (this.IsSelected = !0, this.ToggleFunction?.(this.TabId))
-        }, this.Lke = () => {
-            var t = this.Toggle.GetToggleState();
-            return !this.IsSelected || 1 !== t
-        }, this.CreateThenShowByActor(t.GetOwner())
+        super(), this.TabId = 0, this.IsSelected = !1, this.ToggleFunction = void 0, this.Toggle = void 0, this
+            .Bke = t => {
+                1 === t && (this.IsSelected = !0, this.ToggleFunction?.(this.TabId))
+            }, this.Lke = () => {
+                var t = this.Toggle.GetToggleState();
+                return !this.IsSelected || 1 !== t
+            }, this.CreateThenShowByActor(t.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,7 +24,8 @@ class PayShopSecondTabItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Toggle = this.GetExtendToggle(2), this.Toggle.CanExecuteChange.Bind(this.Lke), this.SetToggleState(!1)
+        this.Toggle = this.GetExtendToggle(2), this.Toggle.CanExecuteChange.Bind(this.Lke), this.SetToggleState(
+            !1)
     }
     OnBeforeDestroy() {
         this.SetToggleState(!1), this.Toggle.CanExecuteChange.Unbind()
@@ -31,7 +33,8 @@ class PayShopSecondTabItem extends UiPanelBase_1.UiPanelBase {
     SetName(t, e) {
         this.TabId = e;
         t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(t, e);
-        this.GetText(0).SetText(t ? t.Name : "")
+        this.GetText(0)
+            .SetText(t ? t.Name : "")
     }
     SetToggleFunction(t) {
         this.ToggleFunction = t

@@ -10,15 +10,19 @@ class WeaponVisibleState {
 }
 class WeaponMeshVisibleHelper {
     constructor(e) {
-        this.Owner = e, this.WeaponVisibleTable = new Map, this.DefaultVisibleType = 0, this.DefaultVisibleState = new WeaponVisibleState, this.WeaponHiddenTag = new WeaponVisibleTagHelper_1.WeaponVisibleTagHelper, this.WeaponVisibleTag = new WeaponVisibleTagHelper_1.WeaponVisibleTagHelper
+        this.Owner = e, this.WeaponVisibleTable = new Map, this.DefaultVisibleType = 0, this.DefaultVisibleState =
+            new WeaponVisibleState, this.WeaponHiddenTag = new WeaponVisibleTagHelper_1.WeaponVisibleTagHelper, this
+            .WeaponVisibleTag = new WeaponVisibleTagHelper_1.WeaponVisibleTagHelper
     }
     InitBaseTable(e) {
         this.DefaultVisibleType = e;
-        e = new WeaponVisibleState(!1, !1, 0), this.WeaponVisibleTable.set(0, e), e = new WeaponVisibleState(!1, !1, 1), this.WeaponVisibleTable.set(1, e), e = new WeaponVisibleState(!1, !1, 2);
+        e = new WeaponVisibleState(!1, !1, 0), this.WeaponVisibleTable.set(0, e), e = new WeaponVisibleState(!1, !1,
+            1), this.WeaponVisibleTable.set(1, e), e = new WeaponVisibleState(!1, !1, 2);
         this.WeaponVisibleTable.set(2, e)
     }
     InitTagHelper(e, i, t, s, a) {
-        this.WeaponVisibleTag.Init(this.Owner, e, i?.split("#"), t), this.WeaponHiddenTag.Init(this.Owner, e, s?.split("#"), a)
+        this.WeaponVisibleTag.Init(this.Owner, e, i?.split("#"), t), this.WeaponHiddenTag.Init(this.Owner, e, s
+            ?.split("#"), a)
     }
     ClearTagHelper() {
         this.WeaponVisibleTag.Clear(), this.WeaponHiddenTag.Clear()

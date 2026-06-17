@@ -17,7 +17,9 @@ class MapRogueFetterStarLvItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, r) {
         this.Data = t;
         var s = this.GetText(0);
-        s.SetText(t.StageStarLv.toString()), s.SetChangeColor(t.CurrentLv === t.StageLv, s.changeColor), this.GetSprite(1).SetUIActive(t.StageLv < t.MaxLv)
+        s.SetText(t.StageStarLv.toString()), s.SetChangeColor(t.CurrentLv === t.StageLv, s.changeColor), this
+            .GetSprite(1)
+            .SetUIActive(t.StageLv < t.MaxLv)
     }
 }
 exports.MapRogueFetterStarLvItem = MapRogueFetterStarLvItem;

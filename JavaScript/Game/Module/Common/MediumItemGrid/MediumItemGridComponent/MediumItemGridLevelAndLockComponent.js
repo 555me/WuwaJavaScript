@@ -16,28 +16,37 @@ class MediumItemGridLevelAndLockComponent extends MediumItemGridComponent_1.Medi
         ]
     }
     OnActivate() {
-        this.GetItem(1).SetUIActive(!1), this.GetItem(3).SetUIActive(!1)
+        this.GetItem(1)
+            .SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(!1)
     }
     OnRefresh(e) {
         var t;
-        e ? (this.SetLevel(e.Level, e.IsUseVision), this.SetLock(e.IsLockVisible), this.SetDeprecate(e.IsDeprecate), (t = this.GetText(2)).SetChangeColor(e.IsLevelUseChangeColor, t.changeColor), this.SetActive(!0)) : this.SetActive(!1)
+        e ? (this.SetLevel(e.Level, e.IsUseVision), this.SetLock(e.IsLockVisible), this.SetDeprecate(e
+                .IsDeprecate), (t = this.GetText(2))
+            .SetChangeColor(e.IsLevelUseChangeColor, t.changeColor), this.SetActive(!0)) : this.SetActive(!
+            1)
     }
     SetLock(e) {
-        this.GetSprite(0).SetUIActive(e ?? !1)
+        this.GetSprite(0)
+            .SetUIActive(e ?? !1)
     }
     SetDeprecate(e) {
-        this.GetSprite(5).SetUIActive(e ?? !1)
+        this.GetSprite(5)
+            .SetUIActive(e ?? !1)
     }
     SetLevel(e, t) {
         t ? (this.Twt(void 0), this.Lwt(e)) : (this.Lwt(void 0), this.Twt(e))
     }
     Twt(e) {
         var t = this.GetItem(1);
-        void 0 === e ? t.IsUIActiveSelf() && t.SetUIActive(!1) : (this.GetText(2).SetText(e.toString()), t.IsUIActiveSelf() || t.SetUIActive(!0))
+        void 0 === e ? t.IsUIActiveSelf() && t.SetUIActive(!1) : (this.GetText(2)
+            .SetText(e.toString()), t.IsUIActiveSelf() || t.SetUIActive(!0))
     }
     Lwt(e) {
         var t = this.GetItem(3);
-        void 0 === e ? t.IsUIActiveSelf() && t.SetUIActive(!1) : (this.GetText(4).SetText(e.toString()), t.IsUIActiveSelf() || t.SetUIActive(!0))
+        void 0 === e ? t.IsUIActiveSelf() && t.SetUIActive(!1) : (this.GetText(4)
+            .SetText(e.toString()), t.IsUIActiveSelf() || t.SetUIActive(!0))
     }
     GetResourceId() {
         return "UiItem_ItemState"

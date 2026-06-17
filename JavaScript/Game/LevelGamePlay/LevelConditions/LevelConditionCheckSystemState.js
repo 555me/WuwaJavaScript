@@ -22,7 +22,9 @@ class LevelConditionCheckSystemState extends LevelGeneralBase_1.LevelConditionBa
             case ICondition_1.ECheckSystemStateType.SpringFestivalAtmosphereLevel:
                 return ModelManager_1.ModelManager.SpringManorModel.GetAtmosphereLevel() >= t.AtmosphereLevel;
             case ICondition_1.ECheckSystemStateType.DropCatchGameplayCompleteLevel:
-                return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_DropCatchActivity).CheckLevelCompleted(t.LevelId);
+                return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks
+                        .Proto_DropCatchActivity)
+                    .CheckLevelCompleted(t.LevelId);
             case ICondition_1.ECheckSystemStateType.VillageInfrLevel:
                 return ModelManager_1.ModelManager.VillageInfrModel.GetVillageLevel() >= t.Level;
             default:

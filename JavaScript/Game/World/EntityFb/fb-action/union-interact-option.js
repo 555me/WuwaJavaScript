@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionInteractOption = exports.unionToUnionInteractOption = exports.UnionInteractOption = void 0;
+        value: !0
+    }), exports.unionListToUnionInteractOption = exports.unionToUnionInteractOption = exports.UnionInteractOption =
+    void 0;
 const interact_actions_js_1 = require("../fb-action/interact-actions.js"),
     interact_flow_js_1 = require("../fb-action/interact-flow.js");
 var UnionInteractOption;
@@ -30,7 +31,9 @@ function unionListToUnionInteractOption(t, n, e) {
         default:
             return
     }
-}! function(t) {
+}! function (t) {
     t[t.NONE = 0] = "NONE", t[t.InteractActions = 1] = "InteractActions", t[t.InteractFlow = 2] = "InteractFlow"
-}(UnionInteractOption = exports.UnionInteractOption || (exports.UnionInteractOption = {})), exports.unionToUnionInteractOption = unionToUnionInteractOption, exports.unionListToUnionInteractOption = unionListToUnionInteractOption;
+}(UnionInteractOption = exports.UnionInteractOption || (exports.UnionInteractOption = {})), exports
+    .unionToUnionInteractOption = unionToUnionInteractOption, exports.unionListToUnionInteractOption =
+    unionListToUnionInteractOption;
 //# sourceMappingURL=union-interact-option.js.map

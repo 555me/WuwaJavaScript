@@ -11,10 +11,12 @@ class SetMonsterMoveTarget {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetMonsterMoveTarget(t, e) {
-        return (e || new SetMonsterMoveTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetMonsterMoveTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetMonsterMoveTarget(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetMonsterMoveTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetMonsterMoveTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,9 @@ class SetMonsterMoveTarget {
     }
     monsterEntityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startSetMonsterMoveTarget(t) {
         t.startObject(4)
@@ -67,7 +71,9 @@ class SetMonsterMoveTarget {
         return t.endObject()
     }
     static createSetMonsterMoveTarget(t, e, r, s, i) {
-        return SetMonsterMoveTarget.startSetMonsterMoveTarget(t), SetMonsterMoveTarget.addType(t, e), SetMonsterMoveTarget.addTargetEntityId(t, r), SetMonsterMoveTarget.addMoveEvent(t, s), SetMonsterMoveTarget.addMonsterEntityIds(t, i), SetMonsterMoveTarget.endSetMonsterMoveTarget(t)
+        return SetMonsterMoveTarget.startSetMonsterMoveTarget(t), SetMonsterMoveTarget.addType(t, e),
+            SetMonsterMoveTarget.addTargetEntityId(t, r), SetMonsterMoveTarget.addMoveEvent(t, s),
+            SetMonsterMoveTarget.addMonsterEntityIds(t, i), SetMonsterMoveTarget.endSetMonsterMoveTarget(t)
     }
 }
 exports.SetMonsterMoveTarget = SetMonsterMoveTarget;

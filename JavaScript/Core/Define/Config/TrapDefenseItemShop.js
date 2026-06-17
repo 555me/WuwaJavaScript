@@ -15,19 +15,22 @@ class TrapDefenseItemShop {
         return this.refreshcount()
     }
     get BdDrawActionQuantities() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.bddrawactionquantitiesLength(), this.bddrawactionquantities, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.bddrawactionquantitiesLength(), this
+            .bddrawactionquantities, this)
     }
     get ItemInfos() {
         return GameUtils_1.GameUtils.ConvertToArray(this.iteminfosLength(), this.iteminfos, this)
     }
     get TieredRefreshPrices() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.tieredrefreshpricesLength(), this.tieredrefreshprices, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.tieredrefreshpricesLength(), this.tieredrefreshprices,
+            this)
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsTrapDefenseItemShop(t, e) {
-        return (e || new TrapDefenseItemShop).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TrapDefenseItemShop)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -42,7 +45,8 @@ class TrapDefenseItemShop {
     }
     bddrawactionquantities(t, e) {
         var s = this.J7.__offset(this.z7, 8);
-        return s ? (e || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new IntArray_1.IntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     bddrawactionquantitiesLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -53,7 +57,8 @@ class TrapDefenseItemShop {
     }
     iteminfos(t, e) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (e || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new IntArray_1.IntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     iteminfosLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -72,7 +77,9 @@ class TrapDefenseItemShop {
     }
     tieredrefreshpricesArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.TrapDefenseItemShop = TrapDefenseItemShop;

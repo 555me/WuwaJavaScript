@@ -23,7 +23,12 @@ class TrapDefenseRoutePointView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     UpdatePosition(e, r, t) {
-        this.IsShow && (this.RootItem.SetAlpha(1), (e = Vector_1.Vector.Create(e.X, e.Y, e.Z)).Multiply(TrapDefenseDefine_1.worldToTrapDefenseUiUnit, e), (e = Vector2D_1.Vector2D.Create(e.X, e.Y)).Multiply(r, e).Subtraction(t, e), this.GetRootItem().SetAnchorOffset(e.ToUeVector2D()))
+        this.IsShow && (this.RootItem.SetAlpha(1), (e = Vector_1.Vector.Create(e.X, e.Y, e.Z))
+            .Multiply(TrapDefenseDefine_1.worldToTrapDefenseUiUnit, e), (e = Vector2D_1.Vector2D.Create(e.X,
+                e.Y))
+            .Multiply(r, e)
+            .Subtraction(t, e), this.GetRootItem()
+            .SetAnchorOffset(e.ToUeVector2D()))
     }
 }
 exports.TrapDefenseRoutePointView = TrapDefenseRoutePointView;

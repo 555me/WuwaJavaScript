@@ -11,10 +11,12 @@ class CommonTipMissionComplete {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCommonTipMissionComplete(i, t) {
-        return (t || new CommonTipMissionComplete).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CommonTipMissionComplete)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCommonTipMissionComplete(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CommonTipMissionComplete).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CommonTipMissionComplete)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class CommonTipMissionComplete {
         return i.endObject()
     }
     static createCommonTipMissionComplete(i, t, o, s) {
-        return CommonTipMissionComplete.startCommonTipMissionComplete(i), CommonTipMissionComplete.addType(i, t), CommonTipMissionComplete.addTidMainText(i, o), CommonTipMissionComplete.addTidSubText(i, s), CommonTipMissionComplete.endCommonTipMissionComplete(i)
+        return CommonTipMissionComplete.startCommonTipMissionComplete(i), CommonTipMissionComplete.addType(i, t),
+            CommonTipMissionComplete.addTidMainText(i, o), CommonTipMissionComplete.addTidSubText(i, s),
+            CommonTipMissionComplete.endCommonTipMissionComplete(i)
     }
 }
 exports.CommonTipMissionComplete = CommonTipMissionComplete;

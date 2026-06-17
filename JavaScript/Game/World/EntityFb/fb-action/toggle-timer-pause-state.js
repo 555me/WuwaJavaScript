@@ -11,10 +11,12 @@ class ToggleTimerPauseState {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsToggleTimerPauseState(e, t) {
-        return (t || new ToggleTimerPauseState).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new ToggleTimerPauseState)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsToggleTimerPauseState(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ToggleTimerPauseState).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new ToggleTimerPauseState)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     timerType(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class ToggleTimerPauseState {
         return e.endObject()
     }
     static createToggleTimerPauseState(e, t, s) {
-        return ToggleTimerPauseState.startToggleTimerPauseState(e), ToggleTimerPauseState.addTimerType(e, t), ToggleTimerPauseState.addIsPause(e, s), ToggleTimerPauseState.endToggleTimerPauseState(e)
+        return ToggleTimerPauseState.startToggleTimerPauseState(e), ToggleTimerPauseState.addTimerType(e, t),
+            ToggleTimerPauseState.addIsPause(e, s), ToggleTimerPauseState.endToggleTimerPauseState(e)
     }
 }
 exports.ToggleTimerPauseState = ToggleTimerPauseState;

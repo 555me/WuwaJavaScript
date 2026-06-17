@@ -19,14 +19,27 @@ class HonamiStoryView extends HonamiStroyViewBase_1.HonamiStoryViewBase {
         ]
     }
     OnInitData() {
-        this.HpTextType = 4, this.InTweenType = 7, this.OutTweenType = 8, this.DangerPercentConfigId = "HonamiStoryDangerLifeSupportPercent", this.ShowFunctionType = 10105
+        this.HpTextType = 4, this.InTweenType = 7, this.OutTweenType = 8, this.DangerPercentConfigId =
+            "HonamiStoryDangerLifeSupportPercent", this.ShowFunctionType = 10105
     }
     OnRefreshAttribute(t, i) {
-        0 === i ? (i = (t - this.DangerPercent) / this.NormalPercent, this.GetSprite(1).SetFillAmount(i), this.GetSprite(3).SetFillAmount(i)) : (i = t / this.DangerPercent, this.GetSprite(0).SetFillAmount(i), this.GetSprite(2).SetFillAmount(i))
+        0 === i ? (i = (t - this.DangerPercent) / this.NormalPercent, this.GetSprite(1)
+            .SetFillAmount(i), this.GetSprite(3)
+            .SetFillAmount(i)) : (i = t / this.DangerPercent, this.GetSprite(0)
+            .SetFillAmount(i), this.GetSprite(2)
+            .SetFillAmount(i))
     }
     OnRefreshState(t) {
         var i, s, t = 0 === t;
-        this.GetItem(5).SetUIActive(t), this.GetItem(6).SetUIActive(!t), t ? (t = this.GetSprite(0), i = this.GetSprite(2), t.SetFillAmount(1), i.SetFillAmount(1), s = UE.Color.FromHex("#E3F1F5"), t.SetColor(s), i.SetColor(s)) : (this.GetSprite(1).SetFillAmount(0), this.GetSprite(3).SetFillAmount(0), t = UE.Color.FromHex("#E5426A"), this.GetSprite(0).SetColor(t), this.GetSprite(2).SetColor(t))
+        this.GetItem(5)
+            .SetUIActive(t), this.GetItem(6)
+            .SetUIActive(!t), t ? (t = this.GetSprite(0), i = this.GetSprite(2), t.SetFillAmount(1), i
+                .SetFillAmount(1), s = UE.Color.FromHex("#E3F1F5"), t.SetColor(s), i.SetColor(s)) : (this
+                .GetSprite(1)
+                .SetFillAmount(0), this.GetSprite(3)
+                .SetFillAmount(0), t = UE.Color.FromHex("#E5426A"), this.GetSprite(0)
+                .SetColor(t), this.GetSprite(2)
+                .SetColor(t))
     }
 }
 exports.HonamiStoryView = HonamiStoryView;

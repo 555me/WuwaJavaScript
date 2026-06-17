@@ -11,10 +11,12 @@ class CompareDungeonId {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCompareDungeonId(e, t) {
-        return (t || new CompareDungeonId).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CompareDungeonId)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCompareDungeonId(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareDungeonId).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CompareDungeonId)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class CompareDungeonId {
         return e.endObject()
     }
     static createCompareDungeonId(e, t, r, n) {
-        return CompareDungeonId.startCompareDungeonId(e), CompareDungeonId.addType(e, t), CompareDungeonId.addDungeonId(e, r), CompareDungeonId.addCompare(e, n), CompareDungeonId.endCompareDungeonId(e)
+        return CompareDungeonId.startCompareDungeonId(e), CompareDungeonId.addType(e, t), CompareDungeonId
+            .addDungeonId(e, r), CompareDungeonId.addCompare(e, n), CompareDungeonId.endCompareDungeonId(e)
     }
 }
 exports.CompareDungeonId = CompareDungeonId;

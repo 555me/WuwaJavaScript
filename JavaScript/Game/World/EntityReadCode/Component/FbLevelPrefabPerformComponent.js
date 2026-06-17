@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbTowardEntityConfig_1 = require("./FbTowardEntityConfig");
 class FbLevelPrefabPerformComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.pYh = !1, this.vYh = void 0, this.yYh = !1, this.SYh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.pYh = !1, this.vYh = void 0, this.yYh = !1, this
+            .SYh = void 0
     }
     static Create(t) {
         if (t) return new FbLevelPrefabPerformComponent(t)
@@ -28,7 +29,8 @@ class FbLevelPrefabPerformComponent {
         return this.vYh
     }
     get PrefabParams() {
-        return this.yYh || (this.yYh = !0, this.SYh = FbLevelPrefabParamsConfig_1.FbLevelPrefabParamsConfig.Create(this.FbDataInternal.prefabParams())), this.SYh
+        return this.yYh || (this.yYh = !0, this.SYh = FbLevelPrefabParamsConfig_1.FbLevelPrefabParamsConfig.Create(
+            this.FbDataInternal.prefabParams())), this.SYh
     }
 }
 exports.FbLevelPrefabPerformComponent = FbLevelPrefabPerformComponent;

@@ -8,7 +8,9 @@ const UE = require("ue"),
 class HeadIconEnergyBarDaniya extends HeadIconEnergyBarBase_1.HeadIconEnergyBarBase {
     constructor() {
         super(...arguments), this._ii = 0, this.x0C = (s, e) => {
-            this._ii = e ? 0 : 1, this.GetItem(0).SetUIActive(e), this.GetItem(5).SetUIActive(!e), this.Gdl(!0)
+            this._ii = e ? 0 : 1, this.GetItem(0)
+                .SetUIActive(e), this.GetItem(5)
+                .SetUIActive(!e), this.Gdl(!0)
         }, this.ppC = !0, this.R0C = !1
     }
     OnRegisterComponent() {
@@ -39,8 +41,11 @@ class HeadIconEnergyBarDaniya extends HeadIconEnergyBarBase_1.HeadIconEnergyBarB
     Gdl(s = !1) {
         var e = this.ppC ? this.PercentMachine.GetTargetPercent() : this.PercentMachine.GetCurPercent(),
             t = 0 === this._ii ? 2 : 7,
-            t = (this.GetSprite(t).SetFillAmount(e), e > SHOW_LIGHT_VALUE);
-        this.R0C === t && !s || (this.R0C = t, s = 0 === this._ii ? 3 : 8, this.GetItem(s).SetUIActive(t)), t && (s = 0 === this._ii ? 4 : 9, this.GetSprite(s).SetFillAmount(e))
+            t = (this.GetSprite(t)
+                .SetFillAmount(e), e > SHOW_LIGHT_VALUE);
+        this.R0C === t && !s || (this.R0C = t, s = 0 === this._ii ? 3 : 8, this.GetItem(s)
+            .SetUIActive(t)), t && (s = 0 === this._ii ? 4 : 9, this.GetSprite(s)
+            .SetFillAmount(e))
     }
 }
 exports.HeadIconEnergyBarDaniya = HeadIconEnergyBarDaniya;

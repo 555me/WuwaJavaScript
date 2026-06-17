@@ -17,13 +17,17 @@ const UE = require("ue"),
 class ComposeIngredientsView extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.yTi = void 0, this.zOt = void 0, this.sOt = () => {
-            this.GetButton(3).IsSelfInteractive ? CommonManager_1.CommonManager.SendManufacture(this.yTi.ConfigId, this.zOt.GetManufactureCount()) : ComposeController_1.ComposeController.PlayCompositeFailDisplay(() => {
-                ComposeController_1.ComposeController.PlayCompositeLoopDisplay()
-            })
+            this.GetButton(3)
+                .IsSelfInteractive ? CommonManager_1.CommonManager.SendManufacture(this.yTi.ConfigId, this
+                    .zOt.GetManufactureCount()) : ComposeController_1.ComposeController
+                .PlayCompositeFailDisplay(() => {
+                    ComposeController_1.ComposeController.PlayCompositeLoopDisplay()
+                })
         }, this.I7e = () => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenHelpRole, this.yTi.ConfigId)
         }, this.ITi = () => {
-            1 === this.yTi.MainType ? this.zOt.RefreshProficiencyAndHelpRole(this.yTi) : this.zOt.RefreshHelpRole()
+            1 === this.yTi.MainType ? this.zOt.RefreshProficiencyAndHelpRole(this.yTi) : this.zOt
+                .RefreshHelpRole()
         }, this.TTi = () => {
             this.RefreshTips(this.yTi)
         }
@@ -43,19 +47,29 @@ class ComposeIngredientsView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.zOt = new ComposeIngerdientsVerticalView_1.ComposeIngredientsVerticalView, await this.zOt.CreateByActorAsync(this.GetItem(4).GetOwner()), this.zOt.SetActive(!0)
+        this.zOt = new ComposeIngerdientsVerticalView_1.ComposeIngredientsVerticalView, await this.zOt
+            .CreateByActorAsync(this.GetItem(4)
+                .GetOwner()), this.zOt.SetActive(!0)
     }
     OnStart() {
-        this.zOt.BindChangeClickCall(this.I7e), this.dde(), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5), "ComposeButtonText"), this.GetButton(3).SetCanClickWhenDisable(!0)
+        this.zOt.BindChangeClickCall(this.I7e), this.dde(), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(5),
+                "ComposeButtonText"), this.GetButton(3)
+            .SetCanClickWhenDisable(!0)
     }
     OnBeforeDestroy() {
         this.Cde()
     }
     dde() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseHelpRole, this.ITi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpgradeComposeLevel, this.ITi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ComposeSuccess, this.TTi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ComposeFail, this.TTi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseHelpRole, this.ITi), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.UpgradeComposeLevel, this.ITi), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.ComposeSuccess, this.TTi), EventSystem_1.EventSystem.Add(EventDefine_1
+                .EEventName.ComposeFail, this.TTi)
     }
     Cde() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseHelpRole, this.ITi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpgradeComposeLevel, this.ITi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ComposeSuccess, this.TTi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ComposeFail, this.TTi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseHelpRole, this.ITi), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.UpgradeComposeLevel, this.ITi), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.ComposeSuccess, this.TTi), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.ComposeFail, this.TTi)
     }
     OnSecondTimerRefresh() {
         this.yTi && this.zOt?.OnSecondTimerRefresh()
@@ -64,7 +78,8 @@ class ComposeIngredientsView extends UiPanelBase_1.UiPanelBase {
         this.yTi = e;
         var e = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId),
             t = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(e.ItemId),
-            t = (this.GetText(0).SetText(t), ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(e.ItemId));
+            t = (this.GetText(0)
+                .SetText(t), ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(e.ItemId));
         switch (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "Have", t), this.ekt(), this.yTi.MainType) {
             case 1:
                 this.LTi();
@@ -82,10 +97,21 @@ class ComposeIngredientsView extends UiPanelBase_1.UiPanelBase {
             i = e.CheckUnlock(this.yTi),
             s = e.CheckCoinEnough(this.yTi.ConfigId),
             e = e.CheckLimitCount(this.yTi);
-        this.GetText(7).SetText(this.ikt(i, t, s, e)), this.GetItem(6).SetUIActive(!(i && t && e)), this.GetButton(3).RootUIComp.SetUIActive(i && t && e)
+        this.GetText(7)
+            .SetText(this.ikt(i, t, s, e)), this.GetItem(6)
+            .SetUIActive(!(i && t && e)), this.GetButton(3)
+            .RootUIComp.SetUIActive(i && t && e)
     }
     ikt(e, t, i, s) {
-        return e ? t ? s ? "" : void 0 === (e = ModelManager_1.ModelManager.ComposeModel.GetRefreshLimitTime()) ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LackMakeCountWithoutTime") : StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LackMakeCount"), e) : (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("LackMakeMaterial"), i ? StringUtils_1.StringUtils.Format(t, MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Material_Text")) : StringUtils_1.StringUtils.Format(t, ConfigManager_1.ConfigManager.ItemConfig.GetItemName(ComposeController_1.ComposeController.ComposeCoinId))) : MultiTextLang_1.configMultiTextLang.GetLocalTextNew("GenericPrompt_Unlocked_TipsText")
+        return e ? t ? s ? "" : void 0 === (e = ModelManager_1.ModelManager.ComposeModel
+        .GetRefreshLimitTime()) ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "LackMakeCountWithoutTime") : StringUtils_1.StringUtils.Format(MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew("LackMakeCount"), e) : (t = MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew("LackMakeMaterial"), i ? StringUtils_1.StringUtils.Format(
+                    t, MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Material_Text")) : StringUtils_1
+                .StringUtils.Format(t, ConfigManager_1.ConfigManager.ItemConfig.GetItemName(ComposeController_1
+                    .ComposeController.ComposeCoinId))) : MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                "GenericPrompt_Unlocked_TipsText")
     }
     LTi() {
         this.zOt.RefreshReagentProduction(this.yTi)

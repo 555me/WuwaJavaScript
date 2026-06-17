@@ -15,10 +15,15 @@ class DockyardItemBlockGrid extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     uYl() {
-        this.H_t = this.GetDraggable(1), this.H_t.OnPointerDownCallBack.Bind(this.sit.OnPointerDown), this.H_t.OnPointerCancelCallBack.Bind(this.sit.OnPointerUp), this.H_t.OnPointerUpCallBack.Bind(this.sit.OnPointerUp), this.H_t.OnPointerBeginDragCallBack.Bind(this.sit.OnDragBegin), this.H_t.OnPointerDragCallBack.Bind(this.sit.OnDrag), this.H_t.OnPointerEndDragCallBack.Bind(this.sit.OnDragEnd)
+        this.H_t = this.GetDraggable(1), this.H_t.OnPointerDownCallBack.Bind(this.sit.OnPointerDown), this.H_t
+            .OnPointerCancelCallBack.Bind(this.sit.OnPointerUp), this.H_t.OnPointerUpCallBack.Bind(this.sit
+                .OnPointerUp), this.H_t.OnPointerBeginDragCallBack.Bind(this.sit.OnDragBegin), this.H_t
+            .OnPointerDragCallBack.Bind(this.sit.OnDrag), this.H_t.OnPointerEndDragCallBack.Bind(this.sit
+                .OnDragEnd)
     }
     OnStart() {
-        this.uYl(), this.GetSprite(0).SetUIActive(!1)
+        this.uYl(), this.GetSprite(0)
+            .SetUIActive(!1)
     }
     Refresh(t, s, i) {
         this.Xe = this.sit.GetValueByPanelPos(t), this.RefreshDragItemActive(!1)

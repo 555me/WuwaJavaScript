@@ -16,8 +16,12 @@ class TowerRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         }, this.lRo = () => {
             var e = ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties;
             const r = ModelManager_1.ModelManager.TowerModel.GetDifficultyMaxStars(e);
-            var t = (ModelManager_1.ModelManager.TowerModel.GetDifficultyReward(e)?.filter(e => !e.IsReceived && r >= e.Target))?.map(e => e.Index) ?? [];
-            TowerController_1.TowerController.TowerRewardRequest(e, this.hRo, t), this.GetItem(3).SetUIActive(!0), this.GetItem(5).SetUIActive(!1)
+            var t = (ModelManager_1.ModelManager.TowerModel.GetDifficultyReward(e)
+                    ?.filter(e => !e.IsReceived && r >= e.Target))
+                ?.map(e => e.Index) ?? [];
+            TowerController_1.TowerController.TowerRewardRequest(e, this.hRo, t), this.GetItem(3)
+                .SetUIActive(!0), this.GetItem(5)
+                .SetUIActive(!1)
         }
     }
     OnRegisterComponent() {
@@ -43,12 +47,18 @@ class TowerRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         var r = this._Ro(e.RewardId),
             r = (this.bOe.RefreshByData(r, () => {
                 for (const e of this.bOe.GetScrollItemList()) e.SetReceivedVisible(this.QSi)
-            }), ModelManager_1.ModelManager.TowerModel.GetDifficultyMaxStars(ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties));
-        this.GetText(1).SetText("" + e.Target), this.GetItem(3).SetUIActive(this.QSi), this.GetItem(4).SetUIActive(r < e.Target), this.GetItem(5).SetUIActive(r >= e.Target && !this.QSi)
+            }), ModelManager_1.ModelManager.TowerModel.GetDifficultyMaxStars(ModelManager_1.ModelManager
+                .TowerModel.CurrentSelectDifficulties));
+        this.GetText(1)
+            .SetText("" + e.Target), this.GetItem(3)
+            .SetUIActive(this.QSi), this.GetItem(4)
+            .SetUIActive(r < e.Target), this.GetItem(5)
+            .SetUIActive(r >= e.Target && !this.QSi)
     }
     _Ro(e) {
         var r, t, i = [];
-        for ([r, t] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)?.DropPreview) {
+        for ([r, t] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)
+            ?.DropPreview) {
             var o = [{
                 IncId: 0,
                 ItemId: r

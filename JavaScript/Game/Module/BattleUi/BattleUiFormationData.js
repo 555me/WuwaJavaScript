@@ -30,7 +30,8 @@ const followTypeToHudInfo = new Map([
 ]);
 class BattleUiFormationData {
     constructor() {
-        this.sXe = void 0, this.EnvironmentPropertyList = [], this.UiEnvironmentPropertyMap = new Map, this.gU = !1, this.ORn = void 0, this.doh = 0, this.Dog = "", this.Coh = !1, this.buc = !1, this.$C1 = !1
+        this.sXe = void 0, this.EnvironmentPropertyList = [], this.UiEnvironmentPropertyMap = new Map, this.gU = !1,
+            this.ORn = void 0, this.doh = 0, this.Dog = "", this.Coh = !1, this.buc = !1, this.$C1 = !1
     }
     Init() {
         this.gU = !0;
@@ -41,24 +42,29 @@ class BattleUiFormationData {
                 DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(e, t);
                 for (const n of t) {
                     var o, i = Number(n);
-                    i && (o = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, n), this.UiEnvironmentPropertyMap.set(i, o), this.EnvironmentPropertyList.push(i))
+                    i && (o = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, n), this
+                        .UiEnvironmentPropertyMap.set(i, o), this.EnvironmentPropertyList.push(i))
                 }
             }
         })
     }
     OnLeaveLevel() {}
     Clear() {
-        this.gU = !1, this.sXe = void 0, this.EnvironmentPropertyList.length = 0, this.UiEnvironmentPropertyMap.clear(), this.FRn(), this.AutoMovingSettingEnable = !1
+        this.gU = !1, this.sXe = void 0, this.EnvironmentPropertyList.length = 0, this.UiEnvironmentPropertyMap
+            .clear(), this.FRn(), this.AutoMovingSettingEnable = !1
     }
     GetUiEnvironmentProperty(e) {
-        if (this.gU) return GlobalData_1.GlobalData.IsPlayInEditor ? DataTableUtil_1.DataTableUtil.GetDataTableRow(this.sXe, e.toString()) : this.UiEnvironmentPropertyMap.get(e)
+        if (this.gU) return GlobalData_1.GlobalData.IsPlayInEditor ? DataTableUtil_1.DataTableUtil.GetDataTableRow(
+            this.sXe, e.toString()) : this.UiEnvironmentPropertyMap.get(e)
     }
     AddFollower(t) {
         if (t !== this.ORn) {
             this.FRn();
-            var o = (this.ORn = t).Entity.GetComponent(239);
+            var o = (this.ORn = t)
+                .Entity.GetComponent(239);
             let e = o?.FollowShooterConfig?.AimType;
-            e = e || (followerMap.get(t.PbDataId) ?? 0), this.doh = e, this.Dog = o?.FollowShooterConfig?.SightResId ?? "", this.goh(o?.GetEnable() ?? !1)
+            e = e || (followerMap.get(t.PbDataId) ?? 0), this.doh = e, this.Dog = o?.FollowShooterConfig
+                ?.SightResId ?? "", this.goh(o?.GetEnable() ?? !1)
         }
     }
     RefreshFollowerConfig(e) {
@@ -72,7 +78,10 @@ class BattleUiFormationData {
     }
     goh(e) {
         var t;
-        this.Coh !== e && (this.Coh = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiFollowerAimStateChanged, e, 0 === this.doh), followTypeToHudInfo.has(this.doh)) && (t = followTypeToHudInfo.get(this.doh), this.Coh && ControllerHolder_1.ControllerHolder.HudUnitController.TryCreateHud(t.HudUnitType), EventSystem_1.EventSystem.Emit(t.EventName, e))
+        this.Coh !== e && (this.Coh = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .BattleUiFollowerAimStateChanged, e, 0 === this.doh), followTypeToHudInfo.has(this.doh)) && (t =
+            followTypeToHudInfo.get(this.doh), this.Coh && ControllerHolder_1.ControllerHolder.HudUnitController
+            .TryCreateHud(t.HudUnitType), EventSystem_1.EventSystem.Emit(t.EventName, e))
     }
     GetFollowType() {
         return this.doh
@@ -90,19 +99,23 @@ class BattleUiFormationData {
         return this.ORn
     }
     FRn() {
-        this.Coh && this.goh(!1), this.ORn = void 0, followTypeToHudInfo.has(this.doh) && ControllerHolder_1.ControllerHolder.HudUnitController.TryDestroyHud(followTypeToHudInfo.get(this.doh).HudUnitType), this.doh = 0
+        this.Coh && this.goh(!1), this.ORn = void 0, followTypeToHudInfo.has(this.doh) && ControllerHolder_1
+            .ControllerHolder.HudUnitController.TryDestroyHud(followTypeToHudInfo.get(this.doh)
+                .HudUnitType), this.doh = 0
     }
     get AutoMovingSettingEnable() {
         return this.buc
     }
     set AutoMovingSettingEnable(e) {
-        this.buc !== e && (this.buc = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AutoMovingSettingChanged, e))
+        this.buc !== e && (this.buc = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .AutoMovingSettingChanged, e))
     }
     get AutoSprintSettingEnable() {
         return this.$C1
     }
     set AutoSprintSettingEnable(e) {
-        this.$C1 !== e && (this.$C1 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AutoSprintSettingChanged, e))
+        this.$C1 !== e && (this.$C1 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .AutoSprintSettingChanged, e))
     }
 }
 exports.BattleUiFormationData = BattleUiFormationData;

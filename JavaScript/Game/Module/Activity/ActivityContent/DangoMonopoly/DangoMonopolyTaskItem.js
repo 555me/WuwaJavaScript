@@ -12,7 +12,8 @@ const UE = require("ue"),
     DangoMonopolyDefine_1 = require("./DangoMonopolyDefine");
 class DangoMonopolyTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.fGt = void 0, this.ClickCallBack = void 0, this.qsi = void 0, this.hoc = () => {
+        super(...arguments), this.fGt = void 0, this.ClickCallBack = void 0, this.qsi = void 0, this.hoc =
+    () => {
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.fGt.RewardItemId)
         }, this.FVc = () => {
             this.ClickCallBack?.(this.fGt)
@@ -38,13 +39,23 @@ class DangoMonopolyTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.qsi = new SmallItemGrid_1.SmallItemGrid, this.qsi.Initialize(this.GetItem(0).GetOwner()), this.qsi.BindOnExtendToggleClicked(this.hoc), this.qsi.BindOnCanExecuteChange(() => !1), this.GetText(7).ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.GoTo), this.GetText(8).ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.CanReceive), this.GetText(5).ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.InProgress)
+        await super.OnBeforeStartAsync(), this.qsi = new SmallItemGrid_1.SmallItemGrid, this.qsi.Initialize(this
+                .GetItem(0)
+                .GetOwner()), this.qsi.BindOnExtendToggleClicked(this.hoc), this.qsi.BindOnCanExecuteChange(
+            () => !1), this.GetText(7)
+            .ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.GoTo), this.GetText(8)
+            .ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.CanReceive), this.GetText(5)
+            .ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.InProgress)
     }
     OnStart() {
-        this.GetText(5).ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.InProgress)
+        this.GetText(5)
+            .ShowTextNew(DangoMonopolyDefine_1.dangoMonopolyTextKey.InProgress)
     }
     Refresh(t) {
-        this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["", this.fGt]), this.GetText(1).ShowTextNew(this.fGt.TaskDesc), this.NVc(), this.K2o(), this.Usi()
+        this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, this.constructor.name, ["",
+                this.fGt
+            ]), this.GetText(1)
+            .ShowTextNew(this.fGt.TaskDesc), this.NVc(), this.K2o(), this.Usi()
     }
     NVc() {
         var t = this.GetText(2),
@@ -69,7 +80,8 @@ class DangoMonopolyTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = this.GetButton(3),
             s = this.GetItem(9),
             r = !!this.fGt.Source;
-        switch (o.SetUIActive(!1), t.SetUIActive(!1), i.RootUIComp.SetUIActive(!1), e.RootUIComp.SetUIActive(!1), s.SetUIActive(!1), this.fGt.TaskState) {
+        switch (o.SetUIActive(!1), t.SetUIActive(!1), i.RootUIComp.SetUIActive(!1), e.RootUIComp.SetUIActive(!
+            1), s.SetUIActive(!1), this.fGt.TaskState) {
             case Protocol_1.Aki.Protocol.IPc.Proto_NotCompleted:
                 t.SetUIActive(!r), i.RootUIComp.SetUIActive(r);
                 break;

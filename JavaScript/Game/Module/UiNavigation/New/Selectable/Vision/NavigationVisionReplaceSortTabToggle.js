@@ -8,7 +8,8 @@ class NavigationVisionReplaceSortTabToggle extends NavigationToggle_1.Navigation
     OnToggleClick() {
         var o = this.PanelHandle,
             e = UiNavigationNewController_1.UiNavigationNewController.GetCurrentNavigationFocusListener();
-        e && o && e.GroupName === o.ChangeListenerList[0].GroupName && (o.IsFindChangeListenerList = !0, UiNavigationNewController_1.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty())
+        e && o && e.GroupName === o.ChangeListenerList[0].GroupName && (o.IsFindChangeListenerList = !0,
+            UiNavigationNewController_1.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty())
     }
 }
 exports.NavigationVisionReplaceSortTabToggle = NavigationVisionReplaceSortTabToggle;

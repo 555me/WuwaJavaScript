@@ -29,14 +29,18 @@ class ComposeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
                 break;
             case 3:
                 t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId);
-                r = t?.ItemId ?? 0, a = 0 !== ModelManager_1.ModelManager.ComposeModel.GetPurificationDataById(o).IsUnlock && ComposeController_1.ComposeController.CheckCanPurification(o);
+                r = t?.ItemId ?? 0, a = 0 !== ModelManager_1.ModelManager.ComposeModel.GetPurificationDataById(
+                        o)
+                    .IsUnlock && ComposeController_1.ComposeController.CheckCanPurification(o);
                 break;
             case 5:
                 t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId);
-                r = t?.ItemId ?? 0, a = 0 !== ModelManager_1.ModelManager.ComposeModel.GetCollectDataById(o).IsUnlock && ComposeController_1.ComposeController.CheckCanCollect(o);
+                r = t?.ItemId ?? 0, a = 0 !== ModelManager_1.ModelManager.ComposeModel.GetCollectDataById(o)
+                    .IsUnlock && ComposeController_1.ComposeController.CheckCanCollect(o);
                 break;
             case 4:
-                r = e.ConfigId, a = 0 !== ModelManager_1.ModelManager.ComposeModel.GetExchangeDataById(o).IsUnlock && ComposeController_1.ComposeController.CheckCanExchange(o)
+                r = e.ConfigId, a = 0 !== ModelManager_1.ModelManager.ComposeModel.GetExchangeDataById(o)
+                    .IsUnlock && ComposeController_1.ComposeController.CheckCanExchange(o)
         }
         return {
             ItemConfigId: r,

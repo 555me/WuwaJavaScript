@@ -13,7 +13,8 @@ class BossRushTimer {
         return this.z7 = s, this.J7 = t, this
     }
     static getRootAsBossRushTimer(s, t) {
-        return (t || new BossRushTimer).__init(s.readInt32(s.position()) + s.position(), s)
+        return (t || new BossRushTimer)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     id() {
         var s = this.J7.__offset(this.z7, 4);

@@ -11,10 +11,12 @@ class TeleControlBaseCfg {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsTeleControlBaseCfg(t, e) {
-        return (e || new TeleControlBaseCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new TeleControlBaseCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTeleControlBaseCfg(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TeleControlBaseCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new TeleControlBaseCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     commonConfig(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class TeleControlBaseCfg {
         return t.endObject()
     }
     static createTeleControlBaseCfg(t, e, s, o) {
-        return TeleControlBaseCfg.startTeleControlBaseCfg(t), TeleControlBaseCfg.addCommonConfig(t, e), TeleControlBaseCfg.addCanRotate(t, s), TeleControlBaseCfg.addInitialGravity(t, o), TeleControlBaseCfg.endTeleControlBaseCfg(t)
+        return TeleControlBaseCfg.startTeleControlBaseCfg(t), TeleControlBaseCfg.addCommonConfig(t, e),
+            TeleControlBaseCfg.addCanRotate(t, s), TeleControlBaseCfg.addInitialGravity(t, o), TeleControlBaseCfg
+            .endTeleControlBaseCfg(t)
     }
 }
 exports.TeleControlBaseCfg = TeleControlBaseCfg;

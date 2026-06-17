@@ -8,7 +8,8 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     RoleDevSkillViewItemDataBase_1 = require("./RoleDevSkillViewItemDataBase");
 class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDevSkillViewItemDataBase {
     constructor() {
-        super(...arguments), this.Y1d = [], this.$1d = [], this.E1d = [], this.Q1d = [], this.X1d = [], this.him = void 0
+        super(...arguments), this.Y1d = [], this.$1d = [], this.E1d = [], this.Q1d = [], this.X1d = [], this
+            .him = void 0
     }
     InitByRoleType(e, t) {
         this.him = t, this.l9d(e)
@@ -18,7 +19,8 @@ class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDev
             r = e.NormalSkillLevel || [],
             i = e.PrefectSkillLevel || [],
             l = ConfigManager_1.ConfigManager.RoleDevConfig.GetCanLevelUpSkillNodeIndexList();
-        if (l.length !== r.length || l.length !== i.length) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "LevelUpSkillNodeIndexList长度与NormalSkillLevel或PrefectSkillLevel长度不一致");
+        if (l.length !== r.length || l.length !== i.length) Log_1.Log.CheckError() && Log_1.Log.Error("Role",
+            43, "LevelUpSkillNodeIndexList长度与NormalSkillLevel或PrefectSkillLevel长度不一致");
         else {
             var a = [],
                 s = [],
@@ -28,13 +30,17 @@ class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDev
                 v = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
             for (let e = 0; e < l.length; e++) {
                 var u = l[e],
-                    u = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(v.SkillTreeGroupId, u).Id;
+                    u = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(v
+                        .SkillTreeGroupId, u)
+                    .Id;
                 h.push(u), n.push(u), a.push(1), s.push(r[e]), o.push(i[e])
             }
             e = e?.SkillTreeConfigArray;
             if (e)
                 for (const _ of e) {
-                    var g = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(v.SkillTreeGroupId, _).Id;
+                    var g = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(v
+                            .SkillTreeGroupId, _)
+                        .Id;
                     n.push(g), a.push(0), s.push(1), o.push(1)
                 }
             var I = [];

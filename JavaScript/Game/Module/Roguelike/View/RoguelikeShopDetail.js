@@ -25,7 +25,8 @@ class RoguelikeShopAttrItem extends UiPanelBase_1.UiPanelBase {
     }
     Update(e) {
         var i = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueAffixConfig(e.Id);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.AffixDesc), this.GetItem(1).SetUIActive(e.IsUnlock)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.AffixDesc), this.GetItem(1)
+            .SetUIActive(e.IsUnlock)
     }
 }
 exports.RoguelikeShopAttrItem = RoguelikeShopAttrItem;
@@ -61,29 +62,54 @@ class RoguelikeShopDetail extends UiPanelBase_1.UiPanelBase {
     Refresh(s) {
         var e = new AsyncTask_1.AsyncTask("RoguelikeShopDetail.Refresh", async () => {
             if (s.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.hxs) {
-                var e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(s.ConfigId),
-                    i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.PokemonName), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(e.PhantomItem));
+                var e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(s
+                        .ConfigId),
+                    i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.PokemonName),
+                        ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(e
+                            .PhantomItem));
                 if (!i) return !0;
-                var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(i.SkillId);
+                var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(i
+                    .SkillId);
                 if (!t) return !0;
-                i = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomSkillDescExByPhantomSkillIdAndQuality(i.SkillId, e.Quality);
-                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.DescriptionEx, ...i), this.GetItem(4).SetUIActive(!0);
+                i = ConfigManager_1.ConfigManager.PhantomBattleConfig
+                    ?.GetPhantomSkillDescExByPhantomSkillIdAndQuality(i.SkillId, e.Quality);
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.DescriptionEx, ...i), this
+                    .GetItem(4)
+                    .SetUIActive(!0);
                 const r = [];
                 s.AffixEntryList.forEach((e, i) => {
-                    this.ylo[i] || (this.ylo[i] = new RoguelikeShopAttrItem, r.push(this.ylo[i].CreateThenShowByActorAsync(LguiUtil_1.LguiUtil.CopyItem(this.GetItem(5), this.GetItem(4)).GetOwner())))
+                    this.ylo[i] || (this.ylo[i] = new RoguelikeShopAttrItem, r.push(this
+                        .ylo[i].CreateThenShowByActorAsync(LguiUtil_1.LguiUtil
+                            .CopyItem(this.GetItem(5), this.GetItem(4))
+                            .GetOwner())))
                 }), await Promise.all(r), s.AffixEntryList.forEach((e, i) => {
                     this.ylo[i].Update(e)
                 })
             } else {
                 e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueBuffConfig(s.ConfigId);
-                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.BuffName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDesc, ...e.BuffDescParam), this.GetItem(4).SetUIActive(!1)
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.BuffName), LguiUtil_1
+                    .LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDesc, ...e.BuffDescParam), this
+                    .GetItem(4)
+                    .SetUIActive(!1)
             }
-            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoguelikeShopItemType" + s.RoguelikeGainDataType.toString());
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RoguelikeShopItemType" + s
+                .RoguelikeGainDataType.toString());
             var t = s.IsDiscounted() ? s.CurrentPrice : s.OriginalPrice,
-                i = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueCurrencyConfig(s.ShopItemCoinId),
-                e = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeCurrency(s.ShopItemCoinId),
-                e = (s.IsDiscounted() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RogueShopOriginPriceDiscount", s.OriginalPrice.toString()) : this.GetText(10).SetText(""), this.GetText(9).SetText(t.toString()), this.GetText(9).useChangeColor = e < t, this.SetTextureByPath(i?.IconSmall ?? "", this.GetTexture(8)), this.GetItem(6).SetUIActive(!s.IsSell), this.GetButton(7).RootUIComp.SetUIActive(!s.IsSell), s.GetSortElementInfoArrayByCount());
-            return 0 < e.length && (t = e[0], i = new Array(t.Count).fill(t.ElementId), await this.Sui?.RefreshByDataAsync(i)), !0
+                i = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueCurrencyConfig(s
+                    .ShopItemCoinId),
+                e = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeCurrency(s
+                    .ShopItemCoinId),
+                e = (s.IsDiscounted() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10),
+                        "RogueShopOriginPriceDiscount", s.OriginalPrice.toString()) : this.GetText(
+                        10)
+                    .SetText(""), this.GetText(9)
+                    .SetText(t.toString()), this.GetText(9)
+                    .useChangeColor = e < t, this.SetTextureByPath(i?.IconSmall ?? "", this
+                        .GetTexture(8)), this.GetItem(6)
+                    .SetUIActive(!s.IsSell), this.GetButton(7)
+                    .RootUIComp.SetUIActive(!s.IsSell), s.GetSortElementInfoArrayByCount());
+            return 0 < e.length && (t = e[0], i = new Array(t.Count)
+                .fill(t.ElementId), await this.Sui?.RefreshByDataAsync(i)), !0
         });
         TaskSystem_1.TaskSystem.AddTask(e), TaskSystem_1.TaskSystem.Run()
     }

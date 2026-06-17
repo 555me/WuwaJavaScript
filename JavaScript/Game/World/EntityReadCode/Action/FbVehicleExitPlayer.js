@@ -15,7 +15,10 @@ class FbVehicleExitPlayer {
     }
     get ExitType() {
         var e, i;
-        return !this.mMh && (this.mMh = !0, e = this.FbDataInternal.exitTypeType(), i = UnionExitVehicleTypeHelper_1.UnionExitVehicleTypeHelper.GetUnionExitVehicleTypeObject(e)) && (this.CMh = UnionExitVehicleTypeHelper_1.UnionExitVehicleTypeHelper.ReadUnionExitVehicleType(e, this.FbDataInternal.exitType(i))), this.CMh
+        return !this.mMh && (this.mMh = !0, e = this.FbDataInternal.exitTypeType(), i = UnionExitVehicleTypeHelper_1
+            .UnionExitVehicleTypeHelper.GetUnionExitVehicleTypeObject(e)) && (this.CMh =
+            UnionExitVehicleTypeHelper_1.UnionExitVehicleTypeHelper.ReadUnionExitVehicleType(e, this
+                .FbDataInternal.exitType(i))), this.CMh
     }
 }
 exports.FbVehicleExitPlayer = FbVehicleExitPlayer;

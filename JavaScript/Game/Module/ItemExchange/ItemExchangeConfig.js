@@ -9,7 +9,8 @@ const ItemExchangeContentAll_1 = require("../../../Core/Define/ConfigQuery/ItemE
 class ItemExchangeConfig extends ConfigBase_1.ConfigBase {
     GetExChangeConfigList(e) {
         var t = [];
-        for (const n of ItemExchangeContentAll_1.configItemExchangeContentAll.GetConfigList()) n.ItemId === e && t.push(n);
+        for (const n of ItemExchangeContentAll_1.configItemExchangeContentAll.GetConfigList()) n.ItemId === e &&
+            t.push(n);
         return t?.sort((e, t) => e.Times - t.Times), t
     }
     GetFirstExChangeConfigList(e) {

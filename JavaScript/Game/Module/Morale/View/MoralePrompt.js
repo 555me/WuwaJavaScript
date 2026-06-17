@@ -41,7 +41,8 @@ class MoralePrompt extends GenericPromptFloatTipsBase_1.GenericPromptFloatTipsBa
             case "MoraleArea5":
                 r = 6
         }
-        this.GetItem(r).SetUIActive(!0)
+        this.GetItem(r)
+            .SetUIActive(!0)
     }
 }
 exports.MoralePrompt = MoralePrompt;

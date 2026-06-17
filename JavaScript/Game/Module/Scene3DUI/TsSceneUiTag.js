@@ -26,7 +26,8 @@ class TsSceneUiTag extends UE.Actor {
             if (!t) return 0;
             r = t.D_GetTransform()
         }
-        return Vector_1.Vector.Create(r.InverseTransformPositionNoScale(this.D_K2_GetActorLocation())).SizeSquared()
+        return Vector_1.Vector.Create(r.InverseTransformPositionNoScale(this.D_K2_GetActorLocation()))
+            .SizeSquared()
     }
     CanTick() {
         return this.OnCanTick()

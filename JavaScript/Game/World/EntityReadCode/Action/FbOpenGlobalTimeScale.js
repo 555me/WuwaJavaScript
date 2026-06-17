@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbOpenGlobalTimeScale = void 0;
 class FbOpenGlobalTimeScale {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.jd1 = !1, this.ATo = 0, this.I_h = !1, this.y6o = 0, this.Hd1 = !1, this.$d1 = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.jd1 = !1, this.ATo = 0, this.I_h = !1, this
+            .y6o = 0, this.Hd1 = !1, this.$d1 = !1
     }
     static Create(t) {
         if (t) return new FbOpenGlobalTimeScale(t)

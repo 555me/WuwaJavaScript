@@ -25,7 +25,8 @@ class ButtonItem extends UiPanelBase_1.UiPanelBase {
         this.UnBindRedDot()
     }
     SetButtonAllowEventBubbleUp(t) {
-        this.GetButton(0).AllowEventBubbleUp = t
+        this.GetButton(0)
+            .AllowEventBubbleUp = t
     }
     SetText(t) {
         var e = this.GetText(1);
@@ -41,26 +42,31 @@ class ButtonItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), t, ...e)
     }
     SetShowText(t) {
-        this.GetText(1).ShowTextNew(t)
+        this.GetText(1)
+            .ShowTextNew(t)
     }
     SetTextShowState(t) {
-        this.GetText(1).SetUIActive(t)
+        this.GetText(1)
+            .SetUIActive(t)
     }
     SetData(t) {
         this.Pe = t
     }
     SetEnableClick(t) {
-        this.GetButton(0)?.SetSelfInteractive(t)
+        this.GetButton(0)
+            ?.SetSelfInteractive(t)
     }
     SetFunction(t) {
         this.Gke = t
     }
     SetRedDotVisible(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     BindRedDot(t, e = 0) {
         var i = this.GetItem(2);
-        i && (this.UnBindRedDot(), this.l4e = t, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e)
+        i && (this.UnBindRedDot(), this.l4e = t, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t,
+            i, void 0, e)
     }
     BindGivenUid(t, e) {
         var i = this.GetItem(2);

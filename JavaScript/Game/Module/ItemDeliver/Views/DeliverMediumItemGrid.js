@@ -8,13 +8,15 @@ class DeliverMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
     OnRefresh(e, o, r) {
         var t, i, l;
         e.HasItem() ? (t = e.GetNeedCount(), l = e.GetCurrentCount(), i = {
-            Data: e,
-            Type: 4,
-            ItemConfigId: e.GetCurrentItemConfigId()
-        }, 1 < e.GetItemRangeList().length && (i.ReduceButtonInfo = {
-            IsVisible: 0 < l,
-            LongPressConfigId: 1
-        }), l < t ? (i.BottomTextId = "DeliverSlotCountNotEnough", i.BottomTextParameter = [l, t]) : i.BottomText = l + "/" + t, this.Apply(i)) : (l = {
+                Data: e,
+                Type: 4,
+                ItemConfigId: e.GetCurrentItemConfigId()
+            }, 1 < e.GetItemRangeList()
+            .length && (i.ReduceButtonInfo = {
+                IsVisible: 0 < l,
+                LongPressConfigId: 1
+            }), l < t ? (i.BottomTextId = "DeliverSlotCountNotEnough", i.BottomTextParameter = [l, t]) : i
+            .BottomText = l + "/" + t, this.Apply(i)) : (l = {
             Data: e,
             Type: 1,
             BottomText: e.GetCurrentCount() + "/" + e.GetNeedCount()
@@ -31,7 +33,8 @@ class DeliverMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
     }
     OnExtendToggleClicked() {
         var e = this.Data;
-        e.HasItem() && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.GetCurrentItemConfigId())
+        e.HasItem() && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e
+            .GetCurrentItemConfigId())
     }
 }
 exports.DeliverMediumItemGrid = DeliverMediumItemGrid;

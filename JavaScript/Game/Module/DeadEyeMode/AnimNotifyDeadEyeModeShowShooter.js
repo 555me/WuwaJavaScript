@@ -9,7 +9,8 @@ const UE = require("ue"),
 class AnimNotifyDeadEyeModeShowShooter extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(e, t) {
-        return !!e.IsVisible() && ((e = e.GetOwner()) instanceof TsBaseVehicle_1.default && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeadEyeModeShowShooter, e.EntityId), !0)
+        return !!e.IsVisible() && ((e = e.GetOwner()) instanceof TsBaseVehicle_1.default && EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.OnDeadEyeModeShowShooter, e.EntityId), !0)
     }
 }
 exports.default = AnimNotifyDeadEyeModeShowShooter;

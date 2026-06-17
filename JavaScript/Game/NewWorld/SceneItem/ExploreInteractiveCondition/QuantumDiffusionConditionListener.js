@@ -15,17 +15,22 @@ class QuantumDiffusionConditionListener extends CustomConditionListener_1.Custom
     }
     CheckCondition() {
         var e, t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(),
-            t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(241);
-        return !!t && !!(e = t.GetFollower())?.IsInit && !!t.IsFollowerEnable() && (e.Entity.GetComponent(221)?.HasTag(-377889495) ?? !1)
+            t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)
+            ?.GetComponent(241);
+        return !!t && !!(e = t.GetFollower())
+            ?.IsInit && !!t.IsFollowerEnable() && (e.Entity.GetComponent(221)
+                ?.HasTag(-377889495) ?? !1)
     }
     SetListenerEnable(e) {
         e ? this.Ore() : this.kre()
     }
     Ore() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh) ||
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh)
     }
     kre() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh) &&
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh)
     }
 }
 exports.QuantumDiffusionConditionListener = QuantumDiffusionConditionListener;

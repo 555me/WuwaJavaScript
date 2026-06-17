@@ -11,10 +11,12 @@ class PlayerAttribute {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPlayerAttribute(t, e) {
-        return (e || new PlayerAttribute).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PlayerAttribute)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPlayerAttribute(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PlayerAttribute).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PlayerAttribute)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -34,7 +36,9 @@ class PlayerAttribute {
     }
     attributeTypesTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     attributeTypes(t, e) {
         var r = this.bb.__offset(this.bb_pos, 10);
@@ -79,7 +83,9 @@ class PlayerAttribute {
         return t.endObject()
     }
     static createPlayerAttribute(t, e, r, i, s) {
-        return PlayerAttribute.startPlayerAttribute(t), PlayerAttribute.addType(t, e), PlayerAttribute.addOption(t, r), PlayerAttribute.addAttributeTypesType(t, i), PlayerAttribute.addAttributeTypes(t, s), PlayerAttribute.endPlayerAttribute(t)
+        return PlayerAttribute.startPlayerAttribute(t), PlayerAttribute.addType(t, e), PlayerAttribute.addOption(t,
+                r), PlayerAttribute.addAttributeTypesType(t, i), PlayerAttribute.addAttributeTypes(t, s),
+            PlayerAttribute.endPlayerAttribute(t)
     }
 }
 exports.PlayerAttribute = PlayerAttribute;

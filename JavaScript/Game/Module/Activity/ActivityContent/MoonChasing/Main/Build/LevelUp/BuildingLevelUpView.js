@@ -11,7 +11,8 @@ const UE = require("ue"),
     BuildingLevelUpViewController_1 = require("./BuildingLevelUpViewController");
 class BuildingLevelUpView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Hwt = void 0, this.OIa = void 0, this.kIa = !1, this.aOn = new BuildingLevelUpViewController_1.BuildingLevelUpViewController
+        super(...arguments), this.Hwt = void 0, this.OIa = void 0, this.kIa = !1, this.aOn =
+            new BuildingLevelUpViewController_1.BuildingLevelUpViewController
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,7 +35,8 @@ class BuildingLevelUpView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        this.aOn.RegisterView(this), this.aOn.Start(), this.Hwt = this.GetSlider(0), this.OIa = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(13)), this.SetFillAmount(0)
+        this.aOn.RegisterView(this), this.aOn.Start(), this.Hwt = this.GetSlider(0), this.OIa =
+            new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(13)), this.SetFillAmount(0)
     }
     OnTick(i) {
         this.aOn.Tick(i)
@@ -42,29 +44,62 @@ class BuildingLevelUpView extends UiTickViewBase_1.UiTickViewBase {
     InitUnlock(i) {
         var i = ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(i),
             i = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(i.AssociateRole),
-            t = (this.GetSlider(0)?.RootUIComp.SetUIActive(!0), this.GetItem(2)?.SetUIActive(!1), this.GetButton(6)?.RootUIComp.SetUIActive(!1), this.GetButton(5));
-        t?.OnPointDownCallBack.Bind(this.aOn.UnlockPress), t?.OnPointUpCallBack.Bind(this.aOn.UnlockRelease), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Moonfiesta_StartBuild"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), i.BuildSuccessDialog), this.SetTextureByPath(i.SmallHeadIcon, this.GetTexture(8)), this.GetItem(10)?.SetUIActive(!0), this.GetItem(11)?.SetUIActive(!1), this.GetItem(12)?.SetUIActive(!1)
+            t = (this.GetSlider(0)
+                ?.RootUIComp.SetUIActive(!0), this.GetItem(2)
+                ?.SetUIActive(!1), this.GetButton(6)
+                ?.RootUIComp.SetUIActive(!1), this.GetButton(5));
+        t?.OnPointDownCallBack.Bind(this.aOn.UnlockPress), t?.OnPointUpCallBack.Bind(this.aOn.UnlockRelease),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Moonfiesta_StartBuild"), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(9), i.BuildSuccessDialog), this.SetTextureByPath(i.SmallHeadIcon, this
+                .GetTexture(8)), this.GetItem(10)
+            ?.SetUIActive(!0), this.GetItem(11)
+            ?.SetUIActive(!1), this.GetItem(12)
+            ?.SetUIActive(!1)
     }
     ShowUnlock() {
-        this.GetText(1)?.SetUIActive(!1), this.GetButton(5)?.RootUIComp.SetUIActive(!1)
+        this.GetText(1)
+            ?.SetUIActive(!1), this.GetButton(5)
+            ?.RootUIComp.SetUIActive(!1)
     }
     FinishUnlock(i) {
         var t = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingDataById(i),
-            i = (this.GetSlider(0)?.RootUIComp.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!0), this.GetText(1)?.SetUIActive(!0), this.GetButton(6)?.RootUIComp.SetUIActive(!0), ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(i)),
+            i = (this.GetSlider(0)
+                ?.RootUIComp.SetUIActive(!1), this.GetItem(2)
+                ?.SetUIActive(!0), this.GetText(1)
+                ?.SetUIActive(!0), this.GetButton(6)
+                ?.RootUIComp.SetUIActive(!0), ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(i)),
             i = (this.SetTextureByPath(i.BuildingTexture, this.GetTexture(7)), t.GetLevelUpIncreaseDesc());
-        this.GetText(4)?.SetText(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Moonfiesta_BuildingTips_Built"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Moonfiesta_ClickContinue"), this.GetItem(10)?.SetUIActive(!1), this.GetItem(11)?.SetUIActive(!0), this.GetItem(12)?.SetUIActive(!0)
+        this.GetText(4)
+            ?.SetText(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Moonfiesta_BuildingTips_Built"),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Moonfiesta_ClickContinue"), this.GetItem(10)
+            ?.SetUIActive(!1), this.GetItem(11)
+            ?.SetUIActive(!0), this.GetItem(12)
+            ?.SetUIActive(!0)
     }
     InitLevelUp(i) {
-        this.GetSlider(0)?.RootUIComp.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!1), this.GetButton(5)?.RootUIComp.SetUIActive(!1), this.GetButton(6)?.RootUIComp.SetUIActive(!1);
+        this.GetSlider(0)
+            ?.RootUIComp.SetUIActive(!1), this.GetItem(2)
+            ?.SetUIActive(!1), this.GetButton(5)
+            ?.RootUIComp.SetUIActive(!1), this.GetButton(6)
+            ?.RootUIComp.SetUIActive(!1);
         i = ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(i);
-        this.SetTextureByPath(i.BuildingTexture, this.GetTexture(7)), this.GetItem(10)?.SetUIActive(!1), this.GetItem(11)?.SetUIActive(!0), this.GetItem(12)?.SetUIActive(!0)
+        this.SetTextureByPath(i.BuildingTexture, this.GetTexture(7)), this.GetItem(10)
+            ?.SetUIActive(!1), this.GetItem(11)
+            ?.SetUIActive(!0), this.GetItem(12)
+            ?.SetUIActive(!0)
     }
     ShowLevelUp() {
-        this.GetText(1)?.SetUIActive(!1)
+        this.GetText(1)
+            ?.SetUIActive(!1)
     }
     FinishLevelUp(i) {
-        i = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingDataById(i), this.GetItem(2)?.SetUIActive(!0), this.GetText(1)?.SetUIActive(!0), this.GetButton(6)?.RootUIComp.SetUIActive(!0), i = i.GetLevelUpIncreaseDesc();
-        this.GetText(4)?.SetText(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Moonfiesta_BuildingTips_Built"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Moonfiesta_ClickContinue")
+        i = ModelManager_1.ModelManager.MoonChasingBuildingModel.GetBuildingDataById(i), this.GetItem(2)
+            ?.SetUIActive(!0), this.GetText(1)
+            ?.SetUIActive(!0), this.GetButton(6)
+            ?.RootUIComp.SetUIActive(!0), i = i.GetLevelUpIncreaseDesc();
+        this.GetText(4)
+            ?.SetText(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Moonfiesta_BuildingTips_Built"),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Moonfiesta_ClickContinue")
     }
     SetFillAmount(i) {
         this.Hwt.SetValue(i)

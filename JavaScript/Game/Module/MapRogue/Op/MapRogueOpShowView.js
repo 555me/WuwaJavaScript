@@ -37,7 +37,8 @@ class MapRogueOpShowView extends MapRogueOp_1.MapRogueOp {
     OnFinish(e) {}
     OnBeforeStartExecuteCheck(e) {
         var t = this.Data.FEc;
-        return !(!t || t.KEc === Protocol_1.Aki.Protocol.KEc.Proto_RoleBond && UiManager_1.UiManager.IsViewOpen("RogueBattleRoleBuffSelectView"))
+        return !(!t || t.KEc === Protocol_1.Aki.Protocol.KEc.Proto_RoleBond && UiManager_1.UiManager.IsViewOpen(
+            "RogueBattleRoleBuffSelectView"))
     }
 }
 exports.MapRogueOpShowView = MapRogueOpShowView;

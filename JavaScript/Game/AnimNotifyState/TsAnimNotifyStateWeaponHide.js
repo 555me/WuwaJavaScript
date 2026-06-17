@@ -7,7 +7,8 @@ const UE = require("ue"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 class TsAnimNotifyStateWeaponHide extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.Hide = !0, this.WeaponIndex = -1, this.HideEffect = !0, this.UseHighPriority = !1, this.ActivateTag = new UE.GameplayTag
+        super(...arguments), this.Hide = !0, this.WeaponIndex = -1, this.HideEffect = !0, this
+            .UseHighPriority = !1, this.ActivateTag = new UE.GameplayTag
     }
     Constructor() {}
     K2_NotifyBegin(e, t) {
@@ -19,7 +20,12 @@ class TsAnimNotifyStateWeaponHide extends UE.KuroAnimNotifyState {
                 var i = e.GetComponent(221);
                 if (i && !i.HasTag(this.ActivateTag.TagId)) return !1
             }
-            e.GetComponent(88)?.HideWeapon(this.WeaponIndex, this.Hide, this.HideEffect, !1, this.UseHighPriority ? 1 : 0, "TsAnimNotifyStateWeaponHide"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "TsAnimNotifyStateWeaponHide", ["Anim", t.GetName()], ["Index", this.WeaponIndex], ["h", this.Hide])
+            e.GetComponent(88)
+                ?.HideWeapon(this.WeaponIndex, this.Hide, this.HideEffect, !1, this.UseHighPriority ? 1 : 0,
+                    "TsAnimNotifyStateWeaponHide"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6,
+                    "TsAnimNotifyStateWeaponHide", ["Anim", t.GetName()], ["Index", this.WeaponIndex], ["h",
+                        this.Hide
+                    ])
         }
         return !0
     }

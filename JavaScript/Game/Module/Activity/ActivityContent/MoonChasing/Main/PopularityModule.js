@@ -20,7 +20,10 @@ class PopularityModule extends UiPanelBase_1.UiPanelBase {
     RefreshPopularity() {
         var e = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetCurrentPopularityConfig(),
             i = ModelManager_1.ModelManager.MoonChasingModel.GetPopularityValue();
-        this.GetText(1)?.SetText("<color=#ffd52b>" + i + "</color>/" + e.PopularityValue), this.GetSprite(2).SetFillAmount(i / e.PopularityValue), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.PopularityRating)
+        this.GetText(1)
+            ?.SetText("<color=#ffd52b>" + i + "</color>/" + e.PopularityValue), this.GetSprite(2)
+            .SetFillAmount(i / e.PopularityValue), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e
+                .PopularityRating)
     }
 }
 exports.PopularityModule = PopularityModule;

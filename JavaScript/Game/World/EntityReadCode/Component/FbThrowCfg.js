@@ -12,7 +12,9 @@ class FbThrowCfg {
     }
     get MotionConfig() {
         var o, t;
-        return !this.L2h && (this.L2h = !0, o = this.FbDataInternal.motionConfigType(), t = UnionThrowMotionHelper_1.UnionThrowMotionHelper.GetUnionThrowMotionObject(o)) && (this.A2h = UnionThrowMotionHelper_1.UnionThrowMotionHelper.ReadUnionThrowMotion(o, this.FbDataInternal.motionConfig(t))), this.A2h
+        return !this.L2h && (this.L2h = !0, o = this.FbDataInternal.motionConfigType(), t = UnionThrowMotionHelper_1
+            .UnionThrowMotionHelper.GetUnionThrowMotionObject(o)) && (this.A2h = UnionThrowMotionHelper_1
+            .UnionThrowMotionHelper.ReadUnionThrowMotion(o, this.FbDataInternal.motionConfig(t))), this.A2h
     }
 }
 exports.FbThrowCfg = FbThrowCfg;

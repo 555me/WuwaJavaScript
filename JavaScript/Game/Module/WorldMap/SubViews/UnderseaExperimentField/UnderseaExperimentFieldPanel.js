@@ -42,7 +42,8 @@ class UnderseaExperimentFieldPanel extends UiPanelBase_1.UiPanelBase {
             r = [];
         for ([t, s] of this.DXu) {
             var n = this.GetExtendToggle(s),
-                n = (r.push(this.swu(t, n)), ConfigManager_1.ConfigManager.WorldMapConfig.GetCustomizedThumbnailConfig(t));
+                n = (r.push(this.swu(t, n)), ConfigManager_1.ConfigManager.WorldMapConfig
+                    .GetCustomizedThumbnailConfig(t));
             n?.DefaultSelected && 0 === this.YUi && (this.YUi = t), a === n?.AreaId && (this.YUi = t)
         }
         0 === this.YUi && (this.YUi = 1), await Promise.all(r), this.Oqe()
@@ -52,7 +53,8 @@ class UnderseaExperimentFieldPanel extends UiPanelBase_1.UiPanelBase {
         await t.Initialize(e, i), this.owu.set(e, t)
     }
     Oqe() {
-        for (var [e, i] of this.DXu) this.GetExtendToggle(i).SetToggleState(this.YUi === e ? 1 : 0)
+        for (var [e, i] of this.DXu) this.GetExtendToggle(i)
+            .SetToggleState(this.YUi === e ? 1 : 0)
     }
 }
 exports.UnderseaExperimentFieldPanel = UnderseaExperimentFieldPanel;

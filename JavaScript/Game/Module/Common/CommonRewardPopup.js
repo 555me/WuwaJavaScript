@@ -49,9 +49,11 @@ class CommonRewardPopup extends UiPanelBase_1.UiPanelBase {
         var t = () => {
             if (0 !== this.QTt.RewardLists.length) {
                 let e = this.QTt.MountItem.GetLGUISpaceAbsolutePosition();
-                void 0 !== this.QTt.PosBias && (e = e.op_Addition(this.QTt.PosBias)), this.GetItem(2).SetLGUISpaceAbsolutePosition(e), this.KTt.RefreshByDataAsync(this.QTt.RewardLists).then(() => {
-                    this.SetActive(!0)
-                })
+                void 0 !== this.QTt.PosBias && (e = e.op_Addition(this.QTt.PosBias)), this.GetItem(2)
+                    .SetLGUISpaceAbsolutePosition(e), this.KTt.RefreshByDataAsync(this.QTt.RewardLists)
+                    .then(() => {
+                        this.SetActive(!0)
+                    })
             }
         };
         this.QTt = e, this.InAsyncLoading() ? this.vot.set("Refresh", t) : t()
@@ -68,11 +70,13 @@ class RewardPanelItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        var e = this.GetItem(0).GetOwner();
+        var e = this.GetItem(0)
+            .GetOwner();
         this._Ne = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this._Ne.Initialize(e)
     }
     Refresh(e, t, i) {
-        this.$Tt = e, this._Ne.RefreshByConfigId(this.$Tt.Id, this.$Tt.Num, void 0, this.$Tt.Received, this.$Tt.IsDoubleRewardVisible ?? !1), this._Ne.SetReceivedVisible(this.$Tt.Received)
+        this.$Tt = e, this._Ne.RefreshByConfigId(this.$Tt.Id, this.$Tt.Num, void 0, this.$Tt.Received, this.$Tt
+            .IsDoubleRewardVisible ?? !1), this._Ne.SetReceivedVisible(this.$Tt.Received)
     }
     OnBeforeDestroy() {
         this.$Tt = void 0

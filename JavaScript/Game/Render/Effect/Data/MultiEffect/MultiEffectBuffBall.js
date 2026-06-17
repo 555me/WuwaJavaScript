@@ -8,10 +8,12 @@ const UE = require("ue"),
     MultiEffectBase_1 = require("./MultiEffectBase");
 class MultiEffectBuffBall extends MultiEffectBase_1.default {
     constructor() {
-        super(...arguments), this.BaseNum = 0, this.SpinSpeed = -0, this.Radius = -0, this.Zlr = -0, this.BaseAngle = -0, this.TempUeVector = void 0
+        super(...arguments), this.BaseNum = 0, this.SpinSpeed = -0, this.Radius = -0, this.Zlr = -0, this
+            .BaseAngle = -0, this.TempUeVector = void 0
     }
     Init(t) {
-        super.Init(t), this.BaseNum = t.get("BaseNum"), this.SpinSpeed = t.get("SpinSpeed"), this.Radius = t.get("Radius"), this.TempUeVector = new UE.VectorDouble, this.Zlr = .01, this.BaseAngle = 0
+        super.Init(t), this.BaseNum = t.get("BaseNum"), this.SpinSpeed = t.get("SpinSpeed"), this.Radius = t
+            .get("Radius"), this.TempUeVector = new UE.VectorDouble, this.Zlr = .01, this.BaseAngle = 0
     }
     GetDesiredNum(t) {
         return Math.ceil(this.BaseNum * t - this.Zlr)
@@ -26,9 +28,13 @@ class MultiEffectBuffBall extends MultiEffectBase_1.default {
         for (let t = 0; t < f; t++) {
             var a = h * t + this.BaseAngle,
                 a = (this.TempUeVector.Set(Math.cos(a) * this.Radius, Math.sin(a) * this.Radius, 0), e[t]);
-            EffectSystem_1.EffectSystem.IsValid(a) && EffectSystem_1.EffectSystem.GetEffectActor(a).D_K2_SetActorRelativeLocation(this.TempUeVector, !1, void 0, !0)
+            EffectSystem_1.EffectSystem.IsValid(a) && EffectSystem_1.EffectSystem.GetEffectActor(a)
+                .D_K2_SetActorRelativeLocation(this.TempUeVector, !1, void 0, !0)
         }
-        f < i && (s = h * f + this.BaseAngle, i = (2 - t) * t * this.Radius, this.TempUeVector.Set(Math.cos(s) * i, Math.sin(s) * i, 0), t = e[f], EffectSystem_1.EffectSystem.IsValid(t)) && EffectSystem_1.EffectSystem.GetEffectActor(t).D_K2_SetActorRelativeLocation(this.TempUeVector, !1, void 0, !0)
+        f < i && (s = h * f + this.BaseAngle, i = (2 - t) * t * this.Radius, this.TempUeVector.Set(Math.cos(s) *
+                i, Math.sin(s) * i, 0), t = e[f], EffectSystem_1.EffectSystem.IsValid(t)) && EffectSystem_1
+            .EffectSystem.GetEffectActor(t)
+            .D_K2_SetActorRelativeLocation(this.TempUeVector, !1, void 0, !0)
     }
 }
 exports.MultiEffectBuffBall = MultiEffectBuffBall;

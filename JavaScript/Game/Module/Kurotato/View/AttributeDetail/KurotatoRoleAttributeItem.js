@@ -23,10 +23,14 @@ class KurotatoRoleAttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Update(t) {
-        this.GetSprite(0).useChangeColor = this.GridIndex % 2 == 1;
+        this.GetSprite(0)
+            .useChangeColor = this.GridIndex % 2 == 1;
         var r = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(t.AttrId),
-            r = (this.SetTextureByPath(r.Icon, this.GetTexture(1)), this.GetText(2).ShowTextNew(r.ShowName), this.GetText(3).ShowTextNew(r.Desc), this.GetText(4));
-        r.SetText(KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(t.AttrId, t.Value)), KurotatoUtil_1.KurotatoUtil.SetAttrValueColor(r, t.Value, t.BaseValue)
+            r = (this.SetTextureByPath(r.Icon, this.GetTexture(1)), this.GetText(2)
+                .ShowTextNew(r.ShowName), this.GetText(3)
+                .ShowTextNew(r.Desc), this.GetText(4));
+        r.SetText(KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(t.AttrId, t.Value)), KurotatoUtil_1
+            .KurotatoUtil.SetAttrValueColor(r, t.Value, t.BaseValue)
     }
 }
 exports.KurotatoRoleAttributeItem = KurotatoRoleAttributeItem;

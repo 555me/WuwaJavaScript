@@ -23,17 +23,20 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase {
     }
     SetRoleName(e) {
         var t;
-        StringUtils_1.StringUtils.IsEmpty(e) ? (t = this.GetRoleConfig(), this.Name = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(t.Name)) : this.Name = e
+        StringUtils_1.StringUtils.IsEmpty(e) ? (t = this.GetRoleConfig(), this.Name = ConfigManager_1
+            .ConfigManager.RoleConfig.GetRoleName(t.Name)) : this.Name = e
     }
     GetName(e) {
-        return ModelManager_1.ModelManager.PlayerInfoModel.IsPlayerId(this.Id, e) ? ModelManager_1.ModelManager.FunctionModel.GetPlayerName() : this.GetRoleRealName()
+        return ModelManager_1.ModelManager.PlayerInfoModel.IsPlayerId(this.Id, e) ? ModelManager_1.ModelManager
+            .FunctionModel.GetPlayerName() : this.GetRoleRealName()
     }
     GetRoleRealName() {
         var e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.GetRoleSkinId());
         return ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.GetName())
     }
     GetSkillInfoLevel(e) {
-        return this.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.SkillInfo)
+        return this.GetSkillData()
+            .GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.SkillInfo)
     }
     GetRoleId() {
         return this.Id
@@ -44,7 +47,8 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase {
     RefreshSkillInfo(e, t) {
         var a = this.GetSkillData(),
             a = (a.SetSkillLevel(e, t), a.SetSkillReferenceMapBySkillId(e), new Protocol_1.Aki.Protocol.e5s);
-        a.Z4n = e, a.e5n = t, EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.RoleSkillLevelUp, this.GetRoleId(), a)
+        a.Z4n = e, a.e5n = t, EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName
+            .RoleSkillLevelUp, this.GetRoleId(), a)
     }
     RefreshRoleAttr(e, t) {
         var a = this.GetAttributeData(),
@@ -55,7 +59,10 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase {
         a.ClearRoleAddAttr();
         for (const i of t) a.SetRoleAddAttr(i.Z4n, i.e5n), r.set(i.Z4n, i.e5n);
         e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId;
-        0 !== e && 0 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e).ShareAttri && (o.delete(EAttributeId.Proto_Life), r.delete(EAttributeId.Proto_Life)), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.RoleRefreshAttribute, o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleRefreshAttribute, o, r)
+        0 !== e && 0 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)
+            .ShareAttri && (o.delete(EAttributeId.Proto_Life), r.delete(EAttributeId.Proto_Life)), EventSystem_1
+            .EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.RoleRefreshAttribute, o, r),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleRefreshAttribute, o, r)
     }
     RefreshRoleInfo(t) {
         this.SetRoleName(t.H8n), this.CreateTime = t.aws;
@@ -74,7 +81,10 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase {
         }
         a.SetSkillNodeStateData(n), this.RefreshRoleAttr(t.bws, t.Bws);
         for (const _ of t._xs) this.RefreshResonance(_);
-        this.GetResonanceData().SetResonantChainGroupIndex(t.mxs), this.SetRoleSkinId(t.Z7n), this.SetBackgroundMusicEnabled(t.FWc), ModelManager_1.ModelManager.RoleLangCustomModel.GetStartLoadingInited() && ModelManager_1.ModelManager.RoleLangCustomModel.ApplyPlayerVoice(t.Q6n, !0)
+        this.GetResonanceData()
+            .SetResonantChainGroupIndex(t.mxs), this.SetRoleSkinId(t.Z7n), this.SetBackgroundMusicEnabled(t
+            .FWc), ModelManager_1.ModelManager.RoleLangCustomModel.GetStartLoadingInited() && ModelManager_1
+            .ModelManager.RoleLangCustomModel.ApplyPlayerVoice(t.Q6n, !0)
     }
     RefreshResonance(e) {
         var t = this.GetResonanceData(),
@@ -82,16 +92,20 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase {
         t.SetResonance(e)
     }
     CanChangeName() {
-        return !ModelManager_1.ModelManager.PlayerInfoModel.IsPlayerId(this.Id) || !ConfigManager_1.ConfigManager.PlayerInfoConfig.GetIsUseAccountName()
+        return !ModelManager_1.ModelManager.PlayerInfoModel.IsPlayerId(this.Id) || !ConfigManager_1
+            .ConfigManager.PlayerInfoConfig.GetIsUseAccountName()
     }
     IsOnlineRole() {
         return !1
     }
     GetIsNew() {
-        return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem, this.Id)
+        return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RoleDataItem, this.Id)
     }
     TryRemoveNewFlag() {
-        return !!ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem, this.Id) && (ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem, this.Id), !0)
+        return !!ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .RoleDataItem, this.Id) && (ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(
+            LocalStorageDefine_1.ELocalStoragePlayerKey.RoleDataItem, this.Id), !0)
     }
 }
 exports.RoleInstance = RoleInstance;

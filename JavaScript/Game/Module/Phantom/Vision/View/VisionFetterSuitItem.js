@@ -16,19 +16,23 @@ class VisionFetterSuitItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.ComponentRegisterInfos = [
             [0, UE.UISprite],
             [1, UE.UITexture]
-        ], this.OnItemClick && (this.ComponentRegisterInfos.push([2, UE.UIButtonComponent]), this.BtnBindInfo = [
-            [2, () => {
-                this.OnItemClick?.(this.Pe.Id)
-            }]
-        ])
+        ], this.OnItemClick && (this.ComponentRegisterInfos.push([2, UE.UIButtonComponent]), this
+            .BtnBindInfo = [
+                [2, () => {
+                    this.OnItemClick?.(this.Pe.Id)
+                }]
+            ])
     }
     Update(t) {
         this.Pe = t;
         let i = "",
             s = "";
-        s = t ? (i = t.FetterElementColor, t.FetterElementPath) : (i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionFetterDefaultColor(), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionFetterDefaultTexture());
+        s = t ? (i = t.FetterElementColor, t.FetterElementPath) : (i = ConfigManager_1.ConfigManager
+            .PhantomBattleConfig.GetVisionFetterDefaultColor(), ConfigManager_1.ConfigManager
+            .PhantomBattleConfig.GetVisionFetterDefaultTexture());
         t = UE.Color.FromHex(i);
-        this.GetSprite(0)?.SetColor(t), this.SetTextureByPath(s, this.GetTexture(1))
+        this.GetSprite(0)
+            ?.SetColor(t), this.SetTextureByPath(s, this.GetTexture(1))
     }
     Refresh(t, i, s) {
         this.Update(t)

@@ -21,10 +21,13 @@ class DurabilityHeadState extends HeadStateViewBase_1.HeadStateViewBase {
         return "UiItem_DestructionState_Prefab"
     }
     ActiveBattleHeadState(t) {
-        super.ActiveBattleHeadState(t), t.OriginalHp && (this.CurrentBarPercent = t.OriginalHp / this.GetMaxHp()), this.Xlt(!0)
+        super.ActiveBattleHeadState(t), t.OriginalHp && (this.CurrentBarPercent = t.OriginalHp / this
+        .GetMaxHp()), this.Xlt(!0)
     }
     OnStart() {
-        this.pnt = this.GetSprite(2).GetParentAsUIItem().GetWidth()
+        this.pnt = this.GetSprite(2)
+            .GetParentAsUIItem()
+            .GetWidth()
     }
     BindCallback() {
         super.BindCallback(), this.HeadStateData.BindOnSceneItemDurabilityChange(this.Qlt)
@@ -32,16 +35,19 @@ class DurabilityHeadState extends HeadStateViewBase_1.HeadStateViewBase {
     Xlt(t = !1) {
         var e = this.GetHp(),
             i = e / this.GetMaxHp();
-        this.Cst(i), t ? this.PlayBarAnimation(i) : this.StopBarLerpAnimation(), this.HeadStateData?.SetOriginalHp(e)
+        this.Cst(i), t ? this.PlayBarAnimation(i) : this.StopBarLerpAnimation(), this.HeadStateData
+            ?.SetOriginalHp(e)
     }
     Cst(t) {
-        this.GetSprite(0).SetFillAmount(t)
+        this.GetSprite(0)
+            .SetFillAmount(t)
     }
     OnBeginBarAnimation(t) {
         this.ast(t)
     }
     StopBarLerpAnimation() {
-        super.StopBarLerpAnimation(), this.GetSprite(1).SetUIActive(!1)
+        super.StopBarLerpAnimation(), this.GetSprite(1)
+            .SetUIActive(!1)
     }
     OnLerpBarBufferPercent(t) {
         this.ast(t)

@@ -11,10 +11,12 @@ class CheckChildQuestFinished {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCheckChildQuestFinished(i, t) {
-        return (t || new CheckChildQuestFinished).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CheckChildQuestFinished)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCheckChildQuestFinished(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckChildQuestFinished).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckChildQuestFinished)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class CheckChildQuestFinished {
         return i.endObject()
     }
     static createCheckChildQuestFinished(i, t, e, s, h) {
-        return CheckChildQuestFinished.startCheckChildQuestFinished(i), CheckChildQuestFinished.addType(i, t), CheckChildQuestFinished.addQuestId(i, e), CheckChildQuestFinished.addChildQuestId(i, s), CheckChildQuestFinished.addCompare(i, h), CheckChildQuestFinished.endCheckChildQuestFinished(i)
+        return CheckChildQuestFinished.startCheckChildQuestFinished(i), CheckChildQuestFinished.addType(i, t),
+            CheckChildQuestFinished.addQuestId(i, e), CheckChildQuestFinished.addChildQuestId(i, s),
+            CheckChildQuestFinished.addCompare(i, h), CheckChildQuestFinished.endCheckChildQuestFinished(i)
     }
 }
 exports.CheckChildQuestFinished = CheckChildQuestFinished;

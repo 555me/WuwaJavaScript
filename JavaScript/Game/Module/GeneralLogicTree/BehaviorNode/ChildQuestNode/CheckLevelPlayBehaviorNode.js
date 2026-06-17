@@ -10,7 +10,8 @@ class CheckLevelPlayBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.CheckLevelPlay && (this.xXt = 0, this.TrackTextRuleInner = 1, !0)
+        return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.CheckLevelPlay && (this.xXt = 0,
+            this.TrackTextRuleInner = 1, !0)
     }
     OnUpdateProgress(e) {
         return this.xXt = e.fEs ?? 0, !0

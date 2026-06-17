@@ -22,7 +22,10 @@ class ActivityMoraleData extends ActivityData_1.ActivityBaseData {
     }
     PhraseEx(e) {
         e = e.V91;
-        e && (ModelManager_1.ModelManager.MoraleModel.InitActivityData(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "Data PhraseEx", ["", e], ["Id", this.Id], ["Type", this.Type]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleScoreBox), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleFlagBox))
+        e && (ModelManager_1.ModelManager.MoraleModel.InitActivityData(e), Log_1.Log.CheckDebug() && Log_1.Log
+            .Debug("Morale", 69, "Data PhraseEx", ["", e], ["Id", this.Id], ["Type", this.Type]),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleScoreBox),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleFlagBox))
     }
     GetController() {
         return ActivityManager_1.ActivityManager.GetActivityController(this.Type)

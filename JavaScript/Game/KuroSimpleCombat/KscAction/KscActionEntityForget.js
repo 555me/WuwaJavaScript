@@ -9,7 +9,8 @@ class KscActionEntityForget extends KscActionBase_1.KscActionBase {
     }
     async RunContent() {
         var t, s = this.KscCtrl.CurSubModel;
-        s && ((t = s.GetLogicProxy(this.EntityId)) && s.KscEntities.delete(t), s.RemoveLogicProxy(this.EntityId)), this.SetResult(), await this.Promise?.Promise
+        s && ((t = s.GetLogicProxy(this.EntityId)) && s.KscEntities.delete(t), s.RemoveLogicProxy(this
+            .EntityId)), this.SetResult(), await this.Promise?.Promise
     }
 }
 exports.KscActionEntityForget = KscActionEntityForget;

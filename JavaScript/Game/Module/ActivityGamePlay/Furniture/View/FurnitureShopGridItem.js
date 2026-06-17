@@ -17,13 +17,15 @@ class FurnitureShopGridItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this._yl = new GameplayShopItem_1.GameplayShopItem, this._yl.CreateThenShowByActor(this.GetItem(0).GetOwner())
+        this._yl = new GameplayShopItem_1.GameplayShopItem, this._yl.CreateThenShowByActor(this.GetItem(0)
+            .GetOwner())
     }
     Refresh(t, e, r) {
         this.Pe = t, this._yl.RefreshByData(this.Pe.FurnitureShopItemProxy), this.RefreshAtmosphereText()
     }
     RefreshAtmosphereText() {
-        this.GetText(2).SetText(this.Pe.AtmosphereText)
+        this.GetText(2)
+            .SetText(this.Pe.AtmosphereText)
     }
 }
 exports.FurnitureShopGridItem = FurnitureShopGridItem;

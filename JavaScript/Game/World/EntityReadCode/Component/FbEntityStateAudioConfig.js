@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbAudioFade_1 = require("./FbAudioFade");
 class FbEntityStateAudioConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.Bch = !1, this.Cbo = void 0, this.zfh = !1, this.Jfh = void 0, this.H8h = !1, this.W8h = void 0, this.Q8h = !1, this.K8h = void 0
+        this.FbDataInternal = t, this.Bch = !1, this.Cbo = void 0, this.zfh = !1, this.Jfh = void 0, this.H8h = !1,
+            this.W8h = void 0, this.Q8h = !1, this.K8h = void 0
     }
     static Create(t) {
         if (t) return new FbEntityStateAudioConfig(t)
@@ -20,7 +21,8 @@ class FbEntityStateAudioConfig {
         return this.H8h || (this.H8h = !0, this.W8h = this.FbDataInternal.leaveAkEvent()), this.W8h
     }
     get AudioFade() {
-        return this.Q8h || (this.Q8h = !0, this.K8h = FbAudioFade_1.FbAudioFade.Create(this.FbDataInternal.audioFade())), this.K8h
+        return this.Q8h || (this.Q8h = !0, this.K8h = FbAudioFade_1.FbAudioFade.Create(this.FbDataInternal
+            .audioFade())), this.K8h
     }
 }
 exports.FbEntityStateAudioConfig = FbEntityStateAudioConfig;

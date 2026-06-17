@@ -12,10 +12,12 @@ class CheckEntityPosition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCheckEntityPosition(t, i) {
-        return (i || new CheckEntityPosition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CheckEntityPosition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckEntityPosition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckEntityPosition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckEntityPosition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,9 @@ class CheckEntityPosition {
         return t.endObject()
     }
     static createCheckEntityPosition(t, i, s, n, e, o) {
-        return CheckEntityPosition.startCheckEntityPosition(t), CheckEntityPosition.addType(t, i), CheckEntityPosition.addEntityId(t, s), CheckEntityPosition.addRangeType(t, n), CheckEntityPosition.addRange(t, e), CheckEntityPosition.addIsOnRange(t, o), CheckEntityPosition.endCheckEntityPosition(t)
+        return CheckEntityPosition.startCheckEntityPosition(t), CheckEntityPosition.addType(t, i),
+            CheckEntityPosition.addEntityId(t, s), CheckEntityPosition.addRangeType(t, n), CheckEntityPosition
+            .addRange(t, e), CheckEntityPosition.addIsOnRange(t, o), CheckEntityPosition.endCheckEntityPosition(t)
     }
 }
 exports.CheckEntityPosition = CheckEntityPosition;

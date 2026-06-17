@@ -9,19 +9,27 @@ const CustomPromise_1 = require("../../../../../Core/Common/CustomPromise"),
     SceneInteractionManager_1 = require("../../../../Render/Scene/Interaction/SceneInteractionManager");
 class FindSunSpiritLevelModifier {
     constructor() {
-        this.iKf = "", this.rKf = 0, this.UAe = Vector_1.Vector.Create(), this.mC = Rotator_1.Rotator.Create(), this.G2e = 0, this.x4f = void 0, this.oKf = void 0
+        this.iKf = "", this.rKf = 0, this.UAe = Vector_1.Vector.Create(), this.mC = Rotator_1.Rotator.Create(), this
+            .G2e = 0, this.x4f = void 0, this.oKf = void 0
     }
     async RefreshAsync(t, e, i, s) {
-        if (this.iKf = t, this.UAe.DeepCopy(i), this.mC.DeepCopy(s), this.G2e = e ? 1 : 0, this.oKf?.Remove(), this.oKf = void 0, 0 < this.rKf)(t = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionMainActor(this.rKf))?.IsValid() && t.D_K2_SetActorLocationAndRotation(this.UAe.ToUeVector(), this.mC.ToUeRotator(), !1, void 0, !0);
+        if (this.iKf = t, this.UAe.DeepCopy(i), this.mC.DeepCopy(s), this.G2e = e ? 1 : 0, this.oKf?.Remove(), this
+            .oKf = void 0, 0 < this.rKf)(t = SceneInteractionManager_1.SceneInteractionManager.Get()
+                .GetSceneInteractionMainActor(this.rKf))
+            ?.IsValid() && t.D_K2_SetActorLocationAndRotation(this.UAe.ToUeVector(), this.mC.ToUeRotator(), !1,
+                void 0, !0);
         else {
             const r = new CustomPromise_1.CustomPromise;
-            this.rKf = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(this.iKf, 0, this.UAe.ToUeVector(), this.mC.ToUeRotator(), () => {
-                r.SetResult(), SceneInteractionManager_1.SceneInteractionManager.Get().SwitchSceneInteractionToState(this.rKf, this.Ksm(this.G2e), !1, !1)
-            }, !0, !1), await r.Promise
+            this.rKf = SceneInteractionManager_1.SceneInteractionManager.Get()
+                .CreateSceneInteractionLevel(this.iKf, 0, this.UAe.ToUeVector(), this.mC.ToUeRotator(), () => {
+                    r.SetResult(), SceneInteractionManager_1.SceneInteractionManager.Get()
+                        .SwitchSceneInteractionToState(this.rKf, this.Ksm(this.G2e), !1, !1)
+                }, !0, !1), await r.Promise
         }
     }
     Clear() {
-        this.oKf?.Remove(), this.oKf = void 0, SceneInteractionManager_1.SceneInteractionManager.Get().DestroySceneInteraction(this.rKf)
+        this.oKf?.Remove(), this.oKf = void 0, SceneInteractionManager_1.SceneInteractionManager.Get()
+            .DestroySceneInteraction(this.rKf)
     }
     ResetState(t) {
         this.oKf?.Remove(), this.oKf = void 0, this.Usi(t ? 1 : 0)
@@ -36,7 +44,8 @@ class FindSunSpiritLevelModifier {
         }, t))
     }
     Usi(t) {
-        this.G2e = t, SceneInteractionManager_1.SceneInteractionManager.Get().SwitchSceneInteractionToState(this.rKf, this.Ksm(t), !1, !1)
+        this.G2e = t, SceneInteractionManager_1.SceneInteractionManager.Get()
+            .SwitchSceneInteractionToState(this.rKf, this.Ksm(t), !1, !1)
     }
     Ksm(t) {
         switch (t) {

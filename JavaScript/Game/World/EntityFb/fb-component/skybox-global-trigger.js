@@ -11,10 +11,12 @@ class SkyboxGlobalTrigger {
         return this.bb_pos = r, this.bb = t, this
     }
     static getRootAsSkyboxGlobalTrigger(r, t) {
-        return (t || new SkyboxGlobalTrigger).__init(r.readInt32(r.position()) + r.position(), r)
+        return (t || new SkyboxGlobalTrigger)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     static getSizePrefixedRootAsSkyboxGlobalTrigger(r, t) {
-        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SkyboxGlobalTrigger).__init(r.readInt32(r.position()) + r.position(), r)
+        return r.setPosition(r.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SkyboxGlobalTrigger)
+            .__init(r.readInt32(r.position()) + r.position(), r)
     }
     type() {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class SkyboxGlobalTrigger {
         return r.endObject()
     }
     static createSkyboxGlobalTrigger(r, t) {
-        return SkyboxGlobalTrigger.startSkyboxGlobalTrigger(r), SkyboxGlobalTrigger.addType(r, t), SkyboxGlobalTrigger.endSkyboxGlobalTrigger(r)
+        return SkyboxGlobalTrigger.startSkyboxGlobalTrigger(r), SkyboxGlobalTrigger.addType(r, t),
+            SkyboxGlobalTrigger.endSkyboxGlobalTrigger(r)
     }
 }
 exports.SkyboxGlobalTrigger = SkyboxGlobalTrigger;

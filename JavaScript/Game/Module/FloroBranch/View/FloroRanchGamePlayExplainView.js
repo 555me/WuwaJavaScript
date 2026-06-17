@@ -34,7 +34,15 @@ class FloroRanchGamePlayExplainView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e, r, i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData();
-        i && (e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, e = i.GetFloroRanchSubDungeonData(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Farm_DungeonTarget", e.GetMaxStage(), e.GetStageDay()), (r = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTagConfig(e.TagId)) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), r.Name), 0 === i.ActivityDataType && (this.GetText(4)?.SetText(e.FirstReward.toString()), this.GetText(5)?.SetText(e.AgainReward.toString()), this.GetItem(7)?.SetUIActive(0 !== e.AgainReward)), this.GetItem(8).SetUIActive(0 === i.ActivityDataType))
+        i && (e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, e = i
+            .GetFloroRanchSubDungeonData(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3),
+                "Farm_DungeonTarget", e.GetMaxStage(), e.GetStageDay()), (r = ConfigManager_1.ConfigManager
+                .FloroRanchConfig.GetFloroRanchTagConfig(e.TagId)) && LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(6), r.Name), 0 === i.ActivityDataType && (this.GetText(4)
+                ?.SetText(e.FirstReward.toString()), this.GetText(5)
+                ?.SetText(e.AgainReward.toString()), this.GetItem(7)
+                ?.SetUIActive(0 !== e.AgainReward)), this.GetItem(8)
+            .SetUIActive(0 === i.ActivityDataType))
     }
     OnStart() {
         this.$Fu()

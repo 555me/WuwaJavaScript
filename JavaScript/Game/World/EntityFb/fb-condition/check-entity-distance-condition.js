@@ -12,10 +12,12 @@ class CheckEntityDistanceCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCheckEntityDistanceCondition(t, i) {
-        return (i || new CheckEntityDistanceCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CheckEntityDistanceCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckEntityDistanceCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckEntityDistanceCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CheckEntityDistanceCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -73,7 +75,11 @@ class CheckEntityDistanceCondition {
         return t.endObject()
     }
     static createCheckEntityDistanceCondition(t, i, n, e, s, a, r, o) {
-        return CheckEntityDistanceCondition.startCheckEntityDistanceCondition(t), CheckEntityDistanceCondition.addType(t, i), CheckEntityDistanceCondition.addTargetAType(t, n), CheckEntityDistanceCondition.addTargetA(t, e), CheckEntityDistanceCondition.addTargetBType(t, s), CheckEntityDistanceCondition.addTargetB(t, a), CheckEntityDistanceCondition.addCompare(t, r), CheckEntityDistanceCondition.addDistance(t, o), CheckEntityDistanceCondition.endCheckEntityDistanceCondition(t)
+        return CheckEntityDistanceCondition.startCheckEntityDistanceCondition(t), CheckEntityDistanceCondition
+            .addType(t, i), CheckEntityDistanceCondition.addTargetAType(t, n), CheckEntityDistanceCondition
+            .addTargetA(t, e), CheckEntityDistanceCondition.addTargetBType(t, s), CheckEntityDistanceCondition
+            .addTargetB(t, a), CheckEntityDistanceCondition.addCompare(t, r), CheckEntityDistanceCondition
+            .addDistance(t, o), CheckEntityDistanceCondition.endCheckEntityDistanceCondition(t)
     }
 }
 exports.CheckEntityDistanceCondition = CheckEntityDistanceCondition;

@@ -32,8 +32,9 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase {
     OnInit() {
         var e = AkiMapAll_1.configAkiMapAll.GetConfigList(),
             e = (e ? e.forEach(e => {
-                this.KYa.set(e.MapId, e)
-            }) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]->不存在地图配置，请联系策划检查akiMap配置!"), InstanceDungeonAll_1.configInstanceDungeonAll.GetConfigList());
+                    this.KYa.set(e.MapId, e)
+                }) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]->不存在地图配置，请联系策划检查akiMap配置!"),
+                InstanceDungeonAll_1.configInstanceDungeonAll.GetConfigList());
         return e && e.forEach(e => {
             this.z0l.set(e.Id, e)
         }), this.ku1(), !0
@@ -62,7 +63,8 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase {
     }
     GetTeleportEntityConfigId(e) {
         var r = TeleporterById_1.configTeleporterById.GetConfig(e);
-        return r ? r.TeleportEntityConfigId : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "传送表找不到配置", ["Id", e]), 0)
+        return r ? r.TeleportEntityConfigId : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "传送表找不到配置",
+            ["Id", e]), 0)
     }
     GetAkiMapConfig(e, r = !0) {
         var o = this.KYa.get(e);
@@ -77,8 +79,11 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase {
         return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "Audio表找不到配置", ["Id", e]), r
     }
     GetDailyTaskMarkItem(e) {
-        var r = MapNoteById_1.configMapNoteById.GetConfig(1).MarkIdMap.get(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, "d.地图便签表DailyMarkId列找不到对应配置", ["国家Id:", e]), r
+        var r = MapNoteById_1.configMapNoteById.GetConfig(1)
+            .MarkIdMap.get(e);
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, "d.地图便签表DailyMarkId列找不到对应配置", ["国家Id:",
+            e
+        ]), r
     }
     GetExploreProgressInfoById(e) {
         var r = ExploreProgressById_1.configExploreProgressById.GetConfig(e);
@@ -114,10 +119,13 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase {
                 }
         } else {
             this.Bu1.clear();
-            e = UE.KismetSystemLibrary.ConvertToAbsolutePath(UE.BlueprintPathsLibrary.ProjectDir()), e = UE.KismetSystemLibrary.ConvertToAbsolutePath("" + e + IGlobal_1.globalConfigTemp.GravityAbnormalEntityListPath);
+            e = UE.KismetSystemLibrary.ConvertToAbsolutePath(UE.BlueprintPathsLibrary.ProjectDir()), e = UE
+                .KismetSystemLibrary.ConvertToAbsolutePath("" + e + IGlobal_1.globalConfigTemp
+                    .GravityAbnormalEntityListPath);
             if (UE.BlueprintPathsLibrary.FileExists(e)) {
                 var o = (0, puerts_1.$ref)(""),
-                    o = (UE.KuroStaticLibrary.LoadFileToString(o, e), o = (0, puerts_1.$unref)(o), JSON.parse(o));
+                    o = (UE.KuroStaticLibrary.LoadFileToString(o, e), o = (0, puerts_1.$unref)(o), JSON.parse(
+                        o));
                 for (const n of o.AllConfig)
                     for (const a of n.EntityDirectionConfig) {
                         var i = this.Bu1.get(n.LevelId) ?? new Map;
@@ -127,18 +135,22 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase {
         }
     }
     GetEntityGravityConfig(e, r) {
-        return this.wbc.get(e)?.get(r)
+        return this.wbc.get(e)
+            ?.get(r)
     }
     GetEditorEntityGravityConfig(e, r) {
-        return this.Bu1.get(e)?.get(r)
+        return this.Bu1.get(e)
+            ?.get(r)
     }
     GetEntityGravityDirection(e, r) {
         if (PublicUtil_1.PublicUtil.UseDbConfig()) {
             var o = this.GetEntityGravityConfig(e, r);
-            if (o && 3 <= o.GravityDirection.length) return MapUtil_1.MapUtil.IsStandardGravity(o.GravityDirection[2]) ? 1 : 2
+            if (o && 3 <= o.GravityDirection.length) return MapUtil_1.MapUtil.IsStandardGravity(o
+                .GravityDirection[2]) ? 1 : 2
         } else {
             o = this.GetEditorEntityGravityConfig(e, r);
-            if (o && void 0 !== o.GravityDirection?.Z) return MapUtil_1.MapUtil.IsStandardGravity(o.GravityDirection?.Z) ? 1 : 2
+            if (o && void 0 !== o.GravityDirection?.Z) return MapUtil_1.MapUtil.IsStandardGravity(o
+                .GravityDirection?.Z) ? 1 : 2
         }
         return 0
     }

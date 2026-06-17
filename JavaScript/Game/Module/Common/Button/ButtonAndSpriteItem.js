@@ -26,10 +26,12 @@ class ButtonAndSpriteItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshSprite(e) {
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 43, "realPath:  ", ["realPath", e]), this.SetSpriteByPath(e, this.GetSprite(1), !1, void 0, this.RefreshAllTransitionSprite)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 43, "realPath:  ", ["realPath", e]), this
+            .SetSpriteByPath(e, this.GetSprite(1), !1, void 0, this.RefreshAllTransitionSprite)
     }
     RefreshEnable(e) {
-        this.GetButton(0).SetSelfInteractive(e)
+        this.GetButton(0)
+            .SetSelfInteractive(e)
     }
     BindCallback(e) {
         this.G6e = e

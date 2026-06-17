@@ -42,7 +42,8 @@ class ShipSkinView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.Oho);
+        this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this
+        .Oho);
         var e = [];
         for (const i of ConfigManager_1.ConfigManager.FishingConfig.GetAllFishingSkinConfig()) e.push(i.Id);
         this.xqe.RefreshByData(e, () => {
@@ -62,17 +63,29 @@ class ShipSkinView extends UiViewBase_1.UiViewBase {
     Og(e) {
         this.dt_ = e;
         e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingShipSkinConfig(e);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.DesText), ModelManager_1.ModelManager.FishingModel.UnlockShipSkin.includes(this.dt_) ? (this.GetButton(6).RootUIComp.SetUIActive(!0), this.GetItem(7).SetUIActive(!1)) : (this.GetButton(6).RootUIComp.SetUIActive(!1), this.GetItem(7).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.LockText)), this.dH_())
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(5), e.DesText), ModelManager_1.ModelManager.FishingModel.UnlockShipSkin
+            .includes(this.dt_) ? (this.GetButton(6)
+                .RootUIComp.SetUIActive(!0), this.GetItem(7)
+                .SetUIActive(!1)) : (this.GetButton(6)
+                .RootUIComp.SetUIActive(!1), this.GetItem(7)
+                .SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.LockText)), this
+            .dH_())
     }
     dH_() {
-        ModelManager_1.ModelManager.FishingModel.UnlockShipSkin.includes(this.dt_) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.FishingShipSkinRecord, this.dt_), ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.FishingShipSkinRecord), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingShipSkinClick))
+        ModelManager_1.ModelManager.FishingModel.UnlockShipSkin.includes(this.dt_) && (ModelManager_1
+            .ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .FishingShipSkinRecord, this.dt_), ModelManager_1.ModelManager.NewFlagModel
+            .SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.FishingShipSkinRecord),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingShipSkinClick))
     }
 }
 exports.ShipSkinView = ShipSkinView;
 class ShipSkinItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.SkinId = 0, this.ClickFunc = void 0, this.kqe = () => {
-            this.ClickFunc?.(this.GetExtendToggle(0), this.SkinId), this.GetItem(5).SetUIActive(!1)
+            this.ClickFunc?.(this.GetExtendToggle(0), this.SkinId), this.GetItem(5)
+                .SetUIActive(!1)
         }
     }
     OnRegisterComponent() {
@@ -90,10 +103,22 @@ class ShipSkinItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, i, t) {
         this.SkinId = e;
         var s, e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingShipSkinConfig(e);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), this.SetTextureByPath(e.BigTexture, this.GetTexture(1)), e = this.SkinId === ModelManager_1.ModelManager.FishingModel.GetShipData().GetCurrentSkinId(), this.GetItem(3).SetUIActive(e), this.GetExtendToggle(0).SetToggleState(e ? 1 : 0), e = ModelManager_1.ModelManager.FishingModel.UnlockShipSkin.includes(this.SkinId), this.GetItem(4).SetUIActive(!e), s = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.FishingShipSkinRecord, this.SkinId), e ? this.GetItem(5).SetUIActive(!s) : this.GetItem(5).SetUIActive(!1))
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name), this.SetTextureByPath(e.BigTexture,
+                this.GetTexture(1)), e = this.SkinId === ModelManager_1.ModelManager.FishingModel
+            .GetShipData()
+            .GetCurrentSkinId(), this.GetItem(3)
+            .SetUIActive(e), this.GetExtendToggle(0)
+            .SetToggleState(e ? 1 : 0), e = ModelManager_1.ModelManager.FishingModel.UnlockShipSkin
+            .includes(this.SkinId), this.GetItem(4)
+            .SetUIActive(!e), s = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.FishingShipSkinRecord, this.SkinId), e ? this.GetItem(5)
+            .SetUIActive(!s) : this.GetItem(5)
+            .SetUIActive(!1))
     }
     SelectToggle() {
-        this.GetExtendToggle(0).SetToggleState(1, !1), this.ClickFunc?.(this.GetExtendToggle(0), this.SkinId), this.GetItem(5).SetUIActive(!1)
+        this.GetExtendToggle(0)
+            .SetToggleState(1, !1), this.ClickFunc?.(this.GetExtendToggle(0), this.SkinId), this.GetItem(5)
+            .SetUIActive(!1)
     }
 }
 //# sourceMappingURL=ShipSkinView.js.map

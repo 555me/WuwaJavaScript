@@ -12,10 +12,12 @@ class ReboundComponent {
         return this.bb_pos = t, this.bb = n, this
     }
     static getRootAsReboundComponent(t, n) {
-        return (n || new ReboundComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (n || new ReboundComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsReboundComponent(t, n) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new ReboundComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (n || new ReboundComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -52,7 +54,9 @@ class ReboundComponent {
         return t.endObject()
     }
     static createReboundComponent(t, n, o, e, i) {
-        return ReboundComponent.startReboundComponent(t), ReboundComponent.addDisabled(t, n), ReboundComponent.addBulletId(t, o), ReboundComponent.addOptionType(t, e), ReboundComponent.addOption(t, i), ReboundComponent.endReboundComponent(t)
+        return ReboundComponent.startReboundComponent(t), ReboundComponent.addDisabled(t, n), ReboundComponent
+            .addBulletId(t, o), ReboundComponent.addOptionType(t, e), ReboundComponent.addOption(t, i),
+            ReboundComponent.endReboundComponent(t)
     }
 }
 exports.ReboundComponent = ReboundComponent;

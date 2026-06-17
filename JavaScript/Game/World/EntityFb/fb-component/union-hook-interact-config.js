@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionHookInteractConfig = exports.unionToUnionHookInteractConfig = exports.UnionHookInteractConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionHookInteractConfig = exports.unionToUnionHookInteractConfig = exports
+    .UnionHookInteractConfig = void 0;
 const charge_slash_hook_js_1 = require("../fb-component/charge-slash-hook.js"),
     fixed_point_hook_js_1 = require("../fb-component/fixed-point-hook.js"),
     kite_hook_js_1 = require("../fb-component/kite-hook.js"),
@@ -60,7 +61,12 @@ function unionListToUnionHookInteractConfig(o, n, e) {
         default:
             return
     }
-}! function(o) {
-    o[o.NONE = 0] = "NONE", o[o.ChargeSlashHook = 1] = "ChargeSlashHook", o[o.FixedPointHook = 2] = "FixedPointHook", o[o.KiteHook = 3] = "KiteHook", o[o.MovementPointHook = 4] = "MovementPointHook", o[o.RagDollClimbingPoint = 5] = "RagDollClimbingPoint", o[o.RagDollJumpingPoint = 6] = "RagDollJumpingPoint", o[o.SlashHook = 7] = "SlashHook", o[o.SuiGuangHook = 8] = "SuiGuangHook"
-}(UnionHookInteractConfig = exports.UnionHookInteractConfig || (exports.UnionHookInteractConfig = {})), exports.unionToUnionHookInteractConfig = unionToUnionHookInteractConfig, exports.unionListToUnionHookInteractConfig = unionListToUnionHookInteractConfig;
+}! function (o) {
+    o[o.NONE = 0] = "NONE", o[o.ChargeSlashHook = 1] = "ChargeSlashHook", o[o.FixedPointHook = 2] = "FixedPointHook", o[
+            o.KiteHook = 3] = "KiteHook", o[o.MovementPointHook = 4] = "MovementPointHook", o[o.RagDollClimbingPoint =
+            5] = "RagDollClimbingPoint", o[o.RagDollJumpingPoint = 6] = "RagDollJumpingPoint", o[o.SlashHook = 7] =
+        "SlashHook", o[o.SuiGuangHook = 8] = "SuiGuangHook"
+}(UnionHookInteractConfig = exports.UnionHookInteractConfig || (exports.UnionHookInteractConfig = {})), exports
+    .unionToUnionHookInteractConfig = unionToUnionHookInteractConfig, exports.unionListToUnionHookInteractConfig =
+    unionListToUnionHookInteractConfig;
 //# sourceMappingURL=union-hook-interact-config.js.map

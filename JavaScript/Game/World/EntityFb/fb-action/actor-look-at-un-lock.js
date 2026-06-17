@@ -11,10 +11,12 @@ class ActorLookAtUnLock {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsActorLookAtUnLock(t, o) {
-        return (o || new ActorLookAtUnLock).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new ActorLookAtUnLock)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorLookAtUnLock(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ActorLookAtUnLock).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ActorLookAtUnLock)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ActorLookAtUnLock {
         return t.endObject()
     }
     static createActorLookAtUnLock(t, o) {
-        return ActorLookAtUnLock.startActorLookAtUnLock(t), ActorLookAtUnLock.addType(t, o), ActorLookAtUnLock.endActorLookAtUnLock(t)
+        return ActorLookAtUnLock.startActorLookAtUnLock(t), ActorLookAtUnLock.addType(t, o), ActorLookAtUnLock
+            .endActorLookAtUnLock(t)
     }
 }
 exports.ActorLookAtUnLock = ActorLookAtUnLock;

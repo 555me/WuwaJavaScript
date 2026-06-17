@@ -9,7 +9,8 @@ const UE = require("ue"),
 class PunishReportView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.cZt = () => {
-            this.UiViewSequence.RemoveSequenceFinishEvent(this.UiViewSequence.StartSequenceName, this.cZt), this.CloseMe()
+            this.UiViewSequence.RemoveSequenceFinishEvent(this.UiViewSequence.StartSequenceName, this.cZt),
+                this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -23,7 +24,13 @@ class PunishReportView extends UiViewBase_1.UiViewBase {
     OnStart() {
         this.UiViewSequence.AddSequenceFinishEvent(this.UiViewSequence.StartSequenceName, this.cZt);
         var i, e = this.OpenParam;
-        e && (e.MainText && (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(e.MainText), this.GetText(0)?.SetText(i)), e.SubText && (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(e.SubText), this.GetText(1)?.SetText(i)), e.ShowType) && 1 === e.ShowType && (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_TipsIconXuZhiCiBao1"), this.SetTextureByPath(i, this.GetTexture(2)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_TipsIconXuZhiCiBao2"), this.SetTextureByPath(e, this.GetTexture(3)))
+        e && (e.MainText && (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(e.MainText), this.GetText(0)
+            ?.SetText(i)), e.SubText && (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(e.SubText), this
+            .GetText(1)
+            ?.SetText(i)), e.ShowType) && 1 === e.ShowType && (i = ConfigManager_1.ConfigManager
+            .UiResourceConfig.GetResourcePath("T_TipsIconXuZhiCiBao1"), this.SetTextureByPath(i, this
+                .GetTexture(2)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
+                "T_TipsIconXuZhiCiBao2"), this.SetTextureByPath(e, this.GetTexture(3)))
     }
 }
 exports.PunishReportView = PunishReportView;

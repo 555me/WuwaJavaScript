@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbMonsterGachaSlot_1 = require("./FbMonsterGachaSlot");
 class FbMonsterGachaBaseComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Qvh = !1, this.Kvh = void 0, this.bSh = !1, this.TAe = void 0, this.Z7h = !1, this.eWh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.Qvh = !1, this.Kvh = void 0, this.bSh = !1, this
+            .TAe = void 0, this.Z7h = !1, this.eWh = void 0
     }
     static Create(t) {
         if (t) return new FbMonsterGachaBaseComponent(t)

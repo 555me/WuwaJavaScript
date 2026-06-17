@@ -11,7 +11,8 @@ class CharSceneInteraction extends CharRenderBase_1.CharRenderBase {
         super(...arguments), this.OwnerCharacter = void 0, this.CharacterInteraction = void 0
     }
     Start() {
-        super.Start(), this.OwnerCharacter = this.RenderComponent.GetOwner(), this.CharacterInteraction = void 0, this.PossCharacter(this.RenderComponent.InteractionConfig), this.OnInitSuccess()
+        super.Start(), this.OwnerCharacter = this.RenderComponent.GetOwner(), this.CharacterInteraction =
+            void 0, this.PossCharacter(this.RenderComponent.InteractionConfig), this.OnInitSuccess()
     }
     Update() {
         this.CharacterInteraction && this.CharacterInteraction.Update(this.GetDeltaTime())
@@ -23,7 +24,8 @@ class CharSceneInteraction extends CharRenderBase_1.CharRenderBase {
         return void 0 !== this.CharacterInteraction
     }
     PossCharacter(e, t = 1) {
-        e && this.OwnerCharacter && (this.CharacterInteraction = new SceneCharacterInteraction_1.default, this.CharacterInteraction.Start(this.OwnerCharacter, e, t))
+        e && this.OwnerCharacter && (this.CharacterInteraction = new SceneCharacterInteraction_1.default, this
+            .CharacterInteraction.Start(this.OwnerCharacter, e, t))
     }
     UnpossCharacter() {
         this.CharacterInteraction && (this.CharacterInteraction.Destroy(), this.CharacterInteraction = void 0)
@@ -35,7 +37,8 @@ class CharSceneInteraction extends CharRenderBase_1.CharRenderBase {
         return "CharSceneInteraction"
     }
     GetInWater(e) {
-        return !!this.CharacterInteraction && this.CharacterInteraction.GetInWater() && this.CharacterInteraction.GetWaterDepth() > e
+        return !!this.CharacterInteraction && this.CharacterInteraction.GetInWater() && this
+            .CharacterInteraction.GetWaterDepth() > e
     }
     GetWaterHitLocationZ() {
         return this.CharacterInteraction ? this.CharacterInteraction.GetWaterHitLocationZ() : 0
@@ -44,7 +47,8 @@ class CharSceneInteraction extends CharRenderBase_1.CharRenderBase {
         return !!this.CharacterInteraction && this.CharacterInteraction.GetInAudioShr()
     }
     GetAudioShrTag() {
-        return this.CharacterInteraction ? this.CharacterInteraction.GetAudioShrTag() : FNameUtil_1.FNameUtil.NONE
+        return this.CharacterInteraction ? this.CharacterInteraction.GetAudioShrTag() : FNameUtil_1.FNameUtil
+            .NONE
     }
 }
 exports.CharSceneInteraction = CharSceneInteraction;

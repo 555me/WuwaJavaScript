@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbPosAndRot = void 0;
 class FbPosAndRot {
     constructor(t) {
-        this.FbDataInternal = t, this.Luh = !1, this.Auh = 0, this.xuh = !1, this.Ruh = 0, this.wuh = !1, this.Puh = 0, this.Uuh = !1, this.Duh = 0, this.L7_ = !1, this.w7_ = 0, this.R7_ = !1, this.A7_ = 0
+        this.FbDataInternal = t, this.Luh = !1, this.Auh = 0, this.xuh = !1, this.Ruh = 0, this.wuh = !1, this.Puh =
+            0, this.Uuh = !1, this.Duh = 0, this.L7_ = !1, this.w7_ = 0, this.R7_ = !1, this.A7_ = 0
     }
     static Create(t) {
         if (t) return new FbPosAndRot(t)

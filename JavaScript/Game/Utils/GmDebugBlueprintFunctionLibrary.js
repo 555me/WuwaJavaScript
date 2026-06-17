@@ -12,47 +12,62 @@ const puerts_1 = require("puerts"),
 class GmDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     Constructor() {}
     static TsRunGm(e) {
-        ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()?.RunGm(e)
+        ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()
+            ?.RunGm(e)
     }
     static TsGetGmIsOpen() {
-        return ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()?.GetGmIsOpen()
+        return ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()
+            ?.GetGmIsOpen()
     }
     static TsGmGetEntityActorByChildActor(e) {
-        return ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()?.GmGetEntityActorByChildActor(e)
+        return ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()
+            ?.GmGetEntityActorByChildActor(e)
     }
     static TsGmGetEntityPbDataIdByChildActor(e) {
-        return ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()?.GmGetEntityPbDataIdByChildActor(e)
+        return ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()
+            ?.GmGetEntityPbDataIdByChildActor(e)
     }
     static TsGmShowEntityViewByPbDataId(e) {
-        ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()?.GmShowEntityViewByPbDataId(e)
+        ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()
+            ?.GmShowEntityViewByPbDataId(e)
     }
     static TsGmGetIsGameCommandServiceRunning() {
-        return ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()?.GmGetIsGameCommandServiceRunning()
+        return ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()
+            ?.GmGetIsGameCommandServiceRunning()
     }
     static TsGmStartGameCommandService(e) {
-        ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()?.GmStartGameCommandService(e)
+        ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()
+            ?.GmStartGameCommandService(e)
     }
     static TsGmStopGameCommandService() {
-        ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()?.GmStopGameCommandService()
+        ModelManager_1.ModelManager.SundryModel.GetGmUniverseEditorFunctionLib()
+            ?.GmStopGameCommandService()
     }
     static OpenWbpDebugWin() {
-        var e = ResourceSystem_1.ResourceSystem.Load("/Game/NotInFinalPackage/DebugWin/WBP_DebugWin.WBP_DebugWin_C", UE.Class, "Debug");
-        UE.UMGManager.CreateWidget(GlobalData_1.GlobalData.World.GetWorld(), e).AddToViewport()
+        var e = ResourceSystem_1.ResourceSystem.Load(
+            "/Game/NotInFinalPackage/DebugWin/WBP_DebugWin.WBP_DebugWin_C", UE.Class, "Debug");
+        UE.UMGManager.CreateWidget(GlobalData_1.GlobalData.World.GetWorld(), e)
+            .AddToViewport()
     }
     static TsCheatInputRequest(e) {
-        ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()?.CheatInputRequest(e)
+        ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()
+            ?.CheatInputRequest(e)
     }
     static TsGetAoeDestroyEnemyActivated() {
-        return ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()?.GetAoeDestroyEnemyActivated()
+        return ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()
+            ?.GetAoeDestroyEnemyActivated()
     }
     static TsSetAoeDestroyEnemyActivated(e) {
-        ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()?.SetAoeDestroyEnemyActivated(e)
+        ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()
+            ?.SetAoeDestroyEnemyActivated(e)
     }
     static TsGetAoeDestroyEnemyRange() {
-        return ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()?.GetAoeDestroyEnemyRange()
+        return ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()
+            ?.GetAoeDestroyEnemyRange()
     }
     static TsSetAoeDestroyEnemyRange(e) {
-        ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()?.SetAoeDestroyEnemyRange(e)
+        ModelManager_1.ModelManager.SundryModel.GetGmBlueprintFunctionLib()
+            ?.SetAoeDestroyEnemyRange(e)
     }
     static TsGmLoadFightDt(e) {
         FightDebugUtil_1.FightDebugUtil.LoadFightDtDebug(e)
@@ -61,7 +76,11 @@ class GmDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         FightDebugUtil_1.FightDebugUtil.SetFightDtTypeForDebug(e)
     }
     static TsTestLifePoint(e, t, a, r, n, o) {
-        ModelManager_1.ModelManager.LifePointModel.AnimParam.MaxTime = e, ModelManager_1.ModelManager.LifePointModel.AnimParam.AccelerationRes = t, ModelManager_1.ModelManager.LifePointModel.AnimParam.MinInterval = a, ModelManager_1.ModelManager.LifePointModel.AnimParam.GridMinRate = r, ModelManager_1.ModelManager.LifePointModel.AnimParam.GridMaxRate = n, ModelManager_1.ModelManager.LifePointModel.AnimParam.GridAccelerationTime = o
+        ModelManager_1.ModelManager.LifePointModel.AnimParam.MaxTime = e, ModelManager_1.ModelManager
+            .LifePointModel.AnimParam.AccelerationRes = t, ModelManager_1.ModelManager.LifePointModel.AnimParam
+            .MinInterval = a, ModelManager_1.ModelManager.LifePointModel.AnimParam.GridMinRate = r,
+            ModelManager_1.ModelManager.LifePointModel.AnimParam.GridMaxRate = n, ModelManager_1.ModelManager
+            .LifePointModel.AnimParam.GridAccelerationTime = o
     }
     static InitLevelRangeDebugData() {
         ControllerHolder_1.ControllerHolder.LevelRangeDebugDrawController.InitData()
@@ -71,7 +90,8 @@ class GmDebugBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetLevelRangeDebugData(e, t, a, r, n) {
         e = ModelManager_1.ModelManager.LevelRangeDebugDrawModel.DrawDataMap?.get(e);
-        e && ((0, puerts_1.$set)(t, e.Enable), t = e.LinearColor) && ((0, puerts_1.$set)(a, t.R), (0, puerts_1.$set)(r, t.G), (0, puerts_1.$set)(n, t.B))
+        e && ((0, puerts_1.$set)(t, e.Enable), t = e.LinearColor) && ((0, puerts_1.$set)(a, t.R), (0, puerts_1
+            .$set)(r, t.G), (0, puerts_1.$set)(n, t.B))
     }
     static SetLevelRangeDebugMode(e) {
         ControllerHolder_1.ControllerHolder.LevelRangeDebugDrawController.SetDrawMode(e)

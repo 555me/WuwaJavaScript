@@ -13,7 +13,8 @@ class CollectionTypeItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         ]
     }
     Refresh(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), this.SetSpriteByPath(e.Icon, this.GetSprite(1), !1)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), this.SetSpriteByPath(e.Icon, this
+            .GetSprite(1), !1)
     }
 }
 exports.CollectionTypeItem = CollectionTypeItem;

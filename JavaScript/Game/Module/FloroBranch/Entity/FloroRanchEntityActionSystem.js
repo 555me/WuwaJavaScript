@@ -28,18 +28,38 @@ const Log_1 = require("../../../../Core/Common/Log"),
 class FloroRanchEntityActionSystem {
     static async DayStart(a) {
         var t;
-        this.o3u() && ((t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetGamePlayView()).SetMaskPanelActive(!0), ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnDayStart(a), this.vxu = new FloroRanchDayStartActionData_1.FloroRanchDayStartAction(a), await this.vxu.ExecuteAction(), this.vxu = void 0, await ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Wait(FloroRanchDefine_1.FLORO_RANCH_DAY_START_TASK_WAIT_TIME), t.SetMaskPanelActive(!1))
+        this.o3u() && ((t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetGamePlayView())
+            .SetMaskPanelActive(!0), ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnDayStart(a), this
+            .vxu = new FloroRanchDayStartActionData_1.FloroRanchDayStartAction(a), await this.vxu
+            .ExecuteAction(), this.vxu = void 0, await ModelManager_1.ModelManager.FloroRanchGamePlayModel
+            .FloroRanchTimerSystem.Wait(FloroRanchDefine_1.FLORO_RANCH_DAY_START_TASK_WAIT_TIME), t
+            .SetMaskPanelActive(!1))
     }
     static async ExecuteActionList(a) {
         var t, o;
-        this.o3u() && ((t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetGamePlayView()).SetMaskPanelActive(!0), o = new FloroRanchGroupActionData_1.FloroRanchGroupActionData, (this.vxu = o).InitActionData(a), await o.ExecuteAction(), this.vxu = void 0, await ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Wait(FloroRanchDefine_1.FLORO_RANCH_DAY_ACTION_WAIT_TIME), t.SetMaskPanelActive(!1))
+        this.o3u() && ((t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetGamePlayView())
+            .SetMaskPanelActive(!0), o = new FloroRanchGroupActionData_1.FloroRanchGroupActionData, (this.vxu =
+                o)
+            .InitActionData(a), await o.ExecuteAction(), this.vxu = void 0, await ModelManager_1.ModelManager
+            .FloroRanchGamePlayModel.FloroRanchTimerSystem.Wait(FloroRanchDefine_1
+                .FLORO_RANCH_DAY_ACTION_WAIT_TIME), t.SetMaskPanelActive(!1))
     }
     static async ExecuteWageSettleAction(a) {
         var t;
-        this.o3u() && ((t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetGamePlayView()).SetMaskPanelActive(!0), this.vxu = new FloroRanchWageSettleAction_1.FloroRanchWageSettleAction(a), await this.vxu.ExecuteAction(), this.vxu = void 0, a = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetWageSettleWaitTime() + ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetBezierCurveTime() + ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetPopupRewardStayTime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FloroRanchGamePlay", 78, "ExecuteWageSettleAction 等待时间", ["speed", ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetTimeDilation()], ["waitTime", a]), await ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Wait(a), t.SetMaskPanelActive(!1))
+        this.o3u() && ((t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetGamePlayView())
+            .SetMaskPanelActive(!0), this.vxu = new FloroRanchWageSettleAction_1.FloroRanchWageSettleAction(a),
+            await this.vxu.ExecuteAction(), this.vxu = void 0, a = ModelManager_1.ModelManager
+            .FloroRanchGamePlayModel.GetWageSettleWaitTime() + ModelManager_1.ModelManager
+            .FloroRanchGamePlayModel.GetBezierCurveTime() + ModelManager_1.ModelManager.FloroRanchGamePlayModel
+            .GetPopupRewardStayTime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FloroRanchGamePlay", 78,
+                "ExecuteWageSettleAction 等待时间", ["speed", ModelManager_1.ModelManager.FloroRanchGamePlayModel
+                    .GetTimeDilation()
+                ], ["waitTime", a]), await ModelManager_1.ModelManager.FloroRanchGamePlayModel
+            .FloroRanchTimerSystem.Wait(a), t.SetMaskPanelActive(!1))
     }
     static o3u() {
-        return !this.vxu || (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchEntityActionSystem ExecuteActionList 正在执行"), !1)
+        return !this.vxu || (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58,
+            "FloroRanchEntityActionSystem ExecuteActionList 正在执行"), !1)
     }
     static Pause() {
         this.vxu && this.vxu.Pause()
@@ -81,7 +101,9 @@ class FloroRanchEntityActionSystem {
             case Protocol_1.Aki.Protocol.kSu.bc0:
                 return new FloroRanchSelfDefineValueActionData_1.FloroRanchSelfDefineValueActionData(a);
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchEntityActionSystem CreateActionData 未知的行为类型:" + a.ASu), new FloroRanchActionBase_1.FloroRanchActionDataBase(a)
+                return Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58,
+                        "FloroRanchEntityActionSystem CreateActionData 未知的行为类型:" + a.ASu),
+                    new FloroRanchActionBase_1.FloroRanchActionDataBase(a)
         }
     }
     static DayEnd() {
@@ -96,11 +118,15 @@ class FloroRanchEntityActionSystem {
     static async AddEntity(a) {
         var a = ModelManager_1.ModelManager.FloroRanchGamePlayModel.AddEntity(a),
             t = a.GetUiItemComponent();
-        t && 0 <= a.CheckGetComponent(0).Point && await t.PlayShowAnim()
+        t && 0 <= a.CheckGetComponent(0)
+            .Point && await t.PlayShowAnim()
     }
     static async RemoveEntity(a) {
         var t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(a);
-        t ? (ModelManager_1.ModelManager.FloroRanchGamePlayModel.RemoveOwnEntityData(t), (t = t.GetUiItemComponent()) && await t.PlayHideAnim()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanchEntityActionSystem RemoveEntity 实体不存在", ["entityId", a])
+        t ? (ModelManager_1.ModelManager.FloroRanchGamePlayModel.RemoveOwnEntityData(t), (t = t
+        .GetUiItemComponent()) && await t.PlayHideAnim()) : Log_1.Log.CheckError() && Log_1.Log.Error(
+            "FloroRanchGamePlay", 78, "FloroRanchEntityActionSystem RemoveEntity 实体不存在", ["entityId", a])
     }
-}(exports.FloroRanchEntityActionSystem = FloroRanchEntityActionSystem).vxu = void 0;
+}(exports.FloroRanchEntityActionSystem = FloroRanchEntityActionSystem)
+.vxu = void 0;
 //# sourceMappingURL=FloroRanchEntityActionSystem.js.map

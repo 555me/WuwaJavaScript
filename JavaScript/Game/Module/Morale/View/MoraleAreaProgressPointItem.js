@@ -17,7 +17,8 @@ class MoraleAreaProgressPointItem extends GridProxyAbstract_1.GridProxyAbstract 
         this.ItemData = r, this.SetUiProgressByScore(r.StartScore)
     }
     hiu(r) {
-        this.GetItem(0)?.SetUIActive(r)
+        this.GetItem(0)
+            ?.SetUIActive(r)
     }
     SetUiProgressByScore(r) {
         r = r >= this.ItemData.TargetScore;

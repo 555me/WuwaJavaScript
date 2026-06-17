@@ -9,7 +9,8 @@ const cpp_1 = require("cpp"),
     Info_1 = require("./Info"),
     LogCaptureController_1 = require("./LogCaptureController"),
     Time_1 = require("./Time"),
-    levelTrace = (cpp_1.KuroApplication.IsBuildShipping() && (cpp_1.KuroLoggingLibrary.RegisterTerminateDelegate(), cpp_1.KuroLoggingLibrary.PromoteGlobalLogVerbosity(4)), {
+    levelTrace = (cpp_1.KuroApplication.IsBuildShipping() && (cpp_1.KuroLoggingLibrary.RegisterTerminateDelegate(),
+        cpp_1.KuroLoggingLibrary.PromoteGlobalLogVerbosity(4)), {
         [0]: !0,
         1: !1,
         2: !1,
@@ -33,7 +34,8 @@ class Log {
     }
     static Initialize() {}
     static InitStat(r) {
-        this.A8 = r.Create("Log.Print"), this.P8 = r.Create("Log.GetStack"), this.x8 = r.Create("Log.GetTSStack"), this.w8 = r.Create("Log.GetBpStack")
+        this.A8 = r.Create("Log.Print"), this.P8 = r.Create("Log.GetStack"), this.x8 = r.Create("Log.GetTSStack"),
+            this.w8 = r.Create("Log.GetBpStack")
     }
     static SetLevel(r) {
         Log.B8 = r
@@ -81,7 +83,10 @@ class Log {
                     }
                 }
                 let o = void 0;
-                (o = a ? Log.N8(L, L ? 0 : DEFAULT_SKIP_INDEX) : o) && (r = (r += "\n") + o), Log.Delegate?.(Log.o6, t, e, i, g, u, o), logProxy[t](r), Info_1.Info.IsBuildDevelopmentOrDebug && LogCaptureController_1.LogCaptureController.RegisterCapture[t] && LogCaptureController_1.LogCaptureController.LogCapture(t, e, i, r, o ?? ""), Log.A8?.Stop()
+                (o = a ? Log.N8(L, L ? 0 : DEFAULT_SKIP_INDEX) : o) && (r = (r += "\n") + o), Log.Delegate?.(Log.o6,
+                        t, e, i, g, u, o), logProxy[t](r), Info_1.Info.IsBuildDevelopmentOrDebug &&
+                    LogCaptureController_1.LogCaptureController.RegisterCapture[t] && LogCaptureController_1
+                    .LogCaptureController.LogCapture(t, e, i, r, o ?? ""), Log.A8?.Stop()
             }
         }
     }
@@ -94,7 +99,9 @@ class Log {
         try {
             this.xau(), o = Log.DHa(r)
         } catch (r) {
-            r instanceof Error ? Log.CheckError() && Log.ErrorWithStack("Log", 1, "Log 序列化异常", r, ["error", r.message]) : Log.CheckError() && Log.Error("Log", 1, "Log 序列化异常", ["error", r])
+            r instanceof Error ? Log.CheckError() && Log.ErrorWithStack("Log", 1, "Log 序列化异常", r, ["error", r
+                .message
+            ]) : Log.CheckError() && Log.Error("Log", 1, "Log 序列化异常", ["error", r])
         } finally {
             this.xau()
         }
@@ -105,31 +112,39 @@ class Log {
             if (Log.Uau.has(r)) return "[Circular]";
             Log.Uau.add(r)
         }
-        return JSON.stringify(r, Log.RHa).replace(/"/g, "")
+        return JSON.stringify(r, Log.RHa)
+            .replace(/"/g, "")
     }
     static xau() {
         Log.Uau.clear(), Log.Dau.clear()
     }
     static G8(r) {
-        return void 0 === r ? "undefined" : null === r ? "null" : "string" == typeof r ? r : Log.k8 && "object" == typeof r ? Log.O8(r) ?? "" : r.toString()
+        return void 0 === r ? "undefined" : null === r ? "null" : "string" == typeof r ? r : Log.k8 && "object" ==
+            typeof r ? Log.O8(r) ?? "" : r.toString()
     }
     static N8(e, i) {
         Log.P8?.Start();
         var r = Error.prepareStackTrace;
         Error.prepareStackTrace = Log.F8;
         let g = void 0;
-        if (e ? g = e.stack : (Error.captureStackTrace(Log.V8, Log.N8), g = Log.V8.stack, Log.V8.stack = void 0), Error.prepareStackTrace = r, g && Array.isArray(g)) {
+        if (e ? g = e.stack : (Error.captureStackTrace(Log.V8, Log.N8), g = Log.V8.stack, Log.V8.stack = void 0),
+            Error.prepareStackTrace = r, g && Array.isArray(g)) {
             let o = "",
                 t = "";
             for (let r = i; r < g.length; ++r) {
                 var n, a, L, c, u = g[r];
-                u && (n = ((n = u.getTypeName()) ? n + "." : "") + (u.getFunctionName() ?? ""), c = u.getFileName() ?? void 0, a = u.getLineNumber() ?? -1, u = u.getColumnNumber() ?? -1, L = Log.H8(c, "JavaScript", 1), o += `	${n} (${L}:${a}:${u})
-`, puerts_1.convertSourceMap) && c && 0 !== c.length && (Log.x8?.Start(), L = (0, puerts_1.convertSourceMap)(c + ".map", a, u), Log.x8?.Stop(), L ? (c = Log.H8(L.source, "Src", 1), t += `	${n} (${c}:${L.line}:${L.column})
+                u && (n = ((n = u.getTypeName()) ? n + "." : "") + (u.getFunctionName() ?? ""), c = u
+                .getFileName() ?? void 0, a = u.getLineNumber() ?? -1, u = u.getColumnNumber() ?? -1, L = Log
+                    .H8(c, "JavaScript", 1), o += `	${n} (${L}:${a}:${u})
+`, puerts_1.convertSourceMap) && c && 0 !== c.length && (Log.x8?.Start(), L = (0, puerts_1.convertSourceMap)(c +
+                    ".map", a, u), Log.x8?.Stop(), L ? (c = Log.H8(L.source, "Src", 1), t += `	${n} (${c}:${L.line}:${L.column})
 `) : t += "\tconvert source map fail\n")
             }
             let r = `JS 堆栈${Log.U8}:
 `;
-            return r += o, 0 < t.length && (r = (r += "TS 堆栈:a\n") + t), UE.KuroStaticLibrary.GetBlueprintCallstack && (Log.w8?.Start(), e = UE.KuroStaticLibrary.GetBlueprintCallstack(), Log.w8?.Stop(), e) && 0 < e.length && (r = r + "BP 堆栈:\n" + e), Log.P8?.Stop(), r
+            return r += o, 0 < t.length && (r = (r += "TS 堆栈:a\n") + t), UE.KuroStaticLibrary
+                .GetBlueprintCallstack && (Log.w8?.Start(), e = UE.KuroStaticLibrary.GetBlueprintCallstack(), Log.w8
+                    ?.Stop(), e) && 0 < e.length && (r = r + "BP 堆栈:\n" + e), Log.P8?.Stop(), r
         }
         Log.P8?.Stop()
     }
@@ -151,7 +166,9 @@ function asyncWithLogDecorator(g, n, a) {
                 var o = await e.call(this, ...r);
                 return Log.CheckInfo() && Log.Info(g, n, a + " 执行完成 " + t), o
             } catch (r) {
-                throw r instanceof Error ? (Log.CheckError() && Log.ErrorWithStack(g, n, a + " 执行异常", r, ["error", r.message]), r) : (Log.CheckError() && Log.Error(g, n, a + " 执行异常", ["error", r]), new Error(a))
+                throw r instanceof Error ? (Log.CheckError() && Log.ErrorWithStack(g, n, a + " 执行异常", r, [
+                    "error", r.message
+                ]), r) : (Log.CheckError() && Log.Error(g, n, a + " 执行异常", ["error", r]), new Error(a))
             }
         }
         return Object.defineProperty(i, "name", {
@@ -173,7 +190,9 @@ function logDecorator(g, n, a) {
                 var t = i.apply(this, r);
                 return Log.CheckInfo() && Log.Info(g, n, a + " 执行完成 " + o), t
             } catch (r) {
-                throw r instanceof Error ? (Log.CheckError() && Log.ErrorWithStack(g, n, a + " 执行异常", r, ["error", r.message]), r) : (Log.CheckError() && Log.Error(g, n, a + " 执行异常", ["error", r]), new Error(a))
+                throw r instanceof Error ? (Log.CheckError() && Log.ErrorWithStack(g, n, a + " 执行异常", r, ["error", r
+                    .message
+                ]), r) : (Log.CheckError() && Log.Error(g, n, a + " 执行异常", ["error", r]), new Error(a))
             }
         }
         return Object.defineProperty(t, "name", {
@@ -182,57 +201,61 @@ function logDecorator(g, n, a) {
             configurable: !0
         }), o.value = t, o
     }
-}(exports.Log = Log).B8 = 3, Log.k8 = !0, Log.q8 = !1, Log.o6 = 0, Log.Delegate = void 0, Log.A8 = void 0, Log.P8 = void 0, Log.x8 = void 0, Log.w8 = void 0, Log.Uau = new Set, Log.Dau = new Set, Log.U8 = "", Log.RHa = (r, t) => {
-    if (void 0 === t) return "undefined";
-    switch (typeof t) {
-        case "bigint":
-            return t.toString() + "n";
-        case "function":
-            return t.toString();
-        case "object":
-            if (null === t) return "null";
-            if (Log.Dau.has(t)) return "[Circular]";
-            Log.Dau.add(t);
-            var o = t;
-            if ("function" == typeof o.ToString) return o.ToString();
-            o = t.__proto__;
-            if (!(t instanceof Array && o.toString === Array.prototype.toString)) {
-                if (o.toString !== Object.prototype.toString) return t.toString();
-                if (t instanceof Set) {
-                    let r = "Set(";
-                    for (const i of t) 0 < r.length && (r += ","), r += Log.DHa(i);
-                    return r += ")"
-                }
-                if (t instanceof Map) {
-                    let r = "Map(";
-                    for (const g of t) 0 < r.length && (r += ","), r += `[${Log.DHa(g[0])}, ${Log.DHa(g[1])}]`;
-                    return r += ")"
-                }
-                if (t instanceof UE.TMap) {
-                    let o = "";
-                    for (let r = 0; r < t.Num(); r++) {
-                        0 === o.length ? o += "TMap(" : o += ",";
-                        var e = t.GetKey(r);
-                        o += `[${Log.DHa(e)}, ${Log.DHa(t.Get(e))}]`
+}(exports.Log = Log)
+.B8 = 3, Log.k8 = !0, Log.q8 = !1, Log.o6 = 0, Log.Delegate = void 0, Log.A8 = void 0, Log.P8 = void 0, Log.x8 = void 0,
+    Log.w8 = void 0, Log.Uau = new Set, Log.Dau = new Set, Log.U8 = "", Log.RHa = (r, t) => {
+        if (void 0 === t) return "undefined";
+        switch (typeof t) {
+            case "bigint":
+                return t.toString() + "n";
+            case "function":
+                return t.toString();
+            case "object":
+                if (null === t) return "null";
+                if (Log.Dau.has(t)) return "[Circular]";
+                Log.Dau.add(t);
+                var o = t;
+                if ("function" == typeof o.ToString) return o.ToString();
+                o = t.__proto__;
+                if (!(t instanceof Array && o.toString === Array.prototype.toString)) {
+                    if (o.toString !== Object.prototype.toString) return t.toString();
+                    if (t instanceof Set) {
+                        let r = "Set(";
+                        for (const i of t) 0 < r.length && (r += ","), r += Log.DHa(i);
+                        return r += ")"
                     }
-                    return o += ")"
+                    if (t instanceof Map) {
+                        let r = "Map(";
+                        for (const g of t) 0 < r.length && (r += ","), r += `[${Log.DHa(g[0])}, ${Log.DHa(g[1])}]`;
+                        return r += ")"
+                    }
+                    if (t instanceof UE.TMap) {
+                        let o = "";
+                        for (let r = 0; r < t.Num(); r++) {
+                            0 === o.length ? o += "TMap(" : o += ",";
+                            var e = t.GetKey(r);
+                            o += `[${Log.DHa(e)}, ${Log.DHa(t.Get(e))}]`
+                        }
+                        return o += ")"
+                    }
+                    if (t instanceof UE.TArray) {
+                        let o = "";
+                        for (let r = 0; r < t.Num(); r++) 0 === o.length ? o += "TArray(" : o += ",", o +=
+                            `[${Log.DHa(t.Get(r))}]`;
+                        return o += ")"
+                    }
+                    if (t instanceof UE.TSet) {
+                        let o = "";
+                        for (let r = 0; r < t.Num(); r++) 0 === o.length ? o += "TSet(" : o += ",", o +=
+                            `[${Log.DHa(t.Get(r))}]`;
+                        return o += ")"
+                    }
                 }
-                if (t instanceof UE.TArray) {
-                    let o = "";
-                    for (let r = 0; r < t.Num(); r++) 0 === o.length ? o += "TArray(" : o += ",", o += `[${Log.DHa(t.Get(r))}]`;
-                    return o += ")"
-                }
-                if (t instanceof UE.TSet) {
-                    let o = "";
-                    for (let r = 0; r < t.Num(); r++) 0 === o.length ? o += "TSet(" : o += ",", o += `[${Log.DHa(t.Get(r))}]`;
-                    return o += ")"
-                }
-            }
-            return t;
-        default:
-            return t
-    }
-}, Log.F8 = (r, o) => o, Log.V8 = {
-    stack: void 0
-}, exports.asyncWithLogDecorator = asyncWithLogDecorator, exports.logDecorator = logDecorator;
+                return t;
+            default:
+                return t
+        }
+    }, Log.F8 = (r, o) => o, Log.V8 = {
+        stack: void 0
+    }, exports.asyncWithLogDecorator = asyncWithLogDecorator, exports.logDecorator = logDecorator;
 //# sourceMappingURL=Log.js.map

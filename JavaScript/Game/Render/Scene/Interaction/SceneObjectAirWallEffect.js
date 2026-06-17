@@ -17,13 +17,19 @@ const puerts_1 = require("puerts"),
     RADIUS = 1;
 class SceneObjectAirWallEffect {
     constructor() {
-        this.ActorToAttach = void 0, this.IsReady = !1, this.IsEnabled = !1, this.BKs = Vector_1.Vector.Create(), this.wKs = Vector_1.Vector.Create(), this.bsr = void 0
+        this.ActorToAttach = void 0, this.IsReady = !1, this.IsEnabled = !1, this.BKs = Vector_1.Vector.Create(),
+            this.wKs = Vector_1.Vector.Create(), this.bsr = void 0
     }
     koe() {
         var e = UE.NewObject(UE.TraceSphereElement.StaticClass()),
-            t = (e.WorldContextObject = GlobalData_1.GlobalData.World, e.bIsSingle = !1, e.bIgnoreSelf = !0, e.Radius = RADIUS, UE.NewArray(UE.BuiltinByte)),
-            t = (t.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), t.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet), (0, puerts_1.$ref)(t));
-        e.SetObjectTypesQuery(t), EffectGlobal_1.EffectGlobal.SceneObjectAirWallEffectShowDebugTrace && (e.DrawTime = 5, e.SetDrawDebugTrace(2), TraceElementCommon_1.TraceElementCommon.SetTraceColor(e, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(e, ColorUtils_1.ColorUtils.LinearRed)), this.bsr = e
+            t = (e.WorldContextObject = GlobalData_1.GlobalData.World, e.bIsSingle = !1, e.bIgnoreSelf = !0, e
+                .Radius = RADIUS, UE.NewArray(UE.BuiltinByte)),
+            t = (t.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), t.Add(QueryTypeDefine_1
+                .KuroObjectTypeQuery.WorldStaticIgnoreBullet), (0, puerts_1.$ref)(t));
+        e.SetObjectTypesQuery(t), EffectGlobal_1.EffectGlobal.SceneObjectAirWallEffectShowDebugTrace && (e
+            .DrawTime = 5, e.SetDrawDebugTrace(2), TraceElementCommon_1.TraceElementCommon.SetTraceColor(e,
+                ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(
+                e, ColorUtils_1.ColorUtils.LinearRed)), this.bsr = e
     }
     GetActorLocation() {
         this.wKs.FromUeVector(this.ActorToAttach.D_K2_GetComponentLocation())
@@ -41,13 +47,19 @@ class SceneObjectAirWallEffect {
         if (this.IsEnabled && this.ActorToAttach?.IsValid()) {
             this.GetActorLocation();
             var t = this.bsr,
-                r = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, this.BKs), TraceElementCommon_1.TraceElementCommon.SetEndLocation(t, this.wKs), TraceElementCommon_1.TraceElementCommon.SphereTrace(t, PROFILE_KEY));
+                r = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, this.BKs), TraceElementCommon_1
+                    .TraceElementCommon.SetEndLocation(t, this.wKs), TraceElementCommon_1.TraceElementCommon
+                    .SphereTrace(t, PROFILE_KEY));
             const n = t.HitResult;
             if (r && n?.bBlockingHit) {
                 const n = t.HitResult;
                 var o = n.GetHitCount();
                 for (let e = 0; e < o; e++) {
-                    var i, l, s = n.Actors.Get(e); - 1 !== s.Tags.FindIndex(RefCompAirWallController_1.AIR_WALL) && (i = Vector_1.Vector.Create(), TraceElementCommon_1.TraceElementCommon.GetImpactPoint(n, e, i), l = Vector_1.Vector.Create(), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(n, e, l), EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.BulletHitAirWall, s, i, l))
+                    var i, l, s = n.Actors.Get(e); - 1 !== s.Tags.FindIndex(RefCompAirWallController_1.AIR_WALL) &&
+                        (i = Vector_1.Vector.Create(), TraceElementCommon_1.TraceElementCommon.GetImpactPoint(n, e,
+                                i), l = Vector_1.Vector.Create(), TraceElementCommon_1.TraceElementCommon
+                            .GetImpactNormal(n, e, l), EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1
+                                .EEventName.BulletHitAirWall, s, i, l))
                 }
             }
             this.BKs.DeepCopy(this.wKs)

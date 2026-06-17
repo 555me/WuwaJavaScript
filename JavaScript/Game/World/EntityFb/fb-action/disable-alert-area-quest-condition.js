@@ -11,10 +11,13 @@ class DisableAlertAreaQuestCondition {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsDisableAlertAreaQuestCondition(t, e) {
-        return (e || new DisableAlertAreaQuestCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new DisableAlertAreaQuestCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDisableAlertAreaQuestCondition(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DisableAlertAreaQuestCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new DisableAlertAreaQuestCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class DisableAlertAreaQuestCondition {
         return t.endObject()
     }
     static createDisableAlertAreaQuestCondition(t, e, i) {
-        return DisableAlertAreaQuestCondition.startDisableAlertAreaQuestCondition(t), DisableAlertAreaQuestCondition.addType(t, e), DisableAlertAreaQuestCondition.addRelatedQuestId(t, i), DisableAlertAreaQuestCondition.endDisableAlertAreaQuestCondition(t)
+        return DisableAlertAreaQuestCondition.startDisableAlertAreaQuestCondition(t), DisableAlertAreaQuestCondition
+            .addType(t, e), DisableAlertAreaQuestCondition.addRelatedQuestId(t, i), DisableAlertAreaQuestCondition
+            .endDisableAlertAreaQuestCondition(t)
     }
 }
 exports.DisableAlertAreaQuestCondition = DisableAlertAreaQuestCondition;

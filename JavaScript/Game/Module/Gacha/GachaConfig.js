@@ -7,7 +7,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     ElementInfoById_1 = require("../../../Core/Define/ConfigQuery/ElementInfoById"),
     GachaAll_1 = require("../../../Core/Define/ConfigQuery/GachaAll"),
     GachaById_1 = require("../../../Core/Define/ConfigQuery/GachaById"),
-    GachaEffectConfigByTimesAndQuality_1 = require("../../../Core/Define/ConfigQuery/GachaEffectConfigByTimesAndQuality"),
+    GachaEffectConfigByTimesAndQuality_1 = require(
+        "../../../Core/Define/ConfigQuery/GachaEffectConfigByTimesAndQuality"),
     GachaPoolById_1 = require("../../../Core/Define/ConfigQuery/GachaPoolById"),
     GachaSequenceConfigById_1 = require("../../../Core/Define/ConfigQuery/GachaSequenceConfigById"),
     GachaTextureInfoById_1 = require("../../../Core/Define/ConfigQuery/GachaTextureInfoById"),
@@ -53,14 +54,17 @@ class GachaConfig extends ConfigBase_1.ConfigBase {
     }
     GetTextIdByType(e) {
         var a = GachaDefine_1.textKeyMap[e];
-        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 8, "无法找到此奖品的文本Id", ["awardType", e]), TextById_1.configTextById.GetConfig(a).TextContent
+        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 8, "无法找到此奖品的文本Id", ["awardType", e]),
+            TextById_1.configTextById.GetConfig(a)
+            .TextContent
     }
     GetRoleQualityConfig(e) {
         return RoleQualityInfoById_1.configRoleQualityInfoById.GetConfig(e)
     }
     GetRoleInfoById(e) {
         var a = ConfigManager_1.ConfigManager.InventoryConfig;
-        if (1 === a.GetItemDataTypeByConfigId(e)) return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
+        if (1 === a.GetItemDataTypeByConfigId(e)) return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(
+            e);
         a = a.GetItemConfigData(e);
         if (a) {
             e = a.Parameters?.get(GachaDefine_1.ROLE_FUNCTION_ITEM);
@@ -68,7 +72,8 @@ class GachaConfig extends ConfigBase_1.ConfigBase {
         }
     }
     GetGachaPoolNameId(e) {
-        return this.GetGachaViewInfo(e)?.SummaryTitle
+        return this.GetGachaViewInfo(e)
+            ?.SummaryTitle
     }
     GetGachaViewType(e) {
         var a = this.GetGachaViewInfo(e);
@@ -84,10 +89,12 @@ class GachaConfig extends ConfigBase_1.ConfigBase {
         return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "抽卡贴图信息表没有配置", ["itemId", e]), a
     }
     GetGachaElementTexturePath(e) {
-        return ElementInfoById_1.configElementInfoById.GetConfig(e).Icon2
+        return ElementInfoById_1.configElementInfoById.GetConfig(e)
+            .Icon2
     }
     GetGachaElementSpritePath(e) {
-        return ElementInfoById_1.configElementInfoById.GetConfig(e).GachaSpritePath
+        return ElementInfoById_1.configElementInfoById.GetConfig(e)
+            .GachaSpritePath
     }
     GetGachaSequenceConfigById(e) {
         return GachaSequenceConfigById_1.configGachaSequenceConfigById.GetConfig(e)

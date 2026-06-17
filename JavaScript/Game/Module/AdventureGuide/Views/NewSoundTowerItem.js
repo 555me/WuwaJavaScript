@@ -35,16 +35,25 @@ class NewSoundTowerItem extends UiPanelBase_1.UiPanelBase {
     }
     RV_(e) {
         var t;
-        e.DetectRecordData.IsLock || (e = ModelManager_1.ModelManager.TowerModel.GetMaxDifficulty(), t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetNewTowerDifficultTitle(e), this.AV_(t), t = ModelManager_1.ModelManager.TowerModel.GetDifficultyMaxStars(e), e = ModelManager_1.ModelManager.TowerModel.GetDifficultyAllStars(e), this.PV_(t + "/" + e), this.GetItem(5)?.SetUIActive(!0))
+        e.DetectRecordData.IsLock || (e = ModelManager_1.ModelManager.TowerModel.GetMaxDifficulty(), t =
+            ConfigManager_1.ConfigManager.TowerClimbConfig.GetNewTowerDifficultTitle(e), this.AV_(t), t =
+            ModelManager_1.ModelManager.TowerModel.GetDifficultyMaxStars(e), e = ModelManager_1.ModelManager
+            .TowerModel.GetDifficultyAllStars(e), this.PV_(t + "/" + e), this.GetItem(5)
+            ?.SetUIActive(!0))
     }
     wV_(e) {
-        e.DetectRecordData.IsLock || (this.AV_(ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStageSeasonName()), this.PV_(ModelManager_1.ModelManager.ShipTowerModel.GetRewardProgressText(!1)), this.GetItem(5)?.SetUIActive(!1))
+        e.DetectRecordData.IsLock || (this.AV_(ModelManager_1.ModelManager.ShipTowerModel
+                .GetCurrentStageSeasonName()), this.PV_(ModelManager_1.ModelManager.ShipTowerModel
+                .GetRewardProgressText(!1)), this.GetItem(5)
+            ?.SetUIActive(!1))
     }
     AV_(e) {
-        this.GetText(2).SetText(e)
+        this.GetText(2)
+            .SetText(e)
     }
     PV_(e) {
-        this.GetText(3).SetText(e)
+        this.GetText(3)
+            .SetText(e)
     }
 }
 exports.NewSoundTowerItem = NewSoundTowerItem;

@@ -46,7 +46,8 @@ class ConfigCommon {
         }
     }
     static GetProjectContentDir() {
-        return ConfigCommon.N9 || (ConfigCommon.N9 = "" + UE.BlueprintPathsLibrary.ProjectContentDir()), ConfigCommon.N9
+        return ConfigCommon.N9 || (ConfigCommon.N9 = "" + UE.BlueprintPathsLibrary.ProjectContentDir()),
+            ConfigCommon.N9
     }
     static InitDataStatement(o, n, t) {
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.InitDataStatement(o, n, t);
@@ -65,7 +66,8 @@ class ConfigCommon {
     }
     static GetLangStatementId(o, n, t, e = "") {
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.GetLangStatementId(o, n, t, e);
-        ConfigCommon.k9.Start(), n.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "dbName为空！请确认该配置表在拆分Db表中是否有正确配置！");
+        ConfigCommon.k9.Start(), n.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2,
+            "dbName为空！请确认该配置表在拆分Db表中是否有正确配置！");
         e = e && 0 !== e.length ? e : LanguageSystem_1.LanguageSystem.PackageLanguage, o = n + o;
         let C = ConfigCommon.F9.get(o),
             i = (C || (C = new Map, ConfigCommon.F9.set(o, C)), C.get(e));
@@ -86,7 +88,8 @@ class ConfigCommon {
         if (ConfigCommon.P7d) CommonDbConnectManager_1.CommonDbConnectManager.ClearLangAllStatementId(o, n);
         else {
             n = n + o;
-            for (const t of ConfigCommon.F9.get(n)?.values() ?? []) UE.KuroPrepareStatementLib.DestroyStatement(t);
+            for (const t of ConfigCommon.F9.get(n)
+                    ?.values() ?? []) UE.KuroPrepareStatementLib.DestroyStatement(t);
             ConfigCommon.F9.delete(n)
         }
     }
@@ -107,44 +110,63 @@ class ConfigCommon {
         return e && (t = !1, Log_1.Log.CheckError()) && Log_1.Log.Error("Config", 2, e, ...n), t
     }
     static BindBigInt(o, n, t, ...e) {
-        return ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager.BindBigInt(o, n, t, ...e) : (ConfigCommon.V9.Start(), "bigint" != typeof t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 int64 失败", ["handleId", o], ["bindingIndex", n], ["value", t], ...e), ConfigCommon.V9.Stop(), !1) : ((t = UE.KuroPrepareStatementLib.SetBindingValueBigInt(o, n, t)) || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 int64 失败", ["handleId", o], ["bindingIndex", n], ...e), ConfigCommon.V9.Stop(), t))
+        return ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager.BindBigInt(o, n, t, ...e) : (
+            ConfigCommon.V9.Start(), "bigint" != typeof t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Config",
+                    2, "绑定参数 int64 失败", ["handleId", o], ["bindingIndex", n], ["value", t], ...e), ConfigCommon
+                .V9.Stop(), !1) : ((t = UE.KuroPrepareStatementLib.SetBindingValueBigInt(o, n, t)) || Log_1.Log
+                .CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 int64 失败", ["handleId", o], ["bindingIndex",
+                    n
+                ], ...e), ConfigCommon.V9.Stop(), t))
     }
     static BindInt(o, n, t, ...e) {
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.BindInt(o, n, t, ...e);
         ConfigCommon.H9.Start();
         t = UE.KuroPrepareStatementLib.SetBindingValueInt(o, n, t);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 int32 失败", ["handleId", o], ["bindingIndex", n], ...e), ConfigCommon.H9.Stop(), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 int32 失败", ["handleId", o], [
+            "bindingIndex", n
+        ], ...e), ConfigCommon.H9.Stop(), t
     }
     static BindFloat(o, n, t, ...e) {
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.BindFloat(o, n, t, ...e);
         ConfigCommon.j9.Start();
         t = UE.KuroPrepareStatementLib.SetBindingValueFloat(o, n, t);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 float 失败", ["handleId", o], ["bindingIndex", n], ...e), ConfigCommon.j9.Stop(), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 float 失败", ["handleId", o], [
+            "bindingIndex", n
+        ], ...e), ConfigCommon.j9.Stop(), t
     }
     static BindFloat64(o, n, t, ...e) {
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.BindFloat64(o, n, t, ...e);
         ConfigCommon.mtl.Start();
         t = UE.KuroPrepareStatementLib.SetBindingValueFloat64(o, n, t);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 62, "绑定参数 float64 失败", ["handleId", o], ["bindingIndex", n], ...e), ConfigCommon.mtl.Stop(), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 62, "绑定参数 float64 失败", ["handleId", o], [
+            "bindingIndex", n
+        ], ...e), ConfigCommon.mtl.Stop(), t
     }
     static BindBool(o, n, t, ...e) {
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.BindBool(o, n, t, ...e);
         ConfigCommon.W9.Start();
         t = UE.KuroPrepareStatementLib.SetBindingValueBool(o, n, t);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 bool 失败", ["handleId", o], ["bindingIndex", n], ...e), ConfigCommon.W9.Stop(), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 bool 失败", ["handleId", o], [
+            "bindingIndex", n
+        ], ...e), ConfigCommon.W9.Stop(), t
     }
     static BindString(o, n, t, ...e) {
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.BindString(o, n, t, ...e);
         ConfigCommon.K9.Start();
         t = UE.KuroPrepareStatementLib.SetBindingValueString(o, n, t);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 string 失败", ["handleId", o], ["bindingIndex", n], ...e), ConfigCommon.K9.Stop(), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "绑定参数 string 失败", ["handleId", o], [
+            "bindingIndex", n
+        ], ...e), ConfigCommon.K9.Stop(), t
     }
     static ClearBind(o) {
-        ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager.ClearBind(o) : UE.KuroPrepareStatementLib.ClearBindings(o)
+        ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager.ClearBind(o) : UE.KuroPrepareStatementLib
+            .ClearBindings(o)
     }
     static Reset(o, ...n) {
         var t;
-        return ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager.Reset(o, ...n) : ((t = UE.KuroPrepareStatementLib.Reset(o)) || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "重置语句失败！", ["handleId", o], ...n), t)
+        return ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager.Reset(o, ...n) : ((t = UE
+            .KuroPrepareStatementLib.Reset(o)) || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2,
+            "重置语句失败！", ["handleId", o], ...n), t)
     }
     static Step(o, n = !1, ...t) {
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.Step(o, n, ...t);
@@ -171,17 +193,32 @@ class ConfigCommon {
     static GetValue(o, n, ...t) {
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.GetValue(o, n, ...t);
         ConfigCommon.Q9.Start();
-        n = UE.KuroPrepareStatementLib.GetColumnValueBytes(o, n, exports.dataRef), n || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 2, "获取配置表字段数值出错", ["handleId", o], ...t), o = n ? new DataView((0, puerts_1.$unref)(exports.dataRef).slice(0)) : void 0;
+        n = UE.KuroPrepareStatementLib.GetColumnValueBytes(o, n, exports.dataRef), n || Log_1.Log.CheckError() &&
+            Log_1.Log.Error("Config", 2, "获取配置表字段数值出错", ["handleId", o], ...t), o = n ? new DataView((0, puerts_1
+                    .$unref)(exports.dataRef)
+                .slice(0)) : void 0;
         return ConfigCommon.Q9.Stop(), [n, o]
     }
     static GetValueInt(o, n, ...t) {
         if (ConfigCommon.P7d) return CommonDbConnectManager_1.CommonDbConnectManager.GetValueInt(o, n, ...t);
         ConfigCommon.$um.Start();
-        n = UE.KuroPrepareStatementLib.GetColumnValueInt32(o, n, exports.dataIntRef), n || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 62, "获取配置表int字段数值出错", ["handleId", o], ...t), o = n ? (0, puerts_1.$unref)(exports.dataIntRef) : 0;
+        n = UE.KuroPrepareStatementLib.GetColumnValueInt32(o, n, exports.dataIntRef), n || Log_1.Log.CheckError() &&
+            Log_1.Log.Error("Config", 62, "获取配置表int字段数值出错", ["handleId", o], ...t), o = n ? (0, puerts_1.$unref)(
+                exports.dataIntRef) : 0;
         return ConfigCommon.$um.Stop(), [n, o]
     }
     static CloseAllConnection() {
-        (ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager : ConfigStatementLibSync_1.ConfigStatementLibSync).CloseAllConnection()
+        (ConfigCommon.P7d ? CommonDbConnectManager_1.CommonDbConnectManager : ConfigStatementLibSync_1
+            .ConfigStatementLibSync)
+        .CloseAllConnection()
     }
-}(exports.ConfigCommon = ConfigCommon).N9 = void 0, ConfigCommon.F9 = new Map, ConfigCommon.G9 = new TrimLru_1.TrimLru(3e3), ConfigCommon.O9 = Stats_1.Stat.Create("ConfigCommon.InitDataStatement"), ConfigCommon.k9 = Stats_1.Stat.Create("ConfigCommon.GetLangStatementId"), ConfigCommon.V9 = Stats_1.Stat.Create("ConfigCommon.BindBigInt"), ConfigCommon.H9 = Stats_1.Stat.Create("ConfigCommon.BindInt"), ConfigCommon.j9 = Stats_1.Stat.Create("ConfigCommon.BindFloat"), ConfigCommon.W9 = Stats_1.Stat.Create("ConfigCommon.BindBool"), ConfigCommon.K9 = Stats_1.Stat.Create("ConfigCommon.BindString"), ConfigCommon.mtl = Stats_1.Stat.Create("ConfigCommon.BindFloat64Stat"), ConfigCommon.Q9 = Stats_1.Stat.Create("ConfigCommon.GetValue"), ConfigCommon.$um = Stats_1.Stat.Create("ConfigCommon.GetValueInt"), ConfigCommon.AllConfigStatementStat = Stats_1.Stat.Create("ConfigCommon.AllConfig"), ConfigCommon.P7d = !0;
+}(exports.ConfigCommon = ConfigCommon)
+.N9 = void 0, ConfigCommon.F9 = new Map, ConfigCommon.G9 = new TrimLru_1.TrimLru(3e3), ConfigCommon.O9 = Stats_1.Stat
+    .Create("ConfigCommon.InitDataStatement"), ConfigCommon.k9 = Stats_1.Stat.Create("ConfigCommon.GetLangStatementId"),
+    ConfigCommon.V9 = Stats_1.Stat.Create("ConfigCommon.BindBigInt"), ConfigCommon.H9 = Stats_1.Stat.Create(
+        "ConfigCommon.BindInt"), ConfigCommon.j9 = Stats_1.Stat.Create("ConfigCommon.BindFloat"), ConfigCommon.W9 =
+    Stats_1.Stat.Create("ConfigCommon.BindBool"), ConfigCommon.K9 = Stats_1.Stat.Create("ConfigCommon.BindString"),
+    ConfigCommon.mtl = Stats_1.Stat.Create("ConfigCommon.BindFloat64Stat"), ConfigCommon.Q9 = Stats_1.Stat.Create(
+        "ConfigCommon.GetValue"), ConfigCommon.$um = Stats_1.Stat.Create("ConfigCommon.GetValueInt"), ConfigCommon
+    .AllConfigStatementStat = Stats_1.Stat.Create("ConfigCommon.AllConfig"), ConfigCommon.P7d = !0;
 //# sourceMappingURL=ConfigCommon.js.map

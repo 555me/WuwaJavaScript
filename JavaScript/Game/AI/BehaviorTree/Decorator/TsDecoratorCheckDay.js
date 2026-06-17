@@ -13,7 +13,9 @@ class TsDecoratorCheckDay extends UE.BTDecorator_BlueprintBase {
     Constructor() {}
     PerformConditionCheckAI(r, e) {
         let o = !1;
-        return o = 0 === this.CheckDayState ? ControllerHolder_1.ControllerHolder.TimeOfDayController.CheckInMinuteSpan(DAY_MINITE_START, DAY_MINITE_END) : !ControllerHolder_1.ControllerHolder.TimeOfDayController.CheckInMinuteSpan(DAY_MINITE_START, DAY_MINITE_END)
+        return o = 0 === this.CheckDayState ? ControllerHolder_1.ControllerHolder.TimeOfDayController
+            .CheckInMinuteSpan(DAY_MINITE_START, DAY_MINITE_END) : !ControllerHolder_1.ControllerHolder
+            .TimeOfDayController.CheckInMinuteSpan(DAY_MINITE_START, DAY_MINITE_END)
     }
 }
 exports.default = TsDecoratorCheckDay;

@@ -18,7 +18,9 @@ class LevelAiDecoratorCheckTodTimePeriod extends LevelAiDecorator_1.LevelAiDecor
         if (!r) return !1;
         let i = 0,
             o = 0;
-        o = "DayTime" === r.TimePeriod ? (i = DAYTIME_HOUR_START * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR, DAYTIME_HOUR_END * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR) : (i = NIGHT_HOUR_START * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR, NIGHT_HOUR_END * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR);
+        o = "DayTime" === r.TimePeriod ? (i = DAYTIME_HOUR_START * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR,
+            DAYTIME_HOUR_END * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR) : (i = NIGHT_HOUR_START *
+            TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR, NIGHT_HOUR_END * TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR);
         var T = ControllerHolder_1.ControllerHolder.TimeOfDayController.CheckInMinuteSpan(i, o);
         return "Eq" === r.Compare ? T : !T
     }

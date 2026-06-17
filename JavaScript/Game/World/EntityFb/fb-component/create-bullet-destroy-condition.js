@@ -11,10 +11,12 @@ class CreateBulletDestroyCondition {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCreateBulletDestroyCondition(t, e) {
-        return (e || new CreateBulletDestroyCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CreateBulletDestroyCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCreateBulletDestroyCondition(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CreateBulletDestroyCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CreateBulletDestroyCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class CreateBulletDestroyCondition {
         return t.endObject()
     }
     static createCreateBulletDestroyCondition(t, e) {
-        return CreateBulletDestroyCondition.startCreateBulletDestroyCondition(t), CreateBulletDestroyCondition.addType(t, e), CreateBulletDestroyCondition.endCreateBulletDestroyCondition(t)
+        return CreateBulletDestroyCondition.startCreateBulletDestroyCondition(t), CreateBulletDestroyCondition
+            .addType(t, e), CreateBulletDestroyCondition.endCreateBulletDestroyCondition(t)
     }
 }
 exports.CreateBulletDestroyCondition = CreateBulletDestroyCondition;

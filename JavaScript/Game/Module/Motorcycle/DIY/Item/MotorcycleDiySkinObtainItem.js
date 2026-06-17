@@ -26,7 +26,11 @@ class MotorcycleDiySkinObtainItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i, t, s;
-        e.length <= 0 || (i = this.GetItem(1), t = this.GetItem(2), e = e[0], (s = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(e)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s.Description), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.Description), s = s.SkipName, i.SetUIActive(-1 !== s), t.SetUIActive(-1 === s)), this.Uou = e)
+        e.length <= 0 || (i = this.GetItem(1), t = this.GetItem(2), e = e[0], (s = ConfigManager_1.ConfigManager
+                .SkipInterfaceConfig.GetAccessPathConfig(e)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                .GetText(3), s.Description), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s
+                .Description), s = s.SkipName, i.SetUIActive(-1 !== s), t.SetUIActive(-1 === s)), this.Uou =
+            e)
     }
 }
 exports.MotorcycleDiySkinObtainItem = MotorcycleDiySkinObtainItem;

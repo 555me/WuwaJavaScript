@@ -23,7 +23,9 @@ class StrengthUpgradeBarItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var t, e, i;
-        this.Pe && (t = this.Pe.SingleStrengthValue, e = this.Pe.MaxSingleStrengthItemCount, i = this.Pe.MaxStrength, i = Math.min(Math.floor(i / t), e), this.mco(i), this.GetSprite(0).SetFillAmount(1 / i))
+        this.Pe && (t = this.Pe.SingleStrengthValue, e = this.Pe.MaxSingleStrengthItemCount, i = this.Pe
+            .MaxStrength, i = Math.min(Math.floor(i / t), e), this.mco(i), this.GetSprite(0)
+            .SetFillAmount(1 / i))
     }
     mco(i) {
         if (this.cco) {

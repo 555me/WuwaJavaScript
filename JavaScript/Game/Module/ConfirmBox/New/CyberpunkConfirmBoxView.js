@@ -10,13 +10,14 @@ const UE = require("ue"),
     ConfirmBoxButton_1 = require("./ConfirmBoxButton");
 class CyberpunkConfirmBoxView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ButtonList = [], this.Config = void 0, this.ConfirmBoxData = void 0, this.SelectedIndex = -1, this.ButtonComponentList = new Array, this.OnClose = () => {
-            this.SelectedIndex = -1, this.ConfirmBoxButtonClick()
-        }, this.lyt = () => {
-            this.CloseMe()
-        }, this.eWf = () => {
-            this.Config.NeedMaskClose && this.CloseMe()
-        }
+        super(...arguments), this.ButtonList = [], this.Config = void 0, this.ConfirmBoxData = void 0, this
+            .SelectedIndex = -1, this.ButtonComponentList = new Array, this.OnClose = () => {
+                this.SelectedIndex = -1, this.ConfirmBoxButtonClick()
+            }, this.lyt = () => {
+                this.CloseMe()
+            }, this.eWf = () => {
+                this.Config.NeedMaskClose && this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -34,14 +35,19 @@ class CyberpunkConfirmBoxView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.ButtonComponentList.push(this.GetButton(1)), this.ButtonComponentList.push(this.GetButton(2));
         var i = this.OpenParam,
-            i = (this.ConfirmBoxData = i, this.Config = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(i.ConfigId), i.TextArgs || []);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.Config.Content, ...i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.Config.Title), await this.InitButton()
+            i = (this.ConfirmBoxData = i, this.Config = ConfigManager_1.ConfigManager.ConfirmBoxConfig
+                .GetConfirmBoxConfig(i.ConfigId), i.TextArgs || []);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.Config.Content, ...i), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(4), this.Config.Title), await this.InitButton()
     }
     OnBeforeShow() {
-        this.ChildPopView?.SetBackBtnShowState(this.Config.NeedClose), this.ChildPopView?.PopItem.SetMaskResponsibleState(this.Config.NeedMaskClose), this.ChildPopView?.PopItem.OverrideBackBtnCallBack(this.OnClose)
+        this.ChildPopView?.SetBackBtnShowState(this.Config.NeedClose), this.ChildPopView?.PopItem
+            .SetMaskResponsibleState(this.Config.NeedMaskClose), this.ChildPopView?.PopItem
+            .OverrideBackBtnCallBack(this.OnClose)
     }
     OnAfterShow() {
-        this.ConfirmBoxData.GetAfterShowFunction()?.()
+        this.ConfirmBoxData.GetAfterShowFunction()
+            ?.()
     }
     OnBeforeHide() {
         this.LastHide && this.ConfirmBoxData?.BeforePlayCloseFunction?.()
@@ -53,7 +59,8 @@ class CyberpunkConfirmBoxView extends UiViewBase_1.UiViewBase {
     }
     ConfirmBoxButtonClick() {
         var i = this.ConfirmBoxData?.CanExecuteCloseFunc;
-        i && !i(this.SelectedIndex) ? (i = this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex)) && i() : this.CloseMe(this.ConfirmBoxData.GetCloseFunction())
+        i && !i(this.SelectedIndex) ? (i = this.ConfirmBoxData?.FunctionMap.get(this.SelectedIndex)) && i() :
+            this.CloseMe(this.ConfirmBoxData.GetCloseFunction())
     }
     vqt() {
         -1 === this.SelectedIndex && (this.SelectedIndex = 0)
@@ -72,7 +79,13 @@ class CyberpunkConfirmBoxView extends UiViewBase_1.UiViewBase {
     }
     async i3e(i, t, s) {
         var h = new ConfirmBoxButton_1.ConfirmBoxButton;
-        return await h.CreateByActorAsync(i.GetOwner()), this.Config.ButtonText.length > t && (h.SetClickFunction(s), t + 1 === this.Config.DelayButtonIndex && 0 < this.Config.DelayTime ? h.SetTimer(this.Config.ButtonText[t], this.Config.DelayTime, this.ConfirmBoxData.CanClickDuringTimer) : (i = this.ConfirmBoxData.GetBtnText(t), StringUtils_1.StringUtils.IsBlank(i) ? h.SetTextById(this.Config.ButtonText[t]) : h.SetText(i))), this.ConfirmBoxData.InteractionMap.has(t) && (s = this.ConfirmBoxData.InteractionMap.get(t), h.SetBtnCanClick(s)), this.Config.ButtonText.length >= t + 1 && await h.ShowAsync(), h
+        return await h.CreateByActorAsync(i.GetOwner()), this.Config.ButtonText.length > t && (h
+                .SetClickFunction(s), t + 1 === this.Config.DelayButtonIndex && 0 < this.Config.DelayTime ? h
+                .SetTimer(this.Config.ButtonText[t], this.Config.DelayTime, this.ConfirmBoxData
+                    .CanClickDuringTimer) : (i = this.ConfirmBoxData.GetBtnText(t), StringUtils_1.StringUtils
+                    .IsBlank(i) ? h.SetTextById(this.Config.ButtonText[t]) : h.SetText(i))), this.ConfirmBoxData
+            .InteractionMap.has(t) && (s = this.ConfirmBoxData.InteractionMap.get(t), h.SetBtnCanClick(s)), this
+            .Config.ButtonText.length >= t + 1 && await h.ShowAsync(), h
     }
     dbt() {
         for (let i = 0, t = this.ButtonList.length; i < t; ++i) this.ButtonList[i].Destroy();

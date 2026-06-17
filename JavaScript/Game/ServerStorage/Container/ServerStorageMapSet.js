@@ -17,7 +17,9 @@ class ServerStorageMapSet extends ServerStorageContainerEntry_1.ServerStorageCon
                 var t = e.Ljg.R5n[o];
                 t.R5n && r.set(Number(o), new Set(t.R5n))
             }
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageMapSet Serialize error, Proto_MapListData is null", ["key", this.Key], ["info", e])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58,
+            "ServerStorageMapSet Serialize error, Proto_MapListData is null", ["key", this.Key], ["info", e]
+            )
     }
     Deserialize() {
         var e, r, t = this.GetContainer(),
@@ -41,11 +43,13 @@ class ServerStorageMapSet extends ServerStorageContainerEntry_1.ServerStorageCon
         o && (o.delete(r), 0 === o.size && t.delete(e), this.MarkDirty())
     }
     Has(e, r) {
-        e = this.GetContainer().get(e);
+        e = this.GetContainer()
+            .get(e);
         return !!e && e.has(r)
     }
     Size() {
-        return this.GetContainer().size
+        return this.GetContainer()
+            .size
     }
 }
 exports.ServerStorageMapSet = ServerStorageMapSet;

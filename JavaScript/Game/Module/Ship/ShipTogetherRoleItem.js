@@ -9,9 +9,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../Util/LguiUtil");
 class ShipTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.dFe = 0, this.sft = void 0, this.H5e = void 0, this.ZBl = void 0, this._n_ = !1, this.kqe = t => {
-            1 === t ? this.ZBl?.(this.H5e, this.dFe) : 0 === t && this.ZBl?.(void 0, 0)
-        }
+        super(...arguments), this.dFe = 0, this.sft = void 0, this.H5e = void 0, this.ZBl = void 0, this._n_ = !
+            1, this.kqe = t => {
+                1 === t ? this.ZBl?.(this.H5e, this.dFe) : 0 === t && this.ZBl?.(void 0, 0)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,7 +24,8 @@ class ShipTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.sft = new SmallItemGrid_1.SmallItemGrid, this.sft.Initialize(this.GetItem(4).GetOwner()), this.H5e = this.GetExtendToggle(0), this.H5e?.OnStateChange.Add(this.kqe)
+        this.sft = new SmallItemGrid_1.SmallItemGrid, this.sft.Initialize(this.GetItem(4)
+            .GetOwner()), this.H5e = this.GetExtendToggle(0), this.H5e?.OnStateChange.Add(this.kqe)
     }
     Refresh(t, i, s) {
         var e = t.RoleInstance,
@@ -34,14 +36,20 @@ class ShipTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
                 ItemConfigId: this.dFe,
                 IsBlack: this._n_
             }),
-            t = (this.sft?.Apply(t), this.sft?.BindOnCanExecuteChange(() => !1), this.GetText(1)?.SetText(e.GetRoleRealName()), e.GetFavorData().GetFavorLevel());
-        this.GetText(2).SetUIActive(!this._n_), this._n_ ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "CannotInviteInFormation") : this.GetText(3)?.SetText("" + t)
+            t = (this.sft?.Apply(t), this.sft?.BindOnCanExecuteChange(() => !1), this.GetText(1)
+                ?.SetText(e.GetRoleRealName()), e.GetFavorData()
+                .GetFavorLevel());
+        this.GetText(2)
+            .SetUIActive(!this._n_), this._n_ ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3),
+                "CannotInviteInFormation") : this.GetText(3)
+            ?.SetText("" + t)
     }
     BindOnClickToggleCallBack(t) {
         this.ZBl = t
     }
     _Oe() {
-        this._n_ ? this.H5e?.SetToggleState(2) : this.dFe === ModelManager_1.ModelManager.ShipTogetherModel.CurrentSelectTogetherRoleId ? this.H5e?.SetToggleStateForce(1, !0) : this.H5e?.SetToggleState(0)
+        this._n_ ? this.H5e?.SetToggleState(2) : this.dFe === ModelManager_1.ModelManager.ShipTogetherModel
+            .CurrentSelectTogetherRoleId ? this.H5e?.SetToggleStateForce(1, !0) : this.H5e?.SetToggleState(0)
     }
 }
 exports.ShipTogetherRoleItem = ShipTogetherRoleItem;

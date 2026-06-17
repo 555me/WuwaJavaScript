@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.RogueBattleTokenDetailGridBottom = exports.RogueBattleShopDiscount = exports.RogueBattleDiscountTagComponent = exports.RogueBattleGridElementComponent = void 0;
+        value: !0
+    }), exports.RogueBattleTokenDetailGridBottom = exports.RogueBattleShopDiscount = exports
+    .RogueBattleDiscountTagComponent = exports.RogueBattleGridElementComponent = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     MediumItemGridComponent_1 = require("../../Common/MediumItemGrid/MediumItemGridComponent/MediumItemGridComponent"),
@@ -43,7 +44,9 @@ class RogueBattleDiscountTagComponent extends MediumItemGridComponent_1.MediumIt
     }
     OnRefresh(e) {
         var t;
-        e._Ic && (t = e._Ic.kN_, e = e._Ic.qN_, e = Math.floor(e / t * 100), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "RogueInfoViewShopDiscount", (100 - e).toString()))
+        e._Ic && (t = e._Ic.kN_, e = e._Ic.qN_, e = Math.floor(e / t * 100), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(0), "RogueInfoViewShopDiscount", (100 - e)
+                .toString()))
     }
 }
 exports.RogueBattleDiscountTagComponent = RogueBattleDiscountTagComponent;
@@ -58,7 +61,11 @@ class RogueBattleShopDiscount extends MediumItemGridComponent_1.MediumItemGridCo
         ]
     }
     OnRefresh(e) {
-        e._Ic && (e._Ic.qN_ !== e._Ic.kN_ ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RogueInfoViewShopPriceWithDiscount", e._Ic.qN_, e._Ic.kN_) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RogueInfoViewShopPrice", e._Ic.kN_), 0 !== e._Ic.L8n) && (e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueCurrencyConfig(e._Ic.L8n), this.SetTextureByPath(e?.IconSmall ?? "", this.GetTexture(0)))
+        e._Ic && (e._Ic.qN_ !== e._Ic.kN_ ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+                "RogueInfoViewShopPriceWithDiscount", e._Ic.qN_, e._Ic.kN_) : LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(1), "RogueInfoViewShopPrice", e._Ic.kN_), 0 !== e._Ic.L8n) && (e =
+            ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueCurrencyConfig(e._Ic.L8n), this
+            .SetTextureByPath(e?.IconSmall ?? "", this.GetTexture(0)))
     }
 }
 exports.RogueBattleShopDiscount = RogueBattleShopDiscount;
@@ -76,11 +83,14 @@ class RogueBattleTokenDetailGridBottom extends MediumItemGridComponent_1.MediumI
         ]
     }
     OnActivate() {
-        this.Zao = new RogueBattleTokenElement_1.RogueBattleTokenElement, this.Zao.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.Zao = new RogueBattleTokenElement_1.RogueBattleTokenElement, this.Zao.CreateThenShowByActorAsync(
+            this.GetItem(0)
+            .GetOwner())
     }
     OnRefresh(e) {
         e = RogueBattleUtils_1.RogueBattleUtils.GetTokenSortElementInfo(e);
-        e.length <= 0 || (this.Zao.Refresh(e[0].ElementId, !1, 0), this.GetText(1).SetText(e[0].Count.toString()))
+        e.length <= 0 || (this.Zao.Refresh(e[0].ElementId, !1, 0), this.GetText(1)
+            .SetText(e[0].Count.toString()))
     }
 }
 exports.RogueBattleTokenDetailGridBottom = RogueBattleTokenDetailGridBottom;

@@ -13,7 +13,10 @@ const UE = require("ue"),
 class RougeBattleAttributeFetterItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.vE1 = 0, this.kqe = () => {
-            ModelManager_1.ModelManager.RogueBattleModel.CurrentMapSummaryBond = this.vE1, ModelManager_1.ModelManager.RogueBattleModel.IsMapSummaryBondJumping = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResMapSummaryTeamToBondUpdate), this.GetExtendToggle(2)?.SetToggleState(0)
+            ModelManager_1.ModelManager.RogueBattleModel.CurrentMapSummaryBond = this.vE1, ModelManager_1
+                .ModelManager.RogueBattleModel.IsMapSummaryBondJumping = !0, EventSystem_1.EventSystem.Emit(
+                    EventDefine_1.EEventName.RogueResMapSummaryTeamToBondUpdate), this.GetExtendToggle(2)
+                ?.SetToggleState(0)
         }
     }
     OnRegisterComponent() {
@@ -26,7 +29,8 @@ class RougeBattleAttributeFetterItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     Refresh(e, t, r) {
-        this.vE1 = e.ConfigId, this.GetText(1)?.SetText("Lv." + e.Level);
+        this.vE1 = e.ConfigId, this.GetText(1)
+            ?.SetText("Lv." + e.Level);
         e = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(e.ConfigId);
         this.SetTextureByPath(e.Icon, this.GetTexture(0))
     }

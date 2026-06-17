@@ -30,7 +30,9 @@ function unionListToUnionToggleAirWall(l, e, n) {
         default:
             return
     }
-}! function(l) {
+}! function (l) {
     l[l.NONE = 0] = "NONE", l[l.CloseAirWall = 1] = "CloseAirWall", l[l.OpenAirWall = 2] = "OpenAirWall"
-}(UnionToggleAirWall = exports.UnionToggleAirWall || (exports.UnionToggleAirWall = {})), exports.unionToUnionToggleAirWall = unionToUnionToggleAirWall, exports.unionListToUnionToggleAirWall = unionListToUnionToggleAirWall;
+}(UnionToggleAirWall = exports.UnionToggleAirWall || (exports.UnionToggleAirWall = {})), exports
+    .unionToUnionToggleAirWall = unionToUnionToggleAirWall, exports.unionListToUnionToggleAirWall =
+    unionListToUnionToggleAirWall;
 //# sourceMappingURL=union-toggle-air-wall.js.map

@@ -13,7 +13,8 @@ class HonamiStorySettleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, r) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), this.GetText(1).SetText(t.Value)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), this.GetText(1)
+            .SetText(t.Value)
     }
 }
 exports.HonamiStorySettleItem = HonamiStorySettleItem;

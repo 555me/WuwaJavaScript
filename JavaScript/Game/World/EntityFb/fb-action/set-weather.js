@@ -11,10 +11,12 @@ class SetWeather {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetWeather(t, e) {
-        return (e || new SetWeather).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetWeather)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetWeather(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetWeather).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetWeather)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     weatherId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class SetWeather {
     }
     areaIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startSetWeather(t) {
         t.startObject(2)
@@ -53,7 +57,8 @@ class SetWeather {
         return t.endObject()
     }
     static createSetWeather(t, e, r) {
-        return SetWeather.startSetWeather(t), SetWeather.addWeatherId(t, e), SetWeather.addAreaIds(t, r), SetWeather.endSetWeather(t)
+        return SetWeather.startSetWeather(t), SetWeather.addWeatherId(t, e), SetWeather.addAreaIds(t, r), SetWeather
+            .endSetWeather(t)
     }
 }
 exports.SetWeather = SetWeather;

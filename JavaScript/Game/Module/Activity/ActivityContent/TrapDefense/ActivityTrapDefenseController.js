@@ -35,7 +35,8 @@ class ActivityTrapDefenseController extends ActivityControllerBase_1.ActivityCon
         ControllerHolder_1.ControllerHolder.SplashScreenController.PushSplashScreenTask(e)
     }
     async OnOpenSubView(e) {
-        return "TrapDefenseMainView" === e ? (ModelManager_1.ModelManager.TrapDefenseModel.OpenMainEntryView(), Promise.resolve(!0)) : Promise.resolve(!1)
+        return "TrapDefenseMainView" === e ? (ModelManager_1.ModelManager.TrapDefenseModel.OpenMainEntryView(),
+            Promise.resolve(!0)) : Promise.resolve(!1)
     }
     OnOpenView(e) {}
     OnGetActivityResource(e) {
@@ -49,23 +50,31 @@ class ActivityTrapDefenseController extends ActivityControllerBase_1.ActivityCon
     }
     OnRegisterNetEvent() {
         Net_1.Net.Register(17461, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "A9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoChallengeUpdateNotify(e)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "A9c", ["", e]),
+                ModelManager_1.ModelManager.TrapDefenseModel?.ProtoChallengeUpdateNotify(e)
         }), Net_1.Net.Register(23734, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "P9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoRewardUpdateNotify(e)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "P9c", ["", e]),
+                ModelManager_1.ModelManager.TrapDefenseModel?.ProtoRewardUpdateNotify(e)
         }), Net_1.Net.Register(15617, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "D9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoSpecialRewardUpdateNotify(e)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "D9c", ["", e]),
+                ModelManager_1.ModelManager.TrapDefenseModel?.ProtoSpecialRewardUpdateNotify(e)
         }), Net_1.Net.Register(25489, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "U9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoTechUpdateNotify(e)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "U9c", ["", e]),
+                ModelManager_1.ModelManager.TrapDefenseModel?.ProtoTechUpdateNotify(e)
         }), Net_1.Net.Register(27803, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "lHc", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdUpdateNotify(e)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "lHc", ["", e]),
+                ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdUpdateNotify(e)
         }), Net_1.Net.Register(20060, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "fbd", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdBuffUpdateNotify(e)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "fbd", ["", e]),
+                ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdBuffUpdateNotify(e)
         }), Net_1.Net.Register(26099, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "yKc", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoTechPointUpdateNotify(e)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "yKc", ["", e]),
+                ModelManager_1.ModelManager.TrapDefenseModel?.ProtoTechPointUpdateNotify(e)
         })
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(17461), Net_1.Net.UnRegister(23734), Net_1.Net.UnRegister(15617), Net_1.Net.UnRegister(25489), Net_1.Net.UnRegister(27803)
+        Net_1.Net.UnRegister(17461), Net_1.Net.UnRegister(23734), Net_1.Net.UnRegister(15617), Net_1.Net
+            .UnRegister(25489), Net_1.Net.UnRegister(27803)
     }
     RefreshActivityRedDot() {
         var e = this.Data?.Id;

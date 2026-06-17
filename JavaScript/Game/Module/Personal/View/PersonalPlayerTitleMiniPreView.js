@@ -21,11 +21,13 @@ class PersonalPlayerTitleMiniPreView extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(4);
-        this.rhc = new PlayerTitleItem_1.PlayerTitleItem, this.rhc.SetIsPreview(!0), await this.rhc.CreateThenShowByActorAsync(e.GetOwner())
+        this.rhc = new PlayerTitleItem_1.PlayerTitleItem, this.rhc.SetIsPreview(!0), await this.rhc
+            .CreateThenShowByActorAsync(e.GetOwner())
     }
     RefreshView(e) {
         var r;
-        e && (r = ModelManager_1.ModelManager.PersonalModel.GetSex(), this.rhc.Refresh(e.PlayerTitleId, e.StarLevel, r))
+        e && (r = ModelManager_1.ModelManager.PersonalModel.GetSex(), this.rhc.Refresh(e.PlayerTitleId, e
+            .StarLevel, r))
     }
 }
 exports.PersonalPlayerTitleMiniPreView = PersonalPlayerTitleMiniPreView;

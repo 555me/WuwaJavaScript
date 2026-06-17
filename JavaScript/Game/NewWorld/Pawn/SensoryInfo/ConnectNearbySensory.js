@@ -5,20 +5,23 @@ Object.defineProperty(exports, "__esModule", {
 const BaseSensoryInfo_1 = require("./BaseSensoryInfo");
 class ConnectNearbySensory extends BaseSensoryInfo_1.BaseSensoryInfo {
     constructor() {
-        super(...arguments), this.RangePerceptionType = 1, this.CacheEntityList = new Set, this.LastFindEntities = new Set, this.OnEnterSensoryRange = void 0, this.OnExitSensoryRange = void 0
+        super(...arguments), this.RangePerceptionType = 1, this.CacheEntityList = new Set, this
+            .LastFindEntities = new Set, this.OnEnterSensoryRange = void 0, this.OnExitSensoryRange = void 0
     }
     OnInit(...t) {
         this.SensoryRange = t[0]
     }
     OnClear() {
-        this.LastFindEntities.clear(), this.CacheEntityList.clear(), this.OnEnterSensoryRange = void 0, this.OnExitSensoryRange = void 0
+        this.LastFindEntities.clear(), this.CacheEntityList.clear(), this.OnEnterSensoryRange = void 0, this
+            .OnExitSensoryRange = void 0
     }
     OnTick(t) {}
     CheckEntity(t) {
         return !0
     }
     EnterRange(t) {
-        this.InRange = !0, (this.LastFindEntities.has(t.Id) || this.OnEnterSensoryRange(t)) && (this.CacheEntityList.add(t.Id), this.LastFindEntities.delete(t.Id))
+        this.InRange = !0, (this.LastFindEntities.has(t.Id) || this.OnEnterSensoryRange(t)) && (this
+            .CacheEntityList.add(t.Id), this.LastFindEntities.delete(t.Id))
     }
     ExitRange() {
         this.InRange = 0 !== this.CacheEntityList.size;

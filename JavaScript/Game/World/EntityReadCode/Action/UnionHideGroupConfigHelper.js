@@ -26,7 +26,8 @@ class UnionHideGroupConfigHelper {
             case fb_action_1.UnionHideGroupConfig.HideWorldEntityAndLevelPlayGroup:
                 return FbHideWorldEntityAndLevelPlayGroup_1.FbHideWorldEntityAndLevelPlayGroup.Create(r);
             case fb_action_1.UnionHideGroupConfig.HideWorldMonsterAndMonsterTreasureGroup:
-                return FbHideWorldMonsterAndMonsterTreasureGroup_1.FbHideWorldMonsterAndMonsterTreasureGroup.Create(r);
+                return FbHideWorldMonsterAndMonsterTreasureGroup_1.FbHideWorldMonsterAndMonsterTreasureGroup
+                    .Create(r);
             default:
                 return
         }

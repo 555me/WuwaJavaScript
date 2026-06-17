@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbAdjustTodTime = void 0;
 class FbAdjustTodTime {
     constructor(t) {
-        this.FbDataInternal = t, this.q1h = !1, this.k1h = 0, this.G1h = !1, this.O1h = 0, this.F1h = !1, this.N1h = !1
+        this.FbDataInternal = t, this.q1h = !1, this.k1h = 0, this.G1h = !1, this.O1h = 0, this.F1h = !1, this
+            .N1h = !1
     }
     static Create(t) {
         if (t) return new FbAdjustTodTime(t)

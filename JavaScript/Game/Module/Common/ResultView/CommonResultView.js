@@ -12,17 +12,18 @@ const UE = require("ue"),
     TIMERGAP = 1e3;
 class CommonResultView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ButtonMap = void 0, this.ButtonItemMap = void 0, this._bt = new Array, this.RewardLayout = void 0, this.ubt = void 0, this.cbt = 0, this.mbt = (t, e, i) => {
-            e = new CommonItemSimpleGrid_1.CommonItemSimpleGrid(e.GetOwner());
-            return e.RefreshItem(t[0].ItemId, t[1]), {
-                Key: i,
-                Value: e
+        super(...arguments), this.ButtonMap = void 0, this.ButtonItemMap = void 0, this._bt = new Array, this
+            .RewardLayout = void 0, this.ubt = void 0, this.cbt = 0, this.mbt = (t, e, i) => {
+                e = new CommonItemSimpleGrid_1.CommonItemSimpleGrid(e.GetOwner());
+                return e.RefreshItem(t[0].ItemId, t[1]), {
+                    Key: i,
+                    Value: e
+                }
+            }, this.j3 = () => {
+                this._bt.forEach(t => {
+                    t.DoTimerCallBack(this.cbt)
+                }), this.cbt++, this.OnTimer()
             }
-        }, this.j3 = () => {
-            this._bt.forEach(t => {
-                t.DoTimerCallBack(this.cbt)
-            }), this.cbt++, this.OnTimer()
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -37,7 +38,11 @@ class CommonResultView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.GetText(2).SetUIActive(!1), this.SetResultText("ChallengeGetReward"), this.GetItem(3).SetUIActive(!1), this.ButtonMap = new Map, this.ButtonItemMap = new Map, this.SetupButtonFormat(), this.RewardLayout = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(0), this.mbt), this.P3e()
+        this.GetText(2)
+            .SetUIActive(!1), this.SetResultText("ChallengeGetReward"), this.GetItem(3)
+            .SetUIActive(!1), this.ButtonMap = new Map, this.ButtonItemMap = new Map, this.SetupButtonFormat(),
+            this.RewardLayout = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(0), this.mbt),
+            this.P3e()
     }
     OnBeforeDestroy() {
         this.jm(), this.dbt(), this.RewardLayout.ClearChildren(), this.RewardLayout = void 0
@@ -61,7 +66,9 @@ class CommonResultView extends UiViewBase_1.UiViewBase {
         var i, s = e.length,
             r = this._bt,
             o = r.length;
-        for (let t = 0; t < s; t++)(t < o ? ((i = r[t]).SetData(e[t]), i) : (i = this.Cbt(e[t]), this._bt.push(i), i)).SetActive(!0);
+        for (let t = 0; t < s; t++)(t < o ? ((i = r[t])
+                .SetData(e[t]), i) : (i = this.Cbt(e[t]), this._bt.push(i), i))
+            .SetActive(!0);
         this._bt.forEach(t => {
             t.DoRefreshCallBack()
         })
@@ -70,14 +77,16 @@ class CommonResultView extends UiViewBase_1.UiViewBase {
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), t)
     }
     SetTipsText(t) {
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), t), this.GetText(2).SetUIActive(!0)
+        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), t), this.GetText(2)
+            .SetUIActive(!0)
     }
     P3e() {
         this.ubt = TimerSystem_1.GameplayTimerSystem.Forever(this.j3, TIMERGAP)
     }
     OnTimer() {}
     jm() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.ubt) && TimerSystem_1.GameplayTimerSystem.Remove(this.ubt), this.ubt = void 0
+        TimerSystem_1.GameplayTimerSystem.Has(this.ubt) && TimerSystem_1.GameplayTimerSystem.Remove(this.ubt),
+            this.ubt = void 0
     }
 }
 exports.CommonResultView = CommonResultView;

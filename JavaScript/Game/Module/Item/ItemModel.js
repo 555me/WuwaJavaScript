@@ -7,7 +7,8 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     LocalStorageDefine_1 = require("../../Common/LocalStorageDefine");
 class ItemModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.LastCloseTimeStamp = 0, this.XCi = new Array, this.foh = new Array, this.iWC = new Array, this.$Ci = []
+        super(...arguments), this.LastCloseTimeStamp = 0, this.XCi = new Array, this.foh = new Array, this.iWC =
+            new Array, this.$Ci = []
     }
     OnInit() {
         return this.LastCloseTimeStamp = 0, this.foh = [], this.iWC = [], !0
@@ -16,7 +17,8 @@ class ItemModel extends ModelBase_1.ModelBase {
         return this.XCi.length = 0, this.$Ci.length = 0, this.foh.length = 0, !(this.iWC.length = 0)
     }
     LoadGetItemConfigIdList() {
-        this.$Ci = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GetItemConfigListSaveKey) ?? []
+        this.$Ci = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .GetItemConfigListSaveKey) ?? []
     }
     AddGetItemConfigIdList(t) {
         this.$Ci.push(t), this.SaveGetItemConfigIdList()
@@ -25,7 +27,8 @@ class ItemModel extends ModelBase_1.ModelBase {
         return this.$Ci.includes(t)
     }
     SaveGetItemConfigIdList() {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GetItemConfigListSaveKey, this.$Ci)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .GetItemConfigListSaveKey, this.$Ci)
     }
     IsWaitItemListEmpty() {
         return 0 === this.XCi.length

@@ -20,7 +20,8 @@ class ExitSkillItemData {
 exports.ExitSkillItemData = ExitSkillItemData;
 class ExitSkillItem extends UiPanelBase_1.UiPanelBase {
     constructor(i) {
-        super(), this.dFe = void 0, this.j8 = void 0, this.R5t = !1, this.SPe = void 0, this.CreateThenShowByActor(i.GetOwner())
+        super(), this.dFe = void 0, this.j8 = void 0, this.R5t = !1, this.SPe = void 0, this
+            .CreateThenShowByActor(i.GetOwner())
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -53,37 +54,57 @@ class ExitSkillItem extends UiPanelBase_1.UiPanelBase {
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(i)
     }
     OnBeforeDestroy() {
-        this.dFe = void 0, this.j8 = void 0, this.R5t = !1, this.SPe?.Clear(), this.SPe = void 0, ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(10))
+        this.dFe = void 0, this.j8 = void 0, this.R5t = !1, this.SPe?.Clear(), this.SPe = void 0,
+            ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(
+                10))
     }
     Refresh(i, e) {
         var t = i?.RoleId,
             r = i?.PlayerId;
         t ? this.U5t(t, i.OnlineIndex, r, e) : this.A5t(!1);
         let s = !1;
-        !this.R5t || this.dFe === t && this.j8 === r || (s = !0), this.dFe = t, this.j8 = r, this.R5t = !0, s && this.SPe.PlayLevelSequenceByName("Switch")
+        !this.R5t || this.dFe === t && this.j8 === r || (s = !0), this.dFe = t, this.j8 = r, this.R5t = !0, s &&
+            this.SPe.PlayLevelSequenceByName("Switch")
     }
     U5t(e, t, r, s) {
         var o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
         if (o) {
             this.A5t(!0);
             var a = o.FormationRoleCard,
-                a = (this.SetRoleIcon(a, this.GetTexture(2), e), this.SetRoleIcon(a, this.GetTexture(3), e), this.SetRoleIcon(a, this.GetTexture(4), e), ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillList(o.SkillId));
+                a = (this.SetRoleIcon(a, this.GetTexture(2), e), this.SetRoleIcon(a, this.GetTexture(3), e),
+                    this.SetRoleIcon(a, this.GetTexture(4), e), ConfigManager_1.ConfigManager.RoleSkillConfig
+                    .GetSkillList(o.SkillId));
             let i = void 0;
             for (const l of a)
                 if (l.SkillType === EditFormationDefine_1.EXIT_SKILL_TYPE) {
                     i = l;
                     break
-                } if (i && (this.SetSpriteByPath(i.Icon, this.GetSprite(7), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.SkillName), s ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), i.MultiSkillDescribe, ...i.MultiSkillDetailNum) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), i.SkillDescribe, ...i.SkillDetailNum)), t) {
-                this.GetSprite(5).SetUIActive(!0);
+                } if (i && (this.SetSpriteByPath(i.Icon, this.GetSprite(7), !1), LguiUtil_1.LguiUtil
+                    .SetLocalTextNew(this.GetText(8), i.SkillName), s ? LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                        .GetText(10), i.MultiSkillDescribe, ...i.MultiSkillDetailNum) : LguiUtil_1.LguiUtil
+                    .SetLocalTextNew(this.GetText(10), i.SkillDescribe, ...i.SkillDetailNum)), t) {
+                this.GetSprite(5)
+                    .SetUIActive(!0);
                 let i = void 0;
-                i = r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
-                e = StringUtils_1.StringUtils.Format(i, t.toString()), o = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
+                i = r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() ? EditFormationDefine_1
+                    .SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
+                e = StringUtils_1.StringUtils.Format(i, t.toString()), o = ConfigManager_1.ConfigManager
+                    .UiResourceConfig.GetResourcePath(e);
                 this.SetSpriteByPath(o, this.GetSprite(5), !1)
-            } else this.GetSprite(5).SetUIActive(!1)
+            } else this.GetSprite(5)
+                .SetUIActive(!1)
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "ExitSkillItem,找不到角色配置")
     }
     A5t(i) {
-        this.GetItem(0).SetUIActive(i), this.GetItem(1).SetUIActive(i), this.GetItem(6).SetUIActive(!i), this.GetSprite(7).SetUIActive(i), this.GetItem(11).SetUIActive(i), this.GetItem(12).SetUIActive(i), this.GetText(8).SetUIActive(i), this.GetText(10).SetUIActive(i);
+        this.GetItem(0)
+            .SetUIActive(i), this.GetItem(1)
+            .SetUIActive(i), this.GetItem(6)
+            .SetUIActive(!i), this.GetSprite(7)
+            .SetUIActive(i), this.GetItem(11)
+            .SetUIActive(i), this.GetItem(12)
+            .SetUIActive(i), this.GetText(8)
+            .SetUIActive(i), this.GetText(10)
+            .SetUIActive(i);
         var e = this.GetText(15);
         e.SetUIActive(!i), i || LguiUtil_1.LguiUtil.SetLocalText(e, "EditBattleTeamEmpty")
     }

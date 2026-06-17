@@ -12,10 +12,12 @@ const AudioSystem_1 = require("../../../../../../Core/Audio/AudioSystem"),
     GuessJokerUtils_1 = require("../../GuessJokerUtils");
 class GuessJokerPositionPanelBase {
     constructor(t, e) {
-        this.CardItemList = [], this.QLf = new Map, this.Position = 7, this.nLf = void 0, this.Position = t, this.nLf = e
+        this.CardItemList = [], this.QLf = new Map, this.Position = 7, this.nLf = void 0, this.Position = t, this
+            .nLf = e
     }
     KLf(t) {
-        this.CheckCardExist(t.Data.Id) || (t.SetPositionType(this.Position), this.CardItemList.push(t), this.QLf.set(t.Data.Id, t))
+        this.CheckCardExist(t.Data.Id) || (t.SetPositionType(this.Position), this.CardItemList.push(t), this.QLf
+            .set(t.Data.Id, t))
     }
     GetCardItemByCardId(t) {
         return this.QLf.get(t)
@@ -47,9 +49,13 @@ class GuessJokerPositionPanelBase {
                 },
                 l = () => {
                     var t, e, s;
-                    !(i >= a.length) && (t = a[i], e = (0, GuessJokerDefine_1.getCardPositionConfig)(this.Position), s = UiLayer_1.UiLayer.UiRootItem.GetHeight(), s = e.PositionRate * s / 100, t.SetPosition(Vector2D_1.Vector2D.Create(0, s)), t.SetSize(e.Size ?? 1), t.SetAlpha(e.Alpha ?? 1), t.Show(), this.KLf(t), this.UpdateCardItemsIndexInPanel(), r++, this.AnimateCardsToPosition(() => {
-                        r--, n()
-                    }), ++i < a.length) ? TimerSystem_1.TimerSystem.Delay(l, h): (o = !0, n())
+                    !(i >= a.length) && (t = a[i], e = (0, GuessJokerDefine_1.getCardPositionConfig)(this.Position),
+                        s = UiLayer_1.UiLayer.UiRootItem.GetHeight(), s = e.PositionRate * s / 100, t.SetPosition(
+                            Vector2D_1.Vector2D.Create(0, s)), t.SetSize(e.Size ?? 1), t.SetAlpha(e.Alpha ?? 1), t
+                        .Show(), this.KLf(t), this.UpdateCardItemsIndexInPanel(), r++, this.AnimateCardsToPosition(
+                        () => {
+                            r--, n()
+                        }), ++i < a.length) ? TimerSystem_1.TimerSystem.Delay(l, h): (o = !0, n())
                 };
             l()
         }
@@ -59,7 +65,8 @@ class GuessJokerPositionPanelBase {
         if (0 === s.length) e?.();
         else {
             var i = GuessJokerUtils_1.GuessJokerUtils.CalculateCardLayoutInfo(s.length, this.Position);
-            const h = new Array(s.length).fill(!1);
+            const h = new Array(s.length)
+                .fill(!1);
             for (let t = 0; t < s.length; t++) {
                 var r = s[t],
                     o = i[t],
@@ -87,17 +94,21 @@ class GuessJokerPositionPanelBase {
             const a = 0 === this.CardItemList[0].Data?.GetBelongPlayerType();
             let t = 0;
             var r = () => {
-                ++t === this.CardItemList.length && (this.ShuffleCards(), (ModelManager_1.ModelManager.GuessJokerGamePlayModel?.GetGamePlayView())?.UpdateCardItemsHierarchyIndex(), this.CardItemList[this.CardItemList.length - 1].PlayCardSequence("CardWash", () => {
-                    let t = 0;
-                    var e = () => {
-                        ++t === this.CardItemList.length && o()
-                    };
-                    for (const r of this.CardItemList) {
-                        var s = GuessJokerUtils_1.GuessJokerUtils.CalculateCardLayoutInfo(this.CardItemList.length, this.Position)[this.CardItemList.indexOf(r)],
-                            i = Vector2D_1.Vector2D.Create(s.X, s.Y);
-                        a && r.CardFlip(!0, !0), r.SmoothMoveTo(i, e, s.Scale, s.Rotation)
-                    }
-                }))
+                ++t === this.CardItemList.length && (this.ShuffleCards(), (ModelManager_1.ModelManager
+                        .GuessJokerGamePlayModel?.GetGamePlayView())
+                    ?.UpdateCardItemsHierarchyIndex(), this.CardItemList[this.CardItemList.length - 1]
+                    .PlayCardSequence("CardWash", () => {
+                        let t = 0;
+                        var e = () => {
+                            ++t === this.CardItemList.length && o()
+                        };
+                        for (const r of this.CardItemList) {
+                            var s = GuessJokerUtils_1.GuessJokerUtils.CalculateCardLayoutInfo(this
+                                    .CardItemList.length, this.Position)[this.CardItemList.indexOf(r)],
+                                i = Vector2D_1.Vector2D.Create(s.X, s.Y);
+                            a && r.CardFlip(!0, !0), r.SmoothMoveTo(i, e, s.Scale, s.Rotation)
+                        }
+                    }))
             };
             AudioSystem_1.AudioSystem.PostEvent("play_ui_springfestival_ghostcard_card_shuffle");
             for (const h of this.CardItemList) a && h.CardFlip(!1, !0), h.SmoothMoveTo(i, r, e.Size ?? 1)
@@ -154,7 +165,10 @@ class GuessJokerPositionPanelBase {
     SwapCardPositionsSilently(t, e) {
         var s, i, r = this.GetCardItemByCardId(t),
             o = this.GetCardItemByCardId(e);
-        r && o && (s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetCardDataById(e), i = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetCardDataById(t), s) && i && (r.UpdateCardData(s), o.UpdateCardData(i), this.QLf.set(e, r), this.QLf.set(t, o), this.nLf.SwapCardItemMap(t, e), r.RefreshCardItem(), o.RefreshCardItem())
+        r && o && (s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetCardDataById(e), i = ModelManager_1
+            .ModelManager.GuessJokerGamePlayModel.GetCardDataById(t), s) && i && (r.UpdateCardData(s), o
+            .UpdateCardData(i), this.QLf.set(e, r), this.QLf.set(t, o), this.nLf.SwapCardItemMap(t, e), r
+            .RefreshCardItem(), o.RefreshCardItem())
     }
 }
 exports.GuessJokerPositionPanelBase = GuessJokerPositionPanelBase;

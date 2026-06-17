@@ -10,7 +10,8 @@ class AiStateMachineActionChangeInstState extends AiStateMachineAction_1.AiState
         super(...arguments), this.TagId = 0, this.TagName = ""
     }
     OnInit(t) {
-        return this.TagId = t.ActionInstChangeStateTag.TagId, this.TagName = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.TagId), !0
+        return this.TagId = t.ActionInstChangeStateTag.TagId, this.TagName = GameplayTagUtils_1.GameplayTagUtils
+            .GetNameByTagId(this.TagId), !0
     }
     ToString(t, e = 0) {
         (0, AiStateMachine_1.appendDepthSpace)(t, e)

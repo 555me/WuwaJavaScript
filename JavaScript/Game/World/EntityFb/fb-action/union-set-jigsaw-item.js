@@ -25,7 +25,9 @@ function unionListToUnionSetJigsawItem(e, t, i) {
         default:
             return
     }
-}! function(e) {
+}! function (e) {
     e[e.NONE = 0] = "NONE", e[e.MoveJigsawItem = 1] = "MoveJigsawItem"
-}(UnionSetJigsawItem = exports.UnionSetJigsawItem || (exports.UnionSetJigsawItem = {})), exports.unionToUnionSetJigsawItem = unionToUnionSetJigsawItem, exports.unionListToUnionSetJigsawItem = unionListToUnionSetJigsawItem;
+}(UnionSetJigsawItem = exports.UnionSetJigsawItem || (exports.UnionSetJigsawItem = {})), exports
+    .unionToUnionSetJigsawItem = unionToUnionSetJigsawItem, exports.unionListToUnionSetJigsawItem =
+    unionListToUnionSetJigsawItem;
 //# sourceMappingURL=union-set-jigsaw-item.js.map

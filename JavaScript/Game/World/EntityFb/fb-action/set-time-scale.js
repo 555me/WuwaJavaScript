@@ -12,10 +12,12 @@ class SetTimeScale {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSetTimeScale(e, t) {
-        return (t || new SetTimeScale).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SetTimeScale)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSetTimeScale(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetTimeScale).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SetTimeScale)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     configType() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -38,7 +40,8 @@ class SetTimeScale {
         return e.endObject()
     }
     static createSetTimeScale(e, t, i) {
-        return SetTimeScale.startSetTimeScale(e), SetTimeScale.addConfigType(e, t), SetTimeScale.addConfig(e, i), SetTimeScale.endSetTimeScale(e)
+        return SetTimeScale.startSetTimeScale(e), SetTimeScale.addConfigType(e, t), SetTimeScale.addConfig(e, i),
+            SetTimeScale.endSetTimeScale(e)
     }
 }
 exports.SetTimeScale = SetTimeScale;

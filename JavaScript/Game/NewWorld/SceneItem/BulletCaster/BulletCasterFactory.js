@@ -7,9 +7,10 @@ class BulletCasterClassFactory {
         if (BulletCasterClassFactory.Rec.has(t)) return new(BulletCasterClassFactory.Rec.get(t))(s)
     }
     static Register(s) {
-        return function(t) {
+        return function (t) {
             BulletCasterClassFactory.Rec.has(s) || BulletCasterClassFactory.Rec.set(s, t)
         }
     }
-}(exports.BulletCasterClassFactory = BulletCasterClassFactory).Rec = new Map;
+}(exports.BulletCasterClassFactory = BulletCasterClassFactory)
+.Rec = new Map;
 //# sourceMappingURL=BulletCasterFactory.js.map

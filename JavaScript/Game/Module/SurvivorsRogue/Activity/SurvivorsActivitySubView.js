@@ -7,24 +7,32 @@ const UE = require("ue"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     UiManager_1 = require("../../../Ui/UiManager"),
-    ActivityDescriptionTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Content/ActivityDescriptionTypeA"),
+    ActivityDescriptionTypeA_1 = require(
+        "../../Activity/ActivityContent/UniversalComponents/Content/ActivityDescriptionTypeA"),
     ActivityRewardList_1 = require("../../Activity/ActivityContent/UniversalComponents/Content/ActivityRewardList"),
-    ActivityFunctionalTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Functional/ActivityFunctionalTypeA"),
+    ActivityFunctionalTypeA_1 = require(
+        "../../Activity/ActivityContent/UniversalComponents/Functional/ActivityFunctionalTypeA"),
     ActivityTitleTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Title/ActivityTitleTypeA"),
     ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class SurvivorsActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.PWa = i => {
-            this.ActivityBaseData.Id === i && (this.A3d(), this.BNe())
-        }, this.RQ_ = () => {
-            UiManager_1.UiManager.OpenView("SurvivorsRogueRewardView", void 0, (i, t) => {
-                i && UiManager_1.UiManager.IsViewShow("CommonActivityView") && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(t)
-            })
-        }, this.DFe = () => {
-            var i;
-            this.ActivityBaseData.SaveCacheState(0, 0) || this.ActivityBaseData.RefreshActivityRedDot(), this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("SurvivorsRogueMainView") : 0 < (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", i)
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe =
+            void 0, this.ANe = void 0, this.PWa = i => {
+                this.ActivityBaseData.Id === i && (this.A3d(), this.BNe())
+            }, this.RQ_ = () => {
+                UiManager_1.UiManager.OpenView("SurvivorsRogueRewardView", void 0, (i, t) => {
+                    i && UiManager_1.UiManager.IsViewShow("CommonActivityView") && UiManager_1.UiManager
+                        .GetViewByName("CommonActivityView")
+                        ?.AddChildViewById(t)
+                })
+            }, this.DFe = () => {
+                var i;
+                this.ActivityBaseData.SaveCacheState(0, 0) || this.ActivityBaseData.RefreshActivityRedDot(),
+                    this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView(
+                        "SurvivorsRogueMainView") : 0 < (i = this.ActivityBaseData
+                .GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", i)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -41,14 +49,23 @@ class SurvivorsActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     async OnBeforeStartAsync() {
         var i = this.GetItem(0),
-            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(1)),
-            i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
-            i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(3));
-        this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.ANe.CreateThenShowByActorAsync(i.GetOwner())
+            i = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(1)),
+            i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(2)),
+            i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe
+                .CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(3));
+        this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.ANe
+            .CreateThenShowByActorAsync(i.GetOwner())
     }
     OnStart() {
         var i, t, e = this.ActivityBaseData.LocalConfig;
-        e && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(t), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), i = e.Desc, this.DNe.SetContentByTextId(i), t = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetCommonTitle(), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(t), this.ANe.FunctionButton.SetFunction(this.DFe), this.OnRefreshView())
+        e && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetSubTitleVisible(i), i &&
+            this.LNe.SetSubTitleByTextId(t), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe
+            .SetTitleByText(this.ActivityBaseData.GetTitle()), i = e.Desc, this.DNe.SetContentByTextId(i),
+            t = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetCommonTitle(), this.UNe
+            .InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(t), this.ANe
+            .FunctionButton.SetFunction(this.DFe), this.OnRefreshView())
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa)
@@ -63,7 +80,9 @@ class SurvivorsActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.FNe()
     }
     BNe() {
-        this.GetItem(6).SetUIActive(this.ActivityBaseData.GetRewardRedDotState()), this.ANe.SetFunctionRedDotVisible(this.ActivityBaseData.GetActivityRedDotState())
+        this.GetItem(6)
+            .SetUIActive(this.ActivityBaseData.GetRewardRedDotState()), this.ANe.SetFunctionRedDotVisible(this
+                .ActivityBaseData.GetActivityRedDotState())
     }
     FNe() {
         var [i, t] = this.GetTimeVisibleAndRemainTime();

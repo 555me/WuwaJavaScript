@@ -9,23 +9,30 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class GridAppearAnimationBase {
     constructor(t) {
-        this.GridPreserver = void 0, this.zqo = void 0, this.DisplayGridNum = 0, this.sKe = TickSystem_1.TickSystem.InvalidId, this.IsInGridAppearAnimation = !1, this.HasShowFirstGrid = !1, this.Zqo = new Map, this.uCt = () => {
-            this.GridPreserver.NotifyAnimationEnd()
-        }, this.Tick = t => {
-            this.OnUpdate(t)
-        }, t || Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, "设置错误，gridPreserver为空!"), this.GridPreserver = t
+        this.GridPreserver = void 0, this.zqo = void 0, this.DisplayGridNum = 0, this.sKe = TickSystem_1.TickSystem
+            .InvalidId, this.IsInGridAppearAnimation = !1, this.HasShowFirstGrid = !1, this.Zqo = new Map, this
+            .uCt = () => {
+                this.GridPreserver.NotifyAnimationEnd()
+            }, this.Tick = t => {
+                this.OnUpdate(t)
+            }, t || Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, "设置错误，gridPreserver为空!"), this
+            .GridPreserver = t
     }
     IsGridControlValid() {
         return !this.IsInGridAppearAnimation
     }
     PlayGridAnim(t, i = !1) {
-        this.zqo ? (this.GridPreserver.NotifyAnimationStart(), this.zqo.Play("", t, i)) : this.GridPreserver.GetGridAnimationInterval() <= 0 && this.GridPreserver.GetGridAnimationStartTime() <= 0 ? this.GridPreserver.NotifyAnimationEnd() : (this.eGo(), this.il())
+        this.zqo ? (this.GridPreserver.NotifyAnimationStart(), this.zqo.Play("", t, i)) : this.GridPreserver
+            .GetGridAnimationInterval() <= 0 && this.GridPreserver.GetGridAnimationStartTime() <= 0 ? this
+            .GridPreserver.NotifyAnimationEnd() : (this.eGo(), this.il())
     }
     Clear() {
-        this.zqo ? (this.zqo.OnFinish.Unbind(), this.GridPreserver.NotifyAnimationEnd()) : this.GridPreserver.GetGridAnimationInterval() <= 0 && this.GridPreserver.GetGridAnimationStartTime() <= 0 || this.eGo()
+        this.zqo ? (this.zqo.OnFinish.Unbind(), this.GridPreserver.NotifyAnimationEnd()) : this.GridPreserver
+            .GetGridAnimationInterval() <= 0 && this.GridPreserver.GetGridAnimationStartTime() <= 0 || this.eGo()
     }
     RegisterAnimController() {
-        this.zqo = this.GridPreserver.GetUiAnimController(), this.zqo && (this.zqo.SetTickableWhenPaused(!0), this.zqo.OnFinish.Bind(this.uCt))
+        this.zqo = this.GridPreserver.GetUiAnimController(), this.zqo && (this.zqo.SetTickableWhenPaused(!0), this
+            .zqo.OnFinish.Bind(this.uCt))
     }
     eGo() {
         this.GridPreserver.NotifyAnimationEnd(), this.RemoveTimer(), this.OnInterrupt()
@@ -53,13 +60,18 @@ class GridAppearAnimationBase {
     ShowGrid(t, i) {
         t.SetUIActive(!0);
         let e = this.Zqo.get(t);
-        e || (e = new LevelSequencePlayer_1.LevelSequencePlayer(t), this.Zqo.set(t, e)), e.StopSequenceByKey("Start"), e.PlayLevelSequenceByName("Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnShowGridAnimation, i, t)
+        e || (e = new LevelSequencePlayer_1.LevelSequencePlayer(t), this.Zqo.set(t, e)), e.StopSequenceByKey(
+            "Start"), e.PlayLevelSequenceByName("Start"), EventSystem_1.EventSystem.Emit(EventDefine_1
+            .EEventName.OnShowGridAnimation, i, t)
     }
     tGo() {
-        this.sKe === TickSystem_1.TickSystem.InvalidId && (this.sKe = TickSystem_1.TickSystem.Add(this.Tick, "GridAppearAnimation", 0, !0, void 0, !0).Id)
+        this.sKe === TickSystem_1.TickSystem.InvalidId && (this.sKe = TickSystem_1.TickSystem.Add(this.Tick,
+                "GridAppearAnimation", 0, !0, void 0, !0)
+            .Id)
     }
     RemoveTimer() {
-        this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe = TickSystem_1.TickSystem.InvalidId)
+        this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe =
+            TickSystem_1.TickSystem.InvalidId)
     }
 }
 exports.GridAppearAnimationBase = GridAppearAnimationBase;

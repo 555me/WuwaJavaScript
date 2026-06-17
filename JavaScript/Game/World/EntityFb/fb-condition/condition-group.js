@@ -11,10 +11,12 @@ class ConditionGroup {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsConditionGroup(t, i) {
-        return (i || new ConditionGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ConditionGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsConditionGroup(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ConditionGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ConditionGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class ConditionGroup {
     }
     conditionsExtTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     conditionsType(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
@@ -42,7 +46,9 @@ class ConditionGroup {
     }
     conditionsTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     conditions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 10);
@@ -95,7 +101,9 @@ class ConditionGroup {
         return t.endObject()
     }
     static createConditionGroup(t, i, s, o, r) {
-        return ConditionGroup.startConditionGroup(t), ConditionGroup.addType(t, i), ConditionGroup.addConditionsExtType(t, s), ConditionGroup.addConditionsType(t, o), ConditionGroup.addConditions(t, r), ConditionGroup.endConditionGroup(t)
+        return ConditionGroup.startConditionGroup(t), ConditionGroup.addType(t, i), ConditionGroup
+            .addConditionsExtType(t, s), ConditionGroup.addConditionsType(t, o), ConditionGroup.addConditions(t, r),
+            ConditionGroup.endConditionGroup(t)
     }
 }
 exports.ConditionGroup = ConditionGroup;

@@ -17,7 +17,8 @@ class LauncherJson {
     }
     static Parse(r) {
         return JSON.parse(r, (r, e) => {
-            if ("string" == typeof e && e.startsWith("__kr_long__")) return BigInt(e.substring("__kr_long__".length));
+            if ("string" == typeof e && e.startsWith("__kr_long__")) return BigInt(e.substring("__kr_long__"
+                .length));
             if (e instanceof Array) {
                 let r = !1,
                     t = e.length - 1;

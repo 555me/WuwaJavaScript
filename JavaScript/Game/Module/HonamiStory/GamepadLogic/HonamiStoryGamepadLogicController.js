@@ -14,7 +14,9 @@ const Log_1 = require("../../../../Core/Common/Log"),
     HonamiStoryGamepadInteractController_1 = require("../View/Backpack/HonamiStoryGamepadInteractController");
 class HonamiStoryGamepadLogicController {
     constructor() {
-        this.ckm = void 0, this.SSf = void 0, this.fpf = -1, this.vzi = void 0, this.mkm = 1, this.wKs = -1, this.Zof = -1, this.Wee = new Map, this.U5c = new Map, this.fkm = new Map, this.MYl = Vector2D_1.Vector2D.Create()
+        this.ckm = void 0, this.SSf = void 0, this.fpf = -1, this.vzi = void 0, this.mkm = 1, this.wKs = -1, this
+            .Zof = -1, this.Wee = new Map, this.U5c = new Map, this.fkm = new Map, this.MYl = Vector2D_1.Vector2D
+            .Create()
     }
     InitInteract(t) {
         this.vzi || (this.vzi = new HonamiStoryGamepadInteractController_1.HonamiStoryGamepadInteractController)
@@ -29,7 +31,8 @@ class HonamiStoryGamepadLogicController {
         this.fkm.set(t, e)
     }
     SetCurItem(t) {
-        this.ckm = t, this.fpf = t?.GetData()?.GetIncId() ?? -1
+        this.ckm = t, this.fpf = t?.GetData()
+            ?.GetIncId() ?? -1
     }
     SetScrollingPosition(t) {
         this.Zof = t
@@ -68,8 +71,10 @@ class HonamiStoryGamepadLogicController {
             o = !1;
         for (let t = 0, e = this.vzi.PanelBaseList.length; t < e; ++t) {
             var a = this.vzi.PanelBaseList[t],
-                n = (this.MYl.Set(0, 0), a.GetRootItem().GetPositionInViewportWithPivot(!0, this.MYl.ToUeVector2D())),
-                a = (this.MYl.Set(1, 1), a.GetRootItem().GetPositionInViewportWithPivot(!0, this.MYl.ToUeVector2D()));
+                n = (this.MYl.Set(0, 0), a.GetRootItem()
+                    .GetPositionInViewportWithPivot(!0, this.MYl.ToUeVector2D())),
+                a = (this.MYl.Set(1, 1), a.GetRootItem()
+                    .GetPositionInViewportWithPivot(!0, this.MYl.ToUeVector2D()));
             if (i.X < n.X) break;
             o = i.X <= a.X, r = t
         }
@@ -78,21 +83,28 @@ class HonamiStoryGamepadLogicController {
     JumpToPrevPanelNew() {
         var [t, e] = this.gpf();
         let i = -1;
-        i = e ? t - 1 < 0 ? this.vzi.PanelBaseList.length - 1 : t - 1 : t < 0 ? this.vzi.PanelBaseList.length - 1 : t;
+        i = e ? t - 1 < 0 ? this.vzi.PanelBaseList.length - 1 : t - 1 : t < 0 ? this.vzi.PanelBaseList.length - 1 :
+            t;
         e = this.vzi.PanelBaseList[i];
-        e && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationMousePositionForView(e.GetRootItem())
+        e && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationMousePositionForView(e
+            .GetRootItem())
     }
     JumpToNextPanelNew() {
-        var [t] = this.gpf(), t = t + 1 > this.vzi.PanelBaseList.length - 1 ? 0 : t + 1, t = this.vzi.PanelBaseList[t];
-        t && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationMousePositionForView(t.GetRootItem())
+        var [t] = this.gpf(), t = t + 1 > this.vzi.PanelBaseList.length - 1 ? 0 : t + 1, t = this.vzi.PanelBaseList[
+            t];
+        t && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationMousePositionForView(t
+            .GetRootItem())
     }
     SetPanelIndexByGridItem(t) {
         this.mkm = this.vzi.GetPanelIndexByGridItem(t);
         var e = t.GetData();
-        this.wKs = e ? e.GetPosition() : t.GetEmptyPosition(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 78, "当前导航到的Panel Index", ["panelIndex", this.mkm]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 78, "当前导航到的Position", ["position", this.wKs])
+        this.wKs = e ? e.GetPosition() : t.GetEmptyPosition(), Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+                "HonamiStory", 78, "当前导航到的Panel Index", ["panelIndex", this.mkm]), Log_1.Log.CheckDebug() && Log_1
+            .Log.Debug("HonamiStory", 78, "当前导航到的Position", ["position", this.wKs])
     }
     SetFocusByGridItem(t) {
-        t.Data && t.Data.GetIncId() === this.fpf && (t = t.GetBtnItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationMousePositionForView(t)
+        t.Data && t.Data.GetIncId() === this.fpf && (t = t.GetBtnItem()) && ControllerHolder_1.ControllerHolder
+            .UiNavigationNewController.SetNavigationMousePositionForView(t)
     }
     gkm(t) {
         let e = t[0];
@@ -105,7 +117,8 @@ class HonamiStoryGamepadLogicController {
     SetFocusByCurPanelIndex() {
         var t = this.GetBackpackTypeByPanelIndex(this.mkm),
             e = this.Wee.get(this.mkm);
-        e ? this.SetFocusByGridItem(e) : (e = this.vzi.GetGridItemListByBackpackType(t), (t = this.gkm(e)) && this.SetFocusByGridItem(t))
+        e ? this.SetFocusByGridItem(e) : (e = this.vzi.GetGridItemListByBackpackType(t), (t = this.gkm(e)) && this
+            .SetFocusByGridItem(t))
     }
     PickUp(t) {
         this.SSf = t.GetItemGridItem(), this.vzi.OnPickUp(t)
@@ -126,7 +139,8 @@ class HonamiStoryGamepadLogicController {
     }
     SwitchToGamepadState(t = !1) {
         var e = 4 === ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogicState();
-        ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetLockUseDragState(e), this.SetDefaultFocus(t)
+        ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetLockUseDragState(e), this.SetDefaultFocus(
+            t)
     }
     CancelOperationByGamepad() {
         var t;
@@ -137,37 +151,58 @@ class HonamiStoryGamepadLogicController {
     }
     MSf() {
         var t;
-        return !!this.ckm && !(!(t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0)) || !HonamiStoryUtil_1.HonamiStoryUtil.CheckEventDataInItemViewport(t, this.ckm.GetRootItem(), !0))
+        return !!this.ckm && !(!(t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0)) || !
+            HonamiStoryUtil_1.HonamiStoryUtil.CheckEventDataInItemViewport(t, this.ckm.GetRootItem(), !0))
     }
     Cancel() {
         var t;
-        this.SSf && (t = this.GetGridItemByAnyItem(this.SSf.GetRootItem())) && this.SetPanelIndexByGridItem(t), this.Ckm(), this.vzi.Reset(), this.MSf() ? this.TriggerCurItemEnterGrid() : (this.ckm = void 0, this.fpf = -1), this.SSf = void 0
+        this.SSf && (t = this.GetGridItemByAnyItem(this.SSf.GetRootItem())) && this.SetPanelIndexByGridItem(t), this
+            .Ckm(), this.vzi.Reset(), this.MSf() ? this.TriggerCurItemEnterGrid() : (this.ckm = void 0, this.fpf = -
+                1), this.SSf = void 0
     }
     Discard() {
         var t, e;
-        this.ckm && (t = this.ckm.GetData()) && (e = 1 === this.ckm.GetBackpackType() ? 2 : 4, 0 < ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(3).GetCapacity() ? ModelManager_1.ModelManager.HonamiStoryModel.SetItemIntoBag(t, e, 3) && ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0) : (HonamiStoryController_1.HonamiStoryController.RequestDiscardItem(t, e), ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0)))
+        this.ckm && (t = this.ckm.GetData()) && (e = 1 === this.ckm.GetBackpackType() ? 2 : 4, 0 < ModelManager_1
+            .ModelManager.HonamiStoryModel.GetBackPackData(3)
+            .GetCapacity() ? ModelManager_1.ModelManager.HonamiStoryModel.SetItemIntoBag(t, e, 3) &&
+            ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0) : (HonamiStoryController_1
+                .HonamiStoryController.RequestDiscardItem(t, e), ModelManager_1.ModelManager.HonamiStoryModel
+                .SetBackpackLogicState(0)))
     }
     SellSingleOne() {
         var t, e;
-        this.ckm && (t = this.ckm.GetData()) && (e = 0 === this.ckm.GetBackpackType() ? 1 : 4, ModelManager_1.ModelManager.HonamiStoryModel.SellSingleItem(t, e).then(t => {
-            t && ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0)
-        }))
+        this.ckm && (t = this.ckm.GetData()) && (e = 0 === this.ckm.GetBackpackType() ? 1 : 4, ModelManager_1
+            .ModelManager.HonamiStoryModel.SellSingleItem(t, e)
+            .then(t => {
+                t && ModelManager_1.ModelManager.HonamiStoryModel.SetBackpackLogicState(0)
+            }))
     }
     QuickEquipOn() {
         var t, e, i;
-        this.ckm && (t = this.ckm.GetData()) && (e = this.ckm.GetBackpackType(), i = t.GetPosition(), 1 === e || 0 === e ? 1 === t.GetItemType() ? ModelManager_1.ModelManager.HonamiStoryModel.QuickEquipFromBackpack(t, i) || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_ShowTips_CantQuickEquip") : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_CantEquipNormalItem") : 2 === e && ModelManager_1.ModelManager.HonamiStoryModel.QuickPickUpFromPickUpBox(t, i))
+        this.ckm && (t = this.ckm.GetData()) && (e = this.ckm.GetBackpackType(), i = t.GetPosition(), 1 === e ||
+            0 === e ? 1 === t.GetItemType() ? ModelManager_1.ModelManager.HonamiStoryModel
+            .QuickEquipFromBackpack(t, i) || ControllerHolder_1.ControllerHolder.ScrollingTipsController
+            .ShowTipsByTextId("HonamiStory_ShowTips_CantQuickEquip") : ControllerHolder_1.ControllerHolder
+            .ScrollingTipsController.ShowTipsByTextId("HonamiStory_CantEquipNormalItem") : 2 === e &&
+            ModelManager_1.ModelManager.HonamiStoryModel.QuickPickUpFromPickUpBox(t, i))
     }
     QuickEquipOff() {
         var t, e;
-        this.ckm && (t = this.ckm.GetData()) && (e = this.IsInGame() ? 2 : 1, ModelManager_1.ModelManager.HonamiStoryModel.SetItemIntoBag(t, 4, e) || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_NoEnoughSpace"))
+        this.ckm && (t = this.ckm.GetData()) && (e = this.IsInGame() ? 2 : 1, ModelManager_1.ModelManager
+            .HonamiStoryModel.SetItemIntoBag(t, 4, e) || ControllerHolder_1.ControllerHolder
+            .ScrollingTipsController.ShowTipsByTextId("HonamiStory_NoEnoughSpace"))
     }
     async SetLockStatus() {
         var t, e, i, r;
-        this.ckm && (t = this.ckm.GetData()) && (e = this.ckm.GetBackpackType(), i = t.IsLock(), r = HonamiStoryDefine_1.HonamiBackpackTypeMap.get(e), await HonamiStoryController_1.HonamiStoryController.RequestHonamiStoryLockItem(t.GetIncId(), r, !i), t.SetIsLock(!i), r = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()) && r.RefreshItemLockState(t, e)
+        this.ckm && (t = this.ckm.GetData()) && (e = this.ckm.GetBackpackType(), i = t.IsLock(), r =
+            HonamiStoryDefine_1.HonamiBackpackTypeMap.get(e), await HonamiStoryController_1
+            .HonamiStoryController.RequestHonamiStoryLockItem(t.GetIncId(), r, !i), t.SetIsLock(!i), r =
+            ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic()) && r.RefreshItemLockState(t, e)
     }
     Collect() {
         var t, e;
-        this.ckm && (t = this.ckm.GetData()) && (e = t.GetPosition(), ModelManager_1.ModelManager.HonamiStoryModel.QuickPickUpFromPickUpBox(t, e))
+        this.ckm && (t = this.ckm.GetData()) && (e = t.GetPosition(), ModelManager_1.ModelManager.HonamiStoryModel
+            .QuickPickUpFromPickUpBox(t, e))
     }
     TriggerCurItemEnterGrid() {
         var t;

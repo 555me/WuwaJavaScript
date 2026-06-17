@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbEntityBundleChildInfo = void 0;
 class FbEntityBundleChildInfo {
     constructor(t) {
-        this.FbDataInternal = t, this.K9l = !1, this.$9l = !1, this.X9l = !1, this.Y9l = 0, this.a_h = !1, this.I9o = 0
+        this.FbDataInternal = t, this.K9l = !1, this.$9l = !1, this.X9l = !1, this.Y9l = 0, this.a_h = !1, this
+            .I9o = 0
     }
     static Create(t) {
         if (t) return new FbEntityBundleChildInfo(t)

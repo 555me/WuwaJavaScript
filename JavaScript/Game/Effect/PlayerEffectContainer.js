@@ -10,32 +10,40 @@ const EventDefine_1 = require("../Common/Event/EventDefine"),
     PLAYER_EFFECT_LRU_CAPACITY = 200;
 class PlayerEffectContainer {
     constructor() {
-        this.Bpe = new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.bpe = new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.qpe = new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.Gpe = new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.Npe = new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.Ope = new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.Mqn = new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.kpe = () => {
-            for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.Ope[e] = this.Npe[e];
-            var t, i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
-            for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) {
-                var n = i[e],
-                    r = n?.EntityHandle;
-                n?.IsMyRole() && r ? this.Npe[e] = r.Id : this.Npe[e] = 0
-            }
-            for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.Gpe[e] = -1, this.Mqn[e] = !1;
-            for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.qpe[e] = e, 0 < this.Ope[e] && -1 < (t = this.Fpe(this.Ope[e])) && (this.Gpe[t] = e, this.Mqn[e] = !0);
-            for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.Mqn[e] || this.Bpe[e].Clear();
-            for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) {
-                var s, a = this.Gpe[e];
-                if (-1 < a) {
-                    let t = -1;
-                    for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++)
-                        if (this.qpe[e] === a) {
-                            t = e;
-                            break
-                        } e !== t && -1 < t && (s = this.Bpe[t], this.Bpe[t] = this.Bpe[e], this.Bpe[e] = s, s = this.qpe[t], this.qpe[t] = this.qpe[e], this.qpe[e] = s, s = this.bpe[t], this.bpe[t] = this.bpe[e], this.bpe[e] = s)
+        this.Bpe = new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.bpe = new Array(SceneTeamDefine_1
+                .SCENE_TEAM_MAX_NUM), this.qpe = new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.Gpe =
+            new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.Npe = new Array(SceneTeamDefine_1
+                .SCENE_TEAM_MAX_NUM), this.Ope = new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.Mqn =
+            new Array(SceneTeamDefine_1.SCENE_TEAM_MAX_NUM), this.kpe = () => {
+                for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.Ope[e] = this.Npe[e];
+                var t, i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
+                for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) {
+                    var n = i[e],
+                        r = n?.EntityHandle;
+                    n?.IsMyRole() && r ? this.Npe[e] = r.Id : this.Npe[e] = 0
+                }
+                for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.Gpe[e] = -1, this.Mqn[e] = !1;
+                for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.qpe[e] = e, 0 < this.Ope[e] && -
+                    1 < (t = this.Fpe(this.Ope[e])) && (this.Gpe[t] = e, this.Mqn[e] = !0);
+                for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.Mqn[e] || this.Bpe[e].Clear();
+                for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) {
+                    var s, a = this.Gpe[e];
+                    if (-1 < a) {
+                        let t = -1;
+                        for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++)
+                            if (this.qpe[e] === a) {
+                                t = e;
+                                break
+                            } e !== t && -1 < t && (s = this.Bpe[t], this.Bpe[t] = this.Bpe[e], this.Bpe[e] = s, s =
+                            this.qpe[t], this.qpe[t] = this.qpe[e], this.qpe[e] = s, s = this.bpe[t], this.bpe[
+                                t] = this.bpe[e], this.bpe[e] = s)
+                    }
                 }
             }
-        }
     }
     Initialize() {
-        for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.Bpe[e] = EffectSystem_1.EffectSystem.CreateEffectLru(PLAYER_EFFECT_LRU_CAPACITY), this.bpe[e] = e;
+        for (let e = 0; e < SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++) this.Bpe[e] = EffectSystem_1.EffectSystem
+            .CreateEffectLru(PLAYER_EFFECT_LRU_CAPACITY), this.bpe[e] = e;
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.kpe)
     }
     Clear() {
@@ -66,7 +74,8 @@ class PlayerEffectContainer {
     }
     CreateEffectHandleFromPool(e, t) {
         var i = this.Vpe(t);
-        if (!(i < 0)) return e = this.Bpe[i].Create(e), i = this.bpe[i], e && (e.CreateSource = 2 + i, e.SourceEntityId = t.EntityId), e
+        if (!(i < 0)) return e = this.Bpe[i].Create(e), i = this.bpe[i], e && (e.CreateSource = 2 + i, e
+            .SourceEntityId = t.EntityId), e
     }
     GetEffectHandleFromPool(e, t) {
         var i = this.Vpe(t);
@@ -87,7 +96,8 @@ class PlayerEffectContainer {
             }
             return !1
         }
-        return e.SourceEntityId = -1, this.Bpe[t].Put(e.GetEffectSpec().GetProxyHandle())
+        return e.SourceEntityId = -1, this.Bpe[t].Put(e.GetEffectSpec()
+            .GetProxyHandle())
     }
     LruRemoveExternal(e) {
         var t = e.SourceEntityId,

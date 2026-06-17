@@ -7,17 +7,21 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     FloroRanchDefine_1 = require("../../FloroRanchDefine");
 class FloroRanchUiItemBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Entity = void 0, this.CanBindEntity = !0, this.OnEntityChangedCallback = i => {}
+        super(...arguments), this.Entity = void 0, this.CanBindEntity = !0, this.OnEntityChangedCallback =
+        i => {}
     }
     GetEntity() {
         return this.Entity
     }
     BindData(i) {
-        this.CanBindEntity ? (this.Entity = i, this.CanBindEntity = !1, this.OnEntityChangedCallback?.(i.GetPoint())) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, this.constructor.name + " 已经绑定了数据", ["entity", i.Info()])
+        this.CanBindEntity ? (this.Entity = i, this.CanBindEntity = !1, this.OnEntityChangedCallback?.(i
+            .GetPoint())) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, this
+            .constructor.name + " 已经绑定了数据", ["entity", i.Info()])
     }
     UnbindData() {
         var i;
-        this.Entity && (i = this.Entity.GetPoint(), this.Entity = void 0, this.CanBindEntity = !0, this.OnEntityChangedCallback?.(i))
+        this.Entity && (i = this.Entity.GetPoint(), this.Entity = void 0, this.CanBindEntity = !0, this
+            .OnEntityChangedCallback?.(i))
     }
     async ShowUiItem() {}
     async HideUiItem() {}
@@ -40,11 +44,14 @@ class FloroRanchUiItemBase extends UiPanelBase_1.UiPanelBase {
     async PlaySkillAnim() {}
     ShowCoinNiagara(i) {}
     ResetLayer() {
-        var i = this.Entity?.CheckGetComponent(0).Point ?? -1;
-        this.GetOriginalItem().SetHierarchyIndex(i)
+        var i = this.Entity?.CheckGetComponent(0)
+            .Point ?? -1;
+        this.GetOriginalItem()
+            .SetHierarchyIndex(i)
     }
     SetLayerTop() {
-        this.GetOriginalItem().SetHierarchyIndex(FloroRanchDefine_1.FLORO_RANCH_CARD_ITEM_MAX_HIERACHY)
+        this.GetOriginalItem()
+            .SetHierarchyIndex(FloroRanchDefine_1.FLORO_RANCH_CARD_ITEM_MAX_HIERACHY)
     }
     BindEntityChangedCallback(i) {
         this.OnEntityChangedCallback = i

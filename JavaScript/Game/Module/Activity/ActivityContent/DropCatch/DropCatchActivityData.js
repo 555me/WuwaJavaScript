@@ -116,7 +116,9 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateTargetLevelData(t) {
         var e, i;
-        t && (e = t.otC, i = this.dTf.get(e) ?? new DropCatchLevelData) && (i.ConfigId = e, i.RewardStates = t.WIf, i.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.yzs), i.HighestScore = t.SMs, this.dTf.set(e, i))
+        t && (e = t.otC, i = this.dTf.get(e) ?? new DropCatchLevelData) && (i.ConfigId = e, i.RewardStates = t
+            .WIf, i.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.yzs), i.HighestScore = t.SMs, this.dTf
+            .set(e, i))
     }
     GetExDataRedPointShowState() {
         return this.GetCanReceive()
@@ -129,7 +131,8 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
     }
     CheckLevelCompleted(t) {
         var e = this.GetLevelData(t);
-        return e ? 0 !== e.GetTargetStarState(0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "找不到对应关卡信息", ["levelId", t]), !1)
+        return e ? 0 !== e.GetTargetStarState(0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87,
+            "找不到对应关卡信息", ["levelId", t]), !1)
     }
     GetLevelUnlockHintText(t) {
         var e = this?.GetLevelData(t);
@@ -139,13 +142,15 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
             if (i < e) {
                 e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(e - i);
                 if (e.CountDownText) {
-                    i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("CoinCatch_LevelUnlockTimer_1");
+                    i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(
+                        "CoinCatch_LevelUnlockTimer_1");
                     if (i) return StringUtils_1.StringUtils.Format(i, e.CountDownText)
                 }
             } else {
                 i = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayById(t);
                 if (i) {
-                    e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("CoinCatch_UnlockLevelCondition_1");
+                    e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(
+                        "CoinCatch_UnlockLevelCondition_1");
                     if (e) return StringUtils_1.StringUtils.Format(e, i.OpenDay.toString())
                 }
             }

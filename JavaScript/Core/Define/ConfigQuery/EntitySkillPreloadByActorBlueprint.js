@@ -23,7 +23,8 @@ const initStat = Stats_1.Stat.CreateNoFlameGraph("configEntitySkillPreloadByActo
     CONFIG_LIST_STAT_PREFIX = "configEntitySkillPreloadByActorBlueprint.GetConfigList(";
 exports.configEntitySkillPreloadByActorBlueprint = {
     Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
+        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
+            initStat?.Stop()
     },
     GetConfigList: (t, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start();
@@ -33,18 +34,27 @@ exports.configEntitySkillPreloadByActorBlueprint = {
             if (o) {
                 var e = KEY_PREFIX + `#${t})`;
                 const l = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (l) return i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
+                if (l) return i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon
+                    .AllConfigStatementStat.Stop(), l
             }
             if (n = ConfigCommon_1.ConfigCommon.BindString(handleId, 1, t, ...logPair)) {
                 const l = new Array;
                 for (;;) {
-                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["ActorBlueprint", t])) break;
+                    if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["ActorBlueprint", t]))
+                        break;
                     var r = void 0;
-                    if ([n, r] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActorBlueprint", t]), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    r = EntitySkillPreload_1.EntitySkillPreload.getRootAsEntitySkillPreload(new byte_buffer_1.ByteBuffer(new Uint8Array(r.buffer)));
+                    if ([n, r] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, [
+                            "ActorBlueprint", t
+                        ]), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(),
+                        getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat
+                        .Stop();
+                    r = EntitySkillPreload_1.EntitySkillPreload.getRootAsEntitySkillPreload(new byte_buffer_1
+                        .ByteBuffer(new Uint8Array(r.buffer)));
                     l.push(r)
                 }
-                return o && (e = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, l, l.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
+                return o && (e = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, l, l.length)),
+                    ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigListStat
+                    ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), l
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

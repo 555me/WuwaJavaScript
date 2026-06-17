@@ -6,7 +6,8 @@ const CountryExploreLevelRewardData_1 = require("./CountryExploreLevelRewardData
     CountryExploreScoreData_1 = require("./CountryExploreScoreData");
 class CountryExploreLevelData {
     constructor() {
-        this.z5t = 0, this.Z5t = 0, this.eVt = 0, this.tVt = new Map, this.iVt = [], this.oVt = [], this.rVt = new Map, this.nVt = [], this.sVt = 0
+        this.z5t = 0, this.Z5t = 0, this.eVt = 0, this.tVt = new Map, this.iVt = [], this.oVt = [], this.rVt =
+            new Map, this.nVt = [], this.sVt = 0
     }
     Initialize(e, t) {
         this.z5t = e, this.sVt = 0;
@@ -23,7 +24,8 @@ class CountryExploreLevelData {
         s || (s = new Map, this.rVt.set(e, s)), s.set(t, a), this.nVt.push(a)
     }
     GetExploreScoreData(e, t) {
-        return this.rVt.get(e)?.get(t)
+        return this.rVt.get(e)
+            ?.get(t)
     }
     GetAllExploreScoreData() {
         return this.nVt
@@ -34,12 +36,14 @@ class CountryExploreLevelData {
             for (var [t, r] of a) {
                 var o = r.LastProgress,
                     o = a.get(o);
-                o && !o.GetIsReceived() || (r.CanReceive() || r.GetIsReceived() || t > r.GetAreaProgress()) && e.push(r)
+                o && !o.GetIsReceived() || (r.CanReceive() || r.GetIsReceived() || t > r.GetAreaProgress()) && e
+                    .push(r)
             }
         return e
     }
     SetExploreScoreDataReceived(e, t, r) {
-        this.GetExploreScoreData(e, t)?.SetReceived(r)
+        this.GetExploreScoreData(e, t)
+            ?.SetReceived(r)
     }
     GetCountryId() {
         return this.z5t

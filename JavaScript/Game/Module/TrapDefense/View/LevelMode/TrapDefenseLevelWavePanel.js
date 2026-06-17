@@ -20,7 +20,11 @@ class TrapDefenseLevelWavePanel extends UiPanelBase_1.UiPanelBase {
     }
     UpdateData(e) {
         var s;
-        this.SetActive(e.IsEndless), (this.LevelData = e).IsEndless && (s = 0 < e.MaxFinishWaveTimes, this.GetItem(0)?.SetUIActive(!s), this.GetItem(1)?.SetUIActive(s), s) && this.GetArtText(2)?.SetText(e.MaxFinishWaveTimes.toString())
+        this.SetActive(e.IsEndless), (this.LevelData = e)
+            .IsEndless && (s = 0 < e.MaxFinishWaveTimes, this.GetItem(0)
+                ?.SetUIActive(!s), this.GetItem(1)
+                ?.SetUIActive(s), s) && this.GetArtText(2)
+            ?.SetText(e.MaxFinishWaveTimes.toString())
     }
 }
 exports.TrapDefenseLevelWavePanel = TrapDefenseLevelWavePanel;

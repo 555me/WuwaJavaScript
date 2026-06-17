@@ -11,8 +11,10 @@ class CardDetailAttributeItemData {
     }
 }
 exports.CardDetailAttributeItemData = CardDetailAttributeItemData;
-const HIGH_LIGHT_BG_PATH = "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity24/SoundRemnantArena/Outside/SP_CardAttrBg1.SP_CardAttrBg1",
-    BG_PATH = "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity24/SoundRemnantArena/Outside/SP_CardAttrBg2.SP_CardAttrBg2";
+const HIGH_LIGHT_BG_PATH =
+    "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity24/SoundRemnantArena/Outside/SP_CardAttrBg1.SP_CardAttrBg1",
+    BG_PATH =
+    "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity24/SoundRemnantArena/Outside/SP_CardAttrBg2.SP_CardAttrBg2";
 class CardDetailAttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.wWl = !0
@@ -25,11 +27,14 @@ class CardDetailAttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.AttributeName), this.GetText(2).SetText(t.AttributeValue.toString()), this.RefreshHighLightState(t.IsHighLight)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.AttributeName), this.GetText(2)
+            .SetText(t.AttributeValue.toString()), this.RefreshHighLightState(t.IsHighLight)
     }
     RefreshHighLightState(t) {
         var i, e, r, s;
-        this.wWl !== t && (this.wWl = t, i = this.GetSprite(0), e = this.GetText(1), r = this.GetText(2), s = t ? HIGH_LIGHT_BG_PATH : BG_PATH, this.SetSpriteByPath(s, i, !1), i.SetChangeColor(s = !t, i.changeColor), e.SetChangeColor(s, e.changeColor), r.SetChangeColor(s, r.changeColor))
+        this.wWl !== t && (this.wWl = t, i = this.GetSprite(0), e = this.GetText(1), r = this.GetText(2), s =
+            t ? HIGH_LIGHT_BG_PATH : BG_PATH, this.SetSpriteByPath(s, i, !1), i.SetChangeColor(s = !t, i
+                .changeColor), e.SetChangeColor(s, e.changeColor), r.SetChangeColor(s, r.changeColor))
     }
 }
 exports.CardDetailAttributeItem = CardDetailAttributeItem;

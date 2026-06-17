@@ -33,5 +33,6 @@ class ConfigCurveUtils {
         }
         return this.BaseCurve.N = e.N, this.BaseCurve
     }
-}(exports.ConfigCurveUtils = ConfigCurveUtils).BaseCurve = void 0;
+}(exports.ConfigCurveUtils = ConfigCurveUtils)
+.BaseCurve = void 0;
 //# sourceMappingURL=ConfigCurveUtils.js.map

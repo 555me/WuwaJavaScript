@@ -11,10 +11,12 @@ class RogueGotoNextFloor {
         return this.bb_pos = o, this.bb = t, this
     }
     static getRootAsRogueGotoNextFloor(o, t) {
-        return (t || new RogueGotoNextFloor).__init(o.readInt32(o.position()) + o.position(), o)
+        return (t || new RogueGotoNextFloor)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsRogueGotoNextFloor(o, t) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RogueGotoNextFloor).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RogueGotoNextFloor)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static startRogueGotoNextFloor(o) {
         o.startObject(0)

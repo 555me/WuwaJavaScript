@@ -18,10 +18,12 @@ class WeatherSwitch {
         return GameUtils_1.GameUtils.ConvertToMap(this.weatherLength(), this.weatherKey, this.weatherValue, this)
     }
     weatherKey(t) {
-        return this.weather(t)?.key()
+        return this.weather(t)
+            ?.key()
     }
     weatherValue(t) {
-        return this.weather(t)?.value()
+        return this.weather(t)
+            ?.value()
     }
     get ValidTime() {
         return GameUtils_1.GameUtils.ConvertToArray(this.validtimeLength(), this.validtime, this)
@@ -48,7 +50,8 @@ class WeatherSwitch {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsWeatherSwitch(t, i) {
-        return (i || new WeatherSwitch).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new WeatherSwitch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -57,14 +60,16 @@ class WeatherSwitch {
     name(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetWeatherAt(t, i) {
         return this.weather(t)
     }
     weather(t, i) {
         var s = this.J7.__offset(this.z7, 8);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     weatherLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -83,7 +88,9 @@ class WeatherSwitch {
     }
     validtimeArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     unlockcondition() {
         var t = this.J7.__offset(this.z7, 12);
@@ -96,12 +103,14 @@ class WeatherSwitch {
     background(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     icon(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     questid() {
         var t = this.J7.__offset(this.z7, 20);
@@ -120,7 +129,9 @@ class WeatherSwitch {
     }
     banarealistArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.WeatherSwitch = WeatherSwitch;

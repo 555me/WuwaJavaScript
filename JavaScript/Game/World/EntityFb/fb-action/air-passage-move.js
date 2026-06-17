@@ -11,10 +11,12 @@ class AirPassageMove {
         return this.bb_pos = s, this.bb = t, this
     }
     static getRootAsAirPassageMove(s, t) {
-        return (t || new AirPassageMove).__init(s.readInt32(s.position()) + s.position(), s)
+        return (t || new AirPassageMove)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     static getSizePrefixedRootAsAirPassageMove(s, t) {
-        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AirPassageMove).__init(s.readInt32(s.position()) + s.position(), s)
+        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AirPassageMove)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     type(s) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class AirPassageMove {
         return s.endObject()
     }
     static createAirPassageMove(s, t, e, a, i) {
-        return AirPassageMove.startAirPassageMove(s), AirPassageMove.addType(s, t), AirPassageMove.addMaxOffsetDistance(s, e), AirPassageMove.addIsOneWay(s, a), AirPassageMove.addLayerVerticalLimit(s, i), AirPassageMove.endAirPassageMove(s)
+        return AirPassageMove.startAirPassageMove(s), AirPassageMove.addType(s, t), AirPassageMove
+            .addMaxOffsetDistance(s, e), AirPassageMove.addIsOneWay(s, a), AirPassageMove.addLayerVerticalLimit(s,
+                i), AirPassageMove.endAirPassageMove(s)
     }
 }
 exports.AirPassageMove = AirPassageMove;

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionVarRefHelper_1 = require("../Var/UnionVarRefHelper");
 class FbComparePlayerNumInDungeon {
     constructor(e) {
-        this.FbDataInternal = e, this.u_h = !1, this.f8o = void 0, this.OJh = !1, this.FJh = void 0, this.KJh = !1, this.$Jh = void 0
+        this.FbDataInternal = e, this.u_h = !1, this.f8o = void 0, this.OJh = !1, this.FJh = void 0, this.KJh = !1,
+            this.$Jh = void 0
     }
     static Create(e) {
         if (e) return new FbComparePlayerNumInDungeon(e)
@@ -18,7 +19,9 @@ class FbComparePlayerNumInDungeon {
     }
     get CompareValue() {
         var e, t;
-        return !this.KJh && (this.KJh = !0, e = this.FbDataInternal.compareValueType(), t = UnionVarRefHelper_1.UnionVarRefHelper.GetUnionVarRefObject(e)) && (this.$Jh = UnionVarRefHelper_1.UnionVarRefHelper.ReadUnionVarRef(e, this.FbDataInternal.compareValue(t))), this.$Jh
+        return !this.KJh && (this.KJh = !0, e = this.FbDataInternal.compareValueType(), t = UnionVarRefHelper_1
+            .UnionVarRefHelper.GetUnionVarRefObject(e)) && (this.$Jh = UnionVarRefHelper_1.UnionVarRefHelper
+            .ReadUnionVarRef(e, this.FbDataInternal.compareValue(t))), this.$Jh
     }
 }
 exports.FbComparePlayerNumInDungeon = FbComparePlayerNumInDungeon;

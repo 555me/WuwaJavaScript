@@ -9,7 +9,8 @@ class UnionSetJigsawItemHelper {
         if (e === fb_action_1.UnionSetJigsawItem.MoveJigsawItem) return new fb_action_1.MoveJigsawItem
     }
     static ReadUnionSetJigsawItem(e, t) {
-        return void 0 !== t && e === fb_action_1.UnionSetJigsawItem.MoveJigsawItem ? FbMoveJigsawItem_1.FbMoveJigsawItem.Create(t) : void 0
+        return void 0 !== t && e === fb_action_1.UnionSetJigsawItem.MoveJigsawItem ? FbMoveJigsawItem_1
+            .FbMoveJigsawItem.Create(t) : void 0
     }
 }
 exports.UnionSetJigsawItemHelper = UnionSetJigsawItemHelper;

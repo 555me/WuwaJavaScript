@@ -20,7 +20,9 @@ class BuildingData {
     }
     GetConsumeCount() {
         var t = ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(this.Id);
-        return 0 === this.Level ? t.UnLockPrice : ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingUpGradeCurveByGroupIdAndLevel(t.UpGradeCurve, this.Level).UpGradePrice
+        return 0 === this.Level ? t.UnLockPrice : ConfigManager_1.ConfigManager.BuildingConfig
+            .GetBuildingUpGradeCurveByGroupIdAndLevel(t.UpGradeCurve, this.Level)
+            .UpGradePrice
     }
     bJs(t, e) {
         return {
@@ -32,15 +34,24 @@ class BuildingData {
         var t = MathUtils_1.MathUtils.Clamp(t, 1, this.LevelMax),
             e = [],
             i = ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(this.Id),
-            i = ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingUpGradeCurveByGroupIdAndLevel(i.UpGradeCurve, t);
-        return 0 !== i.GoldAddition && (t = i.GoldAddition / 10 + "%", e.push(this.bJs("Moonfiesta_UP1", t))), 0 !== i.GoldAdditionFix && e.push(this.bJs("Moonfiesta_UP7", i.GoldAdditionFix.toString())), 0 !== i.WishAdditionFix && e.push(this.bJs("Moonfiesta_UP2", i.WishAdditionFix.toString())), 0 !== i.EnergyAddition && (t = i.EnergyAddition / 10 + "%", e.push(this.bJs("Moonfiesta_UP3", t))), 0 !== i.IdeaRatioAddition && (t = i.IdeaRatioAddition / 10 + "%", e.push(this.bJs("Moonfiesta_UP4", t))), 0 !== i.SuccessAddition && (t = i.SuccessAddition / 10 + "%", e.push(this.bJs("Moonfiesta_UP5", t))), 0 !== i.HeatAddition && e.push(this.bJs("Moonfiesta_UP6", i.HeatAddition.toString())), e
+            i = ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingUpGradeCurveByGroupIdAndLevel(i
+                .UpGradeCurve, t);
+        return 0 !== i.GoldAddition && (t = i.GoldAddition / 10 + "%", e.push(this.bJs("Moonfiesta_UP1", t))), 0 !==
+            i.GoldAdditionFix && e.push(this.bJs("Moonfiesta_UP7", i.GoldAdditionFix.toString())), 0 !== i
+            .WishAdditionFix && e.push(this.bJs("Moonfiesta_UP2", i.WishAdditionFix.toString())), 0 !== i
+            .EnergyAddition && (t = i.EnergyAddition / 10 + "%", e.push(this.bJs("Moonfiesta_UP3", t))), 0 !== i
+            .IdeaRatioAddition && (t = i.IdeaRatioAddition / 10 + "%", e.push(this.bJs("Moonfiesta_UP4", t))), 0 !==
+            i.SuccessAddition && (t = i.SuccessAddition / 10 + "%", e.push(this.bJs("Moonfiesta_UP5", t))), 0 !== i
+            .HeatAddition && e.push(this.bJs("Moonfiesta_UP6", i.HeatAddition.toString())), e
     }
     GetLevelUpIncreaseDesc() {
         var t = this.GetAdditionDataList(this.Level);
-        return t.length < 1 ? StringUtils_1.EMPTY_STRING : (t = t[0], MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.TextId) + " " + t.ValueText)
+        return t.length < 1 ? StringUtils_1.EMPTY_STRING : (t = t[0], MultiTextLang_1.configMultiTextLang
+            .GetLocalTextNew(t.TextId) + " " + t.ValueText)
     }
     GetAssociateRoleId() {
-        return ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(this.Id).AssociateRole
+        return ConfigManager_1.ConfigManager.BuildingConfig.GetBuildingById(this.Id)
+            .AssociateRole
     }
     get IsCanLevelUp() {
         var t = this.GetConsumeCount(),

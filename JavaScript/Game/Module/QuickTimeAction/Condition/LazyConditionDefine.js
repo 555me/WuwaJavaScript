@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.CfgLazyConditionForEntityEvent = exports.CfgLazyConditionForInput = exports.CfgLazyConditionForTag = exports.CfgLazyConditionForAttribute = exports.CfgLazyConditionBase = exports.CfgLazyConditionGroup = void 0;
+        value: !0
+    }), exports.CfgLazyConditionForEntityEvent = exports.CfgLazyConditionForInput = exports.CfgLazyConditionForTag =
+    exports.CfgLazyConditionForAttribute = exports.CfgLazyConditionBase = exports.CfgLazyConditionGroup = void 0;
 const GameplayTagUtils_1 = require("../../../../Core/Utils/GameplayTagUtils");
 class CfgLazyConditionGroup {
     constructor() {
@@ -16,7 +17,9 @@ class CfgLazyConditionBase {
 }
 class CfgLazyConditionForAttribute extends(exports.CfgLazyConditionBase = CfgLazyConditionBase) {
     constructor() {
-        super(), this.ComparisonLogic = void 0, this.Value = 0, this.RangeL = 0, this.RangeR = 0, this.AttributeId1 = 0, this.AttributeId2 = 0, this.AttributeRate = 0, this.Reverse = !1, this.ConditionType = 2
+        super(), this.ComparisonLogic = void 0, this.Value = 0, this.RangeL = 0, this.RangeR = 0, this
+            .AttributeId1 = 0, this.AttributeId2 = 0, this.AttributeRate = 0, this.Reverse = !1, this
+            .ConditionType = 2
     }
 }
 exports.CfgLazyConditionForAttribute = CfgLazyConditionForAttribute;
@@ -25,7 +28,8 @@ class CfgLazyConditionForTag extends CfgLazyConditionBase {
         super(), this.TagToCheck = void 0, this.AnyTag = !1, this.Reverse = !1, this.ConditionType = 1
     }
     InitForQta(t) {
-        this.TagToCheck = GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.Tags), this.AnyTag = t.AnyTag, this.Reverse = t.Reverse
+        this.TagToCheck = GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.Tags), this.AnyTag = t
+            .AnyTag, this.Reverse = t.Reverse
     }
 }
 exports.CfgLazyConditionForTag = CfgLazyConditionForTag;

@@ -22,10 +22,15 @@ class UiViewStorage {
                     SourceType: r[3] ?? 0
                 })
             } catch (e) {
-                e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 16, "[RegisterUiTsInfo]流程执行异常 1", e, ["error", e.message], ["ViewName", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[RegisterUiTsInfo]流程执行异常 2", ["ViewName", o], ["error", e]);
+                e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 16,
+                        "[RegisterUiTsInfo]流程执行异常 1", e, ["error", e.message], ["ViewName", o]) : Log_1.Log
+                    .CheckError() && Log_1.Log.Error("UiCore", 16, "[RegisterUiTsInfo]流程执行异常 2", ["ViewName", o], [
+                        "error", e
+                    ]);
                 continue
             }
         }
     }
-}(exports.UiViewStorage = UiViewStorage).hgr = new Map;
+}(exports.UiViewStorage = UiViewStorage)
+.hgr = new Map;
 //# sourceMappingURL=UiViewStorage.js.map

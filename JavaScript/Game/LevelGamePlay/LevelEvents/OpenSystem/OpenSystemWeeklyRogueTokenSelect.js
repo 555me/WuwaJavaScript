@@ -7,7 +7,8 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
     OpenSystemBase_1 = require("./OpenSystemBase");
 class OpenSystemWeeklyRogueToken extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, o) {
-        return ModelManager_1.ModelManager.WeeklyRogueModel.CurrentBindId = e.BoardId, WeeklyRogueController_1.WeeklyRogueController.Instance?.OpenTokenSelectViewById(e.BoardId) ?? !1
+        return ModelManager_1.ModelManager.WeeklyRogueModel.CurrentBindId = e.BoardId, WeeklyRogueController_1
+            .WeeklyRogueController.Instance?.OpenTokenSelectViewById(e.BoardId) ?? !1
     }
     GetViewName(e, o) {
         e = ModelManager_1.ModelManager.WeeklyRogueModel?.GetOptionByBindId(e.BoardId);

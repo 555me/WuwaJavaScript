@@ -11,10 +11,12 @@ class CheckSystemEventBvb {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckSystemEventBvb(t, e) {
-        return (e || new CheckSystemEventBvb).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckSystemEventBvb)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckSystemEventBvb(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckSystemEventBvb).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckSystemEventBvb)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CheckSystemEventBvb {
         return t.endObject()
     }
     static createCheckSystemEventBvb(t, e, s) {
-        return CheckSystemEventBvb.startCheckSystemEventBvb(t), CheckSystemEventBvb.addType(t, e), CheckSystemEventBvb.addEventName(t, s), CheckSystemEventBvb.endCheckSystemEventBvb(t)
+        return CheckSystemEventBvb.startCheckSystemEventBvb(t), CheckSystemEventBvb.addType(t, e),
+            CheckSystemEventBvb.addEventName(t, s), CheckSystemEventBvb.endCheckSystemEventBvb(t)
     }
 }
 exports.CheckSystemEventBvb = CheckSystemEventBvb;

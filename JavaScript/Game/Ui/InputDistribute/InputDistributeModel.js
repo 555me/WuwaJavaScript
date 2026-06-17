@@ -20,10 +20,14 @@ const Info_1 = require("../../../Core/Common/Info"),
     EMIT_EVENT_AXIS_DELTA = .05;
 class InputDistributeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Ymr = [], this.Z6a = [], this.Jmr = new Set, this.zmr = [], this.Zmr = new Map, this.edr = new Map, this.tdr = new Map, this.idr = new Map, this.odr = new Map, this.rdr = new Map, this.ndr = new Set, this.sdr = void 0, this.hdr = void 0, this.e8a = new Map, this.ldr = 0, this.cGC = !1, this.dGC = new Set
+        super(...arguments), this.Ymr = [], this.Z6a = [], this.Jmr = new Set, this.zmr = [], this.Zmr =
+            new Map, this.edr = new Map, this.tdr = new Map, this.idr = new Map, this.odr = new Map, this.rdr =
+            new Map, this.ndr = new Set, this.sdr = void 0, this.hdr = void 0, this.e8a = new Map, this.ldr = 0,
+            this.cGC = !1, this.dGC = new Set
     }
     OnInit() {
-        return this._dr(), this.udr(), this.cdr(), this.mdr(), this.ddr(), this.Cdr(), this.SetInputDistributeTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRootTag), !0
+        return this._dr(), this.udr(), this.cdr(), this.mdr(), this.ddr(), this.Cdr(), this
+            .SetInputDistributeTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRootTag), !0
     }
     OnClear() {
         this.ClearAllNotAllowFightInputViewNames(), this.Zmr.clear(), this.zmr.length = 0;
@@ -76,29 +80,42 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
     }
     InputAction(i, e) {
         var t = this.Mdr(i);
-        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "输入Action时，没有对应的ActionHandle", ["actionName", i]), !1;
+        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "输入Action时，没有对应的ActionHandle", [
+            "actionName", i
+        ]), !1;
         var n = ModelManager_1.ModelManager.InputModel?.GetCurrentInputData();
         if (n && !n.CheckActionInAllowFightActionNameList(i, t)) return !1;
         if (t.SetIsPress(e), InputDistributeDelay_1.delayInput.includes(i)) {
             let t = void 0;
-            this.edr.has(i) ? t = this.edr.get(i) : (t = new InputDistributeDelay_1.InputDistributeDelay, this.edr.set(i, t)), t.CheckCondition(i, e) && t.StartDelay(ConfigManager_1.ConfigManager.LevelGamePlayConfig.InteractInputCacheTime, e)
+            this.edr.has(i) ? t = this.edr.get(i) : (t = new InputDistributeDelay_1.InputDistributeDelay, this
+                .edr.set(i, t)), t.CheckCondition(i, e) && t.StartDelay(ConfigManager_1.ConfigManager
+                .LevelGamePlayConfig.InteractInputCacheTime, e)
         }
         if (this.HasActionLimitSet()) {
-            if (!this.IsActionInLimitSet(i)) return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideLimitActionInput, i, e), !1
+            if (!this.IsActionInLimitSet(i)) return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .GuideLimitActionInput, i, e), !1
         } else {
             n = t.GetInputDistributeTag();
-            if (n && !this.IsTagMatchAnyCurrentInputTag(n)) return e || t.TryReleaseActionIfLimitInputDistributeTag(), t.InputActionIgnoreLimit(e), !1;
+            if (n && !this.IsTagMatchAnyCurrentInputTag(n)) return e || t
+                .TryReleaseActionIfLimitInputDistributeTag(), t.InputActionIgnoreLimit(e), !1;
             if (!this.nNa(i, n)) return !1
         }
-        return t.InputAction(e), t.InputActionIgnoreLimit(e), e ? this.sdr = i : this.sdr && (this.sdr = void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputChangeForCond), !0
+        return t.InputAction(e), t.InputActionIgnoreLimit(e), e ? this.sdr = i : this.sdr && (this.sdr =
+            void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputChangeForCond), !0
     }
     nNa(t, i) {
         var i = this.GetInputDistributeTag(i);
-        return !i || !(!i.MatchTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.MouseInputTag) && !i.MatchTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag) && (i = ModelManager_1.ModelManager.UiNavigationModel) && i.CheckActionNameListInNavigation(t))
+        return !i || !(!i.MatchTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot
+            .MouseInputTag) && !i.MatchTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot
+                .NavigationTag) && (i = ModelManager_1.ModelManager.UiNavigationModel) && i
+            .CheckActionNameListInNavigation(t))
     }
     sNa(t, i) {
         var i = this.GetInputDistributeTag(i);
-        return !i || !(!i.MatchTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.MouseInputTag) && !i.MatchTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag) && (i = ModelManager_1.ModelManager.UiNavigationModel) && i.CheckAxisNameListInNavigation(t))
+        return !i || !(!i.MatchTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot
+            .MouseInputTag) && !i.MatchTag(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot
+                .NavigationTag) && (i = ModelManager_1.ModelManager.UiNavigationModel) && i
+            .CheckAxisNameListInNavigation(t))
     }
     GetCurrentActionName() {
         return this.sdr
@@ -113,54 +130,70 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
             var s = ModelManager_1.ModelManager.InputModel?.GetCurrentInputData();
             if (!s || s.CheckAxisInAllowFightAxisNameList(t, n)) {
                 if (this.HasActionLimitSet()) {
-                    if (!this.IsActionInLimitSet(t)) return Info_1.Info.AxisInputOptimize && (0 !== n.GetCacheAxisValue() || e) ? (n.InputAxis(0), void n.InputAxisIgnoreLimit(0)) : void n.InputAxisIgnoreLimit(i)
+                    if (!this.IsActionInLimitSet(t)) return Info_1.Info.AxisInputOptimize && (0 !== n
+                            .GetCacheAxisValue() || e) ? (n.InputAxis(0), void n.InputAxisIgnoreLimit(0)) :
+                        void n.InputAxisIgnoreLimit(i)
                 } else {
                     s = n.GetInputDistributeTag();
-                    if (s && !this.IsTagMatchAnyCurrentInputTag(s)) return Info_1.Info.AxisInputOptimize && (0 !== n.GetCacheAxisValue() || e) ? (n.InputAxis(0), void n.InputAxisIgnoreLimit(0)) : void n.InputAxisIgnoreLimit(i);
-                    if (!this.sNa(t, s)) return Info_1.Info.AxisInputOptimize && (0 !== n.GetCacheAxisValue() || e) ? (n.InputAxis(0), void n.InputAxisIgnoreLimit(0)) : void n.InputAxisIgnoreLimit(i)
+                    if (s && !this.IsTagMatchAnyCurrentInputTag(s)) return Info_1.Info.AxisInputOptimize && (
+                        0 !== n.GetCacheAxisValue() || e) ? (n.InputAxis(0), void n
+                        .InputAxisIgnoreLimit(0)) : void n.InputAxisIgnoreLimit(i);
+                    if (!this.sNa(t, s)) return Info_1.Info.AxisInputOptimize && (0 !== n.GetCacheAxisValue() ||
+                            e) ? (n.InputAxis(0), void n.InputAxisIgnoreLimit(0)) : void n
+                        .InputAxisIgnoreLimit(i)
                 }
-                n.InputAxis(i), n.InputAxisIgnoreLimit(i), this.Idr(t, i), 0 < Math.abs(i) ? this.hdr = t : this.hdr && (this.hdr = void 0)
+                n.InputAxis(i), n.InputAxisIgnoreLimit(i), this.Idr(t, i), 0 < Math.abs(i) ? this.hdr = t : this
+                    .hdr && (this.hdr = void 0)
             }
         }
     }
     Idr(t, i) {
-        this.sdr !== t && (this.ldr = 0), Math.abs(i) && Math.abs(i - this.ldr) > EMIT_EVENT_AXIS_DELTA && (this.sdr = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputChangeForCond), this.ldr = i)
+        this.sdr !== t && (this.ldr = 0), Math.abs(i) && Math.abs(i - this.ldr) > EMIT_EVENT_AXIS_DELTA && (this
+            .sdr = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputChangeForCond), this
+            .ldr = i)
     }
     GetCurrentAxisName() {
         return this.hdr
     }
     InputTouch(t, i) {
         var e, n = this.Tdr(t);
-        n ? (e = n.GetInputDistributeTag()) && !this.IsTagMatchAnyCurrentInputTag(e) || n.InputTouch(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "输入Action时，没有对应的ActionHandle", ["touchId", t])
+        n ? (e = n.GetInputDistributeTag()) && !this.IsTagMatchAnyCurrentInputTag(e) || n.InputTouch(i) : Log_1
+            .Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "输入Action时，没有对应的ActionHandle", ["touchId", t])
     }
     BindAction(t, i) {
         var e = this.Mdr(t);
-        e ? e.BindAction(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "绑定Action回调时，没有对应的ActionHandle", ["actionName", t])
+        e ? e.BindAction(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10,
+            "绑定Action回调时，没有对应的ActionHandle", ["actionName", t])
     }
     ExecuteDelayInputAction(t) {
         var i = this.Mdr(t);
-        i && this.edr.has(t) && this.edr.get(t).IsInputActive(!1) && i.InputAction(!1)
+        i && this.edr.has(t) && this.edr.get(t)
+            .IsInputActive(!1) && i.InputAction(!1)
     }
     BindActions(t, i) {
         for (const e of t) this.BindAction(e, i)
     }
     UnBindAction(t, i) {
         var e = this.Mdr(t);
-        e ? e.UnBindAction(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "取消绑定Action回调时，没有对应的ActionHandle", ["actionName", t])
+        e ? e.UnBindAction(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10,
+            "取消绑定Action回调时，没有对应的ActionHandle", ["actionName", t])
     }
     UnBindActions(t, i) {
         for (const e of t) this.UnBindAction(e, i)
     }
     BindActionIgnoreLimit(t, i) {
         var e = this.Mdr(t);
-        e ? e.BindActionIgnoreLimit(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "绑定Action回调时，没有对应的ActionHandle", ["actionName", t])
+        e ? e.BindActionIgnoreLimit(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10,
+            "绑定Action回调时，没有对应的ActionHandle", ["actionName", t])
     }
     UnBindActionIgnoreLimit(t, i) {
         var e = this.Mdr(t);
-        e ? e.UnBindActionIgnoreLimit(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "取消绑定Action回调时，没有对应的ActionHandle", ["actionName", t])
+        e ? e.UnBindActionIgnoreLimit(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10,
+            "取消绑定Action回调时，没有对应的ActionHandle", ["actionName", t])
     }
     PreventIgnoredActionRelease(t, i) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 96, "PreventIgnoredActionRelease", ["", t]), t ? this.dGC.add(i) : this.dGC.delete(i), this.cGC = 0 < this.dGC.size
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 96, "PreventIgnoredActionRelease", ["", t]), t ? this
+            .dGC.add(i) : this.dGC.delete(i), this.cGC = 0 < this.dGC.size
     }
     IsPreventIgnoredAction(t) {
         return !!this.cGC && !!(t = this.Mdr(t)) && t.HasIgnoreLimit()
@@ -174,7 +207,8 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
     }
     BindAxis(t, i) {
         var e = this.ydr(t);
-        e ? e.BindAxis(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "绑定Axis回调时，没有对应的ActionHandle", ["axisName", t])
+        e ? e.BindAxis(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "绑定Axis回调时，没有对应的ActionHandle",
+            ["axisName", t])
     }
     BindAxes(t, i) {
         for (const e of t) this.BindAxis(e, i)
@@ -185,29 +219,34 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
     }
     UnBindAxis(t, i) {
         var e = this.ydr(t);
-        e ? e.UnBindAxis(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "取消绑定Action回调时，没有对应的ActionHandle", ["axisName", t])
+        e ? e.UnBindAxis(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10,
+            "取消绑定Action回调时，没有对应的ActionHandle", ["axisName", t])
     }
     UnBindAxes(t, i) {
         for (const e of t) this.UnBindAxis(e, i)
     }
     BindAxisIgnoreLimit(t, i) {
         var e = this.ydr(t);
-        e ? e.BindAxisIgnoreLimit(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "绑定Axis回调时，没有对应的ActionHandle", ["axisName", t])
+        e ? e.BindAxisIgnoreLimit(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10,
+            "绑定Axis回调时，没有对应的ActionHandle", ["axisName", t])
     }
     UnBindAxisIgnoreLimit(t, i) {
         var e = this.ydr(t);
-        e ? e.UnBindAxisIgnoreLimit(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "取消绑定Axis回调时，没有对应的ActionHandle", ["axisName", t])
+        e ? e.UnBindAxisIgnoreLimit(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10,
+            "取消绑定Axis回调时，没有对应的ActionHandle", ["axisName", t])
     }
     BindTouch(t, i) {
         var e = this.Tdr(t);
-        e ? e.BindTouch(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "绑定Touch回调时，没有对应的ActionHandle", ["axisName", t])
+        e ? e.BindTouch(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10,
+            "绑定Touch回调时，没有对应的ActionHandle", ["axisName", t])
     }
     BindTouches(t, i) {
         for (const e of t) this.BindTouch(e, i)
     }
     UnBindTouch(t, i) {
         var e = this.Tdr(t);
-        e ? e.UnBindTouch(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "取消绑定Touch回调时，没有对应的ActionHandle", ["axisName", t])
+        e ? e.UnBindTouch(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10,
+            "取消绑定Touch回调时，没有对应的ActionHandle", ["axisName", t])
     }
     UnBindTouches(t, i) {
         for (const e of t) this.UnBindTouch(e, i)
@@ -235,11 +274,14 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
     }
     BindKey(t, i) {
         var e = this.Ldr(t);
-        e ? e.BindAction(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "绑定Key回调时，没有对应的KeyHandle", ["keyName", t])
+        e ? e.BindAction(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "绑定Key回调时，没有对应的KeyHandle", [
+            "keyName", t
+        ])
     }
     UnBindKey(t, i) {
         var e = this.Ldr(t);
-        e ? e.UnBindAction(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "取消绑定Key回调时，没有对应的KeyHandle", ["keyName", t])
+        e ? e.UnBindAction(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10,
+            "取消绑定Key回调时，没有对应的KeyHandle", ["keyName", t])
     }
     InputKey(t, i) {
         var e, t = this.Ldr(t);
@@ -303,10 +345,12 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
         return !1
     }
     AddToLimitInputDistributeActions(t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]设置输入分发限制Action", ["actionName", t]), this.Jmr.add(t)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]设置输入分发限制Action", ["actionName",
+            t]), this.Jmr.add(t)
     }
     ClearLimitInputDistributeActions() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]清除输入分发限制Action"), this.Jmr.clear()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]清除输入分发限制Action"), this.Jmr
+        .clear()
     }
     HasActionLimitSet() {
         return 0 < this.Jmr.size
@@ -315,7 +359,10 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
         return this.Jmr.has(t)
     }
     AddInputDistributeTag(t) {
-        this.Rdr(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]添加输入分发Tag", ["tagName", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.Ymr), this.xMe())
+        this.Rdr(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]添加输入分发Tag", [
+            "tagName", t
+        ]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputDistributeTagChanged, this
+            .Ymr), this.xMe())
     }
     Rdr(t) {
         t = this.GetInputDistributeTag(t);
@@ -323,12 +370,16 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
     }
     SetInputDistributeTag(t) {
         var i = this.GetInputDistributeTag(t);
-        i && (this.Ymr = [i], Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]设置输入分发Tag", ["tagName", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.Ymr), this.xMe())
+        i && (this.Ymr = [i], Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]设置输入分发Tag",
+            ["tagName", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .OnInputDistributeTagChanged, this.Ymr), this.xMe())
     }
     SetInputDistributeTags(t) {
         this.ClearInputDistributeTag();
         for (const i of t) this.Rdr(i);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]设置输入分发Tag", ["tagNames", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.Ymr), this.xMe()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputDistribute]设置输入分发Tag", ["tagNames", t]),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.Ymr), this
+            .xMe()
     }
     RemoveInputDistributeTag(t, i = !1) {
         var e = this.GetInputDistributeTag(t);
@@ -362,7 +413,11 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
         for (const n of t) try {
             n(i, e)
         } catch (t) {
-            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Input", 37, "[InputDistribute]Tag事件回调执行异常", t, ["tag", i], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 37, "[InputDistribute]Tag事件回调执行异常", ["tag", i], ["error", t])
+            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Input", 37,
+                    "[InputDistribute]Tag事件回调执行异常", t, ["tag", i], ["error", t.message]) : Log_1.Log
+                .CheckError() && Log_1.Log.Error("Input", 37, "[InputDistribute]Tag事件回调执行异常", ["tag", i], [
+                    "error", t
+                ])
         }
     }
     AddInputDistributeTagChangedListener(i, e) {
@@ -376,25 +431,32 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
         e && (e.delete(i), 0 === e.size) && this.e8a.delete(t)
     }
     IsAllowFightInput() {
-        return this.IsAnyInputDistributeTagsMatchTag(this.Ymr, InputDistributeDefine_1.inputDistributeTagDefine.FightInputRootTag)
+        return this.IsAnyInputDistributeTagsMatchTag(this.Ymr, InputDistributeDefine_1.inputDistributeTagDefine
+            .FightInputRootTag)
     }
     IsAllowFightMoveInput() {
-        return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInput.MoveInputTag, this.Ymr)
+        return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine
+            .FightInputRoot.AxisInput.MoveInputTag, this.Ymr)
     }
     IsAllowFightActionInput() {
-        return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, this.Ymr)
+        return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine
+            .FightInputRoot.ActionInputTag, this.Ymr)
     }
     IsAllowFightCameraRotationInput() {
-        return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInput.CameraInput.CameraRotationTag, this.Ymr)
+        return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine
+            .FightInputRoot.AxisInput.CameraInput.CameraRotationTag, this.Ymr)
     }
     IsAllowFightCameraZoomInput() {
-        return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInput.CameraInput.CameraZoomTag, this.Ymr)
+        return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine
+            .FightInputRoot.AxisInput.CameraInput.CameraZoomTag, this.Ymr)
     }
     IsAllowHeadRotation() {
-        return this.IsAllowFightInput() || this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.MouseInputTag, this.Ymr)
+        return this.IsAllowFightInput() || this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1
+            .inputDistributeTagDefine.UiInputRoot.MouseInputTag, this.Ymr)
     }
     IsAllowUiInput() {
-        return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag, this.Ymr)
+        return this.IsTagMatchAnyInputDistributeTags(InputDistributeDefine_1.inputDistributeTagDefine
+            .UiInputRootTag, this.Ymr)
     }
     GetActionInputDistributeTagName(t) {
         t = this.Mdr(t);

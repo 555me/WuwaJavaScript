@@ -8,9 +8,10 @@ const UE = require("ue"),
     RacingBetsLegMatchResultItem_1 = require("./Item/RacingBetsLegMatchResultItem");
 class RacingBetsDungeonResultView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.PTc = void 0, this.uat = void 0, this.xTc = () => new RacingBetsLegMatchResultItem_1.RacingBetsLegMatchResultItem, this.lyt = e => {
-            this.CloseMe()
-        }
+        super(...arguments), this.PTc = void 0, this.uat = void 0, this.xTc = () =>
+            new RacingBetsLegMatchResultItem_1.RacingBetsLegMatchResultItem, this.lyt = e => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,11 +25,16 @@ class RacingBetsDungeonResultView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        var [e, t] = this.OpenParam, t = (this.uat = t, this.PTc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.xTc), e.GetLegMatchResultList());
-        this.GetText(0).ShowTextNew(e.Name), await this.PTc.RefreshByDataAsync(t)
+        var [e, t] = this.OpenParam, t = (this.uat = t, this.PTc = new GenericLayout_1.GenericLayout(this
+            .GetVerticalLayout(1), this.xTc), e.GetLegMatchResultList());
+        this.GetText(0)
+            .ShowTextNew(e.Name), await this.PTc.RefreshByDataAsync(t)
     }
     OnStart() {
-        this.GetVerticalLayout(1).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play()
+        this.GetVerticalLayout(1)
+            .GetOwner()
+            .GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+            ?.Play()
     }
     OnBeforeDestroy() {
         this.uat.SetResult(void 0)

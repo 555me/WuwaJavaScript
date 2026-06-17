@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionOnlinePlayerConditionTargetHelper_1 = require("./UnionOnlinePlayerConditionTargetHelper");
 class FbCheckIsPlayerUsingVehicle {
     constructor(i) {
-        this.FbDataInternal = i, this.u_h = !1, this.f8o = void 0, this.AXh = !1, this.xXh = void 0, this.wJh = !1, this.PJh = !1, this.czh = !1, this.uzh = void 0
+        this.FbDataInternal = i, this.u_h = !1, this.f8o = void 0, this.AXh = !1, this.xXh = void 0, this.wJh = !1,
+            this.PJh = !1, this.czh = !1, this.uzh = void 0
     }
     static Create(i) {
         if (i) return new FbCheckIsPlayerUsingVehicle(i)
@@ -21,7 +22,12 @@ class FbCheckIsPlayerUsingVehicle {
     }
     get OnlinePlayerConditionTargetOption() {
         var i, e;
-        return !this.czh && (this.czh = !0, i = this.FbDataInternal.onlinePlayerConditionTargetOptionType(), e = UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper.GetUnionOnlinePlayerConditionTargetObject(i)) && (this.uzh = UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper.ReadUnionOnlinePlayerConditionTarget(i, this.FbDataInternal.onlinePlayerConditionTargetOption(e))), this.uzh
+        return !this.czh && (this.czh = !0, i = this.FbDataInternal.onlinePlayerConditionTargetOptionType(), e =
+                UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper
+                .GetUnionOnlinePlayerConditionTargetObject(i)) && (this.uzh =
+                UnionOnlinePlayerConditionTargetHelper_1.UnionOnlinePlayerConditionTargetHelper
+                .ReadUnionOnlinePlayerConditionTarget(i, this.FbDataInternal.onlinePlayerConditionTargetOption(e))),
+            this.uzh
     }
 }
 exports.FbCheckIsPlayerUsingVehicle = FbCheckIsPlayerUsingVehicle;

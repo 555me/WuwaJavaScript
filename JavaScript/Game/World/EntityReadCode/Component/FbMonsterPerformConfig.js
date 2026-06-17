@@ -12,7 +12,11 @@ class FbMonsterPerformConfig {
     }
     get ShowOnDeath() {
         var e, t;
-        return !this.g8h && (this.g8h = !0, e = this.FbDataInternal.showOnDeathType(), t = UnionMonsterShowOnDeathConfigHelper_1.UnionMonsterShowOnDeathConfigHelper.GetUnionMonsterShowOnDeathConfigObject(e)) && (this.f8h = UnionMonsterShowOnDeathConfigHelper_1.UnionMonsterShowOnDeathConfigHelper.ReadUnionMonsterShowOnDeathConfig(e, this.FbDataInternal.showOnDeath(t))), this.f8h
+        return !this.g8h && (this.g8h = !0, e = this.FbDataInternal.showOnDeathType(), t =
+            UnionMonsterShowOnDeathConfigHelper_1.UnionMonsterShowOnDeathConfigHelper
+            .GetUnionMonsterShowOnDeathConfigObject(e)) && (this.f8h = UnionMonsterShowOnDeathConfigHelper_1
+            .UnionMonsterShowOnDeathConfigHelper.ReadUnionMonsterShowOnDeathConfig(e, this.FbDataInternal
+                .showOnDeath(t))), this.f8h
     }
 }
 exports.FbMonsterPerformConfig = FbMonsterPerformConfig;

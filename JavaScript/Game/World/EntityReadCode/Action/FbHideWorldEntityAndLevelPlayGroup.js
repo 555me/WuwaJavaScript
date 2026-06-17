@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbHideWorldEntityAndLevelPlayGroup = void 0;
 class FbHideWorldEntityAndLevelPlayGroup {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.hxh = !1, this.lxh = void 0, this.oxh = !1, this.nxh = void 0, this._xh = !1, this.cxh = void 0, this.uxh = !1, this.dxh = void 0, this.P9_ = !1, this.x9_ = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.hxh = !1, this.lxh = void 0, this.oxh = !1,
+            this.nxh = void 0, this._xh = !1, this.cxh = void 0, this.uxh = !1, this.dxh = void 0, this.P9_ = !1,
+            this.x9_ = void 0
     }
     static Create(t) {
         if (t) return new FbHideWorldEntityAndLevelPlayGroup(t)

@@ -18,7 +18,9 @@ class PhantomArenaBuffEffectData {
         this.B31.push(t), this.KPg(t)
     }
     KPg(t) {
-        t.Effect?.Xof && (t = t.Effect.Xof).nys === Protocol_1.Aki.Protocol.pBm.Proto_GamerFighterPlayer && ModelManager_1.ModelManager.PhantomArenaBattleModel.AddWaitReconstructCardIdList(t.$g1)
+        t.Effect?.Xof && (t = t.Effect.Xof)
+            .nys === Protocol_1.Aki.Protocol.pBm.Proto_GamerFighterPlayer && ModelManager_1.ModelManager
+            .PhantomArenaBattleModel.AddWaitReconstructCardIdList(t.$g1)
     }
     PushBuffEffectDataBySkillList(t, e) {
         for (const f of t) this.k31(f, e);

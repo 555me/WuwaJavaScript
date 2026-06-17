@@ -9,9 +9,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class ExploreMissionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.zHs = void 0, this.ZHs = () => {
-            this.zHs && (SkipTaskManager_1.SkipTaskManager.Run(7, this.zHs.QuestId), UiManager_1.UiManager.CloseView("ExploreMissionView"))
-        }
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this
+            .zHs = void 0, this.ZHs = () => {
+                this.zHs && (SkipTaskManager_1.SkipTaskManager.Run(7, this.zHs.QuestId), UiManager_1.UiManager
+                    .CloseView("ExploreMissionView"))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,9 +29,21 @@ class ExploreMissionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(i, e, s) {
-        var t = (this.zHs = i).IsBranchQuest(),
+        var t = (this.zHs = i)
+            .IsBranchQuest(),
             r = i.IsQuestVisible();
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.QuestNameId), this.GetSprite(1)?.SetUIActive(!t), this.GetSprite(0)?.SetUIActive(t), r ? (this.GetItem(4)?.SetUIActive(!0), this.GetText(6)?.SetUIActive(!1), this.GetSprite(5)?.SetUIActive(!1)) : 3 === i.QuestStatus ? (this.GetItem(4)?.SetUIActive(!1), this.GetText(6)?.SetUIActive(!1), this.GetSprite(5)?.SetUIActive(!0)) : (this.GetItem(4)?.SetUIActive(!1), this.GetText(6)?.SetUIActive(!0), this.GetSprite(5)?.SetUIActive(!1))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.QuestNameId), this.GetSprite(1)
+            ?.SetUIActive(!t), this.GetSprite(0)
+            ?.SetUIActive(t), r ? (this.GetItem(4)
+                ?.SetUIActive(!0), this.GetText(6)
+                ?.SetUIActive(!1), this.GetSprite(5)
+                ?.SetUIActive(!1)) : 3 === i.QuestStatus ? (this.GetItem(4)
+                ?.SetUIActive(!1), this.GetText(6)
+                ?.SetUIActive(!1), this.GetSprite(5)
+                ?.SetUIActive(!0)) : (this.GetItem(4)
+                ?.SetUIActive(!1), this.GetText(6)
+                ?.SetUIActive(!0), this.GetSprite(5)
+                ?.SetUIActive(!1))
     }
     Clear() {}
     OnSelected(i) {}

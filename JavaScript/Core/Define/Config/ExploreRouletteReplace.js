@@ -17,7 +17,8 @@ class ExploreRouletteReplace {
         return this.priority()
     }
     get RouletteSkillIdList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.rouletteskillidlistLength(), this.rouletteskillidlist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.rouletteskillidlistLength(), this.rouletteskillidlist,
+            this)
     }
     get RouletteItemId() {
         return this.rouletteitemid()
@@ -29,7 +30,8 @@ class ExploreRouletteReplace {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsExploreRouletteReplace(t, i) {
-        return (i || new ExploreRouletteReplace).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ExploreRouletteReplace)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -41,7 +43,8 @@ class ExploreRouletteReplace {
     tagsinforce(t, i) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     tagsinforceLength() {
         var t = this.J7.__offset(this.z7, 6);
@@ -64,7 +67,9 @@ class ExploreRouletteReplace {
     }
     rouletteskillidlistArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     rouletteitemid() {
         var t = this.J7.__offset(this.z7, 12);

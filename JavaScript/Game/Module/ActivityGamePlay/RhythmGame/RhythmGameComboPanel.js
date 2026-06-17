@@ -16,10 +16,13 @@ class RhythmGameComboPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeCreate() {
-        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.RootItem?.SetUIActive(!1), this.mVC = this.GetText(1)
+        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.RootItem?.SetUIActive(!1),
+            this.mVC = this.GetText(1)
     }
     SetCombo(e) {
-        !this.RootItem?.bIsUIActive && 0 < e && this.RootItem?.SetUIActive(!0), 0 < e ? (this.$pt?.PlayLevelSequenceByName(0 < this.gVC ? "Up" : "Start"), this.mVC?.SetText(e.toString())) : 0 < this.gVC && this.$pt?.PlayLevelSequenceByName("Close"), this.gVC = e
+        !this.RootItem?.bIsUIActive && 0 < e && this.RootItem?.SetUIActive(!0), 0 < e ? (this.$pt
+                ?.PlayLevelSequenceByName(0 < this.gVC ? "Up" : "Start"), this.mVC?.SetText(e.toString())) : 0 <
+            this.gVC && this.$pt?.PlayLevelSequenceByName("Close"), this.gVC = e
     }
 }
 exports.RhythmGameComboPanel = RhythmGameComboPanel;

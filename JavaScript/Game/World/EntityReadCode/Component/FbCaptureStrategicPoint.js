@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const FbStaticEntitiyMatch_1 = require("./FbStaticEntitiyMatch");
 class FbCaptureStrategicPoint {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.nWh = !1, this.Fke = 0, this.sWh = !1, this.aWh = 0, this.hWh = !1, this.lWh = 0, this._Wh = !1, this.cWh = 0, this.uWh = !1, this.dWh = 0, this.mWh = !1, this.CWh = 0, this.gWh = !1, this.fWh = void 0, this.pWh = !1, this.vWh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.nWh = !1, this.Fke = 0, this.sWh = !1, this
+            .aWh = 0, this.hWh = !1, this.lWh = 0, this._Wh = !1, this.cWh = 0, this.uWh = !1, this.dWh = 0, this
+            .mWh = !1, this.CWh = 0, this.gWh = !1, this.fWh = void 0, this.pWh = !1, this.vWh = void 0
     }
     static Create(t) {
         if (t) return new FbCaptureStrategicPoint(t)
@@ -32,7 +34,8 @@ class FbCaptureStrategicPoint {
         return this.mWh || (this.mWh = !0, this.CWh = this.FbDataInternal.unoccupiedDecreaseSpeed()), this.CWh
     }
     get EnemyEntitiyMatch() {
-        return this.gWh || (this.gWh = !0, this.fWh = FbStaticEntitiyMatch_1.FbStaticEntitiyMatch.Create(this.FbDataInternal.enemyEntitiyMatch())), this.fWh
+        return this.gWh || (this.gWh = !0, this.fWh = FbStaticEntitiyMatch_1.FbStaticEntitiyMatch.Create(this
+            .FbDataInternal.enemyEntitiyMatch())), this.fWh
     }
     get CaptureType() {
         return this.pWh || (this.pWh = !0, this.vWh = this.FbDataInternal.captureType()), this.vWh

@@ -15,7 +15,10 @@ class NewPlayerSupportRoleCommonItem extends NewPlayerSupportRoleBaseItem_1.NewP
         ]
     }
     Refresh() {
-        this.GetItem(1)?.SetUIActive(!1), this.GetItem(2)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!1), this.SetTextureByPath(this.TrialRoleInfo.ContentTexturePath, this.GetTexture(4))
+        this.GetItem(1)
+            ?.SetUIActive(!1), this.GetItem(2)
+            ?.SetUIActive(!1), this.GetItem(3)
+            ?.SetUIActive(!1), this.SetTextureByPath(this.TrialRoleInfo.ContentTexturePath, this.GetTexture(4))
     }
 }
 exports.NewPlayerSupportRoleCommonItem = NewPlayerSupportRoleCommonItem;

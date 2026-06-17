@@ -13,7 +13,8 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     CARNIVAL_SHOP_TAB_ID = 5;
 class BeginnerCarnivalData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.TaskDataMap = new Map, this.JumpTaskMap = new Map, this.ChoseRoleId = 0, this.GetRoleTaskId = 0, this.ItemId = 0, this.GachaId = [], this.GiftId = []
+        super(...arguments), this.TaskDataMap = new Map, this.JumpTaskMap = new Map, this.ChoseRoleId = 0, this
+            .GetRoleTaskId = 0, this.ItemId = 0, this.GachaId = [], this.GiftId = []
     }
     PhraseEx(e) {
         this.TaskDataMap.clear();
@@ -21,14 +22,17 @@ class BeginnerCarnivalData extends ActivityData_1.ActivityBaseData {
             const t = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalTask(o.s5n);
             if (t) {
                 let e = this.TaskDataMap.get(t.TaskType);
-                (e = e || []).push(o), this.TaskDataMap.set(t.TaskType, e)
+                (e = e || [])
+                .push(o), this.TaskDataMap.set(t.TaskType, e)
             }
         }
         this.JumpTaskMap.clear();
         for (const r of e.N41.Ohu) this.JumpTaskMap.set(r.qhu, r.Ghu);
         this.ChoseRoleId = e.N41.Q6n;
         const t = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalParam(e.s5n);
-        this.ItemId = t.ItemId, this.GachaId = t.GachaIds, this.GiftId = t.PayGifts, this.GetRoleTaskId = ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalTaskByTaskType(0).TaskId
+        this.ItemId = t.ItemId, this.GachaId = t.GachaIds, this.GiftId = t.PayGifts, this.GetRoleTaskId =
+            ConfigManager_1.ConfigManager.BeginnerCarnivalConfig.GetNewbieCarnivalTaskByTaskType(0)
+            .TaskId
     }
     GetProgress(e) {
         e = this.TaskDataMap.get(e);
@@ -52,14 +56,16 @@ class BeginnerCarnivalData extends ActivityData_1.ActivityBaseData {
         for (var [, e] of this.TaskDataMap)
             for (const a of e)
                 if (a.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0;
-        if (ModelManager_1.ModelManager.FunctionModel.IsOpen(10009) && ModelManager_1.ModelManager.GachaModel.GachaInfoArray && !this.GetHaveGachaEnter()) {
+        if (ModelManager_1.ModelManager.FunctionModel.IsOpen(10009) && ModelManager_1.ModelManager.GachaModel
+            .GachaInfoArray && !this.GetHaveGachaEnter()) {
             var t = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(this.GachaId[0]),
                 o = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(this.GachaId[1]);
             if (t || o) return !0
         }
         if (ModelManager_1.ModelManager.FunctionModel.IsOpen(10010) && !this.GetHaveShopEnter()) {
             let e = !1;
-            for (const n of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(3, CARNIVAL_SHOP_TAB_ID)) {
+            for (const n of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(3,
+                CARNIVAL_SHOP_TAB_ID)) {
                 var r = n.GetRemainingData();
                 if (r && 0 < r.Count) {
                     e = !0;
@@ -99,25 +105,34 @@ class BeginnerCarnivalData extends ActivityData_1.ActivityBaseData {
         return this.ItemId ? ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ItemId) : 0
     }
     GetHaveShopEnter() {
-        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BeginnerCarnivalShop);
+        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .BeginnerCarnivalShop);
         return e || !1
     }
     SetShopEnter() {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BeginnerCarnivalShop, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BeginnerCarnivalShop,
+            !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this
+            .Id)
     }
     GetHaveGachaEnter() {
-        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BeginnerCarnivalGacha);
+        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .BeginnerCarnivalGacha);
         return e || !1
     }
     SetGachaEnter() {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BeginnerCarnivalGacha, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BeginnerCarnivalGacha,
+            !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this
+            .Id)
     }
     GetHaveChoseRoleViewEnter() {
-        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BeginnerCarnivalChoseRoleView);
+        var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .BeginnerCarnivalChoseRoleView);
         return e || !1
     }
     SetChoseRoleViewEnter() {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BeginnerCarnivalChoseRoleView, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+            .BeginnerCarnivalChoseRoleView, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .RefreshCommonActivityRedDot, this.Id)
     }
 }
 exports.BeginnerCarnivalData = BeginnerCarnivalData;

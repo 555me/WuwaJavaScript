@@ -14,7 +14,8 @@ class BabelTowerQuestTabItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.OnClickToggleCallBack?.(this.GetExtendToggle(0), this.vua)
         }, this.DMc = () => {
             var e = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
-            this.GetItem(2).SetUIActive(e.GetQuestTabRedDot(this.vua))
+            this.GetItem(2)
+                .SetUIActive(e.GetQuestTabRedDot(this.vua))
         }
     }
     OnRegisterComponent() {
@@ -35,10 +36,13 @@ class BabelTowerQuestTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, r) {
         this.vua = e;
         e = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
-        this.GetItem(2).SetUIActive(e.GetQuestTabRedDot(this.vua)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "BabelTowerTaskType_" + this.vua)
+        this.GetItem(2)
+            .SetUIActive(e.GetQuestTabRedDot(this.vua)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+                "BabelTowerTaskType_" + this.vua)
     }
     SelectToggle() {
-        this.GetExtendToggle(0).SetToggleState(1, !1), this.OnClickToggleCallBack?.(this.GetExtendToggle(0), this.vua)
+        this.GetExtendToggle(0)
+            .SetToggleState(1, !1), this.OnClickToggleCallBack?.(this.GetExtendToggle(0), this.vua)
     }
 }
 exports.BabelTowerQuestTabItem = BabelTowerQuestTabItem;

@@ -9,7 +9,10 @@ class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase {
     constructor() {
         super(...arguments), this.$$o = void 0, this.VWs = void 0, this._1n = () => {
             var t;
-            this.IsActive && this.VWs && (this.$$o && (this.$$o.Destroy(), this.$$o = void 0), t = this.MTl(), this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), t, this.CueConfig.Resources))
+            this.IsActive && this.VWs && (this.$$o && (this.$$o.Destroy(), this.$$o = void 0), t = this
+            .MTl(), this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this
+                .ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), t,
+                this.CueConfig.Resources))
         }
     }
     OnInit() {}
@@ -17,28 +20,39 @@ class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase {
         this.$$o && this.$$o.Tick(this.STl())
     }
     OnCreate() {
-        var t = this.EntityHandle.Entity?.GetComponent(1)?.IsAutonomousProxy,
+        var t = this.EntityHandle.Entity?.GetComponent(1)
+            ?.IsAutonomousProxy,
             e = t ? this.MTl() : this.STl();
-        this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), e, this.CueConfig.Resources), t && !this.yTl() && (this.VWs = this.ETl(), this.VWs) && this.VWs.RoleTeleport.Add(this._1n)
+        this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1
+            .FNameUtil.GetDynamicFName(this.CueConfig.Socket), e, this.CueConfig.Resources), t && !this
+        .yTl() && (this.VWs = this.ETl(), this.VWs) && this.VWs.RoleTeleport.Add(this._1n)
     }
     OnDestroy() {
-        this.$$o && (this.$$o.Destroy(), this.$$o = void 0), this.VWs?.RoleTeleport.Remove(this._1n), this.VWs = void 0
+        this.$$o && (this.$$o.Destroy(), this.$$o = void 0), this.VWs?.RoleTeleport.Remove(this._1n), this.VWs =
+            void 0
     }
     STl() {
-        return this.tV0().GetCurrentTargetLocation().ToUeVector()
+        return this.tV0()
+            .GetCurrentTargetLocation()
+            .ToUeVector()
     }
     MTl() {
-        return this.tV0().GetCurrentPathwayEndLocation().ToUeVector()
+        return this.tV0()
+            .GetCurrentPathwayEndLocation()
+            .ToUeVector()
     }
     yTl() {
-        return this.tV0().GetIsInLastPathway()
+        return this.tV0()
+            .GetIsInLastPathway()
     }
     ETl() {
-        return this.tV0().GetCurrentTargetEnterPortalCapture()
+        return this.tV0()
+            .GetCurrentTargetEnterPortalCapture()
     }
     tV0() {
         var t = this.EntityHandle.Entity.GetComponent(109);
-        return t || this.EntityHandle.Entity.GetComponent(254)?.Driver?.GetComponent(109)
+        return t || this.EntityHandle.Entity.GetComponent(254)
+            ?.Driver?.GetComponent(109)
     }
 }
 exports.GameplayCueFixHook = GameplayCueFixHook;

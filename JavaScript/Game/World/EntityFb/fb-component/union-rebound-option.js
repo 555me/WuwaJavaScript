@@ -25,7 +25,9 @@ function unionListToUnionReboundOption(n, o, r) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.ForwardFrontRebound = 1] = "ForwardFrontRebound"
-}(UnionReboundOption = exports.UnionReboundOption || (exports.UnionReboundOption = {})), exports.unionToUnionReboundOption = unionToUnionReboundOption, exports.unionListToUnionReboundOption = unionListToUnionReboundOption;
+}(UnionReboundOption = exports.UnionReboundOption || (exports.UnionReboundOption = {})), exports
+    .unionToUnionReboundOption = unionToUnionReboundOption, exports.unionListToUnionReboundOption =
+    unionListToUnionReboundOption;
 //# sourceMappingURL=union-rebound-option.js.map

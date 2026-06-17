@@ -11,7 +11,8 @@ const UE = require("ue"),
     WheelTowerBossTagItem_1 = require("./WheelTowerBossTagItem");
 class WheelTowerBossAttrItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ESc = void 0, this.ySc = () => new WheelTowerBossTagItem_1.WheelTowerBossTagItem
+        super(...arguments), this.ESc = void 0, this.ySc = () => new WheelTowerBossTagItem_1
+            .WheelTowerBossTagItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,7 +23,8 @@ class WheelTowerBossAttrItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.ESc = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.ySc, this.GetItem(3).GetOwner())
+        this.ESc = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.ySc, this.GetItem(3)
+            .GetOwner())
     }
     Refresh(e) {
         var t = e.AttrName,
@@ -30,7 +32,8 @@ class WheelTowerBossAttrItem extends UiPanelBase_1.UiPanelBase {
             r = e.ElementId,
             e = e.TagIdList,
             t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t) ?? "",
-            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTower_BossAttr_Level", i, t), ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(r));
+            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTower_BossAttr_Level", i, t),
+                ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(r));
         i && this.SetTextureByPath(i.Icon, this.GetTexture(0)), this.ESc.RefreshByData(e)
     }
 }

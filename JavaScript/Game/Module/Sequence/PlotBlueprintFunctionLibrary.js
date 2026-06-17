@@ -18,17 +18,23 @@ const puerts_1 = require("puerts"),
 class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     Constructor() {}
     static IsInSequence() {
-        return ModelManager_1.ModelManager.PlotModel.IsInPlot && ("LevelA" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel || "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel)
+        return ModelManager_1.ModelManager.PlotModel.IsInPlot && ("LevelA" === ModelManager_1.ModelManager
+            .PlotModel.PlotConfig.PlotLevel || "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig
+            .PlotLevel)
     }
     static SkipCurrentSequence() {}
     static PauseSequence() {}
     static ResumeSequence() {}
     static UseEnterMoveMode(e) {}
     static StartPlotTs(e) {
-        ModelManager_1.ModelManager.PlotModel.IsInPlot && "LevelD" !== ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 17, "当前正在播放其他剧情，不允许打断") : ControllerHolder_1.ControllerHolder.FlowController.StartFlowByRes(e)
+        ModelManager_1.ModelManager.PlotModel.IsInPlot && "LevelD" !== ModelManager_1.ModelManager.PlotModel
+            .PlotConfig.PlotLevel ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 17, "当前正在播放其他剧情，不允许打断") :
+            ControllerHolder_1.ControllerHolder.FlowController.StartFlowByRes(e)
     }
     static IsInPerformingPlot() {
-        return !!ModelManager_1.ModelManager.PlotModel && (ModelManager_1.ModelManager.PlotModel.IsInInteraction || ModelManager_1.ModelManager.PlotModel.IsInPlot && "LevelD" !== ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel)
+        return !!ModelManager_1.ModelManager.PlotModel && (ModelManager_1.ModelManager.PlotModel
+            .IsInInteraction || ModelManager_1.ModelManager.PlotModel.IsInPlot && "LevelD" !==
+            ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel)
     }
     static TriggerBlackSequence() {
         PlotController_1.PlotController.TriggerBlackSequence()
@@ -44,7 +50,9 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static ExecuteEntitySequenceEvents(e, r) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r);
-        t?.IsInit ? t.Entity?.GetComponent(178)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", r])
+        t?.IsInit ? t.Entity?.GetComponent(178)
+            ?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26,
+                "场景引用Sequence帧事件找不到实体", ["key", e], ["id", r])
     }
     static TriggerCutChange() {
         SequenceController_1.SequenceController.TriggerCutChange()
@@ -112,7 +120,8 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         SequenceController_1.SequenceController.CloseSpineAnimInArray(e)
     }
     static AdditionSeqPlay(e, r, t, a) {
-        e ? SequenceController_1.SequenceController.AdditionSeqPlay(e, r, t, a) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 45, "AdditionSeqPlay 没找到LevelSequence")
+        e ? SequenceController_1.SequenceController.AdditionSeqPlay(e, r, t, a) : Log_1.Log.CheckInfo() && Log_1
+            .Log.Info("Level", 45, "AdditionSeqPlay 没找到LevelSequence")
     }
     static AdditionSeqEnd() {
         SequenceController_1.SequenceController.AdditionSeqEnd()
@@ -138,22 +147,26 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         r?.HasTag(e) && r?.RemoveTag(e), r?.AddTag(e)
     }
     static ShowBgIcon(r, t, a) {
-        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("ShowBgIcon", e => {
-            e.SetIconBySequence(r, t, a)
-        })
+        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("ShowBgIcon",
+            e => {
+                e.SetIconBySequence(r, t, a)
+            })
     }
     static BindItemInspectActor(e) {
         var r = ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor;
-        r?.IsValid() && (r = r.SequencePlayer.GetSpawnedActorByGuid(e.Guid, !0))?.IsValid() && ControllerHolder_1.ControllerHolder.ItemInspectController.BindItemInspectActor(r)
+        r?.IsValid() && (r = r.SequencePlayer.GetSpawnedActorByGuid(e.Guid, !0))
+            ?.IsValid() && ControllerHolder_1.ControllerHolder.ItemInspectController.BindItemInspectActor(r)
     }
     static EnablePlotInteract(e) {
-        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(e, !1, "Blueprint")
+        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(e, !1,
+            "Blueprint")
     }
     static EnableCameraShake(e, r) {
         ControllerHolder_1.ControllerHolder.SequenceController.EnableCameraShake(e, r)
     }
     static NeedFlowAdaption() {
-        return !!GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation)
+        return !!GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction
+            .FlowAdaptation)
     }
     static OpenCaptionImage(e, r, t, a) {
         ControllerHolder_1.ControllerHolder.PlotCaptionImageController.OpenAsync(e, r, {

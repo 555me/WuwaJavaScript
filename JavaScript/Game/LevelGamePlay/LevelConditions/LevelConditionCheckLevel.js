@@ -7,7 +7,8 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckLevel extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, r) {
         var a;
-        return !!e.LimitParams && !!(e = e.LimitParams.get("Level")) && !!(a = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(0)) && a >= parseInt(e)
+        return !!e.LimitParams && !!(e = e.LimitParams.get("Level")) && !!(a = ModelManager_1.ModelManager
+            .PlayerInfoModel.GetNumberPropById(0)) && a >= parseInt(e)
     }
 }
 exports.LevelConditionCheckLevel = LevelConditionCheckLevel;

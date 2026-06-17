@@ -26,24 +26,25 @@ class DangoRootViewData {
 exports.DangoRootViewData = DangoRootViewData;
 class DangoAbyssRootView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.LOe = 0, this.eGe = void 0, this.LSc = void 0, this.yil = new PluginEquipViewModel_1.PluginEquipViewModel, this.dy1 = 0, this.wSc = () => {
-            this.LSc.OnDangoInfoUpdate()
-        }, this.sGe = () => {
-            var e = new DangoItem;
-            return e.ViewModel = this.yil, e
-        }, this.AMo = () => {
-            this.CloseMe()
-        }, this.AOe = e => {
-            switch (e) {
-                case 0:
-                    this.EGc();
-                    break;
-                case 1:
-                    this.IGc()
+        super(...arguments), this.LOe = 0, this.eGe = void 0, this.LSc = void 0, this.yil =
+            new PluginEquipViewModel_1.PluginEquipViewModel, this.dy1 = 0, this.wSc = () => {
+                this.LSc.OnDangoInfoUpdate()
+            }, this.sGe = () => {
+                var e = new DangoItem;
+                return e.ViewModel = this.yil, e
+            }, this.AMo = () => {
+                this.CloseMe()
+            }, this.AOe = e => {
+                switch (e) {
+                    case 0:
+                        this.EGc();
+                        break;
+                    case 1:
+                        this.IGc()
+                }
+            }, this.Bco = e => {
+                this.Cwc(e.Data)
             }
-        }, this.Bco = e => {
-            this.Cwc(e.Data)
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -72,46 +73,63 @@ class DangoAbyssRootView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.LSc = new DangoAbyssRoleInfoItem_1.DangoAbyssRoleInfoItem, this.LSc.ViewModel = this.yil, e.push(this.LSc.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(e)
+        this.LSc = new DangoAbyssRoleInfoItem_1.DangoAbyssRoleInfoItem, this.LSc.ViewModel = this.yil, e.push(
+            this.LSc.CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner())), await Promise.all(e)
     }
     OnStart() {
-        this.dy1 = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.NGX.DLSS.Enable"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable 0");
+        this.dy1 = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.NGX.DLSS.Enable"), UE
+            .KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable 0");
         var e = this.OpenParam;
         this.LOe = e.ActivityId;
         let t = e.DangoId;
-        0 === t && 0 < (e = this.RSc().GetAllDangoList()).length && (t = e[0].GetId()), this.yil.SetDangoId(t), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.sGe, this.GetItem(2).GetOwner())
+        0 === t && 0 < (e = this.RSc()
+                .GetAllDangoList())
+            .length && (t = e[0].GetId()), this.yil.SetDangoId(t), this.eGe = new GenericLayout_1.GenericLayout(
+                this.GetVerticalLayout(1), this.sGe, this.GetItem(2)
+                .GetOwner())
     }
     RSc() {
         return ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LOe)
     }
     OnBeforeShow() {
         var e;
-        this.yil.Bind(this.AOe), 0 === this.RSc().GetAllDangoList().length ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "没有团子数据") : (e = this.yil.GetDangoId(), e = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(e), this.Cwc(e), this.v4e())
+        this.yil.Bind(this.AOe), 0 === this.RSc()
+            .GetAllDangoList()
+            .length ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "没有团子数据") : (e = this.yil
+                .GetDangoId(), e = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(e), this
+                .Cwc(e), this.v4e())
     }
     OnAfterDestroy() {
         this.yil.UnBind(this.AOe)
     }
     v4e() {
         var e = [];
-        for (const i of this.RSc().GetAllDangoList()) {
+        for (const i of this.RSc()
+                .GetAllDangoList()) {
             var t = new DangoAbyssDefine_1.DangoListRoleData;
             t.Data = i, t.Id = i.GetId(), t.OnClickCallBack = this.Bco, e.push(t)
         }
         this.eGe.RefreshByData(e)
     }
     Cwc(e) {
-        void 0 !== e && (e = e.GetId(), this.yil.SetDangoId(e), ControllerHolder_1.ControllerHolder.DangoAbyssController.RefreshAbyssDangoModel(MODELINDEX, e, "MonsterCase", void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssPluginDangoSelect, e))
+        void 0 !== e && (e = e.GetId(), this.yil.SetDangoId(e), ControllerHolder_1.ControllerHolder
+            .DangoAbyssController.RefreshAbyssDangoModel(MODELINDEX, e, "MonsterCase", void 0),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssPluginDangoSelect, e))
     }
     EGc() {
         var e = this.yil.GetDangoId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 75, "点击团子", ["DangoId", e]), ModelManager_1.ModelManager.DangoAbyssModel.SetDangoHasCheck(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshAbyssDevelopRedDot), this.eGe.RefreshWithoutDataSync()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 75, "点击团子", ["DangoId", e]), ModelManager_1
+            .ModelManager.DangoAbyssModel.SetDangoHasCheck(e), EventSystem_1.EventSystem.Emit(EventDefine_1
+                .EEventName.RefreshAbyssDevelopRedDot), this.eGe.RefreshWithoutDataSync()
     }
     IGc() {
         var e = this.yil.GetSlotIndex();
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 75, "RootView OnSlotIndexUpdate, " + e)
     }
     OnBeforeDestroy() {
-        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable " + this.dy1)
+        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable " + this
+            .dy1)
     }
 }
 exports.DangoAbyssRootView = DangoAbyssRootView;
@@ -138,16 +156,22 @@ class DangoItem extends GridProxyAbstract_1.GridProxyAbstract {
         var s = this.ViewModel.GetDangoId() === this.$8i.Id,
             o = e.Data.GetIfLock(),
             s = s ? 1 : 0,
-            s = (this.GetExtendToggle(0).SetToggleState(s), this.GetItem(5).SetUIActive(o), this.GetItem(4).SetUIActive(!o), this.GetItem(2).SetUIActive(o), this.GetTexture(1));
+            s = (this.GetExtendToggle(0)
+                .SetToggleState(s), this.GetItem(5)
+                .SetUIActive(o), this.GetItem(4)
+                .SetUIActive(!o), this.GetItem(2)
+                .SetUIActive(o), this.GetTexture(1));
         this.SetTextureByPath(e.Data.GetTexture(), s), s.SetChangeColor(o, s.changeColor), this.K8e()
     }
     K8e() {
         var e;
-        this.Ovt(), !this.AS1 && this.$8i && (e = this.GetItem(3), RedDotController_1.RedDotController.BindRedDot("RedDotDangoRole", e, void 0, this.$8i.Id))
+        this.Ovt(), !this.AS1 && this.$8i && (e = this.GetItem(3), RedDotController_1.RedDotController
+            .BindRedDot("RedDotDangoRole", e, void 0, this.$8i.Id))
     }
     Ovt() {
         var e;
-        this.AS1 = !1, this.AS1 && this.$8i && (e = this.GetItem(3), RedDotController_1.RedDotController.UnBindGivenUi("RedDotDangoRole", e, this.$8i.Id))
+        this.AS1 = !1, this.AS1 && this.$8i && (e = this.GetItem(3), RedDotController_1.RedDotController
+            .UnBindGivenUi("RedDotDangoRole", e, this.$8i.Id))
     }
     OnBeforeDestroy() {
         this.Ovt()

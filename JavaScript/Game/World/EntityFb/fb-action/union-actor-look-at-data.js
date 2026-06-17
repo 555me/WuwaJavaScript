@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionActorLookAtData = exports.unionToUnionActorLookAtData = exports.UnionActorLookAtData = void 0;
+        value: !0
+    }), exports.unionListToUnionActorLookAtData = exports.unionToUnionActorLookAtData = exports.UnionActorLookAtData =
+    void 0;
 const actor_look_at_empty_data_js_1 = require("../fb-action/actor-look-at-empty-data.js"),
     actor_look_at_entity_data_js_1 = require("../fb-action/actor-look-at-entity-data.js"),
     actor_look_at_other_actor_js_1 = require("../fb-action/actor-look-at-other-actor.js"),
@@ -55,7 +56,12 @@ function unionListToUnionActorLookAtData(t, o, a) {
         default:
             return
     }
-}! function(t) {
-    t[t.NONE = 0] = "NONE", t[t.ActorLookAtEmptyData = 1] = "ActorLookAtEmptyData", t[t.ActorLookAtEntityData = 2] = "ActorLookAtEntityData", t[t.ActorLookAtOtherActor = 3] = "ActorLookAtOtherActor", t[t.ActorLookAtPlayerData = 4] = "ActorLookAtPlayerData", t[t.ActorLookAtPositionData = 5] = "ActorLookAtPositionData", t[t.ActorLookAtTalkerData = 6] = "ActorLookAtTalkerData", t[t.ActorLookAtUnLock = 7] = "ActorLookAtUnLock"
-}(UnionActorLookAtData = exports.UnionActorLookAtData || (exports.UnionActorLookAtData = {})), exports.unionToUnionActorLookAtData = unionToUnionActorLookAtData, exports.unionListToUnionActorLookAtData = unionListToUnionActorLookAtData;
+}! function (t) {
+    t[t.NONE = 0] = "NONE", t[t.ActorLookAtEmptyData = 1] = "ActorLookAtEmptyData", t[t.ActorLookAtEntityData = 2] =
+        "ActorLookAtEntityData", t[t.ActorLookAtOtherActor = 3] = "ActorLookAtOtherActor", t[t.ActorLookAtPlayerData =
+            4] = "ActorLookAtPlayerData", t[t.ActorLookAtPositionData = 5] = "ActorLookAtPositionData", t[t
+            .ActorLookAtTalkerData = 6] = "ActorLookAtTalkerData", t[t.ActorLookAtUnLock = 7] = "ActorLookAtUnLock"
+}(UnionActorLookAtData = exports.UnionActorLookAtData || (exports.UnionActorLookAtData = {})), exports
+    .unionToUnionActorLookAtData = unionToUnionActorLookAtData, exports.unionListToUnionActorLookAtData =
+    unionListToUnionActorLookAtData;
 //# sourceMappingURL=union-actor-look-at-data.js.map

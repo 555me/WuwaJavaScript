@@ -12,11 +12,14 @@ const UE = require("ue"),
     SKILL_COOLDOWN_LOOP_INTERVAL = .1;
 class ShowerSkillButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.rTt = void 0, this.WI = !1, this.To0 = void 0, this.lit = void 0, this._it = void 0, this.uit = void 0, this.cit = 0, this.mit = 0, this.dit = 0, this.hit = void 0, this.yit = void 0, this.KJ1 = 1, this.kit = i => {
-            this.cit -= SKILL_COOLDOWN_LOOP_INTERVAL, this.cit = Math.round(10 * this.cit) / 10, 0 < this.cit ? this._it.SetText(this.cit.toFixed(this.KJ1)) : this.FinishSkillCoolDown()
-        }, this.Fr = () => {
-            this.WI && (this.To0 ? this.To0() : this.rTt?.())
-        }
+        super(...arguments), this.rTt = void 0, this.WI = !1, this.To0 = void 0, this.lit = void 0, this._it =
+            void 0, this.uit = void 0, this.cit = 0, this.mit = 0, this.dit = 0, this.hit = void 0, this.yit =
+            void 0, this.KJ1 = 1, this.kit = i => {
+                this.cit -= SKILL_COOLDOWN_LOOP_INTERVAL, this.cit = Math.round(10 * this.cit) / 10, 0 < this
+                    .cit ? this._it.SetText(this.cit.toFixed(this.KJ1)) : this.FinishSkillCoolDown()
+            }, this.Fr = () => {
+                this.WI && (this.To0 ? this.To0() : this.rTt?.())
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,24 +36,30 @@ class ShowerSkillButton extends UiPanelBase_1.UiPanelBase {
         this.lit = this.GetItem(1), this.uit = this.GetSprite(2), this._it = this.GetText(3), this.gfu(!0)
     }
     gfu(i) {
-        this.WI = i, this.GetButton(0)?.SetSelfInteractive(i)
+        this.WI = i, this.GetButton(0)
+            ?.SetSelfInteractive(i)
     }
     TickSkillCoolDown(i) {
         var t;
-        this.cit <= 0 || this.mit <= 0 || !this.uit || (t = (Time_1.Time.WorldTimeSeconds - this.dit) / this.mit, this.uit.SetFillAmount(t), this._it.SetText(this.cit.toFixed(this.KJ1)))
+        this.cit <= 0 || this.mit <= 0 || !this.uit || (t = (Time_1.Time.WorldTimeSeconds - this.dit) / this
+            .mit, this.uit.SetFillAmount(t), this._it.SetText(this.cit.toFixed(this.KJ1)))
     }
     ResetSkillCoolDown() {
         this.gfu(!0), this.lit?.SetUIActive(!1), this.sot(), this.cit = 0
     }
     sot() {
-        TimerSystem_1.TimerSystem.Has(this.hit) && TimerSystem_1.TimerSystem.Remove(this.hit), TimerSystem_1.TimerSystem.Has(this.yit) && TimerSystem_1.TimerSystem.Remove(this.yit)
+        TimerSystem_1.TimerSystem.Has(this.hit) && TimerSystem_1.TimerSystem.Remove(this.hit), TimerSystem_1
+            .TimerSystem.Has(this.yit) && TimerSystem_1.TimerSystem.Remove(this.yit)
     }
     PlaySwitchCd() {
         var i = CommonParamById_1.configCommonParamById.GetIntConfig("ShowerVisionChangeCoolDown");
         i && (i = TimeUtil_1.TimeUtil.SetTimeSecond(i), this.iot(i, i))
     }
     iot(i, t) {
-        this.sot(), i <= (this.cit = 0) ? (this.lit.SetUIActive(!1), this.gfu(!0)) : (this.cit = i, this.mit = t, this.dit = Time_1.Time.WorldTimeSeconds - (t - i), this._it?.SetText(this.cit.toFixed(this.KJ1)), this.hit = TimerSystem_1.TimerSystem.Forever(this.kit, SKILL_COOLDOWN_INTERVAL), this.not(this.hit), this.lit.SetUIActive(!0), this.gfu(!1))
+        this.sot(), i <= (this.cit = 0) ? (this.lit.SetUIActive(!1), this.gfu(!0)) : (this.cit = i, this.mit =
+            t, this.dit = Time_1.Time.WorldTimeSeconds - (t - i), this._it?.SetText(this.cit.toFixed(this
+                .KJ1)), this.hit = TimerSystem_1.TimerSystem.Forever(this.kit, SKILL_COOLDOWN_INTERVAL),
+            this.not(this.hit), this.lit.SetUIActive(!0), this.gfu(!1))
     }
     FinishSkillCoolDown() {
         this.ResetSkillCoolDown()
@@ -66,10 +75,13 @@ class ShowerSkillButton extends UiPanelBase_1.UiPanelBase {
         this.rTt = i
     }
     SetSkillIconSprite(i) {
-        this.SetSpriteByPath(i, this.GetSprite(4), !0), this.SetSpriteTransitionByPath(i, this.GetSprite(4).GetOwner().GetComponentByClass(UE.UISpriteTransition.StaticClass()))
+        this.SetSpriteByPath(i, this.GetSprite(4), !0), this.SetSpriteTransitionByPath(i, this.GetSprite(4)
+            .GetOwner()
+            .GetComponentByClass(UE.UISpriteTransition.StaticClass()))
     }
     SetButtonInteractive(i) {
-        this.GetButton(0).SetSelfInteractive(i)
+        this.GetButton(0)
+            .SetSelfInteractive(i)
     }
     SetDisabledHint(i) {
         this.To0 = i

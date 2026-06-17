@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionAdjustPlayerCameraOptionHelper_1 = require("./UnionAdjustPlayerCameraOptionHelper");
 class FbRenjuChess {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.kIh = !1, this.GIh = 0, this.OIh = !1, this.FIh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.kIh = !1, this.GIh = 0, this.OIh = !1, this
+            .FIh = void 0
     }
     static Create(t) {
         if (t) return new FbRenjuChess(t)
@@ -18,7 +19,11 @@ class FbRenjuChess {
     }
     get CameraConfig() {
         var t, s;
-        return !this.OIh && (this.OIh = !0, t = this.FbDataInternal.cameraConfigType(), s = UnionAdjustPlayerCameraOptionHelper_1.UnionAdjustPlayerCameraOptionHelper.GetUnionAdjustPlayerCameraOptionObject(t)) && (this.FIh = UnionAdjustPlayerCameraOptionHelper_1.UnionAdjustPlayerCameraOptionHelper.ReadUnionAdjustPlayerCameraOption(t, this.FbDataInternal.cameraConfig(s))), this.FIh
+        return !this.OIh && (this.OIh = !0, t = this.FbDataInternal.cameraConfigType(), s =
+            UnionAdjustPlayerCameraOptionHelper_1.UnionAdjustPlayerCameraOptionHelper
+            .GetUnionAdjustPlayerCameraOptionObject(t)) && (this.FIh = UnionAdjustPlayerCameraOptionHelper_1
+            .UnionAdjustPlayerCameraOptionHelper.ReadUnionAdjustPlayerCameraOption(t, this.FbDataInternal
+                .cameraConfig(s))), this.FIh
     }
 }
 exports.FbRenjuChess = FbRenjuChess;

@@ -6,7 +6,11 @@ const UnionFightMusicsSwitchTypeHelper_1 = require("./UnionFightMusicsSwitchType
     UnionWorldLevelBonusHelper_1 = require("./UnionWorldLevelBonusHelper");
 class FbAttributeComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.owh = !1, this.nwh = 0, this.swh = !1, this.awh = 0, this.hwh = !1, this.lwh = 0, this.Muh = !1, this.jGi = 0, this.Kb1 = !1, this.Xb1 = 0, this._wh = !1, this.cwh = 0, this.uwh = !1, this.dwh = 0, this.mwh = !1, this.Cwh = 0, this.gwh = !1, this.fwh = void 0, this.pwh = !1, this.vwh = void 0, this.pbh = !1, this.vbh = void 0, this.ywh = !1, this.Swh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.owh = !1, this.nwh = 0, this.swh = !1, this
+            .awh = 0, this.hwh = !1, this.lwh = 0, this.Muh = !1, this.jGi = 0, this.Kb1 = !1, this.Xb1 = 0, this
+            ._wh = !1, this.cwh = 0, this.uwh = !1, this.dwh = 0, this.mwh = !1, this.Cwh = 0, this.gwh = !1, this
+            .fwh = void 0, this.pwh = !1, this.vwh = void 0, this.pbh = !1, this.vbh = void 0, this.ywh = !1, this
+            .Swh = void 0
     }
     static Create(t) {
         if (t) return new FbAttributeComponent(t)
@@ -40,7 +44,11 @@ class FbAttributeComponent {
     }
     get FightMusics() {
         var t, i;
-        return !this.gwh && (this.gwh = !0, t = this.FbDataInternal.fightMusicsType(), i = UnionFightMusicsSwitchTypeHelper_1.UnionFightMusicsSwitchTypeHelper.GetUnionFightMusicsSwitchTypeObject(t)) && (this.fwh = UnionFightMusicsSwitchTypeHelper_1.UnionFightMusicsSwitchTypeHelper.ReadUnionFightMusicsSwitchType(t, this.FbDataInternal.fightMusics(i))), this.fwh
+        return !this.gwh && (this.gwh = !0, t = this.FbDataInternal.fightMusicsType(), i =
+            UnionFightMusicsSwitchTypeHelper_1.UnionFightMusicsSwitchTypeHelper
+            .GetUnionFightMusicsSwitchTypeObject(t)) && (this.fwh = UnionFightMusicsSwitchTypeHelper_1
+            .UnionFightMusicsSwitchTypeHelper.ReadUnionFightMusicsSwitchType(t, this.FbDataInternal.fightMusics(
+                i))), this.fwh
     }
     get FightMusic() {
         return this.pwh || (this.pwh = !0, this.vwh = this.FbDataInternal.fightMusic()), this.vwh
@@ -56,7 +64,10 @@ class FbAttributeComponent {
     }
     get WorldLevelBonusType() {
         var t, i;
-        return !this.ywh && (this.ywh = !0, t = this.FbDataInternal.worldLevelBonusTypeType(), i = UnionWorldLevelBonusHelper_1.UnionWorldLevelBonusHelper.GetUnionWorldLevelBonusObject(t)) && (this.Swh = UnionWorldLevelBonusHelper_1.UnionWorldLevelBonusHelper.ReadUnionWorldLevelBonus(t, this.FbDataInternal.worldLevelBonusType(i))), this.Swh
+        return !this.ywh && (this.ywh = !0, t = this.FbDataInternal.worldLevelBonusTypeType(), i =
+            UnionWorldLevelBonusHelper_1.UnionWorldLevelBonusHelper.GetUnionWorldLevelBonusObject(t)) && (this
+            .Swh = UnionWorldLevelBonusHelper_1.UnionWorldLevelBonusHelper.ReadUnionWorldLevelBonus(t, this
+                .FbDataInternal.worldLevelBonusType(i))), this.Swh
     }
 }
 exports.FbAttributeComponent = FbAttributeComponent;

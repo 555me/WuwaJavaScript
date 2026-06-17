@@ -48,7 +48,8 @@ class RoleVisionSubItem extends RoleVisionCommonItem_1.RoleVisionCommonItem {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(() => this.Lke())
+        this.GetExtendToggle(0)
+            .CanExecuteChange.Bind(() => this.Lke())
     }
 }
 exports.RoleVisionSubItem = RoleVisionSubItem;

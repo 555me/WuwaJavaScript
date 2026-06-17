@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.FollowShooterAimTarget = exports.EntityHandleParameterContext = exports.PlayerFollowerSwallowHandler = exports.EPlayerFollowerHandlerType = exports.PlayerFollowerInfo = exports.WAIT_FOLLOWER_TIME = exports.PRIORITY_VEHICLE = exports.playerFollowerPriority = void 0;
+        value: !0
+    }), exports.FollowShooterAimTarget = exports.EntityHandleParameterContext = exports.PlayerFollowerSwallowHandler =
+    exports.EPlayerFollowerHandlerType = exports.PlayerFollowerInfo = exports.WAIT_FOLLOWER_TIME = exports
+    .PRIORITY_VEHICLE = exports.playerFollowerPriority = void 0;
 const Protocol_1 = require("../../../../../../../Core/Define/Net/Protocol"),
     GameCommand_1 = require("../../../../../../Utils/Command/GameCommand");
 exports.playerFollowerPriority = new Map([
@@ -17,8 +19,9 @@ class PlayerFollowerInfo {
     }
 }
 var EPlayerFollowerHandlerType;
-(exports.PlayerFollowerInfo = PlayerFollowerInfo).Compare = (e, o) => e.Priority - o.Priority,
-    function(e) {
+(exports.PlayerFollowerInfo = PlayerFollowerInfo)
+.Compare = (e, o) => e.Priority - o.Priority,
+    function (e) {
         e[e.FollowShooter = 0] = "FollowShooter", e[e.Vehicle = 1] = "Vehicle"
     }(EPlayerFollowerHandlerType = exports.EPlayerFollowerHandlerType || (exports.EPlayerFollowerHandlerType = {}));
 class PlayerFollowerSwallowHandler {
@@ -57,7 +60,10 @@ class EntityHandleParameterContext {
 exports.EntityHandleParameterContext = EntityHandleParameterContext;
 class FollowShooterAimTarget {
     ComputeTargetWorldRotator(e, o) {
-        return this.ComputeBaseRotator(e).Quaternion().op_Multiply(o.Quaternion()).Rotator()
+        return this.ComputeBaseRotator(e)
+            .Quaternion()
+            .op_Multiply(o.Quaternion())
+            .Rotator()
     }
 }
 exports.FollowShooterAimTarget = FollowShooterAimTarget;

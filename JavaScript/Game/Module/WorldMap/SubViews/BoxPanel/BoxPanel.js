@@ -9,10 +9,17 @@ class BoxPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA {
         return "UiItem_GeneralPanel_Prefab"
     }
     SetupWorldMapSecondaryUiLayout() {
-        super.SetupWorldMapSecondaryUiLayout(), this.GetItem(2).SetUIActive(!1), this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetVerticalLayout(5).RootUIComp.SetUIActive(!1), this.LayoutContext?.SetConfirmBtnActive(!1), this.GetItem(32).SetUIActive(!1)
+        super.SetupWorldMapSecondaryUiLayout(), this.GetItem(2)
+            .SetUIActive(!1), this.GetVerticalLayout(7)
+            .RootUIComp.SetUIActive(!1), this.GetItem(6)
+            .SetUIActive(!1), this.GetVerticalLayout(5)
+            .RootUIComp.SetUIActive(!1), this.LayoutContext?.SetConfirmBtnActive(!1), this.GetItem(32)
+            .SetUIActive(!1)
     }
     OnShowWorldMapSecondaryUi(e) {
-        this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateBoxDesc(this.LayoutContext)
+        this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper
+            .UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1
+            .WorldMapSecondaryUiLayoutHelper.UpdateBoxDesc(this.LayoutContext)
     }
 }
 exports.BoxPanel = BoxPanel;

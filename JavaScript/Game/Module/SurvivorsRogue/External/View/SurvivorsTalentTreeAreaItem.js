@@ -37,20 +37,24 @@ class SurvivorsTalentTreeAreaItem extends GridProxyAbstract_1.GridProxyAbstract 
             var a = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData.GetTalentNodeById(o);
             a && (t.push(a.IndexId), i.push(a))
         }
-        for (let e = 1; e <= 7; e++) this.GetItem(e).SetUIActive(t.includes(e));
+        for (let e = 1; e <= 7; e++) this.GetItem(e)
+            .SetUIActive(t.includes(e));
         this.RefreshArea(i)
     }
     RefreshArea(e) {
         new UiAsyncTask_1.UiAsyncTask("RefreshArea", async () => {
-            await this.RefreshAreaItemAsync(e)
-        }).Run()
+                await this.RefreshAreaItemAsync(e)
+            })
+            .Run()
     }
     async RefreshAreaItemAsync(e) {
         var r, s, t = [],
             i = [];
         for (const o of e) {
             var a = this.NodeItemMap.get(o);
-            a || (a = new SurvivorsTalentTreeSkillNodeItem_1.SurvivorsTalentTreeSkillNodeItem, this.NodeItemMap.set(o, a), t.push(a.CreateThenShowByActorAsync(this.GetItem(o.IndexId).GetOwner())))
+            a || (a = new SurvivorsTalentTreeSkillNodeItem_1.SurvivorsTalentTreeSkillNodeItem, this.NodeItemMap
+                .set(o, a), t.push(a.CreateThenShowByActorAsync(this.GetItem(o.IndexId)
+                    .GetOwner())))
         }
         await Promise.all(t);
         for ([r, s] of this.NodeItemMap.entries()) i.push(s.RefreshNodeAsyncByData(r));

@@ -21,10 +21,13 @@ class SurvivorsLevelItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetButtonInteractive(e) {
-        this.GetButton(0).SetSelfInteractive(e)
+        this.GetButton(0)
+            .SetSelfInteractive(e)
     }
     Refresh(e, t) {
-        this.LevelId = e, this.GetItem(1).SetUIActive(!t), this.GetItem(2).SetUIActive(t)
+        this.LevelId = e, this.GetItem(1)
+            .SetUIActive(!t), this.GetItem(2)
+            .SetUIActive(t)
     }
     GetBottomPosItem() {
         return this.GetItem(3)

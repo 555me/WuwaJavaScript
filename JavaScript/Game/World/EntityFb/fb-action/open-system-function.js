@@ -11,10 +11,12 @@ class OpenSystemFunction {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsOpenSystemFunction(t, e) {
-        return (e || new OpenSystemFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new OpenSystemFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOpenSystemFunction(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new OpenSystemFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new OpenSystemFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     functionId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class OpenSystemFunction {
         return t.endObject()
     }
     static createOpenSystemFunction(t, e) {
-        return OpenSystemFunction.startOpenSystemFunction(t), OpenSystemFunction.addFunctionId(t, e), OpenSystemFunction.endOpenSystemFunction(t)
+        return OpenSystemFunction.startOpenSystemFunction(t), OpenSystemFunction.addFunctionId(t, e),
+            OpenSystemFunction.endOpenSystemFunction(t)
     }
 }
 exports.OpenSystemFunction = OpenSystemFunction;

@@ -22,10 +22,12 @@ class ShipTowerMonsterListItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.LD_ = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.Bqe)
+        await super.OnBeforeStartAsync(), this.LD_ = new GenericLayout_1.GenericLayout(this.GetGridLayout(1),
+            this.Bqe)
     }
     UpdateData(e) {
-        this.GetText(0).SetText(e.Title), this.LD_?.RefreshByData(e.MonsterInfoList)
+        this.GetText(0)
+            .SetText(e.Title), this.LD_?.RefreshByData(e.MonsterInfoList)
     }
 }
 exports.ShipTowerMonsterListItem = ShipTowerMonsterListItem;

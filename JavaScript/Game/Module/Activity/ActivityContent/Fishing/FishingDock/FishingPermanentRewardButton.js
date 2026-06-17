@@ -29,12 +29,14 @@ class FishingPermanentRewardButton extends UiPanelBase_1.UiPanelBase {
     }
     BNe() {
         var e = ModelManager_1.ModelManager.FishingModel.GetHandBookRewardRedDotState();
-        this.GetItem(2).SetUIActive(e)
+        this.GetItem(2)
+            .SetUIActive(e)
     }
     Nqe() {
         var e = ModelManager_1.ModelManager.FishingModel.GetHandBookRewardHaveTakenCount(),
             r = ModelManager_1.ModelManager.FishingModel.FishingItemHandBookRewardMap.size;
-        this.GetText(1).SetText(e + "/" + r)
+        this.GetText(1)
+            .SetText(e + "/" + r)
     }
 }
 exports.FishingPermanentRewardButton = FishingPermanentRewardButton;

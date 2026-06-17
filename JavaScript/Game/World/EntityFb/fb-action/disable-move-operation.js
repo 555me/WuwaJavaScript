@@ -11,10 +11,12 @@ class DisableMoveOperation {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsDisableMoveOperation(t, i) {
-        return (i || new DisableMoveOperation).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DisableMoveOperation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDisableMoveOperation(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DisableMoveOperation).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DisableMoveOperation)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -79,7 +81,11 @@ class DisableMoveOperation {
         return t.endObject()
     }
     static createDisableMoveOperation(t, i, e, s, a, r, o, n, h) {
-        return DisableMoveOperation.startDisableMoveOperation(t), DisableMoveOperation.addType(t, i), DisableMoveOperation.addForward(t, e), DisableMoveOperation.addBack(t, s), DisableMoveOperation.addLeft(t, a), DisableMoveOperation.addRight(t, r), DisableMoveOperation.addForceWalk(t, o), DisableMoveOperation.addForceJog(t, n), DisableMoveOperation.addForbidSprint(t, h), DisableMoveOperation.endDisableMoveOperation(t)
+        return DisableMoveOperation.startDisableMoveOperation(t), DisableMoveOperation.addType(t, i),
+            DisableMoveOperation.addForward(t, e), DisableMoveOperation.addBack(t, s), DisableMoveOperation.addLeft(
+                t, a), DisableMoveOperation.addRight(t, r), DisableMoveOperation.addForceWalk(t, o),
+            DisableMoveOperation.addForceJog(t, n), DisableMoveOperation.addForbidSprint(t, h), DisableMoveOperation
+            .endDisableMoveOperation(t)
     }
 }
 exports.DisableMoveOperation = DisableMoveOperation;

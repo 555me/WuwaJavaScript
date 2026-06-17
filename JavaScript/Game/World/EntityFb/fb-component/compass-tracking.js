@@ -12,10 +12,12 @@ class CompassTracking {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsCompassTracking(t, s) {
-        return (s || new CompassTracking).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new CompassTracking)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCompassTracking(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CompassTracking).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CompassTracking)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class CompassTracking {
     }
     iconTrackingConfig(t) {
         var s = this.bb.__offset(this.bb_pos, 10);
-        return s ? (t || new icon_near_by_tracking_config_js_1.IconNearByTrackingConfig).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new icon_near_by_tracking_config_js_1.IconNearByTrackingConfig)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     vehicleTypes(t, s) {
         var i = this.bb.__offset(this.bb_pos, 12);

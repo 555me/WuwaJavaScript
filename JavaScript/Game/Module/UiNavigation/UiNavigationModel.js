@@ -10,7 +10,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiNavigationViewManager_1 = require("./New/UiNavigationViewManager");
 class UiNavigationModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.yBo = new CursorData_1.Cursor, this.IsOpenLog = !1, this.Nqo = new Map, this.Oqo = new Map, this.kqo = new Set, this.Fqo = void 0
+        super(...arguments), this.yBo = new CursorData_1.Cursor, this.IsOpenLog = !1, this.Nqo = new Map, this
+            .Oqo = new Map, this.kqo = new Set, this.Fqo = void 0
     }
     InputControllerModeChange() {
         for (const t of this.Nqo.values())
@@ -20,7 +21,8 @@ class UiNavigationModel extends ModelBase_1.ModelBase {
         for (const r of this.kqo) r.ChangeAlpha()
     }
     CustomShieldHotKeyComponent(t, e) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "业务触发自定义屏蔽热键组件", ["excludeHotKeyIndexSet", t], ["bActive", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "业务触发自定义屏蔽热键组件", ["excludeHotKeyIndexSet",
+            t], ["bActive", e]);
         for (const i of this.Nqo.values())
             for (const o of i) t.has(o.GetHotKeyMapIndex()) || o.OnlySetVisibleMode(128, e);
         for (const r of this.Oqo.values())
@@ -118,7 +120,9 @@ class UiNavigationModel extends ModelBase_1.ModelBase {
                     var r = this.Vqo(i, e);
                     if (r)
                         for (const n of o)
-                            if (n.IsHotKeyActive() && n.IsOccupancyFightInput()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "非导航输入被导航输入占用", ["非导航输入", t], ["导航输入", i], ["交集的KeyName", r]), !0
+                            if (n.IsHotKeyActive() && n.IsOccupancyFightInput()) return Log_1.Log
+                            .CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "非导航输入被导航输入占用", ["非导航输入",
+                                    t], ["导航输入", i], ["交集的KeyName", r]), !0
                 } return !1
     }
     CheckAxisNameListInNavigation(t) {

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbChangeEntityStateBatchDirectly = void 0;
 class FbChangeEntityStateBatchDirectly {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.V1h = !1, this.j1h = void 0, this.Bch = !1, this.Cbo = void 0, this.Gch = !1, this.Och = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.a_h = !1, this.I9o = 0, this.V1h = !1, this
+            .j1h = void 0, this.Bch = !1, this.Cbo = void 0, this.Gch = !1, this.Och = !1
     }
     static Create(t) {
         if (t) return new FbChangeEntityStateBatchDirectly(t)

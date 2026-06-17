@@ -15,7 +15,9 @@ class FbWindSourceComponent {
     }
     get WindSource() {
         var e, t;
-        return !this.oOc && (this.oOc = !0, e = this.FbDataInternal.windSourceType(), t = UnionWindSourceHelper_1.UnionWindSourceHelper.GetUnionWindSourceObject(e)) && (this.nOc = UnionWindSourceHelper_1.UnionWindSourceHelper.ReadUnionWindSource(e, this.FbDataInternal.windSource(t))), this.nOc
+        return !this.oOc && (this.oOc = !0, e = this.FbDataInternal.windSourceType(), t = UnionWindSourceHelper_1
+            .UnionWindSourceHelper.GetUnionWindSourceObject(e)) && (this.nOc = UnionWindSourceHelper_1
+            .UnionWindSourceHelper.ReadUnionWindSource(e, this.FbDataInternal.windSource(t))), this.nOc
     }
 }
 exports.FbWindSourceComponent = FbWindSourceComponent;

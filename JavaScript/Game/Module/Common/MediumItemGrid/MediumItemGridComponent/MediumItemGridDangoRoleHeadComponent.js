@@ -18,7 +18,9 @@ class MediumItemGridDangoRoleHeadComponent extends MediumItemGridComponent_1.Med
     }
     OnRefresh(e) {
         var t, e = e.DangoConfigId;
-        e && !(e <= 0) && (e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoRoleById(e)) ? (t = this.GetTexture(0), this.SetTextureByPath(e.Icon, t), this.GetSprite(1).SetUIActive(!1), this.SetUiActive(!0)) : this.SetUiActive(!1)
+        e && !(e <= 0) && (e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoRoleById(e)) ? (t = this
+            .GetTexture(0), this.SetTextureByPath(e.Icon, t), this.GetSprite(1)
+            .SetUIActive(!1), this.SetUiActive(!0)) : this.SetUiActive(!1)
     }
 }
 exports.MediumItemGridDangoRoleHeadComponent = MediumItemGridDangoRoleHeadComponent;

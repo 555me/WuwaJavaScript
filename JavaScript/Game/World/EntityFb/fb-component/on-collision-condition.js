@@ -12,10 +12,12 @@ class OnCollisionCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsOnCollisionCondition(t, i) {
-        return (i || new OnCollisionCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new OnCollisionCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOnCollisionCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OnCollisionCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new OnCollisionCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class OnCollisionCondition {
     }
     triggerCount(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new trigger_count_config_js_1.TriggerCountConfig).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new trigger_count_config_js_1.TriggerCountConfig)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startOnCollisionCondition(t) {
         t.startObject(3)

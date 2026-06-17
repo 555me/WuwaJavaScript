@@ -23,10 +23,14 @@ class RacingBetsAdvanceItem extends RacingBetsMatchItemBase_1.RacingBetsMatchIte
     }
     async OnBeforeStartAsync() {
         var e = 1 === this.MatchTableType ? "RacingBets_Advance_Elimination" : "RacingBets_Advance_Final",
-            a = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e), this.DangoLayout = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), () => new RacingBetsMatchTableDangoItem_1.RacingBetsMatchTableDangoItem), ModelManager_1.ModelManager.RacingBetsModel.GetAdvanceMatchDangoList(this.MatchTableType)),
+            a = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e), this.DangoLayout = new GenericLayout_1
+                .GenericLayout(this.GetGridLayout(1), () => new RacingBetsMatchTableDangoItem_1
+                    .RacingBetsMatchTableDangoItem), ModelManager_1.ModelManager.RacingBetsModel
+                .GetAdvanceMatchDangoList(this.MatchTableType)),
             e = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigById(this.MatchTableType),
             t = e.AdvancedDangoIdTargetGroupMatchList,
-            i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(e.FarewellMatchId).IsGroupMatchFinished(),
+            i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(e.FarewellMatchId)
+            .IsGroupMatchFinished(),
             n = [];
         for (let e = 0; e < RacingBetsDefine_1.RACING_BETS_SIX_DANGO * t.length; e++) {
             var s = a[e] ?? 0;

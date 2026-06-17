@@ -12,10 +12,12 @@ class CheckInCombat {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsCheckInCombat(t, e) {
-        return (e || new CheckInCombat).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new CheckInCombat)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCheckInCombat(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckInCombat).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckInCombat)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class CheckInCombat {
     }
     onlinePlayerConditionTargetOptionType() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1.UnionOnlinePlayerConditionTarget.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_online_player_condition_target_js_1
+            .UnionOnlinePlayerConditionTarget.NONE
     }
     onlinePlayerConditionTargetOption(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -52,7 +55,9 @@ class CheckInCombat {
         return t.endObject()
     }
     static createCheckInCombat(t, e, n, i, o) {
-        return CheckInCombat.startCheckInCombat(t), CheckInCombat.addType(t, e), CheckInCombat.addInCombat(t, n), CheckInCombat.addOnlinePlayerConditionTargetOptionType(t, i), CheckInCombat.addOnlinePlayerConditionTargetOption(t, o), CheckInCombat.endCheckInCombat(t)
+        return CheckInCombat.startCheckInCombat(t), CheckInCombat.addType(t, e), CheckInCombat.addInCombat(t, n),
+            CheckInCombat.addOnlinePlayerConditionTargetOptionType(t, i), CheckInCombat
+            .addOnlinePlayerConditionTargetOption(t, o), CheckInCombat.endCheckInCombat(t)
     }
 }
 exports.CheckInCombat = CheckInCombat;

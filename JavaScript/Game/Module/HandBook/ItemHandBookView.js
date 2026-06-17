@@ -25,7 +25,8 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView {
                 var n = this.BZt.length;
                 for (let e = 0; e < n; e++) {
                     var o = this.BZt[e];
-                    if (o.GetData().Config.Id === t) {
+                    if (o.GetData()
+                        .Config.Id === t) {
                         o.SetNewFlagVisible(!1);
                         break
                     }
@@ -40,33 +41,44 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView {
         }, this.OnToggleClick = e => {
             var t = e.Data,
                 e = e.MediumItemGrid.GridIndex,
-                e = (this.ScrollViewCommon.DeselectCurrentGridProxy(), this.ScrollViewCommon.SelectGridProxy(e), this.ScrollViewCommon.RefreshGridProxy(e), t.Config);
-            this.RefreshTitleText(e.Id), t.IsLock ? this.SetItemLockState(!0) : (this.SetItemLockState(!1), this.RefreshItemContent(t))
+                e = (this.ScrollViewCommon.DeselectCurrentGridProxy(), this.ScrollViewCommon
+                    .SelectGridProxy(e), this.ScrollViewCommon.RefreshGridProxy(e), t.Config);
+            this.RefreshTitleText(e.Id), t.IsLock ? this.SetItemLockState(!0) : (this.SetItemLockState(!1),
+                this.RefreshItemContent(t))
         }, this.TabItemProxyCreate = (e, t) => {
             return new CommonTabItem_1.CommonTabItem
         }, this.aei = (e, t) => e.Id - t.Id
     }
     OnStart() {
-        this.SetDefaultState(), this.RefreshTabComponent(), this.RefreshItemTitle(), this.RefreshCollectText(), this.RefreshLockText(), this.RefreshScrollView(this.GetFirstPageType())
+        this.SetDefaultState(), this.RefreshTabComponent(), this.RefreshItemTitle(), this.RefreshCollectText(),
+            this.RefreshLockText(), this.RefreshScrollView(this.GetFirstPageType())
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataInit, this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataUpdate, this.Refresh), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookRead, this.OnHandBookRead)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataInit, this.Refresh), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnHandBookDataUpdate, this.Refresh), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnHandBookRead, this.OnHandBookRead)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataInit, this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataUpdate, this.Refresh), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookRead, this.OnHandBookRead)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataInit, this.Refresh),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookDataUpdate, this.Refresh),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHandBookRead, this.OnHandBookRead)
     }
     SetItemLockState(e) {
-        this.SetLockState(e), this.GetTexture(25).SetUIActive(!e)
+        this.SetLockState(e), this.GetTexture(25)
+            .SetUIActive(!e)
     }
     RefreshItemContent(e) {
         var t = e.Config,
-            e = (e.IsNew && HandBookController_1.HandBookController.SendIllustratedReadRequest(5, t.Id), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t.Id)),
+            e = (e.IsNew && HandBookController_1.HandBookController.SendIllustratedReadRequest(5, t.Id),
+                ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t.Id)),
             n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name),
-            n = (this.SetNameText(n), this.SetItemTexture(e.IconMiddle), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Title)),
+            n = (this.SetNameText(n), this.SetItemTexture(e.IconMiddle), MultiTextLang_1.configMultiTextLang
+                .GetLocalTextNew(t.Title)),
             t = [],
             n = (t.push(n), this.InitInfoItemLayout(t), []),
             t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.BgDescription) ?? "";
-        n.push(new HandBookDefine_1.HandBookContentItemData("", t)), this.InitContentItemLayout(n), this.RefreshOwnText(e.Id)
+        n.push(new HandBookDefine_1.HandBookContentItemData("", t)), this.InitContentItemLayout(n), this
+            .RefreshOwnText(e.Id)
     }
     RefreshCollectText() {
         var e = HandBookController_1.HandBookController.GetCollectProgress(5);
@@ -95,7 +107,8 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView {
                     a = void 0 !== a && !a.IsRead,
                     s = new HandBookDefine_1.HandBookCommonItemData,
                     m = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(i.Id);
-                s.Icon = m.IconSmall, s.QualityId = m.QualityId, s.ConfigId = m.Id, s.IsLock = r, s.IsNew = a, s.Config = i, n.push(s)
+                s.Icon = m.IconSmall, s.QualityId = m.QualityId, s.ConfigId = m.Id, s.IsLock = r, s.IsNew = a, s
+                    .Config = i, n.push(s)
             }
             this.InitScrollViewByCommonItem(n)
         }
@@ -104,7 +117,8 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView {
         if (0 !== this.Zei.length) return this.Zei[0].Id
     }
     RefreshTabComponent() {
-        this.Zei = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookTypeConfigList()), this.Zei.sort(this.aei);
+        this.Zei = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.HandBookConfig
+            .GetItemHandBookTypeConfigList()), this.Zei.sort(this.aei);
         var t = this.Zei.length,
             n = [];
         for (let e = 0; e < t; e++) {
@@ -118,7 +132,8 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView {
         this.InitCommonTabTitle(e.TitleIcon, new CommonTabTitleData_1.CommonTabTitleData(e.Name))
     }
     RefreshTitleText(e) {
-        e = ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookConfigById(e), e = ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookTypeConfig(e.Type);
+        e = ConfigManager_1.ConfigManager.HandBookConfig.GetItemHandBookConfigById(e), e = ConfigManager_1
+            .ConfigManager.HandBookConfig.GetItemHandBookTypeConfig(e.Type);
         this.UpdateTitle(new CommonTabTitleData_1.CommonTabTitleData(e.Descrtption))
     }
     GetTabItemData(e) {
@@ -126,7 +141,8 @@ class ItemHandBookView extends HandBookBaseView_1.HandBookBaseView {
             n = new Array;
         for (let e = 0; e < t; e++) {
             var o = new CommonTabItemBase_1.CommonTabItemData;
-            o.Index = e, o.RedDotName = "ItemHandBook", o.RedDotUid = this.Zei[e].Id, o.Data = this.TabList[e], n.push(o)
+            o.Index = e, o.RedDotName = "ItemHandBook", o.RedDotUid = this.Zei[e].Id, o.Data = this.TabList[e],
+                n.push(o)
         }
         return n
     }

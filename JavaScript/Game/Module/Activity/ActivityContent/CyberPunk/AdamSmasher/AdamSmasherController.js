@@ -52,17 +52,23 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase {
         return 0 !== t.length && (t[0].Id === e || this.IsStageCleared(e - 1))
     }
     static IsStageCleared(e) {
-        e = this.m_0()?.GetAdamSmasherData(e);
+        e = this.m_0()
+            ?.GetAdamSmasherData(e);
         return void 0 !== e && 0 < e.Qxs
     }
     static async RequestStartChallenge(e, t) {
         if (e <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 99, LOG_TAG + " 未选择关卡"), !1;
-        if (0 === t.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 99, LOG_TAG + " 编队为空"), !1;
+        if (0 === t.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 99, LOG_TAG + " 编队为空"), !
+            1;
         var r = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetStageConfig(e);
-        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 99, LOG_TAG + " 关卡配置不存在 stageId=" + e), !1;
-        this.X9p = [...t], Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 99, `${LOG_TAG} 提交编队 stageId=${e} roles=[${t.join(",")}]`), ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText();
+        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 99, LOG_TAG + " 关卡配置不存在 stageId=" +
+            e), !1;
+        this.X9p = [...t], Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 99,
+                `${LOG_TAG} 提交编队 stageId=${e} roles=[${t.join(",")}]`), ModelManager_1.ModelManager
+            .InstanceDungeonModel.ClearInstanceEnterContentText();
         t = new Protocol_1.Aki.Protocol.d8p;
-        return t.c8p = e, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.d8p = t, this.EnterAdamSmasherDungeon(r.InstId)
+        return t.c8p = e, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.d8p = t,
+            this.EnterAdamSmasherDungeon(r.InstId)
     }
     static async ReChallenge(e) {
         return ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()
@@ -71,32 +77,42 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase {
         return this.X9p
     }
     static async EnterAdamSmasherDungeon(e) {
-        return ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(e, this.X9p, 0, 0)
+        return ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(e, this.X9p,
+            0, 0)
     }
     static GetStageDetailInfo(e) {
         var t = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetStageConfig(e);
-        if (t) return e = this.m_0()?.GetAdamSmasherData(e), {
-            RecommendLevel: t.Level,
-            BuffDesc: t.BuffDesc ?? "",
-            BestScore: 0,
-            BestTime: e?.Qxs ?? 0,
-            HasFirstClearReward: 0 < (t.RewardId ?? 0),
-            FirstClearRewardClaimed: void 0 !== e
-        }
+        if (t) return e = this.m_0()
+            ?.GetAdamSmasherData(e), {
+                RecommendLevel: t.Level,
+                BuffDesc: t.BuffDesc ?? "",
+                BestScore: 0,
+                BestTime: e?.Qxs ?? 0,
+                HasFirstClearReward: 0 < (t.RewardId ?? 0),
+                FirstClearRewardClaimed: void 0 !== e
+            }
     }
     static GetSelectedStageRewardPreview(e) {
         var t = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetFirstRewardPreview(e) ?? 0;
-        return t <= 0 ? [] : ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(t) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 99, "找不到奖励配置", ["stageId", e.toString()]), [])
+        return t <= 0 ? [] : ConfigManager_1.ConfigManager.ExchangeRewardConfig
+            .GetExchangeRewardPreviewRewardList(t) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 99,
+                "找不到奖励配置", ["stageId", e.toString()]), [])
     }
     static GetStageRecordText(e) {
-        var t, e = this.m_0()?.GetAdamSmasherData(e);
-        if (e && !(e.Qxs <= 0)) return t = Math.floor(e.Qxs / SECONDS_PER_MINUTE), e = e.Qxs % SECONDS_PER_MINUTE, t.toString().padStart(2, "0") + ":" + e.toString().padStart(2, "0")
+        var t, e = this.m_0()
+            ?.GetAdamSmasherData(e);
+        if (e && !(e.Qxs <= 0)) return t = Math.floor(e.Qxs / SECONDS_PER_MINUTE), e = e.Qxs %
+            SECONDS_PER_MINUTE, t.toString()
+            .padStart(2, "0") + ":" + e.toString()
+            .padStart(2, "0")
     }
     static GetTrialRoleIds(e) {
-        return (ConfigManager_1.ConfigManager.CyberPunkConfig?.GetStageConfig(e))?.TrialRole ?? []
+        return (ConfigManager_1.ConfigManager.CyberPunkConfig?.GetStageConfig(e))
+            ?.TrialRole ?? []
     }
     static GetUpRoleIds(e) {
-        return (ConfigManager_1.ConfigManager.CyberPunkConfig?.GetStageConfig(e))?.UpRole ?? []
+        return (ConfigManager_1.ConfigManager.CyberPunkConfig?.GetStageConfig(e))
+            ?.UpRole ?? []
     }
     static IsInAdamSmasherDungeon() {
         var e = ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon;
@@ -104,7 +120,8 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase {
     }
     static KW0() {
         var e = CyberPunkController_1.CyberPunkController.CurrentActivityId;
-        return !(e <= 0 || (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && e.CheckIfInOpenTime())
+        return !(e <= 0 || (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && e
+            .CheckIfInOpenTime())
     }
     static QW0(e) {
         e = {
@@ -114,7 +131,8 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase {
         UiManager_1.UiManager.OpenView("AdamSmasherChallengeFailView", e)
     }
     static m_0() {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_EdgeRunnerActivity);
+        var e = ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks
+            .Proto_EdgeRunnerActivity);
         if (e) return e[0]
     }
     static z9p() {
@@ -127,78 +145,85 @@ class AdamSmasherController extends ControllerBase_1.ControllerBase {
         return r < 0 || r >= e.length - 1 ? 0 : e[r + 1].Id
     }
 }
-exports.AdamSmasherController = AdamSmasherController, (_a = AdamSmasherController).X9p = [], AdamSmasherController.Y9p = t => {
-    if (_a.KW0()) _a.QW0(t);
-    else {
-        var r = t.Jxs;
-        if (t.Mws) {
-            if (r) {
-                var a = _a.m_0();
-                if (a) {
-                    a.UpdateAdamSmasherPassRecord(r);
-                    var i = [];
-                    for (const l of t.zxs) {
-                        var o = new RewardItemData_1.RewardItemData(l.L8n, l.m9n, 0 !== l.Xxs ? l.Xxs : void 0);
-                        i.push(o)
-                    }
-                    let e = void 0;
-                    a = {
-                        ButtonTextId: "ConfirmBox_505_ButtonText_0",
-                        DescriptionTextId: void 0,
-                        IsTimeDownCloseView: !1,
-                        IsClickedCloseView: !0,
-                        OnClickedCallback: () => {
-                            UiManager_1.UiManager.OpenView("AdamSmasherSelectView")
+exports.AdamSmasherController = AdamSmasherController, (_a = AdamSmasherController)
+    .X9p = [], AdamSmasherController.Y9p = t => {
+        if (_a.KW0()) _a.QW0(t);
+        else {
+            var r = t.Jxs;
+            if (t.Mws) {
+                if (r) {
+                    var a = _a.m_0();
+                    if (a) {
+                        a.UpdateAdamSmasherPassRecord(r);
+                        var i = [];
+                        for (const l of t.zxs) {
+                            var o = new RewardItemData_1.RewardItemData(l.L8n, l.m9n, 0 !== l.Xxs ? l.Xxs : void 0);
+                            i.push(o)
                         }
-                    };
-                    const n = _a.Z9p(r.y7n);
-                    e = 0 < n && _a.IsStageUnlocked(n) ? [a, {
-                        ButtonTextId: "Text_GymContinueChallenge_Text",
-                        DescriptionTextId: void 0,
-                        IsTimeDownCloseView: !1,
-                        IsClickedCloseView: !0,
-                        OnClickedCallback: () => {
-                            _a.RequestStartChallenge(n, [..._a.X9p])
-                        }
-                    }] : [a, {
-                        ButtonTextId: "Text_GymReturnToWorld_Text",
-                        DescriptionTextId: void 0,
-                        IsTimeDownCloseView: !1,
-                        IsClickedCloseView: !0,
-                        OnClickedCallback: () => {
-                            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
-                        }
-                    }];
-                    var r = {
-                            TitleTextId: "LordGym_TimeTitle",
-                            Record: TimeUtil_1.TimeUtil.GetTimeString(t.Qxs),
-                            IsNewRecord: t.Yxs
-                        },
+                        let e = void 0;
                         a = {
-                            ConfigId: ItemRewardDefine_1.LORD_GYM_RESULT,
-                            IsSuccess: !0,
-                            RewardItemDataList: i,
-                            ExploreRecordInfo: r,
-                            ButtonInfoList: e,
-                            IsBagFull: t.vlc
+                            ButtonTextId: "ConfirmBox_505_ButtonText_0",
+                            DescriptionTextId: void 0,
+                            IsTimeDownCloseView: !1,
+                            IsClickedCloseView: !0,
+                            OnClickedCallback: () => {
+                                UiManager_1.UiManager.OpenView("AdamSmasherSelectView")
+                            }
                         };
-                    ItemRewardController_1.ItemRewardController.OpenExploreRewardViewNew(a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ADAM_SMASHER_ACTIVITY_UID)
+                        const n = _a.Z9p(r.y7n);
+                        e = 0 < n && _a.IsStageUnlocked(n) ? [a, {
+                            ButtonTextId: "Text_GymContinueChallenge_Text",
+                            DescriptionTextId: void 0,
+                            IsTimeDownCloseView: !1,
+                            IsClickedCloseView: !0,
+                            OnClickedCallback: () => {
+                                _a.RequestStartChallenge(n, [..._a.X9p])
+                            }
+                        }] : [a, {
+                            ButtonTextId: "Text_GymReturnToWorld_Text",
+                            DescriptionTextId: void 0,
+                            IsTimeDownCloseView: !1,
+                            IsClickedCloseView: !0,
+                            OnClickedCallback: () => {
+                                ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController
+                                    .LeaveInstanceDungeon()
+                            }
+                        }];
+                        var r = {
+                                TitleTextId: "LordGym_TimeTitle",
+                                Record: TimeUtil_1.TimeUtil.GetTimeString(t.Qxs),
+                                IsNewRecord: t.Yxs
+                            },
+                            a = {
+                                ConfigId: ItemRewardDefine_1.LORD_GYM_RESULT,
+                                IsSuccess: !0,
+                                RewardItemDataList: i,
+                                ExploreRecordInfo: r,
+                                ButtonInfoList: e,
+                                IsBagFull: t.vlc
+                            };
+                        ItemRewardController_1.ItemRewardController.OpenExploreRewardViewNew(a), EventSystem_1
+                            .EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot,
+                                ADAM_SMASHER_ACTIVITY_UID)
+                    }
+                }
+            } else r = {
+                StageId: t.E7_
+            }, UiManager_1.UiManager.OpenView("AdamSmasherChallengeFailView", r)
+        }
+    }, AdamSmasherController.FWe = () => {
+        if (!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
+            for (const r of ActivityRoleTrialController_1.ActivityRoleTrialController.CurrentActivityIdList) {
+                var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r);
+                if (e && e.IsRoleInstanceOn()) {
+                    var t = CyberPunkController_1.CyberPunkController.CurrentActivityId;
+                    if ((ConfigManager_1.ConfigManager.CyberPunkConfig?.GetTrialRoleListByCyberPunkActivityId(t) ?? [])
+                        .some(e => e.ActivityId === r)) return e.SetRoleTrialState(1), _a.m_0() ?
+                        void ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(t, void 0,
+                            void 0, () => {
+                                _a.m_0() && UiManager_1.UiManager.OpenView("CyberPunkTrialRoleView")
+                            }) : void 0
                 }
             }
-        } else r = {
-            StageId: t.E7_
-        }, UiManager_1.UiManager.OpenView("AdamSmasherChallengeFailView", r)
-    }
-}, AdamSmasherController.FWe = () => {
-    if (!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
-        for (const r of ActivityRoleTrialController_1.ActivityRoleTrialController.CurrentActivityIdList) {
-            var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r);
-            if (e && e.IsRoleInstanceOn()) {
-                var t = CyberPunkController_1.CyberPunkController.CurrentActivityId;
-                if ((ConfigManager_1.ConfigManager.CyberPunkConfig?.GetTrialRoleListByCyberPunkActivityId(t) ?? []).some(e => e.ActivityId === r)) return e.SetRoleTrialState(1), _a.m_0() ? void ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(t, void 0, void 0, () => {
-                    _a.m_0() && UiManager_1.UiManager.OpenView("CyberPunkTrialRoleView")
-                }) : void 0
-            }
-        }
-};
+    };
 //# sourceMappingURL=AdamSmasherController.js.map

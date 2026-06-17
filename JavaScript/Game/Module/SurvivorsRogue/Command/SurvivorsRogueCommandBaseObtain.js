@@ -17,7 +17,9 @@ class SurvivorsRogueCommandBaseObtain extends SurvivorsRogueCommandBase_1.Surviv
         this.ViewProxy || this.Awd()
     }
     Awd() {
-        UiManager_1.UiManager.IsViewOpen("SurvivorsRogueGeneralObtainView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRebindCommandView, this.IncId) : this.OpenView("SurvivorsRogueGeneralObtainView", !1)
+        UiManager_1.UiManager.IsViewOpen("SurvivorsRogueGeneralObtainView") ? EventSystem_1.EventSystem.Emit(
+            EventDefine_1.EEventName.SurvivorsRebindCommandView, this.IncId) : this.OpenView(
+            "SurvivorsRogueGeneralObtainView", !1)
     }
     OnFinish() {
         this.RequestCommand(this.SelectIds)

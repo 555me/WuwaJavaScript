@@ -6,7 +6,8 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class BattleSkillNumItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.pot = -1, this.TargetActive = !1, this.vot = new Map, this.CreateByResourceIdAsync("UiItem_BattleSkillNumItem", t)
+        super(), this.pot = -1, this.TargetActive = !1, this.vot = new Map, this.CreateByResourceIdAsync(
+            "UiItem_BattleSkillNumItem", t)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,7 +28,8 @@ class BattleSkillNumItem extends UiPanelBase_1.UiPanelBase {
     SetTotalCount(t) {}
     SetRemainingCount(t) {
         var e = () => {
-            this.pot !== t && (this.GetText(1).SetText(t.toString()), this.pot = t)
+            this.pot !== t && (this.GetText(1)
+                .SetText(t.toString()), this.pot = t)
         };
         this.InAsyncLoading() ? this.vot.set("SetRemainingCount", e) : e()
     }

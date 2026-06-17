@@ -23,7 +23,9 @@ class RoleLevelUpCostMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrol
         this.Apply(e)
     }
     GetUiItemForGuide() {
-        return this.GetItemGridExtendToggle()?.GetOwner().GetComponentByClass(UE.UIItem.StaticClass())
+        return this.GetItemGridExtendToggle()
+            ?.GetOwner()
+            .GetComponentByClass(UE.UIItem.StaticClass())
     }
 }
 exports.RoleLevelUpCostMediumItemGrid = RoleLevelUpCostMediumItemGrid;

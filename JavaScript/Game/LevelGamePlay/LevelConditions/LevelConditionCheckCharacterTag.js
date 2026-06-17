@@ -8,7 +8,9 @@ const GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils"),
 class LevelConditionCheckCharacterTag extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, a) {
         var r;
-        return !!(e.LimitParams && (e = e.LimitParams.get("Tag")) && (r = (r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && r.Entity.GetComponent(221))) && r.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
+        return !!(e.LimitParams && (e = e.LimitParams.get("Tag")) && (r = (r = ModelManager_1.ModelManager
+            .SceneTeamModel.GetCurrentEntity) && r.Entity.GetComponent(221))) && r.HasTag(GameplayTagUtils_1
+            .GameplayTagUtils.GetTagIdByName(e))
     }
     CheckNew(e, a) {
         if (!e) return !1;

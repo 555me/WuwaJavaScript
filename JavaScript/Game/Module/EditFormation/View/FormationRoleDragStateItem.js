@@ -13,10 +13,13 @@ class FormationRoleDragStateItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     GetCanChangeAlpha() {
-        return this.GetItem(2).GetAlpha()
+        return this.GetItem(2)
+            .GetAlpha()
     }
     SetBarFill(e) {
-        this.GetItem(3).SetUIActive(0 < e), this.GetSprite(4).SetFillAmount(e)
+        this.GetItem(3)
+            .SetUIActive(0 < e), this.GetSprite(4)
+            .SetFillAmount(e)
     }
 }
 exports.FormationRoleDragStateItem = FormationRoleDragStateItem;

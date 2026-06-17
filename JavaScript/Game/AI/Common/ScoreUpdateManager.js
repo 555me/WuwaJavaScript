@@ -33,13 +33,19 @@ class ScoreUpdateManager {
                     try {
                         i.ScoreUpdate()
                     } catch (t) {
-                        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("AI", 6, "ScoreUpdate执行异常", t, ["ScoreObject", i.constructor.name], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 6, "ScoreUpdate执行异常", ["ScoreObject", i.constructor.name], ["error", t])
+                        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("AI", 6,
+                                "ScoreUpdate执行异常", t, ["ScoreObject", i.constructor.name], ["error", t.message]) :
+                            Log_1.Log.CheckError() && Log_1.Log.Error("AI", 6, "ScoreUpdate执行异常", ["ScoreObject", i
+                                .constructor.name
+                            ], ["error", t])
                     }
-                    if (ScoreUpdateManager.wte.Stop(), this.Pte.set(i, 0), o.delete(i), e += s, ++r, e >= this.Rte || r >= this.Ute) return
+                    if (ScoreUpdateManager.wte.Stop(), this.Pte.set(i, 0), o.delete(i), e += s, ++r, e >= this
+                        .Rte || r >= this.Ute) return
                 }
                 this.xte--
             }
         }
     }
-}(exports.ScoreUpdateManager = ScoreUpdateManager).wte = Stats_1.Stat.Create("ScoreUpdate AiPerception");
+}(exports.ScoreUpdateManager = ScoreUpdateManager)
+.wte = Stats_1.Stat.Create("ScoreUpdate AiPerception");
 //# sourceMappingURL=ScoreUpdateManager.js.map

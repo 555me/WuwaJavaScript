@@ -23,8 +23,10 @@ class TowerDetailInformationMonsterSubItem extends UiPanelBase_1.UiPanelBase {
     }
     Og() {
         var e = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterName(this.SDo),
-            e = (this.GetText(0).SetText(e), this.yDo.toString()),
-            e = (this.GetText(1).SetText(e), ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(this.SDo));
+            e = (this.GetText(0)
+                .SetText(e), this.yDo.toString()),
+            e = (this.GetText(1)
+                .SetText(e), ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(this.SDo));
         this.SetTextureByPath(e, this.GetTexture(2))
     }
 }

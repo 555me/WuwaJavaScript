@@ -10,13 +10,17 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class FloroRanchSkillCardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Bmo = void 0, this.CanSelect = !1, this.ActivityDataType = 0, this.OnToggleCallBack = void 0, this.OnCanExecuteChangeFunc = void 0, this.gke = () => {
-            this.GetItem(10)?.SetUIActive(!1);
-            var t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ActivityDataType);
-            return !(!this.CanSelect || !t.IsSkillUnlocked(this.Bmo.Id)) && (!this.OnCanExecuteChangeFunc || this.OnCanExecuteChangeFunc(this.Bmo.Id))
-        }, this.kqe = () => {
-            this.GetItem(10)?.SetUIActive(!1), this.OnToggleCallBack && this.OnToggleCallBack(this.Bmo.Id)
-        }
+        super(...arguments), this.Bmo = void 0, this.CanSelect = !1, this.ActivityDataType = 0, this
+            .OnToggleCallBack = void 0, this.OnCanExecuteChangeFunc = void 0, this.gke = () => {
+                this.GetItem(10)
+                    ?.SetUIActive(!1);
+                var t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ActivityDataType);
+                return !(!this.CanSelect || !t.IsSkillUnlocked(this.Bmo.Id)) && (!this.OnCanExecuteChangeFunc ||
+                    this.OnCanExecuteChangeFunc(this.Bmo.Id))
+            }, this.kqe = () => {
+                this.GetItem(10)
+                    ?.SetUIActive(!1), this.OnToggleCallBack && this.OnToggleCallBack(this.Bmo.Id)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,20 +53,31 @@ class FloroRanchSkillCardItem extends GridProxyAbstract_1.GridProxyAbstract {
         ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(5))
     }
     Refresh(t, i, e) {
-        this.Bmo = t, this.SetTextureByPath(t.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Desc), this.GetText(5).bBestFit = !1, this.GetSprite(3).useChangeColor = t.IsActiveSkill;
+        this.Bmo = t, this.SetTextureByPath(t.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                this.GetText(2), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Desc), this
+            .GetText(5)
+            .bBestFit = !1, this.GetSprite(3)
+            .useChangeColor = t.IsActiveSkill;
         var r = t.IsActiveSkill ? "FloroRanchActiveSkill" : "FloroRanchPassiveSkill",
-            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r), ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ActivityDataType)),
+            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r), ModelManager_1.ModelManager
+                .FloroRanchModel.GetActivityData(this.ActivityDataType)),
             s = !r.IsSkillUnlocked(t.Id),
-            s = (this.GetItem(6).SetUIActive(s), s && (s = r.GetSkillConditionText(t.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), s)), ModelManager_1.ModelManager.FloroRanchModel.GetSkillStorageKeyByActivityType(this.ActivityDataType)),
+            s = (this.GetItem(6)
+                .SetUIActive(s), s && (s = r.GetSkillConditionText(t.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(
+                    this.GetText(7), s)), ModelManager_1.ModelManager.FloroRanchModel
+                .GetSkillStorageKeyByActivityType(this.ActivityDataType)),
             s = LocalStorage_1.LocalStorage.GetPlayer(s, 0);
-        this.GetItem(8).SetUIActive(s === t.Id), this.GetItem(10)?.SetUIActive(r.IsSkillHasNewLabel(t.Id))
+        this.GetItem(8)
+            .SetUIActive(s === t.Id), this.GetItem(10)
+            ?.SetUIActive(r.IsSkillHasNewLabel(t.Id))
     }
     GetKey(t, i) {
         return t.Id
     }
     SetToggleState(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(9).SetToggleState(t)
+        this.GetExtendToggle(9)
+            .SetToggleState(t)
     }
     OnSelected(t) {
         this.SetToggleState(!0)

@@ -26,13 +26,18 @@ class KurotatoPopupWeaponBuildItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(e) {
         const r = ModelManager_1.ModelManager.KurotatoModel.GetWeaponBuildLevelByBuildId(e.BuildId);
         e = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponBuildById(e.BuildId);
-        this.GetText(0).ShowTextNew(e.Name);
-        var t = [e.OneEffects, e.TwoEffects, e.ThreeEffect, e.FourEffect, e.FiveEffect, e.SixEffect].map((e, t) => ({
-            Level: t + 1,
-            Description: KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(e, !0).map(e => e.Text).join(","),
-            BuildLevel: r,
-            IsArrowLevel: !1
-        })).filter(e => !StringUtils_1.StringUtils.IsEmpty(e.Description));
+        this.GetText(0)
+            .ShowTextNew(e.Name);
+        var t = [e.OneEffects, e.TwoEffects, e.ThreeEffect, e.FourEffect, e.FiveEffect, e.SixEffect].map((e,
+                t) => ({
+                    Level: t + 1,
+                    Description: KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(e, !0)
+                        .map(e => e.Text)
+                        .join(","),
+                    BuildLevel: r,
+                    IsArrowLevel: !1
+                }))
+            .filter(e => !StringUtils_1.StringUtils.IsEmpty(e.Description));
         let i = -1;
         for (let e = t.length - 1; 0 <= e; e--)
             if (t[e].Level <= r) {
@@ -50,7 +55,11 @@ class InfoItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, r) {
-        this.GetText(0).SetText(`(${e.Level.toString()}) ` + e.Description), e.Level > e.BuildLevel ? this.GetText(0).SetColor(UE.Color.FromHex("#909090")) : this.GetText(0).SetColor(UE.Color.FromHex("#ffffff")), this.GetSprite(1).SetUIActive(e.IsArrowLevel)
+        this.GetText(0)
+            .SetText(`(${e.Level.toString()}) ` + e.Description), e.Level > e.BuildLevel ? this.GetText(0)
+            .SetColor(UE.Color.FromHex("#909090")) : this.GetText(0)
+            .SetColor(UE.Color.FromHex("#ffffff")), this.GetSprite(1)
+            .SetUIActive(e.IsArrowLevel)
     }
 }
 //# sourceMappingURL=KurotatoPopupWeaponBuildItem.js.map

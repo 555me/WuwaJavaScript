@@ -25,7 +25,10 @@ class FightCamera extends Entity_1.Entity {
         return this.ele
     }
     OnCreate(t) {
-        return t ? (this.xL0 = t, !!this.AddComponent(FightCameraLogicComponent_1.FightCameraLogicComponent, 0, t) && !!this.AddComponent(FightCameraDisplayComponent_1.FightCameraDisplayComponent, 0, t) && (this.RegisterToGameBudgetController(void 0), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "Invalid CameraModelInstance on Create FightCamera"), !1)
+        return t ? (this.xL0 = t, !!this.AddComponent(FightCameraLogicComponent_1.FightCameraLogicComponent, 0,
+                t) && !!this.AddComponent(FightCameraDisplayComponent_1.FightCameraDisplayComponent, 0,
+            t) && (this.RegisterToGameBudgetController(void 0), !0)) : (Log_1.Log.CheckError() && Log_1.Log
+            .Error("Camera", 57, "Invalid CameraModelInstance on Create FightCamera"), !1)
     }
     OnStart() {
         return this.Zhe = this.GetComponent(5), this.ele = this.GetComponent(4), !0
@@ -34,7 +37,8 @@ class FightCamera extends Entity_1.Entity {
         return this.xL0 = void 0, this.Zhe = void 0, !(this.ele = void 0)
     }
     Tick(t) {
-        StatDefine_1.BATTLESTAT_ENABLED && StatDefine_1.battleStat.FightCameraTick?.Start(), super.Tick(t), StatDefine_1.BATTLESTAT_ENABLED && StatDefine_1.battleStat.FightCameraTick?.Stop()
+        StatDefine_1.BATTLESTAT_ENABLED && StatDefine_1.battleStat.FightCameraTick?.Start(), super.Tick(t),
+            StatDefine_1.BATTLESTAT_ENABLED && StatDefine_1.battleStat.FightCameraTick?.Stop()
     }
 }
 exports.FightCamera = FightCamera;

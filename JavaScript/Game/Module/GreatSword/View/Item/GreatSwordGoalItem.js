@@ -17,7 +17,9 @@ class GreatSwordGoalItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(e, t, s) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Config.GoalText), this.GetSprite(1).SetUIActive(!e.Completed), this.GetSprite(2).SetUIActive(e.Completed)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Config.GoalText), this.GetSprite(1)
+            .SetUIActive(!e.Completed), this.GetSprite(2)
+            .SetUIActive(e.Completed)
     }
     Clear() {}
     OnSelected(e) {}

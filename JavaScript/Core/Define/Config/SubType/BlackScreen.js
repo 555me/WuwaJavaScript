@@ -17,17 +17,20 @@ class BlackScreen {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsBlackScreen(t, e) {
-        return (e || new BlackScreen).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BlackScreen)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     showanimname(t) {
         var e = this.J7.__offset(this.z7, 4),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     hideanimname(t) {
         var e = this.J7.__offset(this.z7, 6),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
 }
 exports.BlackScreen = BlackScreen;

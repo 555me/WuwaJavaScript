@@ -10,7 +10,8 @@ class TsAnimNotifyCloseQuickHack extends TsAnimNotifyBase_1.default {
         super.Constructor()
     }
     K2_Notify(e, r) {
-        return e.GetOwner() instanceof TsBaseCharacter_1.default && ControllerHolder_1.ControllerHolder.QuickHackController.CloseQuickHack(), !0
+        return e.GetOwner() instanceof TsBaseCharacter_1.default && ControllerHolder_1.ControllerHolder
+            .QuickHackController.CloseQuickHack(), !0
     }
     GetNotifyName() {
         return "关闭快速破解"

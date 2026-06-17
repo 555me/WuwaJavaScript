@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionCurveControlConfig = exports.unionToUnionCurveControlConfig = exports.UnionCurveControlConfig = void 0;
+        value: !0
+    }), exports.unionListToUnionCurveControlConfig = exports.unionToUnionCurveControlConfig = exports
+    .UnionCurveControlConfig = void 0;
 const charge_slash_control_js_1 = require("../fb-component/charge-slash-control.js");
 var UnionCurveControlConfig;
 
@@ -25,7 +26,9 @@ function unionListToUnionCurveControlConfig(o, n, r) {
         default:
             return
     }
-}! function(o) {
+}! function (o) {
     o[o.NONE = 0] = "NONE", o[o.ChargeSlashControl = 1] = "ChargeSlashControl"
-}(UnionCurveControlConfig = exports.UnionCurveControlConfig || (exports.UnionCurveControlConfig = {})), exports.unionToUnionCurveControlConfig = unionToUnionCurveControlConfig, exports.unionListToUnionCurveControlConfig = unionListToUnionCurveControlConfig;
+}(UnionCurveControlConfig = exports.UnionCurveControlConfig || (exports.UnionCurveControlConfig = {})), exports
+    .unionToUnionCurveControlConfig = unionToUnionCurveControlConfig, exports.unionListToUnionCurveControlConfig =
+    unionListToUnionCurveControlConfig;
 //# sourceMappingURL=union-curve-control-config.js.map

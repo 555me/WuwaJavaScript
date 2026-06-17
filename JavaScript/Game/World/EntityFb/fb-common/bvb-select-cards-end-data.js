@@ -11,10 +11,12 @@ class BvbSelectCardsEndData {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBvbSelectCardsEndData(t, e) {
-        return (e || new BvbSelectCardsEndData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BvbSelectCardsEndData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbSelectCardsEndData(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbSelectCardsEndData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbSelectCardsEndData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BvbSelectCardsEndData {
         return t.endObject()
     }
     static createBvbSelectCardsEndData(t, e) {
-        return BvbSelectCardsEndData.startBvbSelectCardsEndData(t), BvbSelectCardsEndData.addType(t, e), BvbSelectCardsEndData.endBvbSelectCardsEndData(t)
+        return BvbSelectCardsEndData.startBvbSelectCardsEndData(t), BvbSelectCardsEndData.addType(t, e),
+            BvbSelectCardsEndData.endBvbSelectCardsEndData(t)
     }
 }
 exports.BvbSelectCardsEndData = BvbSelectCardsEndData;

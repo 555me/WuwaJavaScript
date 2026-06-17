@@ -1,7 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.checkDungeonTypeCanShowHandlerMap = exports.NewSoundDetectTabItemData = exports.WORLD_LEVEL_MAX = exports.WORLD_LEVEL_MIN = exports.EDEFAULTCATEGORY = exports.matTypeDes = exports.QuestRewardViewParam = exports.BigWorldID = exports.Monster062DetectConfID = exports.SoundAreaDetectionRecord = exports.SilentAreaDetectionRecord = exports.DungeonDetectionRecord = exports.MonsterDetectionRecord = exports.periodicityChallengeTypeToTarget = exports.AdventureTaskRecord = void 0;
+        value: !0
+    }), exports.checkDungeonTypeCanShowHandlerMap = exports.NewSoundDetectTabItemData = exports.WORLD_LEVEL_MAX =
+    exports.WORLD_LEVEL_MIN = exports.EDEFAULTCATEGORY = exports.matTypeDes = exports.QuestRewardViewParam = exports
+    .BigWorldID = exports.Monster062DetectConfID = exports.SoundAreaDetectionRecord = exports
+    .SilentAreaDetectionRecord = exports.DungeonDetectionRecord = exports.MonsterDetectionRecord = exports
+    .periodicityChallengeTypeToTarget = exports.AdventureTaskRecord = void 0;
 const AdventureTask_1 = require("../../../Core/Define/Config/AdventureTask"),
     Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ModelManager_1 = require("../../Manager/ModelManager"),
@@ -9,7 +13,8 @@ const AdventureTask_1 = require("../../../Core/Define/Config/AdventureTask"),
     CheckWheelTowerCanShowHandler_1 = require("./CheckDungeonTypeCanShowHandler/CheckWheelTowerCanShowHandler");
 class AdventureTaskRecord {
     constructor(e, t) {
-        this.AdventureTaskBase = new AdventureTask_1.AdventureTask, this.Status = Protocol_1.Aki.Protocol.Aks.Proto_UnFinish, this.Progress = 0, this.AdventureTaskBase = e, this.Status = t
+        this.AdventureTaskBase = new AdventureTask_1.AdventureTask, this.Status = Protocol_1.Aki.Protocol.Aks
+            .Proto_UnFinish, this.Progress = 0, this.AdventureTaskBase = e, this.Status = t
     }
     GetTotalNum() {
         return this.AdventureTaskBase.NeedProgress
@@ -27,7 +32,8 @@ exports.AdventureTaskRecord = AdventureTaskRecord, exports.periodicityChallengeT
 };
 class DetectionRecord {
     constructor(e, t, r) {
-        this.Mat = void 0, this.IsLock = !1, this.RefreshTime = 0, this.IsTargeting = !1, this.IsLock = t, this.RefreshTime = r, this.Mat = e
+        this.Mat = void 0, this.IsLock = !1, this.RefreshTime = 0, this.IsTargeting = !1, this.IsLock = t, this
+            .RefreshTime = r, this.Mat = e
     }
     get Conf() {
         return this.Mat
@@ -41,7 +47,8 @@ class SilentAreaDetectionRecord extends DetectionRecord {}
 exports.SilentAreaDetectionRecord = SilentAreaDetectionRecord;
 class SoundAreaDetectionRecord {
     constructor(e, t, r) {
-        this.Type = void 0, this.DungeonDetectionRecord = void 0, this.SilentAreaDetectionRecord = void 0, this.Type = e, this.DungeonDetectionRecord = t, this.SilentAreaDetectionRecord = r
+        this.Type = void 0, this.DungeonDetectionRecord = void 0, this.SilentAreaDetectionRecord = void 0, this
+            .Type = e, this.DungeonDetectionRecord = t, this.SilentAreaDetectionRecord = r
     }
     get Conf() {
         switch (this.Type) {
@@ -71,10 +78,12 @@ class SoundAreaDetectionRecord {
         return !(e <= 0) && (!(0 < e - 1) || ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(e - 1))
     }
 }
-exports.SoundAreaDetectionRecord = SoundAreaDetectionRecord, exports.Monster062DetectConfID = 10010053, exports.BigWorldID = 8;
+exports.SoundAreaDetectionRecord = SoundAreaDetectionRecord, exports.Monster062DetectConfID = 10010053, exports
+    .BigWorldID = 8;
 class QuestRewardViewParam {
     constructor() {
-        this.IsShowExpItem = !1, this.RewardList = void 0, this.AreaId = 0, this.BeforeContributionLevel = 0, this.BeforeContributionValue = 0
+        this.IsShowExpItem = !1, this.RewardList = void 0, this.AreaId = 0, this.BeforeContributionLevel = 0, this
+            .BeforeContributionValue = 0
     }
 }
 exports.QuestRewardViewParam = QuestRewardViewParam, exports.matTypeDes = {
@@ -85,7 +94,8 @@ exports.QuestRewardViewParam = QuestRewardViewParam, exports.matTypeDes = {
 }, exports.EDEFAULTCATEGORY = 16, exports.WORLD_LEVEL_MIN = 1, exports.WORLD_LEVEL_MAX = 8;
 class NewSoundDetectTabItemData {
     constructor() {
-        this.Area = 0, this.TabTextId = "", this.IconPath = "", this.Dungeon = void 0, this.Sort = 0, this.IsVisible = !0
+        this.Area = 0, this.TabTextId = "", this.IconPath = "", this.Dungeon = void 0, this.Sort = 0, this
+            .IsVisible = !0
     }
 }
 exports.NewSoundDetectTabItemData = NewSoundDetectTabItemData, exports.checkDungeonTypeCanShowHandlerMap = new Map([

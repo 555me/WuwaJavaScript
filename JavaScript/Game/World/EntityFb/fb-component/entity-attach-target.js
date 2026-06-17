@@ -11,10 +11,12 @@ class EntityAttachTarget {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityAttachTarget(t, i) {
-        return (i || new EntityAttachTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityAttachTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityAttachTarget(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityAttachTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityAttachTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class EntityAttachTarget {
         return t.endObject()
     }
     static createEntityAttachTarget(t, i, a, e) {
-        return EntityAttachTarget.startEntityAttachTarget(t), EntityAttachTarget.addType(t, i), EntityAttachTarget.addEntityId(t, a), EntityAttachTarget.addAttachPoint(t, e), EntityAttachTarget.endEntityAttachTarget(t)
+        return EntityAttachTarget.startEntityAttachTarget(t), EntityAttachTarget.addType(t, i), EntityAttachTarget
+            .addEntityId(t, a), EntityAttachTarget.addAttachPoint(t, e), EntityAttachTarget.endEntityAttachTarget(t)
     }
 }
 exports.EntityAttachTarget = EntityAttachTarget;

@@ -10,7 +10,10 @@ class RedDotRoleBreakUp extends RedDotBase_1.RedDotBase {
         return !0
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.RoleLevelUp, EventDefine_1.EEventName.RedDotRefreshItemData, EventDefine_1.EEventName.RoleBreakUp, EventDefine_1.EEventName.CurWorldLevelChange, EventDefine_1.EEventName.ActiveRole]
+        return [EventDefine_1.EEventName.RoleLevelUp, EventDefine_1.EEventName.RedDotRefreshItemData,
+            EventDefine_1.EEventName.RoleBreakUp, EventDefine_1.EEventName.CurWorldLevelChange,
+            EventDefine_1.EEventName.ActiveRole
+        ]
     }
     OnCheck(e) {
         return ModelManager_1.ModelManager.RoleModel.RedDotAttributeTabBreakUpCondition(e)

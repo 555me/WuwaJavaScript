@@ -30,14 +30,22 @@ class MotorcycleDropBuffGateHeadState extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var t, e;
-        await super.OnBeforeStartAsync(), this.RefreshHeadStateRotation(), this.t5g && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.t5g.Desc[0], ...this.t5g.Desc[1]), t = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffGateConfigById(this.t5g.BuffGateId), e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMotorFightQuality(t.Quality), this.SetTextureByPath(e.DropBuffGateBg, this.GetTexture(0)), e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetCollectionTypeConfigById(t.Type), this.SetTextureByPath(e.DropBuffGateIcon, this.GetTexture(1)), this.UAe) && this.LCg(this.UAe)
+        await super.OnBeforeStartAsync(), this.RefreshHeadStateRotation(), this.t5g && (LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(2), this.t5g.Desc[0], ...this.t5g.Desc[1]), t = ConfigManager_1
+            .ConfigManager.MotorcycleArrowConfig.GetBuffGateConfigById(this.t5g.BuffGateId), e =
+            ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMotorFightQuality(t.Quality), this
+            .SetTextureByPath(e.DropBuffGateBg, this.GetTexture(0)), e = ConfigManager_1.ConfigManager
+            .MotorcycleArrowConfig.GetCollectionTypeConfigById(t.Type), this.SetTextureByPath(e
+                .DropBuffGateIcon, this.GetTexture(1)), this.UAe) && this.LCg(this.UAe)
     }
     UpdateByHeadInfo(t) {
         this.LCg(t.Location)
     }
     LCg(t) {
         var e;
-        this.RootItem ? ((e = MathUtils_1.MathUtils.CommonTempVector).FromUeVector(t), this.RootItem?.SetUIRelativeLocation(e.ToUeVectorOld()), e = this.hWg(e), this.RootItem.SetUIItemScale(new UE.Vector(e, e, e))) : this.UAe = t
+        this.RootItem ? ((e = MathUtils_1.MathUtils.CommonTempVector)
+            .FromUeVector(t), this.RootItem?.SetUIRelativeLocation(e.ToUeVectorOld()), e = this.hWg(e), this
+            .RootItem.SetUIItemScale(new UE.Vector(e, e, e))) : this.UAe = t
     }
     hWg(t) {
         var e = CameraController_1.CameraController.MainModel.CameraLocation,
@@ -47,7 +55,8 @@ class MotorcycleDropBuffGateHeadState extends UiPanelBase_1.UiPanelBase {
     RefreshHeadStateRotation() {
         var t = CameraController_1.CameraController.MainModel.CameraRotator,
             e = MathUtils_1.MathUtils.CommonTempRotator;
-        e.Yaw = t.Yaw + 90, e.Roll = t.Pitch - 90, e.Pitch = 0, this.RootItem.SetUIRelativeRotation(e.ToUeRotator())
+        e.Yaw = t.Yaw + 90, e.Roll = t.Pitch - 90, e.Pitch = 0, this.RootItem.SetUIRelativeRotation(e
+            .ToUeRotator())
     }
 }
 exports.MotorcycleDropBuffGateHeadState = MotorcycleDropBuffGateHeadState;

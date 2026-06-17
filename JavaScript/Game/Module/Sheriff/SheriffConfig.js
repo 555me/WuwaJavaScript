@@ -35,7 +35,9 @@ class SheriffConfig extends ConfigBase_1.ConfigBase {
     }
     GetAnomalyConfigByQuestionId(e) {
         var r = SheriffAnomalyByQuestionId_1.configSheriffAnomalyByQuestionId.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffAnomaly数据无效", ["QuestionId", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffAnomaly数据无效", [
+            "QuestionId", e
+        ]), r
     }
     GetAllClueConfig() {
         var e = SheriffClueAll_1.configSheriffClueAll.GetConfigList();
@@ -43,11 +45,15 @@ class SheriffConfig extends ConfigBase_1.ConfigBase {
     }
     GetCriminalConfigById(e) {
         var r = SheriffCriminalById_1.configSheriffCriminalById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffCriminal数据无效", ["Id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffCriminal数据无效", ["Id", e]),
+            r
     }
     GetCriminalConfigByIdentityId(e) {
-        var r = SheriffCriminalByIdentityId_1.configSheriffCriminalByIdentityId.GetConfigList(e)?.[0];
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffCriminal数据无效", ["IdentityId", e]), r
+        var r = SheriffCriminalByIdentityId_1.configSheriffCriminalByIdentityId.GetConfigList(e)
+            ?.[0];
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffCriminal数据无效", [
+            "IdentityId", e
+        ]), r
     }
     GetEndingConfigById(e) {
         var r = SheriffEndingById_1.configSheriffEndingById.GetConfig(e);
@@ -55,11 +61,13 @@ class SheriffConfig extends ConfigBase_1.ConfigBase {
     }
     GetIdentityConfigById(e) {
         var r = SheriffIdentityById_1.configSheriffIdentityById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffIdentity数据无效", ["Id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffIdentity数据无效", ["Id", e]),
+            r
     }
     GetProgressConfigById(e) {
         var r = SheriffProgressById_1.configSheriffProgressById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffProgress数据无效", ["Id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffProgress数据无效", ["Id", e]),
+            r
     }
     GetZoneConfigById(e) {
         var r = SheriffZoneById_1.configSheriffZoneById.GetConfig(e);
@@ -71,11 +79,13 @@ class SheriffConfig extends ConfigBase_1.ConfigBase {
     }
     GetQuestionMainById(e) {
         var r = SheriffQuestionMainCsvById_1.configSheriffQuestionMainCsvById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffQuestionMain数据无效", ["id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffQuestionMain数据无效", ["id",
+            e]), r
     }
     GetQuestionById(e) {
         var r = SheriffQuestionCsvById_1.configSheriffQuestionCsvById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffQuestion数据无效", ["id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffQuestion数据无效", ["id", e]),
+            r
     }
     GetMapConfigById(e) {
         var r = SheriffMapById_1.configSheriffMapById.GetConfig(e);
@@ -95,7 +105,8 @@ class SheriffConfig extends ConfigBase_1.ConfigBase {
     }
     GetQuestConfigByZoneId(e) {
         var r = SheriffQuestByZoneId_1.configSheriffQuestByZoneId.GetConfigList(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 87, "SheriffQuest数据无效", ["ZoneId", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 87, "SheriffQuest数据无效", ["ZoneId", e]),
+            r
     }
     GetAnomalyConfigByCriminalId(e) {
         e = SheriffAnomalyByCriminalId_1.configSheriffAnomalyByCriminalId.GetConfig(e);
@@ -103,7 +114,8 @@ class SheriffConfig extends ConfigBase_1.ConfigBase {
     }
     GetProgressConfigListByAnomalyId(e) {
         var r = SheriffProgressBySheriffAnomalyId_1.configSheriffProgressBySheriffAnomalyId.GetConfigList(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 87, "SheriffProgress数据无效", ["Id", e]), r ?? []
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 87, "SheriffProgress数据无效", ["Id", e]),
+            r ?? []
     }
 }
 exports.SheriffConfig = SheriffConfig;

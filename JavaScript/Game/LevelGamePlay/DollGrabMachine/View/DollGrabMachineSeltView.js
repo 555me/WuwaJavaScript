@@ -11,13 +11,14 @@ const UE = require("ue"),
     DollGrabSmallItemGrid_1 = require("./DollGrabSmallItemGrid");
 class DollGrabMachineSeltView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Sui = void 0, this.OU0 = void 0, this.FU0 = void 0, this.NU0 = void 0, this.VU0 = void 0, this.ij0 = void 0, this.HU0 = () => {
-            return new DollGrabSmallItemGrid_1.DollGrabSmallItemGrid
-        }, this.OW1 = () => {
-            ControllerHolder_1.ControllerHolder.DollGrabMachineController.ExitDollGrabMachine()
-        }, this.qW1 = () => {
-            ControllerHolder_1.ControllerHolder.DollGrabMachineController.RestartDollGrabMachine()
-        }
+        super(...arguments), this.Sui = void 0, this.OU0 = void 0, this.FU0 = void 0, this.NU0 = void 0, this
+            .VU0 = void 0, this.ij0 = void 0, this.HU0 = () => {
+                return new DollGrabSmallItemGrid_1.DollGrabSmallItemGrid
+            }, this.OW1 = () => {
+                ControllerHolder_1.ControllerHolder.DollGrabMachineController.ExitDollGrabMachine()
+            }, this.qW1 = () => {
+                ControllerHolder_1.ControllerHolder.DollGrabMachineController.RestartDollGrabMachine()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -41,10 +42,16 @@ class DollGrabMachineSeltView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.VU0 = new DollGrabMachineEndSuccessfulItem, await this.VU0.CreateThenShowByResourceIdAsync("UiItem_ComSuccessful", this.GetItem(2), !0), this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(12), this.HU0), this.FU0 = this.GetItem(6), this.OU0 = this.GetItem(3), this.NU0 = this.GetItem(5), this.ij0 = this.GetButton(1)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass()), this.ij0?.SetUIActive(!0)
+        this.VU0 = new DollGrabMachineEndSuccessfulItem, await this.VU0.CreateThenShowByResourceIdAsync(
+                "UiItem_ComSuccessful", this.GetItem(2), !0), this.Sui = new GenericLayout_1.GenericLayout(this
+                .GetHorizontalLayout(12), this.HU0), this.FU0 = this.GetItem(6), this.OU0 = this.GetItem(3),
+            this.NU0 = this.GetItem(5), this.ij0 = this.GetButton(1)
+            ?.GetOwner()
+            ?.GetComponentByClass(UE.UIItem.StaticClass()), this.ij0?.SetUIActive(!0)
     }
     OnBeforeShow() {
-        ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode || this.FU0?.SetUIActive(!1);
+        ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode || this.FU0?.SetUIActive(!
+        1);
         var e = [],
             i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDropItemList;
         if (i && 0 !== i.length) {
@@ -59,7 +66,8 @@ class DollGrabMachineSeltView extends UiViewBase_1.UiViewBase {
             }
             this.Sui?.RefreshByData(e)
         } else this.OU0?.SetUIActive(!0), this.NU0?.SetUIActive(!1);
-        0 === ControllerHolder_1.ControllerHolder.DollGrabMachineController.LeaveDollCount && this.ij0?.SetUIActive(!1)
+        0 === ControllerHolder_1.ControllerHolder.DollGrabMachineController.LeaveDollCount && this.ij0
+            ?.SetUIActive(!1)
     }
 }
 exports.DollGrabMachineSeltView = DollGrabMachineSeltView;

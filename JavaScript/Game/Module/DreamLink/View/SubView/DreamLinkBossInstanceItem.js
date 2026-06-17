@@ -9,9 +9,11 @@ const UE = require("ue"),
     DreamLinkController_1 = require("../../DreamLinkController");
 class DreamLinkBossInstanceItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.InstData = void 0, this.ActivityDataBase = void 0, this.ToggleFunction = void 0, this.Lcl = t => {
-            t && (this.ActivityDataBase.SaveBossInstRedDotState(this.InstData.InstId), this.BNe(), this.ToggleFunction?.(this.InstData, this.GridIndex))
-        }
+        super(...arguments), this.InstData = void 0, this.ActivityDataBase = void 0, this.ToggleFunction =
+            void 0, this.Lcl = t => {
+                t && (this.ActivityDataBase.SaveBossInstRedDotState(this.InstData.InstId), this.BNe(), this
+                    .ToggleFunction?.(this.InstData, this.GridIndex))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,13 +32,22 @@ class DreamLinkBossInstanceItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetItem(3).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.ActivityDataBase = DreamLinkController_1.DreamLinkController.GetCurrentActivityData()
+        this.GetItem(3)
+            .SetUIActive(!1), this.GetItem(7)
+            .SetUIActive(!1), this.ActivityDataBase = DreamLinkController_1.DreamLinkController
+            .GetCurrentActivityData()
     }
     OnBeforeDestroy() {}
     Refresh(t, i, e) {
         this.InstData = t;
         var s = ConfigManager_1.ConfigManager.DreamLinkConfig.GetRogueBossInstanceConfig(t.TypeId);
-        s.InstTitle && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.InstTitle), this.GetText(6).SetText(s.InstNumber), t.IsUnlock ? 0 < t.Score ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "DaMaoScore_Normal", t.Score) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "DaMaoScore_Unfinish") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "DaMaoFushua_Level_Unlock"), this.GetItem(4).SetUIActive(!t.IsUnlock), this.GetItem(8).SetUIActive(!t.IsUnlock), this.BNe()
+        s.InstTitle && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.InstTitle), this.GetText(6)
+            .SetText(s.InstNumber), t.IsUnlock ? 0 < t.Score ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                2), "DaMaoScore_Normal", t.Score) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2),
+                "DaMaoScore_Unfinish") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2),
+                "DaMaoFushua_Level_Unlock"), this.GetItem(4)
+            .SetUIActive(!t.IsUnlock), this.GetItem(8)
+            .SetUIActive(!t.IsUnlock), this.BNe()
     }
     OnSelected(t) {
         this.Rcl(!0)
@@ -46,10 +57,13 @@ class DreamLinkBossInstanceItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     BNe() {
         var t = this.ActivityDataBase.GetBossInstRedDotState(this.InstData.InstId);
-        this.GetItem(5).SetUIActive(t), this.GetItem(9).SetUIActive(t)
+        this.GetItem(5)
+            .SetUIActive(t), this.GetItem(9)
+            .SetUIActive(t)
     }
     Rcl(t) {
-        this.GetExtendToggle(0).SetToggleState(t ? 1 : 0, !0)
+        this.GetExtendToggle(0)
+            .SetToggleState(t ? 1 : 0, !0)
     }
     GetKey(t, i) {
         return this.InstData.InstId

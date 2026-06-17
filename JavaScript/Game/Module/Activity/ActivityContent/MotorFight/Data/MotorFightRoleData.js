@@ -18,11 +18,17 @@ class MotorFightRoleData {
     }
     get HasRedDot() {
         var e;
-        return !(!this.IsUnLock || 0 === this.ConditionId || (e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightRoleClicked)) && e.has(this.Id))
+        return !(!this.IsUnLock || 0 === this.ConditionId || (e = LocalStorage_1.LocalStorage.GetPlayer(
+            LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightRoleClicked)) && e.has(this.Id))
     }
     ReadRedDot() {
         var e;
-        this.IsUnLock && ((e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightRoleClicked)) ? (e.add(this.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightRoleClicked, e)) : LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightRoleClicked, new Set([this.Id])))
+        this.IsUnLock && ((e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .MotorFightRoleClicked)) ? (e.add(this.Id), LocalStorage_1.LocalStorage.SetPlayer(
+                LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightRoleClicked, e)) : LocalStorage_1
+            .LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MotorFightRoleClicked, new Set([
+                this.Id
+            ])))
     }
     get Id() {
         return this.Lo.Id
@@ -30,7 +36,9 @@ class MotorFightRoleData {
     get RoleName() {
         var e = this.Lo.TrialRole,
             t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
-        return t ? t.Name : (Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗角色不存在", ["roleId", e]), "")
+        return t ? t.Name : (Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗角色不存在", [
+            "roleId", e
+        ]), "")
     }
     get TrialRoleId() {
         return this.Lo.TrialRole

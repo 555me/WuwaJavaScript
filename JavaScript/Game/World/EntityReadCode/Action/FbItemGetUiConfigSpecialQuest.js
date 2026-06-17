@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbItemGetUiConfigSpecialQuest = void 0;
 class FbItemGetUiConfigSpecialQuest {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._uh = !1, this.cuh = void 0, this.uuh = !1, this.duh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this._uh = !1, this.cuh = void 0, this.uuh = !1,
+            this.duh = !1
     }
     static Create(t) {
         if (t) return new FbItemGetUiConfigSpecialQuest(t)

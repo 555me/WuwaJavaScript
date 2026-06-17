@@ -8,7 +8,8 @@ class HonamiStorySellComponent extends HonamiStoryComponentBase_1.HonamiStoryCom
         this.Logic && this.Logic.SellSingleOne()
     }
     OnRefreshSelfHotKeyState(e) {
-        e.HasGamepadControlMouse() && !e.IsNavigationMousePositionDragging() && this.Logic ? this.SetVisibleMode(2, !this.Logic.IsInGame()) : this.SetVisibleMode(2, !1)
+        e.HasGamepadControlMouse() && !e.IsNavigationMousePositionDragging() && this.Logic ? this
+            .SetVisibleMode(2, !this.Logic.IsInGame()) : this.SetVisibleMode(2, !1)
     }
 }
 exports.HonamiStorySellComponent = HonamiStorySellComponent;

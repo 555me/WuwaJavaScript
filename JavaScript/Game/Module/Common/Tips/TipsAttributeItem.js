@@ -18,7 +18,10 @@ class TipsAttributeItem extends UiPanelBase_1.UiPanelBase {
     }
     UpdateItem(e) {
         var a = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexName(e.Id);
-        this.GetText(0).ShowTextNew(a), this.GetText(1).SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(e.Id, e.Value, e.IsRatio))
+        this.GetText(0)
+            .ShowTextNew(a), this.GetText(1)
+            .SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(e.Id, e.Value, e
+                .IsRatio))
     }
 }
 exports.TipsAttributeItem = TipsAttributeItem;

@@ -17,7 +17,8 @@ class LevelEventStopSceneItemMove extends LevelGeneralBase_1.LevelEventBase {
         super(...arguments), this.OPt = void 0
     }
     ExecuteNew(e, o) {
-        e ? (this.OPt = e, e = this.OPt.EntityIds, this.CreateWaitEntityTask(e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "参数配置错误"), this.FinishExecute(!1))
+        e ? (this.OPt = e, e = this.OPt.EntityIds, this.CreateWaitEntityTask(e)) : (Log_1.Log.CheckError() &&
+            Log_1.Log.Error("Event", 31, "参数配置错误"), this.FinishExecute(!1))
     }
     ExecuteWhenEntitiesReady() {
         if (this.OPt) {
@@ -35,22 +36,28 @@ class LevelEventStopSceneItemMove extends LevelGeneralBase_1.LevelEventBase {
                         r && (e = l.GetNextTarget());
                         var s = i.Entity.GetComponent(0),
                             c = i.Entity.GetComponent(1),
-                            s = (n.F4n = MathUtils_1.MathUtils.NumberToLong(s.GetCreatureDataId()), n.P5n = c.ActorLocationProxy, {
-                                Entity: i.Entity,
-                                Location: Vector_1.Vector.Create(c.ActorLocationProxy),
-                                Velocity: e?.HasTarget ? e?.Velocity : void 0
-                            });
-                        r && e.HasTarget && (n.P5n = e.Target, s.Location = Vector_1.Vector.Create(e.Target), s.Velocity = e.Velocity), l.IsMoving && t.uta.push(n), o.push(s)
-                    } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "Entity找不到SceneItemMoveComponent", ["entityId", v])
+                            s = (n.F4n = MathUtils_1.MathUtils.NumberToLong(s.GetCreatureDataId()), n.P5n = c
+                                .ActorLocationProxy, {
+                                    Entity: i.Entity,
+                                    Location: Vector_1.Vector.Create(c.ActorLocationProxy),
+                                    Velocity: e?.HasTarget ? e?.Velocity : void 0
+                                });
+                        r && e.HasTarget && (n.P5n = e.Target, s.Location = Vector_1.Vector.Create(e.Target), s
+                            .Velocity = e.Velocity), l.IsMoving && t.uta.push(n), o.push(s)
+                    } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31,
+                        "Entity找不到SceneItemMoveComponent", ["entityId", v])
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "实体不合法", ["entityId", v])
             }
             Net_1.Net.Call(23742, t, e => {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16562)
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder
+                    .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16562)
             });
             for (const M of o) {
                 var _ = M.Entity.GetComponent(142),
-                    a = (_.StopMove(), Vector_1.Vector.Create(M.Entity.GetComponent(1)?.ActorLocationProxy));
-                M.Velocity && (a = Vector_1.Vector.Distance(a, M.Location) / M.Velocity.Size(), _.AddMoveTarget(new SceneItemMoveComponent_1.MoveTarget(M.Location, a)))
+                    a = (_.StopMove(), Vector_1.Vector.Create(M.Entity.GetComponent(1)
+                        ?.ActorLocationProxy));
+                M.Velocity && (a = Vector_1.Vector.Distance(a, M.Location) / M.Velocity.Size(), _.AddMoveTarget(
+                    new SceneItemMoveComponent_1.MoveTarget(M.Location, a)))
             }
         }
     }

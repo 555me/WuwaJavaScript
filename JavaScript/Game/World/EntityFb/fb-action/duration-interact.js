@@ -11,10 +11,12 @@ class DurationInteract {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsDurationInteract(t, r) {
-        return (r || new DurationInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new DurationInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDurationInteract(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new DurationInteract).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new DurationInteract)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     duration() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class DurationInteract {
         return t.endObject()
     }
     static createDurationInteract(t, r) {
-        return DurationInteract.startDurationInteract(t), DurationInteract.addDuration(t, r), DurationInteract.endDurationInteract(t)
+        return DurationInteract.startDurationInteract(t), DurationInteract.addDuration(t, r), DurationInteract
+            .endDurationInteract(t)
     }
 }
 exports.DurationInteract = DurationInteract;

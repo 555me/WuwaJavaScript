@@ -20,14 +20,16 @@ class CommonQteCustomOptionPanel extends CommonQteItemBase_1.CommonQteItemBase {
         this.pQc = t
     }
     async OnBeforeStartAsync() {
-        var t = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteConfig(this.pQc)?.BaseConfig.SelectOptionConfig;
+        var t = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteConfig(this.pQc)
+            ?.BaseConfig.SelectOptionConfig;
         if (t) {
             var e = [],
                 o = t.UIConfigList;
             for (let t = 0; t < o.Num(); t++) {
                 var s = o.Get(t),
                     n = new CommonQteCustomOptionItem_1.CommonQteCustomOptionItem;
-                n.Init(t, s, this), this.vQc.push(n), e.push(n.CreateByResourceIdAsync("UiItem_QteBtnSingleTap", this.GetRootItem()))
+                n.Init(t, s, this), this.vQc.push(n), e.push(n.CreateByResourceIdAsync("UiItem_QteBtnSingleTap",
+                    this.GetRootItem()))
             }
             await Promise.all(e)
         }

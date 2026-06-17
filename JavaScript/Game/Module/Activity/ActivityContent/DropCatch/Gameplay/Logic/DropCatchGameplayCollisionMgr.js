@@ -15,16 +15,20 @@ class DropCatchGameplayCollisionMgr extends DropCatchGameplayBaseMgr_1.DropCatch
         this.jWg()
     }
     jWg() {
-        var s = this.Context.GetGameplayRoleMgr().GetRole();
+        var s = this.Context.GetGameplayRoleMgr()
+            .GetRole();
         if (s) {
             var t = s.GetBowlBounds(),
                 o = s.GetRoleBounds();
             this.VWg.length = 0;
             for (const i of this.HWg) {
-                var e = this.Context.GetGameplayDropItemMgr().GetDropItem(i);
+                var e = this.Context.GetGameplayDropItemMgr()
+                    .GetDropItem(i);
                 e && (e = e.GetItemBounds(), this.uye(t, e) || this.uye(o, e)) && this.VWg.push(i)
             }
-            for (const r of this.VWg) this.Context.GetGameplayDropItemMgr().GetDropItem(r)?.OnCollision(s)
+            for (const r of this.VWg) this.Context.GetGameplayDropItemMgr()
+                .GetDropItem(r)
+                ?.OnCollision(s)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "Role is null")
     }
     uye(s, t) {

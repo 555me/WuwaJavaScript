@@ -12,10 +12,12 @@ class UsePhantomSkill {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsUsePhantomSkill(t, s) {
-        return (s || new UsePhantomSkill).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new UsePhantomSkill)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUsePhantomSkill(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new UsePhantomSkill).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new UsePhantomSkill)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     skillType(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -23,11 +25,13 @@ class UsePhantomSkill {
     }
     blackboardPos(t) {
         var s = this.bb.__offset(this.bb_pos, 6);
-        return s ? (t || new skill_blackboard_vector_js_1.SkillBlackboardVector).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new skill_blackboard_vector_js_1.SkillBlackboardVector)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     blackboardRot(t) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (t || new skill_blackboard_vector_js_1.SkillBlackboardVector).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new skill_blackboard_vector_js_1.SkillBlackboardVector)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startUsePhantomSkill(t) {
         t.startObject(3)

@@ -12,10 +12,12 @@ class InitStateStandby {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsInitStateStandby(t, i) {
-        return (i || new InitStateStandby).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new InitStateStandby)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInitStateStandby(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InitStateStandby).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new InitStateStandby)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,7 +33,8 @@ class InitStateStandby {
     }
     conditions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (i || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     conditionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -76,7 +79,9 @@ class InitStateStandby {
         return t.endObject()
     }
     static createInitStateStandby(t, i, s, n, a) {
-        return InitStateStandby.startInitStateStandby(t), InitStateStandby.addType(t, i), InitStateStandby.addStandbyTags(t, s), InitStateStandby.addConditions(t, n), InitStateStandby.addWander(t, a), InitStateStandby.endInitStateStandby(t)
+        return InitStateStandby.startInitStateStandby(t), InitStateStandby.addType(t, i), InitStateStandby
+            .addStandbyTags(t, s), InitStateStandby.addConditions(t, n), InitStateStandby.addWander(t, a),
+            InitStateStandby.endInitStateStandby(t)
     }
 }
 exports.InitStateStandby = InitStateStandby;

@@ -11,10 +11,12 @@ class DestroyCfg {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsDestroyCfg(t, s) {
-        return (s || new DestroyCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new DestroyCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDestroyCfg(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DestroyCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new DestroyCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     conditionsType(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -26,7 +28,9 @@ class DestroyCfg {
     }
     conditionsTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     conditions(t, s) {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -65,7 +69,8 @@ class DestroyCfg {
         return t.endObject()
     }
     static createDestroyCfg(t, s, i) {
-        return DestroyCfg.startDestroyCfg(t), DestroyCfg.addConditionsType(t, s), DestroyCfg.addConditions(t, i), DestroyCfg.endDestroyCfg(t)
+        return DestroyCfg.startDestroyCfg(t), DestroyCfg.addConditionsType(t, s), DestroyCfg.addConditions(t, i),
+            DestroyCfg.endDestroyCfg(t)
     }
 }
 exports.DestroyCfg = DestroyCfg;

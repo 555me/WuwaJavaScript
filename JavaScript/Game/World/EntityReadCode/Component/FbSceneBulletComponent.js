@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbSceneBulletGroup_1 = require("./FbSceneBulletGroup");
 class FbSceneBulletComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.ejl = !1, this.tjl = !1, this.a7h = !1, this.h7h = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.ejl = !1, this.tjl = !1, this.a7h = !1, this
+            .h7h = void 0
     }
     static Create(t) {
         if (t) return new FbSceneBulletComponent(t)

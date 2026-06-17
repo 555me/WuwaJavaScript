@@ -11,7 +11,8 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     EVENT_CHANGE_ANIM_TIME = 500;
 class MapRogueOpChangeEvent extends MapRogueOp_1.MapRogueOp {
     constructor() {
-        super(...arguments), this.wk1 = ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig().FocusTime, this.StepSize = 1, this.ExecuteInMapView = !0, this.ExecuteAfterMapViewShow = !0
+        super(...arguments), this.wk1 = ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig()
+            .FocusTime, this.StepSize = 1, this.ExecuteInMapView = !0, this.ExecuteAfterMapViewShow = !0
     }
     ToString() {
         return "[ChangeEvent] IncId:" + this.IncId
@@ -35,8 +36,9 @@ class MapRogueOpChangeEvent extends MapRogueOp_1.MapRogueOp {
             r.FocusOnGrid(i);
             const e = new CustomPromise_1.CustomPromise,
                 s = (TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                    e.SetResult()
-                }, this.wk1), await e.Promise, r.SetGridData(i, a), new CustomPromise_1.CustomPromise);
+                        e.SetResult()
+                    }, this.wk1), await e.Promise, r.SetGridData(i, a), new CustomPromise_1
+                    .CustomPromise);
             if (TimerSystem_1.GameplayTimerSystem.Delay(() => {
                     s.SetResult()
                 }, EVENT_CHANGE_ANIM_TIME), await s.Promise, n) {

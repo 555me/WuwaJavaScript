@@ -11,10 +11,12 @@ class PlayerSplineMoveTarget {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsPlayerSplineMoveTarget(e, t) {
-        return (t || new PlayerSplineMoveTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new PlayerSplineMoveTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsPlayerSplineMoveTarget(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PlayerSplineMoveTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new PlayerSplineMoveTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class PlayerSplineMoveTarget {
         return e.endObject()
     }
     static createPlayerSplineMoveTarget(e, t) {
-        return PlayerSplineMoveTarget.startPlayerSplineMoveTarget(e), PlayerSplineMoveTarget.addType(e, t), PlayerSplineMoveTarget.endPlayerSplineMoveTarget(e)
+        return PlayerSplineMoveTarget.startPlayerSplineMoveTarget(e), PlayerSplineMoveTarget.addType(e, t),
+            PlayerSplineMoveTarget.endPlayerSplineMoveTarget(e)
     }
 }
 exports.PlayerSplineMoveTarget = PlayerSplineMoveTarget;

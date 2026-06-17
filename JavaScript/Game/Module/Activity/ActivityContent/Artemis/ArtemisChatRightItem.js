@@ -9,7 +9,8 @@ const UE = require("ue"),
 class ArtemisChatRightItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.nlf = void 0, this.slf = () => {
-            this.nlf && (ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationTexture(this.nlf), InfoDisplayController_1.InfoDisplayController.OpenInfoDisplayImgView())
+            this.nlf && (ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationTexture(this
+                .nlf), InfoDisplayController_1.InfoDisplayController.OpenInfoDisplayImgView())
         }
     }
     OnRegisterComponent() {
@@ -29,19 +30,30 @@ class ArtemisChatRightItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetText(0)?.SetUIActive(!1), this.GetSprite(5)?.SetUIActive(!1), this.GetItem(7)?.SetUIActive(!1), this.GetSprite(6)?.SetUIActive(!1)
+        this.GetText(0)
+            ?.SetUIActive(!1), this.GetSprite(5)
+            ?.SetUIActive(!1), this.GetItem(7)
+            ?.SetUIActive(!1), this.GetSprite(6)
+            ?.SetUIActive(!1)
     }
     SetContent(e) {
         var t;
-        e && (this.Cef(), this.GetUiSizeControlByOther(3).GetRootComponent().SetUIActive(0 < e.Content?.length), e.Content && 0 < e.Content?.length && this.GetText(4)?.ShowTextNew(e.Content), t = !!(e.PicturePath && 0 < e.PicturePath?.length), this.nlf = e.PicturePath, this.GetButton(8)?.RootUIComp.SetUIActive(t), t = e.PicturePath && 0 === e.PicturePath?.length ? e.PicturePath : void 0, this.TrySetTextureByPath(t, this.GetTexture(9)))
+        e && (this.Cef(), this.GetUiSizeControlByOther(3)
+            .GetRootComponent()
+            .SetUIActive(0 < e.Content?.length), e.Content && 0 < e.Content?.length && this.GetText(4)
+            ?.ShowTextNew(e.Content), t = !!(e.PicturePath && 0 < e.PicturePath?.length), this.nlf = e
+            .PicturePath, this.GetButton(8)
+            ?.RootUIComp.SetUIActive(t), t = e.PicturePath && 0 === e.PicturePath?.length ? e.PicturePath :
+            void 0, this.TrySetTextureByPath(t, this.GetTexture(9)))
     }
     Cef() {
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(4),
             e = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(e);
         const t = this.GetTexture(1);
         t?.SetUIActive(!1), e && (this.SetTextureShowUntilLoaded(e.GetRoleHeadIconCircle(), t, () => {
-            t?.SetUIActive(!0)
-        }), this.GetText(2)?.ShowTextNew("Activity_ArtemisChatRoverName"))
+                t?.SetUIActive(!0)
+            }), this.GetText(2)
+            ?.ShowTextNew("Activity_ArtemisChatRoverName"))
     }
 }
 exports.ArtemisChatRightItem = ArtemisChatRightItem;

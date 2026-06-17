@@ -11,10 +11,12 @@ class DungeonEntryComponent {
         return this.bb_pos = n, this.bb = t, this
     }
     static getRootAsDungeonEntryComponent(n, t) {
-        return (t || new DungeonEntryComponent).__init(n.readInt32(n.position()) + n.position(), n)
+        return (t || new DungeonEntryComponent)
+            .__init(n.readInt32(n.position()) + n.position(), n)
     }
     static getSizePrefixedRootAsDungeonEntryComponent(n, t) {
-        return n.setPosition(n.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DungeonEntryComponent).__init(n.readInt32(n.position()) + n.position(), n)
+        return n.setPosition(n.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DungeonEntryComponent)
+            .__init(n.readInt32(n.position()) + n.position(), n)
     }
     disabled() {
         var n = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class DungeonEntryComponent {
         return n.endObject()
     }
     static createDungeonEntryComponent(n, t) {
-        return DungeonEntryComponent.startDungeonEntryComponent(n), DungeonEntryComponent.addDisabled(n, t), DungeonEntryComponent.endDungeonEntryComponent(n)
+        return DungeonEntryComponent.startDungeonEntryComponent(n), DungeonEntryComponent.addDisabled(n, t),
+            DungeonEntryComponent.endDungeonEntryComponent(n)
     }
 }
 exports.DungeonEntryComponent = DungeonEntryComponent;

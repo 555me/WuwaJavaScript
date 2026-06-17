@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbDisableMoveOperation = void 0;
 class FbDisableMoveOperation {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.o0h = !1, this.n0h = !1, this.s0h = !1, this.a0h = !1, this.e0h = !1, this.t0h = !1, this.i0h = !1, this.r0h = !1, this.Qyh = !1, this.Kyh = !1, this.$yh = !1, this.Xyh = !1, this.Yyh = !1, this.zyh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.o0h = !1, this.n0h = !1, this.s0h = !1, this
+            .a0h = !1, this.e0h = !1, this.t0h = !1, this.i0h = !1, this.r0h = !1, this.Qyh = !1, this.Kyh = !1,
+            this.$yh = !1, this.Xyh = !1, this.Yyh = !1, this.zyh = !1
     }
     static Create(t) {
         if (t) return new FbDisableMoveOperation(t)

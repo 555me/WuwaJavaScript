@@ -12,10 +12,12 @@ class SkiConfig {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsSkiConfig(i, t) {
-        return (t || new SkiConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new SkiConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsSkiConfig(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SkiConfig).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SkiConfig)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class SkiConfig {
         return i.endObject()
     }
     static createSkiConfig(i, t, s, n) {
-        return SkiConfig.startSkiConfig(i), SkiConfig.addType(i, t), SkiConfig.addConfigType(i, s), SkiConfig.addConfig(i, n), SkiConfig.endSkiConfig(i)
+        return SkiConfig.startSkiConfig(i), SkiConfig.addType(i, t), SkiConfig.addConfigType(i, s), SkiConfig
+            .addConfig(i, n), SkiConfig.endSkiConfig(i)
     }
 }
 exports.SkiConfig = SkiConfig;

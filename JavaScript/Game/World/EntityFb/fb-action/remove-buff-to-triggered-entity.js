@@ -11,10 +11,12 @@ class RemoveBuffToTriggeredEntity {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsRemoveBuffToTriggeredEntity(t, e) {
-        return (e || new RemoveBuffToTriggeredEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RemoveBuffToTriggeredEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRemoveBuffToTriggeredEntity(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RemoveBuffToTriggeredEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RemoveBuffToTriggeredEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     buffIds(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -42,7 +44,8 @@ class RemoveBuffToTriggeredEntity {
         return t.endObject()
     }
     static createRemoveBuffToTriggeredEntity(t, e) {
-        return RemoveBuffToTriggeredEntity.startRemoveBuffToTriggeredEntity(t), RemoveBuffToTriggeredEntity.addBuffIds(t, e), RemoveBuffToTriggeredEntity.endRemoveBuffToTriggeredEntity(t)
+        return RemoveBuffToTriggeredEntity.startRemoveBuffToTriggeredEntity(t), RemoveBuffToTriggeredEntity
+            .addBuffIds(t, e), RemoveBuffToTriggeredEntity.endRemoveBuffToTriggeredEntity(t)
     }
 }
 exports.RemoveBuffToTriggeredEntity = RemoveBuffToTriggeredEntity;

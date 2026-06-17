@@ -23,7 +23,8 @@ class WheelTowerBossHandBookTitleItem extends GridProxyAbstract_1.GridProxyAbstr
     }
     Refresh(e, t, i) {
         e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(e);
-        e && (this.ezg = e, this.SetTextureByPath(e.SmallIconHandBook, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name))
+        e && (this.ezg = e, this.SetTextureByPath(e.SmallIconHandBook, this.GetTexture(1)), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(2), e.Name))
     }
     OnSelected(e) {
         this.N8e()

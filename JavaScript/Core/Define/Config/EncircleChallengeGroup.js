@@ -32,7 +32,8 @@ class EncircleChallengeGroup {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsEncircleChallengeGroup(t, i) {
-        return (i || new EncircleChallengeGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EncircleChallengeGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -55,7 +56,9 @@ class EncircleChallengeGroup {
     }
     challengesArray() {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     previousgroup() {
         var t = this.J7.__offset(this.z7, 10);
@@ -68,7 +71,8 @@ class EncircleChallengeGroup {
     leveltitle(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetReducediffcntAt(t) {
         return this.reducediffcnt(t)
@@ -83,7 +87,9 @@ class EncircleChallengeGroup {
     }
     reducediffcntArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.EncircleChallengeGroup = EncircleChallengeGroup;

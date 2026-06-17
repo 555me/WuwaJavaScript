@@ -12,7 +12,9 @@ class FbPostAkEvent {
     }
     get EventConfig() {
         var t, e;
-        return !this.BEh && (this.BEh = !0, t = this.FbDataInternal.eventConfigType(), e = UnionPostAkEventHelper_1.UnionPostAkEventHelper.GetUnionPostAkEventObject(t)) && (this.qEh = UnionPostAkEventHelper_1.UnionPostAkEventHelper.ReadUnionPostAkEvent(t, this.FbDataInternal.eventConfig(e))), this.qEh
+        return !this.BEh && (this.BEh = !0, t = this.FbDataInternal.eventConfigType(), e = UnionPostAkEventHelper_1
+            .UnionPostAkEventHelper.GetUnionPostAkEventObject(t)) && (this.qEh = UnionPostAkEventHelper_1
+            .UnionPostAkEventHelper.ReadUnionPostAkEvent(t, this.FbDataInternal.eventConfig(e))), this.qEh
     }
     get PersistWhenExitDungeon() {
         return this.dUc || (this.dUc = !0, this.mUc = this.FbDataInternal.persistWhenExitDungeon()), this.mUc

@@ -14,10 +14,16 @@ class SceneInteractionDebugTool extends UE.Actor {
         this.Interaction = void 0
     }
     AttachInteraction() {
-        this.TargetActor || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 25, "SceneInteractionDebugTool缺少目标对象"), this.Interaction && Log_1.Log.CheckError() && Log_1.Log.Error("Render", 25, "SceneInteractionDebugTool勿重复添加"), this.Interaction = new SceneObjectWaterEffect_1.SceneObjectWaterEffect, this.Interaction.Start(this.Config, this.TargetActor.K2_GetRootComponent()), SceneInteractionManager_1.SceneInteractionManager.Get().RegisterWaterEffectObject(this.Interaction)
+        this.TargetActor || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 25,
+                "SceneInteractionDebugTool缺少目标对象"), this.Interaction && Log_1.Log.CheckError() && Log_1.Log
+            .Error("Render", 25, "SceneInteractionDebugTool勿重复添加"), this.Interaction =
+            new SceneObjectWaterEffect_1.SceneObjectWaterEffect, this.Interaction.Start(this.Config, this
+                .TargetActor.K2_GetRootComponent()), SceneInteractionManager_1.SceneInteractionManager.Get()
+            .RegisterWaterEffectObject(this.Interaction)
     }
     RemoveInteraction() {
-        this.Interaction && (SceneInteractionManager_1.SceneInteractionManager.Get().UnregisterWaterEffectObject(this.Interaction), this.Interaction = void 0)
+        this.Interaction && (SceneInteractionManager_1.SceneInteractionManager.Get()
+            .UnregisterWaterEffectObject(this.Interaction), this.Interaction = void 0)
     }
 }
 exports.default = SceneInteractionDebugTool;

@@ -19,12 +19,15 @@ class SheriffQuestMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
             r = e.MarkId,
             r = ConfigManager_1.ConfigManager.SheriffConfig?.GetQuestConfigByMarkId(r);
         this.MarkItemNameHandle.SetName({
-            Txt: PublicUtil_1.PublicUtil.GetConfigTextByKey(ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(r.QuestId).TidName),
+            Txt: PublicUtil_1.PublicUtil.GetConfigTextByKey(ModelManager_1.ModelManager.QuestNewModel
+                .GetQuestConfig(r.QuestId)
+                .TidName),
             FontSize: FONT_SIZE,
             AnchorOffset: this.fI0.ToUeVector2D(),
             OutlineSize: 2,
             OutlineColor: UE.Color.FromHex("#292929")
-        }), this.MarkItemNameHandle.SetVisible(e.IsInShowRange), this.Holder.NeedPlayStartSequence && (this.Holder.NeedPlayStartSequence = !1, this.LevelSequencePlayer?.PlayLevelSequenceByName("Start"))
+        }), this.MarkItemNameHandle.SetVisible(e.IsInShowRange), this.Holder.NeedPlayStartSequence && (this
+            .Holder.NeedPlayStartSequence = !1, this.LevelSequencePlayer?.PlayLevelSequenceByName("Start"))
     }
 }
 exports.SheriffQuestMarkItemView = SheriffQuestMarkItemView;

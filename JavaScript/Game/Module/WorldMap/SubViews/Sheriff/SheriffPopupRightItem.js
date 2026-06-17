@@ -17,7 +17,8 @@ class SheriffPopupRightItem extends PopupTypeRightItem_1.PopupTypeRightItem {
         ]
     }
     OnStart() {
-        this.GetButton(4)?.RootUIComp.SetUIActive(!1)
+        this.GetButton(4)
+            ?.RootUIComp.SetUIActive(!1)
     }
     GetAttachParent() {
         return this.GetItem(0)
@@ -26,7 +27,8 @@ class SheriffPopupRightItem extends PopupTypeRightItem_1.PopupTypeRightItem {
         this.TrySetSpriteByPath(t, this.GetSprite(2), !1)
     }
     SetTitleText(t) {
-        this.GetText(3)?.SetText(t)
+        this.GetText(3)
+            ?.SetText(t)
     }
 }
 exports.SheriffPopupRightItem = SheriffPopupRightItem;

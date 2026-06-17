@@ -12,10 +12,12 @@ class AwakeEntity {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsAwakeEntity(t, i) {
-        return (i || new AwakeEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AwakeEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAwakeEntity(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AwakeEntity).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AwakeEntity)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     positionType() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -39,7 +41,9 @@ class AwakeEntity {
     }
     entityIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startAwakeEntity(t) {
         t.startObject(4)
@@ -68,7 +72,8 @@ class AwakeEntity {
         return t.endObject()
     }
     static createAwakeEntity(t, i, s, e, n) {
-        return AwakeEntity.startAwakeEntity(t), AwakeEntity.addPositionType(t, i), AwakeEntity.addPosition(t, s), AwakeEntity.addIsSnap(t, e), AwakeEntity.addEntityIds(t, n), AwakeEntity.endAwakeEntity(t)
+        return AwakeEntity.startAwakeEntity(t), AwakeEntity.addPositionType(t, i), AwakeEntity.addPosition(t, s),
+            AwakeEntity.addIsSnap(t, e), AwakeEntity.addEntityIds(t, n), AwakeEntity.endAwakeEntity(t)
     }
 }
 exports.AwakeEntity = AwakeEntity;

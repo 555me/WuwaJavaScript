@@ -11,10 +11,12 @@ class FishingBoatVehicle {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsFishingBoatVehicle(i, t) {
-        return (t || new FishingBoatVehicle).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new FishingBoatVehicle)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsFishingBoatVehicle(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FishingBoatVehicle).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FishingBoatVehicle)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class FishingBoatVehicle {
         return i.endObject()
     }
     static createFishingBoatVehicle(i, t) {
-        return FishingBoatVehicle.startFishingBoatVehicle(i), FishingBoatVehicle.addType(i, t), FishingBoatVehicle.endFishingBoatVehicle(i)
+        return FishingBoatVehicle.startFishingBoatVehicle(i), FishingBoatVehicle.addType(i, t), FishingBoatVehicle
+            .endFishingBoatVehicle(i)
     }
 }
 exports.FishingBoatVehicle = FishingBoatVehicle;

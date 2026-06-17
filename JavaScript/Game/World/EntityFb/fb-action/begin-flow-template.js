@@ -12,10 +12,12 @@ class BeginFlowTemplate {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBeginFlowTemplate(t, e) {
-        return (e || new BeginFlowTemplate).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BeginFlowTemplate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBeginFlowTemplate(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BeginFlowTemplate).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BeginFlowTemplate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     folded() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class BeginFlowTemplate {
     }
     actors(t, e) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (e || new flow_actor_unit_js_1.FlowActorUnit).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new flow_actor_unit_js_1.FlowActorUnit)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     actorsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -39,7 +42,9 @@ class BeginFlowTemplate {
     }
     montageIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     useFreeCamera() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -87,7 +92,9 @@ class BeginFlowTemplate {
         return t.endObject()
     }
     static createBeginFlowTemplate(t, e, i, s, r, a) {
-        return BeginFlowTemplate.startBeginFlowTemplate(t), BeginFlowTemplate.addFolded(t, e), BeginFlowTemplate.addActors(t, i), BeginFlowTemplate.addMontageIds(t, s), BeginFlowTemplate.addUseFreeCamera(t, r), BeginFlowTemplate.addIsSwitchMainRole(t, a), BeginFlowTemplate.endBeginFlowTemplate(t)
+        return BeginFlowTemplate.startBeginFlowTemplate(t), BeginFlowTemplate.addFolded(t, e), BeginFlowTemplate
+            .addActors(t, i), BeginFlowTemplate.addMontageIds(t, s), BeginFlowTemplate.addUseFreeCamera(t, r),
+            BeginFlowTemplate.addIsSwitchMainRole(t, a), BeginFlowTemplate.endBeginFlowTemplate(t)
     }
 }
 exports.BeginFlowTemplate = BeginFlowTemplate;

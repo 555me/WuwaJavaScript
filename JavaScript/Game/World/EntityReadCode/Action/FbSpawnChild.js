@@ -14,7 +14,8 @@ class FbSpawnChild {
         return this.Iph || (this.Iph = !0, this.Tph = this.FbDataInternal.templateGuid()), this.Tph
     }
     get Transform() {
-        return this.bph || (this.bph = !0, this.Lph = FbTransform_1.FbTransform.Create(this.FbDataInternal.transform())), this.Lph
+        return this.bph || (this.bph = !0, this.Lph = FbTransform_1.FbTransform.Create(this.FbDataInternal
+            .transform())), this.Lph
     }
 }
 exports.FbSpawnChild = FbSpawnChild;

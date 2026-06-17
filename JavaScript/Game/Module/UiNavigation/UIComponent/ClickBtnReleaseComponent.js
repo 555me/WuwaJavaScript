@@ -10,7 +10,8 @@ class ClickBtnReleaseComponent extends HotKeyComponent_1.HotKeyComponent {
         this.c8i(e.BindButtonTag)
     }
     c8i(e) {
-        e === HotKeyViewDefine_1.EXIT_TAG ? UiNavigationNewController_1.UiNavigationNewController.HotKeyCloseView() : UiNavigationNewController_1.UiNavigationNewController.ClickButton(e)
+        e === HotKeyViewDefine_1.EXIT_TAG ? UiNavigationNewController_1.UiNavigationNewController
+            .HotKeyCloseView() : UiNavigationNewController_1.UiNavigationNewController.ClickButton(e)
     }
 }
 exports.ClickBtnReleaseComponent = ClickBtnReleaseComponent;

@@ -11,10 +11,12 @@ class SetCameraAnim {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetCameraAnim(t, e) {
-        return (e || new SetCameraAnim).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetCameraAnim)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetCameraAnim(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetCameraAnim).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetCameraAnim)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     cameraAnimDataAsset(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class SetCameraAnim {
         return t.endObject()
     }
     static createSetCameraAnim(t, e, a, i) {
-        return SetCameraAnim.startSetCameraAnim(t), SetCameraAnim.addCameraAnimDataAsset(t, e), SetCameraAnim.addSpeed(t, a), SetCameraAnim.addUseNoise(t, i), SetCameraAnim.endSetCameraAnim(t)
+        return SetCameraAnim.startSetCameraAnim(t), SetCameraAnim.addCameraAnimDataAsset(t, e), SetCameraAnim
+            .addSpeed(t, a), SetCameraAnim.addUseNoise(t, i), SetCameraAnim.endSetCameraAnim(t)
     }
 }
 exports.SetCameraAnim = SetCameraAnim;

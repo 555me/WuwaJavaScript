@@ -13,10 +13,12 @@ class VehicleComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsVehicleComponent(t, e) {
-        return (e || new VehicleComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new VehicleComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsVehicleComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VehicleComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new VehicleComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -36,7 +38,9 @@ class VehicleComponent {
     }
     vehicleBornTagArray() {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     vehicleRiddenTag(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
@@ -48,7 +52,9 @@ class VehicleComponent {
     }
     vehicleRiddenTagArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     roleRiddingTag(t) {
         var e = this.bb.__offset(this.bb_pos, 12);
@@ -60,11 +66,14 @@ class VehicleComponent {
     }
     roleRiddingTagArray() {
         var t = this.bb.__offset(this.bb_pos, 12);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     teleportPlayersWhenDestroyed(t) {
         var e = this.bb.__offset(this.bb_pos, 14);
-        return e ? (t || new passenger_teleport_config_js_1.PassengerTeleportConfig).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new passenger_teleport_config_js_1.PassengerTeleportConfig)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     vehicleFeaturesType(t) {
         var e = this.bb.__offset(this.bb_pos, 16);
@@ -76,7 +85,9 @@ class VehicleComponent {
     }
     vehicleFeaturesTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 16);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     vehicleFeatures(t, e) {
         var i = this.bb.__offset(this.bb_pos, 18);
@@ -96,7 +107,8 @@ class VehicleComponent {
     }
     defaultPassengers(t, e) {
         var i = this.bb.__offset(this.bb_pos, 24);
-        return i ? (e || new vehicle_passenger_config_js_1.VehiclePassengerConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
+        return i ? (e || new vehicle_passenger_config_js_1.VehiclePassengerConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + i) + 4 * t), this.bb) : void 0
     }
     defaultPassengersLength() {
         var t = this.bb.__offset(this.bb_pos, 24);

@@ -31,10 +31,17 @@ class CheckPlayerInputBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBa
         return !0
     }
     AddEventsOnChildQuestStart() {
-        super.AddEventsOnChildQuestStart(), this.ZMe && (InputDistributeController_1.InputDistributeController.UnBindAction(this.ZMe, this.bMe), InputDistributeController_1.InputDistributeController.BindAction(this.ZMe, this.bMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChallengeAgain, this.OnChallengeAgain), this.ZMe === InputMappingsDefine_1.actionMappings.重新挑战) && this.Blackboard.AddTag(15)
+        super.AddEventsOnChildQuestStart(), this.ZMe && (InputDistributeController_1.InputDistributeController
+            .UnBindAction(this.ZMe, this.bMe), InputDistributeController_1.InputDistributeController
+            .BindAction(this.ZMe, this.bMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+                .ChallengeAgain, this.OnChallengeAgain), this.ZMe === InputMappingsDefine_1.actionMappings
+            .重新挑战) && this.Blackboard.AddTag(15)
     }
     RemoveEventsOnChildQuestEnd() {
-        super.RemoveEventsOnChildQuestEnd(), this.ZMe && (InputDistributeController_1.InputDistributeController.UnBindAction(this.ZMe, this.bMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChallengeAgain, this.OnChallengeAgain), this.ZMe === InputMappingsDefine_1.actionMappings.重新挑战) && this.Blackboard.RemoveTag(15)
+        super.RemoveEventsOnChildQuestEnd(), this.ZMe && (InputDistributeController_1.InputDistributeController
+            .UnBindAction(this.ZMe, this.bMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .ChallengeAgain, this.OnChallengeAgain), this.ZMe === InputMappingsDefine_1.actionMappings
+            .重新挑战) && this.Blackboard.RemoveTag(15)
     }
 }
 exports.CheckPlayerInputBehaviorNode = CheckPlayerInputBehaviorNode;

@@ -22,18 +22,25 @@ class LevelFlowModifyTargetTag extends LevelFlowActionBase_1.LevelFlowActionBase
                 if (this.bpm)
                     for (const l of this.KC1) {
                         var t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(l);
-                        ControllerHolder_1.ControllerHolder.LevelGamePlayController.ClientAddTagToTarget(e, t), o.AddTag(t)
+                        ControllerHolder_1.ControllerHolder.LevelGamePlayController.ClientAddTagToTarget(e, t),
+                            o.AddTag(t)
                     } else
                         for (const r of this.KC1) {
                             var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r);
-                            ControllerHolder_1.ControllerHolder.LevelGamePlayController.ClientRemoveTagFromTarget(e.Id, i) && o.RemoveTag(i)
+                            ControllerHolder_1.ControllerHolder.LevelGamePlayController
+                                .ClientRemoveTagFromTarget(e.Id, i) && o.RemoveTag(i)
                         }
                 this.FinishExecute(!0)
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "LevelFlowModifyTargetTag 实体不存在TagComponent", ["EntityId", this.E0]), this.FinishExecute(!1)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "LevelFlowModifyTargetTag 实体不存在", ["EntityId", this.E0]), this.FinishExecute(!1)
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58,
+                "LevelFlowModifyTargetTag 实体不存在TagComponent", ["EntityId", this.E0]), this.FinishExecute(!1)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "LevelFlowModifyTargetTag 实体不存在", [
+            "EntityId", this.E0
+        ]), this.FinishExecute(!1)
     }
     LogExecuteInfo() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], ["ActionName", this.constructor.name], ["EntityId", this.E0], ["isAddTag", this.bpm], ["TagList", this.KC1.toString()])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId", this.ActionId], [
+            "ActionName", this.constructor.name
+        ], ["EntityId", this.E0], ["isAddTag", this.bpm], ["TagList", this.KC1.toString()])
     }
 }
 exports.LevelFlowModifyTargetTag = LevelFlowModifyTargetTag;

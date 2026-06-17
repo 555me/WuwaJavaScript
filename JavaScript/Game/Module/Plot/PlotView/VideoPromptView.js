@@ -16,9 +16,12 @@ class VideoPromptView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.ydg = !1, this.Sdg = () => {
             var e = UiManager_1.UiManager.GetViewByName("VideoView");
-            !this.ydg && e && (e = e.GetRootItem(), this.GetOriginalItem().SetUIParent(e), this.ydg = !0)
+            !this.ydg && e && (e = e.GetRootItem(), this.GetOriginalItem()
+                .SetUIParent(e), this.ydg = !0)
         }, this.Mdg = () => {
-            this.ydg && (this.GetOriginalItem().SetUIParent(UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Float)), this.ydg = !1)
+            this.ydg && (this.GetOriginalItem()
+                .SetUIParent(UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Float)), this
+                .ydg = !1)
         }
     }
     OnRegisterComponent() {
@@ -28,10 +31,12 @@ class VideoPromptView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        e.TextureId && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetLogoPathByLanguage(e.TextureId), await this.SetTextureAsync(e, this.GetTexture(0)))
+        e.TextureId && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetLogoPathByLanguage(e.TextureId),
+            await this.SetTextureAsync(e, this.GetTexture(0)))
     }
     OnStart() {
-        this.Sdg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewShow, this.Sdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewHide, this.Mdg)
+        this.Sdg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewShow, this.Sdg),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewHide, this.Mdg)
     }
     OnAfterShow() {
         var e = this.OpenParam;
@@ -40,7 +45,8 @@ class VideoPromptView extends UiViewBase_1.UiViewBase {
         }, e.AutoCloseTime * CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     OnAfterHide() {
-        this.Mdg(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VideoViewShow, this.Sdg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VideoViewHide, this.Mdg)
+        this.Mdg(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VideoViewShow, this.Sdg),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VideoViewHide, this.Mdg)
     }
 }
 exports.VideoPromptView = VideoPromptView;

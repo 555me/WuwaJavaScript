@@ -12,12 +12,14 @@ const UE = require("ue"),
     BossPilingBuffTipsPanel_1 = require("./Item/BossPilingBuffTipsPanel");
 class BossPilingBuffView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.DataInfo = void 0, this.CaptionItem = void 0, this.DetailPanel = void 0, this.MultiScroll = void 0, this.CurSelect = -1, this.CurInfo = void 0, this.LevelSequence = void 0, this.Scg = [], this.OZt = i => {
-            this.CurSelect = i.BuffId, this.CurInfo = i, this.RefreshTips();
-            for (let i = 0; i < this.Scg.length; i++) this.MultiScroll.RefreshProxyDirectly(i)
-        }, this.t4C = i => i === this.CurSelect, this.J2i = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.DataInfo = void 0, this.CaptionItem = void 0, this.DetailPanel = void 0, this
+            .MultiScroll = void 0, this.CurSelect = -1, this.CurInfo = void 0, this.LevelSequence = void 0, this
+            .Scg = [], this.OZt = i => {
+                this.CurSelect = i.BuffId, this.CurInfo = i, this.RefreshTips();
+                for (let i = 0; i < this.Scg.length; i++) this.MultiScroll.RefreshProxyDirectly(i)
+            }, this.t4C = i => i === this.CurSelect, this.J2i = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,12 +33,24 @@ class BossPilingBuffView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(this.J2i), this.CaptionItem.SetHelpBtnActive(!1), this.DetailPanel = new BossPilingBuffTipsPanel_1.BossPilingBuffTipsPanel, await this.DetailPanel.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.MultiScroll = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(1))
+        this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem
+            .SetCloseCallBack(this.J2i), this.CaptionItem.SetHelpBtnActive(!1), this.DetailPanel =
+            new BossPilingBuffTipsPanel_1.BossPilingBuffTipsPanel, await this.DetailPanel
+            .CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner()), this.MultiScroll = new MultiTemplateScrollView_1.MultiTemplateScrollView(this
+                .GetMultiTemplateScrollViewComponent(1))
     }
     OnStart() {
-        this.LevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.DataInfo = this.OpenParam;
-        var i = ModelManager_1.ModelManager.BossPilingModel.GetBuffList(this.DataInfo.LevelId, this.DataInfo.InGame);
-        this.GetItem(5)?.SetUIActive(0 === i.size), this.GetItem(6)?.SetUIActive(0 < i.size), this.DetailPanel.SetUiActive(0 < i.size), 0 !== i.size && (this.InitScrollDataList(i), (i = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg)).ScrollToGridIndex = 0, this.MultiScroll.RefreshByData(i), this.RefreshTips())
+        this.LevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.DataInfo =
+            this.OpenParam;
+        var i = ModelManager_1.ModelManager.BossPilingModel.GetBuffList(this.DataInfo.LevelId, this.DataInfo
+            .InGame);
+        this.GetItem(5)
+            ?.SetUIActive(0 === i.size), this.GetItem(6)
+            ?.SetUIActive(0 < i.size), this.DetailPanel.SetUiActive(0 < i.size), 0 !== i.size && (this
+                .InitScrollDataList(i), (i = new MultiTemplateScrollView_1
+                    .MultiTemplateScrollViewRefreshContext(this.Scg))
+                .ScrollToGridIndex = 0, this.MultiScroll.RefreshByData(i), this.RefreshTips())
     }
     InitScrollDataList(i) {
         for (var [e, s] of i) {

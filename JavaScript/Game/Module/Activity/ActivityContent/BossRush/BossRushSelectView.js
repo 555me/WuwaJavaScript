@@ -19,7 +19,8 @@ class BossRushSelectView extends UiTabViewBase_1.UiTabViewBase {
         super(...arguments), this.pyn = void 0, this.vVt = void 0, this.SPe = void 0, this.I2i = () => {
             return new BossRushMainViewScrollItem
         }, this.lRo = () => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RequestChangeBossRushView, "BossRushRewardView")
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RequestChangeBossRushView,
+                "BossRushRewardView")
         }
     }
     OnRegisterComponent() {
@@ -34,8 +35,12 @@ class BossRushSelectView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ModelManager_1.ModelManager.BossRushModel.CurrentSelectActivityId);
-        this.pyn = e, this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.I2i), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Eyn()
+        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ModelManager_1.ModelManager
+            .BossRushModel.CurrentSelectActivityId);
+        this.pyn = e, this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this
+                .GetItem(3)
+                .GetOwner(), this.I2i), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem),
+            this.Eyn()
     }
     K8e() {
         var e = this.GetItem(4);
@@ -53,20 +58,26 @@ class BossRushSelectView extends UiTabViewBase_1.UiTabViewBase {
     }
     ROn() {
         let e = "Start";
-        ModelManager_1.ModelManager.BossRushModel.PlayBackAnimation && (e = "ShowView"), this.SPe?.PlaySequencePurely(e), ModelManager_1.ModelManager.BossRushModel.PlayBackAnimation = !1
+        ModelManager_1.ModelManager.BossRushModel.PlayBackAnimation && (e = "ShowView"), this.SPe
+            ?.PlaySequencePurely(e), ModelManager_1.ModelManager.BossRushModel.PlayBackAnimation = !1
     }
     OnBeforeHide() {
         this.Ovt()
     }
     hDn() {
-        this.GetText(1).SetText(this.pyn.GetFullScore().toString())
+        this.GetText(1)
+            .SetText(this.pyn.GetFullScore()
+                .toString())
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        if (1 === e.length && !isNaN(Number(e[0]))) return e = Number(e[0]), (e = this.vVt.UnsafeGetGridProxy(e).GetButtonItem()) ? [e, e] : void 0
+        if (1 === e.length && !isNaN(Number(e[0]))) return e = Number(e[0]), (e = this.vVt.UnsafeGetGridProxy(e)
+            .GetButtonItem()) ? [e, e] : void 0
     }
     Eyn() {
         var e;
-        this.pyn.GetNewUnlockState() && (this.pyn.CacheNewUnlock(), (e = new DifficultUnlockTipView_1.DifficultUnlockTipsData).Text = "BossRushUnlockTips", UiManager_1.UiManager.OpenView("DifficultUnlockTipView", e))
+        this.pyn.GetNewUnlockState() && (this.pyn.CacheNewUnlock(), (e = new DifficultUnlockTipView_1
+                .DifficultUnlockTipsData)
+            .Text = "BossRushUnlockTips", UiManager_1.UiManager.OpenView("DifficultUnlockTipView", e))
     }
 }
 exports.BossRushSelectView = BossRushSelectView;
@@ -74,7 +85,15 @@ class BossRushMainViewScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.$8i = void 0, this.nqe = () => {
             var e;
-            this.$8i?.GetUnLockState() ? ((e = ModelManager_1.ModelManager.BossRushModel.GetBossRushTeamInfoByActivityId(ModelManager_1.ModelManager.BossRushModel.CurrentSelectActivityId)).Clear(), e.SetCurrentSelectLevel(this.$8i), ModelManager_1.ModelManager.BossRushModel.CurrentSelectLevelDetailData = this.$8i, ModelManager_1.ModelManager.BossRushModel.CurrentTeamInfo = ModelManager_1.ModelManager.BossRushModel.CurrentSelectLevelDetailData.ConvertToTeamInfo(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RequestChangeBossRushView, "BossRushLevelDetailView")) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushLevelLock")
+            this.$8i?.GetUnLockState() ? ((e = ModelManager_1.ModelManager.BossRushModel
+                        .GetBossRushTeamInfoByActivityId(ModelManager_1.ModelManager.BossRushModel
+                            .CurrentSelectActivityId))
+                    .Clear(), e.SetCurrentSelectLevel(this.$8i), ModelManager_1.ModelManager.BossRushModel
+                    .CurrentSelectLevelDetailData = this.$8i, ModelManager_1.ModelManager.BossRushModel
+                    .CurrentTeamInfo = ModelManager_1.ModelManager.BossRushModel
+                    .CurrentSelectLevelDetailData.ConvertToTeamInfo(), EventSystem_1.EventSystem.Emit(
+                        EventDefine_1.EEventName.RequestChangeBossRushView, "BossRushLevelDetailView")) :
+                ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BossRushLevelLock")
         }
     }
     OnRegisterComponent() {
@@ -101,17 +120,23 @@ class BossRushMainViewScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     wke(e) {
         e = e.GetUnLockState();
-        this.GetItem(1).SetUIActive(e), this.GetItem(2).SetUIActive(!e)
+        this.GetItem(1)
+            .SetUIActive(e), this.GetItem(2)
+            .SetUIActive(!e)
     }
     l3e(e) {
         var i, t;
-        e.GetUnLockState() && (i = 0 < (e = e.GetScore()), (t = this.GetText(3)).SetUIActive(i), t.SetText(e.toString()), this.GetItem(7).SetUIActive(!i))
+        e.GetUnLockState() && (i = 0 < (e = e.GetScore()), (t = this.GetText(3))
+            .SetUIActive(i), t.SetText(e.toString()), this.GetItem(7)
+            .SetUIActive(!i))
     }
     vyn(e) {
-        e.GetUnLockState() || this.GetText(4).SetText(e.GetUnlockTimeText())
+        e.GetUnLockState() || this.GetText(4)
+            .SetText(e.GetUnlockTimeText())
     }
     GetButtonItem() {
-        return this.GetButton(5)?.RootUIComp
+        return this.GetButton(5)
+            ?.RootUIComp
     }
 }
 //# sourceMappingURL=BossRushSelectView.js.map

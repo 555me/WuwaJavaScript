@@ -26,7 +26,10 @@ class RacingBetsDangoSkillView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var i = this.OpenParam;
-        this.PNo = i?.CloseCallback, void 0 !== i?.DangoList && (this.aNc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.hNc), await this.aNc.RefreshByDataAsync(i.DangoList), this.GetText(4)?.ShowTextNew("Dango_ActivityPage_SkillTitle"))
+        this.PNo = i?.CloseCallback, void 0 !== i?.DangoList && (this.aNc = new GenericLayout_1.GenericLayout(
+                this.GetVerticalLayout(1), this.hNc), await this.aNc.RefreshByDataAsync(i.DangoList), this
+            .GetText(4)
+            ?.ShowTextNew("Dango_ActivityPage_SkillTitle"))
     }
 }
 exports.RacingBetsDangoSkillView = RacingBetsDangoSkillView;

@@ -34,20 +34,24 @@ class TrapDefenseFunctionalPanel extends BattleChildViewPanel_1.BattleChildViewP
         ]
     }
     InitializeTemp() {
-        this.TipsItem = this.GetItem(3), this.TipsItem.SetUIActive(!1), this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.TipsItem), this.Sequence.BindOnEndSequenceEvent(this.vK1), this.UpdateBdSumState()
+        this.TipsItem = this.GetItem(3), this.TipsItem.SetUIActive(!1), this.Sequence = new UiSequencePlayer_1
+            .UiSequencePlayer(this.TipsItem), this.Sequence.BindOnEndSequenceEvent(this.vK1), this
+            .UpdateBdSumState()
     }
     OnBeforeDestroy() {
         this.Sequence.Clear()
     }
     SetTips(e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e), this.TipsItem.SetUIActive(!0), this.Sequence.PlaySequencePurely("Start")
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e), this.TipsItem.SetUIActive(!0), this.Sequence
+            .PlaySequencePurely("Start")
     }
     HideTips() {
         this.Sequence.StopSequenceByKey("Start", !1, !0), this.Sequence.PlaySequencePurely("Close")
     }
     UpdateBdSumState() {
         var e = ModelManager_1.ModelManager.TrapDefenseModel.GetCurInstIsRogue();
-        this.GetButton(0)?.RootUIComp.SetUIActive(e)
+        this.GetButton(0)
+            ?.RootUIComp.SetUIActive(e)
     }
 }
 exports.TrapDefenseFunctionalPanel = TrapDefenseFunctionalPanel;

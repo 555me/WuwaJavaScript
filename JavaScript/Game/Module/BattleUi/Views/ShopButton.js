@@ -13,7 +13,8 @@ class ShopButton extends BattleChildView_1.BattleChildView {
     constructor() {
         super(...arguments), this.Omt = () => {
             var e = CommonParamById_1.configCommonParamById.GetIntConfig("BattleViewShopId");
-            void 0 !== e && (ShopController_1.ShopController.OpenShop(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenShop, !1))
+            void 0 !== e && (ShopController_1.ShopController.OpenShop(e), LocalStorage_1.LocalStorage
+                .SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenShop, !1))
         }
     }
     OnRegisterComponent() {
@@ -25,7 +26,8 @@ class ShopButton extends BattleChildView_1.BattleChildView {
         ]
     }
     Initialize(e) {
-        super.Initialize(e), RedDotController_1.RedDotController.BindRedDot("BattleViewShopButton", this.GetItem(1))
+        super.Initialize(e), RedDotController_1.RedDotController.BindRedDot("BattleViewShopButton", this
+            .GetItem(1))
     }
     Reset() {
         RedDotController_1.RedDotController.UnBindRedDot("BattleViewShopButton"), super.Reset()

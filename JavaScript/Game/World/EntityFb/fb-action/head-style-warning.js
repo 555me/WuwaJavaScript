@@ -11,10 +11,12 @@ class HeadStyleWarning {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHeadStyleWarning(t, e) {
-        return (e || new HeadStyleWarning).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HeadStyleWarning)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHeadStyleWarning(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HeadStyleWarning).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HeadStyleWarning)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class HeadStyleWarning {
         return t.endObject()
     }
     static createHeadStyleWarning(t, e) {
-        return HeadStyleWarning.startHeadStyleWarning(t), HeadStyleWarning.addType(t, e), HeadStyleWarning.endHeadStyleWarning(t)
+        return HeadStyleWarning.startHeadStyleWarning(t), HeadStyleWarning.addType(t, e), HeadStyleWarning
+            .endHeadStyleWarning(t)
     }
 }
 exports.HeadStyleWarning = HeadStyleWarning;

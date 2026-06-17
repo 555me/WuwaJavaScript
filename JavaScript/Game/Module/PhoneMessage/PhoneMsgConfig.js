@@ -65,7 +65,8 @@ class PhoneMsgConfig extends ConfigBase_1.ConfigBase {
     }
     GetChatPartnerFilterConfigListByFilterType(r) {
         var e = this.GetAllChatPartnerFilterConfigList();
-        if (e) return e.filter(e => e.Type === r).sort((e, r) => (e.SortId ?? 0) - (r.SortId ?? 0))
+        if (e) return e.filter(e => e.Type === r)
+            .sort((e, r) => (e.SortId ?? 0) - (r.SortId ?? 0))
     }
     GetAllChatPartnerFilterConfigList() {
         return ChatPartnerFilterAll_1.configChatPartnerFilterAll.GetConfigList()

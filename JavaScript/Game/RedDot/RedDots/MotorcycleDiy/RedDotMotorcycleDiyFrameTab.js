@@ -13,7 +13,8 @@ class RedDotMotorcycleDiyFrameTab extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.MotorDiyInfoUpdate, EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate]
     }
     OnCheck() {
-        return !ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotIsPreviewInAnyPart(1) && ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewFrame()
+        return !ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotIsPreviewInAnyPart(1) && ModelManager_1
+            .ModelManager.MotorcycleDiyModel.RedDotHasNewFrame()
     }
 }
 exports.RedDotMotorcycleDiyFrameTab = RedDotMotorcycleDiyFrameTab;

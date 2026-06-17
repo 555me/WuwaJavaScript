@@ -13,10 +13,13 @@ class SpecialEnergyBarBuLanTeStarItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetIsEmpty(e) {
-        this.GetTexture(0)?.SetUIActive(e), this.GetTexture(1)?.SetUIActive(!e)
+        this.GetTexture(0)
+            ?.SetUIActive(e), this.GetTexture(1)
+            ?.SetUIActive(!e)
     }
     SetStarEnable(e) {
-        this.GetTexture(2)?.SetUIActive(e)
+        this.GetTexture(2)
+            ?.SetUIActive(e)
     }
 }
 exports.SpecialEnergyBarBuLanTeStarItem = SpecialEnergyBarBuLanTeStarItem;

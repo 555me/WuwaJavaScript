@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbModifySelfSceneItemAttributeTag = void 0;
 class FbModifySelfSceneItemAttributeTag {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.pLh = !1, this.vLh = !1, this.gLh = !1, this.fLh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.pLh = !1, this.vLh = !1, this.gLh = !1, this
+            .fLh = void 0
     }
     static Create(t) {
         if (t) return new FbModifySelfSceneItemAttributeTag(t)

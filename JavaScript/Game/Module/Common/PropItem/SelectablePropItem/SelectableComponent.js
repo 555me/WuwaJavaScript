@@ -13,49 +13,62 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     DEFAULT_MAX_SIZE = 20;
 class SelectableComponentData {
     constructor() {
-        this.IsSingleSelected = !1, this.IsNumSelectable = !0, this.MaxSelectedGridNum = DEFAULT_MAX_SIZE, this.OnlyGold = !1, this.SuitActive = !1, this.IsNeedSort = !0, this.FirstOpenOperationData = void 0, this.OtherFunction = void 0, this.OnPropItemFunction = void 0, this.OnChangeSelectedFunction = void 0, this.CheckIfCanAddFunction = void 0
+        this.IsSingleSelected = !1, this.IsNumSelectable = !0, this.MaxSelectedGridNum = DEFAULT_MAX_SIZE, this
+            .OnlyGold = !1, this.SuitActive = !1, this.IsNeedSort = !0, this.FirstOpenOperationData = void 0, this
+            .OtherFunction = void 0, this.OnPropItemFunction = void 0, this.OnChangeSelectedFunction = void 0, this
+            .CheckIfCanAddFunction = void 0
     }
 }
 exports.SelectableComponentData = SelectableComponentData;
 class SelectableComponent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.LoopScrollView = void 0, this.Data = void 0, this.SelectedDataList = [], this.ItemDataList = void 0, this.LastAddData = void 0, this.LastSelectedPropData = void 0, this.MaxSize = 20, this.SelectableExpData = void 0, this.FirstOperationData = void 0, this.ExpData = void 0, this.LastSelectedIndex = 0, this.OnlyGold = !1, this.uBt = t => {
-            var t = this.ItemDataList[t],
-                t = SelectablePropDataUtil_1.SelectablePropDataUtil.GetSelectablePropData(t),
-                i = this.cBt(t);
-            return t.SelectedCount = i, t.OnlyGold = this.OnlyGold, t
-        }, this.InitItem = () => {
-            var t = new SelectablePropMediumItemGrid_1.SelectablePropMediumItemGrid;
-            return t.BindLongPress(1, this.AddFunction, this.CanItemLongPress), t.BindReduceLongPress(this.ReduceFunction), t.BindAfterApply(this.OnAfterApplyMediumItemGrid), t.BindOnCanExecuteChange(this.OnCanExecuteChange), t
-        }, this.OnAfterApplyMediumItemGrid = t => {}, this.OnCanExecuteChange = (t, i, e) => {
-            return this.CanAddMaterial(t)
-        }, this.CanItemLongPress = (t, i) => {
-            return this.CanAddMaterial(i, !1)
-        }, this.AddFunction = (t, i, e) => {
-            if (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectItemAdd, e.ItemId, e.IncId), this.SetPrevPropItemSelectedState(e), !this.CanAddMaterial(e, !0)) return !1;
-            this.Data.IsSingleSelected && (this.DeleteLastData(e), this.CancelPropItemSelected(e)), this.mBt(e), this.AddData(e), this.UpdateExp(), this.dBt();
-            var s = this.GetSelectedData(e),
-                s = (e.SelectedCount = s.SelectedCount, i.RefreshCostCount(), {
+        super(...arguments), this.LoopScrollView = void 0, this.Data = void 0, this.SelectedDataList = [], this
+            .ItemDataList = void 0, this.LastAddData = void 0, this.LastSelectedPropData = void 0, this
+            .MaxSize = 20, this.SelectableExpData = void 0, this.FirstOperationData = void 0, this.ExpData =
+            void 0, this.LastSelectedIndex = 0, this.OnlyGold = !1, this.uBt = t => {
+                var t = this.ItemDataList[t],
+                    t = SelectablePropDataUtil_1.SelectablePropDataUtil.GetSelectablePropData(t),
+                    i = this.cBt(t);
+                return t.SelectedCount = i, t.OnlyGold = this.OnlyGold, t
+            }, this.InitItem = () => {
+                var t = new SelectablePropMediumItemGrid_1.SelectablePropMediumItemGrid;
+                return t.BindLongPress(1, this.AddFunction, this.CanItemLongPress), t.BindReduceLongPress(this
+                        .ReduceFunction), t.BindAfterApply(this.OnAfterApplyMediumItemGrid), t
+                    .BindOnCanExecuteChange(this.OnCanExecuteChange), t
+            }, this.OnAfterApplyMediumItemGrid = t => {}, this.OnCanExecuteChange = (t, i, e) => {
+                return this.CanAddMaterial(t)
+            }, this.CanItemLongPress = (t, i) => {
+                return this.CanAddMaterial(i, !1)
+            }, this.AddFunction = (t, i, e) => {
+                if (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectItemAdd, e.ItemId, e.IncId),
+                    this.SetPrevPropItemSelectedState(e), !this.CanAddMaterial(e, !0)) return !1;
+                this.Data.IsSingleSelected && (this.DeleteLastData(e), this.CancelPropItemSelected(e)), this
+                    .mBt(e), this.AddData(e), this.UpdateExp(), this.dBt();
+                var s = this.GetSelectedData(e),
+                    s = (e.SelectedCount = s.SelectedCount, i.RefreshCostCount(), {
+                        IsVisible: 0 < e.SelectedCount,
+                        LongPressConfigId: 1
+                    });
+                return this.Data?.IsNumSelectable && i.SetReduceButton(s), i.SetSelected(0 < e.SelectedCount, !
+                    0), !0
+            }, this.ReduceFunction = (t, i, e) => {
+                this.SetPrevPropItemSelectedState(e);
+                var s = this.GetSelectedData(e);
+                if (!s) return !1;
+                var r = s.SelectedCount;
+                if (!r) return !1;
+                --r <= 0 ? this.CBt(e) : s.SelectedCount = r, e.SelectedCount = r, this.Data.OtherFunction &&
+                    this.Data.OtherFunction(), this.UpdateExp(), this.dBt();
+                s = i, s.RefreshCostCount(), s.SetSelected(0 < r, !0), i = {
                     IsVisible: 0 < e.SelectedCount,
                     LongPressConfigId: 1
-                });
-            return this.Data?.IsNumSelectable && i.SetReduceButton(s), i.SetSelected(0 < e.SelectedCount, !0), !0
-        }, this.ReduceFunction = (t, i, e) => {
-            this.SetPrevPropItemSelectedState(e);
-            var s = this.GetSelectedData(e);
-            if (!s) return !1;
-            var r = s.SelectedCount;
-            if (!r) return !1;
-            --r <= 0 ? this.CBt(e) : s.SelectedCount = r, e.SelectedCount = r, this.Data.OtherFunction && this.Data.OtherFunction(), this.UpdateExp(), this.dBt();
-            s = i, s.RefreshCostCount(), s.SetSelected(0 < r, !0), i = {
-                IsVisible: 0 < e.SelectedCount,
-                LongPressConfigId: 1
-            };
-            return this.Data?.IsNumSelectable && s.SetReduceButton(i), !0
-        }
+                };
+                return this.Data?.IsNumSelectable && s.SetReduceButton(i), !0
+            }
     }
     InitLoopScroller(t, i, e) {
-        this.LoopScrollView = new LoopScrollView_1.LoopScrollView(t, i.GetOwner(), this.InitItem), this.SetData(e)
+        this.LoopScrollView = new LoopScrollView_1.LoopScrollView(t, i.GetOwner(), this.InitItem), this.SetData(
+            e)
     }
     SetData(t) {
         this.Data = t
@@ -85,7 +98,8 @@ class SelectableComponent extends UiPanelBase_1.UiPanelBase {
         return this.SelectedDataList
     }
     UpdateDataList(t) {
-        this.ItemDataList = t, this.LoopScrollView.ReloadProxyData(this.uBt, this.ItemDataList.length, !1), 0 < this.ItemDataList.length && this.LoopScrollView.ScrollToGridIndex(this.LastSelectedIndex)
+        this.ItemDataList = t, this.LoopScrollView.ReloadProxyData(this.uBt, this.ItemDataList.length, !1), 0 <
+            this.ItemDataList.length && this.LoopScrollView.ScrollToGridIndex(this.LastSelectedIndex)
     }
     RefreshByData(t, i = !1, e) {
         this.ItemDataList = t;
@@ -108,15 +122,27 @@ class SelectableComponent extends UiPanelBase_1.UiPanelBase {
     }
     OnBeforeDestroy() {}
     SetPrevPropItemSelectedState(t) {
-        void 0 === this.LastSelectedPropData || this.fBt(t) || !this.LastAddData || (t = this.GetLoopScrollViewIndex(this.LastAddData.IncId, this.LastAddData.ItemId)) < 0 || this.LoopScrollView.IsGridDisplaying(t) && this.LoopScrollView.UnsafeGetGridProxy(t).OnDeselected(!1)
+        void 0 === this.LastSelectedPropData || this.fBt(t) || !this.LastAddData || (t = this
+                .GetLoopScrollViewIndex(this.LastAddData.IncId, this.LastAddData.ItemId)) < 0 || this
+            .LoopScrollView.IsGridDisplaying(t) && this.LoopScrollView.UnsafeGetGridProxy(t)
+            .OnDeselected(!1)
     }
     CanAddMaterial(t, i = !1) {
         var e;
-        return t.GetIsLock() ? (i && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("WeaponLockTipsText"), !1) : this.SelectableExpData?.IsInMax() ? (i && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("WeaponAddExpTipsText"), !1) : !((e = this.GetSelectedData(t))?.SelectedCount && e.SelectedCount === t.Count || (!e && this.SelectedDataList.length >= this.MaxSize && !this.Data.IsSingleSelected ? (i && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("WeaponFullMaterialText"), 1) : this.Data.CheckIfCanAddFunction && !this.Data.CheckIfCanAddFunction(this.SelectedDataList, t.IncId, t.ItemId, 1)))
+        return t.GetIsLock() ? (i && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(
+            "WeaponLockTipsText"), !1) : this.SelectableExpData?.IsInMax() ? (i && ScrollingTipsController_1
+            .ScrollingTipsController.ShowTipsById("WeaponAddExpTipsText"), !1) : !((e = this
+                .GetSelectedData(t))
+            ?.SelectedCount && e.SelectedCount === t.Count || (!e && this.SelectedDataList.length >= this
+                .MaxSize && !this.Data.IsSingleSelected ? (i && ScrollingTipsController_1
+                    .ScrollingTipsController.ShowTipsById("WeaponFullMaterialText"), 1) : this.Data
+                .CheckIfCanAddFunction && !this.Data.CheckIfCanAddFunction(this.SelectedDataList, t.IncId, t
+                    .ItemId, 1)))
     }
     fBt(t) {
         var i;
-        return !!this.LastAddData && (0 < (i = t.IncId) ? this.LastAddData.IncId === i : this.LastAddData.ItemId === t.ItemId)
+        return !!this.LastAddData && (0 < (i = t.IncId) ? this.LastAddData.IncId === i : this.LastAddData
+            .ItemId === t.ItemId)
     }
     GetLoopScrollViewIndex(e, s) {
         if (0 < e || 0 < s)
@@ -148,14 +174,18 @@ class SelectableComponent extends UiPanelBase_1.UiPanelBase {
         }
     }
     CancelPropItemSelected(t) {
-        void 0 === this.LastAddData || this.fBt(t) || (t = this.GetLoopScrollViewIndex(this.LastAddData.IncId, this.LastAddData.ItemId)) < 0 || this.LoopScrollView.IsGridDisplaying(t) && ((t = this.LoopScrollView.UnsafeGetGridProxy(t)).Clear(), t.SetSelected(!1, !0), t.SetReduceButton(void 0))
+        void 0 === this.LastAddData || this.fBt(t) || (t = this.GetLoopScrollViewIndex(this.LastAddData.IncId,
+            this.LastAddData.ItemId)) < 0 || this.LoopScrollView.IsGridDisplaying(t) && ((t = this
+                .LoopScrollView.UnsafeGetGridProxy(t))
+            .Clear(), t.SetSelected(!1, !0), t.SetReduceButton(void 0))
     }
     mBt(t) {
         this.LastAddData = t
     }
     AddData(t) {
         var i = this.GetSelectedData(t);
-        i ? this.EBt(i) : (this.SelectedDataList.push(t), t.SelectedCount++), this.Data.OtherFunction && this.Data.OtherFunction()
+        i ? this.EBt(i) : (this.SelectedDataList.push(t), t.SelectedCount++), this.Data.OtherFunction && this
+            .Data.OtherFunction()
     }
     EBt(i) {
         var e = this.SelectedDataList.length;

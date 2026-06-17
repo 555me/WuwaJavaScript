@@ -18,19 +18,25 @@ class Global {
         this.F1_ !== a && (this.F1_ = a) && TickSystem_1.TickSystem.AddTickPrerequisiteActor(0, a, 2)
     }
     static get BaseCharacter() {
-        return Global.pMe && Global.pMe.IsValid() || GlobalData_1.GlobalData.GameInstance && (Global.BaseCharacter = UE.GameplayStatics.GetPlayerCharacter(GlobalData_1.GlobalData.World, 0)), Global.pMe
+        return Global.pMe && Global.pMe.IsValid() || GlobalData_1.GlobalData.GameInstance && (Global.BaseCharacter =
+            UE.GameplayStatics.GetPlayerCharacter(GlobalData_1.GlobalData.World, 0)), Global.pMe
     }
     static set BaseCharacter(a) {
-        Global.pMe !== a && (!Global.pMe && a && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInitRole, ModelManager_1.ModelManager.CreatureModel.GetEntityById(a.GetEntityIdNoBlueprint())), Global.pMe = a)
+        Global.pMe !== a && (!Global.pMe && a && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInitRole,
+                ModelManager_1.ModelManager.CreatureModel.GetEntityById(a.GetEntityIdNoBlueprint())), Global
+            .pMe = a)
     }
     static get CharacterController() {
-        return Global.vMe && Global.vMe.IsValid() || GlobalData_1.GlobalData.GameInstance && (Global.vMe = UE.GameplayStatics.GetPlayerController(GlobalData_1.GlobalData.World, 0)), Global.vMe
+        return Global.vMe && Global.vMe.IsValid() || GlobalData_1.GlobalData.GameInstance && (Global.vMe = UE
+            .GameplayStatics.GetPlayerController(GlobalData_1.GlobalData.World, 0)), Global.vMe
     }
     static get CharacterCameraManager() {
-        return Global.MMe && Global.MMe.IsValid() || GlobalData_1.GlobalData.GameInstance && (Global.MMe = UE.GameplayStatics.GetPlayerCameraManager(GlobalData_1.GlobalData.World, 0)), Global.MMe
+        return Global.MMe && Global.MMe.IsValid() || GlobalData_1.GlobalData.GameInstance && (Global.MMe = UE
+            .GameplayStatics.GetPlayerCameraManager(GlobalData_1.GlobalData.World, 0)), Global.MMe
     }
     static get PawnOrSpectator() {
-        return Global.EMe && Global.MMe.IsValid() || GlobalData_1.GlobalData.GameInstance && (Global.EMe = UE.GameplayStatics.GetPlayerPawn(GlobalData_1.GlobalData.World, 0)), Global.EMe
+        return Global.EMe && Global.MMe.IsValid() || GlobalData_1.GlobalData.GameInstance && (Global.EMe = UE
+            .GameplayStatics.GetPlayerPawn(GlobalData_1.GlobalData.World, 0)), Global.EMe
     }
     static get WorldEntityHelper() {
         return Global.WorldEntityHelperInner
@@ -42,13 +48,23 @@ class Global {
         return a instanceof TsBaseCharacter_1.default && a.GetController() === this.vMe
     }
     static InitEvent() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, Global.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BeforeLoadMap, Global.SMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, Global.yMe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, Global.xie), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.BeforeLoadMap, Global.SMe), EventSystem_1.EventSystem.Add(EventDefine_1
+                .EEventName.AfterLoadMap, Global.yMe)
     }
-}(exports.Global = Global).pMe = void 0, Global.F1_ = void 0, Global.MMe = void 0, Global.EMe = void 0, Global.WorldEntityHelperInner = void 0, Global.xie = () => {
-    GlobalData_1.GlobalData.GameInstance && (Global.vMe = UE.GameplayStatics.GetPlayerController(GlobalData_1.GlobalData.World, 0), Global.BaseCharacter = UE.GameplayStatics.GetPlayerCharacter(GlobalData_1.GlobalData.World, 0), Global.MMe = UE.GameplayStatics.GetPlayerCameraManager(GlobalData_1.GlobalData.World, 0), Global.EMe = UE.GameplayStatics.GetPlayerPawn(GlobalData_1.GlobalData.World, 0))
-}, Global.SMe = () => {
-    Global.vMe = void 0, Global.BaseCharacter = void 0, Global.MMe = void 0, Global.EMe = void 0
-}, Global.yMe = () => {
-    Global.vMe = UE.GameplayStatics.GetPlayerController(GlobalData_1.GlobalData.World, 0), Global.MMe = UE.GameplayStatics.GetPlayerCameraManager(GlobalData_1.GlobalData.World, 0), Global.EMe = UE.GameplayStatics.GetPlayerPawn(GlobalData_1.GlobalData.World, 0)
-};
+}(exports.Global = Global)
+.pMe = void 0, Global.F1_ = void 0, Global.MMe = void 0, Global.EMe = void 0, Global.WorldEntityHelperInner = void 0,
+    Global.xie = () => {
+        GlobalData_1.GlobalData.GameInstance && (Global.vMe = UE.GameplayStatics.GetPlayerController(GlobalData_1
+            .GlobalData.World, 0), Global.BaseCharacter = UE.GameplayStatics.GetPlayerCharacter(GlobalData_1
+            .GlobalData.World, 0), Global.MMe = UE.GameplayStatics.GetPlayerCameraManager(GlobalData_1
+            .GlobalData.World, 0), Global.EMe = UE.GameplayStatics.GetPlayerPawn(GlobalData_1.GlobalData.World,
+            0))
+    }, Global.SMe = () => {
+        Global.vMe = void 0, Global.BaseCharacter = void 0, Global.MMe = void 0, Global.EMe = void 0
+    }, Global.yMe = () => {
+        Global.vMe = UE.GameplayStatics.GetPlayerController(GlobalData_1.GlobalData.World, 0), Global.MMe = UE
+            .GameplayStatics.GetPlayerCameraManager(GlobalData_1.GlobalData.World, 0), Global.EMe = UE.GameplayStatics
+            .GetPlayerPawn(GlobalData_1.GlobalData.World, 0)
+    };
 //# sourceMappingURL=Global.js.map

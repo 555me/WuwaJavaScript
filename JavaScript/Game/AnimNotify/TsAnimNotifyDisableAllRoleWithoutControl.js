@@ -14,7 +14,9 @@ class TsAnimNotifyDisableAllRoleWithoutControl extends TsAnimNotifyBase_1.defaul
     }
     K2_Notify(e, r) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !(!(e = e.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || (ControllerHolder_1.ControllerHolder.SceneTeamController.DisableAllRoleWithoutControl(void 0, void 0, this.是否播放特效), 0))
+        return e instanceof TsBaseCharacter_1.default && !(!(e = e.CharacterActorComponent)
+            ?.Valid || !e.IsAutonomousProxy || (ControllerHolder_1.ControllerHolder.SceneTeamController
+                .DisableAllRoleWithoutControl(void 0, void 0, this.是否播放特效), 0))
     }
     GetNotifyName() {
         return "下场所有前台不受控角色（开启特效时有延迟）"

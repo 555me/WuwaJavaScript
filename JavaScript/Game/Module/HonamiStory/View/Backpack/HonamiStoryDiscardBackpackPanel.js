@@ -21,7 +21,9 @@ class HonamiStoryDiscardBackpackPanel extends HonamiStoryBackpackPanelBase_1.Hon
         ]
     }
     OnStart() {
-        if (this._Cd.length = 0, this.GetItem(0)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!1), HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon()) {
+        if (this._Cd.length = 0, this.GetItem(0)
+            ?.SetUIActive(!1), this.GetItem(3)
+            ?.SetUIActive(!1), HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon()) {
             this._Cd.push({
                 NotActive: this.GetItem(4),
                 Active: this.GetItem(5)
@@ -34,20 +36,28 @@ class HonamiStoryDiscardBackpackPanel extends HonamiStoryBackpackPanelBase_1.Hon
     }
     OnDragBegin(t, e) {
         var i;
-        return !HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() || (i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(3)) && void 0 !== i.GetItemDataByInstanceId(e.GetIncId(), !1) || (this.GetItem(3)?.SetUIActive(!0), this.GetItem(0)?.SetUIActive(HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView())), !0
+        return !HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() || (i = ModelManager_1
+            .ModelManager.HonamiStoryModel.GetBackPackData(3)) && void 0 !== i.GetItemDataByInstanceId(e
+            .GetIncId(), !1) || (this.GetItem(3)
+            ?.SetUIActive(!0), this.GetItem(0)
+            ?.SetUIActive(HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView())), !0
     }
     OnDragEnd(t, e) {
         if (HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon()) {
             var i = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(3);
             if (!i || void 0 === i.GetItemDataByInstanceId(e.GetIncId(), !1)) {
                 for (const a of this._Cd) a.Active.SetUIActive(!1), a.NotActive.SetUIActive(!0);
-                this.GetItem(3)?.SetUIActive(!1), this.GetItem(0)?.SetUIActive(!1)
+                this.GetItem(3)
+                    ?.SetUIActive(!1), this.GetItem(0)
+                    ?.SetUIActive(!1)
             }
         }
     }
     OnHover(t, e) {
         t = this.cCd(t);
-        0 !== e.StartOperateBackpack.GetBackpackType() && 2 !== e.StartOperateBackpack.GetBackpackType() && t && this.uCd !== t && (this.uCd = t, this.uCd.Active.SetUIActive(!0), this.uCd.NotActive.SetUIActive(!1))
+        0 !== e.StartOperateBackpack.GetBackpackType() && 2 !== e.StartOperateBackpack.GetBackpackType() && t &&
+            this.uCd !== t && (this.uCd = t, this.uCd.Active.SetUIActive(!0), this.uCd.NotActive.SetUIActive(!
+                1))
     }
     OnHoverEnd() {
         this.uCd && (this.uCd.Active.SetUIActive(!1), this.uCd.NotActive.SetUIActive(!0), this.uCd = void 0)

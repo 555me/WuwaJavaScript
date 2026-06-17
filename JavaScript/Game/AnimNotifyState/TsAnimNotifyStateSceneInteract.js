@@ -13,7 +13,8 @@ const UE = require("ue"),
     MAX_ENABLE_TIME = 2e4;
 class TsAnimNotifyStateSceneInteract extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.SocketName = void 0, this.DataAssetRef = void 0, this.QualityRequire = 0, this.IgnoreCommonWeapon = !1, this.ShieldWaterMoveEffect = !1, this.HandleMap = new Map
+        super(...arguments), this.SocketName = void 0, this.DataAssetRef = void 0, this.QualityRequire = 0, this
+            .IgnoreCommonWeapon = !1, this.ShieldWaterMoveEffect = !1, this.HandleMap = new Map
     }
     Constructor() {
         this.HandleMap = new Map
@@ -26,15 +27,24 @@ class TsAnimNotifyStateSceneInteract extends UE.KuroAnimNotifyState {
             if (a || s) {
                 if (!ModelManager_1.ModelManager.SceneBattleInteractModel?.Open) return !1;
                 if (0 < this.QualityRequire) {
-                    s = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY);
+                    s = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction
+                        .IMAGEQUALITY);
                     if (!s || s < 3) return !1
                 }
-                s = ResourceSystem_1.ResourceSystem.Load(this.DataAssetRef.ToAssetPathName(), UE.BP_SceneBattleInteract_C);
+                s = ResourceSystem_1.ResourceSystem.Load(this.DataAssetRef.ToAssetPathName(), UE
+                    .BP_SceneBattleInteract_C);
                 if (!s) return !1;
                 var n = ModelManager_1.ModelManager.SceneBattleInteractModel.CreateSceneBattleInteract(s);
                 if (n) {
                     var o = n.Id;
-                    if (n.SetDispatchWeaponEventEnable(!0), n.SetUpdateLocationSocket(e, this.SocketName ?? FNameUtil_1.FNameUtil.EMPTY), n.SetEnable(!0, MAX_ENABLE_TIME), n.SetIgnoreCommonWeapon(this.IgnoreCommonWeapon), this.HandleMap.set(e, o), !a || 0 !== (e = s.EntityType) && 1 !== e || (o = r.CharacterActorComponent?.Entity)?.Valid && (1 === e ? (a = o.GetComponent(0)?.GetSummonerId()) && (s = ModelManager_1.ModelManager.CreatureModel.GetEntityId(a), n.BindEntityId(s)) : n.BindEntityId(o.Id)), this.ShieldWaterMoveEffect) {
+                    if (n.SetDispatchWeaponEventEnable(!0), n.SetUpdateLocationSocket(e, this.SocketName ??
+                            FNameUtil_1.FNameUtil.EMPTY), n.SetEnable(!0, MAX_ENABLE_TIME), n
+                        .SetIgnoreCommonWeapon(this.IgnoreCommonWeapon), this.HandleMap.set(e, o), !a || 0 !== (
+                            e = s.EntityType) && 1 !== e || (o = r.CharacterActorComponent?.Entity)
+                        ?.Valid && (1 === e ? (a = o.GetComponent(0)
+                            ?.GetSummonerId()) && (s = ModelManager_1.ModelManager.CreatureModel
+                            .GetEntityId(a), n.BindEntityId(s)) : n.BindEntityId(o.Id)), this
+                        .ShieldWaterMoveEffect) {
                         e = r.GetEntityNoBlueprint();
                         if (e?.Valid) {
                             a = e.GetComponent(221);
@@ -52,7 +62,8 @@ class TsAnimNotifyStateSceneInteract extends UE.KuroAnimNotifyState {
             var i = e.GetOwner(),
                 r = this.HandleMap.get(e);
             if (r) {
-                ModelManager_1.ModelManager.SceneBattleInteractModel?.Open && ModelManager_1.ModelManager.SceneBattleInteractModel.DestroySceneBattleInteract(r), this.HandleMap.delete(e);
+                ModelManager_1.ModelManager.SceneBattleInteractModel?.Open && ModelManager_1.ModelManager
+                    .SceneBattleInteractModel.DestroySceneBattleInteract(r), this.HandleMap.delete(e);
                 r = i instanceof TsBaseCharacter_1.default, e = i instanceof TsBaseVehicle_1.default;
                 if ((r || e) && this.ShieldWaterMoveEffect) {
                     r = i.GetEntityNoBlueprint();

@@ -23,13 +23,16 @@ class ActivityQuestTipsItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t, e)
     }
     SetContentByText(t) {
-        this.GetText(0).SetText(t)
+        this.GetText(0)
+            .SetText(t)
     }
     SetContentVisible(t) {
-        this.GetText(0).SetUIActive(t)
+        this.GetText(0)
+            .SetUIActive(t)
     }
     SetRewardButtonVisible(t) {
-        this.GetItem(1).SetUIActive(t)
+        this.GetItem(1)
+            .SetUIActive(t)
     }
     SetRewardButtonFunction(t) {
         this.Gke = t

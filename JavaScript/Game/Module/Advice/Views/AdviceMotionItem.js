@@ -12,12 +12,21 @@ const UE = require("ue"),
 class AdviceMotionItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.NHe = 0, this.kqe = () => {
-            ModelManager_1.ModelManager.AdviceModel.PreSelectMotionId = this.NHe, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClickAdviceMotion)
+            ModelManager_1.ModelManager.AdviceModel.PreSelectMotionId = this.NHe, EventSystem_1.EventSystem
+                .Emit(EventDefine_1.EEventName.OnClickAdviceMotion)
         }, this.x7e = () => {
             this.Oqe()
         }, this.Lke = () => {
             var e, t, i = this.NHe === ModelManager_1.ModelManager.AdviceModel.PreSelectMotionId;
-            return this.NHe === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ? !i : (e = ConfigManager_1.ConfigManager.MotionConfig.GetMotionRoleId(this.NHe), (e = 0 === (e = ModelManager_1.ModelManager.MotionModel.GetRoleMotionState(e, this.NHe)) || 1 === e) && (t = ConfigManager_1.ConfigManager.ComposeConfig.GetConditionInfo(ConfigManager_1.ConfigManager.MotionConfig.GetMotionConfig(this.NHe).CondGroupId), t = ConfigManager_1.ConfigManager.ComposeConfig.GetLocalText(t.HintText), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("UnlockCondition", t)), !i && !e)
+            return this.NHe === ConfigManager_1.ConfigManager.AdviceConfig
+            .GetAdviceMotionDefaultConfigId() ? !i : (e = ConfigManager_1.ConfigManager.MotionConfig
+                    .GetMotionRoleId(this.NHe), (e = 0 === (e = ModelManager_1.ModelManager.MotionModel
+                        .GetRoleMotionState(e, this.NHe)) || 1 === e) && (t = ConfigManager_1.ConfigManager
+                        .ComposeConfig.GetConditionInfo(ConfigManager_1.ConfigManager.MotionConfig
+                            .GetMotionConfig(this.NHe)
+                            .CondGroupId), t = ConfigManager_1.ConfigManager.ComposeConfig.GetLocalText(t
+                            .HintText), ControllerHolder_1.ControllerHolder.GenericPromptController
+                        .ShowPromptByCode("UnlockCondition", t)), !i && !e)
         }, this.CreateThenShowByActor(e.GetOwner())
     }
     OnRegisterComponent() {
@@ -34,7 +43,8 @@ class AdviceMotionItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e = this.GetExtendToggle(0);
-        e.CanExecuteChange.Unbind(), e.CanExecuteChange.Bind(this.Lke), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnClickAdviceMotion, this.x7e)
+        e.CanExecuteChange.Unbind(), e.CanExecuteChange.Bind(this.Lke), EventSystem_1.EventSystem.Add(
+            EventDefine_1.EEventName.OnClickAdviceMotion, this.x7e)
     }
     Update(e) {
         this.NHe = e, this.Og()
@@ -44,23 +54,39 @@ class AdviceMotionItem extends UiPanelBase_1.UiPanelBase {
     }
     P5e() {
         let e = "";
-        e = this.NHe === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ? ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSpecialParamsContent(this.NHe) : ConfigManager_1.ConfigManager.MotionConfig.GetMotionContent(this.NHe), this.GetText(1).SetText(e)
+        e = this.NHe === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ?
+            ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSpecialParamsContent(this.NHe) : ConfigManager_1
+            .ConfigManager.MotionConfig.GetMotionContent(this.NHe), this.GetText(1)
+            .SetText(e)
     }
     Aqe() {
         let e = "";
-        e = (this.NHe === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ? ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSpecialParams(this.NHe) : ConfigManager_1.ConfigManager.MotionConfig.GetMotionConfig(this.NHe)).MotionImg, this.SetTextureByPath(e, this.GetTexture(2))
+        e = (this.NHe === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ?
+                ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSpecialParams(this.NHe) : ConfigManager_1
+                .ConfigManager.MotionConfig.GetMotionConfig(this.NHe))
+            .MotionImg, this.SetTextureByPath(e, this.GetTexture(2))
     }
     rHe() {
         var e = this.NHe === ModelManager_1.ModelManager.AdviceModel.CurrentSelectMotionId;
-        this.GetItem(4).SetUIActive(e)
+        this.GetItem(4)
+            .SetUIActive(e)
     }
     Oqe() {
         var e = this.NHe === ModelManager_1.ModelManager.AdviceModel.PreSelectMotionId ? 1 : 0;
-        this.GetExtendToggle(0).ToggleState !== e && this.GetExtendToggle(0).SetToggleStateForce(e, !1)
+        this.GetExtendToggle(0)
+            .ToggleState !== e && this.GetExtendToggle(0)
+            .SetToggleStateForce(e, !1)
     }
     wke() {
         var e;
-        this.NHe === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ? (this.GetSprite(3).SetUIActive(!1), this.GetItem(5).SetUIActive(!1)) : (e = ConfigManager_1.ConfigManager.MotionConfig.GetMotionRoleId(this.NHe), e = 0 === (e = ModelManager_1.ModelManager.MotionModel.GetRoleMotionState(e, this.NHe)) || 1 === e, this.GetSprite(3).SetUIActive(e), this.GetItem(5).SetUIActive(e))
+        this.NHe === ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceMotionDefaultConfigId() ? (this
+            .GetSprite(3)
+            .SetUIActive(!1), this.GetItem(5)
+            .SetUIActive(!1)) : (e = ConfigManager_1.ConfigManager.MotionConfig.GetMotionRoleId(this.NHe),
+            e = 0 === (e = ModelManager_1.ModelManager.MotionModel.GetRoleMotionState(e, this.NHe)) || 1 ===
+            e, this.GetSprite(3)
+            .SetUIActive(e), this.GetItem(5)
+            .SetUIActive(e))
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnClickAdviceMotion, this.x7e)

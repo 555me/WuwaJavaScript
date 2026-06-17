@@ -12,10 +12,12 @@ class EntityLookAt {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityLookAt(t, i) {
-        return (i || new EntityLookAt).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityLookAt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityLookAt(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityLookAt).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityLookAt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class EntityLookAt {
     }
     pos(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     cameraMove() {
         var t = this.bb.__offset(this.bb_pos, 8);

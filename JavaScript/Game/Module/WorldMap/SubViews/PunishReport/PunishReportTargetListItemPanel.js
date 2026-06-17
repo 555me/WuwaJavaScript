@@ -20,10 +20,12 @@ class PunishReportTargetListItemPanel extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(t, e)
     }
     SetDescTxt(e) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
     SetNumTxt(e) {
-        this.GetText(3).SetText(e)
+        this.GetText(3)
+            .SetText(e)
     }
     SetState(e) {
         let t = "";

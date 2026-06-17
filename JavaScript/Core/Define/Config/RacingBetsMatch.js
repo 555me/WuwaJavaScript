@@ -20,10 +20,12 @@ class RacingBetsMatch {
         return GameUtils_1.GameUtils.ConvertToArray(this.groupmatchlistLength(), this.groupmatchlist, this)
     }
     get AdvancedDangoIdSourceGroupMatchList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.advanceddangoidsourcegroupmatchlistLength(), this.advanceddangoidsourcegroupmatchlist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.advanceddangoidsourcegroupmatchlistLength(), this
+            .advanceddangoidsourcegroupmatchlist, this)
     }
     get AdvancedDangoIdTargetGroupMatchList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.advanceddangoidtargetgroupmatchlistLength(), this.advanceddangoidtargetgroupmatchlist, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.advanceddangoidtargetgroupmatchlistLength(), this
+            .advanceddangoidtargetgroupmatchlist, this)
     }
     get FarewellMatchId() {
         return this.farewellmatchid()
@@ -32,7 +34,8 @@ class RacingBetsMatch {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsRacingBetsMatch(t, s) {
-        return (s || new RacingBetsMatch).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new RacingBetsMatch)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -45,7 +48,8 @@ class RacingBetsMatch {
     name(t) {
         var s = this.J7.__offset(this.z7, 8),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     GetGroupmatchlistAt(t) {
         return this.groupmatchlist(t)
@@ -60,7 +64,9 @@ class RacingBetsMatch {
     }
     groupmatchlistArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetAdvanceddangoidsourcegroupmatchlistAt(t) {
         return this.advanceddangoidsourcegroupmatchlist(t)
@@ -75,7 +81,9 @@ class RacingBetsMatch {
     }
     advanceddangoidsourcegroupmatchlistArray() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetAdvanceddangoidtargetgroupmatchlistAt(t) {
         return this.advanceddangoidtargetgroupmatchlist(t)
@@ -90,7 +98,9 @@ class RacingBetsMatch {
     }
     advanceddangoidtargetgroupmatchlistArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     farewellmatchid() {
         var t = this.J7.__offset(this.z7, 16);

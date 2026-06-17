@@ -7,18 +7,23 @@ const ModelManager_1 = require("../../../../../../Manager/ModelManager"),
     ExtraEffectBase_1 = require("./ExtraEffectBase");
 class AddBattleFlag extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.LNc = 1, this.KXo = [], this.wNc = [], this.OZc = void 0, this.God = !0, this.RNc = ""
+        super(...arguments), this.LNc = 1, this.KXo = [], this.wNc = [], this.OZc = void 0, this.God = !0, this
+            .RNc = ""
     }
     InitParameters(e) {
-        switch (this.LNc = Number(e.ExtraEffectParameters[0]), this.RNc = e.ExtraEffectParameters[2], this.LNc) {
+        switch (this.LNc = Number(e.ExtraEffectParameters[0]), this.RNc = e.ExtraEffectParameters[2], this
+            .LNc) {
             case 2:
-                this.KXo = e.ExtraEffectParameters[1].split("#").map(e => Number(e));
+                this.KXo = e.ExtraEffectParameters[1].split("#")
+                    .map(e => Number(e));
                 break;
             case 3:
-                this.wNc = e.ExtraEffectParameters[1].split("#").map(e => Number(e))
+                this.wNc = e.ExtraEffectParameters[1].split("#")
+                    .map(e => Number(e))
         }
         var t = e.ExtraEffectParameters[3];
-        t && (this.OZc = new Set(t.split("#").map(e => Number(e)))), this.God = 1 === Number(e.ExtraEffectParameters[4] ?? 1)
+        t && (this.OZc = new Set(t.split("#")
+            .map(e => Number(e)))), this.God = 1 === Number(e.ExtraEffectParameters[4] ?? 1)
     }
     OnExecute(e) {
         if (!e || this.God) return this.RNc
@@ -69,7 +74,8 @@ class AddBattleFlag extends ExtraEffectBase_1.BuffEffect {
             e = (this.Fod(e, t, !1, s), e.GetComponent(0)),
             a = e?.IsVision(),
             e = e?.GetSummonerId();
-        a && e && (a = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity) && this.Fod(a, t, !0, s), s.length
+        a && e && (a = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)
+            ?.Entity) && this.Fod(a, t, !0, s), s.length
     }
 }
 exports.AddBattleFlag = AddBattleFlag;

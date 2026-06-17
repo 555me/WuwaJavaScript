@@ -13,8 +13,10 @@ class LevelEventClaimLevelPlayReward extends LevelGeneralBase_1.LevelEventBase {
             if (r?.Valid) {
                 r = r.GetComponent(0);
                 let e = -1;
-                var a = ModelManager_1.ModelManager.CreatureModel.GetEntityOwner(ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId, r.GetPbDataId());
-                a && "LevelPlay" === a?.Type && (e = a.LevelPlayId), ControllerHolder_1.ControllerHolder.LevelPlayController.ReceiveReward(r.GetCreatureDataId(), e)
+                var a = ModelManager_1.ModelManager.CreatureModel.GetEntityOwner(ModelManager_1.ModelManager
+                    .GameModeModel.MapConfig.MapId, r.GetPbDataId());
+                a && "LevelPlay" === a?.Type && (e = a.LevelPlayId), ControllerHolder_1.ControllerHolder
+                    .LevelPlayController.ReceiveReward(r.GetCreatureDataId(), e)
             }
         }
     }

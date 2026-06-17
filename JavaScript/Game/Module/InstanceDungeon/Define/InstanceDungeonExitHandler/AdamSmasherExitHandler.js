@@ -13,9 +13,11 @@ class AdamSmasherExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDu
     HandleExit(e) {
         var r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(505);
         r.FunctionMap.set(2, () => {
-            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()
+            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController
+                .RestartInstanceDungeon()
         }), r.FunctionMap.set(1, () => {
-            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(CyberPunkDefine_1.ADAM_SMASHER_ENTRANCE_ID)
+            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(
+                CyberPunkDefine_1.ADAM_SMASHER_ENTRANCE_ID)
         }), r.FunctionMap.set(0, () => {
             e?.CancelBack?.()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)

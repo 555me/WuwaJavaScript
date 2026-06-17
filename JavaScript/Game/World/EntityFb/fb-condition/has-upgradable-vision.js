@@ -11,10 +11,12 @@ class HasUpgradableVision {
         return this.bb_pos = s, this.bb = i, this
     }
     static getRootAsHasUpgradableVision(s, i) {
-        return (i || new HasUpgradableVision).__init(s.readInt32(s.position()) + s.position(), s)
+        return (i || new HasUpgradableVision)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     static getSizePrefixedRootAsHasUpgradableVision(s, i) {
-        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HasUpgradableVision).__init(s.readInt32(s.position()) + s.position(), s)
+        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new HasUpgradableVision)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     type(s) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class HasUpgradableVision {
         return s.endObject()
     }
     static createHasUpgradableVision(s, i, a) {
-        return HasUpgradableVision.startHasUpgradableVision(s), HasUpgradableVision.addType(s, i), HasUpgradableVision.addOption(s, a), HasUpgradableVision.endHasUpgradableVision(s)
+        return HasUpgradableVision.startHasUpgradableVision(s), HasUpgradableVision.addType(s, i),
+            HasUpgradableVision.addOption(s, a), HasUpgradableVision.endHasUpgradableVision(s)
     }
 }
 exports.HasUpgradableVision = HasUpgradableVision;

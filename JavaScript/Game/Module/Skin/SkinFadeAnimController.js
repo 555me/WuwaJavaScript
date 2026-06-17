@@ -25,7 +25,9 @@ class SkinFadeAnimController {
     }
     ChangeModelState(e) {
         var i, l, n;
-        this.S6c !== e && (l = this.S6c, e = this.S6c = e, i = this.TsUiSceneRoleActor?.Model) && (l = fadeCurveMap.get(l)) && (n = l.get(e)) && (0 === n[0] ? UiModelUtil_1.UiModelUtil.ModelFadeIn(i, n[1]) : UiModelUtil_1.UiModelUtil.ModelFadeOut(i, n[1]))
+        this.S6c !== e && (l = this.S6c, e = this.S6c = e, i = this.TsUiSceneRoleActor?.Model) && (l = fadeCurveMap
+            .get(l)) && (n = l.get(e)) && (0 === n[0] ? UiModelUtil_1.UiModelUtil.ModelFadeIn(i, n[1]) :
+            UiModelUtil_1.UiModelUtil.ModelFadeOut(i, n[1]))
     }
 }
 exports.SkinFadeAnimController = SkinFadeAnimController;

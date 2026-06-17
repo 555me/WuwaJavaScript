@@ -47,7 +47,9 @@ class MonthCardRewardView extends UiViewBase_1.UiViewBase {
         this.Jkt = e[0].ItemId, this.Y2i = e[1], this.Og(), this.UiViewSequence.PlaySequence("Loop")
     }
     Og() {
-        ModelManager_1.ModelManager.MonthCardModel.CanShowDailyRewardView = !1, this.GetText(1).SetText(ModelManager_1.ModelManager.MonthCardModel.GetRemainDays().toString())
+        ModelManager_1.ModelManager.MonthCardModel.CanShowDailyRewardView = !1, this.GetText(1)
+            .SetText(ModelManager_1.ModelManager.MonthCardModel.GetRemainDays()
+                .toString())
     }
 }
 exports.MonthCardRewardView = MonthCardRewardView;

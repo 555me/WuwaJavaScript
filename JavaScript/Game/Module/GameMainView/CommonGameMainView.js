@@ -17,7 +17,9 @@ class CommonGameMainView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.OpenParam ? (this.ts1 = this.OpenParam, this.ts1.RegisterView(this), await this.ts1.BeforeStartAsync()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 10, "通用主界面需要构建代理类传入参数")
+        this.OpenParam ? (this.ts1 = this.OpenParam, this.ts1.RegisterView(this), await this.ts1
+            .BeforeStartAsync()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 10,
+            "通用主界面需要构建代理类传入参数")
     }
     OnStart() {
         this.ts1?.Start()
@@ -55,7 +57,8 @@ class CommonGameMainView extends UiTickViewBase_1.UiTickViewBase {
         return this.GetItem(0)
     }
     SetMaskItemActive(e) {
-        this.GetItem(1).SetUIActive(e)
+        this.GetItem(1)
+            .SetUIActive(e)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         return this.ts1?.GetGuideUiItemAndUiItemForShowEx(e)

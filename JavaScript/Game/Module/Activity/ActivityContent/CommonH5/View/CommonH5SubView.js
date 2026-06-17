@@ -32,11 +32,17 @@ class CommonH5SubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         var e = this.GetItem(0),
             i = this.ActivityBaseData,
             i = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(i.GetBgPrefabPath(), e),
-            e = (this.rcr = new UiSequencePlayer_1.UiSequencePlayer(i.GetComponentByClass(UE.UIItem.StaticClass())), this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), this.CommonInfoPanel.SetClickFunc(this.Jk_), this.CommonInfoPanel.SetShowReceivedCallBack(this.tmu), this.GetItem(1).GetOwner());
+            e = (this.rcr = new UiSequencePlayer_1.UiSequencePlayer(i.GetComponentByClass(UE.UIItem
+                .StaticClass())), this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1
+                .ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), this
+                .CommonInfoPanel.SetClickFunc(this.Jk_), this.CommonInfoPanel.SetShowReceivedCallBack(this.tmu),
+                this.GetItem(1)
+                .GetOwner());
         await this.CommonInfoPanel.CreateThenShowByActorAsync(e)
     }
     OnBeforeShow() {
-        this.BNe(), this.CommonInfoPanel.SetBtnText("Activity_Exploration_Go"), this.rcr.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise)
+        this.BNe(), this.CommonInfoPanel.SetBtnText("Activity_Exploration_Go"), this.rcr.PlaySequenceAsync(
+            "Start", new CustomPromise_1.CustomPromise)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonH5ActivityRedDot, this.AOe)

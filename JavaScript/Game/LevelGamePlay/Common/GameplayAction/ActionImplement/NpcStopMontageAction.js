@@ -12,11 +12,12 @@ class NpcStopMontageAction extends GameplayAction_1.GameplayAction {
     }
     OnExecuteAction() {
         var t, e = this.H4f;
-        e?.IsValid() && (t = this.sDe)?.IsInit && (t = t.Entity.GetComponent(51)) ? t.StopPerformMontage(2, {
-            Method: 0,
-            Montage: e,
-            BlendOutTime: this.rxr
-        }) : this.FinishExecute()
+        e?.IsValid() && (t = this.sDe)
+            ?.IsInit && (t = t.Entity.GetComponent(51)) ? t.StopPerformMontage(2, {
+                Method: 0,
+                Montage: e,
+                BlendOutTime: this.rxr
+            }) : this.FinishExecute()
     }
     OnInterruptAction() {}
 }

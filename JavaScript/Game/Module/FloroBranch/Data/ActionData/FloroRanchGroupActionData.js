@@ -34,7 +34,8 @@ class FloroRanchGroupActionData extends FloroRanchAsyncActionBase_1.FloroRanchAs
         this.aCu.length = 0
     }
     SetIgnoreCasterEntityAnim(t) {
-        for (const o of this.aCu) o instanceof FloroRanchActionBase_1.FloroRanchActionDataBase && o.SetIgnoreCasterEntityAnim(t)
+        for (const o of this.aCu) o instanceof FloroRanchActionBase_1.FloroRanchActionDataBase && o
+            .SetIgnoreCasterEntityAnim(t)
     }
 }
 exports.FloroRanchGroupActionData = FloroRanchGroupActionData;

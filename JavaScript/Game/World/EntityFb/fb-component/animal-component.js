@@ -12,10 +12,12 @@ class AnimalComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsAnimalComponent(t, i) {
-        return (i || new AnimalComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AnimalComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAnimalComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AnimalComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AnimalComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -39,7 +41,8 @@ class AnimalComponent {
     }
     specialAnimalConfigType() {
         var t = this.bb.__offset(this.bb_pos, 14);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_special_animal_config_js_1.UnionSpecialAnimalConfig.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_special_animal_config_js_1.UnionSpecialAnimalConfig
+            .NONE
     }
     specialAnimalConfig(t) {
         var i = this.bb.__offset(this.bb_pos, 16);
@@ -73,7 +76,10 @@ class AnimalComponent {
         return t.endObject()
     }
     static createAnimalComponent(t, i, n, a, e, s, o, l) {
-        return AnimalComponent.startAnimalComponent(t), AnimalComponent.addDisabled(t, i), AnimalComponent.addIsStare(t, n), AnimalComponent.addAnimalAttackRange(t, a), AnimalComponent.addMoveRange(t, e), AnimalComponent.addCanKillSelf(t, s), AnimalComponent.addSpecialAnimalConfigType(t, o), AnimalComponent.addSpecialAnimalConfig(t, l), AnimalComponent.endAnimalComponent(t)
+        return AnimalComponent.startAnimalComponent(t), AnimalComponent.addDisabled(t, i), AnimalComponent
+            .addIsStare(t, n), AnimalComponent.addAnimalAttackRange(t, a), AnimalComponent.addMoveRange(t, e),
+            AnimalComponent.addCanKillSelf(t, s), AnimalComponent.addSpecialAnimalConfigType(t, o), AnimalComponent
+            .addSpecialAnimalConfig(t, l), AnimalComponent.endAnimalComponent(t)
     }
 }
 exports.AnimalComponent = AnimalComponent;

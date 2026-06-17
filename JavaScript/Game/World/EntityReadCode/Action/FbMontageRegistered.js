@@ -14,7 +14,8 @@ class FbMontageRegistered {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get MontageId() {
-        return this.Rfh || (this.Rfh = !0, this.wfh = FbMontageId_1.FbMontageId.Create(this.FbDataInternal.montageId())), this.wfh
+        return this.Rfh || (this.Rfh = !0, this.wfh = FbMontageId_1.FbMontageId.Create(this.FbDataInternal
+            .montageId())), this.wfh
     }
 }
 exports.FbMontageRegistered = FbMontageRegistered;

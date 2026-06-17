@@ -19,25 +19,33 @@ class StarItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SetImgStarLoopItemActive(!1)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SetImgStarLoopItemActive(!
+            1)
     }
     SetActive(t) {
         this.RootItem.SetUIActive(t)
     }
     Refresh(t, e, i) {
-        this.SetImgStarOnActive(t.StarOnActive), this.SetImgStarOffActive(t.StarOffActive), this.SetImgStarNextActive(t.StarNextActive), this.SetImgStarLoopItemActive(t.StarLoopActive), t.PlayActivateSequence && this.PlayActiveSequence(), t.PlayLoopSequence && this.PlayAutoLoopSequence()
+        this.SetImgStarOnActive(t.StarOnActive), this.SetImgStarOffActive(t.StarOffActive), this
+            .SetImgStarNextActive(t.StarNextActive), this.SetImgStarLoopItemActive(t.StarLoopActive), t
+            .PlayActivateSequence && this.PlayActiveSequence(), t.PlayLoopSequence && this
+            .PlayAutoLoopSequence()
     }
     SetImgStarOnActive(t) {
-        this.GetItem(0).SetUIActive(t)
+        this.GetItem(0)
+            .SetUIActive(t)
     }
     SetImgStarOffActive(t) {
-        this.GetItem(1).SetUIActive(t)
+        this.GetItem(1)
+            .SetUIActive(t)
     }
     SetImgStarNextActive(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     SetImgStarLoopItemActive(t) {
-        this.GetItem(4).SetUIActive(t)
+        this.GetItem(4)
+            .SetUIActive(t)
     }
     PlayAutoLoopSequence() {
         this.SPe?.PlayLevelSequenceByName("AutoLoop")

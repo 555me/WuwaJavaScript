@@ -18,7 +18,9 @@ class DangoAbyssGoalItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, s, e) {
-        this.GetText(0).SetText(t.Title), this.GetText(1).SetText(t.Desc ?? "")
+        this.GetText(0)
+            .SetText(t.Title), this.GetText(1)
+            .SetText(t.Desc ?? "")
     }
 }
 exports.DangoAbyssGoalItem = DangoAbyssGoalItem;

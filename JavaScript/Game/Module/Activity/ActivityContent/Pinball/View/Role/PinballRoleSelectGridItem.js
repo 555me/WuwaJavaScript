@@ -19,7 +19,8 @@ class PinballRoleSelectGridItem extends PinballItemGridView_1.PinballItemGridVie
     }
     RefreshSelectedState(e) {
         var i = this.GridData.IsSelected ? 1 : 0;
-        this.GetItemToggle()?.SetToggleState(i, !1, !1, e)
+        this.GetItemToggle()
+            ?.SetToggleState(i, !1, !1, e)
     }
 }
 exports.PinballRoleSelectGridItem = PinballRoleSelectGridItem;

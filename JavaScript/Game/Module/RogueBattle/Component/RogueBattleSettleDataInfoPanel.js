@@ -29,13 +29,33 @@ class RogueBattleSettleDataInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeShow() {
-        this.GetText(0).SetText(this.ResultView.SMs.toString()), this.GetText(1).SetText(this.ResultView.zP1.toString()), this.GetText(2).SetText(this.ResultView.JP1.toString()), this.GetText(3).SetText(this.ResultView.ZP1.toString());
+        this.GetText(0)
+            .SetText(this.ResultView.SMs.toString()), this.GetText(1)
+            .SetText(this.ResultView.zP1.toString()), this.GetText(2)
+            .SetText(this.ResultView.JP1.toString()), this.GetText(3)
+            .SetText(this.ResultView.ZP1.toString());
         let t = 0,
             e = 0,
             i = 0,
             s = 0;
-        for (const E of this.ResultView.ex1) E.sps === BOSS_EVENT_TYPE && (t = E.m9n), E.sps === DIFFICULT_EVENT_TYPE && (e = E.m9n), E.sps === SIMPLE_EVENT_TYPE && (i = E.m9n), E.sps === RANDOM_EVENT_TYPE && (s = E.m9n);
-        this.GetText(4).SetText(t.toString()), this.GetText(5).SetText(e.toString()), this.GetText(6).SetText(i.toString()), this.GetText(7).SetText(s.toString()), this.GetText(8).SetText(this.ResultView.tx1.toString()), 0 === this.ResultView.tx1 && this.ResultView.ix1 ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "RogueRes_Settle_ItemMaxCount") : this.GetText(8).SetText(this.ResultView.tx1.toString()), 0 === this.ResultView.rx1 && this.ResultView.ox1 ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "RogueRes_Settle_ItemMaxCount") : this.GetText(9).SetText(this.ResultView.rx1.toString()), 0 === this.ResultView.nx1 && this.ResultView.sx1 ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RogueRes_Settle_ItemMaxCount") : this.GetText(10).SetText(this.ResultView.nx1.toString())
+        for (const E of this.ResultView.ex1) E.sps === BOSS_EVENT_TYPE && (t = E.m9n), E.sps ===
+            DIFFICULT_EVENT_TYPE && (e = E.m9n), E.sps === SIMPLE_EVENT_TYPE && (i = E.m9n), E.sps ===
+            RANDOM_EVENT_TYPE && (s = E.m9n);
+        this.GetText(4)
+            .SetText(t.toString()), this.GetText(5)
+            .SetText(e.toString()), this.GetText(6)
+            .SetText(i.toString()), this.GetText(7)
+            .SetText(s.toString()), this.GetText(8)
+            .SetText(this.ResultView.tx1.toString()), 0 === this.ResultView.tx1 && this.ResultView.ix1 ?
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "RogueRes_Settle_ItemMaxCount") : this.GetText(
+                8)
+            .SetText(this.ResultView.tx1.toString()), 0 === this.ResultView.rx1 && this.ResultView.ox1 ?
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "RogueRes_Settle_ItemMaxCount") : this.GetText(
+                9)
+            .SetText(this.ResultView.rx1.toString()), 0 === this.ResultView.nx1 && this.ResultView.sx1 ?
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RogueRes_Settle_ItemMaxCount") : this
+            .GetText(10)
+            .SetText(this.ResultView.nx1.toString())
     }
 }
 exports.RogueBattleSettleDataInfoPanel = RogueBattleSettleDataInfoPanel;

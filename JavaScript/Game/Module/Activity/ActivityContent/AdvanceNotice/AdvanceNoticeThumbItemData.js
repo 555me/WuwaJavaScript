@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.AdvanceNoticeThumbItemData = void 0;
 class AdvanceNoticeThumbItemData {
     constructor() {
-        this.TabId = 0, this.SubTabId = 0, this.NameTextId = "", this.BgTexturePath = "", this.ShowLine = !1, this.IsSelected = !1
+        this.TabId = 0, this.SubTabId = 0, this.NameTextId = "", this.BgTexturePath = "", this.ShowLine = !1, this
+            .IsSelected = !1
     }
 }
 exports.AdvanceNoticeThumbItemData = AdvanceNoticeThumbItemData;

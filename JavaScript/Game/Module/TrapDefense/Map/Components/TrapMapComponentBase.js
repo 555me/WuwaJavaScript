@@ -46,5 +46,6 @@ class TrapMapComponentBase {
     OnDisable() {}
     OnRemove() {}
     OnInit() {}
-}(exports.TrapMapComponentBase = TrapMapComponentBase)._Xe = 0;
+}(exports.TrapMapComponentBase = TrapMapComponentBase)
+._Xe = 0;
 //# sourceMappingURL=TrapMapComponentBase.js.map

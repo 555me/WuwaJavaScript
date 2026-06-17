@@ -10,9 +10,10 @@ const UE = require("ue"),
     CardElementItem_1 = require("../../Common/CardItem/Item/CardElementItem");
 class PhantomArenaRoleOverviewItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.OnRoleOverviewItemClick = void 0, this.aho = void 0, this.SequencePlayer = void 0, this.aFi = () => {
-            this.OnRoleOverviewItemClick?.()
-        }
+        super(...arguments), this.Data = void 0, this.OnRoleOverviewItemClick = void 0, this.aho = void 0, this
+            .SequencePlayer = void 0, this.aFi = () => {
+                this.OnRoleOverviewItemClick?.()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,11 +28,22 @@ class PhantomArenaRoleOverviewItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.aho = new CardElementItem_1.CardElementItem, await this.aho.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
+        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.aho =
+            new CardElementItem_1.CardElementItem, await this.aho.CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner())
     }
     Refresh(e) {
         var i;
-        (this.Data = e).CardRoleId <= 0 ? (this.GetItem(5).SetUIActive(!0), this.GetItem(1).SetUIActive(!1)) : (this.GetItem(5).SetUIActive(!1), this.GetItem(1).SetUIActive(!0), i = (e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleCardRole(e.CardRoleId)).RoleConfigId, i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i), this.SetTextureByPath(e.RolePreviewTexture, this.GetTexture(2)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Name), this.aho?.RefreshElement(i.ElementId))
+        (this.Data = e)
+        .CardRoleId <= 0 ? (this.GetItem(5)
+            .SetUIActive(!0), this.GetItem(1)
+            .SetUIActive(!1)) : (this.GetItem(5)
+            .SetUIActive(!1), this.GetItem(1)
+            .SetUIActive(!0), i = (e = ConfigManager_1.ConfigManager.PhantomArenaConfig
+                .GetPhantomBattleCardRole(e.CardRoleId))
+            .RoleConfigId, i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i), this
+            .SetTextureByPath(e.RolePreviewTexture, this.GetTexture(2)), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(3), i.Name), this.aho?.RefreshElement(i.ElementId))
     }
     PlaySelectAnim() {
         this.SequencePlayer?.PlayLevelSequenceByName("In")

@@ -32,7 +32,8 @@ class CharacterPreload {
         return GameUtils_1.GameUtils.ConvertToArray(this.materialsLength(), this.materials, this)
     }
     get AnimationBlueprints() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.animationblueprintsLength(), this.animationblueprints, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.animationblueprintsLength(), this.animationblueprints,
+            this)
     }
     get Others() {
         return GameUtils_1.GameUtils.ConvertToArray(this.othersLength(), this.others, this)
@@ -41,7 +42,8 @@ class CharacterPreload {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsCharacterPreload(t, s) {
-        return (s || new CharacterPreload).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new CharacterPreload)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -57,7 +59,8 @@ class CharacterPreload {
     actorclass(t, s) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     actorclassLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -69,7 +72,8 @@ class CharacterPreload {
     animations(t, s) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     animationsLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -81,7 +85,8 @@ class CharacterPreload {
     effects(t, s) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     effectsLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -93,7 +98,8 @@ class CharacterPreload {
     audios(t, s) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     audiosLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -105,7 +111,8 @@ class CharacterPreload {
     meshes(t, s) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     meshesLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -117,7 +124,8 @@ class CharacterPreload {
     materials(t, s) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     materialsLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -129,7 +137,8 @@ class CharacterPreload {
     animationblueprints(t, s) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     animationblueprintsLength() {
         var t = this.J7.__offset(this.z7, 20);
@@ -141,7 +150,8 @@ class CharacterPreload {
     others(t, s) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     othersLength() {
         var t = this.J7.__offset(this.z7, 22);

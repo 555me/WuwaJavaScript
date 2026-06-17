@@ -59,21 +59,27 @@ const MAINVIEW_HELPID = 103,
 class BusinessViewController {
     constructor() {
         this.Yzt = void 0, this.jio = void 0, this.tke = new ViewStateManager, this.SkipToBuild = () => {
-            var i = UiManager_1.UiManager.GetViewByName("MoonChasingMainView")?.OpenParam;
-            i.SkipTarget = 2, i.BuildingBackToBusiness = !0, UiManager_1.UiManager.NormalResetToView("MoonChasingMainView")
+            var i = UiManager_1.UiManager.GetViewByName("MoonChasingMainView")
+                ?.OpenParam;
+            i.SkipTarget = 2, i.BuildingBackToBusiness = !0, UiManager_1.UiManager.NormalResetToView(
+                "MoonChasingMainView")
         }, this.SkipToHelper = () => {
             ControllerHolder_1.ControllerHolder.MoonChasingController.OpenHelperView()
         }, this.JumpByConfigCondition = i => {
             i = ConfigManager_1.ConfigManager.BusinessConfig.GetDelegationConfig(i);
-            1 === i.JumpType ? this.Vpa(i.JumpParam) : 2 === i.JumpType ? this.Hpa(i.JumpParam) : 3 === i.JumpType ? this.jpa(i.JumpParam) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Moonfiesta_EntrustLock")
+            1 === i.JumpType ? this.Vpa(i.JumpParam) : 2 === i.JumpType ? this.Hpa(i.JumpParam) : 3 === i
+                .JumpType ? this.jpa(i.JumpParam) : ScrollingTipsController_1.ScrollingTipsController
+                .ShowTipsByTextId("Moonfiesta_EntrustLock")
         }, this.BackToLastState = () => {
             0 === this.tke.CurrentState ? this.Yzt.CloseMe() : this.tke.BackToLastState()
         }, this.OpenHelpView = () => {
-            1 === this.tke.CurrentState ? HelpController_1.HelpController.OpenHelpById(DELEGATE_HELPID) : HelpController_1.HelpController.OpenHelpById(MAINVIEW_HELPID)
+            1 === this.tke.CurrentState ? HelpController_1.HelpController.OpenHelpById(DELEGATE_HELPID) :
+                HelpController_1.HelpController.OpenHelpById(MAINVIEW_HELPID)
         }
     }
     lke() {
-        this.tke.RegisterViewState(0, void 0, this.Yzt.SkipToMainView), this.tke.RegisterViewState(1, void 0, this.Yzt.SkipToDelegationDetails)
+        this.tke.RegisterViewState(0, void 0, this.Yzt.SkipToMainView), this.tke.RegisterViewState(1, void 0, this
+            .Yzt.SkipToDelegationDetails)
     }
     RegisterView(i) {
         this.Yzt = i, this.jio = i.OpenParam, this.lke()

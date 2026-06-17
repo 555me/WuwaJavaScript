@@ -11,9 +11,13 @@ const UE = require("ue"),
 class DailyAdventureRewardItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Data = void 0, this.sOe = [], this.aOe = e => {
-            this.Data && (0 !== this.Data.RewardState ? (e = e.Data, ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.Item[0].ItemId)) : ActivityDailyAdventureController_1.ActivityDailyAdventureController.RequestPointReward(this.Data.RewardId))
+            this.Data && (0 !== this.Data.RewardState ? (e = e.Data, ControllerHolder_1.ControllerHolder
+                    .ItemController.OpenItemTipsByItemId(e.Item[0].ItemId)) :
+                ActivityDailyAdventureController_1.ActivityDailyAdventureController.RequestPointReward(
+                    this.Data.RewardId))
         }, this.hOe = () => {
-            this.Data && 0 === this.Data.RewardState && ActivityDailyAdventureController_1.ActivityDailyAdventureController.RequestPointReward(this.Data.RewardId)
+            this.Data && 0 === this.Data.RewardState && ActivityDailyAdventureController_1
+                .ActivityDailyAdventureController.RequestPointReward(this.Data.RewardId)
         }
     }
     OnRegisterComponent() {
@@ -33,7 +37,8 @@ class DailyAdventureRewardItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        for (const t of [3, 4]) e.push(this.rOe(this.GetItem(t).GetOwner()));
+        for (const t of [3, 4]) e.push(this.rOe(this.GetItem(t)
+            .GetOwner()));
         await Promise.all(e)
     }
     OnBeforeDestroy() {
@@ -45,7 +50,8 @@ class DailyAdventureRewardItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         this.Data = e;
-        var t = ConfigManager_1.ConfigManager.ActivityDailyAdventureConfig.GetDailyAdventurePointConfig(e.RewardId);
+        var t = ConfigManager_1.ConfigManager.ActivityDailyAdventureConfig.GetDailyAdventurePointConfig(e
+            .RewardId);
         if (t) {
             var i = this.lOe(t.Drop);
             for (let e = 0; e < this.sOe.length; e++) {
@@ -56,26 +62,45 @@ class DailyAdventureRewardItem extends UiPanelBase_1.UiPanelBase {
                     HasClaimed: 2 === this.Data.RewardState
                 }, a.Refresh(r, 0 === this.Data.RewardState, 1 === this.Data.RewardState)), a.SetActive(s)
             }
-            this.GetText(2).SetText(t.NeedPt.toString()), this._Oe(e.RewardState)
+            this.GetText(2)
+                .SetText(t.NeedPt.toString()), this._Oe(e.RewardState)
         }
     }
     _Oe(e) {
         switch (e) {
             case 1:
-                this.uOe(!1), this.GetText(5).ShowTextNew("Text_ActivityTaskOngoing_Text"), this.GetItem(1).SetUIActive(!0), this.GetItem(6).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetItem(8).SetUIActive(!1);
+                this.uOe(!1), this.GetText(5)
+                    .ShowTextNew("Text_ActivityTaskOngoing_Text"), this.GetItem(1)
+                    .SetUIActive(!0), this.GetItem(6)
+                    .SetUIActive(!1), this.GetItem(7)
+                    .SetUIActive(!1), this.GetItem(8)
+                    .SetUIActive(!1);
                 break;
             case 0:
-                this.uOe(!0), this.GetText(5).ShowTextNew("Text_ActivityTaskReceive_Text"), this.GetItem(1).SetUIActive(!1), this.GetItem(6).SetUIActive(!0), this.GetItem(7).SetUIActive(!0), this.GetItem(8).SetUIActive(!1);
+                this.uOe(!0), this.GetText(5)
+                    .ShowTextNew("Text_ActivityTaskReceive_Text"), this.GetItem(1)
+                    .SetUIActive(!1), this.GetItem(6)
+                    .SetUIActive(!0), this.GetItem(7)
+                    .SetUIActive(!0), this.GetItem(8)
+                    .SetUIActive(!1);
                 break;
             case 2:
-                this.uOe(!1), this.GetText(5).ShowTextNew("Text_ActivityTaskClaimed_Text"), this.GetItem(1).SetUIActive(!0), this.GetItem(6).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetItem(8).SetUIActive(!0)
+                this.uOe(!1), this.GetText(5)
+                    .ShowTextNew("Text_ActivityTaskClaimed_Text"), this.GetItem(1)
+                    .SetUIActive(!0), this.GetItem(6)
+                    .SetUIActive(!1), this.GetItem(7)
+                    .SetUIActive(!1), this.GetItem(8)
+                    .SetUIActive(!0)
         }
     }
     uOe(e) {
-        this.GetText(5).SetChangeColor(e, this.GetText(5).changeColor)
+        this.GetText(5)
+            .SetChangeColor(e, this.GetText(5)
+                .changeColor)
     }
     lOe(e) {
-        var e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)?.DropPreview,
+        var e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e)
+            ?.DropPreview,
             t = [];
         if (e)
             for (var [i, r] of e) {

@@ -21,19 +21,23 @@ class RoadBookConfig {
         return this.finalrewardid()
     }
     get VehicleClassificationName() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.vehicleclassificationnameLength(), this.vehicleclassificationnameKey, this.vehicleclassificationnameValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.vehicleclassificationnameLength(), this
+            .vehicleclassificationnameKey, this.vehicleclassificationnameValue, this)
     }
     vehicleclassificationnameKey(t) {
-        return this.vehicleclassificationname(t)?.key()
+        return this.vehicleclassificationname(t)
+            ?.key()
     }
     vehicleclassificationnameValue(t) {
-        return this.vehicleclassificationname(t)?.value()
+        return this.vehicleclassificationname(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRoadBookConfig(t, i) {
-        return (i || new RoadBookConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RoadBookConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     activityid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -56,7 +60,8 @@ class RoadBookConfig {
     }
     vehicleclassificationname(t, i) {
         var e = this.J7.__offset(this.z7, 12);
-        return e ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntString_1.DicIntString)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     vehicleclassificationnameLength() {
         var t = this.J7.__offset(this.z7, 12);

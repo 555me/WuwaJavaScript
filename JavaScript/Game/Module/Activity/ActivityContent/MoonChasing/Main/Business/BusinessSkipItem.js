@@ -10,7 +10,8 @@ const UE = require("ue"),
 class BusinessSkipItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.aOn = void 0, this.xAa = void 0, this.fsa = () => {
-            1 === this.xAa[0] ? this.aOn?.SkipToBuild() : 0 === this.xAa[0] && ControllerHolder_1.ControllerHolder.MoonChasingController.OpenTaskView(2, this.xAa[1])
+            1 === this.xAa[0] ? this.aOn?.SkipToBuild() : 0 === this.xAa[0] && ControllerHolder_1
+                .ControllerHolder.MoonChasingController.OpenTaskView(2, this.xAa[1])
         }
     }
     OnRegisterComponent() {
@@ -29,7 +30,8 @@ class BusinessSkipItem extends UiPanelBase_1.UiPanelBase {
         var i = ModelManager_1.ModelManager.MoonChasingModel.GetFirstUnlockData();
         if (i) {
             let e = "";
-            1 === (this.xAa = i)[0] ? e = "Moonfiesta_PartnerTip2" : 0 === i[0] && (e = "Moonfiesta_PartnerTip1"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)
+            1 === (this.xAa = i)[0] ? e = "Moonfiesta_PartnerTip2" : 0 === i[0] && (e =
+                "Moonfiesta_PartnerTip1"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)
         }
     }
 }

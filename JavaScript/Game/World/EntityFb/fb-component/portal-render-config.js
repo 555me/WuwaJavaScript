@@ -14,14 +14,17 @@ class PortalRenderConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPortalRenderConfig(t, e) {
-        return (e || new PortalRenderConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PortalRenderConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPortalRenderConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PortalRenderConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PortalRenderConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     viewDistanceType() {
         var t = this.bb.__offset(this.bb_pos, 4);
-        return t ? this.bb.readUint8(this.bb_pos + t) : union_portal_view_distance_config_js_1.UnionPortalViewDistanceConfig.NONE
+        return t ? this.bb.readUint8(this.bb_pos + t) : union_portal_view_distance_config_js_1
+            .UnionPortalViewDistanceConfig.NONE
     }
     viewDistance(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -29,7 +32,8 @@ class PortalRenderConfig {
     }
     forceRenderActors(t, e) {
         var r = this.bb.__offset(this.bb_pos, 8);
-        return r ? (e || new actor_ref_js_1.ActorRef).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new actor_ref_js_1.ActorRef)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     forceRenderActorsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -37,7 +41,8 @@ class PortalRenderConfig {
     }
     setRenderFlags(t, e) {
         var r = this.bb.__offset(this.bb_pos, 10);
-        return r ? (e || new render_flag_js_1.RenderFlag).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new render_flag_js_1.RenderFlag)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     setRenderFlagsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -78,7 +83,9 @@ class PortalRenderConfig {
         return t.endObject()
     }
     static createPortalRenderConfig(t, e, r, i, s) {
-        return PortalRenderConfig.startPortalRenderConfig(t), PortalRenderConfig.addViewDistanceType(t, e), PortalRenderConfig.addViewDistance(t, r), PortalRenderConfig.addForceRenderActors(t, i), PortalRenderConfig.addSetRenderFlags(t, s), PortalRenderConfig.endPortalRenderConfig(t)
+        return PortalRenderConfig.startPortalRenderConfig(t), PortalRenderConfig.addViewDistanceType(t, e),
+            PortalRenderConfig.addViewDistance(t, r), PortalRenderConfig.addForceRenderActors(t, i),
+            PortalRenderConfig.addSetRenderFlags(t, s), PortalRenderConfig.endPortalRenderConfig(t)
     }
 }
 exports.PortalRenderConfig = PortalRenderConfig;

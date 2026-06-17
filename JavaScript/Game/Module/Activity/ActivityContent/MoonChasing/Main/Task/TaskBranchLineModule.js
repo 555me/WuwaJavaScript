@@ -20,7 +20,10 @@ class BranchLineItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.TAn = () => {
             var e = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Pe.TaskId);
-            0 === e ? this.jpa(this.Pe.JumpBuildingId) : 1 === e ? ControllerHolder_1.ControllerHolder.QuestNewController.TryTrackAndOpenWorldMap(this.Pe.TaskId) : 2 === e && UiManager_1.UiManager.OpenView("QuestView", this.Pe.TaskId), ModelManager_1.ModelManager.MoonChasingModel.ReadQuestIdUnlockFlag(this.Pe.TaskId) && this.BNe()
+            0 === e ? this.jpa(this.Pe.JumpBuildingId) : 1 === e ? ControllerHolder_1.ControllerHolder
+                .QuestNewController.TryTrackAndOpenWorldMap(this.Pe.TaskId) : 2 === e && UiManager_1
+                .UiManager.OpenView("QuestView", this.Pe.TaskId), ModelManager_1.ModelManager
+                .MoonChasingModel.ReadQuestIdUnlockFlag(this.Pe.TaskId) && this.BNe()
         }
     }
     OnRegisterComponent() {
@@ -39,7 +42,9 @@ class BranchLineItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.BNe()
     }
     jpa(e) {
-        if (3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Pe.TaskId)) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MoonChasingTaskJumpToBuildingFinish");
+        if (3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Pe.TaskId))
+            ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(
+                "MoonChasingTaskJumpToBuildingFinish");
         else if (e <= 0) {
             const r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(204);
             void ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(r)
@@ -58,7 +63,11 @@ class BranchLineItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     _Oe() {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.Pe.TaskId);
-        this.GetItem(2).SetUIActive(0 === e), 0 === e ? this.GetTexture(5).SetColor(UE.Color.FromHex("#8C836DFF")) : this.GetTexture(5).SetColor(UE.Color.FromHex("#FFFFFFFF")), this.GetItem(1).SetUIActive(3 === e)
+        this.GetItem(2)
+            .SetUIActive(0 === e), 0 === e ? this.GetTexture(5)
+            .SetColor(UE.Color.FromHex("#8C836DFF")) : this.GetTexture(5)
+            .SetColor(UE.Color.FromHex("#FFFFFFFF")), this.GetItem(1)
+            .SetUIActive(3 === e)
     }
     Aqe() {
         var e = ConfigManager_1.ConfigManager.BusinessConfig.GetEntrustRoleById(this.Pe.AssociateRole);
@@ -66,7 +75,9 @@ class BranchLineItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     BNe() {
         var e;
-        this.Pe && (e = ModelManager_1.ModelManager.MoonChasingModel.CheckQuestIdRedDotState(this.Pe.TaskId), this.GetItem(4).SetUIActive(e))
+        this.Pe && (e = ModelManager_1.ModelManager.MoonChasingModel.CheckQuestIdRedDotState(this.Pe.TaskId),
+            this.GetItem(4)
+            .SetUIActive(e))
     }
     Refresh(e, i, r) {
         this.Pe = e, this._Oe(), this.Aqe(), this.P5e(), this.BNe()
@@ -77,7 +88,8 @@ class BranchLineItem extends GridProxyAbstract_1.GridProxyAbstract {
 }
 class TaskBranchLineModule extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.qUt = void 0, this.Jva = 0, this.tue = [], this.Lbt = !0, this.DAn = () => new BranchLineItem
+        super(...arguments), this.qUt = void 0, this.Jva = 0, this.tue = [], this.Lbt = !0, this.DAn = () =>
+            new BranchLineItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -86,17 +98,21 @@ class TaskBranchLineModule extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.qUt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.DAn, this.GetItem(1).GetOwner());
+        this.qUt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.DAn,
+            this.GetItem(1)
+            .GetOwner());
         var e = ConfigManager_1.ConfigManager.TaskConfig.GetAllBranchLineTask();
         this.tue = [...e], await this.qUt.RefreshByDataAsync(this.tue.sort((e, i) => {
             var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e.TaskId),
                 t = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i.TaskId);
-            return 2 === r && 2 !== t ? -1 : 2 !== r && 2 === t ? 1 : 0 === r && 0 !== t ? -1 : 0 !== r && 0 === t ? 1 : e.TaskId - i.TaskId
+            return 2 === r && 2 !== t ? -1 : 2 !== r && 2 === t ? 1 : 0 === r && 0 !== t ? -1 :
+                0 !== r && 0 === t ? 1 : e.TaskId - i.TaskId
         }))
     }
     OnBeforeShow() {
         this.qUt.BindLateUpdate(e => {
-            this.Lbt ? this.Lbt = !1 : (0 !== this.Jva && this.qUt.ScrollToLeft(this.Jva), this.qUt.UnBindLateUpdate())
+            this.Lbt ? this.Lbt = !1 : (0 !== this.Jva && this.qUt.ScrollToLeft(this.Jva), this.qUt
+                .UnBindLateUpdate())
         })
     }
     SetSelectTaskId(e) {
@@ -108,7 +124,8 @@ class TaskBranchLineModule extends UiPanelBase_1.UiPanelBase {
             if (1 < e.length) {
                 let e = -1;
                 var r, t;
-                for ([r, t] of ConfigManager_1.ConfigManager.TaskConfig.GetAllBranchLineTask().entries())
+                for ([r, t] of ConfigManager_1.ConfigManager.TaskConfig.GetAllBranchLineTask()
+                    .entries())
                     if (1 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t.TaskId)) {
                         e = r;
                         break

@@ -19,7 +19,8 @@ class ItemTipsCharacterComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubC
         ]
     }
     OnStart() {
-        this.GetItem(3).SetUIActive(!1)
+        this.GetItem(3)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.Pe && (this.Pe = void 0, ModelManager_1.ModelManager.ItemTipsModel.SetCurrentItemTipsData(void 0))
@@ -29,7 +30,9 @@ class ItemTipsCharacterComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubC
             this.Pe = i, ModelManager_1.ModelManager.ItemTipsModel.SetCurrentItemTipsData(i);
             var e = i.GetElementConfig(),
                 t = this.GetTexture(1);
-            this.SetElementIcon(e.Icon, t, e.Id), t.SetColor(UE.Color.FromHex(e.ElementColor)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.GetRoleIntroduction())
+            this.SetElementIcon(e.Icon, t, e.Id), t.SetColor(UE.Color.FromHex(e.ElementColor)), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+                    .GetText(2), i.GetRoleIntroduction())
         };
         this.InAsyncLoading() ? this.OperationMap.set("Refresh", e) : e()
     }

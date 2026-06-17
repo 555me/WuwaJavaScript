@@ -12,10 +12,12 @@ class TargetGearGroupComponent {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsTargetGearGroupComponent(t, r) {
-        return (r || new TargetGearGroupComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new TargetGearGroupComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTargetGearGroupComponent(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new TargetGearGroupComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new TargetGearGroupComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -27,7 +29,8 @@ class TargetGearGroupComponent {
     }
     groupConfigs(t, r) {
         var e = this.bb.__offset(this.bb_pos, 8);
-        return e ? (r || new target_gear_group_config_js_1.TargetGearGroupConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (r || new target_gear_group_config_js_1.TargetGearGroupConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     groupConfigsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -57,7 +60,9 @@ class TargetGearGroupComponent {
         return t.endObject()
     }
     static createTargetGearGroupComponent(t, r, e, o) {
-        return TargetGearGroupComponent.startTargetGearGroupComponent(t), TargetGearGroupComponent.addDisabled(t, r), TargetGearGroupComponent.addType(t, e), TargetGearGroupComponent.addGroupConfigs(t, o), TargetGearGroupComponent.endTargetGearGroupComponent(t)
+        return TargetGearGroupComponent.startTargetGearGroupComponent(t), TargetGearGroupComponent.addDisabled(t,
+            r), TargetGearGroupComponent.addType(t, e), TargetGearGroupComponent.addGroupConfigs(t, o),
+            TargetGearGroupComponent.endTargetGearGroupComponent(t)
     }
 }
 exports.TargetGearGroupComponent = TargetGearGroupComponent;

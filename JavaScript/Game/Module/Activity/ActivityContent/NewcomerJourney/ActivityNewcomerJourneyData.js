@@ -21,13 +21,15 @@ class ActivityNewcomerJourneyData extends ActivityData_1.ActivityBaseData {
                     i = (e.TaskDataList = r, e.ChapterId = o.s5n, e.Data = o, this.QMd.set(o.s5n, e), new Map);
                 for (const a of o.vlu) {
                     var n = new NewcomerJourneyDefine_1.NewcomerJourneyTaskData(a.s5n);
-                    n.Config = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetTaskById(a.s5n), n.TaskData = a, n.ChapterId = o.s5n, r.push(n), i.set(a.s5n, n)
+                    n.Config = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetTaskById(a.s5n), n
+                        .TaskData = a, n.ChapterId = o.s5n, r.push(n), i.set(a.s5n, n)
                 }
                 e.TaskDataMap = i;
                 e = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(o.s5n);
                 e && 0 < e.Roles.length && (this.ChooseRoleChapterId = e.Id)
             }
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Id)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id),
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Id)
         }
     }
     GetExDataRedPointShowState() {
@@ -52,7 +54,8 @@ class ActivityNewcomerJourneyData extends ActivityData_1.ActivityBaseData {
     GetPreviewCharacterList() {
         if (!this.iF0 || this.iF0.length <= 0) {
             this.iF0 = [];
-            var t = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(this.ChooseRoleChapterId);
+            var t = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(this
+                .ChooseRoleChapterId);
             if (t && 0 < t.Roles.length)
                 for (const r of t.Roles) {
                     var e = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetRoleById(r);
@@ -63,11 +66,15 @@ class ActivityNewcomerJourneyData extends ActivityData_1.ActivityBaseData {
     }
     GetCanGetCharacter() {
         var t, e, r = this.QMd.get(this.ChooseRoleChapterId);
-        return !!r && (t = this.GetChapterCompleteNum(this.ChooseRoleChapterId), void 0 !== (e = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(this.ChooseRoleChapterId))) && e.RewardUnlockCount <= t && !r.Data.xP0
+        return !!r && (t = this.GetChapterCompleteNum(this.ChooseRoleChapterId), void 0 !== (e = ConfigManager_1
+                .ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(this.ChooseRoleChapterId))) && e
+            .RewardUnlockCount <= t && !r.Data.xP0
     }
     GetChapterCanGetReward(t) {
         var e, r, i = this.QMd.get(t);
-        return !!i && (e = this.GetChapterCompleteNum(t), void 0 !== (r = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(t))) && r.RewardUnlockCount <= e && !i.Data.BP0 && !this.GetChapterIsLock(t)
+        return !!i && (e = this.GetChapterCompleteNum(t), void 0 !== (r = ConfigManager_1.ConfigManager
+                .ActivityNewcomerJourneyConfig.GetChapterById(t))) && r.RewardUnlockCount <= e && !i.Data.BP0 &&
+            !this.GetChapterIsLock(t)
     }
     GetChapterRewardHasGet(t) {
         t = this.QMd.get(t);
@@ -130,7 +137,9 @@ class ActivityNewcomerJourneyData extends ActivityData_1.ActivityBaseData {
     }
     GetChapterCompleteNum(t) {
         var e = this.QMd.get(t);
-        return e && e.Data.vlu && !this.GetChapterIsLock(t) ? e.Data.vlu.filter(t => t.H6n >= Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish).length : 0
+        return e && e.Data.vlu && !this.GetChapterIsLock(t) ? e.Data.vlu.filter(t => t.H6n >= Protocol_1.Aki
+                .Protocol.Bwu.Proto_ConditionTaskFinish)
+            .length : 0
     }
     GetChapterTaskAllComplete(t) {
         var e = this.GetChapterCompleteNum(t),

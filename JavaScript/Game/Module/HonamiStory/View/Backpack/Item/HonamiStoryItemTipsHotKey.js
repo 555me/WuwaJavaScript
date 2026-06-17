@@ -14,7 +14,8 @@ class HonamiStoryItemTipsHotKey extends UiPanelBase_1.UiPanelBase {
     }
     SetAutoLocation(e) {
         var t = LguiUtil_1.LguiUtil.GetAdaptiveTipsPosition(e, this.RootItem),
-            i = this.GetItem(1).Width,
+            i = this.GetItem(1)
+            .Width,
             e = e.Height > e.Width ? -e.Width / 2 : -e.Height / 2,
             i = (t.X = t.X + i, t.Z = t.Z + e, t.ToUeVectorOld());
         this.RootItem.SetUIWorldLocation(i)

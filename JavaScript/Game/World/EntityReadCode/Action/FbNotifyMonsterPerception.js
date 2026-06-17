@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionBattleStatePerceptionBehaviorHelper_1 = require("./UnionBattleStatePerceptionBehaviorHelper");
 class FbNotifyMonsterPerception {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.V1h = !1, this.j1h = void 0, this.Ivh = !1, this.Tvh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.V1h = !1, this.j1h = void 0, this.Ivh = !1,
+            this.Tvh = void 0
     }
     static Create(t) {
         if (t) return new FbNotifyMonsterPerception(t)
@@ -24,7 +25,12 @@ class FbNotifyMonsterPerception {
     }
     get PerceptionBehaviorOption() {
         var t, e;
-        return !this.Ivh && (this.Ivh = !0, t = this.FbDataInternal.perceptionBehaviorOptionType(), e = UnionBattleStatePerceptionBehaviorHelper_1.UnionBattleStatePerceptionBehaviorHelper.GetUnionBattleStatePerceptionBehaviorObject(t)) && (this.Tvh = UnionBattleStatePerceptionBehaviorHelper_1.UnionBattleStatePerceptionBehaviorHelper.ReadUnionBattleStatePerceptionBehavior(t, this.FbDataInternal.perceptionBehaviorOption(e))), this.Tvh
+        return !this.Ivh && (this.Ivh = !0, t = this.FbDataInternal.perceptionBehaviorOptionType(), e =
+                UnionBattleStatePerceptionBehaviorHelper_1.UnionBattleStatePerceptionBehaviorHelper
+                .GetUnionBattleStatePerceptionBehaviorObject(t)) && (this.Tvh =
+                UnionBattleStatePerceptionBehaviorHelper_1.UnionBattleStatePerceptionBehaviorHelper
+                .ReadUnionBattleStatePerceptionBehavior(t, this.FbDataInternal.perceptionBehaviorOption(e))), this
+            .Tvh
     }
 }
 exports.FbNotifyMonsterPerception = FbNotifyMonsterPerception;

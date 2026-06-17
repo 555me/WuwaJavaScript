@@ -30,7 +30,8 @@ class PinballMainRootView extends PinballMainRootViewBase_1.PinballMainRootViewB
         }, this.SetViewHelpBtnActive = t => {
             this.lqe.SetHelpBtnActive(t)
         }, this.B6e = () => {
-            this.ViewModel.GetOverrideCloseFunc()?.()
+            this.ViewModel.GetOverrideCloseFunc()
+                ?.()
         }
     }
     OnRegisterDefaultChildView() {
@@ -41,11 +42,18 @@ class PinballMainRootView extends PinballMainRootViewBase_1.PinballMainRootViewB
         this.ContentItem = this.GetItem(1)
     }
     OnRegisterViewData() {
-        this.ViewModel = new PinballMainViewModel_1.PinballMainViewModel, this.ViewModel.ChangePlanetTexture = this.ChangePlanetTexture, this.ViewModel.ChangePlanetMaskTexture = this.ChangePlanetMaskTexture, this.ViewModel.ChangePlanetSwitchTexture = this.ChangePlanetSwitchTexture, this.ViewModel.SetViewTitle = this.SetViewTitle, this.ViewModel.SetViewIcon = this.SetViewIcon, this.ViewModel.SetViewHelpId = this.SetViewHelpId, this.ViewModel.SetViewHelpBtnActive = this.SetViewHelpBtnActive
+        this.ViewModel = new PinballMainViewModel_1.PinballMainViewModel, this.ViewModel.ChangePlanetTexture =
+            this.ChangePlanetTexture, this.ViewModel.ChangePlanetMaskTexture = this.ChangePlanetMaskTexture,
+            this.ViewModel.ChangePlanetSwitchTexture = this.ChangePlanetSwitchTexture, this.ViewModel
+            .SetViewTitle = this.SetViewTitle, this.ViewModel.SetViewIcon = this.SetViewIcon, this.ViewModel
+            .SetViewHelpId = this.SetViewHelpId, this.ViewModel.SetViewHelpBtnActive = this.SetViewHelpBtnActive
     }
     A6C(t) {
         var e, i, s;
-        t.LevelId && (t = t.LevelId, e = (s = ModelManager_1.ModelManager.PinballModel.ActivityData).GetChapterIdByLevel(t), e = s.GetChapterData(e), i = s.GetLevelData(t), s = s.GetLevelDataListInChapter(t), i && this.ViewModel.SetSelectLevelData(i), e && this.ViewModel.SetChapterData(e), 0 < s.length) && this.ViewModel.SetLevelDataList(s)
+        t.LevelId && (t = t.LevelId, e = (s = ModelManager_1.ModelManager.PinballModel.ActivityData)
+            .GetChapterIdByLevel(t), e = s.GetChapterData(e), i = s.GetLevelData(t), s = s
+            .GetLevelDataListInChapter(t), i && this.ViewModel.SetSelectLevelData(i), e && this.ViewModel
+            .SetChapterData(e), 0 < s.length) && this.ViewModel.SetLevelDataList(s)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -56,7 +64,9 @@ class PinballMainRootView extends PinballMainRootViewBase_1.PinballMainRootViewB
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(this.B6e), await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        await super.OnBeforeStartAsync(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe
+            .SetCloseCallBack(this.B6e), await this.lqe.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner())
     }
     OnStart() {
         this._rm()
@@ -67,7 +77,9 @@ class PinballMainRootView extends PinballMainRootViewBase_1.PinballMainRootViewB
     }
     _rm() {
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.CheckInPinballBattleDungeon() && await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
+            ActivityControllerHolder_1.ActivityControllerHolder.PinballController
+                ?.CheckInPinballBattleDungeon() && await ControllerHolder_1.ControllerHolder
+                .InstanceDungeonEntranceController.LeaveInstanceDungeon()
         })
     }
 }

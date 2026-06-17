@@ -4,12 +4,14 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.SimplePreemptiveFrameQueue = void 0;
 class SimplePreemptiveFrameQueue {
     constructor(s, t = 0) {
-        this.PerFrameTaskLimit = s, this.ExecuteFrameInterval = t, this.Tasks = [], this.dlh = void 0, this.Clh = 0, this.EnableFlush = !1, this.m8_ = 0, this.m8_ = this.ExecuteFrameInterval
+        this.PerFrameTaskLimit = s, this.ExecuteFrameInterval = t, this.Tasks = [], this.dlh = void 0, this.Clh = 0,
+            this.EnableFlush = !1, this.m8_ = 0, this.m8_ = this.ExecuteFrameInterval
     }
     AddTask(s) {
         let t = 0;
         for (; t < this.Tasks.length && this.Tasks[t].Priority < s.Priority;) t++;
-        this.Tasks.splice(t, 0, s), this.IsTaskComplete() && !this.OnExecutionInterval && (this.m8_ = this.ExecuteFrameInterval)
+        this.Tasks.splice(t, 0, s), this.IsTaskComplete() && !this.OnExecutionInterval && (this.m8_ = this
+            .ExecuteFrameInterval)
     }
     CancelTask(t) {
         var s = this.Tasks.findIndex(s => s === t); - 1 < s && (t.Cancel?.(), this.Tasks.splice(s, 1))

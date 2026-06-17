@@ -20,8 +20,11 @@ class FbCombinationTriggerShape {
             if (e)
                 for (let i = 0; i < e; ++i) {
                     var t = this.FbDataInternal.combinationShapesType(i),
-                        r = UnionCombinationTriggerShapeHelper_1.UnionCombinationTriggerShapeHelper.GetUnionCombinationTriggerShapeObject(t);
-                    r && void 0 !== (t = UnionCombinationTriggerShapeHelper_1.UnionCombinationTriggerShapeHelper.ReadUnionCombinationTriggerShape(t, this.FbDataInternal.combinationShapes(i, r))) && this.Lc1.push(t)
+                        r = UnionCombinationTriggerShapeHelper_1.UnionCombinationTriggerShapeHelper
+                        .GetUnionCombinationTriggerShapeObject(t);
+                    r && void 0 !== (t = UnionCombinationTriggerShapeHelper_1.UnionCombinationTriggerShapeHelper
+                            .ReadUnionCombinationTriggerShape(t, this.FbDataInternal.combinationShapes(i, r))) &&
+                        this.Lc1.push(t)
                 }
         }
         return this.Lc1

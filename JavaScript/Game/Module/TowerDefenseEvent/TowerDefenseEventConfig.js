@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.TowerDefenseEventConfig = void 0;
-const SimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId_1 = require("../../../Core/Define/ConfigQuery/SimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId"),
+const SimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId_1 = require(
+        "../../../Core/Define/ConfigQuery/SimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId"),
     TrapDefenseBuildingById_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseBuildingById"),
     TrapDefenseBuildingTypeById_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseBuildingTypeById"),
     TrapDefenseDeathrattleById_1 = require("../../../Core/Define/ConfigQuery/TrapDefenseDeathrattleById"),
@@ -30,7 +31,8 @@ class TowerDefenseEventConfig {
         if (o) {
             var f = TrapDefenseBuildingById_1.configTrapDefenseBuildingById.GetConfig(t.ConfigId);
             if (!f) return "陷阱配置不存在";
-            if (t.TrapId = f.BuildingType, t.BranchId = f.Branch, t.DefaultCost = f.ConstructDefaultCost, !e.IsValid() || r) {
+            if (t.TrapId = f.BuildingType, t.BranchId = f.Branch, t.DefaultCost = f.ConstructDefaultCost, !e
+                .IsValid() || r) {
                 r = f.SimpleCombatSubtypeIds;
                 if (t.Level < 1 || t.Level > r.length) return "陷阱等级不合法";
                 t.SubTypeId = r[t.Level - 1]
@@ -46,7 +48,8 @@ class TowerDefenseEventConfig {
             if (r.DeathType = f.Deathrattle, 0 !== r.DeathType) {
                 var a = TrapDefenseDeathrattleById_1.configTrapDefenseDeathrattleById.GetConfig(r.DeathType);
                 if (!a) return "死亡回响配置不存在";
-                r.BuffRadius = a.NearbyMonsterRadius, r.BuffIds = a.NearbyMonsterBuffs, r.PolluteRadius = a.PolluteRadius, r.SpawnIds = a.SpawnMonsters
+                r.BuffRadius = a.NearbyMonsterRadius, r.BuffIds = a.NearbyMonsterBuffs, r.PolluteRadius = a
+                    .PolluteRadius, r.SpawnIds = a.SpawnMonsters
             }
             a = TrapDefenseMonsterTypeById_1.configTrapDefenseMonsterTypeById.GetConfig(f.MonsterType);
             if (!a) return "怪物类型配置不存在";
@@ -67,7 +70,8 @@ class TowerDefenseEventConfig {
         o = (0, IComponent_1.getComponent)(f.ComponentsData, "SimpleCombatComponent");
         if (!o) return "战斗组件不存在";
         e.CombatId = o.Id;
-        t = SimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId_1.configSimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId.GetConfig(e.CombatId, e.SubTypeId);
+        t = SimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId_1
+            .configSimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId.GetConfig(e.CombatId, e.SubTypeId);
         if (!t) return "战斗配置不存在";
         e.PrefabPath = t.PrefabPath, e.AssetPath = t.DaPath, e.PropertyId = t.PropertyId
     }

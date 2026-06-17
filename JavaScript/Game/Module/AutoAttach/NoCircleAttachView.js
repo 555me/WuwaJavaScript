@@ -25,10 +25,12 @@ class NoCircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView {
         var e = this.Items.length;
         for (let t = 0; t < e; t++) {
             var h = Math.abs(this.Items[t].GetCurrentPosition()),
-                r = 0 <= this.Items[t].GetCurrentShowItemIndex() && this.Items[t].GetCurrentShowItemIndex() < this.DataLength;
+                r = 0 <= this.Items[t].GetCurrentShowItemIndex() && this.Items[t].GetCurrentShowItemIndex() <
+                this.DataLength;
             h < s && r && (i = this.Items[t], s = h)
         }
-        return void 0 === i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "找不到可附着物体，拿第一个做保底"), i = this.Items[0]), i
+        return void 0 === i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "找不到可附着物体，拿第一个做保底"),
+            i = this.Items[0]), i
     }
     GetTrueBoundary() {
         if (void 0 === this.NKe) {
@@ -52,7 +54,11 @@ class NoCircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView {
         var i = this.FindNearestMiddleItem(),
             s = i.GetCurrentPosition();
         let e = 0;
-        return e = 0 < t ? 0 === this.GetCurrentMoveDirection() ? i.GetCurrentShowItemIndex() * (this.GetItemSize() + this.Gap) + s : (this.DataLength - 1 - i.GetCurrentShowItemIndex()) * (this.GetItemSize() + this.Gap) * -1 + s : 0 === this.GetCurrentMoveDirection() ? (this.DataLength - 1 - i.GetCurrentShowItemIndex()) * (this.GetItemSize() + this.Gap) * -1 + s : i.GetCurrentShowItemIndex() * (this.GetItemSize() + this.Gap) + s
+        return e = 0 < t ? 0 === this.GetCurrentMoveDirection() ? i.GetCurrentShowItemIndex() * (this
+                .GetItemSize() + this.Gap) + s : (this.DataLength - 1 - i.GetCurrentShowItemIndex()) * (this
+                .GetItemSize() + this.Gap) * -1 + s : 0 === this.GetCurrentMoveDirection() ? (this.DataLength -
+                1 - i.GetCurrentShowItemIndex()) * (this.GetItemSize() + this.Gap) * -1 + s : i
+            .GetCurrentShowItemIndex() * (this.GetItemSize() + this.Gap) + s
     }
     VKe(t) {
         let i = 0 < t ? 0 : this.DataLength - 1;
@@ -74,7 +80,8 @@ class NoCircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView {
             r = this.QKe(t, i),
             h = s + h * r,
             r = i + h;
-        return s = 0 < t ? r >= this.XKe() ? 0 < e ? e + this.XKe() : this.XKe() - i : h : r <= -1 * this.XKe() ? e < 0 ? e + -1 * this.XKe() : -1 * (this.XKe() + i) : h
+        return s = 0 < t ? r >= this.XKe() ? 0 < e ? e + this.XKe() : this.XKe() - i : h : r <= -1 * this
+        .XKe() ? e < 0 ? e + -1 * this.XKe() : -1 * (this.XKe() + i) : h
     }
     XKe() {
         if (void 0 === this.U1e) {
@@ -88,7 +95,8 @@ class NoCircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView {
         return this.U1e
     }
     QKe(t, i) {
-        return this.GetTrueBoundary() <= 0 ? 0 : (i = Math.abs(i) / this.GetTrueBoundary(), this.GetCurveValue(this.BoundaryCurve, i = 1 < i ? 1 : i))
+        return this.GetTrueBoundary() <= 0 ? 0 : (i = Math.abs(i) / this.GetTrueBoundary(), this.GetCurveValue(
+            this.BoundaryCurve, i = 1 < i ? 1 : i))
     }
     HKe(i) {
         let s = void 0;
@@ -104,7 +112,8 @@ class NoCircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView {
         } else if (i < 0)
             for (let t = 0; t < e; t++)
                 if (this.Items[t].GetCurrentShowItemIndex() === this.DataLength - 1)
-                    if (this.Items[t].GetCurrentPosition() + i < 0 - this.Items[t].GetCurrentPosition() - this.GetTrueBoundary()) return !1;
+                    if (this.Items[t].GetCurrentPosition() + i < 0 - this.Items[t].GetCurrentPosition() - this
+                        .GetTrueBoundary()) return !1;
         return !0
     }
     jKe(i) {
@@ -129,14 +138,20 @@ class NoCircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView {
     }
     FindNextDirectionItem(t) {
         let i = 0;
-        var s = this.FindNearestMiddleItem().GetCurrentShowItemIndex();
-        return i = 0 < t ? s + t < this.DataLength ? s + t : this.DataLength - 1 : 0 < s + t ? s + t : 0, this.GetShowIndexItem(i)
+        var s = this.FindNearestMiddleItem()
+            .GetCurrentShowItemIndex();
+        return i = 0 < t ? s + t < this.DataLength ? s + t : this.DataLength - 1 : 0 < s + t ? s + t : 0, this
+            .GetShowIndexItem(i)
     }
     ReloadItems(i, s, t = 0) {
         var e, h = i > this.ShowItemNum || this.OKe ? this.ShowItemNum + 1 : i;
         for (let t = i; t < this.p5l.length; t++) this.p5l[t].SetUiActive(!1);
         this.Items = [];
-        for (let t = 0; t < h; t++) t >= this.p5l.length ? (e = LguiUtil_1.LguiUtil.DuplicateActor(this.SourceActor, this.ControllerItem), (e = this.CreateItemFunction(e, t, this.ShowItemNum)).SetSourceView(this), this.Items.push(e), this.p5l.push(e)) : this.Items.push(this.p5l[t]), this.Items[t].SetIfNeedShowFakeItem(this.OKe), this.Items[t].SetItemIndex(t), this.Items[t].SetUiActive(!0), this.Items[t].SetData(s), this.Items[t].InitItem();
+        for (let t = 0; t < h; t++) t >= this.p5l.length ? (e = LguiUtil_1.LguiUtil.DuplicateActor(this
+                    .SourceActor, this.ControllerItem), (e = this.CreateItemFunction(e, t, this.ShowItemNum))
+                .SetSourceView(this), this.Items.push(e), this.p5l.push(e)) : this.Items.push(this.p5l[t]), this
+            .Items[t].SetIfNeedShowFakeItem(this.OKe), this.Items[t].SetItemIndex(t), this.Items[t].SetUiActive(
+                !0), this.Items[t].SetData(s), this.Items[t].InitItem();
         this.RefreshItems(), this.ForceUnSelectItems(), this.AttachToIndex(t, !0)
     }
     GetIfCircle() {

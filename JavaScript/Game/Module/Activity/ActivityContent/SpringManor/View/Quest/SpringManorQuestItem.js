@@ -34,7 +34,8 @@ class SpringManorQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.UpdateItem(this.FRe)
     }
     RefreshRedPoint(t) {
-        this.GetItem(1)?.SetUIActive(t)
+        this.GetItem(1)
+            ?.SetUIActive(t)
     }
     UpdateItem(t) {
         this.FRe = t, this.UpdateTrackIconActive();
@@ -43,38 +44,51 @@ class SpringManorQuestItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RefreshRedDot() {
         var t, e = this.GetItem(1);
-        ModelManager_1.ModelManager.SpringManorModel.IsSubQuest(this.FRe) ? (t = ModelManager_1.ModelManager.SpringManorModel?.ActivityData.HasSubQuestRedDot(this.FRe), e?.SetUIActive(t ?? !1)) : e?.SetUIActive(!1)
+        ModelManager_1.ModelManager.SpringManorModel.IsSubQuest(this.FRe) ? (t = ModelManager_1.ModelManager
+                .SpringManorModel?.ActivityData.HasSubQuestRedDot(this.FRe), e?.SetUIActive(t ?? !1)) : e
+            ?.SetUIActive(!1)
     }
     wke() {
         var t = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(this.FRe);
-        this.GetSprite(2)?.SetUIActive(!0), this.GetItem(7)?.SetUIActive(!1), this.GetText(5)?.ShowTextNew(t.TidName), this.GetText(6)?.SetUIActive(!1)
+        this.GetSprite(2)
+            ?.SetUIActive(!0), this.GetItem(7)
+            ?.SetUIActive(!1), this.GetText(5)
+            ?.ShowTextNew(t.TidName), this.GetText(6)
+            ?.SetUIActive(!1)
     }
     Sno() {
         var t = ModelManager_1.ModelManager.QuestNewModel.GetQuestLockIconPath(this.FRe),
             e = this.GetSprite(2);
-        StringUtils_1.StringUtils.IsEmpty(t) || ModelManager_1.ModelManager.SpringManorModel.IsCurrentTrackQuest(this.FRe) ? e.SetUIActive(!1) : (this.SetSpriteByPath(t, e, !0), e.SetUIActive(!0))
+        StringUtils_1.StringUtils.IsEmpty(t) || ModelManager_1.ModelManager.SpringManorModel
+            .IsCurrentTrackQuest(this.FRe) ? e.SetUIActive(!1) : (this.SetSpriteByPath(t, e, !0), e.SetUIActive(
+                !0))
     }
     yno(t) {
-        this.SetSpriteByPath(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(t.QuestMarkId), this.GetSprite(4), !1)
+        this.SetSpriteByPath(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(t.QuestMarkId), this
+            .GetSprite(4), !1)
     }
     UpdateTrackIconActive() {
-        this.GetSprite(4).SetUIActive(ModelManager_1.ModelManager.SpringManorModel.IsCurrentTrackQuest(this.FRe))
+        this.GetSprite(4)
+            .SetUIActive(ModelManager_1.ModelManager.SpringManorModel.IsCurrentTrackQuest(this.FRe))
     }
     lct(t) {
-        this.GetText(5).SetText(t.Name)
+        this.GetText(5)
+            .SetText(t.Name)
     }
     Ino(t) {
         var e = ModelManager_1.ModelManager.SpringManorModel,
             i = e.IsSubQuest(t),
             s = e.IsCurrentTrackQuest(t),
             r = this.GetText(6);
-        i && !s ? r.SetUIActive(!1) : (i = e.GetQuestTrackDistanceText(t), r.SetUIActive(void 0 !== i), void 0 !== i && r.SetText(i))
+        i && !s ? r.SetUIActive(!1) : (i = e.GetQuestTrackDistanceText(t), r.SetUIActive(void 0 !== i),
+            void 0 !== i && r.SetText(i))
     }
     OnDeselected(t) {
         this.SetToggleSelect(!1, !1)
     }
     SetToggleSelect(t, e) {
-        this.GetExtendToggle(0)?.SetToggleStateForce(t ? 1 : 0, e)
+        this.GetExtendToggle(0)
+            ?.SetToggleStateForce(t ? 1 : 0, e)
     }
 }
 exports.SpringManorQuestItem = SpringManorQuestItem;

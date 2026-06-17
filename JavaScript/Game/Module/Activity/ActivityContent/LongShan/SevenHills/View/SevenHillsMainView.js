@@ -15,21 +15,24 @@ const UE = require("ue"),
     SevenHillsStageItem_1 = require("../Item/SevenHillsStageItem");
 class SevenHillsMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.lqe = void 0, this.Cz1 = void 0, this.Vja = void 0, this.S2t = void 0, this.pz1 = () => {
-            var e = new SevenHillsRewardBoxItem_1.SevenHillsRewardBoxItem;
-            return e.ActivityData = this.ActivityBaseData, e
-        }, this.vz1 = () => {
-            var e = new SevenHillsStageItem_1.SevenHillsStageItem;
-            return e.ActivityData = this.ActivityBaseData, e.OnClickStageItem = this.OnClickStageItem, e
-        }, this.m7s = e => {
-            this.S2t.Refresh(e)
-        }, this.Wja = e => {
-            this.ActivityBaseData && this.ActivityBaseData.Id === e && this.Cz1.RefreshByData(this.ActivityBaseData.GetAllScoreRewardData())
-        }, this.OnClickStageItem = e => {
-            UiManager_1.UiManager.OpenView("SevenHillsStageTaskView", [this.ActivityBaseData, e])
-        }, this.$An = e => {
-            "Start" !== e && "showviewStart" !== e || this.GetUiInturnAnimController(7)?.Play()
-        }
+        super(...arguments), this.ActivityBaseData = void 0, this.lqe = void 0, this.Cz1 = void 0, this.Vja =
+            void 0, this.S2t = void 0, this.pz1 = () => {
+                var e = new SevenHillsRewardBoxItem_1.SevenHillsRewardBoxItem;
+                return e.ActivityData = this.ActivityBaseData, e
+            }, this.vz1 = () => {
+                var e = new SevenHillsStageItem_1.SevenHillsStageItem;
+                return e.ActivityData = this.ActivityBaseData, e.OnClickStageItem = this.OnClickStageItem, e
+            }, this.m7s = e => {
+                this.S2t.Refresh(e)
+            }, this.Wja = e => {
+                this.ActivityBaseData && this.ActivityBaseData.Id === e && this.Cz1.RefreshByData(this
+                    .ActivityBaseData.GetAllScoreRewardData())
+            }, this.OnClickStageItem = e => {
+                UiManager_1.UiManager.OpenView("SevenHillsStageTaskView", [this.ActivityBaseData, e])
+            }, this.$An = e => {
+                "Start" !== e && "showviewStart" !== e || this.GetUiInturnAnimController(7)
+                    ?.Play()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -44,9 +47,15 @@ class SevenHillsMainView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ActivityBaseData = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), this.lqe.SetTitle(this.ActivityBaseData.GetTitle()), this.RefreshTitleIcon(), this.Cz1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.pz1), await this.Cz1.RefreshByDataAsync(this.ActivityBaseData.GetAllScoreRewardData()), this.Vja = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.vz1), this.ActivityBaseData.StageIds && await this.Vja.RefreshByDataAsync(this.ActivityBaseData.StageIds), this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this.GetRootItem())
+        this.ActivityBaseData = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(
+                0)), this.lqe.SetCloseCallBack(() => {
+                this.CloseMe()
+            }), this.lqe.SetTitle(this.ActivityBaseData.GetTitle()), this.RefreshTitleIcon(), this.Cz1 =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.pz1), await this.Cz1
+            .RefreshByDataAsync(this.ActivityBaseData.GetAllScoreRewardData()), this.Vja = new GenericLayout_1
+            .GenericLayout(this.GetHorizontalLayout(5), this.vz1), this.ActivityBaseData.StageIds && await this
+            .Vja.RefreshByDataAsync(this.ActivityBaseData.StageIds), this.S2t = new CommonRewardPopup_1
+            .CommonRewardPopup(this.GetRootItem())
     }
     RefreshTitleIcon() {
         var e = CommonParamById_1.configCommonParamById.GetStringConfig("SevenHillsIconPath");
@@ -54,14 +63,20 @@ class SevenHillsMainView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e = this.ActivityBaseData.GetScoreItemCount(),
-            e = (this.GetText(3)?.SetText(e.toString()), this.ActivityBaseData.ScoreItemTotal);
-        this.GetText(4)?.SetText("/" + e), this.Cz1.RefreshByData(this.ActivityBaseData.GetAllScoreRewardData())
+            e = (this.GetText(3)
+                ?.SetText(e.toString()), this.ActivityBaseData.ScoreItemTotal);
+        this.GetText(4)
+            ?.SetText("/" + e), this.Cz1.RefreshByData(this.ActivityBaseData.GetAllScoreRewardData())
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Wja), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Wja), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Wja), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshRewardPopUp, this.m7s), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Wja), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.$An)
     }
 }
 exports.SevenHillsMainView = SevenHillsMainView;

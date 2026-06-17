@@ -24,14 +24,17 @@ class MultipleHotKeyItem extends HotKeyItem_1.HotKeyItem {
         ]
     }
     async OnBeforeStartAsync() {
-        this.eGe = new GenericLayoutNew_1.GenericLayoutNew(this.GetLayoutBase(0), this.wqo, this.GetItem(1)), this.Bqo = this.OpenParam, await this.qqo()
+        this.eGe = new GenericLayoutNew_1.GenericLayoutNew(this.GetLayoutBase(0), this.wqo, this.GetItem(1)),
+            this.Bqo = this.OpenParam, await this.qqo()
     }
     OnClear() {
         for (const e of this.bqo) e.Clear()
     }
     async qqo() {
         var e = ConfigManager_1.ConfigManager.UiNavigationConfig.GetHotKeyViewConfig(this.Bqo);
-        e && (e.FunctionButtonArray.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "快捷键界面配置错误, 快捷键类型的数量为0"), this.eGe.RebuildLayoutByDataNew(e.FunctionButtonArray), this.bqo = await Promise.all(this.eGe.GetLayoutItemList()))
+        e && (e.FunctionButtonArray.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10,
+                "快捷键界面配置错误, 快捷键类型的数量为0"), this.eGe.RebuildLayoutByDataNew(e.FunctionButtonArray), this.bqo =
+            await Promise.all(this.eGe.GetLayoutItemList()))
     }
     GetHotKeyComponentArray() {
         var e = [];

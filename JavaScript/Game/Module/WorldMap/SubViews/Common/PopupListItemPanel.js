@@ -17,35 +17,42 @@ class PopupListItemPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetTxtLActive(t) {
-        this.GetText(0).SetUIActive(t)
+        this.GetText(0)
+            .SetUIActive(t)
     }
     SetTxtLNewTxt(t) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t)
     }
     SetTxtRActive(t) {
-        this.GetText(1).SetUIActive(t)
+        this.GetText(1)
+            .SetUIActive(t)
     }
     SetTxtRNewTxt(t, ...e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t, ...e)
     }
     SetTxtRTxt(t) {
-        this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetText(t)
     }
     SetTxtRTxtColor(t) {
-        this.GetText(1).SetColor(UE.Color.FromHex(t))
+        this.GetText(1)
+            .SetColor(UE.Color.FromHex(t))
     }
     SetBtnHelpA2Active(t) {
-        this.GetButton(2).RootUIComp.SetUIActive(t)
+        this.GetButton(2)
+            .RootUIComp.SetUIActive(t)
     }
     SetTexIconActive(t) {
-        this.GetTexture(3).SetUIActive(t)
+        this.GetTexture(3)
+            .SetUIActive(t)
     }
     SetTexIcon(t) {
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
         this.SetTextureByPath(t, this.GetTexture(3))
     }
     SetIconActive(t) {
-        this.GetSprite(4).SetUIActive(t)
+        this.GetSprite(4)
+            .SetUIActive(t)
     }
     SetIconSprite(t) {
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);

@@ -17,7 +17,8 @@ class InfoDisplayTypeOneView extends UiTickViewBase_1.UiTickViewBase {
         }, this._ai = () => {
             var e = ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId(),
                 e = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayPictures(e);
-            0 < e.length && (ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationTexture(e[0]), InfoDisplayController_1.InfoDisplayController.OpenInfoDisplayImgView())
+            0 < e.length && (ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationTexture(
+                e[0]), InfoDisplayController_1.InfoDisplayController.OpenInfoDisplayImgView())
         }
     }
     OnRegisterComponent() {
@@ -41,8 +42,10 @@ class InfoDisplayTypeOneView extends UiTickViewBase_1.UiTickViewBase {
     OnStart() {
         this.sai = new InfoDisplayAudioPlayer_1.InfoDisplayAudioPlayer;
         var e = this.GetItem(8),
-            e = (this.sai.Initialize(e.GetOwner()), this.sai.SetShowTextComponent(this.GetText(6)), ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId());
-        this.Hxt(e), this.sai.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e))
+            e = (this.sai.Initialize(e.GetOwner()), this.sai.SetShowTextComponent(this.GetText(6)),
+                ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId());
+        this.Hxt(e), this.sai.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(
+            e))
     }
     Hxt(e) {
         this.uai(e), this.l7e(e), this.mai(e)
@@ -54,18 +57,26 @@ class InfoDisplayTypeOneView extends UiTickViewBase_1.UiTickViewBase {
             if ("" !== e) {
                 const r = this.GetUiTextureTransitionComponent(1);
                 ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Texture, (e, i) => {
-                    e.IsValid() && r.IsValid() && (r.SetAllStateTexture(e), this.GetTexture(10).SetTexture(e), this.GetTexture(10).SetSizeFromTexture())
+                    e.IsValid() && r.IsValid() && (r.SetAllStateTexture(e), this.GetTexture(10)
+                        .SetTexture(e), this.GetTexture(10)
+                        .SetSizeFromTexture())
                 }, 100, this.MemoryTag)
             }
         }
     }
     l7e(e) {
         var i = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayTitle(e),
-            i = (this.GetText(2).SetText(i), ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayDesc(e));
-        this.GetText(4).SetText(i)
+            i = (this.GetText(2)
+                .SetText(i), ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayDesc(e));
+        this.GetText(4)
+            .SetText(i)
     }
     mai(e) {
-        "" !== ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e) ? (this.GetItem(8).SetUIActive(!0), this.GetItem(9).SetUIActive(!0)) : (this.GetItem(8).SetUIActive(!1), this.GetItem(9).SetUIActive(!1))
+        "" !== ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e) ? (this.GetItem(8)
+            .SetUIActive(!0), this.GetItem(9)
+            .SetUIActive(!0)) : (this.GetItem(8)
+            .SetUIActive(!1), this.GetItem(9)
+            .SetUIActive(!1))
     }
     OnTick(e) {
         this.sai?.OnTick(e)
@@ -76,7 +87,8 @@ class InfoDisplayTypeOneView extends UiTickViewBase_1.UiTickViewBase {
         InfoDisplayController_1.InfoDisplayController.RequestReadDisplayInfo(e)
     }
     async OnBeforeHideAsync() {
-        this.OpenParam?.FadeBeforeHide && await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3)
+        this.OpenParam?.FadeBeforeHide && await ControllerHolder_1.ControllerHolder.LevelLoadingController
+            .WaitOpenLoading(0, 3)
     }
 }
 exports.InfoDisplayTypeOneView = InfoDisplayTypeOneView;

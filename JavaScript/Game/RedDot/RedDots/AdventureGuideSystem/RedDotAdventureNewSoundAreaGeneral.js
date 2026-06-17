@@ -13,7 +13,8 @@ class RedDotAdventureNewSoundAreaGeneral extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.CrossDay, EventDefine_1.EEventName.RedDotNewSoundAreaTabUpdate]
     }
     OnCheck(e) {
-        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && ModelManager_1.ModelManager.AdventureGuideModel.CheckRedDotAdventureNewSoundAreaTab()
+        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10023) && ModelManager_1.ModelManager
+            .AdventureGuideModel.CheckRedDotAdventureNewSoundAreaTab()
     }
 }
 exports.RedDotAdventureNewSoundAreaGeneral = RedDotAdventureNewSoundAreaGeneral;

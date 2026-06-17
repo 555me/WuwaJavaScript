@@ -12,7 +12,11 @@ class FbClientSetPlayerPos {
     }
     get TelePortConfig() {
         var e, t;
-        return !this.E0h && (this.E0h = !0, e = this.FbDataInternal.telePortConfigType(), t = UnionClientTeleportConfigHelper_1.UnionClientTeleportConfigHelper.GetUnionClientTeleportConfigObject(e)) && (this.I0h = UnionClientTeleportConfigHelper_1.UnionClientTeleportConfigHelper.ReadUnionClientTeleportConfig(e, this.FbDataInternal.telePortConfig(t))), this.I0h
+        return !this.E0h && (this.E0h = !0, e = this.FbDataInternal.telePortConfigType(), t =
+            UnionClientTeleportConfigHelper_1.UnionClientTeleportConfigHelper
+            .GetUnionClientTeleportConfigObject(e)) && (this.I0h = UnionClientTeleportConfigHelper_1
+            .UnionClientTeleportConfigHelper.ReadUnionClientTeleportConfig(e, this.FbDataInternal
+                .telePortConfig(t))), this.I0h
     }
 }
 exports.FbClientSetPlayerPos = FbClientSetPlayerPos;

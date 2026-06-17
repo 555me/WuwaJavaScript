@@ -11,10 +11,12 @@ class CheckIsUsingVehicle {
         return this.bb_pos = e, this.bb = s, this
     }
     static getRootAsCheckIsUsingVehicle(e, s) {
-        return (s || new CheckIsUsingVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return (s || new CheckIsUsingVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckIsUsingVehicle(e, s) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CheckIsUsingVehicle).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CheckIsUsingVehicle)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class CheckIsUsingVehicle {
         return e.endObject()
     }
     static createCheckIsUsingVehicle(e, s, i, t, h) {
-        return CheckIsUsingVehicle.startCheckIsUsingVehicle(e), CheckIsUsingVehicle.addType(e, s), CheckIsUsingVehicle.addTargetVehicle(e, i), CheckIsUsingVehicle.addSeat(e, t), CheckIsUsingVehicle.addCheckIsBeingUsed(e, h), CheckIsUsingVehicle.endCheckIsUsingVehicle(e)
+        return CheckIsUsingVehicle.startCheckIsUsingVehicle(e), CheckIsUsingVehicle.addType(e, s),
+            CheckIsUsingVehicle.addTargetVehicle(e, i), CheckIsUsingVehicle.addSeat(e, t), CheckIsUsingVehicle
+            .addCheckIsBeingUsed(e, h), CheckIsUsingVehicle.endCheckIsUsingVehicle(e)
     }
 }
 exports.CheckIsUsingVehicle = CheckIsUsingVehicle;

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbFanEffectConfig = void 0;
 class FbFanEffectConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.xEh = !1, this.REh = void 0, this.mQh = !1, this.CQh = 0, this.gQh = !1, this.fQh = void 0
+        this.FbDataInternal = t, this.xEh = !1, this.REh = void 0, this.mQh = !1, this.CQh = 0, this.gQh = !1, this
+            .fQh = void 0
     }
     static Create(t) {
         if (t) return new FbFanEffectConfig(t)

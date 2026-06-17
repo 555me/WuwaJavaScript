@@ -14,23 +14,27 @@ class TemporaryTeleportMarkItemView extends ServerMarkItemView_1.ServerMarkItemV
         }
     }
     RegisterEvents() {
-        2 === this.Holder?.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.Zbn)
+        2 === this.Holder?.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .WorldMapSubMapChangedFromUpdate, this.Zbn)
     }
     UnRegisterEvents() {
-        2 === this.Holder?.MapType && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.Zbn)
+        2 === this.Holder?.MapType && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .WorldMapSubMapChangedFromUpdate, this.Zbn)
     }
     OnViewRefresh() {
         this.OnIconPathChanged(this.Holder.IconPath), this.iYa()
     }
     OnSelectedStateChange(e) {
-        this.Holder.IsServerDisable && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Map_TeleportMark_Disable_Tips")
+        this.Holder.IsServerDisable && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(
+            "Map_TeleportMark_Disable_Tips")
     }
     OnSafeUpdate(e, t, r) {
         this.Holder && this.iYa()
     }
     iYa() {
         var e = this.Holder;
-        this.GetSprite(2)?.SetUIActive(e.IsServerDisable)
+        this.GetSprite(2)
+            ?.SetUIActive(e.IsServerDisable)
     }
     CreateChildIconHandle(e) {
         return new TemporaryTeleportMarkItemChildIconHandle_1.TemporaryTeleportMarkItemChildIconHandle(e)

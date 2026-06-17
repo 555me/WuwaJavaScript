@@ -9,13 +9,16 @@ class FormationAttrListScrollData extends AttrListScrollData_1.AttrListScrollDat
         return FormationPropertyById_1.configFormationPropertyById.GetConfig(this.Id)
     }
     GetName() {
-        return this.V2m().Name
+        return this.V2m()
+            .Name
     }
     GetIcon() {
-        return this.V2m().Icon
+        return this.V2m()
+            .Icon
     }
     GetDesc() {
-        return this.V2m().Dec
+        return this.V2m()
+            .Dec
     }
 }
 exports.FormationAttrListScrollData = FormationAttrListScrollData;

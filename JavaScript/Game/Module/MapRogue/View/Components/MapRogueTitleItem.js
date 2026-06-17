@@ -11,7 +11,8 @@ const UE = require("ue"),
 class MapRogueTitleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.CheckCanBtnClick = void 0, this.eje = () => {
-            this.CheckCanBtnClick && !this.CheckCanBtnClick() || ControllerHolder_1.ControllerHolder.MapRogueController.OpenExplore()
+            this.CheckCanBtnClick && !this.CheckCanBtnClick() || ControllerHolder_1.ControllerHolder
+                .MapRogueController.OpenExplore()
         }
     }
     OnRegisterComponent() {
@@ -25,11 +26,13 @@ class MapRogueTitleItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         var e, r = ModelManager_1.ModelManager.MapRogueModel.GameInfo;
-        r && (r = ConfigManager_1.ConfigManager.MapRogueConfig.GetInsGridConfigByInstId(r.InstanceId)) && (e = this.GetText(1), LguiUtil_1.LguiUtil.SetLocalTextNew(e, r.Title), this.RefreshProgress())
+        r && (r = ConfigManager_1.ConfigManager.MapRogueConfig.GetInsGridConfigByInstId(r.InstanceId)) && (e =
+            this.GetText(1), LguiUtil_1.LguiUtil.SetLocalTextNew(e, r.Title), this.RefreshProgress())
     }
     RefreshProgress() {
         var e = ModelManager_1.ModelManager.MapRogueModel.GameInfo;
-        e && (e = e.ExplorationCurrentProgress(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RogueResExplore_3", e))
+        e && (e = e.ExplorationCurrentProgress(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2),
+            "RogueResExplore_3", e))
     }
 }
 exports.MapRogueTitleItem = MapRogueTitleItem;

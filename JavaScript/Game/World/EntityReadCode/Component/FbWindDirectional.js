@@ -7,7 +7,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbWindDirectional {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Aph = !1, this.xph = void 0, this._Ec = !1, this.cEc = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.Aph = !1, this.xph = void 0, this._Ec = !1,
+            this.cEc = void 0
     }
     static Create(t) {
         if (t) return new FbWindDirectional(t)
@@ -16,7 +17,8 @@ class FbWindDirectional {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Rot() {
-        return this.Aph || (this.Aph = !0, this.xph = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.rot())), this.xph
+        return this.Aph || (this.Aph = !0, this.xph = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+        .rot())), this.xph
     }
     get Grades() {
         if (!this._Ec) {

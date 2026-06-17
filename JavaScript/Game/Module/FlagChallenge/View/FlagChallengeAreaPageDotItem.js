@@ -11,7 +11,8 @@ class FlagChallengeAreaPageDotItem extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).SetSelfInteractive(!1)
+        this.GetExtendToggle(0)
+            .SetSelfInteractive(!1)
     }
     Refresh(e, t, r) {
         var s = this.GetExtendToggle(0),

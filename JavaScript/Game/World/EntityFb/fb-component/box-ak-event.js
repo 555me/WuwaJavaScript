@@ -11,10 +11,12 @@ class BoxAkEvent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBoxAkEvent(t, e) {
-        return (e || new BoxAkEvent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BoxAkEvent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBoxAkEvent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BoxAkEvent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BoxAkEvent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class BoxAkEvent {
         return t.endObject()
     }
     static createBoxAkEvent(t, e, i, s) {
-        return BoxAkEvent.startBoxAkEvent(t), BoxAkEvent.addType(t, e), BoxAkEvent.addAudioType(t, i), BoxAkEvent.addPriority(t, s), BoxAkEvent.endBoxAkEvent(t)
+        return BoxAkEvent.startBoxAkEvent(t), BoxAkEvent.addType(t, e), BoxAkEvent.addAudioType(t, i), BoxAkEvent
+            .addPriority(t, s), BoxAkEvent.endBoxAkEvent(t)
     }
 }
 exports.BoxAkEvent = BoxAkEvent;

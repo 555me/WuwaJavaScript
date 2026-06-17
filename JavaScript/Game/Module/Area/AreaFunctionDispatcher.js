@@ -12,14 +12,20 @@ const Log_1 = require("../../../Core/Common/Log"),
 class AreaFunctionDispatcher {
     constructor() {
         this.Lx0 = [], this.wx0 = [], this.cY = !0, this.nye = () => {
-            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ChangeArea, this.Hje) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea, this.Hje), ModelManager_1.ModelManager.AreaModel?.AreaInfo && this.Hje(void 0, ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId)
+            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ChangeArea, this.Hje) || EventSystem_1
+                .EventSystem.Add(EventDefine_1.EEventName.ChangeArea, this.Hje), ModelManager_1.ModelManager
+                .AreaModel?.AreaInfo && this.Hje(void 0, ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId)
         }, this.uMe = () => {
-            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ChangeArea, this.Hje) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea, this.Hje), ModelManager_1.ModelManager.AreaModel?.AreaInfo && this.Hje(ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId, void 0)
+            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ChangeArea, this.Hje) && EventSystem_1
+                .EventSystem.Remove(EventDefine_1.EEventName.ChangeArea, this.Hje), ModelManager_1.ModelManager
+                .AreaModel?.AreaInfo && this.Hje(ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId, void 0)
         }, this.zYe = () => {
-            ModelManager_1.ModelManager.AreaModel?.AreaInfo && this.Hje(void 0, ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId)
+            ModelManager_1.ModelManager.AreaModel?.AreaInfo && this.Hje(void 0, ModelManager_1.ModelManager
+                .AreaModel.AreaInfo.AreaId)
         }, this.Hje = (e, t) => {
             t = this.bx0(t);
-            this.Px0(t, this.Lx0) || (this.Lx0 = t, this.cY && (0 === t.length ? this.Ax0("LeaveArea") : this.Ux0(t)))
+            this.Px0(t, this.Lx0) || (this.Lx0 = t, this.cY && (0 === t.length ? this.Ax0("LeaveArea") : this
+                .Ux0(t)))
         }
     }
     Init() {
@@ -32,20 +38,32 @@ class AreaFunctionDispatcher {
         for (const t of this.wx0) t.OnTick(e)
     }
     SetEnabled(e, t) {
-        this.cY !== e && (this.cY = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Area", 100, "[AreaFunctionDispatcher.SetEnabled]", ["enabled", e], ["reason", t], ["curFunctionIds", this.Lx0]), e ? 0 < this.Lx0.length && this.Ux0(this.Lx0) : this.Ax0(t))
+        this.cY !== e && (this.cY = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Area", 100,
+            "[AreaFunctionDispatcher.SetEnabled]", ["enabled", e], ["reason", t], ["curFunctionIds", this
+                .Lx0
+            ]), e ? 0 < this.Lx0.length && this.Ux0(this.Lx0) : this.Ax0(t))
     }
     dde() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeModeFinish, this.zYe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(
+            EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Add(EventDefine_1
+            .EEventName.ChangeModeFinish, this.zYe)
     }
     Cde() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeModeFinish, this.zYe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1
+                .EEventName.ChangeModeFinish, this.zYe)
     }
     Ux0(e) {
         this.Ax0("EnableForArea.Reset");
         var t = new Set;
         for (const s of e) {
             var i, n, r = ConfigManager_1.ConfigManager.AreaConfig?.GetAreaFunction(s);
-            r ? (i = r.Data.Type, t.has(i) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 100, "同 Type 多份功能,只保留首个", ["type", ICommon_1.EAreaFunctionType[i]], ["skipped", s]) : (n = (0, AreaFunctionRegistry_1.getFunctionHandler)(i)) ? (n = n.Create(r.Data, r.Id)) && (n.OnEnter(), t.add(i), this.wx0.push(n)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 100, "未注册的 Type,跳过", ["type", i], ["id", s])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 100, "区域功能配置缺失", ["id", s])
+            r ? (i = r.Data.Type, t.has(i) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 100,
+                "同 Type 多份功能,只保留首个", ["type", ICommon_1.EAreaFunctionType[i]], ["skipped", s]) : (n = (0,
+                AreaFunctionRegistry_1.getFunctionHandler)(i)) ? (n = n.Create(r.Data, r.Id)) && (n
+            .OnEnter(), t.add(i), this.wx0.push(n)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 100,
+                "未注册的 Type,跳过", ["type", i], ["id", s])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Area", 100,
+                "区域功能配置缺失", ["id", s])
         }
     }
     Ax0(t) {

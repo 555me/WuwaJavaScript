@@ -35,8 +35,11 @@ class KeyUtil {
         if (0 !== e.Num()) {
             var r = [];
             for (let t = 0; t < e.Num(); t++) {
-                var i, a, s = e.Get(t).Key;
-                Info_1.Info.IsInKeyBoard() ? (i = UE.KismetInputLibrary.Key_IsKeyboardKey(s), a = UE.KismetInputLibrary.Key_IsMouseButton(s), (i || a) && r.push(s.KeyName.toString())) : Info_1.Info.IsInGamepad() && UE.KismetInputLibrary.Key_IsGamepadKey(s) && r.push(s.KeyName.toString())
+                var i, a, s = e.Get(t)
+                    .Key;
+                Info_1.Info.IsInKeyBoard() ? (i = UE.KismetInputLibrary.Key_IsKeyboardKey(s), a = UE
+                        .KismetInputLibrary.Key_IsMouseButton(s), (i || a) && r.push(s.KeyName.toString())) : Info_1
+                    .Info.IsInGamepad() && UE.KismetInputLibrary.Key_IsGamepadKey(s) && r.push(s.KeyName.toString())
             }
             return r
         }
@@ -46,8 +49,15 @@ class KeyUtil {
         if (0 !== e.Num()) {
             var r = [];
             for (let t = 0; t < e.Num(); t++) {
-                var i, a, s, U = e.Get(t).Key;
-                Info_1.Info.IsInKeyBoard() ? (a = UE.KismetInputLibrary.Key_IsAxis1D(U) || UE.KismetInputLibrary.Key_IsAxis2D(U) || UE.KismetInputLibrary.Key_IsAxis3D(U), s = UE.KismetInputLibrary.Key_IsKeyboardKey(U), i = UE.KismetInputLibrary.Key_IsMouseButton(U), (a && (s || i) || s || i) && r.push(U.KeyName.toString())) : Info_1.Info.IsInGamepad() && (a = UE.KismetInputLibrary.Key_IsAxis1D(U) || UE.KismetInputLibrary.Key_IsAxis2D(U) || UE.KismetInputLibrary.Key_IsAxis3D(U), s = UE.KismetInputLibrary.Key_IsGamepadKey(U), a && s || s) && r.push(U.KeyName.toString())
+                var i, a, s, U = e.Get(t)
+                    .Key;
+                Info_1.Info.IsInKeyBoard() ? (a = UE.KismetInputLibrary.Key_IsAxis1D(U) || UE.KismetInputLibrary
+                    .Key_IsAxis2D(U) || UE.KismetInputLibrary.Key_IsAxis3D(U), s = UE.KismetInputLibrary
+                    .Key_IsKeyboardKey(U), i = UE.KismetInputLibrary.Key_IsMouseButton(U), (a && (s || i) ||
+                        s || i) && r.push(U.KeyName.toString())) : Info_1.Info.IsInGamepad() && (a = UE
+                    .KismetInputLibrary.Key_IsAxis1D(U) || UE.KismetInputLibrary.Key_IsAxis2D(U) || UE
+                    .KismetInputLibrary.Key_IsAxis3D(U), s = UE.KismetInputLibrary.Key_IsGamepadKey(U), a &&
+                    s || s) && r.push(U.KeyName.toString())
             }
             return r
         }
@@ -60,7 +70,8 @@ class KeyUtil {
                     r = [],
                     i = [];
                 for (let t = 0; t < e.Num(); t++) {
-                    var a = e.Get(t).Key,
+                    var a = e.Get(t)
+                        .Key,
                         s = UE.KismetInputLibrary.Key_IsKeyboardKey(a),
                         U = UE.KismetInputLibrary.Key_IsMouseButton(a);
                     s ? r.push(a.KeyName.toString()) : U && i.push(a.KeyName.toString())

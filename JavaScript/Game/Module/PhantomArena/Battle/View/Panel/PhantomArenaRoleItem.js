@@ -8,11 +8,15 @@ const UE = require("ue"),
     PhantomArenaHeadItem_1 = require("./PhantomArenaHeadItem");
 class PhantomArenaRoleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RoleHead = void 0, this.ViewProxy = void 0, this.Sequence = void 0, this.ShieldSequence = void 0, this.LastLifeNum = 0, this.LastShieldNum = 0, this.IsOwn = !1, this.$xt = t => {
-            "ShiedBreak" === t && this.GetItem(7).SetUIActive(!1)
-        }, this.vG1 = () => {
-            this.ViewProxy.InCantDragState() || this.ViewProxy.SwitchFourCostTips(this.IsOwn, this.GetItem(5))
-        }
+        super(...arguments), this.RoleHead = void 0, this.ViewProxy = void 0, this.Sequence = void 0, this
+            .ShieldSequence = void 0, this.LastLifeNum = 0, this.LastShieldNum = 0, this.IsOwn = !1, this.$xt =
+            t => {
+                "ShiedBreak" === t && this.GetItem(7)
+                    .SetUIActive(!1)
+            }, this.vG1 = () => {
+                this.ViewProxy.InCantDragState() || this.ViewProxy.SwitchFourCostTips(this.IsOwn, this.GetItem(
+                    5))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -31,22 +35,31 @@ class PhantomArenaRoleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async RZ1() {
-        this.RoleHead = new PhantomArenaHeadItem_1.PhantomArenaHeadItem, this.RoleHead.IsOwn = this.IsOwn, this.RoleHead.NeedAddHpEffect = !0, await this.RoleHead.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.IsOwn ? this.ViewProxy.DialogManager.SetOwnDialogItem(this.RoleHead.DialogItem) : this.ViewProxy.DialogManager.SetOpponentDialogItem(this.RoleHead.DialogItem)
+        this.RoleHead = new PhantomArenaHeadItem_1.PhantomArenaHeadItem, this.RoleHead.IsOwn = this.IsOwn, this
+            .RoleHead.NeedAddHpEffect = !0, await this.RoleHead.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.IsOwn ? this.ViewProxy.DialogManager.SetOwnDialogItem(this.RoleHead
+                .DialogItem) : this.ViewProxy.DialogManager.SetOpponentDialogItem(this.RoleHead.DialogItem)
     }
     async OnBeforeStartAsync() {
         await Promise.all([this.RZ1()])
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.ShieldSequence = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(7)), this.ShieldSequence.BindOnEndSequenceEvent(this.$xt), this.ViewProxy.BanButtonClickModule.RegisterButton(this.GetButton(4)), this.GetItem(7).SetUIActive(!1)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.ShieldSequence =
+            new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(7)), this.ShieldSequence
+            .BindOnEndSequenceEvent(this.$xt), this.ViewProxy.BanButtonClickModule.RegisterButton(this
+                .GetButton(4)), this.GetItem(7)
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.Sequence.Clear(), this.ShieldSequence.Clear()
     }
     RefreshLifeNum(t, i) {
-        this.LastLifeNum = t, this.GetText(2).SetText(t + "/" + i), this.RoleHead.RefreshLifeBar(t / i)
+        this.LastLifeNum = t, this.GetText(2)
+            .SetText(t + "/" + i), this.RoleHead.RefreshLifeBar(t / i)
     }
     RefreshLifeNumTween(t, i) {
-        this.LastLifeNum = t, this.GetText(2).SetText(Math.floor(t) + "/" + i), this.RoleHead.RefreshDamageBar(t / i)
+        this.LastLifeNum = t, this.GetText(2)
+            .SetText(Math.floor(t) + "/" + i), this.RoleHead.RefreshDamageBar(t / i)
     }
     RefreshLifeNumTweenStart(t, i) {
         this.RoleHead.RefreshLifeBar(t / i)
@@ -55,7 +68,8 @@ class PhantomArenaRoleItem extends UiPanelBase_1.UiPanelBase {
         this.RoleHead.SetBarActive(t)
     }
     SetPhantomBtnActive(t) {
-        this.GetButton(4).RootUIComp.SetUIActive(t)
+        this.GetButton(4)
+            .RootUIComp.SetUIActive(t)
     }
     ShowPhantomBtn() {
         this.SetPhantomBtnActive(!0), this.Sequence.PlaySequencePurely("4cShow")
@@ -78,13 +92,21 @@ class PhantomArenaRoleItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshShieldNum(t) {
         var i;
-        t > this.LastShieldNum && 0 === this.LastShieldNum ? (this.GetText(8).SetText(t.toString()), this.ShieldSequence.PlaySequencePurely("ShieldStart"), this.GetItem(7).SetUIActive(!0)) : t >= this.LastShieldNum ? this.GetText(8).SetText(t.toString()) : 0 === t ? this.ShieldSequence.PlaySequencePurely("ShiedBreak") : (i = t - this.LastShieldNum, this.GetText(8).SetText(t.toString()), this.GetText(9).SetText(i.toString()), this.ShieldSequence.PlaySequencePurely("ShieldHit")), this.LastShieldNum = t
+        t > this.LastShieldNum && 0 === this.LastShieldNum ? (this.GetText(8)
+                .SetText(t.toString()), this.ShieldSequence.PlaySequencePurely("ShieldStart"), this.GetItem(7)
+                .SetUIActive(!0)) : t >= this.LastShieldNum ? this.GetText(8)
+            .SetText(t.toString()) : 0 === t ? this.ShieldSequence.PlaySequencePurely("ShiedBreak") : (i = t -
+                this.LastShieldNum, this.GetText(8)
+                .SetText(t.toString()), this.GetText(9)
+                .SetText(i.toString()), this.ShieldSequence.PlaySequencePurely("ShieldHit")), this
+            .LastShieldNum = t
     }
     async PlayBeHitEffect(t) {
         await this.RoleHead.PlayReduceHpEffect(t)
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        return t && 0 !== t.length && "Task" === t[0] ? this.ViewProxy?.DetailsTipsItem?.GetGuideUiItemAndUiItemForShowEx(t) : void 0
+        return t && 0 !== t.length && "Task" === t[0] ? this.ViewProxy?.DetailsTipsItem
+            ?.GetGuideUiItemAndUiItemForShowEx(t) : void 0
     }
 }
 exports.PhantomArenaRoleItem = PhantomArenaRoleItem;

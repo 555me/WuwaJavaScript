@@ -11,10 +11,12 @@ class DynamicPortalConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsDynamicPortalConfig(t, i) {
-        return (i || new DynamicPortalConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DynamicPortalConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDynamicPortalConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DynamicPortalConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DynamicPortalConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     portalModel(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class DynamicPortalConfig {
         return t.endObject()
     }
     static createDynamicPortalConfig(t, i, a) {
-        return DynamicPortalConfig.startDynamicPortalConfig(t), DynamicPortalConfig.addPortalModel(t, i), DynamicPortalConfig.addTemplateId(t, a), DynamicPortalConfig.endDynamicPortalConfig(t)
+        return DynamicPortalConfig.startDynamicPortalConfig(t), DynamicPortalConfig.addPortalModel(t, i),
+            DynamicPortalConfig.addTemplateId(t, a), DynamicPortalConfig.endDynamicPortalConfig(t)
     }
 }
 exports.DynamicPortalConfig = DynamicPortalConfig;

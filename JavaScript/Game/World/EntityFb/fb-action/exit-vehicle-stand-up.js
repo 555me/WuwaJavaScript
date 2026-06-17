@@ -11,10 +11,12 @@ class ExitVehicleStandUp {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsExitVehicleStandUp(t, e) {
-        return (e || new ExitVehicleStandUp).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ExitVehicleStandUp)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsExitVehicleStandUp(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExitVehicleStandUp).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ExitVehicleStandUp)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ExitVehicleStandUp {
         return t.endObject()
     }
     static createExitVehicleStandUp(t, e) {
-        return ExitVehicleStandUp.startExitVehicleStandUp(t), ExitVehicleStandUp.addType(t, e), ExitVehicleStandUp.endExitVehicleStandUp(t)
+        return ExitVehicleStandUp.startExitVehicleStandUp(t), ExitVehicleStandUp.addType(t, e), ExitVehicleStandUp
+            .endExitVehicleStandUp(t)
     }
 }
 exports.ExitVehicleStandUp = ExitVehicleStandUp;

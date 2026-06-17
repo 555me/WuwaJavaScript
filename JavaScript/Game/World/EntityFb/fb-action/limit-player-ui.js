@@ -11,10 +11,12 @@ class LimitPlayerUI {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsLimitPlayerUI(t, i) {
-        return (i || new LimitPlayerUI).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new LimitPlayerUI)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsLimitPlayerUI(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new LimitPlayerUI).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new LimitPlayerUI)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);

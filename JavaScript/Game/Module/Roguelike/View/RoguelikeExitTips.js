@@ -30,10 +30,15 @@ class RoguelikeExitTips extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        return this.OYd = new ButtonItem_1.ButtonItem(this.GetItem(1)), this.qYd = new ButtonItem_1.ButtonItem(this.GetItem(2)), this.OYd.SetFunction(this.Vho), this.qYd.SetFunction(this.Hho), Promise.resolve()
+        return this.OYd = new ButtonItem_1.ButtonItem(this.GetItem(1)), this.qYd = new ButtonItem_1.ButtonItem(
+                this.GetItem(2)), this.OYd.SetFunction(this.Vho), this.qYd.SetFunction(this.Hho), Promise
+            .resolve()
     }
     OnStart() {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "RoguelikeExitTipsCurRoom", ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, ModelManager_1.ModelManager.RoguelikeModel.TotalRoomCount), this.OYd.GetBtn().RootUIComp.SetUIActive(!ModelManager_1.ModelManager.RoguelikeModel?.CheckIsGuideDungeon())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "RoguelikeExitTipsCurRoom", ModelManager_1
+                .ModelManager.RoguelikeModel.CurRoomCount, ModelManager_1.ModelManager.RoguelikeModel
+                .TotalRoomCount), this.OYd.GetBtn()
+            .RootUIComp.SetUIActive(!ModelManager_1.ModelManager.RoguelikeModel?.CheckIsGuideDungeon())
     }
 }
 exports.RoguelikeExitTips = RoguelikeExitTips;

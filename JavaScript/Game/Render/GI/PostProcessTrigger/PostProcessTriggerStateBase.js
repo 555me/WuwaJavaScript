@@ -11,7 +11,9 @@ class PostProcessTriggerStateBase extends StateBase_1.StateBase {
     GetTargetDefaultValue() {
         var e = this.Owner.GetWuYinQuBattleState(),
             t = this.Owner.GetWuYinQuBattleKey();
-        return 0 === e || 4 === e ? RenderModuleController_1.RenderModuleController.GetIdleClearAtmosphere(this.Owner.GetWuYinQuBattleKey()) ? 0 : 1 : (1 === e || 2 === e || 3 === e) && e === RenderModuleController_1.RenderModuleController.GetCurrentKeyState(t) ? 1 : 0
+        return 0 === e || 4 === e ? RenderModuleController_1.RenderModuleController.GetIdleClearAtmosphere(this
+                .Owner.GetWuYinQuBattleKey()) ? 0 : 1 : (1 === e || 2 === e || 3 === e) && e ===
+            RenderModuleController_1.RenderModuleController.GetCurrentKeyState(t) ? 1 : 0
     }
 }
 exports.default = PostProcessTriggerStateBase;

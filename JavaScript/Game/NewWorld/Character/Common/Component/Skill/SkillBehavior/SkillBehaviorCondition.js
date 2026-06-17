@@ -21,10 +21,15 @@ class SkillBehaviorCondition {
             if (a = this.Satisfy(i.Get(t), r), e) o.push(a);
             else if (!a) return !1;
         if (o.length) try {
-            var t = new SkillConditionParser_1.Parser(e).Parse();
-            return new SkillConditionParser_1.ConditionArray(o, t).Evaluate()
+            var t = new SkillConditionParser_1.Parser(e)
+                .Parse();
+            return new SkillConditionParser_1.ConditionArray(o, t)
+                .Evaluate()
         } catch (t) {
-            return CombatLog_1.CombatLog.ErrorWithStack("Skill", r.Entity, "SkillBehaviorCondition.SatisfyGroup技能行为条件公式解析异常", t, ["技能Id", r.Skill?.SkillId ?? 0], ["技能名", r.Skill?.SkillName ?? ""], ["formula", e]), !1
+            return CombatLog_1.CombatLog.ErrorWithStack("Skill", r.Entity,
+                "SkillBehaviorCondition.SatisfyGroup技能行为条件公式解析异常", t, ["技能Id", r.Skill?.SkillId ?? 0], [
+                    "技能名", r.Skill?.SkillName ?? ""
+                ], ["formula", e]), !1
         }
         return !0
     }
@@ -59,7 +64,9 @@ class SkillBehaviorCondition {
             case 8:
                 r = "是否有摇杆输入", e = this.Hxm(t, i)
         }
-        return SkillUtils_1.SkillUtils.Log(1, 1, i.Entity, "SkillBehaviorCondition.Satisfy技能行为条件判断", ["技能Id", i.Skill?.SkillId ?? 0], ["技能名", i.Skill?.SkillName ?? ""], ["条件", r], ["结果", e]), e
+        return SkillUtils_1.SkillUtils.Log(1, 1, i.Entity, "SkillBehaviorCondition.Satisfy技能行为条件判断", ["技能Id", i
+            .Skill?.SkillId ?? 0
+        ], ["技能名", i.Skill?.SkillName ?? ""], ["条件", r], ["结果", e]), e
     }
     static uZo(t, i) {
         let e = !1;
@@ -68,32 +75,51 @@ class SkillBehaviorCondition {
     static cZo(t, i) {
         let e = !1;
         var r;
-        return i.SkillComponent?.SkillTarget && (r = i.Entity.GetComponent(1).ActorLocationProxy, i = Vector_1.Vector.Create(i.SkillComponent.GetTargetTransform().GetLocation()), r = t.IgnoreZ ? Vector_1.Vector.Dist2D(r, i) : Vector_1.Vector.Distance(r, i), e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, r, t.Value, t.RangeL, t.RangeR)), t.Reverse ? !e : e
+        return i.SkillComponent?.SkillTarget && (r = i.Entity.GetComponent(1)
+                .ActorLocationProxy, i = Vector_1.Vector.Create(i.SkillComponent.GetTargetTransform()
+                    .GetLocation()), r = t.IgnoreZ ? Vector_1.Vector.Dist2D(r, i) : Vector_1.Vector.Distance(r, i),
+                e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, r, t.Value, t.RangeL, t.RangeR)), t
+            .Reverse ? !e : e
     }
     static mZo(t, i) {
         let e = !1;
         var r, a;
-        return i.SkillComponent?.SkillTarget && (a = (r = i.Entity.GetComponent(1)).ActorLocation, i = i.SkillComponent.GetTargetTransform().GetLocation().op_Subtraction(a), t.IgnoreZ && (i.Z = 0), i.Normalize(MathCommon_1.MathCommon.SmallNumber), a = t.Sign ? MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(r.ActorForwardProxy, i, Vector_1.Vector.UpVectorDouble) : MathUtils_1.MathUtils.GetAngleByVectorDot(r.ActorForwardProxy, i), e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, a, t.Value, t.RangeL, t.RangeR)), t.Reverse ? !e : e
+        return i.SkillComponent?.SkillTarget && (a = (r = i.Entity.GetComponent(1))
+                .ActorLocation, i = i.SkillComponent.GetTargetTransform()
+                .GetLocation()
+                .op_Subtraction(a), t.IgnoreZ && (i.Z = 0), i.Normalize(MathCommon_1.MathCommon.SmallNumber), a = t
+                .Sign ? MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(r.ActorForwardProxy, i, Vector_1.Vector
+                    .UpVectorDouble) : MathUtils_1.MathUtils.GetAngleByVectorDot(r.ActorForwardProxy, i), e = (0,
+                    SkillBehaviorMisc_1.compare)(t.ComparisonLogic, a, t.Value, t.RangeL, t.RangeR)), t.Reverse ? !
+            e : e
     }
     static dZo(t, i) {
-        i = i.Entity.GetComponent(221), i = t.AnyTag ? i.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : i.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck));
+        i = i.Entity.GetComponent(221), i = t.AnyTag ? i.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils
+            .ConvertFromUeContainer(t.TagToCheck)) : i.HasAllTag(GameplayTagUtils_1.GameplayTagUtils
+            .ConvertFromUeContainer(t.TagToCheck));
         return t.Reverse ? !i : i
     }
     static CZo(t, i) {
         var i = i.Entity.GetComponent(186),
             e = i.GetCurrentValue(t.AttributeId1),
             i = 0 < t.AttributeId2 ? i.GetCurrentValue(t.AttributeId2) : 0,
-            e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, e, t.Value + i * t.AttributeRate * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, t.RangeL, t.RangeR);
+            e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, e, t.Value + i * t.AttributeRate *
+                CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, t.RangeL, t.RangeR);
         return t.Reverse ? !e : e
     }
     static $Bd(t, i) {
-        i = i.Entity.GetComponent(192).GetHeightAboveGround(), i = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, i, t.Value, t.RangeL, t.RangeR);
+        i = i.Entity.GetComponent(192)
+            .GetHeightAboveGround(), i = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, i, t.Value, t.RangeL, t
+                .RangeR);
         return t.Reverse ? !i : i
     }
     static gZo(t, i) {
         let e = !1;
         var r;
-        return i.SkillComponent?.SkillTarget && (r = i.Entity.GetComponent(1).ActorLocationProxy, i = Vector_1.Vector.Create(i.SkillComponent.GetTargetTransform().GetLocation()), r = r.Z - i.Z, e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, r, t.Value, t.RangeL, t.RangeR)), t.Reverse ? !e : e
+        return i.SkillComponent?.SkillTarget && (r = i.Entity.GetComponent(1)
+            .ActorLocationProxy, i = Vector_1.Vector.Create(i.SkillComponent.GetTargetTransform()
+                .GetLocation()), r = r.Z - i.Z, e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, r, t
+                .Value, t.RangeL, t.RangeR)), t.Reverse ? !e : e
     }
     static G0m(t, i) {
         let e = !1;
@@ -102,7 +128,8 @@ class SkillBehaviorCondition {
     static Hxm(t, i) {
         let e = !1;
         var r = ModelManager_1.ModelManager.InputModel?.GetAxisValues();
-        return r && (r.get(InputEnums_1.EInputAxis.MoveForward) || r.get(InputEnums_1.EInputAxis.MoveRight)) && (e = !0), t.Reverse ? !e : e
+        return r && (r.get(InputEnums_1.EInputAxis.MoveForward) || r.get(InputEnums_1.EInputAxis.MoveRight)) && (
+            e = !0), t.Reverse ? !e : e
     }
 }
 exports.SkillBehaviorCondition = SkillBehaviorCondition;

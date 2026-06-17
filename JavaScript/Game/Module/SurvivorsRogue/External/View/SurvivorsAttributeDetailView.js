@@ -26,9 +26,12 @@ class SurvivorsAttributeDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.xpt), this.lqe.SetTitleLocalText("PrefabTextItem_1302715335_Text");
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this
+            .xpt), this.lqe.SetTitleLocalText("PrefabTextItem_1302715335_Text");
         var e = this.OpenParam;
-        this.NWe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.OWe), this.NWe.RefreshByData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AttributeComponentEvent, !0)
+        this.NWe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this
+            .OWe), this.NWe.RefreshByData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .AttributeComponentEvent, !0)
     }
     OnBeforeDestroy() {
         this.lqe.Destroy(), this.NWe && (this.NWe = void 0)
@@ -56,15 +59,22 @@ class SurvivorsRoleAttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetText(5)?.SetUIActive(!1), this.GetItem(6)?.SetUIActive(!1), this.GetItem(7)?.SetUIActive(!1)
+        this.GetText(5)
+            ?.SetUIActive(!1), this.GetItem(6)
+            ?.SetUIActive(!1), this.GetItem(7)
+            ?.SetUIActive(!1)
     }
     Update(e) {
-        this.GetSprite(1).useChangeColor = this.GridIndex % 2 == 1;
+        this.GetSprite(1)
+            .useChangeColor = this.GridIndex % 2 == 1;
         var t = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetPropertyConfig(e.AttrId);
-        this.SetTextureByPath(t.Icon, this.GetTexture(2)), this.GetText(3).ShowTextNew(t.Name), this.SetValue(e.Value, t.IsPercent)
+        this.SetTextureByPath(t.Icon, this.GetTexture(2)), this.GetText(3)
+            .ShowTextNew(t.Name), this.SetValue(e.Value, t.IsPercent)
     }
     SetValue(e, t = !1) {
-        this.GetText(4).SetText(t ? (100 * e).toString() + "%" : e.toString())
+        this.GetText(4)
+            .SetText(t ? (100 * e)
+                .toString() + "%" : e.toString())
     }
 }
 exports.SurvivorsRoleAttributeItem = SurvivorsRoleAttributeItem;

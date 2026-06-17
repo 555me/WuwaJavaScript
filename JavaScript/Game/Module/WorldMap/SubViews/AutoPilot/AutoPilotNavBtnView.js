@@ -24,10 +24,15 @@ class AutoPilotNavBtnView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshUi(t, i = !0) {
-        this.GetButton(0)?.RootUIComp.SetUIActive(!t), this.GetButton(0)?.SetSelfInteractive(i), this.GetItem(4)?.SetUIActive(t), t || LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), this.nx.IsNeedCustomMarkCreate() ? "AutoPilot_MarkToGuide" : "AutoPilot_NavigationConfirm")
+        this.GetButton(0)
+            ?.RootUIComp.SetUIActive(!t), this.GetButton(0)
+            ?.SetSelfInteractive(i), this.GetItem(4)
+            ?.SetUIActive(t), t || LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), this.nx
+                .IsNeedCustomMarkCreate() ? "AutoPilot_MarkToGuide" : "AutoPilot_NavigationConfirm")
     }
     GetIsInteractive() {
-        return !!this.RootItem && !!this.RootItem.IsUIActiveSelf() && (this.GetButton(0)?.GetSelfInteractive() ?? !1)
+        return !!this.RootItem && !!this.RootItem.IsUIActiveSelf() && (this.GetButton(0)
+            ?.GetSelfInteractive() ?? !1)
     }
 }
 exports.AutoPilotNavBtnView = AutoPilotNavBtnView;

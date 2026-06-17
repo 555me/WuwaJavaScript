@@ -11,10 +11,12 @@ class EnterLeaveRadius {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsEnterLeaveRadius(e, t) {
-        return (t || new EnterLeaveRadius).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new EnterLeaveRadius)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsEnterLeaveRadius(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnterLeaveRadius).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new EnterLeaveRadius)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     enterRadius() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EnterLeaveRadius {
         return e.endObject()
     }
     static createEnterLeaveRadius(e, t, s) {
-        return EnterLeaveRadius.startEnterLeaveRadius(e), EnterLeaveRadius.addEnterRadius(e, t), EnterLeaveRadius.addLeaveRadius(e, s), EnterLeaveRadius.endEnterLeaveRadius(e)
+        return EnterLeaveRadius.startEnterLeaveRadius(e), EnterLeaveRadius.addEnterRadius(e, t), EnterLeaveRadius
+            .addLeaveRadius(e, s), EnterLeaveRadius.endEnterLeaveRadius(e)
     }
 }
 exports.EnterLeaveRadius = EnterLeaveRadius;

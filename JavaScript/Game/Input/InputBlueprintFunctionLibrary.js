@@ -8,12 +8,18 @@ const UE = require("ue"),
     Global_1 = require("../Global"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
     ModelManager_1 = require("../Manager/ModelManager"),
-    InputFunctionAttack_1 = require("../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionAttack"),
-    InputFunctionCommon_1 = require("../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionCommon"),
-    InputFunctionFishingBoat_1 = require("../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionFishingBoat"),
-    InputFunctionMotorcycle_1 = require("../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionMotorcycle"),
-    InputFunctionVisionSkill1_1 = require("../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionVisionSkill1"),
-    InputFunctionVisionSkill2_1 = require("../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionVisionSkill2"),
+    InputFunctionAttack_1 = require(
+        "../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionAttack"),
+    InputFunctionCommon_1 = require(
+        "../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionCommon"),
+    InputFunctionFishingBoat_1 = require(
+        "../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionFishingBoat"),
+    InputFunctionMotorcycle_1 = require(
+        "../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionMotorcycle"),
+    InputFunctionVisionSkill1_1 = require(
+        "../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionVisionSkill1"),
+    InputFunctionVisionSkill2_1 = require(
+        "../NewWorld/Character/Common/Component/Input/InputLayerFunction/InputFunctionVisionSkill2"),
     InputDistributeDefine_1 = require("../Ui/InputDistribute/InputDistributeDefine"),
     InputEnums_1 = require("./InputEnums");
 class InputBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
@@ -31,7 +37,9 @@ class InputBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return ControllerHolder_1.ControllerHolder.InputController.GetKeyDownTime(t)
     }
     static GetCommandInterval(t, n = 1) {
-        return (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(69))?.GetCommandInterval(t) ?? n
+        return (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()
+                ?.GetComponent(69))
+            ?.GetCommandInterval(t) ?? n
     }
     static SetTimeDilation(t) {
         ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(t)
@@ -49,7 +57,13 @@ class InputBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static HasMoveAxisInput() {
         var t, n;
-        return !(1 !== Info_1.Info.OperationType || !ModelManager_1.ModelManager.BattleUiModel?.IsPressJoyStick) || !!((t = ModelManager_1.ModelManager.InputModel?.GetAxisValues()) && ((n = t.get(InputEnums_1.EInputAxis.MoveForward)) || (t = t.get(InputEnums_1.EInputAxis.MoveRight)) || 0 !== n && 0 !== t && (n = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(69)) && (n.QueryInputAxis(InputEnums_1.EInputAxis.MoveForward) || n.QueryInputAxis(InputEnums_1.EInputAxis.MoveRight))))
+        return !(1 !== Info_1.Info.OperationType || !ModelManager_1.ModelManager.BattleUiModel
+            ?.IsPressJoyStick) || !!((t = ModelManager_1.ModelManager.InputModel?.GetAxisValues()) && ((n = t
+                .get(InputEnums_1.EInputAxis.MoveForward)) || (t = t.get(InputEnums_1.EInputAxis
+                .MoveRight)) || 0 !== n && 0 !== t && (n = Global_1.Global.BaseCharacter
+                ?.GetEntityNoBlueprint()
+                ?.GetComponent(69)) && (n.QueryInputAxis(InputEnums_1.EInputAxis.MoveForward) || n
+                .QueryInputAxis(InputEnums_1.EInputAxis.MoveRight))))
     }
     static HasRightMoveAxisInput() {
         var t = ModelManager_1.ModelManager.InputModel?.GetAxisValues();

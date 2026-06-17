@@ -21,21 +21,26 @@ class WuWaGoFactory {
         t?.IsValid() && WuWaGoFactory.Ox0.delete(t)
     }
     static DispatchAttackHit(t) {
-        t?.IsValid() && WuWaGoFactory.Ox0.get(t)?.()
+        t?.IsValid() && WuWaGoFactory.Ox0.get(t)
+            ?.()
     }
     static async CreateRole(t, e, o) {
         var r = WuWaGoGlobal_1.WuWaGoGlobal.GetRoleClassPath(t);
-        if (!r || StringUtils_1.StringUtils.IsBlank(r)) Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "创建角色失败，找不到RoleClass", ["type", t]);
+        if (!r || StringUtils_1.StringUtils.IsBlank(r)) Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18,
+            "创建角色失败，找不到RoleClass", ["type", t]);
         else {
             const a = new CustomPromise_1.CustomPromise;
             ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.Class, t => {
                 a.SetResult(t)
             });
-            r = await a.Promise, o = Transform_1.Transform.Create(o.Quaternion(), e, Vector_1.Vector.OneVector), r = ActorSystem_1.ActorSystem.Get(r, o.ToUeTransform(), void 0);
+            r = await a.Promise, o = Transform_1.Transform.Create(o.Quaternion(), e, Vector_1.Vector.OneVector), r =
+                ActorSystem_1.ActorSystem.Get(r, o.ToUeTransform(), void 0);
             if (r?.IsValid()) {
                 GlobalData_1.GlobalData.IsPlayInEditor && r.SetActorLabel(`WuWaGo_RoleActor_${e.X}_${e.Y}_` + e.Z);
                 o = r.K2_GetActorLocation();
-                if (o.Z -= r.Mesh?.RelativeLocation.Z ?? 0, r.K2_SetActorLocation(o, !1, void 0, !0), r.AIControllerClass?.IsValid() || (r.AIControllerClass = UE.KuroAIController.StaticClass()), r.SpawnDefaultController(), r.Kuro_SetRole(2), r.Mesh?.IsValid()) {
+                if (o.Z -= r.Mesh?.RelativeLocation.Z ?? 0, r.K2_SetActorLocation(o, !1, void 0, !0), r
+                    .AIControllerClass?.IsValid() || (r.AIControllerClass = UE.KuroAIController.StaticClass()), r
+                    .SpawnDefaultController(), r.Kuro_SetRole(2), r.Mesh?.IsValid()) {
                     r.SetActorEnableCollision(!1);
                     e = WuWaGoGlobal_1.WuWaGoGlobal.GetRoleAnimClassPath(t);
                     if (e && !StringUtils_1.StringUtils.IsBlank(e)) {
@@ -47,7 +52,8 @@ class WuWaGoFactory {
                         t && (t.bInBattleState = !0)
                     }
                 }
-                e = r.CharacterMovement, o = (e && (e.GravityScale = 2, e.SetMovementMode(1, 0)), r.Mesh?.GetAnimInstance());
+                e = r.CharacterMovement, o = (e && (e.GravityScale = 2, e.SetMovementMode(1, 0)), r.Mesh
+                    ?.GetAnimInstance());
                 return o && o?.OnComponentStart(), r
             }
         }
@@ -71,10 +77,13 @@ class WuWaGoFactory {
         if (r?.IsValid()) {
             var a = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), void 0, void 0);
             if (a?.IsValid()) {
-                GlobalData_1.GlobalData.IsPlayInEditor && a.SetActorLabel(`WuWaGo_AppliqueActor_${e.X}_${e.Y}_` + e.Z), a.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
+                GlobalData_1.GlobalData.IsPlayInEditor && a.SetActorLabel(`WuWaGo_AppliqueActor_${e.X}_${e.Y}_` + e
+                    .Z), a.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils
+                    .DefaultTransform, !1);
                 var i = WuWaGoGlobal_1.WuWaGoGlobal.Setting.SingleGridSize / 100,
                     o = Transform_1.Transform.Create(o.Quaternion(), e, Vector_1.Vector.Create(i, i, i)),
-                    e = (a.D_K2_SetActorTransform(o.ToUeTransform(), !1, void 0, !0), a.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1));
+                    e = (a.D_K2_SetActorTransform(o.ToUeTransform(), !1, void 0, !0), a.AddComponentByClass(UE
+                        .StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1));
                 if (e?.IsValid()) {
                     e.SetStaticMesh(r);
                     const s = new CustomPromise_1.CustomPromise;
@@ -92,5 +101,6 @@ class WuWaGoFactory {
     static DestroyApplique(t) {
         return ActorSystem_1.ActorSystem.Put("WuWaGoFactory.DestroyApplique", t)
     }
-}(exports.WuWaGoFactory = WuWaGoFactory).Ox0 = new Map;
+}(exports.WuWaGoFactory = WuWaGoFactory)
+.Ox0 = new Map;
 //# sourceMappingURL=WuWaGoFactory.js.map

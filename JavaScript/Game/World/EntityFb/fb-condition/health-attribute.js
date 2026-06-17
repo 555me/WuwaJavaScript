@@ -11,10 +11,12 @@ class HealthAttribute {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsHealthAttribute(t, e) {
-        return (e || new HealthAttribute).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new HealthAttribute)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHealthAttribute(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HealthAttribute).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new HealthAttribute)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class HealthAttribute {
         return t.endObject()
     }
     static createHealthAttribute(t, e, i, r) {
-        return HealthAttribute.startHealthAttribute(t), HealthAttribute.addType(t, e), HealthAttribute.addCompare(t, i), HealthAttribute.addValue(t, r), HealthAttribute.endHealthAttribute(t)
+        return HealthAttribute.startHealthAttribute(t), HealthAttribute.addType(t, e), HealthAttribute.addCompare(t,
+            i), HealthAttribute.addValue(t, r), HealthAttribute.endHealthAttribute(t)
     }
 }
 exports.HealthAttribute = HealthAttribute;

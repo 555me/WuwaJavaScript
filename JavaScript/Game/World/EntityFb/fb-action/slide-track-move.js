@@ -11,10 +11,12 @@ class SlideTrackMove {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSlideTrackMove(t, e) {
-        return (e || new SlideTrackMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SlideTrackMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSlideTrackMove(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SlideTrackMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SlideTrackMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -65,7 +67,10 @@ class SlideTrackMove {
         return t.endObject()
     }
     static createSlideTrackMove(t, e, i, r, s, a, c) {
-        return SlideTrackMove.startSlideTrackMove(t), SlideTrackMove.addType(t, e), SlideTrackMove.addMaxOffsetDistance(t, i), SlideTrackMove.addIsOneWay(t, r), SlideTrackMove.addLayerVerticalLimit(t, s), SlideTrackMove.addDirectionAngleLimit(t, a), SlideTrackMove.addEdgeLimitCurveFactor(t, c), SlideTrackMove.endSlideTrackMove(t)
+        return SlideTrackMove.startSlideTrackMove(t), SlideTrackMove.addType(t, e), SlideTrackMove
+            .addMaxOffsetDistance(t, i), SlideTrackMove.addIsOneWay(t, r), SlideTrackMove.addLayerVerticalLimit(t,
+                s), SlideTrackMove.addDirectionAngleLimit(t, a), SlideTrackMove.addEdgeLimitCurveFactor(t, c),
+            SlideTrackMove.endSlideTrackMove(t)
     }
 }
 exports.SlideTrackMove = SlideTrackMove;

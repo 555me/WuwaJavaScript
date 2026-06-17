@@ -11,10 +11,12 @@ class HasEquippedVision {
         return this.bb_pos = i, this.bb = s, this
     }
     static getRootAsHasEquippedVision(i, s) {
-        return (s || new HasEquippedVision).__init(i.readInt32(i.position()) + i.position(), i)
+        return (s || new HasEquippedVision)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsHasEquippedVision(i, s) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new HasEquippedVision).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new HasEquippedVision)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class HasEquippedVision {
         return i.endObject()
     }
     static createHasEquippedVision(i, s, t) {
-        return HasEquippedVision.startHasEquippedVision(i), HasEquippedVision.addType(i, s), HasEquippedVision.addOption(i, t), HasEquippedVision.endHasEquippedVision(i)
+        return HasEquippedVision.startHasEquippedVision(i), HasEquippedVision.addType(i, s), HasEquippedVision
+            .addOption(i, t), HasEquippedVision.endHasEquippedVision(i)
     }
 }
 exports.HasEquippedVision = HasEquippedVision;

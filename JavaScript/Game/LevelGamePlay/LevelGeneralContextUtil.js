@@ -119,7 +119,9 @@ class LevelGeneralContextUtil {
         return LevelGeneralContextDefine_1.EntityContext.Create(t?.Id, e)
     }
     static $Cd(e, t, o) {
-        t = MathUtils_1.MathUtils.LongToNumber(t.w5n), t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t), o = o.fvs !== Protocol_1.Aki.Protocol.TOs.Svs ? LevelGeneralContextUtil.CreateByServerContext(o) : void 0;
+        t = MathUtils_1.MathUtils.LongToNumber(t.w5n), t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t),
+            o = o.fvs !== Protocol_1.Aki.Protocol.TOs.Svs ? LevelGeneralContextUtil.CreateByServerContext(o) :
+            void 0;
         return LevelGeneralContextDefine_1.DynamicInteractContext.Create(t?.Id, o, e)
     }
 }

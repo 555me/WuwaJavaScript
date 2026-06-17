@@ -20,13 +20,16 @@ class DeckBuilderSortFilterItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, e, i) {
-        this.Data = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), e ? this.OnSelected(!1) : this.OnDeselected(!1)
+        this.Data = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), e ? this.OnSelected(!1) :
+            this.OnDeselected(!1)
     }
     OnSelected(t) {
-        this.GetExtendToggle(1)?.SetToggleState(1, t)
+        this.GetExtendToggle(1)
+            ?.SetToggleState(1, t)
     }
     OnDeselected(t) {
-        this.GetExtendToggle(1)?.SetToggleState(0, t)
+        this.GetExtendToggle(1)
+            ?.SetToggleState(0, t)
     }
 }
 exports.DeckBuilderSortFilterItem = DeckBuilderSortFilterItem;

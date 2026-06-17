@@ -13,7 +13,8 @@ class DangoAbyssPluginFilter extends CommonFilter_1.CommonFilter {
             return s
         }, this.GetDangoAbyssPluginTag = t => {
             var s = [];
-            for (const r of t.GetConfig().AddTag.keys()) s.push(r);
+            for (const r of t.GetConfig()
+                    .AddTag.keys()) s.push(r);
             return s
         }, this.GetDangoAbyssPluginEquipState = t => {
             return 0 < t.GetRoleId() ? 1 : -1
@@ -24,7 +25,10 @@ class DangoAbyssPluginFilter extends CommonFilter_1.CommonFilter {
         }
     }
     OnInitFilterMap() {
-        this.FilterMap.set(35, this.GetDangoAbyssPluginQuality), this.FilterMap.set(36, this.GetDangoAbyssPluginProp), this.FilterMap.set(37, this.GetDangoAbyssPluginTag), this.FilterMap.set(38, this.GetDangoAbyssPluginEquipState), this.FilterMap.set(39, this.GetDangoAbyssPluginLockState), this.FilterMap.set(40, this.GetDangoAbyssPluginDeprecateState)
+        this.FilterMap.set(35, this.GetDangoAbyssPluginQuality), this.FilterMap.set(36, this
+                .GetDangoAbyssPluginProp), this.FilterMap.set(37, this.GetDangoAbyssPluginTag), this.FilterMap
+            .set(38, this.GetDangoAbyssPluginEquipState), this.FilterMap.set(39, this
+                .GetDangoAbyssPluginLockState), this.FilterMap.set(40, this.GetDangoAbyssPluginDeprecateState)
     }
 }
 exports.DangoAbyssPluginFilter = DangoAbyssPluginFilter;

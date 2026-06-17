@@ -19,7 +19,10 @@ class BigElementItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {}
     Refresh(e) {
         var t, i;
-        this.ZIt !== e && (this.ZIt = e, t = this.GetTexture(1)) && (i = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(e)) && (e = i.Icon4Pure, StringUtils_1.StringUtils.IsEmpty(e) || (i = UE.Color.FromHex(i.ElementColor), this.GetSprite(0).SetColor(i), this.SetTextureByPath(e, t)))
+        this.ZIt !== e && (this.ZIt = e, t = this.GetTexture(1)) && (i = ConfigManager_1.ConfigManager
+            .CommonConfig.GetElementConfig(e)) && (e = i.Icon4Pure, StringUtils_1.StringUtils.IsEmpty(e) ||
+            (i = UE.Color.FromHex(i.ElementColor), this.GetSprite(0)
+                .SetColor(i), this.SetTextureByPath(e, t)))
     }
 }
 exports.BigElementItem = BigElementItem;

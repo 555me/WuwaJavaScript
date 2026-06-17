@@ -50,7 +50,9 @@ class AccessPathPcView extends UiViewBase_1.UiViewBase {
     AddEvents() {}
     RemoveEvents() {}
     qmi() {
-        var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedItemData().GetItemDataBase().GetItemAccess(),
+        var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedItemData()
+            .GetItemDataBase()
+            .GetItemAccess(),
             e = this.GetItem(0);
         for (const i of t) {
             var s = new AccessPathPcButton_1.AccessPathPcButton(e, i);
@@ -78,7 +80,10 @@ class AccessPathPcView extends UiViewBase_1.UiViewBase {
             P = this.GetItem(16),
             v = this.GetSprite(17),
             M = this.GetItem(18);
-        e.SetUIActive(t), s.SetUIActive(!t), i.SetUIActive(t), r.SetUIActive(!t), h.SetUIActive(t), a.SetUIActive(!t), o.SetUIActive(t), c.SetUIActive(!t), n.SetUIActive(t), U.SetUIActive(!t), E.SetUIActive(t), u.SetUIActive(!t), _.SetUIActive(t), P.SetUIActive(!t), v.SetUIActive(t), M.SetUIActive(!t)
+        e.SetUIActive(t), s.SetUIActive(!t), i.SetUIActive(t), r.SetUIActive(!t), h.SetUIActive(t), a
+            .SetUIActive(!t), o.SetUIActive(t), c.SetUIActive(!t), n.SetUIActive(t), U.SetUIActive(!t), E
+            .SetUIActive(t), u.SetUIActive(!t), _.SetUIActive(t), P.SetUIActive(!t), v.SetUIActive(t), M
+            .SetUIActive(!t)
     }
 }
 exports.AccessPathPcView = AccessPathPcView;

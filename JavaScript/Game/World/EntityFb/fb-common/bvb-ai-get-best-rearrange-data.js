@@ -12,10 +12,12 @@ class BvbAiGetBestRearrangeData {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsBvbAiGetBestRearrangeData(t, e) {
-        return (e || new BvbAiGetBestRearrangeData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new BvbAiGetBestRearrangeData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbAiGetBestRearrangeData(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbAiGetBestRearrangeData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new BvbAiGetBestRearrangeData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,10 @@ class BvbAiGetBestRearrangeData {
         return t.endObject()
     }
     static createBvbAiGetBestRearrangeData(t, e, a, r, s, i) {
-        return BvbAiGetBestRearrangeData.startBvbAiGetBestRearrangeData(t), BvbAiGetBestRearrangeData.addType(t, e), BvbAiGetBestRearrangeData.addHandCardStoredType(t, a), BvbAiGetBestRearrangeData.addHandCardStored(t, r), BvbAiGetBestRearrangeData.addBoardPosStoredType(t, s), BvbAiGetBestRearrangeData.addBoardPosStored(t, i), BvbAiGetBestRearrangeData.endBvbAiGetBestRearrangeData(t)
+        return BvbAiGetBestRearrangeData.startBvbAiGetBestRearrangeData(t), BvbAiGetBestRearrangeData.addType(t, e),
+            BvbAiGetBestRearrangeData.addHandCardStoredType(t, a), BvbAiGetBestRearrangeData.addHandCardStored(t,
+            r), BvbAiGetBestRearrangeData.addBoardPosStoredType(t, s), BvbAiGetBestRearrangeData.addBoardPosStored(
+                t, i), BvbAiGetBestRearrangeData.endBvbAiGetBestRearrangeData(t)
     }
 }
 exports.BvbAiGetBestRearrangeData = BvbAiGetBestRearrangeData;

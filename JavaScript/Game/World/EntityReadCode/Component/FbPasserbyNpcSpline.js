@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbPasserbyNpcMoveState_1 = require("./FbPasserbyNpcMoveState");
 class FbPasserbyNpcSpline {
     constructor(t) {
-        this.FbDataInternal = t, this.kuh = !1, this.Guh = 0, this.PQh = !1, this.UQh = 0, this.Dfh = !1, this.Bfh = !1, this.Nuh = !1, this.Vuh = void 0
+        this.FbDataInternal = t, this.kuh = !1, this.Guh = 0, this.PQh = !1, this.UQh = 0, this.Dfh = !1, this
+            .Bfh = !1, this.Nuh = !1, this.Vuh = void 0
     }
     static Create(t) {
         if (t) return new FbPasserbyNpcSpline(t)
@@ -20,7 +21,8 @@ class FbPasserbyNpcSpline {
         return this.Dfh || (this.Dfh = !0, this.Bfh = this.FbDataInternal.isLoop()), this.Bfh
     }
     get MoveState() {
-        return this.Nuh || (this.Nuh = !0, this.Vuh = FbPasserbyNpcMoveState_1.FbPasserbyNpcMoveState.Create(this.FbDataInternal.moveState())), this.Vuh
+        return this.Nuh || (this.Nuh = !0, this.Vuh = FbPasserbyNpcMoveState_1.FbPasserbyNpcMoveState.Create(this
+            .FbDataInternal.moveState())), this.Vuh
     }
 }
 exports.FbPasserbyNpcSpline = FbPasserbyNpcSpline;

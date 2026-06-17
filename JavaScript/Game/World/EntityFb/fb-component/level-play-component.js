@@ -11,10 +11,12 @@ class LevelPlayComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsLevelPlayComponent(e, t) {
-        return (t || new LevelPlayComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new LevelPlayComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsLevelPlayComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelPlayComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new LevelPlayComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class LevelPlayComponent {
         return e.endObject()
     }
     static createLevelPlayComponent(e, t, l) {
-        return LevelPlayComponent.startLevelPlayComponent(e), LevelPlayComponent.addDisabled(e, t), LevelPlayComponent.addLevelPlayId(e, l), LevelPlayComponent.endLevelPlayComponent(e)
+        return LevelPlayComponent.startLevelPlayComponent(e), LevelPlayComponent.addDisabled(e, t),
+            LevelPlayComponent.addLevelPlayId(e, l), LevelPlayComponent.endLevelPlayComponent(e)
     }
 }
 exports.LevelPlayComponent = LevelPlayComponent;

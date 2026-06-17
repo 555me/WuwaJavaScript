@@ -20,13 +20,18 @@ class RogueBattleRoleAffixDetailToggle extends GridProxyAbstract_1.GridProxyAbst
     Refresh(e, t, i) {
         this.Id = e;
         e = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResCharacterBuff(e);
-        e && (this.SetSpriteByPath(e.AffixIcon, this.GetSprite(0), !1), this.GetExtendToggle(1)?.SetToggleState(t ? 1 : 0, !1), this.GetExtendToggle(1).OnStateChange.Clear(), this.GetExtendToggle(1).OnStateChange.Add(this.BBl))
+        e && (this.SetSpriteByPath(e.AffixIcon, this.GetSprite(0), !1), this.GetExtendToggle(1)
+            ?.SetToggleState(t ? 1 : 0, !1), this.GetExtendToggle(1)
+            .OnStateChange.Clear(), this.GetExtendToggle(1)
+            .OnStateChange.Add(this.BBl))
     }
     OnSelected(e) {
-        this.GetExtendToggle(1).SetToggleState(1, !1)
+        this.GetExtendToggle(1)
+            .SetToggleState(1, !1)
     }
     OnDeselected(e) {
-        this.GetExtendToggle(1).SetToggleState(0, !1)
+        this.GetExtendToggle(1)
+            .SetToggleState(0, !1)
     }
 }
 exports.RogueBattleRoleAffixDetailToggle = RogueBattleRoleAffixDetailToggle;

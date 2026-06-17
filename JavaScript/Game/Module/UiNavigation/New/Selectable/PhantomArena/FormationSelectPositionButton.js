@@ -10,7 +10,9 @@ class FormationSelectPositionButton extends NavigationButton_1.NavigationButton 
         super.OnInit()
     }
     NotifyFocusListener() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationSelectPositionButton-NotifyFocusListener"), ControllerHolder_1.ControllerHolder.FormationDragController.SetGamePadSelectPosition(Number(this.ParamList[0]))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5,
+                "FormationSelectPositionButton-NotifyFocusListener"), ControllerHolder_1.ControllerHolder
+            .FormationDragController.SetGamePadSelectPosition(Number(this.ParamList[0]))
     }
 }
 exports.FormationSelectPositionButton = FormationSelectPositionButton;

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ModelManager_1 = require("../../../Manager/ModelManager");
 class PrewarFormationData {
     constructor() {
-        this.j8 = 0, this.Mne = 0, this.BIl = 0, this.B8 = 0, this.Uai = !1, this.Aai = -1, this.Pai = 0, this.xai = 1, this.Xy = 0, this.HYC = 0
+        this.j8 = 0, this.Mne = 0, this.BIl = 0, this.B8 = 0, this.Uai = !1, this.Aai = -1, this.Pai = 0, this.xai =
+            1, this.Xy = 0, this.HYC = 0
     }
     GetPlayerId() {
         return this.j8
@@ -29,7 +30,8 @@ class PrewarFormationData {
         return 0 === this.Mne
     }
     IsLeader() {
-        return this.j8 === ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.qVn
+        return this.j8 === ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()
+            ?.qVn
     }
     IsSelf() {
         return this.j8 === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()

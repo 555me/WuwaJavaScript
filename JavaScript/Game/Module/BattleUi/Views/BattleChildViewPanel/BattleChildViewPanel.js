@@ -8,18 +8,23 @@ const Info_1 = require("../../../../../Core/Common/Info"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class BattleChildViewPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.sJe = [], this.i$e = [], this.ChildViewData = void 0, this.ChildType = 0, this.Visible = !1, this.IsEnable = !1, this.IsShowOnce = !1, this.iJe = () => {
-            var i = this.Visible;
-            this.Visible = this.ChildViewData.GetChildVisible(this.ChildType), this.nJe(i)
-        }
+        super(...arguments), this.sJe = [], this.i$e = [], this.ChildViewData = void 0, this.ChildType = 0, this
+            .Visible = !1, this.IsEnable = !1, this.IsShowOnce = !1, this.iJe = () => {
+                var i = this.Visible;
+                this.Visible = this.ChildViewData.GetChildVisible(this.ChildType), this.nJe(i)
+            }
     }
     async InitializeAsync() {}
     InitializeTemp() {}
     async OnBeforeStartAsync() {
-        void 0 !== this.OpenParam && (this.ChildType = this.OpenParam), this.ChildViewData = ModelManager_1.ModelManager.BattleUiModel.ChildViewData, this.InitializeTemp(), await this.InitializeAsync(), this.IsDestroyOrDestroying || (this.Visible = this.ChildViewData.GetChildVisible(this.ChildType), this.ChildViewData.AddCallback(this.ChildType, this.iJe), this.AddEvents())
+        void 0 !== this.OpenParam && (this.ChildType = this.OpenParam), this.ChildViewData = ModelManager_1
+            .ModelManager.BattleUiModel.ChildViewData, this.InitializeTemp(), await this.InitializeAsync(), this
+            .IsDestroyOrDestroying || (this.Visible = this.ChildViewData.GetChildVisible(this.ChildType), this
+                .ChildViewData.AddCallback(this.ChildType, this.iJe), this.AddEvents())
     }
     ShowBattleChildViewPanel() {
-        this.CheckBattleChildViewPanelShowCondition() && (this.IsEnable = !0, this.rJe(0, !0), this.SetActive(this.Visible), this.Visible) && this.aJe()
+        this.CheckBattleChildViewPanelShowCondition() && (this.IsEnable = !0, this.rJe(0, !0), this.SetActive(
+            this.Visible), this.Visible) && this.aJe()
     }
     HideBattleChildViewPanel() {
         this.IsEnable = !1;
@@ -27,10 +32,13 @@ class BattleChildViewPanel extends UiPanelBase_1.UiPanelBase {
         this.rJe(0, !1), this.SetActive(this.Visible), i && this.OnHideBattleChildViewPanel()
     }
     Reset() {
-        this.rJe(0, !1), this.hJe(), this.RemoveEvents(), this.ClearAllTagSignificantChangedCallback(), this.ChildViewData && (this.ChildViewData.RemoveCallback(this.ChildType, this.iJe), this.ChildViewData = void 0)
+        this.rJe(0, !1), this.hJe(), this.RemoveEvents(), this.ClearAllTagSignificantChangedCallback(), this
+            .ChildViewData && (this.ChildViewData.RemoveCallback(this.ChildType, this.iJe), this.ChildViewData =
+                void 0)
     }
     SetActive(i) {
-        this.Visible !== i ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "战斗子界面不要直接调用SetActive, 请调用SetVisible") : super.SetActive(i)
+        this.Visible !== i ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17,
+            "战斗子界面不要直接调用SetActive, 请调用SetVisible") : super.SetActive(i)
     }
     GetVisible() {
         return this.Visible
@@ -40,13 +48,15 @@ class BattleChildViewPanel extends UiPanelBase_1.UiPanelBase {
         this.rJe(i, t), this.nJe(e)
     }
     nJe(i) {
-        this.IsEnable && i !== (i = this.GetVisible()) && (this.SetActive(i), i ? this.aJe() : this.OnHideBattleChildViewPanel())
+        this.IsEnable && i !== (i = this.GetVisible()) && (this.SetActive(i), i ? this.aJe() : this
+            .OnHideBattleChildViewPanel())
     }
     rJe(i, t) {
         0 !== this.ChildType && (this.Visible = this.ChildViewData.SetChildVisible(i, this.ChildType, t, !1))
     }
     aJe() {
-        this.IsShowOnce ? this.OnShowBattleChildViewPanel(!1) : (this.IsShowOnce = !0, this.OnShowBattleChildViewPanel(!0))
+        this.IsShowOnce ? this.OnShowBattleChildViewPanel(!1) : (this.IsShowOnce = !0, this
+            .OnShowBattleChildViewPanel(!0))
     }
     OnShowBattleChildViewPanel(i) {}
     OnHideBattleChildViewPanel() {}
@@ -67,18 +77,23 @@ class BattleChildViewPanel extends UiPanelBase_1.UiPanelBase {
         try {
             await e.NewByResourceId(i, t, s, h)
         } catch (i) {
-            i instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCommon", 17, "战斗界面子界面创建失败", i, ["资源名", t], ["错误", i.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 17, "战斗界面子界面创建失败", ["资源名", t], ["错误", i])
+            i instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCommon", 17,
+                    "战斗界面子界面创建失败", i, ["资源名", t], ["错误", i.message]) : Log_1.Log.CheckError() && Log_1.Log
+                .Error("UiCommon", 17, "战斗界面子界面创建失败", ["资源名", t], ["错误", i])
         }
         return e
     }
     NewDynamicChildViewByResourceIdWithCallback(i, t, e, s = !1, h, n) {
         const a = new e;
         try {
-            a.NewByResourceId(i, t, s, n).then(() => {
-                h && h(a)
-            }, () => {})
+            a.NewByResourceId(i, t, s, n)
+                .then(() => {
+                    h && h(a)
+                }, () => {})
         } catch (i) {
-            i instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCommon", 17, "战斗界面子界面创建失败", i, ["资源名", t], ["错误", i.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 17, "战斗界面子界面创建失败", ["资源名", t], ["错误", i])
+            i instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCommon", 17,
+                    "战斗界面子界面创建失败", i, ["资源名", t], ["错误", i.message]) : Log_1.Log.CheckError() && Log_1.Log
+                .Error("UiCommon", 17, "战斗界面子界面创建失败", ["资源名", t], ["错误", i])
         }
         return a
     }

@@ -11,10 +11,12 @@ class FixedAngleItem {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsFixedAngleItem(e, t) {
-        return (t || new FixedAngleItem).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new FixedAngleItem)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsFixedAngleItem(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FixedAngleItem).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FixedAngleItem)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     initAngle() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class FixedAngleItem {
         return e.endObject()
     }
     static createFixedAngleItem(e, t, i, s) {
-        return FixedAngleItem.startFixedAngleItem(e), FixedAngleItem.addInitAngle(e, t), FixedAngleItem.addTargetAngle(e, i), FixedAngleItem.addRotateAngle(e, s), FixedAngleItem.endFixedAngleItem(e)
+        return FixedAngleItem.startFixedAngleItem(e), FixedAngleItem.addInitAngle(e, t), FixedAngleItem
+            .addTargetAngle(e, i), FixedAngleItem.addRotateAngle(e, s), FixedAngleItem.endFixedAngleItem(e)
     }
 }
 exports.FixedAngleItem = FixedAngleItem;

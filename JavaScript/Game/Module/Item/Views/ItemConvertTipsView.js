@@ -8,11 +8,12 @@ const UE = require("ue"),
     CommonItemSmallItemGrid_1 = require("../../Common/ItemGrid/CommonItemSmallItemGrid");
 class ItemConvertTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.pDe = void 0, this.CGp = void 0, this.pGp = void 0, this.hRa = void 0, this.ZAt = void 0, this.p1l = () => {
-            this.pDe.OnCancelCallBack?.(), this.CloseMe()
-        }, this.xco = () => {
-            this.pDe.OnConfirmCallBack?.(), this.CloseMe()
-        }
+        super(...arguments), this.pDe = void 0, this.CGp = void 0, this.pGp = void 0, this.hRa = void 0, this
+            .ZAt = void 0, this.p1l = () => {
+                this.pDe.OnCancelCallBack?.(), this.CloseMe()
+            }, this.xco = () => {
+                this.pDe.OnConfirmCallBack?.(), this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -24,13 +25,23 @@ class ItemConvertTipsView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.pDe = this.OpenParam, this.CGp = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.pGp = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, await this.CGp.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), await this.pGp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.hRa = new ButtonItem_1.ButtonItem, await this.hRa.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.ZAt = new ButtonItem_1.ButtonItem, await this.ZAt.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.hRa.SetFunction(this.p1l), this.ZAt.SetFunction(this.xco), this.hRa.SetLocalTextNew("ConfirmBox_1_ButtonText_0"), this.ZAt.SetLocalTextNew("ConfirmBox_1_ButtonText_1")
+        this.pDe = this.OpenParam, this.CGp = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.pGp =
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, await this.CGp.CreateThenShowByActorAsync(
+                this.GetItem(1)
+                .GetOwner()), await this.pGp.CreateThenShowByActorAsync(this.GetItem(2)
+                .GetOwner()), this.hRa = new ButtonItem_1.ButtonItem, await this.hRa.CreateThenShowByActorAsync(
+                this.GetItem(3)
+                .GetOwner()), this.ZAt = new ButtonItem_1.ButtonItem, await this.ZAt.CreateThenShowByActorAsync(
+                this.GetItem(4)
+                .GetOwner()), this.hRa.SetFunction(this.p1l), this.ZAt.SetFunction(this.xco), this.hRa
+            .SetLocalTextNew("ConfirmBox_1_ButtonText_0"), this.ZAt.SetLocalTextNew("ConfirmBox_1_ButtonText_1")
     }
     OnBeforeShow() {
         this.Refresh(this.pDe)
     }
     Refresh(t) {
-        this.CGp.Refresh(t.BeforeItemData), this.pGp.Refresh(t.AfterItemData), this.GetText(0).SetText(t.ShowText)
+        this.CGp.Refresh(t.BeforeItemData), this.pGp.Refresh(t.AfterItemData), this.GetText(0)
+            .SetText(t.ShowText)
     }
 }
 exports.ItemConvertTipsView = ItemConvertTipsView;

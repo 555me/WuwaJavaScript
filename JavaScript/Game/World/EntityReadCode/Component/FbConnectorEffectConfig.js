@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbConnectorEffectConfig = void 0;
 class FbConnectorEffectConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.xEh = !1, this.REh = void 0, this.p$h = !1, this.v$h = void 0, this.y$h = !1, this.S$h = void 0
+        this.FbDataInternal = t, this.xEh = !1, this.REh = void 0, this.p$h = !1, this.v$h = void 0, this.y$h = !1,
+            this.S$h = void 0
     }
     static Create(t) {
         if (t) return new FbConnectorEffectConfig(t)

@@ -5,13 +5,15 @@ Object.defineProperty(exports, "__esModule", {
 const FbPieceIndex_1 = require("./FbPieceIndex");
 class FbJigsawPiece {
     constructor(t) {
-        this.FbDataInternal = t, this.Afh = !1, this.V_i = void 0, this.AAh = !1, this.qzo = !1, this.xAh = !1, this.RAh = !1, this.wAh = !1, this.PAh = void 0
+        this.FbDataInternal = t, this.Afh = !1, this.V_i = void 0, this.AAh = !1, this.qzo = !1, this.xAh = !1, this
+            .RAh = !1, this.wAh = !1, this.PAh = void 0
     }
     static Create(t) {
         if (t) return new FbJigsawPiece(t)
     }
     get Index() {
-        return this.Afh || (this.Afh = !0, this.V_i = FbPieceIndex_1.FbPieceIndex.Create(this.FbDataInternal.index())), this.V_i
+        return this.Afh || (this.Afh = !0, this.V_i = FbPieceIndex_1.FbPieceIndex.Create(this.FbDataInternal
+        .index())), this.V_i
     }
     get Active() {
         return this.AAh || (this.AAh = !0, this.qzo = this.FbDataInternal.active()), this.qzo

@@ -13,7 +13,8 @@ class TrapDefenseBdSumBdDescPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.BdData = void 0, this.LayoutBdBuff = void 0, this.CreateItemBdBuff = () => {
             var e = new TrapDefenseBdBuffItem_1.TrapDefenseBdBuffItem;
-            return e.OnClickBuffItemCallback = this.OnClickBdBuffItem, e.CanExecuteChangeCallback = this.BdBuffCanExecuteChange, e
+            return e.OnClickBuffItemCallback = this.OnClickBdBuffItem, e.CanExecuteChangeCallback = this
+                .BdBuffCanExecuteChange, e
         }, this.OnClickBdBuffItem = e => {
             var t = e.GetBelongBdData(),
                 r = e.Config.Quality,
@@ -39,23 +40,31 @@ class TrapDefenseBdSumBdDescPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync();
         var e = this.GetLayoutBase(5),
-            t = this.GetItem(6)?.GetOwner();
+            t = this.GetItem(6)
+            ?.GetOwner();
         this.LayoutBdBuff = new GenericLayout_1.GenericLayout(e, this.CreateItemBdBuff, t)
     }
     OnStart() {}
     OnBeforeShow() {}
     OnBeforeDestroy() {}
     UpdateData(e) {
-        var t = !(this.BdData = e).IsUnlockInTheUi();
-        this.GetItem(1)?.SetUIActive(t), this.GetItem(0)?.SetUIActive(!t), t || (this.GetText(2)?.ShowTextNew(e.Config.Name), this.GetText(3)?.ShowTextNew(e.Config.Desc), this.UpdateGoldQualityBuffShow())
+        var t = !(this.BdData = e)
+            .IsUnlockInTheUi();
+        this.GetItem(1)
+            ?.SetUIActive(t), this.GetItem(0)
+            ?.SetUIActive(!t), t || (this.GetText(2)
+                ?.ShowTextNew(e.Config.Name), this.GetText(3)
+                ?.ShowTextNew(e.Config.Desc), this.UpdateGoldQualityBuffShow())
     }
     UpdateGoldQualityBuffShow() {
         var e = this.BdData.GetGoldQualityBuffDataList(),
             t = 0 < e.length;
-        this.GetItem(4)?.SetUIActive(t), t && this.LayoutBdBuff.RefreshByData(e)
+        this.GetItem(4)
+            ?.SetUIActive(t), t && this.LayoutBdBuff.RefreshByData(e)
     }
     GetBdQualityShowNew(e, t) {
-        return !!ModelManager_1.ModelManager.TrapDefenseModel?.ViewModelBdSum.IsInstance && e.GetCurActiveQualityPool() === t
+        return !!ModelManager_1.ModelManager.TrapDefenseModel?.ViewModelBdSum.IsInstance && e
+            .GetCurActiveQualityPool() === t
     }
 }
 exports.TrapDefenseBdSumBdDescPanel = TrapDefenseBdSumBdDescPanel;

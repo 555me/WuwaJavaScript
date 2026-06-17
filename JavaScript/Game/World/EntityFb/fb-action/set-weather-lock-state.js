@@ -11,10 +11,12 @@ class SetWeatherLockState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetWeatherLockState(t, e) {
-        return (e || new SetWeatherLockState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetWeatherLockState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetWeatherLockState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetWeatherLockState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetWeatherLockState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     lockState(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,9 @@ class SetWeatherLockState {
     }
     areaIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startSetWeatherLockState(t) {
         t.startObject(2)
@@ -53,7 +57,8 @@ class SetWeatherLockState {
         return t.endObject()
     }
     static createSetWeatherLockState(t, e, r) {
-        return SetWeatherLockState.startSetWeatherLockState(t), SetWeatherLockState.addLockState(t, e), SetWeatherLockState.addAreaIds(t, r), SetWeatherLockState.endSetWeatherLockState(t)
+        return SetWeatherLockState.startSetWeatherLockState(t), SetWeatherLockState.addLockState(t, e),
+            SetWeatherLockState.addAreaIds(t, r), SetWeatherLockState.endSetWeatherLockState(t)
     }
 }
 exports.SetWeatherLockState = SetWeatherLockState;

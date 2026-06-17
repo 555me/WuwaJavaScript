@@ -9,7 +9,8 @@ const UE = require("ue"),
 class FightPhotoFocusView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.mOd = e => {
-            this.GetItem(0)?.SetUIActive(e)
+            this.GetItem(0)
+                ?.SetUIActive(e)
         }
     }
     OnRegisterComponent() {
@@ -24,7 +25,8 @@ class FightPhotoFocusView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, this.mOd)
     }
     OnBeforeShow() {
-        this.GetItem(0)?.SetUIActive(!1)
+        this.GetItem(0)
+            ?.SetUIActive(!1)
     }
 }
 exports.FightPhotoFocusView = FightPhotoFocusView;

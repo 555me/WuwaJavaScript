@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     MappingBySheetNameAndFieldName_1 = require("../../../Core/Define/ConfigQuery/MappingBySheetNameAndFieldName"),
-    MappingBySheetNameFieldNameAndValue_1 = require("../../../Core/Define/ConfigQuery/MappingBySheetNameFieldNameAndValue"),
+    MappingBySheetNameFieldNameAndValue_1 = require(
+        "../../../Core/Define/ConfigQuery/MappingBySheetNameFieldNameAndValue"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
     QualityInfoById_1 = require("../../../Core/Define/ConfigQuery/QualityInfoById"),
     TrialWeaponInfoById_1 = require("../../../Core/Define/ConfigQuery/TrialWeaponInfoById"),
@@ -18,7 +19,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     WeaponLevelByLevelId_1 = require("../../../Core/Define/ConfigQuery/WeaponLevelByLevelId"),
     WeaponLevelByLevelIdAndLevel_1 = require("../../../Core/Define/ConfigQuery/WeaponLevelByLevelIdAndLevel"),
     WeaponModelTransformById_1 = require("../../../Core/Define/ConfigQuery/WeaponModelTransformById"),
-    WeaponPropertyGrowthByCurveIdLevelAndBreachLevel_1 = require("../../../Core/Define/ConfigQuery/WeaponPropertyGrowthByCurveIdLevelAndBreachLevel"),
+    WeaponPropertyGrowthByCurveIdLevelAndBreachLevel_1 = require(
+        "../../../Core/Define/ConfigQuery/WeaponPropertyGrowthByCurveIdLevelAndBreachLevel"),
     WeaponQualityInfoById_1 = require("../../../Core/Define/ConfigQuery/WeaponQualityInfoById"),
     WeaponResonByResonIdAndLevel_1 = require("../../../Core/Define/ConfigQuery/WeaponResonByResonIdAndLevel"),
     WeaponSkinById_1 = require("../../../Core/Define/ConfigQuery/WeaponSkinById"),
@@ -35,12 +37,15 @@ class WeaponConfig extends ConfigBase_1.ConfigBase {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)
     }
     GetWeaponPropertyGrowthConfig(e, n, o) {
-        var r = WeaponPropertyGrowthByCurveIdLevelAndBreachLevel_1.configWeaponPropertyGrowthByCurveIdLevelAndBreachLevel.GetConfig(e, n, o);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "武器基础配置表格查找武器成长数值失败 WeaponPropertyGrowth", ["曲线id", e], ["等级", n], ["突破等级", o]), r
+        var r = WeaponPropertyGrowthByCurveIdLevelAndBreachLevel_1
+            .configWeaponPropertyGrowthByCurveIdLevelAndBreachLevel.GetConfig(e, n, o);
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10,
+            "武器基础配置表格查找武器成长数值失败 WeaponPropertyGrowth", ["曲线id", e], ["等级", n], ["突破等级", o]), r
     }
     GetWeaponResonanceConfig(e, n) {
         var o = WeaponResonByResonIdAndLevel_1.configWeaponResonByResonIdAndLevel.GetConfig(e, n);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 37, "武器基础配置表格查找武器共鸣配置[WeaponReson]失败,请查看对应表格", ["共鸣组id", e], ["共鸣等级", n]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 37,
+            "武器基础配置表格查找武器共鸣配置[WeaponReson]失败,请查看对应表格", ["共鸣组id", e], ["共鸣等级", n]), o
     }
     GetWeaponResonanceDesc(e) {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)
@@ -49,11 +54,13 @@ class WeaponConfig extends ConfigBase_1.ConfigBase {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)
     }
     GetWeaponTypeName(e) {
-        e = MappingBySheetNameFieldNameAndValue_1.configMappingBySheetNameFieldNameAndValue.GetConfig("WeaponConf", "WeaponType", e);
+        e = MappingBySheetNameFieldNameAndValue_1.configMappingBySheetNameFieldNameAndValue.GetConfig(
+            "WeaponConf", "WeaponType", e);
         if (e) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Comment)
     }
     GetWeaponIconPath(e) {
-        for (const n of MappingBySheetNameAndFieldName_1.configMappingBySheetNameAndFieldName.GetConfigList("WeaponConf", "WeaponType"))
+        for (const n of MappingBySheetNameAndFieldName_1.configMappingBySheetNameAndFieldName.GetConfigList(
+                "WeaponConf", "WeaponType"))
             if (e === n.Value) return n.Icon
     }
     GetWeaponBreachList(e) {
@@ -69,7 +76,8 @@ class WeaponConfig extends ConfigBase_1.ConfigBase {
         return WeaponBreachByBreachIdAndLevel_1.configWeaponBreachByBreachIdAndLevel.GetConfig(e, n)
     }
     GetWeaponLevelLimit(e) {
-        return WeaponQualityInfoById_1.configWeaponQualityInfoById.GetConfig(e).LevelLimit
+        return WeaponQualityInfoById_1.configWeaponQualityInfoById.GetConfig(e)
+            .LevelLimit
     }
     GetWeaponExpItemConfig(e) {
         return WeaponExpItemById_1.configWeaponExpItemById.GetConfig(e)

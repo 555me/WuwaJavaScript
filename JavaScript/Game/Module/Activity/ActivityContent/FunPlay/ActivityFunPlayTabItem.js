@@ -14,9 +14,10 @@ const UE = require("ue"),
     ROME_ICON_PATH = "/Game/Aki/UI/UIResources/Common/Atlas/SP_ComRomeText_0{0}.SP_ComRomeText_0{1}";
 class ActivityFunPlayTabItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.yuu = void 0, this.qFe = !1, this.jbe = t => {
-            1 === t && this.ScrollViewDelegate.SelectGridProxy(this.GridIndex, this.DisplayIndex, !0)
-        }
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this
+            .yuu = void 0, this.qFe = !1, this.jbe = t => {
+                1 === t && this.ScrollViewDelegate.SelectGridProxy(this.GridIndex, this.DisplayIndex, !0)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -37,13 +38,19 @@ class ActivityFunPlayTabItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     TryBindRedDot() {
-        !this.qFe && this.yuu && (this.qFe = !0, RedDotController_1.RedDotController.BindRedDot("ActivityFunPlay", this.GetItem(10), void 0, this.yuu.GetChallengeId()), RedDotController_1.RedDotController.BindRedDot("ActivityFunPlay", this.GetItem(6), void 0, this.yuu.GetChallengeId()))
+        !this.qFe && this.yuu && (this.qFe = !0, RedDotController_1.RedDotController.BindRedDot(
+                "ActivityFunPlay", this.GetItem(10), void 0, this.yuu.GetChallengeId()), RedDotController_1
+            .RedDotController.BindRedDot("ActivityFunPlay", this.GetItem(6), void 0, this.yuu
+                .GetChallengeId()))
     }
     OnStart() {
-        this.GetExtendToggle(0).SetToggleState(0, !1)
+        this.GetExtendToggle(0)
+            .SetToggleState(0, !1)
     }
     OnBeforeDestroy() {
-        this.yuu && (RedDotController_1.RedDotController.UnBindGivenUi("ActivityFunPlay", this.GetItem(10), this.yuu.GetChallengeId()), RedDotController_1.RedDotController.UnBindGivenUi("ActivityFunPlay", this.GetItem(6), this.yuu.GetChallengeId()))
+        this.yuu && (RedDotController_1.RedDotController.UnBindGivenUi("ActivityFunPlay", this.GetItem(10), this
+            .yuu.GetChallengeId()), RedDotController_1.RedDotController.UnBindGivenUi("ActivityFunPlay",
+            this.GetItem(6), this.yuu.GetChallengeId()))
     }
     Og() {
         this.WNe(), this.mGe(), this.GFe(), this.NFe()
@@ -56,20 +63,33 @@ class ActivityFunPlayTabItem extends UiPanelBase_1.UiPanelBase {
     }
     GFe() {
         var t;
-        this.yuu && (t = this.yuu.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayRewarded), this.GetSprite(3).SetUIActive(t), this.GetSprite(8).SetUIActive(t), this.GetSprite(2).SetUIActive(!1), t = (this.GridIndex + 1).toString(), this.SetSpriteByPath(StringUtils_1.StringUtils.Format(ROME_ICON_PATH, t, t), this.GetSprite(7), !1))
+        this.yuu && (t = this.yuu.CheckRewardStatus(Protocol_1.Aki.Protocol.iWc.Proto_FunPlayRewarded), this
+            .GetSprite(3)
+            .SetUIActive(t), this.GetSprite(8)
+            .SetUIActive(t), this.GetSprite(2)
+            .SetUIActive(!1), t = (this.GridIndex + 1)
+            .toString(), this.SetSpriteByPath(StringUtils_1.StringUtils.Format(ROME_ICON_PATH, t, t), this
+                .GetSprite(7), !1))
     }
     NFe() {
-        this.yuu && (this.GetItem(9).SetUIActive(!this.yuu.GetIsUnlock()), this.GetItem(5).SetUIActive(!this.yuu.GetIsUnlock()), this.GetItem(4).SetUIActive(!this.yuu.GetIsUnlock()))
+        this.yuu && (this.GetItem(9)
+            .SetUIActive(!this.yuu.GetIsUnlock()), this.GetItem(5)
+            .SetUIActive(!this.yuu.GetIsUnlock()), this.GetItem(4)
+            .SetUIActive(!this.yuu.GetIsUnlock()))
     }
     Refresh(t, e, i) {
         this.yuu = t, this.TryBindRedDot(), this.Og()
     }
     Clear() {}
     OnSelected(t) {
-        this.yuu && (this.GetExtendToggle(0).SetToggleState(1, t), ModelManager_1.ModelManager.ActivityFunPlayModel.SetCurrentChallengeData(this.yuu.GetChallengeId()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectActivityFunPlayChallengeItem), this.yuu.RefreshUnlockRedDot())
+        this.yuu && (this.GetExtendToggle(0)
+            .SetToggleState(1, t), ModelManager_1.ModelManager.ActivityFunPlayModel.SetCurrentChallengeData(
+                this.yuu.GetChallengeId()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .OnSelectActivityFunPlayChallengeItem), this.yuu.RefreshUnlockRedDot())
     }
     OnDeselected(t) {
-        this.GetExtendToggle(0).SetToggleState(0, t)
+        this.GetExtendToggle(0)
+            .SetToggleState(0, t)
     }
     GetKey(t, e) {
         return this.GridIndex

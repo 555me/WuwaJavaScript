@@ -29,21 +29,29 @@ class CapabilityController extends ControllerBase_1.ControllerBase {
         return ModelManager_1.ModelManager.CapabilityModel.GameObjects
     }
     static OnCapabilityAdded(e) {
-        this.GetDebugger().LogEvent(Time_1.Time.NowSeconds, e, "Setup"), this.cj0(e)
+        this.GetDebugger()
+            .LogEvent(Time_1.Time.NowSeconds, e, "Setup"), this.cj0(e)
     }
     static OnCapabilityRemoved(e) {
         var t = this.GetDebugger();
-        e.IsActive() && (t.LogEvent(Time_1.Time.NowSeconds, e, "OnDeactivated", "removed"), t.EndActiveSpan(Time_1.Time.NowSeconds, e))
+        e.IsActive() && (t.LogEvent(Time_1.Time.NowSeconds, e, "OnDeactivated", "removed"), t.EndActiveSpan(
+            Time_1.Time.NowSeconds, e))
     }
     static OnCapabilityBlocked(e, t) {
         var i = this.GetDebugger();
-        i.LogEvent(Time_1.Time.NowSeconds, e, "Blocked", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)), e.IsActive() && i.EndActiveSpan(Time_1.Time.NowSeconds, e)
+        i.LogEvent(Time_1.Time.NowSeconds, e, "Blocked", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)),
+            e.IsActive() && i.EndActiveSpan(Time_1.Time.NowSeconds, e)
     }
     static OnCapabilityUnblocked(e, t) {
-        this.GetDebugger().LogEvent(Time_1.Time.NowSeconds, e, "Unblocked", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t))
+        this.GetDebugger()
+            .LogEvent(Time_1.Time.NowSeconds, e, "Unblocked", GameplayTagUtils_1.GameplayTagUtils
+                .GetNameByTagId(t))
     }
     static OnTick(e) {
-        Info_1.Info.IsBuildShipping || (0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(CapabilityCommonDefine_1.CAPABILITY_DEBUG_KEY) ? ModelManager_1.ModelManager.CapabilityModel.TimelineDebugger?.Show() : ModelManager_1.ModelManager.CapabilityModel.TimelineDebugger?.Hide())
+        Info_1.Info.IsBuildShipping || (0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(
+                CapabilityCommonDefine_1.CAPABILITY_DEBUG_KEY) ? ModelManager_1.ModelManager.CapabilityModel
+            .TimelineDebugger?.Show() : ModelManager_1.ModelManager.CapabilityModel.TimelineDebugger?.Hide()
+            )
     }
     static TickHostDefaultGroup(e, t) {
         if (e.IsValid()) {
@@ -73,7 +81,8 @@ class CapabilityController extends ControllerBase_1.ControllerBase {
             } catch (e) {
                 this.ZYa("PreTick", r.Cap, e)
             }
-            this.GetDebugger().LogEvent(Time_1.Time.NowSeconds, r.Cap, "PreTick", void 0, Time_1.Time.Now - i)
+            this.GetDebugger()
+                .LogEvent(Time_1.Time.NowSeconds, r.Cap, "PreTick", void 0, Time_1.Time.Now - i)
         }
         for (const o of e) {
             var a = o.Cap;
@@ -82,13 +91,15 @@ class CapabilityController extends ControllerBase_1.ControllerBase {
     }
     static cj0(e) {
         e = e.GetConfig();
-        void 0 !== e.TickGroup && this.Cj0(e.TickGroup), void 0 !== e.InactiveTickGroup && this.Cj0(e.InactiveTickGroup)
+        void 0 !== e.TickGroup && this.Cj0(e.TickGroup), void 0 !== e.InactiveTickGroup && this.Cj0(e
+            .InactiveTickGroup)
     }
     static Cj0(t) {
         var e, i = ModelManager_1.ModelManager.CapabilityModel;
-        i.RegisteredTickGroups.has(t) || (e = CapabilityCommonDefine_1.ueTickingGroupName[t] ?? "Group" + t, void 0 !== (e = TickSystem_1.TickSystem.Add(e => {
-            this.TickGroup(t, e)
-        }, "Capability_" + e, t, !1)) && i.RegisteredTickGroups.set(t, e.Id))
+        i.RegisteredTickGroups.has(t) || (e = CapabilityCommonDefine_1.ueTickingGroupName[t] ?? "Group" + t,
+            void 0 !== (e = TickSystem_1.TickSystem.Add(e => {
+                this.TickGroup(t, e)
+            }, "Capability_" + e, t, !1)) && i.RegisteredTickGroups.set(t, e.Id))
     }
     static uj0() {
         var e = ModelManager_1.ModelManager.CapabilityModel;
@@ -114,14 +125,16 @@ class CapabilityController extends ControllerBase_1.ControllerBase {
                 this.ZYa("ShouldActivate", t, e)
             }
             if (a.LogEvent(Time_1.Time.NowSeconds, t, "ShouldActivate", e ? "true" : "false"), e) {
-                var r = t.GetConfig().InterruptsTags;
+                var r = t.GetConfig()
+                    .InterruptsTags;
                 0 < r.length && this.pj0(t, r);
                 try {
                     t.OnActivated()
                 } catch (e) {
                     this.ZYa("OnActivated", t, e)
                 }
-                t.InternalSetActive(), a.LogEvent(Time_1.Time.NowSeconds, t, "OnActivated"), a.BeginActiveSpan(Time_1.Time.NowSeconds, t), this.gj0(t, i)
+                t.InternalSetActive(), a.LogEvent(Time_1.Time.NowSeconds, t, "OnActivated"), a.BeginActiveSpan(
+                    Time_1.Time.NowSeconds, t), this.gj0(t, i)
             }
         }
     }
@@ -129,7 +142,8 @@ class CapabilityController extends ControllerBase_1.ControllerBase {
         var a = this.GetDebugger();
         for (const o of t.OwnerGameObject?.GetCapabilities() ?? [])
             if (o !== t && o.IsActive()) {
-                var r = o.GetConfig().Tags;
+                var r = o.GetConfig()
+                    .Tags;
                 let e = !1;
                 for (const s of i)
                     if (r.includes(s)) {
@@ -160,8 +174,10 @@ class CapabilityController extends ControllerBase_1.ControllerBase {
             } catch (e) {
                 this.ZYa("OnDeactivated", t, e)
             }
-            t.InternalSetDeactivated(), i.LogEvent(Time_1.Time.NowSeconds, t, "OnDeactivated"), i.EndActiveSpan(Time_1.Time.NowSeconds, t)
-        } else if (!t.IsQuiet() || 1 !== t.GetConfig().NetworkMode) {
+            t.InternalSetDeactivated(), i.LogEvent(Time_1.Time.NowSeconds, t, "OnDeactivated"), i.EndActiveSpan(
+                Time_1.Time.NowSeconds, t)
+        } else if (!t.IsQuiet() || 1 !== t.GetConfig()
+            .NetworkMode) {
             var r = Time_1.Time.Now;
             try {
                 t.TickActive(e)
@@ -172,7 +188,10 @@ class CapabilityController extends ControllerBase_1.ControllerBase {
         }
     }
     static ZYa(e, t, i) {
-        i instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Capability", 72, "Capability 生命周期回调异常", i, ["stage", e], ["capability", t.GetCapabilityId()], ["error", i.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "Capability 生命周期回调异常", ["stage", e], ["capability", t.GetCapabilityId()], ["error", String(i)])
+        i instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Capability", 72,
+            "Capability 生命周期回调异常", i, ["stage", e], ["capability", t.GetCapabilityId()], ["error", i
+                .message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72,
+            "Capability 生命周期回调异常", ["stage", e], ["capability", t.GetCapabilityId()], ["error", String(i)])
     }
 }
 exports.CapabilityController = CapabilityController;

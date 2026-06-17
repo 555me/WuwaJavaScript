@@ -11,10 +11,12 @@ class CallFunction {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsCallFunction(t, i) {
-        return (i || new CallFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new CallFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCallFunction(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CallFunction).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CallFunction)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     name(t) {
         var i = this.bb.__offset(this.bb_pos, 4);

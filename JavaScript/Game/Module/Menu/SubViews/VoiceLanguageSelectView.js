@@ -21,13 +21,19 @@ class VoiceLanguageSelectView extends LanguageSettingViewBase_1.LanguageSettingV
                     break;
                 case 0:
                 case 1:
-                    LanguageSettingViewBase_1.LanguageSettingViewBase.BackToPrevLangSettingViewName = "VoiceLanguageSelectView", UiManager_1.UiManager.OpenView("VoiceLanguageDownloadView", [ModelManager_1.ModelManager.MenuModel.GetMenuDataByFunctionId(GameSettingsDefine_1.EFunction.VOICEPACKMANAGER), void 0]), this.bBi()
+                    LanguageSettingViewBase_1.LanguageSettingViewBase.BackToPrevLangSettingViewName =
+                        "VoiceLanguageSelectView", UiManager_1.UiManager.OpenView(
+                            "VoiceLanguageDownloadView", [ModelManager_1.ModelManager.MenuModel
+                                .GetMenuDataByFunctionId(GameSettingsDefine_1.EFunction
+                                    .VOICEPACKMANAGER), void 0
+                            ]), this.bBi()
             }
         }
     }
     InitScrollViewData() {
         var e = LanguageUpdateManager_1.LanguageUpdateManager.GetAllLanguageTypeForAudio();
-        this.ScrollView.RefreshByData(e.sort((e, a) => e - a)), this.CancelButton.SetFunction(this.bBi), this.ConfirmButton.SetFunction(this.GBi), this.ConfirmButton.SetLocalText("PowerConfirm")
+        this.ScrollView.RefreshByData(e.sort((e, a) => e - a)), this.CancelButton.SetFunction(this.bBi), this
+            .ConfirmButton.SetFunction(this.GBi), this.ConfirmButton.SetLocalText("PowerConfirm")
     }
     CreateToggle(e, a, t) {
         var i = new VoiceLanguageSelectToggle;
@@ -39,7 +45,8 @@ class VoiceLanguageSelectView extends LanguageSettingViewBase_1.LanguageSettingV
         e.SetMainText(a)
     }
     OnSelected(e, a) {
-        2 === e.Updater.Status ? this.ConfirmButton.SetLocalText("PowerConfirm") : this.ConfirmButton.SetLocalText("GoToDownload")
+        2 === e.Updater.Status ? this.ConfirmButton.SetLocalText("PowerConfirm") : this.ConfirmButton
+            .SetLocalText("GoToDownload")
     }
 }
 exports.VoiceLanguageSelectView = VoiceLanguageSelectView;
@@ -53,8 +60,11 @@ class VoiceLanguageSelectToggle extends LanguageSettingViewBase_1.LanguageToggle
     OnStart() {
         super.OnStart();
         var e = GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(this.Index),
-            e = (this.Updater = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(e), this.Updater.CalculateDownloadStatus("VoiceLanguageSelectToggle OnStart before set ui"), this.GetText(2));
-        e.SetUIActive(!0), this.PreToggled ? LguiUtil_1.LguiUtil.SetLocalText(e, "InUse") : 2 !== this.Updater.Status ? LguiUtil_1.LguiUtil.SetLocalText(e, "NotDownloaded") : e.SetText(""), this.Updater.CalculateDownloadStatus("VoiceLanguageSelectToggle OnStart after set ui")
+            e = (this.Updater = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(e), this.Updater
+                .CalculateDownloadStatus("VoiceLanguageSelectToggle OnStart before set ui"), this.GetText(2));
+        e.SetUIActive(!0), this.PreToggled ? LguiUtil_1.LguiUtil.SetLocalText(e, "InUse") : 2 !== this.Updater
+            .Status ? LguiUtil_1.LguiUtil.SetLocalText(e, "NotDownloaded") : e.SetText(""), this.Updater
+            .CalculateDownloadStatus("VoiceLanguageSelectToggle OnStart after set ui")
     }
 }
 exports.VoiceLanguageSelectToggle = VoiceLanguageSelectToggle;

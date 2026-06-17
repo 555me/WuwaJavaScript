@@ -59,10 +59,12 @@ class KurotatoCharacter {
         return GameUtils_1.GameUtils.ConvertToArray(this.recommendedtagsLength(), this.recommendedtags, this)
     }
     get ExcludedRecommendWeaponIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.excludedrecommendweaponidsLength(), this.excludedrecommendweaponids, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.excludedrecommendweaponidsLength(), this
+            .excludedrecommendweaponids, this)
     }
     get ExcludedRecommendItemIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.excludedrecommenditemidsLength(), this.excludedrecommenditemids, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.excludedrecommenditemidsLength(), this
+            .excludedrecommenditemids, this)
     }
     get SimpleCombatSubtypeId() {
         return this.simplecombatsubtypeid()
@@ -80,7 +82,8 @@ class KurotatoCharacter {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsKurotatoCharacter(t, i) {
-        return (i || new KurotatoCharacter).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new KurotatoCharacter)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -115,7 +118,9 @@ class KurotatoCharacter {
     }
     inititemidsArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetInitweaponidsAt(t) {
         return this.initweaponids(t)
@@ -130,12 +135,15 @@ class KurotatoCharacter {
     }
     initweaponidsArray() {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     name(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     sortid() {
         var t = this.J7.__offset(this.z7, 20);
@@ -144,7 +152,8 @@ class KurotatoCharacter {
     desc(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetDescparamsAt(t) {
         return this.descparams(t)
@@ -152,7 +161,8 @@ class KurotatoCharacter {
     descparams(t, i) {
         var s = this.J7.__offset(this.z7, 24),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     descparamsLength() {
         var t = this.J7.__offset(this.z7, 24);
@@ -161,7 +171,8 @@ class KurotatoCharacter {
     icon(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     relatedcharacterid() {
         var t = this.J7.__offset(this.z7, 28);
@@ -181,7 +192,8 @@ class KurotatoCharacter {
     excludedtags(t, i) {
         var s = this.J7.__offset(this.z7, 34),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     excludedtagsLength() {
         var t = this.J7.__offset(this.z7, 34);
@@ -193,7 +205,8 @@ class KurotatoCharacter {
     recommendedtags(t, i) {
         var s = this.J7.__offset(this.z7, 36),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     recommendedtagsLength() {
         var t = this.J7.__offset(this.z7, 36);
@@ -212,7 +225,9 @@ class KurotatoCharacter {
     }
     excludedrecommendweaponidsArray() {
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetExcludedrecommenditemidsAt(t) {
         return this.excludedrecommenditemids(t)
@@ -227,7 +242,9 @@ class KurotatoCharacter {
     }
     excludedrecommenditemidsArray() {
         var t = this.J7.__offset(this.z7, 40);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     simplecombatsubtypeid() {
         var t = this.J7.__offset(this.z7, 42);
@@ -246,7 +263,9 @@ class KurotatoCharacter {
     }
     initbuffsArray() {
         var t = this.J7.__offset(this.z7, 44);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetMainpropertyAt(t) {
         return this.mainproperty(t)
@@ -261,7 +280,9 @@ class KurotatoCharacter {
     }
     mainpropertyArray() {
         var t = this.J7.__offset(this.z7, 46);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     jumplevelid() {
         var t = this.J7.__offset(this.z7, 48);

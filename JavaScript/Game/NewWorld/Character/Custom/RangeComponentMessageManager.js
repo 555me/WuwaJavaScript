@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const Protocol_1 = require("../../../../Core/Define/Net/Protocol");
 class MessageRegisterCallBackInfo {
     constructor() {
-        this.EnterCallbacks = [], this.LeaveCallback = [], this.InitCallback = [], this.EnterCallbacks = [], this.LeaveCallback = [], this.InitCallback = []
+        this.EnterCallbacks = [], this.LeaveCallback = [], this.InitCallback = [], this.EnterCallbacks = [], this
+            .LeaveCallback = [], this.InitCallback = []
     }
 }
 class RangeComponentMessageManager {
@@ -123,5 +124,6 @@ class RangeComponentMessageManager {
             }
         }
     }
-}(exports.RangeComponentMessageManager = RangeComponentMessageManager).cj = void 0;
+}(exports.RangeComponentMessageManager = RangeComponentMessageManager)
+.cj = void 0;
 //# sourceMappingURL=RangeComponentMessageManager.js.map

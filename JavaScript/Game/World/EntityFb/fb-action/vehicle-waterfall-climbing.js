@@ -12,10 +12,12 @@ class VehicleWaterfallClimbing {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsVehicleWaterfallClimbing(i, t) {
-        return (t || new VehicleWaterfallClimbing).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new VehicleWaterfallClimbing)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsVehicleWaterfallClimbing(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleWaterfallClimbing).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleWaterfallClimbing)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     splineEntityId() {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class VehicleWaterfallClimbing {
     }
     changeGravity(i) {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? (i || new vehicle_waterfall_climb_gravity_config_js_1.VehicleWaterfallClimbGravityConfig).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (i || new vehicle_waterfall_climb_gravity_config_js_1.VehicleWaterfallClimbGravityConfig)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     static startVehicleWaterfallClimbing(i) {
         i.startObject(2)

@@ -12,10 +12,12 @@ class UndergroundStateInfo {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsUndergroundStateInfo(t, e) {
-        return (e || new UndergroundStateInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new UndergroundStateInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsUndergroundStateInfo(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new UndergroundStateInfo).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new UndergroundStateInfo)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     stateId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class UndergroundStateInfo {
     }
     restartPos(t) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startUndergroundStateInfo(t) {
         t.startObject(2)

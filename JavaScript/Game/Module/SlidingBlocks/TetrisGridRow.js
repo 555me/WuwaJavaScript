@@ -46,7 +46,8 @@ class TetrisGridRow {
                 });
             s.push(o)
         }
-        await Promise.all(s), e.CubeDestroyEffect?.IsValid() && (r = e.CubeDestroyEffect.StartTime + e.CubeDestroyEffect.LoopTime + e.CubeDestroyEffect.EndTime);
+        await Promise.all(s), e.CubeDestroyEffect?.IsValid() && (r = e.CubeDestroyEffect.StartTime + e
+            .CubeDestroyEffect.LoopTime + e.CubeDestroyEffect.EndTime);
         var a = EffectSystem_1.EffectSystem.GetEffectModel(t);
         if (a && (a = a.StartTime, r = Math.max(r, a)), r) {
             const _ = new CustomPromise_1.CustomPromise;
@@ -54,11 +55,14 @@ class TetrisGridRow {
                 _.SetResult()
             }, r * TimeUtil_1.TimeUtil.InverseMillisecond), await _.Promise
         }
-        EffectSystem_1.EffectSystem.StopEffectById(t, "Tetromino.TryExecuteLineClear", !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "lineClear特效播放完毕");
+        EffectSystem_1.EffectSystem.StopEffectById(t, "Tetromino.TryExecuteLineClear", !0), Log_1.Log
+        .CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "lineClear特效播放完毕");
         for (const u of i) {
             var l = this.PLC.get(u),
                 n = this.adp.get(u);
-            n && ItemMaterialManager_1.ItemMaterialManager.DisableActorData(n), SlidingBlocksUtil_1.SlidingBlocksUtil.DestroyCube(l.CubeActor), this.GameData.RemoveMinoData(l.Coord.X, this.RowIndex, "LineClearFall")
+            n && ItemMaterialManager_1.ItemMaterialManager.DisableActorData(n), SlidingBlocksUtil_1
+                .SlidingBlocksUtil.DestroyCube(l.CubeActor), this.GameData.RemoveMinoData(l.Coord.X, this.RowIndex,
+                    "LineClearFall")
         }
     }
     CheckEmpty() {
@@ -66,12 +70,18 @@ class TetrisGridRow {
     }
     async xup() {
         var e = SlidingBlocksGlobal_1.SlidingBlocksGlobal.GetLineClearEffectPath(this.GameData.PlayMode),
-            t = SlidingBlocksUtil_1.SlidingBlocksUtil.GetWorldLocationByCoord(this.GameData.GridSize.X / 2, this.RowIndex, this.GameData.OriginTransform);
+            t = SlidingBlocksUtil_1.SlidingBlocksUtil.GetWorldLocationByCoord(this.GameData.GridSize.X / 2, this
+                .RowIndex, this.GameData.OriginTransform);
         const i = new CustomPromise_1.CustomPromise;
-        t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(this.GameData.OriginTransform.GetRotation().ToUeQuat(), t.ToUeVector(), Vector_1.Vector.OneVectorDouble), e, "SpawnLineClearEffect", void 0, 3, void 0, () => {
-            i.SetResult()
-        });
-        return await i.Promise, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "生成消除特效", ["y", this.RowIndex]), t
+        t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(this
+                .GameData.OriginTransform.GetRotation()
+                .ToUeQuat(), t.ToUeVector(), Vector_1.Vector.OneVectorDouble), e, "SpawnLineClearEffect",
+            void 0, 3, void 0, () => {
+                i.SetResult()
+            });
+        return await i.Promise, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "生成消除特效", ["y", this
+            .RowIndex
+        ]), t
     }
     async C8p(e, i) {
         if (e && !StringUtils_1.StringUtils.IsBlank(e)) {
@@ -82,7 +92,8 @@ class TetrisGridRow {
         }
     }
     DrawDebug(e) {
-        for (var [, t] of this.PLC) UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t.CubeActor.D_K2_GetActorLocation(), `
+        for (var [, t] of this.PLC) UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t
+            .CubeActor.D_K2_GetActorLocation(), `
 
 y:` + t.Coord.Y.toFixed(2), void 0, e)
     }

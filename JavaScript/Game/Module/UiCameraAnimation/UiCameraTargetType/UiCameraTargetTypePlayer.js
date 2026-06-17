@@ -10,7 +10,8 @@ const UE = require("ue"),
     UiCameraTargetTypeBase_1 = require("./UiCameraTargetTypeBase");
 class UiCameraTargetTypePlayer extends UiCameraTargetTypeBase_1.UiCameraTargetTypeBase {
     GetTargetActor() {
-        return ControllerHolder_1.ControllerHolder.CharacterController.GetActor(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)
+        return ControllerHolder_1.ControllerHolder.CharacterController.GetActor(ModelManager_1.ModelManager
+            .SceneTeamModel.GetCurrentEntity)
     }
     GetTargetBodyKey() {
         if (this.JXm()) return "Motor";
@@ -21,12 +22,14 @@ class UiCameraTargetTypePlayer extends UiCameraTargetTypeBase_1.UiCameraTargetTy
         }
     }
     GetTargetSkeletalMesh() {
-        var e = ControllerHolder_1.ControllerHolder.CharacterController.GetActor(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity);
+        var e = ControllerHolder_1.ControllerHolder.CharacterController.GetActor(ModelManager_1.ModelManager
+            .SceneTeamModel.GetCurrentEntity);
         if (e) return e.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass())
     }
     JXm() {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        return !(!e || !(e = e.Entity.CheckGetComponent(246)) || !e.VehicleEntity?.Valid || "Motorcycle" !== e.VehicleType)
+        return !(!e || !(e = e.Entity.CheckGetComponent(246)) || !e.VehicleEntity?.Valid || "Motorcycle" !== e
+            .VehicleType)
     }
 }
 exports.UiCameraTargetTypePlayer = UiCameraTargetTypePlayer;

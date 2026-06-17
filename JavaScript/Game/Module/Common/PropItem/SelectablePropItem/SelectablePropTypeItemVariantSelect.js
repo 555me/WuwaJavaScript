@@ -42,7 +42,9 @@ class SelectablePropTypeItemVariantSelect extends SelectablePropComponentBase_1.
     }
     SetRoleIconState() {}
     OnStart() {
-        this.ebt = new ItemGridVariantSelect_1.ItemGridVariantSelect(this.RootItem.GetOwner()), this.ebt.GetFinishMiddleItem().SetUIActive(!1)
+        this.ebt = new ItemGridVariantSelect_1.ItemGridVariantSelect(this.RootItem.GetOwner()), this.ebt
+            .GetFinishMiddleItem()
+            .SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.ebt.Destroy()

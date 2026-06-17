@@ -13,9 +13,10 @@ const UE = require("ue"),
     ElementItem_1 = require("./ElementItem");
 class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.AffixEntry = void 0, this.Jf0 = void 0, this.Mli = void 0, this.rho = void 0, this.SPe = void 0, this.jli = () => {
-            return new ElementItem_1.ElementItem
-        }
+        super(...arguments), this.AffixEntry = void 0, this.Jf0 = void 0, this.Mli = void 0, this.rho = void 0,
+            this.SPe = void 0, this.jli = () => {
+                return new ElementItem_1.ElementItem
+            }
     }
     Update(e) {
         this.AffixEntry = e.AffixEntry, this.Jf0 = e.RoguelikeInfo, this.PKt()
@@ -44,20 +45,39 @@ class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     nho() {
         var e = this.Jf0.GetIsUnlock(this.AffixEntry);
-        this.GetSprite(3).SetUIActive(e), this.GetSprite(4).SetUIActive(!e)
+        this.GetSprite(3)
+            .SetUIActive(e), this.GetSprite(4)
+            .SetUIActive(!e)
     }
     sho() {
         var e, t, i, r = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueAffixConfig(this.AffixEntry.Id);
-        r && (e = ModelManager_1.ModelManager.RoguelikeModel.GetDescModel(), t = this.GetText(0), (i = this.GetText(7)).SetColor(this.AffixEntry?.IsUnlock ? UE.Color.FromHex("BEFE58FF") : UE.Color.FromHex("ECE5D8FF")), t.SetColor(this.AffixEntry?.IsUnlock ? UE.Color.FromHex("BEFE58FF") : UE.Color.FromHex("ECE5D8FF")), 0 === e ? (t.ShowTextNew(r.AffixDescSimple), i.ShowTextNew(r.AffixDescSimple)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(t, r.AffixDesc, ...r.AffixDescParam), LguiUtil_1.LguiUtil.SetLocalTextNew(i, r.AffixDesc, ...r.AffixDescParam)))
+        r && (e = ModelManager_1.ModelManager.RoguelikeModel.GetDescModel(), t = this.GetText(0), (i = this
+                .GetText(7))
+            .SetColor(this.AffixEntry?.IsUnlock ? UE.Color.FromHex("BEFE58FF") : UE.Color.FromHex(
+                "ECE5D8FF")), t.SetColor(this.AffixEntry?.IsUnlock ? UE.Color.FromHex("BEFE58FF") : UE.Color
+                .FromHex("ECE5D8FF")), 0 === e ? (t.ShowTextNew(r.AffixDescSimple), i.ShowTextNew(r
+                .AffixDescSimple)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(t, r.AffixDesc, ...r
+                .AffixDescParam), LguiUtil_1.LguiUtil.SetLocalTextNew(i, r.AffixDesc, ...r
+                .AffixDescParam)))
     }
     v4e() {
         var e = this.GetText(0),
-            e = e.GetTextRenderSize().X < e.Width,
-            t = this.GetHorizontalLayout(1).GetRootComponent().GetParentAsUIItem(),
+            e = e.GetTextRenderSize()
+            .X < e.Width,
+            t = this.GetHorizontalLayout(1)
+            .GetRootComponent()
+            .GetParentAsUIItem(),
             i = this.GetItem(6),
-            r = this.GetItem(5).GetOwner().GetComponentByClass(UE.UISizeControlByOther.StaticClass()),
-            s = (e ? t : i).GetOwner();
-        r.SetTargetActor(s), t.SetUIActive(e), i.SetUIActive(!e), void 0 === this.Mli && (this.Mli = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.jli, void 0)), void 0 === this.rho && (this.rho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.jli, this.GetItem(2).GetOwner()))
+            r = this.GetItem(5)
+            .GetOwner()
+            .GetComponentByClass(UE.UISizeControlByOther.StaticClass()),
+            s = (e ? t : i)
+            .GetOwner();
+        r.SetTargetActor(s), t.SetUIActive(e), i.SetUIActive(!e), void 0 === this.Mli && (this.Mli =
+                new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.jli, void 0)), void 0 ===
+            this.rho && (this.rho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.jli,
+                this.GetItem(2)
+                .GetOwner()))
     }
     Hxt() {
         var e = this.AffixEntry.GetSortElementInfoArrayByCount();

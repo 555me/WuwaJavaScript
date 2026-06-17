@@ -14,13 +14,16 @@ class TrapDefenseGoldCostItem extends CommonCurrencyItem_1.CommonCurrencyItem {
         }
     }
     async Init(e) {
-        await this.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem", e), this.SetButtonActive(!1), this.UpdateGoldCostNum()
+        await this.CreateThenShowByResourceIdAsync("UIItem_CommonCurrencyItem", e), this.SetButtonActive(!1),
+            this.UpdateGoldCostNum()
     }
     AddEventListener() {
-        ModelManager_1.ModelManager.TrapDefenseModel.BattleData.AddTreeVarUpdateDelegate(IQuest_1.ETrapDefenseSystemVarType.Gold, this.OnCurrentGoldUpdate)
+        ModelManager_1.ModelManager.TrapDefenseModel.BattleData.AddTreeVarUpdateDelegate(IQuest_1
+            .ETrapDefenseSystemVarType.Gold, this.OnCurrentGoldUpdate)
     }
     RemoveEventListener() {
-        ModelManager_1.ModelManager.TrapDefenseModel.BattleData.RemoveTreeVarUpdateDelegate(IQuest_1.ETrapDefenseSystemVarType.Gold, this.OnCurrentGoldUpdate)
+        ModelManager_1.ModelManager.TrapDefenseModel.BattleData.RemoveTreeVarUpdateDelegate(IQuest_1
+            .ETrapDefenseSystemVarType.Gold, this.OnCurrentGoldUpdate)
     }
     UpdateGoldCostNum() {
         this.SetCount(ModelManager_1.ModelManager.TrapDefenseModel.BattleData.GetGoldNum())

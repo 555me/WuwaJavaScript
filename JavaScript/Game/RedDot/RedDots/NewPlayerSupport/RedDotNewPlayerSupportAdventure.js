@@ -10,7 +10,8 @@ class RedDotNewPlayerSupportAdventure extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.RecallActivityInfoUpdate]
     }
     OnCheck(e) {
-        var t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.ActivityData;
+        var t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController
+            ?.ActivityData;
         return !!t && t.IsAdventureEntranceRedDot()
     }
 }

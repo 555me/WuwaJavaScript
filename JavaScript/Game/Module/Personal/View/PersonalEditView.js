@@ -15,18 +15,22 @@ const UE = require("ue"),
     PersonalPlayerTitleComponent_1 = require("./PersonalPlayerTitleComponent");
 class PersonalEditView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.tVi = 0, this.B7t = void 0, this.z5i = void 0, this.Z5i = void 0, this.Yac = void 0, this.p5i = void 0, this.m8t = void 0, this.zac = () => {
-            var t = new PersonalEditTabItem_1.PersonalEditTabItem;
-            return t.SetToggleCallBack(this.TabItemToggleClick), t
-        }, this.TabItemToggleClick = (t, i) => {
-            this.B7t.SelectGridProxy(t), this.ShowContent(i)
-        }, this.RefreshBtnConfirm = (t, i) => {
-            this.m8t.SetEnableClick(t), this.GetInteractionGroup(5).SetInteractable(t);
-            let e = "";
-            e = 2 === this.tVi ? i ? "Text_PhantomTakeOff_Text" : "ConfirmBox_173_ButtonText_1" : i ? "Text_InUse_Text" : "ConfirmBox_173_ButtonText_1", this.m8t.SetLocalTextNew(e)
-        }, this.m2e = () => {
-            UiManager_1.UiManager.IsViewOpen("PersonalOptionView") && UiManager_1.UiManager.CloseView("PersonalOptionView"), UiManager_1.UiManager.CloseView("PersonalEditView")
-        }
+        super(...arguments), this.tVi = 0, this.B7t = void 0, this.z5i = void 0, this.Z5i = void 0, this.Yac =
+            void 0, this.p5i = void 0, this.m8t = void 0, this.zac = () => {
+                var t = new PersonalEditTabItem_1.PersonalEditTabItem;
+                return t.SetToggleCallBack(this.TabItemToggleClick), t
+            }, this.TabItemToggleClick = (t, i) => {
+                this.B7t.SelectGridProxy(t), this.ShowContent(i)
+            }, this.RefreshBtnConfirm = (t, i) => {
+                this.m8t.SetEnableClick(t), this.GetInteractionGroup(5)
+                    .SetInteractable(t);
+                let e = "";
+                e = 2 === this.tVi ? i ? "Text_PhantomTakeOff_Text" : "ConfirmBox_173_ButtonText_1" : i ?
+                    "Text_InUse_Text" : "ConfirmBox_173_ButtonText_1", this.m8t.SetLocalTextNew(e)
+            }, this.m2e = () => {
+                UiManager_1.UiManager.IsViewOpen("PersonalOptionView") && UiManager_1.UiManager.CloseView(
+                    "PersonalOptionView"), UiManager_1.UiManager.CloseView("PersonalEditView")
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -39,7 +43,10 @@ class PersonalEditView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.tVi = this.OpenParam, this.p5i = ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData(), this.m8t = new ButtonItem_1.ButtonItem(this.GetButton(3).RootUIComp), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.zac);
+        this.tVi = this.OpenParam, this.p5i = ModelManager_1.ModelManager.PersonalModel.GetPersonalInfoData(),
+            this.m8t = new ButtonItem_1.ButtonItem(this.GetButton(3)
+                .RootUIComp), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this
+                .zac);
         var t = [],
             i = (t.push(0), ModelManager_1.ModelManager.FunctionModel.IsOpen(10061)),
             i = (i && t.push(1), ModelManager_1.ModelManager.FunctionModel.IsOpen(10082)),
@@ -52,13 +59,23 @@ class PersonalEditView extends UiViewBase_1.UiViewBase {
     async ShowContent(t) {
         switch (this.tVi = t, this.Z5i?.SetActive(!1), this.z5i?.SetActive(!1), this.Yac?.SetActive(!1), t) {
             case 0:
-                this.Z5i ? this.Z5i.SetActive(!0) : (this.Z5i = new PersonalHeadPhotoComponent_1.PersonalHeadPhotoComponent, this.Z5i.SetRefreshConfirmBtn(this.RefreshBtnConfirm), await this.Z5i.CreateThenShowByResourceIdAsync("UiItem_EditHead", this.GetItem(4))), this.m8t?.SetFunction(this.Z5i.OnClickConfirm);
+                this.Z5i ? this.Z5i.SetActive(!0) : (this.Z5i = new PersonalHeadPhotoComponent_1
+                        .PersonalHeadPhotoComponent, this.Z5i.SetRefreshConfirmBtn(this.RefreshBtnConfirm),
+                        await this.Z5i.CreateThenShowByResourceIdAsync("UiItem_EditHead", this.GetItem(4))),
+                    this.m8t?.SetFunction(this.Z5i.OnClickConfirm);
                 break;
             case 1:
-                this.z5i ? this.z5i.SetActive(!0) : (this.z5i = new PersonalCardComponent_1.PersonalCardComponent(void 0, !1, this.p5i), this.z5i.SetRefreshConfirmBtn(this.RefreshBtnConfirm), await this.z5i.CreateThenShowByResourceIdAsync("UiItem_EditCard", this.GetItem(4))), this.m8t?.SetFunction(this.z5i.OnClickConfirm);
+                this.z5i ? this.z5i.SetActive(!0) : (this.z5i = new PersonalCardComponent_1
+                    .PersonalCardComponent(void 0, !1, this.p5i), this.z5i.SetRefreshConfirmBtn(this
+                        .RefreshBtnConfirm), await this.z5i.CreateThenShowByResourceIdAsync(
+                        "UiItem_EditCard", this.GetItem(4))), this.m8t?.SetFunction(this.z5i.OnClickConfirm);
                 break;
             case 2:
-                this.Yac ? this.Yac.SetActive(!0) : (this.Yac = new PersonalPlayerTitleComponent_1.PersonalPlayerTitleComponent, this.Yac.SetPersonalInfoData(this.p5i), this.Yac.SetRefreshConfirmBtn(this.RefreshBtnConfirm), await this.Yac.CreateThenShowByResourceIdAsync("UiItem_EditTitles", this.GetItem(4))), this.m8t?.SetFunction(this.Yac.OnClickConfirm)
+                this.Yac ? this.Yac.SetActive(!0) : (this.Yac = new PersonalPlayerTitleComponent_1
+                        .PersonalPlayerTitleComponent, this.Yac.SetPersonalInfoData(this.p5i), this.Yac
+                        .SetRefreshConfirmBtn(this.RefreshBtnConfirm), await this.Yac
+                        .CreateThenShowByResourceIdAsync("UiItem_EditTitles", this.GetItem(4))), this.m8t
+                    ?.SetFunction(this.Yac.OnClickConfirm)
         }
         this.UpdateCollectNum()
     }
@@ -78,7 +95,8 @@ class PersonalEditView extends UiViewBase_1.UiViewBase {
     }
     OnClickedConfirm() {}
     OnBeforeDestroy() {
-        this.Z5i?.Destroy(), this.Z5i = void 0, this.z5i?.Destroy(), this.z5i = void 0, this.Yac?.Destroy(), this.Yac = void 0
+        this.Z5i?.Destroy(), this.Z5i = void 0, this.z5i?.Destroy(), this.z5i = void 0, this.Yac?.Destroy(),
+            this.Yac = void 0
     }
 }
 exports.PersonalEditView = PersonalEditView;

@@ -22,11 +22,14 @@ class ActivityRegressDoubleDropView extends ActivityRegressMainSubViewBase_1.Act
     async OnBeforeStartAsync() {
         this.B_1 = new ActivityRegressDoubleDropChallengeItem_1.ActivityRegressDoubleDropChallengeItem(1);
         var e = this.GetItem(0),
-            e = (await this.B_1.CreateThenShowByActorAsync(e.GetOwner()), this.k_1 = new ActivityRegressDoubleDropChallengeItem_1.ActivityRegressDoubleDropChallengeItem(2), this.GetItem(1));
+            e = (await this.B_1.CreateThenShowByActorAsync(e.GetOwner()), this.k_1 =
+                new ActivityRegressDoubleDropChallengeItem_1.ActivityRegressDoubleDropChallengeItem(2), this
+                .GetItem(1));
         await this.k_1.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnBeforeShow() {
-        super.OnBeforeShow(), ModelManager_1.ModelManager.ActivityRegressModel.MarkDoubleDropReminderShown(), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.MarkDoubleDropFirstRedDotShown()
+        super.OnBeforeShow(), ModelManager_1.ModelManager.ActivityRegressModel.MarkDoubleDropReminderShown(),
+            ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.MarkDoubleDropFirstRedDotShown()
     }
 }
 exports.ActivityRegressDoubleDropView = ActivityRegressDoubleDropView;

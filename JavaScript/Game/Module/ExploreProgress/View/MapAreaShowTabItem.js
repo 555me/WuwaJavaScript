@@ -21,10 +21,12 @@ class MapAreaShowTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         ]
     }
     RegisterViewModule(e) {
-        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence).SetRootItem(e)
+        e.AddUiTabViewBehavior(UiTabSequence_1.UiTabSequence)
+            .SetRootItem(e)
     }
     OnSetToggleState(e, t) {
-        this.GetExtendToggle(0).SetToggleStateForce(e, t)
+        this.GetExtendToggle(0)
+            .SetToggleStateForce(e, t)
     }
     OnRefresh(e, t, s) {
         e.Data && this.UpdateTabIcon(e.Data.GetIcon())
@@ -34,10 +36,12 @@ class MapAreaShowTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         return this.GetExtendToggle(0)
     }
     UpdateView(e) {
-        this.GetText(1).ShowTextNew(e.StateNameKey), this.RootItem.SetUIActive(!e.IsNoneState), this.UpdateTabRedDot(e)
+        this.GetText(1)
+            .ShowTextNew(e.StateNameKey), this.RootItem.SetUIActive(!e.IsNoneState), this.UpdateTabRedDot(e)
     }
     UpdateTabRedDot(e) {
-        e.IsNoneState || (e = e.HasCanTakeStageReward(), this.GetItem(2)?.SetUIActive(e))
+        e.IsNoneState || (e = e.HasCanTakeStageReward(), this.GetItem(2)
+            ?.SetUIActive(e))
     }
 }
 exports.MapAreaShowTabItem = MapAreaShowTabItem;

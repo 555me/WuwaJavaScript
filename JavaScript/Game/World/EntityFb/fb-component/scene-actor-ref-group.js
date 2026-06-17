@@ -12,10 +12,12 @@ class SceneActorRefGroup {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSceneActorRefGroup(t, e) {
-        return (e || new SceneActorRefGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SceneActorRefGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSceneActorRefGroup(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SceneActorRefGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SceneActorRefGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     entityState(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class SceneActorRefGroup {
     }
     actions(t, e) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (e || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class SceneActorRefGroup {
         return t.endObject()
     }
     static createSceneActorRefGroup(t, e, r) {
-        return SceneActorRefGroup.startSceneActorRefGroup(t), SceneActorRefGroup.addEntityState(t, e), SceneActorRefGroup.addActions(t, r), SceneActorRefGroup.endSceneActorRefGroup(t)
+        return SceneActorRefGroup.startSceneActorRefGroup(t), SceneActorRefGroup.addEntityState(t, e),
+            SceneActorRefGroup.addActions(t, r), SceneActorRefGroup.endSceneActorRefGroup(t)
     }
 }
 exports.SceneActorRefGroup = SceneActorRefGroup;

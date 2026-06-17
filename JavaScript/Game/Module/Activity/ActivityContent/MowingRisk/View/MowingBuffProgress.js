@@ -21,10 +21,14 @@ class BuffNodeTweenData {
 }
 class MowingBuffProgress extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.f9a = [], this.u9a = void 0, this.ujr = void 0, this.Delegate = void 0, this.Tweener = void 0, this.T6_ = !1, this.b6_ = 0, this.L6_ = 0, this.w6_ = new Queue_1.Queue, this.OAn = i => {
-            var e;
-            this.GetSprite(1).SetFillAmount(i), 0 !== this.w6_.Size && (e = this.w6_.Front) && i >= e.Percentage && (e.BuffNodeItem.PlayUnlockSequence(), this.w6_.Pop())
-        }
+        super(...arguments), this.f9a = [], this.u9a = void 0, this.ujr = void 0, this.Delegate = void 0, this
+            .Tweener = void 0, this.T6_ = !1, this.b6_ = 0, this.L6_ = 0, this.w6_ = new Queue_1.Queue, this
+            .OAn = i => {
+                var e;
+                this.GetSprite(1)
+                    .SetFillAmount(i), 0 !== this.w6_.Size && (e = this.w6_.Front) && i >= e.Percentage && (e
+                        .BuffNodeItem.PlayUnlockSequence(), this.w6_.Pop())
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,13 +42,19 @@ class MowingBuffProgress extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var i = new MowingBuffIntroduce_1.MowingBuffIntroduce;
-        await i.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.u9a = i, this.GetItem(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1), this.ujr = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Delegate = (0, puerts_1.toManualReleaseDelegate)(this.OAn)
+        await i.CreateThenShowByActorAsync(this.GetItem(5)
+                .GetOwner()), this.u9a = i, this.GetItem(3)
+            ?.SetUIActive(!1), this.GetItem(4)
+            ?.SetUIActive(!1), this.ujr = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this
+            .Delegate = (0, puerts_1.toManualReleaseDelegate)(this.OAn)
     }
     async gDo(i) {
         var e = i % 2 == 0 ? 3 : 4,
-            e = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(e), this.GetHorizontalLayout(2).RootUIComp),
+            e = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(e), this.GetHorizontalLayout(2)
+                .RootUIComp),
             s = new MowingBuffUnit_1.MowingBuffUnit;
-        await (this.f9a[i] = s).CreateThenShowByActorAsync(e.GetOwner())
+        await (this.f9a[i] = s)
+        .CreateThenShowByActorAsync(e.GetOwner())
     }
     RefreshByCustomData(i) {
         var e = new UiAsyncTask_1.UiAsyncTask("MowingBuffProgress.RefreshByCustomDataAsync", async () => {
@@ -65,17 +75,21 @@ class MowingBuffProgress extends UiPanelBase_1.UiPanelBase {
         var a = ModelManager_1.ModelManager.MowingRiskModel,
             h = a.GetProgressPanelBasicBuffCountRecord(),
             n = e.CurBasicBuffCount;
-        if (h === n) this.T6_ = !1, this.GetSprite(1).SetFillAmount(e.ProgressPercentage);
+        if (h === n) this.T6_ = !1, this.GetSprite(1)
+            .SetFillAmount(e.ProgressPercentage);
         else {
             a.RecordProgressPanelBasicBuffCount(n);
             var o = a.GetProgressOverallPercentage(e.ArtifactId, h),
                 u = e.ProgressPercentage;
-            if (MathUtils_1.MathUtils.IsNearlyEqual(o, u)) this.T6_ = !1, this.GetSprite(1).SetFillAmount(e.ProgressPercentage);
+            if (MathUtils_1.MathUtils.IsNearlyEqual(o, u)) this.T6_ = !1, this.GetSprite(1)
+                .SetFillAmount(e.ProgressPercentage);
             else {
-                this.R6_(), this.GetSprite(1).SetFillAmount(o), this.T6_ = !0, this.b6_ = o, this.L6_ = u, this.w6_.Clear();
+                this.R6_(), this.GetSprite(1)
+                    .SetFillAmount(o), this.T6_ = !0, this.b6_ = o, this.L6_ = u, this.w6_.Clear();
                 for (let i = 0; i < t.length; i++) {
                     var f, U = t[i].ThresholdCount;
-                    h < U && U <= n && (U = a.GetProgressOverallPercentage(e.ArtifactId, U), f = this.f9a[i], U = new BuffNodeTweenData(U, f), f.UpdateUnlockState(!1), this.w6_.Push(U))
+                    h < U && U <= n && (U = a.GetProgressOverallPercentage(e.ArtifactId, U), f = this.f9a[i],
+                        U = new BuffNodeTweenData(U, f), f.UpdateUnlockState(!1), this.w6_.Push(U))
                 }
             }
         }
@@ -86,7 +100,8 @@ class MowingBuffProgress extends UiPanelBase_1.UiPanelBase {
     async PlayProgressTween() {
         if (this.T6_) {
             const i = new CustomPromise_1.CustomPromise;
-            this.R6_(), this.Tweener = UE.LTweenBPLibrary.FloatTo(this.RootItem, this.Delegate, this.b6_, this.L6_, .2), this.Tweener?.OnCompleteCallBack.Bind(() => {
+            this.R6_(), this.Tweener = UE.LTweenBPLibrary.FloatTo(this.RootItem, this.Delegate, this.b6_, this
+                .L6_, .2), this.Tweener?.OnCompleteCallBack.Bind(() => {
                 i.SetResult(!0)
             }), await i.Promise
         }

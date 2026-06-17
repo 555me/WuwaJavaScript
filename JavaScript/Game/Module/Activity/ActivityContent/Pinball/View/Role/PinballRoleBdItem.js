@@ -20,7 +20,8 @@ class PinballRoleBdItem extends UiPanelBase_1.UiPanelBase {
     }
     bl() {
         var e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleBdConfigById(this.t5C);
-        e && (this.GetSprite(0).SetColor(UE.Color.FromHex(e.BgColor)), this.SetTextureByPath(e.Icon, this.GetTexture(1)))
+        e && (this.GetSprite(0)
+            .SetColor(UE.Color.FromHex(e.BgColor)), this.SetTextureByPath(e.Icon, this.GetTexture(1)))
     }
 }
 exports.PinballRoleBdItem = PinballRoleBdItem;

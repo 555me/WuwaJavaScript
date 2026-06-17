@@ -34,9 +34,16 @@ class FishingDockReputationItem extends UiPanelBase_1.UiPanelBase {
         var e = ModelManager_1.ModelManager.FishingModel.GetFishingReputationLevelByItemCount(i),
             r = ModelManager_1.ModelManager.FishingModel.GetConfigMaxFishingReputationLevel();
         let a = 0;
-        r <= e ? (n = ConfigManager_1.ConfigManager.FishingConfig.GetFishingReputationByLevel(r - 1), r = ConfigManager_1.ConfigManager.FishingConfig.GetFishingReputationByLevel(r), a = r.Exp - n.Exp, i -= n.Exp) : 1 <= e && (r = ConfigManager_1.ConfigManager.FishingConfig.GetFishingReputationByLevel(e), n = ConfigManager_1.ConfigManager.FishingConfig.GetFishingReputationByLevel(e + 1), a = n.Exp - r.Exp, i -= r.Exp);
+        r <= e ? (n = ConfigManager_1.ConfigManager.FishingConfig.GetFishingReputationByLevel(r - 1), r =
+            ConfigManager_1.ConfigManager.FishingConfig.GetFishingReputationByLevel(r), a = r.Exp - n.Exp,
+            i -= n.Exp) : 1 <= e && (r = ConfigManager_1.ConfigManager.FishingConfig
+            .GetFishingReputationByLevel(e), n = ConfigManager_1.ConfigManager.FishingConfig
+            .GetFishingReputationByLevel(e + 1), a = n.Exp - r.Exp, i -= r.Exp);
         var n = i / a;
-        this.GetTexture(0).SetFillAmount(n < 1 ? n : 1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "PrefabTextItem_3692737534_Text", e), this.GetText(2).SetText(i + "/" + a)
+        this.GetTexture(0)
+            .SetFillAmount(n < 1 ? n : 1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1),
+                "PrefabTextItem_3692737534_Text", e), this.GetText(2)
+            .SetText(i + "/" + a)
     }
 }
 exports.FishingDockReputationItem = FishingDockReputationItem;

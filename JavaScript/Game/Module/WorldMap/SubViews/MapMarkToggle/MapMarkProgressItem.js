@@ -7,7 +7,9 @@ const UE = require("ue"),
 class MapMarkProgressItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.DNl = void 0, this.d_d = s => {
-            this.DNl?.SetProgressCallback(s), this.GetText(1).SetText((s / this.DNl.ProgressMax * 100).toFixed(0))
+            this.DNl?.SetProgressCallback(s), this.GetText(1)
+                .SetText((s / this.DNl.ProgressMax * 100)
+                    .toFixed(0))
         }
     }
     OnRegisterComponent() {
@@ -18,10 +20,14 @@ class MapMarkProgressItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(s) {
-        this.DNl = s, this.GetText(0).ShowTextNew(s.NameId);
+        this.DNl = s, this.GetText(0)
+            .ShowTextNew(s.NameId);
         var t = s.Progress,
             r = this.GetSlider(2);
-        r.SetMinValue(s.ProgressMin, !1, !1), r.SetMaxValue(s.ProgressMax, !1, !1), r.SetValue(t, !0), r.OnValueChangeCb.Bind(this.d_d), this.GetText(1).SetText((t / this.DNl.ProgressMax * 100).toFixed(0))
+        r.SetMinValue(s.ProgressMin, !1, !1), r.SetMaxValue(s.ProgressMax, !1, !1), r.SetValue(t, !0), r
+            .OnValueChangeCb.Bind(this.d_d), this.GetText(1)
+            .SetText((t / this.DNl.ProgressMax * 100)
+                .toFixed(0))
     }
 }
 exports.MapMarkProgressItem = MapMarkProgressItem;

@@ -11,10 +11,12 @@ class DisableSkillOperation {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsDisableSkillOperation(i, t) {
-        return (t || new DisableSkillOperation).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new DisableSkillOperation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsDisableSkillOperation(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableSkillOperation).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableSkillOperation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class DisableSkillOperation {
         return i.endObject()
     }
     static createDisableSkillOperation(i, t, e, s) {
-        return DisableSkillOperation.startDisableSkillOperation(i), DisableSkillOperation.addType(i, t), DisableSkillOperation.addDisplayMode(i, e), DisableSkillOperation.addDisableSkillWheel(i, s), DisableSkillOperation.endDisableSkillOperation(i)
+        return DisableSkillOperation.startDisableSkillOperation(i), DisableSkillOperation.addType(i, t),
+            DisableSkillOperation.addDisplayMode(i, e), DisableSkillOperation.addDisableSkillWheel(i, s),
+            DisableSkillOperation.endDisableSkillOperation(i)
     }
 }
 exports.DisableSkillOperation = DisableSkillOperation;

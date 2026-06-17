@@ -4,7 +4,10 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PinballMainViewModel = void 0;
 class PinballMainViewModel {
     constructor() {
-        this.vxc = void 0, this.dQa = [], this.U6C = void 0, this.ChangePlanetTexture = void 0, this.ChangePlanetMaskTexture = void 0, this.ChangePlanetSwitchTexture = void 0, this.SetViewTitle = void 0, this.SetViewIcon = void 0, this.SetViewHelpId = void 0, this.SetViewHelpBtnActive = void 0, this.Dj1 = void 0
+        this.vxc = void 0, this.dQa = [], this.U6C = void 0, this.ChangePlanetTexture = void 0, this
+            .ChangePlanetMaskTexture = void 0, this.ChangePlanetSwitchTexture = void 0, this.SetViewTitle = void 0,
+            this.SetViewIcon = void 0, this.SetViewHelpId = void 0, this.SetViewHelpBtnActive = void 0, this.Dj1 =
+            void 0
     }
     SetChapterData(t) {
         this.vxc = t

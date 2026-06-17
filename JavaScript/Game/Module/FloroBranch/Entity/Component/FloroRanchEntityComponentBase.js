@@ -22,5 +22,6 @@ class FloroRanchEntityComponentBase {
     OnInit() {}
     OnTick(t) {}
     OnEnd() {}
-}(exports.FloroRanchEntityComponentBase = FloroRanchEntityComponentBase).Id = 0;
+}(exports.FloroRanchEntityComponentBase = FloroRanchEntityComponentBase)
+.Id = 0;
 //# sourceMappingURL=FloroRanchEntityComponentBase.js.map

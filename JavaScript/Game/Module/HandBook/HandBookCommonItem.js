@@ -8,7 +8,8 @@ class HandBookCommonItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGr
         super(...arguments), this.HandBookCommonItemData = void 0
     }
     OnRefresh(e, t, o) {
-        var s = (this.HandBookCommonItemData = e).IsLock,
+        var s = (this.HandBookCommonItemData = e)
+            .IsLock,
             s = {
                 Type: 4,
                 Data: e,

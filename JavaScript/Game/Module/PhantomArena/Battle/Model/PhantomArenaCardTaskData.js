@@ -6,7 +6,8 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem");
 class PhantomArenaCardTaskData {
     constructor(t) {
-        this.IsOwn = t, this.aG1 = [], this.iEu = !1, this.FinishTaskNum = 0, this.IsExecuteFourCostLogic = !1, this.TaskCardConfigId = 0
+        this.IsOwn = t, this.aG1 = [], this.iEu = !1, this.FinishTaskNum = 0, this.IsExecuteFourCostLogic = !1, this
+            .TaskCardConfigId = 0
     }
     get IsAllFinish() {
         return this.iEu

@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 class BulletDataTimeScale {
     constructor(t) {
-        this.L9o = void 0, this.D9o = void 0, this.R9o = void 0, this.U9o = void 0, this.A9o = void 0, this.P9o = void 0, this.x9o = void 0, this.yx1 = !1, this.w9o = void 0, this.B9o = void 0, this.b9o = void 0, this.rSa = void 0, this.Pe = t
+        this.L9o = void 0, this.D9o = void 0, this.R9o = void 0, this.U9o = void 0, this.A9o = void 0, this.P9o =
+            void 0, this.x9o = void 0, this.yx1 = !1, this.w9o = void 0, this.B9o = void 0, this.b9o = void 0, this
+            .rSa = void 0, this.Pe = t
     }
     get AreaTimeScale() {
         return void 0 === this.L9o && (this.L9o = this.Pe.区域受击者时间膨胀), this.L9o
@@ -30,7 +32,9 @@ class BulletDataTimeScale {
     }
     get CharacterCustomKeyTimeScale() {
         var t;
-        return this.yx1 || (this.yx1 = !0, t = this.Pe.自定义连携顿帧单位key, StringUtils_1.StringUtils.IsBlank(t)) || 0 < (t = t.split(",")).length && (this.w9o = t), this.w9o
+        return this.yx1 || (this.yx1 = !0, t = this.Pe.自定义连携顿帧单位key, StringUtils_1.StringUtils.IsBlank(t)) || 0 < (
+                t = t.split(","))
+            .length && (this.w9o = t), this.w9o
     }
     get AttackerTimeScaleOnHitWeakPoint() {
         return void 0 === this.B9o && (this.B9o = this.Pe.命中弱点攻击者顿帧), this.B9o

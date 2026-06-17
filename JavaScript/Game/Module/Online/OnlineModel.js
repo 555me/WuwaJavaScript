@@ -27,16 +27,30 @@ exports.onlineContinuingChallengeIcon = {
 };
 class OnlineModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ZGi = void 0, this.eNi = void 0, this.tNi = void 0, this.WorldTeamPlayerFightInfo = [], this.iNi = Protocol_1.Aki.Protocol.Y8s.Proto_ConfirmJoin, this.oNi = void 0, this.rNi = 0, this.nNi = 0, this.sNi = 0, this.aNi = 0, this.hNi = void 0, this.lNi = 3, this._Ni = !1, this.uNi = !1, this.cNi = void 0, this.mNi = new Map, this.dNi = -1, this.CNi = -1, this.gNi = !0, this.fNi = new Map, this.CachePlayerData = void 0, this.SingleTipsOpen = !1, this.HallViewIsShowSearching = !1, this.Ofa = (e, t) => {
-            var i = ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel;
-            return e.PlayerOriginWorldLevel > i && t.PlayerOriginWorldLevel > i || e.PlayerOriginWorldLevel <= i && t.PlayerOriginWorldLevel <= i ? t.PlayerLastOfflineTime - e.PlayerLastOfflineTime : e.PlayerOriginWorldLevel - t.PlayerOriginWorldLevel
-        }, this.$Ga = new Map, this.OtherScenePlayerDataList = [], this.qh1 = !0
+        super(...arguments), this.ZGi = void 0, this.eNi = void 0, this.tNi = void 0, this
+            .WorldTeamPlayerFightInfo = [], this.iNi = Protocol_1.Aki.Protocol.Y8s.Proto_ConfirmJoin, this.oNi =
+            void 0, this.rNi = 0, this.nNi = 0, this.sNi = 0, this.aNi = 0, this.hNi = void 0, this.lNi = 3,
+            this._Ni = !1, this.uNi = !1, this.cNi = void 0, this.mNi = new Map, this.dNi = -1, this.CNi = -1,
+            this.gNi = !0, this.fNi = new Map, this.CachePlayerData = void 0, this.SingleTipsOpen = !1, this
+            .HallViewIsShowSearching = !1, this.Ofa = (e, t) => {
+                var i = ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel;
+                return e.PlayerOriginWorldLevel > i && t.PlayerOriginWorldLevel > i || e
+                    .PlayerOriginWorldLevel <= i && t.PlayerOriginWorldLevel <= i ? t.PlayerLastOfflineTime - e
+                    .PlayerLastOfflineTime : e.PlayerOriginWorldLevel - t.PlayerOriginWorldLevel
+            }, this.$Ga = new Map, this.OtherScenePlayerDataList = [], this.qh1 = !0
     }
     OnInit() {
-        return this.ZGi = new Array, this.eNi = new Array, this.tNi = new Array, this.oNi = new Map, this.hNi = new Map, this.rNi = -1, this.aNi = -1, this.nNi = CommonParamById_1.configCommonParamById.GetIntConfig("apply_valid_time"), this.sNi = CommonParamById_1.configCommonParamById.GetIntConfig("world_level_enter_diff"), this.cNi = new Map, !0
+        return this.ZGi = new Array, this.eNi = new Array, this.tNi = new Array, this.oNi = new Map, this.hNi =
+            new Map, this.rNi = -1, this.aNi = -1, this.nNi = CommonParamById_1.configCommonParamById
+            .GetIntConfig("apply_valid_time"), this.sNi = CommonParamById_1.configCommonParamById.GetIntConfig(
+                "world_level_enter_diff"), this.cNi = new Map, !0
     }
     OnClear() {
-        return this.ZGi && (this.ZGi.length = 0), this.ZGi = void 0, this.eNi && (this.eNi.length = 0), this.eNi = void 0, this.tNi && (this.tNi.length = 0), this.tNi = void 0, this.oNi && this.oNi.clear(), this.oNi = void 0, this.hNi && this.hNi.clear(), this.hNi = void 0, this.rNi = void 0, this.nNi = void 0, this.sNi = void 0, this.cNi?.clear(), this.cNi = void 0, this.mNi && this.mNi.clear(), this.fNi && this.fNi.clear(), this.dNi = -1, this.CNi = -1, this.gNi = !0
+        return this.ZGi && (this.ZGi.length = 0), this.ZGi = void 0, this.eNi && (this.eNi.length = 0), this
+            .eNi = void 0, this.tNi && (this.tNi.length = 0), this.tNi = void 0, this.oNi && this.oNi.clear(),
+            this.oNi = void 0, this.hNi && this.hNi.clear(), this.hNi = void 0, this.rNi = void 0, this.nNi =
+            void 0, this.sNi = void 0, this.cNi?.clear(), this.cNi = void 0, this.mNi && this.mNi.clear(), this
+            .fNi && this.fNi.clear(), this.dNi = -1, this.CNi = -1, this.gNi = !0
     }
     OnLeaveLevel() {
         return this.mNi && this.mNi.clear(), this.dNi = -1, this.CNi = -1, this.gNi = !0, this.$Ga.clear(), !0
@@ -105,7 +119,10 @@ class OnlineModel extends ModelBase_1.ModelBase {
         this.aNi = e
     }
     SetPermissionsSetting(e) {
-        this.iNi = e, ModelManager_1.ModelManager.GameModeModel?.IsMulti && this.GetIsMyTeam() && (e = this.GetGameJoinTypeToPlayStationJoinType(), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.SetPlayerSessionJoinAbleUserType(e))
+        this.iNi = e, ModelManager_1.ModelManager.GameModeModel?.IsMulti && this.GetIsMyTeam() && (e = this
+            .GetGameJoinTypeToPlayStationJoinType(), PlatformSdkManagerNew_1.PlatformSdkManagerNew
+            .GetPlatformSdk()
+            ?.SetPlayerSessionJoinAbleUserType(e))
     }
     CleanSearchResultList() {
         this.tNi.length = 0
@@ -129,13 +146,15 @@ class OnlineModel extends ModelBase_1.ModelBase {
         this.ZGi.push(e)
     }
     SortWorldList(e) {
-        (e ? this.eNi : this.ZGi)?.sort(this.Ofa)
+        (e ? this.eNi : this.ZGi)
+        ?.sort(this.Ofa)
     }
     PushCurrentApplyList(e) {
         this.oNi.set(e.PlayerId, e), -1 === this.rNi && (this.rNi = e.PlayerId)
     }
     PushCurrentTeamList(e) {
-        this.hNi.set(e.PlayerId, e), ModelManager_1.ModelManager.KuroSdkModel.RefreshPlayerChatPermissionByPlayerDetails(e.PlayerDetails)
+        this.hNi.set(e.PlayerId, e), ModelManager_1.ModelManager.KuroSdkModel
+            .RefreshPlayerChatPermissionByPlayerDetails(e.PlayerDetails)
     }
     DeleteCurrentApplyListById(t) {
         if (this.oNi.delete(t), this.oNi.size < 1) this.rNi = -1;
@@ -174,7 +193,8 @@ class OnlineModel extends ModelBase_1.ModelBase {
         return -1 !== this.aNi
     }
     GetIsMyTeam() {
-        return ModelManager_1.ModelManager.OnlineModel.OwnerId === ModelManager_1.ModelManager.PlayerInfoModel.GetId()
+        return ModelManager_1.ModelManager.OnlineModel.OwnerId === ModelManager_1.ModelManager.PlayerInfoModel
+            .GetId()
     }
     GetExistOnlineTeam() {
         return -1 !== ModelManager_1.ModelManager.OnlineModel.OwnerId
@@ -202,7 +222,8 @@ class OnlineModel extends ModelBase_1.ModelBase {
     DisableOnline(t, e, i = 0, r = 0) {
         if (e) {
             let e = !1;
-            for (var [s] of this.cNi) s.TreeId === i && s.NodeId === r && s.Type === t && (this.cNi?.set(s, t), e = !0);
+            for (var [s] of this.cNi) s.TreeId === i && s.NodeId === r && s.Type === t && (this.cNi?.set(s, t),
+                e = !0);
             e || this.cNi?.set({
                 Type: t,
                 TreeId: i,
@@ -222,7 +243,8 @@ class OnlineModel extends ModelBase_1.ModelBase {
         this.WorldTeamPlayerFightInfo.length = 0
     }
     DeleteWorldTeamPlayerFightInfo(e) {
-        for (const t of this.WorldTeamPlayerFightInfo) t.PlayerId === e && this.WorldTeamPlayerFightInfo.splice(this.WorldTeamPlayerFightInfo.indexOf(t), 1)
+        for (const t of this.WorldTeamPlayerFightInfo) t.PlayerId === e && this.WorldTeamPlayerFightInfo.splice(
+            this.WorldTeamPlayerFightInfo.indexOf(t), 1)
     }
     PushWorldTeamPlayerFightInfo(e) {
         this.WorldTeamPlayerFightInfo.push(e)
@@ -243,7 +265,8 @@ class OnlineModel extends ModelBase_1.ModelBase {
                 for (const s of r.kVn)
                     if (-1 === s.GVn) {
                         var i = new Array;
-                        for (const n of s.dUs) i.push(new OnlineHallData_1.WorldTeamRoleInfo(n.Q6n, n.eI_, n.F6n));
+                        for (const n of s.dUs) i.push(new OnlineHallData_1.WorldTeamRoleInfo(n.Q6n, n.eI_, n
+                            .F6n));
                         t.RoleInfos = i
                     }
         }
@@ -287,7 +310,8 @@ class OnlineModel extends ModelBase_1.ModelBase {
         if (i) {
             if (r) {
                 for (const e of r) {
-                    const s = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e)?.Entity;
+                    const s = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e)
+                        ?.Entity;
                     s?.Valid && s.EnableByKey(0, !0)
                 }
                 this.$Ga.delete(t)
@@ -298,7 +322,10 @@ class OnlineModel extends ModelBase_1.ModelBase {
                 ParamType: 2,
                 IsControl: !0
             });
-            (e = i ? ModelManager_1.ModelManager.CreatureModel.GetEntity(i.GetCreatureDataId())?.Entity : e)?.Valid && (r || (r = new Set, this.$Ga.set(t, r)), r.has(e.Id) || (e.DisableByKey(0, !0), r.add(e.Id)))
+            (e = i ? ModelManager_1.ModelManager.CreatureModel.GetEntity(i.GetCreatureDataId())
+                ?.Entity : e)
+            ?.Valid && (r || (r = new Set, this.$Ga.set(t, r)), r.has(e.Id) || (e.DisableByKey(0, !0), r.add(e
+                .Id)))
         }
     }
     RemovePlayerDisableHandles(e) {
@@ -326,24 +353,29 @@ class OnlineModel extends ModelBase_1.ModelBase {
         this.OtherScenePlayerDataList.length = 0
     }
     DeleteOtherScenePlayerDataList(e) {
-        for (const t of this.OtherScenePlayerDataList) t.PlayerId === e && this.OtherScenePlayerDataList.splice(this.OtherScenePlayerDataList.indexOf(t), 1)
+        for (const t of this.OtherScenePlayerDataList) t.PlayerId === e && this.OtherScenePlayerDataList.splice(
+            this.OtherScenePlayerDataList.indexOf(t), 1)
     }
     PushOtherScenePlayerDataList(e) {
-        this.OtherScenePlayerDataList.push(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ScenePlayerChanged)
+        this.OtherScenePlayerDataList.push(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .ScenePlayerChanged)
     }
     GetOtherScenePlayerDataByPlayerId(e) {
         for (const t of this.OtherScenePlayerDataList)
             if (t.PlayerId === e) return t
     }
     SetPlayerGravityIsNormal(e) {
-        e && (0 !== e.X || 0 !== e.Y || -1 !== e.Z) ? this.qh1 = !1 : this.qh1 = !0, this.DisableOnline(3, !this.qh1)
+        e && (0 !== e.X || 0 !== e.Y || -1 !== e.Z) ? this.qh1 = !1 : this.qh1 = !0, this.DisableOnline(3, !this
+            .qh1)
     }
     GetMultiInstanceRecommendLevelText(e) {
         let t = "";
         var i = ModelManager_1.ModelManager.OnlineModel.OwnerId,
-            i = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(i).WorldLevel,
+            i = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(i)
+            .WorldLevel,
             e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(e, i);
-        return t = 0 < e ? "-" + StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RecommendLevel") ?? "", e.toString()) : t
+        return t = 0 < e ? "-" + StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang
+            .GetLocalTextNew("RecommendLevel") ?? "", e.toString()) : t
     }
 }
 exports.OnlineModel = OnlineModel;

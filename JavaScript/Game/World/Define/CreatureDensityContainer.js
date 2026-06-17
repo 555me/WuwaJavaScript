@@ -24,12 +24,14 @@ class CreatureDensityContainer {
     }
     AddItem(t, e, s) {
         var r = new CreatureDensityItem(t, e, s);
-        for (this.CreatureDensityMap.set(t, r), this.PbDataDensityMap.set(s.v9n, r); this.DensityArray.length <= r.DensityLevel;) this.DensityArray.push(new Map);
+        for (this.CreatureDensityMap.set(t, r), this.PbDataDensityMap.set(s.v9n, r); this.DensityArray.length <= r
+            .DensityLevel;) this.DensityArray.push(new Map);
         return this.DensityArray[r.DensityLevel].set(t, r), r
     }
     RemoveItem(t) {
         var e = this.CreatureDensityMap.get(t);
-        if (e) return this.CreatureDensityMap.delete(t), this.PbDataDensityMap.delete(e.EntityData.v9n), this.DensityArray[e.DensityLevel].delete(t), e
+        if (e) return this.CreatureDensityMap.delete(t), this.PbDataDensityMap.delete(e.EntityData.v9n), this
+            .DensityArray[e.DensityLevel].delete(t), e
     }
     Clear() {
         this.CreatureDensityMap.clear(), this.PbDataDensityMap.clear();

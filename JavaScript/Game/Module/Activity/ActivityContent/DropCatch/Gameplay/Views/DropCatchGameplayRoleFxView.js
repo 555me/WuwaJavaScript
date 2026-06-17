@@ -10,7 +10,8 @@ const puerts_1 = require("puerts"),
 class DropCatchGameplayRoleFxView extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Jna = void 0, this.uGo = void 0, this.YFo = e => {
-            this.GetUiNiagara(0)?.SetNiagaraVarFloat("Dissolve", e)
+            this.GetUiNiagara(0)
+                ?.SetNiagaraVarFloat("Dissolve", e)
         }
     }
     OnRegisterComponent() {
@@ -25,24 +26,32 @@ class DropCatchGameplayRoleFxView extends UiPanelBase_1.UiPanelBase {
         this.ResetView(), this.uGo = (0, puerts_1.toManualReleaseDelegate)(this.YFo)
     }
     PlayShield() {
-        this.GetUiNiagara(0)?.SetUIActive(!0), this.vqC(0, 1, TWEENTIME, 12)
+        this.GetUiNiagara(0)
+            ?.SetUIActive(!0), this.vqC(0, 1, TWEENTIME, 12)
     }
     PlayAdd() {
-        this.GetUiNiagara(1)?.SetUIActive(!0), this.GetUiNiagara(1)?.ActivateSystem(!0)
+        this.GetUiNiagara(1)
+            ?.SetUIActive(!0), this.GetUiNiagara(1)
+            ?.ActivateSystem(!0)
     }
     PlayShieldEnd() {
         this.vqC(1, 0, TWEENTIME, 12, () => {
-            this.GetUiNiagara(0)?.SetUIActive(!1)
+            this.GetUiNiagara(0)
+                ?.SetUIActive(!1)
         })
     }
     PlaySpeedUp() {
-        this.GetUiNiagara(3)?.SetUIActive(!0), this.GetUiNiagara(3)?.ActivateSystem(!0)
+        this.GetUiNiagara(3)
+            ?.SetUIActive(!0), this.GetUiNiagara(3)
+            ?.ActivateSystem(!0)
     }
     HideSpeedUp() {
-        this.GetUiNiagara(3)?.SetUIActive(!1)
+        this.GetUiNiagara(3)
+            ?.SetUIActive(!1)
     }
     vqC(e, t, i, s, h) {
-        this.yqC(), this.Jna = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.uGo, e, t, i, 0, s), this.Jna.OnCompleteCallBack.Bind(() => {
+        this.yqC(), this.Jna = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.uGo, e, t, i, 0,
+            s), this.Jna.OnCompleteCallBack.Bind(() => {
             h?.()
         })
     }
@@ -53,7 +62,11 @@ class DropCatchGameplayRoleFxView extends UiPanelBase_1.UiPanelBase {
         this.yqC(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo)
     }
     ResetView() {
-        this.GetUiNiagara(0)?.SetUIActive(!1), this.GetUiNiagara(1)?.SetUIActive(!1), this.GetUiNiagara(2)?.SetUIActive(!1), this.GetUiNiagara(3)?.SetUIActive(!1)
+        this.GetUiNiagara(0)
+            ?.SetUIActive(!1), this.GetUiNiagara(1)
+            ?.SetUIActive(!1), this.GetUiNiagara(2)
+            ?.SetUIActive(!1), this.GetUiNiagara(3)
+            ?.SetUIActive(!1)
     }
 }
 exports.DropCatchGameplayRoleFxView = DropCatchGameplayRoleFxView;

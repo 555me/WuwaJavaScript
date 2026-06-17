@@ -11,10 +11,12 @@ class DreamlessWarning {
         return this.bb_pos = s, this.bb = e, this
     }
     static getRootAsDreamlessWarning(s, e) {
-        return (e || new DreamlessWarning).__init(s.readInt32(s.position()) + s.position(), s)
+        return (e || new DreamlessWarning)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     static getSizePrefixedRootAsDreamlessWarning(s, e) {
-        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DreamlessWarning).__init(s.readInt32(s.position()) + s.position(), s)
+        return s.setPosition(s.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new DreamlessWarning)
+            .__init(s.readInt32(s.position()) + s.position(), s)
     }
     type() {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class DreamlessWarning {
         return s.endObject()
     }
     static createDreamlessWarning(s, e, r) {
-        return DreamlessWarning.startDreamlessWarning(s), DreamlessWarning.addType(s, e), DreamlessWarning.addWarningText(s, r), DreamlessWarning.endDreamlessWarning(s)
+        return DreamlessWarning.startDreamlessWarning(s), DreamlessWarning.addType(s, e), DreamlessWarning
+            .addWarningText(s, r), DreamlessWarning.endDreamlessWarning(s)
     }
 }
 exports.DreamlessWarning = DreamlessWarning;

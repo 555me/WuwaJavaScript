@@ -22,27 +22,46 @@ const UE = require("ue"),
     AUTO_REVIVE_TIME = 60;
 class MultiReviveView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.X1i = new Map, this.xUn = "", this.wUn = "", this.WFt = -1, this.BUn = 0, this.bUn = void 0, this.qUn = void 0, this.GUn = () => {
-            0 === this.WFt ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotRevive") : this.NUn(!1)
-        }, this.OUn = () => {
-            var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(98);
-            e.SetTextArgs(this.xUn, this.wUn), e.FunctionMap.set(2, () => {
-                this.NUn(!0)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
-        }, this.YNi = () => {
-            var e;
-            ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon() : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(108)).FunctionMap.set(2, () => {
-                InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
-        }, this.JNi = () => {
-            var e, i;
-            ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() ? ModelManager_1.ModelManager.OnlineModel.AllowInitiate ? (e = ModelManager_1.ModelManager.CreatureModel.IsMyWorld(), 0 < (i = ModelManager_1.ModelManager.OnlineModel.NextInitiateLeftTime) ? e ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NextInviteTime", TimeUtil_1.TimeUtil.GetCoolDown(i)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NextSuggestTime", TimeUtil_1.TimeUtil.GetCoolDown(i)) : 2 !== ModelManager_1.ModelManager.OnlineModel.GetContinuingChallengeConfirmState(ModelManager_1.ModelManager.PlayerInfoModel.GetId()) && e ? ControllerHolder_1.ControllerHolder.OnlineController.InviteRechallengeRequest() : ControllerHolder_1.ControllerHolder.OnlineController.ApplyRechallengeRequest(Protocol_1.Aki.Protocol.o8s.Proto_Dead)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotInvite") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NeedAllDeadToChallengeAgain")
-        }, this.$1i = (e, i) => {
-            e = this.X1i.get(e);
-            e && this.Y1i(i, e)
-        }, this.t$s = () => {
-            this.J1i()
-        }
+        super(...arguments), this.X1i = new Map, this.xUn = "", this.wUn = "", this.WFt = -1, this.BUn = 0, this
+            .bUn = void 0, this.qUn = void 0, this.GUn = () => {
+                0 === this.WFt ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(
+                    "CannotRevive") : this.NUn(!1)
+            }, this.OUn = () => {
+                var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(98);
+                e.SetTextArgs(this.xUn, this.wUn), e.FunctionMap.set(2, () => {
+                    this.NUn(!0)
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+            }, this.YNi = () => {
+                var e;
+                ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() ? InstanceDungeonEntranceController_1
+                    .InstanceDungeonEntranceController.LeaveInstanceDungeon() : ((e = new ConfirmBoxDefine_1
+                            .ConfirmBoxDataNew(108))
+                        .FunctionMap.set(2, () => {
+                            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController
+                                .LeaveInstanceDungeon()
+                        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
+            }, this.JNi = () => {
+                var e, i;
+                ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() ? ModelManager_1.ModelManager.OnlineModel
+                    .AllowInitiate ? (e = ModelManager_1.ModelManager.CreatureModel.IsMyWorld(), 0 < (i =
+                            ModelManager_1.ModelManager.OnlineModel.NextInitiateLeftTime) ? e ?
+                        ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NextInviteTime",
+                            TimeUtil_1.TimeUtil.GetCoolDown(i)) : ScrollingTipsController_1
+                        .ScrollingTipsController.ShowTipsById("NextSuggestTime", TimeUtil_1.TimeUtil
+                            .GetCoolDown(i)) : 2 !== ModelManager_1.ModelManager.OnlineModel
+                        .GetContinuingChallengeConfirmState(ModelManager_1.ModelManager.PlayerInfoModel
+                    .GetId()) && e ? ControllerHolder_1.ControllerHolder.OnlineController
+                        .InviteRechallengeRequest() : ControllerHolder_1.ControllerHolder.OnlineController
+                        .ApplyRechallengeRequest(Protocol_1.Aki.Protocol.o8s.Proto_Dead)) :
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotInvite") :
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(
+                        "NeedAllDeadToChallengeAgain")
+            }, this.$1i = (e, i) => {
+                e = this.X1i.get(e);
+                e && this.Y1i(i, e)
+            }, this.t$s = () => {
+                this.J1i()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -66,30 +85,57 @@ class MultiReviveView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnAddEventListener() {
-        ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayerChallengeStateChange, this.$1i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTeamLivingStateChange, this.t$s))
+        ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && (EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.PlayerChallengeStateChange, this.$1i), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.OnTeamLivingStateChange, this.t$s))
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlayerChallengeStateChange, this.$1i) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayerChallengeStateChange, this.$1i), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnTeamLivingStateChange, this.t$s) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange, this.t$s)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlayerChallengeStateChange, this.$1i) &&
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayerChallengeStateChange, this.$1i),
+            EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnTeamLivingStateChange, this.t$s) &&
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange, this.t$s)
     }
     OnBeforeShow() {
         var e = ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance();
-        this.GetButton(1).RootUIComp.SetUIActive(e), this.GetButton(2).RootUIComp.SetUIActive(e), this.GetButton(7).RootUIComp.SetUIActive(!e), e ? (this.J1i(), this.ZNi()) : (this.GetItem(3).SetUIActive(!1), this.kUn())
+        this.GetButton(1)
+            .RootUIComp.SetUIActive(e), this.GetButton(2)
+            .RootUIComp.SetUIActive(e), this.GetButton(7)
+            .RootUIComp.SetUIActive(!e), e ? (this.J1i(), this.ZNi()) : (this.GetItem(3)
+                .SetUIActive(!1), this.kUn())
     }
     OnBeforeDestroy() {
         this.LWs()
     }
     LWs() {
-        this.WFt = -1, this.BUn = 0, this.qUn = void 0, this.xUn = "", this.wUn = "", this.bUn && (TimerSystem_1.GameplayTimerSystem.Remove(this.bUn), this.bUn = void 0), this.X1i && this.X1i.clear()
+        this.WFt = -1, this.BUn = 0, this.qUn = void 0, this.xUn = "", this.wUn = "", this.bUn && (TimerSystem_1
+            .GameplayTimerSystem.Remove(this.bUn), this.bUn = void 0), this.X1i && this.X1i.clear()
     }
     kUn() {
         var e = ModelManager_1.ModelManager.DeadReviveModel.ReviveConfig;
-        e && (this.WFt = e.ReviveTimes), this.bUn || (this.BUn = AUTO_REVIVE_TIME, this.qUn = this.GetText(8), LguiUtil_1.LguiUtil.SetLocalText(this.qUn, "ReviveItemTips", this.BUn), this.bUn = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            this.BUn <= 0 ? (ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), this.GUn(), this.bUn && (TimerSystem_1.GameplayTimerSystem.Remove(this.bUn), this.bUn = void 0)) : (--this.BUn, LguiUtil_1.LguiUtil.SetLocalText(this.qUn, "ReviveItemTips", this.BUn))
-        }, TIME_SECOND));
+        e && (this.WFt = e.ReviveTimes), this.bUn || (this.BUn = AUTO_REVIVE_TIME, this.qUn = this.GetText(8),
+            LguiUtil_1.LguiUtil.SetLocalText(this.qUn, "ReviveItemTips", this.BUn), this.bUn = TimerSystem_1
+            .GameplayTimerSystem.Forever(() => {
+                this.BUn <= 0 ? (ControllerHolder_1.ControllerHolder.ConfirmBoxController
+                    .CloseConfirmBoxView(), this.GUn(), this.bUn && (TimerSystem_1
+                        .GameplayTimerSystem.Remove(this.bUn), this.bUn = void 0)) : (--this.BUn,
+                    LguiUtil_1.LguiUtil.SetLocalText(this.qUn, "ReviveItemTips", this.BUn))
+            }, TIME_SECOND));
         let i = -1;
         var t, n, r, e = ModelManager_1.ModelManager.DeadReviveModel.ReviveConfig,
             e = (e && (i = e.UseItemId), ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i));
-        e <= 0 || (this.GetButton(9).RootUIComp.SetUIActive(!0), r = this.GetTexture(10), t = this.GetText(11), n = ModelManager_1.ModelManager.BuffItemModel, this.SetItemIcon(r, i), this.xUn = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(i), (r = ConfigManager_1.ConfigManager.BuffItemConfig.GetBuffItemTotalCdTime(i)) < TimeUtil_1.TimeUtil.Minute ? this.wUn = r + ConfigManager_1.ConfigManager.TextConfig.GetTextById("Second") : (this.wUn = Math.floor(r / TimeUtil_1.TimeUtil.Minute) + ConfigManager_1.ConfigManager.TextConfig.GetTextById("MinuteText"), 0 < (r = r % TimeUtil_1.TimeUtil.Minute) && (this.wUn += r + ConfigManager_1.ConfigManager.TextConfig.GetTextById("Second"))), 0 < n.GetBuffItemRemainCdTime(i) ? (LguiUtil_1.LguiUtil.SetLocalText(t, "ReviveItemCd"), this.GetButton(9).GetOwner().GetComponentByClass(UE.UIInteractionGroup.StaticClass()).SetInteractable(!1)) : t.SetText(e.toString()))
+        e <= 0 || (this.GetButton(9)
+            .RootUIComp.SetUIActive(!0), r = this.GetTexture(10), t = this.GetText(11), n = ModelManager_1
+            .ModelManager.BuffItemModel, this.SetItemIcon(r, i), this.xUn = ConfigManager_1.ConfigManager
+            .ItemConfig.GetItemName(i), (r = ConfigManager_1.ConfigManager.BuffItemConfig
+                .GetBuffItemTotalCdTime(i)) < TimeUtil_1.TimeUtil.Minute ? this.wUn = r + ConfigManager_1
+            .ConfigManager.TextConfig.GetTextById("Second") : (this.wUn = Math.floor(r / TimeUtil_1.TimeUtil
+                .Minute) + ConfigManager_1.ConfigManager.TextConfig.GetTextById("MinuteText"), 0 < (r =
+                r % TimeUtil_1.TimeUtil.Minute) && (this.wUn += r + ConfigManager_1.ConfigManager
+                .TextConfig.GetTextById("Second"))), 0 < n.GetBuffItemRemainCdTime(i) ? (LguiUtil_1.LguiUtil
+                .SetLocalText(t, "ReviveItemCd"), this.GetButton(9)
+                .GetOwner()
+                .GetComponentByClass(UE.UIInteractionGroup.StaticClass())
+                .SetInteractable(!1)) : t.SetText(e.toString()))
     }
     NUn(e) {
         ControllerHolder_1.ControllerHolder.DeadReviveController.ReviveRequest(e, e => {
@@ -113,15 +159,20 @@ class MultiReviveView extends UiTickViewBase_1.UiTickViewBase {
                 s = (r.SetUIActive(!1), o.SetUIActive(!1), ModelManager_1.ModelManager.PlayerInfoModel.GetId());
             for (const h of t) {
                 var l, a = h.GetPlayerId();
-                a !== s && (l = ModelManager_1.ModelManager.OnlineModel.GetContinuingChallengeConfirmState(a), r.bIsUIActive ? o.bIsUIActive || (o.SetUIActive(!0), this.Y1i(l, o), this.X1i.set(a, o)) : (r.SetUIActive(!0), this.Y1i(l, r), this.X1i.set(a, r)))
+                a !== s && (l = ModelManager_1.ModelManager.OnlineModel.GetContinuingChallengeConfirmState(a), r
+                    .bIsUIActive ? o.bIsUIActive || (o.SetUIActive(!0), this.Y1i(l, o), this.X1i.set(a,
+                    o)) : (r.SetUIActive(!0), this.Y1i(l, r), this.X1i.set(a, r)))
             }
         }
     }
     ZNi() {
-        ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "ChallengeAgain") : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6), "SuggestChallengeAgain")
+        ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(
+            6), "ChallengeAgain") : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(6),
+            "SuggestChallengeAgain")
     }
     Y1i(e, i) {
-        e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(OnlineModel_1.onlineContinuingChallengeIcon[e]);
+        e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(OnlineModel_1
+            .onlineContinuingChallengeIcon[e]);
         StringUtils_1.StringUtils.IsEmpty(e) || this.SetSpriteByPath(e, i, !1)
     }
 }

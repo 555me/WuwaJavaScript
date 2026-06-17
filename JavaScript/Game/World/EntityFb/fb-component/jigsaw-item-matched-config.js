@@ -14,14 +14,17 @@ class JigsawItemMatchedConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsJigsawItemMatchedConfig(t, i) {
-        return (i || new JigsawItemMatchedConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new JigsawItemMatchedConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsJigsawItemMatchedConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new JigsawItemMatchedConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new JigsawItemMatchedConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     targetIndex(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new piece_index_js_1.PieceIndex).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new piece_index_js_1.PieceIndex)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     jigsawItemIds(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
@@ -33,11 +36,14 @@ class JigsawItemMatchedConfig {
     }
     jigsawItemIdsArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     actions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 8);
-        return s ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +51,8 @@ class JigsawItemMatchedConfig {
     }
     conditionActions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 10);
-        return s ? (i || new condition_action_js_1.ConditionAction).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new condition_action_js_1.ConditionAction)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     conditionActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -53,7 +60,8 @@ class JigsawItemMatchedConfig {
     }
     unmatchedActions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 12);
-        return s ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     unmatchedActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 12);
@@ -113,7 +121,10 @@ class JigsawItemMatchedConfig {
         return t.endObject()
     }
     static createJigsawItemMatchedConfig(t, i, s, e, n, a) {
-        return JigsawItemMatchedConfig.startJigsawItemMatchedConfig(t), JigsawItemMatchedConfig.addTargetIndex(t, i), JigsawItemMatchedConfig.addJigsawItemIds(t, s), JigsawItemMatchedConfig.addActions(t, e), JigsawItemMatchedConfig.addConditionActions(t, n), JigsawItemMatchedConfig.addUnmatchedActions(t, a), JigsawItemMatchedConfig.endJigsawItemMatchedConfig(t)
+        return JigsawItemMatchedConfig.startJigsawItemMatchedConfig(t), JigsawItemMatchedConfig.addTargetIndex(t,
+            i), JigsawItemMatchedConfig.addJigsawItemIds(t, s), JigsawItemMatchedConfig.addActions(t, e),
+            JigsawItemMatchedConfig.addConditionActions(t, n), JigsawItemMatchedConfig.addUnmatchedActions(t, a),
+            JigsawItemMatchedConfig.endJigsawItemMatchedConfig(t)
     }
 }
 exports.JigsawItemMatchedConfig = JigsawItemMatchedConfig;

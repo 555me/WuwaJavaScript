@@ -26,15 +26,21 @@ class FishingButton extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        this.ZMe = e.ActionName, this.ZMe === InputMappingsDefine_1.actionMappings.切换角色3 ? RedDotController_1.RedDotController.BindRedDot("FishingTech", this.GetItem(1)) : this.GetItem(1).SetUIActive(!1), Info_1.Info.IsInTouch() || (e = this.GetItem(2), this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem, await this.Qtt.CreateThenShowByActorAsync(e.GetOwner()), e = {
-            ActionOrAxisName: this.ZMe
-        }, this.Qtt.RefreshByActionOrAxis(e))
+        this.ZMe = e.ActionName, this.ZMe === InputMappingsDefine_1.actionMappings.切换角色3 ? RedDotController_1
+            .RedDotController.BindRedDot("FishingTech", this.GetItem(1)) : this.GetItem(1)
+            .SetUIActive(!1), Info_1.Info.IsInTouch() || (e = this.GetItem(2), this.Qtt =
+                new InputMultiKeyItem_1.InputMultiKeyItem, await this.Qtt.CreateThenShowByActorAsync(e
+                .GetOwner()), e = {
+                    ActionOrAxisName: this.ZMe
+                }, this.Qtt.RefreshByActionOrAxis(e))
     }
     OnBeforeShow() {
-        this.ZMe === InputMappingsDefine_1.actionMappings.切换角色3 && ModelManager_1.ModelManager.FishingModel.RefreshTechCanLevelUp()
+        this.ZMe === InputMappingsDefine_1.actionMappings.切换角色3 && ModelManager_1.ModelManager.FishingModel
+            .RefreshTechCanLevelUp()
     }
     OnBeforeDestroy() {
-        this.ZMe === InputMappingsDefine_1.actionMappings.切换角色3 && RedDotController_1.RedDotController.UnBindGivenUi("FishingTech", this.GetItem(1))
+        this.ZMe === InputMappingsDefine_1.actionMappings.切换角色3 && RedDotController_1.RedDotController
+            .UnBindGivenUi("FishingTech", this.GetItem(1))
     }
 }
 exports.FishingButton = FishingButton;

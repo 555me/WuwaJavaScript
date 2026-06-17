@@ -15,36 +15,51 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ComposeDefine_1 = require("./ComposeDefine");
 class ComposeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ExchangeItemBaseMap = new Map, this.Xqt = -1, this.CurrentInteractCreatureDataLongId = void 0, this.nTi = 0, this.LastExp = 0, this.ComposeEnterFlow = void 0, this.ComposeSuccessFlow = void 0, this.ComposeFailFlow = void 0, this.sTi = 3, this.aTi = [], this.Tjl = [], this.hTi = void 0, this.lTi = void 0, this.PurificationComposeMaterialList = void 0, this.nov = void 0, this.CollectComposeMaterialList = void 0, this.uTi = 0, this.cTi = void 0, this.mTi = void 0, this.dTi = void 0, this.CTi = 0, this.gTi = void 0, this.fTi = (t, e) => t.IsBuff === e.IsBuff ? t.RoleId - e.RoleId : t.IsBuff ? -1 : 1, this.ComposeSelectItem = void 0, this.ComposeSkipSourceView = void 0
+        super(...arguments), this.ExchangeItemBaseMap = new Map, this.Xqt = -1, this
+            .CurrentInteractCreatureDataLongId = void 0, this.nTi = 0, this.LastExp = 0, this.ComposeEnterFlow =
+            void 0, this.ComposeSuccessFlow = void 0, this.ComposeFailFlow = void 0, this.sTi = 3, this
+        .aTi = [], this.Tjl = [], this.hTi = void 0, this.lTi = void 0, this.PurificationComposeMaterialList =
+            void 0, this.nov = void 0, this.CollectComposeMaterialList = void 0, this.uTi = 0, this.cTi =
+            void 0, this.mTi = void 0, this.dTi = void 0, this.CTi = 0, this.gTi = void 0, this.fTi = (t, e) =>
+            t.IsBuff === e.IsBuff ? t.RoleId - e.RoleId : t.IsBuff ? -1 : 1, this.ComposeSelectItem = void 0,
+            this.ComposeSkipSourceView = void 0
     }
     SaveLimitRefreshTime(t) {
         this.Xqt = MathUtils_1.MathUtils.LongToNumber(t) * TimeUtil_1.TimeUtil.Millisecond
     }
     GetRefreshLimitTime() {
         var t;
-        if (0 !== this.Xqt) return t = TimeUtil_1.TimeUtil.GetServerTime(), TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(this.Xqt - t).CountDownText
+        if (0 !== this.Xqt) return t = TimeUtil_1.TimeUtil.GetServerTime(), TimeUtil_1.TimeUtil
+            .GetRemainTimeDataFormat(this.Xqt - t)
+            .CountDownText
     }
     GetRefreshLimitTimeValue() {
         var t;
-        return this.Xqt <= 0 ? 1 : (t = TimeUtil_1.TimeUtil.GetServerTime(), TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(this.Xqt - t).RemainingTime)
+        return this.Xqt <= 0 ? 1 : (t = TimeUtil_1.TimeUtil.GetServerTime(), TimeUtil_1.TimeUtil
+            .GetRemainTimeDataFormat(this.Xqt - t)
+            .RemainingTime)
     }
     OnInit() {
         return this.ComposeEnterFlow = {
             StateId: CommonParamById_1.configCommonParamById.GetIntConfig("ComposeEnterStateId"),
-            FlowListName: CommonParamById_1.configCommonParamById.GetStringConfig("ComposeEnterFlowListName"),
+            FlowListName: CommonParamById_1.configCommonParamById.GetStringConfig(
+                "ComposeEnterFlowListName"),
             FlowId: CommonParamById_1.configCommonParamById.GetIntConfig("ComposeEnterFlowId")
         }, this.ComposeSuccessFlow = {
             StateId: CommonParamById_1.configCommonParamById.GetIntConfig("ComposeSuccessStateId"),
-            FlowListName: CommonParamById_1.configCommonParamById.GetStringConfig("ComposeSuccessFlowListName"),
+            FlowListName: CommonParamById_1.configCommonParamById.GetStringConfig(
+                "ComposeSuccessFlowListName"),
             FlowId: CommonParamById_1.configCommonParamById.GetIntConfig("ComposeSuccessFlowId")
         }, this.ComposeFailFlow = {
             StateId: CommonParamById_1.configCommonParamById.GetIntConfig("ComposeFailStateId"),
-            FlowListName: CommonParamById_1.configCommonParamById.GetStringConfig("ComposeFailFlowListName"),
+            FlowListName: CommonParamById_1.configCommonParamById.GetStringConfig(
+                "ComposeFailFlowListName"),
             FlowId: CommonParamById_1.configCommonParamById.GetIntConfig("ComposeFailFlowId")
         }, !0
     }
     OnClear() {
-        return this.ComposeEnterFlow = void 0, this.ComposeSuccessFlow = void 0, this.ComposeFailFlow = void 0, this.ClearComposeRoleItemDataList(), !0
+        return this.ComposeEnterFlow = void 0, this.ComposeSuccessFlow = void 0, this.ComposeFailFlow = void 0,
+            this.ClearComposeRoleItemDataList(), !0
     }
     set CurrentComposeViewType(t) {
         this.nTi = t
@@ -62,23 +77,28 @@ class ComposeModel extends ModelBase_1.ModelBase {
         return (0, ComposeDefine_1.isPurificationLikeType)(this.sTi)
     }
     CreateComposeDataList(t) {
-        this.CreateReagentProductionDataList(t), this.CreateStructureDataList(t), this.UpdatePurificationDataList(t), this.UpdateCollectDataList(t), this.CreateExchangeDataList()
+        this.CreateReagentProductionDataList(t), this.CreateStructureDataList(t), this
+            .UpdatePurificationDataList(t), this.UpdateCollectDataList(t), this.CreateExchangeDataList()
     }
     UpdateComposeDataList(t) {
-        this.UpdateReagentProductionDataList(t), this.UpdateStructureDataList(t), this.UpdatePurificationDataList(t), this.UpdateCollectDataList(t)
+        this.UpdateReagentProductionDataList(t), this.UpdateStructureDataList(t), this
+            .UpdatePurificationDataList(t), this.UpdateCollectDataList(t)
     }
     UpdateComposeByServerConfig(t) {
         for (const r of t) {
             var e = MathUtils_1.MathUtils.LongToNumber(r.CPs) * TimeUtil_1.TimeUtil.Millisecond,
                 i = MathUtils_1.MathUtils.LongToNumber(r.gPs) * TimeUtil_1.TimeUtil.Millisecond,
-                o = this.aTi.findIndex(t => t.ConfigId === r.s5n); - 1 !== o && (0 == e && 0 == i || TimeUtil_1.TimeUtil.IsInTimeSpan(e, i) ? (this.aTi[o].ExistStartTime = e, this.aTi[o].ExistEndTime = i) : this.aTi.splice(o, 1))
+                o = this.aTi.findIndex(t => t.ConfigId === r.s5n); - 1 !== o && (0 == e && 0 == i || TimeUtil_1
+                .TimeUtil.IsInTimeSpan(e, i) ? (this.aTi[o].ExistStartTime = e, this.aTi[o].ExistEndTime =
+                    i) : this.aTi.splice(o, 1))
         }
     }
     HideComposeDataList(t) {
         this.HideStructureDataList(t)
     }
     CreateReagentProductionDataList(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "初始化药剂制造相关数据列表"), this.aTi || (this.aTi = new Array), this.aTi.length = 0;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "初始化药剂制造相关数据列表"), this.aTi || (this.aTi =
+            new Array), this.aTi.length = 0;
         var e, i = ConfigManager_1.ConfigManager.ComposeConfig.GetComposeListByType(1) ?? [],
             o = new Map;
         for (const a of i) {
@@ -89,7 +109,8 @@ class ComposeModel extends ModelBase_1.ModelBase {
                     UniqueId: 0,
                     ConfigId: a.Id,
                     ComposeCount: 0,
-                    IsNew: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, a.Id),
+                    IsNew: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1
+                        .ELocalStoragePlayerKey.ComposeLevelKey, a.Id),
                     LastRoleId: 0,
                     Quality: r.QualityId,
                     EffectType: a.TypeId,
@@ -104,7 +125,14 @@ class ComposeModel extends ModelBase_1.ModelBase {
                 };
             this.aTi.push(r), o.set(a.Id, r)
         }
-        for (const s of t) 1 === ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(s.s5n).FormulaType && o.has(s.s5n) && ((e = o.get(s.s5n)).ConfigId = s.s5n, e.ComposeCount = s.m9n ?? 0, e.IsNew = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, s.s5n), e.LastRoleId = s.cPs ?? 0, e.ExistStartTime = MathUtils_1.MathUtils.LongToNumber(s.CPs) * TimeUtil_1.TimeUtil.Millisecond, e.ExistEndTime = MathUtils_1.MathUtils.LongToNumber(s.gPs) * TimeUtil_1.TimeUtil.Millisecond, e.MadeCountInLimitTime = s.lGs, e.TotalMakeCountInLimitTime = s.dPs, e.IsUnlock = 1)
+        for (const s of t) 1 === ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(s.s5n)
+            .FormulaType && o.has(s.s5n) && ((e = o.get(s.s5n))
+                .ConfigId = s.s5n, e.ComposeCount = s.m9n ?? 0, e.IsNew = ModelManager_1.ModelManager
+                .NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, s.s5n), e
+                .LastRoleId = s.cPs ?? 0, e.ExistStartTime = MathUtils_1.MathUtils.LongToNumber(s.CPs) *
+                TimeUtil_1.TimeUtil.Millisecond, e.ExistEndTime = MathUtils_1.MathUtils.LongToNumber(s.gPs) *
+                TimeUtil_1.TimeUtil.Millisecond, e.MadeCountInLimitTime = s.lGs, e.TotalMakeCountInLimitTime = s
+                .dPs, e.IsUnlock = 1)
     }
     UpdateReagentProductionDataList(t) {
         if (!(this.aTi.length <= 0)) {
@@ -116,27 +144,32 @@ class ComposeModel extends ModelBase_1.ModelBase {
                     for (const s of this.aTi)
                         if (a.s5n === s.ConfigId) {
                             var r = 1 === s.IsUnlock;
-                            s.ComposeCount = a.m9n ?? 0, s.MadeCountInLimitTime = a.lGs ?? 0, s.IsUnlock = 1, t = !0, r || (e = !0);
+                            s.ComposeCount = a.m9n ?? 0, s.MadeCountInLimitTime = a.lGs ?? 0, s.IsUnlock = 1,
+                                t = !0, r || (e = !0);
                             break
-                        } t || (o = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(a.s5n), i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(o.ItemId), i = {
-                        MainType: 1,
-                        SubType: 0,
-                        UniqueId: 0,
-                        ConfigId: a.s5n,
-                        ComposeCount: a.m9n ?? 0,
-                        IsNew: !0,
-                        LastRoleId: a.cPs ?? 0,
-                        Quality: i.QualityId,
-                        EffectType: o.TypeId,
-                        ExistStartTime: MathUtils_1.MathUtils.LongToNumber(a.CPs) * TimeUtil_1.TimeUtil.Millisecond,
-                        ExistEndTime: MathUtils_1.MathUtils.LongToNumber(a.gPs) * TimeUtil_1.TimeUtil.Millisecond,
-                        MadeCountInLimitTime: a.lGs,
-                        TotalMakeCountInLimitTime: a.dPs,
-                        IsUnlock: 1,
-                        GroupId: 0,
-                        IsLimitForever: o.PermanentLimit,
-                        SortId: o.SortId
-                    }, e = !0, ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, a.s5n), this.aTi.push(i))
+                        } t || (o = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(a.s5n),
+                        i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(o.ItemId), i = {
+                            MainType: 1,
+                            SubType: 0,
+                            UniqueId: 0,
+                            ConfigId: a.s5n,
+                            ComposeCount: a.m9n ?? 0,
+                            IsNew: !0,
+                            LastRoleId: a.cPs ?? 0,
+                            Quality: i.QualityId,
+                            EffectType: o.TypeId,
+                            ExistStartTime: MathUtils_1.MathUtils.LongToNumber(a.CPs) * TimeUtil_1.TimeUtil
+                                .Millisecond,
+                            ExistEndTime: MathUtils_1.MathUtils.LongToNumber(a.gPs) * TimeUtil_1.TimeUtil
+                                .Millisecond,
+                            MadeCountInLimitTime: a.lGs,
+                            TotalMakeCountInLimitTime: a.dPs,
+                            IsUnlock: 1,
+                            GroupId: 0,
+                            IsLimitForever: o.PermanentLimit,
+                            SortId: o.SortId
+                        }, e = !0, ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1
+                            .ELocalStoragePlayerKey.ComposeLevelKey, a.s5n), this.aTi.push(i))
                 }
             }
             e && ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FormulaLearned")
@@ -146,7 +179,8 @@ class ComposeModel extends ModelBase_1.ModelBase {
         var e = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t);
         if (1 === e.FormulaType) {
             let t = 0;
-            for (; t < this.aTi.length && (35 !== this.aTi[t].SubType || this.aTi[t].ConfigId !== e.FormulaItemId); t++);
+            for (; t < this.aTi.length && (35 !== this.aTi[t].SubType || this.aTi[t].ConfigId !== e
+                    .FormulaItemId); t++);
             this.aTi.splice(t, 1)
         }
     }
@@ -162,7 +196,8 @@ class ComposeModel extends ModelBase_1.ModelBase {
         return t?.LastRoleId ? t.LastRoleId : ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerRoleId()
     }
     CreateExchangeDataList() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "初始化置换道具列表"), this.Tjl || (this.Tjl = new Array), this.Tjl.length = 0;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "初始化置换道具列表"), this.Tjl || (this.Tjl =
+            new Array), this.Tjl.length = 0;
         var t = ConfigManager_1.ConfigManager.ComposeConfig.GetExchangeList() ?? [],
             e = new Map;
         for (const o of t) {
@@ -170,7 +205,8 @@ class ComposeModel extends ModelBase_1.ModelBase {
                 i = {
                     MainType: 4,
                     ConfigId: o.ItemId,
-                    IsNew: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, o.ItemId),
+                    IsNew: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1
+                        .ELocalStoragePlayerKey.ComposeLevelKey, o.ItemId),
                     LastRoleId: 0,
                     Quality: i.QualityId,
                     ExistStartTime: 0,
@@ -238,11 +274,16 @@ class ComposeModel extends ModelBase_1.ModelBase {
     }
     CheckBaseItemData(t, e = 255) {
         var i = !0;
-        return (i &&= !(0 < (1 & e)) || this.CheckUnlock(t)) && (!(0 < (2 & e)) || this.CheckLimitCount(t)) && (!(0 < (4 & e)) || this.CheckCoinEnough(t.ConfigId)) && (!(0 < (8 & e)) || this.CheckComposeMaterialEnough(t.ConfigId)) && (!(0 < (16 & e)) || this.CheckExchangeMaterialEnough(t.ConfigId))
+        return (i &&= !(0 < (1 & e)) || this.CheckUnlock(t)) && (!(0 < (2 & e)) || this.CheckLimitCount(t)) && (
+            !(0 < (4 & e)) || this.CheckCoinEnough(t.ConfigId)) && (!(0 < (8 & e)) || this
+            .CheckComposeMaterialEnough(t.ConfigId)) && (!(0 < (16 & e)) || this
+            .CheckExchangeMaterialEnough(t.ConfigId))
     }
     CheckCoinEnough(t) {
         var e = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t);
-        return e ? ModelManager_1.ModelManager.InventoryModel.CheckIsCoinEnough(ComposeController_1.ComposeController.ComposeCoinId, e.ConsumeItems) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74, "合成配方不存在, 跳过CheckCoinEnough检查", ["id=", t]), !0)
+        return e ? ModelManager_1.ModelManager.InventoryModel.CheckIsCoinEnough(ComposeController_1
+            .ComposeController.ComposeCoinId, e.ConsumeItems) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn(
+            "Compose", 74, "合成配方不存在, 跳过CheckCoinEnough检查", ["id=", t]), !0)
     }
     CheckLimitCount(t) {
         return t.TotalMakeCountInLimitTime <= 0 || t.MadeCountInLimitTime < t.TotalMakeCountInLimitTime
@@ -257,21 +298,25 @@ class ComposeModel extends ModelBase_1.ModelBase {
             for (const o of e.ConsumeItems) {
                 var i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(o.ItemId);
                 if (o.Count > i) return !1
-            } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74, "合成配方不存在, 跳过CheckComposeMaterialEnough检查", ["id=", t]);
+            } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74,
+                "合成配方不存在, 跳过CheckComposeMaterialEnough检查", ["id=", t]);
         return !0
     }
     CheckExchangeMaterialEnough(t) {
         var e = this.GetExchangeDataById(t);
-        if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74, "置换数据不存在, 跳过CheckExchangeMaterialEnough检查", ["id=", t]), !0;
+        if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74,
+            "置换数据不存在, 跳过CheckExchangeMaterialEnough检查", ["id=", t]), !0;
         for (const i of this.GetExchangeMaterialListByGroupId(e.ExchangeGroupId))
             if (i.L8n !== t && i.UVn >= ComposeDefine_1.EXCHANGE_COUNT) return !0;
         return !1
     }
     CreateStructureDataList(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "初始化构造数据相关数据列表"), this.hTi || (this.hTi = new Array), this.hTi.length = 0;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "初始化构造数据相关数据列表"), this.hTi || (this.hTi =
+            new Array), this.hTi.length = 0;
         var e, i = ConfigManager_1.ConfigManager.ComposeConfig.GetComposeListByType(2) ?? [],
             o = new Map;
-        for (const s of i) s.FormulaItemId <= 0 || (e = ConfigManager_1.ConfigManager.ItemConfig?.GetConfig(s.ItemId), e = {
+        for (const s of i) s.FormulaItemId <= 0 || (e = ConfigManager_1.ConfigManager.ItemConfig?.GetConfig(s
+            .ItemId), e = {
             MainType: 2,
             SubType: 37,
             ConfigId: s.Id,
@@ -293,16 +338,25 @@ class ComposeModel extends ModelBase_1.ModelBase {
             if (2 === r.FormulaType) {
                 var a = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(r.ItemId);
                 let t = void 0;
-                o.has(n.s5n) ? ((t = o.get(n.s5n)).StructureCount = n.m9n, t.IsNew = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, n.s5n), t.LastRoleId = n.cPs, t.ExistStartTime = MathUtils_1.MathUtils.LongToNumber(n.CPs) * TimeUtil_1.TimeUtil.Millisecond, t.ExistEndTime = MathUtils_1.MathUtils.LongToNumber(n.gPs) * TimeUtil_1.TimeUtil.Millisecond, t.MadeCountInLimitTime = n.lGs, t.TotalMakeCountInLimitTime = n.dPs, t.IsUnlock = 1) : (t = {
+                o.has(n.s5n) ? ((t = o.get(n.s5n))
+                    .StructureCount = n.m9n, t.IsNew = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(
+                        LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, n.s5n), t.LastRoleId =
+                    n.cPs, t.ExistStartTime = MathUtils_1.MathUtils.LongToNumber(n.CPs) * TimeUtil_1
+                    .TimeUtil.Millisecond, t.ExistEndTime = MathUtils_1.MathUtils.LongToNumber(n.gPs) *
+                    TimeUtil_1.TimeUtil.Millisecond, t.MadeCountInLimitTime = n.lGs, t
+                    .TotalMakeCountInLimitTime = n.dPs, t.IsUnlock = 1) : (t = {
                     MainType: 2,
                     SubType: 0,
                     ConfigId: n.s5n,
                     StructureCount: n.m9n ?? 0,
-                    IsNew: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, n.s5n),
+                    IsNew: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1
+                        .ELocalStoragePlayerKey.ComposeLevelKey, n.s5n),
                     LastRoleId: n.cPs ?? 0,
                     Quality: a.QualityId,
-                    ExistStartTime: MathUtils_1.MathUtils.LongToNumber(n.CPs) * TimeUtil_1.TimeUtil.Millisecond,
-                    ExistEndTime: MathUtils_1.MathUtils.LongToNumber(n.gPs) * TimeUtil_1.TimeUtil.Millisecond,
+                    ExistStartTime: MathUtils_1.MathUtils.LongToNumber(n.CPs) * TimeUtil_1.TimeUtil
+                        .Millisecond,
+                    ExistEndTime: MathUtils_1.MathUtils.LongToNumber(n.gPs) * TimeUtil_1.TimeUtil
+                        .Millisecond,
                     MadeCountInLimitTime: n.lGs,
                     TotalMakeCountInLimitTime: n.dPs,
                     IsUnlock: 1,
@@ -322,25 +376,31 @@ class ComposeModel extends ModelBase_1.ModelBase {
                         e = !1;
                     for (const a of this.hTi)
                         if (r.s5n === a.ConfigId) {
-                            a.StructureCount = r.m9n ?? 0, a.MadeCountInLimitTime = r.lGs ?? 0, t = !0, e = !a.IsUnlock, a.IsUnlock = 1;
+                            a.StructureCount = r.m9n ?? 0, a.MadeCountInLimitTime = r.lGs ?? 0, t = !0, e = !a
+                                .IsUnlock, a.IsUnlock = 1;
                             break
-                        }! e && t || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, r.s5n), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FormulaLearned")), t || (i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(o.ItemId), i = {
-                        MainType: 2,
-                        SubType: 0,
-                        ConfigId: r.s5n,
-                        StructureCount: r.m9n ?? 0,
-                        IsNew: !0,
-                        LastRoleId: r.cPs ?? 0,
-                        Quality: i.QualityId,
-                        ExistStartTime: MathUtils_1.MathUtils.LongToNumber(r.CPs) * TimeUtil_1.TimeUtil.Millisecond,
-                        ExistEndTime: MathUtils_1.MathUtils.LongToNumber(r.gPs) * TimeUtil_1.TimeUtil.Millisecond,
-                        MadeCountInLimitTime: r.lGs,
-                        TotalMakeCountInLimitTime: r.dPs,
-                        IsUnlock: 1,
-                        GroupId: 0,
-                        IsLimitForever: o.PermanentLimit,
-                        SortId: o.SortId
-                    }, this.hTi.push(i))
+                        }! e && t || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1
+                                .ELocalStoragePlayerKey.ComposeLevelKey, r.s5n), ControllerHolder_1
+                            .ControllerHolder.GenericPromptController.ShowPromptByCode("FormulaLearned")), t ||
+                        (i = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(o.ItemId), i = {
+                            MainType: 2,
+                            SubType: 0,
+                            ConfigId: r.s5n,
+                            StructureCount: r.m9n ?? 0,
+                            IsNew: !0,
+                            LastRoleId: r.cPs ?? 0,
+                            Quality: i.QualityId,
+                            ExistStartTime: MathUtils_1.MathUtils.LongToNumber(r.CPs) * TimeUtil_1.TimeUtil
+                                .Millisecond,
+                            ExistEndTime: MathUtils_1.MathUtils.LongToNumber(r.gPs) * TimeUtil_1.TimeUtil
+                                .Millisecond,
+                            MadeCountInLimitTime: r.lGs,
+                            TotalMakeCountInLimitTime: r.dPs,
+                            IsUnlock: 1,
+                            GroupId: 0,
+                            IsLimitForever: o.PermanentLimit,
+                            SortId: o.SortId
+                        }, this.hTi.push(i))
                 }
             }
     }
@@ -348,7 +408,8 @@ class ComposeModel extends ModelBase_1.ModelBase {
         var e = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t);
         if (2 === e.FormulaType) {
             let t = 0;
-            for (; t < this.hTi.length && (37 !== this.hTi[t].SubType || this.hTi[t].ConfigId !== e.FormulaItemId); t++);
+            for (; t < this.hTi.length && (37 !== this.hTi[t].SubType || this.hTi[t].ConfigId !== e
+                    .FormulaItemId); t++);
             this.hTi.splice(t, 1)
         }
     }
@@ -380,14 +441,16 @@ class ComposeModel extends ModelBase_1.ModelBase {
         5 === this.sTi ? this.CollectComposeMaterialList = t : this.PurificationComposeMaterialList = t
     }
     CreatePurificationDataList() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "初始化纯化数据相关数据列表"), this.lTi || (this.lTi = new Array), this.nov || (this.nov = new Array);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "初始化纯化数据相关数据列表"), this.lTi || (this.lTi =
+            new Array), this.nov || (this.nov = new Array);
         for (const i of ConfigManager_1.ConfigManager.ComposeConfig.GetComposeListByType(3)) {
             var t, e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(i.ItemId);
             i.IsCollect ? (t = {
                 MainType: 5,
                 ConfigId: i.Id,
                 IsUnlock: 0,
-                IsNew: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, i.Id),
+                IsNew: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1
+                    .ELocalStoragePlayerKey.ComposeLevelKey, i.Id),
                 Quality: e.QualityId,
                 LastRoleId: 0,
                 ExistStartTime: 0,
@@ -401,7 +464,8 @@ class ComposeModel extends ModelBase_1.ModelBase {
                 MainType: 3,
                 ConfigId: i.Id,
                 IsUnlock: 0,
-                IsNew: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.ComposeLevelKey, i.Id),
+                IsNew: ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1
+                    .ELocalStoragePlayerKey.ComposeLevelKey, i.Id),
                 Quality: e.QualityId,
                 LastRoleId: 0,
                 ExistStartTime: 0,
@@ -421,7 +485,10 @@ class ComposeModel extends ModelBase_1.ModelBase {
                 if (3 === e.FormulaType && !e.IsCollect)
                     for (const o of this.lTi)
                         if (i.s5n === o.ConfigId) {
-                            o.IsUnlock = 1, o.LastRoleId = i.cPs ?? 0, o.ExistStartTime = MathUtils_1.MathUtils.LongToNumber(i.CPs) * TimeUtil_1.TimeUtil.Millisecond, o.ExistEndTime = MathUtils_1.MathUtils.LongToNumber(i.gPs) * TimeUtil_1.TimeUtil.Millisecond, o.MadeCountInLimitTime = i.lGs, o.TotalMakeCountInLimitTime = i.dPs;
+                            o.IsUnlock = 1, o.LastRoleId = i.cPs ?? 0, o.ExistStartTime = MathUtils_1.MathUtils
+                                .LongToNumber(i.CPs) * TimeUtil_1.TimeUtil.Millisecond, o.ExistEndTime =
+                                MathUtils_1.MathUtils.LongToNumber(i.gPs) * TimeUtil_1.TimeUtil.Millisecond, o
+                                .MadeCountInLimitTime = i.lGs, o.TotalMakeCountInLimitTime = i.dPs;
                             break
                         }
             }
@@ -433,7 +500,10 @@ class ComposeModel extends ModelBase_1.ModelBase {
                 if (3 === e.FormulaType && e.IsCollect)
                     for (const o of this.nov)
                         if (i.s5n === o.ConfigId) {
-                            o.IsUnlock = 1, o.LastRoleId = i.cPs ?? 0, o.ExistStartTime = MathUtils_1.MathUtils.LongToNumber(i.CPs) * TimeUtil_1.TimeUtil.Millisecond, o.ExistEndTime = MathUtils_1.MathUtils.LongToNumber(i.gPs) * TimeUtil_1.TimeUtil.Millisecond, o.MadeCountInLimitTime = i.lGs, o.TotalMakeCountInLimitTime = i.dPs;
+                            o.IsUnlock = 1, o.LastRoleId = i.cPs ?? 0, o.ExistStartTime = MathUtils_1.MathUtils
+                                .LongToNumber(i.CPs) * TimeUtil_1.TimeUtil.Millisecond, o.ExistEndTime =
+                                MathUtils_1.MathUtils.LongToNumber(i.gPs) * TimeUtil_1.TimeUtil.Millisecond, o
+                                .MadeCountInLimitTime = i.lGs, o.TotalMakeCountInLimitTime = i.dPs;
                             break
                         }
             }
@@ -472,11 +542,12 @@ class ComposeModel extends ModelBase_1.ModelBase {
     }
     UpdateComposeInfo(t) {
         let e = 0;
-        this.mTi && (this.LastExp = this.mTi.TotalProficiency, e = t.hGs - this.mTi.TotalProficiency), this.mTi = {
-            ComposeLevel: t.F6n,
-            TotalProficiency: t.hGs,
-            AddExp: e
-        }
+        this.mTi && (this.LastExp = this.mTi.TotalProficiency, e = t.hGs - this.mTi.TotalProficiency), this
+            .mTi = {
+                ComposeLevel: t.F6n,
+                TotalProficiency: t.hGs,
+                AddExp: e
+            }
     }
     GetComposeInfo() {
         return this.mTi
@@ -493,16 +564,20 @@ class ComposeModel extends ModelBase_1.ModelBase {
     GetSumExpByLevel(t) {
         var e = this.GetComposeMaxLevel();
         let i = t + 1;
-        return i > e && (i = e), this.GetComposeLevelByLevel(i).Completeness
+        return i > e && (i = e), this.GetComposeLevelByLevel(i)
+            .Completeness
     }
     GetDropIdByLevel(t) {
         t += 1;
-        return this.GetComposeMaxLevel() < t ? -1 : this.GetComposeLevelByLevel(t).DropIds
+        return this.GetComposeMaxLevel() < t ? -1 : this.GetComposeLevelByLevel(t)
+            .DropIds
     }
     GetComposeMaterialList(t) {
         let e = new Array;
-        if (!(this.IsInPurificationList() && 0 < (e = this.Zfm(t)).length))
-            for (const i of ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t).ConsumeItems) e.push({
+        if (!(this.IsInPurificationList() && 0 < (e = this.Zfm(t))
+                .length))
+            for (const i of ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t)
+                    .ConsumeItems) e.push({
                 L8n: i.ItemId,
                 UVn: i.Count,
                 K6n: !0
@@ -524,7 +599,8 @@ class ComposeModel extends ModelBase_1.ModelBase {
         return ConfigManager_1.ConfigManager.ComposeConfig.GetLocalText(t.Name)
     }
     GetComposeId(t) {
-        return ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t).ItemId
+        return ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t)
+            .ItemId
     }
     set CurrentComposeRoleId(t) {
         this.CTi = t
@@ -537,7 +613,8 @@ class ComposeModel extends ModelBase_1.ModelBase {
         for (const t of ModelManager_1.ModelManager.RoleModel.GetRoleList()) this.gTi.push({
             RoleId: t.GetRoleId(),
             RoleName: t.GetRoleRealName(),
-            RoleIcon: t.GetRoleConfig().RoleHeadIcon,
+            RoleIcon: t.GetRoleConfig()
+                .RoleHeadIcon,
             IsBuff: !1,
             ItemId: 0
         })
@@ -547,7 +624,8 @@ class ComposeModel extends ModelBase_1.ModelBase {
     }
     GetHelpRoleItemDataList(t) {
         this.gTi || this.UpdateHelpRoleItemDataList();
-        for (const e of this.gTi) e.ItemId = t, e.IsBuff = ComposeController_1.ComposeController.CheckIsBuff(e.RoleId, t);
+        for (const e of this.gTi) e.ItemId = t, e.IsBuff = ComposeController_1.ComposeController.CheckIsBuff(e
+            .RoleId, t);
         return this.gTi.sort(this.fTi)
     }
     GetSameGroupItem(t) {
@@ -564,25 +642,33 @@ class ComposeModel extends ModelBase_1.ModelBase {
     }
     CalculateNeedComposeMaterialList(t, e) {
         var t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t);
-        return t ? !(e = ModelManager_1.ModelManager.ComposePopupModel.CalcMaterialListPurification(t.ItemId, e, !1)) || e.length <= 0 ? [{
-            ItemId: (t = t.ConsumeItems[0]).ItemId,
+        return t ? !(e = ModelManager_1.ModelManager.ComposePopupModel.CalcMaterialListPurification(t.ItemId, e,
+            !1)) || e.length <= 0 ? [{
+            ItemId: (t = t.ConsumeItems[0])
+                .ItemId,
             RequiredNum: t.Count
         }] : e : []
     }
     GetMaxCreateCountPurification(t, e) {
         var t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t);
-        return t ? (t = ModelManager_1.ModelManager.ComposePopupModel.GetMaxCreateCountPurification(t.ItemId, !1), !e || e.TotalMakeCountInLimitTime <= 0 ? t : (e = e.TotalMakeCountInLimitTime - e.MadeCountInLimitTime, Math.min(t, e))) : 0
+        return t ? (t = ModelManager_1.ModelManager.ComposePopupModel.GetMaxCreateCountPurification(t.ItemId, !
+            1), !e || e.TotalMakeCountInLimitTime <= 0 ? t : (e = e.TotalMakeCountInLimitTime - e
+            .MadeCountInLimitTime, Math.min(t, e))) : 0
     }
     Zfm(t) {
         t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t);
-        return t ? (ModelManager_1.ModelManager.ComposePopupModel.GetComposeMaterialListPurification(t.ItemId) ?? []).map(t => ({
-            L8n: t.ItemId,
-            UVn: t.RequiredNum,
-            K6n: !0
-        })) : []
+        return t ? (ModelManager_1.ModelManager.ComposePopupModel.GetComposeMaterialListPurification(t
+                .ItemId) ?? [])
+            .map(t => ({
+                L8n: t.ItemId,
+                UVn: t.RequiredNum,
+                K6n: !0
+            })) : []
     }
     Jfm(t) {
-        return ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t) ? 0 < this.GetMaxCreateCountPurification(t) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74, "合成配方不存在, 跳过CheckComposeMaterialEnough检查", ["id=", t]), !0)
+        return ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t) ? 0 < this
+            .GetMaxCreateCountPurification(t) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74,
+                "合成配方不存在, 跳过CheckComposeMaterialEnough检查", ["id=", t]), !0)
     }
 }
 exports.ComposeModel = ComposeModel;

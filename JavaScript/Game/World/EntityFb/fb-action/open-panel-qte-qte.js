@@ -11,10 +11,12 @@ class OpenPanelQteQte {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsOpenPanelQteQte(e, t) {
-        return (t || new OpenPanelQteQte).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new OpenPanelQteQte)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsOpenPanelQteQte(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OpenPanelQteQte).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new OpenPanelQteQte)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class OpenPanelQteQte {
         return e.endObject()
     }
     static createOpenPanelQteQte(e, t, n) {
-        return OpenPanelQteQte.startOpenPanelQteQte(e), OpenPanelQteQte.addType(e, t), OpenPanelQteQte.addId(e, n), OpenPanelQteQte.endOpenPanelQteQte(e)
+        return OpenPanelQteQte.startOpenPanelQteQte(e), OpenPanelQteQte.addType(e, t), OpenPanelQteQte.addId(e, n),
+            OpenPanelQteQte.endOpenPanelQteQte(e)
     }
 }
 exports.OpenPanelQteQte = OpenPanelQteQte;

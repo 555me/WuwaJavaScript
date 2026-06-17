@@ -12,7 +12,8 @@ const UE = require("ue"),
 class FilterView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Scroll = void 0, this.C0t = void 0, this.PDt = void 0, this.Z9e = () => {
-            for (const e of this.Scroll.GetScrollItemList()) e.ResetTempFilterDataMap(), e.RefreshGroupItem(), e.RefreshSelectAllToggleState()
+            for (const e of this.Scroll.GetScrollItemList()) e.ResetTempFilterDataMap(), e
+            .RefreshGroupItem(), e.RefreshSelectAllToggleState()
         }, this.xDt = () => {
             var e, i, r = ModelManager_1.ModelManager.FilterModel.GetFilterResultData(this.C0t.UniqueId);
             for ([e, i] of this.Scroll.GetScrollItemMap()) {
@@ -46,16 +47,19 @@ class FilterView extends UiViewBase_1.UiViewBase {
             i = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(e.ConfigId),
             i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i.GridType),
             r = await this.LoadPrefabAsync(i, void 0);
-        r?.IsValid() ? this.PDt = r.GetUIItem() : Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 10, "动态加载筛选格子失败", ["配置项id", e.ConfigId], ["路径", i])
+        r?.IsValid() ? this.PDt = r.GetUIItem() : Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 10,
+            "动态加载筛选格子失败", ["配置项id", e.ConfigId], ["路径", i])
     }
     OnStart() {
-        this.PDt.SetUIParent(this.GetScrollViewWithScrollbar(0).ContentUIItem), this.UDt()
+        this.PDt.SetUIParent(this.GetScrollViewWithScrollbar(0)
+            .ContentUIItem), this.UDt()
     }
     OnBeforeDestroy() {
         this.Scroll.ClearChildren()
     }
     UDt() {
-        this.Scroll = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0), this.wDt, this.PDt);
+        this.Scroll = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(0), this.wDt,
+            this.PDt);
         var e = ModelManager_1.ModelManager.FilterModel.GetFilterResultData(this.C0t.UniqueId),
             e = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(e.ConfigId);
         this.Scroll.RefreshByData(e.RuleList)

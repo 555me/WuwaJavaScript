@@ -13,11 +13,14 @@ const Log_1 = require("../../../Core/Common/Log"),
     CustomMovementDefine_1 = require("./Common/Component/Move/CustomMovementDefine");
 class CharacterUtils {
     static IsCharacterMonsterOrSummoned(e) {
-        return !!e?.Valid && !(!(e = e.Entity.GetComponent(0))?.Valid || !e.IsCharacterMonster() && !e.IsSummonByCharacterMonster())
+        return !!e?.Valid && !(!(e = e.Entity.GetComponent(0))
+            ?.Valid || !e.IsCharacterMonster() && !e.IsSummonByCharacterMonster())
     }
     static CanCharacterMonsterOrSummonedDisplayEffect(e) {
         var r;
-        return !!e?.Valid && !!(r = e.Entity.GetComponent(0))?.Valid && (r.IsCharacterMonster() ? this.Jil(e) : !r.IsSummonByCharacterMonster() || (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(r.GetSummonerId()), this.Jil(e)))
+        return !!e?.Valid && !!(r = e.Entity.GetComponent(0))
+            ?.Valid && (r.IsCharacterMonster() ? this.Jil(e) : !r.IsSummonByCharacterMonster() || (e =
+                ModelManager_1.ModelManager.CreatureModel.GetEntity(r.GetSummonerId()), this.Jil(e)))
     }
     static Jil(r) {
         if (r?.Valid) {
@@ -25,9 +28,12 @@ class CharacterUtils {
                 n = r.Entity.GetComponent(45),
                 M = r.Entity.GetComponent(221);
             let e = void 0;
-            r = t.GetMonsterComponent()?.FightConfigId, r = (r && (e = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(r)), t.GetRoleId()), t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(r);
+            r = t.GetMonsterComponent()
+                ?.FightConfigId, r = (r && (e = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(r)), t
+                    .GetRoleId()), t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(r);
             if (e = t ? MonsterBattleConfByRoleId_1.configMonsterBattleConfByRoleId.GetConfig(t) : e) {
-                var r = MonsterPerformanceConfById_1.configMonsterPerformanceConfById.GetConfigList(e.MonsterPerformanceId),
+                var r = MonsterPerformanceConfById_1.configMonsterPerformanceConfById.GetConfigList(e
+                        .MonsterPerformanceId),
                     o = n.CurrentSkill?.SkillId ?? 0;
                 for (const s of r ?? [])
                     if (s.SkillIds.includes(o)) {
@@ -42,7 +48,9 @@ class CharacterUtils {
     }
     static GetHuluModelId(e) {
         var r = CalabashMeshById_1.configCalabashMeshById.GetConfig(e);
-        return r ? r.MeshId : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "势力.xlsx里没有配葫芦模型ID", ["partyId", e]), 0)
+        return r ? r.MeshId : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "势力.xlsx里没有配葫芦模型ID", [
+            "partyId", e
+        ]), 0)
     }
     static GetMovementModeName(e) {
         switch (e) {

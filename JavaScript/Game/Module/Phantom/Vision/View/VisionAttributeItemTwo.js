@@ -20,7 +20,8 @@ class VisionAttributeVariantTwoData {
 exports.VisionAttributeVariantTwoData = VisionAttributeVariantTwoData;
 class VisionAttributeItemTwo extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.Layout = void 0, this.LoadingPromise = new CustomPromise_1.CustomPromise, this.sGe = (e, t, i) => {
+        super(), this.Layout = void 0, this.LoadingPromise = new CustomPromise_1.CustomPromise, this.sGe = (e,
+            t, i) => {
             t = new AttributeItem(t);
             return t.Update(e), {
                 Key: i,
@@ -72,13 +73,24 @@ class AttributeItem extends UiPanelBase_1.UiPanelBase {
         this.Layout.ClearChildren()
     }
     Update(e) {
-        this.GetItem(3).SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetItem(6).SetUIActive(!1);
+        this.GetItem(3)
+            .SetUIActive(!1), this.GetItem(4)
+            .SetUIActive(!1), this.GetItem(5)
+            .SetUIActive(!1), this.GetItem(6)
+            .SetUIActive(!1);
         var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterById(e.FetterId);
-        this.R8i = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.EffectDescription, ...t.EffectDescriptionParam);
+        this.R8i = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(2), t.EffectDescription, ...t.EffectDescriptionParam);
         let i = "AEAEABFF";
-        (1 === e.State ? (i = "D05656FF", this.GetItem(6)) : 2 === e.State ? (i = "87C583FF", this.GetItem(5)) : (t = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId(), ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckFetterActivate(e.FetterId, t) ? (i = "87C583FF", this.GetItem(4)) : this.GetItem(3))).SetUIActive(!0);
+        (1 === e.State ? (i = "D05656FF", this.GetItem(6)) : 2 === e.State ? (i = "87C583FF", this.GetItem(5)) :
+            (t = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId(), ControllerHolder_1
+                .ControllerHolder.PhantomBattleController.CheckFetterActivate(e.FetterId, t) ? (i = "87C583FF",
+                    this.GetItem(4)) : this.GetItem(3)))
+        .SetUIActive(!0);
         e = UE.Color.FromHex(i);
-        this.GetText(0).SetColor(e), this.GetText(2).SetColor(e)
+        this.GetText(0)
+            .SetColor(e), this.GetText(2)
+            .SetColor(e)
     }
 }
 class AttributePhantomItem extends UiPanelBase_1.UiPanelBase {
@@ -102,7 +114,18 @@ class AttributePhantomItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Update(e, t) {
-        this.R8i = t, ModelManager_1.ModelManager.PhantomBattleModel.GetIfHasMonsterInInventory(e) ? (this.GetTexture(1).SetUIActive(!0), t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(e), t = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(t.MonsterInfoId), this.SetTextureByPath(t, this.GetTexture(1), "VisionEquipmentView"), t = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleInstance(), this.GetSprite(2).useChangeColor = !1, this.GetSprite(3).SetUIActive(ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquipByMonsterId(e, t.GetRoleId()))) : (this.GetTexture(1).SetUIActive(!1), this.GetSprite(2).useChangeColor = !0)
+        this.R8i = t, ModelManager_1.ModelManager.PhantomBattleModel.GetIfHasMonsterInInventory(e) ? (this
+            .GetTexture(1)
+            .SetUIActive(!0), t = ConfigManager_1.ConfigManager.CalabashConfig
+            .GetCalabashDevelopRewardByMonsterId(e), t = ConfigManager_1.ConfigManager.MonsterInfoConfig
+            .GetMonsterIcon(t.MonsterInfoId), this.SetTextureByPath(t, this.GetTexture(1),
+                "VisionEquipmentView"), t = ModelManager_1.ModelManager.RoleModel
+            .GetCurSelectMainRoleInstance(), this.GetSprite(2)
+            .useChangeColor = !1, this.GetSprite(3)
+            .SetUIActive(ControllerHolder_1.ControllerHolder.PhantomBattleController
+                .CheckIsEquipByMonsterId(e, t.GetRoleId()))) : (this.GetTexture(1)
+            .SetUIActive(!1), this.GetSprite(2)
+            .useChangeColor = !0)
     }
 }
 //# sourceMappingURL=VisionAttributeItemTwo.js.map

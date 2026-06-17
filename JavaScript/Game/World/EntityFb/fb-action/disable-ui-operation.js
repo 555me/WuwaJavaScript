@@ -11,10 +11,12 @@ class DisableUiOperation {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsDisableUiOperation(i, t) {
-        return (t || new DisableUiOperation).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new DisableUiOperation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsDisableUiOperation(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableUiOperation).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new DisableUiOperation)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class DisableUiOperation {
         return i.endObject()
     }
     static createDisableUiOperation(i, t) {
-        return DisableUiOperation.startDisableUiOperation(i), DisableUiOperation.addType(i, t), DisableUiOperation.endDisableUiOperation(i)
+        return DisableUiOperation.startDisableUiOperation(i), DisableUiOperation.addType(i, t), DisableUiOperation
+            .endDisableUiOperation(i)
     }
 }
 exports.DisableUiOperation = DisableUiOperation;

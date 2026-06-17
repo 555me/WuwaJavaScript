@@ -11,10 +11,12 @@ class CommonTipChallengeFail {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsCommonTipChallengeFail(e, i) {
-        return (i || new CommonTipChallengeFail).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new CommonTipChallengeFail)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCommonTipChallengeFail(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CommonTipChallengeFail).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new CommonTipChallengeFail)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CommonTipChallengeFail {
         return e.endObject()
     }
     static createCommonTipChallengeFail(e, i, t) {
-        return CommonTipChallengeFail.startCommonTipChallengeFail(e), CommonTipChallengeFail.addType(e, i), CommonTipChallengeFail.addTidMainText(e, t), CommonTipChallengeFail.endCommonTipChallengeFail(e)
+        return CommonTipChallengeFail.startCommonTipChallengeFail(e), CommonTipChallengeFail.addType(e, i),
+            CommonTipChallengeFail.addTidMainText(e, t), CommonTipChallengeFail.endCommonTipChallengeFail(e)
     }
 }
 exports.CommonTipChallengeFail = CommonTipChallengeFail;

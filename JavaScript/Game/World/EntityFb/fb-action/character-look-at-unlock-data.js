@@ -11,10 +11,12 @@ class CharacterLookAtUnlockData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsCharacterLookAtUnlockData(t, a) {
-        return (a || new CharacterLookAtUnlockData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new CharacterLookAtUnlockData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCharacterLookAtUnlockData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CharacterLookAtUnlockData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new CharacterLookAtUnlockData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class CharacterLookAtUnlockData {
         return t.endObject()
     }
     static createCharacterLookAtUnlockData(t, a) {
-        return CharacterLookAtUnlockData.startCharacterLookAtUnlockData(t), CharacterLookAtUnlockData.addType(t, a), CharacterLookAtUnlockData.endCharacterLookAtUnlockData(t)
+        return CharacterLookAtUnlockData.startCharacterLookAtUnlockData(t), CharacterLookAtUnlockData.addType(t, a),
+            CharacterLookAtUnlockData.endCharacterLookAtUnlockData(t)
     }
 }
 exports.CharacterLookAtUnlockData = CharacterLookAtUnlockData;

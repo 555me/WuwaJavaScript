@@ -9,7 +9,8 @@ class UnionSceneItemAiTypeHelper {
         if (e === fb_component_1.UnionSceneItemAiType.SceneItemPatrol) return new fb_component_1.SceneItemPatrol
     }
     static ReadUnionSceneItemAiType(e, t) {
-        return void 0 !== t && e === fb_component_1.UnionSceneItemAiType.SceneItemPatrol ? FbSceneItemPatrol_1.FbSceneItemPatrol.Create(t) : void 0
+        return void 0 !== t && e === fb_component_1.UnionSceneItemAiType.SceneItemPatrol ? FbSceneItemPatrol_1
+            .FbSceneItemPatrol.Create(t) : void 0
     }
 }
 exports.UnionSceneItemAiTypeHelper = UnionSceneItemAiTypeHelper;

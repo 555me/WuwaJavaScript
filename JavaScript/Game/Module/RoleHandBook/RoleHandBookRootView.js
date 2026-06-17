@@ -16,7 +16,8 @@ class RoleHandBookRootView extends RoleRootView_1.RoleRootView {
     }
     OnHandleLoadScene() {
         var e = DynamicTabCamera_1.DynamicTabCamera.GetUiCameraHandleName("RoleHandBookPreviewView");
-        this.RoleRootUiCameraHandleData = UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e, !1, !1)
+        this.RoleRootUiCameraHandleData = UiCameraAnimationManager_1.UiCameraAnimationManager
+            .PushCameraHandleByHandleName(e, !1, !1)
     }
     OnHandleReleaseScene() {
         UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.RoleRootUiCameraHandleData)
@@ -25,19 +26,25 @@ class RoleHandBookRootView extends RoleRootView_1.RoleRootView {
         this.qlo = this.OpenParam, this.Glo = "RoleHandBookSelectionView" !== this.qlo
     }
     InitRoleIdList() {
-        ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.RoleConfig.GetRoleListByType(1)).sort((e, i) => e.Id - i.Id)
+        ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.RoleConfig.GetRoleListByType(1))
+            .sort((e, i) => e.Id - i.Id)
     }
     UpdateSelectRoleInstance() {}
     OnAfterShow() {
         this.TabViewComponent.SetCurrentTabViewState(!0)
     }
     RebuildTabItem() {
-        this.TabDataList = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("RoleHandBookRootView");
+        this.TabDataList = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList(
+        "RoleHandBookRootView");
         var e = this.TabDataList.length;
         this.TabComponent.RefreshTabItemByLength(e)
     }
     OnStart() {
-        this.InitTabComponent(), this.GetButton(1).GetRootComponent().SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.Glo && this.UpdateSelectRoleInstance(), this.TabComponent.SelectToggleByIndex(0, !0), this.LoadFloorEffect()
+        this.InitTabComponent(), this.GetButton(1)
+            .GetRootComponent()
+            .SetUIActive(!1), this.GetItem(3)
+            .SetUIActive(!1), this.Glo && this.UpdateSelectRoleInstance(), this.TabComponent
+            .SelectToggleByIndex(0, !0), this.LoadFloorEffect()
     }
     LoadFloorEffect() {
         this.Glo && super.LoadFloorEffect()

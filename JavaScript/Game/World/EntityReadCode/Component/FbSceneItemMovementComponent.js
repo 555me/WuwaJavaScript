@@ -15,7 +15,9 @@ class FbSceneItemMovementComponent {
     }
     get Patrol() {
         var e, t;
-        return !this.qRh && (this.qRh = !0, e = this.FbDataInternal.patrolType(), t = UnionMovementModeHelper_1.UnionMovementModeHelper.GetUnionMovementModeObject(e)) && (this.kRh = UnionMovementModeHelper_1.UnionMovementModeHelper.ReadUnionMovementMode(e, this.FbDataInternal.patrol(t))), this.kRh
+        return !this.qRh && (this.qRh = !0, e = this.FbDataInternal.patrolType(), t = UnionMovementModeHelper_1
+            .UnionMovementModeHelper.GetUnionMovementModeObject(e)) && (this.kRh = UnionMovementModeHelper_1
+            .UnionMovementModeHelper.ReadUnionMovementMode(e, this.FbDataInternal.patrol(t))), this.kRh
     }
 }
 exports.FbSceneItemMovementComponent = FbSceneItemMovementComponent;

@@ -13,14 +13,20 @@ const UE = require("ue"),
     InputKeyDefine_1 = require("./InputKeyDefine");
 class InputKeyItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.HEe = void 0, this.XUt = void 0, this.C1u = void 0, this.xut = void 0, this.$Ut = void 0, this.YUt = !1, this.JUt = !1, this.zUt = !1, this.ZUt = !1, this.eAt = void 0, this.git = void 0, this.tAt = 0, this.vq = !1, this.iAt = void 0, this.oAt = !1, this.UniqueId = void 0, this.rAt = (t, i) => {
-            this.oAt || !this.xut || this.xut <= 0 || this.HEe && (i = i.KeyName.toString(), this.HEe === i) && (t ? this.$Ut && 0 < this.$Ut ? this.iAt = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.nAt()
-            }, this.$Ut) : this.nAt() : this.sAt())
-        }, this.aAt = () => {
-            var t;
-            !this.xut || this.xut <= 0 || (t = this.tAt / this.xut, this.SetLongPressPercent(t), this.tAt += TimerSystem_1.MIN_TIME)
-        }, this.UniqueId = t
+        super(), this.HEe = void 0, this.XUt = void 0, this.C1u = void 0, this.xut = void 0, this.$Ut = void 0,
+            this.YUt = !1, this.JUt = !1, this.zUt = !1, this.ZUt = !1, this.eAt = void 0, this.git = void 0,
+            this.tAt = 0, this.vq = !1, this.iAt = void 0, this.oAt = !1, this.UniqueId = void 0, this.rAt = (t,
+                i) => {
+                this.oAt || !this.xut || this.xut <= 0 || this.HEe && (i = i.KeyName.toString(), this.HEe ===
+                    i) && (t ? this.$Ut && 0 < this.$Ut ? this.iAt = TimerSystem_1.GameplayTimerSystem.Delay(
+                    () => {
+                            this.nAt()
+                        }, this.$Ut) : this.nAt() : this.sAt())
+            }, this.aAt = () => {
+                var t;
+                !this.xut || this.xut <= 0 || (t = this.tAt / this.xut, this.SetLongPressPercent(t), this.tAt +=
+                    TimerSystem_1.MIN_TIME)
+            }, this.UniqueId = t
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,13 +41,16 @@ class InputKeyItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.eAt = new PcAndGamepadProgressBar_1.PcAndGamepadProgressBar, await this.eAt.Init(this.GetItem(3), this.GetItem(2))
+        this.eAt = new PcAndGamepadProgressBar_1.PcAndGamepadProgressBar, await this.eAt.Init(this.GetItem(3),
+            this.GetItem(2))
     }
     OnBeforeShow() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnInputAnyKey, this.rAt) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey, this.rAt)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnInputAnyKey, this.rAt) || EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey, this.rAt)
     }
     OnAfterHide() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnInputAnyKey, this.rAt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnInputAnyKey, this.rAt) && EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt)
     }
     OnBeforeDestroy() {
         this.eAt = void 0, this.DeactivateLongPress()
@@ -50,19 +59,26 @@ class InputKeyItem extends UiPanelBase_1.UiPanelBase {
         this.YUt && this.hAt(), this.SetLongPressProgressVisible(this.YUt), this.SetTextArrowVisible(this.zUt)
     }
     sAt() {
-        this.DeactivateLongPress(), this.SetLongPressProgressVisible(this.JUt), this.SetTextArrowVisible(this.ZUt)
+        this.DeactivateLongPress(), this.SetLongPressProgressVisible(this.JUt), this.SetTextArrowVisible(this
+            .ZUt)
     }
     lAt() {
-        this.iAt && TimerSystem_1.GameplayTimerSystem.Has(this.iAt) && TimerSystem_1.GameplayTimerSystem.Remove(this.iAt)
+        this.iAt && TimerSystem_1.GameplayTimerSystem.Has(this.iAt) && TimerSystem_1.GameplayTimerSystem.Remove(
+            this.iAt)
     }
     Refresh(t) {
-        this.HEe = t.KeyName, this.oAt = !0 === t.IsLongPressDisable, this.xut = t.LongPressTime, this.$Ut = t.DelayPressTime, this.YUt = !0 === t.IsShowLongPressWhenPress, this.JUt = !0 === t.IsShowLongPressWhenRelease, this.zUt = !0 === t.IsShowTextArrowWhenPress, this.ZUt = !0 === t.IsShowTextArrowWhenRelease;
+        this.HEe = t.KeyName, this.oAt = !0 === t.IsLongPressDisable, this.xut = t.LongPressTime, this.$Ut = t
+            .DelayPressTime, this.YUt = !0 === t.IsShowLongPressWhenPress, this.JUt = !0 === t
+            .IsShowLongPressWhenRelease, this.zUt = !0 === t.IsShowTextArrowWhenPress, this.ZUt = !0 === t
+            .IsShowTextArrowWhenRelease;
         var i = !0 === t.IsLongPressProcessVisible,
             s = !0 === t.IsTextArrowVisible,
             e = !0 === t.IsUpArrowVisible,
             h = !0 === t.IsDownArrowVisible,
             t = t.DescriptionId;
-        this.SetKeyTexture(this.HEe), this.SetTextArrowVisible(s), this.SetUpArrowVisible(e), this.SetDownArrowVisible(h), this.SetDescription(t), this.DeactivateLongPress(), this.SetLongPressProgressVisible(i), i && this.SetLongPressPercent(0)
+        this.SetKeyTexture(this.HEe), this.SetTextArrowVisible(s), this.SetUpArrowVisible(e), this
+            .SetDownArrowVisible(h), this.SetDescription(t), this.DeactivateLongPress(), this
+            .SetLongPressProgressVisible(i), i && this.SetLongPressPercent(0)
     }
     SetLongPressDisable(t) {
         this.oAt = t
@@ -90,13 +106,16 @@ class InputKeyItem extends UiPanelBase_1.UiPanelBase {
         this.eAt?.SetProgressVisible(t)
     }
     SetTextArrowVisible(t) {
-        this.GetTexture(5)?.SetUIActive(t)
+        this.GetTexture(5)
+            ?.SetUIActive(t)
     }
     SetUpArrowVisible(t) {
-        this.GetTexture(6)?.SetUIActive(t)
+        this.GetTexture(6)
+            ?.SetUIActive(t)
     }
     SetDownArrowVisible(t) {
-        this.GetTexture(7)?.SetUIActive(t)
+        this.GetTexture(7)
+            ?.SetUIActive(t)
     }
     SetDescription(t) {
         var i = this.GetText(4);
@@ -106,13 +125,15 @@ class InputKeyItem extends UiPanelBase_1.UiPanelBase {
         this.tAt = 0, this.git = TimerSystem_1.GameplayTimerSystem.Forever(this.aAt, TimerSystem_1.MIN_TIME)
     }
     DeactivateLongPress() {
-        this.git && TimerSystem_1.GameplayTimerSystem.Has(this.git) && (TimerSystem_1.GameplayTimerSystem.Remove(this.git), this.git = void 0), this.tAt = 0, this.lAt()
+        this.git && TimerSystem_1.GameplayTimerSystem.Has(this.git) && (TimerSystem_1.GameplayTimerSystem
+            .Remove(this.git), this.git = void 0), this.tAt = 0, this.lAt()
     }
     ResetLongPress() {
         this.DeactivateLongPress(), this.SetLongPressPercent(0), this.SetLongPressProgressVisible(!1)
     }
     SetEnable(t, i = !1) {
-        this.vq === t && !i || (t ? this.RootItem.SetAlpha(1) : this.RootItem.SetAlpha(InputKeyDefine_1.DISABLE_ALPHA), this.vq = t)
+        this.vq === t && !i || (t ? this.RootItem.SetAlpha(1) : this.RootItem.SetAlpha(InputKeyDefine_1
+            .DISABLE_ALPHA), this.vq = t)
     }
     GetKeyName() {
         return this.HEe

@@ -13,10 +13,15 @@ class AiStateMachineStateAiHateConfig extends AiStateMachineState_1.AiStateMachi
         return this.Mne = t.BindAiHateConfig.ConfigId, !0
     }
     OnActivate() {
-        this.Ene = this.Node.AiController.AiHateList?.AiHate?.Id, this.Mne ? this.Node.AiController.AiHateList.AiHate = ConfigManager_1.ConfigManager.AiConfig.LoadAiHate(this.Mne) : this.Node.AiController.AiHateList.AiHate = ConfigManager_1.ConfigManager.AiConfig.LoadAiHateByController(this.Node.AiController, void 0)
+        this.Ene = this.Node.AiController.AiHateList?.AiHate?.Id, this.Mne ? this.Node.AiController.AiHateList
+            .AiHate = ConfigManager_1.ConfigManager.AiConfig.LoadAiHate(this.Mne) : this.Node.AiController
+            .AiHateList.AiHate = ConfigManager_1.ConfigManager.AiConfig.LoadAiHateByController(this.Node
+                .AiController, void 0)
     }
     OnDeactivate() {
-        this.Ene ? this.Node.AiController.AiHateList.AiHate = ConfigManager_1.ConfigManager.AiConfig.LoadAiHate(this.Ene) : this.Node.AiController.AiHateList.AiHate = ConfigManager_1.ConfigManager.AiConfig.LoadAiHateByController(this.Node.AiController, void 0), this.Ene = void 0
+        this.Ene ? this.Node.AiController.AiHateList.AiHate = ConfigManager_1.ConfigManager.AiConfig.LoadAiHate(
+                this.Ene) : this.Node.AiController.AiHateList.AiHate = ConfigManager_1.ConfigManager.AiConfig
+            .LoadAiHateByController(this.Node.AiController, void 0), this.Ene = void 0
     }
     ToString(t, i = 0) {
         (0, AiStateMachine_1.appendDepthSpace)(t, i)

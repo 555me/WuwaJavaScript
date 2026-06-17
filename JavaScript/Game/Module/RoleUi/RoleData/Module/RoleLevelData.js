@@ -29,7 +29,8 @@ class RoleLevelData extends RoleModuleDataBase_1.RoleModuleDataBase {
         return this.BreachLevel
     }
     GetRoleMaxLevel() {
-        return this.GetRoleConfig().MaxLevel
+        return this.GetRoleConfig()
+            .MaxLevel
     }
     GetRoleIsMaxLevel() {
         return this.Level >= this.GetRoleMaxLevel()
@@ -42,11 +43,13 @@ class RoleLevelData extends RoleModuleDataBase_1.RoleModuleDataBase {
         return Math.max(0, e - this.Exp)
     }
     $1o(e) {
-        e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleLevelConsume(this.GetRoleConfig().LevelConsumeId, e);
+        e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleLevelConsume(this.GetRoleConfig()
+            .LevelConsumeId, e);
         return e ? e.ExpCount : 1
     }
     GetMaxBreachLevel() {
-        var r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleBreachList(this.GetRoleConfig().BreachId),
+        var r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleBreachList(this.GetRoleConfig()
+                .BreachId),
             t = r.length;
         let a = 0;
         for (let e = 0; e < t; e++) {
@@ -60,19 +63,24 @@ class RoleLevelData extends RoleModuleDataBase_1.RoleModuleDataBase {
         return e ? e.MaxLevel : 0
     }
     GetBreachConfig(e) {
-        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleBreachConfig(this.GetRoleConfig().BreachId, e)
+        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleBreachConfig(this.GetRoleConfig()
+            .BreachId, e)
     }
     GetRoleNeedBreakUp() {
         return this.Level >= this.GetCurrentMaxLevel() && this.Level < this.GetRoleMaxLevel()
     }
     GetExpPercentage() {
         var e;
-        return this.GetRoleIsMaxLevel() ? 1 : (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleLevelConsume(this.GetRoleConfig().LevelConsumeId, this.Level + 1)) ? this.Exp / e.ExpCount : 0
+        return this.GetRoleIsMaxLevel() ? 1 : (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleLevelConsume(
+            this.GetRoleConfig()
+            .LevelConsumeId, this.Level + 1)) ? this.Exp / e.ExpCount : 0
     }
     IsEnoughBreachConsume() {
-        var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleBreachConfig(this.GetRoleConfig().BreachId, this.BreachLevel + 1);
+        var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleBreachConfig(this.GetRoleConfig()
+            .BreachId, this.BreachLevel + 1);
         if (e) {
-            if (!ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.ConditionId.toString(), void 0, !1)) return !1;
+            if (!ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.ConditionId
+                    .toString(), void 0, !1)) return !1;
             for (const r of e.BreachConsume)
                 if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r[0]) < r[1]) return !1;
             return !0

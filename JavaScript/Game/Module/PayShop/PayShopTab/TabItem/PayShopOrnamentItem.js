@@ -25,7 +25,20 @@ class PayShopOrnamentItem extends GridProxyAbstract_1.GridProxyAbstract {
         var t = ShopRoleOrnamentData_1.ShopRoleOrnamentData.Create(t),
             s = t.GetRoleOrnamentData(),
             s = (this.SetTextureByPath(s.GetPreviewTextureInPop(), this.GetTexture(0)), t.GetIfDirect()),
-            s = (this.GetTexture(1).SetUIActive(!s), s ? (s = t.GetDirectPriceText(), this.GetText(2).SetText(s), this.GetText(3).SetText("")) : (s = t.GetPriceData(), this.SetItemIcon(this.GetTexture(1), s.CurrencyId), t = s.NowPrice, this.GetText(2).SetText(t.toString()), (t = s.OriginalPrice) ? (this.GetText(3).SetUIActive(!0), this.GetText(3).SetText(`<s>${t.toString()}</s>`)) : this.GetText(3).SetUIActive(!1)), this.GetSprite(8)?.SetUIActive(!1), this.GetItem(9)?.SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_ShopSkinBg"));
+            s = (this.GetTexture(1)
+                .SetUIActive(!s), s ? (s = t.GetDirectPriceText(), this.GetText(2)
+                    .SetText(s), this.GetText(3)
+                    .SetText("")) : (s = t.GetPriceData(), this.SetItemIcon(this.GetTexture(1), s.CurrencyId),
+                    t = s.NowPrice, this.GetText(2)
+                    .SetText(t.toString()), (t = s.OriginalPrice) ? (this.GetText(3)
+                        .SetUIActive(!0), this.GetText(3)
+                        .SetText(`<s>${t.toString()}</s>`)) : this.GetText(3)
+                    .SetUIActive(!1)), this.GetSprite(8)
+                ?.SetUIActive(!1), this.GetItem(9)
+                ?.SetUIActive(!1), this.GetItem(6)
+                .SetUIActive(!1), this.GetItem(7)
+                .SetUIActive(!1), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_ShopSkinBg")
+                );
         this.SetTextureByPath(s, this.GetTexture(5))
     }
 }

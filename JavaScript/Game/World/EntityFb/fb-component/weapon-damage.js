@@ -11,10 +11,12 @@ class WeaponDamage {
         return this.bb_pos = a, this.bb = t, this
     }
     static getRootAsWeaponDamage(a, t) {
-        return (t || new WeaponDamage).__init(a.readInt32(a.position()) + a.position(), a)
+        return (t || new WeaponDamage)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsWeaponDamage(a, t) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new WeaponDamage).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new WeaponDamage)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     defaultValue() {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -65,7 +67,9 @@ class WeaponDamage {
         return a.endObject()
     }
     static createWeaponDamage(a, t, e, s, i, r, n) {
-        return WeaponDamage.startWeaponDamage(a), WeaponDamage.addDefaultValue(a, t), WeaponDamage.addGreatSword(a, e), WeaponDamage.addDagger(a, s), WeaponDamage.addPistol(a, i), WeaponDamage.addPugilism(a, r), WeaponDamage.addRing(a, n), WeaponDamage.endWeaponDamage(a)
+        return WeaponDamage.startWeaponDamage(a), WeaponDamage.addDefaultValue(a, t), WeaponDamage.addGreatSword(a,
+                e), WeaponDamage.addDagger(a, s), WeaponDamage.addPistol(a, i), WeaponDamage.addPugilism(a, r),
+            WeaponDamage.addRing(a, n), WeaponDamage.endWeaponDamage(a)
     }
 }
 exports.WeaponDamage = WeaponDamage;

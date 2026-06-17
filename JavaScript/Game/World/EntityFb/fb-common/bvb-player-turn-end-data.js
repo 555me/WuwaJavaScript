@@ -11,10 +11,12 @@ class BvbPlayerTurnEndData {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBvbPlayerTurnEndData(t, a) {
-        return (a || new BvbPlayerTurnEndData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BvbPlayerTurnEndData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBvbPlayerTurnEndData(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbPlayerTurnEndData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BvbPlayerTurnEndData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class BvbPlayerTurnEndData {
         return t.endObject()
     }
     static createBvbPlayerTurnEndData(t, a) {
-        return BvbPlayerTurnEndData.startBvbPlayerTurnEndData(t), BvbPlayerTurnEndData.addType(t, a), BvbPlayerTurnEndData.endBvbPlayerTurnEndData(t)
+        return BvbPlayerTurnEndData.startBvbPlayerTurnEndData(t), BvbPlayerTurnEndData.addType(t, a),
+            BvbPlayerTurnEndData.endBvbPlayerTurnEndData(t)
     }
 }
 exports.BvbPlayerTurnEndData = BvbPlayerTurnEndData;

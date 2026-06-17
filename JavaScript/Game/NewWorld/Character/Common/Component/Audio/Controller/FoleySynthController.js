@@ -23,7 +23,12 @@ class FoleySynthController {
     }
     Vi(t) {
         var s;
-        t.FoleySynthModel1Configs && 0 < t.FoleySynthModel1Configs.length && ((s = new FoleySynthHandler_1.FoleySynthModel1Handler(this.ActorComp, this.AkComp, 2)).Init(t.FoleySynthModel1Configs), this.vYo.push(s)), t.FoleySynthModel2Configs && 0 < t.FoleySynthModel2Configs.length && ((s = new FoleySynthHandler_1.FoleySynthModel2Handler(this.ActorComp, this.AkComp, t.Model2AccelerationMaxCount)).Init(t.FoleySynthModel2Configs), s.VelocityMaxCount = t.Model2VelocityMaxCount, this.vYo.push(s))
+        t.FoleySynthModel1Configs && 0 < t.FoleySynthModel1Configs.length && ((s = new FoleySynthHandler_1
+                    .FoleySynthModel1Handler(this.ActorComp, this.AkComp, 2))
+                .Init(t.FoleySynthModel1Configs), this.vYo.push(s)), t.FoleySynthModel2Configs && 0 < t
+            .FoleySynthModel2Configs.length && ((s = new FoleySynthHandler_1.FoleySynthModel2Handler(this.ActorComp,
+                    this.AkComp, t.Model2AccelerationMaxCount))
+                .Init(t.FoleySynthModel2Configs), s.VelocityMaxCount = t.Model2VelocityMaxCount, this.vYo.push(s))
     }
 }
 exports.FoleySynthController = FoleySynthController;

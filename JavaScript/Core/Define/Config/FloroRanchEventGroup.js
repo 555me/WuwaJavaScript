@@ -30,25 +30,30 @@ class FloroRanchEventGroup {
         return GameUtils_1.GameUtils.ConvertToMap(this.roundLength(), this.roundKey, this.roundValue, this)
     }
     roundKey(t) {
-        return this.round(t)?.key()
+        return this.round(t)
+            ?.key()
     }
     roundValue(t) {
-        return this.round(t)?.value()
+        return this.round(t)
+            ?.value()
     }
     get Protect() {
         return GameUtils_1.GameUtils.ConvertToMap(this.protectLength(), this.protectKey, this.protectValue, this)
     }
     protectKey(t) {
-        return this.protect(t)?.key()
+        return this.protect(t)
+            ?.key()
     }
     protectValue(t) {
-        return this.protect(t)?.value()
+        return this.protect(t)
+            ?.value()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsFloroRanchEventGroup(t, i) {
-        return (i || new FloroRanchEventGroup).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FloroRanchEventGroup)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -83,14 +88,17 @@ class FloroRanchEventGroup {
     }
     eventArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRoundAt(t, i) {
         return this.round(t)
     }
     round(t, i) {
         var r = this.J7.__offset(this.z7, 16);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     roundLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -101,7 +109,8 @@ class FloroRanchEventGroup {
     }
     protect(t, i) {
         var r = this.J7.__offset(this.z7, 18);
-        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     protectLength() {
         var t = this.J7.__offset(this.z7, 18);

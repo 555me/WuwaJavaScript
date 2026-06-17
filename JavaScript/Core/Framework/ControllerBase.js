@@ -54,7 +54,9 @@ class ControllerBase {
             try {
                 this.OnTick(t)
             } catch (t) {
-                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Controller", 3, "Tick方法执行异常", t, ["name", this.name], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 3, "Tick方法执行异常", ["name", this.name], ["error", t])
+                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Controller", 3,
+                        "Tick方法执行异常", t, ["name", this.name], ["error", t.message]) : Log_1.Log.CheckError() &&
+                    Log_1.Log.Error("Controller", 3, "Tick方法执行异常", ["name", this.name], ["error", t])
             }
         }
     }
@@ -94,5 +96,8 @@ class ControllerBase {
     static OnChangeMode() {
         return !0
     }
-}(exports.ControllerBase = ControllerBase).Manager = void 0, ControllerBase.PerformanceState = void 0, ControllerBase.IsTickEvenPausedInternal = !1, ControllerBase.vK = !1, ControllerBase.Xyl = !0, ControllerBase.Yyl = !0, ControllerBase.TickIntervalInFight = 1, ControllerBase.TickInterval = 1, ControllerBase.zyl = 0, ControllerBase.Jyl = 0;
+}(exports.ControllerBase = ControllerBase)
+.Manager = void 0, ControllerBase.PerformanceState = void 0, ControllerBase.IsTickEvenPausedInternal = !1,
+    ControllerBase.vK = !1, ControllerBase.Xyl = !0, ControllerBase.Yyl = !0, ControllerBase.TickIntervalInFight = 1,
+    ControllerBase.TickInterval = 1, ControllerBase.zyl = 0, ControllerBase.Jyl = 0;
 //# sourceMappingURL=ControllerBase.js.map

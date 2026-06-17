@@ -12,14 +12,17 @@ class MapLifeEventDispatcher {
     }
     async OnWorldMapBeforeStartAsync() {
         var e, a, o = [];
-        for ([e, a] of this.eUi) ModelManager_1.ModelManager.MapModel.MapLifeEventListenerTriggerMap.get(e)?.State && o.push(a.OnWorldMapBeforeStartAsync());
+        for ([e, a] of this.eUi) ModelManager_1.ModelManager.MapModel.MapLifeEventListenerTriggerMap.get(e)
+            ?.State && o.push(a.OnWorldMapBeforeStartAsync());
         await Promise.all(o)
     }
     OnWorldMapBeforeShow() {
-        for (var [e, a] of this.eUi) ModelManager_1.ModelManager.MapModel.MapLifeEventListenerTriggerMap.get(e)?.State && a.OnWorldMapBeforeShow()
+        for (var [e, a] of this.eUi) ModelManager_1.ModelManager.MapModel.MapLifeEventListenerTriggerMap.get(e)
+            ?.State && a.OnWorldMapBeforeShow()
     }
     OnWorldMapAfterShow() {
-        for (var [e, a] of this.eUi) ModelManager_1.ModelManager.MapModel.MapLifeEventListenerTriggerMap.get(e)?.State && a.OnWorldMapAfterShow()
+        for (var [e, a] of this.eUi) ModelManager_1.ModelManager.MapModel.MapLifeEventListenerTriggerMap.get(e)
+            ?.State && a.OnWorldMapAfterShow()
     }
     OnWorldBeforeDestroy() {}
 }

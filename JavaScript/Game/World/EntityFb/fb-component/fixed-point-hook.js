@@ -12,10 +12,12 @@ class FixedPointHook {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsFixedPointHook(t, i) {
-        return (i || new FixedPointHook).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new FixedPointHook)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFixedPointHook(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FixedPointHook).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new FixedPointHook)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class FixedPointHook {
     }
     hookActions(t, i) {
         var o = this.bb.__offset(this.bb_pos, 6);
-        return o ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     hookActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -31,7 +34,8 @@ class FixedPointHook {
     }
     exitHookActions(t, i) {
         var o = this.bb.__offset(this.bb_pos, 8);
-        return o ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     exitHookActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -39,7 +43,8 @@ class FixedPointHook {
     }
     finishActions(t, i) {
         var o = this.bb.__offset(this.bb_pos, 10);
-        return o ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
+        return o ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + o) + 4 * t), this.bb) : void 0
     }
     finishActionsLength() {
         var t = this.bb.__offset(this.bb_pos, 10);
@@ -88,7 +93,9 @@ class FixedPointHook {
         return t.endObject()
     }
     static createFixedPointHook(t, i, o, s, e) {
-        return FixedPointHook.startFixedPointHook(t), FixedPointHook.addType(t, i), FixedPointHook.addHookActions(t, o), FixedPointHook.addExitHookActions(t, s), FixedPointHook.addFinishActions(t, e), FixedPointHook.endFixedPointHook(t)
+        return FixedPointHook.startFixedPointHook(t), FixedPointHook.addType(t, i), FixedPointHook.addHookActions(t,
+                o), FixedPointHook.addExitHookActions(t, s), FixedPointHook.addFinishActions(t, e), FixedPointHook
+            .endFixedPointHook(t)
     }
 }
 exports.FixedPointHook = FixedPointHook;

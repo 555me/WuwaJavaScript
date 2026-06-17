@@ -13,7 +13,8 @@ class SortView extends UiViewBase_1.UiViewBase {
             this.KUt.Reset(), this.QUt.Reset()
         }, this.xDt = () => {
             var t = ModelManager_1.ModelManager.SortModel.GetSortResultData(this.C0t.UniqueId);
-            t.SetSelectBaseSort(this.KUt.GetTempSelect()), t.SetSelectAttributeSort(this.QUt.GetTempSelectMap()), this.C0t.ConfirmFunction?.(), this.CloseMe()
+            t.SetSelectBaseSort(this.KUt.GetTempSelect()), t.SetSelectAttributeSort(this.QUt
+                .GetTempSelectMap()), this.C0t.ConfirmFunction?.(), this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -28,7 +29,8 @@ class SortView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.KUt = new BaseSortGroup_1.BaseSortGroup(this.GetItem(2)), this.QUt = new AttributeSortGroup_1.AttributeSortGroup(this.GetItem(3)), this.C0t = this.OpenParam, this.AUt()
+        this.KUt = new BaseSortGroup_1.BaseSortGroup(this.GetItem(2)), this.QUt = new AttributeSortGroup_1
+            .AttributeSortGroup(this.GetItem(3)), this.C0t = this.OpenParam, this.AUt()
     }
     OnBeforeDestroy() {
         this.KUt.Destroy(), this.QUt.Destroy()

@@ -48,7 +48,9 @@ class BowTrapController extends GameplayEntityControllerBase_1.GameplayEntityCon
                 TargetProgress: 1
             }),
             i = this._A0();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "弓箭陷阱射击", ["trapId", this.Entity.Id], ["direction", t]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "弓箭陷阱射击", ["trapId", this.Entity.Id], [
+            "direction", t
+        ]);
         for (let e = 0; e < MAX_SHOOT_DISTANCE; e++) {
             a.AdditionEqual(t);
             var _ = (e + 1) * i - i;
@@ -58,16 +60,23 @@ class BowTrapController extends GameplayEntityControllerBase_1.GameplayEntityCon
                 if (o.IsOccupied) {
                     o = this.GameData.AllUnits.get(o.OccupiedUnitId);
                     if (o instanceof WuWaGoRole_1.WuWaGoRole) {
-                        r.HitRole = o, r.TargetProgress = this.uA0(_), Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "弓箭命中目标", ["trapId", this.Entity.Id], ["targetId", o.Id], ["position", a], ["targetProgress", r.TargetProgress]);
+                        r.HitRole = o, r.TargetProgress = this.uA0(_), Log_1.Log.CheckInfo() && Log_1.Log.Info(
+                            "WuWaGo", 18, "弓箭命中目标", ["trapId", this.Entity.Id], ["targetId", o.Id], [
+                                "position", a
+                            ], ["targetProgress", r.TargetProgress]);
                         break
                     }
                 }
-            } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "弓箭路径中存在断格，继续向后探测", ["trapId", this.Entity.Id], ["position", a], ["travelDistanceMeter", _])
+            } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "弓箭路径中存在断格，继续向后探测", ["trapId", this
+                .Entity.Id
+            ], ["position", a], ["travelDistanceMeter", _])
         }
-        r.HitRole ? (await this.cA0(r.TargetProgress), await this.BB0(r.HitRole)) : (this.cA0(r.TargetProgress), await this.$V0())
+        r.HitRole ? (await this.cA0(r.TargetProgress), await this.BB0(r.HitRole)) : (this.cA0(r.TargetProgress),
+            await this.$V0())
     }
     async BB0(e) {
-        await this.GameMode.GetRoleController(e.Id)?.TakeAttack(!1)
+        await this.GameMode.GetRoleController(e.Id)
+            ?.TakeAttack(!1)
     }
     async $V0() {
         await TimerSystem_1.TimerSystem.Wait(this.Yz0())
@@ -75,7 +84,18 @@ class BowTrapController extends GameplayEntityControllerBase_1.GameplayEntityCon
     async cA0(e) {
         var t, a, r = this.y$0,
             i = this.dA0();
-        i && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(arrowSequenceTagName), (t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) ? (i.PlayExtraEffect(t, !1), this.mA0(i, t, !1), i.PauseActiveTagSequence(t), i.SetActiveTagSequencePlaybackProgress(t, 0), this.zz0(i, t), a = this.Jz0(i, t), e = Math.min(Math.max(e, 0), 1), i.PlayActiveTagSequenceTo(t, e, !1), void 0 !== a && 0 < a ? 0 < (e = e * a) && await TimerSystem_1.TimerSystem.Wait(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "弓箭陷阱无法获取Sequence时长，使用即时结束兜底", ["trapId", this.Entity.Id], ["tagName", arrowSequenceTagName]), this.wBi || r !== this.y$0 ? this.lA0() : (i.StopExtraEffect(t), this.mA0(i, t, !0))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "弓箭陷阱射击Tag未配置", ["tagName", arrowSequenceTagName]))
+        i && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(arrowSequenceTagName), (t =
+            GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) ? (i.PlayExtraEffect(t, !1), this
+            .mA0(i, t, !1), i.PauseActiveTagSequence(t), i.SetActiveTagSequencePlaybackProgress(t, 0),
+            this.zz0(i, t), a = this.Jz0(i, t), e = Math.min(Math.max(e, 0), 1), i
+            .PlayActiveTagSequenceTo(t, e, !1), void 0 !== a && 0 < a ? 0 < (e = e * a) &&
+            await TimerSystem_1.TimerSystem.Wait(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo",
+                18, "弓箭陷阱无法获取Sequence时长，使用即时结束兜底", ["trapId", this.Entity.Id], ["tagName",
+                    arrowSequenceTagName
+                ]), this.wBi || r !== this.y$0 ? this.lA0() : (i.StopExtraEffect(t), this.mA0(i, t, !0))
+            ) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "弓箭陷阱射击Tag未配置", ["tagName",
+            arrowSequenceTagName
+        ]))
     }
     uA0(e) {
         e = Math.min(Math.max(e / ARROW_SEQUENCE_TOTAL_DISTANCE_METER, 0), 1);
@@ -104,7 +124,9 @@ class BowTrapController extends GameplayEntityControllerBase_1.GameplayEntityCon
         return this.eJ0(e, t) * this.tJ0()
     }
     eJ0(e, t) {
-        e = e.GetInteractionMainActor()?.TagsAndCorrespondingEffects?.Get(t)?.Sequence?.PlayRate;
+        e = e.GetInteractionMainActor()
+            ?.TagsAndCorrespondingEffects?.Get(t)
+            ?.Sequence?.PlayRate;
         return void 0 !== e && (t = Math.abs(e)) && isFinite(t) && !isNaN(t) ? t : 1
     }
     tJ0() {
@@ -113,14 +135,19 @@ class BowTrapController extends GameplayEntityControllerBase_1.GameplayEntityCon
     }
     lA0() {
         var e, t = this.dA0();
-        t && (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(arrowSequenceTagName), e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e)) && (t.StopExtraEffect(e), this.mA0(t, e, !0))
+        t && (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(arrowSequenceTagName), e =
+            GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e)) && (t.StopExtraEffect(e), this.mA0(t,
+            e, !0))
     }
     mA0(a, e, r) {
         var i = a.GetRefActorsInSceneInteractionByTag(e);
         if (i)
             for (let e = 0, t = i.Num(); e < t; e++) {
                 var _, o = i.Get(e);
-                o?.IsValid() && ((_ = a.GetActorInSceneInteractionOriginalRelTransform(o)) && (o.D_K2_SetActorRelativeLocation(_.GetLocation(), !1, void 0, !1), o.K2_SetActorRelativeRotation(_.Rotator(), !1, void 0, !1)), o.SetActorHiddenInGame(r), o.SetActorEnableCollision(!r))
+                o?.IsValid() && ((_ = a.GetActorInSceneInteractionOriginalRelTransform(o)) && (o
+                    .D_K2_SetActorRelativeLocation(_.GetLocation(), !1, void 0, !1), o
+                    .K2_SetActorRelativeRotation(_.Rotator(), !1, void 0, !1)), o.SetActorHiddenInGame(
+                    r), o.SetActorEnableCollision(!r))
             }
     }
 }

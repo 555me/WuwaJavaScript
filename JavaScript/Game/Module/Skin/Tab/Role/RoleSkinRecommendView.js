@@ -23,10 +23,14 @@ class RoleSkinRecommendView extends UiTabViewBase_1.UiTabViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.ExtraParams,
-            i = (this.A6i = ModelManager_1.ModelManager.PayShopModel.GetRecommendDataById(e), ModelManager_1.ModelManager.PayShopModel.GetPayShopGoods(this.A6i.RecommendId)),
-            i = (i || Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 27, "PayShopData is null", ["id", e]), this.A6i.PrefabPath),
+            i = (this.A6i = ModelManager_1.ModelManager.PayShopModel.GetRecommendDataById(e), ModelManager_1
+                .ModelManager.PayShopModel.GetPayShopGoods(this.A6i.RecommendId)),
+            i = (i || Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 27, "PayShopData is null", ["id", e]),
+                this.A6i.PrefabPath),
             e = [];
-        this.CFl = new RoleSkinRecommendItem_1.RoleSkinItemContent, e.push(this.CFl.CreateByResourceIdAsync(i)), await Promise.all(e), this.CFl.SetUiActive(!0), this.CFl.GetOriginalItem().SetUIParent(this.GetItem(0))
+        this.CFl = new RoleSkinRecommendItem_1.RoleSkinItemContent, e.push(this.CFl.CreateByResourceIdAsync(i)),
+            await Promise.all(e), this.CFl.SetUiActive(!0), this.CFl.GetOriginalItem()
+            .SetUIParent(this.GetItem(0))
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.t3i)
@@ -35,7 +39,9 @@ class RoleSkinRecommendView extends UiTabViewBase_1.UiTabViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.t3i)
     }
     OnBeforeShow() {
-        this.Og(), (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer()).PlayLevelSequenceByName("Start")
+        this.Og(), (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)
+                ?.GetLevelSequencePlayer())
+            .PlayLevelSequenceByName("Start")
     }
     Og() {
         this.CFl.Refresh(this.A6i.Id)

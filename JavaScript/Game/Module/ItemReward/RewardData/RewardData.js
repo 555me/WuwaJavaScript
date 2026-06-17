@@ -4,9 +4,10 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RewardData = void 0;
 class RewardData {
     constructor(t, e) {
-        this.G0i = void 0, this.N0i = void 0, this.O0i = new Map, this.k0i = new Map, t && (this.G0i = t), this.N0i = e || {
-            ItemList: []
-        }
+        this.G0i = void 0, this.N0i = void 0, this.O0i = new Map, this.k0i = new Map, t && (this.G0i = t), this
+            .N0i = e || {
+                ItemList: []
+            }
     }
     SetItemList(t) {
         if (t)
@@ -27,7 +28,8 @@ class RewardData {
         let e = this.GetItemList();
         e = e || [];
         var s, i = t.UniqueId;
-        void 0 !== i && 0 < i ? (e.push(t), this.k0i.set(i, t)) : void 0 !== (i = t.ConfigId) && 0 < i && ((s = this.O0i.get(i)) ? s.Count += t.Count : (e.push(t), this.O0i.set(i, t)))
+        void 0 !== i && 0 < i ? (e.push(t), this.k0i.set(i, t)) : void 0 !== (i = t.ConfigId) && 0 < i && ((s = this
+            .O0i.get(i)) ? s.Count += t.Count : (e.push(t), this.O0i.set(i, t)))
     }
     AddItemList(t) {
         if (t)

@@ -16,7 +16,8 @@ class SpecialEnergyBarSlotPlayUse extends SpecialEnergyBarSlot_1.SpecialEnergyBa
         for (let e = 0; e < this.SlotItemList.length; e++) {
             var s = this.SlotItemList[e],
                 a = t * this.SlotNum - e;
-            s.UpdatePercent(a, r), 0 < this.Ehu[e] && a <= 0 && s.PlayUseEffectWithPercent(this.Ehu[e]), this.Ehu[e] = a
+            s.UpdatePercent(a, r), 0 < this.Ehu[e] && a <= 0 && s.PlayUseEffectWithPercent(this.Ehu[e]), this
+                .Ehu[e] = a
         }
         this.KeyItem?.RefreshKeyEnable(r, e)
     }

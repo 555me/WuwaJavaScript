@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.DangoAbyssActivityData = exports.AbyssChallengeData = exports.AbyssRewardInfo = exports.AbyssPluginItemInfo = exports.AbyssDangoRoleData = exports.AbyssDangoRoleSlotData = void 0;
+        value: !0
+    }), exports.DangoAbyssActivityData = exports.AbyssChallengeData = exports.AbyssRewardInfo = exports
+    .AbyssPluginItemInfo = exports.AbyssDangoRoleData = exports.AbyssDangoRoleSlotData = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
     AbyssInstById_1 = require("../../../../../Core/Define/ConfigQuery/AbyssInstById"),
     MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
@@ -34,7 +35,8 @@ class AbyssDangoRoleSlotData {
         return this.ETt
     }
     GetPassiveSkillDesc() {
-        return 0 < this.ETt ? ModelManager_1.ModelManager.DangoAbyssModel.GetPluginItemInfoById(this.wTt).GetPassiveSkillDesc() : ""
+        return 0 < this.ETt ? ModelManager_1.ModelManager.DangoAbyssModel.GetPluginItemInfoById(this.wTt)
+            .GetPassiveSkillDesc() : ""
     }
     SetDangoRoleId(t) {
         this.p5c = t
@@ -69,17 +71,21 @@ class AbyssDangoRoleData {
         return this.Ujt
     }
     GetTexture() {
-        return this.GetConfig().Icon
+        return this.GetConfig()
+            .Icon
     }
     GetFormationIcon() {
-        return this.GetConfig().FormationIcon
+        return this.GetConfig()
+            .FormationIcon
     }
     GetMeshId() {
         var t = this.GetPhantomId();
-        return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(t).PhantomItem.MeshId
+        return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(t)
+            .PhantomItem.MeshId
     }
     GetPhantomId() {
-        return this.GetConfig().PhantomItemId
+        return this.GetConfig()
+            .PhantomItemId
     }
     Init(t) {
         this.xe = t.Id, this.B8 = 1
@@ -88,7 +94,8 @@ class AbyssDangoRoleData {
         this.xe = t.s5n, this.B8 = t.F6n, this.vvc = t.j0c, this.Ujt = !1, this.PhraseSlotData(t.j0c, e)
     }
     PhraseSlotData(e, r) {
-        e.length < DangoAbyssDefine_1.SLOT_COUNT && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 75, "团子插槽信息不足", ["dangoId", this.xe]);
+        e.length < DangoAbyssDefine_1.SLOT_COUNT && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 75,
+            "团子插槽信息不足", ["dangoId", this.xe]);
         for (let t = 0; t < DangoAbyssDefine_1.SLOT_COUNT; t++) {
             var i = e[t],
                 s = r[t],
@@ -97,10 +104,12 @@ class AbyssDangoRoleData {
         }
     }
     GetQuality() {
-        return this.GetConfig().Quality
+        return this.GetConfig()
+            .Quality
     }
     GetQualitySpritePath() {
-        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(this.GetQuality()).Bg
+        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(this.GetQuality())
+            .Bg
     }
     GetEquipPluginMap() {
         var t, e = new Map;
@@ -112,41 +121,52 @@ class AbyssDangoRoleData {
         return this.yvc.get(t)
     }
     GetCurrentPluginSlotNum() {
-        return this.GetLevelConfig().PluginNum
+        return this.GetLevelConfig()
+            .PluginNum
     }
     GetName() {
-        return this.GetConfig().Name
+        return this.GetConfig()
+            .Name
     }
     GetCastTypeDesc() {
-        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoCastDescById(this.GetConfig().CastType)
+        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoCastDescById(this.GetConfig()
+            .CastType)
     }
     GetSkillCastTypeName() {
-        return this.GetCastTypeDesc().Name
+        return this.GetCastTypeDesc()
+            .Name
     }
     GetSkillCastTypeIconPath() {
-        return this.GetCastTypeDesc().Icon
+        return this.GetCastTypeDesc()
+            .Icon
     }
     GetConfig() {
         return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoRoleById(this.xe)
     }
     Svc() {
-        return this.GetConfig().LevelGroupId
+        return this.GetConfig()
+            .LevelGroupId
     }
     GetLevelGroupConfigs() {
         return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByGroupId(this.Svc())
     }
     GetSkillId() {
-        return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(this.GetConfig().PhantomItemId).GetPhantomSkillId()
+        return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(this.GetConfig()
+                .PhantomItemId)
+            .GetPhantomSkillId()
     }
     GetSkillConfig() {
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(this.GetSkillId())
     }
     GetSkillDesc() {
-        return this.GetSkillConfig().DescriptionEx
+        return this.GetSkillConfig()
+            .DescriptionEx
     }
     GetSkillDescAddition() {
         var t = this.GetSkillId(),
-            e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(this.GetConfig().PhantomItemId).PhantomItem.QualityId;
+            e = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(this.GetConfig()
+                .PhantomItemId)
+            .PhantomItem.QualityId;
         return ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillDescExBySkillIdAndQuality(t, e)
     }
     GetEffectPassiveSkillDescList() {
@@ -157,7 +177,8 @@ class AbyssDangoRoleData {
         }), r
     }
     GetLevelConfig() {
-        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByLevelAndGroupId(this.B8, this.Svc())
+        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByLevelAndGroupId(this.B8, this
+            .Svc())
     }
     GetCurrentLevelUpConsume() {
         var t = this.GetLevelConfig();
@@ -181,7 +202,8 @@ class AbyssDangoRoleData {
         return !0
     }
     GetMaxLevel() {
-        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByGroupId(this.Svc()).length
+        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByGroupId(this.Svc())
+            .length
     }
     GetIfMaxLevel() {
         var t = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByGroupId(this.Svc());
@@ -194,20 +216,26 @@ class AbyssDangoRoleData {
     }
     GetLevelUpPreviewData(t) {
         const i = new Array;
-        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByLevelAndGroupId(t - 1, this.Svc()).Prop.forEach(t => {
-            let e = !1;
-            for (const r of i) r.Id === t.Id && r.IsRatio === t.IsRatio && (r.BaseValue += t.Value, e = !0);
-            e || i.push(new AttrListScrollData_1.AttrListScrollData(t.Id, t.Value, 0, 0, t.IsRatio, 0))
-        }), t <= this.GetMaxLevel() && ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByLevelAndGroupId(t, this.Svc()).Prop.forEach(t => {
-            let e = !1;
-            for (const r of i) r.Id === t.Id && r.IsRatio === t.IsRatio && (r.AddValue += t.Value, e = !0);
-            e || i.push(new AttrListScrollData_1.AttrListScrollData(t.Id, 0, t.Value, 0, t.IsRatio, 0))
-        }), i
+        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByLevelAndGroupId(t - 1, this
+            .Svc())
+            .Prop.forEach(t => {
+                let e = !1;
+                for (const r of i) r.Id === t.Id && r.IsRatio === t.IsRatio && (r.BaseValue += t.Value, e = !0);
+                e || i.push(new AttrListScrollData_1.AttrListScrollData(t.Id, t.Value, 0, 0, t.IsRatio, 0))
+            }), t <= this.GetMaxLevel() && ConfigManager_1.ConfigManager.DangoAbyssConfig
+            .GetDangoLevelConfigByLevelAndGroupId(t, this.Svc())
+            .Prop.forEach(t => {
+                let e = !1;
+                for (const r of i) r.Id === t.Id && r.IsRatio === t.IsRatio && (r.AddValue += t.Value, e = !0);
+                e || i.push(new AttrListScrollData_1.AttrListScrollData(t.Id, 0, t.Value, 0, t.IsRatio, 0))
+            }), i
     }
     GetLevelUpPluginAddData(t) {
         var e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByLevelAndGroupId(t, this.Svc()),
-            r = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByLevelAndGroupId(t - 1, this.Svc());
-        return e && r ? e.PluginNum - r.PluginNum : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 75, "获取团子升级信息错误，检查配置表", ["level", t]), 0)
+            r = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByLevelAndGroupId(t - 1, this
+            .Svc());
+        return e && r ? e.PluginNum - r.PluginNum : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 75,
+            "获取团子升级信息错误，检查配置表", ["level", t]), 0)
     }
     Cr1(t, e, r) {
         e = AttributeModel_1.TipsDataTool.GetPropRatioValue(e, r);
@@ -290,33 +318,43 @@ class AbyssPluginItemInfo extends AttributeItemData_1.AttributeItemData {
         return !1
     }
     GetQuality() {
-        return this.GetConfig().QualityId
+        return this.GetConfig()
+            .QualityId
     }
     GetProp() {
-        return this.GetConfig().Prop
+        return this.GetConfig()
+            .Prop
     }
     GetBelongRole() {
-        return this.GetConfig().BelongLittleRole
+        return this.GetConfig()
+            .BelongLittleRole
     }
     GetCanRecovery() {
         return this.dFe <= 0 && !this.GetIsLock()
     }
     GetFormationCoreBgPath() {
-        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(this.GetQuality())?.AbyssCoreItemFormationBg ?? ""
+        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(this.GetQuality())
+            ?.AbyssCoreItemFormationBg ?? ""
     }
     GetFormationBgPath() {
-        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(this.GetQuality())?.AbyssItemFormationBg ?? ""
+        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(this.GetQuality())
+            ?.AbyssItemFormationBg ?? ""
     }
     GetFormationBgColor() {
-        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(this.GetQuality())?.AbyssItemFormationBgColor ?? ""
+        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(this.GetQuality())
+            ?.AbyssItemFormationBgColor ?? ""
     }
     GetPassiveSkillDesc() {
-        var t, e = this.GetConfig().PassiveBuffShowDesc;
-        return "" === e ? "" : (t = this.R31(), StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e), ...t))
+        var t, e = this.GetConfig()
+            .PassiveBuffShowDesc;
+        return "" === e ? "" : (t = this.R31(), StringUtils_1.StringUtils.Format(MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew(e), ...t))
     }
     GetBgDesc() {
-        var t, e = this.GetConfig().BgDescription;
-        return "" === e ? "" : (t = this.R31(), StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e), ...t))
+        var t, e = this.GetConfig()
+            .BgDescription;
+        return "" === e ? "" : (t = this.R31(), StringUtils_1.StringUtils.Format(MultiTextLang_1
+            .configMultiTextLang.GetLocalTextNew(e), ...t))
     }
     R31() {
         var t = this.GetConfig();
@@ -351,16 +389,23 @@ class AbyssRewardInfo {
         return this.Lvc
     }
     GetRewardType() {
-        var t = this.GetConfig().RewardType;
-        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssRewardTypeById(t).RewardType
+        var t = this.GetConfig()
+            .RewardType;
+        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssRewardTypeById(t)
+            .RewardType
     }
     GetTabId() {
-        var t = this.GetConfig().RewardType;
-        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssRewardTypeById(t).TabId
+        var t = this.GetConfig()
+            .RewardType;
+        return ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssRewardTypeById(t)
+            .TabId
     }
     GetAllSameRewardTypeRewardId() {
         var t, e = [];
-        for (const r of ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAllAbyssReward()) r.RewardType === this.GetConfig().RewardType && (t = ModelManager_1.ModelManager.DangoAbyssModel.GetRewardInfoById(r.Id)) && 0 === t.GetRewardTaskState() && e.push(r.Id);
+        for (const r of ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAllAbyssReward()) r.RewardType === this
+            .GetConfig()
+            .RewardType && (t = ModelManager_1.ModelManager.DangoAbyssModel.GetRewardInfoById(r.Id)) && 0 === t
+            .GetRewardTaskState() && e.push(r.Id);
         return e
     }
     GetRewardTaskState() {
@@ -374,14 +419,17 @@ class AbyssRewardInfo {
             i = this.GetConfig();
         return {
             Id: this.GetId(),
-            NameText: StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Title), r.toString()),
+            NameText: StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Title),
+                r.toString()),
             NameTextArgs: ["" + e, "" + r],
             RewardState: ActivityCommonDefine_1.taskStateToRewardStateResolver[t],
             ClickFunction: () => {
-                DangoAbyssActivityController_1.DangoAbyssActivityController.RequestGetAbyssRewardList(this.GetAllSameRewardTypeRewardId())
+                DangoAbyssActivityController_1.DangoAbyssActivityController.RequestGetAbyssRewardList(this
+                    .GetAllSameRewardTypeRewardId())
             },
             RewardList: this.I2e(this.ZNc()),
-            RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(ActivityCommonDefine_1.taskStateToRewardStateResolver[t]))
+            RewardButtonText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.kbn(ActivityCommonDefine_1
+                .taskStateToRewardStateResolver[t]))
         }
     }
     kbn(t) {
@@ -399,7 +447,8 @@ class AbyssRewardInfo {
         return e
     }
     ZNc() {
-        return this.GetConfig().DropId
+        return this.GetConfig()
+            .DropId
     }
     I2e(t) {
         var e, r, i = [];
@@ -442,13 +491,16 @@ class AbyssChallengeData {
     GetLeftTimeText() {
         var t = TimeUtil_1.TimeUtil.GetServerTime(),
             t = Math.max(this.Gol - t, 1);
-        return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(t).CountDownText ?? ""
+        return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(t)
+            .CountDownText ?? ""
     }
     GetReward() {
         var t, e, r = [],
-            i = this.GetConfig().DropPreviewId;
+            i = this.GetConfig()
+            .DropPreviewId;
         if (0 < i)
-            for ([t, e] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(i).DropPreview) {
+            for ([t, e] of ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(i)
+                .DropPreview) {
                 var s = [{
                     IncId: 0,
                     ItemId: t
@@ -464,24 +516,27 @@ class AbyssChallengeData {
         return this.AN1
     }
     Phrase(t) {
-        this.hyc = t.e8n, this.Lvc = t.CMs, this.o6c = t.E3c, this.Gol = Number(MathUtils_1.MathUtils.LongToBigInt(t.yzs)) / 1e3, this.fy1 = t.bxs, this.Cbe = t.fM_, this.AN1 = t.Ezs
+        this.hyc = t.e8n, this.Lvc = t.CMs, this.o6c = t.E3c, this.Gol = Number(MathUtils_1.MathUtils.LongToBigInt(t
+            .yzs)) / 1e3, this.fy1 = t.bxs, this.Cbe = t.fM_, this.AN1 = t.Ezs
     }
 }
 exports.AbyssChallengeData = AbyssChallengeData;
 class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.wvc = !1, this.Rvc = new Map, this.e3c = new Map, this.Avc = new Map, this.Pvc = new Map, this.n6c = new Map, this.Dvc = 0, this.Dp1 = 0, this.Bp1 = 0, this.SNe = (t, e) => {
-            var r = this.wSn(e),
-                i = this.wSn(t);
-            return r === i ? t.Id - e.Id : r - i
-        }
+        super(...arguments), this.wvc = !1, this.Rvc = new Map, this.e3c = new Map, this.Avc = new Map, this
+            .Pvc = new Map, this.n6c = new Map, this.Dvc = 0, this.Dp1 = 0, this.Bp1 = 0, this.SNe = (t, e) => {
+                var r = this.wSn(e),
+                    i = this.wSn(t);
+                return r === i ? t.Id - e.Id : r - i
+            }
     }
     PhraseEx(t) {
         this.Uvc();
         var e = t.npc;
         for (const t of e.F0c) this.Bvc(t);
         for (const t of e.Y7n) this.Hdo(t);
-        this.Dvc = e.V0c, this.s6c(e.M3c), this.kvc(e.ob_), this.Dp1 = Number(MathUtils_1.MathUtils.LongToBigInt(e.CPs)) / 1e3, this.Bp1 = Number(MathUtils_1.MathUtils.LongToBigInt(e.gPs)) / 1e3
+        this.Dvc = e.V0c, this.s6c(e.M3c), this.kvc(e.ob_), this.Dp1 = Number(MathUtils_1.MathUtils
+            .LongToBigInt(e.CPs)) / 1e3, this.Bp1 = Number(MathUtils_1.MathUtils.LongToBigInt(e.gPs)) / 1e3
     }
     get RedPointShowState() {
         if (!this.CheckIfInShowTime()) return !1;
@@ -507,7 +562,8 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
     GetRemainTimeText() {
         var t = TimeUtil_1.TimeUtil.GetServerTime(),
             t = Math.max(this.Bp1 - t, 1);
-        return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(t).CountDownText ?? ""
+        return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(t)
+            .CountDownText ?? ""
     }
     EntranceRedDot() {
         return this.GetExDataRedPointShowState()
@@ -516,13 +572,15 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
         for (const r of t) {
             const t = this.n6c.get(r.e8n);
             var e;
-            t ? t.Phrase(r) : ((e = new AbyssChallengeData).Phrase(r), this.n6c.set(e.GetChallengeId(), e))
+            t ? t.Phrase(r) : ((e = new AbyssChallengeData)
+                .Phrase(r), this.n6c.set(e.GetChallengeId(), e))
         }
     }
     kvc(t) {
         for (const e of t) {
             let t = this.Rvc.get(e.s5n);
-            t ? t.Pharse(e) : ((t = new AbyssRewardInfo).Pharse(e), this.Rvc.set(e.s5n, t)), this.t3c(t)
+            t ? t.Pharse(e) : ((t = new AbyssRewardInfo)
+                .Pharse(e), this.Rvc.set(e.s5n, t)), this.t3c(t)
         }
     }
     GetRewardInfoById(t) {
@@ -549,14 +607,16 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
     OnUpdateRewardIdList(t) {
         for (const e of t.W0c) {
             let t = this.Rvc.get(e.s5n);
-            t ? t.Pharse(e) : ((t = new AbyssRewardInfo).Pharse(e), this.Rvc.set(e.s5n, t)), this.t3c(t)
+            t ? t.Pharse(e) : ((t = new AbyssRewardInfo)
+                .Pharse(e), this.Rvc.set(e.s5n, t)), this.t3c(t)
         }
     }
     GetRewardFinishProgressText() {
         let t = 0,
             e = 0;
         for (const r of this.GetRewardTypeTabList(2))
-            for (const i of this.GetRewardInfoByRewardTypeAndTab(2, r)) e++, (i.GetHasGetReward() || i.GetCanGetReward()) && t++;
+            for (const i of this.GetRewardInfoByRewardTypeAndTab(2, r)) e++, (i.GetHasGetReward() || i
+                .GetCanGetReward()) && t++;
         return StringUtils_1.StringUtils.Format("{0}/{1}", t.toString(), e.toString())
     }
     GetRewardTypeIfHaveCanTakeReward(t) {
@@ -633,7 +693,8 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
     Uvc() {
         if (!this.wvc) {
             this.wvc = !0;
-            for (const r of ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssActivityData(this.Id).DangoList) {
+            for (const r of ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssActivityData(this.Id)
+                    .DangoList) {
                 var t = new AbyssDangoRoleData,
                     e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoRoleById(r);
                 t.Init(e), this.Avc.set(e.Id, t)
@@ -643,11 +704,15 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
     Hdo(t, e) {
         this.lNc(t);
         let r = this.Avc.get(t.s5n);
-        r || (r = new AbyssDangoRoleData, this.Avc.set(t.s5n, r)), e && (ModelManager_1.ModelManager.DangoAbyssModel.SetDangoIfNew(t.s5n, !0), ModelManager_1.ModelManager.DangoAbyssModel.SetDangoFormationIfNew(t.s5n, !0));
+        r || (r = new AbyssDangoRoleData, this.Avc.set(t.s5n, r)), e && (ModelManager_1.ModelManager
+            .DangoAbyssModel.SetDangoIfNew(t.s5n, !0), ModelManager_1.ModelManager.DangoAbyssModel
+            .SetDangoFormationIfNew(t.s5n, !0));
         var i = [];
         for (const n of t.j0c) {
             var s = this.Pvc.get(n);
-            !s && 0 < n && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 75, "团子中含有未初始化的插件", ["dangoId", t.s5n]), i.push(s?.GetConfigId() ?? 0)
+            !s && 0 < n && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 75, "团子中含有未初始化的插件", ["dangoId",
+                t.s5n
+            ]), i.push(s?.GetConfigId() ?? 0)
         }
         r.Phrase(t, i)
     }
@@ -659,7 +724,9 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
         for (let t = 0; t < s; t++) {
             var n = i[t],
                 a = r[t];
-            n !== a && (0 < a && this.Pvc.get(a).SetRoleId(e.s5n), 0 < n && !r.includes(n)) && this.Pvc.get(n).SetRoleId(0)
+            n !== a && (0 < a && this.Pvc.get(a)
+                    .SetRoleId(e.s5n), 0 < n && !r.includes(n)) && this.Pvc.get(n)
+                .SetRoleId(0)
         }
     }
     GetRoleDataById(t) {
@@ -679,7 +746,8 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
         return t / this.Avc.size
     }
     GetAbyssProgressText() {
-        var t = this.GetCanChallengeIdList().length,
+        var t = this.GetCanChallengeIdList()
+            .length,
             e = this.n6c.size;
         return StringUtils_1.StringUtils.Format("{0}/{1}", t.toString(), e.toString())
     }
@@ -694,14 +762,16 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
         let e = 0;
         var r = Array.from(this.n6c.values()),
             i = r.length;
-        for (let t = 0; t < i; t++) 0 === t ? e = r[t].GetChallengeId() : r[t - 1].GetIfPass() && (e = r[t].GetChallengeId());
+        for (let t = 0; t < i; t++) 0 === t ? e = r[t].GetChallengeId() : r[t - 1].GetIfPass() && (e = r[t]
+            .GetChallengeId());
         return e = 0 === e ? this.GetFirstUnlockChallengeId() : e
     }
     GetCurrentCanSelectChallengeId() {
         let e = 0;
         var r, i, s = Array.from(this.n6c.values()),
             n = s.length;
-        for (let t = 0; t < n; t++) 0 === t ? e = s[t].GetChallengeId() : (r = s[t - 1], i = s[t], r.GetIfPass() && this.Shu(i) && (e = s[t].GetChallengeId()));
+        for (let t = 0; t < n; t++) 0 === t ? e = s[t].GetChallengeId() : (r = s[t - 1], i = s[t], r
+        .GetIfPass() && this.Shu(i) && (e = s[t].GetChallengeId()));
         return e = 0 === e ? this.GetFirstUnlockChallengeId() : e
     }
     Shu(t) {
@@ -734,7 +804,8 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
             e = new Array;
         for (const i of t) {
             var r = i.GetChallengeId();
-            ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoAbyssInstById(r)?.RankOpen && e.push(i)
+            ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoAbyssInstById(r)
+                ?.RankOpen && e.push(i)
         }
         return e
     }

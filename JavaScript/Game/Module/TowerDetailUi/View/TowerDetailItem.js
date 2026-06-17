@@ -24,13 +24,16 @@ class TowerDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         this.TDo = e;
         var r = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_TowerOnlyFloor_Text", r.Floor), e === ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor ? this.SetToggleState(1) : this.SetToggleState(0)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_TowerOnlyFloor_Text", r.Floor), e ===
+            ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor ? this.SetToggleState(1) : this
+            .SetToggleState(0)
     }
     BindOnClickToggle(e) {
         this.IDo = e
     }
     SetToggleState(e) {
-        this.GetExtendToggle(0).SetToggleState(e), 1 === e && this.kqe()
+        this.GetExtendToggle(0)
+            .SetToggleState(e), 1 === e && this.kqe()
     }
     OnBeforeDestroy() {
         this.IDo = void 0

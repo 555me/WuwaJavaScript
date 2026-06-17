@@ -13,9 +13,11 @@ const UE = require("ue"),
     PhantomArenaController_1 = require("../../PhantomArenaController");
 class CollectCardDetailPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.nY1 = -1, this.IsNewPhantomArenaActivity = !1, this.bs_ = void 0, this.htu = void 0, this.eVi = void 0, this.Ept = void 0, this.ltu = void 0, this.$pt = void 0, this._tu = () => {
-            PhantomArenaController_1.PhantomArenaController.CardUnlockRequest(this.nY1)
-        }
+        super(...arguments), this.nY1 = -1, this.IsNewPhantomArenaActivity = !1, this.bs_ = void 0, this.htu =
+            void 0, this.eVi = void 0, this.Ept = void 0, this.ltu = void 0, this.$pt = void 0, this._tu =
+        () => {
+                PhantomArenaController_1.PhantomArenaController.CardUnlockRequest(this.nY1)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,7 +32,16 @@ class CollectCardDetailPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.bs_ = new ButtonItem_1.ButtonItem, this.htu = new ButtonItem_1.ButtonItem, this.eVi = new DetailViewCardItem_1.DetailViewCardItem, this.eVi.IsNewPhantomArenaActivity = this.IsNewPhantomArenaActivity, this.Ept = new CardDetailItem_1.CardDetailItem, this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.ltu = new CardDetailEntryDescLayoutItem_1.CardDetailEntryDescLayoutItem(this.GetLayoutBase(2)), await Promise.all([this.eVi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Ept.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.bs_.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.htu.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())])
+        this.bs_ = new ButtonItem_1.ButtonItem, this.htu = new ButtonItem_1.ButtonItem, this.eVi =
+            new DetailViewCardItem_1.DetailViewCardItem, this.eVi.IsNewPhantomArenaActivity = this
+            .IsNewPhantomArenaActivity, this.Ept = new CardDetailItem_1.CardDetailItem, this.$pt =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.ltu =
+            new CardDetailEntryDescLayoutItem_1.CardDetailEntryDescLayoutItem(this.GetLayoutBase(2)),
+            await Promise.all([this.eVi.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.Ept.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner()), this.bs_.CreateThenShowByActorAsync(this.GetItem(3)
+                .GetOwner()), this.htu.CreateThenShowByActorAsync(this.GetItem(4)
+                .GetOwner())])
     }
     OnStart() {
         this.htu.SetFunction(this._tu)

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionSpawnMonsterCompleteCondition = exports.unionToUnionSpawnMonsterCompleteCondition = exports.UnionSpawnMonsterCompleteCondition = void 0;
+        value: !0
+    }), exports.unionListToUnionSpawnMonsterCompleteCondition = exports.unionToUnionSpawnMonsterCompleteCondition =
+    exports.UnionSpawnMonsterCompleteCondition = void 0;
 const all_kill_condition_js_1 = require("../fb-component/all-kill-condition.js"),
     duration_condition_js_1 = require("../fb-component/duration-condition.js"),
     quantity_refill_condition_js_1 = require("../fb-component/quantity-refill-condition.js");
@@ -35,7 +36,11 @@ function unionListToUnionSpawnMonsterCompleteCondition(n, o, i) {
         default:
             return
     }
-}! function(n) {
-    n[n.NONE = 0] = "NONE", n[n.AllKillCondition = 1] = "AllKillCondition", n[n.DurationCondition = 2] = "DurationCondition", n[n.QuantityRefillCondition = 3] = "QuantityRefillCondition"
-}(UnionSpawnMonsterCompleteCondition = exports.UnionSpawnMonsterCompleteCondition || (exports.UnionSpawnMonsterCompleteCondition = {})), exports.unionToUnionSpawnMonsterCompleteCondition = unionToUnionSpawnMonsterCompleteCondition, exports.unionListToUnionSpawnMonsterCompleteCondition = unionListToUnionSpawnMonsterCompleteCondition;
+}! function (n) {
+    n[n.NONE = 0] = "NONE", n[n.AllKillCondition = 1] = "AllKillCondition", n[n.DurationCondition = 2] =
+        "DurationCondition", n[n.QuantityRefillCondition = 3] = "QuantityRefillCondition"
+}(UnionSpawnMonsterCompleteCondition = exports.UnionSpawnMonsterCompleteCondition || (exports
+    .UnionSpawnMonsterCompleteCondition = {})), exports.unionToUnionSpawnMonsterCompleteCondition =
+    unionToUnionSpawnMonsterCompleteCondition, exports.unionListToUnionSpawnMonsterCompleteCondition =
+    unionListToUnionSpawnMonsterCompleteCondition;
 //# sourceMappingURL=union-spawn-monster-complete-condition.js.map

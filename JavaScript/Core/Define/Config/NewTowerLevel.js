@@ -36,19 +36,23 @@ class NewTowerLevel {
         return this.newtowerbuffcount()
     }
     get ScoreLevelRule() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.scorelevelruleLength(), this.scorelevelruleKey, this.scorelevelruleValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.scorelevelruleLength(), this.scorelevelruleKey, this
+            .scorelevelruleValue, this)
     }
     scorelevelruleKey(t) {
-        return this.scorelevelrule(t)?.key()
+        return this.scorelevelrule(t)
+            ?.key()
     }
     scorelevelruleValue(t) {
-        return this.scorelevelrule(t)?.value()
+        return this.scorelevelrule(t)
+            ?.value()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsNewTowerLevel(t, e) {
-        return (e || new NewTowerLevel).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new NewTowerLevel)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -91,7 +95,9 @@ class NewTowerLevel {
     }
     newtowerbuffsArray() {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     newtowerbuffcount() {
         var t = this.J7.__offset(this.z7, 20);
@@ -102,7 +108,8 @@ class NewTowerLevel {
     }
     scorelevelrule(t, e) {
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     scorelevelruleLength() {
         var t = this.J7.__offset(this.z7, 22);

@@ -7,7 +7,10 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../RedDotBase");
 class RedDotPhoneMsgEntrance extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnPhoneMsgSetAsRead, EventDefine_1.EEventName.OnPhoneMsgSetReceived, EventDefine_1.EEventName.OnPhoneMsgAdd, EventDefine_1.EEventName.OnPhoneHaveMsgToRemove, EventDefine_1.EEventName.OnPhoneMsgPanelOpen]
+        return [EventDefine_1.EEventName.OnPhoneMsgSetAsRead, EventDefine_1.EEventName.OnPhoneMsgSetReceived,
+            EventDefine_1.EEventName.OnPhoneMsgAdd, EventDefine_1.EEventName.OnPhoneHaveMsgToRemove,
+            EventDefine_1.EEventName.OnPhoneMsgPanelOpen
+        ]
     }
     IsAllEventParamAsUId() {
         return !1

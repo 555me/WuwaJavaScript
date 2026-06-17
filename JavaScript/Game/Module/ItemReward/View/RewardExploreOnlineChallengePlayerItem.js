@@ -16,13 +16,16 @@ class RewardExploreOnlineChallengePlayerItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetTexture(0)?.SetUIActive(!1)
+        this.GetTexture(0)
+            ?.SetUIActive(!1)
     }
     Refresh(i) {
         let r = 0;
-        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(i)) e.IsControl() && (r = e.GetConfigId);
+        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(i)) e.IsControl() && (
+            r = e.GetConfigId);
         if (r) {
-            var a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r)?.RoleHeadIconBig;
+            var a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r)
+                ?.RoleHeadIconBig;
             if (a) {
                 const n = this.GetTexture(0);
                 if (n) {
@@ -30,8 +33,12 @@ class RewardExploreOnlineChallengePlayerItem extends UiPanelBase_1.UiPanelBase {
                         n.SetUIActive(!0)
                     });
                     let e = void 0;
-                    e = i === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
-                    a = this.GetSprite(1), i = StringUtils_1.StringUtils.Format(e, ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(i)?.PlayerNumber.toString() ?? "1"), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
+                    e = i === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() ? EditFormationDefine_1
+                        .SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
+                    a = this.GetSprite(1), i = StringUtils_1.StringUtils.Format(e, ModelManager_1.ModelManager
+                            .OnlineModel.GetCurrentTeamListById(i)
+                            ?.PlayerNumber.toString() ?? "1"), i = ConfigManager_1.ConfigManager
+                        .UiResourceConfig.GetResourcePath(i);
                     i ? (a.SetUIActive(!0), this.SetSpriteByPath(i, a, !1)) : a.SetUIActive(!1)
                 } else this.SetUiActive(!1)
             } else this.SetUiActive(!1)

@@ -7,7 +7,8 @@ const DynamicFlowController_1 = require("../../../NewWorld/Character/Common/Comp
 class FlowActionAddPlayBubble extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         var o = this.ActionInfo.Params;
-        o && 0 !== o.EntityIds.length && (o = this.BTe(o), DynamicFlowController_1.DynamicFlowController.AddDynamicFlow(o), this.FinishExecute(!0))
+        o && 0 !== o.EntityIds.length && (o = this.BTe(o), DynamicFlowController_1.DynamicFlowController
+            .AddDynamicFlow(o), this.FinishExecute(!0))
     }
     OnBackgroundExecute() {
         this.OnExecute()

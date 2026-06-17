@@ -18,19 +18,23 @@ class AxisRevert {
         return this.axisname()
     }
     get RevertInfo() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.revertinfoLength(), this.revertinfoKey, this.revertinfoValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.revertinfoLength(), this.revertinfoKey, this.revertinfoValue,
+            this)
     }
     revertinfoKey(t) {
-        return this.revertinfo(t)?.key()
+        return this.revertinfo(t)
+            ?.key()
     }
     revertinfoValue(t) {
-        return this.revertinfo(t)?.value()
+        return this.revertinfo(t)
+            ?.value()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
     static getRootAsAxisRevert(t, e) {
-        return (e || new AxisRevert).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new AxisRevert)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -43,14 +47,16 @@ class AxisRevert {
     axisname(t) {
         var e = this.J7.__offset(this.z7, 8),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(e), e
     }
     GetRevertinfoAt(t, e) {
         return this.revertinfo(t)
     }
     revertinfo(t, e) {
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (e || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (e || new DicStringInt_1.DicStringInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     revertinfoLength() {
         var t = this.J7.__offset(this.z7, 10);

@@ -12,10 +12,12 @@ class RenderBookPage {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRenderBookPage(e, t) {
-        return (t || new RenderBookPage).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RenderBookPage)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRenderBookPage(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RenderBookPage).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RenderBookPage)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -59,7 +61,9 @@ class RenderBookPage {
         return e.endObject()
     }
     static createRenderBookPage(e, t, r, i, s, a) {
-        return RenderBookPage.startRenderBookPage(e), RenderBookPage.addType(e, t), RenderBookPage.addRadius(e, r), RenderBookPage.addCenterTargetType(e, i), RenderBookPage.addCenterTarget(e, s), RenderBookPage.addAkEvent(e, a), RenderBookPage.endRenderBookPage(e)
+        return RenderBookPage.startRenderBookPage(e), RenderBookPage.addType(e, t), RenderBookPage.addRadius(e, r),
+            RenderBookPage.addCenterTargetType(e, i), RenderBookPage.addCenterTarget(e, s), RenderBookPage
+            .addAkEvent(e, a), RenderBookPage.endRenderBookPage(e)
     }
 }
 exports.RenderBookPage = RenderBookPage;

@@ -12,10 +12,12 @@ class ItemFoundation2 {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsItemFoundation2(t, i) {
-        return (i || new ItemFoundation2).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ItemFoundation2)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsItemFoundation2(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ItemFoundation2).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ItemFoundation2)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class ItemFoundation2 {
         return t.endObject()
     }
     static createItemFoundation2(t, i, n, o) {
-        return ItemFoundation2.startItemFoundation2(t), ItemFoundation2.addDisabled(t, i), ItemFoundation2.addConfigType(t, n), ItemFoundation2.addConfig(t, o), ItemFoundation2.endItemFoundation2(t)
+        return ItemFoundation2.startItemFoundation2(t), ItemFoundation2.addDisabled(t, i), ItemFoundation2
+            .addConfigType(t, n), ItemFoundation2.addConfig(t, o), ItemFoundation2.endItemFoundation2(t)
     }
 }
 exports.ItemFoundation2 = ItemFoundation2;

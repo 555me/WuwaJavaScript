@@ -10,13 +10,17 @@ const EventDefine_1 = require("../../Common/Event/EventDefine"),
 class LevelConditionListenerCheckEntitySelfDirection extends LevelListenerBase_1.LevelListenerBase {
     constructor() {
         super(...arguments), this.Zge = (...e) => {
-            this.Callback?.(LevelGeneralContextDefine_1.ClientEventContext.Create(EventDefine_1.EEventName.OnEntitySelfDirectionUpdate, ...e))
+            this.Callback?.(LevelGeneralContextDefine_1.ClientEventContext.Create(EventDefine_1.EEventName
+                .OnEntitySelfDirectionUpdate, ...e))
         }
     }
     OnListen(e, t, n) {
         var n = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, n),
             i = n?.Entity;
-        n?.Valid && i?.Valid && (EventSystem_1.EventSystem.HasWithTarget(i, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate, this.Zge) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, i, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate, this.Zge))
+        n?.Valid && i?.Valid && (EventSystem_1.EventSystem.HasWithTarget(i, EventDefine_1.EEventName
+                .OnEntitySelfDirectionUpdate, this.Zge) || EventSystem_1.EventSystem
+            .AddWithTargetUseHoldKey(this, i, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate, this
+                .Zge))
     }
     OnUnListen() {
         EventSystem_1.EventSystem.RemoveAllTargetUseKey(this)

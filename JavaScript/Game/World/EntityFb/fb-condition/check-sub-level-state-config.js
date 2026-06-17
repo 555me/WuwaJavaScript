@@ -11,10 +11,12 @@ class CheckSubLevelStateConfig {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCheckSubLevelStateConfig(e, t) {
-        return (t || new CheckSubLevelStateConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CheckSubLevelStateConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckSubLevelStateConfig(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckSubLevelStateConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckSubLevelStateConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     subLevelName(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class CheckSubLevelStateConfig {
         return e.endObject()
     }
     static createCheckSubLevelStateConfig(e, t, i) {
-        return CheckSubLevelStateConfig.startCheckSubLevelStateConfig(e), CheckSubLevelStateConfig.addSubLevelName(e, t), CheckSubLevelStateConfig.addSubLevelState(e, i), CheckSubLevelStateConfig.endCheckSubLevelStateConfig(e)
+        return CheckSubLevelStateConfig.startCheckSubLevelStateConfig(e), CheckSubLevelStateConfig.addSubLevelName(
+                e, t), CheckSubLevelStateConfig.addSubLevelState(e, i), CheckSubLevelStateConfig
+            .endCheckSubLevelStateConfig(e)
     }
 }
 exports.CheckSubLevelStateConfig = CheckSubLevelStateConfig;

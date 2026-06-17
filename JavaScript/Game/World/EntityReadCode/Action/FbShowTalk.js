@@ -10,7 +10,10 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbTalkSequenceTransition_1 = require("./FbTalkSequenceTransition");
 class FbShowTalk {
     constructor(t) {
-        this.FbDataInternal = t, this.Pdh = !1, this.Udh = !1, this.NCh = !1, this.VCh = void 0, this.jCh = !1, this.HCh = void 0, this.WCh = !1, this.QCh = void 0, this.KCh = !1, this.$Ch = void 0, this.XCh = !1, this.YCh = void 0, this.zCh = !1, this.JCh = void 0, this.ZCh = !1, this.egh = void 0, this.amh = !1, this.hmh = !1
+        this.FbDataInternal = t, this.Pdh = !1, this.Udh = !1, this.NCh = !1, this.VCh = void 0, this.jCh = !1, this
+            .HCh = void 0, this.WCh = !1, this.QCh = void 0, this.KCh = !1, this.$Ch = void 0, this.XCh = !1, this
+            .YCh = void 0, this.zCh = !1, this.JCh = void 0, this.ZCh = !1, this.egh = void 0, this.amh = !1, this
+            .hmh = !1
     }
     static Create(t) {
         if (t) return new FbShowTalk(t)
@@ -31,7 +34,8 @@ class FbShowTalk {
         return this.VCh
     }
     get TalkOutline() {
-        return this.jCh || (this.jCh = !0, this.HCh = FbShowTalkOutline_1.FbShowTalkOutline.Create(this.FbDataInternal.talkOutline())), this.HCh
+        return this.jCh || (this.jCh = !0, this.HCh = FbShowTalkOutline_1.FbShowTalkOutline.Create(this
+            .FbDataInternal.talkOutline())), this.HCh
     }
     get SequenceDataAsset() {
         return this.WCh || (this.WCh = !0, this.QCh = this.FbDataInternal.sequenceDataAsset()), this.QCh
@@ -81,7 +85,8 @@ class FbShowTalk {
             if (i) {
                 this.egh = {};
                 for (let t = 0; t < i; ++t) {
-                    var e = this.FbDataInternal.sequenceTransitions(t, new fb_action_1.RecordTalkSequenceTransition),
+                    var e = this.FbDataInternal.sequenceTransitions(t, new fb_action_1
+                        .RecordTalkSequenceTransition),
                         s = e.key(),
                         h = new Array,
                         r = e.valueLength();

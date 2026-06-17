@@ -7,7 +7,9 @@ const fb_var_1 = require("../../../../Game/World/EntityFb/fb-var"),
     FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbLiftComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.U6h = !1, this.D6h = 0, this.B6h = !1, this.q6h = void 0, this.k6h = !1, this.G6h = void 0, this.XEh = !1, this.YEh = 0, this.O6h = !1, this.F6h = !1, this.N6h = !1, this.V6h = 0, this.j6h = !1, this.H6h = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.U6h = !1, this.D6h = 0, this.B6h = !1, this
+            .q6h = void 0, this.k6h = !1, this.G6h = void 0, this.XEh = !1, this.YEh = 0, this.O6h = !1, this
+            .F6h = !1, this.N6h = !1, this.V6h = 0, this.j6h = !1, this.H6h = void 0
     }
     static Create(t) {
         if (t) return new FbLiftComponent(t)
@@ -31,7 +33,8 @@ class FbLiftComponent {
         return this.q6h
     }
     get AutoConfig() {
-        return this.k6h || (this.k6h = !0, this.G6h = FbAutoConfig_1.FbAutoConfig.Create(this.FbDataInternal.autoConfig())), this.G6h
+        return this.k6h || (this.k6h = !0, this.G6h = FbAutoConfig_1.FbAutoConfig.Create(this.FbDataInternal
+            .autoConfig())), this.G6h
     }
     get MaxSpeed() {
         return this.XEh || (this.XEh = !0, this.YEh = this.FbDataInternal.maxSpeed()), this.YEh
@@ -43,7 +46,8 @@ class FbLiftComponent {
         return this.N6h || (this.N6h = !0, this.V6h = this.FbDataInternal.turnTime()), this.V6h
     }
     get SafePoint() {
-        return this.j6h || (this.j6h = !0, this.H6h = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.safePoint())), this.H6h
+        return this.j6h || (this.j6h = !0, this.H6h = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .safePoint())), this.H6h
     }
 }
 exports.FbLiftComponent = FbLiftComponent;

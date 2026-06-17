@@ -12,7 +12,8 @@ const UE = require("ue"),
 class RougeBattleAttributeBuffItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.eHr = 0, this.OnClickCall = void 0, this.eTt = () => {
-            this.GetExtendToggle(11)?.SetToggleState(0), this.OnClickCall && this.OnClickCall(this.eHr)
+            this.GetExtendToggle(11)
+                ?.SetToggleState(0), this.OnClickCall && this.OnClickCall(this.eHr)
         }
     }
     OnRegisterComponent() {
@@ -35,7 +36,8 @@ class RougeBattleAttributeBuffItem extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     Refresh(e, t, i) {
-        this.eHr = e, this.GetItem(10)?.SetUIActive(!1);
+        this.eHr = e, this.GetItem(10)
+            ?.SetUIActive(!1);
         e = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResCharacterBuff(e);
         this.SetSpriteByPath(e.AffixIcon, this.GetSprite(9), !1)
     }
@@ -71,8 +73,14 @@ class RogueBattleMapRoleAttributeBuffsItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         this.dFe = e;
-        e = ModelManager_1.ModelManager.RogueBattleModel.GetIncIdByRoleId(e), e = ModelManager_1.ModelManager.RogueBattleModel.GetRoleInfoById(e).Ol1;
-        0 === e.length ? (this.GetItem(3)?.SetUIActive(!0), this.Ay1.GetRootUiItem().SetUIActive(!1)) : (this.GetItem(3)?.SetUIActive(!1), this.Ay1.GetRootUiItem().SetUIActive(!0), this.Ay1?.RefreshByData(e), this.QC1 = e)
+        e = ModelManager_1.ModelManager.RogueBattleModel.GetIncIdByRoleId(e), e = ModelManager_1.ModelManager
+            .RogueBattleModel.GetRoleInfoById(e)
+            .Ol1;
+        0 === e.length ? (this.GetItem(3)
+            ?.SetUIActive(!0), this.Ay1.GetRootUiItem()
+            .SetUIActive(!1)) : (this.GetItem(3)
+            ?.SetUIActive(!1), this.Ay1.GetRootUiItem()
+            .SetUIActive(!0), this.Ay1?.RefreshByData(e), this.QC1 = e)
     }
 }
 exports.RogueBattleMapRoleAttributeBuffsItem = RogueBattleMapRoleAttributeBuffsItem;

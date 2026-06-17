@@ -12,10 +12,12 @@ class MaskTransition {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsMaskTransition(t, s) {
-        return (s || new MaskTransition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new MaskTransition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsMaskTransition(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new MaskTransition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new MaskTransition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -31,11 +33,13 @@ class MaskTransition {
     }
     fadeIn(t) {
         var s = this.bb.__offset(this.bb_pos, 10);
-        return s ? (t || new ease_data_js_1.EaseData).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new ease_data_js_1.EaseData)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     fadeOut(t) {
         var s = this.bb.__offset(this.bb_pos, 12);
-        return s ? (t || new ease_data_js_1.EaseData).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new ease_data_js_1.EaseData)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     static startMaskTransition(t) {
         t.startObject(5)

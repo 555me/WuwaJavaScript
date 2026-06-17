@@ -25,7 +25,8 @@ function unionListToUnionWindSource(n, i, o) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.WindDirectional = 1] = "WindDirectional"
-}(UnionWindSource = exports.UnionWindSource || (exports.UnionWindSource = {})), exports.unionToUnionWindSource = unionToUnionWindSource, exports.unionListToUnionWindSource = unionListToUnionWindSource;
+}(UnionWindSource = exports.UnionWindSource || (exports.UnionWindSource = {})), exports.unionToUnionWindSource =
+    unionToUnionWindSource, exports.unionListToUnionWindSource = unionListToUnionWindSource;
 //# sourceMappingURL=union-wind-source.js.map

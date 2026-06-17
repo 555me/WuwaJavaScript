@@ -9,7 +9,8 @@ class AiStateMachineConditionCheckGroupPerform extends AiStateMachineCondition_1
         return !0
     }
     OnTick() {
-        this.ResultSelf = ControllerHolder_1.ControllerHolder.MonsterGroupEcologyController.CheckEntityInMonsterGroup(this.Node.Entity.Id)
+        this.ResultSelf = ControllerHolder_1.ControllerHolder.MonsterGroupEcologyController
+            .CheckEntityInMonsterGroup(this.Node.Entity.Id)
     }
     ToString(e, t = 0) {
         super.ToString(e, t), e.Append(`可以集群表演

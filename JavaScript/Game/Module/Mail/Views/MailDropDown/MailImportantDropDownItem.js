@@ -12,7 +12,8 @@ class MailImportantDropDownItem extends MailDropDownItem_1.MailDropDownItem {
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件界面：获取重要邮件", ["length", e?.length]), e
     }
     GetTitleText() {
-        return this.GetFilteredMailList().length.toString()
+        return this.GetFilteredMailList()
+            .length.toString()
     }
     OnShowDropDownItemBase(e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), this.SetMailCount(this.GetTitleText())

@@ -22,10 +22,23 @@ class TeleportPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayo
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnlockTeleport, this.R4l)
     }
     SetupWorldMapSecondaryUiLayout() {
-        super.SetupWorldMapSecondaryUiLayout(), this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetVerticalLayout(5).RootUIComp.SetUIActive(!1), this.GetItem(14).SetUIActive(!1)
+        super.SetupWorldMapSecondaryUiLayout(), this.GetVerticalLayout(7)
+            .RootUIComp.SetUIActive(!1), this.GetItem(6)
+            .SetUIActive(!1), this.GetVerticalLayout(5)
+            .RootUIComp.SetUIActive(!1), this.GetItem(14)
+            .SetUIActive(!1)
     }
     OnShowWorldMapSecondaryUi(e) {
-        this.u2o = e, this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonEnableClickByTeleportState(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), this.GetText(4).ShowTextNew(this.u2o.GetLocaleDesc()), this.UpdateMultiMap(), this.UpdateTopRightIconByTeleportState();
+        this.u2o = e, this.LayoutContext.MarkItem = e, WorldMapSecondaryUiLayoutHelper_1
+            .WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonEnableClickByTeleportState(this.LayoutContext),
+            WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper
+            .UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1
+            .WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext),
+            WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this
+                .LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper
+            .UpdateAreaTxtByConfigMarkItem(this.LayoutContext), this.GetText(4)
+            .ShowTextNew(this.u2o.GetLocaleDesc()), this.UpdateMultiMap(), this
+            .UpdateTopRightIconByTeleportState();
         e = this.UpdateQuickGoto();
         this.LayoutContext?.SetConfirmBtnActive(!e)
     }

@@ -17,7 +17,8 @@ class TrialPhantomPropItem {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsTrialPhantomPropItem(t, r) {
-        return (r || new TrialPhantomPropItem).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new TrialPhantomPropItem)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -25,7 +26,8 @@ class TrialPhantomPropItem {
     }
     prop(t) {
         var r = this.J7.__offset(this.z7, 6);
-        return r ? (t || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.z7 + r), this.J7) : null
+        return r ? (t || new ConfigPropValue_1.ConfigPropValue)
+            .__init(this.J7.__indirect(this.z7 + r), this.J7) : null
     }
 }
 exports.TrialPhantomPropItem = TrialPhantomPropItem;

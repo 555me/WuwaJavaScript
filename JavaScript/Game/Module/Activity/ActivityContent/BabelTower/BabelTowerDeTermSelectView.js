@@ -22,61 +22,75 @@ const UE = require("ue"),
     BabelTowerDeTermSelectItem_1 = require("./BabelTowerDeTermSelectItem");
 class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.yq = 0, this.Uoc = void 0, this.tvc = [], this.Boc = void 0, this.t2u = 0, this.SPe = void 0, this.L3e = () => {
-            const e = [];
-            var r, t, i, o = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo;
-            let n = 0;
-            for ([r, t] of o) 2 === t.State && e.push(r), 2 !== t.State && 3 !== t.State || (i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(r), n += i.Star);
-            n < ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq).PassStar ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(277)).FunctionMap.set(2, () => {
-                this.ivc(e, n)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)) : this.ivc(e, n)
-        }, this.ivc = (e, o) => {
-            BabelTowerController_1.BabelTowerController.SelectBabelActivityDeTermRequest(this.yq, e).then(e => {
-                if (e) {
-                    var e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq),
-                        r = BabelTowerController_1.BabelTowerController.GetBabelTowerData(),
-                        r = (e.IsDifficult ? r.HardLevelDataMap : r.NormalLevelDataMap).get(this.yq),
-                        t = [],
-                        i = r?.VX_ ?? [];
-                    for (let e = 0; e < 3; e++) i.length > e ? t.push(i[e]) : t.push(0);
-                    r = {
-                        BabelTowerLevelId: this.yq,
-                        InstanceId: e.InstId,
-                        RoleList: t,
-                        BuffList: r?.Dt1 ?? [-1, -1],
-                        BuffCount: e.OptionalBabelBuffNum,
-                        StarNumber: o,
-                        SkillBranchIdList: []
-                    };
-                    e.IsDifficult ? UiManager_1.UiManager.OpenView("BabelTowerHardLevelInfoViewNew", r) : UiManager_1.UiManager.OpenView("BabelTowerLevelInfoView", r)
+        super(...arguments), this.lqe = void 0, this.yq = 0, this.Uoc = void 0, this.tvc = [], this.Boc =
+            void 0, this.t2u = 0, this.SPe = void 0, this.L3e = () => {
+                const e = [];
+                var r, t, i, o = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo;
+                let n = 0;
+                for ([r, t] of o) 2 === t.State && e.push(r), 2 !== t.State && 3 !== t.State || (i =
+                    ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(r), n += i.Star);
+                n < ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq)
+                    .PassStar ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(277))
+                        .FunctionMap.set(2, () => {
+                            this.ivc(e, n)
+                        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)) :
+                    this.ivc(e, n)
+            }, this.ivc = (e, o) => {
+                BabelTowerController_1.BabelTowerController.SelectBabelActivityDeTermRequest(this.yq, e)
+                    .then(e => {
+                        if (e) {
+                            var e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(
+                                    this.yq),
+                                r = BabelTowerController_1.BabelTowerController.GetBabelTowerData(),
+                                r = (e.IsDifficult ? r.HardLevelDataMap : r.NormalLevelDataMap)
+                                .get(this.yq),
+                                t = [],
+                                i = r?.VX_ ?? [];
+                            for (let e = 0; e < 3; e++) i.length > e ? t.push(i[e]) : t.push(0);
+                            r = {
+                                BabelTowerLevelId: this.yq,
+                                InstanceId: e.InstId,
+                                RoleList: t,
+                                BuffList: r?.Dt1 ?? [-1, -1],
+                                BuffCount: e.OptionalBabelBuffNum,
+                                StarNumber: o,
+                                SkillBranchIdList: []
+                            };
+                            e.IsDifficult ? UiManager_1.UiManager.OpenView("BabelTowerHardLevelInfoViewNew",
+                                r) : UiManager_1.UiManager.OpenView("BabelTowerLevelInfoView", r)
+                        }
+                    })
+            }, this.Ud_ = () => {
+                BabelTowerController_1.BabelTowerController.GetBabelTowerData()
+                    .CheckIfInOpenTime() ? UiManager_1.UiManager.OpenView("BabelTowerQuestView") :
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BabelTowerIsNotOpen")
+            }, this.koc = () => {
+                var e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq);
+                UiManager_1.UiManager.OpenView("InstanceDungeonMonsterPreView", e.InstId)
+            }, this.KAt = () => {
+                var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(271);
+                e.FunctionMap.set(2, () => {
+                    BabelTowerController_1.BabelTowerController.SelectBabelActivityDeTermRequest(this
+                        .yq, [])
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+            }, this.qoc = () => {
+                return new BabelTowerDeTermSelectItem_1.BabelTowerDeTermSelectItem
+            }, this.Ooc = () => {
+                var e = new BabelTowerDeTermSelectDesItem_1.BabelTowerDeTermSelectDesItem;
+                return e.OnClickCallBack = this.rvc, e
+            }, this.Goc = e => {
+                this.Foc(e)
+            }, this.rvc = r => {
+                for (let e = 0; e < this.tvc.length; e++) {
+                    var t;
+                    this.tvc[e].AllDeTerm.includes(r) && (t = this.Uoc.GetItemByIndex(e), this.Uoc.ScrollTo(t),
+                        this.Uoc.GetScrollItemByIndex(e)
+                        ?.PlayPositionSequence(r))
                 }
-            })
-        }, this.Ud_ = () => {
-            BabelTowerController_1.BabelTowerController.GetBabelTowerData().CheckIfInOpenTime() ? UiManager_1.UiManager.OpenView("BabelTowerQuestView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BabelTowerIsNotOpen")
-        }, this.koc = () => {
-            var e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq);
-            UiManager_1.UiManager.OpenView("InstanceDungeonMonsterPreView", e.InstId)
-        }, this.KAt = () => {
-            var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(271);
-            e.FunctionMap.set(2, () => {
-                BabelTowerController_1.BabelTowerController.SelectBabelActivityDeTermRequest(this.yq, [])
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
-        }, this.qoc = () => {
-            return new BabelTowerDeTermSelectItem_1.BabelTowerDeTermSelectItem
-        }, this.Ooc = () => {
-            var e = new BabelTowerDeTermSelectDesItem_1.BabelTowerDeTermSelectDesItem;
-            return e.OnClickCallBack = this.rvc, e
-        }, this.Goc = e => {
-            this.Foc(e)
-        }, this.rvc = r => {
-            for (let e = 0; e < this.tvc.length; e++) {
-                var t;
-                this.tvc[e].AllDeTerm.includes(r) && (t = this.Uoc.GetItemByIndex(e), this.Uoc.ScrollTo(t), this.Uoc.GetScrollItemByIndex(e)?.PlayPositionSequence(r))
+            }, this.ovc = () => {
+                for (const e of this.Uoc.GetScrollItemList()) e.ClearSelect();
+                this.Noc()
             }
-        }, this.ovc = () => {
-            for (const e of this.Uoc.GetScrollItemList()) e.ClearSelect();
-            this.Noc()
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -109,12 +123,25 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(() => {
-            this.CloseMe()
-        }), this.Uoc = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.qoc), this.Boc = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), this.Ooc), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this
+                .GetItem(0)
+                .GetOwner()), this.lqe.SetCloseCallBack(() => {
+                this.CloseMe()
+            }), this.Uoc = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2),
+                this.qoc), this.Boc = new GenericScrollViewNew_1.GenericScrollViewNew(this
+                .GetScrollViewWithScrollbar(5), this.Ooc), this.SPe = new LevelSequencePlayer_1
+            .LevelSequencePlayer(this.RootItem)
     }
     OnStart() {
-        RedDotController_1.RedDotController.BindRedDot("BabelTowerQuestRedDot", this.GetItem(20)), this.yq = this.OpenParam, this.GetText(9).SetUIActive(!1), ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.clear(), ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex = 0, this.Noc(), this.GetScrollViewWithScrollbar(2).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play(), this.GetScrollViewWithScrollbar(5).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play(), ModelManager_1.ModelManager.BabelTowerModel.CurrentSelectLevel = this.yq
+        RedDotController_1.RedDotController.BindRedDot("BabelTowerQuestRedDot", this.GetItem(20)), this.yq =
+            this.OpenParam, this.GetText(9)
+            .SetUIActive(!1), ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.clear(),
+            ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex = 0, this.Noc(), this
+            .GetScrollViewWithScrollbar(2)
+            .Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+            ?.Play(), this.GetScrollViewWithScrollbar(5)
+            .Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+            ?.Play(), ModelManager_1.ModelManager.BabelTowerModel.CurrentSelectLevel = this.yq
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BabelTowerRefreshLevelInfo, this.ovc)
@@ -126,16 +153,26 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
         this.Og()
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerQuestRedDot", this.GetItem(20)), this.SPe?.Clear(), this.SPe = void 0
+        RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerQuestRedDot", this.GetItem(20)), this.SPe
+            ?.Clear(), this.SPe = void 0
     }
     Og() {
         var e, r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), r.NameText), this.GetItem(19).SetUIActive(r.IsDifficult), r.IsDifficult ? (e = BabelTowerController_1.BabelTowerController.GetBabelTowerData().HardLevelDataMap.get(this.yq)?.jX_ ?? 0, this.GetText(10).SetText(e + ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "BabelTowerHardStar")) : (this.GetText(10).SetText(r.PassStar + ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "BabelTowerNormalStar"))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), r.NameText), this.GetItem(19)
+            .SetUIActive(r.IsDifficult), r.IsDifficult ? (e = BabelTowerController_1.BabelTowerController
+                .GetBabelTowerData()
+                .HardLevelDataMap.get(this.yq)
+                ?.jX_ ?? 0, this.GetText(10)
+                .SetText(e + ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "BabelTowerHardStar")) :
+            (this.GetText(10)
+                .SetText(r.PassStar + ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18),
+                    "BabelTowerNormalStar"))
     }
     Noc() {
         var r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq),
             t = (this.tvc = [], BabelTowerController_1.BabelTowerController.GetBabelTowerData()),
-            i = t.GetDailyLevel().includes(this.yq) ? t.GetDailyDeTerm() : [];
+            i = t.GetDailyLevel()
+            .includes(this.yq) ? t.GetDailyDeTerm() : [];
         if (0 < r.FixBabelDeTermds?.length) {
             const s = [];
             let e = 1;
@@ -160,7 +197,8 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
         let s = [];
         for (const a of r.BabelTowerDeTermMutexArray) {
             s = [];
-            for (const h of ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermMutual(a).MutexDeTermGroup) s.push(...this.gcc(h));
+            for (const h of ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermMutual(a)
+                    .MutexDeTermGroup) s.push(...this.gcc(h));
             var e = {
                 IsNecessary: !1,
                 AllDeTerm: s,
@@ -175,22 +213,24 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
         var r, t, i = BabelTowerController_1.BabelTowerController.GetBabelTowerData(),
             o = [],
             n = [];
-        for (const a of ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermByGroupId(e)) n.push(a);
+        for (const a of ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermByGroupId(e)) n.push(
+            a);
         n.sort((e, r) => e.Line !== r.Line ? e.Line - r.Line : e.Star - r.Star);
         let s = 1,
             l = 1;
         for (const h of n) {
             for (l !== h.Line && (l = h.Line, s = 1); h.Star > s;) o.push(0), s++;
             o.push(h.Id), i.GetDeTermIsLock(h.Id) ? (r = {
-                State: 1,
-                SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
-            }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(h.Id, r)) : i.GetDeTermIsUse(this.yq, h.Id) ? (r = {
-                State: 2,
-                SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
-            }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(h.Id, r)) : (t = {
-                State: 2,
-                SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
-            }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(h.Id, t)), s++
+                    State: 1,
+                    SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
+                }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(h.Id, r)) : i
+                .GetDeTermIsUse(this.yq, h.Id) ? (r = {
+                    State: 2,
+                    SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
+                }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(h.Id, r)) : (t = {
+                    State: 2,
+                    SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
+                }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(h.Id, t)), s++
         }
         for (; s <= 3;) o.push(0), s++;
         return o
@@ -204,15 +244,26 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
                 e.push(r);
                 const n = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(r);
                 i += n.Star
-            } e.sort((e, r) => t.get(r).SelectIndex - t.get(e).SelectIndex), this.Boc?.RefreshByData(e, () => {
-            if (r)
-                for (const e of this.Boc.GetScrollItemList()) e.DeTermId === r && (this.Boc?.LateScrollTo(e.GetRootItem()), e.PlayChoseSequence())
-        }), this.GetArtText(13).SetText((i < 10 ? "0" : "") + i);
-        var o = i < ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq).PassStar;
-        this.GetItem(11).SetUIActive(o), this.GetItem(7).SetUIActive(e.length <= 0);
+            } e.sort((e, r) => t.get(r)
+                .SelectIndex - t.get(e)
+                .SelectIndex), this.Boc?.RefreshByData(e, () => {
+                if (r)
+                    for (const e of this.Boc.GetScrollItemList()) e.DeTermId === r && (this.Boc
+                        ?.LateScrollTo(e.GetRootItem()), e.PlayChoseSequence())
+            }), this.GetArtText(13)
+            .SetText((i < 10 ? "0" : "") + i);
+        var o = i < ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq)
+            .PassStar;
+        this.GetItem(11)
+            .SetUIActive(o), this.GetItem(7)
+            .SetUIActive(e.length <= 0);
         const n = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.yq);
-        var s, o = ModelManager_1.ModelManager.BabelTowerModel.CalculateDifficultyConfigByStarNum(n.ActivityId, i);
-        o && (this.t2u < 2 && 2 <= o.DifficultyId ? this.SPe?.PlaySequencePurely("Highest") : 2 <= this.t2u && o.DifficultyId < 2 && this.SPe?.PlaySequencePurely("HighestClose"), this.t2u = o.DifficultyId, s = UE.Color.FromHex(o.TextBgColor), this.GetItem(14).SetColor(s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), o.DifficultyTextKey))
+        var s, o = ModelManager_1.ModelManager.BabelTowerModel.CalculateDifficultyConfigByStarNum(n.ActivityId,
+            i);
+        o && (this.t2u < 2 && 2 <= o.DifficultyId ? this.SPe?.PlaySequencePurely("Highest") : 2 <= this.t2u && o
+            .DifficultyId < 2 && this.SPe?.PlaySequencePurely("HighestClose"), this.t2u = o.DifficultyId,
+            s = UE.Color.FromHex(o.TextBgColor), this.GetItem(14)
+            .SetColor(s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), o.DifficultyTextKey))
     }
 }
 exports.BabelTowerDeTermSelectView = BabelTowerDeTermSelectView;

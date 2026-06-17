@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.AdviceMotionSelectData = exports.AdviceSelectItemData = exports.AdviceEntityData = exports.AdviceContentData = exports.LogAdviceData = exports.AdviceData = void 0;
+        value: !0
+    }), exports.AdviceMotionSelectData = exports.AdviceSelectItemData = exports.AdviceEntityData = exports
+    .AdviceContentData = exports.LogAdviceData = exports.AdviceData = void 0;
 const LanguageSystem_1 = require("../../../Core/Common/LanguageSystem"),
     Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
@@ -11,13 +12,15 @@ const LanguageSystem_1 = require("../../../Core/Common/LanguageSystem"),
     ConfigManager_1 = require("../../Manager/ConfigManager");
 class AdviceData {
     constructor() {
-        this.T9e = void 0, this.L9e = 0, this.D9e = 0, this.R9e = new Array, this.U9e = 0, this.A9e = 0, this.P9e = "", this.x9e = ""
+        this.T9e = void 0, this.L9e = 0, this.D9e = 0, this.R9e = new Array, this.U9e = 0, this.A9e = 0, this.P9e =
+            "", this.x9e = ""
     }
     Phrase(t) {
-        this.T9e = MathUtils_1.MathUtils.LongToBigInt(t.s5n), this.L9e = t.p6n, this.PhraseUpDownData(t.XMs), this.R9e = new Array, t.u8n.forEach(t => {
-            var e = new AdviceContentData;
-            e.Phrase(t), this.R9e.push(e)
-        }), this.PhraseContentInfo(this.R9e)
+        this.T9e = MathUtils_1.MathUtils.LongToBigInt(t.s5n), this.L9e = t.p6n, this.PhraseUpDownData(t.XMs), this
+            .R9e = new Array, t.u8n.forEach(t => {
+                var e = new AdviceContentData;
+                e.Phrase(t), this.R9e.push(e)
+            }), this.PhraseContentInfo(this.R9e)
     }
     PhraseData(t) {
         this.R9e = new Array, t.forEach(t => {
@@ -34,10 +37,12 @@ class AdviceData {
         t.forEach(i => {
             switch (i.GetType()) {
                 case Protocol_1.Aki.Protocol.qks.Proto_Sentence: {
-                    var t = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSentenceText(i.GetId()).split("{}");
+                    var t = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSentenceText(i.GetId())
+                        .split("{}");
                     let e = 0;
                     t.forEach(t => {
-                        s.Append(t), 0 === e && (t = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceWordText(i.GetWord()), s.Append(t)), e++
+                        s.Append(t), 0 === e && (t = ConfigManager_1.ConfigManager.AdviceConfig
+                            .GetAdviceWordText(i.GetWord()), s.Append(t)), e++
                     })
                 }
                 break;
@@ -61,22 +66,31 @@ class AdviceData {
             var a = e[t],
                 n = a.GetType();
             if (n === Protocol_1.Aki.Protocol.qks.Proto_Sentence) {
-                var o, h = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSentenceText(a.GetId()).split("{}"),
+                var o, h = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceSentenceText(a.GetId())
+                    .split("{}"),
                     c = h.length;
                 for (let t = 0; t < c; t++)
                     if (s.Append(h[t]), 0 === t) {
                         let t = "";
-                        0 < a.GetWord() ? (o = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceTemplateText(), o = (t = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceWordText(a.GetWord()), o.replace("{0}", t)), s.Append(o)) : (t = 0 === i ? ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceCreateText(0) : ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceCreateText(2), s.Append(t))
+                        0 < a.GetWord() ? (o = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceTemplateText(),
+                            o = (t = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceWordText(a.GetWord()),
+                                o.replace("{0}", t)), s.Append(o)) : (t = 0 === i ? ConfigManager_1
+                            .ConfigManager.AdviceConfig.GetAdviceCreateText(0) : ConfigManager_1.ConfigManager
+                            .AdviceConfig.GetAdviceCreateText(2), s.Append(t))
                     }
             } else if (n === Protocol_1.Aki.Protocol.qks.Proto_Conjunction) {
                 let t = "";
-                0 < a.GetId() ? (n = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceTemplateText(), t = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceConjunctionText(a.GetId()), n = n.replace("{0}", t), s.Append(n)) : (t = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceCreateText(1), s.Append(t))
+                0 < a.GetId() ? (n = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceTemplateText(), t =
+                    ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceConjunctionText(a.GetId()), n = n
+                    .replace("{0}", t), s.Append(n)) : (t = ConfigManager_1.ConfigManager.AdviceConfig
+                    .GetAdviceCreateText(1), s.Append(t))
             }
         }
         this.P9e = s.ToString()
     }
     GetAdviceShowText() {
-        return this.x9e !== LanguageSystem_1.LanguageSystem.PackageLanguage && this.PhraseContentInfo(this.R9e), this.P9e
+        return this.x9e !== LanguageSystem_1.LanguageSystem.PackageLanguage && this.PhraseContentInfo(this.R9e),
+            this.P9e
     }
     GetAdviceId() {
         return MathUtils_1.MathUtils.BigIntToLong(this.T9e)
@@ -90,7 +104,8 @@ class AdviceData {
     GetVote() {
         let t = this.D9e;
         var e;
-        return t <= 0 ? t = 0 : (e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceLikeShowMax(), t >= e && (t = e)), t
+        return t <= 0 ? t = 0 : (e = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceLikeShowMax(), t >= e && (
+            t = e)), t
     }
     GetAdviceContentData() {
         return this.R9e
@@ -120,7 +135,8 @@ class AdviceContentData {
         this.xe = t.s5n, this.w9e = t.m8n, this.E9 = t.h5n
     }
     PhraseData(t) {
-        t instanceof AdviceContentData ? (this.xe = t.xe, this.w9e = t.w9e, this.E9 = t.E9) : t instanceof Protocol_1.Aki.Protocol.Bks && (this.xe = t.s5n, this.w9e = t.m8n, this.E9 = t.h5n)
+        t instanceof AdviceContentData ? (this.xe = t.xe, this.w9e = t.w9e, this.E9 = t.E9) :
+            t instanceof Protocol_1.Aki.Protocol.Bks && (this.xe = t.s5n, this.w9e = t.m8n, this.E9 = t.h5n)
     }
     SetData(t, e, i) {
         this.xe = t, this.w9e = e, this.E9 = i

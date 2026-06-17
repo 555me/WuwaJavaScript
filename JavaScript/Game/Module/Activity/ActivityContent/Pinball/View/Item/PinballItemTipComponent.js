@@ -20,7 +20,8 @@ class PinballItemTipComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.zz = new PinballItemTipsComponentContentComponent, await this.zz.CreateByActorAsync(this.GetItem(0).GetOwner())
+        this.zz = new PinballItemTipsComponentContentComponent, await this.zz.CreateByActorAsync(this.GetItem(0)
+            .GetOwner())
     }
     OnStart() {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
@@ -57,7 +58,9 @@ class PinballItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase
         ]
     }
     OnStart() {
-        this.GetTexture(1).SetUIActive(!1), this.SubComponent = new ItemTipsMaterialComponent_1.TipsMaterialComponent(this.GetItem(4))
+        this.GetTexture(1)
+            .SetUIActive(!1), this.SubComponent = new ItemTipsMaterialComponent_1.TipsMaterialComponent(this
+                .GetItem(4))
     }
     Refresh(e) {
         this._xt(e), this.SubComponent.Refresh(e), this.SetActive(!0)
@@ -67,20 +70,28 @@ class PinballItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase
     }
     ZC1(e) {
         var t, i = this.GetText(0);
-        e.IsQualityByType ? i.SetUIActive(!1) : (t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e.QualityId), t = UE.Color.FromHex(t.TypeADropColor), this.GetText(0).SetColor(t), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Title))
+        e.IsQualityByType ? i.SetUIActive(!1) : (t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e
+                .QualityId), t = UE.Color.FromHex(t.TypeADropColor), this.GetText(0)
+            .SetColor(t), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Title))
     }
     e01(e) {
         var t = this.GetItem(7);
-        e.IsQualityByType ? t.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(e.QualityId), e = UE.Color.FromHex(e.TypeAItemTipsEffectColor), t.SetColor(e), t.SetUIActive(!0))
+        e.IsQualityByType ? t.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.InventoryConfig
+            .GetItemQualityConfig(e.QualityId), e = UE.Color.FromHex(e.TypeAItemTipsEffectColor), t
+            .SetColor(e), t.SetUIActive(!0))
     }
     t01(e) {
-        this.GetTexture(2).SetUIActive(!1), this.GetTexture(6).SetUIActive(!1);
+        this.GetTexture(2)
+            .SetUIActive(!1), this.GetTexture(6)
+            .SetUIActive(!1);
         let t = this.GetTexture(2);
-        e.IsShowIconBig() && (t = this.GetTexture(6)), e.IsIconByType ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.SetItemIcon(t, e.ConfigId))
+        e.IsShowIconBig() && (t = this.GetTexture(6)), e.IsIconByType ? t.SetUIActive(!1) : (t.SetUIActive(!0),
+            this.SetItemIcon(t, e.ConfigId))
     }
     uxt(e) {
         var t = this.GetText(5);
-        GlobalData_1.GlobalData.IsPlayInEditor ? (LguiUtil_1.LguiUtil.SetLocalText(t, "CommonTipsDebugItemId", e), t.SetUIActive(!0)) : t.SetUIActive(!1)
+        GlobalData_1.GlobalData.IsPlayInEditor ? (LguiUtil_1.LguiUtil.SetLocalText(t, "CommonTipsDebugItemId",
+            e), t.SetUIActive(!0)) : t.SetUIActive(!1)
     }
 }
 exports.PinballItemTipsComponentContentComponent = PinballItemTipsComponentContentComponent;

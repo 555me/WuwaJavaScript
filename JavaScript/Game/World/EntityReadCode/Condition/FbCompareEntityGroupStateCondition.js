@@ -14,7 +14,8 @@ class FbCompareEntityGroupStateCondition {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get GroupCondition() {
-        return this.MVh || (this.MVh = !0, this.EVh = FbEntityGroupCondition_1.FbEntityGroupCondition.Create(this.FbDataInternal.groupCondition())), this.EVh
+        return this.MVh || (this.MVh = !0, this.EVh = FbEntityGroupCondition_1.FbEntityGroupCondition.Create(this
+            .FbDataInternal.groupCondition())), this.EVh
     }
 }
 exports.FbCompareEntityGroupStateCondition = FbCompareEntityGroupStateCondition;

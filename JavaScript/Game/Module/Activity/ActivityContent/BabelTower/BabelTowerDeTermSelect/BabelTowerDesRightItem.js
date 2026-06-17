@@ -12,18 +12,20 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew");
 class BabelTowerDesRightItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnClickGoBtn = void 0, this.OnBuffClick = void 0, this.e_c = void 0, this.eev = new Map, this.xDo = () => {
-            var e = new BuffItem;
-            return e.SkipDestroyActor = !0, e.OnClickCallBack = e => {
-                this.OnBuffClick?.(e)
-            }, e
-        }, this.P50 = () => {
-            this.OnClickGoBtn?.()
-        }
+        super(...arguments), this.OnClickGoBtn = void 0, this.OnBuffClick = void 0, this.e_c = void 0, this
+            .eev = new Map, this.xDo = () => {
+                var e = new BuffItem;
+                return e.SkipDestroyActor = !0, e.OnClickCallBack = e => {
+                    this.OnBuffClick?.(e)
+                }, e
+            }, this.P50 = () => {
+                this.OnClickGoBtn?.()
+            }
     }
     SetLevelId(e) {
         e = BabelTowerLevelById_1.configBabelTowerLevelById.GetConfig(e);
-        this.eev = e ? e.MonstMaxLifeAddRatio : new Map, this.eev.size <= 0 && this.GetItem(9)?.SetUIActive(!1)
+        this.eev = e ? e.MonstMaxLifeAddRatio : new Map, this.eev.size <= 0 && this.GetItem(9)
+            ?.SetUIActive(!1)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,12 +45,15 @@ class BabelTowerDesRightItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.e_c = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.xDo, this.GetItem(3).GetOwner())
+        this.e_c = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.xDo,
+            this.GetItem(3)
+            .GetOwner())
     }
     RefreshBuffList() {
         var e = this.A50(),
             t = (this.e_c?.RefreshByData(e), e.length);
-        this.PY0(t), this.GetItem(1)?.SetUIActive(e.length <= 0), this.tev(e)
+        this.PY0(t), this.GetItem(1)
+            ?.SetUIActive(e.length <= 0), this.tev(e)
     }
     tev(t) {
         if (t.length <= 0) this.iev("");
@@ -73,7 +78,8 @@ class BabelTowerDesRightItem extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "Babelstar_xueliang", e)
     }
     ScrollToDeTerm(e) {
-        this.e_c && 0 !== e && 0 <= (e = this.A50().indexOf(e)) && this.e_c.ScrollToTopByIndex(e)
+        this.e_c && 0 !== e && 0 <= (e = this.A50()
+            .indexOf(e)) && this.e_c.ScrollToTopByIndex(e)
     }
     A50() {
         const i = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo;
@@ -93,7 +99,8 @@ class BabelTowerDesRightItem extends UiPanelBase_1.UiPanelBase {
         t && t.SetText(e + "")
     }
     SetColorBg(e) {
-        this.GetTexture(5)?.SetColor(e)
+        this.GetTexture(5)
+            ?.SetColor(e)
     }
     SetDifficultyText(e) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e)
@@ -124,7 +131,9 @@ class BuffItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         this.DeTermId = e;
         var r, e = BabelTowerDeTermById_1.configBabelTowerDeTermById.GetConfig(e);
-        e && ((r = this.GetText(3)) && LguiUtil_1.LguiUtil.SetLocalTextNew(r, e.DesText), (r = this.GetText(4)) && r.SetText(e.Star + ""), (r = this.GetTexture(2)) && this.SetTextureByPath(e.Texture, r), e = this.GetTexture(1)) && e.SetUIActive(i % 2 == 0)
+        e && ((r = this.GetText(3)) && LguiUtil_1.LguiUtil.SetLocalTextNew(r, e.DesText), (r = this.GetText(
+            4)) && r.SetText(e.Star + ""), (r = this.GetTexture(2)) && this.SetTextureByPath(e.Texture, r),
+            e = this.GetTexture(1)) && e.SetUIActive(i % 2 == 0)
     }
 }
 //# sourceMappingURL=BabelTowerDesRightItem.js.map

@@ -8,12 +8,14 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
 class PrepareCountDownItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.RemainTime = 0, this.LevelSequencePlayer = void 0, this.yct = e => {
-            "Start" === e && (this.HideAsync(), ModelManager_1.ModelManager.BigStuffedDollModel.EnterNextGameStage())
+            "Start" === e && (this.HideAsync(), ModelManager_1.ModelManager.BigStuffedDollModel
+                .EnterNextGameStage())
         }
     }
     OnRegisterComponent() {}
     OnStart() {
-        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.LevelSequencePlayer.BindSequenceCloseEvent(this.yct)
+        this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this
+            .LevelSequencePlayer.BindSequenceCloseEvent(this.yct)
     }
     async StartCountDown() {
         await this.ShowAsync(), this.LevelSequencePlayer?.PlayLevelSequenceByName("Start")

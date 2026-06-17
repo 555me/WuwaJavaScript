@@ -11,7 +11,8 @@ class ItemTipsParam extends UiPopViewData_1.UiPopViewData {
 exports.ItemTipsParam = ItemTipsParam;
 class ItemConvertTipsParam {
     constructor() {
-        this.BeforeItemData = void 0, this.AfterItemData = void 0, this.ShowText = "", this.OnCancelCallBack = () => {}, this.OnConfirmCallBack = () => {}
+        this.BeforeItemData = void 0, this.AfterItemData = void 0, this.ShowText = "", this.OnCancelCallBack =
+    () => {}, this.OnConfirmCallBack = () => {}
     }
 }
 exports.ItemConvertTipsParam = ItemConvertTipsParam;

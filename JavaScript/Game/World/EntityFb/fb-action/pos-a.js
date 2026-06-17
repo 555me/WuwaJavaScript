@@ -11,10 +11,12 @@ class PosA {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsPosA(t, s) {
-        return (s || new PosA).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new PosA)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPosA(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PosA).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new PosA)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     x() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,8 @@ class PosA {
         return t.endObject()
     }
     static createPosA(t, s, i, r, e) {
-        return PosA.startPosA(t), PosA.addX(t, s), PosA.addY(t, i), PosA.addZ(t, r), PosA.addA(t, e), PosA.endPosA(t)
+        return PosA.startPosA(t), PosA.addX(t, s), PosA.addY(t, i), PosA.addZ(t, r), PosA.addA(t, e), PosA.endPosA(
+            t)
     }
 }
 exports.PosA = PosA;

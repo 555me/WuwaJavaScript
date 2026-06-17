@@ -43,53 +43,89 @@ const UE = require("ue"),
     ]);
 class BattleHeadStatePanel {
     constructor() {
-        this.olt = new Map, this.EO1 = new Map, this.rlt = new Map, this.nlt = 0, this.slt = 0, this.hlt = 0, this.llt = 0, this._lt = 0, this.ult = void 0, this.clt = void 0, this.mlt = 0, this.dlt = 0, this.flt = t => {
-            8 === this.plt(t.Id) && this.vlt(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]当任何使用多阶段打击机关耐久度（不可完全破坏）的可破坏物受击时，添加显示血条的实体", ["EntityId", t.Id]), this.Mlt(t))
-        }, this.Elt = (t, e, a) => {
-            if (e !== a)
-                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]当任何可破坏物受击时", ["EntityId", t.Id], ["newDurability", e], ["currentDurability", a]), e <= 0) {
-                    var i = this.glt(t.Id);
-                    if (i) switch (i.HeadStateType) {
-                        case 7:
-                        case 8:
-                            Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]可破坏物耐久度<=0时，不自动删除可破坏物血条", ["EntityId", t.Id], ["newDurability", e], ["currentDurability", a]);
-                            break;
-                        default:
-                            Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]可破坏物耐久度<=0时，删除可破坏物血条", ["EntityId", t.Id], ["newDurability", e], ["currentDurability", a]), this.Slt(t.Entity, !0)
-                    } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]可破坏物耐久度<=0时，找不到对应的可破坏物血条", ["EntityId", t.Id], ["newDurability", e], ["currentDurability", a])
-                } else this.vlt(t.Entity) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]当任何可破坏物耐久改变时，添加显示血条的实体", ["EntityId", t.Id], ["newDurability", e], ["currentDurability", a]), this.Mlt(t.Entity, a))
-        }, this.ylt = (t, e, a) => {
-            var i = t.GetComponent(0)?.GetPbDataId();
-            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 当任何进度控制机关启用状态改变时", ["EntityId", t.Id], ["PbDataId", i], ["IsEnable", e], ["ProgressData", a]), !e) return this.olt.get(t.Id) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 进度控制机关停用时，删除进度条", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a]), void this.Slt(t, !0)) : void(Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 进度控制机关停用时，找不到对应的进度条", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a]));
-            if (this.vlt(t)) switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 进度控制机关启用时，尝试添加进度条", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a]), a.ProgressCtrlType) {
-                case "CaptureStrategicPoint":
-                case "CaptureStrategicPoint2":
-                case "ChargingDevice":
-                    this.Mlt(t, a.CurrentValue / a.MaxValue, !1);
-                    break;
-                default:
-                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 39, "[HeadState] 进度控制机关启用时，尚未支持所用的进度数据类型", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a])
-            }
-        }, this.hMe = () => {
-            this.ClearAllHeadState()
-        }, this.Ilt = () => {
-            this.ClearAllHeadState()
-        }, this.OnAddOrRemoveBuff = (t, e, a, i) => {
-            var s = this.glt(t);
-            s && s.AddOrRemoveBuff(t, e, a, i)
-        }, this.OnRoleLevelChange = (t, e, a) => {
-            for (const i of this.rlt.values()) i.RoleLevelChange(t, e, a)
-        }, this.OnChangeTeam = () => {
-            for (const t of this.rlt.values()) t.ChangeTeam()
-        }, this.OnEntityCampModify = (t, e, a) => {
-            t = this.olt.get(t.Id);
-            t && t.ModifyEntityCamp(a)
-        }, this.Tlt = t => {
-            this.Slt(t)
-        }, this.T9c = (t, e) => {
-            e = this.EO1.get(e);
-            e ? e.push(t) : t.DestroyHeadStateView()
-        }, this.slt = CommonParamById_1.configCommonParamById.GetIntConfig("ComStateShowMaxDistance"), this.hlt = CommonParamById_1.configCommonParamById.GetIntConfig("ComStateShowDistance"), this.llt = CommonParamById_1.configCommonParamById.GetIntConfig("GameplayStateShowMaxDistance"), this._lt = CommonParamById_1.configCommonParamById.GetIntConfig("GameplayStateShowDistance"), this.mlt = CommonParamById_1.configCommonParamById.GetIntConfig("TempHeadStateHideTime"), this.dlt = CommonParamById_1.configCommonParamById.GetIntConfig("Detail_Head_State_Range")
+        this.olt = new Map, this.EO1 = new Map, this.rlt = new Map, this.nlt = 0, this.slt = 0, this.hlt = 0, this
+            .llt = 0, this._lt = 0, this.ult = void 0, this.clt = void 0, this.mlt = 0, this.dlt = 0, this.flt =
+            t => {
+                8 === this.plt(t.Id) && this.vlt(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17,
+                        "[HeadState]当任何使用多阶段打击机关耐久度（不可完全破坏）的可破坏物受击时，添加显示血条的实体", ["EntityId", t.Id]), this.Mlt(
+                    t))
+            }, this.Elt = (t, e, a) => {
+                if (e !== a)
+                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]当任何可破坏物受击时", ["EntityId",
+                            t.Id
+                        ], ["newDurability", e], ["currentDurability", a]), e <= 0) {
+                        var i = this.glt(t.Id);
+                        if (i) switch (i.HeadStateType) {
+                            case 7:
+                            case 8:
+                                Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17,
+                                    "[HeadState]可破坏物耐久度<=0时，不自动删除可破坏物血条", ["EntityId", t.Id], [
+                                        "newDurability", e
+                                    ], ["currentDurability", a]);
+                                break;
+                            default:
+                                Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17,
+                                    "[HeadState]可破坏物耐久度<=0时，删除可破坏物血条", ["EntityId", t.Id], ["newDurability",
+                                        e
+                                    ], ["currentDurability", a]), this.Slt(t.Entity, !0)
+                        } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17,
+                            "[HeadState]可破坏物耐久度<=0时，找不到对应的可破坏物血条", ["EntityId", t.Id], ["newDurability", e],
+                            ["currentDurability", a])
+                    } else this.vlt(t.Entity) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17,
+                        "[HeadState]当任何可破坏物耐久改变时，添加显示血条的实体", ["EntityId", t.Id], ["newDurability", e], [
+                            "currentDurability", a
+                        ]), this.Mlt(t.Entity, a))
+            }, this.ylt = (t, e, a) => {
+                var i = t.GetComponent(0)
+                    ?.GetPbDataId();
+                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 当任何进度控制机关启用状态改变时", [
+                        "EntityId", t.Id
+                    ], ["PbDataId", i], ["IsEnable", e], ["ProgressData", a]), !e) return this.olt.get(t.Id) ? (
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 进度控制机关停用时，删除进度条", [
+                        "EntityId", t.Id
+                    ], ["PbDataId", i], ["ProgressData", a]), void this.Slt(t, !0)) : void(Log_1.Log
+                    .CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 进度控制机关停用时，找不到对应的进度条", [
+                        "EntityId", t.Id
+                    ], ["PbDataId", i], ["ProgressData", a]));
+                if (this.vlt(t)) switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39,
+                        "[HeadState] 进度控制机关启用时，尝试添加进度条", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData",
+                            a]), a.ProgressCtrlType) {
+                    case "CaptureStrategicPoint":
+                    case "CaptureStrategicPoint2":
+                    case "ChargingDevice":
+                        this.Mlt(t, a.CurrentValue / a.MaxValue, !1);
+                        break;
+                    default:
+                        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 39,
+                            "[HeadState] 进度控制机关启用时，尚未支持所用的进度数据类型", ["EntityId", t.Id], ["PbDataId", i], [
+                                "ProgressData", a
+                            ])
+                }
+            }, this.hMe = () => {
+                this.ClearAllHeadState()
+            }, this.Ilt = () => {
+                this.ClearAllHeadState()
+            }, this.OnAddOrRemoveBuff = (t, e, a, i) => {
+                var s = this.glt(t);
+                s && s.AddOrRemoveBuff(t, e, a, i)
+            }, this.OnRoleLevelChange = (t, e, a) => {
+                for (const i of this.rlt.values()) i.RoleLevelChange(t, e, a)
+            }, this.OnChangeTeam = () => {
+                for (const t of this.rlt.values()) t.ChangeTeam()
+            }, this.OnEntityCampModify = (t, e, a) => {
+                t = this.olt.get(t.Id);
+                t && t.ModifyEntityCamp(a)
+            }, this.Tlt = t => {
+                this.Slt(t)
+            }, this.T9c = (t, e) => {
+                e = this.EO1.get(e);
+                e ? e.push(t) : t.DestroyHeadStateView()
+            }, this.slt = CommonParamById_1.configCommonParamById.GetIntConfig("ComStateShowMaxDistance"), this
+            .hlt = CommonParamById_1.configCommonParamById.GetIntConfig("ComStateShowDistance"), this.llt =
+            CommonParamById_1.configCommonParamById.GetIntConfig("GameplayStateShowMaxDistance"), this._lt =
+            CommonParamById_1.configCommonParamById.GetIntConfig("GameplayStateShowDistance"), this.mlt =
+            CommonParamById_1.configCommonParamById.GetIntConfig("TempHeadStateHideTime"), this.dlt =
+            CommonParamById_1.configCommonParamById.GetIntConfig("Detail_Head_State_Range")
     }
     async Preload() {
         await Promise.all([this.IO1(1, 6), this.IO1(2, 4)])
@@ -97,7 +133,9 @@ class BattleHeadStatePanel {
     Init() {
         var t = CommonParamById_1.configCommonParamById.GetStringConfig("HeadStateScaleCurvePath"),
             e = CommonParamById_1.configCommonParamById.GetStringConfig("DurabilityHeadStateScaleCurvePath");
-        this.clt = ResourceSystem_1.ResourceSystem.Load(e, UE.CurveFloat), this.ult = ResourceSystem_1.ResourceSystem.Load(t, UE.CurveFloat), this.RefreshCurrentRole(), this.InitializeEntityList(), this.Ore()
+        this.clt = ResourceSystem_1.ResourceSystem.Load(e, UE.CurveFloat), this.ult = ResourceSystem_1
+            .ResourceSystem.Load(t, UE.CurveFloat), this.RefreshCurrentRole(), this.InitializeEntityList(), this
+            .Ore()
     }
     async IO1(e, a) {
         if (!this.EO1.has(e)) {
@@ -107,7 +145,8 @@ class BattleHeadStatePanel {
                     r = (this.EO1.set(e, s), []);
                 for (let t = 0; t < a; t++) {
                     var n = new i;
-                    r.push(n.CreateHeadStateViewAsync(UiLayer_1.UiLayer.WorldSpaceUiRootItem, e, this.dlt, this.slt, this.hlt)), s.push(n)
+                    r.push(n.CreateHeadStateViewAsync(UiLayer_1.UiLayer.WorldSpaceUiRootItem, e, this.dlt, this.slt,
+                        this.hlt)), s.push(n)
                 }
                 await Promise.all(r)
             }
@@ -135,10 +174,26 @@ class BattleHeadStatePanel {
         this.olt.clear()
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAnySceneItemEntityHit, this.flt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAnySceneItemDurabilityChange, this.Elt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAnyProgressControlEnableStateChange, this.ylt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, this.hMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.OnAddOrRemoveBuff), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLevelUp, this.OnRoleLevelChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.OnChangeTeam), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EntityCampModify, this.OnEntityCampModify)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAnySceneItemEntityHit, this.flt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnAnySceneItemDurabilityChange, this.Elt), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.OnAnyProgressControlEnableStateChange, this.ylt),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, this.hMe), EventSystem_1
+            .EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.CharOnBuffAddUITexture, this.OnAddOrRemoveBuff), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.RoleLevelUp, this.OnRoleLevelChange), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnUpdateSceneTeam, this.OnChangeTeam), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.EntityCampModify, this.OnEntityCampModify)
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAnySceneItemEntityHit, this.flt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAnySceneItemDurabilityChange, this.Elt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAnyProgressControlEnableStateChange, this.ylt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnStartLoadingState, this.hMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.OnAddOrRemoveBuff), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLevelUp, this.OnRoleLevelChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.OnChangeTeam), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EntityCampModify, this.OnEntityCampModify)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAnySceneItemEntityHit, this.flt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnAnySceneItemDurabilityChange, this.Elt), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnAnyProgressControlEnableStateChange, this.ylt),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnStartLoadingState, this.hMe), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.OnAddOrRemoveBuff), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.RoleLevelUp, this.OnRoleLevelChange), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.OnChangeTeam), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.EntityCampModify, this.OnEntityCampModify)
     }
     Tick(t) {
         BattleHeadStatePanel.Ult.Start(), this.RefreshAllHeadState(t), BattleHeadStatePanel.Ult.Stop()
@@ -146,7 +201,8 @@ class BattleHeadStatePanel {
     RefreshAllHeadState(t) {
         for (const i of this.olt.values()) {
             var e, a = i.GetEntityId();
-            this.Alt(i) ? (e = this.glt(a)) ? this.Plt(e, i.DistanceSquared, t) : (BattleHeadStatePanel.xlt.Start(), this.wlt(i), BattleHeadStatePanel.xlt.Stop()) : this.Blt(a)
+            this.Alt(i) ? (e = this.glt(a)) ? this.Plt(e, i.DistanceSquared, t) : (BattleHeadStatePanel.xlt.Start(),
+                this.wlt(i), BattleHeadStatePanel.xlt.Stop()) : this.Blt(a)
         }
     }
     Alt(t) {
@@ -168,7 +224,8 @@ class BattleHeadStatePanel {
     Plt(t, e, a) {
         BattleHeadStatePanel.blt.Start();
         let i = -1;
-        1 === t.HeadStateType || 2 === t.HeadStateType ? this.ult && (i = this.ult.GetFloatValue(e)) : this.clt && (i = this.clt.GetFloatValue(e)), i < 0 || t.OnRefresh(e, i, a), BattleHeadStatePanel.blt.Stop()
+        1 === t.HeadStateType || 2 === t.HeadStateType ? this.ult && (i = this.ult.GetFloatValue(e)) : this.clt && (
+            i = this.clt.GetFloatValue(e)), i < 0 || t.OnRefresh(e, i, a), BattleHeadStatePanel.blt.Stop()
     }
     RefreshCurrentRole() {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
@@ -187,12 +244,15 @@ class BattleHeadStatePanel {
             var a = t.Id,
                 i = this.plt(a);
             if (i)
-                if (!this.olt.has(a)) return (i = new(specialHeadStateDataMap.get(i) ?? HeadStateData_1.HeadStateData)).Initialize(t), i.SetOriginalHp(e ?? 0), this.olt.set(a, i), i
+                if (!this.olt.has(a)) return (i = new(specialHeadStateDataMap.get(i) ?? HeadStateData_1
+                        .HeadStateData))
+                    .Initialize(t), i.SetOriginalHp(e ?? 0), this.olt.set(a, i), i
         }
     }
     Mlt(t, e, a = !0) {
         var i;
-        a && !this.mlt || ((i = this.glt(t.Id)) ? a && i.ActivateHideTimeDown(this.mlt, this.Tlt) : (i = this.Dlt(t, e)) && (a ? (t = this.wlt(i)) && t.ActivateHideTimeDown(this.mlt, this.Tlt) : this.wlt(i)))
+        a && !this.mlt || ((i = this.glt(t.Id)) ? a && i.ActivateHideTimeDown(this.mlt, this.Tlt) : (i = this.Dlt(t,
+            e)) && (a ? (t = this.wlt(i)) && t.ActivateHideTimeDown(this.mlt, this.Tlt) : this.wlt(i)))
     }
     Slt(t, e = !1) {
         this.qlt(t, e);
@@ -216,7 +276,9 @@ class BattleHeadStatePanel {
             this.rlt.set(n, r);
             let t = void 0,
                 e = void 0;
-            return e = 1 === i || 2 === i ? (t = this.slt, this.hlt) : (t = this.llt, this._lt), r.CreateHeadStateView(UiLayer_1.UiLayer.WorldSpaceUiRootItem, i, this.dlt, t, e), r.ShowHeadStateView(a), r
+            return e = 1 === i || 2 === i ? (t = this.slt, this.hlt) : (t = this.llt, this._lt), r
+                .CreateHeadStateView(UiLayer_1.UiLayer.WorldSpaceUiRootItem, i, this.dlt, t, e), r
+                .ShowHeadStateView(a), r
         }
     }
     wlt(t) {
@@ -226,11 +288,15 @@ class BattleHeadStatePanel {
     Blt(t, e = !1) {
         BattleHeadStatePanel.Nlt.Start();
         var a = this.glt(t);
-        a ? (e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]休眠头顶状态条", ["EntityId", t]), this.EO1.has(a.HeadStateType) ? a.RecycleHeadStateView(this.T9c) : a.DestroyHeadStateView(), this.rlt.delete(t)) : e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]休眠头顶状态条时，找不到对应的状态条", ["EntityId", t]), BattleHeadStatePanel.Nlt.Stop()
+        a ? (e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]休眠头顶状态条", ["EntityId", t]), this
+            .EO1.has(a.HeadStateType) ? a.RecycleHeadStateView(this.T9c) : a.DestroyHeadStateView(), this.rlt
+            .delete(t)) : e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17,
+            "[HeadState]休眠头顶状态条时，找不到对应的状态条", ["EntityId", t]), BattleHeadStatePanel.Nlt.Stop()
     }
     qlt(t, e = !1) {
         var a;
-        t?.Valid ? (a = t.Id, this.Blt(a, e)) : e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[HeadState]休眠头顶状态条时，实体不可用", ["EntityId", t.Id])
+        t?.Valid ? (a = t.Id, this.Blt(a, e)) : e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17,
+            "[HeadState]休眠头顶状态条时，实体不可用", ["EntityId", t.Id])
     }
     gnC(t) {
         return HeadStateData_1.HeadStateData.CheckIsNormalMonsterBar(t.GetComponent(3))
@@ -240,14 +306,20 @@ class BattleHeadStatePanel {
         return !!t?.Valid && t.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem
     }
     Flh(t) {
-        return !!this.vlt(t) && !!(t = t.GetComponent(143))?.Valid && !!(t = t.GetProgressData()) && "ChargingDevice" === t.ProgressCtrlType
+        return !!this.vlt(t) && !!(t = t.GetComponent(143))
+            ?.Valid && !!(t = t.GetProgressData()) && "ChargingDevice" === t.ProgressCtrlType
     }
     plt(t) {
-        t = EntitySystem_1.EntitySystem.Get(t).GetComponent(0);
-        if (t?.Valid) return t.GetBaseInfo()?.HeadStateViewConfig?.HeadStateViewType ?? 0
+        t = EntitySystem_1.EntitySystem.Get(t)
+            .GetComponent(0);
+        if (t?.Valid) return t.GetBaseInfo()
+            ?.HeadStateViewConfig?.HeadStateViewType ?? 0
     }
     glt(t) {
         return this.rlt.get(t)
     }
-}(exports.BattleHeadStatePanel = BattleHeadStatePanel).Ult = Stats_1.Stat.Create("[BattleView]BattleHeadStatePanelTick"), BattleHeadStatePanel.Nlt = Stats_1.Stat.Create("[BattleView]DeactivateHeadState"), BattleHeadStatePanel.xlt = Stats_1.Stat.Create("[BattleView]ActivateHeadState"), BattleHeadStatePanel.blt = Stats_1.Stat.Create("[BattleView]RefreshHeadState");
+}(exports.BattleHeadStatePanel = BattleHeadStatePanel)
+.Ult = Stats_1.Stat.Create("[BattleView]BattleHeadStatePanelTick"), BattleHeadStatePanel.Nlt = Stats_1.Stat.Create(
+    "[BattleView]DeactivateHeadState"), BattleHeadStatePanel.xlt = Stats_1.Stat.Create(
+    "[BattleView]ActivateHeadState"), BattleHeadStatePanel.blt = Stats_1.Stat.Create("[BattleView]RefreshHeadState");
 //# sourceMappingURL=BattleHeadStatePanel.js.map

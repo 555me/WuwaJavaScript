@@ -11,10 +11,12 @@ class CipherGameplay {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCipherGameplay(e, t) {
-        return (t || new CipherGameplay).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CipherGameplay)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCipherGameplay(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CipherGameplay).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CipherGameplay)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CipherGameplay {
         return e.endObject()
     }
     static createCipherGameplay(e, t, i) {
-        return CipherGameplay.startCipherGameplay(e), CipherGameplay.addType(e, t), CipherGameplay.addCipherId(e, i), CipherGameplay.endCipherGameplay(e)
+        return CipherGameplay.startCipherGameplay(e), CipherGameplay.addType(e, t), CipherGameplay.addCipherId(e,
+            i), CipherGameplay.endCipherGameplay(e)
     }
 }
 exports.CipherGameplay = CipherGameplay;

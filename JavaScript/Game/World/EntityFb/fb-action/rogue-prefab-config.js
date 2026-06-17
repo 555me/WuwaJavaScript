@@ -11,10 +11,12 @@ class RoguePrefabConfig {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRoguePrefabConfig(e, t) {
-        return (t || new RoguePrefabConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RoguePrefabConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRoguePrefabConfig(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RoguePrefabConfig).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RoguePrefabConfig)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class RoguePrefabConfig {
         return e.endObject()
     }
     static createRoguePrefabConfig(e, t, i) {
-        return RoguePrefabConfig.startRoguePrefabConfig(e), RoguePrefabConfig.addType(e, t), RoguePrefabConfig.addIndex(e, i), RoguePrefabConfig.endRoguePrefabConfig(e)
+        return RoguePrefabConfig.startRoguePrefabConfig(e), RoguePrefabConfig.addType(e, t), RoguePrefabConfig
+            .addIndex(e, i), RoguePrefabConfig.endRoguePrefabConfig(e)
     }
 }
 exports.RoguePrefabConfig = RoguePrefabConfig;

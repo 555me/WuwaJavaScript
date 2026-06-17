@@ -15,9 +15,11 @@ class MotorcycleMusicSortView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.xqe = void 0, this.G6e = void 0, this.mGf = () => {
             this.xqe?.IsDragging() ? this.xqe.CancelDrag() : this.CloseMe()
         }, this.fGf = () => {
-            this.GetItem(0)?.SetUIActive(!1)
+            this.GetItem(0)
+                ?.SetUIActive(!1)
         }, this.gGf = () => {
-            this.GetItem(0)?.SetUIActive(!0)
+            this.GetItem(0)
+                ?.SetUIActive(!0)
         }, this.Bqe = () => {
             return new MotorcycleMusicSortItem
         }
@@ -38,9 +40,12 @@ class MotorcycleMusicSortView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorMusicSortDragCancel, this.mGf)
     }
     async OnBeforeStartAsync() {
-        new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)).SetCloseCallBack(this.CloseMe.bind(this)), this.xqe = new DragSortScrollView_1.DragSortScrollView(this.GetScrollViewWithScrollbar(2), this.Bqe);
+        new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0))
+            .SetCloseCallBack(this.CloseMe.bind(this)), this.xqe = new DragSortScrollView_1.DragSortScrollView(
+                this.GetScrollViewWithScrollbar(2), this.Bqe);
         var e = this.OpenParam;
-        this.G6e = e.OnCallback, await this.xqe.RefreshByDataAsync(e.MusicList), this.xqe && (this.xqe.OnItemPointerDownCallback = this.fGf, this.xqe.OnItemPointerUpCallback = this.gGf)
+        this.G6e = e.OnCallback, await this.xqe.RefreshByDataAsync(e.MusicList), this.xqe && (this.xqe
+            .OnItemPointerDownCallback = this.fGf, this.xqe.OnItemPointerUpCallback = this.gGf)
     }
     OnBeforeShowImplementImplement() {
         UiManager_1.UiManager.AddTickView(this)
@@ -72,11 +77,15 @@ class MotorcycleMusicSortItem extends DragSortScrollView_1.DragSortGridAbstract 
         ]
     }
     OnStartImplement() {
-        this.GetExtendToggle(1)?.CanExecuteChange.Bind(() => !1)
+        this.GetExtendToggle(1)
+            ?.CanExecuteChange.Bind(() => !1)
     }
     Refresh(e, t, i) {
         var e = ConfigManager_1.ConfigManager.PhonographConfig.GetMusicById(e);
-        e && (this.GetText(2)?.ShowTextNew(e.Title), 0 < e.Album.length) && (e = ConfigManager_1.ConfigManager.PhonographConfig.GetMusicAlbumById(e.Album[0])) && this.GetText(3).ShowTextNew(e.Title)
+        e && (this.GetText(2)
+                ?.ShowTextNew(e.Title), 0 < e.Album.length) && (e = ConfigManager_1.ConfigManager
+                .PhonographConfig.GetMusicAlbumById(e.Album[0])) && this.GetText(3)
+            .ShowTextNew(e.Title)
     }
 }
 //# sourceMappingURL=MotorcycleMusicSortView.js.map

@@ -7,8 +7,11 @@ const UE = require("ue"),
 class ActivityInstanceEntranceMonsterTipsItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.$8i = void 0, this.Gli = () => {
-            var e = this.$8i.GetActivityEntranceSelectItemData().GetCurrentSelectData().GetSelectDataIndex(),
-                s = this.$8i.GetActivityEntranceMonsterPreviewData().GetPreviewCallBack();
+            var e = this.$8i.GetActivityEntranceSelectItemData()
+                .GetCurrentSelectData()
+                .GetSelectDataIndex(),
+                s = this.$8i.GetActivityEntranceMonsterPreviewData()
+                .GetPreviewCallBack();
             s && s(e)
         }
     }
@@ -22,11 +25,15 @@ class ActivityInstanceEntranceMonsterTipsItem extends UiPanelBase_1.UiPanelBase 
     }
     RefreshView(e) {
         this.$8i = e;
-        var e = this.$8i.GetActivityEntranceSelectItemData().GetCurrentSelectData().GetSelectDataIndex(),
+        var e = this.$8i.GetActivityEntranceSelectItemData()
+            .GetCurrentSelectData()
+            .GetSelectDataIndex(),
             s = this.$8i.GetActivityEntranceMonsterPreviewData(),
             t = s.GetMonsterTips(e),
             s = s.GetMonsterPreviewState(e);
-        this.GetText(0)?.SetText(t), this.GetButton(1)?.RootUIComp.SetUIActive(s)
+        this.GetText(0)
+            ?.SetText(t), this.GetButton(1)
+            ?.RootUIComp.SetUIActive(s)
     }
 }
 exports.ActivityInstanceEntranceMonsterTipsItem = ActivityInstanceEntranceMonsterTipsItem;

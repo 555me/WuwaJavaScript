@@ -49,7 +49,8 @@ class MapMarkPreemptiveFrameQueue extends SimplePreemptiveFrameQueue_1.SimplePre
     }
     OnTaskComplete(e) {
         super.OnTaskComplete(e);
-        this.flh(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMapMarkTaskComplete, e.MarkType, e.MarkId)
+        this.flh(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMapMarkTaskComplete, e.MarkType,
+            e.MarkId)
     }
 }
 exports.MapMarkPreemptiveFrameQueue = MapMarkPreemptiveFrameQueue;

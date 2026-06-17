@@ -25,7 +25,9 @@ class FurnitureEntityVisibleManager {
                     i = e.ShopNpcEntityId;
                 for (const a of r) {
                     var o, n = a.Entity;
-                    n && n.Active && (o = n.GetComponent(0)) && this.cHg(o) && !t.includes(a.PbDataId) && a.PbDataId !== i && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(n, !1, "进入家具装修状态"), this.sSg.push(a))
+                    n && n.Active && (o = n.GetComponent(0)) && this.cHg(o) && !t.includes(a.PbDataId) && a
+                        .PbDataId !== i && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(
+                            n, !1, "进入家具装修状态"), this.sSg.push(a))
                 }
             }
         }
@@ -45,23 +47,29 @@ class FurnitureEntityVisibleManager {
             if (r)
                 for (const o of r) {
                     var e, t, i = o.Entity;
-                    !i || i.Active || (t = i.GetComponent(0)) && (e = t.FurnitureSlotId, t = t.FurnitureId, e <= 0 || t <= 0 || ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i, !0, "进入家具装修状态"))
+                    !i || i.Active || (t = i.GetComponent(0)) && (e = t.FurnitureSlotId, t = t.FurnitureId, e <=
+                        0 || t <= 0 || ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i,
+                            !0, "进入家具装修状态"))
                 }
         }
     }
     TryEnableFurnitureEntity(r) {
         var e, t;
-        return !(this.XoC || !(r = r.Entity) || r.Active || !(t = r.GetComponent(0)) || (e = t.FurnitureSlotId, t = t.FurnitureId, e <= 0) || t <= 0 || (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, !0, "FurnitureAddByAoi"), 0))
+        return !(this.XoC || !(r = r.Entity) || r.Active || !(t = r.GetComponent(0)) || (e = t.FurnitureSlotId, t =
+            t.FurnitureId, e <= 0) || t <= 0 || (ControllerHolder_1.ControllerHolder.CreatureController
+            .SetEntityEnable(r, !0, "FurnitureAddByAoi"), 0))
     }
     EnableSpareShopNpcEntity() {
         var r = ModelManager_1.ModelManager.FurnitureModel.cVn,
-            r = ConfigManager_1.ConfigManager.FurnitureConfig.GetGameplayConfigById(r).SpareShopNpcEntityId,
+            r = ConfigManager_1.ConfigManager.FurnitureConfig.GetGameplayConfigById(r)
+            .SpareShopNpcEntityId,
             r = (this.njg = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r), this.njg?.Entity);
         r && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, !0, "进入家具装修状态")
     }
     DisableSpareShopNpcEntity() {
         var r = this.njg?.Entity;
-        r && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, !1, "退出家具装修状态"), this.njg = void 0)
+        r && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, !1, "退出家具装修状态"), this.njg =
+            void 0)
     }
     cHg(r) {
         return r.IsRole() || r.IsPlayer() || r.IsNpc() || r.IsSceneItem() || r.IsAnimal()

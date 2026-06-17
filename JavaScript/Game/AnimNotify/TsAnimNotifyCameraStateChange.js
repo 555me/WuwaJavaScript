@@ -15,7 +15,9 @@ class TsAnimNotifyCameraStateChange extends TsAnimNotifyBase_1.default {
     }
     K2_Notify(e, r) {
         e = e.GetOwner();
-        return (!this.是否为单客户端 || e instanceof TsBaseCharacter_1.default && e === Global_1.Global.BaseCharacter) && (ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.IsFollowing = this.是否跟随), !0
+        return (!this.是否为单客户端 || e instanceof TsBaseCharacter_1.default && e === Global_1.Global
+            .BaseCharacter) && (ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera
+                .LogicComponent.IsFollowing = this.是否跟随), !0
     }
     GetNotifyName() {
         return "摄像机状态改变"

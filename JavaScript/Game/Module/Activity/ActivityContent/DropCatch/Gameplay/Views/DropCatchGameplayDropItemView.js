@@ -20,10 +20,16 @@ class DropCatchGameplayDropItemView extends UiPanelBase_1.UiPanelBase {
     OnBeforeShow() {
         var e = this.OpenParam,
             i = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchDropItemById(e);
-        i ? (StringUtils_1.StringUtils.IsEmpty(i.Icon) || this.TrySetSpriteByPath(i.Icon, this.GetSprite(0), !0), this.GEC(i.NiagaraType)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "找不到掉落物配置", ["itemId", e])
+        i ? (StringUtils_1.StringUtils.IsEmpty(i.Icon) || this.TrySetSpriteByPath(i.Icon, this.GetSprite(0), !
+            0), this.GEC(i.NiagaraType)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87,
+            "找不到掉落物配置", ["itemId", e])
     }
     GEC(e) {
-        this.GetUiNiagara(1).SetUIActive(0 === e), this.GetUiNiagara(2).SetUIActive(1 === e), this.GetUiNiagara(3).SetUIActive(2 === e), this.GetUiNiagara(4).SetUIActive(3 === e)
+        this.GetUiNiagara(1)
+            .SetUIActive(0 === e), this.GetUiNiagara(2)
+            .SetUIActive(1 === e), this.GetUiNiagara(3)
+            .SetUIActive(2 === e), this.GetUiNiagara(4)
+            .SetUIActive(3 === e)
     }
 }
 exports.DropCatchGameplayDropItemView = DropCatchGameplayDropItemView;

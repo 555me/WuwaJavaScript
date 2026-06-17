@@ -6,16 +6,19 @@ const FbFlowTemplateMode_1 = require("./FbFlowTemplateMode"),
     FbPosA_1 = require("./FbPosA");
 class FbChangeFlowTemplate {
     constructor(t) {
-        this.FbDataInternal = t, this.sfh = !1, this.afh = void 0, this.hfh = !1, this.lfh = void 0, this.DMh = !1, this.BMh = void 0, this.qMh = !1, this.kMh = void 0
+        this.FbDataInternal = t, this.sfh = !1, this.afh = void 0, this.hfh = !1, this.lfh = void 0, this.DMh = !1,
+            this.BMh = void 0, this.qMh = !1, this.kMh = void 0
     }
     static Create(t) {
         if (t) return new FbChangeFlowTemplate(t)
     }
     get TemplateMode() {
-        return this.sfh || (this.sfh = !0, this.afh = FbFlowTemplateMode_1.FbFlowTemplateMode.Create(this.FbDataInternal.templateMode())), this.afh
+        return this.sfh || (this.sfh = !0, this.afh = FbFlowTemplateMode_1.FbFlowTemplateMode.Create(this
+            .FbDataInternal.templateMode())), this.afh
     }
     get TargetPos() {
-        return this.hfh || (this.hfh = !0, this.lfh = FbPosA_1.FbPosA.Create(this.FbDataInternal.targetPos())), this.lfh
+        return this.hfh || (this.hfh = !0, this.lfh = FbPosA_1.FbPosA.Create(this.FbDataInternal.targetPos())), this
+            .lfh
     }
     get ActorIdArray() {
         if (!this.DMh) {

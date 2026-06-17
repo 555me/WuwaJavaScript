@@ -8,9 +8,13 @@ const UE = require("ue"),
 class RogueBattleFallbackView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.JGn = () => {}, this.tL1 = () => {
-            ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam).OpExecuteClientId = 0, ModelManager_1.ModelManager.MapRogueModel.ExecuteOpData(this.OpenParam), this.CloseMe()
+            ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam)
+                .OpExecuteClientId = 0, ModelManager_1.ModelManager.MapRogueModel.ExecuteOpData(this
+                    .OpenParam), this.CloseMe()
         }, this.iL1 = () => {
-            ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam).OpExecuteClientId = 1, ModelManager_1.ModelManager.MapRogueModel.ExecuteOpData(this.OpenParam)
+            ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam)
+                .OpExecuteClientId = 1, ModelManager_1.ModelManager.MapRogueModel.ExecuteOpData(this
+                    .OpenParam)
         }
     }
     OnRegisterComponent() {
@@ -27,8 +31,11 @@ class RogueBattleFallbackView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam).Data.oR1;
-        return this.GetText(1).SetText(e.F2s.toString()), this.GetItem(4).SetUIActive(e.sR1), super.OnBeforeStartAsync()
+        var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam)
+            .Data.oR1;
+        return this.GetText(1)
+            .SetText(e.F2s.toString()), this.GetItem(4)
+            .SetUIActive(e.sR1), super.OnBeforeStartAsync()
     }
 }
 exports.RogueBattleFallbackView = RogueBattleFallbackView;

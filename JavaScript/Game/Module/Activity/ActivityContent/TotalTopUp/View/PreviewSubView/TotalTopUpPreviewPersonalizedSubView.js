@@ -23,7 +23,9 @@ class TotalTopUpPreviewPersonalizedSubView extends TotalTopUpPreviewSubViewBase_
             this.kqg = [...o.RewardData.ItemIdList];
             for (let e = 0; e < o.RewardData.PreviewButtonRegistry.length; e++) {
                 var r, i = o.RewardData.ItemIdList[e];
-                o.RewardData.ItemMap.get(i) && (r = o.RewardData.PreviewButtonRegistry[e], TotalTopUpDefine_1.TotalTopUpUtil.Debug("设置个性化饰品预览按钮", ["Index", e], ["道具ID", i], ["按钮索引", r]), i = this.GetButton(r)) && i.OnClickCallBack.Bind(() => {
+                o.RewardData.ItemMap.get(i) && (r = o.RewardData.PreviewButtonRegistry[e], TotalTopUpDefine_1
+                    .TotalTopUpUtil.Debug("设置个性化饰品预览按钮", ["Index", e], ["道具ID", i], ["按钮索引", r]), i = this
+                    .GetButton(r)) && i.OnClickCallBack.Bind(() => {
                     this.eTt(e)
                 })
             }

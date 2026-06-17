@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionCharacterConnectorLogic = exports.unionToUnionCharacterConnectorLogic = exports.UnionCharacterConnectorLogic = void 0;
+        value: !0
+    }), exports.unionListToUnionCharacterConnectorLogic = exports.unionToUnionCharacterConnectorLogic = exports
+    .UnionCharacterConnectorLogic = void 0;
 const character_connector_range_js_1 = require("../fb-component/character-connector-range.js");
 var UnionCharacterConnectorLogic;
 
@@ -25,7 +26,9 @@ function unionListToUnionCharacterConnectorLogic(n, r, o) {
         default:
             return
     }
-}! function(n) {
+}! function (n) {
     n[n.NONE = 0] = "NONE", n[n.CharacterConnectorRange = 1] = "CharacterConnectorRange"
-}(UnionCharacterConnectorLogic = exports.UnionCharacterConnectorLogic || (exports.UnionCharacterConnectorLogic = {})), exports.unionToUnionCharacterConnectorLogic = unionToUnionCharacterConnectorLogic, exports.unionListToUnionCharacterConnectorLogic = unionListToUnionCharacterConnectorLogic;
+}(UnionCharacterConnectorLogic = exports.UnionCharacterConnectorLogic || (exports.UnionCharacterConnectorLogic = {})),
+exports.unionToUnionCharacterConnectorLogic = unionToUnionCharacterConnectorLogic, exports
+    .unionListToUnionCharacterConnectorLogic = unionListToUnionCharacterConnectorLogic;
 //# sourceMappingURL=union-character-connector-logic.js.map

@@ -15,7 +15,9 @@ class FbLevelPrefabParamsConfig {
     }
     get Params() {
         var e, s;
-        return !this.P_h && (this.P_h = !0, e = this.FbDataInternal.paramsType(), s = UnionParamsPresetHelper_1.UnionParamsPresetHelper.GetUnionParamsPresetObject(e)) && (this.U_h = UnionParamsPresetHelper_1.UnionParamsPresetHelper.ReadUnionParamsPreset(e, this.FbDataInternal.params(s))), this.U_h
+        return !this.P_h && (this.P_h = !0, e = this.FbDataInternal.paramsType(), s = UnionParamsPresetHelper_1
+            .UnionParamsPresetHelper.GetUnionParamsPresetObject(e)) && (this.U_h = UnionParamsPresetHelper_1
+            .UnionParamsPresetHelper.ReadUnionParamsPreset(e, this.FbDataInternal.params(s))), this.U_h
     }
 }
 exports.FbLevelPrefabParamsConfig = FbLevelPrefabParamsConfig;

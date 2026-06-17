@@ -27,9 +27,13 @@ class DangoAbyssPluginRecoveryResultView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetItem(3).SetUIActive(!1), this.GetGridLayout(4).RootUIComp.SetUIActive(!1), this.GetGridLayout(2).SetAlign(1);
+        this.GetItem(3)
+            .SetUIActive(!1), this.GetGridLayout(4)
+            .RootUIComp.SetUIActive(!1), this.GetGridLayout(2)
+            .SetAlign(1);
         var e = this.OpenParam;
-        if (!e || e.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75, "Proto_AbyssPluginSynthesisResponse.Proto_OutputItems为空");
+        if (!e || e.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75,
+            "Proto_AbyssPluginSynthesisResponse.Proto_OutputItems为空");
         else {
             var s = [];
             for (const t of e) {
@@ -40,7 +44,8 @@ class DangoAbyssPluginRecoveryResultView extends UiViewBase_1.UiViewBase {
                 };
                 s.push(i)
             }
-            this.c3a = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.W2e, this.GetItem(0).GetOwner()), await this.c3a.RefreshByDataAsync(s)
+            this.c3a = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.W2e, this.GetItem(0)
+                .GetOwner()), await this.c3a.RefreshByDataAsync(s)
         }
     }
 }

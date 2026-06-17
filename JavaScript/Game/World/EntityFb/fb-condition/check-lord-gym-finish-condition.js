@@ -11,10 +11,12 @@ class CheckLordGymFinishCondition {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsCheckLordGymFinishCondition(i, t) {
-        return (t || new CheckLordGymFinishCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new CheckLordGymFinishCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCheckLordGymFinishCondition(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckLordGymFinishCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckLordGymFinishCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class CheckLordGymFinishCondition {
         return i.endObject()
     }
     static createCheckLordGymFinishCondition(i, t, o) {
-        return CheckLordGymFinishCondition.startCheckLordGymFinishCondition(i), CheckLordGymFinishCondition.addType(i, t), CheckLordGymFinishCondition.addLordGymId(i, o), CheckLordGymFinishCondition.endCheckLordGymFinishCondition(i)
+        return CheckLordGymFinishCondition.startCheckLordGymFinishCondition(i), CheckLordGymFinishCondition.addType(
+                i, t), CheckLordGymFinishCondition.addLordGymId(i, o), CheckLordGymFinishCondition
+            .endCheckLordGymFinishCondition(i)
     }
 }
 exports.CheckLordGymFinishCondition = CheckLordGymFinishCondition;

@@ -41,7 +41,8 @@ class HeadIconEnergyBarRuibeika extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
         var e = i => (e, t) => {
             t && this.Owt(i)
         };
-        this.ListenForTagAddOrRemoveChanged(-729811300, e(0)), this.ListenForTagAddOrRemoveChanged(-1803752494, e(1)), this.Owt(this.gZ0(), !0)
+        this.ListenForTagAddOrRemoveChanged(-729811300, e(0)), this.ListenForTagAddOrRemoveChanged(-1803752494,
+            e(1)), this.Owt(this.gZ0(), !0)
     }
     OnBeforeShow() {
         this._ii = this.gZ0(), super.OnBeforeShow(), this.Gdl(!0, !0)
@@ -72,7 +73,8 @@ class HeadIconEnergyBarRuibeika extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
             var h = 0 === e ? a < i : e < n;
             s[e].SetVisible(h, 0 === this._ii, t)
         }
-        this.GetItem(2)?.SetUIActive(r), (e || r && !this.DP_) && this.CZ0(), this.DP_ = r
+        this.GetItem(2)
+            ?.SetUIActive(r), (e || r && !this.DP_) && this.CZ0(), this.DP_ = r
     }
 }
 exports.HeadIconEnergyBarRuibeika = HeadIconEnergyBarRuibeika;

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.unionListToUnionTeleportToLatestResetPointOption = exports.unionToUnionTeleportToLatestResetPointOption = exports.UnionTeleportToLatestResetPointOption = void 0;
+        value: !0
+    }), exports.unionListToUnionTeleportToLatestResetPointOption = exports
+    .unionToUnionTeleportToLatestResetPointOption = exports.UnionTeleportToLatestResetPointOption = void 0;
 const teleport_to_latest_reset_point_directly_js_1 = require("../fb-action/teleport-to-latest-reset-point-directly.js");
 var UnionTeleportToLatestResetPointOption;
 
@@ -25,7 +26,10 @@ function unionListToUnionTeleportToLatestResetPointOption(t, e, o) {
         default:
             return
     }
-}! function(t) {
+}! function (t) {
     t[t.NONE = 0] = "NONE", t[t.TeleportToLatestResetPointDirectly = 1] = "TeleportToLatestResetPointDirectly"
-}(UnionTeleportToLatestResetPointOption = exports.UnionTeleportToLatestResetPointOption || (exports.UnionTeleportToLatestResetPointOption = {})), exports.unionToUnionTeleportToLatestResetPointOption = unionToUnionTeleportToLatestResetPointOption, exports.unionListToUnionTeleportToLatestResetPointOption = unionListToUnionTeleportToLatestResetPointOption;
+}(UnionTeleportToLatestResetPointOption = exports.UnionTeleportToLatestResetPointOption || (exports
+    .UnionTeleportToLatestResetPointOption = {})), exports.unionToUnionTeleportToLatestResetPointOption =
+    unionToUnionTeleportToLatestResetPointOption, exports.unionListToUnionTeleportToLatestResetPointOption =
+    unionListToUnionTeleportToLatestResetPointOption;
 //# sourceMappingURL=union-teleport-to-latest-reset-point-option.js.map

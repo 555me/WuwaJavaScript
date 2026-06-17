@@ -11,10 +11,12 @@ class DurabilityState {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsDurabilityState(t, i) {
-        return (i || new DurabilityState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new DurabilityState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDurabilityState(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DurabilityState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new DurabilityState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     durability() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class DurabilityState {
         return t.endObject()
     }
     static createDurabilityState(t, i, a) {
-        return DurabilityState.startDurabilityState(t), DurabilityState.addDurability(t, i), DurabilityState.addState(t, a), DurabilityState.endDurabilityState(t)
+        return DurabilityState.startDurabilityState(t), DurabilityState.addDurability(t, i), DurabilityState
+            .addState(t, a), DurabilityState.endDurabilityState(t)
     }
 }
 exports.DurabilityState = DurabilityState;

@@ -11,15 +11,19 @@ class RhythmGameNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
         super(...arguments), this._vC = () => {
             this.SubmitNode()
         }, this.OnAfterSubmit = e => {
-            super.OnAfterSubmit(e), e && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRhythmGameFinish, this._vC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmGameFinish, this._vC)
+            super.OnAfterSubmit(e), e && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName
+                .OnRhythmGameFinish, this._vC) && EventSystem_1.EventSystem.Remove(EventDefine_1
+                .EEventName.OnRhythmGameFinish, this._vC)
         }
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.FinishRhythmSpaceship && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameFinish, this._vC), !0)
+        return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.FinishRhythmSpaceship && (
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameFinish, this._vC), !0)
     }
     OnDestroy() {
-        super.OnDestroy(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRhythmGameFinish, this._vC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmGameFinish, this._vC)
+        super.OnDestroy(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRhythmGameFinish, this
+            ._vC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmGameFinish, this._vC)
     }
 }
 exports.RhythmGameNode = RhythmGameNode;

@@ -28,13 +28,16 @@ class SkillFollowerButton {
         return this.skillid()
     }
     get SkillIdTagMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.skillidtagmapLength(), this.skillidtagmapKey, this.skillidtagmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.skillidtagmapLength(), this.skillidtagmapKey, this
+            .skillidtagmapValue, this)
     }
     skillidtagmapKey(t) {
-        return this.skillidtagmap(t)?.key()
+        return this.skillidtagmap(t)
+            ?.key()
     }
     skillidtagmapValue(t) {
-        return this.skillidtagmap(t)?.value()
+        return this.skillidtagmap(t)
+            ?.value()
     }
     get SkillIcon() {
         return this.skillicon()
@@ -46,13 +49,16 @@ class SkillFollowerButton {
         return GameUtils_1.GameUtils.ConvertToArray(this.disabletagsLength(), this.disabletags, this)
     }
     get DisableSkillIdTags() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.disableskillidtagsLength(), this.disableskillidtagsKey, this.disableskillidtagsValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.disableskillidtagsLength(), this.disableskillidtagsKey, this
+            .disableskillidtagsValue, this)
     }
     disableskillidtagsKey(t) {
-        return this.disableskillidtags(t)?.key()
+        return this.disableskillidtags(t)
+            ?.key()
     }
     disableskillidtagsValue(t) {
-        return this.disableskillidtags(t)?.value()
+        return this.disableskillidtags(t)
+            ?.value()
     }
     get IsVisible() {
         return this.isvisible()
@@ -70,16 +76,20 @@ class SkillFollowerButton {
         return this.maxattributeid()
     }
     get AttributeIdTagMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.attributeidtagmapLength(), this.attributeidtagmapKey, this.attributeidtagmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.attributeidtagmapLength(), this.attributeidtagmapKey, this
+            .attributeidtagmapValue, this)
     }
     attributeidtagmapKey(t) {
-        return this.attributeidtagmap(t)?.key()
+        return this.attributeidtagmap(t)
+            ?.key()
     }
     attributeidtagmapValue(t) {
-        return this.attributeidtagmap(t)?.value()
+        return this.attributeidtagmap(t)
+            ?.value()
     }
     get AttributeEnableTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.attributeenabletagsLength(), this.attributeenabletags, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.attributeenabletagsLength(), this.attributeenabletags,
+            this)
     }
     get IsLongPressControlCamera() {
         return this.islongpresscontrolcamera()
@@ -88,13 +98,16 @@ class SkillFollowerButton {
         return this.longpresstime()
     }
     get DynamicEffectTagMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.dynamiceffecttagmapLength(), this.dynamiceffecttagmapKey, this.dynamiceffecttagmapValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.dynamiceffecttagmapLength(), this.dynamiceffecttagmapKey,
+            this.dynamiceffecttagmapValue, this)
     }
     dynamiceffecttagmapKey(t) {
-        return this.dynamiceffecttagmap(t)?.key()
+        return this.dynamiceffecttagmap(t)
+            ?.key()
     }
     dynamiceffecttagmapValue(t) {
-        return this.dynamiceffecttagmap(t)?.value()
+        return this.dynamiceffecttagmap(t)
+            ?.value()
     }
     get CustomHandleId() {
         return this.customhandleid()
@@ -103,7 +116,8 @@ class SkillFollowerButton {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSkillFollowerButton(t, i) {
-        return (i || new SkillFollowerButton).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SkillFollowerButton)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -116,7 +130,8 @@ class SkillFollowerButton {
     name(t) {
         var i = this.J7.__offset(this.z7, 8),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     buttontype() {
         var t = this.J7.__offset(this.z7, 10);
@@ -135,7 +150,8 @@ class SkillFollowerButton {
     }
     skillidtagmap(t, i) {
         var s = this.J7.__offset(this.z7, 16);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     skillidtagmapLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -144,7 +160,8 @@ class SkillFollowerButton {
     skillicon(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetSkillicontagsAt(t) {
         return this.skillicontags(t)
@@ -159,7 +176,9 @@ class SkillFollowerButton {
     }
     skillicontagsArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDisabletagsAt(t) {
         return this.disabletags(t)
@@ -174,14 +193,17 @@ class SkillFollowerButton {
     }
     disabletagsArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetDisableskillidtagsAt(t, i) {
         return this.disableskillidtags(t)
     }
     disableskillidtags(t, i) {
         var s = this.J7.__offset(this.z7, 24);
-        return s ? (i || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntIntArray_1.DicIntIntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     disableskillidtagsLength() {
         var t = this.J7.__offset(this.z7, 24);
@@ -204,7 +226,9 @@ class SkillFollowerButton {
     }
     notoccupytagsArray() {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     elementid() {
         var t = this.J7.__offset(this.z7, 30);
@@ -223,7 +247,8 @@ class SkillFollowerButton {
     }
     attributeidtagmap(t, i) {
         var s = this.J7.__offset(this.z7, 36);
-        return s ? (i || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntIntArray_1.DicIntIntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     attributeidtagmapLength() {
         var t = this.J7.__offset(this.z7, 36);
@@ -242,7 +267,9 @@ class SkillFollowerButton {
     }
     attributeenabletagsArray() {
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     islongpresscontrolcamera() {
         var t = this.J7.__offset(this.z7, 40);
@@ -257,7 +284,8 @@ class SkillFollowerButton {
     }
     dynamiceffecttagmap(t, i) {
         var s = this.J7.__offset(this.z7, 44);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     dynamiceffecttagmapLength() {
         var t = this.J7.__offset(this.z7, 44);

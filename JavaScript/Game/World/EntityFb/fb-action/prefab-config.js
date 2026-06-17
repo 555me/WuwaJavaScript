@@ -11,10 +11,12 @@ class PrefabConfig {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsPrefabConfig(t, e) {
-        return (e || new PrefabConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new PrefabConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPrefabConfig(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PrefabConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new PrefabConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class PrefabConfig {
         return t.endObject()
     }
     static createPrefabConfig(t, e, r) {
-        return PrefabConfig.startPrefabConfig(t), PrefabConfig.addType(t, e), PrefabConfig.addPrefabId(t, r), PrefabConfig.endPrefabConfig(t)
+        return PrefabConfig.startPrefabConfig(t), PrefabConfig.addType(t, e), PrefabConfig.addPrefabId(t, r),
+            PrefabConfig.endPrefabConfig(t)
     }
 }
 exports.PrefabConfig = PrefabConfig;

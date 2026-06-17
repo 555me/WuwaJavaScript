@@ -7,7 +7,10 @@ const UE = require("ue"),
     InputMappingsDefine_1 = require("../../../../Ui/InputDistribute/InputMappingsDefine"),
     TrapDefenseRecyclePriceItem_1 = require("../ChildItem/TrapDefenseRecyclePriceItem"),
     TrapDefenseSkillPanelBase_1 = require("./TrapDefenseSkillPanelBase"),
-    actionNameList = [InputMappingsDefine_1.actionMappings.塔防射击, InputMappingsDefine_1.actionMappings.塔防旋转, InputMappingsDefine_1.actionMappings.塔防道具, InputMappingsDefine_1.actionMappings.塔防冲刺, InputMappingsDefine_1.actionMappings.塔防跳跃, InputMappingsDefine_1.actionMappings.塔防射击, InputMappingsDefine_1.actionMappings.塔防回收机关],
+    actionNameList = [InputMappingsDefine_1.actionMappings.塔防射击, InputMappingsDefine_1.actionMappings.塔防旋转,
+        InputMappingsDefine_1.actionMappings.塔防道具, InputMappingsDefine_1.actionMappings.塔防冲刺, InputMappingsDefine_1
+        .actionMappings.塔防跳跃, InputMappingsDefine_1.actionMappings.塔防射击, InputMappingsDefine_1.actionMappings.塔防回收机关
+    ],
     BUILD_ICON_PATH = "/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconT62.SP_IconT62";
 class TrapDefenseMobileSkillPanel extends TrapDefenseSkillPanelBase_1.TrapDefenseSkillPanelBase {
     constructor() {
@@ -27,7 +30,8 @@ class TrapDefenseMobileSkillPanel extends TrapDefenseSkillPanelBase_1.TrapDefens
     async InitializeAsync() {
         this.uMd = new TrapDefenseRecyclePriceItem_1.TrapDefenseRecyclePriceItem;
         var e = this.GetItem(6);
-        await Promise.all([this._Wc(), this.uMd.CreateByResourceIdAsync("UiItem_CoinItem", e)]), this.uMd.SetUiActive(!0)
+        await Promise.all([this._Wc(), this.uMd.CreateByResourceIdAsync("UiItem_CoinItem", e)]), this.uMd
+            .SetUiActive(!0)
     }
     OnChildStart() {
         var e = ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen(!1),
@@ -36,15 +40,30 @@ class TrapDefenseMobileSkillPanel extends TrapDefenseSkillPanelBase_1.TrapDefens
     }
     async _Wc() {
         var e = new Map([
-            [0, this.GetItem(0).GetOwner()],
-            [1, this.GetItem(1).GetOwner()],
-            [2, this.GetItem(2).GetOwner()],
-            [3, this.GetItem(3).GetOwner()],
-            [4, this.GetItem(4).GetOwner()],
-            [5, this.GetItem(5).GetOwner()],
-            [6, this.GetItem(6).GetOwner()]
+            [0, this.GetItem(0)
+                .GetOwner()
+            ],
+            [1, this.GetItem(1)
+                .GetOwner()
+            ],
+            [2, this.GetItem(2)
+                .GetOwner()
+            ],
+            [3, this.GetItem(3)
+                .GetOwner()
+            ],
+            [4, this.GetItem(4)
+                .GetOwner()
+            ],
+            [5, this.GetItem(5)
+                .GetOwner()
+            ],
+            [6, this.GetItem(6)
+                .GetOwner()
+            ]
         ]);
-        await Promise.all(Array.from(e.entries()).map(async ([e, i]) => this.NewBattleSkillItem(i, e, 2 === e)))
+        await Promise.all(Array.from(e.entries())
+            .map(async ([e, i]) => this.NewBattleSkillItem(i, e, 2 === e)))
     }
     uWc(e, i) {
         var t = this.DataMap.get(e);
@@ -92,7 +111,8 @@ class TrapDefenseMobileSkillPanel extends TrapDefenseSkillPanelBase_1.TrapDefens
     RefreshMachineCdState() {
         var e = this.BattleSkillItemList[0],
             i = this.BattleSkillItemList[5];
-        e && i && (this.IsInBuild ? (e.ResetSkillCoolDown(), i.ResetSkillCoolDown()) : (e.RefreshTrapDefenseSkillCoolDown(), i.RefreshTrapDefenseSkillCoolDown()))
+        e && i && (this.IsInBuild ? (e.ResetSkillCoolDown(), i.ResetSkillCoolDown()) : (e
+            .RefreshTrapDefenseSkillCoolDown(), i.RefreshTrapDefenseSkillCoolDown()))
     }
 }
 exports.TrapDefenseMobileSkillPanel = TrapDefenseMobileSkillPanel;

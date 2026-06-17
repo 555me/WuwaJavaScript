@@ -23,10 +23,17 @@ class RogueBattleBuyRoleStarItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
     Refresh(e, t, r) {
-        this.GetSprite(0).SetUIActive(!0), this.GetSprite(1).SetUIActive(e), this.SetPreviewAnimOn(!1)
+        this.GetSprite(0)
+            .SetUIActive(!0), this.GetSprite(1)
+            .SetUIActive(e), this.SetPreviewAnimOn(!1)
     }
     SetPreviewAnimOn(e) {
-        this.GetSprite(2).SetUIActive(e), this.GetItem(3).SetUIActive(e), this.GetItem(4).SetUIActive(e), e ? this.SPe.GetCurrentSequence() === SEQ_LIGHT ? this.SPe.ReplaySequenceByKey(SEQ_LIGHT) : (this.SPe.StopPlayingSequence(!1, !0), this.SPe.PlayLevelSequenceByName(SEQ_LIGHT)) : this.SPe?.StopSequenceByKey("Light")
+        this.GetSprite(2)
+            .SetUIActive(e), this.GetItem(3)
+            .SetUIActive(e), this.GetItem(4)
+            .SetUIActive(e), e ? this.SPe.GetCurrentSequence() === SEQ_LIGHT ? this.SPe.ReplaySequenceByKey(
+                SEQ_LIGHT) : (this.SPe.StopPlayingSequence(!1, !0), this.SPe.PlayLevelSequenceByName(
+            SEQ_LIGHT)) : this.SPe?.StopSequenceByKey("Light")
     }
 }
 exports.RogueBattleBuyRoleStarItem = RogueBattleBuyRoleStarItem;

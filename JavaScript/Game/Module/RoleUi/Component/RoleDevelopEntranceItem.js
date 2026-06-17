@@ -9,7 +9,8 @@ const UE = require("ue"),
 class RoleDevelopEntranceItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.d1o = void 0, this.LPd = () => {
-            var e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId || this.d1o.GetCurSelectRoleId();
+            var e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId || this.d1o
+                .GetCurSelectRoleId();
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleDevelopView(e)
         }, this.d1o = e
     }
@@ -25,7 +26,11 @@ class RoleDevelopEntranceItem extends UiPanelBase_1.UiPanelBase {
     RefreshView() {
         var e, r = ModelManager_1.ModelManager.FunctionModel.IsOpen(10097) ?? !1,
             t = "RoleAttributeTabView" === this.d1o.GetCurSelectTabName();
-        r && t ? (this.RootItem.SetUIActive(!0), r = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId, t = this.GetTexture(1), e = this.GetTexture(2), r ? (e.SetUIActive(!0), t.SetUIActive(!1), this.SetTextureShowUntilLoaded(ModelManager_1.ModelManager.RoleDevelopModel.GetDevelopRoleSmallIconPath(), e)) : (e.SetUIActive(!1), t.SetUIActive(!0))) : this.RootItem.SetUIActive(!1)
+        r && t ? (this.RootItem.SetUIActive(!0), r = ModelManager_1.ModelManager.RoleDevelopModel
+            .DevTargetRoleId, t = this.GetTexture(1), e = this.GetTexture(2), r ? (e.SetUIActive(!0), t
+                .SetUIActive(!1), this.SetTextureShowUntilLoaded(ModelManager_1.ModelManager
+                    .RoleDevelopModel.GetDevelopRoleSmallIconPath(), e)) : (e.SetUIActive(!1), t
+                .SetUIActive(!0))) : this.RootItem.SetUIActive(!1)
     }
 }
 exports.RoleDevelopEntranceItem = RoleDevelopEntranceItem;

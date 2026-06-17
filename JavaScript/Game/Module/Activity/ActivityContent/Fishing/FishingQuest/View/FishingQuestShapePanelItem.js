@@ -21,7 +21,8 @@ class FishingQuestShapePanelItem extends GridProxyAbstract_1.GridProxyAbstract {
     SetGirdSprite(e, i) {
         if (0 === e) {
             const s = this.GetSprite(0),
-                i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1.EMPTY_SPRITE);
+                i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(FishingDefine_1
+                .EMPTY_SPRITE);
             void this.SetSpriteByPath(i, s, !1)
         } else {
             const s = this.GetSprite(0);

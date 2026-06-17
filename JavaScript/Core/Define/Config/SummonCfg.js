@@ -30,16 +30,20 @@ class SummonCfg {
         return this.inheritattributebasetype()
     }
     get InheritSummonerAttribute() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.inheritsummonerattributeLength(), this.inheritsummonerattributeKey, this.inheritsummonerattributeValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.inheritsummonerattributeLength(), this
+            .inheritsummonerattributeKey, this.inheritsummonerattributeValue, this)
     }
     inheritsummonerattributeKey(t) {
-        return this.inheritsummonerattribute(t)?.key()
+        return this.inheritsummonerattribute(t)
+            ?.key()
     }
     inheritsummonerattributeValue(t) {
-        return this.inheritsummonerattribute(t)?.value()
+        return this.inheritsummonerattribute(t)
+            ?.value()
     }
     get UnCalculateBuffAttributes() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.uncalculatebuffattributesLength(), this.uncalculatebuffattributes, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.uncalculatebuffattributesLength(), this
+            .uncalculatebuffattributes, this)
     }
     get FollowSummonerAttr() {
         return GameUtils_1.GameUtils.ConvertToArray(this.followsummonerattrLength(), this.followsummonerattr, this)
@@ -54,7 +58,8 @@ class SummonCfg {
         return this.initvisiable()
     }
     get BornSelectDamageAttributeTargetBuff() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.bornselectdamageattributetargetbuffLength(), this.bornselectdamageattributetargetbuff, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.bornselectdamageattributetargetbuffLength(), this
+            .bornselectdamageattributetargetbuff, this)
     }
     get ShowWeaponSubMesh() {
         return GameUtils_1.GameUtils.ConvertToArray(this.showweaponsubmeshLength(), this.showweaponsubmesh, this)
@@ -66,7 +71,8 @@ class SummonCfg {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsSummonCfg(t, i) {
-        return (i || new SummonCfg).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new SummonCfg)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -75,7 +81,8 @@ class SummonCfg {
     blueprinttype(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     survivaltime() {
         var t = this.J7.__offset(this.z7, 8);
@@ -102,7 +109,8 @@ class SummonCfg {
     }
     inheritsummonerattribute(t, i) {
         var r = this.J7.__offset(this.z7, 18);
-        return r ? (i || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntIntArray_1.DicIntIntArray)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
     }
     inheritsummonerattributeLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -121,7 +129,9 @@ class SummonCfg {
     }
     uncalculatebuffattributesArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFollowsummonerattrAt(t) {
         return this.followsummonerattr(t)
@@ -136,7 +146,9 @@ class SummonCfg {
     }
     followsummonerattrArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetBornbuffidAt(t) {
         return this.bornbuffid(t)
@@ -151,7 +163,9 @@ class SummonCfg {
     }
     bornbuffidArray() {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     sharedamage() {
         var t = this.J7.__offset(this.z7, 26);
@@ -174,7 +188,9 @@ class SummonCfg {
     }
     bornselectdamageattributetargetbuffArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShowweaponsubmeshAt(t) {
         return this.showweaponsubmesh(t)
@@ -182,7 +198,8 @@ class SummonCfg {
     showweaponsubmesh(t, i) {
         var r = this.J7.__offset(this.z7, 32),
             r = r ? this.J7.__string(this.J7.__vector(this.z7 + r) + 4 * t, i) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     showweaponsubmeshLength() {
         var t = this.J7.__offset(this.z7, 32);
@@ -201,7 +218,9 @@ class SummonCfg {
     }
     applytriggerrolesArray() {
         var t = this.J7.__offset(this.z7, 34);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.SummonCfg = SummonCfg;

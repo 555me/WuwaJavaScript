@@ -15,7 +15,8 @@ class TouchFingerData {
         this.Fdr = void 0, this.Vdr = void 0, this.Hdr = !1
     }
     MoveTouch(t) {
-        this.OOn !== UE.KismetSystemLibrary.GetFrameCount() && (this.Vdr = this.Fdr, this.OOn = UE.KismetSystemLibrary.GetFrameCount()), this.Fdr = t
+        this.OOn !== UE.KismetSystemLibrary.GetFrameCount() && (this.Vdr = this.Fdr, this.OOn = UE
+            .KismetSystemLibrary.GetFrameCount()), this.Fdr = t
     }
     GetFingerIndex() {
         return this.jdr

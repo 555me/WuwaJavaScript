@@ -11,10 +11,12 @@ class SetPlayerMoveControl {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetPlayerMoveControl(t, e) {
-        return (e || new SetPlayerMoveControl).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetPlayerMoveControl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetPlayerMoveControl(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetPlayerMoveControl).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetPlayerMoveControl)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     left() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,9 @@ class SetPlayerMoveControl {
         return t.endObject()
     }
     static createSetPlayerMoveControl(t, e, r, o, s) {
-        return SetPlayerMoveControl.startSetPlayerMoveControl(t), SetPlayerMoveControl.addLeft(t, e), SetPlayerMoveControl.addRight(t, r), SetPlayerMoveControl.addForward(t, o), SetPlayerMoveControl.addBack(t, s), SetPlayerMoveControl.endSetPlayerMoveControl(t)
+        return SetPlayerMoveControl.startSetPlayerMoveControl(t), SetPlayerMoveControl.addLeft(t, e),
+            SetPlayerMoveControl.addRight(t, r), SetPlayerMoveControl.addForward(t, o), SetPlayerMoveControl
+            .addBack(t, s), SetPlayerMoveControl.endSetPlayerMoveControl(t)
     }
 }
 exports.SetPlayerMoveControl = SetPlayerMoveControl;

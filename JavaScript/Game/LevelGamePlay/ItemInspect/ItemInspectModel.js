@@ -12,13 +12,27 @@ const ActorSystem_1 = require("../../../Core/Actor/ActorSystem"),
     GAME_PAD_SENSITIVITY = 20;
 class ItemInspectModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.c0d = !1, this.d0d = 0, this.m0d = 0, this.f0d = 0, this.g0d = "", this.C0d = "", this.p0d = 0, this.v0d = 0, this.y0d = 0, this.S0d = 0, this.hQu = new Map, this.lQu = new ItemInspectEffectCenter_1.ItemInspectEffectCenter, this.CloseSkipConfirmBox = !1, this.OpenRangeDebug = !1, this.OriginItemActor = void 0, this.DarkStageActor = void 0, this.DarkStageMaterial = void 0, this.DarkStageBlendTimer = void 0, this.CurItemId = 0, this.ResettingItem = !1, this.OnResetItemRotationFinish = void 0, this.FocusRotating = !1, this.OnFocusRotationFinish = void 0, this.FocusTargetQuat = Quat_1.Quat.Create(), this.FocusRotationSpeed = 5, this.FocusRotationSpeedCurve = void 0, this.FocusRotationElapsedTime = 0, this.InputDirect = Vector2D_1.Vector2D.Create(), this.TempRotator = Rotator_1.Rotator.Create(), this.TempRotator2 = Rotator_1.Rotator.Create(), this.TargetQuat = Quat_1.Quat.Create(), this.TempQuat = Quat_1.Quat.Create(), this.TempVector = Vector_1.Vector.Create(), this.VisiblePoints = [], this.VisiblePointsPool = [], this._Qu = !1, this.uQu = !1, this.cQu = void 0, this.dQu = void 0, this.mQu = void 0, this.lmd = 0, this._md = 0, this.FMd = void 0, this.Mon = void 0, this.lzu = void 0
+        super(...arguments), this.c0d = !1, this.d0d = 0, this.m0d = 0, this.f0d = 0, this.g0d = "", this.C0d =
+            "", this.p0d = 0, this.v0d = 0, this.y0d = 0, this.S0d = 0, this.hQu = new Map, this.lQu =
+            new ItemInspectEffectCenter_1.ItemInspectEffectCenter, this.CloseSkipConfirmBox = !1, this
+            .OpenRangeDebug = !1, this.OriginItemActor = void 0, this.DarkStageActor = void 0, this
+            .DarkStageMaterial = void 0, this.DarkStageBlendTimer = void 0, this.CurItemId = 0, this
+            .ResettingItem = !1, this.OnResetItemRotationFinish = void 0, this.FocusRotating = !1, this
+            .OnFocusRotationFinish = void 0, this.FocusTargetQuat = Quat_1.Quat.Create(), this
+            .FocusRotationSpeed = 5, this.FocusRotationSpeedCurve = void 0, this.FocusRotationElapsedTime = 0,
+            this.InputDirect = Vector2D_1.Vector2D.Create(), this.TempRotator = Rotator_1.Rotator.Create(), this
+            .TempRotator2 = Rotator_1.Rotator.Create(), this.TargetQuat = Quat_1.Quat.Create(), this.TempQuat =
+            Quat_1.Quat.Create(), this.TempVector = Vector_1.Vector.Create(), this.VisiblePoints = [], this
+            .VisiblePointsPool = [], this._Qu = !1, this.uQu = !1, this.cQu = void 0, this.dQu = void 0, this
+            .mQu = void 0, this.lmd = 0, this._md = 0, this.FMd = void 0, this.Mon = void 0, this.lzu = void 0
     }
     OnInit() {
         return this.hQu.set(0, "AstrologyItemInspectView"), this.lQu.Init(), !0
     }
     InitGlobalConfig(t) {
-        this.d0d = t.输入速度限制, this.m0d = t.平滑插值旋转速度, this.f0d = t.重置旋转速度, this.g0d = t.压暗网格体.ToAssetPathName(), this.C0d = t.压暗材质.ToAssetPathName(), this.p0d = t.压暗屏幕深度, this.v0d = t.压暗不透明度, this.y0d = t.压暗过渡时间, this.S0d = t.压暗过渡间隔, this.c0d = !0
+        this.d0d = t.输入速度限制, this.m0d = t.平滑插值旋转速度, this.f0d = t.重置旋转速度, this.g0d = t.压暗网格体.ToAssetPathName(),
+            this.C0d = t.压暗材质.ToAssetPathName(), this.p0d = t.压暗屏幕深度, this.v0d = t.压暗不透明度, this.y0d = t.压暗过渡时间,
+            this.S0d = t.压暗过渡间隔, this.c0d = !0
     }
     IsInitGlobalConfig() {
         return this.c0d
@@ -51,10 +65,19 @@ class ItemInspectModel extends ModelBase_1.ModelBase {
         return this.S0d
     }
     InitData(t, i, e, s, h, r, o) {
-        this.dQu = this.hQu.get(t), this.lmd = i, this._md = i * GAME_PAD_SENSITIVITY, this.cQu = e, this.mQu = s, this.FMd = h, this.Mon = r, this.lzu = o
+        this.dQu = this.hQu.get(t), this.lmd = i, this._md = i * GAME_PAD_SENSITIVITY, this.cQu = e, this.mQu =
+            s, this.FMd = h, this.Mon = r, this.lzu = o
     }
     ClearData() {
-        this.CurItemId = 0, this.InputDirect.Reset(), this.lQu.ClearEffects(), this.VisiblePoints.length = 0, this.VisiblePointsPool.length = 0, this._Qu = !1, this.uQu = !1, this.cQu = void 0, this.dQu = void 0, this.mQu = void 0, this.FMd = void 0, this.Mon = void 0, this.lmd = 0, this._md = 0, this.lzu = void 0, this.ResettingItem = !1, this.OnResetItemRotationFinish = void 0, this.FocusRotating = !1, this.OnFocusRotationFinish = void 0, this.FocusRotationSpeedCurve = void 0, this.FocusRotationElapsedTime = 0, this.OriginItemActor = void 0, this.DarkStageActor?.IsValid() && ActorSystem_1.ActorSystem.Put("ItemInspect Clear", this.DarkStageActor), this.DarkStageActor = void 0, this.DarkStageMaterial = void 0, this.DarkStageBlendTimer?.Remove(), this.DarkStageBlendTimer = void 0
+        this.CurItemId = 0, this.InputDirect.Reset(), this.lQu.ClearEffects(), this.VisiblePoints.length = 0,
+            this.VisiblePointsPool.length = 0, this._Qu = !1, this.uQu = !1, this.cQu = void 0, this.dQu =
+            void 0, this.mQu = void 0, this.FMd = void 0, this.Mon = void 0, this.lmd = 0, this._md = 0, this
+            .lzu = void 0, this.ResettingItem = !1, this.OnResetItemRotationFinish = void 0, this
+            .FocusRotating = !1, this.OnFocusRotationFinish = void 0, this.FocusRotationSpeedCurve = void 0,
+            this.FocusRotationElapsedTime = 0, this.OriginItemActor = void 0, this.DarkStageActor?.IsValid() &&
+            ActorSystem_1.ActorSystem.Put("ItemInspect Clear", this.DarkStageActor), this.DarkStageActor =
+            void 0, this.DarkStageMaterial = void 0, this.DarkStageBlendTimer?.Remove(), this
+            .DarkStageBlendTimer = void 0
     }
     LoadPrefabReady() {
         this._Qu = !0

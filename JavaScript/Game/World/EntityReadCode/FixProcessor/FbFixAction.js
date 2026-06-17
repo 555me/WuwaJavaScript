@@ -7,7 +7,8 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbFixAction {
     constructor(i) {
-        this.FbDataInternal = i, this.nZh = !1, this.sZh = void 0, this.f_h = !1, this.X6o = void 0, this.aZh = !1, this.hZh = void 0, this.lZh = !1, this._Zh = !1
+        this.FbDataInternal = i, this.nZh = !1, this.sZh = void 0, this.f_h = !1, this.X6o = void 0, this.aZh = !1,
+            this.hZh = void 0, this.lZh = !1, this._Zh = !1
     }
     static Create(i) {
         if (i) return new FbFixAction(i)
@@ -16,7 +17,8 @@ class FbFixAction {
         return this.nZh || (this.nZh = !0, this.sZh = this.FbDataInternal.timing()), this.sZh
     }
     get Condition() {
-        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition())), this.X6o
+        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .condition())), this.X6o
     }
     get ThenActions() {
         if (!this.aZh) {

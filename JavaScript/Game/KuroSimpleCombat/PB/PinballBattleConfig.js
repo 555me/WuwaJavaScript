@@ -14,7 +14,8 @@ const PinballAttrAll_1 = require("../../../Core/Define/ConfigQuery/PinballAttrAl
     PinballEntityTestByMapId_1 = require("../../../Core/Define/ConfigQuery/PinballEntityTestByMapId"),
     PinballMonsterAttrAll_1 = require("../../../Core/Define/ConfigQuery/PinballMonsterAttrAll"),
     PinballRoleConfigById_1 = require("../../../Core/Define/ConfigQuery/PinballRoleConfigById"),
-    PinballRoleLevelConfigByGroupIdAndLevel_1 = require("../../../Core/Define/ConfigQuery/PinballRoleLevelConfigByGroupIdAndLevel"),
+    PinballRoleLevelConfigByGroupIdAndLevel_1 = require(
+        "../../../Core/Define/ConfigQuery/PinballRoleLevelConfigByGroupIdAndLevel"),
     PinballRoleLevelConfigById_1 = require("../../../Core/Define/ConfigQuery/PinballRoleLevelConfigById"),
     PinballWeaponAttrById_1 = require("../../../Core/Define/ConfigQuery/PinballWeaponAttrById"),
     PinballWeaponConfigById_1 = require("../../../Core/Define/ConfigQuery/PinballWeaponConfigById"),
@@ -65,7 +66,8 @@ class PinballBattleConfig extends ConfigBase_1.ConfigBase {
         return PinballRoleConfigById_1.configPinballRoleConfigById.GetConfig(e)
     }
     GetLevelConfig(e, n) {
-        return PinballRoleLevelConfigByGroupIdAndLevel_1.configPinballRoleLevelConfigByGroupIdAndLevel.GetConfig(e, n)
+        return PinballRoleLevelConfigByGroupIdAndLevel_1.configPinballRoleLevelConfigByGroupIdAndLevel
+            .GetConfig(e, n)
     }
     GetRoleLevelConfig(e) {
         return PinballRoleLevelConfigById_1.configPinballRoleLevelConfigById.GetConfig(e)

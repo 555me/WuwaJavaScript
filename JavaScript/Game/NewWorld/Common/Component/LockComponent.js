@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, o, i) {
+var __decorate = this && this.__decorate || function (t, e, o, i) {
     var s, r = arguments.length,
         n = r < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, o) : i;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, o, i);
     else
-        for (var c = t.length - 1; 0 <= c; c--)(s = t[c]) && (n = (r < 3 ? s(n) : 3 < r ? s(e, o, n) : s(e, o)) || n);
+        for (var c = t.length - 1; 0 <= c; c--)(s = t[c]) && (n = (r < 3 ? s(n) : 3 < r ? s(e, o, n) : s(e, o)) ||
+            n);
     return 3 < r && n && Object.defineProperty(e, o, n), n
 };
 Object.defineProperty(exports, "__esModule", {
@@ -40,5 +41,6 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
         this.onn = t, this.inn.ChangeLocalLevelTag(this.onn, e)
     }
 };
-LockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(117)], LockComponent), exports.LockComponent = LockComponent;
+LockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(117)], LockComponent), exports.LockComponent =
+    LockComponent;
 //# sourceMappingURL=LockComponent.js.map

@@ -11,7 +11,8 @@ class DicIntStringArray {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsDicIntStringArray(t, r) {
-        return (r || new DicIntStringArray).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new DicIntStringArray)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     key() {
         var t = this.J7.__offset(this.z7, 4);
@@ -19,7 +20,8 @@ class DicIntStringArray {
     }
     value(t) {
         var r = this.J7.__offset(this.z7, 6);
-        return r ? (t || new StringArray_1.StringArray).__init(this.J7.__indirect(this.z7 + r), this.J7) : null
+        return r ? (t || new StringArray_1.StringArray)
+            .__init(this.J7.__indirect(this.z7 + r), this.J7) : null
     }
 }
 exports.DicIntStringArray = DicIntStringArray;

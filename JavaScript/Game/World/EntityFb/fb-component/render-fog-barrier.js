@@ -13,10 +13,12 @@ class RenderFogBarrier {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsRenderFogBarrier(t, e) {
-        return (e || new RenderFogBarrier).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new RenderFogBarrier)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRenderFogBarrier(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RenderFogBarrier).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new RenderFogBarrier)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -32,15 +34,18 @@ class RenderFogBarrier {
     }
     center(t) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     size(t) {
         var e = this.bb.__offset(this.bb_pos, 12);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     rotator(t) {
         var e = this.bb.__offset(this.bb_pos, 14);
-        return e ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     static startRenderFogBarrier(t) {
         t.startObject(6)

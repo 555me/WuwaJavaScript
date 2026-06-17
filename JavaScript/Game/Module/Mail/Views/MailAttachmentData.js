@@ -6,7 +6,8 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ScrollViewDataBase_1 = require("../../Util/ScrollView/ScrollViewDataBase");
 class MailAttachmentData extends ScrollViewDataBase_1.ScrollViewDataBase {
     constructor(t, e, a) {
-        super(), this.ETt = t, this.t6 = e, this.Wyi = a, this.Lo = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt)
+        super(), this.ETt = t, this.t6 = e, this.Wyi = a, this.Lo = ConfigManager_1.ConfigManager
+            .InventoryConfig.GetItemConfigData(this.ETt)
     }
     GetItemId() {
         return this.ETt

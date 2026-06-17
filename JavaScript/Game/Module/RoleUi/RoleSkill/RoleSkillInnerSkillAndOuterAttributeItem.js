@@ -18,11 +18,13 @@ class RoleSkillInnerSkillAndOuterAttributeItem extends RoleSkillChainItem_1.Role
     }
     OnStart() {
         var e = new RoleSkillInnerSkillItem_1.RoleSkillInnerSkillItem;
-        e.SetSkillBranchEnable(this.IsSkillBranchEnable), e.CreateThenShowByActor(this.GetItem(0).GetOwner()), this.SkillNodeItemList.push(e);
+        e.SetSkillBranchEnable(this.IsSkillBranchEnable), e.CreateThenShowByActor(this.GetItem(0)
+            .GetOwner()), this.SkillNodeItemList.push(e);
         for (const r of [1, 2]) {
             var t = this.GetItem(r),
                 l = new RoleSkillOuterAttributeSkillItem_1.RoleSkillOuterAttributeSkillItem;
-            l.SetSkillBranchEnable(this.IsSkillBranchEnable), l.CreateThenShowByActor(t.GetOwner()), this.SkillNodeItemList.push(l)
+            l.SetSkillBranchEnable(this.IsSkillBranchEnable), l.CreateThenShowByActor(t.GetOwner()), this
+                .SkillNodeItemList.push(l)
         }
         for (const n of [3, 4]) {
             var i = this.GetItem(n);

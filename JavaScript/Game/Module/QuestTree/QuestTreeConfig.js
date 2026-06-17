@@ -51,7 +51,8 @@ class QuestTreeConfig extends ConfigBase_1.ConfigBase {
         return CommonParamById_1.configCommonParamById.GetFloatConfig("QuestTreeScrollingScaleDelta") ?? .01
     }
     GetCustomGotoConfigByQuestIdAndType(e, r) {
-        return this.w9m.get(e)?.get(r)
+        return this.w9m.get(e)
+            ?.get(r)
     }
     GetAllCustomGotoConfig() {
         return QuestTreeCustomJumpConfigAll_1.configQuestTreeCustomJumpConfigAll.GetConfigList() ?? []

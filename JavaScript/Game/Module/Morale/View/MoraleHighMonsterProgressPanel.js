@@ -21,8 +21,10 @@ class MoraleHighMonsterProgressPanel extends UiPanelBase_1.UiPanelBase {
     OnBeforeShow() {}
     OnBeforeDestroy() {}
     UpdateProgress(e) {
-        e = (e ?? ModelManager_1.ModelManager.MoraleModel.GetAllHighMonsterProgress()) + "/" + ModelManager_1.ModelManager.MoraleModel.GetAllHighMonsterTotal();
-        this.GetText(0)?.SetText(e)
+        e = (e ?? ModelManager_1.ModelManager.MoraleModel.GetAllHighMonsterProgress()) + "/" + ModelManager_1
+            .ModelManager.MoraleModel.GetAllHighMonsterTotal();
+        this.GetText(0)
+            ?.SetText(e)
     }
 }
 exports.MoraleHighMonsterProgressPanel = MoraleHighMonsterProgressPanel;

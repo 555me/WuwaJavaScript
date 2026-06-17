@@ -27,9 +27,14 @@ class WorldMapNoteItemNew extends GridProxyAbstract_1.GridProxyAbstract {
         this.DNl = t;
         var s = this.GetSprite(0);
         this.SetSpriteByPath(t.IconRes, s, !0);
-        this.GetText(1).ShowTextNew(t.DescId);
+        this.GetText(1)
+            .ShowTextNew(t.DescId);
         s = t.NoteStyle;
-        this.GetItem(3).SetUIActive(0 === s), this.GetItem(6).SetUIActive(0 === s), this.GetItem(4).SetUIActive(1 === s), this.GetItem(5).SetUIActive(1 === s)
+        this.GetItem(3)
+            .SetUIActive(0 === s), this.GetItem(6)
+            .SetUIActive(0 === s), this.GetItem(4)
+            .SetUIActive(1 === s), this.GetItem(5)
+            .SetUIActive(1 === s)
     }
 }
 exports.WorldMapNoteItemNew = WorldMapNoteItemNew;

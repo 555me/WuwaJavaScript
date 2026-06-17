@@ -22,10 +22,12 @@ class PunishReportMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
         return new PunishReportMarkItemView_1.PunishReportMarkItemView(this)
     }
     OnInitialize() {
-        super.OnInitialize(), this.yn_(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnReceivePlayerVar, this.bir)
+        super.OnInitialize(), this.yn_(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .OnReceivePlayerVar, this.bir)
     }
     OnDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReceivePlayerVar, this.bir), super.OnDestroy()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReceivePlayerVar, this.bir), super
+            .OnDestroy()
     }
     GetPunishMarkState() {
         this.nlh || (this.nlh = this.GetPunishReportTarget());
@@ -38,7 +40,8 @@ class PunishReportMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     }
     yn_() {
         var e = this.GetPunishMarkState();
-        this.MarkItemEntity.GetComponent(10).GamePlayState = 1 === e ? 2 : 0
+        this.MarkItemEntity.GetComponent(10)
+            .GamePlayState = 1 === e ? 2 : 0
     }
     CanGetReward() {
         let e = 0;
@@ -56,11 +59,15 @@ class PunishReportMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
             r = ConfigManager_1.ConfigManager.WorldMapConfig.GetPunishReportConfig(t);
         if (void 0 === r) MapLogger_1.MapLogger.ErrorOnce(t, 63, "[地图系统]->讨伐报告标记获取配置失败", ["levelPlayId", t]);
         else {
-            for (const s of [ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(r.Cond1Key), ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(r.Cond2ey), ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(r.Cond3Key)]) s ? e.States.push(1) : e.States.push(0);
+            for (const s of [ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(r.Cond1Key),
+                    ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(r.Cond2ey), ModelManager_1
+                    .ModelManager.WorldModel.GetWorldStateGeneric(r.Cond3Key)
+                ]) s ? e.States.push(1) : e.States.push(0);
             var t = r.CondDescription1,
                 i = r.CondDescription2,
                 n = r.CondDescription3,
-                t = (e.ConditionTxtIds.push(t), e.ConditionTxtIds.push(i), e.ConditionTxtIds.push(n), ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(r.GetBoxKey) ?? 0);
+                t = (e.ConditionTxtIds.push(t), e.ConditionTxtIds.push(i), e.ConditionTxtIds.push(n),
+                    ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(r.GetBoxKey) ?? 0);
             e.GetBoxNum = t
         }
         return e

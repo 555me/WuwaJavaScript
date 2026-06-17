@@ -11,10 +11,12 @@ class InitNpcPerformState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsInitNpcPerformState(t, e) {
-        return (e || new InitNpcPerformState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new InitNpcPerformState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsInitNpcPerformState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new InitNpcPerformState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new InitNpcPerformState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class InitNpcPerformState {
         return t.endObject()
     }
     static createInitNpcPerformState(t, e, r) {
-        return InitNpcPerformState.startInitNpcPerformState(t), InitNpcPerformState.addType(t, e), InitNpcPerformState.addState(t, r), InitNpcPerformState.endInitNpcPerformState(t)
+        return InitNpcPerformState.startInitNpcPerformState(t), InitNpcPerformState.addType(t, e),
+            InitNpcPerformState.addState(t, r), InitNpcPerformState.endInitNpcPerformState(t)
     }
 }
 exports.InitNpcPerformState = InitNpcPerformState;

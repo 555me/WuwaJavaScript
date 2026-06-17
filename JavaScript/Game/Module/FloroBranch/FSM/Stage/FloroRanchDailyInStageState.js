@@ -21,7 +21,10 @@ const Log_1 = require("../../../../../Core/Common/Log"),
 class FloroRanchDailyInStageState extends FloroRanchStateBase_1.FloroRanchStateBase {
     constructor() {
         super(...arguments), this.P2i = [], this.dlh = void 0, this.nCu = (a, e) => {
-            this.dlh ? this.dlh.TaskId !== a ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "OnTaskFinish 任务id不匹配") : (this.P2i.shift(), this.dlh = void 0, e && e(), this.g_u()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "OnTaskFinish 当前任务不存在")
+            this.dlh ? this.dlh.TaskId !== a ? Log_1.Log.CheckError() && Log_1.Log.Error(
+                "FloroRanchGamePlay", 78, "OnTaskFinish 任务id不匹配") : (this.P2i.shift(), this.dlh =
+                void 0, e && e(), this.g_u()) : Log_1.Log.CheckError() && Log_1.Log.Error(
+                "FloroRanchGamePlay", 78, "OnTaskFinish 当前任务不存在")
         }, this.f_u = a => {
             this.coc(a), this.g_u()
         }, this.lqu = a => {
@@ -33,7 +36,8 @@ class FloroRanchDailyInStageState extends FloroRanchStateBase_1.FloroRanchStateB
         this.coc(a), this.g_u()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, this.f_u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFloroRanchInsertTask, this.lqu)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, this.f_u),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFloroRanchInsertTask, this.lqu)
     }
     coc(a) {
         for (const t of a) {
@@ -47,14 +51,17 @@ class FloroRanchDailyInStageState extends FloroRanchStateBase_1.FloroRanchStateB
             var t = this.mZ(o);
             e.push(t)
         }
-        this.P2i.unshift(...e), 0 < e.length && (this.dlh && !this.dlh.IsPause && this.dlh.Pause(), this.dlh = void 0)
+        this.P2i.unshift(...e), 0 < e.length && (this.dlh && !this.dlh.IsPause && this.dlh.Pause(), this.dlh =
+            void 0)
     }
     g_u() {
         var a;
-        this.IsActive && !this.dlh && (a = this.P2i.length, this.dlh = 0 < a ? this.P2i[0] : void 0, this.dlh ? this.dlh.IsPause ? this.dlh.Resume() : this.dlh.IsExecuting || this.dlh.Execute() : this.qyu())
+        this.IsActive && !this.dlh && (a = this.P2i.length, this.dlh = 0 < a ? this.P2i[0] : void 0, this.dlh ?
+            this.dlh.IsPause ? this.dlh.Resume() : this.dlh.IsExecuting || this.dlh.Execute() : this.qyu())
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, this.f_u), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFloroRanchInsertTask, this.lqu)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, this.f_u),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFloroRanchInsertTask, this.lqu)
     }
     OnExit() {
         this.dlh && (this.dlh.ForceFinish(), this.dlh = void 0)

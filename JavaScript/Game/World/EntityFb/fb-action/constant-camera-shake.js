@@ -11,10 +11,12 @@ class ConstantCameraShake {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsConstantCameraShake(t, a) {
-        return (a || new ConstantCameraShake).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new ConstantCameraShake)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsConstantCameraShake(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ConstantCameraShake).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new ConstantCameraShake)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class ConstantCameraShake {
         return t.endObject()
     }
     static createConstantCameraShake(t, a) {
-        return ConstantCameraShake.startConstantCameraShake(t), ConstantCameraShake.addType(t, a), ConstantCameraShake.endConstantCameraShake(t)
+        return ConstantCameraShake.startConstantCameraShake(t), ConstantCameraShake.addType(t, a),
+            ConstantCameraShake.endConstantCameraShake(t)
     }
 }
 exports.ConstantCameraShake = ConstantCameraShake;

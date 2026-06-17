@@ -11,11 +11,12 @@ const UE = require("ue"),
     SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager");
 class HonamiStoryLimitTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.OnClickToGet = i => {}, this.T8e = void 0, this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.nIu = () => {
-            SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.JumpId)
-        }, this.sIu = () => {
-            this.OnClickToGet?.(this.Pe.Id)
-        }
+        super(...arguments), this.Pe = void 0, this.OnClickToGet = i => {}, this.T8e = void 0, this.rOe = () =>
+            new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.nIu = () => {
+                SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Pe.JumpId)
+            }, this.sIu = () => {
+                this.OnClickToGet?.(this.Pe.Id)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,7 +44,13 @@ class HonamiStoryLimitTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
             }), 2 === i.Status),
             s = 0 === i.Status,
             o = 1 === i.Status;
-        this.GetItem(7).SetUIActive(s), this.GetItem(3).SetUIActive(r), this.GetText(2).SetUIActive(o && 0 === i.JumpId), this.GetButton(1).RootUIComp.SetUIActive(s), this.GetButton(0).RootUIComp.SetUIActive(o && 0 < i.JumpId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.TaskName, i.Current, i.Target)
+        this.GetItem(7)
+            .SetUIActive(s), this.GetItem(3)
+            .SetUIActive(r), this.GetText(2)
+            .SetUIActive(o && 0 === i.JumpId), this.GetButton(1)
+            .RootUIComp.SetUIActive(s), this.GetButton(0)
+            .RootUIComp.SetUIActive(o && 0 < i.JumpId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i
+                .TaskName, i.Current, i.Target)
     }
 }
 exports.HonamiStoryLimitTaskItem = HonamiStoryLimitTaskItem;

@@ -9,7 +9,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     SubLevel_1 = require("../Controller/SubLevelAssistant/SubLevel");
 class SubLevelModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.SW_ = new Map, this.da = new Map, this.MW_ = new Map, this.yMm = !1, this.SMm = !1
+        super(...arguments), this.SW_ = new Map, this.da = new Map, this.MW_ = new Map, this.yMm = !1, this
+            .SMm = !1
     }
     OnLeaveLevel() {
         var e, t, l = new Array;
@@ -40,11 +41,13 @@ class SubLevelModel extends ModelBase_1.ModelBase {
         return this.MW_
     }
     AddPreloadSubLevel(e) {
-        if (this.SW_.has(e)) Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[GameModeModel.AddPreloadSubLevel] 重复添加预加载的Level，因为存在于this.PreloadLevelMap中", ["Path", e]);
+        if (this.SW_.has(e)) Log_1.Log.CheckError() && Log_1.Log.Error("World", 3,
+            "[GameModeModel.AddPreloadSubLevel] 重复添加预加载的Level，因为存在于this.PreloadLevelMap中", ["Path", e]);
         else {
             var t;
             if (!this.da.has(e)) return t = new SubLevel_1.SubLevel(e, !1), this.SW_.set(e, t), t;
-            Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[GameModeModel.AddPreloadSubLevel] 重复添加预加载Level，因为存在于SubLevelMap中", ["Path", e])
+            Log_1.Log.CheckError() && Log_1.Log.Error("World", 3,
+                "[GameModeModel.AddPreloadSubLevel] 重复添加预加载Level，因为存在于SubLevelMap中", ["Path", e])
         }
     }
     RemovePreloadSubLevel(e) {
@@ -62,25 +65,40 @@ class SubLevelModel extends ModelBase_1.ModelBase {
     }
     AddSubLevel(e, t) {
         if (!this.da.has(e)) return t = new SubLevel_1.SubLevel(e, t), this.da.set(e, t), t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[GameModeModel.AddSubLevel] 重复添加子关卡。", ["Path", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[GameModeModel.AddSubLevel] 重复添加子关卡。", ["Path",
+            e])
     }
     async RemoveSubLevel(e, t = !1) {
         let l = void 0;
-        if (this.da.has(e) ? (l = this.da.get(e), this.da.delete(e)) : this.SW_.has(e) && (l = this.SW_.get(e), this.SW_.delete(e)), !l) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 3, "[GameModeModel.RemoveSubLevel]不存在子关卡，删除子关卡失败。", ["Path", e]), !1;
+        if (this.da.has(e) ? (l = this.da.get(e), this.da.delete(e)) : this.SW_.has(e) && (l = this.SW_.get(e),
+                this.SW_.delete(e)), !l) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 3,
+            "[GameModeModel.RemoveSubLevel]不存在子关卡，删除子关卡失败。", ["Path", e]), !1;
         if (3 === l.LoadState) return !1;
         let r = 0;
         var o = FNameUtil_1.FNameUtil.GetDynamicFName(e),
             s = this.MW_.size;
         let i = !1;
         var a, u = l.LoadState;
-        return t ? 1 === l.LoadState ? l.UnLoadPromise.SetResult(!0) : 2 === l.LoadState ? (r = GlobalData_1.GlobalData.GameInstance.场景加载通知器.UnloadStreamLevel(o, !0), l.UnLoadLinkId = r, this.AddUnloadSubLevel(e, l)) : (l.LoadPromise.SetResult(!1), l.UnLoadPromise.SetResult(!0)) : 1 === l.LoadState ? ((a = this.GetUnloadSubLevel(e)) && (a.UnLoadPromise?.SetResult(!0), i = !0), this.AddUnloadSubLevel(e, l)) : 2 === l.LoadState ? (r = GlobalData_1.GlobalData.GameInstance.场景加载通知器.UnloadStreamLevel(o, !0), l.UnLoadLinkId = r, this.AddUnloadSubLevel(e, l)) : (l.LoadPromise.SetResult(!1), l.UnLoadPromise.SetResult(!0)), l.LoadState = 3, l.Dispose(), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "切换子关卡:卸载子关卡。", ["Path", e], ["LinkId", r], ["需要释放数量(前)", s], ["需要释放数量(后)", this.MW_.size], ["loadType", u], ["foreceRemove", t], ["isInUnloadLevel", i]), l.UnLoadPromise.Promise
+        return t ? 1 === l.LoadState ? l.UnLoadPromise.SetResult(!0) : 2 === l.LoadState ? (r = GlobalData_1
+                .GlobalData.GameInstance.场景加载通知器.UnloadStreamLevel(o, !0), l.UnLoadLinkId = r, this
+                .AddUnloadSubLevel(e, l)) : (l.LoadPromise.SetResult(!1), l.UnLoadPromise.SetResult(!0)) : 1 ===
+            l.LoadState ? ((a = this.GetUnloadSubLevel(e)) && (a.UnLoadPromise?.SetResult(!0), i = !0), this
+                .AddUnloadSubLevel(e, l)) : 2 === l.LoadState ? (r = GlobalData_1.GlobalData.GameInstance
+                .场景加载通知器.UnloadStreamLevel(o, !0), l.UnLoadLinkId = r, this.AddUnloadSubLevel(e, l)) : (l
+                .LoadPromise.SetResult(!1), l.UnLoadPromise.SetResult(!0)), l.LoadState = 3, l.Dispose(), Log_1
+            .Log.CheckInfo() && Log_1.Log.Info("World", 3, "切换子关卡:卸载子关卡。", ["Path", e], ["LinkId", r], [
+                "需要释放数量(前)", s
+            ], ["需要释放数量(后)", this.MW_.size], ["loadType", u], ["foreceRemove", t], ["isInUnloadLevel", i]), l
+            .UnLoadPromise.Promise
     }
     MovePreloadSubLevelToSubLevel(e) {
         var t = this.GetPreloadSubLevel(e);
         t && (this.RemovePreloadSubLevel(e), this.Rnc(t))
     }
     Rnc(e) {
-        return this.da.has(e.Path) ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[GameModeModel.AddSubLevelInstance] 重复添加子关卡。", ["Path", e.Path]), !1) : (this.da.set(e.Path, e), !0)
+        return this.da.has(e.Path) ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3,
+            "[GameModeModel.AddSubLevelInstance] 重复添加子关卡。", ["Path", e.Path]), !1) : (this.da.set(e.Path,
+            e), !0)
     }
     GetUnloadSubLevel(e) {
         return this.MW_.get(e)

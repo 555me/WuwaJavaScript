@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbFixedDateTime = void 0;
 class FbFixedDateTime {
     constructor(t) {
-        this.FbDataInternal = t, this.ZDh = !1, this.eBh = 0, this.tBh = !1, this.iBh = 0, this.rBh = !1, this.oBh = 0
+        this.FbDataInternal = t, this.ZDh = !1, this.eBh = 0, this.tBh = !1, this.iBh = 0, this.rBh = !1, this.oBh =
+            0
     }
     static Create(t) {
         if (t) return new FbFixedDateTime(t)

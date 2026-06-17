@@ -17,12 +17,14 @@ class UiCameraTargetTypeUiSceneFormationRole extends UiCameraTargetTypeBase_1.Ui
                 a = e.RoleConfigId,
                 e = e.RoleSkinId,
                 a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a);
-            if (a) return e <= 0 ? a.RoleBody : ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(e).GetRoleBody()
+            if (a) return e <= 0 ? a.RoleBody : ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(e)
+                .GetRoleBody()
         }
     }
     GetTargetSkeletalMesh(e) {
         var a = UiSceneManager_1.UiSceneManager.GetCurrentSelectFormationRoleActor();
-        if (a) return (a.Model?.CheckGetComponent(1))?.MainMeshComponent
+        if (a) return (a.Model?.CheckGetComponent(1))
+            ?.MainMeshComponent
     }
 }
 exports.UiCameraTargetTypeUiSceneFormationRole = UiCameraTargetTypeUiSceneFormationRole;

@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.RouletteComponentMainFunction = exports.RouletteComponentMainExplore = exports.RouletteComponentMain = void 0;
+        value: !0
+    }), exports.RouletteComponentMainFunction = exports.RouletteComponentMainExplore = exports.RouletteComponentMain =
+    void 0;
 const AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
     Info_1 = require("../../../../Core/Common/Info"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
@@ -18,17 +19,26 @@ class RouletteComponentMain extends RouletteComponent_1.RouletteComponentBase {
     }
     OnStart() {
         var e;
-        super.OnStart(), Info_1.Info.IsInGamepad() && (e = ModelManager_1.ModelManager.RouletteModel.GetRouletteSelectConfig(), this.hIa = 1 === e)
+        super.OnStart(), Info_1.Info.IsInGamepad() && (e = ModelManager_1.ModelManager.RouletteModel
+            .GetRouletteSelectConfig(), this.hIa = 1 === e)
     }
     GamepadReturnEmptyGrid() {
         var e, t, o;
-        this.CurrentEquipGridIndex !== this.CurrentGridIndex && (e = this.RouletteGridList[this.CurrentEquipGridIndex], 0 === (o = (t = this.RouletteGridList[this.CurrentGridIndex]).Data).State ? (RouletteGridForbiddenSettings_1.RouletteGridForbiddenSettings.TipsForbiddenState(o.GridType, o.Id), this.CurrentGridIndex = -1) : 0 === o.Id && 2 !== o.GridType || (e?.SetGridEquipped(!1), t?.SetGridEquipped(!0), this.CurrentEquipGridIndex = this.CurrentGridIndex, this.OnEmitCurrentGridSelectOn(), this.CloseRouletteMain())), this.IsEmptyChoose = !0
+        this.CurrentEquipGridIndex !== this.CurrentGridIndex && (e = this.RouletteGridList[this
+                    .CurrentEquipGridIndex], 0 === (o = (t = this.RouletteGridList[this.CurrentGridIndex])
+                    .Data)
+                .State ? (RouletteGridForbiddenSettings_1.RouletteGridForbiddenSettings.TipsForbiddenState(o
+                    .GridType, o.Id), this.CurrentGridIndex = -1) : 0 === o.Id && 2 !== o.GridType || (e
+                    ?.SetGridEquipped(!1), t?.SetGridEquipped(!0), this.CurrentEquipGridIndex = this
+                    .CurrentGridIndex, this.OnEmitCurrentGridSelectOn(), this.CloseRouletteMain())), this
+            .IsEmptyChoose = !0
     }
     TryEmitCurrentGridSelectOn() {
         this.hIa && this.OnEmitCurrentGridSelectOn()
     }
     OnEmitCurrentGridSelectOn() {
-        this.bll || (this.bll = !0, this.GetCurrentGrid()?.SelectOnGrid(!0))
+        this.bll || (this.bll = !0, this.GetCurrentGrid()
+            ?.SelectOnGrid(!0))
     }
     IsCurrentEquippedId(e) {
         switch (e.GridType) {
@@ -45,17 +55,21 @@ class RouletteComponentMain extends RouletteComponent_1.RouletteComponentBase {
         return this.ViewProxy.GetRouletteGridId(e, t)
     }
     SetCurrentToggleState(e) {
-        this.GetCurrentGrid()?.SetGridToggleState(e), e && AudioSystem_1.AudioSystem.PostEvent("play_ui_float_spl_roulette")
+        this.GetCurrentGrid()
+            ?.SetGridToggleState(e), e && AudioSystem_1.AudioSystem.PostEvent("play_ui_float_spl_roulette")
     }
     RefreshCurrentShowName() {
         var e = Info_1.Info.IsInTouch(),
-            t = this.GetCurrentGrid()?.Data?.Name;
-        t ? (this.SetNameVisible(!0), this.RefreshName(t)) : (this.SetNameVisible(e), e && this.RefreshName(RouletteDefine_1.ROULETTE_TEXT_EMPTY))
+            t = this.GetCurrentGrid()
+            ?.Data?.Name;
+        t ? (this.SetNameVisible(!0), this.RefreshName(t)) : (this.SetNameVisible(e), e && this.RefreshName(
+            RouletteDefine_1.ROULETTE_TEXT_EMPTY))
     }
     RefreshTips() {
         var e = Info_1.Info.IsInTouch(),
             t = this.IsEmptyChoose,
-            o = 1 !== this.GetCurrentGrid()?.Data.State,
+            o = 1 !== this.GetCurrentGrid()
+            ?.Data.State,
             t = this.GetRefreshTips(t || o);
         this.RefreshTipsByText(t, !e), this.ViewProxy.RefreshTips()
     }
@@ -79,13 +93,22 @@ class RouletteComponentMainExplore extends(exports.RouletteComponentMain = Roule
     }
     GetRefreshTips(e) {
         let t = void 0;
-        return Info_1.Info.IsInTouch() ? t = e ? "Text_ProbeToolFunctionNotice3_Text" : "Text_ExploreToolsSwitchMobile_Text" : Info_1.Info.IsInKeyBoard() ? t = e ? void 0 : 0 === this.GetCurrentGrid()?.Data.UseType ? "Text_ExploreToolsSwitchPC_Text" : "Text_ExploreToolsSwitchPC_Text02" : Info_1.Info.IsInGamepad() && (e = 1 !== this.GetCurrentGrid()?.Data.State, void 0 !== this.CurrentGridIndex) && -1 !== this.CurrentGridIndex && !e && (t = 0 === this.GetCurrentGrid()?.Data.UseType ? "Text_ExploreToolsSwitchPC_Text" : "Text_ExploreToolsSwitchPC_Text02"), this.SetTipsActive(void 0 !== t), t
+        return Info_1.Info.IsInTouch() ? t = e ? "Text_ProbeToolFunctionNotice3_Text" :
+            "Text_ExploreToolsSwitchMobile_Text" : Info_1.Info.IsInKeyBoard() ? t = e ? void 0 : 0 === this
+            .GetCurrentGrid()
+            ?.Data.UseType ? "Text_ExploreToolsSwitchPC_Text" : "Text_ExploreToolsSwitchPC_Text02" : Info_1.Info
+            .IsInGamepad() && (e = 1 !== this.GetCurrentGrid()
+                ?.Data.State, void 0 !== this.CurrentGridIndex) && -1 !== this.CurrentGridIndex && !e && (t = 0 ===
+                this.GetCurrentGrid()
+                ?.Data.UseType ? "Text_ExploreToolsSwitchPC_Text" : "Text_ExploreToolsSwitchPC_Text02"), this
+            .SetTipsActive(void 0 !== t), t
     }
 }
 exports.RouletteComponentMainExplore = RouletteComponentMainExplore;
 class RouletteComponentMainFunction extends RouletteComponentMain {
     GetRouletteInfoMap() {
-        return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(1).GetRouletteDataMap()
+        return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(1)
+            .GetRouletteDataMap()
     }
     JudgeGridStateByData(e, t) {
         var o = void 0 !== e && 0 !== e,

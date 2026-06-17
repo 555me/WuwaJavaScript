@@ -11,13 +11,15 @@ class CardCommonComponent extends CardComponentBase_1.CardComponentBase {
         }
     }
     OnStart() {
-        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence.BindOnEndSequenceEvent(this.Nno)
+        this.Sequence = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Sequence
+            .BindOnEndSequenceEvent(this.Nno)
     }
     OnDestroy() {
         this.Sequence.Clear()
     }
     SetComponentActive(e) {
-        this.Sequence.StopPrevSequence(!1, !0), e ? (this.SetActive(!0), this.Sequence.PlaySequencePurely("Start")) : this.Sequence.PlaySequencePurely("Close")
+        this.Sequence.StopPrevSequence(!1, !0), e ? (this.SetActive(!0), this.Sequence.PlaySequencePurely(
+            "Start")) : this.Sequence.PlaySequencePurely("Close")
     }
     SetComponentDisActiveWithoutSequence() {
         this.SetActive(!1)

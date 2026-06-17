@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FarmGoldConfig = void 0;
 const CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
     FarmGoldActivityAll_1 = require("../../../../../Core/Define/ConfigQuery/FarmGoldActivityAll"),
-    FarmGoldActivityByActivityIdAndInstanceId_1 = require("../../../../../Core/Define/ConfigQuery/FarmGoldActivityByActivityIdAndInstanceId"),
+    FarmGoldActivityByActivityIdAndInstanceId_1 = require(
+        "../../../../../Core/Define/ConfigQuery/FarmGoldActivityByActivityIdAndInstanceId"),
     FarmGoldDifficultyAll_1 = require("../../../../../Core/Define/ConfigQuery/FarmGoldDifficultyAll"),
     FarmGoldDifficultyById_1 = require("../../../../../Core/Define/ConfigQuery/FarmGoldDifficultyById"),
     FarmGoldMapMarkByActivityId_1 = require("../../../../../Core/Define/ConfigQuery/FarmGoldMapMarkByActivityId"),
@@ -19,7 +20,8 @@ class FarmGoldConfig extends ConfigBase_1.ConfigBase {
         return FarmGoldActivityAll_1.configFarmGoldActivityAll.GetConfigList() ?? []
     }
     GetFarmGoldConfigByActivityIdAndInstId(r, e) {
-        return FarmGoldActivityByActivityIdAndInstanceId_1.configFarmGoldActivityByActivityIdAndInstanceId.GetConfigList(r, e)[0]
+        return FarmGoldActivityByActivityIdAndInstanceId_1.configFarmGoldActivityByActivityIdAndInstanceId
+            .GetConfigList(r, e)[0]
     }
     GetScoreConfigById(r) {
         return FarmGoldScoreById_1.configFarmGoldScoreById.GetConfig(r)

@@ -9,7 +9,9 @@ const CustomPromise_1 = require("../../../../../../../Core/Common/CustomPromise"
     UiSequencePlayer_1 = require("../../../../../../Ui/Base/UiSequencePlayer");
 class PinballMainChildViewBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RootView = void 0, this.ViewModel = void 0, this.ViewName = void 0, this.ActivityId = 0, this.SequencePlayer = void 0, this.Hur = !0, this.GetViewName = () => this.ViewName ?? ""
+        super(...arguments), this.RootView = void 0, this.ViewModel = void 0, this.ViewName = void 0, this
+            .ActivityId = 0, this.SequencePlayer = void 0, this.Hur = !0, this.GetViewName = () => this
+            .ViewName ?? ""
     }
     OnAddEventListener() {}
     async OnPlayingStartSequenceAsync() {}
@@ -21,15 +23,24 @@ class PinballMainChildViewBase extends UiPanelBase_1.UiPanelBase {
         this.SequencePlayer = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.Hur = !0
     }
     OnBeforeShowImplement() {
-        this.OnAddEventListener(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, this.ViewName)
+        this.OnAddEventListener(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent,
+            this.ViewName)
     }
     async OnShowAsyncImplementImplement() {
         var e;
-        this.Hur ? (e = new CustomPromise_1.CustomPromise, await Promise.all([this.SequencePlayer.PlaySequenceAsync("Start", e), this.OnPlayingStartSequenceAsync()]), this.Hur = !1) : (e = new CustomPromise_1.CustomPromise, await Promise.all([this.SequencePlayer.PlaySequenceAsync("ShowView", e), this.OnPlayingShowSequenceAsync()]))
+        this.Hur ? (e = new CustomPromise_1.CustomPromise, await Promise.all([this.SequencePlayer
+            .PlaySequenceAsync("Start", e), this.OnPlayingStartSequenceAsync()
+        ]), this.Hur = !1) : (e = new CustomPromise_1.CustomPromise, await Promise.all([this.SequencePlayer
+            .PlaySequenceAsync("ShowView", e), this.OnPlayingShowSequenceAsync()
+        ]))
     }
     async OnHideAsyncImplementImplement() {
         var e;
-        this.WaitToDestroy ? (e = new CustomPromise_1.CustomPromise, await Promise.all([this.SequencePlayer.PlaySequenceAsync("Close", e), this.OnPlayingCloseSequenceAsync()])) : (e = new CustomPromise_1.CustomPromise, await Promise.all([this.SequencePlayer.PlaySequenceAsync("HideView", e), this.OnPlayingHideSequenceAsync()]))
+        this.WaitToDestroy ? (e = new CustomPromise_1.CustomPromise, await Promise.all([this.SequencePlayer
+            .PlaySequenceAsync("Close", e), this.OnPlayingCloseSequenceAsync()
+        ])) : (e = new CustomPromise_1.CustomPromise, await Promise.all([this.SequencePlayer
+            .PlaySequenceAsync("HideView", e), this.OnPlayingHideSequenceAsync()
+        ]))
     }
     OnAfterHideImplement() {
         this.OnRemoveEventListener()

@@ -16,7 +16,9 @@ class DynamicKeyComponent extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetText(0).SetText("+"), this.CurComponent = new IconKeyComponent_1.IconKeyComponent, this.CurComponent.SetIsNeedLongPress(this._qo), this.CurComponent.SetKeyName(this.HEe);
+        this.GetText(0)
+            .SetText("+"), this.CurComponent = new IconKeyComponent_1.IconKeyComponent, this.CurComponent
+            .SetIsNeedLongPress(this._qo), this.CurComponent.SetKeyName(this.HEe);
         var e = this.GetItem(1);
         await this.CurComponent.CreateThenShowByActorAsync(e.GetOwner())
     }

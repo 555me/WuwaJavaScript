@@ -7,7 +7,8 @@ const MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
 class FloroRanchSubDungeonData {
     constructor(t) {
-        this.Lo = void 0, this.P4e = !1, this.jqc = !1, this.FOu = !1, this.Ghi = 0, this.Qmu = 0, this.Snu = !1, this.Enu = 0, this.Inu = 0, this.Mjc = !0, this.Lo = t
+        this.Lo = void 0, this.P4e = !1, this.jqc = !1, this.FOu = !1, this.Ghi = 0, this.Qmu = 0, this.Snu = !1,
+            this.Enu = 0, this.Inu = 0, this.Mjc = !0, this.Lo = t
     }
     UpdateUnLockState(t) {
         this.P4e = t
@@ -79,10 +80,12 @@ class FloroRanchSubDungeonData {
     }
     get SelectedRaceIds() {
         var t = this.RaceList,
-            e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSelectedRaceIds);
+            e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
+                .FloroRanchSelectedRaceIds);
         if (e) {
             const s = e.get(this.Id);
-            return s && t.length === s.length ? t.filter(t => 0 !== t).every(t => s.includes(t)) ? s : t : t
+            return s && t.length === s.length ? t.filter(t => 0 !== t)
+                .every(t => s.includes(t)) ? s : t : t
         }
         return t
     }

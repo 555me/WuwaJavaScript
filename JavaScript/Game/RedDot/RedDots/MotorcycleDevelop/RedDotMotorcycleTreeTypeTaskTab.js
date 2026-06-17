@@ -10,7 +10,8 @@ class RedDotMotorcycleTreeTypeTaskTab extends RedDotBase_1.RedDotBase {
         return !0
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.MotorDevelopInfoUpdate, EventDefine_1.EEventName.MotorDevelopTaskUpdate]
+        return [EventDefine_1.EEventName.MotorDevelopInfoUpdate, EventDefine_1.EEventName
+            .MotorDevelopTaskUpdate]
     }
     OnCheck(e) {
         return ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotCanGetTaskReward(e)

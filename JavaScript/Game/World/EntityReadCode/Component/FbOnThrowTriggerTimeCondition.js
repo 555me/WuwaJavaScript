@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbOnThrowTriggerTimeCondition = void 0;
 class FbOnThrowTriggerTimeCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.p0h = !1, this.nXs = 0, this.M2h = !1, this.E2h = 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.p0h = !1, this.nXs = 0, this.M2h = !1, this
+            .E2h = 0
     }
     static Create(t) {
         if (t) return new FbOnThrowTriggerTimeCondition(t)

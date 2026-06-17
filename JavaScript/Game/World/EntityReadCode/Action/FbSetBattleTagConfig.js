@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSetBattleTagConfig = void 0;
 class FbSetBattleTagConfig {
     constructor(t) {
-        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.Fvh = !1, this.Nvh = 0, this.Gfh = !1, this.Ofh = 0
+        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.Fvh = !1, this.Nvh = 0, this.Gfh = !1, this.Ofh =
+            0
     }
     static Create(t) {
         if (t) return new FbSetBattleTagConfig(t)

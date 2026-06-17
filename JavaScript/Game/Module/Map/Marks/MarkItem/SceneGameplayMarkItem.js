@@ -22,10 +22,13 @@ class SceneGameplayMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     }
     InitIcon() {
         var e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(this.MarkConfig.RelativeId);
-        e && !e.IsClose || (this.IconPath = this.MarkConfig.LockMarkPic), this.IconPath = this.MarkConfig.UnlockMarkPic
+        e && !e.IsClose || (this.IconPath = this.MarkConfig.LockMarkPic), this.IconPath = this.MarkConfig
+            .UnlockMarkPic
     }
     GetSecondaryUiType() {
-        return 24 === this.MarkType ? WorldMapDefine_1.ESecondaryPanel.CorniceMeetingPanel : this.IsLordGym() || this.IsNewLordGym() ? WorldMapDefine_1.ESecondaryPanel.LordGymPanel : WorldMapDefine_1.ESecondaryPanel.SceneGameplayPanel
+        return 24 === this.MarkType ? WorldMapDefine_1.ESecondaryPanel.CorniceMeetingPanel : this.IsLordGym() ||
+            this.IsNewLordGym() ? WorldMapDefine_1.ESecondaryPanel.LordGymPanel : WorldMapDefine_1
+            .ESecondaryPanel.SceneGameplayPanel
     }
 }
 exports.SceneGameplayMarkItem = SceneGameplayMarkItem;

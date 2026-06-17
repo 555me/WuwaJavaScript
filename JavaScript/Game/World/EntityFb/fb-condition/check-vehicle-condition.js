@@ -12,10 +12,12 @@ class CheckVehicleCondition {
         return this.bb_pos = i, this.bb = e, this
     }
     static getRootAsCheckVehicleCondition(i, e) {
-        return (e || new CheckVehicleCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return (e || new CheckVehicleCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsCheckVehicleCondition(i, e) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckVehicleCondition).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new CheckVehicleCondition)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class CheckVehicleCondition {
         return i.endObject()
     }
     static createCheckVehicleCondition(i, e, t, n) {
-        return CheckVehicleCondition.startCheckVehicleCondition(i), CheckVehicleCondition.addType(i, e), CheckVehicleCondition.addConditionType(i, t), CheckVehicleCondition.addCondition(i, n), CheckVehicleCondition.endCheckVehicleCondition(i)
+        return CheckVehicleCondition.startCheckVehicleCondition(i), CheckVehicleCondition.addType(i, e),
+            CheckVehicleCondition.addConditionType(i, t), CheckVehicleCondition.addCondition(i, n),
+            CheckVehicleCondition.endCheckVehicleCondition(i)
     }
 }
 exports.CheckVehicleCondition = CheckVehicleCondition;

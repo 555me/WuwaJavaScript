@@ -15,7 +15,8 @@ class OpenSystemLordGymLordEntranceSelectView extends OpenSystemBase_1.OpenSyste
             case 1:
                 t = r.EntityId
         }
-        return ControllerHolder_1.ControllerHolder.LordGymController.OpenLordGymLordEntranceSelectView(e.BoardId, t)
+        return ControllerHolder_1.ControllerHolder.LordGymController.OpenLordGymLordEntranceSelectView(e
+            .BoardId, t)
     }
     GetViewName(e) {
         return "LordGymLordEntranceSelectView"

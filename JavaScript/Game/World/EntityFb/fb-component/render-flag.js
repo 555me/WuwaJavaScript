@@ -11,10 +11,12 @@ class RenderFlag {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsRenderFlag(e, t) {
-        return (t || new RenderFlag).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new RenderFlag)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsRenderFlag(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RenderFlag).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new RenderFlag)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class RenderFlag {
         return e.endObject()
     }
     static createRenderFlag(e, t, r) {
-        return RenderFlag.startRenderFlag(e), RenderFlag.addType(e, t), RenderFlag.addEnable(e, r), RenderFlag.endRenderFlag(e)
+        return RenderFlag.startRenderFlag(e), RenderFlag.addType(e, t), RenderFlag.addEnable(e, r), RenderFlag
+            .endRenderFlag(e)
     }
 }
 exports.RenderFlag = RenderFlag;

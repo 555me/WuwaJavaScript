@@ -13,10 +13,12 @@ class EntityBatchRefreshComponent {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsEntityBatchRefreshComponent(t, i) {
-        return (i || new EntityBatchRefreshComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new EntityBatchRefreshComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntityBatchRefreshComponent(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityBatchRefreshComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new EntityBatchRefreshComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -24,11 +26,13 @@ class EntityBatchRefreshComponent {
     }
     startCondition(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     endCondition(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new condition_group_js_1.ConditionGroup).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new condition_group_js_1.ConditionGroup)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     entityBatchRefreshType() {
         var t = this.bb.__offset(this.bb_pos, 10);

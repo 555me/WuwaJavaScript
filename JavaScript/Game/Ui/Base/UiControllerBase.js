@@ -9,7 +9,8 @@ class UiControllerBase extends ControllerBase_1.ControllerBase {
         return this.OnRegisterNetEvent(), this.OnAddEvents(), this.OnAddOpenViewCheckFunction(), e
     }
     static Clear() {
-        return this.OnUnRegisterNetEvent(), this.OnRemoveEvents(), this.OnRemoveOpenViewCheckFunction(), super.Clear()
+        return this.OnUnRegisterNetEvent(), this.OnRemoveEvents(), this.OnRemoveOpenViewCheckFunction(), super
+            .Clear()
     }
     static OnRegisterNetEvent() {}
     static OnUnRegisterNetEvent() {}

@@ -11,10 +11,12 @@ class TakePlotPhoto {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsTakePlotPhoto(t, o) {
-        return (o || new TakePlotPhoto).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new TakePlotPhoto)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsTakePlotPhoto(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new TakePlotPhoto).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new TakePlotPhoto)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static startTakePlotPhoto(t) {
         t.startObject(0)

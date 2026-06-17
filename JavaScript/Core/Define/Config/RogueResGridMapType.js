@@ -15,22 +15,28 @@ class RogueResGridMapType {
         return this.maptype()
     }
     get GroundPath() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.groundpathLength(), this.groundpathKey, this.groundpathValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.groundpathLength(), this.groundpathKey, this.groundpathValue,
+            this)
     }
     groundpathKey(t) {
-        return this.groundpath(t)?.key()
+        return this.groundpath(t)
+            ?.key()
     }
     groundpathValue(t) {
-        return this.groundpath(t)?.value()
+        return this.groundpath(t)
+            ?.value()
     }
     get DecorationPath() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.decorationpathLength(), this.decorationpathKey, this.decorationpathValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.decorationpathLength(), this.decorationpathKey, this
+            .decorationpathValue, this)
     }
     decorationpathKey(t) {
-        return this.decorationpath(t)?.key()
+        return this.decorationpath(t)
+            ?.key()
     }
     decorationpathValue(t) {
-        return this.decorationpath(t)?.value()
+        return this.decorationpath(t)
+            ?.value()
     }
     get ExtraPathList() {
         return GameUtils_1.GameUtils.ConvertToArray(this.extrapathlistLength(), this.extrapathlist, this)
@@ -42,7 +48,8 @@ class RogueResGridMapType {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsRogueResGridMapType(t, i) {
-        return (i || new RogueResGridMapType).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RogueResGridMapType)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -51,14 +58,16 @@ class RogueResGridMapType {
     maptype(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     GetGroundpathAt(t, i) {
         return this.groundpath(t)
     }
     groundpath(t, i) {
         var s = this.J7.__offset(this.z7, 8);
-        return s ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicStringInt_1.DicStringInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     groundpathLength() {
         var t = this.J7.__offset(this.z7, 8);
@@ -69,7 +78,8 @@ class RogueResGridMapType {
     }
     decorationpath(t, i) {
         var s = this.J7.__offset(this.z7, 10);
-        return s ? (i || new DicStringInt_1.DicStringInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicStringInt_1.DicStringInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     decorationpathLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -81,7 +91,8 @@ class RogueResGridMapType {
     extrapathlist(t, i) {
         var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     extrapathlistLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -100,7 +111,9 @@ class RogueResGridMapType {
     }
     extraoffsetlistArray() {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.RogueResGridMapType = RogueResGridMapType;

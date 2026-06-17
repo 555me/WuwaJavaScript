@@ -21,7 +21,9 @@ const UE = require("ue"),
     ActivityControllerBase_1 = require("../../ActivityControllerBase"),
     FightPhotoActivityData_1 = require("./Data/FightPhotoActivityData"),
     FightPhotoActivitySubView_1 = require("./View/FightPhotoActivitySubView"),
-    MAX_STEP_NUM = (exports.stepTextIdList = ["PhotographicTipMainText_01", "PhotographicTipMainText_02", "PhotographicTipMainText_03"], 3);
+    MAX_STEP_NUM = (exports.stepTextIdList = ["PhotographicTipMainText_01", "PhotographicTipMainText_02",
+        "PhotographicTipMainText_03"
+    ], 3);
 class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
         super(...arguments), this.SPd = void 0, this.QQd = 0, this.MPd = e => {
@@ -30,14 +32,24 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
             this.SPd.UpdateLevelData(e.GLd, !1)
         }, this.JDe = () => {
             var e;
-            this.SPd && this.CheckInFightPhotoDungeon() && (UiManager_1.UiManager.OpenView("FightPhotoFocusView"), ControllerHolder_1.ControllerHolder.FilterSettingController.SetDefaultFilterSetting(), (e = this.KQd()) < MAX_STEP_NUM) && this.QQd < e && (this.QQd = e, this.ShowFightPhotoTips(exports.stepTextIdList[e]))
+            this.SPd && this.CheckInFightPhotoDungeon() && (UiManager_1.UiManager.OpenView(
+                    "FightPhotoFocusView"), ControllerHolder_1.ControllerHolder.FilterSettingController
+                .SetDefaultFilterSetting(), (e = this.KQd()) < MAX_STEP_NUM) && this.QQd < e && (this
+                .QQd = e, this.ShowFightPhotoTips(exports.stepTextIdList[e]))
         }, this.nye = () => {
-            this.SPd && this.SPd.IsNeedShowFightPhotoMainView && this.tHu(), this.CheckInFightPhotoDungeon() && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 1"), ModelManager_1.ModelManager.FightPhotoModel.InitDefaultSetupOption())
+            this.SPd && this.SPd.IsNeedShowFightPhotoMainView && this.tHu(), this
+            .CheckInFightPhotoDungeon() && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1
+                        .GlobalData.World, "r.ForceNoPerBoneMotionBlur 1"), UE.KismetSystemLibrary
+                    .ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+                        "fx.Niagara.FixScaleZeroProblem 1"), ModelManager_1.ModelManager.FightPhotoModel
+                    .InitDefaultSetupOption())
         }, this.g3e = e => {
             var t;
             this.SPd && e.has(this.SPd.Id) && this.CheckInFightPhotoDungeon() && (e = () => {
-                this.LeaveInstanceDungeon()
-            }, (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(393)).FunctionMap.set(1, e), t.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
+                    this.LeaveInstanceDungeon()
+                }, (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(393))
+                .FunctionMap.set(1, e), t.FunctionMap.set(0, e), ControllerHolder_1.ControllerHolder
+                .ConfirmBoxController.ShowConfirmBoxNew(t))
         }
     }
     OnRegisterNetEvent() {
@@ -47,10 +59,14 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
         Net_1.Net.UnRegister(17737), Net_1.Net.UnRegister(22380)
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose, this.g3e)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe), EventSystem_1.EventSystem.Add(
+                EventDefine_1.EEventName.OnActivityClose, this.g3e)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView, this.JDe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1
+            .EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView, this.JDe), EventSystem_1.EventSystem
+            .Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e)
     }
     OnOpenView(e) {
         throw new Error("Method not implemented.")
@@ -75,41 +91,67 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
     }
     async OnOpenSubView(e) {
         var t = this.GetActivityData();
-        return t && "FightPhotoMainView" === e ? !!await UiManager_1.UiManager.OpenViewAsync("FightPhotoMainView", t) : Promise.resolve(!1)
+        return t && "FightPhotoMainView" === e ? !!await UiManager_1.UiManager.OpenViewAsync(
+            "FightPhotoMainView", t) : Promise.resolve(!1)
     }
     GetActivityData() {
-        return this.SPd || Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照活动数据为空"), this.SPd
+        return this.SPd || Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照活动数据为空"), this
+            .SPd
     }
     async EnterFightPhotoDungeonDirectly(e, t, o, r) {
         e = {
-            w6n: e,
-            gG_: t
-        }, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.NLd = e, e = await InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(o, r, 0, 0);
-        e ? this.GetActivityData().SetCurrentLevelId(t) : ModelManager_1.ModelManager.LoadingModel.ClearSpecifiedLoadingConfig()
+                w6n: e,
+                gG_: t
+            }, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.NLd = e, e =
+            await InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(o, r, 0, 0);
+        e ? this.GetActivityData()
+            .SetCurrentLevelId(t) : ModelManager_1.ModelManager.LoadingModel.ClearSpecifiedLoadingConfig()
     }
     RequestTaskReward(e) {
         const t = this.GetActivityData();
         var o = new Protocol_1.Aki.Protocol.LLd;
         o.FLd = e, o.w6n = t.Id, Net_1.Net.Call(23811, o, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20391) : t.UpdateTaskRewardStatus(e.kLd))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20391) : t.UpdateTaskRewardStatus(e
+                    .kLd))
         })
     }
     RequestInstanceSettle() {
         var e = new Protocol_1.Aki.Protocol.ALd;
         Net_1.Net.Call(20610, e, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21480)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21480)
         })
     }
     CheckInFightPhotoDungeon() {
         var e;
-        return !!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), 42 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)?.InstSubType)
+        return !!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && (e = ModelManager_1
+            .ModelManager.CreatureModel.GetInstanceId(), 42 === ConfigManager_1.ConfigManager
+            .InstanceDungeonConfig.GetConfig(e)
+            ?.InstSubType)
     }
     LeaveInstanceDungeon() {
-        this.CheckInFightPhotoDungeon() && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 0"), this.SPd && !this.SPd.CheckIfClose() && (this.SPd.IsNeedShowFightPhotoMainView = !0), ControllerHolder_1.ControllerHolder.PhotographController.ClearAllSavedFightPhotos(), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest(), this.QQd = 0)
+        this.CheckInFightPhotoDungeon() && (ModelManager_1.ModelManager.PhotographModel
+            .SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto",
+            "none"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
+                "r.ForceNoPerBoneMotionBlur 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1
+                .GlobalData.World, "fx.Niagara.FixScaleZeroProblem 0"), this.SPd && !this.SPd
+        .CheckIfClose() && (this.SPd.IsNeedShowFightPhotoMainView = !0), ControllerHolder_1.ControllerHolder
+            .PhotographController.ClearAllSavedFightPhotos(), ControllerHolder_1.ControllerHolder
+            .InstanceDungeonEntranceController.LeaveInstanceDungeonRequest(), this.QQd = 0)
     }
     async EnterNextLevel(e) {
         var t = this.GetActivityData();
-        t && (e = t.GetLevelDataById(e)) && e.IsUnLock && this.CheckInFightPhotoDungeon() && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 0"), ControllerHolder_1.ControllerHolder.PhotographController.ClearAllSavedFightPhotos(), this.QQd = 0, await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()) && (ModelManager_1.ModelManager.LoadingModel.SetSpecifiedLoadingConfigId(e.LoadingId), await this.EnterFightPhotoDungeonDirectly(t.Id, e.LevelId, e.InstanceId, e.GetRoleIdList()))
+        t && (e = t.GetLevelDataById(e)) && e.IsUnLock && this.CheckInFightPhotoDungeon() && (ModelManager_1
+            .ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState(
+                "game_sys_fightphoto", "none"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1
+                .GlobalData.World, "r.ForceNoPerBoneMotionBlur 0"), UE.KismetSystemLibrary
+            .ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 0"),
+            ControllerHolder_1.ControllerHolder.PhotographController.ClearAllSavedFightPhotos(), this.QQd =
+            0, await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController
+            .LeaveInstanceDungeonRequest()) && (ModelManager_1.ModelManager.LoadingModel
+            .SetSpecifiedLoadingConfigId(e.LoadingId), await this.EnterFightPhotoDungeonDirectly(t.Id, e
+                .LevelId, e.InstanceId, e.GetRoleIdList()))
     }
     tHu() {
         var e = new SplashScreenTask_1.SplashScreenTask(0, 1, () => {
@@ -118,10 +160,13 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
         ControllerHolder_1.ControllerHolder.SplashScreenController.PushSplashScreenTask(e)
     }
     KQd() {
-        return ControllerHolder_1.ControllerHolder.PhotographController.GetSavedFightPhotos().length
+        return ControllerHolder_1.ControllerHolder.PhotographController.GetSavedFightPhotos()
+            .length
     }
     ShowFightPhotoTips(e) {
-        exports.stepTextIdList.includes(e) && !UiManager_1.UiManager.IsViewShow("BattleView") || (e = new LguiUtil_1.TableTextArgNew(e), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(36, e))
+        exports.stepTextIdList.includes(e) && !UiManager_1.UiManager.IsViewShow("BattleView") || (e =
+            new LguiUtil_1.TableTextArgNew(e), ControllerHolder_1.ControllerHolder.GenericPromptController
+            .ShowPromptByItsType(36, e))
     }
 }
 exports.FightPhotoController = FightPhotoController;

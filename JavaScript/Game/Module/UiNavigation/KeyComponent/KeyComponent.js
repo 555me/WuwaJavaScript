@@ -13,10 +13,13 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     PcAndGamepadProgressBar_1 = require("./PcAndGamepadProgressBar");
 class KeyBaseComponent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this._wo = !1, this.uwo = void 0, this.cwo = void 0, this.HEe = "", this.mwo = !1, this.MSo = ""
+        super(...arguments), this._wo = !1, this.uwo = void 0, this.cwo = void 0, this.HEe = "", this.mwo = !1,
+            this.MSo = ""
     }
     async OnBeforeStartAsync() {
-        this.mwo && (this.cwo = new PcAndGamepadProgressBar_1.PcAndGamepadProgressBar, await this.cwo.Init(this.GetSquareItem(), this.GetCircleItem())), this.HEe && await this.dwo(this.HEe), this.But(this.mwo)
+        this.mwo && (this.cwo = new PcAndGamepadProgressBar_1.PcAndGamepadProgressBar, await this.cwo.Init(this
+            .GetSquareItem(), this.GetCircleItem())), this.HEe && await this.dwo(this.HEe), this.But(this
+            .mwo)
     }
     SetKeyName(e) {
         this.HEe = e
@@ -28,7 +31,9 @@ class KeyBaseComponent extends UiPanelBase_1.UiPanelBase {
         this.SetKeyName(e), this.Cwo(e)
     }
     RefreshNameText(e) {
-        !StringUtils_1.StringUtils.IsEmpty(e) && e !== HotKeyViewDefine_1.SPECIAL_TEXT && (e = ConfigManager_1.ConfigManager.UiNavigationConfig.GetHotKeyText(e)) ? (this.SetNameTextById(e), this.SetNameTextVisible(!0)) : this.SetNameTextVisible(!1)
+        !StringUtils_1.StringUtils.IsEmpty(e) && e !== HotKeyViewDefine_1.SPECIAL_TEXT && (e = ConfigManager_1
+            .ConfigManager.UiNavigationConfig.GetHotKeyText(e)) ? (this.SetNameTextById(e), this
+            .SetNameTextVisible(!0)) : this.SetNameTextVisible(!1)
     }
     Cwo(e) {
         this.dwo(e)
@@ -40,7 +45,8 @@ class KeyBaseComponent extends UiPanelBase_1.UiPanelBase {
             if (i) {
                 i = i.GetKeyIconPath();
                 if (!StringUtils_1.StringUtils.IsEmpty(i) && i !== this.MSo) {
-                    "0" === (this.MSo = i) && Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigationHotKey", 10, "读取到图片路径为0的情况", ["keyName", e]);
+                    "0" === (this.MSo = i) && Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigationHotKey",
+                        10, "读取到图片路径为0的情况", ["keyName", e]);
                     const s = new CustomPromise_1.CustomPromise;
                     this.gwo(!1), this.SetTextureByPath(i, t, void 0, () => {
                         t.SetSizeFromTexture(), s.SetResult()

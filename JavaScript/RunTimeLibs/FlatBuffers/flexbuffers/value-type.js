@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 });
 exports.ValueType = void 0;
 var ValueType;
-(function(ValueType) {
+(function (ValueType) {
     ValueType[ValueType["NULL"] = 0] = "NULL";
     ValueType[ValueType["INT"] = 1] = "INT";
     ValueType[ValueType["UINT"] = 2] = "UINT";

@@ -19,13 +19,18 @@ class DangoMonopolyResultRoundItem extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     Refresh(t, s) {
-        this.fGt = t, this.GetText(1)?.SetText(this.fGt.GetPosition().toString()), this.GetSelfToggle()?.SetToggleState(s ? 1 : 0)
+        this.fGt = t, this.GetText(1)
+            ?.SetText(this.fGt.GetPosition()
+                .toString()), this.GetSelfToggle()
+            ?.SetToggleState(s ? 1 : 0)
     }
     OnSelected() {
-        this.GetSelfToggle()?.SetToggleState(1), this.ClickCallBack?.(this.fGt)
+        this.GetSelfToggle()
+            ?.SetToggleState(1), this.ClickCallBack?.(this.fGt)
     }
     OnDeselected(t) {
-        this.GetSelfToggle()?.SetToggleState(0)
+        this.GetSelfToggle()
+            ?.SetToggleState(0)
     }
     GetSelfToggle() {
         return this.GetExtendToggle(0)

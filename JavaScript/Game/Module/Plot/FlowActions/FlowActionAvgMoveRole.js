@@ -13,9 +13,11 @@ class FlowActionAvgMoveRole extends FlowActionBase_1.FlowActionBase {
                 TargetPosition: e.TargetPosition,
                 EaseCurve: e.EaseCurve
             };
-        this.ActionInfo.Async ? (ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterMoveAsync(e), this.FinishExecute(!0)) : ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterMoveAsync(e).finally(() => {
-            this.FinishExecute(!0)
-        })
+        this.ActionInfo.Async ? (ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterMoveAsync(e), this
+                .FinishExecute(!0)) : ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterMoveAsync(e)
+            .finally(() => {
+                this.FinishExecute(!0)
+            })
     }
 }
 exports.FlowActionAvgMoveRole = FlowActionAvgMoveRole;

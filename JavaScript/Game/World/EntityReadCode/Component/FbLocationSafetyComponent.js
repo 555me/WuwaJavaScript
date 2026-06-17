@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbVectorInfo_1 = require("../Var/FbVectorInfo");
 class FbLocationSafetyComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.sXh = !1, this.aXh = void 0, this.HVh = !1, this.WVh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.sXh = !1, this.aXh = void 0, this.HVh = !1, this
+            .WVh = void 0
     }
     static Create(t) {
         if (t) return new FbLocationSafetyComponent(t)
@@ -17,7 +18,8 @@ class FbLocationSafetyComponent {
         return this.sXh || (this.sXh = !0, this.aXh = this.FbDataInternal.detectionFrequency()), this.aXh
     }
     get SafeLocation() {
-        return this.HVh || (this.HVh = !0, this.WVh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.safeLocation())), this.WVh
+        return this.HVh || (this.HVh = !0, this.WVh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .safeLocation())), this.WVh
     }
 }
 exports.FbLocationSafetyComponent = FbLocationSafetyComponent;

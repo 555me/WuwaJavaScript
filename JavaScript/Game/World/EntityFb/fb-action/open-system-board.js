@@ -12,10 +12,12 @@ class OpenSystemBoard {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsOpenSystemBoard(t, s) {
-        return (s || new OpenSystemBoard).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new OpenSystemBoard)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsOpenSystemBoard(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new OpenSystemBoard).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new OpenSystemBoard)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     systemType(t) {
         var s = this.bb.__offset(this.bb_pos, 4);
@@ -39,7 +41,9 @@ class OpenSystemBoard {
     }
     inputVarsTypeArray() {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? new Uint8Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Uint8Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     inputVars(t, s) {
         var i = this.bb.__offset(this.bb_pos, 12);
@@ -51,7 +55,8 @@ class OpenSystemBoard {
     }
     photographConfig(t) {
         var s = this.bb.__offset(this.bb_pos, 14);
-        return s ? (t || new photograph_config_js_1.PhotographConfig).__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
+        return s ? (t || new photograph_config_js_1.PhotographConfig)
+            .__init(this.bb.__indirect(this.bb_pos + s), this.bb) : void 0
     }
     gramophoneId() {
         var t = this.bb.__offset(this.bb_pos, 16);

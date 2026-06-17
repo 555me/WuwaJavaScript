@@ -13,9 +13,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class TrapDefenseMapView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.MiniMap = new TrapDefenseMiniMapPanel_1.TrapDefenseMiniMapPanel, this.CampsiteHpPanel = new TrapDefenseCampsiteHpPanel_1.TrapDefenseCampsiteHpPanel, this.AMo = () => {
-            this.CloseMe()
-        }
+        super(...arguments), this.MiniMap = new TrapDefenseMiniMapPanel_1.TrapDefenseMiniMapPanel, this
+            .CampsiteHpPanel = new TrapDefenseCampsiteHpPanel_1.TrapDefenseCampsiteHpPanel, this.AMo = () => {
+                this.CloseMe()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -28,7 +29,9 @@ class TrapDefenseMapView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.MiniMap.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.CampsiteHpPanel.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())])
+        await Promise.all([this.MiniMap.CreateThenShowByActorAsync(this.GetItem(1)
+            .GetOwner()), this.CampsiteHpPanel.CreateThenShowByActorAsync(this.GetItem(2)
+            .GetOwner())])
     }
     OnStart() {
         this.RJc(), this.A0d()

@@ -12,10 +12,12 @@ class ActorTurnToPositionData {
         return this.bb_pos = t, this.bb = o, this
     }
     static getRootAsActorTurnToPositionData(t, o) {
-        return (o || new ActorTurnToPositionData).__init(t.readInt32(t.position()) + t.position(), t)
+        return (o || new ActorTurnToPositionData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsActorTurnToPositionData(t, o) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ActorTurnToPositionData).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (o || new ActorTurnToPositionData)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ActorTurnToPositionData {
     }
     pos(t) {
         var o = this.bb.__offset(this.bb_pos, 6);
-        return o ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + o), this.bb) : void 0
+        return o ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + o), this.bb) : void 0
     }
     static startActorTurnToPositionData(t) {
         t.startObject(2)

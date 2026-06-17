@@ -28,11 +28,16 @@ class TowerMonsterItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, r) {
         var i = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(e),
-            i = (this.SetTextureByPath(i, this.GetTexture(2)), ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(e).ElementIdArray),
+            i = (this.SetTextureByPath(i, this.GetTexture(2)), ConfigManager_1.ConfigManager.MonsterInfoConfig
+                .GetMonsterInfoConfig(e)
+                .ElementIdArray),
             i = (this.Mli?.RefreshByData(i), ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterName(e)),
-            e = (this.GetText(0).SetText(i), ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor)),
+            e = (this.GetText(0)
+                .SetText(i), ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(ModelManager_1
+                    .ModelManager.TowerModel.CurrentSelectFloor)),
             i = e.InstanceId,
-            e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(i, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel);
+            e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(i, ModelManager_1
+                .ModelManager.WorldLevelModel.CurWorldLevel);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_InstanceDungeonRecommendLevel_Text", e)
     }
     SetLevelText(e) {

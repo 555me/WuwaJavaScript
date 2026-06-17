@@ -11,7 +11,8 @@ class MonsterHandBookSort extends CommonSort_1.CommonSort {
                 r = ConfigManager_1.ConfigManager.HandBookConfig?.GetMonsterHandBookConfigById(r),
                 t = o?.Type ?? 0,
                 n = r?.Type ?? 0;
-            return t !== n ? (t - n) * (e ? 1 : -1) : (t = o?.SortId ?? 0) !== (n = r?.SortId ?? 0) ? (n - t) * (e ? 1 : -1) : 0
+            return t !== n ? (t - n) * (e ? 1 : -1) : (t = o?.SortId ?? 0) !== (n = r?.SortId ?? 0) ? (n -
+                t) * (e ? 1 : -1) : 0
         }
     }
     OnInitSortMap() {

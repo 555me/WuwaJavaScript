@@ -11,10 +11,12 @@ class ItemGetUiConfigSpecialQuest {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsItemGetUiConfigSpecialQuest(t, e) {
-        return (e || new ItemGetUiConfigSpecialQuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new ItemGetUiConfigSpecialQuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsItemGetUiConfigSpecialQuest(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ItemGetUiConfigSpecialQuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new ItemGetUiConfigSpecialQuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class ItemGetUiConfigSpecialQuest {
         return t.endObject()
     }
     static createItemGetUiConfigSpecialQuest(t, e, i, s) {
-        return ItemGetUiConfigSpecialQuest.startItemGetUiConfigSpecialQuest(t), ItemGetUiConfigSpecialQuest.addType(t, e), ItemGetUiConfigSpecialQuest.addTitle(t, i), ItemGetUiConfigSpecialQuest.addShowDetail(t, s), ItemGetUiConfigSpecialQuest.endItemGetUiConfigSpecialQuest(t)
+        return ItemGetUiConfigSpecialQuest.startItemGetUiConfigSpecialQuest(t), ItemGetUiConfigSpecialQuest.addType(
+                t, e), ItemGetUiConfigSpecialQuest.addTitle(t, i), ItemGetUiConfigSpecialQuest.addShowDetail(t, s),
+            ItemGetUiConfigSpecialQuest.endItemGetUiConfigSpecialQuest(t)
     }
 }
 exports.ItemGetUiConfigSpecialQuest = ItemGetUiConfigSpecialQuest;

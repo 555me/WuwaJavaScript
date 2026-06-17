@@ -11,10 +11,12 @@ class RacingTrackMove {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsRacingTrackMove(t, i) {
-        return (i || new RacingTrackMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RacingTrackMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRacingTrackMove(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RacingTrackMove).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RacingTrackMove)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -58,7 +60,9 @@ class RacingTrackMove {
         return t.endObject()
     }
     static createRacingTrackMove(t, i, a, e, r, s) {
-        return RacingTrackMove.startRacingTrackMove(t), RacingTrackMove.addType(t, i), RacingTrackMove.addMaxOffsetDistance(t, a), RacingTrackMove.addIsOneWay(t, e), RacingTrackMove.addLayerVerticalLimit(t, r), RacingTrackMove.addDirectionAngleLimit(t, s), RacingTrackMove.endRacingTrackMove(t)
+        return RacingTrackMove.startRacingTrackMove(t), RacingTrackMove.addType(t, i), RacingTrackMove
+            .addMaxOffsetDistance(t, a), RacingTrackMove.addIsOneWay(t, e), RacingTrackMove.addLayerVerticalLimit(t,
+                r), RacingTrackMove.addDirectionAngleLimit(t, s), RacingTrackMove.endRacingTrackMove(t)
     }
 }
 exports.RacingTrackMove = RacingTrackMove;

@@ -27,14 +27,18 @@ class LordGymConfig extends ConfigBase_1.ConfigBase {
         return LordGymEntranceById_1.configLordGymEntranceById.GetConfig(r)
     }
     GetLordGymEntranceLordList(r) {
-        return LordGymEntranceById_1.configLordGymEntranceById.GetConfig(r)?.LordGymList
+        return LordGymEntranceById_1.configLordGymEntranceById.GetConfig(r)
+            ?.LordGymList
     }
     GetLordGymEntranceName(r) {
-        return LordGymEntranceById_1.configLordGymEntranceById.GetConfig(r)?.EntranceTitle
+        return LordGymEntranceById_1.configLordGymEntranceById.GetConfig(r)
+            ?.EntranceTitle
     }
     GetAllLordGymFilterTypeConfig() {
-        let r = ConfigCommon_1.ConfigCommon.ToList(LordGymFilterTypeAll_1.configLordGymFilterTypeAll.GetConfigList());
-        return r && (r = r.filter(r => r.IsEnable)).sort((r, e) => r.Id - e.Id), r
+        let r = ConfigCommon_1.ConfigCommon.ToList(LordGymFilterTypeAll_1.configLordGymFilterTypeAll
+            .GetConfigList());
+        return r && (r = r.filter(r => r.IsEnable))
+            .sort((r, e) => r.Id - e.Id), r
     }
 }
 exports.LordGymConfig = LordGymConfig;

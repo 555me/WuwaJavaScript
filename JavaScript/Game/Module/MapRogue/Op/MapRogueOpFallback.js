@@ -20,7 +20,8 @@ class MapRogueOpFallback extends MapRogueOp_1.MapRogueOp {
     }
     OnFinish(e) {}
     OnDelete(e) {
-        UiManager_1.UiManager.IsViewOpen("RogueBattleFallbackView") && UiManager_1.UiManager.CloseView("RogueBattleFallbackView")
+        UiManager_1.UiManager.IsViewOpen("RogueBattleFallbackView") && UiManager_1.UiManager.CloseView(
+            "RogueBattleFallbackView")
     }
 }
 exports.MapRogueOpFallback = MapRogueOpFallback;

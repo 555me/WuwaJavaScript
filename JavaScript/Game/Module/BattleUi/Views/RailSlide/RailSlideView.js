@@ -46,7 +46,8 @@ class RailSlideView extends UiTickViewBase_1.UiTickViewBase {
         await this.NewAllSkillItems(), this.Cet()
     }
     OnStart() {
-        super.OnStart(), this.Hwc(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.lgu)
+        super.OnStart(), this.Hwc(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .BattleUiCurRoleDataChanged, this.lgu)
     }
     OnBeforeShow() {
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(15, 12, !1)
@@ -55,7 +56,10 @@ class RailSlideView extends UiTickViewBase_1.UiTickViewBase {
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(15, 12, !0)
     }
     async NewAllSkillItems() {
-        var t = [this.GetItem(0).GetOwner(), this.GetItem(1).GetOwner()];
+        var t = [this.GetItem(0)
+            .GetOwner(), this.GetItem(1)
+            .GetOwner()
+        ];
         await Promise.all(t.map(async (t, e) => this.fet(t, e)))
     }
     async fet(t, e) {
@@ -63,17 +67,22 @@ class RailSlideView extends UiTickViewBase_1.UiTickViewBase {
         return await i.NewByRootActorAsync(t, e), this.det.push(i), i
     }
     Cet() {
-        this.det[0].RefreshByMoveType(InputEnums_1.EInputAxis.MoveRight, -1, !1), this.det[1].RefreshByMoveType(InputEnums_1.EInputAxis.MoveRight, 1, !1), this.det[0].RefreshKeyByActionName(actionNameList[0]), this.det[1].RefreshKeyByActionName(actionNameList[1])
+        this.det[0].RefreshByMoveType(InputEnums_1.EInputAxis.MoveRight, -1, !1), this.det[1].RefreshByMoveType(
+                InputEnums_1.EInputAxis.MoveRight, 1, !1), this.det[0].RefreshKeyByActionName(actionNameList[
+            0]), this.det[1].RefreshKeyByActionName(actionNameList[1])
     }
     OnAddEventListener() {
-        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.BindActions(actionNameList, this.bMe)
+        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.BindActions(
+            actionNameList, this.bMe)
     }
     OnRemoveEventListener() {
-        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.UnBindActions(actionNameList, this.bMe)
+        Info_1.Info.IsInTouch() || InputDistributeController_1.InputDistributeController.UnBindActions(
+            actionNameList, this.bMe)
     }
     OnBeforeDestroy() {
         for (const t of this.det) t.Destroy();
-        this.det.length = 0, this.m$e(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.lgu)
+        this.det.length = 0, this.m$e(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+            .BattleUiCurRoleDataChanged, this.lgu)
     }
     Hwc() {
         var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
@@ -81,7 +90,8 @@ class RailSlideView extends UiTickViewBase_1.UiTickViewBase {
     }
     c$e() {
         var t;
-        this.Wst && (t = this.Wst.GameplayTagComponent) && (this.mdt(t, tag1, this._gu, !0), this.mdt(t, tag2, this.ugu, !0), this.mdt(t, forbidMoveTagId, this.GNu, !0))
+        this.Wst && (t = this.Wst.GameplayTagComponent) && (this.mdt(t, tag1, this._gu, !0), this.mdt(t, tag2,
+            this.ugu, !0), this.mdt(t, forbidMoveTagId, this.GNu, !0))
     }
     m$e() {
         for (const t of this.ldt) t.EndTask();

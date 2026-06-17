@@ -24,7 +24,10 @@ class TowerDetailInformationMonsterItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetItem(1).SetUIParent(this.GetGridLayout(2).GetRootComponent()), this.MonsterLayout = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(2), this.j1i)
+        this.GetItem(1)
+            .SetUIParent(this.GetGridLayout(2)
+                .GetRootComponent()), this.MonsterLayout = new GenericLayoutNew_1.GenericLayoutNew(this
+                .GetGridLayout(2), this.j1i)
     }
     Update(e, t) {
         this.EDo = e, this.Og()

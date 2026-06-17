@@ -11,10 +11,12 @@ class AutoConfig {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsAutoConfig(t, i) {
-        return (i || new AutoConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new AutoConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsAutoConfig(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AutoConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new AutoConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isCircle() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class AutoConfig {
         return t.endObject()
     }
     static createAutoConfig(t, i, s) {
-        return AutoConfig.startAutoConfig(t), AutoConfig.addIsCircle(t, i), AutoConfig.addInterval(t, s), AutoConfig.endAutoConfig(t)
+        return AutoConfig.startAutoConfig(t), AutoConfig.addIsCircle(t, i), AutoConfig.addInterval(t, s), AutoConfig
+            .endAutoConfig(t)
     }
 }
 exports.AutoConfig = AutoConfig;

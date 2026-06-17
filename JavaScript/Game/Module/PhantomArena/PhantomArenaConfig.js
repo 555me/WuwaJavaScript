@@ -10,7 +10,8 @@ const Info_1 = require("../../../Core/Common/Info"),
     PhantomBattleBadgeAll_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleBadgeAll"),
     PhantomBattleBadgeById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleBadgeById"),
     PhantomBattleBadgeGroupByGroupId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleBadgeGroupByGroupId"),
-    PhantomBattleBadgeRewardByActivityId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleBadgeRewardByActivityId"),
+    PhantomBattleBadgeRewardByActivityId_1 = require(
+        "../../../Core/Define/ConfigQuery/PhantomBattleBadgeRewardByActivityId"),
     PhantomBattleBadgeRewardById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleBadgeRewardById"),
     PhantomBattleBuffById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleBuffById"),
     PhantomBattleCardAll_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardAll"),
@@ -22,13 +23,15 @@ const Info_1 = require("../../../Core/Common/Info"),
     PhantomBattleCardFilterById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardFilterById"),
     PhantomBattleCardGroupByGroupId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardGroupByGroupId"),
     PhantomBattleCardGroupInfoById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardGroupInfoById"),
-    PhantomBattleCardRewardByActivityId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardRewardByActivityId"),
+    PhantomBattleCardRewardByActivityId_1 = require(
+        "../../../Core/Define/ConfigQuery/PhantomBattleCardRewardByActivityId"),
     PhantomBattleCardRewardById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardRewardById"),
     PhantomBattleCardRoleByActivityId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardRoleByActivityId"),
     PhantomBattleCardRoleById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardRoleById"),
     PhantomBattleCardSlotSortAll_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardSlotSortAll"),
     PhantomBattleCardSlotSortById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleCardSlotSortById"),
-    PhantomBattleChallengeByActivityGymId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleChallengeByActivityGymId"),
+    PhantomBattleChallengeByActivityGymId_1 = require(
+        "../../../Core/Define/ConfigQuery/PhantomBattleChallengeByActivityGymId"),
     PhantomBattleChallengeById_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleChallengeById"),
     PhantomBattleChallengeByMapId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleChallengeByMapId"),
     PhantomBattleChallengeByMarkId_1 = require("../../../Core/Define/ConfigQuery/PhantomBattleChallengeByMarkId"),
@@ -113,7 +116,8 @@ class PhantomArenaConfig extends ConfigBase_1.ConfigBase {
         return PhantomBattleBadgeById_1.configPhantomBattleBadgeById.GetConfig(t)
     }
     GetPhantomBattleBadgeGroupIdById(t) {
-        return this.GetPhantomBattleBadgeById(t).GroupId
+        return this.GetPhantomBattleBadgeById(t)
+            .GroupId
     }
     GetPhantomBattleBadgeGroupById(t) {
         return PhantomBattleBadgeGroupByGroupId_1.configPhantomBattleBadgeGroupByGroupId.GetConfig(t)
@@ -153,7 +157,8 @@ class PhantomArenaConfig extends ConfigBase_1.ConfigBase {
         return PhantomBattleGymByActivityId_1.configPhantomBattleGymByActivityId.GetConfigList(t)
     }
     GetRepeatGymExpWeekLimitByLevel(t) {
-        return PhantomBattleWeekExpById_1.configPhantomBattleWeekExpById.GetConfig(t)?.MaxWeekExp ?? 0
+        return PhantomBattleWeekExpById_1.configPhantomBattleWeekExpById.GetConfig(t)
+            ?.MaxWeekExp ?? 0
     }
     GetPhantomBattleGymConfigByLevel(t, e) {
         for (const a of this.GetPhantomBattleGymConfig(t))
@@ -161,63 +166,83 @@ class PhantomArenaConfig extends ConfigBase_1.ConfigBase {
     }
     GetPhantomBattleMasterLevelConfigById(t) {
         var e = PhantomBattleMasterLevelById_1.configPhantomBattleMasterLevelById.GetConfig(t);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取召唤师等级配置失败", ["ConfigId", t]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取召唤师等级配置失败", ["ConfigId",
+            t]), e
     }
     GetPhantomBattleMasterLevelByLevelAndActivityId(t, e) {
         for (const a of PhantomBattleMasterLevelAll_1.configPhantomBattleMasterLevelAll.GetConfigList())
             if (a.Level === t && a.ActivityId === e) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 71, "获取召唤师等级配置失败", ["level", t], ["activityId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 71, "获取召唤师等级配置失败", ["level", t], [
+            "activityId", e
+        ])
     }
     GetPhantomBattleMasterLevelConfigByActivityId(t) {
         var e = [];
-        for (const a of PhantomBattleMasterLevelAll_1.configPhantomBattleMasterLevelAll.GetConfigList()) a.ActivityId === t && e.push(a);
+        for (const a of PhantomBattleMasterLevelAll_1.configPhantomBattleMasterLevelAll.GetConfigList()) a
+            .ActivityId === t && e.push(a);
         return e
     }
     GetPhantomBattleMasterLevelConfigByLevel(t, e) {
         for (const a of PhantomBattleMasterLevelAll_1.configPhantomBattleMasterLevelAll.GetConfigList())
             if (a.ActivityId === t && a.Level === e) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取召唤师等级配置失败", ["ActivityId", t], ["Level", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取召唤师等级配置失败", ["ActivityId", t], [
+            "Level", e
+        ])
     }
     GetPhantomBattleChallengeIdListByGymId(t, e) {
-        var a = PhantomBattleChallengeByActivityGymId_1.configPhantomBattleChallengeByActivityGymId.GetConfigList(t, e);
-        if (!a || a.length <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomArena", 75, "获取道馆的挑战列表失败，请检查PhantomBattleChallenge表", ["ActivityId", t], ["GymId", e]), [];
+        var a = PhantomBattleChallengeByActivityGymId_1.configPhantomBattleChallengeByActivityGymId
+            .GetConfigList(t, e);
+        if (!a || a.length <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomArena", 75,
+            "获取道馆的挑战列表失败，请检查PhantomBattleChallenge表", ["ActivityId", t], ["GymId", e]), [];
         var r = [];
         for (const n of a) r.push(n.Id);
         return r
     }
     GetPhantomBattleCardRewardById(t) {
         t = PhantomBattleCardRewardById_1.configPhantomBattleCardRewardById.GetConfig(t);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", ["ConfigId", t]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75,
+            "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", ["ConfigId", t]), t
     }
     GetPhantomBattleBadgeRewardById(t) {
         t = PhantomBattleBadgeRewardById_1.configPhantomBattleBadgeRewardById.GetConfig(t);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", ["ConfigId", t]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75,
+            "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", ["ConfigId", t]), t
     }
     GetPhantomBattleCardRewardIdList(t) {
-        var e = PhantomBattleCardRewardByActivityId_1.configPhantomBattleCardRewardByActivityId.GetConfigList(t);
-        if (!e || e.length <= 0) return Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", ["ActivityId", t]), [];
+        var e = PhantomBattleCardRewardByActivityId_1.configPhantomBattleCardRewardByActivityId.GetConfigList(
+        t);
+        if (!e || e.length <= 0) return Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75,
+            "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", ["ActivityId", t]), [];
         var a = [];
-        for (const r of e.slice().sort(this.ttu)) a.push(r.Id);
+        for (const r of e.slice()
+                .sort(this.ttu)) a.push(r.Id);
         return a
     }
     GetPhantomBattleBadgeRewardIdList(t) {
-        var e = PhantomBattleBadgeRewardByActivityId_1.configPhantomBattleBadgeRewardByActivityId.GetConfigList(t);
-        if (!e || e.length <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomArena", 75, "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", ["ActivityId", t]), [];
+        var e = PhantomBattleBadgeRewardByActivityId_1.configPhantomBattleBadgeRewardByActivityId.GetConfigList(
+            t);
+        if (!e || e.length <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomArena", 75,
+            "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", ["ActivityId", t]), [];
         var a = [];
-        for (const r of e.slice().sort(this.ttu)) a.push(r.Id);
+        for (const r of e.slice()
+                .sort(this.ttu)) a.push(r.Id);
         return a
     }
     GetQuicklyBuildDeckList(t) {
-        return this.GetPhantomBattleActivityConfig(t).QuicklyBuild
+        return this.GetPhantomBattleActivityConfig(t)
+            .QuicklyBuild
     }
     GetSlotLongPressTime(t) {
-        return this.GetPhantomBattleActivityConfig(t).SlotLongPressTime
+        return this.GetPhantomBattleActivityConfig(t)
+            .SlotLongPressTime
     }
     GetSlotLongPressStartTime(t) {
-        return this.GetPhantomBattleActivityConfig(t).SlotLongPressStartTime
+        return this.GetPhantomBattleActivityConfig(t)
+            .SlotLongPressStartTime
     }
     GetSlotLongPressEndTime(t) {
-        return this.GetPhantomBattleActivityConfig(t).SlotLongPressEndTime
+        return this.GetPhantomBattleActivityConfig(t)
+            .SlotLongPressEndTime
     }
     GetPhantomBattleDialog(t) {
         return PhantomBattleDialogById_1.configPhantomBattleDialogById.GetConfig(t)
@@ -247,10 +272,12 @@ class PhantomArenaConfig extends ConfigBase_1.ConfigBase {
         return PhantomBattleTaskTabById_1.configPhantomBattleTaskTabById.GetConfig(t)
     }
     GetCardSlotItemLongPressOffsetX() {
-        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig("BvbVisionScrollerOffsetX") : 0
+        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig(
+            "BvbVisionScrollerOffsetX") : 0
     }
     GetCardSlotItemLongPressOffsetY() {
-        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig("BvbVisionScrollerOffsetY") : 0
+        return Info_1.Info.IsInTouch() ? CommonParamById_1.configCommonParamById.GetFloatConfig(
+            "BvbVisionScrollerOffsetY") : 0
     }
     GetPhantomBattleChallengeByMarkId(t) {
         return PhantomBattleChallengeByMarkId_1.configPhantomBattleChallengeByMarkId.GetConfig(t)

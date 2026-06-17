@@ -12,7 +12,9 @@ class FbTriggerMatchConfig {
     }
     get EntityMatch() {
         var t, i;
-        return !this.gFh && (this.gFh = !0, t = this.FbDataInternal.entityMatchType(), i = UnionEntityMatchHelper_1.UnionEntityMatchHelper.GetUnionEntityMatchObject(t)) && (this.fFh = UnionEntityMatchHelper_1.UnionEntityMatchHelper.ReadUnionEntityMatch(t, this.FbDataInternal.entityMatch(i))), this.fFh
+        return !this.gFh && (this.gFh = !0, t = this.FbDataInternal.entityMatchType(), i = UnionEntityMatchHelper_1
+            .UnionEntityMatchHelper.GetUnionEntityMatchObject(t)) && (this.fFh = UnionEntityMatchHelper_1
+            .UnionEntityMatchHelper.ReadUnionEntityMatch(t, this.FbDataInternal.entityMatch(i))), this.fFh
     }
     get EntityMatchCount() {
         return this.iXh || (this.iXh = !0, this.rXh = this.FbDataInternal.entityMatchCount()), this.rXh

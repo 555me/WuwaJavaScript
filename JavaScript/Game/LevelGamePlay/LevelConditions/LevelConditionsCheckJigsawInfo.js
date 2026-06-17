@@ -21,8 +21,13 @@ class LevelConditionCheckJigsawInfo extends LevelGeneralBase_1.LevelConditionBas
     }
     _ra(e) {
         var r, a = e.FoundationEntityId,
-            a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a)?.Entity?.GetComponent(151);
-        return !!a && (r = e.ItemEntityId, !!(r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r)?.Entity?.GetComponent(152))) && !!a.GetAllItemOnBase().includes(r) && (a = a.GetPutItemIndex(r), r = e.PlaceIndex, a.Col === r.ColumnIndex) && a.Row === r.RowIndex
+            a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a)
+            ?.Entity?.GetComponent(151);
+        return !!a && (r = e.ItemEntityId, !!(r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(
+                    r)
+                ?.Entity?.GetComponent(152))) && !!a.GetAllItemOnBase()
+            .includes(r) && (a = a.GetPutItemIndex(r), r = e.PlaceIndex, a.Col === r.ColumnIndex) && a.Row === r
+            .RowIndex
     }
     ura(e) {
         var e = e.ItemEntityId,

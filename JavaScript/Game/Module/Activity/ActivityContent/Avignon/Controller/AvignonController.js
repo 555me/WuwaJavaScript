@@ -43,7 +43,9 @@ class AvignonController extends ActivityControllerBase_1.ActivityControllerBase 
         var e = new Protocol_1.Aki.Protocol.ofc,
             r = (e.gps = t, ModelManager_1.ModelManager.AvignonModel.GetAvignonActivityId());
         e.w6n = r, Net_1.Net.Call(22472, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28376) : ModelManager_1.ModelManager.AvignonModel.UpdateTaskRewardStatus(t))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28376) : ModelManager_1
+                .ModelManager.AvignonModel.UpdateTaskRewardStatus(t))
         })
     }
 }

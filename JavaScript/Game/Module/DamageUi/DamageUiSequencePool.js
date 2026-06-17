@@ -9,7 +9,8 @@ const puerts_1 = require("puerts"),
 class DamageUiSequencePool {
     static Preload(e, t, a) {
         let i = DamageUiSequencePool.J2t(e);
-        0 < (i = i || DamageUiSequencePool.z2t(e, t)).Size || DamageUiSequencePool.PreloadAdd(i, e, a)
+        0 < (i = i || DamageUiSequencePool.z2t(e, t))
+            .Size || DamageUiSequencePool.PreloadAdd(i, e, a)
     }
     static z2t(e, t) {
         t = new Pool_1.Pool(t, () => this.Z2t(e), this.h7);
@@ -20,7 +21,8 @@ class DamageUiSequencePool {
     }
     static Get(e, t) {
         var a, i = this.J2t(e);
-        i && ((a = i.Get()) ? t && t(a) : (a = this.qp(i, e)).SpawnSequence(t))
+        i && ((a = i.Get()) ? t && t(a) : (a = this.qp(i, e))
+            .SpawnSequence(t))
     }
     static Recycle(e) {
         e.Reset();
@@ -41,12 +43,14 @@ class DamageUiSequencePool {
     }
     static Z2t(e) {
         var t;
-        if (!StringUtils_1.StringUtils.IsEmpty(e)) return (t = new DamageSequenceHandle_1.DamageSequenceHandle).Initialize(e), t
+        if (!StringUtils_1.StringUtils.IsEmpty(e)) return (t = new DamageSequenceHandle_1.DamageSequenceHandle)
+            .Initialize(e), t
     }
     static Clear() {
         for (const e of this.eFt.values()) e.Clear()
     }
-}(exports.DamageUiSequencePool = DamageUiSequencePool).SequenceActorRef = (0, puerts_1.$ref)(void 0), DamageUiSequencePool.eFt = new Map, DamageUiSequencePool.h7 = e => {
+}(exports.DamageUiSequencePool = DamageUiSequencePool)
+.SequenceActorRef = (0, puerts_1.$ref)(void 0), DamageUiSequencePool.eFt = new Map, DamageUiSequencePool.h7 = e => {
     e.Destroy()
 };
 //# sourceMappingURL=DamageUiSequencePool.js.map

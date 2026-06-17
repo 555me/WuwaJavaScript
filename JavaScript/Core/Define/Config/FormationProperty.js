@@ -36,7 +36,8 @@ class FormationProperty {
         return this.triggereffect1()
     }
     get TriggerEffectParams1() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.triggereffectparams1Length(), this.triggereffectparams1, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.triggereffectparams1Length(), this.triggereffectparams1,
+            this)
     }
     get TriggerRange2() {
         return this.triggerrange2()
@@ -48,7 +49,8 @@ class FormationProperty {
         return this.triggereffect2()
     }
     get TriggerEffectParams2() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.triggereffectparams2Length(), this.triggereffectparams2, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.triggereffectparams2Length(), this.triggereffectparams2,
+            this)
     }
     get TriggerRange3() {
         return this.triggerrange3()
@@ -60,7 +62,8 @@ class FormationProperty {
         return this.triggereffect3()
     }
     get TriggerEffectParams3() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.triggereffectparams3Length(), this.triggereffectparams3, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.triggereffectparams3Length(), this.triggereffectparams3,
+            this)
     }
     get Condition() {
         return this.condition()
@@ -81,7 +84,8 @@ class FormationProperty {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsFormationProperty(t, r) {
-        return (r || new FormationProperty).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new FormationProperty)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -105,7 +109,8 @@ class FormationProperty {
     marktag(t, r) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, r) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     marktagLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -117,7 +122,8 @@ class FormationProperty {
     resisttag(t, r) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, r) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     resisttagLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -125,7 +131,8 @@ class FormationProperty {
     }
     triggerrange1(t) {
         var r = this.J7.__offset(this.z7, 16);
-        return r ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + r), this.J7) : null
+        return r ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + r), this.J7) : null
     }
     triggertype1() {
         var t = this.J7.__offset(this.z7, 18);
@@ -148,11 +155,14 @@ class FormationProperty {
     }
     triggereffectparams1Array() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     triggerrange2(t) {
         var r = this.J7.__offset(this.z7, 24);
-        return r ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + r), this.J7) : null
+        return r ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + r), this.J7) : null
     }
     triggertype2() {
         var t = this.J7.__offset(this.z7, 26);
@@ -175,11 +185,14 @@ class FormationProperty {
     }
     triggereffectparams2Array() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     triggerrange3(t) {
         var r = this.J7.__offset(this.z7, 32);
-        return r ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + r), this.J7) : null
+        return r ? (t || new FloatRange_1.FloatRange)
+            .__init(this.J7.__indirect(this.z7 + r), this.J7) : null
     }
     triggertype3() {
         var t = this.J7.__offset(this.z7, 34);
@@ -202,7 +215,9 @@ class FormationProperty {
     }
     triggereffectparams3Array() {
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     condition() {
         var t = this.J7.__offset(this.z7, 40);
@@ -211,17 +226,20 @@ class FormationProperty {
     name(t) {
         var r = this.J7.__offset(this.z7, 42),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     icon(t) {
         var r = this.J7.__offset(this.z7, 44),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     dec(t) {
         var r = this.J7.__offset(this.z7, 46),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     priority() {
         var t = this.J7.__offset(this.z7, 48);

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 class MotorFightTaskData {
     constructor(t) {
-        this.Lo = void 0, this.Current = 0, this.Target = 0, this.Status = 1, this.RewardList = [], this.Lo = t, this.RewardList = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t.DropId)
+        this.Lo = void 0, this.Current = 0, this.Target = 0, this.Status = 1, this.RewardList = [], this.Lo = t,
+            this.RewardList = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t.DropId)
     }
     get IsFinished() {
         return 2 === this.Status

@@ -22,13 +22,16 @@ class ActivityParkourButton extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeShow() {
-        this.GetText(0).SetText(""), this.GetText(2).SetText("")
+        this.GetText(0)
+            .SetText(""), this.GetText(2)
+            .SetText("")
     }
     async InitializeAsync(t, i) {
         this.RFe = i, await this.CreateByActorAsync(t)
     }
     SetFloatText(t, ...i) {
-        this.GetText(2).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), t, i)
+        this.GetText(2)
+            .SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), t, i)
     }
     SetBtnText(t, ...i) {
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), t, i)

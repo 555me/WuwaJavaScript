@@ -11,10 +11,12 @@ class BlackCatWarning {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBlackCatWarning(t, a) {
-        return (a || new BlackCatWarning).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BlackCatWarning)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBlackCatWarning(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BlackCatWarning).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BlackCatWarning)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class BlackCatWarning {
         return t.endObject()
     }
     static createBlackCatWarning(t, a, i) {
-        return BlackCatWarning.startBlackCatWarning(t), BlackCatWarning.addType(t, a), BlackCatWarning.addWarningText(t, i), BlackCatWarning.endBlackCatWarning(t)
+        return BlackCatWarning.startBlackCatWarning(t), BlackCatWarning.addType(t, a), BlackCatWarning
+            .addWarningText(t, i), BlackCatWarning.endBlackCatWarning(t)
     }
 }
 exports.BlackCatWarning = BlackCatWarning;

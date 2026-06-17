@@ -42,10 +42,16 @@ class ExploreLevelPreviewItem extends GridProxyAbstract_1.GridProxyAbstract {
         if (t)
             for (var [l, s] of t) o.push([l, s]);
         this.bOe.RefreshByData(o), this.SetTextureByPath(e.GetScoreTexturePath(), this.GetTexture(0));
-        var t = ModelManager_1.ModelManager.ExploreLevelModel.GetCurrentCountryExploreLevelData().GetExploreLevel() >= e.GetExploreLevel(),
-            t = (this.GetSprite(1).SetUIActive(t), this.GetText(2).SetUIActive(!t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.GetScoreNameId()), e.GetRewardNameId()),
+        var t = ModelManager_1.ModelManager.ExploreLevelModel.GetCurrentCountryExploreLevelData()
+            .GetExploreLevel() >= e.GetExploreLevel(),
+            t = (this.GetSprite(1)
+                .SetUIActive(t), this.GetText(2)
+                .SetUIActive(!t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.GetScoreNameId()), e
+                .GetRewardNameId()),
             n = this.GetText(6);
-        t ? (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), LguiUtil_1.LguiUtil.SetLocalTextNew(n, "ExploreUnlockPreviewText", t), n.SetUIActive(!0)) : n.SetUIActive(!1), this.GetSprite(5).SetUIActive(e.IsShowUnlockSprite())
+        t ? (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), LguiUtil_1.LguiUtil.SetLocalTextNew(n,
+                "ExploreUnlockPreviewText", t), n.SetUIActive(!0)) : n.SetUIActive(!1), this.GetSprite(5)
+            .SetUIActive(e.IsShowUnlockSprite())
     }
 }
 exports.ExploreLevelPreviewItem = ExploreLevelPreviewItem;

@@ -12,7 +12,8 @@ class StackableChessItem extends ChessItem_1.ChessItem {
         this.SetNextItem(void 0)
     }
     SetNextItem(t) {
-        this._dc !== t && this.Agent && this._dc?.Agent?.DetachFromTarget(this.Agent), this.Agent && t?.Agent?.AttachToTarget(this.Agent), this._dc = t
+        this._dc !== t && this.Agent && this._dc?.Agent?.DetachFromTarget(this.Agent), this.Agent && t?.Agent
+            ?.AttachToTarget(this.Agent), this._dc = t
     }
     GetNextItem() {
         return this._dc
@@ -46,17 +47,21 @@ class StackableChessItem extends ChessItem_1.ChessItem {
         var i = new Set,
             h = this.RotationIsForward();
         let r = this._dc;
-        for (; r && !i.has(r.GetId());) i.add(r.GetId()), r.Agent?.OnPreviousMoveStateChange(t, s, e, h === r.RotationIsForward()), r = r._dc
+        for (; r && !i.has(r.GetId());) i.add(r.GetId()), r.Agent?.OnPreviousMoveStateChange(t, s, e, h === r
+            .RotationIsForward()), r = r._dc
     }
     un1(t, s, e) {
         var i = new Set;
         let h = this._dc;
-        for (; h && !i.has(h.GetId());) i.add(h.GetId()), h?.Agent?.OnPreviousPerformStateChange(t, s, e), h = h._dc
+        for (; h && !i.has(h.GetId());) i.add(h.GetId()), h?.Agent?.OnPreviousPerformStateChange(t, s, e), h = h
+            ._dc
     }
     DetachSelfFromChain() {
         var t, s = this._dc,
             e = this.GetCurrentPoint();
-        this.SetNextItem(void 0), e && s && ((t = e.FindPreviousItem(this)) ? (t.SetNextItem(s), (t = t.GetStackableLocation()) && s.Teleport(t, e.GetPointRotator())) : (t = e.GetPointLocation(), s.Teleport(t, e.GetPointRotator())))
+        this.SetNextItem(void 0), e && s && ((t = e.FindPreviousItem(this)) ? (t.SetNextItem(s), (t = t
+            .GetStackableLocation()) && s.Teleport(t, e.GetPointRotator())) : (t = e.GetPointLocation(),
+            s.Teleport(t, e.GetPointRotator())))
     }
 }
 exports.StackableChessItem = StackableChessItem;

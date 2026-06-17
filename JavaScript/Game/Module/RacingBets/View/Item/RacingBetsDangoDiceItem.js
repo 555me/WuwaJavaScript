@@ -12,9 +12,13 @@ const UE = require("ue"),
 class RacingBetsDangoDiceItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.lL1 = void 0, this.UiLevelSequence = void 0, this.Ttp = !1, this._L1 = e => {
-            this.lL1.Kz_ === e ? (this.Ttp = !0, this.GetItem(4).SetUIActive(!0), this.UiLevelSequence.PlaySequence("Select")) : (this.Ttp && (this.Ttp = !1, this.Rtp(!0)), this.GetItem(4).SetUIActive(!1), this.UiLevelSequence.StopPrevSequence(!1, !0))
+            this.lL1.Kz_ === e ? (this.Ttp = !0, this.GetItem(4)
+                .SetUIActive(!0), this.UiLevelSequence.PlaySequence("Select")) : (this.Ttp && (this
+                    .Ttp = !1, this.Rtp(!0)), this.GetItem(4)
+                .SetUIActive(!1), this.UiLevelSequence.StopPrevSequence(!1, !0))
         }, this.zT1 = () => {
-            this.Ttp = !1, this.Rtp(!1), this.GetItem(4).SetUIActive(!1), this.UiLevelSequence.StopPrevSequence(!1, !0)
+            this.Ttp = !1, this.Rtp(!1), this.GetItem(4)
+                .SetUIActive(!1), this.UiLevelSequence.StopPrevSequence(!1, !0)
         }
     }
     OnRegisterComponent() {
@@ -27,10 +31,12 @@ class RacingBetsDangoDiceItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnBeforeCreateImplement() {
-        this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiLevelSequence)
+        this.UiLevelSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this
+            .UiLevelSequence)
     }
     OnBeforeShow() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDangoRoundStart, this._L1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDangoOrderRefresh, this.zT1)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDangoRoundStart, this._L1),
+            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDangoOrderRefresh, this.zT1)
     }
     Refresh(e) {
         this.lL1 = e;
@@ -39,11 +45,15 @@ class RacingBetsDangoDiceItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.SetTextureShowUntilLoaded(t.DangoConfig.IconSmall, i, () => {
             i.SetSizeFromTexture()
         });
-        t = ModelManager_1.ModelManager.RacingBetsModel.GetDungeonDangoInfo(e.Kz_), e = t.GetDiceIcon(e.D8n), t = t.GetDiceConfig();
-        this.GetItem(4).SetUIActive(!1), this.SetTextureShowUntilLoaded(e, this.GetTexture(1)), this.SetTextureShowUntilLoaded(t.DiceBackgroundIcon, this.GetTexture(0))
+        t = ModelManager_1.ModelManager.RacingBetsModel.GetDungeonDangoInfo(e.Kz_), e = t.GetDiceIcon(e.D8n),
+            t = t.GetDiceConfig();
+        this.GetItem(4)
+            .SetUIActive(!1), this.SetTextureShowUntilLoaded(e, this.GetTexture(1)), this
+            .SetTextureShowUntilLoaded(t.DiceBackgroundIcon, this.GetTexture(0))
     }
     OnAfterHide() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoRoundStart, this._L1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoOrderRefresh, this.zT1)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoRoundStart, this._L1),
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoOrderRefresh, this.zT1)
     }
     Rtp(e) {
         var t = this.GetTexture(1),

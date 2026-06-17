@@ -12,10 +12,12 @@ class BvbAiChangeData {
         return this.bb_pos = a, this.bb = t, this
     }
     static getRootAsBvbAiChangeData(a, t) {
-        return (t || new BvbAiChangeData).__init(a.readInt32(a.position()) + a.position(), a)
+        return (t || new BvbAiChangeData)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     static getSizePrefixedRootAsBvbAiChangeData(a, t) {
-        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BvbAiChangeData).__init(a.readInt32(a.position()) + a.position(), a)
+        return a.setPosition(a.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new BvbAiChangeData)
+            .__init(a.readInt32(a.position()) + a.position(), a)
     }
     type(a) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,8 @@ class BvbAiChangeData {
         return a.endObject()
     }
     static createBvbAiChangeData(a, t, e, i) {
-        return BvbAiChangeData.startBvbAiChangeData(a), BvbAiChangeData.addType(a, t), BvbAiChangeData.addHandCardType(a, e), BvbAiChangeData.addHandCard(a, i), BvbAiChangeData.endBvbAiChangeData(a)
+        return BvbAiChangeData.startBvbAiChangeData(a), BvbAiChangeData.addType(a, t), BvbAiChangeData
+            .addHandCardType(a, e), BvbAiChangeData.addHandCard(a, i), BvbAiChangeData.endBvbAiChangeData(a)
     }
 }
 exports.BvbAiChangeData = BvbAiChangeData;

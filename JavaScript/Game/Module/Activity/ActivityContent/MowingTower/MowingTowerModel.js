@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.MowingTowerModel = exports.MowingTowerTeamInfo = exports.MowingTowerBuffInfo = exports.MowingTowerRoleInfo = void 0;
+        value: !0
+    }), exports.MowingTowerModel = exports.MowingTowerTeamInfo = exports.MowingTowerBuffInfo = exports
+    .MowingTowerRoleInfo = void 0;
 const ModelBase_1 = require("../../../../../Core/Framework/ModelBase"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager");
@@ -19,7 +20,8 @@ class MowingTowerBuffInfo {
 exports.MowingTowerBuffInfo = MowingTowerBuffInfo;
 class MowingTowerTeamInfo {
     constructor() {
-        this.ActivityId = 0, this.uyn = void 0, this.tyn = [], this.cyn = [], this.myn = [], this.YLl = [], this.zLl = [], this.LevelInfo = void 0
+        this.ActivityId = 0, this.uyn = void 0, this.tyn = [], this.cyn = [], this.myn = [], this.YLl = [], this
+            .zLl = [], this.LevelInfo = void 0
     }
     GetCurrentSelectLevel() {
         return this.uyn
@@ -50,7 +52,8 @@ class MowingTowerTeamInfo {
     }
     GetOptionBuff() {
         var e = [];
-        for (const t of this.cyn)(0 < t.BuffId || t.Slot < 0) && -1 === e.findIndex(e => e.BuffId === t.BuffId) && e.push(t);
+        for (const t of this.cyn)(0 < t.BuffId || t.Slot < 0) && -1 === e.findIndex(e => e.BuffId === t.BuffId) && e
+            .push(t);
         return e
     }
     InitPrepareSelectBuff() {
@@ -98,22 +101,27 @@ class MowingTowerTeamInfo {
         this.YLl = e, this.zLl = t
     }
     GetRecommendLevel() {
-        return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.LevelInfo.GetConfig().InstIds[0], ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel)
+        return ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(this.LevelInfo.GetConfig()
+            .InstIds[0], ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel)
     }
     GetIfLevelTooLow() {
         let e = 0,
             t = 0;
         for (const i of this.YLl) {
             var r = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(i),
-                r = (r && (e += r.GetLevelData().GetLevel(), t++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i));
-            r && (e += r.GetLevelData().GetLevel(), t++)
+                r = (r && (e += r.GetLevelData()
+                    .GetLevel(), t++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i));
+            r && (e += r.GetLevelData()
+                .GetLevel(), t++)
         }
         var s = e / t;
         if (s < this.GetRecommendLevel() && 0 != s) return !0;
         for (const n of this.zLl) {
             var o = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(n),
-                o = (o && (e += o.GetLevelData().GetLevel(), t++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(n));
-            o && (e += o.GetLevelData().GetLevel(), t++)
+                o = (o && (e += o.GetLevelData()
+                    .GetLevel(), t++), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(n));
+            o && (e += o.GetLevelData()
+                .GetLevel(), t++)
         }
         s = e / t;
         return s < this.GetRecommendLevel() && 0 != s
@@ -125,7 +133,9 @@ class MowingTowerTeamInfo {
 exports.MowingTowerTeamInfo = MowingTowerTeamInfo;
 class MowingTowerModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CurrentSelectLevelDetailData = void 0, this.CurrentTeamInfo = void 0, this.PlayBackAnimation = !1, this.CurrentSelectActivityId = 0, this.CurrentOptionArea = -1, this.OtherHalfAreaRoleList = [], this.AddLevel = [-1, -1]
+        super(...arguments), this.CurrentSelectLevelDetailData = void 0, this.CurrentTeamInfo = void 0, this
+            .PlayBackAnimation = !1, this.CurrentSelectActivityId = 0, this.CurrentOptionArea = -1, this
+            .OtherHalfAreaRoleList = [], this.AddLevel = [-1, -1]
     }
     IsOpenMowingTowerFormation() {
         return -1 !== this.CurrentOptionArea

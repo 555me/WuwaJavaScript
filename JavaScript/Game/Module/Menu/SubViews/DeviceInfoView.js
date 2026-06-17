@@ -12,7 +12,8 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 class DeviceInfoItemData {
     constructor(e, i, t, s) {
-        this.Id = void 0, this.Name = void 0, this.LowText = void 0, this.GetInfoFunction = void 0, this.Id = e, this.Name = i, this.LowText = t, this.GetInfoFunction = s
+        this.Id = void 0, this.Name = void 0, this.LowText = void 0, this.GetInfoFunction = void 0, this.Id = e,
+            this.Name = i, this.LowText = t, this.GetInfoFunction = s
     }
 }
 exports.DeviceInfoItemData = DeviceInfoItemData;
@@ -32,7 +33,10 @@ class DeviceInfoItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     aHd() {
         var e, i;
-        this.Pe && this.Pe.Name && this.Pe.GetInfoFunction && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.Pe.Name), [i, e] = this.Pe.GetInfoFunction(), this.GetText(1)?.SetText(i), this.Pe.LowText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.Pe.LowText), i = this.GetText(2)) && i.SetUIActive(e)
+        this.Pe && this.Pe.Name && this.Pe.GetInfoFunction && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                0), this.Pe.Name), [i, e] = this.Pe.GetInfoFunction(), this.GetText(1)
+            ?.SetText(i), this.Pe.LowText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), this.Pe
+                .LowText), i = this.GetText(2)) && i.SetUIActive(e)
     }
 }
 exports.DeviceInfoItem = DeviceInfoItem;
@@ -51,9 +55,12 @@ class DeviceInfoView extends UiViewBase_1.UiViewBase {
         await this.U3e(), this.Jfo()
     }
     async U3e() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseBtnActive(!0), this.lqe.SetCloseBtnShowState(!0), this.lqe.SetCloseCallBack(() => {
-            this.CloseMe()
-        })
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this
+                .GetItem(0)
+                .GetOwner()), this.lqe.SetCloseBtnActive(!0), this.lqe.SetCloseBtnShowState(!0), this.lqe
+            .SetCloseCallBack(() => {
+                this.CloseMe()
+            })
     }
     Jfo() {
         this.xqe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Vfg)
@@ -75,7 +82,14 @@ class DeviceInfoView extends UiViewBase_1.UiViewBase {
     }
     Hfg() {
         var e = new Map;
-        return e.set(1, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetCPUInformation()), e.set(3, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGPUInformation()), e.set(5, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGraphicDriverVersion()), e.set(7, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGraphicAPI()), e.set(2, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetMemoryInformation()), e.set(4, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetVideoMemoryInformation()), e.set(6, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGameInstallPath()), e.set(8, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetWindowsVersion()), e
+        return e.set(1, () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetCPUInformation()), e.set(3,
+            () => GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGPUInformation()), e.set(5, () =>
+            GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGraphicDriverVersion()), e.set(7, () =>
+            GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGraphicAPI()), e.set(2, () =>
+            GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetMemoryInformation()), e.set(4, () =>
+            GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetVideoMemoryInformation()), e.set(6, () =>
+            GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetGameInstallPath()), e.set(8, () =>
+            GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetWindowsVersion()), e
     }
 }
 exports.DeviceInfoView = DeviceInfoView;

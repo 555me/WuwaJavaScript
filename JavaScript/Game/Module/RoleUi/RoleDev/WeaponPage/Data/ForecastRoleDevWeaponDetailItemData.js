@@ -12,7 +12,8 @@ class ForecastRoleDevWeaponDetailItemData {
     }
     InitByWeaponType(e, t) {
         this.E1d = [];
-        var r = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(e).WeaponExperience;
+        var r = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(e)
+            .WeaponExperience;
         this.M9d(t) && (this.SYd(e, r), this.Nyd(e))
     }
     M9d(e) {
@@ -39,7 +40,8 @@ class ForecastRoleDevWeaponDetailItemData {
     }
     J7d(e) {
         return e.sort((e, t) => {
-            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.GetConfigId()), t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.GetConfigId());
+            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.GetConfigId()), t =
+                ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.GetConfigId());
             return (e?.QualityId ?? 0) - (t?.QualityId ?? 0)
         })
     }
@@ -56,7 +58,8 @@ class ForecastRoleDevWeaponDetailItemData {
         let i = a;
         for (const s of e) {
             if (i >= t) break;
-            var o = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(s.GetConfigId()).BasicExp,
+            var o = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(s.GetConfigId())
+                .BasicExp,
                 n = Math.ceil((t - i) / o),
                 n = Math.min(n, s.GetCount());
             0 < n && (r.push({
@@ -68,10 +71,12 @@ class ForecastRoleDevWeaponDetailItemData {
     }
     r9d(e, t, r, a) {
         var i;
-        t <= a || 0 === e.length || (e = e[e.length - 1], i = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpItemConfig(e.GetConfigId()).BasicExp, t = Math.ceil((t - a) / i), r.push({
-            ItemId: e.GetConfigId(),
-            RequiredCount: t
-        }))
+        t <= a || 0 === e.length || (e = e[e.length - 1], i = ConfigManager_1.ConfigManager.WeaponConfig
+            .GetWeaponExpItemConfig(e.GetConfigId())
+            .BasicExp, t = Math.ceil((t - a) / i), r.push({
+                ItemId: e.GetConfigId(),
+                RequiredCount: t
+            }))
     }
     Nyd(e) {
         e = this.jyd(e);

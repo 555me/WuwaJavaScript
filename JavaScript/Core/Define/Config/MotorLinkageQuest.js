@@ -24,13 +24,16 @@ class MotorLinkageQuest {
         return this.accessid()
     }
     get RewardInfo() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewardinfoLength(), this.rewardinfoKey, this.rewardinfoValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewardinfoLength(), this.rewardinfoKey, this.rewardinfoValue,
+            this)
     }
     rewardinfoKey(t) {
-        return this.rewardinfo(t)?.key()
+        return this.rewardinfo(t)
+            ?.key()
     }
     rewardinfoValue(t) {
-        return this.rewardinfo(t)?.value()
+        return this.rewardinfo(t)
+            ?.value()
     }
     get HasSticker() {
         return this.hassticker()
@@ -42,7 +45,8 @@ class MotorLinkageQuest {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsMotorLinkageQuest(t, s) {
-        return (s || new MotorLinkageQuest).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new MotorLinkageQuest)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     taskid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -59,7 +63,8 @@ class MotorLinkageQuest {
     taskname(t) {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     accessid() {
         var t = this.J7.__offset(this.z7, 12);
@@ -70,7 +75,8 @@ class MotorLinkageQuest {
     }
     rewardinfo(t, s) {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     rewardinfoLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -83,7 +89,8 @@ class MotorLinkageQuest {
     stickericon(t) {
         var s = this.J7.__offset(this.z7, 18),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.MotorLinkageQuest = MotorLinkageQuest;

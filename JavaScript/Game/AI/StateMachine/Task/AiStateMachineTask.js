@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.AiStateMachineTask = void 0;
 class AiStateMachineTask {
     constructor(t, i) {
-        this.Node = void 0, this.bne = void 0, this.CanBeInterrupt = !1, this.IsAsyncTask = !1, this.Node = t, this.bne = i, this.CanBeInterrupt = i.CanBeInterrupt
+        this.Node = void 0, this.bne = void 0, this.CanBeInterrupt = !1, this.IsAsyncTask = !1, this.Node = t, this
+            .bne = i, this.CanBeInterrupt = i.CanBeInterrupt
     }
     get Type() {
         return this.bne.Type

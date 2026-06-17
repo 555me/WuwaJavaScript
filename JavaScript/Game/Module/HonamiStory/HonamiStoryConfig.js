@@ -16,13 +16,16 @@ const Log_1 = require("../../../Core/Common/Log"),
     HonamiStoryEffectById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryEffectById"),
     HonamiStoryEquipById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryEquipById"),
     HonamiStoryItemById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryItemById"),
-    HonamiStoryItemCollectionByActivityId_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryItemCollectionByActivityId"),
+    HonamiStoryItemCollectionByActivityId_1 = require(
+        "../../../Core/Define/ConfigQuery/HonamiStoryItemCollectionByActivityId"),
     HonamiStoryItemQualityById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryItemQualityById"),
-    HonamiStoryLifeSupportByActivityId_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryLifeSupportByActivityId"),
+    HonamiStoryLifeSupportByActivityId_1 = require(
+        "../../../Core/Define/ConfigQuery/HonamiStoryLifeSupportByActivityId"),
     HonamiStoryLifeSupportById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryLifeSupportById"),
     HonamiStoryLimitTaskByActivityId_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryLimitTaskByActivityId"),
     HonamiStoryLimitTaskById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryLimitTaskById"),
-    HonamiStoryLoadingPerformByBTIdAndTiming_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryLoadingPerformByBTIdAndTiming"),
+    HonamiStoryLoadingPerformByBTIdAndTiming_1 = require(
+        "../../../Core/Define/ConfigQuery/HonamiStoryLoadingPerformByBTIdAndTiming"),
     HonamiStoryLoadingPerformById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryLoadingPerformById"),
     HonamiStoryLoadingPerformByTiming_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryLoadingPerformByTiming"),
     HonamiStoryMapMarkAll_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryMapMarkAll"),
@@ -32,17 +35,20 @@ const Log_1 = require("../../../Core/Common/Log"),
     HonamiStoryMascotByActivityId_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryMascotByActivityId"),
     HonamiStoryMascotById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryMascotById"),
     HonamiStoryOutDialogByActivityId_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryOutDialogByActivityId"),
-    HonamiStoryPluginBoxItemByActivityId_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryPluginBoxItemByActivityId"),
+    HonamiStoryPluginBoxItemByActivityId_1 = require(
+        "../../../Core/Define/ConfigQuery/HonamiStoryPluginBoxItemByActivityId"),
     HonamiStoryPluginBoxItemById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryPluginBoxItemById"),
     HonamiStoryPluginSlotById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryPluginSlotById"),
     HonamiStoryPluginSubTypeById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryPluginSubTypeById"),
     HonamiStoryPluginTagById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryPluginTagById"),
     HonamiStoryPropById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryPropById"),
     HonamiStoryPropLibraryById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryPropLibraryById"),
-    HonamiStoryResidentTaskByActivityId_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryResidentTaskByActivityId"),
+    HonamiStoryResidentTaskByActivityId_1 = require(
+        "../../../Core/Define/ConfigQuery/HonamiStoryResidentTaskByActivityId"),
     HonamiStoryResidentTaskById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryResidentTaskById"),
     HonamiStoryScanMachineById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryScanMachineById"),
-    HonamiStoryScoreRewardByActivityId_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryScoreRewardByActivityId"),
+    HonamiStoryScoreRewardByActivityId_1 = require(
+        "../../../Core/Define/ConfigQuery/HonamiStoryScoreRewardByActivityId"),
     HonamiStoryScoreRewardById_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryScoreRewardById"),
     HonamiStoryTalentByActivityId_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryTalentByActivityId"),
     HonamiStoryWeaponByActivityId_1 = require("../../../Core/Define/ConfigQuery/HonamiStoryWeaponByActivityId"),
@@ -68,7 +74,8 @@ class HonamiStoryConfig extends ConfigBase_1.ConfigBase {
     }
     GetHonamiStoryPropLibrary(o) {
         var i = HonamiStoryPropLibraryById_1.configHonamiStoryPropLibraryById.GetConfig(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "HonamiStoryPropLibrary表无效Id", ["id", o]), []) : i.HonamiStoryPropId
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58,
+            "HonamiStoryPropLibrary表无效Id", ["id", o]), []) : i.HonamiStoryPropId
     }
     GetHonamiStoryProp(o) {
         var i = HonamiStoryPropById_1.configHonamiStoryPropById.GetConfig(o);
@@ -78,7 +85,8 @@ class HonamiStoryConfig extends ConfigBase_1.ConfigBase {
     GetHonamiStoryBuffTempLibrary(o) {
         var i = HonamiStoryBuffTempLibraryById_1.configHonamiStoryBuffTempLibraryById.GetConfig(o);
         if (void 0 !== i) return i.BuffTermpId;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "HonamiStoryBuffTempLibrary表无效Id", ["id", o])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "HonamiStoryBuffTempLibrary表无效Id", ["id",
+            o])
     }
     GetHonamiStoryBuffTempDescFromLibrary(o) {
         o = this.GetHonamiStoryBuffTempLibrary(o);
@@ -101,11 +109,14 @@ class HonamiStoryConfig extends ConfigBase_1.ConfigBase {
     GetHonamiStoryActivityConfig(o) {
         var i = HonamiStoryActivityByActivityId_1.configHonamiStoryActivityByActivityId.GetConfig(o);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryActivity表无效activityId", ["activityId", o])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryActivity表无效activityId", [
+            "activityId", o
+        ])
     }
     GetAllActivityConfig() {
         var o = HonamiStoryActivityAll_1.configHonamiStoryActivityAll.GetConfigList();
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "HonamiStoryActivity表无效All"), []) : o
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77,
+            "HonamiStoryActivity表无效All"), []) : o
     }
     GetHonamiStoryMascotConfig(o) {
         var i = HonamiStoryMascotById_1.configHonamiStoryMascotById.GetConfig(o);
@@ -114,38 +125,49 @@ class HonamiStoryConfig extends ConfigBase_1.ConfigBase {
     }
     GetHonamiStoryMascotConfigList(o) {
         var i = HonamiStoryMascotByActivityId_1.configHonamiStoryMascotByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryMascot表无效activityId", ["activityId", o]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryMascot表无效activityId", ["activityId", o]), []) : i
     }
     GetHonamiStoryAreaConfig(o) {
         if (0 !== o) {
             var i = HonamiStoryAreaById_1.configHonamiStoryAreaById.GetConfig(o);
             if (void 0 !== i) return i;
-            Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryArea表无效areaId", ["areaId", o])
+            Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryArea表无效areaId", ["areaId",
+                o
+            ])
         }
     }
     GetHonamiStoryAreaConfigList(o) {
         var i = HonamiStoryAreaByActivityId_1.configHonamiStoryAreaByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryArea表无效activityId", ["activityId", o]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryArea表无效activityId", ["activityId", o]), []) : i
     }
     GetHonamiStoryLimitTaskConfigList(o) {
         var i = HonamiStoryLimitTaskByActivityId_1.configHonamiStoryLimitTaskByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryLimitTask表无效activityId", ["activityId", o]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryLimitTask表无效activityId", ["activityId", o]), []) : i
     }
     GetHonamiStoryPermanentTaskConfigList(o) {
-        var i = HonamiStoryResidentTaskByActivityId_1.configHonamiStoryResidentTaskByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryResidentTask表无效activityId", ["activityId", o]), []) : i
+        var i = HonamiStoryResidentTaskByActivityId_1.configHonamiStoryResidentTaskByActivityId.GetConfigList(
+        o);
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryResidentTask表无效activityId", ["activityId", o]), []) : i
     }
     GetHonamiStoryScoreRewardConfigList(o) {
         var i = HonamiStoryScoreRewardByActivityId_1.configHonamiStoryScoreRewardByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryScoreReward表无效activityId", ["activityId", o]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryScoreReward表无效activityId", ["activityId", o]), []) : i
     }
     GetHonamiStoryTalentConfigList(o) {
         var i = HonamiStoryTalentByActivityId_1.configHonamiStoryTalentByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryTalent表无效activityId", ["activityId", o]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryTalent表无效activityId", ["activityId", o]), []) : i
     }
     GetHonamiStoryItemCollectionConfigList(o) {
-        var i = HonamiStoryItemCollectionByActivityId_1.configHonamiStoryItemCollectionByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryItemCollection表无效activityId", ["activityId", o]), []) : i
+        var i = HonamiStoryItemCollectionByActivityId_1.configHonamiStoryItemCollectionByActivityId
+            .GetConfigList(o);
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryItemCollection表无效activityId", ["activityId", o]), []) : i
     }
     GetHonamiStoryAreaTaskById(o) {
         var i = HonamiStoryAreaTaskById_1.configHonamiStoryAreaTaskById.GetConfig(o);
@@ -189,7 +211,8 @@ class HonamiStoryConfig extends ConfigBase_1.ConfigBase {
     }
     GetLifeSupportList(o) {
         var i = HonamiStoryLifeSupportByActivityId_1.configHonamiStoryLifeSupportByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryLifeSupport表无效id", ["activityId", o]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryLifeSupport表无效id", ["activityId", o]), []) : i
     }
     GetWeaponConfig(o) {
         if (0 !== o) {
@@ -199,11 +222,13 @@ class HonamiStoryConfig extends ConfigBase_1.ConfigBase {
     }
     GetHonamiStoryWeaponConfigList(o) {
         var i = HonamiStoryWeaponByActivityId_1.configHonamiStoryWeaponByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryWeapon表无效activityId", ["activityId", o]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryWeapon表无效activityId", ["activityId", o]), []) : i
     }
     GetHonamiStoryOutDialogList(o) {
         var i = HonamiStoryOutDialogByActivityId_1.configHonamiStoryOutDialogByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryOutDialog表无效id", ["activityId", o]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryOutDialog表无效id", ["activityId", o]), []) : i
     }
     GetEffectConfig(o) {
         var i = HonamiStoryEffectById_1.configHonamiStoryEffectById.GetConfig(o);
@@ -226,20 +251,25 @@ class HonamiStoryConfig extends ConfigBase_1.ConfigBase {
     GetLoadingPerformConfigById(o) {
         var i = HonamiStoryLoadingPerformById_1.configHonamiStoryLoadingPerformById.GetConfig(o);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryLoadingPerform表无效id", ["id", o])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryLoadingPerform表无效id", ["id",
+            o])
     }
     GetLoadingPerformConfigByBtAndTime(o, i) {
-        var r = HonamiStoryLoadingPerformByBTIdAndTiming_1.configHonamiStoryLoadingPerformByBTIdAndTiming.GetConfig(o, i);
+        var r = HonamiStoryLoadingPerformByBTIdAndTiming_1.configHonamiStoryLoadingPerformByBTIdAndTiming
+            .GetConfig(o, i);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryLoadingPerform表无效BtId/timing", ["BtId", o], ["Timing", i])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryLoadingPerform表无效BtId/timing",
+            ["BtId", o], ["Timing", i])
     }
     GetLoadingPerformConfigListByTiming(o) {
         var i = HonamiStoryLoadingPerformByTiming_1.configHonamiStoryLoadingPerformByTiming.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryLoadingPerform表无效timing", ["timing", o]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78,
+            "HonamiStoryLoadingPerform表无效timing", ["timing", o]), []) : i
     }
     GetHonamiMapMarkList() {
         var o = HonamiStoryMapMarkAll_1.configHonamiStoryMapMarkAll.GetConfigList();
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 86, "HonamiStoryMapMark表无效"), []) : o
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 86,
+            "HonamiStoryMapMark表无效"), []) : o
     }
     GetHonamiMapMarkById(o) {
         var i = HonamiStoryMapMarkById_1.configHonamiStoryMapMarkById.GetConfig(o);
@@ -250,7 +280,8 @@ class HonamiStoryConfig extends ConfigBase_1.ConfigBase {
         return HonamiStoryMarkWhiteListById_1.configHonamiStoryMarkWhiteListById.GetConfig(o)
     }
     GetHonamiScanItemWhileListIds() {
-        return HonamiStoryMarkWhiteListAll_1.configHonamiStoryMarkWhiteListAll.GetConfigList()?.map(o => o.Id) ?? []
+        return HonamiStoryMarkWhiteListAll_1.configHonamiStoryMarkWhiteListAll.GetConfigList()
+            ?.map(o => o.Id) ?? []
     }
     GetHonamiStoryPluginBoxItemById(o) {
         var i = HonamiStoryPluginBoxItemById_1.configHonamiStoryPluginBoxItemById.GetConfig(o);
@@ -258,17 +289,23 @@ class HonamiStoryConfig extends ConfigBase_1.ConfigBase {
         Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "HonamiStoryPluginBoxItem表无效Id", ["Id", o])
     }
     GetHonamiStoryPluginBoxItemList(o) {
-        var i = HonamiStoryPluginBoxItemByActivityId_1.configHonamiStoryPluginBoxItemByActivityId.GetConfigList(o);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "HonamiStoryPluginBoxItem表无效ActivityId", ["activityId", o]), []) : i
+        var i = HonamiStoryPluginBoxItemByActivityId_1.configHonamiStoryPluginBoxItemByActivityId.GetConfigList(
+            o);
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58,
+            "HonamiStoryPluginBoxItem表无效ActivityId", ["activityId", o]), []) : i
     }
     GetScrollingSpeed() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("HonamiStoryScrollMoveSpeed") ?? 10
     }
     GetDragThresholdSpeed() {
-        return CommonParamById_1.configCommonParamById.GetIntConfig("HonamiStoryDragBeginDistanceThreshold") ?? 9
+        return CommonParamById_1.configCommonParamById.GetIntConfig("HonamiStoryDragBeginDistanceThreshold") ??
+            9
     }
     GetDragOffset() {
-        return HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() ? [CommonParamById_1.configCommonParamById.GetIntConfig("HonamiStoryMobileDragOffsetX") ?? 0, CommonParamById_1.configCommonParamById.GetIntConfig("HonamiStoryMobileDragOffsetY") ?? 140] : [0, 0]
+        return HonamiStoryUtil_1.HonamiStoryUtil.IsMobileView() ? [CommonParamById_1.configCommonParamById
+            .GetIntConfig("HonamiStoryMobileDragOffsetX") ?? 0, CommonParamById_1.configCommonParamById
+            .GetIntConfig("HonamiStoryMobileDragOffsetY") ?? 140
+        ] : [0, 0]
     }
     GetPickUpRange() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("HonamiStoryMobilePickUpRange") ?? 1e3

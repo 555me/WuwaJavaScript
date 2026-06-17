@@ -25,7 +25,8 @@ class RogueInfoViewModel {
     }
     GetElementInfoList() {
         var e = new Array;
-        for (const r of ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().ElementList) {
+        for (const r of ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId()
+                .ElementList) {
             var t = this.Rao.ElementDict.get(r) ?? 0;
             e.push(new RoguelikeDefine_1.ElementInfo(r, t))
         }

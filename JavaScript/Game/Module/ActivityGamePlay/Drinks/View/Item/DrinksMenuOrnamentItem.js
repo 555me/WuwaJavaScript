@@ -8,9 +8,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class DrinksMenuOrnamentItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Id = 0, this.IsSelectOnCb = void 0, this.OnToggleStateChangeFunction = void 0, this.Yai = t => {
-            1 === t && this.OnToggleStateChangeFunction && this.OnToggleStateChangeFunction(this.Id)
-        }
+        super(...arguments), this.Id = 0, this.IsSelectOnCb = void 0, this.OnToggleStateChangeFunction = void 0,
+            this.Yai = t => {
+                1 === t && this.OnToggleStateChangeFunction && this.OnToggleStateChangeFunction(this.Id)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,7 +21,8 @@ class DrinksMenuOrnamentItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).OnStateChange.Add(this.Yai)
+        this.GetExtendToggle(0)
+            .OnStateChange.Add(this.Yai)
     }
     OnSelected(t) {
         this.IsSelectOnCb && 0 !== this.Id && this.Oei(this.IsSelectOnCb(this.Id))
@@ -28,10 +30,12 @@ class DrinksMenuOrnamentItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, i, e) {
         this.Id = t;
         var s = ConfigManager_1.ConfigManager.DrinksConfig.GetOrnament(t);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s.Name), this.SetTextureByPath(s.Icon, this.GetTexture(1)), this.IsSelectOnCb && this.Oei(this.IsSelectOnCb(t))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s.Name), this.SetTextureByPath(s.Icon, this
+            .GetTexture(1)), this.IsSelectOnCb && this.Oei(this.IsSelectOnCb(t))
     }
     Oei(t, i = !1) {
-        this.GetExtendToggle(0).SetToggleState(t ? 1 : 0, i)
+        this.GetExtendToggle(0)
+            .SetToggleState(t ? 1 : 0, i)
     }
 }
 exports.DrinksMenuOrnamentItem = DrinksMenuOrnamentItem;

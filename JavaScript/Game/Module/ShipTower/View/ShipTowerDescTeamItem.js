@@ -15,17 +15,19 @@ const UE = require("ue"),
     ShipTowerWordItem_1 = require("./ShipTowerWordItem");
 class ShipTowerDescTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.fGt = void 0, this.tFe = void 0, this.GG_ = void 0, this.fDo = void 0, this.RoleClickCallBack = void 0, this.BuffClickCallBack = void 0, this.MechanismClickCallBack = void 0, this.ks_ = () => {
-            this.MechanismClickCallBack?.(this.fGt)
-        }, this.IA_ = () => {
-            this.RoleClickCallBack?.(this.fGt)
-        }, this.Os_ = () => {
-            this.fDo.SetSelected(!1, !0), this.BuffClickCallBack?.(this.fGt)
-        }, this.uyi = () => {
-            return new ShipTowerRoleItem_1.ShipTowerRoleItem
-        }, this.KHe = () => {
-            return new ShipTowerWordItem_1.ShipTowerWordItem
-        }
+        super(...arguments), this.fGt = void 0, this.tFe = void 0, this.GG_ = void 0, this.fDo = void 0, this
+            .RoleClickCallBack = void 0, this.BuffClickCallBack = void 0, this.MechanismClickCallBack = void 0,
+            this.ks_ = () => {
+                this.MechanismClickCallBack?.(this.fGt)
+            }, this.IA_ = () => {
+                this.RoleClickCallBack?.(this.fGt)
+            }, this.Os_ = () => {
+                this.fDo.SetSelected(!1, !0), this.BuffClickCallBack?.(this.fGt)
+            }, this.uyi = () => {
+                return new ShipTowerRoleItem_1.ShipTowerRoleItem
+            }, this.KHe = () => {
+                return new ShipTowerWordItem_1.ShipTowerWordItem
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -56,29 +58,49 @@ class ShipTowerDescTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
         await super.OnBeforeStartAsync();
         var e = this.GetHorizontalLayout(10),
             i = this.GetMultiTemplateLayout(14),
-            t = this.GetItem(15).GetOwner();
-        this.tFe = new GenericLayout_1.GenericLayout(e, this.uyi), this.GG_ = new GenericLayout_1.GenericLayout(i, this.KHe, t), this.fDo = new SmallItemGrid_1.SmallItemGrid, this.fDo.Initialize(this.GetItem(11).GetOwner()), this.fDo.BindOnExtendToggleClicked(this.Os_), this.fDo.BindEmptySlotButtonCallback(this.Os_), this.fDo.BindOnCanExecuteChange(() => !1), this.GetExtendToggle(12).bLockStateOnSelect = !0, this.SetTeamToggleIsSelect(!1)
+            t = this.GetItem(15)
+            .GetOwner();
+        this.tFe = new GenericLayout_1.GenericLayout(e, this.uyi), this.GG_ = new GenericLayout_1.GenericLayout(
+                i, this.KHe, t), this.fDo = new SmallItemGrid_1.SmallItemGrid, this.fDo.Initialize(this.GetItem(
+                    11)
+                .GetOwner()), this.fDo.BindOnExtendToggleClicked(this.Os_), this.fDo
+            .BindEmptySlotButtonCallback(this.Os_), this.fDo.BindOnCanExecuteChange(() => !1), this
+            .GetExtendToggle(12)
+            .bLockStateOnSelect = !0, this.SetTeamToggleIsSelect(!1)
     }
     OnBeforeCreate() {}
     OnStart() {}
     OnBeforeDestroy() {}
     Refresh(e) {
-        var i = (this.fGt = e).GetInstanceDungeonCfg(),
+        var i = (this.fGt = e)
+            .GetInstanceDungeonCfg(),
             t = e.GetShipTowerStageCfg(),
             r = ModelManager_1.ModelManager.ShipTowerModel.GetRecommendLevelByInstId(e.InstId),
-            t = (this.GetText(0).ShowTextNew(e.TeamInstName), this.GetText(16).ShowTextNew(e.TeamName), this.GetText(1).SetText(e.CurrentScore.toString()), this.Gs_(t?.BuffId ?? []), this.GetText(3).ShowTextNew("GhostShipMonster_Text1"), this.GetText(13).ShowTextNew(i.DungeonDesc), this.SetTextureByPath(i.DifficultyIcon, this.GetTexture(8)), this.GetText(9)),
-            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(t, ShipTowerDefine_1.shipTowerTextKey.RecommendLevel, r), e.StageId),
+            t = (this.GetText(0)
+                .ShowTextNew(e.TeamInstName), this.GetText(16)
+                .ShowTextNew(e.TeamName), this.GetText(1)
+                .SetText(e.CurrentScore.toString()), this.Gs_(t?.BuffId ?? []), this.GetText(3)
+                .ShowTextNew("GhostShipMonster_Text1"), this.GetText(13)
+                .ShowTextNew(i.DungeonDesc), this.SetTextureByPath(i.DifficultyIcon, this.GetTexture(8)), this
+                .GetText(9)),
+            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(t, ShipTowerDefine_1.shipTowerTextKey.RecommendLevel, r), e
+                .StageId),
             t = ModelManager_1.ModelManager.ShipTowerModel.GetStageDataById(i);
-        this.GetItem(17).SetUIActive(t.IsQuickPass), this.UpdateRoleList(), this.UpdateBuff(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, this.constructor.name, ["Refresh", this.fGt])
+        this.GetItem(17)
+            .SetUIActive(t.IsQuickPass), this.UpdateRoleList(), this.UpdateBuff(), Log_1.Log.CheckDebug() &&
+            Log_1.Log.Debug("ShipTower", 69, this.constructor.name, ["Refresh", this.fGt])
     }
     SetTeamToggleIsSelect(e) {
         e = e ? 1 : 0;
-        this.GetExtendToggle(12)?.SetToggleStateForce(e)
+        this.GetExtendToggle(12)
+            ?.SetToggleStateForce(e)
     }
     Gs_(e) {
         var i = ShipTowerDefine_1.shipTowerTextKey.WordTitle;
         let t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i, i);
-        e.length || (i = ShipTowerDefine_1.shipTowerTextKey.WordNull, e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i, i), t = t + "  " + e), this.GetText(2).SetText(t), this.GG_.RefreshByData(this.fGt.GetWordInfoList())
+        e.length || (i = ShipTowerDefine_1.shipTowerTextKey.WordNull, e = ConfigManager_1.ConfigManager
+                .TextConfig.GetMultiTextByKey(i, i), t = t + "  " + e), this.GetText(2)
+            .SetText(t), this.GG_.RefreshByData(this.fGt.GetWordInfoList())
     }
     UpdateRoleList() {
         this.tFe.RefreshByData(this.fGt.GetUseRoleList())
@@ -97,7 +119,8 @@ class ShipTowerDescTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
         let i = void 0;
         switch (e[0]) {
             case "Desc":
-                i = this.GetText(13)?.GetParentAsUIItem();
+                i = this.GetText(13)
+                    ?.GetParentAsUIItem();
                 break;
             case "Item":
                 i = this.fDo.GetRootItem();
@@ -106,7 +129,8 @@ class ShipTowerDescTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
                 i = this.GetGuideUiItem("1");
                 break;
             case "TeamAndItemOuter":
-                i = this.GetExtendToggle(12)?.GetRootComponent()
+                i = this.GetExtendToggle(12)
+                    ?.GetRootComponent()
         }
         return i ? [i, i] : void 0
     }

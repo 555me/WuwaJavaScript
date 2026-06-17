@@ -16,7 +16,9 @@ class SmallItemGridExchangeRewardComponent extends SmallItemGridVisibleComponent
         ]
     }
     OnStart() {
-        this.GetSprite(1).SetColor(UE.Color.FromHex("#468fba")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "InstanceDungeon_ExchangeReward")
+        this.GetSprite(1)
+            .SetColor(UE.Color.FromHex("#468fba")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0),
+                "InstanceDungeon_ExchangeReward")
     }
 }
 exports.SmallItemGridExchangeRewardComponent = SmallItemGridExchangeRewardComponent;

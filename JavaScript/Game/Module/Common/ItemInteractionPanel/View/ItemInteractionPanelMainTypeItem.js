@@ -29,10 +29,13 @@ class ItemInteractionPanelMainTypeItem extends UiPanelBase_1.UiPanelBase {
         this.SPt = void 0
     }
     SetSelected(e) {
-        e ? this.GetExtendToggle(1).SetToggleState(1) : this.GetExtendToggle(1).SetToggleState(0)
+        e ? this.GetExtendToggle(1)
+            .SetToggleState(1) : this.GetExtendToggle(1)
+            .SetToggleState(0)
     }
     SetRedDotVisible(e) {
-        this.GetItem(2)?.SetUIActive(e)
+        this.GetItem(2)
+            ?.SetUIActive(e)
     }
     BindOnExtendToggleStateChanged(e) {
         this.SPt = e

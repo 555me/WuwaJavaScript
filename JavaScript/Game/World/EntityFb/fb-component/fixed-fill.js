@@ -13,10 +13,12 @@ class FixedFill {
         return this.bb_pos = i, this.bb = t, this
     }
     static getRootAsFixedFill(i, t) {
-        return (t || new FixedFill).__init(i.readInt32(i.position()) + i.position(), i)
+        return (t || new FixedFill)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     static getSizePrefixedRootAsFixedFill(i, t) {
-        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FixedFill).__init(i.readInt32(i.position()) + i.position(), i)
+        return i.setPosition(i.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new FixedFill)
+            .__init(i.readInt32(i.position()) + i.position(), i)
     }
     type(i) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -28,11 +30,13 @@ class FixedFill {
     }
     centre(i) {
         var t = this.bb.__offset(this.bb_pos, 8);
-        return t ? (i || new piece_index_js_1.PieceIndex).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (i || new piece_index_js_1.PieceIndex)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     config(i) {
         var t = this.bb.__offset(this.bb_pos, 10);
-        return t ? (i || new jigsaw_config_js_1.JigsawConfig).__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
+        return t ? (i || new jigsaw_config_js_1.JigsawConfig)
+            .__init(this.bb.__indirect(this.bb_pos + t), this.bb) : void 0
     }
     static startFixedFill(i) {
         i.startObject(4)

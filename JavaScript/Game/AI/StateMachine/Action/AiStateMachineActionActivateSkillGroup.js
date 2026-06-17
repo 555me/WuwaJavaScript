@@ -9,7 +9,8 @@ class AiStateMachineActionActivateSkillGroup extends AiStateMachineAction_1.AiSt
         super(...arguments), this.ConfigId = 0, this.Activate = !1
     }
     OnInit(t) {
-        return this.ConfigId = t.ActionActivateSkillGroup.ConfigId, this.Activate = t.ActionActivateSkillGroup.Activate, !0
+        return this.ConfigId = t.ActionActivateSkillGroup.ConfigId, this.Activate = t.ActionActivateSkillGroup
+            .Activate, !0
     }
     DoAction() {
         this.Node.AiController?.AiSkill?.ActivateSkillGroup(this.ConfigId, this.Activate)

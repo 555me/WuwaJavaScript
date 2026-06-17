@@ -11,10 +11,12 @@ class EndFlowTemplate {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEndFlowTemplate(t, e) {
-        return (e || new EndFlowTemplate).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EndFlowTemplate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEndFlowTemplate(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EndFlowTemplate).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EndFlowTemplate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     isResetPosition() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +32,8 @@ class EndFlowTemplate {
         return t.endObject()
     }
     static createEndFlowTemplate(t, e) {
-        return EndFlowTemplate.startEndFlowTemplate(t), EndFlowTemplate.addIsResetPosition(t, e), EndFlowTemplate.endEndFlowTemplate(t)
+        return EndFlowTemplate.startEndFlowTemplate(t), EndFlowTemplate.addIsResetPosition(t, e), EndFlowTemplate
+            .endEndFlowTemplate(t)
     }
 }
 exports.EndFlowTemplate = EndFlowTemplate;

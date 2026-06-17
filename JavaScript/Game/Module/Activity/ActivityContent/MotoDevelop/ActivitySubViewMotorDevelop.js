@@ -19,13 +19,16 @@ const UE = require("ue"),
     ActivityMotoDevelopController_1 = require("./ActivityMotoDevelopController");
 class ActivitySubViewMotorDevelop extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.TaskGenericLayout = void 0, this.PanelLock = void 0, this.ActivityData = void 0, this.TitleComponent = void 0, this.g5m = () => {
-            var t = ConfigManager_1.ConfigManager.ActivityMotorDevelopConfig.GetActivityDataById(ActivityMotoDevelopController_1.ActivityMotorDevelopController.ActivityId);
-            t && ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.OpenMotorDevelopTechTreeTabView(t.SkillTreeId)
-        }, this.RefreshTaskLayout = (t = !1) => {
-            var e = ActivityMotoDevelopController_1.ActivityMotorDevelopController.GetActivityData();
-            e && this.TaskGenericLayout.RefreshByDataAsync(e.GetMotorDevelopTaskList() ?? [], t)
-        }, this.V2e = () => new ActivitySubViewMotorDevelopMonsterItem
+        super(...arguments), this.TaskGenericLayout = void 0, this.PanelLock = void 0, this.ActivityData =
+            void 0, this.TitleComponent = void 0, this.g5m = () => {
+                var t = ConfigManager_1.ConfigManager.ActivityMotorDevelopConfig.GetActivityDataById(
+                    ActivityMotoDevelopController_1.ActivityMotorDevelopController.ActivityId);
+                t && ControllerHolder_1.ControllerHolder.MotorcycleDevelopController
+                    .OpenMotorDevelopTechTreeTabView(t.SkillTreeId)
+            }, this.RefreshTaskLayout = (t = !1) => {
+                var e = ActivityMotoDevelopController_1.ActivityMotorDevelopController.GetActivityData();
+                e && this.TaskGenericLayout.RefreshByDataAsync(e.GetMotorDevelopTaskList() ?? [], t)
+            }, this.V2e = () => new ActivitySubViewMotorDevelopMonsterItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -42,17 +45,22 @@ class ActivitySubViewMotorDevelop extends ActivitySubViewBase_1.ActivitySubViewB
         this.TaskGenericLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.V2e);
         var t = [],
             e = this.GetItem(0),
-            e = (this.TitleComponent = new ActivityTitleTypeA_1.ActivityTitleTypeA, t.push(this.TitleComponent.CreateThenShowByActorAsync(e.GetOwner())), this.GetItem(3));
-        this.PanelLock = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, t.push(this.PanelLock.CreateThenShowByActorAsync(e.GetOwner())), await Promise.all(t)
+            e = (this.TitleComponent = new ActivityTitleTypeA_1.ActivityTitleTypeA, t.push(this.TitleComponent
+                .CreateThenShowByActorAsync(e.GetOwner())), this.GetItem(3));
+        this.PanelLock = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, t.push(this.PanelLock
+            .CreateThenShowByActorAsync(e.GetOwner())), await Promise.all(t)
     }
     OnStart() {
-        ActivityMotoDevelopController_1.ActivityMotorDevelopController.RefreshFirstUnlockUnReadRedDot(), this.TitleComponent.SetActivityBaseData(this.ActivityBaseData), this.TitleComponent.SetTitleByText(this.ActivityBaseData.GetTitle())
+        ActivityMotoDevelopController_1.ActivityMotorDevelopController.RefreshFirstUnlockUnReadRedDot(), this
+            .TitleComponent.SetActivityBaseData(this.ActivityBaseData), this.TitleComponent.SetTitleByText(this
+                .ActivityBaseData.GetTitle())
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorDevelopTaskUpdate, this.RefreshTaskLayout)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorDevelopTaskUpdate, this.RefreshTaskLayout)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorDevelopTaskUpdate, this
+            .RefreshTaskLayout)
     }
     OnRefreshView() {
         this.RefreshTimerText(), this.RefreshTaskLayout(!0), this._Fe()
@@ -62,9 +70,14 @@ class ActivitySubViewMotorDevelop extends ActivitySubViewBase_1.ActivitySubViewB
     }
     _Fe() {
         var t = this.ActivityBaseData.IsUnLock();
-        this.GetItem(3).SetUIActive(!t), this.GetButton(4).RootUIComp.SetUIActive(t), t || (t = this.ActivityBaseData.ConditionGroupId, (t = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t)) && this.PanelLock.SetTextByTextId(t), this.PanelLock.ButtonCallBack = () => {
-            ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(this.ActivityBaseData.Id)
-        })
+        this.GetItem(3)
+            .SetUIActive(!t), this.GetButton(4)
+            .RootUIComp.SetUIActive(t), t || (t = this.ActivityBaseData.ConditionGroupId, (t =
+                    LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t)) && this.PanelLock
+                .SetTextByTextId(t), this.PanelLock.ButtonCallBack = () => {
+                    ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(this
+                        .ActivityBaseData.Id)
+                })
     }
     RefreshTimerText() {
         var [t, e] = this.GetTimeVisibleAndRemainTime();
@@ -89,14 +102,17 @@ class ActivitySubViewMotorDevelopMonsterItem extends GridProxyAbstract_1.GridPro
         ]
     }
     OnStart() {
-        this.RewardItem = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.RewardItem.Initialize(this.GetItem(1).GetOwner()), this.RewardItem.BindOnExtendTogglePress(t => {
+        this.RewardItem = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.RewardItem.Initialize(this
+            .GetItem(1)
+            .GetOwner()), this.RewardItem.BindOnExtendTogglePress(t => {
             var e = this.Data.s5n;
             switch (this.Data.H6n) {
                 case Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken:
                 case Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning:
                     break;
                 case Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish:
-                    ActivityMotoDevelopController_1.ActivityMotorDevelopController.RewardReceiveRequest([e])
+                    ActivityMotoDevelopController_1.ActivityMotorDevelopController.RewardReceiveRequest(
+                        [e])
             }
         })
     }
@@ -109,7 +125,10 @@ class ActivitySubViewMotorDevelopMonsterItem extends GridProxyAbstract_1.GridPro
                 n = (this.RewardItem.Refresh([{
                     IncId: 0,
                     ItemId: r
-                }, s]), this.RewardItem.SetReceivedVisible(t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken), this.RewardItem.SetLockVisible(t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning), this.RewardItem.SetReceivableVisible(t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), this.GetTexture(5)),
+                }, s]), this.RewardItem.SetReceivedVisible(t.H6n === Protocol_1.Aki.Protocol.Bwu
+                    .Proto_ConditionTaskTaken), this.RewardItem.SetLockVisible(t.H6n === Protocol_1.Aki
+                    .Protocol.Bwu.Proto_ConditionTaskRunning), this.RewardItem.SetReceivableVisible(t
+                    .H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), this.GetTexture(5)),
                 l = this.GetTexture(4);
             switch (n.SetUIActive(!1), l.SetUIActive(!1), t.H6n) {
                 case Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning:
@@ -120,7 +139,8 @@ class ActivitySubViewMotorDevelopMonsterItem extends GridProxyAbstract_1.GridPro
                 case Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken:
                     l.SetUIActive(!0)
             }
-            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), o.TaskName), this.GetText(3).SetText(`(${t.lMs}/${t.j6n})`)
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), o.TaskName), this.GetText(3)
+                .SetText(`(${t.lMs}/${t.j6n})`)
         }
     }
 }

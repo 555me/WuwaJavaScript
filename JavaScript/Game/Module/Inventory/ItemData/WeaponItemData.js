@@ -17,13 +17,16 @@ class WeaponItemData extends AttributeItemData_1.AttributeItemData {
         return 2
     }
     GetQuality() {
-        return this.GetConfig()?.QualityId
+        return this.GetConfig()
+            ?.QualityId
     }
     GetSortIndex() {
-        return this.GetConfig()?.SortIndex
+        return this.GetConfig()
+            ?.SortIndex
     }
     GetItemAccess() {
-        return this.GetConfig()?.ItemAccess
+        return this.GetConfig()
+            ?.ItemAccess
     }
     GetMaxStackCount() {
         return 1
@@ -33,7 +36,8 @@ class WeaponItemData extends AttributeItemData_1.AttributeItemData {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e) ?? ""
     }
     GetRedDotDisableRule() {
-        return this.GetConfig().RedDotDisableRule
+        return this.GetConfig()
+            .RedDotDisableRule
     }
     GetItemViewDataInfo(e) {
         var t, a, r = this.GetConfig();

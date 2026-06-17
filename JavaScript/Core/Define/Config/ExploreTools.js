@@ -57,10 +57,12 @@ class ExploreTools {
         return GameUtils_1.GameUtils.ConvertToMap(this.sortLength(), this.sortKey, this.sortValue, this)
     }
     sortKey(t) {
-        return this.sort(t)?.key()
+        return this.sort(t)
+            ?.key()
     }
     sortValue(t) {
-        return this.sort(t)?.value()
+        return this.sort(t)
+            ?.value()
     }
     get AutoFill() {
         return this.autofill()
@@ -78,19 +80,24 @@ class ExploreTools {
         return GameUtils_1.GameUtils.ConvertToMap(this.costLength(), this.costKey, this.costValue, this)
     }
     costKey(t) {
-        return this.cost(t)?.key()
+        return this.cost(t)
+            ?.key()
     }
     costValue(t) {
-        return this.cost(t)?.value()
+        return this.cost(t)
+            ?.value()
     }
     get Authorization() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.authorizationLength(), this.authorizationKey, this.authorizationValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.authorizationLength(), this.authorizationKey, this
+            .authorizationValue, this)
     }
     authorizationKey(t) {
-        return this.authorization(t)?.key()
+        return this.authorization(t)
+            ?.key()
     }
     authorizationValue(t) {
-        return this.authorization(t)?.value()
+        return this.authorization(t)
+            ?.value()
     }
     get SummonConfigId() {
         return this.summonconfigid()
@@ -99,7 +106,8 @@ class ExploreTools {
         return this.z7 = t, this.J7 = i, this
     }
     static getRootAsExploreTools(t, i) {
-        return (i || new ExploreTools).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ExploreTools)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     phantomskillid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -108,7 +116,8 @@ class ExploreTools {
     name(t) {
         var i = this.J7.__offset(this.z7, 6),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     skilltype() {
         var t = this.J7.__offset(this.z7, 8);
@@ -127,7 +136,9 @@ class ExploreTools {
     }
     roulettetypeArray() {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     canequip() {
         var t = this.J7.__offset(this.z7, 12);
@@ -152,7 +163,8 @@ class ExploreTools {
     currentskillinfo(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     helpid() {
         var t = this.J7.__offset(this.z7, 24);
@@ -161,17 +173,20 @@ class ExploreTools {
     icon(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     background(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     battleviewicon(t) {
         var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(i), i
     }
     sortid() {
         var t = this.J7.__offset(this.z7, 32);
@@ -182,7 +197,8 @@ class ExploreTools {
     }
     sort(t, i) {
         var s = this.J7.__offset(this.z7, 34);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     sortLength() {
         var t = this.J7.__offset(this.z7, 34);
@@ -209,7 +225,8 @@ class ExploreTools {
     }
     cost(t, i) {
         var s = this.J7.__offset(this.z7, 44);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     costLength() {
         var t = this.J7.__offset(this.z7, 44);
@@ -220,7 +237,8 @@ class ExploreTools {
     }
     authorization(t, i) {
         var s = this.J7.__offset(this.z7, 46);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     authorizationLength() {
         var t = this.J7.__offset(this.z7, 46);

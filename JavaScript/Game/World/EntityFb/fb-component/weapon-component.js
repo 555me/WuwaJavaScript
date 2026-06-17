@@ -11,10 +11,12 @@ class WeaponComponent {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsWeaponComponent(t, e) {
-        return (e || new WeaponComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new WeaponComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsWeaponComponent(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new WeaponComponent).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new WeaponComponent)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     disabled() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class WeaponComponent {
         return t.endObject()
     }
     static createWeaponComponent(t, e, n) {
-        return WeaponComponent.startWeaponComponent(t), WeaponComponent.addDisabled(t, e), WeaponComponent.addWeaponId(t, n), WeaponComponent.endWeaponComponent(t)
+        return WeaponComponent.startWeaponComponent(t), WeaponComponent.addDisabled(t, e), WeaponComponent
+            .addWeaponId(t, n), WeaponComponent.endWeaponComponent(t)
     }
 }
 exports.WeaponComponent = WeaponComponent;

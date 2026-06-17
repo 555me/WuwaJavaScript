@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbSequenceTrackControlPoint_1 = require("./FbSequenceTrackControlPoint");
 class FbSequenceTrackControl {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.mHh = !1, this.CHh = void 0, this.hHh = !1, this.lHh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.mHh = !1, this.CHh = void 0, this.hHh = !1,
+            this.lHh = void 0
     }
     static Create(t) {
         if (t) return new FbSequenceTrackControl(t)

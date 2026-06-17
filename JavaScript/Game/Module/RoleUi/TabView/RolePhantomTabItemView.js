@@ -22,7 +22,10 @@ class RolePhantomAttributeItem extends UiPanelBase_1.UiPanelBase {
     }
     ShowTemp(t) {
         var e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t.Id);
-        e ? (this.GetText(0).ShowTextNew(e.Name), this.SetTextureByPath(e.Icon, this.GetTexture(2)), this.GetText(1).SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(t.Id, t.Value))) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "属性表中找不到对应的属性ID配置数据")
+        e ? (this.GetText(0)
+            .ShowTextNew(e.Name), this.SetTextureByPath(e.Icon, this.GetTexture(2)), this.GetText(1)
+            .SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(t.Id, t
+                .Value))) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "属性表中找不到对应的属性ID配置数据")
     }
 }
 exports.RolePhantomAttributeItem = RolePhantomAttributeItem;
@@ -31,7 +34,9 @@ class RolePhantomItem extends UiPanelBase_1.UiPanelBase {
         super(), this.Id = 0, this.OnClick = () => {
             this.ClickFunction && this.ClickFunction(this.Index)
         }, this.OnClickSkillButton = () => {
-            var t = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleInstance().GetPhantomData().GetDataByIndex(this.Index),
+            var t = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleInstance()
+                .GetPhantomData()
+                .GetDataByIndex(this.Index),
                 t = {
                     SkillInfoData: 0,
                     SkillId: this.Id,
@@ -56,22 +61,40 @@ class RolePhantomItem extends UiPanelBase_1.UiPanelBase {
     }
     UpdateTrialItem(t) {
         var e;
-        this.GetSprite(2).SetUIActive(0 !== t), this.GetTexture(1).SetUIActive(0 !== t), this.GetItem(4).SetUIActive(0 !== t), 0 !== t && (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t), e = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e.QualityId), this.SetSpriteByPath(e.BackgroundSprite, this.GetSprite(2), !1), this.SetItemIcon(this.GetTexture(1), t), this.eCo())
+        this.GetSprite(2)
+            .SetUIActive(0 !== t), this.GetTexture(1)
+            .SetUIActive(0 !== t), this.GetItem(4)
+            .SetUIActive(0 !== t), 0 !== t && (e = ConfigManager_1.ConfigManager.InventoryConfig
+                .GetItemConfigData(t), e = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e
+                    .QualityId), this.SetSpriteByPath(e.BackgroundSprite, this.GetSprite(2), !1), this
+                .SetItemIcon(this.GetTexture(1), t), this.eCo())
     }
     Kbe() {
         var t;
-        this.GetTexture(1).SetUIActive(0 !== this.Id), 0 !== this.Id && (t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.Id)) && this.SetItemIcon(this.GetTexture(1), t.GetConfigId())
+        this.GetTexture(1)
+            .SetUIActive(0 !== this.Id), 0 !== this.Id && (t = ControllerHolder_1.ControllerHolder
+                .PhantomBattleController.GetPhantomItemDataByUniqueId(this.Id)) && this.SetItemIcon(this
+                .GetTexture(1), t.GetConfigId())
     }
     BGt() {
         var t;
-        this.GetSprite(2).SetUIActive(0 !== this.Id), 0 !== this.Id && (t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.Id), t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(t.GetQuality()), this.SetSpriteByPath(t.BackgroundSprite, this.GetSprite(2), !1))
+        this.GetSprite(2)
+            .SetUIActive(0 !== this.Id), 0 !== this.Id && (t = ControllerHolder_1.ControllerHolder
+                .PhantomBattleController.GetPhantomItemDataByUniqueId(this.Id), t = ConfigManager_1
+                .ConfigManager.ItemConfig.GetQualityConfig(t.GetQuality()), this.SetSpriteByPath(t
+                    .BackgroundSprite, this.GetSprite(2), !1))
     }
     pmt() {
-        this.GetItem(4).SetUIActive(0 !== this.Id), 0 !== this.Id && this.eCo()
+        this.GetItem(4)
+            .SetUIActive(0 !== this.Id), 0 !== this.Id && this.eCo()
     }
     eCo() {
         var t = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleInstance();
-        t && ((t = t.GetPhantomData().GetDataByIndex(this.Index)) ? this.GetText(5).SetText(t.GetPhantomLevel().toString()) : this.GetItem(4).SetUIActive(!1))
+        t && ((t = t.GetPhantomData()
+                .GetDataByIndex(this.Index)) ? this.GetText(5)
+            .SetText(t.GetPhantomLevel()
+                .toString()) : this.GetItem(4)
+            .SetUIActive(!1))
     }
 }
 class RoleMainPhantomItem extends(exports.RolePhantomItem = RolePhantomItem) {
@@ -113,12 +136,15 @@ class SkillButtonCompose extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Update(t) {
-        this.xe = t, 0 !== this.xe && ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsMain(this.xe) ? (this.SetActive(!0), this.RefreshTexture()) : this.SetActive(!1)
+        this.xe = t, 0 !== this.xe && ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsMain(
+            this.xe) ? (this.SetActive(!0), this.RefreshTexture()) : this.SetActive(!1)
     }
     RefreshTexture() {
-        var t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.xe),
+        var t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this
+                .xe),
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(t.GetConfigId());
-        this.SetTextureByPath(t.GetPhantomSkillInfoByLevel().BattleViewIcon, this.GetTexture(0))
+        this.SetTextureByPath(t.GetPhantomSkillInfoByLevel()
+            .BattleViewIcon, this.GetTexture(0))
     }
 }
 //# sourceMappingURL=RolePhantomTabItemView.js.map

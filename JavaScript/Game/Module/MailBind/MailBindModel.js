@@ -38,23 +38,35 @@ class MailBindModel extends ModelBase_1.ModelBase {
         var t, r = TimeUtil_1.TimeUtil.GetServerTime(),
             e = Math.max(e - r, 1),
             r = this.GetTimeTypeData(e);
-        return 0 === r[0] ? ConfigManager_1.ConfigManager.TextConfig.GetTextById("NotEnoughOneHour") : (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"), e = TimeUtil_1.TimeUtil.GetCountDownDataFormat2(e, r[0], r[1]).CountDownText ?? "", StringUtils_1.StringUtils.Format(t, e))
+        return 0 === r[0] ? ConfigManager_1.ConfigManager.TextConfig.GetTextById("NotEnoughOneHour") : (t =
+            MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"), e = TimeUtil_1
+            .TimeUtil.GetCountDownDataFormat2(e, r[0], r[1])
+            .CountDownText ?? "", StringUtils_1.StringUtils.Format(t, e))
     }
     GetTimeTypeData(e) {
         return e > CommonDefine_1.SECOND_PER_DAY ? [3, 2] : e > CommonDefine_1.SECOND_PER_HOUR ? [2, 2] : [0, 0]
     }
     CheckMailBindRedDot() {
         var e;
-        return !this.GetIsReward() && (!!this.GetIsBind() || !(e = this.GetNextShowRedDotTime()) || e <= TimeUtil_1.TimeUtil.GetServerTimeStamp())
+        return !this.GetIsReward() && (!!this.GetIsBind() || !(e = this.GetNextShowRedDotTime()) || e <=
+            TimeUtil_1.TimeUtil.GetServerTimeStamp())
     }
     CheckGlobalMailBindOpen() {
-        return !!ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && !(FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check() || this.GetIsReward() && TimeUtil_1.TimeUtil.GetServerTime() > this.GetCloseTime())
+        return !!ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && !(
+            FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check() || this
+            .GetIsReward() && TimeUtil_1.TimeUtil.GetServerTime() > this.GetCloseTime())
     }
     SetNextShowRedDotTime(e) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MailBindNextShowRedDotTime).Set(e)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg
+                .Proto_MailBindNextShowRedDotTime)
+            .Set(e)
     }
     GetNextShowRedDotTime() {
-        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerLong(LocalStorageDefine_1.ELocalStoragePlayerKey.MailBindNextShowRedDotTime, Protocol_1.Aki.Protocol.Wjg.Proto_MailBindNextShowRedDotTime), ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MailBindNextShowRedDotTime).Get()
+        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerLong(LocalStorageDefine_1
+                .ELocalStoragePlayerKey.MailBindNextShowRedDotTime, Protocol_1.Aki.Protocol.Wjg
+                .Proto_MailBindNextShowRedDotTime), ModelManager_1.ModelManager.ServerStorageModel.Get(
+                Protocol_1.Aki.Protocol.Wjg.Proto_MailBindNextShowRedDotTime)
+            .Get()
     }
 }
 exports.MailBindModel = MailBindModel;

@@ -55,7 +55,8 @@ class EasingLibrary {
         return 1 === t ? 1 : 1 - Math.pow(2, -10 * t)
     }
     static EaseInOutExpo(t) {
-        return 0 === t ? 0 : 1 === t ? 1 : t < .5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2
+        return 0 === t ? 0 : 1 === t ? 1 : t < .5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) /
+            2
     }
     static EaseInCirc(t) {
         return 1 - Math.sqrt(1 - Math.pow(t, 2))
@@ -64,7 +65,8 @@ class EasingLibrary {
         return Math.sqrt(1 - Math.pow(t - 1, 2))
     }
     static EaseInOutCirc(t) {
-        return t < .5 ? (1 - Math.sqrt(1 - Math.pow(2 * t, 2))) / 2 : (Math.sqrt(1 - Math.pow(-2 * t + 2, 2)) + 1) / 2
+        return t < .5 ? (1 - Math.sqrt(1 - Math.pow(2 * t, 2))) / 2 : (Math.sqrt(1 - Math.pow(-2 * t + 2, 2)) + 1) /
+            2
     }
     static EaseInBack(t) {
         var a = 1.70158;
@@ -76,7 +78,8 @@ class EasingLibrary {
     }
     static EaseInOutBack(t) {
         var a = 2.5949095;
-        return t < .5 ? Math.pow(2 * t, 2) * (2 * (1 + a) * t - a) / 2 : (Math.pow(2 * t - 2, 2) * ((1 + a) * (2 * t - 2) + a) + 2) / 2
+        return t < .5 ? Math.pow(2 * t, 2) * (2 * (1 + a) * t - a) / 2 : (Math.pow(2 * t - 2, 2) * ((1 + a) * (2 *
+            t - 2) + a) + 2) / 2
     }
     static EaseInElastic(t) {
         var a = 2 * Math.PI / 3;
@@ -88,7 +91,8 @@ class EasingLibrary {
     }
     static EaseInOutElastic(t) {
         var a = 2 * Math.PI / 4.5;
-        return 0 === t ? 0 : 1 === t ? 1 : t < .5 ? -(Math.pow(2, 20 * t - 10) * Math.sin((20 * t - 11.125) * a)) / 2 : Math.pow(2, -20 * t + 10) * Math.sin((20 * t - 11.125) * a) / 2 + 1
+        return 0 === t ? 0 : 1 === t ? 1 : t < .5 ? -(Math.pow(2, 20 * t - 10) * Math.sin((20 * t - 11.125) * a)) /
+            2 : Math.pow(2, -20 * t + 10) * Math.sin((20 * t - 11.125) * a) / 2 + 1
     }
     static EaseInBounce(t) {
         return 1 - EasingLibrary.EaseOutBounce(1 - t)
@@ -109,7 +113,8 @@ class EasingLibrary {
         return a * s * s + .984375
     }
     static EaseInOutBounce(t) {
-        return t < .5 ? (1 - EasingLibrary.EaseOutBounce(1 - 2 * t)) / 2 : (1 + EasingLibrary.EaseOutBounce(2 * t - 1)) / 2
+        return t < .5 ? (1 - EasingLibrary.EaseOutBounce(1 - 2 * t)) / 2 : (1 + EasingLibrary.EaseOutBounce(2 * t -
+            1)) / 2
     }
 }
 exports.EasingLibrary = EasingLibrary;

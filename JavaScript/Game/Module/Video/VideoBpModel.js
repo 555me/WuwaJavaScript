@@ -31,10 +31,14 @@ class VideoBpModel extends ModelBase_1.ModelBase {
     }
     SpawnOrGetVideoBp() {
         var e;
-        return this.zdd ? this.VideoBp : (e = Global_1.Global.BaseCharacter.D_GetTransform()).IsValid() && (this.zdd = ActorSystem_1.ActorSystem.Spawn(UE.BP_MediaDissolveManagea_C.StaticClass(), e, Global_1.Global.BaseCharacter), this.zdd) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 45, "[VideoBp]成功生成VideoBp蓝图"), this.zdd) : void 0
+        return this.zdd ? this.VideoBp : (e = Global_1.Global.BaseCharacter.D_GetTransform())
+            .IsValid() && (this.zdd = ActorSystem_1.ActorSystem.Spawn(UE.BP_MediaDissolveManagea_C
+            .StaticClass(), e, Global_1.Global.BaseCharacter), this.zdd) ? (Log_1.Log.CheckInfo() && Log_1.Log
+                .Info("Preload", 45, "[VideoBp]成功生成VideoBp蓝图"), this.zdd) : void 0
     }
     RemoveVideoBp() {
-        this.zdd && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 45, "[VideoBp]成功移除VideoBp蓝图"), ActorSystem_1.ActorSystem.Put("VideoBpModel", this.zdd), this.zdd = void 0)
+        this.zdd && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 45, "[VideoBp]成功移除VideoBp蓝图"),
+            ActorSystem_1.ActorSystem.Put("VideoBpModel", this.zdd), this.zdd = void 0)
     }
     RemoveOnVideoEnd() {
         this.RemoveVideoBp(), this.ClearPreloadMap()

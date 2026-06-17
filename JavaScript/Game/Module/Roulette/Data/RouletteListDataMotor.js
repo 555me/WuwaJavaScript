@@ -53,10 +53,16 @@ class RouletteListDataMotor extends RouletteListDataBase_1.RouletteListDataBase 
         return this.KGm
     }
     foi() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[RouletteMotor] 激活", ["EquipSkillId", this.EquipExploreSkillIdServer]), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.EquipExploreSkillIdServer, 0, "摩托轮盘激活"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(this.EquipExploreSkillIdServer)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[RouletteMotor] 激活", ["EquipSkillId", this
+            .EquipExploreSkillIdServer
+        ]), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.EquipExploreSkillIdServer, 0,
+            "摩托轮盘激活"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(this
+            .EquipExploreSkillIdServer)
     }
     poi() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[RouletteMotor] 取消激活", ["EquipSkillId", this.EquipExploreSkillIdServer]), ModelManager_1.ModelManager.RouletteModel.RecoverEquipExploreSkillId()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[RouletteMotor] 取消激活", ["EquipSkillId", this
+            .EquipExploreSkillIdServer
+        ]), ModelManager_1.ModelManager.RouletteModel.RecoverEquipExploreSkillId()
     }
     IsRouletteReplace() {
         return !1
@@ -66,14 +72,20 @@ class RouletteListDataMotor extends RouletteListDataBase_1.RouletteListDataBase 
         return 0 === e.UnlockFuncId || ModelManager_1.ModelManager.FunctionModel.IsOpen(e.UnlockFuncId)
     }
     IsMainRouletteCanOpenView(e) {
-        return !(!this.IsRouletteOpen() || ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(221))?.HasAnyTag(ModelManager_1.ModelManager.RouletteModel.GetExploreRouletteBanTagIds()) || !ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1)) && (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), 1))
+        return !(!this.IsRouletteOpen() || ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity
+                ?.GetComponent(221))
+            ?.HasAnyTag(ModelManager_1.ModelManager.RouletteModel.GetExploreRouletteBanTagIds()) || !
+            ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1)) && (e &&
+            ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(
+                "ExploreToolCantOpen"), 1))
     }
     CreateAssemblyGridData() {
         var e = new Map;
         return e.set(0, this.efo()), e
     }
     GetRouletteGridId(e, t, r) {
-        if (0 === t) return this.GetRouletteIdList().at(e)
+        if (0 === t) return this.GetRouletteIdList()
+            .at(e)
     }
     GetRouletteMainViewProxy() {
         return new MotorRouletteMainViewProxy_1.MotorRouletteMainViewProxy
@@ -86,7 +98,11 @@ class RouletteListDataMotor extends RouletteListDataBase_1.RouletteListDataBase 
     }
     efo() {
         var e, t, r, o = [];
-        for ([e, t] of ModelManager_1.ModelManager.RouletteModel.UnlockExploreSkillDataMap.entries()) t.RouletteType.includes(this.RouletteType) && t.CanAssemblyShow && ((r = new RouletteDefine_1.AssemblyExploreGridData).GridType = 0, r.IconPath = t.BackGround, r.Name = t.Name, r.Id = e, r.SortId = t.Sort.get(this.RouletteType) ?? 0, o.push(r));
+        for ([e, t] of ModelManager_1.ModelManager.RouletteModel.UnlockExploreSkillDataMap.entries()) t
+            .RouletteType.includes(this.RouletteType) && t.CanAssemblyShow && ((r = new RouletteDefine_1
+                    .AssemblyExploreGridData)
+                .GridType = 0, r.IconPath = t.BackGround, r.Name = t.Name, r.Id = e, r.SortId = t.Sort.get(this
+                    .RouletteType) ?? 0, o.push(r));
         return o.sort((e, t) => e.SortId - t.SortId), o
     }
 }

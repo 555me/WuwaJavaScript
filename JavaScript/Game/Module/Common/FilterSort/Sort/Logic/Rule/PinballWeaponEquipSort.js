@@ -10,7 +10,8 @@ class PinballWeaponEquipSort extends CommonSort_1.CommonSort {
                 r = r.Data,
                 s = t.WeaponData.Id,
                 e = r.WeaponData.Id;
-            return s !== e || (s = t.WeaponData.IncId) !== (e = r.WeaponData.IncId) ? (s - e) * (o ? 1 : -1) : 0
+            return s !== e || (s = t.WeaponData.IncId) !== (e = r.WeaponData.IncId) ? (s - e) * (o ? 1 : -
+                1) : 0
         }, this.KDt = (t, r, o) => {
             t = t.Data, r = r.Data, t = t.QualityId, r = r.QualityId;
             return t !== r ? (r - t) * (o ? 1 : -1) : 0
@@ -19,7 +20,8 @@ class PinballWeaponEquipSort extends CommonSort_1.CommonSort {
             let s = 0;
             var e = t.IsCurRoleEquip,
                 i = r.IsCurRoleEquip;
-            return e ? s = -1 : i ? s = 1 : (e = 0 < t.WeaponData.RoleId) != 0 < r.WeaponData.RoleId && (s = e ? 1 : -1), s * (o ? 1 : -1)
+            return e ? s = -1 : i ? s = 1 : (e = 0 < t.WeaponData.RoleId) != 0 < r.WeaponData.RoleId && (s =
+                e ? 1 : -1), s * (o ? 1 : -1)
         }
     }
     OnInitSortMap() {

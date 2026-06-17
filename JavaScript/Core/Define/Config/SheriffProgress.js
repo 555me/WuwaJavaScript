@@ -35,7 +35,8 @@ class SheriffProgress {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsSheriffProgress(t, r) {
-        return (r || new SheriffProgress).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new SheriffProgress)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -60,12 +61,14 @@ class SheriffProgress {
     title(t) {
         var r = this.J7.__offset(this.z7, 14),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     context(t) {
         var r = this.J7.__offset(this.z7, 16),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     percent() {
         var t = this.J7.__offset(this.z7, 18);

@@ -7,7 +7,10 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../RedDotBase");
 class RedDotCookerLevel extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.UpdateCookerInfo, EventDefine_1.EEventName.GetCookData, EventDefine_1.EEventName.CookSuccess, EventDefine_1.EEventName.MachiningSuccess, EventDefine_1.EEventName.UpgradeCookerLevel]
+        return [EventDefine_1.EEventName.UpdateCookerInfo, EventDefine_1.EEventName.GetCookData, EventDefine_1
+            .EEventName.CookSuccess, EventDefine_1.EEventName.MachiningSuccess, EventDefine_1.EEventName
+            .UpgradeCookerLevel
+        ]
     }
     OnCheck() {
         return CookController_1.CookController.CheckCanGetCookerLevel()

@@ -12,10 +12,12 @@ class ActivateSpecifiedPiece {
         return this.bb_pos = e, this.bb = i, this
     }
     static getRootAsActivateSpecifiedPiece(e, i) {
-        return (i || new ActivateSpecifiedPiece).__init(e.readInt32(e.position()) + e.position(), e)
+        return (i || new ActivateSpecifiedPiece)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsActivateSpecifiedPiece(e, i) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ActivateSpecifiedPiece).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ActivateSpecifiedPiece)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class ActivateSpecifiedPiece {
     }
     config(e, i) {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? (i || new activate_specified_piece_config_js_1.ActivateSpecifiedPieceConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + t) + 4 * e), this.bb) : void 0
+        return t ? (i || new activate_specified_piece_config_js_1.ActivateSpecifiedPieceConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + t) + 4 * e), this.bb) : void 0
     }
     configLength() {
         var e = this.bb.__offset(this.bb_pos, 6);
@@ -50,7 +53,8 @@ class ActivateSpecifiedPiece {
         return e.endObject()
     }
     static createActivateSpecifiedPiece(e, i, t) {
-        return ActivateSpecifiedPiece.startActivateSpecifiedPiece(e), ActivateSpecifiedPiece.addType(e, i), ActivateSpecifiedPiece.addConfig(e, t), ActivateSpecifiedPiece.endActivateSpecifiedPiece(e)
+        return ActivateSpecifiedPiece.startActivateSpecifiedPiece(e), ActivateSpecifiedPiece.addType(e, i),
+            ActivateSpecifiedPiece.addConfig(e, t), ActivateSpecifiedPiece.endActivateSpecifiedPiece(e)
     }
 }
 exports.ActivateSpecifiedPiece = ActivateSpecifiedPiece;

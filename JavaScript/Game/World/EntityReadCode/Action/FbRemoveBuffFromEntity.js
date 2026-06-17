@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbRemoveBuffFromEntity = void 0;
 class FbRemoveBuffFromEntity {
     constructor(t) {
-        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.V1h = !1, this.j1h = void 0, this.Vph = !1, this.jph = void 0
+        this.FbDataInternal = t, this.a_h = !1, this.I9o = 0, this.V1h = !1, this.j1h = void 0, this.Vph = !1, this
+            .jph = void 0
     }
     static Create(t) {
         if (t) return new FbRemoveBuffFromEntity(t)

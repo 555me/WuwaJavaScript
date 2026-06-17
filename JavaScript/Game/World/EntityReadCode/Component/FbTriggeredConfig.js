@@ -7,13 +7,15 @@ const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
     FbConditionGroup_1 = require("../Condition/FbConditionGroup");
 class FbTriggeredConfig {
     constructor(i) {
-        this.FbDataInternal = i, this.f_h = !1, this.X6o = void 0, this.vkh = !1, this.ykh = 0, this.L_h = !1, this.A_h = void 0, this.jkh = !1, this.Hkh = !1
+        this.FbDataInternal = i, this.f_h = !1, this.X6o = void 0, this.vkh = !1, this.ykh = 0, this.L_h = !1, this
+            .A_h = void 0, this.jkh = !1, this.Hkh = !1
     }
     static Create(i) {
         if (i) return new FbTriggeredConfig(i)
     }
     get Condition() {
-        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal.condition())), this.X6o
+        return this.f_h || (this.f_h = !0, this.X6o = FbConditionGroup_1.FbConditionGroup.Create(this.FbDataInternal
+            .condition())), this.X6o
     }
     get MaxTriggerTimes() {
         return this.vkh || (this.vkh = !0, this.ykh = this.FbDataInternal.maxTriggerTimes()), this.ykh

@@ -20,20 +20,21 @@ const UE = require("ue"),
     TAB_CD = 600;
 class ActivityRegressNewVersionMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this._da = new Map, this.uda = void 0, this._$f = [], this.cda = void 0, this.jdi = (e, i) => {
-            return new ActivityRegressTabItemPanel_1.ActivityRegressTabItemPanel
-        }, this.zno = e => {
-            this.L6e = Time_1.Time.Now, this.mda(this._$f[e])
-        }, this.yqe = e => {
-            var e = this._$f[e],
-                i = this.u$f(e) ?? "",
-                e = this.c$f(e),
-                e = void 0 !== e ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e) : "";
-            return new CommonTabData_1.CommonTabData(e, new CommonTabTitleData_1.CommonTabTitleData(i))
-        }, this.L6e = 0, this.CanToggleChange = e => {
-            var i;
-            return !!Info_1.Info.IsInGamepad() || (i = TAB_CD, !this.L6e) || Time_1.Time.Now - this.L6e >= i
-        }
+        super(...arguments), this._da = new Map, this.uda = void 0, this._$f = [], this.cda = void 0, this.jdi =
+            (e, i) => {
+                return new ActivityRegressTabItemPanel_1.ActivityRegressTabItemPanel
+            }, this.zno = e => {
+                this.L6e = Time_1.Time.Now, this.mda(this._$f[e])
+            }, this.yqe = e => {
+                var e = this._$f[e],
+                    i = this.u$f(e) ?? "",
+                    e = this.c$f(e),
+                    e = void 0 !== e ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e) : "";
+                return new CommonTabData_1.CommonTabData(e, new CommonTabTitleData_1.CommonTabTitleData(i))
+            }, this.L6e = 0, this.CanToggleChange = e => {
+                var i;
+                return !!Info_1.Info.IsInGamepad() || (i = TAB_CD, !this.L6e) || Time_1.Time.Now - this.L6e >= i
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -46,21 +47,26 @@ class ActivityRegressNewVersionMainView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        await this.sso(), this.cda.SelectToggleByIndex(e ?? 0, !0), this.cda.SetPnlListUiActive(!0), this.cda.BindCanExecuteChange(this.CanToggleChange)
+        await this.sso(), this.cda.SelectToggleByIndex(e ?? 0, !0), this.cda.SetPnlListUiActive(!0), this.cda
+            .BindCanExecuteChange(this.CanToggleChange)
     }
     OnStart() {
-        this.GetItem(4).SetUIActive(!1)
+        this.GetItem(4)
+            .SetUIActive(!1)
     }
     async sso() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.jdi, this.zno, this.yqe);
         this.cda = new ActivityRegressMainCaptionListPanel_1.ActivityRegressMainCaptionListPanel;
-        var i = this.GetItem(0).GetOwner();
-        this.cda.Init(e), await this.cda.CreateThenShowByActorAsync(i), await this.Tfa(), this.cda.BindTabTitleCallBack(() => {
-            UiManager_1.UiManager.CloseView("ActivityRegressNewVersionMainView")
-        })
+        var i = this.GetItem(0)
+            .GetOwner();
+        this.cda.Init(e), await this.cda.CreateThenShowByActorAsync(i), await this.Tfa(), this.cda
+            .BindTabTitleCallBack(() => {
+                UiManager_1.UiManager.CloseView("ActivityRegressNewVersionMainView")
+            })
     }
     async Tfa() {
-        0 < ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpPool()?.length && this._$f.push(0), this._$f.push(1);
+        0 < ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpPool()
+            ?.length && this._$f.push(0), this._$f.push(1);
         var i = new Array;
         for (let e = 0; e < this._$f.length; e++) {
             var t = new CommonTabItemBase_1.CommonTabItemData;
@@ -69,7 +75,8 @@ class ActivityRegressNewVersionMainView extends UiViewBase_1.UiViewBase {
         await this.cda.RefreshTabItemByDataAsync(i)
     }
     async mda(e, i = 0) {
-        e !== this.uda && (void 0 !== this.uda && await this.pda(this.uda), await this.gda(e, i), this.uda = e, this.qEi())
+        e !== this.uda && (void 0 !== this.uda && await this.pda(this.uda), await this.gda(e, i), this.uda = e,
+            this.qEi())
     }
     qEi() {
         var e = this.u$f(this.uda) ?? "",
@@ -78,24 +85,29 @@ class ActivityRegressNewVersionMainView extends UiViewBase_1.UiViewBase {
         this.cda.UpdateTitle(i, new CommonTabTitleData_1.CommonTabTitleData(e))
     }
     async gda(i, e) {
-        this._da.has(i) || await this.vda(i).then(e => {
-            e && this._da.set(i, e)
-        }), await this._da.get(i).ShowAsync()
+        this._da.has(i) || await this.vda(i)
+            .then(e => {
+                e && this._da.set(i, e)
+            }), await this._da.get(i)
+            .ShowAsync()
     }
     async vda(e) {
         let i = void 0;
         var t = this.GetItem(2);
         switch (e) {
             case 0:
-                await (i = new ActivityRegressNewVersionRoleView_1.ActivityRegressNewVersionRoleView).CreateThenShowByResourceIdAsync("UiItem_InvocationGuide", t);
+                await (i = new ActivityRegressNewVersionRoleView_1.ActivityRegressNewVersionRoleView)
+                .CreateThenShowByResourceIdAsync("UiItem_InvocationGuide", t);
                 break;
             case 1:
-                await (i = new ActivityRegressNewVersionMainQuestView_1.ActivityRegressNewVersionMainQuestView).CreateThenShowByResourceIdAsync("UiItem_MissionGuide", t)
+                await (i = new ActivityRegressNewVersionMainQuestView_1.ActivityRegressNewVersionMainQuestView)
+                .CreateThenShowByResourceIdAsync("UiItem_MissionGuide", t)
         }
         return i
     }
     async pda(e) {
-        this._da.has(e) && await this._da.get(e).HideAsync()
+        this._da.has(e) && await this._da.get(e)
+            .HideAsync()
     }
     u$f(e) {
         switch (e) {

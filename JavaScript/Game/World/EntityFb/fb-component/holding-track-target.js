@@ -11,10 +11,12 @@ class HoldingTrackTarget {
         return this.bb_pos = t, this.bb = r, this
     }
     static getRootAsHoldingTrackTarget(t, r) {
-        return (r || new HoldingTrackTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new HoldingTrackTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsHoldingTrackTarget(t, r) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new HoldingTrackTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (r || new HoldingTrackTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     effectPath(t) {
         var r = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,9 @@ class HoldingTrackTarget {
         return t.endObject()
     }
     static createHoldingTrackTarget(t, r, e, a) {
-        return HoldingTrackTarget.startHoldingTrackTarget(t), HoldingTrackTarget.addEffectPath(t, r), HoldingTrackTarget.addEffectLength(t, e), HoldingTrackTarget.addEntityId(t, a), HoldingTrackTarget.endHoldingTrackTarget(t)
+        return HoldingTrackTarget.startHoldingTrackTarget(t), HoldingTrackTarget.addEffectPath(t, r),
+            HoldingTrackTarget.addEffectLength(t, e), HoldingTrackTarget.addEntityId(t, a), HoldingTrackTarget
+            .endHoldingTrackTarget(t)
     }
 }
 exports.HoldingTrackTarget = HoldingTrackTarget;

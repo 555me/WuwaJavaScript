@@ -12,10 +12,13 @@ class CheckFormationRoleInfoCondition {
         return this.bb_pos = o, this.bb = t, this
     }
     static getRootAsCheckFormationRoleInfoCondition(o, t) {
-        return (t || new CheckFormationRoleInfoCondition).__init(o.readInt32(o.position()) + o.position(), o)
+        return (t || new CheckFormationRoleInfoCondition)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     static getSizePrefixedRootAsCheckFormationRoleInfoCondition(o, t) {
-        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckFormationRoleInfoCondition).__init(o.readInt32(o.position()) + o.position(), o)
+        return o.setPosition(o.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new CheckFormationRoleInfoCondition)
+            .__init(o.readInt32(o.position()) + o.position(), o)
     }
     type(o) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +26,8 @@ class CheckFormationRoleInfoCondition {
     }
     optionType() {
         var o = this.bb.__offset(this.bb_pos, 6);
-        return o ? this.bb.readUint8(this.bb_pos + o) : union_check_formation_role_info_js_1.UnionCheckFormationRoleInfo.NONE
+        return o ? this.bb.readUint8(this.bb_pos + o) : union_check_formation_role_info_js_1
+            .UnionCheckFormationRoleInfo.NONE
     }
     option(o) {
         var t = this.bb.__offset(this.bb_pos, 8);
@@ -45,7 +49,10 @@ class CheckFormationRoleInfoCondition {
         return o.endObject()
     }
     static createCheckFormationRoleInfoCondition(o, t, i, n) {
-        return CheckFormationRoleInfoCondition.startCheckFormationRoleInfoCondition(o), CheckFormationRoleInfoCondition.addType(o, t), CheckFormationRoleInfoCondition.addOptionType(o, i), CheckFormationRoleInfoCondition.addOption(o, n), CheckFormationRoleInfoCondition.endCheckFormationRoleInfoCondition(o)
+        return CheckFormationRoleInfoCondition.startCheckFormationRoleInfoCondition(o),
+            CheckFormationRoleInfoCondition.addType(o, t), CheckFormationRoleInfoCondition.addOptionType(o, i),
+            CheckFormationRoleInfoCondition.addOption(o, n), CheckFormationRoleInfoCondition
+            .endCheckFormationRoleInfoCondition(o)
     }
 }
 exports.CheckFormationRoleInfoCondition = CheckFormationRoleInfoCondition;

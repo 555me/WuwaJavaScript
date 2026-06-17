@@ -6,7 +6,8 @@ const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
     FbTargetGearGroupConfig_1 = require("./FbTargetGearGroupConfig");
 class FbTargetGearGroupComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.u_h = !1, this.f8o = void 0, this.AOh = !1, this.xOh = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.u_h = !1, this.f8o = void 0, this.AOh = !1, this
+            .xOh = void 0
     }
     static Create(t) {
         if (t) return new FbTargetGearGroupComponent(t)

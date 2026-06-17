@@ -14,10 +14,12 @@ class StateChangeBehavior {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsStateChangeBehavior(t, i) {
-        return (i || new StateChangeBehavior).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new StateChangeBehavior)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsStateChangeBehavior(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new StateChangeBehavior).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new StateChangeBehavior)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     state(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -25,7 +27,8 @@ class StateChangeBehavior {
     }
     action(t, i) {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     actionLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -33,11 +36,13 @@ class StateChangeBehavior {
     }
     delayChangeState(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new delay_change_state_js_1.DelayChangeState).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new delay_change_state_js_1.DelayChangeState)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     conditionAction(t, i) {
         var e = this.bb.__offset(this.bb_pos, 10);
-        return e ? (i || new condition_action_js_1.ConditionAction).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
+        return e ? (i || new condition_action_js_1.ConditionAction)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + e) + 4 * t), this.bb) : void 0
     }
     conditionActionLength() {
         var t = this.bb.__offset(this.bb_pos, 10);

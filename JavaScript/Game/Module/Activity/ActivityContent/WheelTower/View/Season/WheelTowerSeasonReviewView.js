@@ -18,11 +18,13 @@ const UE = require("ue"),
     WheelTowerStageMedalItem_1 = require("./WheelTowerStageMedalItem");
 class WheelTowerSeasonReviewView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.tsv = void 0, this.w0f = void 0, this.Wnv = () => new WheelTowerSeasonMedalItem_1.WheelTowerSeasonMedalItem, this.isv = () => new WheelTowerStageMedalItem_1.WheelTowerStageMedalItem, this.tWt = () => {
-            this.CloseMe()
-        }, this.Fwn = () => {
-            this.b_c()
-        }
+        super(...arguments), this.tsv = void 0, this.w0f = void 0, this.Wnv = () =>
+            new WheelTowerSeasonMedalItem_1.WheelTowerSeasonMedalItem, this.isv = () =>
+            new WheelTowerStageMedalItem_1.WheelTowerStageMedalItem, this.tWt = () => {
+                this.CloseMe()
+            }, this.Fwn = () => {
+                this.b_c()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -41,7 +43,8 @@ class WheelTowerSeasonReviewView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.tsv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.Wnv), this.w0f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.isv), this.asv(), this.A0f()
+        this.tsv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.Wnv), this.w0f =
+            new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5), this.isv), this.asv(), this.A0f()
     }
     asv() {
         var e = this.nsv();
@@ -65,7 +68,8 @@ class WheelTowerSeasonReviewView extends UiViewBase_1.UiViewBase {
         this.w0f?.RefreshByData(e)
     }
     nsv() {
-        return this.OpenParam?.SeasonId ?? ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId()
+        return this.OpenParam?.SeasonId ?? ModelManager_1.ModelManager.WheelTowerModel.ActivityData
+            .GetCurrentSeasonId()
     }
     b_c() {
         var e = new UiAsyncTask_1.UiAsyncTask("OpenShareView", async () => {
@@ -86,13 +90,17 @@ class WheelTowerSeasonReviewView extends UiViewBase_1.UiViewBase {
                 GachaData: void 0,
                 FragmentMemory: void 0,
                 RoleSkinData: void 0,
-                ExternalTexture: await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync(),
-                DateText: TimeUtil_1.TimeUtil.DateFormat2(new Date(TimeUtil_1.TimeUtil.GetServerTimeStamp())),
+                ExternalTexture: await ScreenShotManager_1.ScreenShotManager
+                    .TakeFullScreenShotToTextureAsync(),
+                DateText: TimeUtil_1.TimeUtil.DateFormat2(new Date(TimeUtil_1.TimeUtil
+                .GetServerTimeStamp())),
                 ShareId: 10
             };
             await UiManager_1.UiManager.OpenViewAsync("PhotoSaveView", e)
         } catch (e) {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 43, "打开分享界面异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 43, "打开分享界面异常", ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 43, "打开分享界面异常", e,
+                ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 43, "打开分享界面异常",
+                ["error", e])
         } finally {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0)
         }

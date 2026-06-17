@@ -12,7 +12,8 @@ class MoraleSumAreaTitleItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.AreaData = void 0, this.Sequence = void 0
     }
     async Init(e, t) {
-        this.AreaData = t, await this.CreateThenShowByActorAsync(e.GetOwner()), this.Sequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.AreaData = t, await this.CreateThenShowByActorAsync(e.GetOwner()), this.Sequence =
+            new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,29 +39,41 @@ class MoraleSumAreaTitleItem extends UiPanelBase_1.UiPanelBase {
             e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Morale_title_4"), this.AreaData.GetUiActiveFlagNum()),
             t = this.AreaData.GetUiTotalFlagNum(),
             i = this.GetText(3),
-            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Morale_title_16", e, t), this.AreaData.IsAllUiFlagActive()),
+            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Morale_title_16", e, t), this.AreaData
+                .IsAllUiFlagActive()),
             e = (this.SetAreaActiveState(i), this.IsShowBoxProgress()),
-            i = (this.SetBoxProgressActive(e), e && (t = this.AreaData.GetAllBoxReceivedCount() + "/" + this.AreaData.GetAllBoxTotalCount(), this.GetText(8)?.SetText(t)), this.AreaData.IsExistFlagRewardCanGet()),
-            e = (this.GetItem(9)?.SetUIActive(i), this.AreaData.IsPlayerInArea());
-        this.GetSprite(7)?.SetUIActive(e), this.CheckHighFlagNewActiveBefore()
+            i = (this.SetBoxProgressActive(e), e && (t = this.AreaData.GetAllBoxReceivedCount() + "/" + this
+                .AreaData.GetAllBoxTotalCount(), this.GetText(8)
+                ?.SetText(t)), this.AreaData.IsExistFlagRewardCanGet()),
+            e = (this.GetItem(9)
+                ?.SetUIActive(i), this.AreaData.IsPlayerInArea());
+        this.GetSprite(7)
+            ?.SetUIActive(e), this.CheckHighFlagNewActiveBefore()
     }
     IsShowBoxProgress() {
         return !!this.AreaData.IsExistBox() && this.AreaData.HighDifficultyFlagSomeActive()
     }
     async CheckPlayHighMonsterKillEffect() {
-        this.AreaData.HighDifficultyFlagSomeNewActive() && this.AreaData.IsAllUiFlagActive() && (this.SetAreaActiveState(!0), this.SetBoxProgressActive(!0), await this.Sequence?.PlaySequenceAsync("Finish", new CustomPromise_1.CustomPromise))
+        this.AreaData.HighDifficultyFlagSomeNewActive() && this.AreaData.IsAllUiFlagActive() && (this
+            .SetAreaActiveState(!0), this.SetBoxProgressActive(!0), await this.Sequence?.PlaySequenceAsync(
+                "Finish", new CustomPromise_1.CustomPromise))
     }
     SetAreaActiveState(e) {
-        this.GetSprite(1)?.SetUIActive(e), this.GetSprite(5)?.SetUIActive(e)
+        this.GetSprite(1)
+            ?.SetUIActive(e), this.GetSprite(5)
+            ?.SetUIActive(e)
     }
     SetBoxProgressActive(e) {
-        this.GetItem(6)?.SetUIActive(e)
+        this.GetItem(6)
+            ?.SetUIActive(e)
     }
     CheckHighFlagNewActiveBefore() {
-        this.AreaData.HighDifficultyFlagSomeNewActive() && (this.SetAreaActiveState(!1), this.SetBoxProgressActive(!1))
+        this.AreaData.HighDifficultyFlagSomeNewActive() && (this.SetAreaActiveState(!1), this
+            .SetBoxProgressActive(!1))
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        return e && !(e.length <= 0) && "FirstFinishedAreaBox" === e[0] && (e = this.GetItem(6)) ? [e, e] : void 0
+        return e && !(e.length <= 0) && "FirstFinishedAreaBox" === e[0] && (e = this.GetItem(6)) ? [e, e] :
+            void 0
     }
 }
 exports.MoraleSumAreaTitleItem = MoraleSumAreaTitleItem;

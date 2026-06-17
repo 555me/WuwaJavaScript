@@ -7,7 +7,8 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     TrapDefenseBdBuffData_1 = require("./TrapDefenseBdBuffData");
 class TrapDefenseBdData {
     constructor(t) {
-        this.Id = 0, this.Config = void 0, this.SumProgress = 1, this.BdBuffDataList = [], this.BdBuffDataMap = new Map, this.PreAddedBdBuffData = void 0, this.IsUnlock = !1, this.Id = t
+        this.Id = 0, this.Config = void 0, this.SumProgress = 1, this.BdBuffDataList = [], this.BdBuffDataMap =
+            new Map, this.PreAddedBdBuffData = void 0, this.IsUnlock = !1, this.Id = t
     }
     static Create(t) {
         var e = new TrapDefenseBdData(t.Id);
@@ -51,7 +52,9 @@ class TrapDefenseBdData {
         return e
     }
     GetBdProgressArrowPos(t) {
-        return this.Config.PurpleBuffCount > t ? [this.Config.PurpleBuffCount, "SP_ArrowPurple"] : [this.Config.GoldBuffCount, "SP_ArrowGold"]
+        return this.Config.PurpleBuffCount > t ? [this.Config.PurpleBuffCount, "SP_ArrowPurple"] : [this.Config
+            .GoldBuffCount, "SP_ArrowGold"
+        ]
     }
     GetCurActiveQualityPool() {
         var t = this.GetCurrentActiveProgressNum();
@@ -61,10 +64,14 @@ class TrapDefenseBdData {
         this.PreAddedBdBuffData = t
     }
     PreAddedBuffIsActiveNewQuality(t) {
-        return this.IsZeroBdType() ? [!1, 4] : (t = t ?? (this.PreAddedBdBuffData ? 1 : 0), (t = this.GetCurrentActiveProgressNum() + t) === this.Config.PurpleBuffCount ? [!0, 4] : t === this.Config.GoldBuffCount ? [!0, 5] : t < this.Config.PurpleBuffCount ? [!1, 3] : t < this.Config.GoldBuffCount ? [!1, 4] : [!1, 5])
+        return this.IsZeroBdType() ? [!1, 4] : (t = t ?? (this.PreAddedBdBuffData ? 1 : 0), (t = this
+                .GetCurrentActiveProgressNum() + t) === this.Config.PurpleBuffCount ? [!0, 4] : t === this
+            .Config.GoldBuffCount ? [!0, 5] : t < this.Config.PurpleBuffCount ? [!1, 3] : t < this.Config
+            .GoldBuffCount ? [!1, 4] : [!1, 5])
     }
     GetSumProgressForStageMode(t = 0) {
-        return this.GetCurrentActiveProgressNum() + t >= this.Config.PurpleBuffCount ? this.Config.GoldBuffCount : this.Config.PurpleBuffCount
+        return this.GetCurrentActiveProgressNum() + t >= this.Config.PurpleBuffCount ? this.Config.GoldBuffCount :
+            this.Config.PurpleBuffCount
     }
     IsZeroBdType() {
         return 0 === this.Config.Id

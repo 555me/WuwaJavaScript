@@ -18,7 +18,11 @@ class WheelTowerStageMedalSmallItem extends GridProxyAbstract_1.GridProxyAbstrac
     Refresh(e, r, a) {
         var e = ModelManager_1.ModelManager.WheelTowerModel?.GetMedalGroupData(e.GroupId),
             t = !e || 0 === e.CurrentMedalId;
-        this.GetItem(0)?.SetUIActive(t), this.GetItem(1)?.SetUIActive(!t), !t && e && (t = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetMedalConfigById(e.CurrentMedalId)) && (this.SetTextureByPath(t.Background, this.GetTexture(2)), this.SetTextureByPath(t.Icon, this.GetTexture(3)))
+        this.GetItem(0)
+            ?.SetUIActive(t), this.GetItem(1)
+            ?.SetUIActive(!t), !t && e && (t = ConfigManager_1.ConfigManager.WheelTowerConfig
+                ?.GetMedalConfigById(e.CurrentMedalId)) && (this.SetTextureByPath(t.Background, this.GetTexture(
+                2)), this.SetTextureByPath(t.Icon, this.GetTexture(3)))
     }
 }
 exports.WheelTowerStageMedalSmallItem = WheelTowerStageMedalSmallItem;

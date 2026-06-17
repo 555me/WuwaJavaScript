@@ -11,9 +11,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class RogueIllustratedEventItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Ns1 = 0, this.ac = Protocol_1.Aki.Protocol.zps.Z6n, this.ndi = void 0, this.PPt = e => {
-            this.ndi && this.ndi(this.Ns1, this.ac)
-        }
+        super(...arguments), this.Ns1 = 0, this.ac = Protocol_1.Aki.Protocol.zps.Z6n, this.ndi = void 0, this
+            .PPt = e => {
+                this.ndi && this.ndi(this.Ns1, this.ac)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,15 +24,24 @@ class RogueIllustratedEventItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStartImplement() {
-        this.GetExtendToggle(0)?.OnStateChange.Add(this.PPt)
+        this.GetExtendToggle(0)
+            ?.OnStateChange.Add(this.PPt)
     }
     OnBeforeDestroyImplement() {
-        this.GetExtendToggle(0)?.OnStateChange.Remove(this.PPt)
+        this.GetExtendToggle(0)
+            ?.OnStateChange.Remove(this.PPt)
     }
     Refresh(e, t, i) {
         this.Ns1 = e;
         var o, e = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(e);
-        this.ac = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(this.Ns1), this.GetItem(2).SetUIActive(this.ac === Protocol_1.Aki.Protocol.zps.CMs), this.ac === Protocol_1.Aki.Protocol.zps.Z6n ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RogueRes_CollectionEventLock") : 1 === e.Type ? (o = RogueResGridEventById_1.configRogueResGridEventById.GetConfig(e.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), o.Title)) : 2 === e.Type && (o = RogueResGridEventById_1.configRogueResGridEventById.GetConfig(e.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), o.Title)), this.SetSelected(t)
+        this.ac = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCollectItemState(this.Ns1), this
+            .GetItem(2)
+            .SetUIActive(this.ac === Protocol_1.Aki.Protocol.zps.CMs), this.ac === Protocol_1.Aki.Protocol.zps
+            .Z6n ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RogueRes_CollectionEventLock") : 1 ===
+            e.Type ? (o = RogueResGridEventById_1.configRogueResGridEventById.GetConfig(e.Id), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(1), o.Title)) : 2 === e.Type && (o =
+                RogueResGridEventById_1.configRogueResGridEventById.GetConfig(e.Id), LguiUtil_1.LguiUtil
+                .SetLocalTextNew(this.GetText(1), o.Title)), this.SetSelected(t)
     }
     OnSelected(e) {
         this.SetSelected(!0)
@@ -41,7 +51,8 @@ class RogueIllustratedEventItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     SetSelected(e, t = !1) {
         var i = this.GetExtendToggle(0);
-        e ? t ? i.SetToggleStateForce(1, !1) : i.SetToggleState(1, !1) : t ? i.SetToggleStateForce(0, !1) : i.SetToggleState(0, !1)
+        e ? t ? i.SetToggleStateForce(1, !1) : i.SetToggleState(1, !1) : t ? i.SetToggleStateForce(0, !1) : i
+            .SetToggleState(0, !1)
     }
     BindOnItemButtonClickedCallback(e) {
         this.ndi = e

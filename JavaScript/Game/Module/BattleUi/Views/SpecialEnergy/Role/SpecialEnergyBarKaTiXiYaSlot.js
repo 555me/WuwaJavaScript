@@ -13,13 +13,16 @@ const UE = require("ue"),
     COLLECT_OUT_EFFECT_DURATION = 500;
 class SpecialEnergyBarKaTiXiYaSlot extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.xIu = [], this.UIu = [], this.DIu = [], this.BIu = [], this.kIu = [], this.OIu = [0, 0, 0, 0, 0, 0, 0, 0, 0], this.Fdt = !1, this.UiKeyItem = void 0, this.qIu = (t, s) => {
-            t = normalTagIds.indexOf(t);
-            t < 0 || this.xIu[t] === s || (this.xIu[t] = s, this._Oe(!1), s ? this.FIu(3 + t, COLLECT_IN_EFFECT_DURATION) : this.FIu(6 + t, COLLECT_OUT_EFFECT_DURATION))
-        }, this.GIu = (t, s) => {
-            t = collectTagIds.indexOf(t);
-            t < 0 || this.UIu[t] === s || (this.UIu[t] = s, this._Oe(!1), s && this.FIu(t, COLLECT_EFFECT_DURATION))
-        }
+        super(...arguments), this.xIu = [], this.UIu = [], this.DIu = [], this.BIu = [], this.kIu = [], this
+            .OIu = [0, 0, 0, 0, 0, 0, 0, 0, 0], this.Fdt = !1, this.UiKeyItem = void 0, this.qIu = (t, s) => {
+                t = normalTagIds.indexOf(t);
+                t < 0 || this.xIu[t] === s || (this.xIu[t] = s, this._Oe(!1), s ? this.FIu(3 + t,
+                    COLLECT_IN_EFFECT_DURATION) : this.FIu(6 + t, COLLECT_OUT_EFFECT_DURATION))
+            }, this.GIu = (t, s) => {
+                t = collectTagIds.indexOf(t);
+                t < 0 || this.UIu[t] === s || (this.UIu[t] = s, this._Oe(!1), s && this.FIu(t,
+                    COLLECT_EFFECT_DURATION))
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -54,7 +57,15 @@ class SpecialEnergyBarKaTiXiYaSlot extends SpecialEnergyBarBase_1.SpecialEnergyB
         this.UiKeyItem && await this.InitKeyItem(this.UiKeyItem)
     }
     OnStart() {
-        super.OnStart(), this.DIu.push([this.GetItem(0), this.GetItem(1), this.GetItem(2)]), this.DIu.push([this.GetUiNiagara(3), this.GetUiNiagara(4), this.GetUiNiagara(5)]), this.DIu.push([this.GetItem(12), this.GetItem(13), this.GetItem(14)]), this.BIu.push([this.GetItem(6), this.GetItem(7), this.GetItem(8)]), this.BIu.push([this.GetItem(9), this.GetItem(10), this.GetItem(11)]), this.kIu.push(this.GetUiNiagara(15)), this.kIu.push(this.GetUiNiagara(16)), this.kIu.push(this.GetUiNiagara(17)), this.kIu.push(this.GetUiNiagara(18)), this.kIu.push(this.GetUiNiagara(20)), this.kIu.push(this.GetUiNiagara(22)), this.kIu.push(this.GetUiNiagara(15)), this.kIu.push(this.GetUiNiagara(16)), this.kIu.push(this.GetUiNiagara(17)), this._Oe(!0), this.NIu()
+        super.OnStart(), this.DIu.push([this.GetItem(0), this.GetItem(1), this.GetItem(2)]), this.DIu.push([this
+                .GetUiNiagara(3), this.GetUiNiagara(4), this.GetUiNiagara(5)
+            ]), this.DIu.push([this.GetItem(12), this.GetItem(13), this.GetItem(14)]), this.BIu.push([this
+                .GetItem(6), this.GetItem(7), this.GetItem(8)
+            ]), this.BIu.push([this.GetItem(9), this.GetItem(10), this.GetItem(11)]), this.kIu.push(this
+                .GetUiNiagara(15)), this.kIu.push(this.GetUiNiagara(16)), this.kIu.push(this.GetUiNiagara(17)),
+            this.kIu.push(this.GetUiNiagara(18)), this.kIu.push(this.GetUiNiagara(20)), this.kIu.push(this
+                .GetUiNiagara(22)), this.kIu.push(this.GetUiNiagara(15)), this.kIu.push(this.GetUiNiagara(16)),
+            this.kIu.push(this.GetUiNiagara(17)), this._Oe(!0), this.NIu()
     }
     NIu() {
         for (const t of normalTagIds) this.ListenForTagAddOrRemoveChanged(t, this.qIu);
@@ -75,7 +86,8 @@ class SpecialEnergyBarKaTiXiYaSlot extends SpecialEnergyBarBase_1.SpecialEnergyB
                 for (let t = 0; t < 3; t++) this.DIu[t][i].SetUIActive(t === s);
                 this.BIu[0][i].SetUIActive(0 === s), this.BIu[1][i].SetUIActive(0 !== s)
             }
-            this.KeyItem?.RefreshKeyEnable(t, s), this.GetItem(24)?.SetUIActive(h)
+            this.KeyItem?.RefreshKeyEnable(t, s), this.GetItem(24)
+                ?.SetUIActive(h)
         }
     }
     FIu(t, s) {

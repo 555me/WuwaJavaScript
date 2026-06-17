@@ -17,12 +17,19 @@ class DangoAbyssBattleTreasureRoot extends UiPanelBase_1.UiPanelBase {
             r = this.GFc.Width;
         let a = -1;
         this.NFc.forEach(s => {
-            s.GetRootItem().SetUIActive(!1)
+            s.GetRootItem()
+                .SetUIActive(!1)
         });
         for ([e] of s) {
             a++;
             var o, h, n = 1 - (t - e) / t;
-            this.NFc.length > a ? (this.NFc[a].RewardId = e, this.NFc[a].NeedPercentage = 100 * n, o = n * r, this.NFc[a].GetRootItem().SetAnchorOffsetX(o), this.NFc[a].GetRootItem().SetUIActive(!0)) : (o = LguiUtil_1.LguiUtil.CopyItem(this.FFc, this.GFc), h = (this.sOe.push(o), new DangoAbyssBattleTreasureItem), n = (this.NFc.push(h), h.NeedPercentage = 100 * n, h.RewardId = e, n * r), o.SetAnchorOffsetX(n), i.push(h.CreateThenShowByActorAsync(o.GetOwner())))
+            this.NFc.length > a ? (this.NFc[a].RewardId = e, this.NFc[a].NeedPercentage = 100 * n, o = n * r,
+                this.NFc[a].GetRootItem()
+                .SetAnchorOffsetX(o), this.NFc[a].GetRootItem()
+                .SetUIActive(!0)) : (o = LguiUtil_1.LguiUtil.CopyItem(this.FFc, this.GFc), h = (this.sOe
+                .push(o), new DangoAbyssBattleTreasureItem), n = (this.NFc.push(h), h.NeedPercentage =
+                100 * n, h.RewardId = e, n * r), o.SetAnchorOffsetX(n), i.push(h
+                .CreateThenShowByActorAsync(o.GetOwner())))
         }
         this.FFc.SetUIActive(!1), await Promise.all(i)
     }
@@ -41,7 +48,8 @@ class DangoAbyssBattleTreasureItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshByCurrentPercentage(s) {
-        this.GetSprite(0)?.SetUIActive(this.NeedPercentage <= s)
+        this.GetSprite(0)
+            ?.SetUIActive(this.NeedPercentage <= s)
     }
 }
 exports.DangoAbyssBattleTreasureItem = DangoAbyssBattleTreasureItem;

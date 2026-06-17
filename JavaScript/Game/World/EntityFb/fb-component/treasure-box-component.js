@@ -11,10 +11,12 @@ class TreasureBoxComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsTreasureBoxComponent(e, t) {
-        return (t || new TreasureBoxComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new TreasureBoxComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsTreasureBoxComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TreasureBoxComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new TreasureBoxComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class TreasureBoxComponent {
         return e.endObject()
     }
     static createTreasureBoxComponent(e, t, r) {
-        return TreasureBoxComponent.startTreasureBoxComponent(e), TreasureBoxComponent.addDisabled(e, t), TreasureBoxComponent.addTypeId(e, r), TreasureBoxComponent.endTreasureBoxComponent(e)
+        return TreasureBoxComponent.startTreasureBoxComponent(e), TreasureBoxComponent.addDisabled(e, t),
+            TreasureBoxComponent.addTypeId(e, r), TreasureBoxComponent.endTreasureBoxComponent(e)
     }
 }
 exports.TreasureBoxComponent = TreasureBoxComponent;

@@ -25,7 +25,12 @@ const Log_1 = require("../../../../Core/Common/Log"),
     GIFT_ID = 301;
 class BattlePassModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.IsRequiringViewData = !1, this.Lki = !1, this.IncreasedLevelToShow = 0, this.Dki = void 0, this.Rki = 0, this.Uki = !0, this.Pta = void 0, this.Aki = 0, this.Pki = 0, this.xki = GIFT_ID, this.wki = 0, this.Bki = 0, this.RewardDataList = [], this.BattlePassId = 0, this.UQ = 0, this.StageLevelList = [], this.bki = 0, this.qki = 0, this.Gki = 0, this.Nki = Protocol_1.Aki.Protocol.PNs.Proto_NoPaid, this.Oki = 0, this.kki = 0, this.Fki = 0, this.Vki = 0, this.BattlePassTaskMap = new Map, this.kc1 = void 0
+        super(...arguments), this.IsRequiringViewData = !1, this.Lki = !1, this.IncreasedLevelToShow = 0, this
+            .Dki = void 0, this.Rki = 0, this.Uki = !0, this.Pta = void 0, this.Aki = 0, this.Pki = 0, this
+            .xki = GIFT_ID, this.wki = 0, this.Bki = 0, this.RewardDataList = [], this.BattlePassId = 0, this
+            .UQ = 0, this.StageLevelList = [], this.bki = 0, this.qki = 0, this.Gki = 0, this.Nki = Protocol_1
+            .Aki.Protocol.PNs.Proto_NoPaid, this.Oki = 0, this.kki = 0, this.Fki = 0, this.Vki = 0, this
+            .BattlePassTaskMap = new Map, this.kc1 = void 0
     }
     GetInTimeRange() {
         return this.Lki
@@ -52,12 +57,14 @@ class BattlePassModel extends ModelBase_1.ModelBase {
         return this.Uki
     }
     set HadEnter(t) {
-        this.Uki !== t && (this.Uki = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattlePassHadEnterUpdate))
+        this.Uki !== t && (this.Uki = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .BattlePassHadEnterUpdate))
     }
     GetWeaponDataList() {
         if (!this.Dki) {
             this.Dki = [];
-            for (const e of CommonParamById_1.configCommonParamById.GetIntArrayConfig("BattlePassUnlockWeapons")) {
+            for (const e of CommonParamById_1.configCommonParamById.GetIntArrayConfig(
+                "BattlePassUnlockWeapons")) {
                 var t = new WeaponTrialData_1.WeaponTrialData;
                 t.SetTrialId(e), this.Dki.push(t)
             }
@@ -70,10 +77,13 @@ class BattlePassModel extends ModelBase_1.ModelBase {
         Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 10, "战令奖励数据 没有这个等级的", ["level", t])
     }
     set PayButtonRedDotState(t) {
-        this.Pta !== t && (this.Pta = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattlePassHadEnterUpdate), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BattlePassPayButton, this.Pta))
+        this.Pta !== t && (this.Pta = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .BattlePassHadEnterUpdate), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.BattlePassPayButton, this.Pta))
     }
     get PayButtonRedDotState() {
-        return void 0 === this.Pta && (this.Pta = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BattlePassPayButton, !0) ?? !0), this.Pta
+        return void 0 === this.Pta && (this.Pta = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
+            .ELocalStoragePlayerKey.BattlePassPayButton, !0) ?? !0), this.Pta
     }
     GetMaxLevel() {
         return this.UQ
@@ -95,8 +105,10 @@ class BattlePassModel extends ModelBase_1.ModelBase {
     }
     InitBattlePassConfigData() {
         var t = this.BattlePassId,
-            t = (this.RewardDataList.length = 0, ConfigManager_1.ConfigManager.BattlePassConfig.GetBattlePassData(t)),
-            e = (this.UQ = t.LevelLimit, ConfigManager_1.ConfigManager.BattlePassConfig.GetAllRewardData(t.BattlePassRewardId));
+            t = (this.RewardDataList.length = 0, ConfigManager_1.ConfigManager.BattlePassConfig
+                .GetBattlePassData(t)),
+            e = (this.UQ = t.LevelLimit, ConfigManager_1.ConfigManager.BattlePassConfig.GetAllRewardData(t
+                .BattlePassRewardId));
         for (const l of e)
             if (!(l.Level > this.UQ)) {
                 var a, r, i, s, o = new BattlePassRewardGridItem_1.BattlePassRewardData(l.Level);
@@ -106,7 +118,8 @@ class BattlePassModel extends ModelBase_1.ModelBase {
                 }
                 for ([i, s] of l.PayReward) {
                     var h = new BattlePassRewardGridItem_1.BattlePassRewardItem(i, s);
-                    this.BattlePassLevel >= l.Level && this.Nki !== Protocol_1.Aki.Protocol.PNs.Proto_NoPaid && (h.ItemType = 1), o.PayRewardItem.push(h)
+                    this.BattlePassLevel >= l.Level && this.Nki !== Protocol_1.Aki.Protocol.PNs.Proto_NoPaid &&
+                        (h.ItemType = 1), o.PayRewardItem.push(h)
                 }
                 l.IsMilestone && this.StageLevelList.push(l.Level), this.RewardDataList.push(o)
             } this.Fki = t.WeekExpLimit, this.Vki = t.LevelUpExp, this.Hki()
@@ -125,9 +138,16 @@ class BattlePassModel extends ModelBase_1.ModelBase {
     }
     TryRequestTaskList(t) {
         var [e, a] = this.jki(t), e = e - Math.max(0, a - this.Aki);
-        this.IsLevelMax() || e > this.Pki ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("BattlePassExpMax"), BattlePassController_1.BattlePassController.RequestBattlePassTaskTake(t)) : a > this.Aki ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(this.IsWeekMax() ? 91 : 178)).FunctionMap.set(2, () => {
-            ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("BattlePassWeeklyExpMax"), BattlePassController_1.BattlePassController.RequestBattlePassTaskTake(t)
-        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : BattlePassController_1.BattlePassController.RequestBattlePassTaskTake(t)
+        this.IsLevelMax() || e > this.Pki ? (ControllerHolder_1.ControllerHolder.GenericPromptController
+                .ShowPromptByCode("BattlePassExpMax"), BattlePassController_1.BattlePassController
+                .RequestBattlePassTaskTake(t)) : a > this.Aki ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(
+                    this.IsWeekMax() ? 91 : 178))
+                .FunctionMap.set(2, () => {
+                    ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(
+                            "BattlePassWeeklyExpMax"), BattlePassController_1.BattlePassController
+                        .RequestBattlePassTaskTake(t)
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) :
+            BattlePassController_1.BattlePassController.RequestBattlePassTaskTake(t)
     }
     UpdateBattlePassRewardDataFromResponse(t) {
         if (void 0 !== t && 0 !== t.length)
@@ -147,10 +167,13 @@ class BattlePassModel extends ModelBase_1.ModelBase {
     TakeReward(t, e, a) {
         var r = this.GetRewardData(e);
         let i = void 0;
-        (i = t === Protocol_1.Aki.Protocol.ANs.Proto_Free ? r.GetFreeRewardItem(a) : r.GetPayRewardItem(a)) ? i.ItemType = 2: Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 64, "【TakeReward】战令奖励数据 没有这个奖励的配置", ["battlePassType", t], ["level", e], ["itemId from server", a])
+        (i = t === Protocol_1.Aki.Protocol.ANs.Proto_Free ? r.GetFreeRewardItem(a) : r.GetPayRewardItem(a)) ? i
+            .ItemType = 2: Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 64, "【TakeReward】战令奖励数据 没有这个奖励的配置",
+                ["battlePassType", t], ["level", e], ["itemId from server", a])
     }
     OnResponseTakeReward(t, e, a, r) {
-        this.TakeReward(t, e, a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GetBattlePassRewardEvent, r)
+        this.TakeReward(t, e, a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .GetBattlePassRewardEvent, r)
     }
     set BattlePassLevel(t) {
         this.bki = t
@@ -189,7 +212,8 @@ class BattlePassModel extends ModelBase_1.ModelBase {
         this.Oki = Number(MathUtils_1.MathUtils.LongToBigInt(t))
     }
     Qki(t) {
-        this.kki = Number(MathUtils_1.MathUtils.LongToBigInt(t)), this.Rki = this.kki - 3600 * CommonParamById_1.configCommonParamById.GetIntConfig("BattlePassSettleBugTime")
+        this.kki = Number(MathUtils_1.MathUtils.LongToBigInt(t)), this.Rki = this.kki - 3600 * CommonParamById_1
+            .configCommonParamById.GetIntConfig("BattlePassSettleBugTime")
     }
     SetDayEndTime(t) {
         this.wki = Number(MathUtils_1.MathUtils.LongToBigInt(t))
@@ -232,7 +256,8 @@ class BattlePassModel extends ModelBase_1.ModelBase {
         for (let t = r + 1; t <= e; t++) {
             var s = this.GetRewardData(t);
             if (s)
-                for (const h of this.Nki === Protocol_1.Aki.Protocol.PNs.Proto_NoPaid ? s.FreeRewardItem : s.FreeRewardItem.concat(s.PayRewardItem)) {
+                for (const h of this.Nki === Protocol_1.Aki.Protocol.PNs.Proto_NoPaid ? s.FreeRewardItem : s
+                        .FreeRewardItem.concat(s.PayRewardItem)) {
                     var o = h.Item[0].ItemId,
                         n = h.Item[1];
                     i.has(o) ? i.get(o)[1] += n : i.set(o, [{
@@ -243,8 +268,10 @@ class BattlePassModel extends ModelBase_1.ModelBase {
         }
         for ([, a] of i) t.push(a);
         t.sort((t, e) => {
-            var a = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t[0].ItemId).QualityId,
-                r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e[0].ItemId).QualityId;
+            var a = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t[0].ItemId)
+                .QualityId,
+                r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e[0].ItemId)
+                .QualityId;
             return a === r ? t[1] - e[1] : r - a
         })
     }
@@ -254,7 +281,8 @@ class BattlePassModel extends ModelBase_1.ModelBase {
     GetTaskList(t, e) {
         e.length = 0;
         for (var [, a] of this.BattlePassTaskMap) a.UpdateType === t && e.push(a);
-        e.sort((t, e) => 3 === t.TaskState || 2 === e.TaskState ? -1 : 2 === t.TaskState || 3 === e.TaskState ? 1 : 0)
+        e.sort((t, e) => 3 === t.TaskState || 2 === e.TaskState ? -1 : 2 === t.TaskState || 3 === e.TaskState ?
+            1 : 0)
     }
     GetTaskTypeList() {
         return [1, 2, 0]
@@ -307,11 +335,18 @@ class BattlePassModel extends ModelBase_1.ModelBase {
             }, a];
             e === r && (s.Exp += a), s.RewardItemList.push(n)
         }
-        s.CurrentProgress = t.lMs ?? 0, s.TargetProgress = t.j6n ?? 0, s.UpdateType = o.UpdateType, s.SkipId = 0 === o.JumpId ? void 0 : o.JumpId, t.dMs ? t.mMs ? s.TaskState = 2 : s.TaskState = 3 : s.TaskState = 1, i.set(t.s5n, s)
+        s.CurrentProgress = t.lMs ?? 0, s.TargetProgress = t.j6n ?? 0, s.UpdateType = o.UpdateType, s.SkipId =
+            0 === o.JumpId ? void 0 : o.JumpId, t.dMs ? t.mMs ? s.TaskState = 2 : s.TaskState = 3 : s
+            .TaskState = 1, i.set(t.s5n, s)
     }
     SetDataFromBattlePassResponse(t) {
         var e = t.iEs;
-        this.Lki = e.YSs ?? !1, this.Lki ? (this.HadEnter = e.tEs, this.BattlePassId = e.s5n, this.PayType = e.zSs, this.BattlePassLevel = e.F6n, this.LevelExp = e.U8n, this.WeekExp = e.JSs, this.Qki(e.dps), this.Kki(e.cps), this.InitBattlePassConfigData(), this.UpdateBattlePassRewardDataFromResponse(t.iEs.ZSs ?? void 0), !e.tEs && e.YSs && (this.PayButtonRedDotState = !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveBattlePassDataEvent)) : this.PayButtonRedDotState = !1
+        this.Lki = e.YSs ?? !1, this.Lki ? (this.HadEnter = e.tEs, this.BattlePassId = e.s5n, this.PayType = e
+            .zSs, this.BattlePassLevel = e.F6n, this.LevelExp = e.U8n, this.WeekExp = e.JSs, this.Qki(e
+            .dps), this.Kki(e.cps), this.InitBattlePassConfigData(), this
+            .UpdateBattlePassRewardDataFromResponse(t.iEs.ZSs ?? void 0), !e.tEs && e.YSs && (this
+                .PayButtonRedDotState = !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                .ReceiveBattlePassDataEvent)) : this.PayButtonRedDotState = !1
     }
     UpdateTaskDataFromBattlePassTaskTakeResponse(t) {
         var e = this.BattlePassTaskMap;
@@ -322,7 +357,10 @@ class BattlePassModel extends ModelBase_1.ModelBase {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateBattlePassTaskEvent)
     }
     UpdateExpDataFromBattlePassExpUpdateNotify(t, e, a) {
-        this.UpdateRewardDataWithTargetLevel(t), t > this.BattlePassLevel && (this.IncreasedLevelToShow = t - this.BattlePassLevel, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattlePassLevelUpEvent)), this.BattlePassLevel = t, this.LevelExp = e, this.WeekExp = a, this.Hki(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveBattlePassDataEvent)
+        this.UpdateRewardDataWithTargetLevel(t), t > this.BattlePassLevel && (this.IncreasedLevelToShow = t -
+                this.BattlePassLevel, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .OnBattlePassLevelUpEvent)), this.BattlePassLevel = t, this.LevelExp = e, this.WeekExp = a,
+            this.Hki(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveBattlePassDataEvent)
     }
     UpdateRewardDataFromBattlePassTakeAllRewardResponse(t) {
         for (const e of t.ZSs) this.TakeReward(e.h5n, e.F6n, e.L8n);
@@ -352,27 +390,40 @@ class BattlePassModel extends ModelBase_1.ModelBase {
     GetHighBattlePassOriginalPrice() {
         var t = this.GetPrimaryBattlePassGoodsId(),
             e = CommonParamById_1.configCommonParamById.GetIntConfig("AdvancedWithoutActive"),
-            t = ConfigManager_1.ConfigManager.PayShopConfig.GetPayShopDirectGoods(t).PayId,
-            t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(t).Amount,
-            e = ConfigManager_1.ConfigManager.PayShopConfig.GetPayShopDirectGoods(e).PayId,
-            a = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(e).Amount,
+            t = ConfigManager_1.ConfigManager.PayShopConfig.GetPayShopDirectGoods(t)
+            .PayId,
+            t = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(t)
+            .Amount,
+            e = ConfigManager_1.ConfigManager.PayShopConfig.GetPayShopDirectGoods(e)
+            .PayId,
+            a = ConfigManager_1.ConfigManager.PayItemConfig.GetPayConf(e)
+            .Amount,
             r = new StringBuilder_1.StringBuilder,
             e = ConfigManager_1.ConfigManager.PayItemConfig.GetPayShow(e);
         return r.Append(ConfigManager_1.ConfigManager.PayItemConfig.GetPayShowCurrency()), r.Append(t + a), e
     }
     GetBattlePassItemConfirmId(t) {
-        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10040) ? this.GetInTimeRange() ? t === this.PrimaryItemId ? ModelManager_1.ModelManager.BattlePassModel.PayType !== Protocol_1.Aki.Protocol.PNs.Proto_NoPaid ? 151 : ModelManager_1.ModelManager.BattlePassModel.InBattlePassInWarningTime() ? 152 : 153 : ModelManager_1.ModelManager.BattlePassModel.PayType === Protocol_1.Aki.Protocol.PNs.Proto_Advanced ? 155 : ModelManager_1.ModelManager.BattlePassModel.PayType === Protocol_1.Aki.Protocol.PNs.Proto_Paid ? 154 : ModelManager_1.ModelManager.BattlePassModel.InBattlePassInWarningTime() ? 159 : 156 : 150 : 149
+        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10040) ? this.GetInTimeRange() ? t === this
+            .PrimaryItemId ? ModelManager_1.ModelManager.BattlePassModel.PayType !== Protocol_1.Aki.Protocol.PNs
+            .Proto_NoPaid ? 151 : ModelManager_1.ModelManager.BattlePassModel.InBattlePassInWarningTime() ?
+            152 : 153 : ModelManager_1.ModelManager.BattlePassModel.PayType === Protocol_1.Aki.Protocol.PNs
+            .Proto_Advanced ? 155 : ModelManager_1.ModelManager.BattlePassModel.PayType === Protocol_1.Aki
+            .Protocol.PNs.Proto_Paid ? 154 : ModelManager_1.ModelManager.BattlePassModel
+            .InBattlePassInWarningTime() ? 159 : 156 : 150 : 149
     }
     get RemindLevel() {
         return this.kc1
     }
     TryAssignRemindLevel(t) {
         if (!(this.PayType > Protocol_1.Aki.Protocol.PNs.Proto_NoPaid)) {
-            var e = ConfigManager_1.ConfigManager.BattlePassConfig.GetBattlePassData(this.BattlePassId)?.BattlePassRewardId ?? 0;
+            var e = ConfigManager_1.ConfigManager.BattlePassConfig.GetBattlePassData(this.BattlePassId)
+                ?.BattlePassRewardId ?? 0;
             if (void 0 === t) {
                 for (const a of ConfigManager_1.ConfigManager.BattlePassConfig.GetAllRewardData(e))
-                    if (a.IsRemind && this.GetRewardData(a.Level).IsThisType(1)) return void(this.kc1 = this.BattlePassLevel)
-            } else if (this.GetRewardData(t)?.IsThisType(1))
+                    if (a.IsRemind && this.GetRewardData(a.Level)
+                        .IsThisType(1)) return void(this.kc1 = this.BattlePassLevel)
+            } else if (this.GetRewardData(t)
+                ?.IsThisType(1))
                 for (const r of ConfigManager_1.ConfigManager.BattlePassConfig.GetAllRewardData(e))
                     if (r.Level === t) return void(this.kc1 = r.IsRemind ? this.BattlePassLevel : void 0)
         }
@@ -382,14 +433,17 @@ class BattlePassModel extends ModelBase_1.ModelBase {
         if (void 0 === this.kc1) return [];
         var t, e, a = new Map,
             r = [],
-            i = ConfigManager_1.ConfigManager.BattlePassConfig.GetBattlePassData(this.BattlePassId)?.BattlePassRewardId ?? 0;
+            i = ConfigManager_1.ConfigManager.BattlePassConfig.GetBattlePassData(this.BattlePassId)
+            ?.BattlePassRewardId ?? 0;
         for (const n of ConfigManager_1.ConfigManager.BattlePassConfig.GetAllRewardData(i))
             if (n.Level <= this.kc1)
                 for (var [s, o] of n.PayReward) a.has(s) ? a.set(s, a.get(s) + o) : a.set(s, o);
         for ([t, e] of a) r.push(new RewardItemData_1.RewardItemData(t, e));
         return r.sort((t, e) => {
-            var a = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t.ConfigId).QualityId,
-                r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e.ConfigId).QualityId;
+            var a = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t.ConfigId)
+                .QualityId,
+                r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e.ConfigId)
+                .QualityId;
             return a === r ? t.Count - e.Count : r - a
         }), r
     }

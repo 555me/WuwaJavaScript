@@ -29,13 +29,23 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
         super(...arguments), this.Jpe = (e, r, o) => {
             var a = r.Entity.GetComponent(0),
                 t = a.GetPbEntityInitData();
-            a.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.Proto_Character || MapUtil_1.MapUtil.IsTemporaryTeleportEntity(t) || ((t = a.GetBaseInfo())?.MapIcon ? (ModelManager_1.ModelManager.MapModel.AddEntityIdToPendingList(r.Id, t.MapIcon), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, r, EventDefine_1.EEventName.RemoveEntity, this.zpe)) : this.tQd(t?.Category.ExploratoryDegree, r))
+            a.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.Proto_Character || MapUtil_1.MapUtil
+                .IsTemporaryTeleportEntity(t) || ((t = a.GetBaseInfo())
+                    ?.MapIcon ? (ModelManager_1.ModelManager.MapModel.AddEntityIdToPendingList(r.Id, t
+                        .MapIcon), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, r,
+                        EventDefine_1.EEventName.RemoveEntity, this.zpe)) : this.tQd(t?.Category
+                        .ExploratoryDegree, r))
         }, this.zpe = (e, r) => {
-            ModelManager_1.ModelManager.MapModel.RemoveEntityIdToPendingList(r.Id), ModelManager_1.ModelManager.MapModel.GetEntityPendingList()?.has(r.Id) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, r, EventDefine_1.EEventName.RemoveEntity, this.zpe)
+            ModelManager_1.ModelManager.MapModel.RemoveEntityIdToPendingList(r.Id), ModelManager_1
+                .ModelManager.MapModel.GetEntityPendingList()
+                ?.has(r.Id) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, r, EventDefine_1
+                    .EEventName.RemoveEntity, this.zpe)
         }, this.iQd = (e, r) => {
-            EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, r, EventDefine_1.EEventName.RemoveEntity, this.iQd);
+            EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, r, EventDefine_1.EEventName.RemoveEntity,
+                this.iQd);
             var o = ModelManager_1.ModelManager.MapModel.GetEntityIdToMarkType(r.PbDataId);
-            if (ModelManager_1.ModelManager.MapModel.RemoveEntityIdToMarkType(r.PbDataId), void 0 !== o && e !== Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce) {
+            if (ModelManager_1.ModelManager.MapModel.RemoveEntityIdToMarkType(r.PbDataId), void 0 !== o &&
+                e !== Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce) {
                 e = ModelManager_1.ModelManager.MapModel.GetMarkByType(o);
                 if (void 0 !== e && 0 !== e.size)
                     for (const a of e.values())
@@ -50,9 +60,11 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
                         }
             }
         }, this.VLi = e => {
-            ModelManager_1.ModelManager.MapModel.SetTrackMark(0, e.T7n, !0), ModelManager_1.ModelManager.MapModel.AddTrackMarkId(e.T7n)
+            ModelManager_1.ModelManager.MapModel.SetTrackMark(0, e.T7n, !0), ModelManager_1.ModelManager
+                .MapModel.AddTrackMarkId(e.T7n)
         }, this.HLi = e => {
-            ModelManager_1.ModelManager.MapModel.SetTrackMark(0, e.T7n, !1), ModelManager_1.ModelManager.MapModel.RemoveTrackMarkId(e.T7n)
+            ModelManager_1.ModelManager.MapModel.SetTrackMark(0, e.T7n, !1), ModelManager_1.ModelManager
+                .MapModel.RemoveTrackMarkId(e.T7n)
         }, this.jLi = e => {
             ModelManager_1.ModelManager.MapModel.ResetDynamicMarkData();
             for (const r of e.cbs) switch (r.U7n) {
@@ -65,7 +77,8 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
                 default:
                     this.Oxm(r)
             }
-            for (const o of e.dbs) ModelManager_1.ModelManager.MapModel.SetMarkExtraShowState(o.T7n, !1, o.Cbs);
+            for (const o of e.dbs) ModelManager_1.ModelManager.MapModel.SetMarkExtraShowState(o.T7n, !1, o
+                .Cbs);
             for (const a of e.vbs) ModelManager_1.ModelManager.MapModel.SetMarkServerOpenState(a, !0);
             ModelManager_1.ModelManager.MapModel.ClearMarkHideInfo();
             for (const t of e.pm1) ModelManager_1.ModelManager.MapModel.UpdateMarkHideInfo(t);
@@ -73,7 +86,8 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
         }, this.rf1 = e => {
             for (const r of e.pm1) ModelManager_1.ModelManager.MapModel.UpdateMarkHideInfo(r)
         }, this.WLi = e => {
-            if (!ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() || ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() || !MapDefine_1.addMarkFilterInTeamModeSet.has(e.YVn.U7n)) {
+            if (!ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() || ModelManager_1.ModelManager
+                .OnlineModel.GetIsMyTeam() || !MapDefine_1.addMarkFilterInTeamModeSet.has(e.YVn.U7n)) {
                 if (e.Xb_)
                     for (const r of e.Xb_.ubs) this.cNa(r);
                 this.cNa(e.YVn, e.pbs)
@@ -82,13 +96,17 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
             var r = e.T7n,
                 o = e.Kb_,
                 a = ModelManager_1.ModelManager.MapModel.GetDynamicMark(r);
-            a ? a.ServerMarkState = e.Kb_ ? Protocol_1.Aki.Protocol.Tom.Proto_MarkDisable : Protocol_1.Aki.Protocol.Tom.Proto_MarkNormal : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]->MarkAssistant动态标记状态更新失败，没找到标记", ["markId", r], ["isDisable", o])
+            a ? a.ServerMarkState = e.Kb_ ? Protocol_1.Aki.Protocol.Tom.Proto_MarkDisable : Protocol_1.Aki
+                .Protocol.Tom.Proto_MarkNormal : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63,
+                    "[地图系统]->MarkAssistant动态标记状态更新失败，没找到标记", ["markId", r], ["isDisable", o])
         }, this.XLi = e => {
             ModelManager_1.ModelManager.MapModel?.SetMarkServerOpenState(e.T7n, !0)
         }, this.$Li = e => {
             var r;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 63, "移除标记列表", ["notify.Proto_MarkIds", e.Ika]), 1 === e.Ika.length && (r = e.Ika[0], this.cza(r));
-            for (const o of e.Ika) ModelManager_1.ModelManager.MapModel?.RemoveDynamicMapMark(MathUtils_1.MathUtils.LongToNumber(o))
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 63, "移除标记列表", ["notify.Proto_MarkIds", e.Ika]),
+                1 === e.Ika.length && (r = e.Ika[0], this.cza(r));
+            for (const o of e.Ika) ModelManager_1.ModelManager.MapModel?.RemoveDynamicMapMark(MathUtils_1
+                .MathUtils.LongToNumber(o))
         }, this.YLi = e => {
             ModelManager_1.ModelManager.MapModel.SetMarkExtraShowState(e.T7n, e.gbs, e.Cbs)
         }, this.JLi = e => {
@@ -98,15 +116,21 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
         }, this.jcl = e => {
             ModelManager_1.ModelManager.MapModel.FullUpdateBoxSlotInfo(e.ET_)
         }, this.tDi = e => {
-            for (const r of e.uEs) ModelManager_1.ModelManager.MapModel.AddOccupationInfo(r), ModelManager_1.ModelManager.GeneralLogicTreeModel.AddOccupationInfo(r)
+            for (const r of e.uEs) ModelManager_1.ModelManager.MapModel.AddOccupationInfo(r), ModelManager_1
+                .ModelManager.GeneralLogicTreeModel.AddOccupationInfo(r)
         }, this.iDi = e => {
-            for (const r of e.uEs) ModelManager_1.ModelManager.MapModel.AddOccupationInfo(r), ModelManager_1.ModelManager.GeneralLogicTreeModel.AddOccupationInfo(r)
+            for (const r of e.uEs) ModelManager_1.ModelManager.MapModel.AddOccupationInfo(r), ModelManager_1
+                .ModelManager.GeneralLogicTreeModel.AddOccupationInfo(r)
         }, this.oDi = e => {
-            for (const r of e.GEs) ModelManager_1.ModelManager.MapModel.RemoveOccupationInfo(r), ModelManager_1.ModelManager.GeneralLogicTreeModel.RemoveOccupationInfo(r)
+            for (const r of e.GEs) ModelManager_1.ModelManager.MapModel.RemoveOccupationInfo(r),
+                ModelManager_1.ModelManager.GeneralLogicTreeModel.RemoveOccupationInfo(r)
         }, this.DvC = e => {
             ModelManager_1.ModelManager.MapModel.SetCompleteMarkState(e.Ika)
         }, this.rDi = (e, r) => {
-            r && (e.MarkId ? this.OpenMapViewAndFocus(e.MarkType, e.MarkId, void 0, !1) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 63, "[探索工具]->聚焦地图失败，不存在探索工具标记Id", ["MarkId", e.MarkId], ["useAgain", r], ["usingInfo", e]))
+            r && (e.MarkId ? this.OpenMapViewAndFocus(e.MarkType, e.MarkId, void 0, !1) : Log_1.Log
+                .CheckInfo() && Log_1.Log.Info("Phantom", 63, "[探索工具]->聚焦地图失败，不存在探索工具标记Id", ["MarkId", e
+                    .MarkId
+                ], ["useAgain", r], ["usingInfo", e]))
         }, this.KFa = !1
     }
     nDi(e, r, o, a) {
@@ -120,7 +144,8 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
     }
     KLi(e, r = !1, o, a) {
         let t = void 0;
-        t = 0 === e.L7n ? Vector2D_1.Vector2D.Create(e.D7n, e.A7n) : Vector_1.Vector.Create(e.D7n, e.A7n, e.L7n);
+        t = 0 === e.L7n ? Vector2D_1.Vector2D.Create(e.D7n, e.A7n) : Vector_1.Vector.Create(e.D7n, e.A7n, e
+        .L7n);
         o = o ?? e.v9n;
         return new MapDefine_1.DynamicMarkCreateInfo({
             TrackTarget: t,
@@ -133,7 +158,8 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
             ServerMarkState: e.Y4n,
             MapAndDungeonInfo: {
                 MapConfigId: e.w7n,
-                DungeonId: r ? ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(o)?.InstanceDungeonId : void 0
+                DungeonId: r ? ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(o)
+                    ?.InstanceDungeonId : void 0
             }
         })
     }
@@ -141,22 +167,38 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
         MapOperationQueue_1.MapOperationQueue.Clear()
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(29150, this.VLi), Net_1.Net.Register(21565, this.HLi), Net_1.Net.Register(21172, this.jLi), Net_1.Net.Register(27021, this.rf1), Net_1.Net.Register(20491, this.WLi), Net_1.Net.Register(20654, this.tYa), Net_1.Net.Register(26612, this.XLi), Net_1.Net.Register(26844, this.$Li), Net_1.Net.Register(26181, this.JLi), Net_1.Net.Register(19857, this.ZLi), Net_1.Net.Register(24646, this.jcl), Net_1.Net.Register(16177, this.YLi), Net_1.Net.Register(29938, this.tDi), Net_1.Net.Register(18963, this.iDi), Net_1.Net.Register(22778, this.oDi), Net_1.Net.Register(17530, this.DvC)
+        Net_1.Net.Register(29150, this.VLi), Net_1.Net.Register(21565, this.HLi), Net_1.Net.Register(21172, this
+                .jLi), Net_1.Net.Register(27021, this.rf1), Net_1.Net.Register(20491, this.WLi), Net_1.Net
+            .Register(20654, this.tYa), Net_1.Net.Register(26612, this.XLi), Net_1.Net.Register(26844, this
+            .$Li), Net_1.Net.Register(26181, this.JLi), Net_1.Net.Register(19857, this.ZLi), Net_1.Net.Register(
+                24646, this.jcl), Net_1.Net.Register(16177, this.YLi), Net_1.Net.Register(29938, this.tDi),
+            Net_1.Net.Register(18963, this.iDi), Net_1.Net.Register(22778, this.oDi), Net_1.Net.Register(17530,
+                this.DvC)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29150), Net_1.Net.UnRegister(21565), Net_1.Net.UnRegister(21172), Net_1.Net.UnRegister(20491), Net_1.Net.UnRegister(27021), Net_1.Net.UnRegister(20654), Net_1.Net.UnRegister(26612), Net_1.Net.UnRegister(26844), Net_1.Net.UnRegister(26181), Net_1.Net.UnRegister(19857), Net_1.Net.UnRegister(24646), Net_1.Net.UnRegister(16177), Net_1.Net.UnRegister(29938), Net_1.Net.UnRegister(18963), Net_1.Net.UnRegister(22778), Net_1.Net.UnRegister(17530)
+        Net_1.Net.UnRegister(29150), Net_1.Net.UnRegister(21565), Net_1.Net.UnRegister(21172), Net_1.Net
+            .UnRegister(20491), Net_1.Net.UnRegister(27021), Net_1.Net.UnRegister(20654), Net_1.Net.UnRegister(
+                26612), Net_1.Net.UnRegister(26844), Net_1.Net.UnRegister(26181), Net_1.Net.UnRegister(19857),
+            Net_1.Net.UnRegister(24646), Net_1.Net.UnRegister(16177), Net_1.Net.UnRegister(29938), Net_1.Net
+            .UnRegister(18963), Net_1.Net.UnRegister(22778), Net_1.Net.UnRegister(17530)
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.Jpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUseMapExploreToolSuccess, this.rDi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.Jpe), EventSystem_1.EventSystem
+            .Add(EventDefine_1.EEventName.OnUseMapExploreToolSuccess, this.rDi)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Jpe), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUseMapExploreToolSuccess, this.rDi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Jpe), EventSystem_1
+            .EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName
+                .OnUseMapExploreToolSuccess, this.rDi)
     }
     tQd(e, r) {
-        void 0 !== e && void 0 !== (e = ExploreProgressDefine_1.exploratoryDegree2MarkType.get(e)) && (ModelManager_1.ModelManager.MapModel.AddEntityIdToMarkType(r.PbDataId, e), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, r, EventDefine_1.EEventName.RemoveEntity, this.iQd))
+        void 0 !== e && void 0 !== (e = ExploreProgressDefine_1.exploratoryDegree2MarkType.get(e)) && (
+            ModelManager_1.ModelManager.MapModel.AddEntityIdToMarkType(r.PbDataId, e), EventSystem_1
+            .EventSystem.AddWithTargetUseHoldKey(this, r, EventDefine_1.EEventName.RemoveEntity, this.iQd))
     }
     Oxm(e, r = !1, o, a) {
-        var t = 0 === e.L7n ? Vector2D_1.Vector2D.Create(e.D7n, e.A7n) : Vector_1.Vector.Create(e.D7n, e.A7n, e.L7n),
+        var t = 0 === e.L7n ? Vector2D_1.Vector2D.Create(e.D7n, e.A7n) : Vector_1.Vector.Create(e.D7n, e.A7n, e
+                .L7n),
             o = o ?? e.v9n,
             t = new MapDefine_1.DynamicMarkCreateInfo({
                 TrackTarget: t,
@@ -168,7 +210,8 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
                 EntityConfigId: e.A5n,
                 MapAndDungeonInfo: {
                     MapConfigId: e.w7n,
-                    DungeonId: r ? ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(o)?.InstanceDungeonId : void 0
+                    DungeonId: r ? ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(o)
+                        ?.InstanceDungeonId : void 0
                 }
             });
         ModelManager_1.ModelManager.MapModel.CreateServerSaveMark(t)
@@ -182,17 +225,26 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
     }
     cNa(e, r) {
         var o, a;
-        if (e.U7n !== Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_HonamiStory && (o = e.U7n === Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_HonamiStoryChild ? MarkDefine_1.HONAMI_SCAN_MARK_ITEM_ID : void 0, e.U7n === Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_HonamiStoryChild ? (a = this.KLi(e, !0, o, 2), ModelManager_1.ModelManager.MapModel.CreateServerSaveMark(a)) : (a = this.KLi(e, !1, o), ModelManager_1.ModelManager.MapModel.CreateServerSaveMark(a))), e.U7n === Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_TreasureBoxPoint && void 0 !== r)
+        if (e.U7n !== Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_HonamiStory && (o = e.U7n === Protocol_1.Aki
+                .Protocol.w5s.ENUMS.Proto_HonamiStoryChild ? MarkDefine_1.HONAMI_SCAN_MARK_ITEM_ID : void 0, e
+                .U7n === Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_HonamiStoryChild ? (a = this.KLi(e, !0, o, 2),
+                    ModelManager_1.ModelManager.MapModel.CreateServerSaveMark(a)) : (a = this.KLi(e, !1, o),
+                    ModelManager_1.ModelManager.MapModel.CreateServerSaveMark(a))), e.U7n === Protocol_1.Aki
+            .Protocol.w5s.ENUMS.Proto_TreasureBoxPoint && void 0 !== r)
             for (const i of r.ubs) {
                 var t = this.KLi(i);
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "添加物资箱标记", ["pointInfo.Proto_MarkId", i.T7n], ["pointInfo.Proto_ConfigId", i.v9n]), ModelManager_1.ModelManager.MapModel.CreateServerSaveMark(t)
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "添加物资箱标记", ["pointInfo.Proto_MarkId", i
+                        .T7n], ["pointInfo.Proto_ConfigId", i.v9n]), ModelManager_1.ModelManager.MapModel
+                    .CreateServerSaveMark(t)
             }
         var n = MarkItemDataUtil_1.MarkItemDataUtil.TransformMarkTypeToClient(e.U7n);
-        if (void 0 === ModelManager_1.ModelManager.GameModeModel.InstanceDungeon) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "副本数据为空，屏蔽开启地图界面");
+        if (void 0 === ModelManager_1.ModelManager.GameModeModel.InstanceDungeon) Log_1.Log.CheckDebug() &&
+            Log_1.Log.Debug("Map", 63, "副本数据为空，屏蔽开启地图界面");
         else switch (n) {
             case 17:
                 this.OpenMapViewAndFocus(n, e.T7n, e => {
-                    e && 0 === r.ubs.length && ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ExploreBoxUnfindable")
+                    e && 0 === r.ubs.length && ControllerHolder_1.ControllerHolder
+                        .GenericPromptController.ShowPromptByCode("ExploreBoxUnfindable")
                 }, !1, MapDefine_1.WORLD_MAP_MAX_SCALE);
                 break;
             case 16:
@@ -204,49 +256,65 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
                 break;
             case 39:
                 var _, M = ConfigManager_1.ConfigManager.MapConfig.GetMapMarkByEntityConfigId(e.A5n);
-                M ? (ModelManager_1.ModelManager.HonamiStoryModel.ScanMarkId = M.MarkId, ModelManager_1.ModelManager.MapModel.UpdateHonamiScanMarkInfo(M.MarkId, e.Y4n), _ = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetScanMachineById(M.EntityConfigId)?.FogId, _ = ModelManager_1.ModelManager.HonamiStoryModel.CurrentUnlockFogId === _ ? _ : void 0, M = (ModelManager_1.ModelManager.HonamiStoryModel.CurrentUnlockFogId = 0, {
-                    MarkType: n,
-                    MarkId: M.MarkId,
-                    OpenFogId: _,
-                    ShowFogEffectInstant: !0,
-                    IsNotFocal: !0,
-                    IsNotNeedUnLockEffect: !0,
-                    NeedRefreshMultiFloor: !0
-                }), WorldMapController_1.WorldMapController.OpenView(2, !1, M)) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 86, "没有找到扫描仪标记配置", ["markPointInfo.Proto_EntityConfigId", e.A5n]);
+                M ? (ModelManager_1.ModelManager.HonamiStoryModel.ScanMarkId = M.MarkId, ModelManager_1
+                        .ModelManager.MapModel.UpdateHonamiScanMarkInfo(M.MarkId, e.Y4n), _ =
+                        ConfigManager_1.ConfigManager.HonamiStoryConfig.GetScanMachineById(M.EntityConfigId)
+                        ?.FogId, _ = ModelManager_1.ModelManager.HonamiStoryModel.CurrentUnlockFogId === _ ?
+                        _ : void 0, M = (ModelManager_1.ModelManager.HonamiStoryModel.CurrentUnlockFogId =
+                            0, {
+                                MarkType: n,
+                                MarkId: M.MarkId,
+                                OpenFogId: _,
+                                ShowFogEffectInstant: !0,
+                                IsNotFocal: !0,
+                                IsNotNeedUnLockEffect: !0,
+                                NeedRefreshMultiFloor: !0
+                            }), WorldMapController_1.WorldMapController.OpenView(2, !1, M)) : Log_1.Log
+                    .CheckError() && Log_1.Log.Error("HonamiStory", 86, "没有找到扫描仪标记配置", [
+                        "markPointInfo.Proto_EntityConfigId", e.A5n
+                    ]);
                 break;
             case 40:
-                e.Y4n === Protocol_1.Aki.Protocol.Tom.Proto_MarkNormal && ModelManager_1.ModelManager.HonamiStoryModel.ScanMarkItemIds.add(e.T7n)
+                e.Y4n === Protocol_1.Aki.Protocol.Tom.Proto_MarkNormal && ModelManager_1.ModelManager
+                    .HonamiStoryModel.ScanMarkItemIds.add(e.T7n)
         }
     }
     OpenMapViewAndFocus(e, r, o, a = !0, t = 1, n = !1) {
-        !n && ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() || (n = {
-            MarkId: r,
-            MarkType: e,
-            IsNotFocusTween: !a,
-            StartScale: t
-        }, WorldMapController_1.WorldMapController.OpenView(2, !1, n, o))
+        !n && ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() && !ModelManager_1.ModelManager
+            .OnlineModel.GetIsMyTeam() || (n = {
+                MarkId: r,
+                MarkType: e,
+                IsNotFocusTween: !a,
+                StartScale: t
+            }, WorldMapController_1.WorldMapController.OpenView(2, !1, n, o))
     }
     async RequestTrackInfo() {
         var e = Protocol_1.Aki.Protocol.ias.create(),
             e = await Net_1.Net.CallAsync(19626, e);
         if (e)
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25830);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25830);
             else {
                 for (const n of e.fbs) {
                     var r, o, a = ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(n);
-                    a instanceof MapMark_1.MapMark && 1 === a.EnableQuickTransfer ? this.RequestCancelTrackMapMark(a.ObjectType, n) : (o = 0 !== a?.InstanceDungeonId ? 2 : 1, r = this.lDi(n), o = {
-                        TrackSource: o,
-                        MarkType: a?.ObjectType,
-                        Id: n,
-                        IconPath: r.Icon,
-                        TrackTarget: r.TrackTarget,
-                        TrackInstanceId: r.TargetInstanceOrMapId,
-                        TrackHudEnable: r.TrackHudEnable,
-                        TrackAutoCancelDistance: r.TrackAutoCancelDistance
-                    }, ControllerHolder_1.ControllerHolder.TrackController.StartTrack(o), ModelManager_1.ModelManager.MapModel.AddTrackMarkId(n))
+                    a instanceof MapMark_1.MapMark && 1 === a.EnableQuickTransfer ? this
+                        .RequestCancelTrackMapMark(a.ObjectType, n) : (o = 0 !== a?.InstanceDungeonId ? 2 : 1,
+                            r = this.lDi(n), o = {
+                                TrackSource: o,
+                                MarkType: a?.ObjectType,
+                                Id: n,
+                                IconPath: r.Icon,
+                                TrackTarget: r.TrackTarget,
+                                TrackInstanceId: r.TargetInstanceOrMapId,
+                                TrackHudEnable: r.TrackHudEnable,
+                                TrackAutoCancelDistance: r.TrackAutoCancelDistance
+                            }, ControllerHolder_1.ControllerHolder.TrackController.StartTrack(o), ModelManager_1
+                            .ModelManager.MapModel.AddTrackMarkId(n))
                 }
                 var t, e = ModelManager_1.ModelManager.MapModel.GetCurTrackMark();
-                0 === e?.TrackMode && (t = e.MarkId, void 0 !== (t = ModelManager_1.ModelManager.TrackModel.GetTrackData(1, t)) ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrackMark, t) : (t = this.lDi(e.MarkId), e = {
+                0 === e?.TrackMode && (t = e.MarkId, void 0 !== (t = ModelManager_1.ModelManager.TrackModel
+                    .GetTrackData(1, t)) ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+                    .TrackMark, t) : (t = this.lDi(e.MarkId), e = {
                     TrackSource: 1,
                     MarkType: e.MarkType,
                     Id: e.MarkId,
@@ -272,13 +340,15 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
             var r = ConfigManager_1.ConfigManager.MapConfig.GetCustomMarkConfig(o.MarkConfigId),
                 a = o.TrackTarget;
             let e = void 0;
-            return a instanceof Vector_1.Vector ? e = MapUtil_1.MapUtil.UiPosition2WorldPosition(a) : a instanceof Vector2D_1.Vector2D && (a = Vector_1.Vector.Create(a.X, -a.Y, 0), e = MapUtil_1.MapUtil.UiPosition2WorldPosition(a)), {
-                Icon: r.MarkPic,
-                TrackTarget: e,
-                TargetInstanceOrMapId: o.MapId,
-                TrackHudEnable: 1 === r?.TrackHudEnable,
-                TrackAutoCancelDistance: r?.TrackAutoCancelDistance
-            }
+            return a instanceof Vector_1.Vector ? e = MapUtil_1.MapUtil.UiPosition2WorldPosition(a) :
+                a instanceof Vector2D_1.Vector2D && (a = Vector_1.Vector.Create(a.X, -a.Y, 0), e = MapUtil_1
+                    .MapUtil.UiPosition2WorldPosition(a)), {
+                    Icon: r.MarkPic,
+                    TrackTarget: e,
+                    TargetInstanceOrMapId: o.MapId,
+                    TrackHudEnable: 1 === r?.TrackHudEnable,
+                    TrackAutoCancelDistance: r?.TrackAutoCancelDistance
+                }
         }
         return {
             Icon: "",
@@ -293,7 +363,9 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
             MarkId: r,
             IsValidate: () => {
                 var e = ModelManager_1.ModelManager.MapModel.IsMarkIdExist(9, r);
-                return e || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 86, "试图更换不存在的自定义标记样式", ["MarkId", r]), e
+                return e || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 86, "试图更换不存在的自定义标记样式", [
+                    "MarkId", r
+                ]), e
             },
             Execute: async () => {
                 var e = Protocol_1.Aki.Protocol.las.create({
@@ -301,28 +373,54 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
                         v9n: o
                     }),
                     e = await Net_1.Net.CallAsync(26582, e);
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20224) : ModelManager_1.ModelManager.MapModel.ReplaceCustomMarkIcon(e.T7n, e.v9n)
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder
+                    .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20224) : ModelManager_1
+                    .ModelManager.MapModel.ReplaceCustomMarkIcon(e.T7n, e.v9n)
             }
         };
         MapOperationQueue_1.MapOperationQueue.RunMapMark(e)
     }
     RequestCreateCustomMark(e, r, o) {
         var a;
-        e ? ModelManager_1.ModelManager.MapModel.GetMarkCountByType(9) >= ModelManager_1.ModelManager.WorldMapModel.CustomMarkSize ? (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "向服务器请求创建标记时，自定义标记数量已达上限"), o?.(!1)) : (a = e instanceof Vector_1.Vector ? e.Z : 0, a = this.sDi(Vector_1.Vector.Create(e.X, e.Y, a), Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_Custom, r, ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 63, "[CustomMarkItem Debug]MarkAssistant.RequestCreateCustomMark->", ["trackPosition", e], ["configId", r], ["request", a]), Net_1.Net.Call(17561, a, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24976), o?.(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 63, "[CustomMarkItem Debug]MarkAssistant.response->", ["response.Info", e?.YVn]), o?.(!0))
-        })) : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "向服务器请求创建标记时，坐标不存在"), o?.(!1))
+        e ? ModelManager_1.ModelManager.MapModel.GetMarkCountByType(9) >= ModelManager_1.ModelManager
+            .WorldMapModel.CustomMarkSize ? (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63,
+                "向服务器请求创建标记时，自定义标记数量已达上限"), o?.(!1)) : (a = e instanceof Vector_1.Vector ? e.Z : 0, a = this
+                .sDi(Vector_1.Vector.Create(e.X, e.Y, a), Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_Custom, r,
+                    ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId), Log_1.Log.CheckInfo() &&
+                Log_1.Log.Info("Map", 63, "[CustomMarkItem Debug]MarkAssistant.RequestCreateCustomMark->", [
+                    "trackPosition", e
+                ], ["configId", r], ["request", a]), Net_1.Net.Call(17561, a, e => {
+                    e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder
+                        .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24976), o?.(!1)) : (Log_1.Log
+                        .CheckInfo() && Log_1.Log.Info("Map", 63,
+                            "[CustomMarkItem Debug]MarkAssistant.response->", ["response.Info", e?.YVn]
+                            ), o?.(!0))
+                })) : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "向服务器请求创建标记时，坐标不存在"), o?.(!1))
     }
     RequestTrackEnrichmentArea(e, r) {
         var o;
-        this.KFa ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 63, "[地图系统]->过滤本次请求富集区信息,未收到上次返回", ["锁定状态：", this.KFa]) : ((o = Protocol_1.Aki.Protocol.Jm_.create()).L8n = e ?? 0, this.KFa = !0, Net_1.Net.Call(16599, o, e => {
-            this.KFa = !1, e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18322), e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && r?.()
-        }))
+        this.KFa ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 63, "[地图系统]->过滤本次请求富集区信息,未收到上次返回", ["锁定状态：",
+            this.KFa
+        ]) : ((o = Protocol_1.Aki.Protocol.Jm_.create())
+            .L8n = e ?? 0, this.KFa = !0, Net_1.Net.Call(16599, o, e => {
+                this.KFa = !1, e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1
+                    .ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18322), e.Q4n ===
+                    Protocol_1.Aki.Protocol.Q4n.KRs && r?.()
+            }))
     }
     cza(e) {
         var r, e = ModelManager_1.ModelManager.MapModel.GetDynamicMark(e);
-        e && 23 === e.MarkType && (e = ModelManager_1.ModelManager.MapModel.GetMarkCountByType(23), r = ModelManager_1.ModelManager.MapModel.GetMarkCountByType(22), 1 === e) && 1 === r && 1 === (e = ModelManager_1.ModelManager.MapModel.GetMarkByType(22))?.size && (r = e.values().next().value, (e = ConfigManager_1.ConfigManager.MapConfig.GetEnrichmentAreaConfigByEnrichmentId(r.EntityConfigId)) ? this.RequestTrackEnrichmentArea(e.ItemId, () => {
-            ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("SearchNextRichArea")
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]富集区连续追踪找不到富集区配置", ["EnrichmentAreaId:", r.EntityConfigId]))
+        e && 23 === e.MarkType && (e = ModelManager_1.ModelManager.MapModel.GetMarkCountByType(23), r =
+                ModelManager_1.ModelManager.MapModel.GetMarkCountByType(22), 1 === e) && 1 === r && 1 === (e =
+                ModelManager_1.ModelManager.MapModel.GetMarkByType(22))
+            ?.size && (r = e.values()
+                .next()
+                .value, (e = ConfigManager_1.ConfigManager.MapConfig.GetEnrichmentAreaConfigByEnrichmentId(r
+                    .EntityConfigId)) ? this.RequestTrackEnrichmentArea(e.ItemId, () => {
+                    ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("SearchNextRichArea")
+                }) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]富集区连续追踪找不到富集区配置", [
+                    "EnrichmentAreaId:", r.EntityConfigId
+                ]))
     }
     RequestRemoveMapMarks(o, a) {
         var e = {
@@ -337,7 +435,8 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
                     e = Protocol_1.Aki.Protocol.Zss.create({
                         Ika: e
                     }), e = await Net_1.Net.CallAsync(26974, e);
-                    e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19941)
+                    e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder
+                        .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19941)
                 }
             }
         };
@@ -345,50 +444,74 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
     }
     RequestTrackMapMark(r, o, a) {
         var e;
-        o < 0 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "markId小于0, 请求追踪信息未发给后端"), ModelManager_1.ModelManager.MapModel.SetTrackMark(r, o, !0), a?.(0, !0)) : (e = {
+        o < 0 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "markId小于0, 请求追踪信息未发给后端"), ModelManager_1
+            .ModelManager.MapModel.SetTrackMark(r, o, !0), a?.(0, !0)) : (e = {
             Type: 0,
             MarkType: r,
             MarkId: o,
             IsValidate: () => {
-                return ModelManager_1.ModelManager.MapModel.IsMarkIdExist(r, o) ? !ModelManager_1.ModelManager.MapModel.IsMarkTracking(o) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "试图重复追踪标记", ["MarkId", o]), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "试图追踪不存在的标记", ["MarkId", o]), !1)
+                return ModelManager_1.ModelManager.MapModel.IsMarkIdExist(r, o) ? !ModelManager_1
+                    .ModelManager.MapModel.IsMarkTracking(o) || (Log_1.Log.CheckDebug() && Log_1.Log
+                        .Debug("Map", 63, "试图重复追踪标记", ["MarkId", o]), !1) : (Log_1.Log
+                    .CheckDebug() && Log_1.Log.Debug("Map", 63, "试图追踪不存在的标记", ["MarkId", o]), !1)
             },
             Execute: async () => {
                 var e = Protocol_1.Aki.Protocol.oas.create({
                         T7n: o
                     }),
                     e = await Net_1.Net.CallAsync(16148, e);
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "向服务端请求追踪标记: 标记id:", ["markId", o]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21334), a?.(1, !0)) : (ModelManager_1.ModelManager.MapModel.SetTrackMark(r, e.T7n, !0), ModelManager_1.ModelManager.MapModel.AddTrackMarkId(e.T7n), a?.(0, !0))
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "向服务端请求追踪标记: 标记id:", ["markId",
+                    o
+                ]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1
+                    .ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21334), a
+                    ?.(1, !0)) : (ModelManager_1.ModelManager.MapModel.SetTrackMark(r, e.T7n, !
+                    0), ModelManager_1.ModelManager.MapModel.AddTrackMarkId(e.T7n), a?.(0, !
+                    0))
             }
         }, MapOperationQueue_1.MapOperationQueue.RunMapMark(e))
     }
     RequestCancelTrackMapMark(r, o, a) {
         var e;
-        o < 0 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "markId小于0, 请求取消追踪信息未发给后端"), ModelManager_1.ModelManager.MapModel.SetTrackMark(r, o, !1), a?.(0, !1)) : (e = {
+        o < 0 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "markId小于0, 请求取消追踪信息未发给后端"),
+            ModelManager_1.ModelManager.MapModel.SetTrackMark(r, o, !1), a?.(0, !1)) : (e = {
             Type: 1,
             MarkType: r,
             MarkId: o,
             IsValidate: () => {
-                return ModelManager_1.ModelManager.MapModel.IsMarkIdExist(r, o) ? !!ModelManager_1.ModelManager.MapModel.IsMarkTracking(o) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "试图重复取消追踪标记", ["MarkId", o]), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "试图取消追踪不存在的标记", ["MarkId", o]), !1)
+                return ModelManager_1.ModelManager.MapModel.IsMarkIdExist(r, o) ? !!ModelManager_1
+                    .ModelManager.MapModel.IsMarkTracking(o) || (Log_1.Log.CheckDebug() && Log_1.Log
+                        .Debug("Map", 63, "试图重复取消追踪标记", ["MarkId", o]), !1) : (Log_1.Log
+                        .CheckDebug() && Log_1.Log.Debug("Map", 63, "试图取消追踪不存在的标记", ["MarkId", o]),
+                        !1)
             },
             Execute: async () => {
                 var e = Protocol_1.Aki.Protocol.sas.create({
                         T7n: o
                     }),
                     e = await Net_1.Net.CallAsync(27469, e);
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "向服务端请求取消追踪标记: 标记id:", ["markId", o]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 63, "取消追踪标记失败: ", ["标记id:", o], ["错误码:", e.Q4n]), a?.(1, !1)) : (ModelManager_1.ModelManager.MapModel.SetTrackMark(r, e.T7n, !1), ModelManager_1.ModelManager.MapModel.RemoveTrackMarkId(e.T7n), a?.(0, !1))
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "向服务端请求取消追踪标记: 标记id:", [
+                    "markId", o
+                ]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckWarn() && Log_1
+                    .Log.Warn("Map", 63, "取消追踪标记失败: ", ["标记id:", o], ["错误码:", e.Q4n]), a?.(1, !
+                        1)) : (ModelManager_1.ModelManager.MapModel.SetTrackMark(r, e.T7n, !1),
+                    ModelManager_1.ModelManager.MapModel.RemoveTrackMarkId(e.T7n), a?.(0, !1))
             }
         }, MapOperationQueue_1.MapOperationQueue.RunMapMark(e))
     }
     RequestTeleportToTargetByTemporaryTeleport(e, r, o) {
-        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? TeleportMisc_1.TeleportMisc.ShowTeleportConfirmBox(() => {
-            ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceDungeonInfo(), this.$Mc(e, r, o)
-        }) || this.$Mc(e, r, o) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
+        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? TeleportMisc_1.TeleportMisc
+            .ShowTeleportConfirmBox(() => {
+                ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceDungeonInfo(), this.$Mc(e, r,
+                    o)
+            }) || this.$Mc(e, r, o) : ControllerHolder_1.ControllerHolder.GenericPromptController
+            .ShowPromptByCode("TrialRoleTransmitLimit")
     }
     $Mc(e, r, o) {
         var a = Protocol_1.Aki.Protocol.wCs.create(),
             t = Protocol_1.Aki.Protocol.D2s.create();
         t.Pitch = r.Pitch, t.Roll = r.Roll, t.Yaw = r.Yaw, a.R7n = e, a._8n = t, Net_1.Net.Call(18107, a, e => {
-            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 17698)
+            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(e.G9n, 17698)
         }), o?.()
     }
     UpdateCustomMapMarkPosition(e, r) {
@@ -397,7 +520,8 @@ class MarkAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
             l8n: r
         });
         Net_1.Net.Call(20146, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28527)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder
+                .ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28527)
         })
     }
 }

@@ -11,10 +11,13 @@ class SpawnMonsterPreDependOnPreceding {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSpawnMonsterPreDependOnPreceding(e, t) {
-        return (t || new SpawnMonsterPreDependOnPreceding).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SpawnMonsterPreDependOnPreceding)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSpawnMonsterPreDependOnPreceding(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SpawnMonsterPreDependOnPreceding).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new SpawnMonsterPreDependOnPreceding)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class SpawnMonsterPreDependOnPreceding {
     }
     idsArray() {
         var e = this.bb.__offset(this.bb_pos, 6);
-        return e ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + e), this.bb.__vector_len(this.bb_pos + e)) : void 0
+        return e ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + e), this.bb.__vector_len(this.bb_pos + e)) : void 0
     }
     static startSpawnMonsterPreDependOnPreceding(e) {
         e.startObject(2)
@@ -53,7 +58,9 @@ class SpawnMonsterPreDependOnPreceding {
         return e.endObject()
     }
     static createSpawnMonsterPreDependOnPreceding(e, t, r) {
-        return SpawnMonsterPreDependOnPreceding.startSpawnMonsterPreDependOnPreceding(e), SpawnMonsterPreDependOnPreceding.addType(e, t), SpawnMonsterPreDependOnPreceding.addIds(e, r), SpawnMonsterPreDependOnPreceding.endSpawnMonsterPreDependOnPreceding(e)
+        return SpawnMonsterPreDependOnPreceding.startSpawnMonsterPreDependOnPreceding(e),
+            SpawnMonsterPreDependOnPreceding.addType(e, t), SpawnMonsterPreDependOnPreceding.addIds(e, r),
+            SpawnMonsterPreDependOnPreceding.endSpawnMonsterPreDependOnPreceding(e)
     }
 }
 exports.SpawnMonsterPreDependOnPreceding = SpawnMonsterPreDependOnPreceding;

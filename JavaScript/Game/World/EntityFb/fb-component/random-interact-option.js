@@ -12,10 +12,12 @@ class RandomInteractOption {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsRandomInteractOption(t, i) {
-        return (i || new RandomInteractOption).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new RandomInteractOption)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsRandomInteractOption(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RandomInteractOption).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new RandomInteractOption)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     weight() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -23,7 +25,8 @@ class RandomInteractOption {
     }
     option(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new interact_option_js_1.InteractOption).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new interact_option_js_1.InteractOption)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     static startRandomInteractOption(t) {
         t.startObject(2)

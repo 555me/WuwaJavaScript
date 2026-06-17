@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UnionReboundOptionHelper_1 = require("./UnionReboundOptionHelper");
 class FbReboundComponent {
     constructor(t) {
-        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.p0h = !1, this.nXs = 0, this.s_h = !1, this.Hye = void 0
+        this.FbDataInternal = t, this.q_h = !1, this.k_h = !1, this.p0h = !1, this.nXs = 0, this.s_h = !1, this
+            .Hye = void 0
     }
     static Create(t) {
         if (t) return new FbReboundComponent(t)
@@ -18,7 +19,9 @@ class FbReboundComponent {
     }
     get Option() {
         var t, e;
-        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), e = UnionReboundOptionHelper_1.UnionReboundOptionHelper.GetUnionReboundOptionObject(t)) && (this.Hye = UnionReboundOptionHelper_1.UnionReboundOptionHelper.ReadUnionReboundOption(t, this.FbDataInternal.option(e))), this.Hye
+        return !this.s_h && (this.s_h = !0, t = this.FbDataInternal.optionType(), e = UnionReboundOptionHelper_1
+            .UnionReboundOptionHelper.GetUnionReboundOptionObject(t)) && (this.Hye = UnionReboundOptionHelper_1
+            .UnionReboundOptionHelper.ReadUnionReboundOption(t, this.FbDataInternal.option(e))), this.Hye
     }
 }
 exports.FbReboundComponent = FbReboundComponent;

@@ -24,13 +24,16 @@ class PhotoSaveMarkItem extends UiPanelBase_1.UiPanelBase {
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetLogoPathByLanguage(this.LogoConfigName);
         const a = this.GetTexture(0);
         a.SetUIActive(!1), this.SetTextureByPath(e, this.GetTexture(0), void 0, () => {
-            a && (a.SetUIActive(!0), a.SetSizeFromTexture())
-        }), this.GetText(1).SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName() ?? ""), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(2), "FriendMyUid", ModelManager_1.ModelManager.FunctionModel.PlayerId);
+                a && (a.SetUIActive(!0), a.SetSizeFromTexture())
+            }), this.GetText(1)
+            .SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName() ?? ""), LguiUtil_1.LguiUtil
+            .SetLocalText(this.GetText(2), "FriendMyUid", ModelManager_1.ModelManager.FunctionModel.PlayerId);
         e = this.GetText(3);
         this.DateText && e && e.SetText(this.DateText)
     }
     OnAfterShow() {
-        var e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, !0);
+        var e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey
+            .PhotoAndShareShowPlayerName, !0);
         this.SetUiActive(e)
     }
 }

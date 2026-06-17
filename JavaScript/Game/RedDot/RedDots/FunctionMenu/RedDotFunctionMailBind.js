@@ -10,7 +10,10 @@ class RedDotFunctionMailBind extends RedDotBase_1.RedDotBase {
         return "BattleViewMenu"
     }
     OnGetEvents() {
-        return [EventDefine_1.EEventName.OnMailBindInfoNotify, EventDefine_1.EEventName.OnMailBindInfoResponse, EventDefine_1.EEventName.OnMailBindResponse, EventDefine_1.EEventName.OnMailBindRewardResponse, EventDefine_1.EEventName.RefreshMailBindRedDot]
+        return [EventDefine_1.EEventName.OnMailBindInfoNotify, EventDefine_1.EEventName.OnMailBindInfoResponse,
+            EventDefine_1.EEventName.OnMailBindResponse, EventDefine_1.EEventName.OnMailBindRewardResponse,
+            EventDefine_1.EEventName.RefreshMailBindRedDot
+        ]
     }
     OnCheck() {
         var e = ModelManager_1.ModelManager.MailBindModel;

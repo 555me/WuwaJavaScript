@@ -21,10 +21,12 @@ class VisionRecoveryTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, i, t) {
-        this.E9 = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), CalabashDefine_1.visionRecoveryTabViewTypeName[this.E9])
+        this.E9 = e, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), CalabashDefine_1
+            .visionRecoveryTabViewTypeName[this.E9])
     }
     SelectToggle() {
-        this.GetExtendToggle(0).SetToggleState(1, !0)
+        this.GetExtendToggle(0)
+            .SetToggleState(1, !0)
     }
 }
 exports.VisionRecoveryTabItem = VisionRecoveryTabItem;

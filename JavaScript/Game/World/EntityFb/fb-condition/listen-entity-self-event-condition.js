@@ -11,10 +11,13 @@ class ListenEntitySelfEventCondition {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsListenEntitySelfEventCondition(t, i) {
-        return (i || new ListenEntitySelfEventCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new ListenEntitySelfEventCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsListenEntitySelfEventCondition(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new ListenEntitySelfEventCondition).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i ||
+                new ListenEntitySelfEventCondition)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +47,9 @@ class ListenEntitySelfEventCondition {
         return t.endObject()
     }
     static createListenEntitySelfEventCondition(t, i, n, e) {
-        return ListenEntitySelfEventCondition.startListenEntitySelfEventCondition(t), ListenEntitySelfEventCondition.addType(t, i), ListenEntitySelfEventCondition.addEventKey(t, n), ListenEntitySelfEventCondition.addResetAfterConditionMet(t, e), ListenEntitySelfEventCondition.endListenEntitySelfEventCondition(t)
+        return ListenEntitySelfEventCondition.startListenEntitySelfEventCondition(t), ListenEntitySelfEventCondition
+            .addType(t, i), ListenEntitySelfEventCondition.addEventKey(t, n), ListenEntitySelfEventCondition
+            .addResetAfterConditionMet(t, e), ListenEntitySelfEventCondition.endListenEntitySelfEventCondition(t)
     }
 }
 exports.ListenEntitySelfEventCondition = ListenEntitySelfEventCondition;

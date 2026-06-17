@@ -7,7 +7,9 @@ const GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionSelfGameplayTagCheck extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, a) {
-        return !(!e.LimitParams || !a) && !!(e = e.LimitParams.get("GamePlayTag")) && a instanceof TsBaseCharacter_1.default && (a.CharacterActorComponent?.Entity?.GetComponent(221)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) ?? !1)
+        return !(!e.LimitParams || !a) && !!(e = e.LimitParams.get("GamePlayTag")) &&
+            a instanceof TsBaseCharacter_1.default && (a.CharacterActorComponent?.Entity?.GetComponent(221)
+                ?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) ?? !1)
     }
 }
 exports.LevelConditionSelfGameplayTagCheck = LevelConditionSelfGameplayTagCheck;

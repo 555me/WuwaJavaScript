@@ -11,10 +11,12 @@ class VehicleEnteringPlayerTarget {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsVehicleEnteringPlayerTarget(e, t) {
-        return (t || new VehicleEnteringPlayerTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new VehicleEnteringPlayerTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsVehicleEnteringPlayerTarget(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleEnteringPlayerTarget).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new VehicleEnteringPlayerTarget)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,9 @@ class VehicleEnteringPlayerTarget {
         return e.endObject()
     }
     static createVehicleEnteringPlayerTarget(e, t, r) {
-        return VehicleEnteringPlayerTarget.startVehicleEnteringPlayerTarget(e), VehicleEnteringPlayerTarget.addType(e, t), VehicleEnteringPlayerTarget.addTargetVehicle(e, r), VehicleEnteringPlayerTarget.endVehicleEnteringPlayerTarget(e)
+        return VehicleEnteringPlayerTarget.startVehicleEnteringPlayerTarget(e), VehicleEnteringPlayerTarget.addType(
+                e, t), VehicleEnteringPlayerTarget.addTargetVehicle(e, r), VehicleEnteringPlayerTarget
+            .endVehicleEnteringPlayerTarget(e)
     }
 }
 exports.VehicleEnteringPlayerTarget = VehicleEnteringPlayerTarget;

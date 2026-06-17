@@ -30,7 +30,9 @@ function unionListToUnionTriggerMode(e, r, o) {
         default:
             return
     }
-}! function(e) {
-    e[e.NONE = 0] = "NONE", e[e.SkyboxDistanceTrigger = 1] = "SkyboxDistanceTrigger", e[e.SkyboxGlobalTrigger = 2] = "SkyboxGlobalTrigger"
-}(UnionTriggerMode = exports.UnionTriggerMode || (exports.UnionTriggerMode = {})), exports.unionToUnionTriggerMode = unionToUnionTriggerMode, exports.unionListToUnionTriggerMode = unionListToUnionTriggerMode;
+}! function (e) {
+    e[e.NONE = 0] = "NONE", e[e.SkyboxDistanceTrigger = 1] = "SkyboxDistanceTrigger", e[e.SkyboxGlobalTrigger = 2] =
+        "SkyboxGlobalTrigger"
+}(UnionTriggerMode = exports.UnionTriggerMode || (exports.UnionTriggerMode = {})), exports.unionToUnionTriggerMode =
+    unionToUnionTriggerMode, exports.unionListToUnionTriggerMode = unionListToUnionTriggerMode;
 //# sourceMappingURL=union-trigger-mode.js.map

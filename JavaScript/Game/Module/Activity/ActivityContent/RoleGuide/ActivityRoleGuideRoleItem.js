@@ -11,7 +11,8 @@ class ActivityRoleGuideRoleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnBeforeShow() {
-        this.GetSpine(0)?.SetAnimation(0, "idle", !0)
+        this.GetSpine(0)
+            ?.SetAnimation(0, "idle", !0)
     }
 }
 exports.ActivityRoleGuideRoleItem = ActivityRoleGuideRoleItem;

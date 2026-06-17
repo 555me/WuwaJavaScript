@@ -35,7 +35,8 @@ class SurvivorsProperty {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsSurvivorsProperty(t, r) {
-        return (r || new SurvivorsProperty).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new SurvivorsProperty)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -44,12 +45,14 @@ class SurvivorsProperty {
     key(t) {
         var r = this.J7.__offset(this.z7, 6),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     name(t) {
         var r = this.J7.__offset(this.z7, 8),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
     isbasepermyriad() {
         var t = this.J7.__offset(this.z7, 10);
@@ -70,7 +73,8 @@ class SurvivorsProperty {
     icon(t) {
         var r = this.J7.__offset(this.z7, 18),
             r = r ? this.J7.__string(this.z7 + r, t) : null;
-        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(r), r
     }
 }
 exports.SurvivorsProperty = SurvivorsProperty;

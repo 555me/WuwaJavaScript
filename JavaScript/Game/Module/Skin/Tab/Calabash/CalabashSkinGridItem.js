@@ -9,7 +9,8 @@ class CalabashSkinGridItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItem
     OnSelected(e) {
         e && this.SetSelected(!0, !0);
         e = this.Data;
-        e.IsNew && (ModelManager_1.ModelManager.CalabashSkinModel.RemoveCalabashSkinRedDot(e.SkinId), this.SetNewFlagVisible(!1))
+        e.IsNew && (ModelManager_1.ModelManager.CalabashSkinModel.RemoveCalabashSkinRedDot(e.SkinId), this
+            .SetNewFlagVisible(!1))
     }
     OnDeselected(e) {
         this.SetSelected(!1, !0)
@@ -18,12 +19,14 @@ class CalabashSkinGridItem extends LoopScrollSmallItemGrid_1.LoopScrollSmallItem
         var t = {
             Type: 4,
             Data: this.Data = e,
-            IconPath: e.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig.GetDefaultCalabashSkinIconPath() : void 0,
+            IconPath: e.IsEmptyData ? ConfigManager_1.ConfigManager.SkinConfig
+                .GetDefaultCalabashSkinIconPath() : void 0,
             ItemConfigId: e.IsEmptyData ? void 0 : e.SkinId,
             IsNewVisible: e.IsNew,
             QualityId: e.IsEmptyData ? 5 : void 0
         };
-        this.Apply(t), this.SetSelected(i), this.SetLockBlackVisible(e.GetIsLock()), this.RefreshVisible(), e.IsEmptyData && (this.SetSkinQualityByParameters(t), this.RefreshSkinByDefault(t.QualityId, 18))
+        this.Apply(t), this.SetSelected(i), this.SetLockBlackVisible(e.GetIsLock()), this.RefreshVisible(), e
+            .IsEmptyData && (this.SetSkinQualityByParameters(t), this.RefreshSkinByDefault(t.QualityId, 18))
     }
     RefreshVisible() {
         var e = this.Data;

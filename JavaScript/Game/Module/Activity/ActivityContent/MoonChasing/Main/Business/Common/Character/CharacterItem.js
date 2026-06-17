@@ -17,7 +17,10 @@ class CharacterItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.NameItem = new CharacterNameItem_1.CharacterNameItem, this.ValueItem = new CharacterValueItem_1.CharacterValueItem, await Promise.all([this.NameItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.ValueItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())])
+        this.NameItem = new CharacterNameItem_1.CharacterNameItem, this.ValueItem = new CharacterValueItem_1
+            .CharacterValueItem, await Promise.all([this.NameItem.CreateThenShowByActorAsync(this.GetItem(0)
+                .GetOwner()), this.ValueItem.CreateThenShowByActorAsync(this.GetItem(1)
+                .GetOwner())])
     }
     Refresh(e) {
         this.Id = e.Id, this.NameItem.Refresh(e), this.ValueItem.Refresh(e)

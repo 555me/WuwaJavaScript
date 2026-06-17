@@ -11,11 +11,17 @@ class TsAnimNotifyStateMontageSpeedChange extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(e, t, r) {
         var a = e.GetOwner();
-        return a instanceof TsBaseCharacter_1.default ? a.GetEntityNoBlueprint()?.GetComponent(191)?.MainAnimInstance?.Montage_SetPlayRate(void 0, this.MontagePlayRate) : e.GetAnimInstance()?.Montage_SetPlayRate(void 0, this.MontagePlayRate), !0
+        return a instanceof TsBaseCharacter_1.default ? a.GetEntityNoBlueprint()
+            ?.GetComponent(191)
+            ?.MainAnimInstance?.Montage_SetPlayRate(void 0, this.MontagePlayRate) : e.GetAnimInstance()
+            ?.Montage_SetPlayRate(void 0, this.MontagePlayRate), !0
     }
     K2_NotifyEnd(e, t) {
         var r = e.GetOwner();
-        return r instanceof TsBaseCharacter_1.default ? r.GetEntityNoBlueprint()?.GetComponent(191)?.MainAnimInstance?.Montage_SetPlayRate(void 0, 1) : e.GetAnimInstance()?.Montage_SetPlayRate(void 0, 1), !0
+        return r instanceof TsBaseCharacter_1.default ? r.GetEntityNoBlueprint()
+            ?.GetComponent(191)
+            ?.MainAnimInstance?.Montage_SetPlayRate(void 0, 1) : e.GetAnimInstance()
+            ?.Montage_SetPlayRate(void 0, 1), !0
     }
     GetNotifyName() {
         return "配置蒙太奇播放速度变化"

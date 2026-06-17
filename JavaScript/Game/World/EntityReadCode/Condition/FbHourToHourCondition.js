@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbHour_1 = require("./FbHour");
 class FbHourToHourCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.lzh = !1, this._zh = void 0, this.ODh = !1, this.FDh = void 0, this._ch = !1, this.cch = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.lzh = !1, this._zh = void 0, this.ODh = !1,
+            this.FDh = void 0, this._ch = !1, this.cch = void 0
     }
     static Create(t) {
         if (t) return new FbHourToHourCondition(t)

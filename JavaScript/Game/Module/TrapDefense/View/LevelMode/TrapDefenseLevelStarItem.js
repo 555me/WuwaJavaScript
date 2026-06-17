@@ -14,7 +14,8 @@ class TrapDefenseLevelStarItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e) {
-        this.ItemData = e, this.GetItem(0)?.SetUIActive(e)
+        this.ItemData = e, this.GetItem(0)
+            ?.SetUIActive(e)
     }
 }
 exports.TrapDefenseLevelStarItem = TrapDefenseLevelStarItem;

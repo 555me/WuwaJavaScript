@@ -10,14 +10,17 @@ class PressureTriggerRollbackCapture extends WuWaGoGameplayEntityBase_1.Gameplay
         super(t), this.dv0 = 0, this.wf = !1, this.dv0 = t.CurrentOccupantId, this.wf = t.Dirty
     }
     Restore() {
-        super.Restore(), this.Entity.RestoreOccupantStateForRollback(this.dv0, this.wf), this.Entity.SyncPresentationForRollback()
+        super.Restore(), this.Entity.RestoreOccupantStateForRollback(this.dv0, this.wf), this.Entity
+            .SyncPresentationForRollback()
     }
 }
 class WuWaGoPressureTriggerEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase {
     constructor(t, e, s, i) {
-        super(IComponent_1.EWuWaGoEntityType.PressureTrigger, t, e, s), this.EnterActionList = [], this.ExitActionList = [], this.dv0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.wf = !1, this.Hp0 = (t, e, s) => {
-            this.VN0(s)
-        }, this.EnterActionList = i.EnterActionList ?? [], this.ExitActionList = i.ExitActionList ?? []
+        super(IComponent_1.EWuWaGoEntityType.PressureTrigger, t, e, s), this.EnterActionList = [], this
+            .ExitActionList = [], this.dv0 = WuWaGoDefine_1.INVALID_UNIT_ID, this.wf = !1, this.Hp0 = (t, e,
+            s) => {
+                this.VN0(s)
+            }, this.EnterActionList = i.EnterActionList ?? [], this.ExitActionList = i.ExitActionList ?? []
     }
     get CurrentOccupantId() {
         return this.dv0

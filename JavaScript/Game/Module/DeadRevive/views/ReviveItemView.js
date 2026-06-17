@@ -13,26 +13,31 @@ const UE = require("ue"),
     ReviveSmallItemGrid_1 = require("./ReviveSmallItemGrid");
 class ReviveItemData {
     constructor(i, e, t) {
-        this.PlayerId = 0, this.ChoseId = 0, this.ItemIdList = [], this.PlayerId = i, this.ItemIdList = e, this.ChoseId = t
+        this.PlayerId = 0, this.ChoseId = 0, this.ItemIdList = [], this.PlayerId = i, this.ItemIdList = e, this
+            .ChoseId = t
     }
 }
 exports.ReviveItemData = ReviveItemData;
 class ReviveItemView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.PropScrollView = void 0, this.ItemIdMap = void 0, this.SelectedItemId = -1, this.dFe = -1, this.OFt = void 0, this.m2e = () => {
-            this.ConfirmBoxButtonClick()
-        }, this.JGe = (i, e, t) => {
-            var s = new ReviveSmallItemGrid_1.ReviveSmallItemGrid;
-            return s.Initialize(e.GetOwner()), s.BindOnExtendToggleStateChanged(this.txt), s.Refresh(i[0], i[1]), {
-                Key: t,
-                Value: s
+        super(...arguments), this.PropScrollView = void 0, this.ItemIdMap = void 0, this.SelectedItemId = -1,
+            this.dFe = -1, this.OFt = void 0, this.m2e = () => {
+                this.ConfirmBoxButtonClick()
+            }, this.JGe = (i, e, t) => {
+                var s = new ReviveSmallItemGrid_1.ReviveSmallItemGrid;
+                return s.Initialize(e.GetOwner()), s.BindOnExtendToggleStateChanged(this.txt), s.Refresh(i[0],
+                    i[1]), {
+                    Key: t,
+                    Value: s
+                }
+            }, this.txt = i => {
+                i = i.MediumItemGrid;
+                this.kFt(i)
+            }, this.FFt = () => {
+                -1 === this.SelectedItemId ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(
+                    "ReviveItemNotClick") : (BuffItemControl_1.BuffItemControl.RequestUseBuffItem(this
+                    .SelectedItemId, 1, this.dFe), this.CloseMe())
             }
-        }, this.txt = i => {
-            i = i.MediumItemGrid;
-            this.kFt(i)
-        }, this.FFt = () => {
-            -1 === this.SelectedItemId ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ReviveItemNotClick") : (BuffItemControl_1.BuffItemControl.RequestUseBuffItem(this.SelectedItemId, 1, this.dFe), this.CloseMe())
-        }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -51,7 +56,8 @@ class ReviveItemView extends UiViewBase_1.UiViewBase {
             var e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t);
             0 < e && this.ItemIdMap.set(t, e)
         }
-        this.PropScrollView = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(2), this.JGe), this.InitPropItem()
+        this.PropScrollView = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(2), this
+            .JGe), this.InitPropItem()
     }
     InitPropItem() {
         var i = this.GetScrollViewWithScrollbar(2),
@@ -67,13 +73,16 @@ class ReviveItemView extends UiViewBase_1.UiViewBase {
         }
     }
     OnBeforeDestroy() {
-        this.ItemIdMap && this.ItemIdMap.clear(), this.SelectedItemId = -1, this.dFe = -1, this.PropScrollView.ClearChildren()
+        this.ItemIdMap && this.ItemIdMap.clear(), this.SelectedItemId = -1, this.dFe = -1, this.PropScrollView
+            .ClearChildren()
     }
     ConfirmBoxButtonClick() {
         this.CloseMe()
     }
     kFt(i) {
-        i && (this.OFt?.SetSelected(!1), this.OFt = i, this.SelectedItemId = i.ItemId, i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.SelectedItemId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.AttributesDescription))
+        i && (this.OFt?.SetSelected(!1), this.OFt = i, this.SelectedItemId = i.ItemId, i = ConfigManager_1
+            .ConfigManager.InventoryConfig.GetItemConfigData(this.SelectedItemId), LguiUtil_1.LguiUtil
+            .SetLocalTextNew(this.GetText(0), i.AttributesDescription))
     }
 }
 exports.ReviveItemView = ReviveItemView;

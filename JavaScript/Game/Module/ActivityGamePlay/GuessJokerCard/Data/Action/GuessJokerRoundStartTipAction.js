@@ -10,9 +10,12 @@ class GuessJokerRoundStartTipAction extends GuessJokerActionBase_1.GuessJokerAct
     }
     OnStart() {
         var e;
-        !ModelManager_1.ModelManager.GuessJokerGamePlayModel?.HasShownRoundStartTip(this.eLf) && (e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView()) ? (ModelManager_1.ModelManager.GuessJokerGamePlayModel.MarkRoundStartTipShown(this.eLf), e.ShowPlayerRoundStartTip(this.eLf, () => {
-            this.Done = !0
-        })) : this.Done = !0
+        !ModelManager_1.ModelManager.GuessJokerGamePlayModel?.HasShownRoundStartTip(this.eLf) && (e =
+            ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView()) ? (ModelManager_1
+            .ModelManager.GuessJokerGamePlayModel.MarkRoundStartTipShown(this.eLf), e
+            .ShowPlayerRoundStartTip(this.eLf, () => {
+                this.Done = !0
+            })) : this.Done = !0
     }
 }
 exports.GuessJokerRoundStartTipAction = GuessJokerRoundStartTipAction;

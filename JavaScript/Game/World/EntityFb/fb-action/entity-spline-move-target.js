@@ -11,10 +11,12 @@ class EntitySplineMoveTarget {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsEntitySplineMoveTarget(t, e) {
-        return (e || new EntitySplineMoveTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new EntitySplineMoveTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsEntitySplineMoveTarget(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntitySplineMoveTarget).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new EntitySplineMoveTarget)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class EntitySplineMoveTarget {
         return t.endObject()
     }
     static createEntitySplineMoveTarget(t, e, i) {
-        return EntitySplineMoveTarget.startEntitySplineMoveTarget(t), EntitySplineMoveTarget.addType(t, e), EntitySplineMoveTarget.addEntityId(t, i), EntitySplineMoveTarget.endEntitySplineMoveTarget(t)
+        return EntitySplineMoveTarget.startEntitySplineMoveTarget(t), EntitySplineMoveTarget.addType(t, e),
+            EntitySplineMoveTarget.addEntityId(t, i), EntitySplineMoveTarget.endEntitySplineMoveTarget(t)
     }
 }
 exports.EntitySplineMoveTarget = EntitySplineMoveTarget;

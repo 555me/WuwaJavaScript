@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const FbBubbleIndex_1 = require("./FbBubbleIndex");
 class FbAddPlayBubble {
     constructor(t) {
-        this.FbDataInternal = t, this.V1h = !1, this.j1h = void 0, this.Cmh = !1, this.gmh = 0, this.fmh = !1, this.pmh = 0, this.F_h = !1, this.N_h = void 0, this.vmh = !1, this.ymh = 0, this.Smh = !1, this.wer = !1
+        this.FbDataInternal = t, this.V1h = !1, this.j1h = void 0, this.Cmh = !1, this.gmh = 0, this.fmh = !1, this
+            .pmh = 0, this.F_h = !1, this.N_h = void 0, this.vmh = !1, this.ymh = 0, this.Smh = !1, this.wer = !1
     }
     static Create(t) {
         if (t) return new FbAddPlayBubble(t)
@@ -26,7 +27,8 @@ class FbAddPlayBubble {
         return this.fmh || (this.fmh = !0, this.pmh = this.FbDataInternal.leaveRadius()), this.pmh
     }
     get Flow() {
-        return this.F_h || (this.F_h = !0, this.N_h = FbBubbleIndex_1.FbBubbleIndex.Create(this.FbDataInternal.flow())), this.N_h
+        return this.F_h || (this.F_h = !0, this.N_h = FbBubbleIndex_1.FbBubbleIndex.Create(this.FbDataInternal
+        .flow())), this.N_h
     }
     get WaitTime() {
         return this.vmh || (this.vmh = !0, this.ymh = this.FbDataInternal.waitTime()), this.ymh

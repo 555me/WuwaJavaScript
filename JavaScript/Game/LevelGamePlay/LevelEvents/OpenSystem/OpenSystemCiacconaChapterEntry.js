@@ -9,7 +9,8 @@ class OpenSystemCiacconaChapterEntry extends OpenSystemBase_1.OpenSystemBase {
         return "CiacconaGalChapterEntryView"
     }
     async ExecuteOpenView(e, r) {
-        return !!e.BoardId && ControllerHolder_1.ControllerHolder.CiacconaGalController.OpenChapterEntryViewAsync(e.BoardId, 2)
+        return !!e.BoardId && ControllerHolder_1.ControllerHolder.CiacconaGalController
+            .OpenChapterEntryViewAsync(e.BoardId, 2)
     }
 }
 exports.OpenSystemCiacconaChapterEntry = OpenSystemCiacconaChapterEntry;

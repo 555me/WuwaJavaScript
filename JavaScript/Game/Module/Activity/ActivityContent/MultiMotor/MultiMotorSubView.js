@@ -18,21 +18,30 @@ const UE = require("ue"),
     ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
 class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.cxl = void 0, this.DFe = () => {
-            var i;
-            ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MultiMotorOnlineDisable") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MultiMotorChoseLevelView") : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
-        }, this.R2e = () => {
-            ModelManager_1.ModelManager.MowingTowerModel.CurrentSelectActivityId = this.ActivityBaseData.Id;
-            var i = this.ActivityBaseData,
-                t = i.GetLevelDataList();
-            0 < t.length && (i = {
-                ActivityData: i,
-                SelectLevelData: t[0]
-            }, UiManager_1.UiManager.OpenView("MultiMotorRewardView", i))
-        }, this.mxl = () => {
-            var i, t = CommonParamById_1.configCommonParamById.GetIntConfig("MultiMotorPreQuestId");
-            ModelManager_1.ModelManager.QuestNewModel.GetQuest(t) || (i = CommonParamById_1.configCommonParamById.GetStringConfig("MultiMotorPreQuestTips"), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(i)), UiManager_1.UiManager.OpenView("QuestView", t)
-        }
+        super(...arguments), this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this
+            .cxl = void 0, this.DFe = () => {
+                var i;
+                ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.OnlineModel
+                    .GetIsMyTeam() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController
+                    .ShowTipsByTextId("MultiMotorOnlineDisable") : this.ActivityBaseData
+                    .GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView(
+                    "MultiMotorChoseLevelView") : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(),
+                        UiManager_1.UiManager.OpenView("QuestView", i))
+            }, this.R2e = () => {
+                ModelManager_1.ModelManager.MowingTowerModel.CurrentSelectActivityId = this.ActivityBaseData.Id;
+                var i = this.ActivityBaseData,
+                    t = i.GetLevelDataList();
+                0 < t.length && (i = {
+                    ActivityData: i,
+                    SelectLevelData: t[0]
+                }, UiManager_1.UiManager.OpenView("MultiMotorRewardView", i))
+            }, this.mxl = () => {
+                var i, t = CommonParamById_1.configCommonParamById.GetIntConfig("MultiMotorPreQuestId");
+                ModelManager_1.ModelManager.QuestNewModel.GetQuest(t) || (i = CommonParamById_1
+                        .configCommonParamById.GetStringConfig("MultiMotorPreQuestTips"), ControllerHolder_1
+                        .ControllerHolder.ScrollingTipsController.ShowTipsByTextId(i)), UiManager_1.UiManager
+                    .OpenView("QuestView", t)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -57,16 +66,24 @@ class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, this.GetItem(1)),
             e = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, this.GetItem(2)),
             s = (this.UNe = new ActivityRewardList_1.ActivityRewardList, this.GetItem(3)),
-            r = (this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, this.GetItem(8));
-        await Promise.all([this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.DNe.CreateThenShowByActorAsync(t.GetOwner()), this.UNe.CreateThenShowByActorAsync(e.GetOwner()), this.ANe.CreateThenShowByActorAsync(s.GetOwner()), this.cxl.CreateThenShowByActorAsync(r.GetOwner())]), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.ANe.FunctionButton.SetFunction(this.DFe), this.cxl.BindClickBtnTipsCallBack(this.mxl)
+            r = (this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), this
+                .cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, this.GetItem(8));
+        await Promise.all([this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.DNe
+            .CreateThenShowByActorAsync(t.GetOwner()), this.UNe.CreateThenShowByActorAsync(e
+        .GetOwner()), this.ANe.CreateThenShowByActorAsync(s.GetOwner()), this.cxl
+            .CreateThenShowByActorAsync(r.GetOwner())
+        ]), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.ANe.FunctionButton.SetFunction(this
+            .DFe), this.cxl.BindClickBtnTipsCallBack(this.mxl)
     }
     OnStart() {}
     OnRefreshView() {
-        this.ActivityBaseData.LocalConfig && (this.Pqe(), this.mGe(), this.jqe(), this.VNe(), this._Oe(), this.ZPa(), this.Bl0(), this.Cxl(), this.BO0())
+        this.ActivityBaseData.LocalConfig && (this.Pqe(), this.mGe(), this.jqe(), this.VNe(), this._Oe(), this
+            .ZPa(), this.Bl0(), this.Cxl(), this.BO0())
     }
     Cxl() {
         var i = this.PwC();
-        this.cxl.SetUiActive(i), i && (i = CommonParamById_1.configCommonParamById.GetStringConfig("MultiMotorPreQuestTips"), this.cxl.SetTipsTxtByTextId(i))
+        this.cxl.SetUiActive(i), i && (i = CommonParamById_1.configCommonParamById.GetStringConfig(
+            "MultiMotorPreQuestTips"), this.cxl.SetTipsTxtByTextId(i))
     }
     PwC() {
         var i = this.ActivityBaseData.IsUnLock(),
@@ -75,11 +92,14 @@ class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     Bl0() {
         var i = this.ActivityBaseData;
-        this.GetText(5)?.SetText(i.FinishedLevelCount.toString()), this.GetText(6)?.SetText("/" + i.TotalLevelCount.toString())
+        this.GetText(5)
+            ?.SetText(i.FinishedLevelCount.toString()), this.GetText(6)
+            ?.SetText("/" + i.TotalLevelCount.toString())
     }
     ZPa() {
         var i = this.ActivityBaseData;
-        this.GetItem(7)?.SetUIActive(i?.HasAnyRewardRedDot ?? !1)
+        this.GetItem(7)
+            ?.SetUIActive(i?.HasAnyRewardRedDot ?? !1)
     }
     BO0() {
         var i = this.ActivityBaseData?.TaskDataMap;
@@ -87,7 +107,8 @@ class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             e = 0;
         if (i)
             for (var [, s] of i) t++, s.IsReceived && e++;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "MultRacing_RewardCollectedlAmount", e.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "MultRacing_RewardTotalAmount", t.toString())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "MultRacing_RewardCollectedlAmount", e.toString()),
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "MultRacing_RewardTotalAmount", t.toString())
     }
     Pqe() {
         var i = this.ActivityBaseData.LocalConfig,
@@ -97,7 +118,8 @@ class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.LNe.SetSubTitleVisible(e), e && this.LNe.SetSubTitleByTextId(t), this.DNe.SetContentByTextId(i)
     }
     mGe() {
-        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle());
+        this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData
+            .GetTitle());
         var [i, t] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
     }
@@ -115,9 +137,15 @@ class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         super.OnTimer(i), this.mGe()
     }
     _Oe() {
-        this.GetItem(3)?.SetUIActive(!0);
+        this.GetItem(3)
+            ?.SetUIActive(!0);
         var i = this.ActivityBaseData.IsUnLock();
-        this.ANe.SetPanelConditionVisible(!i), this.ANe.FunctionButton.SetUiActive(i), i || this.ANe.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id), this.GetButton(4).RootUIComp.SetUIActive(i), this.GetItem(11)?.SetUIActive(i), this.GetText(6)?.SetUIActive(i)
+        this.ANe.SetPanelConditionVisible(!i), this.ANe.FunctionButton.SetUiActive(i), i || this.ANe
+            .SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id), this
+            .GetButton(4)
+            .RootUIComp.SetUIActive(i), this.GetItem(11)
+            ?.SetUIActive(i), this.GetText(6)
+            ?.SetUIActive(i)
     }
 }
 exports.MultiMotorSubView = MultiMotorSubView;

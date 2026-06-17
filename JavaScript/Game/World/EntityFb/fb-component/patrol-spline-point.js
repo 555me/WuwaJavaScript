@@ -13,22 +13,27 @@ class PatrolSplinePoint {
         return this.bb_pos = t, this.bb = i, this
     }
     static getRootAsPatrolSplinePoint(t, i) {
-        return (i || new PatrolSplinePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new PatrolSplinePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsPatrolSplinePoint(t, i) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PatrolSplinePoint).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (i || new PatrolSplinePoint)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     position(t) {
         var i = this.bb.__offset(this.bb_pos, 4);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     arriveTangent(t) {
         var i = this.bb.__offset(this.bb_pos, 6);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     leaveTangent(t) {
         var i = this.bb.__offset(this.bb_pos, 8);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     lineType(t) {
         var i = this.bb.__offset(this.bb_pos, 10);
@@ -36,7 +41,8 @@ class PatrolSplinePoint {
     }
     rotation(t) {
         var i = this.bb.__offset(this.bb_pos, 12);
-        return i ? (t || new vector_info_js_1.VectorInfo).__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
+        return i ? (t || new vector_info_js_1.VectorInfo)
+            .__init(this.bb.__indirect(this.bb_pos + i), this.bb) : void 0
     }
     moveState() {
         var t = this.bb.__offset(this.bb_pos, 14);
@@ -64,7 +70,8 @@ class PatrolSplinePoint {
     }
     actions(t, i) {
         var s = this.bb.__offset(this.bb_pos, 26);
-        return s ? (i || new action_info_js_1.ActionInfo).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
+        return s ? (i || new action_info_js_1.ActionInfo)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + s) + 4 * t), this.bb) : void 0
     }
     actionsLength() {
         var t = this.bb.__offset(this.bb_pos, 26);

@@ -39,7 +39,8 @@ class TowerConfig {
         return GameUtils_1.GameUtils.ConvertToArray(this.showmonstersLength(), this.showmonsters, this)
     }
     get ShowMonstersAndLevel() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.showmonstersandlevelLength(), this.showmonstersandlevel, this)
+        return GameUtils_1.GameUtils.ConvertToArray(this.showmonstersandlevelLength(), this.showmonstersandlevel,
+            this)
     }
     get ShowBuffs() {
         return GameUtils_1.GameUtils.ConvertToArray(this.showbuffsLength(), this.showbuffs, this)
@@ -66,7 +67,8 @@ class TowerConfig {
         return this.z7 = t, this.J7 = s, this
     }
     static getRootAsTowerConfig(t, s) {
-        return (s || new TowerConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new TowerConfig)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -95,7 +97,8 @@ class TowerConfig {
     areaname(t) {
         var s = this.J7.__offset(this.z7, 16),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     cost() {
         var t = this.J7.__offset(this.z7, 18);
@@ -114,7 +117,9 @@ class TowerConfig {
     }
     recommendelementArray() {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShowmonstersAt(t) {
         return this.showmonsters(t)
@@ -129,14 +134,17 @@ class TowerConfig {
     }
     showmonstersArray() {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetShowmonstersandlevelAt(t, s) {
         return this.showmonstersandlevel(t)
     }
     showmonstersandlevel(t, s) {
         var i = this.J7.__offset(this.z7, 24);
-        return i ? (s || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new IntPair_1.IntPair)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     showmonstersandlevelLength() {
         var t = this.J7.__offset(this.z7, 24);
@@ -155,7 +163,9 @@ class TowerConfig {
     }
     showbuffsArray() {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRolebuffAt(t) {
         return this.rolebuff(t)
@@ -170,7 +180,9 @@ class TowerConfig {
     }
     rolebuffArray() {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetMonsterbuffAt(t) {
         return this.monsterbuff(t)
@@ -185,7 +197,9 @@ class TowerConfig {
     }
     monsterbuffArray() {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetTargetAt(t) {
         return this.target(t)
@@ -200,7 +214,9 @@ class TowerConfig {
     }
     targetArray() {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetTargetconfigAt(t) {
         return this.targetconfig(t)
@@ -215,17 +231,21 @@ class TowerConfig {
     }
     targetconfigArray() {
         var t = this.J7.__offset(this.z7, 34);
-        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes()
+            .buffer, this.J7.bytes()
+            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     bgpath(t) {
         var s = this.J7.__offset(this.z7, 36),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
     itembgpath(t) {
         var s = this.J7.__offset(this.z7, 38),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
+            .InternalizedString(s), s
     }
 }
 exports.TowerConfig = TowerConfig;

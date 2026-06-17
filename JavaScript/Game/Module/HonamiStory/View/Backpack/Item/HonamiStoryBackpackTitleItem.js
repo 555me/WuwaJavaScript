@@ -31,14 +31,17 @@ class HonamiStoryBackpackTitleItem extends UiPanelBase_1.UiPanelBase {
     }
     OnStart() {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), titleName.get(this.Backpack));
-        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(resourceMap.get(this.Backpack)) ?? "";
+        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(resourceMap.get(this
+            .Backpack)) ?? "";
         this.SetSpriteByPath(e, this.GetSprite(0), !1), this.Refresh()
     }
     Refresh() {
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(this.Backpack),
             i = e.GetCapacity(),
             a = e.GetOccupy();
-        1 === this.Backpack && 0 < e.GetOverflowCapacity() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "HonamiStory_OverflowCapacity", a, i) : this.GetText(2)?.SetText(a + "/" + i)
+        1 === this.Backpack && 0 < e.GetOverflowCapacity() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(
+                2), "HonamiStory_OverflowCapacity", a, i) : this.GetText(2)
+            ?.SetText(a + "/" + i)
     }
 }
 exports.HonamiStoryBackpackTitleItem = HonamiStoryBackpackTitleItem;

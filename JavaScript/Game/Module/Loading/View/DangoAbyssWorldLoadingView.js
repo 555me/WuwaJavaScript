@@ -17,12 +17,14 @@ class DangoAbyssWorldLoadingView extends LoadingViewBase_1.LoadingViewBase {
         ]
     }
     OnStart() {
-        super.OnStart(), this.wt1 = this.GetItem(1)?.Width ?? 0
+        super.OnStart(), this.wt1 = this.GetItem(1)
+            ?.Width ?? 0
     }
     UpdateProgressRate(e) {
         this.SetTextureProgressRate(0, e);
         e = this.wt1 * e;
-        this.GetItem(2)?.SetAnchorOffsetX(e)
+        this.GetItem(2)
+            ?.SetAnchorOffsetX(e)
     }
     UpdateProgressValue(e) {
         this.SetTextProgressValue(3, e, "%")

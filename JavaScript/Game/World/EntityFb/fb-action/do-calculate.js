@@ -12,10 +12,12 @@ class DoCalculate {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsDoCalculate(t, a) {
-        return (a || new DoCalculate).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new DoCalculate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsDoCalculate(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new DoCalculate).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new DoCalculate)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     var1Type() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -66,7 +68,9 @@ class DoCalculate {
         return t.endObject()
     }
     static createDoCalculate(t, a, s, i, e, r, u) {
-        return DoCalculate.startDoCalculate(t), DoCalculate.addVar1Type(t, a), DoCalculate.addVar1(t, s), DoCalculate.addOp(t, i), DoCalculate.addVar2Type(t, e), DoCalculate.addVar2(t, r), DoCalculate.addResult(t, u), DoCalculate.endDoCalculate(t)
+        return DoCalculate.startDoCalculate(t), DoCalculate.addVar1Type(t, a), DoCalculate.addVar1(t, s),
+            DoCalculate.addOp(t, i), DoCalculate.addVar2Type(t, e), DoCalculate.addVar2(t, r), DoCalculate
+            .addResult(t, u), DoCalculate.endDoCalculate(t)
     }
 }
 exports.DoCalculate = DoCalculate;

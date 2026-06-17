@@ -9,7 +9,11 @@ const Info_1 = require("../../../Core/Common/Info"),
     EventSystem_1 = require("../../Common/Event/EventSystem");
 class SundryModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.AccountGmId = 0, this.SceneCheckOn = !1, this.RoleMoveDebugLogOn = !1, this.RoleFallingDebugLogOn = !1, this.GuideTriggerName = "", this.GmBlueprintGmIsOpen = !1, this.GmBlueprintGmWinDebugIsOpen = !1, this.CurrentGmRunState = !1, this.RunningGmName = "", this.CanOpenGmView = !1, this.IsBlockTips = !1, this.ZAm = new Set, this.ModuleDebugLevelMap = new Map, this.TipsActorDataMap = void 0, this.TipsSplineActorDataMap = void 0
+        super(...arguments), this.AccountGmId = 0, this.SceneCheckOn = !1, this.RoleMoveDebugLogOn = !1, this
+            .RoleFallingDebugLogOn = !1, this.GuideTriggerName = "", this.GmBlueprintGmIsOpen = !1, this
+            .GmBlueprintGmWinDebugIsOpen = !1, this.CurrentGmRunState = !1, this.RunningGmName = "", this
+            .CanOpenGmView = !1, this.IsBlockTips = !1, this.ZAm = new Set, this.ModuleDebugLevelMap = new Map,
+            this.TipsActorDataMap = void 0, this.TipsSplineActorDataMap = void 0
     }
     SetBlockTpDungeon(e, t) {
         e ? this.ZAm.add(t) : this.ZAm.delete(t)
@@ -21,17 +25,20 @@ class SundryModel extends ModelBase_1.ModelBase {
         return 0 < this.ZAm.size
     }
     ChangeModuleDebugLevel(e, t) {
-        0 < t ? this.ModuleDebugLevelMap.set(e, t) : this.ModuleDebugLevelMap.delete(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeModuleDebugLevel, e, t)
+        0 < t ? this.ModuleDebugLevelMap.set(e, t) : this.ModuleDebugLevelMap.delete(e), EventSystem_1
+            .EventSystem.Emit(EventDefine_1.EEventName.OnChangeModuleDebugLevel, e, t)
     }
     GetModuleDebugLevel(e) {
         return this.ModuleDebugLevelMap.get(e) ?? 0
     }
     OnInit() {
-        return Info_1.Info.IsBuildShipping || (TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(e => {
-            e && e.GmBlueprintFunctionLib && (this.RIo = e.GmBlueprintFunctionLib)
-        }), TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(e => {
-            e && e.GmUniverseEditorFunctionLib && (this.UIo = e.GmUniverseEditorFunctionLib)
-        })), !0
+        return Info_1.Info.IsBuildShipping || (TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports()
+            .then(e => {
+                e && e.GmBlueprintFunctionLib && (this.RIo = e.GmBlueprintFunctionLib)
+            }), TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports()
+            .then(e => {
+                e && e.GmUniverseEditorFunctionLib && (this.UIo = e.GmUniverseEditorFunctionLib)
+            })), !0
     }
     GetGmBlueprintFunctionLib() {
         return this.RIo

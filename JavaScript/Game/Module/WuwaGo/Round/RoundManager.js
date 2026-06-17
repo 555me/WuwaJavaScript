@@ -10,16 +10,17 @@ const Log_1 = require("../../../../Core/Common/Log"),
 class RoundManager {
     constructor() {
         this.GameData = void 0, this.M00 = new Map([
-            [0, []],
-            [1, []],
-            [2, []],
-            [6, []],
-            [3, []],
-            [4, []],
-            [5, []]
-        ]), this.E00 = !1, this.QZe = void 0, this.dk0 = void 0, this.mk0 = void 0, this.I00 = !1, this.T00 = 0, this.gk0 = new Map, this.fk0 = void 0, this.tk0 = (t, e) => {
-            this.QZe = t, this.mk0 = e ?? (t ? t.Type + ":" + t.Id : void 0)
-        }
+                [0, []],
+                [1, []],
+                [2, []],
+                [6, []],
+                [3, []],
+                [4, []],
+                [5, []]
+            ]), this.E00 = !1, this.QZe = void 0, this.dk0 = void 0, this.mk0 = void 0, this.I00 = !1, this.T00 = 0,
+            this.gk0 = new Map, this.fk0 = void 0, this.tk0 = (t, e) => {
+                this.QZe = t, this.mk0 = e ?? (t ? t.Type + ":" + t.Id : void 0)
+            }
     }
     get CurProcessUnit() {
         return this.QZe instanceof WuWaGoRoleController_1.WuWaGoRoleController ? this.QZe : void 0
@@ -35,14 +36,17 @@ class RoundManager {
     }
     Init(t, e) {
         this.GameData = t, this.T00++;
-        t = new GearAndBowTrapRoundStepExecutor_1.GearAndBowTrapRoundStepExecutor(t => this.M00.get(t), () => this.T00, (t, e) => {
-            this.tk0(t, e)
-        });
-        this.fk0 = new SequentialRoundStepExecutor_1.SequentialRoundStepExecutor(t => this.M00.get(t), () => this.T00, (t, e) => {
-            this.tk0(t, e)
-        }, t => this.w00(t)), this.gk0.clear(), this.gk0.set(3, new MovableFloorRoundStepExecutor_1.MovableFloorRoundStepExecutor(e, () => this.T00, (t, e) => {
-            this.tk0(t, e)
-        })), this.gk0.set(5, t), this.gk0.set(6, t)
+        t = new GearAndBowTrapRoundStepExecutor_1.GearAndBowTrapRoundStepExecutor(t => this.M00.get(t), () => this
+            .T00, (t, e) => {
+                this.tk0(t, e)
+            });
+        this.fk0 = new SequentialRoundStepExecutor_1.SequentialRoundStepExecutor(t => this.M00.get(t), () => this
+            .T00, (t, e) => {
+                this.tk0(t, e)
+            }, t => this.w00(t)), this.gk0.clear(), this.gk0.set(3, new MovableFloorRoundStepExecutor_1
+            .MovableFloorRoundStepExecutor(e, () => this.T00, (t, e) => {
+                this.tk0(t, e)
+            })), this.gk0.set(5, t), this.gk0.set(6, t)
     }
     RegisterUnit(t, e) {
         t = this.M00.get(t);
@@ -59,7 +63,8 @@ class RoundManager {
     RemoveController(t) {
         var e, o = t.Role.IsMonster ? 4 : 0,
             s = this.M00.get(o);
-        s ? 0 <= (e = s.indexOf(t)) && s.splice(e, 1) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "尝试移除未注册步骤的 Controller", ["controllerId", t.Id], ["step", o])
+        s ? 0 <= (e = s.indexOf(t)) && s.splice(e, 1) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18,
+            "尝试移除未注册步骤的 Controller", ["controllerId", t.Id], ["step", o])
     }
     Tick(t) {
         this.E00 || this.EnterNextRound()
@@ -67,7 +72,8 @@ class RoundManager {
     EnterNextRound() {
         this.GameData.Round++, this.E00 = !0, this.I00 = !1;
         var t = ++this.T00;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "进入新回合", ["round", this.GameData.Round]), this.R00(t)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "进入新回合", ["round", this.GameData.Round]), this.R00(
+            t)
     }
     async R00(t) {
         try {
@@ -85,7 +91,9 @@ class RoundManager {
     async p9_(t, e) {
         for (const o of t) {
             if (this.w00(e)) return;
-            if ((!o.ShouldExecute || o.ShouldExecute(this)) && ("PostMoveMonster" === o.PhaseTag && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "跟踪怪行动后执行追加机关反应步骤", ["step", o.Step]), await this.A00(o.Step, e), this.w00(e))) return
+            if ((!o.ShouldExecute || o.ShouldExecute(this)) && ("PostMoveMonster" === o.PhaseTag && Log_1.Log
+                    .CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "跟踪怪行动后执行追加机关反应步骤", ["step", o.Step]), await this
+                    .A00(o.Step, e), this.w00(e))) return
         }
     }
     async A00(t, e) {
@@ -103,7 +111,9 @@ class RoundManager {
         }
     }
     w00(t) {
-        return this.T00 !== t || !!(t = this.GameData.MainControlRole) && (!!t.IsDead || (this.GameData.GetGridById(t.StandGridId)?.IsEndPoint ?? !1))
+        return this.T00 !== t || !!(t = this.GameData.MainControlRole) && (!!t.IsDead || (this.GameData.GetGridById(
+                t.StandGridId)
+            ?.IsEndPoint ?? !1))
     }
     NotifyMoveMonsterActed() {
         this.I00 = !0
@@ -111,7 +121,8 @@ class RoundManager {
     Ck0(t) {
         return this.gk0.get(t) ?? this.fk0
     }
-}(exports.RoundManager = RoundManager).U00 = [{
+}(exports.RoundManager = RoundManager)
+.U00 = [{
     Step: 1,
     PhaseTag: "Normal"
 }, {

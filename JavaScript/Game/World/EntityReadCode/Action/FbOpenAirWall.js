@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbOpenAirWall = void 0;
 class FbOpenAirWall {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.GLh = !1, this.OLh = void 0, this.FLh = !1, this.NLh = 0, this.VLh = !1, this.jLh = void 0, this.HLh = !1, this.WLh = 0, this.QLh = !1, this.KLh = 0, this.$Lh = !1, this.XLh = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.GLh = !1, this.OLh = void 0, this.FLh = !1,
+            this.NLh = 0, this.VLh = !1, this.jLh = void 0, this.HLh = !1, this.WLh = 0, this.QLh = !1, this.KLh =
+            0, this.$Lh = !1, this.XLh = void 0
     }
     static Create(t) {
         if (t) return new FbOpenAirWall(t)

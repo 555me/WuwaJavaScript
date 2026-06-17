@@ -11,10 +11,13 @@ class AddOrSubAlertValueChangeSpeed {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsAddOrSubAlertValueChangeSpeed(e, t) {
-        return (t || new AddOrSubAlertValueChangeSpeed).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new AddOrSubAlertValueChangeSpeed)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsAddOrSubAlertValueChangeSpeed(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new AddOrSubAlertValueChangeSpeed).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t ||
+                new AddOrSubAlertValueChangeSpeed)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +40,9 @@ class AddOrSubAlertValueChangeSpeed {
         return e.endObject()
     }
     static createAddOrSubAlertValueChangeSpeed(e, t, r) {
-        return AddOrSubAlertValueChangeSpeed.startAddOrSubAlertValueChangeSpeed(e), AddOrSubAlertValueChangeSpeed.addType(e, t), AddOrSubAlertValueChangeSpeed.addDeltaValue(e, r), AddOrSubAlertValueChangeSpeed.endAddOrSubAlertValueChangeSpeed(e)
+        return AddOrSubAlertValueChangeSpeed.startAddOrSubAlertValueChangeSpeed(e), AddOrSubAlertValueChangeSpeed
+            .addType(e, t), AddOrSubAlertValueChangeSpeed.addDeltaValue(e, r), AddOrSubAlertValueChangeSpeed
+            .endAddOrSubAlertValueChangeSpeed(e)
     }
 }
 exports.AddOrSubAlertValueChangeSpeed = AddOrSubAlertValueChangeSpeed;

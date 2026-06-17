@@ -17,13 +17,27 @@ class TsPureAxisHandle {
         }
     }
     Initialize(i) {
-        this.R$e = i, this.fDa = Stats_1.Stat.Create("TsPureAxisHandle.OnInputAxis", "", StatDefine_1.BATTLESTAT_GROUP)
+        this.R$e = i, this.fDa = Stats_1.Stat.Create("TsPureAxisHandle.OnInputAxis", "", StatDefine_1
+            .BATTLESTAT_GROUP)
     }
     Reset() {
         this.R$e = void 0, this.sEe = void 0, this.pDa = void 0
     }
     AddAxisBinding(i, e) {
-        e ? (this.sEe = i, this.pDa = e, TsPureAxisHandle.bDa.includes(i) ? cpp_1.FKuroInputInterface.RegisterAxisBinding(FNameUtil_1.FNameUtil.GetDynamicFName(i), this.R$e, this, this.ABo) : cpp_1.FKuroInputInterface.RegisterAxisBinding(FNameUtil_1.FNameUtil.GetDynamicFName(i), this.R$e, this, this.BDa)) : Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 10, "添加Axis输入绑定时，回调不存在", ["axisName", i])
+        e ? (this.sEe = i, this.pDa = e, TsPureAxisHandle.bDa.includes(i) ? cpp_1.FKuroInputInterface
+            .RegisterAxisBinding(FNameUtil_1.FNameUtil.GetDynamicFName(i), this.R$e, this, this.ABo) : cpp_1
+            .FKuroInputInterface.RegisterAxisBinding(FNameUtil_1.FNameUtil.GetDynamicFName(i), this.R$e, this,
+                this.BDa)) : Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 10, "添加Axis输入绑定时，回调不存在", [
+            "axisName", i
+        ])
     }
-}(exports.TsPureAxisHandle = TsPureAxisHandle).bDa = [InputMappingsDefine_1.axisMappings.LookUp, InputMappingsDefine_1.axisMappings.LookUpRate, InputMappingsDefine_1.axisMappings.MoveForward, InputMappingsDefine_1.axisMappings.MoveRight, InputMappingsDefine_1.axisMappings.Turn, InputMappingsDefine_1.axisMappings.Zoom, InputMappingsDefine_1.axisMappings.MouseMove, InputMappingsDefine_1.axisMappings.WheelAxis, InputMappingsDefine_1.axisMappings.TrapDefenseMoveForward, InputMappingsDefine_1.axisMappings.TrapDefenseMoveRight, InputMappingsDefine_1.axisMappings.TrapDefenseZoom, InputMappingsDefine_1.axisMappings.MotorMoveForward, InputMappingsDefine_1.axisMappings.MotorMoveRight, InputMappingsDefine_1.axisMappings.MotorSoarMoveForward];
+}(exports.TsPureAxisHandle = TsPureAxisHandle)
+.bDa = [InputMappingsDefine_1.axisMappings.LookUp, InputMappingsDefine_1.axisMappings.LookUpRate, InputMappingsDefine_1
+    .axisMappings.MoveForward, InputMappingsDefine_1.axisMappings.MoveRight, InputMappingsDefine_1.axisMappings
+    .Turn, InputMappingsDefine_1.axisMappings.Zoom, InputMappingsDefine_1.axisMappings.MouseMove,
+    InputMappingsDefine_1.axisMappings.WheelAxis, InputMappingsDefine_1.axisMappings.TrapDefenseMoveForward,
+    InputMappingsDefine_1.axisMappings.TrapDefenseMoveRight, InputMappingsDefine_1.axisMappings.TrapDefenseZoom,
+    InputMappingsDefine_1.axisMappings.MotorMoveForward, InputMappingsDefine_1.axisMappings.MotorMoveRight,
+    InputMappingsDefine_1.axisMappings.MotorSoarMoveForward
+];
 //# sourceMappingURL=TsPureAxisHandle.js.map

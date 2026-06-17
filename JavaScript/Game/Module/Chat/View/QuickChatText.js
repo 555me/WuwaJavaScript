@@ -22,7 +22,8 @@ class QuickChatText extends UiPanelBase_1.UiPanelBase {
         this.jYe = void 0
     }
     Refresh(e) {
-        this.GetText(0).SetText(e), this.yyt = e
+        this.GetText(0)
+            .SetText(e), this.yyt = e
     }
     BindOnClicked(e) {
         this.jYe = e

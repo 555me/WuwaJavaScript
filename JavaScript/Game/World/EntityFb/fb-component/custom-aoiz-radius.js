@@ -11,10 +11,12 @@ class CustomAoizRadius {
         return this.bb_pos = t, this.bb = s, this
     }
     static getRootAsCustomAoizRadius(t, s) {
-        return (s || new CustomAoizRadius).__init(t.readInt32(t.position()) + t.position(), t)
+        return (s || new CustomAoizRadius)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsCustomAoizRadius(t, s) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CustomAoizRadius).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (s || new CustomAoizRadius)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     up() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class CustomAoizRadius {
         return t.endObject()
     }
     static createCustomAoizRadius(t, s, i) {
-        return CustomAoizRadius.startCustomAoizRadius(t), CustomAoizRadius.addUp(t, s), CustomAoizRadius.addDown(t, i), CustomAoizRadius.endCustomAoizRadius(t)
+        return CustomAoizRadius.startCustomAoizRadius(t), CustomAoizRadius.addUp(t, s), CustomAoizRadius.addDown(t,
+            i), CustomAoizRadius.endCustomAoizRadius(t)
     }
 }
 exports.CustomAoizRadius = CustomAoizRadius;

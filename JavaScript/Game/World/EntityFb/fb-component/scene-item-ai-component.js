@@ -12,10 +12,12 @@ class SceneItemAiComponent {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsSceneItemAiComponent(e, t) {
-        return (t || new SceneItemAiComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new SceneItemAiComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsSceneItemAiComponent(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SceneItemAiComponent).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new SceneItemAiComponent)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     disabled() {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -45,7 +47,9 @@ class SceneItemAiComponent {
         return e.endObject()
     }
     static createSceneItemAiComponent(e, t, n, i) {
-        return SceneItemAiComponent.startSceneItemAiComponent(e), SceneItemAiComponent.addDisabled(e, t), SceneItemAiComponent.addAiConfigType(e, n), SceneItemAiComponent.addAiConfig(e, i), SceneItemAiComponent.endSceneItemAiComponent(e)
+        return SceneItemAiComponent.startSceneItemAiComponent(e), SceneItemAiComponent.addDisabled(e, t),
+            SceneItemAiComponent.addAiConfigType(e, n), SceneItemAiComponent.addAiConfig(e, i), SceneItemAiComponent
+            .endSceneItemAiComponent(e)
     }
 }
 exports.SceneItemAiComponent = SceneItemAiComponent;

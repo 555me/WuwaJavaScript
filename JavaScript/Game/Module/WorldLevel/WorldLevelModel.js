@@ -9,7 +9,8 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     ConfigManager_1 = require("../../Manager/ConfigManager");
 class WorldLevelModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.h2o = 0, this.l2o = 0, this.LastChangeWorldLevelTimeStamp = 0, this._2o = 0, this.WorldLevelChangeTarget = 0
+        super(...arguments), this.h2o = 0, this.l2o = 0, this.LastChangeWorldLevelTimeStamp = 0, this._2o = 0,
+            this.WorldLevelChangeTarget = 0
     }
     get WorldLevelMultilingualText() {
         return ConfigManager_1.ConfigManager.TextConfig.GetTextById("WorldLevel") ?? ""
@@ -18,14 +19,18 @@ class WorldLevelModel extends ModelBase_1.ModelBase {
         return this.l2o
     }
     set CurWorldLevel(e) {
-        this.l2o !== e && (this.l2o = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CurWorldLevelChange), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncWorldLevelChangeEvent))
+        this.l2o !== e && (this.l2o = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
+            .CurWorldLevelChange), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName
+            .TsSyncWorldLevelChangeEvent))
     }
     get OriginWorldLevel() {
         return this.h2o
     }
     set OriginWorldLevel(e) {
         var t = e > this.h2o;
-        this.h2o = e, t && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OriginWorldLevelUp), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncOriginWorldLevelUpEvent))
+        this.h2o = e, t && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OriginWorldLevelUp),
+            EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName
+                .TsSyncOriginWorldLevelUpEvent))
     }
     get Sex() {
         return this._2o

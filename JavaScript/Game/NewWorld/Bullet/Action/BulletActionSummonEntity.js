@@ -14,10 +14,19 @@ class BulletActionSummonEntity extends BulletActionBase_1.BulletActionBase {
         let t = 0;
         var r = o.GetEntityType();
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti) {
-            if (!(r !== Protocol_1.Aki.Protocol.kks.Proto_Player && r !== Protocol_1.Aki.Protocol.kks.Proto_Vision || this.BulletInfo.AttackerActorComp.IsAutonomousProxy)) return;
-            r === Protocol_1.Aki.Protocol.kks.Proto_Monster && 0 === (t = o.GetSummonsVersion()) && (t = o.ComponentDataMap.get("Pys")?.Pys?.K7n ?? 1)
+            if (!(r !== Protocol_1.Aki.Protocol.kks.Proto_Player && r !== Protocol_1.Aki.Protocol.kks
+                    .Proto_Vision || this.BulletInfo.AttackerActorComp.IsAutonomousProxy)) return;
+            r === Protocol_1.Aki.Protocol.kks.Proto_Monster && 0 === (t = o.GetSummonsVersion()) && (t = o
+                .ComponentDataMap.get("Pys")
+                ?.Pys?.K7n ?? 1)
         }
-        this.BulletInfo.SummonAttackerId = e.Id, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "子弹召唤", ["Version", t]), this.BulletInfo.SummonServerEntityId = ControllerHolder_1.ControllerHolder.CreatureController.SummonRequest(this.BulletInfo.BulletInitParams.SkillId, !0, this.BulletInfo.ActorComponent.ActorTransform, this.BulletInfo.SummonAttackerId, this.BulletInfo.BulletDataMain.Summon.EntityId, t), void 0 !== this.BulletInfo.SummonServerEntityId && ModelManager_1.ModelManager.BulletModel.SummonerSummon(e.Id, this.BulletInfo.SummonServerEntityId), 0 < t && o.SetSummonsVersion(t + 1)
+        this.BulletInfo.SummonAttackerId = e.Id, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "子弹召唤",
+                ["Version", t]), this.BulletInfo.SummonServerEntityId = ControllerHolder_1.ControllerHolder
+            .CreatureController.SummonRequest(this.BulletInfo.BulletInitParams.SkillId, !0, this.BulletInfo
+                .ActorComponent.ActorTransform, this.BulletInfo.SummonAttackerId, this.BulletInfo.BulletDataMain
+                .Summon.EntityId, t), void 0 !== this.BulletInfo.SummonServerEntityId && ModelManager_1
+            .ModelManager.BulletModel.SummonerSummon(e.Id, this.BulletInfo.SummonServerEntityId), 0 < t && o
+            .SetSummonsVersion(t + 1)
     }
 }
 exports.BulletActionSummonEntity = BulletActionSummonEntity;

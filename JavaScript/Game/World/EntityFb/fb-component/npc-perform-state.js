@@ -13,18 +13,22 @@ class NpcPerformState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsNpcPerformState(t, e) {
-        return (e || new NpcPerformState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new NpcPerformState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsNpcPerformState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NpcPerformState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new NpcPerformState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     initState(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
-        return e ? (t || new init_npc_perform_state_js_1.InitNpcPerformState).__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
+        return e ? (t || new init_npc_perform_state_js_1.InitNpcPerformState)
+            .__init(this.bb.__indirect(this.bb_pos + e), this.bb) : void 0
     }
     configs(t, e) {
         var r = this.bb.__offset(this.bb_pos, 6);
-        return r ? (e || new npc_perform_state_config_js_1.NpcPerformStateConfig).__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
+        return r ? (e || new npc_perform_state_config_js_1.NpcPerformStateConfig)
+            .__init(this.bb.__indirect(this.bb.__vector(this.bb_pos + r) + 4 * t), this.bb) : void 0
     }
     configsLength() {
         var t = this.bb.__offset(this.bb_pos, 6);
@@ -51,7 +55,8 @@ class NpcPerformState {
         return t.endObject()
     }
     static createNpcPerformState(t, e, r) {
-        return NpcPerformState.startNpcPerformState(t), NpcPerformState.addInitState(t, e), NpcPerformState.addConfigs(t, r), NpcPerformState.endNpcPerformState(t)
+        return NpcPerformState.startNpcPerformState(t), NpcPerformState.addInitState(t, e), NpcPerformState
+            .addConfigs(t, r), NpcPerformState.endNpcPerformState(t)
     }
 }
 exports.NpcPerformState = NpcPerformState;

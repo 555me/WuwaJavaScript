@@ -11,10 +11,12 @@ class CheckLevelPlayCompleteNumber {
         return this.bb_pos = e, this.bb = t, this
     }
     static getRootAsCheckLevelPlayCompleteNumber(e, t) {
-        return (t || new CheckLevelPlayCompleteNumber).__init(e.readInt32(e.position()) + e.position(), e)
+        return (t || new CheckLevelPlayCompleteNumber)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     static getSizePrefixedRootAsCheckLevelPlayCompleteNumber(e, t) {
-        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckLevelPlayCompleteNumber).__init(e.readInt32(e.position()) + e.position(), e)
+        return e.setPosition(e.position() + flatbuffers.SIZE_PREFIX_LENGTH), (t || new CheckLevelPlayCompleteNumber)
+            .__init(e.readInt32(e.position()) + e.position(), e)
     }
     type(e) {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -51,7 +53,10 @@ class CheckLevelPlayCompleteNumber {
         return e.endObject()
     }
     static createCheckLevelPlayCompleteNumber(e, t, r, l, s) {
-        return CheckLevelPlayCompleteNumber.startCheckLevelPlayCompleteNumber(e), CheckLevelPlayCompleteNumber.addType(e, t), CheckLevelPlayCompleteNumber.addLevelId(e, r), CheckLevelPlayCompleteNumber.addCompare(e, l), CheckLevelPlayCompleteNumber.addNumber(e, s), CheckLevelPlayCompleteNumber.endCheckLevelPlayCompleteNumber(e)
+        return CheckLevelPlayCompleteNumber.startCheckLevelPlayCompleteNumber(e), CheckLevelPlayCompleteNumber
+            .addType(e, t), CheckLevelPlayCompleteNumber.addLevelId(e, r), CheckLevelPlayCompleteNumber.addCompare(
+                e, l), CheckLevelPlayCompleteNumber.addNumber(e, s), CheckLevelPlayCompleteNumber
+            .endCheckLevelPlayCompleteNumber(e)
     }
 }
 exports.CheckLevelPlayCompleteNumber = CheckLevelPlayCompleteNumber;

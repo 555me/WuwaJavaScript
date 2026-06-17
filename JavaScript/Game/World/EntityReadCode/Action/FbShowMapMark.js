@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbShowMapMark = void 0;
 class FbShowMapMark {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.yLh = !1, this.SLh = 0, this.MLh = !1, this.ELh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.yLh = !1, this.SLh = 0, this.MLh = !1, this
+            .ELh = !1
     }
     static Create(t) {
         if (t) return new FbShowMapMark(t)

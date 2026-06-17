@@ -30,10 +30,13 @@ class MoraleBuffInfoPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.GetItem(0)?.SetUIActive(!1)
+        await super.OnBeforeStartAsync(), this.GetItem(0)
+            ?.SetUIActive(!1)
     }
     UpdateData(t) {
-        this.BuffData = t, this.UpdateState(), this.GetText(2)?.ShowTextNew(t.Config.BuffName), this.GetText(3)?.ShowTextNew(t.Config.BuffDescDetail)
+        this.BuffData = t, this.UpdateState(), this.GetText(2)
+            ?.ShowTextNew(t.Config.BuffName), this.GetText(3)
+            ?.ShowTextNew(t.Config.BuffDescDetail)
     }
     UpdateState() {
         switch (this.BuffData.GetActiveState()) {
@@ -48,13 +51,16 @@ class MoraleBuffInfoPanel extends UiPanelBase_1.UiPanelBase {
         }
     }
     SetStateActive() {
-        this.bJ1("Morale_title_11"), this.RJ1("SP_FrameActivated"), this.Ost(this.BuffData.Config.IconPathActive), this.vOe(!0), this.LJ1("T_MoraleBuffBgActivate"), this.wJ1(7), this.AJ1()
+        this.bJ1("Morale_title_11"), this.RJ1("SP_FrameActivated"), this.Ost(this.BuffData.Config
+            .IconPathActive), this.vOe(!0), this.LJ1("T_MoraleBuffBgActivate"), this.wJ1(7), this.AJ1()
     }
     SetStateTempActive() {
-        this.bJ1("Morale_title_10"), this.RJ1("SP_FrameActivated"), this.Ost(this.BuffData.Config.IconPathActive), this.vOe(!0), this.LJ1("T_MoraleBuffBgActivateTemp"), this.wJ1(8), this.AJ1(9)
+        this.bJ1("Morale_title_10"), this.RJ1("SP_FrameActivated"), this.Ost(this.BuffData.Config
+            .IconPathActive), this.vOe(!0), this.LJ1("T_MoraleBuffBgActivateTemp"), this.wJ1(8), this.AJ1(9)
     }
     SetStateNotActive() {
-        this.bJ1("Morale_title_12", !0), this.RJ1("SP_FrameUnactivated"), this.Ost(this.BuffData.Config.IconPathNormal), this.vOe(!1), this.LJ1("T_MoraleBuffBgUnactivated"), this.wJ1(5), this.AJ1(6)
+        this.bJ1("Morale_title_12", !0), this.RJ1("SP_FrameUnactivated"), this.Ost(this.BuffData.Config
+            .IconPathNormal), this.vOe(!1), this.LJ1("T_MoraleBuffBgUnactivated"), this.wJ1(5), this.AJ1(6)
     }
     bJ1(t, e = !1) {
         var i = this.GetText(12);
@@ -79,10 +85,12 @@ class MoraleBuffInfoPanel extends UiPanelBase_1.UiPanelBase {
         this.SetTextureByPath(t, e)
     }
     wJ1(t) {
-        for (const e of [7, 8, 5]) this.GetUiNiagara(e)?.SetUIActive(t === e)
+        for (const e of [7, 8, 5]) this.GetUiNiagara(e)
+            ?.SetUIActive(t === e)
     }
     AJ1(t) {
-        for (const e of [9, 6]) this.GetItem(e)?.SetUIActive(t === e)
+        for (const e of [9, 6]) this.GetItem(e)
+            ?.SetUIActive(t === e)
     }
 }
 exports.MoraleBuffInfoPanel = MoraleBuffInfoPanel;

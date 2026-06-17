@@ -18,9 +18,10 @@ class BirthdaySelectConfirmView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.QI1 = void 0, this.AQ1 = !1, this.KI1 = () => {
             this.AQ1 || (this.CloseMe(), this.AQ1 = !0)
         }, this.WI1 = () => {
-            this.AQ1 || (this.gL1(), UiManager_1.UiManager.CloseAndOpenView(this.Info.Name, "BirthdayLetterView", this.QI1, () => {
-                UiManager_1.UiManager.CloseView("BirthdayRoleSelectView")
-            }), this.AQ1 = !0)
+            this.AQ1 || (this.gL1(), UiManager_1.UiManager.CloseAndOpenView(this.Info.Name,
+                "BirthdayLetterView", this.QI1, () => {
+                    UiManager_1.UiManager.CloseView("BirthdayRoleSelectView")
+                }), this.AQ1 = !0)
         }
     }
     GetExtraResourceId(e) {
@@ -41,11 +42,18 @@ class BirthdaySelectConfirmView extends UiViewBase_1.UiViewBase {
     OnBeforeShow() {
         this.QI1 = this.OpenParam;
         var e = this.QI1.RoleId;
-        let i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.GetRoleSkinId();
-        i = i || RoleInfoById_1.configRoleInfoById.GetConfig(e).SkinId;
-        var r = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i)?.FormationRoleCard,
-            r = (r && this.SetTextureByPath(r, this.GetTexture(0)), ModelManager_1.ModelManager.BirthdayModel.GetBirthdayDate(this.QI1.Year)),
-            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "BirthdayConfirmText", this.QI1.Year, r.getMonth() + 1, r.getDate()), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(RoleInfoById_1.configRoleInfoById.GetConfig(e).Name));
+        let i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)
+            ?.GetRoleSkinId();
+        i = i || RoleInfoById_1.configRoleInfoById.GetConfig(e)
+            .SkinId;
+        var r = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i)
+            ?.FormationRoleCard,
+            r = (r && this.SetTextureByPath(r, this.GetTexture(0)), ModelManager_1.ModelManager.BirthdayModel
+                .GetBirthdayDate(this.QI1.Year)),
+            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "BirthdayConfirmText", this.QI1.Year, r
+                .getMonth() + 1, r.getDate()), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(
+                RoleInfoById_1.configRoleInfoById.GetConfig(e)
+                .Name));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "BirthdaySelected_GO", r)
     }
     gL1() {
@@ -53,7 +61,8 @@ class BirthdaySelectConfirmView extends UiViewBase_1.UiViewBase {
             i = new LogReportDefine_1.BirthdaySelectRoleEvent,
             e = (i.i_role_id = e, ModelManager_1.ModelManager.BirthdayModel.IsRoleSelected(e)),
             e = (i.b_if_selected_role = e, ModelManager_1.ModelManager.BirthdayModel.GetBirthdayCount()),
-            e = (i.i_birthday_count = e + 1, i.i_trigger_type = 1, BirthDayByYear_1.configBirthDayByYear.GetConfig(this.QI1.Year));
+            e = (i.i_birthday_count = e + 1, i.i_trigger_type = 1, BirthDayByYear_1.configBirthDayByYear
+                .GetConfig(this.QI1.Year));
         i.bird_round_id = e.Id, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i)
     }
 }

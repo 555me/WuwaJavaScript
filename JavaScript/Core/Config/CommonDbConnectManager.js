@@ -20,7 +20,8 @@ class CommonDbConnectManager {
     }
     static I7d(n) {
         var o, n = CommonDbConnectManager.T7d.get(n);
-        if (n) return (o = new ConnectDbObject_1.ConnectDbObject).ConnectStatement(n), o
+        if (n) return (o = new ConnectDbObject_1.ConnectDbObject)
+            .ConnectStatement(n), o
     }
     static b7d(n) {
         n.DisConnectStatement()
@@ -35,25 +36,32 @@ class CommonDbConnectManager {
         return CommonDbConnectManager.T7d.set(e, n), n
     }
     static InitDataStatement(n, o, t) {
-        if (CommonDbConnectManager.O9.Start(), n !== CommonDbData_1.UNVALID_INCREMENT_ID) return CommonDbConnectManager.O9.Stop(), n;
-        o.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "dbName为空！请确认该配置表在拆分Db表中是否有正确配置！");
+        if (CommonDbConnectManager.O9.Start(), n !== CommonDbData_1.UNVALID_INCREMENT_ID)
+        return CommonDbConnectManager.O9.Stop(), n;
+        o.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10,
+            "dbName为空！请确认该配置表在拆分Db表中是否有正确配置！");
         n = CommonDbConnectManager.L7d(o, t, "");
         return CommonDbConnectManager.O9.Stop(), n.IncrementId
     }
     static GetLangStatementId(n, o, t, e = "") {
-        CommonDbConnectManager.k9.Start(), o.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "dbName为空！请确认该配置表在拆分Db表中是否有正确配置！");
+        CommonDbConnectManager.k9.Start(), o.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error(
+            "CommonDbConnect", 10, "dbName为空！请确认该配置表在拆分Db表中是否有正确配置！");
         e = e && 0 !== e.length ? e : LanguageSystem_1.LanguageSystem.PackageLanguage, n = o + n;
         let a = CommonDbConnectManager.F9.get(n),
             m = (a || (a = new Map, CommonDbConnectManager.F9.set(n, a)), a.get(e));
         if (!m) {
             n = CommonDbConnectManager.L7d(o, t, e), n = (m = n.IncrementId, this.R7d(n.IncrementId));
-            if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "创建Db连接对象失败", ["dbName", o]), CommonDbConnectManager.k9.Stop(), m;
+            if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "创建Db连接对象失败", ["dbName",
+                o
+            ]), CommonDbConnectManager.k9.Stop(), m;
             switch (n.HandleId) {
                 case -1:
                     Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "找不到语言表Db连接", ["dbName", o]);
                     break;
                 case -2:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "创建语言表语句失败", ["dbName", o], ["command", t])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "创建语言表语句失败", ["dbName", o], [
+                        "command", t
+                    ])
             }
             a.set(e, m)
         }
@@ -61,7 +69,8 @@ class CommonDbConnectManager {
     }
     static ClearLangAllStatementId(n, o) {
         o += n;
-        for (const t of CommonDbConnectManager.F9.get(o)?.values() ?? []) UE.KuroPrepareStatementLib.DestroyStatement(t);
+        for (const t of CommonDbConnectManager.F9.get(o)
+                ?.values() ?? []) UE.KuroPrepareStatementLib.DestroyStatement(t);
         CommonDbConnectManager.F9.delete(o)
     }
     static CheckStatement(n, ...o) {
@@ -70,7 +79,8 @@ class CommonDbConnectManager {
         if (n <= CommonDbData_1.UNVALID_INCREMENT_ID) t = "未调用InitDataStatement进行初始化";
         else {
             n = this.R7d(n);
-            if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[CheckStatement]未调用InitDataStatement进行初始化"), !1;
+            if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10,
+                "[CheckStatement]未调用InitDataStatement进行初始化"), !1;
             switch (n.HandleId) {
                 case 0:
                     t = "语句未初始化！";
@@ -86,40 +96,75 @@ class CommonDbConnectManager {
     }
     static BindBigInt(n, o, t, ...e) {
         var a;
-        return CommonDbConnectManager.V9.Start(), "bigint" != typeof t ? (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 int64 失败", ["incrementId", n], ["bindingIndex", o], ["value", t], ...e), CommonDbConnectManager.V9.Stop(), !1) : (n = this.R7d(n)) ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueBigInt(n, o, t)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 int64 失败", ["handleId", n], ["bindingIndex", o], ["value", t], ...e), CommonDbConnectManager.V9.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[BindBigInt]未调用InitDataStatement进行初始化"), CommonDbConnectManager.V9.Stop(), !1)
+        return CommonDbConnectManager.V9.Start(), "bigint" != typeof t ? (Log_1.Log.CheckError() && Log_1.Log.Error(
+            "CommonDbConnect", 10, "绑定参数 int64 失败", ["incrementId", n], ["bindingIndex", o], ["value", t],
+            ...e), CommonDbConnectManager.V9.Stop(), !1) : (n = this.R7d(n)) ? (n = n.HandleId, (a = UE
+                .KuroPrepareStatementLib.SetBindingValueBigInt(n, o, t)) || Log_1.Log.CheckError() && Log_1.Log
+            .Error("CommonDbConnect", 10, "绑定参数 int64 失败", ["handleId", n], ["bindingIndex", o], ["value", t],
+                ...e), CommonDbConnectManager.V9.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log.Error(
+            "CommonDbConnect", 10, "[BindBigInt]未调用InitDataStatement进行初始化"), CommonDbConnectManager.V9
+        .Stop(), !1)
     }
     static BindInt(n, o, t, ...e) {
         CommonDbConnectManager.H9.Start();
         var a, n = this.R7d(n);
-        return n ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueInt(n, o, t)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 int32 失败", ["handleId", n], ["bindingIndex", o], ["value", t], ...e), CommonDbConnectManager.H9.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[BindInt]未调用InitDataStatement进行初始化"), CommonDbConnectManager.H9.Stop(), !1)
+        return n ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueInt(n, o, t)) || Log_1.Log
+            .CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 int32 失败", ["handleId", n], [
+                "bindingIndex", o
+            ], ["value", t], ...e), CommonDbConnectManager.H9.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log
+            .Error("CommonDbConnect", 10, "[BindInt]未调用InitDataStatement进行初始化"), CommonDbConnectManager.H9
+            .Stop(), !1)
     }
     static BindFloat(n, o, t, ...e) {
         CommonDbConnectManager.j9.Start();
         var a, n = this.R7d(n);
-        return n ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueFloat(n, o, t)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 float 失败", ["handleId", n], ["bindingIndex", o], ["value", t], ...e), CommonDbConnectManager.j9.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[BindFloat]未调用InitDataStatement进行初始化"), CommonDbConnectManager.j9.Stop(), !1)
+        return n ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueFloat(n, o, t)) || Log_1.Log
+            .CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 float 失败", ["handleId", n], [
+                "bindingIndex", o
+            ], ["value", t], ...e), CommonDbConnectManager.j9.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log
+            .Error("CommonDbConnect", 10, "[BindFloat]未调用InitDataStatement进行初始化"), CommonDbConnectManager.j9
+            .Stop(), !1)
     }
     static BindFloat64(n, o, t, ...e) {
         CommonDbConnectManager.mtl.Start();
         var a, n = this.R7d(n);
-        return n ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueFloat64(n, o, t)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 float64 失败", ["handleId", n], ["bindingIndex", o], ["value", t], ...e), CommonDbConnectManager.mtl.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[BindFloat64]未调用InitDataStatement进行初始化"), CommonDbConnectManager.mtl.Stop(), !1)
+        return n ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueFloat64(n, o, t)) || Log_1.Log
+            .CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 float64 失败", ["handleId", n], [
+                "bindingIndex", o
+            ], ["value", t], ...e), CommonDbConnectManager.mtl.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log
+            .Error("CommonDbConnect", 10, "[BindFloat64]未调用InitDataStatement进行初始化"), CommonDbConnectManager.mtl
+            .Stop(), !1)
     }
     static BindBool(n, o, t, ...e) {
         CommonDbConnectManager.W9.Start();
         var a, n = this.R7d(n);
-        return n ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueBool(n, o, t)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 bool 失败", ["handleId", n], ["bindingIndex", o], ["value", t], ...e), CommonDbConnectManager.W9.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[BindBool]未调用InitDataStatement进行初始化"), CommonDbConnectManager.W9.Stop(), !1)
+        return n ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueBool(n, o, t)) || Log_1.Log
+            .CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 bool 失败", ["handleId", n], [
+                "bindingIndex", o
+            ], ["value", t], ...e), CommonDbConnectManager.W9.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log
+            .Error("CommonDbConnect", 10, "[BindBool]未调用InitDataStatement进行初始化"), CommonDbConnectManager.W9
+            .Stop(), !1)
     }
     static BindString(n, o, t, ...e) {
         CommonDbConnectManager.K9.Start();
         var a, n = this.R7d(n);
-        return n ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueString(n, o, t)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 string 失败", ["handleId", n], ["bindingIndex", o], ["value", t], ...e), CommonDbConnectManager.K9.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[BindString]未调用InitDataStatement进行初始化"), CommonDbConnectManager.K9.Stop(), !1)
+        return n ? (n = n.HandleId, (a = UE.KuroPrepareStatementLib.SetBindingValueString(n, o, t)) || Log_1.Log
+            .CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "绑定参数 string 失败", ["handleId", n], [
+                "bindingIndex", o
+            ], ["value", t], ...e), CommonDbConnectManager.K9.Stop(), a) : (Log_1.Log.CheckError() && Log_1.Log
+            .Error("CommonDbConnect", 10, "[BindString]未调用InitDataStatement进行初始化"), CommonDbConnectManager.K9
+            .Stop(), !1)
     }
     static Reset(n, ...o) {
         var t, n = this.R7d(n);
-        return n ? (n = n.HandleId, (t = UE.KuroPrepareStatementLib.Reset(n)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "重置语句失败！", ["handleId", n], ...o), t) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[Reset]未调用InitDataStatement进行初始化"), !1)
+        return n ? (n = n.HandleId, (t = UE.KuroPrepareStatementLib.Reset(n)) || Log_1.Log.CheckError() && Log_1.Log
+            .Error("CommonDbConnect", 10, "重置语句失败！", ["handleId", n], ...o), t) : (Log_1.Log.CheckError() &&
+            Log_1.Log.Error("CommonDbConnect", 10, "[Reset]未调用InitDataStatement进行初始化"), !1)
     }
     static Step(n, o = !1, ...t) {
         n = this.R7d(n);
-        if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[Step]未调用InitDataStatement进行初始化"), 0;
+        if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10,
+            "[Step]未调用InitDataStatement进行初始化"), 0;
         var n = n.HandleId,
             e = UE.KuroPrepareStatementLib.Step(n);
         let a = "";
@@ -144,28 +189,54 @@ class CommonDbConnectManager {
     static GetValue(n, o, ...t) {
         CommonDbConnectManager.Q9.Start();
         var n = this.R7d(n);
-        return n ? (n = n.HandleId, (o = UE.KuroPrepareStatementLib.GetColumnValueBytes(n, o, dataRef)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "获取配置表字段数值出错", ["handleId", n], ...t), n = o ? new DataView((0, puerts_1.$unref)(dataRef).slice(0)) : void 0, CommonDbConnectManager.Q9.Stop(), [o, n]) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[GetValue]未调用InitDataStatement进行初始化"), [!1, void 0])
+        return n ? (n = n.HandleId, (o = UE.KuroPrepareStatementLib.GetColumnValueBytes(n, o, dataRef)) || Log_1.Log
+            .CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "获取配置表字段数值出错", ["handleId", n], ...t), n =
+            o ? new DataView((0, puerts_1.$unref)(dataRef)
+                .slice(0)) : void 0, CommonDbConnectManager.Q9.Stop(), [o, n]) : (Log_1.Log.CheckError() &&
+            Log_1.Log.Error("CommonDbConnect", 10, "[GetValue]未调用InitDataStatement进行初始化"), [!1, void 0])
     }
     static GetValueInt(n, o, ...t) {
         CommonDbConnectManager.$um.Start();
         var n = this.R7d(n);
-        return n ? (n = n.HandleId, (o = UE.KuroPrepareStatementLib.GetColumnValueInt32(n, o, dataIntRef)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 62, "获取配置表int字段数值出错", ["handleId", n], ...t), n = o ? (0, puerts_1.$unref)(dataIntRef) : 0, CommonDbConnectManager.$um.Stop(), [o, n]) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[GetValueInt]未调用InitDataStatement进行初始化"), [!1, void 0])
+        return n ? (n = n.HandleId, (o = UE.KuroPrepareStatementLib.GetColumnValueInt32(n, o, dataIntRef)) || Log_1
+            .Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 62, "获取配置表int字段数值出错", ["handleId", n], ...
+            t), n = o ? (0, puerts_1.$unref)(dataIntRef) : 0, CommonDbConnectManager.$um.Stop(), [o, n]) : (
+            Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10,
+                "[GetValueInt]未调用InitDataStatement进行初始化"), [!1, void 0])
     }
     static ClearBind(n) {
         n = this.w7d.Get(n);
-        n ? n.DisConnectStatement() : Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[ClearBind]未调用InitDataStatement进行初始化")
+        n ? n.DisConnectStatement() : Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10,
+            "[ClearBind]未调用InitDataStatement进行初始化")
     }
     static CloseAllConnection() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 10, "[CloseAllConnection]关闭所有Db连接"), this.w7d.Clear(), this.F9.clear(), this.T7d.clear(), ConfigStatementLibSync_1.ConfigStatementLibSync.CloseAllConnection()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 10, "[CloseAllConnection]关闭所有Db连接"), this.w7d
+            .Clear(), this.F9.clear(), this.T7d.clear(), ConfigStatementLibSync_1.ConfigStatementLibSync
+            .CloseAllConnection()
     }
     static LogConnection() {
         var n = this.w7d.Size;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 10, "[LogConnection]连接Db数量", ["connectionCount", n])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 10, "[LogConnection]连接Db数量", ["connectionCount",
+            n
+        ])
     }
     static DynamicChangeLruCapacity(n) {
-        this.w7d.Capacity = n, Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 10, "[DynamicChangeLruCapacity]修改Db连接LRU容量", ["capacity", n])
+        this.w7d.Capacity = n, Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 10,
+            "[DynamicChangeLruCapacity]修改Db连接LRU容量", ["capacity", n])
     }
-}(exports.CommonDbConnectManager = CommonDbConnectManager).O9 = Stats_1.Stat.Create("CommonDbConnectManager.InitDataStatement"), CommonDbConnectManager.k9 = Stats_1.Stat.Create("CommonDbConnectManager.GetLangStatementId"), CommonDbConnectManager.V9 = Stats_1.Stat.Create("CommonDbConnectManager.BindBigInt"), CommonDbConnectManager.H9 = Stats_1.Stat.Create("CommonDbConnectManager.BindInt"), CommonDbConnectManager.j9 = Stats_1.Stat.Create("CommonDbConnectManager.BindFloat"), CommonDbConnectManager.W9 = Stats_1.Stat.Create("CommonDbConnectManager.BindBool"), CommonDbConnectManager.K9 = Stats_1.Stat.Create("CommonDbConnectManager.BindString"), CommonDbConnectManager.mtl = Stats_1.Stat.Create("CommonDbConnectManager.BindFloat64Stat"), CommonDbConnectManager.Q9 = Stats_1.Stat.Create("CommonDbConnectManager.GetValue"), CommonDbConnectManager.$um = Stats_1.Stat.Create("CommonDbConnectManager.GetValueInt"), CommonDbConnectManager.Npd = CommonDbData_1.UNVALID_INCREMENT_ID, CommonDbConnectManager.F9 = new Map, CommonDbConnectManager.T7d = new Map, CommonDbConnectManager.w7d = new Lru_1.Lru(DB_CONNECT_LRU_SIZE, n => CommonDbConnectManager.I7d(n), n => {
-    CommonDbConnectManager.b7d(n)
-});
+}(exports.CommonDbConnectManager = CommonDbConnectManager)
+.O9 = Stats_1.Stat.Create("CommonDbConnectManager.InitDataStatement"), CommonDbConnectManager.k9 = Stats_1.Stat.Create(
+        "CommonDbConnectManager.GetLangStatementId"), CommonDbConnectManager.V9 = Stats_1.Stat.Create(
+        "CommonDbConnectManager.BindBigInt"), CommonDbConnectManager.H9 = Stats_1.Stat.Create(
+        "CommonDbConnectManager.BindInt"), CommonDbConnectManager.j9 = Stats_1.Stat.Create(
+        "CommonDbConnectManager.BindFloat"), CommonDbConnectManager.W9 = Stats_1.Stat.Create(
+        "CommonDbConnectManager.BindBool"), CommonDbConnectManager.K9 = Stats_1.Stat.Create(
+        "CommonDbConnectManager.BindString"), CommonDbConnectManager.mtl = Stats_1.Stat.Create(
+        "CommonDbConnectManager.BindFloat64Stat"), CommonDbConnectManager.Q9 = Stats_1.Stat.Create(
+        "CommonDbConnectManager.GetValue"), CommonDbConnectManager.$um = Stats_1.Stat.Create(
+        "CommonDbConnectManager.GetValueInt"), CommonDbConnectManager.Npd = CommonDbData_1.UNVALID_INCREMENT_ID,
+    CommonDbConnectManager.F9 = new Map, CommonDbConnectManager.T7d = new Map, CommonDbConnectManager.w7d = new Lru_1
+    .Lru(DB_CONNECT_LRU_SIZE, n => CommonDbConnectManager.I7d(n), n => {
+        CommonDbConnectManager.b7d(n)
+    });
 //# sourceMappingURL=CommonDbConnectManager.js.map

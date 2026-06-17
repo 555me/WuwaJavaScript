@@ -24,14 +24,17 @@ class ActivityCircleButtonItem extends UiPanelBase_1.UiPanelBase {
         this.QUc = t
     }
     SetSubText(t) {
-        this.GetText(1).SetText(t)
+        this.GetText(1)
+            .SetText(t)
     }
     SetRedDotVisible(t) {
-        this.GetItem(2).SetUIActive(t)
+        this.GetItem(2)
+            .SetUIActive(t)
     }
     BindRedDot(t, e) {
         var i = this.GetItem(2);
-        i && (this.UnBindRedDot(), this.l4e = t, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t, i, void 0, e)
+        i && (this.UnBindRedDot(), this.l4e = t, this.l4e) && RedDotController_1.RedDotController.BindRedDot(t,
+            i, void 0, e)
     }
     BindGivenUid(t, e) {
         var i = this.GetItem(2);

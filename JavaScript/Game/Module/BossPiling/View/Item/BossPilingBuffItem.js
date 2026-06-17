@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.BossPilingBuffItem = exports.BossPilingBuffItemData = exports.BossPilingBuffTitleItem = exports.BossPilingBuffTitleItemData = void 0;
+        value: !0
+    }), exports.BossPilingBuffItem = exports.BossPilingBuffItemData = exports.BossPilingBuffTitleItem = exports
+    .BossPilingBuffTitleItemData = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
@@ -55,14 +56,16 @@ class BossPilingBuffCountItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     Refresh(t) {
-        this.SetUiActive(2 <= t), t < 2 || this.GetText(0)?.SetText("x" + t)
+        this.SetUiActive(2 <= t), t < 2 || this.GetText(0)
+            ?.SetText("x" + t)
     }
 }
 class BossPilingBuffItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnToggleClicked = void 0, this.IsSelectedCb = void 0, this.CountItem = void 0, this.CurInfo = void 0, this.Yai = () => {
-            this.OnToggleClicked && this.OnToggleClicked(this.CurInfo)
-        }
+        super(...arguments), this.OnToggleClicked = void 0, this.IsSelectedCb = void 0, this.CountItem = void 0,
+            this.CurInfo = void 0, this.Yai = () => {
+                this.OnToggleClicked && this.OnToggleClicked(this.CurInfo)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -78,18 +81,26 @@ class BossPilingBuffItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(6).SetToggleState(0), this.GetExtendToggle(6).bLockStateOnSelect = !0, this.GetExtendToggle(6).OnStateChange.Add(this.Yai), this.CountItem = new BossPilingBuffCountItem, this.CountItem.CreateByResourceIdAsync("UiItem_ItemAMult", this.GetItem(4)).then(() => {
-            0 < this.CurInfo.Count && this.CountItem.Refresh(this.CurInfo.Count)
-        })
+        this.GetExtendToggle(6)
+            .SetToggleState(0), this.GetExtendToggle(6)
+            .bLockStateOnSelect = !0, this.GetExtendToggle(6)
+            .OnStateChange.Add(this.Yai), this.CountItem = new BossPilingBuffCountItem, this.CountItem
+            .CreateByResourceIdAsync("UiItem_ItemAMult", this.GetItem(4))
+            .then(() => {
+                0 < this.CurInfo.Count && this.CountItem.Refresh(this.CurInfo.Count)
+            })
     }
     Refresh(t) {
         this.CurInfo = t, this.CountItem.IsShowOrShowing && this.CountItem.Refresh(t.Count);
         var s = ConfigManager_1.ConfigManager.BossPilingConfig.GetBuffInfo(t.BuffId);
-        this.SetQualityIconById(this.GetSprite(0), s.Quality), this.SetTextureByPath(s.Icon, this.GetTexture(1)), this.GetText(2).ShowTextNew(s.Name), this.IsSelectedCb && this.SetSelected(this.IsSelectedCb(t.BuffId))
+        this.SetQualityIconById(this.GetSprite(0), s.Quality), this.SetTextureByPath(s.Icon, this.GetTexture(
+            1)), this.GetText(2)
+            .ShowTextNew(s.Name), this.IsSelectedCb && this.SetSelected(this.IsSelectedCb(t.BuffId))
     }
     SetSelected(t) {
         t = t ? 1 : 0;
-        this.GetExtendToggle(6)?.SetToggleState(t)
+        this.GetExtendToggle(6)
+            ?.SetToggleState(t)
     }
 }
 exports.BossPilingBuffItem = BossPilingBuffItem;

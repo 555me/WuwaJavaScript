@@ -18,10 +18,12 @@ class LevelEventGuestAnimation extends LevelGeneralBase_1.LevelEventBase {
         }
     }
     gNc(e) {
-        "GuestCartethyia" === e.PlayGuestUiAnimation.Type && (ModelManager_1.ModelManager.BattleUiModel.GuestEffect = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowGuestEffect, !0))
+        "GuestCartethyia" === e.PlayGuestUiAnimation.Type && (ModelManager_1.ModelManager.BattleUiModel
+            .GuestEffect = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowGuestEffect, !0))
     }
     CNc(e) {
-        "GuestCartethyia" === e.StopGuestUiAnimation.Type && (ModelManager_1.ModelManager.BattleUiModel.GuestEffect = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowGuestEffect, !1))
+        "GuestCartethyia" === e.StopGuestUiAnimation.Type && (ModelManager_1.ModelManager.BattleUiModel
+            .GuestEffect = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowGuestEffect, !1))
     }
 }
 exports.LevelEventGuestAnimation = LevelEventGuestAnimation;

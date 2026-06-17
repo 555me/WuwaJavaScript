@@ -11,10 +11,12 @@ class SetAreaState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsSetAreaState(t, e) {
-        return (e || new SetAreaState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new SetAreaState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsSetAreaState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetAreaState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new SetAreaState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     areaId() {
         var t = this.bb.__offset(this.bb_pos, 4);
@@ -37,7 +39,8 @@ class SetAreaState {
         return t.endObject()
     }
     static createSetAreaState(t, e, a) {
-        return SetAreaState.startSetAreaState(t), SetAreaState.addAreaId(t, e), SetAreaState.addState(t, a), SetAreaState.endSetAreaState(t)
+        return SetAreaState.startSetAreaState(t), SetAreaState.addAreaId(t, e), SetAreaState.addState(t, a),
+            SetAreaState.endSetAreaState(t)
     }
 }
 exports.SetAreaState = SetAreaState;

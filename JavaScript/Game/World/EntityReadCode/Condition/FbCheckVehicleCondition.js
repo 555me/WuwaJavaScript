@@ -15,7 +15,10 @@ class FbCheckVehicleCondition {
     }
     get Condition() {
         var i, e;
-        return !this.f_h && (this.f_h = !0, i = this.FbDataInternal.conditionType(), e = UnionVehicleConditionHelper_1.UnionVehicleConditionHelper.GetUnionVehicleConditionObject(i)) && (this.X6o = UnionVehicleConditionHelper_1.UnionVehicleConditionHelper.ReadUnionVehicleCondition(i, this.FbDataInternal.condition(e))), this.X6o
+        return !this.f_h && (this.f_h = !0, i = this.FbDataInternal.conditionType(), e =
+            UnionVehicleConditionHelper_1.UnionVehicleConditionHelper.GetUnionVehicleConditionObject(i)) && (
+            this.X6o = UnionVehicleConditionHelper_1.UnionVehicleConditionHelper.ReadUnionVehicleCondition(i,
+                this.FbDataInternal.condition(e))), this.X6o
     }
 }
 exports.FbCheckVehicleCondition = FbCheckVehicleCondition;

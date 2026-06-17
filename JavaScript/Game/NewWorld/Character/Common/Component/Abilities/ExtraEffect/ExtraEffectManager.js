@@ -11,7 +11,10 @@ class ExtraEffectManager {
         this.BuffComponent = f, this.EffectHolder = new Map, this.ActivatedHandles = new Set
     }
     OnBuffAdded(f) {
-        this.SXo(f) && (f?.Config ? f.IsActive() && this.CreateBuffEffects(f) : CombatLog_1.CombatLog.Error("Buff", this.BuffComponent?.Entity, "正在添加的buff额外效果未加载对应的buffRef", ["buffId", f?.Id], ["handle", f?.Handle], ["持有者", f?.GetOwnerDebugName()]))
+        this.SXo(f) && (f?.Config ? f.IsActive() && this.CreateBuffEffects(f) : CombatLog_1.CombatLog.Error("Buff",
+            this.BuffComponent?.Entity, "正在添加的buff额外效果未加载对应的buffRef", ["buffId", f?.Id], ["handle", f
+                ?.Handle
+            ], ["持有者", f?.GetOwnerDebugName()]))
     }
     OnBuffRemoved(f, t) {
         var e = f.Handle;
@@ -36,15 +39,21 @@ class ExtraEffectManager {
     }
     SXo(f) {
         var t = f?.Config;
-        return t ? !!t.HasBuffEffect : (CombatLog_1.CombatLog.Error("Buff", this.BuffComponent?.Entity, "处理buff额外效果逻辑时找不到对应的buffRef", ["buffId", f?.Id], ["handleId", f?.Handle], ["持有者", f?.GetOwnerDebugName()]), !1)
+        return t ? !!t.HasBuffEffect : (CombatLog_1.CombatLog.Error("Buff", this.BuffComponent?.Entity,
+            "处理buff额外效果逻辑时找不到对应的buffRef", ["buffId", f?.Id], ["handleId", f?.Handle], ["持有者", f
+                ?.GetOwnerDebugName()
+            ]), !1)
     }
     CreateBuffEffects(t) {
         var e = t.Handle;
         const i = t.Id;
-        if (this.ActivatedHandles.has(e)) CombatLog_1.CombatLog.Error("Buff", this.BuffComponent?.Entity, "重复创建Buff额外效果", ["buffId", i], ["handle", e]);
+        if (this.ActivatedHandles.has(e)) CombatLog_1.CombatLog.Error("Buff", this.BuffComponent?.Entity,
+            "重复创建Buff额外效果", ["buffId", i], ["handle", e]);
         else {
             var r = t.GetInstigatorBuffComponent(),
-                s = (this.ActivatedHandles.add(e), t.Config.EffectInfos?.map(f => [f, ExtraEffectLibrary_1.BuffExtraEffectLibrary.ResolveRequireAndLimits(i, f, t.Level)])),
+                s = (this.ActivatedHandles.add(e), t.Config.EffectInfos?.map(f => [f, ExtraEffectLibrary_1
+                    .BuffExtraEffectLibrary.ResolveRequireAndLimits(i, f, t.Level)
+                ])),
                 f = this.BuffComponent;
             if (s && f?.Valid)
                 for (let f = 0; f < s.length; f++) {
@@ -57,13 +66,19 @@ class ExtraEffectManager {
         }
     }
     RemoveBuffEffects(f, t) {
-        this.ActivatedHandles.has(f) || CombatLog_1.CombatLog.Warn("Buff", this.BuffComponent?.Entity, "尝试移除不存在的buff额外效果实例", ["handleId", f], ["entity", this.BuffComponent?.Entity?.Id]), this.ActivatedHandles.delete(f);
+        this.ActivatedHandles.has(f) || CombatLog_1.CombatLog.Warn("Buff", this.BuffComponent?.Entity,
+                "尝试移除不存在的buff额外效果实例", ["handleId", f], ["entity", this.BuffComponent?.Entity?.Id]), this
+            .ActivatedHandles.delete(f);
         for (const e of this.GetEffectsByHandle(f)) e.OnRemoved(t);
         this.EffectHolder.delete(f)
     }
     qp(t) {
         var f, e = t.ActiveHandleId;
-        e < 0 ? CombatLog_1.CombatLog.Warn("Buff", this.BuffComponent?.Entity, "invalid handleId when trying to add effect in holder.", ["handle", e]) : (this.EffectHolder.has(e) || this.EffectHolder.set(e, []), (f = this.EffectHolder.get(e)).some(f => f === t) ? CombatLog_1.CombatLog.Warn("Buff", this.BuffComponent?.Entity, "duplicated handle when trying to add ExtraEffect.", ["handle", e]) : f.push(t))
+        e < 0 ? CombatLog_1.CombatLog.Warn("Buff", this.BuffComponent?.Entity,
+            "invalid handleId when trying to add effect in holder.", ["handle", e]) : (this.EffectHolder.has(
+            e) || this.EffectHolder.set(e, []), (f = this.EffectHolder.get(e))
+            .some(f => f === t) ? CombatLog_1.CombatLog.Warn("Buff", this.BuffComponent?.Entity,
+                "duplicated handle when trying to add ExtraEffect.", ["handle", e]) : f.push(t))
     }
     Clear() {
         this.EffectHolder.clear(), this.ActivatedHandles.clear()
@@ -109,7 +124,8 @@ class ExtraEffectManager {
                 for (const t of f) yield t
     }
     GetEffectsByHandle(f) {
-        return this.EffectHolder.get(f)?.values() ?? []
+        return this.EffectHolder.get(f)
+            ?.values() ?? []
     }
 }
 exports.ExtraEffectManager = ExtraEffectManager;

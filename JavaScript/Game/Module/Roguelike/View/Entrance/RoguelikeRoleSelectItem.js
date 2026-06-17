@@ -24,10 +24,16 @@ class RoguelikeRoleSelectItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var s = 0 === e;
-        this.GetTexture(2).SetUIActive(!s), this.GetItem(1).SetUIActive(!s), this.GetItem(3).SetUIActive(s), s || (s = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e)) && (e = s.GetRoleConfig()?.RoleHeadIconCircle, s = s.GetRoleSkinId(), this.SetRoleSkinIcon(e, this.GetTexture(2), s))
+        this.GetTexture(2)
+            .SetUIActive(!s), this.GetItem(1)
+            .SetUIActive(!s), this.GetItem(3)
+            .SetUIActive(s), s || (s = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e)) && (e = s
+                .GetRoleConfig()
+                ?.RoleHeadIconCircle, s = s.GetRoleSkinId(), this.SetRoleSkinIcon(e, this.GetTexture(2), s))
     }
     ShowNewUnlockRole(e) {
-        this.GetItem(4).SetUIActive(e)
+        this.GetItem(4)
+            .SetUIActive(e)
     }
 }
 exports.RoguelikeRoleSelectItem = RoguelikeRoleSelectItem;

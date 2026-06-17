@@ -16,16 +16,20 @@ class FinishArcadeGameplayNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && (e = e.Condition).Type === IQuest_1.EChildQuest.FinishArcadeGameplay && (this.l3g = (e = e).ArcadeGameplay.Type, this.yq = e.ArcadeGameplay.LevelId, !0)
+        return !!super.OnCreate(e) && (e = e.Condition)
+            .Type === IQuest_1.EChildQuest.FinishArcadeGameplay && (this.l3g = (e = e)
+                .ArcadeGameplay.Type, this.yq = e.ArcadeGameplay.LevelId, !0)
     }
     OnDestroy() {
         super.OnDestroy(), this.l3g = void 0, this.yq = void 0
     }
     AddEventsOnChildQuestStart() {
-        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnArcadeGameplayFinish, this._3g)
+        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
+            .OnArcadeGameplayFinish, this._3g)
     }
     RemoveEventsOnChildQuestEnd() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnArcadeGameplayFinish, this._3g), super.RemoveEventsOnChildQuestEnd()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnArcadeGameplayFinish, this._3g), super
+            .RemoveEventsOnChildQuestEnd()
     }
 }
 exports.FinishArcadeGameplayNode = FinishArcadeGameplayNode;

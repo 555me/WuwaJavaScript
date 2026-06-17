@@ -24,7 +24,8 @@ class RoguelikeActivityNormalInstButton extends UiPanelBase_1.UiPanelBase {
         this.Ef0 = t
     }
     SetProcessingState(t) {
-        this.GetItem(3).SetUIActive(t)
+        this.GetItem(3)
+            .SetUIActive(t)
     }
 }
 exports.RoguelikeActivityNormalInstButton = RoguelikeActivityNormalInstButton;

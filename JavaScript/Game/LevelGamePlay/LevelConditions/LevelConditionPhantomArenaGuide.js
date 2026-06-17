@@ -1,7 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.LevelConditionOnPhantomArenaChildViewShow = exports.LevelConditionCheckPhantomArenaChallengeId = exports.LevelConditionOnGetSpCard = exports.LevelConditionOnMonsterNumReachLimit = exports.LevelConditionOnCardDetailShowWithFactor = exports.LevelConditionOnHandCardsShow = void 0;
+        value: !0
+    }), exports.LevelConditionOnPhantomArenaChildViewShow = exports.LevelConditionCheckPhantomArenaChallengeId = exports
+    .LevelConditionOnGetSpCard = exports.LevelConditionOnMonsterNumReachLimit = exports
+    .LevelConditionOnCardDetailShowWithFactor = exports.LevelConditionOnHandCardsShow = void 0;
 const ModelManager_1 = require("../../Manager/ModelManager"),
     LevelGeneralBase_1 = require("../LevelGeneralBase"),
     BATTLE_CARD_NUM_LIMIT = 4;
@@ -20,7 +22,8 @@ class LevelConditionOnCardDetailShowWithFactor extends LevelGeneralBase_1.LevelC
 exports.LevelConditionOnCardDetailShowWithFactor = LevelConditionOnCardDetailShowWithFactor;
 class LevelConditionOnMonsterNumReachLimit extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
-        return (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData?.GetBattleCardDataList()?.length ?? 0) >= BATTLE_CARD_NUM_LIMIT
+        return (ModelManager_1.ModelManager.PhantomArenaBattleModel.OwnData?.GetBattleCardDataList()
+            ?.length ?? 0) >= BATTLE_CARD_NUM_LIMIT
     }
 }
 exports.LevelConditionOnMonsterNumReachLimit = LevelConditionOnMonsterNumReachLimit;
@@ -37,7 +40,8 @@ class LevelConditionOnGetSpCard extends LevelGeneralBase_1.LevelConditionBase {
 exports.LevelConditionOnGetSpCard = LevelConditionOnGetSpCard;
 class LevelConditionCheckPhantomArenaChallengeId extends LevelGeneralBase_1.LevelConditionBase {
     Check(e, n) {
-        return Number(e.LimitParams.get("ChallengeId")) === ModelManager_1.ModelManager.PhantomArenaBattleModel.ChallengeId
+        return Number(e.LimitParams.get("ChallengeId")) === ModelManager_1.ModelManager.PhantomArenaBattleModel
+            .ChallengeId
     }
 }
 exports.LevelConditionCheckPhantomArenaChallengeId = LevelConditionCheckPhantomArenaChallengeId;

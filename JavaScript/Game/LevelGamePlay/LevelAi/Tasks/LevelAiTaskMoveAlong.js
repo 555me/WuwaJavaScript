@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const LevelAiTask_1 = require("../LevelAiTask");
 class LevelAiTaskMoveAlong extends LevelAiTask_1.LevelAiTask {
     constructor() {
-        super(...arguments), this.PathPoint = void 0, this.Navigation = !0, this.ResetAllPoints = !1, this.Gce = void 0
+        super(...arguments), this.PathPoint = void 0, this.Navigation = !0, this.ResetAllPoints = !1, this.Gce =
+            void 0
     }
     ExecuteTask() {
         var e;

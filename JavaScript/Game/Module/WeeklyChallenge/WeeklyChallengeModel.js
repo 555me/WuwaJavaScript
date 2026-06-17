@@ -12,9 +12,10 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
     ModelManager_1 = require("../../Manager/ModelManager");
 class WeeklyChallengeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Mne = 0, this.RCp = 0, this.Cfe = 0, this.LCp = [], this.$b0 = 0, this.Wb0 = -1, this.HFe = 0, this.GWp = 0, this.OWp = new Map, this.kt0 = new Map, this.qdi = (e, t) => {
-            e === this.Lyp() && this.RefreshCurrentScore()
-        }
+        super(...arguments), this.Mne = 0, this.RCp = 0, this.Cfe = 0, this.LCp = [], this.$b0 = 0, this.Wb0 = -
+            1, this.HFe = 0, this.GWp = 0, this.OWp = new Map, this.kt0 = new Map, this.qdi = (e, t) => {
+                e === this.Lyp() && this.RefreshCurrentScore()
+            }
     }
     get WeeklyConfigId() {
         return this.Mne
@@ -47,10 +48,14 @@ class WeeklyChallengeModel extends ModelBase_1.ModelBase {
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), !0
     }
     OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi),
+            !0
     }
     RefreshData(e) {
-        this.Mne = e.v9n ?? 0, this.RCp = Number(MathUtils_1.MathUtils.LongToBigInt(e.cps ?? 0)), this.Cfe = Number(MathUtils_1.MathUtils.LongToBigInt(e.dps ?? 0)), this.LCp = [...e.jif ?? []], this.$b0 = Number(e.B7_ ?? 0), this.qt0(e.wt0), this.InitGoalData(), this.FWp(), this.RefreshCurrentScore(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyChallengeRefresh)
+        this.Mne = e.v9n ?? 0, this.RCp = Number(MathUtils_1.MathUtils.LongToBigInt(e.cps ?? 0)), this.Cfe =
+            Number(MathUtils_1.MathUtils.LongToBigInt(e.dps ?? 0)), this.LCp = [...e.jif ?? []], this.$b0 =
+            Number(e.B7_ ?? 0), this.qt0(e.wt0), this.InitGoalData(), this.FWp(), this.RefreshCurrentScore(),
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyChallengeRefresh)
     }
     InitGoalData() {
         if (0 === this.OWp.size || this.Wb0 !== this.$b0) {
@@ -58,7 +63,8 @@ class WeeklyChallengeModel extends ModelBase_1.ModelBase {
             var e = ConfigManager_1.ConfigManager.WeeklyChallengeConfig?.GetAllScoreRewardTasks();
             if (e && 0 !== e.length) {
                 for (const r of e) {
-                    var t = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeRewardPreviewRewardList(r.DropId, this.$b0),
+                    var t = ConfigManager_1.ConfigManager.ExchangeRewardConfig
+                        .GetExchangeRewardPreviewRewardList(r.DropId, this.$b0),
                         t = {
                             Id: r.Id,
                             Goal: r.Score,
@@ -111,7 +117,8 @@ class WeeklyChallengeModel extends ModelBase_1.ModelBase {
         }
     }
     GetRewardById(e) {
-        return this.OWp.get(e)?.Rewards ?? []
+        return this.OWp.get(e)
+            ?.Rewards ?? []
     }
     Lyp() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("WeeklyChallengeScoreId")
@@ -121,9 +128,10 @@ class WeeklyChallengeModel extends ModelBase_1.ModelBase {
     }
     RefreshCurrentScore() {
         var e = this.Lyp();
-        e <= 0 || (this.HFe = ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(e) ?? 0, this.OWp.forEach(e => {
-            e.Achieved || (e.State = this.GetGoalState(e.Goal, !1))
-        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyChallengeScoreChanged))
+        e <= 0 || (this.HFe = ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(e) ?? 0, this
+            .OWp.forEach(e => {
+                e.Achieved || (e.State = this.GetGoalState(e.Goal, !1))
+            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyChallengeScoreChanged))
     }
     OnScoreTasksClaimed(e) {
         for (const r of e) {

@@ -11,9 +11,10 @@ const UE = require("ue"),
     HonamiStorySettleItem_1 = require("./HonamiStorySettleItem");
 class HonamiStorySettleSuccessView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.sGe = () => new HonamiStorySettleItem_1.HonamiStorySettleItem, this.Htu = () => {
-            HonamiStoryController_1.HonamiStoryController.LeaveHonamiDungeon()
-        }
+        super(...arguments), this.xqe = void 0, this.sGe = () => new HonamiStorySettleItem_1
+            .HonamiStorySettleItem, this.Htu = () => {
+                HonamiStoryController_1.HonamiStoryController.LeaveHonamiDungeon()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,7 +31,9 @@ class HonamiStorySettleSuccessView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e = this.OpenParam;
-        e && (this.xqe?.RefreshByData(e.DisplayItems, void 0, !0), this.GetText(1).SetText(e.TotalReward.toString()), this.GetItem(2).SetUIActive(e.IsNewRecord), this.Qjm())
+        e && (this.xqe?.RefreshByData(e.DisplayItems, void 0, !0), this.GetText(1)
+            .SetText(e.TotalReward.toString()), this.GetItem(2)
+            .SetUIActive(e.IsNewRecord), this.Qjm())
     }
     Qjm() {
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetRandomDialogData(2);

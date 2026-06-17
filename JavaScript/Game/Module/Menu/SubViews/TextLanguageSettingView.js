@@ -19,7 +19,8 @@ class TextLanguageSettingView extends LanguageSettingViewBase_1.LanguageSettingV
 exports.TextLanguageSettingView = TextLanguageSettingView;
 class TextLanguageToggle extends LanguageSettingViewBase_1.LanguageToggleBase {
     OnStart() {
-        super.OnStart(), this.GetText(2).SetUIActive(!1)
+        super.OnStart(), this.GetText(2)
+            .SetUIActive(!1)
     }
     SetSpriteActive(e) {}
 }

@@ -30,7 +30,15 @@ class SurvivorsTalentTreeSkillNodeItem extends UiPanelBase_1.UiPanelBase {
     }
     async RefreshNodeAsyncByData(e) {
         var s, i, t, a, r;
-        e && (this.cVd = e, s = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetTalentTreeNode(e.NodeId), i = 1 === (t = e.Status), t = 0 === t, a = (r = ModelManager_1.ModelManager.SurvivorsRogueModel.ActivityData).IsEnoughUpgradeNode(e), r = r.IsPreNodeUpgraded(e), e = [this.SetSpriteAsync(s.Icon, this.GetSprite(1), !1), this.SetSpriteAsync(s.Icon, this.GetSprite(3), !1)], await Promise.all(e), this.GetItem(0).SetUIActive(i), this.GetItem(2).SetUIActive(!i), this.GetItem(5).SetUIActive(t && a && r))
+        e && (this.cVd = e, s = ConfigManager_1.ConfigManager.SurvivorsRogueConfig.GetTalentTreeNode(e.NodeId),
+            i = 1 === (t = e.Status), t = 0 === t, a = (r = ModelManager_1.ModelManager.SurvivorsRogueModel
+                .ActivityData)
+            .IsEnoughUpgradeNode(e), r = r.IsPreNodeUpgraded(e), e = [this.SetSpriteAsync(s.Icon, this
+                .GetSprite(1), !1), this.SetSpriteAsync(s.Icon, this.GetSprite(3), !1)], await Promise.all(
+                e), this.GetItem(0)
+            .SetUIActive(i), this.GetItem(2)
+            .SetUIActive(!i), this.GetItem(5)
+            .SetUIActive(t && a && r))
     }
     async RefreshNodeAsync() {
         await this.RefreshNodeAsyncByData(this.cVd)

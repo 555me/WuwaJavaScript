@@ -11,10 +11,13 @@ class FailureConditionSequentialState {
         return this.bb_pos = t, this.bb = e, this
     }
     static getRootAsFailureConditionSequentialState(t, e) {
-        return (e || new FailureConditionSequentialState).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new FailureConditionSequentialState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsFailureConditionSequentialState(t, e) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e || new FailureConditionSequentialState).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (e ||
+                new FailureConditionSequentialState)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var e = this.bb.__offset(this.bb_pos, 4);
@@ -30,7 +33,9 @@ class FailureConditionSequentialState {
     }
     orderArray() {
         var t = this.bb.__offset(this.bb_pos, 6);
-        return t ? new Int32Array(this.bb.bytes().buffer, this.bb.bytes().byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
+        return t ? new Int32Array(this.bb.bytes()
+            .buffer, this.bb.bytes()
+            .byteOffset + this.bb.__vector(this.bb_pos + t), this.bb.__vector_len(this.bb_pos + t)) : void 0
     }
     static startFailureConditionSequentialState(t) {
         t.startObject(2)
@@ -53,7 +58,9 @@ class FailureConditionSequentialState {
         return t.endObject()
     }
     static createFailureConditionSequentialState(t, e, i) {
-        return FailureConditionSequentialState.startFailureConditionSequentialState(t), FailureConditionSequentialState.addType(t, e), FailureConditionSequentialState.addOrder(t, i), FailureConditionSequentialState.endFailureConditionSequentialState(t)
+        return FailureConditionSequentialState.startFailureConditionSequentialState(t),
+            FailureConditionSequentialState.addType(t, e), FailureConditionSequentialState.addOrder(t, i),
+            FailureConditionSequentialState.endFailureConditionSequentialState(t)
     }
 }
 exports.FailureConditionSequentialState = FailureConditionSequentialState;

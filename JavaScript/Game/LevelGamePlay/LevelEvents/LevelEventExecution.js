@@ -10,11 +10,13 @@ class LevelEventExecution extends LevelGeneralBase_1.LevelEventBase {
         super(...arguments), this.E0 = 0
     }
     ExecuteNew(e, t) {
-        1 === t.Type && EntitySystem_1.EntitySystem.Get(t.EntityId)?.Valid ? (this.E0 = t.EntityId, this.MDe(), this.FinishExecute(!0)) : this.FinishExecute(!1)
+        1 === t.Type && EntitySystem_1.EntitySystem.Get(t.EntityId)
+            ?.Valid ? (this.E0 = t.EntityId, this.MDe(), this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
     MDe() {
         var e = EntitySystem_1.EntitySystem.Get(this.E0);
-        e && ((e = e.GetComponent(95)) ? e.StartExecution() : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find ExecutionComponent"))
+        e && ((e = e.GetComponent(95)) ? e.StartExecution() : Log_1.Log.CheckError() && Log_1.Log.Error(
+            "Battle", 4, "Can not find ExecutionComponent"))
     }
     OnReset() {
         this.E0 = 0

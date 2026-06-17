@@ -15,10 +15,12 @@ class PopupComponentDescription extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e, i)
     }
     SetDescriptionByText(e) {
-        this.GetText(1).SetText(e)
+        this.GetText(1)
+            .SetText(e)
     }
     SetDescriptionVisible(e) {
-        this.GetText(1).SetUIActive(e)
+        this.GetText(1)
+            .SetUIActive(e)
     }
 }
 exports.PopupComponentDescription = PopupComponentDescription;

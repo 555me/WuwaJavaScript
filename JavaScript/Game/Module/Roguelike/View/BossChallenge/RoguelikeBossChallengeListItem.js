@@ -21,7 +21,8 @@ class RoguelikeBossChallengeListItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.ng0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.oof, this.GetItem(2).GetOwner())
+        this.ng0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.oof, this.GetItem(2)
+            .GetOwner())
     }
     RefreshBossList(e, s) {
         this.ng0?.RefreshByData(e, () => {

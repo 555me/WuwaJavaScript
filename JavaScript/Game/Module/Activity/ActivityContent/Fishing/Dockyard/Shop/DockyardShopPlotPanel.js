@@ -22,7 +22,8 @@ class DockyardShopPlotPanel extends UiPanelBase_1.UiPanelBase {
     }
     Xh_() {
         var e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingNpcPerform(this.Kh_);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Content)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this
+            .GetText(1), e.Content)
     }
     Yh_(e) {
         var i, t = ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(this.EntityId),
@@ -36,7 +37,8 @@ class DockyardShopPlotPanel extends UiPanelBase_1.UiPanelBase {
     }
     zh_() {
         var e = Time_1.Time.ServerTimeStamp;
-        e - this.$h_ < COOLDOWN_TIME || (this.$h_ = e, e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingNpcPerform(this.Kh_), this.Yh_(e.MontagePath), this.XZi(e.AudioEvent))
+        e - this.$h_ < COOLDOWN_TIME || (this.$h_ = e, e = ConfigManager_1.ConfigManager.FishingConfig
+            .GetFishingNpcPerform(this.Kh_), this.Yh_(e.MontagePath), this.XZi(e.AudioEvent))
     }
     bl() {
         this.Xh_(), this.zh_()

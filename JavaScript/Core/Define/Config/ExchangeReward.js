@@ -22,43 +22,54 @@ class ExchangeReward {
         return GameUtils_1.GameUtils.ConvertToMap(this.costLength(), this.costKey, this.costValue, this)
     }
     costKey(t) {
-        return this.cost(t)?.key()
+        return this.cost(t)
+            ?.key()
     }
     costValue(t) {
-        return this.cost(t)?.value()
+        return this.cost(t)
+            ?.value()
     }
     get RewardId() {
         return GameUtils_1.GameUtils.ConvertToMap(this.rewardidLength(), this.rewardidKey, this.rewardidValue, this)
     }
     rewardidKey(t) {
-        return this.rewardid(t)?.key()
+        return this.rewardid(t)
+            ?.key()
     }
     rewardidValue(t) {
-        return this.rewardid(t)?.value()
+        return this.rewardid(t)
+            ?.value()
     }
     get RewardIdCalabash() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewardidcalabashLength(), this.rewardidcalabashKey, this.rewardidcalabashValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewardidcalabashLength(), this.rewardidcalabashKey, this
+            .rewardidcalabashValue, this)
     }
     rewardidcalabashKey(t) {
-        return this.rewardidcalabash(t)?.key()
+        return this.rewardidcalabash(t)
+            ?.key()
     }
     rewardidcalabashValue(t) {
-        return this.rewardidcalabash(t)?.value()
+        return this.rewardidcalabash(t)
+            ?.value()
     }
     get PreviewReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.previewrewardLength(), this.previewrewardKey, this.previewrewardValue, this)
+        return GameUtils_1.GameUtils.ConvertToMap(this.previewrewardLength(), this.previewrewardKey, this
+            .previewrewardValue, this)
     }
     previewrewardKey(t) {
-        return this.previewreward(t)?.key()
+        return this.previewreward(t)
+            ?.key()
     }
     previewrewardValue(t) {
-        return this.previewreward(t)?.value()
+        return this.previewreward(t)
+            ?.value()
     }
     __init(t, r) {
         return this.z7 = t, this.J7 = r, this
     }
     static getRootAsExchangeReward(t, r) {
-        return (r || new ExchangeReward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (r || new ExchangeReward)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -77,7 +88,8 @@ class ExchangeReward {
     }
     cost(t, r) {
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (r || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     costLength() {
         var t = this.J7.__offset(this.z7, 10);
@@ -88,7 +100,8 @@ class ExchangeReward {
     }
     rewardid(t, r) {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (r || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     rewardidLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -99,7 +112,8 @@ class ExchangeReward {
     }
     rewardidcalabash(t, r) {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (r || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new DicIntInt_1.DicIntInt)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     rewardidcalabashLength() {
         var t = this.J7.__offset(this.z7, 14);
@@ -110,7 +124,8 @@ class ExchangeReward {
     }
     previewreward(t, r) {
         var i = this.J7.__offset(this.z7, 16);
-        return i ? (r || new DicIntIntIntMap_1.DicIntIntIntMap).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (r || new DicIntIntIntMap_1.DicIntIntIntMap)
+            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     previewrewardLength() {
         var t = this.J7.__offset(this.z7, 16);

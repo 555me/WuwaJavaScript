@@ -26,7 +26,9 @@ class SheriffReportRecordItem extends UiTabViewBase_1.UiTabViewBase {
             i = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(i.SheriffAnomalyId),
             r = ConfigManager_1.ConfigManager.SheriffConfig.GetEndingConfigById(i.EndingId),
             e = PublicUtil_1.PublicUtil.GetConfigTextByKey(e.Name),
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Sheriff_EventProgress_18", e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.Context), this.SetTextureByPath(r.Icon, this.GetTexture(0)), TimeUtil_1.TimeUtil.GetDataFromTimeStamp(i.EndingTime));
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Sheriff_EventProgress_18", e), LguiUtil_1
+                .LguiUtil.SetLocalTextNew(this.GetText(3), r.Context), this.SetTextureByPath(r.Icon, this
+                    .GetTexture(0)), TimeUtil_1.TimeUtil.GetDataFromTimeStamp(i.EndingTime));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Sheriff_EventProgress_20", e.Year, e.Month, e.Day)
     }
 }

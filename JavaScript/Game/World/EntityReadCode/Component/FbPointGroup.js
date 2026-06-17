@@ -14,7 +14,9 @@ class FbPointGroup {
     }
     get GroupConfig() {
         var t, r;
-        return !this.G9h && (this.G9h = !0, t = this.FbDataInternal.groupConfigType(), r = UnionPointGroupHelper_1.UnionPointGroupHelper.GetUnionPointGroupObject(t)) && (this.O9h = UnionPointGroupHelper_1.UnionPointGroupHelper.ReadUnionPointGroup(t, this.FbDataInternal.groupConfig(r))), this.O9h
+        return !this.G9h && (this.G9h = !0, t = this.FbDataInternal.groupConfigType(), r = UnionPointGroupHelper_1
+            .UnionPointGroupHelper.GetUnionPointGroupObject(t)) && (this.O9h = UnionPointGroupHelper_1
+            .UnionPointGroupHelper.ReadUnionPointGroup(t, this.FbDataInternal.groupConfig(r))), this.O9h
     }
     get Points() {
         if (!this.NEh) {

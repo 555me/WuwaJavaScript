@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbColorChangeStrategyOfRGB = void 0;
 class FbColorChangeStrategyOfRGB {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.D5h = !1, this.B5h = void 0, this.q5h = !1, this.k5h = void 0, this.G5h = !1, this.O5h = void 0
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.D5h = !1, this.B5h = void 0, this.q5h = !1,
+            this.k5h = void 0, this.G5h = !1, this.O5h = void 0
     }
     static Create(t) {
         if (t) return new FbColorChangeStrategyOfRGB(t)

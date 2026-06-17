@@ -7,9 +7,10 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer");
 class GolemHackingCodeKeyBarItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnAnimEndCallback = void 0, this.SequencePlayer = void 0, this.CurState = 0, this.yct = () => {
-            this.OnAnimEndCallback && this.OnAnimEndCallback()
-        }
+        super(...arguments), this.OnAnimEndCallback = void 0, this.SequencePlayer = void 0, this.CurState = 0,
+            this.yct = () => {
+                this.OnAnimEndCallback && this.OnAnimEndCallback()
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -18,10 +19,17 @@ class GolemHackingCodeKeyBarItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.SequencePlayer.BindSequenceCloseEvent(this.yct)
+        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this
+            .SequencePlayer.BindSequenceCloseEvent(this.yct)
     }
     Refresh(e, s, t) {
-        this.SequencePlayer?.IsPlayingSequence("Success") && this.SequencePlayer?.StopSequenceByKey("Success"), this.SequencePlayer?.IsPlayingSequence("Fail") && this.SequencePlayer?.StopSequenceByKey("Fail"), this.GetSprite(0)?.SetUIActive(1 === e), this.GetSprite(1)?.SetUIActive(2 === e), this.CurState !== e && 0 === this.CurState ? this.SequencePlayer?.PlayOrReplaySequenceByName(1 === e ? "Success" : "Fail") : 0 !== e && this.yct(), this.CurState = e
+        this.SequencePlayer?.IsPlayingSequence("Success") && this.SequencePlayer?.StopSequenceByKey("Success"),
+            this.SequencePlayer?.IsPlayingSequence("Fail") && this.SequencePlayer?.StopSequenceByKey("Fail"),
+            this.GetSprite(0)
+            ?.SetUIActive(1 === e), this.GetSprite(1)
+            ?.SetUIActive(2 === e), this.CurState !== e && 0 === this.CurState ? this.SequencePlayer
+            ?.PlayOrReplaySequenceByName(1 === e ? "Success" : "Fail") : 0 !== e && this.yct(), this.CurState =
+            e
     }
 }
 exports.GolemHackingCodeKeyBarItem = GolemHackingCodeKeyBarItem;

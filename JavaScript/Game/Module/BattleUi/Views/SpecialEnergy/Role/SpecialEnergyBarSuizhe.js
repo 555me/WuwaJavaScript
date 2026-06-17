@@ -24,14 +24,21 @@ class SpecialEnergyBarSuizhe extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         t.push(this.InitBarItem()), await Promise.all(t)
     }
     async InitBarItem() {
-        this.L0C = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.L0C.InitData(this.RoleData, this.Config), this.L0C.ForceHideBottomLine = !0, await this.L0C.InitByActorAsync(this.GetItem(2).GetOwner()), this.b0C = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.b0C.InitData(this.RoleData, this.Config), this.b0C.ForceHideBottomLine = !0, await this.b0C.InitByActorAsync(this.GetItem(3).GetOwner())
+        this.L0C = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.L0C.InitData(this.RoleData, this
+            .Config), this.L0C.ForceHideBottomLine = !0, await this.L0C.InitByActorAsync(this.GetItem(2)
+            .GetOwner()), this.b0C = new SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, this.b0C.InitData(this
+            .RoleData, this.Config), this.b0C.ForceHideBottomLine = !0, await this.b0C.InitByActorAsync(this
+            .GetItem(3)
+            .GetOwner())
     }
     OnStart() {
         var t = this.TagComponent.HasTag(1790408286) ? 1 : 0;
         this.Owt(t)
     }
     Owt(t) {
-        this.GetItem(1).SetUIActive(1 === t), this.L0C.SetUiActive(0 === t), this.b0C.SetUiActive(1 === t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "燧者能量条 改变状态", ["new", t])
+        this.GetItem(1)
+            .SetUIActive(1 === t), this.L0C.SetUiActive(0 === t), this.b0C.SetUiActive(1 === t), Log_1.Log
+            .CheckDebug() && Log_1.Log.Debug("Battle", 96, "燧者能量条 改变状态", ["new", t])
     }
     Tick(t) {
         super.Tick(t), this.L0C?.Tick(t), this.b0C?.Tick(t)

@@ -9,15 +9,18 @@ const UE = require("ue"),
     RewardSmallItemGrid_1 = require("./RewardSmallItemGrid");
 class RewardItemList extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.wqe = void 0, this.kGe = void 0, this.OFt = void 0, this.vSg = void 0, this.d2t = () => {
-            return this.Pfi()
-        }, this.wYt = e => {
-            this.OFt?.SetSelected(!1, !0), this.OFt = e.MediumItemGrid;
-            var e = e.Data,
-                r = e.ConfigId,
-                e = e.UniqueId;
-            void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, r) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(r, this.vSg)
-        }
+        super(...arguments), this.wqe = void 0, this.kGe = void 0, this.OFt = void 0, this.vSg = void 0, this
+            .d2t = () => {
+                return this.Pfi()
+            }, this.wYt = e => {
+                this.OFt?.SetSelected(!1, !0), this.OFt = e.MediumItemGrid;
+                var e = e.Data,
+                    r = e.ConfigId,
+                    e = e.UniqueId;
+                void 0 !== e && 0 < e ? ControllerHolder_1.ControllerHolder.ItemController
+                    .OpenItemTipsByItemUid(e, r) : ControllerHolder_1.ControllerHolder.ItemController
+                    .OpenItemTipsByItemId(r, this.vSg)
+            }
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -27,7 +30,8 @@ class RewardItemList extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = []
     }
     OnStart() {
-        this.wqe = this.GetItem(1), this.wqe.SetUIActive(!1), this.kGe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.d2t)
+        this.wqe = this.GetItem(1), this.wqe.SetUIActive(!1), this.kGe = new GenericScrollViewNew_1
+            .GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.d2t)
     }
     OnBeforeDestroy() {
         this.OFt = void 0, this.kGe = void 0
@@ -36,7 +40,8 @@ class RewardItemList extends UiPanelBase_1.UiPanelBase {
         e.sort((e, r) => {
             var i = e.GetDropItemType(),
                 t = r.GetDropItemType();
-            return i !== t ? t - i : (t = e.GetTypeSortIndex()) !== (i = r.GetTypeSortIndex()) ? i - t : (i = e.GetQualityId()) !== (t = r.GetQualityId()) ? t - i : e.ConfigId - r.ConfigId
+            return i !== t ? t - i : (t = e.GetTypeSortIndex()) !== (i = r.GetTypeSortIndex()) ? i - t :
+                (i = e.GetQualityId()) !== (t = r.GetQualityId()) ? t - i : e.ConfigId - r.ConfigId
         }), this.kGe.RefreshByData(e), this.vSg = r
     }
     Pfi() {

@@ -17,13 +17,16 @@ class VisionDestroyFilterLogic {
                 if (!i && !r[e].IfPercentage) return r[e].Value
             } return 0
     }
-}(exports.VisionDestroyFilterLogic = VisionDestroyFilterLogic).GetPhantomRarity = e => {
-    return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(e.GetConfigId()).PhantomItem.Rarity
+}(exports.VisionDestroyFilterLogic = VisionDestroyFilterLogic)
+.GetPhantomRarity = e => {
+    return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(e.GetConfigId())
+        .PhantomItem.Rarity
 }, VisionDestroyFilterLogic.GetPhantomCost = e => {
     e = ModelManager_1.ModelManager.PhantomBattleModel?.GetPhantomDataBase(e.GetUniqueId());
     return PhantomBattleConfig_1.COSTLIST.indexOf(e.GetCost())
 }, VisionDestroyFilterLogic.GetPhantomQuality = e => {
-    return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(e.GetConfigId()).PhantomItem.QualityId
+    return ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomInstanceByItemId(e.GetConfigId())
+        .PhantomItem.QualityId
 }, VisionDestroyFilterLogic.GetVisionDestroyFetterGroup = e => {
     e = ModelManager_1.ModelManager.PhantomBattleModel?.GetPhantomDataBase(e.GetUniqueId());
     return e ? e.GetFetterGroupId() : 0
@@ -35,12 +38,19 @@ class VisionDestroyFilterLogic {
         let e = 0;
         if (M >= COSTATTRIBUTEID) {
             var t = o?.GetMainPropArray(),
-                l = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetVisionMainPercentageAttributeSortArray().includes(M),
+                l = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetVisionMainPercentageAttributeSortArray()
+                .includes(M),
                 s = ModelManager_1.ModelManager.PhantomBattleModel.GetMainAttributeKey(M),
                 g = ModelManager_1.ModelManager.PhantomBattleModel.GetMainAttributeCost(M);
             if (o.GetCost() !== g) continue;
             e = VisionDestroyFilterLogic.oDt(t, s, l)
-        } else e = M >= SUBATTRIBUTEID ? (g = o?.GetSubPropArray(), t = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetVisionSubPercentageAttributeSortArray().includes(M), s = ModelManager_1.ModelManager.PhantomBattleModel.GetSubAttributeKey(M), VisionDestroyFilterLogic.oDt(g, s, t)) : (l = o?.GetMainPropArray(), a = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetVisionMainPercentageAttributeSortArray().includes(M), i = ModelManager_1.ModelManager.PhantomBattleModel.GetMainAttributeKey(M), VisionDestroyFilterLogic.oDt(l, i, a));
+        } else e = M >= SUBATTRIBUTEID ? (g = o?.GetSubPropArray(), t = ConfigManager_1.ConfigManager
+            .PhantomBattleConfig?.GetVisionSubPercentageAttributeSortArray()
+            .includes(M), s = ModelManager_1.ModelManager.PhantomBattleModel.GetSubAttributeKey(M),
+            VisionDestroyFilterLogic.oDt(g, s, t)) : (l = o?.GetMainPropArray(), a = ConfigManager_1
+            .ConfigManager.PhantomBattleConfig?.GetVisionMainPercentageAttributeSortArray()
+            .includes(M), i = ModelManager_1.ModelManager.PhantomBattleModel.GetMainAttributeKey(M),
+            VisionDestroyFilterLogic.oDt(l, i, a));
         if (0 < e) {
             n = !0;
             break
@@ -49,6 +59,7 @@ class VisionDestroyFilterLogic {
     return n ? r : [0]
 }, VisionDestroyFilterLogic.GetPhantomDeprecate = e => {
     e = ModelManager_1.ModelManager.PhantomBattleModel?.GetPhantomDataBase(e.GetUniqueId());
-    return e?.GetIsLock() ? CalabashDefine_1.VISION_RECOVERT_FILTER_LOCK : e?.GetIsDeprecated() ? CalabashDefine_1.VISION_RECOVERT_FILTER_DEPERCATE : CalabashDefine_1.VISION_RECOVERT_FILTER_UNDEPERCATE
+    return e?.GetIsLock() ? CalabashDefine_1.VISION_RECOVERT_FILTER_LOCK : e?.GetIsDeprecated() ? CalabashDefine_1
+        .VISION_RECOVERT_FILTER_DEPERCATE : CalabashDefine_1.VISION_RECOVERT_FILTER_UNDEPERCATE
 };
 //# sourceMappingURL=VisionDestroyFilterLogic.js.map

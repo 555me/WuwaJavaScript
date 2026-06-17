@@ -35,7 +35,8 @@ class RoleModelLoadingItem extends UiPanelBase_1.UiPanelBase {
         }, 300) : (this._1o(), this.l1o()))
     }
     SetIconPosition(e) {
-        this.GetItem(0)?.SetAnchorOffset(e)
+        this.GetItem(0)
+            ?.SetAnchorOffset(e)
     }
 }
 exports.RoleModelLoadingItem = RoleModelLoadingItem;

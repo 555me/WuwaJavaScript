@@ -28,11 +28,16 @@ class InstanceMatchingConfirm extends UiViewBase_1.UiViewBase {
                     this.CloseMe()
             }
         }, this.TDe = () => {
-            2 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState() && void 0 !== this.j3 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.j3), this.j3 = void 0) : LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "MatchingCoolDown", TimeUtil_1.TimeUtil.GetCoolDown(this.r_i--))
+            2 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState() && void 0 !==
+                this.j3 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.j3), this.j3 = void 0) : LguiUtil_1
+                .LguiUtil.SetLocalText(this.GetText(0), "MatchingCoolDown", TimeUtil_1.TimeUtil.GetCoolDown(
+                    this.r_i--))
         }, this.n_i = () => {
-            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.MatchConfirmRequest(!1), ModelManager_1.ModelManager.InstanceDungeonModel.ResetData()
+            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.MatchConfirmRequest(!1),
+                ModelManager_1.ModelManager.InstanceDungeonModel.ResetData()
         }, this.L1i = () => {
-            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.MatchConfirmRequest(!0), this.ShowWaitState()
+            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.MatchConfirmRequest(!0),
+                this.ShowWaitState()
         }
     }
     OnRegisterComponent() {
@@ -48,9 +53,14 @@ class InstanceMatchingConfirm extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.ShowConfirmState(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId()).MapName)), this.ChildPopView?.PopItem?.SetMaskResponsibleState(!1), this.ChildPopView?.PopItem?.OverrideBackBtnCallBack(() => {
-            InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.MatchConfirmRequest(!1), ModelManager_1.ModelManager.InstanceDungeonModel.ResetData(), this.CloseMe()
-        })
+        this.ShowConfirmState(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(ConfigManager_1.ConfigManager
+                .InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.InstanceDungeonEntranceModel
+                    .GetMatchingId())
+                .MapName)), this.ChildPopView?.PopItem?.SetMaskResponsibleState(!1), this.ChildPopView?.PopItem
+            ?.OverrideBackBtnCallBack(() => {
+                InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.MatchConfirmRequest(!
+                    1), ModelManager_1.ModelManager.InstanceDungeonModel.ResetData(), this.CloseMe()
+            })
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMatchingChange, this.$Ye)
@@ -62,10 +72,27 @@ class InstanceMatchingConfirm extends UiViewBase_1.UiViewBase {
         void 0 !== this.j3 && TimerSystem_1.GameplayTimerSystem.Remove(this.j3), this.j3 = void 0, this.r_i = 0
     }
     ShowConfirmState(e) {
-        this.r_i = CommonParamById_1.configCommonParamById.GetIntConfig("match_confirm_time_out_seconds"), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "MatchingCoolDown", (this.r_i--).toString()), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "MatchingContext", e), this.GetText(0)?.SetUIActive(!0), this.GetButton(2).GetRootComponent().SetUIActive(!0), this.GetButton(3).GetRootComponent().SetUIActive(!0), this.GetItem(4).SetUIActive(!1), void 0 !== this.j3 && (TimerSystem_1.GameplayTimerSystem.Remove(this.j3), this.j3 = void 0), this.j3 = TimerSystem_1.GameplayTimerSystem.Forever(this.TDe, ONE_SECONDS)
+        this.r_i = CommonParamById_1.configCommonParamById.GetIntConfig("match_confirm_time_out_seconds"),
+            LguiUtil_1.LguiUtil.SetLocalText(this.GetText(0), "MatchingCoolDown", (this.r_i--)
+                .toString()), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "MatchingContext", e), this
+            .GetText(0)
+            ?.SetUIActive(!0), this.GetButton(2)
+            .GetRootComponent()
+            .SetUIActive(!0), this.GetButton(3)
+            .GetRootComponent()
+            .SetUIActive(!0), this.GetItem(4)
+            .SetUIActive(!1), void 0 !== this.j3 && (TimerSystem_1.GameplayTimerSystem.Remove(this.j3), this
+                .j3 = void 0), this.j3 = TimerSystem_1.GameplayTimerSystem.Forever(this.TDe, ONE_SECONDS)
     }
     ShowWaitState() {
-        this.GetText(0)?.SetUIActive(!1), this.GetButton(2).GetRootComponent().SetUIActive(!1), this.GetButton(3).GetRootComponent().SetUIActive(!1), this.GetItem(4).SetUIActive(!0), this.ChildPopView?.PopItem.SetMaskResponsibleState(!1), this.ChildPopView?.PopItem.SetBackBtnShowState(!1)
+        this.GetText(0)
+            ?.SetUIActive(!1), this.GetButton(2)
+            .GetRootComponent()
+            .SetUIActive(!1), this.GetButton(3)
+            .GetRootComponent()
+            .SetUIActive(!1), this.GetItem(4)
+            .SetUIActive(!0), this.ChildPopView?.PopItem.SetMaskResponsibleState(!1), this.ChildPopView?.PopItem
+            .SetBackBtnShowState(!1)
     }
 }
 exports.InstanceMatchingConfirm = InstanceMatchingConfirm;

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbSetPlayerMoveControl = void 0;
 class FbSetPlayerMoveControl {
     constructor(t) {
-        this.FbDataInternal = t, this.e0h = !1, this.t0h = 0, this.i0h = !1, this.r0h = 0, this.o0h = !1, this.n0h = 0, this.s0h = !1, this.a0h = 0
+        this.FbDataInternal = t, this.e0h = !1, this.t0h = 0, this.i0h = !1, this.r0h = 0, this.o0h = !1, this.n0h =
+            0, this.s0h = !1, this.a0h = 0
     }
     static Create(t) {
         if (t) return new FbSetPlayerMoveControl(t)

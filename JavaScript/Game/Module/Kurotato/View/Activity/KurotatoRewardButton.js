@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.KurotatoLimitTimeRewardButton = exports.KurotatoNormalRewardButton = exports.KurotatoRewardButton = void 0;
+        value: !0
+    }), exports.KurotatoLimitTimeRewardButton = exports.KurotatoNormalRewardButton = exports.KurotatoRewardButton =
+    void 0;
 const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     RedDotController_1 = require("../../../../RedDot/RedDotController");
@@ -24,13 +25,16 @@ class KurotatoRewardButton extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetLimitTimeTextShow(t) {
-        this.GetItem(5).SetUIActive(t)
+        this.GetItem(5)
+            .SetUIActive(t)
     }
     SetLimitTimeText(t) {
-        this.GetText(4).SetText(t)
+        this.GetText(4)
+            .SetText(t)
     }
     SetProgressNumText(t, e) {
-        this.GetText(1).SetText(t + "/" + e)
+        this.GetText(1)
+            .SetText(t + "/" + e)
     }
     SetRedDotShow(t) {
         var e = this.GetItem(2);

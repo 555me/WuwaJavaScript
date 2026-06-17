@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FloroRanchStateBase = void 0;
 class FloroRanchStateBase {
     constructor(t) {
-        this.IsActive = !1, this.AutoExitAfterEnter = !1, this.IsForceExit = !1, this.StageFsm = void 0, this.StageFsm = t
+        this.IsActive = !1, this.AutoExitAfterEnter = !1, this.IsForceExit = !1, this.StageFsm = void 0, this
+            .StageFsm = t
     }
     Create() {
         this.OnCreate()

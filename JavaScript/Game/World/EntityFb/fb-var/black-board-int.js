@@ -11,10 +11,12 @@ class BlackBoardInt {
         return this.bb_pos = t, this.bb = a, this
     }
     static getRootAsBlackBoardInt(t, a) {
-        return (a || new BlackBoardInt).__init(t.readInt32(t.position()) + t.position(), t)
+        return (a || new BlackBoardInt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     static getSizePrefixedRootAsBlackBoardInt(t, a) {
-        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BlackBoardInt).__init(t.readInt32(t.position()) + t.position(), t)
+        return t.setPosition(t.position() + flatbuffers.SIZE_PREFIX_LENGTH), (a || new BlackBoardInt)
+            .__init(t.readInt32(t.position()) + t.position(), t)
     }
     type(t) {
         var a = this.bb.__offset(this.bb_pos, 4);
@@ -44,7 +46,8 @@ class BlackBoardInt {
         return t.endObject()
     }
     static createBlackBoardInt(t, a, r, s) {
-        return BlackBoardInt.startBlackBoardInt(t), BlackBoardInt.addType(t, a), BlackBoardInt.addKey(t, r), BlackBoardInt.addValue(t, s), BlackBoardInt.endBlackBoardInt(t)
+        return BlackBoardInt.startBlackBoardInt(t), BlackBoardInt.addType(t, a), BlackBoardInt.addKey(t, r),
+            BlackBoardInt.addValue(t, s), BlackBoardInt.endBlackBoardInt(t)
     }
 }
 exports.BlackBoardInt = BlackBoardInt;

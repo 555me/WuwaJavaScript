@@ -14,7 +14,8 @@ class FbGravityDirectionVectorInfo {
         return this.u_h || (this.u_h = !0, this.f8o = this.FbDataInternal.type()), this.f8o
     }
     get Direction() {
-        return this.tdh || (this.tdh = !0, this.idh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal.direction())), this.idh
+        return this.tdh || (this.tdh = !0, this.idh = FbVectorInfo_1.FbVectorInfo.Create(this.FbDataInternal
+            .direction())), this.idh
     }
 }
 exports.FbGravityDirectionVectorInfo = FbGravityDirectionVectorInfo;

@@ -13,7 +13,8 @@ class BuildingAttributeItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(t, i, e) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.TextId), this.GetText(1)?.SetText(t.ValueText)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.TextId), this.GetText(1)
+            ?.SetText(t.ValueText)
     }
 }
 exports.BuildingAttributeItem = BuildingAttributeItem;

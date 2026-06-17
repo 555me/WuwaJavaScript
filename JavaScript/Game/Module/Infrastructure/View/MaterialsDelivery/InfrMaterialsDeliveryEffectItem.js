@@ -11,7 +11,8 @@ class InfrMaterialsDeliveryEffectItem extends GridProxyAbstract_1.GridProxyAbstr
         ]
     }
     Refresh(e, r, t) {
-        this.GetText(0).SetText(e)
+        this.GetText(0)
+            .SetText(e)
     }
 }
 exports.InfrMaterialsDeliveryEffectItem = InfrMaterialsDeliveryEffectItem;

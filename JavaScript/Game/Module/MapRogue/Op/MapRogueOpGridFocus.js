@@ -8,7 +8,8 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     MapRogueOp_1 = require("./MapRogueOp");
 class MapRogueOpGridFocus extends MapRogueOp_1.MapRogueOp {
     constructor() {
-        super(...arguments), this.wk1 = ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig().FocusTime, this.StepSize = 1, this.ExecuteInMapView = !0, this.ExecuteAfterMapViewShow = !0
+        super(...arguments), this.wk1 = ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig()
+            .FocusTime, this.StepSize = 1, this.ExecuteInMapView = !0, this.ExecuteAfterMapViewShow = !0
     }
     ToString() {
         return `[GridFocus] IncId:${this.IncId} GridId:` + this.Data.i41?.UEc
@@ -18,9 +19,10 @@ class MapRogueOpGridFocus extends MapRogueOp_1.MapRogueOp {
     }
     OnExecute(e) {
         var s = this.Data.i41;
-        s && (e.SetInteractAvailable(4, !1), this.P41(e, s.UEc, s.$B1, s.jEc, s.WB1).then(() => {
-            e.SetInteractAvailable(4, !0), this.Execute(e)
-        }))
+        s && (e.SetInteractAvailable(4, !1), this.P41(e, s.UEc, s.$B1, s.jEc, s.WB1)
+            .then(() => {
+                e.SetInteractAvailable(4, !0), this.Execute(e)
+            }))
     }
     async P41(e, s, t, i, r) {
         e.FocusOnGrid(s);

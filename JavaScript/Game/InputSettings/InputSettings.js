@@ -19,7 +19,8 @@ const puerts_1 = require("puerts"),
 class InputSettings {
     static Xfg(t, i, e, n, s, a) {
         let o = this.Yfg.pop();
-        return o ? InputActionKey_1.InputActionKey.Refresh(o, t, i, e, n, s, a) : o = InputActionKey_1.InputActionKey.New(t, i, e, n, s, a), o
+        return o ? InputActionKey_1.InputActionKey.Refresh(o, t, i, e, n, s, a) : o = InputActionKey_1
+            .InputActionKey.New(t, i, e, n, s, a), o
     }
     static zfg(t) {
         this.Yfg.push(t)
@@ -32,10 +33,12 @@ class InputSettings {
         this.Zfg.push(t)
     }
     static Initialize() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "初始化InputSettings"), LanguageKeyTransUtils_1.LanguageKeyTransUtils.Initialize(), this.CEe = UE.InputSettings.GetInputSettings(), this.Refresh()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "初始化InputSettings"), LanguageKeyTransUtils_1
+            .LanguageKeyTransUtils.Initialize(), this.CEe = UE.InputSettings.GetInputSettings(), this.Refresh()
     }
     static Clear() {
-        this.CEe = void 0, this.vEe = void 0, this.MEe = void 0, this.EEe = void 0, this.SEe.clear(), this.yEe.clear(), this.LEe.clear(), this.REe.clear(), this.IEe()
+        this.CEe = void 0, this.vEe = void 0, this.MEe = void 0, this.EEe = void 0, this.SEe.clear(), this.yEe
+            .clear(), this.LEe.clear(), this.REe.clear(), this.IEe()
     }
     static Refresh() {
         this.tra(), this.ira(), this.rra()
@@ -44,7 +47,8 @@ class InputSettings {
         var e = this.GetActionNames();
         for (let t = 0; t < e.Num(); t++) {
             var n = e.Get(t),
-                s = (this.MEe = (0, puerts_1.$ref)(void 0), this.CEe.GetActionMappingByName(n, this.MEe), (0, puerts_1.$unref)(this.MEe)),
+                s = (this.MEe = (0, puerts_1.$ref)(void 0), this.CEe.GetActionMappingByName(n, this.MEe), (0,
+                    puerts_1.$unref)(this.MEe)),
                 n = n.toString();
             if (Info_1.Info.IsPlayInEditor)
                 if (!ConfigManager_1.ConfigManager.InputSettingsConfig.GetActionMappingConfigByActionName(n)) {
@@ -58,7 +62,9 @@ class InputSettings {
                 this.TEe(r);
                 for (const p of InputBindingDefine_1.inputBindingTypesArray) {
                     let t = i.get(p);
-                    t || (t = new Map, i.set(p, t)), t.get(r)?.IsEqual(o) || (a = InputActionKey_1.InputActionKey.NewByInputActionKeyMapping(o), t.set(r, a))
+                    t || (t = new Map, i.set(p, t)), t.get(r)
+                        ?.IsEqual(o) || (a = InputActionKey_1.InputActionKey.NewByInputActionKeyMapping(o), t.set(r,
+                            a))
                 }
             }
             s.Empty()
@@ -82,21 +88,25 @@ class InputSettings {
                 this.TEe(r);
                 for (const p of InputBindingDefine_1.inputBindingTypesArray) {
                     let t = i.get(p);
-                    t || (t = new Map, i.set(p, t)), t.get(r)?.IsEqual(o) || (a = InputAxisKey_1.InputAxisKey.NewByInputAxisKeyMapping(o), t.set(r, a))
+                    t || (t = new Map, i.set(p, t)), t.get(r)
+                        ?.IsEqual(o) || (a = InputAxisKey_1.InputAxisKey.NewByInputAxisKeyMapping(o), t.set(r, a))
                 }
             }
             s.Empty()
         }
     }
     static RemoveCombinationActionMapping(t, e, n) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "删除组合Action按键映射", ["actionName", t], ["mainKeyName", e], ["secondaryKeyName", n]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "删除组合Action按键映射", ["actionName", t], [
+            "mainKeyName", e
+        ], ["secondaryKeyName", n]);
         t = this.LEe.get(t);
         if (t) {
             var s = t.get(e);
             if (s) {
                 let i = -1;
                 for (let t = 0; t < s.length; t++)
-                    if (s[t].GetSecondaryKey()?.GetKeyName() === n) {
+                    if (s[t].GetSecondaryKey()
+                        ?.GetKeyName() === n) {
                         i = t;
                         break
                     } 0 <= i && s?.splice(i, 1), s.length <= 0 && t.delete(e)
@@ -104,13 +114,16 @@ class InputSettings {
         }
     }
     static NewInputCombinationActionKey(t, i, e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "添加组合Action按键映射", ["actionName", t], ["mainKeyName", i], ["secondaryKeyName", e]), this.TEe(i), this.TEe(e);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "添加组合Action按键映射", ["actionName", t], [
+            "mainKeyName", i
+        ], ["secondaryKeyName", e]), this.TEe(i), this.TEe(e);
         e = InputCombinationActionKey_1.InputCombinationActionKey.New(t, i, e);
         let n = this.LEe.get(t);
         if (n) {
             let t = n.get(i);
             t ? t.push(e) : (t = [e], n.set(i, t))
-        } else(n = new Map).set(i, [e]), this.LEe.set(t, n)
+        } else(n = new Map)
+            .set(i, [e]), this.LEe.set(t, n)
     }
     static rra() {
         this.REe.clear();
@@ -128,14 +141,17 @@ class InputSettings {
         }
     }
     static RemoveCombinationAxisMapping(t, e, n) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "删除组合Axis按键映射", ["axisName", t], ["mainKeyName", e], ["secondaryKeyName", n]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "删除组合Axis按键映射", ["axisName", t], [
+            "mainKeyName", e
+        ], ["secondaryKeyName", n]);
         t = this.REe.get(t);
         if (t) {
             var s = t.get(e);
             if (s) {
                 let i = -1;
                 for (let t = 0; t < s.length; t++)
-                    if (s[t].GetSecondaryKey()?.GetKeyName() === n) {
+                    if (s[t].GetSecondaryKey()
+                        ?.GetKeyName() === n) {
                         i = t;
                         break
                     } 0 <= i && s?.splice(i, 1), s.length <= 0 && t.delete(e)
@@ -167,10 +183,12 @@ class InputSettings {
         return this.UEe.get(t)
     }
     static GetUeKey(t) {
-        return this.GetKey(t)?.ToUeKey()
+        return this.GetKey(t)
+            ?.ToUeKey()
     }
     static GetInputAnalogKeyState(t) {
-        return this.GetKey(t)?.GetInputAnalogKeyState()
+        return this.GetKey(t)
+            ?.GetInputAnalogKeyState()
     }
     static IsInputKeyDown(t) {
         t = this.GetKey(t);
@@ -196,7 +214,8 @@ class InputSettings {
         if (t) return t.GetKeyIconPath()
     }
     static SetActionMappingApplyInputSettings(t, i, e, n, s) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "设置Action按键映射", ["actionName", t], ["keys", i]), this.BWf(t, e, n), this.tgg(t, i, e, s)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "设置Action按键映射", ["actionName", t], ["keys",
+            i]), this.BWf(t, e, n), this.tgg(t, i, e, s)
     }
     static SetActionMapping(t, i, e, n) {
         if (this.CEe?.IsValid()) {
@@ -209,10 +228,15 @@ class InputSettings {
                 }
             }
             InputSettings.SetActionMappingApplyInputSettings(t, i, n, !0, !0)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "设置Action按键映射时，InputSetting不可用", ["actionName", t])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "设置Action按键映射时，InputSetting不可用", [
+            "actionName", t
+        ])
     }
     static AddActionMapping(t, i, e, n) {
-        this.CEe?.IsValid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "添加Action按键映射", ["actionName", t], ["key", i]), this.xEe(t, i, e, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "添加Action按键映射时，InputSetting不可用", ["actionName", t])
+        this.CEe?.IsValid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "添加Action按键映射", [
+            "actionName", t
+        ], ["key", i]), this.xEe(t, i, e, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10,
+            "添加Action按键映射时，InputSetting不可用", ["actionName", t])
     }
     static tgg(t, i, e, n) {
         if (0 < i.length)
@@ -236,14 +260,20 @@ class InputSettings {
     }
     static RemoveActionMapping(t, i, e, n, s) {
         var a;
-        this.CEe?.IsValid() ? (e = this.GetInputActionKeyMapByBindingType(t, e)) && ((a = e.get(i)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "删除Action按键映射", ["actionName", t], ["key", i]), this.wEe(a, e, n, s)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10, "删除Action按键映射时,找不到对应按键", ["actionName", t], ["key", i])) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "删除Action按键映射时，InputSetting不可用", ["actionName", t])
+        this.CEe?.IsValid() ? (e = this.GetInputActionKeyMapByBindingType(t, e)) && ((a = e.get(i)) ? (Log_1.Log
+                .CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "删除Action按键映射", ["actionName", t], ["key",
+                    i
+                ]), this.wEe(a, e, n, s)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("InputSettings", 10,
+                "删除Action按键映射时,找不到对应按键", ["actionName", t], ["key", i])) : Log_1.Log.CheckError() && Log_1.Log
+            .Error("InputSettings", 10, "删除Action按键映射时，InputSetting不可用", ["actionName", t])
     }
     static wEe(t, i, e, n) {
         var s = t.KeyName;
         e && this.CEe.RemoveActionMapping(t.ToUeInputActionKeyMapping(), n), i.delete(s)
     }
     static ClearActionMapping(t) {
-        this.CEe?.IsValid() ? this.PEe(t) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "删除Action所有按键映射时，InputSetting不可用", ["actionName", t])
+        this.CEe?.IsValid() ? this.PEe(t) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10,
+            "删除Action所有按键映射时，InputSetting不可用", ["actionName", t])
     }
     static PEe(t) {
         t = this.GetInputActionKeyMap(t);
@@ -289,13 +319,17 @@ class InputSettings {
         return this.CEe.GetActionNames(this.vEe), (0, puerts_1.$unref)(this.vEe)
     }
     static GetActionMappings(t) {
-        return this.MEe = (0, puerts_1.$ref)(void 0), this.CEe.GetActionMappingByName(FNameUtil_1.FNameUtil.GetDynamicFName(t), this.MEe), (0, puerts_1.$unref)(this.MEe)
+        return this.MEe = (0, puerts_1.$ref)(void 0), this.CEe.GetActionMappingByName(FNameUtil_1.FNameUtil
+            .GetDynamicFName(t), this.MEe), (0, puerts_1.$unref)(this.MEe)
     }
     static kWf(t, i, e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings设置Axis按键映射", ["actionName", t], ["keys", i]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings设置Axis按键映射", ["actionName",
+            t
+        ], ["keys", i]);
         var n = this.GetInputAxisKeyMap(t, e);
         if (n)
-            for (const u of n.values()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings删除原先缓存的数据", ["AxisName", t], ["key", u.KeyName]), this.BEe(u, n, !1);
+            for (const u of n.values()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10,
+                "AddInputSettings删除原先缓存的数据", ["AxisName", t], ["key", u.KeyName]), this.BEe(u, n, !1);
         var s, a, o = [];
         for ([s, a] of i) o.push({
             KeyName: s,
@@ -304,7 +338,9 @@ class InputSettings {
         if (0 < o.length) {
             var r = UE.NewArray(UE.InputAxisKeyMapping);
             for (const g of o) {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings新增不在当前的数据", ["axisName", t], ["key", g.KeyName]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "AddInputSettings新增不在当前的数据", [
+                    "axisName", t
+                ], ["key", g.KeyName]);
                 var p = this.bEe(t, g.Scale, g.KeyName, e, !1);
                 r.Add(p.ToUeInputAxisKeyMapping())
             }
@@ -312,7 +348,9 @@ class InputSettings {
         }
     }
     static qWf(t, i, e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "ApplyInputSettings设置Axis按键映射", ["actionName", t], ["keys", i]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "ApplyInputSettings设置Axis按键映射", [
+            "actionName", t
+        ], ["keys", i]);
         var n = this.GetInputAxisKeyMap(t, e);
         if (n) {
             var s = [];
@@ -322,7 +360,9 @@ class InputSettings {
             }
             if (0 < s.length) {
                 var o = UE.NewArray(UE.InputAxisKeyMapping);
-                for (const I of s) o.Add(I.ToUeInputAxisKeyMapping()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "ApplyInputSettings删除不在新数据里的数据", ["AxisName", t], ["key", I.KeyName]), this.BEe(I, n, !1);
+                for (const I of s) o.Add(I.ToUeInputAxisKeyMapping()), Log_1.Log.CheckDebug() && Log_1.Log.Debug(
+                        "InputSettings", 10, "ApplyInputSettings删除不在新数据里的数据", ["AxisName", t], ["key", I.KeyName]),
+                    this.BEe(I, n, !1);
                 this.CEe.RemoveAxisMappings(o)
             }
         }
@@ -337,7 +377,9 @@ class InputSettings {
         if (0 < u.length) {
             var c = UE.NewArray(UE.InputAxisKeyMapping);
             for (const f of u) {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "ApplyInputSettings新增不在当前的数据", ["axisName", t], ["key", f.KeyName]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "ApplyInputSettings新增不在当前的数据", [
+                    "axisName", t
+                ], ["key", f.KeyName]);
                 var h = this.bEe(t, f.Scale, f.KeyName, e, !1);
                 c.Add(h.ToUeInputAxisKeyMapping())
             }
@@ -345,11 +387,15 @@ class InputSettings {
         }
     }
     static SetAxisMappingWithoutInputSettings(t, i, e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "WithoutInputSettings设置Axis按键映射", ["actionName", t], ["keys", i]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "WithoutInputSettings设置Axis按键映射", [
+            "actionName", t
+        ], ["keys", i]);
         var n, s, a = this.GetInputAxisKeyMap(t, e);
         if (a)
-            for (const o of a.values()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "WithoutInputSettings删除原先缓存的数据", ["AxisName", t], ["key", o.KeyName]), this.BEe(o, a, !1);
-        for ([n, s] of i) Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "WithoutInputSettings新增不在当前的数据", ["axisName", t], ["key", n]), this.bEe(t, s, n, e, !1)
+            for (const o of a.values()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10,
+                "WithoutInputSettings删除原先缓存的数据", ["AxisName", t], ["key", o.KeyName]), this.BEe(o, a, !1);
+        for ([n, s] of i) Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10,
+            "WithoutInputSettings新增不在当前的数据", ["axisName", t], ["key", n]), this.bEe(t, s, n, e, !1)
     }
     static SetAxisMapping(t, i, e, n) {
         if (this.CEe?.IsValid())
@@ -362,7 +408,9 @@ class InputSettings {
                 }
                 InputSettings.kWf(t, i, n)
             } else InputSettings.qWf(t, i, n);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "设置Axis按键映射时，InputSetting不可用", ["actionName", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "设置Axis按键映射时，InputSetting不可用", [
+            "actionName", t
+        ])
     }
     static bEe(t, i, e, n, s) {
         this.TEe(e);
@@ -390,7 +438,9 @@ class InputSettings {
                 }
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "删除Axis所有按键映射", ["axisName", t])
             }
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "删除Axis所有按键映射时，InputSetting不可用", ["axisName", t])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "删除Axis所有按键映射时，InputSetting不可用", [
+            "axisName", t
+        ])
     }
     static GetInputAxisKeyMapByBindingType(t) {
         return this.yEe.get(t)
@@ -410,7 +460,8 @@ class InputSettings {
         return this.CEe.GetAxisNames(this.vEe), (0, puerts_1.$unref)(this.vEe)
     }
     static GetAxisMappings(t) {
-        return this.EEe = (0, puerts_1.$ref)(void 0), this.CEe.GetAxisMappingByName(FNameUtil_1.FNameUtil.GetDynamicFName(t), this.EEe), (0, puerts_1.$unref)(this.EEe)
+        return this.EEe = (0, puerts_1.$ref)(void 0), this.CEe.GetAxisMappingByName(FNameUtil_1.FNameUtil
+            .GetDynamicFName(t), this.EEe), (0, puerts_1.$unref)(this.EEe)
     }
     static GetCombinationActionKeyMap(t) {
         return this.LEe.get(t)
@@ -431,10 +482,15 @@ class InputSettings {
     }
     static GetKeyboardPrimaryLangId() {
         if (this.CEe) {
-            var t = this.CEe.GetKeyboardPrimaryLangId().toString();
+            var t = this.CEe.GetKeyboardPrimaryLangId()
+                .toString();
             if ("French" === t || "Thai" === t) return t
         }
         return "Default"
     }
-}(exports.InputSettings = InputSettings).CEe = void 0, InputSettings.UEe = new Map, InputSettings.SEe = new Map, InputSettings.yEe = new Map, InputSettings.LEe = new Map, InputSettings.REe = new Map, InputSettings.vEe = (0, puerts_1.$ref)(void 0), InputSettings.MEe = (0, puerts_1.$ref)(void 0), InputSettings.EEe = (0, puerts_1.$ref)(void 0), InputSettings.Yfg = [], InputSettings.Zfg = [];
+}(exports.InputSettings = InputSettings)
+.CEe = void 0, InputSettings.UEe = new Map, InputSettings.SEe = new Map, InputSettings.yEe = new Map, InputSettings
+    .LEe = new Map, InputSettings.REe = new Map, InputSettings.vEe = (0, puerts_1.$ref)(void 0), InputSettings.MEe = (0,
+        puerts_1.$ref)(void 0), InputSettings.EEe = (0, puerts_1.$ref)(void 0), InputSettings.Yfg = [], InputSettings
+    .Zfg = [];
 //# sourceMappingURL=InputSettings.js.map

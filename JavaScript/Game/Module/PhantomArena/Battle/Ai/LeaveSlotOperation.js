@@ -10,7 +10,8 @@ class LeaveSlotOperation extends NpcAiOperation_1.NpcAiOperation {
     }
     async ExecuteAiOperation(e) {
         var t = ModelManager_1.ModelManager.PhantomArenaBattleModel.OpponentData;
-        t.RefreshHandCardNum(this.Info.Hg1), t.RemoveBattleCardDataByIndex(this.Info.Qg1), await e.OpponentArea.FunctionalArea.DestroyCardByIndex(this.Info.Qg1)
+        t.RefreshHandCardNum(this.Info.Hg1), t.RemoveBattleCardDataByIndex(this.Info.Qg1), await e.OpponentArea
+            .FunctionalArea.DestroyCardByIndex(this.Info.Qg1)
     }
 }
 exports.LeaveSlotOperation = LeaveSlotOperation;

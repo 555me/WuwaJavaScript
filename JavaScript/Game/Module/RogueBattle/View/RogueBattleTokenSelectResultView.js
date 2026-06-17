@@ -12,7 +12,10 @@ class RogueBattleTokenSelectResultView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lV_ = void 0, this.clo = void 0, this.Xy = 0, this.Bk1 = 1, this.hJt = () => {
             var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam);
-            void 0 !== e && (1 === (e = e.Data.FEc.nR1).h5n || (this.Xy++, this.Xy >= e.fIc.length) ? (ModelManager_1.ModelManager.MapRogueModel.ExecuteOpData(this.OpenParam), this.CloseMe()) : this.lV_.RefreshByData(e.fIc.slice(this.Xy, this.Xy + this.Bk1)))
+            void 0 !== e && (1 === (e = e.Data.FEc.nR1)
+                .h5n || (this.Xy++, this.Xy >= e.fIc.length) ? (ModelManager_1.ModelManager
+                    .MapRogueModel.ExecuteOpData(this.OpenParam), this.CloseMe()) : this.lV_
+                .RefreshByData(e.fIc.slice(this.Xy, this.Xy + this.Bk1)))
         }, this.Bqe = () => {
             return new RogueBattleTokenItem_1.RogueBattleTokenItem
         }
@@ -28,7 +31,13 @@ class RogueBattleTokenSelectResultView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = ModelManager_1.ModelManager.MapRogueModel.GetOpData(this.OpenParam);
-        void 0 !== e && (e = e.Data.FEc.nR1, this.lV_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.Bqe), this.clo = new RogueBattleTopPanel_1.RogueBattleTopPanel, 1 === e.h5n ? (this.Xy = Number.MAX_VALUE, this.Bk1 = e.fIc.length, await this.lV_.RefreshByDataAsync(e.fIc)) : (this.Xy = 0, this.Bk1 = 1, await this.lV_.RefreshByDataAsync(e.fIc.slice(0, this.Bk1))), await this.clo.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()))
+        void 0 !== e && (e = e.Data.FEc.nR1, this.lV_ = new GenericLayout_1.GenericLayout(this
+                .GetHorizontalLayout(0), this.Bqe), this.clo = new RogueBattleTopPanel_1
+            .RogueBattleTopPanel, 1 === e.h5n ? (this.Xy = Number.MAX_VALUE, this.Bk1 = e.fIc.length,
+                await this.lV_.RefreshByDataAsync(e.fIc)) : (this.Xy = 0, this.Bk1 = 1, await this.lV_
+                .RefreshByDataAsync(e.fIc.slice(0, this.Bk1))), await this.clo.CreateThenShowByActorAsync(
+                this.GetItem(1)
+                .GetOwner()))
     }
 }
 exports.RogueBattleTokenSelectResultView = RogueBattleTokenSelectResultView;

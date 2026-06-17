@@ -16,7 +16,8 @@ class RoleDevelopSelectTargetHintItem extends GridProxyAbstract_1.GridProxyAbstr
     Refresh(e, t, r) {
         var i = this.GetTexture(0),
             s = this.GetText(1);
-        this.SetTextureShowUntilLoaded(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.IconKey), i), LguiUtil_1.LguiUtil.SetLocalTextNew(s, e.DescKey)
+        this.SetTextureShowUntilLoaded(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e
+            .IconKey), i), LguiUtil_1.LguiUtil.SetLocalTextNew(s, e.DescKey)
     }
 }
 exports.RoleDevelopSelectTargetHintItem = RoleDevelopSelectTargetHintItem;

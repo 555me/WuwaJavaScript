@@ -15,17 +15,21 @@ class RoleDevelopProjectProspectData extends RoleDevelopProjectBaseData_1.RoleDe
         return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(this.Id)
     }
     GetRoleTargetLevel() {
-        return this.GetProsProjectConfig().RoleGoalLevel
+        return this.GetProsProjectConfig()
+            .RoleGoalLevel
     }
     GetRoleUpgradeExp() {
-        return this.GetProsProjectConfig().RoleExperience
+        return this.GetProsProjectConfig()
+            .RoleExperience
     }
     GetRoleUpgradeNeedItems() {
-        return RoleDevelopUtil_1.RoleDevelopUtil.CalcUpgradeNeedItems(this.GetRoleUpgradeExp(), this.GetSortedRoleExpItemList(), e => ModelManager_1.ModelManager.RoleModel.GetRoleExpItemExp(e))
+        return RoleDevelopUtil_1.RoleDevelopUtil.CalcUpgradeNeedItems(this.GetRoleUpgradeExp(), this
+            .GetSortedRoleExpItemList(), e => ModelManager_1.ModelManager.RoleModel.GetRoleExpItemExp(e))
     }
     GetRoleBreachNeedItems() {
         var e = [];
-        for (const o of this.GetProsProjectConfig().RoleItemGroup) {
+        for (const o of this.GetProsProjectConfig()
+                .RoleItemGroup) {
             var r = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsRoleItemConfig(o),
                 t = r.ItemTypeId;
             for (const a of r.ItemGroup) e.push({
@@ -51,7 +55,8 @@ class RoleDevelopProjectProspectData extends RoleDevelopProjectBaseData_1.RoleDe
     GetRoleDevelopProjectViewItems() {
         var e = [],
             r = [],
-            r = (r.push(...this.GetRoleUpgradeNeedItems(), ...this.GetRoleBreachNeedItems()), RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(r));
+            r = (r.push(...this.GetRoleUpgradeNeedItems(), ...this.GetRoleBreachNeedItems()), RoleDevelopUtil_1
+                .RoleDevelopUtil.BuildGroupItemDataByNeedItems(r));
         for (const t of r) e.push({
             GroupItem: t,
             JumpCallback: this.HandleItemJumpCallback
@@ -59,20 +64,26 @@ class RoleDevelopProjectProspectData extends RoleDevelopProjectBaseData_1.RoleDe
         return e
     }
     GetWeaponType() {
-        return this.GetProsProjectConfig().WeaponType
+        return this.GetProsProjectConfig()
+            .WeaponType
     }
     GetWeaponTargetLevel() {
-        return this.GetProsProjectConfig().WeaponGoalLevel
+        return this.GetProsProjectConfig()
+            .WeaponGoalLevel
     }
     GetWeaponUpgradeExp() {
-        return this.GetProsProjectConfig().WeaponExperience
+        return this.GetProsProjectConfig()
+            .WeaponExperience
     }
     GetWeaponUpgradeNeedItems() {
-        return RoleDevelopUtil_1.RoleDevelopUtil.CalcUpgradeNeedItems(this.GetWeaponUpgradeExp(), this.GetSortedWeaponExpItemList(), e => ModelManager_1.ModelManager.WeaponModel.GetWeaponItemExp(0, e))
+        return RoleDevelopUtil_1.RoleDevelopUtil.CalcUpgradeNeedItems(this.GetWeaponUpgradeExp(), this
+            .GetSortedWeaponExpItemList(), e => ModelManager_1.ModelManager.WeaponModel.GetWeaponItemExp(0,
+                e))
     }
     GetWeaponBreachNeedItems() {
         var e = [];
-        for (const o of this.GetProsProjectConfig().WeaponBreachItemGroup) {
+        for (const o of this.GetProsProjectConfig()
+                .WeaponBreachItemGroup) {
             var r = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsRoleItemConfig(o);
             if (r) {
                 var t = r.ItemTypeId;
@@ -88,7 +99,8 @@ class RoleDevelopProjectProspectData extends RoleDevelopProjectBaseData_1.RoleDe
     GetWeaponDevelopProjectViewItems() {
         var e = [],
             r = [],
-            r = (r.push(...this.GetWeaponUpgradeNeedItems(), ...this.GetWeaponBreachNeedItems()), RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(r));
+            r = (r.push(...this.GetWeaponUpgradeNeedItems(), ...this.GetWeaponBreachNeedItems()),
+                RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(r));
         for (const t of r) e.push({
             GroupItem: t,
             JumpCallback: this.HandleItemJumpCallback
@@ -115,7 +127,8 @@ class RoleDevelopProjectProspectData extends RoleDevelopProjectBaseData_1.RoleDe
     }
     GetSkillPlanNeedItems() {
         var e = [];
-        for (const o of this.GetProsProjectConfig().SkillItemGroup) {
+        for (const o of this.GetProsProjectConfig()
+                .SkillItemGroup) {
             var r = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsRoleItemConfig(o);
             if (r) {
                 var t = r.ItemTypeId;

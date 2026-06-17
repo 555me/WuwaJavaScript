@@ -17,7 +17,11 @@ class DrinksRoleRequireItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(i, e, r) {
-        if (this.GetSprite(2)?.SetUIActive(i.Completed), this.GetSprite(4)?.SetUIActive(0 === i.Type), this.GetText(3).SetChangeColor(i.Completed, this.GetText(3).changeColor), 0 === i.Type && i.FlavorRangeId) {
+        if (this.GetSprite(2)
+            ?.SetUIActive(i.Completed), this.GetSprite(4)
+            ?.SetUIActive(0 === i.Type), this.GetText(3)
+            .SetChangeColor(i.Completed, this.GetText(3)
+                .changeColor), 0 === i.Type && i.FlavorRangeId) {
             var t = ConfigManager_1.ConfigManager.DrinksConfig.GetFlavorRange(i.FlavorRangeId),
                 s = ConfigManager_1.ConfigManager.DrinksConfig.GetFlavorType(t.FlavorTypeRef),
                 a = t.FlavorValues[0],

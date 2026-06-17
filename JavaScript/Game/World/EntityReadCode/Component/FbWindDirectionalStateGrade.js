@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbWindDirectionalStateGrade = void 0;
 class FbWindDirectionalStateGrade {
     constructor(t) {
-        this.FbDataInternal = t, this.Bch = !1, this.Cbo = void 0, this.qmh = !1, this.H8o = 0, this.iOc = !1, this.rOc = 0
+        this.FbDataInternal = t, this.Bch = !1, this.Cbo = void 0, this.qmh = !1, this.H8o = 0, this.iOc = !1, this
+            .rOc = 0
     }
     static Create(t) {
         if (t) return new FbWindDirectionalStateGrade(t)

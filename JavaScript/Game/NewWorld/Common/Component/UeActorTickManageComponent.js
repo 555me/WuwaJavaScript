@@ -1,10 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, o, r) {
+var __decorate = this && this.__decorate || function (e, t, o, r) {
     var n, i = arguments.length,
         a = i < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, o) : r;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, t, o, r);
     else
-        for (var s = e.length - 1; 0 <= s; s--)(n = e[s]) && (a = (i < 3 ? n(a) : 3 < i ? n(t, o, a) : n(t, o)) || a);
+        for (var s = e.length - 1; 0 <= s; s--)(n = e[s]) && (a = (i < 3 ? n(a) : 3 < i ? n(t, o, a) : n(t, o)) ||
+            a);
     return 3 < i && a && Object.defineProperty(t, o, a), a
 };
 Object.defineProperty(exports, "__esModule", {
@@ -33,22 +34,33 @@ let UeActorTickManageComponent = class UeActorTickManageComponent extends Entity
     OnTick(e) {
         let t = void 0;
         if (PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity) {
-            let e = `DeltaSeconds: ${this.Entity.GetDeltaSeconds().toFixed(2)}, TickInterval: ${this.Entity.GetTickInterval()}, Distance: ` + this.Entity.DistanceWithCamera.toFixed(2);
+            let e =
+                `DeltaSeconds: ${this.Entity.GetDeltaSeconds().toFixed(2)}, TickInterval: ${this.Entity.GetTickInterval()}, Distance: ` +
+                this.Entity.DistanceWithCamera.toFixed(2);
             var o = this.Entity.GetComponent(189);
             o && (o = o.IsInFighting, e += " IsInFight: " + o), t = Stats_1.Stat.CreateNoFlameGraph(e)
         }
-        t?.Start(), this.Hte.Owner.KuroTickActorOutside(e * MathUtils_1.MathUtils.MillisecondToSecond), t?.Stop()
+        t?.Start(), this.Hte.Owner.KuroTickActorOutside(e * MathUtils_1.MathUtils.MillisecondToSecond), t
+        ?.Stop()
     }
     DisableTickWithLog(e) {
         var t = this.Disable(e);
-        return ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(this.Hte.CreatureData?.GetEntityType()) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "DisableTick", ["CreatureDataId", this.Hte.CreatureData?.GetCreatureDataId()], ["PbDataId", this.Hte.CreatureData?.GetPbDataId()], ["Handle", t], ["Reason", e]), t
+        return ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(this.Hte.CreatureData
+            ?.GetEntityType()) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "DisableTick", [
+            "CreatureDataId", this.Hte.CreatureData?.GetCreatureDataId()
+        ], ["PbDataId", this.Hte.CreatureData?.GetPbDataId()], ["Handle", t], ["Reason", e]), t
     }
     EnableTickWithLog(e, t) {
-        return ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(this.Hte.CreatureData?.GetEntityType()) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "EnableTick", ["CreatureDataId", this.Hte.CreatureData?.GetCreatureDataId()], ["PbDataId", this.Hte.CreatureData?.GetPbDataId()], ["Handle", e], ["Reason", t]), this.Enable(e, t)
+        return ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(this.Hte.CreatureData
+            ?.GetEntityType()) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "EnableTick", [
+            "CreatureDataId", this.Hte.CreatureData?.GetCreatureDataId()
+        ], ["PbDataId", this.Hte.CreatureData?.GetPbDataId()], ["Handle", e], ["Reason", t]), this.Enable(e,
+            t)
     }
     DumpDisableTickInfo() {
         return this.DumpDisableInfo()
     }
 };
-UeActorTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(125)], UeActorTickManageComponent), exports.UeActorTickManageComponent = UeActorTickManageComponent;
+UeActorTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(125)], UeActorTickManageComponent),
+    exports.UeActorTickManageComponent = UeActorTickManageComponent;
 //# sourceMappingURL=UeActorTickManageComponent.js.map

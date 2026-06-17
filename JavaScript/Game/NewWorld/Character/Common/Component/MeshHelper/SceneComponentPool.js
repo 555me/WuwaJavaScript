@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const MeshComponentUtils_1 = require("./MeshComponentUtils");
 class SceneComponentPool {
     constructor() {
-        this.iJo = new Array, this.oJo = new Array, this.AttachComponentInternal = void 0, this.ActorInternal = void 0, this.MaxPoolSize = 0
+        this.iJo = new Array, this.oJo = new Array, this.AttachComponentInternal = void 0, this.ActorInternal =
+            void 0, this.MaxPoolSize = 0
     }
     ActiveComponent(t) {}
     CleanComponent(t) {}
@@ -25,7 +26,8 @@ class SceneComponentPool {
                     this.BasePoolPush(n)
                 }
             }
-            for (let t = 0; t < s; ++t) this.PoolPushInternal(this.oJo[t], o, !1), e && this.CleanComponent(this.oJo[t])
+            for (let t = 0; t < s; ++t) this.PoolPushInternal(this.oJo[t], o, !1), e && this.CleanComponent(this
+                .oJo[t])
         }
         if (0 < h) {
             let s = 0;
@@ -58,7 +60,8 @@ class SceneComponentPool {
                 r = t < i ? t : i;
             for (let t = 0; t < r; ++t) {
                 var n = e[t];
-                if (MeshComponentUtils_1.MeshComponentUtils.RelativeAttachComponentOnSafe(n, this.AttachComponentInternal), this.iJo.push(), !this.PoolPush(n, h, o)) break
+                if (MeshComponentUtils_1.MeshComponentUtils.RelativeAttachComponentOnSafe(n, this
+                        .AttachComponentInternal), this.iJo.push(), !this.PoolPush(n, h, o)) break
             }
         }
     }

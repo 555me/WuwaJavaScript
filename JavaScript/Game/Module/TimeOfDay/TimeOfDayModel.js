@@ -37,10 +37,12 @@ class TodDayTime {
         return TodDayTime.ConvertToHourMinuteString(this.Second)
     }
     static ConvertFromRealTimeSecond(e) {
-        return TodDayTime.dBi ? e * TodDayTime.dBi / TimeOfDayDefine_1.TOD_RATE_RATIO : (Log_1.Log.CheckError() && Log_1.Log.Error("TimeOfDay", 16, "获取时间流速比错误"), 0)
+        return TodDayTime.dBi ? e * TodDayTime.dBi / TimeOfDayDefine_1.TOD_RATE_RATIO : (Log_1.Log.CheckError() &&
+            Log_1.Log.Error("TimeOfDay", 16, "获取时间流速比错误"), 0)
     }
     static ConvertToDayState(e) {
-        return ConfigManager_1.ConfigManager.TimeOfDayConfig.GetDayStateByGameTimeMinute(TodDayTime.ConvertToMinute(e))
+        return ConfigManager_1.ConfigManager.TimeOfDayConfig.GetDayStateByGameTimeMinute(TodDayTime.ConvertToMinute(
+            e))
     }
     static ConvertToOneDaySecond(e) {
         return e < 0 ? 0 : e % TimeOfDayDefine_1.TOD_SECOND_PER_DAY
@@ -48,7 +50,9 @@ class TodDayTime {
     static ConvertToHourMinuteString(e) {
         var t = Math.floor(e / TimeOfDayDefine_1.TOD_SECOND_PER_HOUR),
             e = Math.floor((e - t * TimeOfDayDefine_1.TOD_SECOND_PER_HOUR) / TimeOfDayDefine_1.TOD_MINUTE_PER_HOUR);
-        return ("0" + t).slice(-2) + ":" + ("0" + e).slice(-2)
+        return ("0" + t)
+            .slice(-2) + ":" + ("0" + e)
+            .slice(-2)
     }
     static ConvertToDay(e) {
         return e / TimeOfDayDefine_1.TOD_SECOND_PER_DAY
@@ -75,22 +79,28 @@ class TodDayTime {
         }
         return !1
     }
-}(exports.TodDayTime = TodDayTime).DTo = 0;
+}(exports.TodDayTime = TodDayTime)
+.DTo = 0;
 class TimeOfDayModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.RTo = new TodDayTime, this.UTo = 0, this.ATo = 1, this.PTo = 1, this.FreezeTimeScale = !1, this.PlayerAccount = void 0, this.CurrentSelectTimeItemSt = void 0, this.xTo = 0, this.wTo = 0, this.BTo = 0, this.Z41 = !1, this.TimeRunLockStateClient = !1, this.TimeRunLockStateServer = !1, this.TimeSyncLockStateClient = !1, this.TimeSyncLockStateServer = !1
+        super(...arguments), this.RTo = new TodDayTime, this.UTo = 0, this.ATo = 1, this.PTo = 1, this
+            .FreezeTimeScale = !1, this.PlayerAccount = void 0, this.CurrentSelectTimeItemSt = void 0, this
+            .xTo = 0, this.wTo = 0, this.BTo = 0, this.Z41 = !1, this.TimeRunLockStateClient = !1, this
+            .TimeRunLockStateServer = !1, this.TimeSyncLockStateClient = !1, this.TimeSyncLockStateServer = !1
     }
     get GameTime() {
         return this.RTo
     }
     SetTimeRunLockStateClient(e, t = !0) {
-        this.TimeRunLockStateClient = e, t && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsRequestLockTimeRunStateClient, e)
+        this.TimeRunLockStateClient = e, t && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1
+            .EEventName.TsRequestLockTimeRunStateClient, e)
     }
     get TimeRunLockState() {
         return this.Z41 ? this.TimeRunLockStateClient : this.TimeRunLockStateServer
     }
     SetTimeSyncLockStateClient(e, t = !0) {
-        this.TimeSyncLockStateClient = e, t && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsRequestLockTimeSyncLockStateClient, e)
+        this.TimeSyncLockStateClient = e, t && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1
+            .EEventName.TsRequestLockTimeSyncLockStateClient, e)
     }
     get TimeSynLockState() {
         return this.Z41 ? this.TimeSyncLockStateClient : this.TimeSyncLockStateServer
@@ -108,7 +118,8 @@ class TimeOfDayModel extends ModelBase_1.ModelBase {
         return this.ATo
     }
     SetTimeScale(e, t = !0) {
-        this.FreezeTimeScale || e < 0 || (this.PTo = this.ATo, this.ATo = e, t && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsRequestSetTimeScale, e.toString()))
+        this.FreezeTimeScale || e < 0 || (this.PTo = this.ATo, this.ATo = e, t && EventCSharpBridge_1
+            .EventCSharpBridge.Emit(EventDefine_1.EEventName.TsRequestSetTimeScale, e.toString()))
     }
     OnInit() {
         return !0
@@ -120,10 +131,15 @@ class TimeOfDayModel extends ModelBase_1.ModelBase {
         this.xTo = this.GameTime.Second, this.UTo = Time_1.Time.Now
     }
     CheckCanCacheRecord() {
-        return 0 === this.UTo || !(Time_1.Time.Now - this.UTo < TimeOfDayDefine_1.TOD_SAVE_CD_MINUTE * TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE * TimeOfDayDefine_1.TOD_MILLIONSECOND_PER_SECOND)
+        return 0 === this.UTo || !(Time_1.Time.Now - this.UTo < TimeOfDayDefine_1.TOD_SAVE_CD_MINUTE *
+            TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE * TimeOfDayDefine_1.TOD_MILLIONSECOND_PER_SECOND)
     }
     IsCurrentTimePassedNormally() {
-        return 0 === this.xTo ? this.GameTime.Second >= TimeOfDayDefine_1.TOD_SECOND_PER_DAY - TimeOfDayDefine_1.TOD_SAVE_CD_SECONDS : this.GameTime.Second < TimeOfDayDefine_1.TOD_SAVE_CD_SECONDS ? this.xTo >= TimeOfDayDefine_1.TOD_SECOND_PER_DAY - TimeOfDayDefine_1.TOD_SAVE_CD_SECONDS + this.GameTime.Second || this.xTo <= this.GameTime.Second : 0 < this.GameTime.Second - this.xTo && this.GameTime.Second - this.xTo < TimeOfDayDefine_1.TOD_SAVE_CD_SECONDS
+        return 0 === this.xTo ? this.GameTime.Second >= TimeOfDayDefine_1.TOD_SECOND_PER_DAY - TimeOfDayDefine_1
+            .TOD_SAVE_CD_SECONDS : this.GameTime.Second < TimeOfDayDefine_1.TOD_SAVE_CD_SECONDS ? this.xTo >=
+            TimeOfDayDefine_1.TOD_SECOND_PER_DAY - TimeOfDayDefine_1.TOD_SAVE_CD_SECONDS + this.GameTime
+            .Second || this.xTo <= this.GameTime.Second : 0 < this.GameTime.Second - this.xTo && this.GameTime
+            .Second - this.xTo < TimeOfDayDefine_1.TOD_SAVE_CD_SECONDS
     }
     GetTimeOfDayShowData() {
         var t = new Array,
@@ -132,7 +148,10 @@ class TimeOfDayModel extends ModelBase_1.ModelBase {
         var n, a = this.GameTime.Second,
             s = ConfigManager_1.ConfigManager.TimeOfDayConfig.GetDayTimeChangePresets();
         for (let e = 0; e < s.length; e++)
-            for (var [o] of i) 0 === s[e].ChangeDayNum && a > o || ((n = new TimeOfDaySecondItem_1.TimeOfDaySecondItemSt).Id = r, n.ChangeDayIndex = e, n.SetTime = o, n.ShowName = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(s[e].Title), t.push(n), r++);
+            for (var [o] of i) 0 === s[e].ChangeDayNum && a > o || ((n = new TimeOfDaySecondItem_1
+                    .TimeOfDaySecondItemSt)
+                .Id = r, n.ChangeDayIndex = e, n.SetTime = o, n.ShowName = MultiTextLang_1
+                .configMultiTextLang.GetLocalTextNew(s[e].Title), t.push(n), r++);
         return t
     }
     SetCurrentDay(e) {
@@ -142,7 +161,9 @@ class TimeOfDayModel extends ModelBase_1.ModelBase {
         return this.wTo
     }
     SetUseClientLockState(e, t = !0) {
-        this.Z41 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 26, "使用客户端时间锁定状态", ["enable", e]), t && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncUseClientLockState, e)
+        this.Z41 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 26, "使用客户端时间锁定状态", ["enable", e]),
+            t && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncUseClientLockState,
+                e)
     }
 }
 exports.TimeOfDayModel = TimeOfDayModel;

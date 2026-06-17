@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FbCheckRogueAbilitySelectCondition = void 0;
 class FbCheckRogueAbilitySelectCondition {
     constructor(t) {
-        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.mdh = !1, this.Cdh = 0, this.nJh = !1, this.sJh = !1
+        this.FbDataInternal = t, this.u_h = !1, this.f8o = void 0, this.mdh = !1, this.Cdh = 0, this.nJh = !1, this
+            .sJh = !1
     }
     static Create(t) {
         if (t) return new FbCheckRogueAbilitySelectCondition(t)

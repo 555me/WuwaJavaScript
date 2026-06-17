@@ -6,7 +6,8 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
     ControllerAssistantBase_1 = require("../../../GeneralLogicTree/ControllerAssistant/ControllerAssistantBase");
 class SeqBaseAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
     constructor() {
-        super(...arguments), this.Model = ModelManager_1.ModelManager.SequenceModel, this.IsRunning = !1, this.Callback = void 0, this.Promise = void 0
+        super(...arguments), this.Model = ModelManager_1.ModelManager.SequenceModel, this.IsRunning = !1, this
+            .Callback = void 0, this.Promise = void 0
     }
     DoCallback(s) {
         var e;

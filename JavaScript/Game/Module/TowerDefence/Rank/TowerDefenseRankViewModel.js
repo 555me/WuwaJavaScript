@@ -10,7 +10,9 @@ class TowerDefenseRankViewModel {
         this.InstanceId = 0, this.Yzt = void 0, this.a8e = void 0, this.ToggleAnonymousClick = e => {
             const r = 1 === e;
             TowerDefenceController_1.TowerDefenseController.RequestRankShowName(!r, () => {
-                ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(r), ModelManager_1.ModelManager.TowerDefenseModel.RankData.RefreshSelfRankItemDataName(this.InstanceId), this.Yzt.RefreshContentShowName()
+                ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(r),
+                    ModelManager_1.ModelManager.TowerDefenseModel.RankData.RefreshSelfRankItemDataName(
+                        this.InstanceId), this.Yzt.RefreshContentShowName()
             })
         }
     }
@@ -18,8 +20,10 @@ class TowerDefenseRankViewModel {
         this.Yzt = e
     }
     async RequestRankData() {
-        var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(this.InstanceId);
-        await TowerDefenceController_1.TowerDefenseController.RequestRankList(e.Id), ModelManager_1.ModelManager.TowerDefenseModel.RankData.RefreshAllPassDataRank(this.InstanceId)
+        var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseInstanceByInstance(this
+            .InstanceId);
+        await TowerDefenceController_1.TowerDefenseController.RequestRankList(e.Id), ModelManager_1.ModelManager
+            .TowerDefenseModel.RankData.RefreshAllPassDataRank(this.InstanceId)
     }
     TabItemToggle(e) {
         var r = this.a8e;

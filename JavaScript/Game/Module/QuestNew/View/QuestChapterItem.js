@@ -14,7 +14,8 @@ class QuestChapterItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.QuestList = void 0, this.dno = 0, this.Cno = void 0
     }
     Init(t, e, i, s, r) {
-        this.CreateThenShowByActor(t.GetOwner()), t.SetActive(!0), this.Cno = r, this.QuestList = [], this.UpdateItem(e, i, s), this.gno()
+        this.CreateThenShowByActor(t.GetOwner()), t.SetActive(!0), this.Cno = r, this.QuestList = [], this
+            .UpdateItem(e, i, s), this.gno()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,7 +30,8 @@ class QuestChapterItem extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = []
     }
     OnStart() {
-        this.GetItem(2)?.SetUIActive(!1)
+        this.GetItem(2)
+            ?.SetUIActive(!1)
     }
     OnTick(t) {
         if (this.QuestList)
@@ -38,12 +40,17 @@ class QuestChapterItem extends UiPanelBase_1.UiPanelBase {
     UpdateItem(t, i, s) {
         this.dno = t;
         var r, t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(i);
-        this.GetTexture(7)?.SetColor(UE.Color.FromHex(t?.TypeColor ?? "")), StringUtils_1.StringUtils.IsEmpty(t?.QuestChapterBg) || this.SetSpriteByPath(t.QuestChapterBg, this.GetSprite(5), !1);
+        this.GetTexture(7)
+            ?.SetColor(UE.Color.FromHex(t?.TypeColor ?? "")), StringUtils_1.StringUtils.IsEmpty(t
+                ?.QuestChapterBg) || this.SetSpriteByPath(t.QuestChapterBg, this.GetSprite(5), !1);
         {
             let e = 0;
             for (const h of s) {
                 let t = void 0;
-                e < this.QuestList.length ? t = this.QuestList[e] : (r = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(2), this.GetItem(2).GetParentAsUIItem()), (t = new QuestItem_1.QuestItem(this.Cno)).SetRootActor(r.GetOwner(), !0), this.QuestList.push(t)), t.UpdateItem(h, i), e++
+                e < this.QuestList.length ? t = this.QuestList[e] : (r = LguiUtil_1.LguiUtil.CopyItem(this
+                        .GetItem(2), this.GetItem(2)
+                        .GetParentAsUIItem()), (t = new QuestItem_1.QuestItem(this.Cno))
+                    .SetRootActor(r.GetOwner(), !0), this.QuestList.push(t)), t.UpdateItem(h, i), e++
             }
         }
         this.QuestList.forEach((t, e) => {
@@ -56,18 +63,23 @@ class QuestChapterItem extends UiPanelBase_1.UiPanelBase {
     fno() {
         var t = ConfigManager_1.ConfigManager.QuestNewConfig.GetChapterConfig(this.dno),
             e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.ChapterName) ?? "",
-            e = (this.GetText(0).SetText(e), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.ChapterNum)),
+            e = (this.GetText(0)
+                .SetText(e), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.ChapterNum)),
             t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.SectionNum);
         LguiUtil_1.LguiUtil.SetLocalText(this.GetText(1), "QuestChapterText", e, t)
     }
     gno() {
         var t = this.GetExtendToggle(4);
         t.SetToggleState(1), t.OnStateChange.Add(t => {
-            1 === t ? this.GetItem(3).SetUIActive(!0) : this.GetItem(3).SetUIActive(!1)
+            1 === t ? this.GetItem(3)
+                .SetUIActive(!0) : this.GetItem(3)
+                .SetUIActive(!1)
         })
     }
     SetSelected(t) {
-        t && this.GetExtendToggle(4).SetToggleState(1, !0), this.GetSprite(6)?.SetUIActive(t)
+        t && this.GetExtendToggle(4)
+            .SetToggleState(1, !0), this.GetSprite(6)
+            ?.SetUIActive(t)
     }
 }
 exports.QuestChapterItem = QuestChapterItem;
